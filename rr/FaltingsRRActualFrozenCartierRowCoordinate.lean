@@ -73,7 +73,7 @@ variable
   (p : (greenResidueLines% actualRRPrime) (C.toProjectiveFlatRelativeCurve))
   (hp : (C.f p.1).asIdeal = ⊥)
 local notation "E" => (greenResidueLines% actualRRHorizontalCartier) C₀ hregular hdim p hp
-local instance : IsIntegral E.D := (greenResidueLines% actualRRPrimeClosure_isIntegral) C₀ p
+local instance : IsIntegral (E).D := (greenResidueLines% actualRRPrimeClosure_isIntegral) C₀ p
 local notation "I" => (greenResidueLines% actualRRPrimeNegative) C₀ p
 local notation "Pp" => (greenResidueLines% actualRRPrimePositive) C₀ hregular hdim p
 local notation "hPp" => (greenResidueLines% actualRRPrimePositive_locallyRankOne) C₀ hregular hdim p
@@ -107,7 +107,7 @@ variable (W : (complexFibre (C.toProjectiveFlatRelativeCurve) w.embedding).Opens
   (hqW : Set.range (q[j]).val ⊆ (W : Set (complexFibre (C.toProjectiveFlatRelativeCurve) w.embedding)))
 
 
-local notation "B" => Pσ.presheaf.stalk (iσ xj)
+local notation "B" => (Pσ).presheaf.stalk (iσ xj)
 local notation "f" => actualRRFrozenOriginalStalkEquationsAt C hregular hdim w p hp j k hk
 local notation "t" => actualRRFrozenGreenAmbientStalkLift
   C hregular hdim hSmooth w P A hConnected p hp j W hWG hqW
@@ -141,9 +141,9 @@ local notation "A[" hW "]" => actualRRFrozenPointEquationMatrixAt
 
 
 open CategoryTheory.Limits
-local notation "R" => Xσ.presheaf.stalk xj
-local notation "ρ" => (iσ.stalkMap xj).hom
-local instance : Algebra B R := ρ.toAlgebra
+local notation "R" => (Xσ).presheaf.stalk xj
+local notation "ρ" => ((iσ).stalkMap xj).hom
+local instance : Algebra B R := (ρ).toAlgebra
 local notation "Res" => ModuleCat.restrictScalars ρ
 local notation "J" => RingHom.ker ρ
 local notation "hf" => actualRRFrozenOriginalStalkEquationsAt_regular
@@ -159,24 +159,24 @@ local notation "hT" => cartierRow_shortExact F hF[hW]
 /-- The original old-equation quotient map to the actual curve stalk.
 It is the canonical quotient-kernel isomorphism, not a frame choice. -/
 def actualRRFrozenCartierOldQuotientIso :
-    equationSyzygy f 0 ≅ Res.obj (ModuleCat.of R R) :=
+    equationSyzygy f 0 ≅ (Res).obj (ModuleCat.of R R) :=
   (rowCoordinateCorrection% frozenCorrectionOldQuotientIso)
     C hregular hdim w p hp j k hk
 local notation "eR" => actualRRFrozenCartierOldQuotientIso C hregular hdim w p hp j k hk
 
 /-- Original Q, in the actual frozen generator, followed by the canonical
 old-equation quotient. -/
-def actualRRFrozenCartierFirstEquationFrame : S.X₁ ≅ T.X₁ := by
+def actualRRFrozenCartierFirstEquationFrame : (S).X₁ ≅ (T).X₁ := by
   simpa only [cartierRow, ShortComplex.moduleCatMk_X₁, oldEquations,
     actualRRFrozenAppendedStalkEquationsAt, Fin.snoc_castSucc] using
     actualRRFrozenCartierIdealCoefficientFrame
-      C hregular hdim hSmooth w P A hConnected p hp j W hWG hqW hW ≪≫ eR.symm
+      C hregular hdim hSmooth w P A hConnected p hp j W hWG hqW hW ≪≫ (eR).symm
 
 /-- Original P in its original unit frame, with the same old quotient. -/
-def actualRRFrozenCartierMiddleEquationFrame : S.X₂ ≅ T.X₂ := by
+def actualRRFrozenCartierMiddleEquationFrame : (S).X₂ ≅ (T).X₂ := by
   simpa only [cartierRow, ShortComplex.moduleCatMk_X₂, oldEquations,
     actualRRFrozenAppendedStalkEquationsAt, Fin.snoc_castSucc] using
-    actualRRFrozenCartierUnitCoefficientFrame C hregular hdim w p hp j ≪≫ eR.symm
+    actualRRFrozenCartierUnitCoefficientFrame C hregular hdim w p hp j ≪≫ (eR).symm
 
 local notation "e₁" => actualRRFrozenCartierFirstEquationFrame
   C hregular hdim hSmooth w P A hConnected p hp j k hk W hWG hqW hW
@@ -185,8 +185,8 @@ local notation "e₂" => actualRRFrozenCartierMiddleEquationFrame
 
 /-- Exactly t, not an unspecified associated equation, acts in the
 old quotient. Its image in R is the prescribed frozen tG germ. -/
-private theorem frozenCartierRow_frame_first : S.f ≫ e₂.hom = e₁.hom ≫ T.f := by
-  apply (cancel_mono eR.hom).1
+private theorem frozenCartierRow_frame_first : (S).f ≫ (e₂).hom = (e₁).hom ≫ (T).f := by
+  apply (cancel_mono (eR).hom).1
   simp only [actualRRFrozenCartierFirstEquationFrame,
     actualRRFrozenCartierMiddleEquationFrame, Iso.trans_hom, Iso.symm_hom,
     Category.assoc, Iso.inv_hom_id_assoc]
@@ -194,45 +194,45 @@ private theorem frozenCartierRow_frame_first : S.f ≫ e₂.hom = e₁.hom ≫ T
   congr 1
   apply ModuleCat.hom_ext
   ext a
-  change tG * a = eR.hom (t • eR.inv a)
+  change tG * a = (eR).hom (t • (eR).inv a)
   rw [map_smul, Iso.inv_hom_id_apply]
   simp only [Algebra.smul_def, actualRRFrozenGreenAmbientStalkLift_image]
 
 /-- The right component is forced by the actual two quotient projections.
 This cokernel descent is fixed by the displayed unit map, not by Ext or trace. -/
 private def frozenCartierRow_rightDesc :=
-  CokernelCofork.IsColimit.desc' hS.gIsCokernel (e₂.hom ≫ T.g) (by
-    rw [← Category.assoc, frozenCartierRow_frame_first, Category.assoc, T.zero,
+  CokernelCofork.IsColimit.desc' (hS).gIsCokernel ((e₂).hom ≫ (T).g) (by
+    rw [← Category.assoc, frozenCartierRow_frame_first, Category.assoc, (T).zero,
       Limits.comp_zero])
 
-private theorem frozenCartierRow_frame_first_inv : T.f ≫ e₂.inv = e₁.inv ≫ S.f := by
-  rw [← cancel_epi e₁.hom, ← Category.assoc, ← frozenCartierRow_frame_first]
+private theorem frozenCartierRow_frame_first_inv : (T).f ≫ (e₂).inv = (e₁).inv ≫ (S).f := by
+  rw [← cancel_epi (e₁).hom, ← Category.assoc, ← frozenCartierRow_frame_first]
   simp only [Category.assoc, Iso.hom_inv_id, Category.comp_id,
     Iso.hom_inv_id_assoc]
 
 private def frozenCartierRow_rightInverse :=
-  CokernelCofork.IsColimit.desc' hT.gIsCokernel (e₂.inv ≫ S.g) (by
-    rw [← Category.assoc, frozenCartierRow_frame_first_inv, Category.assoc, S.zero,
+  CokernelCofork.IsColimit.desc' (hT).gIsCokernel ((e₂).inv ≫ (S).g) (by
+    rw [← Category.assoc, frozenCartierRow_frame_first_inv, Category.assoc, (S).zero,
       Limits.comp_zero])
 
 /-- The actual quotient component is an isomorphism because both literal
 Cartier rows are short exact and the first two maps are the genuine frames. -/
-def actualRRFrozenCartierQuotientEquationFrame : S.X₃ ≅ T.X₃ where
+def actualRRFrozenCartierQuotientEquationFrame : (S).X₃ ≅ (T).X₃ where
   hom := (frozenCartierRow_rightDesc
     C hregular hdim hSmooth w P A hConnected p hp j k hk W hWG hqW hW).1
   inv := (frozenCartierRow_rightInverse
     C hregular hdim hSmooth w P A hConnected p hp j k hk W hWG hqW hW).1
   hom_inv_id := by
-    letI := hS.epi_g
-    apply (cancel_epi S.g).1
+    letI := (hS).epi_g
+    apply (cancel_epi (S).g).1
     rw [← Category.assoc, (frozenCartierRow_rightDesc
       C hregular hdim hSmooth w P A hConnected p hp j k hk W hWG hqW hW).2]
     rw [Category.assoc, (frozenCartierRow_rightInverse
       C hregular hdim hSmooth w P A hConnected p hp j k hk W hWG hqW hW).2]
     simp only [← Category.assoc, Iso.hom_inv_id, Category.id_comp, Category.comp_id]
   inv_hom_id := by
-    letI := hT.epi_g
-    apply (cancel_epi T.g).1
+    letI := (hT).epi_g
+    apply (cancel_epi (T).g).1
     rw [← Category.assoc, (frozenCartierRow_rightInverse
       C hregular hdim hSmooth w P A hConnected p hp j k hk W hWG hqW hW).2]
     rw [Category.assoc, (frozenCartierRow_rightDesc
@@ -242,7 +242,7 @@ local notation "e₃" => actualRRFrozenCartierQuotientEquationFrame
   C hregular hdim hSmooth w P A hConnected p hp j k hk W hWG hqW hW
 
 theorem actualRRFrozenCartierQuotientEquationFrame_projection :
-    S.g ≫ e₃.hom = e₂.hom ≫ T.g :=
+    (S).g ≫ (e₃).hom = (e₂).hom ≫ (T).g :=
   (frozenCartierRow_rightDesc
     C hregular hdim hSmooth w P A hConnected p hp j k hk W hWG hqW hW).2
 
@@ -256,15 +256,15 @@ def actualRRFrozenCartierEquationRowIso : S ≅ T :=
 
 /-- Literal Ext naturality of this particular row. -/
 theorem actualRRFrozenCartierEquationRow_extClass :
-    hS.extClass.comp (Ext.mk₀ e₁.hom) (add_zero 1) =
-      (Ext.mk₀ e₃.hom).comp hT.extClass (zero_add 1) :=
+    (hS).extClass.comp (Ext.mk₀ (e₁).hom) (add_zero 1) =
+      (Ext.mk₀ (e₃).hom).comp (hT).extClass (zero_add 1) :=
   ArithCoh.SheafCoh.extClass_naturality hS hT
     (actualRRFrozenCartierEquationRowIso
       C hregular hdim hSmooth w P A hConnected p hp j k hk W hWG hqW hW).hom
 
 /-- Source frame for the existing S6 framed-Ext coordinate. It keeps the
 actual old ideal and the actual frozen local generator. -/
-def actualRRFrozenCorrectionSourceFrame : S.X₁ ≅ ModuleCat.of B (B ⧸ J) :=
+def actualRRFrozenCorrectionSourceFrame : (S).X₁ ≅ ModuleCat.of B (B ⧸ J) :=
   e₁ ≪≫ equationQuotientIdealIso f J hfJ
 
 /-- The corrected original common Ext class in that exact source frame.
@@ -288,7 +288,7 @@ def actualRRFrozenCorrectionFramedCoefficient : B ⧸ J :=
 and the original geometric point. No value is imposed in this definition. -/
 def actualRRFrozenCorrectionFramedPointCoefficient : ℂ :=
   Scheme.stalkClosedPointTo (q[j]).val
-    (eR.hom ((equationQuotientIdealIso f J hfJ).inv
+    ((eR).hom ((equationQuotientIdealIso f J hfJ).inv
       (actualRRFrozenCorrectionFramedCoefficient
         C hregular hdim hSmooth w P A hConnected p hp j k hk W hWG hqW hW)))
 
@@ -296,9 +296,9 @@ def actualRRFrozenCorrectionFramedPointCoefficient : ℂ :=
 /-- The same signed frame evaluation for an arbitrary class in the fixed
 original Q coefficient. Only the particular corrected class is used below. -/
 def actualRRFrozenFramePointEvaluation
-    (ξ : Ext S.X₁ (ModuleCat.of B B) C.codimension) : ℂ :=
+    (ξ : Ext (S).X₁ (ModuleCat.of B B) C.codimension) : ℂ :=
   Scheme.stalkClosedPointTo (q[j]).val
-    (eR.hom ((equationQuotientIdealIso f J hfJ).inv
+    ((eR).hom ((equationQuotientIdealIso f J hfJ).inv
       (framedEquationExtCoordinate f hf J hfJ
         (actualRRFrozenCorrectionSourceFrame
           C hregular hdim hSmooth w P A hConnected p hp j k hk W hWG hqW hW)
@@ -311,7 +311,7 @@ theorem actualRRFrozenFramePointEvaluation_corrected :
       actualRRFrozenCorrectionFramedPointCoefficient
         C hregular hdim hSmooth w P A hConnected p hp j k hk W hWG hqW hW := rfl
 
-private def frozenCartierMiddleSourceFrame : S.X₂ ≅ ModuleCat.of B (B ⧸ J) :=
+private def frozenCartierMiddleSourceFrame : (S).X₂ ≅ ModuleCat.of B (B ⧸ J) :=
   e₂ ≪≫ equationQuotientIdealIso f J hfJ
 
 local notation "qF" => actualRRFrozenCorrectionSourceFrame
@@ -320,7 +320,7 @@ local notation "pF" => frozenCartierMiddleSourceFrame
   C hregular hdim hSmooth w P A hConnected p hp j k hk W hWG hqW hW
 
 private theorem frozenCartierSourceFrame_inclusion :
-    S.f ≫ pF.hom = qF.hom ≫ (t • 𝟙 (ModuleCat.of B (B ⧸ J))) := by
+    (S).f ≫ (pF).hom = (qF).hom ≫ (t • 𝟙 (ModuleCat.of B (B ⧸ J))) := by
   dsimp only [frozenCartierMiddleSourceFrame, actualRRFrozenCorrectionSourceFrame,
     Iso.trans_hom]
   rw [← Category.assoc, frozenCartierRow_frame_first, Category.assoc]
@@ -332,13 +332,13 @@ private theorem frozenCartierSourceFrame_inclusion :
 /-- Source multiplication by the actual Cartier parameter remains that
 same scalar under the already accepted genuine framed-Ext equivalence. -/
 private theorem frozenCartierFrame_precomp
-    (ζ : Ext S.X₂ (ModuleCat.of B B) C.codimension) :
+    (ζ : Ext (S).X₂ (ModuleCat.of B B) C.codimension) :
     framedExtEquiv J qF (Iso.refl (ModuleCat.of B B)) C.codimension
-        ((Ext.mk₀ S.f).comp ζ (zero_add _)) =
+        ((Ext.mk₀ (S).f).comp ζ (zero_add _)) =
       t • framedExtEquiv J pF (Iso.refl (ModuleCat.of B B)) C.codimension ζ := by
   have h := framedExtEquiv_naturality J pF qF
     (Iso.refl (ModuleCat.of B B)) (Iso.refl (ModuleCat.of B B))
-    S.f (𝟙 _) (t • 𝟙 (ModuleCat.of B (B ⧸ J))) (𝟙 _)
+    (S).f (𝟙 _) (t • 𝟙 (ModuleCat.of B (B ⧸ J))) (𝟙 _)
     (frozenCartierSourceFrame_inclusion
       C hregular hdim hSmooth w P A hConnected p hp j k hk W hWG hqW hW)
     (by simp) C.codimension ζ
@@ -357,8 +357,8 @@ private theorem frozenCartierParameter_point_zero :
 same scalar evaluation. This exposes the ring map before using the quotient
 scalar action on top Ext. -/
 private theorem frozenCartierOldFrame_quotient (a : B ⧸ J) :
-    eR.hom ((equationQuotientIdealIso f J hfJ).inv a) =
-      ρ.quotientKerEquivOfSurjective (iσ.stalkMap_surjective xj) a := by
+    (eR).hom ((equationQuotientIdealIso f J hfJ).inv a) =
+      (ρ).quotientKerEquivOfSurjective ((iσ).stalkMap_surjective xj) a := by
   obtain ⟨b,rfl⟩ := Ideal.Quotient.mk_surjective a
   simp [actualRRFrozenCartierOldQuotientIso,
     rowCoordinateCorrection% frozenCorrectionOldQuotientIso,
@@ -368,8 +368,8 @@ private theorem frozenCartierOldFrame_quotient (a : B ⧸ J) :
 AFTER the genuine supported-point evaluation. We do not claim that the
 Ext boundary itself is injective. -/
 theorem actualRRFrozenFramePointEvaluation_extBoundary_zero
-    (ξ : Ext S.X₁ (ModuleCat.of B B) C.codimension)
-    (hξ : hS.extClass.comp ξ (Nat.add_comm 1 C.codimension) = 0) :
+    (ξ : Ext (S).X₁ (ModuleCat.of B B) C.codimension)
+    (hξ : (hS).extClass.comp ξ (Nat.add_comm 1 C.codimension) = 0) :
     actualRRFrozenFramePointEvaluation
       C hregular hdim hSmooth w P A hConnected p hp j k hk W hWG hqW hW ξ = 0 := by
   letI := quotientExtModule J (ModuleCat.of B B) C.codimension
@@ -382,7 +382,7 @@ theorem actualRRFrozenFramePointEvaluation_extBoundary_zero
   -- as B-linear before descending the actual quotient scalar action.
   rw [← quotientExt_mk_smul, map_smul]
   change (Scheme.stalkClosedPointTo (q[j]).val).hom
-    (eR.hom ((equationQuotientIdealIso f J hfJ).inv
+    ((eR).hom ((equationQuotientIdealIso f J hfJ).inv
       ((Ideal.Quotient.mk J t) * _))) = 0
   rw [frozenCartierOldFrame_quotient, map_mul, map_mul,
     RingHom.quotientKerEquivOfSurjective_apply_mk,
@@ -392,9 +392,9 @@ theorem actualRRFrozenFramePointEvaluation_extBoundary_zero
 /-- Equal actual Cartier boundaries give equal literal point coordinates.
 This is the one finite-boundary application needed for the corrected cycle. -/
 theorem actualRRFrozenFramePointEvaluation_eq_of_boundary_eq
-    (ξ ζ : Ext S.X₁ (ModuleCat.of B B) C.codimension)
-    (hξζ : hS.extClass.comp ξ (Nat.add_comm 1 C.codimension) =
-      hS.extClass.comp ζ (Nat.add_comm 1 C.codimension)) :
+    (ξ ζ : Ext (S).X₁ (ModuleCat.of B B) C.codimension)
+    (hξζ : (hS).extClass.comp ξ (Nat.add_comm 1 C.codimension) =
+      (hS).extClass.comp ζ (Nat.add_comm 1 C.codimension)) :
     actualRRFrozenFramePointEvaluation
       C hregular hdim hSmooth w P A hConnected p hp j k hk W hWG hqW hW ξ =
     actualRRFrozenFramePointEvaluation

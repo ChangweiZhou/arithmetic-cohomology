@@ -222,8 +222,8 @@ local notation "f" => (Scheme.Modules.pushforward C.embedding).map u
 local notation "c" => (C.codimension : ℤ)
 local notation "Q" => commonTwistPolyData R C.dimension F G f C.dimension_pos
 local notation "Qσ" => (cartierCoefficientData% originalPointCommonPolyData) C E σ
-local instance : F.IsFinitePresentation := s3bArithmeticSource_isFinitePresentation C I hI
-local instance : G.IsFinitePresentation := s3bArithmeticSource_isFinitePresentation C O hO
+local instance : (F).IsFinitePresentation := s3bArithmeticSource_isFinitePresentation C I hI
+local instance : (G).IsFinitePresentation := s3bArithmeticSource_isFinitePresentation C O hO
 local instance : Algebra R ℂ := (σ.comp (algebraMap R K)).toAlgebra
 local instance : IsScalarTower R K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
 attribute [local instance] coordinateAlgebra
@@ -257,14 +257,14 @@ def originalCartierCommonDualCoefficients (k : ℤ) :
   letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
   letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
  
-  cartierCoefficientTerm Q.dual k
+  cartierCoefficientTerm (Q).dual k
 
 /-- Pure coefficient extension of the original finite ideal source lift. -/
 def originalCartierFinitePrimalTermComplex :
     letI : Algebra K ℂ := σ.toAlgebra
     letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
     letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
-    (ℂ ⊗[K] (K ⊗[R] M.P1)) →ₗ[ℂ]
+    (ℂ ⊗[K] (K ⊗[R] (M).P1)) →ₗ[ℂ]
       (totT ℂ C.dimension Qσ (allSlots Qσ) (allSlots_ok Qσ)).X 1 :=
   letI : Algebra K ℂ := σ.toAlgebra
   letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
@@ -279,7 +279,7 @@ def originalCartierFiniteDualTermComplex :
     letI : Algebra K ℂ := σ.toAlgebra
     letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
     letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
-    (ℂ ⊗[K] (K ⊗[R] N.P0)) →ₗ[ℂ]
+    (ℂ ⊗[K] (K ⊗[R] (N).P0)) →ₗ[ℂ]
       (totG ℂ C.dimension Qσ (allSlots Qσ) (allSlots_ok Qσ)).X c :=
   letI : Algebra K ℂ := σ.toAlgebra
   letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
@@ -292,14 +292,14 @@ def originalCartierFiniteDualTermComplex :
 /-- Both scalar extensions preserve the literal all-column finite residue
 sum, with no abstract duality or scalar-normalization input. -/
 theorem originalCartierFiniteTrace_complex_evaluation
-    (y : ℂ ⊗[K] (K ⊗[R] N.P0)) (x : ℂ ⊗[K] (K ⊗[R] M.P1)) :
+    (y : ℂ ⊗[K] (K ⊗[R] (N).P0)) (x : ℂ ⊗[K] (K ⊗[R] (M).P1)) :
     letI : Algebra K ℂ := σ.toAlgebra
     letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
     letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     localTotPairing Qσ c
       (originalCartierFiniteDualTermComplex C E σ y).val
       (originalCartierFinitePrimalTermComplex C E σ x).val =
-    originalComplexDualTerm σ M.P1
+    originalComplexDualTerm σ (M).P1
       ((originalComplexConeHom (K := K) (originalCartierFiniteTrace C E)).f0 y) x := by
   letI : Algebra K ℂ := σ.toAlgebra
   letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
@@ -339,8 +339,8 @@ theorem originalCartierFiniteTrace_complex_evaluation
 /-- The original S6 PA1 value is the SAME common all-column pairing of
 these actual scalar-extended finite-model representatives. -/
 theorem originalCartierCommonTrace_pointPairing1
-    (y : TwoTermH0 (complexDifferential (K := K) N.d))
-    (x : ℂ ⊗[K] (K ⊗[R] M.P1)) :
+    (y : TwoTermH0 (complexDifferential (K := K) (N).d))
+    (x : ℂ ⊗[K] (K ⊗[R] (M).P1)) :
     letI : Algebra K ℂ := σ.toAlgebra
     letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
     letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)

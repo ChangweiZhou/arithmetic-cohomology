@@ -59,7 +59,7 @@ variable {K : Type} [Field K] [NumberField K]
 
 local notation "C₀" => C.toProjectiveFlatRelativeCurve
 local notation "E" => (atlasStalkLines% actualRRHorizontalCartier) C₀ hregular hdim p hp
-local instance : IsIntegral E.D := (atlasStalkLines% actualRRPrimeClosure_isIntegral) C₀ p
+local instance : IsIntegral (E).D := (atlasStalkLines% actualRRPrimeClosure_isIntegral) C₀ p
 variable (j : Fin (primeHorizontalOrderedPoints (C.toProjectiveFlatRelativeCurve) ((atlasStalkLines% actualRRHorizontalCartier) (C.toProjectiveFlatRelativeCurve) hregular hdim p hp) w.embedding).length)
 local notation "qj" => (atlasStalkOrdered% actualRRHorizontalOrderedPoint)
   C₀ hregular hdim p hp w.embedding j
@@ -68,9 +68,9 @@ local notation "Pσ" => complexProjectiveAmbient C₀ w.embedding
 local notation "P₀" => ArithCoh.Projective.space (𝓞 K) C.dimension
 local notation "iσ" => complexFibreProjectiveEmbedding C₀ w.embedding
 local notation "πσ" => complexProjectiveAmbientProjection C₀ w.embedding
-local notation "xj" => qj.val (IsLocalRing.closedPoint (CommRingCat.of ℂ))
+local notation "xj" => (qj).val (IsLocalRing.closedPoint (CommRingCat.of ℂ))
 local notation "yj" => iσ xj
-local notation "B" => Pσ.presheaf.stalk yj
+local notation "B" => (Pσ).presheaf.stalk yj
 
 variable (k : C.regularImmersion.ι)
   (hk : (complexProjectiveAmbientProjection (C.toProjectiveFlatRelativeCurve) w.embedding) ((complexFibreProjectiveEmbedding (C.toProjectiveFlatRelativeCurve) w.embedding) (((atlasStalkOrdered% actualRRHorizontalOrderedPoint)
@@ -86,7 +86,7 @@ local notation "φ" => actualRRFrozenOriginalAtlasStalkMapAt C hregular hdim w p
 local notation "f₀" => actualRRFrozenOriginalAtlasEquationsAt C hregular hdim w p hp j k hk
 local notation "f" => actualRRFrozenOriginalStalkEquationsAt C hregular hdim w p hp j k hk
 local notation "I₀" => C.regularImmersion.ideal k
-local notation "J" => RingHom.ker (iσ.stalkMap xj).hom
+local notation "J" => RingHom.ker ((iσ).stalkMap xj).hom
 
 attribute [local instance] coordinateAlgebra
 local instance : Algebra K ℂ := w.embedding.toAlgebra
@@ -98,9 +98,9 @@ local instance : Algebra.IsSeparable K (primeHorizontalGenericField C₀ E) :=
 local notation "j₀" => actualRRFrozenOriginalPointIndex C hregular hdim w p hp j
 local notation "T" => (correction36% originalPointAffineRing) C
 local notation "θ" => actualRRFrozenPointChartStalkMap C hregular hdim w p hp j
-local notation "ρ" => (iσ.stalkMap xj).hom
-local notation "A" => Xσ.presheaf.stalk xj
-local instance : Algebra B A := ρ.toAlgebra
+local notation "ρ" => ((iσ).stalkMap xj).hom
+local notation "A" => (Xσ).presheaf.stalk xj
+local instance : Algebra B A := (ρ).toAlgebra
 local notation "ι₀" => (correction36% originalPointAffineScalar) C E w.embedding j₀
 local notation "FS" => ModuleCat.extendScalars θ
 local notation "Pₐ" => (correction36% originalPointAffineSourceResolution) C E w.embedding j₀
@@ -116,27 +116,27 @@ local notation "S₀" => Γ(C.X,C.embedding ⁻¹ᵁ ArithCoh.Projective.standar
 open ArithCoh.Projective ArithCoh.PNSerre
 local notation "i₀" => (correction36% originalPointChart) C E w.embedding j₀
 local notation "V₀" => standardOpen (𝓞 K) C.dimension i₀
-local notation "GI" => (Scheme.Modules.pushforward C.embedding).obj (immersionIdealSheaf E.ι)
+local notation "GI" => (Scheme.Modules.pushforward C.embedding).obj (immersionIdealSheaf (E).ι)
 local notation "GO" => (Scheme.Modules.pushforward C.embedding).obj
   (SheafOfModules.unit C.X.ringCatSheaf)
-local notation "ιI" => (Scheme.Modules.pushforward C.embedding).map (immersionIdealInclusion E.ι)
-local instance : GI.IsFinitePresentation :=
-  s3bArithmeticSource_isFinitePresentation C _ E.cartier
-local instance : GO.IsFinitePresentation :=
+local notation "ιI" => (Scheme.Modules.pushforward C.embedding).map (immersionIdealInclusion (E).ι)
+local instance : (GI).IsFinitePresentation :=
+  s3bArithmeticSource_isFinitePresentation C _ (E).cartier
+local instance : (GO).IsFinitePresentation :=
   s3bArithmeticSource_isFinitePresentation C _ (locallyRankOne_unit C.X)
 local notation "QA" => commonTwistSectionResolution (𝓞 K) C.dimension GI GO ιI
   V₀ (standardOpen_isAffine (𝓞 K) C.dimension i₀) i₀ le_rfl
 local notation "Q" => actualRRFrozenCorrectionQ C hregular hdim w p hp j
 local notation "DQ" => commonTwistDualSheafComplex (𝓞 K) C.dimension GI GO ιI
-local notation "Ev" => SheafOfModules.evaluation P₀.ringCatSheaf (Opposite.op V₀)
+local notation "Ev" => SheafOfModules.evaluation (P₀).ringCatSheaf (Opposite.op V₀)
 local notation "FT" => ModuleCat.extendScalars ι₀
 local notation "EB" => ((FT ⋙ FS).mapHomologicalComplex (ComplexShape.up ℕ)).obj
-  ((Ev.mapHomologicalComplex (ComplexShape.up ℕ)).obj DQ)
-local notation "HQ" => Q.complex.linearYonedaObj B (ModuleCat.of B B)
+  (((Ev).mapHomologicalComplex (ComplexShape.up ℕ)).obj DQ)
+local notation "HQ" => (Q).complex.linearYonedaObj B (ModuleCat.of B B)
 local notation "ωFrame" => omegaCoefficientFrame (𝓞 K) C.dimension V₀ i₀ le_rfl
 
-local instance : Algebra R₀ T := ι₀.toAlgebra
-local instance : Algebra T B := θ.toAlgebra
+local instance : Algebra R₀ T := (ι₀).toAlgebra
+local instance : Algebra T B := (θ).toAlgebra
 
 
 
@@ -147,14 +147,14 @@ local notation "ψ" => actualRRFrozenOriginalSerreAffineStalkMap C hregular hdim
 local notation "hψ" => actualRRFrozenOriginalSerreAffineStalkMap_flat C hregular hdim w p hp j k hk
 local notation "FB" => ModuleCat.extendScalars ψ
 local notation "QV" => commonTwistSectionResolution (𝓞 K) C.dimension GI GO ιI
-  V d.affine i₀ hVU
+  V (d).affine i₀ hVU
 local notation "δM" => actualRRFrozenOriginalSerreSourceBaseChange C hregular hdim w p hp j k hk
 local notation "δW" => actualRRFrozenOriginalSerreOmegaBaseChange C hregular hdim w p hp j k hk
 local notation "term[" n "]" => commonTwistTerm (𝓞 K) C.dimension GI GO ιI n
 local notation "dual[" n "]" => commonTwistDualSheafTerm (𝓞 K) C.dimension GI GO ιI n
 
-private instance (n : ℕ) : ((term[n]).restrict d.affine.fromSpec).IsQuasicoherent :=
-  ArithCoh.TwistGeneration.restrict_isQuasicoherent (term[n]) d.affine.fromSpec
+private instance (n : ℕ) : ((term[n]).restrict (d).affine.fromSpec).IsQuasicoherent :=
+  ArithCoh.TwistGeneration.restrict_isQuasicoherent (term[n]) (d).affine.fromSpec
 private instance (n : ℕ) : ((term[n]).restrict
     (standardOpen_isAffine (𝓞 K) C.dimension i₀).fromSpec).IsQuasicoherent :=
   ArithCoh.TwistGeneration.restrict_isQuasicoherent (term[n])
@@ -162,13 +162,13 @@ private instance (n : ℕ) : ((term[n]).restrict
 
 /-- The original section comparison in every resolution column. -/
 def originalCartierRefinedCommonResolutionTerm (n : ℕ) :
-    FB.obj (QV.complex.X n) ≅ Q.complex.X n :=
+    (FB).obj ((QV).complex.X n) ≅ (Q).complex.X n :=
   actualRRFrozenOriginalSerreSectionsBaseChange C hregular hdim w p hp j k hk (term[n])
 
 /-- The actual differential commutation is the already constructed
 naturality for its literal original sheaf arrow. -/
 def originalCartierRefinedCommonResolutionMap :
-    (affineResolutionExtendScalars ψ hψ QV).complex ⟶ Q.complex where
+    (affineResolutionExtendScalars ψ hψ QV).complex ⟶ (Q).complex where
   f n := (originalCartierRefinedCommonResolutionTerm C hregular hdim w p hp j k hk n).hom
   comm' n m hnm := by
     change m+1=n at hnm
@@ -183,7 +183,7 @@ def originalCartierRefinedCommonResolutionMap :
 /-- The SAME source map, not merely an arbitrary resolution lift. -/
 theorem originalCartierRefinedCommonResolutionMap_augmentation :
     (originalCartierRefinedCommonResolutionMap C hregular hdim w p hp j k hk).f 0 ≫
-      Q.π.f 0 = FB.map (QV.π.f 0) ≫ δM.hom := by
+      (Q).π.f 0 = (FB).map ((QV).π.f 0) ≫ (δM).hom := by
   simpa only [originalCartierRefinedCommonResolutionMap,
     originalCartierRefinedCommonResolutionTerm,actualRRFrozenOriginalSerreSourceBaseChange,
     commonTwistSectionResolution,commonTwistSectionAugmentation_f_zero,
@@ -193,12 +193,12 @@ theorem originalCartierRefinedCommonResolutionMap_augmentation :
       (commonTwistAugmentation (𝓞 K) C.dimension GI GO ιI)).symm
 
 private def frozenCommonRestrictedHom (n : ℕ) (z : Γ(dual[n],V₀)) :
-    QV.complex.X n ⟶ ModuleCat.of Γ(P₀,V) Γ(omegaPN (𝓞 K) C.dimension,V) :=
+    (QV).complex.X n ⟶ ModuleCat.of Γ(P₀,V) Γ(omegaPN (𝓞 K) C.dimension,V) :=
   commonTwistDualSheafHomEquiv (𝓞 K) C.dimension GI GO ιI V i₀ hVU n
     ((dual[n]).presheaf.map (homOfLE hVU).op z)
 
 private def frozenCommonOriginalStalkHom (n : ℕ) (z : Γ(dual[n],V₀)) :
-    Q.complex.X n ⟶ ModuleCat.of B B :=
+    (Q).complex.X n ⟶ ModuleCat.of B B :=
   originalCartierCommonStalkHomTerm C hregular hdim w p hp j n
     ((1:B) ⊗ₜ[T] ((1:T) ⊗ₜ[R₀] z))
 
@@ -207,7 +207,7 @@ arguments. No compatibility assumption is inserted in the Ext application. -/
 theorem originalCartierRefinedCommonHom_terminal (n : ℕ) (z : Γ(dual[n],V₀)) :
     (originalCartierRefinedCommonResolutionMap C hregular hdim w p hp j k hk).f n ≫
       frozenCommonOriginalStalkHom C hregular hdim w p hp j n z =
-    FB.map (frozenCommonRestrictedHom C hregular hdim w p hp j k hk n z) ≫ δW.hom := by
+    (FB).map (frozenCommonRestrictedHom C hregular hdim w p hp j k hk n z) ≫ (δW).hom := by
   let e := originalCartierRefinedCommonResolutionTerm C hregular hdim w p hp j k hk n
   apply (cancel_epi e.inv).1
   change e.inv ≫ e.hom ≫ _ = _
@@ -237,7 +237,7 @@ private theorem frozenCommonRestrictedHom_closed
     (z : Γ(dual[C.codimension],V₀))
     (hz : (commonTwistDualSheafDifferential (𝓞 K) C.dimension GI GO ιI
       C.codimension).app V₀ z = 0) :
-    QV.complex.d (C.codimension+1) C.codimension ≫
+    (QV).complex.d (C.codimension+1) C.codimension ≫
       frozenCommonRestrictedHom C hregular hdim w p hp j k hk C.codimension z = 0 := by
   have hr := (commonTwistDualSheafDifferential (𝓞 K) C.dimension GI GO ιI
     C.codimension).val.naturality (homOfLE hVU).op
@@ -255,19 +255,19 @@ private theorem frozenCommonOriginalStalkHom_closed
     (z : Γ(dual[C.codimension],V₀))
     (hz : (commonTwistDualSheafDifferential (𝓞 K) C.dimension GI GO ιI
       C.codimension).app V₀ z = 0) :
-    Q.complex.d (C.codimension+1) C.codimension ≫
+    (Q).complex.d (C.codimension+1) C.codimension ≫
       frozenCommonOriginalStalkHom C hregular hdim w p hp j C.codimension z = 0 := by
   let e := originalCartierCommonStalkHomIso C hregular hdim w p hp j
-  let zB : EB.X C.codimension := (1:B) ⊗ₜ[T] ((1:T) ⊗ₜ[R₀] z)
-  have hzB : EB.d C.codimension (C.codimension+1) zB = 0 := by
-    change (FS.map (FT.map (s3bAffineSectionMap V₀
+  let zB : (EB).X C.codimension := (1:B) ⊗ₜ[T] ((1:T) ⊗ₜ[R₀] z)
+  have hzB : (EB).d C.codimension (C.codimension+1) zB = 0 := by
+    change ((FS).map ((FT).map (s3bAffineSectionMap V₀
       (commonTwistDualSheafDifferential (𝓞 K) C.dimension GI GO ιI C.codimension))))
       ((1:B) ⊗ₜ[T] ((1:T) ⊗ₜ[R₀] z)) = 0
     simp only [ModuleCat.ExtendScalars.map_tmul,s3bAffineSectionMap_apply,hz,
       TensorProduct.tmul_zero]
   have he := congrArg (fun m => m zB) (e.hom.comm C.codimension (C.codimension+1))
-  change (HQ.d C.codimension (C.codimension+1)) (e.hom.f C.codimension zB) =
-      e.hom.f (C.codimension+1) (EB.d C.codimension (C.codimension+1) zB) at he
+  change ((HQ).d C.codimension (C.codimension+1)) (e.hom.f C.codimension zB) =
+      e.hom.f (C.codimension+1) ((EB).d C.codimension (C.codimension+1) zB) at he
   rw [hzB,map_zero] at he
   exact he
 
@@ -278,19 +278,19 @@ theorem originalCartierCommonStalkExt_restricted_cycle
     (z : Γ(dual[C.codimension],V₀))
     (hz : (commonTwistDualSheafDifferential (𝓞 K) C.dimension GI GO ιI
       C.codimension).app V₀ z = 0) :
-    Q.extMk (frozenCommonOriginalStalkHom C hregular hdim w p hp j C.codimension z)
+    (Q).extMk (frozenCommonOriginalStalkHom C hregular hdim w p hp j C.codimension z)
       (C.codimension+1) rfl
       (frozenCommonOriginalStalkHom_closed C hregular hdim w p hp j z hz) =
     extOfBaseChangeIsos ψ hψ δM δW C.codimension
-      (QV.extMk
+      ((QV).extMk
         (frozenCommonRestrictedHom C hregular hdim w p hp j k hk C.codimension z)
         (C.codimension+1) rfl
         (frozenCommonRestrictedHom_closed C hregular hdim w p hp j k hk z hz)) := by
   apply extOfBaseChangeIsos_eq_of_square ψ hψ δM δW
-  exact equationExtExtendScalars_extMk_naturality ψ hψ QV Q δM.hom
+  exact equationExtExtendScalars_extMk_naturality ψ hψ QV Q (δM).hom
     (originalCartierRefinedCommonResolutionMap C hregular hdim w p hp j k hk)
     (originalCartierRefinedCommonResolutionMap_augmentation C hregular hdim w p hp j k hk)
-    δW.hom
+    (δW).hom
     (frozenCommonRestrictedHom C hregular hdim w p hp j k hk C.codimension z)
     (frozenCommonOriginalStalkHom C hregular hdim w p hp j C.codimension z)
     (frozenCommonRestrictedHom_closed C hregular hdim w p hp j k hk z hz)
@@ -299,7 +299,7 @@ theorem originalCartierCommonStalkExt_restricted_cycle
       C.codimension z)
 
 
-local notation "DU" => (Ev.mapHomologicalComplex (ComplexShape.up ℕ)).obj DQ
+local notation "DU" => ((Ev).mapHomologicalComplex (ComplexShape.up ℕ)).obj DQ
 
 private instance : PreservesFiniteLimits FT :=
   ModuleCat.preservesFiniteLimits_extendScalars_of_flat
@@ -312,16 +312,16 @@ private instance : PreservesFiniteLimits FS :=
 def originalCartierCommonSectionCycleClass
     (z : Γ(dual[C.codimension],V₀))
     (hz : (commonTwistDualSheafDifferential (𝓞 K) C.dimension GI GO ιI
-      C.codimension).app V₀ z = 0) : DU.homology C.codimension :=
-  DU.homologyπ C.codimension
-    ((DU.sc C.codimension).moduleCatCyclesIso.inv ⟨z,hz⟩)
+      C.codimension).app V₀ z = 0) : (DU).homology C.codimension :=
+  (DU).homologyπ C.codimension
+    (((DU).sc C.codimension).moduleCatCyclesIso.inv ⟨z,hz⟩)
 
 /-- Scalar extension of that SAME class through the original flat maps. -/
 def originalCartierCommonExtendedCycleClass
     (z : Γ(dual[C.codimension],V₀))
     (hz : (commonTwistDualSheafDifferential (𝓞 K) C.dimension GI GO ιI
-      C.codimension).app V₀ z = 0) : EB.homology C.codimension :=
-  ((DU.sc C.codimension).mapHomologyIso (FT ⋙ FS)).inv
+      C.codimension).app V₀ z = 0) : (EB).homology C.codimension :=
+  (((DU).sc C.codimension).mapHomologyIso (FT ⋙ FS)).inv
     ((1:B) ⊗ₜ[T] ((1:T) ⊗ₜ[R₀]
       originalCartierCommonSectionCycleClass C hregular hdim w p hp j z hz))
 
@@ -335,10 +335,10 @@ theorem originalCartierCommonExtendedCycleClass_hom
     homologyMap (originalCartierCommonStalkHomIso C hregular hdim w p hp j).hom
       C.codimension
       (originalCartierCommonExtendedCycleClass C hregular hdim w p hp j z hz) =
-    Q.linearYonedaHomologyClass
+    (Q).linearYonedaHomologyClass
       (frozenCommonOriginalStalkHom C hregular hdim w p hp j C.codimension z)
       (frozenCommonOriginalStalkHom_closed C hregular hdim w p hp j z hz) := by
-  let S := DU.sc C.codimension
+  let S := (DU).sc C.codimension
   let m := S.moduleCatLeftHomologyData
   let mB := m.map (FT ⋙ FS)
   let v : m.K := ⟨z,hz⟩
@@ -347,7 +347,7 @@ theorem originalCartierCommonExtendedCycleClass_hom
   let φ := (shortComplexFunctor (ModuleCat B) (ComplexShape.up ℕ)
     C.codimension).map e.hom
   have hclass : originalCartierCommonExtendedCycleClass C hregular hdim w p hp j z hz =
-      (EB.sc C.codimension).homologyπ (mB.cyclesIso.inv vB) := by
+      ((EB).sc C.codimension).homologyπ (mB.cyclesIso.inv vB) := by
     unfold originalCartierCommonExtendedCycleClass originalCartierCommonSectionCycleClass
     rw [ShortComplex.LeftHomologyData.mapHomologyIso_eq (S := S) m (FT ⋙ FS)]
     change mB.homologyIso.inv
@@ -363,20 +363,20 @@ theorem originalCartierCommonExtendedCycleClass_hom
     change (mB.π ≫ mB.homologyIso.inv) vB = _
     rw [mB.π_comp_homologyIso_inv]
     rfl
-  rw [hclass,Q.linearYonedaHomologyClass_eq]
-  change ((EB.sc C.codimension).homologyπ ≫ ShortComplex.homologyMap φ)
+  rw [hclass,(Q).linearYonedaHomologyClass_eq]
+  change (((EB).sc C.codimension).homologyπ ≫ ShortComplex.homologyMap φ)
       (mB.cyclesIso.inv vB) = _
   rw [ShortComplex.homologyπ_naturality]
   congr 1
-  apply (ModuleCat.mono_iff_injective ((HQ.sc C.codimension).iCycles)).mp inferInstance
+  apply (ModuleCat.mono_iff_injective (((HQ).sc C.codimension).iCycles)).mp inferInstance
   have hc := congrArg (fun f => f (mB.cyclesIso.inv vB))
     (ShortComplex.cyclesMap_i φ)
   have hm := congrArg (fun f => f vB) mB.cyclesIso_inv_comp_iCycles
   have hq := congrArg (fun f => f
-      (Q.linearYonedaCocycle
+      ((Q).linearYonedaCocycle
         (frozenCommonOriginalStalkHom C hregular hdim w p hp j C.codimension z)
         (frozenCommonOriginalStalkHom_closed C hregular hdim w p hp j z hz)))
-    (HQ.sc C.codimension).moduleCatCyclesIso_inv_iCycles
+    ((HQ).sc C.codimension).moduleCatCyclesIso_inv_iCycles
   simp only [ModuleCat.comp_apply] at hc hm hq
   rw [hc,hm,hq]
   change e.hom.f C.codimension
@@ -393,28 +393,28 @@ theorem originalCartierCommonStalkExt_extended_cycle
     originalCartierCommonStalkExt C hregular hdim w p hp j
       (originalCartierCommonExtendedCycleClass C hregular hdim w p hp j z hz) =
     extOfBaseChangeIsos ψ hψ δM δW C.codimension
-      (QV.extMk
+      ((QV).extMk
         (frozenCommonRestrictedHom C hregular hdim w p hp j k hk C.codimension z)
         (C.codimension+1) rfl
         (frozenCommonRestrictedHom_closed C hregular hdim w p hp j k hk z hz)) := by
-  change Q.homologyLinearYonedaEquivExt (ModuleCat.of B B) C.codimension
+  change (Q).homologyLinearYonedaEquivExt (ModuleCat.of B B) C.codimension
     (homologyMap (originalCartierCommonStalkHomIso C hregular hdim w p hp j).hom
       C.codimension _) = _
   rw [originalCartierCommonExtendedCycleClass_hom,
-    Q.homologyLinearYonedaEquivExt_class]
+    (Q).homologyLinearYonedaEquivExt_class]
   exact originalCartierCommonStalkExt_restricted_cycle
     C hregular hdim w p hp j k hk z hz
 
 
-local notation "EvV" => SheafOfModules.evaluation P₀.ringCatSheaf (Opposite.op V)
-local notation "DV" => (EvV.mapHomologicalComplex (ComplexShape.up ℕ)).obj DQ
+local notation "EvV" => SheafOfModules.evaluation (P₀).ringCatSheaf (Opposite.op V)
+local notation "DV" => ((EvV).mapHomologicalComplex (ComplexShape.up ℕ)).obj DQ
 
 /-- The literal restriction of the same closed section. -/
 def originalCartierCommonRestrictedCycleClass
     (z : Γ(dual[C.codimension],V₀))
     (hz : (commonTwistDualSheafDifferential (𝓞 K) C.dimension GI GO ιI
-      C.codimension).app V₀ z = 0) : DV.homology C.codimension :=
-  DV.homologyπ C.codimension ((DV.sc C.codimension).moduleCatCyclesIso.inv
+      C.codimension).app V₀ z = 0) : (DV).homology C.codimension :=
+  (DV).homologyπ C.codimension (((DV).sc C.codimension).moduleCatCyclesIso.inv
     ⟨(dual[C.codimension]).presheaf.map (homOfLE hVU).op z,by
       have hn := congrArg (fun f => f z)
         ((commonTwistDualSheafDifferential (𝓞 K) C.dimension GI GO ιI
@@ -427,25 +427,25 @@ theorem originalCartierCommonRestrictedCycleClass_ext
     (z : Γ(dual[C.codimension],V₀))
     (hz : (commonTwistDualSheafDifferential (𝓞 K) C.dimension GI GO ιI
       C.codimension).app V₀ z = 0) :
-    commonTwistDualSectionExtEquiv (𝓞 K) C.dimension GI GO ιI V d.affine
+    commonTwistDualSectionExtEquiv (𝓞 K) C.dimension GI GO ιI V (d).affine
       i₀ hVU C.codimension
       (originalCartierCommonRestrictedCycleClass C hregular hdim w p hp j k hk z hz) =
-    QV.extMk
+    (QV).extMk
       (frozenCommonRestrictedHom C hregular hdim w p hp j k hk C.codimension z)
       (C.codimension+1) rfl
       (frozenCommonRestrictedHom_closed C hregular hdim w p hp j k hk z hz) := by
   let e := commonTwistDualSheafEvaluationIso (𝓞 K) C.dimension GI GO ιI V i₀ hVU
   let φ := (shortComplexFunctor (ModuleCat Γ(P₀,V)) (ComplexShape.up ℕ)
     C.codimension).map e.hom
-  change QV.homologyLinearYonedaEquivExt _ C.codimension
-    (ShortComplex.homologyMap φ ((DV.sc C.codimension).homologyπ _)) = _
+  change (QV).homologyLinearYonedaEquivExt _ C.codimension
+    (ShortComplex.homologyMap φ (((DV).sc C.codimension).homologyπ _)) = _
   rw [← ModuleCat.comp_apply,ShortComplex.homologyπ_naturality,ModuleCat.comp_apply]
   have hc : ShortComplex.cyclesMap φ
-      ((DV.sc C.codimension).moduleCatCyclesIso.inv
+      (((DV).sc C.codimension).moduleCatCyclesIso.inv
         ⟨(dual[C.codimension]).presheaf.map (homOfLE hVU).op z, _⟩) =
-      ((QV.complex.linearYonedaObj Γ(P₀,V) (ModuleCat.of Γ(P₀,V)
+      (((QV).complex.linearYonedaObj Γ(P₀,V) (ModuleCat.of Γ(P₀,V)
         Γ(omegaPN (𝓞 K) C.dimension,V))).sc C.codimension).moduleCatCyclesIso.inv
-          (QV.linearYonedaCocycle
+          ((QV).linearYonedaCocycle
             (frozenCommonRestrictedHom C hregular hdim w p hp j k hk C.codimension z)
             (frozenCommonRestrictedHom_closed C hregular hdim w p hp j k hk z hz)) := by
     apply (ModuleCat.mono_iff_injective
@@ -455,7 +455,7 @@ theorem originalCartierCommonRestrictedCycleClass_ext
     simp only [ModuleCat.comp_apply,← ModuleCat.comp_apply,
       ShortComplex.moduleCatCyclesIso_inv_iCycles]
     rfl
-  rw [hc,← QV.linearYonedaHomologyClass_eq,QV.homologyLinearYonedaEquivExt_class]
+  rw [hc,← (QV).linearYonedaHomologyClass_eq,(QV).homologyLinearYonedaEquivExt_class]
 
 /-- The complete actual homology/base-change attachment, expressed using
 only the original common Ext equivalence on the actual refined affine. -/
@@ -466,7 +466,7 @@ theorem originalCartierCommonStalkExt_restricted_class
     originalCartierCommonStalkExt C hregular hdim w p hp j
       (originalCartierCommonExtendedCycleClass C hregular hdim w p hp j z hz) =
     extOfBaseChangeIsos ψ hψ δM δW C.codimension
-      (commonTwistDualSectionExtEquiv (𝓞 K) C.dimension GI GO ιI V d.affine
+      (commonTwistDualSectionExtEquiv (𝓞 K) C.dimension GI GO ιI V (d).affine
         i₀ hVU C.codimension
         (originalCartierCommonRestrictedCycleClass C hregular hdim w p hp j k hk z hz)) := by
   rw [originalCartierCommonRestrictedCycleClass_ext]

@@ -51,7 +51,7 @@ local notation "hx" => (powerChiLines% actualRRVerticalPlace_image) C p hp
 local notation "χO" => originalVerticalComponent_anyLine_eulerDimension C p v hx
   (SheafOfModules.unit (originalVerticalComponentScheme C p v hx).ringCatSheaf)
   (originalUnit_locallyRankOne _)
-local notation "logNv" => Real.log (Ideal.absNorm v.asIdeal : ℝ)
+local notation "logNv" => Real.log (Ideal.absNorm (v).asIdeal : ℝ)
 local notation "α" => actualRRNativePrimeRestrictionDegree C p hp hregular hdim p
 local notation "dN" => actualRRNativeRestrictionDegree C p hp N hN
 
@@ -221,7 +221,7 @@ theorem actualRRFixedVerticalWholeHeadHaarChi_increment :
       ((d p : ℝ) * (actualRRNativeRestrictionDegree C p hp Tail hTail : ℝ) +
         (d p : ℝ) * ((d p : ℝ) + 1) / 2 *
           (actualRRNativePrimeRestrictionDegree C p hp hregular hdim p : ℝ) +
-        (d p : ℝ) * (χO : ℝ)) * Real.log (Ideal.absNorm v.asIdeal : ℝ) := by
+        (d p : ℝ) * (χO : ℝ)) * Real.log (Ideal.absNorm (v).asIdeal : ℝ) := by
   have hn : (fun w => (actualRRFixedListNormPacket C hregular hdim hSmooth P A hConnected
       ν0 hν0 hν0pos d (p::ps) w).val) =
       actualRRVerticalIntegerTailNorm C hregular hdim p hp Tail hTail νTail (d p) := by
@@ -276,7 +276,7 @@ theorem actualRRFixedVerticalWholeHeadHaarChi_canonical :
           (actualRRNativePrimeRestrictionDegree (C₀) p hp hregular hdim p : ℝ) -
         (d p : ℝ) / 2 * ((powerChiNativeDivisor% actualRRNativeDivisorRestrictionDegree)
           (C₀) hregular hdim omega_rel p hp : ℝ)) *
-        Real.log (Ideal.absNorm v.asIdeal : ℝ) := by
+        Real.log (Ideal.absNorm (v).asIdeal : ℝ) := by
   rw [actualRRFixedVerticalWholeHeadHaarChi_increment]
   have hc := actualRRCanonicalNativeRestrictionDegree_add_prime
     C hregular hdim p hp omega_rel eOmega

@@ -272,7 +272,7 @@ variable
   (p : (greenResidueLines% actualRRPrime) (C.toProjectiveFlatRelativeCurve))
   (hp : (C.f p.1).asIdeal = ⊥)
 local notation "E" => (greenResidueLines% actualRRHorizontalCartier) C₀ hregular hdim p hp
-local instance : IsIntegral E.D := (greenResidueLines% actualRRPrimeClosure_isIntegral) C₀ p
+local instance : IsIntegral (E).D := (greenResidueLines% actualRRPrimeClosure_isIntegral) C₀ p
 local notation "I" => (greenResidueLines% actualRRPrimeNegative) C₀ p
 local notation "Pp" => (greenResidueLines% actualRRPrimePositive) C₀ hregular hdim p
 local notation "hPp" => (greenResidueLines% actualRRPrimePositive_locallyRankOne) C₀ hregular hdim p
@@ -306,7 +306,7 @@ variable (W : (complexFibre (C.toProjectiveFlatRelativeCurve) w.embedding).Opens
   (hqW : Set.range (q[j]).val ⊆ (W : Set (complexFibre (C.toProjectiveFlatRelativeCurve) w.embedding)))
 
 
-local notation "B" => Pσ.presheaf.stalk (iσ xj)
+local notation "B" => (Pσ).presheaf.stalk (iσ xj)
 local notation "f" => actualRRFrozenOriginalStalkEquationsAt C hregular hdim w p hp j k hk
 local notation "t" => actualRRFrozenGreenAmbientStalkLift
   C hregular hdim hSmooth w P A hConnected p hp j W hWG hqW
@@ -340,9 +340,9 @@ local notation "A[" hW "]" => actualRRFrozenPointEquationMatrixAt
 
 
 open CategoryTheory.Limits
-local notation "R" => Xσ.presheaf.stalk xj
-local notation "ρ" => (iσ.stalkMap xj).hom
-local instance : Algebra B R := ρ.toAlgebra
+local notation "R" => (Xσ).presheaf.stalk xj
+local notation "ρ" => ((iσ).stalkMap xj).hom
+local instance : Algebra B R := (ρ).toAlgebra
 local notation "Res" => ModuleCat.restrictScalars ρ
 local notation "J" => RingHom.ker ρ
 local notation "hf" => actualRRFrozenOriginalStalkEquationsAt_regular
@@ -365,8 +365,8 @@ local notation "qπ" => (q[j]).val ≫ complexFibreι C₀ w.embedding
 local notation "N" => arithmeticNormalDeterminant C
 local notation "O" => arithmeticAmbientCanonical C
 local notation "ω" => omegaAdj C
-local notation "Iinv" => lineInverse (immersionIdealSheaf E.ι) E.cartier
-local notation "SI" => arithmeticSerreTarget C (immersionIdealSheaf E.ι) E.cartier
+local notation "Iinv" => lineInverse (immersionIdealSheaf (E).ι) (E).cartier
+local notation "SI" => arithmeticSerreTarget C (immersionIdealSheaf (E).ι) (E).cartier
 local notation "Fibre[" M "]" => GeometricComplexPointFibre (complexLine C₀ w.embedding M) (q[j]).val
 
 
@@ -397,15 +397,15 @@ theorem actualRRFrozenSerreOriginalPointFrame_presentation :
   apply (actualRRHorizontalSerreWordPositivePointEquiv
     C hregular hdim w p hp omega_rel eCanonical (q[j])).injective
   apply ((greenResidueTensor% actualRRArithmeticTensorFibreEquiv)
-    C₀ w.embedding (q[j]) Nω Pp hNω hPp dω.coordinate (dP[q[j]]).coordinate).injective
+    C₀ w.embedding (q[j]) Nω Pp hNω hPp (dω).coordinate (dP[q[j]]).coordinate).injective
   rw [actualRRHorizontalDirectGreenResidueVector,LinearEquiv.apply_symm_apply,
     actualRRCanonicalGreenTensorVector,LinearEquiv.apply_symm_apply]
   have ht := frozenArithmeticTensor_natural C₀ w.embedding (q[j])
     ω Iinv Nω Pp (omegaAdj_locallyRankOne C)
-    (lineInverse_locallyRankOne (immersionIdealSheaf E.ι) E.cartier) hNω hPp
+    (lineInverse_locallyRankOne (immersionIdealSheaf (E).ι) (E).cartier) hNω hPp
     ((frozenFrame% frozenSerreOmegaAuxiliaryCoordinate) C hregular hdim w p hp j)
     ((frozenFrame% frozenSerreInverseAuxiliaryCoordinate) C hregular hdim w p hp j)
-    dω.coordinate (dP[q[j]]).coordinate eCanonical.inv
+    (dω).coordinate (dP[q[j]]).coordinate eCanonical.inv
     (actualRRHorizontalInverseFixedPositiveIso C hregular hdim p hp).hom
     (actualRRFrozenSerreOriginalPointFrame
       C hregular hdim hSmooth w P A hConnected p hp j k hk)

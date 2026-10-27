@@ -70,7 +70,7 @@ local notation "deg" => (canonRestrictionEuler% actualRRPrimeGenericDegree) C₀
 
 /-- Literal evaluation of the existing I04 finite/infinite constructor. -/
 theorem actualRRSinglePrime_pair (p : Prime) (z : ℤ) (D : Divisor) :
-    I.pair (includeFinite Prime (InfinitePlace K) (Finsupp.single p z)) D =
+    (I).pair (includeFinite Prime (InfinitePlace K) (Finsupp.single p z)) D =
       (z : ℝ) * (D.1.sum (fun q n => (n : ℝ) * κ p q) + deg p * archFibreMass D.2) := by
   change finiteKernelPair κ (Finsupp.single p z) D.1 +
       finiteGenericDegree deg (Finsupp.single p z) * archFibreMass D.2 +
@@ -86,9 +86,9 @@ variable (omega_rel : ((canonRestrictionLines% actualRRDivisor) (C.toProjectiveF
     P A hConnected omega_rel eOmega)
   (p : ((canonRestrictionLines% actualRRPrime) (C.toProjectiveFlatRelativeCurve))) (hp : (C.f p.1).asIdeal = ⊥)
 local notation "E" => (canonRestrictionLines% actualRRHorizontalCartier) C₀ hregular hdim p hp
-local instance : IsIntegral E.D := (canonRestrictionLines% actualRRPrimeClosure_isIntegral) C₀ p
-local notation "S" => arithmeticSerreTarget C (immersionIdealSheaf E.ι) E.cartier
-local notation "hS" => arithmeticSerreTarget_locallyRankOne C _ E.cartier
+local instance : IsIntegral (E).D := (canonRestrictionLines% actualRRPrimeClosure_isIntegral) C₀ p
+local notation "S" => arithmeticSerreTarget C (immersionIdealSheaf (E).ι) (E).cartier
+local notation "hS" => arithmeticSerreTarget_locallyRankOne C _ (E).cartier
 local notation "Lω" => (canonRestrictionLines% actualRRDivisorSheaf) C₀ hregular hdim omega_rel
 local notation "hLω" => (canonRestrictionLines% actualRRDivisorSheaf_locallyRankOne) C₀ hregular hdim omega_rel
 local notation "Pp" => (canonRestrictionLines% actualRRPrimePositive) C₀ hregular hdim p
@@ -131,7 +131,7 @@ support rank, not an assumed canonical degree. -/
 theorem actualRRCanonicalResidueRestrictionLine_degree_intersection :
     (actualRRCanonicalResidueRestrictionLine C hregular hdim hSmooth P A hConnected
       omega_rel eOmega p hp).arakelovDegree =
-      I.pair (finitePrime Prime (InfinitePlace K) p)
+      (I).pair (finitePrime Prime (InfinitePlace K) p)
         (finitePrime Prime (InfinitePlace K) p + omega_rel) := by
   rw [actualRRCanonicalResidueRestrictionLine_degree_datum,
     actualRRDatumRestrictionDegree_iso,
@@ -152,10 +152,10 @@ theorem actualRRCanonicalResidueRestrictionLine_degree_intersection :
     apply Finset.sum_congr rfl
     intro w _
     ring
-  rw [hs, I.add_right]
-  change _ = I.pair (includeFinite Prime (InfinitePlace K) (Finsupp.single p 1))
+  rw [hs, (I).add_right]
+  change _ = (I).pair (includeFinite Prime (InfinitePlace K) (Finsupp.single p 1))
       (includeFinite Prime (InfinitePlace K) (Finsupp.single p 1)) +
-    I.pair (includeFinite Prime (InfinitePlace K) (Finsupp.single p 1)) omega_rel
+    (I).pair (includeFinite Prime (InfinitePlace K) (Finsupp.single p 1)) omega_rel
   rw [actualRRSinglePrime_pair C hregular hdim hSmooth P A hConnected p 1,
     actualRRSinglePrime_pair C hregular hdim hSmooth P A hConnected p 1]
   simp only [includeFinite, Prod.fst, Prod.snd, Finsupp.sum_single_index,
@@ -171,7 +171,7 @@ and the SAME canonical SI restriction metric. The genuine presentation is
 used only by the original residue metric producer, never a b_E premise. -/
 theorem actualRRHorizontalConstant_canonical_intersection :
     2 * actualRRHorizontalConstant C₀ hregular hdim hSmooth P A hConnected p hp +
-      I.pair (finitePrime Prime (InfinitePlace K) p)
+      (I).pair (finitePrime Prime (InfinitePlace K) p)
         (finitePrime Prime (InfinitePlace K) p + omega_rel) = 0 := by
   rw [← actualRRCanonicalResidueRestrictionLine_degree_intersection]
   exact actualRRHorizontalConstant_canonical_restriction C hregular hdim hSmooth

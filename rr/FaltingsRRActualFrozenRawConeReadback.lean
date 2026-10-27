@@ -41,7 +41,7 @@ variable {K : Type} [Field K] [NumberField K]
 
 local notation "C₀" => C.toProjectiveFlatRelativeCurve
 local notation "E" => (atlasStalkLines% actualRRHorizontalCartier) C₀ hregular hdim p hp
-local instance : IsIntegral E.D := (atlasStalkLines% actualRRPrimeClosure_isIntegral) C₀ p
+local instance : IsIntegral (E).D := (atlasStalkLines% actualRRPrimeClosure_isIntegral) C₀ p
 variable (j : Fin (primeHorizontalOrderedPoints (C.toProjectiveFlatRelativeCurve) ((atlasStalkLines% actualRRHorizontalCartier) (C.toProjectiveFlatRelativeCurve) hregular hdim p hp) w.embedding).length)
 local notation "qj" => (atlasStalkOrdered% actualRRHorizontalOrderedPoint)
   C₀ hregular hdim p hp w.embedding j
@@ -50,9 +50,9 @@ local notation "Pσ" => complexProjectiveAmbient C₀ w.embedding
 local notation "P₀" => ArithCoh.Projective.space (𝓞 K) C.dimension
 local notation "iσ" => complexFibreProjectiveEmbedding C₀ w.embedding
 local notation "πσ" => complexProjectiveAmbientProjection C₀ w.embedding
-local notation "xj" => qj.val (IsLocalRing.closedPoint (CommRingCat.of ℂ))
+local notation "xj" => (qj).val (IsLocalRing.closedPoint (CommRingCat.of ℂ))
 local notation "yj" => iσ xj
-local notation "B" => Pσ.presheaf.stalk yj
+local notation "B" => (Pσ).presheaf.stalk yj
 
 variable (k : C.regularImmersion.ι)
   (hk : (complexProjectiveAmbientProjection (C.toProjectiveFlatRelativeCurve) w.embedding) ((complexFibreProjectiveEmbedding (C.toProjectiveFlatRelativeCurve) w.embedding) (((atlasStalkOrdered% actualRRHorizontalOrderedPoint)
@@ -68,7 +68,7 @@ local notation "φ" => actualRRFrozenOriginalAtlasStalkMapAt C hregular hdim w p
 local notation "f₀" => actualRRFrozenOriginalAtlasEquationsAt C hregular hdim w p hp j k hk
 local notation "f" => actualRRFrozenOriginalStalkEquationsAt C hregular hdim w p hp j k hk
 local notation "I₀" => C.regularImmersion.ideal k
-local notation "J" => RingHom.ker (iσ.stalkMap xj).hom
+local notation "J" => RingHom.ker ((iσ).stalkMap xj).hom
 
 attribute [local instance] coordinateAlgebra
 local instance : Algebra K ℂ := w.embedding.toAlgebra
@@ -80,9 +80,9 @@ local instance : Algebra.IsSeparable K (primeHorizontalGenericField C₀ E) :=
 local notation "j₀" => actualRRFrozenOriginalPointIndex C hregular hdim w p hp j
 local notation "T" => (correction36% originalPointAffineRing) C
 local notation "θ" => actualRRFrozenPointChartStalkMap C hregular hdim w p hp j
-local notation "ρ" => (iσ.stalkMap xj).hom
-local notation "A" => Xσ.presheaf.stalk xj
-local instance : Algebra B A := ρ.toAlgebra
+local notation "ρ" => ((iσ).stalkMap xj).hom
+local notation "A" => (Xσ).presheaf.stalk xj
+local instance : Algebra B A := (ρ).toAlgebra
 local notation "ι₀" => (correction36% originalPointAffineScalar) C E w.embedding j₀
 local notation "FS" => ModuleCat.extendScalars θ
 local notation "Pₐ" => (correction36% originalPointAffineSourceResolution) C E w.embedding j₀
@@ -127,25 +127,25 @@ index equality. Natural transformation of the degree cast moves it through
 B⊗κ followed by the literal equation scalar-extension map. -/
 private theorem frozenCorrectionRawTop_degree :
     actualRRFrozenCorrectionRawTop C hregular hdim w p hp j =
-      eqToHom (congrArg RC.complex.X C.codimension_add_one) ≫ topConeN := by
-  let u : RC.complex ⟶ KP.complex :=
-    (FS.mapHomologicalComplex (ComplexShape.down ℕ)).map
+      eqToHom (congrArg (RC).complex.X C.codimension_add_one) ≫ topConeN := by
+  let u : (RC).complex ⟶ (KP).complex :=
+    ((FS).mapHomologicalComplex (ComplexShape.down ℕ)).map
       (((correction36% originalPointAffineConeKappaHom) C E w.embedding j₀).hom) ≫
       (rawCorrection% frozenCorrectionEquationScalar) C hregular hdim w p hp j
   change u.f (C.codimension+1) ≫
-      (eqToHom (congrArg KP.complex.X C.codimension_add_one) ≫ topN) =
-    eqToHom (congrArg RC.complex.X C.codimension_add_one) ≫ (u.f C.dimension ≫ topN)
+      (eqToHom (congrArg (KP).complex.X C.codimension_add_one) ≫ topN) =
+    eqToHom (congrArg (RC).complex.X C.codimension_add_one) ≫ (u.f C.dimension ≫ topN)
   rw [← Category.assoc]
   have h := HomologicalComplex.XIsoOfEq_hom_naturality u C.codimension_add_one
   change u.f (C.codimension+1) ≫
-      eqToHom (congrArg KP.complex.X C.codimension_add_one) =
-    eqToHom (congrArg RC.complex.X C.codimension_add_one) ≫ u.f C.dimension at h
+      eqToHom (congrArg (KP).complex.X C.codimension_add_one) =
+    eqToHom (congrArg (RC).complex.X C.codimension_add_one) ≫ u.f C.dimension at h
   rw [h,Category.assoc]
 
 /-- Closedness and data equality at N are the original stalk top cochain
 statements, specialized through exactly the frozen point-index equality. -/
 private theorem frozenCorrectionTopN_closed :
-    RC.complex.d (C.dimension+1) C.dimension ≫ topConeN = 0 := by
+    (RC).complex.d (C.dimension+1) C.dimension ≫ topConeN = 0 := by
   simpa only [actualRRFrozenCorrectionConeResolution,
     rawCorrection% frozenCorrectionConeKappa,
     rawCorrection% frozenCorrectionEquationScalar,
@@ -165,7 +165,7 @@ private theorem frozenCorrectionTopN_closed :
     (raw34% originalPointStalkConeTopHom_closed) C E w.embedding j₀
 
 private theorem frozenCorrectionTopN_extMk :
-    RC.extMk topConeN (C.dimension+1) rfl
+    (RC).extMk topConeN (C.dimension+1) rfl
       (frozenCorrectionTopN_closed C hregular hdim w p hp j) =
     actualRRFrozenOriginalRawConeClassN C hregular hdim w p hp j := by
   dsimp only [actualRRFrozenOriginalRawConeClassN,
@@ -192,21 +192,21 @@ private theorem frozenCorrectionTopN_extMk :
 /-- Exact terminal data identity. The original two-summand raw cone class
 is unchanged by naming its c+1 component in the correction source. -/
 theorem actualRRFrozenCorrectionRawTop_eq_originalClass :
-    RC.extMk (actualRRFrozenCorrectionRawTop C hregular hdim w p hp j)
+    (RC).extMk (actualRRFrozenCorrectionRawTop C hregular hdim w p hp j)
       (C.codimension+2) (by omega)
       ((rawCorrection% frozenCorrectionRawTop_closed) C hregular hdim w p hp j k hk) =
     actualRRFrozenOriginalRawConeClass C hregular hdim w p hp j := by
-  have hg' : RC.complex.d ((C.codimension+1)+1) (C.codimension+1) ≫
-      (eqToHom (congrArg RC.complex.X C.codimension_add_one) ≫ topConeN) = 0 := by
+  have hg' : (RC).complex.d ((C.codimension+1)+1) (C.codimension+1) ≫
+      (eqToHom (congrArg (RC).complex.X C.codimension_add_one) ≫ topConeN) = 0 := by
     rw [← frozenCorrectionRawTop_degree C hregular hdim w p hp j]
     exact (rawCorrection% frozenCorrectionRawTop_closed) C hregular hdim w p hp j k hk
   calc
-    _ = RC.extMk (eqToHom (congrArg RC.complex.X C.codimension_add_one) ≫ topConeN)
+    _ = (RC).extMk (eqToHom (congrArg (RC).complex.X C.codimension_add_one) ≫ topConeN)
         ((C.codimension+1)+1) rfl hg' := by
       congr 1
       exact frozenCorrectionRawTop_degree C hregular hdim w p hp j
     _ = (rawExt% originalLocalExtDegree) C.codimension_add_one.symm
-        (RC.extMk topConeN (C.dimension+1) rfl
+        ((RC).extMk topConeN (C.dimension+1) rfl
           (frozenCorrectionTopN_closed C hregular hdim w p hp j)) :=
       frozenRawExtMk_degree RC C.codimension_add_one topConeN
         (frozenCorrectionTopN_closed C hregular hdim w p hp j) hg'

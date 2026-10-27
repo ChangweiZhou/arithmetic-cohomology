@@ -70,7 +70,7 @@ private theorem serreSupportedPoint_over_curve : g ≫ E.ι = q ≫ π := by
 
 /-- Literal coefficient receiver used by the local supported section map:
 g* E* SI -> (q*pi)*SI -> q*pi*SI. -/
-def originalCartierSerreSupportedPointIso : Pg.obj L ≅
+def originalCartierSerreSupportedPointIso : (Pg).obj L ≅
     (Scheme.Modules.pullback q).obj Wσ :=
   (Scheme.Modules.pullbackComp g E.ι).app SI ≪≫
     (Scheme.Modules.pullbackCongr
@@ -81,14 +81,14 @@ def originalCartierSerreSupportedPointIso : Pg.obj L ≅
 not a scalar coordinate and uses no inverse-line or residue normalization. -/
 def originalCartierArithmeticSupportedSerrePoint
     (a : HR (baseHom C.f) Q 0) : GeometricComplexPointFibre Wσ q :=
-  (Γp.mapIso (originalCartierSerreSupportedPointIso C E σ j)).hom
+  ((Γp).mapIso (originalCartierSerreSupportedPointIso C E σ j)).hom
     (canonicalPullbackSection g L ⊤ (by simp) (H0AddEquiv (modAb Q) ⊤ a))
 
 /-- The original coefficient square followed by the original support-point
 square is precisely the direct g section receiver. Both associativity
 identities are the actual pullback pseudofunctor identities. -/
 private theorem serreSupportedPoint_coefficient :
-    Pr.map (arithmeticComplexSupportCoefficientIso C₀ σ E SI).hom ≫
+    (Pr).map (arithmeticComplexSupportCoefficientIso C₀ σ E SI).hom ≫
       (Scheme.Modules.pullbackComp r iσ).hom.app Wσ ≫
       (Scheme.Modules.pullbackCongr (serreSupportedPoint_component C E σ j)).hom.app Wσ =
     (Scheme.Modules.pullbackComp r fσ).hom.app L ≫
@@ -126,11 +126,11 @@ theorem originalCartierSerreQuotientPointEvaluation_tmul (z : ℂ)
   let e := arithmeticComplexSupportCoefficientIso C₀ σ E SI
   have hn := pullbackUnit_naturality r e.hom ⊤
     (baseHom (arithmeticComplexSupportMap C₀ σ E) z • y)
-  have hc : r.appTop (baseHom (arithmeticComplexSupportMap C₀ σ E) z) =
+  have hc : (r).appTop (baseHom (arithmeticComplexSupportMap C₀ σ E) z) =
       (Scheme.ΓSpecIso (CommRingCat.of ℂ)).inv z := by
     rw [← baseHom_comp,serreSupportedPoint_base]
     rfl
-  have hcomp := congrArg (fun u => (Γp.map u)
+  have hcomp := congrArg (fun u => ((Γp).map u)
     (canonicalPullbackSection r ((Scheme.Modules.pullback fσ).obj L) ⊤ (by simp) y))
       (serreSupportedPoint_coefficient C E σ j)
   unfold actualRRRestrictionPointEvaluation
@@ -143,7 +143,7 @@ theorem originalCartierSerreQuotientPointEvaluation_tmul (z : ℂ)
   apply congrArg (fun v => z • v)
   rw [hcomp]
   unfold originalCartierArithmeticSupportedSerrePoint
-  apply congrArg (Γp.mapIso (originalCartierSerreSupportedPointIso C E σ j)).hom
+  apply congrArg ((Γp).mapIso (originalCartierSerreSupportedPointIso C E σ j)).hom
   change ((Scheme.Modules.pullbackComp r fσ).hom.app L).app ⊤
     (unitTop r ((Scheme.Modules.pullback fσ).obj L) ⊤ le_top
       (unitTop fσ L ⊤ le_top t)) = unitTop g L ⊤ le_top t
@@ -165,11 +165,11 @@ asserted equality of a point coefficient with a Laurent coefficient. -/
 theorem originalCartierArithmeticSupportedSerrePoint_singleton
     (a : HR (baseHom C.f) Q 0) :
     originalCartierArithmeticSupportedSerrePoint C E σ j a =
-    (Γp.mapIso (originalCartierSerreSupportedPointIso C E σ j)).hom
+    ((Γp).mapIso (originalCartierSerreSupportedPointIso C E σ j)).hom
       (canonicalPullbackSection g L VD (serreSupportedPoint_mem C E σ j)
-        (Q.presheaf.map (homOfLE (show VC ≤ ⊤ from le_top)).op
+        ((Q).presheaf.map (homOfLE (show VC ≤ ⊤ from le_top)).op
           (H0AddEquiv (modAb Q) ⊤ a))) := by
-  apply congrArg (Γp.mapIso (originalCartierSerreSupportedPointIso C E σ j)).hom
+  apply congrArg ((Γp).mapIso (originalCartierSerreSupportedPointIso C E σ j)).hom
   exact (geometricComplexPointSection_restrict L g ⊤ VD le_top
     (by rintro z ⟨x,rfl⟩; exact serreSupportedPoint_mem C E σ j (by trivial))
     (H0AddEquiv (modAb Q) ⊤ a)).symm
@@ -179,23 +179,23 @@ counit applied to the singleton Q section. No O_E unit is substituted for SI. -/
 theorem originalCartierArithmeticSupportedSerrePoint_singleton_counit
     (a : HR (baseHom C.f) Q 0) :
     originalCartierArithmeticSupportedSerrePoint C E σ j a =
-    (Γp.mapIso (originalCartierSerreSupportedPointIso C E σ j)).hom
-      (((Pg.map ((Scheme.Modules.pullbackPushforwardAdjunction E.ι).counit.app L)).app ⊤)
+    ((Γp).mapIso (originalCartierSerreSupportedPointIso C E σ j)).hom
+      ((((Pg).map ((Scheme.Modules.pullbackPushforwardAdjunction E.ι).counit.app L)).app ⊤)
         (canonicalPullbackSection g ((Scheme.Modules.pullback E.ι).obj Q)
           VD (serreSupportedPoint_mem C E σ j)
           ((((Scheme.Modules.pullbackPushforwardAdjunction E.ι).unit.app Q).app VC)
-            (Q.presheaf.map (homOfLE (show VC ≤ ⊤ from le_top)).op
+            ((Q).presheaf.map (homOfLE (show VC ≤ ⊤ from le_top)).op
               (H0AddEquiv (modAb Q) ⊤ a))))) := by
   rw [originalCartierArithmeticSupportedSerrePoint_singleton]
-  apply congrArg (Γp.mapIso (originalCartierSerreSupportedPointIso C E σ j)).hom
+  apply congrArg ((Γp).mapIso (originalCartierSerreSupportedPointIso C E σ j)).hom
   have htri := congrArg (fun m => m.app VC
-    (Q.presheaf.map (homOfLE (show VC ≤ ⊤ from le_top)).op
+    ((Q).presheaf.map (homOfLE (show VC ≤ ⊤ from le_top)).op
       (H0AddEquiv (modAb Q) ⊤ a)))
     ((Scheme.Modules.pullbackPushforwardAdjunction E.ι).right_triangle_components L)
   have hn := pullbackUnit_naturality g
     ((Scheme.Modules.pullbackPushforwardAdjunction E.ι).counit.app L) VD
     ((((Scheme.Modules.pullbackPushforwardAdjunction E.ι).unit.app Q).app VC)
-      (Q.presheaf.map (homOfLE (show VC ≤ ⊤ from le_top)).op
+      ((Q).presheaf.map (homOfLE (show VC ≤ ⊤ from le_top)).op
         (H0AddEquiv (modAb Q) ⊤ a)))
   simp only [Scheme.Modules.Hom.comp_app,Scheme.Modules.pushforward_map_app,
     ModuleCat.comp_apply,Scheme.Modules.Hom.id_app,ModuleCat.id_apply] at htri

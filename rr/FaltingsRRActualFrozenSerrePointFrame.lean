@@ -74,7 +74,7 @@ variable
   (p : (greenResidueLines% actualRRPrime) (C.toProjectiveFlatRelativeCurve))
   (hp : (C.f p.1).asIdeal = ⊥)
 local notation "E" => (greenResidueLines% actualRRHorizontalCartier) C₀ hregular hdim p hp
-local instance : IsIntegral E.D := (greenResidueLines% actualRRPrimeClosure_isIntegral) C₀ p
+local instance : IsIntegral (E).D := (greenResidueLines% actualRRPrimeClosure_isIntegral) C₀ p
 local notation "I" => (greenResidueLines% actualRRPrimeNegative) C₀ p
 local notation "Pp" => (greenResidueLines% actualRRPrimePositive) C₀ hregular hdim p
 local notation "hPp" => (greenResidueLines% actualRRPrimePositive_locallyRankOne) C₀ hregular hdim p
@@ -108,7 +108,7 @@ variable (W : (complexFibre (C.toProjectiveFlatRelativeCurve) w.embedding).Opens
   (hqW : Set.range (q[j]).val ⊆ (W : Set (complexFibre (C.toProjectiveFlatRelativeCurve) w.embedding)))
 
 
-local notation "B" => Pσ.presheaf.stalk (iσ xj)
+local notation "B" => (Pσ).presheaf.stalk (iσ xj)
 local notation "f" => actualRRFrozenOriginalStalkEquationsAt C hregular hdim w p hp j k hk
 local notation "t" => actualRRFrozenGreenAmbientStalkLift
   C hregular hdim hSmooth w P A hConnected p hp j W hWG hqW
@@ -142,9 +142,9 @@ local notation "A[" hW "]" => actualRRFrozenPointEquationMatrixAt
 
 
 open CategoryTheory.Limits
-local notation "R" => Xσ.presheaf.stalk xj
-local notation "ρ" => (iσ.stalkMap xj).hom
-local instance : Algebra B R := ρ.toAlgebra
+local notation "R" => (Xσ).presheaf.stalk xj
+local notation "ρ" => ((iσ).stalkMap xj).hom
+local instance : Algebra B R := (ρ).toAlgebra
 local notation "Res" => ModuleCat.restrictScalars ρ
 local notation "J" => RingHom.ker ρ
 local notation "hf" => actualRRFrozenOriginalStalkEquationsAt_regular
@@ -167,8 +167,8 @@ local notation "qπ" => (q[j]).val ≫ complexFibreι C₀ w.embedding
 local notation "N" => arithmeticNormalDeterminant C
 local notation "O" => arithmeticAmbientCanonical C
 local notation "ω" => omegaAdj C
-local notation "Iinv" => lineInverse (immersionIdealSheaf E.ι) E.cartier
-local notation "SI" => arithmeticSerreTarget C (immersionIdealSheaf E.ι) E.cartier
+local notation "Iinv" => lineInverse (immersionIdealSheaf (E).ι) (E).cartier
+local notation "SI" => arithmeticSerreTarget C (immersionIdealSheaf (E).ι) (E).cartier
 local notation "Fibre[" M "]" => GeometricComplexPointFibre (complexLine C₀ w.embedding M) (q[j]).val
 
 /-- Both retained arithmetic frames are defined at the SAME point. The
@@ -219,7 +219,7 @@ private def frozenSerreOmegaAuxiliaryCoordinate : Fibre[ω] ≃ₗ[ℂ] ℂ :=
 private def frozenSerreInverseAuxiliaryCoordinate : Fibre[Iinv] ≃ₗ[ℂ] ℂ :=
   Classical.choice (geometricFibre_nonempty_linearEquiv ((PB).obj Iinv)
     (pullback_locallyRankOne (complexFibreι C₀ w.embedding) Iinv
-      (lineInverse_locallyRankOne (immersionIdealSheaf E.ι) E.cartier)) (q[j]).val)
+      (lineInverse_locallyRankOne (immersionIdealSheaf (E).ι) (E).cartier)) (q[j]).val)
 
 /-- The exact three-factor point frame on the ORIGINAL S6 target. The tensor
 map is the existing pi-then-point pullback followed by the canonical Gamma
@@ -227,7 +227,7 @@ comparison; its auxiliary coordinates cancel by specGammaTensorIso_independent. 
 def actualRRFrozenSerreOriginalPointFrame : Fibre[SI] :=
   ((greenResidueTensor% actualRRArithmeticTensorFibreEquiv)
     C₀ w.embedding (q[j]) ω Iinv (omegaAdj_locallyRankOne C)
-    (lineInverse_locallyRankOne (immersionIdealSheaf E.ι) E.cartier)
+    (lineInverse_locallyRankOne (immersionIdealSheaf (E).ι) (E).cartier)
     (frozenSerreOmegaAuxiliaryCoordinate C hregular hdim w p hp j)
     (frozenSerreInverseAuxiliaryCoordinate C hregular hdim w p hp j)).symm
       (actualRRFrozenSerreOriginalOmegaPoint C hregular hdim w p hp j k hk ⊗ₜ[ℂ]
@@ -238,7 +238,7 @@ def actualRRFrozenSerreOriginalPointFrame : Fibre[SI] :=
 with its actual normal/ambient/inverse target frame. The reversal sign is
 already inside actualRRFrozenFramePointEvaluation and is NOT inserted again. -/
 def actualRRFrozenSerreExtPoint
-    (ξ : Ext S.X₁ (ModuleCat.of B B) C.codimension) : Fibre[SI] :=
+    (ξ : Ext (S).X₁ (ModuleCat.of B B) C.codimension) : Fibre[SI] :=
   actualRRFrozenFramePointEvaluation
     C hregular hdim hSmooth w P A hConnected p hp j k hk W hWG hqW hW ξ •
   actualRRFrozenSerreOriginalPointFrame
@@ -246,7 +246,7 @@ def actualRRFrozenSerreExtPoint
 
 /-- This readback exposes the original frame, not a trace-normalized frame. -/
 theorem actualRRFrozenSerreExtPoint_frame
-    (ξ : Ext S.X₁ (ModuleCat.of B B) C.codimension) :
+    (ξ : Ext (S).X₁ (ModuleCat.of B B) C.codimension) :
     actualRRFrozenSerreExtPoint
       C hregular hdim hSmooth w P A hConnected p hp j k hk W hWG hqW hW ξ =
     actualRRFrozenFramePointEvaluation

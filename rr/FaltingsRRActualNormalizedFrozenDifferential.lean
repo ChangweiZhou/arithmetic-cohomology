@@ -66,7 +66,7 @@ variable
   (p : (greenResidueLines% actualRRPrime) (C.toProjectiveFlatRelativeCurve))
   (hp : (C.f p.1).asIdeal = ⊥)
 local notation "E" => (greenResidueLines% actualRRHorizontalCartier) C₀ hregular hdim p hp
-local instance : IsIntegral E.D := (greenResidueLines% actualRRPrimeClosure_isIntegral) C₀ p
+local instance : IsIntegral (E).D := (greenResidueLines% actualRRPrimeClosure_isIntegral) C₀ p
 local notation "I" => (greenResidueLines% actualRRPrimeNegative) C₀ p
 local notation "Pp" => (greenResidueLines% actualRRPrimePositive) C₀ hregular hdim p
 local notation "hPp" => (greenResidueLines% actualRRPrimePositive_locallyRankOne) C₀ hregular hdim p
@@ -116,18 +116,18 @@ variable (i : Fin (C.dimension + 1)) (a : chartRing (C.toProjectiveFlatRelativeC
   (hqW : Set.range (q[j]).val ⊆ (W : Set (complexFibre (C.toProjectiveFlatRelativeCurve) w.embedding)))
 local notation "T" => localizedRing C w.embedding i a r
 local notation "U" => Γ(Xσ,W)
-local notation "R" => Xσ.presheaf.stalk xj
+local notation "R" => (Xσ).presheaf.stalk xj
 local notation "f" => principalRestriction C w.embedding i a
 local notation "g" => localizationMap C w.embedding i a r
 local notation "u" => refinedChartMap C₀ w.embedding i (f ≫ g)
 local notation "α" => commonRefinementRingMap u W hW hRange
-local notation "γ" => Xσ.presheaf.germ W xj (hqW ⟨_,rfl⟩)
+local notation "γ" => (Xσ).presheaf.germ W xj (hqW ⟨_,rfl⟩)
 local notation "L" => complexLine C₀ w.embedding (omegaAdj C)
-local notation "tW" => Xσ.presheaf.map (homOfLE hWG).op (dG).2.2.1
+local notation "tW" => (Xσ).presheaf.map (homOfLE hWG).op (dG).2.2.1
 local instance : Algebra ℂ U := affineSectionAlgebra (complexFibreMap C₀ w.embedding) W
-local instance : Algebra U R := γ.hom.toAlgebra
-local instance : Algebra T U := α.hom.toAlgebra
-local instance : Algebra T R := (γ.hom.comp α.hom).toAlgebra
+local instance : Algebra U R := (γ).hom.toAlgebra
+local instance : Algebra T U := (α).hom.toAlgebra
+local instance : Algebra T R := ((γ).hom.comp (α).hom).toAlgebra
 local instance : IsScalarTower T U R := IsScalarTower.of_algebraMap_eq' rfl
 local notation "xt" => actualRRFrozenPacketAmbientDerivativeInput
   C hregular hdim hSmooth w P A hConnected p hp j i a r W hW hWG hRange hqW
@@ -145,7 +145,7 @@ def actualRRNormalizedFrozenConormalSectionStalk : R ⊗[U] Γ(L,W) :=
 /-- Exact application: the original normalized map sends the actual ordered
 conormal/lift wedge to the derivative of the SAME frozen Green equation. -/
 theorem actualRRNormalizedFrozenConormalSectionStalk_D :
-    Ψ.toLinearMap.baseChange R
+    (Ψ).toLinearMap.baseChange R
       (actualRRNormalizedFrozenConormalSectionStalk
         C hregular hdim hSmooth w P A hConnected p hp j i a r k b h
           W hW hWG hRange hqW) =
@@ -162,14 +162,14 @@ theorem actualRRNormalizedFrozenConormalSectionStalk_eq_frozen :
     actualRRNormalizedFrozenConormalSectionStalk
       C hregular hdim hSmooth w P A hConnected p hp j i a r k b h
         W hW hWG hRange hqW =
-      (1:R) ⊗ₜ[U] Ψ.symm (KaehlerDifferential.D ℂ U tW) := by
-  apply (Ψ.baseChange U R _ _).injective
+      (1:R) ⊗ₜ[U] (Ψ).symm (KaehlerDifferential.D ℂ U tW) := by
+  apply ((Ψ).baseChange U R _ _).injective
   rw [actualRRNormalizedFrozenConormalSectionStalk_D,
     LinearEquiv.baseChange_tmul, LinearEquiv.apply_symm_apply]
 
 local instance : Algebra R ℂ := (Scheme.stalkClosedPointTo (q[j]).val).hom.toAlgebra
 local instance : Algebra U ℂ :=
-  ((Scheme.stalkClosedPointTo (q[j]).val).hom.comp γ.hom).toAlgebra
+  ((Scheme.stalkClosedPointTo (q[j]).val).hom.comp (γ).hom).toAlgebra
 local instance : IsScalarTower U R ℂ := IsScalarTower.of_algebraMap_eq' rfl
 
 /-- Canonical residue-field specialization of the original conormal/lift
@@ -187,7 +187,7 @@ theorem actualRRNormalizedFrozenConormalPointCoordinate_eq_frozen :
     actualRRNormalizedFrozenConormalPointCoordinate
       C hregular hdim hSmooth w P A hConnected p hp j i a r k b h
         W hW hWG hRange hqW =
-      (1:ℂ) ⊗ₜ[U] Ψ.symm (KaehlerDifferential.D ℂ U tW) := by
+      (1:ℂ) ⊗ₜ[U] (Ψ).symm (KaehlerDifferential.D ℂ U tW) := by
   rw [actualRRNormalizedFrozenConormalPointCoordinate,
     actualRRNormalizedFrozenConormalSectionStalk_eq_frozen
       C hregular hdim hSmooth w P A hConnected p hp j i a r k b h qB
@@ -212,7 +212,7 @@ theorem actualRRNormalizedFrozenConormalPoint_eq_frozen_section :
       C hregular hdim hSmooth w P A hConnected p hp j i a r k b h
         W hW hWG hRange hqW =
       geometricComplexPointSection L (q[j]).val W hqW
-        (Ψ.symm (KaehlerDifferential.D ℂ U tW)) := by
+        ((Ψ).symm (KaehlerDifferential.D ℂ U tW)) := by
   apply (originalRRAdjunctionPointSectionEquiv C w.embedding i a r k b h
     W hW hRange (q[j]).val hqW).injective
   rw [actualRRNormalizedFrozenConormalPoint, LinearEquiv.apply_symm_apply,
@@ -224,14 +224,14 @@ theorem actualRRNormalizedFrozenConormalPoint_eq_frozen_section :
 variable (N : C.X.Modules) (eOmega : N ≅ omegaAdj C)
 local notation "PBω" => Scheme.Modules.pullback (complexFibreι C₀ w.embedding)
 local notation "eωpt" => ((moduleSpecΓFunctor (R := CommRingCat.of ℂ)).mapIso
-  ((Scheme.Modules.pullback (q[j]).val).mapIso (PBω.mapIso eOmega))).toLinearEquiv
+  ((Scheme.Modules.pullback (q[j]).val).mapIso ((PBω).mapIso eOmega))).toLinearEquiv
 
 /-- The SAME conormal class in a chosen genuine canonical presentation.
 Only its given sheaf isomorphism is used; no metric or trace property is
 assumed here. -/
 def actualRRNormalizedFrozenCanonicalPoint :
-    GeometricComplexPointFibre (PBω.obj N) (q[j]).val :=
-  eωpt.symm (actualRRNormalizedFrozenConormalPoint
+    GeometricComplexPointFibre ((PBω).obj N) (q[j]).val :=
+  (eωpt).symm (actualRRNormalizedFrozenConormalPoint
     C hregular hdim hSmooth w P A hConnected p hp j i a r k b h
       W hW hWG hRange hqW)
 
@@ -241,9 +241,9 @@ theorem actualRRNormalizedFrozenCanonicalPoint_eq_frozen_section :
     actualRRNormalizedFrozenCanonicalPoint
       C hregular hdim hSmooth w P A hConnected p hp j i a r k b h
         W hW hWG hRange hqW N eOmega =
-      geometricComplexPointSection (PBω.obj N) (q[j]).val W hqW
-        ((PBω.mapIso eOmega).inv.app W
-          (Ψ.symm (KaehlerDifferential.D ℂ U tW))) := by
+      geometricComplexPointSection ((PBω).obj N) (q[j]).val W hqW
+        (((PBω).mapIso eOmega).inv.app W
+          ((Ψ).symm (KaehlerDifferential.D ℂ U tW))) := by
   change (originalRROmegaPointFibreEquiv C w.embedding N eOmega (q[j]).val).symm
     (actualRRNormalizedFrozenConormalPoint
       C hregular hdim hSmooth w P A hConnected p hp j i a r k b h
@@ -257,7 +257,7 @@ variable (omega_rel : (greenResidueLines% actualRRDivisor) C₀)
   (eCanonical : (greenResidueLines% actualRRDivisorSheaf)
     C₀ hregular hdim omega_rel ≅ omegaAdj C)
 local notation "Nω" => (greenResidueLines% actualRRDivisorSheaf) C₀ hregular hdim omega_rel
-local notation "Sω" => arithmeticSerreTarget C (immersionIdealSheaf E.ι) E.cartier
+local notation "Sω" => arithmeticSerreTarget C (immersionIdealSheaf (E).ι) (E).cartier
 
 /-- The original conormal/lift point class, tensored with the inverse of the
 SAME original Green ideal frame and returned to the original S6 carrier.

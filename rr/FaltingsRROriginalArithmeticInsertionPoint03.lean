@@ -42,18 +42,18 @@ local notation "M" => commonCechFiniteModel C₀ A₀ hA
 local notation "T" => curveInsertionExact C₀ E N hN
 local notation "B" => curveInsertionMiddleModel C₀ E N hN M
 local notation "Q₀" => TwoTermH0 (commonCechTruncation C₀ (restrictQuot E.ι N))
-local notation "p₀" => integralDeterminantData (𝓞 K) K M.P0
-local notation "p₁" => integralDeterminantData (𝓞 K) K M.P1
-local notation "b₀" => integralDeterminantData (𝓞 K) K (M.P0 × Q₀)
+local notation "p₀" => integralDeterminantData (𝓞 K) K (M).P0
+local notation "p₁" => integralDeterminantData (𝓞 K) K (M).P1
+local notation "b₀" => integralDeterminantData (𝓞 K) K ((M).P0 × Q₀)
 local notation "c₀" => curveInsertionQuotientData C₀ E N hN
 local instance : Module.Projective (𝓞 K) Q₀ := curveInsertionQuotientH0_projective C₀ E N hN
 local instance : Module.Finite (𝓞 K) Q₀ := curveInsertionQuotientH0_finite C₀ E N hN
 local instance : Subsingleton (TwoTermH1 (commonCechTruncation C₀ (restrictQuot E.ι N))) :=
   curveInsertionQuotientH1_subsingleton C₀ E N hN
-local notation "V₀" => complexTerm (R := 𝓞 K) (K := K) M.P0
-local notation "V₁" => complexTerm (R := 𝓞 K) (K := K) M.P1
+local notation "V₀" => complexTerm (R := 𝓞 K) (K := K) (M).P0
+local notation "V₁" => complexTerm (R := 𝓞 K) (K := K) (M).P1
 local notation "VQ" => complexTerm (R := 𝓞 K) (K := K) Q₀
-local notation "VB" => complexTerm (R := 𝓞 K) (K := K) (M.P0 × Q₀)
+local notation "VB" => complexTerm (R := 𝓞 K) (K := K) ((M).P0 × Q₀)
 local instance : InnerProductSpace.Core ℂ V₀ :=
   (insertionPointCore% originalFiniteCoordinateCore) (complexTermBasis p₀)
 local instance : InnerProductSpace.Core ℂ V₁ :=
@@ -70,7 +70,7 @@ local instance : InnerProductSpace ℂ V₀ := InnerProductSpace.ofCore _
 local instance : InnerProductSpace ℂ V₁ := InnerProductSpace.ofCore _
 local instance : InnerProductSpace ℂ VQ := InnerProductSpace.ofCore _
 local instance : InnerProductSpace ℂ VB := InnerProductSpace.ofCore _
-local notation "d" => complexDifferential (K := K) M.d
+local notation "d" => complexDifferential (K := K) (M).d
 local notation "e" => complexDifferential (K := K) (ExtensionModel.finiteExtension T M)
 local notation "φ" => baseHom (complexFibreMap C₀ σ)
 local notation "ι" => arithmeticComplexSupportInclusion C₀ σ E
@@ -85,12 +85,12 @@ local notation "a₁" => originalCompatiblePointH1Left C E N hN M σ
 local notation "z₀" => originalCompatiblePointH0Middle C E N hN M σ
 local notation "z₁" => originalCompatiblePointH1Middle C E N hN M σ
 local notation "q₀" => originalArithmeticQuotientPointH0 C E N hN σ
-local instance : FiniteDimensional ℂ (HR φ S.X₁ 0) := Module.Finite.equiv a₀
-local instance : FiniteDimensional ℂ (HR φ S.X₁ 1) := Module.Finite.equiv a₁
-local instance : FiniteDimensional ℂ (HR φ S.X₂ 0) := Module.Finite.equiv z₀
-local instance : FiniteDimensional ℂ (HR φ S.X₂ 1) := Module.Finite.equiv z₁
-local instance : FiniteDimensional ℂ (HR φ S.X₃ 0) := Module.Finite.equiv q₀
-local instance : Subsingleton (HR φ S.X₃ 1) :=
+local instance : FiniteDimensional ℂ (HR φ (S).X₁ 0) := Module.Finite.equiv a₀
+local instance : FiniteDimensional ℂ (HR φ (S).X₁ 1) := Module.Finite.equiv a₁
+local instance : FiniteDimensional ℂ (HR φ (S).X₂ 0) := Module.Finite.equiv z₀
+local instance : FiniteDimensional ℂ (HR φ (S).X₂ 1) := Module.Finite.equiv z₁
+local instance : FiniteDimensional ℂ (HR φ (S).X₃ 0) := Module.Finite.equiv q₀
+local instance : Subsingleton (HR φ (S).X₃ 1) :=
   arithmeticComplexQuotientH1_subsingleton C₀ σ E N hN
 
 /-- The explicit sign of the actual compatible extension. It is not a
@@ -102,7 +102,7 @@ def originalArithmeticInsertionKoszulExponent : ℕ :=
 def originalArithmeticInsertionPointInput :
     (ℂ ⊗[𝓞 K] (arithmeticLambdaLine C A₀ hA ⊗[𝓞 K]
       ((curveAcyclicQuotientData C₀ E N (hN := hN)).lattice : Submodule (𝓞 K) K))) ≃ₗ[ℂ]
-    (pointLambda C₀ σ S.X₁ ⊗[ℂ] TopExterior (HR φ S.X₃ 0)) :=
+    (pointLambda C₀ σ (S).X₁ ⊗[ℂ] TopExterior (HR φ (S).X₃ 0)) :=
   (TensorProduct.AlgebraTensorModule.distribBaseChange (𝓞 K) ℂ _ _).trans
     (TensorProduct.congr
       ((originalArithmeticPointLambdaEquiv C A₀ hA σ).trans
@@ -152,7 +152,7 @@ private theorem originalCompatiblePointInput_eq :
       congr 1
       · rw [originalArithmeticPointLambdaEquiv_cohomologyCoordinate]
         change cohomologyExteriorTransport a₀ a₁
-            (originalIntegralCohomologyCoordinate p₀ p₁ M.d (z ⊗ₜ[𝓞 K] a)) = _
+            (originalIntegralCohomologyCoordinate p₀ p₁ (M).d (z ⊗ₜ[𝓞 K] a)) = _
         rw [originalCompatiblePointLeft_transport]
         rfl
       · rfl

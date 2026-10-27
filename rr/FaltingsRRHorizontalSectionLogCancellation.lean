@@ -31,7 +31,7 @@ variable (p q : ((sectionLogLines% actualRRPrime) C)) (hp : (C.f p.1).asIdeal = 
   (hSmooth : SmoothOfRelativeDimension 1 (genericFibreMap C))
 local notation "E" => (sectionLogLines% actualRRHorizontalCartier) C hregular hdim p hp
 local notation "Dq" => finitePrime Prime (InfinitePlace K) q
-local instance : IsIntegral E.D := (sectionLogLines% actualRRPrimeClosure_isIntegral) C p
+local instance : IsIntegral (E).D := (sectionLogLines% actualRRPrimeClosure_isIntegral) C p
 attribute [local instance] coordinateAlgebra
 local instance : Field (primeHorizontalGenericField C E) := primeHorizontalGenericField_field C E
 local instance : FiniteDimensional K (primeHorizontalGenericField C E) := primeHorizontalGenericField_finite C E
@@ -109,7 +109,7 @@ local notation "E" => (sectionLogLines% actualRRHorizontalCartier) C hregular hd
 local notation "Dq" => finitePrime Prime (InfinitePlace K) q
 local notation "Nq" => (sectionLogLines% actualRRDivisorSheaf) C hregular hdim Dq
 local notation "hNq" => (sectionLogLines% actualRRDivisorSheaf_locallyRankOne) C hregular hdim Dq
-local instance : IsIntegral E.D := (sectionLogLines% actualRRPrimeClosure_isIntegral) C p
+local instance : IsIntegral (E).D := (sectionLogLines% actualRRPrimeClosure_isIntegral) C p
 
 /-- The actual finite/archimedean determinant cancellation on the original
 restriction line. Only the actual section fibre Green evaluation remains

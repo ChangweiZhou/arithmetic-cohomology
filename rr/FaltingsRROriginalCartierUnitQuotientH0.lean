@@ -51,19 +51,19 @@ local notation "g" => (insertionSequence E.ι O).g
 local notation "Q" => restrictQuot E.ι O
 local notation "S" => curveInsertionSheafSequence C₀ E O
 local notation "CZ" => serreSheafCechFunctorZ R C.dimension
-local notation "SZ" => S.map CZ
+local notation "SZ" => (S).map CZ
 local notation "rR" => originalCartierPrimalTotalArrow C E.ι E.cartier
 local notation "CPR" => mappingCone rR
 local notation "qR" => originalCartierPrimalInsertionConeQuotientTotal C E
 local notation "aug" => s3bAugmentation R C.dimension GO C.dimension_pos
 local notation "liftR" => arithmeticS3BModelLift C O hO MO
-local instance : GO.IsFinitePresentation := s3bArithmeticSource_isFinitePresentation C O hO
+local instance : (GO).IsFinitePresentation := s3bArithmeticSource_isFinitePresentation C O hO
 local instance : Algebra R ℂ := (σ.comp (algebraMap R K)).toAlgebra
 local instance : IsScalarTower R K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
 local instance : Module.Flat R K := IsLocalization.flat K R⁰
 local instance : Module.Flat R ℂ := Module.Flat.trans R K ℂ
 local notation "F" => ModuleCat.extendScalars (algebraMap R ℂ)
-local notation "BC" => F.mapHomologicalComplex (ComplexShape.up ℤ)
+local notation "BC" => (F).mapHomologicalComplex (ComplexShape.up ℤ)
 local instance : PreservesFiniteLimits F :=
   ModuleCat.preservesFiniteLimits_extendScalars_of_flat (RingHom.flat_algebraMap_iff.mpr inferInstance)
 attribute [local instance] coordinateAlgebra
@@ -79,10 +79,10 @@ local notation "b" => originalCartierUnitPrimalCoefficientMap C E σ
 local notation "φ" => baseHom (complexFibreMap C₀ σ)
 local notation "iσ" => arithmeticComplexSupportInclusion C₀ σ E
 local notation "S0" => insertionSequence iσ (complexLine C₀ σ O)
-local notation "B" => BC.obj (serreTranslatedFiniteModel MO 0)
+local notation "B" => (BC).obj (serreTranslatedFiniteModel MO 0)
 local notation "z" => (unitQuotientTotal% cartierPrimalFiniteZeroIso) σ MO
 local notation "l" => (unitQuotientTotal% cartierUnitPrimalLift) C E σ
-local notation "rhoQ" => baseAction (pnBase R C.dimension) S.X₃
+local notation "rhoQ" => baseAction (pnBase R C.dimension) (S).X₃
 local notation "U" => pnSys R C.dimension
 local notation "qData" => (unitQuotientData% cartierPrimalQuotientH0Data) C E σ
 local notation "mData" => (unitQuotientFinite% cartierFiniteH0Data) σ MO 0
@@ -93,7 +93,7 @@ precisely the actual S3B augmentation followed by the original restriction. -/
     letI : Algebra K ℂ := σ.toAlgebra
     letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
     letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
-    mappingCone.inr rR ≫ qR = aug ≫ SZ.g := by
+    mappingCone.inr rR ≫ qR = aug ≫ (SZ).g := by
   letI : Algebra K ℂ := σ.toAlgebra
   letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
   letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
@@ -105,27 +105,27 @@ private def cartierUnitModelQuotientComplex :
     letI : Algebra K ℂ := σ.toAlgebra
     letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
     letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
-    B ⟶ BC.obj SZ.X₃ :=
+    B ⟶ (BC).obj (SZ).X₃ :=
   letI : Algebra K ℂ := σ.toAlgebra
   letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
   letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
  
-  z.hom ≫ BC.map (commonCechModelToFullZ C₀ O MO ≫ SZ.g)
+  (z).hom ≫ (BC).map (commonCechModelToFullZ C₀ O MO ≫ (SZ).g)
 
 private def cartierUnitModelQuotientCycles :
     letI : Algebra K ℂ := σ.toAlgebra
     letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
     letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
-    TwoTermH0 MO.d →ₗ[R] _ :=
+    TwoTermH0 (MO).d →ₗ[R] _ :=
   letI : Algebra K ℂ := σ.toAlgebra
   letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
   letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
  
   (fullCechTruncationKernelEquiv rhoQ U).toLinearMap.comp
-    (((commonCechTruncationMap C₀ g).H0map).comp MO.toC.H0map)
+    (((commonCechTruncationMap C₀ g).H0map).comp (MO).toC.H0map)
 
 /-- Read this PARTICULAR model map in the existing kernel homology data.
-Its map on H0 is literally the original restriction of MO.toC.H0map. -/
+Its map on H0 is literally the original restriction of (MO).toC.H0map. -/
 private def cartierUnitModelQuotientH0Data :
     letI : Algebra K ℂ := σ.toAlgebra
     letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
@@ -138,8 +138,8 @@ private def cartierUnitModelQuotientH0Data :
   letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   let f := (shortComplexFunctor (ModuleCat ℂ) (ComplexShape.up ℤ) 0).map
     (cartierUnitModelQuotientComplex C E σ)
-  let u := F.map (ModuleCat.ofHom (cartierUnitModelQuotientCycles C E))
-  have hi : u ≫ qData.i = mData.i ≫ f.τ₂ := by
+  let u := (F).map (ModuleCat.ofHom (cartierUnitModelQuotientCycles C E))
+  have hi : u ≫ (qData).i = (mData).i ≫ f.τ₂ := by
     apply ModuleCat.hom_ext
     apply TensorProduct.ext
     intro a x
@@ -156,15 +156,15 @@ private def cartierUnitModelQuotientH0Data :
       serreSheafCechFunctorZ,ShortComplex.moduleCatLeftHomologyData]
     rfl
   refine { φK := u, φH := u, commi := hi, commf' := ?_, commπ := ?_ }
-  · apply (cancel_mono qData.i).1
-    rw [Category.assoc,hi,← Category.assoc,mData.f'_i,Category.assoc,qData.f'_i]
+  · apply (cancel_mono (qData).i).1
+    rw [Category.assoc,hi,← Category.assoc,(mData).f'_i,Category.assoc,(qData).f'_i]
     exact f.comm₁₂.symm
   · simp only [unitQuotientFinite% cartierFiniteH0Data,
       unitQuotientData% cartierPrimalQuotientH0Data,
       ShortComplex.LeftHomologyData.map_π,HomologicalComplex.extend.leftHomologyData_π,
       twoTermCochainH0Data,fullCechH0Data,Functor.map_id,Category.comp_id,Category.id_comp]
 
-private theorem cartierUnitModelQuotientPointH0 (x : B.homology 0) :
+private theorem cartierUnitModelQuotientPointH0 (x : (B).homology 0) :
     letI : Algebra K ℂ := σ.toAlgebra
     letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
     letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
@@ -176,9 +176,9 @@ private theorem cartierUnitModelQuotientPointH0 (x : B.homology 0) :
   letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   have h := congrArg (fun f => f x)
     (cartierUnitModelQuotientH0Data C E σ).homologyMap_comm
-  change qData.homologyIso.hom
+  change (qData).homologyIso.hom
       (homologyMap (cartierUnitModelQuotientComplex C E σ) 0 x) =
-    F.map (ModuleCat.ofHom (cartierUnitModelQuotientCycles C E))
+    (F).map (ModuleCat.ofHom (cartierUnitModelQuotientCycles C E))
       (originalCartierDirectFiniteH0 σ MO 0 x) at h
   change arithmeticOriginalQuotientH0 C₀ σ E O hO
       (((commonCechTruncationH0 C₀ Q).baseChange R ℂ _ _)
@@ -203,11 +203,11 @@ private theorem cartierUnitModelQuotientPointH0 (x : B.homology 0) :
         LinearMap.baseChange_tmul,cartierUnitModelQuotientCycles,LinearMap.comp_apply,
         LinearEquiv.symm_apply_apply]
       apply congrArg (fun t => a ⊗ₜ[R] t)
-      exact commonCechTruncationH0_naturality C₀ g (MO.toC.H0map v)
+      exact commonCechTruncationH0_naturality C₀ g ((MO).toC.H0map v)
 
 /-- The full actual unit total map, not only its finite-image restriction.
 Coverage is by its already fixed finite-lift homology equivalence. -/
-theorem originalCartierPrimalConeQuotientPointH0_inr (Y : TP.homology 0) :
+theorem originalCartierPrimalConeQuotientPointH0_inr (Y : (TP).homology 0) :
     letI : Algebra K ℂ := σ.toAlgebra
     letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
     letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
@@ -220,24 +220,24 @@ theorem originalCartierPrimalConeQuotientPointH0_inr (Y : TP.homology 0) :
   letI := originalCartierUnitPrimalFiniteComplexMap_H0 C E σ
   letI := originalCartierPrimalConeCoefficients_homologyMap_isIso C E σ
   letI := originalCartierPrimalInsertionConeQuotientTotal_quasiIso C E
-  letI : QuasiIso (BC.map qR) := inferInstance
-  have hl : l = z.hom ≫ BC.map liftR ≫ b := rfl
+  letI : QuasiIso ((BC).map qR) := inferInstance
+  have hl : l = (z).hom ≫ (BC).map liftR ≫ b := rfl
   have hi : l ≫ mappingCone.inr rσ =
-      (z.hom ≫ BC.map liftR ≫ BC.map (mappingCone.inr rR)) ≫ coef := by
+      ((z).hom ≫ (BC).map liftR ≫ (BC).map (mappingCone.inr rR)) ≫ coef := by
     rw [hl,Category.assoc,Category.assoc,← originalCartierPrimalConeCoefficients_inr]
     simp only [Category.assoc]
-  have hq : BC.map (mappingCone.inr rR) ≫ BC.map qR =
-      BC.map aug ≫ BC.map SZ.g := by
+  have hq : (BC).map (mappingCone.inr rR) ≫ (BC).map qR =
+      (BC).map aug ≫ (BC).map (SZ).g := by
     rw [← Functor.map_comp,originalCartierPrimalInsertionConeQuotientTotal_inr,
       Functor.map_comp]
-  have H := F.mapHomotopy
-    ((arithmeticS3BModelLift_homotopy C O hO MO).compRight SZ.g)
+  have H := (F).mapHomotopy
+    ((arithmeticS3BModelLift_homotopy C O hO MO).compRight (SZ).g)
   have HH : Homotopy
-      ((z.hom ≫ BC.map liftR ≫ BC.map (mappingCone.inr rR)) ≫ BC.map qR)
+      (((z).hom ≫ (BC).map liftR ≫ (BC).map (mappingCone.inr rR)) ≫ (BC).map qR)
       (cartierUnitModelQuotientComplex C E σ) := by
     rw [Category.assoc,Category.assoc,hq]
     simpa only [cartierUnitModelQuotientComplex,Functor.map_comp,Category.assoc]
-      using H.compLeft z.hom
+      using H.compLeft (z).hom
   obtain ⟨x,rfl⟩ := (ModuleCat.epi_iff_surjective (homologyMap l 0)).1 inferInstance Y
   have hu : originalCartierUnitTotalPointH0 C E σ (homologyMap l 0 x) =
       originalCartierFinitePointH0 C₀ O hO MO σ 0 x := by
@@ -246,10 +246,10 @@ theorem originalCartierPrimalConeQuotientPointH0_inr (Y : TP.homology 0) :
     rw [← ModuleCat.comp_apply,IsIso.hom_inv_id,ModuleCat.id_apply]
   rw [hu,← ModuleCat.comp_apply,← homologyMap_comp,hi,homologyMap_comp]
   change originalCartierPrimalQuotientCechPointH0 C E σ
-    (homologyMap (BC.map qR) 0
+    (homologyMap ((BC).map qR) 0
       (inv (homologyMap coef 0)
         (homologyMap coef 0
-          (homologyMap (z.hom ≫ BC.map liftR ≫ BC.map (mappingCone.inr rR)) 0 x)))) = _
+          (homologyMap ((z).hom ≫ (BC).map liftR ≫ (BC).map (mappingCone.inr rR)) 0 x)))) = _
   rw [← ModuleCat.comp_apply,IsIso.hom_inv_id,ModuleCat.id_apply,
     ← ModuleCat.comp_apply,← homologyMap_comp,HH.homologyMap_eq 0]
   exact cartierUnitModelQuotientPointH0 C E σ x
@@ -272,8 +272,8 @@ theorem originalAdjunctionSupportScalarSection_unit :
   rw [unitQuotientSectionsApply%]
   change (pullbackUnitIso' iσ).hom.app ⊤
     (((Scheme.Modules.pullback iσ).map (pullbackUnitIso' jσ).hom).app ⊤
-      (H0AddEquiv (modAb S0.X₃) ⊤
-        (H'map ((moduleSheafToAb (complexFibre C₀ σ)).map S0.g) 0 ⊤
+      (H0AddEquiv (modAb (S0).X₃) ⊤
+        (H'map ((moduleSheafToAb (complexFibre C₀ σ)).map (S0).g) 0 ⊤
           (originalAdjunctionPointUnitH0 C σ)))) = 1
   rw [H'map_apply,H0AddEquiv_comp_mk₀]
   unfold originalAdjunctionPointUnitH0

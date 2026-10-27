@@ -52,7 +52,7 @@ def actualRRRestrictionEPointCoordinate (N : C.X.Modules) (j : J)
   letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
   letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
  
-  (G.mapIso η[N,j]).toLinearEquiv.trans e
+  ((G).mapIso η[N,j]).toLinearEquiv.trans e
 
 /-- A useful uncurried form of the already proved actual point map. -/
 theorem actualRRRestrictionPointMap_fibreComparison
@@ -61,7 +61,7 @@ theorem actualRRRestrictionPointMap_fibreComparison
     letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
     letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     actualRRRestrictionPointMap C E σ N M a j =
-      (G.map (η[N,j].inv ≫
+      ((G).map (η[N,j].inv ≫
         (Scheme.Modules.pullback r[j]).map ((Scheme.Modules.pullback p).map a) ≫
         η[M,j].hom)).hom := by
   letI : Algebra K ℂ := σ.toAlgebra
@@ -160,8 +160,8 @@ theorem actualRRRestrictionFibreComparison_unitCoordinate (j : J)
     letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
     letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     actualRRDoublePullbackUnitCoordinate t q[j].val
-      (G.map η[SheafOfModules.unit C.X.ringCatSheaf,j].hom
-        (G.map ((Scheme.Modules.pullback r[j]).map
+      ((G).map η[SheafOfModules.unit C.X.ringCatSheaf,j].hom
+        ((G).map ((Scheme.Modules.pullback r[j]).map
           ((Scheme.Modules.pullback p).map (pullbackUnitIso E.ι).inv)) z)) =
       actualRRDoublePullbackUnitCoordinate p r[j] z := by
   letI : Algebra K ℂ := σ.toAlgebra
@@ -178,7 +178,7 @@ theorem actualRRRestrictionFibreComparison_unitCoordinate (j : J)
     rw [hu]
     simp only [← Category.assoc, ← Functor.map_comp, Iso.inv_hom_id,
       Functor.map_id, Category.id_comp]
-  have hx := congrArg (fun a => geometricComplexUnitFibreIso.hom (G.map a z)) h
+  have hx := congrArg (fun a => geometricComplexUnitFibreIso.hom ((G).map a z)) h
   simpa only [actualRRDoublePullbackUnitCoordinate, Iso.trans_hom,
     Functor.mapIso_hom, Functor.map_comp, ConcreteCategory.comp_apply] using hx
 
@@ -196,10 +196,10 @@ theorem actualRRRestrictionTensorPointCoordinate_compare
         (pullback_locallyRankOne E.ι M hM)
         (actualRRRestrictionEPointCoordinate C E σ L j eL)
         (actualRRRestrictionEPointCoordinate C E σ M j eM)
-        (G.map ((Scheme.Modules.pullback r[j]).map
+        ((G).map ((Scheme.Modules.pullback r[j]).map
           ((Scheme.Modules.pullback p).map (lineTensorPullbackIso E.ι L M hL hM).hom)) z) =
     (pointScalarTensor% actualRRArithmeticTensorPointCoordinates) C σ q[j] L M hL hM eL eM
-      (G.map η[sheafTensor L M,j].hom z) := by
+      ((G).map η[sheafTensor L M,j].hom z) := by
   letI : Algebra K ℂ := σ.toAlgebra
   letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
   letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
@@ -219,22 +219,22 @@ theorem actualRRRestrictionTensorPointCoordinate_compare
     (pullback_locallyRankOne q[j].val _ (pullback_locallyRankOne t M hM))
   let eA := actualRRRestrictionEPointCoordinate C E σ L j eL
   let eB := actualRRRestrictionEPointCoordinate C E σ M j eM
-  let v := G.map ((Scheme.Modules.pullback r[j]).map
+  let v := (G).map ((Scheme.Modules.pullback r[j]).map
       ((Scheme.Modules.pullback p).map (lineTensorPullbackIso E.ι L M hL hM).hom) ≫
     (actualRRDoubleTensorPullbackIso p r[j] R[L] R[M]
       (pullback_locallyRankOne E.ι L hL) (pullback_locallyRankOne E.ι M hM)).hom) z
   have h := actualRRSpecGammaTensor_natural A B A' B' eA eB eL eM
     η[L,j].hom η[M,j].hom v
-  have hc := congrArg (fun a => G.map a z)
+  have hc := congrArg (fun a => (G).map a z)
     (actualRRRestrictionFibreComparison_tensor C E σ L M hL hM j)
   simp only [Functor.map_comp, ConcreteCategory.comp_apply] at hc
   change (TensorProduct.lid ℂ ℂ) ((TensorProduct.congr eA eB)
       ((specGammaTensorIso A B eA eB).hom v)) = _
   rw [show (pointScalarTensor% actualRRArithmeticTensorPointCoordinates)
-      C σ q[j] L M hL hM eL eM (G.map η[sheafTensor L M,j].hom z) =
+      C σ q[j] L M hL hM eL eM ((G).map η[sheafTensor L M,j].hom z) =
     (TensorProduct.lid ℂ ℂ) ((TensorProduct.congr eL eM)
       ((specGammaTensorIso A' B' eL eM).hom
-        (G.map (sheafTensorMap η[L,j].hom η[M,j].hom) v))) from by
+        ((G).map (sheafTensorMap η[L,j].hom η[M,j].hom) v))) from by
       change _ = _
       rw [← hc]
       rfl]
@@ -242,10 +242,10 @@ theorem actualRRRestrictionTensorPointCoordinate_compare
   congr 1
   change (TensorProduct.congr eA eB) _ =
     (TensorProduct.congr eL eM)
-      (TensorProduct.map (G.map η[L,j].hom).hom (G.map η[M,j].hom).hom _)
+      (TensorProduct.map ((G).map η[L,j].hom).hom ((G).map η[M,j].hom).hom _)
   have ht : ∀ w, (TensorProduct.congr eA eB) w =
       (TensorProduct.congr eL eM)
-        (TensorProduct.map (G.map η[L,j].hom).hom (G.map η[M,j].hom).hom w) := by
+        (TensorProduct.map ((G).map η[L,j].hom).hom ((G).map η[M,j].hom).hom w) := by
     intro w
     induction w using TensorProduct.induction_on with
     | zero => simp only [map_zero]
@@ -278,18 +278,18 @@ theorem actualRRNormTensorRightEPoint_scalar
     letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
     letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     actualRRDoublePullbackUnitCoordinate p r[j]
-      (G.map ((Scheme.Modules.pullback r[j]).map ((Scheme.Modules.pullback p).map
+      ((G).map ((Scheme.Modules.pullback r[j]).map ((Scheme.Modules.pullback p).map
         (actualRRNormTensorRightSheafMap C E L M hL hM)))
-        ((G.mapIso η[M,j]).inv y)) =
+        (((G).mapIso η[M,j]).inv y)) =
     actualRRNormTensorPointScalar C E σ L M hL hM j eM * eM y := by
   letI : Algebra K ℂ := σ.toAlgebra
   letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
   letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   let a : F[M,j] →ₗ[ℂ] ℂ :=
     (actualRRDoublePullbackUnitCoordinate p r[j]).toLinearMap ∘ₗ
-      (G.map ((Scheme.Modules.pullback r[j]).map ((Scheme.Modules.pullback p).map
+      ((G).map ((Scheme.Modules.pullback r[j]).map ((Scheme.Modules.pullback p).map
         (actualRRNormTensorRightSheafMap C E L M hL hM)))).hom ∘ₗ
-      (G.mapIso η[M,j]).inv.hom
+      ((G).mapIso η[M,j]).inv.hom
   have hy : y = eM y • eM.symm 1 := by
     apply eM.injective
     simp only [map_smul, LinearEquiv.apply_symm_apply, smul_eq_mul, mul_one]
@@ -338,8 +338,8 @@ theorem actualRRNormTensorProductPoint_scalar
   letI : Algebra K ℂ := σ.toAlgebra
   letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
   letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
-  let zE := (G.mapIso η[sheafTensor L M,j]).inv z
-  let zT := G.map ((Scheme.Modules.pullback r[j]).map
+  let zE := ((G).mapIso η[sheafTensor L M,j]).inv z
+  let zT := (G).map ((Scheme.Modules.pullback r[j]).map
       ((Scheme.Modules.pullback p).map (lineTensorPullbackIso E.ι L M hL hM).hom)) zE
   have hs := actualRRDoublePullbackTensor_sameFunctional p r[j] R[L] R[M]
     (pullback_locallyRankOne E.ι L hL) (pullback_locallyRankOne E.ι M hM)

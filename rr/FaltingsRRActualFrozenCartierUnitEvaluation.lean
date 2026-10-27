@@ -50,12 +50,12 @@ variable (k : primeHorizontalPointIndex K (primeHorizontalGenericField (C.toProj
 local notation "q" => primeHorizontalOriginalPoint C₀ E σ k
 local notation "Xσ" => complexFibre C₀ σ
 local notation "ι" => complexFibreι C₀ σ
-local notation "x" => q.val (IsLocalRing.closedPoint (CommRingCat.of ℂ))
-local notation "R" => Xσ.presheaf.stalk x
-local notation "s" => Xσ.fromSpecStalk x
+local notation "x" => (q).val (IsLocalRing.closedPoint (CommRingCat.of ℂ))
+local notation "R" => (Xσ).presheaf.stalk x
+local notation "s" => (Xσ).fromSpecStalk x
 local notation "iσ" => complexFibreProjectiveEmbedding C₀ σ
 local notation "B" => (unitData% originalPointAmbientStalk) C E σ k
-local notation "ρ" => (iσ.stalkMap x).hom
+local notation "ρ" => ((iσ).stalkMap x).hom
 local notation "O" => SheafOfModules.unit C.X.ringCatSheaf
 local notation "hO" => locallyRankOne_unit C.X
 local notation "GX" => arithmeticSerrePushforward C₀ O hO
@@ -72,22 +72,22 @@ local notation "ΓR" => moduleSpecΓFunctor (R := R)
 uses its defining affine pullback unit, not a chosen module generator. -/
 private theorem originalCurveStalkUnitGenerator :
     (Scheme.ΓSpecIso R).hom
-      (ΓR.map ((Scheme.Modules.pullback s).map (pullbackUnitIso ι).hom ≫
+      ((ΓR).map ((Scheme.Modules.pullback s).map (pullbackUnitIso ι).hom ≫
         (pullbackUnitIso s).hom)
         (((unitAmbient% originalPointCurveStalkSectionsTensorIso) C E σ k O hO).hom
           ((1 : R) ⊗ₜ[Γ(C.X,V),ψ] (1 : Γ(C.X,V))))) = 1 := by
   let a := Spec.map (CommRingCat.ofHom ψ)
-  let N := O.restrict hV.fromSpec
+  let N := (O).restrict (hV).fromSpec
   have hsec : (affineOpenSectionsIso O V hV).inv (1 : Γ(C.X,V)) =
-      (1 : Γ(C.X,hV.fromSpec ''ᵁ ⊤)) := by
+      (1 : Γ(C.X,(hV).fromSpec ''ᵁ ⊤)) := by
     simp only [affineOpenSectionsIso, originalAffineSectionsLinearIso,
       Iso.trans_inv, Scheme.Modules.restrictAppIso, Iso.refl_inv,
       Scheme.Modules.restrictFunctorComp_inv_app_app, map_one]
-  have hr : ((Scheme.Modules.restrictFunctorIsoPullback hV.fromSpec).hom.app O).app ⊤
-      (1 : Γ(C.X,hV.fromSpec ''ᵁ ⊤)) =
-      ((Scheme.Modules.pullbackPushforwardAdjunction hV.fromSpec).unit.app O).app ⊤ 1 := by
+  have hr : ((Scheme.Modules.restrictFunctorIsoPullback (hV).fromSpec).hom.app O).app ⊤
+      (1 : Γ(C.X,(hV).fromSpec ''ᵁ ⊤)) =
+      ((Scheme.Modules.pullbackPushforwardAdjunction (hV).fromSpec).unit.app O).app ⊤ 1 := by
     have hh := congrArg (fun f => f.app ⊤ (1 : Γ(C.X,⊤)))
-      (originalRestrictPullback_unit hV.fromSpec O)
+      (originalRestrictPullback_unit (hV).fromSpec O)
     simpa only [Scheme.Modules.Hom.comp_app, ConcreteCategory.comp_apply,
       Scheme.Modules.pushforward_map_app,
       Scheme.Modules.restrictAdjunction_unit_app_app, map_one] using hh
@@ -102,8 +102,8 @@ private theorem originalCurveStalkUnitGenerator :
   change (Scheme.ΓSpecIso R).hom
     ((pullbackUnitIso a).hom.app ⊤
       (((Scheme.Modules.pullback a).map
-        (((Scheme.Modules.restrictFunctorIsoPullback hV.fromSpec).hom.app O) ≫
-          (pullbackUnitIso hV.fromSpec).hom)).app ⊤
+        (((Scheme.Modules.restrictFunctorIsoPullback (hV).fromSpec).hom.app O) ≫
+          (pullbackUnitIso (hV).fromSpec).hom)).app ⊤
         (((Scheme.Modules.pullbackPushforwardAdjunction a).unit.app N).app ⊤ 1))) = 1
   rw [pullbackMap_unit_top]
   simp only [Scheme.Modules.Hom.comp_app, ConcreteCategory.comp_apply]
@@ -113,7 +113,7 @@ private theorem originalCurveStalkUnitGenerator :
 arithmetic unit, including its two pullback-unit maps. -/
 private theorem originalAmbientStalkUnitGenerator :
     (Scheme.ΓSpecIso R).hom
-      (ΓR.map ((Scheme.Modules.pullback s).map (pullbackUnitIso ι).hom ≫
+      ((ΓR).map ((Scheme.Modules.pullback s).map (pullbackUnitIso ι).hom ≫
         (pullbackUnitIso s).hom)
         ((originalPointStalkCoefficientComparison C E σ k O hO).hom
           (((unitData% originalPointStalkGeometricSectionsIso) C E σ k GX).hom
@@ -123,7 +123,7 @@ private theorem originalAmbientStalkUnitGenerator :
       ((1 : B) ⊗ₜ[T,θ] ((1 : T) ⊗ₜ[Γ(space (𝓞 K) C.dimension,U),α]
         (1 : Γ(GX,U)))) =
       ((unitAmbient% originalPointAmbientStalkSectionsTensorIso) C E σ k O hO).hom
-        ((1 : B) ⊗ₜ[Γ(space (𝓞 K) C.dimension,U),θ.comp α] (1 : Γ(GX,U))) := by
+        ((1 : B) ⊗ₜ[Γ(space (𝓞 K) C.dimension,U),(θ).comp α] (1 : Γ(GX,U))) := by
     rw [← ModuleCat.extendScalarsComp_hom_app_one_tmul]
     simp only [unitData% originalPointStalkGeometricSectionsIso,
       unitAmbient% originalPointAmbientStalkSectionsTensorIso,
@@ -144,19 +144,19 @@ variable {K : Type} [Field K] [NumberField K]
 local notation "C₀" => C.toProjectiveFlatRelativeCurve
 variable (p : (unitLines% actualRRPrime) (C.toProjectiveFlatRelativeCurve)) (hp : (C.f p.1).asIdeal = ⊥)
 local notation "E" => (unitLines% actualRRHorizontalCartier) C₀ hregular hdim p hp
-local instance : IsIntegral E.D := (unitLines% actualRRPrimeClosure_isIntegral) C₀ p
+local instance : IsIntegral (E).D := (unitLines% actualRRPrimeClosure_isIntegral) C₀ p
 variable (j : Fin (primeHorizontalOrderedPoints (C.toProjectiveFlatRelativeCurve) ((unitLines% actualRRHorizontalCartier) (C.toProjectiveFlatRelativeCurve) hregular hdim p hp) w.embedding).length)
 local notation "q" => (unitOrdered% actualRRHorizontalOrderedPoint) C₀ hregular hdim p hp w.embedding j
 local notation "Xσ" => complexFibre C₀ w.embedding
 local notation "Pσ" => complexProjectiveAmbient C₀ w.embedding
 local notation "iσ" => complexFibreProjectiveEmbedding C₀ w.embedding
-local notation "x" => q.val (IsLocalRing.closedPoint (CommRingCat.of ℂ))
-local notation "R" => Xσ.presheaf.stalk x
-local notation "B" => Pσ.presheaf.stalk (iσ x)
+local notation "x" => (q).val (IsLocalRing.closedPoint (CommRingCat.of ℂ))
+local notation "R" => (Xσ).presheaf.stalk x
+local notation "B" => (Pσ).presheaf.stalk (iσ x)
 local notation "m" => IsLocalRing.maximalIdeal B
-local notation "ρ" => (iσ.stalkMap x).hom
-local notation "εR" => (Scheme.stalkClosedPointTo q.val).hom
-local notation "εB" => (Scheme.stalkClosedPointTo (q.val ≫ iσ)).hom
+local notation "ρ" => ((iσ).stalkMap x).hom
+local notation "εR" => (Scheme.stalkClosedPointTo (q).val).hom
+local notation "εB" => (Scheme.stalkClosedPointTo ((q).val ≫ iσ)).hom
 local notation "S" => actualRRFrozenCorrectionCartierRow C hregular hdim w p hp j
 local notation "e" => actualRRFrozenCartierUnitCoefficientFrame C hregular hdim w p hp j
 local notation "β" => actualRRFrozenOriginalCartierPointMap C hregular hdim w p hp j
@@ -180,7 +180,7 @@ theorem actualRRFrozenAmbientResiduePointMap_injective :
     Function.Injective (actualRRFrozenAmbientResiduePointMap C hregular hdim w p hp j) :=
   (actualRRFrozenAmbientResiduePointMap C hregular hdim w p hp j).injective
 
-private def frozenOriginalUnitGenerator : S.X₂ := by
+private def frozenOriginalUnitGenerator : (S).X₂ := by
   simpa only [unitData% originalPointAmbientStalk, unitData% originalAmbientPoint,
     unitData% originalPoint, ← actualRRFrozenOriginalPointIndex_point C hregular hdim w p hp j,
     Scheme.Hom.comp_apply] using
@@ -190,7 +190,7 @@ private def frozenOriginalUnitGenerator : S.X₂ := by
           (locallyRankOne_unit C.X), (unitData% originalPointArithmeticChart) C E w.embedding j₀))))
 
 private theorem frozenOriginalUnitGenerator_frame :
-    e.hom (frozenOriginalUnitGenerator C hregular hdim w p hp j) = 1 := by
+    (e).hom (frozenOriginalUnitGenerator C hregular hdim w p hp j) = 1 := by
   have h := originalAmbientStalkUnitGenerator C E w.embedding j₀
   simpa only [actualRRFrozenCartierUnitCoefficientFrame, frozenOriginalUnitGenerator,
     actualRRCanonicalSelectedAmbientUnitCoefficientIso,
@@ -201,7 +201,7 @@ private theorem frozenOriginalUnitGenerator_frame :
     Scheme.Hom.comp_apply] using h
 
 private theorem frozenOriginalUnitGenerator_point :
-    β (S.g (frozenOriginalUnitGenerator C hregular hdim w p hp j)) = 1 := by
+    β ((S).g (frozenOriginalUnitGenerator C hregular hdim w p hp j)) = 1 := by
   have h := (unitData% originalPointAffineCartierToPoint_projection) C E w.embedding j₀
   dsimp only [actualRRFrozenOriginalCartierPointMap,
     actualRRFrozenCorrectionCartierRow, actualRRFrozenCorrectionAffineCartierRow,
@@ -219,20 +219,20 @@ private theorem frozenOriginalUnitGenerator_point :
 
 /-- Every original P coefficient is generated over the actual AMBIENT stalk
 by the displayed unit: the embedding stalk map is genuinely surjective. -/
-private theorem frozenOriginalUnitGenerator_spans (z : S.X₂) :
+private theorem frozenOriginalUnitGenerator_spans (z : (S).X₂) :
     ∃ b : B, z = b • frozenOriginalUnitGenerator C hregular hdim w p hp j := by
-  obtain ⟨b,hb⟩ := iσ.stalkMap_surjective x (e.hom z)
+  obtain ⟨b,hb⟩ := (iσ).stalkMap_surjective x ((e).hom z)
   refine ⟨b, ?_⟩
-  apply (ConcreteCategory.bijective_of_isIso e.hom).1
+  apply (ConcreteCategory.bijective_of_isIso (e).hom).1
   rw [map_smul, frozenOriginalUnitGenerator_frame]
-  change e.hom z = ρ b * 1
+  change (e).hom z = ρ b * 1
   simpa only [mul_one] using hb.symm
 
 /-- The required ORIGINAL quotient augmentation/unit-frame normalization.
 No quotient scalar, commuting square or metric identity is an input. -/
-theorem actualRRFrozenCartierUnitCoefficientFrame_point (z : S.X₂) :
-    actualRRFrozenAmbientResiduePointMap C hregular hdim w p hp j (β (S.g z)) =
-      εR (e.hom z) := by
+theorem actualRRFrozenCartierUnitCoefficientFrame_point (z : (S).X₂) :
+    actualRRFrozenAmbientResiduePointMap C hregular hdim w p hp j (β ((S).g z)) =
+      εR ((e).hom z) := by
   obtain ⟨b,rfl⟩ := frozenOriginalUnitGenerator_spans C hregular hdim w p hp j z
   rw [map_smul, map_smul, frozenOriginalUnitGenerator_point,
     map_smul, frozenOriginalUnitGenerator_frame]
@@ -240,7 +240,7 @@ theorem actualRRFrozenCartierUnitCoefficientFrame_point (z : S.X₂) :
       ((Ideal.Quotient.mk m b) * 1) = εR (ρ b * 1)
   simp only [mul_one, actualRRFrozenAmbientResiduePointMap, Ideal.Quotient.lift_mk]
   exact congrArg (fun f => f b)
-    (congrArg CommRingCat.Hom.hom (Scheme.stalkClosedPointTo_comp q.val iσ))
+    (congrArg CommRingCat.Hom.hom (Scheme.stalkClosedPointTo_comp (q).val iσ))
 
 end FrozenOriginalPoint
 end ArithCoh.Faltings.RiemannRochConstruction

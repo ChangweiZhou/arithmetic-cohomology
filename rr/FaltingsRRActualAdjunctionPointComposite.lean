@@ -76,7 +76,7 @@ def originalAdjunctionPointScalarInsertion :
   letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
   letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
  
-  (TensorProduct.congr eI.symm qB.symm).trans
+  (TensorProduct.congr (eI).symm (qB).symm).trans
     ((TensorProduct.AlgebraTensorModule.distribBaseChange R ℂ _ _).symm.trans
       ((((TensorProduct.congr (LinearEquiv.refl R _)
         (originalAdjunctionPullbackUnitDet C E hO).symm).trans
@@ -92,7 +92,7 @@ def originalAdjunctionPointDualInsertion :
   letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
   letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
  
-  (TensorProduct.congr eSO.symm qW.symm).trans
+  (TensorProduct.congr (eSO).symm (qW).symm).trans
     ((TensorProduct.AlgebraTensorModule.distribBaseChange R ℂ _ _).symm.trans
       (((originalAdjunctionDualInsertion C E hO).baseChange R ℂ _ _).trans eSI))
 

@@ -56,10 +56,10 @@ variable
   (w : InfinitePlace K)
   (p : (signedTraceLines% actualRRPrime) (C.toProjectiveFlatRelativeCurve)) (hp : (C.f p.1).asIdeal = ⊥)
 local notation "E" => (signedTraceLines% actualRRHorizontalCartier) C₀ hregular hdim p hp
-local instance : IsIntegral E.D := (signedTraceLines% actualRRPrimeClosure_isIntegral) C₀ p
+local instance : IsIntegral (E).D := (signedTraceLines% actualRRPrimeClosure_isIntegral) C₀ p
 local notation "PB" => Scheme.Modules.pullback (complexFibreι C₀ w.embedding)
 local notation "Lω" => (signedTraceLines% actualRRDivisorSheaf) C₀ hregular hdim omega_rel
-local notation "S" => arithmeticSerreTarget C (immersionIdealSheaf E.ι) E.cartier
+local notation "S" => arithmeticSerreTarget C (immersionIdealSheaf (E).ι) (E).cartier
 
 attribute [local instance] coordinateAlgebra
 local instance : Algebra K ℂ := w.embedding.toAlgebra
@@ -78,7 +78,7 @@ local notation "n" => (C.dimension : ℤ)
 
 local notation "O" => SheafOfModules.unit C.X.ringCatSheaf
 local notation "hO" => locallyRankOne_unit C.X
-local notation "hS" => arithmeticSerreTarget_locallyRankOne C _ E.cartier
+local notation "hS" => arithmeticSerreTarget_locallyRankOne C _ (E).cartier
 local notation "φ" => baseHom (complexFibreMap C₀ w.embedding)
 local notation "qE" => arithmeticComplexSupportInclusion C₀ w.embedding E
 local notation "S1" => insertionSequence qE (complexLine C₀ w.embedding S)
@@ -109,29 +109,29 @@ local notation "uE" => actualRRRestrictionUnitMetricEvaluationEquiv C₀ E w.emb
 /-- The actual original kappa/H class paired against ANY original primal
 class. This is the already fixed augmentation formula, not residue duality. -/
 private theorem actualRRCanonicalResidueConeClass_pairing (j : J)
-    (X : CP.homology 0) :
+    (X : (CP).homology 0) :
     originalCartierConeHomologyPairing C E w.embedding
-      ((eqToIso (congrArg CD.homology
+      ((eqToIso (congrArg (CD).homology
         (show c=n-1 by have h := C.codimension_add_one; omega))).hom zH[j]) X =
       -uE (qP X) j := by
-  obtain ⟨v,hv⟩ := (ModuleCat.epi_iff_surjective (CP.sc 0).homologyπ).1 inferInstance X
-  let x := (CP.sc 0).moduleCatCyclesIso.hom v
-  have hx : CP.d 0 1 x.val = 0 := by simpa using x.property
+  obtain ⟨v,hv⟩ := (ModuleCat.epi_iff_surjective ((CP).sc 0).homologyπ).1 inferInstance X
+  let x := ((CP).sc 0).moduleCatCyclesIso.hom v
+  have hx : (CP).d 0 1 x.val = 0 := by simpa using x.property
   have hclass : originalCartierTotalCycleClass CP 0 x.val hx = X := by
     calc
-      originalCartierTotalCycleClass CP 0 x.val hx = (CP.sc 0).homologyπ v := by
-        change (CP.sc 0).homologyπ ((CP.sc 0).moduleCatCyclesIso.inv
-          ((CP.sc 0).moduleCatCyclesIso.hom v)) = _
+      originalCartierTotalCycleClass CP 0 x.val hx = ((CP).sc 0).homologyπ v := by
+        change ((CP).sc 0).homologyπ (((CP).sc 0).moduleCatCyclesIso.inv
+          (((CP).sc 0).moduleCatCyclesIso.hom v)) = _
         rw [← ModuleCat.comp_apply,Iso.hom_inv_id,ModuleCat.id_apply]
       _ = X := hv
   rw [← hclass]
-  have hcancel : (eqToIso (congrArg CD.homology
+  have hcancel : (eqToIso (congrArg (CD).homology
       (show c=n-1 by have h := C.codimension_add_one; omega))).hom zH[j] =
       originalCartierTotalCycleClass CD (n-1) z[j]
         (by simpa only [show n-1+1=n by omega] using hz[j]) := by
-    change (eqToIso (congrArg CD.homology
+    change (eqToIso (congrArg (CD).homology
       (show n-1=c by have h := C.codimension_add_one; omega))).inv
-        ((eqToIso (congrArg CD.homology
+        ((eqToIso (congrArg (CD).homology
           (show n-1=c by have h := C.codimension_add_one; omega))).hom _) = _
     rw [← ModuleCat.comp_apply,Iso.hom_inv_id,ModuleCat.id_apply]
   rw [hcancel,originalCartierConeHomologyPairing_totalCycle]
@@ -142,7 +142,7 @@ private theorem actualRRCanonicalResidueConeClass_pairing (j : J)
 /-- The original trace of the actual supported image of the original point
 private theorem actualRRCanonicalResiduePointCone_trace (j : J) :
     PB0 (PointPair.seqδ φ S1 hs1 (qD zH[j])) oneH = -1 := by
-  let Y : TP.homology 0 := (originalCartierUnitTotalPointH0 C E w.embedding).symm oneH
+  let Y : (TP).homology 0 := (originalCartierUnitTotalPointH0 C E w.embedding).symm oneH
   have h := originalCartierConeHomologyPairing_dualSeqDelta C E w.embedding zH[j] Y
   have hu : originalCartierUnitTotalPointH0 C E w.embedding Y = oneH :=
     LinearEquiv.apply_symm_apply _ _
@@ -155,10 +155,10 @@ private theorem actualRRCanonicalResiduePointCone_trace (j : J) :
 local signs and the original cone-triangle minus retained. This is the
 literal input used by the signed trace sum, not an assumed residue formula. -/
 theorem actualRRCanonicalResiduePoint_trace (j : J) :
-    PB0 (PointPair.seqδ φ S1 hs1 (rE.symm (Pi.single j 1))) oneH =
+    PB0 (PointPair.seqδ φ S1 hs1 ((rE).symm (Pi.single j 1))) oneH =
       (-1 : ℂ)^eps j := by
-  have hq : qD zH[j] = (-1 : ℂ)^localExp j • rE.symm (Pi.single j 1) := by
-    apply rE.injective
+  have hq : qD zH[j] = (-1 : ℂ)^localExp j • (rE).symm (Pi.single j 1) := by
+    apply (rE).injective
     rw [actualRRCanonicalResiduePoint_coneQuotient C hregular hdim hSmooth
       P A hConnected omega_rel eOmega hcanonical w p hp j,
       map_smul,LinearEquiv.apply_symm_apply]
@@ -172,8 +172,8 @@ theorem actualRRCanonicalResiduePoint_trace (j : J) :
   let a : ℂ := (-1 : ℂ)^localExp j
   have haa : a*a=1 := by dsimp [a]; rw [← mul_pow]; simp
   calc
-    PB0 (PointPair.seqδ φ S1 hs1 (rE.symm (Pi.single j 1))) oneH =
-        a * (a * PB0 (PointPair.seqδ φ S1 hs1 (rE.symm (Pi.single j 1))) oneH) := by
+    PB0 (PointPair.seqδ φ S1 hs1 ((rE).symm (Pi.single j 1))) oneH =
+        a * (a * PB0 (PointPair.seqδ φ S1 hs1 ((rE).symm (Pi.single j 1))) oneH) := by
       rw [← mul_assoc,haa,one_mul]
     _ = a * (-1) := by rw [ht]
     _ = (-1 : ℂ)^eps j := by

@@ -51,8 +51,8 @@ variable (a : Module.Basis (Fin 1) ℂ (HR (baseHom (complexFibreMap C σ)) (res
   (b : Module.Basis (Fin ss.length) ℂ (HR (baseHom (complexFibreMap C σ)) (cokernel (iteratedInclusion (complexFibreMap C σ) N ss)) 0))
   (c₀ : GeometricComplexPointFibre N p.val →ₗ[ℂ] ℂ)
   (c : ∀ j : Fin ss.length, GeometricComplexPointFibre N (ss[j.val]).val →ₗ[ℂ] ℂ)
-local notation "s" => R.chooseSection
-local notation "ab" => (orderedSumBasis a b).map (R.split s)
+local notation "s" => (R).chooseSection
+local notation "ab" => (orderedSumBasis a b).map ((R).split s)
 
 /-- Actual support evaluation of the original adapted row basis. Each index
 is still its original head or original tail position. -/
@@ -101,9 +101,9 @@ theorem actualRRSuffixAdaptedEvaluationMatrix_blocks :
     rw [finSumFinEquiv_apply_right, rowAdaptedBasis_right,
       ← actualRRSuffixFiltration_second_tail_evaluation C σ hSmooth N hN p ss
         ss[i.val] (List.getElem_mem i.isLt)]
-    have hs : R.q (s.1 (b j)) = b j := LinearMap.congr_fun s.2 (b j)
+    have hs : (R).q (s.1 (b j)) = b j := LinearMap.congr_fun s.2 (b j)
     change c i (actualRRSuffixPointEvaluation C σ N ss ss[i.val]
-      (List.getElem_mem i.isLt) (R.q (s.1 (b j)))) = _
+      (List.getElem_mem i.isLt) ((R).q (s.1 (b j)))) = _
     rw [hs]
     rfl
 
@@ -126,7 +126,7 @@ theorem actualRRSuffixRowExterior_topDetVector :
     letI : FiniteDimensional ℂ (HR φ (cokernel (iteratedInclusion f N ss)) 0) :=
       b.finiteDimensional_of_finite
     letI : FiniteDimensional ℂ (HR φ (cokernel (iteratedInclusion f N (p :: ss))) 0) :=
-      ab.finiteDimensional_of_finite
+      (ab).finiteDimensional_of_finite
     rowExterior R (topDetVector a ⊗ₜ[ℂ] topDetVector b) = topDetVector ab := by
   exact rowExterior_topDetVector R a b s
 end ArithCoh.Faltings.RiemannRochConstruction

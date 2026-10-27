@@ -46,25 +46,25 @@ def actualRRNormTensorRightGenericEquiv : (K ⊗[𝓞 K] H[M]) ≃ₗ[K] (K ⊗[
 def actualRRNormTensorProductGenericEquiv : (K ⊗[𝓞 K] H[LM]) ≃ₗ[K] (K ⊗[𝓞 K] H[L]) :=
   originalFiniteCokernelGenericEquiv fP (actualRRNormTensorProductMap_injective C E L M hL hM)
 
-private theorem actualRRNormTensorRight_rank : pM.rank = pU.rank := by
-  have h := Fintype.card_congr ((pM.basis.map
-    (actualRRNormTensorRightGenericEquiv C E L M hL hM)).indexEquiv pU.basis)
+private theorem actualRRNormTensorRight_rank : (pM).rank = (pU).rank := by
+  have h := Fintype.card_congr (((pM).basis.map
+    (actualRRNormTensorRightGenericEquiv C E L M hL hM)).indexEquiv (pU).basis)
   simpa only [Fintype.card_fin] using h
-private theorem actualRRNormTensorProduct_rank : pLM.rank = pL.rank := by
-  have h := Fintype.card_congr ((pLM.basis.map
-    (actualRRNormTensorProductGenericEquiv C E L M hL hM)).indexEquiv pL.basis)
+private theorem actualRRNormTensorProduct_rank : (pLM).rank = (pL).rank := by
+  have h := Fintype.card_congr (((pLM).basis.map
+    (actualRRNormTensorProductGenericEquiv C E L M hL hM)).indexEquiv (pL).basis)
   simpa only [Fintype.card_fin] using h
 
 /-- The exact determinant of Q-to-unit in the retained arithmetic frames. -/
 def actualRRNormTensorRightDeterminant : K :=
   determinantScalar
-    (pM.basis.reindex (finCongr (actualRRNormTensorRight_rank C E L M hL hM)))
-    pU.basis (actualRRNormTensorRightGenericEquiv C E L M hL hM)
+    ((pM).basis.reindex (finCongr (actualRRNormTensorRight_rank C E L M hL hM)))
+    (pU).basis (actualRRNormTensorRightGenericEquiv C E L M hL hM)
 /-- The exact determinant of P tensor Q-to-P in the retained arithmetic frames. -/
 def actualRRNormTensorProductDeterminant : K :=
   determinantScalar
-    (pLM.basis.reindex (finCongr (actualRRNormTensorProduct_rank C E L M hL hM)))
-    pL.basis (actualRRNormTensorProductGenericEquiv C E L M hL hM)
+    ((pLM).basis.reindex (finCongr (actualRRNormTensorProduct_rank C E L M hL hM)))
+    (pL).basis (actualRRNormTensorProductGenericEquiv C E L M hL hM)
 theorem actualRRNormTensorRightDeterminant_ne_zero :
     actualRRNormTensorRightDeterminant C E L M hL hM ≠ 0 := determinantScalar_ne_zero _ _ _
 theorem actualRRNormTensorProductDeterminant_ne_zero :
@@ -72,15 +72,15 @@ theorem actualRRNormTensorProductDeterminant_ne_zero :
 
 private theorem actualRRNormTensorRight_index :
     Real.log (Nat.card (HU ⧸ LinearMap.range fR) : ℝ) +
-      Real.log (ActualBoundaryFlag.latticeNorm (pU.lattice * pM.lattice⁻¹)) =
+      Real.log (ActualBoundaryFlag.latticeNorm ((pU).lattice * (pM).lattice⁻¹)) =
     ∑ w : InfinitePlace K, (w.mult : ℝ) *
       Real.log (w (actualRRNormTensorRightDeterminant C E L M hL hM)) := by
-  let b := pM.basis.reindex (finCongr (actualRRNormTensorRight_rank C E L M hL hM))
-  have hb : (IntegralDeterminantData.ofBasis (𝓞 K) K H[M] b).lattice = pM.lattice := by
+  let b := (pM).basis.reindex (finCongr (actualRRNormTensorRight_rank C E L M hL hM))
+  have hb : (IntegralDeterminantData.ofBasis (𝓞 K) K H[M] b).lattice = (pM).lattice := by
     apply Units.ext
     rw [(IntegralDeterminantData.ofBasis (𝓞 K) K H[M] b).lattice_eq,
-      detIdeal_reindex, ← pM.lattice_eq]
-  have h := originalActualMap_card_times_norm b pU.basis fR
+      detIdeal_reindex, ← (pM).lattice_eq]
+  have h := originalActualMap_card_times_norm b (pU).basis fR
     (actualRRNormTensorRightMap_injective C E L M hL hM)
   rw [hb, ActualBoundaryFlag.ofBasis_lattice_eq HU pU] at h
   have hn : (Nat.card (HU ⧸ LinearMap.range fR) : ℝ) ≠ 0 := Nat.cast_ne_zero.mpr Nat.card_ne_zero
@@ -93,15 +93,15 @@ private theorem actualRRNormTensorRight_index :
 
 private theorem actualRRNormTensorProduct_index :
     Real.log (Nat.card (H[L] ⧸ LinearMap.range fP) : ℝ) +
-      Real.log (ActualBoundaryFlag.latticeNorm (pL.lattice * pLM.lattice⁻¹)) =
+      Real.log (ActualBoundaryFlag.latticeNorm ((pL).lattice * (pLM).lattice⁻¹)) =
     ∑ w : InfinitePlace K, (w.mult : ℝ) *
       Real.log (w (actualRRNormTensorProductDeterminant C E L M hL hM)) := by
-  let b := pLM.basis.reindex (finCongr (actualRRNormTensorProduct_rank C E L M hL hM))
-  have hb : (IntegralDeterminantData.ofBasis (𝓞 K) K H[LM] b).lattice = pLM.lattice := by
+  let b := (pLM).basis.reindex (finCongr (actualRRNormTensorProduct_rank C E L M hL hM))
+  have hb : (IntegralDeterminantData.ofBasis (𝓞 K) K H[LM] b).lattice = (pLM).lattice := by
     apply Units.ext
     rw [(IntegralDeterminantData.ofBasis (𝓞 K) K H[LM] b).lattice_eq,
-      detIdeal_reindex, ← pLM.lattice_eq]
-  have h := originalActualMap_card_times_norm b pL.basis fP
+      detIdeal_reindex, ← (pLM).lattice_eq]
+  have h := originalActualMap_card_times_norm b (pL).basis fP
     (actualRRNormTensorProductMap_injective C E L M hL hM)
   rw [hb, ActualBoundaryFlag.ofBasis_lattice_eq H[L] pL] at h
   have hn : (Nat.card (H[L] ⧸ LinearMap.range fP) : ℝ) ≠ 0 := Nat.cast_ne_zero.mpr Nat.card_ne_zero

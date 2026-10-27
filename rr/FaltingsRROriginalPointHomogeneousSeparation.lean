@@ -75,10 +75,10 @@ private theorem crossArithmeticChart_mem (t : J) :
 private theorem crossArithmeticGerm_evaluation (t : J)
     (s : Γ(P₀,standardOpen (𝓞 K) N i[t])) :
     (Scheme.stalkClosedPointTo qA[t]).hom
-      (P₀.presheaf.germ (standardOpen (𝓞 K) N i[t]) xA[t]
+      ((P₀).presheaf.germ (standardOpen (𝓞 K) N i[t]) xA[t]
         (crossArithmeticChart_mem C E σ t) s) =
       (separation36% originalPointAmbientEval) C E σ t s := by
-  change ((P₀.presheaf.germ (standardOpen (𝓞 K) N i[t]) xA[t]
+  change (((P₀).presheaf.germ (standardOpen (𝓞 K) N i[t]) xA[t]
     (crossArithmeticChart_mem C E σ t) ≫ Scheme.stalkClosedPointTo qA[t]).hom) s = _
   rw [Scheme.germ_stalkClosedPointTo,
     separation36% originalPointAmbientEval_native]
@@ -93,7 +93,7 @@ private theorem crossArithmetic_mem_of_coordinate_ne_zero
     (t : J) (i : Fin (N+1)) (hi : ξ[t] i ≠ 0) :
     xA[t] ∈ standardOpen (𝓞 K) N i := by
   let s := coordinateSection (𝓞 K) N i[t] i
-  let z := P₀.presheaf.germ (standardOpen (𝓞 K) N i[t]) xA[t]
+  let z := (P₀).presheaf.germ (standardOpen (𝓞 K) N i[t]) xA[t]
     (crossArithmeticChart_mem C E σ t) s
   have hz : IsUnit z := by
     apply (isUnit_map_iff (Scheme.stalkClosedPointTo qA[t]).hom z).mp
@@ -134,7 +134,7 @@ local notation "qσ[" t "]" => (separation36% originalAmbientPoint) C E σ t
 private def crossArithmeticRatioValue (t : J) (i : Fin (N+1))
     (hi : xA[t] ∈ standardOpen (𝓞 K) N i) (v : Fin (N+1)) : ℂ :=
   (Scheme.stalkClosedPointTo qA[t]).hom
-    (P₀.presheaf.germ (standardOpen (𝓞 K) N i) xA[t] hi
+    ((P₀).presheaf.germ (standardOpen (𝓞 K) N i) xA[t] hi
       (coordinateSection (𝓞 K) N i v))
 
 private theorem crossArithmeticRatioValue_original (t : J) (v : Fin (N+1)) :
@@ -152,7 +152,7 @@ private theorem crossArithmeticRatioValue_comp (t : J) (i j v : Fin (N+1))
       crossArithmeticRatioValue C E σ t j hj v =
       crossArithmeticRatioValue C E σ t i hi v := by
   let g (a : Fin (N+1)) (ha : xA[t] ∈ standardOpen (𝓞 K) N a)
-      (b : Fin (N+1)) := P₀.presheaf.germ (standardOpen (𝓞 K) N a) xA[t] ha
+      (b : Fin (N+1)) := (P₀).presheaf.germ (standardOpen (𝓞 K) N a) xA[t] ha
         (coordinateSection (𝓞 K) N a b)
   have hg (a : Fin (N+1)) (ha : xA[t] ∈ standardOpen (𝓞 K) N a)
       (b : Fin (N+1)) :
@@ -224,7 +224,7 @@ private theorem crossOriginalChartLift_coordinate (t : J) (i : Fin (N+1))
   have hpre : qA[t] ⁻¹ᵁ standardOpen (𝓞 K) N i = ⊤ :=
     Scheme.preimage_eq_top_of_closedPoint_mem qA[t] ha
   calc
-    AffineSchemePoint.sectionEvaluation fσ q (πσ.app (standardOpen (𝓞 K) N i) s) =
+    AffineSchemePoint.sectionEvaluation fσ q ((πσ).app (standardOpen (𝓞 K) N i) s) =
         ((qA[t].appLE (standardOpen (𝓞 K) N i) ⊤ hpre.ge ≫
           (Scheme.ΓSpecIso (CommRingCat.of ℂ)).hom).hom) s := by
       rw [← hp]

@@ -76,7 +76,7 @@ variable
   (p : (greenResidueLines% actualRRPrime) (C.toProjectiveFlatRelativeCurve))
   (hp : (C.f p.1).asIdeal = ⊥)
 local notation "E" => (greenResidueLines% actualRRHorizontalCartier) C₀ hregular hdim p hp
-local instance : IsIntegral E.D := (greenResidueLines% actualRRPrimeClosure_isIntegral) C₀ p
+local instance : IsIntegral (E).D := (greenResidueLines% actualRRPrimeClosure_isIntegral) C₀ p
 local notation "I" => (greenResidueLines% actualRRPrimeNegative) C₀ p
 local notation "Pp" => (greenResidueLines% actualRRPrimePositive) C₀ hregular hdim p
 local notation "hPp" => (greenResidueLines% actualRRPrimePositive_locallyRankOne) C₀ hregular hdim p
@@ -233,7 +233,7 @@ local notation "hLω" => (greenResidueLines% actualRRDivisorSheaf_locallyRankOne
 local notation "dω[" q "]" => (greenResidueDatum% actualRRFiniteSheafListPointGreenDatum)
   C₀ hregular hdim w.embedding hSmooth P A hConnected
   omega_rel.1 omega_rel.1.support.toList q
-local notation "S" => arithmeticSerreTarget C (immersionIdealSheaf E.ι) E.cartier
+local notation "S" => arithmeticSerreTarget C (immersionIdealSheaf (E).ι) (E).cartier
 
 /-- Literal pure tensor, through the SAME pi-then-point tensor comparisons
 and affine Gamma tensor map as the fixed signed metric. -/

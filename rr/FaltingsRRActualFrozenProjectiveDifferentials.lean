@@ -32,7 +32,7 @@ local notation "C₀" => C.toProjectiveFlatRelativeCurve
 variable (p : (packetLines% actualRRPrime) (C.toProjectiveFlatRelativeCurve))
   (hp : (C.f p.1).asIdeal = ⊥)
 local notation "E" => (packetLines% actualRRHorizontalCartier) C₀ hregular hdim p hp
-local instance : IsIntegral E.D := (packetLines% actualRRPrimeClosure_isIntegral) C₀ p
+local instance : IsIntegral (E).D := (packetLines% actualRRPrimeClosure_isIntegral) C₀ p
 variable (j : Fin (primeHorizontalOrderedPoints (C.toProjectiveFlatRelativeCurve) ((packetLines% actualRRHorizontalCartier) (C.toProjectiveFlatRelativeCurve) hregular hdim p hp) w.embedding).length)
 local notation "qj" => (packetOrdered% actualRRHorizontalOrderedPoint)
   C₀ hregular hdim p hp w.embedding j
@@ -41,7 +41,7 @@ local notation "Pσ" => complexProjectiveAmbient C₀ w.embedding
 local notation "iσ" => complexFibreProjectiveEmbedding C₀ w.embedding
 local notation "xj" => (qj).val (IsLocalRing.closedPoint (CommRingCat.of ℂ))
 local notation "yj" => iσ xj
-local notation "B" => Pσ.presheaf.stalk yj
+local notation "B" => (Pσ).presheaf.stalk yj
 local notation "Poly" => MvPolynomial (Fin C.dimension) ℂ
 
 open ArithCoh.Archimedean.ComplexFibreExtendedConormal
@@ -77,7 +77,7 @@ local notation "πP" => complexProjectiveAmbientProjection C₀ w.embedding
 local notation "V₀" => standardOpen (𝓞 K) C.dimension i ⊓
   standardOpen (𝓞 K) C.dimension i₀
 local notation "εB" => Scheme.stalkClosedPointTo ((qj).val ≫ iσ)
-local instance : Algebra B ℂ := εB.hom.toAlgebra
+local instance : Algebra B ℂ := (εB).hom.toAlgebra
 local instance : Algebra ℂ B := actualRRFrozenAmbientComplexAlgebra C hregular hdim w p hp j
 local notation "ΩB" => KaehlerDifferential ℂ B
 local notation "VB" => ModuleCat.of ℂ (ℂ ⊗[B] ΩB)
@@ -101,25 +101,25 @@ local notation "hov" => actualRRFrozenProjectiveOverlap_mem
 /-- The actual overlap restriction, original ambient projection, then germ.
 This ring map retains the original projective transition function. -/
 def actualRRFrozenProjectiveOverlapScalar : Γ(P₀,V₀) →+* B :=
-  (Pσ.presheaf.germ (πP ⁻¹ᵁ V₀) yj hov).hom.comp (πP.app V₀).hom
+  ((Pσ).presheaf.germ (πP ⁻¹ᵁ V₀) yj hov).hom.comp ((πP).app V₀).hom
 local notation "χ" => actualRRFrozenProjectiveOverlapScalar
   C hregular hdim w p hp j i a r W hRange hqW
-local notation "θ" => εB.hom.comp χ
+local notation "θ" => (εB).hom.comp χ
 
 /-- Naturality of the actual projection and germ on the common open. -/
 private theorem overlapScalar_restrict
     (l : Fin (C.dimension+1)) (hl : V₀ ≤ standardOpen (𝓞 K) C.dimension l)
     (s : Γ(P₀,standardOpen (𝓞 K) C.dimension l)) :
     χ (resO hl s) =
-      Pσ.presheaf.germ (πP ⁻¹ᵁ standardOpen (𝓞 K) C.dimension l) yj
-        (hl hov) (πP.app _ s) := by
+      (Pσ).presheaf.germ (πP ⁻¹ᵁ standardOpen (𝓞 K) C.dimension l) yj
+        (hl hov) ((πP).app _ s) := by
   have hn := ConcreteCategory.congr_hom
-    (πP.c.naturality (homOfLE hl).op) s
-  change πP.app V₀ (P₀.presheaf.map (homOfLE hl).op s) =
-    Pσ.presheaf.map ((TopologicalSpace.Opens.map πP.base).map (homOfLE hl)).op
-      (πP.app _ s) at hn
-  change Pσ.presheaf.germ _ yj hov (πP.app V₀ (resO hl s)) = _
-  rw [hn,Pσ.presheaf.germ_res_apply]
+    ((πP).c.naturality (homOfLE hl).op) s
+  change (πP).app V₀ ((P₀).presheaf.map (homOfLE hl).op s) =
+    (Pσ).presheaf.map ((TopologicalSpace.Opens.map (πP).base).map (homOfLE hl)).op
+      ((πP).app _ s) at hn
+  change (Pσ).presheaf.germ _ yj hov ((πP).app V₀ (resO hl s)) = _
+  rw [hn,(Pσ).presheaf.germ_res_apply]
 
 private theorem overlapScalar_packet_coordinate (v : Fin C.dimension) :
     χ (resO (inf_le_left : V₀ ≤ standardOpen (𝓞 K) C.dimension i)
@@ -128,7 +128,7 @@ private theorem overlapScalar_packet_coordinate (v : Fin C.dimension) :
 
 private theorem overlapScalar_point_coordinate (v : Fin C.dimension) :
     χ (resO (inf_le_right : V₀ ≤ standardOpen (𝓞 K) C.dimension i₀)
-      (coordinateSection (𝓞 K) C.dimension i₀ (i₀.succAbove v))) = ρ₀ (MvPolynomial.X v) := by
+      (coordinateSection (𝓞 K) C.dimension i₀ ((i₀).succAbove v))) = ρ₀ (MvPolynomial.X v) := by
   rw [overlapScalar_restrict]
   have hx := complexProjectiveAmbientPolynomialAlgEquiv_X C₀ w.embedding i₀ v
   simp only [actualRRFrozenPointChartStalkMap,crossPoint% originalPointStalkScalar,
@@ -167,7 +167,7 @@ def actualRRFrozenProjectiveTransitionScalar : ℂ :=
 from the original universal derivative identity over Z, then the literal
 map to Ω(B/ℂ). Thus no equality of chart labels is required. -/
 theorem actualRRFrozenProjectivePointWedge_transition :
-    (-1:ℂ)^i₀.val • exteriorPower.ιMulti ℂ C.dimension
+    (-1:ℂ)^(i₀).val • exteriorPower.ιMulti ℂ C.dimension
       (fun v => dc (actualRRFrozenPointLinearFamilyN C hregular hdim w p hp j v)) =
     actualRRFrozenProjectiveTransitionScalar C hregular hdim w p hp j i a r W hRange hqW •
       ((-1:ℂ)^i.val • exteriorPower.ιMulti ℂ C.dimension
@@ -197,7 +197,7 @@ theorem actualRRFrozenProjectivePointWedge_transition :
     have hd : d (bj v) = ∑ u, θ (Jm v u) • dc (ρi (MvPolynomial.X u)) := by
       simpa only [bi,bj,projectiveCoordinateSheafBasis_apply,map_sum,map_smul,
         ModuleCat.restrictScalars.smul_def,hiD] using congrArg d hb
-    letI : Algebra Rv B := χ.toAlgebra
+    letI : Algebra Rv B := (χ).toAlgebra
     letI : SMulCommClass ℂ Rv B := SMulCommClass.of_commMonoid ℂ Rv B
     have hk := projectiveOrderedDifferentialMatrix_action (𝓞 K) C.dimension
       (k := ℤ) i i₀ he inf_le_left inf_le_right v

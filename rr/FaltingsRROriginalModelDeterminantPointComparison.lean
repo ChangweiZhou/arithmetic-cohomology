@@ -113,8 +113,8 @@ variable (p0 : IntegralDeterminantData (𝓞 K) K M.P0)
   (p1 : IntegralDeterminantData (𝓞 K) K M.P1)
 local notation "C₀" => C.toProjectiveFlatRelativeCurve
 local notation "N" => commonCechFiniteModel C₀ L hL
-local notation "q₀" => integralDeterminantData (𝓞 K) K N.P0
-local notation "q₁" => integralDeterminantData (𝓞 K) K N.P1
+local notation "q₀" => integralDeterminantData (𝓞 K) K (N).P0
+local notation "q₁" => integralDeterminantData (𝓞 K) K (N).P1
 local notation "V₀" => complexTerm (R := 𝓞 K) (K := K) M.P0
 local notation "V₁" => complexTerm (R := 𝓞 K) (K := K) M.P1
 local instance : InnerProductSpace.Core ℂ V₀ :=

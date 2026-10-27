@@ -183,7 +183,7 @@ local notation "E" => (idealLocalLines% actualRRHorizontalCartier) C hregular hd
 local instance : IsClosedImmersion i := (idealLocalLines% actualRRPrimeImmersion_isClosedImmersion) C p
 local instance : IsAffine U.toScheme := hU
 local instance : Algebra (𝓞 K) S := (U.ι ≫ C.f).sectionsAlgebra ⊤
-local instance : IsIntegral E.D := (idealLocalLines% actualRRPrimeClosure_isIntegral) C p
+local instance : IsIntegral (E).D := (idealLocalLines% actualRRPrimeClosure_isIntegral) C p
 attribute [local instance] coordinateAlgebra Algebra.TensorProduct.rightAlgebra
 local instance : Field (primeHorizontalGenericField C E) := primeHorizontalGenericField_field C E
 local instance : FiniteDimensional K (primeHorizontalGenericField C E) := primeHorizontalGenericField_finite C E
@@ -198,8 +198,8 @@ local notation "q[" j "]" => (primeHorizontalOrderedPoints C E σ)[j.val]
 variable (j : Fin (primeHorizontalOrderedPoints C ((idealLocalLines% actualRRHorizontalCartier) C hregular hdim p hp) σ).length)
   (W : (Spec (CommRingCat.of (ℂ ⊗[𝓞 K] (U.toScheme.presheaf.obj (op ⊤))))).affineOpens)
 local notation "V" => (u ''ᵁ W.1)
-local notation "VA" => (show Y.affineOpens from ⟨V, W.2.image_of_isOpenImmersion u⟩)
-local notation "tA" => (u.appIso W.1).inv
+local notation "VA" => (show (Y).affineOpens from ⟨V, W.2.image_of_isOpenImmersion u⟩)
+local notation "tA" => ((u).appIso W.1).inv
   (((Spec (CommRingCat.of (ℂ ⊗[𝓞 K] S))).presheaf.map
     (homOfLE (le_top : W.1 ≤ ⊤)).op)
       ((Scheme.ΓSpecIso (CommRingCat.of (ℂ ⊗[𝓞 K] S))).inv (s t)))
@@ -209,12 +209,12 @@ def actualRRHorizontalAffine_arithmeticOpenLift :
     letI : Algebra K ℂ := σ.toAlgebra
     letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
     letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
-    V.toScheme ⟶ U.toScheme :=
+    (V).toScheme ⟶ U.toScheme :=
   letI : Algebra K ℂ := σ.toAlgebra
   letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
   letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
  
-  IsOpenImmersion.lift u V.ι (by
+  IsOpenImmersion.lift u (V).ι (by
       simpa using Set.image_subset_range u W.1) ≫
     Spec.map (CommRingCat.ofHom s) ≫ U.toScheme.isoSpec.inv
 
@@ -223,7 +223,7 @@ theorem actualRRHorizontalAffine_arithmeticOpenLift_fac :
     letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
     letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     actualRRHorizontalAffine_arithmeticOpenLift C U hU σ W ≫ U.ι =
-      V.ι ≫ complexFibreι C σ := by
+      (V).ι ≫ complexFibreι C σ := by
   letI : Algebra K ℂ := σ.toAlgebra
   letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
   letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
@@ -237,7 +237,7 @@ def actualRRHorizontalAffine_arithmeticLocalFrame :
     letI : Algebra K ℂ := σ.toAlgebra
     letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
     letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
-    F.restrict V.ι ≅ SheafOfModules.unit V.toScheme.ringCatSheaf :=
+    (F).restrict (V).ι ≅ SheafOfModules.unit (V).toScheme.ringCatSheaf :=
   letI : Algebra K ℂ := σ.toAlgebra
   letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
   letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
@@ -246,8 +246,8 @@ def actualRRHorizontalAffine_arithmeticLocalFrame :
     (actualRRHorizontalAffine_arithmeticOpenLift C U hU σ W)
     (actualRRHorizontalAffine_arithmeticOpenLift_fac C U hU σ W)
 
-local notation "tAtop" => (V.ι.appIso ⊤).hom
-  (Y.presheaf.map (homOfLE (V.ι_image_le ⊤)).op tA)
+local notation "tAtop" => ((V).ι.appIso ⊤).hom
+  ((Y).presheaf.map (homOfLE ((V).ι_image_le ⊤)).op tA)
 local notation "aA" => actualRRHorizontalAffine_arithmeticLocalFrame C p U e hU σ W
 local notation "aι" => (Scheme.Modules.pullback (complexFibreι C σ)).map
   (immersionIdealInclusion i) ≫ (pullbackUnitIso (complexFibreι C σ)).hom
@@ -297,8 +297,8 @@ private theorem actualRRHorizontalAffine_arithmeticLocalFrame_one :
     letI : Algebra K ℂ := σ.toAlgebra
     letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
     letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
-    (aA.inv ≫ (Scheme.Modules.restrictFunctor V.ι).map aι ≫
-      (Scheme.Modules.restrictUnitIso V.ι).hom).app ⊤ 1 = tAtop := by
+    ((aA).inv ≫ (Scheme.Modules.restrictFunctor (V).ι).map aι ≫
+      (Scheme.Modules.restrictUnitIso (V).ι).hom).app ⊤ 1 = tAtop := by
   letI : Algebra K ℂ := σ.toAlgebra
   letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
   letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
@@ -342,11 +342,11 @@ def actualRRHorizontalAffine_originalArithmeticIdealIso :
     letI : Algebra K ℂ := σ.toAlgebra
     letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
     letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
-    F.restrict V.ι ≅ J.restrict V.ι :=
+    (F).restrict (V).ι ≅ (J).restrict (V).ι :=
   letI : Algebra K ℂ := σ.toAlgebra
   letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
   letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
-  aA ≪≫ aP.symm
+  aA ≪≫ (aP).symm
 
 /-- Its ORIGINAL inclusion square, before taking fibres or stalks. -/
 theorem actualRRHorizontalAffine_originalArithmeticIdealIso_inclusion :
@@ -355,14 +355,14 @@ theorem actualRRHorizontalAffine_originalArithmeticIdealIso_inclusion :
     letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     (actualRRHorizontalAffine_originalArithmeticIdealIso
       C p U e hdim hp hU σ hregular j W hAway htA).hom ≫
-        (Scheme.Modules.restrictFunctor V.ι).map (q[j]).val.ker.toModulesι ≫
-          (Scheme.Modules.restrictUnitIso V.ι).hom =
-    (Scheme.Modules.restrictFunctor V.ι).map aι ≫
-      (Scheme.Modules.restrictUnitIso V.ι).hom := by
+        (Scheme.Modules.restrictFunctor (V).ι).map (q[j]).val.ker.toModulesι ≫
+          (Scheme.Modules.restrictUnitIso (V).ι).hom =
+    (Scheme.Modules.restrictFunctor (V).ι).map aι ≫
+      (Scheme.Modules.restrictUnitIso (V).ι).hom := by
   letI : Algebra K ℂ := σ.toAlgebra
   letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
   letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
-  apply (cancel_epi aA.inv).mp
+  apply (cancel_epi (aA).inv).mp
   simp only [actualRRHorizontalAffine_originalArithmeticIdealIso,
     Iso.trans_hom, Iso.symm_hom, ← Category.assoc, Iso.inv_hom_id,
     Category.id_comp]
@@ -372,10 +372,10 @@ theorem actualRRHorizontalAffine_originalArithmeticIdealIso_inclusion :
   rw [sectionFrameRestrictionUnitIso_inv_apply]
   simp only [sectionFrameCoordinates, LinearEquiv.coe_ofBijective,
     LinearMap.toSpanSingleton_apply, map_one, one_smul]
-  change (V.ι.appIso ⊤).hom
-    ((q[j]).val.ker.toModulesι.app (V.ι ''ᵁ ⊤)
+  change ((V).ι.appIso ⊤).hom
+    ((q[j]).val.ker.toModulesι.app ((V).ι ''ᵁ ⊤)
       ((q[j]).val.ker.toModules.presheaf.map
-        (homOfLE (V.ι_image_le ⊤)).op
+        (homOfLE ((V).ι_image_le ⊤)).op
         ((q[j]).val.ker.regularEquationSection VA tA hspan))) = _
   rw [Scheme.IdealSheafData.toModulesι_app_restrict,
     Scheme.IdealSheafData.toModulesι_regularEquationSection]
@@ -400,7 +400,7 @@ theorem actualRRHorizontalAffine_originalArithmeticIdealIso_fibre :
   let qV := cartierPointLift VA (q[j]).val hqW
   let qS := IsOpenImmersion.lift u (q[j]).val
     (hqW.trans (Set.image_subset_range u W.1))
-  have hqS : qV ≫ IsOpenImmersion.lift u V.ι
+  have hqS : qV ≫ IsOpenImmersion.lift u (V).ι
       (by simpa using Set.image_subset_range u W.1) = qS := by
     apply (cancel_mono u).mp
     simp [qV, qS, Category.assoc, cartierPointLift_fac]
@@ -425,46 +425,46 @@ theorem actualRRHorizontalAffine_originalArithmeticIdealIso_fibre :
 applied to the local sheaf isomorphism, followed by original restriction/stalk
 comparisons. No stalk scalar is chosen. -/
 def actualRRHorizontalAffine_originalArithmeticIdealStalkIso
-    (x : V.toScheme) :
+    (x : (V).toScheme) :
     letI : Algebra K ℂ := σ.toAlgebra
     letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
     letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
-    F.presheaf.stalk (V.ι x) ≅ J.presheaf.stalk (V.ι x) :=
+    (F).presheaf.stalk ((V).ι x) ≅ (J).presheaf.stalk ((V).ι x) :=
   letI : Algebra K ℂ := σ.toAlgebra
   letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
   letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
  
-  (Scheme.Modules.restrictStalkNatIso V.ι x).symm.app F ≪≫
-    (Scheme.Modules.toPresheaf V.toScheme ⋙ TopCat.Presheaf.stalkFunctor _ x).mapIso
+  (Scheme.Modules.restrictStalkNatIso (V).ι x).symm.app F ≪≫
+    (Scheme.Modules.toPresheaf (V).toScheme ⋙ TopCat.Presheaf.stalkFunctor _ x).mapIso
       (actualRRHorizontalAffine_originalArithmeticIdealIso
         C p U e hdim hp hU σ hregular j W hAway htA) ≪≫
-    (Scheme.Modules.restrictStalkNatIso V.ι x).app J
+    (Scheme.Modules.restrictStalkNatIso (V).ι x).app J
 
 /-- Applying the actual stalk functor to the proved inclusion square. -/
 theorem actualRRHorizontalAffine_originalArithmeticIdealStalkIso_inclusion
-    (x : V.toScheme) :
+    (x : (V).toScheme) :
     letI : Algebra K ℂ := σ.toAlgebra
     letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
     letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     (actualRRHorizontalAffine_originalArithmeticIdealStalkIso
       C p U e hdim hp hU σ hregular j W hAway htA x).hom ≫
-      (TopCat.Presheaf.stalkFunctor _ (V.ι x)).map
+      (TopCat.Presheaf.stalkFunctor _ ((V).ι x)).map
         ((Scheme.Modules.toPresheaf Y).map (q[j]).val.ker.toModulesι) =
-    (TopCat.Presheaf.stalkFunctor _ (V.ι x)).map
+    (TopCat.Presheaf.stalkFunctor _ ((V).ι x)).map
       ((Scheme.Modules.toPresheaf Y).map aι) := by
   letI : Algebra K ℂ := σ.toAlgebra
   letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
   letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
-  let st := Scheme.Modules.toPresheaf V.toScheme ⋙ TopCat.Presheaf.stalkFunctor _ x
+  let st := Scheme.Modules.toPresheaf (V).toScheme ⋙ TopCat.Presheaf.stalkFunctor _ x
   have h := congrArg st.map
     (actualRRHorizontalAffine_originalArithmeticIdealIso_inclusion
       C p U e hdim hp hU σ hregular j W hAway htA)
   simp only [Functor.map_comp] at h
-  apply (cancel_epi ((Scheme.Modules.restrictStalkNatIso V.ι x).hom.app F)).mp
+  apply (cancel_epi ((Scheme.Modules.restrictStalkNatIso (V).ι x).hom.app F)).mp
   simpa only [actualRRHorizontalAffine_originalArithmeticIdealStalkIso,
     Iso.trans_hom, Iso.symm_hom, Functor.mapIso_hom, Category.assoc,
     Iso.hom_inv_id_app, Category.id_comp,
     NatTrans.naturality_assoc] using
-      (cancel_mono (st.map (Scheme.Modules.restrictUnitIso V.ι).hom)).mp h
+      (cancel_mono (st.map (Scheme.Modules.restrictUnitIso (V).ι).hom)).mp h
 
 end ArithCoh.Faltings.RiemannRochConstruction

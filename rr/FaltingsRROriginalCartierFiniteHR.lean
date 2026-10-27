@@ -107,19 +107,19 @@ local instance : IsScalarTower R K ℂ := IsScalarTower.of_algebraMap_eq (fun _ 
 local instance : Module.Flat R K := IsLocalization.flat K R⁰
 local instance : Module.Flat R ℂ := Module.Flat.trans R K ℂ
 local notation "F" => ModuleCat.extendScalars (algebraMap R ℂ)
-local notation "BC" => F.mapHomologicalComplex (ComplexShape.up ℤ)
+local notation "BC" => (F).mapHomologicalComplex (ComplexShape.up ℤ)
 local instance : PreservesFiniteLimits F :=
   ModuleCat.preservesFiniteLimits_extendScalars_of_flat (RingHom.flat_algebraMap_iff.mpr inferInstance)
 variable {V W : Type} [AddCommGroup V] [Module (𝓞 K) V]
   [AddCommGroup W] [Module (𝓞 K) W] {d : V →ₗ[(𝓞 K)] W}
   (M : FiniteProjectiveModel (𝓞 K) d) (c : ℤ)
-local notation "B" => BC.obj (serreTranslatedFiniteModel M c)
+local notation "B" => (BC).obj (serreTranslatedFiniteModel M c)
 
 private def cartierFiniteH0Data :
     letI : Algebra K ℂ := σ.toAlgebra
     letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
     letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
-    (B.sc c).LeftHomologyData := by
+    ((B).sc c).LeftHomologyData := by
   letI : Algebra K ℂ := σ.toAlgebra
   letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
   letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
@@ -133,7 +133,7 @@ private def cartierFiniteH1Data :
     letI : Algebra K ℂ := σ.toAlgebra
     letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
     letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
-    (B.sc (c+1)).LeftHomologyData := by
+    ((B).sc (c+1)).LeftHomologyData := by
   letI : Algebra K ℂ := σ.toAlgebra
   letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
   letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
@@ -148,7 +148,7 @@ def originalCartierDirectFiniteH0 :
     letI : Algebra K ℂ := σ.toAlgebra
     letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
     letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
-    B.homology c ≃ₗ[ℂ] ℂ ⊗[R] TwoTermH0 M.d :=
+    (B).homology c ≃ₗ[ℂ] ℂ ⊗[R] TwoTermH0 M.d :=
   letI : Algebra K ℂ := σ.toAlgebra
   letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
   letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
@@ -159,7 +159,7 @@ def originalCartierDirectFiniteH1 :
     letI : Algebra K ℂ := σ.toAlgebra
     letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
     letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
-    B.homology (c+1) ≃ₗ[ℂ] ℂ ⊗[R] TwoTermH1 M.d :=
+    (B).homology (c+1) ≃ₗ[ℂ] ℂ ⊗[R] TwoTermH1 M.d :=
   letI : Algebra K ℂ := σ.toAlgebra
   letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
   letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
@@ -197,7 +197,7 @@ def originalCartierFiniteH0Class
     letI : Algebra K ℂ := σ.toAlgebra
     letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
     letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
-    B.homology c :=
+    (B).homology c :=
   letI : Algebra K ℂ := σ.toAlgebra
   letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
   letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
@@ -209,7 +209,7 @@ def originalCartierFiniteH1Class
     letI : Algebra K ℂ := σ.toAlgebra
     letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
     letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
-    B.homology (c+1) :=
+    (B).homology (c+1) :=
   letI : Algebra K ℂ := σ.toAlgebra
   letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
   letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
@@ -222,7 +222,7 @@ def originalCartierFiniteH0Cycle
     letI : Algebra K ℂ := σ.toAlgebra
     letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
     letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
-    B.X c :=
+    (B).X c :=
   letI : Algebra K ℂ := σ.toAlgebra
   letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
   letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
@@ -233,7 +233,7 @@ def originalCartierFiniteH1Cycle (x : ℂ ⊗[K] (K ⊗[R] M.P1)) :
     letI : Algebra K ℂ := σ.toAlgebra
     letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
     letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
-    B.X (c+1) :=
+    (B).X (c+1) :=
   letI : Algebra K ℂ := σ.toAlgebra
   letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
   letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
@@ -246,7 +246,7 @@ theorem originalCartierFiniteH0Cycle_closed
     letI : Algebra K ℂ := σ.toAlgebra
     letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
     letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
-    B.d c (c+1) (originalCartierFiniteH0Cycle σ M c x) = 0 := by
+    (B).d c (c+1) (originalCartierFiniteH0Cycle σ M c x) = 0 := by
   letI : Algebra K ℂ := σ.toAlgebra
   letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
   letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
@@ -257,7 +257,7 @@ theorem originalCartierFiniteH1Cycle_closed (x : ℂ ⊗[K] (K ⊗[R] M.P1)) :
     letI : Algebra K ℂ := σ.toAlgebra
     letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
     letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
-    B.d (c+1) (c+2) (originalCartierFiniteH1Cycle σ M c x) = 0 := by
+    (B).d (c+1) (c+2) (originalCartierFiniteH1Cycle σ M c x) = 0 := by
   letI : Algebra K ℂ := σ.toAlgebra
   letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
   letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
@@ -278,8 +278,8 @@ theorem originalCartierFiniteH0Class_cycle
   letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   rw [cartierTotalCycleClass_data]
   change (cartierFiniteH0Data σ M c).homologyIso.inv
-    ((F.map (𝟙 _)) (cartierDoubleH0ToDirect σ M x)) = _
-  rw [F.map_id]
+    (((F).map (𝟙 _)) (cartierDoubleH0ToDirect σ M x)) = _
+  rw [(F).map_id]
   rfl
 
 theorem originalCartierFiniteH1Class_cycle (x : ℂ ⊗[K] (K ⊗[R] M.P1)) :
@@ -317,14 +317,14 @@ variable {K : Type} [Field K] [NumberField K]
   (σ : K →+* ℂ) (c : ℤ)
 local instance : Module.Flat (𝓞 K) K := IsLocalization.flat K (𝓞 K)⁰
 local notation "BC" => (ModuleCat.extendScalars (algebraMap (𝓞 K) ℂ)).mapHomologicalComplex (ComplexShape.up ℤ)
-local notation "B" => BC.obj (serreTranslatedFiniteModel M c)
+local notation "B" => (BC).obj (serreTranslatedFiniteModel M c)
 
 /-- Direct finite-model homology to the ORIGINAL point H0. -/
 def originalCartierFinitePointH0 :
     letI : Algebra K ℂ := σ.toAlgebra
     letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
     letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
-    B.homology c ≃ₗ[ℂ]
+    (B).homology c ≃ₗ[ℂ]
     HR (baseHom (complexFibreMap C σ)) (complexLine C σ L) 0 :=
   letI : Algebra K ℂ := σ.toAlgebra
   letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
@@ -338,7 +338,7 @@ def originalCartierFinitePointH1 :
     letI : Algebra K ℂ := σ.toAlgebra
     letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
     letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
-    B.homology (c+1) ≃ₗ[ℂ]
+    (B).homology (c+1) ≃ₗ[ℂ]
     HR (baseHom (complexFibreMap C σ)) (complexLine C σ L) 1 :=
   letI : Algebra K ℂ := σ.toAlgebra
   letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra

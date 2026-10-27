@@ -19,7 +19,7 @@ universe u
 variable {B : Type u} [CommRing B] {n : ℕ}
   (F : Fin n → B) (hF : RegularEquationFamily n F)
 local notation "R" => equationChainProjectiveResolution F hF
-local notation "K" => R.cochainComplex
+local notation "K" => (R).cochainComplex
 local notation "single" => CochainComplex.singleFunctor (ModuleCat B) 0
 
 private theorem equationProjection_inclusion (q : ℕ) :
@@ -27,8 +27,8 @@ private theorem equationProjection_inclusion (q : ℕ) :
       ModuleCat.ofHom (equationDifferential F q) := rfl
 
 private def equationProjectionCocycle (q : ℕ) :
-    Cocycle K (single.obj (equationSyzygy F q)) (q : ℤ) :=
-  Cocycle.toSingleMk ((R.cochainComplexXIso (-q) q rfl).hom ≫ equationResolutionProjection F q)
+    Cocycle K ((single).obj (equationSyzygy F q)) (q : ℤ) :=
+  Cocycle.toSingleMk (((R).cochainComplexXIso (-q) q rfl).hom ≫ equationResolutionProjection F q)
     (by omega) (-(q+1)) (by omega) (by
       rw [ProjectiveResolution.cochainComplex_d R _ _ (q+1) q rfl rfl]
       simp only [Category.assoc,Iso.inv_hom_id_assoc,
@@ -36,25 +36,25 @@ private def equationProjectionCocycle (q : ℕ) :
 
 private def equationProjectionExt (q : ℕ) :
     Ext (equationSyzygy F 0) (equationSyzygy F q) q :=
-  R.extMk (equationResolutionProjection F q) (q+1) rfl
+  (R).extMk (equationResolutionProjection F q) (q+1) rfl
     (equationChainProjectiveResolution_projection F hF q)
 
 private theorem equationProjectionExt_cocycle (q : ℕ) :
     equationProjectionExt F hF q =
-      R.extEquivCohomologyClass.symm (.mk (equationProjectionCocycle F hF q)) := rfl
+      (R).extEquivCohomologyClass.symm (.mk (equationProjectionCocycle F hF q)) := rfl
 
 private def equationProjectionLiftCochain (q : ℕ) :
-    Cochain K (single.obj (ModuleCat.of B (EquationTerm B n q))) (q : ℤ) :=
-  Cochain.toSingleMk (R.cochainComplexXIso (-q) q rfl).hom (by omega)
+    Cochain K ((single).obj (ModuleCat.of B (EquationTerm B n q))) (q : ℤ) :=
+  Cochain.toSingleMk ((R).cochainComplexXIso (-q) q rfl).hom (by omega)
 
 /-- The actual cone lift condition, with the Hom differential sign retained. -/
 private theorem equationProjectionLift_condition (q : ℕ) :
     Cochain.δ (q : ℤ) (q+1 : ℕ)
       (equationProjectionLiftCochain F hF q) +
       (((q : ℤ).negOnePow • equationProjectionCocycle F hF (q+1) :
-          Cocycle K (single.obj (equationSyzygy F (q+1))) (q+1 : ℕ)) :
-        Cochain K (single.obj (equationSyzygy F (q+1))) (q+1 : ℕ)).comp
-        (Cochain.ofHom (single.map (equationResolutionInclusion F q))) (add_zero _) = 0 := by
+          Cocycle K ((single).obj (equationSyzygy F (q+1))) (q+1 : ℕ)) :
+        Cochain K ((single).obj (equationSyzygy F (q+1))) (q+1 : ℕ)).comp
+        (Cochain.ofHom ((single).map (equationResolutionInclusion F q))) (add_zero _) = 0 := by
   rw [equationProjectionLiftCochain,
     Cochain.δ_toSingleMk _ _ _ (-(q+1)) (by omega)]
   simp only [Cocycle.coe_units_smul,equationProjectionCocycle,Cocycle.toSingleMk_coe,
@@ -68,8 +68,8 @@ private theorem equationProjectionLift_condition (q : ℕ) :
 
 private def equationProjectionConeLift (q : ℕ) :
     Cocycle K
-      (mappingCone (single.map (equationResolutionInclusion F q))) (q : ℤ) :=
-  mappingCone.liftCocycle (single.map (equationResolutionInclusion F q))
+      (mappingCone ((single).map (equationResolutionInclusion F q))) (q : ℤ) :=
+  mappingCone.liftCocycle ((single).map (equationResolutionInclusion F q))
     ((q : ℤ).negOnePow • equationProjectionCocycle F hF (q+1))
     (equationProjectionLiftCochain F hF q) (by omega)
     (equationProjectionLift_condition F hF q)
@@ -91,7 +91,7 @@ private theorem equationProjectionConeLift_projection (q : ℕ) :
 which the derived-category convention contributes its additional minus. -/
 private theorem equationProjectionConeLift_boundary (q : ℕ) :
     ShiftedHom.comp (Cocycle.equivHomShift.symm (equationProjectionConeLift F hF q))
-      (mappingCone.triangle (single.map (equationResolutionInclusion F q))).mor₃
+      (mappingCone.triangle ((single).map (equationResolutionInclusion F q))).mor₃
       (show (1 : ℤ) + q = (q+1 : ℕ) by omega) =
     Cocycle.equivHomShift.symm
       (((q+1 : ℕ) : ℤ).negOnePow • equationProjectionCocycle F hF (q+1)) := by
@@ -115,7 +115,7 @@ private theorem equationProjectionExt_zero :
     equationProjectionExt F hF 0 = Ext.mk₀ (𝟙 (equationSyzygy F 0)) := by
   letI := HasDerivedCategory.standard (ModuleCat B)
   have hπ : Cocycle.equivHomShift.symm (equationProjectionCocycle F hF 0) =
-      ShiftedHom.mk₀ 0 rfl R.π' := by
+      ShiftedHom.mk₀ 0 rfl (R).π' := by
     apply Cocycle.equivHomShift.injective
     apply Subtype.ext
     apply (Cochain.toSingleEquiv (p := 0) (q := 0) (n := 0) rfl).injective
@@ -135,7 +135,7 @@ cancelled. This is a specialization of the existing extMk readback, not
 another Ext normalization. -/
 private theorem equationProjectionExt_hom [HasDerivedCategory (ModuleCat B)] (q : ℕ) :
     (equationProjectionExt F hF q).hom =
-      inv (DerivedCategory.Q.map R.π') ≫
+      inv (DerivedCategory.Q.map (R).π') ≫
         ShiftedHom.map (Cocycle.equivHomShift.symm
           (equationProjectionCocycle F hF q)) DerivedCategory.Q := by
   rw [equationProjectionExt_cocycle,
@@ -151,7 +151,7 @@ private theorem equationRowExtClass_hom [HasDerivedCategory (ModuleCat B)] (q : 
         (inv (DerivedCategory.Q.map
           (mappingCone.descShortComplex ((equationResolutionRow F q).map single))))).comp
         (ShiftedHom.map
-          (mappingCone.triangle (single.map (equationResolutionInclusion F q))).mor₃
+          (mappingCone.triangle ((single).map (equationResolutionInclusion F q))).mor₃
           DerivedCategory.Q) (add_zero 1) := by
   rw [ShortComplex.ShortExact.extClass_hom,ShiftedHom.mk₀_comp]
   dsimp [ShortComplex.ShortExact.singleδ,DerivedCategory.triangleOfSESδ]
@@ -172,7 +172,7 @@ private theorem equationProjectionExt_succ (q : ℕ) :
     ((equationResolutionRow_shortExact F hF q).map_of_exact single)
   let l := Cocycle.equivHomShift.symm (equationProjectionConeLift F hF q)
   let z := Cocycle.equivHomShift.symm (equationProjectionCocycle F hF q)
-  let t := (mappingCone.triangle (single.map (equationResolutionInclusion F q))).mor₃
+  let t := (mappingCone.triangle ((single).map (equationResolutionInclusion F q))).mor₃
   let w := Cocycle.equivHomShift.symm
     (((q+1 : ℕ) : ℤ).negOnePow • equationProjectionCocycle F hF (q+1))
   have hproj : l.comp (ShiftedHom.mk₀ (0 : ℤ) rfl π) (zero_add _) = z := by
@@ -196,7 +196,7 @@ private theorem equationProjectionExt_succ (q : ℕ) :
     simpa only [IsIso.hom_inv_id,ShiftedHom.mk₀_id_comp] using hboundaryMap
   apply Ext.ext
   simp only [Units.smul_def,Ext.comp_hom,Ext.smul_hom,equationProjectionExt_hom]
-  change inv (DerivedCategory.Q.map R.π') ≫
+  change inv (DerivedCategory.Q.map (R).π') ≫
       ((z.map DerivedCategory.Q).comp
         (equationResolutionRow_shortExact F hF q).extClass.hom
         (show (1 : ℤ) + q = (q+1 : ℕ) by omega)) = _

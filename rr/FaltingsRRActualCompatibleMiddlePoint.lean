@@ -76,7 +76,7 @@ theorem originalCompatibleMiddle_point :
         (cohomologyExteriorTransport
           (originalCompatiblePointH0Middle C E N hN M σ)
           (originalCompatiblePointH1Middle C E N hN M σ))) =
-    (originalIntegralCohomologyCoordinate b0 p1 B.d).trans
+    (originalIntegralCohomologyCoordinate b0 p1 (B).d).trans
       (cohomologyExteriorTransport eB₀ eB₁) := by
   letI : Algebra K ℂ := σ.toAlgebra
   letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
@@ -111,7 +111,7 @@ theorem originalCompatibleMiddle_point :
         (cohomologyExteriorTransport originalComplexProduct (LinearEquiv.refl ℂ V₁)
           (originalCompatibleLeftExterior b0 p1 x)))) =
     cohomologyExteriorTransport eB₀ eB₁
-      (cohomologyContraction (complexDifferential (K := K) B.d)
+      (cohomologyContraction (complexDifferential (K := K) (B).d)
         (originalCompatibleLeftExterior b0 p1 x))
   exact congrArg (cohomologyExteriorTransport eB₀ eB₁) hprod
 

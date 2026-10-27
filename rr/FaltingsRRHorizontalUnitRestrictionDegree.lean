@@ -30,18 +30,18 @@ local instance : Module.Finite (𝓞 K) HO := curve_restrict_H0_finite C E O hO
 local instance : Module.Finite (𝓞 K) HU := originalSupportedUnitH0_finite C E
 local instance : Module.Projective (𝓞 K) HO := H0_projective E _ (pullback_locallyRankOne E.ι O hO)
 local instance : Module.Projective (𝓞 K) HU := H0_projective E _ (locallyRankOne_unit E.D)
-local instance : Subsingleton (HU ⧸ LinearMap.range eU.toLinearMap) :=
-  Submodule.Quotient.subsingleton_iff.mpr (LinearMap.range_eq_top.mpr eU.surjective)
+local instance : Subsingleton (HU ⧸ LinearMap.range (eU).toLinearMap) :=
+  Submodule.Quotient.subsingleton_iff.mpr (LinearMap.range_eq_top.mpr (eU).surjective)
 
 private theorem actualRRUnitRestriction_rank :
     letI : Algebra K ℂ := σ.toAlgebra
     letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
     letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
-    pO.rank = pU.rank := by
+    (pO).rank = (pU).rank := by
   letI : Algebra K ℂ := σ.toAlgebra
   letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
   letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
-  have h := Fintype.card_congr ((pO.basis.map gU).indexEquiv pU.basis)
+  have h := Fintype.card_congr (((pO).basis.map gU).indexEquiv (pU).basis)
   simpa only [Fintype.card_fin] using h
 private def actualRRUnitRestrictionDeterminant :
     letI : Algebra K ℂ := σ.toAlgebra
@@ -52,7 +52,7 @@ private def actualRRUnitRestrictionDeterminant :
   letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
   letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
  
-  determinantScalar (pO.basis.reindex (finCongr (actualRRUnitRestriction_rank C E))) pU.basis gU
+  determinantScalar ((pO).basis.reindex (finCongr (actualRRUnitRestriction_rank C E))) (pU).basis gU
 private theorem actualRRUnitRestrictionDeterminant_ne_zero :
     letI : Algebra K ℂ := σ.toAlgebra
     letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
@@ -72,15 +72,15 @@ private theorem actualRRUnitRestriction_finite :
   letI : Algebra K ℂ := σ.toAlgebra
   letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
   letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
-  let b := pO.basis.reindex (finCongr (actualRRUnitRestriction_rank C E))
-  have hb : (IntegralDeterminantData.ofBasis (𝓞 K) K HO b).lattice = pO.lattice := by
+  let b := (pO).basis.reindex (finCongr (actualRRUnitRestriction_rank C E))
+  have hb : (IntegralDeterminantData.ofBasis (𝓞 K) K HO b).lattice = (pO).lattice := by
     apply Units.ext
-    rw [(IntegralDeterminantData.ofBasis (𝓞 K) K HO b).lattice_eq, detIdeal_reindex, ← pO.lattice_eq]
-  have h := originalActualMap_card_times_norm b pU.basis eU.toLinearMap eU.injective
-  have hg : originalFiniteCokernelGenericEquiv eU.toLinearMap eU.injective = gU := by
+    rw [(IntegralDeterminantData.ofBasis (𝓞 K) K HO b).lattice_eq, detIdeal_reindex, ← (pO).lattice_eq]
+  have h := originalActualMap_card_times_norm b (pU).basis (eU).toLinearMap (eU).injective
+  have hg : originalFiniteCokernelGenericEquiv (eU).toLinearMap (eU).injective = gU := by
     ext x
     rfl
-  have hc : Nat.card (HU ⧸ LinearMap.range eU.toLinearMap) = 1 :=
+  have hc : Nat.card (HU ⧸ LinearMap.range (eU).toLinearMap) = 1 :=
     Nat.card_eq_one_iff_unique.mpr ⟨inferInstance, inferInstance⟩
   rw [hg, hb, ActualBoundaryFlag.ofBasis_lattice_eq HU pU, hc, Nat.cast_one, one_mul] at h
   have hd (w : InfinitePlace K) : w (actualRRUnitRestrictionDeterminant C E) ≠ 0 :=
@@ -139,20 +139,20 @@ private theorem actualRRUnitRestriction_pointDeterminant :
     letI : Algebra K ℂ := σ.toAlgebra
     letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
     letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
-    determinantScalar (bO.reindex (finCongr (actualRRUnitRestriction_rank C E))) bU
+    determinantScalar ((bO).reindex (finCongr (actualRRUnitRestriction_rank C E))) bU
       (LinearEquiv.refl ℂ _) = σ (actualRRUnitRestrictionDeterminant C E) := by
   letI : Algebra K ℂ := σ.toAlgebra
   letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
   letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
-  let b := pO.basis.reindex (finCongr (actualRRUnitRestriction_rank C E))
-  have h := imageDensity_det_baseChange_map pU.basis
+  let b := (pO).basis.reindex (finCongr (actualRRUnitRestriction_rank C E))
+  have h := imageDensity_det_baseChange_map (pU).basis
     (originalSupportedUnitPointScalarExtension C E σ) (fun i => gU (b i))
-  have hv (i : Fin pU.rank) :
-      (bO.reindex (finCongr (actualRRUnitRestriction_rank C E))) i =
+  have hv (i : Fin (pU).rank) :
+      ((bO).reindex (finCongr (actualRRUnitRestriction_rank C E))) i =
       originalSupportedUnitPointScalarExtension C E σ ((1 : ℂ) ⊗ₜ[K] gU (b i)) := by
     rw [← LinearEquiv.baseChange_tmul, actualRRUnitRestriction_scalarExtension]
     rfl
-  change bU.det (fun i => (bO.reindex (finCongr (actualRRUnitRestriction_rank C E))) i) = _
+  change (bU).det (fun i => ((bO).reindex (finCongr (actualRRUnitRestriction_rank C E))) i) = _
   simp_rw [hv]
   rw [h]
   rfl
@@ -191,7 +191,7 @@ theorem actualRRDatumRestrictionFrameNorm_unit :
   have h := actualRRFrameDeterminant_reindex bO rowsO r
     (actualRRSupportWeightedEvaluation C E σ O c w hw).toLinearMap
   rw [hr, he] at h
-  have hp := actualRRFrameDeterminant_precompose (bO.reindex r) bU rowsU
+  have hp := actualRRFrameDeterminant_precompose ((bO).reindex r) bU rowsU
     (LinearEquiv.refl ℂ _) (actualRRRestrictionUnitMetricEvaluationEquiv C E σ).toLinearMap
   simp only [LinearEquiv.refl_toLinearMap, LinearMap.comp_id] at hp
   rw [actualRRUnitRestriction_pointDeterminant C E σ] at hp

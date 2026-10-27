@@ -50,10 +50,10 @@ variable
   (w : InfinitePlace K)
   (p : (resPointLines% actualRRPrime) (C.toProjectiveFlatRelativeCurve)) (hp : (C.f p.1).asIdeal = ⊥)
 local notation "E" => (resPointLines% actualRRHorizontalCartier) C₀ hregular hdim p hp
-local instance : IsIntegral E.D := (resPointLines% actualRRPrimeClosure_isIntegral) C₀ p
+local instance : IsIntegral (E).D := (resPointLines% actualRRPrimeClosure_isIntegral) C₀ p
 local notation "PB" => Scheme.Modules.pullback (complexFibreι C₀ w.embedding)
 local notation "Lω" => (resPointLines% actualRRDivisorSheaf) C₀ hregular hdim omega_rel
-local notation "S" => arithmeticSerreTarget C (immersionIdealSheaf E.ι) E.cartier
+local notation "S" => arithmeticSerreTarget C (immersionIdealSheaf (E).ι) (E).cartier
 variable (j : Fin (primeHorizontalOrderedPoints (C.toProjectiveFlatRelativeCurve) ((resPointLines% actualRRHorizontalCartier) (C.toProjectiveFlatRelativeCurve) hregular hdim p hp) w.embedding).length)
 local notation "qj" => (resPointOrdered% actualRRHorizontalOrderedPoint)
   C₀ hregular hdim p hp w.embedding j

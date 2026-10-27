@@ -48,8 +48,8 @@ local notation "v" => (signedStepLines% actualRRVerticalPlace) C p hp
 local notation "hx" => (signedStepLines% actualRRVerticalPlace_image) C p hp
 local notation "V" => originalVerticalComponentScheme C p v hx
 local notation "χO" => originalVerticalComponent_anyLine_eulerDimension C p v hx
-  (SheafOfModules.unit V.ringCatSheaf) (originalUnit_locallyRankOne _)
-local notation "logNv" => Real.log (Ideal.absNorm v.asIdeal : ℝ)
+  (SheafOfModules.unit (V).ringCatSheaf) (originalUnit_locallyRankOne _)
+local notation "logNv" => Real.log (Ideal.absNorm (v).asIdeal : ℝ)
 local notation "Native" => originalRegularModel_verticalPositiveTwist C hregular hdim p v hx N hN
 local notation "hNative" => originalRegularModel_verticalPositiveTwist_locallyRankOne
   C hregular hdim p v hx N hN

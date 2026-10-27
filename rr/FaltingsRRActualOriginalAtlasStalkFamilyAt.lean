@@ -41,7 +41,7 @@ variable {K : Type} [Field K] [NumberField K]
 
 local notation "C₀" => C.toProjectiveFlatRelativeCurve
 local notation "E" => (atlasStalkLines% actualRRHorizontalCartier) C₀ hregular hdim p hp
-local instance : IsIntegral E.D := (atlasStalkLines% actualRRPrimeClosure_isIntegral) C₀ p
+local instance : IsIntegral (E).D := (atlasStalkLines% actualRRPrimeClosure_isIntegral) C₀ p
 variable (j : Fin (primeHorizontalOrderedPoints (C.toProjectiveFlatRelativeCurve) ((atlasStalkLines% actualRRHorizontalCartier) (C.toProjectiveFlatRelativeCurve) hregular hdim p hp) w.embedding).length)
 local notation "qj" => (atlasStalkOrdered% actualRRHorizontalOrderedPoint)
   C₀ hregular hdim p hp w.embedding j
@@ -50,9 +50,9 @@ local notation "Pσ" => complexProjectiveAmbient C₀ w.embedding
 local notation "P₀" => ArithCoh.Projective.space (𝓞 K) C.dimension
 local notation "iσ" => complexFibreProjectiveEmbedding C₀ w.embedding
 local notation "πσ" => complexProjectiveAmbientProjection C₀ w.embedding
-local notation "xj" => qj.val (IsLocalRing.closedPoint (CommRingCat.of ℂ))
+local notation "xj" => (qj).val (IsLocalRing.closedPoint (CommRingCat.of ℂ))
 local notation "yj" => iσ xj
-local notation "B" => Pσ.presheaf.stalk yj
+local notation "B" => (Pσ).presheaf.stalk yj
 
 variable (k : C.regularImmersion.ι)
   (hk : (complexProjectiveAmbientProjection (C.toProjectiveFlatRelativeCurve) w.embedding) ((complexFibreProjectiveEmbedding (C.toProjectiveFlatRelativeCurve) w.embedding) (((atlasStalkOrdered% actualRRHorizontalOrderedPoint)
@@ -66,21 +66,21 @@ local notation "rs" => C.regularImmersion.equations ac.1
 /-- The literal arithmetic ambient germ, followed by the original ambient
 base-change stalk map. This fixes the ring map used for every equation. -/
 def actualRRFrozenOriginalAtlasStalkMapAt : Γ(P₀, U) →+* B :=
-  (πσ.stalkMap yj).hom.comp
-    (P₀.presheaf.germ U (πσ yj) ac.2).hom
+  ((πσ).stalkMap yj).hom.comp
+    ((P₀).presheaf.germ U (πσ yj) ac.2).hom
 
 local notation "φ" => actualRRFrozenOriginalAtlasStalkMapAt C hregular hdim w p hp j k hk
 
 /-- The original list in its recorded order; the only reindexing is the
 atlas's own equality `equations.length = codimension`. -/
 def actualRRFrozenOriginalAtlasEquationsAt : Fin C.codimension → Γ(P₀, U) :=
-  fun k => rs.get (Fin.cast (C.regularImmersion.length ac.1).symm k)
+  fun k => (rs).get (Fin.cast (C.regularImmersion.length ac.1).symm k)
 
 local notation "f₀" => actualRRFrozenOriginalAtlasEquationsAt C hregular hdim w p hp j k hk
 
 /-- No permutation or change of generators occurs in the finite-family view. -/
 theorem actualRRFrozenOriginalAtlasEquationsAt_list : List.ofFn f₀ = rs := by
-  exact (List.ofFn_congr (C.regularImmersion.length ac.1) rs.get).symm.trans
+  exact (List.ofFn_congr (C.regularImmersion.length ac.1) (rs).get).symm.trans
     (List.ofFn_get rs)
 
 /-- The actual old regular equations in the SAME complex ambient stalk as
@@ -92,9 +92,9 @@ local notation "f" => actualRRFrozenOriginalStalkEquationsAt C hregular hdim w p
 
 /-- Coordinate readback through the prescribed original stalk map. -/
 theorem actualRRFrozenOriginalStalkEquationsAt_apply (k : Fin C.codimension) :
-    f k = πσ.stalkMap yj
-      (P₀.presheaf.germ U (πσ yj) ac.2
-        (rs.get (Fin.cast (C.regularImmersion.length ac.1).symm k))) := rfl
+    f k = (πσ).stalkMap yj
+      ((P₀).presheaf.germ U (πσ yj) ac.2
+        ((rs).get (Fin.cast (C.regularImmersion.length ac.1).symm k))) := rfl
 
 private theorem originalAmbientProjection_flat : Flat πσ := by
   have hK : (algebraMap (𝓞 K) K).Flat :=
@@ -109,13 +109,13 @@ private theorem originalAmbientProjection_flat : Flat πσ := by
 
 /-- Flatness is proved for the literal composite map, not assumed for an
 alternative coefficient algebra. -/
-theorem actualRRFrozenOriginalAtlasStalkMapAt_flat : φ.Flat := by
-  letI := P₀.presheaf.algebra_section_stalk ⟨πσ yj, ac.2⟩
-  letI := hU.isLocalization_stalk ⟨πσ yj, ac.2⟩
-  have hg : (P₀.presheaf.germ U (πσ yj) ac.2).hom.Flat := by
-    change (algebraMap Γ(P₀, U) (P₀.presheaf.stalk (πσ yj))).Flat
+theorem actualRRFrozenOriginalAtlasStalkMapAt_flat : (φ).Flat := by
+  letI := (P₀).presheaf.algebra_section_stalk ⟨πσ yj, ac.2⟩
+  letI := (hU).isLocalization_stalk ⟨πσ yj, ac.2⟩
+  have hg : ((P₀).presheaf.germ U (πσ yj) ac.2).hom.Flat := by
+    change (algebraMap Γ(P₀, U) ((P₀).presheaf.stalk (πσ yj))).Flat
     apply RingHom.flat_algebraMap_iff.mpr
-    exact IsLocalization.flat _ (hU.primeIdealOf ⟨πσ yj, ac.2⟩).asIdeal.primeCompl
+    exact IsLocalization.flat _ ((hU).primeIdealOf ⟨πσ yj, ac.2⟩).asIdeal.primeCompl
   letI : Flat πσ := originalAmbientProjection_flat C w
   exact hg.comp (Flat.stalkMap πσ yj)
 
@@ -123,11 +123,11 @@ theorem actualRRFrozenOriginalAtlasStalkMapAt_flat : φ.Flat := by
 to the original germ/stalk composite. -/
 theorem actualRRFrozenOriginalStalkEquationsAt_weaklyRegular :
     RingTheory.Sequence.IsWeaklyRegular B (List.ofFn f) := by
-  letI : Algebra Γ(P₀, U) B := φ.toAlgebra
+  letI : Algebra Γ(P₀, U) B := (φ).toAlgebra
   letI : Module.Flat Γ(P₀, U) B :=
     actualRRFrozenOriginalAtlasStalkMapAt_flat C hregular hdim w p hp j k hk
   have h := (C.regularImmersion.regular ac.1).of_flat (S := B)
-  have hf : List.ofFn f = rs.map φ := by
+  have hf : List.ofFn f = (rs).map φ := by
     change List.ofFn (fun k => φ (f₀ k)) = _
     rw [List.ofFn_comp', actualRRFrozenOriginalAtlasEquationsAt_list]
   rw [hf]
@@ -144,20 +144,20 @@ theorem actualRRFrozenOriginalStalkEquationsAt_regular :
 embedding stalk map. This is the actual cartesian embedding's section-kernel
 base change, followed by the existing closed-immersion stalk-kernel readback. -/
 theorem actualRRFrozenOriginalStalkEquationsAt_ideal :
-    familyIdeal f = RingHom.ker (iσ.stalkMap xj).hom := by
+    familyIdeal f = RingHom.ker ((iσ).stalkMap xj).hom := by
   letI : IsClosedImmersion C.embedding := C.closed
   letI : IsClosedImmersion iσ := complexFibreProjectiveEmbedding_isClosedImmersion C₀ w.embedding
   letI : IsAffineHom πσ := by
     change IsAffineHom (pullback.fst _ (complexArithmeticBaseMap K w.embedding))
     infer_instance
-  let V : Pσ.Opens := πσ ⁻¹ᵁ U
-  have hV : IsAffineOpen V := hU.preimage πσ
+  let V : (Pσ).Opens := πσ ⁻¹ᵁ U
+  have hV : IsAffineOpen V := (hU).preimage πσ
   have hxV : yj ∈ V := ac.2
-  have hsec : RingHom.ker (iσ.app V).hom =
-      (RingHom.ker (C.embedding.app U).hom).map (πσ.app U).hom :=
+  have hsec : RingHom.ker ((iσ).app V).hom =
+      (RingHom.ker (C.embedding.app U).hom).map ((πσ).app U).hom :=
     closedPullback_app_kernel_on_affineOpen
       (complexFibreProjectiveEmbedding_isPullback C₀ w.embedding) U hU
-  have hnat : (Pσ.presheaf.germ V yj hxV).hom.comp (πσ.app U).hom = φ := by
+  have hnat : ((Pσ).presheaf.germ V yj hxV).hom.comp ((πσ).app U).hom = φ := by
     ext a
     exact (Scheme.Hom.germ_stalkMap_apply πσ U yj ac.2 a).symm
   have hraw : familyIdeal f₀ = Ideal.ofList rs := by
@@ -177,11 +177,11 @@ theorem actualRRFrozenOriginalStalkEquationsAt_ideal :
     familyIdeal f = (Ideal.ofList rs).map φ := by rw [hmap, hraw]
     _ = (RingHom.ker (C.embedding.app U).hom).map φ := by
       rw [C.regularImmersion.generates ac.1]
-    _ = ((RingHom.ker (C.embedding.app U).hom).map (πσ.app U).hom).map
-        (Pσ.presheaf.germ V yj hxV).hom := by rw [Ideal.map_map, hnat]
-    _ = (RingHom.ker (iσ.app V).hom).map
-        (Pσ.presheaf.germ V yj hxV).hom := by rw [hsec]
-    _ = RingHom.ker (iσ.stalkMap xj).hom :=
+    _ = ((RingHom.ker (C.embedding.app U).hom).map ((πσ).app U).hom).map
+        ((Pσ).presheaf.germ V yj hxV).hom := by rw [Ideal.map_map, hnat]
+    _ = (RingHom.ker ((iσ).app V).hom).map
+        ((Pσ).presheaf.germ V yj hxV).hom := by rw [hsec]
+    _ = RingHom.ker ((iσ).stalkMap xj).hom :=
       (closedImmersion_stalkMap_kernel_on_affineOpen iσ V hV xj hxV).symm
 
 end ArithCoh.Faltings.RiemannRochConstruction

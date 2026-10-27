@@ -56,7 +56,7 @@ local notation "GI" => (Scheme.Modules.pushforward C.embedding).obj I
 local notation "rR" => originalCartierPrimalTotalArrow C E.ι E.cartier
 local notation "CPR" => mappingCone rR
 local notation "TR" => arithmeticCommonTwistTotal C I O E.cartier hO (immersionIdealInclusion E.ι)
-local notation "Z" => LinearMap.ker (CPR.d 0 1).hom
+local notation "Z" => LinearMap.ker ((CPR).d 0 1).hom
 local notation "c" => (C.codimension : ℤ)
 local notation "n" => (C.dimension : ℤ)
 local notation "rσ" => (pointDeltaData% originalPointCommonRightPolyHom) C E σ
@@ -71,7 +71,7 @@ local instance : IsScalarTower R K ℂ := IsScalarTower.of_algebraMap_eq (fun _ 
 local instance : Module.Flat R K := IsLocalization.flat K R⁰
 local instance : Module.Flat R ℂ := Module.Flat.trans R K ℂ
 local notation "F" => ModuleCat.extendScalars (algebraMap R ℂ)
-local notation "BC" => F.mapHomologicalComplex (ComplexShape.up ℤ)
+local notation "BC" => (F).mapHomologicalComplex (ComplexShape.up ℤ)
 local instance : PreservesFiniteLimits F :=
   ModuleCat.preservesFiniteLimits_extendScalars_of_flat (RingHom.flat_algebraMap_iff.mpr inferInstance)
 attribute [local instance] coordinateAlgebra
@@ -96,18 +96,18 @@ private def cartierArithmeticConeBoundary :
     letI : Algebra K ℂ := σ.toAlgebra
     letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
     letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
-    Z →ₗ[R] TR.X 1 :=
+    Z →ₗ[R] (TR).X 1 :=
   letI : Algebra K ℂ := σ.toAlgebra
   letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
   letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
  
-  (-(mappingCone.fst rR).1.v 0 1 rfl).hom.comp (LinearMap.ker (CPR.d 0 1).hom).subtype
+  (-(mappingCone.fst rR).1.v 0 1 rfl).hom.comp (LinearMap.ker ((CPR).d 0 1).hom).subtype
 
 private theorem cartierArithmeticConeBoundary_closed (x : Z) :
     letI : Algebra K ℂ := σ.toAlgebra
     letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
     letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
-    TR.d 1 2 (cartierArithmeticConeBoundary C E x) = 0 := by
+    (TR).d 1 2 (cartierArithmeticConeBoundary C E x) = 0 := by
   letI : Algebra K ℂ := σ.toAlgebra
   letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
   letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
@@ -119,12 +119,12 @@ private def cartierArithmeticBoundaryCech :
     letI : Algebra K ℂ := σ.toAlgebra
     letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
     letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
-    Z →ₗ[R] SC.moduleCatLeftHomologyData.K :=
+    Z →ₗ[R] (SC).moduleCatLeftHomologyData.K :=
   letI : Algebra K ℂ := σ.toAlgebra
   letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
   letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
  
-  (commonCechTruncationMap C₀ aI.hom).f1.comp (originalCartierPrimalConeKernelSmart C E)
+  (commonCechTruncationMap C₀ (aI).hom).f1.comp (originalCartierPrimalConeKernelSmart C E)
 
 /-- Component calculation of the ORIGINAL augmented cone. The unit-row
 inverse in cartierPrimalA cancels its own canonical forward map. -/
@@ -132,13 +132,13 @@ private theorem cartierArithmeticBoundaryCech_i (x : Z) :
     letI : Algebra K ℂ := σ.toAlgebra
     letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
     letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
-    SC.moduleCatLeftHomologyData.i (cartierArithmeticBoundaryCech C E x) =
+    (SC).moduleCatLeftHomologyData.i (cartierArithmeticBoundaryCech C E x) =
     ((pointDeltaAug% originalCartierCommonCechH1ScIso) C E).hom.τ₂
-      (aug.f 1 (cartierArithmeticConeBoundary C E x)) := by
+      ((aug).f 1 (cartierArithmeticConeBoundary C E x)) := by
   letI : Algebra K ℂ := σ.toAlgebra
   letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
   letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
-  change moduleCechLinearMap ((Scheme.Modules.pushforward C.embedding).map aI.hom) 1
+  change moduleCechLinearMap ((Scheme.Modules.pushforward C.embedding).map (aI).hom) 1
     ((pointDeltaSmart% cartierPrimalA) C E x) = _
   unfold cartierArithmeticConeBoundary
   simp only [LinearMap.comp_apply,ModuleCat.neg_apply]
@@ -150,7 +150,7 @@ private theorem cartierArithmeticBoundaryCech_i (x : Z) :
     Category.comp_id,Category.id_comp,comp_zero,zero_comp,
     zero_add,add_zero,map_neg]
   rw [← ModuleCat.comp_apply,← (pointDeltaSmart% cartierPNCoordinate_map) C
-    ((Scheme.Modules.pushforward C.embedding).map aI.hom) 1]
+    ((Scheme.Modules.pushforward C.embedding).map (aI).hom) 1]
   simp only [originalCartierPrimalUnitRowIso,Functor.mapIso_inv,
     ShortComplex.isoMk_inv_τ₁,← Functor.map_comp,Category.assoc,
     Iso.inv_hom_id,Functor.map_id,Category.comp_id,
@@ -162,7 +162,7 @@ private def cartierArithmeticBoundaryComplex (t : ℂ ⊗[R] Z) :
     letI : Algebra K ℂ := σ.toAlgebra
     letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
     letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
-    (BC.obj TR).X 1 :=
+    ((BC).obj TR).X 1 :=
   letI : Algebra K ℂ := σ.toAlgebra
   letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
   letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
@@ -172,7 +172,7 @@ private theorem cartierArithmeticBoundaryComplex_closed (t : ℂ ⊗[R] Z) :
     letI : Algebra K ℂ := σ.toAlgebra
     letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
     letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
-    (BC.obj TR).d 1 2 (cartierArithmeticBoundaryComplex C E σ t) = 0 := by
+    ((BC).obj TR).d 1 2 (cartierArithmeticBoundaryComplex C E σ t) = 0 := by
   letI : Algebra K ℂ := σ.toAlgebra
   letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
   letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
@@ -190,7 +190,7 @@ private theorem cartierTensorCycle_boundary (t : ℂ ⊗[R] Z) :
     letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
     letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     originalCartierTotalPrimalBoundary C E σ (originalCartierPrimalTensorCycle C E σ t) =
-      aσ.f 1 (cartierArithmeticBoundaryComplex C E σ t) := by
+      (aσ).f 1 (cartierArithmeticBoundaryComplex C E σ t) := by
   letI : Algebra K ℂ := σ.toAlgebra
   letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
   letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
@@ -216,27 +216,27 @@ private theorem cartierTensorCycle_boundary (t : ℂ ⊗[R] Z) :
 /-- Exact cycle-class readback through the already fixed Cech short-complex
 coordinate. This uses its original quotient projection and no new H1 map. -/
 private theorem cartierCechH1Class_data
-    (x : (BC.obj (serreSheafCechFunctorZ R C.dimension).obj GI).X 1)
-    (hx : (BC.obj (serreSheafCechFunctorZ R C.dimension).obj GI).d 1 2 x = 0)
-    (v : (SC.moduleCatLeftHomologyData.map F).K)
-    (hi : (F.map ((pointDeltaAug% originalCartierCommonCechH1ScIso) C E).hom.τ₂) x =
-      (SC.moduleCatLeftHomologyData.map F).i v) :
+    (x : ((BC).obj (serreSheafCechFunctorZ R C.dimension).obj GI).X 1)
+    (hx : ((BC).obj (serreSheafCechFunctorZ R C.dimension).obj GI).d 1 2 x = 0)
+    (v : ((SC).moduleCatLeftHomologyData.map F).K)
+    (hi : ((F).map ((pointDeltaAug% originalCartierCommonCechH1ScIso) C E).hom.τ₂) x =
+      ((SC).moduleCatLeftHomologyData.map F).i v) :
     letI : Algebra K ℂ := σ.toAlgebra
     letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
     letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
-    (SC.moduleCatLeftHomologyData.map F).homologyIso.hom
+    ((SC).moduleCatLeftHomologyData.map F).homologyIso.hom
       (ShortComplex.homologyMap
-        (F.mapShortComplex.map ((pointDeltaAug% originalCartierCommonCechH1ScIso) C E).hom)
+        ((F).mapShortComplex.map ((pointDeltaAug% originalCartierCommonCechH1ScIso) C E).hom)
         (originalCartierTotalCycleClass
-          (BC.obj (serreSheafCechFunctorZ R C.dimension).obj GI) 1 x hx)) =
-      (SC.moduleCatLeftHomologyData.map F).π v := by
+          ((BC).obj (serreSheafCechFunctorZ R C.dimension).obj GI) 1 x hx)) =
+      ((SC).moduleCatLeftHomologyData.map F).π v := by
   letI : Algebra K ℂ := σ.toAlgebra
   letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
   letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
-  let A₁ := (BC.obj (serreSheafCechFunctorZ R C.dimension).obj GI).sc 1
-  let f₁ := F.mapShortComplex.map
+  let A₁ := ((BC).obj (serreSheafCechFunctorZ R C.dimension).obj GI).sc 1
+  let f₁ := (F).mapShortComplex.map
     ((pointDeltaAug% originalCartierCommonCechH1ScIso) C E).hom
-  let h := SC.moduleCatLeftHomologyData.map F
+  let h := (SC).moduleCatLeftHomologyData.map F
   change h.homologyIso.hom (ShortComplex.homologyMap f₁
     (A₁.homologyπ (A₁.moduleCatCyclesIso.inv ⟨x,hx⟩))) = h.π v
   rw [← ModuleCat.comp_apply,ShortComplex.homologyπ_naturality,
@@ -255,17 +255,17 @@ private theorem cartierCommonCechPointH1_boundary (t : ℂ ⊗[R] Z) :
     letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
     letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     originalCartierCommonCechPointH1 C E σ
-      (originalCartierTotalCycleClass (BC.obj (serreSheafCechFunctorZ R C.dimension).obj GI) 1
-        ((BC.map aug).f 1 (cartierArithmeticBoundaryComplex C E σ t))
+      (originalCartierTotalCycleClass ((BC).obj (serreSheafCechFunctorZ R C.dimension).obj GI) 1
+        (((BC).map aug).f 1 (cartierArithmeticBoundaryComplex C E σ t))
         (by rw [← ModuleCat.comp_apply,← HomologicalComplex.Hom.comm,
           ModuleCat.comp_apply,cartierArithmeticBoundaryComplex_closed,map_zero])) =
       originalCartierPrimalTensorCyclesIdealH1 C E σ t := by
   letI : Algebra K ℂ := σ.toAlgebra
   letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
   letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
-  have hi : (F.map ((pointDeltaAug% originalCartierCommonCechH1ScIso) C E).hom.τ₂)
-      ((BC.map aug).f 1 (cartierArithmeticBoundaryComplex C E σ t)) =
-      (SC.moduleCatLeftHomologyData.map F).i
+  have hi : ((F).map ((pointDeltaAug% originalCartierCommonCechH1ScIso) C E).hom.τ₂)
+      (((BC).map aug).f 1 (cartierArithmeticBoundaryComplex C E σ t)) =
+      ((SC).moduleCatLeftHomologyData.map F).i
         ((cartierArithmeticBoundaryCech C E).baseChange ℂ t) := by
     induction t using TensorProduct.induction_on with
     | zero => simp [cartierArithmeticBoundaryComplex]
@@ -278,8 +278,8 @@ private theorem cartierCommonCechPointH1_boundary (t : ℂ ⊗[R] Z) :
   simp only [LinearEquiv.trans_apply,CategoryTheory.Iso.toLinearEquiv_apply]
   rw [cartierCechH1Class_data C E σ _ _ _ hi]
   simp only [ShortComplex.LeftHomologyData.map_π]
-  have hn := actualIsoPointH1_naturality C₀ A I hA E.cartier aI.hom σ
-  change _ = cohomologyLinearMap φ (PB.map aI.hom) 1
+  have hn := actualIsoPointH1_naturality C₀ A I hA E.cartier (aI).hom σ
+  change _ = cohomologyLinearMap φ ((PB).map (aI).hom) 1
     (arithmeticPointH1 C₀ σ A hA
       ((originalCartierPrimalCycleArithmeticH1 C E).baseChange ℂ t))
   rw [← LinearMap.congr_fun hn]
@@ -292,7 +292,7 @@ private theorem cartierCommonCechPointH1_boundary (t : ℂ ⊗[R] Z) :
         ModuleCat.ExtendScalars.map_tmul,cartierArithmeticBoundaryCech,
         LinearMap.comp_apply,originalCartierPrimalCycleArithmeticH1]
       exact congrArg (fun a => z ⊗ₜ[R] a)
-        (commonCechTruncationH1_naturality C₀ aI.hom hA E.cartier
+        (commonCechTruncationH1_naturality C₀ (aI).hom hA E.cartier
           (Submodule.Quotient.mk (originalCartierPrimalConeKernelSmart C E x)))
 
 /-- The original finite-model trace coordinate and the augmented-cone
@@ -316,22 +316,22 @@ theorem originalCartierPrimalTensorCycle_boundaryPointH1 (t : ℂ ⊗[R] Z) :
 
 /-- Every literal complex cone class has a scalar-extended original cycle
 representative modulo an ACTUAL cone boundary. -/
-theorem originalCartierPrimalTensorCycle_coverage (x : CP.X 0)
-    (hx : CP.d 0 1 x = 0) :
+theorem originalCartierPrimalTensorCycle_coverage (x : (CP).X 0)
+    (hx : (CP).d 0 1 x = 0) :
     letI : Algebra K ℂ := σ.toAlgebra
     letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
     letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
-    ∃ t : ℂ ⊗[R] Z, ∃ b : CP.X (-1),
-      originalCartierPrimalTensorCycle C E σ t + CP.d (-1) 0 b = x := by
+    ∃ t : ℂ ⊗[R] Z, ∃ b : (CP).X (-1),
+      originalCartierPrimalTensorCycle C E σ t + (CP).d (-1) 0 b = x := by
   letI : Algebra K ℂ := σ.toAlgebra
   letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
   letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   letI := originalCartierPrimalConeCoefficients_H0 C E σ
   obtain ⟨v,hv,b,hb⟩ := pointDeltaLift% coef 0 x hx
-  let t := (originalFiniteH0BaseChange (F := ℂ) (CPR.d 0 1).hom).symm ⟨v,hv⟩
+  let t := (originalFiniteH0BaseChange (F := ℂ) ((CPR).d 0 1).hom).symm ⟨v,hv⟩
   refine ⟨t,b,?_⟩
-  have ht : (F.map (CPR.sc 0).moduleCatLeftHomologyData.i) t = v := by
-    change ((originalFiniteH0BaseChange (F := ℂ) (CPR.d 0 1).hom) t).val = v
+  have ht : ((F).map ((CPR).sc 0).moduleCatLeftHomologyData.i) t = v := by
+    change ((originalFiniteH0BaseChange (F := ℂ) ((CPR).d 0 1).hom) t).val = v
     rw [LinearEquiv.apply_symm_apply]
   simpa only [originalCartierPrimalTensorCycle,LinearMap.comp_apply,ht] using hb
 
@@ -341,20 +341,20 @@ def originalCartierIdealPointKernel1 :
     letI : Algebra K ℂ := σ.toAlgebra
     letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
     letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
-    HR φ (complexLine C₀ σ I) 1 ≃ₗ[ℂ] HR φ S0.X₁ 1 :=
+    HR φ (complexLine C₀ σ I) 1 ≃ₗ[ℂ] HR φ (S0).X₁ 1 :=
   letI : Algebra K ℂ := σ.toAlgebra
   letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
   letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
  
-  (cohomologyEquiv φ (PB.mapIso (originalAdjunctionScalarKernelIso C E hO).symm) 1).trans
+  (cohomologyEquiv φ ((PB).mapIso (originalAdjunctionScalarKernelIso C E hO).symm) 1).trans
     (LinearEquiv.ofBijective (cohomologyLinearMap φ κ 1)
       (arithmeticOriginalKernelCohomology_bijective C₀ σ E O hO).2)
 
 /-- SECOND cone adjoint on ALL original complex cycles, now with the
 literal original seqδ and the actual supported quotient coordinate. -/
 theorem originalCartierCone_originalPoint_seqDelta
-    (y : Gσ.X c) (hy : Gσ.d c (c+1) y = 0)
-    (x : CP.X 0) (hx : CP.d 0 1 x = 0) :
+    (y : (Gσ).X c) (hy : (Gσ).d c (c+1) y = 0)
+    (x : (CP).X 0) (hx : (CP).d 0 1 x = 0) :
     letI : Algebra K ℂ := σ.toAlgebra
     letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
     letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
@@ -381,7 +381,7 @@ theorem originalCartierCone_originalPoint_seqDelta
       originalCartierTotalConePairing C E σ z (originalCartierPrimalTensorCycle C E σ t) := by
     rw [← hx']
     change -(pointDeltaPair% cartierConeRawPairing rσ z
-      (originalCartierPrimalTensorCycle C E σ t + CP.d (-1) 0 b)) = _
+      (originalCartierPrimalTensorCycle C E σ t + (CP).d (-1) 0 b)) = _
     rw [map_add,pointDeltaCycles% cartierConeRaw_rightBoundary rσ z hz b,add_zero]
   have hq : originalCartierTotalCycleClass CP 0 x hx =
       originalCartierTotalCycleClass CP 0 (originalCartierPrimalTensorCycle C E σ t)

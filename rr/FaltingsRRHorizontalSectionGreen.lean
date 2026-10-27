@@ -169,7 +169,7 @@ theorem actualRRPrimeSingletonCanonicalSection_contraction :
     letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
     letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     (sheafTensorRightUnitIso Iq).inv ≫
-      sheafTensorMap (𝟙 Iq) (sq ≫ word.hom) ≫ eval.hom =
+      sheafTensorMap (𝟙 Iq) (sq ≫ (word).hom) ≫ (eval).hom =
         immersionIdealInclusion iq := by
   letI : Algebra K ℂ := σ.toAlgebra
   letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
@@ -185,7 +185,7 @@ theorem actualRRPrimeSingletonCanonicalSection_contraction :
       (localFrames_of_locallyRankOne One (locallyRankOne_unit C.X) t).choose_spec.1⟩
   have hlocal (t : C.X) (W : C.X.Opens) (hW : W ≤ V t) (z : Γ(Iq, W)) :
       ((sheafTensorRightUnitIso Iq).inv ≫
-        sheafTensorMap (𝟙 Iq) (sq ≫ word.hom) ≫ eval.hom).app W z =
+        sheafTensorMap (𝟙 Iq) (sq ≫ (word).hom) ≫ (eval).hom).app W z =
           (immersionIdealInclusion iq).app W z := by
     have hWt : W ≤ (cI).U t := hW.trans inf_le_left
     have hWc : W ≤ cancelU t := hW.trans inf_le_right
@@ -195,11 +195,11 @@ theorem actualRRPrimeSingletonCanonicalSection_contraction :
         ((sheafTensorRightUnitIso Iq).hom.app W)).1
       rw [(sectionGreenZero% positiveZeroRightUnit_tmul), one_smul]
       exact congrArg (fun a => a.app W z) (sheafTensorRightUnitIso Iq).inv_hom_id
-    change eval.hom.app W ((sheafTensorMap (𝟙 Iq) (sq ≫ word.hom)).app W
+    change (eval).hom.app W ((sheafTensorMap (𝟙 Iq) (sq ≫ (word).hom)).app W
       ((sheafTensorRightUnitIso Iq).inv.app W z)) = _
     rw [hinv, sheafTensorSection_map]
-    change eval.hom.app W (sheafTensorSection Iq Pq W
-      (z ⊗ₜ[Γ(C.X, W)] word.hom.app W (sq.app W 1))) = _
+    change (eval).hom.app W (sheafTensorSection Iq Pq W
+      (z ⊗ₜ[Γ(C.X, W)] (word).hom.app W ((sq).app W 1))) = _
     rw [(sectionGreenInverse% actualRRPrimeNegativePositiveIso_section_coordinates)
       C hregular hdim q t W hWt,
       (sectionGreenZero% positiveZeroWord_coordinate)
@@ -212,7 +212,7 @@ theorem actualRRPrimeSingletonCanonicalSection_contraction :
   apply Scheme.Modules.hom_ext
   intro W
   ext z
-  refine TopCat.Sheaf.eq_of_locally_eq' ⟨One.presheaf, One.isSheaf⟩
+  refine TopCat.Sheaf.eq_of_locally_eq' ⟨(One).presheaf, (One).isSheaf⟩
     (fun t => W ⊓ V t) W (fun _ => homOfLE inf_le_left)
     (chartMap_cover V hV W) _ _ (fun t => ?_)
   rw [moduleHom_res, moduleHom_res]
@@ -279,7 +279,7 @@ private theorem actualRRPrimeNativeFrame_coefficient :
 
 variable (hq : (C.f q.1).asIdeal = ⊥)
 local notation "Eq" => (sectionGreenLines% actualRRHorizontalCartier) C hregular hdim q hq
-local instance : IsIntegral Eq.D := (sectionGreenLines% actualRRPrimeClosure_isIntegral) C q
+local instance : IsIntegral (Eq).D := (sectionGreenLines% actualRRPrimeClosure_isIntegral) C q
 local instance : IsAffine U.toScheme := hU
 local instance : Algebra (𝓞 K) Γ(U.toScheme, ⊤) := (U.ι ≫ C.f).sectionsAlgebra ⊤
 local instance : Field (primeHorizontalGenericField C Eq) := primeHorizontalGenericField_field C Eq
@@ -319,7 +319,7 @@ private theorem actualRRPrimeAwayCoordinate_inclusion
     simp only [xS, ← Category.assoc, IsOpenImmersion.lift_fac]
   let t := ((sectionGreenGenerator% actualRRHorizontalAffine_originalNativeBasis) C q U e ()).val
   let WI : (complexFibre C σ).affineOpens := ⟨u ''ᵁ W.1, W.2.image_of_isOpenImmersion u⟩
-  let tA := (u.appIso W.1).inv
+  let tA := ((u).appIso W.1).inv
     (((Spec (CommRingCat.of (ℂ ⊗[𝓞 K] S))).presheaf.map (homOfLE le_top).op)
       ((Scheme.ΓSpecIso (CommRingCat.of (ℂ ⊗[𝓞 K] S))).inv (s t)))
   have heval : (StructureSheaf.globalSectionsIso (CommRingCat.of ℂ)).inv
@@ -371,7 +371,7 @@ private theorem actualRRPrimePositiveSection_coordinate
     letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
     letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     (sectionGreenTensor% actualRRPrimePositivePointCoordinates) C σ x hregular hdim q eI
-      (F.map (sq ≫ word.hom) (eU.symm 1)) = 1 := by
+      ((F).map (sq ≫ (word).hom) ((eU).symm 1)) = 1 := by
   letI : Algebra K ℂ := σ.toAlgebra
   letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
   letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
@@ -380,8 +380,8 @@ private theorem actualRRPrimePositiveSection_coordinate
   let T := (sectionGreenTensor% actualRRArithmeticTensorFibreEquiv) C σ x Iq Pq hIq hPq eI eP
   let T₀ := (sectionGreenTensor% actualRRArithmeticTensorFibreEquiv) C σ x Iq One hIq
     (locallyRankOne_unit C.X) eI eU
-  let v := F.map (sheafTensorRightUnitIso Iq).inv (eI.symm 1)
-  have hv : T₀ v = eI.symm 1 ⊗ₜ[ℂ] eU.symm 1 := by
+  let v := (F).map (sheafTensorRightUnitIso Iq).inv (eI.symm 1)
+  have hv : T₀ v = eI.symm 1 ⊗ₜ[ℂ] (eU).symm 1 := by
     apply ((TensorProduct.congr eI eU).trans (TensorProduct.lid ℂ ℂ)).injective
     simp only [LinearEquiv.trans_apply, TensorProduct.congr_tmul,
       LinearEquiv.apply_symm_apply, TensorProduct.lid_tmul, one_smul]
@@ -391,22 +391,22 @@ private theorem actualRRPrimePositiveSection_coordinate
     simp only [v, Functor.comp_map, ← ConcreteCategory.comp_apply, ← Functor.map_comp,
       Iso.inv_hom_id, Functor.map_id, ModuleCat.id_apply, LinearEquiv.apply_symm_apply]
   have hn := actualRRArithmeticTensorFibre_natural C σ x Iq One Iq Pq hIq
-    (locallyRankOne_unit C.X) hIq hPq eI eU eI eP (𝟙 Iq) (sq ≫ word.hom) v
-  change T (F.map (sheafTensorMap (𝟙 Iq) (sq ≫ word.hom)) v) =
-    TensorProduct.map (F.map (𝟙 Iq)).hom (F.map (sq ≫ word.hom)).hom (T₀ v) at hn
+    (locallyRankOne_unit C.X) hIq hPq eI eU eI eP (𝟙 Iq) (sq ≫ (word).hom) v
+  change T ((F).map (sheafTensorMap (𝟙 Iq) (sq ≫ (word).hom)) v) =
+    TensorProduct.map ((F).map (𝟙 Iq)).hom ((F).map (sq ≫ (word).hom)).hom (T₀ v) at hn
   rw [hv, TensorProduct.map_tmul, Functor.map_id, ModuleCat.id_apply] at hn
-  have hc := congrArg (fun a => eU (F.map a (eI.symm 1)))
+  have hc := congrArg (fun a => eU ((F).map a (eI.symm 1)))
     (actualRRPrimeSingletonCanonicalSection_contraction C hregular hdim q)
-  have hc' : eU (F.map eval.hom
-      (F.map (sheafTensorMap (𝟙 Iq) (sq ≫ word.hom)) v)) = 1 := by
-    have hvalue : eU (F.map (immersionIdealInclusion
+  have hc' : eU ((F).map (eval).hom
+      ((F).map (sheafTensorMap (𝟙 Iq) (sq ≫ (word).hom)) v)) = 1 := by
+    have hvalue : eU ((F).map (immersionIdealInclusion
         ((sectionGreenLines% actualRRPrimeImmersion) C q)) (eI.symm 1)) = 1 := by
       change actualRRPrimeIdealPointFunctional C q σ x (eI.symm 1) = 1
       rw [← hI, LinearEquiv.apply_symm_apply]
     rw [hvalue] at hc
     simpa only [Functor.map_comp, ConcreteCategory.comp_apply, v] using hc
-  change eU (F.map eval.hom
-    (T.symm (eI.symm 1 ⊗ₜ[ℂ] F.map (sq ≫ word.hom) (eU.symm 1)))) = 1
+  change eU ((F).map (eval).hom
+    (T.symm (eI.symm 1 ⊗ₜ[ℂ] (F).map (sq ≫ (word).hom) ((eU).symm 1)))) = 1
   rw [← hn, LinearEquiv.symm_apply_apply]
   exact hc'
 end CanonicalPositivePoint
@@ -414,7 +414,7 @@ end CanonicalPositivePoint
 section ActualHorizontalSection
 variable (p q : ((sectionGreenLines% actualRRPrime) C)) (hp : (C.f p.1).asIdeal = ⊥) (hpq : p ≠ q) (σ : K →+* ℂ)
 local notation "E" => (sectionGreenLines% actualRRHorizontalCartier) C hregular hdim p hp
-local instance : IsIntegral E.D := (sectionGreenLines% actualRRPrimeClosure_isIntegral) C p
+local instance : IsIntegral (E).D := (sectionGreenLines% actualRRPrimeClosure_isIntegral) C p
 local instance : Field (primeHorizontalGenericField C E) := primeHorizontalGenericField_field C E
 local instance : FiniteDimensional K (primeHorizontalGenericField C E) := primeHorizontalGenericField_finite C E
 local instance : Algebra.IsSeparable K (primeHorizontalGenericField C E) := primeHorizontalGenericField_separable C E
@@ -543,7 +543,7 @@ variable (P : ∀ w : InfinitePlace K, ComplexFibreFiniteFramePartition C w.embe
   (hConnected : ∀ w : InfinitePlace K, PreconnectedSpace (ComplexRationalPoint C w.embedding))
   (p q : ((sectionGreenLines% actualRRPrime) C)) (hp : (C.f p.1).asIdeal = ⊥) (hpq : p ≠ q)
 local notation "E" => (sectionGreenLines% actualRRHorizontalCartier) C hregular hdim p hp
-local instance : IsIntegral E.D := (sectionGreenLines% actualRRPrimeClosure_isIntegral) C p
+local instance : IsIntegral (E).D := (sectionGreenLines% actualRRPrimeClosure_isIntegral) C p
 local instance : Field (primeHorizontalGenericField C E) := primeHorizontalGenericField_field C E
 local instance : FiniteDimensional K (primeHorizontalGenericField C E) := primeHorizontalGenericField_finite C E
 local instance : Algebra.IsSeparable K (primeHorizontalGenericField C E) := primeHorizontalGenericField_separable C E

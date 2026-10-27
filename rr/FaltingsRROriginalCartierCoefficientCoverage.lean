@@ -239,8 +239,8 @@ local notation "G" => (Scheme.Modules.pushforward C.embedding).obj O
 local notation "f" => (Scheme.Modules.pushforward C.embedding).map u
 local notation "Q" => commonTwistPolyData R C.dimension F G f C.dimension_pos
 local notation "P" => s3bPolyData R C.dimension G C.dimension_pos
-local instance : F.IsFinitePresentation := s3bArithmeticSource_isFinitePresentation C I hI
-local instance : G.IsFinitePresentation := s3bArithmeticSource_isFinitePresentation C O hO
+local instance : (F).IsFinitePresentation := s3bArithmeticSource_isFinitePresentation C I hI
+local instance : (G).IsFinitePresentation := s3bArithmeticSource_isFinitePresentation C O hO
 local instance : Algebra K ℂ := σ.toAlgebra
 local instance : Algebra R ℂ := (σ.comp (algebraMap R K)).toAlgebra
 local instance : IsScalarTower R K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)

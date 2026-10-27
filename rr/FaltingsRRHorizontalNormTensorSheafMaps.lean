@@ -49,13 +49,13 @@ local instance : Algebra (𝓞 K) Γ(E.D, ⊤) := (baseHom (E.ι ≫ C.f)).toAlg
 local instance : IsAffine E.D := isAffine_of_isAffineHom (E.ι ≫ C.f)
 local instance : CompactSpace C.X := ArithCoh.ClosedImmersion.arithmeticCurve_compactSpace C
 local notation "a" => actualRRNormTensorFrames C L M hL hM
-local instance : Fintype a.ι := a.fintype
+local instance : Fintype (a).ι := (a).fintype
 local notation "B" => Γ(E.D, ⊤)
-local notation "V" => fun i : a.ι => E.ι ⁻¹ᵁ a.U i
-local notation "kL" => pullbackCocycle E.ι (lineFrameCocycle a.U a.A)
-local notation "kM" => pullbackCocycle E.ι (lineFrameCocycle a.U a.B)
+local notation "V" => fun i : (a).ι => E.ι ⁻¹ᵁ (a).U i
+local notation "kL" => pullbackCocycle E.ι (lineFrameCocycle (a).U (a).A)
+local notation "kM" => pullbackCocycle E.ι (lineFrameCocycle (a).U (a).B)
 local notation "kLM" => pullbackCocycle E.ι
-  (productChartCocycle (lineFrameCocycle a.U a.A) (lineFrameCocycle a.U a.B))
+  (productChartCocycle (lineFrameCocycle (a).U (a).A) (lineFrameCocycle (a).U (a).B))
 local notation "P" => RestrictScalars (𝓞 K) B Γ(chartModule V kL, ⊤)
 local notation "Q" => RestrictScalars (𝓞 K) B Γ(chartModule V kM, ⊤)
 local notation "I" => (actualRRNormTensorIdealData C E L M hL hM).1
@@ -74,7 +74,7 @@ local instance : R[M].IsQuasicoherent :=
 /-- The SAME ideal functional, now on actual sections of M|E and O_E. -/
 def actualRRNormTensorRightSectionMap : Γ(R[M], ⊤) →ₗ[B] Γ(U, ⊤) :=
   ((unitFrame (⊤ : E.D.Opens)).e ⊤ le_rfl).symm.toLinearMap ∘ₗ
-    I.subtype ∘ₗ eQ.toLinearMap ∘ₗ (rsLinearEquiv (𝓞 K) B _).symm.toLinearMap ∘ₗ
+    (I).subtype ∘ₗ (eQ).toLinearMap ∘ₗ (rsLinearEquiv (𝓞 K) B _).symm.toLinearMap ∘ₗ
       (appLinearEquiv cM ⊤).toLinearMap
 
 /-- Lift on E's own affine model, not by an ambient-X extension. -/
@@ -99,9 +99,9 @@ theorem actualRRNormTensor_chart_square :
       (sheafTensorIso cL cM).hom ≫
         (chartTensorIso
           (pullbackCocycle_product_transition E.ι
-            (lineFrameCocycle a.U a.A) (lineFrameCocycle a.U a.B))
-          (preimage_iSup_eq_top E.ι a.cover)).hom = cLM.hom := by
-  rw [actualRRLineTensorPullback_eq_original E.ι L M hL hM a.U a.A a.B a.cover]
+            (lineFrameCocycle (a).U (a).A) (lineFrameCocycle (a).U (a).B))
+          (preimage_iSup_eq_top E.ι (a).cover)).hom = (cLM).hom := by
+  rw [actualRRLineTensorPullback_eq_original E.ι L M hL hM (a).U (a).A (a).B (a).cover]
   simp only [originalTensorPullbackIso, originalPulledTensorFrameIso,
     originalLinePullbackFrameIso, tensorLineFrameIso,
     actualRRNormTensorLeftChart, actualRRNormTensorRightChart,
@@ -110,38 +110,38 @@ theorem actualRRNormTensor_chart_square :
 
 /-- Pure chart tensors read back as their original section product. -/
 theorem actualRRNormTensorProductSheafMap_chart_tmul (x : P) (y : Q) :
-    cL.hom.app ⊤
+    (cL).hom.app ⊤
       ((actualRRNormTensorProductSheafMap C E L M hL hM).app ⊤
-        (cLM.inv.app ⊤ (c (x ⊗ₜ[B] y)))) =
-      I.subtype (eQ y) • x := by
+        ((cLM).inv.app ⊤ (c (x ⊗ₜ[B] y)))) =
+      (I).subtype (eQ y) • x := by
   have hc : c (x ⊗ₜ[B] y) =
       (chartTensorIso
         (pullbackCocycle_product_transition E.ι
-          (lineFrameCocycle a.U a.A) (lineFrameCocycle a.U a.B))
-        (preimage_iSup_eq_top E.ι a.cover)).hom.app ⊤
+          (lineFrameCocycle (a).U (a).A) (lineFrameCocycle (a).U (a).B))
+        (preimage_iSup_eq_top E.ι (a).cover)).hom.app ⊤
           (sheafTensorSection (chartModule V kL) (chartModule V kM) ⊤
             (x ⊗ₜ[B] y)) := by
     rw [chartTensorIso_section]
     rfl
   have ht : (lineTensorPullbackIso E.ι L M hL hM).hom.app ⊤
-      (cLM.inv.app ⊤ (c (x ⊗ₜ[B] y))) =
+      ((cLM).inv.app ⊤ (c (x ⊗ₜ[B] y))) =
     sheafTensorSection R[L] R[M] ⊤
-      (cL.inv.app ⊤ x ⊗ₜ[B] cM.inv.app ⊤ y) := by
+      ((cL).inv.app ⊤ x ⊗ₜ[B] (cM).inv.app ⊤ y) := by
     apply (appLinearEquiv
       (sheafTensorIso cL cM ≪≫ chartTensorIso
         (pullbackCocycle_product_transition E.ι
-          (lineFrameCocycle a.U a.A) (lineFrameCocycle a.U a.B))
-        (preimage_iSup_eq_top E.ι a.cover)) ⊤).injective
+          (lineFrameCocycle (a).U (a).A) (lineFrameCocycle (a).U (a).B))
+        (preimage_iSup_eq_top E.ι (a).cover)) ⊤).injective
     change (((lineTensorPullbackIso E.ι L M hL hM).hom ≫
       (sheafTensorIso cL cM).hom ≫ _).app ⊤)
-      (cLM.inv.app ⊤ (c (x ⊗ₜ[B] y))) = _
+      ((cLM).inv.app ⊤ (c (x ⊗ₜ[B] y))) = _
     rw [actualRRNormTensor_chart_square]
     simp only [← Scheme.Modules.Hom.comp_app, Iso.inv_hom_id,
       Scheme.Modules.Hom.id_app, ModuleCat.id_apply]
     rw [sheafTensorSection_map]
     simpa only [← Scheme.Modules.Hom.comp_app, Iso.inv_hom_id,
       Scheme.Modules.Hom.id_app, ModuleCat.id_apply] using hc
-  change cL.hom.app ⊤ ((sheafTensorRightUnitIso R[L]).hom.app ⊤
+  change (cL).hom.app ⊤ ((sheafTensorRightUnitIso R[L]).hom.app ⊤
     ((sheafTensorMap (𝟙 R[L]) (actualRRNormTensorRightSheafMap C E L M hL hM)).app ⊤
       ((lineTensorPullbackIso E.ι L M hL hM).hom.app ⊤ _))) = _
   rw [ht, sheafTensorSection_map, actualRRSheafTensorRightUnit_section,
@@ -175,12 +175,12 @@ theorem actualRRNormTensorProductSheafMap_H0 :
   ext x
   apply (actualRRNormTensorLeftH0Equiv C E L M hL hM).injective
   let z := (actualRRNormTensorProductH0Equiv C E L M hL hM) x
-  obtain ⟨t, ht⟩ := c.surjective z
-  have htinverse : c.symm z = t := by rw [← ht, LinearEquiv.symm_apply_apply]
+  obtain ⟨t, ht⟩ := (c).surjective z
+  have htinverse : (c).symm z = t := by rw [← ht, LinearEquiv.symm_apply_apply]
   suffices hh : ∀ t,
-      cL.hom.app ⊤ ((actualRRNormTensorProductSheafMap C E L M hL hM).app ⊤
-        (cLM.inv.app ⊤ (c t))) =
-      (TensorProduct.rid B P) ((I.subtype.lTensor P) ((eQ.lTensor P) t)) by
+      (cL).hom.app ⊤ ((actualRRNormTensorProductSheafMap C E L M hL hM).app ⊤
+        ((cLM).inv.app ⊤ (c t))) =
+      (TensorProduct.rid B P) (((I).subtype.lTensor P) (((eQ).lTensor P) t)) by
     have h := hh t
     simpa only [actualRRNormTensorProductMap, actualRRNormTensorLeftH0Equiv,
       actualRRNormTensorProductH0Equiv, LinearMap.comp_apply, LinearEquiv.coe_coe,

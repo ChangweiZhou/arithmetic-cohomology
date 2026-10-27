@@ -68,7 +68,7 @@ variable
   (p : (greenResidueLines% actualRRPrime) (C.toProjectiveFlatRelativeCurve))
   (hp : (C.f p.1).asIdeal = ⊥)
 local notation "E" => (greenResidueLines% actualRRHorizontalCartier) C₀ hregular hdim p hp
-local instance : IsIntegral E.D := (greenResidueLines% actualRRPrimeClosure_isIntegral) C₀ p
+local instance : IsIntegral (E).D := (greenResidueLines% actualRRPrimeClosure_isIntegral) C₀ p
 local notation "I" => (greenResidueLines% actualRRPrimeNegative) C₀ p
 local notation "Pp" => (greenResidueLines% actualRRPrimePositive) C₀ hregular hdim p
 local notation "hPp" => (greenResidueLines% actualRRPrimePositive_locallyRankOne) C₀ hregular hdim p
@@ -100,26 +100,26 @@ variable (W : (complexFibre (C.toProjectiveFlatRelativeCurve) w.embedding).Opens
   (hqW : Set.range (q[j]).val ⊆ (W : Set (complexFibre (C.toProjectiveFlatRelativeCurve) w.embedding)))
 
 /-- SAME actual frozen equation germ on the original curve stalk. -/
-def actualRRFrozenGreenEquationGerm : Xσ.presheaf.stalk xj :=
-  Xσ.presheaf.germ W xj (hqW ⟨_,rfl⟩)
-    (Xσ.presheaf.map (homOfLE hWG).op (dG).2.2.1)
+def actualRRFrozenGreenEquationGerm : (Xσ).presheaf.stalk xj :=
+  (Xσ).presheaf.germ W xj (hqW ⟨_,rfl⟩)
+    ((Xσ).presheaf.map (homOfLE hWG).op (dG).2.2.1)
 
 /-- Genuine ambient lift through the actual closed-immersion stalk map.
 This choice has a prescribed image, not a prescribed residue or trace. -/
-def actualRRFrozenGreenAmbientStalkLift : Pσ.presheaf.stalk (iσ xj) :=
-  Classical.choose (iσ.stalkMap_surjective xj
+def actualRRFrozenGreenAmbientStalkLift : (Pσ).presheaf.stalk (iσ xj) :=
+  Classical.choose ((iσ).stalkMap_surjective xj
     (actualRRFrozenGreenEquationGerm
       C hregular hdim hSmooth w P A hConnected p hp j W hWG hqW))
 
 /-- Exact augmentation equation for this lift. No ambient presentation for
 W and no comparison scalar is a hypothesis. -/
 theorem actualRRFrozenGreenAmbientStalkLift_image :
-    iσ.stalkMap xj
+    (iσ).stalkMap xj
       (actualRRFrozenGreenAmbientStalkLift
         C hregular hdim hSmooth w P A hConnected p hp j W hWG hqW) =
       actualRRFrozenGreenEquationGerm
         C hregular hdim hSmooth w P A hConnected p hp j W hWG hqW :=
-  Classical.choose_spec (iσ.stalkMap_surjective xj
+  Classical.choose_spec ((iσ).stalkMap_surjective xj
     (actualRRFrozenGreenEquationGerm
       C hregular hdim hSmooth w P A hConnected p hp j W hWG hqW))
 
@@ -135,7 +135,7 @@ theorem actualRRFrozenGreenAmbientStalkLift_pointValue :
         C hregular hdim hSmooth w P A hConnected p hp j W hWG hqW) := by
   rw [Scheme.stalkClosedPointTo_comp]
   change Scheme.stalkClosedPointTo (q[j]).val
-    (iσ.stalkMap xj (actualRRFrozenGreenAmbientStalkLift
+    ((iσ).stalkMap xj (actualRRFrozenGreenAmbientStalkLift
       C hregular hdim hSmooth w P A hConnected p hp j W hWG hqW)) = _
   rw [actualRRFrozenGreenAmbientStalkLift_image]
 
@@ -143,12 +143,12 @@ theorem actualRRFrozenGreenAmbientStalkLift_pointValue :
 this is the existing affine regular-equation theorem followed by localization. -/
 theorem actualRRFrozenGreenEquationGerm_regular (hW : IsAffineOpen W) :
     actualRRFrozenGreenEquationGerm C hregular hdim hSmooth w P A hConnected
-      p hp j W hWG hqW ∈ nonZeroDivisors (Xσ.presheaf.stalk xj) := by
+      p hp j W hWG hqW ∈ nonZeroDivisors ((Xσ).presheaf.stalk xj) := by
   let x : W := ⟨xj,hqW ⟨_,rfl⟩⟩
-  letI := Xσ.presheaf.algebra_section_stalk x
+  letI := (Xσ).presheaf.algebra_section_stalk x
   letI := hW.isLocalization_stalk x
   exact (IsLocalization.nonZeroDivisors_le_comap
-    (hW.primeIdealOf x).asIdeal.primeCompl (Xσ.presheaf.stalk xj))
+    (hW.primeIdealOf x).asIdeal.primeCompl ((Xσ).presheaf.stalk xj))
       (actualRRCanonicalFrozenGreenEquation_regular
         C hregular hdim hSmooth w P A hConnected p hp j W hW hWG)
 
@@ -156,7 +156,7 @@ theorem actualRRFrozenGreenEquationGerm_regular (hW : IsAffineOpen W) :
 maximal ideal as kernel. Locality supplies this before any residue theory. -/
 theorem actualRRFrozenGreenPointStalk_kernel :
     RingHom.ker (Scheme.stalkClosedPointTo (q[j]).val).hom =
-      IsLocalRing.maximalIdeal (Xσ.presheaf.stalk xj) := by
+      IsLocalRing.maximalIdeal ((Xσ).presheaf.stalk xj) := by
   ext z
   rw [RingHom.mem_ker,IsLocalRing.mem_maximalIdeal,
     ← isUnit_map_iff (Scheme.stalkClosedPointTo (q[j]).val).hom z]
@@ -167,10 +167,10 @@ This keeps the existing Green point ideal and the geometric point fixed. -/
 theorem actualRRFrozenGreenPoint_chartPrime (hW : IsAffineOpen W) :
     (hW.primeIdealOf ⟨xj,hqW ⟨_,rfl⟩⟩).asIdeal = (q[j]).val.ker.ideal ⟨W,hW⟩ := by
   let x : W := ⟨xj,hqW ⟨_,rfl⟩⟩
-  letI := Xσ.presheaf.algebra_section_stalk x
+  letI := (Xσ).presheaf.algebra_section_stalk x
   letI := hW.isLocalization_stalk x
   rw [← IsLocalization.AtPrime.comap_maximalIdeal
-    (Xσ.presheaf.stalk xj) (hW.primeIdealOf x).asIdeal]
+    ((Xσ).presheaf.stalk xj) (hW.primeIdealOf x).asIdeal]
   rw [← actualRRFrozenGreenPointStalk_kernel
     C hregular hdim hSmooth w P A hConnected p hp j]
   rw [RingHom.comap_ker,Scheme.Hom.ker_apply]
@@ -179,7 +179,7 @@ theorem actualRRFrozenGreenPoint_chartPrime (hW : IsAffineOpen W) :
       (eqToIso (Scheme.preimage_eq_top_of_closedPoint_mem (q[j]).val
         (hqW ⟨_,rfl⟩)).symm).op ≪≫ Scheme.ΓSpecIso (CommRingCat.of ℂ)
   change RingHom.ker
-    ((Xσ.presheaf.germ W xj (hqW ⟨_,rfl⟩) ≫
+    (((Xσ).presheaf.germ W xj (hqW ⟨_,rfl⟩) ≫
       Scheme.stalkClosedPointTo (q[j]).val).hom) = _
   rw [hh]
   exact RingHom.ker_comp_of_injective ((q[j]).val.app W).hom
@@ -189,14 +189,14 @@ theorem actualRRFrozenGreenPoint_chartPrime (hW : IsAffineOpen W) :
 There is no assertion that the whole finite E has one point before taking
 this actual stalk. -/
 theorem actualRRFrozenGreenEquationGerm_maximalIdeal (hW : IsAffineOpen W) :
-    IsLocalRing.maximalIdeal (Xσ.presheaf.stalk xj) =
+    IsLocalRing.maximalIdeal ((Xσ).presheaf.stalk xj) =
       Ideal.span {actualRRFrozenGreenEquationGerm
         C hregular hdim hSmooth w P A hConnected p hp j W hWG hqW} := by
   let x : W := ⟨xj,hqW ⟨_,rfl⟩⟩
-  letI := Xσ.presheaf.algebra_section_stalk x
+  letI := (Xσ).presheaf.algebra_section_stalk x
   letI := hW.isLocalization_stalk x
   rw [← IsLocalization.AtPrime.map_eq_maximalIdeal
-    (hW.primeIdealOf x).asIdeal (Xσ.presheaf.stalk xj),
+    (hW.primeIdealOf x).asIdeal ((Xσ).presheaf.stalk xj),
     actualRRFrozenGreenPoint_chartPrime C hregular hdim hSmooth w P A hConnected
       p hp j W hWG hqW hW,
     actualRRCanonicalFrozenGreenEquation_ideal
@@ -207,8 +207,8 @@ theorem actualRRFrozenGreenEquationGerm_maximalIdeal (hW : IsAffineOpen W) :
 /-- The lifted ambient equation cuts the original curve stalk down to the
 SAME rational-point maximal ideal. This is an actual ideal preimage identity. -/
 theorem actualRRFrozenGreenAmbientStalkLift_pointIdeal (hW : IsAffineOpen W) :
-    (IsLocalRing.maximalIdeal (Xσ.presheaf.stalk xj)).comap (iσ.stalkMap xj).hom =
-      RingHom.ker (iσ.stalkMap xj).hom ⊔
+    (IsLocalRing.maximalIdeal ((Xσ).presheaf.stalk xj)).comap ((iσ).stalkMap xj).hom =
+      RingHom.ker ((iσ).stalkMap xj).hom ⊔
         Ideal.span {actualRRFrozenGreenAmbientStalkLift
           C hregular hdim hSmooth w P A hConnected p hp j W hWG hqW} := by
   rw [actualRRFrozenGreenEquationGerm_maximalIdeal
@@ -216,21 +216,21 @@ theorem actualRRFrozenGreenAmbientStalkLift_pointIdeal (hW : IsAffineOpen W) :
     ← actualRRFrozenGreenAmbientStalkLift_image
       C hregular hdim hSmooth w P A hConnected p hp j W hWG hqW,
     ← Set.image_singleton,← Ideal.map_span,
-    Ideal.comap_map_of_surjective _ (iσ.stalkMap_surjective xj)]
+    Ideal.comap_map_of_surjective _ ((iσ).stalkMap_surjective xj)]
   exact sup_comm _ _
 
 /-- The actual ambient lift appended to the original immersion kernel
 cuts out the ambient rational point maximal ideal, with its actual image fixed. -/
 theorem actualRRFrozenGreenAmbientStalkLift_maximalIdeal (hW : IsAffineOpen W) :
-    RingHom.ker (iσ.stalkMap xj).hom ⊔
+    RingHom.ker ((iσ).stalkMap xj).hom ⊔
         Ideal.span {actualRRFrozenGreenAmbientStalkLift
           C hregular hdim hSmooth w P A hConnected p hp j W hWG hqW} =
-      IsLocalRing.maximalIdeal (Pσ.presheaf.stalk (iσ xj)) := by
+      IsLocalRing.maximalIdeal ((Pσ).presheaf.stalk (iσ xj)) := by
   rw [← actualRRFrozenGreenAmbientStalkLift_pointIdeal
     C hregular hdim hSmooth w P A hConnected p hp j W hWG hqW hW]
   ext z
-  change (iσ.stalkMap xj) z ∈ IsLocalRing.maximalIdeal (Xσ.presheaf.stalk xj) ↔
-    z ∈ IsLocalRing.maximalIdeal (Pσ.presheaf.stalk (iσ xj))
+  change ((iσ).stalkMap xj) z ∈ IsLocalRing.maximalIdeal ((Xσ).presheaf.stalk xj) ↔
+    z ∈ IsLocalRing.maximalIdeal ((Pσ).presheaf.stalk (iσ xj))
   simp only [IsLocalRing.mem_maximalIdeal,isUnit_map_iff]
 
 end ArithCoh.Faltings.RiemannRochConstruction

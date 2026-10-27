@@ -375,7 +375,7 @@ local notation "PB" => Scheme.Modules.pullback (complexFibreι C σ)
 
 /-- Exact one-factor positive/negative vertical unit map. -/
 def actualRRVerticalSignedFactorComplexUnitIso (positive : Bool) :
-    PB.obj (if positive then (coherenceLines% actualRRPrimePositive) C hregular hdim p
+    (PB).obj (if positive then (coherenceLines% actualRRPrimePositive) C hregular hdim p
       else (coherenceLines% actualRRPrimeNegative) C p) ≅
       SheafOfModules.unit (complexFibre C σ).ringCatSheaf := by
   cases positive
@@ -384,9 +384,9 @@ def actualRRVerticalSignedFactorComplexUnitIso (positive : Bool) :
 
 /-- The fixed signed factor acting on the exact suffix, with no assigned norm. -/
 def actualRRVerticalSignedFactorTailIso (positive : Bool) :
-    PB.obj (sheafTensor
+    (PB).obj (sheafTensor
       (if positive then (coherenceLines% actualRRPrimePositive) C hregular hdim p
-        else (coherenceLines% actualRRPrimeNegative) C p) N) ≅ PB.obj N :=
+        else (coherenceLines% actualRRPrimeNegative) C p) N) ≅ (PB).obj N :=
   verticalTensorUnitTail (complexFibreι C σ) _ N
     (by cases positive
         · exact (coherenceLines% actualRRPrimeNegative_locallyRankOne) C hregular hdim p
@@ -395,8 +395,8 @@ def actualRRVerticalSignedFactorTailIso (positive : Bool) :
 
 /-- The exact removal of the chosen original power against its same suffix. -/
 def actualRRVerticalPowerTailComplexIso (positive : Bool) (n : ℕ) :
-    PB.obj (sheafTensor ((coherenceLines% actualRRPrimePower) C hregular hdim p positive n) N) ≅
-      PB.obj N :=
+    (PB).obj (sheafTensor ((coherenceLines% actualRRPrimePower) C hregular hdim p positive n) N) ≅
+      (PB).obj N :=
   verticalTensorUnitTail (complexFibreι C σ) _ N
     ((coherenceLines% actualRRPrimePower_locallyRankOne) C hregular hdim p positive n) hN
     ((coherenceFactors% actualRRVerticalPrimePowerComplexUnitIso)
@@ -405,7 +405,7 @@ def actualRRVerticalPowerTailComplexIso (positive : Bool) (n : ℕ) :
 /-- The zero node agrees with the arithmetic unit in the original recursion. -/
 theorem actualRRVerticalPowerTailComplexIso_zero (positive : Bool) :
     actualRRVerticalPowerTailComplexIso C hregular hdim p hp σ N hN positive 0 =
-      PB.mapIso (sheafTensorLeftUnitIso N) :=
+      (PB).mapIso (sheafTensorLeftUnitIso N) :=
   verticalTensorUnitTail_unit (complexFibreι C σ) N hN
 
 /-- Crucial finite06 successor readback: the original whole-power unit is
@@ -420,7 +420,7 @@ theorem actualRRVerticalPowerTailComplexIso_succ (positive : Bool) (n : ℕ) :
     let G := (coherenceLines% actualRRPrimePower) C hregular hdim p positive n
     let hG := (coherenceLines% actualRRPrimePower_locallyRankOne) C hregular hdim p positive n
     actualRRVerticalPowerTailComplexIso C hregular hdim p hp σ N hN positive (n+1) =
-      PB.mapIso (tensorAssocLineIso F G N hF hG hN) ≪≫
+      (PB).mapIso (tensorAssocLineIso F G N hF hG hN) ≪≫
       actualRRVerticalSignedFactorTailIso C hregular hdim p hp σ (sheafTensor G N)
         (sheafTensor_locallyRankOne G N hG hN) positive ≪≫
       actualRRVerticalPowerTailComplexIso C hregular hdim p hp σ N hN positive n := by
@@ -591,11 +591,11 @@ theorem actualRRVerticalPositiveNegativeCancellation_complex
   let eP := (coherenceFactors% actualRRVerticalPositiveComplexUnitIso) C hregular hdim p hp σ
   let E := tensorCommLineIso P I hP hI ≪≫
     ((coherenceLines% actualRRPrimeNegativePositiveIso) C hregular hdim p)
-  have he : PB.mapIso E ≪≫ pullbackUnitIso f =
+  have he : (PB).mapIso E ≪≫ pullbackUnitIso f =
       verticalTensorUnitTail f P I hP hI eP ≪≫ eI := by
-    rw [show PB.mapIso E = PB.mapIso (tensorCommLineIso P I hP hI) ≪≫
-      PB.mapIso ((coherenceLines% actualRRPrimeNegativePositiveIso) C hregular hdim p) from
-        PB.mapIso_trans _ _]
+    rw [show (PB).mapIso E = (PB).mapIso (tensorCommLineIso P I hP hI) ≪≫
+      (PB).mapIso ((coherenceLines% actualRRPrimeNegativePositiveIso) C hregular hdim p) from
+        (PB).mapIso_trans _ _]
     rw [Iso.trans_assoc, actualRRVerticalNegativePositiveUnit C hregular hdim p hp σ]
     exact verticalTensorUnit_commProduct f P I hP hI eP eI
   have ha := verticalTensorUnitTail_assoc f P I N hP hI hN eP eI
@@ -603,16 +603,16 @@ theorem actualRRVerticalPositiveNegativeCancellation_complex
     (SheafOfModules.unit C.X.ringCatSheaf) N _ (locallyRankOne_unit _) hN E,
     verticalTensorUnitTail_unit] at ha
   apply Iso.ext
-  apply (cancel_epi (PB.mapIso (tensorAssocLineIso P I N hP hI hN)).hom).1
+  apply (cancel_epi ((PB).mapIso (tensorAssocLineIso P I N hP hI hN)).hom).1
   have hh := congrArg Iso.hom ha
   let a := tensorAssocLineIso P I N hP hI hN
-  have hc : PB.map a.hom ≫ PB.map a.inv = 𝟙 _ := by
-    rw [← PB.map_comp, a.hom_inv_id, PB.map_id]
+  have hc : (PB).map a.hom ≫ (PB).map a.inv = 𝟙 _ := by
+    rw [← (PB).map_comp, a.hom_inv_id, (PB).map_id]
   simp only [actualRRVerticalPositiveNegativeCancellation, Functor.mapIso_hom,
     Iso.trans_hom, Iso.symm_hom, Functor.map_comp]
-  change PB.map a.hom ≫
-    (PB.map a.inv ≫ PB.map (sheafTensorIso E (Iso.refl N)).hom ≫
-      PB.map (sheafTensorLeftUnitIso N).hom) = _
+  change (PB).map a.hom ≫
+    ((PB).map a.inv ≫ (PB).map (sheafTensorIso E (Iso.refl N)).hom ≫
+      (PB).map (sheafTensorLeftUnitIso N).hom) = _
   rw [← Category.assoc, hc, Category.id_comp]
   exact hh
 

@@ -47,20 +47,20 @@ local notation "Pσ" => complexProjectiveAmbient C₀ σ
 local notation "iσ" => complexFibreProjectiveEmbedding C₀ σ
 local notation "πσ" => complexProjectiveAmbientProjection C₀ σ
 local notation "ι" => complexFibreι C₀ σ
-local notation "x" => q.val (IsLocalRing.closedPoint (CommRingCat.of ℂ))
-local notation "A" => Xσ.presheaf.stalk x
+local notation "x" => (q).val (IsLocalRing.closedPoint (CommRingCat.of ℂ))
+local notation "A" => (Xσ).presheaf.stalk x
 local notation "B" => (ambient36% originalPointAmbientStalk) C E σ k
 local notation "c" => (ambient36% originalPointChart) C E σ k
 local notation "U" => standardOpen (𝓞 K) C.dimension c
 local notation "hU" => standardOpen_isAffine (𝓞 K) C.dimension c
 local notation "V" => C.embedding ⁻¹ᵁ U
-local notation "hV" => hU.preimage C.embedding
+local notation "hV" => (hU).preimage C.embedding
 local notation "R₀" => Γ(space (𝓞 K) C.dimension,U)
 local notation "S₀" => Γ(C.X,V)
 local notation "φ" => (C.embedding.app U).hom
 local notation "θ" => (ambient36% originalPointCombinedStalkScalar) C E σ k
-local notation "ρ" => (iσ.stalkMap x).hom
-local notation "sA" => Xσ.fromSpecStalk x
+local notation "ρ" => ((iσ).stalkMap x).hom
+local notation "sA" => (Xσ).fromSpecStalk x
 local instance : IsClosedImmersion C.embedding := C.closed
 local instance : IsClosedImmersion iσ := complexFibreProjectiveEmbedding_isClosedImmersion C₀ σ
 local instance : IsAffineHom πσ := by
@@ -70,9 +70,9 @@ local instance : IsAffineHom πσ := by
 /-- Both polynomial coordinate changes cancel: Data36's scalar is the
 literal original ambient projection followed by its actual germ. -/
 theorem originalPointCombinedStalkScalar_eq_germ :
-    θ = ((Pσ.presheaf.germ (πσ ⁻¹ᵁ U) (iσ x)
+    θ = (((Pσ).presheaf.germ (πσ ⁻¹ᵁ U) (iσ x)
       ((ambient36% originalPointAmbient_mem_chart) C E σ k)).hom).comp
-        (πσ.app U).hom := by
+        ((πσ).app U).hom := by
   ext a
   dsimp only [ambient36% originalPointCombinedStalkScalar,
     ambient36% originalPointStalkScalar, ambient36% originalPointAffineScalar,
@@ -97,31 +97,31 @@ def originalPointCurveStalkScalar : S₀ →+* A :=
 local notation "ψ" => originalPointCurveStalkScalar C E σ k
 
 private theorem originalPointCurveStalkScalar_spec :
-    Spec.map (CommRingCat.ofHom ψ) ≫ hV.fromSpec = sA ≫ ι := by
+    Spec.map (CommRingCat.ofHom ψ) ≫ (hV).fromSpec = sA ≫ ι := by
   unfold originalPointCurveStalkScalar canonicalSectionScalarMap
   rw [Spec.map_comp_assoc, IsAffineOpen.SpecMap_appLE_fromSpec
     (sA ≫ ι) hV (isAffineOpen_top _) (originalPointCurveStalk_preimage C E σ k)]
   rw [IsAffineOpen.fromSpec_top, ← Scheme.isoSpec_Spec_hom, Iso.hom_inv_id_assoc]
 
 private theorem originalPointCombinedStalkScalar_spec :
-    Spec.map (CommRingCat.ofHom θ) ≫ hU.fromSpec = Pσ.fromSpecStalk (iσ x) ≫ πσ := by
+    Spec.map (CommRingCat.ofHom θ) ≫ (hU).fromSpec = (Pσ).fromSpecStalk (iσ x) ≫ πσ := by
   rw [originalPointCombinedStalkScalar_eq_germ]
-  change Spec.map (πσ.app U ≫ Pσ.presheaf.germ (πσ ⁻¹ᵁ U) (iσ x)
-    ((ambient36% originalPointAmbient_mem_chart) C E σ k)) ≫ hU.fromSpec = _
+  change Spec.map ((πσ).app U ≫ (Pσ).presheaf.germ (πσ ⁻¹ᵁ U) (iσ x)
+    ((ambient36% originalPointAmbient_mem_chart) C E σ k)) ≫ (hU).fromSpec = _
   rw [Spec.map_comp_assoc, IsAffineOpen.SpecMap_appLE_fromSpec πσ hU
-    (hU.preimage πσ) le_rfl]
+    ((hU).preimage πσ) le_rfl]
   rw [← Category.assoc, ← IsAffineOpen.fromSpecStalk,
     IsAffineOpen.fromSpecStalk_eq_fromSpecStalk]
 
 /-- The exact scalar square of the original embedding, its actual complex
 pullback and the two genuine stalk maps. -/
-theorem originalPointCurveStalkScalar_square : ψ.comp φ = ρ.comp θ := by
-  suffices h : CommRingCat.ofHom (ψ.comp φ) = CommRingCat.ofHom (ρ.comp θ) from
+theorem originalPointCurveStalkScalar_square : (ψ).comp φ = (ρ).comp θ := by
+  suffices h : CommRingCat.ofHom ((ψ).comp φ) = CommRingCat.ofHom ((ρ).comp θ) from
     congrArg CommRingCat.Hom.hom h
   apply Spec.map_injective
-  apply (cancel_mono hU.fromSpec).1
-  change Spec.map (CommRingCat.ofHom φ ≫ CommRingCat.ofHom ψ) ≫ hU.fromSpec =
-    Spec.map (CommRingCat.ofHom θ ≫ CommRingCat.ofHom ρ) ≫ hU.fromSpec
+  apply (cancel_mono (hU).fromSpec).1
+  change Spec.map (CommRingCat.ofHom φ ≫ CommRingCat.ofHom ψ) ≫ (hU).fromSpec =
+    Spec.map (CommRingCat.ofHom θ ≫ CommRingCat.ofHom ρ) ≫ (hU).fromSpec
   rw [Spec.map_comp_assoc, IsAffineOpen.SpecMap_appLE_fromSpec C.embedding hU hV le_rfl]
   rw [← Category.assoc, originalPointCurveStalkScalar_spec, Category.assoc,
     ← complexFibreProjectiveEmbedding_projection]
@@ -136,14 +136,14 @@ theorem originalPointCombinedStalkScalar_kernel :
   have hk := closedPullback_app_kernel_on_affineOpen
     (complexFibreProjectiveEmbedding_isPullback C₀ σ) U hU
   have hl := closedImmersion_stalkMap_kernel_on_affineOpen iσ (πσ ⁻¹ᵁ U)
-    (hU.preimage πσ) x ((ambient36% originalPointAmbient_mem_chart) C E σ k)
+    ((hU).preimage πσ) x ((ambient36% originalPointAmbient_mem_chart) C E σ k)
   rw [hl, hk, Ideal.map_map, originalPointCombinedStalkScalar_eq_germ]
 
-local instance : Algebra R₀ S₀ := φ.toAlgebra
-local instance : Algebra R₀ B := θ.toAlgebra
-local instance : Algebra B A := ρ.toAlgebra
-local instance : Algebra S₀ A := ψ.toAlgebra
-local instance : Algebra R₀ A := (ρ.comp θ).toAlgebra
+local instance : Algebra R₀ S₀ := (φ).toAlgebra
+local instance : Algebra R₀ B := (θ).toAlgebra
+local instance : Algebra B A := (ρ).toAlgebra
+local instance : Algebra S₀ A := (ψ).toAlgebra
+local instance : Algebra R₀ A := ((ρ).comp θ).toAlgebra
 local instance : IsScalarTower R₀ B A := IsScalarTower.of_algebraMap_eq fun _ => rfl
 local instance : IsScalarTower R₀ S₀ A :=
   IsScalarTower.of_algebraMap_eq fun z => congrArg (fun f : R₀ →+* A => f z)
@@ -153,7 +153,7 @@ local instance : IsScalarTower R₀ S₀ A :=
 basis or normalization scalar. -/
 private def originalPointArithmeticQuotientAlgEquiv :
     (R₀ ⧸ RingHom.ker φ) ≃ₐ[R₀] S₀ :=
-  AlgEquiv.ofRingEquiv (f := φ.quotientKerEquivOfSurjective (C.embedding.app_surjective U hU))
+  AlgEquiv.ofRingEquiv (f := (φ).quotientKerEquivOfSurjective (C.embedding.app_surjective U hU))
     (fun z => RingHom.quotientKerEquivOfSurjective_apply_mk _ z)
 
 /-- Literal tensor quotient/localization comparison B⊗R0 S0→A. -/
@@ -166,7 +166,7 @@ def originalPointAmbientCurveStalkTensorEquiv : (B ⊗[R₀] S₀) ≃ₐ[B] A :
     Ideal.quotientEquivAlgOfEq B (originalPointCombinedStalkScalar_kernel C E σ k).symm
   let e₃ : (B ⧸ RingHom.ker ρ) ≃ₐ[B] A :=
     AlgEquiv.ofRingEquiv
-      (f := ρ.quotientKerEquivOfSurjective (iσ.stalkMap_surjective x))
+      (f := (ρ).quotientKerEquivOfSurjective ((iσ).stalkMap_surjective x))
       (fun z => RingHom.quotientKerEquivOfSurjective_apply_mk _ z)
   exact e₀.trans (e₁.trans (e₂.trans e₃))
 
@@ -250,19 +250,19 @@ private theorem pointAffinePullbackSections_natural {R S : CommRingCat}
 
 private theorem originalPointCurveChart_quasicoherent
     (N : C.X.Modules) (hN : LocallyRankOne N) :
-    (N.restrict hV.fromSpec).IsQuasicoherent := by
+    (N.restrict (hV).fromSpec).IsQuasicoherent := by
   exact isQuasicoherent_of_localRankOneFrames _
-    (locallyRankOne_of_iso ((Scheme.Modules.restrictFunctorIsoPullback hV.fromSpec).app N)
-      (pullback_locallyRankOne hV.fromSpec N hN))
+    (locallyRankOne_of_iso ((Scheme.Modules.restrictFunctorIsoPullback (hV).fromSpec).app N)
+      (pullback_locallyRankOne (hV).fromSpec N hN))
 
 private theorem originalPointAmbientChart_quasicoherent
     (N : C.X.Modules) (hN : LocallyRankOne N) :
-    ((arithmeticSerrePushforward C₀ N hN).restrict hU.fromSpec).IsQuasicoherent := by
+    ((arithmeticSerrePushforward C₀ N hN).restrict (hU).fromSpec).IsQuasicoherent := by
   letI : N.IsQuasicoherent := isQuasicoherent_of_localRankOneFrames N hN
   letI : ((Scheme.Modules.pushforward C.embedding).obj N).IsQuasicoherent :=
     closedImmersion_pushforward_isQuasicoherent_of_isQuasicoherent C.embedding N
   exact ArithCoh.TwistGeneration.restrict_isQuasicoherent
-    ((Scheme.Modules.pushforward C.embedding).obj N) hU.fromSpec
+    ((Scheme.Modules.pushforward C.embedding).obj N) (hU).fromSpec
 
 /-- Same old arithmetic ambient chart tensor, before the Data36 two-step
 polynomial scalar presentation. -/
@@ -276,17 +276,17 @@ private def originalPointAmbientStalkSectionsTensorIso
   exact (ModuleCat.extendScalars θ).mapIso
       (affineOpenSectionsIso (arithmeticSerrePushforward C₀ N hN) U hU).symm ≪≫
     affinePullbackSectionsIso (CommRingCat.ofHom θ)
-      ((arithmeticSerrePushforward C₀ N hN).restrict hU.fromSpec)
+      ((arithmeticSerrePushforward C₀ N hN).restrict (hU).fromSpec)
 
 /-- Actual curve-stalk pullback expressed through the SAME original curve
 chart. This is a natural isomorphism, so its arrow square is not assumed. -/
 private def originalPointCurveStalkRestrictionIso :
-    Scheme.Modules.restrictFunctor hV.fromSpec ⋙
+    Scheme.Modules.restrictFunctor (hV).fromSpec ⋙
       Scheme.Modules.pullback (Spec.map (CommRingCat.ofHom ψ)) ≅
     Scheme.Modules.pullback ι ⋙ Scheme.Modules.pullback sA :=
-  isoWhiskerRight (Scheme.Modules.restrictFunctorIsoPullback hV.fromSpec)
+  isoWhiskerRight (Scheme.Modules.restrictFunctorIsoPullback (hV).fromSpec)
       (Scheme.Modules.pullback (Spec.map (CommRingCat.ofHom ψ))) ≪≫
-    Scheme.Modules.pullbackComp (Spec.map (CommRingCat.ofHom ψ)) hV.fromSpec ≪≫
+    Scheme.Modules.pullbackComp (Spec.map (CommRingCat.ofHom ψ)) (hV).fromSpec ≪≫
     Scheme.Modules.pullbackCongr (originalPointCurveStalkScalar_spec C E σ k) ≪≫
     (Scheme.Modules.pullbackComp sA ι).symm
 
@@ -297,7 +297,7 @@ private def originalPointCurveStalkSectionsTensorIso
       ((Scheme.Modules.pullback sA).obj ((Scheme.Modules.pullback ι).obj N)) := by
   letI := originalPointCurveChart_quasicoherent C E σ k N hN
   exact (ModuleCat.extendScalars ψ).mapIso (affineOpenSectionsIso N V hV).symm ≪≫
-    affinePullbackSectionsIso (CommRingCat.ofHom ψ) (N.restrict hV.fromSpec) ≪≫
+    affinePullbackSectionsIso (CommRingCat.ofHom ψ) (N.restrict (hV).fromSpec) ≪≫
     (moduleSpecΓFunctor (R := A)).mapIso
       ((originalPointCurveStalkRestrictionIso C E σ k).app N)
 

@@ -1412,7 +1412,7 @@ arithmetic S3B unit P, the same point, and the genuine common right map of
 I_E -> O; no separately chosen resolution of the unit occurs. -/
 local notation "GI" => arithmeticSerrePushforward C₀ (immersionIdealSheaf E.ι) E.cartier
 local notation "ιI" => (Scheme.Modules.pushforward C.embedding).map (immersionIdealInclusion E.ι)
-local instance originalPointIdeal_finitePresentation : GI.IsFinitePresentation :=
+local instance originalPointIdeal_finitePresentation : (GI).IsFinitePresentation :=
   s3bArithmeticSource_isFinitePresentation C (immersionIdealSheaf E.ι) E.cartier
 
 private abbrev originalCommonRank (n : ℕ) :=
@@ -6348,7 +6348,7 @@ private theorem originalPointStalkPullbackUnit_inclusion (k : J) :
     letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     affinePullbackSectionsUnit
       (CommRingCat.ofHom (originalPointCombinedStalkScalar C E σ k))
-      (GI.restrict (originalPointArithmeticChartAffine C E σ k).fromSpec) ≫
+      ((GI).restrict (originalPointArithmeticChartAffine C E σ k).fromSpec) ≫
       (ModuleCat.restrictScalars (originalPointCombinedStalkScalar C E σ k)).map
         (originalPointStalkGeometricSectionMap C E σ k ιI) =
     (moduleSpecΓFunctor (R := Γ(space (𝓞 K) C.dimension,
@@ -6357,7 +6357,7 @@ private theorem originalPointStalkPullbackUnit_inclusion (k : J) :
         (originalPointArithmeticChartAffine C E σ k).fromSpec).map ιI) ≫
       affinePullbackSectionsUnit
         (CommRingCat.ofHom (originalPointCombinedStalkScalar C E σ k))
-        (GX.restrict (originalPointArithmeticChartAffine C E σ k).fromSpec) := by
+        ((GX).restrict (originalPointArithmeticChartAffine C E σ k).fromSpec) := by
   letI : Algebra K ℂ := σ.toAlgebra
   letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
   letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)

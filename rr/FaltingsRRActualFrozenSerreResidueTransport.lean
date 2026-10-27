@@ -66,7 +66,7 @@ variable
   (p : (greenResidueLines% actualRRPrime) (C.toProjectiveFlatRelativeCurve))
   (hp : (C.f p.1).asIdeal = ⊥)
 local notation "E" => (greenResidueLines% actualRRHorizontalCartier) C₀ hregular hdim p hp
-local instance : IsIntegral E.D := (greenResidueLines% actualRRPrimeClosure_isIntegral) C₀ p
+local instance : IsIntegral (E).D := (greenResidueLines% actualRRPrimeClosure_isIntegral) C₀ p
 local notation "I" => (greenResidueLines% actualRRPrimeNegative) C₀ p
 local notation "Pp" => (greenResidueLines% actualRRPrimePositive) C₀ hregular hdim p
 local notation "hPp" => (greenResidueLines% actualRRPrimePositive_locallyRankOne) C₀ hregular hdim p
@@ -116,18 +116,18 @@ variable (i : Fin (C.dimension + 1)) (a : chartRing (C.toProjectiveFlatRelativeC
   (hqW : Set.range (q[j]).val ⊆ (W : Set (complexFibre (C.toProjectiveFlatRelativeCurve) w.embedding)))
 local notation "T" => localizedRing C w.embedding i a r
 local notation "U" => Γ(Xσ,W)
-local notation "R" => Xσ.presheaf.stalk xj
+local notation "R" => (Xσ).presheaf.stalk xj
 local notation "f" => principalRestriction C w.embedding i a
 local notation "g" => localizationMap C w.embedding i a r
 local notation "u" => refinedChartMap C₀ w.embedding i (f ≫ g)
 local notation "α" => commonRefinementRingMap u W hW hRange
-local notation "γ" => Xσ.presheaf.germ W xj (hqW ⟨_,rfl⟩)
+local notation "γ" => (Xσ).presheaf.germ W xj (hqW ⟨_,rfl⟩)
 local notation "L" => complexLine C₀ w.embedding (omegaAdj C)
-local notation "tW" => Xσ.presheaf.map (homOfLE hWG).op (dG).2.2.1
+local notation "tW" => (Xσ).presheaf.map (homOfLE hWG).op (dG).2.2.1
 local instance : Algebra ℂ U := affineSectionAlgebra (complexFibreMap C₀ w.embedding) W
-local instance : Algebra U R := γ.hom.toAlgebra
-local instance : Algebra T U := α.hom.toAlgebra
-local instance : Algebra T R := (γ.hom.comp α.hom).toAlgebra
+local instance : Algebra U R := (γ).hom.toAlgebra
+local instance : Algebra T U := (α).hom.toAlgebra
+local instance : Algebra T R := ((γ).hom.comp (α).hom).toAlgebra
 local instance : IsScalarTower T U R := IsScalarTower.of_algebraMap_eq' rfl
 local notation "xt" => actualRRFrozenPacketAmbientDerivativeInput
   C hregular hdim hSmooth w P A hConnected p hp j i a r W hW hWG hRange hqW
@@ -135,15 +135,15 @@ local notation "Ψ" => actualSectionDifferentialEquiv
   C w.embedding i a r k b h hSmooth qB W hW hRange
 
 
-local notation "B" => Pσ.presheaf.stalk (iσ xj)
+local notation "B" => (Pσ).presheaf.stalk (iσ xj)
 local notation "εR" => Scheme.stalkClosedPointTo (q[j]).val
 local notation "εB" => Scheme.stalkClosedPointTo ((q[j]).val ≫ iσ)
-local notation "β" => (iσ.stalkMap xj).hom
-local instance : Algebra B R := β.toAlgebra
-local instance : Algebra R ℂ := εR.hom.toAlgebra
-local instance : Algebra B ℂ := εB.hom.toAlgebra
-local instance : Algebra U ℂ := (εR.hom.comp γ.hom).toAlgebra
-local instance : Algebra T ℂ := (εR.hom.comp (γ.hom.comp α.hom)).toAlgebra
+local notation "β" => ((iσ).stalkMap xj).hom
+local instance : Algebra B R := (β).toAlgebra
+local instance : Algebra R ℂ := (εR).hom.toAlgebra
+local instance : Algebra B ℂ := (εB).hom.toAlgebra
+local instance : Algebra U ℂ := ((εR).hom.comp (γ).hom).toAlgebra
+local instance : Algebra T ℂ := ((εR).hom.comp ((γ).hom.comp (α).hom)).toAlgebra
 local instance : IsScalarTower T R ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
 local instance : IsScalarTower U R ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
 local instance : IsScalarTower T U ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
@@ -174,7 +174,7 @@ local macro "frozenFrameData%" n:ident : term =>
     (`ArithCoh.Faltings.RRPointOriginalApplication ++ n.getId.eraseMacroScopes))
 local notation "j₀" => actualRRFrozenOriginalPointIndex C hregular hdim w p hp j
 local notation "i₀" => (frozenFrameData% originalPointChart) C E w.embedding j₀
-local notation "SI" => arithmeticSerreTarget C (immersionIdealSheaf E.ι) E.cartier
+local notation "SI" => arithmeticSerreTarget C (immersionIdealSheaf (E).ι) (E).cartier
 local notation "Srow" => actualRRFrozenCorrectionCartierRow C hregular hdim w p hp j
 variable (omega_rel : (greenResidueLines% actualRRDivisor) C₀)
   (eCanonical : (greenResidueLines% actualRRDivisorSheaf)
@@ -193,7 +193,7 @@ the coordinate transition is proved by OmegaTransport, not suppressed. -/
 theorem actualRRFrozenSerreOriginalPointFrame_eq_pointChart :
     actualRRFrozenSerreOriginalPointFrame
       C hregular hdim hSmooth w P A hConnected p hp j k hk =
-      (-1 : ℂ)^i₀.val • rawPoint := by
+      (-1 : ℂ)^(i₀).val • rawPoint := by
   rw [actualRRFrozenSerreOriginalPointFrame_presentation
     C hregular hdim hSmooth w P A hConnected p hp j k hk omega_rel eCanonical]
   rw [actualRRFrozenSerreOriginalOmegaPoint_eq_pointChart
@@ -205,10 +205,10 @@ theorem actualRRFrozenSerreOriginalPointFrame_eq_pointChart :
 /-- The actual framed coordinate is interpreted in the original signed
 ambient chart frame. Its existing recursive Ext adapter is not counted twice. -/
 theorem actualRRFrozenSerreExtPoint_eq_pointChart
-    (ξ : Ext Srow.X₁ (ModuleCat.of B B) C.codimension) :
+    (ξ : Ext (Srow).X₁ (ModuleCat.of B B) C.codimension) :
     actualRRFrozenSerreExtPoint C hregular hdim hSmooth w P A hConnected
       p hp j k hk W hWG hqW hW ξ =
-    ((-1 : ℂ)^i₀.val * actualRRFrozenFramePointEvaluation
+    ((-1 : ℂ)^(i₀).val * actualRRFrozenFramePointEvaluation
       C hregular hdim hSmooth w P A hConnected p hp j k hk W hWG hqW hW ξ) •
       rawPoint := by
   rw [actualRRFrozenSerreExtPoint,actualRRFrozenSerreOriginalPointFrame_eq_pointChart,
@@ -222,7 +222,7 @@ theorem actualRRFrozenSerreExtPoint_corrected :
     actualRRFrozenSerreExtPoint C hregular hdim hSmooth w P A hConnected
       p hp j k hk W hWG hqW hW
       (actualRRFrozenCorrectionExtClass C hregular hdim w p hp j k hk) =
-    (-1 : ℂ)^(actualRRFrozenCorrectionLocalExponent C hregular hdim w p hp j + i₀.val) •
+    (-1 : ℂ)^(actualRRFrozenCorrectionLocalExponent C hregular hdim w p hp j + (i₀).val) •
       ηG := by
   rw [actualRRFrozenSerreExtPoint_eq_pointChart,
     actualRRFrozenFramePointEvaluation_corrected,

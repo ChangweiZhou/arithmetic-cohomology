@@ -26,12 +26,12 @@ local notation "hU" => standardOpen_isAffine (𝓞 K) C.dimension i
 local notation "I" => immersionIdealSheaf C.embedding
 local notation "J" => originalIdealModule C₀ i
 local notation "gσ" => (complexFibreCurveChart_isAffineOpen C₀ σ i).fromSpec
-local notation "c" => (complexFibreι C₀ σ).app (C₀.curveStandardOpen i)
+local notation "c" => (complexFibreι C₀ σ).app ((C₀).curveStandardOpen i)
 local notation "q" => C.embedding.app U
 local notation "δ" => q ≫ c
 local notation "u" => refinedChartMap C₀ σ i h
 local instance : IsClosedImmersion C.embedding := C.closed
-local instance : I.IsQuasicoherent := originalClosedImmersionIdeal_isQuasicoherent C.embedding
+local instance : (I).IsQuasicoherent := originalClosedImmersionIdeal_isQuasicoherent C.embedding
 
 /-- Actual composite original ideal scalar, with every original stage retained. -/
 abbrev originalRefinedIdealScalar : Γ(ArithCoh.Projective.space (𝓞 K) C.dimension,U) ⟶ T :=
@@ -41,15 +41,15 @@ abbrev originalRefinedIdealScalar : Γ(ArithCoh.Projective.space (𝓞 K) C.dime
 def originalRefinedIdealConormalMap :
     (ModuleCat.extendScalars (originalRefinedIdealScalar C σ i h).hom).obj J ⟶
       extendedConormalModule C₀ σ i h :=
-  (ModuleCat.extendScalarsComp δ.hom h.hom).hom.app J ≫
+  (ModuleCat.extendScalarsComp (δ).hom h.hom).hom.app J ≫
     (ModuleCat.extendScalars h.hom).map
-      ((ModuleCat.extendScalarsComp q.hom c.hom).hom.app J ≫
+      ((ModuleCat.extendScalarsComp (q).hom (c).hom).hom.app J ≫
         (originalConormalPolynomialIso C₀ σ i).hom)
 
 /-- Actual original-chart factorization after the prescribed open refinement. -/
 theorem originalRefinedConormalIdeal_square :
     (u ≫ complexFibreι C₀ σ) ≫ C.embedding =
-      Spec.map (originalRefinedIdealScalar C σ i h) ≫ hU.fromSpec := by
+      Spec.map (originalRefinedIdealScalar C σ i h) ≫ (hU).fromSpec := by
   change ((Spec.map h ≫ gσ) ≫ complexFibreι C₀ σ) ≫ C.embedding = _
   rw [Category.assoc, Category.assoc,
     ← Category.assoc gσ (complexFibreι C₀ σ),
@@ -59,7 +59,7 @@ theorem originalRefinedConormalIdeal_square :
 def originalRefinedConormalIdealPrefix :
     (complexLine C₀ σ (immersionConormalSheaf C.embedding)).restrict u ≅
       (Scheme.Modules.pullback
-        (Spec.map (originalRefinedIdealScalar C σ i h) ≫ hU.fromSpec)).obj I :=
+        (Spec.map (originalRefinedIdealScalar C σ i h) ≫ (hU).fromSpec)).obj I :=
   refinedOriginalPullbackIso C σ T u (immersionConormalSheaf C.embedding) ≪≫
     (Scheme.Modules.pullbackComp (u ≫ complexFibreι C₀ σ) C.embedding).app I ≪≫
     (Scheme.Modules.pullbackCongr (originalRefinedConormalIdeal_square C σ i h)).app I
@@ -73,7 +73,7 @@ theorem originalRefinedConormalIso_ideal :
         (tilde.functor T).map (originalRefinedIdealConormalMap C σ i h) := by
   let e := originalStandardConormalIdealPrefix C₀ σ i
   let d := originalIdealAffinePullbackIso C.embedding U hU δ
-  let m := (ModuleCat.extendScalarsComp q.hom c.hom).hom.app J ≫
+  let m := (ModuleCat.extendScalarsComp (q).hom (c).hom).hom.app J ≫
     (originalConormalPolynomialIso C₀ σ i).hom
   have hp := originalIdealAffinePullbackIso_comp C.embedding U hU δ h
   have hm := (affineTildePullbackIso h).hom.naturality m

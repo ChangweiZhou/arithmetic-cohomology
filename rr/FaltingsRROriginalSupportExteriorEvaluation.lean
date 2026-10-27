@@ -63,15 +63,15 @@ variable (a : Module.Basis (Fin 1) ℂ (HR (baseHom (complexFibreMap C σ)) (res
   (b : Module.Basis (Fin ss.length) ℂ (HR (baseHom (complexFibreMap C σ)) (cokernel (iteratedInclusion (complexFibreMap C σ) N ss)) 0))
   (c₀ : GeometricComplexPointFibre N p.val →ₗ[ℂ] ℂ)
   (c : ∀ j : Fin ss.length, GeometricComplexPointFibre N (ss[j.val]).val →ₗ[ℂ] ℂ)
-local notation "s" => R.chooseSection
-local notation "ab" => (orderedSumBasis a b).map (R.split s)
+local notation "s" => (R).chooseSection
+local notation "ab" => (orderedSumBasis a b).map ((R).split s)
 local instance : FiniteDimensional ℂ (HR φ (restrictQuot p.val M) 0) :=
   a.finiteDimensional_of_finite
 local instance : FiniteDimensional ℂ (HR φ (cokernel (iteratedInclusion f N ss)) 0) :=
   b.finiteDimensional_of_finite
 local instance : FiniteDimensional ℂ
     (HR φ (cokernel (iteratedInclusion f N (p :: ss))) 0) :=
-  ab.finiteDimensional_of_finite
+  (ab).finiteDimensional_of_finite
 
 /-- The actual tail evaluation determinant on its top exterior line. -/
 def actualRRSuffixTopEvaluation :

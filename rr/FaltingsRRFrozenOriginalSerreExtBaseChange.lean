@@ -77,7 +77,7 @@ variable
   (p : (greenResidueLines% actualRRPrime) (C.toProjectiveFlatRelativeCurve))
   (hp : (C.f p.1).asIdeal = ⊥)
 local notation "E" => (greenResidueLines% actualRRHorizontalCartier) C₀ hregular hdim p hp
-local instance : IsIntegral E.D := (greenResidueLines% actualRRPrimeClosure_isIntegral) C₀ p
+local instance : IsIntegral (E).D := (greenResidueLines% actualRRPrimeClosure_isIntegral) C₀ p
 local notation "I" => (greenResidueLines% actualRRPrimeNegative) C₀ p
 local notation "Pp" => (greenResidueLines% actualRRPrimePositive) C₀ hregular hdim p
 local notation "hPp" => (greenResidueLines% actualRRPrimePositive_locallyRankOne) C₀ hregular hdim p
@@ -111,7 +111,7 @@ variable (W : (complexFibre (C.toProjectiveFlatRelativeCurve) w.embedding).Opens
   (hqW : Set.range (q[j]).val ⊆ (W : Set (complexFibre (C.toProjectiveFlatRelativeCurve) w.embedding)))
 
 
-local notation "B" => Pσ.presheaf.stalk (iσ xj)
+local notation "B" => (Pσ).presheaf.stalk (iσ xj)
 local notation "f" => actualRRFrozenOriginalStalkEquationsAt C hregular hdim w p hp j k hk
 local notation "t" => actualRRFrozenGreenAmbientStalkLift
   C hregular hdim hSmooth w P A hConnected p hp j W hWG hqW
@@ -145,9 +145,9 @@ local notation "A[" hW "]" => actualRRFrozenPointEquationMatrixAt
 
 
 open CategoryTheory.Limits
-local notation "R" => Xσ.presheaf.stalk xj
-local notation "ρ" => (iσ.stalkMap xj).hom
-local instance : Algebra B R := ρ.toAlgebra
+local notation "R" => (Xσ).presheaf.stalk xj
+local notation "ρ" => ((iσ).stalkMap xj).hom
+local instance : Algebra B R := (ρ).toAlgebra
 local notation "Res" => ModuleCat.restrictScalars ρ
 local notation "J" => RingHom.ker ρ
 local notation "hf" => actualRRFrozenOriginalStalkEquationsAt_regular
@@ -174,8 +174,8 @@ local notation "hψ" => actualRRFrozenOriginalSerreAffineStalkMap_flat C hregula
 local notation "P₀" => ArithCoh.Projective.space (𝓞 K) C.dimension
 local notation "JV" => RingHom.ker (C.embedding.app V).hom
 local notation "fV" => atlasEquationFamilyOn C.regularImmersion k hVK
-local notation "hfV" => atlasEquationFamilyOn_regular C.regularImmersion k d.affine hVK
-local notation "hfVI" => atlasEquationFamilyOn_ideal C.regularImmersion k d.affine hVK
+local notation "hfV" => atlasEquationFamilyOn_regular C.regularImmersion k (d).affine hVK
+local notation "hfVI" => atlasEquationFamilyOn_ideal C.regularImmersion k (d).affine hVK
 local notation "hfVB" => actualRRFrozenOriginalSerreAffineStalkMap_equations_ideal
   C hregular hdim w p hp j k hk
 local notation "hIJ" => actualRRFrozenOriginalSerreAffineStalkMap_ideal_le_comap
@@ -183,32 +183,32 @@ local notation "hIJ" => actualRRFrozenOriginalSerreAffineStalkMap_ideal_le_comap
 local notation "FB" => ModuleCat.extendScalars ψ
 local notation "δM" => actualRRFrozenOriginalSerreSourceBaseChange C hregular hdim w p hp j k hk
 local notation "δW" => actualRRFrozenOriginalSerreOmegaBaseChange C hregular hdim w p hp j k hk
-local notation "eM" => sourceLineCoefficientFrame C.embedding (immersionIdealSheaf E.ι)
-  (lineInverseOriginalFrame (immersionIdealSheaf E.ι) E.cartier d.index.2.2)
-  V d.affine d.line
-local notation "eW" => omegaCoefficientFrame (𝓞 K) C.dimension V d.index.2.1 d.omega
+local notation "eM" => sourceLineCoefficientFrame C.embedding (immersionIdealSheaf (E).ι)
+  (lineInverseOriginalFrame (immersionIdealSheaf (E).ι) (E).cartier (d).index.2.2)
+  V (d).affine (d).line
+local notation "eW" => omegaCoefficientFrame (𝓞 K) C.dimension V (d).index.2.1 (d).omega
 local notation "eQ" => equationQuotientBaseChangeAtIdeal ψ JV J hψ fV hfVI hfVB
 local notation "eG" => actualRRFrozenCorrectionSourceFrame
   C hregular hdim hSmooth w P A hConnected p hp j k hk W hWG hqW hW
 local notation "ExtV" => Ext
   (ModuleCat.of Γ(P₀,V) Γ((Scheme.Modules.pushforward C.embedding).obj
-    (immersionIdealSheaf E.ι),V))
+    (immersionIdealSheaf (E).ι),V))
   (ModuleCat.of Γ(P₀,V) Γ(omegaPN (𝓞 K) C.dimension,V)) C.codimension
 
 /-- The original arithmetic source frame transported along the actual δM.
 Its tensor square follows by cancellation; it is not identified with Green. -/
-def actualRRFrozenTransportedArithmeticSourceFrame : S.X₁ ≅ ModuleCat.of B (B ⧸ J) :=
-  δM.symm ≪≫ FB.mapIso eM ≪≫ eQ
+def actualRRFrozenTransportedArithmeticSourceFrame : (S).X₁ ≅ ModuleCat.of B (B ⧸ J) :=
+  (δM).symm ≪≫ (FB).mapIso eM ≪≫ eQ
 local notation "eA" => actualRRFrozenTransportedArithmeticSourceFrame C hregular hdim w p hp j k hk
 
 private theorem frozenArithmeticSourceFrame_square :
-    FB.map eM.hom ≫ eQ.hom = δM.hom ≫ eA.hom := by
+    (FB).map (eM).hom ≫ (eQ).hom = (δM).hom ≫ (eA).hom := by
   simp only [actualRRFrozenTransportedArithmeticSourceFrame,Iso.trans_hom,Iso.symm_hom,
     Functor.mapIso_hom,Category.assoc,Iso.hom_inv_id_assoc]
 
 private theorem frozenArithmeticOmegaFrame_square :
-    FB.map eW.hom ≫ (equationTermExtendScalarsIso ψ 0 0).hom =
-      δW.hom ≫ (Iso.refl (ModuleCat.of B B)).hom := by
+    (FB).map (eW).hom ≫ (equationTermExtendScalarsIso ψ 0 0).hom =
+      (δW).hom ≫ (Iso.refl (ModuleCat.of B B)).hom := by
   apply ModuleCat.ExtendScalars.hom_ext
   intro v
   simp only [ModuleCat.comp_apply,ModuleCat.ExtendScalars.map_tmul,
@@ -223,10 +223,10 @@ theorem actualRRFrozenArithmeticExtCoordinate_basechange (x : ExtV) :
     framedEquationExtCoordinate f hf J hfJ eA (Iso.refl (ModuleCat.of B B))
       (extOfBaseChangeIsos ψ hψ δM δW C.codimension x) =
     affineQuotientCoeffMap ψ JV J hIJ
-      (atlasLineTopExtCoordinate C.embedding (immersionIdealSheaf E.ι)
-        C.regularImmersion d.index.1
-        (lineInverseOriginalFrame (immersionIdealSheaf E.ι) E.cartier d.index.2.2)
-        d.affine d.equations d.line d.index.2.1 d.omega x) := by
+      (atlasLineTopExtCoordinate C.embedding (immersionIdealSheaf (E).ι)
+        C.regularImmersion (d).index.1
+        (lineInverseOriginalFrame (immersionIdealSheaf (E).ι) (E).cartier (d).index.2.2)
+        (d).affine (d).equations (d).line (d).index.2.1 (d).omega x) := by
   have H := framedEquationExtCoordinate_basechange ψ hψ fV hfV JV J hfVI hfVB hIJ
     δM δW eM eA eW (Iso.refl (ModuleCat.of B B))
     (frozenArithmeticSourceFrame_square C hregular hdim w p hp j k hk)
@@ -237,7 +237,7 @@ theorem actualRRFrozenArithmeticExtCoordinate_basechange (x : ExtV) :
 /-- The frame discrepancy is the actual identity source map in its two
 fixed coordinates. In particular it is not a freely supplied scalar. -/
 def actualRRFrozenArithmeticToGreenSourceScalar : B ⧸ J :=
-  framedSourceScalar J eA eG (𝟙 S.X₁)
+  framedSourceScalar J eA eG (𝟙 (S).X₁)
 
 /-- The actual Green coefficient follows from the existing source-map
 naturality applied to id. No new adjunction normalization is asserted. -/
@@ -247,12 +247,12 @@ theorem actualRRFrozenArithmeticExtCoordinate_green (x : ExtV) :
     actualRRFrozenArithmeticToGreenSourceScalar
       C hregular hdim hSmooth w P A hConnected p hp j k hk W hWG hqW hW *
       affineQuotientCoeffMap ψ JV J hIJ
-        (atlasLineTopExtCoordinate C.embedding (immersionIdealSheaf E.ι)
-          C.regularImmersion d.index.1
-          (lineInverseOriginalFrame (immersionIdealSheaf E.ι) E.cartier d.index.2.2)
-          d.affine d.equations d.line d.index.2.1 d.omega x) := by
+        (atlasLineTopExtCoordinate C.embedding (immersionIdealSheaf (E).ι)
+          C.regularImmersion (d).index.1
+          (lineInverseOriginalFrame (immersionIdealSheaf (E).ι) (E).cartier (d).index.2.2)
+          (d).affine (d).equations (d).line (d).index.2.1 (d).omega x) := by
   have H := framedEquationExtCoordinate_precomp J f hf hfJ eA eG
-    (Iso.refl (ModuleCat.of B B)) (𝟙 S.X₁)
+    (Iso.refl (ModuleCat.of B B)) (𝟙 (S).X₁)
     (extOfBaseChangeIsos ψ hψ δM δW C.codimension x)
   rw [Ext.mk₀_id_comp,actualRRFrozenArithmeticExtCoordinate_basechange] at H
   exact H

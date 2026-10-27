@@ -43,7 +43,7 @@ variable
   (hConnected : PreconnectedSpace (ComplexRationalPoint (C.toProjectiveFlatRelativeCurve) w.embedding))
   (p : (selectedAmbientLines% actualRRPrime) (C.toProjectiveFlatRelativeCurve)) (hp : (C.f p.1).asIdeal = ⊥)
 local notation "E" => (selectedAmbientLines% actualRRHorizontalCartier) C₀ hregular hdim p hp
-local instance : IsIntegral E.D := (selectedAmbientLines% actualRRPrimeClosure_isIntegral) C₀ p
+local instance : IsIntegral (E).D := (selectedAmbientLines% actualRRPrimeClosure_isIntegral) C₀ p
 local notation "Y" => complexFibre C₀ w.embedding
 local notation "I" => (selectedAmbientLines% actualRRPrimeNegative) C₀ p
 local notation "O" => SheafOfModules.unit C.X.ringCatSheaf
@@ -51,17 +51,17 @@ local notation "PB" => Scheme.Modules.pullback (complexFibreι C₀ w.embedding)
 variable (j : Fin (primeHorizontalOrderedPoints (C.toProjectiveFlatRelativeCurve) ((selectedAmbientLines% actualRRHorizontalCartier) (C.toProjectiveFlatRelativeCurve) hregular hdim p hp) w.embedding).length)
 local notation "k" => actualRRFrozenOriginalPointIndex C hregular hdim w p hp j
 local notation "q" => primeHorizontalOriginalPoint C₀ E w.embedding k
-local notation "J" => q.val.ker.toModules
-local notation "x" => q.val (IsLocalRing.closedPoint (CommRingCat.of ℂ))
-local notation "R" => Y.presheaf.stalk x
-local notation "s" => Y.fromSpecStalk x
+local notation "J" => (q).val.ker.toModules
+local notation "x" => (q).val (IsLocalRing.closedPoint (CommRingCat.of ℂ))
+local notation "R" => (Y).presheaf.stalk x
+local notation "s" => (Y).fromSpecStalk x
 local notation "PBs" => Scheme.Modules.pullback s
 local notation "iσ" => complexFibreProjectiveEmbedding C₀ w.embedding
 local notation "B" => (complexProjectiveAmbient C₀ w.embedding).presheaf.stalk (iσ x)
-local notation "ρ" => (iσ.stalkMap x).hom
+local notation "ρ" => ((iσ).stalkMap x).hom
 local notation "GX" => arithmeticSerrePushforward C₀ O (locallyRankOne_unit C.X)
-local notation "GI" => arithmeticSerrePushforward C₀ (immersionIdealSheaf E.ι) E.cartier
-local notation "aι" => PB.map (immersionIdealInclusion E.ι) ≫
+local notation "GI" => arithmeticSerrePushforward C₀ (immersionIdealSheaf (E).ι) (E).cartier
+local notation "aι" => (PB).map (immersionIdealInclusion (E).ι) ≫
   (pullbackUnitIso (complexFibreι C₀ w.embedding)).hom
 
 /-- Keep all coefficient rings at the literal original Data36 point. Only
@@ -69,9 +69,9 @@ the already constructed selected map is transported along the proved
 ordered-point equality; no heterogeneous ModuleCat isomorphism is asserted. -/
 private def actualRRSelectedIdealAtOriginalPoint :
     (ModuleCat.restrictScalars ρ).obj
-      ((moduleSpecΓFunctor (R := R)).obj (PBs.obj (PB.obj I))) ≅
+      ((moduleSpecΓFunctor (R := R)).obj ((PBs).obj ((PB).obj I))) ≅
     (ModuleCat.restrictScalars ρ).obj
-      ((moduleSpecΓFunctor (R := R)).obj (PBs.obj J)) := by
+      ((moduleSpecΓFunctor (R := R)).obj ((PBs).obj J)) := by
   simpa only [actualRRFrozenOriginalPointIndex_point C hregular hdim w p hp j] using
     actualRRCanonicalSelectedArithmeticIdealAmbientStalkModuleIso
       C hregular hdim hSmooth w P A hConnected p hp j
@@ -80,9 +80,9 @@ private theorem actualRRSelectedIdealAtOriginalPoint_inclusion :
     (actualRRSelectedIdealAtOriginalPoint
       C hregular hdim hSmooth w P A hConnected p hp j).hom ≫
       (ModuleCat.restrictScalars ρ).map
-        ((moduleSpecΓFunctor (R := R)).map (PBs.map q.val.ker.toModulesι)) =
+        ((moduleSpecΓFunctor (R := R)).map ((PBs).map (q).val.ker.toModulesι)) =
     (ModuleCat.restrictScalars ρ).map
-      ((moduleSpecΓFunctor (R := R)).map (PBs.map aι)) := by
+      ((moduleSpecΓFunctor (R := R)).map ((PBs).map aι)) := by
   simpa only [actualRRSelectedIdealAtOriginalPoint,
     actualRRFrozenOriginalPointIndex_point C hregular hdim w p hp j] using
     actualRRCanonicalSelectedArithmeticIdealAmbientStalkModuleIso_inclusion
@@ -98,16 +98,16 @@ def actualRRCanonicalSelectedAmbientUnitCoefficientIso :
       (locallyRankOne_unit C.X) ≪≫
     (ModuleCat.restrictScalars ρ).mapIso
       ((moduleSpecΓFunctor (R := R)).mapIso
-        (PBs.mapIso (pullbackUnitIso (complexFibreι C₀ w.embedding)) ≪≫ pullbackUnitIso s))
+        ((PBs).mapIso (pullbackUnitIso (complexFibreι C₀ w.embedding)) ≪≫ pullbackUnitIso s))
 
 /-- Actual original ideal coefficient, followed by exactly the selected
 local ideal map pulled back to Spec of the curve stalk. -/
 def actualRRCanonicalSelectedAmbientIdealCoefficientIso :
     (ambient36% originalPointStalkGeometricSections) C E w.embedding k GI ≅
     (ModuleCat.restrictScalars ρ).obj
-      ((moduleSpecΓFunctor (R := R)).obj (PBs.obj J)) :=
+      ((moduleSpecΓFunctor (R := R)).obj ((PBs).obj J)) :=
   originalPointStalkCoefficientComparison C E w.embedding k
-      (immersionIdealSheaf E.ι) E.cartier ≪≫
+      (immersionIdealSheaf (E).ι) (E).cartier ≪≫
     actualRRSelectedIdealAtOriginalPoint
       C hregular hdim hSmooth w P A hConnected p hp j
 
@@ -115,14 +115,14 @@ def actualRRCanonicalSelectedAmbientIdealCoefficientIso :
 ideal inclusion, including the final unit normalization. No square is supplied. -/
 theorem actualRRCanonicalSelectedAmbientCoefficient_inclusion :
     (ambient36% originalPointStalkGeometricSectionMap) C E w.embedding k
-        ((Scheme.Modules.pushforward C.embedding).map (immersionIdealInclusion E.ι)) ≫
+        ((Scheme.Modules.pushforward C.embedding).map (immersionIdealInclusion (E).ι)) ≫
       (actualRRCanonicalSelectedAmbientUnitCoefficientIso
         C hregular hdim w p hp j).hom =
     (actualRRCanonicalSelectedAmbientIdealCoefficientIso
       C hregular hdim hSmooth w P A hConnected p hp j).hom ≫
       (ModuleCat.restrictScalars ρ).map
         ((moduleSpecΓFunctor (R := R)).map
-          (PBs.map q.val.ker.toModulesι ≫ (pullbackUnitIso s).hom)) := by
+          ((PBs).map (q).val.ker.toModulesι ≫ (pullbackUnitIso s).hom)) := by
   have hcmp := originalPointStalkCoefficientComparison_inclusion C E w.embedding k
   have hsel := actualRRSelectedIdealAtOriginalPoint_inclusion
     C hregular hdim hSmooth w P A hConnected p hp j
@@ -155,7 +155,7 @@ theorem actualRRCanonicalSelectedAmbientAugmentation_right :
         C hregular hdim hSmooth w P A hConnected p hp j ≫
       (ModuleCat.restrictScalars ρ).map
         ((moduleSpecΓFunctor (R := R)).map
-          (PBs.map q.val.ker.toModulesι ≫ (pullbackUnitIso s).hom)) := by
+          ((PBs).map (q).val.ker.toModulesι ≫ (pullbackUnitIso s).hom)) := by
   dsimp only [actualRRCanonicalSelectedAmbientUnitAugmentation,
     actualRRCanonicalSelectedAmbientIdealAugmentation]
   rw [← Category.assoc, ambient36% originalPointStalkGeometricAugmentation_right,

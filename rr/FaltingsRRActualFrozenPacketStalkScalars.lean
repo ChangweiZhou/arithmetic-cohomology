@@ -73,7 +73,7 @@ local notation "C₀" => C.toProjectiveFlatRelativeCurve
 variable (p : (packetLines% actualRRPrime) (C.toProjectiveFlatRelativeCurve))
   (hp : (C.f p.1).asIdeal = ⊥)
 local notation "E" => (packetLines% actualRRHorizontalCartier) C₀ hregular hdim p hp
-local instance : IsIntegral E.D := (packetLines% actualRRPrimeClosure_isIntegral) C₀ p
+local instance : IsIntegral (E).D := (packetLines% actualRRPrimeClosure_isIntegral) C₀ p
 variable (j : Fin (primeHorizontalOrderedPoints (C.toProjectiveFlatRelativeCurve) ((packetLines% actualRRHorizontalCartier) (C.toProjectiveFlatRelativeCurve) hregular hdim p hp) w.embedding).length)
 local notation "qj" => (packetOrdered% actualRRHorizontalOrderedPoint)
   C₀ hregular hdim p hp w.embedding j
@@ -82,7 +82,7 @@ local notation "Pσ" => complexProjectiveAmbient C₀ w.embedding
 local notation "iσ" => complexFibreProjectiveEmbedding C₀ w.embedding
 local notation "xj" => (qj).val (IsLocalRing.closedPoint (CommRingCat.of ℂ))
 local notation "yj" => iσ xj
-local notation "B" => Pσ.presheaf.stalk yj
+local notation "B" => (Pσ).presheaf.stalk yj
 local notation "Poly" => MvPolynomial (Fin C.dimension) ℂ
 
 open ArithCoh.Archimedean.ComplexFibreExtendedConormal
@@ -105,14 +105,14 @@ local notation "G" => Γ(Xσ,W)
 local notation "R₀" => chartRing C₀ w.embedding i
 local notation "S₀" => principalRing C w.embedding i a
 local notation "T" => localizedRing C w.embedding i a r
-local notation "A₀" => Xσ.presheaf.stalk xj
+local notation "A₀" => (Xσ).presheaf.stalk xj
 local notation "f" => principalRestriction C w.embedding i a
 local notation "g" => localizationMap C w.embedding i a r
 local notation "u" => refinedChartMap C₀ w.embedding i (f ≫ g)
 open ArithCoh.Archimedean.CommonAdjunctionAnalyticRefinement
 local notation "α" => commonRefinementRingMap u W hW hRange
-local notation "λW" => Xσ.presheaf.germ W xj (hqW ⟨_,rfl⟩)
-local notation "β" => (iσ.stalkMap xj).hom
+local notation "λW" => (Xσ).presheaf.germ W xj (hqW ⟨_,rfl⟩)
+local notation "β" => ((iσ).stalkMap xj).hom
 local notation "ρ" => actualRRFrozenPacketAmbientPolynomialScalar
   C hregular hdim w p hp j i a r W hRange hqW
 local notation "π" => (complexFibreCoordinatePolynomialMap C₀ w.embedding i).toRingHom
@@ -122,7 +122,7 @@ local notation "ambientBase" => CategoryTheory.Limits.pullback.snd
 
 /-- Original structural complex action at the actual ambient point. -/
 def actualRRFrozenAmbientStructuralComplexAlgebra : Algebra ℂ B :=
-  ((affineSectionScalarMap ambientBase ⊤ ≫ Pσ.presheaf.Γgerm yj).hom).toAlgebra
+  ((affineSectionScalarMap ambientBase ⊤ ≫ (Pσ).presheaf.Γgerm yj).hom).toAlgebra
 
 /-- Eta's chart and the ambient structural germ have exactly the same action. -/
 theorem actualRRFrozenPacketAmbientComplexAlgebra_eq_structural :
@@ -177,7 +177,7 @@ theorem actualRRFrozenPacketAmbientComplexAlgebra_eq_point :
         C hregular hdim w p hp j).symm
 
 /-- The exact scalar map used by sectionExtensionIso, then the actual germ. -/
-def actualRRFrozenPacketCurveStalkScalar : T →+* A₀ := λW.hom.comp α.hom
+def actualRRFrozenPacketCurveStalkScalar : T →+* A₀ := (λW).hom.comp (α).hom
 
 def actualRRFrozenPacketCurveStalkAlgebra : Algebra T A₀ :=
   (actualRRFrozenPacketCurveStalkScalar
@@ -185,7 +185,7 @@ def actualRRFrozenPacketCurveStalkAlgebra : Algebra T A₀ :=
 
 /-- The curve complex action comes from the SAME common-open section algebra. -/
 def actualRRFrozenPacketCurveComplexAlgebra : Algebra ℂ A₀ :=
-  (λW.hom.comp (affineSectionScalarMap (complexFibreMap C₀ w.embedding) W).hom).toAlgebra
+  ((λW).hom.comp (affineSectionScalarMap (complexFibreMap C₀ w.embedding) W).hom).toAlgebra
 
 /-- The packet already lies in its original curve chart. -/
 theorem actualRRFrozenPacketCurveChart_le : W ≤ complexFibreCurveChartOpen C₀ w.embedding i := by
@@ -212,44 +212,44 @@ theorem actualRRFrozenPacketCurveSectionScalar :
 /-- In particular the extended scalar map is the original curve-chart germ. -/
 theorem actualRRFrozenPacketCurveStalkScalar_chart :
     (actualRRFrozenPacketCurveStalkScalar
-      C hregular hdim w p hp j i a r W hW hRange hqW).comp (g.hom.comp f.hom) =
-    (Xσ.presheaf.germ (complexFibreCurveChartOpen C₀ w.embedding i) xj
+      C hregular hdim w p hp j i a r W hW hRange hqW).comp ((g).hom.comp (f).hom) =
+    ((Xσ).presheaf.germ (complexFibreCurveChartOpen C₀ w.embedding i) xj
       (hWC (hqW ⟨_,rfl⟩))).hom := by
   have hs := congrArg (fun v => v ≫ λW)
     (actualRRFrozenPacketCurveSectionScalar C w i a r W hW hRange)
-  rw [affineSectionRestriction, Xσ.presheaf.germ_res] at hs
-  exact congrArg (fun v : R₀ ⟶ Xσ.presheaf.stalk xj => v.hom) hs
+  rw [affineSectionRestriction, (Xσ).presheaf.germ_res] at hs
+  exact congrArg (fun v : R₀ ⟶ (Xσ).presheaf.stalk xj => v.hom) hs
 
 /-- The polynomial action through the actual ambient stalk equals the one
 through the actual curve quotient and eta-packet refinement. -/
 theorem actualRRFrozenPacketStalkPolynomialSquare :
-    β.comp ρ =
+    (β).comp ρ =
       (actualRRFrozenPacketCurveStalkScalar
         C hregular hdim w p hp j i a r W hW hRange hqW).comp
-          (g.hom.comp (f.hom.comp π)) := by
+          ((g).hom.comp ((f).hom.comp π)) := by
   ext v
   change β (ρ v) = (actualRRFrozenPacketCurveStalkScalar
     C hregular hdim w p hp j i a r W hW hRange hqW) (g (f (π v)))
   rw [show (actualRRFrozenPacketCurveStalkScalar
     C hregular hdim w p hp j i a r W hW hRange hqW)
       (g (f (π v))) =
-    Xσ.presheaf.germ (complexFibreCurveChartOpen C₀ w.embedding i) xj
+    (Xσ).presheaf.germ (complexFibreCurveChartOpen C₀ w.embedding i) xj
       (hWC (hqW ⟨_,rfl⟩)) (π v) from
     DFunLike.congr_fun (actualRRFrozenPacketCurveStalkScalar_chart
       C hregular hdim w p hp j i a r W hW hRange hqW) (π v)]
   have hv := congrArg (fun e => e v)
     (complexFibreEmbeddingChartMap_polynomial C₀ w.embedding i)
-  change β (Pσ.presheaf.germ U yj hmem (ePoly v)) = _
+  change β ((Pσ).presheaf.germ U yj hmem (ePoly v)) = _
   rw [Scheme.Hom.germ_stalkMap_apply]
   rw [← hv]
-  change Xσ.presheaf.germ (iσ ⁻¹ᵁ U) xj hmem (iσ.app U (ePoly v)) =
-    Xσ.presheaf.germ (complexFibreCurveChartOpen C₀ w.embedding i) xj
+  change (Xσ).presheaf.germ (iσ ⁻¹ᵁ U) xj hmem ((iσ).app U (ePoly v)) =
+    (Xσ).presheaf.germ (complexFibreCurveChartOpen C₀ w.embedding i) xj
       (hWC (hqW ⟨_,rfl⟩))
-      (iσ.appLE U (complexFibreCurveChartOpen C₀ w.embedding i)
+      ((iσ).appLE U (complexFibreCurveChartOpen C₀ w.embedding i)
         (complexProjectiveAmbientChart_curve_preimage C₀ w.embedding i).ge (ePoly v))
-  exact (Xσ.presheaf.germ_res_apply
+  exact ((Xσ).presheaf.germ_res_apply
     (homOfLE (complexProjectiveAmbientChart_curve_preimage C₀ w.embedding i).ge)
-    xj (hWC (hqW ⟨_,rfl⟩)) (iσ.app U (ePoly v))).symm
+    xj (hWC (hqW ⟨_,rfl⟩)) ((iσ).app U (ePoly v))).symm
 
 /-- The actual embedding stalk map is linear for the SAME packet complex
 action and the SAME common-open curve complex action. -/
@@ -258,13 +258,13 @@ theorem actualRRFrozenPacketAmbientCurveScalarTower :
       C hregular hdim w p hp j i a r W hRange hqW
     letI := actualRRFrozenPacketCurveComplexAlgebra
       C hregular hdim w p hp j W hqW
-    letI : Algebra B A₀ := β.toAlgebra
+    letI : Algebra B A₀ := (β).toAlgebra
     IsScalarTower ℂ B A₀ := by
   letI := actualRRFrozenPacketAmbientComplexAlgebra
     C hregular hdim w p hp j i a r W hRange hqW
   letI := actualRRFrozenPacketCurveComplexAlgebra
     C hregular hdim w p hp j W hqW
-  letI : Algebra B A₀ := β.toAlgebra
+  letI : Algebra B A₀ := (β).toAlgebra
   letI : Algebra ℂ R₀ := affineSectionAlgebra (complexFibreMap C₀ w.embedding) _
   apply IsScalarTower.of_algebraMap_eq
   intro c

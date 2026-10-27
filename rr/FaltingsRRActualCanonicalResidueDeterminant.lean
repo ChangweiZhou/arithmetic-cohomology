@@ -51,10 +51,10 @@ variable
   (w : InfinitePlace K)
   (p : (resPointLines% actualRRPrime) (C.toProjectiveFlatRelativeCurve)) (hp : (C.f p.1).asIdeal = ⊥)
 local notation "E" => (resPointLines% actualRRHorizontalCartier) C₀ hregular hdim p hp
-local instance : IsIntegral E.D := (resPointLines% actualRRPrimeClosure_isIntegral) C₀ p
+local instance : IsIntegral (E).D := (resPointLines% actualRRPrimeClosure_isIntegral) C₀ p
 local notation "PB" => Scheme.Modules.pullback (complexFibreι C₀ w.embedding)
 local notation "Lω" => (resPointLines% actualRRDivisorSheaf) C₀ hregular hdim omega_rel
-local notation "S" => arithmeticSerreTarget C (immersionIdealSheaf E.ι) E.cartier
+local notation "S" => arithmeticSerreTarget C (immersionIdealSheaf (E).ι) (E).cartier
 
 attribute [local instance] coordinateAlgebra
 local instance : Algebra K ℂ := w.embedding.toAlgebra
@@ -65,7 +65,7 @@ local instance : Algebra.IsSeparable K (primeHorizontalGenericField C₀ E) :=
   primeHorizontalGenericField_separable C₀ E
 local notation "J" => primeHorizontalPointIndex K (primeHorizontalGenericField C₀ E)
 local instance : Fintype J := Fintype.ofFinite _
-local notation "hS" => arithmeticSerreTarget_locallyRankOne C _ E.cartier
+local notation "hS" => arithmeticSerreTarget_locallyRankOne C _ (E).cartier
 local notation "n" => (originalSupportedCanonicalDetData C₀ E S hS).rank
 local notation "b" => originalSupportedCanonicalPointBasis C₀ E S hS w.embedding
 local notation "c[" j "]" => actualRRHorizontalCanonicalResiduePointCoordinate

@@ -61,7 +61,7 @@ variable {K : Type} [Field K] [NumberField K]
 
 local notation "C₀" => C.toProjectiveFlatRelativeCurve
 local notation "E" => (atlasStalkLines% actualRRHorizontalCartier) C₀ hregular hdim p hp
-local instance : IsIntegral E.D := (atlasStalkLines% actualRRPrimeClosure_isIntegral) C₀ p
+local instance : IsIntegral (E).D := (atlasStalkLines% actualRRPrimeClosure_isIntegral) C₀ p
 variable (j : Fin (primeHorizontalOrderedPoints (C.toProjectiveFlatRelativeCurve) ((atlasStalkLines% actualRRHorizontalCartier) (C.toProjectiveFlatRelativeCurve) hregular hdim p hp) w.embedding).length)
 local notation "qj" => (atlasStalkOrdered% actualRRHorizontalOrderedPoint)
   C₀ hregular hdim p hp w.embedding j
@@ -70,9 +70,9 @@ local notation "Pσ" => complexProjectiveAmbient C₀ w.embedding
 local notation "P₀" => ArithCoh.Projective.space (𝓞 K) C.dimension
 local notation "iσ" => complexFibreProjectiveEmbedding C₀ w.embedding
 local notation "πσ" => complexProjectiveAmbientProjection C₀ w.embedding
-local notation "xj" => qj.val (IsLocalRing.closedPoint (CommRingCat.of ℂ))
+local notation "xj" => (qj).val (IsLocalRing.closedPoint (CommRingCat.of ℂ))
 local notation "yj" => iσ xj
-local notation "B" => Pσ.presheaf.stalk yj
+local notation "B" => (Pσ).presheaf.stalk yj
 
 variable (k : C.regularImmersion.ι)
   (hk : (complexProjectiveAmbientProjection (C.toProjectiveFlatRelativeCurve) w.embedding) ((complexFibreProjectiveEmbedding (C.toProjectiveFlatRelativeCurve) w.embedding) (((atlasStalkOrdered% actualRRHorizontalOrderedPoint)
@@ -88,7 +88,7 @@ local notation "φ" => actualRRFrozenOriginalAtlasStalkMapAt C hregular hdim w p
 local notation "f₀" => actualRRFrozenOriginalAtlasEquationsAt C hregular hdim w p hp j k hk
 local notation "f" => actualRRFrozenOriginalStalkEquationsAt C hregular hdim w p hp j k hk
 local notation "I₀" => C.regularImmersion.ideal k
-local notation "J" => RingHom.ker (iσ.stalkMap xj).hom
+local notation "J" => RingHom.ker ((iσ).stalkMap xj).hom
 
 attribute [local instance] coordinateAlgebra
 local instance : Algebra K ℂ := w.embedding.toAlgebra
@@ -100,9 +100,9 @@ local instance : Algebra.IsSeparable K (primeHorizontalGenericField C₀ E) :=
 local notation "j₀" => actualRRFrozenOriginalPointIndex C hregular hdim w p hp j
 local notation "T" => (correction36% originalPointAffineRing) C
 local notation "θ" => actualRRFrozenPointChartStalkMap C hregular hdim w p hp j
-local notation "ρ" => (iσ.stalkMap xj).hom
-local notation "A" => Xσ.presheaf.stalk xj
-local instance : Algebra B A := ρ.toAlgebra
+local notation "ρ" => ((iσ).stalkMap xj).hom
+local notation "A" => (Xσ).presheaf.stalk xj
+local instance : Algebra B A := (ρ).toAlgebra
 local notation "ι₀" => (correction36% originalPointAffineScalar) C E w.embedding j₀
 local notation "FS" => ModuleCat.extendScalars θ
 local notation "Pₐ" => (correction36% originalPointAffineSourceResolution) C E w.embedding j₀
@@ -118,40 +118,40 @@ local notation "S₀" => Γ(C.X,C.embedding ⁻¹ᵁ ArithCoh.Projective.standar
 open ArithCoh.Projective ArithCoh.PNSerre
 local notation "i₀" => (correction36% originalPointChart) C E w.embedding j₀
 local notation "V₀" => standardOpen (𝓞 K) C.dimension i₀
-local notation "GI" => (Scheme.Modules.pushforward C.embedding).obj (immersionIdealSheaf E.ι)
+local notation "GI" => (Scheme.Modules.pushforward C.embedding).obj (immersionIdealSheaf (E).ι)
 local notation "GO" => (Scheme.Modules.pushforward C.embedding).obj
   (SheafOfModules.unit C.X.ringCatSheaf)
-local notation "ιI" => (Scheme.Modules.pushforward C.embedding).map (immersionIdealInclusion E.ι)
-local instance : GI.IsFinitePresentation :=
-  s3bArithmeticSource_isFinitePresentation C _ E.cartier
-local instance : GO.IsFinitePresentation :=
+local notation "ιI" => (Scheme.Modules.pushforward C.embedding).map (immersionIdealInclusion (E).ι)
+local instance : (GI).IsFinitePresentation :=
+  s3bArithmeticSource_isFinitePresentation C _ (E).cartier
+local instance : (GO).IsFinitePresentation :=
   s3bArithmeticSource_isFinitePresentation C _ (locallyRankOne_unit C.X)
 local notation "QA" => commonTwistSectionResolution (𝓞 K) C.dimension GI GO ιI
   V₀ (standardOpen_isAffine (𝓞 K) C.dimension i₀) i₀ le_rfl
 local notation "Q" => actualRRFrozenCorrectionQ C hregular hdim w p hp j
 local notation "DQ" => commonTwistDualSheafComplex (𝓞 K) C.dimension GI GO ιI
-local notation "Ev" => SheafOfModules.evaluation P₀.ringCatSheaf (Opposite.op V₀)
+local notation "Ev" => SheafOfModules.evaluation (P₀).ringCatSheaf (Opposite.op V₀)
 local notation "FT" => ModuleCat.extendScalars ι₀
 local notation "EB" => ((FT ⋙ FS).mapHomologicalComplex (ComplexShape.up ℕ)).obj
-  ((Ev.mapHomologicalComplex (ComplexShape.up ℕ)).obj DQ)
-local notation "HQ" => Q.complex.linearYonedaObj B (ModuleCat.of B B)
+  (((Ev).mapHomologicalComplex (ComplexShape.up ℕ)).obj DQ)
+local notation "HQ" => (Q).complex.linearYonedaObj B (ModuleCat.of B B)
 local notation "ωFrame" => omegaCoefficientFrame (𝓞 K) C.dimension V₀ i₀ le_rfl
 
-local instance : Algebra R₀ T := ι₀.toAlgebra
-local instance : Algebra T B := θ.toAlgebra
+local instance : Algebra R₀ T := (ι₀).toAlgebra
+local instance : Algebra T B := (θ).toAlgebra
 
 
 open ArithCoh.Archimedean.CanonicalAmbientSectionAdjunction
-local notation "I" => immersionIdealSheaf E.ι
+local notation "I" => immersionIdealSheaf (E).ι
 local notation "O" => SheafOfModules.unit C.X.ringCatSheaf
-local notation "SI" => arithmeticSerreTarget C I E.cartier
+local notation "SI" => arithmeticSerreTarget C I (E).cartier
 local notation "GS" => (Scheme.Modules.pushforward C.embedding).obj SI
-local notation "qπ" => qj.val ≫ complexFibreι C₀ w.embedding
+local notation "qπ" => (qj).val ≫ complexFibreι C₀ w.embedding
 local notation "qA" => qπ ≫ C.embedding
-local notation "Fibre" => GeometricComplexPointFibre (complexLine C₀ w.embedding SI) qj.val
-local notation "εB" => (Scheme.stalkClosedPointTo (qj.val ≫ iσ)).hom
-local notation "εT" => εB.comp θ
-local notation "ε₀" => εT.comp ι₀
+local notation "Fibre" => GeometricComplexPointFibre (complexLine C₀ w.embedding SI) (qj).val
+local notation "εB" => (Scheme.stalkClosedPointTo ((qj).val ≫ iσ)).hom
+local notation "εT" => (εB).comp θ
+local notation "ε₀" => (εT).comp ι₀
 local notation "RS" => ModuleCat.restrictScalars εB
 local notation "RT" => ModuleCat.restrictScalars θ
 local notation "R₀F" => ModuleCat.restrictScalars ι₀
@@ -160,19 +160,19 @@ local notation "R₀F" => ModuleCat.restrictScalars ι₀
 local macro "commonPoint%" n:ident : term =>
   return Lean.mkIdent (Lean.mkPrivateNameCore `FaltingsRROriginalCommonStalkTargetPoint
     (`ArithCoh.Faltings.RiemannRochConstruction ++ n.getId.eraseMacroScopes))
-local notation "QS" => restrictQuot E.ι SI
+local notation "QS" => restrictQuot (E).ι SI
 local notation "GQS" => (Scheme.Modules.pushforward C.embedding).obj QS
-local notation "gS" => (insertionSequence E.ι SI).g
+local notation "gS" => (insertionSequence (E).ι SI).g
 local notation "Dσ" => arithmeticComplexSupport C₀ w.embedding E
 local notation "fσ" => arithmeticComplexSupportFirst C₀ w.embedding E
 local notation "iEσ" => arithmeticComplexSupportInclusion C₀ w.embedding E
 local notation "rE" => actualRRRestrictionSupportPoint C₀ E w.embedding j₀
 local notation "gE" => rE ≫ fσ
 local notation "CU" => C.embedding ⁻¹ᵁ V₀
-local notation "EU" => E.ι ⁻¹ᵁ CU
-local notation "PSI" => (Scheme.Modules.pullback E.ι).obj SI
+local notation "EU" => (E).ι ⁻¹ᵁ CU
+local notation "PSI" => (Scheme.Modules.pullback (E).ι).obj SI
 local notation "G" => Ev ⋙ FT ⋙ FS
-local notation "GZ" => G.mapHomologicalComplex (ComplexShape.up ℤ)
+local notation "GZ" => (G).mapHomologicalComplex (ComplexShape.up ℤ)
 local notation "c" => (C.codimension : ℤ)
 local instance : PreservesFiniteLimits FT :=
   ModuleCat.preservesFiniteLimits_extendScalars_of_flat
@@ -180,37 +180,37 @@ local instance : PreservesFiniteLimits FT :=
 local instance : PreservesFiniteLimits FS :=
   ModuleCat.preservesFiniteLimits_extendScalars_of_flat
     ((correction36% originalPointStalkScalar_flat) C E w.embedding j₀)
-local notation "AS" => originalCartierDualAmbientRow C E.ι E.cartier (locallyRankOne_unit C.X)
-local notation "SS" => originalCartierDualSingleRow C E.ι E.cartier (locallyRankOne_unit C.X)
+local notation "AS" => originalCartierDualAmbientRow C (E).ι (E).cartier (locallyRankOne_unit C.X)
+local notation "SS" => originalCartierDualSingleRow C (E).ι (E).cartier (locallyRankOne_unit C.X)
 
 
-local notation "J₁" => arithmeticCommonTwistSerreTruncation C I O E.cartier
-  (locallyRankOne_unit C.X) (immersionIdealInclusion E.ι)
-local notation "j₁ι" => arithmeticCommonTwistSerreTruncationι C I O E.cartier
-  (locallyRankOne_unit C.X) (immersionIdealInclusion E.ι)
-local notation "p₁" => arithmeticCommonTwistSerreToSingle C I O E.cartier
-  (locallyRankOne_unit C.X) (immersionIdealInclusion E.ι)
-local notation "hTarget" => arithmeticCommonTwistDualHomologyIso C I O E.cartier
-  (locallyRankOne_unit C.X) (immersionIdealInclusion E.ι)
+local notation "J₁" => arithmeticCommonTwistSerreTruncation C I O (E).cartier
+  (locallyRankOne_unit C.X) (immersionIdealInclusion (E).ι)
+local notation "j₁ι" => arithmeticCommonTwistSerreTruncationι C I O (E).cartier
+  (locallyRankOne_unit C.X) (immersionIdealInclusion (E).ι)
+local notation "p₁" => arithmeticCommonTwistSerreToSingle C I O (E).cartier
+  (locallyRankOne_unit C.X) (immersionIdealInclusion (E).ι)
+local notation "hTarget" => arithmeticCommonTwistDualHomologyIso C I O (E).cartier
+  (locallyRankOne_unit C.X) (immersionIdealInclusion (E).ι)
 local notation "DQH" => actualRRFrozenCorrectionDualQ C hregular hdim w p hp j
 local notation "dR" => actualRRFrozenCorrectionDualArrow C hregular hdim w p hp j
 local notation "eQ" => (serreMapExtendIso G DQ) ≪≫
   originalCartierCommonStalkHomIsoZ C hregular hdim w p hp j
 local notation "localQ" => originalCartierLocalizedHomConeQuotient C hregular hdim w p hp j
 local notation "toNat" => serreMapExtendHomologyIso G DQ C.codimension
-local notation "topCycle" => DQ.liftCycles (serreNatTruncationTop DQ C.codimension)
+local notation "topCycle" => (DQ).liftCycles (serreNatTruncationTop DQ C.codimension)
   (C.codimension+1) (CochainComplex.next ℕ C.codimension)
-  (serreNatTruncationTop_comp DQ C.codimension (DQ.d C.codimension (C.codimension+1)) rfl)
+  (serreNatTruncationTop_comp DQ C.codimension ((DQ).d C.codimension (C.codimension+1)) rfl)
 
 /-- The one-way comparison for the actual composite evaluation/flat extension
 is the composite of the already fixed comparisons. This does not assert that
 section evaluation is exact. -/
 private theorem cartierCommonComparison_composite :
-    serreEvaluationHomologyComparison G (DQ.sc C.codimension) =
-      ((((Ev.mapHomologicalComplex (ComplexShape.up ℕ)).obj DQ).sc C.codimension).
+    serreEvaluationHomologyComparison G ((DQ).sc C.codimension) =
+      (((((Ev).mapHomologicalComplex (ComplexShape.up ℕ)).obj DQ).sc C.codimension).
         mapHomologyIso (FT ⋙ FS)).hom ≫
-          (FT ⋙ FS).map (serreEvaluationHomologyComparison Ev (DQ.sc C.codimension)) := by
-  let S := DQ.sc C.codimension
+          (FT ⋙ FS).map (serreEvaluationHomologyComparison Ev ((DQ).sc C.codimension)) := by
+  let S := (DQ).sc C.codimension
   let F := FT ⋙ FS
   let Se := S.map Ev
   let h := Se.homologyData.left
@@ -234,7 +234,7 @@ private theorem cartierCommonComparison_composite :
   have hc : (serreEvaluationCyclesIso G S).hom =
       (serreEvaluationCyclesIso F Se).hom ≫
         F.map (serreEvaluationCyclesIso Ev S).hom := by
-    apply (cancel_mono (G.map S.iCycles)).mp
+    apply (cancel_mono ((G).map S.iCycles)).mp
     simp only [Functor.comp_map,Category.assoc,← F.map_comp,
       serreEvaluationCyclesIso_hom_i]
   apply (cancel_epi ((S.map G).homologyπ)).mp
@@ -246,8 +246,8 @@ private theorem cartierCommonComparison_composite :
 one-way comparison presentation. -/
 private theorem cartierCommonPoint_composite :
     originalCartierCommonStalkTargetPoint C hregular hdim w p hp j =
-      serreEvaluationHomologyComparison G (DQ.sc C.codimension) ≫
-        G.map hTarget.hom ≫
+      serreEvaluationHomologyComparison G ((DQ).sc C.codimension) ≫
+        (G).map (hTarget).hom ≫
           originalCartierCommonTargetStalkPointSections C hregular hdim w p hp j := by
   rw [cartierCommonComparison_composite]
   simp only [originalCartierCommonStalkTargetPoint,
@@ -257,35 +257,35 @@ private theorem cartierCommonPoint_composite :
 /-- The inclusion into the original extended common row and its top
 projection carry exactly the SAME original cycle. -/
 @[reassoc] private theorem cartierCommonTruncation_cycles :
-    cyclesMap (GZ.map j₁ι) c ≫ (serreMapExtendCyclesIso G DQ C.codimension).hom ≫
-      (serreEvaluationCyclesIso G (DQ.sc C.codimension)).hom =
-    (serreEvaluationCyclesIso G (J₁.sc c)).hom ≫
-      G.map (J₁.iCycles c ≫ topCycle) := by
-  apply (cancel_mono (G.map (DQ.iCycles C.codimension))).mp
+    cyclesMap ((GZ).map j₁ι) c ≫ (serreMapExtendCyclesIso G DQ C.codimension).hom ≫
+      (serreEvaluationCyclesIso G ((DQ).sc C.codimension)).hom =
+    (serreEvaluationCyclesIso G ((J₁).sc c)).hom ≫
+      (G).map ((J₁).iCycles c ≫ topCycle) := by
+  apply (cancel_mono ((G).map ((DQ).iCycles C.codimension))).mp
   simp only [Category.assoc,serreEvaluationCyclesIso_hom_i,
     serreMapExtendCyclesIso_hom_iCycles,cyclesMap_i_assoc,
-    Functor.mapHomologicalComplex_map_f,← G.map_comp,liftCycles_i,
+    Functor.mapHomologicalComplex_map_f,← (G).map_comp,liftCycles_i,
     serreNatTruncationTop,serreNatTruncationι,
     arithmeticCommonTwistSerreTruncationι,
     arithmeticCommonTwistSerreTruncation,arithmeticCommonTwistDualComplex]
-  rw [G.map_comp,← Category.assoc,serreEvaluationCyclesIso_hom_i_assoc]
+  rw [(G).map_comp,← Category.assoc,serreEvaluationCyclesIso_hom_i_assoc]
 
 /-- The accepted original top-homology projection, evaluated without an
 exactness hypothesis, agrees with the actual extended-row inclusion. -/
 private theorem cartierCommonTruncation_homology :
-    homologyMap (GZ.map p₁) c ≫
-      serreEvaluationHomologyComparison G (SS.X₂.sc c) ≫
-        G.map (singleObjHomologySelfIso (ComplexShape.up ℤ) c AS.X₂).hom =
-    homologyMap (GZ.map j₁ι) c ≫ toNat.hom ≫
-      serreEvaluationHomologyComparison G (DQ.sc C.codimension) ≫ G.map hTarget.hom := by
-  apply (cancel_epi ((GZ.obj J₁).homologyπ c)).mp
+    homologyMap ((GZ).map p₁) c ≫
+      serreEvaluationHomologyComparison G ((SS).X₂.sc c) ≫
+        (G).map (singleObjHomologySelfIso (ComplexShape.up ℤ) c (AS).X₂).hom =
+    homologyMap ((GZ).map j₁ι) c ≫ (toNat).hom ≫
+      serreEvaluationHomologyComparison G ((DQ).sc C.codimension) ≫ (G).map (hTarget).hom := by
+  apply (cancel_epi (((GZ).obj J₁).homologyπ c)).mp
   have hn := serreEvaluationHomologyComparison_naturality G
     ((shortComplexFunctor _ (ComplexShape.up ℤ) c).map p₁)
   rw [Category.assoc,hn,serreEvaluationHomologyComparison_projection_assoc]
-  simp only [← G.map_comp,Category.assoc]
-  have hp₁ : J₁.homologyπ c ≫ homologyMap p₁ c ≫
-      (singleObjHomologySelfIso (ComplexShape.up ℤ) c AS.X₂).hom =
-      J₁.iCycles c ≫ topCycle ≫ DQ.homologyπ C.codimension ≫ hTarget.hom := by
+  simp only [← (G).map_comp,Category.assoc]
+  have hp₁ : (J₁).homologyπ c ≫ homologyMap p₁ c ≫
+      (singleObjHomologySelfIso (ComplexShape.up ℤ) c (AS).X₂).hom =
+      (J₁).iCycles c ≫ topCycle ≫ (DQ).homologyπ C.codimension ≫ (hTarget).hom := by
     rw [homologyπ_naturality_assoc,homologyπ_singleObjHomologySelfIso_hom]
     simp only [singleObjCyclesSelfIso_hom,Category.assoc,cyclesMap_i_assoc,
       arithmeticCommonTwistSerreToSingle,HomologicalComplex.comp_f,
@@ -295,29 +295,29 @@ private theorem cartierCommonTruncation_homology :
   rw [homologyπ_naturality_assoc,serreMapExtendHomologyIso_projection_assoc,
     serreEvaluationHomologyComparison_projection_assoc,
     cartierCommonTruncation_cycles_assoc]
-  simp only [G.map_comp,Category.assoc]
+  simp only [(G).map_comp,Category.assoc]
 
 /-- The genuine supported quotient section is restriction of the original
 SI section; single-row homology and evaluation retain this same arrow. -/
 private theorem cartierSupportedSingle_restriction :
-    homologyMap (GZ.map SS.g) c ≫
+    homologyMap ((GZ).map (SS).g) c ≫
       originalCartierLocalizedSupportedPoint C hregular hdim w p hp j =
-    serreEvaluationHomologyComparison G (SS.X₂.sc c) ≫
-      G.map (singleObjHomologySelfIso (ComplexShape.up ℤ) c AS.X₂).hom ≫
+    serreEvaluationHomologyComparison G ((SS).X₂.sc c) ≫
+      (G).map (singleObjHomologySelfIso (ComplexShape.up ℤ) c (AS).X₂).hom ≫
         originalCartierCommonTargetStalkPointSections C hregular hdim w p hp j := by
   unfold originalCartierLocalizedSupportedPoint
   rw [← Category.assoc,serreEvaluationHomologyComparison_naturality,
-    Category.assoc,← G.map_comp]
-  change _ ≫ G.map (homologyMap ((single _ (ComplexShape.up ℤ) c).map AS.g) c ≫
-    (singleObjHomologySelfIso (ComplexShape.up ℤ) c AS.X₃).hom) ≫ _ = _
-  rw [singleObjHomologySelfIso_hom_naturality,G.map_comp,Category.assoc,
+    Category.assoc,← (G).map_comp]
+  change _ ≫ (G).map (homologyMap ((single _ (ComplexShape.up ℤ) c).map (AS).g) c ≫
+    (singleObjHomologySelfIso (ComplexShape.up ℤ) c (AS).X₃).hom) ≫ _ = _
+  rw [singleObjHomologySelfIso_hom_naturality,(G).map_comp,Category.assoc,
     originalCartierSupportedStalkPointSections_restriction]
 
 /-- The original integer/natural Hom coordinates cancel exactly, before
 any Ext generator or residue is mentioned. -/
 @[reassoc] private theorem cartierCommonCoordinates_cancel :
-    homologyMap eQ.hom c ≫
-      originalCartierCommonHomologyToStalk C hregular hdim w p hp j = toNat.hom := by
+    homologyMap (eQ).hom c ≫
+      originalCartierCommonHomologyToStalk C hregular hdim w p hp j = (toNat).hom := by
   simp only [Iso.trans_hom,homologyMap_comp,originalCartierCommonHomologyToStalk,
     originalCartierCommonStalkHomIsoZ,Category.assoc,
     extendHomologyIso_hom_naturality,homologyMapIso_hom,
@@ -325,9 +325,9 @@ any Ext generator or residue is mentioned. -/
 
 /-- Exact supported-point readback on every common truncated class. -/
 private theorem cartierSupportedTruncation_point :
-    homologyMap (GZ.map p₁) c ≫ homologyMap (GZ.map SS.g) c ≫
+    homologyMap ((GZ).map p₁) c ≫ homologyMap ((GZ).map (SS).g) c ≫
       originalCartierLocalizedSupportedPoint C hregular hdim w p hp j =
-    homologyMap (GZ.map j₁ι) c ≫ homologyMap eQ.hom c ≫
+    homologyMap ((GZ).map j₁ι) c ≫ homologyMap (eQ).hom c ≫
       originalCartierCommonHomologyToStalk C hregular hdim w p hp j ≫
         originalCartierCommonStalkTargetPoint C hregular hdim w p hp j := by
   rw [cartierSupportedSingle_restriction,← Category.assoc,
@@ -338,24 +338,24 @@ private theorem cartierSupportedTruncation_point :
 /-- The canonical local quotient of the ORIGINAL Hom cone, on the original
 common summand, is the original S6 target-point map. No supplied normalization
 square and no choice of a class representative occurs in the statement. -/
-theorem originalCartierLocalizedSupportedPoint_inr (y : DQH.homology c) :
+theorem originalCartierLocalizedSupportedPoint_inr (y : (DQH).homology c) :
     originalCartierLocalizedSupportedPoint C hregular hdim w p hp j
       (localQ (homologyMap (mappingCone.inr dR) c y)) =
     originalCartierCommonStalkTargetPoint C hregular hdim w p hp j
       (originalCartierCommonHomologyToStalk C hregular hdim w p hp j y) := by
-  let a := originalCartierDualSheafTruncationArrow C E.ι E.cartier
+  let a := originalCartierDualSheafTruncationArrow C (E).ι (E).cartier
     (locallyRankOne_unit C.X)
   let localLeft := originalCartierLocalizedDualLeftRoof C hregular hdim w p hp j
   let localCoord := originalCartierLocalizedFullConeCoordinates C hregular hdim w p hp j
-  let t := homologyMap (GZ.map j₁ι) c ≫ homologyMap eQ.hom c
+  let t := homologyMap ((GZ).map j₁ι) c ≫ homologyMap (eQ).hom c
   letI := arithmeticCommonTwistSerreTruncationι_affine_quasiIso C I O
-    E.cartier (locallyRankOne_unit C.X) (immersionIdealInclusion E.ι)
+    (E).cartier (locallyRankOne_unit C.X) (immersionIdealInclusion (E).ι)
     V₀ (standardOpen_isAffine (𝓞 K) C.dimension i₀) i₀ le_rfl
-  letI : QuasiIso (GZ.map j₁ι) := inferInstance
+  letI : QuasiIso ((GZ).map j₁ι) := inferInstance
   letI : IsIso t := inferInstance
   obtain ⟨x,hx⟩ := (ModuleCat.epi_iff_surjective t).mp inferInstance y
   rw [← hx]
-  have hinr : homologyMap (mappingCone.inr (GZ.map a)) c ≫
+  have hinr : homologyMap (mappingCone.inr ((GZ).map a)) c ≫
       homologyMap localLeft c ≫ homologyMap localCoord c =
       t ≫ homologyMap (mappingCone.inr dR) c := by
     rw [← homologyMap_comp,← homologyMap_comp]

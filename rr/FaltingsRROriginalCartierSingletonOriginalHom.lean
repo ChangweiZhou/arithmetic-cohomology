@@ -39,8 +39,8 @@ local notation "hO" => locallyRankOne_unit C.X
 local notation "GX" => arithmeticSerrePushforward C₀ O hO
 local notation "GI" => arithmeticSerrePushforward C₀ (immersionIdealSheaf E.ι) E.cartier
 local notation "uI" => (Scheme.Modules.pushforward C.embedding).map (immersionIdealInclusion E.ι)
-local instance : GX.IsFinitePresentation := s3bArithmeticSource_isFinitePresentation C O hO
-local instance : GI.IsFinitePresentation := s3bArithmeticSource_isFinitePresentation C _ E.cartier
+local instance : (GX).IsFinitePresentation := s3bArithmeticSource_isFinitePresentation C O hO
+local instance : (GI).IsFinitePresentation := s3bArithmeticSource_isFinitePresentation C _ E.cartier
 attribute [local instance] coordinateAlgebra
 local instance : Algebra K ℂ := σ.toAlgebra
 local instance : Algebra R ℂ := (σ.comp (algebraMap R K)).toAlgebra
@@ -70,7 +70,7 @@ local notation "rankK" m => (originalHomData% originalPointEquationRank) C m
 local notation "indexK" m => (originalHomData% originalPointEquationIndex) C m
 local notation "e" => (originalHomData% originalPointLaurentTopExponent) C E σ k
 
-private def originalCommonSingletonRange (m : ℕ) (x : GQ.X (m:ℤ))
+private def originalCommonSingletonRange (m : ℕ) (x : (GQ).X (m:ℤ))
     (a : Fin (rankQ m)) : Aᵢ :=
   ⟨toLaurentAlg (x.val (m:ℤ) a {i}),
     (originalHomAug% originalPointTotalLaurent_mem_range) C E σ k _
@@ -80,7 +80,7 @@ private def originalCommonSingletonRange (m : ℕ) (x : GQ.X (m:ℤ))
 
 /-- Additivity on the same original common total term, before taking cycles. -/
 theorem originalCartierCommonDualSingletonCoefficient_add (m : ℕ)
-    (x y : GQ.X (m:ℤ)) (a : Fin (rankQ m)) :
+    (x y : (GQ).X (m:ℤ)) (a : Fin (rankQ m)) :
     originalCartierCommonDualSingletonCoefficient C E σ k m (x+y) a =
       originalCartierCommonDualSingletonCoefficient C E σ k m x a +
       originalCartierCommonDualSingletonCoefficient C E σ k m y a := by
@@ -91,7 +91,7 @@ theorem originalCartierCommonDualSingletonCoefficient_add (m : ℕ)
 /-- The coefficient scalar is the original constant polynomial, not point
 or residue evaluation. -/
 theorem originalCartierCommonDualSingletonCoefficient_smul (m : ℕ)
-    (z : ℂ) (x : GQ.X (m:ℤ)) (a : Fin (rankQ m)) :
+    (z : ℂ) (x : (GQ).X (m:ℤ)) (a : Fin (rankQ m)) :
     originalCartierCommonDualSingletonCoefficient C E σ k m (z • x) a =
       MvPolynomial.C z * originalCartierCommonDualSingletonCoefficient C E σ k m x a := by
   let zᵢ : Aᵢ := ⟨polyToL ℂ N (MvPolynomial.C z),
@@ -109,7 +109,7 @@ theorem originalCartierCommonDualSingletonCoefficient_smul (m : ℕ)
     MvPolynomial.eval₂Hom_C] using congrArg
       (fun t => t * Dᵢ (originalCommonSingletonRange C E σ k m x a)) hd
 
-private def originalUnitSingletonRange (m : ℕ) (x : GP.X (m:ℤ))
+private def originalUnitSingletonRange (m : ℕ) (x : (GP).X (m:ℤ))
     (a : Fin (rankP m)) : Aᵢ :=
   ⟨toLaurentAlg (x.val (m:ℤ) a {i}),
     (originalHomAug% originalPointTotalLaurent_mem_range) C E σ k _
@@ -119,11 +119,11 @@ private def originalUnitSingletonRange (m : ℕ) (x : GP.X (m:ℤ))
 
 /-- Unsigned original unit q=0 singleton coefficient on every total cochain. -/
 def originalCartierUnitDualSingletonCoefficient (m : ℕ)
-    (x : GP.X (m:ℤ)) (a : Fin (rankP m)) : T :=
+    (x : (GP).X (m:ℤ)) (a : Fin (rankP m)) : T :=
   Dᵢ (originalUnitSingletonRange C E σ k m x a)
 
 theorem originalCartierUnitDualSingletonCoefficient_add (m : ℕ)
-    (x y : GP.X (m:ℤ)) (a : Fin (rankP m)) :
+    (x y : (GP).X (m:ℤ)) (a : Fin (rankP m)) :
     originalCartierUnitDualSingletonCoefficient C E σ k m (x+y) a =
       originalCartierUnitDualSingletonCoefficient C E σ k m x a +
       originalCartierUnitDualSingletonCoefficient C E σ k m y a := by
@@ -132,7 +132,7 @@ theorem originalCartierUnitDualSingletonCoefficient_add (m : ℕ)
   exact map_add Dᵢ _ _
 
 theorem originalCartierUnitDualSingletonCoefficient_smul (m : ℕ)
-    (z : ℂ) (x : GP.X (m:ℤ)) (a : Fin (rankP m)) :
+    (z : ℂ) (x : (GP).X (m:ℤ)) (a : Fin (rankP m)) :
     originalCartierUnitDualSingletonCoefficient C E σ k m (z • x) a =
       MvPolynomial.C z * originalCartierUnitDualSingletonCoefficient C E σ k m x a := by
   let zᵢ : Aᵢ := ⟨polyToL ℂ N (MvPolynomial.C z),
@@ -152,7 +152,7 @@ theorem originalCartierUnitDualSingletonCoefficient_smul (m : ℕ)
 
 /-- This is only the original codimension transport. Its underlying Amb is
 literally originalPointCartierTotalPrimitive, with no scalar or boundary. -/
-def originalCartierCommonTotalPrimitiveAtCodimension : GQ.X (c:ℤ) :=
+def originalCartierCommonTotalPrimitiveAtCodimension : (GQ).X (c:ℤ) :=
   ⟨(originalHomData% originalPointCartierTotalPrimitive) C E σ k,by
     have hc : (N:ℤ)-1 = (c:ℤ) := by have := C.codimension_add_one; omega
     simpa only [hc] using

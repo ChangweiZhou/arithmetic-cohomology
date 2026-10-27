@@ -72,7 +72,7 @@ variable
   (p : (greenResidueLines% actualRRPrime) (C.toProjectiveFlatRelativeCurve))
   (hp : (C.f p.1).asIdeal = ⊥)
 local notation "E" => (greenResidueLines% actualRRHorizontalCartier) C₀ hregular hdim p hp
-local instance : IsIntegral E.D := (greenResidueLines% actualRRPrimeClosure_isIntegral) C₀ p
+local instance : IsIntegral (E).D := (greenResidueLines% actualRRPrimeClosure_isIntegral) C₀ p
 local notation "I" => (greenResidueLines% actualRRPrimeNegative) C₀ p
 local notation "Pp" => (greenResidueLines% actualRRPrimePositive) C₀ hregular hdim p
 local notation "hPp" => (greenResidueLines% actualRRPrimePositive_locallyRankOne) C₀ hregular hdim p
@@ -106,7 +106,7 @@ variable (W : (complexFibre (C.toProjectiveFlatRelativeCurve) w.embedding).Opens
   (hqW : Set.range (q[j]).val ⊆ (W : Set (complexFibre (C.toProjectiveFlatRelativeCurve) w.embedding)))
 
 
-local notation "B" => Pσ.presheaf.stalk (iσ xj)
+local notation "B" => (Pσ).presheaf.stalk (iσ xj)
 local notation "f" => actualRRFrozenOriginalStalkEquationsAt C hregular hdim w p hp j k hk
 local notation "t" => actualRRFrozenGreenAmbientStalkLift
   C hregular hdim hSmooth w P A hConnected p hp j W hWG hqW
@@ -140,9 +140,9 @@ local notation "A[" hW "]" => actualRRFrozenPointEquationMatrixAt
 
 
 open CategoryTheory.Limits
-local notation "R" => Xσ.presheaf.stalk xj
-local notation "ρ" => (iσ.stalkMap xj).hom
-local instance : Algebra B R := ρ.toAlgebra
+local notation "R" => (Xσ).presheaf.stalk xj
+local notation "ρ" => ((iσ).stalkMap xj).hom
+local instance : Algebra B R := (ρ).toAlgebra
 local notation "Res" => ModuleCat.restrictScalars ρ
 local notation "J" => RingHom.ker ρ
 local notation "hf" => actualRRFrozenOriginalStalkEquationsAt_regular
@@ -165,8 +165,8 @@ local notation "qπ" => (q[j]).val ≫ complexFibreι C₀ w.embedding
 local notation "N" => arithmeticNormalDeterminant C
 local notation "O" => arithmeticAmbientCanonical C
 local notation "ω" => omegaAdj C
-local notation "Iinv" => lineInverse (immersionIdealSheaf E.ι) E.cartier
-local notation "SI" => arithmeticSerreTarget C (immersionIdealSheaf E.ι) E.cartier
+local notation "Iinv" => lineInverse (immersionIdealSheaf (E).ι) (E).cartier
+local notation "SI" => arithmeticSerreTarget C (immersionIdealSheaf (E).ι) (E).cartier
 local notation "Fibre[" M "]" => GeometricComplexPointFibre (complexLine C₀ w.embedding M) (q[j]).val
 
 
@@ -184,10 +184,10 @@ theorem actualRRFrozenSerreInverse_evaluation_square :
     sheafTensorMap (𝟙 I) (actualRRHorizontalInverseFixedPositiveIso
       C hregular hdim p hp).hom ≫
         ((greenResidueLines% actualRRPrimeNegativePositiveIso) C₀ hregular hdim p).hom =
-      (lineInverseEvaluation I E.cartier).hom := by
+      (lineInverseEvaluation I (E).cartier).hom := by
   apply sheafTensorSection_hom_ext
   intro U x y
-  let c := commonFrames I I E.cartier E.cartier
+  let c := commonFrames I I (E).cartier (E).cartier
   let H := SheafOfModules.unit C.X.ringCatSheaf
   refine TopCat.Sheaf.eq_of_locally_eq' ⟨H.presheaf,H.isSheaf⟩
     (fun a => U ⊓ c.U a) U (fun _ => homOfLE inf_le_left) ?_ _ _ (fun a => ?_)
@@ -218,10 +218,10 @@ original point, through the original two pullbacks and canonical Gamma unit. -/
 def actualRRFrozenSerreInversePointEvaluation :
     (Fibre[I] ⊗[ℂ] Fibre[Iinv]) ≃ₗ[ℂ] ℂ :=
   ((greenResidueTensor% actualRRArithmeticTensorFibreEquiv)
-    C₀ w.embedding (q[j]) I Iinv E.cartier
-    (lineInverse_locallyRankOne I E.cartier) eI eJ).symm.trans
-      ((Γp.mapIso (Q.mapIso
-        ((PB).mapIso (lineInverseEvaluation I E.cartier) ≪≫
+    C₀ w.embedding (q[j]) I Iinv (E).cartier
+    (lineInverse_locallyRankOne I (E).cartier) eI eJ).symm.trans
+      (((Γp).mapIso ((Q).mapIso
+        ((PB).mapIso (lineInverseEvaluation I (E).cartier) ≪≫
           pullbackUnitIso (complexFibreι C₀ w.embedding)) ≪≫
         pullbackUnitIso (q[j]).val) ≪≫ geometricComplexUnitFibreIso).toLinearEquiv)
 
@@ -233,32 +233,32 @@ theorem actualRRFrozenSerreInversePointEvaluation_fixed
       C hregular hdim hSmooth w P A hConnected p hp j (x ⊗ₜ[ℂ] y) =
     (greenResidueTensor% actualRRPrimePointEvaluation)
       C₀ w.embedding (q[j]) hregular hdim p eI eP
-      (x ⊗ₜ[ℂ] (Γp.map (Q.map (PB.map eInv.hom))) y) := by
+      (x ⊗ₜ[ℂ] ((Γp).map ((Q).map ((PB).map (eInv).hom))) y) := by
   let eT := (greenResidueTensor% actualRRArithmeticTensorFibreEquiv)
-    C₀ w.embedding (q[j]) I Iinv E.cartier
-      (lineInverse_locallyRankOne I E.cartier) eI eJ
+    C₀ w.embedding (q[j]) I Iinv (E).cartier
+      (lineInverse_locallyRankOne I (E).cartier) eI eJ
   let eT' := (greenResidueTensor% actualRRArithmeticTensorFibreEquiv)
-    C₀ w.embedding (q[j]) I Pp E.cartier hPp eI eP
+    C₀ w.embedding (q[j]) I Pp (E).cartier hPp eI eP
   have ht := inverseTransport% frozenArithmeticTensor_natural
-    C₀ w.embedding (q[j]) I Iinv I Pp E.cartier
-      (lineInverse_locallyRankOne I E.cartier) E.cartier hPp
-      eI eJ eI eP (𝟙 I) eInv.hom (eT.symm (x ⊗ₜ[ℂ] y))
-  have ht' : eT'.symm (x ⊗ₜ[ℂ] (Γp.map (Q.map (PB.map eInv.hom))) y) =
-      (Γp.map (Q.map (PB.map (sheafTensorMap (𝟙 I) eInv.hom))))
+    C₀ w.embedding (q[j]) I Iinv I Pp (E).cartier
+      (lineInverse_locallyRankOne I (E).cartier) (E).cartier hPp
+      eI eJ eI eP (𝟙 I) (eInv).hom (eT.symm (x ⊗ₜ[ℂ] y))
+  have ht' : eT'.symm (x ⊗ₜ[ℂ] ((Γp).map ((Q).map ((PB).map (eInv).hom))) y) =
+      ((Γp).map ((Q).map ((PB).map (sheafTensorMap (𝟙 I) (eInv).hom))))
         (eT.symm (x ⊗ₜ[ℂ] y)) := by
     apply eT'.injective
     simpa only [LinearEquiv.apply_symm_apply, Functor.map_id,
       ModuleCat.hom_id, TensorProduct.map_tmul, LinearMap.id_apply] using ht.symm
-  have hs := congrArg (fun f => Γp.map (Q.map (PB.map f)))
+  have hs := congrArg (fun f => (Γp).map ((Q).map ((PB).map f)))
     (actualRRFrozenSerreInverse_evaluation_square C hregular hdim p hp)
   simp only [Functor.map_comp] at hs
-  change _ = _ (eT'.symm (x ⊗ₜ[ℂ] (Γp.map (Q.map (PB.map eInv.hom))) y))
+  change _ = _ (eT'.symm (x ⊗ₜ[ℂ] ((Γp).map ((Q).map ((PB).map (eInv).hom))) y))
   rw [ht']
   simpa only [actualRRFrozenSerreInversePointEvaluation,
     greenResidueTensor% actualRRPrimePointEvaluation, LinearEquiv.trans_apply,
     Iso.toLinearEquiv_apply, Iso.trans_hom, Functor.mapIso_hom,
     Functor.map_comp, ModuleCat.comp_apply] using
-      congrArg (fun f => ((Γp.mapIso (Q.mapIso
+      congrArg (fun f => (((Γp).mapIso ((Q).mapIso
           (pullbackUnitIso (complexFibreι C₀ w.embedding)) ≪≫
             pullbackUnitIso (q[j]).val) ≪≫ geometricComplexUnitFibreIso).hom)
         (f (eT.symm (x ⊗ₜ[ℂ] y)))) hs.symm
@@ -322,13 +322,13 @@ private theorem frozenPointOfStalkFrame_section {Y : Scheme.{0}}
     ((Scheme.Modules.pullback s).obj M)
   let ept := (Scheme.Modules.pullbackComp r₀ s).symm.app M ≪≫
     (Scheme.Modules.pullback r₀).mapIso e ≪≫ pullbackUnitIso r₀
-  have hc := congrArg (fun f => f.app U a) (originalPullbackComp_unit r₀ s M)
+  have hc := congrArg (fun f => (f).app U a) (originalPullbackComp_unit r₀ s M)
   have hn := pullbackUnit_naturality r₀ e.hom (s ⁻¹ᵁ U) (ηs.app U a)
   have hu : (pullbackUnitIso r₀).hom.app (r₀ ⁻¹ᵁ (s ⁻¹ᵁ U))
       (((Scheme.Modules.pullbackPushforwardAdjunction r₀).unit.app
         (SheafOfModules.unit (Spec R₀).ringCatSheaf)).app (s ⁻¹ᵁ U) 1) =
       r₀.app (s ⁻¹ᵁ U) 1 := by
-    exact congrArg (fun f => f.app (s ⁻¹ᵁ U)
+    exact congrArg (fun f => (f).app (s ⁻¹ᵁ U)
       (1 : Γ(Spec R₀,s ⁻¹ᵁ U)))
       (SheafOfModules.pullbackPushforwardAdjunction_homEquiv_pullbackObjUnitToUnit
         r₀.toRingCatSheafHom)
@@ -361,23 +361,23 @@ private theorem frozenPointOfStalkFrame_section {Y : Scheme.{0}}
       from hn']
   rw [hpre, map_one, geometricComplexUnitFibreIso_hom_apply, map_one]
 
-local notation "s" => Xσ.fromSpecStalk xj
+local notation "s" => (Xσ).fromSpecStalk xj
 local notation "εR" => Scheme.stalkClosedPointTo (q[j]).val
 local notation "rR" => Spec.map εR
 local notation "Jp" => (q[j]).val.ker
 local notation "vW" => W.fromSpecStalkOfMem xj (hqW ⟨_,rfl⟩)
-local notation "tW" => Xσ.presheaf.map (homOfLE hWG).op (dG).2.2.1
+local notation "tW" => (Xσ).presheaf.map (homOfLE hWG).op (dG).2.2.1
 local notation "eG" => actualRRFrozenCartierIdealPullbackFrame
   C hregular hdim hSmooth w P A hConnected p hp j W hWG hqW hW
 
 /-- The point frame is literally the point pullback of the frame used for
 the Data36 source coefficient, not a newly selected point frame. -/
 def actualRRFrozenSerreIdealStalkPointFrame :
-    GeometricComplexPointFibre Jp.toModules (q[j]).val ≃ₗ[ℂ] ℂ :=
-  (Γp.mapIso
+    GeometricComplexPointFibre (Jp).toModules (q[j]).val ≃ₗ[ℂ] ℂ :=
+  ((Γp).mapIso
     ((Scheme.Modules.pullbackCongr
-      (Scheme.Spec_stalkClosedPointTo_fromSpecStalk (q[j]).val).symm).app Jp.toModules ≪≫
-      (Scheme.Modules.pullbackComp rR s).symm.app Jp.toModules ≪≫
+      (Scheme.Spec_stalkClosedPointTo_fromSpecStalk (q[j]).val).symm).app (Jp).toModules ≪≫
+      (Scheme.Modules.pullbackComp rR s).symm.app (Jp).toModules ≪≫
       (Scheme.Modules.pullback rR).mapIso eG ≪≫ pullbackUnitIso rR) ≪≫
     geometricComplexUnitFibreIso).toLinearEquiv
 
@@ -387,23 +387,23 @@ zero at the point; that zero is never mistaken for this ideal-fibre vector. -/
 theorem actualRRFrozenSerreIdealStalkPointFrame_section :
     actualRRFrozenSerreIdealStalkPointFrame
       C hregular hdim hSmooth w P A hConnected p hp j W hWG hqW hW
-      (geometricComplexPointSection Jp.toModules (q[j]).val W hqW
-        (Jp.regularEquationSection ⟨W,hW⟩ tW
+      (geometricComplexPointSection (Jp).toModules (q[j]).val W hqW
+        ((Jp).regularEquationSection ⟨W,hW⟩ tW
           (actualRRCanonicalFrozenGreenEquation_ideal
             C hregular hdim hSmooth w P A hConnected p hp j W hW hWG))) = 1 := by
-  let a := Jp.regularEquationSection ⟨W,hW⟩ tW
+  let a := (Jp).regularEquationSection ⟨W,hW⟩ tW
     (actualRRCanonicalFrozenGreenEquation_ideal
       C hregular hdim hSmooth w P A hConnected p hp j W hW hWG)
-  have ha := Jp.isFrameOn_regularEquationSection ⟨W,hW⟩
+  have ha := (Jp).isFrameOn_regularEquationSection ⟨W,hW⟩
     (actualRRCanonicalFrozenGreenEquation_regular
       C hregular hdim hSmooth w P A hConnected p hp j W hW hWG)
     (actualRRCanonicalFrozenGreenEquation_ideal
       C hregular hdim hSmooth w P A hConnected p hp j W hW hWG)
-  have hs := frozenStalkFrame_section Jp.toModules s W vW
+  have hs := frozenStalkFrame_section (Jp).toModules s W vW
     (W.fromSpecStalkOfMem_ι xj (hqW ⟨_,rfl⟩)) a ha
-  change eG.hom.app (s ⁻¹ᵁ W)
-    (((Scheme.Modules.pullbackPushforwardAdjunction s).unit.app Jp.toModules).app W a) = 1 at hs
-  exact frozenPointOfStalkFrame_section Jp.toModules R s rR (q[j]).val
+  change (eG).hom.app (s ⁻¹ᵁ W)
+    (((Scheme.Modules.pullbackPushforwardAdjunction s).unit.app (Jp).toModules).app W a) = 1 at hs
+  exact frozenPointOfStalkFrame_section (Jp).toModules R s rR (q[j]).val
     (Scheme.Spec_stalkClosedPointTo_fromSpecStalk (q[j]).val) eG W hqW a hs
 
 /-- Genuine arithmetic ideal vector obtained from the inverse of the

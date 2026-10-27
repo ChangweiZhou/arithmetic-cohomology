@@ -26,18 +26,18 @@ local notation "xs" => (conePair% cartierConeSecond) f
 local notation "zf" => (conePair% cartierDualConeFirst) f
 local notation "zs" => (conePair% cartierDualConeSecond) f
 
-private theorem cartierPrimal_cycle_components (x : CP.X 0) (hx : CP.d 0 1 x = 0) :
-    TQ.d 1 2 (xf x) = 0 ∧ f.primalTotalMap.f 1 (xf x) + TP.d 0 1 (xs x) = 0 := by
+private theorem cartierPrimal_cycle_components (x : (CP).X 0) (hx : (CP).d 0 1 x = 0) :
+    (TQ).d 1 2 (xf x) = 0 ∧ f.primalTotalMap.f 1 (xf x) + (TP).d 0 1 (xs x) = 0 := by
   have h1 := congrArg (fun g => g x) (mappingCone.d_fst_v f.primalTotalMap 0 1 2 rfl rfl)
   have h2 := congrArg (fun g => g x) (mappingCone.d_snd_v f.primalTotalMap 0 1 rfl)
   simp only [ModuleCat.comp_apply, ModuleCat.neg_apply, ModuleCat.add_apply,
     hx, map_zero, map_neg] at h1 h2
   exact ⟨neg_eq_zero.mp h1.symm, h2.symm⟩
 
-private theorem cartierDual_cycle_components (z : CD.X ((N : ℤ)-1))
-    (hz : CD.d ((N : ℤ)-1) N z = 0) :
-    GP.d N (N+1) (zf z) = 0 ∧
-      f.dualTotalMap.f N (zf z) + GQ.d ((N : ℤ)-1) N (zs z) = 0 := by
+private theorem cartierDual_cycle_components (z : (CD).X ((N : ℤ)-1))
+    (hz : (CD).d ((N : ℤ)-1) N z = 0) :
+    (GP).d N (N+1) (zf z) = 0 ∧
+      f.dualTotalMap.f N (zf z) + (GQ).d ((N : ℤ)-1) N (zs z) = 0 := by
   have h1 := congrArg (fun g => g z)
     (mappingCone.d_fst_v f.dualTotalMap ((N : ℤ)-1) N (N+1) (by omega) rfl)
   have h2 := congrArg (fun g => g z)
@@ -95,8 +95,8 @@ private theorem cartierTau_upper (P : PolyData R N)
     Int.negOnePow_zero, Units.val_one, one_smul] using h
 
 private theorem cartierConeRaw_leftBoundary
-    (z : CD.X ((N : ℤ)-2)) (x : CP.X 0) (hx : CP.d 0 1 x = 0) :
-    raw (CD.d ((N : ℤ)-2) ((N : ℤ)-1) z) x = 0 := by
+    (z : (CD).X ((N : ℤ)-2)) (x : (CP).X 0) (hx : (CP).d 0 1 x = 0) :
+    raw ((CD).d ((N : ℤ)-2) ((N : ℤ)-1) z) x = 0 := by
   let u := (mappingCone.fst f.dualTotalMap).1.v ((N : ℤ)-2) ((N : ℤ)-1) (by omega) z
   let v := (mappingCone.snd f.dualTotalMap).v ((N : ℤ)-2) ((N : ℤ)-2) (by omega) z
   obtain ⟨ha, hb⟩ := cartierPrimal_cycle_components f x hx
@@ -104,17 +104,17 @@ private theorem cartierConeRaw_leftBoundary
     ((N : ℤ)-2) ((N : ℤ)-1) N (by omega) (by omega))
   have h2 := congrArg (fun g => g z) (mappingCone.d_snd_v f.dualTotalMap
     ((N : ℤ)-2) ((N : ℤ)-1) (by omega))
-  change zf (CD.d _ _ z) = -(GP.d ((N : ℤ)-1) N u) at h1
-  change zs (CD.d _ _ z) = f.dualTotalMap.f ((N : ℤ)-1) u +
-    GQ.d ((N : ℤ)-2) ((N : ℤ)-1) v at h2
+  change zf ((CD).d _ _ z) = -((GP).d ((N : ℤ)-1) N u) at h1
+  change zs ((CD).d _ _ z) = f.dualTotalMap.f ((N : ℤ)-1) u +
+    (GQ).d ((N : ℤ)-2) ((N : ℤ)-1) v at h2
   have ha' := congrArg Subtype.val ha
   have hb' := congrArg Subtype.val hb
   simp only [GradedCx.complex_d_apply, if_pos (show (1 : ℤ)+1=2 by rfl),
     Submodule.coe_zero] at ha'
   simp only [GradedCx.complex_d_apply, if_pos (show (0 : ℤ)+1=1 by rfl),
     Submodule.coe_add, Submodule.coe_zero] at hb'
-  change localTotPairing P N (zf (CD.d _ _ z)).val (xs x).val +
-    localTotPairing Q ((N : ℤ)-1) (zs (CD.d _ _ z)).val (xf x).val = 0
+  change localTotPairing P N (zf ((CD).d _ _ z)).val (xs x).val +
+    localTotPairing Q ((N : ℤ)-1) (zs ((CD).d _ _ z)).val (xf x).val = 0
   rw [h1,h2]
   simp only [Submodule.coe_neg, Submodule.coe_add, map_add, map_neg,
     LinearMap.add_apply, LinearMap.neg_apply, GradedCx.complex_d_apply,
@@ -132,8 +132,8 @@ private theorem cartierConeRaw_leftBoundary
   rw [hb'',map_zero]
 
 private theorem cartierConeRaw_rightBoundary
-    (z : CD.X ((N : ℤ)-1)) (hz : CD.d ((N : ℤ)-1) N z = 0)
-    (x : CP.X (-1)) : raw z (CP.d (-1) 0 x) = 0 := by
+    (z : (CD).X ((N : ℤ)-1)) (hz : (CD).d ((N : ℤ)-1) N z = 0)
+    (x : (CP).X (-1)) : raw z ((CP).d (-1) 0 x) = 0 := by
   let a := (mappingCone.fst f.primalTotalMap).1.v (-1) 0 (by omega) x
   let b := (mappingCone.snd f.primalTotalMap).v (-1) (-1) (by omega) x
   obtain ⟨hu,hv⟩ := cartierDual_cycle_components f z hz
@@ -141,8 +141,8 @@ private theorem cartierConeRaw_rightBoundary
     (mappingCone.d_fst_v f.primalTotalMap (-1) 0 1 (by omega) rfl)
   have h2 := congrArg (fun g => g x)
     (mappingCone.d_snd_v f.primalTotalMap (-1) 0 (by omega))
-  change xf (CP.d _ _ x) = -(TQ.d 0 1 a) at h1
-  change xs (CP.d _ _ x) = f.primalTotalMap.f 0 a + TP.d (-1) 0 b at h2
+  change xf ((CP).d _ _ x) = -((TQ).d 0 1 a) at h1
+  change xs ((CP).d _ _ x) = f.primalTotalMap.f 0 a + (TP).d (-1) 0 b at h2
   have hu' := congrArg Subtype.val hu
   have hv' := congrArg Subtype.val hv
   simp only [GradedCx.complex_d_apply, if_pos rfl, Submodule.coe_zero] at hu'
@@ -151,8 +151,8 @@ private theorem cartierConeRaw_rightBoundary
   have hp := cartierTau_upper P (zf z) b
   rw [hu',map_zero,LinearMap.zero_apply] at hp
   have hq := cartierTau_middle Q (zs z) a
-  change localTotPairing P N (zf z).val (xs (CP.d _ _ x)).val +
-    localTotPairing Q ((N : ℤ)-1) (zs z).val (xf (CP.d _ _ x)).val = 0
+  change localTotPairing P N (zf z).val (xs ((CP).d _ _ x)).val +
+    localTotPairing Q ((N : ℤ)-1) (zs z).val (xf ((CP).d _ _ x)).val = 0
   rw [h1,h2]
   simp only [Submodule.coe_neg, Submodule.coe_add, map_add, map_neg,
     GradedCx.complex_d_apply, if_pos (show (0 : ℤ)+1=1 by rfl),
@@ -164,10 +164,10 @@ private theorem cartierConeRaw_rightBoundary
 /-- Explicit quotient descent uses the usual actual kernel/range homology,
 not chosen complements or a new cohomology model. -/
 private def cartierConeQuotientPairing :
-    (CD.sc' ((N : ℤ)-2) ((N : ℤ)-1) N).moduleCatLeftHomologyData.H →ₗ[R]
-      Module.Dual R ((CP.sc' (-1) 0 1).moduleCatLeftHomologyData.H) := by
-  let SD := CD.sc' ((N : ℤ)-2) ((N : ℤ)-1) N
-  let SP := CP.sc' (-1) 0 1
+    ((CD).sc' ((N : ℤ)-2) ((N : ℤ)-1) N).moduleCatLeftHomologyData.H →ₗ[R]
+      Module.Dual R (((CP).sc' (-1) 0 1).moduleCatLeftHomologyData.H) := by
+  let SD := (CD).sc' ((N : ℤ)-2) ((N : ℤ)-1) N
+  let SP := (CP).sc' (-1) 0 1
   let onCycles : SD.moduleCatLeftHomologyData.K →ₗ[R]
       Module.Dual R SP.moduleCatLeftHomologyData.K :=
     LinearMap.mk₂ R (fun z x => -raw z.val x.val)
@@ -179,7 +179,7 @@ private def cartierConeQuotientPairing :
       Module.Dual R SP.moduleCatLeftHomologyData.H :=
     { toFun := fun z => (LinearMap.range SP.moduleCatToCycles).liftQ (onCycles z) (by
         rintro x ⟨b,rfl⟩
-        change -raw z.val (CP.d (-1) 0 b) = 0
+        change -raw z.val ((CP).d (-1) 0 b) = 0
         rw [cartierConeRaw_rightBoundary f z.val z.property,neg_zero])
       map_add' := by
         intro z z'; ext x; refine Submodule.Quotient.induction_on x ?_; intro x
@@ -195,34 +195,34 @@ private def cartierConeQuotientPairing :
     intro x
     refine Submodule.Quotient.induction_on x ?_
     intro x
-    change -raw (CD.d ((N : ℤ)-2) ((N : ℤ)-1) a) x.val = 0
+    change -raw ((CD).d ((N : ℤ)-2) ((N : ℤ)-1) a) x.val = 0
     rw [cartierConeRaw_leftBoundary f a x.val x.property,neg_zero])
 
 private def cartierPrimalHomologyCoordinates :
-    CP.homology 0 ≃ₗ[R] (CP.sc' (-1) 0 1).moduleCatLeftHomologyData.H :=
-  ((ShortComplex.homologyMapIso (CP.isoSc' (-1) 0 1 (by simp) (by simp))) ≪≫
-    (CP.sc' (-1) 0 1).moduleCatHomologyIso).toLinearEquiv
+    (CP).homology 0 ≃ₗ[R] ((CP).sc' (-1) 0 1).moduleCatLeftHomologyData.H :=
+  ((ShortComplex.homologyMapIso ((CP).isoSc' (-1) 0 1 (by simp) (by simp))) ≪≫
+    ((CP).sc' (-1) 0 1).moduleCatHomologyIso).toLinearEquiv
 private def cartierDualHomologyCoordinates :
-    CD.homology ((N : ℤ)-1) ≃ₗ[R]
-      (CD.sc' ((N : ℤ)-2) ((N : ℤ)-1) N).moduleCatLeftHomologyData.H :=
+    (CD).homology ((N : ℤ)-1) ≃ₗ[R]
+      ((CD).sc' ((N : ℤ)-2) ((N : ℤ)-1) N).moduleCatLeftHomologyData.H :=
   ((ShortComplex.homologyMapIso
-    (CD.isoSc' ((N : ℤ)-2) ((N : ℤ)-1) N (by simp; omega) (by simp))) ≪≫
-      (CD.sc' ((N : ℤ)-2) ((N : ℤ)-1) N).moduleCatHomologyIso).toLinearEquiv
+    ((CD).isoSc' ((N : ℤ)-2) ((N : ℤ)-1) N (by simp; omega) (by simp))) ≪≫
+      ((CD).sc' ((N : ℤ)-2) ((N : ℤ)-1) N).moduleCatHomologyIso).toLinearEquiv
 private def cartierConeHomologyPairing :
-    CD.homology ((N : ℤ)-1) →ₗ[R] Module.Dual R (CP.homology 0) :=
+    (CD).homology ((N : ℤ)-1) →ₗ[R] Module.Dual R ((CP).homology 0) :=
   (cartierPrimalHomologyCoordinates f).dualMap.toLinearMap.comp
     ((cartierConeQuotientPairing f).comp (cartierDualHomologyCoordinates f).toLinearMap)
 
-private def cartierPrimalConeCycleClass (x : CP.X 0) (hx : CP.d 0 1 x = 0) : CP.homology 0 :=
+private def cartierPrimalConeCycleClass (x : (CP).X 0) (hx : (CP).d 0 1 x = 0) : (CP).homology 0 :=
   (cartierPrimalHomologyCoordinates f).symm
-    (Submodule.Quotient.mk (⟨x,hx⟩ : LinearMap.ker (CP.d 0 1).hom))
-private def cartierDualConeCycleClass (z : CD.X ((N : ℤ)-1))
-    (hz : CD.d ((N : ℤ)-1) N z = 0) : CD.homology ((N : ℤ)-1) :=
+    (Submodule.Quotient.mk (⟨x,hx⟩ : LinearMap.ker ((CP).d 0 1).hom))
+private def cartierDualConeCycleClass (z : (CD).X ((N : ℤ)-1))
+    (hz : (CD).d ((N : ℤ)-1) N z = 0) : (CD).homology ((N : ℤ)-1) :=
   (cartierDualHomologyCoordinates f).symm
-    (Submodule.Quotient.mk (⟨z,hz⟩ : LinearMap.ker (CD.d ((N : ℤ)-1) N).hom))
+    (Submodule.Quotient.mk (⟨z,hz⟩ : LinearMap.ker ((CD).d ((N : ℤ)-1) N).hom))
 
-private theorem cartierConeHomologyPairing_cycle (z : CD.X ((N : ℤ)-1))
-    (hz : CD.d ((N : ℤ)-1) N z = 0) (x : CP.X 0) (hx : CP.d 0 1 x = 0) :
+private theorem cartierConeHomologyPairing_cycle (z : (CD).X ((N : ℤ)-1))
+    (hz : (CD).d ((N : ℤ)-1) N z = 0) (x : (CP).X 0) (hx : (CP).d 0 1 x = 0) :
     cartierConeHomologyPairing f (cartierDualConeCycleClass f z hz)
       (cartierPrimalConeCycleClass f x hx) = -raw z x := by
   simp only [cartierConeHomologyPairing, cartierDualConeCycleClass,
@@ -254,20 +254,20 @@ local notation "CD" => originalCartierTotalDualCone C E σ
 
 /-- Descent to the actual Mathlib homologies of the fixed original cones. -/
 def originalCartierConeHomologyPairing :
-    CD.homology ((C.dimension : ℤ)-1) →ₗ[ℂ] Module.Dual ℂ (CP.homology 0) :=
+    (CD).homology ((C.dimension : ℤ)-1) →ₗ[ℂ] Module.Dual ℂ ((CP).homology 0) :=
   cartierConeHomologyPairing r
 
-def originalCartierPrimalConeCycleClass (x : CP.X 0) (hx : CP.d 0 1 x = 0) : CP.homology 0 :=
+def originalCartierPrimalConeCycleClass (x : (CP).X 0) (hx : (CP).d 0 1 x = 0) : (CP).homology 0 :=
   cartierPrimalConeCycleClass r x hx
 
-def originalCartierDualConeCycleClass (z : CD.X ((C.dimension : ℤ)-1))
-    (hz : CD.d ((C.dimension : ℤ)-1) C.dimension z = 0) :
-    CD.homology ((C.dimension : ℤ)-1) :=
+def originalCartierDualConeCycleClass (z : (CD).X ((C.dimension : ℤ)-1))
+    (hz : (CD).d ((C.dimension : ℤ)-1) C.dimension z = 0) :
+    (CD).homology ((C.dimension : ℤ)-1) :=
   cartierDualConeCycleClass r z hz
 
 theorem originalCartierConeHomologyPairing_cycle
-    (z : CD.X ((C.dimension : ℤ)-1)) (hz : CD.d ((C.dimension : ℤ)-1) C.dimension z = 0)
-    (x : CP.X 0) (hx : CP.d 0 1 x = 0) :
+    (z : (CD).X ((C.dimension : ℤ)-1)) (hz : (CD).d ((C.dimension : ℤ)-1) C.dimension z = 0)
+    (x : (CP).X 0) (hx : (CP).d 0 1 x = 0) :
     originalCartierConeHomologyPairing C E σ
       (originalCartierDualConeCycleClass C E σ z hz)
       (originalCartierPrimalConeCycleClass C E σ x hx) =
@@ -275,15 +275,15 @@ theorem originalCartierConeHomologyPairing_cycle
   cartierConeHomologyPairing_cycle r z hz x hx
 
 theorem originalCartierTotalConePairing_leftBoundary
-    (z : CD.X ((C.dimension : ℤ)-2)) (x : CP.X 0) (hx : CP.d 0 1 x = 0) :
+    (z : (CD).X ((C.dimension : ℤ)-2)) (x : (CP).X 0) (hx : (CP).d 0 1 x = 0) :
     originalCartierTotalConePairing C E σ
-      (CD.d ((C.dimension : ℤ)-2) ((C.dimension : ℤ)-1) z) x = 0 := by
+      ((CD).d ((C.dimension : ℤ)-2) ((C.dimension : ℤ)-1) z) x = 0 := by
   change -((conePair% cartierConeRawPairing) r _ x) = 0
   rw [cartierConeRaw_leftBoundary r z x hx,neg_zero]
 
 theorem originalCartierTotalConePairing_rightBoundary
-    (z : CD.X ((C.dimension : ℤ)-1)) (hz : CD.d ((C.dimension : ℤ)-1) C.dimension z = 0)
-    (x : CP.X (-1)) : originalCartierTotalConePairing C E σ z (CP.d (-1) 0 x) = 0 := by
+    (z : (CD).X ((C.dimension : ℤ)-1)) (hz : (CD).d ((C.dimension : ℤ)-1) C.dimension z = 0)
+    (x : (CP).X (-1)) : originalCartierTotalConePairing C E σ z ((CP).d (-1) 0 x) = 0 := by
   change -((conePair% cartierConeRawPairing) r z _) = 0
   rw [cartierConeRaw_rightBoundary r z hz x,neg_zero]
 end ArithCoh.Faltings.RiemannRochConstruction

@@ -49,10 +49,10 @@ variable
   (w : InfinitePlace K)
   (p : (signedTraceLines% actualRRPrime) (C.toProjectiveFlatRelativeCurve)) (hp : (C.f p.1).asIdeal = ⊥)
 local notation "E" => (signedTraceLines% actualRRHorizontalCartier) C₀ hregular hdim p hp
-local instance : IsIntegral E.D := (signedTraceLines% actualRRPrimeClosure_isIntegral) C₀ p
+local instance : IsIntegral (E).D := (signedTraceLines% actualRRPrimeClosure_isIntegral) C₀ p
 local notation "PB" => Scheme.Modules.pullback (complexFibreι C₀ w.embedding)
 local notation "Lω" => (signedTraceLines% actualRRDivisorSheaf) C₀ hregular hdim omega_rel
-local notation "S" => arithmeticSerreTarget C (immersionIdealSheaf E.ι) E.cartier
+local notation "S" => arithmeticSerreTarget C (immersionIdealSheaf (E).ι) (E).cartier
 
 attribute [local instance] coordinateAlgebra
 local instance : Algebra K ℂ := w.embedding.toAlgebra
@@ -70,8 +70,8 @@ local notation "n" => (C.dimension : ℤ)
 
 /-- Original kappa/H class, at the original supported-row degree. No
 residue basis, trace value or auxiliary duality is used in its definition. -/
-def actualRRCanonicalResiduePointConeClass (i : J) : CD.homology c :=
-  (eqToIso (congrArg (fun k : ℤ => CD.homology k)
+def actualRRCanonicalResiduePointConeClass (i : J) : (CD).homology c :=
+  (eqToIso (congrArg (fun k : ℤ => (CD).homology k)
     (show n-1=c by have h := C.codimension_add_one; omega))).hom
     (originalCartierTotalCycleClass CD (n-1)
       ((pointConeData% originalPointCartierConeTerm) C E w.embedding i)

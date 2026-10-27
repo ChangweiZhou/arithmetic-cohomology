@@ -98,7 +98,7 @@ theorem actualRRFullSupportFrameEvaluation
   letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
   letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   let e := actualRRFullSupportQuotientH0 C E σ N hN
-  have hlen : n = ss.length := by simpa only [primeHorizontalOrderedPoints, List.length_ofFn] using hn
+  have hlen : n = (ss).length := by simpa only [primeHorizontalOrderedPoints, List.length_ofFn] using hn
   let bn := (b.map e.symm).reindex (finCongr hlen)
   let bs := actualRRAdaptedSuffixBasis C σ hSmooth (complexLine C σ N)
     (complexLine_locallyRankOne C σ N hN) ss
@@ -116,7 +116,7 @@ theorem actualRRFullSupportFrameEvaluation
   change ‖originalEvaluatedTopForm bs _ (topDetVector bn)‖ = _
   rw [originalEvaluatedTopForm_basis_independent bs bn,
     originalEvaluatedTopForm_topDetVector]
-  let T : Matrix (Fin ss.length) (Fin ss.length) ℂ := fun i k =>
+  let T : Matrix (Fin (ss).length) (Fin (ss).length) ℂ := fun i k =>
     l ss[i.val] (actualRRSuffixPointEvaluation C σ (complexLine C σ N) ss ss[i.val]
       (List.getElem_mem i.isLt) (bn k))
   change ‖T.det‖ = _

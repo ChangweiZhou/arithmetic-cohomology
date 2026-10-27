@@ -56,7 +56,7 @@ variable {K : Type} [Field K] [NumberField K]
 
 local notation "C₀" => C.toProjectiveFlatRelativeCurve
 local notation "E" => (atlasStalkLines% actualRRHorizontalCartier) C₀ hregular hdim p hp
-local instance : IsIntegral E.D := (atlasStalkLines% actualRRPrimeClosure_isIntegral) C₀ p
+local instance : IsIntegral (E).D := (atlasStalkLines% actualRRPrimeClosure_isIntegral) C₀ p
 variable (j : Fin (primeHorizontalOrderedPoints (C.toProjectiveFlatRelativeCurve) ((atlasStalkLines% actualRRHorizontalCartier) (C.toProjectiveFlatRelativeCurve) hregular hdim p hp) w.embedding).length)
 local notation "qj" => (atlasStalkOrdered% actualRRHorizontalOrderedPoint)
   C₀ hregular hdim p hp w.embedding j
@@ -65,9 +65,9 @@ local notation "Pσ" => complexProjectiveAmbient C₀ w.embedding
 local notation "P₀" => ArithCoh.Projective.space (𝓞 K) C.dimension
 local notation "iσ" => complexFibreProjectiveEmbedding C₀ w.embedding
 local notation "πσ" => complexProjectiveAmbientProjection C₀ w.embedding
-local notation "xj" => qj.val (IsLocalRing.closedPoint (CommRingCat.of ℂ))
+local notation "xj" => (qj).val (IsLocalRing.closedPoint (CommRingCat.of ℂ))
 local notation "yj" => iσ xj
-local notation "B" => Pσ.presheaf.stalk yj
+local notation "B" => (Pσ).presheaf.stalk yj
 
 variable (k : C.regularImmersion.ι)
   (hk : (complexProjectiveAmbientProjection (C.toProjectiveFlatRelativeCurve) w.embedding) ((complexFibreProjectiveEmbedding (C.toProjectiveFlatRelativeCurve) w.embedding) (((atlasStalkOrdered% actualRRHorizontalOrderedPoint)
@@ -83,7 +83,7 @@ local notation "φ" => actualRRFrozenOriginalAtlasStalkMapAt C hregular hdim w p
 local notation "f₀" => actualRRFrozenOriginalAtlasEquationsAt C hregular hdim w p hp j k hk
 local notation "f" => actualRRFrozenOriginalStalkEquationsAt C hregular hdim w p hp j k hk
 local notation "I₀" => C.regularImmersion.ideal k
-local notation "J" => RingHom.ker (iσ.stalkMap xj).hom
+local notation "J" => RingHom.ker ((iσ).stalkMap xj).hom
 
 attribute [local instance] coordinateAlgebra
 local instance : Algebra K ℂ := w.embedding.toAlgebra
@@ -94,7 +94,7 @@ local instance : Algebra.IsSeparable K (primeHorizontalGenericField C₀ E) :=
   primeHorizontalGenericField_separable C₀ E
 local notation "j₀" => actualRRFrozenOriginalPointIndex C hregular hdim w p hp j
 local notation "i₀" => (correction36% originalPointChart) C E w.embedding j₀
-local notation "I" => immersionIdealSheaf E.ι
+local notation "I" => immersionIdealSheaf (E).ι
 local notation "y" => complexFibreι C₀ w.embedding xj
 local instance : IsClosedImmersion C.embedding := C.closed
 
@@ -108,45 +108,45 @@ local notation "hV" => actualRRFrozenOriginalSerreAffineOpen_isAffine C hregular
 local notation "hVU" => actualRRFrozenOriginalSerreAffineOpen_le_originalChart C hregular hdim w p hp j k hk
 local notation "hyV" => actualRRFrozenOriginalSerreAffineOpen_projection_mem C hregular hdim w p hp j k hk
 local notation "γV" => actualRRFrozenOriginalSerreAffineStalkMap C hregular hdim w p hp j k hk
-local notation "sB" => Pσ.fromSpecStalk yj ≫ πσ
+local notation "sB" => (Pσ).fromSpecStalk yj ≫ πσ
 local notation "T" => (correction36% originalPointAffineRing) C
 local notation "θ" => actualRRFrozenPointChartStalkMap C hregular hdim w p hp j
 local notation "ι₀" => (correction36% originalPointAffineScalar) C E w.embedding j₀
 local notation "GI" => (Scheme.Modules.pushforward C.embedding).obj I
 local notation "S" => actualRRFrozenCorrectionCartierRow C hregular hdim w p hp j
-local instance : GI.IsFinitePresentation := s3bArithmeticSource_isFinitePresentation C I E.cartier
+local instance : (GI).IsFinitePresentation := s3bArithmeticSource_isFinitePresentation C I (E).cartier
 local instance : IsAffineHom πσ := by
   change IsAffineHom (pullback.fst _ (complexArithmeticBaseMap K w.embedding))
   infer_instance
 
 private theorem frozenSerrePoint_mem_originalChart : πσ yj ∈ U₀ := hVU hyV
 
-private def frozenSerreOpenScalar (W : P₀.Opens) (hy : πσ yj ∈ W) : Γ(P₀,W) →+* B :=
-  (πσ.stalkMap yj).hom.comp (P₀.presheaf.germ W (πσ yj) hy).hom
+private def frozenSerreOpenScalar (W : (P₀).Opens) (hy : πσ yj ∈ W) : Γ(P₀,W) →+* B :=
+  ((πσ).stalkMap yj).hom.comp ((P₀).presheaf.germ W (πσ yj) hy).hom
 
-private theorem frozenSerreOpenScalar_spec (W : P₀.Opens) (hW : IsAffineOpen W)
+private theorem frozenSerreOpenScalar_spec (W : (P₀).Opens) (hW : IsAffineOpen W)
     (hy : πσ yj ∈ W) :
     Spec.map (CommRingCat.ofHom (frozenSerreOpenScalar C hregular hdim w p hp j W hy)) ≫
       hW.fromSpec = sB := by
   have hg := Scheme.Hom.germ_stalkMap πσ W yj hy
   unfold frozenSerreOpenScalar
-  rw [show (πσ.stalkMap yj).hom.comp (P₀.presheaf.germ W (πσ yj) hy).hom =
-      (Pσ.presheaf.germ (πσ ⁻¹ᵁ W) yj hy).hom.comp (πσ.app W).hom from
+  rw [show ((πσ).stalkMap yj).hom.comp ((P₀).presheaf.germ W (πσ yj) hy).hom =
+      ((Pσ).presheaf.germ (πσ ⁻¹ᵁ W) yj hy).hom.comp ((πσ).app W).hom from
     congrArg (fun z => z.hom) hg]
-  change Spec.map (πσ.app W ≫ Pσ.presheaf.germ (πσ ⁻¹ᵁ W) yj hy) ≫ hW.fromSpec = _
+  change Spec.map ((πσ).app W ≫ (Pσ).presheaf.germ (πσ ⁻¹ᵁ W) yj hy) ≫ hW.fromSpec = _
   rw [Spec.map_comp_assoc, IsAffineOpen.SpecMap_appLE_fromSpec πσ hW
     (hW.preimage πσ) le_rfl]
   rw [← Category.assoc, ← IsAffineOpen.fromSpecStalk,
     IsAffineOpen.fromSpecStalk_eq_fromSpecStalk]
 
-private theorem frozenSerreOpen_preimage (W : P₀.Opens) (hy : πσ yj ∈ W) :
+private theorem frozenSerreOpen_preimage (W : (P₀).Opens) (hy : πσ yj ∈ W) :
     ⊤ ≤ sB ⁻¹ᵁ W := by
   apply (Scheme.preimage_eq_top_of_closedPoint_mem sB ?_).ge
   simpa only [Scheme.Hom.comp_apply, Scheme.fromSpecStalk_closedPoint] using hy
 
 /-- Canonical pullback composition for this SAME Spec(B) morphism. -/
-private def frozenSerreOpenRestrictionIso (W : P₀.Opens) (hW : IsAffineOpen W)
-    (hy : πσ yj ∈ W) (N : P₀.Modules) :
+private def frozenSerreOpenRestrictionIso (W : (P₀).Opens) (hW : IsAffineOpen W)
+    (hy : πσ yj ∈ W) (N : (P₀).Modules) :
     (Scheme.Modules.pullback sB).obj N ≅
       (Scheme.Modules.pullback (Spec.map (CommRingCat.ofHom
         (frozenSerreOpenScalar C hregular hdim w p hp j W hy)))).obj
@@ -159,8 +159,8 @@ private def frozenSerreOpenRestrictionIso (W : P₀.Opens) (hW : IsAffineOpen W)
       (frozenSerreOpenScalar C hregular hdim w p hp j W hy)))).mapIso
       ((Scheme.Modules.restrictFunctorIsoPullback hW.fromSpec).symm.app N)
 
-private theorem frozenSerreOpenRestrictionIso_section (W : P₀.Opens)
-    (hW : IsAffineOpen W) (hy : πσ yj ∈ W) (N : P₀.Modules) (v : Γ(N,W)) :
+private theorem frozenSerreOpenRestrictionIso_section (W : (P₀).Opens)
+    (hW : IsAffineOpen W) (hy : πσ yj ∈ W) (N : (P₀).Modules) (v : Γ(N,W)) :
     (frozenSerreOpenRestrictionIso C hregular hdim w p hp j W hW hy N).hom.app ⊤
       (unitTop sB N W (frozenSerreOpen_preimage C hregular hdim w p hp j W hy) v) =
     affinePullbackSectionsUnit (CommRingCat.ofHom
@@ -174,8 +174,8 @@ private theorem frozenSerreOpenRestrictionIso_section (W : P₀.Opens)
     ← affineOpenSectionsIso_inv_unitTop N W hW v,
     ← affinePullbackSectionsUnit_eq_unitTop]
 
-private def frozenSerreOpenTensorIso (W : P₀.Opens) (hW : IsAffineOpen W)
-    (hy : πσ yj ∈ W) (N : P₀.Modules) [(N.restrict hW.fromSpec).IsQuasicoherent] :
+private def frozenSerreOpenTensorIso (W : (P₀).Opens) (hW : IsAffineOpen W)
+    (hy : πσ yj ∈ W) (N : (P₀).Modules) [(N.restrict hW.fromSpec).IsQuasicoherent] :
     (ModuleCat.extendScalars (frozenSerreOpenScalar C hregular hdim w p hp j W hy)).obj
       (ModuleCat.of Γ(P₀,W) Γ(N,W)) ≅
       (moduleSpecΓFunctor (R := B)).obj ((Scheme.Modules.pullback sB).obj N) :=
@@ -186,8 +186,8 @@ private def frozenSerreOpenTensorIso (W : P₀.Opens) (hW : IsAffineOpen W)
     (moduleSpecΓFunctor (R := B)).mapIso
       (frozenSerreOpenRestrictionIso C hregular hdim w p hp j W hW hy N).symm
 
-private theorem frozenSerreOpenTensorIso_one_tmul (W : P₀.Opens)
-    (hW : IsAffineOpen W) (hy : πσ yj ∈ W) (N : P₀.Modules)
+private theorem frozenSerreOpenTensorIso_one_tmul (W : (P₀).Opens)
+    (hW : IsAffineOpen W) (hy : πσ yj ∈ W) (N : (P₀).Modules)
     [(N.restrict hW.fromSpec).IsQuasicoherent] (v : Γ(N,W)) :
     (frozenSerreOpenTensorIso C hregular hdim w p hp j W hW hy N).hom
       ((1:B) ⊗ₜ[Γ(P₀,W),frozenSerreOpenScalar C hregular hdim w p hp j W hy] v) =
@@ -202,11 +202,11 @@ private theorem frozenSerreOpenTensorIso_one_tmul (W : P₀.Opens)
 
 private theorem frozenSerreOriginalScalar_eq :
     frozenSerreOpenScalar C hregular hdim w p hp j U₀
-      (frozenSerrePoint_mem_originalChart C hregular hdim w p hp j k hk) = θ.comp ι₀ := by
+      (frozenSerrePoint_mem_originalChart C hregular hdim w p hp j k hk) = (θ).comp ι₀ := by
   have h := originalPointCombinedStalkScalar_eq_germ C E w.embedding j₀
-  have h' : θ.comp ι₀ = (Pσ.presheaf.germ (πσ ⁻¹ᵁ U₀) yj
+  have h' : (θ).comp ι₀ = ((Pσ).presheaf.germ (πσ ⁻¹ᵁ U₀) yj
       (frozenSerrePoint_mem_originalChart C hregular hdim w p hp j k hk)).hom.comp
-        (πσ.app U₀).hom := by
+        ((πσ).app U₀).hom := by
     simpa only [correction36% originalPointCombinedStalkScalar,
       actualRRFrozenPointChartStalkMap,correction36% originalPointStalkScalar,
       correction36% originalPointAmbientStalk,correction36% originalAmbientPoint,
@@ -216,13 +216,13 @@ private theorem frozenSerreOriginalScalar_eq :
     (frozenSerrePoint_mem_originalChart C hregular hdim w p hp j k hk))).trans h'.symm
 
 /-- Data36 itself, after only the recorded original-point equality. -/
-private def frozenSerreOriginalNestedGeometricIso (N : P₀.Modules)
-    [(N.restrict hU₀.fromSpec).IsQuasicoherent] :
+private def frozenSerreOriginalNestedGeometricIso (N : (P₀).Modules)
+    [(N.restrict (hU₀).fromSpec).IsQuasicoherent] :
     (ModuleCat.extendScalars θ).obj ((ModuleCat.extendScalars ι₀).obj
       (ModuleCat.of Γ(P₀,U₀) Γ(N,U₀))) ≅
     (moduleSpecΓFunctor (R := B)).obj
-      ((Scheme.Modules.pullback (Spec.map (CommRingCat.ofHom (θ.comp ι₀)))).obj
-        (N.restrict hU₀.fromSpec)) := by
+      ((Scheme.Modules.pullback (Spec.map (CommRingCat.ofHom ((θ).comp ι₀)))).obj
+        (N.restrict (hU₀).fromSpec)) := by
   simpa only [correction36% originalPointStalkGeometricSections,
     correction36% originalPointCombinedStalkScalar,
     actualRRFrozenPointChartStalkMap,correction36% originalPointStalkScalar,
@@ -231,8 +231,8 @@ private def frozenSerreOriginalNestedGeometricIso (N : P₀.Modules)
       C hregular hdim w p hp j,Scheme.Hom.comp_apply] using
     ((correction36% originalPointStalkGeometricSectionsIso) C E w.embedding j₀ N)
 
-private def frozenSerreOriginalNestedTensorIso (N : P₀.Modules)
-    [(N.restrict hU₀.fromSpec).IsQuasicoherent] :
+private def frozenSerreOriginalNestedTensorIso (N : (P₀).Modules)
+    [(N.restrict (hU₀).fromSpec).IsQuasicoherent] :
     (ModuleCat.extendScalars θ).obj ((ModuleCat.extendScalars ι₀).obj
       (ModuleCat.of Γ(P₀,U₀) Γ(N,U₀))) ≅
     (moduleSpecΓFunctor (R := B)).obj ((Scheme.Modules.pullback sB).obj N) :=
@@ -240,20 +240,20 @@ private def frozenSerreOriginalNestedTensorIso (N : P₀.Modules)
     (moduleSpecΓFunctor (R := B)).mapIso
       ((Scheme.Modules.pullbackCongr (congrArg (fun γ => Spec.map (CommRingCat.ofHom γ))
         (frozenSerreOriginalScalar_eq C hregular hdim w p hp j k hk).symm)).app
-          (N.restrict hU₀.fromSpec) ≪≫
+          (N.restrict (hU₀).fromSpec) ≪≫
         (frozenSerreOpenRestrictionIso C hregular hdim w p hp j U₀ hU₀
           (frozenSerrePoint_mem_originalChart C hregular hdim w p hp j k hk) N).symm)
 
-private theorem frozenSerreOriginalNestedTensorIso_one_tmul (N : P₀.Modules)
-    [(N.restrict hU₀.fromSpec).IsQuasicoherent] (v : Γ(N,U₀)) :
+private theorem frozenSerreOriginalNestedTensorIso_one_tmul (N : (P₀).Modules)
+    [(N.restrict (hU₀).fromSpec).IsQuasicoherent] (v : Γ(N,U₀)) :
     (frozenSerreOriginalNestedTensorIso C hregular hdim w p hp j k hk N).hom
       ((1:B) ⊗ₜ[T,θ] ((1:T) ⊗ₜ[Γ(P₀,U₀),ι₀] v)) =
       unitTop sB N U₀ (frozenSerreOpen_preimage C hregular hdim w p hp j U₀
         (frozenSerrePoint_mem_originalChart C hregular hdim w p hp j k hk)) v := by
   have h0 : (frozenSerreOriginalNestedGeometricIso C hregular hdim w p hp j N).hom
       ((1:B) ⊗ₜ[T,θ] ((1:T) ⊗ₜ[Γ(P₀,U₀),ι₀] v)) =
-      affinePullbackSectionsUnit (CommRingCat.ofHom (θ.comp ι₀))
-        (N.restrict hU₀.fromSpec) ((affineOpenSectionsIso N U₀ hU₀).inv v) := by
+      affinePullbackSectionsUnit (CommRingCat.ofHom ((θ).comp ι₀))
+        (N.restrict (hU₀).fromSpec) ((affineOpenSectionsIso N U₀ hU₀).inv v) := by
     simpa only [frozenSerreOriginalNestedGeometricIso,
       correction36% originalPointStalkGeometricSections,
       correction36% originalPointCombinedStalkScalar,
@@ -274,8 +274,8 @@ private theorem frozenSerreOriginalNestedTensorIso_one_tmul (N : P₀.Modules)
     affinePullbackSectionsUnit_eq_unitTop, unitTop_congr]
   rw [← affinePullbackSectionsUnit_eq_unitTop]
 
-private theorem frozenSerreOpenTensorIso_natural (W : P₀.Opens)
-    (hW : IsAffineOpen W) (hy : πσ yj ∈ W) {N N' : P₀.Modules}
+private theorem frozenSerreOpenTensorIso_natural (W : (P₀).Opens)
+    (hW : IsAffineOpen W) (hy : πσ yj ∈ W) {N N' : (P₀).Modules}
     [(N.restrict hW.fromSpec).IsQuasicoherent]
     [(N'.restrict hW.fromSpec).IsQuasicoherent] (u : N ⟶ N') :
     (ModuleCat.extendScalars (frozenSerreOpenScalar C hregular hdim w p hp j W hy)).map
@@ -290,9 +290,9 @@ private theorem frozenSerreOpenTensorIso_natural (W : P₀.Opens)
     (unitTop_natural sB u W
       (frozenSerreOpen_preimage C hregular hdim w p hp j W hy) v).symm
 
-private theorem frozenSerreOriginalNestedTensorIso_natural {N N' : P₀.Modules}
-    [(N.restrict hU₀.fromSpec).IsQuasicoherent]
-    [(N'.restrict hU₀.fromSpec).IsQuasicoherent] (u : N ⟶ N') :
+private theorem frozenSerreOriginalNestedTensorIso_natural {N N' : (P₀).Modules}
+    [(N.restrict (hU₀).fromSpec).IsQuasicoherent]
+    [(N'.restrict (hU₀).fromSpec).IsQuasicoherent] (u : N ⟶ N') :
     (ModuleCat.extendScalars θ).map
         ((ModuleCat.extendScalars ι₀).map (s3bAffineSectionMap U₀ u)) ≫
       (frozenSerreOriginalNestedTensorIso C hregular hdim w p hp j k hk N').hom =
@@ -320,9 +320,9 @@ private theorem frozenSerreOriginalNestedTensorIso_natural {N N' : P₀.Modules}
 /-- δN retains the SAME genuine Spec(B) pullback on the two affine opens.
 This natural coefficient comparison is used on the original resolution
 terms as well as on I; it makes no choice of coefficient frame. -/
-def actualRRFrozenOriginalSerreSectionsBaseChange (N : P₀.Modules)
-    [(N.restrict hV.fromSpec).IsQuasicoherent]
-    [(N.restrict hU₀.fromSpec).IsQuasicoherent] :
+def actualRRFrozenOriginalSerreSectionsBaseChange (N : (P₀).Modules)
+    [(N.restrict (hV).fromSpec).IsQuasicoherent]
+    [(N.restrict (hU₀).fromSpec).IsQuasicoherent] :
     (ModuleCat.extendScalars γV).obj (ModuleCat.of Γ(P₀,V) Γ(N,V)) ≅
       (ModuleCat.extendScalars θ).obj ((ModuleCat.extendScalars ι₀).obj
         (ModuleCat.of Γ(P₀,U₀) Γ(N,U₀))) :=
@@ -330,11 +330,11 @@ def actualRRFrozenOriginalSerreSectionsBaseChange (N : P₀.Modules)
     (frozenSerreOriginalNestedTensorIso C hregular hdim w p hp j k hk N).symm
 
 @[reassoc] theorem actualRRFrozenOriginalSerreSectionsBaseChange_natural
-    {N N' : P₀.Modules}
-    [(N.restrict hV.fromSpec).IsQuasicoherent]
-    [(N.restrict hU₀.fromSpec).IsQuasicoherent]
-    [(N'.restrict hV.fromSpec).IsQuasicoherent]
-    [(N'.restrict hU₀.fromSpec).IsQuasicoherent] (u : N ⟶ N') :
+    {N N' : (P₀).Modules}
+    [(N.restrict (hV).fromSpec).IsQuasicoherent]
+    [(N.restrict (hU₀).fromSpec).IsQuasicoherent]
+    [(N'.restrict (hV).fromSpec).IsQuasicoherent]
+    [(N'.restrict (hU₀).fromSpec).IsQuasicoherent] (u : N ⟶ N') :
     (ModuleCat.extendScalars γV).map (s3bAffineSectionMap V u) ≫
       (actualRRFrozenOriginalSerreSectionsBaseChange C hregular hdim w p hp j k hk N').hom =
     (actualRRFrozenOriginalSerreSectionsBaseChange C hregular hdim w p hp j k hk N).hom ≫
@@ -351,9 +351,9 @@ def actualRRFrozenOriginalSerreSectionsBaseChange (N : P₀.Modules)
 /-- The restriction of an original U0-section has its literal old nested
 one-tensor coordinate. This is a section-unit identity, not frame equality. -/
 theorem actualRRFrozenOriginalSerreSectionsBaseChange_restrict
-    (N : P₀.Modules)
-    [(N.restrict hV.fromSpec).IsQuasicoherent]
-    [(N.restrict hU₀.fromSpec).IsQuasicoherent] (v : Γ(N,U₀)) :
+    (N : (P₀).Modules)
+    [(N.restrict (hV).fromSpec).IsQuasicoherent]
+    [(N.restrict (hU₀).fromSpec).IsQuasicoherent] (v : Γ(N,U₀)) :
     (actualRRFrozenOriginalSerreSectionsBaseChange C hregular hdim w p hp j k hk N).hom
       ((1:B) ⊗ₜ[Γ(P₀,V),γV] (N.presheaf.map (homOfLE hVU).op v)) =
       (1:B) ⊗ₜ[T,θ] ((1:T) ⊗ₜ[Γ(P₀,U₀),ι₀] v) := by
@@ -369,11 +369,11 @@ theorem actualRRFrozenOriginalSerreSectionsBaseChange_restrict
 /-- δM: the actual refined affine source isomorphism, ending at the SAME
 original Q coefficient module. No frame is inserted in this definition. -/
 def actualRRFrozenOriginalSerreSourceBaseChange :
-    (ModuleCat.extendScalars γV).obj (ModuleCat.of Γ(P₀,V) Γ(GI,V)) ≅ S.X₁ := by
-  letI : (GI.restrict hV.fromSpec).IsQuasicoherent :=
-    ArithCoh.TwistGeneration.restrict_isQuasicoherent GI hV.fromSpec
-  letI : (GI.restrict hU₀.fromSpec).IsQuasicoherent :=
-    ArithCoh.TwistGeneration.restrict_isQuasicoherent GI hU₀.fromSpec
+    (ModuleCat.extendScalars γV).obj (ModuleCat.of Γ(P₀,V) Γ(GI,V)) ≅ (S).X₁ := by
+  letI : ((GI).restrict (hV).fromSpec).IsQuasicoherent :=
+    ArithCoh.TwistGeneration.restrict_isQuasicoherent GI (hV).fromSpec
+  letI : ((GI).restrict (hU₀).fromSpec).IsQuasicoherent :=
+    ArithCoh.TwistGeneration.restrict_isQuasicoherent GI (hU₀).fromSpec
   exact actualRRFrozenOriginalSerreSectionsBaseChange C hregular hdim w p hp j k hk GI
 
 /-- δW: lift the SAME original omegaPN-i0 coefficient frame, then multiply
@@ -408,14 +408,14 @@ theorem actualRRFrozenOriginalSerreOmegaBaseChange_restrict
     (actualRRFrozenOriginalSerreOmegaBaseChange C hregular hdim w p hp j k hk).hom
       ((1:B) ⊗ₜ[Γ(P₀,V),γV]
         ((omegaPN (𝓞 K) C.dimension).presheaf.map (homOfLE hVU).op v)) =
-      (θ.comp ι₀) ((omegaCoefficientFrame (𝓞 K) C.dimension U₀ i₀ le_rfl).hom v) := by
+      ((θ).comp ι₀) ((omegaCoefficientFrame (𝓞 K) C.dimension U₀ i₀ le_rfl).hom v) := by
   rw [actualRRFrozenOriginalSerreOmegaBaseChange_tmul, one_mul,
     omegaCoefficientFrame_restrict]
-  change (πσ.stalkMap yj).hom
-      (P₀.presheaf.germ V (πσ yj) hyV
-        (P₀.presheaf.map (homOfLE hVU).op
+  change ((πσ).stalkMap yj).hom
+      ((P₀).presheaf.germ V (πσ yj) hyV
+        ((P₀).presheaf.map (homOfLE hVU).op
           ((omegaCoefficientFrame (𝓞 K) C.dimension U₀ i₀ le_rfl).hom v))) = _
-  rw [P₀.presheaf.germ_res_apply]
+  rw [(P₀).presheaf.germ_res_apply]
   exact congrArg (fun γ => γ
       ((omegaCoefficientFrame (𝓞 K) C.dimension U₀ i₀ le_rfl).hom v))
     (frozenSerreOriginalScalar_eq C hregular hdim w p hp j k hk)

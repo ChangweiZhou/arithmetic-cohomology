@@ -1410,7 +1410,7 @@ arithmetic S3B unit P, the same point, and the genuine common right map of
 I_E -> O; no separately chosen resolution of the unit occurs. -/
 local notation "GI" => arithmeticSerrePushforward C₀ (immersionIdealSheaf E.ι) E.cartier
 local notation "ιI" => (Scheme.Modules.pushforward C.embedding).map (immersionIdealInclusion E.ι)
-local instance originalPointIdeal_finitePresentation : GI.IsFinitePresentation :=
+local instance originalPointIdeal_finitePresentation : (GI).IsFinitePresentation :=
   s3bArithmeticSource_isFinitePresentation C (immersionIdealSheaf E.ι) E.cartier
 
 private abbrev originalCommonRank (n : ℕ) :=

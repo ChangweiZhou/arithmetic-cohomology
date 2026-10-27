@@ -34,28 +34,28 @@ local notation "e'₀" => originalRRFiniteModelPointH0 C₀ L' hL' N σ
 local notation "e'₁" => originalRRFiniteModelPointH1 C₀ L' hL' N σ
 
 private theorem originalArithmeticIsoPointH0
-    (x : TwoTermH0 (complexDifferential (K := K) M.d)) :
+    (x : TwoTermH0 (complexDifferential (K := K) (M).d)) :
     letI : Algebra K ℂ := σ.toAlgebra
     letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
     letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     e'₀ ((originalComplexConeHom (K := K) f).H0map x) =
-      cohomologyLinearMap φ (PB.map u.hom) 0 (e₀ x) := by
+      cohomologyLinearMap φ ((PB).map u.hom) 0 (e₀ x) := by
   letI : Algebra K ℂ := σ.toAlgebra
   letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
   letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   change arithmeticPointH0 C₀ σ L' hL'
     (((actualCanonicalModelH0 C₀ N).baseChange (𝓞 K) ℂ _ _)
-      (originalDoubleFiniteH0 (K := K) N.d
+      (originalDoubleFiniteH0 (K := K) (N).d
         ((originalComplexConeHom (K := K) f).H0map x))) = _
   rw [originalDoubleFiniteH0_naturality]
   change arithmeticPointH0 C₀ σ L' hL'
     (((actualCanonicalModelH0 C₀ N).baseChange (𝓞 K) ℂ _ _)
-      ((f.H0map.baseChange ℂ) (originalDoubleFiniteH0 (K := K) M.d x))) =
-    cohomologyLinearMap φ (PB.map u.hom) 0
+      (((f).H0map.baseChange ℂ) (originalDoubleFiniteH0 (K := K) (M).d x))) =
+    cohomologyLinearMap φ ((PB).map u.hom) 0
       (arithmeticPointH0 C₀ σ L hL
         (((actualCanonicalModelH0 C₀ M).baseChange (𝓞 K) ℂ _ _)
-          (originalDoubleFiniteH0 (K := K) M.d x)))
-  generalize originalDoubleFiniteH0 (K := K) M.d x = y
+          (originalDoubleFiniteH0 (K := K) (M).d x)))
+  generalize originalDoubleFiniteH0 (K := K) (M).d x = y
   induction y using TensorProduct.induction_on with
   | zero => simp only [map_zero]
   | add a b ha hb => simp only [map_add,ha,hb]
@@ -66,28 +66,28 @@ private theorem originalArithmeticIsoPointH0
       (z ⊗ₜ[𝓞 K] actualCanonicalModelH0 C₀ M a)
 
 private theorem originalArithmeticIsoPointH1
-    (x : TwoTermH1 (complexDifferential (K := K) M.d)) :
+    (x : TwoTermH1 (complexDifferential (K := K) (M).d)) :
     letI : Algebra K ℂ := σ.toAlgebra
     letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
     letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     e'₁ ((originalComplexConeHom (K := K) f).H1map x) =
-      cohomologyLinearMap φ (PB.map u.hom) 1 (e₁ x) := by
+      cohomologyLinearMap φ ((PB).map u.hom) 1 (e₁ x) := by
   letI : Algebra K ℂ := σ.toAlgebra
   letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
   letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   change arithmeticPointH1 C₀ σ L' hL'
     (((actualCanonicalModelH1 C₀ hL' N).baseChange (𝓞 K) ℂ _ _)
-      (originalDoubleFiniteH1 (K := K) N.d
+      (originalDoubleFiniteH1 (K := K) (N).d
         ((originalComplexConeHom (K := K) f).H1map x))) = _
   rw [originalDoubleFiniteH1_naturality]
   change arithmeticPointH1 C₀ σ L' hL'
     (((actualCanonicalModelH1 C₀ hL' N).baseChange (𝓞 K) ℂ _ _)
-      ((f.H1map.baseChange ℂ) (originalDoubleFiniteH1 (K := K) M.d x))) =
-    cohomologyLinearMap φ (PB.map u.hom) 1
+      (((f).H1map.baseChange ℂ) (originalDoubleFiniteH1 (K := K) (M).d x))) =
+    cohomologyLinearMap φ ((PB).map u.hom) 1
       (arithmeticPointH1 C₀ σ L hL
         (((actualCanonicalModelH1 C₀ hL M).baseChange (𝓞 K) ℂ _ _)
-          (originalDoubleFiniteH1 (K := K) M.d x)))
-  generalize originalDoubleFiniteH1 (K := K) M.d x = y
+          (originalDoubleFiniteH1 (K := K) (M).d x)))
+  generalize originalDoubleFiniteH1 (K := K) (M).d x = y
   induction y using TensorProduct.induction_on with
   | zero => simp only [map_zero]
   | add a b ha hb => simp only [map_add,ha,hb]
@@ -102,13 +102,13 @@ private theorem originalArithmeticModelPointH0_iso :
     letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
     letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     originalArithmeticModelPointH0 C L hL σ L' hL' f hf =
-      cohomologyEquiv φ (PB.mapIso u) 0 := by
+      cohomologyEquiv φ ((PB).mapIso u) 0 := by
   letI : Algebra K ℂ := σ.toAlgebra
   letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
   letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   apply LinearEquiv.ext
   intro x
-  obtain ⟨y,rfl⟩ := e₀.surjective x
+  obtain ⟨y,rfl⟩ := (e₀).surjective x
   simp only [originalArithmeticModelPointH0, LinearEquiv.trans_apply,
     LinearEquiv.symm_apply_apply, LinearEquiv.ofBijective_apply]
   exact originalArithmeticIsoPointH0 C hL hL' u σ y
@@ -118,13 +118,13 @@ private theorem originalArithmeticModelPointH1_iso :
     letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
     letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     originalArithmeticModelPointH1 C L hL σ L' hL' f hf =
-      cohomologyEquiv φ (PB.mapIso u) 1 := by
+      cohomologyEquiv φ ((PB).mapIso u) 1 := by
   letI : Algebra K ℂ := σ.toAlgebra
   letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
   letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   apply LinearEquiv.ext
   intro x
-  obtain ⟨y,rfl⟩ := e₁.surjective x
+  obtain ⟨y,rfl⟩ := (e₁).surjective x
   simp only [originalArithmeticModelPointH1, LinearEquiv.trans_apply,
     LinearEquiv.symm_apply_apply, LinearEquiv.ofBijective_apply]
   exact originalArithmeticIsoPointH1 C hL hL' u σ y
@@ -139,7 +139,7 @@ theorem originalArithmeticLambdaIsoMap_point :
     ((arithmeticLambdaIsoMap C hL hL' u).baseChange (𝓞 K) ℂ _ _).trans
       (originalArithmeticPointLambdaEquiv C L' hL' σ) =
     (originalArithmeticPointLambdaEquiv C L hL σ).trans
-      (determinantEquiv φ (PB.mapIso u)) := by
+      (determinantEquiv φ ((PB).mapIso u)) := by
   letI : Algebra K ℂ := σ.toAlgebra
   letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
   letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)

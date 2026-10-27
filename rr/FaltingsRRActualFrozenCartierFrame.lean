@@ -71,7 +71,7 @@ variable
   (p : (greenResidueLines% actualRRPrime) (C.toProjectiveFlatRelativeCurve))
   (hp : (C.f p.1).asIdeal = ⊥)
 local notation "E" => (greenResidueLines% actualRRHorizontalCartier) C₀ hregular hdim p hp
-local instance : IsIntegral E.D := (greenResidueLines% actualRRPrimeClosure_isIntegral) C₀ p
+local instance : IsIntegral (E).D := (greenResidueLines% actualRRPrimeClosure_isIntegral) C₀ p
 local notation "I" => (greenResidueLines% actualRRPrimeNegative) C₀ p
 local notation "Pp" => (greenResidueLines% actualRRPrimePositive) C₀ hregular hdim p
 local notation "hPp" => (greenResidueLines% actualRRPrimePositive_locallyRankOne) C₀ hregular hdim p
@@ -105,7 +105,7 @@ variable (W : (complexFibre (C.toProjectiveFlatRelativeCurve) w.embedding).Opens
   (hqW : Set.range (q[j]).val ⊆ (W : Set (complexFibre (C.toProjectiveFlatRelativeCurve) w.embedding)))
 
 
-local notation "B" => Pσ.presheaf.stalk (iσ xj)
+local notation "B" => (Pσ).presheaf.stalk (iσ xj)
 local notation "f" => actualRRFrozenOriginalStalkEquationsAt C hregular hdim w p hp j k hk
 local notation "t" => actualRRFrozenGreenAmbientStalkLift
   C hregular hdim hSmooth w P A hConnected p hp j W hWG hqW
@@ -138,15 +138,15 @@ local notation "A[" hW "]" => actualRRFrozenPointEquationMatrixAt
   C hregular hdim hSmooth w P A hConnected p hp j k hk W hWG hqW hW
 
 
-local notation "R" => Xσ.presheaf.stalk xj
-local notation "ρ" => (iσ.stalkMap xj).hom
-local instance : Algebra B R := ρ.toAlgebra
-local notation "s" => Xσ.fromSpecStalk xj
+local notation "R" => (Xσ).presheaf.stalk xj
+local notation "ρ" => ((iσ).stalkMap xj).hom
+local instance : Algebra B R := (ρ).toAlgebra
+local notation "s" => (Xσ).fromSpecStalk xj
 local notation "vW" => W.fromSpecStalkOfMem xj (hqW ⟨_,rfl⟩)
 local notation "PBs" => Scheme.Modules.pullback s
 local notation "PBW" => Scheme.Modules.pullback vW
 local notation "Jp" => (q[j]).val.ker
-local notation "tW" => Xσ.presheaf.map (homOfLE hWG).op (dG).2.2.1
+local notation "tW" => (Xσ).presheaf.map (homOfLE hWG).op (dG).2.2.1
 local notation "ΓR" => moduleSpecΓFunctor (R := R)
 local notation "Res" => ModuleCat.restrictScalars ρ
 local notation "S" => actualRRFrozenCorrectionCartierRow C hregular hdim w p hp j
@@ -155,8 +155,8 @@ variable (hW : IsAffineOpen W)
 
 /-- Canonical tilde/Gamma unit at the actual curve stalk. -/
 private def frozenCartierSpecUnitIso :
-    ΓR.obj (SheafOfModules.unit (Spec R).ringCatSheaf) ≅ ModuleCat.of R R :=
-  ΓR.mapIso (tildeSelf (R := R)).symm ≪≫
+    (ΓR).obj (SheafOfModules.unit (Spec R).ringCatSheaf) ≅ ModuleCat.of R R :=
+  (ΓR).mapIso (tildeSelf (R := R)).symm ≪≫
     ((tilde.toTildeΓNatIso (R := R)).app (ModuleCat.of R R)).symm
 
 private theorem frozenCartierSpecUnitIso_inv (a : R) :
@@ -167,10 +167,10 @@ private theorem frozenCartierSpecUnitIso_inv (a : R) :
 Spec(stalk) factorization of W. Neither that factorization nor Spec(stalk)
 is asserted to be an open immersion. -/
 def actualRRFrozenCartierIdealPullbackFrame :
-    PBs.obj Jp.toModules ≅ SheafOfModules.unit (Spec R).ringCatSheaf :=
+    (PBs).obj (Jp).toModules ≅ SheafOfModules.unit (Spec R).ringCatSheaf :=
   (Scheme.Modules.pullbackCongr (W.fromSpecStalkOfMem_ι xj (hqW ⟨_,rfl⟩)).symm).app _ ≪≫
     (Scheme.Modules.pullbackComp vW W.ι).symm.app _ ≪≫
-    PBW.mapIso ((Scheme.Modules.restrictFunctorIsoPullback W.ι).symm.app _ ≪≫
+    (PBW).mapIso ((Scheme.Modules.restrictFunctorIsoPullback W.ι).symm.app _ ≪≫
       cartierRestrictionUnitIso Jp ⟨W,hW⟩ tW
         (actualRRCanonicalFrozenGreenEquation_regular
           C hregular hdim hSmooth w P A hConnected p hp j W hW hWG)
@@ -183,8 +183,8 @@ local notation "eG" => actualRRFrozenCartierIdealPullbackFrame
 local notation "eU" => frozenCartierSpecUnitIso C hregular hdim w p hp j
 
 private def frozenCartierRestrictedInclusion :
-    Jp.toModules.restrict W.ι ⟶ SheafOfModules.unit W.toScheme.ringCatSheaf :=
-  (Scheme.Modules.restrictFunctor W.ι).map Jp.toModulesι ≫
+    (Jp).toModules.restrict W.ι ⟶ SheafOfModules.unit W.toScheme.ringCatSheaf :=
+  (Scheme.Modules.restrictFunctor W.ι).map (Jp).toModulesι ≫
     (Scheme.Modules.restrictUnitIso W.ι).hom
 
 private def frozenCartierRestrictedScalar :
@@ -209,9 +209,9 @@ private theorem frozenCartierRestrictedScalar_one :
   simp only [sectionFrameCoordinates, LinearEquiv.coe_ofBijective,
     LinearMap.toSpanSingleton_apply, map_one, one_smul]
   change (W.ι.appIso ⊤).hom
-    (Jp.toModulesι.app (W.ι ''ᵁ ⊤)
-      (Jp.toModules.presheaf.map (homOfLE (W.ι_image_le ⊤)).op
-        (Jp.regularEquationSection ⟨W,hW⟩ tW _))) = W.topIso.inv tW
+    ((Jp).toModulesι.app (W.ι ''ᵁ ⊤)
+      ((Jp).toModules.presheaf.map (homOfLE (W.ι_image_le ⊤)).op
+        ((Jp).regularEquationSection ⟨W,hW⟩ tW _))) = W.topIso.inv tW
   rw [Scheme.IdealSheafData.toModulesι_app_restrict,
     Scheme.IdealSheafData.toModulesι_regularEquationSection]
   simp only [Scheme.Opens.ι_appIso, Iso.refl_hom, Scheme.Opens.topIso_inv]
@@ -219,7 +219,7 @@ private theorem frozenCartierRestrictedScalar_one :
 /-- The inclusion conjugated by the actual frozen frame is precisely the
 pullback of that displayed original unit endomorphism. -/
 private theorem frozenCartierPullbackScalar :
-    eG.inv ≫ PBs.map Jp.toModulesι ≫ (pullbackUnitIso s).hom =
+    (eG).inv ≫ (PBs).map (Jp).toModulesι ≫ (pullbackUnitIso s).hom =
       pullbackUnitEndomorphism vW
         (frozenCartierRestrictedScalar
           C hregular hdim hSmooth w P A hConnected p hp j W hWG hW) := by
@@ -227,9 +227,9 @@ private theorem frozenCartierPullbackScalar :
     frozenCartierRestrictedScalar, frozenCartierRestrictedInclusion,
     pullbackUnitEndomorphism, Iso.trans_inv, Iso.symm_inv, Functor.mapIso_inv]
   simp only [Functor.map_comp, Category.assoc]
-  rw [← (Scheme.Modules.pullbackComp vW W.ι).inv.naturality Jp.toModulesι]
+  rw [← (Scheme.Modules.pullbackComp vW W.ι).inv.naturality (Jp).toModulesι]
   rw [← (Scheme.Modules.pullbackCongr
-    (W.fromSpecStalkOfMem_ι xj (hqW ⟨_,rfl⟩)).symm).inv.naturality Jp.toModulesι]
+    (W.fromSpecStalkOfMem_ι xj (hqW ⟨_,rfl⟩)).symm).inv.naturality (Jp).toModulesι]
   simp only [Category.assoc, Iso.inv_hom_id_assoc,
     NatTrans.naturality_assoc,
     pullbackUnitIso_comp, pullbackUnitIso_congr]
@@ -237,10 +237,10 @@ private theorem frozenCartierPullbackScalar :
 /-- At the actual stalk the SAME inclusion coefficient is the actual tG
 germ. This proves the scalar; it is not a hypothesis in the row comparison. -/
 theorem actualRRFrozenCartierIdealPullbackFrame_inclusion_one :
-    eU.hom (ΓR.map (PBs.map Jp.toModulesι ≫ (pullbackUnitIso s).hom)
-      (ΓR.map eG.inv (eU.inv 1))) = tG := by
-  change eU.hom (ΓR.map (eG.inv ≫ PBs.map Jp.toModulesι ≫
-    (pullbackUnitIso s).hom) (eU.inv 1)) = tG
+    (eU).hom ((ΓR).map ((PBs).map (Jp).toModulesι ≫ (pullbackUnitIso s).hom)
+      ((ΓR).map (eG).inv ((eU).inv 1))) = tG := by
+  change (eU).hom ((ΓR).map ((eG).inv ≫ (PBs).map (Jp).toModulesι ≫
+    (pullbackUnitIso s).hom) ((eU).inv 1)) = tG
   rw [frozenCartierPullbackScalar, frozenCartierSpecUnitIso_inv, map_one]
   change (StructureSheaf.globalSectionsIso R).inv
     ((pullbackUnitEndomorphism vW _).val.app (Opposite.op ⊤) 1) = tG
@@ -248,8 +248,8 @@ theorem actualRRFrozenCartierIdealPullbackFrame_inclusion_one :
   have h := congrArg (fun z => (Scheme.ΓSpecIso Γ(Xσ,W)).inv ≫
       z.appTop ≫ (Scheme.ΓSpecIso R).hom)
     (W.fromSpecStalkOfMem_toSpecΓ xj (hqW ⟨_,rfl⟩))
-  have hmap : W.topIso.inv ≫ vW.appTop ≫ (Scheme.ΓSpecIso R).hom =
-      Xσ.presheaf.germ W xj (hqW ⟨_,rfl⟩) := by
+  have hmap : W.topIso.inv ≫ (vW).appTop ≫ (Scheme.ΓSpecIso R).hom =
+      (Xσ).presheaf.germ W xj (hqW ⟨_,rfl⟩) := by
     simpa only [Scheme.Hom.comp_appTop, Scheme.Opens.toSpecΓ,
       Scheme.toSpecΓ_appTop, Scheme.ΓSpecIso_inv_naturality,
       Category.assoc, Iso.inv_hom_id_assoc, Iso.hom_inv_id_assoc] using h
@@ -259,7 +259,7 @@ theorem actualRRFrozenCartierIdealPullbackFrame_inclusion_one :
 
 /-- Multiplication by the actual frozen germ as a B-linear map. -/
 def actualRRFrozenCartierGermMul :
-    Res.obj (ModuleCat.of R R) ⟶ Res.obj (ModuleCat.of R R) :=
+    (Res).obj (ModuleCat.of R R) ⟶ (Res).obj (ModuleCat.of R R) :=
   ModuleCat.ofHom
     { toFun := fun a => tG * a
       map_add' := by intro a b; exact mul_add _ _ _
@@ -268,11 +268,11 @@ def actualRRFrozenCartierGermMul :
 /-- Pointwise coefficient equality on the actual module, not just on a
 unit vector after taking a residue field. -/
 theorem actualRRFrozenCartierIdealPullbackFrame_inclusion :
-    Res.map (ΓR.map (PBs.map Jp.toModulesι ≫ (pullbackUnitIso s).hom)) ≫
-      (Res.mapIso eU).hom =
-    (Res.mapIso (ΓR.mapIso eG ≪≫ eU)).hom ≫
+    (Res).map ((ΓR).map ((PBs).map (Jp).toModulesι ≫ (pullbackUnitIso s).hom)) ≫
+      ((Res).mapIso eU).hom =
+    ((Res).mapIso ((ΓR).mapIso eG ≪≫ eU)).hom ≫
       actualRRFrozenCartierGermMul C hregular hdim hSmooth w P A hConnected p hp j W hWG hqW := by
-  apply (cancel_epi (Res.mapIso (ΓR.mapIso eG ≪≫ eU)).inv).1
+  apply (cancel_epi ((Res).mapIso ((ΓR).mapIso eG ≪≫ eU)).inv).1
   apply ModuleCat.hom_ext
   ext a
   have h := actualRRFrozenCartierIdealPullbackFrame_inclusion_one
@@ -285,21 +285,21 @@ theorem actualRRFrozenCartierIdealPullbackFrame_inclusion :
 /-- SAME original localized ideal coefficient, in the genuine frozen
 Cartier frame. The first two maps were fixed before choosing the frozen frame. -/
 def actualRRFrozenCartierIdealCoefficientFrame :
-    S.X₁ ≅ Res.obj (ModuleCat.of R R) := by
+    (S).X₁ ≅ (Res).obj (ModuleCat.of R R) := by
   have e₀ := (frozenConeData% originalPointStalkGeometricSectionsIso) C E w.embedding j₀
-    (arithmeticSerrePushforward C₀ (immersionIdealSheaf E.ι) E.cartier)
+    (arithmeticSerrePushforward C₀ (immersionIdealSheaf (E).ι) (E).cartier)
   have e₁ := actualRRCanonicalSelectedAmbientIdealCoefficientIso
     C hregular hdim hSmooth w P A hConnected p hp j
   simpa only [frozenConeData% originalPointAmbientStalk,
     frozenConeData% originalAmbientPoint, frozenConeData% originalPoint,
     ← actualRRFrozenOriginalPointIndex_point C hregular hdim w p hp j,
     Scheme.Hom.comp_apply] using
-    e₀ ≪≫ e₁ ≪≫ Res.mapIso (ΓR.mapIso eG ≪≫ eU)
+    e₀ ≪≫ e₁ ≪≫ (Res).mapIso ((ΓR).mapIso eG ≪≫ eU)
 
 /-- SAME original P coefficient in its canonical unit frame, retaining the
 two original pullback-unit comparisons. -/
 def actualRRFrozenCartierUnitCoefficientFrame :
-    S.X₂ ≅ Res.obj (ModuleCat.of R R) := by
+    (S).X₂ ≅ (Res).obj (ModuleCat.of R R) := by
   have e₀ := (frozenConeData% originalPointStalkGeometricSectionsIso) C E w.embedding j₀
     (arithmeticSerrePushforward C₀ (SheafOfModules.unit C.X.ringCatSheaf)
       (locallyRankOne_unit C.X))
@@ -307,12 +307,12 @@ def actualRRFrozenCartierUnitCoefficientFrame :
   simpa only [frozenConeData% originalPointAmbientStalk,
     frozenConeData% originalAmbientPoint, frozenConeData% originalPoint,
     ← actualRRFrozenOriginalPointIndex_point C hregular hdim w p hp j,
-    Scheme.Hom.comp_apply] using e₀ ≪≫ e₁ ≪≫ Res.mapIso eU
+    Scheme.Hom.comp_apply] using e₀ ≪≫ e₁ ≪≫ (Res).mapIso eU
 
 /-- The original Q→P coefficient arrow, with its literal original
 augmentations, is multiplication by the SAME frozen local parameter. -/
 theorem actualRRFrozenCartierCoefficientFrame_inclusion :
-    S.f ≫ (actualRRFrozenCartierUnitCoefficientFrame C hregular hdim w p hp j).hom =
+    (S).f ≫ (actualRRFrozenCartierUnitCoefficientFrame C hregular hdim w p hp j).hom =
     (actualRRFrozenCartierIdealCoefficientFrame
       C hregular hdim hSmooth w P A hConnected p hp j W hWG hqW hW).hom ≫
       actualRRFrozenCartierGermMul C hregular hdim hSmooth w P A hConnected p hp j W hWG hqW := by

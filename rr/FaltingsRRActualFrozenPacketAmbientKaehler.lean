@@ -38,7 +38,7 @@ local notation "C₀" => C.toProjectiveFlatRelativeCurve
 variable (p : (packetLines% actualRRPrime) (C.toProjectiveFlatRelativeCurve))
   (hp : (C.f p.1).asIdeal = ⊥)
 local notation "E" => (packetLines% actualRRHorizontalCartier) C₀ hregular hdim p hp
-local instance : IsIntegral E.D := (packetLines% actualRRPrimeClosure_isIntegral) C₀ p
+local instance : IsIntegral (E).D := (packetLines% actualRRPrimeClosure_isIntegral) C₀ p
 variable (j : Fin (primeHorizontalOrderedPoints (C.toProjectiveFlatRelativeCurve) ((packetLines% actualRRHorizontalCartier) (C.toProjectiveFlatRelativeCurve) hregular hdim p hp) w.embedding).length)
 local notation "qj" => (packetOrdered% actualRRHorizontalOrderedPoint)
   C₀ hregular hdim p hp w.embedding j
@@ -47,7 +47,7 @@ local notation "Pσ" => complexProjectiveAmbient C₀ w.embedding
 local notation "iσ" => complexFibreProjectiveEmbedding C₀ w.embedding
 local notation "xj" => (qj).val (IsLocalRing.closedPoint (CommRingCat.of ℂ))
 local notation "yj" => iσ xj
-local notation "B" => Pσ.presheaf.stalk yj
+local notation "B" => (Pσ).presheaf.stalk yj
 local notation "Poly" => MvPolynomial (Fin C.dimension) ℂ
 
 open ArithCoh.Archimedean.ComplexFibreExtendedConormal
@@ -77,11 +77,11 @@ theorem actualRRFrozenPacketAmbientChart_mem : yj ∈ U := by
 
 local notation "hmem" => actualRRFrozenPacketAmbientChart_mem
   C hregular hdim w p hp j i a r W hRange hqW
-local notation "germ" => Pσ.presheaf.germ U yj hmem
+local notation "germ" => (Pσ).presheaf.germ U yj hmem
 
 /-- The prescribed polynomial-coordinate map followed by the actual germ. -/
 def actualRRFrozenPacketAmbientPolynomialScalar : Poly →+* B :=
-  germ.hom.comp ePoly.toRingEquiv.toRingHom
+  (germ).hom.comp (ePoly).toRingEquiv.toRingHom
 
 /-- This is the scalar structure used in every subsequent statement. -/
 def actualRRFrozenPacketAmbientPolynomialAlgebra : Algebra Poly B :=
@@ -134,23 +134,23 @@ theorem actualRRFrozenPacketAmbientComplexAlgebra_apply (c : ℂ) :
       (ArithCoh.Projective.structureMap (𝓞 K) C.dimension)
       (complexArithmeticBaseMap K w.embedding)) U
   change germ (ePoly (algebraMap ℂ Poly c)) = germ (algebraMap ℂ Γ(Pσ,U) c)
-  exact congrArg (fun s => germ s) (ePoly.commutes c)
+  exact congrArg (fun s => germ s) ((ePoly).commutes c)
 
 /-- The actual chart prime-complement, transported by the original polynomial
 coordinate equivalence.  This keeps the genuine localization denominator set. -/
 def actualRRFrozenPacketAmbientPolynomialDenominators : Submonoid Poly :=
-  ((hU.primeIdealOf ⟨yj,hmem⟩).asIdeal.primeCompl).map ePoly.symm.toRingEquiv
+  (((hU).primeIdealOf ⟨yj,hmem⟩).asIdeal.primeCompl).map (ePoly).symm.toRingEquiv
 
 /-- Localization is inherited from the affine chart germ.  Nothing here treats
 Spec of a stalk as an open subscheme. -/
 theorem actualRRFrozenPacketAmbientPolynomial_isLocalization :
     IsLocalization (actualRRFrozenPacketAmbientPolynomialDenominators
       C hregular hdim w p hp j i a r W hRange hqW) B := by
-  letI : Algebra Γ(Pσ,U) B := Pσ.presheaf.algebra_section_stalk ⟨yj,hmem⟩
-  letI : IsLocalization (hU.primeIdealOf ⟨yj,hmem⟩).asIdeal.primeCompl B :=
-    hU.isLocalization_stalk ⟨yj,hmem⟩
+  letI : Algebra Γ(Pσ,U) B := (Pσ).presheaf.algebra_section_stalk ⟨yj,hmem⟩
+  letI : IsLocalization ((hU).primeIdealOf ⟨yj,hmem⟩).asIdeal.primeCompl B :=
+    (hU).isLocalization_stalk ⟨yj,hmem⟩
   exact isLocalization_of_base_ringEquiv
-    (hU.primeIdealOf ⟨yj,hmem⟩).asIdeal.primeCompl B ePoly.symm.toRingEquiv
+    ((hU).primeIdealOf ⟨yj,hmem⟩).asIdeal.primeCompl B (ePoly).symm.toRingEquiv
 
 /-- The polynomial-to-ambient-stalk map is formally etale because it is that
 localization, not because the ambient point is an open subscheme. -/
@@ -207,10 +207,10 @@ This is the form needed for the original equations and their differentials. -/
 theorem actualRRFrozenPacketAmbientKaehlerEquiv_D_section (s : Γ(Pσ,U)) :
     actualRRFrozenPacketAmbientKaehlerEquiv
         C hregular hdim w p hp j i a r W hRange hqW
-        (1 ⊗ₜ[Poly] KaehlerDifferential.D ℂ Poly (ePoly.symm s)) =
+        (1 ⊗ₜ[Poly] KaehlerDifferential.D ℂ Poly ((ePoly).symm s)) =
       KaehlerDifferential.D ℂ B (germ s) := by
   rw [actualRRFrozenPacketAmbientKaehlerEquiv_tmul_D, one_smul]
-  change KaehlerDifferential.D ℂ B (germ (ePoly (ePoly.symm s))) = _
+  change KaehlerDifferential.D ℂ B (germ (ePoly ((ePoly).symm s))) = _
   rw [AlgEquiv.apply_symm_apply]
 
 /-- An arbitrary ambient-stalk differential is interpreted by the inverse
@@ -229,8 +229,8 @@ theorem actualRRFrozenPacketAmbientKaehlerEquiv_D_stalk (s : B) :
 /- Extend the SAME ambient comparison along the actual closed embedding's
 stalk map.  The left side remains the nested ambient module, so this does not
 replace the ambient differential by a curve differential. -/
-local notation "S" => Xσ.presheaf.stalk xj
-local instance : Algebra B S := (iσ.stalkMap xj).hom.toAlgebra
+local notation "S" => (Xσ).presheaf.stalk xj
+local instance : Algebra B S := ((iσ).stalkMap xj).hom.toAlgebra
 
 def actualRRFrozenPacketAmbientKaehlerAtCurveEquiv :
     S ⊗[B] (B ⊗[Poly] KaehlerDifferential ℂ Poly) ≃ₗ[S]

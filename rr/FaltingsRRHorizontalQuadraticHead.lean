@@ -49,7 +49,7 @@ local notation "I" => actualRRIntersection C₀ hregular hdim hSmooth P A hConne
 local notation "κ" => actualRRPrimeIntersectionKernel C₀ hregular hdim hSmooth P A hConnected
 
 private theorem horizontalSingle_pair_single (p q : Prime) (z t : ℤ) :
-    I.pair (includeFinite Prime (InfinitePlace K) (Finsupp.single p z))
+    (I).pair (includeFinite Prime (InfinitePlace K) (Finsupp.single p z))
       (includeFinite Prime (InfinitePlace K) (Finsupp.single q t)) =
       (z : ℝ) * (t : ℝ) * κ p q := by
   rw [actualRRSinglePrime_pair C hregular hdim hSmooth P A hConnected]
@@ -60,22 +60,22 @@ private theorem horizontalSingle_pair_single (p q : Prime) (z t : ℤ) :
 
 private theorem horizontalSingle_pair_word (p : Prime) (z : ℤ)
     (d : Prime →₀ ℤ) (ps : List Prime) :
-    I.pair (includeFinite Prime (InfinitePlace K) (Finsupp.single p z))
+    (I).pair (includeFinite Prime (InfinitePlace K) (Finsupp.single p z))
       (actualRRFixedWordDivisor C d ps) =
       (z : ℝ) * (ps.map (fun q => (d q : ℝ) * κ p q)).sum := by
   induction ps with
-  | nil => simp [actualRRFixedWordDivisor, includeFinite, I.zero_right]
+  | nil => simp [actualRRFixedWordDivisor, includeFinite, (I).zero_right]
   | cons q qs ih =>
       rw [(horizontalQuadraticTerminal% actualRRFixedWordDivisor_cons) C d q qs,
-        I.add_right, ih, horizontalSingle_pair_single]
+        (I).add_right, ih, horizontalSingle_pair_single]
       simp only [List.map_cons, List.sum_cons]
       ring
 
 private theorem horizontalSingle_pair_multiple (p : Prime) (z : ℤ) (D : Divisor) :
-    I.pair (includeFinite Prime (InfinitePlace K) (Finsupp.single p z)) D =
-      (z : ℝ) * I.pair (finitePrime Prime (InfinitePlace K) p) D := by
+    (I).pair (includeFinite Prime (InfinitePlace K) (Finsupp.single p z)) D =
+      (z : ℝ) * (I).pair (finitePrime Prime (InfinitePlace K) p) D := by
   rw [actualRRSinglePrime_pair C hregular hdim hSmooth P A hConnected p z D]
-  change _ = (z : ℝ) * I.pair
+  change _ = (z : ℝ) * (I).pair
     (includeFinite Prime (InfinitePlace K) (Finsupp.single p 1)) D
   rw [actualRRSinglePrime_pair C hregular hdim hSmooth P A hConnected p 1 D]
   simp only [Int.cast_one, one_mul]
@@ -91,7 +91,7 @@ variable
     P A hConnected omega_rel eOmega)
   (d : ((horizontalQuadraticLines% actualRRPrime) (C.toProjectiveFlatRelativeCurve)) →₀ ℤ) (ps : List ((horizontalQuadraticLines% actualRRPrime) (C.toProjectiveFlatRelativeCurve))) (p : ((horizontalQuadraticLines% actualRRPrime) (C.toProjectiveFlatRelativeCurve))) (hp : (C.f p.1).asIdeal = ⊥)
 local notation "tailK" => (ps.map (fun q => (d q : ℝ) * κ p q)).sum
-local notation "omegaK" => I.pair (finitePrime Prime (InfinitePlace K) p) omega_rel
+local notation "omegaK" => (I).pair (finitePrime Prime (InfinitePlace K) p) omega_rel
 local notation "bE" => actualRRHorizontalConstant C₀ hregular hdim hSmooth P A hConnected p hp
 local notation "χP" s:arg n:arg => actualRRHorizontalPowerTailChi C₀ hregular hdim hSmooth
   P A hConnected ν0 hν0Hom hν0Pos p hp s d ps n
@@ -109,8 +109,8 @@ private theorem horizontalPower_quadratic (positive : Bool) (n : ℕ) :
         (if positive then (n : ℝ) else -(n : ℝ)) / 2 * omegaK := by
   have hb := actualRRHorizontalConstant_canonical_intersection C hregular hdim hSmooth
     P A hConnected omega_rel eOmega hcanonical p hp
-  rw [I.add_right] at hb
-  have hself : I.pair (finitePrime Prime (InfinitePlace K) p)
+  rw [(I).add_right] at hb
+  have hself : (I).pair (finitePrime Prime (InfinitePlace K) p)
       (finitePrime Prime (InfinitePlace K) p) = κ p p := by
     simpa only [finitePrime, Int.cast_one, one_mul] using
       horizontalSingle_pair_single C hregular hdim hSmooth P A hConnected p p 1 1
@@ -179,8 +179,8 @@ theorem actualRRFixedHorizontalWholeHead_quadratic_increment :
   rw [actualRRFixedHorizontalWholeHeadHaarChi_intersection C hregular hdim hSmooth
     P A hConnected ν0 hν0Hom hν0Pos omega_rel eOmega hcanonical d ps p hp]
   rw [(horizontalQuadraticTerminal% actualRRFixedWordDivisor_cons) C d p ps,
-    rrQuadratic_add, I.symm (actualRRFixedWordDivisor C d ps)
-      (includeFinite Prime (InfinitePlace K) (Finsupp.single p (d p))), I.sub_right,
+    rrQuadratic_add, (I).symm (actualRRFixedWordDivisor C d ps)
+      (includeFinite Prime (InfinitePlace K) (Finsupp.single p (d p))), (I).sub_right,
     horizontalSingle_pair_word C hregular hdim hSmooth P A hConnected p (d p) d ps,
     horizontalSingle_pair_single C hregular hdim hSmooth P A hConnected p p (d p) (d p),
     horizontalSingle_pair_multiple C hregular hdim hSmooth P A hConnected p (d p) omega_rel]

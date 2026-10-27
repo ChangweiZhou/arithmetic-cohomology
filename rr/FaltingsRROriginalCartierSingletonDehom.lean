@@ -39,7 +39,7 @@ local notation "N" => C.dimension
 local notation "O" => SheafOfModules.unit C.X.ringCatSheaf
 local notation "hO" => locallyRankOne_unit C.X
 local notation "GX" => arithmeticSerrePushforward C₀ O hO
-local instance : GX.IsFinitePresentation := s3bArithmeticSource_isFinitePresentation C O hO
+local instance : (GX).IsFinitePresentation := s3bArithmeticSource_isFinitePresentation C O hO
 attribute [local instance] coordinateAlgebra
 local instance : Algebra R ℂ := (σ.comp (algebraMap R K)).toAlgebra
 local instance : Field (primeHorizontalGenericField C₀ E) := primeHorizontalGenericField_field C₀ E
@@ -202,7 +202,7 @@ theorem originalCartierSingletonLaurentDehom_section (n : ℤ)
 
 local notation "GI" => arithmeticSerrePushforward C₀ (immersionIdealSheaf E.ι) E.cartier
 local notation "uI" => (Scheme.Modules.pushforward C.embedding).map (immersionIdealInclusion E.ι)
-local instance : GI.IsFinitePresentation := s3bArithmeticSource_isFinitePresentation C _ E.cartier
+local instance : (GI).IsFinitePresentation := s3bArithmeticSource_isFinitePresentation C _ E.cartier
 local notation "QR" => commonTwistPolyData R N GI GX uI C.dimension_pos
 local notation "Qσ" => (singletonData% originalPointCommonPolyData) C E σ
 local notation "GQσ" => totG ℂ N Qσ (allSlots Qσ) (allSlots_ok Qσ)
@@ -212,7 +212,7 @@ local notation "rankQ" m => (singletonData% originalCommonRank) C E m
 /-- The unsiged q=0 common Laurent coefficient, dehomogenized in the
 ORIGINAL containing point chart before germ. -/
 def originalCartierCommonDualSingletonCoefficient (m : ℕ)
-    (x : GQσ.X (m : ℤ)) (a : Fin (rankQ m)) :
+    (x : (GQσ).X (m : ℤ)) (a : Fin (rankQ m)) :
     letI : Algebra K ℂ := σ.toAlgebra
     letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
     letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
@@ -266,12 +266,12 @@ private theorem cartierCommonHom_coordinate_basis (m : ℕ)
 any cycle condition or quotient. It holds on every original cochain and
 retains the original omegaPN chart frame. -/
 theorem originalCartierCommonDualSingletonCoefficient_original (m : ℕ)
-    (x : GQR.X (m : ℤ)) (a : Fin (rankQ m)) :
+    (x : (GQR).X (m : ℤ)) (a : Fin (rankQ m)) :
     letI : Algebra K ℂ := σ.toAlgebra
     letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
     letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     originalCartierCommonDualSingletonCoefficient C E σ k m
-      ((singletonCoeff% cartierCoefficientTerm) (S := ℂ) QR.dual (m : ℤ) x) a =
+      ((singletonCoeff% cartierCoefficientTerm) (S := ℂ) (QR).dual (m : ℤ) x) a =
     (singletonData% originalPointAffineScalar) C E σ k
       ((omegaCoefficientFrame R N (standardOpen R N i) i le_rfl).hom
         (commonTwistDualSheafHomEquiv R N GI GX uI

@@ -47,13 +47,13 @@ local notation "A" => twistDown E.ι SI
 local notation "hA" => locallyRankOne_twistDown E.ι SI E.cartier hSI
 local notation "aSO" => originalAdjunctionDualKernelIso C E hO
 local notation "PF" => Scheme.Modules.pushforward C.embedding
-local notation "GSO" => PF.obj SO
+local notation "GSO" => (PF).obj SO
 local notation "c" => (C.codimension : ℤ)
 local notation "n" => (C.dimension : ℤ)
 local notation "rR" => originalCartierDualTotalTruncationArrow C E.ι E.cartier hO
 local notation "CPR" => mappingCone rR
 local notation "UR" => serreCechTotal R C.dimension (arithmeticSerreTruncation C O hO)
-local notation "Z" => LinearMap.ker (CPR.d c (c+1)).hom
+local notation "Z" => LinearMap.ker ((CPR).d c (c+1)).hom
 local notation "rσ" => originalCartierTotalDualArrow C E σ
 local notation "CP" => originalCartierTotalDualCone C E σ
 local notation "GP" => (totG ℂ C.dimension
@@ -64,14 +64,14 @@ local notation "ρSO" => baseAction (pnBase R C.dimension) GSO
 local notation "U" => pnSys R C.dimension
 local notation "φ" => baseHom (complexFibreMap C₀ σ)
 local notation "PB" => Scheme.Modules.pullback (complexFibreι C₀ σ)
-local instance : (PF.obj O).IsFinitePresentation := s3bArithmeticSource_isFinitePresentation C O hO
+local instance : ((PF).obj O).IsFinitePresentation := s3bArithmeticSource_isFinitePresentation C O hO
 local instance : Algebra K ℂ := σ.toAlgebra
 local instance : Algebra R ℂ := (σ.comp (algebraMap R K)).toAlgebra
 local instance : IsScalarTower R K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
 local instance : Module.Flat R K := IsLocalization.flat K R⁰
 local instance : Module.Flat R ℂ := Module.Flat.trans R K ℂ
 local notation "F" => ModuleCat.extendScalars (algebraMap R ℂ)
-local notation "BC" => F.mapHomologicalComplex (ComplexShape.up ℤ)
+local notation "BC" => (F).mapHomologicalComplex (ComplexShape.up ℤ)
 local instance : PreservesFiniteLimits F :=
   ModuleCat.preservesFiniteLimits_extendScalars_of_flat (RingHom.flat_algebraMap_iff.mpr inferInstance)
 attribute [local instance] coordinateAlgebra
@@ -79,12 +79,12 @@ local instance : Field (primeHorizontalGenericField C₀ E) := primeHorizontalGe
 local instance : FiniteDimensional K (primeHorizontalGenericField C₀ E) := primeHorizontalGenericField_finite C₀ E
 local instance : Algebra.IsSeparable K (primeHorizontalGenericField C₀ E) := primeHorizontalGenericField_separable C₀ E
 
-private def cartierDualArithmeticBoundary : Z →ₗ[R] UR.X (c+1) :=
+private def cartierDualArithmeticBoundary : Z →ₗ[R] (UR).X (c+1) :=
   (-(mappingCone.fst rR).1.v c (c+1) rfl).hom.comp
-    (LinearMap.ker (CPR.d c (c+1)).hom).subtype
+    (LinearMap.ker ((CPR).d c (c+1)).hom).subtype
 
 private theorem cartierDualArithmeticBoundary_closed (x : Z) :
-    UR.d (c+1) (c+2) (cartierDualArithmeticBoundary C E x) = 0 := by
+    (UR).d (c+1) (c+2) (cartierDualArithmeticBoundary C E x) = 0 := by
   have h := congrArg (fun f => f x.val)
     (mappingCone.d_fst_v rR c (c+1) (c+2) rfl (by omega))
   simp only [ModuleCat.comp_apply, x.property, map_zero, ModuleCat.neg_apply] at h
@@ -94,16 +94,16 @@ private theorem cartierDualArithmeticBoundary_closed (x : Z) :
 /-- The actual inverse of the original dual kernel factor is indispensable:
 the smart cycle is in A=twistDown SI, whereas the right roof has target SO. -/
 private def cartierDualBoundaryCech : Z →ₗ[R] baseCechCycles ρSO U 2 :=
-  (commonCechTruncationMap C₀ aSO.inv).f1.comp
+  (commonCechTruncationMap C₀ (aSO).inv).f1.comp
     (originalCartierDualConeKernelSmart C E)
 
 /-- Explicit minus-first/right-roof identity. The original row iso first
-factor is aSO.hom, hence its subsequent aSO.inv cancels, in that order. -/
+factor is (aSO).hom, hence its subsequent (aSO).inv cancels, in that order. -/
 private theorem cartierDualBoundaryCech_i (x : Z) :
     (cartierDualBoundaryCech C E x).val =
       (dualBoundarySmart% cartierPNCoordinate C GSO 1).hom
-        (aug.f (c+1) (cartierDualArithmeticBoundary C E x)) := by
-  change moduleCechLinearMap (PF.map aSO.inv) 1
+        ((aug).f (c+1) (cartierDualArithmeticBoundary C E x)) := by
+  change moduleCechLinearMap ((PF).map (aSO).inv) 1
     (dualBoundarySmart% cartierDualA C E x) = _
   unfold cartierDualArithmeticBoundary
   simp only [LinearMap.comp_apply, ModuleCat.neg_apply]
@@ -115,7 +115,7 @@ private theorem cartierDualBoundaryCech_i (x : Z) :
     Category.comp_id, Category.id_comp, comp_zero, zero_comp,
     zero_add, add_zero, map_neg]
   rw [← ModuleCat.comp_apply, ← dualBoundarySmart% cartierPNCoordinate_map C
-    (PF.map aSO.inv) 1]
+    ((PF).map (aSO).inv) 1]
   simp only [originalCartierDualInsertionRowIso, canonicalDualInsertionRowIso,
     originalAdjunctionDualKernelIso, Functor.mapIso_hom, ShortComplex.isoMk_hom_τ₁,
     ← Functor.map_comp, Category.assoc, IsIso.hom_inv_id, Functor.map_id,
@@ -123,11 +123,11 @@ private theorem cartierDualBoundaryCech_i (x : Z) :
     arithmeticSerreGeometricRoofRight]
   rfl
 
-private def cartierDualBoundaryComplex (t : ℂ ⊗[R] Z) : (BC.obj UR).X (c+1) :=
+private def cartierDualBoundaryComplex (t : ℂ ⊗[R] Z) : ((BC).obj UR).X (c+1) :=
   (cartierDualArithmeticBoundary C E).baseChange ℂ t
 
 private theorem cartierDualBoundaryComplex_closed (t : ℂ ⊗[R] Z) :
-    (BC.obj UR).d (c+1) (c+2) (cartierDualBoundaryComplex C E σ t) = 0 := by
+    ((BC).obj UR).d (c+1) (c+2) (cartierDualBoundaryComplex C E σ t) = 0 := by
   induction t using TensorProduct.induction_on with
   | zero => simp [cartierDualBoundaryComplex]
   | add x y hx hy => simpa only [cartierDualBoundaryComplex, map_add] using congrArg₂ (·+·) hx hy
@@ -156,13 +156,13 @@ private theorem cartierDualTensorCycle_boundary (t : ℂ ⊗[R] Z) :
     rw [Cochain.rightShift_v _ 1 0 (by omega) c c (by omega) (c+1) rfl]
     simp only [Cochain.neg_v, shiftFunctorObjXIso, HomologicalComplex.XIsoOfEq_rfl,
       Iso.refl_inv, Category.comp_id]
-  let x := (F.map (CPR.sc c).moduleCatLeftHomologyData.i) t
+  let x := ((F).map ((CPR).sc c).moduleCatLeftHomologyData.i) t
   have h := originalCartierDualConeCoefficients_boundary_f C E σ c x
-  change (mappingCone.triangle rσ).mor₃.f c (coef.f c x) =
+  change (mappingCone.triangle rσ).mor₃.f c ((coef).f c x) =
     (originalCartierUnitDualRoofCoefficient C E σ).f (c+1)
-      (F.map ((mappingCone.triangle rR).mor₃.f c) x) at h
+      ((F).map ((mappingCone.triangle rR).mor₃.f c) x) at h
   rw [hδR, hδσ] at h
-  have hx : F.map (-(mappingCone.fst rR).1.v c (c+1) rfl) x =
+  have hx : (F).map (-(mappingCone.fst rR).1.v c (c+1) rfl) x =
       cartierDualBoundaryComplex C E σ t := by
     induction t using TensorProduct.induction_on with
     | zero => simp [x, cartierDualBoundaryComplex]
@@ -176,7 +176,7 @@ private theorem cartierDualTensorCycle_boundary (t : ℂ ⊗[R] Z) :
   simpa only [originalCartierDualTensorCycle, LinearMap.comp_apply, hx, x] using h
 
 private theorem cartierDualTensorCycle_boundary_closed (t : ℂ ⊗[R] Z) :
-    GP.d (c+1) (c+2)
+    (GP).d (c+1) (c+2)
       ((-(mappingCone.fst rσ).1.v c (c+1) rfl)
         (originalCartierDualTensorCycle C E σ t)) = 0 := by
   rw [cartierDualTensorCycle_boundary, ← ModuleCat.comp_apply,
@@ -184,7 +184,7 @@ private theorem cartierDualTensorCycle_boundary_closed (t : ℂ ⊗[R] Z) :
     cartierDualBoundaryComplex_closed, map_zero]
 
 private theorem cartierDualRightRoof_image (t : ℂ ⊗[R] Z) :
-    (BC.map aug).f (c+1) (cartierDualBoundaryComplex C E σ t) =
+    ((BC).map aug).f (c+1) (cartierDualBoundaryComplex C E σ t) =
       originalCartierTranslatedH1Cycle C σ SO ((cartierDualBoundaryCech C E).baseChange ℂ t) := by
   rw [originalCartierTranslatedH1Cycle_eq]
   induction t using TensorProduct.induction_on with
@@ -200,8 +200,8 @@ private theorem cartierDualRightRoof_image (t : ℂ ⊗[R] Z) :
 
 private theorem cartierDualUnitTranslatedH1_boundary (t : ℂ ⊗[R] Z) :
     originalCartierUnitTranslatedPointH1 C σ
-      (originalCartierTotalCycleClass (BC.obj (originalCartierTranslatedCech C SO)) (c+1)
-        ((BC.map aug).f (c+1) (cartierDualBoundaryComplex C E σ t))
+      (originalCartierTotalCycleClass ((BC).obj (originalCartierTranslatedCech C SO)) (c+1)
+        (((BC).map aug).f (c+1) (cartierDualBoundaryComplex C E σ t))
         (by rw [← ModuleCat.comp_apply, ← HomologicalComplex.Hom.comm,
           ModuleCat.comp_apply, cartierDualBoundaryComplex_closed, map_zero])) =
       originalCartierDualTensorCyclesUnitH1 C E σ t := by
@@ -209,8 +209,8 @@ private theorem cartierDualUnitTranslatedH1_boundary (t : ℂ ⊗[R] Z) :
     (originalCartierTranslatedArithmeticH1_cycle C σ SO hSO
       ((cartierDualBoundaryCech C E).baseChange ℂ t))
   have hc' : originalCartierUnitTranslatedPointH1 C σ
-      (originalCartierTotalCycleClass (BC.obj (originalCartierTranslatedCech C SO)) (c+1)
-        ((BC.map aug).f (c+1) (cartierDualBoundaryComplex C E σ t))
+      (originalCartierTotalCycleClass ((BC).obj (originalCartierTranslatedCech C SO)) (c+1)
+        (((BC).map aug).f (c+1) (cartierDualBoundaryComplex C E σ t))
         (by rw [← ModuleCat.comp_apply, ← HomologicalComplex.Hom.comm,
           ModuleCat.comp_apply, cartierDualBoundaryComplex_closed, map_zero])) =
       arithmeticPointH1 C₀ σ SO hSO
@@ -220,8 +220,8 @@ private theorem cartierDualUnitTranslatedH1_boundary (t : ℂ ⊗[R] Z) :
     simpa only [originalCartierUnitTranslatedPointH1, LinearEquiv.trans_apply,
       ← cartierDualRightRoof_image C E σ t] using hc
   rw [hc']
-  have hn := actualIsoPointH1_naturality C₀ A SO hA hSO aSO.inv σ
-  change _ = cohomologyLinearMap φ (PB.map aSO.inv) 1
+  have hn := actualIsoPointH1_naturality C₀ A SO hA hSO (aSO).inv σ
+  change _ = cohomologyLinearMap φ ((PB).map (aSO).inv) 1
     (arithmeticPointH1 C₀ σ A hA
       ((originalCartierDualCycleArithmeticH1 C E).baseChange ℂ t))
   rw [← LinearMap.congr_fun hn]
@@ -234,7 +234,7 @@ private theorem cartierDualUnitTranslatedH1_boundary (t : ℂ ⊗[R] Z) :
         cartierDualBoundaryCech, LinearMap.comp_apply,
         originalCartierDualCycleArithmeticH1]
       exact congrArg (fun a => z ⊗ₜ[R] a)
-        (commonCechTruncationH1_naturality C₀ aSO.inv hA hSO
+        (commonCechTruncationH1_naturality C₀ (aSO).inv hA hSO
           (Submodule.Quotient.mk (originalCartierDualConeKernelSmart C E x)))
 
 private theorem cartierDualTensorCycle_boundaryPointH1_raw (t : ℂ ⊗[R] Z) :

@@ -51,7 +51,7 @@ variable {K : Type} [Field K] [NumberField K]
 
 local notation "C₀" => C.toProjectiveFlatRelativeCurve
 local notation "E" => (atlasStalkLines% actualRRHorizontalCartier) C₀ hregular hdim p hp
-local instance : IsIntegral E.D := (atlasStalkLines% actualRRPrimeClosure_isIntegral) C₀ p
+local instance : IsIntegral (E).D := (atlasStalkLines% actualRRPrimeClosure_isIntegral) C₀ p
 variable (j : Fin (primeHorizontalOrderedPoints (C.toProjectiveFlatRelativeCurve) ((atlasStalkLines% actualRRHorizontalCartier) (C.toProjectiveFlatRelativeCurve) hregular hdim p hp) w.embedding).length)
 local notation "qj" => (atlasStalkOrdered% actualRRHorizontalOrderedPoint)
   C₀ hregular hdim p hp w.embedding j
@@ -60,9 +60,9 @@ local notation "Pσ" => complexProjectiveAmbient C₀ w.embedding
 local notation "P₀" => ArithCoh.Projective.space (𝓞 K) C.dimension
 local notation "iσ" => complexFibreProjectiveEmbedding C₀ w.embedding
 local notation "πσ" => complexProjectiveAmbientProjection C₀ w.embedding
-local notation "xj" => qj.val (IsLocalRing.closedPoint (CommRingCat.of ℂ))
+local notation "xj" => (qj).val (IsLocalRing.closedPoint (CommRingCat.of ℂ))
 local notation "yj" => iσ xj
-local notation "B" => Pσ.presheaf.stalk yj
+local notation "B" => (Pσ).presheaf.stalk yj
 
 variable (k : C.regularImmersion.ι)
   (hk : (complexProjectiveAmbientProjection (C.toProjectiveFlatRelativeCurve) w.embedding) ((complexFibreProjectiveEmbedding (C.toProjectiveFlatRelativeCurve) w.embedding) (((atlasStalkOrdered% actualRRHorizontalOrderedPoint)
@@ -78,7 +78,7 @@ local notation "φ" => actualRRFrozenOriginalAtlasStalkMapAt C hregular hdim w p
 local notation "f₀" => actualRRFrozenOriginalAtlasEquationsAt C hregular hdim w p hp j k hk
 local notation "f" => actualRRFrozenOriginalStalkEquationsAt C hregular hdim w p hp j k hk
 local notation "I₀" => C.regularImmersion.ideal k
-local notation "J" => RingHom.ker (iσ.stalkMap xj).hom
+local notation "J" => RingHom.ker ((iσ).stalkMap xj).hom
 
 attribute [local instance] coordinateAlgebra
 local instance : Algebra K ℂ := w.embedding.toAlgebra
@@ -90,9 +90,9 @@ local instance : Algebra.IsSeparable K (primeHorizontalGenericField C₀ E) :=
 local notation "j₀" => actualRRFrozenOriginalPointIndex C hregular hdim w p hp j
 local notation "T" => (correction36% originalPointAffineRing) C
 local notation "θ" => actualRRFrozenPointChartStalkMap C hregular hdim w p hp j
-local notation "ρ" => (iσ.stalkMap xj).hom
-local notation "A" => Xσ.presheaf.stalk xj
-local instance : Algebra B A := ρ.toAlgebra
+local notation "ρ" => ((iσ).stalkMap xj).hom
+local notation "A" => (Xσ).presheaf.stalk xj
+local instance : Algebra B A := (ρ).toAlgebra
 local notation "ι₀" => (correction36% originalPointAffineScalar) C E w.embedding j₀
 local notation "FS" => ModuleCat.extendScalars θ
 local notation "Pₐ" => (correction36% originalPointAffineSourceResolution) C E w.embedding j₀
@@ -109,8 +109,8 @@ local notation "Q" => actualRRFrozenCorrectionQ C hregular hdim w p hp j
 local notation "r" => actualRRFrozenCorrectionRight C hregular hdim w p hp j
 local notation "rH" => actualRRFrozenCorrectionRightHom C hregular hdim w p hp j
 local notation "W" => ModuleCat.of B B
-local notation "PN" => P.complex.linearYonedaObj B W
-local notation "QN" => Q.complex.linearYonedaObj B W
+local notation "PN" => (P).complex.linearYonedaObj B W
+local notation "QN" => (Q).complex.linearYonedaObj B W
 local notation "c" => (C.codimension : ℤ)
 local notation "u" => actualRRFrozenCorrectionPrimitive C hregular hdim w p hp j k hk
 local notation "v" => actualRRFrozenCorrectionCycle C hregular hdim w p hp j k hk
@@ -121,11 +121,11 @@ local notation "s" n => (s3bDualColumnSign C.dimension n : ℤ)
 
 /-- The SAME actual stalk source Hom row, extended by zero in negative degrees. -/
 def actualRRFrozenCorrectionDualP : CochainComplex (ModuleCat B) ℤ :=
-  PN.extend ComplexShape.embeddingUpNat
+  (PN).extend ComplexShape.embeddingUpNat
 
 /-- The SAME actual stalk common Hom row, in the unchanged coefficient frame. -/
 def actualRRFrozenCorrectionDualQ : CochainComplex (ModuleCat B) ℤ :=
-  QN.extend ComplexShape.embeddingUpNat
+  (QN).extend ComplexShape.embeddingUpNat
 
 local notation "DP" => actualRRFrozenCorrectionDualP C hregular hdim w p hp j
 local notation "DQ" => actualRRFrozenCorrectionDualQ C hregular hdim w p hp j
@@ -143,53 +143,53 @@ local notation "DC" => actualRRFrozenCorrectionDualCone C hregular hdim w p hp j
 
 /-- Retained extension coordinate, with no implicit identification of degrees. -/
 def actualRRFrozenCorrectionDualPInsert (n : ℕ) :
-    (P.complex.X n ⟶ W) →ₗ[B] DP.X (n : ℤ) :=
-  (PN.extendXIso ComplexShape.embeddingUpNat (i := n) rfl).inv.hom
+    ((P).complex.X n ⟶ W) →ₗ[B] (DP).X (n : ℤ) :=
+  ((PN).extendXIso ComplexShape.embeddingUpNat (i := n) rfl).inv.hom
 
 def actualRRFrozenCorrectionDualQInsert (n : ℕ) :
-    (Q.complex.X n ⟶ W) →ₗ[B] DQ.X (n : ℤ) :=
-  (QN.extendXIso ComplexShape.embeddingUpNat (i := n) rfl).inv.hom
+    ((Q).complex.X n ⟶ W) →ₗ[B] (DQ).X (n : ℤ) :=
+  ((QN).extendXIso ComplexShape.embeddingUpNat (i := n) rfl).inv.hom
 local notation "eP" => actualRRFrozenCorrectionDualPInsert C hregular hdim w p hp j
 local notation "eQ" => actualRRFrozenCorrectionDualQInsert C hregular hdim w p hp j
 
-private theorem frozenSignedDualP_d (n : ℕ) (a : P.complex.X n ⟶ W) :
-    DP.d (n : ℤ) ((n+1 : ℕ) : ℤ) (eP n a) =
-      eP (n+1) (P.complex.d (n+1) n ≫ a) := by
-  change (PN.extend ComplexShape.embeddingUpNat).d _ _
-    ((PN.extendXIso ComplexShape.embeddingUpNat (i := n) rfl).inv a) = _
+private theorem frozenSignedDualP_d (n : ℕ) (a : (P).complex.X n ⟶ W) :
+    (DP).d (n : ℤ) ((n+1 : ℕ) : ℤ) (eP n a) =
+      eP (n+1) ((P).complex.d (n+1) n ≫ a) := by
+  change ((PN).extend ComplexShape.embeddingUpNat).d _ _
+    (((PN).extendXIso ComplexShape.embeddingUpNat (i := n) rfl).inv a) = _
   rw [HomologicalComplex.extend_d_eq PN ComplexShape.embeddingUpNat
     (i := n) (j := n+1) rfl rfl]
   simp only [ModuleCat.comp_apply]
-  have he : (PN.extendXIso ComplexShape.embeddingUpNat (i := n) rfl).hom
-      ((PN.extendXIso ComplexShape.embeddingUpNat (i := n) rfl).inv a) = a := by
+  have he : ((PN).extendXIso ComplexShape.embeddingUpNat (i := n) rfl).hom
+      (((PN).extendXIso ComplexShape.embeddingUpNat (i := n) rfl).inv a) = a := by
     rw [← ModuleCat.comp_apply, Iso.inv_hom_id, ModuleCat.id_apply]
   rw [he]
   rfl
 
-private theorem frozenSignedDualQ_d (n : ℕ) (a : Q.complex.X n ⟶ W) :
-    DQ.d (n : ℤ) ((n+1 : ℕ) : ℤ) (eQ n a) =
-      eQ (n+1) (Q.complex.d (n+1) n ≫ a) := by
-  change (QN.extend ComplexShape.embeddingUpNat).d _ _
-    ((QN.extendXIso ComplexShape.embeddingUpNat (i := n) rfl).inv a) = _
+private theorem frozenSignedDualQ_d (n : ℕ) (a : (Q).complex.X n ⟶ W) :
+    (DQ).d (n : ℤ) ((n+1 : ℕ) : ℤ) (eQ n a) =
+      eQ (n+1) ((Q).complex.d (n+1) n ≫ a) := by
+  change ((QN).extend ComplexShape.embeddingUpNat).d _ _
+    (((QN).extendXIso ComplexShape.embeddingUpNat (i := n) rfl).inv a) = _
   rw [HomologicalComplex.extend_d_eq QN ComplexShape.embeddingUpNat
     (i := n) (j := n+1) rfl rfl]
   simp only [ModuleCat.comp_apply]
-  have he : (QN.extendXIso ComplexShape.embeddingUpNat (i := n) rfl).hom
-      ((QN.extendXIso ComplexShape.embeddingUpNat (i := n) rfl).inv a) = a := by
+  have he : ((QN).extendXIso ComplexShape.embeddingUpNat (i := n) rfl).hom
+      (((QN).extendXIso ComplexShape.embeddingUpNat (i := n) rfl).inv a) = a := by
     rw [← ModuleCat.comp_apply, Iso.inv_hom_id, ModuleCat.id_apply]
   rw [he]
   rfl
 
 /-- The actual transpose component, retaining the two extension isomorphisms. -/
-theorem actualRRFrozenCorrectionDualArrow_apply (n : ℕ) (a : P.complex.X n ⟶ W) :
-    dR.f (n : ℤ) (eP n a) = eQ n (r.f n ≫ a) := by
+theorem actualRRFrozenCorrectionDualArrow_apply (n : ℕ) (a : (P).complex.X n ⟶ W) :
+    (dR).f (n : ℤ) (eP n a) = eQ n ((r).f n ≫ a) := by
   change (HomologicalComplex.extendMap (affineResolutionHomRowMap Q P rH W)
     ComplexShape.embeddingUpNat).f _
-      ((PN.extendXIso ComplexShape.embeddingUpNat (i := n) rfl).inv a) = _
+      (((PN).extendXIso ComplexShape.embeddingUpNat (i := n) rfl).inv a) = _
   rw [HomologicalComplex.extendMap_f _ ComplexShape.embeddingUpNat (i := n) rfl]
   simp only [ModuleCat.comp_apply]
-  have he : (PN.extendXIso ComplexShape.embeddingUpNat (i := n) rfl).hom
-      ((PN.extendXIso ComplexShape.embeddingUpNat (i := n) rfl).inv a) = a := by
+  have he : ((PN).extendXIso ComplexShape.embeddingUpNat (i := n) rfl).hom
+      (((PN).extendXIso ComplexShape.embeddingUpNat (i := n) rfl).inv a) = a := by
     rw [← ModuleCat.comp_apply, Iso.inv_hom_id, ModuleCat.id_apply]
   rw [he, affineResolutionHomRowMap_f]
   rfl
@@ -203,8 +203,8 @@ theorem actualRRFrozenCorrectionDualColumnSign_succ : s (C.codimension+1) = -s C
   simp
 
 private theorem frozenSignedPrimitive_d :
-    DP.d c ((C.codimension+1 : ℕ) : ℤ) (eP C.codimension u) =
-      eP (C.codimension+1) (κ.hom.f (C.codimension+1) ≫ top) := by
+    (DP).d c ((C.codimension+1 : ℕ) : ℤ) (eP C.codimension u) =
+      eP (C.codimension+1) ((κ).hom.f (C.codimension+1) ≫ top) := by
   rw [frozenSignedDualP_d]
   apply congrArg (eP (C.codimension+1))
   simpa only [(signedCorrection% frozenCorrectionTopAtSucc), C.codimension_add_one,
@@ -212,20 +212,20 @@ private theorem frozenSignedPrimitive_d :
     actualRRFrozenCorrectionPrimitive_differential C hregular hdim w p hp j k hk
 
 /-- The original signed two-summand q=0 top pair, BEFORE correction. -/
-def actualRRFrozenCorrectionSignedConeTop : DC.X c :=
+def actualRRFrozenCorrectionSignedConeTop : (DC).X c :=
   (mappingCone.inl dR).v ((C.codimension+1 : ℕ) : ℤ) c (by omega)
       (s (C.codimension+1) •
-        eP (C.codimension+1) (κ.hom.f (C.codimension+1) ≫ top)) +
+        eP (C.codimension+1) ((κ).hom.f (C.codimension+1) ≫ top)) +
     (mappingCone.inr dR).f c
       (s C.codimension • eQ C.codimension (H C.codimension ≫ top))
 
 /-- SAME Correction04 primitive, placed only in the first cone summand. -/
-def actualRRFrozenCorrectionSignedConePrimitive : DC.X (c-1) :=
+def actualRRFrozenCorrectionSignedConePrimitive : (DC).X (c-1) :=
   (mappingCone.inl dR).v c (c-1) (by omega)
     (s C.codimension • eP C.codimension u)
 
 /-- The signed actual closed common Hom-row cycle, including the forced rᵗu. -/
-def actualRRFrozenCorrectionSignedCommonCycle : DQ.X c :=
+def actualRRFrozenCorrectionSignedCommonCycle : (DQ).X c :=
   s C.codimension • eQ C.codimension v
 
 local notation "z" => actualRRFrozenCorrectionSignedConeTop C hregular hdim w p hp j
@@ -236,19 +236,19 @@ local notation "vS" => actualRRFrozenCorrectionSignedCommonCycle C hregular hdim
 and the minus first cone differential are BOTH retained. No equation or
 primitive is assumed: the original Correction04 primitive supplies it. -/
 theorem actualRRFrozenCorrectionSignedConeTop_sub_boundary :
-    z - DC.d (c-1) c b = (mappingCone.inr dR).f c vS := by
-  have hd : DC.d (c-1) c
+    z - (DC).d (c-1) c b = (mappingCone.inr dR).f c vS := by
+  have hd : (DC).d (c-1) c
       ((mappingCone.inl dR).v c (c-1) (by omega) (eP C.codimension u)) =
-      (mappingCone.inr dR).f c (eQ C.codimension (r.f C.codimension ≫ u)) -
+      (mappingCone.inr dR).f c (eQ C.codimension ((r).f C.codimension ≫ u)) -
         (mappingCone.inl dR).v ((C.codimension+1 : ℕ) : ℤ) c (by omega)
-          (eP (C.codimension+1) (κ.hom.f (C.codimension+1) ≫ top)) := by
-    have h := congrArg (fun f => f.hom (eP C.codimension u))
+          (eP (C.codimension+1) ((κ).hom.f (C.codimension+1) ≫ top)) := by
+    have h := congrArg (fun f => (f).hom (eP C.codimension u))
       (mappingCone.inl_v_d dR c (c-1) ((C.codimension+1 : ℕ) : ℤ)
         (by omega) (by omega))
     simpa only [ModuleCat.hom_comp, LinearMap.comp_apply, ModuleCat.hom_sub,
       LinearMap.sub_apply, actualRRFrozenCorrectionDualArrow_apply,
       frozenSignedPrimitive_d] using h
-  change z - DC.d (c-1) c
+  change z - (DC).d (c-1) c
     ((mappingCone.inl dR).v c (c-1) (by omega)
       (s C.codimension • eP C.codimension u)) = _
   rw [map_zsmul, map_zsmul, hd]
@@ -260,25 +260,25 @@ theorem actualRRFrozenCorrectionSignedConeTop_sub_boundary :
 
 /-- The common cycle is closed in the SAME extended Hom row. -/
 theorem actualRRFrozenCorrectionSignedCommonCycle_closed :
-    DQ.d c (c+1) vS = 0 := by
-  have hv : DQ.d c (c+1) (eQ C.codimension v) = 0 := by
+    (DQ).d c (c+1) vS = 0 := by
+  have hv : (DQ).d c (c+1) (eQ C.codimension v) = 0 := by
     have h := frozenSignedDualQ_d C hregular hdim w p hp j C.codimension v
     rw [actualRRFrozenCorrectionCycle_closed, map_zero] at h
     simpa only [Nat.cast_add, Nat.cast_one] using h
   rw [actualRRFrozenCorrectionSignedCommonCycle, map_zsmul, hv, smul_zero]
 
 private theorem frozenSignedInr_closed :
-    DC.d c (c+1) ((mappingCone.inr dR).f c vS) = 0 := by
+    (DC).d c (c+1) ((mappingCone.inr dR).f c vS) = 0 := by
   rw [← ModuleCat.comp_apply, (mappingCone.inr dR).comm, ModuleCat.comp_apply,
     actualRRFrozenCorrectionSignedCommonCycle_closed, map_zero]
 
 /-- Closedness is transported through the literal computed boundary, not
 postulated for a replacement class. -/
-theorem actualRRFrozenCorrectionSignedConeTop_closed : DC.d c (c+1) z = 0 := by
+theorem actualRRFrozenCorrectionSignedConeTop_closed : (DC).d c (c+1) z = 0 := by
   have he := actualRRFrozenCorrectionSignedConeTop_sub_boundary C hregular hdim w p hp j k hk
-  have hz : z = (mappingCone.inr dR).f c vS + DC.d (c-1) c b := by
+  have hz : z = (mappingCone.inr dR).f c vS + (DC).d (c-1) c b := by
     exact sub_eq_iff_eq_add.mp he
-  rw [hz, map_add, frozenSignedInr_closed, ← ModuleCat.comp_apply, DC.d_comp_d]
+  rw [hz, map_add, frozenSignedInr_closed, ← ModuleCat.comp_apply, (DC).d_comp_d]
   simp
 
 /-- The actual signed top pair and the signed corrected inr cycle have
@@ -289,7 +289,7 @@ theorem actualRRFrozenCorrectionSignedConeTop_homology :
     originalCartierTotalCycleClass DC c ((mappingCone.inr dR).f c vS)
       (frozenSignedInr_closed C hregular hdim w p hp j k hk) := by
   have he := actualRRFrozenCorrectionSignedConeTop_sub_boundary C hregular hdim w p hp j k hk
-  have hz : z = (mappingCone.inr dR).f c vS + DC.d (c-1) c b :=
+  have hz : z = (mappingCone.inr dR).f c vS + (DC).d (c-1) c b :=
     sub_eq_iff_eq_add.mp he
   rw [hz]
   exact (signedClass% cartierTotalCycleClass_add_boundary) DC c

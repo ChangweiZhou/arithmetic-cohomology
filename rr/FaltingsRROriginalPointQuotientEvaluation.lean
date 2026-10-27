@@ -126,7 +126,7 @@ theorem originalCartierQuotientPointEvaluation_tmul (k : J) (z : ℂ)
   rw [hu, pullbackMap_unit_top, pullbackUnitIso_unit_top]
   change (Scheme.ΓSpecIso (CommRingCat.of ℂ)).hom
     (r.appTop (baseHom (arithmeticComplexSupportMap C₀ σ E) z *
-      fσ.appTop ((pullbackUnitIso E.ι).hom.app ⊤ t))) = _
+      (fσ).appTop ((pullbackUnitIso E.ι).hom.app ⊤ t))) = _
   rw [map_mul, map_mul]
   have hr : r ≫ arithmeticComplexSupportMap C₀ σ E = 𝟙 _ := by
     calc
@@ -149,9 +149,9 @@ cycle, not merely every homology class modulo boundaries, is covered. -/
 local notation "rR" => originalCartierPrimalTotalArrow C E.ι E.cartier
 local notation "CPR" => mappingCone rR
 local notation "CP" => originalCartierTotalPrimalCone C E σ
-local notation "Z" => LinearMap.ker (CPR.d 0 1).hom
+local notation "Z" => LinearMap.ker ((CPR).d 0 1).hom
 local notation "F" => ModuleCat.extendScalars (algebraMap R ℂ)
-local notation "BC" => F.mapHomologicalComplex (ComplexShape.up ℤ)
+local notation "BC" => (F).mapHomologicalComplex (ComplexShape.up ℤ)
 local notation "coef" => originalCartierPrimalConeCoefficients C E σ
 local instance : PreservesFiniteLimits F :=
   ModuleCat.preservesFiniteLimits_extendScalars_of_flat
@@ -161,7 +161,7 @@ private def originalCartierPrimalCoefficientDegree (n : ℤ) :
     letI : Algebra K ℂ := σ.toAlgebra
     letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
     letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
-    (BC.obj CPR).X n ≅ CP.X n :=
+    ((BC).obj CPR).X n ≅ (CP).X n :=
   letI : Algebra K ℂ := σ.toAlgebra
   letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
   letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
@@ -172,7 +172,7 @@ private def originalCartierPrimalCoefficientDegree (n : ℤ) :
 /-- Exact cycle coverage of the fixed coefficient map, using its literal
 component inverse and the scalar-extended ORIGINAL kernel inclusion. -/
 theorem originalCartierPrimalTensorCycle_surjective_on_cycles
-    (x : CP.X 0) (hx : CP.d 0 1 x = 0) :
+    (x : (CP).X 0) (hx : (CP).d 0 1 x = 0) :
     letI : Algebra K ℂ := σ.toAlgebra
     letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
     letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
@@ -182,19 +182,19 @@ theorem originalCartierPrimalTensorCycle_surjective_on_cycles
   letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   let e := originalCartierPrimalCoefficientDegree C E σ 0
   let y := e.inv x
-  have hy : (BC.obj CPR).d 0 1 y = 0 := by
+  have hy : ((BC).obj CPR).d 0 1 y = 0 := by
     apply (originalCartierPrimalCoefficientDegree C E σ 1).toLinearEquiv.injective
-    change coef.f 1 ((BC.obj CPR).d 0 1 y) = coef.f 1 0
+    change (coef).f 1 (((BC).obj CPR).d 0 1 y) = (coef).f 1 0
     rw [map_zero, ← ModuleCat.comp_apply, HomologicalComplex.Hom.comm,
       ModuleCat.comp_apply]
-    change CP.d 0 1 (e.hom (e.inv x)) = 0
+    change (CP).d 0 1 (e.hom (e.inv x)) = 0
     simpa only [← ModuleCat.comp_apply, Iso.inv_hom_id, ModuleCat.id_apply] using hx
-  let h := (CPR.sc 0).moduleCatLeftHomologyData.map F
-  let v : ModuleCat.of ℂ ℂ ⟶ (BC.obj CPR).X 0 :=
+  let h := ((CPR).sc 0).moduleCatLeftHomologyData.map F
+  let v : ModuleCat.of ℂ ℂ ⟶ ((BC).obj CPR).X 0 :=
     ModuleCat.ofHom (LinearMap.toSpanSingleton ℂ _ y)
-  have hv : v ≫ (BC.obj CPR).d 0 1 = 0 := by
+  have hv : v ≫ ((BC).obj CPR).d 0 1 = 0 := by
     ext c
-    change (BC.obj CPR).d 0 1 (c • y) = 0
+    change ((BC).obj CPR).d 0 1 (c • y) = 0
     rw [map_smul, hy, smul_zero]
   let t : ℂ ⊗[R] Z := h.liftK v hv 1
   refine ⟨t, ?_⟩
@@ -242,7 +242,7 @@ private theorem originalCartierArithmeticSupportedScalar_singleton (k : J) (x : 
   let a := H0AddEquiv (modAb Q) ⊤ (originalCartierPrimalCycleArithmeticH0 C E x)
   let b := ((pointQuotientSmart% cartierPrimalB) C E x).val {i}
   have hs := originalCartierPrimalArithmeticH0_singleton C E x i
-  change Q.presheaf.map (homOfLE (show V ≤ ⊤ from le_top)).op a =
+  change (Q).presheaf.map (homOfLE (show V ≤ ⊤ from le_top)).op a =
     ((Scheme.Modules.pullbackPushforwardAdjunction E.ι).unit.app O).app V b at hs
   have hu := congrArg (fun m => m.app V b) (unit_app_unit_comp E.ι)
   have hn := (pullbackUnitIso E.ι).hom.naturality
@@ -335,7 +335,7 @@ theorem originalCartierTensorCycles_pointEvaluation (k : J) (t : ℂ ⊗[R] Z) :
   induction t using TensorProduct.induction_on with
   | zero =>
     simp only [map_zero, LinearEquiv.map_zero, Pi.zero_apply]
-    have hz := originalPointConeAugmentation_smul C E σ k 0 (0 : CP.X 0)
+    have hz := originalPointConeAugmentation_smul C E σ k 0 (0 : (CP).X 0)
     simpa only [zero_smul, zero_mul] using hz.symm
   | add t u ht hu =>
     simpa only [map_add,LinearEquiv.map_add,Pi.add_apply,
@@ -347,7 +347,7 @@ input is covered by the SAME scalar-extended arithmetic cycle kernel.
 No replacement pairing, point scalar, boundary representative, or equality
 hypothesis is supplied. -/
 theorem originalCartierPrimalConeQuotientPointH0_evaluation (k : J)
-    (x : CP.X 0) (hx : CP.d 0 1 x = 0) :
+    (x : (CP).X 0) (hx : (CP).d 0 1 x = 0) :
     letI : Algebra K ℂ := σ.toAlgebra
     letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
     letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)

@@ -56,7 +56,7 @@ variable
   (omega_rel : (resMetricLines% actualRRDivisor) C)
   (p : (resMetricLines% actualRRPrime) C) (hp : (C.f p.1).asIdeal = ⊥)
 local notation "E" => (resMetricLines% actualRRHorizontalCartier) C hregular hdim p hp
-local instance : IsIntegral E.D := (resMetricLines% actualRRPrimeClosure_isIntegral) C p
+local instance : IsIntegral (E).D := (resMetricLines% actualRRPrimeClosure_isIntegral) C p
 local notation "Lω" => (resMetricLines% actualRRDivisorSheaf) C hregular hdim omega_rel
 local notation "hLω" => (resMetricLines% actualRRDivisorSheaf_locallyRankOne) C hregular hdim omega_rel
 local notation "Pp" => (resMetricLines% actualRRPrimePositive) C hregular hdim p

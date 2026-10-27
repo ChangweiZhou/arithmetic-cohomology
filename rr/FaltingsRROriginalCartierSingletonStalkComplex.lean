@@ -39,20 +39,20 @@ local notation "U" => standardOpen R C.dimension i₀
 local notation "B" => (singletonComplex36% originalPointAmbientStalk) C E σ k
 local notation "α" => standardChartScalar R C.dimension i₀
 local notation "θ" => (singletonComplex36% originalPointCombinedStalkScalar) C E σ k
-local notation "ρ" => θ.comp α
+local notation "ρ" => (θ).comp α
 local notation "ι₀" => (singletonComplex36% originalPointAffineScalar) C E σ k
 local notation "θ₀" => (singletonComplex36% originalPointStalkScalar) C E σ k
 local notation "F" => ModuleCat.extendScalars ρ
-local notation "BC" => F.mapHomologicalComplex (ComplexShape.up ℤ)
+local notation "BC" => (F).mapHomologicalComplex (ComplexShape.up ℤ)
 local notation "Ev" => SheafOfModules.evaluation (space R C.dimension).ringCatSheaf (op U)
 local notation "G" => Ev ⋙ ModuleCat.extendScalars ι₀ ⋙ ModuleCat.extendScalars θ₀
-local notation "GZ" => G.mapHomologicalComplex (ComplexShape.up ℤ)
+local notation "GZ" => (G).mapHomologicalComplex (ComplexShape.up ℤ)
 
 /-- The original singleton counit on a genuine sheaf complex. -/
 def originalCartierSingletonStalkComplex
     (D : CochainComplex (space R C.dimension).Modules ℤ) :
-    BC.obj (serreCechTotal R C.dimension D) ⟶ GZ.obj D where
-  f n := F.map ((originalCartierTotalSingleton C i₀ D).f n) ≫
+    (BC).obj (serreCechTotal R C.dimension D) ⟶ (GZ).obj D where
+  f n := (F).map ((originalCartierTotalSingleton C i₀ D).f n) ≫
     originalCartierSingletonStalkSections C E σ k (D.X n) ≫
       (ModuleCat.extendScalarsComp ι₀ θ₀).hom.app _
   comm' n m hnm := by
@@ -61,10 +61,10 @@ def originalCartierSingletonStalkComplex
     have hT := (ModuleCat.extendScalarsComp ι₀ θ₀).hom.naturality
       (s3bAffineSectionMap U (D.d n m))
     simp only [Functor.comp_map] at hT
-    change F.map ((serreCechTotal R C.dimension D).d n m) ≫
-      F.map ((originalCartierTotalSingleton C i₀ D).f m) ≫ _ ≫ _ =
-        F.map ((originalCartierTotalSingleton C i₀ D).f n) ≫ _ ≫ _ ≫ _
-    rw [← F.map_comp_assoc, hD, F.map_comp, Category.assoc,
+    change (F).map ((serreCechTotal R C.dimension D).d n m) ≫
+      (F).map ((originalCartierTotalSingleton C i₀ D).f m) ≫ _ ≫ _ =
+        (F).map ((originalCartierTotalSingleton C i₀ D).f n) ≫ _ ≫ _ ≫ _
+    rw [← (F).map_comp_assoc, hD, (F).map_comp, Category.assoc,
       hS, Category.assoc, hT]
     rfl
 
@@ -84,9 +84,9 @@ theorem originalCartierSingletonStalkComplex_one_tmul
 strictly with the singleton, its scalar-extension counit, and the germ. -/
 @[reassoc] theorem originalCartierSingletonStalkComplex_natural
     {D D' : CochainComplex (space R C.dimension).Modules ℤ} (u : D ⟶ D') :
-    BC.map (serreCechTotalMap R C.dimension u) ≫
+    (BC).map (serreCechTotalMap R C.dimension u) ≫
       originalCartierSingletonStalkComplex C E σ k D' =
-    originalCartierSingletonStalkComplex C E σ k D ≫ GZ.map u := by
+    originalCartierSingletonStalkComplex C E σ k D ≫ (GZ).map u := by
   apply HomologicalComplex.hom_ext
   intro n
   have hD := congrArg (fun v => v.f n)
@@ -96,10 +96,10 @@ strictly with the singleton, its scalar-extension counit, and the germ. -/
     (s3bAffineSectionMap U (u.f n))
   simp only [HomologicalComplex.comp_f] at hD
   simp only [Functor.comp_map] at hT
-  change F.map ((serreCechTotalMap R C.dimension u).f n) ≫
-    F.map ((originalCartierTotalSingleton C i₀ D').f n) ≫ _ ≫ _ =
-      F.map ((originalCartierTotalSingleton C i₀ D).f n) ≫ _ ≫ _ ≫ _
-  rw [← F.map_comp_assoc, hD, F.map_comp, Category.assoc,
+  change (F).map ((serreCechTotalMap R C.dimension u).f n) ≫
+    (F).map ((originalCartierTotalSingleton C i₀ D').f n) ≫ _ ≫ _ =
+      (F).map ((originalCartierTotalSingleton C i₀ D).f n) ≫ _ ≫ _ ≫ _
+  rw [← (F).map_comp_assoc, hD, (F).map_comp, Category.assoc,
     hS, Category.assoc, hT]
   rfl
 
@@ -119,19 +119,19 @@ local notation "aT" => originalCartierDualTotalTruncationArrow C E.ι E.cartier 
 /-- The SAME original truncated cone localized at the SAME original point.
 The first comparison is Mathlib's canonical additive-functor/cone map. -/
 def originalCartierDualTruncatedConeStalk :
-    BC.obj (mappingCone aT) ⟶ mappingCone (GZ.map a) :=
+    (BC).obj (mappingCone aT) ⟶ mappingCone ((GZ).map a) :=
   (mappingCone.mapHomologicalComplexIso aT F).hom ≫
-    mappingCone.map (BC.map aT) (GZ.map a)
+    mappingCone.map ((BC).map aT) ((GZ).map a)
       (originalCartierSingletonStalkComplex C E σ k J₀)
       (originalCartierSingletonStalkComplex C E σ k J₁)
       (originalCartierSingletonStalkComplex_natural C E σ k a)
 
 @[reassoc] theorem originalCartierDualTruncatedConeStalk_inr :
-    BC.map (mappingCone.inr aT) ≫ originalCartierDualTruncatedConeStalk C E σ k =
-      originalCartierSingletonStalkComplex C E σ k J₁ ≫ mappingCone.inr (GZ.map a) := by
+    (BC).map (mappingCone.inr aT) ≫ originalCartierDualTruncatedConeStalk C E σ k =
+      originalCartierSingletonStalkComplex C E σ k J₁ ≫ mappingCone.inr ((GZ).map a) := by
   unfold originalCartierDualTruncatedConeStalk
   rw [← Category.assoc, mappingCone.map_inr]
-  exact (mappingCone.triangleMap (BC.map aT) (GZ.map a)
+  exact (mappingCone.triangleMap ((BC).map aT) ((GZ).map a)
     (originalCartierSingletonStalkComplex C E σ k J₀)
     (originalCartierSingletonStalkComplex C E σ k J₁)
     (originalCartierSingletonStalkComplex_natural C E σ k a)).comm₂

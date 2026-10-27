@@ -100,21 +100,21 @@ variable [IsIntegral C.X]
   (hdim : ∀ y : C.X, ringKrullDim (C.X.presheaf.stalk y) ≤ 2)
   (p : (resProdLines% actualRRPrime) C) (hp : (C.f p.1).asIdeal = ⊥)
 local notation "E" => (resProdLines% actualRRHorizontalCartier) C hregular hdim p hp
-local instance : IsIntegral E.D := (resProdLines% actualRRPrimeClosure_isIntegral) C p
+local instance : IsIntegral (E).D := (resProdLines% actualRRPrimeClosure_isIntegral) C p
 local notation "ss" => primeHorizontalOrderedPoints C E σ
 
 /-- The exact original support-indexed product used in the residue determinant.
 No replacement support enumeration or off-diagonal kernel is inserted. -/
 theorem actualRRHorizontalResidueGreenProduct_eq_unitFactor :
-    (∏ j : Fin ss.length,
+    (∏ j : Fin (ss).length,
       ((resProdFibre% actualRRHorizontalAffine_otherOriginalGreenProduct)
         (C := C) (hregular := hregular) (hdim := hdim) (p := p) (hp := hp)
         (σ := σ) (hSmooth := hSmooth) (P := P) (A := A)
         (hConnected := hConnected) j)) =
       (actualRRUnitOrderedGreenFactor C σ hSmooth P A hConnected ss)⁻¹ ^ 2 := by
-  have hprod (f : Pt → ℝ) : (∏ j : Fin ss.length, f ss[j.val]) = (ss.map f).prod := by
+  have hprod (f : Pt → ℝ) : (∏ j : Fin (ss).length, f ss[j.val]) = ((ss).map f).prod := by
     rw [← List.prod_ofFn, List.ofFn_getElem_eq_map]
-  change (∏ j : Fin ss.length, ∏ k : Fin ss.length,
+  change (∏ j : Fin (ss).length, ∏ k : Fin (ss).length,
     if ss[k.val] = ss[j.val] then 1 else G ss[k.val] ss[j.val]) = _
   simp_rw [hprod]
   change actualRRResidueOtherGreenProduct C σ hSmooth P A hConnected ss = _

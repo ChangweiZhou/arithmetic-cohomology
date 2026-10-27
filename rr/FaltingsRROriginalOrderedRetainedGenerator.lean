@@ -165,7 +165,7 @@ def arithmeticOriginalKernelPointLambdaEquiv :
     letI : Algebra K ℂ := σ.toAlgebra
     letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
     letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
-    pointLambda C σ (complexLine C σ A) ≃ₗ[ℂ] pointLambda C σ S.X₁ :=
+    pointLambda C σ (complexLine C σ A) ≃ₗ[ℂ] pointLambda C σ (S).X₁ :=
   letI : Algebra K ℂ := σ.toAlgebra
   letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
   letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
@@ -184,13 +184,13 @@ local instance : FiniteDimensional ℂ (ℂ ⊗[𝓞 K] HR (baseHom C.f) A 0) :=
 local instance : FiniteDimensional ℂ (ℂ ⊗[𝓞 K] HR (baseHom C.f) A 1) :=
   FiniteDimensional.of_injective ((retainedPoint% arithmeticPointH1) C σ A hA).toLinearMap
     ((retainedPoint% arithmeticPointH1) C σ A hA).injective
-local instance : FiniteDimensional ℂ (HR φ S.X₁ 0) :=
+local instance : FiniteDimensional ℂ (HR φ (S).X₁ 0) :=
   FiniteDimensional.of_injective
     (LinearEquiv.ofBijective (cohomologyLinearMap φ (arithmeticOriginalKernelSheafMap C σ E N) 0)
       (arithmeticOriginalKernelCohomology_bijective C σ E N hN).1).symm.toLinearMap
     (LinearEquiv.ofBijective (cohomologyLinearMap φ (arithmeticOriginalKernelSheafMap C σ E N) 0)
       (arithmeticOriginalKernelCohomology_bijective C σ E N hN).1).symm.injective
-local instance : FiniteDimensional ℂ (HR φ S.X₁ 1) :=
+local instance : FiniteDimensional ℂ (HR φ (S).X₁ 1) :=
   FiniteDimensional.of_injective
     (LinearEquiv.ofBijective (cohomologyLinearMap φ (arithmeticOriginalKernelSheafMap C σ E N) 1)
       (arithmeticOriginalKernelCohomology_bijective C σ E N hN).2).symm.toLinearMap
@@ -198,9 +198,9 @@ local instance : FiniteDimensional ℂ (HR φ S.X₁ 1) :=
       (arithmeticOriginalKernelCohomology_bijective C σ E N hN).2).symm.injective
 local instance (j : ℕ) : FiniteDimensional ℂ (HR φ M j) :=
   complexFibre_line_cohomology_finite C σ M hM j
-local instance : Subsingleton (HR φ S.X₃ 1) :=
+local instance : Subsingleton (HR φ (S).X₃ 1) :=
   arithmeticComplexQuotientH1_subsingleton C σ E N hN
-local instance : FiniteDimensional ℂ (HR φ S.X₃ 0) :=
+local instance : FiniteDimensional ℂ (HR φ (S).X₃ 0) :=
   module_finite_of_exact (PointPair.seqG φ S 0)
     (PointPair.seqδ φ S (kernelSequence_shortExact _))
     (LinearMap.exact_iff.mp (PointPair.seqGδ_exact φ S (kernelSequence_shortExact _))).symm
@@ -275,7 +275,7 @@ def arithmeticOriginalOrderedQuotientExteriorEquiv :
     letI : Algebra K ℂ := σ.toAlgebra
     letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
     letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
-    TopExterior (HR φ T.X₃ 0) ≃ₗ[ℂ] TopExterior (HR φ S.X₃ 0) :=
+    TopExterior (HR φ (T).X₃ 0) ≃ₗ[ℂ] TopExterior (HR φ (S).X₃ 0) :=
   letI : Algebra K ℂ := σ.toAlgebra
   letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
   letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)

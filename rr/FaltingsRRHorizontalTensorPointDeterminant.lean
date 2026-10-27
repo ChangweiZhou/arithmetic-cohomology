@@ -117,15 +117,15 @@ theorem actualRRNormTensorRight_frameNorm :
     apply (Fintype.equivFin J).injective
     apply Fin.ext
     rfl
-  have hre := actualRRFrameDeterminant_reindex bM rowsM r vM.toLinearMap
+  have hre := actualRRFrameDeterminant_reindex bM rowsM r (vM).toLinearMap
   rw [hr] at hre
-  have hd := actualRRPointFrameDeterminant_scalar (bM.reindex r) bU idxU
+  have hd := actualRRPointFrameDeterminant_scalar ((bM).reindex r) bU idxU
     (actualRRNormTensorRightComplexEquiv C E L M hL hM σ)
-    vM.toLinearMap vU.toLinearMap (fun j => m[j])
+    (vM).toLinearMap (vU).toLinearMap (fun j => m[j])
     (actualRRNormTensorRight_weighted C E L M hL hM σ dM)
   rw [actualRRNormTensorRightComplex_determinant C E L M hL hM σ] at hd
   rw [hre] at hd
-  have hunit : ‖(LinearMap.toMatrix bU rowsU vU.toLinearMap).det‖ =
+  have hunit : ‖(LinearMap.toMatrix bU rowsU (vU).toLinearMap).det‖ =
       actualRRRestrictionUnitFrameNorm C E σ :=
     (actualRRRestrictionUnitFrameNorm_eq_det C E σ).symm
   rw [hunit] at hd
@@ -155,11 +155,11 @@ theorem actualRRNormTensorProduct_frameNorm :
     apply (Fintype.equivFin J).injective
     apply Fin.ext
     rfl
-  have hre := actualRRFrameDeterminant_reindex bLM rowsLM r vLM.toLinearMap
+  have hre := actualRRFrameDeterminant_reindex bLM rowsLM r (vLM).toLinearMap
   rw [hr] at hre
-  have hd := actualRRPointFrameDeterminant_scalar (bLM.reindex r) bL idxL
+  have hd := actualRRPointFrameDeterminant_scalar ((bLM).reindex r) bL idxL
     (actualRRNormTensorProductComplexEquiv C E L M hL hM σ)
-    vLM.toLinearMap vL.toLinearMap (fun j => m[j])
+    (vLM).toLinearMap (vL).toLinearMap (fun j => m[j])
     (actualRRNormTensorProduct_weighted C E L M hL hM σ dL dM)
   rw [actualRRNormTensorProductComplex_determinant C E L M hL hM σ, hre] at hd
   simpa only [actualRRDatumRestrictionFrameNorm, actualRRSupportFrameMetricMatrix,

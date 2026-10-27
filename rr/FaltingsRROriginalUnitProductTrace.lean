@@ -167,9 +167,9 @@ private theorem unitProductPairing_naturality (u : O ⟶ O)
     letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
     letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     originalPointSerrePairing0 C O hO σ
-      (cohomologyLinearMap φ (PB.map (arithmeticSerreTargetMap C hO hO u)) 1 z) b =
+      (cohomologyLinearMap φ ((PB).map (arithmeticSerreTargetMap C hO hO u)) 1 z) b =
     originalPointSerrePairing0 C O hO σ z
-      (cohomologyLinearMap φ (PB.map u) 0 b) := by
+      (cohomologyLinearMap φ ((PB).map u) 0 b) := by
   letI : Algebra K ℂ := σ.toAlgebra
   letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
   letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
@@ -187,17 +187,17 @@ private theorem unitProductPairing_naturality (u : O ⟶ O)
     let HC := (unitProductScalarHomotopy%) (F := ℂ) HK
     exact ⟨by simpa only [Tσ, Gσ, DFσ, T, G, F, originalComplexConeHom,
       originalConeScalarExtensionHom, TwoTermHom.comp, LinearMap.baseChange_comp] using HC⟩
-  obtain ⟨z, rfl⟩ := eSO₁.surjective z
-  obtain ⟨b, rfl⟩ := eO₀.surjective b
+  obtain ⟨z, rfl⟩ := (eSO₁).surjective z
+  obtain ⟨b, rfl⟩ := (eO₀).surjective b
   rw [← (unitProductIdeal% idealSerreModelPointH1_naturality)
       C₀ SO SO hSO hSO (arithmeticSerreTargetMap C hO hO u) N N σ,
     ← (unitProductIdeal% idealSerreModelPointH0_naturality) C₀ O O hO hO u M M σ]
-  change originalComplexDualH1 σ M.d
+  change originalComplexDualH1 σ (M).d
       ((originalS3BComplexTrace C O hO σ).H1map
-        (eSO₁.symm (eSO₁ (Gσ.H1map z)))) (eO₀.symm (eO₀ b)) =
-    originalComplexDualH1 σ M.d
-      ((originalS3BComplexTrace C O hO σ).H1map (eSO₁.symm (eSO₁ z)))
-        (eO₀.symm (eO₀ (Fσ.H0map b)))
+        ((eSO₁).symm (eSO₁ (Gσ.H1map z)))) ((eO₀).symm (eO₀ b)) =
+    originalComplexDualH1 σ (M).d
+      ((originalS3BComplexTrace C O hO σ).H1map ((eSO₁).symm (eSO₁ z)))
+        ((eO₀).symm (eO₀ (Fσ.H0map b)))
   simp only [LinearEquiv.symm_apply_apply]
   rw [← (unitProductIdeal% idealSerreGeometricTrace_H1) C O hO σ,
     ← (unitProductIdeal% idealSerreGeometricTrace_H1) C O hO σ]
@@ -357,7 +357,7 @@ private theorem unitProductFunction_one_tmul
     letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     originalAdjunctionGlobalFunction C σ
       (arithmeticPointH0 C₀ σ O hO (1 ⊗ₜ[𝓞 K] b)) =
-    jσ.appTop (H0AddEquiv (modAb O) ⊤ b) := by
+    (jσ).appTop (H0AddEquiv (modAb O) ⊤ b) := by
   letI : Algebra K ℂ := σ.toAlgebra
   letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
   letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
@@ -373,7 +373,7 @@ private theorem unitProductH0_unit (b : HR (baseHom C.f) O 0) :
     letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
     letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     cohomologyLinearMap φ
-      (PB.map (unitProductMulHom O (H0AddEquiv (modAb O) ⊤ b))) 0
+      ((PB).map (unitProductMulHom O (H0AddEquiv (modAb O) ⊤ b))) 0
       (originalAdjunctionPointUnitH0 C σ) =
     arithmeticPointH0 C₀ σ O hO (1 ⊗ₜ[𝓞 K] b) := by
   letI : Algebra K ℂ := σ.toAlgebra
@@ -382,10 +382,10 @@ private theorem unitProductH0_unit (b : HR (baseHom C.f) O 0) :
   apply (H0AddEquiv (modAb (complexLine C₀ σ O)) ⊤).injective
   change H0AddEquiv (modAb (complexLine C₀ σ O)) ⊤
       (H'map ((moduleSheafToAb Xσ).map
-        (PB.map (unitProductMulHom O (H0AddEquiv (modAb O) ⊤ b)))) 0 ⊤
+        ((PB).map (unitProductMulHom O (H0AddEquiv (modAb O) ⊤ b)))) 0 ⊤
           (originalAdjunctionPointUnitH0 C σ)) = _
   rw [H'map_apply, H0AddEquiv_comp_mk₀, originalArithmeticPointH0_section]
-  change (PB.map (unitProductMulHom O (H0AddEquiv (modAb O) ⊤ b))).app ⊤
+  change ((PB).map (unitProductMulHom O (H0AddEquiv (modAb O) ⊤ b))).app ⊤
     (H0AddEquiv (modAb (complexLine C₀ σ O)) ⊤
       ((H0AddEquiv (modAb (complexLine C₀ σ O)) ⊤).symm
         ((pullbackUnitIso jσ).inv.app ⊤ (1 : Γ(Xσ, ⊤))))) = _

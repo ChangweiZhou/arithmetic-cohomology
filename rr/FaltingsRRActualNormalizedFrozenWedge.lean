@@ -66,7 +66,7 @@ variable
   (p : (greenResidueLines% actualRRPrime) (C.toProjectiveFlatRelativeCurve))
   (hp : (C.f p.1).asIdeal = ⊥)
 local notation "E" => (greenResidueLines% actualRRHorizontalCartier) C₀ hregular hdim p hp
-local instance : IsIntegral E.D := (greenResidueLines% actualRRPrimeClosure_isIntegral) C₀ p
+local instance : IsIntegral (E).D := (greenResidueLines% actualRRPrimeClosure_isIntegral) C₀ p
 local notation "I" => (greenResidueLines% actualRRPrimeNegative) C₀ p
 local notation "Pp" => (greenResidueLines% actualRRPrimePositive) C₀ hregular hdim p
 local notation "hPp" => (greenResidueLines% actualRRPrimePositive_locallyRankOne) C₀ hregular hdim p
@@ -116,18 +116,18 @@ variable (i : Fin (C.dimension + 1)) (a : chartRing (C.toProjectiveFlatRelativeC
   (hqW : Set.range (q[j]).val ⊆ (W : Set (complexFibre (C.toProjectiveFlatRelativeCurve) w.embedding)))
 local notation "T" => localizedRing C w.embedding i a r
 local notation "U" => Γ(Xσ,W)
-local notation "R" => Xσ.presheaf.stalk xj
+local notation "R" => (Xσ).presheaf.stalk xj
 local notation "f" => principalRestriction C w.embedding i a
 local notation "g" => localizationMap C w.embedding i a r
 local notation "u" => refinedChartMap C₀ w.embedding i (f ≫ g)
 local notation "α" => commonRefinementRingMap u W hW hRange
-local notation "γ" => Xσ.presheaf.germ W xj (hqW ⟨_,rfl⟩)
+local notation "γ" => (Xσ).presheaf.germ W xj (hqW ⟨_,rfl⟩)
 local notation "L" => complexLine C₀ w.embedding (omegaAdj C)
-local notation "tW" => Xσ.presheaf.map (homOfLE hWG).op (dG).2.2.1
+local notation "tW" => (Xσ).presheaf.map (homOfLE hWG).op (dG).2.2.1
 local instance : Algebra ℂ U := affineSectionAlgebra (complexFibreMap C₀ w.embedding) W
-local instance : Algebra U R := γ.hom.toAlgebra
-local instance : Algebra T U := α.hom.toAlgebra
-local instance : Algebra T R := (γ.hom.comp α.hom).toAlgebra
+local instance : Algebra U R := (γ).hom.toAlgebra
+local instance : Algebra T U := (α).hom.toAlgebra
+local instance : Algebra T R := ((γ).hom.comp (α).hom).toAlgebra
 local instance : IsScalarTower T U R := IsScalarTower.of_algebraMap_eq' rfl
 local notation "xt" => actualRRFrozenPacketAmbientDerivativeInput
   C hregular hdim hSmooth w P A hConnected p hp j i a r W hW hWG hRange hqW
@@ -135,15 +135,15 @@ local notation "Ψ" => actualSectionDifferentialEquiv
   C w.embedding i a r k b h hSmooth qB W hW hRange
 
 
-local notation "B" => Pσ.presheaf.stalk (iσ xj)
+local notation "B" => (Pσ).presheaf.stalk (iσ xj)
 local notation "εR" => Scheme.stalkClosedPointTo (q[j]).val
 local notation "εB" => Scheme.stalkClosedPointTo ((q[j]).val ≫ iσ)
-local notation "β" => (iσ.stalkMap xj).hom
-local instance : Algebra B R := β.toAlgebra
-local instance : Algebra R ℂ := εR.hom.toAlgebra
-local instance : Algebra B ℂ := εB.hom.toAlgebra
-local instance : Algebra U ℂ := (εR.hom.comp γ.hom).toAlgebra
-local instance : Algebra T ℂ := (εR.hom.comp (γ.hom.comp α.hom)).toAlgebra
+local notation "β" => ((iσ).stalkMap xj).hom
+local instance : Algebra B R := (β).toAlgebra
+local instance : Algebra R ℂ := (εR).hom.toAlgebra
+local instance : Algebra B ℂ := (εB).hom.toAlgebra
+local instance : Algebra U ℂ := ((εR).hom.comp (γ).hom).toAlgebra
+local instance : Algebra T ℂ := ((εR).hom.comp ((γ).hom.comp (α).hom)).toAlgebra
 local instance : IsScalarTower T R ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
 local instance : IsScalarTower U R ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
 local instance : IsScalarTower T U ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
@@ -234,11 +234,11 @@ theorem actualRRNormalizedFrozenAmbientPointEquiv_equation_basis
 
 /-- Ordered original conormal-plus-Green-lift wedge, with SAME detA. -/
 theorem actualRRNormalizedFrozenAmbientPoint_wedge :
-    exteriorPower.map (C.codimension+1) ep.toLinearMap
+    exteriorPower.map (C.codimension+1) (ep).toLinearMap
       (conormalWedgeMap ((nestedCotangentInjection C w.embedding i f g).baseChange ℂ)
         ((nestedEquationBasis C w.embedding i f g k b h).baseChange ℂ) xp) =
-      εB.hom Mdet.det • exteriorPower.ιMulti ℂ (C.codimension+1) (fun v => dc (lv v)) := by
-  change exteriorPower.map (C.codimension+1) ep.toLinearMap
+      (εB).hom (Mdet).det • exteriorPower.ιMulti ℂ (C.codimension+1) (fun v => dc (lv v)) := by
+  change exteriorPower.map (C.codimension+1) (ep).toLinearMap
     (exteriorPower.ιMulti ℂ (C.codimension+1) (Fin.snoc _ xp)) = _
   rw [exteriorPower.map_apply_ιMulti]
   have hs : (fun v => ep (Fin.snoc
@@ -249,7 +249,7 @@ theorem actualRRNormalizedFrozenAmbientPoint_wedge :
     refine Fin.lastCases ?_ (fun a => ?_) v
     · simp only [Fin.snoc_last,actualRRNormalizedFrozenAmbientPointInput_readback]
     · simp only [Fin.snoc_castSucc,actualRRNormalizedFrozenAmbientPointEquiv_equation_basis]
-  rw [show ep.toLinearMap ∘ Fin.snoc _ xp = _ from hs]
+  rw [show (ep).toLinearMap ∘ Fin.snoc _ xp = _ from hs]
   exact actualRRFrozenComplexAmbientDifferential_snoc_wedge
     C hregular hdim hSmooth w P A hConnected p hp j k hk W hWG hqW hW
 
@@ -279,20 +279,20 @@ local notation "J" => actualRRNormalizedFrozenTensorCoordinate
 /-- Literal original normal functional tensored with the SAME ordered point
 linear-equation top wedge. No trace is used to select this vector. -/
 def actualRRNormalizedFrozenPointChartClass : ℂ ⊗[T] NJ :=
-  J.symm (((1:ℂ) ⊗ₜ[T] ng) ⊗ₜ[ℂ]
+  (J).symm (((1:ℂ) ⊗ₜ[T] ng) ⊗ₜ[ℂ]
     exteriorPower.ιMulti ℂ (C.codimension+1) (fun v => dc (lv v)))
 
 private theorem normalizedFrozenTensorCoordinate_generator
     (x : ℂ ⊗[T] NM) :
     J ((originalRRNormalizedGeneratorWedge C w.embedding i f g k b h).baseChange ℂ x) =
       ((1:ℂ) ⊗ₜ[T] ng) ⊗ₜ[ℂ]
-        exteriorPower.map (C.codimension+1) ep.toLinearMap
+        exteriorPower.map (C.codimension+1) (ep).toLinearMap
           (conormalWedgeMap ((nestedCotangentInjection C w.embedding i f g).baseChange ℂ)
             ((nestedEquationBasis C w.embedding i f g k b h).baseChange ℂ) x) := by
   let Rhs : (ℂ ⊗[T] NM) →ₗ[ℂ]
       ((ℂ ⊗[T] DN) ⊗[ℂ] (⋀[ℂ]^(C.codimension+1) (ℂ ⊗[B] Ω))) :=
     (TensorProduct.mk ℂ _ _ ((1:ℂ) ⊗ₜ[T] ng)).comp
-      ((exteriorPower.map (C.codimension+1) ep.toLinearMap).comp
+      ((exteriorPower.map (C.codimension+1) (ep).toLinearMap).comp
         (conormalWedgeMap ((nestedCotangentInjection C w.embedding i f g).baseChange ℂ)
           ((nestedEquationBasis C w.embedding i f g k b h).baseChange ℂ)))
   change _ = Rhs x
@@ -344,9 +344,9 @@ private theorem normalizedFrozenTensorCoordinate_generator
 original normal/point-chart wedge class, BEFORE any trace evaluation. -/
 theorem actualRRNormalizedFrozenGenerator_eq_det_pointChart :
     (originalRRNormalizedGeneratorWedge C w.embedding i f g k b h).baseChange ℂ xp =
-      εB.hom Mdet.det • actualRRNormalizedFrozenPointChartClass
+      (εB).hom (Mdet).det • actualRRNormalizedFrozenPointChartClass
         C hregular hdim w p hp j i a r k b h W hW hRange hqW := by
-  apply J.injective
+  apply (J).injective
   rw [normalizedFrozenTensorCoordinate_generator,
     actualRRNormalizedFrozenAmbientPoint_wedge,map_smul,
     actualRRNormalizedFrozenPointChartClass,LinearEquiv.apply_symm_apply,
@@ -405,7 +405,7 @@ theorem actualRRNormalizedFrozenConormalPoint_eq_det_pointChart :
     actualRRNormalizedFrozenConormalPoint
       C hregular hdim hSmooth w P A hConnected p hp j i a r k b h
         W hW hWG hRange hqW =
-    εB.hom Mdet.det • actualRRNormalizedFrozenPointChartConormalPoint
+    (εB).hom (Mdet).det • actualRRNormalizedFrozenPointChartConormalPoint
       C hregular hdim w p hp j i a r k b h W hW hRange hqW := by
   apply (originalRRAdjunctionPointSectionEquiv C w.embedding i a r k b h
     W hW hRange (q[j]).val hqW).injective
@@ -422,7 +422,7 @@ variable (omega_rel : (greenResidueLines% actualRRDivisor) C₀)
   (eCanonical : (greenResidueLines% actualRRDivisorSheaf)
     C₀ hregular hdim omega_rel ≅ omegaAdj C)
 local notation "Nω" => (greenResidueLines% actualRRDivisorSheaf) C₀ hregular hdim omega_rel
-local notation "Sω" => arithmeticSerreTarget C (immersionIdealSheaf E.ι) E.cartier
+local notation "Sω" => arithmeticSerreTarget C (immersionIdealSheaf (E).ι) (E).cartier
 
 /-- The original ordered normal/point-chart top-wedge class, through the
 SAME given canonical presentation and SAME inverse Green ideal frame, in
@@ -442,7 +442,7 @@ theorem actualRRNormalizedFrozenResiduePoint_eq_det_pointChart :
     actualRRNormalizedFrozenResiduePoint
       C hregular hdim hSmooth w P A hConnected p hp j i a r k b h
         W hW hWG hRange hqW omega_rel eCanonical =
-      εB.hom Mdet.det • actualRRNormalizedFrozenPointChartResiduePoint
+      (εB).hom (Mdet).det • actualRRNormalizedFrozenPointChartResiduePoint
         C hregular hdim hSmooth w P A hConnected p hp j i a r k b h
           W hW hRange hqW omega_rel eCanonical := by
   unfold actualRRNormalizedFrozenResiduePoint actualRRNormalizedFrozenCanonicalPoint
@@ -457,7 +457,7 @@ theorem actualRRHorizontalFrozenEquationResidueVector_eq_det_pointChart :
     actualRRHorizontalFrozenEquationResidueVector C hregular hdim hSmooth
       w P A hConnected p hp omega_rel eCanonical j i a r k b h qB
         W hW hWG hRange hqW =
-      εB.hom Mdet.det • actualRRNormalizedFrozenPointChartResiduePoint
+      (εB).hom (Mdet).det • actualRRNormalizedFrozenPointChartResiduePoint
         C hregular hdim hSmooth w P A hConnected p hp j i a r k b h
           W hW hRange hqW omega_rel eCanonical := by
   rw [← actualRRNormalizedFrozenResiduePoint_eq_frozen

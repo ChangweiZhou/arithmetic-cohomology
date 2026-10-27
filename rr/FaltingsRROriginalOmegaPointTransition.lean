@@ -220,20 +220,20 @@ variable {K : Type} [Field K] [NumberField K]
 local notation "C₀" => C.toProjectiveFlatRelativeCurve
 variable (p : (omegaLines% actualRRPrime) (C.toProjectiveFlatRelativeCurve)) (hp : (C.f p.1).asIdeal = ⊥)
 local notation "E" => (omegaLines% actualRRHorizontalCartier) C₀ hregular hdim p hp
-local instance : IsIntegral E.D := (omegaLines% actualRRPrimeClosure_isIntegral) C₀ p
+local instance : IsIntegral (E).D := (omegaLines% actualRRPrimeClosure_isIntegral) C₀ p
 variable (j : Fin (primeHorizontalOrderedPoints (C.toProjectiveFlatRelativeCurve) ((omegaLines% actualRRHorizontalCartier) (C.toProjectiveFlatRelativeCurve) hregular hdim p hp) w.embedding).length)
 local notation "q" => (omegaOrdered% actualRRHorizontalOrderedPoint)
   C₀ hregular hdim p hp w.embedding j
 local notation "Xσ" => complexFibre C₀ w.embedding
 local notation "iσ" => complexFibreProjectiveEmbedding C₀ w.embedding
 local notation "πP" => complexProjectiveAmbientProjection C₀ w.embedding
-local notation "qπ" => q.val ≫ complexFibreι C₀ w.embedding
+local notation "qπ" => (q).val ≫ complexFibreι C₀ w.embedding
 local notation "qP" => qπ ≫ C.embedding
-local notation "xj" => q.val (IsLocalRing.closedPoint (CommRingCat.of ℂ))
+local notation "xj" => (q).val (IsLocalRing.closedPoint (CommRingCat.of ℂ))
 local notation "N" => arithmeticNormalDeterminant C
 local notation "O" => arithmeticAmbientCanonical C
 local notation "ω" => omegaAdj C
-local notation "Fibre[" M "]" => GeometricComplexPointFibre (complexLine C₀ w.embedding M) q.val
+local notation "Fibre[" M "]" => GeometricComplexPointFibre (complexLine C₀ w.embedding M) (q).val
 attribute [local instance] coordinateAlgebra
 local instance : Algebra K ℂ := w.embedding.toAlgebra
 local instance : Field (primeHorizontalGenericField C₀ E) := primeHorizontalGenericField_field C₀ E
@@ -289,7 +289,7 @@ def actualRRFrozenSerrePacketOmegaSection : Γ(ω,Vi) :=
 /-- The packet point is defined by the actual source section and canonical
 double-pullback comparison, not as a scalar multiple of the old point. -/
 def actualRRFrozenSerrePacketOmegaPoint : Fibre[ω] :=
-  (((Scheme.Modules.pullbackComp q.val (complexFibreι C₀ w.embedding)).inv.app ω).app ⊤)
+  (((Scheme.Modules.pullbackComp (q).val (complexFibreι C₀ w.embedding)).inv.app ω).app ⊤)
     (canonicalPullbackSection qπ ω Vi
       (actualRRFrozenSerrePacketFrame_mem C hregular hdim w p hp j i a r k b h W hRange hqW)
       (actualRRFrozenSerrePacketOmegaSection C i k))
@@ -324,8 +324,8 @@ private theorem omegaPoint_normal_transition :
 projective point morphism on the SAME original projective overlap. -/
 private theorem omegaPoint_transition_scalar :
     actualRRFrozenProjectiveTransitionScalar C hregular hdim w p hp j i a r W hRange hqW =
-      canonicalSectionScalarMap qP (Ui ⊓ U₀) hPov (γ.transition i i₀) := by
-  let Q := q.val ≫ iσ
+      canonicalSectionScalarMap qP (Ui ⊓ U₀) hPov ((γ).transition i i₀) := by
+  let Q := (q).val ≫ iσ
   let Z := Ui ⊓ U₀
   let Zσ := πP ⁻¹ᵁ Z
   have hz : Q (IsLocalRing.closedPoint (CommRingCat.of ℂ)) ∈ Zσ :=
@@ -336,27 +336,27 @@ private theorem omegaPoint_transition_scalar :
     dsimp only [Q]
     rw [Category.assoc,complexFibreProjectiveEmbedding_projection,← Category.assoc]
   have hg := ConcreteCategory.congr_hom
-    (Scheme.germ_stalkClosedPointTo Q Zσ hz) (πP.app Z (γ.transition i i₀))
+    (Scheme.germ_stalkClosedPointTo Q Zσ hz) ((πP).app Z ((γ).transition i i₀))
   have hg' : Scheme.stalkClosedPointTo Q
       ((complexProjectiveAmbient C₀ w.embedding).presheaf.germ Zσ
         (Q (IsLocalRing.closedPoint (CommRingCat.of ℂ))) hz
-        (πP.app Z (γ.transition i i₀))) =
+        ((πP).app Z ((γ).transition i i₀))) =
       (Scheme.ΓSpecIso (CommRingCat.of ℂ)).hom
-        (Q.appLE Zσ ⊤ htop (πP.app Z (γ.transition i i₀))) := by
+        (Q.appLE Zσ ⊤ htop ((πP).app Z ((γ).transition i i₀))) := by
     simpa only [ConcreteCategory.comp_apply,Iso.trans_hom,Functor.mapIso_hom,
       Iso.op_hom,eqToIso.hom,Scheme.Hom.appLE] using hg
-  have hc : Q.appLE Zσ ⊤ htop (πP.app Z (γ.transition i i₀)) =
-      qP.appLE Z ⊤ hPov (γ.transition i i₀) := by
+  have hc : Q.appLE Zσ ⊤ htop ((πP).app Z ((γ).transition i i₀)) =
+      (qP).appLE Z ⊤ hPov ((γ).transition i i₀) := by
     have hm := Scheme.Hom.appLE_comp_appLE Q πP Z Zσ ⊤ le_rfl htop
-    have hs := ConcreteCategory.congr_hom hm (γ.transition i i₀)
+    have hs := ConcreteCategory.congr_hom hm ((γ).transition i i₀)
     simpa only [Scheme.Hom.appLE,homOfLE_refl,Functor.map_id,Category.comp_id,
       ConcreteCategory.comp_apply,hfac] using hs
   change Scheme.stalkClosedPointTo Q
     ((complexProjectiveAmbient C₀ w.embedding).presheaf.germ Zσ
       (Q (IsLocalRing.closedPoint (CommRingCat.of ℂ))) hz
-      (πP.app Z (γ.transition i i₀))) =
+      ((πP).app Z ((γ).transition i i₀))) =
     (Scheme.ΓSpecIso (CommRingCat.of ℂ)).hom
-      (qP.appLE Z ⊤ hPov (γ.transition i i₀))
+      ((qP).appLE Z ⊤ hPov ((γ).transition i i₀))
   exact hg'.trans (congrArg (Scheme.ΓSpecIso (CommRingCat.of ℂ)).hom hc)
 
 /-- The actual original ambient source frames have the exact original
@@ -417,19 +417,19 @@ theorem actualRRFrozenSerreOriginalOmegaPoint_transition :
       actualRRFrozenSerrePacketOmegaPoint
         C hregular hdim w p hp j i a r k b h W hRange hqW := by
   let e := ((moduleSpecΓFunctor (R:=CommRingCat.of ℂ)).mapIso
-    ((Scheme.Modules.pullbackComp q.val (complexFibreι C₀ w.embedding)).app ω ≪≫
+    ((Scheme.Modules.pullbackComp (q).val (complexFibreι C₀ w.embedding)).app ω ≪≫
       originalTensorPullbackIso qπ (originalTensorCover C)
         (normalCoordinates C) (ambientCoordinates C) (cover C))).toLinearEquiv
   have hcancel (z : Γ((Scheme.Modules.pullback qπ).obj ω,⊤)) :
-      e (((Scheme.Modules.pullbackComp q.val (complexFibreι C₀ w.embedding)).inv.app ω).app ⊤ z) =
+      e (((Scheme.Modules.pullbackComp (q).val (complexFibreι C₀ w.embedding)).inv.app ω).app ⊤ z) =
         (originalTensorPullbackIso qπ (originalTensorCover C)
           (normalCoordinates C) (ambientCoordinates C) (cover C)).hom.app ⊤ z := by
     change (originalTensorPullbackIso qπ (originalTensorCover C)
       (normalCoordinates C) (ambientCoordinates C) (cover C)).hom.app ⊤
-      (((Scheme.Modules.pullbackComp q.val (complexFibreι C₀ w.embedding)).hom.app ω).app ⊤
-        (((Scheme.Modules.pullbackComp q.val (complexFibreι C₀ w.embedding)).inv.app ω).app ⊤ z)) = _
+      (((Scheme.Modules.pullbackComp (q).val (complexFibreι C₀ w.embedding)).hom.app ω).app ⊤
+        (((Scheme.Modules.pullbackComp (q).val (complexFibreι C₀ w.embedding)).inv.app ω).app ⊤ z)) = _
     have hc := congrArg (fun t => t.app ⊤ z)
-      ((Scheme.Modules.pullbackComp q.val (complexFibreι C₀ w.embedding)).app ω).inv_hom_id
+      ((Scheme.Modules.pullbackComp (q).val (complexFibreι C₀ w.embedding)).app ω).inv_hom_id
     rw [hc]
   apply e.injective
   rw [map_smul]

@@ -75,8 +75,8 @@ theorem originalAdjunctionPullbackUnit_topFrame :
   letI : Algebra K ℂ := σ.toAlgebra
   letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
   letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
-  let a := (d.basis.reindex (finCongr h)).map g
-  let b := u.basis
+  let a := ((d).basis.reindex (finCongr h)).map g
+  let b := (u).basis
   let e := originalSupportedUnitPointScalarExtension C₀ E σ
   have hframe :
       ((a.baseChange ℂ).map e) =
@@ -84,14 +84,14 @@ theorem originalAdjunctionPullbackUnit_topFrame :
     apply Basis.eq_of_apply_eq
     intro i
     have ht := LinearEquiv.congr_fun (originalAdjunctionPullbackUnit_point C E hO σ)
-      ((1 : ℂ) ⊗ₜ[K] (d.basis.reindex (finCongr h) i))
+      ((1 : ℂ) ⊗ₜ[K] ((d).basis.reindex (finCongr h) i))
     simpa only [a, Basis.map_apply, Basis.baseChange_apply, Basis.reindex_apply,
       originalSupportedCanonicalPointBasis, LinearEquiv.trans_apply, baseChangeEquiv,
       TensorProduct.AlgebraTensorModule.congr_tmul, LinearEquiv.refl_apply] using ht
   have hd : ((b.baseChange ℂ).map e).det ((a.baseChange ℂ).map e) =
       σ (originalAdjunctionPullbackUnitScalar C E hO) := by
     change ((b.baseChange ℂ).map e).det
-      (fun i => e (1 ⊗ₜ[K] g ((d.basis.reindex (finCongr h)) i))) = _
+      (fun i => e (1 ⊗ₜ[K] g (((d).basis.reindex (finCongr h)) i))) = _
     rw [imageDensity_det_baseChange_map]
     rfl
   have ht := (adjTopChange%) ((a.baseChange ℂ).map e) ((b.baseChange ℂ).map e)
@@ -102,7 +102,7 @@ theorem originalAdjunctionPullbackUnit_topFrame :
 point-frame scalar. The original unit top vector remains, including its
 actual determinant norm in the final residue pairing. -/
 theorem originalAdjunctionCanonicalUnitExterior_tmul
-    (b : (u.lattice : Submodule R K)) :
+    (b : ((u).lattice : Submodule R K)) :
     letI : Algebra K ℂ := σ.toAlgebra
     letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
     letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)

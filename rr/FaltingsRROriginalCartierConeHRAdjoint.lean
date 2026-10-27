@@ -50,11 +50,11 @@ local instance : Algebra.IsSeparable K (primeHorizontalGenericField C₀ E) :=
 
 /-- Closedness of the literal original minus-first-projection boundary. -/
 theorem originalCartierTotalPrimalBoundary_closed
-    (x : CP.X 0) (hx : CP.d 0 1 x = 0) :
+    (x : (CP).X 0) (hx : (CP).d 0 1 x = 0) :
     letI : Algebra K ℂ := σ.toAlgebra
     letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
     letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
-    TQ.d 1 2 (originalCartierTotalPrimalBoundary C E σ x) = 0 := by
+    (TQ).d 1 2 (originalCartierTotalPrimalBoundary C E σ x) = 0 := by
   letI : Algebra K ℂ := σ.toAlgebra
   letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
   letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
@@ -62,11 +62,11 @@ theorem originalCartierTotalPrimalBoundary_closed
     ((coneHRCycles% cartierPrimal_cycle_components) r x hx).1,neg_zero]
 
 theorem originalCartierTotalDualBoundary_closed
-    (z : CD.X (n-1)) (hz : CD.d (n-1) n z = 0) :
+    (z : (CD).X (n-1)) (hz : (CD).d (n-1) n z = 0) :
     letI : Algebra K ℂ := σ.toAlgebra
     letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
     letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
-    GP.d n (n+1) (originalCartierTotalDualBoundary C E σ z) = 0 := by
+    (GP).d n (n+1) (originalCartierTotalDualBoundary C E σ z) = 0 := by
   letI : Algebra K ℂ := σ.toAlgebra
   letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
   letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
@@ -76,7 +76,7 @@ theorem originalCartierTotalDualBoundary_closed
 /-- The actual original HR image of the primal cone boundary. It uses the
 inverse of the EXISTING finite lift on homology, not a chosen scalar. -/
 def originalCartierPrimalConeBoundaryPointH1
-    (x : CP.X 0) (hx : CP.d 0 1 x = 0) :=
+    (x : (CP).X 0) (hx : (CP).d 0 1 x = 0) :=
   letI : Algebra K ℂ := σ.toAlgebra
   letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
   letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
@@ -90,8 +90,8 @@ pairing. Both raw-cone minus signs have been retained before cancellation.
 There is no remaining sign in THIS equality; comparison with the supported
 geometric quotient still has its own explicit original-row normalization. -/
 theorem originalCartierCone_originalPoint_delta
-    (y : GQ.X c) (hy : GQ.d c (c+1) y = 0)
-    (x : CP.X 0) (hx : CP.d 0 1 x = 0) :
+    (y : (GQ).X c) (hy : (GQ).d c (c+1) y = 0)
+    (x : (CP).X 0) (hx : (CP).d 0 1 x = 0) :
     letI : Algebra K ℂ := σ.toAlgebra
     letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
     letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
@@ -116,8 +116,8 @@ theorem originalCartierCone_originalPoint_delta
 /-- Independent UNIT companion used by the residue point class. The
 boundary is the actual minus projection from the SAME strict dual cone. -/
 theorem originalCartierCone_originalPoint_q
-    (z : CD.X (n-1)) (hz : CD.d (n-1) n z = 0)
-    (b : TP.X 0) (hb : TP.d 0 1 b = 0) :
+    (z : (CD).X (n-1)) (hz : (CD).d (n-1) n z = 0)
+    (b : (TP).X 0) (hb : (TP).d 0 1 b = 0) :
     letI : Algebra K ℂ := σ.toAlgebra
     letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
     letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)

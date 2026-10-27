@@ -37,7 +37,7 @@ The canonical pullback-unit inverse is retained, not treated as identity. -/
 def originalAdjunctionPointUnitH0 : HR φ (complexLine C₀ σ O) 0 :=
   (H0AddEquiv (modAb (complexLine C₀ σ O)) ⊤).symm
     ((pullbackUnitIso' jσ).inv.app ⊤
-      (Scheme.Modules.unitSection (⊤ : Xσ.Opens)))
+      (Scheme.Modules.unitSection (⊤ : (Xσ).Opens)))
 
 /-- Actual structure-ring coordinate on the supported scalar sheaf. Both
 canonical pullback-unit maps are kept in their original order. -/

@@ -45,7 +45,7 @@ local notation "hNq" => (sectionComplexLines% actualRRDivisorSheaf_locallyRankOn
   C hregular hdim (finitePrime ((sectionComplexLines% actualRRPrime) C) (InfinitePlace K) q)
 local notation "pU" => originalSupportedUnitDetData C E
 local notation "pN" => originalSupportedCanonicalDetData C E Nq hNq
-local instance : IsIntegral E.D := (sectionComplexLines% actualRRPrimeClosure_isIntegral) C p
+local instance : IsIntegral (E).D := (sectionComplexLines% actualRRPrimeClosure_isIntegral) C p
 local instance : Algebra K ℂ := σ.toAlgebra
 local instance : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
 local instance : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
@@ -63,13 +63,13 @@ def actualRRHorizontalPrimeSectionComplexEquiv :
       (originalSupportedCanonicalPointScalarExtension C E Nq hNq σ))
 
 /-- Only the rank equality already proved from the actual generic section. -/
-theorem actualRRHorizontalPrimeSectionRank : pU.rank = pN.rank :=
+theorem actualRRHorizontalPrimeSectionRank : (pU).rank = (pN).rank :=
   (sectionComplexDet% actualRRHorizontalPrimeSection_rank) C hregular hdim p q hp hpq
 
 /-- The original unit frame is merely reindexed by its proved rank equality;
 the column vectors and their arithmetic scalar extensions remain unchanged. -/
 def actualRRHorizontalPrimeSectionUnitBasis :
-    Basis (Fin pN.rank) ℂ
+    Basis (Fin (pN).rank) ℂ
       (HR (baseHom (complexFibreMap C σ))
         (restrictQuot (arithmeticComplexSupportInclusion C σ E) (complexLine C σ One)) 0) :=
   (originalSupportedUnitPointBasis C E σ).reindex
@@ -84,14 +84,14 @@ theorem actualRRHorizontalPrimeSectionComplexEquiv_determinant :
       (actualRRHorizontalPrimeSectionComplexEquiv C hregular hdim p q hp hpq σ) =
     σ (actualRRHorizontalPrimeSectionDeterminant C hregular hdim p q hp hpq) := by
   let e := actualRRHorizontalPrimeSectionGenericEquiv C hregular hdim p q hp hpq
-  let b := pU.basis.reindex
+  let b := (pU).basis.reindex
     (finCongr (actualRRHorizontalPrimeSectionRank C hregular hdim p q hp hpq))
-  have h := imageDensity_det_baseChange_map pN.basis
+  have h := imageDensity_det_baseChange_map (pN).basis
     (originalSupportedCanonicalPointScalarExtension C E Nq hNq σ) (fun i => e (b i))
   change (originalSupportedCanonicalPointBasis C E Nq hNq σ).det
     (fun i => actualRRHorizontalPrimeSectionComplexEquiv C hregular hdim p q hp hpq σ
       (actualRRHorizontalPrimeSectionUnitBasis C hregular hdim p q hp hpq σ i)) = _
-  have hv (i : Fin pN.rank) :
+  have hv (i : Fin (pN).rank) :
       actualRRHorizontalPrimeSectionComplexEquiv C hregular hdim p q hp hpq σ
         (actualRRHorizontalPrimeSectionUnitBasis C hregular hdim p q hp hpq σ i) =
       originalSupportedCanonicalPointScalarExtension C E Nq hNq σ
@@ -102,7 +102,7 @@ theorem actualRRHorizontalPrimeSectionComplexEquiv_determinant :
       LinearEquiv.trans_apply, LinearEquiv.symm_apply_apply,
       LinearEquiv.baseChange_tmul, b, e]
   simp_rw [hv]
-  change ((pN.basis.baseChange ℂ).map
+  change (((pN).basis.baseChange ℂ).map
     (originalSupportedCanonicalPointScalarExtension C E Nq hNq σ)).det
       (fun i => originalSupportedCanonicalPointScalarExtension C E Nq hNq σ
         ((1 : ℂ) ⊗ₜ[K] e (b i))) = _
@@ -112,18 +112,18 @@ theorem actualRRHorizontalPrimeSectionComplexEquiv_determinant :
 
 local notation "s" => (sectionComplexOriginal% actualRRPrimeSingletonCanonicalSection)
   C hregular hdim q
-local notation "a" => (Scheme.Modules.pullback E.ι).map s
-local notation "φ" => baseHom (E.ι ≫ C.f)
-local notation "β" => cohomologyLinearMap φ (pullbackUnitIso E.ι).inv 0
+local notation "a" => (Scheme.Modules.pullback (E).ι).map s
+local notation "φ" => baseHom ((E).ι ≫ C.f)
+local notation "β" => cohomologyLinearMap φ (pullbackUnitIso (E).ι).inv 0
 
 /-- The actual unit comparison is the canonical coefficient comparison
 preceded by the original pullback-unit inverse, at both scalar extensions. -/
 theorem actualRRHorizontalPrimeSectionUnitScalarExtension
     (x : ℂ ⊗[K] (K ⊗[𝓞 K]
-      HR φ (SheafOfModules.unit E.D.ringCatSheaf) 0)) :
+      HR φ (SheafOfModules.unit (E).D.ringCatSheaf) 0)) :
     originalSupportedUnitPointScalarExtension C E σ x =
       originalSupportedCanonicalPointScalarExtension C E One
-        (locallyRankOne_unit C.X) σ ((β.baseChange K).baseChange ℂ x) := by
+        (locallyRankOne_unit C.X) σ (((β).baseChange K).baseChange ℂ x) := by
   induction x using TensorProduct.induction_on with
   | zero => simp only [map_zero]
   | add x y hx hy => simpa only [map_add] using congrArg₂ (· + ·) hx hy
@@ -171,12 +171,12 @@ theorem actualRRHorizontalPrimeSectionComplexEquiv_eq_map
       | add x y hx hy => simpa only [map_add] using congrArg₂ (· + ·) hx hy
       | tmul k x =>
           change k ⊗ₜ[𝓞 K]
-              (cohomologyLinearMap φ ((pullbackUnitIso E.ι).inv ≫ a) 0 x) =
+              (cohomologyLinearMap φ ((pullbackUnitIso (E).ι).inv ≫ a) 0 x) =
             k ⊗ₜ[𝓞 K] (cohomologyLinearMap φ a 0 (β x))
           congr 1
-          change H'map ((moduleSheafToAb E.D).map ((pullbackUnitIso E.ι).inv ≫ a)) 0 ⊤ x =
-            H'map ((moduleSheafToAb E.D).map a) 0 ⊤
-              (H'map ((moduleSheafToAb E.D).map (pullbackUnitIso E.ι).inv) 0 ⊤ x)
+          change H'map ((moduleSheafToAb (E).D).map ((pullbackUnitIso (E).ι).inv ≫ a)) 0 ⊤ x =
+            H'map ((moduleSheafToAb (E).D).map a) 0 ⊤
+              (H'map ((moduleSheafToAb (E).D).map (pullbackUnitIso (E).ι).inv) 0 ⊤ x)
           rw [Functor.map_comp, H'map_comp]
 
 attribute [local instance] coordinateAlgebra

@@ -36,7 +36,7 @@ local notation "Nq" => (sectionMetricLines% actualRRDivisorSheaf) C hregular hdi
 local notation "hNq" => (sectionMetricLines% actualRRDivisorSheaf_locallyRankOne) C hregular hdim Dq
 local notation "pU" => originalSupportedUnitDetData C E
 local notation "pN" => originalSupportedCanonicalDetData C E Nq hNq
-local instance : IsIntegral E.D := (sectionMetricLines% actualRRPrimeClosure_isIntegral) C p
+local instance : IsIntegral (E).D := (sectionMetricLines% actualRRPrimeClosure_isIntegral) C p
 attribute [local instance] coordinateAlgebra
 local instance : Algebra K ℂ := σ.toAlgebra
 local instance : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
@@ -71,9 +71,9 @@ theorem actualRRHorizontalPrimeSection_metric_determinant :
   let EN := actualRRRestrictionFiniteMetricEvaluationEquiv C hregular hdim E σ
     hSmooth P A hConnected Dq
   let EU := actualRRRestrictionUnitMetricEvaluationEquiv C E σ
-  let m : Fin pN.rank → ℂ := fun i => actualRRHorizontalPrimeSectionMetricScalar
+  let m : Fin (pN).rank → ℂ := fun i => actualRRHorizontalPrimeSectionMetricScalar
     C hregular hdim p q hp σ hSmooth P A hConnected (eN i)
-  have hrow (i : Fin pN.rank) : eN i = eU (r.symm i) := by
+  have hrow (i : Fin (pN).rank) : eN i = eU (r.symm i) := by
     apply (Fintype.equivFin J).injective
     simp only [eN, eU, actualRRRestrictionCanonicalPointIndexEquiv,
       actualRRRestrictionUnitPointIndexEquiv, Equiv.trans_apply,
@@ -112,7 +112,7 @@ theorem actualRRHorizontalPrimeSection_metric_determinant :
       σ (actualRRHorizontalPrimeSectionDeterminant C hregular hdim p q hp hpq) :=
     actualRRHorizontalPrimeSectionComplexEquiv_determinant C hregular hdim p q hp hpq σ
   rw [hd] at h
-  have hprod : (∏ i : Fin pN.rank, ‖m i‖) =
+  have hprod : (∏ i : Fin (pN).rank, ‖m i‖) =
       ∏ j : J, ‖actualRRHorizontalPrimeSectionMetricScalar C hregular hdim p q hp σ
         hSmooth P A hConnected j‖ :=
     Equiv.prod_comp eN _

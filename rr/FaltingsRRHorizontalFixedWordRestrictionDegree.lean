@@ -142,7 +142,7 @@ end AnyHorizontalRestriction
 section ActualIntersection
 variable (p : ((wordLines% actualRRPrime) C)) (hp : (C.f p.1).asIdeal = ⊥)
 local notation "E" => (wordLines% actualRRHorizontalCartier) C hregular hdim p hp
-local instance : IsIntegral E.D := (wordLines% actualRRPrimeClosure_isIntegral) C p
+local instance : IsIntegral (E).D := (wordLines% actualRRPrimeClosure_isIntegral) C p
 local notation "κ" => actualRRPrimeIntersectionKernel C hregular hdim hSmooth P A hConnected
 
 /-- Singleton readback is attached to the primitive positive datum by the

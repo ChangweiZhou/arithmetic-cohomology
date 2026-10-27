@@ -44,7 +44,7 @@ variable {K : Type} [Field K] [NumberField K]
 
 local notation "C₀" => C.toProjectiveFlatRelativeCurve
 local notation "E" => (atlasStalkLines% actualRRHorizontalCartier) C₀ hregular hdim p hp
-local instance : IsIntegral E.D := (atlasStalkLines% actualRRPrimeClosure_isIntegral) C₀ p
+local instance : IsIntegral (E).D := (atlasStalkLines% actualRRPrimeClosure_isIntegral) C₀ p
 variable (j : Fin (primeHorizontalOrderedPoints (C.toProjectiveFlatRelativeCurve) ((atlasStalkLines% actualRRHorizontalCartier) (C.toProjectiveFlatRelativeCurve) hregular hdim p hp) w.embedding).length)
 local notation "qj" => (atlasStalkOrdered% actualRRHorizontalOrderedPoint)
   C₀ hregular hdim p hp w.embedding j
@@ -53,9 +53,9 @@ local notation "Pσ" => complexProjectiveAmbient C₀ w.embedding
 local notation "P₀" => ArithCoh.Projective.space (𝓞 K) C.dimension
 local notation "iσ" => complexFibreProjectiveEmbedding C₀ w.embedding
 local notation "πσ" => complexProjectiveAmbientProjection C₀ w.embedding
-local notation "xj" => qj.val (IsLocalRing.closedPoint (CommRingCat.of ℂ))
+local notation "xj" => (qj).val (IsLocalRing.closedPoint (CommRingCat.of ℂ))
 local notation "yj" => iσ xj
-local notation "B" => Pσ.presheaf.stalk yj
+local notation "B" => (Pσ).presheaf.stalk yj
 
 variable (k : C.regularImmersion.ι)
   (hk : (complexProjectiveAmbientProjection (C.toProjectiveFlatRelativeCurve) w.embedding) ((complexFibreProjectiveEmbedding (C.toProjectiveFlatRelativeCurve) w.embedding) (((atlasStalkOrdered% actualRRHorizontalOrderedPoint)
@@ -71,7 +71,7 @@ local notation "φ" => actualRRFrozenOriginalAtlasStalkMapAt C hregular hdim w p
 local notation "f₀" => actualRRFrozenOriginalAtlasEquationsAt C hregular hdim w p hp j k hk
 local notation "f" => actualRRFrozenOriginalStalkEquationsAt C hregular hdim w p hp j k hk
 local notation "I₀" => C.regularImmersion.ideal k
-local notation "J" => RingHom.ker (iσ.stalkMap xj).hom
+local notation "J" => RingHom.ker ((iσ).stalkMap xj).hom
 
 attribute [local instance] coordinateAlgebra
 local instance : Algebra K ℂ := w.embedding.toAlgebra
@@ -83,9 +83,9 @@ local instance : Algebra.IsSeparable K (primeHorizontalGenericField C₀ E) :=
 local notation "j₀" => actualRRFrozenOriginalPointIndex C hregular hdim w p hp j
 local notation "T" => (correction36% originalPointAffineRing) C
 local notation "θ" => actualRRFrozenPointChartStalkMap C hregular hdim w p hp j
-local notation "ρ" => (iσ.stalkMap xj).hom
-local notation "A" => Xσ.presheaf.stalk xj
-local instance : Algebra B A := ρ.toAlgebra
+local notation "ρ" => ((iσ).stalkMap xj).hom
+local notation "A" => (Xσ).presheaf.stalk xj
+local instance : Algebra B A := (ρ).toAlgebra
 local notation "ι₀" => (correction36% originalPointAffineScalar) C E w.embedding j₀
 local notation "FS" => ModuleCat.extendScalars θ
 local notation "Pₐ" => (correction36% originalPointAffineSourceResolution) C E w.embedding j₀
@@ -97,7 +97,7 @@ local notation "R₀" => Γ(P₀,ArithCoh.Projective.standardOpen (𝓞 K) C.dim
 local notation "S₀" => Γ(C.X,C.embedding ⁻¹ᵁ ArithCoh.Projective.standardOpen (𝓞 K) C.dimension
   ((correction36% originalPointChart) C E w.embedding j₀))
 
-private theorem frozenCorrectionScalar_flat : θ.Flat := by
+private theorem frozenCorrectionScalar_flat : (θ).Flat := by
   simpa only [actualRRFrozenPointChartStalkMap,correction36% originalPointStalkScalar,
     correction36% originalPointAmbientStalk,correction36% originalAmbientPoint,
     correction36% originalPoint,← actualRRFrozenOriginalPointIndex_point
@@ -107,16 +107,16 @@ private theorem frozenCorrectionScalar_flat : θ.Flat := by
 private instance : PreservesFiniteLimits FS :=
   ModuleCat.preservesFiniteLimits_extendScalars_of_flat
     (frozenCorrectionScalar_flat C hregular hdim w p hp j)
-private instance : FS.PreservesProjectiveObjects :=
+private instance : (FS).PreservesProjectiveObjects :=
   Functor.preservesProjectiveObjects_of_adjunction_of_preservesEpimorphisms
     (ModuleCat.extendRestrictScalarsAdj θ)
 
 /-- SAME source resolutions, localized along the actual ambient chart germ. -/
-def actualRRFrozenCorrectionP := FS.mapProjectiveResolution Pₐ
-def actualRRFrozenCorrectionQ := FS.mapProjectiveResolution Qₐ
+def actualRRFrozenCorrectionP := (FS).mapProjectiveResolution Pₐ
+def actualRRFrozenCorrectionQ := (FS).mapProjectiveResolution Qₐ
 local notation "P" => actualRRFrozenCorrectionP C hregular hdim w p hp j
 local notation "Q" => actualRRFrozenCorrectionQ C hregular hdim w p hp j
-local notation "M" => FS.obj ((ModuleCat.extendScalars ι₀).obj (ModuleCat.of R₀ S₀))
+local notation "M" => (FS).obj ((ModuleCat.extendScalars ι₀).obj (ModuleCat.of R₀ S₀))
 
 private def frozenCorrectionUnitIso : M ≅ (ModuleCat.restrictScalars ρ).obj (ModuleCat.of A A) := by
   let e := (ModuleCat.extendScalarsComp ι₀ θ).symm.app (ModuleCat.of R₀ S₀)
@@ -133,8 +133,8 @@ private def frozenCorrectionOldQuotientIso :
   let e₀ := Ideal.quotientEquivAlgOfEq B
     (actualRRFrozenOriginalStalkEquationsAt_ideal C hregular hdim w p hp j k hk)
   let e₁ : (B ⧸ RingHom.ker ρ) ≃ₐ[B] A :=
-    AlgEquiv.ofRingEquiv (f := ρ.quotientKerEquivOfSurjective
-      (iσ.stalkMap_surjective xj))
+    AlgEquiv.ofRingEquiv (f := (ρ).quotientKerEquivOfSurjective
+      ((iσ).stalkMap_surjective xj))
       (fun z => RingHom.quotientKerEquivOfSurjective_apply_mk _ z)
   exact (e₀.trans e₁).toLinearEquiv.toModuleIso
 
@@ -166,12 +166,12 @@ local notation "KP" => frozenCorrectionPointResolution C hregular hdim w p hp j
 /-- The unchanged original point augmentation, including its canonical
 scalar-extension quotient map. -/
 private def frozenCorrectionPointAugmentation : M ⟶ equationSyzygy (θ ∘ fₐ) 0 :=
-  FS.map ((correction36% originalPointAffineAugmentationMap) C E w.embedding j₀) ≫
+  (FS).map ((correction36% originalPointAffineAugmentationMap) C E w.embedding j₀) ≫
     (equationQuotientScalarIso θ fₐ).hom
 local notation "β" => frozenCorrectionPointAugmentation C hregular hdim w p hp j
 
 private def frozenCorrectionKappa : ProjectiveResolution.Hom P KP β where
-  hom := (FS.mapHomologicalComplex (ComplexShape.down ℕ)).map
+  hom := ((FS).mapHomologicalComplex (ComplexShape.down ℕ)).map
       ((correction36% originalPointAffineKappaHom) C E w.embedding j₀).hom ≫
     (equationResolutionScalarHom θ (frozenCorrectionScalar_flat C hregular hdim w p hp j)
       fₐ ((correction36% originalPointAffineEquations_regular) C E w.embedding j₀)
@@ -182,7 +182,7 @@ private def frozenCorrectionKappa : ProjectiveResolution.Hom P KP β where
       (frozenCorrectionScalar_flat C hregular hdim w p hp j) fₐ
       ((correction36% originalPointAffineEquations_regular) C E w.embedding j₀)
       (frozenCorrectionPoint_regular C hregular hdim w p hp j)).hom_f_zero_comp_π_f_zero]
-    have h := congrArg FS.map
+    have h := congrArg (FS).map
       ((correction36% originalPointAffineKappaHom) C E w.embedding j₀).hom_f_zero_comp_π_f_zero
     simpa only [Functor.map_comp,Functor.mapProjectiveResolution,
       Functor.mapHomologicalComplex_map_f,Functor.mapHomologicalComplex_obj_X,
@@ -191,27 +191,27 @@ private def frozenCorrectionKappa : ProjectiveResolution.Hom P KP β where
 local notation "κ" => frozenCorrectionKappa C hregular hdim w p hp j
 
 /-- Both lifts have the SAME actual augmentation β. The intermediate arrow
-e.inv≫β is forced by β and the canonical coefficient iso; it does not fix
+(e).inv≫β is forced by β and the canonical coefficient iso; it does not fix
 or choose a trace value. -/
-private def frozenCorrectionFactoredKappa : P.complex ⟶ KP.complex :=
-  ProjectiveResolution.lift e.hom P L ≫ ProjectiveResolution.lift (e.inv ≫ β) L KP
+private def frozenCorrectionFactoredKappa : (P).complex ⟶ (KP).complex :=
+  ProjectiveResolution.lift (e).hom P L ≫ ProjectiveResolution.lift ((e).inv ≫ β) L KP
 
 private theorem frozenCorrectionFactoredKappa_augmentation :
-    frozenCorrectionFactoredKappa C hregular hdim w p hp j k hk ≫ KP.π =
-      P.π ≫ (ChainComplex.single₀ (ModuleCat B)).map β := by
+    frozenCorrectionFactoredKappa C hregular hdim w p hp j k hk ≫ (KP).π =
+      (P).π ≫ (ChainComplex.single₀ (ModuleCat B)).map β := by
   rw [frozenCorrectionFactoredKappa,Category.assoc,ProjectiveResolution.lift_commutes,
     ← Category.assoc,ProjectiveResolution.lift_commutes,Category.assoc,
     ← Functor.map_comp]
   simp only [← Category.assoc,Iso.hom_inv_id,Category.id_comp]
 
-private def frozenCorrectionHomotopy : Homotopy κ.hom
+private def frozenCorrectionHomotopy : Homotopy (κ).hom
     (frozenCorrectionFactoredKappa C hregular hdim w p hp j k hk) :=
-  ProjectiveResolution.liftHomotopy β κ.hom
+  ProjectiveResolution.liftHomotopy β (κ).hom
     (frozenCorrectionFactoredKappa C hregular hdim w p hp j k hk)
-    κ.hom_comp_π
+    (κ).hom_comp_π
     (frozenCorrectionFactoredKappa_augmentation C hregular hdim w p hp j k hk)
 
-private def frozenCorrectionTop : KP.complex.X C.dimension ⟶ ModuleCat.of B B :=
+private def frozenCorrectionTop : (KP).complex.X C.dimension ⟶ ModuleCat.of B B :=
   ModuleCat.ofHom
     (((-1 : B)^((correction36% originalPointLaurentTopExponent) C E w.embedding j₀)) •
       (equationTopHomEquiv B C.dimension).symm 1)
@@ -222,24 +222,24 @@ private theorem frozenCorrectionFactoredKappa_top :
     (by have h := C.codimension_add_one; omega)
   apply ModuleCat.hom_ext
   ext x
-  change (ProjectiveResolution.lift (e.inv ≫ β) L KP).f C.dimension
-    ((ProjectiveResolution.lift e.hom P L).f C.dimension x) = 0
-  rw [Subsingleton.elim ((ProjectiveResolution.lift e.hom P L).f C.dimension x) 0,
+  change (ProjectiveResolution.lift ((e).inv ≫ β) L KP).f C.dimension
+    ((ProjectiveResolution.lift (e).hom P L).f C.dimension x) = 0
+  rw [Subsingleton.elim ((ProjectiveResolution.lift (e).hom P L).f C.dimension x) 0,
     map_zero]
 
 /-- The actual primitive used by the original local cone. Its only choice is
 the existing augmentation-preserving resolution homotopy, not a scalar. -/
 def actualRRFrozenCorrectionPrimitive :
-    P.complex.X C.codimension ⟶ ModuleCat.of B B :=
+    (P).complex.X C.codimension ⟶ ModuleCat.of B B :=
   (frozenCorrectionHomotopy C hregular hdim w p hp j k hk).hom
     C.codimension C.dimension ≫ frozenCorrectionTop C hregular hdim w p hp j
 
 /-- The raw Hom equation has PLUS d_P^t u. In the total convention its
 horizontal coefficient is minus one in degree c; that conversion is separate. -/
 theorem actualRRFrozenCorrectionPrimitive_differential :
-    P.complex.d C.dimension C.codimension ≫
+    (P).complex.d C.dimension C.codimension ≫
       actualRRFrozenCorrectionPrimitive C hregular hdim w p hp j k hk =
-    κ.hom.f C.dimension ≫ frozenCorrectionTop C hregular hdim w p hp j := by
+    (κ).hom.f C.dimension ≫ frozenCorrectionTop C hregular hdim w p hp j := by
   have h := (frozenCorrectionHomotopy C hregular hdim w p hp j k hk).comm C.dimension
   rw [dNext_eq _ (show (ComplexShape.down ℕ).Rel C.dimension C.codimension by
       have h := C.codimension_add_one
@@ -247,7 +247,7 @@ theorem actualRRFrozenCorrectionPrimitive_differential :
       omega),
     prevD_eq _ (show (ComplexShape.down ℕ).Rel (C.dimension+1) C.dimension by simp),
     frozenCorrectionFactoredKappa_top] at h
-  have ht : KP.complex.d (C.dimension+1) C.dimension ≫
+  have ht : (KP).complex.d (C.dimension+1) C.dimension ≫
       frozenCorrectionTop C hregular hdim w p hp j = 0 :=
     equationChainProjectiveResolution_top_closed _ _ _
   have hh := congrArg (fun a => a ≫ frozenCorrectionTop C hregular hdim w p hp j) h
@@ -257,29 +257,29 @@ theorem actualRRFrozenCorrectionPrimitive_differential :
 
 /-- The actual common-right map, not multiplication by a freshly chosen
 local equation. Its augmentation square was already proved in Data36. -/
-def actualRRFrozenCorrectionRight : Q.complex ⟶ P.complex :=
-  (FS.mapHomologicalComplex (ComplexShape.down ℕ)).map
+def actualRRFrozenCorrectionRight : (Q).complex ⟶ (P).complex :=
+  ((FS).mapHomologicalComplex (ComplexShape.down ℕ)).map
     ((correction36% originalPointAffineRight) C E w.embedding j₀)
 local notation "r" => actualRRFrozenCorrectionRight C hregular hdim w p hp j
 
 private def frozenCorrectionEquationScalar :
-    (FS.mapProjectiveResolution Kₐ).complex ⟶ KP.complex :=
+    ((FS).mapProjectiveResolution Kₐ).complex ⟶ (KP).complex :=
   (equationResolutionScalarHom θ (frozenCorrectionScalar_flat C hregular hdim w p hp j)
     fₐ ((correction36% originalPointAffineEquations_regular) C E w.embedding j₀)
     (frozenCorrectionPoint_regular C hregular hdim w p hp j)).hom
 
 /-- H is the SAME homogeneous comparison homotopy, after canonical tensor
 of equation terms. Its top component is not chosen from an Ext class. -/
-def actualRRFrozenCorrectionH (n : ℕ) : Q.complex.X n ⟶ KP.complex.X (n+1) :=
-  FS.map ((correction36% originalPointAffineH) C E w.embedding j₀ n) ≫
+def actualRRFrozenCorrectionH (n : ℕ) : (Q).complex.X n ⟶ (KP).complex.X (n+1) :=
+  (FS).map ((correction36% originalPointAffineH) C E w.embedding j₀ n) ≫
     (frozenCorrectionEquationScalar C hregular hdim w p hp j).f (n+1)
 
 private theorem frozenCorrectionH_succ (n : ℕ) :
     actualRRFrozenCorrectionH C hregular hdim w p hp j (n+1) ≫
-      KP.complex.d (n+2) (n+1) =
-    r.f (n+1) ≫ κ.hom.f (n+1) -
-      Q.complex.d (n+1) n ≫ actualRRFrozenCorrectionH C hregular hdim w p hp j n := by
-  have h := congrArg FS.map
+      (KP).complex.d (n+2) (n+1) =
+    (r).f (n+1) ≫ (κ).hom.f (n+1) -
+      (Q).complex.d (n+1) n ≫ actualRRFrozenCorrectionH C hregular hdim w p hp j n := by
+  have h := congrArg (FS).map
     ((correction36% originalPointAffineH_succ) C E w.embedding j₀ n)
   rw [Functor.map_sub,Functor.map_comp,Functor.map_comp,Functor.map_comp] at h
   rw [actualRRFrozenCorrectionH,Category.assoc,
@@ -288,26 +288,26 @@ private theorem frozenCorrectionH_succ (n : ℕ) :
   rfl
 
 private def frozenCorrectionTopAtSucc :
-    KP.complex.X (C.codimension+1) ⟶ ModuleCat.of B B :=
-  eqToHom (congrArg KP.complex.X C.codimension_add_one) ≫
+    (KP).complex.X (C.codimension+1) ⟶ ModuleCat.of B B :=
+  eqToHom (congrArg (KP).complex.X C.codimension_add_one) ≫
     frozenCorrectionTop C hregular hdim w p hp j
 
 /-- The raw top H functional and its mandatory original right-map correction. -/
 def actualRRFrozenCorrectionCycle :
-    Q.complex.X C.codimension ⟶ ModuleCat.of B B :=
+    (Q).complex.X C.codimension ⟶ ModuleCat.of B B :=
   actualRRFrozenCorrectionH C hregular hdim w p hp j C.codimension ≫
       frozenCorrectionTopAtSucc C hregular hdim w p hp j -
-    r.f C.codimension ≫ actualRRFrozenCorrectionPrimitive C hregular hdim w p hp j k hk
+    (r).f C.codimension ≫ actualRRFrozenCorrectionPrimitive C hregular hdim w p hp j k hk
 
 /-- Exact closedness of H_c^t y_N - r_c^t u. No primitive equation is an
 argument: it is the output of the actual liftHomotopy above. -/
 theorem actualRRFrozenCorrectionCycle_closed :
-    Q.complex.d (C.codimension+1) C.codimension ≫
+    (Q).complex.d (C.codimension+1) C.codimension ≫
       actualRRFrozenCorrectionCycle C hregular hdim w p hp j k hk = 0 := by
   have hH := congrArg (fun a => a ≫
       frozenCorrectionTopAtSucc C hregular hdim w p hp j)
     (frozenCorrectionH_succ C hregular hdim w p hp j C.codimension)
-  have hzero : KP.complex.d (C.codimension+2) (C.codimension+1) ≫
+  have hzero : (KP).complex.d (C.codimension+2) (C.codimension+1) ≫
       frozenCorrectionTopAtSucc C hregular hdim w p hp j = 0 := by
     have h := equationChainProjectiveResolution_top_closed (θ ∘ fₐ)
       (frozenCorrectionPoint_regular C hregular hdim w p hp j)
@@ -315,66 +315,66 @@ theorem actualRRFrozenCorrectionCycle_closed :
     simpa only [frozenCorrectionTopAtSucc,C.codimension_add_one,eqToHom_refl,
       Category.id_comp] using h
   simp only [Preadditive.sub_comp,Category.assoc,hzero,Category.comp_zero] at hH
-  have hu : P.complex.d (C.codimension+1) C.codimension ≫
+  have hu : (P).complex.d (C.codimension+1) C.codimension ≫
       actualRRFrozenCorrectionPrimitive C hregular hdim w p hp j k hk =
-      κ.hom.f (C.codimension+1) ≫ frozenCorrectionTopAtSucc C hregular hdim w p hp j := by
+      (κ).hom.f (C.codimension+1) ≫ frozenCorrectionTopAtSucc C hregular hdim w p hp j := by
     simpa only [frozenCorrectionTopAtSucc,C.codimension_add_one,eqToHom_refl,
       Category.id_comp] using
       actualRRFrozenCorrectionPrimitive_differential C hregular hdim w p hp j k hk
   rw [actualRRFrozenCorrectionCycle,Preadditive.comp_sub]
-  rw [← Category.assoc,r.comm,Category.assoc,hu]
+  rw [← Category.assoc,(r).comm,Category.assoc,hu]
   exact (sub_eq_zero.mp hH.symm).symm |> sub_eq_zero.mpr
 
 /-- The original Ext class represented by that actual common-resolution
 cycle. This is not yet identified with its supported S6 section coordinate. -/
 def actualRRFrozenCorrectionExtClass :=
-  Q.extMk (actualRRFrozenCorrectionCycle C hregular hdim w p hp j k hk)
+  (Q).extMk (actualRRFrozenCorrectionCycle C hregular hdim w p hp j k hk)
     (C.codimension+1) rfl
     (actualRRFrozenCorrectionCycle_closed C hregular hdim w p hp j k hk)
 
 
 local notation "Rₐ" => (correction36% originalPointAffineConeResolution) C E w.embedding j₀
 /-- The original whole Cartier cone resolution, with no quotient replacement. -/
-def actualRRFrozenCorrectionConeResolution := FS.mapProjectiveResolution Rₐ
+def actualRRFrozenCorrectionConeResolution := (FS).mapProjectiveResolution Rₐ
 local notation "RC" => actualRRFrozenCorrectionConeResolution C hregular hdim w p hp j
 
-private def frozenCorrectionAffineFirst : (n : ℕ) → Rₐ.complex.X n ⟶ Pₐ.complex.X n
+private def frozenCorrectionAffineFirst : (n : ℕ) → (Rₐ).complex.X n ⟶ (Pₐ).complex.X n
   | 0 => 𝟙 _
   | n+1 => ModuleCat.ofHom (LinearMap.fst T _ _)
 private def frozenCorrectionAffineSecond (n : ℕ) :
-    Rₐ.complex.X (n+1) ⟶ Qₐ.complex.X n :=
+    (Rₐ).complex.X (n+1) ⟶ (Qₐ).complex.X n :=
   ModuleCat.ofHom (LinearMap.snd T _ _)
 
 /-- Exact first projection, including the exceptional degree-zero term. -/
-def actualRRFrozenCorrectionConeFirst (n : ℕ) : RC.complex.X n ⟶ P.complex.X n :=
-  FS.map (frozenCorrectionAffineFirst C hregular hdim w p hp j n)
+def actualRRFrozenCorrectionConeFirst (n : ℕ) : (RC).complex.X n ⟶ (P).complex.X n :=
+  (FS).map (frozenCorrectionAffineFirst C hregular hdim w p hp j n)
 /-- Exact shifted Q projection in the original P-first, Q-second order. -/
-def actualRRFrozenCorrectionConeSecond (n : ℕ) : RC.complex.X (n+1) ⟶ Q.complex.X n :=
-  FS.map (frozenCorrectionAffineSecond C hregular hdim w p hp j n)
+def actualRRFrozenCorrectionConeSecond (n : ℕ) : (RC).complex.X (n+1) ⟶ (Q).complex.X n :=
+  (FS).map (frozenCorrectionAffineSecond C hregular hdim w p hp j n)
 local notation "prP" => actualRRFrozenCorrectionConeFirst C hregular hdim w p hp j
 local notation "prQ" => actualRRFrozenCorrectionConeSecond C hregular hdim w p hp j
 
 private theorem frozenCorrectionCone_first_d (n : ℕ) :
-    RC.complex.d (n+1) n ≫ prP n =
-      prP (n+1) ≫ P.complex.d (n+1) n + prQ n ≫ r.f n := by
-  change FS.map (Rₐ.complex.d (n+1) n) ≫ FS.map _ =
-    FS.map _ ≫ FS.map _ + FS.map _ ≫ FS.map _
+    (RC).complex.d (n+1) n ≫ prP n =
+      prP (n+1) ≫ (P).complex.d (n+1) n + prQ n ≫ (r).f n := by
+  change (FS).map ((Rₐ).complex.d (n+1) n) ≫ (FS).map _ =
+    (FS).map _ ≫ (FS).map _ + (FS).map _ ≫ (FS).map _
   rw [← Functor.map_comp,← Functor.map_comp,← Functor.map_comp,← Functor.map_add]
-  apply congrArg FS.map
+  apply congrArg (FS).map
   apply ModuleCat.hom_ext
   ext x
   cases n <;> rfl
 
-private def frozenCorrectionConeKappa (n : ℕ) : RC.complex.X n ⟶ KP.complex.X n :=
-  FS.map (((correction36% originalPointAffineConeKappaHom) C E w.embedding j₀).hom.f n) ≫
+private def frozenCorrectionConeKappa (n : ℕ) : (RC).complex.X n ⟶ (KP).complex.X n :=
+  (FS).map (((correction36% originalPointAffineConeKappaHom) C E w.embedding j₀).hom.f n) ≫
     (frozenCorrectionEquationScalar C hregular hdim w p hp j).f n
 
 private theorem frozenCorrectionConeKappa_succ (n : ℕ) :
     frozenCorrectionConeKappa C hregular hdim w p hp j (n+1) =
-      prP (n+1) ≫ κ.hom.f (n+1) +
+      prP (n+1) ≫ (κ).hom.f (n+1) +
         prQ n ≫ actualRRFrozenCorrectionH C hregular hdim w p hp j n := by
   unfold frozenCorrectionConeKappa actualRRFrozenCorrectionH
-  change FS.map _ ≫ _ = FS.map _ ≫ (FS.map _ ≫ _) + FS.map _ ≫ (FS.map _ ≫ _)
+  change (FS).map _ ≫ _ = (FS).map _ ≫ ((FS).map _ ≫ _) + (FS).map _ ≫ ((FS).map _ ≫ _)
   rw [← Category.assoc,← Category.assoc,← Functor.map_comp,← Functor.map_comp,
     ← Preadditive.add_comp,← Functor.map_add]
   congr 2
@@ -383,13 +383,13 @@ private theorem frozenCorrectionConeKappa_succ (n : ℕ) :
   rfl
 
 /-- The actual cone top functional, in the original c+1 index. -/
-def actualRRFrozenCorrectionRawTop : RC.complex.X (C.codimension+1) ⟶ ModuleCat.of B B :=
+def actualRRFrozenCorrectionRawTop : (RC).complex.X (C.codimension+1) ⟶ ModuleCat.of B B :=
   frozenCorrectionConeKappa C hregular hdim w p hp j (C.codimension+1) ≫
     frozenCorrectionTopAtSucc C hregular hdim w p hp j
 
 /-- The literal cochain whose coboundary is subtracted. It is zero on the
 shifted Q summand, even in the c=0 case where that summand is absent. -/
-def actualRRFrozenCorrectionConePrimitive : RC.complex.X C.codimension ⟶ ModuleCat.of B B :=
+def actualRRFrozenCorrectionConePrimitive : (RC).complex.X C.codimension ⟶ ModuleCat.of B B :=
   prP C.codimension ≫ actualRRFrozenCorrectionPrimitive C hregular hdim w p hp j k hk
 
 /-- The mandatory TWO-summand quotient computation. The raw cone class is
@@ -397,12 +397,12 @@ cohomologous to its actual closed common cycle; the original r^t u term is
 present and forced by the first projection of the cone differential. -/
 theorem actualRRFrozenCorrectionRawTop_sub_boundary :
     actualRRFrozenCorrectionRawTop C hregular hdim w p hp j -
-      RC.complex.d (C.codimension+1) C.codimension ≫
+      (RC).complex.d (C.codimension+1) C.codimension ≫
         actualRRFrozenCorrectionConePrimitive C hregular hdim w p hp j k hk =
     prQ C.codimension ≫ actualRRFrozenCorrectionCycle C hregular hdim w p hp j k hk := by
-  have hu : P.complex.d (C.codimension+1) C.codimension ≫
+  have hu : (P).complex.d (C.codimension+1) C.codimension ≫
       actualRRFrozenCorrectionPrimitive C hregular hdim w p hp j k hk =
-      κ.hom.f (C.codimension+1) ≫ frozenCorrectionTopAtSucc C hregular hdim w p hp j := by
+      (κ).hom.f (C.codimension+1) ≫ frozenCorrectionTopAtSucc C hregular hdim w p hp j := by
     simpa only [frozenCorrectionTopAtSucc,C.codimension_add_one,eqToHom_refl,
       Category.id_comp] using
       actualRRFrozenCorrectionPrimitive_differential C hregular hdim w p hp j k hk
@@ -414,23 +414,23 @@ theorem actualRRFrozenCorrectionRawTop_sub_boundary :
   abel
 
 private theorem frozenCorrectionCone_second_d (n : ℕ) :
-    RC.complex.d (n+2) (n+1) ≫ prQ n =
-      -(prQ (n+1) ≫ Q.complex.d (n+1) n) := by
-  change FS.map _ ≫ FS.map _ = -(FS.map _ ≫ FS.map _)
+    (RC).complex.d (n+2) (n+1) ≫ prQ n =
+      -(prQ (n+1) ≫ (Q).complex.d (n+1) n) := by
+  change (FS).map _ ≫ (FS).map _ = -((FS).map _ ≫ (FS).map _)
   rw [← Functor.map_comp,← Functor.map_comp,← Functor.map_neg]
-  apply congrArg FS.map
+  apply congrArg (FS).map
   apply ModuleCat.hom_ext
   ext x
   rfl
 
 private theorem frozenCorrectionCone_cycle_closed :
-    RC.complex.d (C.codimension+2) (C.codimension+1) ≫
+    (RC).complex.d (C.codimension+2) (C.codimension+1) ≫
       (prQ C.codimension ≫ actualRRFrozenCorrectionCycle C hregular hdim w p hp j k hk) = 0 := by
   rw [← Category.assoc,frozenCorrectionCone_second_d,Preadditive.neg_comp,
     Category.assoc,actualRRFrozenCorrectionCycle_closed,Category.comp_zero,neg_zero]
 
 private theorem frozenCorrectionRawTop_closed :
-    RC.complex.d (C.codimension+2) (C.codimension+1) ≫
+    (RC).complex.d (C.codimension+2) (C.codimension+1) ≫
       actualRRFrozenCorrectionRawTop C hregular hdim w p hp j = 0 := by
   have h := actualRRFrozenCorrectionRawTop_sub_boundary C hregular hdim w p hp j k hk
   rw [sub_eq_iff_eq_add] at h
@@ -440,15 +440,15 @@ private theorem frozenCorrectionRawTop_closed :
 /-- The actual equality in categorical Ext follows by the EXISTING extMk
 coboundary criterion. No arbitrary quasi-isomorphism is used to normalize it. -/
 theorem actualRRFrozenCorrectionRawTop_extMk :
-    RC.extMk (actualRRFrozenCorrectionRawTop C hregular hdim w p hp j)
+    (RC).extMk (actualRRFrozenCorrectionRawTop C hregular hdim w p hp j)
       (C.codimension+2) (by omega)
       (frozenCorrectionRawTop_closed C hregular hdim w p hp j k hk) =
-    RC.extMk (prQ C.codimension ≫ actualRRFrozenCorrectionCycle C hregular hdim w p hp j k hk)
+    (RC).extMk (prQ C.codimension ≫ actualRRFrozenCorrectionCycle C hregular hdim w p hp j k hk)
       (C.codimension+2) (by omega)
       (frozenCorrectionCone_cycle_closed C hregular hdim w p hp j k hk) := by
   apply sub_eq_zero.mp
   rw [ProjectiveResolution.sub_extMk]
-  apply (RC.extMk_eq_zero_iff _ _ _ _ C.codimension rfl).2
+  apply ((RC).extMk_eq_zero_iff _ _ _ _ C.codimension rfl).2
   refine ⟨actualRRFrozenCorrectionConePrimitive C hregular hdim w p hp j k hk,?_⟩
   have h := actualRRFrozenCorrectionRawTop_sub_boundary C hregular hdim w p hp j k hk
   exact sub_eq_iff_eq_add.mp h |> fun h => by rw [h]; abel

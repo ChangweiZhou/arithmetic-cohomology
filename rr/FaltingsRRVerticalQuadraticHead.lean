@@ -66,7 +66,7 @@ local notation "κ" => actualRRPrimeIntersectionKernel (C₀) hregular hdim hSmo
 The infinite term vanishes because this actual prime has generic degree zero. -/
 private theorem verticalSingle_pair
     (p : Prime) (hp : (C.f p.1).asIdeal ≠ ⊥) (z : ℤ) (D : Divisor) :
-    I.pair (includeFinite Prime (InfinitePlace K) (Finsupp.single p z)) D =
+    (I).pair (includeFinite Prime (InfinitePlace K) (Finsupp.single p z)) D =
       (z : ℝ) * D.1.sum (fun q n => (n : ℝ) * κ p q) := by
   change finiteKernelPair κ (Finsupp.single p z) D.1 +
       finiteGenericDegree ((verticalQuadraticEuler% actualRRPrimeGenericDegree)
@@ -78,7 +78,7 @@ private theorem verticalSingle_pair
 
 private theorem verticalSingle_pair_single
     (p : Prime) (hp : (C.f p.1).asIdeal ≠ ⊥) (z : ℤ) (q : Prime) (t : ℤ) :
-    I.pair (includeFinite Prime (InfinitePlace K) (Finsupp.single p z))
+    (I).pair (includeFinite Prime (InfinitePlace K) (Finsupp.single p z))
       (includeFinite Prime (InfinitePlace K) (Finsupp.single q t)) =
       (z : ℝ) * (t : ℝ) * κ p q := by
   rw [verticalSingle_pair C hregular hdim hSmooth P A hConnected p hp z]
@@ -88,7 +88,7 @@ private theorem verticalSingle_pair_single
 
 private theorem verticalSingle_pair_support
     (p : Prime) (hp : (C.f p.1).asIdeal ≠ ⊥) (z : ℤ) (D : Divisor) :
-    I.pair (includeFinite Prime (InfinitePlace K) (Finsupp.single p z)) D =
+    (I).pair (includeFinite Prime (InfinitePlace K) (Finsupp.single p z)) D =
       (z : ℝ) * (D.1.support.toList.map (fun q => (D.1 q : ℝ) * κ p q)).sum := by
   rw [verticalSingle_pair C hregular hdim hSmooth P A hConnected p hp z]
   simp only [Finsupp.sum, Finset.sum_map_toList]
@@ -98,18 +98,18 @@ negative integer coefficients require neither sorting nor norm descent. -/
 private theorem verticalSingle_pair_word
     (p : Prime) (hp : (C.f p.1).asIdeal ≠ ⊥) (z : ℤ)
     (d : Prime →₀ ℤ) (ps : List Prime) :
-    I.pair (includeFinite Prime (InfinitePlace K) (Finsupp.single p z))
+    (I).pair (includeFinite Prime (InfinitePlace K) (Finsupp.single p z))
       (actualRRFixedWordDivisor C d ps) =
       (z : ℝ) * (ps.map (fun q => (d q : ℝ) * κ p q)).sum := by
   induction ps with
   | nil =>
       have hzero : actualRRFixedWordDivisor C d [] = 0 := by
         simp [actualRRFixedWordDivisor, includeFinite]
-      rw [hzero, I.zero_right]
+      rw [hzero, (I).zero_right]
       simp only [List.map_nil, List.sum_nil, mul_zero]
   | cons q qs ih =>
       rw [(verticalQuadraticTerminal% actualRRFixedWordDivisor_cons) C d q qs,
-        I.add_right, ih,
+        (I).add_right, ih,
         verticalSingle_pair_single C hregular hdim hSmooth P A hConnected p hp z q (d q)]
       simp only [List.map_cons, List.sum_cons]
       ring
@@ -178,8 +178,8 @@ theorem actualRRFixedVerticalWholeHead_quadratic_increment :
   rw [actualRRFixedVerticalWholeHeadHaarChi_intersection C hregular hdim hSmooth
     P A hConnected ν0 hν0Hom hν0Pos omega_rel eOmega d ps p hp]
   rw [(verticalQuadraticTerminal% actualRRFixedWordDivisor_cons) C d p ps,
-    rrQuadratic_add, I.symm (actualRRFixedWordDivisor C d ps)
-      (includeFinite Prime (InfinitePlace K) (Finsupp.single p (d p))), I.sub_right,
+    rrQuadratic_add, (I).symm (actualRRFixedWordDivisor C d ps)
+      (includeFinite Prime (InfinitePlace K) (Finsupp.single p (d p))), (I).sub_right,
     verticalSingle_pair_word C hregular hdim hSmooth P A hConnected p hp (d p) d ps,
     verticalSingle_pair_single C hregular hdim hSmooth P A hConnected p hp (d p) p (d p),
     verticalSingle_pair_support C hregular hdim hSmooth P A hConnected p hp (d p) omega_rel]

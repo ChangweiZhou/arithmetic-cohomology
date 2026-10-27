@@ -31,7 +31,7 @@ local notation "S" => originalCartierDualAmbientRow C i hI hO
 local notation "Sℤ" => originalCartierDualSingleRow C i hI hO
 local notation "T" => originalCartierDualTranslatedRow C i hI hO
 local notation "F" => originalCartierSingletonFunctor C a
-local notation "Fℤ" => F.mapHomologicalComplex (ComplexShape.up ℤ)
+local notation "Fℤ" => (F).mapHomologicalComplex (ComplexShape.up ℤ)
 local notation "α" => originalCartierDualSheafTruncationArrow C i hI hO
 local notation "αT" => originalCartierDualTotalTruncationArrow C i hI hO
 local notation "J₀" => s3bSerreTruncation C O
@@ -47,8 +47,8 @@ local instance : ((Scheme.Modules.pushforward C.embedding).obj O).IsFinitePresen
 /-- The actual two singleton projections form a strict square for the
 original truncation arrow. No local homotopy is selected. -/
 def originalCartierDualSingletonConeMap :
-    mappingCone αT ⟶ mappingCone (Fℤ.map α) :=
-  mappingCone.map αT (Fℤ.map α)
+    mappingCone αT ⟶ mappingCone ((Fℤ).map α) :=
+  mappingCone.map αT ((Fℤ).map α)
     (originalCartierTotalSingleton C a J₀)
     (originalCartierTotalSingleton C a J₁)
     (originalCartierTotalSingleton_natural C a α)
@@ -56,43 +56,43 @@ def originalCartierDualSingletonConeMap :
 /-- Evaluate the original two projections and actual Cartier quotient.
 This is the local cone map used to read the corrected common Ext cycle. -/
 def originalCartierDualSingletonQuotient :
-    mappingCone (Fℤ.map α) ⟶ Fℤ.obj Sℤ.X₃ :=
-  mappingCone.map (Fℤ.map α) (Fℤ.map Sℤ.f)
-      (Fℤ.map p₀) (Fℤ.map p₁)
+    mappingCone ((Fℤ).map α) ⟶ (Fℤ).obj (Sℤ).X₃ :=
+  mappingCone.map ((Fℤ).map α) ((Fℤ).map (Sℤ).f)
+      ((Fℤ).map p₀) ((Fℤ).map p₁)
       (by
         rw [← Functor.map_comp, originalCartierDualSheafTruncation_square,
           Functor.map_comp]) ≫
-    mappingCone.descShortComplex (Sℤ.map Fℤ)
+    mappingCone.descShortComplex ((Sℤ).map Fℤ)
 
 /-- Actual singleton of the supported single-row total, with the original
 unsigned translated-Cech isomorphism retained. -/
 def originalCartierDualQuotientSingleton :
-    T.X₃ ⟶ Fℤ.obj Sℤ.X₃ :=
-  (serreCechSingleIso R C.dimension S.X₃ c).inv ≫
-    originalCartierTotalSingleton C a Sℤ.X₃
+    (T).X₃ ⟶ (Fℤ).obj (Sℤ).X₃ :=
+  (serreCechSingleIso R C.dimension (S).X₃ c).inv ≫
+    originalCartierTotalSingleton C a (Sℤ).X₃
 
 @[reassoc] theorem originalCartierDualSingletonQuotient_inr :
-    mappingCone.inr (Fℤ.map α) ≫
+    mappingCone.inr ((Fℤ).map α) ≫
       originalCartierDualSingletonQuotient C i hI hO a =
-    Fℤ.map p₁ ≫ Fℤ.map Sℤ.g := by
+    (Fℤ).map p₁ ≫ (Fℤ).map (Sℤ).g := by
   simp only [originalCartierDualSingletonQuotient, mappingCone.map,
     Category.assoc, mappingCone.inr_desc, mappingCone.inr_descShortComplex]
 
 theorem originalCartierDualSingletonQuotient_inl (n : ℤ) :
-    (mappingCone.inl (Fℤ.map α)).v (n+1) n (by omega) ≫
+    (mappingCone.inl ((Fℤ).map α)).v (n+1) n (by omega) ≫
       (originalCartierDualSingletonQuotient C i hI hO a).f n = 0 := by
   simp [originalCartierDualSingletonQuotient, mappingCone.map, Category.assoc,
     HomComplex.Cochain.zero_cochain_comp_v]
 
 private theorem cartierDualRightQuotient_singleton :
-    arithmeticCommonTwistSerreRoofRight C I O hI hO u ≫ T.g ≫
+    arithmeticCommonTwistSerreRoofRight C I O hI hO u ≫ (T).g ≫
       originalCartierDualQuotientSingleton C i hI hO a =
-    originalCartierTotalSingleton C a J₁ ≫ Fℤ.map p₁ ≫ Fℤ.map Sℤ.g := by
+    originalCartierTotalSingleton C a J₁ ≫ (Fℤ).map p₁ ≫ (Fℤ).map (Sℤ).g := by
   unfold originalCartierDualQuotientSingleton arithmeticCommonTwistSerreRoofRight
-  have h := serreCechSingleIso_naturality R C.dimension S.g c
-  change serreCechTotalMap R C.dimension Sℤ.g ≫
-      (serreCechSingleIso R C.dimension S.X₃ c).hom =
-    (serreCechSingleIso R C.dimension S.X₂ c).hom ≫ T.g at h
+  have h := serreCechSingleIso_naturality R C.dimension (S).g c
+  change serreCechTotalMap R C.dimension (Sℤ).g ≫
+      (serreCechSingleIso R C.dimension (S).X₃ c).hom =
+    (serreCechSingleIso R C.dimension (S).X₂ c).hom ≫ (T).g at h
   rw [← reassoc_of% h]
   simp only [Category.assoc, Iso.hom_inv_id_assoc]
   rw [originalCartierTotalSingleton_natural,
@@ -117,7 +117,7 @@ with the actual local quotient. This is the needed original roof/q0 square. -/
   · have h₁ := congrArg (fun v => v.f n)
       (originalCartierDualTranslatedConeQuotient_inr C i hI hO)
     have h₂ := congrArg (fun v => v.f n)
-      (mappingCone.triangleMap αT (Fℤ.map α)
+      (mappingCone.triangleMap αT ((Fℤ).map α)
         (originalCartierTotalSingleton C a J₀)
         (originalCartierTotalSingleton C a J₁)
         (originalCartierTotalSingleton_natural C a α)).comm₂
@@ -127,18 +127,18 @@ with the actual local quotient. This is the needed original roof/q0 square. -/
       (cartierDualRightQuotient_singleton C i hI hO a)
     simp only [HomologicalComplex.comp_f] at h₁ h₂ h₃ h₄ ⊢
     change _ = (mappingCone.inr αT).f n ≫
-      (mappingCone.map αT (Fℤ.map α)
+      (mappingCone.map αT ((Fℤ).map α)
         (originalCartierTotalSingleton C a J₀)
         (originalCartierTotalSingleton C a J₁)
         (originalCartierTotalSingleton_natural C a α)).f n ≫ _
     calc
       _ = (arithmeticCommonTwistSerreRoofRight C I O hI hO u).f n ≫
-          T.g.f n ≫ (originalCartierDualQuotientSingleton C i hI hO a).f n := by
+          (T).g.f n ≫ (originalCartierDualQuotientSingleton C i hI hO a).f n := by
             rw [← Category.assoc, h₁, Category.assoc]
       _ = (originalCartierTotalSingleton C a J₁).f n ≫
-          (Fℤ.map p₁).f n ≫ (Fℤ.map Sℤ.g).f n := h₄
+          ((Fℤ).map p₁).f n ≫ ((Fℤ).map (Sℤ).g).f n := h₄
       _ = (originalCartierTotalSingleton C a J₁).f n ≫
-          (mappingCone.inr (Fℤ.map α)).f n ≫
+          (mappingCone.inr ((Fℤ).map α)).f n ≫
             (originalCartierDualSingletonQuotient C i hI hO a).f n := by
               rw [h₃]
       _ = _ := by rw [← Category.assoc, ← h₂, Category.assoc]

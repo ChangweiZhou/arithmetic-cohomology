@@ -46,7 +46,7 @@ variable
     P A hConnected omega_rel eOmega)
   (p : (adjLogLines% actualRRPrime) (C.toProjectiveFlatRelativeCurve)) (hp : (C.f p.1).asIdeal = ⊥)
 local notation "E" => (adjLogLines% actualRRHorizontalCartier) C₀ hregular hdim p hp
-local instance : IsIntegral E.D := (adjLogLines% actualRRPrimeClosure_isIntegral) C₀ p
+local instance : IsIntegral (E).D := (adjLogLines% actualRRPrimeClosure_isIntegral) C₀ p
 local notation "hO" => locallyRankOne_unit C.X
 local notation "DB" => (originalSupportedUnitDetData C₀ E).lattice
 local notation "DW" => originalAdjunctionDualQuotientDet C E

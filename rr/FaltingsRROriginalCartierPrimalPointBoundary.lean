@@ -41,7 +41,7 @@ local notation "A" => twistDown E.ι O
 local notation "hA" => locallyRankOne_twistDown E.ι O E.cartier hO
 local notation "Q" => restrictQuot E.ι O
 local notation "CPR" => mappingCone (originalCartierPrimalTotalArrow C E.ι E.cartier)
-local notation "Z" => LinearMap.ker (CPR.d 0 1).hom
+local notation "Z" => LinearMap.ker ((CPR).d 0 1).hom
 local notation "φ" => baseHom (complexFibreMap C₀ σ)
 local notation "ι" => arithmeticComplexSupportInclusion C₀ σ E
 local notation "L" => complexLine C₀ σ O
@@ -73,7 +73,7 @@ def originalCartierPrimalCycleArithmeticH0 : Z →ₗ[R] HR (baseHom C.f) Q 0 :=
 
 /-- Actual point quotient of scalar-extended original cone cycles. -/
 def originalCartierPrimalTensorCyclesPointH0 :
-    (ℂ ⊗[R] Z) →ₗ[ℂ] HR φ S0.X₃ 0 :=
+    (ℂ ⊗[R] Z) →ₗ[ℂ] HR φ (S0).X₃ 0 :=
   (arithmeticOriginalQuotientH0 C₀ σ E O hO).toLinearMap.comp
     ((originalCartierPrimalCycleArithmeticH0 C E).baseChange ℂ)
 
@@ -123,7 +123,7 @@ theorem originalCartierScalarKernelIso_eq :
 /-- The SAME original ideal-line boundary, ready for the official PA1. -/
 def originalCartierPrimalTensorCyclesIdealH1 :
     (ℂ ⊗[R] Z) →ₗ[ℂ] HR φ (complexLine C₀ σ I) 1 :=
-  (cohomologyEquiv φ (PB.mapIso (twistDownUnitIso E.ι)) 1).toLinearMap.comp
+  (cohomologyEquiv φ ((PB).mapIso (twistDownUnitIso E.ι)) 1).toLinearMap.comp
     (originalCartierPrimalTensorCyclesPointH1 C E σ)
 
 /-- There is no new sign in the unshifted primal boundary. The fixed
@@ -131,14 +131,14 @@ adjunction kernel coordinate is spelled out rather than hidden in PA1. -/
 theorem originalCartierPrimalTensorCycles_pointConnecting_ideal
     (x : ℂ ⊗[R] Z) :
     cohomologyLinearMap φ κ 1
-      (cohomologyEquiv φ (PB.mapIso (originalAdjunctionScalarKernelIso C E hO).symm) 1
+      (cohomologyEquiv φ ((PB).mapIso (originalAdjunctionScalarKernelIso C E hO).symm) 1
         (originalCartierPrimalTensorCyclesIdealH1 C E σ x)) =
       PointPair.seqδ φ S0 hs0 (originalCartierPrimalTensorCyclesPointH0 C E σ x) := by
   rw [← originalCartierPrimalTensorCycles_pointConnecting]
   congr 1
   rw [originalCartierScalarKernelIso_eq]
-  change (cohomologyEquiv φ (PB.mapIso (twistDownUnitIso E.ι)) 1).symm
-    ((cohomologyEquiv φ (PB.mapIso (twistDownUnitIso E.ι)) 1)
+  change (cohomologyEquiv φ ((PB).mapIso (twistDownUnitIso E.ι)) 1).symm
+    ((cohomologyEquiv φ ((PB).mapIso (twistDownUnitIso E.ι)) 1)
       (originalCartierPrimalTensorCyclesPointH1 C E σ x)) = _
   exact LinearEquiv.symm_apply_apply _ _
 end ArithCoh.Faltings.RiemannRochConstruction

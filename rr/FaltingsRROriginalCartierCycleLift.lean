@@ -104,8 +104,8 @@ local notation "NO" => arithmeticSerreTargetFiniteModel C O hO
 local notation "F" => (Scheme.Modules.pushforward C.embedding).obj I
 local notation "G" => (Scheme.Modules.pushforward C.embedding).obj O
 local notation "f" => (Scheme.Modules.pushforward C.embedding).map u
-local instance : F.IsFinitePresentation := s3bArithmeticSource_isFinitePresentation C I hI
-local instance : G.IsFinitePresentation := s3bArithmeticSource_isFinitePresentation C O hO
+local instance : (F).IsFinitePresentation := s3bArithmeticSource_isFinitePresentation C I hI
+local instance : (G).IsFinitePresentation := s3bArithmeticSource_isFinitePresentation C O hO
 local instance : Algebra R ℂ := (σ.comp (algebraMap R K)).toAlgebra
 local instance : IsScalarTower R K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
 local instance : Module.Flat R K := IsLocalization.flat K (𝓞 K)⁰
@@ -148,7 +148,7 @@ def originalCartierCommonPrimalFiniteComplexMap :=
   letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
   letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
  
-  BC.map (originalCartierFinitePrimalLift C E) ≫
+  (BC).map (originalCartierFinitePrimalLift C E) ≫
     originalCartierCommonPrimalCoefficientMap C E σ
 
 /-- Original SI model through its original geometric roof and common left map. -/
@@ -157,7 +157,7 @@ def originalCartierCommonDualFiniteComplexMap :=
   letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
   letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
  
-  BC.map (originalCartierFiniteDualLift C E) ≫
+  (BC).map (originalCartierFiniteDualLift C E) ≫
     originalCartierCommonDualCoefficientMap C E σ
 
 /-- Original unit source finite model, independent of the common ideal model. -/
@@ -166,7 +166,7 @@ def originalCartierUnitPrimalFiniteComplexMap :=
   letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
   letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
  
-  BC.map (arithmeticS3BModelLift C O hO MO) ≫
+  (BC).map (arithmeticS3BModelLift C O hO MO) ≫
     originalCartierUnitPrimalCoefficientMap C E σ
 
 /-- Original SO finite model and exact geometric roof, not a trace-selected lift. -/
@@ -175,7 +175,7 @@ def originalCartierUnitDualFiniteComplexMap :=
   letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
   letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
  
-  BC.map (arithmeticSerreGeometricModelLift C O hO NO ≫
+  (BC).map (arithmeticSerreGeometricModelLift C O hO NO ≫
     arithmeticSerreGeometricRoofLeft C O hO) ≫
       originalCartierUnitDualCoefficientMap C E σ
 
@@ -189,7 +189,7 @@ theorem originalCartierCommonPrimalFiniteComplexMap_H1 :
   letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   letI := arithmeticCommonTwistModelLift_quasiIso C I O hI hO u MI
   letI := originalCartierCommonPrimalCoefficients_H1 C E σ
-  exact inferInstanceAs (QuasiIsoAt (BC.map _ ≫ _) 1)
+  exact inferInstanceAs (QuasiIsoAt ((BC).map _ ≫ _) 1)
 
 theorem originalCartierCommonDualFiniteComplexMap_H0 :
     letI : Algebra K ℂ := σ.toAlgebra
@@ -201,7 +201,7 @@ theorem originalCartierCommonDualFiniteComplexMap_H0 :
   letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   letI := originalCartierFiniteDualLift_quasiIso C E
   letI := originalCartierCommonDualCoefficients_H0 C E σ
-  exact inferInstanceAs (QuasiIsoAt (BC.map _ ≫ _) (C.codimension : ℤ))
+  exact inferInstanceAs (QuasiIsoAt ((BC).map _ ≫ _) (C.codimension : ℤ))
 
 theorem originalCartierUnitPrimalFiniteComplexMap_H0 :
     letI : Algebra K ℂ := σ.toAlgebra
@@ -213,7 +213,7 @@ theorem originalCartierUnitPrimalFiniteComplexMap_H0 :
   letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   letI := arithmeticS3BModelLift_quasiIso C O hO MO
   letI := originalCartierUnitPrimalCoefficients_H0 C E σ
-  exact inferInstanceAs (QuasiIsoAt (BC.map _ ≫ _) 0)
+  exact inferInstanceAs (QuasiIsoAt ((BC).map _ ≫ _) 0)
 
 theorem originalCartierUnitDualFiniteComplexMap_H1 :
     letI : Algebra K ℂ := σ.toAlgebra
@@ -226,7 +226,7 @@ theorem originalCartierUnitDualFiniteComplexMap_H1 :
   letI := arithmeticSerreGeometricModelLift_quasiIso C O hO NO
   letI := arithmeticSerreGeometricRoofLeft_quasiIso C O hO
   letI := originalCartierUnitDualCoefficients_H1 C E σ
-  exact inferInstanceAs (QuasiIsoAt (BC.map (_ ≫ _) ≫ _) (C.dimension : ℤ))
+  exact inferInstanceAs (QuasiIsoAt ((BC).map (_ ≫ _) ≫ _) (C.dimension : ℤ))
 
 local notation "TQσ" => (totT ℂ C.dimension
   ((cartierCycleData% originalPointCommonPolyData) C E σ) (allSlots _) (allSlots_ok _)).complex
@@ -238,16 +238,16 @@ local notation "GPσ" => (totG ℂ C.dimension
 /-- The fixed arbitrary common ideal cycle is an actual finite lift plus
 a boundary. There is no dimension-only or trace-selected representative. -/
 theorem originalCartierCommonPrimal_cycle_lift
-    (y : TQσ.X 1)
-    (hy : TQσ.d 1 2 y = 0) :
+    (y : (TQσ).X 1)
+    (hy : (TQσ).d 1 2 y = 0) :
     letI : Algebra K ℂ := σ.toAlgebra
     letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
     letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
-    ∃ x : (BC.obj (finiteProjectiveModelComplex MI)).X 1,
-      (BC.obj (finiteProjectiveModelComplex MI)).d 1 2 x = 0 ∧
-      ∃ b : TQσ.X 0,
+    ∃ x : ((BC).obj (finiteProjectiveModelComplex MI)).X 1,
+      ((BC).obj (finiteProjectiveModelComplex MI)).d 1 2 x = 0 ∧
+      ∃ b : (TQσ).X 0,
         (originalCartierCommonPrimalFiniteComplexMap C E σ).f 1 x +
-          TQσ.d 0 1 b = y := by
+          (TQσ).d 0 1 b = y := by
   letI : Algebra K ℂ := σ.toAlgebra
   letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
   letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
@@ -256,18 +256,18 @@ theorem originalCartierCommonPrimal_cycle_lift
 
 /-- The literal common dual cycle is likewise covered in degree c. -/
 theorem originalCartierCommonDual_cycle_lift
-    (y : GQσ.X (C.codimension : ℤ))
-    (hy : GQσ.d
+    (y : (GQσ).X (C.codimension : ℤ))
+    (hy : (GQσ).d
       C.codimension ((C.codimension : ℤ)+1) y = 0) :
     letI : Algebra K ℂ := σ.toAlgebra
     letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
     letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
-    ∃ x : (BC.obj (serreTranslatedFiniteModel NI (C.codimension : ℤ))).X C.codimension,
-      (BC.obj (serreTranslatedFiniteModel NI (C.codimension : ℤ))).d
+    ∃ x : ((BC).obj (serreTranslatedFiniteModel NI (C.codimension : ℤ))).X C.codimension,
+      ((BC).obj (serreTranslatedFiniteModel NI (C.codimension : ℤ))).d
         C.codimension ((C.codimension : ℤ)+1) x = 0 ∧
-      ∃ b : GQσ.X ((C.codimension : ℤ)-1),
+      ∃ b : (GQσ).X ((C.codimension : ℤ)-1),
         (originalCartierCommonDualFiniteComplexMap C E σ).f C.codimension x +
-          GQσ.d
+          (GQσ).d
             ((C.codimension : ℤ)-1) C.codimension b = y := by
   letI : Algebra K ℂ := σ.toAlgebra
   letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
@@ -279,18 +279,18 @@ theorem originalCartierCommonDual_cycle_lift
 /-- This is the exact arbitrary SO point-cycle coverage required by the
 local residue proof; it does NOT presume that the point cycle is a finite lift. -/
 theorem originalCartierUnitDual_cycle_lift
-    (y : GPσ.X (C.dimension : ℤ))
-    (hy : GPσ.d
+    (y : (GPσ).X (C.dimension : ℤ))
+    (hy : (GPσ).d
       C.dimension ((C.dimension : ℤ)+1) y = 0) :
     letI : Algebra K ℂ := σ.toAlgebra
     letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
     letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
-    ∃ x : (BC.obj (serreTranslatedFiniteModel NO (C.codimension : ℤ))).X C.dimension,
-      (BC.obj (serreTranslatedFiniteModel NO (C.codimension : ℤ))).d
+    ∃ x : ((BC).obj (serreTranslatedFiniteModel NO (C.codimension : ℤ))).X C.dimension,
+      ((BC).obj (serreTranslatedFiniteModel NO (C.codimension : ℤ))).d
         C.dimension ((C.dimension : ℤ)+1) x = 0 ∧
-      ∃ b : GPσ.X ((C.dimension : ℤ)-1),
+      ∃ b : (GPσ).X ((C.dimension : ℤ)-1),
         (originalCartierUnitDualFiniteComplexMap C E σ).f C.dimension x +
-          GPσ.d
+          (GPσ).d
             ((C.dimension : ℤ)-1) C.dimension b = y := by
   letI : Algebra K ℂ := σ.toAlgebra
   letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra

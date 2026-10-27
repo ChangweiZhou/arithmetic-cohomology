@@ -69,7 +69,7 @@ private theorem actualRRRestrictionIso_weightedEvaluation :
       (fun j => (d (primeHorizontalOriginalPoint C E σ j)).coordinate)
       (fun j => (d (primeHorizontalOriginalPoint C E σ j)).coefficient)
       (fun j => (d (primeHorizontalOriginalPoint C E σ j)).coefficient_pos)).toLinearMap.comp
-        eσ.toLinearMap := by
+        (eσ).toLinearMap := by
   letI : Algebra K ℂ := σ.toAlgebra
   letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
   letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
@@ -118,7 +118,7 @@ theorem actualRRDatumRestrictionFrameNorm_iso :
   have hre := actualRRFrameDeterminant_reindex bN rowsN r
     (actualRRSupportWeightedEvaluation C E σ N cN wN hwN).toLinearMap
   rw [hrows, actualRRRestrictionIso_weightedEvaluation C E N M hN hM e σ d] at hre
-  rw [actualRRFrameDeterminant_precompose (bN.reindex r) bM rowsM eσ,
+  rw [actualRRFrameDeterminant_precompose ((bN).reindex r) bM rowsM eσ,
     actualRRRestrictionIsoComplex_determinant C E N M hN hM e σ] at hre
   exact hre.symm
 end OnePlace

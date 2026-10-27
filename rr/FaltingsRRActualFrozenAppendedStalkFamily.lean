@@ -65,7 +65,7 @@ variable
   (p : (greenResidueLines% actualRRPrime) (C.toProjectiveFlatRelativeCurve))
   (hp : (C.f p.1).asIdeal = ⊥)
 local notation "E" => (greenResidueLines% actualRRHorizontalCartier) C₀ hregular hdim p hp
-local instance : IsIntegral E.D := (greenResidueLines% actualRRPrimeClosure_isIntegral) C₀ p
+local instance : IsIntegral (E).D := (greenResidueLines% actualRRPrimeClosure_isIntegral) C₀ p
 local notation "I" => (greenResidueLines% actualRRPrimeNegative) C₀ p
 local notation "Pp" => (greenResidueLines% actualRRPrimePositive) C₀ hregular hdim p
 local notation "hPp" => (greenResidueLines% actualRRPrimePositive_locallyRankOne) C₀ hregular hdim p
@@ -97,7 +97,7 @@ variable (W : (complexFibre (C.toProjectiveFlatRelativeCurve) w.embedding).Opens
   (hqW : Set.range (q[j]).val ⊆ (W : Set (complexFibre (C.toProjectiveFlatRelativeCurve) w.embedding)))
 
 
-local notation "B" => Pσ.presheaf.stalk (iσ xj)
+local notation "B" => (Pσ).presheaf.stalk (iσ xj)
 local notation "f" => actualRRFrozenOriginalStalkEquations C hregular hdim w p hp j
 local notation "t" => actualRRFrozenGreenAmbientStalkLift
   C hregular hdim hSmooth w P A hConnected p hp j W hWG hqW
@@ -128,7 +128,7 @@ theorem actualRRFrozenAppendedStalkEquations_regular (hW : IsAffineOpen W) :
   intro b hb
   rw [← familyIdeal, actualRRFrozenOriginalStalkEquations_ideal
     C hregular hdim w p hp j, RingHom.mem_ker] at hb ⊢
-  have hprod : (iσ.stalkMap xj) b * tG = 0 := by
+  have hprod : ((iσ).stalkMap xj) b * tG = 0 := by
     simpa only [map_mul,actualRRFrozenGreenAmbientStalkLift_image] using hb
   exact (mul_right_mem_nonZeroDivisors_eq_zero_iff
     (actualRRFrozenGreenEquationGerm_regular
@@ -148,14 +148,14 @@ theorem actualRRFrozenAppendedStalkEquations_ideal (hW : IsAffineOpen W) :
 /-- Quotient by the old equations is identified by the actual embedding
 stalk map. The image of the last equation remains the prescribed tG. -/
 def actualRRFrozenOldEquationQuotientIso :
-    (B ⧸ familyIdeal f) ≃+* Xσ.presheaf.stalk xj :=
+    (B ⧸ familyIdeal f) ≃+* (Xσ).presheaf.stalk xj :=
   (Ideal.quotientEquivOfEq
     (actualRRFrozenOriginalStalkEquations_ideal C hregular hdim w p hp j)).trans
-    ((iσ.stalkMap xj).hom.quotientKerEquivOfSurjective (iσ.stalkMap_surjective xj))
+    (((iσ).stalkMap xj).hom.quotientKerEquivOfSurjective ((iσ).stalkMap_surjective xj))
 
 @[simp] theorem actualRRFrozenOldEquationQuotientIso_mk (b : B) :
     actualRRFrozenOldEquationQuotientIso C hregular hdim w p hp j
-      (Ideal.Quotient.mk (familyIdeal f) b) = (iσ.stalkMap xj) b := by
+      (Ideal.Quotient.mk (familyIdeal f) b) = ((iσ).stalkMap xj) b := by
   simp [actualRRFrozenOldEquationQuotientIso]
 
 @[simp] theorem actualRRFrozenOldEquationQuotientIso_parameter :

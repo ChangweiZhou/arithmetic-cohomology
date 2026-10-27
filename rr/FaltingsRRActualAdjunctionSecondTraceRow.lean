@@ -62,10 +62,10 @@ variable
   (w : InfinitePlace K)
   (p : (signedTraceLines% actualRRPrime) (C.toProjectiveFlatRelativeCurve)) (hp : (C.f p.1).asIdeal = ⊥)
 local notation "E" => (signedTraceLines% actualRRHorizontalCartier) C₀ hregular hdim p hp
-local instance : IsIntegral E.D := (signedTraceLines% actualRRPrimeClosure_isIntegral) C₀ p
+local instance : IsIntegral (E).D := (signedTraceLines% actualRRPrimeClosure_isIntegral) C₀ p
 local notation "PB" => Scheme.Modules.pullback (complexFibreι C₀ w.embedding)
 local notation "Lω" => (signedTraceLines% actualRRDivisorSheaf) C₀ hregular hdim omega_rel
-local notation "S" => arithmeticSerreTarget C (immersionIdealSheaf E.ι) E.cartier
+local notation "S" => arithmeticSerreTarget C (immersionIdealSheaf (E).ι) (E).cartier
 
 attribute [local instance] coordinateAlgebra
 local instance : Algebra K ℂ := w.embedding.toAlgebra
@@ -76,7 +76,7 @@ local instance : Algebra.IsSeparable K (primeHorizontalGenericField C₀ E) :=
   primeHorizontalGenericField_separable C₀ E
 local notation "J" => primeHorizontalPointIndex K (primeHorizontalGenericField C₀ E)
 local instance : Fintype J := Fintype.ofFinite _
-local notation "hS" => arithmeticSerreTarget_locallyRankOne C _ E.cartier
+local notation "hS" => arithmeticSerreTarget_locallyRankOne C _ (E).cartier
 
 local notation "O" => SheafOfModules.unit C.X.ringCatSheaf
 local notation "φ" => baseHom (complexFibreMap C₀ w.embedding)
@@ -88,8 +88,8 @@ local instance : Epi ((Scheme.Modules.pullbackPushforwardAdjunction qE).unit.app
       (complexLine_locallyRankOne C₀ w.embedding O (locallyRankOne_unit C.X))
 local notation "hs0" => kernelSequence_shortExact
   ((Scheme.Modules.pullbackPushforwardAdjunction qE).unit.app (complexLine C₀ w.embedding O))
-local notation "BU" => HR φ S0.X₃ 0
-local notation "RW" => HR φ S1.X₃ 0
+local notation "BU" => HR φ (S0).X₃ 0
+local notation "RW" => HR φ (S1).X₃ 0
 local notation "PA1" => originalAdjunctionPointPairA1 C hregular hdim w p hp
 local notation "rE" => actualRRCanonicalResidueEvaluationEquiv C hregular hdim hSmooth
   P A hConnected omega_rel eOmega hcanonical w p hp
@@ -115,17 +115,17 @@ local notation "z[" j "]" => (secondTraceData% originalPointCartierConeTerm) C E
 local notation "hz[" j "]" => (secondTraceData% originalPointCartierConeTerm_closed) C E w.embedding j
 
 /-- Only the retained equality n-1=c, with no formal shift or sign. -/
-private def secondDualDegree : CD.homology (n-1) ≃ₗ[ℂ] CD.homology c :=
-  (eqToIso (congrArg (fun k : ℤ => CD.homology k)
+private def secondDualDegree : (CD).homology (n-1) ≃ₗ[ℂ] (CD).homology c :=
+  (eqToIso (congrArg (fun k : ℤ => (CD).homology k)
     (show n-1=c by have h := C.codimension_add_one; omega))).toLinearEquiv
 
-private def secondConePairing : CD.homology c →ₗ[ℂ] Module.Dual ℂ (CP.homology 0) :=
+private def secondConePairing : (CD).homology c →ₗ[ℂ] Module.Dual ℂ ((CP).homology 0) :=
   (originalCartierConeHomologyPairing C E w.embedding).comp
     (secondDualDegree C hregular hdim w p hp).symm.toLinearMap
 
 /-- These are the original kappa/H point cone classes, not a basis chosen
 from the pairing. -/
-private def secondPointClass (j : J) : CD.homology c :=
+private def secondPointClass (j : J) : (CD).homology c :=
   secondDualDegree C hregular hdim w p hp
     (originalCartierTotalCycleClass CD (n-1) z[j]
       (by simpa only [show n-1+1=n by omega] using hz[j]))
@@ -140,17 +140,17 @@ private theorem secondPointClass_coordinate (j : J) :
       P A hConnected omega_rel eOmega hcanonical w p hp j
 
 /-- The denominator is the literal original quotient evaluation. Every
-private theorem secondPointClass_pairing (j : J) (X : CP.homology 0) :
+private theorem secondPointClass_pairing (j : J) (X : (CP).homology 0) :
     secondConePairing C hregular hdim w p hp
       (secondPointClass C hregular hdim w p hp j) X = -uE (qP X) j := by
-  obtain ⟨v,hv⟩ := (ModuleCat.epi_iff_surjective (CP.sc 0).homologyπ).1 inferInstance X
-  let x := (CP.sc 0).moduleCatCyclesIso.hom v
-  have hx : CP.d 0 1 x.val = 0 := by simpa using x.property
+  obtain ⟨v,hv⟩ := (ModuleCat.epi_iff_surjective ((CP).sc 0).homologyπ).1 inferInstance X
+  let x := ((CP).sc 0).moduleCatCyclesIso.hom v
+  have hx : (CP).d 0 1 x.val = 0 := by simpa using x.property
   have hclass : originalCartierTotalCycleClass CP 0 x.val hx = X := by
     calc
-      originalCartierTotalCycleClass CP 0 x.val hx = (CP.sc 0).homologyπ v := by
-        change (CP.sc 0).homologyπ ((CP.sc 0).moduleCatCyclesIso.inv
-          ((CP.sc 0).moduleCatCyclesIso.hom v)) = _
+      originalCartierTotalCycleClass CP 0 x.val hx = ((CP).sc 0).homologyπ v := by
+        change ((CP).sc 0).homologyπ (((CP).sc 0).moduleCatCyclesIso.inv
+          (((CP).sc 0).moduleCatCyclesIso.hom v)) = _
         rw [← ModuleCat.comp_apply,Iso.hom_inv_id,ModuleCat.id_apply]
       _ = X := hv
   rw [← hclass]
@@ -163,11 +163,11 @@ private theorem secondPointClass_pairing (j : J) (X : CP.homology 0) :
 
 /-- Actual geometric point classes span because the SAME geometric quotient
 is bijective and their original residue evaluations are signed singletons. -/
-private theorem secondPointClass_expansion (Z : CD.homology c) :
+private theorem secondPointClass_expansion (Z : (CD).homology c) :
     Z = ∑ j : J, (rE (qD Z) j * (-1 : ℂ)^localExp j) •
       secondPointClass C hregular hdim w p hp j := by
   apply (originalCartierDualConeQuotientPointH0_bijective C E w.embedding).1
-  apply rE.injective
+  apply (rE).injective
   ext j
   simp only [map_sum,map_smul,Finset.sum_apply,Pi.smul_apply,smul_eq_mul]
   simp_rw [secondPointClass_coordinate]
@@ -182,7 +182,7 @@ private theorem secondPointClass_expansion (Z : CD.homology c) :
 /-- SAME cone pairing equals the actual signed dfG/fG point pairing on all
 classes. No adjoint square or metric identity is assumed. -/
 theorem originalCartierConeHomologyPairing_residue
-    (Z : CD.homology c) (X : CP.homology 0) :
+    (Z : (CD).homology c) (X : (CP).homology 0) :
     secondConePairing C hregular hdim w p hp Z X = PQ (qD Z) (qP X) := by
   have he : ∀ j : J, eps j = localExp j + 1 := by
     intro j
@@ -216,9 +216,9 @@ theorem originalAdjunctionPointPair_delta_adjoint
       (-1 : ℂ)^originalAdjunctionPointPair_delta_exponent C hregular hdim hSmooth
         P A hConnected omega_rel eOmega hcanonical w p hp *
       PA1 y (PointPair.seqδ φ S0 hs0 x) := by
-  let Y : GQ.homology c := (originalCartierCommonDualTotalPointH0 C E w.embedding).symm y
-  let X : CP.homology 0 := qP.symm x
-  let Z : CD.homology c :=
+  let Y : (GQ).homology c := (originalCartierCommonDualTotalPointH0 C E w.embedding).symm y
+  let X : (CP).homology 0 := (qP).symm x
+  let Z : (CD).homology c :=
     homologyMap (mappingCone.inr (originalCartierTotalDualArrow C E w.embedding)) c Y
   have hX : qP X = x := LinearEquiv.apply_symm_apply _ _
   have hY : originalCartierCommonDualTotalPointH0 C E w.embedding Y = y :=
@@ -228,12 +228,12 @@ theorem originalAdjunctionPointPair_delta_adjoint
       (mappingCone.inr (originalCartierTotalDualArrow C E w.embedding)) c Y from rfl,
       originalCartierDualConeQuotientPointH0_inr,hY]
   have hpair : secondConePairing C hregular hdim w p hp Z X =
-      originalPointSerrePairing1 C (immersionIdealSheaf E.ι) E.cartier w.embedding
+      originalPointSerrePairing1 C (immersionIdealSheaf (E).ι) (E).cartier w.embedding
         (originalCartierCommonDualTotalPointH0 C E w.embedding Y)
         ((originalCartierIdealPointKernel1 C E w.embedding).symm
           (PointPair.seqδ φ S0 hs0 (qP X))) := by
     change originalCartierConeHomologyPairing C E w.embedding
-      ((eqToIso (congrArg CD.homology
+      ((eqToIso (congrArg (CD).homology
         (show n-1=c by have h := C.codimension_add_one; omega))).inv Z) X = _
     exact originalCartierConeHomologyPairing_seqDelta C E w.embedding Y X
   calc

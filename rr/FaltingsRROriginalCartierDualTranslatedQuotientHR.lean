@@ -48,7 +48,7 @@ local instance : IsScalarTower R K ℂ := IsScalarTower.of_algebraMap_eq (fun _ 
 local instance : Module.Flat R K := IsLocalization.flat K R⁰
 local instance : Module.Flat R ℂ := Module.Flat.trans R K ℂ
 local notation "F" => ModuleCat.extendScalars (algebraMap R ℂ)
-local notation "BC" => F.mapHomologicalComplex (ComplexShape.up ℤ)
+local notation "BC" => (F).mapHomologicalComplex (ComplexShape.up ℤ)
 attribute [local instance] coordinateAlgebra
 local instance : Field (primeHorizontalGenericField C₀ E) := primeHorizontalGenericField_field C₀ E
 local instance : FiniteDimensional K (primeHorizontalGenericField C₀ E) :=
@@ -58,15 +58,15 @@ local instance : Algebra.IsSeparable K (primeHorizontalGenericField C₀ E) :=
 
 /-- The actual support H0, with the fixed arithmetic base-change map. -/
 def originalCartierDualTranslatedQuotientPointH0 :
-    (BC.obj T.X₃).homology c ≃ₗ[ℂ] HR φ S1.X₃ 0 :=
+    ((BC).obj (T).X₃).homology c ≃ₗ[ℂ] HR φ (S1).X₃ 0 :=
   (originalCartierTranslatedArithmeticH0 C σ Q).trans
     (arithmeticOriginalQuotientH0 C₀ σ E SI hSI)
 
 /-- The literal translated row projection is the original seqG. -/
 theorem originalCartierDualTranslatedQuotientPointH0_restriction
-    (x : (BC.obj T.X₂).homology c) :
+    (x : ((BC).obj (T).X₂).homology c) :
     originalCartierDualTranslatedQuotientPointH0 C E σ
-      (homologyMap (BC.map T.g) c x) =
+      (homologyMap ((BC).map (T).g) c x) =
     PointPair.seqG φ S1 0 (originalCartierCommonTranslatedPointH0 C E σ x) := by
   unfold originalCartierDualTranslatedQuotientPointH0 originalCartierCommonTranslatedPointH0
   simp only [LinearEquiv.trans_apply]
@@ -77,19 +77,19 @@ theorem originalCartierDualTranslatedQuotientPointH0_restriction
 
 /-- Original right cone roof, original quotient, then original support H0. -/
 def originalCartierDualTruncatedConeQuotientPointH0 :
-    (BC.obj (mappingCone a)).homology c →ₗ[ℂ] HR φ S1.X₃ 0 :=
+    ((BC).obj (mappingCone a)).homology c →ₗ[ℂ] HR φ (S1).X₃ 0 :=
   (originalCartierDualTranslatedQuotientPointH0 C E σ).toLinearMap.comp
-    (homologyMap (BC.map q) c).hom
+    (homologyMap ((BC).map q) c).hom
 
 /-- The second-summand readback uses the SAME common geometric right roof;
 no relation to seqG was built into the quotient definition. -/
 theorem originalCartierDualTruncatedConeQuotientPointH0_inr
-    (y : (BC.obj Z).homology c) :
+    (y : ((BC).obj Z).homology c) :
     originalCartierDualTruncatedConeQuotientPointH0 C E σ
-      (homologyMap (BC.map (mappingCone.inr a)) c y) =
+      (homologyMap ((BC).map (mappingCone.inr a)) c y) =
     PointPair.seqG φ S1 0
       (originalCartierCommonTranslatedPointH0 C E σ
-        (homologyMap (BC.map r) c y)) := by
+        (homologyMap ((BC).map r) c y)) := by
   unfold originalCartierDualTruncatedConeQuotientPointH0
   simp only [LinearMap.comp_apply]
   rw [← ModuleCat.comp_apply,← homologyMap_comp,← Functor.map_comp,
@@ -101,16 +101,16 @@ theorem originalCartierDualTruncatedConeQuotientPointH0_inr
 on the SAME second summand with the direct cone(total) receiver. The
 single-row normalization is kept explicitly in this equality. -/
 theorem originalCartierDualTruncatedConeQuotientPointH0_shared_inr
-    (y : (BC.obj Z).homology c) :
+    (y : ((BC).obj Z).homology c) :
     originalCartierDualTranslatedQuotientPointH0 C E σ
-      (homologyMap (BC.map
+      (homologyMap ((BC).map
         (serreCechTotalMap R C.dimension
           (mappingCone.inr (originalCartierDualSheafTruncationArrow C E.ι hI hO)) ≫
         originalCartierDualSheafConeQuotientTotal C E.ι hI hO ≫
         (serreCechSingleIso R C.dimension
           (originalCartierDualAmbientRow C E.ι hI hO).X₃ c).hom)) c y) =
     originalCartierDualTruncatedConeQuotientPointH0 C E σ
-      (homologyMap (BC.map (mappingCone.inr a)) c y) := by
+      (homologyMap ((BC).map (mappingCone.inr a)) c y) := by
   rw [originalCartierDualTranslatedConeQuotient_shared_inr,
     Functor.map_comp,homologyMap_comp]
   rfl

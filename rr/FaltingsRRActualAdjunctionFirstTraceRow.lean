@@ -48,10 +48,10 @@ variable
   (w : InfinitePlace K)
   (p : (signedTraceLines% actualRRPrime) (C.toProjectiveFlatRelativeCurve)) (hp : (C.f p.1).asIdeal = ⊥)
 local notation "E" => (signedTraceLines% actualRRHorizontalCartier) C₀ hregular hdim p hp
-local instance : IsIntegral E.D := (signedTraceLines% actualRRPrimeClosure_isIntegral) C₀ p
+local instance : IsIntegral (E).D := (signedTraceLines% actualRRPrimeClosure_isIntegral) C₀ p
 local notation "PB" => Scheme.Modules.pullback (complexFibreι C₀ w.embedding)
 local notation "Lω" => (signedTraceLines% actualRRDivisorSheaf) C₀ hregular hdim omega_rel
-local notation "S" => arithmeticSerreTarget C (immersionIdealSheaf E.ι) E.cartier
+local notation "S" => arithmeticSerreTarget C (immersionIdealSheaf (E).ι) (E).cartier
 
 attribute [local instance] coordinateAlgebra
 local instance : Algebra K ℂ := w.embedding.toAlgebra
@@ -62,7 +62,7 @@ local instance : Algebra.IsSeparable K (primeHorizontalGenericField C₀ E) :=
   primeHorizontalGenericField_separable C₀ E
 local notation "J" => primeHorizontalPointIndex K (primeHorizontalGenericField C₀ E)
 local instance : Fintype J := Fintype.ofFinite _
-local notation "hS" => arithmeticSerreTarget_locallyRankOne C _ E.cartier
+local notation "hS" => arithmeticSerreTarget_locallyRankOne C _ (E).cartier
 
 local notation "O" => SheafOfModules.unit C.X.ringCatSheaf
 local notation "φ" => baseHom (complexFibreMap C₀ w.embedding)
@@ -73,7 +73,7 @@ local instance : Epi ((Scheme.Modules.pullbackPushforwardAdjunction qE).unit.app
       (complexLine_locallyRankOne C₀ w.embedding S hS)
 local notation "hs1" => kernelSequence_shortExact
   ((Scheme.Modules.pullbackPushforwardAdjunction qE).unit.app (complexLine C₀ w.embedding S))
-local notation "RW" => HR φ S1.X₃ 0
+local notation "RW" => HR φ (S1).X₃ 0
 local notation "PB0" => originalAdjunctionPointPairB0 C hregular hdim w p hp
 local notation "oneH" => originalAdjunctionPointUnitH0 C w.embedding
 local notation "rE" => actualRRCanonicalResidueEvaluationEquiv C hregular hdim hSmooth

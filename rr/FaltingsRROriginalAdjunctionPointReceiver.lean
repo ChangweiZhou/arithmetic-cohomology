@@ -117,38 +117,38 @@ variable [(F.restrict hW.fromSpec).IsQuasicoherent]
 /-- EXISTING affine tensor comparison, followed by the original geometric
 factorization. The inverse is the desired genuine point-fibre receiver. -/
 private def originalRRPointSectionTensorIso :
-    (ModuleCat.extendScalars β.hom).obj (ModuleCat.of Γ(X,W) Γ(F,W)) ≅
+    (ModuleCat.extendScalars (β).hom).obj (ModuleCat.of Γ(X,W) Γ(F,W)) ≅
       GeometricComplexPointFibre F p :=
-  (ModuleCat.extendScalars β.hom).mapIso (affineOpenSectionsIso F W hW).symm ≪≫
+  (ModuleCat.extendScalars (β).hom).mapIso (affineOpenSectionsIso F W hW).symm ≪≫
     affinePullbackSectionsIso β (F.restrict hW.fromSpec) ≪≫
     (moduleSpecΓFunctor (R := CommRingCat.of ℂ)).mapIso
       (originalRRPointAffineRestrictionIso p W hp F hW).symm
 
 private theorem originalRRPointSectionTensorIso_one_tmul (s : Γ(F,W)) :
     (originalRRPointSectionTensorIso p W hp F hW).hom
-        ((1 : ℂ) ⊗ₜ[Γ(X,W), β.hom] s) =
+        ((1 : ℂ) ⊗ₜ[Γ(X,W), (β).hom] s) =
       geometricComplexPointSection F p W hp s := by
   let e := (moduleSpecΓFunctor (R := CommRingCat.of ℂ)).mapIso
     (originalRRPointAffineRestrictionIso p W hp F hW)
   apply e.toLinearEquiv.injective
   change e.hom (e.inv ((affinePullbackSectionsIso β (F.restrict hW.fromSpec)).hom
-      ((1 : ℂ) ⊗ₜ[Γ(X,W), β.hom] ((affineOpenSectionsIso F W hW).inv s)))) = _
+      ((1 : ℂ) ⊗ₜ[Γ(X,W), (β).hom] ((affineOpenSectionsIso F W hW).inv s)))) = _
   rw [Iso.inv_hom_id_apply, affinePullbackSectionsIso_one_tmul]
   exact (originalRRPointAffineRestrictionIso_section p W hp F hW s).symm
 
 /-- Canonical affine sections at the actual point, with the actual scalar
 map. This is an equivalence of genuine module fibres, not of chosen lines. -/
 def originalRRPointSectionScalarEquiv :
-    letI := β.hom.toAlgebra
+    letI := (β).hom.toAlgebra
     GeometricComplexPointFibre F p ≃ₗ[ℂ] (ℂ ⊗[Γ(X,W)] Γ(F,W)) :=
   (originalRRPointSectionTensorIso p W hp F hW).toLinearEquiv.symm
 
 /-- The original section maps to its one-tensor, exactly. -/
 theorem originalRRPointSectionScalarEquiv_section (s : Γ(F,W)) :
-    letI := β.hom.toAlgebra
+    letI := (β).hom.toAlgebra
     originalRRPointSectionScalarEquiv p W hp F hW
       (geometricComplexPointSection F p W hp s) = 1 ⊗ₜ[Γ(X,W)] s := by
-  letI := β.hom.toAlgebra
+  letI := (β).hom.toAlgebra
   apply (originalRRPointSectionTensorIso p W hp F hW).toLinearEquiv.injective
   rw [LinearEquiv.apply_symm_apply]
   exact (originalRRPointSectionTensorIso_one_tmul p W hp F hW s).symm
@@ -244,14 +244,14 @@ local instance : Algebra ℂ U :=
 /-- Quasicoherence needed by the affine receiver comes from the already
 constructed SAME nested module presentation, not from an extra hypothesis. -/
 private def originalRRAdjunctionAffinePresentation :
-    L.restrict hW.fromSpec ≅
-      tilde ((ModuleCat.extendScalars α.hom).obj (nestedAdjunctionModule C σ i f g)) :=
+    (L).restrict hW.fromSpec ≅
+      tilde ((ModuleCat.extendScalars (α).hom).obj (nestedAdjunctionModule C σ i f g)) :=
   (Scheme.Modules.restrictFunctorComp hW.isoSpec.inv W.ι).app L ≪≫
     (pointSections% sectionRestrictionIso) L u (nestedAdjunctionModule C σ i f g)
       (omegaAdjNestedIso C σ i f g k b h) W hW α
       (commonRefinementRingMap_spec_comp u W hW hRange)
 
-local instance : (L.restrict hW.fromSpec).IsQuasicoherent :=
+local instance : ((L).restrict hW.fromSpec).IsQuasicoherent :=
   (SheafOfModules.isQuasicoherent (Spec U).ringCatSheaf).prop_of_iso
     (originalRRAdjunctionAffinePresentation C σ i a r k b h W hW hRange).symm
     inferInstance
@@ -311,37 +311,37 @@ local notation "PB" => Scheme.Modules.pullback (complexFibreι C.toProjectiveFla
 
 /-- The chosen arithmetic canonical-line identification is not discarded. -/
 def originalRRCanonicalPointDifferentialEquiv :
-    GeometricComplexPointFibre (PB.obj N) p ≃ₗ[ℂ] (ℂ ⊗[U] KaehlerDifferential ℂ U) :=
+    GeometricComplexPointFibre ((PB).obj N) p ≃ₗ[ℂ] (ℂ ⊗[U] KaehlerDifferential ℂ U) :=
   (originalRROmegaPointFibreEquiv C σ N eOmega p).trans
       (originalRRAdjunctionPointDifferentialEquiv C σ i a r k b h hSmooth q W hW hRange p hp)
 
 /-- Actual fibre evaluation commutes with the retained eOmega sheaf map. -/
-theorem originalRRCanonicalPointDifferential_section (s : Γ(PB.obj N,W)) :
+theorem originalRRCanonicalPointDifferential_section (s : Γ((PB).obj N,W)) :
     originalRRCanonicalPointDifferentialEquiv C σ i a r k b h hSmooth q W hW hRange
-      p hp N eOmega (geometricComplexPointSection (PB.obj N) p W hp s) =
+      p hp N eOmega (geometricComplexPointSection ((PB).obj N) p W hp s) =
       1 ⊗ₜ[U] (actualSectionDifferentialEquiv C σ i a r k b h hSmooth q W hW hRange
-        ((PB.mapIso eOmega).hom.app W s)) := by
+        (((PB).mapIso eOmega).hom.app W s)) := by
   unfold originalRRCanonicalPointDifferentialEquiv
   rw [LinearEquiv.trans_apply, originalRROmegaPointFibreEquiv_section]
   exact originalRRAdjunctionPointDifferential_section C σ i a r k b h hSmooth q W hW hRange
-    p hp ((PB.mapIso eOmega).hom.app W s)
+    p hp (((PB).mapIso eOmega).hom.app W s)
 
 /-- The literal frozen differential section, Ψ⁻¹(D t) pulled through eOmega,
 has cotangent-fibre value 1 ⊗ D t. No trace value is used. -/
 theorem originalRRCanonicalPointDifferential_frozen (t : U) :
     originalRRCanonicalPointDifferentialEquiv C σ i a r k b h hSmooth q W hW hRange
       p hp N eOmega
-      (geometricComplexPointSection (PB.obj N) p W hp
-        ((PB.mapIso eOmega).inv.app W
+      (geometricComplexPointSection ((PB).obj N) p W hp
+        (((PB).mapIso eOmega).inv.app W
           ((actualSectionDifferentialEquiv C σ i a r k b h hSmooth q W hW hRange).symm
             (KaehlerDifferential.D ℂ U t)))) =
       1 ⊗ₜ[U] (KaehlerDifferential.D ℂ U t) := by
   rw [originalRRCanonicalPointDifferential_section]
   have he := ConcreteCategory.congr_hom
-    (congrArg (fun a => a.app W) (PB.mapIso eOmega).inv_hom_id)
+    (congrArg (fun a => a.app W) ((PB).mapIso eOmega).inv_hom_id)
     ((actualSectionDifferentialEquiv C σ i a r k b h hSmooth q W hW hRange).symm
       (KaehlerDifferential.D ℂ U t))
-  change (PB.mapIso eOmega).hom.app W ((PB.mapIso eOmega).inv.app W _) = _ at he
+  change ((PB).mapIso eOmega).hom.app W (((PB).mapIso eOmega).inv.app W _) = _ at he
   rw [he, LinearEquiv.apply_symm_apply]
 
 end OriginalAdjunction

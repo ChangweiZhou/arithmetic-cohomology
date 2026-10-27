@@ -35,29 +35,29 @@ local notation "hO" => locallyRankOne_unit C.X
 local notation "Q" => restrictQuot E.ι O
 local notation "S" => curveInsertionSheafSequence C₀ E O
 local notation "CPR" => mappingCone (originalCartierPrimalTotalArrow C E.ι E.cartier)
-local notation "Z" => LinearMap.ker (CPR.d 0 1).hom
-local notation "ρ" => baseAction (pnBase R N) S.X₃
+local notation "Z" => LinearMap.ker ((CPR).d 0 1).hom
+local notation "ρ" => baseAction (pnBase R N) (S).X₃
 local notation "U" => pnSys R N
 
 /-- The actual common-Cech H0 comparison restricts to its literal singleton
 cocycle. This uses the inverse of the existing sheaf-gluing equivalence. -/
 theorem originalCartierPrimalArithmeticH0_singleton (x : Z) (i : Fin (N+1)) :
-    Q.presheaf.map (homOfLE (show C.embedding ⁻¹ᵁ stdInter R N {i} ≤ ⊤ from le_top)).op
+    (Q).presheaf.map (homOfLE (show C.embedding ⁻¹ᵁ stdInter R N {i} ≤ ⊤ from le_top)).op
       (H0AddEquiv (modAb Q) ⊤ (originalCartierPrimalCycleArithmeticH0 C E x)) =
-    (moduleCechLinearMap S.g 0 ((pointCechSmart% cartierPrimalB) C E x)).val {i} := by
+    (moduleCechLinearMap (S).g 0 ((pointCechSmart% cartierPrimalB) C E x)).val {i} := by
   let z := (fullCechTruncationKernelEquiv ρ U)
     (originalCartierPrimalConeQuotientSmart C E x)
   let s := (fullCechSectionsEquiv ρ U pnSys_cov).symm z
   have h := congrArg (fun c => c.val.val {i})
     ((fullCechSectionsEquiv ρ U pnSys_cov).apply_symm_apply z)
-  change (sys (modAb S.X₃) U).d (at0 (modAb S.X₃) U s) {i} = _ at h
+  change (sys (modAb (S).X₃) U).d (at0 (modAb (S).X₃) U s) {i} = _ at h
   rw [d_at0_singleton] at h
   unfold originalCartierPrimalCycleArithmeticH0 commonCechTruncationH0
   simp only [LinearMap.comp_apply,LinearEquiv.trans_apply]
   rw [originalArithmeticCurveH0_sections]
-  change Q.presheaf.map _
-    ((fullCechH0Sections ρ (U.O ∅))
-      ((fullCechH0Sections ρ (U.O ∅)).symm s)) = _
+  change (Q).presheaf.map _
+    ((fullCechH0Sections ρ ((U).O ∅))
+      ((fullCechH0Sections ρ ((U).O ∅)).symm s)) = _
   rw [LinearEquiv.apply_symm_apply]
   exact h
 
@@ -75,7 +75,7 @@ theorem originalCartierPrimalB_s3b (x : Z) :
     mappingCone.desc_f, HomComplex.Cochain.comp_zero_cochain_v, HomComplex.Cochain.ofHom_v, mappingCone.inl_v_snd_v, mappingCone.inr_f_snd_v,
     Preadditive.add_comp,Preadditive.comp_add,Category.assoc,
     Category.comp_id,Category.comp_zero,zero_add]
-  change ((pointCechSmart% cartierPNCoordinate) C S.X₂ 0).hom
+  change ((pointCechSmart% cartierPNCoordinate) C (S).X₂ 0).hom
     ((s3bAugmentation R N (arithmeticSerrePushforward C₀ O hO) C.dimension_pos).f 0
       (((mappingCone.snd (originalCartierPrimalTotalArrow C E.ι E.cartier)).v
         0 0 (by omega)) x.val)) = _

@@ -50,7 +50,7 @@ variable
   (p : (packetLines% actualRRPrime) (C.toProjectiveFlatRelativeCurve))
   (hp : (C.f p.1).asIdeal = ⊥)
 local notation "E" => (packetLines% actualRRHorizontalCartier) C₀ hregular hdim p hp
-local instance : IsIntegral E.D := (packetLines% actualRRPrimeClosure_isIntegral) C₀ p
+local instance : IsIntegral (E).D := (packetLines% actualRRPrimeClosure_isIntegral) C₀ p
 variable (j : Fin (primeHorizontalOrderedPoints (C.toProjectiveFlatRelativeCurve) ((packetLines% actualRRHorizontalCartier) (C.toProjectiveFlatRelativeCurve) hregular hdim p hp) w.embedding).length)
 local notation "qj" => (packetOrdered% actualRRHorizontalOrderedPoint)
   C₀ hregular hdim p hp w.embedding j
@@ -59,13 +59,13 @@ local notation "Pσ" => complexProjectiveAmbient C₀ w.embedding
 local notation "iσ" => complexFibreProjectiveEmbedding C₀ w.embedding
 local notation "xj" => (qj).val (IsLocalRing.closedPoint (CommRingCat.of ℂ))
 local notation "yj" => iσ xj
-local notation "B" => Pσ.presheaf.stalk yj
+local notation "B" => (Pσ).presheaf.stalk yj
 local notation "Poly" => MvPolynomial (Fin C.dimension) ℂ
 local notation "dG" => (packetGreen% actualRRHorizontalPointOriginalGreenData)
   (C := C₀) (hregular := hregular) (hdim := hdim) (p := p) (hp := hp)
   (σ := w.embedding) (j := j) (hSmooth := hSmooth) (P := P) (A := Area)
   (hConnected := hConnected)
-local notation "UG" => Xσ.basicOpen (dG).1
+local notation "UG" => (Xσ).basicOpen (dG).1
 
 open ArithCoh.Archimedean.ComplexFibreExtendedConormal
 open ArithCoh.Archimedean.ComplexFibreOriginalPrincipalAdjunction
@@ -84,7 +84,7 @@ local notation "U" => complexProjectiveAmbientChartOpen C₀ w.embedding i
 local notation "hU" => complexProjectiveAmbientChart_isAffine C₀ w.embedding i
 local notation "ePoly" => complexProjectiveAmbientPolynomialAlgEquiv C₀ w.embedding i
 
-local notation "A₀" => Xσ.presheaf.stalk xj
+local notation "A₀" => (Xσ).presheaf.stalk xj
 local notation "R₀" => chartRing C₀ w.embedding i
 local notation "S₀" => principalRing C w.embedding i a
 local notation "T" => localizedRing C w.embedding i a r
@@ -93,10 +93,10 @@ local notation "f" => principalRestriction C w.embedding i a
 local notation "g" => localizationMap C w.embedding i a r
 local notation "u" => refinedChartMap C₀ w.embedding i (f ≫ g)
 local notation "α" => commonRefinementRingMap u W hW hRange
-local notation "λW" => Xσ.presheaf.germ W xj (hqW ⟨_,rfl⟩)
+local notation "λW" => (Xσ).presheaf.germ W xj (hqW ⟨_,rfl⟩)
 local notation "τ" => actualRRFrozenPacketCurveStalkScalar
   C hregular hdim w p hp j i a r W hW hRange hqW
-local notation "β" => (iσ.stalkMap xj).hom
+local notation "β" => ((iσ).stalkMap xj).hom
 local notation "ρ" => actualRRFrozenPacketAmbientPolynomialScalar
   C hregular hdim w p hp j i a r W hRange hqW
 local notation "π" => (complexFibreCoordinatePolynomialMap C₀ w.embedding i).toRingHom
@@ -108,15 +108,15 @@ local notation "proj" => nestedKaehlerProjection C w.embedding i f g
 local instance : Algebra ℂ R₀ := affineSectionAlgebra (complexFibreMap C₀ w.embedding) _
 local instance : Algebra ℂ S₀ := affineSectionAlgebra (complexFibreMap C₀ w.embedding) _
 local instance : Algebra ℂ T :=
-  (g.hom.comp (algebraMap ℂ S₀)).toAlgebra
+  ((g).hom.comp (algebraMap ℂ S₀)).toAlgebra
 local instance : Algebra ℂ G := affineSectionAlgebra (complexFibreMap C₀ w.embedding) W
-local instance : Algebra Poly R₀ := π.toAlgebra
+local instance : Algebra Poly R₀ := (π).toAlgebra
 local instance : IsScalarTower ℂ Poly R₀ := IsScalarTower.of_algebraMap_eq fun c =>
   ((complexFibreCoordinatePolynomialMap C₀ w.embedding i).commutes c).symm
-local instance : Algebra R₀ S₀ := f.hom.toAlgebra
-local instance : Algebra S₀ T := g.hom.toAlgebra
-local instance : Algebra T G := α.hom.toAlgebra
-local instance : Algebra G A₀ := λW.hom.toAlgebra
+local instance : Algebra R₀ S₀ := (f).hom.toAlgebra
+local instance : Algebra S₀ T := (g).hom.toAlgebra
+local instance : Algebra T G := (α).hom.toAlgebra
+local instance : Algebra G A₀ := (λW).hom.toAlgebra
 local instance : Algebra T A₀ := actualRRFrozenPacketCurveStalkAlgebra
   C hregular hdim w p hp j i a r W hW hRange hqW
 local instance : IsScalarTower T G A₀ := IsScalarTower.of_algebraMap_eq' rfl
@@ -124,7 +124,7 @@ local instance : Algebra Poly B := actualRRFrozenPacketAmbientPolynomialAlgebra
   C hregular hdim w p hp j i a r W hRange hqW
 local instance : Algebra ℂ B := actualRRFrozenPacketAmbientComplexAlgebra
   C hregular hdim w p hp j i a r W hRange hqW
-local instance : Algebra B A₀ := β.toAlgebra
+local instance : Algebra B A₀ := (β).toAlgebra
 local instance : Algebra ℂ A₀ := actualRRFrozenPacketCurveComplexAlgebra
   C hregular hdim w p hp j W hqW
 local instance : IsScalarTower ℂ G A₀ := IsScalarTower.of_algebraMap_eq' rfl
@@ -142,7 +142,7 @@ local instance : IsScalarTower ℂ R₀ S₀ :=
   IsScalarTower.of_algebraMap_eq fun c =>
     (congrArg (fun v => v.hom c)
       (affineSectionScalarMap_restrict (complexFibreMap C₀ w.embedding)
-        (Xσ.basicOpen_le a))).symm
+        ((Xσ).basicOpen_le a))).symm
 local instance : IsScalarTower ℂ S₀ T := IsScalarTower.of_algebraMap_eq' rfl
 local instance : Algebra.FormallyEtale R₀ S₀ := by
   letI : IsLocalization.Away a S₀ :=
@@ -155,7 +155,7 @@ local instance : Algebra.FormallyEtale S₀ T :=
 open ArithCoh.Archimedean.ComplexFibreNormalDeterminantFrame
 local notation "NC" => nestedConormalModule C w.embedding i f g
 local notation "PC" => complexFibreCoordinatePolynomialExtension C₀ w.embedding i
-local notation "χ" => τ.comp (g.hom.comp f.hom)
+local notation "χ" => (τ).comp ((g).hom.comp (f).hom)
 local notation "J" => RingHom.ker β
 
 variable (k : C.regularImmersion.ι)
@@ -200,7 +200,7 @@ theorem actualRRFrozenOriginalEquationIdealSection_value (v : Fin C.codimension)
 
 /-- The SAME section restricted to the common original open. -/
 def actualRRFrozenOriginalCommonIdealSection (v : Fin C.codimension) : Γ(I,Uc) :=
-  I.presheaf.map (homOfLE (show Uc ≤ U₀ from inf_le_left)).op
+  (I).presheaf.map (homOfLE (show Uc ≤ U₀ from inf_le_left)).op
     (actualRRFrozenOriginalEquationIdealSection
       C hregular hdim w p hp j i a r W hRange hqW k b h v)
 
@@ -209,7 +209,7 @@ theorem actualRRFrozenOriginalCommonIdealSection_value (v : Fin C.codimension) :
     ((originalIdealSectionsIso C.embedding Uc).hom
       (actualRRFrozenOriginalCommonIdealSection
         C hregular hdim w p hp j i a r W hRange hqW k b h v)).1 =
-    P₀.presheaf.map (homOfLE (show Uc ≤ U₀ from inf_le_left)).op (f₀ v) := by
+    (P₀).presheaf.map (homOfLE (show Uc ≤ U₀ from inf_le_left)).op (f₀ v) := by
   rw [originalIdealSectionsIso_inclusion_apply]
   dsimp only [actualRRFrozenOriginalCommonIdealSection]
   have hn := congrArg (fun q => q
@@ -224,8 +224,8 @@ theorem actualRRFrozenOriginalCommonIdealSection_value (v : Fin C.codimension) :
 receivers. This is the genuine germ restriction square, not a claimed
 extension of an equation to the projective standard-open coordinate ring. -/
 theorem actualRRFrozenOriginalCommonIdealSection_stalk (v : Fin C.codimension) :
-    πσ.stalkMap yj
-      (P₀.presheaf.germ Uc (πσ yj)
+    (πσ).stalkMap yj
+      ((P₀).presheaf.germ Uc (πσ yj)
         (actualRRFrozenPacketOriginalCommonOpen_mem
           C hregular hdim w p hp j i a r W hRange hqW k b h)
         (((originalIdealSectionsIso C.embedding Uc).hom
@@ -233,11 +233,11 @@ theorem actualRRFrozenOriginalCommonIdealSection_stalk (v : Fin C.codimension) :
             C hregular hdim w p hp j i a r W hRange hqW k b h v)).1)) =
       fv v := by
   rw [actualRRFrozenOriginalCommonIdealSection_value]
-  have hg := P₀.presheaf.germ_res
+  have hg := (P₀).presheaf.germ_res
     (homOfLE (show Uc ≤ U₀ from inf_le_left)) (πσ yj)
     (actualRRFrozenPacketOriginalCommonOpen_mem
       C hregular hdim w p hp j i a r W hRange hqW k b h)
-  have hv := congrArg (fun m => πσ.stalkMap yj (m (f₀ v))) hg
+  have hv := congrArg (fun m => (πσ).stalkMap yj (m (f₀ v))) hg
   simpa only [ConcreteCategory.comp_apply,
     actualRRFrozenOriginalStalkEquationsAt,actualRRFrozenOriginalAtlasStalkMapAt,
     RingHom.comp_apply] using hv

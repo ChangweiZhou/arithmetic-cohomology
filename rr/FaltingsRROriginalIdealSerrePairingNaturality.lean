@@ -112,7 +112,7 @@ local notation "TD" => originalComplexConeHom (K := K)
 local notation "Tσ" => originalS3BComplexTrace C L hL σ
 
 private def idealSerreChosenTrace_homotopy :
-    TwoTermHomotopy TGσ (TD.comp (Tσ.comp TN)) := by
+    TwoTermHomotopy TGσ ((TD).comp ((Tσ).comp TN)) := by
   let H := (arithmeticSerreGeometricModelTrace_comparison C L hL M N).some
   let HK := (idealSerreScalarHomotopy% originalConeScalarExtensionHomotopy) (F := K) H
   let HC := (idealSerreScalarHomotopy% originalConeScalarExtensionHomotopy) (F := ℂ) HK
@@ -122,37 +122,37 @@ private def idealSerreChosenTrace_homotopy :
 /-- Cancel the actual self-comparisons through their original augmentations,
 not by pretending the chosen projective lift is definitionally identity. -/
 private theorem idealSerreGeometricTrace_H1
-    (y : TwoTermH1 (complexDifferential (K := K) N.d)) :
-    TGσ.H1map y = Tσ.H1map y := by
-  apply (originalComplexDualH1 σ M.d).injective
+    (y : TwoTermH1 (complexDifferential (K := K) (N).d)) :
+    (TGσ).H1map y = (Tσ).H1map y := by
+  apply (originalComplexDualH1 σ (M).d).injective
   apply LinearMap.ext
   intro x
   have hc := LinearMap.congr_fun
     (H1map_eq_of_homotopy (idealSerreChosenTrace_homotopy C L hL σ)) y
   simp only [TwoTermHom.H1map_comp, LinearMap.comp_apply] at hc
   rw [hc, originalComplexDualH1_dualHom_evaluation]
-  have hN : TN.H1map y = y :=
+  have hN : (TN).H1map y = y :=
     (originalRRFiniteModelPointH1 C₀ S hS N σ).injective
       (originalRRFiniteModelPointH1_comparison C₀ S hS N N σ y)
-  have hM : TM.H0map x = x :=
+  have hM : (TM).H0map x = x :=
     (originalRRFiniteModelPointH0 C₀ L hL M σ).injective
       (originalRRFiniteModelPointH0_comparison C₀ L hL M M σ x)
   rw [hN,hM]
 
 private theorem idealSerreGeometricTrace_H0
-    (y : TwoTermH0 (complexDifferential (K := K) N.d)) :
-    TGσ.H0map y = Tσ.H0map y := by
-  apply (originalComplexDualH0 σ M.d).injective
+    (y : TwoTermH0 (complexDifferential (K := K) (N).d)) :
+    (TGσ).H0map y = (Tσ).H0map y := by
+  apply (originalComplexDualH0 σ (M).d).injective
   apply LinearMap.ext
   intro x
   have hc := LinearMap.congr_fun
     (H0map_eq_of_homotopy (idealSerreChosenTrace_homotopy C L hL σ)) y
   simp only [TwoTermHom.H0map_comp, LinearMap.comp_apply] at hc
   rw [hc, originalComplexDualH0_dualHom_evaluation]
-  have hN : TN.H0map y = y :=
+  have hN : (TN).H0map y = y :=
     (originalRRFiniteModelPointH0 C₀ S hS N σ).injective
       (originalRRFiniteModelPointH0_comparison C₀ S hS N N σ y)
-  have hM : TM.H1map x = x :=
+  have hM : (TM).H1map x = x :=
     (originalRRFiniteModelPointH1 C₀ L hL M σ).injective
       (originalRRFiniteModelPointH1_comparison C₀ L hL M M σ x)
   rw [hN,hM]
@@ -203,7 +203,7 @@ local notation "H[" L "," q "]" => HR φ (complexLine C₀ σ L) q
 /-- Literal S6 naturality specialized to the original inclusion. Its
 negative transpose is unchanged by either scalar extension. -/
 private def idealSerreTrace_naturality :
-    TwoTermHomotopy (TIσ.comp Gσ) (DFσ.comp TOσ) := by
+    TwoTermHomotopy ((TIσ).comp Gσ) ((DFσ).comp TOσ) := by
   let H := (arithmeticSerreGeometricModelTrace_naturality
     C I O E.cartier hO u MI MO NI NO).some
   let HK := (idealSerreScalarHomotopy% originalConeScalarExtensionHomotopy) (F := K) H
@@ -216,19 +216,19 @@ H1(Serre O) paired against H0(I), with the actual pulled-back ideal arrow. -/
 theorem originalPointSerrePairing0_idealInclusion
     (y : H[SO,1]) (x : H[I,0]) :
     originalPointSerrePairing0 C I E.cartier σ
-      (cohomologyLinearMap φ (PB.map g) 1 y) x =
+      (cohomologyLinearMap φ ((PB).map g) 1 y) x =
     originalPointSerrePairing0 C O hO σ y
-      (cohomologyLinearMap φ (PB.map u) 0 x) := by
-  obtain ⟨y,rfl⟩ := eSO₁.surjective y
-  obtain ⟨x,rfl⟩ := eI₀.surjective x
+      (cohomologyLinearMap φ ((PB).map u) 0 x) := by
+  obtain ⟨y,rfl⟩ := (eSO₁).surjective y
+  obtain ⟨x,rfl⟩ := (eI₀).surjective x
   rw [← idealSerreModelPointH1_naturality C₀ SO SI hSO hSI g NO NI σ,
     ← idealSerreModelPointH0_naturality C₀ I O E.cartier hO u MI MO σ]
-  change originalComplexDualH1 σ MI.d
+  change originalComplexDualH1 σ (MI).d
       ((originalS3BComplexTrace C I E.cartier σ).H1map
-        (eSI₁.symm (eSI₁ (Gσ.H1map y)))) (eI₀.symm (eI₀ x)) =
-    originalComplexDualH1 σ MO.d
-      ((originalS3BComplexTrace C O hO σ).H1map (eSO₁.symm (eSO₁ y)))
-        (eO₀.symm (eO₀ (Fσ.H0map x)))
+        ((eSI₁).symm (eSI₁ ((Gσ).H1map y)))) ((eI₀).symm (eI₀ x)) =
+    originalComplexDualH1 σ (MO).d
+      ((originalS3BComplexTrace C O hO σ).H1map ((eSO₁).symm (eSO₁ y)))
+        ((eO₀).symm (eO₀ ((Fσ).H0map x)))
   simp only [LinearEquiv.symm_apply_apply]
   rw [← idealSerreGeometricTrace_H1 C I E.cartier σ,
     ← idealSerreGeometricTrace_H1 C O hO σ]
@@ -236,26 +236,26 @@ theorem originalPointSerrePairing0_idealInclusion
     (H1map_eq_of_homotopy (idealSerreTrace_naturality C E σ)) y
   simp only [TwoTermHom.H1map_comp, LinearMap.comp_apply] at h
   rw [h]
-  exact originalComplexDualH1_dualHom_evaluation σ F (TOσ.H1map y) x
+  exact originalComplexDualH1_dualHom_evaluation σ F ((TOσ).H1map y) x
 
 /-- The second OUTER original-row adjoint equation. FULL H1(I) is retained;
 there is no extra minus sign and no vanishing or metric hypothesis. -/
 theorem originalPointSerrePairing1_idealInclusion
     (y : H[SO,0]) (x : H[I,1]) :
     originalPointSerrePairing1 C I E.cartier σ
-      (cohomologyLinearMap φ (PB.map g) 0 y) x =
+      (cohomologyLinearMap φ ((PB).map g) 0 y) x =
     originalPointSerrePairing1 C O hO σ y
-      (cohomologyLinearMap φ (PB.map u) 1 x) := by
-  obtain ⟨y,rfl⟩ := eSO₀.surjective y
-  obtain ⟨x,rfl⟩ := eI₁.surjective x
+      (cohomologyLinearMap φ ((PB).map u) 1 x) := by
+  obtain ⟨y,rfl⟩ := (eSO₀).surjective y
+  obtain ⟨x,rfl⟩ := (eI₁).surjective x
   rw [← idealSerreModelPointH0_naturality C₀ SO SI hSO hSI g NO NI σ,
     ← idealSerreModelPointH1_naturality C₀ I O E.cartier hO u MI MO σ]
-  change originalComplexDualH0 σ MI.d
+  change originalComplexDualH0 σ (MI).d
       ((originalS3BComplexTrace C I E.cartier σ).H0map
-        (eSI₀.symm (eSI₀ (Gσ.H0map y)))) (eI₁.symm (eI₁ x)) =
-    originalComplexDualH0 σ MO.d
-      ((originalS3BComplexTrace C O hO σ).H0map (eSO₀.symm (eSO₀ y)))
-        (eO₁.symm (eO₁ (Fσ.H1map x)))
+        ((eSI₀).symm (eSI₀ ((Gσ).H0map y)))) ((eI₁).symm (eI₁ x)) =
+    originalComplexDualH0 σ (MO).d
+      ((originalS3BComplexTrace C O hO σ).H0map ((eSO₀).symm (eSO₀ y)))
+        ((eO₁).symm (eO₁ ((Fσ).H1map x)))
   simp only [LinearEquiv.symm_apply_apply]
   rw [← idealSerreGeometricTrace_H0 C I E.cartier σ,
     ← idealSerreGeometricTrace_H0 C O hO σ]
@@ -263,7 +263,7 @@ theorem originalPointSerrePairing1_idealInclusion
     (H0map_eq_of_homotopy (idealSerreTrace_naturality C E σ)) y
   simp only [TwoTermHom.H0map_comp, LinearMap.comp_apply] at h
   rw [h]
-  exact originalComplexDualH0_dualHom_evaluation σ F (TOσ.H0map y) x
+  exact originalComplexDualH0_dualHom_evaluation σ F ((TOσ).H0map y) x
 
 end OriginalIdealInclusion
 end ArithCoh.Faltings.RiemannRochConstruction

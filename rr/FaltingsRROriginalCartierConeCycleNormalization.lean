@@ -72,7 +72,7 @@ local notation "n" => (C.dimension : ℤ)
 /-- Literal equality of the original primal cone class with the canonical
 homology-pi class used by all actual HR receivers. -/
 theorem originalCartierPrimalConeCycleClass_eq_totalCycleClass
-    (x : CP.X 0) (hx : CP.d 0 1 x = 0) :
+    (x : (CP).X 0) (hx : (CP).d 0 1 x = 0) :
     originalCartierPrimalConeCycleClass C E σ x hx =
       originalCartierTotalCycleClass CP 0 x hx := by
   apply ((coneClass% cartierPrimalHomologyCoordinates) r).injective
@@ -84,7 +84,7 @@ theorem originalCartierPrimalConeCycleClass_eq_totalCycleClass
 /-- Literal equality for the original dual cone, keeping its actual
 retained degree n-1 rather than inserting a formal shift. -/
 theorem originalCartierDualConeCycleClass_eq_totalCycleClass
-    (z : CD.X (n-1)) (hz : CD.d (n-1) n z = 0) :
+    (z : (CD).X (n-1)) (hz : (CD).d (n-1) n z = 0) :
     originalCartierDualConeCycleClass C E σ z hz =
       originalCartierTotalCycleClass CD (n-1) z
         (by simpa only [show n-1+1=n by omega] using hz) := by
@@ -99,8 +99,8 @@ theorem originalCartierDualConeCycleClass_eq_totalCycleClass
 /-- The existing descended cone pairing evaluated on the SAME standard
 classes consumed by the original primal and dual quotient HR receivers. -/
 theorem originalCartierConeHomologyPairing_totalCycle
-    (z : CD.X (n-1)) (hz : CD.d (n-1) n z = 0)
-    (x : CP.X 0) (hx : CP.d 0 1 x = 0) :
+    (z : (CD).X (n-1)) (hz : (CD).d (n-1) n z = 0)
+    (x : (CP).X 0) (hx : (CP).d 0 1 x = 0) :
     originalCartierConeHomologyPairing C E σ
       (originalCartierTotalCycleClass CD (n-1) z
         (by simpa only [show n-1+1=n by omega] using hz))

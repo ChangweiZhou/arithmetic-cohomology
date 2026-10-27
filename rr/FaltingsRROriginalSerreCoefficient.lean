@@ -50,22 +50,22 @@ local notation "S" => arithmeticSerreTarget C L hL
 local notation "hS" => arithmeticSerreTarget_locallyRankOne C L hL
 local notation "M" => commonCechFiniteModel C₀ L hL
 local notation "N" => arithmeticSerreTargetFiniteModel C L hL
-local notation "p₀" => integralDeterminantData (𝓞 K) K M.P0
-local notation "p₁" => integralDeterminantData (𝓞 K) K M.P1
-local notation "V₀" => complexTerm (R := 𝓞 K) (K := K) M.P0
-local notation "V₁" => complexTerm (R := 𝓞 K) (K := K) M.P1
-local notation "D₀" => complexTerm (R := 𝓞 K) (K := K) (Module.Dual (𝓞 K) M.P1)
-local notation "D₁" => complexTerm (R := 𝓞 K) (K := K) (Module.Dual (𝓞 K) M.P0)
-local notation "dP" => complexDifferential (K := K) M.d
-local notation "dD" => complexDifferential (K := K) (DRR.dualD M.d)
+local notation "p₀" => integralDeterminantData (𝓞 K) K (M).P0
+local notation "p₁" => integralDeterminantData (𝓞 K) K (M).P1
+local notation "V₀" => complexTerm (R := 𝓞 K) (K := K) (M).P0
+local notation "V₁" => complexTerm (R := 𝓞 K) (K := K) (M).P1
+local notation "D₀" => complexTerm (R := 𝓞 K) (K := K) (Module.Dual (𝓞 K) (M).P1)
+local notation "D₁" => complexTerm (R := 𝓞 K) (K := K) (Module.Dual (𝓞 K) (M).P0)
+local notation "dP" => complexDifferential (K := K) (M).d
+local notation "dD" => complexDifferential (K := K) (DRR.dualD (M).d)
 local instance : InnerProductSpace.Core ℂ V₀ :=
   (serrePointCore% originalFiniteCoordinateCore) (complexTermBasis p₀)
 local instance : InnerProductSpace.Core ℂ V₁ :=
   (serrePointCore% originalFiniteCoordinateCore) (complexTermBasis p₁)
 local instance : InnerProductSpace.Core ℂ D₀ :=
-  (serrePointCore% originalFiniteCoordinateCore) (complexTermBasis p₁.dual)
+  (serrePointCore% originalFiniteCoordinateCore) (complexTermBasis (p₁).dual)
 local instance : InnerProductSpace.Core ℂ D₁ :=
-  (serrePointCore% originalFiniteCoordinateCore) (complexTermBasis p₀.dual)
+  (serrePointCore% originalFiniteCoordinateCore) (complexTermBasis (p₀).dual)
 local instance : NormedAddCommGroup V₀ := InnerProductSpace.Core.toNormedAddCommGroup
 local instance : NormedAddCommGroup V₁ := InnerProductSpace.Core.toNormedAddCommGroup
 local instance : NormedAddCommGroup D₀ := InnerProductSpace.Core.toNormedAddCommGroup
@@ -108,11 +108,11 @@ theorem originalPointSerreLambda_coefficient_norm {p q : ℕ}
     (originalS3BComplexInverse_isQuasiIso C L hL σ).2
   have hu0 : u0 = t0.symm := originalS3BComplexInverse_H0 C L hL σ
   have hu1 : u1 = t1.symm := originalS3BComplexInverse_H1 C L hL σ
-  let a : Basis (Fin p) ℂ (H0 dP) := bL0.map eL₀.symm
-  let cQ : Basis (Fin q) ℂ (TwoTermH1 dP) := bL1.map eL₁.symm
+  let a : Basis (Fin p) ℂ (H0 dP) := bL0.map (eL₀).symm
+  let cQ : Basis (Fin q) ℂ (TwoTermH1 dP) := bL1.map (eL₁).symm
   let c : Basis (Fin q) ℂ (H1 dP) := cQ.map (cokernelHarmonicEquiv dP)
-  let da : Basis (Fin q) ℂ (H0 dD) := bS0.map (eS₀.symm.trans t0)
-  let dcQ : Basis (Fin p) ℂ (TwoTermH1 dD) := bS1.map (eS₁.symm.trans t1)
+  let da : Basis (Fin q) ℂ (H0 dD) := bS0.map ((eS₀).symm.trans t0)
+  let dcQ : Basis (Fin p) ℂ (TwoTermH1 dD) := bS1.map ((eS₁).symm.trans t1)
   let dc : Basis (Fin p) ℂ (H1 dD) := dcQ.map (cokernelHarmonicEquiv dD)
   have hc : c.map (cokernelHarmonicEquiv dP).symm = cQ := by
     apply Basis.eq_of_apply_eq
@@ -129,39 +129,39 @@ theorem originalPointSerreLambda_coefficient_norm {p q : ℕ}
   have hr : Module.finrank ℂ (A dD) = Module.finrank ℂ (A dP) := by
     have h := Fintype.card_congr
       (((originalInsertionAdaptedBasis1 dD dc dB').map
-        (originalComplexDualTerm σ M.P0)).indexEquiv
+        (originalComplexDualTerm σ (M).P0)).indexEquiv
         (originalInsertionAdaptedBasis0 dP a pA).dualBasis)
     simp only [Fintype.card_fin] at h
     omega
   let dA0 := dA'.reindex (finCongr hr)
   let dB := dA0.map (dA dD)
   have hdual := originalSerreDual_cohomology_coefficient_norm dP dD
-    (genericDifferentialRank (K := K) M.d)
+    (genericDifferentialRank (K := K) (M).d)
     (complexTermBasis p₀) (complexTermBasis p₁)
-    (complexTermBasis p₁.dual) (complexTermBasis p₀.dual)
-    (originalComplexDualTerm σ M.P1) (originalComplexDualTerm σ M.P0)
+    (complexTermBasis (p₁).dual) (complexTermBasis (p₀).dual)
+    (originalComplexDualTerm σ (M).P1) (originalComplexDualTerm σ (M).P0)
     (originalComplexDualTerm_basis σ p₁) (originalComplexDualTerm_basis σ p₀)
-    (originalComplexDualTerm_dualD_evaluation σ M.d)
+    (originalComplexDualTerm_dualD_evaluation σ (M).d)
     a c pA pB da dc dA0 dB
   change ‖topLineCoordinate da (dc.map (cokernelHarmonicEquiv dD).symm)
     (originalSerreModelCohomologyDual C L hL σ
       (topLineVector a (c.map (cokernelHarmonicEquiv dP).symm)))‖ = _ at hdual
   rw [hc, hdc] at hdual
-  have hP0 : originalSerreHarmonicPair0 dP dD (originalComplexDualTerm σ M.P0) a dc =
+  have hP0 : originalSerreHarmonicPair0 dP dD (originalComplexDualTerm σ (M).P0) a dc =
       originalPairingMatrix (originalPointSerrePairing0 C L hL σ).toLinearMap bS1 bL0 := by
     ext i j
-    change originalComplexDualTerm σ M.P0
-      (cokernelHarmonicEquiv dD (t1 (eS₁.symm (bS1 i))) : D₁)
-      (eL₀.symm (bL0 j) : V₀) =
-      originalComplexDualH1 σ M.d (t1 (eS₁.symm (bS1 i))) (eL₀.symm (bL0 j))
+    change originalComplexDualTerm σ (M).P0
+      (cokernelHarmonicEquiv dD (t1 ((eS₁).symm (bS1 i))) : D₁)
+      ((eL₀).symm (bL0 j) : V₀) =
+      originalComplexDualH1 σ (M).d (t1 ((eS₁).symm (bS1 i))) ((eL₀).symm (bL0 j))
     rw [← originalComplexDualH1_evaluation,
       ← cokernelHarmonicEquiv_symm_apply, LinearEquiv.symm_apply_apply]
-  have hP1 : originalSerreHarmonicPair1 dP dD (originalComplexDualTerm σ M.P1) c da =
+  have hP1 : originalSerreHarmonicPair1 dP dD (originalComplexDualTerm σ (M).P1) c da =
       originalPairingMatrix (originalPointSerrePairing1 C L hL σ).toLinearMap bS0 bL1 := by
     ext i j
-    change originalComplexDualTerm σ M.P1 (t0 (eS₀.symm (bS0 i)) : D₀)
-      (cokernelHarmonicEquiv dP (eL₁.symm (bL1 j)) : V₁) =
-      originalComplexDualH0 σ M.d (t0 (eS₀.symm (bS0 i))) (eL₁.symm (bL1 j))
+    change originalComplexDualTerm σ (M).P1 (t0 ((eS₀).symm (bS0 i)) : D₀)
+      (cokernelHarmonicEquiv dP ((eL₁).symm (bL1 j)) : V₁) =
+      originalComplexDualH0 σ (M).d (t0 ((eS₀).symm (bS0 i))) ((eL₁).symm (bL1 j))
     rw [← originalComplexDualH0_evaluation,
       ← cokernelHarmonicEquiv_symm_apply, LinearEquiv.symm_apply_apply]
   rw [hP0, hP1] at hdual

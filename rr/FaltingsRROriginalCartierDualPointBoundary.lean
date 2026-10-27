@@ -42,7 +42,7 @@ local notation "hA" => locallyRankOne_twistDown E.ι SI E.cartier hSI
 local notation "Q" => restrictQuot E.ι SI
 local notation "CPR" => mappingCone (originalCartierDualTotalTruncationArrow C E.ι E.cartier hO)
 local notation "c" => (C.codimension : ℤ)
-local notation "Z" => LinearMap.ker (CPR.d c (c+1)).hom
+local notation "Z" => LinearMap.ker ((CPR).d c (c+1)).hom
 local notation "φ" => baseHom (complexFibreMap C₀ σ)
 local notation "ι" => arithmeticComplexSupportInclusion C₀ σ E
 local notation "L" => complexLine C₀ σ SI
@@ -92,7 +92,7 @@ def originalCartierDualTensorCyclesPointH0 :
     letI : Algebra K ℂ := σ.toAlgebra
     letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
     letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
-    (ℂ ⊗[R] Z) →ₗ[ℂ] HR φ S0.X₃ 0 :=
+    (ℂ ⊗[R] Z) →ₗ[ℂ] HR φ (S0).X₃ 0 :=
   letI : Algebra K ℂ := σ.toAlgebra
   letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
   letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
@@ -146,12 +146,12 @@ def originalCartierDualPointKernel1 :
     letI : Algebra K ℂ := σ.toAlgebra
     letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
     letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
-    HR φ (complexLine C₀ σ SO) 1 ≃ₗ[ℂ] HR φ S0.X₁ 1 :=
+    HR φ (complexLine C₀ σ SO) 1 ≃ₗ[ℂ] HR φ (S0).X₁ 1 :=
   letI : Algebra K ℂ := σ.toAlgebra
   letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
   letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
  
-  (cohomologyEquiv φ (PB.mapIso (originalAdjunctionDualKernelIso C E hO)) 1).trans
+  (cohomologyEquiv φ ((PB).mapIso (originalAdjunctionDualKernelIso C E hO)) 1).trans
     (LinearEquiv.ofBijective (cohomologyLinearMap φ κ 1)
       (arithmeticOriginalKernelCohomology_bijective C₀ σ E SI hSI).2)
 
@@ -165,7 +165,7 @@ def originalCartierDualTensorCyclesUnitH1 :
   letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
   letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
  
-  (cohomologyEquiv φ (PB.mapIso (originalAdjunctionDualKernelIso C E hO).symm) 1).toLinearMap.comp
+  (cohomologyEquiv φ ((PB).mapIso (originalAdjunctionDualKernelIso C E hO).symm) 1).toLinearMap.comp
     (originalCartierDualTensorCyclesPointH1 C E σ)
 
 /-- No additional cone or translation sign: the exact minus-first
@@ -183,8 +183,8 @@ theorem originalCartierDualTensorCycles_pointConnecting_unit
   letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   rw [originalCartierDualTensorCycles_pointConnecting]
   change cohomologyLinearMap φ κ 1
-    ((cohomologyEquiv φ (PB.mapIso (originalAdjunctionDualKernelIso C E hO)) 1)
-      ((cohomologyEquiv φ (PB.mapIso (originalAdjunctionDualKernelIso C E hO)) 1).symm
+    ((cohomologyEquiv φ ((PB).mapIso (originalAdjunctionDualKernelIso C E hO)) 1)
+      ((cohomologyEquiv φ ((PB).mapIso (originalAdjunctionDualKernelIso C E hO)) 1).symm
         (originalCartierDualTensorCyclesPointH1 C E σ x))) = _
   rw [LinearEquiv.apply_symm_apply]
 

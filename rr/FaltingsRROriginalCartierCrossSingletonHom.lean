@@ -38,8 +38,8 @@ local notation "hO" => locallyRankOne_unit C.X
 local notation "GX" => arithmeticSerrePushforward C₀ O hO
 local notation "GI" => arithmeticSerrePushforward C₀ (immersionIdealSheaf E.ι) E.cartier
 local notation "uI" => (Scheme.Modules.pushforward C.embedding).map (immersionIdealInclusion E.ι)
-local instance : GX.IsFinitePresentation := s3bArithmeticSource_isFinitePresentation C O hO
-local instance : GI.IsFinitePresentation := s3bArithmeticSource_isFinitePresentation C _ E.cartier
+local instance : (GX).IsFinitePresentation := s3bArithmeticSource_isFinitePresentation C O hO
+local instance : (GI).IsFinitePresentation := s3bArithmeticSource_isFinitePresentation C _ E.cartier
 attribute [local instance] coordinateAlgebra
 local instance : Algebra R ℂ := (σ.comp (algebraMap R K)).toAlgebra
 local instance : Field (primeHorizontalGenericField C₀ E) := primeHorizontalGenericField_field C₀ E

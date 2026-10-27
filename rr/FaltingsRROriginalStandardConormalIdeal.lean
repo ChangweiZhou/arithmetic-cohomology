@@ -44,7 +44,7 @@ local notation "c" => (complexFibreι C σ).app (C.curveStandardOpen i)
 local notation "q" => C.embedding.app U
 local notation "δ" => q ≫ c
 local instance : IsClosedImmersion C.embedding := C.closed
-local instance : I.IsQuasicoherent := originalClosedImmersionIdeal_isQuasicoherent C.embedding
+local instance : (I).IsQuasicoherent := originalClosedImmersionIdeal_isQuasicoherent C.embedding
 
 private theorem originalStandardConormalIdeal_curveSquare :
     gσ ≫ complexFibreι C σ = Spec.map c ≫ g₀ := by
@@ -54,21 +54,21 @@ private theorem originalStandardConormalIdeal_curveSquare :
       (complexFibreCurveChart_isAffineOpen C σ i) le_rfl).symm
 
 private theorem originalStandardConormalIdeal_embeddingSquare :
-    g₀ ≫ C.embedding = Spec.map q ≫ hU.fromSpec := by
+    g₀ ≫ C.embedding = Spec.map q ≫ (hU).fromSpec := by
   simpa only [Scheme.Hom.appLE_eq_app] using
     (IsAffineOpen.SpecMap_appLE_fromSpec C.embedding hU
-      (hU.preimage C.embedding) le_rfl).symm
+      ((hU).preimage C.embedding) le_rfl).symm
 
 /-- The genuine original arithmetic-to-complex chart factorization. -/
 theorem originalStandardConormalIdeal_square :
-    (gσ ≫ complexFibreι C σ) ≫ C.embedding = Spec.map δ ≫ hU.fromSpec := by
+    (gσ ≫ complexFibreι C σ) ≫ C.embedding = Spec.map δ ≫ (hU).fromSpec := by
   rw [originalStandardConormalIdeal_curveSquare, Category.assoc,
     originalStandardConormalIdeal_embeddingSquare, Spec.map_comp, Category.assoc]
 
 /-- Prefix landing in the direct pullback of the original ideal. -/
 def originalStandardConormalIdealPrefix :
     (complexLine C σ (immersionConormalSheaf C.embedding)).restrict gσ ≅
-      (Scheme.Modules.pullback (Spec.map δ ≫ hU.fromSpec)).obj I :=
+      (Scheme.Modules.pullback (Spec.map δ ≫ (hU).fromSpec)).obj I :=
   (Scheme.Modules.restrictFunctorIsoPullback gσ).app
       (complexLine C σ (immersionConormalSheaf C.embedding)) ≪≫
     (Scheme.Modules.pullbackComp gσ (complexFibreι C σ)).app
@@ -83,11 +83,11 @@ theorem originalStandardConormalTensorIso_ideal :
       (originalStandardConormalIdealPrefix C σ i).hom ≫
         (originalIdealAffinePullbackIso C.embedding U hU δ).hom ≫
         (tilde.functor _).map
-          ((ModuleCat.extendScalarsComp q.hom c.hom).hom.app (originalIdealModule C i)) := by
+          ((ModuleCat.extendScalarsComp (q).hom (c).hom).hom.app (originalIdealModule C i)) := by
   let hc := originalStandardConormalIdeal_curveSquare C σ i
   let he := originalStandardConormalIdeal_embeddingSquare C σ i
-  let ht : Spec.map c ≫ (Spec.map q ≫ hU.fromSpec) =
-      Spec.map δ ≫ hU.fromSpec := by rw [Spec.map_comp, Category.assoc]
+  let ht : Spec.map c ≫ (Spec.map q ≫ (hU).fromSpec) =
+      Spec.map δ ≫ (hU).fromSpec := by rw [Spec.map_comp, Category.assoc]
   have hprefix :
       (Scheme.Modules.pullbackCongr hc).hom.app (immersionConormalSheaf C.embedding) ≫
       (Scheme.Modules.pullbackComp (Spec.map c) g₀).inv.app
@@ -96,7 +96,7 @@ theorem originalStandardConormalTensorIso_ideal :
         ((Scheme.Modules.pullbackComp g₀ C.embedding).hom.app I ≫
           (Scheme.Modules.pullbackCongr he).hom.app I) ≫
       (Scheme.Modules.pullbackComp (Spec.map c)
-        (Spec.map q ≫ hU.fromSpec)).hom.app I ≫
+        (Spec.map q ≫ (hU).fromSpec)).hom.app I ≫
       (Scheme.Modules.pullbackCongr ht).hom.app I =
       (Scheme.Modules.pullbackComp (gσ ≫ complexFibreι C σ) C.embedding).hom.app I ≫
       (Scheme.Modules.pullbackCongr (originalStandardConormalIdeal_square C σ i)).hom.app I := by
@@ -120,7 +120,7 @@ theorem originalStandardConormalTensorIso_ideal :
         (Scheme.Modules.pullbackCongr he).hom.app I ≫
         (originalIdealAffinePullbackIso C.embedding U hU q).hom) ≫
       (affineTildePullbackIso c).hom.app
-        ((ModuleCat.extendScalars q.hom).obj (originalIdealModule C i)) = _
+        ((ModuleCat.extendScalars (q).hom).obj (originalIdealModule C i)) = _
   simp only [Functor.map_comp, Category.assoc]
   rw [hcomp]
   simp only [Category.assoc]

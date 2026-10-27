@@ -33,15 +33,15 @@ local notation "MI" => commonCechFiniteModel C₀ I hI
 local notation "GI" => (Scheme.Modules.pushforward C.embedding).obj I
 local notation "GO" => (Scheme.Modules.pushforward C.embedding).obj O
 local notation "f" => (Scheme.Modules.pushforward C.embedding).map u
-local instance : GI.IsFinitePresentation := s3bArithmeticSource_isFinitePresentation C I hI
-local instance : GO.IsFinitePresentation := s3bArithmeticSource_isFinitePresentation C O hO
+local instance : (GI).IsFinitePresentation := s3bArithmeticSource_isFinitePresentation C I hI
+local instance : (GO).IsFinitePresentation := s3bArithmeticSource_isFinitePresentation C O hO
 local instance : Algebra K ℂ := σ.toAlgebra
 local instance : Algebra R ℂ := (σ.comp (algebraMap R K)).toAlgebra
 local instance : IsScalarTower R K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
 local instance : Module.Flat R K := IsLocalization.flat K R⁰
 local instance : Module.Flat R ℂ := Module.Flat.trans R K ℂ
 local notation "F" => ModuleCat.extendScalars (algebraMap R ℂ)
-local notation "BC" => F.mapHomologicalComplex (ComplexShape.up ℤ)
+local notation "BC" => (F).mapHomologicalComplex (ComplexShape.up ℤ)
 local instance : PreservesFiniteLimits F :=
   ModuleCat.preservesFiniteLimits_extendScalars_of_flat (RingHom.flat_algebraMap_iff.mpr inferInstance)
 attribute [local instance] coordinateAlgebra
@@ -56,54 +56,54 @@ local notation "A" => sheafCechComplex ρ U
 local notation "AZ" => sheafCechComplexZ ρ U
 local notation "T" => commonTwistTotalCech R C.dimension GI GO f C.dimension_pos
 local notation "S" => fullCechShortComplex ρ U 0
-local notation "B" => BC.obj (serreTranslatedFiniteModel MI 0)
+local notation "B" => (BC).obj (serreTranslatedFiniteModel MI 0)
 local notation "z" => (augmentationTotalHR% cartierPrimalFiniteZeroIso) σ MI
 
 /-- Retain the actual integer-extension coordinates before the original
 full-Cech short-complex coordinate. Neither factor changes a differential sign. -/
-private def originalCartierCommonCechH1ScIso : AZ.sc 1 ≅ S := by
+private def originalCartierCommonCechH1ScIso : (AZ).sc 1 ≅ S := by
   let e := ComplexShape.embeddingUpNat
   refine (ShortComplex.isoMk
-    (A.extendXIso e (i := 0) rfl)
-    (A.extendXIso e (i := 1) rfl)
-    (A.extendXIso e (i := 2) rfl) ?_ ?_) ≪≫ fullCechShortComplexIso ρ U 0
-  · change (A.extendXIso e (i := 0) rfl).hom ≫ A.d 0 1 =
-      (A.extend e).d 0 1 ≫ (A.extendXIso e (i := 1) rfl).hom
-    rw [A.extend_d_eq e (i := 0) (j := 1) rfl rfl]
+    ((A).extendXIso e (i := 0) rfl)
+    ((A).extendXIso e (i := 1) rfl)
+    ((A).extendXIso e (i := 2) rfl) ?_ ?_) ≪≫ fullCechShortComplexIso ρ U 0
+  · change ((A).extendXIso e (i := 0) rfl).hom ≫ (A).d 0 1 =
+      ((A).extend e).d 0 1 ≫ ((A).extendXIso e (i := 1) rfl).hom
+    rw [(A).extend_d_eq e (i := 0) (j := 1) rfl rfl]
     simp only [Category.assoc, Iso.inv_hom_id, Category.comp_id]
-  · change (A.extendXIso e (i := 1) rfl).hom ≫ A.d 1 2 =
-      (A.extend e).d 1 2 ≫ (A.extendXIso e (i := 2) rfl).hom
-    rw [A.extend_d_eq e (i := 1) (j := 2) rfl rfl]
+  · change ((A).extendXIso e (i := 1) rfl).hom ≫ (A).d 1 2 =
+      ((A).extend e).d 1 2 ≫ ((A).extendXIso e (i := 2) rfl).hom
+    rw [(A).extend_d_eq e (i := 1) (j := 2) rfl rfl]
     simp only [Category.assoc, Iso.inv_hom_id, Category.comp_id]
 
 /-- Actual scalar-extended Cech H1 to original complex-fibre H1. The quotient
 is the original full cycle/boundary quotient, before any finite-model inverse. -/
-def originalCartierCommonCechPointH1 : (BC.obj AZ).homology 1 ≃ₗ[ℂ]
+def originalCartierCommonCechPointH1 : ((BC).obj AZ).homology 1 ≃ₗ[ℂ]
     HR (baseHom (complexFibreMap C₀ σ)) (complexLine C₀ σ I) 1 :=
   (ShortComplex.homologyMapIso
-    (F.mapShortComplex.mapIso (originalCartierCommonCechH1ScIso C E))).toLinearEquiv.trans
-    ((S.moduleCatLeftHomologyData.map F).homologyIso.toLinearEquiv.trans
+    ((F).mapShortComplex.mapIso (originalCartierCommonCechH1ScIso C E))).toLinearEquiv.trans
+    (((S).moduleCatLeftHomologyData.map F).homologyIso.toLinearEquiv.trans
       (((commonCechTruncationH1 C₀ I hI).baseChange R ℂ _ _).trans
         (arithmeticPointH1 C₀ σ I hI)))
 
-private def originalCartierCommonModelToFullComplex : B ⟶ BC.obj AZ :=
-  z.hom ≫ BC.map (commonCechModelToFullZ C₀ I MI)
+private def originalCartierCommonModelToFullComplex : B ⟶ (BC).obj AZ :=
+  (z).hom ≫ (BC).map (commonCechModelToFullZ C₀ I MI)
 
 /-- Read the ACTUAL model map in the original full-Cech homology data.
-The induced map is exactly the scalar extension of MI.toC.H1map. -/
+The induced map is exactly the scalar extension of (MI).toC.H1map. -/
 private def originalCartierCommonModelH1MapData :
     ShortComplex.LeftHomologyMapData
       ((shortComplexFunctor (ModuleCat ℂ) (ComplexShape.up ℤ) 1).map
           (originalCartierCommonModelToFullComplex C E σ) ≫
-        F.mapShortComplex.map (originalCartierCommonCechH1ScIso C E).hom)
+        (F).mapShortComplex.map (originalCartierCommonCechH1ScIso C E).hom)
       ((augmentationFiniteHR% cartierFiniteH1Data) σ MI 0)
-      (S.moduleCatLeftHomologyData.map F) := by
+      ((S).moduleCatLeftHomologyData.map F) := by
   let φ := (shortComplexFunctor (ModuleCat ℂ) (ComplexShape.up ℤ) 1).map
       (originalCartierCommonModelToFullComplex C E σ) ≫
-    F.mapShortComplex.map (originalCartierCommonCechH1ScIso C E).hom
+    (F).mapShortComplex.map (originalCartierCommonCechH1ScIso C E).hom
   let h₁ := (augmentationFiniteHR% cartierFiniteH1Data) σ MI 0
-  let h₂ := S.moduleCatLeftHomologyData.map F
-  have hi : F.map (ModuleCat.ofHom MI.toC.f1) ≫ h₂.i = h₁.i ≫ φ.τ₂ := by
+  let h₂ := (S).moduleCatLeftHomologyData.map F
+  have hi : (F).map (ModuleCat.ofHom (MI).toC.f1) ≫ h₂.i = h₁.i ≫ φ.τ₂ := by
     apply ModuleCat.hom_ext
     apply TensorProduct.ext
     intro t x
@@ -119,8 +119,8 @@ private def originalCartierCommonModelH1MapData :
       ShortComplex.moduleCatLeftHomologyData, fullCechShortComplexIso,
       Iso.trans_hom, ShortComplex.comp_τ₂, ShortComplex.isoMk_hom_τ₂]
     simp
-  refine { φK := F.map (ModuleCat.ofHom MI.toC.f1)
-           φH := F.map (ModuleCat.ofHom MI.toC.H1map)
+  refine { φK := (F).map (ModuleCat.ofHom (MI).toC.f1)
+           φH := (F).map (ModuleCat.ofHom (MI).toC.H1map)
            commi := hi
            commf' := ?_
            commπ := ?_ }
@@ -139,24 +139,24 @@ private def originalCartierCommonModelH1MapData :
     rfl
 
 private theorem originalCartierCommonModelToFullComplex_H1
-    (x : B.homology 1) :
+    (x : (B).homology 1) :
     originalCartierCommonCechPointH1 C E σ
       (homologyMap (originalCartierCommonModelToFullComplex C E σ) 1 x) =
     originalCartierFinitePointH1 C₀ I hI MI σ 0 x := by
   have h := (originalCartierCommonModelH1MapData C E σ).homologyMap_comm
   rw [ShortComplex.homologyMap_comp] at h
   have hx := congrArg (fun v => v x) h
-  change (S.moduleCatLeftHomologyData.map F).homologyIso.hom
-      (ShortComplex.homologyMap (F.mapShortComplex.map
+  change ((S).moduleCatLeftHomologyData.map F).homologyIso.hom
+      (ShortComplex.homologyMap ((F).mapShortComplex.map
         (originalCartierCommonCechH1ScIso C E).hom)
           (homologyMap (originalCartierCommonModelToFullComplex C E σ) 1 x)) =
-    F.map (ModuleCat.ofHom MI.toC.H1map) (originalCartierDirectFiniteH1 σ MI 0 x) at hx
+    (F).map (ModuleCat.ofHom (MI).toC.H1map) (originalCartierDirectFiniteH1 σ MI 0 x) at hx
   change arithmeticPointH1 C₀ σ I hI
       (((commonCechTruncationH1 C₀ I hI).baseChange R ℂ _ _) _) = _
   rw [hx]
   change arithmeticPointH1 C₀ σ I hI
       (((commonCechTruncationH1 C₀ I hI).baseChange R ℂ _ _)
-        (F.map (ModuleCat.ofHom MI.toC.H1map) (originalCartierDirectFiniteH1 σ MI 0 x))) =
+        ((F).map (ModuleCat.ofHom (MI).toC.H1map) (originalCartierDirectFiniteH1 σ MI 0 x))) =
     arithmeticPointH1 C₀ σ I hI
       (((actualCanonicalModelH1 C₀ hI MI).baseChange R ℂ _ _)
         (originalCartierDirectFiniteH1 σ MI 0 x))
@@ -181,8 +181,8 @@ theorem originalCartierCommonTotalPointH1_augmentation :
     (originalCartierCommonTotalPointH1 C E σ).toLinearMap.comp
       (homologyMap (originalCartierCommonPrimalCoefficientMap C E σ) 1).hom =
     (originalCartierCommonCechPointH1 C E σ).toLinearMap.comp
-      (homologyMap (BC.map (originalCartierCommonArithmeticAugmentation C E)) 1).hom := by
-  let l := z.hom ≫ BC.map (originalCartierFinitePrimalLift C E)
+      (homologyMap ((BC).map (originalCartierCommonArithmeticAugmentation C E)) 1).hom := by
+  let l := (z).hom ≫ (BC).map (originalCartierFinitePrimalLift C E)
   haveI : QuasiIso (originalCartierFinitePrimalLift C E) :=
     arithmeticCommonTwistModelLift_quasiIso C I O hI hO u MI
   haveI : QuasiIso l := inferInstanceAs (QuasiIso (_ ≫ _))
@@ -191,12 +191,12 @@ theorem originalCartierCommonTotalPointH1_augmentation :
       (augmentationTotalHR% cartierCommonPrimalLift) C E σ := by
     simp only [l, augmentationTotalHR% cartierCommonPrimalLift,
       originalCartierCommonPrimalFiniteComplexMap, Category.assoc]
-  have H₀ := F.mapHomotopy (arithmeticCommonTwistModelLift_homotopy C I O hI hO u MI)
-  have HH : Homotopy (l ≫ BC.map (originalCartierCommonArithmeticAugmentation C E))
+  have H₀ := (F).mapHomotopy (arithmeticCommonTwistModelLift_homotopy C I O hI hO u MI)
+  have HH : Homotopy (l ≫ (BC).map (originalCartierCommonArithmeticAugmentation C E))
       (originalCartierCommonModelToFullComplex C E σ) := by
     simpa only [l, originalCartierFinitePrimalLift,
       originalCartierCommonArithmeticAugmentation, originalCartierCommonModelToFullComplex,
-      Functor.map_comp, Category.assoc] using H₀.compLeft z.hom
+      Functor.map_comp, Category.assoc] using H₀.compLeft (z).hom
   ext x
   obtain ⟨v,rfl⟩ := (ModuleCat.epi_iff_surjective (homologyMap l 1)).1 inferInstance x
   simp only [LinearMap.comp_apply]

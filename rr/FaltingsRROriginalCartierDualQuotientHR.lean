@@ -44,7 +44,7 @@ local instance : IsScalarTower R K ℂ := IsScalarTower.of_algebraMap_eq (fun _ 
 local instance : Module.Flat R K := IsLocalization.flat K R⁰
 local instance : Module.Flat R ℂ := Module.Flat.trans R K ℂ
 local notation "F" => ModuleCat.extendScalars (algebraMap R ℂ)
-local notation "BC" => F.mapHomologicalComplex (ComplexShape.up ℤ)
+local notation "BC" => (F).mapHomologicalComplex (ComplexShape.up ℤ)
 attribute [local instance] coordinateAlgebra
 local instance : Field (primeHorizontalGenericField C₀ E) := primeHorizontalGenericField_field C₀ E
 local instance : FiniteDimensional K (primeHorizontalGenericField C₀ E) :=
@@ -59,7 +59,7 @@ def originalCartierDualConeQuotientPointH0 :
     letI : Algebra K ℂ := σ.toAlgebra
     letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
     letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
-    CD.homology c →ₗ[ℂ] HR φ S1.X₃ 0 := by
+    (CD).homology c →ₗ[ℂ] HR φ (S1).X₃ 0 := by
   letI : Algebra K ℂ := σ.toAlgebra
   letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
   letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
@@ -69,7 +69,7 @@ def originalCartierDualConeQuotientPointH0 :
 
 /-- Retaining the original left/right roof, before any residue evaluation. -/
 theorem originalCartierDualConeQuotientPointH0_original
-    (x : (BC.obj (mappingCone a)).homology c) :
+    (x : ((BC).obj (mappingCone a)).homology c) :
     letI : Algebra K ℂ := σ.toAlgebra
     letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
     letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
@@ -86,7 +86,7 @@ theorem originalCartierDualConeQuotientPointH0_original
 original inverse-finite-model H0 receiver. This is the needed second-row
 application, not an abstract chosen-map assertion. -/
 theorem originalCartierDualConeQuotientPointH0_inr
-    (y : GQ.homology c) :
+    (y : (GQ).homology c) :
     letI : Algebra K ℂ := σ.toAlgebra
     letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
     letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
@@ -102,7 +102,7 @@ theorem originalCartierDualConeQuotientPointH0_inr
     letI := originalCartierCommonDualCoefficients_H0 C E σ
     exact inferInstanceAs (QuasiIsoAt (_ ≫ _) c)
   obtain ⟨x,rfl⟩ := (ModuleCat.epi_iff_surjective (homologyMap b c)).1 inferInstance y
-  have hinr : homologyMap k c (homologyMap (BC.map (mappingCone.inr a)) c x) =
+  have hinr : homologyMap k c (homologyMap ((BC).map (mappingCone.inr a)) c x) =
       homologyMap (mappingCone.inr rσ) c (homologyMap b c x) := by
     rw [← ModuleCat.comp_apply,← homologyMap_comp,
       originalCartierDualConeCoefficients_inr,homologyMap_comp,ModuleCat.comp_apply]

@@ -112,7 +112,7 @@ The whole selected dependency closure and this theorem remain unvalidated.
 The actual weighted Haar scaling removes only the infinite defect; the finite
 defect is discharged by the actual same-word proof above, not assumed zero. -/
 theorem actualFaltingsRiemannRoch (D : Divisor) :
-    χ D = I.pair D (D - omega_rel) / 2 + χ 0 := by
+    χ D = (I).pair D (D - omega_rel) / 2 + χ 0 := by
   rcases D with ⟨d,r⟩
   have hf := actualRRGreenHaarChi_finite_riemannRoch C hregular hdim hSmooth
     P A hConnected ν0 hν0Hom hν0Pos omega_rel eOmega hcanonical d
@@ -120,7 +120,7 @@ theorem actualFaltingsRiemannRoch (D : Divisor) :
     P A hConnected ν0 hν0Hom hν0Pos σ hGI omega_rel eOmega d r
   change χ (d,0) = rrQuadratic I omega_rel (χ 0) (d,0) at hf
   rw [hf, sub_self] at hi
-  change χ (d,r) - (I.pair (d,r) ((d,r) - omega_rel) / 2 + χ 0) = 0 at hi
+  change χ (d,r) - ((I).pair (d,r) ((d,r) - omega_rel) / 2 + χ 0) = 0 at hi
   exact sub_eq_zero.mp hi
 
 end ArithCoh.Faltings.RiemannRochConstruction

@@ -31,12 +31,12 @@ local notation "G" => (totG R N P (allSlots P) (allSlots_ok P)).complex
 local notation "T" => (totT R N P (allSlots P) (allSlots_ok P)).complex
 local notation "q" => ((N : ℤ)-k)
 
-private theorem cartierTotalTrace_leftBoundary (b : G.X (k-1))
-    (x : T.X q) (hx : T.d q (q+1) x = 0) :
+private theorem cartierTotalTrace_leftBoundary (b : (G).X (k-1))
+    (x : (T).X q) (hx : (T).d q (q+1) x = 0) :
     letI : Algebra K ℂ := σ.toAlgebra
     letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
     letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
-    localTotPairing P k (G.d (k-1) k b).val x.val = 0 := by
+    localTotPairing P k ((G).d (k-1) k b).val x.val = 0 := by
   letI : Algebra K ℂ := σ.toAlgebra
   letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
   letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
@@ -47,12 +47,12 @@ private theorem cartierTotalTrace_leftBoundary (b : G.X (k-1))
   simpa only [sub_add_cancel,GradedCx.complex_d_apply,
     if_pos (show k-1+1=k by omega),hx',map_zero,smul_zero] using h
 
-private theorem cartierTotalTrace_rightBoundary (y : G.X k)
-    (hy : G.d k (k+1) y = 0) (b : T.X (q-1)) :
+private theorem cartierTotalTrace_rightBoundary (y : (G).X k)
+    (hy : (G).d k (k+1) y = 0) (b : (T).X (q-1)) :
     letI : Algebra K ℂ := σ.toAlgebra
     letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
     letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
-    localTotPairing P k y.val (T.d (q-1) q b).val = 0 := by
+    localTotPairing P k y.val ((T).d (q-1) q b).val = 0 := by
   letI : Algebra K ℂ := σ.toAlgebra
   letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
   letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
@@ -72,21 +72,21 @@ private def cartierTotalTraceQuotient :
     letI : Algebra K ℂ := σ.toAlgebra
     letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
     letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
-    (G.sc k).moduleCatLeftHomologyData.H →ₗ[R]
-      Module.Dual R (T.sc q).moduleCatLeftHomologyData.H := by
+    ((G).sc k).moduleCatLeftHomologyData.H →ₗ[R]
+      Module.Dual R ((T).sc q).moduleCatLeftHomologyData.H := by
   letI : Algebra K ℂ := σ.toAlgebra
   letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
   letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
-  let onCycles : (G.sc k).moduleCatLeftHomologyData.K →ₗ[R]
-      Module.Dual R (T.sc q).moduleCatLeftHomologyData.K :=
+  let onCycles : ((G).sc k).moduleCatLeftHomologyData.K →ₗ[R]
+      Module.Dual R ((T).sc q).moduleCatLeftHomologyData.K :=
     LinearMap.mk₂ R (fun y x => localTotPairing P k y.val.val x.val.val)
       (by intro y z x; simp only [Submodule.coe_add,map_add,LinearMap.add_apply])
       (by intro r y x; simp only [Submodule.coe_smul,map_smul,LinearMap.smul_apply])
       (by intro y x z; simp only [Submodule.coe_add,map_add])
       (by intro r y x; simp only [Submodule.coe_smul,map_smul])
-  let rightDesc : (G.sc k).moduleCatLeftHomologyData.K →ₗ[R]
-      Module.Dual R (T.sc q).moduleCatLeftHomologyData.H :=
-    { toFun := fun y => (LinearMap.range (T.sc q).moduleCatToCycles).liftQ (onCycles y) (by
+  let rightDesc : ((G).sc k).moduleCatLeftHomologyData.K →ₗ[R]
+      Module.Dual R ((T).sc q).moduleCatLeftHomologyData.H :=
+    { toFun := fun y => (LinearMap.range ((T).sc q).moduleCatToCycles).liftQ (onCycles y) (by
         rintro x ⟨b,rfl⟩
         exact cartierTotalTrace_rightBoundary P k y.val y.property b)
       map_add' := by
@@ -95,7 +95,7 @@ private def cartierTotalTraceQuotient :
       map_smul' := by
         intro r y; ext x; refine Submodule.Quotient.induction_on x ?_; intro x
         exact map_smul onCycles r y |> congrArg (fun f => f x) }
-  exact (LinearMap.range (G.sc k).moduleCatToCycles).liftQ rightDesc (by
+  exact (LinearMap.range ((G).sc k).moduleCatToCycles).liftQ rightDesc (by
     rintro y ⟨b,rfl⟩
     ext x
     refine Submodule.Quotient.induction_on x ?_
@@ -106,17 +106,17 @@ private def cartierTotalHomologyTrace :
     letI : Algebra K ℂ := σ.toAlgebra
     letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
     letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
-    G.homology k →ₗ[R] Module.Dual R (T.homology q) :=
+    (G).homology k →ₗ[R] Module.Dual R ((T).homology q) :=
   letI : Algebra K ℂ := σ.toAlgebra
   letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
   letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
  
-  ((T.sc q).moduleCatHomologyIso.toLinearEquiv).dualMap.toLinearMap.comp
-    ((cartierTotalTraceQuotient P k).comp (G.sc k).moduleCatHomologyIso.hom.hom)
+  (((T).sc q).moduleCatHomologyIso.toLinearEquiv).dualMap.toLinearMap.comp
+    ((cartierTotalTraceQuotient P k).comp ((G).sc k).moduleCatHomologyIso.hom.hom)
 
 private theorem cartierTotalHomologyTrace_cycle
-    (y : G.X k) (hy : G.d k (k+1) y = 0)
-    (x : T.X q) (hx : T.d q (q+1) x = 0) :
+    (y : (G).X k) (hy : (G).d k (k+1) y = 0)
+    (x : (T).X q) (hx : (T).d q (q+1) x = 0) :
     letI : Algebra K ℂ := σ.toAlgebra
     letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
     letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
@@ -164,7 +164,7 @@ local instance : IsScalarTower R K ℂ := IsScalarTower.of_algebraMap_eq (fun _ 
 local instance : Module.Flat R K := IsLocalization.flat K R⁰
 local instance : Module.Flat R ℂ := Module.Flat.trans R K ℂ
 local notation "F" => ModuleCat.extendScalars (algebraMap R ℂ)
-local notation "BC" => F.mapHomologicalComplex (ComplexShape.up ℤ)
+local notation "BC" => (F).mapHomologicalComplex (ComplexShape.up ℤ)
 attribute [local instance] coordinateAlgebra
 local instance : Field (primeHorizontalGenericField C₀ E) := primeHorizontalGenericField_field C₀ E
 local instance : FiniteDimensional K (primeHorizontalGenericField C₀ E) :=
@@ -193,12 +193,12 @@ private def cartierPrimalFiniteZeroIso {V W : Type} [AddCommGroup V] [Module R V
     letI : Algebra K ℂ := σ.toAlgebra
     letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
     letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
-    BC.obj (serreTranslatedFiniteModel M 0) ≅ BC.obj (finiteProjectiveModelComplex M) :=
+    (BC).obj (serreTranslatedFiniteModel M 0) ≅ (BC).obj (finiteProjectiveModelComplex M) :=
   letI : Algebra K ℂ := σ.toAlgebra
   letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
   letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
  
-  BC.mapIso (eqToIso (cartierTranslatedZero M))
+  (BC).mapIso (eqToIso (cartierTranslatedZero M))
 
 private def cartierCommonPrimalLift :=
   letI : Algebra K ℂ := σ.toAlgebra
@@ -218,7 +218,7 @@ def originalCartierCommonTotalPointH1 :
     letI : Algebra K ℂ := σ.toAlgebra
     letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
     letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
-    TQ.homology 1 ≃ₗ[ℂ]
+    (TQ).homology 1 ≃ₗ[ℂ]
     HR (baseHom (complexFibreMap C₀ σ)) (complexLine C₀ σ I) 1 := by
   letI : Algebra K ℂ := σ.toAlgebra
   letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
@@ -232,7 +232,7 @@ def originalCartierCommonDualTotalPointH0 :
     letI : Algebra K ℂ := σ.toAlgebra
     letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
     letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
-    GQ.homology c ≃ₗ[ℂ]
+    (GQ).homology c ≃ₗ[ℂ]
     HR (baseHom (complexFibreMap C₀ σ)) (complexLine C₀ σ SI) 0 := by
   letI : Algebra K ℂ := σ.toAlgebra
   letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
@@ -246,7 +246,7 @@ def originalCartierUnitTotalPointH0 :
     letI : Algebra K ℂ := σ.toAlgebra
     letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
     letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
-    TP.homology 0 ≃ₗ[ℂ]
+    (TP).homology 0 ≃ₗ[ℂ]
     HR (baseHom (complexFibreMap C₀ σ)) (complexLine C₀ σ O) 0 := by
   letI : Algebra K ℂ := σ.toAlgebra
   letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
@@ -260,7 +260,7 @@ def originalCartierUnitDualTotalPointH1 :
     letI : Algebra K ℂ := σ.toAlgebra
     letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
     letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
-    GP.homology (c+1) ≃ₗ[ℂ]
+    (GP).homology (c+1) ≃ₗ[ℂ]
     HR (baseHom (complexFibreMap C₀ σ)) (complexLine C₀ σ SO) 1 := by
   letI : Algebra K ℂ := σ.toAlgebra
   letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
@@ -271,7 +271,7 @@ def originalCartierUnitDualTotalPointH1 :
   exact (asIso (homologyMap (originalCartierUnitDualFiniteComplexMap C E σ) (c+1))).symm.toLinearEquiv.trans
     (originalCartierFinitePointH1 C₀ SO hSO NO σ c)
 
-private theorem cartierCommonPrimalLift_cycle (x : ℂ ⊗[K] (K ⊗[R] MI.P1)) :
+private theorem cartierCommonPrimalLift_cycle (x : ℂ ⊗[K] (K ⊗[R] (MI).P1)) :
     letI : Algebra K ℂ := σ.toAlgebra
     letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
     letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
@@ -302,7 +302,7 @@ private theorem cartierCommonPrimalLift_cycle (x : ℂ ⊗[K] (K ⊗[R] MI.P1)) 
       rfl
 
 private theorem cartierCommonDualLift_cycle
-    (y : TwoTermH0 ((NI.d.baseChange K).baseChange ℂ)) :
+    (y : TwoTermH0 (((NI).d.baseChange K).baseChange ℂ)) :
     letI : Algebra K ℂ := σ.toAlgebra
     letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
     letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
@@ -329,7 +329,7 @@ private theorem cartierCommonDualLift_cycle
       LinearMap.comp_apply,Algebra.smul_def]
 
 private theorem cartierUnitPrimalLift_cycle
-    (x : TwoTermH0 ((MO.d.baseChange K).baseChange ℂ)) :
+    (x : TwoTermH0 (((MO).d.baseChange K).baseChange ℂ)) :
     letI : Algebra K ℂ := σ.toAlgebra
     letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
     letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
@@ -354,7 +354,7 @@ private theorem cartierUnitPrimalLift_cycle
       totalCoefficient% cartierExtendFinite_tmul,originalCartierUnitPrimalTermComplex_tmul,
       originalCartierUnitPrimalTerm,Algebra.smul_def]
 
-private theorem cartierUnitDualLift_cycle (y : ℂ ⊗[K] (K ⊗[R] NO.P1)) :
+private theorem cartierUnitDualLift_cycle (y : ℂ ⊗[K] (K ⊗[R] (NO).P1)) :
     letI : Algebra K ℂ := σ.toAlgebra
     letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
     letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
@@ -387,7 +387,7 @@ private theorem cartierUnitDualLift_cycle (y : ℂ ⊗[K] (K ⊗[R] NO.P1)) :
 /-- Exact arbitrary-class Pair1 readback. This is the original S6 pairing,
 not a duality map reconstructed from the cone or from a numerical rank. -/
 theorem originalCartierCommonTotalTrace_pointPairing1
-    (Y : GQ.homology c) (X : TQ.homology 1) :
+    (Y : (GQ).homology c) (X : (TQ).homology 1) :
     letI : Algebra K ℂ := σ.toAlgebra
     letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
     letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
@@ -395,7 +395,7 @@ theorem originalCartierCommonTotalTrace_pointPairing1
       (originalCartierCommonDualTotalPointH0 C E σ Y)
       (originalCartierCommonTotalPointH1 C E σ X) =
       cartierTotalHomologyTrace Q c Y
-        ((eqToIso (congrArg TQ.homology (show (1 : ℤ)=n-c by have h := C.codimension_add_one; omega))).hom X) := by
+        ((eqToIso (congrArg (TQ).homology (show (1 : ℤ)=n-c by have h := C.codimension_add_one; omega))).hom X) := by
   letI : Algebra K ℂ := σ.toAlgebra
   letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
   letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
@@ -421,13 +421,13 @@ theorem originalCartierCommonTotalTrace_pointPairing1
     have ht := cartierTotalHomologyTrace_cycle Q c
       (originalCartierFiniteDualTermComplex C E σ y.val)
       (by simpa only [cartierCommonDualLift_cycle] using
-        (show GQ.d c (c+1) ((originalCartierCommonDualFiniteComplexMap C E σ).f c
+        (show (GQ).d c (c+1) ((originalCartierCommonDualFiniteComplexMap C E σ).f c
           (originalCartierFiniteH0Cycle σ NI c y)) = 0 by
           rw [← ModuleCat.comp_apply,← HomologicalComplex.Hom.comm,ModuleCat.comp_apply,
             originalCartierFiniteH0Cycle_closed,map_zero]))
       (by simpa only [hc] using originalCartierFinitePrimalTermComplex C E σ x)
       (by simpa only [hc,cartierCommonPrimalLift_cycle] using
-        (show TQ.d 1 2 ((cartierCommonPrimalLift C E σ).f 1
+        (show (TQ).d 1 2 ((cartierCommonPrimalLift C E σ).f 1
           (originalCartierFiniteH1Cycle σ MI 0 x)) = 0 by
           rw [← ModuleCat.comp_apply,← HomologicalComplex.Hom.comm,ModuleCat.comp_apply,
             originalCartierFiniteH1Cycle_closed,map_zero]))
@@ -442,8 +442,8 @@ theorem originalCartierCommonTotalTrace_pointPairing1
 /-- Lower readback on ANY fixed common Laurent cycles. In particular it
 can consume the actual primal Cartier boundary and arbitrary global SI. -/
 theorem originalCartierCommonTotalTrace_pointPairing1_cycle
-    (y : GQ.X c) (hy : GQ.d c (c+1) y = 0)
-    (x : TQ.X 1) (hx : TQ.d 1 2 x = 0) :
+    (y : (GQ).X c) (hy : (GQ).d c (c+1) y = 0)
+    (x : (TQ).X 1) (hx : (TQ).d 1 2 x = 0) :
     letI : Algebra K ℂ := σ.toAlgebra
     letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
     letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
@@ -460,7 +460,7 @@ theorem originalCartierCommonTotalTrace_pointPairing1_cycle
 
 /-- Independent UNIT Pair0 readback for arbitrary SO total classes. -/
 theorem originalCartierUnitTotalTrace_pointPairing0
-    (Y : GP.homology (c+1)) (X : TP.homology 0) :
+    (Y : (GP).homology (c+1)) (X : (TP).homology 0) :
     letI : Algebra K ℂ := σ.toAlgebra
     letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
     letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
@@ -468,7 +468,7 @@ theorem originalCartierUnitTotalTrace_pointPairing0
       (originalCartierUnitDualTotalPointH1 C E σ Y)
       (originalCartierUnitTotalPointH0 C E σ X) =
       cartierTotalHomologyTrace P (c+1) Y
-        ((eqToIso (congrArg TP.homology (show (0 : ℤ)=n-(c+1) by have h := C.codimension_add_one; omega))).hom X) := by
+        ((eqToIso (congrArg (TP).homology (show (0 : ℤ)=n-(c+1) by have h := C.codimension_add_one; omega))).hom X) := by
   letI : Algebra K ℂ := σ.toAlgebra
   letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
   letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
@@ -496,13 +496,13 @@ theorem originalCartierUnitTotalTrace_pointPairing0
     have ht := cartierTotalHomologyTrace_cycle P (c+1)
       (by simpa only [hc] using originalCartierUnitDualTermComplex C σ y)
       (by simpa only [hc,cartierUnitDualLift_cycle] using
-        (show GP.d (c+1) (c+2) ((originalCartierUnitDualFiniteComplexMap C E σ).f (c+1)
+        (show (GP).d (c+1) (c+2) ((originalCartierUnitDualFiniteComplexMap C E σ).f (c+1)
           (originalCartierFiniteH1Cycle σ NO c y)) = 0 by
           rw [← ModuleCat.comp_apply,← HomologicalComplex.Hom.comm,ModuleCat.comp_apply,
             originalCartierFiniteH1Cycle_closed,map_zero]))
       (by simpa only [hq] using originalCartierUnitPrimalTermComplex C σ x.val)
       (by simpa only [hq,cartierUnitPrimalLift_cycle] using
-        (show TP.d 0 1 ((cartierUnitPrimalLift C E σ).f 0
+        (show (TP).d 0 1 ((cartierUnitPrimalLift C E σ).f 0
           (originalCartierFiniteH0Cycle σ MO 0 x)) = 0 by
           rw [← ModuleCat.comp_apply,← HomologicalComplex.Hom.comm,ModuleCat.comp_apply,
             originalCartierFiniteH0Cycle_closed,map_zero]))
@@ -517,8 +517,8 @@ theorem originalCartierUnitTotalTrace_pointPairing0
 /-- The exact arbitrary-cycle PB0 receiver required by the point residue
 normalization. It is independent of that normalization and of SecondTraceRow. -/
 theorem originalCartierUnitTotalTrace_pointPairing0_cycle
-    (y : GP.X (c+1)) (hy : GP.d (c+1) (c+2) y = 0)
-    (x : TP.X 0) (hx : TP.d 0 1 x = 0) :
+    (y : (GP).X (c+1)) (hy : (GP).d (c+1) (c+2) y = 0)
+    (x : (TP).X 0) (hx : (TP).d 0 1 x = 0) :
     letI : Algebra K ℂ := σ.toAlgebra
     letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
     letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)

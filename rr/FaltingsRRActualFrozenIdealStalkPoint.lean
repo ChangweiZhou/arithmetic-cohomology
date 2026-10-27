@@ -69,7 +69,7 @@ variable
   (p : (greenResidueLines% actualRRPrime) (C.toProjectiveFlatRelativeCurve))
   (hp : (C.f p.1).asIdeal = ⊥)
 local notation "E" => (greenResidueLines% actualRRHorizontalCartier) C₀ hregular hdim p hp
-local instance : IsIntegral E.D := (greenResidueLines% actualRRPrimeClosure_isIntegral) C₀ p
+local instance : IsIntegral (E).D := (greenResidueLines% actualRRPrimeClosure_isIntegral) C₀ p
 local notation "I" => (greenResidueLines% actualRRPrimeNegative) C₀ p
 local notation "Pp" => (greenResidueLines% actualRRPrimePositive) C₀ hregular hdim p
 local notation "hPp" => (greenResidueLines% actualRRPrimePositive_locallyRankOne) C₀ hregular hdim p
@@ -103,7 +103,7 @@ variable (W : (complexFibre (C.toProjectiveFlatRelativeCurve) w.embedding).Opens
   (hqW : Set.range (q[j]).val ⊆ (W : Set (complexFibre (C.toProjectiveFlatRelativeCurve) w.embedding)))
 
 
-local notation "B" => Pσ.presheaf.stalk (iσ xj)
+local notation "B" => (Pσ).presheaf.stalk (iσ xj)
 local notation "f" => actualRRFrozenOriginalStalkEquationsAt C hregular hdim w p hp j k hk
 local notation "t" => actualRRFrozenGreenAmbientStalkLift
   C hregular hdim hSmooth w P A hConnected p hp j W hWG hqW
@@ -137,9 +137,9 @@ local notation "A[" hW "]" => actualRRFrozenPointEquationMatrixAt
 
 
 open CategoryTheory.Limits
-local notation "R" => Xσ.presheaf.stalk xj
-local notation "ρ" => (iσ.stalkMap xj).hom
-local instance : Algebra B R := ρ.toAlgebra
+local notation "R" => (Xσ).presheaf.stalk xj
+local notation "ρ" => ((iσ).stalkMap xj).hom
+local instance : Algebra B R := (ρ).toAlgebra
 local notation "Res" => ModuleCat.restrictScalars ρ
 local notation "J" => RingHom.ker ρ
 local notation "hf" => actualRRFrozenOriginalStalkEquationsAt_regular
@@ -162,8 +162,8 @@ local notation "qπ" => (q[j]).val ≫ complexFibreι C₀ w.embedding
 local notation "N" => arithmeticNormalDeterminant C
 local notation "O" => arithmeticAmbientCanonical C
 local notation "ω" => omegaAdj C
-local notation "Iinv" => lineInverse (immersionIdealSheaf E.ι) E.cartier
-local notation "SI" => arithmeticSerreTarget C (immersionIdealSheaf E.ι) E.cartier
+local notation "Iinv" => lineInverse (immersionIdealSheaf (E).ι) (E).cartier
+local notation "SI" => arithmeticSerreTarget C (immersionIdealSheaf (E).ι) (E).cartier
 local notation "Fibre[" M "]" => GeometricComplexPointFibre (complexLine C₀ w.embedding M) (q[j]).val
 
 
@@ -171,7 +171,7 @@ open Opposite
 local macro "selectedStalk%" n:ident : term =>
   return Lean.mkIdent (Lean.mkPrivateNameCore `FaltingsRRActualSelectedIdealStalkModule
     (`ArithCoh.Faltings.RiemannRochConstruction ++ n.getId.eraseMacroScopes))
-local notation "s" => Xσ.fromSpecStalk xj
+local notation "s" => (Xσ).fromSpecStalk xj
 local notation "εR" => Scheme.stalkClosedPointTo (q[j]).val
 local notation "rR" => Spec.map εR
 local notation "Γp" => moduleSpecΓFunctor (R := CommRingCat.of ℂ)
@@ -185,10 +185,10 @@ local notation "eS" => actualRRCanonicalSelectedArithmeticIdealStalkPullbackIso
   C hregular hdim hSmooth w P A hConnected p hp j
 
 /-- The genuine point factorization, on a specified curve module. -/
-def actualRRFrozenStalkPointTransport (M : Xσ.Modules) :
-    GeometricComplexPointFibre (PBs.obj M) rR ≃ₗ[ℂ]
+def actualRRFrozenStalkPointTransport (M : (Xσ).Modules) :
+    GeometricComplexPointFibre ((PBs).obj M) rR ≃ₗ[ℂ]
       GeometricComplexPointFibre M (q[j]).val :=
-  (Γp.mapIso ((Scheme.Modules.pullbackComp rR s).app M ≪≫
+  ((Γp).mapIso ((Scheme.Modules.pullbackComp rR s).app M ≪≫
     (Scheme.Modules.pullbackCongr
       (Scheme.Spec_stalkClosedPointTo_fromSpecStalk (q[j]).val)).app M)).toLinearEquiv
 
@@ -196,9 +196,9 @@ def actualRRFrozenStalkPointTransport (M : Xσ.Modules) :
 second point pullback. This is pseudofunctor associativity and naturality
 of the SAME local restriction map D.2.1. -/
 theorem actualRRFrozenSelectedIdealStalkPoint_natural
-    (z : GeometricComplexPointFibre (PBs.obj ((PB).obj I)) rR) :
-    actualRRFrozenStalkPointTransport C hregular hdim w p hp j Jp.toModules
-      ((Γp.map (PBr.map eS.hom)) z) =
+    (z : GeometricComplexPointFibre ((PBs).obj ((PB).obj I)) rR) :
+    actualRRFrozenStalkPointTransport C hregular hdim w p hp j (Jp).toModules
+      (((Γp).map ((PBr).map (eS).hom)) z) =
     actualRRCanonicalSelectedArithmeticIdealPointEquiv
       C hregular hdim hSmooth w P A hConnected p hp j
       (actualRRFrozenStalkPointTransport C hregular hdim w p hp j ((PB).obj I) z) := by
@@ -210,14 +210,14 @@ theorem actualRRFrozenSelectedIdealStalkPoint_natural
   rw [← actualRRCanonicalSelectedArithmeticIdealLocalData_fibre]
   have hF := congrArg (fun η => η.app ((PB).obj I))
     (Scheme.Modules.pseudofunctor_associativity rR v D.1.ι)
-  have hJ := congrArg (fun η => η.app Jp.toModules)
+  have hJ := congrArg (fun η => η.app (Jp).toModules)
     (Scheme.Modules.pseudofunctor_associativity rR v D.1.ι)
   have hN := (Scheme.Modules.pullbackComp rR v).hom.naturality D.2.1.hom
   have hmap :
-      PBr.map eS.hom ≫
-        (Scheme.Modules.pullbackComp rR s).hom.app Jp.toModules ≫
+      (PBr).map (eS).hom ≫
+        (Scheme.Modules.pullbackComp rR s).hom.app (Jp).toModules ≫
         (Scheme.Modules.pullbackCongr
-          (Scheme.Spec_stalkClosedPointTo_fromSpecStalk (q[j]).val)).hom.app Jp.toModules =
+          (Scheme.Spec_stalkClosedPointTo_fromSpecStalk (q[j]).val)).hom.app (Jp).toModules =
       (Scheme.Modules.pullbackComp rR s).hom.app ((PB).obj I) ≫
         (Scheme.Modules.pullbackCongr
           (Scheme.Spec_stalkClosedPointTo_fromSpecStalk (q[j]).val)).hom.app ((PB).obj I) ≫
@@ -226,10 +226,10 @@ theorem actualRRFrozenSelectedIdealStalkPoint_natural
         (Scheme.Modules.pullbackComp qD D.1.ι).inv.app ((PB).obj I) ≫
         (Scheme.Modules.pullback qD).map
           ((Scheme.Modules.restrictFunctorIsoPullback D.1.ι).inv.app ((PB).obj I) ≫
-            D.2.1.hom ≫ (Scheme.Modules.restrictFunctorIsoPullback D.1.ι).hom.app Jp.toModules) ≫
-        (Scheme.Modules.pullbackComp qD D.1.ι).hom.app Jp.toModules ≫
+            D.2.1.hom ≫ (Scheme.Modules.restrictFunctorIsoPullback D.1.ι).hom.app (Jp).toModules) ≫
+        (Scheme.Modules.pullbackComp qD D.1.ι).hom.app (Jp).toModules ≫
         (Scheme.Modules.pullbackCongr (IsOpenImmersion.lift_fac D.1.ι (q[j]).val _)).hom.app
-          Jp.toModules) := by
+          (Jp).toModules) := by
     dsimp only [actualRRCanonicalSelectedArithmeticIdealStalkPullbackIso,
       selectedStalk% actualRRSelectedIdealStalkRestriction,Iso.trans_hom,Iso.symm_hom,
       Functor.mapIso_hom] at *
@@ -244,6 +244,6 @@ theorem actualRRFrozenSelectedIdealStalkPoint_natural
     simp [Scheme.Modules.pullbackCongr,Category.assoc]
   simpa only [actualRRFrozenStalkPointTransport,actualRRLocalIdealFibreIso,
     Iso.toLinearEquiv_apply,Iso.trans_hom,Functor.mapIso_hom,Functor.map_comp,
-    ModuleCat.comp_apply] using ConcreteCategory.congr_hom (congrArg Γp.map hmap) z
+    ModuleCat.comp_apply] using ConcreteCategory.congr_hom (congrArg (Γp).map hmap) z
 
 end ArithCoh.Faltings.RiemannRochConstruction

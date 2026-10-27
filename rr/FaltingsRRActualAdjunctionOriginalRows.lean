@@ -220,10 +220,10 @@ variable
   (w : InfinitePlace K)
   (p : (resPointLines% actualRRPrime) (C.toProjectiveFlatRelativeCurve)) (hp : (C.f p.1).asIdeal = ⊥)
 local notation "E" => (resPointLines% actualRRHorizontalCartier) C₀ hregular hdim p hp
-local instance : IsIntegral E.D := (resPointLines% actualRRPrimeClosure_isIntegral) C₀ p
+local instance : IsIntegral (E).D := (resPointLines% actualRRPrimeClosure_isIntegral) C₀ p
 local notation "PB" => Scheme.Modules.pullback (complexFibreι C₀ w.embedding)
 local notation "Lω" => (resPointLines% actualRRDivisorSheaf) C₀ hregular hdim omega_rel
-local notation "S" => arithmeticSerreTarget C (immersionIdealSheaf E.ι) E.cartier
+local notation "S" => arithmeticSerreTarget C (immersionIdealSheaf (E).ι) (E).cartier
 
 attribute [local instance] coordinateAlgebra
 local instance : Algebra K ℂ := w.embedding.toAlgebra
@@ -234,7 +234,7 @@ local instance : Algebra.IsSeparable K (primeHorizontalGenericField C₀ E) :=
   primeHorizontalGenericField_separable C₀ E
 local notation "J" => primeHorizontalPointIndex K (primeHorizontalGenericField C₀ E)
 local instance : Fintype J := Fintype.ofFinite _
-local notation "hS" => arithmeticSerreTarget_locallyRankOne C _ E.cartier
+local notation "hS" => arithmeticSerreTarget_locallyRankOne C _ (E).cartier
 local notation "n" => (originalSupportedCanonicalDetData C₀ E S hS).rank
 local notation "b" => originalSupportedCanonicalPointBasis C₀ E S hS w.embedding
 local notation "c[" j "]" => actualRRHorizontalCanonicalResiduePointCoordinate
@@ -260,12 +260,12 @@ local instance : Algebra (𝓞 K) ℂ :=
 local instance : IsScalarTower (𝓞 K) K ℂ :=
   IsScalarTower.of_algebraMap_eq (fun _ => rfl)
 local notation "R" => 𝓞 K
-local notation "I" => immersionIdealSheaf E.ι
+local notation "I" => immersionIdealSheaf (E).ι
 local notation "hO" => locallyRankOne_unit C.X
-local notation "M" => commonCechFiniteModel C₀ I E.cartier
-local notation "p₀" => integralDeterminantData R K M.P0
-local notation "p₁" => integralDeterminantData R K M.P1
-local notation "eI" => originalArithmeticPointLambdaEquiv C I E.cartier w.embedding
+local notation "M" => commonCechFiniteModel C₀ I (E).cartier
+local notation "p₀" => integralDeterminantData R K (M).P0
+local notation "p₁" => integralDeterminantData R K (M).P1
+local notation "eI" => originalArithmeticPointLambdaEquiv C I (E).cartier w.embedding
 
 
 open ArithCoh.Archimedean.ComplexPointInsertion
@@ -274,8 +274,8 @@ open ArithCoh.DRR.InsertionMaps ArithCoh.FiniteHermitian
 local notation "O" => SheafOfModules.unit C.X.ringCatSheaf
 local notation "SO" => arithmeticSerreTarget C O hO
 local notation "hSO" => arithmeticSerreTarget_locallyRankOne C O hO
-local notation "SI" => arithmeticSerreTarget C I E.cartier
-local notation "hSI" => arithmeticSerreTarget_locallyRankOne C I E.cartier
+local notation "SI" => arithmeticSerreTarget C I (E).cartier
+local notation "hSI" => arithmeticSerreTarget_locallyRankOne C I (E).cartier
 local notation "φ" => baseHom (complexFibreMap C₀ w.embedding)
 local notation "qE" => arithmeticComplexSupportInclusion C₀ w.embedding E
 local notation "S0" => insertionSequence qE (complexLine C₀ w.embedding O)
@@ -284,11 +284,11 @@ local notation "H[" L "," q "]" => pointH C₀ w.embedding (complexLine C₀ w.e
 local notation "HR[" L "," q "]" => HR φ L q
 
 local instance : FiniteDimensional ℂ H[I,0] :=
-  Module.Finite.equiv (originalRRFiniteModelPointH0 C₀ I E.cartier
-    (commonCechFiniteModel C₀ I E.cartier) w.embedding)
+  Module.Finite.equiv (originalRRFiniteModelPointH0 C₀ I (E).cartier
+    (commonCechFiniteModel C₀ I (E).cartier) w.embedding)
 local instance : FiniteDimensional ℂ H[I,1] :=
-  Module.Finite.equiv (originalRRFiniteModelPointH1 C₀ I E.cartier
-    (commonCechFiniteModel C₀ I E.cartier) w.embedding)
+  Module.Finite.equiv (originalRRFiniteModelPointH1 C₀ I (E).cartier
+    (commonCechFiniteModel C₀ I (E).cartier) w.embedding)
 local instance : FiniteDimensional ℂ H[O,0] :=
   Module.Finite.equiv (originalRRFiniteModelPointH0 C₀ O hO
     (commonCechFiniteModel C₀ O hO) w.embedding)
@@ -312,17 +312,17 @@ local notation "i0" => originalAdjunctionIdealPointKernel0 C hregular hdim w p h
 local notation "i1" => originalAdjunctionIdealPointKernel1 C hregular hdim w p hp
 local notation "s0" => originalAdjunctionDualPointKernel0 C hregular hdim w p hp
 local notation "s1" => originalAdjunctionDualPointKernel1 C hregular hdim w p hp
-local instance : FiniteDimensional ℂ HR[S0.X₁,0] := Module.Finite.equiv i0
-local instance : FiniteDimensional ℂ HR[S0.X₁,1] := Module.Finite.equiv i1
-local instance : FiniteDimensional ℂ HR[S1.X₁,0] := Module.Finite.equiv s0
-local instance : FiniteDimensional ℂ HR[S1.X₁,1] := Module.Finite.equiv s1
-local instance : FiniteDimensional ℂ HR[S0.X₃,0] :=
+local instance : FiniteDimensional ℂ HR[(S0).X₁,0] := Module.Finite.equiv i0
+local instance : FiniteDimensional ℂ HR[(S0).X₁,1] := Module.Finite.equiv i1
+local instance : FiniteDimensional ℂ HR[(S1).X₁,0] := Module.Finite.equiv s0
+local instance : FiniteDimensional ℂ HR[(S1).X₁,1] := Module.Finite.equiv s1
+local instance : FiniteDimensional ℂ HR[(S0).X₃,0] :=
   Module.Finite.equiv (originalArithmeticQuotientPointH0 C E O hO w.embedding)
-local instance : FiniteDimensional ℂ HR[S1.X₃,0] :=
+local instance : FiniteDimensional ℂ HR[(S1).X₃,0] :=
   Module.Finite.equiv (originalArithmeticQuotientPointH0 C E SI hSI w.embedding)
-local instance : Subsingleton HR[S0.X₃,1] :=
+local instance : Subsingleton HR[(S0).X₃,1] :=
   arithmeticComplexQuotientH1_subsingleton C₀ w.embedding E O hO
-local instance : Subsingleton HR[S1.X₃,1] :=
+local instance : Subsingleton HR[(S1).X₃,1] :=
   arithmeticComplexQuotientH1_subsingleton C₀ w.embedding E SI hSI
 local instance : Epi ((Scheme.Modules.pullbackPushforwardAdjunction qE).unit.app
     (complexLine C₀ w.embedding O)) := closedImmersion_unit_epi qE _
@@ -379,14 +379,14 @@ local notation "bI0" => Module.finBasis ℂ H[I,0]
 local notation "bI1" => Module.finBasis ℂ H[I,1]
 local notation "bO0" => Module.finBasis ℂ H[O,0]
 local notation "bO1" => Module.finBasis ℂ H[O,1]
-local notation "bSO0" => bO1.dualBasis.map (originalPointSerrePairing1 C O hO w.embedding).symm
-local notation "bSO1" => bO0.dualBasis.map (originalPointSerrePairing0 C O hO w.embedding).symm
-local notation "bSI0" => bI1.dualBasis.map (originalPointSerrePairing1 C I E.cartier w.embedding).symm
-local notation "bSI1" => bI0.dualBasis.map (originalPointSerrePairing0 C I E.cartier w.embedding).symm
-local notation "bA0" => bI0.map i0
-local notation "bA1" => bI1.map i1
-local notation "bD0" => bSO0.map s0
-local notation "bD1" => bSO1.map s1
+local notation "bSO0" => (bO1).dualBasis.map (originalPointSerrePairing1 C O hO w.embedding).symm
+local notation "bSO1" => (bO0).dualBasis.map (originalPointSerrePairing0 C O hO w.embedding).symm
+local notation "bSI0" => (bI1).dualBasis.map (originalPointSerrePairing1 C I (E).cartier w.embedding).symm
+local notation "bSI1" => (bI0).dualBasis.map (originalPointSerrePairing0 C I (E).cartier w.embedding).symm
+local notation "bA0" => (bI0).map i0
+local notation "bA1" => (bI1).map i1
+local notation "bD0" => (bSO0).map s0
+local notation "bD1" => (bSO1).map s1
 local notation "bQ0" => originalSupportedUnitPointBasis C₀ E w.embedding
 local notation "bW" => originalSupportedCanonicalPointBasis C₀ E SI hSI w.embedding
 local notation "zI" => topLineVector bI0 bI1
@@ -399,10 +399,10 @@ local notation "beta" => topLineCoordinate bSI0 bSI1
     (zSO ⊗ₜ[ℂ] topDetVector bW))
 
 private theorem adjunction_actual_outer_frames :
-    originalPairingMatrix PA0.toLinearMap bSI1 bA0 = 1 ∧
-    originalPairingMatrix PB0.toLinearMap bD1 bO0 = 1 ∧
-    originalPairingMatrix PA1.toLinearMap bSI0 bA1 = 1 ∧
-    originalPairingMatrix PB1.toLinearMap bD0 bO1 = 1 := by
+    originalPairingMatrix (PA0).toLinearMap bSI1 bA0 = 1 ∧
+    originalPairingMatrix (PB0).toLinearMap bD1 bO0 = 1 ∧
+    originalPairingMatrix (PA1).toLinearMap bSI0 bA1 = 1 ∧
+    originalPairingMatrix (PB1).toLinearMap bD0 bO1 = 1 := by
   refine ⟨?_, ?_, ?_, ?_⟩ <;> ext i j <;>
     simp only [originalPairingMatrix, originalAdjunctionPointPairA0,
       originalAdjunctionPointPairB0, originalAdjunctionPointPairA1,
@@ -438,18 +438,18 @@ private theorem adjunction_actual_insertion_pair_norm :
   let U' := LinearMap.range q'
   let V' := LinearMap.range δ'
   have hu : Module.finrank ℂ V' = Module.finrank ℂ U := by
-    have hr := (R0.split R0.chooseSection).finrank_eq
-    have ht := (T1.split T1.chooseSection).finrank_eq
-    have ha := PA0.finrank_eq
-    have hb := PB0.finrank_eq
+    have hr := ((R0).split (R0).chooseSection).finrank_eq
+    have ht := ((T1).split (T1).chooseSection).finrank_eq
+    have ha := (PA0).finrank_eq
+    have hb := (PB0).finrank_eq
     simp only [Module.finrank_prod, Subspace.dual_finrank_eq] at hr ht ha hb
     dsimp only [U, V']
     omega
   have hv : Module.finrank ℂ U' = Module.finrank ℂ V := by
-    have hr := (R1.split R1.chooseSection).finrank_eq
-    have ht := (T0.split T0.chooseSection).finrank_eq
-    have ha := PA1.finrank_eq
-    have hb := PB1.finrank_eq
+    have hr := ((R1).split (R1).chooseSection).finrank_eq
+    have ht := ((T0).split (T0).chooseSection).finrank_eq
+    have ha := (PA1).finrank_eq
+    have hb := (PB1).finrank_eq
     simp only [Module.finrank_prod, Subspace.dual_finrank_eq] at hr ht ha hb
     dsimp only [V, U']
     omega
@@ -462,11 +462,11 @@ private theorem adjunction_actual_insertion_pair_norm :
     simpa only [Fintype.card_fin] using Fintype.card_congr
       (actualRRCanonicalResidueUnitIndex C hregular hdim hSmooth P A hConnected
         omega_rel eOmega w p hp)
-  let bQ := bQ0.reindex (finCongr hn)
+  let bQ := (bQ0).reindex (finCongr hn)
   let PU : V' →ₗ[ℂ] Module.Dual ℂ U :=
-    R0.chooseSection.val.dualMap.comp (PB0.toLinearMap.comp V'.subtype)
+    (R0).chooseSection.val.dualMap.comp ((PB0).toLinearMap.comp V'.subtype)
   let PV : U' →ₗ[ℂ] Module.Dual ℂ V :=
-    V.subtype.dualMap.comp (PA1.toLinearMap.comp T0.chooseSection.val)
+    V.subtype.dualMap.comp ((PA1).toLinearMap.comp (T0).chooseSection.val)
   have hF := originalAdjunctionPointPair_f_adjoint C hregular hdim w p hp
   have hH := originalAdjunctionPointPair_h_adjoint C hregular hdim w p hp
   have hQ := originalAdjunctionPointPair_q_adjoint C hregular hdim hSmooth
@@ -475,58 +475,58 @@ private theorem adjunction_actual_insertion_pair_norm :
     P A hConnected omega_rel eOmega hcanonical w p hp
   -- These image pairings descend by the OUTER original arrow equations.
   have hU : ∀ (v : V') (b : H[O,0]),
-      PB0 (v : HR[S1.X₁,1]) b = PU v (q.rangeRestrict b) := by
+      PB0 (v : HR[(S1).X₁,1]) b = PU v ((q).rangeRestrict b) := by
     intro v b
     obtain ⟨t, ht⟩ := v.property
-    have hz : h' (v : HR[S1.X₁,1]) = 0 := (hh' _).2 ⟨t, ht⟩
-    let z := (R0.split R0.chooseSection).symm b
-    have hb : (R0.split R0.chooseSection) z = b :=
-      (R0.split R0.chooseSection).apply_symm_apply b
-    have hqz : z.2 = q.rangeRestrict b := R0.split_symm_snd R0.chooseSection b
+    have hz : h' (v : HR[(S1).X₁,1]) = 0 := (hh' _).2 ⟨t, ht⟩
+    let z := ((R0).split (R0).chooseSection).symm b
+    have hb : ((R0).split (R0).chooseSection) z = b :=
+      ((R0).split (R0).chooseSection).apply_symm_apply b
+    have hqz : z.2 = (q).rangeRestrict b := (R0).split_symm_snd (R0).chooseSection b
     conv_lhs => rw [← hb]
-    change PB0 (v : HR[S1.X₁,1]) (f z.1 + R0.chooseSection.val z.2) = _
+    change PB0 (v : HR[(S1).X₁,1]) (f z.1 + (R0).chooseSection.val z.2) = _
     rw [map_add, hF, hz, map_zero, LinearMap.zero_apply, mul_zero, zero_add]
-    change PB0 (v : HR[S1.X₁,1]) (R0.chooseSection.val z.2) = _
+    change PB0 (v : HR[(S1).X₁,1]) ((R0).chooseSection.val z.2) = _
     rw [hqz]
     rfl
   have hV : ∀ (y : H[SI,0]) (v : V),
-      PA1 y (v : HR[S0.X₁,1]) = PV (q'.rangeRestrict y) v := by
+      PA1 y (v : HR[(S0).X₁,1]) = PV ((q').rangeRestrict y) v := by
     intro y v
     obtain ⟨t, ht⟩ := v.property
-    have hz : h (v : HR[S0.X₁,1]) = 0 := (hh _).2 ⟨t, ht⟩
-    let z := (T0.split T0.chooseSection).symm y
-    have hy : (T0.split T0.chooseSection) z = y :=
-      (T0.split T0.chooseSection).apply_symm_apply y
-    have hqz : z.2 = q'.rangeRestrict y := T0.split_symm_snd T0.chooseSection y
+    have hz : h (v : HR[(S0).X₁,1]) = 0 := (hh _).2 ⟨t, ht⟩
+    let z := ((T0).split (T0).chooseSection).symm y
+    have hy : ((T0).split (T0).chooseSection) z = y :=
+      ((T0).split (T0).chooseSection).apply_symm_apply y
+    have hqz : z.2 = (q').rangeRestrict y := (T0).split_symm_snd (T0).chooseSection y
     conv_lhs => rw [← hy]
-    change PA1 (f' z.1 + T0.chooseSection.val z.2) (v : HR[S0.X₁,1]) = _
+    change PA1 (f' z.1 + (T0).chooseSection.val z.2) (v : HR[(S0).X₁,1]) = _
     rw [map_add, LinearMap.add_apply, hH, hz, map_zero, mul_zero, zero_add]
-    change PA1 (T0.chooseSection.val z.2) (v : HR[S0.X₁,1]) = _
+    change PA1 ((T0).chooseSection.val z.2) (v : HR[(S0).X₁,1]) = _
     rw [hqz]
     rfl
-  have hmid0 : ∀ (t : HR[S1.X₃,0]) (u : U),
-      PQ t (RQ.i u) = (-1 : ℂ)^epsQ * PU (TQ.q t) u := by
+  have hmid0 : ∀ (t : HR[(S1).X₃,0]) (u : U),
+      PQ t ((RQ).i u) = (-1 : ℂ)^epsQ * PU ((TQ).q t) u := by
     intro t u
-    have hs0 : q (R0.chooseSection.val u) = (u : HR[S0.X₃,0]) :=
-      congrArg Subtype.val (LinearMap.congr_fun R0.chooseSection.property u)
-    change PQ t (u : HR[S0.X₃,0]) = _
+    have hs0 : q ((R0).chooseSection.val u) = (u : HR[(S0).X₃,0]) :=
+      congrArg Subtype.val (LinearMap.congr_fun (R0).chooseSection.property u)
+    change PQ t (u : HR[(S0).X₃,0]) = _
     rw [← hs0, hQ]
     rfl
-  have hmid1 : ∀ (u : U') (t : HR[S0.X₃,0]),
-      PQ (TQ.i u) t = (-1 : ℂ)^epsD * PV u (RQ.q t) := by
+  have hmid1 : ∀ (u : U') (t : HR[(S0).X₃,0]),
+      PQ ((TQ).i u) t = (-1 : ℂ)^epsD * PV u ((RQ).q t) := by
     intro u t
-    have hs1 : q' (T0.chooseSection.val u) = (u : HR[S1.X₃,0]) :=
-      congrArg Subtype.val (LinearMap.congr_fun T0.chooseSection.property u)
-    change PQ (u : HR[S1.X₃,0]) t = _
+    have hs1 : q' ((T0).chooseSection.val u) = (u : HR[(S1).X₃,0]) :=
+      congrArg Subtype.val (LinearMap.congr_fun (T0).chooseSection.property u)
+    change PQ (u : HR[(S1).X₃,0]) t = _
     rw [← hs1, hD]
     rfl
   have first := adjunctionPairedRow_norm R0 T1
-    PA0.toLinearMap PB0.toLinearMap PU epsF 0 hF
+    (PA0).toLinearMap (PB0).toLinearMap PU epsF 0 hF
     (by intro v t; simpa only [pow_zero, one_mul] using hU v t)
     bA0 bO0 bU bSI1 bD1 bV'
   have middle := adjunctionPairedRow_norm RQ TQ PU PQ PV epsQ epsD hmid0 hmid1
     bU bQ bV bV' bW bU'
-  have last := adjunctionPairedRow_norm R1 T0 PV PA1.toLinearMap PB1.toLinearMap 0 epsH
+  have last := adjunctionPairedRow_norm R1 T0 PV (PA1).toLinearMap (PB1).toLinearMap 0 epsH
     (by intro y v; simpa only [pow_zero, one_mul] using hV y v) hH
     bV bA1 bO1 bU' bSI0 bD0
   obtain ⟨hPA0, hPB0, hPA1, hPB1⟩ :=
@@ -595,7 +595,7 @@ private theorem adjunction_actual_serre_coefficients :
     ‖topLineCoordinate bSO0 bSO1
       (originalPointSerreLambda C O hO w.embedding (topLineVector bO0 bO1))‖ = 1 ∧
     ‖topLineCoordinate bSI0 bSI1
-      (originalPointSerreLambda C I E.cartier w.embedding zI)‖ = 1 := by
+      (originalPointSerreLambda C I (E).cartier w.embedding zI)‖ = 1 := by
   constructor
   · rw [originalPointSerreLambda_coefficient_norm]
     have h0 : originalPairingMatrix (originalPointSerrePairing0 C O hO w.embedding).toLinearMap
@@ -610,12 +610,12 @@ private theorem adjunction_actual_serre_coefficients :
         LinearEquiv.apply_symm_apply, Basis.dualBasis_apply_self, Matrix.one_apply]
     rw [h0, h1, Matrix.det_one, norm_one, div_self one_ne_zero]
   · rw [originalPointSerreLambda_coefficient_norm]
-    have h0 : originalPairingMatrix (originalPointSerrePairing0 C I E.cartier w.embedding).toLinearMap
+    have h0 : originalPairingMatrix (originalPointSerrePairing0 C I (E).cartier w.embedding).toLinearMap
         bSI1 bI0 = 1 := by
       ext i j
       simp only [originalPairingMatrix, Basis.map_apply,
         LinearEquiv.apply_symm_apply, Basis.dualBasis_apply_self, Matrix.one_apply]
-    have h1 : originalPairingMatrix (originalPointSerrePairing1 C I E.cartier w.embedding).toLinearMap
+    have h1 : originalPairingMatrix (originalPointSerrePairing1 C I (E).cartier w.embedding).toLinearMap
         bSI0 bI1 = 1 := by
       ext i j
       simp only [originalPairingMatrix, Basis.map_apply,
@@ -643,7 +643,7 @@ theorem originalAdjunctionIntegralStabilized_originalRows_norm
   let tO := topLineCoordinate bSO0 bSO1
     (originalPointSerreLambda C O hO w.embedding (topLineVector bO0 bO1))
   let tI := topLineCoordinate bSI0 bSI1
-    (originalPointSerreLambda C I E.cartier w.embedding zI)
+    (originalPointSerreLambda C I (E).cartier w.embedding zI)
   let t := alpha * tO * beta / tI
   have hframe := originalAdjunctionPointStabilized_frame C E hO w.embedding
     bI0 bI1 bO0 bO1 bSO0 bSO1 bSI0 bSI1

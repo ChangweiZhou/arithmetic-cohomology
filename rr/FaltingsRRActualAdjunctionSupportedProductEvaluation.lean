@@ -64,7 +64,7 @@ theorem originalAdjunctionSupportScalarSection_point (x : BU) (j : J) :
   let q := (primeHorizontalOriginalPoint C₀ E σ j).val
   let M := complexLine C₀ σ O
   let T := (Scheme.Modules.pullback i).obj M
-  let U : T ≅ SheafOfModules.unit Dσ.ringCatSheaf :=
+  let U : T ≅ SheafOfModules.unit (Dσ).ringCatSheaf :=
     (Scheme.Modules.pullback i).mapIso (pullbackUnitIso jσ) ≪≫ pullbackUnitIso i
   let s : Γ(T, ⊤) := (productEvalSections%) C₀ σ E O x
   have hr : r ≫ i = q := by
@@ -174,7 +174,7 @@ variable
   (w : InfinitePlace K)
   (p : (productEvalLines% actualRRPrime) (C.toProjectiveFlatRelativeCurve)) (hp : (C.f p.1).asIdeal = ⊥)
 local notation "E" => (productEvalLines% actualRRHorizontalCartier) C₀ hregular hdim p hp
-local instance : IsIntegral E.D := (productEvalLines% actualRRPrimeClosure_isIntegral) C₀ p
+local instance : IsIntegral (E).D := (productEvalLines% actualRRPrimeClosure_isIntegral) C₀ p
 attribute [local instance] coordinateAlgebra
 local instance : Algebra K ℂ := w.embedding.toAlgebra
 local instance : Field (primeHorizontalGenericField C₀ E) := primeHorizontalGenericField_field C₀ E
@@ -183,7 +183,7 @@ local instance : FiniteDimensional K (primeHorizontalGenericField C₀ E) :=
 local instance : Algebra.IsSeparable K (primeHorizontalGenericField C₀ E) :=
   primeHorizontalGenericField_separable C₀ E
 local notation "J" => primeHorizontalPointIndex K (primeHorizontalGenericField C₀ E)
-local notation "SI" => arithmeticSerreTarget C (immersionIdealSheaf E.ι) E.cartier
+local notation "SI" => arithmeticSerreTarget C (immersionIdealSheaf (E).ι) (E).cartier
 local notation "φ" => baseHom (complexFibreMap C₀ w.embedding)
 local notation "i" => arithmeticComplexSupportInclusion C₀ w.embedding E
 local notation "BU" => HR φ

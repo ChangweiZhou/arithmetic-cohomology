@@ -32,7 +32,7 @@ local instance : IsScalarTower R K ℂ := IsScalarTower.of_algebraMap_eq (fun _ 
 local instance : Module.Flat R K := IsLocalization.flat K R⁰
 local instance : Module.Flat R ℂ := Module.Flat.trans R K ℂ
 local notation "F" => ModuleCat.extendScalars (algebraMap R ℂ)
-local notation "BC" => F.mapHomologicalComplex (ComplexShape.up ℤ)
+local notation "BC" => (F).mapHomologicalComplex (ComplexShape.up ℤ)
 local notation "l" => arithmeticSerreGeometricRoofLeft C O hO
 local notation "r" => arithmeticSerreGeometricRoofRight C O hO
 attribute [local instance] coordinateAlgebra
@@ -44,12 +44,12 @@ local instance : Algebra.IsSeparable K (primeHorizontalGenericField C₀ E) :=
 
 /-- The actual unit geometric left roof and existing coefficient map. -/
 def originalCartierUnitDualRoofCoefficient :=
-  BC.map l ≫ originalCartierUnitDualCoefficientMap C E σ
+  (BC).map l ≫ originalCartierUnitDualCoefficientMap C E σ
 
 /-- The original translated SO H1, followed by the original arithmetic
 point H1. Full H1 is retained at both stages. -/
 def originalCartierUnitTranslatedPointH1 :
-    (BC.obj (originalCartierTranslatedCech C SO)).homology (c+1) ≃ₗ[ℂ]
+    ((BC).obj (originalCartierTranslatedCech C SO)).homology (c+1) ≃ₗ[ℂ]
       HR (baseHom (complexFibreMap C₀ σ)) (complexLine C₀ σ SO) 1 :=
   (originalCartierTranslatedArithmeticH1 C σ SO hSO).trans
     (arithmeticPointH1 C₀ σ SO hSO)
@@ -61,22 +61,22 @@ theorem originalCartierUnitDualTotalPointH1_augmentation :
     (originalCartierUnitDualTotalPointH1 C E σ).toLinearMap.comp
       (homologyMap (originalCartierUnitDualRoofCoefficient C E σ) (c+1)).hom =
     (originalCartierUnitTranslatedPointH1 C σ).toLinearMap.comp
-      (homologyMap (BC.map r) (c+1)).hom := by
+      (homologyMap ((BC).map r) (c+1)).hom := by
   let v := arithmeticSerreGeometricModelLift C O hO NO
   haveI : QuasiIso v := arithmeticSerreGeometricModelLift_quasiIso C O hO NO
   haveI : QuasiIsoAt (originalCartierUnitDualFiniteComplexMap C E σ) (c+1) := by
     convert originalCartierUnitDualFiniteComplexMap_H1 C E σ using 1 <;>
       have h := C.codimension_add_one <;> omega
-  have hl : BC.map v ≫ originalCartierUnitDualRoofCoefficient C E σ =
+  have hl : (BC).map v ≫ originalCartierUnitDualRoofCoefficient C E σ =
       originalCartierUnitDualFiniteComplexMap C E σ := by
     simp only [originalCartierUnitDualRoofCoefficient,
       originalCartierUnitDualFiniteComplexMap, v, Functor.map_comp, Category.assoc]
   have H₀ : Homotopy (v ≫ r) (arithmeticSerreModelToTranslatedCech C O hO NO) :=
     arithmeticSerreGeometricModelLift_homotopy C O hO NO
-  have H := F.mapHomotopy H₀
+  have H := (F).mapHomotopy H₀
   ext x
   obtain ⟨z,rfl⟩ :=
-    (ModuleCat.epi_iff_surjective (homologyMap (BC.map v) (c+1))).1 inferInstance x
+    (ModuleCat.epi_iff_surjective (homologyMap ((BC).map v) (c+1))).1 inferInstance x
   simp only [LinearMap.comp_apply]
   rw [← ModuleCat.comp_apply, ← homologyMap_comp, hl]
   change originalCartierFinitePointH1 C₀ SO hSO NO σ c

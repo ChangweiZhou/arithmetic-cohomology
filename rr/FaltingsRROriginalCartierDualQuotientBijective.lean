@@ -43,7 +43,7 @@ local instance : IsScalarTower R K ℂ := IsScalarTower.of_algebraMap_eq (fun _ 
 local instance : Module.Flat R K := IsLocalization.flat K R⁰
 local instance : Module.Flat R ℂ := Module.Flat.trans R K ℂ
 local notation "F" => ModuleCat.extendScalars (algebraMap R ℂ)
-local notation "BC" => F.mapHomologicalComplex (ComplexShape.up ℤ)
+local notation "BC" => (F).mapHomologicalComplex (ComplexShape.up ℤ)
 local instance : PreservesFiniteLimits F :=
   ModuleCat.preservesFiniteLimits_extendScalars_of_flat (RingHom.flat_algebraMap_iff.mpr inferInstance)
 attribute [local instance] coordinateAlgebra
@@ -60,13 +60,13 @@ theorem originalCartierDualConeQuotientPointH0_bijective :
     Function.Bijective (originalCartierDualConeQuotientPointH0 C E σ) := by
   letI := originalCartierDualConeCoefficients_Hc C E σ
   letI := originalCartierDualTranslatedConeQuotient_quasiIso C E.ι hI hO
-  haveI : QuasiIso (BC.map
+  haveI : QuasiIso ((BC).map
       (originalCartierDualTranslatedConeQuotient C E.ι hI hO)) :=
     inferInstance
   unfold originalCartierDualConeQuotientPointH0
     originalCartierDualTruncatedConeQuotientPointH0
   exact (originalCartierDualTranslatedQuotientPointH0 C E σ).bijective.comp
-    ((asIso (homologyMap (BC.map
+    ((asIso (homologyMap ((BC).map
       (originalCartierDualTranslatedConeQuotient C E.ι hI hO)) c)).toLinearEquiv.bijective.comp
       ((asIso (homologyMap k c)).symm.toLinearEquiv.bijective))
 

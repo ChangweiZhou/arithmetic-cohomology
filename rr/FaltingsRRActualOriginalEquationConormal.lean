@@ -43,7 +43,7 @@ variable {K : Type} [Field K] [NumberField K]
 
 local notation "C₀" => C.toProjectiveFlatRelativeCurve
 local notation "E" => (atlasStalkLines% actualRRHorizontalCartier) C₀ hregular hdim p hp
-local instance : IsIntegral E.D := (atlasStalkLines% actualRRPrimeClosure_isIntegral) C₀ p
+local instance : IsIntegral (E).D := (atlasStalkLines% actualRRPrimeClosure_isIntegral) C₀ p
 variable (j : Fin (primeHorizontalOrderedPoints (C.toProjectiveFlatRelativeCurve) ((atlasStalkLines% actualRRHorizontalCartier) (C.toProjectiveFlatRelativeCurve) hregular hdim p hp) w.embedding).length)
 local notation "qj" => (atlasStalkOrdered% actualRRHorizontalOrderedPoint)
   C₀ hregular hdim p hp w.embedding j
@@ -52,9 +52,9 @@ local notation "Pσ" => complexProjectiveAmbient C₀ w.embedding
 local notation "P₀" => ArithCoh.Projective.space (𝓞 K) C.dimension
 local notation "iσ" => complexFibreProjectiveEmbedding C₀ w.embedding
 local notation "πσ" => complexProjectiveAmbientProjection C₀ w.embedding
-local notation "xj" => qj.val (IsLocalRing.closedPoint (CommRingCat.of ℂ))
+local notation "xj" => (qj).val (IsLocalRing.closedPoint (CommRingCat.of ℂ))
 local notation "yj" => iσ xj
-local notation "B" => Pσ.presheaf.stalk yj
+local notation "B" => (Pσ).presheaf.stalk yj
 
 variable (k : C.regularImmersion.ι)
   (hk : (complexProjectiveAmbientProjection (C.toProjectiveFlatRelativeCurve) w.embedding) ((complexFibreProjectiveEmbedding (C.toProjectiveFlatRelativeCurve) w.embedding) (((atlasStalkOrdered% actualRRHorizontalOrderedPoint)
@@ -70,13 +70,13 @@ local notation "φ" => actualRRFrozenOriginalAtlasStalkMapAt C hregular hdim w p
 local notation "f₀" => actualRRFrozenOriginalAtlasEquationsAt C hregular hdim w p hp j k hk
 local notation "f" => actualRRFrozenOriginalStalkEquationsAt C hregular hdim w p hp j k hk
 local notation "I₀" => C.regularImmersion.ideal k
-local notation "J" => RingHom.ker (iσ.stalkMap xj).hom
+local notation "J" => RingHom.ker ((iσ).stalkMap xj).hom
 
 /-- The recorded list basis, with only the recorded length cast, is literally
 the class of the corresponding original regular equation. -/
 theorem actualRRFrozenOriginalConormalBasis_apply (v : Fin C.codimension) :
     C.regularImmersion.conormalBasis k v =
-      I₀.toCotangent ⟨f₀ v, by
+      (I₀).toCotangent ⟨f₀ v, by
         rw [← C.regularImmersion.generates k]
         exact Ideal.subset_span (List.mem_toFinset.mpr (List.get_mem _ _))⟩ := by
   dsimp only [RegularImmersionAtlas.conormalBasis,listConormalBasis,
@@ -86,7 +86,7 @@ theorem actualRRFrozenOriginalConormalBasis_apply (v : Fin C.codimension) :
 
 /-- The original ideal maps into the ACTUAL closed-embedding stalk kernel.
 This follows from the two already fixed ordered equation families. -/
-theorem actualRRFrozenOriginalIdeal_stalk_le : I₀ ≤ J.comap φ := by
+theorem actualRRFrozenOriginalIdeal_stalk_le : I₀ ≤ (J).comap φ := by
   have hI : I₀ = familyIdeal f₀ := by
     rw [← C.regularImmersion.generates k, familyIdeal,
       ← actualRRFrozenOriginalAtlasEquationsAt_list C hregular hdim w p hp j k hk,
@@ -101,23 +101,23 @@ theorem actualRRFrozenOriginalIdeal_stalk_le : I₀ ≤ J.comap φ := by
 /-- Canonical conormal map of the actual original ideal into the actual
 stalk ideal. The action is induced by φ, not by an Ab-valued stalk iso. -/
 def actualRRFrozenOriginalConormalMap :
-    letI : Algebra Γ(P₀,U) B := φ.toAlgebra
-    I₀.Cotangent →ₗ[Γ(P₀,U)] J.Cotangent := by
-  letI : Algebra Γ(P₀,U) B := φ.toAlgebra
+    letI : Algebra Γ(P₀,U) B := (φ).toAlgebra
+    (I₀).Cotangent →ₗ[Γ(P₀,U)] (J).Cotangent := by
+  letI : Algebra Γ(P₀,U) B := (φ).toAlgebra
   exact Ideal.mapCotangent I₀ J (IsScalarTower.toAlgHom Γ(P₀,U) Γ(P₀,U) B)
     (actualRRFrozenOriginalIdeal_stalk_le C hregular hdim w p hp j k hk)
 
 /-- Exact original equation-generator readback, before ANY differential or
 normal determinant is taken. -/
 theorem actualRRFrozenOriginalConormalMap_basis (v : Fin C.codimension) :
-    letI : Algebra Γ(P₀,U) B := φ.toAlgebra
+    letI : Algebra Γ(P₀,U) B := (φ).toAlgebra
     actualRRFrozenOriginalConormalMap C hregular hdim w p hp j k hk
       (C.regularImmersion.conormalBasis k v) =
-        J.toCotangent ⟨f v, by
+        (J).toCotangent ⟨f v, by
           rw [← actualRRFrozenOriginalStalkEquationsAt_ideal
             C hregular hdim w p hp j k hk]
           exact Ideal.subset_span ⟨v,rfl⟩⟩ := by
-  letI : Algebra Γ(P₀,U) B := φ.toAlgebra
+  letI : Algebra Γ(P₀,U) B := (φ).toAlgebra
   rw [actualRRFrozenOriginalConormalBasis_apply,
     actualRRFrozenOriginalConormalMap,Ideal.mapCotangent_toCotangent]
   rfl

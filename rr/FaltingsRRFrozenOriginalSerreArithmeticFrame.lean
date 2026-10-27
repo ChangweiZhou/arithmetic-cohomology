@@ -74,7 +74,7 @@ variable
   (p : (greenResidueLines% actualRRPrime) (C.toProjectiveFlatRelativeCurve))
   (hp : (C.f p.1).asIdeal = ⊥)
 local notation "E" => (greenResidueLines% actualRRHorizontalCartier) C₀ hregular hdim p hp
-local instance : IsIntegral E.D := (greenResidueLines% actualRRPrimeClosure_isIntegral) C₀ p
+local instance : IsIntegral (E).D := (greenResidueLines% actualRRPrimeClosure_isIntegral) C₀ p
 local notation "I" => (greenResidueLines% actualRRPrimeNegative) C₀ p
 local notation "Pp" => (greenResidueLines% actualRRPrimePositive) C₀ hregular hdim p
 local notation "hPp" => (greenResidueLines% actualRRPrimePositive_locallyRankOne) C₀ hregular hdim p
@@ -108,7 +108,7 @@ variable (W : (complexFibre (C.toProjectiveFlatRelativeCurve) w.embedding).Opens
   (hqW : Set.range (q[j]).val ⊆ (W : Set (complexFibre (C.toProjectiveFlatRelativeCurve) w.embedding)))
 
 
-local notation "B" => Pσ.presheaf.stalk (iσ xj)
+local notation "B" => (Pσ).presheaf.stalk (iσ xj)
 local notation "f" => actualRRFrozenOriginalStalkEquationsAt C hregular hdim w p hp j k hk
 local notation "t" => actualRRFrozenGreenAmbientStalkLift
   C hregular hdim hSmooth w P A hConnected p hp j W hWG hqW
@@ -142,9 +142,9 @@ local notation "A[" hW "]" => actualRRFrozenPointEquationMatrixAt
 
 
 open CategoryTheory.Limits
-local notation "R" => Xσ.presheaf.stalk xj
-local notation "ρ" => (iσ.stalkMap xj).hom
-local instance : Algebra B R := ρ.toAlgebra
+local notation "R" => (Xσ).presheaf.stalk xj
+local notation "ρ" => ((iσ).stalkMap xj).hom
+local instance : Algebra B R := (ρ).toAlgebra
 local notation "Res" => ModuleCat.restrictScalars ρ
 local notation "J" => RingHom.ker ρ
 local notation "hf" => actualRRFrozenOriginalStalkEquationsAt_regular
@@ -167,8 +167,8 @@ local notation "qπ" => (q[j]).val ≫ complexFibreι C₀ w.embedding
 local notation "N" => arithmeticNormalDeterminant C
 local notation "O" => arithmeticAmbientCanonical C
 local notation "ω" => omegaAdj C
-local notation "Iinv" => lineInverse (immersionIdealSheaf E.ι) E.cartier
-local notation "SI" => arithmeticSerreTarget C (immersionIdealSheaf E.ι) E.cartier
+local notation "Iinv" => lineInverse (immersionIdealSheaf (E).ι) (E).cartier
+local notation "SI" => arithmeticSerreTarget C (immersionIdealSheaf (E).ι) (E).cartier
 local notation "Fibre[" M "]" => GeometricComplexPointFibre (complexLine C₀ w.embedding M) (q[j]).val
 
 
@@ -211,7 +211,7 @@ private theorem frozenArithmeticFactorPoint_comp (M : C.X.Modules)
         ((complexFibreι C₀ w.embedding) ⁻¹ᵁ U) hU
         (((Scheme.Modules.pullbackPushforwardAdjunction
           (complexFibreι C₀ w.embedding)).unit.app M).app U a) := by
-  have h := congrArg (fun f => f.app U a)
+  have h := congrArg (fun f => (f).app U a)
     (originalPullbackComp_unit (q[j]).val (complexFibreι C₀ w.embedding) M)
   have hn := ConcreteCategory.congr_hom
     ((Scheme.Modules.Hom.mapPresheaf
@@ -222,7 +222,7 @@ private theorem frozenArithmeticFactorPoint_comp (M : C.X.Modules)
     Scheme.Modules.Hom.comp_app,ModuleCat.comp_apply,
     Scheme.Modules.pushforward_map_app,Scheme.Modules.pushforwardComp_hom_app_app,
     ModuleCat.id_apply] using hn.trans (congrArg
-      (((Q.obj ((PB).obj M)).presheaf.map (homOfLE hU).op)) h)
+      ((((Q).obj ((PB).obj M)).presheaf.map (homOfLE hU).op)) h)
 
 /-- Original pure tensor section under precisely the existing arithmetic
 point tensor comparison. All auxiliary scalar frames cancel. -/
@@ -260,29 +260,29 @@ private theorem frozenArithmeticFactorPoint_tensor (M N' : C.X.Modules)
 original Serre frame, then its genuine point pullback. -/
 def actualRRFrozenArithmeticInversePoint : Fibre[Iinv] :=
   frozenArithmeticFactorPoint C hregular hdim w p hp j Iinv CA hCA
-    (((serreTargetInverseCoordinates C I E.cartier d.index).e CA d.preimage_le).symm 1)
+    (((serreTargetInverseCoordinates C I (E).cartier (d).index).e CA (d).preimage_le).symm 1)
 
 /-- The normal/ambient factors in the refined Serre neighbourhood are the
 restrictions of the ORIGINAL k/i0 factors used by OmegaPoint. -/
 private theorem frozenArithmeticOmegaPoint :
     frozenArithmeticFactorPoint C hregular hdim w p hp j ω CA hCA
       (sheafTensorSection N O CA
-        ((((serreTargetNormalCoordinates C I E.cartier d.index).e CA d.preimage_le).symm 1) ⊗ₜ[Γ(C.X,CA)]
-          (((serreTargetAmbientCoordinates C I E.cartier d.index).e CA d.preimage_le).symm 1))) =
+        ((((serreTargetNormalCoordinates C I (E).cartier (d).index).e CA (d).preimage_le).symm 1) ⊗ₜ[Γ(C.X,CA)]
+          (((serreTargetAmbientCoordinates C I (E).cartier (d).index).e CA (d).preimage_le).symm 1))) =
     actualRRFrozenSerreOriginalOmegaPoint C hregular hdim w p hp j k hk := by
   have hAV : CA ≤ V := by
     intro z hz
-    exact ⟨d.equations hz,d.omega hz⟩
+    exact ⟨(d).equations hz,(d).omega hz⟩
   have hn := ModuleTrivialOn.symm_res (normalCoordinates C (k,i₀)) V CA le_rfl hAV 1
   have ho := ModuleTrivialOn.symm_res (ambientCoordinates C (k,i₀)) V CA le_rfl hAV 1
   have hi := actualRRFrozenOriginalSerreAffineFrame_index C hregular hdim w p hp j k hk
   simp only [map_one] at hn ho
   change frozenArithmeticFactorPoint C hregular hdim w p hp j ω CA hCA _ = _
-  rw [show ((serreTargetNormalCoordinates C I E.cartier d.index).e CA d.preimage_le).symm 1 =
+  rw [show ((serreTargetNormalCoordinates C I (E).cartier (d).index).e CA (d).preimage_le).symm 1 =
       moduleRes N hAV (((normalCoordinates C (k,i₀)).e V le_rfl).symm 1) by
         simpa only [hi,serreTargetNormalCoordinates,normalCoordinates,serreChartCoordinates,
           ModuleTrivialOn.mono] using hn.symm]
-  rw [show ((serreTargetAmbientCoordinates C I E.cartier d.index).e CA d.preimage_le).symm 1 =
+  rw [show ((serreTargetAmbientCoordinates C I (E).cartier (d).index).e CA (d).preimage_le).symm 1 =
       moduleRes O hAV (((ambientCoordinates C (k,i₀)).e V le_rfl).symm 1) by
         simpa only [hi,serreTargetAmbientCoordinates,serreTargetAmbientFrame,
           ambientCoordinates,ModuleTrivialOn.mono] using ho.symm]
@@ -297,12 +297,12 @@ coefficient has yet been substituted in this equation. -/
 theorem actualRRFrozenOriginalSerreAffinePointFrame_tensor :
     (greenResidueTensor% actualRRArithmeticTensorFibreEquiv)
       C₀ w.embedding (q[j]) ω Iinv (omegaAdj_locallyRankOne C)
-      (lineInverse_locallyRankOne I E.cartier) eOm eIn
+      (lineInverse_locallyRankOne I (E).cartier) eOm eIn
       (actualRRFrozenOriginalSerreAffinePointFrame C hregular hdim w p hp j k hk) =
     actualRRFrozenSerreOriginalOmegaPoint C hregular hdim w p hp j k hk ⊗ₜ[ℂ]
       actualRRFrozenArithmeticInversePoint C hregular hdim w p hp j k hk := by
-  have htr := serreTargetTripleSection_generators C I E.cartier d.index CA d.preimage_le
-    (((serreTargetCoordinates C I E.cartier d.index).e CA d.preimage_le).symm 1)
+  have htr := serreTargetTripleSection_generators C I (E).cartier (d).index CA (d).preimage_le
+    (((serreTargetCoordinates C I (E).cartier (d).index).e CA (d).preimage_le).symm 1)
   rw [LinearEquiv.apply_symm_apply] at htr
   change _ (frozenArithmeticFactorPoint C hregular hdim w p hp j SI CA hCA _) = _
   rw [← htr,serreTargetTripleSection,frozenArithmeticFactorPoint_tensor,
@@ -315,7 +315,7 @@ local macro "arithStalk%" n:ident : term =>
 local macro "arithBase%" n:ident : term =>
   return Lean.mkIdent (Lean.mkPrivateNameCore `FaltingsRRFrozenOriginalSerreBaseChange
     (`ArithCoh.Faltings.RiemannRochConstruction ++ n.getId.eraseMacroScopes))
-local notation "sR" => Xσ.fromSpecStalk xj
+local notation "sR" => (Xσ).fromSpecStalk xj
 local notation "εR" => Scheme.stalkClosedPointTo (q[j]).val
 local notation "rR" => Spec.map εR
 local notation "ΓR" => moduleSpecΓFunctor (R := R)
@@ -327,58 +327,58 @@ local notation "eA" => actualRRFrozenTransportedArithmeticSourceFrame C hregular
 local notation "eGreen" => actualRRFrozenCorrectionSourceFrame
   C hregular hdim hSmooth w P A hConnected p hp j k hk W hWG hqW hW
 local notation "ψ" => actualRRFrozenOriginalSerreAffineStalkMap C hregular hdim w p hp j k hk
-local notation "GI" => arithmeticSerrePushforward C₀ I E.cartier
+local notation "GI" => arithmeticSerrePushforward C₀ I (E).cartier
 local notation "U₀" => (frozenConeData% originalPointArithmeticChart) C E w.embedding j₀
 local notation "ι₀" => (frozenConeData% originalPointAffineScalar) C E w.embedding j₀
 local notation "θ" => actualRRFrozenPointChartStalkMap C hregular hdim w p hp j
 
 /-- Canonical scalar of the actual old-curve quotient at the SAME point. -/
 def actualRRFrozenSerreSourcePointScalar : B ⧸ J →+* ℂ :=
-  εR.hom.comp (ρ.quotientKerEquivOfSurjective (iσ.stalkMap_surjective xj)).toRingHom
+  (εR).hom.comp ((ρ).quotientKerEquivOfSurjective ((iσ).stalkMap_surjective xj)).toRingHom
 
 /-- Exact Data36 source coefficients, before any arithmetic or Green frame,
 now in genuine curve-stalk pullback sections. -/
 private def frozenArithmeticSourceStalkIso :
-    S.X₁ ≅ Res.obj (ΓR.obj (PBs.obj ((PB).obj I))) := by
+    (S).X₁ ≅ (Res).obj ((ΓR).obj ((PBs).obj ((PB).obj I))) := by
   simpa only [frozenConeData% originalPointAmbientStalk,
     frozenConeData% originalAmbientPoint,frozenConeData% originalPoint,
     actualRRFrozenOriginalPointIndex_point,Scheme.Hom.comp_apply] using
     (frozenConeData% originalPointStalkGeometricSectionsIso) C E w.embedding j₀ GI ≪≫
       ArithCoh.Faltings.RRPointOriginalApplication.originalPointStalkCoefficientComparison
-        C E w.embedding j₀ I E.cartier
+        C E w.embedding j₀ I (E).cartier
 
 /-- The original coefficient's genuine point image. Both source scalars
 and both curve pullbacks are actual maps, not a frame-defined replacement. -/
-def actualRRFrozenSerreSourcePoint (z : S.X₁) : Fibre[I] :=
+def actualRRFrozenSerreSourcePoint (z : (S).X₁) : Fibre[I] :=
   actualRRFrozenStalkPointTransport C hregular hdim w p hp j ((PB).obj I)
-    (canonicalPullbackSection rR (PBs.obj ((PB).obj I)) ⊤ (by simp)
+    (canonicalPullbackSection rR ((PBs).obj ((PB).obj I)) ⊤ (by simp)
       ((frozenArithmeticSourceStalkIso C hregular hdim w p hp j).hom z))
 
-private theorem frozenArithmeticSourcePoint_add (z z' : S.X₁) :
+private theorem frozenArithmeticSourcePoint_add (z z' : (S).X₁) :
     actualRRFrozenSerreSourcePoint C hregular hdim w p hp j (z+z') =
       actualRRFrozenSerreSourcePoint C hregular hdim w p hp j z +
       actualRRFrozenSerreSourcePoint C hregular hdim w p hp j z' := by
   simp only [actualRRFrozenSerreSourcePoint,map_add,canonicalPullbackSection_add]
 
-private theorem frozenArithmeticSourcePoint_smul (a : B) (z : S.X₁) :
+private theorem frozenArithmeticSourcePoint_smul (a : B) (z : (S).X₁) :
     actualRRFrozenSerreSourcePoint C hregular hdim w p hp j (a • z) =
       εB a • actualRRFrozenSerreSourcePoint C hregular hdim w p hp j z := by
   have hpoint := ConcreteCategory.congr_hom
     (Scheme.stalkClosedPointTo_comp (q[j]).val iσ) a
   have hscalar : canonicalSectionScalarMap rR ⊤ (by simp)
       ((Scheme.ΓSpecIso R).inv (ρ a)) = εB a := by
-    change (rR.appTop ≫ (Scheme.ΓSpecIso (CommRingCat.of ℂ)).hom)
+    change ((rR).appTop ≫ (Scheme.ΓSpecIso (CommRingCat.of ℂ)).hom)
       ((Scheme.ΓSpecIso R).inv (ρ a)) = εB a
     rw [Scheme.ΓSpecIso_naturality]
     simpa only [CommRingCat.comp_apply,Iso.inv_hom_id_apply] using hpoint
-  have hs := (canonicalPullbackSectionLinear rR (PBs.obj ((PB).obj I)) ⊤
+  have hs := (canonicalPullbackSectionLinear rR ((PBs).obj ((PB).obj I)) ⊤
     (by simp)).hom.map_smul ((Scheme.ΓSpecIso R).inv (ρ a))
       ((frozenArithmeticSourceStalkIso C hregular hdim w p hp j).hom z)
   rw [hscalar] at hs
   unfold actualRRFrozenSerreSourcePoint
   rw [map_smul]
   change actualRRFrozenStalkPointTransport C hregular hdim w p hp j ((PB).obj I)
-      (canonicalPullbackSection rR (PBs.obj ((PB).obj I)) ⊤ (by simp)
+      (canonicalPullbackSection rR ((PBs).obj ((PB).obj I)) ⊤ (by simp)
         ((ρ a) • ((frozenArithmeticSourceStalkIso C hregular hdim w p hp j).hom z))) = _
   rw [Scheme.Modules.smul_Spec_def]
   simpa only [canonicalPullbackSectionLinear,ModuleCat.ofHom_hom,
@@ -399,7 +399,7 @@ private theorem frozenArithmeticSourcePoint_original (v : Γ(GI,U₀)) :
             (frozenConeData% originalPointArithmetic_mem) C E w.embedding j₀)
       (ArithCoh.ClosedImmersion.sectionsEquiv C.embedding I U₀ v) := by
   have hpush := ArithCoh.Faltings.RRPointOriginalApplication.originalPointStalkCoefficientComparison_one_tmul
-    C E w.embedding j₀ I E.cartier
+    C E w.embedding j₀ I (E).cartier
       (ArithCoh.ClosedImmersion.sectionsEquiv C.embedding I U₀ v)
   have hunit := (frozenConeData% originalPointStalkGeometricSectionsIso_one_tmul)
     C E w.embedding j₀ GI v
@@ -408,13 +408,13 @@ private theorem frozenArithmeticSourcePoint_original (v : Γ(GI,U₀)) :
   rw [hunit]
   have hpush' :
       (ArithCoh.Faltings.RRPointOriginalApplication.originalPointStalkCoefficientComparison
-        C E w.embedding j₀ I E.cartier).hom
+        C E w.embedding j₀ I (E).cartier).hom
         (affinePullbackSectionsUnit
           (CommRingCat.ofHom ((frozenConeData% originalPointCombinedStalkScalar) C E w.embedding j₀))
-          (GI.restrict ((frozenConeData% originalPointArithmeticChartAffine) C E w.embedding j₀).fromSpec)
+          ((GI).restrict ((frozenConeData% originalPointArithmeticChartAffine) C E w.embedding j₀).fromSpec)
           ((affineOpenSectionsIso GI U₀
             ((frozenConeData% originalPointArithmeticChartAffine) C E w.embedding j₀)).inv v)) =
-      ((arithStalk% originalPointCurveStalkSectionsTensorIso) C E w.embedding j₀ I E.cartier).hom
+      ((arithStalk% originalPointCurveStalkSectionsTensorIso) C E w.embedding j₀ I (E).cartier).hom
         ((1:R) ⊗ₜ (ArithCoh.ClosedImmersion.sectionsEquiv C.embedding I U₀ v)) := by
     simpa only [arithStalk% originalPointAmbientStalkSectionsTensorIso,
       Iso.trans_hom,Functor.mapIso_hom,ModuleCat.comp_apply,
@@ -445,18 +445,18 @@ private theorem frozenArithmeticInversePoint_section_evaluation (z : Γ(I,CA)) :
       (frozenArithmeticFactorPoint C hregular hdim w p hp j I CA hCA z ⊗ₜ[ℂ]
        actualRRFrozenArithmeticInversePoint C hregular hdim w p hp j k hk) =
     canonicalSectionScalarMap qπ CA hCA
-      ((lineInverseOriginalCoordinates I E.cartier d.index.2.2).e CA d.line z) := by
+      ((lineInverseOriginalCoordinates I (E).cartier (d).index.2.2).e CA (d).line z) := by
   have ht := frozenArithmeticFactorPoint_tensor C hregular hdim w p hp j
-    I Iinv E.cartier (lineInverse_locallyRankOne I E.cartier)
+    I Iinv (E).cartier (lineInverse_locallyRankOne I (E).cartier)
     (dI[q[j]]).coordinate eIn CA hCA z
-    (((serreTargetInverseCoordinates C I E.cartier d.index).e CA d.preimage_le).symm 1)
+    (((serreTargetInverseCoordinates C I (E).cartier (d).index).e CA (d).preimage_le).symm 1)
   rw [actualRRFrozenArithmeticInversePoint,← ht]
   simp only [actualRRFrozenSerreInversePointEvaluation,LinearEquiv.trans_apply,
     LinearEquiv.symm_apply_apply,Iso.toLinearEquiv_apply]
-  have hn := pullbackUnit_naturality qπ (lineInverseEvaluation I E.cartier).hom CA
+  have hn := pullbackUnit_naturality qπ (lineInverseEvaluation I (E).cartier).hom CA
     (sheafTensorSection I Iinv CA
       (z ⊗ₜ[Γ(C.X,CA)]
-        (((serreTargetInverseCoordinates C I E.cartier d.index).e CA d.preimage_le).symm 1)))
+        (((serreTargetInverseCoordinates C I (E).cartier (d).index).e CA (d).preimage_le).symm 1)))
   rw [lineInverseEvaluation_section,lineInverseSectionPairing_coordinates] at hn
   simp only [serreTargetInverseCoordinates,serreChartCoordinates,ModuleTrivialOn.mono,
     LinearEquiv.apply_symm_apply,mul_one] at hn
@@ -483,7 +483,7 @@ private theorem frozenSerreAffineQuotient_point
         (actualRRFrozenOriginalSerreAffineStalkMap_ideal_le_comap
           C hregular hdim w p hp j k hk) a) =
     canonicalSectionScalarMap qπ CA hCA
-      (affineQuotientEquiv (C.embedding.app VA) (C.embedding.app_surjective VA d.affine) a) := by
+      (affineQuotientEquiv (C.embedding.app VA) (C.embedding.app_surjective VA (d).affine) a) := by
   obtain ⟨a,rfl⟩ := Ideal.Quotient.mk_surjective a
   rw [affineQuotientCoeffMap_mk,frozenSerreSourcePointScalar_mk,
     RingHom.quotientKerEquivOfSurjective_apply_mk]
@@ -503,12 +503,12 @@ private theorem frozenSerreAffineQuotient_point
 
 private theorem frozenArithmeticCoordinate_original (v : Γ(GI,U₀)) :
     actualRRFrozenSerreSourcePointScalar C hregular hdim w p hp j
-      (eA.hom ((1:B) ⊗ₜ[_,θ]
+      ((eA).hom ((1:B) ⊗ₜ[_,θ]
         ((1:((frozenConeData% originalPointAffineRing) C)) ⊗ₜ[_,ι₀] v))) =
     canonicalSectionScalarMap qπ CA hCA
-      ((lineInverseOriginalCoordinates I E.cartier d.index.2.2).e CA d.line
+      ((lineInverseOriginalCoordinates I (E).cartier (d).index.2.2).e CA (d).line
         (ArithCoh.ClosedImmersion.sectionsEquiv C.embedding I VA
-          (GI.presheaf.map (homOfLE
+          ((GI).presheaf.map (homOfLE
             (actualRRFrozenOriginalSerreAffineOpen_le_originalChart
               C hregular hdim w p hp j k hk)).op v))) := by
   have hr := actualRRFrozenOriginalSerreSectionsBaseChange_restrict
@@ -526,12 +526,12 @@ private theorem frozenArithmeticCoordinate_original (v : Γ(GI,U₀)) :
 coefficient equals its actual transported arithmetic coordinate at the point.
 The proof uses U0 pure tensors, δM's original restriction identity and the
 literal lineInverseSectionPairing. It is not extrapolation from one unit. -/
-theorem actualRRFrozenArithmeticInversePoint_source_evaluation (z : S.X₁) :
+theorem actualRRFrozenArithmeticInversePoint_source_evaluation (z : (S).X₁) :
     actualRRFrozenSerreInversePointEvaluation
       C hregular hdim hSmooth w P A hConnected p hp j
       (actualRRFrozenSerreSourcePoint C hregular hdim w p hp j z ⊗ₜ[ℂ]
        actualRRFrozenArithmeticInversePoint C hregular hdim w p hp j k hk) =
-    actualRRFrozenSerreSourcePointScalar C hregular hdim w p hp j (eA.hom z) := by
+    actualRRFrozenSerreSourcePointScalar C hregular hdim w p hp j ((eA).hom z) := by
   have hunit (v : Γ(GI,U₀)) :
       actualRRFrozenSerreInversePointEvaluation
         C hregular hdim hSmooth w P A hConnected p hp j
@@ -539,7 +539,7 @@ theorem actualRRFrozenArithmeticInversePoint_source_evaluation (z : S.X₁) :
           ((1:B) ⊗ₜ[_,θ] ((1:((frozenConeData% originalPointAffineRing) C)) ⊗ₜ[_,ι₀] v)) ⊗ₜ[ℂ]
           actualRRFrozenArithmeticInversePoint C hregular hdim w p hp j k hk) =
       actualRRFrozenSerreSourcePointScalar C hregular hdim w p hp j
-        (eA.hom ((1:B) ⊗ₜ[_,θ]
+        ((eA).hom ((1:B) ⊗ₜ[_,θ]
           ((1:((frozenConeData% originalPointAffineRing) C)) ⊗ₜ[_,ι₀] v))) := by
     rw [frozenArithmeticSourcePoint_original,frozenArithmeticCoordinate_original]
     have hres := geometricComplexPointSection_restrict I qπ
@@ -593,18 +593,18 @@ local notation "eU" => arithCartier% frozenCartierSpecUnitIso C hregular hdim w 
 /-- Coefficient readback of the actual Spec(stalk) frame at the point, for
 EVERY stalk-pullback section. It is the original unit square for Spec.map εR. -/
 private theorem frozenGreenStalkPoint_coordinate
-    (z : ΓR.obj (PBs.obj Jp.toModules)) :
+    (z : (ΓR).obj ((PBs).obj (Jp).toModules)) :
     actualRRFrozenSerreIdealStalkPointFrame
       C hregular hdim hSmooth w P A hConnected p hp j W hWG hqW hW
-      (actualRRFrozenStalkPointTransport C hregular hdim w p hp j Jp.toModules
-        (canonicalPullbackSection rR (PBs.obj Jp.toModules) ⊤ (by simp) z)) =
-      εR.hom (eU.hom ((ΓR.map eFrozen.hom) z)) := by
-  have hn := pullbackUnit_naturality rR eFrozen.hom ⊤ z
-  have hu := congrArg (fun f => f.app ⊤ ((ΓR.map eFrozen.hom) z))
+      (actualRRFrozenStalkPointTransport C hregular hdim w p hp j (Jp).toModules
+        (canonicalPullbackSection rR ((PBs).obj (Jp).toModules) ⊤ (by simp) z)) =
+      (εR).hom ((eU).hom (((ΓR).map (eFrozen).hom) z)) := by
+  have hn := pullbackUnit_naturality rR (eFrozen).hom ⊤ z
+  have hu := congrArg (fun f => (f).app ⊤ (((ΓR).map (eFrozen).hom) z))
     (SheafOfModules.pullbackPushforwardAdjunction_homEquiv_pullbackObjUnitToUnit
-      rR.toRingCatSheafHom)
+      (rR).toRingCatSheafHom)
   have hscalar := ConcreteCategory.congr_hom (Scheme.ΓSpecIso_naturality εR)
-    ((ΓR.map eFrozen.hom) z)
+    (((ΓR).map (eFrozen).hom) z)
   simp only [actualRRFrozenSerreIdealStalkPointFrame,
     actualRRFrozenStalkPointTransport,Iso.toLinearEquiv_apply,Iso.trans_hom,
     Functor.mapIso_hom,Functor.map_comp,ModuleCat.comp_apply,
@@ -616,33 +616,33 @@ private theorem frozenGreenStalkPoint_coordinate
     ((pullbackUnitIso rR).hom.app ⊤
       (((Scheme.Modules.pullbackPushforwardAdjunction rR).unit.app
         (SheafOfModules.unit (Spec R).ringCatSheaf)).app ⊤
-          ((ΓR.map eFrozen.hom) z))) = _
+          (((ΓR).map (eFrozen).hom) z))) = _
   rw [show (pullbackUnitIso rR).hom.app ⊤
       (((Scheme.Modules.pullbackPushforwardAdjunction rR).unit.app
         (SheafOfModules.unit (Spec R).ringCatSheaf)).app ⊤
-          ((ΓR.map eFrozen.hom) z)) = rR.appTop ((ΓR.map eFrozen.hom) z) from hu]
+          (((ΓR).map (eFrozen).hom) z)) = (rR).appTop (((ΓR).map (eFrozen).hom) z) from hu]
   simpa only [geometricComplexUnitFibreIso_hom_apply,
     arithCartier% frozenCartierSpecUnitIso,CommRingCat.comp_apply] using hscalar
 
 /-- eGreen inverse(1) is sent to the genuine pulled-back frozen ideal
 point, not merely to a vector with the same scalar inclusion. -/
 theorem actualRRFrozenSerreSourcePoint_green :
-    actualRRFrozenSerreSourcePoint C hregular hdim w p hp j (eGreen.inv 1) =
+    actualRRFrozenSerreSourcePoint C hregular hdim w p hp j ((eGreen).inv 1) =
     actualRRFrozenSerreIdealPointGenerator
       C hregular hdim hSmooth w P A hConnected p hp j W hWG hqW hW := by
   have hcoeff : (actualRRFrozenCartierIdealCoefficientFrame
       C hregular hdim hSmooth w P A hConnected p hp j W hWG hqW hW).hom
-        (eGreen.inv 1) = 1 := by
+        ((eGreen).inv 1) = 1 := by
     have h := arithRow% frozenCartierOldFrame_quotient
       C hregular hdim w p hp j k hk (1 : B ⧸ J)
     simpa only [actualRRFrozenCorrectionSourceFrame,
       actualRRFrozenCartierFirstEquationFrame,Iso.trans_inv,Iso.symm_inv,
       ModuleCat.comp_apply,Iso.inv_hom_id_apply,map_one] using h
-  have hcoeff' : eU.hom
-      ((ΓR.map eFrozen.hom)
-        ((ΓR.map eS.hom)
+  have hcoeff' : (eU).hom
+      (((ΓR).map (eFrozen).hom)
+        (((ΓR).map (eS).hom)
           ((frozenArithmeticSourceStalkIso C hregular hdim w p hp j).hom
-            (eGreen.inv 1)))) = 1 := by
+            ((eGreen).inv 1)))) = 1 := by
     simpa only [actualRRFrozenCartierIdealCoefficientFrame,
       actualRRCanonicalSelectedAmbientIdealCoefficientIso,
       arithSelected% actualRRSelectedIdealAtOriginalPoint,
@@ -658,17 +658,17 @@ theorem actualRRFrozenSerreSourcePoint_green :
   simp only [actualRRFrozenSerreIdealPointGenerator,LinearEquiv.apply_symm_apply]
   unfold actualRRFrozenSerreSourcePoint
   rw [← actualRRFrozenSelectedIdealStalkPoint_natural]
-  have hn := pullbackUnit_naturality rR eS.hom ⊤
-    ((frozenArithmeticSourceStalkIso C hregular hdim w p hp j).hom (eGreen.inv 1))
+  have hn := pullbackUnit_naturality rR (eS).hom ⊤
+    ((frozenArithmeticSourceStalkIso C hregular hdim w p hp j).hom ((eGreen).inv 1))
   simp only [canonicalPullbackSection,Scheme.Hom.preimage_top,
     homOfLE_refl,Functor.map_id,ModuleCat.id_apply] at hn ⊢
   rw [hn]
   change actualRRFrozenSerreIdealStalkPointFrame
       C hregular hdim hSmooth w P A hConnected p hp j W hWG hqW hW
-      (actualRRFrozenStalkPointTransport C hregular hdim w p hp j Jp.toModules
-        (canonicalPullbackSection rR (PBs.obj Jp.toModules) ⊤ (by simp)
-          ((ΓR.map eS.hom)
-            ((frozenArithmeticSourceStalkIso C hregular hdim w p hp j).hom (eGreen.inv 1))))) = 1
+      (actualRRFrozenStalkPointTransport C hregular hdim w p hp j (Jp).toModules
+        (canonicalPullbackSection rR ((PBs).obj (Jp).toModules) ⊤ (by simp)
+          (((ΓR).map (eS).hom)
+            ((frozenArithmeticSourceStalkIso C hregular hdim w p hp j).hom ((eGreen).inv 1))))) = 1
   rw [frozenGreenStalkPoint_coordinate,hcoeff',map_one]
 
 /-- The actual arithmetic inverse frame evaluates on the SAME frozen
@@ -728,7 +728,7 @@ theorem actualRRFrozenOriginalSerreAffinePointFrame_eq_green :
         C hregular hdim hSmooth w P A hConnected p hp j k hk := by
   apply ((greenResidueTensor% actualRRArithmeticTensorFibreEquiv)
     C₀ w.embedding (q[j]) ω Iinv (omegaAdj_locallyRankOne C)
-    (lineInverse_locallyRankOne I E.cartier) eOm eIn).injective
+    (lineInverse_locallyRankOne I (E).cartier) eOm eIn).injective
   rw [actualRRFrozenOriginalSerreAffinePointFrame_tensor,
     actualRRFrozenArithmeticInversePoint_eq_sourceScalar]
   simp only [actualRRFrozenSerreOriginalPointFrame,map_smul,

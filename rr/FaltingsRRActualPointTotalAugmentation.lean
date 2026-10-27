@@ -53,7 +53,7 @@ private theorem originalPointTotal_rank_zero :
     letI : Algebra K ℂ := σ.toAlgebra
     letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
     letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
-    P.rank 0 = 1 := by
+    (P).rank 0 = 1 := by
   letI : Algebra K ℂ := σ.toAlgebra
   letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
   letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
@@ -72,7 +72,7 @@ def originalPointTotalUnit :
     letI : Algebra K ℂ := σ.toAlgebra
     letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
     letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
-    T.X 0 := by
+    (T).X 0 := by
   letI : Algebra K ℂ := σ.toAlgebra
   letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
   letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
@@ -100,7 +100,7 @@ private theorem originalPointTotalUnit_closed :
     letI : Algebra K ℂ := σ.toAlgebra
     letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
     letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
-    T.D 0 (originalPointTotalUnit C E σ k).val = 0 := by
+    (T).D 0 (originalPointTotalUnit C E σ k).val = 0 := by
   letI : Algebra K ℂ := σ.toAlgebra
   letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
   letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
@@ -111,7 +111,7 @@ private theorem originalPointTotalUnit_closed :
   · by_cases hj : j = 0
     · subst j
       have hl0 : l = 0 := by
-        have hlt : l < P.rank 0 := hl
+        have hlt : l < (P).rank 0 := hl
         rw [originalPointTotal_rank_zero C E σ k] at hlt
         omega
       subst l
@@ -161,13 +161,13 @@ private theorem originalPointTotal_negative_column
 /-- Remove exactly the lowest remaining original Koszul column. The
 sign is the actual primal vertical sign, not a changed total convention. -/
 private theorem originalPointTotal_remove_column (m : ℕ) (hmN : m+1 ≤ N)
-    (z : T.X 0) (hz : T.D 0 z.val = 0)
+    (z : (T).X 0) (hz : (T).D 0 z.val = 0)
     (hlow : ∀ j l, j < -((m+1 : ℕ) : ℤ) → z.val j l = 0) :
     letI : Algebra K ℂ := σ.toAlgebra
     letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
     letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
-    ∃ b : T.X (-1),
-      ∀ j l, j < -(m : ℤ) → (z.val - T.D (-1) b.val) j l = 0 := by
+    ∃ b : (T).X (-1),
+      ∀ j l, j < -(m : ℤ) → (z.val - (T).D (-1) b.val) j l = 0 := by
   letI : Algebra K ℂ := σ.toAlgebra
   letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
   letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
@@ -185,7 +185,7 @@ private theorem originalPointTotal_remove_column (m : ℕ) (hmN : m+1 ≤ N)
     simpa only [smul_smul,negOnePow_mul_self_zsmul,smul_zero] using hh
   let bval : Amb ℂ N := fun j l => if j = j₀ then
     (j₀.negOnePow : ℤ) • homotopy (z.val j₀ l) else 0
-  have hb : bval ∈ T.X (-1) := by
+  have hb : bval ∈ (T).X (-1) := by
     intro j l
     constructor
     · intro hl
@@ -225,17 +225,17 @@ private theorem originalPointTotal_remove_column (m : ℕ) (hmN : m+1 ≤ N)
 
 /-- Every degree-zero cycle has its actual negative columns removed by an
 explicit finite sum of Laurent boundaries. No cohomology-rank argument. -/
-private theorem originalPointTotal_remove_negative (z : T.X 0) (hz : T.D 0 z.val = 0) :
+private theorem originalPointTotal_remove_negative (z : (T).X 0) (hz : (T).D 0 z.val = 0) :
     letI : Algebra K ℂ := σ.toAlgebra
     letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
     letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
-    ∃ b : T.X (-1), ∀ j l, j < 0 → (z.val - T.D (-1) b.val) j l = 0 := by
+    ∃ b : (T).X (-1), ∀ j l, j < 0 → (z.val - (T).D (-1) b.val) j l = 0 := by
   letI : Algebra K ℂ := σ.toAlgebra
   letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
   letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
-  have step : ∀ m : ℕ, m ≤ N → ∀ x : T.X 0, T.D 0 x.val = 0 →
+  have step : ∀ m : ℕ, m ≤ N → ∀ x : (T).X 0, (T).D 0 x.val = 0 →
       (∀ j l, j < -(m : ℤ) → x.val j l = 0) →
-      ∃ b : T.X (-1), ∀ j l, j < 0 → (x.val - T.D (-1) b.val) j l = 0 := by
+      ∃ b : (T).X (-1), ∀ j l, j < 0 → (x.val - (T).D (-1) b.val) j l = 0 := by
     intro m
     induction m with
     | zero =>
@@ -245,39 +245,39 @@ private theorem originalPointTotal_remove_negative (z : T.X 0) (hz : T.D 0 z.val
     | succ m ih =>
       intro hm x hx hlow
       obtain ⟨b,hb⟩ := originalPointTotal_remove_column C E σ k m hm x hx hlow
-      let x' : T.X 0 := ⟨x.val - T.D (-1) b.val,
-        sub_mem x.property (by simpa using T.D_mem (-1) b.val b.property)⟩
-      have hx' : T.D 0 x'.val = 0 := by
-        change T.D 0 (x.val-T.D (-1) b.val)=0
-        rw [map_sub,hx,show T.D 0 (T.D (-1) b.val)=0 from by
-          simpa using T.D_D (-1) b.val b.property,sub_self]
+      let x' : (T).X 0 := ⟨x.val - (T).D (-1) b.val,
+        sub_mem x.property (by simpa using (T).D_mem (-1) b.val b.property)⟩
+      have hx' : (T).D 0 x'.val = 0 := by
+        change (T).D 0 (x.val-(T).D (-1) b.val)=0
+        rw [map_sub,hx,show (T).D 0 ((T).D (-1) b.val)=0 from by
+          simpa using (T).D_D (-1) b.val b.property,sub_self]
       obtain ⟨c,hc⟩ := ih (by omega) x' hx' hb
       refine ⟨b+c, ?_⟩
       intro j l hj
       have h := hc j l hj
-      change ((x.val-T.D (-1) b.val)-T.D (-1) c.val) j l=0 at h
+      change ((x.val-(T).D (-1) b.val)-(T).D (-1) c.val) j l=0 at h
       simpa only [Submodule.coe_add,map_add,sub_add_eq_sub_sub] using h
   apply step N le_rfl z hz
   intro j l hj
   exact totTerm_eq_zero_of_outside P z.property j l (by simp only [mem_Icc]; omega)
 
 /-- The remaining zero column is a literal constant global unit. -/
-private theorem originalPointTotal_cycle_normal_form (z : T.X 0) (hz : T.D 0 z.val = 0) :
+private theorem originalPointTotal_cycle_normal_form (z : (T).X 0) (hz : (T).D 0 z.val = 0) :
     letI : Algebra K ℂ := σ.toAlgebra
     letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
     letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
-    ∃ (c : ℂ) (b : T.X (-1)),
-      z.val = c • (originalPointTotalUnit C E σ k).val + T.D (-1) b.val := by
+    ∃ (c : ℂ) (b : (T).X (-1)),
+      z.val = c • (originalPointTotalUnit C E σ k).val + (T).D (-1) b.val := by
   letI : Algebra K ℂ := σ.toAlgebra
   letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
   letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   obtain ⟨b,hb⟩ := originalPointTotal_remove_negative C E σ k z hz
-  let u : T.X 0 := ⟨z.val-T.D (-1) b.val,
-    sub_mem z.property (by simpa using T.D_mem (-1) b.val b.property)⟩
-  have hu : T.D 0 u.val=0 := by
-    change T.D 0 (z.val-T.D (-1) b.val)=0
-    rw [map_sub,hz,show T.D 0 (T.D (-1) b.val)=0 from by
-      simpa using T.D_D (-1) b.val b.property,sub_self]
+  let u : (T).X 0 := ⟨z.val-(T).D (-1) b.val,
+    sub_mem z.property (by simpa using (T).D_mem (-1) b.val b.property)⟩
+  have hu : (T).D 0 u.val=0 := by
+    change (T).D 0 (z.val-(T).D (-1) b.val)=0
+    rw [map_sub,hz,show (T).D 0 ((T).D (-1) b.val)=0 from by
+      simpa using (T).D_D (-1) b.val b.property,sub_self]
   have hslot : allSlots P 0 0 := by simp [allSlots,originalPointTotal_rank_zero C E σ k]
   have hq : u.val 0 0 ∈ laurentTerm ℂ N 0 0 := by
     simpa only [pointTotalData% originalPointEquationPolyData,sub_zero] using
@@ -337,16 +337,16 @@ private theorem originalPointTotal_cycle_normal_form (z : T.X 0) (hz : T.D 0 z.v
   exact sub_eq_iff_eq_add.mp he
 
 /-- The actual closed Laurent representative kills actual total boundaries. -/
-private theorem originalPointTotal_pairing_boundary (b : T.X (-1)) :
+private theorem originalPointTotal_pairing_boundary (b : (T).X (-1)) :
     letI : Algebra K ℂ := σ.toAlgebra
     letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
     letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
-    localTotPairing P (N : ℤ) y.val (T.D (-1) b.val)=0 := by
+    localTotPairing P (N : ℤ) (y).val ((T).D (-1) b.val)=0 := by
   letI : Algebra K ℂ := σ.toAlgebra
   letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
   letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
-  have h := localTotPairing_chain P (allSlots_ok P) (N : ℤ) y.val b.val
-    y.property (by simpa using b.property)
+  have h := localTotPairing_chain P (allSlots_ok P) (N : ℤ) (y).val b.val
+    (y).property (by simpa using b.property)
   rw [(pointTotalData% originalPointLaurentTerm_closed) C E σ k] at h
   simpa only [map_zero,LinearMap.zero_apply,sub_self,Int.negOnePow_zero,
     Units.val_one,one_smul,show (N:ℤ)-(N+1) = -1 by omega] using h.symm
@@ -355,7 +355,7 @@ private theorem originalPointTotal_pairing_unit :
     letI : Algebra K ℂ := σ.toAlgebra
     letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
     letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
-    localTotPairing P (N : ℤ) y.val (originalPointTotalUnit C E σ k).val = 1 := by
+    localTotPairing P (N : ℤ) (y).val (originalPointTotalUnit C E σ k).val = 1 := by
   letI : Algebra K ℂ := σ.toAlgebra
   letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
   letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
@@ -368,11 +368,11 @@ private theorem originalPointTotal_pairing_unit :
         ((pointTotalData% originalPointEquationIndex) C 0
           ⟨0,by simpa only [pointTotalData% originalPointEquationPolyData,if_pos le_rfl,
             neg_zero,Int.toNat_zero] using
-              (show 0<P.rank 0 by rw [originalPointTotal_rank_zero C E σ k]; omega)⟩) =
+              (show 0<(P).rank 0 by rw [originalPointTotal_rank_zero C E σ k]; omega)⟩) =
         (equationZeroEquiv ℂ N).symm 1 := by
       apply (equationZeroEquiv ℂ N).injective
       rw [(pointTotalData% originalPointRecursiveBasis_zero),LinearEquiv.apply_symm_apply]
-    have hy0 : y.val 0 0 Finset.univ=Finsupp.single (topExp N) 1 := by
+    have hy0 : (y).val 0 0 Finset.univ=Finsupp.single (topExp N) 1 := by
       change (pointTotalData% originalPointLaurentAmb) C E σ k 0 0 Finset.univ = _
       rw [pointTotalData% originalPointLaurentAmb,dif_pos]
       · rw [hb]
@@ -381,7 +381,7 @@ private theorem originalPointTotal_pairing_unit :
         · omega
         · simpa only [pointTotalData% originalPointEquationPolyData,if_pos le_rfl,
             neg_zero,Int.toNat_zero] using
-              (show 0<P.rank 0 by rw [originalPointTotal_rank_zero C E σ k]; omega)
+              (show 0<(P).rank 0 by rw [originalPointTotal_rank_zero C E σ k]; omega)
     have hpre : pre N 0 = {0} := by ext v; simp [pre,Fin.ext_iff]
     have hsuf : suf N 0 = Finset.univ := by ext v; simp [suf]
     rw [laurentPairing,hpre,hsuf,constC_singleton,hy0]
@@ -493,7 +493,7 @@ private theorem originalPointTotalLaurent_mem_range {n : ℤ}
 
 /-- The actual degree-zero point augmentation on the total. Its only
 component is K_0=O on the ORIGINAL containing chart. -/
-def originalPointTotalAugmentation : T.X 0 →+ ℂ where
+def originalPointTotalAugmentation : (T).X 0 →+ ℂ where
   toFun z := originalPointTotalLaurentEvaluation C E σ k
     ⟨toLaurentAlg (z.val 0 0 {i₀}),
       originalPointTotalLaurent_mem_range C E σ k _
@@ -606,12 +606,12 @@ private theorem originalPointTotal_first_matrix_evaluation
 /-- The genuine original augmentation kills every ACTUAL total boundary.
 Only K_{-1}->K_0 contributes: its entries are the same original point
 equations, and the retained affine equation augmentation annihilates them. -/
-theorem originalPointTotalAugmentation_boundary (b : T.X (-1)) :
+theorem originalPointTotalAugmentation_boundary (b : (T).X (-1)) :
     letI : Algebra K ℂ := σ.toAlgebra
     letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
     letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     originalPointTotalAugmentation C E σ k
-      ⟨T.D (-1) b.val,by simpa using T.D_mem (-1) b.val b.property⟩ = 0 := by
+      ⟨(T).D (-1) b.val,by simpa using (T).D_mem (-1) b.val b.property⟩ = 0 := by
   letI : Algebra K ℂ := σ.toAlgebra
   letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
   letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
@@ -620,45 +620,45 @@ theorem originalPointTotalAugmentation_boundary (b : T.X (-1)) :
   have hslot : allSlots P 0 0 := by simp [allSlots,originalPointTotal_rank_zero C E σ k]
   have hb0 : b.val 0 0=0 :=
     eq_zero_of_mem_laurentTerm_neg ((b.property 0 0).1 hslot) (by omega)
-  let mat (l : Fin (P.rank (-1))) : R₀ :=
-    ⟨toLaurentAlg (P.mat 0 0 l),by
+  let mat (l : Fin ((P).rank (-1))) : R₀ :=
+    ⟨toLaurentAlg ((P).mat 0 0 l),by
       have hl : l.val < (pointTotalData% originalPointEquationRank) C 1 := by
         simpa [pointTotalData% originalPointEquationPolyData] using l.isLt
       have h0 : 0 < (pointTotalData% originalPointEquationRank) C 0 := by
         simpa only [pointTotalData% originalPointEquationPolyData,if_pos le_rfl,
           neg_zero,Int.toNat_zero] using
-            (show 0<P.rank 0 by rw [originalPointTotal_rank_zero C E σ k]; omega)
+            (show 0<(P).rank 0 by rw [originalPointTotal_rank_zero C E σ k]; omega)
       refine ⟨algebraMap _ _
         ((pointTotalData% originalPointEquationMatrix) C E σ k 0 ⟨0,h0⟩ ⟨l,hl⟩), ?_⟩
       simpa [pointTotalData% originalPointEquationPolyData,h0,hl,
         pointTotalData% originalPointPolynomialEmbedding] using
           (ell_algebraMap ({i₀} : Finset (Fin (N+1)))
             ((pointTotalData% originalPointEquationMatrix) C E σ k 0 ⟨0,h0⟩ ⟨l,hl⟩))⟩
-  let col (l : Fin (P.rank (-1))) : R₀ :=
+  let col (l : Fin ((P).rank (-1))) : R₀ :=
     ⟨toLaurentAlg (b.val (-1) l {i₀}),originalPointTotalLaurent_mem_range C E σ k _
       (((b.property (-1) l).1 (by exact l.isLt)).1 {i₀})⟩
-  have hm (l : Fin (P.rank (-1))) : ev (mat l)=0 := by
+  have hm (l : Fin ((P).rank (-1))) : ev (mat l)=0 := by
     have hl : l.val < (pointTotalData% originalPointEquationRank) C 1 := by
       simpa [pointTotalData% originalPointEquationPolyData] using l.isLt
     have h0 : 0 < (pointTotalData% originalPointEquationRank) C 0 := by
       simpa only [pointTotalData% originalPointEquationPolyData,if_pos le_rfl,
         neg_zero,Int.toNat_zero] using
-          (show 0<P.rank 0 by rw [originalPointTotal_rank_zero C E σ k]; omega)
+          (show 0<(P).rank 0 by rw [originalPointTotal_rank_zero C E σ k]; omega)
     change originalPointTotalLaurentEvaluation C E σ k
       ⟨polyToL ℂ N ((pointTotalData% originalPointEquationMatrix) C E σ k 0 ⟨0,h0⟩ ⟨l,hl⟩),_⟩=0
     rw [originalPointTotalLaurentEvaluation_polynomial]
     exact originalPointTotal_first_matrix_evaluation C E σ k _ _
-  have hcomponent : toLaurentAlg (T.D (-1) b.val 0 0 {i₀}) =
-      ((∑ l : Fin (P.rank (-1)), mat l * col l : R₀) : LR ℂ N) := by
+  have hcomponent : toLaurentAlg ((T).D (-1) b.val 0 0 {i₀}) =
+      ((∑ l : Fin ((P).rank (-1)), mat l * col l : R₀) : LR ℂ N) := by
     change totD P (allSlots P) (fun j => j.negOnePow) 1 b.val 0 0 {i₀} = _
     rw [totD_apply,if_pos hslot]
     simp only [hb0,map_zero,smul_zero,zero_add,Units.val_one,one_smul,
       zero_sub,Finset.sum_apply,mulCochain]
     rw [← Fin.sum_univ_eq_sum_range]
     rfl
-  change ev ⟨toLaurentAlg (T.D (-1) b.val 0 0 {i₀}),_⟩=0
-  rw [show (⟨toLaurentAlg (T.D (-1) b.val 0 0 {i₀}),_⟩ : R₀) =
-      ∑ l : Fin (P.rank (-1)),mat l*col l from Subtype.ext hcomponent]
+  change ev ⟨toLaurentAlg ((T).D (-1) b.val 0 0 {i₀}),_⟩=0
+  rw [show (⟨toLaurentAlg ((T).D (-1) b.val 0 0 {i₀}),_⟩ : R₀) =
+      ∑ l : Fin ((P).rank (-1)),mat l*col l from Subtype.ext hcomponent]
   simp only [map_sum,map_mul,hm,zero_mul,Finset.sum_const_zero]
 
 private theorem originalPointTotalAugmentation_smul_unit (c : ℂ) :
@@ -681,11 +681,11 @@ cycle by its genuine containing-chart point augmentation. The proof uses
 all negative-column contractions and annihilation of the resulting total
 boundary; normalization on the unit alone is not used as a substitute. -/
 theorem originalPointTotalLaurentTrace_augmentation
-    (z : T.X 0) (hz : T.D 0 z.val=0) :
+    (z : (T).X 0) (hz : (T).D 0 z.val=0) :
     letI : Algebra K ℂ := σ.toAlgebra
     letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
     letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
-    localTotPairing P (N : ℤ) y.val z.val =
+    localTotPairing P (N : ℤ) (y).val z.val =
       originalPointTotalAugmentation C E σ k z := by
   letI : Algebra K ℂ := σ.toAlgebra
   letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
@@ -693,7 +693,7 @@ theorem originalPointTotalLaurentTrace_augmentation
   obtain ⟨c,b,hzform⟩ := originalPointTotal_cycle_normal_form C E σ k z hz
   have hpoint : originalPointTotalAugmentation C E σ k z=c := by
     have he : z = c • originalPointTotalUnit C E σ k +
-        ⟨T.D (-1) b.val,by simpa using T.D_mem (-1) b.val b.property⟩ :=
+        ⟨(T).D (-1) b.val,by simpa using (T).D_mem (-1) b.val b.property⟩ :=
       Subtype.ext hzform
     rw [he,map_add,originalPointTotalAugmentation_smul_unit,
       originalPointTotalAugmentation_boundary,add_zero]

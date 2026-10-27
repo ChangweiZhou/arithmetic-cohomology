@@ -44,7 +44,7 @@ local notation "c" => (C.codimension : ℤ)
 local notation "n" => (C.dimension : ℤ)
 local notation "rR" => originalCartierDualTotalTruncationArrow C E.ι E.cartier hO
 local notation "CDR" => mappingCone rR
-local notation "Z" => LinearMap.ker (CDR.d c (c+1)).hom
+local notation "Z" => LinearMap.ker ((CDR).d c (c+1)).hom
 local notation "CD" => originalCartierTotalDualCone C E σ
 local notation "CP" => originalCartierTotalPrimalCone C E σ
 local notation "coef" => originalCartierDualConeCoefficients C E σ
@@ -57,7 +57,7 @@ local instance : IsScalarTower R K ℂ := IsScalarTower.of_algebraMap_eq (fun _ 
 local instance : Module.Flat R K := IsLocalization.flat K R⁰
 local instance : Module.Flat R ℂ := Module.Flat.trans R K ℂ
 local notation "F" => ModuleCat.extendScalars (algebraMap R ℂ)
-local notation "BC" => F.mapHomologicalComplex (ComplexShape.up ℤ)
+local notation "BC" => (F).mapHomologicalComplex (ComplexShape.up ℤ)
 local instance : PreservesFiniteLimits F :=
   ModuleCat.preservesFiniteLimits_extendScalars_of_flat (RingHom.flat_algebraMap_iff.mpr inferInstance)
 attribute [local instance] coordinateAlgebra
@@ -75,22 +75,22 @@ local notation "hs1" => kernelSequence_shortExact
 
 /-- Every original complex dual cone cycle is the image of a scalar-extended
 original arithmetic cycle modulo its actual boundary. -/
-theorem originalCartierDualTensorCycle_coverage (x : CD.X c)
-    (hx : CD.d c (c+1) x = 0) :
+theorem originalCartierDualTensorCycle_coverage (x : (CD).X c)
+    (hx : (CD).d c (c+1) x = 0) :
     letI : Algebra K ℂ := σ.toAlgebra
     letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
     letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
-    ∃ t : ℂ ⊗[R] Z, ∃ b : CD.X (c-1),
-      originalCartierDualTensorCycle C E σ t + CD.d (c-1) c b = x := by
+    ∃ t : ℂ ⊗[R] Z, ∃ b : (CD).X (c-1),
+      originalCartierDualTensorCycle C E σ t + (CD).d (c-1) c b = x := by
   letI : Algebra K ℂ := σ.toAlgebra
   letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
   letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   letI := originalCartierDualConeCoefficients_Hc C E σ
   obtain ⟨v,hv,b,hb⟩ := dualSeqDeltaLift% coef c x hx
-  let t := (originalFiniteH0BaseChange (F := ℂ) (CDR.d c (c+1)).hom).symm ⟨v,hv⟩
+  let t := (originalFiniteH0BaseChange (F := ℂ) ((CDR).d c (c+1)).hom).symm ⟨v,hv⟩
   refine ⟨t,b,?_⟩
-  have ht : (F.map (CDR.sc c).moduleCatLeftHomologyData.i) t = v := by
-    change ((originalFiniteH0BaseChange (F := ℂ) (CDR.d c (c+1)).hom) t).val = v
+  have ht : ((F).map ((CDR).sc c).moduleCatLeftHomologyData.i) t = v := by
+    change ((originalFiniteH0BaseChange (F := ℂ) ((CDR).d c (c+1)).hom) t).val = v
     rw [LinearEquiv.apply_symm_apply]
   simpa only [originalCartierDualTensorCycle,LinearMap.comp_apply,ht] using hb
 
@@ -112,7 +112,7 @@ private theorem dualSeqDelta_class_cover
   rw [← ModuleCat.comp_apply,Iso.hom_inv_id,ModuleCat.id_apply]
 
 /-- Coverage at the exact supported degree, without changing the receiver. -/
-theorem originalCartierDualTensorClass_surjective (x : CD.homology c) :
+theorem originalCartierDualTensorClass_surjective (x : (CD).homology c) :
     letI : Algebra K ℂ := σ.toAlgebra
     letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
     letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
@@ -133,12 +133,12 @@ theorem originalCartierDualTensorClass_surjective (x : CD.homology c) :
 connects the ORIGINAL cone pairing to the ORIGINAL SI seqδ. It neither
 uses nor defines the particular residue trace normalization. -/
 theorem originalCartierConeHomologyPairing_dualSeqDelta
-    (x : CD.homology c) (y : TP.homology 0) :
+    (x : (CD).homology c) (y : (TP).homology 0) :
     letI : Algebra K ℂ := σ.toAlgebra
     letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
     letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     originalCartierConeHomologyPairing C E σ
-      ((eqToIso (congrArg CD.homology
+      ((eqToIso (congrArg (CD).homology
         (show c=n-1 by have h := C.codimension_add_one; omega))).hom x)
       (homologyMap inrP 0 y) =
     originalPointSerrePairing0 C O hO σ
@@ -153,23 +153,23 @@ theorem originalCartierConeHomologyPairing_dualSeqDelta
   have hc : c=n-1 := by have h := C.codimension_add_one; omega
   have hn : c+1=n := by omega
   have tensor_pair (k : ℤ) (hk : k=n-1)
-      (v : CD.X k) (hv : CD.d k (k+1) v = 0) :
+      (v : (CD).X k) (hv : (CD).d k (k+1) v = 0) :
       originalCartierConeHomologyPairing C E σ
-        ((eqToIso (congrArg CD.homology hk)).hom
+        ((eqToIso (congrArg (CD).homology hk)).hom
           (originalCartierTotalCycleClass CD k v hv))
         (homologyMap inrP 0 (originalCartierTotalCycleClass TP 0 b hb)) =
       originalCartierTotalConePairing C E σ
-        ((eqToIso (congrArg CD.X hk)).hom v) (inrP.f 0 b) := by
+        ((eqToIso (congrArg (CD).X hk)).hom v) ((inrP).f 0 b) := by
     subst k
     simp only [eqToIso_refl,Iso.refl_hom,ModuleCat.id_apply]
     rw [originalCartierTotalCycleClass_map]
     exact originalCartierConeHomologyPairing_totalCycle C E σ v
       (by simpa only [show n-1+1=n by omega] using hv)
-      (inrP.f 0 b) (by rw [← ModuleCat.comp_apply,← HomologicalComplex.Hom.comm,
+      ((inrP).f 0 b) (by rw [← ModuleCat.comp_apply,← HomologicalComplex.Hom.comm,
         ModuleCat.comp_apply,hb,map_zero])
   rw [tensor_pair c hc,originalCartierDualConeQuotientPointH0_tensor]
-  have hz : CD.d (n-1) n
-      ((eqToIso (congrArg CD.X hc)).hom (originalCartierDualTensorCycle C E σ t)) = 0 := by
+  have hz : (CD).d (n-1) n
+      ((eqToIso (congrArg (CD).X hc)).hom (originalCartierDualTensorCycle C E σ t)) = 0 := by
     simpa only [hc,hn] using originalCartierDualTensorCycle_closed C E σ t
   rw [originalCartierCone_originalPoint_q C E σ _ hz b hb]
   have boundary_readback := originalCartierDualTensorCycle_boundaryPointH1 C E σ t
@@ -177,7 +177,7 @@ theorem originalCartierConeHomologyPairing_dualSeqDelta
       (originalCartierTotalCycleClass GP (c+1)
         (by simpa only [hn] using
           originalCartierTotalDualBoundary C E σ
-            ((eqToIso (congrArg CD.X hc)).hom (originalCartierDualTensorCycle C E σ t)))
+            ((eqToIso (congrArg (CD).X hc)).hom (originalCartierDualTensorCycle C E σ t)))
         (by simpa only [hn,show c+2=n+1 by omega] using
           originalCartierTotalDualBoundary_closed C E σ _ hz)) =
       originalCartierDualTensorCyclesUnitH1 C E σ t := by

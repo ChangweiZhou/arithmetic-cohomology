@@ -53,9 +53,9 @@ The left input is precisely H(inr) y, with only the retained c = n-1
 coordinate. The right input is precisely the actual primal quotient of x
 inside the original insertion connecting map. -/
 theorem originalCartierConeHomologyPairing_seqDelta
-    (y : GQ.homology c) (x : CP.homology 0) :
+    (y : (GQ).homology c) (x : (CP).homology 0) :
     originalCartierConeHomologyPairing C E σ
-      ((eqToIso (congrArg CD.homology
+      ((eqToIso (congrArg (CD).homology
         (show c=n-1 by have h := C.codimension_add_one; omega))).hom
         (homologyMap inrD c y)) x =
     originalPointSerrePairing1 C I E.cartier σ
@@ -75,25 +75,25 @@ theorem originalCartierConeHomologyPairing_seqDelta
   obtain ⟨x, hx, rfl⟩ := cover CP 0 x
   have hc : c=n-1 := by have h := C.codimension_add_one; omega
   have inr_class (k : ℤ) (hk : k=n-1)
-      (v : GQ.X k) (hv : GQ.d k (k+1) v = 0) :
+      (v : (GQ).X k) (hv : (GQ).d k (k+1) v = 0) :
       originalCartierConeHomologyPairing C E σ
-        ((eqToIso (congrArg CD.homology hk)).hom
+        ((eqToIso (congrArg (CD).homology hk)).hom
           (homologyMap inrD k (originalCartierTotalCycleClass GQ k v hv)))
         (originalCartierTotalCycleClass CP 0 x hx) =
       originalCartierTotalConePairing C E σ
-        (inrD.f (n-1) ((eqToIso (congrArg GQ.X hk)).hom v)) x := by
+        ((inrD).f (n-1) ((eqToIso (congrArg (GQ).X hk)).hom v)) x := by
     subst k
     simp only [eqToIso_refl, Iso.refl_hom, ModuleCat.id_apply]
     rw [originalCartierTotalCycleClass_map]
     apply originalCartierConeHomologyPairing_totalCycle C E σ _ _ x hx
-    have hv' : GQ.d (n-1) n v = 0 := by
+    have hv' : (GQ).d (n-1) n v = 0 := by
       simpa only [show n-1+1=n by omega] using hv
     rw [← ModuleCat.comp_apply, ← HomologicalComplex.Hom.comm,
       ModuleCat.comp_apply, hv', map_zero]
   rw [inr_class c hc y hy]
-  have cast_eq (k : ℤ) (hk : k=n-1) (v : GQ.X k) :
-      (eqToIso (congrArg GQ.X hk)).hom v =
-        (by simpa only [hk.symm] using v : GQ.X (n-1)) := by
+  have cast_eq (k : ℤ) (hk : k=n-1) (v : (GQ).X k) :
+      (eqToIso (congrArg (GQ).X hk)).hom v =
+        (by simpa only [hk.symm] using v : (GQ).X (n-1)) := by
     subst k
     rfl
   rw [cast_eq c hc y]

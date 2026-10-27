@@ -51,8 +51,8 @@ local instance : Module.Finite (𝓞 K) H[N] := curve_restrict_H0_finite C E N h
 local instance : Module.Finite (𝓞 K) H[M] := curve_restrict_H0_finite C E M hM
 local instance : Module.Projective (𝓞 K) H[N] := H0_projective E _ (pullback_locallyRankOne E.ι N hN)
 local instance : Module.Projective (𝓞 K) H[M] := H0_projective E _ (pullback_locallyRankOne E.ι M hM)
-local instance : Subsingleton (H[M] ⧸ LinearMap.range eH.toLinearMap) :=
-  Submodule.Quotient.subsingleton_iff.mpr (LinearMap.range_eq_top.mpr eH.surjective)
+local instance : Subsingleton (H[M] ⧸ LinearMap.range (eH).toLinearMap) :=
+  Submodule.Quotient.subsingleton_iff.mpr (LinearMap.range_eq_top.mpr (eH).surjective)
 
 def actualRRRestrictionIsoGenericEquiv :
     letI : Algebra K ℂ := σ.toAlgebra
@@ -63,18 +63,18 @@ def actualRRRestrictionIsoGenericEquiv :
   letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
   letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
  
-  originalFiniteCokernelGenericEquiv eH.toLinearMap eH.injective
+  originalFiniteCokernelGenericEquiv (eH).toLinearMap (eH).injective
 
 theorem actualRRRestrictionIso_rank :
     letI : Algebra K ℂ := σ.toAlgebra
     letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
     letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
-    pN.rank = pM.rank := by
+    (pN).rank = (pM).rank := by
   letI : Algebra K ℂ := σ.toAlgebra
   letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
   letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
-  have h := Fintype.card_congr ((pN.basis.map
-    (actualRRRestrictionIsoGenericEquiv C E N M e)).indexEquiv pM.basis)
+  have h := Fintype.card_congr (((pN).basis.map
+    (actualRRRestrictionIsoGenericEquiv C E N M e)).indexEquiv (pM).basis)
   simpa only [Fintype.card_fin] using h
 
 def actualRRRestrictionIsoDeterminant :
@@ -86,8 +86,8 @@ def actualRRRestrictionIsoDeterminant :
   letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
   letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
  
-  determinantScalar (pN.basis.reindex (finCongr (actualRRRestrictionIso_rank C E N M hN hM e)))
-    pM.basis (actualRRRestrictionIsoGenericEquiv C E N M e)
+  determinantScalar ((pN).basis.reindex (finCongr (actualRRRestrictionIso_rank C E N M hN hM e)))
+    (pM).basis (actualRRRestrictionIsoGenericEquiv C E N M e)
 theorem actualRRRestrictionIsoDeterminant_ne_zero :
     letI : Algebra K ℂ := σ.toAlgebra
     letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
@@ -111,13 +111,13 @@ theorem actualRRRestrictionIso_finite_defect :
   letI : Algebra K ℂ := σ.toAlgebra
   letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
   letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
-  let b := pN.basis.reindex (finCongr (actualRRRestrictionIso_rank C E N M hN hM e))
-  have hb : (IntegralDeterminantData.ofBasis (𝓞 K) K H[N] b).lattice = pN.lattice := by
+  let b := (pN).basis.reindex (finCongr (actualRRRestrictionIso_rank C E N M hN hM e))
+  have hb : (IntegralDeterminantData.ofBasis (𝓞 K) K H[N] b).lattice = (pN).lattice := by
     apply Units.ext
     rw [(IntegralDeterminantData.ofBasis (𝓞 K) K H[N] b).lattice_eq,
-      detIdeal_reindex, ← pN.lattice_eq]
-  have h := originalActualMap_card_times_norm b pM.basis eH.toLinearMap eH.injective
-  have hcard : Nat.card (H[M] ⧸ LinearMap.range eH.toLinearMap) = 1 :=
+      detIdeal_reindex, ← (pN).lattice_eq]
+  have h := originalActualMap_card_times_norm b (pM).basis (eH).toLinearMap (eH).injective
+  have hcard : Nat.card (H[M] ⧸ LinearMap.range (eH).toLinearMap) = 1 :=
     Nat.card_eq_one_iff_unique.mpr ⟨inferInstance, inferInstance⟩
   rw [hb, ActualBoundaryFlag.ofBasis_lattice_eq H[M] pM, hcard, Nat.cast_one, one_mul] at h
   have hd (w : InfinitePlace K) : w (actualRRRestrictionIsoDeterminant C E N M hN hM e) ≠ 0 :=
@@ -166,14 +166,14 @@ theorem actualRRRestrictionIsoComplex_determinant :
   letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
   letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   let g := actualRRRestrictionIsoGenericEquiv C E N M e
-  let b := pN.basis.reindex (finCongr (actualRRRestrictionIso_rank C E N M hN hM e))
-  have h := imageDensity_det_baseChange_map pM.basis
+  let b := (pN).basis.reindex (finCongr (actualRRRestrictionIso_rank C E N M hN hM e))
+  have h := imageDensity_det_baseChange_map (pM).basis
     (originalSupportedCanonicalPointScalarExtension C E M hM σ) (fun i => g (b i))
   change (originalSupportedCanonicalPointBasis C E M hM σ).det
     (fun i => actualRRRestrictionIsoComplexEquiv C E N M hN hM e σ
       (((originalSupportedCanonicalPointBasis C E N hN σ).reindex
         (finCongr (actualRRRestrictionIso_rank C E N M hN hM e))) i)) = _
-  have hv (i : Fin pM.rank) :
+  have hv (i : Fin (pM).rank) :
       actualRRRestrictionIsoComplexEquiv C E N M hN hM e σ
         (((originalSupportedCanonicalPointBasis C E N hN σ).reindex
           (finCongr (actualRRRestrictionIso_rank C E N M hN hM e))) i) =

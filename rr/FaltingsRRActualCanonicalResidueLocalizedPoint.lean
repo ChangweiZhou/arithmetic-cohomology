@@ -65,7 +65,7 @@ variable
   (p : (greenResidueLines% actualRRPrime) (C.toProjectiveFlatRelativeCurve))
   (hp : (C.f p.1).asIdeal = ⊥)
 local notation "E" => (greenResidueLines% actualRRHorizontalCartier) C₀ hregular hdim p hp
-local instance : IsIntegral E.D := (greenResidueLines% actualRRPrimeClosure_isIntegral) C₀ p
+local instance : IsIntegral (E).D := (greenResidueLines% actualRRPrimeClosure_isIntegral) C₀ p
 local notation "I" => (greenResidueLines% actualRRPrimeNegative) C₀ p
 local notation "Pp" => (greenResidueLines% actualRRPrimePositive) C₀ hregular hdim p
 local notation "hPp" => (greenResidueLines% actualRRPrimePositive_locallyRankOne) C₀ hregular hdim p
@@ -115,18 +115,18 @@ variable (i : Fin (C.dimension + 1)) (a : chartRing (C.toProjectiveFlatRelativeC
   (hqW : Set.range (q[j]).val ⊆ (W : Set (complexFibre (C.toProjectiveFlatRelativeCurve) w.embedding)))
 local notation "T" => localizedRing C w.embedding i a r
 local notation "U" => Γ(Xσ,W)
-local notation "R" => Xσ.presheaf.stalk xj
+local notation "R" => (Xσ).presheaf.stalk xj
 local notation "f" => principalRestriction C w.embedding i a
 local notation "g" => localizationMap C w.embedding i a r
 local notation "u" => refinedChartMap C₀ w.embedding i (f ≫ g)
 local notation "α" => commonRefinementRingMap u W hW hRange
-local notation "γ" => Xσ.presheaf.germ W xj (hqW ⟨_,rfl⟩)
+local notation "γ" => (Xσ).presheaf.germ W xj (hqW ⟨_,rfl⟩)
 local notation "L" => complexLine C₀ w.embedding (omegaAdj C)
-local notation "tW" => Xσ.presheaf.map (homOfLE hWG).op (dG).2.2.1
+local notation "tW" => (Xσ).presheaf.map (homOfLE hWG).op (dG).2.2.1
 local instance : Algebra ℂ U := affineSectionAlgebra (complexFibreMap C₀ w.embedding) W
-local instance : Algebra U R := γ.hom.toAlgebra
-local instance : Algebra T U := α.hom.toAlgebra
-local instance : Algebra T R := (γ.hom.comp α.hom).toAlgebra
+local instance : Algebra U R := (γ).hom.toAlgebra
+local instance : Algebra T U := (α).hom.toAlgebra
+local instance : Algebra T R := ((γ).hom.comp (α).hom).toAlgebra
 local instance : IsScalarTower T U R := IsScalarTower.of_algebraMap_eq' rfl
 local notation "xt" => actualRRFrozenPacketAmbientDerivativeInput
   C hregular hdim hSmooth w P A hConnected p hp j i a r W hW hWG hRange hqW
@@ -134,15 +134,15 @@ local notation "Ψ" => actualSectionDifferentialEquiv
   C w.embedding i a r k b h hSmooth qB W hW hRange
 
 
-local notation "B" => Pσ.presheaf.stalk (iσ xj)
+local notation "B" => (Pσ).presheaf.stalk (iσ xj)
 local notation "εR" => Scheme.stalkClosedPointTo (q[j]).val
 local notation "εB" => Scheme.stalkClosedPointTo ((q[j]).val ≫ iσ)
-local notation "β" => (iσ.stalkMap xj).hom
-local instance : Algebra B R := β.toAlgebra
-local instance : Algebra R ℂ := εR.hom.toAlgebra
-local instance : Algebra B ℂ := εB.hom.toAlgebra
-local instance : Algebra U ℂ := (εR.hom.comp γ.hom).toAlgebra
-local instance : Algebra T ℂ := (εR.hom.comp (γ.hom.comp α.hom)).toAlgebra
+local notation "β" => ((iσ).stalkMap xj).hom
+local instance : Algebra B R := (β).toAlgebra
+local instance : Algebra R ℂ := (εR).hom.toAlgebra
+local instance : Algebra B ℂ := (εB).hom.toAlgebra
+local instance : Algebra U ℂ := ((εR).hom.comp (γ).hom).toAlgebra
+local instance : Algebra T ℂ := ((εR).hom.comp ((γ).hom.comp (α).hom)).toAlgebra
 local instance : IsScalarTower T R ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
 local instance : IsScalarTower U R ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
 local instance : IsScalarTower T U ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
@@ -173,7 +173,7 @@ local macro "frozenFrameData%" n:ident : term =>
     (`ArithCoh.Faltings.RRPointOriginalApplication ++ n.getId.eraseMacroScopes))
 local notation "j₀" => actualRRFrozenOriginalPointIndex C hregular hdim w p hp j
 local notation "i₀" => (frozenFrameData% originalPointChart) C E w.embedding j₀
-local notation "SI" => arithmeticSerreTarget C (immersionIdealSheaf E.ι) E.cartier
+local notation "SI" => arithmeticSerreTarget C (immersionIdealSheaf (E).ι) (E).cartier
 local notation "Srow" => actualRRFrozenCorrectionCartierRow C hregular hdim w p hp j
 variable (omega_rel : (greenResidueLines% actualRRDivisor) C₀)
   (eCanonical : (greenResidueLines% actualRRDivisorSheaf)
@@ -196,7 +196,7 @@ factor. No extra cone minus is introduced into the geometric quotient. -/
 theorem actualRRCanonicalResidueLocalizedPoint_diagonal :
     pointLocal (qLocal (rawH pointClass)) =
     (-1 : ℂ) ^ (actualRRFrozenCorrectionLocalExponent C hregular hdim w p hp j +
-      C.codimension * (C.codimension-1) / 2 + i₀.val) • ηG := by
+      C.codimension * (C.codimension-1) / 2 + (i₀).val) • ηG := by
   rw [originalCartierRawStalkHomology_point C hregular hdim w p hp j k hk,
     originalCartierLocalizedSupportedPoint_inr,
     originalCartierSignedCommonCycle_stalkHomology,

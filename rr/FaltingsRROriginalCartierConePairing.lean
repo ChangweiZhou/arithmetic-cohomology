@@ -28,41 +28,41 @@ local notation "GQ" => (totG R N Q (allSlots Q) (allSlots_ok Q)).complex
 local notation "CP" => mappingCone f.primalTotalMap
 local notation "CD" => mappingCone f.dualTotalMap
 
-private def cartierConeFirst (x : CP.X 0) :
+private def cartierConeFirst (x : (CP).X 0) :
     letI : Algebra K ℂ := σ.toAlgebra
     letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
     letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
-    TQ.X 1 :=
+    (TQ).X 1 :=
   letI : Algebra K ℂ := σ.toAlgebra
   letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
   letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
  
   (mappingCone.fst f.primalTotalMap).1.v 0 1 (by omega) x
-private def cartierConeSecond (x : CP.X 0) :
+private def cartierConeSecond (x : (CP).X 0) :
     letI : Algebra K ℂ := σ.toAlgebra
     letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
     letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
-    TP.X 0 :=
+    (TP).X 0 :=
   letI : Algebra K ℂ := σ.toAlgebra
   letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
   letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
  
   (mappingCone.snd f.primalTotalMap).v 0 0 (by omega) x
-private def cartierDualConeFirst (z : CD.X ((N : ℤ)-1)) :
+private def cartierDualConeFirst (z : (CD).X ((N : ℤ)-1)) :
     letI : Algebra K ℂ := σ.toAlgebra
     letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
     letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
-    GP.X N :=
+    (GP).X N :=
   letI : Algebra K ℂ := σ.toAlgebra
   letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
   letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
  
   (mappingCone.fst f.dualTotalMap).1.v ((N : ℤ)-1) N (by omega) z
-private def cartierDualConeSecond (z : CD.X ((N : ℤ)-1)) :
+private def cartierDualConeSecond (z : (CD).X ((N : ℤ)-1)) :
     letI : Algebra K ℂ := σ.toAlgebra
     letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
     letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
-    GQ.X ((N : ℤ)-1) :=
+    (GQ).X ((N : ℤ)-1) :=
   letI : Algebra K ℂ := σ.toAlgebra
   letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
   letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
@@ -73,7 +73,7 @@ private def cartierConeRawPairing :
     letI : Algebra K ℂ := σ.toAlgebra
     letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
     letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
-    CD.X ((N : ℤ)-1) →ₗ[R] Module.Dual R (CP.X 0) :=
+    (CD).X ((N : ℤ)-1) →ₗ[R] Module.Dual R ((CP).X 0) :=
   letI : Algebra K ℂ := σ.toAlgebra
   letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
   letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
@@ -87,7 +87,7 @@ private def cartierConeRawPairing :
     (by intro z x x'; simp [cartierConeFirst, cartierConeSecond, map_add]; abel)
     (by intro r z x; simp [cartierConeFirst, cartierConeSecond, map_smul, smul_add])
 
-private theorem cartierConeRawPairing_inr_left (v : GQ.X ((N : ℤ)-1)) (x : CP.X 0) :
+private theorem cartierConeRawPairing_inr_left (v : (GQ).X ((N : ℤ)-1)) (x : (CP).X 0) :
     letI : Algebra K ℂ := σ.toAlgebra
     letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
     letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
@@ -101,7 +101,7 @@ private theorem cartierConeRawPairing_inr_left (v : GQ.X ((N : ℤ)-1)) (x : CP.
     mappingCone.inr_f_snd_v, ModuleCat.zero_apply, ModuleCat.id_apply,
     Submodule.coe_zero, map_zero, LinearMap.zero_apply, zero_add]
 
-private theorem cartierConeRawPairing_inr_right (z : CD.X ((N : ℤ)-1)) (b : TP.X 0) :
+private theorem cartierConeRawPairing_inr_right (z : (CD).X ((N : ℤ)-1)) (b : (TP).X 0) :
     letI : Algebra K ℂ := σ.toAlgebra
     letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
     letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
@@ -116,30 +116,30 @@ private theorem cartierConeRawPairing_inr_right (z : CD.X ((N : ℤ)-1)) (b : TP
     Submodule.coe_zero, map_zero, add_zero]
 
 /-- The original triangle boundary, in its literal source term. -/
-private def cartierConeBoundary (x : CP.X 0) :
+private def cartierConeBoundary (x : (CP).X 0) :
     letI : Algebra K ℂ := σ.toAlgebra
     letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
     letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
-    TQ.X 1 :=
+    (TQ).X 1 :=
   letI : Algebra K ℂ := σ.toAlgebra
   letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
   letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
  
-  (TQ.shiftFunctorObjXIso 1 0 1 (by omega)).hom
+  ((TQ).shiftFunctorObjXIso 1 0 1 (by omega)).hom
     ((mappingCone.triangle f.primalTotalMap).mor₃.f 0 x)
-private def cartierDualConeBoundary (z : CD.X ((N : ℤ)-1)) :
+private def cartierDualConeBoundary (z : (CD).X ((N : ℤ)-1)) :
     letI : Algebra K ℂ := σ.toAlgebra
     letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
     letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
-    GP.X N :=
+    (GP).X N :=
   letI : Algebra K ℂ := σ.toAlgebra
   letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
   letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
  
-  (GP.shiftFunctorObjXIso 1 ((N : ℤ)-1) N (by omega)).hom
+  ((GP).shiftFunctorObjXIso 1 ((N : ℤ)-1) N (by omega)).hom
     ((mappingCone.triangle f.dualTotalMap).mor₃.f ((N : ℤ)-1) z)
 
-private theorem cartierConeBoundary_eq (x : CP.X 0) :
+private theorem cartierConeBoundary_eq (x : (CP).X 0) :
     letI : Algebra K ℂ := σ.toAlgebra
     letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
     letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
@@ -157,7 +157,7 @@ private theorem cartierConeBoundary_eq (x : CP.X 0) :
     Preadditive.neg_comp, Iso.inv_hom_id, ModuleCat.neg_apply,
     map_zero, add_zero, neg_zero]
 
-private theorem cartierDualConeBoundary_eq (z : CD.X ((N : ℤ)-1)) :
+private theorem cartierDualConeBoundary_eq (z : (CD).X ((N : ℤ)-1)) :
     letI : Algebra K ℂ := σ.toAlgebra
     letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
     letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
@@ -177,7 +177,7 @@ private theorem cartierDualConeBoundary_eq (z : CD.X ((N : ℤ)-1)) :
     map_zero, add_zero, neg_zero]
 
 private theorem cartierConeRawPairing_delta_left
-    (v : GQ.X ((N : ℤ)-1)) (x : CP.X 0) :
+    (v : (GQ).X ((N : ℤ)-1)) (x : (CP).X 0) :
     letI : Algebra K ℂ := σ.toAlgebra
     letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
     letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
@@ -190,7 +190,7 @@ private theorem cartierConeRawPairing_delta_left
   simp only [Submodule.coe_neg, map_neg]
 
 private theorem cartierConeRawPairing_delta_right
-    (z : CD.X ((N : ℤ)-1)) (b : TP.X 0) :
+    (z : (CD).X ((N : ℤ)-1)) (b : (TP).X 0) :
     letI : Algebra K ℂ := σ.toAlgebra
     letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
     letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)

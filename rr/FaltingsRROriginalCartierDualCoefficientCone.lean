@@ -39,8 +39,8 @@ local notation "O" => SheafOfModules.unit C.X.ringCatSheaf
 local notation "F" => (Scheme.Modules.pushforward C.embedding).obj I
 local notation "G" => (Scheme.Modules.pushforward C.embedding).obj O
 local notation "f" => (Scheme.Modules.pushforward C.embedding).map (immersionIdealInclusion E.ι)
-local instance : F.IsFinitePresentation := s3bArithmeticSource_isFinitePresentation C I E.cartier
-local instance : G.IsFinitePresentation :=
+local instance : (F).IsFinitePresentation := s3bArithmeticSource_isFinitePresentation C I E.cartier
+local instance : (G).IsFinitePresentation :=
   s3bArithmeticSource_isFinitePresentation C O (locallyRankOne_unit C.X)
 local instance : Algebra K ℂ := σ.toAlgebra
 local instance : Algebra R ℂ := (σ.comp (algebraMap R K)).toAlgebra
@@ -56,7 +56,7 @@ local notation "P" => s3bPolyData R C.dimension G C.dimension_pos
 local notation "rPoly" => commonTwistPolyRight R C.dimension F G f C.dimension_pos
 local notation "rPolyσ" => (cartierConePoint% originalPointCommonRightPolyHom) C E σ
 local notation "H" => ModuleCat.extendScalars (algebraMap R ℂ)
-local notation "BC" => H.mapHomologicalComplex (ComplexShape.up ℤ)
+local notation "BC" => (H).mapHomologicalComplex (ComplexShape.up ℤ)
 local instance : Module.Flat R K := IsLocalization.flat K R⁰
 local instance : Module.Flat R ℂ := Module.Flat.trans R K ℂ
 local instance : PreservesFiniteLimits H :=
@@ -67,25 +67,25 @@ local notation "rσ" => originalCartierTotalDualArrow C E σ
 local notation "ρ" => (cartierConeCoefficient% cartierCoefficientAmb) (R := R) (S := ℂ)
 
 /-- The transpose of the original arithmetic common-to-unit matrix, before σ. -/
-abbrev originalCartierArithmeticDualArrow := rPoly.dualTotalMap
+abbrev originalCartierArithmeticDualArrow := (rPoly).dualTotalMap
 local notation "r" => originalCartierArithmeticDualArrow C E
 
 /-- The actual Data29 matrix has precisely the scalar-extended entries.
 Both rank tests and both finite summation ranges are unchanged. -/
 private theorem originalCartierCommonRight_column_coefficients (x : Amb R C.dimension) :
-    ρ (rPoly.dual.columnMap x) = rPolyσ.dual.columnMap (ρ x) := by
+    ρ ((rPoly).dual.columnMap x) = (rPolyσ).dual.columnMap (ρ x) := by
   funext j l
   change (cartierConeCoefficient% cartierCoefficientCochain)
-      (rPoly.dual.columnMap x j l) = rPolyσ.dual.columnMap (ρ x) j l
+      ((rPoly).dual.columnMap x j l) = (rPolyσ).dual.columnMap (ρ x) j l
   rw [PolyDataHom.columnMap_apply, PolyDataHom.columnMap_apply]
   change (cartierConeCoefficient% cartierCoefficientCochain)
-      (if l < Q.rank (-j) then
-        ∑ t ∈ Finset.range (P.rank (-j)), mulCochain (rPoly.mat (-j) t l) (x j t)
+      (if l < (Q).rank (-j) then
+        ∑ t ∈ Finset.range ((P).rank (-j)), mulCochain ((rPoly).mat (-j) t l) (x j t)
       else 0) =
-    if l < Q.rank (-j) then
-      ∑ t ∈ Finset.range (P.rank (-j)),
+    if l < (Q).rank (-j) then
+      ∑ t ∈ Finset.range ((P).rank (-j)),
         mulCochain ((cartierConeCoefficient% cartierCoefficientLaurent)
-          (toLaurentAlg (rPoly.mat (-j) t l))) (ρ x j t)
+          (toLaurentAlg ((rPoly).mat (-j) t l))) (ρ x j t)
     else 0
   split_ifs
   · simp only [map_sum, cartierConeCoefficient% cartierCoefficientCochain_mul,
@@ -95,23 +95,23 @@ private theorem originalCartierCommonRight_column_coefficients (x : Amb R C.dime
 
 private theorem originalCartierCommonRight_term_coefficients
     (k : ℤ) (x : (totG R C.dimension P (allSlots P) (allSlots_ok P)).X k) :
-    (cartierConeCoefficient% cartierCoefficientTerm) (S := ℂ) Q.dual k (r.f k x) =
-      rσ.f k ((cartierConeCoefficient% cartierCoefficientTerm) (S := ℂ) P.dual k x) := by
+    (cartierConeCoefficient% cartierCoefficientTerm) (S := ℂ) (Q).dual k ((r).f k x) =
+      (rσ).f k ((cartierConeCoefficient% cartierCoefficientTerm) (S := ℂ) (P).dual k x) := by
   apply Subtype.ext
   exact originalCartierCommonRight_column_coefficients C E σ x.val
 
 /-- The strict original common-right coefficient square. There is no supplied
 square or homotopy: the proof reads the original matrices on pure tensors. -/
 @[reassoc] theorem originalCartierDualCoefficientSquare :
-    BC.map r ≫ b = a ≫ rσ := by
+    (BC).map r ≫ b = a ≫ rσ := by
   apply HomologicalComplex.hom_ext
   intro k
   apply ModuleCat.hom_ext
   apply TensorProduct.ext
   intro z x
-  change (cartierConeCoverage% cartierCoefficientDegreeMap) Q.dual k
-      (H.map (r.f k) (z ⊗ₜ[R] x)) =
-    rσ.f k ((cartierConeCoverage% cartierCoefficientDegreeMap) P.dual k (z ⊗ₜ[R] x))
+  change (cartierConeCoverage% cartierCoefficientDegreeMap) (Q).dual k
+      ((H).map ((r).f k) (z ⊗ₜ[R] x)) =
+    (rσ).f k ((cartierConeCoverage% cartierCoefficientDegreeMap) (P).dual k (z ⊗ₜ[R] x))
   rw [ModuleCat.ExtendScalars.map_tmul]
   simp only [cartierConeCoverage% cartierCoefficientDegreeMap,
     cartierConeCoefficient% cartierExtendFinite_tmul, map_smul,
@@ -119,35 +119,35 @@ square or homotopy: the proof reads the original matrices on pure tensors. -/
 
 /-- The strict-square cone map after scalar extension of the arithmetic arrow. -/
 def originalCartierDualCoefficientConeMap :
-    mappingCone (BC.map r) ⟶ originalCartierTotalDualCone C E σ :=
-  mappingCone.map (BC.map r) rσ a b (originalCartierDualCoefficientSquare C E σ)
+    mappingCone ((BC).map r) ⟶ originalCartierTotalDualCone C E σ :=
+  mappingCone.map ((BC).map r) rσ a b (originalCartierDualCoefficientSquare C E σ)
 
 /-- The actual scalar extension of the ORIGINAL arithmetic cone. Mathlib's
 canonical additive-functor comparison is retained as the first factor. -/
 def originalCartierDualLaurentConeCoefficients :
-    BC.obj (mappingCone r) ⟶ originalCartierTotalDualCone C E σ :=
+    (BC).obj (mappingCone r) ⟶ originalCartierTotalDualCone C E σ :=
   (mappingCone.mapHomologicalComplexIso r H).hom ≫
     originalCartierDualCoefficientConeMap C E σ
 
 /-- On the second summand the dual Laurent cone map is literally the
 common dual coefficient map. -/
 @[reassoc] theorem originalCartierDualLaurentConeCoefficients_inr :
-    BC.map (mappingCone.inr r) ≫ originalCartierDualLaurentConeCoefficients C E σ =
+    (BC).map (mappingCone.inr r) ≫ originalCartierDualLaurentConeCoefficients C E σ =
       b ≫ mappingCone.inr rσ := by
   unfold originalCartierDualLaurentConeCoefficients
   rw [← Category.assoc, mappingCone.map_inr]
-  exact (mappingCone.triangleMap (BC.map r) rσ a b
+  exact (mappingCone.triangleMap ((BC).map r) rσ a b
     (originalCartierDualCoefficientSquare C E σ)).comm₂
 
 /-- Scalar extension and the strict square preserve the original cone's
 minus-first-projection boundary, with the shift comparison still explicit. -/
 @[reassoc] theorem originalCartierDualLaurentConeCoefficients_boundary :
     originalCartierDualLaurentConeCoefficients C E σ ≫ (mappingCone.triangle rσ).mor₃ =
-      BC.map (mappingCone.triangle r).mor₃ ≫
-        (BC.commShiftIso (1 : ℤ)).hom.app
+      (BC).map (mappingCone.triangle r).mor₃ ≫
+        ((BC).commShiftIso (1 : ℤ)).hom.app
           (totG R C.dimension P (allSlots P) (allSlots_ok P)).complex ≫ a⟦(1 : ℤ)⟧' := by
   unfold originalCartierDualLaurentConeCoefficients originalCartierDualCoefficientConeMap
-  rw [Category.assoc, (mappingCone.triangleMap (BC.map r) rσ a b
+  rw [Category.assoc, (mappingCone.triangleMap ((BC).map r) rσ a b
     (originalCartierDualCoefficientSquare C E σ)).comm₃,
     ← Category.assoc, ← mappingCone.map_δ]
 
@@ -155,20 +155,20 @@ minus-first-projection boundary, with the shift comparison still explicit. -/
 supplies exactly the two diagonal entries unit[k+1] and common[k]; there is no new
 full-total tensor isomorphism. -/
 private def originalCartierDualCoefficientConeDegreeIso (k : ℤ) :
-    (mappingCone (BC.map r)).X k ≅ (originalCartierTotalDualCone C E σ).X k := by
-  letI : IsIso (a.f (k+1)) := (ConcreteCategory.isIso_iff_bijective _).2
-    ((cartierConeCoverage% cartierCoefficientDegreeMap_bijective) (S := ℂ) P.dual (k+1))
-  letI : IsIso (b.f k) := (ConcreteCategory.isIso_iff_bijective _).2
-    ((cartierConeCoverage% cartierCoefficientDegreeMap_bijective) (S := ℂ) Q.dual k)
+    (mappingCone ((BC).map r)).X k ≅ (originalCartierTotalDualCone C E σ).X k := by
+  letI : IsIso ((a).f (k+1)) := (ConcreteCategory.isIso_iff_bijective _).2
+    ((cartierConeCoverage% cartierCoefficientDegreeMap_bijective) (S := ℂ) (P).dual (k+1))
+  letI : IsIso ((b).f k) := (ConcreteCategory.isIso_iff_bijective _).2
+    ((cartierConeCoverage% cartierCoefficientDegreeMap_bijective) (S := ℂ) (Q).dual k)
   refine
     { hom := (originalCartierDualCoefficientConeMap C E σ).f k
-      inv := (mappingCone.fst rσ).1.v k (k+1) rfl ≫ inv (a.f (k+1)) ≫
-          (mappingCone.inl (BC.map r)).v (k+1) k (by omega) +
-        (mappingCone.snd rσ).v k k (by omega) ≫ inv (b.f k) ≫
-          (mappingCone.inr (BC.map r)).f k
+      inv := (mappingCone.fst rσ).1.v k (k+1) rfl ≫ inv ((a).f (k+1)) ≫
+          (mappingCone.inl ((BC).map r)).v (k+1) k (by omega) +
+        (mappingCone.snd rσ).v k k (by omega) ≫ inv ((b).f k) ≫
+          (mappingCone.inr ((BC).map r)).f k
       hom_inv_id := ?_
       inv_hom_id := ?_ }
-  · simp [mappingCone.ext_from_iff (BC.map r) (k+1) k rfl,
+  · simp [mappingCone.ext_from_iff ((BC).map r) (k+1) k rfl,
       originalCartierDualCoefficientConeMap, mappingCone.map,
       Category.assoc, Preadditive.comp_add, Preadditive.add_comp]
   · simp [mappingCone.ext_from_iff rσ (k+1) k rfl,
@@ -244,17 +244,17 @@ roof, then the strict original transpose coefficient cone comparison.
 Its source retains total(sheaf truncation), which is not definitionally a
 Laurent total. This distinction is not erased anywhere in the construction. -/
 def originalCartierDualConeCoefficients :
-    BC.obj (mappingCone (originalCartierDualTotalTruncationArrow
+    (BC).obj (mappingCone (originalCartierDualTotalTruncationArrow
       C E.ι E.cartier hO)) ⟶ originalCartierTotalDualCone C E σ :=
-  BC.map (originalCartierDualConeRoofLeft C E) ≫
+  (BC).map (originalCartierDualConeRoofLeft C E) ≫
     originalCartierDualLaurentConeCoefficients C E σ
 
 /-- The second-summand receiver is exactly the original common left roof
 followed by the existing common dual coefficient map. This RHS is the
 expanded definition of originalCartierCommonDualRoofCoefficient. -/
 @[reassoc] theorem originalCartierDualConeCoefficients_inr :
-    BC.map (mappingCone.inr t) ≫ originalCartierDualConeCoefficients C E σ =
-      (BC.map l₂ ≫ originalCartierCommonDualCoefficientMap C E σ) ≫
+    (BC).map (mappingCone.inr t) ≫ originalCartierDualConeCoefficients C E σ =
+      ((BC).map l₂ ≫ originalCartierCommonDualCoefficientMap C E σ) ≫
         mappingCone.inr (originalCartierTotalDualArrow C E σ) := by
   unfold originalCartierDualConeCoefficients
   rw [← Category.assoc, ← Functor.map_comp, originalCartierDualConeRoofLeft_inr,
@@ -269,7 +269,7 @@ theorem originalCartierDualConeCoefficients_Hc :
   letI := originalCartierDualConeRoofLeft_quasiIso C E
   letI := originalCartierDualLaurentConeCoefficients_Hc C E σ
   exact inferInstanceAs (QuasiIsoAt
-    (BC.map (originalCartierDualConeRoofLeft C E) ≫
+    ((BC).map (originalCartierDualConeRoofLeft C E) ≫
       originalCartierDualLaurentConeCoefficients C E σ) (C.codimension : ℤ))
 
 theorem originalCartierDualConeCoefficients_homologyMap_isIso :

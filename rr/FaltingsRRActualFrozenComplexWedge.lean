@@ -68,7 +68,7 @@ variable
   (p : (greenResidueLines% actualRRPrime) (C.toProjectiveFlatRelativeCurve))
   (hp : (C.f p.1).asIdeal = ⊥)
 local notation "E" => (greenResidueLines% actualRRHorizontalCartier) C₀ hregular hdim p hp
-local instance : IsIntegral E.D := (greenResidueLines% actualRRPrimeClosure_isIntegral) C₀ p
+local instance : IsIntegral (E).D := (greenResidueLines% actualRRPrimeClosure_isIntegral) C₀ p
 local notation "I" => (greenResidueLines% actualRRPrimeNegative) C₀ p
 local notation "Pp" => (greenResidueLines% actualRRPrimePositive) C₀ hregular hdim p
 local notation "hPp" => (greenResidueLines% actualRRPrimePositive_locallyRankOne) C₀ hregular hdim p
@@ -102,7 +102,7 @@ variable (W : (complexFibre (C.toProjectiveFlatRelativeCurve) w.embedding).Opens
   (hqW : Set.range (q[j]).val ⊆ (W : Set (complexFibre (C.toProjectiveFlatRelativeCurve) w.embedding)))
 
 
-local notation "B" => Pσ.presheaf.stalk (iσ xj)
+local notation "B" => (Pσ).presheaf.stalk (iσ xj)
 local notation "f" => actualRRFrozenOriginalStalkEquationsAt C hregular hdim w p hp j k hk
 local notation "t" => actualRRFrozenGreenAmbientStalkLift
   C hregular hdim hSmooth w P A hConnected p hp j W hWG hqW
@@ -130,8 +130,8 @@ local notation "m" => IsLocalRing.maximalIdeal B
 local notation "Rbar" => B ⧸ m
 local notation "Ω" => KaehlerDifferential ℂ B
 local notation "ε" => Scheme.stalkClosedPointTo ((q[j]).val ≫ iσ)
-local instance : Algebra B ℂ := ε.hom.toAlgebra
-local instance : Algebra Rbar ℂ := (Pσ.descResidueField ε).hom.toAlgebra
+local instance : Algebra B ℂ := (ε).hom.toAlgebra
+local instance : Algebra Rbar ℂ := ((Pσ).descResidueField ε).hom.toAlgebra
 local instance : IsScalarTower B Rbar ℂ :=
   IsScalarTower.of_algebraMap_eq (fun z => rfl)
 local notation "A[" hW "]" => actualRRFrozenPointEquationMatrixAt
@@ -150,7 +150,7 @@ actual frozen lift last, with no permutation or omitted orientation. -/
 theorem actualRRFrozenComplexAmbientDifferential_snoc_wedge (hW : IsAffineOpen W) :
     exteriorPower.ιMulti ℂ (C.codimension+1)
       (Fin.snoc (fun v => dc (f v)) (dc t)) =
-      ε.hom (A[hW]).det •
+      (ε).hom (A[hW]).det •
         exteriorPower.ιMulti ℂ (C.codimension+1) (fun v => dc (l v)) := by
   let e := TensorProduct.AlgebraTensorModule.cancelBaseChange B Rbar ℂ ℂ Ω
   let J : (ℂ ⊗[Rbar] (⋀[Rbar]^(C.codimension+1) (Rbar ⊗[B] Ω))) →ₗ[ℂ]
@@ -160,7 +160,7 @@ theorem actualRRFrozenComplexAmbientDifferential_snoc_wedge (hW : IsAffineOpen W
   have hw := actualRRFrozenPointAmbientDifferential_snoc_wedge
     C hregular hdim hSmooth w P A hConnected p hp j k hk W hWG hqW hW
   have hh := congrArg (fun x => J ((1:ℂ) ⊗ₜ[Rbar] x)) hw
-  have hε (z : B) : algebraMap Rbar ℂ (Ideal.Quotient.mk m z) = ε.hom z := rfl
+  have hε (z : B) : algebraMap Rbar ℂ (Ideal.Quotient.mk m z) = (ε).hom z := rfl
   simpa only [J,LinearMap.comp_apply,TensorProduct.tmul_smul,
     TensorProduct.smul_tmul',map_smul,scalarExtensionExteriorMap_tmul_wedge,
     exteriorPower.map_apply_ιMulti,Function.comp_def,

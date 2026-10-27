@@ -36,7 +36,7 @@ local notation "N" => C.dimension
 local notation "O" => SheafOfModules.unit C.X.ringCatSheaf
 local notation "hO" => locallyRankOne_unit C.X
 local notation "GX" => arithmeticSerrePushforward C₀ O hO
-local instance : GX.IsFinitePresentation := s3bArithmeticSource_isFinitePresentation C O hO
+local instance : (GX).IsFinitePresentation := s3bArithmeticSource_isFinitePresentation C O hO
 attribute [local instance] coordinateAlgebra
 local instance : Algebra K ℂ := σ.toAlgebra
 local instance : Algebra R ℂ := (σ.comp (algebraMap R K)).toAlgebra
@@ -76,7 +76,7 @@ private theorem originalSingletonLocalizationCoefficients_ell (t : LocR) :
         cL (ell ({i} : Finset (Fin (N+1))) t) := by
   have h : (ell (R := ℂ) ({i} : Finset (Fin (N+1)))).comp
       (originalSingletonLocalizationCoefficients C E σ k) =
-      cL.comp (ell (R := R) ({i} : Finset (Fin (N+1)))) := by
+      (cL).comp (ell (R := R) ({i} : Finset (Fin (N+1)))) := by
     apply IsLocalization.ringHom_ext
       (Submonoid.powers (Xprod R N ({i} : Finset (Fin (N+1)))))
     ext p
@@ -96,7 +96,7 @@ private theorem originalSingletonLocalizationCoefficients_evaluation (t : LocR) 
     simpa only [Xprod, Finset.prod_singleton] using
       ((singletonData% originalPointDehomEval) C E σ k).comp
         (projectiveDehomLift R N i)
-  have h : evalC.comp (originalSingletonLocalizationCoefficients C E σ k) = rhs := by
+  have h : (evalC).comp (originalSingletonLocalizationCoefficients C E σ k) = rhs := by
     apply IsLocalization.ringHom_ext
       (Submonoid.powers (Xprod R N ({i} : Finset (Fin (N+1)))))
     ext p
@@ -142,7 +142,7 @@ private theorem originalSingletonSection_evaluation (n : ℤ)
 
 /-- The scalar-extended ORIGINAL Laurent singleton reads exactly the
 coefficient of the ORIGINAL reconstructed arithmetic section. -/
-theorem originalPointPrimalSingletonValue_coefficients (b : TR.X 0)
+theorem originalPointPrimalSingletonValue_coefficients (b : (TR).X 0)
     (a : Fin ((singletonData% originalRank) C 0)) :
     originalPointPrimalSingletonValue C E σ k
       ((singletonCoeff% cartierCoefficientTerm) (S := ℂ) PR 0 b) a =
@@ -165,7 +165,7 @@ theorem originalPointPrimalSingletonValue_coefficients (b : TR.X 0)
 
 /-- The actual arithmetic augmentation section has the SAME alpha expansion.
 This is resolutionπ applied to the original twist frame decomposition. -/
-theorem originalPointS3BAugmentation_singleton (b : TR.X 0) :
+theorem originalPointS3BAugmentation_singleton (b : (TR).X 0) :
     (singletonData% originalPointScalar) C E σ k
       (show Γ(C.X, C.embedding ⁻¹ᵁ standardOpen R N i) from by
         simpa only [s3bAugmentationNatLinear, LinearMap.comp_apply,
@@ -203,7 +203,7 @@ theorem originalPointS3BAugmentation_singleton (b : TR.X 0) :
     originalPointPrimalSingletonValue_coefficients]
   exact mul_comm _ _
 /-- Additivity in the actual singleton cochain, before cohomology. -/
-theorem originalPointPrimalSingletonValue_add (b c : TC.X 0)
+theorem originalPointPrimalSingletonValue_add (b c : (TC).X 0)
     (a : Fin ((singletonData% originalRank) C 0)) :
     originalPointPrimalSingletonValue C E σ k (b+c) a =
       originalPointPrimalSingletonValue C E σ k b a +
@@ -213,7 +213,7 @@ theorem originalPointPrimalSingletonValue_add (b c : TC.X 0)
 
 /-- The fixed singleton evaluation is complex linear; constants are the
 actual constant polynomials in the same Xi-localization. -/
-theorem originalPointPrimalSingletonValue_smul (z : ℂ) (b : TC.X 0)
+theorem originalPointPrimalSingletonValue_smul (z : ℂ) (b : (TC).X 0)
     (a : Fin ((singletonData% originalRank) C 0)) :
     originalPointPrimalSingletonValue C E σ k (z • b) a =
       z * originalPointPrimalSingletonValue C E σ k b a := by

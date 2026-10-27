@@ -53,13 +53,13 @@ local instance : Algebra (𝓞 K) Γ(E.D, ⊤) := (baseHom (E.ι ≫ C.f)).toAlg
 local instance : IsAffine E.D := isAffine_of_isAffineHom (E.ι ≫ C.f)
 local instance : CompactSpace C.X := ArithCoh.ClosedImmersion.arithmeticCurve_compactSpace C
 local notation "a" => actualRRNormTensorFrames C L M hL hM
-local instance : Fintype a.ι := a.fintype
+local instance : Fintype (a).ι := (a).fintype
 local notation "B" => Γ(E.D, ⊤)
-local notation "V" => fun i : a.ι => E.ι ⁻¹ᵁ a.U i
-local notation "kL" => pullbackCocycle E.ι (lineFrameCocycle a.U a.A)
-local notation "kM" => pullbackCocycle E.ι (lineFrameCocycle a.U a.B)
+local notation "V" => fun i : (a).ι => E.ι ⁻¹ᵁ (a).U i
+local notation "kL" => pullbackCocycle E.ι (lineFrameCocycle (a).U (a).A)
+local notation "kM" => pullbackCocycle E.ι (lineFrameCocycle (a).U (a).B)
 local notation "kLM" => pullbackCocycle E.ι
-  (productChartCocycle (lineFrameCocycle a.U a.A) (lineFrameCocycle a.U a.B))
+  (productChartCocycle (lineFrameCocycle (a).U (a).A) (lineFrameCocycle (a).U (a).B))
 local notation "P" => RestrictScalars (𝓞 K) B Γ(chartModule V kL, ⊤)
 local notation "Q" => RestrictScalars (𝓞 K) B Γ(chartModule V kM, ⊤)
 local notation "PQ" => RestrictScalars (𝓞 K) B Γ(chartModule V kLM, ⊤)
@@ -70,9 +70,9 @@ local notation "LM" => sheafTensor L M
 local notation "hLM" => sheafTensor_locallyRankOne L M hL hM
 
 private theorem actualRRNormTensorCover' : (⨆ i, V i) = ⊤ :=
-  preimage_iSup_eq_top E.ι a.cover
-private theorem actualRRNormTensorCompact' (i : a.ι) : IsCompact (V i).1 :=
-  ((a.affine i).preimage E.ι).isCompact
+  preimage_iSup_eq_top E.ι (a).cover
+private theorem actualRRNormTensorCompact' (i : (a).ι) : IsCompact (V i).1 :=
+  (((a).affine i).preimage E.ι).isCompact
 local instance : Module.Invertible B P := rs_chartSec_invertible (𝓞 K)
   (actualRRNormTensorCover' C E L M hL hM) (actualRRNormTensorCompact' C E L M hL hM) kL
 local instance : Module.Invertible B Q := rs_chartSec_invertible (𝓞 K)
@@ -109,26 +109,26 @@ local instance : IsArtinianRing (B ⧸ I) := inferInstance
 /-- The literal Q-to-unit functional on original restriction H0. -/
 def actualRRNormTensorRightMap : H[M] →ₗ[𝓞 K] HU :=
   (actualRRNormTensorUnitH0Equiv C E).symm.toLinearMap ∘ₗ
-    (I.subtype.restrictScalars (𝓞 K)) ∘ₗ
+    ((I).subtype.restrictScalars (𝓞 K)) ∘ₗ
       ((actualRRNormTensorRightH0Equiv C E L M hL hM).trans
-        (eQ.restrictScalars (𝓞 K))).toLinearMap
+        ((eQ).restrictScalars (𝓞 K))).toLinearMap
 
 /-- Tensor the SAME ideal functional with P, and use the SAME chartMulEquiv
 that is inside NormLineTensor. Both end carriers are original restriction H0. -/
 def actualRRNormTensorProductMap : H[LM] →ₗ[𝓞 K] H[L] :=
   ((actualRRNormTensorLeftH0Equiv C E L M hL hM).trans
     ((TensorProduct.rid B P).restrictScalars (𝓞 K)).symm).symm.toLinearMap ∘ₗ
-    ((I.subtype.lTensor P).restrictScalars (𝓞 K)) ∘ₗ
+    (((I).subtype.lTensor P).restrictScalars (𝓞 K)) ∘ₗ
     (((actualRRNormTensorProductH0Equiv C E L M hL hM).trans
       ((actualRRNormTensorChartMultiplication C E L M hL hM).restrictScalars (𝓞 K)).symm).trans
-        ((eQ.lTensor P).restrictScalars (𝓞 K))).toLinearMap
+        (((eQ).lTensor P).restrictScalars (𝓞 K))).toLinearMap
 
 theorem actualRRNormTensorRightMap_injective :
     Function.Injective (actualRRNormTensorRightMap C E L M hL hM) :=
   (actualRRNormTensorUnitH0Equiv C E).symm.injective.comp
     (Subtype.val_injective.comp
       ((actualRRNormTensorRightH0Equiv C E L M hL hM).trans
-        (eQ.restrictScalars (𝓞 K))).injective)
+        ((eQ).restrictScalars (𝓞 K))).injective)
 theorem actualRRNormTensorProductMap_injective :
     Function.Injective (actualRRNormTensorProductMap C E L M hL hM) :=
   ((actualRRNormTensorLeftH0Equiv C E L M hL hM).trans
@@ -136,13 +136,13 @@ theorem actualRRNormTensorProductMap_injective :
       ((actualRRNormTensorIdeal_injective P I).comp
         (((actualRRNormTensorProductH0Equiv C E L M hL hM).trans
           ((actualRRNormTensorChartMultiplication C E L M hL hM).restrictScalars (𝓞 K)).symm).trans
-            ((eQ.lTensor P).restrictScalars (𝓞 K))).injective)
+            (((eQ).lTensor P).restrictScalars (𝓞 K))).injective)
 
 def actualRRNormTensorRightCokernelEquiv :
     (HU ⧸ LinearMap.range (actualRRNormTensorRightMap C E L M hL hM)) ≃ₗ[𝓞 K] B ⧸ I := by
   let e := actualRRConjugateCokernelEquiv
-    ((actualRRNormTensorRightH0Equiv C E L M hL hM).trans (eQ.restrictScalars (𝓞 K)))
-    (actualRRNormTensorUnitH0Equiv C E) (I.subtype.restrictScalars (𝓞 K))
+    ((actualRRNormTensorRightH0Equiv C E L M hL hM).trans ((eQ).restrictScalars (𝓞 K)))
+    (actualRRNormTensorUnitH0Equiv C E) ((I).subtype.restrictScalars (𝓞 K))
   exact e.trans ((Submodule.quotEquivOfEq _ _ (by ext x; simp)).trans
     (Submodule.Quotient.restrictScalarsEquiv (𝓞 K) I))
 
@@ -151,12 +151,12 @@ def actualRRNormTensorProductCokernelEquiv :
   let e := actualRRConjugateCokernelEquiv
     (((actualRRNormTensorProductH0Equiv C E L M hL hM).trans
       ((actualRRNormTensorChartMultiplication C E L M hL hM).restrictScalars (𝓞 K)).symm).trans
-        ((eQ.lTensor P).restrictScalars (𝓞 K)))
+        (((eQ).lTensor P).restrictScalars (𝓞 K)))
     ((actualRRNormTensorLeftH0Equiv C E L M hL hM).trans
       ((TensorProduct.rid B P).restrictScalars (𝓞 K)).symm)
-    ((I.subtype.lTensor P).restrictScalars (𝓞 K))
+    (((I).subtype.lTensor P).restrictScalars (𝓞 K))
   exact e.trans ((Submodule.Quotient.restrictScalarsEquiv (𝓞 K)
-      (LinearMap.range (I.subtype.lTensor P))).trans
+      (LinearMap.range ((I).subtype.lTensor P))).trans
         ((actualRRNormTensorIdealCokernelEquiv P I).restrictScalars (𝓞 K)))
 
 theorem actualRRNormTensorCokernel_card :

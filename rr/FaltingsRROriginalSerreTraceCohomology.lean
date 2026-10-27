@@ -26,8 +26,8 @@ local notation "S" => arithmeticSerreTarget C L hL
 local notation "hS" => arithmeticSerreTarget_locallyRankOne C L hL
 local notation "M" => commonCechFiniteModel C₀ L hL
 local notation "N" => arithmeticSerreTargetFiniteModel C L hL
-local notation "dD" => complexDifferential (K := K) (DRR.dualD M.d)
-local notation "dS" => complexDifferential (K := K) N.d
+local notation "dD" => complexDifferential (K := K) (DRR.dualD (M).d)
+local notation "dS" => complexDifferential (K := K) (N).d
 local notation "T" => arithmeticS3BSerreTwoTermComparison C L hL
 local notation "U" => arithmeticS3BSerreTwoTermInverse C L hL
 local notation "eL₀" => originalRRFiniteModelPointH0 C₀ L hL M σ
@@ -149,10 +149,10 @@ def originalPointSerrePairing0 :
   letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
   letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
  
-  eS₁.symm.trans
+  (eS₁).symm.trans
     ((LinearEquiv.ofBijective (originalS3BComplexTrace C L hL σ).H1map
       (originalS3BComplexTrace_isQuasiIso C L hL σ).2).trans
-      ((originalComplexDualH1 σ M.d).trans eL₀.symm.dualMap))
+      ((originalComplexDualH1 σ (M).d).trans (eL₀).symm.dualMap))
 
 /-- Original S6 pairing H0(SL) -> dual FULL H1(L). -/
 def originalPointSerrePairing1 :
@@ -164,10 +164,10 @@ def originalPointSerrePairing1 :
   letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
   letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
  
-  eS₀.symm.trans
+  (eS₀).symm.trans
     ((LinearEquiv.ofBijective (originalS3BComplexTrace C L hL σ).H0map
       (originalS3BComplexTrace_isQuasiIso C L hL σ).1).trans
-      ((originalComplexDualH0 σ M.d).trans eL₁.symm.dualMap))
+      ((originalComplexDualH0 σ (M).d).trans (eL₁).symm.dualMap))
 
 /-- Actual inverse-trace readback in degree zero. -/
 theorem originalPointSerrePairing1_inverse (v : Module.Dual ℂ H[L,1]) :
@@ -176,7 +176,7 @@ theorem originalPointSerrePairing1_inverse (v : Module.Dual ℂ H[L,1]) :
     letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     (originalPointSerrePairing1 C L hL σ).symm v =
     eS₀ ((originalS3BComplexInverse C L hL σ).H0map
-      ((originalComplexDualH0 σ M.d).symm (eL₁.dualMap v))) := by
+      ((originalComplexDualH0 σ (M).d).symm ((eL₁).dualMap v))) := by
   letI : Algebra K ℂ := σ.toAlgebra
   letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
   letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
@@ -192,7 +192,7 @@ theorem originalPointSerrePairing0_inverse (v : Module.Dual ℂ H[L,0]) :
     letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     (originalPointSerrePairing0 C L hL σ).symm v =
     eS₁ ((originalS3BComplexInverse C L hL σ).H1map
-      ((originalComplexDualH1 σ M.d).symm (eL₀.dualMap v))) := by
+      ((originalComplexDualH1 σ (M).d).symm ((eL₀).dualMap v))) := by
   letI : Algebra K ℂ := σ.toAlgebra
   letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
   letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)

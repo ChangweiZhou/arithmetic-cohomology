@@ -67,41 +67,41 @@ local instance (j : ℕ) : FiniteDimensional ℂ (pointH C₀ σ (complexLine C�
   complexFibre_line_cohomology_finite C₀ σ _ (complexLine_locallyRankOne C₀ σ (twistDown E.ι O) (locallyRankOne_twistDown E.ι O E.cartier hO)) j
 local instance (j : ℕ) : FiniteDimensional ℂ (pointH C₀ σ (complexLine C₀ σ (twistDown E.ι SI)) j) :=
   complexFibre_line_cohomology_finite C₀ σ _ (complexLine_locallyRankOne C₀ σ (twistDown E.ι SI) (locallyRankOne_twistDown E.ι SI E.cartier hSI)) j
-local instance : FiniteDimensional ℂ (HR φ S0.X₁ 0) :=
+local instance : FiniteDimensional ℂ (HR φ (S0).X₁ 0) :=
   Module.Finite.equiv (LinearEquiv.ofBijective
     (cohomologyLinearMap φ (arithmeticOriginalKernelSheafMap C₀ σ E O) 0)
     (arithmeticOriginalKernelCohomology_bijective C₀ σ E O hO).1)
-local instance : FiniteDimensional ℂ (HR φ S0.X₁ 1) :=
+local instance : FiniteDimensional ℂ (HR φ (S0).X₁ 1) :=
   Module.Finite.equiv (LinearEquiv.ofBijective
     (cohomologyLinearMap φ (arithmeticOriginalKernelSheafMap C₀ σ E O) 1)
     (arithmeticOriginalKernelCohomology_bijective C₀ σ E O hO).2)
-local instance : FiniteDimensional ℂ (HR φ S0.X₃ 0) :=
+local instance : FiniteDimensional ℂ (HR φ (S0).X₃ 0) :=
   Module.Finite.equiv (originalArithmeticQuotientPointH0 C E O hO σ)
-local instance : Subsingleton (HR φ S0.X₃ 1) :=
+local instance : Subsingleton (HR φ (S0).X₃ 1) :=
   arithmeticComplexQuotientH1_subsingleton C₀ σ E O hO
-local instance : FiniteDimensional ℂ (HR φ S1.X₁ 0) :=
+local instance : FiniteDimensional ℂ (HR φ (S1).X₁ 0) :=
   Module.Finite.equiv (LinearEquiv.ofBijective
     (cohomologyLinearMap φ (arithmeticOriginalKernelSheafMap C₀ σ E SI) 0)
     (arithmeticOriginalKernelCohomology_bijective C₀ σ E SI hSI).1)
-local instance : FiniteDimensional ℂ (HR φ S1.X₁ 1) :=
+local instance : FiniteDimensional ℂ (HR φ (S1).X₁ 1) :=
   Module.Finite.equiv (LinearEquiv.ofBijective
     (cohomologyLinearMap φ (arithmeticOriginalKernelSheafMap C₀ σ E SI) 1)
     (arithmeticOriginalKernelCohomology_bijective C₀ σ E SI hSI).2)
-local instance : FiniteDimensional ℂ (HR φ S1.X₃ 0) :=
+local instance : FiniteDimensional ℂ (HR φ (S1).X₃ 0) :=
   Module.Finite.equiv (originalArithmeticQuotientPointH0 C E SI hSI σ)
-local instance : Subsingleton (HR φ S1.X₃ 1) :=
+local instance : Subsingleton (HR φ (S1).X₃ 1) :=
   arithmeticComplexQuotientH1_subsingleton C₀ σ E SI hSI
 
 /-- Only the two existing scalar kernel maps, in their original order. -/
 def originalAdjunctionScalarKernelPointLambda :
-    pointLambda C₀ σ (complexLine C₀ σ I) ≃ₗ[ℂ] pointLambda C₀ σ S0.X₁ :=
-  (determinantEquiv φ (PB.mapIso (originalAdjunctionScalarKernelIso C E hO).symm)).trans
+    pointLambda C₀ σ (complexLine C₀ σ I) ≃ₗ[ℂ] pointLambda C₀ σ (S0).X₁ :=
+  (determinantEquiv φ ((PB).mapIso (originalAdjunctionScalarKernelIso C E hO).symm)).trans
     (arithmeticOriginalKernelPointLambdaEquiv C₀ σ E O hO)
 
 /-- Only the two existing dual kernel maps, in their original order. -/
 def originalAdjunctionDualKernelPointLambda :
-    pointLambda C₀ σ (complexLine C₀ σ SO) ≃ₗ[ℂ] pointLambda C₀ σ S1.X₁ :=
-  (determinantEquiv φ (PB.mapIso (originalAdjunctionDualKernelIso C E hO))).trans
+    pointLambda C₀ σ (complexLine C₀ σ SO) ≃ₗ[ℂ] pointLambda C₀ σ (S1).X₁ :=
+  (determinantEquiv φ ((PB).mapIso (originalAdjunctionDualKernelIso C E hO))).trans
     (arithmeticOriginalKernelPointLambdaEquiv C₀ σ E SI hSI)
 
 /-- Actual scalar insertion on the SAME genuine integral lambda element and
@@ -181,12 +181,12 @@ vectors. The proof extends the genuine integral-generator equation, not a
 chosen complex frame normalization. -/
 theorem originalAdjunctionPointScalarInsertion_apply
     (z : pointLambda C₀ σ (complexLine C₀ σ I))
-    (u : TopExterior (HR φ S0.X₃ 0)) :
+    (u : TopExterior (HR φ (S0).X₃ 0)) :
     originalAdjunctionPointScalarInsertion C E hO σ (z ⊗ₜ[ℂ] u) =
       (-1 : ℂ)^(originalArithmeticInsertionKoszulExponent C E O hO σ) •
         sequenceImageInsertion φ S0 hS0
           (originalAdjunctionScalarKernelPointLambda C E hO σ z ⊗ₜ[ℂ] u) := by
-  obtain ⟨z, rfl⟩ := eI.surjective z
+  obtain ⟨z, rfl⟩ := (eI).surjective z
   obtain ⟨u, rfl⟩ := (originalAdjunctionCanonicalUnitPointExterior C E hO σ).surjective u
   induction z using TensorProduct.induction_on with
   | zero => simp only [map_zero, TensorProduct.zero_tmul, smul_zero]
@@ -216,12 +216,12 @@ theorem originalAdjunctionPointScalarInsertion_apply
 /-- The actual dual insertion on arbitrary original complex vectors. -/
 theorem originalAdjunctionPointDualInsertion_apply
     (z : pointLambda C₀ σ (complexLine C₀ σ SO))
-    (v : TopExterior (HR φ S1.X₃ 0)) :
+    (v : TopExterior (HR φ (S1).X₃ 0)) :
     originalAdjunctionPointDualInsertion C E hO σ (z ⊗ₜ[ℂ] v) =
       (-1 : ℂ)^(originalArithmeticInsertionKoszulExponent C E SI hSI σ) •
         sequenceImageInsertion φ S1 hS1
           (originalAdjunctionDualKernelPointLambda C E hO σ z ⊗ₜ[ℂ] v) := by
-  obtain ⟨z, rfl⟩ := eSO.surjective z
+  obtain ⟨z, rfl⟩ := (eSO).surjective z
   obtain ⟨v, rfl⟩ := (originalArithmeticQuotientPointExterior C E SI hSI σ).surjective v
   induction z using TensorProduct.induction_on with
   | zero => simp only [map_zero, TensorProduct.zero_tmul, smul_zero]

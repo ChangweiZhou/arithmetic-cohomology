@@ -43,9 +43,9 @@ variable
   (omega_rel : (resFrameLines% actualRRDivisor) (C.toProjectiveFlatRelativeCurve))
   (eOmega : (resFrameLines% actualRRDivisorSheaf) (C.toProjectiveFlatRelativeCurve) hregular hdim omega_rel ≅ omegaAdj C)
 local notation "E" => (resFrameLines% actualRRHorizontalCartier) C₀ hregular hdim p hp
-local instance : IsIntegral E.D := (resFrameLines% actualRRPrimeClosure_isIntegral) C₀ p
-local notation "S" => arithmeticSerreTarget C (immersionIdealSheaf E.ι) E.cartier
-local notation "hS" => arithmeticSerreTarget_locallyRankOne C _ E.cartier
+local instance : IsIntegral (E).D := (resFrameLines% actualRRPrimeClosure_isIntegral) C₀ p
+local notation "S" => arithmeticSerreTarget C (immersionIdealSheaf (E).ι) (E).cartier
+local notation "hS" => arithmeticSerreTarget_locallyRankOne C _ (E).cartier
 local notation "Lω" => (resFrameLines% actualRRDivisorSheaf) C₀ hregular hdim omega_rel
 local notation "hLω" => (resFrameLines% actualRRDivisorSheaf_locallyRankOne) C₀ hregular hdim omega_rel
 local notation "Pp" => (resFrameLines% actualRRPrimePositive) C₀ hregular hdim p

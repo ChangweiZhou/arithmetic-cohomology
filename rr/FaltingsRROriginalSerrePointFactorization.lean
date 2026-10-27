@@ -35,19 +35,19 @@ local notation "S" => arithmeticSerreTarget C L hL
 local notation "hS" => arithmeticSerreTarget_locallyRankOne C L hL
 local notation "M" => commonCechFiniteModel C₀ L hL
 local notation "N" => arithmeticSerreTargetFiniteModel C L hL
-local notation "p₀" => integralDeterminantData (𝓞 K) K M.P0
-local notation "p₁" => integralDeterminantData (𝓞 K) K M.P1
-local notation "q₀" => integralDeterminantData (𝓞 K) K N.P0
-local notation "q₁" => integralDeterminantData (𝓞 K) K N.P1
-local notation "V₀" => complexTerm (R := 𝓞 K) (K := K) M.P0
-local notation "V₁" => complexTerm (R := 𝓞 K) (K := K) M.P1
-local notation "D₀" => complexTerm (R := 𝓞 K) (K := K) (Module.Dual (𝓞 K) M.P1)
-local notation "D₁" => complexTerm (R := 𝓞 K) (K := K) (Module.Dual (𝓞 K) M.P0)
-local notation "W₀" => complexTerm (R := 𝓞 K) (K := K) N.P0
-local notation "W₁" => complexTerm (R := 𝓞 K) (K := K) N.P1
-local notation "dM" => complexDifferential (K := K) M.d
-local notation "dD" => complexDifferential (K := K) (DRR.dualD M.d)
-local notation "dN" => complexDifferential (K := K) N.d
+local notation "p₀" => integralDeterminantData (𝓞 K) K (M).P0
+local notation "p₁" => integralDeterminantData (𝓞 K) K (M).P1
+local notation "q₀" => integralDeterminantData (𝓞 K) K (N).P0
+local notation "q₁" => integralDeterminantData (𝓞 K) K (N).P1
+local notation "V₀" => complexTerm (R := 𝓞 K) (K := K) (M).P0
+local notation "V₁" => complexTerm (R := 𝓞 K) (K := K) (M).P1
+local notation "D₀" => complexTerm (R := 𝓞 K) (K := K) (Module.Dual (𝓞 K) (M).P1)
+local notation "D₁" => complexTerm (R := 𝓞 K) (K := K) (Module.Dual (𝓞 K) (M).P0)
+local notation "W₀" => complexTerm (R := 𝓞 K) (K := K) (N).P0
+local notation "W₁" => complexTerm (R := 𝓞 K) (K := K) (N).P1
+local notation "dM" => complexDifferential (K := K) (M).d
+local notation "dD" => complexDifferential (K := K) (DRR.dualD (M).d)
+local notation "dN" => complexDifferential (K := K) (N).d
 local notation "U" => arithmeticS3BSerreTwoTermInverse C L hL
 local notation "eL₀" => originalRRFiniteModelPointH0 C₀ L hL M σ
 local notation "eL₁" => originalRRFiniteModelPointH1 C₀ L hL M σ
@@ -60,9 +60,9 @@ local instance : InnerProductSpace.Core ℂ V₀ :=
 local instance : InnerProductSpace.Core ℂ V₁ :=
   (serrePointOwner% originalFiniteCoordinateCore) (complexTermBasis p₁)
 local instance : InnerProductSpace.Core ℂ D₀ :=
-  (serrePointOwner% originalFiniteCoordinateCore) (complexTermBasis p₁.dual)
+  (serrePointOwner% originalFiniteCoordinateCore) (complexTermBasis (p₁).dual)
 local instance : InnerProductSpace.Core ℂ D₁ :=
-  (serrePointOwner% originalFiniteCoordinateCore) (complexTermBasis p₀.dual)
+  (serrePointOwner% originalFiniteCoordinateCore) (complexTermBasis (p₀).dual)
 local instance : InnerProductSpace.Core ℂ W₀ :=
   (serrePointOwner% originalFiniteCoordinateCore) (complexTermBasis q₀)
 local instance : InnerProductSpace.Core ℂ W₁ :=
@@ -92,7 +92,7 @@ def originalSerreModelCohomologyDual :
   letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
   letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
  
-  ((cohomologyContraction dM).symm.trans (originalIntegralDualTop p₀ p₁ M.d)).trans
+  ((cohomologyContraction dM).symm.trans (originalIntegralDualTop p₀ p₁ (M).d)).trans
     (cohomologyContraction dD)
 
 /-- The integral reversal square, with the original full-cohomology
@@ -101,16 +101,16 @@ theorem originalSerreModelCohomologyDual_square :
     letI : Algebra K ℂ := σ.toAlgebra
     letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
     letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
-    ((integralDualDeterminant p₀ p₁ M.d).baseChange (𝓞 K) ℂ _ _).trans
-        (originalIntegralCohomologyCoordinate p₁.dual p₀.dual (DRR.dualD M.d)) =
-      (originalIntegralCohomologyCoordinate p₀ p₁ M.d).trans
+    ((integralDualDeterminant p₀ p₁ (M).d).baseChange (𝓞 K) ℂ _ _).trans
+        (originalIntegralCohomologyCoordinate (p₁).dual (p₀).dual (DRR.dualD (M).d)) =
+      (originalIntegralCohomologyCoordinate p₀ p₁ (M).d).trans
         (originalSerreModelCohomologyDual C L hL σ) := by
   letI : Algebra K ℂ := σ.toAlgebra
   letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
   letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   apply LinearEquiv.ext
   intro x
-  have h := LinearEquiv.congr_fun (originalIntegralDual_exterior_square p₀ p₁ M.d) x
+  have h := LinearEquiv.congr_fun (originalIntegralDual_exterior_square p₀ p₁ (M).d) x
   simp only [LinearEquiv.trans_apply] at h
   simp only [originalIntegralCohomologyCoordinate, originalSerreModelCohomologyDual,
     originalIntegralDualTop, LinearEquiv.trans_apply, LinearEquiv.symm_apply_apply]
@@ -124,8 +124,8 @@ theorem originalSerre_integralCohomology_square :
     letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
     letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     ((SERRE_lambda C L hL).baseChange (𝓞 K) ℂ _ _).trans
-        (originalIntegralCohomologyCoordinate q₀ q₁ N.d) =
-      (originalIntegralCohomologyCoordinate p₀ p₁ M.d).trans
+        (originalIntegralCohomologyCoordinate q₀ q₁ (N).d) =
+      (originalIntegralCohomologyCoordinate p₀ p₁ (M).d).trans
         ((originalSerreModelCohomologyDual C L hL σ).trans
           (cohomologyExteriorTransport
             (LinearEquiv.ofBijective (originalS3BComplexInverse C L hL σ).H0map
@@ -150,7 +150,7 @@ theorem originalPointSerreLambda_factorization :
     letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
     letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     originalPointSerreLambda C L hL σ =
-      (cohomologyExteriorTransport eL₀.symm eL₁.symm).trans
+      (cohomologyExteriorTransport (eL₀).symm (eL₁).symm).trans
         ((originalSerreModelCohomologyDual C L hL σ).trans
           (cohomologyExteriorTransport
             ((LinearEquiv.ofBijective (originalS3BComplexInverse C L hL σ).H0map
@@ -165,7 +165,7 @@ theorem originalPointSerreLambda_factorization :
   let u1 := LinearEquiv.ofBijective (originalS3BComplexInverse C L hL σ).H1map
     (originalS3BComplexInverse_isQuasiIso C L hL σ).2
   have hLcomp : (cohomologyExteriorTransport eL₀ eL₁).trans
-      (cohomologyExteriorTransport eL₀.symm eL₁.symm) =
+      (cohomologyExteriorTransport (eL₀).symm (eL₁).symm) =
       LinearEquiv.refl ℂ (CohomologyLine (TwoTermH0 dM) (TwoTermH1 dM)) := by
     have h := (serrePointOwner% originalCohomologyTransport_conjugate)
       (Module.finBasis ℂ (TwoTermH0 dM)) (Module.finBasis ℂ (TwoTermH1 dM))
@@ -175,7 +175,7 @@ theorem originalPointSerreLambda_factorization :
     simpa only [LinearEquiv.trans_refl, cohomologyExteriorTransport_refl,
       LinearEquiv.refl_trans] using h
   have hL : (cohomologyExteriorTransport eL₀ eL₁).symm =
-      cohomologyExteriorTransport eL₀.symm eL₁.symm := by
+      cohomologyExteriorTransport (eL₀).symm (eL₁).symm := by
     apply LinearEquiv.ext
     intro x
     have h := LinearEquiv.congr_fun hLcomp ((cohomologyExteriorTransport eL₀ eL₁).symm x)
@@ -193,7 +193,7 @@ theorem originalPointSerreLambda_factorization :
   apply LinearEquiv.ext
   intro x
   have hI := LinearEquiv.congr_fun (originalSerre_integralCohomology_square C L hL σ)
-    ((originalIntegralCohomologyCoordinate p₀ p₁ M.d).symm
+    ((originalIntegralCohomologyCoordinate p₀ p₁ (M).d).symm
       ((cohomologyExteriorTransport eL₀ eL₁).symm x))
   simp only [LinearEquiv.trans_apply, LinearEquiv.apply_symm_apply] at hI
   simp only [originalPointSerreLambda,

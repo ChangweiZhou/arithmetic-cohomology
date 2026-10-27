@@ -99,13 +99,13 @@ private theorem originalAdjunctionScalarPointArrow (q : ℕ)
     (x : HR φ (complexLine C₀ σ I) q) :
     PointPair.seqF φ S0 q
       (cohomologyLinearMap φ (arithmeticOriginalKernelSheafMap C₀ σ E O) q
-        (cohomologyEquiv φ (PB.mapIso
+        (cohomologyEquiv φ ((PB).mapIso
           (originalAdjunctionScalarKernelIso C E hO).symm) q x)) =
-    cohomologyLinearMap φ (PB.map (immersionIdealInclusion E.ι)) q x := by
-  have hs : PB.map (originalAdjunctionScalarKernelIso C E hO).inv ≫
-      arithmeticOriginalKernelSheafMap C₀ σ E O ≫ S0.f =
-      PB.map (immersionIdealInclusion E.ι) := by
-    rw [arithmeticOriginalKernelSheafMap_inclusion, ← PB.map_comp,
+    cohomologyLinearMap φ ((PB).map (immersionIdealInclusion E.ι)) q x := by
+  have hs : (PB).map (originalAdjunctionScalarKernelIso C E hO).inv ≫
+      arithmeticOriginalKernelSheafMap C₀ σ E O ≫ (S0).f =
+      (PB).map (immersionIdealInclusion E.ι) := by
+    rw [arithmeticOriginalKernelSheafMap_inclusion, ← (PB).map_comp,
       originalAdjunctionScalarKernel_inv_inclusion]
   have h := congrArg (fun f => cohomologyLinearMap φ f q x) hs
   simpa only [PointPair.moduleMap_comp, LinearMap.comp_apply,
@@ -115,16 +115,16 @@ private theorem originalAdjunctionDualPointArrow (q : ℕ)
     (x : HR φ (complexLine C₀ σ SO) q) :
     PointPair.seqF φ S1 q
       (cohomologyLinearMap φ (arithmeticOriginalKernelSheafMap C₀ σ E SI) q
-        (cohomologyEquiv φ (PB.mapIso
+        (cohomologyEquiv φ ((PB).mapIso
           (originalAdjunctionDualKernelIso C E hO)) q x)) =
     cohomologyLinearMap φ
-      (PB.map (arithmeticSerreTargetMap C E.cartier hO
+      ((PB).map (arithmeticSerreTargetMap C E.cartier hO
         (immersionIdealInclusion E.ι))) q x := by
-  have hs : PB.map (originalAdjunctionDualKernelIso C E hO).hom ≫
-      arithmeticOriginalKernelSheafMap C₀ σ E SI ≫ S1.f =
-      PB.map (arithmeticSerreTargetMap C E.cartier hO
+  have hs : (PB).map (originalAdjunctionDualKernelIso C E hO).hom ≫
+      arithmeticOriginalKernelSheafMap C₀ σ E SI ≫ (S1).f =
+      (PB).map (arithmeticSerreTargetMap C E.cartier hO
         (immersionIdealInclusion E.ι)) := by
-    rw [arithmeticOriginalKernelSheafMap_inclusion, ← PB.map_comp,
+    rw [arithmeticOriginalKernelSheafMap_inclusion, ← (PB).map_comp,
       originalAdjunctionDualKernel_hom_inclusion]
   have h := congrArg (fun f => cohomologyLinearMap φ f q x) hs
   simpa only [PointPair.moduleMap_comp, LinearMap.comp_apply,
@@ -143,10 +143,10 @@ variable {K : Type} [Field K] [NumberField K]
   (hp : (C.f p.1).asIdeal = ⊥)
 local notation "C₀" => C.toProjectiveFlatRelativeCurve
 local notation "E" => (outerLines% actualRRHorizontalCartier) C₀ hregular hdim p hp
-local notation "I" => immersionIdealSheaf E.ι
+local notation "I" => immersionIdealSheaf (E).ι
 local notation "O" => SheafOfModules.unit C.X.ringCatSheaf
 local notation "hO" => locallyRankOne_unit C.X
-local notation "SI" => arithmeticSerreTarget C I E.cartier
+local notation "SI" => arithmeticSerreTarget C I (E).cartier
 local notation "SO" => arithmeticSerreTarget C O hO
 local notation "φ" => baseHom (complexFibreMap C₀ w.embedding)
 local notation "qE" => arithmeticComplexSupportInclusion C₀ w.embedding E
@@ -163,26 +163,26 @@ local notation "PB1" => originalAdjunctionPointPairB1 C hregular hdim w p hp
 
 /-- The exact outer sign is +1, obtained before taking norms. The dummy
 linear-equivalence argument retains the literal original carrier parameters. -/
-def originalAdjunctionPointPair_f_exponent : ℕ := (fun _ : HR φ S0.X₁ 0 ≃ₗ[ℂ]
-    HR φ S0.X₁ 0 => 0) (i0.symm.trans i0)
-def originalAdjunctionPointPair_h_exponent : ℕ := (fun _ : HR φ S0.X₁ 1 ≃ₗ[ℂ]
-    HR φ S0.X₁ 1 => 0) (i1.symm.trans i1)
+def originalAdjunctionPointPair_f_exponent : ℕ := (fun _ : HR φ (S0).X₁ 0 ≃ₗ[ℂ]
+    HR φ (S0).X₁ 0 => 0) ((i0).symm.trans i0)
+def originalAdjunctionPointPair_h_exponent : ℕ := (fun _ : HR φ (S0).X₁ 1 ≃ₗ[ℂ]
+    HR φ (S0).X₁ 1 => 0) ((i1).symm.trans i1)
 
 /-- The literal f/h' square, with the actual kernel equivalences. -/
 theorem originalAdjunctionPointPair_f_adjoint
-    (y : HR φ S1.X₁ 1) (x : HR φ S0.X₁ 0) :
+    (y : HR φ (S1).X₁ 1) (x : HR φ (S0).X₁ 0) :
     PB0 y (PointPair.seqF φ S0 0 x) =
       (-1 : ℂ) ^ originalAdjunctionPointPair_f_exponent C hregular hdim w p hp *
         PA0 (PointPair.seqF φ S1 1 y) x := by
-  obtain ⟨x,rfl⟩ := i0.surjective x
-  obtain ⟨y,rfl⟩ := s1.surjective y
+  obtain ⟨x,rfl⟩ := (i0).surjective x
+  obtain ⟨y,rfl⟩ := (s1).surjective y
   simp only [originalAdjunctionPointPair_f_exponent, pow_zero, one_mul,
     originalAdjunctionPointPairA0, originalAdjunctionPointPairB0,
     LinearEquiv.trans_apply, LinearEquiv.dualMap_apply,
     LinearEquiv.symm_apply_apply]
   change originalPointSerrePairing0 C O hO w.embedding y
       (PointPair.seqF φ S0 0 (i0 x)) =
-    originalPointSerrePairing0 C I E.cartier w.embedding
+    originalPointSerrePairing0 C I (E).cartier w.embedding
       (PointPair.seqF φ S1 1 (s1 y)) x
   rw [show PointPair.seqF φ S0 0 (i0 x) = _ from
       originalAdjunctionScalarPointArrow C E w.embedding 0 x,
@@ -192,17 +192,17 @@ theorem originalAdjunctionPointPair_f_adjoint
 
 /-- The literal h/f' square, retaining full H1 on the scalar row. -/
 theorem originalAdjunctionPointPair_h_adjoint
-    (y : HR φ S1.X₁ 0) (x : HR φ S0.X₁ 1) :
+    (y : HR φ (S1).X₁ 0) (x : HR φ (S0).X₁ 1) :
     PA1 (PointPair.seqF φ S1 0 y) x =
       (-1 : ℂ) ^ originalAdjunctionPointPair_h_exponent C hregular hdim w p hp *
         PB1 y (PointPair.seqF φ S0 1 x) := by
-  obtain ⟨x,rfl⟩ := i1.surjective x
-  obtain ⟨y,rfl⟩ := s0.surjective y
+  obtain ⟨x,rfl⟩ := (i1).surjective x
+  obtain ⟨y,rfl⟩ := (s0).surjective y
   simp only [originalAdjunctionPointPair_h_exponent, pow_zero, one_mul,
     originalAdjunctionPointPairA1, originalAdjunctionPointPairB1,
     LinearEquiv.trans_apply, LinearEquiv.dualMap_apply,
     LinearEquiv.symm_apply_apply]
-  change originalPointSerrePairing1 C I E.cartier w.embedding
+  change originalPointSerrePairing1 C I (E).cartier w.embedding
       (PointPair.seqF φ S1 0 (s0 y)) x =
     originalPointSerrePairing1 C O hO w.embedding y
       (PointPair.seqF φ S0 1 (i1 x))
