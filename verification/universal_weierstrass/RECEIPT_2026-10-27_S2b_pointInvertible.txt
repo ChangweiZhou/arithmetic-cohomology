@@ -1,0 +1,41 @@
+# Receipt (targeted: the listed modules' oleans were deleted and rebuilt; imports are covered by earlier receipts)
+date_utc: 2026-10-27T17:04:09Z
+git_head_before_commit: 0c5fe43081ea06433e182374c78378fdcc810529
+lean: Lean (version 4.28.0, x86_64-unknown-linux-gnu, commit 7e01a1bf5c70fc6167d49c345d3bf80596e9a79b, Release)
+lake: Lake version 5.0.0-src+7e01a1b (Lean version 4.28.0)
+mathlib checkout HEAD: 8f9d9cff6bd728b17a24e163c9402775d9e6a365
+
+## sha256 of checked sources
+cd5b84d7c10813bc7fd76e09760df4ea506bfa1041df4ecdca9849b7aee0a8f0  RequestProject/Mumford/UniversalWeierstrass/PointBundle.lean
+35fabab5dc78734985716d8851569ef17daa115b34011ab5456704cdabe19a7f  RequestProject/Mumford/UniversalWeierstrass/PointInvertible.lean
+0e3ee90d0f0e72c2c8b96689d24066b8cb2cba5d5589914e833ea44de66cab47  Verification/PointInvertibleAudit.lean
+
+## command 1: lake build RequestProject.Mumford.UniversalWeierstrass.PointBundle RequestProject.Mumford.UniversalWeierstrass.PointInvertible
+⚠ [1849/1974] Replayed RequestProject.Mumford.UniversalWeierstrass.Weight
+⚠ [1850/1974] Replayed RequestProject.Infrastructure.SubBasis
+⚠ [1851/1974] Replayed RequestProject.Mumford.UniversalWeierstrass.TwistN
+⚠ [1866/1974] Replayed RequestProject.Infrastructure.DetLine
+⚠ [2510/2534] Replayed RequestProject.Infrastructure.DetLineBC
+⚠ [2511/2534] Replayed RequestProject.Infrastructure.CotangentDet
+⚠ [2527/2534] Replayed RequestProject.Infrastructure.CotangentLocalization
+⚠ [2528/2534] Replayed RequestProject.Infrastructure.CotangentDetMap
+⚠ [2529/2534] Replayed RequestProject.Infrastructure.DetCompute
+⚠ [2530/2534] Replayed RequestProject.Mumford.UniversalWeierstrass.Omega
+⚠ [2531/2534] Replayed RequestProject.Mumford.UniversalWeierstrass.C2Weights
+✔ [2533/2534] Built RequestProject.Mumford.UniversalWeierstrass.PointBundle (8.1s)
+✔ [2534/2534] Built RequestProject.Mumford.UniversalWeierstrass.PointInvertible (5.5s)
+Build completed successfully (2534 jobs).
+exit_code: 0
+
+## command 2: lake env lean Verification/PointInvertibleAudit.lean
+'ArithCoh.UniversalWeierstrass.WQ_cohomology' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.UniversalWeierstrass.weqZ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.UniversalWeierstrass.y_mul_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.UniversalWeierstrass.mQ_eq_span' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.UniversalWeierstrass.mQ_mul_JQ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.UniversalWeierstrass.monicPolar_x_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.UniversalWeierstrass.WQ_mQ_invertible' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit_code: 0
+
+## source scan: grep -nwE sorry|admit|axiom|unsafe|implemented_by|native_decide (lines containing #print axioms removed)
+(no matches)

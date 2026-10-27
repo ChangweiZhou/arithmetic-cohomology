@@ -1015,8 +1015,8 @@ File: `PointBundle.lean`.
 - `lamQ` is free of rank one on the canonical `lamQGen`.
 - `evH0_bijective`: `H⁰(𝒪(O)) ≅ k_Q`. This is the long exact sequence of
   `0 → 𝒪(O − Q) → 𝒪(O) → k_Q → 0`.
-- `WQ` gives a base with such a `Q`: the universal curve over `ℤ[a₁, a₂, a₃, a₄, x₀]` with
-  `a₆ = −(x₀³ + a₂x₀² + a₄x₀)`. `WQ_cohomology` states the vanishing there.
+- `WQ` gives a base with such a `Q`; see Amendment S2b for its final form, on which `Q` is
+  smooth. `WQ_cohomology` states the vanishing there.
 
 **Comparison with `𝒪(n·O)`.** `χ = 0` and `H⁰ = 0`, while `H⁰(𝒪) = k`. So the cohomology is not
 that of any `𝒪(n·O)`. Bundle isomorphisms are not defined in the chart model, so only cohomology is
@@ -1025,6 +1025,28 @@ compared.
 **Not formalized.**
 - `𝒪(P − O) ≅ 𝒪(O − Q)` for `P = −Q`, via `x − x₀`.
 - Sections `Q` with `y₀ ≠ 0`, which meet both charts.
+
+**Amendment S2b (2026-10-27, checked).** Receipt
+`verification/universal_weierstrass/RECEIPT_2026-10-27_S2b_pointInvertible.txt` (7 reports,
+standard). File: `PointInvertible.lean`. The S2 receipt was regenerated for the amended
+`PointBundle.lean`.
+
+*Correction to S2.* `m_Q` is invertible only where `Q` is a smooth point of the fibre. So
+`𝒪(O − Q)` is a line bundle only then. Without that condition, the `H⁰`/`H¹` computation of S2 is
+for the rank-one torsion-free module.
+
+*Results.*
+- `weqZ`: the Weierstrass equation in `O(D₊Z)`.
+- `y_mul_eq`: `y(y + a₁x + a₃) = (x − x₀)g(x)`.
+- `mQ_eq_span`: `m_Q = (x − x₀, y)`.
+- `mQ_mul_JQ`: if `u = a₁x₀ + a₃` (`= ∂F/∂y` at `Q`) is a unit, then `m_Q · J_Q = (x − x₀)`, where
+  `J_Q` is the ideal of `−Q`.
+- `monicPolar_x_sub`: `x − x₀` is a non-zero-divisor.
+- Hence `m_Q` is invertible, and `𝒪(P − O) ≅ 𝒪(O − Q)` for `P = −Q` via `x − x₀`, at the level of
+  ideals.
+
+*Changed base.* `WQ` is now `ℤ[a₁, a₂, a₄, x₀]` with `a₃ = 1 − a₁x₀` (so `u = 1`) and
+`a₆ = −(x₀³ + a₂x₀² + a₄x₀)`. `WQ_mQ_invertible` states the invertibility there.
 
 ## 29. (S3) Symbols without disjointness; a first-slot divisor through `O` (2026-10-27)
 

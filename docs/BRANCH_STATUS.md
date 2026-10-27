@@ -15,6 +15,16 @@ Details: write-up §30.
 - The frames are dual to the global `η`.
 - Not done: conversion to a Mathlib `SheafOfModules`.
 
+## October 27 (round S): S2b. `m_Q` is invertible at a smooth `Q` (checked; corrects S2)
+
+Receipt `verification/universal_weierstrass/RECEIPT_2026-10-27_S2b_pointInvertible.txt` (7 reports,
+standard). Details: write-up §28, Amendment S2b.
+- `m_Q = (x − x₀, y)`.
+- `m_Q · J_Q = (x − x₀)` when `a₁x₀ + a₃` is a unit. So `𝒪(O − Q)` is a line bundle, isomorphic to
+  `𝒪(P − O)` for `P = −Q`.
+- The base `WQ` now has `a₃ = 1 − a₁x₀`. Without smoothness at `Q`, S2's computation is for a
+  torsion-free module, not a line bundle.
+
 ## October 27 (round S): S3. Symbols without disjointness (checked)
 
 Receipt `verification/universal_weierstrass/RECEIPT_2026-10-27_S3_effectiveSymbols.txt` (6 reports,

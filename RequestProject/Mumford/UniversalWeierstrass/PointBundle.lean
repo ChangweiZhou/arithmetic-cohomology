@@ -23,8 +23,11 @@ isomorphisms are not defined in this chart model, so only the cohomology is comp
 * `lamQ`, free of rank one on the canonical `lamQGen = det(∅) ⊗ det(∅)^∨` (`lamQBasis`).
 * `evQ_H0_one`: `H⁰(𝒪(O)) = k · 1 → O(O)|_Q`, `1 ↦ 1`. This is the restriction map of
   `0 → 𝒪(O − Q) → 𝒪(O) → k_Q → 0`, an isomorphism; both `H¹` vanish.
-* `WQ`: a base where such a `Q` exists. It is `ℤ[a₁, a₂, a₃, a₄, x₀]` with
-  `a₆ = −(x₀³ + a₂x₀² + a₄x₀)`, and `Q = (x₀, 0)`.
+* `WQ`: a base where such a `Q` exists and is a smooth point of every fibre. It is
+  `ℤ[a₁, a₂, a₄, x₀]` with `a₃ = 1 − a₁x₀`, `a₆ = −(x₀³ + a₂x₀² + a₄x₀)` and `Q = (x₀, 0)`.
+
+`m_Q` is an invertible ideal, so `𝒪(O − Q)` is a line bundle, exactly when `Q` is a smooth point;
+see `PointInvertible.lean`. The cohomology here is computed for the module in general.
 
 For `P = −Q = (x₀, −a₁x₀ − a₃)`, `div(x − x₀) = Q + P − 2O`, so `𝒪(P − O) ≅ 𝒪(O − Q)`. This
 identification is not formalized here.
@@ -238,26 +241,27 @@ end Bundle
 
 /-! ### A base with such a section -/
 
-/-- `ℤ[a₁, a₂, a₃, a₄, x₀]`. -/
-abbrev RQ := MvPolynomial (Fin 5) ℤ
+/-- `ℤ[a₁, a₂, a₄, x₀]`. -/
+abbrev RQ := MvPolynomial (Fin 4) ℤ
 
-/-- **The universal Weierstrass curve with a section `Q = (x₀, 0)`**: `a₆ = −(x₀³ + a₂x₀² + a₄x₀)`. -/
+/-- **The universal Weierstrass curve with a smooth section `Q = (x₀, 0)`**: `a₃ = 1 − a₁x₀`
+(so `∂F/∂y(Q) = a₁x₀ + a₃ = 1`) and `a₆ = −(x₀³ + a₂x₀² + a₄x₀)`. -/
 def WQ : WeierstrassCurve RQ where
   a₁ := MvPolynomial.X 0
   a₂ := MvPolynomial.X 1
-  a₃ := MvPolynomial.X 2
-  a₄ := MvPolynomial.X 3
-  a₆ := -(MvPolynomial.X 4 ^ 3 + MvPolynomial.X 1 * MvPolynomial.X 4 ^ 2 +
-    MvPolynomial.X 3 * MvPolynomial.X 4)
+  a₃ := 1 - MvPolynomial.X 0 * MvPolynomial.X 3
+  a₄ := MvPolynomial.X 2
+  a₆ := -(MvPolynomial.X 3 ^ 3 + MvPolynomial.X 1 * MvPolynomial.X 3 ^ 2 +
+    MvPolynomial.X 2 * MvPolynomial.X 3)
 
-lemma WQ_point : (0 : RQ) ^ 2 + WQ.a₁ * MvPolynomial.X 4 * 0 + WQ.a₃ * 0 =
-    MvPolynomial.X 4 ^ 3 + WQ.a₂ * MvPolynomial.X 4 ^ 2 + WQ.a₄ * MvPolynomial.X 4 + WQ.a₆ := by
+lemma WQ_point : (0 : RQ) ^ 2 + WQ.a₁ * MvPolynomial.X 3 * 0 + WQ.a₃ * 0 =
+    MvPolynomial.X 3 ^ 3 + WQ.a₂ * MvPolynomial.X 3 ^ 2 + WQ.a₄ * MvPolynomial.X 3 + WQ.a₆ := by
   simp only [WQ]; ring
 
 /-- **`H⁰ = H¹ = 0` for `𝒪(O − Q)` on the universal pointed curve.** -/
 theorem WQ_cohomology :
-    (∀ a : H0Q WQ (MvPolynomial.X 4) WQ_point, a = 0) ∧
-      LinearMap.range (dQ WQ (MvPolynomial.X 4) WQ_point) = ⊤ :=
+    (∀ a : H0Q WQ (MvPolynomial.X 3) WQ_point, a = 0) ∧
+      LinearMap.range (dQ WQ (MvPolynomial.X 3) WQ_point) = ⊤ :=
   ⟨H0Q_trivial _ _ _, range_dQ_eq_top _ _ _⟩
 
 end ArithCoh.UniversalWeierstrass
