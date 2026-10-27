@@ -227,6 +227,59 @@ theorem actualRRRestrictionQuotientBaseChange_natural (a : R[N] ⟶ R[M]) :
   | add x y hx hy => rw [map_add, map_add, hx, hy, map_add, map_add]
   | tmul z x => exact actualRRRestrictionQuotientBaseChange_tmul C E σ N M hN hM a z x
 
+private theorem actualRRCanonicalScalarExtension_tmul (N : C.X.Modules)
+    (hN : LocallyRankOne N) (z : ℂ) (k : K) (x : HR φ R[N] 0) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+    originalSupportedCanonicalPointScalarExtension C E N hN σ (z ⊗ₜ[K] (k ⊗ₜ[𝓞 K] x)) =
+      arithmeticOriginalQuotientH0 C σ E N hN
+        ((k • z) ⊗ₜ[𝓞 K] (originalSupportedQuotientEquiv C E N).symm x) := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+  unfold originalSupportedCanonicalPointScalarExtension
+  rw [LinearEquiv.trans_apply, LinearEquiv.trans_apply,
+    TensorProduct.AlgebraTensorModule.cancelBaseChange_tmul, LinearEquiv.baseChange_tmul]
+
+private theorem actualRRRestrictionCanonicalScalarExtension_tmul (a : R[N] ⟶ R[M])
+    (z : ℂ) (k : K) (x : HR φ R[N] 0) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+    actualRRRestrictionComplexH0Map C E σ N M a
+      (originalSupportedCanonicalPointScalarExtension C E N hN σ (z ⊗ₜ[K] (k ⊗ₜ[𝓞 K] x))) =
+    originalSupportedCanonicalPointScalarExtension C E M hM σ
+      (((cohomologyLinearMap φ a 0).baseChange K).baseChange ℂ (z ⊗ₜ[K] (k ⊗ₜ[𝓞 K] x))) := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+  rw [actualRRCanonicalScalarExtension_tmul C E σ N hN, LinearMap.baseChange_tmul,
+    LinearMap.baseChange_tmul, actualRRCanonicalScalarExtension_tmul C E σ M hM,
+    actualRRRestrictionQuotientBaseChange_natural C E σ N M hN hM a, LinearMap.baseChange_tmul,
+    actualRRRestrictionClosedH0_symm_natural C E σ N M a]
+
+set_option maxHeartbeats 1000000 in
+private theorem actualRRRestrictionCanonicalScalarExtension_left (a : R[N] ⟶ R[M]) (z : ℂ) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+    ∀ y : K ⊗[𝓞 K] HR φ R[N] 0,
+    actualRRRestrictionComplexH0Map C E σ N M a
+      (originalSupportedCanonicalPointScalarExtension C E N hN σ (z ⊗ₜ[K] y)) =
+    originalSupportedCanonicalPointScalarExtension C E M hM σ
+      (((cohomologyLinearMap φ a 0).baseChange K).baseChange ℂ (z ⊗ₜ[K] y)) := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+  intro y
+  induction y using TensorProduct.induction_on with
+  | zero => rw [TensorProduct.tmul_zero, map_zero, map_zero, map_zero, map_zero]
+  | add x y hx hy =>
+      rw [TensorProduct.tmul_add, map_add, map_add, hx, hy, map_add]
+      exact (map_add (originalSupportedCanonicalPointScalarExtension C E M hM σ) _ _).symm
+  | tmul k x => exact actualRRRestrictionCanonicalScalarExtension_tmul C E σ N M hN hM a z k x
+
 /-- The scalar-extended ORIGINAL canonical restriction-H0 map, including
 both scalar-extension stages and the retained closed-immersion comparison. -/
 theorem actualRRRestrictionCanonicalScalarExtension_natural (a : R[N] ⟶ R[M]) :
@@ -245,17 +298,7 @@ theorem actualRRRestrictionCanonicalScalarExtension_natural (a : R[N] ⟶ R[M]) 
   induction x using TensorProduct.induction_on with
   | zero => simp only [map_zero]
   | add x y hx hy => rw [map_add, map_add, hx, hy, map_add, map_add]
-  | tmul z x =>
-      induction x using TensorProduct.induction_on with
-      | zero => simp only [TensorProduct.tmul_zero, map_zero]
-      | add x y hx hy =>
-          rw [TensorProduct.tmul_add, map_add, map_add, hx, hy, map_add, map_add]
-      | tmul k x =>
-          simp only [originalSupportedCanonicalPointScalarExtension,
-            LinearEquiv.trans_apply, TensorProduct.AlgebraTensorModule.cancelBaseChange_tmul,
-            LinearEquiv.baseChange_tmul, LinearMap.baseChange_tmul]
-          rw [actualRRRestrictionQuotientBaseChange_natural,
-            LinearMap.baseChange_tmul, actualRRRestrictionClosedH0_symm_natural]
+  | tmul z x => exact actualRRRestrictionCanonicalScalarExtension_left C E σ N M hN hM a z x
 
 end OriginalRestriction
 
@@ -264,11 +307,11 @@ variable {K : Type} [Field K] [NumberField K]
   (C : ProjectiveFlatRelativeCurve K) (E : RelEffCartierDivisor C.f)
   [IsIntegral E.D] (σ : K →+* ℂ)
 attribute [local instance] coordinateAlgebra
-local instance : Field (primeHorizontalGenericField C E) := primeHorizontalGenericField_field C E
-local instance : FiniteDimensional K (primeHorizontalGenericField C E) := primeHorizontalGenericField_finite C E
-local instance : Algebra.IsSeparable K (primeHorizontalGenericField C E) := primeHorizontalGenericField_separable C E
-local notation "J" => (letI : Algebra K ℂ := σ.toAlgebra
-  primeHorizontalPointIndex K (primeHorizontalGenericField C E))
+attribute [local instance] instFieldPrimeHorizontalGenericField_faltingsRRActualRestrictionGreenFrame
+  instFiniteDimensionalPrimeHorizontalGenericField_faltingsRRActualRestrictionGreenFrame
+  instIsSeparablePrimeHorizontalGenericField_faltingsRRActualRestrictionGreenFrame
+local notation "J" =>
+  @primeHorizontalPointIndex K (primeHorizontalGenericField C E) _ _ _ σ.toAlgebra
 local notation "R[" F "]" => (Scheme.Modules.pullback E.ι).obj F
 local notation "i" => arithmeticComplexSupportInclusion C σ E
 local notation "r[" j "]" => actualRRRestrictionSupportPoint C E σ j
@@ -324,16 +367,32 @@ theorem actualRRRestrictionPointMap_ambient
   letI : Algebra K ℂ := σ.toAlgebra
   letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
   letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
-  let e := Scheme.Modules.pullbackComp r[j] i ≪≫
-    Scheme.Modules.pullbackCongr (actualRRRestrictionPointEvaluation._proof_5 C E σ j)
-  have hn := e.hom.naturality ((Scheme.Modules.pullback (complexFibreι C σ)).map a)
-  change (Scheme.Modules.pullback r[j]).map
+  have hn : (Scheme.Modules.pullback r[j]).map
       ((Scheme.Modules.pullback i).map
         ((Scheme.Modules.pullback (complexFibreι C σ)).map a)) ≫
       (actualRRRestrictionPointComparison C E σ M j).hom =
     (actualRRRestrictionPointComparison C E σ N j).hom ≫
       (Scheme.Modules.pullback q[j]).map
-        ((Scheme.Modules.pullback (complexFibreι C σ)).map a) at hn
+        ((Scheme.Modules.pullback (complexFibreι C σ)).map a) := by
+    have h1 : (Scheme.Modules.pullback r[j]).map ((Scheme.Modules.pullback i).map
+          ((Scheme.Modules.pullback (complexFibreι C σ)).map a)) ≫
+          (Scheme.Modules.pullbackComp r[j] i).hom.app (complexLine C σ M) =
+        (Scheme.Modules.pullbackComp r[j] i).hom.app (complexLine C σ N) ≫
+          (Scheme.Modules.pullback (r[j] ≫ i)).map
+            ((Scheme.Modules.pullback (complexFibreι C σ)).map a) :=
+      (Scheme.Modules.pullbackComp r[j] i).hom.naturality _
+    have h2 : (Scheme.Modules.pullback (r[j] ≫ i)).map
+          ((Scheme.Modules.pullback (complexFibreι C σ)).map a) ≫
+          (Scheme.Modules.pullbackCongr
+            (actualRRRestrictionPointEvaluation._proof_5 C E σ j)).hom.app (complexLine C σ M) =
+        (Scheme.Modules.pullbackCongr
+            (actualRRRestrictionPointEvaluation._proof_5 C E σ j)).hom.app (complexLine C σ N) ≫
+          (Scheme.Modules.pullback q[j]).map
+            ((Scheme.Modules.pullback (complexFibreι C σ)).map a) :=
+      (Scheme.Modules.pullbackCongr _).hom.naturality _
+    unfold actualRRRestrictionPointComparison
+    rw [Iso.trans_hom, Iso.trans_hom, Iso.app_hom, Iso.app_hom, Iso.app_hom, Iso.app_hom,
+      ← Category.assoc, h1, Category.assoc, h2, Category.assoc]
   unfold actualRRRestrictionPointMap
   rw [actualRRRestrictionComplexSheafMap_ambient, hn, Iso.inv_hom_id_assoc]
 
