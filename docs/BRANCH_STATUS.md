@@ -5,6 +5,15 @@ Updated 2026-10-27 for `codex/mumford-branch` (newest entry first; the 2026-10-1
 This page is the branch's current navigation and proof-boundary summary;
 dated reports remain historical evidence.
 
+## October 27 (round S): DRR coverage (summary)
+
+Write-up §32. DRR with canonical sections holds for:
+- `𝒪(n·O)`, `n ≥ 0`;
+- `𝒪(D)` for every divisor `D = V(f) − V(f₂)` of a rational section of `𝒪(n·O)`, `n ≥ 0`;
+- `𝒪(O − Q)` for a smooth section `Q = (x₀, 0)`.
+
+`𝒪(−m·O)` has `λ` but no DRR yet: the negative-degree VAR2 is missing.
+
 ## October 27 (round S): S5. DRR for `L = 𝒪(O − Q)`, `Q` a smooth section (checked)
 
 Receipt `verification/universal_weierstrass/RECEIPT_2026-10-27_S5_drrPoint.txt` (18 reports,

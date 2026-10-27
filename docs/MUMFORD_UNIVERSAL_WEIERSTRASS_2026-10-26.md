@@ -1156,3 +1156,25 @@ on every fibre (§28, S2b).
   derived from a general VAR2 for `L`.
 - The identification `⟨𝒪(O − Q), M⟩ = ⟨𝒪(O), M⟩ ⊗ ⟨𝒪(Q), M⟩^∨` is the norm-convention definition
   for the divisor `O − Q`.
+
+## 32. Coverage of DRR on the branch (2026-10-27)
+
+DRR is proved, with canonical sections, for these line bundles:
+
+| `L` | Theorem | Section |
+|---|---|---|
+| `𝒪(n·O)`, `n ≥ 0`; pairing in the `n·O` model | `drrIso`, `drrIso_section`, `universalWeierstrass_drr` | §17 |
+| `𝒪(D)` with `D = V(f) − V(f₂)` the divisor of any rational section `(f/f₂)·1_n` of `𝒪(n·O)`, `n ≥ 0`; pairing in the divisor-`D` model, compatible with changing the section | `drrIsoD`, `drrIsoD_section`, `drrIsoD_trans`, `universalWeierstrass_drr_divisor` | §26 |
+| `𝒪(O − Q)` for an affine section `Q = (x₀, 0)` with `a₁x₀ + a₃` a unit. This bundle is not isomorphic to any `𝒪(n·O)` | `drrIsoQ`, `drrIsoQ_section`, `universalWeierstrass_drr_point` | §31 |
+
+Represented but **without** DRR:
+- `𝒪(−m·O)`, `m ≥ 1`. `H⁰`, `H¹` and `λ` are built (§27). Still missing:
+  - the restriction sequences in negative degree, with their connecting maps;
+  - the norm `N_{mO}` for the negative twists `I_O^m ⊗ ω⁻¹`;
+  - the resulting VAR2.
+- `𝒪(O − Q)` without smoothness at `Q` (a torsion-free module, §28).
+
+Not represented:
+- sections `Q` with `y₀ ≠ 0`;
+- `𝒪(n·O − Q)` for `n ≠ 1`;
+- general elements of `Pic(E/S)`.
