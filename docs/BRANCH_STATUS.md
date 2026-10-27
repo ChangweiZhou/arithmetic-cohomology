@@ -5,6 +5,16 @@ Updated 2026-10-27 for `codex/mumford-branch` (newest entry first; the 2026-10-1
 This page is the branch's current navigation and proof-boundary summary;
 dated reports remain historical evidence.
 
+## October 27 (round T): T1. DRR for `L = 𝒪(−m·O)`, `m ≥ 1` (checked)
+
+Receipt `verification/universal_weierstrass/RECEIPT_2026-10-27_T1_drrNeg.txt` (23 reports,
+standard). Details: write-up §33.
+- Negative restriction sequences, with connecting maps `deltaNeg` and determinant isomorphisms
+  `restrictNeg` and `restrictNegZero`. They are characterized for every splitting and basis.
+- Twists `𝒪(w·O) ⊗ ω⁻¹` for all `w ∈ ℤ`, and their norms `N_{jO}` (`PairingG.lean`).
+- Negative-degree VAR2 `var2Neg`, with pairing `⟨𝒪(−D), M⟩ = N_D(M)^∨`.
+- `drrIsoNeg` and `drrIsoNeg_section`, and the universal instance `universalWeierstrass_drr_neg`.
+
 ## October 27 (round S): DRR coverage (summary)
 
 Write-up §32. DRR with canonical sections holds for:

@@ -1178,3 +1178,59 @@ Not represented:
 - sections `Q` with `y₀ ≠ 0`;
 - `𝒪(n·O − Q)` for `n ≠ 1`;
 - general elements of `Pic(E/S)`.
+
+## 33. DRR for `L = 𝒪(−m·O)`, `m ≥ 1` (2026-10-27, round T, item 1)
+
+Receipt `verification/universal_weierstrass/RECEIPT_2026-10-27_T1_drrNeg.txt`. It has 23 axiom
+reports, all `[propext, Classical.choice, Quot.sound]`. Files:
+- `Infrastructure/LineDual.lean`;
+- `UniversalWeierstrass/RestrictNeg.lean`, `PairingG.lean`, `Var2Neg.lean`, `DRRNeg.lean`.
+
+Write `S = 𝒪(−O)|_O` (the conormal line) and `FQ w = 𝒪(w·O)|_O = Fil w / Fil (w−1)`.
+
+**Restriction sequences** (`RestrictNeg.lean`).
+- `deltaNeg m : 𝒪(−m·O)|_O → H¹(𝒪(−(m+1)·O))`, `[h] ↦ −[h]`, is the connecting map of
+  `0 → 𝒪(−(m+1)·O) → 𝒪(−m·O) → 𝒪(−m·O)|_O → 0`. Since `H⁰ = 0` in negative degree, the long
+  exact sequence is `0 → FQ(−m) → H¹(−(m+1)) → H¹(−m) → 0`, split by `splitNeg`.
+- `restrictNeg m : λ(𝒪(−m·O)) ≃ λ(𝒪(−(m+1)·O)) ⊗ FQ(−m)`.
+  `restrictNeg_gen`: for **every** splitting `s` of `δ`, every basis `bF` and `b = π ∘ s.ℓ`, it maps
+  `det(b)^∨ ↦ det(δ bF, s.ℓ)^∨ ⊗ bF`. So it is the determinant of the sequence, with no choice.
+- `restrictNegZero : λ(𝒪) ≃ λ(𝒪(−O)) ⊗ 𝒪|_O`, with `restrictNegZero_gen` for every basis.
+- `h1NegBasis_det_h1Ad`: the adapted basis has determinant `(−1)^{m+1}` against the reference
+  basis. Hence `restrictNeg_lamNegGen`: `det ↦ (−1)^{m+1} det ⊗ [e_{−m}]`.
+
+**Twists of every weight** (`PairingG.lean`).
+- `FilY w` is `𝒪(w·O)` on `D₊Y` for `w ∈ ℤ`. `IO_pow_smul_FilY`: `I_O^j · 𝒪((w+j)·O) = 𝒪(w·O)`.
+- `MG w = 𝒪(w·O) ⊗ ω⁻¹`, with the local generator `m0G w = e_w ⊗ θ^∨`.
+- `restrictG_generator`: `M|_{jO}` is free of rank one on `1 ⊗ m0G w`, for all `j` and `w`.
+- `pairingG w j = N_{jO}(MG w)`; `pairingG_generator`.
+
+**VAR2** (`Var2Neg.lean`).
+- `mulS j : S^{⊗j} ≃ FQ(−j)`. `mulS_tprod`: `h₁|_O ⊗ ⋯ ⊗ h_j|_O ↦ (h₁⋯h_j)|_O`.
+- `lamNormalNeg m : λ(𝒪) ≃ λ(𝒪(−(m+1)·O)) ⊗ S^{⊗ m(m+1)/2}`. It is built from `restrictNegZero`,
+  `restrictNeg` and `mulS⁻¹`. `lamNormalNeg_gen` gives it on generators, up to the sign `negSign m`,
+  which squares to one.
+- `normIsoG : N_{jO}(M) ≃ (M|_O)^{⊗j}`. `normIsoG_smul`: `N(m) ↦ (m|_O)^{⊗j}` for every local
+  generator `m`.
+- `fibreIsoG : M|_O ≃ FQ(w+1)`. `fibreIsoG_tmul`: `(h ⊗ ψ)|_O ↦ ψ(θ)(O)·[h·t]`, where `t = x²/y`
+  is dual to `x'`, as in §15.
+- `pairingNormalNeg m : N_{(m+1)O}(L ⊗ ω⁻¹) ≃ S^{⊗ m(m+1)}`, for `L = 𝒪(−(m+1)·O)`.
+- `var2NegRaw m : λ(𝒪)^{⊗2} ≃ λ(L)^{⊗2} ⊗ N_{(m+1)O}(L ⊗ ω⁻¹)`, with `var2NegRaw_gen`.
+- **`var2Neg m : λ(L)^{⊗2} ≃ λ(𝒪)^{⊗2} ⊗ ⟨L, L ⊗ ω⁻¹⟩`**, with
+  `⟨L, L ⊗ ω⁻¹⟩ = pairNeg m = N_{(m+1)O}(L ⊗ ω⁻¹)^∨`. This is the norm convention
+  `⟨𝒪(−D), M⟩ = N_D(M|_D)^∨`, as in §31.
+  - It is `var2NegRaw` transposed by `transposeLine`, which uses the coevaluation
+    `k ≃ P ⊗ P^∨`. `coevLine_indep`: the coevaluation does not depend on the basis.
+  - `var2Neg_gen`: `det^{⊗2} ↦ det₀^{⊗2} ⊗ N(e ⊗ θ^∨)^∨`.
+
+**DRR** (`DRRNeg.lean`).
+- **`drrIsoNeg hΔ m : λ(L)^{⊗12} ≃ (𝒪(Δ) ⊗ ⟨ω, ω⟩) ⊗ ⟨L, L ⊗ ω⁻¹⟩^{⊗6}`**, for `L = 𝒪(−(m+1)·O)`.
+- **`drrIsoNeg_section`**: `Δ • det^{⊗12} ↦ (c₂-section ⊗ ⟨η, η⟩) ⊗ (N(e ⊗ θ^∨)^∨)^{⊗6}`.
+- **`universalWeierstrass_drr_neg`**: the universal family over `ℤ[a₁, …, a₆]`.
+
+**Limits.**
+- The pairing is computed in the `(m+1)·O` model. The comparison with `⟨𝒪(D), ·⟩` for other
+  divisors `D` linearly equivalent to `−(m+1)·O` is not built here. `drrIsoD` (§26) covers that
+  only in nonnegative degree.
+- The isomorphisms are defined basis-to-basis. Their canonicity is carried by the
+  characterization theorems listed above.

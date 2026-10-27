@@ -1,0 +1,71 @@
+# Receipt (targeted: the listed modules' oleans were deleted and rebuilt; imports are covered by earlier receipts)
+date_utc: 2026-10-27T19:17:39Z
+git_head_before_commit: 84859862023cd224913c083e8f3f2134a4ff0b67
+lean: Lean (version 4.28.0, x86_64-unknown-linux-gnu, commit 7e01a1bf5c70fc6167d49c345d3bf80596e9a79b, Release)
+lake: Lake version 5.0.0-src+7e01a1b (Lean version 4.28.0)
+mathlib checkout HEAD: 8f9d9cff6bd728b17a24e163c9402775d9e6a365
+
+## sha256 of checked sources
+932759695a4cdb9763271b612f1abca9bd65795d854660ff968c82fbfff5784a  RequestProject/Infrastructure/LineDual.lean
+efb9fb7b56400a69f93774ac3e83efa501e3776a4949896e1a3abfd5c982f580  RequestProject/Mumford/UniversalWeierstrass/RestrictNeg.lean
+a9f6ffcd437d303fe3b8bc44486ae4dd0700d94022eb809a73b4afaff2bf7f65  RequestProject/Mumford/UniversalWeierstrass/PairingG.lean
+f93fd95e1706969a999cc4768d409720d1837ad4d9e601c353eeb829127c5ff7  RequestProject/Mumford/UniversalWeierstrass/Var2Neg.lean
+c6aeaff934d570e9a72187064bcee6d561fc17a84bd70a15ecb4539fc064d4fe  RequestProject/Mumford/UniversalWeierstrass/DRRNeg.lean
+cb5932e9400904a1ec6e6c86f6612ec4bd00e179a984d847b511bc5f9fc50447  Verification/DRRNegAudit.lean
+
+## command 1: lake build RequestProject.Infrastructure.LineDual RequestProject.Mumford.UniversalWeierstrass.RestrictNeg RequestProject.Mumford.UniversalWeierstrass.PairingG RequestProject.Mumford.UniversalWeierstrass.Var2Neg RequestProject.Mumford.UniversalWeierstrass.DRRNeg
+⚠ [1762/1946] Replayed RequestProject.Infrastructure.DetLine
+⚠ [1866/1946] Replayed RequestProject.Mumford.UniversalWeierstrass.Weight
+⚠ [1867/1946] Replayed RequestProject.Infrastructure.SubBasis
+⚠ [1868/1946] Replayed RequestProject.Mumford.UniversalWeierstrass.TwistN
+⚠ [2512/2536] Replayed RequestProject.Infrastructure.DetLineBC
+⚠ [2513/2536] Replayed RequestProject.Infrastructure.CotangentDet
+⚠ [2529/2536] Replayed RequestProject.Infrastructure.CotangentLocalization
+⚠ [2530/2536] Replayed RequestProject.Infrastructure.CotangentDetMap
+⚠ [2531/2536] Replayed RequestProject.Infrastructure.DetCompute
+⚠ [2533/2571] Replayed RequestProject.Mumford.UniversalWeierstrass.Omega
+⚠ [2536/2571] Replayed RequestProject.Mumford.UniversalWeierstrass.LambdaVar
+⚠ [2537/2571] Replayed RequestProject.Infrastructure.DetSES
+⚠ [2538/2571] Replayed RequestProject.Mumford.UniversalWeierstrass.PairingN
+⚠ [2539/2571] Replayed RequestProject.Mumford.UniversalWeierstrass.Var2
+⚠ [2541/2571] Replayed RequestProject.Mumford.UniversalWeierstrass.C2Weights
+⚠ [2543/2571] Replayed RequestProject.Infrastructure.Fitting
+⚠ [2544/2571] Replayed RequestProject.Infrastructure.SingularLocus
+⚠ [2552/2571] Replayed RequestProject.Mumford.UniversalWeierstrass.Group
+⚠ [2564/2571] Replayed RequestProject.Mumford.UniversalWeierstrass.DivisorIdeals
+✔ [2567/2571] Built RequestProject.Infrastructure.LineDual (4.3s)
+⚠ [2568/2571] Built RequestProject.Mumford.UniversalWeierstrass.RestrictNeg (49s)
+✔ [2569/2571] Built RequestProject.Mumford.UniversalWeierstrass.PairingG (58s)
+✔ [2570/2571] Built RequestProject.Mumford.UniversalWeierstrass.Var2Neg (278s)
+✔ [2571/2571] Built RequestProject.Mumford.UniversalWeierstrass.DRRNeg (227s)
+Build completed successfully (2571 jobs).
+exit_code: 0
+
+## command 2: lake env lean Verification/DRRNegAudit.lean
+'ArithCoh.Infrastructure.coevLine_indep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Infrastructure.transposeLine_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Infrastructure.powPowLine_tprod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.UniversalWeierstrass.IO_pow_smul_FilY' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.UniversalWeierstrass.restrictG_generator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.UniversalWeierstrass.pairingG_generator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.UniversalWeierstrass.splitNeg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.UniversalWeierstrass.restrictNeg_gen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.UniversalWeierstrass.restrictNegZero_gen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.UniversalWeierstrass.h1NegBasis_det_h1Ad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.UniversalWeierstrass.restrictNeg_lamNegGen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.UniversalWeierstrass.mulS_tprod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.UniversalWeierstrass.lamNormalNeg_gen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.UniversalWeierstrass.fibreG_generator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.UniversalWeierstrass.fibreIsoG_tmul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.UniversalWeierstrass.normIsoG_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.UniversalWeierstrass.pairingNormalNeg_gen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.UniversalWeierstrass.var2NegRaw_gen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.UniversalWeierstrass.var2Neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.UniversalWeierstrass.var2Neg_gen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.UniversalWeierstrass.drrIsoNeg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.UniversalWeierstrass.drrIsoNeg_section' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.UniversalWeierstrass.universalWeierstrass_drr_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit_code: 0
+
+## source scan: grep -nwE sorry|admit|axiom|unsafe|implemented_by|native_decide (lines containing #print axioms removed)
+(no matches)
