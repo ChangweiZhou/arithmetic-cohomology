@@ -11,6 +11,34 @@ This is the authoritative current register; earlier “current”, “next” an
 - General-period quadratic/shifted heat summability, Gaussian/Poisson interchange, the two-stage Poisson and reciprocal theta equation, actual spectral control, the HeatTwoTerm O(t) remainder, WeakFEPair and auxiliary theta Mellin receiver are checked and published. See [ForwardEllipticAreaOneThetaPoissonCore.lean](https://github.com/ChangweiZhou/arithmetic-cohomology/blob/7c524e8a791e44c8b441d1d7e05dabd2e81c3475/RequestProject/Jorgenson/ForwardEllipticAreaOneThetaPoissonCore.lean) and [ForwardEllipticAreaOneThetaMellinCore.lean](https://github.com/ChangweiZhou/arithmetic-cohomology/blob/7c524e8a791e44c8b441d1d7e05dabd2e81c3475/RequestProject/Jorgenson/ForwardEllipticAreaOneThetaMellinCore.lean). Lambda is meromorphic; Lambda-zero is the entire regular part. The checked HasMellin statement is on Re(s)>1.
 - Previously completed square/row/eta and source-bound recovery packets are included in baseline `7c524e8a`. Their specific checked scope does not establish the general arbitrary-period endpoint below.
 
+## Newly checked cover summability and spectral control (gap 1): 2026-10-27
+
+Built and audited locally under Lean 4.28.0 with Mathlib `v4.28.0`. Mathlib was compiled from
+source here because the prebuilt cache hosts are unreachable from this environment. The limits
+were 180 s, 6500 MiB, one thread and default heartbeats. Receipt:
+`verification/jorgenson-original-cover-spectral-control-20261027/receipt.json`.
+
+- **Statements moved unchanged into a new core.** `spinDoubleCoverHeat_summable` and
+  `spinDoubleCoverSpectralControl` were moved into
+  [ForwardOriginalSpinCoverSpectralControlCore.lean](../../RequestProject/Jorgenson/ForwardOriginalSpinCoverSpectralControlCore.lean).
+  Their former proofs referred to the undefined `coverEigen`.
+  - Summability follows from scalar and spin Gaussian summability through
+    `spinDoubleCoverParityEquiv`, using `Summable.sum` and `Equiv.summable_iff`.
+  - The growth constant `2(b/4π + K)` comes from `spinDoubleCoverHeat_twoTerm`.
+- **Facade now compiles.** `ForwardSpinCoverSpectralControl.lean` is an import-preserving facade
+  with no declarations of its own, and it now compiles. It is no longer explicitly uncompiled.
+- **Proof-only repairs in `ForwardFlatTorusSpinOriginalHeat.lean`**, which previously did not
+  compile:
+  - `spinHalfFourierHeat_upper_bound`: the let-bound coercivity is now an opaque variable, and the
+    redundant `ring`/`rfl` were removed.
+  - `spinHalfFourierHeat_largeTime`: the reserved token `hλ` was renamed. A defeq timeout between
+    `exp (-1 * x)` and `exp (-x)` is avoided by normalizing explicitly.
+- **Gates.** The audit is `Verification/JorgensonOriginalSpinCoverSpectralControlAudit.lean`.
+  All five declarations use only propext, Classical.choice and Quot.sound (`check_axioms.py`
+  passed), and `check_source.py` reports no findings.
+- **Unblocked.** Cover Mellin convergence and the cover zeta direct sum (gap 2) can now build on
+  `SpectralControl` for the cover.
+
 ## Newly checked raw heat/Mellin scaling: published
 
 At 2026-10-14 14:31:27 UTC, focused run `actual39169` and ordinary audit3 accepted:

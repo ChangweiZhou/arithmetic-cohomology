@@ -1,0 +1,41 @@
+ArithCoh.Jorgenson.ForwardFlatTorus.spinDoubleCoverHeat_summable : ∀
+  (c : ArithCoh.Jorgenson.ForwardFlatTorus.SpinDoubleCoverKind) (a b t : ℝ),
+  b ≠ 0 →
+    0 < t → Summable fun p => Real.exp (-t * ArithCoh.Jorgenson.ForwardFlatTorus.spinDoubleCoverIndexEigenvalue c a b p)
+ArithCoh.Jorgenson.ForwardFlatTorus.spinDoubleCoverSpectralControl : (c :
+    ArithCoh.Jorgenson.ForwardFlatTorus.SpinDoubleCoverKind) →
+  (a b : ℝ) →
+    0 < b →
+      ArithCoh.Jorgenson.ForwardHeatZeta.SpectralControl
+        (ArithCoh.Jorgenson.ForwardFlatTorus.spinDoubleCoverIndexEigenvalue c a b)
+ArithCoh.Jorgenson.ForwardFlatTorus.spinHalfFourierHeat_nonneg : ∀ (a b t : ℝ) (ε δ : Bool),
+  0 ≤ ArithCoh.Jorgenson.ForwardFlatTorus.spinHalfFourierHeat a b ε δ t
+ArithCoh.Jorgenson.ForwardFlatTorus.spinHalfFourierHeat_upper_bound : ∀ (a b t : ℝ),
+  b ≠ 0 →
+    0 < t →
+      ∀ (ε δ : Bool),
+        ArithCoh.Jorgenson.ForwardFlatTorus.spinHalfFourierHeat a b ε δ t ≤
+          (2 / (1 - Real.exp (-t * ArithCoh.Jorgenson.ForwardFlatTorus.flatTorusCoercivity a b))) ^ 2
+ArithCoh.Jorgenson.ForwardFlatTorus.spinHalfFourierHeat_largeTime : ∀ (a b t : ℝ),
+  b ≠ 0 →
+    1 ≤ t →
+      ∀ (ε δ : Bool),
+        ε = true ∨ δ = true →
+          ArithCoh.Jorgenson.ForwardFlatTorus.spinHalfFourierHeat a b ε δ t ≤
+            Real.exp (-(t - 1) * (ArithCoh.Jorgenson.ForwardFlatTorus.flatTorusCoercivity a b / 4)) *
+              ArithCoh.Jorgenson.ForwardFlatTorus.spinHalfFourierHeat a b ε δ 1
+'ArithCoh.Jorgenson.ForwardFlatTorus.spinDoubleCoverHeat_summable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Jorgenson.ForwardFlatTorus.spinDoubleCoverSpectralControl' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Jorgenson.ForwardFlatTorus.spinHalfFourierHeat_nonneg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Jorgenson.ForwardFlatTorus.spinHalfFourierHeat_upper_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Jorgenson.ForwardFlatTorus.spinHalfFourierHeat_largeTime' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

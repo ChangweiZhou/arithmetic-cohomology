@@ -49,8 +49,9 @@ theorem spinHalfFourierHeat_upper_bound (a b t : ℝ)
     (hb : b ≠ 0) (ht : 0 < t) (ε δ : Bool) :
     spinHalfFourierHeat a b ε δ t ≤
       (2 / (1 - Real.exp (-t * flatTorusCoercivity a b))) ^ 2 := by
-  let c := flatTorusCoercivity a b
-  have hc : 0 < c := flatTorusCoercivity_pos a b
+  obtain ⟨c, hc_def⟩ : ∃ c, flatTorusCoercivity a b = c := ⟨_, rfl⟩
+  rw [hc_def]
+  have hc : 0 < c := hc_def ▸ flatTorusCoercivity_pos a b
   have hs : 0 < t*c/Real.pi :=
     div_pos (mul_pos ht hc) Real.pi_pos
   have hcomp :
@@ -64,6 +65,7 @@ theorem spinHalfFourierHeat_upper_bound (a b t : ℝ)
     have hq := flatTorusEigenvalue_coercive a b
       (spinHalfFrequencyX ε (k 0))
       (spinHalfFrequencyY δ (k 1)) hb
+    rw [hc_def] at hq
     unfold finiteLatticeGaussian
     have heq :
         -Real.pi *
@@ -74,7 +76,6 @@ theorem spinHalfFourierHeat_upper_bound (a b t : ℝ)
       simp only [Fin.sum_univ_two]
       dsimp [spinHalfGaussianShift,spinHalfFrequencyX,spinHalfFrequencyY]
       field_simp [Real.pi_ne_zero]
-      ring
     rw [heq]
     exact Real.exp_le_exp.mpr
       (mul_le_mul_of_nonpos_left hq (neg_nonpos.mpr ht.le))
@@ -87,7 +88,6 @@ theorem spinHalfFourierHeat_upper_bound (a b t : ℝ)
     _ ≤ (2 / (1 - Real.exp (-Real.pi * (t*c/Real.pi)))) ^ 2 := hbound
     _ = _ := by
       rw [heq]
-      rfl
 
 
 /-- Nontrivial spin sectors have an actual positive heat-mass gap.
@@ -102,23 +102,28 @@ theorem spinHalfFourierHeat_largeTime
         spinHalfFourierHeat a b ε δ 1 := by
   have htpos : 0 < t := lt_of_lt_of_le zero_lt_one ht
   have hsum := spinHalfFourierHeat_summable a b t hb htpos ε δ
-  have hsum1 := spinHalfFourierHeat_summable a b 1 hb
-    (by norm_num) ε δ
+  have hsum1 : Summable (fun k : Fin 2 → ℤ =>
+      Real.exp (-spinHalfIndexEigenvalue a b ε δ k)) := by
+    simpa only [neg_mul, one_mul] using
+      spinHalfFourierHeat_summable a b 1 hb (by norm_num) ε δ
   have hpoint (k : Fin 2 → ℤ) :
       Real.exp (-t*spinHalfIndexEigenvalue a b ε δ k) ≤
         Real.exp (-(t-1)*(flatTorusCoercivity a b/4)) *
         Real.exp (-spinHalfIndexEigenvalue a b ε δ k) := by
     have hg := spinHalfEigenvalue_nontrivial_gap a b hb
       ε δ htwist (k 0) (k 1)
-    have hλ :
+    have hlam :
         flatTorusCoercivity a b / 4 ≤
           spinHalfIndexEigenvalue a b ε δ k := hg.2
     rw [← Real.exp_add]
     apply Real.exp_le_exp.mpr
-    have hproduct := mul_le_mul_of_nonpos_left hλ
+    have hproduct := mul_le_mul_of_nonpos_left hlam
       (neg_nonpos.mpr (sub_nonneg.mpr ht))
-    dsimp [spinHalfIndexEigenvalue] at *
-    nlinarith [hproduct]
+    have hsplit : -t * spinHalfIndexEigenvalue a b ε δ k =
+        -(t-1) * spinHalfIndexEigenvalue a b ε δ k +
+          -spinHalfIndexEigenvalue a b ε δ k := by ring
+    rw [hsplit]
+    linarith [hproduct]
   unfold spinHalfFourierHeat
   calc
     _ ≤ ∑' k : Fin 2 → ℤ,
@@ -126,6 +131,8 @@ theorem spinHalfFourierHeat_largeTime
           Real.exp (-spinHalfIndexEigenvalue a b ε δ k) :=
       hsum.tsum_le_tsum hpoint
         (hsum1.mul_left _)
-    _ = _ := by rw [tsum_mul_left]
+    _ = _ := by
+      rw [tsum_mul_left]
+      simp only [neg_mul, one_mul]
 
 end ArithCoh.Jorgenson.ForwardFlatTorus
