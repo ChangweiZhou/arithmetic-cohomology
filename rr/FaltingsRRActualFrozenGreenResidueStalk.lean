@@ -162,6 +162,7 @@ theorem actualRRFrozenGreenPointStalk_kernel :
     ← isUnit_map_iff (Scheme.stalkClosedPointTo (q[j]).val).hom z]
   simp only [isUnit_iff_ne_zero,not_not]
 
+include hSmooth hConnected in
 /-- The actual point ideal on W is the prime used by its stalk localization.
 This keeps the existing Green point ideal and the geometric point fixed. -/
 theorem actualRRFrozenGreenPoint_chartPrime (hW : IsAffineOpen W) :

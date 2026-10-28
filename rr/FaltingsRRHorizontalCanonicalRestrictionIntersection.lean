@@ -166,6 +166,7 @@ theorem actualRRCanonicalResidueRestrictionLine_degree_intersection :
         simp only [Finsupp.sum, Finset.sum_map_toList]]
   ring
 
+include hcanonical in
 /-- Final b_E relation, from the actual adjunction scalar product formula
 and the SAME canonical SI restriction metric. The genuine presentation is
 used only by the original residue metric producer, never a b_E premise. -/

@@ -43,6 +43,7 @@ local instance : SmoothOfRelativeDimension 1 f :=
   complexFibreMap_smoothOfRelativeDimensionOne C σ hSmooth
 variable (N : (complexFibre C σ).Modules) (hN : LocallyRankOne N)
 
+include hN in
 /-- The original total quotient H0 finiteness used by the insertion map. -/
 theorem actualRRSuffixQuotientH0Finite (ss : List Pt) :
     FiniteDimensional ℂ (HR φ (cokernel (iteratedInclusion f N ss)) 0) := by

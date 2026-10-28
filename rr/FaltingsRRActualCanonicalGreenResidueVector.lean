@@ -358,6 +358,7 @@ variable (k : C.regularImmersion.ι)
 local instance : Algebra ℂ (ComplexFibreOpenSectionRing C₀ w.embedding W) :=
   affineSectionAlgebra (complexFibreMap C₀ w.embedding) W
 
+include hW in
 /-- Restriction retains regularity of the ORIGINAL frozen equation. -/
 theorem actualRRCanonicalFrozenGreenEquation_regular :
     (complexFibre C₀ w.embedding).presheaf.map (homOfLE hWG).op (dG).2.2.1 ∈

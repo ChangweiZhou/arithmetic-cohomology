@@ -135,6 +135,7 @@ local notation "hTail" => (verticalQuadraticLines% actualRRFiniteSheafList_local
 local notation "logNv" => Real.log (Ideal.absNorm
   ((verticalQuadraticDegree% actualRRVerticalPlace) (C₀) p hp).asIdeal : ℝ)
 
+include eOmega hp in
 /-- The actual original Haar-chi head written in the actual I04 coefficients.
 All three geometric restriction-degree evaluations are proved applications,
 including the genuine canonical divisor and the original native self degree. -/
@@ -167,6 +168,7 @@ theorem actualRRFixedVerticalWholeHeadHaarChi_intersection :
             (C₀) hregular hdim omega_rel p hp : ℝ) * logNv) := by ring
     _ = _ := by rw [hTailDegree, hSelfDegree, hOmegaDegree]
 
+include eOmega hp in
 /-- COMPLETE actual vertical whole-head quadratic increment, on TerminalFold's
 exact original chi and divisor carriers. There are no unsolved numerical or
 norm compatibility fields. This is the vertical branch of the fixed-chain

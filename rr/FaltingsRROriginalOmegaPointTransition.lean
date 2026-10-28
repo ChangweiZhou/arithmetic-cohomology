@@ -265,6 +265,7 @@ local notation "Ui" => standardOpen (𝓞 K) C.dimension i
 local notation "U₀" => standardOpen (𝓞 K) C.dimension i₀
 local notation "γ" => coordinatePowerCocycle (𝓞 K) C.dimension (-((C.dimension:ℤ)+1))
 
+include hRange hqW in
 /-- The packet point lies in its actual original tensor frame (k,i). -/
 theorem actualRRFrozenSerrePacketFrame_mem : ⊤ ≤ qπ ⁻¹ᵁ Vi := by
   intro x hx

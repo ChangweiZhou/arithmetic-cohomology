@@ -86,6 +86,7 @@ local notation "ρi" => actualRRFrozenPacketAmbientPolynomialScalar
   C hregular hdim w p hp j i a r W hRange hqW
 local notation "ρ₀" => actualRRFrozenPointChartStalkMap C hregular hdim w p hp j
 
+include hRange hqW in
 /-- Both ORIGINAL projective opens contain the SAME arithmetic image. -/
 theorem actualRRFrozenProjectiveOverlap_mem : yj ∈ πP ⁻¹ᵁ V₀ := by
   constructor

@@ -62,6 +62,7 @@ def actualRRVerticalSignedStepNorm (positive : Bool) (w : InfinitePlace K) :
   fun x => ν w (determinantEquiv (baseHom (complexFibreMap C w.embedding))
     (actualRRVerticalSignedFactorTailIso C hregular hdim p hp w.embedding N hN positive) x)
 
+include hν in
 theorem actualRRVerticalSignedStepNorm_hom (positive : Bool)
     (w : InfinitePlace K) (c : ℂ) x :
     actualRRVerticalSignedStepNorm C hregular hdim p hp N hN ν positive w (c • x) =
@@ -69,6 +70,7 @@ theorem actualRRVerticalSignedStepNorm_hom (positive : Bool)
   dsimp only [actualRRVerticalSignedStepNorm]
   rw [map_smul, hν]
 
+include hνpos in
 theorem actualRRVerticalSignedStepNorm_pos (positive : Bool)
     (w : InfinitePlace K) x (hx : x ≠ 0) :
     0 < actualRRVerticalSignedStepNorm C hregular hdim p hp N hN ν positive w x :=

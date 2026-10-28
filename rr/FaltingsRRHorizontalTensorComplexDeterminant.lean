@@ -90,6 +90,7 @@ def actualRRNormTensorProductComplexEquiv : Qσ[LM] ≃ₗ[ℂ] Qσ[L] :=
     ((LinearEquiv.baseChange K ℂ _ _ (actualRRNormTensorProductGenericEquiv C E L M hL hM)).trans
       (originalSupportedCanonicalPointScalarExtension C E L hL σ))
 
+include hL in
 theorem actualRRNormTensorRightRank :
     (originalSupportedCanonicalDetData C E M hM).rank = (originalSupportedUnitDetData C E).rank :=
   (tensorFiniteRank% actualRRNormTensorRight_rank) C E L M hL hM

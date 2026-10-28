@@ -69,6 +69,7 @@ local notation "χWord" => actualRRFixedWordChi C hregular hdim hSmooth
   P A hConnected ν0 hν0Hom hν0Pos
 local notation "wordD" => actualRRFixedWordDivisor C
 
+include eOmega hcanonical in
 /-- Source-level terminal induction on the SAME list that defines the norm.
 Every increment is supplied by its concrete source proof, not a premise.
 The norm is not defined by this recurrence. Kernel validation is pending. -/
@@ -93,6 +94,7 @@ theorem actualRRFixedWord_riemannRoch (d : Prime →₀ ℤ) (ps : List Prime) :
             omega_rel eOmega d ps p hp
       linarith only [ih, hstep]
 
+include eOmega hcanonical in
 /-- The numerical finite-divisor statement uses the actual support word once.
 It does not require a stronger arbitrary-presentation descent theorem. -/
 theorem actualRRGreenHaarChi_finite_riemannRoch (d : Prime →₀ ℤ) :
@@ -107,6 +109,7 @@ theorem actualRRGreenHaarChi_finite_riemannRoch (d : Prime →₀ ℤ) :
 
 variable (σ : K →+* ℂ) (hGI : GeometricallyIrreducible (genericFibreMap (C.toProjectiveFlatRelativeCurve)))
 
+include eOmega hcanonical hGI in
 /-- Actual divisor-family RR endpoint in the source-connected draft.
 The whole selected dependency closure and this theorem remain unvalidated.
 The actual weighted Haar scaling removes only the infinite defect; the finite

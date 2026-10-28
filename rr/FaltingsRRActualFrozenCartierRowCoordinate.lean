@@ -345,6 +345,7 @@ private theorem frozenCartierFrame_precomp
   simpa only [Iso.refl_hom, Ext.comp_mk₀_id, Ext.mk₀_smul,
     Ext.smul_comp, Ext.mk₀_id_comp] using h
 
+include hW in
 private theorem frozenCartierParameter_point_zero :
     Scheme.stalkClosedPointTo (q[j]).val tG = 0 := by
   change tG ∈ RingHom.ker (Scheme.stalkClosedPointTo (q[j]).val).hom

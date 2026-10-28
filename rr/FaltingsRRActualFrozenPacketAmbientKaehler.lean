@@ -152,6 +152,7 @@ theorem actualRRFrozenPacketAmbientPolynomial_isLocalization :
   exact isLocalization_of_base_ringEquiv
     ((hU).primeIdealOf ⟨yj,hmem⟩).asIdeal.primeCompl B (ePoly).symm.toRingEquiv
 
+include hRange hqW in
 /-- The polynomial-to-ambient-stalk map is formally etale because it is that
 localization, not because the ambient point is an open subscheme. -/
 theorem actualRRFrozenPacketAmbientPolynomial_formallyEtale :

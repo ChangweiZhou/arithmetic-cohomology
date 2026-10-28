@@ -251,6 +251,7 @@ theorem actualRRFrozenPacketStalkPolynomialSquare :
     (homOfLE (complexProjectiveAmbientChart_curve_preimage C₀ w.embedding i).ge)
     xj (hWC (hqW ⟨_,rfl⟩)) ((iσ).app U (ePoly v))).symm
 
+include hW in
 /-- The actual embedding stalk map is linear for the SAME packet complex
 action and the SAME common-open curve complex action. -/
 theorem actualRRFrozenPacketAmbientCurveScalarTower :

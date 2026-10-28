@@ -428,6 +428,7 @@ local notation "Dq" => finitePrime Prime (InfinitePlace K) q
 local notation "dN[" j "]" => (sectionGreenMetric% actualRRFiniteSheafListPointGreenDatum)
   C hregular hdim σ hSmooth P A hConnected Dq.1 Dq.1.support.toList x[j]
 
+include hpq in
 private theorem actualRRHorizontalSection_negativeCoordinate (j : J)
     (v : GeometricComplexPointFibre (complexLine C σ
       ((sectionGreenLines% actualRRPrimeNegative) C q)) x[j].val) :
@@ -464,6 +465,7 @@ private theorem actualRRHorizontalSection_negativeCoordinate (j : J)
       actualRRPrimeIdealPointFunctional, sectionGreenMetric% actualRRUnitPointGreenDatum,
       Functor.mapIso_hom, Iso.trans_hom, Functor.map_comp, ConcreteCategory.comp_apply]
 
+include hpq in
 /-- This is the actual positive singleton coordinate, retaining its power
 unit and its list unit. No vector or metric is chosen by this statement. -/
 theorem actualRRHorizontalPrimeSection_coordinate (j : J) :
@@ -497,6 +499,7 @@ theorem actualRRHorizontalPrimeSection_coordinate (j : J) :
     Functor.map_comp, Functor.mapIso_hom, Iso.trans_hom, ConcreteCategory.comp_apply,
     F, word, sq, eU] using hpos
 
+include hpq in
 /-- The actual section norm is the retained negative-prime Green coefficient:
 all original off-support factors for a horizontal prime, and one for a vertical
 prime. In particular the canonical arithmetic determinant is NOT inserted here. -/
@@ -555,11 +558,7 @@ private theorem originalHorizontalSupport_sum
     letI : Algebra K ℂ := σ.toAlgebra
     letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
     letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
-    letI : Algebra K ℂ :=
-  letI : Algebra K ℂ := σ.toAlgebra
-  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
-  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
-  σ.toAlgebra
+    letI : Algebra K ℂ := σ.toAlgebra
     letI : Field (primeHorizontalGenericField C T) := primeHorizontalGenericField_field C T
     letI : FiniteDimensional K (primeHorizontalGenericField C T) := primeHorizontalGenericField_finite C T
     letI : Algebra.IsSeparable K (primeHorizontalGenericField C T) := primeHorizontalGenericField_separable C T
@@ -576,6 +575,7 @@ private theorem originalHorizontalSupport_sum
   simp only [primeHorizontalOrderedPoints, List.map_ofFn, List.sum_ofFn]
   exact ((Fintype.equivFin J).symm.sum_comp (fun j => f (primeHorizontalOriginalPoint C T σ j))).symm
 
+include hpq in
 /-- The SAME actual singleton section norms give minus the I04 Green sum.
 Off-diagonal disjointness was proved from the full meeting, and reciprocity
 is used only to place the original two arguments in I04's stated order. -/
@@ -583,11 +583,7 @@ theorem actualRRHorizontalPrimeSection_log_norm_sum (w : InfinitePlace K) :
     letI : Algebra K ℂ := σ.toAlgebra
     letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
     letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
-    letI : Algebra K ℂ :=
-  letI : Algebra K ℂ := σ.toAlgebra
-  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
-  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
-  w.embedding.toAlgebra
+    letI : Algebra K ℂ := w.embedding.toAlgebra
     (∑ j : J, Real.log
       (actualRRFiniteSheafListPointNorm C hregular hdim w.embedding hSmooth
         (P w) (A w) (hConnected w) Dq.1 Dq.1.support.toList

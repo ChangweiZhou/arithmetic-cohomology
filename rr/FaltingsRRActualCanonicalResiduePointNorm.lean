@@ -188,6 +188,7 @@ theorem actualRRCanonicalFrozenGreenDifferential_pointNorm :
     omega_rel qj vG = _ at hn
   exact hn.trans (congrArg (fun x : ℝ => x⁻¹) hcoef)
 
+include hcanonical x0 hzero in
 /-- The actual S6-carrier d(tG)/tG point vector has exactly the product of
 OTHER original Green values. The own pole factor cancels against actual dfG. -/
 theorem actualRRHorizontalFrozenEquationResidueVector_pointNorm :
@@ -209,6 +210,7 @@ theorem actualRRHorizontalFrozenEquationResidueVector_pointNorm :
   rw [inv_mul_cancel₀ (ne_of_gt hpos), one_mul]
 end LocalApplication
 
+include hcanonical in
 /-- Endpoint with NO supplied chart, basis, factorization, regular equation,
 point norm, or coverage field. The output is the literal representative
 constructed from the frozen Green equation on the actual common refinement.

@@ -65,6 +65,7 @@ def actualRRCanonicalResidueRestrictionLine : MetrizedFractionalLine K where
   lattice_ne_zero := Units.ne_zero _
   logScale w := Real.log (QW w) - Real.log (QB w)
 
+include hcanonical in
 /-- Product formula closes the canonical constant relation on the ACTUAL SI
 restriction line. Its only geometric input is the named actual producer
 from the pending import, never an added premise of this declaration. -/
@@ -86,7 +87,7 @@ theorem actualRRHorizontalConstant_canonical_restriction :
   have hQB (w : InfinitePlace K) : QB w ≠ 0 := ne_of_gt (actualRRRestrictionUnitFrameNorm_pos C₀ E w.embedding)
   have hmetric (w : InfinitePlace K) : ‖w.embedding c‖ * (V w)⁻¹ ^ 2 = QW w * QB w :=
     actualRRAdjunctionCanonicalScalar_metric C hregular hdim hSmooth P A hConnected
-      omega_rel eOmega hcanonical p hp w
+      omega_rel eOmega hcanonical w p hp
   have hQW (w : InfinitePlace K) : QW w ≠ 0 := by
     have hprod : QW w * QB w ≠ 0 := by
       rw [← hmetric]

@@ -174,6 +174,7 @@ local notation "f₀" => actualRRFrozenOriginalAtlasEquationsAt
 local notation "fv" => actualRRFrozenOriginalStalkEquationsAt
   C hregular hdim w p hp j k hk
 
+include hRange hqW in
 /-- The ambient point lies in the ACTUAL intersection of the two original
 opens; the projective chart is the packet's retained chart i. -/
 theorem actualRRFrozenPacketOriginalCommonOpen_mem : πσ yj ∈ Uc := by

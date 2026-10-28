@@ -62,6 +62,7 @@ def actualRRVerticalPowerTailNorm (positive : Bool) (n : ℕ) (w : InfinitePlace
   fun x => ν w (determinantEquiv (baseHom (complexFibreMap C w.embedding))
     (actualRRVerticalPowerTailComplexIso C hregular hdim p hp w.embedding N hN positive n) x)
 
+include hν in
 theorem actualRRVerticalPowerTailNorm_hom (positive : Bool) (n : ℕ)
     (w : InfinitePlace K) (c : ℂ) x :
     actualRRVerticalPowerTailNorm C hregular hdim p hp N hN ν positive n w (c • x) =
@@ -69,6 +70,7 @@ theorem actualRRVerticalPowerTailNorm_hom (positive : Bool) (n : ℕ)
   dsimp only [actualRRVerticalPowerTailNorm]
   rw [map_smul, hν]
 
+include hνpos in
 theorem actualRRVerticalPowerTailNorm_pos (positive : Bool) (n : ℕ)
     (w : InfinitePlace K) x (hx : x ≠ 0) :
     0 < actualRRVerticalPowerTailNorm C hregular hdim p hp N hN ν positive n w x :=
@@ -266,6 +268,7 @@ local notation "v" => (powerChiLines% actualRRVerticalPlace) (C₀) p hp
 local notation "Tail" => (powerChiLines% actualRRFiniteSheafList) (C₀) hregular hdim d ps
 local notation "hTail" => (powerChiLines% actualRRFiniteSheafList_locallyRankOne) (C₀) hregular hdim d ps
 
+include eOmega in
 /-- The actual two-row canonical correction has now been substituted.
 Only restriction-to-the-actual-intersection-kernel remains to rewrite the
 three independent geometric degrees into the actual quadratic intersection. -/

@@ -100,6 +100,7 @@ local notation "χWord" qs:arg => actualRRFixedWordChi C hregular hdim hSmooth
 local notation "χ" => actualRRGreenHaarChi C₀ hregular hdim hSmooth
   P A hConnected ν0 hν0Hom hν0Pos
 
+include eOmega hcanonical in
 /-- Same signed-power telescope, now with actual restriction and genuine
 canonical b_E values. Both signs use the unchanged original power packets. -/
 private theorem horizontalPower_quadratic (positive : Bool) (n : ℕ) :
@@ -145,6 +146,7 @@ private theorem horizontalPower_quadratic (positive : Bool) (n : ℕ) :
           push_cast
           nlinarith only [hs, ih, hb]
 
+include eOmega hcanonical hp in
 /-- Whole integer head on the literal fixed list, with original χ torsions. -/
 theorem actualRRFixedHorizontalWholeHeadHaarChi_intersection :
     χWord (p :: ps) - χWord ps =
@@ -170,6 +172,7 @@ theorem actualRRFixedHorizontalWholeHeadHaarChi_intersection :
         horizontalQuadraticLines% actualRRIntegerPrimeSheaf,
         horizontalQuadraticNorm% actualRRFiniteSignedNormList, dif_pos hp] using h
 
+include eOmega hcanonical hp in
 /-- Actual horizontal whole-head quadratic increment, with the genuine
 canonical Arakelov presentation rather than a supplied canonical degree. -/
 theorem actualRRFixedHorizontalWholeHead_quadratic_increment :

@@ -85,6 +85,7 @@ local notation "e" => actualRRSupportFramePointIndex C₀ E w.embedding S hS
   (fun j => c[j]) (fun j => a[j]) (fun j => ha[j])
 
 
+include hcanonical in
 /-- Actual determinant-level adjunction metric identity. The input is the
 chosen genuine canonical Arakelov object, not an adjunction norm assumption. -/
 theorem actualRRAdjunctionCanonicalScalar_metric :
