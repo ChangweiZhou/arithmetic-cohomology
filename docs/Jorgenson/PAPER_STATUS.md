@@ -200,8 +200,10 @@ Open, in priority order:
 3. **`DerivativeFrameAtlas`**: the unconditional actual producer is now checked and integrated
    as `10f8ce229`: `OmegaAdjKaehler.omegaAdjDerivativeFrameAtlas C σ hSmooth`, from the original
    LCI curve and smoothness alone. Six producers, 29 standard-axiom reports and clean exported
-   dependent chart types; see `CODEX_STATUS.md` and the atlas integration receipt. The global
-   scheme-sheaf ω ≅ Kähler gluing remains separate with the Mumford/DRR collaborator.
+   dependent chart types; see `CODEX_STATUS.md` and the atlas integration receipt. The actual
+   global complex-fibre scheme-sheaf ω ≅ Kähler isomorphism is also now checked and integrated
+   as `bd5aa1830`: `OmegaAdjKaehler.omegaAdjKaehlerIso C σ hSmooth`; six producers and twelve
+   ordinary axiom/type reports, with no supplied isomorphism/cover/transition endpoint.
 4. **§11 metric independence with the spectral norm** (`ForwardDeligneMetricIndependence*`,
    `deligne_11_2_actual`):
    - Φ is invariant under both kinds of metric change.
@@ -214,7 +216,8 @@ Open, in priority order:
    (4.14) against the paper.
 7. **Degeneration**: actual cycle-integral `OneNodePeriods` and the genuine self-adjoint
    radial spin Laplacian are now checked (see `CODEX_STATUS.md`). Still open: canonical
-   topological genus/symplectic marking, full cylinder assembly/Fourier completeness, D3
+   topological genus/symplectic marking, radial–angular full-cylinder assembly (angular
+   half-mode Fourier completeness and Parseval are now checked), D3
    spin kernels, D4 gluing, D5 cusp theory and D6 all-genus actual family inhabitants.
 
 ## Inputs handled on other branches

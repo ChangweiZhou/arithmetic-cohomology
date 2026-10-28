@@ -973,3 +973,51 @@ No tainted earlier atlas draft was accepted. Integration receipt:
 `verification/jorgenson-omegaadj-atlas-integration-20261028/receipt.json`.
 The global scheme-sheaf omegaAdj–Kähler isomorphism/gluing remains separate with the
 Mumford/DRR collaborator; it is not a conclusion of this chart-level packet.
+
+## User scope clarification (2026-10-28)
+
+The requested final theorems concern the original arithmetic surfaces. References to
+"general Mumford/DRR" mean those arithmetic surfaces beyond the checked Weierstrass
+example; arbitrary-base or arbitrary-scheme endpoint generalizations are not requested.
+Both collaborators were explicitly redirected to this scope. Generic-fibre, local
+algebra and analytic degeneration lemmas are auxiliary only when the arithmetic-surface
+proof consumes them. In Faltings, prefer the minimal local determinant/norm route and
+existing fraction-field theorems; do not add a global residue map, global arithmetic
+polynomial presentation or exact sign comparison when the final norm identity suffices.
+
+The user's subsequent clarification bounds the Mumford/DRR collaborator specifically to
+formalizing Deligne's paper and supplying its Jorgenson integration. Independent DRR
+Stage-1, generalized branch-completion or optional infrastructure objectives are excluded
+unless an exact Deligne statement or integration consumer requires the result.
+
+## Complete angular spin Fourier theory and actual global e (2026-10-28)
+
+The actual anti-periodic coefficient submodule is linearly equivalent to functions on
+the quotient circle after untwisting by the genuine exponential spin half-frame.
+The actual circle-to-fundamental-interval measurable equivalence preserves measure;
+its L² pullbacks and the half-phase multiplier are proved unitaries with explicit
+inverses. Transporting the existing complete circle Fourier basis gives the actual
+half-integral modes, with literal Hermitian integral coefficients, L²-convergent
+expansion and Parseval. Arbitrary angular L² coefficients extend to actual anti-periodic
+covering sections; restriction recovers their representative, and genuine finite-norm
+spin sections have exactly this expansion. No angular completeness input is supplied.
+
+All five new producers freshly compiled; all **65** explicit declaration/named-instance
+and selected geometric frame/metric/connection axiom reports, plus the source gate,
+passed. All twenty-nine prior source/config-pinned receipts match:
+`verification/jorgenson-degeneration-spin-angular-20261028/receipt.json` and
+`Verification/JorgensonDegenerationSpinAngularAudit.lean`.
+The radial–angular product-space identification and full cylinder operator assembly
+remain open; this closes angular completeness, not the full cylinder heat-kernel target.
+
+The collaborator's completed global arithmetic-surface adjunction isomorphism is now
+integrated as `bd5aa1830` (producer `bada98c40`):
+`OmegaAdjKaehler.omegaAdjKaehlerIso C σ hSmooth` maps the ORIGINAL complexified omegaAdj
+line isomorphically to the ACTUAL complex-fibre Kähler sheaf. Scheme-wide coverage,
+normalized algebraic transitions on arbitrary overlaps, and global gluing are derived;
+no e/cover/transition/nondegeneracy endpoint is supplied. Six source-bound producers
+and twelve fully qualified ordinary axiom/exported-type reports are clean. All **371**
+project import owners and three configuration files match the checked collaborator
+closure. Receipt: `verification/jorgenson-omegaadj-globaliso-integration-20261028/receipt.json`.
+This closes the actual global e geometry gate. The collaborator has returned exclusively
+to Deligne §9/Theorem 9.9 and its required Jorgenson comparisons, as the user requested.
