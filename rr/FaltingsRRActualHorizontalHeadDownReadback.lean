@@ -33,6 +33,18 @@ local macro "headFiniteReadback%" n:ident : term =>
   return Lean.mkIdent (Lean.mkPrivateNameCore
     `RequestProject.Faltings.OriginalInsertionHaarChiReadback
     (`ArithCoh.Faltings.RiemannRochConstruction ++ n.getId.eraseMacroScopes))
+open Lean Elab Tactic Meta in
+/-- Close the goal with a term whose agreement with the goal is checked by the
+kernel only (the elaborator's unifier is skipped for the final comparison). -/
+elab "kernel_exact " t:term : tactic => withMainContext do
+  let g ← getMainGoal
+  let e ← Term.elabTerm t none
+  Term.synthesizeSyntheticMVarsNoPostponing
+  let e ← instantiateMVars e
+  if e.hasExprMVar then throwError "kernel_exact: term has metavariables"
+  g.assign e
+  replaceMainGoal []
+
 namespace ArithCoh.Faltings.RiemannRochConstruction
 variable {K : Type} [Field K] [NumberField K]
   (C : ProjectiveFlatRelativeCurve K) [IsIntegral C.X]
@@ -72,6 +84,73 @@ variable
   (hν0Hom : ∀ (c : ℂ) x, ν0 (c • x) = ‖c‖ * ν0 x)
   (hν0Pos : ∀ x, x ≠ 0 → 0 < ν0 x)
 
+omit [IsIntegral C.X] in
+private theorem pullTransVal {M N L : (complexFibre C σ).Modules}
+    (e : pointLambda C σ M ≃ₗ[ℂ] pointLambda C σ N)
+    (k : pointLambda C σ M ≃ₗ[ℂ] pointLambda C σ L)
+    (η : (headNorm% actualRRNormPacket) C σ N) (x : pointLambda C σ M) :
+    ((headNorm% actualRRPullNorm) C σ e η).val x =
+      ((headNorm% actualRRPullNorm) C σ (k.symm.trans e) η).val (k x) := by
+  show η.val (e x) = η.val ((k.symm.trans e) (k x))
+  rw [LinearEquiv.trans_apply, LinearEquiv.symm_apply_apply]
+
+omit [IsIntegral C.X] in
+private theorem downUpVal
+    (E : RelEffCartierDivisor C.f) [IsIntegral E.D]
+    (N : (complexFibre C σ).Modules) (hN₁ hN₂ : LocallyRankOne N)
+    (cN : ∀ q : ComplexRationalPoint C σ,
+      InnerProductSpace.Core ℂ (GeometricComplexPointFibre N q.val))
+    (η : (headNorm% actualRRNormPacket) C σ
+      (iteratedKernel (complexFibreMap C σ) N (primeHorizontalOrderedPoints C E σ)))
+    (y : pointLambda C σ
+      (iteratedKernel (complexFibreMap C σ) N (primeHorizontalOrderedPoints C E σ))) :
+    ((headNorm% actualRROrderedDownNorm) C σ hSmooth P A hConnected N hN₁ cN
+      ((headNorm% actualRROrderedUpNorm) C σ hSmooth P A hConnected E N hN₂ cN η)
+      (primeHorizontalOrderedPoints C E σ)
+      ((headOrdered% primeHorizontalOrderedPoints_nodup) C E σ)).val y = η.val y := by
+  rw [actualRROrderedDownNorm_up C σ hSmooth P A hConnected E N hN₁ cN]
+
+set_option maxHeartbeats 1000000 in
+private theorem posDownVal (p : Prime) (hp : (C.f p.1).asIdeal = ⊥)
+    [IsIntegral ((headLines% actualRRHorizontalCartier) C hregular hdim p hp).D]
+    (M : C.X.Modules) (hM : LocallyRankOne M)
+    (cB : ∀ q : ComplexRationalPoint C σ, InnerProductSpace.Core ℂ (GeometricComplexPointFibre
+      (complexLine C σ (sheafTensor ((headLines% actualRRPrimePositive) C hregular hdim p) M)) q.val))
+    (η : (headNorm% actualRRNormPacket) C σ (complexLine C σ M))
+    (hS : LocallyRankOne
+      (complexLine C σ (sheafTensor ((headLines% actualRRPrimePositive) C hregular hdim p) M)))
+    (y : pointLambda C σ (iteratedKernel (complexFibreMap C σ)
+      (complexLine C σ (sheafTensor ((headLines% actualRRPrimePositive) C hregular hdim p) M))
+      (primeHorizontalOrderedPoints C ((headLines% actualRRHorizontalCartier) C hregular hdim p hp) σ))) :
+    ((headNorm% actualRROrderedDownNorm) C σ hSmooth P A hConnected
+      (complexLine C σ (sheafTensor ((headLines% actualRRPrimePositive) C hregular hdim p) M)) hS cB
+      (FiniteSignedHorizontalNorm.actualRRHorizontalPositiveNorm C σ hSmooth P A hConnected
+        hregular hdim p hp M hM cB η)
+      (primeHorizontalOrderedPoints C ((headLines% actualRRHorizontalCartier) C hregular hdim p hp) σ)
+      ((headOrdered% primeHorizontalOrderedPoints_nodup) C _ σ)).val y =
+    ((headNorm% actualRRPullNorm) C σ
+      ((arithmeticOriginalTwistDownOrderedPointLambdaEquiv C σ
+        ((headLines% actualRRHorizontalCartier) C hregular hdim p hp)
+        (sheafTensor ((headLines% actualRRPrimePositive) C hregular hdim p) M)
+        (sheafTensor_locallyRankOne _ M
+          ((headLines% actualRRPrimePositive_locallyRankOne) C hregular hdim p) hM)).symm.trans
+        (determinantEquiv (φ) ((PB).mapIso
+          ((headCancel% actualRRPositiveCancellation) C hregular hdim p M hM)))) η).val y := by
+  kernel_exact downUpVal C σ hSmooth P A hConnected
+    ((headLines% actualRRHorizontalCartier) C hregular hdim p hp) _ hS
+    (pullback_locallyRankOne (complexFibreι C σ) _
+      (sheafTensor_locallyRankOne _ M
+        ((headLines% actualRRPrimePositive_locallyRankOne) C hregular hdim p) hM)) cB
+    ((headNorm% actualRRPullNorm) C σ
+      ((arithmeticOriginalTwistDownOrderedPointLambdaEquiv C σ
+        ((headLines% actualRRHorizontalCartier) C hregular hdim p hp)
+        (sheafTensor ((headLines% actualRRPrimePositive) C hregular hdim p) M)
+        (sheafTensor_locallyRankOne _ M
+          ((headLines% actualRRPrimePositive_locallyRankOne) C hregular hdim p) hM)).symm.trans
+        (determinantEquiv (φ) ((PB).mapIso
+          ((headCancel% actualRRPositiveCancellation) C hregular hdim p M hM)))) η) y
+
+set_option maxHeartbeats 1000000 in
 /-- The actual lower packet is the existing downward recursion applied to
 its actual upper packet, through the SAME original arithmetic κ determinant
 map. For the positive case this is the existing pointUp/down inverse law
@@ -95,43 +174,40 @@ theorem actualRRHorizontalHeadLowerPacket_down
       ((headOrdered% primeHorizontalOrderedPoints_nodup) C E σ)
     ∀ x, ηA.val x = ηK.val
       (arithmeticOriginalTwistDownOrderedPointLambdaEquiv C σ E N hN x) := by
-  let E := (headLines% actualRRHorizontalCartier) C hregular hdim p hp
-  letI : IsIntegral E.D := (headLines% actualRRPrimeClosure_isIntegral) C p
-  let M := sheafTensor (Pow[p,positive,n]) (Tail[d,ps])
-  let hM := sheafTensor_locallyRankOne _ _
-    ((headLines% actualRRPrimePower_locallyRankOne) C hregular hdim p positive n)
-    ((headLines% actualRRFiniteSheafList_locallyRankOne) C hregular hdim d ps)
   cases positive with
-  | false => intro x; rfl
+  | false =>
+      intro E N hN ηA ηB ηK x
+      dsimp only [E, ηA, ηK, ηB, N, actualRRHorizontalHeadLowerPacket,
+        actualRRHorizontalHeadLowerPacketFalse, actualRRHorizontalHeadUpperPacket,
+        actualRRHorizontalHeadUpperLine]
   | true =>
-      let N := actualRRHorizontalHeadUpperLine C hregular hdim p true d ps n
-      let hN := actualRRHorizontalHeadUpperLine_rank C hregular hdim p true d ps n
-      let J := (PB).mapIso ((headCancel% actualRRPositiveCancellation)
-        C hregular hdim p M hM)
-      let k := arithmeticOriginalTwistDownOrderedPointLambdaEquiv C σ E N hN
-      let η := actualRRHorizontalPowerTailPacket C hregular hdim σ hSmooth P A hConnected
-        ν0 hν0Hom hν0Pos p hp true d ps n
-      let ηK := (headNorm% actualRRPullNorm) C σ
-        (k.symm.trans (determinantEquiv φ J)) η
-      have hc := actualRROrderedDownNorm_up C σ hSmooth P A hConnected E
-        (complexLine C σ N) (complexLine_locallyRankOne C σ N hN)
-        (actualRRHorizontalHeadUpperCore C hregular hdim σ hSmooth P A hConnected
-          p true d ps n) ηK
-      intro x
-      change η.val (determinantEquiv φ J x) =
-        ((headNorm% actualRROrderedDownNorm) C σ hSmooth P A hConnected
-          (complexLine C σ N) (complexLine_locallyRankOne C σ N hN)
-          (actualRRHorizontalHeadUpperCore C hregular hdim σ hSmooth P A hConnected
-            p true d ps n)
-          ((headNorm% actualRROrderedUpNorm) C σ hSmooth P A hConnected E
-            (complexLine C σ N) (complexLine_locallyRankOne C σ N hN)
-            (actualRRHorizontalHeadUpperCore C hregular hdim σ hSmooth P A hConnected
-              p true d ps n) ηK)
-          (primeHorizontalOrderedPoints C E σ)
-          ((headOrdered% primeHorizontalOrderedPoints_nodup) C E σ)).val (k x)
-      rw [hc]
-      simp only [ηK, headNorm% actualRRPullNorm, LinearEquiv.trans_apply,
-        LinearEquiv.symm_apply_apply]
+      intro E N hN ηA ηB ηK x
+      dsimp (config := { proj := false }) only [E, ηA, ηK, ηB, N,
+        actualRRHorizontalHeadLowerPacket,
+        actualRRHorizontalHeadLowerPacketTrue, actualRRHorizontalHeadUpperPacket,
+        actualRRHorizontalHeadUpperPacketTrue, actualRRHorizontalHeadUpperLine]
+      letI : IsIntegral ((headLines% actualRRHorizontalCartier) C hregular hdim p hp).D :=
+        (headLines% actualRRPrimeClosure_isIntegral) C p
+      refine (pullTransVal C σ _ (arithmeticOriginalTwistDownOrderedPointLambdaEquiv C σ
+          ((headLines% actualRRHorizontalCartier) C hregular hdim p hp)
+          (sheafTensor ((headLines% actualRRPrimePositive) C hregular hdim p)
+            (sheafTensor (Pow[p,true,n]) (Tail[d,ps]))) (sheafTensor_locallyRankOne _ _
+            ((headLines% actualRRPrimePositive_locallyRankOne) C hregular hdim p)
+            (sheafTensor_locallyRankOne _ _
+              ((headLines% actualRRPrimePower_locallyRankOne) C hregular hdim p true n)
+              ((headLines% actualRRFiniteSheafList_locallyRankOne) C hregular hdim d ps)))) _ _).trans ?_
+      kernel_exact (posDownVal C hregular hdim σ hSmooth P A hConnected p hp
+        (sheafTensor (Pow[p,true,n]) (Tail[d,ps]))
+        (sheafTensor_locallyRankOne _ _
+          ((headLines% actualRRPrimePower_locallyRankOne) C hregular hdim p true n)
+          ((headLines% actualRRFiniteSheafList_locallyRankOne) C hregular hdim d ps))
+        (actualRRHorizontalHeadUpperCore C hregular hdim σ hSmooth P A hConnected p true d ps n)
+        (actualRRHorizontalPowerTailPacket C hregular hdim σ hSmooth P A hConnected
+          ν0 hν0Hom hν0Pos p hp true d ps n)
+        (complexLine_locallyRankOne C σ _ hN)
+        (arithmeticOriginalTwistDownOrderedPointLambdaEquiv C σ
+          ((headLines% actualRRHorizontalCartier) C hregular hdim p hp) (sheafTensor ((headLines% actualRRPrimePositive) C hregular hdim p)
+            (sheafTensor (Pow[p,true,n]) (Tail[d,ps]))) hN x)).symm
 
 end Pointwise
 end ArithCoh.Faltings.RiemannRochConstruction

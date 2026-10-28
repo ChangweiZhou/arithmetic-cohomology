@@ -33,6 +33,9 @@ local macro "resMetricOrdered%" n:ident : term =>
 local macro "resMetricFibre%" n:ident : term =>
   return Lean.mkIdent (Lean.mkPrivateNameCore `FaltingsRRActualHorizontalArithmeticGreenFibre
     (`ArithCoh.Faltings.RiemannRochConstruction ++ n.getId.eraseMacroScopes))
+local notation "dCoord" => (resMetricGreen% ActualRRPointGreenDatum.coordinate)
+local notation "dCoeff" => (resMetricGreen% ActualRRPointGreenDatum.coefficient)
+local notation "dCoeffPos" => (resMetricGreen% ActualRRPointGreenDatum.coefficient_pos)
 local macro "resMetricNodup%" : term =>
   return Lean.mkIdent (Lean.mkPrivateNameCore `FaltingsPrimeHorizontalOrderedKernelIso
     `ArithCoh.Faltings.RiemannRochConstruction.primeHorizontalOrderedPoints_nodup)
@@ -92,13 +95,21 @@ def actualRRCanonicalFrozenResidueVector
     (q : ComplexRationalPoint C w.embedding)
     (v : GeometricComplexPointFibre ((PB).obj Lω) q.val) :
     GeometricComplexPointFibre ((PB).obj (sheafTensor Lω Pp)) q.val :=
-  (dT[q]).coordinate.symm ((dω[q]).coordinate v)
+  (dCoord (dT[q])).symm (dCoord (dω[q]) v)
+
+omit [IsIntegral C.X] in
+private theorem actualRRDatumCoefficient_cast {σ : K →+* ℂ} {M : C.X.Modules}
+    {a b : ComplexRationalPoint C σ} (h : a = b)
+    (d : (resMetricGreen% ActualRRPointGreenDatum) C σ M a) :
+    dCoeff ((h ▸ d : (resMetricGreen% ActualRRPointGreenDatum) C σ M b)) = dCoeff d := by
+  subst h
+  rfl
 
 /-- Exact positive coefficient at an original support point. Selection of a
 local chart cannot change the index because the original split support is nodup. -/
 private theorem actualRRPositiveCoefficient_at_support
     (j : Fin (primeHorizontalOrderedPoints C E w.embedding).length) :
-    (dP[q[j]]).coefficient =
+    dCoeff (dP[q[j]]) =
       (((resMetricPoint% actualRRHorizontalPointOriginalGreenCoefficient)
         (C := C) (hregular := hregular) (hdim := hdim) (p := p) (hp := hp)
         (σ := w.embedding) (j := j) (hSmooth := hSmooth) (P := P) (A := A)
@@ -111,10 +122,12 @@ private theorem actualRRPositiveCoefficient_at_support
       q[k] = q[j] := ⟨j, rfl⟩
   have hj : Classical.choose hex = j :=
     ((resMetricNodup%) C E w.embedding).get_inj_iff.mp (Classical.choose_spec hex)
-  simp only [resMetricGreen% actualRRPrimePositivePointGreenDatum,
-    resMetricGreen% actualRRPrimeNegativePointGreenDatum, dif_pos hp,
-    resMetricGreen% actualRRHorizontalNegativePointGreenDatum, dif_pos hex]
-  subst_vars
+  rw [resMetricGreen% actualRRPrimePositivePointGreenDatum.eq_1]
+  dsimp only
+  rw [resMetricGreen% actualRRPrimeNegativePointGreenDatum.eq_1, dif_pos hp,
+    resMetricGreen% actualRRHorizontalNegativePointGreenDatum.eq_1, dif_pos hex]
+  dsimp only
+  rw [actualRRDatumCoefficient_cast, hj]
   rfl
 
 /-- The complete pole/other-point multiplier on the actual tensor vector.
@@ -143,18 +156,20 @@ theorem actualRRCanonicalFrozenResidueVector_norm
   let z := actualRRCanonicalFrozenResidueVector C hregular hdim hSmooth w P A hConnected
     omega_rel p q v
   have ht : coreNorm ((resMetricGreen% actualRRPointGreenDatumCore)
-      C w.embedding _ q (dT[q])) z = ‖d.coordinate v‖ / (d.coefficient * e.coefficient) := by
+      C w.embedding _ q (dT[q])) z = ‖dCoord d v‖ / (dCoeff d * dCoeff e) := by
     have h := geometricFibreWeightedHermitianCore_norm ((PB).obj (sheafTensor Lω Pp))
-      q.val (dT[q]).coordinate (dT[q]).coefficient (dT[q]).coefficient_pos z
+      q.val (dCoord (dT[q])) (dCoeff (dT[q])) (dCoeffPos (dT[q])) z
     change coreNorm ((resMetricGreen% actualRRPointGreenDatumCore)
       C w.embedding _ q (dT[q])) z = _ at h
-    simpa only [z, actualRRCanonicalFrozenResidueVector, LinearEquiv.apply_symm_apply,
-      resMetricGreen% actualRRTensorPointGreenDatum] using h
+    rw [h]
+    show ‖dCoord (dT[q]) ((dCoord (dT[q])).symm (dCoord d v))‖ / dCoeff (dT[q]) = _
+    rw [LinearEquiv.apply_symm_apply]
+    rfl
   have hw : coreNorm (actualRRFiniteSheafListPointCore C hregular hdim w.embedding
       hSmooth P A hConnected omega_rel.1 omega_rel.1.support.toList q) v =
-        ‖d.coordinate v‖ / d.coefficient :=
+        ‖dCoord d v‖ / dCoeff d :=
     geometricFibreWeightedHermitianCore_norm ((PB).obj Lω) q.val
-      d.coordinate d.coefficient d.coefficient_pos v
+      (dCoord d) (dCoeff d) (dCoeffPos d) v
   change Real.exp (-omega_rel.2 w) * coreNorm _ z =
     (Real.exp (-omega_rel.2 w) * coreNorm _ v) * _ * _
   rw [ht, hw, actualRRPositiveCoefficient_at_support C hregular hdim hSmooth w
@@ -173,16 +188,19 @@ theorem actualRRCanonicalWordPointNorm_sq
         ((actualRRFiniteSheafListPointCore C hregular hdim w.embedding hSmooth
           P A hConnected omega_rel.1 omega_rel.1.support.toList q).inner v v).re := by
   unfold actualRRCanonicalWordPointNorm coreNorm
-  rw [mul_pow, Real.sq_sqrt (InnerProductSpace.Core.re_inner_nonneg _ _)]
-  congr 1
-  rw [pow_two, ← Real.exp_add]
-  congr 1
-  ring
+  rw [mul_pow, Real.sq_sqrt]
+  · congr 1
+    rw [pow_two, ← Real.exp_add]
+    congr 1
+    ring
+  · exact (actualRRFiniteSheafListPointCore C hregular hdim w.embedding
+      hSmooth P A hConnected omega_rel.1 omega_rel.1.support.toList q).re_inner_nonneg v
 
 
 end ArithCoh.Faltings.RiemannRochConstruction
 
 open ArithCoh.Archimedean.ComplexFibreExtendedConormal
+open ArithCoh.Archimedean.ComplexFibreNormalizedNestedAdjunction
 open ArithCoh.Archimedean.ComplexFibreOriginalPrincipalAdjunction
 open ArithCoh.Archimedean.CommonRefinedAdjunctionSections
 namespace ArithCoh.Faltings.RiemannRochConstruction
@@ -286,6 +304,6 @@ theorem actualRRCanonicalDifferential_pointNorm
   have hn : 0 ≤ n := mul_nonneg (Real.exp_pos _).le (Real.sqrt_nonneg _)
   have hmul : H*n = 1 := by nlinarith [mul_nonneg hH.le hn]
   change n = H⁻¹
-  exact (eq_inv_iff_mul_eq_one₀ (ne_of_gt hH)).mpr (by simpa [mul_comm] using hmul)
+  exact eq_inv_of_mul_eq_one_left (by rw [mul_comm]; exact hmul)
 
 end ArithCoh.Faltings.RiemannRochConstruction

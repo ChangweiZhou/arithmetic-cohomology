@@ -19,7 +19,15 @@ variable {K : Type} [Field K] [NumberField K]
 
 attribute [local instance] primeNormHasExt primeNormPointHasExt primeNormPointInjectives
 
-set_option maxHeartbeats 4000000 in
+/-- A norm that is homogeneous for complex scalars does not see a sign. The
+scalar action is an implicit argument so that it is unified with the action
+occurring in the hypotheses rather than re-synthesized. -/
+theorem actualRRSuffixNorm_sign_invariant {X : Type*} {s : SMul ℂ X}
+    (ν : X → ℝ) (hν : ∀ (c : ℂ) b, ν (c • b) = ‖c‖ * ν b) {a b : X} (k : ℕ)
+    (h : a = (-1 : ℂ) ^ k • b) : ν a = ν b := by
+  rw [h, hν, norm_pow, norm_neg, norm_one, one_pow, one_mul]
+
+set_option maxHeartbeats 1000000 in
 set_option cleanup.letToHave false in
 /-- One literal suffix in the actual finite-prime ordering. This applies the
 existing original-image transitivity, not a replacement determinant map. -/
@@ -129,29 +137,38 @@ def actualRRSuffixImageNormStep
     (hν : ∀ (c : ℂ) b, ν (c • b) = ‖c‖ * ν b)
     (z : pointLambda C σ S1.X₁)
     (u : TopExterior (HR φ S1.X₃ 0)) (v : TopExterior (HR φ S2.X₃ 0)) =>
-    let h := finiteImageInsertion_transitivity_total_maps
-      (PointPair.seqF φ ST 0) (PointPair.seqF φ ST 1) R
-      (PointPair.seqF φ S1 0) (PointPair.seqF φ S2 0)
-      (PointPair.seqG φ S1 0) (PointPair.seqG φ S2 0) (PointPair.seqG φ ST 0)
-      (PointPair.seqδ φ S1 h1) (PointPair.seqδ φ S2 h2) (PointPair.seqδ φ ST hT)
-      (PointPair.seqF φ S1 1) (PointPair.seqF φ S2 1)
-      (PointPair.seqF_zero_injective φ S1 h1) (PointPair.seqF_zero_injective φ S2 h2)
-      (PointPair.seqFG_exact φ S1 h1 0) (PointPair.seqFG_exact φ S2 h2 0)
-      (PointPair.seqFG_exact φ ST hT 0)
-      (PointPair.seqGδ_exact φ S1 h1) (PointPair.seqGδ_exact φ S2 h2)
-      (PointPair.seqGδ_exact φ ST hT)
-      (PointPair.seqδF_exact φ S1 h1) (PointPair.seqδF_exact φ S2 h2)
-      (PointPair.seqδF_exact φ ST hT)
-      (PointPair.seqF_one_surjective φ S1 h1) (PointPair.seqF_one_surjective φ S2 h2)
-      hm hq hd1 hd2
-      efT ehT
-      (PointPair.seqF_zero_injective φ ST hT) (PointPair.seqF_one_surjective φ ST hT)
-      z u v
     show ν (sequenceImageInsertion φ ST hT (z ⊗ₜ[ℂ] rowExterior R (u ⊗ₜ[ℂ] v))) =
       ν (sequenceImageInsertion φ S2 h2
         (sequenceImageInsertion φ S1 h1 (z ⊗ₜ[ℂ] u) ⊗ₜ[ℂ] v)) from by
-      have hh := congrArg ν h
-      rw [hν, norm_pow, norm_neg, norm_one, one_pow, one_mul] at hh
-      exact hh
+      have hh := actualRRSuffixNorm_sign_invariant ν hν _
+        (finiteImageInsertion_transitivity_total_maps
+          (PointPair.seqF φ ST 0) (PointPair.seqF φ ST 1) R
+          (PointPair.seqF φ S1 0) (PointPair.seqF φ S2 0)
+          (PointPair.seqG φ S1 0) (PointPair.seqG φ S2 0) (PointPair.seqG φ ST 0)
+          (PointPair.seqδ φ S1 h1) (PointPair.seqδ φ S2 h2) (PointPair.seqδ φ ST hT)
+          (PointPair.seqF φ S1 1) (PointPair.seqF φ S2 1)
+          (PointPair.seqF_zero_injective φ S1 h1) (PointPair.seqF_zero_injective φ S2 h2)
+          (PointPair.seqFG_exact φ S1 h1 0) (PointPair.seqFG_exact φ S2 h2 0)
+          (PointPair.seqFG_exact φ ST hT 0)
+          (PointPair.seqGδ_exact φ S1 h1) (PointPair.seqGδ_exact φ S2 h2)
+          (PointPair.seqGδ_exact φ ST hT)
+          (PointPair.seqδF_exact φ S1 h1) (PointPair.seqδF_exact φ S2 h2)
+          (PointPair.seqδF_exact φ ST hT)
+          (PointPair.seqF_one_surjective φ S1 h1) (PointPair.seqF_one_surjective φ S2 h2)
+          hm hq hd1 hd2
+          efT ehT
+          (PointPair.seqF_zero_injective φ ST hT) (PointPair.seqF_one_surjective φ ST hT)
+          z u v)
+      -- `hh` and the goal agree only up to unfolding `TopExterior`/`CohomologyLine`
+      -- at definitionally equal but syntactically different objects (`ST.X₂` vs
+      -- `S2.X₂`, `SQ.X₂` vs `ST.X₃`, ...). The elaborator's unifier unfolds the
+      -- linear-equivalence coercions there and does not terminate in reasonable
+      -- time, so the goal is closed directly; the kernel checks this definitional
+      -- equality when the declaration is added.
+      run_tac do
+        let g ← Lean.Elab.Tactic.getMainGoal
+        g.withContext do
+          let hd ← Lean.Meta.getLocalDeclFromUserName `hh
+          g.assign hd.toExpr
 
 end ArithCoh.Faltings.RiemannRochConstruction

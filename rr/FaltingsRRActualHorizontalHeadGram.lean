@@ -80,8 +80,9 @@ def actualRRHorizontalHeadUpperGreenDatum (p : Prime) (positive : Bool)
     (headGreenDatum% ActualRRPointGreenDatum) C σ
       (actualRRHorizontalHeadUpperLine C hregular hdim p positive d ps n) q := by
   cases positive with
-  | false => exact (headGreenDatum% actualRRPrimePowerTailPointGreenDatum)
-      C hregular hdim σ hSmooth P A hConnected p false n d ps q
+  | false =>
+      exact (headGreenDatum% actualRRPrimePowerTailPointGreenDatum)
+        C hregular hdim σ hSmooth P A hConnected p false n d ps q
   | true =>
       let Q := (headLines% actualRRPrimePositive) C hregular hdim p
       let R := Pow[p,true,n]
@@ -93,7 +94,8 @@ def actualRRHorizontalHeadUpperGreenDatum (p : Prime) (positive : Bool)
         ((Scheme.Modules.pullback q.val).mapIso ((PB).mapIso J.symm))).toLinearEquiv
       let a := (headGreenDatum% actualRRPrimePowerTailPointGreenDatum)
         C hregular hdim σ hSmooth P A hConnected p true (n+1) d ps q
-      exact ⟨e.trans a.coordinate, a.coefficient, a.coefficient_pos⟩
+      exact (headGreenDatum% ActualRRPointGreenDatum.mk) (e.trans ((headGreenDatum% ActualRRPointGreenDatum.coordinate) a))
+        ((headGreenDatum% ActualRRPointGreenDatum.coefficient) a) ((headGreenDatum% ActualRRPointGreenDatum.coefficient_pos) a)
 
 /-- Read the already defined core, with no isometry hypothesis. -/
 theorem actualRRHorizontalHeadUpperCore_inner (p : Prime) (positive : Bool)
@@ -104,8 +106,8 @@ theorem actualRRHorizontalHeadUpperCore_inner (p : Prime) (positive : Bool)
       p positive d ps n q
     (actualRRHorizontalHeadUpperCore C hregular hdim σ hSmooth P A hConnected
       p positive d ps n q).inner x y =
-      inner ℂ (a.coordinate x / (a.coefficient : ℂ))
-        (a.coordinate y / (a.coefficient : ℂ)) := by
+      inner ℂ (((headGreenDatum% ActualRRPointGreenDatum.coordinate) a) x / (((headGreenDatum% ActualRRPointGreenDatum.coefficient) a) : ℂ))
+        (((headGreenDatum% ActualRRPointGreenDatum.coordinate) a) y / (((headGreenDatum% ActualRRPointGreenDatum.coefficient) a) : ℂ)) := by
   cases positive with
   | false => rfl
   | true =>
@@ -132,22 +134,25 @@ theorem actualRRHorizontalHeadRestrictionFrameNorm_eq_det
       p positive d ps n (primeHorizontalOriginalPoint C E σ j)
     actualRRHorizontalHeadRestrictionFrameNorm C hregular hdim σ hSmooth P A hConnected
       p hp positive d ps n =
-      ‖(actualRRSupportFrameMetricMatrix C E σ N hN (fun j => (a j).coordinate)
-        (fun j => (a j).coefficient) (fun j => (a j).coefficient_pos)).det‖ := by
-  let E := (headLines% actualRRHorizontalCartier) C hregular hdim p hp
+      ‖(actualRRSupportFrameMetricMatrix C E σ N hN (fun j => ((headGreenDatum% ActualRRPointGreenDatum.coordinate) (a j)))
+        (fun j => ((headGreenDatum% ActualRRPointGreenDatum.coefficient) (a j))) (fun j => ((headGreenDatum% ActualRRPointGreenDatum.coefficient_pos) (a j)))).det‖ := by
+  intro E N hN a
   letI : IsIntegral E.D := (headLines% actualRRPrimeClosure_isIntegral) C p
   letI : Algebra K ℂ := σ.toAlgebra
   letI : Field (primeHorizontalGenericField C E) := primeHorizontalGenericField_field C E
   letI : FiniteDimensional K (primeHorizontalGenericField C E) := primeHorizontalGenericField_finite C E
   letI : Algebra.IsSeparable K (primeHorizontalGenericField C E) := primeHorizontalGenericField_separable C E
-  let N := actualRRHorizontalHeadUpperLine C hregular hdim p positive d ps n
-  let hN := actualRRHorizontalHeadUpperLine_rank C hregular hdim p positive d ps n
-  let a := fun j => actualRRHorizontalHeadUpperGreenDatum C hregular hdim σ hSmooth P A hConnected
-    p positive d ps n (primeHorizontalOriginalPoint C E σ j)
-  have h := actualRRSupportFrameCoordinateNorm_eq_det C E σ N hN
-    (fun j => (a j).coordinate) (fun j => (a j).coefficient) (fun j => (a j).coefficient_pos)
-  simpa only [actualRRHorizontalHeadRestrictionFrameNorm,
-    actualRRSupportFrameCoordinateGram, actualRRHorizontalHeadUpperCore_inner] using h
+  refine Eq.trans ?_ (actualRRSupportFrameCoordinateNorm_eq_det C E σ N hN _ _
+    (fun j => (headGreenDatum% ActualRRPointGreenDatum.coefficient_pos) (a j)))
+  unfold actualRRHorizontalHeadRestrictionFrameNorm actualRRSupportFrameCoordinateGram
+  dsimp only
+  refine congrArg (fun M : Matrix (Fin _) (Fin _) ℂ => Real.sqrt (Matrix.det M).re)
+    (funext fun k => funext fun l => Finset.sum_congr rfl fun j _ => ?_)
+  refine (actualRRHorizontalHeadUpperCore_inner C hregular hdim σ hSmooth P A hConnected
+    p positive d ps n (primeHorizontalOriginalPoint C E σ j) _ _).trans ?_
+  rw [RCLike.inner_apply', Complex.star_def]
+  simp only [E, N, a]
+  rfl
 
 /-- Positivity of that SAME numerator frame norm, not a new norm premise. -/
 theorem actualRRHorizontalHeadRestrictionFrameNorm_pos
@@ -165,9 +170,11 @@ theorem actualRRHorizontalHeadRestrictionFrameNorm_pos
   let hN := actualRRHorizontalHeadUpperLine_rank C hregular hdim p positive d ps n
   let a := fun j => actualRRHorizontalHeadUpperGreenDatum C hregular hdim σ hSmooth P A hConnected
     p positive d ps n (primeHorizontalOriginalPoint C E σ j)
-  have h := actualRRSupportFrameCoordinateNorm_pos C E σ N hN
-    (fun j => (a j).coordinate) (fun j => (a j).coefficient) (fun j => (a j).coefficient_pos)
-  simpa only [actualRRHorizontalHeadRestrictionFrameNorm,
-    actualRRSupportFrameCoordinateGram, actualRRHorizontalHeadUpperCore_inner] using h
+  have h := actualRRHorizontalHeadRestrictionFrameNorm_eq_det C hregular hdim σ hSmooth P A
+    hConnected p hp positive d ps n
+  simp only at h
+  rw [h]
+  exact norm_pos_iff.mpr (actualRRSupportFrameMetricMatrix_det_ne_zero C E σ N hN _ _
+    (fun j => (headGreenDatum% ActualRRPointGreenDatum.coefficient_pos) (a j)))
 end Pointwise
 end ArithCoh.Faltings.RiemannRochConstruction

@@ -118,15 +118,28 @@ def actualRRSuffixRowTopEvaluation :
     simp only [Matrix.submatrix_apply, Equiv.symm_apply_apply, LinearMap.pi_apply,
       LinearMap.comp_apply] <;> rfl
 
+set_option maxHeartbeats 1000000 in
 /-- One exact rowExterior product, on an arbitrary retained tail exterior
 vector. There is no division by a coordinate or a chosen vector norm. -/
 theorem actualRRSuffixRowTopEvaluation_product
     (v : TopExterior (HR φ (cokernel (iteratedInclusion f N ss)) 0)) :
+    letI : FiniteDimensional ℂ (HR φ (restrictQuot p.val M) 0) :=
+      a.finiteDimensional_of_finite
+    letI : FiniteDimensional ℂ (HR φ (cokernel (iteratedInclusion f N ss)) 0) :=
+      b.finiteDimensional_of_finite
+    letI : FiniteDimensional ℂ (HR φ (cokernel (iteratedInclusion f N (p :: ss))) 0) :=
+      (ab).finiteDimensional_of_finite
     ‖actualRRSuffixRowTopEvaluation C σ hSmooth N hN p ss a b c₀ c
       (rowExterior R (topDetVector a ⊗ₜ[ℂ] v))‖ =
       ‖c₀ (actualRRSuffixFibreInclusion C σ N ss p
         (supportedH0PointFibre f p.val p.property M (a 0)))‖ *
       ‖actualRRSuffixTopEvaluation C σ N ss b c v‖ := by
+  letI : FiniteDimensional ℂ (HR φ (restrictQuot p.val M) 0) :=
+    a.finiteDimensional_of_finite
+  letI : FiniteDimensional ℂ (HR φ (cokernel (iteratedInclusion f N ss)) 0) :=
+    b.finiteDimensional_of_finite
+  letI : FiniteDimensional ℂ (HR φ (cokernel (iteratedInclusion f N (p :: ss))) 0) :=
+    (ab).finiteDimensional_of_finite
   obtain ⟨z, rfl⟩ := topDetVector_spans b v
   simp only [TensorProduct.tmul_smul, map_smul, norm_smul]
   rw [rowExterior_topDetVector R a b s,
