@@ -12,6 +12,24 @@ Status values:
 - **Weierstrass**: proved only on the Weierstrass chart model, as a seed and regression test;
 - **open**: not yet done.
 
+## Generality summary (updated 2026-10-28, D4d-1)
+
+This table separates what is proved **in general** from what is proved **only for specific
+curves**. Instances (`ℙ¹`, Weierstrass) serve as regression tests, not as the deliverable.
+
+| § | Statement | Proved in general | Only in instances | Open |
+|---|---|---|---|---|
+| 1.1 | `det` of finite projective modules and two-term perfect complexes; `detQ`; independence of the model; base change; universal models | **general** (any commutative ring, constant ranks; disconnected bases via `BaseSplitting`) | — | — |
+| 1.1 | geometric input (flat Čech terms, finitely generated `Rf_*`) | projective flat curves over noetherian `R` with a two-open trivializing cover (`CurveCoherence`) | — | ≥ 3 opens; non-projective proper curves |
+| 4 | Picard categories, `det` as a determinant functor, `V(Vect)` | **general** | — | — |
+| 6 | `N_{A/R}`; `⟨𝒪(D), M⟩ = N_{D/S}(M|_D)` for `D` finite locally free; additivity; base change | **general** | Weil reciprocity, symbols, symmetry sign: `ℙ¹_S` only | symbols / Weil reciprocity on general curves; `⟨L, M⟩` for arbitrary `L` |
+| 7.1–7.2 | (7.1.1); `det` of short exact sequences of complexes; (7.2.1) for `𝒪(D)`, `D` principal in a chart, on **arbitrary** perfect models of the two-chart Čech complexes | **general** (`ner`, `detSES`, `detDivisor`, `twoChart_detDivisor`, `divisorDetOfModels`) | — | (7.2.1) for arbitrary rank-zero virtual bundles; non-principal `D` |
+| 7.5 (Serre duality) | Serre duality `C(ω ⊗ L^{-1}) ≃ C(L)^∨[−1]` and `det RΓ(ω ⊗ L^{-1}) ≅ det RΓ(L)` | **general** for two-chart data satisfying the lattice conditions (`isSerreDuality_of_lattice`), with the window models (`fp_finite_of_box`, `fp_hext`); **every** vector bundle on `ℙ¹_R` trivial on the two charts, split or not (`p1Bundle_isSerreDuality`, `p1BundleData`); transfer along chart isomorphisms (`SerreData.transfer`) | Weierstrass `𝒪`, `π^*𝒪(±m)` (via transfer from `ℙ¹`) | lattice conditions for general curves finite over `ℙ¹` (local trace duality); bundles not trivial on the charts |
+| 7.5.1 | `(det Rf_*(L − 𝒪))^{⊗2} ≅ ⟨L, L ⊗ ω^{-1}⟩` | the line assembly from divisor steps and Serre duality (`var2Lines`), with model-generic inputs | `L = 𝒪(d·[0])` on `ℙ¹_R` (`p1Var2`); `L = 𝒪(3m·O)` on the Weierstrass family (`wVar2`) | general curves and general `L` |
+| 7.6 | `M(L ⊗ N) ≅ M(L) ⊗ M(N) ⊗ ⟨L, N⟩`, `M(L^{-1} ⊗ ω) ≅ M(L)`, and compatibility | — | — | **open** |
+| 9 | `I c²`, Mumford, Theorem 9.9 | — | Weierstrass (UniversalWeierstrass) | general |
+| 2.1–2.2 | Problems | — | — | open |
+
 | Paper | Target | Lean declarations (seed or general) | Status |
 |---|---|---|---|
 | §1.1 | `det` of finite projective modules of constant rank; multiplicativity for short exact sequences, independence of the splitting, naturality, associativity, base change | `Deligne/ProjDet.lean` (`det`, `HasRank`, `hasRank_det`); `Deligne/ExteriorBaseChange.lean` (`extBCEquiv`); `Deligne/DetExact.lean` (`detMulEquiv`, `detMul_indep`); `Deligne/DetCompat.lean` (`detMulEquiv_natural`, `detMul_assoc`, `detMulEquiv_baseChange`) | **general** (D1a, any commutative ring) |
@@ -863,3 +881,57 @@ the UniversalWeierstrass Čech complexes `dN W n` (`TwistN.lean`, `𝒪(n·O)`) 
 - **Receipt.** `verification/universal_weierstrass/RECEIPT_2026-10-28_D4c4_weierstrass_var2.txt`:
   14 reports, all `[propext, Classical.choice, Quot.sound]`; both commands exit 0; the source
   scan is clean.
+
+## D4d-1 details (2026-10-28): Serre duality from lattice conditions; arbitrary vector bundles on `ℙ¹_R`
+
+`Deligne/LatticeDuality.lean` and `Deligne/P1Bundle.lean`, over any commutative ring.
+
+- **General theorem** (`isSerreDuality_of_lattice`). Take two-chart data `(L; L' = ω ⊗ L^{-1}; β)`
+  satisfying `LatticeDuality`. Then `IsSerreDuality` holds for every perfect model `P → C(L)`
+  satisfying the extension condition `hext`. `LatticeDuality` consists of:
+  - the residue theorem on the charts;
+  - local duality `A^⊥ = A'`, `B^⊥ = B'`, with injective dual restrictions;
+  - nondegeneracy;
+  - Fredholm representability.
+
+  The proof is a direct cone computation:
+  - injectivity from nondegeneracy;
+  - exactness by descending a functional along `P¹ × C⁰ ↠ C¹` (`descend`) and representing it;
+  - surjectivity from `hext`.
+
+  Nothing in it is specific to `ℙ¹` or Weierstrass.
+- **Window (pole-order truncation) models.** For a window `f : Rⁿ → C¹` with
+  `C¹ = im f + im d` and `C¹` projective, D4b-1's fibre-product model lies in a box
+  `Rⁿ × (M₀ᶠ × M₁ᶠ)` (`hb`) and is a retract of it (`fpRetr`). Hence:
+  - it is finite (`fp_finite_of_box`) and projective (`fp_projective_of_box`);
+  - `hext` follows from residue representability on the box (`fp_hext`).
+- **Every vector bundle on `ℙ¹_R`** that is trivial on the two standard charts, with transition
+  matrix `g ∈ GL_r(R[x^±])`, `g g' = g' g = 1`. Such bundles need not split.
+  - `p1b_lattice`: the lattice conditions for `E` and `E^∨ ⊗ ω`. The latter has transition
+    matrix `x⁻²(g')ᵀ` (`dualM`).
+  - The key step is `single_mem_rB`: tails `x^m eᵢ`, `m < −N`, lie in `g·R[x⁻¹]^r` once `N`
+    bounds the supports of `g` and `g'` (`exists_matrix_bound`).
+  - `win_hf`, `win_hb`: the window spanned by `x^{−1−j} eᵢ` (`j < N`) gives a model inside the
+    box `R[x]^r_{≤N} × R[y]^r_{≤2N}`.
+  - `box_rep`: residue representability on the boxes.
+  - **`p1Bundle_isSerreDuality`**: Serre duality for every `g`, over any ring.
+  - Over a connected base (`hasRank_of_preconnected`): **`p1BundleData`** (`SerreData`) and
+    **`p1BundleSerreDet`**: `det RΓ(E^∨ ⊗ ω) ≃ det RΓ(E)`.
+  - This closes the non-split gap of D4b-2c. `SerreData.transfer` from `p1BundleData` applies to
+    any two-chart curve finite over `ℙ¹_R` with `π_*L` trivial on the charts.
+- **Not covered.**
+  - Vector bundles whose chart modules are projective but not free.
+  - Disconnected bases for `p1BundleData`. `p1Bundle_isSerreDuality` needs no connectedness;
+    only the constant ranks of `SerreData` do. `BaseSplitting` can be combined with it.
+  - Verification of the lattice conditions directly on general curves (local trace duality).
+- **x-line projection for `3 ∤ n`** (coordinator item 1, not done). `[X:Z]` has chart `D₊X` over
+  `x = ∞`, not the existing `D₊Y`. It would need a third chart ring and is not cheap.
+- **Reused vs new.**
+  - Reused: D4b-1 (`fpP0`, `fp_isQIso`, `cech2`); D4b-2 (`IsSerreDuality`, `phi0`, `phi1`,
+    `dualD`); D4b-2c (`SerreData`, `SerreData.det`); D1b (`coneIn`, `coneOut`); Mathlib
+    (`LaurentPolynomial`, `invert`, `trunc`, `AddMonoidAlgebra.support_mul`, `Matrix.mulVec`,
+    `Module.isLocallyConstant_rankAtStalk`, `Module.Projective.of_split`).
+  - New: the declarations in the audit.
+- **Receipt.** `verification/universal_weierstrass/RECEIPT_2026-10-28_D4d1_p1_bundles.txt`: 20
+  reports, all `[propext, Classical.choice, Quot.sound]`; both commands exit 0; the source scan
+  is clean.

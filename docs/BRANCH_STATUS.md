@@ -5,6 +5,16 @@ Updated 2026-10-28 for `codex/mumford-branch` (newest entry first; the 2026-10-1
 This page is the branch's current navigation and proof-boundary summary;
 dated reports remain historical evidence.
 
+## October 28 (Deligne D4d-1): Serre duality from lattice conditions; all vector bundles on `ℙ¹_R` (checked)
+
+Receipt `verification/universal_weierstrass/RECEIPT_2026-10-28_D4d1_p1_bundles.txt` (20 reports, standard).
+- `Deligne/LatticeDuality.lean`:
+  - general two-chart Serre duality from local lattice conditions (`isSerreDuality_of_lattice`);
+  - window (truncation) models: finite, projective, with the extension condition.
+- `Deligne/P1Bundle.lean`: Serre duality for every vector bundle on `ℙ¹_R` given by a transition
+  matrix, split or not (`p1Bundle_isSerreDuality`, `p1BundleData`, `p1BundleSerreDet`).
+- `docs/DELIGNE_FORMALIZATION_STATUS.md` now has a generality table (general vs instances).
+
 ## October 28 (Deligne D4c-4): model-generic (7.2.1); Weierstrass VAR2 (7.5.1) for `𝒪(3m·O)` (checked)
 
 Receipt `verification/universal_weierstrass/RECEIPT_2026-10-28_D4c4_weierstrass_var2.txt` (14 reports, standard).

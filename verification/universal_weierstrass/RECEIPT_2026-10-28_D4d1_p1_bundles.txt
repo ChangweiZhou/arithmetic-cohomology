@@ -1,0 +1,63 @@
+# Receipt (targeted: the listed modules' oleans were deleted and rebuilt; imports are covered by earlier receipts)
+date_utc: 2026-10-28T08:24:54Z
+git_head_before_commit: e92f5e9193f43d0125f0d6f2cc718680730b9c8a
+lean: Lean (version 4.28.0, x86_64-unknown-linux-gnu, commit 7e01a1bf5c70fc6167d49c345d3bf80596e9a79b, Release)
+lake: Lake version 5.0.0-src+7e01a1b (Lean version 4.28.0)
+mathlib checkout HEAD: 8f9d9cff6bd728b17a24e163c9402775d9e6a365
+
+## sha256 of checked sources
+e453dbb2ad9030e31f38265a52e09f2d1d0bc96e8c6f5a4528770be68ad6e015  RequestProject/Deligne/LatticeDuality.lean
+c330a540b76e5010138df0ea7d465faf4ca25cfd2ec5a1c6e6d02d961b52ca3c  RequestProject/Deligne/P1Bundle.lean
+aab689b336cf1e75e6b3db0131ff331abcc9638598d91f9f9cae921175f9e6d1  Verification/DeligneD4d1Audit.lean
+
+## command 1: lake build RequestProject.Deligne.LatticeDuality RequestProject.Deligne.P1Bundle
+⚠ [2312/2486] Replayed RequestProject.Deligne.DetExact
+⚠ [2313/2486] Replayed RequestProject.Deligne.DetCompat
+⚠ [2371/2486] Replayed RequestProject.Deligne.LineInvertible
+⚠ [2373/2486] Replayed RequestProject.Deligne.TwoTermComp
+⚠ [2374/2486] Replayed RequestProject.Deligne.TwoTermModel
+⚠ [2375/2486] Replayed RequestProject.Deligne.TwoTermBaseChange
+⚠ [2768/2940] Replayed RequestProject.Deligne.HermitianCompare
+⚠ [2770/2940] Replayed RequestProject.Deligne.Norm
+⚠ [2773/2940] Replayed RequestProject.Deligne.LocSign
+⚠ [2774/2940] Replayed RequestProject.Deligne.GradedLine
+⚠ [2775/2940] Replayed RequestProject.Deligne.DetFunctor
+⚠ [2776/2940] Replayed RequestProject.Deligne.ComplexSES
+⚠ [2783/2940] Replayed RequestProject.Deligne.CohModel
+⚠ [2786/2940] Replayed RequestProject.Deligne.UniversalModel
+⚠ [2787/2940] Replayed RequestProject.Deligne.TwoChart
+⚠ [2788/2940] Replayed RequestProject.Deligne.DualComplex
+⚠ [2789/2940] Replayed RequestProject.Deligne.TwoChartDuality
+⚠ [2825/2940] Replayed RequestProject.Deligne.NormVirtual
+⚠ [8060/8063] Replayed RequestProject.Deligne.P1Duality
+⚠ [8061/8063] Replayed RequestProject.Deligne.SerreData
+⚠ [8062/8063] Built RequestProject.Deligne.LatticeDuality (13s)
+⚠ [8063/8063] Built RequestProject.Deligne.P1Bundle (19s)
+Build completed successfully (8063 jobs).
+exit_code: 0
+
+## command 2: lake env lean Verification/DeligneD4d1Audit.lean
+'ArithCoh.Deligne.isSerreDuality_of_lattice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.fp_finite_of_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.fp_projective_of_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.fp_hext' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.p1b_van1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.p1b_ann0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.p1b_ann1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.resB_nondeg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.single_mem_rB' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.p1b_rep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.p1b_lattice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.box_rep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.win_hf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.win_hb' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.p1b_hext' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.p1Bundle_isSerreDuality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.p1Bundle_dual_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.hasRank_of_preconnected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.p1BundleData' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.p1BundleSerreDet' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit_code: 0
+
+## source scan: grep -nwE sorry|admit|axiom|unsafe|implemented_by|native_decide (lines containing #print axioms removed)
+(no matches)
