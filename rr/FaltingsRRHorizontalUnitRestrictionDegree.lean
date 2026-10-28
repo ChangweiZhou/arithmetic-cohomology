@@ -77,9 +77,9 @@ private theorem actualRRUnitRestriction_finite :
 section Point
 variable (σ : K →+* ℂ)
 attribute [local instance] coordinateAlgebra
-local instance : Field (primeHorizontalGenericField C E) := primeHorizontalGenericField_field C E
-local instance : FiniteDimensional K (primeHorizontalGenericField C E) := primeHorizontalGenericField_finite C E
-local instance : Algebra.IsSeparable K (primeHorizontalGenericField C E) := primeHorizontalGenericField_separable C E
+attribute [local instance] instFieldPrimeHorizontalGenericField_faltingsRRActualRestrictionGreenFrame
+  instFiniteDimensionalPrimeHorizontalGenericField_faltingsRRActualRestrictionGreenFrame
+  instIsSeparablePrimeHorizontalGenericField_faltingsRRActualRestrictionGreenFrame
 local notation "J" => (letI : Algebra K ℂ := σ.toAlgebra
   primeHorizontalPointIndex K (primeHorizontalGenericField C E))
 local instance : Fintype J := Fintype.ofFinite _
@@ -90,6 +90,7 @@ local notation "dCoord" => (unitDatum% ActualRRPointGreenDatum.coordinate)
 local notation "dCoeff" => (unitDatum% ActualRRPointGreenDatum.coefficient)
 local notation "dCoeffPos" => (unitDatum% ActualRRPointGreenDatum.coefficient_pos)
 
+set_option maxHeartbeats 2000000 in
 /-- The unit scalar extension already includes the inverse pullback-unit map.
 Composing the SAME pullback-unit map therefore recovers the original numerator. -/
 theorem actualRRUnitRestriction_scalarExtension :
@@ -104,18 +105,39 @@ theorem actualRRUnitRestriction_scalarExtension :
   letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   intro x
   induction x using TensorProduct.induction_on with
-  | zero => simp only [map_zero]
-  | add x y hx hy => simpa only [map_add] using congrArg₂ (· + ·) hx hy
+  | zero => rw [LinearEquiv.map_zero, LinearEquiv.map_zero, LinearEquiv.map_zero]
+  | add x y hx hy => rw [LinearEquiv.map_add, LinearEquiv.map_add, hx, hy, LinearEquiv.map_add]
   | tmul z x =>
       induction x using TensorProduct.induction_on with
-      | zero => simp only [TensorProduct.tmul_zero, map_zero]
-      | add x y hx hy => simpa only [TensorProduct.tmul_add, map_add] using congrArg₂ (· + ·) hx hy
+      | zero => rw [TensorProduct.tmul_zero, LinearEquiv.map_zero, LinearEquiv.map_zero, LinearEquiv.map_zero]
+      | add x y hx hy => rw [TensorProduct.tmul_add, LinearEquiv.map_add, LinearEquiv.map_add, hx, hy, LinearEquiv.map_add]
       | tmul a x =>
-          simp only [originalSupportedUnitPointScalarExtension, originalSupportedCanonicalPointScalarExtension,
-            originalSupportedUnitQuotientEquiv, originalSupportedQuotientEquiv,
-            LinearEquiv.trans_apply, LinearEquiv.symm_trans_apply, baseChangeEquiv,
-            LinearEquiv.baseChange_tmul, TensorProduct.AlgebraTensorModule.cancelBaseChange_tmul,
-            LinearEquiv.symm_apply_apply]
+          have hq : (originalSupportedUnitQuotientEquiv C E).symm (eU x) =
+              (originalSupportedQuotientEquiv C E O).symm x := by
+            change ((originalSupportedQuotientEquiv C E O).trans eU).symm (eU x) = _
+            rw [LinearEquiv.symm_trans_apply, LinearEquiv.symm_apply_apply]
+          have hg : gU (a ⊗ₜ[𝓞 K] x) = a ⊗ₜ[𝓞 K] eU x := rfl
+          rw [LinearEquiv.baseChange_tmul, hg]
+          unfold originalSupportedUnitPointScalarExtension originalSupportedCanonicalPointScalarExtension
+          rw [LinearEquiv.trans_apply, LinearEquiv.trans_apply]
+          rw [LinearEquiv.trans_apply, LinearEquiv.trans_apply]
+          rw [TensorProduct.AlgebraTensorModule.cancelBaseChange_tmul,
+            TensorProduct.AlgebraTensorModule.cancelBaseChange_tmul,
+            LinearEquiv.baseChange_tmul, LinearEquiv.baseChange_tmul, hq]
+
+omit [IsIntegral E.D] [NumberField K] in
+private theorem actualRRUnitRestriction_det_generic {ι V V' W : Type*} [Fintype ι] [DecidableEq ι]
+    [AddCommGroup V] [Module K V] [AddCommGroup V'] [Module K V'] [AddCommGroup W] [Module ℂ W]
+    [Algebra K ℂ] (bW : Basis ι K V') (eW : (ℂ ⊗[K] V') ≃ₗ[ℂ] W) (g : V ≃ₗ[K] V')
+    (b : Basis ι K V) (c c' : Basis ι ℂ W) (hc' : c' = (bW.baseChange ℂ).map eW)
+    (hc : ∀ i, c i = eW ((1 : ℂ) ⊗ₜ[K] g (b i))) :
+    determinantScalar c c' (LinearEquiv.refl ℂ W) = algebraMap K ℂ (determinantScalar b bW g) := by
+  subst hc'
+  unfold determinantScalar
+  have hfun : (fun i => (LinearEquiv.refl ℂ W) (c i)) = fun i => eW ((1 : ℂ) ⊗ₜ[K] g (b i)) :=
+    funext hc
+  rw [hfun]
+  exact imageDensity_det_baseChange_map bW eW (fun i => g (b i))
 
 private theorem actualRRUnitRestriction_pointDeterminant :
     letI : Algebra K ℂ := σ.toAlgebra
@@ -126,19 +148,55 @@ private theorem actualRRUnitRestriction_pointDeterminant :
   letI : Algebra K ℂ := σ.toAlgebra
   letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
   letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
-  let b := (pO).basis.reindex (finCongr (actualRRUnitRestriction_rank C E))
-  have h := imageDensity_det_baseChange_map (pU).basis
-    (originalSupportedUnitPointScalarExtension C E σ) (fun i => gU (b i))
+  let r := finCongr (actualRRUnitRestriction_rank C E)
+  let b := (pO).basis.reindex r
   have hv (i : Fin (pU).rank) :
-      ((bO).reindex (finCongr (actualRRUnitRestriction_rank C E))) i =
+      ((bO).reindex r) i =
       originalSupportedUnitPointScalarExtension C E σ ((1 : ℂ) ⊗ₜ[K] gU (b i)) := by
-    rw [← LinearEquiv.baseChange_tmul, actualRRUnitRestriction_scalarExtension]
-    rfl
-  change (bU).det (fun i => ((bO).reindex (finCongr (actualRRUnitRestriction_rank C E))) i) = _
-  simp_rw [hv]
-  rw [h]
+    have hs := actualRRUnitRestriction_scalarExtension C E σ ((1 : ℂ) ⊗ₜ[K] b i)
+    rw [LinearEquiv.baseChange_tmul] at hs
+    have hb : b i = (pO).basis (r.symm i) := Basis.reindex_apply _ _ _
+    rw [hs, hb, Basis.reindex_apply]
+    unfold originalSupportedCanonicalPointBasis
+    rw [Basis.map_apply, Basis.baseChange_apply]
+  exact actualRRUnitRestriction_det_generic (pU).basis
+    (originalSupportedUnitPointScalarExtension C E σ) gU b _ _ rfl hv
+
+variable [IsIntegral C.X]
+
+omit [IsIntegral C.X] [IsIntegral E.D] [NumberField K] in
+private theorem actualRRUnitRestriction_index_generic {α : Type} (i1 i2 : Fintype α) {n m : ℕ}
+    (h1 : n = @Fintype.card α i1) (h2 : m = @Fintype.card α i2) (a : Fin n) (b : Fin m)
+    (hab : a.val = b.val) :
+    ((finCongr h1).trans (@Fintype.equivFin α i1).symm) a =
+      ((finCongr h2).trans (@Fintype.equivFin α i2).symm) b := by
+  cases Subsingleton.elim i1 i2
+  subst h1
+  subst h2
+  cases a
+  cases b
+  simp only at hab
+  subst hab
   rfl
 
+omit [IsIntegral C.X] [IsIntegral E.D] [NumberField K] in
+/-- Generic frame comparison: reindex, identify the evaluations, precompose. -/
+private theorem actualRRUnitRestriction_frame_generic'
+    {V Z : Type*} [AddCommGroup V] [Module ℂ V] [AddCommGroup Z] [Module ℂ Z]
+    {n m : ℕ} (bV : Basis (Fin n) ℂ V) (bW : Basis (Fin m) ℂ V)
+    (rowsV : Basis (Fin n) ℂ Z) (rowsW : Basis (Fin m) ℂ Z) (r : Fin n ≃ Fin m)
+    (lV lW : V →ₗ[ℂ] Z) (x : ℂ)
+    (hrows : rowsV.reindex r = rowsW) (hl : lV = lW)
+    (hx : determinantScalar (bV.reindex r) bW (LinearEquiv.refl ℂ V) = x) :
+    ‖(LinearMap.toMatrix bV rowsV lV).det‖ = ‖x‖ * ‖(LinearMap.toMatrix bW rowsW lW).det‖ := by
+  subst hx hl hrows
+  rw [← actualRRFrameDeterminant_reindex bV rowsV r lV]
+  have hp := actualRRFrameDeterminant_precompose (bV.reindex r) bW (rowsV.reindex r)
+    (LinearEquiv.refl ℂ V) lV
+  rw [LinearEquiv.refl_toLinearMap, LinearMap.comp_id] at hp
+  exact hp
+
+set_option maxHeartbeats 4000000 in
 /-- Both actual unit frames, including the original denominator, are compared
 by the same scalar. The unit frame determinant is not asserted to be one. -/
 theorem actualRRDatumRestrictionFrameNorm_unit :
@@ -150,36 +208,30 @@ theorem actualRRDatumRestrictionFrameNorm_unit :
   letI : Algebra K ℂ := σ.toAlgebra
   letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
   letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
-  let r := finCongr (actualRRUnitRestriction_rank C E)
-  let c := fun j => dCoord (dO (primeHorizontalOriginalPoint C E σ j))
-  let w := fun j => dCoeff (dO (primeHorizontalOriginalPoint C E σ j))
-  let hw := fun j => dCoeffPos (dO (primeHorizontalOriginalPoint C E σ j))
-  let rowsO := (Pi.basisFun ℂ J).reindex (actualRRSupportFramePointIndex C E σ O hO c w hw).symm
-  let rowsU := (Pi.basisFun ℂ J).reindex (actualRRRestrictionUnitPointIndexEquiv C E σ).symm
-  have hr : rowsO.reindex r = rowsU := by
-    ext i j
-    change (Pi.basisFun ℂ J) (actualRRSupportFramePointIndex C E σ O hO c w hw (r.symm i)) j =
-      (Pi.basisFun ℂ J) (actualRRRestrictionUnitPointIndexEquiv C E σ i) j
-    congr 2
-    apply (Fintype.equivFin J).injective
-    apply Fin.ext
-    rfl
-  have he : (actualRRSupportWeightedEvaluation C E σ O c w hw).toLinearMap =
-      (actualRRRestrictionUnitMetricEvaluationEquiv C E σ).toLinearMap := by
-    ext x j
-    simp only [actualRRSupportWeightedEvaluation_apply, actualRRRestrictionUnitMetricEvaluationEquiv,
-      LinearEquiv.trans_apply, LinearEquiv.piCongrRight_apply, actualRRRestrictionPointEvaluationEquiv_apply,
-      c, w, unitDatum% actualRRUnitPointGreenDatum, Complex.ofReal_one, div_one]
-  have h := actualRRFrameDeterminant_reindex bO rowsO r
-    (actualRRSupportWeightedEvaluation C E σ O c w hw).toLinearMap
-  rw [hr, he] at h
-  have hp := actualRRFrameDeterminant_precompose ((bO).reindex r) bU rowsU
-    (LinearEquiv.refl ℂ _) (actualRRRestrictionUnitMetricEvaluationEquiv C E σ).toLinearMap
-  simp only [LinearEquiv.refl_toLinearMap, LinearMap.comp_id] at hp
-  rw [actualRRUnitRestriction_pointDeterminant C E σ] at hp
-  rw [← actualRRRestrictionUnitFrameNorm_eq_det C E σ] at hp
-  exact h.symm.trans hp
+  rw [actualRRRestrictionUnitFrameNorm_eq_det]
+  unfold actualRRDatumRestrictionFrameNorm actualRRSupportFrameMetricMatrix
+    actualRRRestrictionUnitMetricMatrix
+  refine actualRRUnitRestriction_frame_generic' _ _ _ _
+    (finCongr (actualRRUnitRestriction_rank C E)) _ _ _ ?_ ?_
+    (actualRRUnitRestriction_pointDeterminant C E σ)
+  · apply Basis.eq_of_apply_eq
+    intro i
+    simp only [Basis.reindex_apply, Equiv.symm_symm]
+    refine congrArg _ ?_
+    unfold actualRRSupportFramePointIndex actualRRRestrictionUnitPointIndexEquiv
+    exact actualRRUnitRestriction_index_generic _ _ _ _ _ _ rfl
+  · apply LinearMap.ext
+    intro x
+    funext j
+    rw [LinearEquiv.coe_coe, LinearEquiv.coe_coe, actualRRSupportWeightedEvaluation_apply]
+    unfold actualRRRestrictionUnitMetricEvaluationEquiv
+    rw [LinearEquiv.trans_apply, LinearEquiv.piCongrRight_apply,
+      actualRRRestrictionPointEvaluationEquiv_apply]
+    rw [show dCoeff (dO (primeHorizontalOriginalPoint C E σ j)) = 1 from rfl, Complex.ofReal_one, div_one]
 end Point
+
+variable [IsIntegral C.X]
+
 
 /-- Unit degree zero is proved in the ORIGINAL canonical numerator and unit
 frames; no unit-lattice trivialization or normalization premise is used. -/
