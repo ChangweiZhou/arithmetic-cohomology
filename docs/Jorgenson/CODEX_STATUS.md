@@ -237,3 +237,28 @@ projection and sewing maps are certified holomorphic so far), normalization of t
 fiber, compactness across the central parameter, genus and vanishing-cycle identification, Fay
 periods, and D2-D6. These topological results do not supply a `OneNodePeriods` or
 `OneNodeDegeneration` inhabitant.
+
+## D1 holomorphic total family now checked
+
+`PlumbingTotalCharts.lean` constructs a covering atlas modeled on ℂ² on the existing Hausdorff
+`TotalSpace`. `PlumbingTotalHolomorphic.lean` proves compatibility of this atlas: the two actual
+cross-piece transitions are restrictions of products of fixed-base holomorphic transitions with
+the previously checked joint sewing maps. `total_isManifold` makes the actual quotient a complex
+two-dimensional manifold; this structure is proved rather than assumed.
+
+`PlumbingTotalProjection.lean` proves exact chart expressions for the actual descended projection:
+the second coordinate in exterior product charts, and `zw` in the node chart. These identities
+prove `totalProjection_holomorphic`, an actual global `ContMDiff` statement over ℂ at order ∞.
+The nonzero fibers remain identified with the original compact connected metric-bearing surfaces
+by the earlier `fiberTotalHomeomorph`.
+
+The three-module fresh build and axiom audit has 14 passing explicit-declaration receipts in
+`Verification/JorgensonDegenerationHolomorphicTotalAudit.lean`, with source/configuration pins and
+five prior dependency receipts checked in
+`verification/jorgenson-degeneration-holomorphic-total-20261028/receipt.json`.
+
+The global holomorphic atlas/projection obligation listed as open in the preceding historical
+milestone is now closed. Remaining D1 family work: normalization of the global central fiber,
+compactness/properness across the central parameter, genus and the core vanishing-cycle
+identification. Fay periods and D2-D6 remain open; no `OneNodePeriods` or `OneNodeDegeneration`
+inhabitant has been supplied.
