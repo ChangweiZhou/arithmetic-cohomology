@@ -63,10 +63,10 @@ private theorem sum_coordContract_mul {ι : Type*} [Fintype ι] (b : Basis ι K 
   induction w using TensorProduct.induction_on with
   | zero => simp
   | tmul a d =>
-    simp only [coordContract_tmul, Algebra.TensorProduct.lmul'_apply_tmul, smul_mul_assoc]
-    conv_rhs => rw [← b.sum_repr a, Finset.mul_sum]
+    simp only [coordContract_tmul, Algebra.TensorProduct.lmul'_apply_tmul, Basis.coord_apply]
+    conv_rhs => rw [← b.sum_repr a, Finset.sum_mul]
     refine Finset.sum_congr rfl fun i _ => ?_
-    rw [Basis.coord_apply, mul_smul_comm]
+    rw [smul_mul_assoc, smul_mul_assoc, mul_comm]
   | add x y hx hy => simp only [map_add, add_mul, Finset.sum_add_distrib, hx, hy]
 
 private theorem traceContract_one_eq_sum {ι : Type*} [Fintype ι] [DecidableEq ι]
@@ -97,8 +97,10 @@ theorem traceContract_eq (w : L ⊗[K] L)
     rw [traceContract_one_eq_sum b, ← sum_coordContract_mul b]
     refine Finset.sum_congr rfl fun i _ => ?_
     rw [hw', coordContract_mul_right]
-  have hc : traceContract K L c w = traceContract K L 1 (w * (c ⊗ₜ (1 : L))) := by
-    induction w using TensorProduct.induction_on with
+  have hc : ∀ w' : L ⊗[K] L,
+      traceContract K L c w' = traceContract K L 1 (w' * (c ⊗ₜ (1 : L))) := by
+    intro w'
+    induction w' using TensorProduct.induction_on with
     | zero => simp
     | tmul a d =>
       rw [Algebra.TensorProduct.tmul_mul_tmul, mul_one, traceContract_tmul, traceContract_tmul,
@@ -107,10 +109,7 @@ theorem traceContract_eq (w : L ⊗[K] L)
   rw [hc, h1]
   · rw [map_mul, Algebra.TensorProduct.lmul'_apply_tmul, mul_one, mul_comm]
   · intro y
-    rw [mul_assoc, Algebra.TensorProduct.tmul_mul_tmul, mul_one, mul_assoc,
-      Algebra.TensorProduct.tmul_mul_tmul, one_mul, mul_one, ← mul_one c,
-      ← Algebra.TensorProduct.tmul_mul_tmul, ← mul_assoc, hw y, mul_assoc, mul_one,
-      Algebra.TensorProduct.tmul_mul_tmul, one_mul, mul_one]
+    linear_combination (c ⊗ₜ[K] (1 : L)) * hw y
 
 end TraceContraction
 
@@ -153,17 +152,12 @@ theorem inv_mem_commutingSubalgebra {L : Type*} [Field L] [Algebra R L] {z : L �
   have hv : (y ⊗ₜ[R] (1 : L)) * (y⁻¹ ⊗ₜ (1 : L)) = 1 := by
     rw [Algebra.TensorProduct.tmul_mul_tmul, one_mul, mul_inv_cancel₀ h0,
       Algebra.TensorProduct.one_def]
-  calc z * ((1 : L) ⊗ₜ y⁻¹)
-      = z * ((y ⊗ₜ (1 : L)) * (y⁻¹ ⊗ₜ (1 : L))) * ((1 : L) ⊗ₜ y⁻¹) := by rw [hv, mul_one]
-    _ = (z * ((1 : L) ⊗ₜ y)) * ((y⁻¹ ⊗ₜ (1 : L)) * ((1 : L) ⊗ₜ y⁻¹)) := by
-        rw [← hy]; ring
-    _ = z * (y⁻¹ ⊗ₜ (1 : L)) := by
-        rw [mul_assoc, ← mul_assoc ((1 : L) ⊗ₜ[R] y), mul_comm ((1 : L) ⊗ₜ[R] y),
-          mul_assoc, hu, mul_one]
+  linear_combination (-(((1 : L) ⊗ₜ[R] y⁻¹) * (y⁻¹ ⊗ₜ[R] (1 : L)))) * hy +
+    (z * (y⁻¹ ⊗ₜ[R] (1 : L))) * hu - (z * ((1 : L) ⊗ₜ[R] y⁻¹)) * hv
 
 /-- The commuting elements of a field form an intermediate field. -/
-def commutingField {L : Type*} [Field L] [Algebra R L] (z : L ⊗[R] L) :
-    IntermediateField R L :=
+def commutingField {F L : Type*} [Field F] [Field L] [Algebra F L] (z : L ⊗[F] L) :
+    IntermediateField F L :=
   (commutingSubalgebra z).toIntermediateField fun _ hy => inv_mem_commutingSubalgebra hy
 
 end DiagonalCommuting
@@ -205,7 +199,6 @@ theorem exists_diff_coeffs [Fintype σ] [DecidableEq σ] (p : P) :
       ring
     rw [e]
     simp only [sub_mul, mul_sub, Algebra.TensorProduct.tmul_mul_tmul, one_mul, mul_one]
-    rw [mul_comm (MvPolynomial.X i) p]
     abel
 
 /-- The diagonal value of a difference coefficient is the partial derivative. -/
@@ -224,7 +217,7 @@ theorem lmul'_diff_coeff [Fintype σ] [DecidableEq σ] (p : P) (Δ : σ → P �
   simp only [Derivation.tensorProductTo_mul, hw, zero_smul, add_zero, map_sub,
     Derivation.tensorProductTo_tmul, Derivation.map_one_eq_zero, smul_zero, sub_zero, one_smul,
     MvPolynomial.pderiv_X]
-  simp only [Pi.single_apply, smul_eq_mul, mul_ite, mul_one, mul_zero, Finset.sum_ite_eq,
+  simp only [Pi.single_apply, smul_eq_mul, mul_ite, mul_one, mul_zero, Finset.sum_ite_eq',
     Finset.mem_univ, if_true]
 
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
@@ -243,7 +236,7 @@ theorem exists_diffMatrix [Fintype σ] [DecidableEq σ] (f : ι → P) (e : ι �
   refine ⟨Matrix.of fun i j => Δ i (e j), fun i => ?_, ?_⟩
   · rw [hΔ i]
     exact (Fintype.sum_equiv e _ _ fun j => rfl).symm
-  · ext i j
+  · refine Matrix.ext fun i j => ?_
     simp only [Matrix.map_apply, Matrix.of_apply, jacobianMatrix]
     exact lmul'_diff_coeff (f i) (Δ i) (hΔ i) (e j)
 
@@ -261,8 +254,8 @@ theorem lmul'_diagonalElement (f : ι → P) (e : ι ≃ σ) (Δ : Matrix ι ι 
     ext x <;> simp
   unfold diagonalElement
   rw [← AlgHom.comp_apply, hcomp, AlgHom.comp_apply, ← hΔ]
-  rw [RingHom.map_det (Algebra.TensorProduct.lmul' A).toRingHom Δ]
-  rfl
+  congr 1
+  exact RingHom.map_det (Algebra.TensorProduct.lmul' A).toRingHom Δ
 
 /-- The diagonal element is killed by `1 ⊗ x_j - x_j ⊗ 1`. -/
 theorem diagonalElement_mul_generator [Fintype σ] [DecidableEq σ] (f : ι → P) (e : ι ≃ σ)
