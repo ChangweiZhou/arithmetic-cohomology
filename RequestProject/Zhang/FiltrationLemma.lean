@@ -58,7 +58,7 @@ theorem lamRadii_nonempty [FiniteDimensional ℝ V] (Γ : Submodule ℤ V) :
   have hfin : b.Finite := hbli.setFinite
   haveI : Fintype b := hfin.fintype
   have hcard : Fintype.card b = finrank ℝ (span ℝ (Γ : Set V)) := by
-    rw [← hbspan, finrank_span_set_eq_card hbli]
+    rw [← hbspan, finrank_span_set_eq_card hbli, Set.toFinset_card]
   let e : Fin (finrank ℝ (span ℝ (Γ : Set V))) ≃ b := (Fintype.equivFinOfCardEq hcard).symm
   refine ⟨∑ x : b, ‖(x : V)‖, Finset.sum_nonneg fun _ _ => norm_nonneg _,
     fun i => (e i : V), fun i => hbΓ (e i).2, hbli.comp e e.injective, fun i => ?_⟩
@@ -183,7 +183,8 @@ theorem lam_le_lam_quotient_add [FiniteDimensional ℝ V] (Γ₁ Γ : Submodule 
   have hmem : R ∈ lamRadii Γ := by
     refine ⟨by positivity, Sum.elim l v ∘ e, fun i => ?_, hli.comp e e.injective,
       fun i => ?_⟩
-    · rcases e i with j | j
+    · simp only [Function.comp_apply]
+      rcases e i with j | j
       · exact h₁ (hlΓ j)
       · exact hvΓ j
     · simp only [Function.comp_apply]

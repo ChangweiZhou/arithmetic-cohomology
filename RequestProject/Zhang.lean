@@ -5,6 +5,7 @@ import RequestProject.Zhang.Theorem15Estimate
 import RequestProject.Zhang.Heights
 import RequestProject.Zhang.IntersectionDeductions
 import RequestProject.Zhang.ArithmeticCurve
+import RequestProject.Zhang.NakaiReduction
 
 /-!
 Zhang (1992), *Positive line bundles on arithmetic surfaces*: formalization
