@@ -138,6 +138,17 @@ instantiated on `Fiber B τ` with your `finitePlumbingAtlas`, `finitePlumbingMet
 Use these for D3–D5 (relative heat traces, the τ → 0 behaviour of the determinant) instead of
 building a separate spectral theory. Polyakov on plumbing fibres is being ported next.
 
+## Reassigned 2026-10-28: D3 moves to the Claude session
+
+Codex is busy with D1b (Fay), so the Claude session takes **D3**: the model heat kernels on h,
+their periodizations over Γ_ℓ and Γ₀, and (4.13)–(4.14). This covers both the scalar and the spinor
+case.
+
+- Files: `RequestProject/Jorgenson/ModelHeat/*.lean`.
+- Codex keeps D1b, D2, D4, D5 and D6.
+- D4 should consume D3's outputs. Their statement shapes will be recorded in
+  `docs/Jorgenson/PAPER_STATUS.md`.
+
 ## Kept by the Claude session
 
 - `UniformSeeley`: the heat chain with explicit constants. This closes `polyakov_scalar`.
