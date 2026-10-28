@@ -1,0 +1,22 @@
+RequestProject/Archimedean/PolynomialJacobian.lean:39:0: warning: automatically included section variable(s) unused in theorem `ArithCoh.Archimedean.coordinateInclusion_single`:
+  [Fintype ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+RequestProject/Archimedean/PolynomialJacobian.lean:54:0: warning: automatically included section variable(s) unused in theorem `ArithCoh.Archimedean.eval_presentationPolynomial`:
+  [Fintype ι]
+  [Fintype σ]
+  [DecidableEq ι]
+  [DecidableEq σ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype ι] [Fintype σ] [DecidableEq ι] [DecidableEq σ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+RequestProject/Archimedean/PolynomialJacobian.lean:75:0: warning: automatically included section variable(s) unused in theorem `ArithCoh.Archimedean.hasFDerivAt_presentationEquations`:
+  [DecidableEq ι]
+  [DecidableEq σ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq ι] [DecidableEq σ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`

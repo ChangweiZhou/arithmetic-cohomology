@@ -3,6 +3,24 @@
 Updated 2026-10-28. Assignment: `CODEX_ASSIGNMENT.md`. All Lean additions are new files under
 `RequestProject/Jorgenson/Degeneration/`; the existing collar and consuming theorems are unchanged.
 
+## Current endpoint summary
+
+- **D1 construction:** proper holomorphic total plumbing family, unique ordinary critical node,
+  exact global central normalization, compact connected fibers, grafted hyperbolic-neck metric,
+  actual simple geodesic core, exact core length/Lemma 3.6 ratio, and collapse at the actual node
+  are checked. Numerical genus and homological/symplectic marking remain open.
+- **D1b:** local sewn differentials and exact normalized actual core A-period are checked.
+  The infinite coefficient equation now has a constructed unique solution with explicit first-order
+  error; actual double Cauchy integrals produce the columns, and bounded coefficient solutions
+  reconstruct holomorphic disk functions with uniform interior O(|τ|) bounds. **Still open:**
+  realizing the fixed canonical third-kind kernel in the surface differential interface, global
+  differential gluing and normalization, genuine period matrix asymptotics and `OneNodePeriods`.
+- **D2-D6:** actual spinor operator, heat kernels, relative spectral theory and final
+  `OneNodeDegeneration` inhabitants remain open. The scalar 1/4 bound is not a spinor bound.
+- **Shared interface:** the original metric plumbing family now has a `Surface.FiniteHolAtlas`
+  indexed by one fixed type `S.ι ⊕ Unit` for all τ, with the original grafted `AtlasMetric`.
+  D2-D5 will use this shared interface. No second metric or surface carrier is introduced.
+
 ## Checked milestone: local cylinder coordinates and scalar mode energies
 
 Namespace: `ArithCoh.Jorgenson.Degeneration.Cylinder`.
@@ -351,3 +369,21 @@ with fresh builds and eight source-pinned dependency receipts checked in
 The revised assignment's shared `Surface.FiniteHolAtlas` / `Conformal.AtlasMetric` interface has
 been read. D2-D5 will use it, and the global differential construction will be aligned with it.
 The local sewing coefficients and actual core-period results introduce no competing surface carrier.
+
+## Infinite analytic sewing batch
+
+Seven modules (`AtlasMetricReindex`, `PlumbingFiniteAtlas`, `FayCoefficientOperator`,
+`FaySewingInverse`, `FayCauchyCoefficients`, `FaySewingFamily`, `FayCoefficientFunctions`) are freshly
+compiled and have 62 passing explicit-declaration axiom receipts in
+`Verification/JorgensonDegenerationInfiniteSewingAudit.lean`. The receipt is
+`verification/jorgenson-degeneration-infinite-sewing-20261028/receipt.json`.
+The unique coefficient solution satisfies `a=a₀+T_τ a`, with
+`‖a-a₀‖ ≤ 8C|τ|‖a₀‖`; its disk functions have the corresponding uniform interior bound.
+The fixed kernel bound is derived from continuity on a compact product of circles, and the matrix
+columns are actual double Cauchy integrals. Geometric realization by the normalization's third-kind
+kernel and global differential/period construction remain open; this batch does not assert Fay 2.2.
+
+For the shared surface API, all 58 project modules in its dependency closure were freshly compiled
+sequentially, then its existing three-theorem axiom audit passed. Source/configuration pins and
+terminal logs are in `verification/jorgenson-shared-surface-dependencies-20261028/receipt.json`.
+The infinite-sewing audit checks this dependency receipt along with nine preceding project receipts.
