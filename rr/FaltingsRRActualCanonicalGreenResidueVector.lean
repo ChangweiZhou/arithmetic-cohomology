@@ -317,10 +317,13 @@ theorem actualRRCanonicalGreenIdealVector_original_section
       (hConnected := hConnected) =
     cartierGeometricPointCoordinates (q[j]).val.ker UG d.2.2.1 d.2.2.2.1 d.2.2.2.2.1
       (q[j]).val d.2.2.2.2.2.1 := rfl
-  rw [actualRRCanonicalGreenIdealVector_at_support,
-    actualRRCanonicalSelectedArithmeticIdealPointEquiv_coordinate,
-    LinearEquiv.trans_symm, LinearEquiv.trans_apply, LinearEquiv.apply_symm_apply, hb,
-    LinearEquiv.symm_apply_eq]
+  rw [actualRRCanonicalGreenIdealVector_at_support]
+  rw [actualRRCanonicalSelectedArithmeticIdealPointEquiv_coordinate]
+  rw [LinearEquiv.trans_symm]
+  rw [LinearEquiv.trans_apply]
+  rw [LinearEquiv.apply_symm_apply]
+  rw [hb]
+  rw [LinearEquiv.symm_apply_eq]
   exact (cartierGeometricPointCoordinates_section (q[j]).val.ker UG d.2.2.1 d.2.2.2.1
     d.2.2.2.2.1 (q[j]).val d.2.2.2.2.2.1).symm
 
