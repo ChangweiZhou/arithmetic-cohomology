@@ -1,0 +1,10 @@
+import RequestProject.Jorgenson.ForwardDeligneQuillenSpectralCore
+
+#print axioms ArithCoh.Jorgenson.DeligneQuillen.mem_compEigenspace
+#print axioms ArithCoh.Jorgenson.DeligneQuillen.compEigenspaceEquiv
+#print axioms ArithCoh.Jorgenson.DeligneQuillen.finrank_compEigenspace_eq
+#print axioms ArithCoh.Jorgenson.DeligneQuillen.compEigenspace_norm_sq
+#print axioms ArithCoh.Jorgenson.DeligneQuillen.exists_equiv_of_fiber_card
+#print axioms ArithCoh.Jorgenson.DeligneQuillen.dirichlet_eq_of_fiber_card
+#print axioms ArithCoh.Jorgenson.DeligneQuillen.continuation_eqOn_of_dirichlet
+#print axioms ArithCoh.Jorgenson.DeligneQuillen.zetaDet_eq_of_dirichlet
