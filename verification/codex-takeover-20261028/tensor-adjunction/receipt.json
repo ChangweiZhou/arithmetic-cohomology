@@ -1,0 +1,74 @@
+{
+  "checked_utc": "2026-10-28T22:06:11.758642+00:00",
+  "head_before_commit": "2c20c9f70295bac4e1647bdc6705dbfc7f498f93",
+  "source_sha256": {
+    "RequestProject/Jorgenson/OmegaAdjKaehler/TensorAdjunctionBaseChange.lean": "2bb226264be38cea38b62f2ddefa50f949f1e53a07376c62b97932bca1525c1b",
+    "RequestProject/Jorgenson/OmegaAdjKaehler/TensorAdjunctionNaturality.lean": "f59d9b687d3b6717d0570cde13ee042cf97d0c6f892b2a8fa9fe20d9171e3742",
+    "Verification/CodexTensorAdjunctionAudit.lean": "4f3e19a72d1378b5db2b85443b88a26a85a4cbdc8cf460bd82ab6a2c04f9c520",
+    "lean-toolchain": "db7bb24b756d745bbde83fe92718b51bd3625dae3701ba0f598d0eedcd3f3028",
+    "lakefile.toml": "b1481968ce2912f2b85288fc18aa05fb22750e4083f9e03f49f59a8814ba268a",
+    "lake-manifest.json": "116c6ef00aa899fb38c08c5e4c92c0e434d0e7f9d574fcb5d4d42cc90ffb07cb"
+  },
+  "producer_checks": [
+    {
+      "source": "RequestProject/Jorgenson/OmegaAdjKaehler/TensorAdjunctionBaseChange.lean",
+      "sha256": "2bb226264be38cea38b62f2ddefa50f949f1e53a07376c62b97932bca1525c1b",
+      "command": [
+        "python3",
+        "/private/tmp/arithmetic-cohomology-lean-serial.py",
+        "--owner",
+        "mumford-drr",
+        "--cwd",
+        "/Users/pencilbard/Documents/arithmetic_mumford_consolidation",
+        "--",
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "-o",
+        "/Users/pencilbard/Documents/arithmetic_mumford_consolidation/.lake/build/lib/lean/RequestProject/Jorgenson/OmegaAdjKaehler/TensorAdjunctionBaseChange.olean",
+        "RequestProject/Jorgenson/OmegaAdjKaehler/TensorAdjunctionBaseChange.lean"
+      ],
+      "exit": 0
+    },
+    {
+      "source": "RequestProject/Jorgenson/OmegaAdjKaehler/TensorAdjunctionNaturality.lean",
+      "sha256": "f59d9b687d3b6717d0570cde13ee042cf97d0c6f892b2a8fa9fe20d9171e3742",
+      "command": [
+        "python3",
+        "/private/tmp/arithmetic-cohomology-lean-serial.py",
+        "--owner",
+        "mumford-drr",
+        "--cwd",
+        "/Users/pencilbard/Documents/arithmetic_mumford_consolidation",
+        "--",
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "-o",
+        "/Users/pencilbard/Documents/arithmetic_mumford_consolidation/.lake/build/lib/lean/RequestProject/Jorgenson/OmegaAdjKaehler/TensorAdjunctionNaturality.olean",
+        "RequestProject/Jorgenson/OmegaAdjKaehler/TensorAdjunctionNaturality.lean"
+      ],
+      "exit": 0
+    }
+  ],
+  "audit_command": [
+    "python3",
+    "/private/tmp/arithmetic-cohomology-lean-serial.py",
+    "--owner",
+    "mumford-drr",
+    "--cwd",
+    "/Users/pencilbard/Documents/arithmetic_mumford_consolidation",
+    "--",
+    "lake",
+    "env",
+    "lean",
+    "-j1",
+    "Verification/CodexTensorAdjunctionAudit.lean"
+  ],
+  "audit_exit": 0,
+  "axiom_reports": 5,
+  "passed": true,
+  "scope": "Actual algebraic normalized conormal adjunction base change and whole-map frame naturality; no global omegaAdj-Kaehler isomorphism."
+}

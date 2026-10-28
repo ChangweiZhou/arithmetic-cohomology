@@ -5,6 +5,20 @@ Updated 2026-10-28 for `codex/mumford-branch` (newest entry first; the 2026-10-1
 This page is the branch's current navigation and proof-boundary summary;
 dated reports remain historical evidence.
 
+## Codex continuation, 2026-10-28: normalized conormal maps
+
+`Jorgenson/OmegaAdjKaehler/TensorAdjunctionBaseChange.lean` and
+`TensorAdjunctionNaturality.lean` prove canonical scalar-extension/localization
+compatibility and whole-map arbitrary-frame naturality of the normalized
+conormal tensor adjunction. Focused producers and ordinary recursive audit
+passed: five reports, only the three standard axioms. See
+[the durable takeover ledger](CODEX_TAKEOVER_STATUS.md) and
+`verification/codex-takeover-20261028/tensor-adjunction/receipt.json`.
+The actual global `complexLine (omegaAdj C) ≅ Ω¹` and the unconditional derivative
+frame atlas are still open; the Jacobian handoff is being continued separately.
+F1b `P1Cover.ofField` is under source-specific verification, not yet accepted.
+General §9/Theorem 9.9 and the same-map integral/metric normalization remain open.
+
 ## October 28 (Deligne F1a, partial): curves over a field, chart coordinates (checked)
 
 Receipt `verification/universal_weierstrass/RECEIPT_2026-10-28_F1a_field_chart.txt` (7 reports, standard).

@@ -1,0 +1,60 @@
+# Codex takeover status: Mumford
+
+2026-10-28. Existing branch `codex/mumford-branch`, rebased onto origin
+`2c20c9f70295bac4e1647bdc6705dbfc7f498f93`; checkout was clean before takeover.
+The original October 12 handoff is historical. The later 2c20c9f70 handoff
+contains ten reviewed Jacobian-route modules developed against Jorgenson;
+its inactive Atlas draft is not a checked endpoint and was not activated. The current authoritative
+roadmap is `DELIGNE_FORMALIZATION_STATUS.md`, including its explicit scope limits.
+
+## Current work
+
+`RequestProject/Deligne/FieldCover.lean` implements F1b: actual overlap coordinate
+equivalences from chart localization, a Laurent-linear coordinate change,
+rank equality, and a `P1Cover` whose transition matrices come from that change.
+Finite torsion-free `k[X]` chart modules obtain bases from the PID theorem.
+This source is under verification; do not treat it as checked until the receipt
+and checked commit below are populated. Compiler calls acquire the shared
+`/private/tmp/arithmetic-cohomology-lean-serial.py` lock per module, with one thread.
+
+The new `Jorgenson/OmegaAdjKaehler/TensorAdjunctionBaseChange.lean` and
+`TensorAdjunctionNaturality.lean` have passed focused kernel checks and a
+five-report ordinary audit (standard axioms only). They prove the actual
+normalized conormal map commutes with arbitrary scalar extension/localization
+and with arbitrary-frame isomorphisms of exact sequences. The receipt is
+`verification/codex-takeover-20261028/tensor-adjunction/receipt.json`.
+These are genuine local map laws; neither constructs the final global sheaf map.
+
+The active Jacobian/derivative-atlas continuation is isolated at
+`/private/tmp/arithmetic-omegaadj-latest`, based on reviewed Jorgenson
+`717932019`. The ten checked handoff sources are copied there, with no inactive
+proof holes. Atlas transition and actual nondegeneracy are being implemented.
+Qualified donor caches remain subject to joint-import checks; a leaked old
+LieRing instance was removed by rebuilding its exact projective-coordinate
+predecessor.
+
+## Exact open gates
+
+1. Complete local kernel checking and ordinary axiom audit of F1b and its
+   dependency closure. The 38 new local dependency artifacts were absent at takeover.
+2. Base change of the resulting `P1Cover` along a field embedding; attach genuine
+   finite-flat maps of schemes to the chart hypotheses and given bundles.
+3. General §9/Theorem 9.9, Mumford and theta-characteristic map on those actual
+   carriers, including normalized determinant signs and functoriality. The checked
+   universal Weierstrass case is a regression, not a general arithmetic surface proof.
+4. Actual integral global S6 norm/Deligne descent, canonical presentation
+   independence, discriminant orders of the same section, and intrinsic trace
+   comparison where still needed by the original arithmetic-surface formalism.
+5. Same-map GAGA/Quillen/Deligne metric comparison, arithmetic degree, and final
+   Jorgenson consumer identifications. Do not infer a universal constant from the
+   fibre-dependent Quillen/L2 defect or silently import the disputed (9.1) sign.
+
+The older D3d normalized cube, GDiv and (7.6) sign/model-coherence rows remain
+open as recorded in the Deligne roadmap. A conditional Mumford interface or
+Picard-class equality does not close any missing canonical map.
+
+## Checked takeover commits
+
+The normalized conormal adjunction packet has passed its source-bound kernel
+checks and five-report ordinary audit. Its publication commit records that
+checked milestone. The fetched upstream receipts certify only their bound sources.

@@ -1,0 +1,8 @@
+import RequestProject.Jorgenson.OmegaAdjKaehler.TensorAdjunctionBaseChange
+import RequestProject.Jorgenson.OmegaAdjKaehler.TensorAdjunctionNaturality
+open ArithCoh.Jorgenson.OmegaAdjKaehler
+#print axioms dualExteriorExtension
+#print axioms dualExteriorExtension_wedge
+#print axioms tensorAdjunctionBaseChange
+#print axioms tensorAdjunctionBaseChange_tmul
+#print axioms tensorAdjunction_naturality
