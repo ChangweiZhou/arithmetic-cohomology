@@ -481,3 +481,44 @@ Everything here is over an arbitrary commutative ring `R`.
   space, and `Arith/CodifferentDuality` covers the `𝓞_K` models.
 - **Receipt.** `verification/universal_weierstrass/RECEIPT_2026-10-28_D4a_norms_ses.txt`: 16 axiom
   reports, all `[propext, Classical.choice, Quot.sound]`; the source scan is clean.
+
+## D4b-1 details (2026-10-28): two-chart Čech complexes, base change, `M(−D) → M → M|_D`
+
+This covers D4a open items 1 and 2 in Čech form.
+
+- **Two-chart Čech complex** (`Deligne/TwoChart.lean`).
+  - `cech2 r₀ r₁ : M(U₀) × M(U₁) → M(U₀₁)`, `(m₀, m₁) ↦ r₁ m₁ − r₀ m₀`.
+  - `CurveBridge.lean` identifies `main`'s actual `R`-linear Čech complex of a two-open cover
+    with it (`cech_eq_cech2`, through `c0Equiv` and D1e's `z1Equiv`; the identity holds by
+    `rfl`).
+- **Base change** (`cech2_baseChange`). The Čech complex of the base-changed datum
+  `(S ⊗ M(U₀), S ⊗ M(U₁), S ⊗ M(U₀₁))` is the base change of the Čech complex.
+  - On affine charts, sections of the pullback over `Uᵢ ×_R S` are `S ⊗_R M(Uᵢ)`. So this is the
+    Čech form of `Rf_*` commuting with base change.
+  - With D1d's `IsQIso.baseChange_of_flat`, the universal models of D1d/D1e are models of the
+    base-changed complex.
+  - Not formalized: the scheme-level statement that the glued pullback of the charts is
+    `X ×_R S` and carries the pulled-back sheaf.
+- **Fibre-product models for a given `f`** (`fpP0`, `fp_isQIso`, `fp_flat`, `fp_finite`,
+  `fp_projective`, `exists_fp_gen`). They generalize D1d's Mumford model to any `f : Rⁿ → C¹`
+  with `C¹ = im f + im d`.
+- **The divisor sequence** (Deligne §7.1). Let `D = V(f) ⊂ U₀` be in the chart ring `A₀`, and
+  missing `U₁`.
+  - `M(−D)` has Čech data `(ker(M(U₀) → M|_D), M(U₁), M(U₀₁))`.
+  - `cechSES0_exact`: `0 → C⁰(M(−D)) → C⁰(M) → M|_D → 0` is exact; in degree one the sequence is
+    `0 → M(U₀₁) = M(U₀₁) → 0`.
+  - **`fp_ses`**: one `f`, lifting generators of `H¹(M(−D))`, gives models `P'`, `P` of
+    `C(M(−D))` and `C(M)` that form a termwise exact sequence `0 → P' → P → (M|_D → 0) → 0`.
+  - **`twoChart_detDivisor`**: hence, by D4a's `detDivisor`,
+    `det P ≃ det P' ⊗ (det 𝒪_D ⊗ ⟨𝒪(D), M⟩)` on the actual Čech models. This is
+    `det Rf_*M ⊗ det Rf_*M(−D)^{-1} ≅ det 𝒪_D ⊗ ⟨𝒪(D), M⟩`.
+- **Still open from items 1 and 2.**
+  - The sheaf `M(−D)` as an `𝒪_X`-module on the scheme. Here it is used through its Čech data.
+  - The module structure of `L(U₀)` over `Γ(U₀, 𝒪)`, needed to apply `fp_ses` to `main`'s
+    sections directly.
+  - Compatibility of `detDivisor` with `modelIso`, which is independence of the compatible
+    models.
+  - Scheme-level base change.
+- **Receipt.** `verification/universal_weierstrass/RECEIPT_2026-10-28_D4b1_twochart.txt`: 13 axiom
+  reports, 12 `[propext, Classical.choice, Quot.sound]` and one `[propext, Quot.sound]`; the
+  source scan is clean.

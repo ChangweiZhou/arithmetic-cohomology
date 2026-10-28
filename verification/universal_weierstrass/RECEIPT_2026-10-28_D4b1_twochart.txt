@@ -1,0 +1,58 @@
+# Receipt (targeted: the listed modules' oleans were deleted and rebuilt; imports are covered by earlier receipts)
+date_utc: 2026-10-28T06:07:25Z
+git_head_before_commit: 756a2cd8c4ce24b86d640a2fbf047def1f5f20bd
+lean: Lean (version 4.28.0, x86_64-unknown-linux-gnu, commit 7e01a1bf5c70fc6167d49c345d3bf80596e9a79b, Release)
+lake: Lake version 5.0.0-src+7e01a1b (Lean version 4.28.0)
+mathlib checkout HEAD: 8f9d9cff6bd728b17a24e163c9402775d9e6a365
+
+## sha256 of checked sources
+c223f089900b3f422b5b11ae40e2de945ed4bf0859dfffbdac23fc57bd86f73e  RequestProject/Deligne/TwoChart.lean
+ba238833fbe3a9ac3edb2522c49e9f0bc358fe4c83d320341dbd08ce035102bf  RequestProject/Deligne/CurveBridge.lean
+8ada596b2baa48dfd0180295c130281daf387ce21e776d17c49f1bed5311d8b4  Verification/DeligneD4b1Audit.lean
+
+## command 1: lake build RequestProject.Deligne.TwoChart RequestProject.Deligne.CurveBridge
+⚠ [2312/2494] Replayed RequestProject.Deligne.DetExact
+⚠ [2313/2494] Replayed RequestProject.Deligne.DetCompat
+⚠ [2371/2494] Replayed RequestProject.Deligne.LineInvertible
+⚠ [2373/2494] Replayed RequestProject.Deligne.TwoTermComp
+⚠ [2374/2494] Replayed RequestProject.Deligne.TwoTermModel
+⚠ [2375/2494] Replayed RequestProject.Deligne.TwoTermBaseChange
+⚠ [2768/2864] Replayed RequestProject.Deligne.HermitianCompare
+⚠ [2770/2864] Replayed RequestProject.Deligne.Norm
+⚠ [2773/2864] Replayed RequestProject.Deligne.LocSign
+⚠ [2774/2864] Replayed RequestProject.Deligne.GradedLine
+⚠ [2775/2864] Replayed RequestProject.Deligne.DetFunctor
+⚠ [2776/2864] Replayed RequestProject.Deligne.ComplexSES
+⚠ [2783/2864] Replayed RequestProject.Deligne.CohModel
+⚠ [2786/2864] Replayed RequestProject.Deligne.UniversalModel
+⚠ [8071/8233] Replayed RequestProject.ClosedImmersion.CoherenceDescent
+⚠ [8078/8233] Replayed RequestProject.ProjectiveTwists.CoordinateRatios
+⚠ [8087/8233] Replayed RequestProject.TwistGeneration.FiniteDenominatorGluing
+⚠ [8089/8233] Replayed RequestProject.TwistGeneration.ProjectiveDenominators
+⚠ [8121/8233] Replayed RequestProject.ClosedImmersion.RestrictionPushforward
+⚠ [8125/8233] Replayed RequestProject.ClosedImmersion.DerivedAdjunction
+⚠ [8200/8233] Replayed RequestProject.TwistGeneration.ProjectiveKernels
+⚠ [8231/8233] Replayed RequestProject.Deligne.CurveCoherence
+⚠ [8232/8233] Built RequestProject.Deligne.TwoChart (14s)
+✔ [8233/8233] Built RequestProject.Deligne.CurveBridge (6.8s)
+Build completed successfully (8233 jobs).
+exit_code: 0
+
+## command 2: lake env lean Verification/DeligneD4b1Audit.lean
+'ArithCoh.Deligne.cech2_baseChange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.fp_isQIso' depends on axioms: [propext, Quot.sound]
+'ArithCoh.Deligne.fp_flat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.fp_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.fp_projective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.exists_fp_gen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.resD_surjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.cechSES0_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.fp_ses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.ses1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.twoChart_detDivisor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.c0Equiv_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.cech_eq_cech2' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit_code: 0
+
+## source scan: grep -nwE sorry|admit|axiom|unsafe|implemented_by|native_decide (lines containing #print axioms removed)
+(no matches)

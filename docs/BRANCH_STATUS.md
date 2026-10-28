@@ -5,6 +5,23 @@ Updated 2026-10-28 for `codex/mumford-branch` (newest entry first; the 2026-10-1
 This page is the branch's current navigation and proof-boundary summary;
 dated reports remain historical evidence.
 
+## October 28 (Deligne D4b-1): two-chart Čech complexes, base change, divisor sequence (checked)
+
+Receipt `verification/universal_weierstrass/RECEIPT_2026-10-28_D4b1_twochart.txt` (13 reports, standard or fewer). Details:
+`docs/DELIGNE_FORMALIZATION_STATUS.md`, section "D4b-1 details".
+- `Deligne/TwoChart.lean`:
+  - the two-chart Čech complex and its base change;
+  - fibre-product models for any lifting `f`;
+  - the exact sequence `M(−D) → M → M|_D` with compatible models;
+  - (7.2.1) for `𝒪(D)` on the actual Čech models.
+- `Deligne/CurveBridge.lean`: `main`'s actual Čech complex of a two-open cover is the
+  two-chart complex.
+- Open:
+  - the sheaf `M(−D)` on the scheme;
+  - independence of the compatible models;
+  - scheme-level base change;
+  - D4b-2: relative Serre duality and VAR2.
+
 ## October 28 (Deligne D4a): §7.1–7.2 algebraic core (checked)
 
 Receipt `verification/universal_weierstrass/RECEIPT_2026-10-28_D4a_norms_ses.txt` (16 reports, standard). Details:
