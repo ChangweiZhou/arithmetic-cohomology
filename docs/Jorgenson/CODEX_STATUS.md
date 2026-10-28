@@ -668,3 +668,36 @@ gate passed, and twenty prior source/config-pinned dependency receipts match in
 `verification/jorgenson-degeneration-annular-decomposition-20261028/receipt.json` and
 `Verification/JorgensonDegenerationAnnularDecompositionAudit.lean`. Default compiler heartbeats
 and one compiler at a time were retained.
+
+## Actual boundary continuation for arbitrary global plumbing forms
+
+`PlumbingArbitraryFormOverlap` derives the first- and second-end coefficient identities of any
+actual global holomorphic one-form directly from the quotient atlas covector law. No sewing
+representation is assumed. `PlumbingNeckContinuationDomains` constructs the actual marked exterior
+coordinate targets and their reflected inner domain, proves both are open, proves their disjointness
+from the quarter-disk bounds and `|τ| < 1/16`, and proves that their union with the neck covers the
+whole closed annulus.
+
+`HolomorphicOpenGluing` constructs and proves holomorphy of an actual gluing of scalar coefficient
+functions on open sets. `PlumbingArbitraryNeckMatching` proves holomorphy and matching of the actual
+outer coefficient and reflected second coefficient. `PlumbingArbitraryNeckContinuation` then
+constructs an actual holomorphic continuation of every global form's neck coefficient through both
+boundary circles. It agrees with the given coefficient on the full open neck, and its holomorphy on
+the closed annulus is derived from the actual exterior charts.
+
+`arbitrary_neck_regular_decomposition` applies the previous contour decomposition to this
+continuation. Thus **every actual global plumbing form** has the residue-plus-two-unit-disk form;
+closed-annulus holomorphy or a Laurent/sewing representation is not an additional hypothesis.
+
+Spanning remains open: the arbitrary regular parts must be realized in the bounded coefficient
+space, the form reduced to fixed-base normalized differential data, and its sewing equation derived
+so the existing Neumann uniqueness theorem applies. One useful next step is to use the open
+neighborhood of the closed annulus to choose slightly larger outer and smaller inner contour radii;
+this gives regular terms holomorphic beyond the closed unit disks and allows reuse of the existing
+bounded Cauchy-coefficient construction. Genus, symplectic marking, genuine normalized period matrix
+and `OneNodePeriods` remain open, as do D2, D4, D5 and D6. D3 is Claude-owned.
+
+All five new modules freshly compiled sequentially, all 31 declaration axiom checks and the source
+gate passed, and twenty-one prior source/config-pinned dependency receipts match in
+`verification/jorgenson-degeneration-arbitrary-neck-20261028/receipt.json` and
+`Verification/JorgensonDegenerationArbitraryNeckAudit.lean`.
