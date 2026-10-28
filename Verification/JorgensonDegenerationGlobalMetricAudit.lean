@@ -1,0 +1,211 @@
+import RequestProject.Jorgenson.Degeneration.GluingAtlas
+import RequestProject.Jorgenson.Degeneration.PlumbingHolomorphic
+import RequestProject.Jorgenson.Degeneration.PlumbingGraft
+import RequestProject.Jorgenson.Degeneration.PlumbingNeckMetric
+import RequestProject.Jorgenson.Degeneration.PlumbingGraftCover
+import RequestProject.Jorgenson.Degeneration.PlumbingCoreCircle
+import RequestProject.Jorgenson.Degeneration.ConformalAtlasMetric
+import RequestProject.Jorgenson.Degeneration.ConformalMetricGluing
+import RequestProject.Jorgenson.Degeneration.ConformalMetricRestriction
+import RequestProject.Jorgenson.Degeneration.GluingAtlasRestriction
+import RequestProject.Jorgenson.Degeneration.PlumbingBackgroundMetric
+import RequestProject.Jorgenson.Degeneration.GluingCoordinateRelation
+import RequestProject.Jorgenson.Degeneration.PlumbingMetricOverlap
+import RequestProject.Jorgenson.Degeneration.PlumbingMetricCompatibility
+import RequestProject.Jorgenson.Degeneration.PlumbingGraftedMetric
+import RequestProject.Jorgenson.Degeneration.ConformalGeodesic
+import RequestProject.Jorgenson.Degeneration.PlumbingCoreGeodesic
+import RequestProject.Jorgenson.Degeneration.PlumbingHyperbolicNeck
+import RequestProject.Jorgenson.Degeneration.PlumbingCoreTopology
+
+#print axioms ArithCoh.Jorgenson.Degeneration.OpenGluing.cross_lift_transition
+#print axioms ArithCoh.Jorgenson.Degeneration.OpenGluing.groupoid_mem_of_source_subset
+#print axioms ArithCoh.Jorgenson.Degeneration.OpenGluing.transition_branch_restr
+#print axioms ArithCoh.Jorgenson.Degeneration.OpenGluing.transition_disjointUnion
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.complexModel
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.complexGroupoid
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.swap_holomorphic
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.first_branch_holomorphic_chart
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.second_branch_holomorphic_chart
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.overlap_holomorphic_chart
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.first_branch_holomorphic
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.second_branch_holomorphic
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.overlap_holomorphic
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.lifted_cross_holomorphic
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.fiber_isManifold
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.lifted_base_chart_mem_maximalAtlas
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.Parameter.logLength
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.log_two_pos
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.Parameter.logLength_large
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.Parameter.logLength_pos
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.endCutoff
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.endCutoff_nonneg
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.endCutoff_le_one
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.endCutoff_zero
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.endCutoff_one
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.endCutoff_smooth
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.endCutoff_disjoint
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.central_weight_nonneg
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.modelDensity
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.modelDensity_pos
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.modelDensity_reflect
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftDensity
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.convex_pair_pos
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftDensity_pos
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftDensity_central
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftDensity_outer
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftDensity_reflect
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftDensity_core
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.modelDensity_smooth
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.logStrip
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftDensity_smooth
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.centralBand
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.core_mem_centralBand
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.centralBand_subset_strip
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftDensity_on_centralBand
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.neckSwap
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.neck_log_mem
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.neckSwap_mem
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.neckSwap_involutive
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.neckSwap_log
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.swapJacobian
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.swapJacobian_pos
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.swapJacobian_inverse
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.neckModelDensity
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.neckModelDensity_pos
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.neckModelDensity_transform
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.neckDensity
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.neckDensity_pos
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.neckDensity_transform
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.neckModelDensity_smooth
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.neckDensity_smooth
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.endCutoff_log_one
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.endCutoff_log_zero
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.neckDensity_outer
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.neckDensity_inner
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.neckDensity_central
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.neckSwap_hasDerivAt
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.swapJacobian_eq_deriv
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.halfDeletedDisk
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.half_disk_subset
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.halfDeletedDisk_compact
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.BaseCharts.metricExterior
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.metricExterior_subset
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.metricExteriorToExterior
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.metricExteriorToExterior_openEmbedding
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.metricExteriorInclusion
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.metricExterior_openEmbedding
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.metricExterior_first_norm
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.metricExterior_second_norm
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.metric_cover
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.Parameter.coreRadius
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.Parameter.coreRadius_pos
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.Parameter.coreRadius_lt_quarter
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.Parameter.norm_lt_coreRadius
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.Parameter.coreRadius_log
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.corePoint
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.corePoint_norm
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.corePoint_mem
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.corePoint_ne_zero
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.corePoint_periodic
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.corePoint_hasDerivAt
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.corePoint_deriv_norm
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.corePoint_continuous
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.corePoint_swap_norm
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.core_neckDensity
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.coreSpeed
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.coreSpeed_exact
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.core_annular_length
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.coreCurve
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.coreCurve_continuous
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.coreCurve_periodic
+#print axioms ArithCoh.Jorgenson.Degeneration.Conformal.transition
+#print axioms ArithCoh.Jorgenson.Degeneration.Conformal.groupoid_contDiff
+#print axioms ArithCoh.Jorgenson.Degeneration.Conformal.transition_hasDerivAt
+#print axioms ArithCoh.Jorgenson.Degeneration.Conformal.transition_deriv_self
+#print axioms ArithCoh.Jorgenson.Degeneration.Conformal.transition_deriv_cocycle
+#print axioms ArithCoh.Jorgenson.Degeneration.Conformal.transition_deriv_inverse
+#print axioms ArithCoh.Jorgenson.Degeneration.Conformal.transition_deriv_ne_zero
+#print axioms ArithCoh.Jorgenson.Degeneration.Conformal.AtlasMetric
+#print axioms ArithCoh.Jorgenson.Degeneration.Conformal.AtlasMetric.mk
+#print axioms ArithCoh.Jorgenson.Degeneration.Conformal.AtlasMetric.normSq
+#print axioms ArithCoh.Jorgenson.Degeneration.Conformal.AtlasMetric.normSq_invariant
+#print axioms ArithCoh.Jorgenson.Degeneration.Conformal.AtlasMetric.speed
+#print axioms ArithCoh.Jorgenson.Degeneration.Conformal.AtlasMetric.speed_invariant
+#print axioms ArithCoh.Jorgenson.Degeneration.Conformal.liftedChart
+#print axioms ArithCoh.Jorgenson.Degeneration.Conformal.glueAtlasMetric
+#print axioms ArithCoh.Jorgenson.Degeneration.Conformal.restrictionChart
+#print axioms ArithCoh.Jorgenson.Degeneration.Conformal.AtlasMetric.restrict
+#print axioms ArithCoh.Jorgenson.Degeneration.Conformal.oneChartMetric
+#print axioms ArithCoh.Jorgenson.Degeneration.OpenGluing.inclusion_comp_openEmbedding
+#print axioms ArithCoh.Jorgenson.Degeneration.OpenGluing.lifted_subtype_restriction
+#print axioms ArithCoh.Jorgenson.Degeneration.OpenGluing.lifted_subtype_mem_maximalAtlas
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.first_outer_mem_metricExterior
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.BaseCharts.metricExterior_nonempty
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.BaseMetricIndex
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.baseMetricChart
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.exteriorAtlasMetric
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.neckAtlasMetric
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.metricChart
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.metricChart_holomorphic
+#print axioms ArithCoh.Jorgenson.Degeneration.OpenGluing.cross_lift_transition_of_relation
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.metricExteriorPartial
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.metricExteriorPartial_source
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.metricExteriorPartial_apply
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.metricOverlap
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.metricOverlap_source
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.metricOverlap_apply
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.metric_overlap_relation
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.metric_cross_transition
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.metricOverlap_cases
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.metricOverlap_first_apply
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.metricOverlap_second_apply
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.metricReadTransition
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.metricRead_neck_mem
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.metricRead_first_eventually
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.metricRead_second_eventually
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.neck_second_pullback
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.metricRead_density
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.metric_cross_density
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedMetric
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedMetric_exterior_weight
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedMetric_neck_weight
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.coreCurve_mem_metric_chart
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.coreCoordinate
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.coreCoordinate_eq
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedCoreLength
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedCoreLength_exact
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedCoreLength_pos
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedCoreLength_ratio
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedCoreLength_hwolpert
+#print axioms ArithCoh.Jorgenson.Degeneration.Conformal.logDensityDirectional
+#print axioms ArithCoh.Jorgenson.Degeneration.Conformal.christoffel
+#print axioms ArithCoh.Jorgenson.Degeneration.Conformal.GeodesicEquation
+#print axioms ArithCoh.Jorgenson.Degeneration.Conformal.GeodesicEquation.mk
+#print axioms ArithCoh.Jorgenson.Degeneration.Conformal.AtlasMetric.GeodesicInChart
+#print axioms ArithCoh.Jorgenson.Degeneration.Conformal.log_norm_directional
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.modelDensity_core_hasDerivAt
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.corePoint_second_deriv
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.corePoint_smooth
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.core_log_density_eventually
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.core_log_density_directional
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.core_christoffel
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.core_geodesic_equation
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.coreCurve_geodesic
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedCoreLength_lemma_3_6
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedCoreLength_tendsto_zero
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.logPolarPoint
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.logPolarPoint_norm
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.logPolarPoint_ne_zero
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.logPolarPoint_log_norm
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.logPolarPoint_mem
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.logPolarPoint_hasDerivAt
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.logPolarPoint_central
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.neckDensity_logPolar_pullback
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.neckDensity_fermi_pullback
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedMetric_logPolar_pullback
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.corePoint_eq_iff
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.corePoint_injOn
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.corePoint_regular
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.coreCurve_eq_iff
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.coreCurve_injOn

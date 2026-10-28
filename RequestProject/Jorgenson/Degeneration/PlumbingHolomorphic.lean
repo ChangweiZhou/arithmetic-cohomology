@@ -32,15 +32,15 @@ theorem swap_holomorphic (τ : Parameter) : τ.swap ∈ complexGroupoid := by
 variable {X : Type*} [TopologicalSpace X] [T2Space X] [ChartedSpace ℂ X]
   [IsManifold complexModel ∞ X]
 
-theorem first_branch_holomorphic (B : BaseCharts X) (τ : Parameter)
-    (hfirst : B.first ∈ complexGroupoid.maximalAtlas X) (x : B.exterior) :
-    ((chartAt ℂ (x : X)).subtypeRestr B.exterior_nonempty).symm.trans
+omit [IsManifold complexModel ∞ X] in
+theorem first_branch_holomorphic_chart (B : BaseCharts X) (τ : Parameter)
+    (hfirst : B.first ∈ complexGroupoid.maximalAtlas X) (c : OpenPartialHomeomorph X ℂ) (hc : c ∈ complexGroupoid.maximalAtlas X) :
+    (c.subtypeRestr B.exterior_nonempty).symm.trans
       ((firstBranch B τ).trans (τ.neck.openPartialHomeomorphSubtypeCoe τ.neck_nonempty)) ∈
         complexGroupoid := by
-  let c := chartAt ℂ (x : X)
   let f := c.subtypeRestr B.exterior_nonempty
   have hb : c.symm.trans B.first ∈ complexGroupoid :=
-    complexGroupoid.compatible_of_mem_maximalAtlas (complexGroupoid.chart_mem_maximalAtlas (x : X)) hfirst
+    complexGroupoid.compatible_of_mem_maximalAtlas hc hfirst
   apply OpenGluing.groupoid_mem_of_source_subset complexGroupoid hb
   · intro z hz
     have hf : z ∈ f.target := hz.1
@@ -57,16 +57,16 @@ theorem first_branch_holomorphic (B : BaseCharts X) (τ : Parameter)
     change ((firstBranch B τ (f.symm z) : τ.neck) : ℂ) = B.first (c.symm z)
     rw [firstBranch_apply B τ (f.symm z) hz.2.1, hv]
 
-theorem second_branch_holomorphic (B : BaseCharts X) (τ : Parameter)
-    (hsecond : B.second ∈ complexGroupoid.maximalAtlas X) (x : B.exterior) :
-    ((chartAt ℂ (x : X)).subtypeRestr B.exterior_nonempty).symm.trans
+omit [IsManifold complexModel ∞ X] in
+theorem second_branch_holomorphic_chart (B : BaseCharts X) (τ : Parameter)
+    (hsecond : B.second ∈ complexGroupoid.maximalAtlas X) (c : OpenPartialHomeomorph X ℂ) (hc : c ∈ complexGroupoid.maximalAtlas X) :
+    (c.subtypeRestr B.exterior_nonempty).symm.trans
       ((secondBranch B τ).trans (τ.neck.openPartialHomeomorphSubtypeCoe τ.neck_nonempty)) ∈
         complexGroupoid := by
-  let c := chartAt ℂ (x : X)
   let f := c.subtypeRestr B.exterior_nonempty
   have hb : (c.symm.trans B.second).trans τ.swap ∈ complexGroupoid :=
     complexGroupoid.trans
-      (complexGroupoid.compatible_of_mem_maximalAtlas (complexGroupoid.chart_mem_maximalAtlas (x : X)) hsecond)
+      (complexGroupoid.compatible_of_mem_maximalAtlas hc hsecond)
       (swap_holomorphic τ)
   apply OpenGluing.groupoid_mem_of_source_subset complexGroupoid hb
   · intro z hz
@@ -85,6 +85,34 @@ theorem second_branch_holomorphic (B : BaseCharts X) (τ : Parameter)
       c.subtypeRestr_symm_apply B.exterior_nonempty hf
     change ((secondBranch B τ (f.symm z) : τ.neck) : ℂ) = τ.value / B.second (c.symm z)
     rw [secondBranch_apply B τ (f.symm z) hz.2.1, hv]
+
+omit [IsManifold complexModel ∞ X] in
+theorem overlap_holomorphic_chart (B : BaseCharts X) (τ : Parameter)
+    (hfirst : B.first ∈ complexGroupoid.maximalAtlas X)
+    (hsecond : B.second ∈ complexGroupoid.maximalAtlas X) (c : OpenPartialHomeomorph X ℂ) (hc : c ∈ complexGroupoid.maximalAtlas X) :
+    (c.subtypeRestr B.exterior_nonempty).symm.trans
+      ((overlap B τ).trans (τ.neck.openPartialHomeomorphSubtypeCoe τ.neck_nonempty)) ∈
+        complexGroupoid := by
+  classical
+  exact OpenGluing.transition_disjointUnion complexGroupoid _ _ _ _
+    (branch_sources_disjoint B τ) (branch_targets_disjoint B τ)
+    (first_branch_holomorphic_chart B τ hfirst c hc) (second_branch_holomorphic_chart B τ hsecond c hc)
+
+theorem first_branch_holomorphic (B : BaseCharts X) (τ : Parameter)
+    (hfirst : B.first ∈ complexGroupoid.maximalAtlas X) (x : B.exterior) :
+    ((chartAt ℂ (x : X)).subtypeRestr B.exterior_nonempty).symm.trans
+      ((firstBranch B τ).trans (τ.neck.openPartialHomeomorphSubtypeCoe τ.neck_nonempty)) ∈
+        complexGroupoid := by
+  exact first_branch_holomorphic_chart B τ hfirst (chartAt ℂ (x : X))
+    (complexGroupoid.chart_mem_maximalAtlas (x : X))
+
+theorem second_branch_holomorphic (B : BaseCharts X) (τ : Parameter)
+    (hsecond : B.second ∈ complexGroupoid.maximalAtlas X) (x : B.exterior) :
+    ((chartAt ℂ (x : X)).subtypeRestr B.exterior_nonempty).symm.trans
+      ((secondBranch B τ).trans (τ.neck.openPartialHomeomorphSubtypeCoe τ.neck_nonempty)) ∈
+        complexGroupoid := by
+  exact second_branch_holomorphic_chart B τ hsecond (chartAt ℂ (x : X))
+    (complexGroupoid.chart_mem_maximalAtlas (x : X))
 
 theorem overlap_holomorphic (B : BaseCharts X) (τ : Parameter)
     (hfirst : B.first ∈ complexGroupoid.maximalAtlas X)
@@ -137,5 +165,37 @@ theorem fiber_isManifold (B : BaseCharts X) (τ : Parameter)
       cases v
       simp only [fiberChart, OpenPartialHomeomorph.lift_openEmbedding_trans]
       exact symm_trans_mem_contDiffGroupoid _
+
+/-- Any holomorphic base chart, not only a preferred chart, lifts to the
+maximal atlas of the already constructed complex fiber. -/
+theorem lifted_base_chart_mem_maximalAtlas (B : BaseCharts X) (τ : Parameter)
+    (hfirst : B.first ∈ complexGroupoid.maximalAtlas X)
+    (hsecond : B.second ∈ complexGroupoid.maximalAtlas X)
+    (c : OpenPartialHomeomorph X ℂ) (hc : c ∈ complexGroupoid.maximalAtlas X) :
+    letI := fiberChartedSpace B τ
+    (c.subtypeRestr B.exterior_nonempty).lift_openEmbedding (exterior_openEmbedding B τ) ∈
+      complexGroupoid.maximalAtlas (Fiber B τ) := by
+  letI := fiberChartedSpace B τ
+  intro f hf
+  obtain ⟨i, rfl⟩ := hf
+  have h : ((c.subtypeRestr B.exterior_nonempty).lift_openEmbedding (exterior_openEmbedding B τ)).symm.trans
+      (fiberChart B τ i) ∈ complexGroupoid := by
+    cases i with
+    | inl x =>
+      simp only [fiberChart, OpenPartialHomeomorph.lift_openEmbedding_trans]
+      apply complexGroupoid.mem_of_eqOnSource
+        (closedUnderRestriction'
+          (complexGroupoid.compatible_of_mem_maximalAtlas hc (complexGroupoid.chart_mem_maximalAtlas (x : X)))
+          (c.isOpen_inter_preimage_symm B.exterior.isOpen))
+      exact c.subtypeRestr_symm_trans_subtypeRestr B.exterior_nonempty (chartAt ℂ (x : X))
+    | inr u =>
+      cases u
+      apply complexGroupoid.mem_of_eqOnSource (overlap_holomorphic_chart B τ hfirst hsecond c hc)
+      exact OpenGluing.cross_lift_transition (overlap B τ) (c.subtypeRestr B.exterior_nonempty)
+        (τ.neck.openPartialHomeomorphSubtypeCoe τ.neck_nonempty)
+  exact ⟨h, by
+    have hh := complexGroupoid.symm h
+    simpa only [OpenPartialHomeomorph.trans_symm_eq_symm_trans_symm,
+      OpenPartialHomeomorph.symm_symm] using hh⟩
 
 end ArithCoh.Jorgenson.Degeneration.Plumbing
