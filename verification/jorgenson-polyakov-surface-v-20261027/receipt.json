@@ -1,0 +1,24 @@
+{
+ "slug": "polyakov-surface-v",
+ "date": "20261027",
+ "base": "b8dbc1ffd8afc82fdc3ac936a5f2e133b37746ff",
+ "scope": "Polyakov's formula (Prop 1.1, j=0) for the actual zeta determinants on X_sigma, with the auxiliary function V constructed (Duhamel tail plus zero-mode trace), its t-derivative, large-time limit and small-time limit (dominated convergence) proved; zero-mode term = log of the zero-mode norm ratio when there is one zero mode; Gauss-Bonnet in spectral form.",
+ "hypotheses": "UniformSeeley (weighted Seeley remainder bounded uniformly over u in [0,1]); for the scalar statement, one zero mode",
+ "audit_command": "lake env lean Verification/JorgensonPolyakovSurfaceVAudit.lean",
+ "sources": {
+  "RequestProject/Jorgenson/ForwardJorgensonPolyakovSurfaceV.lean": "af8886bfc9d4427bf58bf5e47f8e4cb10f2d1dda92a33855940b6938088aa0cb",
+  "Verification/JorgensonPolyakovSurfaceVAudit.lean": "0496690eb248ebffd2cd222c6f60ec542c60fc6dab21b836e5cd6bb8bd990437"
+ },
+ "axiom_gate": {
+  "gate": "listed_axiom_receipts",
+  "expected_count": 6,
+  "observed_count": 6,
+  "missing": {},
+  "unexpected": {},
+  "violations": [],
+  "lean_errors": false,
+  "passed": true,
+  "scope": "Only declarations explicitly listed in the audit source."
+ },
+ "passed": true
+}
