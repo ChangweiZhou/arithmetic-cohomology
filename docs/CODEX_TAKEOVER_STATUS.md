@@ -54,3 +54,18 @@ arithmetic-surface target, including its discriminant correction. No conditional
 `0f45ae717` (published): actual complex-line scalar composition and
 frame-independent norm-defect adapter, nine ordinary standard-axiom reports.
 No general DRR completion is claimed.
+
+## Arithmetic-surface scope and shared adjunction progress
+
+The user explicitly restricted the requested endpoint to original arithmetic
+surfaces, beyond the checked Weierstrass case; no arbitrary-base endpoint is
+requested. General canonical-map references above have this surface scope.
+Generic-fibre algebra is only an internal step where necessary.
+
+The independent original adjunction nondegeneracy packet `21945f0e1` was
+integrated on Jorgenson as `c084126a6`. The local atlas packet `e9539cd80`
+constructs the unconditional `omegaAdjDerivativeFrameAtlas` with six
+source-bound producers and twenty-nine standard-axiom reports; it has been
+sent for Jorgenson integration. This supplies the chart-level consumer
+geometry. It does not close DRR's canonical determinant map, integral D2
+filtration equality, global sheaf gluing or the same-map metric comparison.
