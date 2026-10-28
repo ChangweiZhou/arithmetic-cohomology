@@ -590,3 +590,34 @@ This covers D4a open items 1 and 2 in Čech form.
 
 Receipt `verification/universal_weierstrass/RECEIPT_2026-10-28_D4b2a_dualrank.txt`: 4 reports, all
 `[propext, Classical.choice, Quot.sound]`; the source scan is clean.
+
+## D4b-2b details (2026-10-28): Serre duality for the Weierstrass family
+
+`Deligne/WeierstrassDuality.lean`, over any nontrivial commutative ring `k`, singular fibres
+included.
+
+- `IsQIso.of_comp_left` (general, two-out-of-three): if `f` and `g ∘ f` are
+  quasi-isomorphisms and `g` is a chain map, then `g` is a quasi-isomorphism.
+- `bijective_of_rank_one_gram`: a Gram map between free rank-one modules that is `1` on
+  generators is bijective.
+- The residue `wRes c c' = coeffXi(c c')`, the coefficient of `ξ = x²/y` in the overlap monomial
+  basis. `wRes_van0` and `wRes_van1` are the residue theorem on the cover `{D₊(Y), D₊(Z)}`. They
+  come from the branch's `coeffXi_resY`/`coeffXi_resZ`, since restrictions are ring maps.
+- `w_model_isQIso`: D1c's model `[H⁰ →0 H¹]` of the branch's Čech complex, in two-chart form
+  (`cechD_swap`).
+- **`weierstrass_isSerreDuality`**: Serre duality for `L = 𝒪`, `L' = ω`. The Gram value on the
+  generators `(1, 1)` and `ξ` is `coeffXi(ξ) = 1`.
+  - `ω` enters through its Čech data in the frame given by the global generator
+    `η = (η_Y, −η_Z)`.
+  - That this is a global generator is the branch's `omega_trivialization` in
+    `Mumford/UniversalWeierstrass/Omega.lean`, with `ω = det T^∨` built from the cotangent
+    complex.
+- **`weierstrassSerreDet`**: `det Rf_* ω ≅ det Rf_* 𝒪`, via `serreDet'`.
+- **Receipt.** `verification/universal_weierstrass/RECEIPT_2026-10-28_D4b2b_weierstrass.txt`: 8
+  reports, 7 `[propext, Classical.choice, Quot.sound]` and one `[propext, Quot.sound]`; the
+  source scan is clean.
+- **Still open.**
+  - Duality for `L = 𝒪(n·O)` on the Weierstrass family.
+  - General two-chart curves finite and locally free over `ℙ¹_R`, including `ℙ¹` duality with
+    vector-bundle coefficients.
+  - VAR2 (7.5.1)/(7.6).

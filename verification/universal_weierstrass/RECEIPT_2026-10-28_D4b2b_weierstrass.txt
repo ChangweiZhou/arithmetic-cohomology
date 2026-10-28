@@ -1,0 +1,46 @@
+# Receipt (targeted: the listed modules' oleans were deleted and rebuilt; imports are covered by earlier receipts)
+date_utc: 2026-10-28T06:33:49Z
+git_head_before_commit: d35efd3906f82c4bf9ce9d9b8d01acbde528524a
+lean: Lean (version 4.28.0, x86_64-unknown-linux-gnu, commit 7e01a1bf5c70fc6167d49c345d3bf80596e9a79b, Release)
+lake: Lake version 5.0.0-src+7e01a1b (Lean version 4.28.0)
+mathlib checkout HEAD: 8f9d9cff6bd728b17a24e163c9402775d9e6a365
+
+## sha256 of checked sources
+b75a445cb4456bcf397e69a1bf279add445e8561b4314cdbac2cc0e98aefeee8  RequestProject/Deligne/WeierstrassDuality.lean
+958463612cb029d6cb43ea39d68db5b440a56ce584985fc5d3c8871e5e9564b2  Verification/DeligneD4b2bAudit.lean
+
+## command 1: lake build RequestProject.Deligne.WeierstrassDuality
+⚠ [2312/2493] Replayed RequestProject.Deligne.DetExact
+⚠ [2313/2493] Replayed RequestProject.Deligne.DetCompat
+⚠ [2371/2493] Replayed RequestProject.Deligne.LineInvertible
+⚠ [2373/2493] Replayed RequestProject.Deligne.TwoTermComp
+⚠ [2374/2493] Replayed RequestProject.Deligne.TwoTermModel
+⚠ [2375/2493] Replayed RequestProject.Deligne.TwoTermBaseChange
+⚠ [2769/2792] Replayed RequestProject.Deligne.HermitianCompare
+⚠ [2771/2792] Replayed RequestProject.Deligne.Norm
+⚠ [2774/2792] Replayed RequestProject.Deligne.LocSign
+⚠ [2775/2792] Replayed RequestProject.Deligne.GradedLine
+⚠ [2776/2792] Replayed RequestProject.Deligne.DetFunctor
+⚠ [2777/2792] Replayed RequestProject.Deligne.ComplexSES
+⚠ [2784/2792] Replayed RequestProject.Deligne.CohModel
+⚠ [2787/2792] Replayed RequestProject.Deligne.UniversalModel
+⚠ [2788/2792] Replayed RequestProject.Deligne.TwoChart
+⚠ [2789/2792] Replayed RequestProject.Deligne.DualComplex
+⚠ [2790/2792] Replayed RequestProject.Deligne.TwoChartDuality
+✔ [2792/2792] Built RequestProject.Deligne.WeierstrassDuality (11s)
+Build completed successfully (2792 jobs).
+exit_code: 0
+
+## command 2: lake env lean Verification/DeligneD4b2bAudit.lean
+'ArithCoh.Deligne.IsQIso.of_comp_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.bijective_of_rank_one_gram' depends on axioms: [propext, Quot.sound]
+'ArithCoh.Deligne.wRes_van0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.wRes_van1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.cechD_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.w_model_isQIso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.weierstrass_isSerreDuality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.weierstrassSerreDet' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit_code: 0
+
+## source scan: grep -nwE sorry|admit|axiom|unsafe|implemented_by|native_decide (lines containing #print axioms removed)
+(no matches)

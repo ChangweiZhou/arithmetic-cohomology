@@ -5,6 +5,15 @@ Updated 2026-10-28 for `codex/mumford-branch` (newest entry first; the 2026-10-1
 This page is the branch's current navigation and proof-boundary summary;
 dated reports remain historical evidence.
 
+## October 28 (Deligne D4b-2b): Weierstrass Serre duality (checked)
+
+Receipt `verification/universal_weierstrass/RECEIPT_2026-10-28_D4b2b_weierstrass.txt` (8 reports, standard or fewer).
+`Deligne/WeierstrassDuality.lean`:
+- two-out-of-three for quasi-isomorphisms;
+- the residue `coeffXi(c c')` on the overlap;
+- Serre duality for `(𝒪, ω)` on the Weierstrass family over any ring;
+- `det Rf_* ω ≅ det Rf_* 𝒪`.
+
 ## October 28 (Deligne D4b-2a): rank of the dual (checked)
 
 Receipt `verification/universal_weierstrass/RECEIPT_2026-10-28_D4b2a_dualrank.txt` (4 reports, standard).
