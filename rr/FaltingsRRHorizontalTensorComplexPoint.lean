@@ -53,6 +53,16 @@ theorem actualRRNormTensorProductComplex_point (j : J) (x : Qσ[LM]) :
   simpa only [actualRRNormTensorProductComplexEquiv, LinearEquiv.trans_apply,
     hg, y, LinearEquiv.apply_symm_apply] using hn
 
+private theorem cohLin_comp_FTCP.{w} {X : Scheme.{w}} {R : Type w} [CommRing R]
+    (ψ : R →+* Γ(X, ⊤)) {A B D : X.Modules} (g : A ⟶ B) (h : B ⟶ D) :
+    ArithCoh.TwistGeneration.cohomologyLinearMap ψ (g ≫ h) 0 =
+      ArithCoh.TwistGeneration.cohomologyLinearMap ψ h 0 ∘ₗ
+        ArithCoh.TwistGeneration.cohomologyLinearMap ψ g 0 := by
+  ext a
+  rw [LinearMap.comp_apply, ArithCoh.TwistGeneration.cohomologyLinearMap_apply,
+    ArithCoh.TwistGeneration.cohomologyLinearMap_apply,
+    ArithCoh.TwistGeneration.cohomologyLinearMap_apply, Functor.map_comp, H'map_comp]
+
 /-- The exact right ComplexEquiv evaluates by the actual O_E functional,
 followed by the inverse PB-unit comparison ALREADY in the unit extension. -/
 theorem actualRRNormTensorRightComplex_point (j : J) (x : Qσ[M]) :
@@ -70,21 +80,16 @@ theorem actualRRNormTensorRightComplex_point (j : J) (x : Qσ[M]) :
   let y := (originalSupportedCanonicalPointScalarExtension C E M hM σ).symm x
   let f := actualRRNormTensorRightMap C E L M hL hM
   let u := originalSupportedPullbackUnitH0Equiv C E
-  let uC := LinearEquiv.baseChange K ℂ _ _ (baseChangeEquiv (K := K) u)
+  letI : Module.Finite (𝓞 K) (HR φ ((Scheme.Modules.pullback E.ι).obj O) 0) :=
+    curve_restrict_H0_finite C E O (locallyRankOne_unit C.X)
+  let uC := LinearEquiv.baseChange K ℂ _ _ (ArithCoh.DRR.baseChangeEquiv (K := K) u)
   let z := ((f.baseChange K).baseChange ℂ) y
-  have ha : cohomologyLinearMap φ
+  have ha : ArithCoh.TwistGeneration.cohomologyLinearMap φ
       (actualRRNormTensorRightSheafMap C E L M hL hM ≫ (pullbackUnitIso E.ι).inv) 0 =
       u.symm.toLinearMap ∘ₗ f := by
-    rw [show f = cohomologyLinearMap φ
-        (actualRRNormTensorRightSheafMap C E L M hL hM) 0 from
-      (actualRRNormTensorRightSheafMap_H0 C E L M hL hM).symm]
-    ext a
-    change H'map ((moduleSheafToAb E.D).map
-      (actualRRNormTensorRightSheafMap C E L M hL hM ≫ (pullbackUnitIso E.ι).inv)) 0 ⊤ a =
-      H'map ((moduleSheafToAb E.D).map (pullbackUnitIso E.ι).inv) 0 ⊤
-        (H'map ((moduleSheafToAb E.D).map
-          (actualRRNormTensorRightSheafMap C E L M hL hM)) 0 ⊤ a)
-    rw [Functor.map_comp, H'map_comp]
+    have hinv : u.symm.toLinearMap = ArithCoh.TwistGeneration.cohomologyLinearMap φ
+        (pullbackUnitIso E.ι).inv 0 := rfl
+    rw [cohLin_comp_FTCP, actualRRNormTensorRightSheafMap_H0, hinv]
   have hu := actualRRUnitRestriction_scalarExtension C E σ (uC.symm z)
   change originalSupportedUnitPointScalarExtension C E σ (uC (uC.symm z)) =
     originalSupportedCanonicalPointScalarExtension C E O (locallyRankOne_unit C.X) σ
@@ -95,7 +100,7 @@ theorem actualRRNormTensorRightComplex_point (j : J) (x : Qσ[M]) :
     (actualRRNormTensorRightSheafMap C E L M hL hM ≫ (pullbackUnitIso E.ι).inv) j y
   rw [ha] at hn
   have hz : (((u.symm.toLinearMap ∘ₗ f).baseChange K).baseChange ℂ) y = uC.symm z := by
-    simp only [LinearMap.baseChange_comp, LinearMap.comp_apply, uC, z, baseChangeEquiv]
+    simp only [LinearMap.baseChange_comp, LinearMap.comp_apply, uC, z, ArithCoh.DRR.baseChangeEquiv]
     rfl
   rw [hz, ← hu] at hn
   have hg : (LinearEquiv.baseChange K ℂ _ _

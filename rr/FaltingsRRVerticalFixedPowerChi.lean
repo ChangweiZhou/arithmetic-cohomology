@@ -80,6 +80,8 @@ theorem actualRRVerticalPowerTailNorm_pos (positive : Bool) (n : ℕ)
     (ν w) (hνpos w) x hx0
 
 local notation "μ" b:arg n:arg => actualRRVerticalPowerTailNorm C hregular hdim p hp N hN ν b n
+local notation "Fac" b:arg => if b then (powerChiLines% actualRRPrimePositive) C hregular hdim p
+  else (powerChiLines% actualRRPrimeNegative) C p
 local notation "χN" => (powerChiDensity% originalPointNormHaarChi) C N hN ν
 local notation "χM" b:arg n:arg => (powerChiDensity% originalPointNormHaarChi) C
   (M b n) (hM b n) (μ b n)
@@ -91,7 +93,8 @@ private theorem powerChi_chi_congr_iso (L Q : C.X.Modules) (hL : LocallyRankOne 
     (hη : ∀ w (c : ℂ) x, η w (c • x) = ‖c‖ * η w x)
     (hηpos : ∀ w x, x ≠ 0 → 0 < η w x)
     (mu : ∀ w : InfinitePlace K, pointLambda C w.embedding (complexLine C w.embedding L) → ℝ)
-    (h : ∀ w x, η w (determinantEquiv (baseHom (complexFibreMap C w.embedding))
+    (h : ∀ (w : InfinitePlace K) (x : pointLambda C w.embedding (complexLine C w.embedding L)),
+      η w (determinantEquiv (baseHom (complexFibreMap C w.embedding))
         ((Scheme.Modules.pullback (complexFibreι C w.embedding)).mapIso e) x) = mu w x) :
     (powerChiDensity% originalPointNormHaarChi) C L hL mu =
       (powerChiDensity% originalPointNormHaarChi) C Q hQ η := by
@@ -118,31 +121,30 @@ private theorem powerChi_pull_three {X : Scheme.{0}}
     _ = ν (determinantEquiv φ g y) :=
         actualRRDeterminantPull_trans φ a (s ≪≫ t) g hg hA0 hA1 ν y
 
-/-- Generic successor transport: all objects, isos and norms are variables. -/
+/-- Generic successor transport, pointwise: all objects, isos and norms are variables. -/
 private theorem powerChi_succ_transport (L Q Mn N' : C.X.Modules) (hL : LocallyRankOne L)
     (hQ : LocallyRankOne Q) (e : L ≅ Q)
     (η : ∀ w : InfinitePlace K, pointLambda C w.embedding (complexLine C w.embedding Q) → ℝ)
-    (hη : ∀ w (c : ℂ) x, η w (c • x) = ‖c‖ * η w x)
-    (hηpos : ∀ w x, x ≠ 0 → 0 < η w x)
     (s : ∀ w : InfinitePlace K, (Scheme.Modules.pullback (complexFibreι C w.embedding)).obj Q ≅
       (Scheme.Modules.pullback (complexFibreι C w.embedding)).obj Mn)
     (t : ∀ w : InfinitePlace K, (Scheme.Modules.pullback (complexFibreι C w.embedding)).obj Mn ≅
       (Scheme.Modules.pullback (complexFibreι C w.embedding)).obj N')
     (g : ∀ w : InfinitePlace K, (Scheme.Modules.pullback (complexFibreι C w.embedding)).obj L ≅
       (Scheme.Modules.pullback (complexFibreι C w.embedding)).obj N')
-    (hg : ∀ w, g w =
+    (hg : ∀ w : InfinitePlace K, g w =
       (Scheme.Modules.pullback (complexFibreι C w.embedding)).mapIso e ≪≫ s w ≪≫ t w)
     (ν : ∀ w : InfinitePlace K, pointLambda C w.embedding (complexLine C w.embedding N') → ℝ)
     (mu : ∀ w : InfinitePlace K, pointLambda C w.embedding (complexLine C w.embedding L) → ℝ)
-    (hηdef : ∀ w z, η w z = actualRRDeterminantPull (baseHom (complexFibreMap C w.embedding))
-      (s w) (fun y => ν w (determinantEquiv (baseHom (complexFibreMap C w.embedding)) (t w) y)) z)
-    (hmudef : ∀ w x, mu w x =
-      ν w (determinantEquiv (baseHom (complexFibreMap C w.embedding)) (g w) x)) :
-    (powerChiDensity% originalPointNormHaarChi) C L hL mu =
-      (powerChiDensity% originalPointNormHaarChi) C Q hQ η := by
-  refine powerChi_chi_congr_iso C L Q hL hQ e η hη hηpos mu ?_
-  intro w x
-  rw [hηdef, hmudef]
+    (hηdef : ∀ (w : InfinitePlace K) (z : pointLambda C w.embedding (complexLine C w.embedding Q)),
+      η w z = actualRRDeterminantPull (baseHom (complexFibreMap C w.embedding))
+      (s w) (fun (y : pointLambda C w.embedding (complexLine C w.embedding Mn)) =>
+        ν w (determinantEquiv (baseHom (complexFibreMap C w.embedding)) (t w) y)) z)
+    (hmudef : ∀ (w : InfinitePlace K) (x : pointLambda C w.embedding (complexLine C w.embedding L)),
+      mu w x = ν w (determinantEquiv (baseHom (complexFibreMap C w.embedding)) (g w) x))
+    (w : InfinitePlace K) (x : pointLambda C w.embedding (complexLine C w.embedding L)) :
+      η w (determinantEquiv (baseHom (complexFibreMap C w.embedding))
+        ((Scheme.Modules.pullback (complexFibreι C w.embedding)).mapIso e) x) = mu w x := by
+  refine (hηdef w _).trans (Eq.trans ?_ (hmudef w x).symm)
   exact powerChi_pull_three (baseHom (complexFibreMap C w.embedding))
     ((Scheme.Modules.pullback (complexFibreι C w.embedding)).mapIso e) (s w) (t w) (g w) (hg w)
     (complexFibre_line_cohomology_finite C w.embedding _
@@ -190,36 +192,42 @@ theorem actualRRVerticalPowerHaarChi_increment (positive : Bool) (n : ℕ) :
       cases positive <;> simp only [Bool.false_eq_true, ↓reduceIte, sub_self, Nat.cast_zero,
         neg_zero, zero_mul, zero_add, add_zero, zero_div]
   | succ n ih =>
-      let F := if positive then (powerChiLines% actualRRPrimePositive) C hregular hdim p
-        else (powerChiLines% actualRRPrimeNegative) C p
-      have hF : LocallyRankOne F := by
+      have hF : LocallyRankOne (Fac positive) := by
         cases positive
         · exact (powerChiLines% actualRRPrimeNegative_locallyRankOne) C hregular hdim p
         · exact (powerChiLines% actualRRPrimePositive_locallyRankOne) C hregular hdim p
-      let Aso : M positive (n+1) ≅ sheafTensor F (M positive n) :=
-        tensorAssocLineIso F (Power positive n) N hF (hPower positive n) hN
-      let Q := sheafTensor F (M positive n)
-      have hQ : LocallyRankOne Q := sheafTensor_locallyRankOne F (M positive n) hF (hM positive n)
-      let η := actualRRVerticalSignedStepNorm C hregular hdim p hp
-        (M positive n) (hM positive n) (μ positive n) positive
+      have hQ : LocallyRankOne (sheafTensor (Fac positive) (M positive n)) :=
+        sheafTensor_locallyRankOne (Fac positive) (M positive n) hF (hM positive n)
       have hμ := actualRRVerticalPowerTailNorm_hom C hregular hdim p hp N hN ν hν positive n
       have hμpos := actualRRVerticalPowerTailNorm_pos C hregular hdim p hp N hN ν hνpos positive n
       have hη := actualRRVerticalSignedStepNorm_hom C hregular hdim p hp
         (M positive n) (hM positive n) (μ positive n) hμ positive
       have hηpos := actualRRVerticalSignedStepNorm_pos C hregular hdim p hp
         (M positive n) (hM positive n) (μ positive n) hμpos positive
-      have he' : χM positive (n+1) = (powerChiDensity% originalPointNormHaarChi) C Q hQ η :=
-        powerChi_succ_transport C (M positive (n+1)) Q (M positive n) N (hM positive (n+1)) hQ
-          Aso η hη hηpos
-          (fun w => actualRRVerticalSignedFactorTailIso C hregular hdim p hp w.embedding
-            (M positive n) (hM positive n) positive)
-          (fun w => actualRRVerticalPowerTailComplexIso C hregular hdim p hp w.embedding N hN
-            positive n)
-          (fun w => actualRRVerticalPowerTailComplexIso C hregular hdim p hp w.embedding N hN
-            positive (n+1))
-          (fun w => actualRRVerticalPowerTailComplexIso_succ C hregular hdim p hp w.embedding N hN
-            positive n)
-          ν (μ positive (n+1)) (fun _ _ => rfl) (fun _ _ => rfl)
+      have he' : χM positive (n+1) = (powerChiDensity% originalPointNormHaarChi) C
+          (sheafTensor (Fac positive) (M positive n)) hQ
+          (actualRRVerticalSignedStepNorm C hregular hdim p hp
+            (M positive n) (hM positive n) (μ positive n) positive) :=
+        powerChi_chi_congr_iso C (M positive (n+1)) (sheafTensor (Fac positive) (M positive n))
+          (hM positive (n+1)) hQ
+          (tensorAssocLineIso (Fac positive) (Power positive n) N hF (hPower positive n) hN)
+          (actualRRVerticalSignedStepNorm C hregular hdim p hp
+            (M positive n) (hM positive n) (μ positive n) positive) hη hηpos
+          (μ positive (n+1))
+          (powerChi_succ_transport C (M positive (n+1)) (sheafTensor (Fac positive) (M positive n))
+            (M positive n) N (hM positive (n+1)) hQ
+            (tensorAssocLineIso (Fac positive) (Power positive n) N hF (hPower positive n) hN)
+            (actualRRVerticalSignedStepNorm C hregular hdim p hp
+              (M positive n) (hM positive n) (μ positive n) positive)
+            (fun w => actualRRVerticalSignedFactorTailIso C hregular hdim p hp w.embedding
+              (M positive n) (hM positive n) positive)
+            (fun w => actualRRVerticalPowerTailComplexIso C hregular hdim p hp w.embedding N hN
+              positive n)
+            (fun w => actualRRVerticalPowerTailComplexIso C hregular hdim p hp w.embedding N hN
+              positive (n+1))
+            (fun w => actualRRVerticalPowerTailComplexIso_succ C hregular hdim p hp w.embedding N
+              hN positive n)
+            ν (μ positive (n+1)) (fun _ _ => rfl) (fun _ _ => rfl))
       have hd : actualRRNativeRestrictionDegree C p hp (M positive n) (hM positive n) =
           (n : ℤ) * (if positive then α else -α) + dN := by
         rw [actualRRNativeRestrictionDegree_tensor C p hp (Power positive n) N
