@@ -1,0 +1,26 @@
+{
+ "slug": "deligne-ic2-analytic",
+ "date": "20261028",
+ "base": "cf5616ba4ed4fafeff7e19b78f07d0928ed5af8b",
+ "scope": "Degree-two Bott-Chern transitivity for flags holds exactly and pointwise in the chart model (Tr(alpha*alpha) Schur-complement identity), frame independence of the density, constructors of RankTwoQuotient/ExactSeq from chart data, 10.5 adjacency reduction without transitivity hypothesis, 10.6 special-metric Bott-Chern equality (split or swap-invariant cover), concrete disc FamilyForms with ddc = -(1/4pi)Laplacian bridging 2.4.4.",
+ "hypotheses": "Frame compatibility hext of the common form in F and G frames; partition-of-unity gluing of chart integrals; algebraic symmetry <l,m> = +-<m,l> (hswap); pairing-norm decomposition into integral plus point terms; existence of the radial FiltrationFamily (hfam). RankTwoSpecialMetric vanishing fields replaced by the weaker equality package RankTwoSpecialMetricEq.",
+ "audit_command": "lake env lean Verification/DeligneIC2AnalyticAudit.lean",
+ "sources": {
+  "RequestProject/Jorgenson/ForwardDeligneBottChern2Flag.lean": "d239a86cc8daf6b6833168ad59fa1181e4aea62f8328cb4828e64a1ab35b3ebc",
+  "RequestProject/Jorgenson/ForwardDeligneBottChern2Frame.lean": "cb15fd70da0665997b1572737f8dda18fddd9391d0aeaad22052e492255c961a",
+  "RequestProject/Jorgenson/ForwardDeligneIC2Analytic.lean": "98b9881f6384c183546749b7dbbb1a7dfc956abfd49bb55bb2bf106ac1af3fe9",
+  "Verification/DeligneIC2AnalyticAudit.lean": "24d747f9b587c306f2ab56479374320e464a236b71d38a7a97c34996ecedff08"
+ },
+ "axiom_gate": {
+  "gate": "listed_axiom_receipts",
+  "expected_count": 37,
+  "observed_count": 37,
+  "missing": {},
+  "unexpected": {},
+  "violations": [],
+  "lean_errors": false,
+  "passed": true,
+  "scope": "Only declarations explicitly listed in the audit source."
+ },
+ "passed": true
+}
