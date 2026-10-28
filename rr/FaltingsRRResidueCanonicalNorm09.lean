@@ -157,6 +157,48 @@ theorem exists_principalCommonFrameLift :
     (normalizedNestedAdjunction C σ i _ _ k b h hSmooth q _)) = _
   rw [← hx1, kaehlerMap_receiver, nestedToCommon_kaehlerProjection]
 
+theorem principalCommon_composite_eq (a' : chartRing C.toProjectiveFlatRelativeCurve σ i)
+    (r' : principalRing C σ i a')
+    (hRange' : W ≤ (refinedChartMap C.toProjectiveFlatRelativeCurve σ i
+      (principalRestriction C σ i a' ≫ localizationMap C σ i a' r')).opensRange) :
+    (principalRestriction C σ i a ≫ localizationMap C σ i a r) ≫
+        principalCommonMap C σ i a r W hW hRange =
+      (principalRestriction C σ i a' ≫ localizationMap C σ i a' r') ≫
+        principalCommonMap C σ i a' r' W hW hRange' := by
+  apply Spec.map_injective
+  apply (cancel_mono (complexFibreCurveChart_isAffineOpen C.toProjectiveFlatRelativeCurve σ i).fromSpec).1
+  rw [Spec.map_comp, Spec.map_comp, Category.assoc, Category.assoc]
+  change Spec.map (principalCommonMap C σ i a r W hW hRange) ≫
+      refinedChartMap C.toProjectiveFlatRelativeCurve σ i
+        (principalRestriction C σ i a ≫ localizationMap C σ i a r) =
+    Spec.map (principalCommonMap C σ i a' r' W hW hRange') ≫
+      refinedChartMap C.toProjectiveFlatRelativeCurve σ i
+        (principalRestriction C σ i a' ≫ localizationMap C σ i a' r')
+  rw [commonRefinementRingMap_spec_comp, commonRefinementRingMap_spec_comp]
+
+/-- **Changing the principal refinement** (fixed `i`, `k`). The Kähler images in
+`Ω[Γ(W)]` of the frame differentials of two principal refinements agree. -/
+theorem principalKaehlerMap_frameDifferential_indep
+    (a' : chartRing C.toProjectiveFlatRelativeCurve σ i) (r' : principalRing C σ i a')
+    (b' : Spec (localizedRing C σ i a' r') ⟶ (conormalCover C k).toScheme)
+    (h' : refinedChartMap C.toProjectiveFlatRelativeCurve σ i
+      (principalRestriction C σ i a' ≫ localizationMap C σ i a' r') ≫
+        complexFibreι C.toProjectiveFlatRelativeCurve σ = b' ≫ (conormalCover C k).ι)
+    (q' : Module.Basis (Fin 1) (localizedRing C σ i a' r')
+      (nestedKaehlerModule C σ i (principalRestriction C σ i a') (localizationMap C σ i a' r')))
+    (hRange' : W ≤ (refinedChartMap C.toProjectiveFlatRelativeCurve σ i
+      (principalRestriction C σ i a' ≫ localizationMap C σ i a' r')).opensRange) :
+    principalKaehlerMap C σ i a r W hW hRange (frameDifferential C σ i a r k b h hSmooth q) =
+      principalKaehlerMap C σ i a' r' W hW hRange'
+        (frameDifferential C σ i a' r' k b' h' hSmooth q') := by
+  obtain ⟨y, hy, e⟩ := exists_principalCommonFrameLift C σ i a r k b h hSmooth q W hW hRange
+  obtain ⟨y', hy', e'⟩ := exists_principalCommonFrameLift C σ i a' r' k b' h' hSmooth q' W hW hRange'
+  rw [e, e']
+  exact commonFrameLift_value_eq C σ i k hSmooth _ _
+    (principalCommon_composite_eq C σ i a r W hW hRange a' r' hRange') _ _ _ _
+    (nestedToCommonBasis (principalRestriction C σ i a) (localizationMap C σ i a r)
+      (principalCommonMap C σ i a r W hW hRange) q) _ _ y y' hy hy'
+
 end Principal
 
 end ArithCoh.Faltings.ResidueCanonicalNorm
