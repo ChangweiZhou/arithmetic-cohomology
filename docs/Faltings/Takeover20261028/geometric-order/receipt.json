@@ -1,0 +1,110 @@
+{
+  "reviewed_upstream_commit": "5204d7c0fbc4143e9d1b5122273ab40ec4fa80bc",
+  "sources": [
+    {
+      "module": "RequestProject.RelativeCanonical.ConormalSheaf",
+      "source": "RequestProject/RelativeCanonical/ConormalSheaf.lean",
+      "source_sha256": "8a66fd7a23c5580e1b25c69c21e38f9d44f2204741db1becb83f79acb19e2bec",
+      "producer_exit_code": 0,
+      "producer_log": "ConormalSheaf.log",
+      "target_project_source_unchanged": true
+    },
+    {
+      "module": "RequestProject.RelativeCanonical.PullbackUnit",
+      "source": "RequestProject/RelativeCanonical/PullbackUnit.lean",
+      "source_sha256": "aac9124343908699d995e1ad471fae727e576d5e7703697c1833c08f34d54c8a",
+      "producer_exit_code": 0,
+      "producer_log": "PullbackUnit.log",
+      "target_project_source_unchanged": true
+    },
+    {
+      "module": "RequestProject.RelativeCanonical.PullbackLocalFramesCore",
+      "source": "RequestProject/RelativeCanonical/PullbackLocalFramesCore.lean",
+      "source_sha256": "6b0a6f8725cc811732dac6f9ab3bb86066192a33267dda19afc8309e1228ea57",
+      "producer_exit_code": 0,
+      "producer_log": "PullbackLocalFramesCore.log",
+      "target_project_source_unchanged": true
+    },
+    {
+      "module": "RequestProject.DRR.Divisor.RelativeCartierCore",
+      "source": "RequestProject/DRR/Divisor/RelativeCartierCore.lean",
+      "source_sha256": "f9d18eb0541da9593d1c5302dc49503b7af2152b978341d685a2aed022cd62d9",
+      "producer_exit_code": 0,
+      "producer_log": "RelativeCartierCore.log",
+      "target_project_source_unchanged": true
+    },
+    {
+      "module": "RequestProject.Round4E.GradedPieces",
+      "source": "RequestProject/Round4E/GradedPieces.lean",
+      "source_sha256": "ea3b9ea1bc6b26c97f46b3e41fe022e29c58e28a3fe42d80cde364864df3aea8",
+      "producer_exit_code": 0,
+      "producer_log": "GradedPieces.log",
+      "target_project_source_unchanged": true
+    },
+    {
+      "module": "RequestProject.Round4E.ProjectiveSpaceCover",
+      "source": "RequestProject/Round4E/ProjectiveSpaceCover.lean",
+      "source_sha256": "ee1d14fb6a785bd70b2531f6d76efc6097ad935bb1a3c843330856ee44e76b8b",
+      "producer_exit_code": 0,
+      "producer_log": "ProjectiveSpaceCover.log",
+      "target_project_source_unchanged": true
+    },
+    {
+      "module": "RequestProject.Round4E.ProjectiveCurve",
+      "source": "RequestProject/Round4E/ProjectiveCurve.lean",
+      "source_sha256": "b363a18337d63996eb386c64923957e70ee45228d14ab2d732739deb95a6cd2e",
+      "producer_exit_code": 0,
+      "producer_log": "ProjectiveCurve.log",
+      "target_project_source_unchanged": true
+    },
+    {
+      "module": "RequestProject.Archimedean.AlgebraicFibres",
+      "source": "RequestProject/Archimedean/AlgebraicFibres.lean",
+      "source_sha256": "afd428cbcc3efc4580de325bbcc76b8d49dcd2c5e25f01a8b709f4885a4b30c4",
+      "producer_exit_code": 0,
+      "producer_log": "AlgebraicFibres.log",
+      "target_project_source_unchanged": true
+    },
+    {
+      "module": "FaltingsPrimeHorizontalField",
+      "source": "rr/FaltingsPrimeHorizontalField.lean",
+      "source_sha256": "2b5e61569499c3e2f4674c11530a8357e569ebbb7b000f5fc4f308da4928563a",
+      "producer_exit_code": 0,
+      "producer_log": "FaltingsPrimeHorizontalField.log",
+      "target_project_source_unchanged": false
+    },
+    {
+      "module": "FaltingsRRActualHorizontalTraceOrder",
+      "source": "rr/FaltingsRRActualHorizontalTraceOrder.lean",
+      "source_sha256": "7a5ab2cfeef7940210ec6e20d510f65d6a921e0425ab38245b7dd25e544a7473",
+      "producer_exit_code": 0,
+      "producer_log": "FaltingsRRActualHorizontalTraceOrder.log",
+      "target_project_source_unchanged": false
+    },
+    {
+      "module": "FaltingsRRActualHorizontalLocalTraceOrder",
+      "source": "rr/FaltingsRRActualHorizontalLocalTraceOrder.lean",
+      "source_sha256": "9767a20d51902ea244a320d7766fcdb8138232a4012b3305e7003da18521494a",
+      "producer_exit_code": 0,
+      "producer_log": "FaltingsRRActualHorizontalLocalTraceOrder.log",
+      "target_project_source_unchanged": false
+    }
+  ],
+  "resource_limits": "Default Lean limits; -j1; shared wrapper owner faltings",
+  "proof_scope": "Actual finite-flat integral horizontal divisor coordinates and their genuine local arithmetic orders: injectivity, equivalence, finite module, generic span, fraction field, DVR. No square CI presentation, residue map or residue-lattice identity assumed or proved.",
+  "audit": {
+    "exit_code": 0,
+    "source": "ActualHorizontalOrderAudit.lean",
+    "log": "ActualHorizontalOrderAudit.log",
+    "named_recursive_reports": 10,
+    "all_standard_axioms": true,
+    "target_environment_audit": {
+      "exit_code": 0,
+      "log": "TargetAudit.log",
+      "gate": "target-axiom-gate.json",
+      "all_standard_axioms": true,
+      "named_recursive_reports": 10
+    }
+  },
+  "source_gate": "source-gate.json"
+}

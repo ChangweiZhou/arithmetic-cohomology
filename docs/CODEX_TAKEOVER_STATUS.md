@@ -1,4 +1,4 @@
-# Faltings takeover status — 2026-10-28
+# Faltings–Riemann–Roch critical path — 2026-10-28
 
 Owner: Codex Faltings subagent; publication target `codex/faltings-branch`.
 Preserved starting branch HEAD: `55ddef5ec750c31ad7e008f553c0ad5b94b701cc`.
@@ -74,3 +74,30 @@ The actual horizontal-prime LCI presentation, residue/Jacobian frame,
 localization/global residue-lattice comparison and determinant scalar norm are
 the next genuine geometric gates. The endpoint rewiring, connectedness and
 final coherent Faltings RR acceptance remain open.
+
+## Exact final consumer and shortest remaining chain
+
+The target is `rr/FaltingsRRActualFinalAssembly03.lean::actualFaltingsRiemannRoch`,
+restated in the user-approved line-bundle form
+`χ(D) = (D·D − κ_ω(D))/2 + χ(0)`, with `ω = omegaAdj C` carrying the chosen-chart
+residue metric, for every supplied area density including genus zero.
+
+1. **Checked:** finite-CI Tate duality without supplied hF (published 576716055).
+2. **Checked:** the original horizontal coordinate order and its actual local
+   arithmetic orders: injective original maps/equivalences, finite modules,
+   generic spans, fraction field and genuine DVR at nonzero primes. Eleven
+   source producers and ten standard-only importing reports pass in both work
+   environments; exact evidence is in `geometric-order/receipt.json`.
+3. **Open next producer:** actual local square LCI presentation and Jacobian
+   residue frame on the genuine `omegaAdj(E)|E`; identify its actual H⁰ lattice
+   with the trace dual. Existing original native-ideal basis/span donors are
+   reused; no extra localization or generic duality framework is planned.
+4. **Open finite consumer:** derive `span{c′}·DB·DW = 1` (or its norm), together
+   with the actual archimedean residue-pairing comparison, as consumed by
+   `actualRRHorizontalConstant_canonical_restriction`.
+5. **Open assembly:** rewire the seven original residue/adjunction consumers,
+   HorizontalQuadraticHead and the line-bundle final assembly; prove hConnected
+   from hGI and validate the coherent original dependency union.
+
+No global/general duality, old incidence, Serre-trace, canonical-Weil/UFD,
+Arakelov-admissibility, Bergman or GAGA work is included in this active lane.
