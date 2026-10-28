@@ -12,12 +12,15 @@ open AlgebraicGeometry CategoryTheory NumberField Module
 open ArithCoh.Curves ArithCoh.RelativeCanonical ArithCoh.SheafCoh
 open ArithCoh.DRR ArithCoh.DRR.Divisor ArithCoh.SerreLambda ArithCoh.Archimedean
 open scoped Classical BigOperators TensorProduct
+local macro "tensorPointTensor%" n:ident : term =>
+  return Lean.mkIdent (Lean.mkPrivateNameCore `FaltingsRRActualSignedFibreTensorMaps
+    (`ArithCoh.Faltings.RiemannRochConstruction ++ n.getId.eraseMacroScopes))
 local macro "tensorPointDatum%" n:ident : term =>
   return Lean.mkIdent (Lean.mkPrivateNameCore `FaltingsRRActualFiniteSignedPointGreenNorm
     (`ArithCoh.Faltings.RiemannRochConstruction ++ n.getId.eraseMacroScopes))
 namespace ArithCoh.Faltings.RiemannRochConstruction
 variable {K : Type} [Field K] [NumberField K]
-  (C : ProjectiveFlatRelativeCurve K) (E : RelEffCartierDivisor C.f) [IsIntegral E.D]
+  (C : ProjectiveFlatRelativeCurve K) [IsIntegral C.X] (E : RelEffCartierDivisor C.f) [IsIntegral E.D]
   (L M : C.X.Modules) (hL : LocallyRankOne L) (hM : LocallyRankOne M)
   (σ : K →+* ℂ)
 attribute [local instance] coordinateAlgebra
@@ -57,6 +60,31 @@ local notation "bM" => originalSupportedCanonicalPointBasis C E M hM σ
 local notation "bLM" => originalSupportedCanonicalPointBasis C E LM hLM σ
 local notation "bU" => originalSupportedUnitPointBasis C E σ
 
+
+/-- Generic form: point-frame determinant scalar identity, with the source
+basis reindexed along `r` and the row frames compared through `hidx`. -/
+private theorem actualRRPointFrameDeterminant_reindex_scalar
+    {V W ι : Type} [AddCommGroup V] [Module ℂ V] [AddCommGroup W] [Module ℂ W]
+    [Fintype ι] [DecidableEq ι] {k n : ℕ}
+    (bV : Basis (Fin k) ℂ V) (bW : Basis (Fin n) ℂ W) (r : Fin k ≃ Fin n)
+    (idxV : Fin k ≃ ι) (idxW : Fin n ≃ ι) (hidx : ∀ i, idxV (r.symm i) = idxW i)
+    (e : V ≃ₗ[ℂ] W) (lV : V →ₗ[ℂ] (ι → ℂ)) (lW : W →ₗ[ℂ] (ι → ℂ))
+    (s : ι → ℂ) (h : ∀ x i, lW (e x) i = s i * lV x i) :
+    ‖determinantScalar (bV.reindex r) bW e‖ *
+      ‖(LinearMap.toMatrix bW ((Pi.basisFun ℂ ι).reindex idxW.symm) lW).det‖ =
+    (∏ i : ι, ‖s i‖) *
+      ‖(LinearMap.toMatrix bV ((Pi.basisFun ℂ ι).reindex idxV.symm) lV).det‖ := by
+  have hd := actualRRPointFrameDeterminant_scalar (bV.reindex r) bW idxW e lV lW s h
+  have hr : ((Pi.basisFun ℂ ι).reindex idxV.symm).reindex r =
+      (Pi.basisFun ℂ ι).reindex idxW.symm := by
+    apply Basis.eq_of_apply_eq
+    intro i
+    simp only [Basis.reindex_apply, Equiv.symm_symm, hidx]
+  have hre := actualRRFrameDeterminant_reindex bV ((Pi.basisFun ℂ ι).reindex idxV.symm) r lV
+  rw [hr] at hre
+  rw [hre] at hd
+  exact hd
+
 private theorem actualRRNormTensorRight_weighted (x : Qσ[M]) (j : J) :
     letI : Algebra K ℂ := σ.toAlgebra
     letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
@@ -65,15 +93,18 @@ private theorem actualRRNormTensorRight_weighted (x : Qσ[M]) (j : J) :
   letI : Algebra K ℂ := σ.toAlgebra
   letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
   letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
-  change actualRRDoublePullbackUnitCoordinate (complexFibreι C σ) q[j].val
-    (actualRRRestrictionPointEvaluation C E σ O j
-      (actualRRNormTensorRightComplexEquiv C E L M hL hM σ x)) = _
-  rw [actualRRNormTensorRightComplex_point C E L M hL hM σ j x,
+  have hU : ∀ y, vU y j = actualRRDoublePullbackUnitCoordinate (complexFibreι C σ) q[j].val
+      (actualRRRestrictionPointEvaluation C E σ O j y) := by
+    intro y
+    unfold actualRRRestrictionUnitMetricEvaluationEquiv
+    rw [LinearEquiv.trans_apply, LinearEquiv.piCongrRight_apply,
+      actualRRRestrictionPointEvaluationEquiv_apply]
+    rfl
+  rw [hU, actualRRNormTensorRightComplex_point C E L M hL hM σ j x,
     actualRRNormTensorRightPoint_scalar C E σ L M hL hM j (cM j)]
   rw [actualRRSupportWeightedEvaluation_apply]
   have hm : (wM j : ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr (ne_of_gt (hwM j))
   field_simp
-  <;> ring
 
 private theorem actualRRNormTensorProduct_weighted (x : Qσ[LM]) (j : J) :
     letI : Algebra K ℂ := σ.toAlgebra
@@ -83,16 +114,21 @@ private theorem actualRRNormTensorProduct_weighted (x : Qσ[LM]) (j : J) :
   letI : Algebra K ℂ := σ.toAlgebra
   letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
   letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+  have hc : (tensorPointDatum% ActualRRPointGreenDatum.coordinate) (dLM q[j]) =
+      (tensorPointTensor% actualRRArithmeticTensorPointCoordinates) C σ q[j] L M hL hM
+        (cL j) (cM j) := rfl
+  have hw : (tensorPointDatum% ActualRRPointGreenDatum.coefficient) (dLM q[j]) =
+      wL j * wM j := rfl
   rw [actualRRSupportWeightedEvaluation_apply,
     actualRRNormTensorProductComplex_point C E L M hL hM σ j x,
     actualRRNormTensorProductPoint_scalar C E σ L M hL hM j (cL j) (cM j),
     actualRRSupportWeightedEvaluation_apply]
+  simp only [hc, hw]
   have hl : (wL j : ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr (ne_of_gt (hwL j))
   have hm : (wM j : ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr (ne_of_gt (hwM j))
-  change _ = _ * (_ / ((wL j * wM j : ℝ) : ℂ))
   rw [Complex.ofReal_mul]
   field_simp
-  <;> ring
+  rfl
 
 /-- Actual right-map determinant in the retained numerator/unit frames. -/
 theorem actualRRNormTensorRight_frameNorm :
@@ -108,29 +144,19 @@ theorem actualRRNormTensorRight_frameNorm :
   let r := finCongr (actualRRNormTensorRightRank C E L M hL hM)
   let idxM := actualRRSupportFramePointIndex C E σ M hM cM wM hwM
   let idxU := actualRRRestrictionUnitPointIndexEquiv C E σ
-  let rowsM := (Pi.basisFun ℂ J).reindex idxM.symm
-  let rowsU := (Pi.basisFun ℂ J).reindex idxU.symm
-  have hr : rowsM.reindex r = rowsU := by
-    ext i j
-    change (Pi.basisFun ℂ J) (idxM (r.symm i)) j = (Pi.basisFun ℂ J) (idxU i) j
-    congr 2
-    apply (Fintype.equivFin J).injective
-    apply Fin.ext
-    rfl
-  have hre := actualRRFrameDeterminant_reindex bM rowsM r (vM).toLinearMap
-  rw [hr] at hre
-  have hd := actualRRPointFrameDeterminant_scalar ((bM).reindex r) bU idxU
+  have hidx : ∀ i, idxM (r.symm i) = idxU i := by
+    intro i
+    simp only [idxM, idxU, actualRRSupportFramePointIndex,
+      actualRRRestrictionUnitPointIndexEquiv, Equiv.trans_apply]
+    congr 1
+  rw [← actualRRNormTensorRightComplex_determinant C E L M hL hM σ,
+    actualRRRestrictionUnitFrameNorm_eq_det C E σ]
+  unfold actualRRDatumRestrictionFrameNorm actualRRSupportFrameMetricMatrix
+    actualRRRestrictionUnitMetricMatrix
+  exact actualRRPointFrameDeterminant_reindex_scalar bM bU r idxM idxU hidx
     (actualRRNormTensorRightComplexEquiv C E L M hL hM σ)
     (vM).toLinearMap (vU).toLinearMap (fun j => m[j])
     (actualRRNormTensorRight_weighted C E L M hL hM σ dM)
-  rw [actualRRNormTensorRightComplex_determinant C E L M hL hM σ] at hd
-  rw [hre] at hd
-  have hunit : ‖(LinearMap.toMatrix bU rowsU (vU).toLinearMap).det‖ =
-      actualRRRestrictionUnitFrameNorm C E σ :=
-    (actualRRRestrictionUnitFrameNorm_eq_det C E σ).symm
-  rw [hunit] at hd
-  simpa only [actualRRDatumRestrictionFrameNorm, actualRRSupportFrameMetricMatrix,
-    rowsM, idxM] using hd
 
 /-- Actual product-map determinant with the SAME diagonal scalar product. -/
 theorem actualRRNormTensorProduct_frameNorm :
@@ -146,24 +172,16 @@ theorem actualRRNormTensorProduct_frameNorm :
   let r := finCongr (actualRRNormTensorProductRank C E L M hL hM)
   let idxLM := actualRRSupportFramePointIndex C E σ LM hLM cLM wLM hwLM
   let idxL := actualRRSupportFramePointIndex C E σ L hL cL wL hwL
-  let rowsLM := (Pi.basisFun ℂ J).reindex idxLM.symm
-  let rowsL := (Pi.basisFun ℂ J).reindex idxL.symm
-  have hr : rowsLM.reindex r = rowsL := by
-    ext i j
-    change (Pi.basisFun ℂ J) (idxLM (r.symm i)) j = (Pi.basisFun ℂ J) (idxL i) j
-    congr 2
-    apply (Fintype.equivFin J).injective
-    apply Fin.ext
-    rfl
-  have hre := actualRRFrameDeterminant_reindex bLM rowsLM r (vLM).toLinearMap
-  rw [hr] at hre
-  have hd := actualRRPointFrameDeterminant_scalar ((bLM).reindex r) bL idxL
+  have hidx : ∀ i, idxLM (r.symm i) = idxL i := by
+    intro i
+    simp only [idxLM, idxL, actualRRSupportFramePointIndex, Equiv.trans_apply]
+    congr 1
+  rw [← actualRRNormTensorProductComplex_determinant C E L M hL hM σ]
+  unfold actualRRDatumRestrictionFrameNorm actualRRSupportFrameMetricMatrix
+  exact actualRRPointFrameDeterminant_reindex_scalar bLM bL r idxLM idxL hidx
     (actualRRNormTensorProductComplexEquiv C E L M hL hM σ)
     (vLM).toLinearMap (vL).toLinearMap (fun j => m[j])
     (actualRRNormTensorProduct_weighted C E L M hL hM σ dL dM)
-  rw [actualRRNormTensorProductComplex_determinant C E L M hL hM σ, hre] at hd
-  simpa only [actualRRDatumRestrictionFrameNorm, actualRRSupportFrameMetricMatrix,
-    rowsLM, rowsL, idxLM, idxL] using hd
 
 /-- Exact point-frame tensor equation on the SAME retained arithmetic bases.
 This closes the complex side of the two equal-cokernel index formulas. -/
