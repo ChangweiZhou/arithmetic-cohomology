@@ -82,7 +82,13 @@ Spectral input for this section:
     µ_ah is computed directly (`ForwardSphereSpinGeometric.Lop_spec`).
 - Proved for that operator: the eigenvalue (k+1)² (`Lop_Phi`) and the multiplicity 2(k+1)
   (`ForwardSphereSpinMult.finrank_E`).
-- Still open on the spin side: that no other eigenvalues occur (completeness on all sections).
+- Completeness on polynomial sections is proved (`ForwardSphereSpinComplete`):
+  - the sections at each level split as ⊕_j w^{k−j} E_j, eigenspaces with eigenvalues (j+1)²;
+  - every polynomial eigen-section has such an eigenvalue;
+  - the tables match (`ForwardSphereSpinCompleteTables.spinTable_Vk_top`).
+- Still open on the spin side, for the full L² spectrum:
+  - density of polynomial sections in L²(S);
+  - symmetry of the d-Laplacian.
 - Consistency check: both give ζ(0) = (1−g)/3 + d/2 − h⁰ (−2/3 and −1/6).
 
 ## Section 7: Faltings and Quillen metrics
