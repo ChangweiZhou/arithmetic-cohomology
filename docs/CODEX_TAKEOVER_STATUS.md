@@ -1,7 +1,12 @@
 # Codex takeover status: DRR
 
 2026-10-28. Existing `codex/drr-branch`, clean at takeover and rebased onto
-origin `38b2cd6d2e3fb45c45f200cfd1ea7b26e4635a0f` without discarding work.
+origin `0d892b5fe25e8735a524ed5e25e79c2666db05b1` without discarding work.
+The initial pre-fetch snapshot was 38b2cd6d2; the first rebase preserved the
+subsequent checked original supported-H0 and finite-extension packets.
+The authoritative original D1–D7 ledger is `DRR/CURRENT_INTERNAL_GAPS.md`;
+`DRR_ORIGINAL_EXTENSION_CORE_2026-10-17.md` adds the latest checked extension
+producer and its exact scope.
 
 ## Current proof work
 
@@ -21,17 +26,23 @@ This is an actual-object interface, not a construction of a canonical DRR map.
    canonical determinant/Deligne equivalence, carrier identifications and actual
    metrics. The earlier `DeligneIsomInputDRRTransport` only converts conventions
    after those identifications; it supplies no canonical map or universal constant.
-2. General canonical Mumford/exponent-13 map, canonical-divisor independence,
+2. Original D2: attach both supported-H0 filtrations and their literal
+   determinant lattices to original nonacyclic S6 models. The actual EF map and
+   original finite extension/connecting sequence are checked; opposite FE
+   quotient-swap receiver, graded quotient permutation, determinant-one shear
+   attachment and equality of the two existing arithmeticTwoStageInsertion maps
+   remain. Preserve integral H1 and torsion.
+3. General canonical Mumford/exponent-13 map, canonical-divisor independence,
    original finite-norm map and global integral descent, and vertical orders of
    that same map against the lci/discriminant correction. The Mumford branch now
    contains extensive newer checked Deligne and universal Weierstrass work, but
    the latter is not the general Stage-1 target.
-3. Arbitrary-line variation/coherence, with integral graded determinant signs.
-4. Intrinsic dualizing/trace comparison and original analytic GAGA/Quillen/Deligne
+4. Arbitrary-line variation/coherence, with integral graded determinant signs.
+5. Intrinsic dualizing/trace comparison and original analytic GAGA/Quillen/Deligne
    norm equality. Do not replace these with field equalities supplied as assumptions.
-5. Broad import closure of the four compatibility facades retained by 38b2cd6d2;
+6. Broad import closure of the four compatibility facades retained by 38b2cd6d2;
    accepted narrow extraction gates do not certify that closure.
-6. Resolve the paper-convention (9.1) direction/sign against the actual maps;
+7. Resolve the paper-convention (9.1) direction/sign against the actual maps;
    neither the negative wrapper nor an inverse-map assertion resolves it unaided.
 
 The frozen constitution `DRR_STAGE1_CONSTITUTION.md` governs the general
@@ -40,6 +51,6 @@ arithmetic-surface target, including its discriminant correction. No conditional
 
 ## Checked takeover commits
 
-The actual-line adapter is accepted by its source-bound local receipt. The commit
-containing this file records that checked milestone; no general DRR completion
-is claimed.
+`0f45ae717` (published): actual complex-line scalar composition and
+frame-independent norm-defect adapter, nine ordinary standard-axiom reports.
+No general DRR completion is claimed.
