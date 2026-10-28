@@ -5,6 +5,22 @@ Updated 2026-10-28 for `codex/mumford-branch` (newest entry first; the 2026-10-1
 This page is the branch's current navigation and proof-boundary summary;
 dated reports remain historical evidence.
 
+## October 28 (Deligne D4b-2): Serre duality in Čech form; `ℙ¹_R` (checked)
+
+Receipt `verification/universal_weierstrass/RECEIPT_2026-10-28_D4b2_duality.txt` (20 reports, standard or fewer). Details:
+`docs/DELIGNE_FORMALIZATION_STATUS.md`, section "D4b-2 details".
+- `Deligne/DualComplex.lean`: `pairingDual` is bijective for finite projective modules;
+  `det(P^∨[−1]) ≃ det P`.
+- `Deligne/TwoChartDuality.lean`: the residue pairing is a chain map `C(ω ⊗ L^{-1}) → C(L)^∨[−1]`;
+  Serre duality on determinant lines (`serreDet`).
+- `Deligne/P1Duality.lean`: Serre duality for `ℙ¹_R` over any ring, from the residue
+  (`p1_isSerreDuality`); `det Rf_* O(−n−2) ≅ det Rf_* O(n)` (`p1SerreDet`).
+- Open:
+  - the Weierstrass family;
+  - general two-chart curves;
+  - VAR2 (7.5.1);
+  - model-independence of `twoChart_detDivisor`.
+
 ## October 28 (Deligne D4b-1): two-chart Čech complexes, base change, divisor sequence (checked)
 
 Receipt `verification/universal_weierstrass/RECEIPT_2026-10-28_D4b1_twochart.txt` (13 reports, standard or fewer). Details:

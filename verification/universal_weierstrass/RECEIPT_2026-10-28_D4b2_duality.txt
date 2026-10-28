@@ -1,0 +1,61 @@
+# Receipt (targeted: the listed modules' oleans were deleted and rebuilt; imports are covered by earlier receipts)
+date_utc: 2026-10-28T06:24:51Z
+git_head_before_commit: 23d2e2ef324863f3acbd29fed6ab1c6d10339cdd
+lean: Lean (version 4.28.0, x86_64-unknown-linux-gnu, commit 7e01a1bf5c70fc6167d49c345d3bf80596e9a79b, Release)
+lake: Lake version 5.0.0-src+7e01a1b (Lean version 4.28.0)
+mathlib checkout HEAD: 8f9d9cff6bd728b17a24e163c9402775d9e6a365
+
+## sha256 of checked sources
+ebf2f7a8139c921749f9e65f9cde9ffa3b024a2a46191cb3cf50f5de8420be1f  RequestProject/Deligne/DualComplex.lean
+f4bc73d8f8c006b3826649624f951710b3065bedb8d46bd24fdc4f6fe90bb30b  RequestProject/Deligne/TwoChartDuality.lean
+42b3e7aa88c1639fca5da1635c79eb1971383cb8af0dad5f01c5870017918140  RequestProject/Deligne/P1Duality.lean
+1942c708876fe3770586973b200be54bd071c4e07c7dd5cb2990553867d48423  Verification/DeligneD4b2Audit.lean
+
+## command 1: lake build RequestProject.Deligne.DualComplex RequestProject.Deligne.TwoChartDuality RequestProject.Deligne.P1Duality
+⚠ [2312/2396] Replayed RequestProject.Deligne.DetExact
+⚠ [2313/2396] Replayed RequestProject.Deligne.DetCompat
+⚠ [2371/2396] Replayed RequestProject.Deligne.LineInvertible
+⚠ [2373/2396] Replayed RequestProject.Deligne.TwoTermComp
+⚠ [2374/2396] Replayed RequestProject.Deligne.TwoTermModel
+⚠ [2375/2396] Replayed RequestProject.Deligne.TwoTermBaseChange
+⚠ [2768/2826] Replayed RequestProject.Deligne.HermitianCompare
+⚠ [2770/2826] Replayed RequestProject.Deligne.Norm
+⚠ [2773/2826] Replayed RequestProject.Deligne.LocSign
+⚠ [2774/2826] Replayed RequestProject.Deligne.GradedLine
+⚠ [2775/2826] Replayed RequestProject.Deligne.DetFunctor
+⚠ [2776/2826] Replayed RequestProject.Deligne.ComplexSES
+⚠ [2783/2826] Replayed RequestProject.Deligne.CohModel
+⚠ [2786/2826] Replayed RequestProject.Deligne.UniversalModel
+⚠ [2787/2826] Replayed RequestProject.Deligne.TwoChart
+⚠ [2823/3007] Replayed RequestProject.Deligne.NormVirtual
+⚠ [8056/8058] Built RequestProject.Deligne.DualComplex (15s)
+⚠ [8057/8058] Built RequestProject.Deligne.TwoChartDuality (9.2s)
+⚠ [8058/8058] Built RequestProject.Deligne.P1Duality (13s)
+Build completed successfully (8058 jobs).
+exit_code: 0
+
+## command 2: lake env lean Verification/DeligneD4b2Audit.lean
+'ArithCoh.Deligne.pairingDual_natural' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.pairingDual_bijective_of_basis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.pairingDual_bijective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.dualDetEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.transposeEquiv_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.detDual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.phi_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.dualComp_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.serreDet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.isQIso_retract' depends on axioms: [propext, Quot.sound]
+'ArithCoh.Deligne.laurentRes_single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.laurentRes_van0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.laurentRes_van1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.cechD_eq_cech2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.p1_model_isQIso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.bijective_of_gram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.gram0_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.gram1_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.p1_isSerreDuality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.p1SerreDet' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit_code: 0
+
+## source scan: grep -nwE sorry|admit|axiom|unsafe|implemented_by|native_decide (lines containing #print axioms removed)
+(no matches)

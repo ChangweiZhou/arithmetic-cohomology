@@ -522,3 +522,58 @@ This covers D4a open items 1 and 2 in Čech form.
 - **Receipt.** `verification/universal_weierstrass/RECEIPT_2026-10-28_D4b1_twochart.txt`: 13 axiom
   reports, 12 `[propext, Classical.choice, Quot.sound]` and one `[propext, Quot.sound]`; the
   source scan is clean.
+
+## D4b-2 details (2026-10-28): Serre duality in Čech form; `ℙ¹_R`
+
+- **Dual complexes** (`Deligne/DualComplex.lean`, any commutative ring).
+  - `pairingDual_natural`: Mathlib's `pairingDual : ⋀ⁿ(M^∨) → (⋀ⁿ M)^∨` is natural.
+  - `pairingDual_bijective_of_basis` and **`pairingDual_bijective`**: it is bijective for free
+    and then for all finite projective modules. The general case realizes `P` as a retract of a
+    free module and uses naturality.
+  - `dualDetEquiv : det(P^∨) ≃ (det P)^∨`, and `transposeEquiv : Hom(L₁, L₀) ≃ Hom(L₀^∨, L₁^∨)`.
+  - **`detDual`**: `det(P^∨[−1]) ≃ det P`, for the dual complex with differential `−d^∨`
+    (`dualD`).
+- **Serre duality in two-chart Čech form** (`Deligne/TwoChartDuality.lean`).
+  - Input: line bundles `L` and `L' = ω ⊗ L^{-1}` given by two-chart data, and a residue
+    pairing `β : M₀₁ × N₀₁ → R`.
+  - The pairing must satisfy the residue theorem on the cover: `β(r₀ m, s₀ n) = 0` and
+    `β(r₁ m, s₁ n) = 0`, i.e. forms regular on one chart have no residue.
+  - **`phi_chain`**: cup product followed by the residue is a chain map
+    `Φ : C(L') → C(L)^∨[−1]`.
+  - `dualComp_chain`: composing with the dual of a perfect model `u : P → C(L)` gives a chain map.
+  - `IsSerreDuality`: Serre duality is the statement that `u^∨ ∘ Φ` is a quasi-isomorphism.
+  - **`serreDet`**: under that hypothesis, `det Rf_* L' ≅ det Rf_* L`, via D1's `detQ` and
+    `detDual`. This is the determinant form of Serre duality used in Deligne (7.5).
+- **`ℙ¹_R`** (`Deligne/P1Duality.lean`, any ring). This uses `main`'s two-chart Čech complexes
+  of `O(n)`; `cechD_eq_cech2` identifies them with `cech2`.
+  - `laurentRes`: the residue `Res_{x=0}(c c' dx) = Σ cₖ c'_{−1−k}`.
+  - `laurentRes_van0`, `laurentRes_van1`: the residue theorem on the cover for `O(n)`,
+    `O(−n−2)`, `ω = O(−2)`.
+  - `isQIso_retract`, `p1_model_isQIso`: `main`'s deformation retraction shows that
+    `Pₙ = [R^{h⁰} →0 R^{h¹}]` is a model of `Č(O(n))`.
+  - `gram0_apply`, `gram1_apply`, `bijective_of_gram`: on these representatives the residue
+    pairing has identity Gram matrix.
+  - **`p1_isSerreDuality`**: Serre duality holds for `ℙ¹_R` with the residue pairing.
+  - **`p1SerreDet`**: `det Rf_* O(−n−2) ≅ det Rf_* O(n)`.
+- **Reused versus new.**
+  - Reused from `main`: `Geometry/P1Cech`, `P1Laurent` and `P1Cohomology` (`cechD`, `res0`,
+    `resInf`, `h0SectionC`, `h1LiftC`, `h0CoordC`, `h1CoordC`, `homotopyC`,
+    `cech_deformation_retract`, `h0rank_neg_sub_two`, `h1rank_neg_sub_two`). The residue pairing
+    is the two-sided form of `main`'s `resPairC`.
+  - Reused from D1: `detQ`, `IsQIso.comp`, `IsQIso.of_comp`, `IsQIso.of_homotopy`,
+    `isQIso_of_iso`. From Mathlib: `pairingDual`, `ιMultiDual`, `Module.evalEquiv`.
+  - New: bijectivity of `pairingDual` for projective modules, `detDual`, the Čech-form duality
+    framework, the `ℙ¹_R` instance.
+- **Open.**
+  - Serre duality for the Weierstrass family, using the branch's `Omega`/`Adjunction` files.
+  - The general two-chart relative curve. A planned route is curves finite locally free over
+    `ℙ¹_R`, with `ω_X = Hom(π_* 𝒪_X, ω_{ℙ¹})` and duality pushed down to `ℙ¹_R`; the
+    pushforward bundle need not split over a general base.
+  - VAR2 (7.5.1)/(7.6).
+  - Independence of `twoChart_detDivisor` from the choice of compatible models; this did not
+    turn out to be cheap.
+  - The ranks of duals of non-free projective models are passed as hypotheses to `serreDet`;
+    they are automatic for free models such as `Pₙ`.
+- **Receipt.** `verification/universal_weierstrass/RECEIPT_2026-10-28_D4b2_duality.txt`: 20 axiom
+  reports, 19 `[propext, Classical.choice, Quot.sound]` and one `[propext, Quot.sound]`; the
+  source scan is clean.
