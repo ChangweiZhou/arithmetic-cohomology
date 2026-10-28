@@ -22,6 +22,9 @@ local macro "wordLines%" n:ident : term =>
 local macro "wordDatum%" n:ident : term =>
   return Lean.mkIdent (Lean.mkPrivateNameCore `FaltingsRRActualFiniteSignedPointGreenNorm
     (`ArithCoh.Faltings.RiemannRochConstruction ++ n.getId.eraseMacroScopes))
+local macro "restrDeg%" n:ident : term =>
+  return Lean.mkIdent (Lean.mkPrivateNameCore `FaltingsRRActualRestrictionDegree
+    (`ArithCoh.Faltings.RiemannRochConstruction ++ n.getId.eraseMacroScopes))
 namespace ArithCoh.Faltings.RiemannRochConstruction
 variable {K : Type} [Field K] [NumberField K]
   (C : ProjectiveFlatRelativeCurve K) [IsIntegral C.X]
@@ -90,8 +93,10 @@ theorem actualRRPrimePowerRestrictionDegree (q : Prime) (positive : Bool) (n : �
       (if positive then (n : ℝ) else -(n : ℝ)) *
         actualRRPrimitivePositiveRestrictionDegree C hregular hdim hSmooth P A hConnected E q := by
   induction n with
-  | zero => simpa [wordLines% actualRRPrimePower, wordDatum% actualRRPrimePowerPointGreenDatum] using
-      actualRRDatumRestrictionDegree_unit C E
+  | zero =>
+      rw [show (if positive then ((0 : ℕ) : ℝ) else -((0 : ℕ) : ℝ)) = 0 by
+        cases positive <;> simp, zero_mul]
+      exact actualRRDatumRestrictionDegree_unit C E
   | succ n ih =>
       cases positive with
       | false =>
@@ -100,15 +105,16 @@ theorem actualRRPrimePowerRestrictionDegree (q : Prime) (positive : Bool) (n : �
               I[q] Pow[q,false,n] hI[q] hPow[q,false,n] t (dI[q] w t) (dPow[q,false,n] w t)) = _
           rw [actualRRDatumRestrictionDegree_tensor, actualRRPrimitiveNegativeRestrictionDegree,
             ih]
-          push_cast
+          simp only [Bool.false_eq_true, ↓reduceIte, Nat.cast_add, Nat.cast_one]
           ring
       | true =>
           change actualRRDatumRestrictionDegree C E (sheafTensor Q[q] Pow[q,true,n]) _
             (fun (w : InfinitePlace K) (t : ComplexRationalPoint C w.embedding) => (wordDatum% actualRRTensorPointGreenDatum) C w.embedding
               Q[q] Pow[q,true,n] hQ[q] hPow[q,true,n] t (dQ[q] w t) (dPow[q,true,n] w t)) = _
           rw [actualRRDatumRestrictionDegree_tensor, ih]
-          change _ = ((n + 1 : ℕ) : ℝ) * actualRRDatumRestrictionDegree C E Q[q] hQ[q] dQ[q]
-          push_cast
+          change actualRRPrimitivePositiveRestrictionDegree C hregular hdim hSmooth P A hConnected E q
+            + _ = _
+          simp only [↓reduceIte, Nat.cast_add, Nat.cast_one]
           ring
 
 theorem actualRRIntegerPrimeRestrictionDegree (q : Prime) (z : ℤ) :
@@ -138,6 +144,22 @@ theorem actualRRFiniteWordRestrictionDegree (d : Prime →₀ ℤ) (ps : List Pr
           (dTail[d,ps] w t)) = _
       rw [actualRRDatumRestrictionDegree_tensor, actualRRIntegerPrimeRestrictionDegree, ih]
       rfl
+/-- The retained canonical restriction frame norm of O(D) at t = 0 is the
+datum frame norm of the SAME finite-list point datum (entrywise readback). -/
+theorem actualRRRestrictionCanonicalFrameNorm_eq_datum (w : InfinitePlace K)
+    (D : (wordLines% actualRRDivisor) C) :
+    actualRRRestrictionCanonicalFrameNorm C E w.embedding hregular hdim hSmooth (P w) (A w)
+      (hConnected w) D 0 =
+    actualRRDatumRestrictionFrameNorm C E ((wordLines% actualRRDivisorSheaf) C hregular hdim D)
+      ((wordLines% actualRRDivisorSheaf_locallyRankOne) C hregular hdim D) w.embedding
+      (dTail[D.1, D.1.support.toList] w) := by
+  rw [actualRRRestrictionCanonicalFrameNorm_eq_det]
+  unfold actualRRDatumRestrictionFrameNorm
+  refine congrArg (fun M => ‖Matrix.det M‖) ?_
+  funext i k
+  rw [restrDeg% actualRRRestrictionCanonicalMetricMatrix_apply, actualRRSupportFrameMetricMatrix_apply,
+    restrDeg% actualRRRestrictionCanonicalEvaluationMatrix.eq_1]
+  rfl
 end AnyHorizontalRestriction
 
 section ActualIntersection
@@ -160,20 +182,22 @@ theorem actualRRPrimitivePositiveRestrictionDegree_eq_intersection (q : Prime) :
         ((wordLines% actualRRDivisorSheaf_locallyRankOne) C hregular hdim D)
         (dTail[D.1,D.1.support.toList]) := by
     unfold actualRRMetrizedHorizontalRestriction MetrizedFractionalLine.arakelovDegree
-      actualRRDatumRestrictionDegree actualRRRestrictionNormLogScale
-    simp only [D, finitePrime, includeFinite, Prod.snd, Pi.zero_apply]
+      actualRRDatumRestrictionDegree
+    dsimp only
     congr 1
-    apply Finset.sum_congr rfl
-    intro w _
-    rw [actualRRRestrictionCanonicalFrameNorm_eq_det]
-    rfl
+    refine Finset.sum_congr rfl fun w _ => ?_
+    unfold actualRRRestrictionNormLogScale
+    rw [show D.2 w = 0 from rfl, actualRRRestrictionCanonicalFrameNorm_eq_datum C hregular hdim
+      hSmooth P A hConnected E w D]
   rw [hread] at hsingle
   have hword := actualRRFiniteWordRestrictionDegree C hregular hdim hSmooth P A hConnected E
     D.1 D.1.support.toList
   have hcollapse : (D.1.support.toList.map (fun r => (D.1 r : ℝ) *
       actualRRPrimitivePositiveRestrictionDegree C hregular hdim hSmooth P A hConnected E r)).sum =
       actualRRPrimitivePositiveRestrictionDegree C hregular hdim hSmooth P A hConnected E q := by
-    simp [D, finitePrime, includeFinite]
+    simp only [D, finitePrime, includeFinite, Finsupp.support_single_ne_zero _ one_ne_zero,
+      Finset.toList_singleton, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil,
+      Finsupp.single_eq_same, Int.cast_one, one_mul, add_zero]
   exact hcollapse.symm.trans (hword.symm.trans hsingle)
 
 /-- Exact numerical degree of the SAME literal finite list. -/
@@ -201,10 +225,13 @@ theorem actualRRHorizontalHeadRestrictionLine_degree (positive : Bool)
         hSmooth (P w) (A w) (hConnected w) p positive d ps k) := by
     unfold actualRRHorizontalHeadRestrictionLine MetrizedFractionalLine.arakelovDegree
       actualRRDatumRestrictionDegree
+    dsimp only
     congr 1
-    apply Finset.sum_congr rfl
-    intro w _
-    rw [actualRRHorizontalHeadRestrictionFrameNorm_eq_det]
+    refine Finset.sum_congr rfl fun w _ => ?_
+    have h := actualRRHorizontalHeadRestrictionFrameNorm_eq_det C hregular hdim w.embedding
+      hSmooth (P w) (A w) (hConnected w) p hp positive d ps k
+    dsimp only at h
+    rw [h]
     rfl
   rw [hread]
   have htail := actualRRFiniteWordRestrictionDegree_eq_intersection C hregular hdim hSmooth
@@ -218,6 +245,7 @@ theorem actualRRHorizontalHeadRestrictionLine_degree (positive : Bool)
         (fun (w : InfinitePlace K) (t : ComplexRationalPoint C w.embedding) => (wordDatum% actualRRTensorPointGreenDatum) C w.embedding _ _ _ _ t
           (dPow[p,false,k] w t) (dTail[d,ps] w t)) = _
       rw [actualRRDatumRestrictionDegree_tensor, htail, hpow false k]
+      simp only [Bool.false_eq_true, ↓reduceIte]
       ring
   | true =>
       let J := tensorAssocLineIso Q[p] Pow[p,true,k] Tail[d,ps] hQ[p] hPow[p,true,k] hTail[d,ps]
@@ -225,12 +253,13 @@ theorem actualRRHorizontalHeadRestrictionLine_degree (positive : Bool)
         (fun (w : InfinitePlace K) => actualRRDatumPullback C J.symm w.embedding
           ((wordDatum% actualRRPrimePowerTailPointGreenDatum) C hregular hdim w.embedding
             hSmooth (P w) (A w) (hConnected w) p true (k+1) d ps)) = _
-      rw [actualRRDatumRestrictionDegree_iso]
+      rw [actualRRDatumRestrictionDegree_iso C E _ _ _
+        (sheafTensor_locallyRankOne _ _ hPow[p,true,k+1] hTail[d,ps])]
       change actualRRDatumRestrictionDegree C E (sheafTensor Pow[p,true,k+1] Tail[d,ps]) _
         (fun (w : InfinitePlace K) (t : ComplexRationalPoint C w.embedding) => (wordDatum% actualRRTensorPointGreenDatum) C w.embedding _ _ _ _ t
           (dPow[p,true,k+1] w t) (dTail[d,ps] w t)) = _
       rw [actualRRDatumRestrictionDegree_tensor, htail, hpow true (k+1)]
-      push_cast
+      simp only [↓reduceIte, Nat.cast_add, Nat.cast_one]
       ring
 end ActualIntersection
 end ArithCoh.Faltings.RiemannRochConstruction
