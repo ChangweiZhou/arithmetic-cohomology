@@ -1,75 +1,70 @@
-# Work split: Jorgenson session (Claude) and Codex
+# Work split on `jorgenson/branch`: Claude session and Codex
 
-The goal is to avoid duplicate work. Both routes determine Deligne's constant a(g): Jorgenson's
-route (non-separating degeneration, hyperbolic metrics) and Wentworth's route (separating
-degeneration, BFK gluing). The user has asked the Claude session to stay on Jorgenson's route.
+Both agents work on `jorgenson/branch` toward the full formalization of Jorgenson's paper. That paper
+completes Deligne's Theorem 11.4; see `PAPER_STATUS.md`, "The big picture". The split below avoids
+duplicate work.
 
-## Assigned to Codex (on `codex/wentworth-branch`, Wentworth's route)
+## Assigned to Codex: degeneration theory (Jorgenson §§3–4)
 
-These items are on Wentworth's critical path (see `docs/DRR/WENTWORTH_PAPER_CRITICAL_PATH_2026-10-11.md`
-and the gap register on that branch). The Jorgenson session will not work on them.
+All of these concern degenerating hyperbolic Riemann surfaces. They are the inputs of Theorems
+3.11–3.13 that are still named hypotheses.
 
-1. **W1/W2, the analytic sewn family (separating node).**
-   - The analytic node stalk C{z,w}/(zw) and its normalization.
-   - Relative flatness and the proper holomorphic morphism.
-   - Comparison of the fixed-t fibres.
-2. **W3/W4, the relative Rayleigh quotient on the two-cap carrier.**
-   - Physical H¹ and Dirichlet-to-Neumann theory on X_t: smoothing metric, H¹ trace domain, outward
-     normals, sewing normalization.
-   - The relative Rayleigh quotient on the two-cap mean-zero carrier.
-3. **W5:** primed zeta equals the Fredholm determinant, and the geometric limit det′N/length → 1/2
-   (Cor 3.6).
-4. **W6:** BFK gluing plus the shrinking-disk zero-mode/length normalization (Prop 2.5).
-5. **W7, separating-case Fay.**
-   - The normalized differentials of the separating plumbing family, Ω_t → diag(Ω₊, Ω₋).
-   - The prime form, Lemmas 4.9 and 4.18.
-6. **W7:** asymptotics of the canonical Arakelov metric (Prop 4.6).
-7. **W9/W10:** degeneration of Faltings' δ (Thm 1.7; coordinate with the Faltings branch), the
-   genus-one anchor, and final assembly into `separating_recurrence_from_primary_gates` /
-   `coefficient_from_splitting`.
+1. **Hyperbolic metrics on degenerating surfaces, and Wolpert's comparison (Lemma 3.6).**
+   - The complete hyperbolic metric on the collar C_τ and on X_τ near the developing node.
+   - The comparison ℓ(γ)/(model core length) → 1. This discharges `hwolpert` in
+     `ForwardJorgensonCollar.lemma_3_6_ratio`. The collar-model part (curvature −1, core length) is
+     already proved in `ForwardJorgensonCollar.lean`.
+2. **§4, heat kernels on S through degeneration (Thms 4.1–4.3, Def 4.4, Thm 4.5, Def 4.6).**
+   - The hyperbolic cylinder A_ℓ and the spinor heat kernel on h/Γ_ℓ.
+   - The modified parametrix (4.8)–(4.12) with uniform bounds (4.15)–(4.18).
+   - Relative heat traces with small-time expansion and large-time decay.
+   - Target shape: the hypotheses of `ZetaContinuity.theorem_3_12` (`UniformControl` plus pointwise
+     convergence) in `ForwardJorgensonZetaContinuity.lean`.
+3. **Jorgenson–Lundelius relative spectral theory (Defs 3.1–3.3, Props 3.4, 3.5, 3.8, 3.10).**
+   - Surfaces with cusps, relative heat trace and relative zeta.
+   - Continuity through degeneration (3.8) and cusp erasing (3.10).
+   - Target shape: the hypotheses `prop38`, `polyakov`, `polyakov_lim` and `prop310` of
+     `ZetaContinuity.theorem_3_11`.
+4. **Existence of the degenerating families used in Theorem 3.13.**
+   - Pairs of one-node degenerations of genera (g, g−1) that degenerate at the same rate, for every
+     g ≥ 2.
+   - Target: inhabitants of `GenusLaw.OneNodeDegeneration` (`ForwardJorgensonGenusLaw.lean`). This
+     combines items 1–3 with the non-separating Fay asymptotics (Claude, below) and Thm 1.2.
 
-## Owned by the Jorgenson session (on `jorgenson/branch`); Codex should not redo these
+## Kept by the Claude session
 
-Already proved on `jorgenson/branch`. Please import these rather than re-prove them:
+- `UniformSeeley`: the heat chain with explicit constants. This closes `polyakov_scalar`.
+- Fay Prop 2.2 for the non-separating plumbing. Target: an inhabitant of `Theta.OneNodePeriods`
+  (`ForwardRiemannThetaDegeneration.lean`). Files use the prefix `ForwardFay*`.
+- The spin spectrum on P¹ (`ForwardSphereSpin*`).
+- Deligne's analytic sections: §1.2–1.5 (Quillen metric, Lemma 1.3, the metric on ⟨L,M⟩ and
+  isometry 1.5), §5 (Bott–Chern), §10 (IC²) and §11.1 (metric independence). These are coordinated
+  with `codex/mumford-branch`, which supplies the algebraic isomorphisms.
+- Status docs, receipts, and the interfaces with the Faltings, FRR and Mumford sessions.
 
-- **Polyakov / anomaly for non-constant conformal changes** (Wentworth's Lemma 5.2 inputs):
-  - `ForwardJorgensonPolyakov.lean`;
-  - `ForwardJorgensonPolyakovSurface*.lean`;
-  - `ForwardJorgensonConformalDuhamel.lean`;
-  - `ForwardJorgensonConformalHeatVariation.lean`;
-  - `ForwardJorgensonSeeleyWeighted.lean`;
-  - `ForwardJorgensonWeightedSpectralTrace.lean`.
+## Already proved on this branch: reuse, do not redo
 
-  The main theorem is `ComplexFibreSmoothWeight.polyakov_scalar`. It is conditional only on
-  `UniformSeeley`, which the Jorgenson session is proving now.
-- **Lemma 6.2 (constant rescaling) on X_σ:** `ForwardJorgensonLemma62Surface.lean`.
-- **Arakelov Green function** (Lang normalization, existence and uniqueness):
-  `ForwardArakelovGreen.lean`.
-- **Genus-g Riemann theta and its one-node degeneration** (Cor 2.3, Thm 2.4):
-  `ForwardRiemannThetaDegeneration.lean`.
-- **Determinant continuity under uniform heat-trace control:** `ForwardJorgensonZetaContinuity.lean`.
-- **The P¹ spectrum:** `ForwardSphereSpectrum*.lean`, `ForwardSphereStereographic.lean`,
-  `ForwardSphereSpinSpectrum.lean`.
-- **Constants:** a(0), a(1) = 0, Deligne §11 with Jorgenson's constant (`ForwardDeligneTheorem11.lean`).
+- Polyakov and the anomaly on X_σ: the `ForwardJorgensonPolyakov*`, `ForwardJorgensonConformal*` and
+  `ForwardJorgensonSeeleyWeighted` / `ForwardJorgensonWeightedSpectralTrace` files.
+- Lemma 6.2 on X_σ.
+- Determinant continuity (`ForwardJorgensonZetaContinuity`).
+- The Arakelov Green function (`ForwardArakelovGreen`).
+- Theta degeneration (Cor 2.3, Thm 2.4).
+- The collar model.
+- The P¹ spectrum.
+- The deductions of Thms 1.2, 3.11, 3.12, 3.13, §§5–9 and Deligne §11.
 
-In progress, or next, on the Jorgenson session:
+## Rules for sharing the branch
 
-- `UniformSeeley`: the heat chain with explicit constants.
-- Fay Prop 2.2 for the **non-separating** plumbing (Jorgenson's case). Codex does the separating case.
-- The spin spectrum on P¹.
-- Deligne's analytic sections, §1.2–1.5, §5, §10 and §11.1. These cover the Quillen metric, the metric
-  on ⟨L,M⟩, Bott–Chern, IC² and metric independence. They are coordinated with `codex/mumford-branch`
-  (the algebraic side).
-- Wolpert's comparison of the hyperbolic metric with the collar model, and hyperbolic metrics on
-  degenerating surfaces.
-- Jorgenson §4 (heat kernels through degeneration) and the Jorgenson–Lundelius relative spectral
-  theory (Props 3.4, 3.5, 3.8, 3.10).
-- Existence of non-separating degenerating families, as needed for Thm 3.13.
-
-## Rules
-
-- Neither side edits the other's branch.
-- Shared statements are agreed as Lean statement shapes and recorded in this file and in the
-  Wentworth gap register.
-- If Codex needs a Jorgenson-side result in a different shape, it records the request here (through
-  the user) rather than re-proving it.
+- **Files.** Codex creates new files only, with the prefix
+  `RequestProject/Jorgenson/Degeneration/` and audits `Verification/JorgensonDegeneration*Audit.lean`.
+  Neither agent edits files the other created.
+- **Status.** Codex records its status in `docs/Jorgenson/CODEX_STATUS.md`. The Claude session folds
+  it into `PAPER_STATUS.md`. This avoids edit conflicts on one file.
+- **Pushing.** Always `git fetch origin jorgenson/branch` and rebase (or merge) before pushing. Never
+  force-push.
+- **Commits.** Commit subjects use "Check …" with `[skip ci]`. Each receipt shows only the axioms
+  `propext`, `Classical.choice` and `Quot.sound`, and no `sorry`.
+- **Building.** The machine is shared, so do not run two `lake build`s at once.
+- **Statement shapes.** If a target shape above should change, record the proposal in
+  `CODEX_STATUS.md`; the Claude session will adapt the consuming theorem.
