@@ -482,3 +482,27 @@ All three modules freshly compiled sequentially, with 19 passing explicit-declar
 and fourteen matching source/config-pinned dependency receipts in
 `verification/jorgenson-degeneration-fixed-kernel-family-20261028/receipt.json` and
 `Verification/JorgensonDegenerationFixedKernelFamilyAudit.lean`.
+
+## Exact neck crossing period and its finite renormalized limit
+
+`PlumbingNeckCrossing` constructs an explicit path in the existing neck from `z=r` to `z=τ/r`,
+proves its endpoints, smoothness, nonvanishing, annular membership and swap reflection, and computes
+its logarithmic integral as `log τ - 2 log r`. The chosen principal logarithm fixes the crossing
+homotopy class. `ComplexDiskPrimitive` constructs anchored primitives using Mathlib's proved disk
+primitive theorem, proves their radial integral formula, linearity and quantitative difference
+bounds. `PlumbingCrossingPeriods` computes the actual sewn neck integral exactly as the logarithmic
+residue term plus the two primitive endpoint differences.
+
+`FayCoefficientPrimitives` transfers the Neumann first-order error to the actual regular-tail
+primitives and bounds the moving endpoint `τ/r`. `FayCrossingAsymptotics.regularCrossing_error`
+gives an explicit uniform `O(|τ|)` bound for the regular crossing remainder, without integrating a
+crude error over the logarithmically growing neck length. `sewnCrossingPeriod_log_limit` proves the
+actual local neck period minus `residue*log τ` converges to the explicitly identified fixed constant.
+The complete new B-cycle still needs its fixed exterior arc, endpoint gluing and homological
+marking; this is not yet the full period matrix or a `OneNodePeriods` inhabitant.
+
+All five modules freshly compiled sequentially, all 40 explicit-declaration axiom checks and the
+source gate passed, and fifteen earlier source/config-pinned dependency receipts matched in
+`verification/jorgenson-degeneration-neck-period-20261028/receipt.json` and
+`Verification/JorgensonDegenerationNeckPeriodAudit.lean`. Fixed normalization kernel instantiation,
+normalized basis completeness, numerical genus, period matrix assembly and D2-D6 remain open.
