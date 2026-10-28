@@ -143,6 +143,30 @@ Division of labour, approved by the user:
 The `deligne` hypotheses of `MumfordNormData` (Thm 1.2) and `theorem_9_2` are Deligne's Theorem 11.4.
 They are to be proved on this branch from the algebraic isomorphism supplied by `codex/mumford-branch`.
 
+### Deligne analytic status (2026-10-28)
+
+- **Quillen metric convention.** On det H⁰ ⊗ (det H¹)⁻¹ the metric with a local anomaly is
+  ‖·‖_{L²}·det′^{−1/2} (`complexFibreIntegratedCohomologySpectralNorm`). Check on L = O under a
+  conformal change: ‖1‖²_{L²} = Area, and Polyakov makes log(det′/Area) local, so only ‖·‖²/det′
+  is local. So this is the metric of Deligne's Theorem 11.4. `deligneTorsionNorm`
+  (‖·‖_{L²}·det′^{+1/2}, `ForwardDeligneQuillenMetric`) has a non-local anomaly for non-constant
+  metric changes. Its users (constant rescaling, Serre duality) hold in either convention, but new
+  work targets the spectral norm.
+- **BGS line-metric anomaly** (`ForwardDeligneLineAnomaly*`). The bgsTwelve instance for
+  H ↦ e^f H is proved with `UniformSeeley` discharged
+  (`spectralNorm_lineMetric_bgsTwelve_unconditional`). Remaining inputs:
+  - `LineSerreDual`, the realization of L′ = ω ⊗ L⁻¹ with H′, the determinant equalities and the
+    c₁ pairing;
+  - the Serre isometry on H¹ Gram determinants.
+- **Lemma 1.3** (`ForwardDeligneDualLine*`):
+  - Item (1) is proved.
+  - Item (2)(b) and item (3) (complementary sections ≅ H⁰(L′)) are proved from a
+    `DerivativeFrameAtlas` for `omegaAdj`.
+  - Any isomorphism complexLine(omegaAdj) ≅ Kähler sheaf of X_σ supplies that atlas
+    (`derivativeFrameAtlasOfKaehlerIso`). That isomorphism is algebraic adjunction base-changed to
+    X_σ, so it is requested from `codex/mumford-branch`.
+  - Still open: H¹(V′) ≅ conj H⁰(V), H′ from H⁻¹ and A, and J₀/J₁.
+
 ## Inputs handled on other branches
 
 - Faltings' results go to the Faltings branch:
