@@ -1,0 +1,5 @@
+import FaltingsRRActualResidueLCIChart
+#check @ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidue_exists_principalLCIChart
+#print axioms ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidue_originalLCIChart
+#print axioms ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidue_refinedLCIChart
+#print axioms ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidue_exists_principalLCIChart

@@ -88,7 +88,11 @@ residue metric, for every supplied area density including genus zero.
    generic spans, fraction field and genuine DVR at nonzero primes. Eleven
    source producers and ten standard-only importing reports pass in both work
    environments; exact evidence is in `geometric-order/receipt.json`.
-3. **Open next producer:** actual local square LCI presentation and Jacobian
+3. **Checked local input:** actual original principal LCI charts exist at every
+   divisor point, with produced Cartier frame/equation, weak regularity, actual
+   composite kernel and expected length. Seventy source producers and three
+   standard-only importing reports pass; see `lci-residue-chart/receipt.json`.
+   **Open next producer:** actual local square polynomial presentation and Jacobian
    residue frame on the genuine `omegaAdj(E)|E`; identify its actual H⁰ lattice
    with the trace dual. Existing original native-ideal basis/span donors are
    reused; no extra localization or generic duality framework is planned.
