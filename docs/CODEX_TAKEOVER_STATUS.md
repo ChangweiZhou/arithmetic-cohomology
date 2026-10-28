@@ -48,7 +48,7 @@ Qualified donor caches remain subject to joint-import checks; a leaked old
 LieRing instance was removed by rebuilding its exact projective-coordinate
 predecessor.
 
-## Exact open gates
+## Historical full-branch gates (outside the narrowed assignment)
 
 1. Base change of the resulting `P1Cover` along a field embedding; attach genuine
    finite-flat maps of schemes to the chart hypotheses and given bundles.
@@ -86,3 +86,24 @@ canonical map mean those arithmetic surfaces; arbitrary-base generalization
 is not requested. Generic-fibre algebra is used only as a necessary internal
 step. The actual atlas packet closes the chart-level Jorgenson producer, not
 the global sheaf isomorphism or the arithmetic-surface Mumford/DRR endpoints.
+
+## Current assignment: Deligne's paper and Jorgenson glue only
+
+The user's latest explicit boundary supersedes the earlier full-branch
+takeover scope: finish formalizing Deligne's paper and its Jorgenson glue;
+no independent DRR Stage-1 or arbitrary-base expansion. Earlier unclosed
+full-branch gates above are historical context, not new work objectives.
+
+Required glue is now checked in local `bada98c40`: the actual global
+`omegaAdjKaehlerIso` on the original arithmetic surface's complex fibre,
+with six source-bound producers and twelve fully qualified ordinary reports.
+No comparison, covering or matching-transition endpoint is assumed. It has
+been sent to root for integration after atlas `e9539cd80`.
+
+The next active item is F1c in `DELIGNE_FORMALIZATION_STATUS.md`: actual
+K-to-complex chart scalar extension for Deligne §9/Theorem 9.9 and its
+complex-fibre Jorgenson comparison. Then attach the actual field-cover
+geometry/bundles and construct the paper's same-carrier canonical maps.
+Other normalization work is active only when a numbered Deligne result or
+that exact consumer requires it. Class equality and norm-defect adapters
+do not replace a canonical-map construction.
