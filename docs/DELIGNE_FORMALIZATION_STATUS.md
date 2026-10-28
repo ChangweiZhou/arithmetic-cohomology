@@ -12,7 +12,7 @@ Status values:
 - **Weierstrass**: proved only on the Weierstrass chart model, as a seed and regression test;
 - **open**: not yet done.
 
-## Generality summary (updated 2026-10-28, D3d-1)
+## Generality summary (updated 2026-10-28, D3d-2a)
 
 This table separates what is proved **in general** from what is proved **only for specific
 curves**. Instances (`ℙ¹`, Weierstrass) serve as regression tests, not as the deliverable.
@@ -24,6 +24,7 @@ curves**. Instances (`ℙ¹`, Weierstrass) serve as regression tests, not as the
 | 4 | Picard categories, `det` as a determinant functor, `V(Vect)` | **general** | — | — |
 | 6 | `N_{A/R}`; `⟨𝒪(D), M⟩ = N_{D/S}(M|_D)` for `D` finite locally free; additivity; base change; **`⟨L, M⟩` for arbitrary line bundles** as `det Rf_*((L−𝒪)(M−𝒪))`, with symmetry | **general** (D3; D3b-1 `pairDet`, `pairDetComm`, for two-chart curves with chart-trivial bundles) | Weil reciprocity, symbols, symmetry sign: `ℙ¹_S` only | symbols / Weil reciprocity on general curves; bundles not trivial on the charts |
 | 7.1–7.4 | (7.1.1); `det` of short exact sequences of complexes; (7.2.1) for `𝒪(D)` on arbitrary perfect models; (7.2.1)/(7.3.1) in determinant form, `⟨𝒪(D), M⟩ ≅ N_D(M)` for arbitrary `M`; the cube (7.4.1) when a factor is `𝒪(E)`, i.e. biadditivity in each slot; `⟨M, 𝒪(D − E)⟩ ≅ N_D(M) N_E(M)^{-1}`; `D = D₀ + D₁` meeting both charts | **general** for two-chart curves (`ner`, `detSES`, `divisorDetOfModels`; D3b-1 `pairDetDivisor`, `pairDetAdd`, `pairDetAddLeft`, `pairDetDiff`, `pairDetTwoCharts`) | — ; **general divisors** meeting both charts (D3b-2 `GDiv`, `GDiv.step`, `pairDetGDiv`, `pairDetAddGen`); **general biadditivity** `⟨a⊗b, c⟩ ≅ ⟨a,c⟩⊗⟨b,c⟩` for all `a`, `b` and every `c` with a presentation `𝒪(D − E)` (`pairDetBiadd`) | **biadditivity of `⟨,⟩` for all chart-trivial line bundles** on curves finite and locally free over `ℙ¹_R`, connected base (`P1Cover.biadd`, D3c-2) — **constructed from a presentation; the restriction isomorphisms are the frame-independent norm cubes (D3d-1); independence of the moving section open (D3d-2/3)**, via the moving lemma (D3c-1/D3c-2: Serre vanishing, the uniform section `s|_E = 1`, flatness of `Γ(D, ·)` after any base change); still open: curves not finite over `ℙ¹_R` in this form, bundles not trivial on the charts, disconnected bases (D4e-2) |
+| 7.1–7.4 (models) | dependence of the divisor step `λ(B) ≃ λ(B') ⊗ det V` on the model of `B'` | **general** (D3d-2a): it changes by `(−1)^{lv}` when the window grows by `l` (`stepW_extend`); the normalized step `stepN = (−1)^{nv} step` is model-independent (`stepN_eq_stepW`) | — | D3c-2's isomorphisms use the un-normalized `step`; their sign behaviour is settled in D3d-3 |
 | 7.5 (Serre duality) | Serre duality `C(ω ⊗ L^{-1}) ≃ C(L)^∨[−1]` and `det RΓ(ω ⊗ L^{-1}) ≅ det RΓ(L)` | **general** for two-chart data satisfying the lattice conditions (`isSerreDuality_of_lattice`), with the window models (`fp_finite_of_box`, `fp_hext`); **every** vector bundle on `ℙ¹_R` trivial on the two charts, split or not (`p1Bundle_isSerreDuality`, `p1BundleData`); transfer along chart isomorphisms (`SerreData.transfer`) | Weierstrass `𝒪`, `π^*𝒪(±m)` (via transfer from `ℙ¹`) | lattice conditions for general curves finite over `ℙ¹` (local trace duality); bundles not trivial on the charts |
 | 7.5.1 | `(det Rf_*(L − 𝒪))^{⊗2} ≅ ⟨L, L ⊗ ω^{-1}⟩` | **general** for any two-chart curve with Serre duality data and `L = 𝒪(D)`, `D` a relative effective divisor principal in a chart (`var2OfSerreData`, D4e-1); for two-chart curves finite and locally free over `ℙ¹_R` with `π_*𝒪`, `π_*L` trivial on the charts, connected base, Serre duality supplied by transfer (`var2OfP1Transfer`) | regression: `𝒪(d·[0])` on `ℙ¹_R` (`p1Var2`), `𝒪(3m·O)` on the Weierstrass family (`wVar2`, `wVar2General`) | `L` not of the form `𝒪(D)` with `D` principal in a chart; disconnected bases (D4e-2) |
 | 7.6 | `M(L ⊗ N) ≅ M(L) ⊗ M(N) ⊗ ⟨L, N⟩`, `M(L^{-1} ⊗ ω) ≅ M(L)`, and compatibility | determinant side, **general** (any `L`, `N`): `mDetMul` (with `⟨L,N⟩⊗⟨N,L⟩`), `mDetDual` (D4f-1); pairing side of (7.6.1) for `L = 𝒪(D)`, `N = 𝒪(E)`: `mPairMul` | — | pairing side of (7.6.2); commutativity of (7.5.1) with the two structures |
@@ -1250,4 +1251,41 @@ connected base.
   - New: the declarations in the audit.
 - **Receipt.** `verification/universal_weierstrass/RECEIPT_2026-10-28_D3d1_frames.txt`:
   8 reports, all `[propext, Classical.choice, Quot.sound]`; both commands exit 0; the source
+  scan is clean.
+
+## D3d-2a details (2026-10-28): how divisor steps depend on models; the normalized step
+
+`Deligne/StepCanon.lean`.
+
+- **Proved in general** (any nontrivial commutative ring).
+  - **`detQ_acyclic`**: if `j : P ↪ T` is an inclusion of two-term complexes whose cokernel `Q`
+    is acyclic (`d_Q` an isomorphism), then `detQ j φ = detSES(φ ⊗ ⋀ d_Q⁻¹)`, with no sign.
+    The proof uses `pushQ_unique` and `conePhi_spec` with a section adapted to the
+    filtration.
+  - **`detSES_twoFilt`** (from the module lemma `detMul_twoFilt`): for two filtrations
+    `A ⊂ B ⊂ D`, `A ⊂ C ⊂ D` with `B/A = D/C = Q` and `C/A = D/B = V`, the two isomorphisms
+    `det A ⊗ det Q ⊗ det V → det D` differ by `(−1)^{q₀v₀ + q₁v₁}`.
+  - **`GDiv.stepW`**: the divisor step computed with any spanning window `f` for `B'`
+    (`m_sesW`, `hfW`). D3b-2's `step` is the case of `B'`'s own window (`step_eq_stepW`, `rfl`).
+  - **`stepW_extend`**: extending the window by `l` columns multiplies the step by
+    `(−1)^{l·rank V}`.
+    - So **`GDiv.step` depends on the model of `B'` through a sign**.
+    - This is the usual sign ambiguity of determinants of complexes with ungraded lines.
+  - **`stepW_indep`, `stepN`, `stepN_eq_stepW`**: `(−1)^{kv} stepW f` is independent of the
+    window. Hence the normalized step `stepN = (−1)^{n v} step` (`n` = the window size of
+    `B'`'s model) is model-independent.
+- **Consequence for D3c-2.** `biaddOfSection` is built from un-normalized steps. Whether its
+  signs depend on the presentation is to be settled in D3d-3, using `stepN`.
+- **Next (D3d-2b).** Composition of divisor steps (`stepN` along `D₁ + D₂`), then reciprocity
+  `χ(𝒪(F)) = N_F(f)` via the commuting square of multiplications by `s` and `σ`.
+- **Reused vs new.**
+  - Reused: D1b/D1c (`detQ`, `pushQ_unique`, `conePhi_spec`, `modelIso_eq`, `modelIso_trans`,
+    `modelIso_self`, `IsLift`, `line_swap_map`, `mul_comm_graded`, `wedge_map_indep(_mid)`,
+    `map_neg_pow`); D1a (`detMul`, `detMulEquiv`, `detMulEquiv_apply_eq`, `map_wedge`); D4a
+    (`detSES`, `detSES_tmul`, `detConc0`); D4b-1 (`fpP0`, `fp_isQIso`, `ses1`); D3b-2 (`GDiv`,
+    `GDiv.step`).
+  - New: the declarations in the audit. `m_sesW`/`hfW` generalize `m_ses`/`hf` from `B'`'s
+    window to any window.
+- **Receipt.** `verification/universal_weierstrass/RECEIPT_2026-10-28_D3d2a_step_models.txt`:
+  14 reports, all `[propext, Classical.choice, Quot.sound]`; both commands exit 0; the source
   scan is clean.

@@ -5,6 +5,17 @@ Updated 2026-10-28 for `codex/mumford-branch` (newest entry first; the 2026-10-1
 This page is the branch's current navigation and proof-boundary summary;
 dated reports remain historical evidence.
 
+## October 28 (Deligne D3d-2a): divisor steps and models; the normalized step (checked)
+
+Receipt `verification/universal_weierstrass/RECEIPT_2026-10-28_D3d2a_step_models.txt` (14 reports, standard).
+`Deligne/StepCanon.lean`:
+- `detQ` of an inclusion with acyclic cokernel is `detSES` (no sign);
+- the `3 × 3` compatibility of `detSES`, with Koszul sign;
+- `GDiv.step` changes by `(−1)^{l·rank V}` when the window of `B'`'s model grows by `l`; the
+  normalized step `stepN` is model-independent.
+
+Next: composition of steps and reciprocity (D3d-2b), then independence of the section (D3d-3).
+
 ## October 28 (Deligne D3d-1): the restriction isomorphisms are norm cubes (checked)
 
 Receipt `verification/universal_weierstrass/RECEIPT_2026-10-28_D3d1_frames.txt` (8 reports, standard).
