@@ -59,6 +59,8 @@ The paper's own proofs cite external results; those appear under "Cited inputs".
 | Thm 6.3 | Proved (spectral input) | `theorem_6_3`, which equals `jorgensonA0` |
 | Additional Remark, a(0) = 6c_{Δ^c,Ar} | Proved | `a0_eq_six_cDeltaC_Ar` |
 
+**Spectral inputs discharged** (`ForwardJorgensonA0Unconditional*`): the determinants are defined intrinsically from the eigenspaces of the actual scalar and spin Laplacians and the unique continuation of their spectral zetas; `theorem_5_1_unconditional`, `proposition_6_1_unconditional`, `determinants_section_6_unconditional`, `theorem_6_3_unconditional`, `jorgensonA0_unconditional`, `a0_eq_six_cDeltaC_Ar_unconditional`. Modelling caveats: eigenspaces are C² (scalar) / polynomial (spin) and are shown to exhaust L²; elliptic regularity of L² eigenfunctions is not formalized.
+
 Spectral input for this section:
 
 - Δ_O on the round sphere has eigenvalues n(n+1) with multiplicity 2n+1.

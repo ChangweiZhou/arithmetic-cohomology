@@ -1,0 +1,18 @@
+import RequestProject.Jorgenson.ForwardJorgensonA0Unconditional
+
+#print axioms ArithCoh.Jorgenson.ForwardSphere.A0Unconditional.jorgensonA0_unconditional
+#print axioms ArithCoh.Jorgenson.ForwardSphere.A0Unconditional.theorem_6_3_unconditional
+#print axioms ArithCoh.Jorgenson.ForwardSphere.A0Unconditional.theorem_5_1_unconditional
+#print axioms ArithCoh.Jorgenson.ForwardSphere.A0Unconditional.proposition_6_1_unconditional
+#print axioms ArithCoh.Jorgenson.ForwardSphere.A0Unconditional.lemma_6_2_unconditional
+#print axioms ArithCoh.Jorgenson.ForwardSphere.A0Unconditional.zetaO_zero_genus_zero_unconditional
+#print axioms ArithCoh.Jorgenson.ForwardSphere.A0Unconditional.volumes_6_4_unconditional
+#print axioms ArithCoh.Jorgenson.ForwardSphere.A0Unconditional.determinants_section_6_unconditional
+#print axioms ArithCoh.Jorgenson.ForwardSphere.A0Unconditional.structureConstants_section_6_unconditional
+#print axioms ArithCoh.Jorgenson.ForwardSphere.A0Unconditional.opA0_metric_independent
+#print axioms ArithCoh.Jorgenson.ForwardSphere.A0Unconditional.a0_eq_six_cDeltaC_Ar_unconditional
+#print axioms ArithCoh.Jorgenson.ForwardSphere.A0Unconditional.spectral_inputs_discharged
+#print axioms ArithCoh.Jorgenson.ForwardSphere.A0Unconditional.opZeta_zero
+#print axioms ArithCoh.Jorgenson.ForwardSphere.A0Unconditional.scalarOpZeta_eq
+#print axioms ArithCoh.Jorgenson.ForwardSphere.A0Unconditional.spinOpZeta_eq
+#print axioms ArithCoh.Jorgenson.ForwardSphere.A0Unconditional.IsZetaContinuation.eqOn
