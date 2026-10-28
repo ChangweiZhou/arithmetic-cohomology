@@ -110,6 +110,19 @@ Spectral input for this section:
 | (9.7) | Proved at g = 0 | `equation_9_7_genus_zero` |
 | Final Additional Remark | Not reproducible | It equates a log 2π expression with the number ζ(0) |
 
+## Inputs handled on other branches
+
+- Faltings' results go to the Faltings branch:
+  - the norms (1.8)–(1.10);
+  - Prop 7.1 and δ;
+  - the [J1]/Faltings relation (7.13);
+  - the metric comparison behind Thm 7.4.
+- Deligne's results go to the DRR branch:
+  - the isometry with factor e^{−a/4} used in Thm 1.2;
+  - (9.1) in Thm 9.2.
+
+Here they stay named inputs of the Jorgenson deductions.
+
 ## Cited inputs to discharge
 
 1. Seeley small-time asymptotics and the Polyakov formula (Prop 1.1).
