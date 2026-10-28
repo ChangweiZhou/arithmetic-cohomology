@@ -49,6 +49,35 @@ curves**. Instances (`ℙ¹`, Weierstrass) serve as regression tests, not as the
 | Problems 2.1–2.2 | additivity, exact sequences, semisimplification | — | open |
 | §8 | higher relative dimension | — | optional, open |
 
+## Results that inherit the model-dependent sign (found in D3d-2a)
+
+D3d-2a (`stepW_extend`) shows that a divisor step `λ(M) ≃ λ(M(−D)) ⊗ det V` built from
+fibre-product models with the window of `M(−D)`'s model changes by `(−1)^{l·deg D}` when that
+window grows by `l` columns. With `n` the window size (degree-1 rank) of the model of `M(−D)`,
+the normalized step `(−1)^{n·deg D}·step` (`GDiv.stepN`) is model-independent.
+
+Each result below is built on a step of this kind: `GDiv.step`, D4b-1's
+`twoChart_detDivisor`, or D4c-4's `divisorDetOfModels`. Each is therefore
+**canonical up to `(−1)^{n·deg D}` (one factor per divisor step used, with `n` the window size
+of the sub-bundle's model); restate via `stepN`**. The restatements are part of D3d-3.
+
+| Milestone | File | Declarations | Steps used |
+|---|---|---|---|
+| D4b-1 | `TwoChart.lean` | `twoChart_detDivisor` | one step `M(−D) → M` (window of `M(−D)`) |
+| D4c-1 | `P1Var2.lean` | `p1DivisorDet`, `p1Var2Gen`, `p1Var2` | `twoChart_detDivisor` for `𝒪 → 𝒪(d·[0])` and for `ω → ω(d·[0])` |
+| D4c-4 | `DivisorModel.lean` | `divisorDetOfModels` | one step, for arbitrary models |
+| D4c-4 | `WeierstrassVar2.lean` | `wDivL`, `wDivω`, `wVar2` | `divisorDetOfModels` along `zDiv m` |
+| D4e-1 | `GeneralVar2.lean` | `var2OfSerreData`, `var2OfP1Transfer`, `wVar2General` | `divisorDetOfModels` (two steps) |
+| D3b-1 | `DetPairing.lean` | `divStep`, `pairDetDivisor`, `pairDetAdd`, `pairDetAddLeft`, `pairDetDiff`, `pairDetTwoCharts` | `divisorDetOfModels` (`divStep`), two to eight steps |
+| D4f-1 | `Var2Structure.lean` | `mPairMul` (pairing side of (7.6.1)) | `pairDetDivisor` |
+| D3b-2 | `GenDivisor.lean` | `GDiv.step`, `pairDetGDiv`, `pairDetAddGen`, `pairDetDiffGen`, `pairDetBiadd` | `GDiv.step` |
+| D3c-2 | `MovingLemma.lean` | `biaddOfSection`, `biadd` | `pairDetBiadd` (twelve steps) |
+
+Not affected:
+- the determinant-side (7.6) maps `mDetMul` and `mDetDual`, which use no divisor step;
+- Serre duality (`SerreData.det`, `p1BundleSerreDet`);
+- D3d-1 (`cubeNorm_eq_frames`, `frames_indep`).
+
 ## D1a details (2026-10-28): determinants of finite projective modules
 
 Everything here is over an arbitrary commutative ring `R`; no freeness or locality is assumed.
