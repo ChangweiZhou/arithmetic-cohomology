@@ -2,6 +2,7 @@ import Mathlib.Analysis.Normed.Group.Quotient
 import Mathlib.Analysis.Normed.Module.FiniteDimension
 import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 import Mathlib.Tactic
+import RequestProject.Zhang.BoundedBasis
 
 /-!
 # Zhang (1992), Lemma 5.1: `λ` of a lattice along a filtration
@@ -197,5 +198,25 @@ theorem lam_le_lam_quotient_add [FiniteDimensional ℝ V] (Γ₁ Γ : Submodule 
   have hr₁' : (d₁ : ℝ) * r₁ ≤ d₁ * (lam Γ₁ + ε) :=
     mul_le_mul_of_nonneg_left hr₁lt.le hd₁0
   nlinarith
+
+/-- **Zhang, §1, `μ(Γ) ≤ rank(Γ) λ(Γ)`.** If `Γ` is a lattice, i.e. a
+finitely generated free abelian group with `rank_ℤ Γ = dim_ℝ span Γ`, then
+for every `ε > 0` it has a basis of vectors of norm `≤ rank Γ (λ(Γ) + ε)`
+(Lemma 1.7 applied to a short full-rank family). -/
+theorem exists_basis_norm_le_lam [FiniteDimensional ℝ V] (Γ : Submodule ℤ V)
+    [Module.Free ℤ Γ] [Module.Finite ℤ Γ]
+    (hrank : finrank ℤ Γ = finrank ℝ (span ℝ (Γ : Set V))) {ε : ℝ} (hε : 0 < ε) :
+    ∃ e : Module.Basis (Fin (finrank ℤ Γ)) ℤ Γ,
+      ∀ i, ‖(e i : V)‖ ≤ finrank ℤ Γ * (lam Γ + ε) := by
+  obtain ⟨r, ⟨hr0, l, hlΓ, hlli, hlr⟩, hrlt⟩ := exists_lamRadii_lt Γ hε
+  set n := finrank ℤ Γ with hn
+  let s : Fin n → Γ := fun i => ⟨l (Fin.cast hrank i), hlΓ _⟩
+  have hsli : LinearIndependent ℤ s := by
+    have h1 : LinearIndependent ℤ (l ∘ Fin.cast hrank) :=
+      (hlli.restrict_scalars' ℤ).comp _ (Fin.cast_injective hrank)
+    exact LinearIndependent.of_comp Γ.subtype h1
+  obtain ⟨e, he⟩ := exists_basis_norm_le Γ s hsli rfl r fun j => hlr _
+  refine ⟨e, fun i => (he i).trans ?_⟩
+  exact mul_le_mul_of_nonneg_left hrlt.le (Nat.cast_nonneg _)
 
 end ArithCoh.Zhang
