@@ -27,6 +27,7 @@ set_option quotPrecheck false
 open AlgebraicGeometry CategoryTheory NumberField
 open ArithCoh.Curves ArithCoh.RelativeCanonical ArithCoh.Archimedean
 open ArithCoh.Archimedean.ComplexFibreExtendedConormal
+open ArithCoh.Archimedean.ComplexFibreNormalizedNestedAdjunction
 open ArithCoh.Archimedean.ComplexFibreOriginalPrincipalAdjunction
 open ArithCoh.Archimedean.CommonRefinedAdjunctionSections
 local macro "canonicalLines%" n:ident : term =>

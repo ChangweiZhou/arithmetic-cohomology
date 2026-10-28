@@ -9,6 +9,7 @@ set_option autoImplicit false
 set_option quotPrecheck false
 open AlgebraicGeometry CategoryTheory NumberField Module
 open ArithCoh.Curves ArithCoh.RelativeCanonical ArithCoh.SerreLambda ArithCoh.Archimedean
+open ArithCoh.ClosedImmersion ArithCoh.Archimedean.ComplexPointInsertion
 open scoped Classical TensorProduct
 local macro "invDatum%" n:ident : term =>
   return Lean.mkIdent (Lean.mkPrivateNameCore `FaltingsRRActualFiniteSignedPointGreenNorm
@@ -23,6 +24,10 @@ local macro "invLines%" n:ident : term =>
   return Lean.mkIdent (Lean.mkPrivateNameCore `FaltingsRRActualSignedDivisorLines
     (`ArithCoh.Faltings.RiemannRochConstruction ++ n.getId.eraseMacroScopes))
 namespace ArithCoh.Faltings.RiemannRochConstruction
+local notation "dCoord" => (invDatum% ActualRRPointGreenDatum.coordinate)
+local notation "dCoeff" => (invDatum% ActualRRPointGreenDatum.coefficient)
+local notation "dCoeffPos" => (invDatum% ActualRRPointGreenDatum.coefficient_pos)
+local notation "dMk" => (invDatum% ActualRRPointGreenDatum.mk)
 
 /-- In dimension one, evaluating on the coordinate-one first vector forces
 the second coordinate and recovers the entire original pairing. -/
@@ -42,8 +47,7 @@ private theorem actualRRForcedInverseCoordinate
   change e x * b (e.symm 1 ⊗ₜ[ℂ] y) = b (x ⊗ₜ[ℂ] y)
   calc
     e x * b (e.symm 1 ⊗ₜ[ℂ] y) = b ((e x • e.symm 1) ⊗ₜ[ℂ] y) := by
-      rw [TensorProduct.smul_tmul', map_smul]
-      rfl
+      rw [← TensorProduct.smul_tmul', map_smul, smul_eq_mul]
     _ = b (x ⊗ₜ[ℂ] y) := by rw [← hx]
 
 variable {K : Type} [Field K] [NumberField K]
@@ -51,7 +55,7 @@ variable {K : Type} [Field K] [NumberField K]
 
 private theorem actualRRPointDatum_ext {σ : K →+* ℂ} {N : C.X.Modules}
     {q : ComplexRationalPoint C σ} {a b : (invDatum% ActualRRPointGreenDatum) C σ N q}
-    (hc : a.coordinate = b.coordinate) (hw : a.coefficient = b.coefficient) : a = b := by
+    (hc : dCoord a = dCoord b) (hw : dCoeff a = dCoeff b) : a = b := by
   cases a
   cases b
   cases hc
@@ -63,13 +67,30 @@ It composes the actual two pullbacks and Γ, without an isometry argument. -/
 def actualRRDatumPullback {N N' : C.X.Modules} (e : N ≅ N') (σ : K →+* ℂ)
     (d : ∀ q : ComplexRationalPoint C σ, (invDatum% ActualRRPointGreenDatum) C σ N' q)
     (q : ComplexRationalPoint C σ) : (invDatum% ActualRRPointGreenDatum) C σ N q :=
-  { coordinate :=
-      (((moduleSpecΓFunctor (R := CommRingCat.of ℂ)).mapIso
+  dMk
+    ((((moduleSpecΓFunctor (R := CommRingCat.of ℂ)).mapIso
         ((Scheme.Modules.pullback q.val).mapIso
           ((Scheme.Modules.pullback (complexFibreι C σ)).mapIso e))).toLinearEquiv).trans
-        (d q).coordinate
-    coefficient := (d q).coefficient
-    coefficient_pos := (d q).coefficient_pos }
+        (dCoord (d q)))
+    (dCoeff (d q)) (dCoeffPos (d q))
+
+private theorem actualRRTransTransSymm_cancel {X Y Z : Type} [AddCommGroup X] [Module ℂ X]
+    [AddCommGroup Y] [Module ℂ Y] [AddCommGroup Z] [Module ℂ Z]
+    (e : X ≃ₗ[ℂ] Y) (s : Y ≃ₗ[ℂ] Z) : (e.trans s).trans s.symm = e := by
+  ext x
+  simp only [LinearEquiv.trans_apply, LinearEquiv.symm_apply_apply]
+
+private theorem actualRRTransSymmTrans_cancel {X Y Z : Type} [AddCommGroup X] [Module ℂ X]
+    [AddCommGroup Y] [Module ℂ Y] [AddCommGroup Z] [Module ℂ Z]
+    (e : X ≃ₗ[ℂ] Z) (s : Y ≃ₗ[ℂ] Z) : (e.trans s.symm).trans s = e := by
+  ext x
+  simp only [LinearEquiv.trans_apply, LinearEquiv.apply_symm_apply]
+
+private theorem actualRRTransSymmTrans_cancel' {X Y Z : Type} [AddCommGroup X] [Module ℂ X]
+    [AddCommGroup Y] [Module ℂ Y] [AddCommGroup Z] [Module ℂ Z]
+    (e : X ≃ₗ[ℂ] Y) (s : X ≃ₗ[ℂ] Z) : e.trans (e.symm.trans s) = s := by
+  ext x
+  simp only [LinearEquiv.trans_apply, LinearEquiv.symm_apply_apply]
 
 private theorem actualRRArithmeticTensorFibreEquiv_independent
     (σ : K →+* ℂ) (q : ComplexRationalPoint C σ)
@@ -80,11 +101,17 @@ private theorem actualRRArithmeticTensorFibreEquiv_independent
       ((Scheme.Modules.pullback (complexFibreι C σ)).obj N) q.val ≃ₗ[ℂ] ℂ) :
     (invTensor% actualRRArithmeticTensorFibreEquiv) C σ q M N hM hN eM eN =
       (invTensor% actualRRArithmeticTensorFibreEquiv) C σ q M N hM hN eM' eN' := by
-  simp only [invTensor% actualRRArithmeticTensorFibreEquiv,
-    invScalar% actualRRLiteralTensorPointCoordinates_receiver,
-    LinearEquiv.trans_assoc, LinearEquiv.self_trans_symm, LinearEquiv.trans_refl]
-  congr 1
-  exact specGammaTensorIso_independent _ _ eM eM' eN eN'
+  simp only [(invTensor% actualRRArithmeticTensorFibreEquiv.eq_1),
+    (invScalar% actualRRLiteralTensorPointCoordinates_receiver.eq_1)]
+  rw [actualRRTransTransSymm_cancel, actualRRTransTransSymm_cancel]
+  haveI := (invScalar% actualRRLocallyRankOneCounit_receiver)
+    ((Scheme.Modules.pullback q.val).obj ((Scheme.Modules.pullback (complexFibreι C σ)).obj M))
+    (pullback_locallyRankOne q.val _ (pullback_locallyRankOne (complexFibreι C σ) M hM))
+  haveI := (invScalar% actualRRLocallyRankOneCounit_receiver)
+    ((Scheme.Modules.pullback q.val).obj ((Scheme.Modules.pullback (complexFibreι C σ)).obj N))
+    (pullback_locallyRankOne q.val _ (pullback_locallyRankOne (complexFibreι C σ) N hN))
+  congr 2
+  apply specGammaTensorIso_independent
 
 variable [IsIntegral C.X]
   (hregular : ∀ y : C.X,
@@ -118,36 +145,38 @@ theorem actualRRPrimeInverseDatum_evaluation (q : ComplexRationalPoint C σ) :
   let eQ := Classical.choice (geometricFibre_nonempty_linearEquiv
     ((Scheme.Modules.pullback (complexFibreι C σ)).obj Q)
     (pullback_locallyRankOne (complexFibreι C σ) Q hQ) q.val)
-  let b := (invTensor% actualRRPrimePointEvaluation) C σ q hregular hdim p d.coordinate eQ
-  have hforced := actualRRForcedInverseCoordinate d.coordinate b
+  let b := (invTensor% actualRRPrimePointEvaluation) C σ q hregular hdim p (dCoord d) eQ
+  have hforced := actualRRForcedInverseCoordinate (dCoord d) b
   have hind := actualRRArithmeticTensorFibreEquiv_independent C σ q I Q hI hQ
-    d.coordinate d.coordinate
-    ((invTensor% actualRRPrimePositivePointCoordinates) C σ q hregular hdim p d.coordinate) eQ
+    (dCoord d) (dCoord d)
+    ((invTensor% actualRRPrimePositivePointCoordinates) C σ q hregular hdim p (dCoord d)) eQ
   apply actualRRPointDatum_ext C
   · change (invTensor% actualRRArithmeticTensorPointCoordinates) C σ q I Q hI hQ
-      d.coordinate ((invTensor% actualRRPrimePositivePointCoordinates)
-        C σ q hregular hdim p d.coordinate) = _
+      (dCoord d) ((invTensor% actualRRPrimePositivePointCoordinates)
+        C σ q hregular hdim p (dCoord d)) = _
     have hcoord : (invTensor% actualRRArithmeticTensorPointCoordinates) C σ q I Q hI hQ
-        d.coordinate ((invTensor% actualRRPrimePositivePointCoordinates)
-          C σ q hregular hdim p d.coordinate) =
+        (dCoord d) ((invTensor% actualRRPrimePositivePointCoordinates)
+          C σ q hregular hdim p (dCoord d)) =
       ((invTensor% actualRRArithmeticTensorFibreEquiv) C σ q I Q hI hQ
-        d.coordinate ((invTensor% actualRRPrimePositivePointCoordinates)
-          C σ q hregular hdim p d.coordinate)).trans
-      ((TensorProduct.congr d.coordinate ((invTensor% actualRRPrimePositivePointCoordinates)
-        C σ q hregular hdim p d.coordinate)).trans (TensorProduct.lid ℂ ℂ)) := by
-      simp only [invTensor% actualRRArithmeticTensorFibreEquiv,
-        LinearEquiv.trans_assoc, LinearEquiv.symm_trans_self, LinearEquiv.trans_refl]
+        (dCoord d) ((invTensor% actualRRPrimePositivePointCoordinates)
+          C σ q hregular hdim p (dCoord d))).trans
+      ((TensorProduct.congr (dCoord d) ((invTensor% actualRRPrimePositivePointCoordinates)
+        C σ q hregular hdim p (dCoord d))).trans (TensorProduct.lid ℂ ℂ)) := by
+      rw [(invTensor% actualRRArithmeticTensorFibreEquiv.eq_1), actualRRTransSymmTrans_cancel,
+        (invTensor% actualRRArithmeticTensorPointCoordinates.eq_1)]
     rw [hcoord, hind]
     change ((invTensor% actualRRArithmeticTensorFibreEquiv) C σ q I Q hI hQ
-      d.coordinate eQ).trans
-      ((TensorProduct.congr d.coordinate ((TensorProduct.lid ℂ _).symm.trans
-        ((TensorProduct.congr d.coordinate.symm (LinearEquiv.refl ℂ _)).trans b))).trans
+      (dCoord d) eQ).trans
+      ((TensorProduct.congr (dCoord d) ((TensorProduct.lid ℂ _).symm.trans
+        ((TensorProduct.congr (dCoord d).symm (LinearEquiv.refl ℂ _)).trans b))).trans
           (TensorProduct.lid ℂ ℂ)) = _
     rw [hforced]
-    simp only [b, invTensor% actualRRPrimePointEvaluation,
-      LinearEquiv.trans_assoc, LinearEquiv.self_trans_symm, LinearEquiv.trans_refl,
-      actualRRDatumPullback, invDatum% actualRRUnitPointGreenDatum,
-      Functor.mapIso_trans, Category.assoc]
-  · change d.coefficient * d.coefficient⁻¹ = 1
-    exact mul_inv_cancel₀ (ne_of_gt d.coefficient_pos)
+    simp only [b, (invTensor% actualRRPrimePointEvaluation.eq_1),
+      actualRRDatumPullback, (invDatum% actualRRUnitPointGreenDatum.eq_1),
+      Functor.mapIso_trans]
+    rw [actualRRTransSymmTrans_cancel']
+    simp only [Iso.trans_assoc]
+    rfl
+  · change (dCoeff d) * (dCoeff d)⁻¹ = 1
+    exact mul_inv_cancel₀ (ne_of_gt (dCoeffPos d))
 end ArithCoh.Faltings.RiemannRochConstruction

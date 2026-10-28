@@ -79,7 +79,8 @@ theorem actualRRHorizontalHeadUpperLine_rank (p : Prime) (positive : Bool)
     ((headLines% actualRRFiniteSheafList_locallyRankOne) C hregular hdim d ps)
   cases positive with
   | false => exact hM
-  | true => exact sheafTensor_locallyRankOne _ _
+  | true =>
+    exact sheafTensor_locallyRankOne _ _
       ((headLines% actualRRPrimePositive_locallyRankOne) C hregular hdim p) hM
 
 section Pointwise
@@ -125,7 +126,8 @@ def actualRRHorizontalHeadUpperCore (p : Prime) (positive : Bool)
       (complexLine C σ (actualRRHorizontalHeadUpperLine C hregular hdim p positive d ps n))
       q.val) := by
   cases positive with
-  | false => exact actualRRPrimePowerTailPointCore C hregular hdim σ hSmooth P A hConnected
+  | false =>
+    exact actualRRPrimePowerTailPointCore C hregular hdim σ hSmooth P A hConnected
       p false n d ps q
   | true =>
       let Q := (headLines% actualRRPrimePositive) C hregular hdim p
@@ -140,22 +142,73 @@ def actualRRHorizontalHeadUpperCore (p : Prime) (positive : Bool)
         (actualRRPrimePowerTailPointCore C hregular hdim σ hSmooth P A hConnected
           p true (n + 1) d ps q) 1 zero_lt_one
 
+/-- The positive branch of the actual computed norm above the insertion row. -/
+def actualRRHorizontalHeadUpperPacketTrue (p : Prime) (hp : (C.f p.1).asIdeal = ⊥)
+    (d : Prime →₀ ℤ) (ps : List Prime) (n : ℕ) :
+    (headNorm% actualRRNormPacket) C σ (complexLine C σ
+      (actualRRHorizontalHeadUpperLine C hregular hdim p true d ps n)) :=
+  (headNorm% actualRRHorizontalPositiveNorm) C σ hSmooth P A hConnected
+    hregular hdim p hp (sheafTensor (Pow[p,true,n]) (Tail[d,ps]))
+    (sheafTensor_locallyRankOne _ _
+      ((headLines% actualRRPrimePower_locallyRankOne) C hregular hdim p true n)
+      ((headLines% actualRRFiniteSheafList_locallyRankOne) C hregular hdim d ps))
+    (actualRRHorizontalHeadUpperCore C hregular hdim σ hSmooth P A hConnected p true d ps n)
+    (actualRRHorizontalPowerTailPacket C hregular hdim σ hSmooth P A hConnected
+      ν0 hν0Hom hν0Pos p hp true d ps n)
+
 /-- The actual computed norm above the original insertion row. -/
 def actualRRHorizontalHeadUpperPacket (p : Prime) (hp : (C.f p.1).asIdeal = ⊥)
     (positive : Bool) (d : Prime →₀ ℤ) (ps : List Prime) (n : ℕ) :
     (headNorm% actualRRNormPacket) C σ (complexLine C σ
-      (actualRRHorizontalHeadUpperLine C hregular hdim p positive d ps n)) := by
-  let M := sheafTensor (Pow[p,positive,n]) (Tail[d,ps])
-  let hM := sheafTensor_locallyRankOne _ _
-    ((headLines% actualRRPrimePower_locallyRankOne) C hregular hdim p positive n)
-    ((headLines% actualRRFiniteSheafList_locallyRankOne) C hregular hdim d ps)
-  let η := actualRRHorizontalPowerTailPacket C hregular hdim σ hSmooth P A hConnected
-    ν0 hν0Hom hν0Pos p hp positive d ps n
-  cases positive with
-  | false => exact η
-  | true => exact (headNorm% actualRRHorizontalPositiveNorm) C σ hSmooth P A hConnected
-      hregular hdim p hp M hM
-      (actualRRHorizontalHeadUpperCore C hregular hdim σ hSmooth P A hConnected p true d ps n) η
+      (actualRRHorizontalHeadUpperLine C hregular hdim p positive d ps n)) :=
+  match positive with
+  | false => actualRRHorizontalPowerTailPacket C hregular hdim σ hSmooth P A hConnected
+      ν0 hν0Hom hν0Pos p hp false d ps n
+  | true => actualRRHorizontalHeadUpperPacketTrue C hregular hdim σ hSmooth P A hConnected
+      ν0 hν0Hom hν0Pos p hp d ps n
+
+/-- The negative branch of the actual lower norm (actual κ-derived λ map). -/
+def actualRRHorizontalHeadLowerPacketFalse (p : Prime) (hp : (C.f p.1).asIdeal = ⊥)
+    (d : Prime →₀ ℤ) (ps : List Prime) (n : ℕ) :
+    (headNorm% actualRRNormPacket) C σ (complexLine C σ
+      (twistDown ((headLines% actualRRHorizontalCartier) C hregular hdim p hp).ι
+        (actualRRHorizontalHeadUpperLine C hregular hdim p false d ps n))) :=
+  let E := (headLines% actualRRHorizontalCartier) C hregular hdim p hp
+  letI : IsIntegral E.D := (headLines% actualRRPrimeClosure_isIntegral) C p
+  (headNorm% actualRRPullNorm) C σ
+    (arithmeticOriginalTwistDownOrderedPointLambdaEquiv C σ E
+      (sheafTensor (Pow[p,false,n]) (Tail[d,ps]))
+      (sheafTensor_locallyRankOne _ _
+        ((headLines% actualRRPrimePower_locallyRankOne) C hregular hdim p false n)
+        ((headLines% actualRRFiniteSheafList_locallyRankOne) C hregular hdim d ps)))
+    ((headNorm% actualRROrderedDownNorm) C σ hSmooth P A hConnected
+      (complexLine C σ (sheafTensor (Pow[p,false,n]) (Tail[d,ps])))
+      (complexLine_locallyRankOne C σ (sheafTensor (Pow[p,false,n]) (Tail[d,ps]))
+        (sheafTensor_locallyRankOne _ _
+          ((headLines% actualRRPrimePower_locallyRankOne) C hregular hdim p false n)
+          ((headLines% actualRRFiniteSheafList_locallyRankOne) C hregular hdim d ps)))
+      (actualRRHorizontalHeadUpperCore C hregular hdim σ hSmooth P A hConnected
+        p false d ps n)
+      (actualRRHorizontalPowerTailPacket C hregular hdim σ hSmooth P A hConnected
+        ν0 hν0Hom hν0Pos p hp false d ps n)
+      (primeHorizontalOrderedPoints C E σ)
+      ((headOrdered% primeHorizontalOrderedPoints_nodup) C E σ))
+
+/-- The positive branch of the actual lower norm (original cancellation). -/
+def actualRRHorizontalHeadLowerPacketTrue (p : Prime) (hp : (C.f p.1).asIdeal = ⊥)
+    (d : Prime →₀ ℤ) (ps : List Prime) (n : ℕ) :
+    (headNorm% actualRRNormPacket) C σ (complexLine C σ
+      (twistDown ((headLines% actualRRHorizontalCartier) C hregular hdim p hp).ι
+        (actualRRHorizontalHeadUpperLine C hregular hdim p true d ps n))) :=
+  (headNorm% actualRRPullNorm) C σ
+    (determinantEquiv (φ) ((PB).mapIso
+      ((headCancel% actualRRPositiveCancellation) C hregular hdim p
+        (sheafTensor (Pow[p,true,n]) (Tail[d,ps]))
+        (sheafTensor_locallyRankOne _ _
+          ((headLines% actualRRPrimePower_locallyRankOne) C hregular hdim p true n)
+          ((headLines% actualRRFiniteSheafList_locallyRankOne) C hregular hdim d ps)))))
+    (actualRRHorizontalPowerTailPacket C hregular hdim σ hSmooth P A hConnected
+      ν0 hν0Hom hν0Pos p hp true d ps n)
 
 /-- The actual lower norm, on the ORIGINAL twistDown member of the same row.
 Positive uses original cancellation; negative uses the actual κ-derived λ map.
@@ -164,45 +217,33 @@ def actualRRHorizontalHeadLowerPacket (p : Prime) (hp : (C.f p.1).asIdeal = ⊥)
     (positive : Bool) (d : Prime →₀ ℤ) (ps : List Prime) (n : ℕ) :
     (headNorm% actualRRNormPacket) C σ (complexLine C σ
       (twistDown ((headLines% actualRRHorizontalCartier) C hregular hdim p hp).ι
-        (actualRRHorizontalHeadUpperLine C hregular hdim p positive d ps n))) := by
-  let E := (headLines% actualRRHorizontalCartier) C hregular hdim p hp
-  letI : IsIntegral E.D := (headLines% actualRRPrimeClosure_isIntegral) C p
-  let M := sheafTensor (Pow[p,positive,n]) (Tail[d,ps])
-  let hM := sheafTensor_locallyRankOne _ _
-    ((headLines% actualRRPrimePower_locallyRankOne) C hregular hdim p positive n)
-    ((headLines% actualRRFiniteSheafList_locallyRankOne) C hregular hdim d ps)
-  let η := actualRRHorizontalPowerTailPacket C hregular hdim σ hSmooth P A hConnected
-    ν0 hν0Hom hν0Pos p hp positive d ps n
-  cases positive with
-  | false =>
-      let ηK := (headNorm% actualRROrderedDownNorm) C σ hSmooth P A hConnected
-        (complexLine C σ M) (complexLine_locallyRankOne C σ M hM)
-        (actualRRHorizontalHeadUpperCore C hregular hdim σ hSmooth P A hConnected p false d ps n)
-        η (primeHorizontalOrderedPoints C E σ)
-        ((headOrdered% primeHorizontalOrderedPoints_nodup) C E σ)
-      exact (headNorm% actualRRPullNorm) C σ
-        (arithmeticOriginalTwistDownOrderedPointLambdaEquiv C σ E M hM) ηK
-  | true =>
-      let J := (PB).mapIso ((headCancel% actualRRPositiveCancellation) C hregular hdim p M hM)
-      exact (headNorm% actualRRPullNorm) C σ (determinantEquiv (φ) J) η
+        (actualRRHorizontalHeadUpperLine C hregular hdim p positive d ps n))) :=
+  match positive with
+  | false => actualRRHorizontalHeadLowerPacketFalse C hregular hdim σ hSmooth P A hConnected
+      ν0 hν0Hom hν0Pos p hp d ps n
+  | true => actualRRHorizontalHeadLowerPacketTrue C hregular hdim σ hSmooth P A hConnected
+      ν0 hν0Hom hν0Pos p hp d ps n
 
 /-- The one common unit insertion. Its suffix metric is retained rather than
 replacing it with the bare unit direct-sum fibre norm. -/
 def actualRRHorizontalUnitLowerPacket (p : Prime) (hp : (C.f p.1).asIdeal = ⊥) :
     (headNorm% actualRRNormPacket) C σ (complexLine C σ
       (twistDown ((headLines% actualRRHorizontalCartier) C hregular hdim p hp).ι
-        (SheafOfModules.unit C.X.ringCatSheaf))) := by
+        (SheafOfModules.unit C.X.ringCatSheaf))) :=
   let E := (headLines% actualRRHorizontalCartier) C hregular hdim p hp
   letI : IsIntegral E.D := (headLines% actualRRPrimeClosure_isIntegral) C p
-  let U := SheafOfModules.unit C.X.ringCatSheaf
-  let hU := (headLines% actualRRUnit_locallyRankOne) C
-  let η : (headNorm% actualRRNormPacket) C σ (complexLine C σ U) := ⟨ν0, hν0Hom, hν0Pos⟩
-  let ηK := (headNorm% actualRROrderedDownNorm) C σ hSmooth P A hConnected
-    (complexLine C σ U) (complexLine_locallyRankOne C σ U hU)
-    (actualRRUnitGreenCore C σ) η (primeHorizontalOrderedPoints C E σ)
-    ((headOrdered% primeHorizontalOrderedPoints_nodup) C E σ)
-  exact (headNorm% actualRRPullNorm) C σ
-    (arithmeticOriginalTwistDownOrderedPointLambdaEquiv C σ E U hU) ηK
+  (headNorm% actualRRPullNorm) C σ
+    (arithmeticOriginalTwistDownOrderedPointLambdaEquiv C σ E
+      (SheafOfModules.unit C.X.ringCatSheaf) ((headLines% actualRRUnit_locallyRankOne) C))
+    ((headNorm% actualRROrderedDownNorm) C σ hSmooth P A hConnected
+      (complexLine C σ (SheafOfModules.unit C.X.ringCatSheaf))
+      (complexLine_locallyRankOne C σ (SheafOfModules.unit C.X.ringCatSheaf)
+        ((headLines% actualRRUnit_locallyRankOne) C))
+      (actualRRUnitGreenCore C σ)
+      (⟨ν0, hν0Hom, hν0Pos⟩ : (headNorm% actualRRNormPacket) C σ
+        (complexLine C σ (SheafOfModules.unit C.X.ringCatSheaf)))
+      (primeHorizontalOrderedPoints C E σ)
+      ((headOrdered% primeHorizontalOrderedPoints_nodup) C E σ))
 
 /-- The canonical numerator frame on the exact intermediate head carrier.
 This is the same original evaluation/Gram recipe as the actual-D restriction
@@ -228,6 +269,7 @@ def actualRRHorizontalHeadRestrictionFrameNorm
       (actualRRRestrictionPointEvaluation C E σ N j (b l))
   exact Real.sqrt (Matrix.det G).re
 
+set_option cleanup.letToHave false in
 /-- EXACT OPEN APPLICATION, not a supplied premise and not a proved theorem.
 The exterior square, scalar-extension row coordinates, ordered norm telescope,
 and canonical Q frame change must prove this equality on the actual data.
@@ -308,6 +350,7 @@ def actualRRHorizontalUnitHaar_readback
   originalPointNormHaarChi_insertion_normLine_finite C E U hU
     (fun w => (ηAU w).val) ν0 (fun w => (ηAU w).property.2) hν0Pos
 
+set_option maxHeartbeats 1000000 in
 /-- Exact relative head/unit readback after replacing BOTH retained Haar
 multipliers by the weighted norms of their own original three-row scalars.
 This is already a consequence of the existing arithmetic formulas. The

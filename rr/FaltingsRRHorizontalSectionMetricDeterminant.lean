@@ -16,6 +16,9 @@ open scoped Classical BigOperators TensorProduct
 local macro "sectionMetricLines%" n:ident : term =>
   return Lean.mkIdent (Lean.mkPrivateNameCore `FaltingsRRActualSignedDivisorLines
     (`ArithCoh.Faltings.RiemannRochConstruction ++ n.getId.eraseMacroScopes))
+local macro "sectionMetricDeg%" n:ident : term =>
+  return Lean.mkIdent (Lean.mkPrivateNameCore `FaltingsRRActualRestrictionDegree
+    (`ArithCoh.Faltings.RiemannRochConstruction ++ n.getId.eraseMacroScopes))
 local macro "sectionMetricGreen%" n:ident : term =>
   return Lean.mkIdent (Lean.mkPrivateNameCore `FaltingsRRActualFiniteSignedPointGreenNorm
     (`ArithCoh.Faltings.RiemannRochConstruction ++ n.getId.eraseMacroScopes))
@@ -38,28 +41,40 @@ local notation "pU" => originalSupportedUnitDetData C E
 local notation "pN" => originalSupportedCanonicalDetData C E Nq hNq
 local instance : IsIntegral (E).D := (sectionMetricLines% actualRRPrimeClosure_isIntegral) C p
 attribute [local instance] coordinateAlgebra
-local instance : Algebra K ℂ := σ.toAlgebra
-local instance : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
-local instance : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
-local instance : Field (primeHorizontalGenericField C E) := primeHorizontalGenericField_field C E
-local instance : FiniteDimensional K (primeHorizontalGenericField C E) := primeHorizontalGenericField_finite C E
-local instance : Algebra.IsSeparable K (primeHorizontalGenericField C E) := primeHorizontalGenericField_separable C E
+attribute [local instance] instFieldPrimeHorizontalGenericField_faltingsRRActualRestrictionGreenFrame
+  instFiniteDimensionalPrimeHorizontalGenericField_faltingsRRActualRestrictionGreenFrame
+  instIsSeparablePrimeHorizontalGenericField_faltingsRRActualRestrictionGreenFrame
 local notation "J" => primeHorizontalPointIndex K (primeHorizontalGenericField C E)
-local instance : Fintype J := Fintype.ofFinite _
 local instance : TopologicalSpace (ComplexRationalPoint C σ) := complexRationalPointTopology C σ
 variable (P : ComplexFibreFiniteFramePartition C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf))
   (A : ComplexFibreSmoothAreaDensity C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf))
   (hConnected : PreconnectedSpace (ComplexRationalPoint C σ))
 
+omit [NumberField K] in
+private theorem actualRRSectionMetricRow_generic {L : Type} {a b l : ℕ} (f : L ≃ Fin l)
+    (h1 : a = l) (h2 : b = l) (h3 : b = a) (i : Fin a) :
+    ((finCongr h1).trans f.symm) i = ((finCongr h2).trans f.symm) ((finCongr h3).symm i) := by
+  simp only [Equiv.trans_apply, finCongr_apply, finCongr_symm]
+  congr 1
+
+set_option maxHeartbeats 1000000 in
 /-- The retained canonical section determinant and the actual pointwise
 section norms give the SAME canonical frame norm product. Both arithmetic
 frames and both complex frame determinants are retained. -/
 theorem actualRRHorizontalPrimeSection_metric_determinant :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+    letI : Fintype J := Fintype.ofFinite _
     ‖σ (actualRRHorizontalPrimeSectionDeterminant C hregular hdim p q hp hpq)‖ *
       actualRRRestrictionCanonicalFrameNorm C E σ hregular hdim hSmooth P A hConnected Dq 0 =
     actualRRRestrictionUnitFrameNorm C E σ *
       ∏ j : J, ‖actualRRHorizontalPrimeSectionMetricScalar C hregular hdim p q hp σ
         hSmooth P A hConnected j‖ := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+  letI : Fintype J := Fintype.ofFinite _
   let r := finCongr (actualRRHorizontalPrimeSectionRank C hregular hdim p q hp hpq)
   let eN := actualRRRestrictionCanonicalPointIndexEquiv C hregular hdim E σ
     hSmooth P A hConnected Dq
@@ -73,37 +88,56 @@ theorem actualRRHorizontalPrimeSection_metric_determinant :
   let EU := actualRRRestrictionUnitMetricEvaluationEquiv C E σ
   let m : Fin (pN).rank → ℂ := fun i => actualRRHorizontalPrimeSectionMetricScalar
     C hregular hdim p q hp σ hSmooth P A hConnected (eN i)
-  have hrow (i : Fin (pN).rank) : eN i = eU (r.symm i) := by
-    apply (Fintype.equivFin J).injective
-    simp only [eN, eU, actualRRRestrictionCanonicalPointIndexEquiv,
-      actualRRRestrictionUnitPointIndexEquiv, Equiv.trans_apply,
-      Equiv.apply_symm_apply]
-    apply Fin.ext
+  have hrow (i : Fin (pN).rank) : eN i = eU (r.symm i) :=
+    actualRRSectionMetricRow_generic (Fintype.equivFin J) _ _ _ i
+  have hEN : ∀ x j, EN x j =
+      (sectionMetricGreen% ActualRRPointGreenDatum.coordinate)
+        ((sectionMetricGreen% actualRRFiniteSheafListPointGreenDatum) C hregular hdim σ hSmooth P A
+          hConnected Dq.1 Dq.1.support.toList (primeHorizontalOriginalPoint C E σ j))
+        (actualRRRestrictionPointEvaluation C E σ Nq j x) /
+      ((sectionMetricGreen% ActualRRPointGreenDatum.coefficient)
+        ((sectionMetricGreen% actualRRFiniteSheafListPointGreenDatum) C hregular hdim σ hSmooth P A
+          hConnected Dq.1 Dq.1.support.toList (primeHorizontalOriginalPoint C E σ j)) : ℂ) := by
+    intro x j
+    unfold EN actualRRRestrictionFiniteMetricEvaluationEquiv
+    rw [LinearEquiv.trans_apply, LinearEquiv.piCongrRight_apply,
+      actualRRRestrictionPointEvaluationEquiv_apply, LinearEquiv.trans_apply,
+      LinearEquiv.smulOfNeZero_apply, smul_eq_mul, div_eq_inv_mul]
+    rfl
+  have hEU : ∀ x j, EU x j =
+      (sectionMetricGreen% ActualRRPointGreenDatum.coordinate)
+        ((sectionMetricGreen% actualRRUnitPointGreenDatum) C σ (primeHorizontalOriginalPoint C E σ j))
+        (actualRRRestrictionPointEvaluation C E σ One j x) := by
+    intro x j
+    unfold EU actualRRRestrictionUnitMetricEvaluationEquiv
+    rw [LinearEquiv.trans_apply, LinearEquiv.piCongrRight_apply,
+      actualRRRestrictionPointEvaluationEquiv_apply]
+    rfl
+  have hbU : ∀ k, bU k = originalSupportedUnitPointBasis C E σ (r.symm k) := by
+    intro k
+    simp only [bU, actualRRHorizontalPrimeSectionUnitBasis, Basis.reindex_apply]
     rfl
   have hunit : LinearMap.toMatrix bU bRows EU.toLinearMap =
       Matrix.reindex r r (actualRRRestrictionUnitMetricMatrix C E σ) := by
     ext i k
-    simp only [bU, bRows, actualRRHorizontalPrimeSectionUnitBasis,
-      LinearMap.toMatrix_apply, Basis.repr_reindex_apply, Pi.basisFun_repr,
-      Equiv.symm_symm, Basis.reindex_apply, Matrix.reindex_apply,
-      actualRRRestrictionUnitMetricMatrix]
-    rw [hrow]
-    rfl
+    rw [LinearMap.toMatrix_apply, Basis.repr_reindex_apply,
+      Pi.basisFun_repr, Equiv.symm_symm, LinearEquiv.coe_coe]
+    rw [Matrix.reindex_apply, Matrix.submatrix_apply,
+      (sectionMetricDeg% actualRRRestrictionUnitMetricMatrix_apply), hEU, hbU]
+    exact congrArg (fun j => (sectionMetricGreen% ActualRRPointGreenDatum.coordinate)
+        ((sectionMetricGreen% actualRRUnitPointGreenDatum) C σ (primeHorizontalOriginalPoint C E σ j))
+        (actualRRRestrictionPointEvaluation C E σ One j
+          (originalSupportedUnitPointBasis C E σ (r.symm k)))) (hrow i)
   have hmatrix : LinearMap.toMatrix bU bRows (EN.toLinearMap.comp e.toLinearMap) =
       Matrix.diagonal m * LinearMap.toMatrix bU bRows EU.toLinearMap := by
     ext i k
-    rw [LinearMap.toMatrix_apply, Matrix.diagonal_mul]
-    simp only [bRows, Basis.repr_reindex_apply, Pi.basisFun_repr,
-      Equiv.symm_symm, LinearMap.comp_apply, LinearEquiv.coe_coe,
-      LinearMap.toMatrix_apply]
-    change EN (e (bU k)) (eN i) = m i * EU (bU k) (eN i)
-    simp only [EN, EU, actualRRRestrictionFiniteMetricEvaluationEquiv,
-      actualRRRestrictionUnitMetricEvaluationEquiv, LinearEquiv.trans_apply,
-      LinearEquiv.piCongrRight_apply, actualRRRestrictionPointEvaluationEquiv_apply,
-      LinearEquiv.smulOfNeZero_apply, smul_eq_mul]
-    rw [actualRRHorizontalPrimeSectionComplexEquiv_fibre]
-    simpa only [m, div_eq_mul_inv, mul_comm] using
-      actualRRHorizontalPrimeSectionMetricScalar_apply C hregular hdim p q hp σ
+    have hrep : ∀ x : J → ℂ, bRows.repr x i = x (eN i) := by
+      intro x
+      rw [Basis.repr_reindex_apply, Pi.basisFun_repr, Equiv.symm_symm]
+    rw [LinearMap.toMatrix_apply, Matrix.diagonal_mul, LinearMap.toMatrix_apply, hrep, hrep,
+      LinearMap.comp_apply, LinearEquiv.coe_coe, LinearEquiv.coe_coe, LinearEquiv.coe_coe]
+    rw [hEN, hEU, actualRRHorizontalPrimeSectionComplexEquiv_fibre]
+    exact actualRRHorizontalPrimeSectionMetricScalar_apply C hregular hdim p q hp σ
         hSmooth P A hConnected (eN i)
         (actualRRRestrictionPointEvaluation C E σ One (eN i) (bU k))
   have h := actualRRFrameDeterminant_precompose bU bN bRows e EN.toLinearMap
@@ -115,44 +149,65 @@ theorem actualRRHorizontalPrimeSection_metric_determinant :
   have hprod : (∏ i : Fin (pN).rank, ‖m i‖) =
       ∏ j : J, ‖actualRRHorizontalPrimeSectionMetricScalar C hregular hdim p q hp σ
         hSmooth P A hConnected j‖ :=
-    Equiv.prod_comp eN _
+    Equiv.prod_comp eN (fun j => ‖actualRRHorizontalPrimeSectionMetricScalar C hregular hdim p q hp σ
+        hSmooth P A hConnected j‖)
   rw [hprod] at h
-  rw [actualRRRestrictionCanonicalFrameNorm_eq_det,
-    actualRRRestrictionUnitFrameNorm_eq_det]
-  change ‖σ (actualRRHorizontalPrimeSectionDeterminant C hregular hdim p q hp hpq)‖ *
-      ‖(LinearMap.toMatrix bN bRows EN.toLinearMap).det‖ = _
-  simpa only [mul_comm] using h.symm
-
+  have hN : actualRRRestrictionCanonicalFrameNorm C E σ hregular hdim hSmooth P A hConnected Dq 0 =
+      ‖(LinearMap.toMatrix bN bRows EN.toLinearMap).det‖ := by
+    rw [actualRRRestrictionCanonicalFrameNorm_eq_det C hregular hdim E σ hSmooth P A hConnected Dq]
+    unfold actualRRRestrictionCanonicalMetricMatrix
+    dsimp only
+  rw [hN, actualRRRestrictionUnitFrameNorm_eq_det]
+  exact h.symm.trans (mul_comm _ _)
 
 /-- This scalar norm is exactly the existing constructed singleton fibre
 norm, by the original weighted Hermitian-core formula. -/
-theorem actualRRHorizontalPrimeSectionMetricScalar_norm (j : J) :
+theorem actualRRHorizontalPrimeSectionMetricScalar_norm
+    (j : (letI : Algebra K ℂ := σ.toAlgebra; J)) :
+    letI : Algebra K ℂ := σ.toAlgebra
     ‖actualRRHorizontalPrimeSectionMetricScalar C hregular hdim p q hp σ
       hSmooth P A hConnected j‖ =
     actualRRFiniteSheafListPointNorm C hregular hdim σ hSmooth P A hConnected
       Dq.1 Dq.1.support.toList (primeHorizontalOriginalPoint C E σ j)
       (actualRRHorizontalPrimeSectionFibreVector C hregular hdim p q hp σ j) := by
+  letI : Algebra K ℂ := σ.toAlgebra
   let x := primeHorizontalOriginalPoint C E σ j
   let d := (sectionMetricGreen% actualRRFiniteSheafListPointGreenDatum)
     C hregular hdim σ hSmooth P A hConnected Dq.1 Dq.1.support.toList x
   let v := actualRRHorizontalPrimeSectionFibreVector C hregular hdim p q hp σ j
   have h := geometricFibreWeightedHermitianCore_norm (complexLine C σ Nq) x.val
-    d.coordinate d.coefficient d.coefficient_pos v
+    ((sectionMetricGreen% ActualRRPointGreenDatum.coordinate) d)
+    ((sectionMetricGreen% ActualRRPointGreenDatum.coefficient) d)
+    ((sectionMetricGreen% ActualRRPointGreenDatum.coefficient_pos) d) v
   change actualRRFiniteSheafListPointNorm C hregular hdim σ hSmooth P A hConnected
-    Dq.1 Dq.1.support.toList x v = ‖d.coordinate v‖ / d.coefficient at h
+    Dq.1 Dq.1.support.toList x v =
+      ‖(sectionMetricGreen% ActualRRPointGreenDatum.coordinate) d v‖ /
+        (sectionMetricGreen% ActualRRPointGreenDatum.coefficient) d at h
   rw [h]
-  change ‖d.coordinate v / (d.coefficient : ℂ)‖ = ‖d.coordinate v‖ / d.coefficient
-  rw [norm_div, Complex.norm_real, Real.norm_eq_abs, abs_of_pos d.coefficient_pos]
+  change ‖(sectionMetricGreen% ActualRRPointGreenDatum.coordinate) d v /
+      ((sectionMetricGreen% ActualRRPointGreenDatum.coefficient) d : ℂ)‖ =
+    ‖(sectionMetricGreen% ActualRRPointGreenDatum.coordinate) d v‖ /
+      (sectionMetricGreen% ActualRRPointGreenDatum.coefficient) d
+  rw [norm_div, Complex.norm_real, Real.norm_eq_abs,
+    abs_of_pos ((sectionMetricGreen% ActualRRPointGreenDatum.coefficient_pos) d)]
 
 /-- Requested actual norm equation, now entirely on the already constructed
 Green fibre norms and the retained canonical numerator/unit frames. -/
 theorem actualRRHorizontalPrimeSection_metric_frame :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+    letI : Fintype J := Fintype.ofFinite _
     ‖σ (actualRRHorizontalPrimeSectionDeterminant C hregular hdim p q hp hpq)‖ *
       actualRRRestrictionCanonicalFrameNorm C E σ hregular hdim hSmooth P A hConnected Dq 0 =
     actualRRRestrictionUnitFrameNorm C E σ *
       ∏ j : J, actualRRFiniteSheafListPointNorm C hregular hdim σ hSmooth P A hConnected
         Dq.1 Dq.1.support.toList (primeHorizontalOriginalPoint C E σ j)
         (actualRRHorizontalPrimeSectionFibreVector C hregular hdim p q hp σ j) := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+  letI : Fintype J := Fintype.ofFinite _
   have h := actualRRHorizontalPrimeSection_metric_determinant C hregular hdim p q hp hpq σ
     hSmooth P A hConnected
   simpa only [actualRRHorizontalPrimeSectionMetricScalar_norm] using h

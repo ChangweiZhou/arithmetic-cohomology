@@ -68,14 +68,15 @@ theorem actualRRVerticalSignedStepNorm_hom (positive : Bool)
     actualRRVerticalSignedStepNorm C hregular hdim p hp N hN ν positive w (c • x) =
       ‖c‖ * actualRRVerticalSignedStepNorm C hregular hdim p hp N hN ν positive w x := by
   dsimp only [actualRRVerticalSignedStepNorm]
-  rw [map_smul, hν]
+  rw [LinearEquiv.map_smul, hν]
 
 include hνpos in
 theorem actualRRVerticalSignedStepNorm_pos (positive : Bool)
-    (w : InfinitePlace K) x (hx : x ≠ 0) :
+    (w : InfinitePlace K) x (hx0 : x ≠ 0) :
     0 < actualRRVerticalSignedStepNorm C hregular hdim p hp N hN ν positive w x :=
-  hνpos w _ ((LinearEquiv.map_ne_zero_iff _).mpr hx)
+  hνpos w _ ((LinearEquiv.map_ne_zero_iff _).mpr hx0)
 
+include hν hνpos in
 /-- Same actual native-row finite/cardinal/Euler application as the original
 fixed-tail theorem, with the suffix packet abstracted only for recursion. -/
 private theorem verticalNativePacket_increment :
@@ -107,6 +108,7 @@ private theorem verticalNativePacket_increment :
       Int.cast_natCast] using hlog
   exact hchi.trans (hlog'.trans (congrArg (fun t : ℝ => t * logNv) hdR))
 
+include hν hνpos in
 /-- Positive one-factor Haar increment on the exact fixed arithmetic tensor
 carrier, with independent native degree of that same upper line. -/
 theorem actualRRVerticalPositivePacket_increment :
@@ -141,6 +143,7 @@ theorem actualRRVerticalPositivePacket_increment :
   rw [actualRRNativeRestrictionDegree_iso C p hp Native M hNative hM J] at h
   exact h
 
+include hν hνpos in
 /-- The negative factor is the inverse of the SAME positive packet. Its norm
 square is the proved original evaluation/cancellation square, not an input. -/
 theorem actualRRVerticalNegativePacket_increment :
@@ -170,6 +173,7 @@ theorem actualRRVerticalNegativePacket_increment :
   rw [he, actualRRNativeRestrictionDegree_iso C p hp Q N hQ hN E] at h
   linarith
 
+include hν hνpos in
 /-- Both signs in the same scalar polynomial, for induction on the fixed
 natural power. The sign is literal Bool, not a recurrence assumption. -/
 theorem actualRRVerticalSignedPacket_increment (positive : Bool) :

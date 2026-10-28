@@ -33,20 +33,24 @@ local notation "φ" => baseHom f
 local notation "M" => iteratedKernel f N ss
 local notation "SQ" => actualRRSuffixSupportedFiltration C σ hSmooth N hN p ss
 local instance : IsProper f := complexFibreMap_isProper C σ
-local instance : SmoothOfRelativeDimension 1 f :=
-  complexFibreMap_smoothOfRelativeDimensionOne C σ hSmooth
-local instance : Subsingleton (HR φ (restrictQuot p.val M) 1) :=
-  pointQuotient_H1_subsingleton C σ p M (iteratedKernel_locallyRankOne f N hN ss)
 
 /-- Exactly the H0 row used by primeHorizontalSuffixImageNormStep. -/
 def actualRRSuffixH0Row :
     ExactRow ℂ (HR φ (restrictQuot p.val M) 0)
       (HR φ (cokernel (iteratedInclusion f N (p :: ss))) 0)
       (HR φ (cokernel (iteratedInclusion f N ss)) 0) :=
+  letI : SmoothOfRelativeDimension 1 f :=
+    complexFibreMap_smoothOfRelativeDimensionOne C σ hSmooth
+  letI : Subsingleton (HR φ (SQ).X₁ 1) :=
+    pointQuotient_H1_subsingleton C σ p M (iteratedKernel_locallyRankOne f N hN ss)
   PointPair.seqH0Row φ SQ (OriginalCokernel.supportedFiltration_shortExact
     ((suffixFirstExact%) C σ hSmooth N hN p ss)
     ((suffixSecondExact%) C σ N ss))
 local notation "R" => actualRRSuffixH0Row C σ hSmooth N hN p ss
+
+theorem actualRRSuffixH0Row_q_apply
+    (x : HR φ (cokernel (iteratedInclusion f N (p :: ss))) 0) :
+    (R).q x = cohomologyLinearMap φ (SQ).g 0 x := rfl
 variable (a : Module.Basis (Fin 1) ℂ (HR (baseHom (complexFibreMap C σ)) (restrictQuot p.val (iteratedKernel (complexFibreMap C σ) N ss)) 0))
   (b : Module.Basis (Fin ss.length) ℂ (HR (baseHom (complexFibreMap C σ)) (cokernel (iteratedInclusion (complexFibreMap C σ) N ss)) 0))
   (c₀ : GeometricComplexPointFibre N p.val →ₗ[ℂ] ℂ)
@@ -92,19 +96,18 @@ theorem actualRRSuffixAdaptedEvaluationMatrix_blocks :
   · change c i (actualRRSuffixPointEvaluation C σ N (p :: ss) ss[i.val]
       (List.mem_cons_of_mem p (List.getElem_mem i.isLt))
         (ab (finSumFinEquiv (.inl j)))) = 0
-    rw [finSumFinEquiv_apply_left, rowAdaptedBasis_left,
-      actualRRSuffixFiltration_first_tail_evaluation C σ hSmooth N hN p ss
-        ss[i.val] (List.getElem_mem i.isLt), map_zero]
+    rw [finSumFinEquiv_apply_left, rowAdaptedBasis_left]
+    exact (congrArg (c i) (actualRRSuffixFiltration_first_tail_evaluation C σ hSmooth N hN p ss
+        ss[i.val] (List.getElem_mem i.isLt) (a j))).trans (map_zero _)
   · change c i (actualRRSuffixPointEvaluation C σ N (p :: ss) ss[i.val]
       (List.mem_cons_of_mem p (List.getElem_mem i.isLt))
         (ab (finSumFinEquiv (.inr j)))) = _
-    rw [finSumFinEquiv_apply_right, rowAdaptedBasis_right,
-      ← actualRRSuffixFiltration_second_tail_evaluation C σ hSmooth N hN p ss
-        ss[i.val] (List.getElem_mem i.isLt)]
     have hs : (R).q (s.1 (b j)) = b j := LinearMap.congr_fun s.2 (b j)
-    change c i (actualRRSuffixPointEvaluation C σ N ss ss[i.val]
-      (List.getElem_mem i.isLt) ((R).q (s.1 (b j)))) = _
-    rw [hs]
+    rw [actualRRSuffixH0Row_q_apply] at hs
+    rw [finSumFinEquiv_apply_right, rowAdaptedBasis_right, Matrix.fromBlocks_apply₂₂,
+      ← actualRRSuffixFiltration_second_tail_evaluation C σ hSmooth N hN p ss
+        ss[i.val] (List.getElem_mem i.isLt), hs]
+    unfold actualRRSuffixTailEvaluationMatrix
     rfl
 
 /-- Exact determinant norm product. In particular, no head coordinate of a
@@ -128,5 +131,11 @@ theorem actualRRSuffixRowExterior_topDetVector :
     letI : FiniteDimensional ℂ (HR φ (cokernel (iteratedInclusion f N (p :: ss))) 0) :=
       (ab).finiteDimensional_of_finite
     rowExterior R (topDetVector a ⊗ₜ[ℂ] topDetVector b) = topDetVector ab := by
+  letI : FiniteDimensional ℂ (HR φ (restrictQuot p.val M) 0) :=
+    a.finiteDimensional_of_finite
+  letI : FiniteDimensional ℂ (HR φ (cokernel (iteratedInclusion f N ss)) 0) :=
+    b.finiteDimensional_of_finite
+  letI : FiniteDimensional ℂ (HR φ (cokernel (iteratedInclusion f N (p :: ss))) 0) :=
+    (ab).finiteDimensional_of_finite
   exact rowExterior_topDetVector R a b s
 end ArithCoh.Faltings.RiemannRochConstruction
