@@ -146,6 +146,32 @@ They are to be proved on this branch from the algebraic isomorphism supplied by 
 
 Faltings' results stay named inputs of the Jorgenson deductions here.
 
+## Interface for the Faltings branch
+
+These are the Faltings inputs consumed on this branch. All are over ℂ for a compact connected
+Riemann surface X of genus g. Values are logarithms of squared norms (metrics).
+
+1. **Thm 1.2** (`ForwardJorgensonTheorem12.lean`, `structure MumfordNormData`), fields:
+   - `eq_1_7`: Moret-Bailly Théorème 2.9.
+     log‖α‖²_Fal = −(g/2) log 2π + δ/8 + log‖M(α)‖²_Fal.
+   - `eq_1_8`: log‖M(α)‖²_Fal = −(log‖Υ‖²_Fal)/2.
+   - `eq_1_9`: log‖α‖²_Fal = −log‖θ‖²(0,Ω), with ‖θ‖² = (det Im Ω)^{1/2}|θ|².
+   - `eq_1_10`: log‖Υ‖²_Fal = δ/4 + log|β|².
+2. **§7** (`ForwardJorgensonSection7.lean`):
+   - `theorem_7_3`: needs (7.13) from [J1] and Faltings' δ definition (7.8), as the equation
+     `2 log 2π + c + δ/4 + logThetaSP = R`.
+   - `theorem_7_4`: needs h_F = C + h_Q, from equal Chern forms of the Faltings and Quillen
+     metrics on O(−Θ), and the normalization (7.6).
+   - `summary_theorem_7_3`: needs h_F = δ/4 + h_Θ, which is (7.8).
+3. **Genus one** (`ForwardGenusOneWentworthConsistency.lean`): `faltingsDeltaGenusOne` is Faltings'
+   explicit δ for elliptic curves.
+4. **Already on this branch:**
+   - the Arakelov Green function in Lang's normalization, with uniqueness and the metrics (7.2)
+     and (7.3) (`ForwardArakelovGreen.lean`);
+   - the genus-g Riemann theta and Jorgenson's ‖θ‖² (`ForwardRiemannThetaDegeneration.lean`).
+
+   The Faltings branch can reuse these, or tell us its own names so we can switch to them.
+
 ## Cited inputs to discharge
 
 1. Seeley small-time asymptotics and the Polyakov formula (Prop 1.1).
