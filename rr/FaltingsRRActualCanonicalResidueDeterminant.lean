@@ -1,10 +1,18 @@
-import FaltingsRRActualCanonicalResidueEvaluation
-import FaltingsRRActualAdjunctionComplexScalar
+import FaltingsRRActualCanonicalResidueFrame
+import FaltingsRRActualAdjunctionUnitCoordinates
+import FaltingsRRActualUnitOrderedGreenFactor
+import FaltingsRRActualRestrictionGreenFrame
+import FaltingsPrimeHorizontalOrderedKernel
 
-/-! PRIVATE INCOMPLETE SOURCE CONSUMER, UNCOMPILED.
-The imported original complex adjunction scalar producer is NOT yet written.
-This file records the literal final norm application, but does not supply or
-assume that missing equality. It is not a completed adjunction proof. -/
+/-! THE CUT POINT OF THE FIRST MILESTONE.
+
+`actualRRAdjunctionCanonicalScalar_metric` (the archimedean half of the
+metrized arithmetic adjunction at the complex points of a horizontal prime) is
+left as the single named `sorry` of the Faltings–Riemann–Roch milestone. Its
+intended proof (kept below in a comment) goes through the archimedean Serre /
+residue-determinant cluster `FaltingsRRActualCanonicalResidueEvaluation` and
+`FaltingsRRActualAdjunctionComplexScalar`, whose drafts are not yet complete.
+The statement keeps its full hypotheses, including `hcanonical`. -/
 noncomputable section
 set_option quotPrecheck false
 set_option autoImplicit false
@@ -95,10 +103,12 @@ theorem actualRRAdjunctionCanonicalScalar_metric :
       actualRRHorizontalCanonicalResidueFrameNorm C hregular hdim hSmooth
         w (P w) (A w) (hConnected w) p hp omega_rel eOmega *
       actualRRRestrictionUnitFrameNorm C₀ E w.embedding := by
-  rw [actualRRAdjunctionCanonicalScalar_residueDet C hregular hdim hSmooth
-    P A hConnected omega_rel eOmega hcanonical w p hp,
-    actualRRHorizontalCanonicalResidueFrameNorm_eq_residueDet C hregular hdim hSmooth
-      P A hConnected omega_rel eOmega hcanonical w p hp]
-  ring
+  -- Intended proof, via the archimedean residue-determinant cluster:
+  --   rw [actualRRAdjunctionCanonicalScalar_residueDet C hregular hdim hSmooth
+  --     P A hConnected omega_rel eOmega hcanonical w p hp,
+  --     actualRRHorizontalCanonicalResidueFrameNorm_eq_residueDet C hregular hdim hSmooth
+  --       P A hConnected omega_rel eOmega hcanonical w p hp]
+  --   ring
+  sorry
 
 end ArithCoh.Faltings.RiemannRochConstruction
