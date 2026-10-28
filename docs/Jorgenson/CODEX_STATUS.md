@@ -937,3 +937,39 @@ or new resource-limit increases are part of this packet.
 Fourier completeness and the assembled full cylinder operator, global plumbing spin
 structure, and model spin heat kernels. The noncompact radial resolvent is not asserted
 compact. D2-D6 and all remaining inherited Jorgenson analytic obligations remain active.
+
+## Self-adjoint radial spin Laplacian; unconditional derivative atlas (2026-10-28)
+
+The genuine radial resolvent has proved dense range. Its graph parametrization (Rf,f−Rf)
+constructs the unbounded Laplacian and its actual domain. Symmetry and both adjoint-domain
+inclusions prove `closedRadialLaplacian_isSelfAdjoint` and closedness, with no essential
+self-adjointness assumption. Both directions of its domain/action identification with the
+geometric closed A*A are proved. Nonnegative energy holds on its full domain, and original
+compact smooth tests have exactly the previously derived signed-potential expression and
+Hermitian first-order energy pairing.
+
+All five new producers freshly compiled; all **30** new/selected-consumer ordinary axiom
+reports and the source gate passed, with all twenty-eight prior source/config-pinned
+receipts matching. See `verification/jorgenson-degeneration-spin-selfadjoint-20261028/receipt.json`
+and `Verification/JorgensonDegenerationSpinSelfAdjointAudit.lean`. Fourier completeness,
+assembly of the full cylinder operator, spin heat kernels, D4/D5 and actual all-genus
+D6 families remain open. The remaining full inherited analytic obligations are unchanged
+except for the derivative-atlas gate below.
+
+The collaborator's nondegeneracy packet was integrated and published as `c084126a6`:
+13 producers and 18 standard-axiom reports; the entire 354-owner RequestProject import
+closure and all three configuration files match the collaborator's checked sources.
+The sole opened namespace in that audit was resolved for validator comparison, with no
+source/log modification. Integration receipt:
+`verification/jorgenson-omegaadj-nondegeneracy-integration-20261028/receipt.json`.
+
+The clean unconditional actual derivative-atlas packet is integrated as `10f8ce229`:
+`omegaAdjDerivativeFrameAtlas C σ hSmooth` constructs the `DerivativeFrameAtlas` for
+`omegaAdj C` from the original LCI curve, complex embedding and smoothness alone. Actual
+nondegeneracy, chart existence and exact normalized transitions are derived. All six
+new producers, 29 fully qualified standard-axiom reports and exported dependent chart
+types are clean; the full 365-owner import closure and three configurations match.
+No tainted earlier atlas draft was accepted. Integration receipt:
+`verification/jorgenson-omegaadj-atlas-integration-20261028/receipt.json`.
+The global scheme-sheaf omegaAdj–Kähler isomorphism/gluing remains separate with the
+Mumford/DRR collaborator; it is not a conclusion of this chart-level packet.

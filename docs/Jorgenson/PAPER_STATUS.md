@@ -197,8 +197,11 @@ Open, in priority order:
    - the chart intertwining identity;
    - domain membership.
 2. **`curv`/`lap`/`lineLog`**: these need the Laplacian chain rule Δ(g∘T) = |T′|²(Δg)∘T.
-3. **`DerivativeFrameAtlas` / ω ≅ Kähler**: being built by `codex/mumford-branch`, which will
-   deliver files for `RequestProject/Jorgenson/OmegaAdjKaehler/`.
+3. **`DerivativeFrameAtlas`**: the unconditional actual producer is now checked and integrated
+   as `10f8ce229`: `OmegaAdjKaehler.omegaAdjDerivativeFrameAtlas C σ hSmooth`, from the original
+   LCI curve and smoothness alone. Six producers, 29 standard-axiom reports and clean exported
+   dependent chart types; see `CODEX_STATUS.md` and the atlas integration receipt. The global
+   scheme-sheaf ω ≅ Kähler gluing remains separate with the Mumford/DRR collaborator.
 4. **§11 metric independence with the spectral norm** (`ForwardDeligneMetricIndependence*`,
    `deligne_11_2_actual`):
    - Φ is invariant under both kinds of metric change.
@@ -209,7 +212,10 @@ Open, in priority order:
    split of the pairing, the transition rule of chart δ² forms, and a family base.
 6. **Remaining D3 work**: the heat equation for K_h, and the spinor kernel. Check the shape of
    (4.14) against the paper.
-7. **Codex**: D1b (Fay → `OneNodePeriods`), D2, D4, D5, D6.
+7. **Degeneration**: actual cycle-integral `OneNodePeriods` and the genuine self-adjoint
+   radial spin Laplacian are now checked (see `CODEX_STATUS.md`). Still open: canonical
+   topological genus/symplectic marking, full cylinder assembly/Fourier completeness, D3
+   spin kernels, D4 gluing, D5 cusp theory and D6 all-genus actual family inhabitants.
 
 ## Inputs handled on other branches
 

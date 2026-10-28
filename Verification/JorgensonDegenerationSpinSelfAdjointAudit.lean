@@ -1,0 +1,36 @@
+import RequestProject.Jorgenson.Degeneration.SpinRadialResolventRange
+import RequestProject.Jorgenson.Degeneration.SpinRadialLaplacianDomain
+import RequestProject.Jorgenson.Degeneration.SpinRadialSelfAdjoint
+import RequestProject.Jorgenson.Degeneration.SpinRadialLaplacianIdentification
+import RequestProject.Jorgenson.Degeneration.SpinRadialLaplacianCore
+
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.weakResolvent_denseRange
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.laplacianParametrization
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.laplacianRelation
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.laplacianRelation_zero
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.closedRadialLaplacian
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.closedRadialLaplacian_graph
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.closedRadialLaplacian_forcing
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.laplacian_resolvent_mem_graph
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.resolvent_mem_laplacianDomain
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.closedRadialLaplacian_onResolvent
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.mem_laplacianDomain_iff
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.closedRadialLaplacian_denseDomain
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.closedRadialLaplacian_formalAdjoint
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.adjoint_radialLaplacian_resolvent
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.adjoint_radialLaplacian_mem_domain
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.adjoint_radialLaplacian_eq
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.closedRadialLaplacian_isSelfAdjoint
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.closedRadialLaplacian_isClosed
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.closedRadialLaplacian_factorization
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.factor_composite_mem_laplacianDomain
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.mem_laplacianDomain_iff_composite
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.closedRadialLaplacian_energy
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.closedRadialLaplacian_nonnegative
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.testL2_mem_laplacianDomain
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.closedRadialLaplacian_onTest
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.closedRadialLaplacian_core_pair
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.closedRadialLaplacian_core_energy
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.fermiSpinEnergy_radialFactor
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.testAdjoint_testFactor_apply
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.weakLaplacian_solution
