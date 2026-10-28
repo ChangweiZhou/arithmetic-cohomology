@@ -24,6 +24,7 @@ open ArithCoh.Archimedean.ComplexFibreExtendedConormal
 open ArithCoh.Archimedean.ComplexFibreOriginalPrincipalAdjunction
 open ArithCoh.Archimedean.CommonRefinedAdjunctionSections
 open ArithCoh.Archimedean.ComplexPointInsertion
+open ArithCoh.Archimedean.ComplexFibreNormalizedNestedAdjunction
 open scoped Classical TensorProduct
 local macro "greenResidueLines%" n:ident : term =>
   return Lean.mkIdent (Lean.mkPrivateNameCore `FaltingsRRActualSignedDivisorLines
@@ -459,7 +460,9 @@ variable (k : C.regularImmersion.ι)
       (hConnected := hConnected))).1))
   (hRange : W ≤ (refinedChartMap (C.toProjectiveFlatRelativeCurve) w.embedding i
     (principalRestriction C w.embedding i a ≫ localizationMap C w.embedding i a r)).opensRange)
-  (hqW : Set.range (q[j]).val ⊆ (W : Set (complexFibre (C.toProjectiveFlatRelativeCurve) w.embedding)))
+  (hqW : Set.range ((greenResidueOrdered% actualRRHorizontalOrderedPoint)
+    (C.toProjectiveFlatRelativeCurve) hregular hdim p hp w.embedding j).val ⊆
+      (W : Set (complexFibre (C.toProjectiveFlatRelativeCurve) w.embedding)))
 local instance : Algebra ℂ (ComplexFibreOpenSectionRing C₀ w.embedding W) :=
   affineSectionAlgebra (complexFibreMap C₀ w.embedding) W
 

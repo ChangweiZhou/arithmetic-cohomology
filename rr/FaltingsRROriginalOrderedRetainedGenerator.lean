@@ -323,6 +323,40 @@ private theorem retainedSquare_back {P Q P' Q' X' : Type*}
   simp only [LinearEquiv.trans_apply, TensorProduct.congr_tmul, hT, hP, hQ, hG] at h
   exact h
 
+/-- The ordered-support naturality square, evaluated backwards, in a fully
+generic cokernel/kernel sequence situation with the middle map the identity. -/
+private theorem retainedOrderedSquare {X : Scheme.{0}}
+    [HasExt.{0} (CategoryTheory.Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{0})]
+    (φ' : ℂ →+* Γ(X, ⊤)) {A₀ M₀ B₀ : X.Modules} (f₀ : A₀ ⟶ M₀) (g₀ : M₀ ⟶ B₀)
+    (s₀ : ShortComplex.cokernelSequence f₀ ≅ ShortComplex.kernelSequence g₀)
+    (h₂ : s₀.hom.τ₂ = 𝟙 M₀)
+    (hT : (ShortComplex.cokernelSequence f₀).ShortExact)
+    (hS : (ShortComplex.kernelSequence g₀).ShortExact)
+    [FiniteDimensional ℂ (HR φ' (ShortComplex.cokernelSequence f₀).X₁ 0)]
+    [FiniteDimensional ℂ (HR φ' (ShortComplex.cokernelSequence f₀).X₁ 1)]
+    [FiniteDimensional ℂ (HR φ' (ShortComplex.cokernelSequence f₀).X₂ 0)]
+    [FiniteDimensional ℂ (HR φ' (ShortComplex.cokernelSequence f₀).X₂ 1)]
+    [FiniteDimensional ℂ (HR φ' (ShortComplex.cokernelSequence f₀).X₃ 0)]
+    [Subsingleton (HR φ' (ShortComplex.cokernelSequence f₀).X₃ 1)]
+    [FiniteDimensional ℂ (HR φ' (ShortComplex.kernelSequence g₀).X₁ 0)]
+    [FiniteDimensional ℂ (HR φ' (ShortComplex.kernelSequence g₀).X₁ 1)]
+    [FiniteDimensional ℂ (HR φ' (ShortComplex.kernelSequence g₀).X₂ 0)]
+    [FiniteDimensional ℂ (HR φ' (ShortComplex.kernelSequence g₀).X₂ 1)]
+    [FiniteDimensional ℂ (HR φ' (ShortComplex.kernelSequence g₀).X₃ 0)]
+    [Subsingleton (HR φ' (ShortComplex.kernelSequence g₀).X₃ 1)]
+    {z : ActualSwapCohomology.cohomologyLine φ' (ShortComplex.cokernelSequence f₀).X₁}
+    {v : TopExterior (HR φ' (ShortComplex.cokernelSequence f₀).X₃ 0)}
+    {a' : ActualSwapCohomology.cohomologyLine φ' (ShortComplex.kernelSequence g₀).X₁}
+    {b' : TopExterior (HR φ' (ShortComplex.kernelSequence g₀).X₃ 0)}
+    {r : ActualSwapCohomology.cohomologyLine φ' M₀}
+    (hz : ActualSwapCohomology.determinantEquiv φ' (ShortComplex.π₁.mapIso s₀) z = a')
+    (hv : topExteriorTransport
+      (ActualSwapCohomology.cohomologyEquiv φ' (ShortComplex.π₃.mapIso s₀) 0) v = b')
+    (hgeo : sequenceImageInsertion φ' (ShortComplex.kernelSequence g₀) hS (a' ⊗ₜ[ℂ] b') = r) :
+    sequenceImageInsertion φ' (ShortComplex.cokernelSequence f₀) hT (z ⊗ₜ[ℂ] v) = r :=
+  retainedSquare_back _ _ _ _ _ (sequenceImageInsertion_naturality φ' _ hT _ hS s₀)
+    (fun y => retainedDeterminantEquiv_id φ' (ShortComplex.π₂.mapIso s₀) h₂ y) hz hv hgeo
+
 set_option maxHeartbeats 1000000 in
 /-- The first actual square, evaluated on the retained arithmetic frames. -/
 theorem arithmeticOriginalGeometricInsertion_retainedGenerator
@@ -397,6 +431,7 @@ theorem arithmeticOriginalGeometricInsertion_retainedGenerator
   · exact arithmeticOriginalQuotientH0_retained C σ E N hN
 
 variable [IsIntegral E.D]
+attribute [local irreducible] primeHorizontalOrderedPoints
 local notation "ss" => primeHorizontalOrderedPoints C E σ
 local notation "T" => ShortComplex.cokernelSequence (iteratedInclusion (complexFibreMap C σ) M ss)
 local notation "s" => primeHorizontalOrderedSequenceIso C E σ M hM
@@ -475,12 +510,48 @@ theorem arithmeticOriginalOrderedInsertion_retainedGenerator
   letI : Algebra K ℂ := σ.toAlgebra
   letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
   letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+  letI : Epi ((Scheme.Modules.pullbackPushforwardAdjunction q).unit.app M) :=
+    closedImmersion_unit_epi q M hM
+  letI : FiniteDimensional ℂ (HR φ (complexLine C σ A) 0) :=
+    complexFibre_line_cohomology_finite C σ _ (complexLine_locallyRankOne C σ A hA) 0
+  letI : FiniteDimensional ℂ (HR φ (complexLine C σ A) 1) :=
+    complexFibre_line_cohomology_finite C σ _ (complexLine_locallyRankOne C σ A hA) 1
+  letI : FiniteDimensional ℂ (HR φ (S).X₁ 0) :=
+    FiniteDimensional.of_injective
+      (LinearEquiv.ofBijective (cohomologyLinearMap φ (arithmeticOriginalKernelSheafMap C σ E N) 0)
+        (arithmeticOriginalKernelCohomology_bijective C σ E N hN).1).symm.toLinearMap
+      (LinearEquiv.ofBijective (cohomologyLinearMap φ (arithmeticOriginalKernelSheafMap C σ E N) 0)
+        (arithmeticOriginalKernelCohomology_bijective C σ E N hN).1).symm.injective
+  letI : FiniteDimensional ℂ (HR φ (S).X₁ 1) :=
+    FiniteDimensional.of_injective
+      (LinearEquiv.ofBijective (cohomologyLinearMap φ (arithmeticOriginalKernelSheafMap C σ E N) 1)
+        (arithmeticOriginalKernelCohomology_bijective C σ E N hN).2).symm.toLinearMap
+      (LinearEquiv.ofBijective (cohomologyLinearMap φ (arithmeticOriginalKernelSheafMap C σ E N) 1)
+        (arithmeticOriginalKernelCohomology_bijective C σ E N hN).2).symm.injective
+  letI : FiniteDimensional ℂ (HR φ (S).X₂ 0) := complexFibre_line_cohomology_finite C σ M hM 0
+  letI : FiniteDimensional ℂ (HR φ (S).X₂ 1) := complexFibre_line_cohomology_finite C σ M hM 1
+  letI : Subsingleton (HR φ (S).X₃ 1) := arithmeticComplexQuotientH1_subsingleton C σ E N hN
+  letI : FiniteDimensional ℂ (HR φ (S).X₃ 0) :=
+    module_finite_of_exact (PointPair.seqG φ S 0)
+      (PointPair.seqδ φ S (kernelSequence_shortExact _))
+      (LinearMap.exact_iff.mp (PointPair.seqGδ_exact φ S (kernelSequence_shortExact _))).symm
+  letI : IsProper (complexFibreMap C σ) := complexFibreMap_isProper C σ
+  letI : SmoothOfRelativeDimension 1 (complexFibreMap C σ) :=
+    complexFibreMap_smoothOfRelativeDimensionOne C σ hSmooth
+  letI : FiniteDimensional ℂ (HR φ (T).X₁ 0) := complexFibre_line_cohomology_finite C σ _
+    (iteratedKernel_locallyRankOne (complexFibreMap C σ) M hM ss) 0
+  letI : FiniteDimensional ℂ (HR φ (T).X₁ 1) := complexFibre_line_cohomology_finite C σ _
+    (iteratedKernel_locallyRankOne (complexFibreMap C σ) M hM ss) 1
+  letI : FiniteDimensional ℂ (HR φ (T).X₂ 0) := complexFibre_line_cohomology_finite C σ M hM 0
+  letI : FiniteDimensional ℂ (HR φ (T).X₂ 1) := complexFibre_line_cohomology_finite C σ M hM 1
+  letI : FiniteDimensional ℂ (HR φ (T).X₃ 0) := actualRRSuffixQuotientH0Finite C σ hSmooth M hM ss
+  letI : Subsingleton (HR φ (T).X₃ 1) :=
+    ArithCoh.Archimedean.ThetaFamily.iteratedPointQuotientH1_subsingleton C σ hSmooth M hM ss
   have hgeo := arithmeticOriginalGeometricInsertion_retainedGenerator C σ E N hN hSmooth
-  have hnat := primeHorizontalOrderedImageInsertion_naturality C E σ hSmooth M hM
-  have hs2 : (ShortComplex.π₂.mapIso s).hom = 𝟙 M :=
-    primeHorizontalOrderedSequenceIso_middle C E σ M hM
-  have key := retainedSquare_back _ _ _ _ _ hnat
-    (fun y => retainedDeterminantEquiv_id φ _ hs2 y)
+  have key := retainedOrderedSquare φ (iteratedInclusion (complexFibreMap C σ) M ss)
+    ((Scheme.Modules.pullbackPushforwardAdjunction q).unit.app M) s
+    (primeHorizontalOrderedSequenceIso_middle C E σ M hM)
+    (OriginalCokernel.cokernelSequence_shortExact _) (kernelSequence_shortExact _)
     (arithmeticOriginalOrderedKernelLambda_cancel C σ E N hN _)
     ((arithmeticOriginalOrderedQuotientExteriorEquiv C σ E N hN).apply_symm_apply _) hgeo
   -- `key` is the goal up to unfolding `actualRRSuffixInsertion` to the same

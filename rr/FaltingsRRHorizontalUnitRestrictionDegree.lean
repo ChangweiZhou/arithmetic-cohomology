@@ -34,57 +34,35 @@ local instance : Subsingleton (HU ⧸ LinearMap.range (eU).toLinearMap) :=
   Submodule.Quotient.subsingleton_iff.mpr (LinearMap.range_eq_top.mpr (eU).surjective)
 
 private theorem actualRRUnitRestriction_rank :
-    letI : Algebra K ℂ := σ.toAlgebra
-    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
-    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     (pO).rank = (pU).rank := by
-  letI : Algebra K ℂ := σ.toAlgebra
-  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
-  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   have h := Fintype.card_congr (((pO).basis.map gU).indexEquiv (pU).basis)
   simpa only [Fintype.card_fin] using h
 private def actualRRUnitRestrictionDeterminant :
-    letI : Algebra K ℂ := σ.toAlgebra
-    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
-    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     K :=
-  letI : Algebra K ℂ := σ.toAlgebra
-  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
-  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
- 
   determinantScalar ((pO).basis.reindex (finCongr (actualRRUnitRestriction_rank C E))) (pU).basis gU
 private theorem actualRRUnitRestrictionDeterminant_ne_zero :
-    letI : Algebra K ℂ := σ.toAlgebra
-    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
-    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     actualRRUnitRestrictionDeterminant C E ≠ 0 :=
-  letI : Algebra K ℂ := σ.toAlgebra
-  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
-  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   determinantScalar_ne_zero _ _ _
 
 private theorem actualRRUnitRestriction_finite :
-    letI : Algebra K ℂ := σ.toAlgebra
-    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
-    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     -Real.log (ActualBoundaryFlag.latticeNorm (originalSupportedNormLineCanonicalLattice C E O hO)) =
       ∑ w : InfinitePlace K, (w.mult : ℝ) * Real.log (w (actualRRUnitRestrictionDeterminant C E)) := by
-  letI : Algebra K ℂ := σ.toAlgebra
-  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
-  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   let b := (pO).basis.reindex (finCongr (actualRRUnitRestriction_rank C E))
   have hb : (IntegralDeterminantData.ofBasis (𝓞 K) K HO b).lattice = (pO).lattice := by
     apply Units.ext
-    rw [(IntegralDeterminantData.ofBasis (𝓞 K) K HO b).lattice_eq, detIdeal_reindex, ← (pO).lattice_eq]
+    rw [(IntegralDeterminantData.ofBasis (𝓞 K) K HO b).lattice_eq]
+    exact (detIdeal_reindex (pO).basis _ _).trans (pO).lattice_eq.symm
   have h := originalActualMap_card_times_norm b (pU).basis (eU).toLinearMap (eU).injective
-  have hg : originalFiniteCokernelGenericEquiv (eU).toLinearMap (eU).injective = gU := by
-    ext x
-    rfl
   have hc : Nat.card (HU ⧸ LinearMap.range (eU).toLinearMap) = 1 :=
     Nat.card_eq_one_iff_unique.mpr ⟨inferInstance, inferInstance⟩
-  rw [hg, hb, ActualBoundaryFlag.ofBasis_lattice_eq HU pU, hc, Nat.cast_one, one_mul] at h
+  rw [hb, ActualBoundaryFlag.ofBasis_lattice_eq HU pU, hc, Nat.cast_one, one_mul] at h
   have hd (w : InfinitePlace K) : w (actualRRUnitRestrictionDeterminant C E) ≠ 0 :=
-    map_ne_zero (actualRRUnitRestrictionDeterminant_ne_zero C E)
+    (w.pos_iff.mpr (actualRRUnitRestrictionDeterminant_ne_zero C E)).ne'
+  have hdet : determinantScalar b (pU).basis
+      (originalFiniteCokernelGenericEquiv (eU).toLinearMap (eU).injective) =
+      actualRRUnitRestrictionDeterminant C E := rfl
+  dsimp only at h
+  rw [hdet] at h
   have hl := congrArg Real.log h
   rw [Real.log_prod (fun w _ => pow_ne_zero _ (hd w))] at hl
   simp only [ActualBoundaryFlag.latticeNorm_mul, ActualBoundaryFlag.latticeNorm_inv,
@@ -108,19 +86,23 @@ local instance : Fintype J := Fintype.ofFinite _
 local notation "dO" => (unitDatum% actualRRUnitPointGreenDatum) C σ
 local notation "bO" => originalSupportedCanonicalPointBasis C E O hO σ
 local notation "bU" => originalSupportedUnitPointBasis C E σ
+local notation "dCoord" => (unitDatum% ActualRRPointGreenDatum.coordinate)
+local notation "dCoeff" => (unitDatum% ActualRRPointGreenDatum.coefficient)
+local notation "dCoeffPos" => (unitDatum% ActualRRPointGreenDatum.coefficient_pos)
 
 /-- The unit scalar extension already includes the inverse pullback-unit map.
 Composing the SAME pullback-unit map therefore recovers the original numerator. -/
-theorem actualRRUnitRestriction_scalarExtension (x : ℂ ⊗[K] (K ⊗[𝓞 K] HO)) :
+theorem actualRRUnitRestriction_scalarExtension :
     letI : Algebra K ℂ := σ.toAlgebra
     letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
     letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
-    originalSupportedUnitPointScalarExtension C E σ
+    ∀ x : ℂ ⊗[K] (K ⊗[𝓞 K] HO), originalSupportedUnitPointScalarExtension C E σ
       (LinearEquiv.baseChange K ℂ _ _ gU x) =
     originalSupportedCanonicalPointScalarExtension C E O hO σ x := by
   letI : Algebra K ℂ := σ.toAlgebra
   letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
   letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+  intro x
   induction x using TensorProduct.induction_on with
   | zero => simp only [map_zero]
   | add x y hx hy => simpa only [map_add] using congrArg₂ (· + ·) hx hy
@@ -169,9 +151,9 @@ theorem actualRRDatumRestrictionFrameNorm_unit :
   letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
   letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   let r := finCongr (actualRRUnitRestriction_rank C E)
-  let c := fun j => (dO (primeHorizontalOriginalPoint C E σ j)).coordinate
-  let w := fun j => (dO (primeHorizontalOriginalPoint C E σ j)).coefficient
-  let hw := fun j => (dO (primeHorizontalOriginalPoint C E σ j)).coefficient_pos
+  let c := fun j => dCoord (dO (primeHorizontalOriginalPoint C E σ j))
+  let w := fun j => dCoeff (dO (primeHorizontalOriginalPoint C E σ j))
+  let hw := fun j => dCoeffPos (dO (primeHorizontalOriginalPoint C E σ j))
   let rowsO := (Pi.basisFun ℂ J).reindex (actualRRSupportFramePointIndex C E σ O hO c w hw).symm
   let rowsU := (Pi.basisFun ℂ J).reindex (actualRRRestrictionUnitPointIndexEquiv C E σ).symm
   have hr : rowsO.reindex r = rowsU := by
@@ -202,18 +184,12 @@ end Point
 /-- Unit degree zero is proved in the ORIGINAL canonical numerator and unit
 frames; no unit-lattice trivialization or normalization premise is used. -/
 theorem actualRRDatumRestrictionDegree_unit :
-    letI : Algebra K ℂ := σ.toAlgebra
-    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
-    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     actualRRDatumRestrictionDegree C E O hO
       (fun w => (unitDatum% actualRRUnitPointGreenDatum) C w.embedding) = 0 := by
-  letI : Algebra K ℂ := σ.toAlgebra
-  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
-  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   have hf := actualRRUnitRestriction_finite C E
   have hp (w : InfinitePlace K) := actualRRDatumRestrictionFrameNorm_unit C E w.embedding
   have hd (w : InfinitePlace K) : ‖w.embedding (actualRRUnitRestrictionDeterminant C E)‖ ≠ 0 :=
-    norm_ne_zero_iff.mpr (map_ne_zero (actualRRUnitRestrictionDeterminant_ne_zero C E))
+    norm_ne_zero_iff.mpr ((map_ne_zero w.embedding).mpr (actualRRUnitRestrictionDeterminant_ne_zero C E))
   simp only [actualRRDatumRestrictionDegree]
   simp_rw [hp, Real.log_mul (hd _) (ne_of_gt (actualRRRestrictionUnitFrameNorm_pos C E _)),
     add_sub_cancel_right, InfinitePlace.norm_embedding_eq]
