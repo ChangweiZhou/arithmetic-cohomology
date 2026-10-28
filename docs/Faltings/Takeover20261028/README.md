@@ -31,3 +31,27 @@ The latest approved FRR endpoint uses `omegaAdj C` with its chosen-chart residue
 metric. The residue-metric rewiring, geometric LCI/global residue lattice
 comparison, connectedness from geometric integrality and final coherent build
 remain open. Older October 12/26 status documents are historical for this lane.
+
+## Complete-intersection milestone
+
+The subsequent theorem `traceDual_eq_jacobian_inv_of_completeIntersection`
+derives the special-fibre primitivity input from the actual square polynomial
+presentation. The new coefficient-base-change kernel follows from tensor right
+exactness. The original difference matrix specializes to an Artinian fibre;
+the checked Koszul/socle lemma gives diagonal injectivity. The actual uniformizer
+quotient is a finite algebra over the DVR residue field, hence Artinian. Its
+injectivity proves primitivity, which feeds the previously checked Tate assembly.
+
+All seven additional whole source files pass with default limits. The importing
+audit requests nine named recursive axiom receipts, including the new final
+public theorem; all nine use only standard Lean axioms. See
+`complete-intersection-receipt.json` for exact hashes and evidence. The final
+signature has no supplied fibre-primitivity or trace-dual identity hypothesis.
+It still explicitly requires an actual square CI presentation, generic span
+and nonzero Jacobian.
+
+This closes the special-fibre algebra input. Identifying the original horizontal
+prime's `omegaAdj(E)|E` sections with this Jacobian residue lattice, through
+actual LCI chart presentations, local residue frames and localization/gluing,
+remains open. Its determinant scalar norm, residue-metric endpoint rewiring,
+connectedness and coherent final Faltings RR build also remain open.

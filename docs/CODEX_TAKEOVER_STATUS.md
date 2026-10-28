@@ -14,9 +14,10 @@ historical. The latest Claude `FRR_STATUS.md`, `FRR_PLAN_AFTER_REVIEW.md` and
 `FRR_RESIDUE_DUALITY_PLAN.md` are authoritative for this takeover. They report
 vertical increment and the rerouted horizontal insertion built, and identify:
 
-1. Finite residue duality: complete `FaltingsRRResidueDualityTate`, derive its
-   fibre-primitivity hypothesis from the actual complete-intersection fibre,
-   then connect the residue lattice and scalar norm to horizontal adjunction.
+1. Finite residue duality: the DVR Tate/complete-intersection algebra is now
+   checked, including derived fibre primitivity. Connect the actual original
+   horizontal-prime LCI presentations and residue/Jacobian frames to its
+   genuine residue lattice, then prove the scalar norm for horizontal adjunction.
 2. Rewire the chosen-chart residue metric through seven residue/adjunction
    modules, HorizontalQuadraticHead and the final assembly.
 3. Derive hConnected from hGI and jointly validate the actual endpoint.
@@ -39,9 +40,10 @@ finite residue-duality result.
 
 Initial inspection of the older incidence frontier checked several missing
 prerequisites successfully, then stopped when the authoritative newer frontier
-was discovered. Those limited records remain in this branch's verification
-folder. An unfinished bridge authored during that initial inspection is retained
-as inactive `.lean.txt`, not added to the active Lean library.
+was discovered. Those limited records and the unfinished bridge authored during initial
+inspection are preserved separately at
+`/private/tmp/faltings-initial-incidence-inspection-20261028`. They are not
+part of the active Lean library or acceptance claim.
 
 ## Integration boundary
 
@@ -60,3 +62,15 @@ Lean limits and only `propext`, `Classical.choice`, `Quot.sound`. See
 `docs/Faltings/Takeover20261028/receipt.json`. The main theorem retains explicit
 fibre primitivity hF. Deriving hF and attaching the genuine horizontal-divisor
 residue lattice remain active work; no final RR claim follows.
+
+## Complete-intersection algebra milestone
+
+`traceDual_eq_jacobian_inv_of_completeIntersection` now passes a whole-file
+producer check and nine standard-only importing axiom reports with its new
+prerequisites. It constructs its difference matrix and derives hF from the
+actual Artinian special fibre; no hF is supplied. Exact source hashes and scope
+are in `docs/Faltings/Takeover20261028/complete-intersection-receipt.json`.
+The actual horizontal-prime LCI presentation, residue/Jacobian frame,
+localization/global residue-lattice comparison and determinant scalar norm are
+the next genuine geometric gates. The endpoint rewiring, connectedness and
+final coherent Faltings RR acceptance remain open.

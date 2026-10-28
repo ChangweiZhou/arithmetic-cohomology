@@ -1,0 +1,87 @@
+{
+  "upstream_commit": "5204d7c0fbc4143e9d1b5122273ab40ec4fa80bc",
+  "publication_parent": "dc79e8af4",
+  "sources": [
+    {
+      "module": "FaltingsRRResidueDualityBaseChange",
+      "source": "rr/FaltingsRRResidueDualityBaseChange.lean",
+      "source_sha256": "5d5139499570b0156641fc75e15b9f3e7875a9d05752e87ef7df594adfed0d1c",
+      "producer_exit_code": 0,
+      "producer_log": "FaltingsRRResidueDualityBaseChange.log",
+      "upstream_exact": false
+    },
+    {
+      "module": "FaltingsRRResidueDualitySocle",
+      "source": "rr/FaltingsRRResidueDualitySocle.lean",
+      "source_sha256": "ec04d5129c5638fb3614b72377b881e31fbce9551c439b2dff957dc33b13c1b0",
+      "producer_exit_code": 0,
+      "producer_log": "FaltingsRRResidueDualitySocle.log",
+      "upstream_exact": true
+    },
+    {
+      "module": "FaltingsRRResidueDualityKoszul",
+      "source": "rr/FaltingsRRResidueDualityKoszul.lean",
+      "source_sha256": "5aba8832698c1c772bae2456c7ce8440bc455a3d802eb03bfafbf4f4bef9a3d3",
+      "producer_exit_code": 0,
+      "producer_log": "FaltingsRRResidueDualityKoszul.log",
+      "upstream_exact": true
+    },
+    {
+      "module": "FaltingsRRResidueDualityFibre",
+      "source": "rr/FaltingsRRResidueDualityFibre.lean",
+      "source_sha256": "00e407d2eb61ff5a8d37446edda99d857c3e1a3e93be704aa69908c2f3dda196",
+      "producer_exit_code": 0,
+      "producer_log": "FaltingsRRResidueDualityFibre.log",
+      "upstream_exact": true
+    },
+    {
+      "module": "FaltingsRRResidueDualityFibrePresentation",
+      "source": "rr/FaltingsRRResidueDualityFibrePresentation.lean",
+      "source_sha256": "b4c68a59a4984537cd0673280080dbad8ba93ecbb43dda5732ce0819184be351",
+      "producer_exit_code": 0,
+      "producer_log": "FaltingsRRResidueDualityFibrePresentation.log",
+      "upstream_exact": false
+    },
+    {
+      "module": "FaltingsRRResidueDualityUniformizer",
+      "source": "rr/FaltingsRRResidueDualityUniformizer.lean",
+      "source_sha256": "97ee40e5ffec546b2c8129f5360b6117917e1a75c2d9be6c1e6cccb470e67d55",
+      "producer_exit_code": 0,
+      "producer_log": "FaltingsRRResidueDualityUniformizer.log",
+      "upstream_exact": false
+    },
+    {
+      "module": "FaltingsRRResidueDualityCompleteIntersection",
+      "source": "rr/FaltingsRRResidueDualityCompleteIntersection.lean",
+      "source_sha256": "1c3d76b545f5d63ff13bdd520e3d4bee944a4da27140ea28fff3137e1c6e90c7",
+      "producer_exit_code": 0,
+      "producer_log": "FaltingsRRResidueDualityCompleteIntersection.log",
+      "upstream_exact": false
+    }
+  ],
+  "resource_limits": "Lean defaults; -j1, no heartbeat or recursion overrides",
+  "proof_scope": "Finite order over a DVR with an actual square complete-intersection presentation, generic span and nonzero Jacobian. No supplied hF. Actual original horizontal residue lattice and RR remain open.",
+  "producer_command": [
+    "lake",
+    "env",
+    "lean",
+    "-j1",
+    "-o",
+    "<module>.olean",
+    "<source>"
+  ],
+  "audit": {
+    "exit_code": 0,
+    "source": "CompleteIntersectionAudit.lean",
+    "log": "CompleteIntersectionAudit.log",
+    "standard_only_receipts": 9,
+    "gate": "complete-intersection-axiom-gate.json",
+    "target_environment_audit": {
+      "exit_code": 0,
+      "log": "CompleteIntersectionTargetAudit.log",
+      "gate": "complete-intersection-target-axiom-gate.json",
+      "standard_only_receipts": 9
+    }
+  },
+  "source_gate": "complete-intersection-source-gate.json"
+}
