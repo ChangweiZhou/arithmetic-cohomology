@@ -86,9 +86,7 @@ Spectral input for this section:
   - the sections at each level split as ⊕_j w^{k−j} E_j, eigenspaces with eigenvalues (j+1)²;
   - every polynomial eigen-section has such an eigenvalue;
   - the tables match (`ForwardSphereSpinCompleteTables.spinTable_Vk_top`).
-- Still open on the spin side, for the full L² spectrum:
-  - density of polynomial sections in L²(S);
-  - symmetry of the d-Laplacian.
+- Full L² spin spectrum proved (`ForwardSphereSpinL2`): symmetry on polynomial sections (`inner_secLp_LopVk`), density (`iSup_Esp_dense`), Hilbert sum `isHilbertSum_Esp` / `spin_L2_spectrum` (eigenvalue (k+1)², dimension 2(k+1)) and `spinBasis : HilbertBasis`.
 - Consistency check: both give ζ(0) = (1−g)/3 + d/2 − h⁰ (−2/3 and −1/6).
 
 ## Section 7: Faltings and Quillen metrics
@@ -158,6 +156,7 @@ They are to be proved on this branch from the algebraic isomorphism supplied by 
   - `LineSerreDual`, the realization of L′ = ω ⊗ L⁻¹ with H′, the determinant equalities and the
     c₁ pairing;
   - the Serre isometry on H¹ Gram determinants.
+- **§10** (`ForwardDeligneIC2{Metric,Independence,Functorial}`): 10.2–10.5 proved in the FamilyForms model (filtration independence, exact sequences, functoriality, curvature). Hypothesis fields: degree-two Bott–Chern transitivity, Lemma 10.6 and the special metric (`RankTwoSpecialMetric`), ddc = (1/2πi)d′d″ for 2.4.4.
 - **Lemma 1.3** (`ForwardDeligneDualLine*`):
   - Item (1) is proved.
   - Item (2)(b) and item (3) (complementary sections ≅ H⁰(L′)) are proved from a

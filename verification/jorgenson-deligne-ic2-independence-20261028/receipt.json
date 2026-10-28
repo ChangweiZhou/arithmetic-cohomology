@@ -1,0 +1,25 @@
+{
+ "slug": "deligne-ic2-independence",
+ "date": "20261028",
+ "base": "dac24c297d23a3c344aaa36c4482cc83c69917c5",
+ "scope": "Deligne 10.2, 10.3, 10.5, 10.6 in the FamilyForms model: comparison/uniqueness of g^F, independence of the filtration (cocycle, adjacency reduction to rank two, 2.4.4 radial-harmonic constancy), exact sequences and direct sums, functoriality, the well-defined IC2 metric with curvature (10.4.1).",
+ "hypotheses": "Degree-two Bott-Chern transitivity (bottChern2_transitivity fields); RankTwoSpecialMetric (Lemma 10.6 symmetry and special-metric vanishing on U); identification of ddcS with (1/2 pi i) d'd'' for the 2.4.4 bridge.",
+ "audit_command": "lake env lean Verification/DeligneIC2IndependenceAudit.lean",
+ "sources": {
+  "RequestProject/Jorgenson/ForwardDeligneIC2Independence.lean": "e7a479c149be0c0be46502c87407085a1ebecf07102ec46a8e323a7c7f0fe400",
+  "RequestProject/Jorgenson/ForwardDeligneIC2Functorial.lean": "7d8403e367a66c3527b2f1a00832877fc09df620a5a845c6a09962b2065e7119",
+  "Verification/DeligneIC2IndependenceAudit.lean": "c28486e79b710177660790fa81d4cbfd626105c7ecbd68761e8752cc2cf0b850"
+ },
+ "axiom_gate": {
+  "gate": "listed_axiom_receipts",
+  "expected_count": 29,
+  "observed_count": 29,
+  "missing": {},
+  "unexpected": {},
+  "violations": [],
+  "lean_errors": false,
+  "passed": true,
+  "scope": "Only declarations explicitly listed in the audit source."
+ },
+ "passed": true
+}
