@@ -29,7 +29,7 @@ All of these concern degenerating hyperbolic Riemann surfaces. They are the inpu
    - Pairs of one-node degenerations of genera (g, g−1) that degenerate at the same rate, for every
      g ≥ 2.
    - Target: inhabitants of `GenusLaw.OneNodeDegeneration` (`ForwardJorgensonGenusLaw.lean`). This
-     combines items 1–3 with the non-separating Fay asymptotics (Claude, below) and Thm 1.2.
+     combines items 1–3 with the non-separating Fay asymptotics (D1b) and Thm 1.2.
 
 ## Next milestones for Codex (assigned 2026-10-28, after `cb042f9a`)
 
