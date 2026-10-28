@@ -55,6 +55,26 @@ local notation "logNv" => Real.log (Ideal.absNorm (v).asIdeal : ℝ)
 local notation "α" => actualRRNativePrimeRestrictionDegree C p hp hregular hdim p
 local notation "dN" => actualRRNativeRestrictionDegree C p hp N hN
 
+/-- Generic determinant-pullback homogeneity on the complex fibre, in the exact
+shape produced by unfolding the tail norms below. -/
+private theorem powerChi_detPull_smul (σ : K →+* ℂ) (L N' : C.X.Modules)
+    (s : (Scheme.Modules.pullback (complexFibreι C σ)).obj L ≅
+      (Scheme.Modules.pullback (complexFibreι C σ)).obj N')
+    (ν : pointLambda C σ (complexLine C σ N') → ℝ) (hν : ∀ (c : ℂ) y, ν (c • y) = ‖c‖ * ν y)
+    (c : ℂ) (x : pointLambda C σ (complexLine C σ L)) :
+    ν (determinantEquiv (baseHom (complexFibreMap C σ)) s (c • x)) =
+      ‖c‖ * ν (determinantEquiv (baseHom (complexFibreMap C σ)) s x) :=
+  (congrArg ν (LinearEquiv.map_smul _ c x)).trans (hν c _)
+
+/-- Generic determinant-pullback positivity, same shape. -/
+private theorem powerChi_detPull_pos (σ : K →+* ℂ) (L N' : C.X.Modules)
+    (s : (Scheme.Modules.pullback (complexFibreι C σ)).obj L ≅
+      (Scheme.Modules.pullback (complexFibreι C σ)).obj N')
+    (ν : pointLambda C σ (complexLine C σ N') → ℝ) (hν : ∀ y, y ≠ 0 → 0 < ν y)
+    (x : pointLambda C σ (complexLine C σ L)) (hx0 : x ≠ 0) :
+    0 < ν (determinantEquiv (baseHom (complexFibreMap C σ)) s x) :=
+  hν _ ((LinearEquiv.map_ne_zero_iff _).mpr hx0)
+
 /-- Exactly the whole-power unit norm, shown below to telescope by the same
 arithmetic associators that occur in the fixed signed construction. -/
 def actualRRVerticalPowerTailNorm (positive : Bool) (n : ℕ) (w : InfinitePlace K) :
@@ -67,7 +87,7 @@ theorem actualRRVerticalPowerTailNorm_hom (positive : Bool) (n : ℕ)
     (w : InfinitePlace K) (c : ℂ) x :
     actualRRVerticalPowerTailNorm C hregular hdim p hp N hN ν positive n w (c • x) =
       ‖c‖ * actualRRVerticalPowerTailNorm C hregular hdim p hp N hN ν positive n w x := by
-  exact actualRRDeterminantPull_smul (baseHom (complexFibreMap C w.embedding))
+  exact powerChi_detPull_smul C w.embedding (M positive n) N
     (actualRRVerticalPowerTailComplexIso C hregular hdim p hp w.embedding N hN positive n)
     (ν w) (hν w) c x
 
@@ -75,7 +95,7 @@ include hνpos in
 theorem actualRRVerticalPowerTailNorm_pos (positive : Bool) (n : ℕ)
     (w : InfinitePlace K) x (hx0 : x ≠ 0) :
     0 < actualRRVerticalPowerTailNorm C hregular hdim p hp N hN ν positive n w x :=
-  actualRRDeterminantPull_pos (baseHom (complexFibreMap C w.embedding))
+  powerChi_detPull_pos C w.embedding (M positive n) N
     (actualRRVerticalPowerTailComplexIso C hregular hdim p hp w.embedding N hN positive n)
     (ν w) (hνpos w) x hx0
 

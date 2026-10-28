@@ -85,6 +85,7 @@ private theorem actualRRPointFrameDeterminant_reindex_scalar
   rw [hre] at hd
   exact hd
 
+omit [IsIntegral C.X] in
 private theorem actualRRNormTensorRight_weighted (x : Qσ[M]) (j : J) :
     letI : Algebra K ℂ := σ.toAlgebra
     letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
@@ -106,6 +107,7 @@ private theorem actualRRNormTensorRight_weighted (x : Qσ[M]) (j : J) :
   have hm : (wM j : ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr (ne_of_gt (hwM j))
   field_simp
 
+omit [IsIntegral C.X] in
 private theorem actualRRNormTensorProduct_weighted (x : Qσ[LM]) (j : J) :
     letI : Algebra K ℂ := σ.toAlgebra
     letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
@@ -153,11 +155,13 @@ theorem actualRRNormTensorRight_frameNorm :
     actualRRRestrictionUnitFrameNorm_eq_det C E σ]
   unfold actualRRDatumRestrictionFrameNorm actualRRSupportFrameMetricMatrix
     actualRRRestrictionUnitMetricMatrix
-  exact actualRRPointFrameDeterminant_reindex_scalar bM bU r idxM idxU hidx
+  have key := actualRRPointFrameDeterminant_reindex_scalar bM bU r idxM idxU hidx
     (actualRRNormTensorRightComplexEquiv C E L M hL hM σ)
     (vM).toLinearMap (vU).toLinearMap (fun j => m[j])
     (actualRRNormTensorRight_weighted C E L M hL hM σ dM)
+  convert key using 3
 
+omit [IsIntegral C.X] in
 /-- Actual product-map determinant with the SAME diagonal scalar product. -/
 theorem actualRRNormTensorProduct_frameNorm :
     letI : Algebra K ℂ := σ.toAlgebra
@@ -178,10 +182,11 @@ theorem actualRRNormTensorProduct_frameNorm :
     congr 1
   rw [← actualRRNormTensorProductComplex_determinant C E L M hL hM σ]
   unfold actualRRDatumRestrictionFrameNorm actualRRSupportFrameMetricMatrix
-  exact actualRRPointFrameDeterminant_reindex_scalar bLM bL r idxLM idxL hidx
+  have key := actualRRPointFrameDeterminant_reindex_scalar bLM bL r idxLM idxL hidx
     (actualRRNormTensorProductComplexEquiv C E L M hL hM σ)
     (vLM).toLinearMap (vL).toLinearMap (fun j => m[j])
     (actualRRNormTensorProduct_weighted C E L M hL hM σ dL dM)
+  convert key using 3
 
 /-- Exact point-frame tensor equation on the SAME retained arithmetic bases.
 This closes the complex side of the two equal-cokernel index formulas. -/
