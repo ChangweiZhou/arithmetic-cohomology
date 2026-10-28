@@ -293,6 +293,7 @@ theorem actualRRCanonicalSelectedArithmeticIdealPointEquiv_coordinate
         (σ := w.embedding) (j := j) (hSmooth := hSmooth) (P := P) (A := A)
         (hConnected := hConnected)) := rfl
 
+set_option maxHeartbeats 1000000 in
 /-- The negative fibre vector is literally the regular-equation section of
 the SAME frozen point ideal, carried back through the actual arithmetic map. -/
 theorem actualRRCanonicalGreenIdealVector_original_section
@@ -323,9 +324,10 @@ theorem actualRRCanonicalGreenIdealVector_original_section
   rw [LinearEquiv.trans_apply]
   rw [LinearEquiv.apply_symm_apply]
   rw [hb]
-  rw [LinearEquiv.symm_apply_eq]
-  exact (cartierGeometricPointCoordinates_section (q[j]).val.ker UG d.2.2.1 d.2.2.2.1
-    d.2.2.2.2.1 (q[j]).val d.2.2.2.2.2.1).symm
+  exact (LinearEquiv.symm_apply_eq (cartierGeometricPointCoordinates (q[j]).val.ker UG
+      d.2.2.1 d.2.2.2.1 d.2.2.2.2.1 (q[j]).val d.2.2.2.2.2.1)).mpr
+    (cartierGeometricPointCoordinates_section (q[j]).val.ker (q[j]).val UG d.2.2.1
+      d.2.2.2.1 d.2.2.2.2.1 d.2.2.2.2.2.1).symm
 
 variable (omega_rel : (greenResidueLines% actualRRDivisor) (C.toProjectiveFlatRelativeCurve))
   (eOmega : (greenResidueLines% actualRRDivisorSheaf) (C.toProjectiveFlatRelativeCurve) hregular hdim omega_rel ≅ omegaAdj C)
@@ -356,14 +358,16 @@ theorem actualRRCanonicalGreenTensorVector_eq_frozen
       p omega_rel q v =
     actualRRCanonicalFrozenResidueVector C₀ hregular hdim hSmooth w P A hConnected
       omega_rel p q v := by
-  simp only [actualRRCanonicalGreenTensorVector,
-    actualRRCanonicalGreenInverseVector, actualRRCanonicalFrozenResidueVector,
-    greenResidueDatum% actualRRTensorPointGreenDatum,
-    greenResidueTensor% actualRRArithmeticTensorFibreEquiv,
-    greenResidueTensor% actualRRArithmeticTensorPointCoordinates,
-    LinearEquiv.trans_symm, LinearEquiv.trans_apply, LinearEquiv.symm_symm,
-    TensorProduct.congr_tmul, LinearEquiv.apply_symm_apply,
-    TensorProduct.lid_tmul, smul_eq_mul, mul_one]
+  unfold actualRRCanonicalGreenTensorVector actualRRCanonicalGreenInverseVector
+    actualRRCanonicalFrozenResidueVector
+  show _ = ((greenResidueTensor% actualRRArithmeticTensorPointCoordinates) C₀ w.embedding q
+    Lω Pp hLω hPp (dCoord (dω[q])) (dCoord (dP[q]))).symm (dCoord (dω[q]) v)
+  rw [greenResidueTensor% actualRRArithmeticTensorFibreEquiv.eq_1,
+    greenResidueTensor% actualRRArithmeticTensorPointCoordinates.eq_1]
+  simp only [LinearEquiv.trans_symm, LinearEquiv.symm_symm, LinearEquiv.trans_apply,
+    TensorProduct.congr_tmul, LinearEquiv.apply_symm_apply, TensorProduct.lid_tmul,
+    smul_eq_mul, mul_one]
+  rfl
 
 /-- The exact original evaluation-normalized S6-to-canonical-word map on the
 actual double-pullback point fibre. Its map is the one used in carrier02's norm. -/

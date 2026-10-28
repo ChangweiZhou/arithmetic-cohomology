@@ -22,6 +22,14 @@ local macro "retainedVolume%" n:ident : term =>
   return Lean.mkIdent (Lean.mkPrivateNameCore
     `RequestProject.Faltings.OriginalPointNormHaarDensityContinuation
     (`ArithCoh.Faltings.RiemannRochConstruction ++ n.getId.eraseMacroScopes))
+local macro "retainedMiddle%" n:ident : term =>
+  return Lean.mkIdent (Lean.mkPrivateNameCore
+    `RequestProject.Faltings.OriginalInsertionMiddleMixedImageDiagnostic
+    (`ArithCoh.Faltings.RiemannRochConstruction ++ n.getId.eraseMacroScopes))
+local macro "retainedActual%" n:ident : term =>
+  return Lean.mkIdent (Lean.mkPrivateNameCore
+    `RequestProject.Faltings.OriginalInsertionMiddleMixedImage
+    (`ArithCoh.Faltings.RiemannRochConstruction ++ n.getId.eraseMacroScopes))
 local macro "retainedBasis%" n:ident : term =>
   return Lean.mkIdent (Lean.mkPrivateNameCore
     `RequestProject.Faltings.OriginalPointNormHaarCoordinates
@@ -58,6 +66,16 @@ private theorem retainedCohomologyTransport_trans
   simp only [LinearEquiv.coe_toLinearMap, LinearEquiv.trans_apply,
     cohomologyExteriorTransport_tmul, retainedTopTransport_trans]
   congr 1
+
+/-- Mapping a basis along a composite is mapping twice. -/
+private theorem retainedBasis_map_trans {ι R U V W : Type*} [Semiring R]
+    [AddCommMonoid U] [Module R U] [AddCommMonoid V] [Module R V]
+    [AddCommMonoid W] [Module R W]
+    (b : Module.Basis ι R U) (e : U ≃ₗ[R] V) (f : V ≃ₗ[R] W) :
+    b.map (e.trans f) = (b.map e).map f := by
+  apply DFunLike.ext
+  intro i
+  simp only [Module.Basis.map_apply, LinearEquiv.trans_apply]
 
 private theorem retainedTransportedBaseChangedBasis
     {K V W X : Type*} [Field K] [Algebra K ℂ]
@@ -147,6 +165,28 @@ theorem originalHaarDirectPointVolume_transport (L : C.X.Modules) (hL : LocallyR
     originalHaarDirectPointTopBasis_transport0, originalHaarDirectPointTopBasis_transport1]
   exact ((retainedVolume% originalPointVolumeElement.eq_1) C L hL σ).symm
 
+/-- The retained transport of the direct volume, written in the literal
+degree-zero/one frames of the original arithmetic generator. -/
+private theorem originalHaarDirectPointVolume_transport_literal
+    (L : C.X.Modules) (hL : LocallyRankOne L) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+    cohomologyExteriorTransport (arithmeticPointH0 C σ L hL)
+      (arithmeticPointH1 C σ L hL)
+      (detLineVector
+        (imageDensityBaseChangedBasis ((retainedBasis% originalHRBasis) C L hL 0)
+          (TensorProduct.AlgebraTensorModule.cancelBaseChange (𝓞 K) K ℂ ℂ
+            (HR (baseHom C.f) L 0)))
+        (imageDensityBaseChangedBasis ((retainedBasis% originalHRBasis) C L hL 1)
+          (TensorProduct.AlgebraTensorModule.cancelBaseChange (𝓞 K) K ℂ ℂ
+            (HR (baseHom C.f) L 1)))) =
+        (retainedVolume% originalPointVolumeElement) C L hL σ := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+  exact originalHaarDirectPointVolume_transport C σ L hL
+
 variable (E : RelEffCartierDivisor C.f) (N : C.X.Modules) (hN : LocallyRankOne N)
 local notation "M" => complexLine C σ N
 local notation "hM" => complexLine_locallyRankOne C σ N hN
@@ -185,6 +225,103 @@ private theorem retainedSquare_apply {P Q P' Q' X' Y' : Type*}
     rw [hnat]
   simp only [LinearEquiv.trans_apply, TensorProduct.congr_tmul, hgen, map_smul, hT, hP, hQ] at h
   exact h.symm
+
+set_option maxHeartbeats 1000000 in
+/-- The κ determinant map on the retained twisted-down frame. -/
+private theorem arithmeticOriginalKernelPointLambdaEquiv_retained :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+    cohomologyExteriorTransport
+      ((arithmeticPointH0 C σ A hA).trans (LinearEquiv.ofBijective
+        (cohomologyLinearMap φ (arithmeticOriginalKernelSheafMap C σ E N) 0)
+        (arithmeticOriginalKernelCohomology_bijective C σ E N hN).1))
+      ((arithmeticPointH1 C σ A hA).trans (LinearEquiv.ofBijective
+        (cohomologyLinearMap φ (arithmeticOriginalKernelSheafMap C σ E N) 1)
+        (arithmeticOriginalKernelCohomology_bijective C σ E N hN).2))
+      (detLineVector
+        (imageDensityBaseChangedBasis ((retainedBasis% originalHRBasis) C A hA 0)
+          (TensorProduct.AlgebraTensorModule.cancelBaseChange (𝓞 K) K ℂ ℂ
+            (HR (baseHom C.f) A 0)))
+        (imageDensityBaseChangedBasis ((retainedBasis% originalHRBasis) C A hA 1)
+          (TensorProduct.AlgebraTensorModule.cancelBaseChange (𝓞 K) K ℂ ℂ
+            (HR (baseHom C.f) A 1)))) =
+      arithmeticOriginalKernelPointLambdaEquiv C σ E N hN
+        ((retainedVolume% originalPointVolumeElement) C A hA σ) := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+  letI : FiniteDimensional ℂ (HR φ (complexLine C σ A) 0) :=
+    complexFibre_line_cohomology_finite C σ _ (complexLine_locallyRankOne C σ A hA) 0
+  letI : FiniteDimensional ℂ (HR φ (complexLine C σ A) 1) :=
+    complexFibre_line_cohomology_finite C σ _ (complexLine_locallyRankOne C σ A hA) 1
+  haveI := FiniteDimensional.of_injective (arithmeticPointH0 C σ A hA).toLinearMap
+    (arithmeticPointH0 C σ A hA).injective
+  haveI := FiniteDimensional.of_injective (arithmeticPointH1 C σ A hA).toLinearMap
+    (arithmeticPointH1 C σ A hA).injective
+  refine (LinearEquiv.congr_fun (retainedCohomologyTransport_trans _ _ _ _) _).trans ?_
+  refine (congrArg (cohomologyExteriorTransport _ _)
+    (originalHaarDirectPointVolume_transport_literal C σ A hA)).trans ?_
+  rfl
+
+/-- The retained supported quotient frame, in the literal form of the
+arithmetic generator. -/
+private theorem arithmeticOriginalQuotientH0_retained :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+    letI := (retainedActual% actualMiddleQ_finite) C E N hN
+    letI := (retainedActual% actualMiddleQ_projective) C E N hN
+    topExteriorTransport (arithmeticOriginalQuotientH0 C σ E N hN)
+      (detVector (imageDensityBaseChangedBasis ((retainedMiddle% originalMiddleQbasis) C E N hN)
+        (TensorProduct.AlgebraTensorModule.cancelBaseChange (𝓞 K) K ℂ ℂ
+          (HR (baseHom C.f) (restrictQuot E.ι N) 0)))) =
+      topDetVector (originalSupportedRetainedPointBasis C E N hN σ) := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+  letI := (retainedActual% actualMiddleQ_finite) C E N hN
+  letI := (retainedActual% actualMiddleQ_projective) C E N hN
+  have hb : originalSupportedRetainedPointBasis C E N hN σ =
+      (((retainedMiddle% originalMiddleQbasis) C E N hN).baseChange ℂ).map
+        ((TensorProduct.AlgebraTensorModule.cancelBaseChange (𝓞 K) K ℂ ℂ
+          (HR (baseHom C.f) (restrictQuot E.ι N) 0)).trans
+          (arithmeticOriginalQuotientH0 C σ E N hN)) := rfl
+  rw [imageDensityBaseChangedBasis_topDetVector, topExteriorTransport_topDetVector, hb,
+    retainedBasis_map_trans]
+
+/-- An isomorphism whose map is the identity induces the identity on the
+actual cohomology determinant line. -/
+private theorem retainedDeterminantEquiv_id {X : Scheme.{0}}
+    [HasExt.{0} (CategoryTheory.Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{0})]
+    (φ' : ℂ →+* Γ(X, ⊤)) {L : X.Modules} (e : L ≅ L) (he : e.hom = 𝟙 L)
+    (y : ActualSwapCohomology.cohomologyLine φ' L) :
+    ActualSwapCohomology.determinantEquiv φ' e y = y := by
+  have hi (j : ℕ) : ActualSwapCohomology.cohomologyEquiv φ' e j = LinearEquiv.refl ℂ _ := by
+    apply LinearEquiv.toLinearMap_injective
+    change cohomologyLinearMap φ' e.hom j = LinearMap.id
+    rw [he]
+    exact ActualSwapCohomology.map_id φ' L j
+  rw [← cohomologyExteriorTransport_eq_determinantEquiv, hi 0, hi 1,
+    cohomologyExteriorTransport_refl]
+  rfl
+
+/-- Pure evaluation of a commutative square backwards, when the target-side
+map is the identity on the evaluated element. -/
+private theorem retainedSquare_back {P Q P' Q' X' : Type*}
+    [AddCommMonoid P] [Module ℂ P] [AddCommMonoid Q] [Module ℂ Q]
+    [AddCommMonoid P'] [Module ℂ P'] [AddCommMonoid Q'] [Module ℂ Q']
+    [AddCommMonoid X'] [Module ℂ X']
+    (F : (P ⊗[ℂ] Q) ≃ₗ[ℂ] X') (T : X' ≃ₗ[ℂ] X') (eP : P ≃ₗ[ℂ] P') (eQ : Q ≃ₗ[ℂ] Q')
+    (G : (P' ⊗[ℂ] Q') ≃ₗ[ℂ] X')
+    (hnat : F.trans T = (TensorProduct.congr eP eQ).trans G) (hT : ∀ y, T y = y)
+    {a : P} {b : Q} {a' : P'} {b' : Q'} {r : X'}
+    (hP : eP a = a') (hQ : eQ b = b') (hG : G (a' ⊗ₜ[ℂ] b') = r) :
+    F (a ⊗ₜ[ℂ] b) = r := by
+  have h : (F.trans T) (a ⊗ₜ[ℂ] b) = ((TensorProduct.congr eP eQ).trans G) (a ⊗ₜ[ℂ] b) := by
+    rw [hnat]
+  simp only [LinearEquiv.trans_apply, TensorProduct.congr_tmul, hT, hP, hQ, hG] at h
+  exact h
 
 set_option maxHeartbeats 1000000 in
 /-- The first actual square, evaluated on the retained arithmetic frames. -/
@@ -252,37 +389,12 @@ theorem arithmeticOriginalGeometricInsertion_retainedGenerator
     module_finite_of_exact (PointPair.seqG φ S 0)
       (PointPair.seqδ φ S (kernelSequence_shortExact _))
       (LinearMap.exact_iff.mp (PointPair.seqGδ_exact φ S (kernelSequence_shortExact _))).symm
-  letI : Module.Flat (𝓞 K) ℂ := Module.Flat.trans (𝓞 K) K ℂ
-  haveI := FiniteDimensional.of_injective (arithmeticPointH0 C σ A hA).toLinearMap
-    (arithmeticPointH0 C σ A hA).injective
-  haveI := FiniteDimensional.of_injective (arithmeticPointH1 C σ A hA).toLinearMap
-    (arithmeticPointH1 C σ A hA).injective
   have hgen := arithmeticOriginalComplexInsertion_retainedGenerator C E N hN σ
   have hnat := arithmeticOriginalFiveTermInsertion_naturality C σ hSmooth E N hN
-  have hQ : topExteriorTransport (arithmeticOriginalQuotientH0 C σ E N hN)
-      (detVector (imageDensityBaseChangedBasis (originalSupportedQDetData C E N hN).basis
-        (TensorProduct.AlgebraTensorModule.cancelBaseChange (𝓞 K) K ℂ ℂ
-          (HR (baseHom C.f) (restrictQuot E.ι N) 0)))) =
-      topDetVector (originalSupportedRetainedPointBasis C E N hN σ) := by
-    rw [imageDensityBaseChangedBasis_topDetVector, topExteriorTransport_topDetVector]
-    congr 1
-  have hP : cohomologyExteriorTransport
-      ((arithmeticPointH0 C σ A hA).trans (LinearEquiv.ofBijective
-        (cohomologyLinearMap φ (arithmeticOriginalKernelSheafMap C σ E N) 0)
-        (arithmeticOriginalKernelCohomology_bijective C σ E N hN).1))
-      ((arithmeticPointH1 C σ A hA).trans (LinearEquiv.ofBijective
-        (cohomologyLinearMap φ (arithmeticOriginalKernelSheafMap C σ E N) 1)
-        (arithmeticOriginalKernelCohomology_bijective C σ E N hN).2))
-      (originalHaarDirectPointVolume C σ A hA) =
-      arithmeticOriginalKernelPointLambdaEquiv C σ E N hN
-        ((retainedVolume% originalPointVolumeElement) C A hA σ) := by
-    rw [retainedCohomologyTransport_trans, LinearEquiv.trans_apply,
-      originalHaarDirectPointVolume_transport]
-    rfl
   refine retainedSquare_apply _ _ _ _ _ hnat hgen ?_ ?_ ?_
-  · exact originalHaarDirectPointVolume_transport C σ N hN
-  · exact hP
-  · exact hQ
+  · exact originalHaarDirectPointVolume_transport_literal C σ N hN
+  · exact arithmeticOriginalKernelPointLambdaEquiv_retained C σ E N hN
+  · exact arithmeticOriginalQuotientH0_retained C σ E N hN
 
 variable [IsIntegral E.D]
 local notation "ss" => primeHorizontalOrderedPoints C E σ
@@ -314,30 +426,37 @@ theorem arithmeticOriginalOrderedKernelLambda_cancel
   letI : Algebra K ℂ := σ.toAlgebra
   letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
   letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
-  rw [← cohomologyExteriorTransport_eq_determinantEquiv]
-  unfold arithmeticOriginalTwistDownOrderedPointLambdaEquiv
-  rw [← LinearEquiv.trans_apply, ← retainedCohomologyTransport_trans]
-  have h₀ :
-      ((LinearEquiv.ofBijective (cohomologyLinearMap φ (arithmeticOriginalKernelSheafMap C σ E N) 0)
-          (arithmeticOriginalKernelCohomology_bijective C σ E N hN).1).trans
-        (cohomologyEquiv φ (primeHorizontalOrderedKernelIso C E σ M) 0).symm).trans
-          (cohomologyEquiv φ (ShortComplex.π₁.mapIso s) 0) =
-      LinearEquiv.ofBijective (cohomologyLinearMap φ (arithmeticOriginalKernelSheafMap C σ E N) 0)
-        (arithmeticOriginalKernelCohomology_bijective C σ E N hN).1 := by
+  letI : FiniteDimensional ℂ (HR φ (complexLine C σ A) 0) :=
+    complexFibre_line_cohomology_finite C σ _ (complexLine_locallyRankOne C σ A hA) 0
+  letI : FiniteDimensional ℂ (HR φ (complexLine C σ A) 1) :=
+    complexFibre_line_cohomology_finite C σ _ (complexLine_locallyRankOne C σ A hA) 1
+  let J := primeHorizontalOrderedKernelIso C E σ M
+  let k₀ := LinearEquiv.ofBijective
+    (cohomologyLinearMap φ (arithmeticOriginalKernelSheafMap C σ E N) 0)
+    (arithmeticOriginalKernelCohomology_bijective C σ E N hN).1
+  let k₁ := LinearEquiv.ofBijective
+    (cohomologyLinearMap φ (arithmeticOriginalKernelSheafMap C σ E N) 1)
+    (arithmeticOriginalKernelCohomology_bijective C σ E N hN).2
+  have hiso : ShortComplex.π₁.mapIso s = J := by
+    apply Iso.ext
+    exact (primeHorizontalOrderedSequenceIso_first C E σ M hM).trans
+      (primeHorizontalOrderedKernelIso_hom C E σ M).symm
+  rw [hiso]
+  refine (LinearEquiv.congr_fun
+    (cohomologyExteriorTransport_eq_determinantEquiv φ J).symm _).trans ?_
+  refine (LinearEquiv.congr_fun (retainedCohomologyTransport_trans
+    (k₀.trans (cohomologyEquiv φ J 0).symm) (k₁.trans (cohomologyEquiv φ J 1).symm)
+    (cohomologyEquiv φ J 0) (cohomologyEquiv φ J 1)).symm x).trans ?_
+  have h₀ : (k₀.trans (cohomologyEquiv φ J 0).symm).trans (cohomologyEquiv φ J 0) = k₀ := by
     ext y
-    exact (cohomologyEquiv φ (primeHorizontalOrderedKernelIso C E σ M) 0).apply_symm_apply _
-  have h₁ :
-      ((LinearEquiv.ofBijective (cohomologyLinearMap φ (arithmeticOriginalKernelSheafMap C σ E N) 1)
-          (arithmeticOriginalKernelCohomology_bijective C σ E N hN).2).trans
-        (cohomologyEquiv φ (primeHorizontalOrderedKernelIso C E σ M) 1).symm).trans
-          (cohomologyEquiv φ (ShortComplex.π₁.mapIso s) 1) =
-      LinearEquiv.ofBijective (cohomologyLinearMap φ (arithmeticOriginalKernelSheafMap C σ E N) 1)
-        (arithmeticOriginalKernelCohomology_bijective C σ E N hN).2 := by
+    exact (cohomologyEquiv φ J 0).apply_symm_apply _
+  have h₁ : (k₁.trans (cohomologyEquiv φ J 1).symm).trans (cohomologyEquiv φ J 1) = k₁ := by
     ext y
-    exact (cohomologyEquiv φ (primeHorizontalOrderedKernelIso C E σ M) 1).apply_symm_apply _
+    exact (cohomologyEquiv φ J 1).apply_symm_apply _
   rw [h₀, h₁]
   rfl
 
+set_option maxHeartbeats 1000000 in
 /-- Final original retained-generator equation needed by the paired norm
 application. The quotient vector is the inverse ORIGINAL ordered quotient
 transport, not a freely chosen exterior vector. -/
@@ -356,27 +475,20 @@ theorem arithmeticOriginalOrderedInsertion_retainedGenerator
   letI : Algebra K ℂ := σ.toAlgebra
   letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
   letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
-  let z := arithmeticOriginalTwistDownOrderedPointLambdaEquiv C σ E N hN
-    ((retainedVolume% originalPointVolumeElement) C A hA σ)
-  let v := (arithmeticOriginalOrderedQuotientExteriorEquiv C σ E N hN).symm
-    (topDetVector (originalSupportedRetainedPointBasis C E N hN σ))
-  have hn := LinearEquiv.congr_fun
-    (primeHorizontalOrderedImageInsertion_naturality C E σ hSmooth M hM) (z ⊗ₜ[ℂ] v)
-  simp only [LinearEquiv.trans_apply, TensorProduct.congr_tmul] at hn
-  have hm : middleDeterminantTransport φ T S s = LinearEquiv.refl ℂ (pointLambda C σ M) := by
-    rw [middleDeterminantTransport, ← cohomologyExteriorTransport_eq_determinantEquiv]
-    have hi (j : ℕ) : cohomologyEquiv φ (ShortComplex.π₂.mapIso s) j =
-        LinearEquiv.refl ℂ (HR φ M j) := by
-      apply LinearEquiv.toLinearMap_injective
-      exact ActualSwapCohomology.map_id φ M j
-    rw [hi 0, hi 1, cohomologyExteriorTransport_refl]
-  rw [hm, LinearEquiv.refl_apply] at hn
-  change actualRRSuffixInsertion C σ hSmooth M hM ss (z ⊗ₜ[ℂ] v) =
-    sequenceImageInsertion φ S (kernelSequence_shortExact _)
-      (determinantEquiv φ (ShortComplex.π₁.mapIso s) z ⊗ₜ[ℂ]
-        arithmeticOriginalOrderedQuotientExteriorEquiv C σ E N hN v) at hn
-  dsimp only [z, v] at hn
-  rw [arithmeticOriginalOrderedKernelLambda_cancel, LinearEquiv.apply_symm_apply] at hn
-  exact hn.trans (arithmeticOriginalGeometricInsertion_retainedGenerator C σ E N hN hSmooth)
+  have hgeo := arithmeticOriginalGeometricInsertion_retainedGenerator C σ E N hN hSmooth
+  have hnat := primeHorizontalOrderedImageInsertion_naturality C E σ hSmooth M hM
+  have hs2 : (ShortComplex.π₂.mapIso s).hom = 𝟙 M :=
+    primeHorizontalOrderedSequenceIso_middle C E σ M hM
+  have key := retainedSquare_back _ _ _ _ _ hnat
+    (fun y => retainedDeterminantEquiv_id φ _ hs2 y)
+    (arithmeticOriginalOrderedKernelLambda_cancel C σ E N hN _)
+    ((arithmeticOriginalOrderedQuotientExteriorEquiv C σ E N hN).apply_symm_apply _) hgeo
+  -- `key` is the goal up to unfolding `actualRRSuffixInsertion` to the same
+  -- original sequence insertion; the kernel checks this definitional equality.
+  run_tac do
+    let g ← Lean.Elab.Tactic.getMainGoal
+    g.withContext do
+      let hd ← Lean.Meta.getLocalDeclFromUserName `key
+      g.assign hd.toExpr
 
 end ArithCoh.Faltings.RiemannRochConstruction
