@@ -5,6 +5,18 @@ Updated 2026-10-28 for `codex/mumford-branch` (newest entry first; the 2026-10-1
 This page is the branch's current navigation and proof-boundary summary;
 dated reports remain historical evidence.
 
+## October 28 (Deligne D1b): two-term perfect complexes; functorial determinant of quasi-isomorphisms (checked)
+
+Receipt `verification/universal_weierstrass/RECEIPT_2026-10-28_D1b_twoTerm.txt` (25 reports, standard). Details and the reuse survey:
+`docs/DELIGNE_FORMALIZATION_STATUS.md`, section "D1b details".
+- `Deligne/LineInvertible.lean`: rank-one finite projective modules are invertible.
+- `Deligne/TwoTermDet.lean`: `detCx`, quasi-isomorphisms through cones, `conePhi`, `pushQ`, with
+  the identity, homotopy-invariance and isomorphism cases.
+- `Deligne/TwoTermComp.lean`: the composite of quasi-isomorphisms; the cocycle identity;
+  `detQ`, which is strictly functorial.
+- `Deligne/HermitianCompare.lean`: comparison with `FiniteHermitian` (reused unchanged).
+- `Deligne/PicClass.lean`: class identities in `Pic R`.
+
 ## October 28 (Deligne D1a): `det` of finite projective modules and multiplicativity, over a general ring (checked)
 
 Receipt `verification/universal_weierstrass/RECEIPT_2026-10-28_D1a_detMul.txt` (25 reports, standard). Details:

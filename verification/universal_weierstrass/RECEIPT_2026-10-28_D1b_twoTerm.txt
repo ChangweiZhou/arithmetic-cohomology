@@ -1,0 +1,56 @@
+# Receipt (targeted: the listed modules' oleans were deleted and rebuilt; imports are covered by earlier receipts)
+date_utc: 2026-10-28T01:12:20Z
+git_head_before_commit: 64ec5d0a8743a3da1e0bfe2bce59329c391b857f
+lean: Lean (version 4.28.0, x86_64-unknown-linux-gnu, commit 7e01a1bf5c70fc6167d49c345d3bf80596e9a79b, Release)
+lake: Lake version 5.0.0-src+7e01a1b (Lean version 4.28.0)
+mathlib checkout HEAD: 8f9d9cff6bd728b17a24e163c9402775d9e6a365
+
+## sha256 of checked sources
+d20305eed8262a8a77c636ca1f4a3674221d74e65c0eca2433dda606cebc3e32  RequestProject/Deligne/LineInvertible.lean
+cd77e9584ea79c47523cb971e9673c3b246357f4fc880881d13fcb3d951ede0f  RequestProject/Deligne/TwoTermDet.lean
+8b723f43b1bd8239c114c13ab5994a0b943b50eaecf34d4162be2243799c2ac2  RequestProject/Deligne/TwoTermComp.lean
+330d1c7c18a703b7d4aac817b97afe9586b4538f99076d1b66f1334b87520f54  RequestProject/Deligne/HermitianCompare.lean
+790f91beb3fe40a75f227bccd3eb318226a7383a045236881d9a83ef866e3baa  RequestProject/Deligne/PicClass.lean
+1bd97862932693d0ec77079dfb69349aabf853c98fed45c9ff1f6b88c350cee1  Verification/DeligneD1bAudit.lean
+
+## command 1: lake build RequestProject.Deligne.LineInvertible RequestProject.Deligne.TwoTermDet RequestProject.Deligne.TwoTermComp RequestProject.Deligne.HermitianCompare RequestProject.Deligne.PicClass
+⚠ [2369/2390] Replayed RequestProject.Deligne.DetExact
+⚠ [2370/2390] Replayed RequestProject.Deligne.DetCompat
+⚠ [2764/2768] Built RequestProject.Deligne.LineInvertible (5.2s)
+✔ [2765/2768] Built RequestProject.Deligne.TwoTermDet (18s)
+✔ [2766/2768] Built RequestProject.Deligne.PicClass (5.6s)
+⚠ [2767/2768] Built RequestProject.Deligne.TwoTermComp (49s)
+⚠ [2768/2768] Built RequestProject.Deligne.HermitianCompare (7.4s)
+Build completed successfully (2768 jobs).
+exit_code: 0
+
+## command 2: lake env lean Verification/DeligneD1bAudit.lean
+'ArithCoh.Deligne.invertible_of_hasRank_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.smul_comm_of_rank_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.mul_comm_graded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.wedge_map_indep_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.lTE_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.IsQIso.euler' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.conePhi_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.pushQ_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.pushQ_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.pushQ_id' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.conePhi_homotopy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.pushQ_homotopy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.pushQ_iso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.comp_of_cocycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.IsQIso.comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.conePhi_cocycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.detQ_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.detQ_id' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.detQ_homotopy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.detQ_iso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.acyclicDet_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.toDetCx_detLineMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.acyclicContraction_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.pic_det_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.pic_det_cone' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit_code: 0
+
+## source scan: grep -nwE sorry|admit|axiom|unsafe|implemented_by|native_decide (lines containing #print axioms removed)
+(no matches)

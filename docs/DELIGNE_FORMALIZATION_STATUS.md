@@ -15,7 +15,9 @@ Status values:
 | Paper | Target | Lean declarations (seed or general) | Status |
 |---|---|---|---|
 | §1.1 | `det` of finite projective modules of constant rank; multiplicativity for short exact sequences, independence of the splitting, naturality, associativity, base change | `Deligne/ProjDet.lean` (`det`, `HasRank`, `hasRank_det`); `Deligne/ExteriorBaseChange.lean` (`extBCEquiv`); `Deligne/DetExact.lean` (`detMulEquiv`, `detMul_indep`); `Deligne/DetCompat.lean` (`detMulEquiv_natural`, `detMul_assoc`, `detMulEquiv_baseChange`) | **general** (D1a, any commutative ring) |
-| §1.1 | `det` of two-term complexes (free seed) | `Infrastructure/DetLine.lean`, `Infrastructure/DetStep.lean`, `Infrastructure/CechPointStep.lean` | free modules; perfect complexes **open** |
+| §1.1 | `det` of two-term perfect complexes `Hom(det P¹, det P⁰)`; determinant of quasi-isomorphisms, functorial, homotopy invariant | `Deligne/LineInvertible.lean` (`invertible_of_hasRank_one`); `Deligne/TwoTermDet.lean` (`detCx`, `IsQIso`, `conePhi`, `pushQ`); `Deligne/TwoTermComp.lean` (`detQ`, `detQ_comp`, `detQ_id`, `detQ_homotopy`, `detQ_iso`) | **general** (D1b, any nontrivial commutative ring, constant ranks) |
+| §1.1 | comparison with the finite Hermitian lines over `ℂ`; class-level statements | `Deligne/HermitianCompare.lean` (`toDetCx`, `toDetCx_detLineMap`, `acyclicContraction_eq`); `Deligne/PicClass.lean` (`pic_det_exact`, `pic_det_cone`) | **general** (D1b) |
+| §1.1 | free seed (Weierstrass) | `Infrastructure/DetLine.lean`, `Infrastructure/DetStep.lean`, `Infrastructure/CechPointStep.lean` | free modules |
 | §1.1 | `det Rf_*` from a Čech model, independence of the model, base change | `UniversalWeierstrass/Lambda*.lean`, `BaseChangeIso.lean` (`lambdaBCIso`) | Weierstrass |
 | §4 | Picard categories, `V(X)`, `det` on `V(X)` | — | open |
 | §6 | `⟨L, M⟩`, norms `N_{D/S}`, symbols, Weil reciprocity, `⟨𝒪(D), M⟩ ≅ N_{D/S}(M)` | `Deligne.lean`, `NormLine.lean`, `NormMap.lean`, `DeligneSymbols.lean`, `WeilReciprocity.lean`, `DivisorNorm.lean` | Weierstrass |
@@ -59,7 +61,68 @@ Everything here is over an arbitrary commutative ring `R`; no freeness or locali
 - **Receipt.** `verification/universal_weierstrass/RECEIPT_2026-10-28_D1a_detMul.txt`: 25 axiom
   reports, all `[propext, Classical.choice, Quot.sound]`; the source scan is clean.
 
+## D1b details (2026-10-28): two-term perfect complexes and quasi-isomorphisms
+
+Here `R` is any nontrivial commutative ring. A two-term complex is `d : P⁰ → P¹` with `P⁰`, `P¹`
+finite projective of constant ranks `p₀`, `p₁`.
+
+- **Lines.** `invertible_of_hasRank_one` shows that a finite projective module of rank 1 is
+  `Module.Invertible`. The proof is global:
+  - `⋀² L = 0` gives `f x • y = f y • x`;
+  - a dual basis then gives injectivity of `Lᵛ ⊗ L → R`;
+  - `1 − t` is idempotent and nilpotent, so `t = 1`, which gives surjectivity.
+- **Determinant.** `detCx P = Hom(det P¹, det P⁰) ≅ det P⁰ ⊗ (det P¹)⁻¹`, in the cohomological
+  indexing.
+- **Quasi-isomorphisms.** `IsQIso d d' f₀ f₁` says that the cone `0 → P⁰ → P¹ × Q⁰ → Q¹ → 0` is
+  exact. This forces `f₁ d = d' f₀` (`IsQIso.comm`), and `IsQIso.comp` shows that composites are
+  again quasi-isomorphisms.
+- **The cone isomorphism.** `conePhi : det Q¹ ⊗ det P⁰ ≃ det P¹ ⊗ det Q⁰` combines the
+  multiplicativity of the cone with that of the split sequence. In `⋀(P¹ × Q⁰)` it is
+  characterized by `inl γ ∧ inr δ = σβ ∧ coneIn α` for any section `σ` (`conePhi_spec`).
+- **The determinant of a quasi-isomorphism.**
+  - `pushQ` cancels the invertible lines (`lTE`), with characterization `pushQ_spec` and
+    uniqueness `pushQ_unique`.
+  - `detQ = (-1)^{q₀(p₀+1)} • pushQ` is strictly functorial: `detQ_comp`, `detQ_id`.
+  - `detQ_homotopy`: homotopic maps give the same `detQ`. The proof uses the unipotent
+    automorphism `(y, q) ↦ (y, q − h y)`.
+  - `detQ_iso`: for an isomorphism of complexes, `detQ φ = ⋀f₀ ∘ φ ∘ (⋀f₁)⁻¹`.
+- **Composition** (`TwoTermComp.lean`).
+  - `conePhi_cocycle` relates the three cone isomorphisms, with sign
+    `(-1)^{p₀q₁+p₀s₁+q₀+s₀q₀}`.
+  - It is proved in `⋀(P¹ × Q⁰ × S⁰)`. One top-degree element is evaluated in two ways, using
+    explicit sections, three vanishing steps and graded commutativity.
+  - `comp_of_cocycle` is an abstract lemma for lines that turns the cocycle into the composition
+    law. The rank sign then makes `detQ` strict.
+- **Receipt.** `verification/universal_weierstrass/RECEIPT_2026-10-28_D1b_twoTerm.txt`: 25 axiom
+  reports, all `[propext, Classical.choice, Quot.sound]`; the source scan is clean.
+
+### Reuse survey for D1 (main and `codex/drr-branch`)
+
+- **Reused, unchanged.** `FiniteHermitian/{DeterminantLine,DeterminantMap,AcyclicTransport,AcyclicNaturality}.lean`
+  (canonical two-term lines over `ℂ` with Hermitian norms). The copies on this branch are
+  byte-identical to `main` and build at this pin. `Deligne/HermitianCompare.lean` identifies
+  them with the general lines:
+  - `toDetCx : DetLine n m V W ≃ detCx`;
+  - `toDetCx_detLineMap`: their transport `detLineMap` is `detQ` of the isomorphism of complexes;
+  - `acyclicContraction_eq`: their `acyclicContraction` is the ring-level trivialization
+    `acyclicDet`.
+
+  So the metric results there apply to these lines; nothing in them was rebuilt.
+- **Not duplicated.**
+  - `DRR/LambdaClass.lean`, `DRR/ModuleDet.lean` and `DRR/Divisor/NormMultiplicative.lean` work
+    in `Pic R` over Dedekind domains (Steinitz classes). `Deligne/PicClass.lean` derives the
+    analogous class identities from the canonical isomorphisms, over any ring: `pic_det_exact`
+    (compare `stClass_exact`) and `pic_det_cone` (compare `stClass_cone` and
+    `lambdaClass_eq_of_qiso`).
+  - The identification `Pic.mk (det P) = stClass P` is **open**, since it is not cheap.
+- **Surveyed, not reused.** `codex/drr-branch`, `DRR/InsertionMaps/ExactRowDeterminantCore.lean`
+  and the `original-extension-core-20261017` cores. These are lattice-level determinant scalars
+  (`rowScalar`) of exact rows over a fraction field, with section independence on the generic
+  fibre. They are a different framework, and D1a/D1b prove section independence at the ring
+  level.
+
 Still open in D1:
 - the graded-line version and the commutativity sign `(-1)^{ac}`;
-- `det` of perfect complexes and independence of the model;
-- `det Rf_*` for proper flat `f`.
+- longer perfect complexes (D1b covers two-term ones);
+- `det Rf_*` for proper flat `f` from models, with model independence via homotopy lifting;
+- base change for `detQ`.
