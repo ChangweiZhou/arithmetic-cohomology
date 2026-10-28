@@ -18,7 +18,7 @@ Status values:
 | §1.1 | `det` of two-term perfect complexes `Hom(det P¹, det P⁰)`; determinant of quasi-isomorphisms, functorial, homotopy invariant | `Deligne/LineInvertible.lean` (`invertible_of_hasRank_one`); `Deligne/TwoTermDet.lean` (`detCx`, `IsQIso`, `conePhi`, `pushQ`); `Deligne/TwoTermComp.lean` (`detQ`, `detQ_comp`, `detQ_id`, `detQ_homotopy`, `detQ_iso`) | **general** (D1b, any nontrivial commutative ring, constant ranks) |
 | §1.1 | comparison with the finite Hermitian lines over `ℂ`; class-level statements | `Deligne/HermitianCompare.lean` (`toDetCx`, `toDetCx_detLineMap`, `acyclicContraction_eq`); `Deligne/PicClass.lean` (`pic_det_exact`, `pic_det_cone`) | **general** (D1b) |
 | §1.1 | free seed (Weierstrass) | `Infrastructure/DetLine.lean`, `Infrastructure/DetStep.lean`, `Infrastructure/CechPointStep.lean` | free modules |
-| §1.1 | `det` of a two-term complex `C` (for instance a Čech complex of `Rf_*F`) through perfect models; independence of the model; base change | `Deligne/TwoTermModel.lean` (`exists_lift`, `lift_homotopic`, `modelIso`, `modelIso_self`, `modelIso_trans`); `Deligne/TwoTermBaseChange.lean` (`IsQIso.baseChange`, `detQ_baseChange`, `modelIso_baseChange`); `Deligne/CohModel.lean` (`cohModel_isQIso`) | **general** (D1c); existence of universal perfect models for proper flat `f` **open** |
+| §1.1 | `det` of a two-term complex `C` (for instance a Čech complex of `Rf_*F`) through perfect models; independence of the model; base change | `Deligne/TwoTermModel.lean` (`exists_lift`, `lift_homotopic`, `modelIso`, `modelIso_self`, `modelIso_trans`); `Deligne/TwoTermBaseChange.lean` (`IsQIso.baseChange`, `detQ_baseChange`, `modelIso_baseChange`); `Deligne/CohModel.lean` (`cohModel_isQIso`) | **general** (D1c); existence of universal perfect models for flat complexes with finitely generated cohomology: **general** (D1d, `Deligne/UniversalModel.lean`, `exists_universal_model`); the geometric input for proper flat curves **open** |
 | §1.1 | regression: Weierstrass Čech complex of `𝒪` | `Deligne/CohModel.lean` (`weierstrass_cohModel_isQIso`, `weierstrass_H0_rank`, `weierstrass_H1_rank`); older `UniversalWeierstrass/Lambda*.lean`, `BaseChangeIso.lean` | Weierstrass |
 | §4.1 | commutative Picard categories; graded lines with the Koszul rule; `ε((a,L)) = (-1)^a` | `Deligne/GradedLine.lean` (`IsPicard`, `GrLine`, `GrLine.isPicard`, `GrLine.epsilon`; a `SymmetricCategory` instance) | **general** (D2; locally constant degrees `LocDeg R` since D2b, signs `sgn` in `Deligne/LocSign.lean`) |
 | §4.3, 4.9, 4.12 | `det` as a determinant functor: (a) additivity, naturally in isomorphisms; (b)/(c) zero objects; (d) associativity; (4.3.1) Koszul compatibility; `det(-1) = ε` | `Deligne/DetFunctor.lean` (`detGr`, `detGrMap`, `sigma`, `sigma_natural`, `sigma_left`, `sigma_right`, `sigma_assoc`, `sigma_comm`, `detGrMap_neg`) | **general** (D2) |
@@ -231,4 +231,36 @@ Still open in D1:
     (the full 2-categorical universal property). Only uniqueness among strict functors is
     proved.
 - **Receipt.** `verification/universal_weierstrass/RECEIPT_2026-10-28_D2b_virtual.txt`: 16 axiom
+  reports, all `[propext, Classical.choice, Quot.sound]`; the source scan is clean.
+
+## D1d details (2026-10-28): universal perfect models (Mumford's lemma, two-term case)
+
+- **Flatness.**
+  - `flat_prod`: products of flat modules are flat.
+  - `flat_of_shortExact`: the kernel of a surjection of flat modules is flat. This uses Mathlib's
+    `lTensor_injective_of_exact_of_flat`.
+- **Universality.**
+  - `ShortExact.baseChange_of_flat`: a short exact sequence with flat cokernel stays exact after
+    base change.
+  - `IsQIso.baseChange_of_flat`: a quasi-isomorphism `K → C` with `C¹` flat stays one after every
+    base change, so models of flat complexes are universal.
+- **Mumford's lemma, two-term case** (`exists_universal_model`).
+  - Setting: `R` noetherian with connected `Spec R`, and `C = (C⁰ → C¹)` with flat terms and
+    finitely generated `H⁰` and `H¹`.
+  - Construction: lift generators of `H¹` to `f : R^n → C¹` and take `P⁰ = ker(R^n × C⁰ → C¹)`,
+    the fibre product.
+  - `P⁰` is flat (`flat_of_shortExact`) and finite (from `H⁰` and noetherianity), hence finitely
+    presented and projective. It has constant rank because the rank is locally constant and
+    `Spec R` is connected.
+  - Conclusion: `(P⁰ → R^n) → C` is a quasi-isomorphism, and remains one after every base
+    change.
+- **`det` of flat complexes.** `modelIso_baseChange_flat`: the canonical isomorphism between the
+  determinants of any two models of a flat complex commutes with every base change. Together
+  with `modelIso_self` and `modelIso_trans`, this gives `det Rf_*` from any universal model,
+  independently of the model and compatibly with base change.
+- **Regression.** `weierstrass_cohModel_universal`: the Weierstrass cohomology model is universal.
+- **Still open.** The geometric input: for a proper flat curve `X → Spec R` with a finite affine
+  cover, the Čech complex of an `R`-flat quasi-coherent sheaf has flat terms and finitely
+  generated cohomology (coherence of `Rf_*`). It is proved for the Weierstrass family.
+- **Receipt.** `verification/universal_weierstrass/RECEIPT_2026-10-28_D1d_universal.txt`: 11 axiom
   reports, all `[propext, Classical.choice, Quot.sound]`; the source scan is clean.

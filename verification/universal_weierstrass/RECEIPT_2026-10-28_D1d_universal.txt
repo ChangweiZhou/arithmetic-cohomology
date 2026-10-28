@@ -1,0 +1,41 @@
+# Receipt (targeted: the listed modules' oleans were deleted and rebuilt; imports are covered by earlier receipts)
+date_utc: 2026-10-28T02:42:57Z
+git_head_before_commit: 3684195a77054e02174b229cd8bea4349c5d49e1
+lean: Lean (version 4.28.0, x86_64-unknown-linux-gnu, commit 7e01a1bf5c70fc6167d49c345d3bf80596e9a79b, Release)
+lake: Lake version 5.0.0-src+7e01a1b (Lean version 4.28.0)
+mathlib checkout HEAD: 8f9d9cff6bd728b17a24e163c9402775d9e6a365
+
+## sha256 of checked sources
+292401265740841c90d7e6274fa074fc09281ebe0eed26b278c582e5f12dd82a  RequestProject/Deligne/UniversalModel.lean
+6d67bb83a87a9a0e73827836fa59b53b700bc53b77c02c24f6e4fa77567ea934  Verification/DeligneD1dAudit.lean
+
+## command 1: lake build RequestProject.Deligne.UniversalModel
+⚠ [2312/2314] Replayed RequestProject.Deligne.DetExact
+⚠ [2314/2396] Replayed RequestProject.Deligne.DetCompat
+⚠ [2372/2396] Replayed RequestProject.Deligne.LineInvertible
+⚠ [2374/2396] Replayed RequestProject.Deligne.TwoTermComp
+⚠ [2375/2396] Replayed RequestProject.Deligne.TwoTermModel
+⚠ [2376/2396] Replayed RequestProject.Deligne.TwoTermBaseChange
+⚠ [2393/2396] Replayed RequestProject.Deligne.CohModel
+⚠ [2396/2396] Built RequestProject.Deligne.UniversalModel (8.9s)
+Build completed successfully (2396 jobs).
+exit_code: 0
+
+## command 2: lake env lean Verification/DeligneD1dAudit.lean
+'ArithCoh.Deligne.flat_prod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.flat_of_shortExact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.ShortExact.baseChange_of_flat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.IsQIso.baseChange_of_flat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.mum_isQIso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.mumP0_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.mumP0_projective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.mumP0_hasRank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.exists_universal_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.modelIso_baseChange_flat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.UniversalWeierstrass.weierstrass_cohModel_universal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+exit_code: 0
+
+## source scan: grep -nwE sorry|admit|axiom|unsafe|implemented_by|native_decide (lines containing #print axioms removed)
+(no matches)
