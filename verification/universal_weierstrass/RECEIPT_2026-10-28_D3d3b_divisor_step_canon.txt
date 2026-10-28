@@ -1,0 +1,57 @@
+# Receipt (targeted: the listed modules' oleans were deleted and rebuilt; imports are covered by earlier receipts)
+date_utc: 2026-10-28T18:46:35Z
+git_head_before_commit: acb5dd0139466fef3127352a20b95d453a610eb1
+lean: Lean (version 4.28.0, x86_64-unknown-linux-gnu, commit 7e01a1bf5c70fc6167d49c345d3bf80596e9a79b, Release)
+lake: Lake version 5.0.0-src+7e01a1b (Lean version 4.28.0)
+mathlib checkout HEAD: 8f9d9cff6bd728b17a24e163c9402775d9e6a365
+
+## sha256 of checked sources
+dc634d456fb417d3efd7a55db4bd30c412b04875d87abe974c48b45a74578d7f  RequestProject/Deligne/DivisorCanon.lean
+d8c1405b9fef892234dce9305ef19370ed4a90f4ff9730b2bc9bd32e0988339e  RequestProject/Deligne/DivisorCanonIndep.lean
+b86ec8bd08ee4838ab085abe7b4e25b4291fea0ab0ac7cba3426931c58b74e47  RequestProject/Deligne/DivisorCanonModels.lean
+96c7d12faffdeaa974206be17f82a68f5e5f00e60e97082c219677ac049e8e5d  Verification/DeligneD3d3bAudit.lean
+
+## command 1: lake build RequestProject.Deligne.DivisorCanon RequestProject.Deligne.DivisorCanonIndep RequestProject.Deligne.DivisorCanonModels
+⚠ [2312/2351] Replayed RequestProject.Deligne.DetExact
+⚠ [2313/2351] Replayed RequestProject.Deligne.DetCompat
+⚠ [2371/2527] Replayed RequestProject.Deligne.LineInvertible
+⚠ [2373/2527] Replayed RequestProject.Deligne.TwoTermComp
+⚠ [2766/2881] Replayed RequestProject.Deligne.HermitianCompare
+⚠ [2767/2881] Replayed RequestProject.Deligne.TwoTermModel
+⚠ [2768/2881] Replayed RequestProject.Deligne.TwoTermBaseChange
+⚠ [2770/2881] Replayed RequestProject.Deligne.Norm
+⚠ [2774/2881] Replayed RequestProject.Deligne.LocSign
+⚠ [2775/2881] Replayed RequestProject.Deligne.GradedLine
+⚠ [2776/2881] Replayed RequestProject.Deligne.DetFunctor
+⚠ [2777/2881] Replayed RequestProject.Deligne.ComplexSES
+⚠ [2784/2881] Replayed RequestProject.Deligne.CohModel
+⚠ [2787/2881] Replayed RequestProject.Deligne.UniversalModel
+⚠ [2788/2881] Replayed RequestProject.Deligne.TwoChart
+⚠ [2789/2881] Replayed RequestProject.Deligne.DualComplex
+⚠ [2790/2881] Replayed RequestProject.Deligne.TwoChartDuality
+⚠ [2826/2881] Replayed RequestProject.Deligne.NormVirtual
+⚠ [8054/8069] Replayed RequestProject.Deligne.ProjectiveLine
+⚠ [8061/8069] Replayed RequestProject.Deligne.P1Duality
+⚠ [8064/8069] Replayed RequestProject.Deligne.DetPairing
+⚠ [8066/8069] Replayed RequestProject.Deligne.StepCanon
+✔ [8067/8069] Built RequestProject.Deligne.DivisorCanon (250s)
+✔ [8068/8069] Built RequestProject.Deligne.DivisorCanonIndep (30s)
+⚠ [8069/8069] Built RequestProject.Deligne.DivisorCanonModels (125s)
+Build completed successfully (8069 jobs).
+exit_code: 0
+
+## command 2: lake env lean Verification/DeligneD3d3bAudit.lean
+'ArithCoh.Deligne.divW' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.divW_symm_tmul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.divW_extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.divW_extend'' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.divW_congr_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.divW_indep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.divW_models' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.divisorDetOfModels_eq_divW' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.isQIso_basis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.divisorDetOfModels_canon' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit_code: 0
+
+## source scan: grep -nwE sorry|admit|axiom|unsafe|implemented_by|native_decide (lines containing #print axioms removed)
+(no matches)

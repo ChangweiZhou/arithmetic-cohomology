@@ -5,6 +5,18 @@ Updated 2026-10-28 for `codex/mumford-branch` (newest entry first; the 2026-10-1
 This page is the branch's current navigation and proof-boundary summary;
 dated reports remain historical evidence.
 
+## October 28 (Deligne D3d-3b): canonicity of the chart divisor step (checked)
+
+Receipt `verification/universal_weierstrass/RECEIPT_2026-10-28_D3d3b_divisor_step_canon.txt` (10 reports, standard).
+`Deligne/DivisorCanon.lean`, `DivisorCanonIndep.lean`, `DivisorCanonModels.lean`:
+- `divW`: D4c-4's chart divisor step with an arbitrary window; `divW_extend` (sign
+  `(−1)^{l·deg D}`); `divW_indep`;
+- **`divisorDetOfModels_canon`**: `(−1)^{n·deg D}·divisorDetOfModels` (with `n = rank Q¹`) is
+  independent of both models.
+
+The composites built on it (rows D4b-1, D4c-1, D4c-4, D4e-1, D3b-1, D4f-1 of the sign table)
+are not yet restated one by one.
+
 ## October 28 (Deligne D3d-3): the canonical biadditivity isomorphism of `⟨ , ⟩` (checked)
 
 Receipt `verification/universal_weierstrass/RECEIPT_2026-10-28_D3d3_canonical_biadditivity.txt` (20 reports, standard).

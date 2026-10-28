@@ -100,7 +100,7 @@ of the sub-bundle's model); restate via `stepN`**. The restatements are part of 
 |---|---|---|---|
 | D4b-1 | `TwoChart.lean` | `twoChart_detDivisor` | one step `M(−D) → M` (window of `M(−D)`) |
 | D4c-1 | `P1Var2.lean` | `p1DivisorDet`, `p1Var2Gen`, `p1Var2` | `twoChart_detDivisor` for `𝒪 → 𝒪(d·[0])` and for `ω → ω(d·[0])` |
-| D4c-4 | `DivisorModel.lean` | `divisorDetOfModels` | one step, for arbitrary models |
+| D4c-4 | `DivisorModel.lean` | `divisorDetOfModels` | one step, for arbitrary models. **Restated (D3d-3b)**: `(−1)^{n·deg D}·divisorDetOfModels`, `n = rank Q¹`, is model-independent (`divisorDetOfModels_canon`) |
 | D4c-4 | `WeierstrassVar2.lean` | `wDivL`, `wDivω`, `wVar2` | `divisorDetOfModels` along `zDiv m` |
 | D4e-1 | `GeneralVar2.lean` | `var2OfSerreData`, `var2OfP1Transfer`, `wVar2General` | `divisorDetOfModels` (two steps) |
 | D3b-1 | `DetPairing.lean` | `divStep`, `pairDetDivisor`, `pairDetAdd`, `pairDetAddLeft`, `pairDetDiff`, `pairDetTwoCharts` | `divisorDetOfModels` (`divStep`), two to eight steps |
@@ -1471,4 +1471,30 @@ connected base.
   `congrArg`/`trans` terms and pre-stated hypotheses.
 - **Receipt.** `verification/universal_weierstrass/RECEIPT_2026-10-28_D3d3_canonical_biadditivity.txt`:
   20 reports, all `[propext, Classical.choice, Quot.sound]`; both commands exit 0; the source
+  scan is clean.
+
+## D3d-3b details (2026-10-28): canonicity of the chart divisor step
+
+`Deligne/DivisorCanon.lean`, `DivisorCanonIndep.lean`, `DivisorCanonModels.lean` (split into three
+cached modules of under 200 lines each).
+
+- **Proved in general** (two-chart data `(M₀, M₁, M₀₁; r₀, r₁)` with `M₀` an `A₀`-module, `D ⊂ U₀`
+  an effective divisor, any nontrivial ring):
+  - `divW f`: the chart divisor step computed with an arbitrary window `f : Rᵏ → M₀₁` for
+    `M(−D)`, between arbitrary models of `C(M)` and `C(M(−D))`.
+  - `divisorDetOfModels_eq_divW`: D4c-4's step is `divW` for the window `v₁ ∘ b⁻¹`, followed by
+    `detRestrict`.
+  - `divW_extend`: extending the window by `l` columns multiplies the step by `(−1)^{l·deg D}`.
+    `divW_indep`: `(−1)^{k·deg D} divW f` does not depend on `f`.
+  - `divW_models`: `divW` is natural in both models.
+  - **`divisorDetOfModels_canon`**: for models `(Q, b)`, `(Q', b')` of `C(M(−D))` with `n`, `n'`
+    columns and models `P`, `P'` of `C(M)`,
+    `(−1)^{n·deg D} (modelIso_Q ⊗ 1) ∘ divisorDetOfModels = (−1)^{n'·deg D} divisorDetOfModels' ∘ modelIso_P`.
+- **Reused.** D3d-2a's `ses_jFp`, `isLift_jFp`, `detQ_acyclic'`, `detSES_twoFilt`, `appL`; D4b-1's
+  `fp_ses`; D1c's `modelIso_trans`, `modelIso_eq`.
+- **Not done.** The composites in the sign table built on `divisorDetOfModels` or
+  `twoChart_detDivisor` are not restated one by one. Each is a composite of such steps with
+  model-independent maps, so its normalization is the product of the per-step signs.
+- **Receipt.** `verification/universal_weierstrass/RECEIPT_2026-10-28_D3d3b_divisor_step_canon.txt`:
+  10 reports, all `[propext, Classical.choice, Quot.sound]`; both commands exit 0; the source
   scan is clean.
