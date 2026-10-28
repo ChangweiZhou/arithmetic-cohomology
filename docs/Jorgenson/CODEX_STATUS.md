@@ -262,3 +262,30 @@ milestone is now closed. Remaining D1 family work: normalization of the global c
 compactness/properness across the central parameter, genus and the core vanishing-cycle
 identification. Fay periods and D2-D6 remain open; no `OneNodePeriods` or `OneNodeDegeneration`
 inhabitant has been supplied.
+
+## D1 global central fiber and its exact two-point quotient now checked
+
+Six new modules construct the actual continuous central-fiber map from the fixed normalization:
+`PlumbingCentralBranches`, `PlumbingCentralNormalization`, `PlumbingCentralSurjection`,
+`PlumbingCentralIdentifications`, `PlumbingCentralKernel`, and `PlumbingCentralQuotient`.
+The first two prove the three local maps agree on the actual quotient overlaps and give a
+continuous global `centralNormalization`. Surjectivity is proved from the actual central neck
+axis equation and the exterior/neck cover. Thus a compact connected normalization has a compact
+connected central fiber.
+
+`centralNormalization_eq_iff` proves its full equality kernel: points have equal images exactly
+when they are equal or are the two marked points in either order. The marked points are proved
+distinct, and `centralNormalization_eq_node_iff` says they are exactly the node's preimage.
+For a compact fixed base, `centralQuotientHomeomorph` identifies the **actual global central
+fiber** with the quotient of that base identifying only those two points. No central-fiber
+identification or compactness is supplied as a hypothesis about the varying family.
+
+The fresh six-module run and 49 passing explicit-declaration axiom receipts are recorded in
+`verification/jorgenson-degeneration-central-normalization-20261028/receipt.json` and
+`Verification/JorgensonDegenerationCentralNormalizationAudit.lean`. All six prior dependency
+receipts have matching source/configuration hashes.
+
+Still open: holomorphicity of this global normalization map into the total space, properness
+across the parameter disk, genus and the core vanishing-cycle identification, Fay normalized
+differentials and periods, and D2-D6. The topological identification and compactness of the central
+fiber listed as open in earlier historical milestones are now proved.
