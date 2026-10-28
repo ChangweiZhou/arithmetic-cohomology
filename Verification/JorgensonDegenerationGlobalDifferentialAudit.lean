@@ -1,0 +1,18 @@
+import RequestProject.Jorgenson.Degeneration.SurfaceDifferentialGluing
+import RequestProject.Jorgenson.Degeneration.SurfaceOpenDifferentials
+import RequestProject.Jorgenson.Degeneration.PlumbingDifferentialAtlas
+import RequestProject.Jorgenson.Degeneration.PlumbingGlobalDifferential
+
+#print axioms ArithCoh.Jorgenson.Degeneration.Differentials.gluedAtlas
+#print axioms ArithCoh.Jorgenson.Degeneration.Differentials.glue
+#print axioms ArithCoh.Jorgenson.Degeneration.Differentials.openAtlas
+#print axioms ArithCoh.Jorgenson.Degeneration.Differentials.restrict
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.neckDifferentialAtlas
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.differentialChart
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.differentialChart_cross
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.differentialChart_holomorphic
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingDifferentialAtlas
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.neckHolomorphicDifferential
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.ExteriorNeckMatch
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.globalSewnDifferential
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.globalSewnDifferential_core_period

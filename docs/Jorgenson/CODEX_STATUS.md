@@ -412,3 +412,22 @@ The 45 explicit-declaration axiom checks and source gate pass in
 `Verification/JorgensonDegenerationExteriorSewingAudit.lean` and
 `verification/jorgenson-degeneration-exterior-sewing-20261028/receipt.json`. Eleven earlier
 dependency receipts were checked for matching source/configuration hashes.
+
+## Actual plumbing differential gluing constructor
+
+`SurfaceOpenDifferentials` restricts the finite atlas and holomorphic covectors to the fixed open
+exterior. `SurfaceDifferentialGluing` constructs global holomorphic covectors on an actual two-piece
+open cover from the forward derivative matching law; the reverse law is proved using inverse
+transition derivatives. `PlumbingDifferentialAtlas` supplies that finite atlas on the original
+plumbing quotient and installs the proved Laurent neck coefficient as an actual covector.
+`PlumbingGlobalDifferential.globalSewnDifferential` then constructs a global fiber differential
+from the explicit local `ExteriorNeckMatch` identity. Its exterior and neck coefficients are exact,
+and its core A-period is `2πi*r` by the earlier actual-core calculation.
+
+This is a gluing constructor, **not** a discharge of `ExteriorNeckMatch`: deriving that identity
+from the fixed normalization's third-kind kernel and the solved coefficient equation remains open.
+Accordingly, global normalized Fay families, period matrices and `OneNodePeriods` remain open.
+The four fresh builds and all 13 explicit-declaration axiom checks pass, with twelve earlier
+source/config-pinned dependency receipts checked in
+`verification/jorgenson-degeneration-global-differential-20261028/receipt.json` and
+`Verification/JorgensonDegenerationGlobalDifferentialAudit.lean`.
