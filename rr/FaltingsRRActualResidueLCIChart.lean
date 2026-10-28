@@ -99,7 +99,7 @@ theorem actualHorizontalResidue_originalLCIChart
   · rw [List.length_append, List.length_singleton, C.regularImmersion.length j,
       C.codimension_add_one]
 
-private theorem actualResidue_refinedAmbientEquations
+theorem actualResidue_refinedAmbientEquations
     (V : (ArithCoh.Projective.space (𝓞 K) C.dimension).affineOpens) (hV : V.1 ≤ U) :
     let ρ := ((ArithCoh.Projective.space (𝓞 K) C.dimension).presheaf.map (homOfLE hV).op).hom
     RingTheory.Sequence.IsWeaklyRegular

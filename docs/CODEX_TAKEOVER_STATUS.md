@@ -121,3 +121,30 @@ or one original atlas chart. Over a finite residue field it can meet every
 coordinate hyperplane. No such chart existence is assumed. The next comparison
 must descend justified local Jacobian/lattice calculations (or prove a valid
 semilocal affine construction). The approved line-bundle final endpoint is unchanged.
+
+## Actual signed Jacobian and original rational coefficients
+
+The original function field is canonically identified with the same generic
+K-tensor field used by the trace order. Actual residue-line frame coefficients
+are faithful, commute with restriction, and preserve the original tensor scalar
+inclusion. The SAME original Cartier section produces a native ideal basis,
+principal equation, regularity and actual ambient lift. Its signed Jacobian is
+lift-independent and equals the signed determinant in the actual ambient
+Kähler basis. A concrete local coefficient/J formula is constructed; its
+cancellation theorem retains explicit nonzero-Jacobian hJ. Twenty-eight named
+recursive importing audits pass in both environments. See
+`residue-jacobian/receipt.json` for current source hashes and exact scope.
+
+The next actual arithmetic-surface producer is local nonvanishing and the
+residue/trace-dual lattice norm comparison. A global residue map, its full overlap
+independence, a global standard arithmetic chart, and general duality are not
+required if local determinant norms close the approved minimal product identity.
+Existing function-field and differential theorems are preferred to new algebra
+frameworks. No arbitrary-base or generic-case theorem is an endpoint.
+
+Resource precision: default-limit statements concern new producer and audit
+commands and new proofs. Some preserved upstream dependency sources carry
+pre-existing scoped resource options, inventoried in the current receipt;
+none were increased. The narrow Jacobian adaptation avoids eight divergent
+legacy source owners, including duplicate LCIAtlas declarations, without any
+publication RequestProject owner migration.
