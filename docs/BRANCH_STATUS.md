@@ -5,6 +5,16 @@ Updated 2026-10-28 for `codex/mumford-branch` (newest entry first; the 2026-10-1
 This page is the branch's current navigation and proof-boundary summary;
 dated reports remain historical evidence.
 
+## October 28 (Deligne D2): Picard categories, graded lines, `det` as a determinant functor, Lemma 4.8 (checked)
+
+Receipt `verification/universal_weierstrass/RECEIPT_2026-10-28_D2_picard.txt` (13 reports, standard or fewer axioms). Details:
+`docs/DELIGNE_FORMALIZATION_STATUS.md`, section "D2 details".
+- `Deligne/GradedLine.lean`: `GrLine R` is a symmetric monoidal Picard groupoid under the Koszul
+  rule, and `ε((a, L)) = (-1)^a`.
+- `Deligne/DetFunctor.lean`: Deligne 4.3(a)–(d), (4.3.1) and 4.9 for `det`.
+- `Deligne/Lemma48.lean`: Lemma 4.8.
+- Open: the universal category `V(A)`.
+
 ## October 28 (Deligne D1c): perfect models, independence of the model, base change (checked)
 
 Receipt `verification/universal_weierstrass/RECEIPT_2026-10-28_D1c_models.txt` (22 reports, standard or fewer axioms). Details:

@@ -1,0 +1,42 @@
+# Receipt (targeted: the listed modules' oleans were deleted and rebuilt; imports are covered by earlier receipts)
+date_utc: 2026-10-28T02:12:56Z
+git_head_before_commit: 4e0ec11a10612cd8cbc44ef40bdbd76d490ed751
+lean: Lean (version 4.28.0, x86_64-unknown-linux-gnu, commit 7e01a1bf5c70fc6167d49c345d3bf80596e9a79b, Release)
+lake: Lake version 5.0.0-src+7e01a1b (Lean version 4.28.0)
+mathlib checkout HEAD: 8f9d9cff6bd728b17a24e163c9402775d9e6a365
+
+## sha256 of checked sources
+00f37e7e31fa4026cb7a697614430e206330e3f36c8bd74e510b3bf5677723d8  RequestProject/Deligne/GradedLine.lean
+65a3de6b6c54df4e70ba5201eaf210616e233b582da419aa20cfc62a7f2e3967  RequestProject/Deligne/DetFunctor.lean
+8e194d41eb5fe7631e679a6105d7bbd5847195cbdf7702ddd39f6123a9109bbb  RequestProject/Deligne/Lemma48.lean
+cb1c325383aa31a1d6926b2676003bfca253724c170fb373f52db3ce069db612  Verification/DeligneD2Audit.lean
+
+## command 1: lake build RequestProject.Deligne.GradedLine RequestProject.Deligne.DetFunctor RequestProject.Deligne.Lemma48
+⚠ [2370/2377] Replayed RequestProject.Deligne.DetExact
+⚠ [2371/2377] Replayed RequestProject.Deligne.DetCompat
+⚠ [2372/2377] Replayed RequestProject.Deligne.LineInvertible
+⚠ [2374/2377] Replayed RequestProject.Deligne.TwoTermComp
+⚠ [2375/2377] Built RequestProject.Deligne.GradedLine (7.1s)
+⚠ [2376/2377] Built RequestProject.Deligne.DetFunctor (10s)
+⚠ [2377/2377] Built RequestProject.Deligne.Lemma48 (12s)
+Build completed successfully (2377 jobs).
+exit_code: 0
+
+## command 2: lake env lean Verification/DeligneD2Audit.lean
+'ArithCoh.Deligne.GrLine.isPicard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.GrLine.epsilon' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.GrLine.koz_mul_koz' depends on axioms: [propext]
+'ArithCoh.Deligne.detGrMap_refl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.detGrMap_trans' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.detGrMap_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.sigma_natural' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.sigma_assoc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.sigma_comm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.sigma_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.sigma_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.GrLine.tensorμ_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.lemma_4_8' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit_code: 0
+
+## source scan: grep -nwE sorry|admit|axiom|unsafe|implemented_by|native_decide (lines containing #print axioms removed)
+(no matches)

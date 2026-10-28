@@ -20,7 +20,10 @@ Status values:
 | §1.1 | free seed (Weierstrass) | `Infrastructure/DetLine.lean`, `Infrastructure/DetStep.lean`, `Infrastructure/CechPointStep.lean` | free modules |
 | §1.1 | `det` of a two-term complex `C` (for instance a Čech complex of `Rf_*F`) through perfect models; independence of the model; base change | `Deligne/TwoTermModel.lean` (`exists_lift`, `lift_homotopic`, `modelIso`, `modelIso_self`, `modelIso_trans`); `Deligne/TwoTermBaseChange.lean` (`IsQIso.baseChange`, `detQ_baseChange`, `modelIso_baseChange`); `Deligne/CohModel.lean` (`cohModel_isQIso`) | **general** (D1c); existence of universal perfect models for proper flat `f` **open** |
 | §1.1 | regression: Weierstrass Čech complex of `𝒪` | `Deligne/CohModel.lean` (`weierstrass_cohModel_isQIso`, `weierstrass_H0_rank`, `weierstrass_H1_rank`); older `UniversalWeierstrass/Lambda*.lean`, `BaseChangeIso.lean` | Weierstrass |
-| §4 | Picard categories, `V(X)`, `det` on `V(X)` | — | open |
+| §4.1 | commutative Picard categories; graded lines with the Koszul rule; `ε((a,L)) = (-1)^a` | `Deligne/GradedLine.lean` (`IsPicard`, `GrLine`, `GrLine.isPicard`, `GrLine.epsilon`; a `SymmetricCategory` instance) | **general** (D2; constant degrees) |
+| §4.3, 4.9, 4.12 | `det` as a determinant functor: (a) additivity, naturally in isomorphisms; (b)/(c) zero objects; (d) associativity; (4.3.1) Koszul compatibility; `det(-1) = ε` | `Deligne/DetFunctor.lean` (`detGr`, `detGrMap`, `sigma`, `sigma_natural`, `sigma_left`, `sigma_right`, `sigma_assoc`, `sigma_comm`, `detGrMap_neg`) | **general** (D2) |
+| §4.8 | Lemma 4.8 (`3 × 3` diagrams) | `Deligne/Lemma48.lean` (`lemma_4_8`) | **general** (D2) |
+| §4.2–4.6 | the universal Picard category `V(A)` and the factorization `det : V(Vect X) → P` | — | **open** |
 | §6 | `⟨L, M⟩`, norms `N_{D/S}`, symbols, Weil reciprocity, `⟨𝒪(D), M⟩ ≅ N_{D/S}(M)` | `Deligne.lean`, `NormLine.lean`, `NormMap.lean`, `DeligneSymbols.lean`, `WeilReciprocity.lean`, `DivisorNorm.lean` | Weierstrass |
 | §7 | VAR2: `det Rf_*L ⊗ det Rf_*𝒪^{-1}` is a square root of `⟨L, L ⊗ ω⁻¹⟩` | `Infrastructure/Var2Step.lean` (`var2Up`, `var2Down`); `Var2Uniform.lean`, `DRRUniform.lean`, `DRRUniformY.lean` | Weierstrass: `𝒪(n·O)` and `𝒪(n·O − Q)` |
 | §9 | `I_{X/S}c²`; Mumford `(det Rf_*𝒪)^{12} ≅ ⟨ω, ω⟩`; Theorem 9.9 | `C2.lean` (localized `c₂`), `Lambda.lean`/`Closing.lean` (Mumford, Weierstrass), `DRRIso.lean` … | Weierstrass |
@@ -158,3 +161,36 @@ Still open in D1:
   complex.
 - Bounded perfect complexes of length > 2, which are not needed for curves.
 - The graded-line formalism with the commutativity sign `(-1)^{ac}` (this belongs with D2).
+
+## D2 details (2026-10-28): Picard categories and `det` as a determinant functor
+
+- **Picard categories and graded lines** (`GradedLine.lean`).
+  - `IsPicard C` says that `C` is a monoidal groupoid in which every object has a tensor inverse.
+    Commutativity is Mathlib's `SymmetricCategory`.
+  - `GrLine R` consists of pairs `(a, L)` with `a : ℤ` and `L` an invertible module.
+    - Its monoidal structure is induced from `ModuleCat R` (`Monoidal.induced`).
+    - Its braiding is the Koszul rule `ℓ ⊗ m ↦ (-1)^{ab} m ⊗ ℓ`. The hexagons and the symmetry
+      are proved elementwise.
+  - `GrLine.isPicard`: every object is invertible, with inverse `(-a, Lᵛ)`.
+  - `GrLine.epsilon`: the symmetry of `X ⊗ X` is `(-1)^a`, as in Deligne 4.1.
+  - Degrees are constant integers. On a disconnected base they would be locally constant.
+- **`det` as a determinant functor** (`DetFunctor.lean`). Here `[A] = (rk A, ⋀^{rk} A)`.
+  - Functoriality: `detGrMap` (`_refl`, `_trans`).
+  - 4.3(a): `sigma h : [B] ≅ [A] ⊗ [C]`, natural for isomorphisms of exact sequences
+    (`sigma_natural`).
+  - 4.3(b)/(c): `zeroGr : [0] ≅ 𝟙`, with `sigma_right` and `sigma_left`.
+  - 4.3(d): associativity for a two-step filtration (`sigma_assoc`).
+  - (4.3.1): for `A' × A''` the two sequences differ by the Koszul symmetry (`sigma_comm`).
+  - 4.9: `det(-1) = (-1)^{rk}`, which is `ε` (`detGrMap_neg`).
+- **Lemma 4.8** (`Lemma48.lean`, `lemma_4_8`).
+  - For a commutative `3 × 3` diagram of finite projective modules with exact rows and columns,
+    the two isomorphisms `[X] ≅ ⊗[X_i^j]` differ by the interchange `tensorμ`.
+  - Proof: the sections are chosen adapted to the diagram, using a common lift `X₂² → X` (a
+    projective lift through `X → X₂ ×_{X₂²} X²`). Then the two wedge expressions differ only by
+    swapping the middle factors.
+- **Open in D2.** The universal Picard category `V(A)` of 4.2–4.6 is not constructed, in either
+  the topological or the categorical version. What is formalized is that `det` carries the data
+  (a)–(d), (4.3.1) and Lemma 4.8, which are the data that factor through `V(Vect X)`.
+- **Receipt.** `verification/universal_weierstrass/RECEIPT_2026-10-28_D2_picard.txt`: 13 axiom
+  reports, 12 of them `[propext, Classical.choice, Quot.sound]` and one `[propext]`; the source
+  scan is clean.
