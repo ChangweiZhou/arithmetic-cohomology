@@ -701,3 +701,33 @@ All five new modules freshly compiled sequentially, all 31 declaration axiom che
 gate passed, and twenty-one prior source/config-pinned dependency receipts match in
 `verification/jorgenson-degeneration-arbitrary-neck-20261028/receipt.json` and
 `Verification/JorgensonDegenerationArbitraryNeckAudit.lean`.
+
+## Actual bounded coefficients and pinching residue for arbitrary forms
+
+`ComplexAnnulusNeighborhood` proves the radial projection norm and exact distance formula and
+uses compactness to enlarge a closed annulus inside any open neighborhood. This supplies genuinely
+wider contour radii; `AnnularClosedDiskDecomposition` consequently produces both regular functions
+holomorphic on the **closed** unit disks, with equality throughout the original open neck.
+
+`PlumbingArbitraryBoundedCoefficients` applies this to the actual continued neck coefficient of an
+arbitrary global plumbing form. The existing `fixedSeedCoefficients` construction supplies its
+bounded sequence of actual Cauchy coefficients. `fixedSeedCoefficients_reconstruct` proves the
+series reconstructs each regular function; `arbitrary_neck_bounded_decomposition` therefore proves
+every actual global form has a full-neck representation in the existing `Fay.CoeffSpace`.
+Neither boundedness nor a sewing representation is a hypothesis.
+
+`PlumbingArbitraryCorePeriod` computes the actual core integral for any such representation,
+identifies its residue with the pinching A-period divided by `2πi`, and proves that a vanishing
+pinching A-period gives a bounded representation with residue zero.
+
+The next spanning argument can now start with a global form having zero A-periods, use the derived
+zero-residue representation, subtract the actual fixed kernel corrections on the exterior, and
+reduce to fixed-base uniqueness of normalized first-kind differentials. This must then force its
+coefficient equation and allow the existing Neumann uniqueness theorem to prove it vanishes.
+That reduction, spanning, genus, symplectic marking, genuine period matrix and `OneNodePeriods`
+remain open. D2, D4, D5 and D6 remain open; D3 is Claude-owned.
+
+All four new modules freshly compiled sequentially, all 13 declaration axiom checks and the source
+gate passed, and twenty-two prior source/config-pinned dependency receipts match in
+`verification/jorgenson-degeneration-bounded-neck-20261028/receipt.json` and
+`Verification/JorgensonDegenerationBoundedNeckAudit.lean`.
