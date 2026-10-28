@@ -5,6 +5,19 @@ Updated 2026-10-28 for `codex/mumford-branch` (newest entry first; the 2026-10-1
 This page is the branch's current navigation and proof-boundary summary;
 dated reports remain historical evidence.
 
+## October 28 (Deligne D3b-1): `⟨L, M⟩` for arbitrary `L`; (7.2.1)/(7.3.1); biadditivity (checked)
+
+Receipt `verification/universal_weierstrass/RECEIPT_2026-10-28_D3b1_det_pairing.txt` (12 reports, standard).
+`Deligne/DetPairing.lean`:
+- `⟨L, M⟩ := det Rf_*((L−𝒪)(M−𝒪))` for arbitrary line bundles on two-chart curves;
+- symmetry;
+- (7.2.1) `⟨𝒪(D), M⟩ ≅ N_D(M)`;
+- the cube (biadditivity when a factor is `𝒪(E)`);
+- `⟨M, 𝒪(D − E)⟩`;
+- divisors `D₀ + D₁` meeting both charts.
+
+Next: (7.6).
+
 ## October 28 (Deligne D4e-1): (7.5.1) for general two-chart curves (checked)
 
 Receipt `verification/universal_weierstrass/RECEIPT_2026-10-28_D4e1_general_var2.txt` (5 reports, standard).

@@ -22,8 +22,8 @@ curves**. Instances (`ℙ¹`, Weierstrass) serve as regression tests, not as the
 | 1.1 | `det` of finite projective modules and two-term perfect complexes; `detQ`; independence of the model; base change; universal models | **general** (any commutative ring, constant ranks; disconnected bases via `BaseSplitting`) | — | — |
 | 1.1 | geometric input (flat Čech terms, finitely generated `Rf_*`) | projective flat curves over noetherian `R` with a two-open trivializing cover (`CurveCoherence`) | — | ≥ 3 opens; non-projective proper curves |
 | 4 | Picard categories, `det` as a determinant functor, `V(Vect)` | **general** | — | — |
-| 6 | `N_{A/R}`; `⟨𝒪(D), M⟩ = N_{D/S}(M|_D)` for `D` finite locally free; additivity; base change | **general** | Weil reciprocity, symbols, symmetry sign: `ℙ¹_S` only | symbols / Weil reciprocity on general curves; `⟨L, M⟩` for arbitrary `L` |
-| 7.1–7.2 | (7.1.1); `det` of short exact sequences of complexes; (7.2.1) for `𝒪(D)`, `D` principal in a chart, on **arbitrary** perfect models of the two-chart Čech complexes | **general** (`ner`, `detSES`, `detDivisor`, `twoChart_detDivisor`, `divisorDetOfModels`) | — | (7.2.1) for arbitrary rank-zero virtual bundles; non-principal `D` |
+| 6 | `N_{A/R}`; `⟨𝒪(D), M⟩ = N_{D/S}(M|_D)` for `D` finite locally free; additivity; base change; **`⟨L, M⟩` for arbitrary line bundles** as `det Rf_*((L−𝒪)(M−𝒪))`, with symmetry | **general** (D3; D3b-1 `pairDet`, `pairDetComm`, for two-chart curves with chart-trivial bundles) | Weil reciprocity, symbols, symmetry sign: `ℙ¹_S` only | symbols / Weil reciprocity on general curves; bundles not trivial on the charts |
+| 7.1–7.4 | (7.1.1); `det` of short exact sequences of complexes; (7.2.1) for `𝒪(D)` on arbitrary perfect models; (7.2.1)/(7.3.1) in determinant form, `⟨𝒪(D), M⟩ ≅ N_D(M)` for arbitrary `M`; the cube (7.4.1) when a factor is `𝒪(E)`, i.e. biadditivity in each slot; `⟨M, 𝒪(D − E)⟩ ≅ N_D(M) N_E(M)^{-1}`; `D = D₀ + D₁` meeting both charts | **general** for two-chart curves (`ner`, `detSES`, `divisorDetOfModels`; D3b-1 `pairDetDivisor`, `pairDetAdd`, `pairDetAddLeft`, `pairDetDiff`, `pairDetTwoCharts`) | — | the cube with no factor of the form `𝒪(E)`; divisors that are not principal on a chart, or not of the form `D₀ + D₁` |
 | 7.5 (Serre duality) | Serre duality `C(ω ⊗ L^{-1}) ≃ C(L)^∨[−1]` and `det RΓ(ω ⊗ L^{-1}) ≅ det RΓ(L)` | **general** for two-chart data satisfying the lattice conditions (`isSerreDuality_of_lattice`), with the window models (`fp_finite_of_box`, `fp_hext`); **every** vector bundle on `ℙ¹_R` trivial on the two charts, split or not (`p1Bundle_isSerreDuality`, `p1BundleData`); transfer along chart isomorphisms (`SerreData.transfer`) | Weierstrass `𝒪`, `π^*𝒪(±m)` (via transfer from `ℙ¹`) | lattice conditions for general curves finite over `ℙ¹` (local trace duality); bundles not trivial on the charts |
 | 7.5.1 | `(det Rf_*(L − 𝒪))^{⊗2} ≅ ⟨L, L ⊗ ω^{-1}⟩` | **general** for any two-chart curve with Serre duality data and `L = 𝒪(D)`, `D` a relative effective divisor principal in a chart (`var2OfSerreData`, D4e-1); for two-chart curves finite and locally free over `ℙ¹_R` with `π_*𝒪`, `π_*L` trivial on the charts, connected base, Serre duality supplied by transfer (`var2OfP1Transfer`) | regression: `𝒪(d·[0])` on `ℙ¹_R` (`p1Var2`), `𝒪(3m·O)` on the Weierstrass family (`wVar2`, `wVar2General`) | `L` not of the form `𝒪(D)` with `D` principal in a chart; disconnected bases (D4e-2) |
 | 7.6 | `M(L ⊗ N) ≅ M(L) ⊗ M(N) ⊗ ⟨L, N⟩`, `M(L^{-1} ⊗ ω) ≅ M(L)`, and compatibility | — | — | **open** |
@@ -977,5 +977,50 @@ the UniversalWeierstrass Čech complexes `dN W n` (`TwistN.lean`, `𝒪(n·O)`) 
   - Disconnected bases: the next step (D4e-2) is flat base change of Serre duality data to the
     pieces `R[1/e]` of `BaseSplitting`.
 - **Receipt.** `verification/universal_weierstrass/RECEIPT_2026-10-28_D4e1_general_var2.txt`: 5
+  reports, all `[propext, Classical.choice, Quot.sound]`; both commands exit 0; the source scan
+  is clean.
+
+## D3b-1 details (2026-10-28): `⟨L, M⟩` for arbitrary `L`; (7.2.1)/(7.3.1); biadditivity
+
+`Deligne/DetPairing.lean`, over any nontrivial commutative ring, for two-chart relative curves
+with chart rings `A₀`, `A₁`.
+
+- **`CBun`**: a line bundle given by framed chart modules (trivial on each chart), the overlap,
+  restrictions, and a perfect model. `λ = lam` is the determinant of the model.
+  - `CBun.swap` exchanges the charts with `λ` unchanged.
+  - `IsTwist D B B'` encodes `B' = B(−D)` for `D` in the first chart, as an isomorphism
+    `C(B') ≅ C(B(−D))`.
+  - `divStep` is the divisor step (7.2.1) on the models.
+- **`pairDet O L M LM` = `⟨L, M⟩ := Hom(λL ⊗ λM, λ(LM) ⊗ λ𝒪)`** is `det Rf_*((L − 𝒪)(M − 𝒪))`,
+  i.e. (7.3.1) for the rank-zero virtual bundles `L − 𝒪`, `M − 𝒪`, taken as the definition. It is
+  defined for **all** line bundles.
+  - `pairDetComm`: symmetry.
+  - `lamCongr`: `λ` of isomorphic bundles, via `modelIso`.
+- **(7.2.1) in determinant form** (`pairDetDivisor`): `⟨𝒪(D), M⟩ ≅ N_{D/S}(M|_D)`. The proof is two
+  divisor steps, `pairLines`, and second-slot multiplicativity of the norm (`pairingMul`, from
+  D3's `normTensor`, frame-independent by `normTensor_indep`).
+- **The cube / biadditivity** (`pairDetAdd`, `pairDetAddLeft`):
+  `⟨a, b ⊗ 𝒪(E)⟩ ≅ ⟨a, b⟩ ⊗ ⟨a, 𝒪(E)⟩` and `⟨b ⊗ 𝒪(E), a⟩ ≅ ⟨b, a⟩ ⊗ ⟨𝒪(E), a⟩` for
+  **arbitrary** `a`, `b`. Equivalently `det Rf_*((a − 𝒪)(b − 𝒪)(𝒪(E) − 𝒪))` is trivial, which is
+  (7.4.1) when one factor is `𝒪(E) − 𝒪`. The proof uses four divisor steps along `E`, the
+  restriction isomorphism `ab(E)|_E ⊗ 𝒪(E)|_E ≅ a(E)|_E ⊗ b(E)|_E`, and the norm.
+- **`𝒪(D₁ − D₂)`** (`pairDetDiff`): `⟨M, 𝒪(D − E)⟩ ≅ Hom(N_E(M), N_D(M))`.
+- **Divisors meeting both charts** (`pairDetTwoCharts`): for `D = D₀ + D₁`,
+  `⟨𝒪(D), M⟩ ≅ N_{D₀}(M) ⊗ N_{D₁}(M)`. It uses the cube in the second chart, via swapped
+  bundles.
+- **Scope.**
+  - The geometric relations (`L ⊗ M = LM`, twists, restrictions to divisors) enter as chart-level
+    isomorphisms. The tensor product bundle is not constructed.
+  - Bundles are trivial on each chart.
+  - Biadditivity is proved when the varying factor is `𝒪(E)` with `E` principal in a chart, or
+    in either chart by swapping. The full cube for three arbitrary bundles needs a presentation
+    `𝒪(D − E)` of one of them; that holds for `ℙ¹` and Weierstrass bundles but is not proved in
+    general.
+- **Reused vs new.**
+  - Reused: D4c-4 `divisorDetOfModels`; D4c-1 `homCancel`, `homSelfTensor`; D4a
+    `homTensorLine`; D3 `normTensor`, `frameD`, `pairingFrame`; D1c `modelIso`; D1b
+    `isQIso_of_iso`; Mathlib `distribBaseChange`, `exteriorPower.map`.
+  - New: the declarations in the audit.
+- **Receipt.** `verification/universal_weierstrass/RECEIPT_2026-10-28_D3b1_det_pairing.txt`: 12
   reports, all `[propext, Classical.choice, Quot.sound]`; both commands exit 0; the source scan
   is clean.
