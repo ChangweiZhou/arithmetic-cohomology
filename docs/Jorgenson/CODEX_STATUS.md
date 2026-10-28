@@ -325,3 +325,29 @@ The five-module run has 31 passing explicit-declaration axiom receipts in
 `Verification/JorgensonDegenerationProperNodalAudit.lean`. Fresh compiler outputs, exact source and
 configuration pins, and matching hashes for seven earlier dependency receipts are recorded in
 `verification/jorgenson-degeneration-proper-nodal-20261028/receipt.json`.
+
+## D1b local differential sewing and actual A-period now checked
+
+`PlumbingLaurentDifferential.lean` constructs the local coefficient
+`r/z + f₁(z) - τ f₂(τ/z)/z²` for arbitrary regular holomorphic disk coefficients. It proves
+holomorphicity on the existing neck and its exact covector transformation with the **actual**
+derivative of `z ↦ τ/z`: the two regular tails exchange and the residue reverses sign.
+`ComplexDiskPeriods.lean` obtains a primitive from Mathlib's proved disk primitive theorem and
+uses the real fundamental theorem of calculus to prove zero actual parameter integrals for
+regular disk differentials around closed C¹ curves.
+
+`PlumbingCorePeriods.lean` applies that cancellation to the actual geodesic core and its actual
+reflected curve. `sewnDifferential_core_period` proves the period is exactly `2πi*r`, independently
+of both regular tails; `sewnDifferential_core_normalized` gives period one for `r=1/(2πi)`.
+This extends the earlier logarithmic model integral by proving cancellation of the arbitrary
+holomorphic regular tails on the actual constructed core.
+
+These are local analytic sewing ingredients. **Global** normalized differentials, a symplectic
+A/B marking, period matrix asymptotics and `OneNodePeriods` remain open. The three-module audit has
+13 passing explicit-declaration axiom receipts in `Verification/JorgensonDegenerationLocalSewingAudit.lean`,
+with fresh builds and eight source-pinned dependency receipts checked in
+`verification/jorgenson-degeneration-local-sewing-periods-20261028/receipt.json`.
+
+The revised assignment's shared `Surface.FiniteHolAtlas` / `Conformal.AtlasMetric` interface has
+been read. D2-D5 will use it, and the global differential construction will be aligned with it.
+The local sewing coefficients and actual core-period results introduce no competing surface carrier.
