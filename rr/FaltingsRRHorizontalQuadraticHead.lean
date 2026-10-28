@@ -1,5 +1,5 @@
 import FaltingsRRHorizontalCanonicalRestrictionIntersection
-import FaltingsRRActualHorizontalIntegerHead
+import FaltingsRRHorizontalHeadInsertionDirect
 import FaltingsRRActualTerminalFold
 
 /-! SOURCE-ONLY WHOLE HORIZONTAL CONSUMER / UNCOMPILED.

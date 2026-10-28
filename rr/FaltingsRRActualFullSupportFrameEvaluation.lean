@@ -1,4 +1,4 @@
-import FaltingsRRActualPairedSuffixNorm
+import FaltingsRRSuffixInsertionAbsolute
 import FaltingsRRActualSupportGramDeterminant
 import FaltingsRRActualSupportFrameScalarApplication
 
@@ -90,10 +90,10 @@ theorem actualRRFullSupportFrameEvaluation
     ‖actualRREvaluatedSuffixForm C σ hSmooth (complexLine C σ N)
         (complexLine_locallyRankOne C σ N hN) l ss
       ((actualRRFullSupportQuotientExterior C E σ N hN).symm (topDetVector b))‖ =
-    ‖(fun i k : Fin n =>
+    ‖Matrix.det (fun i k : Fin n =>
       l (primeHorizontalOriginalPoint C E σ ((Fintype.equivFin J).symm (finCongr hn i)))
         (actualRRRestrictionPointEvaluation C E σ N
-          ((Fintype.equivFin J).symm (finCongr hn i)) (b k))).det‖ := by
+          ((Fintype.equivFin J).symm (finCongr hn i)) (b k)) : Matrix (Fin n) (Fin n) ℂ)‖ := by
   letI : Algebra K ℂ := σ.toAlgebra
   letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
   letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
@@ -109,31 +109,41 @@ theorem actualRRFullSupportFrameEvaluation
     dsimp only [bn, actualRRFullSupportQuotientExterior]
     rw [topDetVector_reindex_finCongr, topExteriorTransport_topDetVector]
     congr 1
-    apply Module.Basis.ext
+    apply Module.Basis.eq_of_apply_eq
     intro i
-    simp only [Module.Basis.map_apply, LinearEquiv.apply_symm_apply]
+    simp only [Module.Basis.map_apply]
+    exact (e.apply_symm_apply (b i)).symm
   rw [hb]
   change ‖originalEvaluatedTopForm bs _ (topDetVector bn)‖ = _
   rw [originalEvaluatedTopForm_basis_independent bs bn,
     originalEvaluatedTopForm_topDetVector]
   let T : Matrix (Fin (ss).length) (Fin (ss).length) ℂ := fun i k =>
-    l ss[i.val] (actualRRSuffixPointEvaluation C σ (complexLine C σ N) ss ss[i.val]
+    l (ss[i.val]'i.isLt) (actualRRSuffixPointEvaluation C σ (complexLine C σ N) ss (ss[i.val]'i.isLt)
       (List.getElem_mem i.isLt) (bn k))
   change ‖T.det‖ = _
   have hT : T.submatrix (finCongr hlen) (finCongr hlen) =
       (fun i k : Fin n =>
         l (primeHorizontalOriginalPoint C E σ ((Fintype.equivFin J).symm (finCongr hn i)))
           (actualRRRestrictionPointEvaluation C E σ N
-            ((Fintype.equivFin J).symm (finCongr hn i)) (b k))) := by
+            ((Fintype.equivFin J).symm (finCongr hn i)) (b k)) : Matrix (Fin n) (Fin n) ℂ) := by
     ext i k
-    have hi : ss[(finCongr hlen i).val] =
+    have hi : (ss[(finCongr hlen i).val]'(finCongr hlen i).isLt) =
         primeHorizontalOriginalPoint C E σ ((Fintype.equivFin J).symm (finCongr hn i)) := by
       simp only [primeHorizontalOrderedPoints, List.getElem_ofFn, finCongr_apply]
+      rfl
+    have key : ∀ (q q' : Pt) (hqq : q = q') (hq : q ∈ ss)
+        (x : HR φ (cokernel (iteratedInclusion f (complexLine C σ N) ss)) 0)
+        (y : GeometricComplexPointFibre (complexLine C σ N) q'.val),
+        (∀ hq' : q' ∈ ss, actualRRSuffixPointEvaluation C σ (complexLine C σ N) ss q' hq' x = y) →
+        l q (actualRRSuffixPointEvaluation C σ (complexLine C σ N) ss q hq x) = l q' y := by
+      intro q q' hqq hq x y hy
+      subst hqq
+      rw [hy hq]
     simp only [T, Matrix.submatrix_apply, bn, Module.Basis.reindex_apply,
       Equiv.symm_apply_apply, Module.Basis.map_apply]
-    rw [hi, actualRRFullSupportQuotientH0_evaluation]
-    change l _ (actualRRRestrictionPointEvaluation C E σ N _ (e (e.symm (b k)))) = _
-    rw [LinearEquiv.apply_symm_apply]
+    refine key _ _ hi _ _ _ (fun _ => ?_)
+    rw [actualRRFullSupportQuotientH0_evaluation C E σ N hN ((Fintype.equivFin J).symm (finCongr hn i))]
+    exact congrArg _ (e.apply_symm_apply (b k))
   have hd := Matrix.det_submatrix_equiv_self (finCongr hlen) T
   rw [hT] at hd
   exact congrArg norm hd.symm

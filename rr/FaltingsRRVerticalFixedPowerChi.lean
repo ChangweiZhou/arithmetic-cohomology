@@ -55,23 +55,18 @@ local notation "logNv" => Real.log (Ideal.absNorm (v).asIdeal : ℝ)
 local notation "α" => actualRRNativePrimeRestrictionDegree C p hp hregular hdim p
 local notation "dN" => actualRRNativeRestrictionDegree C p hp N hN
 
-/-- Generic determinant-pullback homogeneity on the complex fibre, in the exact
-shape produced by unfolding the tail norms below. -/
-private theorem powerChi_detPull_smul (σ : K →+* ℂ) (L N' : C.X.Modules)
-    (s : (Scheme.Modules.pullback (complexFibreι C σ)).obj L ≅
-      (Scheme.Modules.pullback (complexFibreι C σ)).obj N')
-    (ν : pointLambda C σ (complexLine C σ N') → ℝ) (hν : ∀ (c : ℂ) y, ν (c • y) = ‖c‖ * ν y)
-    (c : ℂ) (x : pointLambda C σ (complexLine C σ L)) :
+/-- Generic determinant-pullback homogeneity on the complex fibre. -/
+private theorem powerChi_detPull_smul (σ : K →+* ℂ) {A B : (complexFibre C σ).Modules}
+    (s : A ≅ B) (ν : pointLambda C σ B → ℝ) (hν : ∀ (c : ℂ) y, ν (c • y) = ‖c‖ * ν y)
+    (c : ℂ) (x : pointLambda C σ A) :
     ν (determinantEquiv (baseHom (complexFibreMap C σ)) s (c • x)) =
       ‖c‖ * ν (determinantEquiv (baseHom (complexFibreMap C σ)) s x) :=
   (congrArg ν (LinearEquiv.map_smul _ c x)).trans (hν c _)
 
-/-- Generic determinant-pullback positivity, same shape. -/
-private theorem powerChi_detPull_pos (σ : K →+* ℂ) (L N' : C.X.Modules)
-    (s : (Scheme.Modules.pullback (complexFibreι C σ)).obj L ≅
-      (Scheme.Modules.pullback (complexFibreι C σ)).obj N')
-    (ν : pointLambda C σ (complexLine C σ N') → ℝ) (hν : ∀ y, y ≠ 0 → 0 < ν y)
-    (x : pointLambda C σ (complexLine C σ L)) (hx0 : x ≠ 0) :
+/-- Generic determinant-pullback positivity on the complex fibre. -/
+private theorem powerChi_detPull_pos (σ : K →+* ℂ) {A B : (complexFibre C σ).Modules}
+    (s : A ≅ B) (ν : pointLambda C σ B → ℝ) (hν : ∀ y, y ≠ 0 → 0 < ν y)
+    (x : pointLambda C σ A) (hx0 : x ≠ 0) :
     0 < ν (determinantEquiv (baseHom (complexFibreMap C σ)) s x) :=
   hν _ ((LinearEquiv.map_ne_zero_iff _).mpr hx0)
 
@@ -80,6 +75,7 @@ arithmetic associators that occur in the fixed signed construction. -/
 def actualRRVerticalPowerTailNorm (positive : Bool) (n : ℕ) (w : InfinitePlace K) :
     pointLambda C w.embedding (complexLine C w.embedding (M positive n)) → ℝ :=
   fun x => ν w (determinantEquiv (baseHom (complexFibreMap C w.embedding))
+    (A := complexLine C w.embedding (M positive n)) (B := complexLine C w.embedding N)
     (actualRRVerticalPowerTailComplexIso C hregular hdim p hp w.embedding N hN positive n) x)
 
 include hν in
@@ -87,7 +83,8 @@ theorem actualRRVerticalPowerTailNorm_hom (positive : Bool) (n : ℕ)
     (w : InfinitePlace K) (c : ℂ) x :
     actualRRVerticalPowerTailNorm C hregular hdim p hp N hN ν positive n w (c • x) =
       ‖c‖ * actualRRVerticalPowerTailNorm C hregular hdim p hp N hN ν positive n w x := by
-  exact powerChi_detPull_smul C w.embedding (M positive n) N
+  exact powerChi_detPull_smul C w.embedding (A := complexLine C w.embedding (M positive n))
+    (B := complexLine C w.embedding N)
     (actualRRVerticalPowerTailComplexIso C hregular hdim p hp w.embedding N hN positive n)
     (ν w) (hν w) c x
 
@@ -95,7 +92,8 @@ include hνpos in
 theorem actualRRVerticalPowerTailNorm_pos (positive : Bool) (n : ℕ)
     (w : InfinitePlace K) x (hx0 : x ≠ 0) :
     0 < actualRRVerticalPowerTailNorm C hregular hdim p hp N hN ν positive n w x :=
-  powerChi_detPull_pos C w.embedding (M positive n) N
+  powerChi_detPull_pos C w.embedding (A := complexLine C w.embedding (M positive n))
+    (B := complexLine C w.embedding N)
     (actualRRVerticalPowerTailComplexIso C hregular hdim p hp w.embedding N hN positive n)
     (ν w) (hνpos w) x hx0
 
@@ -262,6 +260,9 @@ def actualRRVerticalIntegerTailNorm (z : ℤ) (w : InfinitePlace K) :
     pointLambda C w.embedding (complexLine C w.embedding
       (sheafTensor ((powerChiLines% actualRRIntegerPrimeSheaf) C hregular hdim p z) N)) → ℝ :=
   fun x => ν w (determinantEquiv (baseHom (complexFibreMap C w.embedding))
+    (A := complexLine C w.embedding
+      (sheafTensor ((powerChiLines% actualRRIntegerPrimeSheaf) C hregular hdim p z) N))
+    (B := complexLine C w.embedding N)
     (verticalTensorUnitTail (complexFibreι C w.embedding) _ N
       ((powerChiLines% actualRRIntegerPrimeSheaf_locallyRankOne) C hregular hdim p z) hN
       ((powerChiFactors% actualRRVerticalIntegerPrimeComplexUnitIso)
@@ -281,9 +282,10 @@ theorem actualRRVerticalIntegerHaarChi_increment (z : ℤ) :
   | ofNat n =>
       exact actualRRVerticalPowerHaarChi_increment C hregular hdim p hp N hN ν hν hνpos true n
   | negSucc n =>
-      have h := actualRRVerticalPowerHaarChi_increment C hregular hdim p hp N hN ν hν hνpos false (n+1)
-      simpa only [Bool.false_eq_true, ↓reduceIte, Int.negSucc_eq,
-        Int.cast_neg, Int.cast_natCast, Nat.cast_add, Nat.cast_one] using h
+      refine (actualRRVerticalPowerHaarChi_increment C hregular hdim p hp N hN ν hν hνpos
+        false (n+1)).trans ?_
+      rw [Int.cast_negSucc]
+      simp only [Bool.false_eq_true, ↓reduceIte, Nat.cast_add, Nat.cast_one]
 end PowerSec
 
 section FixedList
@@ -396,7 +398,8 @@ theorem actualRRFixedVerticalWholeHeadHaarChi_canonical :
         (d p : ℝ) / 2 * ((powerChiNativeDivisor% actualRRNativeDivisorRestrictionDegree)
           (C₀) hregular hdim omega_rel p hp : ℝ)) *
         Real.log (Ideal.absNorm (v).asIdeal : ℝ) := by
-  rw [actualRRFixedVerticalWholeHeadHaarChi_increment]
+  rw [actualRRFixedVerticalWholeHeadHaarChi_increment (C₀) hregular hdim hSmooth P A hConnected
+    ν0 hν0 hν0pos d ps p hp]
   have hc := actualRRCanonicalNativeRestrictionDegree_add_prime
     C hregular hdim p hp omega_rel eOmega
   have hcR : ((powerChiNativeDivisor% actualRRNativeDivisorRestrictionDegree)
@@ -407,7 +410,6 @@ theorem actualRRFixedVerticalWholeHeadHaarChi_canonical :
         (SheafOfModules.unit (originalVerticalComponentScheme (C₀) p v
           ((powerChiLines% actualRRVerticalPlace_image) (C₀) p hp)).ringCatSheaf)
         (originalUnit_locallyRankOne _) : ℝ) := by exact_mod_cast hc
-  congr 1
-  nlinarith [congrArg (fun t : ℝ => (d p : ℝ) * t) hcR]
+  linear_combination ((d p : ℝ) / 2 * Real.log (Ideal.absNorm (v).asIdeal : ℝ)) * hcR
 end CanonicalFixedList
 end ArithCoh.Faltings.RiemannRochConstruction

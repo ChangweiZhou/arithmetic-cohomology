@@ -1,5 +1,5 @@
 import FaltingsRRHorizontalAdjunctionFiniteLog
-import FaltingsRRActualHorizontalFullInsertion
+import FaltingsRRHorizontalUnitConstant
 import FaltingsRRActualCanonicalPresentationGlobal
 import FaltingsRRActualCanonicalResidueDeterminant
 

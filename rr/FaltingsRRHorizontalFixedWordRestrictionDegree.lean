@@ -1,6 +1,7 @@
 import FaltingsRRHorizontalNormTensorDegree
 import FaltingsRRHorizontalPrimeRestrictionDegree
-import FaltingsRRActualHorizontalHeadRelativeChi
+import FaltingsRRHorizontalUnitConstant
+import FaltingsRRActualHorizontalHeadGram
 
 /-! SOURCE ONLY / UNCOMPILED. Exact finite06 signed power/list readback.
 The actual tensor point determinant and singleton restriction-degree owners
