@@ -202,3 +202,38 @@ The four-module audit in `Verification/JorgensonDegenerationConnectedAudit.lean`
 explicit-declaration axiom receipts. The source-pinned build and dependency checks are recorded in
 `verification/jorgenson-degeneration-connected-20261028/receipt.json`. Genus, nodal total-family
 geometry, vanishing-cycle identification, Fay periods, and D2-D6 remain open.
+
+## D1 topological total family now checked
+
+`PlumbingNodeModel.lean` constructs an open local total space in ℂ² with projection `(z,w) ↦ zw`
+over a small disk **including zero**. The central fiber is exactly the union of coordinate axes,
+and the polynomial projection is holomorphic with its only critical point at the origin.
+`neckNodeFiberHomeomorph` identifies each nonzero local fiber with the existing annular neck.
+`PlumbingNodeCoordinates.lean` proves that both sewing maps `(z,τ) ↦ (z,τ/z)` and
+`(w,τ) ↦ (τ/w,w)` are open partial homeomorphisms, holomorphic in both directions and both
+variables, including τ=0 on their nonzero-coordinate domains.
+
+`PlumbingTotalOverlap.lean` proves the exact branch sources and disjointness. `PlumbingTotalFamily.lean`
+constructs the quotient `TotalSpace B` from the fixed exterior times the parameter disk and the
+node total-space model. It proves compatibility of the piecewise projections and descends an
+actual continuous `totalProjection`. `PlumbingTotalHausdorff.lean` describes the full overlap graph
+as a union of two closed sets and proves the total quotient is Hausdorff.
+
+`GluingMap.lean` and `GluingHomeomorph.lean` prove the needed quotient universal properties.
+`PlumbingTotalFiber.lean` proves that both original pieces embed openly into a nonzero total fiber,
+that their exact overlap is the original `overlap B τ`, and that they cover that fiber. Consequently
+`fiberTotalHomeomorph` identifies **the original `Plumbing.Fiber B τ`** with the corresponding fiber
+of `totalProjection`, agreeing with both piece inclusions. Compactness and connectedness transfer
+through this homeomorphism; the metric family has not been replaced by unrelated data.
+
+The eight-module source-pinned run is
+`verification/jorgenson-degeneration-total-family-20261028/receipt.json`. Its audit source is
+`Verification/JorgensonDegenerationTotalFamilyAudit.lean`, with 92 passing explicit-declaration
+axiom receipts. All eight modules are freshly compiled sequentially, and their dependency source
+hashes match the four referenced prior passing receipts.
+
+Still open: the **global** holomorphic total-space atlas and projection (only the local polynomial
+projection and sewing maps are certified holomorphic so far), normalization of the global central
+fiber, compactness across the central parameter, genus and vanishing-cycle identification, Fay
+periods, and D2-D6. These topological results do not supply a `OneNodePeriods` or
+`OneNodeDegeneration` inhabitant.
