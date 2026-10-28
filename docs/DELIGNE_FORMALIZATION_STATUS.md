@@ -572,8 +572,21 @@ This covers D4a open items 1 and 2 in Čech form.
   - VAR2 (7.5.1)/(7.6).
   - Independence of `twoChart_detDivisor` from the choice of compatible models; this did not
     turn out to be cheap.
-  - The ranks of duals of non-free projective models are passed as hypotheses to `serreDet`;
-    they are automatic for free models such as `Pₙ`.
+  - The ranks of duals of non-free projective models were passed as hypotheses to `serreDet`.
+    Resolved in D4b-2a: `hasRank_dual` and `serreDet'`, in `Deligne/DualRank.lean`.
 - **Receipt.** `verification/universal_weierstrass/RECEIPT_2026-10-28_D4b2_duality.txt`: 20 axiom
   reports, 19 `[propext, Classical.choice, Quot.sound]` and one `[propext, Quot.sound]`; the
   source scan is clean.
+
+## D4b-2a details (2026-10-28): rank of the dual
+
+`Deligne/DualRank.lean`, over any commutative ring:
+- `rankAtStalk_exteriorPower`: `rank_p(⋀ᵏ P) = C(rank_p P, k)`.
+- `hasRank_one_of_invertible`: an invertible module has constant rank `1`.
+- **`hasRank_dual`**: `P^∨` has constant rank `r` if `P` does. The proof uses
+  `⋀ʳ(P^∨) ≅ (⋀ʳ P)^∨`, which is invertible, and `⋀ʳ⁺¹(P^∨) ≅ (⋀ʳ⁺¹ P)^∨ = 0`; then
+  `C(s, r) = 1` and `C(s, r+1) = 0` force `s = r`.
+- `serreDet'`: `serreDet` without rank hypotheses on the dual model.
+
+Receipt `verification/universal_weierstrass/RECEIPT_2026-10-28_D4b2a_dualrank.txt`: 4 reports, all
+`[propext, Classical.choice, Quot.sound]`; the source scan is clean.

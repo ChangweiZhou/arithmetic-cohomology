@@ -1,0 +1,42 @@
+# Receipt (targeted: the listed modules' oleans were deleted and rebuilt; imports are covered by earlier receipts)
+date_utc: 2026-10-28T06:28:37Z
+git_head_before_commit: a2d4de270327bb5d39c3ae302c0c049802985f60
+lean: Lean (version 4.28.0, x86_64-unknown-linux-gnu, commit 7e01a1bf5c70fc6167d49c345d3bf80596e9a79b, Release)
+lake: Lake version 5.0.0-src+7e01a1b (Lean version 4.28.0)
+mathlib checkout HEAD: 8f9d9cff6bd728b17a24e163c9402775d9e6a365
+
+## sha256 of checked sources
+764626c586bb1ab34ec3c30df22b09a2f7f0e2beeb319c501555149e90a436c2  RequestProject/Deligne/DualRank.lean
+4672360fa65037feb4c2ff814f55324b63b448333761c227e15583299b55b686  Verification/DeligneD4b2aAudit.lean
+
+## command 1: lake build RequestProject.Deligne.DualRank
+⚠ [2312/2417] Replayed RequestProject.Deligne.DetExact
+⚠ [2313/2417] Replayed RequestProject.Deligne.DetCompat
+⚠ [2371/2417] Replayed RequestProject.Deligne.LineInvertible
+⚠ [2373/2417] Replayed RequestProject.Deligne.TwoTermComp
+⚠ [2374/2417] Replayed RequestProject.Deligne.TwoTermModel
+⚠ [2375/2417] Replayed RequestProject.Deligne.TwoTermBaseChange
+⚠ [2769/2791] Replayed RequestProject.Deligne.HermitianCompare
+⚠ [2771/2791] Replayed RequestProject.Deligne.Norm
+⚠ [2774/2791] Replayed RequestProject.Deligne.LocSign
+⚠ [2775/2791] Replayed RequestProject.Deligne.GradedLine
+⚠ [2776/2791] Replayed RequestProject.Deligne.DetFunctor
+⚠ [2777/2791] Replayed RequestProject.Deligne.ComplexSES
+⚠ [2784/2791] Replayed RequestProject.Deligne.CohModel
+⚠ [2787/2791] Replayed RequestProject.Deligne.UniversalModel
+⚠ [2788/2791] Replayed RequestProject.Deligne.TwoChart
+⚠ [2789/2791] Replayed RequestProject.Deligne.DualComplex
+⚠ [2790/2791] Replayed RequestProject.Deligne.TwoChartDuality
+✔ [2791/2791] Built RequestProject.Deligne.DualRank (5.0s)
+Build completed successfully (2791 jobs).
+exit_code: 0
+
+## command 2: lake env lean Verification/DeligneD4b2aAudit.lean
+'ArithCoh.Deligne.rankAtStalk_exteriorPower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.hasRank_one_of_invertible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.hasRank_dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.serreDet'' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit_code: 0
+
+## source scan: grep -nwE sorry|admit|axiom|unsafe|implemented_by|native_decide (lines containing #print axioms removed)
+(no matches)
