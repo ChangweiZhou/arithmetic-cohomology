@@ -1,0 +1,35 @@
+Waiting for the shared Lean compiler slot: faltings
+@ArithCoh.Faltings.ResidueDuality.traceDual_eq_jacobian_inv : ∀ {A : Type u_1} {K : Type u_2} {L : Type u_3}
+  [inst : CommRing A] [inst_1 : IsDomain A] [IsDiscreteValuationRing A] [inst_3 : Field K] [inst_4 : Algebra A K]
+  [IsFractionRing A K] [inst_6 : Field L] [inst_7 : Algebra K L] [FiniteDimensional K L] [Algebra.IsSeparable K L]
+  [inst_10 : Algebra A L] [inst_11 : IsScalarTower A K L] (B : Subalgebra A L) [Module.Finite A ↥B] {σ : Type u_4}
+  {ι : Type u_5} [Fintype σ] [DecidableEq σ] [inst_15 : Fintype ι] [inst_16 : DecidableEq ι]
+  (φ : MvPolynomial σ A →ₐ[A] ↥B) (e : ι ≃ σ) (f : ι → MvPolynomial σ A)
+  (Δ : Matrix ι ι (TensorProduct A (MvPolynomial σ A) (MvPolynomial σ A))),
+  Function.Surjective ⇑φ →
+    (∀ (i : ι), φ (f i) = 0) →
+      (∀ (i : ι),
+          1 ⊗ₜ[A] f i - f i ⊗ₜ[A] 1 = ∑ j, Δ i j * (1 ⊗ₜ[A] MvPolynomial.X (e j) - MvPolynomial.X (e j) ⊗ₜ[A] 1)) →
+        Δ.map ⇑(Algebra.TensorProduct.lmul' A) = ArithCoh.Faltings.ResidueDuality.jacobianMatrix f e →
+          Submodule.span K ↑B = ⊤ →
+            ↑(φ (ArithCoh.Faltings.ResidueDuality.jacobianMatrix f e).det) ≠ 0 →
+              ∀ (ϖ : A),
+                Irreducible ϖ →
+                  (∀ (b : ↥B) (Z : TensorProduct A ↥B ↥B),
+                      b ⊗ₜ[A] 1 * ArithCoh.Faltings.ResidueDuality.diagonalElement Δ φ = ϖ • Z → ∃ b', b = ϖ • b') →
+                    ∀ (c : L),
+                      c ∈ Submodule.traceDual A K 1 ↔
+                        ↑(φ (ArithCoh.Faltings.ResidueDuality.jacobianMatrix f e).det) * c ∈ 1
+'ArithCoh.Faltings.ResidueDuality.traceContract_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Faltings.ResidueDuality.exists_diffMatrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Faltings.ResidueDuality.mul_jacobian_mem_span' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Faltings.ResidueDuality.mem_traceDual_one_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Faltings.ResidueDuality.eq_mul_diagIdem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Faltings.ResidueDuality.tensorToField_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Faltings.ResidueDuality.exists_smul_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Faltings.ResidueDuality.one_mem_traceDual_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Faltings.ResidueDuality.isLattice_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Faltings.ResidueDuality.tensorToField_diagonalElement_commutes' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Faltings.ResidueDuality.traceDual_eq_jacobian_inv' depends on axioms: [propext, Classical.choice, Quot.sound]
