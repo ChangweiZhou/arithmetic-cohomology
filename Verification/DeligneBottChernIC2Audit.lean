@@ -1,0 +1,26 @@
+import RequestProject.Jorgenson.ForwardDeligneDualAssembly
+import RequestProject.Jorgenson.ForwardDeligneBottChernDet
+import RequestProject.Jorgenson.ForwardDeligneBottChernExt
+import RequestProject.Jorgenson.ForwardDeligneBottChernCurve
+import RequestProject.Jorgenson.ForwardDeligneIC2Metric
+
+#print axioms ArithCoh.Jorgenson.DeligneSerre.serreDetMap_deligneTorsionNorm
+#print axioms ArithCoh.Jorgenson.DeligneSerre.complementaryL2_orthonormal_actual
+#print axioms ArithCoh.Jorgenson.DeligneBottChern.detNormSq_ratio
+#print axioms ArithCoh.Jorgenson.DeligneBottChern.delta1_cocycle
+#print axioms ArithCoh.Jorgenson.DeligneBottChern.delta1_directSum
+#print axioms ArithCoh.Jorgenson.DeligneBottChern.delta1_kronecker
+#print axioms ArithCoh.Jorgenson.DeligneBottChern.delta1_smul
+#print axioms ArithCoh.Jorgenson.DeligneBottChern.posDef_quotient
+#print axioms ArithCoh.Jorgenson.DeligneBottChern.gramForm_eq
+#print axioms ArithCoh.Jorgenson.DeligneBottChern.quotientMetric_minimal
+#print axioms ArithCoh.Jorgenson.DeligneBottChern.delta1Ext_induced_quotient
+#print axioms ArithCoh.Jorgenson.DeligneBottChern.delta1Ext_split
+#print axioms ArithCoh.Jorgenson.DeligneBottChern.delta1Ext_adapted_change
+#print axioms ArithCoh.Jorgenson.DeligneBottChern.delta2Coeff_eq
+#print axioms ArithCoh.Jorgenson.DeligneBottChern.trace_alphaStarAlpha_nonneg
+#print axioms ArithCoh.Jorgenson.DeligneBottChern.bottChernExponent_nonpos
+#print axioms ArithCoh.Jorgenson.DeligneIC2.FiltrationData.c2_closed
+#print axioms ArithCoh.Jorgenson.DeligneIC2.FiltrationData.ic2LogNorm_succ
+#print axioms ArithCoh.Jorgenson.DeligneIC2.FiltrationData.ic2_curvature
+#print axioms ArithCoh.Jorgenson.DeligneIC2.ic2NormSq_extension
