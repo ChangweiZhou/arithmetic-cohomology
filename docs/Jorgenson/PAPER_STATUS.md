@@ -19,7 +19,7 @@ The paper's own proofs cite external results; those appear under "Cited inputs".
 |---|---|---|
 | (0.5)–(0.7) spectral zeta, det*, Quillen norm | Proved for the flat torus, P¹ and the spin covers | heat-zeta and determinant modules; no general compact-surface construction yet |
 | Prop 1.1 (Polyakov) | Open (cited: Seeley, ABMNV/BK/F1) | Exact on P¹ and the torus under constant rescaling (Lemma 6.2) |
-| Thm 1.2 | Open; g = 1 case proved | g = 1: `theorem_8_2`. The general case needs Moret-Bailly Thm 2.9 and Faltings norms |
+| Thm 1.2 | Proof formalized from cited inputs; g = 1 proved unconditionally | `theorem_1_2` (`ForwardJorgensonTheorem12`): inputs are Moret-Bailly Thm 2.9 (1.7), Faltings (1.8)–(1.10), Serre duality (1.12) and Deligne's factor. The printed (1.13) needs bracket exponent −1/2. g = 1: `theorem_8_2` |
 | Def 1.3, a(0) | Proved | `deligneA0Jorgenson`, metric-independent |
 
 ## Section 2: degeneration of holomorphic data

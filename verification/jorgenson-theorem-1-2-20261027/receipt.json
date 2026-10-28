@@ -1,0 +1,59 @@
+{
+  "scope": "Jorgenson Section 1: the proof of Theorem 1.2 (evaluation of the Mumford isomorphism with Faltings and Quillen norms) from its cited inputs, recorded in the MumfordNormData record: Moret-Bailly Theorem 2.9 (1.7), Faltings' normalizations (1.8)-(1.10), Serre duality (1.12), the Quillen metric definitions and Deligne's factor e^{-a/4}.",
+  "endpoint": {
+    "eq_1_11": "|beta|^2 = (2pi)^{-g} ||theta||^4(0,Omega)",
+    "eq_1_13": "det Delta_S = e^{a/4} [(||theta||^4 vol)^{-1} det* Delta_O]^{-1/2} (printed bracket exponent read as -1/2)",
+    "theorem_1_2": "a(g)/4 = log det Delta_S + c_Delta(X)/2 - log ||theta||^2(0,Omega)",
+    "open_inputs": "Moret-Bailly Thm 2.9, Faltings metrics, Deligne's isometry theorem, and the analytic Laplacians on a genus-g surface"
+  },
+  "source_pin": {
+    "base_commit": "9ae14f8e2e1c49c66f45afb2cb04cb20170f17a1",
+    "files": {
+      "RequestProject/Jorgenson/ForwardJorgensonTheorem12.lean": "d6a5bb46326d9a04fffcf5a79178c4a3f786ca9d0290299aafec9d9021321517",
+      "Verification/JorgensonTheorem12Audit.lean": "d47b7f198ca44cd76213754f1770bc79ccb71e1b6cd5cae4a8624c37bc18a949"
+    }
+  },
+  "configs": {
+    "lakefile.toml": "b1481968ce2912f2b85288fc18aa05fb22750e4083f9e03f49f59a8814ba268a",
+    "lake-manifest.json": "116c6ef00aa899fb38c08c5e4c92c0e434d0e7f9d574fcb5d4d42cc90ffb07cb",
+    "lean-toolchain": "db7bb24b756d745bbde83fe92718b51bd3625dae3701ba0f598d0eedcd3f3028"
+  },
+  "toolchain": "leanprover/lean4:v4.28.0",
+  "mathlib_provenance": "Mathlib v4.28.0 built from source in this environment; no cache.",
+  "limits": {
+    "seconds": 180,
+    "virtual_memory_mib": 6500,
+    "threads": 1,
+    "heartbeats": "default (no increase)"
+  },
+  "terminal_records": [
+    {
+      "name": "build-ForwardJorgensonTheorem12",
+      "command": "lake --no-cache -v build +RequestProject.Jorgenson.ForwardJorgensonTheorem12:leanArts",
+      "exit_code": 0,
+      "log_sha256": "34b7f54cd9a7a886511c448e8249ce4ebaaff336837ea171a19a9d909f3d3407"
+    },
+    {
+      "name": "audit",
+      "command": "lake env lean -j1 --setup verification/jorgenson-theorem-1-2-20261027/setup.json Verification/JorgensonTheorem12Audit.lean",
+      "exit_code": 0,
+      "log_sha256": "08efe4acac8adb102a88be0a5ee28fb2d31039d2d5cb03391e15d1cf4cf0b1c5"
+    }
+  ],
+  "axiom_gate": {
+    "gate": "listed_axiom_receipts",
+    "expected_count": 4,
+    "observed_count": 4,
+    "missing": {},
+    "unexpected": {},
+    "violations": [],
+    "lean_errors": false,
+    "passed": true,
+    "scope": "Only declarations explicitly listed in the audit source."
+  },
+  "source_gate": {
+    "command": "python3 scripts/check_source.py",
+    "exit_code": 0
+  },
+  "passed": true
+}
