@@ -1,0 +1,52 @@
+# Receipt (targeted: the listed modules' oleans were deleted and rebuilt; imports are covered by earlier receipts)
+date_utc: 2026-10-28T00:11:38Z
+git_head_before_commit: 15368679f66c09e11de854ed86e9c19c4cb42f37
+lean: Lean (version 4.28.0, x86_64-unknown-linux-gnu, commit 7e01a1bf5c70fc6167d49c345d3bf80596e9a79b, Release)
+lake: Lake version 5.0.0-src+7e01a1b (Lean version 4.28.0)
+mathlib checkout HEAD: 8f9d9cff6bd728b17a24e163c9402775d9e6a365
+
+## sha256 of checked sources
+1da119e024e5c6efdd4323cdf07f55420d668fc30307cb54d0217ec7933b66f8  RequestProject/Deligne/ExteriorBaseChange.lean
+728830a6b5ee9ba7c46da2966375ee2696e3394cb1550bf5d4ff164c4f8dc056  RequestProject/Deligne/ProjDet.lean
+03ab181424d9554cca63b4de6cff1037a0435f4350fd7357cd0e396cd39ec0aa  RequestProject/Deligne/DetExact.lean
+50e47ada03583f177fb4d4f49a85f330f9733e834fa01e6eaecaf51c06b3d37e  RequestProject/Deligne/DetCompat.lean
+e24791799388c3726e81d69d96ee7111162c27529775ce5aaefcf08b207d62b1  Verification/DeligneD1aAudit.lean
+
+## command 1: lake build RequestProject.Deligne.ExteriorBaseChange RequestProject.Deligne.ProjDet RequestProject.Deligne.DetExact RequestProject.Deligne.DetCompat
+✔ [2311/2314] Built RequestProject.Deligne.ExteriorBaseChange (47s)
+✔ [2312/2314] Built RequestProject.Deligne.ProjDet (3.5s)
+⚠ [2313/2314] Built RequestProject.Deligne.DetExact (17s)
+⚠ [2314/2314] Built RequestProject.Deligne.DetCompat (33s)
+Build completed successfully (2314 jobs).
+exit_code: 0
+
+## command 2: lake env lean Verification/DeligneD1aAudit.lean
+'ArithCoh.Deligne.extBC_naturality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.extBC_bijective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.extBCEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.hasRank_exteriorPower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.subsingleton_exteriorPower_of_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.hasRank_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.wedge_ιMulti' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.map_wedge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.wedge_i_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.wedge_map_indep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.detMul_indep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.bijective_of_surjective_of_rankAtStalk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.detMul_surjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.ShortExact.hasRank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.detMul_bijective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.detMulEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.detMulEquiv_apply_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.detMulEquiv_natural' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.detMul_assoc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.extBCR_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.extBCR_wedge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.detMul_baseChange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.ShortExact.baseChange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.HasRank.baseChange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.detMulEquiv_baseChange' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit_code: 0
+
+## source scan: grep -nwE sorry|admit|axiom|unsafe|implemented_by|native_decide (lines containing #print axioms removed)
+(no matches)

@@ -1,9 +1,20 @@
 # Mumford branch status
 
-Updated 2026-10-27 for `codex/mumford-branch` (newest entry first; the 2026-10-12 snapshot below is unchanged). Reviewed source snapshot:
+Updated 2026-10-28 for `codex/mumford-branch` (newest entry first; the 2026-10-12 snapshot below is unchanged). Reviewed source snapshot:
 [`e1f60e2f`](https://github.com/ChangweiZhou/arithmetic-cohomology/commit/e1f60e2fdc3fb9a2dc5c557792760e54d27316d8).
 This page is the branch's current navigation and proof-boundary summary;
 dated reports remain historical evidence.
+
+## October 28 (Deligne D1a): `det` of finite projective modules and multiplicativity, over a general ring (checked)
+
+Receipt `verification/universal_weierstrass/RECEIPT_2026-10-28_D1a_detMul.txt` (25 reports, standard). Details:
+`docs/DELIGNE_FORMALIZATION_STATUS.md`, section "D1a details".
+- `Deligne/ProjDet.lean`: `det P n = ⋀^n P` for `P` finite projective of constant rank `n` is a
+  line bundle.
+- `Deligne/ExteriorBaseChange.lean`: `S ⊗ ⋀^n M ≅ ⋀^n (S ⊗ M)`.
+- `Deligne/DetExact.lean`: `detMulEquiv : det A ⊗ det C ≃ det B` for `0 → A → B → C → 0`; it is
+  independent of the section.
+- `Deligne/DetCompat.lean`: naturality, associativity for two-step filtrations, base change.
 
 ## October 27 (round T): T2b. Sections with `y₀` a unit; `𝒪(n·O − Q)` for all `n ∈ ℤ` (checked)
 
