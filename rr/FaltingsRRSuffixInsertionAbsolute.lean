@@ -97,22 +97,30 @@ theorem actualRREvaluatedSuffixForm_cons
     · have hj : j = 0 := Subsingleton.elim _ _
       subst j
       simp only [T, e, Matrix.submatrix_apply, Equiv.trans_apply,
-        finSumFinEquiv_apply_left, finCongr_apply, Fin.val_castAdd,
-        List.getElem_cons_zero, b', actualRRAdaptedSuffixBasis,
-        Module.Basis.reindex_apply, Equiv.symm_apply_apply,
-        actualRRSuffixAdaptedEvaluationMatrix]
-    · simp only [T, e, Matrix.submatrix_apply, Equiv.trans_apply,
-        finSumFinEquiv_apply_right, finCongr_apply, Fin.val_natAdd,
-        Nat.add_comm 1, List.getElem_cons_succ, b', actualRRAdaptedSuffixBasis,
-        Module.Basis.reindex_apply, Equiv.symm_apply_apply,
-        actualRRSuffixAdaptedEvaluationMatrix]
+        finSumFinEquiv_apply_left, finCongr_apply, b', actualRRAdaptedSuffixBasis,
+        Module.Basis.reindex_apply, finCongr_symm, Fin.cast_trans, Fin.cast_eq_self,
+        actualRRSuffixAdaptedEvaluationMatrix, Fin.coe_cast, Fin.coe_castAdd, Fin.val_zero,
+        List.getElem_cons_zero, a, b]
+    · have hidx : ∀ i : Fin ss.length, (p :: ss)[1 + i.val]'(by simp; omega) = ss[i.val] := by
+        intro i; simp only [Nat.add_comm 1 i.val, List.getElem_cons_succ]
+      simp only [T, e, Matrix.submatrix_apply, Equiv.trans_apply,
+        finSumFinEquiv_apply_right, finCongr_apply, b', actualRRAdaptedSuffixBasis,
+        Module.Basis.reindex_apply, finCongr_symm, Fin.cast_trans, Fin.cast_eq_self,
+        actualRRSuffixAdaptedEvaluationMatrix, Fin.coe_cast, Fin.coe_natAdd, a, b]
+      have key : ∀ (q q' : Pt) (hqq : q = q') (hq : q ∈ p :: ss) (hq' : q' ∈ p :: ss)
+          (v : HR φ (cokernel (iteratedInclusion f N (p :: ss))) 0),
+          l q (actualRRSuffixPointEvaluation C σ N (p :: ss) q hq v) =
+            l q' (actualRRSuffixPointEvaluation C σ N (p :: ss) q' hq' v) := by
+        intro q q' hqq _ _ v; subst hqq; rfl
+      exact key _ _ (hidx j) _ _ _
   have hd := Matrix.det_submatrix_equiv_self e T
   rw [hT] at hd
   change ‖originalEvaluatedTopForm b' _ (topDetVector b')‖ = _
   rw [originalEvaluatedTopForm_topDetVector]
   change ‖T.det‖ = _
   rw [← hd, actualRRSuffixAdaptedEvaluationMatrix_det_norm]
-  rfl
+  congr 2
+  rw [actualRREvaluatedSuffixForm, actualRRSuffixTopEvaluation_topDetVector]
 
 /-- Stored coordinate/coefficient data evaluated as a linear coordinate. -/
 def actualRRWeightedPointCoordinate
