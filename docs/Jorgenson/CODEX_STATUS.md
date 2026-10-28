@@ -537,3 +537,37 @@ All six new modules freshly compiled sequentially after the final explicit-path 
 all 41 declaration axiom checks and the source gate pass. Sixteen earlier source/config-pinned
 receipts matched in `verification/jorgenson-degeneration-crossing-cycle-20261028/receipt.json`
 and `Verification/JorgensonDegenerationCrossingCycleAudit.lean`.
+
+## Crossing arcs and simultaneous actual sewing sequences now constructed
+
+`SurfaceChartChainExtension` appends an actual smooth coordinate segment while preserving all
+previous segments and joins. `SurfaceChartChainExistence` proves that the points reachable by
+finite smooth chart chains form a nonempty open-and-closed class. Local extensions are straight
+segments in an actual coordinate ball. Connectedness therefore proves a finite joined smooth
+chart arc exists between every pair of surface points. `PlumbingCrossingArcExistence` applies this
+to the already proved connected fixed exterior and constructs `baseCrossingArc` and actual closed
+crossing loops for every plumbing parameter. **No extra crossing-arc existence input remains.**
+
+`FayCommonParameters` constructs one nonzero plumbing sequence, a proved sufficiently small tail
+of `1/(n+1)`, that simultaneously satisfies every fixed Neumann and radius condition in any finite
+collection. It proves punctured convergence to zero. `FayDifferentialSequence` instantiates all
+global forms on the **same original plumbing fiber** at each index and proves their exact core
+periods, exterior chain limits and complete crossing-cycle logarithmic limits on this actual
+sequence. No parameter-locus or eventual-smallness input is supplied by a caller.
+`FayCommonCoreLengths` proves the actual global grafted metrics on different normalization surfaces
+have exactly equal pinching lengths on the common sequence and that these lengths tend to zero.
+This is a proved common-rate geometric ingredient; no spectral continuity or final D6 inhabitant
+is asserted.
+
+`PlumbingMarkedFiniteAtlas` constructs an enlargement of the shared finite atlas containing both
+marked plumbing coordinates. Compactness and complex-manifold structure supply an initial finite
+atlas and its maximal-atlas membership, so the marked chart-index interface is also constructed.
+
+All seven modules freshly compiled sequentially, all 44 declaration axiom checks and the source
+gate passed, and seventeen prior source/config-pinned dependency receipts matched in
+`verification/jorgenson-degeneration-actual-sequences-20261028/receipt.json` and
+`Verification/JorgensonDegenerationActualSequencesAudit.lean`.
+
+The fixed normalization's classical kernel facts still need conversion/instantiation in
+`FixedKernelData`. Homological symplectic marking, normalized basis completeness, numerical genus,
+full genuine period-matrix/`OneNodePeriods` assembly and D2-D6 remain open.
