@@ -29,27 +29,23 @@ Status values:
 `twoChart_detDivisor`, the comparison of `biaddOfSection` with `canonBiadd`, and the normalized
 cube `pairDetAdd`. The normalized cube is needed only if Theorem 9.9 uses `pairDetAdd` directly.
 
-**Exact next item on the critical path: F1b, `P1Cover.ofField`.**
-- **Setup.** Over a field `k`:
-  - `A₀`, `A₁` are finite and torsion-free over `k[X]`; they are free by
-    `Module.free_of_finite_type_torsion_free'`, with bases `Module.finBasis`.
-  - `ρ₀`, `ρ₁` are injective, with `ρ₀ x · ρ₁ y = 1`.
-  - `A₀₁ = A₀[1/x] = A₁[1/y]`, in the form `∀ z, ∃ N a, x^N z = ρ a`.
-- **Steps.**
-  1. Set `Φ₀ = chartMap u₀ ρ₀ b₀` (`θ = toLaurent`) and `Φ₁ = chartMap u₀ ρ₁ b₁` (`θ = invert ∘ toLaurent`).
-  2. Both are bijective by `chartMap_injective`/`_surjective` with `fill_toLaurent`/`fill_invert`.
-     - Needed: `ψ(toLaurent p) = ρ₀(algebraMap p)`, by `eval₂_toLaurent` and induction on `p`.
-     - Needed: `ψ(invert(toLaurent p)) = ρ₁(algebraMap p)`.
-  3. `F = Φ₀⁻¹ ∘ Φ₁` is `k[T^±]`-linear (`chartMap_smul`), so the ranks agree
-     (`LinearEquiv.finrank_eq`, `Module.finrank_fin_fun`).
-  4. Read off the data: `e01 = Φ₀⁻¹`, `g = lamMat F`, `g' = lamMat F⁻¹`. Prove `g g' = 1` via
-     `mulVec_injective`; `hr1` holds by `lamMat_mulVec`.
-- **Then.**
-  1. Base change of a `P1Cover` along `σ : K → ℂ`.
-  2. State the geometric input precisely as hypotheses: a finite flat `f : X → ℙ¹_k` whose charts
-     trivialize the given bundles.
-  3. Then §9: `I c²`, Theorem 9.9, Mumford, and the theta-characteristic form. Record the Lean
-     names in the interface section below as they land.
+**Codex F1b continuation (2026-10-28), checked locally.**
+`Deligne/FieldCover.lean` constructs `P1Cover.ofField` from finite torsion-free
+`k[X]` chart algebras, injective restrictions and both genuine localizations.
+`FieldChart.chartEquiv` constructs overlap coordinates; `FieldChart.change`
+is Laurent-linear; `FieldChart.ranks_eq` derives equality of chart ranks.
+`P1Cover.ofFieldWithBases` computes inverse transition matrices, and
+`P1Cover.ofField` obtains bases by the PID theorem. Producer and ordinary audit
+passed: five standard-axiom reports, bound by
+`verification/codex-takeover-20261028/field-cover/receipt.json`.
+Publication of this packet awaits explicit export approval.
+
+**Exact next producers.**
+1. Base change of `P1Cover` along `σ : K → ℂ` with actual coordinate compatibility.
+2. Attach the chart hypotheses to an actual finite-flat `X → ℙ¹_k` and the given
+   bundles; this constructor does not prove existence of such a scheme map.
+3. General §9: `I c²`, Theorem 9.9, Mumford and theta-characteristic maps with
+   canonical same-carrier functorial coherence. F1b is not these isomorphisms.
 
 **Technical rule learned.** State comparisons between `detCx`-typed and `CBun.lam`/`var2Lines`
 maps as equalities of whole `LinearEquiv`s between definitions with the same declared type.

@@ -13,8 +13,11 @@ roadmap is `DELIGNE_FORMALIZATION_STATUS.md`, including its explicit scope limit
 equivalences from chart localization, a Laurent-linear coordinate change,
 rank equality, and a `P1Cover` whose transition matrices come from that change.
 Finite torsion-free `k[X]` chart modules obtain bases from the PID theorem.
-This source is under verification; do not treat it as checked until the receipt
-and checked commit below are populated. Compiler calls acquire the shared
+This producer and its ordinary recursive axiom audit passed: five standard-axiom
+reports, source-bound in
+`verification/codex-takeover-20261028/field-cover/receipt.json`.
+Publication of this new F1b packet is awaiting explicit user approval after an
+automatic export-authorization review rejection. Compiler calls acquire the shared
 `/private/tmp/arithmetic-cohomology-lean-serial.py` lock per module, with one thread.
 
 The new `Jorgenson/OmegaAdjKaehler/TensorAdjunctionBaseChange.lean` and
@@ -35,17 +38,15 @@ predecessor.
 
 ## Exact open gates
 
-1. Complete local kernel checking and ordinary axiom audit of F1b and its
-   dependency closure. The 38 new local dependency artifacts were absent at takeover.
-2. Base change of the resulting `P1Cover` along a field embedding; attach genuine
+1. Base change of the resulting `P1Cover` along a field embedding; attach genuine
    finite-flat maps of schemes to the chart hypotheses and given bundles.
-3. General §9/Theorem 9.9, Mumford and theta-characteristic map on those actual
+2. General §9/Theorem 9.9, Mumford and theta-characteristic map on those actual
    carriers, including normalized determinant signs and functoriality. The checked
    universal Weierstrass case is a regression, not a general arithmetic surface proof.
-4. Actual integral global S6 norm/Deligne descent, canonical presentation
+3. Actual integral global S6 norm/Deligne descent, canonical presentation
    independence, discriminant orders of the same section, and intrinsic trace
    comparison where still needed by the original arithmetic-surface formalism.
-5. Same-map GAGA/Quillen/Deligne metric comparison, arithmetic degree, and final
+4. Same-map GAGA/Quillen/Deligne metric comparison, arithmetic degree, and final
    Jorgenson consumer identifications. Do not infer a universal constant from the
    fibre-dependent Quillen/L2 defect or silently import the disputed (9.1) sign.
 
@@ -55,6 +56,8 @@ Picard-class equality does not close any missing canonical map.
 
 ## Checked takeover commits
 
-The normalized conormal adjunction packet has passed its source-bound kernel
-checks and five-report ordinary audit. Its publication commit records that
-checked milestone. The fetched upstream receipts certify only their bound sources.
+`2b9240430` (published): normalized conormal adjunction scalar-extension law
+and arbitrary-frame whole-map naturality, five-report ordinary audit.
+F1b `P1Cover.ofField`: checked locally by its five-report source-bound receipt;
+publication awaits explicit approval after export-authorization review rejection.
+The fetched upstream receipts certify only their bound sources.

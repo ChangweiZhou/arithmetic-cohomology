@@ -5,6 +5,16 @@ Updated 2026-10-28 for `codex/mumford-branch` (newest entry first; the 2026-10-1
 This page is the branch's current navigation and proof-boundary summary;
 dated reports remain historical evidence.
 
+## Codex F1b, 2026-10-28: actual field-cover constructor (checked locally)
+
+`Deligne/FieldCover.lean` constructs `P1Cover.ofField` from finite torsion-free
+chart algebras over `k[X]`, injective restrictions and actual localization.
+It derives chart rank equality and both inverse transition matrices. The
+source-bound producer and ordinary audit passed: five standard-axiom reports,
+with 38 missing local prerequisites checked. Publication awaits approval after
+automatic export-authorization review rejected the new packet. Base change,
+actual finite-flat scheme maps, general §9 and canonical Mumford remain open.
+
 ## Codex continuation, 2026-10-28: normalized conormal maps
 
 `Jorgenson/OmegaAdjKaehler/TensorAdjunctionBaseChange.lean` and
@@ -16,7 +26,8 @@ passed: five reports, only the three standard axioms. See
 `verification/codex-takeover-20261028/tensor-adjunction/receipt.json`.
 The actual global `complexLine (omegaAdj C) ≅ Ω¹` and the unconditional derivative
 frame atlas are still open; the Jacobian handoff is being continued separately.
-F1b `P1Cover.ofField` is under source-specific verification, not yet accepted.
+F1b `P1Cover.ofField` now passes source-specific producer and ordinary audit
+checks (five standard-axiom reports); publication awaits export authorization.
 General §9/Theorem 9.9 and the same-map integral/metric normalization remain open.
 
 ## October 28 (Deligne F1a, partial): curves over a field, chart coordinates (checked)
