@@ -1,0 +1,342 @@
+{
+  "scope": "Derived Banach-valued holomorphy from norm continuity and scalar holomorphy by the actual vector Cauchy formula; compact scalar kernel currying and actual angular pole-circle reconstruction; an actual Banach-valued exterior differential from scalar covector coefficients; actual bounded Cauchy seed sequences and uniform compact kernel constants derived rather than assumed; valid zero extension of local regular coordinate kernels; precise scalar fixed-normalization input structure and conversion to the full existing FixedKernelData interface; scalar whole-cycle kernel periods imply zero Banach periods and exact normalization of constructed global plumbing forms.",
+  "fixed_base_inputs": [
+    "FixedScalarKernelData explicitly states only scalar fixed-normalization first/third-kind coordinate kernel and seed facts: scalar holomorphy, joint continuity on the fixed compact pole circle, derivative covector law, regular neighborhoods of the closed marked disks, and the local regular/principal expansions.",
+    "No Banach-valued holomorphy, bounded seed sequence, uniform kernel constant, Neumann estimate, varying sewing equation, degeneration period limit or error bound is supplied in this scalar input structure.",
+    "Classical scalar normalized whole-cycle kernel periods are the fixed inputs when exact global period preservation is asserted."
+  ],
+  "open_inputs": [
+    "The allowed classical scalar fixed-normalization facts remain explicit hypotheses; no unconditional inhabitant of the scalar normalized kernel data is asserted.",
+    "Actual homological symplectic marking, normalized basis completeness, numerical genus, full genuine normalized period matrix and OneNodePeriods remain open.",
+    "D2-D6 remain open; this batch does not assert spinor, heat-kernel, relative spectral or final degeneration results."
+  ],
+  "source_pin": {
+    "base_commit": "e415c342d4e642f2041cc0d9a9638cdae5ca20b1",
+    "files": {
+      "RequestProject/Jorgenson/Degeneration/FayWeakHolomorphicCircle.lean": "e6af677d731779267559eead1a801b0f33918e360886f13393ef2ad19293e487",
+      "RequestProject/Jorgenson/Degeneration/FayCompactKernelFamily.lean": "f77dd8b334ac6a1785f04c92fa7ef2ebeec299a995c52deb75b709156720a9ad",
+      "RequestProject/Jorgenson/Degeneration/FayScalarCircleFamily.lean": "e52a90dff26ce546acee51337a46f9fdeae19d9d1203fe8668e6b26ef433ba7e",
+      "RequestProject/Jorgenson/Degeneration/FayScalarKernelDifferential.lean": "1b35525b4c5cd07114780121db3fac257cd913b64007a3e3a4bf9b53c7e4f4ed",
+      "RequestProject/Jorgenson/Degeneration/FayFixedSeedCoefficients.lean": "2f0f539ebb1677d5bdc1613f0206eaec79d5e1474dc0325e7542064aa69d6677",
+      "RequestProject/Jorgenson/Degeneration/FayLocalizedScalarKernel.lean": "be6f9f2297f0566b31c6b425c99816b99092b2f9d94e377037f37f1fbc85b5fb",
+      "RequestProject/Jorgenson/Degeneration/FayFixedScalarKernelData.lean": "641601afdfc381f1a7a33b588ea7a86e57a1e3d1cd7eae6245828a5eda620467",
+      "RequestProject/Jorgenson/Degeneration/FayScalarKernelConversion.lean": "58da753fe2abfd18dbb047e9dcabfe79d07a848aee81fae3594fbaa8d75dca1e",
+      "RequestProject/Jorgenson/Degeneration/FayScalarKernelPeriods.lean": "3bbc797fa612446bcf231a2cf7527a81bbb5fbe023184260b1e108a7bdfc742f",
+      "Verification/JorgensonDegenerationScalarKernelAudit.lean": "0a5bdcd330a8b23b8863b972ffa19da78d9ec2376ca96648167563b05bb2bb95"
+    }
+  },
+  "configs": {
+    "lakefile.toml": "b1481968ce2912f2b85288fc18aa05fb22750e4083f9e03f49f59a8814ba268a",
+    "lake-manifest.json": "116c6ef00aa899fb38c08c5e4c92c0e434d0e7f9d574fcb5d4d42cc90ffb07cb",
+    "lean-toolchain": "db7bb24b756d745bbde83fe92718b51bd3625dae3701ba0f598d0eedcd3f3028"
+  },
+  "prior_local_dependency_receipts": [
+    {
+      "path": "verification/jorgenson-degeneration-cylinder-20261028/receipt.json",
+      "sha256": "5a11347359feda3c214974f1f9f1b16a6c3b02beabf9e929353c7c6ab2956ae9",
+      "source_config_hashes_match": true,
+      "passed": true
+    },
+    {
+      "path": "verification/jorgenson-degeneration-plumbing-topology-20261028/receipt.json",
+      "sha256": "1d92cbaeb18f460063fbad675bede446e7e6f3f1b0020f2442e3edb63a368858",
+      "source_config_hashes_match": true,
+      "passed": true
+    },
+    {
+      "path": "verification/jorgenson-degeneration-global-metric-20261028/receipt.json",
+      "sha256": "6a5266fb93968e3469a3d6d57cb0c345a9aa8d9862fb88beca126dcbcd514823",
+      "source_config_hashes_match": true,
+      "passed": true
+    },
+    {
+      "path": "verification/jorgenson-degeneration-connected-20261028/receipt.json",
+      "sha256": "d7020cffa43ae80abd3b27a16c3f4bf6a523e4f6333b88cdb64117992dfb2605",
+      "source_config_hashes_match": true,
+      "passed": true
+    },
+    {
+      "path": "verification/jorgenson-degeneration-total-family-20261028/receipt.json",
+      "sha256": "223361edda54509e61a4ab9d41546e7abe67ff99f6bfc66e576473b760ad2dbb",
+      "source_config_hashes_match": true,
+      "passed": true
+    },
+    {
+      "path": "verification/jorgenson-degeneration-holomorphic-total-20261028/receipt.json",
+      "sha256": "3a2ce8100fd7b554d3a40158d54b7f69343ffbfb6a6e6ae6aedaae1809516aad",
+      "source_config_hashes_match": true,
+      "passed": true
+    },
+    {
+      "path": "verification/jorgenson-degeneration-central-normalization-20261028/receipt.json",
+      "sha256": "7ba287a0703178bd5bf04fa574ad016b4e72d10375e1f13077a76f99e7da6e28",
+      "source_config_hashes_match": true,
+      "passed": true
+    },
+    {
+      "path": "verification/jorgenson-degeneration-proper-nodal-20261028/receipt.json",
+      "sha256": "d18899cc9ee6bb001263be1984efe6f481ae2a1b3c4b6e81260756f866e3e079",
+      "source_config_hashes_match": true,
+      "passed": true
+    },
+    {
+      "path": "verification/jorgenson-degeneration-local-sewing-periods-20261028/receipt.json",
+      "sha256": "7913460188a39edfbfc3c3c7985a9a028baf5c53db8b48ecd214aad80d1e2e3d",
+      "source_config_hashes_match": true,
+      "passed": true
+    },
+    {
+      "path": "verification/jorgenson-shared-surface-dependencies-20261028/receipt.json",
+      "sha256": "db1057de94300bf2d93a97733515cc4fafa18270a7a727ceccece0d21e06f4b3",
+      "source_config_hashes_match": true,
+      "passed": true
+    },
+    {
+      "path": "verification/jorgenson-degeneration-infinite-sewing-20261028/receipt.json",
+      "sha256": "36c590facb5193349aa115c22f9d0a4c0f936405da115f9554d6433e4728b278",
+      "source_config_hashes_match": true,
+      "passed": true
+    },
+    {
+      "path": "verification/jorgenson-degeneration-exterior-sewing-20261028/receipt.json",
+      "sha256": "eb49fc7f27b799eac7f88f14551d01e5dcc4f24e82429983eb880ef428d433e3",
+      "source_config_hashes_match": true,
+      "passed": true
+    },
+    {
+      "path": "verification/jorgenson-degeneration-global-differential-20261028/receipt.json",
+      "sha256": "7a8a6d3be10c5e0b01a235ce2a4083b2c271437346ae76f9c9fb494e8a4ffe03",
+      "source_config_hashes_match": true,
+      "passed": true
+    },
+    {
+      "path": "verification/jorgenson-degeneration-kernel-matching-20261028/receipt.json",
+      "sha256": "36ac5b43a2c3b2ec80d4fa412ec7e393d2f2518f2126af9fb6b05d77ce4d643a",
+      "source_config_hashes_match": true,
+      "passed": true
+    },
+    {
+      "path": "verification/jorgenson-degeneration-fixed-kernel-family-20261028/receipt.json",
+      "sha256": "3b3eaeb79f3f91c91e5e3a2b2326a828d49a7ef94f5b6589dfce0836831426c7",
+      "source_config_hashes_match": true,
+      "passed": true
+    },
+    {
+      "path": "verification/jorgenson-degeneration-neck-period-20261028/receipt.json",
+      "sha256": "18f8cfcf7bb804846e838c1630cb717c91ba1a9e3481f0ea17433209bc33b44e",
+      "source_config_hashes_match": true,
+      "passed": true
+    },
+    {
+      "path": "verification/jorgenson-degeneration-crossing-cycle-20261028/receipt.json",
+      "sha256": "a496e6caf78d1e55807d2164d72c8a7fdf87f70098272062d510aec91b6c488c",
+      "source_config_hashes_match": true,
+      "passed": true
+    },
+    {
+      "path": "verification/jorgenson-degeneration-actual-sequences-20261028/receipt.json",
+      "sha256": "f10a41430ed84c6a7411a447da36db0a0c4cba7dee72fa12790d8138b2f389be",
+      "source_config_hashes_match": true,
+      "passed": true
+    }
+  ],
+  "toolchain": "leanprover/lean4:v4.28.0",
+  "mathlib_commit": "8f9d9cff6bd728b17a24e163c9402775d9e6a365",
+  "mathlib_provenance": "Existing local Mathlib v4.28.0 artifacts. New modules freshly compiled sequentially; prior project dependencies checked against eighteen passing source/config-pinned receipts.",
+  "limits": {
+    "seconds_per_command": 180,
+    "threads_per_compiler": 1,
+    "heartbeats": "default (no increase)"
+  },
+  "audit_scope": "All explicit definitions, abbreviations and theorems in the nine new modules. Generated projections and recursors are not separately enumerated.",
+  "terminal_records": [
+    {
+      "name": "build-FayWeakHolomorphicCircle",
+      "argv": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "-o",
+        ".lake/build/lib/lean/RequestProject/Jorgenson/Degeneration/FayWeakHolomorphicCircle.olean",
+        "RequestProject/Jorgenson/Degeneration/FayWeakHolomorphicCircle.lean"
+      ],
+      "exit_code": 0,
+      "started_at_utc": "2026-10-28T20:36:08.062730+00:00",
+      "completed_at_utc": "2026-10-28T20:36:18.660109+00:00",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "build-FayCompactKernelFamily",
+      "argv": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "-o",
+        ".lake/build/lib/lean/RequestProject/Jorgenson/Degeneration/FayCompactKernelFamily.olean",
+        "RequestProject/Jorgenson/Degeneration/FayCompactKernelFamily.lean"
+      ],
+      "exit_code": 0,
+      "started_at_utc": "2026-10-28T20:36:18.660381+00:00",
+      "completed_at_utc": "2026-10-28T20:36:21.598466+00:00",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "build-FayScalarCircleFamily",
+      "argv": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "-o",
+        ".lake/build/lib/lean/RequestProject/Jorgenson/Degeneration/FayScalarCircleFamily.olean",
+        "RequestProject/Jorgenson/Degeneration/FayScalarCircleFamily.lean"
+      ],
+      "exit_code": 0,
+      "started_at_utc": "2026-10-28T20:36:21.598635+00:00",
+      "completed_at_utc": "2026-10-28T20:36:24.368819+00:00",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "build-FayScalarKernelDifferential",
+      "argv": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "-o",
+        ".lake/build/lib/lean/RequestProject/Jorgenson/Degeneration/FayScalarKernelDifferential.olean",
+        "RequestProject/Jorgenson/Degeneration/FayScalarKernelDifferential.lean"
+      ],
+      "exit_code": 0,
+      "started_at_utc": "2026-10-28T20:36:24.369039+00:00",
+      "completed_at_utc": "2026-10-28T20:36:26.935009+00:00",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "build-FayFixedSeedCoefficients",
+      "argv": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "-o",
+        ".lake/build/lib/lean/RequestProject/Jorgenson/Degeneration/FayFixedSeedCoefficients.olean",
+        "RequestProject/Jorgenson/Degeneration/FayFixedSeedCoefficients.lean"
+      ],
+      "exit_code": 0,
+      "started_at_utc": "2026-10-28T20:36:26.935176+00:00",
+      "completed_at_utc": "2026-10-28T20:36:29.049404+00:00",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "build-FayLocalizedScalarKernel",
+      "argv": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "-o",
+        ".lake/build/lib/lean/RequestProject/Jorgenson/Degeneration/FayLocalizedScalarKernel.olean",
+        "RequestProject/Jorgenson/Degeneration/FayLocalizedScalarKernel.lean"
+      ],
+      "exit_code": 0,
+      "started_at_utc": "2026-10-28T20:36:29.049563+00:00",
+      "completed_at_utc": "2026-10-28T20:36:31.636982+00:00",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "build-FayFixedScalarKernelData",
+      "argv": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "-o",
+        ".lake/build/lib/lean/RequestProject/Jorgenson/Degeneration/FayFixedScalarKernelData.olean",
+        "RequestProject/Jorgenson/Degeneration/FayFixedScalarKernelData.lean"
+      ],
+      "exit_code": 0,
+      "started_at_utc": "2026-10-28T20:36:31.637139+00:00",
+      "completed_at_utc": "2026-10-28T20:36:34.847082+00:00",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "build-FayScalarKernelConversion",
+      "argv": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "-o",
+        ".lake/build/lib/lean/RequestProject/Jorgenson/Degeneration/FayScalarKernelConversion.olean",
+        "RequestProject/Jorgenson/Degeneration/FayScalarKernelConversion.lean"
+      ],
+      "exit_code": 0,
+      "started_at_utc": "2026-10-28T20:36:34.847278+00:00",
+      "completed_at_utc": "2026-10-28T20:36:37.611962+00:00",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "build-FayScalarKernelPeriods",
+      "argv": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "-o",
+        ".lake/build/lib/lean/RequestProject/Jorgenson/Degeneration/FayScalarKernelPeriods.olean",
+        "RequestProject/Jorgenson/Degeneration/FayScalarKernelPeriods.lean"
+      ],
+      "exit_code": 0,
+      "started_at_utc": "2026-10-28T20:36:37.612130+00:00",
+      "completed_at_utc": "2026-10-28T20:36:40.403381+00:00",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "audit",
+      "argv": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "Verification/JorgensonDegenerationScalarKernelAudit.lean"
+      ],
+      "exit_code": 0,
+      "started_at_utc": "2026-10-28T20:36:40.403490+00:00",
+      "completed_at_utc": "2026-10-28T20:37:17.966802+00:00",
+      "log_sha256": "c74face1a3cafc246210a1bc170176f7d323b839b0f1c0809720538c61c440c0",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "axiom_gate": {
+    "gate": "listed_axiom_receipts",
+    "expected_count": 50,
+    "observed_count": 50,
+    "missing": {},
+    "unexpected": {},
+    "violations": [],
+    "lean_errors": false,
+    "passed": true,
+    "scope": "Only declarations explicitly listed in the audit source."
+  },
+  "source_gate": {
+    "gate": "source_scan",
+    "files_scanned": 4032,
+    "passed": true,
+    "findings": [],
+    "limitation": "Static token scan only; build and axiom audit are separate gates."
+  },
+  "source_and_config_hashes_unchanged": true,
+  "passed": true
+}

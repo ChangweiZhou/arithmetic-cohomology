@@ -571,3 +571,38 @@ gate passed, and seventeen prior source/config-pinned dependency receipts matche
 The fixed normalization's classical kernel facts still need conversion/instantiation in
 `FixedKernelData`. Homological symplectic marking, normalized basis completeness, numerical genus,
 full genuine period-matrix/`OneNodePeriods` assembly and D2-D6 remain open.
+
+## Scalar fixed-normalization facts now produce the full sewing input
+
+`FayWeakHolomorphicCircle` proves the actual vector-valued Cauchy formula by scalar evaluation.
+For a norm-continuous family of bounded continuous functions, scalar holomorphy implies Banach
+holomorphy on an open set. `FayCompactKernelFamily` derives norm continuity by compact-open
+currying of a jointly continuous scalar kernel. `FayScalarCircleFamily` restricts it to the actual
+compact pole circle and precomposes by the actual angular map through a bounded linear map.
+No uniform derivative or Banach holomorphy is assumed in these results.
+
+`FayScalarKernelDifferential` constructs the actual Banach-valued exterior covector from scalar
+fixed-kernel coefficients, their scalar holomorphy/joint continuity and derivative covector law.
+`FayFixedSeedCoefficients` derives a bounded coefficient-space inhabitant from the actual Cauchy
+coefficients of the fixed regular seed functions, using compact unit-circle bounds.
+`FayLocalizedScalarKernel` zero-extends regular coordinate germs outside their actual open domains,
+preserving the valid pole-circle sections and avoiding a global coordinate-extension assumption;
+it derives the uniform fixed kernel constant by compactness.
+
+`FayFixedScalarKernelData` states the remaining classical scalar facts precisely: actual fixed
+scalar covectors, scalar holomorphy, joint continuity on the fixed pole circle, regular neighborhoods
+of the closed marked disks and the local principal/regular expansions. It contains no Banach
+holomorphy, bounded seed sequence, uniform constant, sewing operator, varying family, convergence
+or error estimate. `FayScalarKernelConversion.toFixedKernelData` derives every field of the
+previous strong sewing interface from these scalar facts. `FayScalarKernelPeriods` then derives
+zero Banach whole-chain periods from zero classical scalar periods and proves exact normalization
+preservation for the constructed actual global plumbing forms.
+
+The assignment-permitted classical scalar fixed-normalization facts remain explicit hypotheses;
+no unconditional inhabitant of the scalar normalized kernel data is asserted. Full finite-family
+normalization/basis completeness, homological symplectic marking, numerical genus and genuine
+normalized period-matrix/`OneNodePeriods` assembly remain open. D2-D6 remain open.
+All nine new modules freshly compiled sequentially; all 50 declaration axiom checks and the source
+gate passed. Eighteen earlier source/config-pinned dependency receipts matched in
+`verification/jorgenson-degeneration-scalar-kernel-20261028/receipt.json` and
+`Verification/JorgensonDegenerationScalarKernelAudit.lean`.
