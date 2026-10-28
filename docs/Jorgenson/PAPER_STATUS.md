@@ -51,6 +51,7 @@ The paper's own proofs cite external results; those appear under "Cited inputs".
 | Item | Status | Lean |
 |---|---|---|
 | Lemmas 5.2, 5.3 | Superseded by a direct spectral proof of Thm 5.1 | |
+| Lemma 6.2 on a genus-g surface | Proved for the actual Laplacian on X_σ (Wentworth infrastructure); input: positive total area | `Lemma62Surface.lemma_6_2`, `logDet_scale`, `vol_scale` |
 | Thm 5.1 | Proved (spectral input) | `theorem_5_1` |
 | Prop 6.1 (Vardi) | Proved (spectral input) | `proposition_6_1`; continuation in `ForwardSphereZetaContinuationCore` |
 | Lemma 6.2, (6.3) at g = 0, (6.4) | Proved | `lemma_6_2`, `zetaO_zero_genus_zero`, `volumes_6_4` |
