@@ -7,7 +7,7 @@ noncomputable section
 set_option quotPrecheck false
 set_option autoImplicit false
 open AlgebraicGeometry CategoryTheory NumberField Module
-open ArithCoh.Curves ArithCoh.RelativeCanonical ArithCoh.SheafCoh
+open ArithCoh.Curves ArithCoh.RelativeCanonical ArithCoh.SheafCoh ArithCoh.Archimedean
 open ArithCoh.DRR ArithCoh.DRR.Divisor ArithCoh.SerreLambda
 open scoped Classical TensorProduct BigOperators
 namespace ArithCoh.Faltings.RiemannRochConstruction
@@ -59,7 +59,8 @@ theorem actualRRPointFrameDeterminant_scalar
     ext i k
     simp only [LinearMap.toMatrix_apply, Basis.repr_reindex_apply,
       Pi.basisFun_repr, Equiv.symm_symm, LinearMap.comp_apply,
-      Matrix.diagonal_mul, B, h, rows]
+      Matrix.diagonal_mul, B, rows]
+    exact h _ _
   have hd := actualRRFrameDeterminant_precompose bV bW rows e lW
   rw [hm, actualRRFrameDeterminant_diagonal] at hd
   rw [Equiv.prod_comp idx (fun j => ‖m j‖)] at hd
@@ -68,9 +69,6 @@ theorem actualRRPointFrameDeterminant_scalar
 variable {K : Type} [Field K] [NumberField K]
   (C : ProjectiveFlatRelativeCurve K) (E : RelEffCartierDivisor C.f)
   (L M : C.X.Modules) (hL : LocallyRankOne L) (hM : LocallyRankOne M) (σ : K →+* ℂ)
-local instance : Algebra K ℂ := σ.toAlgebra
-local instance : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
-local instance : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
 local notation "LM" => sheafTensor L M
 local notation "hLM" => sheafTensor_locallyRankOne L M hL hM
 local notation "O" => SheafOfModules.unit C.X.ringCatSheaf
@@ -82,10 +80,16 @@ local macro "tensorFiniteRank%" n:ident : term =>
 
 /-- Exact right-map complex realization, with the original UNIT extension. -/
 def actualRRNormTensorRightComplexEquiv : Qσ[M] ≃ₗ[ℂ] Qσ[O] :=
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   (originalSupportedCanonicalPointScalarExtension C E M hM σ).symm.trans
     ((LinearEquiv.baseChange K ℂ _ _ (actualRRNormTensorRightGenericEquiv C E L M hL hM)).trans
       (originalSupportedUnitPointScalarExtension C E σ))
 def actualRRNormTensorProductComplexEquiv : Qσ[LM] ≃ₗ[ℂ] Qσ[L] :=
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   (originalSupportedCanonicalPointScalarExtension C E LM hLM σ).symm.trans
     ((LinearEquiv.baseChange K ℂ _ _ (actualRRNormTensorProductGenericEquiv C E L M hL hM)).trans
       (originalSupportedCanonicalPointScalarExtension C E L hL σ))
@@ -105,6 +109,9 @@ theorem actualRRNormTensorRightComplex_determinant :
       (originalSupportedUnitPointBasis C E σ)
       (actualRRNormTensorRightComplexEquiv C E L M hL hM σ) =
     σ (actualRRNormTensorRightDeterminant C E L M hL hM) := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   simpa only [actualRRNormTensorRightComplexEquiv, actualRRNormTensorRightDeterminant,
     originalSupportedCanonicalPointBasis, originalSupportedUnitPointBasis,
     actualRRBasisScalarExtension_reindex] using
@@ -122,6 +129,9 @@ theorem actualRRNormTensorProductComplex_determinant :
       (originalSupportedCanonicalPointBasis C E L hL σ)
       (actualRRNormTensorProductComplexEquiv C E L M hL hM σ) =
     σ (actualRRNormTensorProductDeterminant C E L M hL hM) := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   simpa only [actualRRNormTensorProductComplexEquiv, actualRRNormTensorProductDeterminant,
     originalSupportedCanonicalPointBasis, actualRRBasisScalarExtension_reindex] using
       actualRRFrameScalarExtension_det

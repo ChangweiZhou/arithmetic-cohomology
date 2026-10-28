@@ -30,7 +30,7 @@ local macro "powerChiDensity%" n:ident : term =>
     `RequestProject.Faltings.OriginalPointNormHaarDensityContinuation
     (`ArithCoh.Faltings.RiemannRochConstruction ++ n.getId.eraseMacroScopes))
 namespace ArithCoh.Faltings.RiemannRochConstruction
-section Power
+section PowerSec
 variable {K : Type} [Field K] [NumberField K]
   (C : ProjectiveFlatRelativeCurve K) [IsIntegral C.X]
   (hregular : ∀ y : C.X,
@@ -67,20 +67,74 @@ theorem actualRRVerticalPowerTailNorm_hom (positive : Bool) (n : ℕ)
     (w : InfinitePlace K) (c : ℂ) x :
     actualRRVerticalPowerTailNorm C hregular hdim p hp N hN ν positive n w (c • x) =
       ‖c‖ * actualRRVerticalPowerTailNorm C hregular hdim p hp N hN ν positive n w x := by
-  dsimp only [actualRRVerticalPowerTailNorm]
-  rw [map_smul, hν]
+  exact actualRRDeterminantPull_smul (baseHom (complexFibreMap C w.embedding))
+    (actualRRVerticalPowerTailComplexIso C hregular hdim p hp w.embedding N hN positive n)
+    (ν w) (hν w) c x
 
 include hνpos in
 theorem actualRRVerticalPowerTailNorm_pos (positive : Bool) (n : ℕ)
-    (w : InfinitePlace K) x (hx : x ≠ 0) :
+    (w : InfinitePlace K) x (hx0 : x ≠ 0) :
     0 < actualRRVerticalPowerTailNorm C hregular hdim p hp N hN ν positive n w x :=
-  hνpos w _ ((LinearEquiv.map_ne_zero_iff _).mpr hx)
+  actualRRDeterminantPull_pos (baseHom (complexFibreMap C w.embedding))
+    (actualRRVerticalPowerTailComplexIso C hregular hdim p hp w.embedding N hN positive n)
+    (ν w) (hνpos w) x hx0
 
 local notation "μ" b:arg n:arg => actualRRVerticalPowerTailNorm C hregular hdim p hp N hN ν b n
 local notation "χN" => (powerChiDensity% originalPointNormHaarChi) C N hN ν
 local notation "χM" b:arg n:arg => (powerChiDensity% originalPointNormHaarChi) C
   (M b n) (hM b n) (μ b n)
 
+/-- Generic form of the arithmetic iso transport with a pointwise norm identification. -/
+private theorem powerChi_chi_congr_iso (L Q : C.X.Modules) (hL : LocallyRankOne L)
+    (hQ : LocallyRankOne Q) (e : L ≅ Q)
+    (η : ∀ w : InfinitePlace K, pointLambda C w.embedding (complexLine C w.embedding Q) → ℝ)
+    (hη : ∀ w (c : ℂ) x, η w (c • x) = ‖c‖ * η w x)
+    (hηpos : ∀ w x, x ≠ 0 → 0 < η w x)
+    (mu : ∀ w : InfinitePlace K, pointLambda C w.embedding (complexLine C w.embedding L) → ℝ)
+    (h : ∀ w x, η w (determinantEquiv (baseHom (complexFibreMap C w.embedding))
+        ((Scheme.Modules.pullback (complexFibreι C w.embedding)).mapIso e) x) = mu w x) :
+    (powerChiDensity% originalPointNormHaarChi) C L hL mu =
+      (powerChiDensity% originalPointNormHaarChi) C Q hQ η := by
+  have hm : mu = fun w x => η w (determinantEquiv (baseHom (complexFibreMap C w.embedding))
+      ((Scheme.Modules.pullback (complexFibreι C w.embedding)).mapIso e) x) :=
+    funext fun w => funext fun x => (h w x).symm
+  subst hm
+  exact originalPointNormHaarChi_arithmeticIso C L Q hL hQ e η hη hηpos
+
+/-- Generic three-step determinant pullback (all objects are variables). -/
+private theorem powerChi_pull_three {X : Scheme.{0}}
+    [HasExt.{0} (CategoryTheory.Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{0})]
+    (φ : ℂ →+* Γ(X, ⊤)) {A B D E : X.Modules} (a : A ≅ B) (s : B ≅ D) (t : D ≅ E)
+    (g : A ≅ E) (hg : g = a ≪≫ s ≪≫ t)
+    (hA0 : FiniteDimensional ℂ (HR φ A 0)) (hA1 : FiniteDimensional ℂ (HR φ A 1))
+    (hB0 : FiniteDimensional ℂ (HR φ B 0)) (hB1 : FiniteDimensional ℂ (HR φ B 1))
+    (ν : cohomologyLine φ E → ℝ) (mu : cohomologyLine φ D → ℝ)
+    (hmu : ∀ z, mu z = ν (determinantEquiv φ t z)) (y : cohomologyLine φ A) :
+    actualRRDeterminantPull φ s mu (determinantEquiv φ a y) = ν (determinantEquiv φ g y) := by
+  calc actualRRDeterminantPull φ s mu (determinantEquiv φ a y)
+      = actualRRDeterminantPull φ (s ≪≫ t) ν (determinantEquiv φ a y) := by
+        rw [actualRRDeterminantPull_apply, hmu, actualRRDeterminantPull_apply]
+        exact actualRRDeterminantPull_trans φ s t (s ≪≫ t) rfl hB0 hB1 ν _
+    _ = ν (determinantEquiv φ g y) :=
+        actualRRDeterminantPull_trans φ a (s ≪≫ t) g hg hA0 hA1 ν y
+
+/-- The scalar bookkeeping of one successor step. -/
+private theorem powerChi_increment_arith (b : Bool) (n : ℕ) (top c m bot l : ℝ)
+    (D dd a o : ℤ)
+    (hd : D = (n : ℤ) * (if b then a else -a) + dd)
+    (hc : top = c)
+    (hs : c - m = ((if b then (1:ℝ) else -1) * ((D : ℝ) + (o : ℝ)) +
+      (if b then (a : ℝ) else 0)) * l)
+    (ih : m - bot = (let z : ℝ := if b then n else -(n : ℝ)
+       z * (dd : ℝ) + z * (z + 1) / 2 * (a : ℝ) + z * (o : ℝ)) * l) :
+    top - bot = (let z : ℝ := if b then ((n + 1 : ℕ) : ℝ) else -((n + 1 : ℕ) : ℝ)
+       z * (dd : ℝ) + z * (z + 1) / 2 * (a : ℝ) + z * (o : ℝ)) * l := by
+  subst hd hc
+  cases b <;> simp only [Bool.false_eq_true, ↓reduceIte, Int.cast_add, Int.cast_mul,
+    Int.cast_natCast, Int.cast_neg, Nat.cast_add, Nat.cast_one] at hs ih ⊢ <;>
+    linear_combination hs + ih
+
+include hν hνpos in
 /-- Full signed natural-power head, including zero and both signs. -/
 theorem actualRRVerticalPowerHaarChi_increment (positive : Bool) (n : ℕ) :
     (χM positive n) - χN =
@@ -88,16 +142,16 @@ theorem actualRRVerticalPowerHaarChi_increment (positive : Bool) (n : ℕ) :
        z * (dN : ℝ) + z * (z + 1) / 2 * (α : ℝ) + z * (χO : ℝ)) * logNv := by
   induction n with
   | zero =>
-      have hn : μ positive 0 = fun w x => ν w
-          (determinantEquiv (baseHom (complexFibreMap C w.embedding))
-            ((Scheme.Modules.pullback (complexFibreι C w.embedding)).mapIso
-              (sheafTensorLeftUnitIso N)) x) := by
-        funext w x
-        dsimp only [actualRRVerticalPowerTailNorm]
-        rw [actualRRVerticalPowerTailComplexIso_zero]
-      rw [hn, originalPointNormHaarChi_arithmeticIso C _ N _ hN
-        (sheafTensorLeftUnitIso N) ν hν hνpos]
-      cases positive <;> simp
+      have h' : χM positive 0 = χN :=
+        powerChi_chi_congr_iso C (M positive 0) N (hM positive 0) hN
+          (sheafTensorLeftUnitIso N) ν hν hνpos (μ positive 0) (fun w x =>
+            congrArg (ν w) (congrArg (fun s => determinantEquiv
+              (baseHom (complexFibreMap C w.embedding)) s x)
+              (actualRRVerticalPowerTailComplexIso_zero C hregular hdim p hp w.embedding N hN
+                positive).symm))
+      rw [h']
+      cases positive <;> simp only [Bool.false_eq_true, ↓reduceIte, sub_self, Nat.cast_zero,
+        neg_zero, zero_mul, zero_add, add_zero, zero_div]
   | succ n ih =>
       let F := if positive then (powerChiLines% actualRRPrimePositive) C hregular hdim p
         else (powerChiLines% actualRRPrimeNegative) C p
@@ -105,9 +159,10 @@ theorem actualRRVerticalPowerHaarChi_increment (positive : Bool) (n : ℕ) :
         cases positive
         · exact (powerChiLines% actualRRPrimeNegative_locallyRankOne) C hregular hdim p
         · exact (powerChiLines% actualRRPrimePositive_locallyRankOne) C hregular hdim p
-      let A := tensorAssocLineIso F (Power positive n) N hF (hPower positive n) hN
+      let Aso : M positive (n+1) ≅ sheafTensor F (M positive n) :=
+        tensorAssocLineIso F (Power positive n) N hF (hPower positive n) hN
       let Q := sheafTensor F (M positive n)
-      let hQ := sheafTensor_locallyRankOne F (M positive n) hF (hM positive n)
+      have hQ : LocallyRankOne Q := sheafTensor_locallyRankOne F (M positive n) hF (hM positive n)
       let η := actualRRVerticalSignedStepNorm C hregular hdim p hp
         (M positive n) (hM positive n) (μ positive n) positive
       have hμ := actualRRVerticalPowerTailNorm_hom C hregular hdim p hp N hN ν hν positive n
@@ -116,31 +171,35 @@ theorem actualRRVerticalPowerHaarChi_increment (positive : Bool) (n : ℕ) :
         (M positive n) (hM positive n) (μ positive n) hμ positive
       have hηpos := actualRRVerticalSignedStepNorm_pos C hregular hdim p hp
         (M positive n) (hM positive n) (μ positive n) hμpos positive
-      have he := originalPointNormHaarChi_arithmeticIso C (M positive (n+1)) Q
-        (hM positive (n+1)) hQ A η hη hηpos
-      have hn : (fun w x => η w (determinantEquiv (baseHom (complexFibreMap C w.embedding))
-          ((Scheme.Modules.pullback (complexFibreι C w.embedding)).mapIso A) x)) =
-          μ positive (n+1) := by
-        funext w x
-        dsimp only [actualRRVerticalPowerTailNorm]
-        rw [actualRRVerticalPowerTailComplexIso_succ, fixedHeadDeterminantEquiv_trans,
-          fixedHeadDeterminantEquiv_trans]
-        rfl
-      rw [hn] at he
-      have hs := actualRRVerticalSignedPacket_increment C hregular hdim p hp
-        (M positive n) (hM positive n) (μ positive n) hμ hμpos positive
+      have he' : χM positive (n+1) = (powerChiDensity% originalPointNormHaarChi) C Q hQ η :=
+        powerChi_chi_congr_iso C (M positive (n+1)) Q (hM positive (n+1)) hQ Aso η hη hηpos
+          (μ positive (n+1)) (fun w x => powerChi_pull_three
+            (baseHom (complexFibreMap C w.embedding))
+            ((Scheme.Modules.pullback (complexFibreι C w.embedding)).mapIso Aso)
+            (actualRRVerticalSignedFactorTailIso C hregular hdim p hp w.embedding
+              (M positive n) (hM positive n) positive)
+            (actualRRVerticalPowerTailComplexIso C hregular hdim p hp w.embedding N hN positive n)
+            (actualRRVerticalPowerTailComplexIso C hregular hdim p hp w.embedding N hN positive
+              (n+1))
+            (actualRRVerticalPowerTailComplexIso_succ C hregular hdim p hp w.embedding N hN
+              positive n)
+            (complexFibre_line_cohomology_finite C w.embedding _
+              (pullback_locallyRankOne (complexFibreι C w.embedding) _ (hM positive (n+1))) 0)
+            (complexFibre_line_cohomology_finite C w.embedding _
+              (pullback_locallyRankOne (complexFibreι C w.embedding) _ (hM positive (n+1))) 1)
+            (complexFibre_line_cohomology_finite C w.embedding _
+              (pullback_locallyRankOne (complexFibreι C w.embedding) _ hQ) 0)
+            (complexFibre_line_cohomology_finite C w.embedding _
+              (pullback_locallyRankOne (complexFibreι C w.embedding) _ hQ) 1)
+            (ν w) ((μ positive n) w) (fun _ => rfl) x)
       have hd : actualRRNativeRestrictionDegree C p hp (M positive n) (hM positive n) =
           (n : ℤ) * (if positive then α else -α) + dN := by
-        rw [actualRRNativeRestrictionDegree_tensor, actualRRNativePrimePowerRestrictionDegree]
-      calc
-        (χM positive (n+1)) - χN =
-          ((powerChiDensity% originalPointNormHaarChi) C Q hQ η - (χM positive n)) +
-            ((χM positive n) - χN) := by rw [he]; ring
-        _ = _ := by
-          rw [hs, ih, hd]
-          cases positive <;> simp only [Bool.false_eq_true, ↓reduceIte,
-            Int.cast_add, Int.cast_mul, Int.cast_natCast, Int.cast_neg,
-            Nat.cast_add, Nat.cast_one] <;> ring
+        rw [actualRRNativeRestrictionDegree_tensor C p hp (Power positive n) N
+          (hPower positive n) hN,
+          actualRRNativePrimePowerRestrictionDegree C p hp hregular hdim p positive n]
+      exact powerChi_increment_arith positive n _ _ _ _ _ _ _ _ _ hd he'
+        (actualRRVerticalSignedPacket_increment C hregular hdim p hp
+          (M positive n) (hM positive n) (μ positive n) hμ hμpos positive) ih
 
 /-- Literal integer-factor unit transport, before fixing the ambient list. -/
 def actualRRVerticalIntegerTailNorm (z : ℤ) (w : InfinitePlace K) :
@@ -152,6 +211,7 @@ def actualRRVerticalIntegerTailNorm (z : ℤ) (w : InfinitePlace K) :
       ((powerChiFactors% actualRRVerticalIntegerPrimeComplexUnitIso)
         C hregular hdim p hp w.embedding z)) x)
 
+include hν hνpos in
 /-- All integer exponents, retaining both signs and the zero-power unit. -/
 theorem actualRRVerticalIntegerHaarChi_increment (z : ℤ) :
     (powerChiDensity% originalPointNormHaarChi) C
@@ -168,7 +228,7 @@ theorem actualRRVerticalIntegerHaarChi_increment (z : ℤ) :
       have h := actualRRVerticalPowerHaarChi_increment C hregular hdim p hp N hN ν hν hνpos false (n+1)
       simpa only [Bool.false_eq_true, ↓reduceIte, Int.negSucc_eq,
         Int.cast_neg, Int.cast_natCast, Nat.cast_add, Nat.cast_one] using h
-end Power
+end PowerSec
 
 section FixedList
 variable {K : Type} [Field K] [NumberField K]

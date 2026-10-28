@@ -323,6 +323,7 @@ private theorem retainedSquare_back {P Q P' Q' X' : Type*}
   simp only [LinearEquiv.trans_apply, TensorProduct.congr_tmul, hT, hP, hQ, hG] at h
   exact h
 
+set_option maxHeartbeats 2000000 in
 /-- The ordered-support naturality square, evaluated backwards, in a fully
 generic cokernel/kernel sequence situation with the middle map the identity. -/
 private theorem retainedOrderedSquare {X : Scheme.{0}}
@@ -348,14 +349,28 @@ private theorem retainedOrderedSquare {X : Scheme.{0}}
     {v : TopExterior (HR φ' (ShortComplex.cokernelSequence f₀).X₃ 0)}
     {a' : ActualSwapCohomology.cohomologyLine φ' (ShortComplex.kernelSequence g₀).X₁}
     {b' : TopExterior (HR φ' (ShortComplex.kernelSequence g₀).X₃ 0)}
-    {r : ActualSwapCohomology.cohomologyLine φ' M₀}
     (hz : ActualSwapCohomology.determinantEquiv φ' (ShortComplex.π₁.mapIso s₀) z = a')
     (hv : topExteriorTransport
-      (ActualSwapCohomology.cohomologyEquiv φ' (ShortComplex.π₃.mapIso s₀) 0) v = b')
-    (hgeo : sequenceImageInsertion φ' (ShortComplex.kernelSequence g₀) hS (a' ⊗ₜ[ℂ] b') = r) :
-    sequenceImageInsertion φ' (ShortComplex.cokernelSequence f₀) hT (z ⊗ₜ[ℂ] v) = r :=
-  retainedSquare_back _ _ _ _ _ (sequenceImageInsertion_naturality φ' _ hT _ hS s₀)
-    (fun y => retainedDeterminantEquiv_id φ' (ShortComplex.π₂.mapIso s₀) h₂ y) hz hv hgeo
+      (ActualSwapCohomology.cohomologyEquiv φ' (ShortComplex.π₃.mapIso s₀) 0) v = b') :
+    sequenceImageInsertion φ' (ShortComplex.cokernelSequence f₀) hT (z ⊗ₜ[ℂ] v) =
+      sequenceImageInsertion φ' (ShortComplex.kernelSequence g₀) hS (a' ⊗ₜ[ℂ] b') := by
+  have hnat := sequenceImageInsertion_naturality φ' _ hT _ hS s₀
+  have hm : ∀ y : ActualSwapCohomology.cohomologyLine φ' M₀,
+      middleDeterminantTransport φ' _ _ s₀ y = y := by
+    intro y
+    -- the identity-iso lemma, instantiated without elaborator unification;
+    -- the kernel checks the (definitional) agreement of the carriers.
+    run_tac do
+      let g ← Lean.Elab.Tactic.getMainGoal
+      g.withContext do
+        let pf ← Lean.Elab.Term.elabTerm
+          (← `(retainedDeterminantEquiv_id (L := $(Lean.mkIdent `M₀)) $(Lean.mkIdent `φ')
+            (ShortComplex.π₂.mapIso $(Lean.mkIdent `s₀)) $(Lean.mkIdent `h₂)
+            $(Lean.mkIdent `y))) none
+        Lean.Elab.Term.synthesizeSyntheticMVarsNoPostponing
+        g.assign (← Lean.instantiateMVars pf)
+  exact retainedSquare_back (X' := ActualSwapCohomology.cohomologyLine φ' M₀)
+    _ _ _ _ _ hnat hm hz hv rfl
 
 set_option maxHeartbeats 1000000 in
 /-- The first actual square, evaluated on the retained arithmetic frames. -/
@@ -449,6 +464,7 @@ def arithmeticOriginalOrderedQuotientExteriorEquiv :
  
   topExteriorTransport (cohomologyEquiv φ (ShortComplex.π₃.mapIso s) 0)
 
+set_option maxHeartbeats 1000000 in
 /-- The SAME κ determinant map cancels the original ordered kernel map. -/
 theorem arithmeticOriginalOrderedKernelLambda_cancel
     (x : pointLambda C σ (complexLine C σ A)) :
@@ -552,14 +568,21 @@ theorem arithmeticOriginalOrderedInsertion_retainedGenerator
     ((Scheme.Modules.pullbackPushforwardAdjunction q).unit.app M) s
     (primeHorizontalOrderedSequenceIso_middle C E σ M hM)
     (OriginalCokernel.cokernelSequence_shortExact _) (kernelSequence_shortExact _)
-    (arithmeticOriginalOrderedKernelLambda_cancel C σ E N hN _)
-    ((arithmeticOriginalOrderedQuotientExteriorEquiv C σ E N hN).apply_symm_apply _) hgeo
-  -- `key` is the goal up to unfolding `actualRRSuffixInsertion` to the same
-  -- original sequence insertion; the kernel checks this definitional equality.
+    (arithmeticOriginalOrderedKernelLambda_cancel C σ E N hN
+      ((retainedVolume% originalPointVolumeElement) C A hA σ))
+    ((arithmeticOriginalOrderedQuotientExteriorEquiv C σ E N hN).apply_symm_apply
+      (topDetVector (originalSupportedRetainedPointBasis C E N hN σ)))
+  -- `key.trans hgeo` is the goal up to unfolding `actualRRSuffixInsertion` to the
+  -- same original sequence insertion and the abbreviations `pointLambda`,
+  -- `cohomologyLine`, `CohomologyLine`; the kernel checks these definitional equalities.
   run_tac do
     let g ← Lean.Elab.Tactic.getMainGoal
     g.withContext do
-      let hd ← Lean.Meta.getLocalDeclFromUserName `key
-      g.assign hd.toExpr
+      let k ← Lean.Meta.getLocalDeclFromUserName `key
+      let h ← Lean.Meta.getLocalDeclFromUserName `hgeo
+      let some (α, a, b) := (← Lean.instantiateMVars k.type).consumeMData.eq? | failure
+      let some (_, _, c) := (← Lean.instantiateMVars h.type).consumeMData.eq? | failure
+      g.assign (Lean.mkAppN (Lean.mkConst ``Eq.trans [← Lean.Meta.getLevel α])
+        #[α, a, b, c, k.toExpr, h.toExpr])
 
 end ArithCoh.Faltings.RiemannRochConstruction

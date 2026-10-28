@@ -44,8 +44,9 @@ theorem actualRRHorizontalPrimeRestriction_degree_eq_intersection
       actualRRPrimeIntersectionKernel C hregular hdim hSmooth P A hConnected p q := by
   by_cases hpq : p = q
   · subst q
-    simp only [actualRRPrimeIntersectionKernel, dif_pos rfl, dif_pos hp,
-      actualRRHorizontalSelfRestrictionDegree]
+    simp only [actualRRPrimeIntersectionKernel, actualRRHorizontalSelfRestrictionDegree,
+      dite_true]
+    rw [dif_pos hp]
   · rw [actualRRHorizontalPrimeSection_restriction_degree
       C hregular hdim hSmooth P A hConnected p q hp hpq]
     have hplace (w : InfinitePlace K) :
