@@ -1,0 +1,25 @@
+{
+ "slug": "deligne-metric-independence",
+ "date": "20261028",
+ "base": "6c41442e02f27556d27d8af3e004c8c18f516f46",
+ "scope": "Deligne 11.1-11.2 on X_sigma with the actual spectral Quillen norm: conformal invariance of the H1 metric and weak dbar range; zero-mode integral as H0 Gram variation; conformal and line-metric anomalies of the Quillen norm in bgsTwelve form; actual balances; Phi invariant under both metric changes and constant along reachable metrics; deligne_11_2_actual; UniformSeeley removed from the Noether anomaly.",
+ "hypotheses": "ConformalL2Glue (final rewriting of the L2 variation); FibreFormsRealization; DeligneRHSPairings (pairing metric (1.5.1) on X_sigma); LineSerreInput; reach, additive, serre, link for the final theorems.",
+ "audit_command": "lake env lean Verification/DeligneMetricIndependenceAudit.lean",
+ "sources": {
+  "RequestProject/Jorgenson/ForwardDeligneMetricIndependenceH1.lean": "267a014bab81d62d050b4e72748233d785da2cecadff0f69713316cd918334ca",
+  "RequestProject/Jorgenson/ForwardDeligneMetricIndependence.lean": "d829ea6e7387112bf7184c0d193b404fbbcc2a0531cdd3613bae8d8145e57c46",
+  "Verification/DeligneMetricIndependenceAudit.lean": "324f51a3ee3a92cc52122ef735d8f067190596bb9d1361d7ea911ab98921bb83"
+ },
+ "axiom_gate": {
+  "gate": "listed_axiom_receipts",
+  "expected_count": 16,
+  "observed_count": 16,
+  "missing": {},
+  "unexpected": {},
+  "violations": [],
+  "lean_errors": false,
+  "passed": true,
+  "scope": "Only declarations explicitly listed in the audit source."
+ },
+ "passed": true
+}

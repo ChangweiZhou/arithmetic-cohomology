@@ -199,9 +199,12 @@ Open, in priority order:
 2. **`curv`/`lap`/`lineLog`**: these need the Laplacian chain rule Δ(g∘T) = |T′|²(Δg)∘T.
 3. **`DerivativeFrameAtlas` / ω ≅ Kähler**: being built by `codex/mumford-branch`, which will
    deliver files for `RequestProject/Jorgenson/OmegaAdjKaehler/`.
-4. **§11 metric independence with the spectral norm**:
-   - `ForwardDeligneMetricIndependenceH1.lean` is committed.
-   - `ForwardDeligneMetricIndependence.lean` is the agent's final state; see its commit message.
+4. **§11 metric independence with the spectral norm** (`ForwardDeligneMetricIndependence*`,
+   `deligne_11_2_actual`):
+   - Φ is invariant under both kinds of metric change.
+   - `ConformalL2Glue` is only a final rewriting step; all its ingredients are proved.
+   - Other open inputs: `FibreFormsRealization`, `DeligneRHSPairings` (1.5.1 on X_σ),
+     `LineSerreInput`, `reach`, `additive`, `serre`, `link`.
 5. **Remaining §10 hypotheses**: the algebraic symmetry ⟨ℓ,m⟩ = ±⟨m,ℓ⟩, the integral-plus-point
    split of the pairing, the transition rule of chart δ² forms, and a family base.
 6. **Remaining D3 work**: the heat equation for K_h, and the spinor kernel. Check the shape of
