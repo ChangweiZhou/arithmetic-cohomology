@@ -23,6 +23,7 @@ open ArithCoh.Archimedean ArithCoh.Archimedean.ThetaFamily
 open ArithCoh.Archimedean.ComplexFibreExtendedConormal
 open ArithCoh.Archimedean.ComplexFibreOriginalPrincipalAdjunction
 open ArithCoh.Archimedean.CommonRefinedAdjunctionSections
+open ArithCoh.Archimedean.ComplexPointInsertion
 open scoped Classical TensorProduct
 local macro "greenResidueLines%" n:ident : term =>
   return Lean.mkIdent (Lean.mkPrivateNameCore `FaltingsRRActualSignedDivisorLines
@@ -51,6 +52,10 @@ local macro "greenResidueUnit%" n:ident : term =>
 local macro "greenResidueLocal%" n:ident : term =>
   return Lean.mkIdent (Lean.mkPrivateNameCore `FaltingsRRActualHorizontalLocalGenerator
     (`ArithCoh.Faltings.RiemannRochConstruction ++ n.getId.eraseMacroScopes))
+local notation "dCoord" => (greenResidueDatum% ActualRRPointGreenDatum.coordinate)
+local macro "greenResidueTensorChart%" n:ident : term =>
+  return Lean.mkIdent (Lean.mkPrivateNameCore `FaltingsRRActualHorizontalTensorChart
+    (`ArithCoh.Faltings.RiemannRochConstruction ++ n.getId.eraseMacroScopes))
 local macro "greenResidueNodup%" : term =>
   return Lean.mkIdent (Lean.mkPrivateNameCore `FaltingsPrimeHorizontalOrderedKernelIso
     `ArithCoh.Faltings.RiemannRochConstruction.primeHorizontalOrderedPoints_nodup)
@@ -77,6 +82,13 @@ variable
   (hp : (C.f p.1).asIdeal = ⊥)
 local notation "E" => (greenResidueLines% actualRRHorizontalCartier) C₀ hregular hdim p hp
 local instance : IsIntegral (E).D := (greenResidueLines% actualRRPrimeClosure_isIntegral) C₀ p
+attribute [local instance] coordinateAlgebra
+local instance : Field (primeHorizontalGenericField C₀ (E)) :=
+  primeHorizontalGenericField_field C₀ (E)
+local instance : FiniteDimensional K (primeHorizontalGenericField C₀ (E)) :=
+  primeHorizontalGenericField_finite C₀ (E)
+local instance : Algebra.IsSeparable K (primeHorizontalGenericField C₀ (E)) :=
+  primeHorizontalGenericField_separable C₀ (E)
 local notation "I" => (greenResidueLines% actualRRPrimeNegative) C₀ p
 local notation "Pp" => (greenResidueLines% actualRRPrimePositive) C₀ hregular hdim p
 local notation "hPp" => (greenResidueLines% actualRRPrimePositive_locallyRankOne) C₀ hregular hdim p
@@ -91,12 +103,12 @@ local notation "q[" j "]" => (greenResidueOrdered% actualRRHorizontalOrderedPoin
 /-- The coordinate-one vector of the already fixed ORIGINAL negative Green
 frame. It is not an arbitrarily selected nonzero vector. -/
 def actualRRCanonicalGreenIdealVector (q : ComplexRationalPoint C₀ w.embedding) :
-    GeometricComplexPointFibre ((PB).obj I) q.val := (dI[q]).coordinate.symm 1
+    GeometricComplexPointFibre ((PB).obj I) q.val := (dCoord (dI[q])).symm 1
 
 /-- Its inverse under the original fixed-prime evaluation. The definition of
 the positive coordinate is precisely evaluation against the negative frame. -/
 def actualRRCanonicalGreenInverseVector (q : ComplexRationalPoint C₀ w.embedding) :
-    GeometricComplexPointFibre ((PB).obj Pp) q.val := (dP[q]).coordinate.symm 1
+    GeometricComplexPointFibre ((PB).obj Pp) q.val := (dCoord (dP[q])).symm 1
 
 /-- Literal expansion of the existing dual coordinate: evaluate the exact
 negative Green frame tensor y with the original prime evaluation. The auxiliary
@@ -108,14 +120,16 @@ theorem actualRRCanonicalGreenInverse_coordinate_evaluation
     let eP := Classical.choice (geometricFibre_nonempty_linearEquiv ((PB).obj Pp)
       (pullback_locallyRankOne (complexFibreι C₀ w.embedding) Pp hPp) q.val)
     (greenResidueTensor% actualRRPrimePointEvaluation)
-      C₀ w.embedding q hregular hdim p (dI[q]).coordinate eP
+      C₀ w.embedding q hregular hdim p (dCoord (dI[q])) eP
       (actualRRCanonicalGreenIdealVector C hregular hdim hSmooth w P A hConnected p q
-        ⊗ₜ[ℂ] y) = (dP[q]).coordinate y := by
-  simp only [actualRRCanonicalGreenIdealVector,
-    greenResidueDatum% actualRRPrimePositivePointGreenDatum,
-    greenResidueTensor% actualRRPrimePositivePointCoordinates,
-    LinearEquiv.trans_apply, TensorProduct.lid_symm_apply,
+        ⊗ₜ[ℂ] y) = (dCoord (dP[q])) y := by
+  intro eP
+  show _ = (greenResidueTensor% actualRRPrimePositivePointCoordinates)
+    C₀ w.embedding q hregular hdim p (dCoord (dI[q])) y
+  rw [greenResidueTensor% actualRRPrimePositivePointCoordinates.eq_1]
+  simp only [LinearEquiv.trans_apply, TensorProduct.lid_symm_apply,
     TensorProduct.congr_tmul, LinearEquiv.refl_apply]
+  rfl
 
 /-- The actual original ideal and actual inverse Green vectors pair to ONE.
 This is evaluation, not a chosen residue or trace value. -/
@@ -124,12 +138,23 @@ theorem actualRRCanonicalGreenInverse_evaluation_one
     let eP := Classical.choice (geometricFibre_nonempty_linearEquiv ((PB).obj Pp)
       (pullback_locallyRankOne (complexFibreι C₀ w.embedding) Pp hPp) q.val)
     (greenResidueTensor% actualRRPrimePointEvaluation)
-      C₀ w.embedding q hregular hdim p (dI[q]).coordinate eP
+      C₀ w.embedding q hregular hdim p (dCoord (dI[q])) eP
       (actualRRCanonicalGreenIdealVector C hregular hdim hSmooth w P A hConnected p q
         ⊗ₜ[ℂ]
        actualRRCanonicalGreenInverseVector C hregular hdim hSmooth w P A hConnected p q) = 1 := by
+  intro eP
   rw [actualRRCanonicalGreenInverse_coordinate_evaluation]
-  exact (dP[q]).coordinate.apply_symm_apply 1
+  exact (dCoord (dP[q])).apply_symm_apply 1
+
+omit [IsIntegral C.X] in
+private theorem actualRRGreenCoordinate_cast_symm {σ : K →+* ℂ} {M : C.X.Modules} {n : ℕ}
+    (Q : Fin n → ComplexRationalPoint C₀ σ)
+    (D : ∀ k, (greenResidueDatum% ActualRRPointGreenDatum) C₀ σ M (Q k))
+    {k j : Fin n} (hk : k = j) (h : Q k = Q j) :
+    (dCoord (h ▸ D k : (greenResidueDatum% ActualRRPointGreenDatum) C₀ σ M (Q j))).symm 1 =
+      (dCoord (D j)).symm 1 := by
+  subst hk
+  rfl
 
 /-- At an original support point, this is exactly the selected original
 arithmetic-to-point-ideal map followed by the FROZEN Green equation coordinate.
@@ -145,11 +170,88 @@ theorem actualRRCanonicalGreenIdealVector_at_support
       q[k] = q[j] := ⟨j, rfl⟩
   have hj : Classical.choose hex = j :=
     ((greenResidueNodup%) C₀ E w.embedding).get_inj_iff.mp (Classical.choose_spec hex)
-  simp only [actualRRCanonicalGreenIdealVector,
-    greenResidueDatum% actualRRPrimeNegativePointGreenDatum, dif_pos hp,
-    greenResidueDatum% actualRRHorizontalNegativePointGreenDatum, dif_pos hex]
-  subst_vars
+  unfold actualRRCanonicalGreenIdealVector
+  rw [greenResidueDatum% actualRRPrimeNegativePointGreenDatum.eq_1, dif_pos hp,
+    greenResidueDatum% actualRRHorizontalNegativePointGreenDatum.eq_1, dif_pos hex]
+  dsimp only
+  exact actualRRGreenCoordinate_cast_symm C (fun k => q[k])
+    (fun k => (greenResidueDatum% actualRRHorizontalSupportPointGreenDatum)
+      C₀ hregular hdim w.embedding hSmooth P A hConnected p hp k) hj _
+
+section OriginalChart
+variable (U : C.X.Opens) (hU : IsAffineOpen U)
+  (e : (immersionIdealSheaf ((greenResidueLines% actualRRPrimeImmersion)
+    (C.toProjectiveFlatRelativeCurve) p)).restrict U.ι ≅
+    SheafOfModules.unit U.toScheme.ringCatSheaf)
+local instance : IsAffine U.toScheme := hU
+local instance : Algebra (𝓞 K) (U.toScheme.presheaf.obj (Opposite.op ⊤)) :=
+  (U.ι ≫ C.f).sectionsAlgebra ⊤
+local instance (W : (complexFibre C₀ w.embedding).Opens) :
+    Algebra ℂ (ComplexFibreOpenSectionRing C₀ w.embedding W) :=
+  affineSectionAlgebra (complexFibreMap C₀ w.embedding) W
+local notation "gu" => (greenResidueTensorChart% actualRRHorizontalAffine_originalTensorChart)
+  C₀ U hU w.embedding
+local instance : IsOpenImmersion (gu) :=
+  (greenResidueTensorChart% actualRRHorizontalAffine_originalTensorChart_open) C₀ U hU w.embedding
+local notation "gWI[" W "]" => (show (complexFibre C₀ w.embedding).affineOpens from
+  ⟨(gu) ''ᵁ W.1, W.2.image_of_isOpenImmersion (gu)⟩)
+local notation "gd[" j "]" => (greenResiduePoint% actualRRHorizontalPointOriginalGreenData)
+  (C := C₀) (hregular := hregular) (hdim := hdim) (p := p) (hp := hp)
+  (σ := w.embedding) (j := j) (hSmooth := hSmooth) (P := P) (A := A) (hConnected := hConnected)
+local notation "gUG[" j "]" => (show (complexFibre C₀ w.embedding).affineOpens from
+  ⟨(complexFibre C₀ w.embedding).basicOpen (gd[j]).1,
+    (complexFibreChosenChart C₀ w.embedding hSmooth (q[j])).isAffineOpen.basicOpen (gd[j]).1⟩)
+
+/-- The arithmetic half of the selected support coordinate at an abstract
+original chart: exactly the map `a` of the selected-support owner. -/
+private def actualRRCanonicalSelectedArithmeticIdealPointEquivAtChart :
+    letI : Algebra (𝓞 K) ℂ := (w.embedding.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : Algebra K ℂ := w.embedding.toAlgebra
+    ∀ (j : Fin (primeHorizontalOrderedPoints C₀ (E) w.embedding).length)
+      (W : (Spec (CommRingCat.of (ℂ ⊗[𝓞 K] (U.toScheme.presheaf.obj (Opposite.op ⊤))))).affineOpens)
+      (hAway : ∀ b : primeHorizontalPointIndex K (primeHorizontalGenericField C₀ (E)),
+        primeHorizontalOriginalPoint C₀ (E) w.embedding b ≠ q[j] →
+          (primeHorizontalOriginalPoint C₀ (E) w.embedding b).val default ∉ (gWI[W]).1)
+      (hWG : (gWI[W]).1 ≤ (gUG[j]).1)
+      (hqW : Set.range (q[j]).val ⊆ ((gWI[W]).1 : Set (complexFibre C₀ w.embedding))),
+      GeometricComplexPointFibre ((PB).obj I) (q[j]).val ≃ₗ[ℂ]
+        GeometricComplexPointFibre (q[j]).val.ker.toModules (q[j]).val := by
+  letI : Algebra (𝓞 K) ℂ := (w.embedding.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : Algebra K ℂ := w.embedding.toAlgebra
+  intro j W hAway hWG hqW
+  have hg := (greenResidueUnit% actualRRHorizontalAffine_frozenGreen_norm_arithmeticEquation)
+    (C := C₀) (p := p) (U := U) (e := e) (hdim := hdim) (hp := hp) (hU := hU)
+    (σ := w.embedding) (hregular := hregular) (hSmooth := hSmooth) (P := P) (A := A)
+    (hConnected := hConnected) j W hAway hWG hqW
+  let htA := Classical.choose (Classical.choose_spec hg)
+  exact (greenResidueFibre% actualRRHorizontalAffine_originalArithmeticPointEquiv)
+    (C := C₀) (p := p) (U := U) (e := e) (hdim := hdim) (hp := hp) (hU := hU)
+    (σ := w.embedding) (hregular := hregular) j W hAway hqW htA
+
+/-- The selected-support owner's chart coordinate is literally `a.trans b`. -/
+private theorem actualRRCanonicalSelectedArithmeticIdealPointEquivAtChart_trans :
+    letI : Algebra (𝓞 K) ℂ := (w.embedding.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : Algebra K ℂ := w.embedding.toAlgebra
+    ∀ (j : Fin (primeHorizontalOrderedPoints C₀ (E) w.embedding).length)
+      (W : (Spec (CommRingCat.of (ℂ ⊗[𝓞 K] (U.toScheme.presheaf.obj (Opposite.op ⊤))))).affineOpens)
+      (hAway : ∀ b : primeHorizontalPointIndex K (primeHorizontalGenericField C₀ (E)),
+        primeHorizontalOriginalPoint C₀ (E) w.embedding b ≠ q[j] →
+          (primeHorizontalOriginalPoint C₀ (E) w.embedding b).val default ∉ (gWI[W]).1)
+      (hWG : (gWI[W]).1 ≤ (gUG[j]).1)
+      (hqW : Set.range (q[j]).val ⊆ ((gWI[W]).1 : Set (complexFibre C₀ w.embedding))),
+      (greenResidueSelected% actualRRHorizontalOriginalPrimeSupportCoordinatesAtChart)
+        (C := C₀) (hregular := hregular) (hdim := hdim) (p := p) (hp := hp)
+        (σ := w.embedding) (hSmooth := hSmooth) (P := P) (A := A)
+        (hConnected := hConnected) U hU e j W hAway hWG hqW =
+      (actualRRCanonicalSelectedArithmeticIdealPointEquivAtChart
+        C hregular hdim hSmooth w P A hConnected p hp U hU e j W hAway hWG hqW).trans
+        ((greenResiduePoint% actualRRHorizontalPointOriginalGreenCoordinates)
+          (C := C₀) (hregular := hregular) (hdim := hdim) (p := p) (hp := hp)
+          (σ := w.embedding) (j := j) (hSmooth := hSmooth) (P := P) (A := A)
+          (hConnected := hConnected)) := by
+  intro j W hAway hWG hqW
   rfl
+end OriginalChart
 
 /-- This is the SAME original arithmetic-to-point-ideal equivalence used
 inside selected-support-local03. Only its final Green coordinate is omitted.
@@ -173,14 +275,8 @@ def actualRRCanonicalSelectedArithmeticIdealPointEquiv
   letI : IsAffine U.toScheme := hU
   letI : Algebra (𝓞 K) (U.toScheme.presheaf.obj (Opposite.op ⊤)) :=
     (U.ι ≫ C.f).sectionsAlgebra ⊤
-  have hg := (greenResidueUnit% actualRRHorizontalAffine_frozenGreen_norm_arithmeticEquation)
-    (C := C₀) (p := p) (U := U) (e := e) (hdim := hdim) (hp := hp) (hU := hU)
-    (σ := w.embedding) (hregular := hregular) (hSmooth := hSmooth) (P := P) (A := A)
-    (hConnected := hConnected) j W hAway hWG hqW
-  let htA := Classical.choose (Classical.choose_spec hg)
-  exact (greenResidueFibre% actualRRHorizontalAffine_originalArithmeticPointEquiv)
-    (C := C₀) (p := p) (U := U) (e := e) (hdim := hdim) (hp := hp) (hU := hU)
-    (σ := w.embedding) (hregular := hregular) j W hAway hqW htA
+  exact actualRRCanonicalSelectedArithmeticIdealPointEquivAtChart
+    C hregular hdim hSmooth w P A hConnected p hp U hU e j W hAway hWG hqW
 
 /-- Exact projection of the retained selected-support definition. There is
 no independent arithmetic-to-point-ideal isomorphism or frame scalar. -/
@@ -242,7 +338,7 @@ def actualRRCanonicalGreenTensorVector
     (v : GeometricComplexPointFibre ((PB).obj Lω) q.val) :
     GeometricComplexPointFibre ((PB).obj (sheafTensor Lω Pp)) q.val :=
   ((greenResidueTensor% actualRRArithmeticTensorFibreEquiv)
-    C₀ w.embedding q Lω Pp hLω hPp (dω[q]).coordinate (dP[q]).coordinate).symm
+    C₀ w.embedding q Lω Pp hLω hPp (dCoord (dω[q])) (dCoord (dP[q]))).symm
       (v ⊗ₜ[ℂ]
         actualRRCanonicalGreenInverseVector C hregular hdim hSmooth w P A hConnected p q)
 

@@ -28,12 +28,12 @@ private theorem originalRowExterior_right_empty
     rowExterior P (v ⊗ₜ[ℂ] topDetVector b) = v := by
   let a := Module.finBasis ℂ V
   have hb : (orderedSumBasis a b).map (P.split P.chooseSection) = a := by
-    apply Module.Basis.ext
+    apply Module.Basis.eq_of_apply_eq
     intro j
-    have hj : Fin.castAdd 0 j = j := rfl
-    rw [← hj, rowAdaptedBasis_left, hi, LinearMap.id_apply]
+    exact (rowAdaptedBasis_left a b P P.chooseSection j).trans
+      (by rw [hi, LinearMap.id_apply]; rfl)
   obtain ⟨c, rfl⟩ := topDetVector_spans a v
-  rw [TensorProduct.smul_tmul, map_smul,
+  rw [← TensorProduct.smul_tmul', map_smul,
     rowExterior_topDetVector P a b P.chooseSection, hb]
 
 /-- The left-empty exact row uses its original identity projection. -/
@@ -49,12 +49,12 @@ private theorem originalRowExterior_left_empty
     have h := LinearMap.congr_fun P.chooseSection.2 x
     simpa only [LinearMap.comp_apply, hq, LinearMap.id_apply] using h
   have hb : ab.reindex (finCongr (Nat.zero_add _)) = b := by
-    apply Module.Basis.ext
+    apply Module.Basis.eq_of_apply_eq
     intro j
     rw [Module.Basis.reindex_apply]
     have hj : (finCongr (Nat.zero_add _)).symm j = Fin.natAdd 0 j := by
       apply Fin.ext
-      rfl
+      simp
     rw [hj]
     exact (rowAdaptedBasis_right a b P P.chooseSection j).trans (hs (b j))
   obtain ⟨c, rfl⟩ := topDetVector_spans b v
@@ -75,7 +75,7 @@ private theorem originalRowExterior_empty
     rowExterior P (topDetVector a ⊗ₜ[ℂ] topDetVector c) = topDetVector b := by
   rw [rowExterior_topDetVector P a c P.chooseSection]
   congr 1
-  apply Module.Basis.ext
+  apply Module.Basis.eq_of_apply_eq
   intro j
   exact Fin.elim0 j
 
@@ -141,7 +141,7 @@ theorem actualRRSuffixEmpty_cohomology_subsingleton (q : ℕ) :
   have hzero (x : HR φ (cokernel (𝟙 N)) q) : x = 0 := by
     have h := congrArg (fun g => cohomologyLinearMap φ g q x)
       (hz.eq_of_src (𝟙 (cokernel (𝟙 N))) 0)
-    simpa only [cohomologyLinearMap_apply, Functor.map_id,
+    simpa only [cohomologyLinearMap_apply, CategoryTheory.Functor.map_id,
       Functor.map_zero, H'map_id, H'map_zero] using h
   exact ⟨fun x y => (hzero x).trans (hzero y).symm⟩
 
@@ -164,21 +164,43 @@ theorem actualRRSuffixInsertion_empty
     complexFibre_line_cohomology_finite C σ N hN 0
   letI : FiniteDimensional ℂ (HR φ N 1) :=
     complexFibre_line_cohomology_finite C σ N hN 1
+  letI : FiniteDimensional ℂ (HR φ S.X₁ 0) :=
+    complexFibre_line_cohomology_finite C σ N hN 0
+  letI : FiniteDimensional ℂ (HR φ S.X₁ 1) :=
+    complexFibre_line_cohomology_finite C σ N hN 1
+  letI : FiniteDimensional ℂ (HR φ S.X₂ 0) :=
+    complexFibre_line_cohomology_finite C σ N hN 0
+  letI : FiniteDimensional ℂ (HR φ S.X₂ 1) :=
+    complexFibre_line_cohomology_finite C σ N hN 1
   letI := actualRRSuffixEmpty_cohomology_subsingleton C σ N 0
   letI := actualRRSuffixEmpty_cohomology_subsingleton C σ N 1
+  letI : Subsingleton (HR φ S.X₃ 0) :=
+    actualRRSuffixEmpty_cohomology_subsingleton C σ N 0
+  letI : Subsingleton (HR φ S.X₃ 1) :=
+    actualRRSuffixEmpty_cohomology_subsingleton C σ N 1
   letI : FiniteDimensional ℂ (HR φ S.X₃ 0) :=
     (actualRRSuffixEmptyH0Basis C σ N).finiteDimensional_of_finite
   have hf (j : ℕ) : PointPair.seqF φ S j = LinearMap.id := by
     apply LinearMap.ext
     intro x
     change H'map ((moduleSheafToAb (complexFibre C σ)).map (𝟙 N)) j ⊤ x = x
-    rw [Functor.map_id, H'map_id]
-  exact originalImageInsertion_empty
+    rw [CategoryTheory.Functor.map_id, H'map_id]
+  have key := originalImageInsertion_empty
     (PointPair.seqF φ S 0) (PointPair.seqG φ S 0)
     (PointPair.seqδ φ S hS) (PointPair.seqF φ S 1)
     (PointPair.seqF_zero_injective φ S hS) (PointPair.seqFG_exact φ S hS 0)
     (PointPair.seqGδ_exact φ S hS) (PointPair.seqδF_exact φ S hS)
     (PointPair.seqF_one_surjective φ S hS) (hf 0) (hf 1)
     (actualRRSuffixEmptyH0Basis C σ N) z
+  -- `key` has the goal's type only up to unfolding `actualRRSuffixInsertion`
+  -- (to `sequenceImageInsertion`/`imageFiveTermInsertion`) and the
+  -- `cokernelSequence` projections; the elaborator's unifier times out on this
+  -- comparison, so the goal is closed directly and the kernel checks the
+  -- definitional equality (fast) when the declaration is added.
+  run_tac do
+    let g ← Lean.Elab.Tactic.getMainGoal
+    g.withContext do
+      let hd ← Lean.Meta.getLocalDeclFromUserName `key
+      g.assign hd.toExpr
 
 end ArithCoh.Faltings.RiemannRochConstruction
