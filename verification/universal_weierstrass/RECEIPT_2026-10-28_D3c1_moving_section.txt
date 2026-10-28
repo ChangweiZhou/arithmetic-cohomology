@@ -1,0 +1,64 @@
+# Receipt (targeted: the listed modules' oleans were deleted and rebuilt; imports are covered by earlier receipts)
+date_utc: 2026-10-28T10:00:39Z
+git_head_before_commit: 8c18d6dc285ceca95d49fa7e402caba5324c8a21
+lean: Lean (version 4.28.0, x86_64-unknown-linux-gnu, commit 7e01a1bf5c70fc6167d49c345d3bf80596e9a79b, Release)
+lake: Lake version 5.0.0-src+7e01a1b (Lean version 4.28.0)
+mathlib checkout HEAD: 8f9d9cff6bd728b17a24e163c9402775d9e6a365
+
+## sha256 of checked sources
+03b541c88ba90d2925fe0bb6ccf5c1ce969068f6bb43c80246bc199e30be6c89  RequestProject/Deligne/P1Cover.lean
+a89105399429e09c3a5cd020031b3a0c86ee7e7e1fe66b19915162d92307b81f  Verification/DeligneD3c1Audit.lean
+
+## command 1: lake build RequestProject.Deligne.P1Cover
+⚠ [2312/2423] Replayed RequestProject.Deligne.DetExact
+⚠ [2313/2423] Replayed RequestProject.Deligne.DetCompat
+⚠ [2371/2423] Replayed RequestProject.Deligne.LineInvertible
+⚠ [2373/2423] Replayed RequestProject.Deligne.TwoTermComp
+⚠ [2766/2827] Replayed RequestProject.Deligne.HermitianCompare
+⚠ [2767/2827] Replayed RequestProject.Deligne.TwoTermModel
+⚠ [2768/2827] Replayed RequestProject.Deligne.TwoTermBaseChange
+⚠ [2770/2827] Replayed RequestProject.Deligne.Norm
+⚠ [2774/2827] Replayed RequestProject.Deligne.LocSign
+⚠ [2775/2827] Replayed RequestProject.Deligne.GradedLine
+⚠ [2776/2827] Replayed RequestProject.Deligne.DetFunctor
+⚠ [2777/2827] Replayed RequestProject.Deligne.ComplexSES
+⚠ [2784/2827] Replayed RequestProject.Deligne.CohModel
+⚠ [2787/2827] Replayed RequestProject.Deligne.UniversalModel
+⚠ [2788/2827] Replayed RequestProject.Deligne.TwoChart
+⚠ [2789/2827] Replayed RequestProject.Deligne.DualComplex
+⚠ [2790/2827] Replayed RequestProject.Deligne.TwoChartDuality
+⚠ [2826/2827] Replayed RequestProject.Deligne.NormVirtual
+⚠ [8054/8070] Replayed RequestProject.Deligne.ProjectiveLine
+⚠ [8056/8070] Replayed RequestProject.Deligne.LatticeDuality
+⚠ [8063/8070] Replayed RequestProject.Deligne.P1Duality
+⚠ [8066/8070] Replayed RequestProject.Deligne.DetPairing
+⚠ [8068/8070] Replayed RequestProject.Deligne.SerreData
+⚠ [8069/8070] Replayed RequestProject.Deligne.P1Bundle
+⚠ [8070/8070] Built RequestProject.Deligne.P1Cover (22s)
+Build completed successfully (8070 jobs).
+exit_code: 0
+
+## command 2: lake env lean Verification/DeligneD3c1Audit.lean
+'ArithCoh.Deligne.lamMat_mulVec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.P1Cover.mulMat_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.P1Cover.bm_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.P1Cover.twist_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.h1_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.P1Cover.h1_vanish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.P1Cover.h1_twist_vanish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.P1Cover.exists_section' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.P1Cover.section_restrict_E' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.P1Cover.exists_xpow_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.P1Cover.eq_zero_of_forall_ypow_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.P1Cover.one_add_y_mul_regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.P1Cover.one_add_y_mul_regular01' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.P1Cover.surj_mod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.P1Cover.bun' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.P1Cover.secDiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.P1Cover.eDiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.P1Cover.sDiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.P1Cover.self' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit_code: 0
+
+## source scan: grep -nwE sorry|admit|axiom|unsafe|implemented_by|native_decide (lines containing #print axioms removed)
+(no matches)

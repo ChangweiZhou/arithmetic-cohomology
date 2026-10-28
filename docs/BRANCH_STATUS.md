@@ -5,6 +5,16 @@ Updated 2026-10-28 for `codex/mumford-branch` (newest entry first; the 2026-10-1
 This page is the branch's current navigation and proof-boundary summary;
 dated reports remain historical evidence.
 
+## October 28 (Deligne D3c-1): the moving lemma, part 1 (checked)
+
+Receipt `verification/universal_weierstrass/RECEIPT_2026-10-28_D3c1_moving_section.txt` (19 reports, standard).
+`Deligne/P1Cover.lean`, for curves finite and locally free over `ℙ¹_R`:
+- Serre vanishing `H¹(L_u(kE)) = 0` for `k ≥ N`;
+- a section `s = (s₀, 1 + y c)` of `L_u(nE)`, so `s|_E = 1` uniformly over `R`;
+- `div(s)` and `nE` as general divisor steps `L_x → L_{x·w}` for every line bundle `L_x`.
+
+Next (D3c-2): `Γ(D, ·)` finite projective (flatness); the assembled biadditivity.
+
 ## October 28 (Deligne D3b-2): general divisors; general biadditivity modulo presentations (checked)
 
 Receipt `verification/universal_weierstrass/RECEIPT_2026-10-28_D3b2_general_divisors.txt` (10 reports, standard).
