@@ -279,8 +279,10 @@ theorem arithmeticOriginalGeometricInsertion_retainedGenerator
     rw [retainedCohomologyTransport_trans, LinearEquiv.trans_apply,
       originalHaarDirectPointVolume_transport]
     rfl
-  exact retainedSquare_apply _ _ _ _ _ hnat hgen
-    (originalHaarDirectPointVolume_transport C σ N hN) hP hQ
+  refine retainedSquare_apply _ _ _ _ _ hnat hgen ?_ ?_ ?_
+  · exact originalHaarDirectPointVolume_transport C σ N hN
+  · exact hP
+  · exact hQ
 
 variable [IsIntegral E.D]
 local notation "ss" => primeHorizontalOrderedPoints C E σ
