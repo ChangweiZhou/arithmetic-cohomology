@@ -172,9 +172,9 @@ def arithmeticOriginalKernelPointLambdaEquiv :
 /-- Pure evaluation of a commutative square of linear equivalences on a
 generator whose image under the source map is known. -/
 private theorem retainedSquare_apply {P Q P' Q' X' Y' : Type*}
-    [AddCommGroup P] [Module ℂ P] [AddCommGroup Q] [Module ℂ Q]
-    [AddCommGroup P'] [Module ℂ P'] [AddCommGroup Q'] [Module ℂ Q']
-    [AddCommGroup X'] [Module ℂ X'] [AddCommGroup Y'] [Module ℂ Y']
+    [AddCommMonoid P] [Module ℂ P] [AddCommMonoid Q] [Module ℂ Q]
+    [AddCommMonoid P'] [Module ℂ P'] [AddCommMonoid Q'] [Module ℂ Q']
+    [AddCommMonoid X'] [Module ℂ X'] [AddCommMonoid Y'] [Module ℂ Y']
     (F : (P ⊗[ℂ] Q) ≃ₗ[ℂ] X') (T : X' ≃ₗ[ℂ] Y') (eP : P ≃ₗ[ℂ] P') (eQ : Q ≃ₗ[ℂ] Q')
     (G : (P' ⊗[ℂ] Q') ≃ₗ[ℂ] Y')
     (hnat : F.trans T = (TensorProduct.congr eP eQ).trans G)

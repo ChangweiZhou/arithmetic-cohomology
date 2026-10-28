@@ -310,17 +310,19 @@ theorem actualRRCanonicalGreenIdealVector_original_section
     geometricComplexPointSection (q[j]).val.ker.toModules (q[j]).val UG.1
       d.2.2.2.2.2.1
       ((q[j]).val.ker.regularEquationSection UG d.2.2.1 d.2.2.2.2.1) := by
-  dsimp only
+  intro d UG
+  have hb : (greenResiduePoint% actualRRHorizontalPointOriginalGreenCoordinates)
+      (C := C₀) (hregular := hregular) (hdim := hdim) (p := p) (hp := hp)
+      (σ := w.embedding) (j := j) (hSmooth := hSmooth) (P := P) (A := A)
+      (hConnected := hConnected) =
+    cartierGeometricPointCoordinates (q[j]).val.ker UG d.2.2.1 d.2.2.2.1 d.2.2.2.2.1
+      (q[j]).val d.2.2.2.2.2.1 := rfl
   rw [actualRRCanonicalGreenIdealVector_at_support,
-    actualRRCanonicalSelectedArithmeticIdealPointEquiv_coordinate]
-  simp only [LinearEquiv.trans_symm, LinearEquiv.trans_apply,
-    LinearEquiv.apply_symm_apply]
-  apply ((greenResiduePoint% actualRRHorizontalPointOriginalGreenCoordinates)
-    (C := C₀) (hregular := hregular) (hdim := hdim) (p := p) (hp := hp)
-    (σ := w.embedding) (j := j) (hSmooth := hSmooth) (P := P) (A := A)
-    (hConnected := hConnected)).injective
-  rw [LinearEquiv.apply_symm_apply]
-  exact (cartierGeometricPointCoordinates_section _ _ _ _ _ _ _).symm
+    actualRRCanonicalSelectedArithmeticIdealPointEquiv_coordinate,
+    LinearEquiv.trans_symm, LinearEquiv.trans_apply, LinearEquiv.apply_symm_apply, hb,
+    LinearEquiv.symm_apply_eq]
+  exact (cartierGeometricPointCoordinates_section (q[j]).val.ker UG d.2.2.1 d.2.2.2.1
+    d.2.2.2.2.1 (q[j]).val d.2.2.2.2.2.1).symm
 
 variable (omega_rel : (greenResidueLines% actualRRDivisor) (C.toProjectiveFlatRelativeCurve))
   (eOmega : (greenResidueLines% actualRRDivisorSheaf) (C.toProjectiveFlatRelativeCurve) hregular hdim omega_rel ≅ omegaAdj C)
