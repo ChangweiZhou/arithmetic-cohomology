@@ -31,8 +31,16 @@ These are genuine local map laws; neither constructs the final global sheaf map.
 
 The active Jacobian/derivative-atlas continuation is isolated at
 `/private/tmp/arithmetic-omegaadj-latest`, based on reviewed Jorgenson
-`717932019`. The ten checked handoff sources are copied there, with no inactive
-proof holes. Atlas transition and actual nondegeneracy are being implemented.
+`717932019`. The reviewed producer handoff sources are copied there. The independently
+audited actual point-derivation/nondegeneracy packet is local `21945f0e1`,
+integrated on Jorgenson as `c084126a6`: thirteen source-bound producers and
+eighteen standard-axiom reports. It proves the original equation Jacobian has
+a nonzero evaluated cofactor and the actual adjunction derivation has nonzero
+coordinate value. Its closure excludes AtlasData. The latter draft exposed
+notation/variable-generated hidden sorry terms before integration; explicit
+declarations repair the issue, with clean exported types and seven ordinary
+declaration reports. Chart existence and final transition/atlas assembly
+remain unaccepted until their full audited packet is complete.
 Qualified donor caches remain subject to joint-import checks; a leaked old
 LieRing instance was removed by rebuilding its exact projective-coordinate
 predecessor.
@@ -62,3 +70,7 @@ and arbitrary-frame whole-map naturality, five-report ordinary audit.
 `d245eb039` (published): F1b `P1Cover.ofField`, five-report source-bound audit
 and 38 fresh dependency-check bindings.
 The fetched upstream receipts certify only their bound sources.
+
+`21945f0e1` (local OmegaAdj scratch; integrated as Jorgenson `c084126a6`):
+actual original adjunction point nondegeneracy. This is not yet the
+unconditional derivative frame atlas or the global omegaAdj/Kaehler sheaf iso.
