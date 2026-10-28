@@ -123,6 +123,21 @@ Please build D2–D5 (the spinor operator, heat kernels, relative traces) on `Fi
 `AtlasMetric` too, rather than on a fiber-specific or X_σ-specific structure. Then the two halves meet
 without a second port.
 
+## Available on plumbing fibres (added 2026-10-28, commit 36c490e6)
+
+The analytic chain is now ported to `Surface/AtlasPort` (an abstract `LineAtlas`). It is
+instantiated on `Fiber B τ` with your `finitePlumbingAtlas`, `finitePlumbingMetric` and index
+`S.ι ⊕ Unit` (`Surface/AtlasPlumbing.lean`, namespace `ArithCoh.Archimedean.AtlasPort`):
+
+- `plumbingSpectralZeta`, with `_eq_tsum`, `_differentiableAt_zero` and `_pole_one` (residue
+  area/π);
+- `plumbingZetaDeterminant`, with `_pos`, `_eq` and `_ofReal`;
+- `plumbingHilbertBasis_laplacian`;
+- `plumbing_heatTraceAsymptotic`: Θ(t) = area/(πt) − (∫Δ log A)/(24π) + O(√t).
+
+Use these for D3–D5 (relative heat traces, the τ → 0 behaviour of the determinant) instead of
+building a separate spectral theory. Polyakov on plumbing fibres is being ported next.
+
 ## Kept by the Claude session
 
 - `UniformSeeley`: the heat chain with explicit constants. This closes `polyakov_scalar`.
