@@ -381,14 +381,44 @@ theorem commonFrameLift_unique
         (KaehlerDifferential ℂ (chartRing C.toProjectiveFlatRelativeCurve σ i)))
       (complexFibreCoordinatePolynomialExtension C.toProjectiveFlatRelativeCurve σ i).toKaehler) y' := by
   letI : Algebra (chartRing C.toProjectiveFlatRelativeCurve σ i) R := F.hom.toAlgebra
+  let P := complexFibreCoordinatePolynomialExtension C.toProjectiveFlatRelativeCurve σ i
   let E := complexFibreCotangentBaseChange C.toProjectiveFlatRelativeCurve σ hSmooth i R
-  exact conormalWedge_cast_injective
-    ((complexFibreCoordinatePolynomialExtension C.toProjectiveFlatRelativeCurve σ i).cotangentComplex.baseChange R)
-    (conormalBasis C σ i F k aR hR)
-    ((complexFibreCoordinatePolynomialExtension C.toProjectiveFlatRelativeCurve σ i).toKaehler.baseChange R)
-    (complexFibreCotangentBaseChange_exact C.toProjectiveFlatRelativeCurve σ hSmooth i R)
-    (complexFibreCotangentBaseChange_surjective C.toProjectiveFlatRelativeCurve σ hSmooth i R)
-    qR E.val E.property.1 E.property.2 C.codimension_add_one y y' (hy.trans hy'.symm)
+  let eM : (ModuleCat.extendScalars F.hom).obj (polynomialAmbientModule
+      C.toProjectiveFlatRelativeCurve σ i) ≃ₗ[R] R ⊗[chartRing C.toProjectiveFlatRelativeCurve σ i]
+        P.CotangentSpace := LinearEquiv.refl R _
+  let eN : (ModuleCat.extendScalars F.hom).obj (polynomialConormalModule
+      C.toProjectiveFlatRelativeCurve σ i) ≃ₗ[R] R ⊗[chartRing C.toProjectiveFlatRelativeCurve σ i]
+        P.Cotangent := LinearEquiv.refl R _
+  let eQ : (ModuleCat.extendScalars F.hom).obj (ModuleCat.of (chartRing C.toProjectiveFlatRelativeCurve σ i)
+        (KaehlerDifferential ℂ (chartRing C.toProjectiveFlatRelativeCurve σ i))) ≃ₗ[R]
+      R ⊗[chartRing C.toProjectiveFlatRelativeCurve σ i]
+        KaehlerDifferential ℂ (chartRing C.toProjectiveFlatRelativeCurve σ i) := LinearEquiv.refl R _
+  let fR := ((ModuleCat.extendScalars F.hom).map (ModuleCat.ofHom P.cotangentComplex)).hom
+  let gR := ((ModuleCat.extendScalars F.hom).map (ModuleCat.ofHom (X := polynomialAmbientModule
+        C.toProjectiveFlatRelativeCurve σ i)
+      (Y := ModuleCat.of (chartRing C.toProjectiveFlatRelativeCurve σ i)
+        (KaehlerDifferential ℂ (chartRing C.toProjectiveFlatRelativeCurve σ i))) P.toKaehler)).hom
+  have hfR : ∀ x, eM (fR x) = P.cotangentComplex.baseChange R (eN x) := fun x => rfl
+  have hgR : ∀ x, eQ (gR x) = P.toKaehler.baseChange R (eM x) := fun x => rfl
+  let e' := eM.trans (E.val.trans (LinearEquiv.prodCongr eN.symm eQ.symm))
+  have hf : ∀ x, e' (fR x) = (x, 0) := by
+    intro x
+    change (LinearEquiv.prodCongr eN.symm eQ.symm) (E.val (eM (fR x))) = (x, 0)
+    rw [hfR, E.property.1]
+    rfl
+  have he : ∀ x, gR x = (e' x).2 := by
+    intro x
+    apply eQ.injective
+    rw [hgR, E.property.2]
+    rfl
+  have hExact : Function.Exact fR gR := by
+    intro y
+    have := (complexFibreCotangentBaseChange_exact C.toProjectiveFlatRelativeCurve σ hSmooth i R) (eM y)
+    exact this
+  have hsurj : Function.Surjective gR :=
+    complexFibreCotangentBaseChange_surjective C.toProjectiveFlatRelativeCurve σ hSmooth i R
+  exact conormalWedge_cast_injective fR (conormalBasis C σ i F k aR hR) gR hExact hsurj
+    qR e' hf he C.codimension_add_one y y' (hy.trans hy'.symm)
 
 end CommonUnique
 

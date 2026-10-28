@@ -43,17 +43,17 @@ local notation "Q[" q "]" => (wordLines% actualRRPrimePositive) C hregular hdim 
 local notation "I[" q "]" => (wordLines% actualRRPrimeNegative) C q
 local notation "hQ[" q "]" => (wordLines% actualRRPrimePositive_locallyRankOne) C hregular hdim q
 local notation "hI[" q "]" => (wordLines% actualRRPrimeNegative_locallyRankOne) C hregular hdim q
-local notation "dQ[" q "]" => fun w => (wordDatum% actualRRPrimePositivePointGreenDatum)
+local notation "dQ[" q "]" => fun (w : InfinitePlace K) => (wordDatum% actualRRPrimePositivePointGreenDatum)
   C hregular hdim w.embedding hSmooth (P w) (A w) (hConnected w) q
-local notation "dI[" q "]" => fun w => (wordDatum% actualRRPrimeNegativePointGreenDatum)
+local notation "dI[" q "]" => fun (w : InfinitePlace K) => (wordDatum% actualRRPrimeNegativePointGreenDatum)
   C hregular hdim w.embedding hSmooth (P w) (A w) (hConnected w) q
 local notation "Pow[" q "," s "," n "]" => (wordLines% actualRRPrimePower) C hregular hdim q s n
 local notation "hPow[" q "," s "," n "]" => (wordLines% actualRRPrimePower_locallyRankOne) C hregular hdim q s n
-local notation "dPow[" q "," s "," n "]" => fun w => (wordDatum% actualRRPrimePowerPointGreenDatum)
+local notation "dPow[" q "," s "," n "]" => fun (w : InfinitePlace K) => (wordDatum% actualRRPrimePowerPointGreenDatum)
   C hregular hdim w.embedding hSmooth (P w) (A w) (hConnected w) q s n
 local notation "Tail[" d "," ps "]" => (wordLines% actualRRFiniteSheafList) C hregular hdim d ps
 local notation "hTail[" d "," ps "]" => (wordLines% actualRRFiniteSheafList_locallyRankOne) C hregular hdim d ps
-local notation "dTail[" d "," ps "]" => fun w => (wordDatum% actualRRFiniteSheafListPointGreenDatum)
+local notation "dTail[" d "," ps "]" => fun (w : InfinitePlace K) => (wordDatum% actualRRFiniteSheafListPointGreenDatum)
   C hregular hdim w.embedding hSmooth (P w) (A w) (hConnected w) d ps
 
 section AnyHorizontalRestriction
@@ -71,10 +71,10 @@ theorem actualRRPrimitiveNegativeRestrictionDegree (q : Prime) :
   have hi := actualRRDatumRestrictionDegree_iso C E (sheafTensor I[q] Q[q]) O
     (sheafTensor_locallyRankOne I[q] Q[q] hI[q] hQ[q]) hO
     ((wordLines% actualRRPrimeNegativePositiveIso) C hregular hdim q)
-    (fun w => (wordDatum% actualRRUnitPointGreenDatum) C w.embedding)
-  have hd : (fun w t => (wordDatum% actualRRTensorPointGreenDatum)
+    (fun (w : InfinitePlace K) => (wordDatum% actualRRUnitPointGreenDatum) C w.embedding)
+  have hd : (fun (w : InfinitePlace K) (t : ComplexRationalPoint C w.embedding) => (wordDatum% actualRRTensorPointGreenDatum)
       C w.embedding I[q] Q[q] hI[q] hQ[q] t (dI[q] w t) (dQ[q] w t)) =
-    (fun w => actualRRDatumPullback C
+    (fun (w : InfinitePlace K) => actualRRDatumPullback C
       ((wordLines% actualRRPrimeNegativePositiveIso) C hregular hdim q) w.embedding
       ((wordDatum% actualRRUnitPointGreenDatum) C w.embedding)) := by
     funext w t
@@ -96,7 +96,7 @@ theorem actualRRPrimePowerRestrictionDegree (q : Prime) (positive : Bool) (n : �
       cases positive with
       | false =>
           change actualRRDatumRestrictionDegree C E (sheafTensor I[q] Pow[q,false,n]) _
-            (fun w t => (wordDatum% actualRRTensorPointGreenDatum) C w.embedding
+            (fun (w : InfinitePlace K) (t : ComplexRationalPoint C w.embedding) => (wordDatum% actualRRTensorPointGreenDatum) C w.embedding
               I[q] Pow[q,false,n] hI[q] hPow[q,false,n] t (dI[q] w t) (dPow[q,false,n] w t)) = _
           rw [actualRRDatumRestrictionDegree_tensor, actualRRPrimitiveNegativeRestrictionDegree,
             ih]
@@ -104,7 +104,7 @@ theorem actualRRPrimePowerRestrictionDegree (q : Prime) (positive : Bool) (n : �
           ring
       | true =>
           change actualRRDatumRestrictionDegree C E (sheafTensor Q[q] Pow[q,true,n]) _
-            (fun w t => (wordDatum% actualRRTensorPointGreenDatum) C w.embedding
+            (fun (w : InfinitePlace K) (t : ComplexRationalPoint C w.embedding) => (wordDatum% actualRRTensorPointGreenDatum) C w.embedding
               Q[q] Pow[q,true,n] hQ[q] hPow[q,true,n] t (dQ[q] w t) (dPow[q,true,n] w t)) = _
           rw [actualRRDatumRestrictionDegree_tensor, ih]
           change _ = ((n + 1 : ℕ) : ℝ) * actualRRDatumRestrictionDegree C E Q[q] hQ[q] dQ[q]
@@ -115,7 +115,7 @@ theorem actualRRIntegerPrimeRestrictionDegree (q : Prime) (z : ℤ) :
     actualRRDatumRestrictionDegree C E
       ((wordLines% actualRRIntegerPrimeSheaf) C hregular hdim q z)
       ((wordLines% actualRRIntegerPrimeSheaf_locallyRankOne) C hregular hdim q z)
-      (fun w => (wordDatum% actualRRIntegerPrimePointGreenDatum)
+      (fun (w : InfinitePlace K) => (wordDatum% actualRRIntegerPrimePointGreenDatum)
         C hregular hdim w.embedding hSmooth (P w) (A w) (hConnected w) q z) =
     (z : ℝ) * actualRRPrimitivePositiveRestrictionDegree C hregular hdim hSmooth P A hConnected E q := by
   cases z with
@@ -132,7 +132,7 @@ theorem actualRRFiniteWordRestrictionDegree (d : Prime →₀ ℤ) (ps : List Pr
   | cons q ps ih =>
       change actualRRDatumRestrictionDegree C E
         (sheafTensor ((wordLines% actualRRIntegerPrimeSheaf) C hregular hdim q (d q)) Tail[d,ps]) _
-        (fun w t => (wordDatum% actualRRTensorPointGreenDatum) C w.embedding _ _ _ _ t
+        (fun (w : InfinitePlace K) (t : ComplexRationalPoint C w.embedding) => (wordDatum% actualRRTensorPointGreenDatum) C w.embedding _ _ _ _ t
           ((wordDatum% actualRRIntegerPrimePointGreenDatum)
             C hregular hdim w.embedding hSmooth (P w) (A w) (hConnected w) q (d q) t)
           (dTail[d,ps] w t)) = _
@@ -197,7 +197,7 @@ theorem actualRRHorizontalHeadRestrictionLine_degree (positive : Bool)
     actualRRDatumRestrictionDegree C E
       (actualRRHorizontalHeadUpperLine C hregular hdim p positive d ps k)
       (actualRRHorizontalHeadUpperLine_rank C hregular hdim p positive d ps k)
-      (fun w => actualRRHorizontalHeadUpperGreenDatum C hregular hdim w.embedding
+      (fun (w : InfinitePlace K) => actualRRHorizontalHeadUpperGreenDatum C hregular hdim w.embedding
         hSmooth (P w) (A w) (hConnected w) p positive d ps k) := by
     unfold actualRRHorizontalHeadRestrictionLine MetrizedFractionalLine.arakelovDegree
       actualRRDatumRestrictionDegree
@@ -215,19 +215,19 @@ theorem actualRRHorizontalHeadRestrictionLine_degree (positive : Bool)
   cases positive with
   | false =>
       change actualRRDatumRestrictionDegree C E (sheafTensor Pow[p,false,k] Tail[d,ps]) _
-        (fun w t => (wordDatum% actualRRTensorPointGreenDatum) C w.embedding _ _ _ _ t
+        (fun (w : InfinitePlace K) (t : ComplexRationalPoint C w.embedding) => (wordDatum% actualRRTensorPointGreenDatum) C w.embedding _ _ _ _ t
           (dPow[p,false,k] w t) (dTail[d,ps] w t)) = _
       rw [actualRRDatumRestrictionDegree_tensor, htail, hpow false k]
       ring
   | true =>
       let J := tensorAssocLineIso Q[p] Pow[p,true,k] Tail[d,ps] hQ[p] hPow[p,true,k] hTail[d,ps]
       change actualRRDatumRestrictionDegree C E _ _
-        (fun w => actualRRDatumPullback C J.symm w.embedding
+        (fun (w : InfinitePlace K) => actualRRDatumPullback C J.symm w.embedding
           ((wordDatum% actualRRPrimePowerTailPointGreenDatum) C hregular hdim w.embedding
             hSmooth (P w) (A w) (hConnected w) p true (k+1) d ps)) = _
       rw [actualRRDatumRestrictionDegree_iso]
       change actualRRDatumRestrictionDegree C E (sheafTensor Pow[p,true,k+1] Tail[d,ps]) _
-        (fun w t => (wordDatum% actualRRTensorPointGreenDatum) C w.embedding _ _ _ _ t
+        (fun (w : InfinitePlace K) (t : ComplexRationalPoint C w.embedding) => (wordDatum% actualRRTensorPointGreenDatum) C w.embedding _ _ _ _ t
           (dPow[p,true,k+1] w t) (dTail[d,ps] w t)) = _
       rw [actualRRDatumRestrictionDegree_tensor, htail, hpow true (k+1)]
       push_cast
