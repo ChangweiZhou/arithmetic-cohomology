@@ -5,6 +5,16 @@ Updated 2026-10-28 for `codex/mumford-branch` (newest entry first; the 2026-10-1
 This page is the branch's current navigation and proof-boundary summary;
 dated reports remain historical evidence.
 
+## October 28 (Deligne D3d-1): the restriction isomorphisms are norm cubes (checked)
+
+Receipt `verification/universal_weierstrass/RECEIPT_2026-10-28_D3d1_frames.txt` (8 reports, standard).
+`Deligne/Canonicity.lean`:
+- `cubeNorm` equals the frame transport for frames compatible with multiplication, and is
+  frame-independent (`cubeNorm_eq_frames`, `frames_indep`);
+- the `mD`, `mE` of `biaddOfSection` are these norm cubes (`mD_eq_cubeNorm`, `mE_eq_cubeNorm`).
+
+Still open: independence of the moving section (D3d-2 reciprocity, D3d-3).
+
 ## October 28 (Deligne D3c-2): biadditivity of `⟨,⟩` for all line bundles (checked)
 
 Receipt `verification/universal_weierstrass/RECEIPT_2026-10-28_D3c2_biadditivity.txt` (17 reports, standard).
