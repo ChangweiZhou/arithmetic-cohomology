@@ -31,6 +31,66 @@ All of these concern degenerating hyperbolic Riemann surfaces. They are the inpu
    - Target: inhabitants of `GenusLaw.OneNodeDegeneration` (`ForwardJorgensonGenusLaw.lean`). This
      combines items 1–3 with the non-separating Fay asymptotics (Claude, below) and Thm 1.2.
 
+## Next milestones for Codex (assigned 2026-10-28, after `cb042f9a`)
+
+Work in this order. Each milestone is a compiling, audited commit.
+
+**D1. Plumbing metrics that are hyperbolic near the node; this discharges `hwolpert` without
+uniformization.**
+
+- Jorgenson's Theorems 3.11 and 3.12 concern metrics µ_τ that "remain hyperbolic near the developing
+  nodes" (§2, the end of the section). They do not need the global uniformizing metric.
+- Construct the non-separating plumbing surface X_τ from a fixed compact X with points P₁, P₂ and
+  local coordinates z₁, z₂, as in (2.3).
+- Give it the metric µ_τ obtained by grafting: on C_τ, the hyperbolic collar model
+  `Collar.lam (π/(-log|τ|))` in log-polar coordinates. Glue it to a fixed smooth metric on W_τ with a
+  partition of unity in a fixed annulus, so µ_τ is constant on W_{ε/2} as in §2.
+- Prove that the pinching geodesic of µ_τ is the core circle and that its length is exactly
+  `2π·lam …`. Then `hwolpert` of `Collar.lemma_3_6_ratio` holds with limit 1, and the ratio is
+  identically 1.
+- Coordinate the surface construction with Claude's Fay agent (`ForwardFay*`), which builds the
+  normalized differentials and periods of the same family. Define the family once, in
+  `Degeneration/PlumbingFamily.lean`, and record its shape in `CODEX_STATUS.md` early so the Fay side
+  can import it.
+
+**D2. The spinor operator on the cylinder.**
+
+- On A_ℓ with the Fermi coordinates of `HyperbolicCylinder.lean`, construct S = K^{1/2} with the metric
+  induced by the hyperbolic metric (and the spin connection).
+- Write 2∂̄*∂̄ on S-sections in separated variables. Prove the half-integral angular modes and the
+  radial potential for the spinor case.
+- Prove the spinor quadratic-form bound that replaces the scalar 1/4. Then the mode estimates can be
+  cited for §4.
+
+**D3. Model heat kernels with uniform bounds; (4.13) and (4.14) of §4.**
+
+- The heat kernel on h: the scalar McKean formula first, then the spinor kernel on h of [Do]/[F1].
+  Include the Gaussian upper bound e^{-d²/4t} and the uniform-in-ℓ estimates.
+- Periodization over Γ_ℓ (hyperbolic) and Γ₀ (parabolic): convergence, and convergence as ℓ → 0 on
+  compact subsets of the collar (4.13), with off-diagonal decay (4.14).
+
+**D4. Parametrix gluing and the relative heat trace (Thms 4.1, 4.3, 4.5).**
+
+- Build (4.8)–(4.12) from D3 and the fixed-surface kernel. For the fixed-surface kernel, reuse the
+  Wentworth frozen parametrix on X_σ, or the Volterra/Schur machinery under
+  `RequestProject/Archimedean/HeatVolterra*`, `HeatKernel*`.
+- Prove the uniform bounds (4.15)–(4.18).
+- Output: `ZetaContinuity.UniformControl` plus the pointwise convergence hypotheses of
+  `ZetaContinuity.theorem_3_12`.
+
+**D5. Cusps and Jorgenson–Lundelius (Props 3.4, 3.5, 3.8, 3.10).**
+
+- Surfaces with cusps and their relative heat trace (Def 3.3).
+- Its asymptotics (3.4) and the relative zeta (3.5).
+- Continuity through degeneration (3.8) and cusp erasing (3.10).
+- Output: the hypotheses of `ZetaContinuity.theorem_3_11`.
+
+**D6. Assembly: inhabitants of `GenusLaw.OneNodeDegeneration` for (g, g−1), g ≥ 2.** This combines
+D1–D5, the Fay periods (Claude) and Thm 1.2.
+
+D1 is the highest priority. It is the cheapest milestone, and it fixes the shared family that the Fay
+work also needs.
+
 ## Kept by the Claude session
 
 - `UniformSeeley`: the heat chain with explicit constants. This closes `polyakov_scalar`.
