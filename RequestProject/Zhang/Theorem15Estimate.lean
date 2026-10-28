@@ -91,11 +91,9 @@ theorem combine_subexponential (h ρ lD : ℕ → ℝ) (c : ℝ) (hc : 0 < c)
     by_contra hneg; push_neg at hneg; nlinarith [e2.1]
   calc ρ N * h N * lD N
       ≤ (C₂ * exp (c / 4 * N)) * (C₁ * exp (c / 4 * N)) * (C₃ * exp (-c * N)) := by
-        gcongr
-        · exact mul_nonneg e2.1 e1.1
-        · exact e2.2
-        · exact e1.2
-        · exact e3.2
+        have hC₂e : 0 ≤ C₂ * exp (c / 4 * N) := by positivity
+        exact mul_le_mul (mul_le_mul e2.2 e1.2 e1.1 hC₂e) e3.2 e3.1
+          (mul_nonneg hC₂e (by positivity))
     _ = (C₁ * C₂ * C₃) * (exp (c / 4 * N) * exp (c / 4 * N) * exp (-c * N)) := by ring
     _ = (C₁ * C₂ * C₃) * exp (-(c / 2) * N) := by
         rw [← exp_add, ← exp_add]; ring_nf
@@ -107,7 +105,7 @@ theorem combine_subexponential (h ρ lD : ℕ → ℝ) (c : ℝ) (hc : 0 < c)
 `ρ(N', N) ≤ exp((N' - N) c₁ + c₂)`, `λ'(N') ≤ exp(-c₃ N' + c₄)`, one gets
 `λ(Γ_N) ≤ exp(-min(c₁,c₃) N + c₂ + c₄) ∑ r(N')`. -/
 theorem filtration_sum_le (lam : ℕ → ℝ) (ρ : ℕ → ℕ → ℝ) (lq r : ℕ → ℝ)
-    (c₁ c₂ c₃ c₄ : ℝ) (hc₁ : 0 < c₁) (hc₃ : 0 < c₃)
+    (c₁ c₂ c₃ c₄ : ℝ)
     (h51 : ∀ N, lam N ≤ ∑ k ∈ Finset.range N, ρ k N * lq k * r k)
     (hρ : ∀ k N, k < N → 0 ≤ ρ k N ∧ ρ k N ≤ exp (((k : ℝ) - N) * c₁ + c₂))
     (hlq : ∀ k, 0 ≤ lq k ∧ lq k ≤ exp (-c₃ * k + c₄))
@@ -148,14 +146,13 @@ theorem eventually_lambda_lt_one (lam : ℕ → ℝ) (ρ : ℕ → ℕ → ℝ) 
   have hc : 0 < min c₁ c₃ := lt_min hc₁ hc₃
   filter_upwards [eventually_mul_exp_lt_one (min c₁ c₃) hc a b (exp (c₂ + c₄)) 1]
     with N hN
-  refine lt_of_le_of_lt (filtration_sum_le lam ρ lq r c₁ c₂ c₃ c₄ hc₁ hc₃ h51 hρ hlq hr N)
+  refine lt_of_le_of_lt (filtration_sum_le lam ρ lq r c₁ c₂ c₃ c₄ h51 hρ hlq hr N)
     (lt_of_le_of_lt ?_ hN)
-  rw [pow_one, exp_add, add_comm (-(min c₁ c₃) * N), exp_add]
-  have := hrank N
-  have h0 : 0 ≤ exp (c₂ + c₄) * exp (-(min c₁ c₃) * N) := by positivity
-  calc exp (c₂ + c₄) * exp (-(min c₁ c₃) * N) * ∑ k ∈ Finset.range N, r k
-      ≤ exp (c₂ + c₄) * exp (-(min c₁ c₃) * N) * (a * N + b) :=
-        mul_le_mul_of_nonneg_left this h0
+  rw [pow_one, exp_add]
+  have h0 : 0 ≤ exp (-(min c₁ c₃) * N) * exp (c₂ + c₄) := by positivity
+  calc exp (-(min c₁ c₃) * N) * exp (c₂ + c₄) * ∑ k ∈ Finset.range N, r k
+      ≤ exp (-(min c₁ c₃) * N) * exp (c₂ + c₄) * (a * N + b) :=
+        mul_le_mul_of_nonneg_left (hrank N) h0
     _ = exp (c₂ + c₄) * (a * N + b) * exp (-(min c₁ c₃) * N) := by ring
 
 end ArithCoh.Zhang

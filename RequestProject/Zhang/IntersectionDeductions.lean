@@ -48,7 +48,7 @@ variable (B : LinearMap.BilinForm ℝ P)
 theorem bilin_twist_self (hB : B.IsSymm) (L M : P) (a b : ℝ) :
     B (b • L + a • M) (b • L + a • M) =
       b ^ 2 * B L L + 2 * a * b * B L M + a ^ 2 * B M M := by
-  have hML : B M L = B L M := by rw [← hB.eq L M]; rfl
+  have hML : B M L = B L M := by rw [← hB.eq L M]
   simp only [map_add, map_smul, LinearMap.add_apply, LinearMap.smul_apply,
     smul_eq_mul, hML]
   ring
@@ -212,7 +212,8 @@ theorem zhang_successive_minima (L2 δ : ℝ)
   constructor
   · have : L2 / (2 * δ) ≤ essentialMinimum h :=
       le_essentialMinimum hbdd fun ε hε =>
-        Set.Finite.subset (hUpper ε hε) fun x hx => le_of_lt hx
+        Set.Finite.subset (hUpper ε hε) fun x hx => by
+          simp only [Set.mem_setOf_eq] at hx ⊢; exact hx.le
     have h2 : L2 / δ = 2 * (L2 / (2 * δ)) := by field_simp
     linarith
   · have := essentialMinimum_le hne hLower
@@ -230,7 +231,8 @@ theorem finite_small_points_of_selfIntersection_pos (L2 δ : ℝ)
     ∃ ε > 0, {x | h x ≤ ε}.Finite := by
   have hup : L2 / (2 * δ) ≤ essentialMinimum h :=
     le_essentialMinimum hbdd fun ε hε =>
-      Set.Finite.subset (hUpper ε hε) fun x hx => le_of_lt hx
+      Set.Finite.subset (hUpper ε hε) fun x hx => by
+          simp only [Set.mem_setOf_eq] at hx ⊢; exact hx.le
   have hpos : 0 < L2 / (2 * δ) := by positivity
   refine ⟨L2 / (4 * δ), by positivity,
     finite_small_of_lt_essentialMinimum hne ?_⟩
@@ -250,7 +252,8 @@ variable {ι : Type*} [Fintype ι]
 
 theorem sum_square_eq (L : ι → P) :
     B (∑ i, L i) (∑ i, L i) = ∑ i, ∑ j, B (L i) (L j) := by
-  simp [map_sum, LinearMap.sum_apply]
+  simp only [map_sum, LinearMap.sum_apply]
+  exact Finset.sum_comm
 
 /-- `L̄_∞² ≥ 0` in the proof of Theorem 6.5: each `L̄ᵢ` is semipositive,
 so all `L̄ᵢ·L̄ⱼ ≥ 0`. -/

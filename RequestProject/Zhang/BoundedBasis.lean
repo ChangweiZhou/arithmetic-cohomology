@@ -1,9 +1,7 @@
 import Mathlib.LinearAlgebra.FreeModule.PID
 import Mathlib.LinearAlgebra.Dimension.Free
 import Mathlib.Analysis.Normed.Module.Basic
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.Ring
+import Mathlib.Tactic
 
 /-!
 # Zhang (1992), Lemma 1.7: bases with bounded coefficients
@@ -125,7 +123,7 @@ theorem exists_box_basis (m : ℤ) (hm : 0 < m) :
         rw [Finset.sum_ite_eq]
         by_cases hl : l = 0
         · subst hl; simp [hw₀, hg]
-        · simp [hl, Int.emod_def]
+        · simp [hl, Int.emod_def]; ring
       rw [heq]
       refine sub_mem hw₀Λ (sum_mem fun j _ => smul_mem _ _ (hΛ j))
     have hw0 : w 0 = g := by simp [hw]
@@ -163,7 +161,7 @@ theorem exists_box_basis (m : ℤ) (hm : 0 < m) :
       have htail : v - q • w = consZero n (Fin.tail (v - q • w)) := by
         ext l
         refine Fin.cases ?_ (fun j => ?_) l
-        · simp [hu0]
+        · simpa using hu0
         · rfl
       have htailΛ : Fin.tail (v - q • w) ∈ Λ' := by
         rw [hΛ', mem_comap, ← htail]; exact hu
@@ -201,7 +199,7 @@ independent and suppose `m • G ⊆ span s` for some `m > 0` (finite index,
 see `exists_index_of_finrank` for the full-rank form). Then there is a
 basis `e` of `G` with `m • eᵢ = ∑ⱼ cᵢⱼ • sⱼ`, `|cᵢⱼ| ≤ m`; that is,
 `eᵢ = ∑ aᵢⱼ sⱼ` in `G ⊗ ℚ` with `|aᵢⱼ| ≤ 1`. -/
-theorem exists_bounded_basis_of_index [NoZeroSMulDivisors ℤ G] {n : ℕ}
+theorem exists_bounded_basis_of_index [Module.IsTorsionFree ℤ G] {n : ℕ}
     (s : Fin n → G) (hs : LinearIndependent ℤ s) (m : ℤ) (hm : 0 < m)
     (hidx : ∀ x : G, m • x ∈ span ℤ (Set.range s)) :
     ∃ (e : Module.Basis (Fin n) ℤ G) (c : Fin n → Fin n → ℤ),
@@ -220,14 +218,17 @@ theorem exists_bounded_basis_of_index [NoZeroSMulDivisors ℤ G] {n : ℕ}
     have h' := congrArg Subtype.val h
     simp only [Submodule.coe_sum, Submodule.coe_smul] at h'
     simp only [hbN, Module.Basis.span_apply] at h'
-    rw [← h']
+    have hmx : ((mul_m x : span ℤ (Set.range s)) : G) = m • x := rfl
+    rw [← hmx, ← h']
     rfl
   have hcoord_inj : Function.Injective coord := by
     rw [← LinearMap.ker_eq_bot, LinearMap.ker_eq_bot']
     intro x hx
     have := hcoord_spec x
     simp only [hx, Pi.zero_apply, zero_smul, Finset.sum_const_zero] at this
-    exact (smul_eq_zero.mp this).resolve_left hm.ne'
+    have hreg : IsSMulRegular G m :=
+      Module.IsTorsionFree.isSMulRegular (IsRegular.of_ne_zero hm.ne')
+    exact hreg (show m • x = m • (0 : G) by rw [this, smul_zero])
   have hcoord_s : ∀ j, coord (s j) = m • Pi.single j 1 := by
     intro j
     apply funext

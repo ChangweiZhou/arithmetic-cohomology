@@ -1,6 +1,5 @@
 import Mathlib.NumberTheory.Height.Basic
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Positivity
+import Mathlib.Tactic
 
 /-!
 # Zhang (1992), §6: the distance `d_∞` on `𝔾_mⁿ`
