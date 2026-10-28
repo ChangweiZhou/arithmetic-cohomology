@@ -5,6 +5,18 @@ Updated 2026-10-12 for `codex/drr-branch`. Reviewed source snapshot:
 This page is the branch's current navigation and proof-boundary summary;
 dated reports remain historical evidence.
 
+## Codex continuation, 2026-10-28
+
+The new checked `DRR/ActualLineNormDefect.lean` derives the consumer scalar from
+an actual complex-linear equivalence and actual source/target frames. Its
+coefficient composition, frame-independent defect and all-vector norm
+characterization have passed a source-bound kernel check and ordinary axiom
+audit (nine reports, only the three standard axioms). See
+[the current takeover ledger](CODEX_TAKEOVER_STATUS.md) and
+`verification/codex-takeover-20261028/actual-line-defect/receipt.json`.
+This closes the carrier/scalar transport interface only. The canonical
+geometric DRR map and its actual Quillen/Deligne metrics remain open.
+
 ## Start here
 
 1. [Canonical-divisor CP1 producer and exact missing arrows](DRR_CP1_CANONICAL_DIVISOR_ORIGINAL_S6_2026-10-11.md).

@@ -1,0 +1,55 @@
+{
+  "checked_utc": "2026-10-28T21:50:46.656847+00:00",
+  "head_before_commit": "0d892b5fe25e8735a524ed5e25e79c2666db05b1",
+  "source_sha256": {
+    "RequestProject/Archimedean/M5NormDefectCore.lean": "e7b21815bd4dfe055016637e448ae8961a6d1902729cc2e332c55a471ae4d005",
+    "RequestProject/DRR/ActualLineNormDefect.lean": "f4fe44c5ea5d5cf24017ee3e31989ff374c7a82ee0b38ca80166431cf8175983",
+    "Verification/ActualLineNormDefectAudit.lean": "bd7b0dc757e550a6cd612a1af4b1c6acd7fb9aae735eba669b0f467ac5f76d20",
+    "lean-toolchain": "db7bb24b756d745bbde83fe92718b51bd3625dae3701ba0f598d0eedcd3f3028",
+    "lakefile.toml": "b1481968ce2912f2b85288fc18aa05fb22750e4083f9e03f49f59a8814ba268a",
+    "lake-manifest.json": "116c6ef00aa899fb38c08c5e4c92c0e434d0e7f9d574fcb5d4d42cc90ffb07cb"
+  },
+  "checks": [
+    {
+      "name": "producer",
+      "command": [
+        "python3",
+        "/private/tmp/arithmetic-cohomology-lean-serial.py",
+        "--owner",
+        "mumford-drr",
+        "--cwd",
+        "/Users/pencilbard/Documents/arithmetic_drr_consolidation",
+        "--",
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "-o",
+        ".lake/build/lib/lean/RequestProject/DRR/ActualLineNormDefect.olean",
+        "RequestProject/DRR/ActualLineNormDefect.lean"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "audit",
+      "command": [
+        "python3",
+        "/private/tmp/arithmetic-cohomology-lean-serial.py",
+        "--owner",
+        "mumford-drr",
+        "--cwd",
+        "/Users/pencilbard/Documents/arithmetic_drr_consolidation",
+        "--",
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "Verification/ActualLineNormDefectAudit.lean"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "axiom_report_count": 9,
+  "passed": true,
+  "scope": "Narrow actual-line producer and recursive ordinary axiom audit only; no broad DRR facade acceptance."
+}
