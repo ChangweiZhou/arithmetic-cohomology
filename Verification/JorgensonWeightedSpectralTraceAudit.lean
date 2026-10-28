@@ -1,0 +1,10 @@
+import RequestProject.Jorgenson.ForwardJorgensonWeightedSpectralTrace
+
+#print axioms ArithCoh.Archimedean.ComplexFibreSmoothWeight.l2Mul_norm_le
+#print axioms ArithCoh.Archimedean.ComplexFibreSmoothWeight.spectral_sum_diagonal
+#print axioms ArithCoh.Archimedean.ComplexFibreSmoothWeight.exists_spectral_seeley
+#print axioms ArithCoh.Archimedean.ComplexFibreSmoothWeight.exists_spectral_seeley_of_flat_line
+#print axioms ArithCoh.Archimedean.ComplexFibreSmoothWeight.inner_l2Mul_symm
+#print axioms ArithCoh.Archimedean.ComplexFibreSmoothWeight.conformal_pairing_eq_inner_l2Mul
+#print axioms ArithCoh.Archimedean.ComplexFibreSmoothWeight.conformal_pairing_hasDerivAt
+#print axioms ArithCoh.Archimedean.ComplexFibreSmoothWeight.conformal_inner_hasDerivAt
