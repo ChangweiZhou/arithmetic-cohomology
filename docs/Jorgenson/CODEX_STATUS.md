@@ -289,3 +289,39 @@ Still open: holomorphicity of this global normalization map into the total space
 across the parameter disk, genus and the core vanishing-cycle identification, Fay normalized
 differentials and periods, and D2-D6. The topological identification and compactness of the central
 fiber listed as open in earlier historical milestones are now proved.
+
+## D1 proper holomorphic nodal family and vanishing geodesic core now checked
+
+`PlumbingCentralHolomorphic.lean` proves the **same** central normalization map is globally
+holomorphic into the actual total complex surface. In the disk charts its expressions are
+`z ↦ (z,0)` and `w ↦ (0,w)`; in exterior product charts it is the parameter-zero slice.
+The earlier continuous map, its exact two-point kernel and its analytic proof all use the same
+constructed carrier and quotient projection.
+
+`PlumbingVanishingCore.lean` transports the **original metric core curve** through the proved
+fiber homeomorphism into the total family. Both node-coordinate norms are exactly `sqrt ‖τ‖`.
+`totalCoreCurve_tendsto_node` proves collapse to the actual global node even when the angular
+parameter varies arbitrarily with τ. This is a proved uniform coordinate collapse, not an assumed
+property of a model loop.
+
+`PlumbingTotalCoreCover.lean` proves a uniform cover of the entire total space, including τ=0,
+by the fixed exterior core and the node region where both coordinate norms are at most 1/2.
+`PlumbingTotalProper.lean` proves that over every compact parameter set both core pieces are
+compact and cover the closed full preimage. Thus `totalProjection_isProperMap` proves the actual
+holomorphic smoothing projection is proper across the central nodal value.
+
+`PlumbingCriticalNode.lean` differentiates the actual projection in every covering chart and
+proves `totalProjection_mfderiv_eq_zero_iff`: its **manifold derivative** vanishes exactly at the
+actual global node. The local node equation is the previously constructed ordinary model `zw=τ`.
+
+These results provide the proper holomorphic one-node plumbing family, its compact connected
+normalization and fibers, the hyperbolic-near-node grafted metric, the simple regular geodesic core,
+its exact length and Lemma 3.6 comparison, and its actual collapse at the node. The numerical genus
+increase, homological/symplectic marking and period construction remain open. No global minimizing
+or unique-geodesic theorem is asserted. D1b still has no global normalized-differential construction
+or `OneNodePeriods` inhabitant; D2-D6 remain open.
+
+The five-module run has 31 passing explicit-declaration axiom receipts in
+`Verification/JorgensonDegenerationProperNodalAudit.lean`. Fresh compiler outputs, exact source and
+configuration pins, and matching hashes for seven earlier dependency receipts are recorded in
+`verification/jorgenson-degeneration-proper-nodal-20261028/receipt.json`.

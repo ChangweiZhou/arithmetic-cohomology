@@ -1,0 +1,202 @@
+{
+  "scope": "The actual central normalization map is globally holomorphic into the actual total complex surface; the original geodesic core collapses to its node with exact coordinate norm sqrt|tau| for arbitrary angular parameters; the actual smoothing projection is proper across zero; its actual manifold derivative vanishes at exactly its unique ordinary node.",
+  "fixed_base_inputs": [
+    "A fixed compact Hausdorff complex curve with the two marked disjoint maximal-atlas charts containing the closed unit coordinate disks.",
+    "Holomorphicity uses only the fixed base manifold structure and marked chart membership. Properness uses compactness of the fixed base and a proved geometric compact-core cover."
+  ],
+  "open_inputs": [
+    "The numerical genus increase and a homological/symplectic marking are still to be proved. Collapse of the actual simple geodesic cores to the node is proved, but no global minimizing-geodesic uniqueness or homology basis is asserted.",
+    "D1b global normalized holomorphic differentials and period matrix asymptotics, and D2-D6 remain open."
+  ],
+  "source_pin": {
+    "base_commit": "c787a7b1f7ad2d6bfaaf6a1cff20599040419220",
+    "files": {
+      "RequestProject/Jorgenson/Degeneration/PlumbingCentralHolomorphic.lean": "447da4eec7f0fa92d633fa79331de783584a8a3ef86b5693d988042d5cb20d6c",
+      "RequestProject/Jorgenson/Degeneration/PlumbingVanishingCore.lean": "c759a633a7d8c509a848e50ea3e7ae350c04101954f6ead8a0e5003b66ceebe0",
+      "RequestProject/Jorgenson/Degeneration/PlumbingTotalCoreCover.lean": "d6a1e5f9419d292f6f296e8a51a3915e22a653d50c2cd845e13163c14f6103ad",
+      "RequestProject/Jorgenson/Degeneration/PlumbingTotalProper.lean": "e69ba940cf92cbd6302b17c5daa1b72cf77ab40a8fe75f824dc60610c2fb6442",
+      "RequestProject/Jorgenson/Degeneration/PlumbingCriticalNode.lean": "c0412106686c02f2199f96c9e812e9c3afd0e79b94ff4abb691995c1d0c602bb",
+      "Verification/JorgensonDegenerationProperNodalAudit.lean": "c2f614d983c0c6fc9248de570722a33b7b690ed899d11dcdcf41199332f61da2"
+    }
+  },
+  "configs": {
+    "lakefile.toml": "b1481968ce2912f2b85288fc18aa05fb22750e4083f9e03f49f59a8814ba268a",
+    "lake-manifest.json": "116c6ef00aa899fb38c08c5e4c92c0e434d0e7f9d574fcb5d4d42cc90ffb07cb",
+    "lean-toolchain": "db7bb24b756d745bbde83fe92718b51bd3625dae3701ba0f598d0eedcd3f3028"
+  },
+  "prior_local_dependency_receipts": [
+    {
+      "path": "verification/jorgenson-degeneration-cylinder-20261028/receipt.json",
+      "sha256": "5a11347359feda3c214974f1f9f1b16a6c3b02beabf9e929353c7c6ab2956ae9",
+      "source_config_hashes_match": true,
+      "passed": true
+    },
+    {
+      "path": "verification/jorgenson-degeneration-plumbing-topology-20261028/receipt.json",
+      "sha256": "1d92cbaeb18f460063fbad675bede446e7e6f3f1b0020f2442e3edb63a368858",
+      "source_config_hashes_match": true,
+      "passed": true
+    },
+    {
+      "path": "verification/jorgenson-degeneration-global-metric-20261028/receipt.json",
+      "sha256": "6a5266fb93968e3469a3d6d57cb0c345a9aa8d9862fb88beca126dcbcd514823",
+      "source_config_hashes_match": true,
+      "passed": true
+    },
+    {
+      "path": "verification/jorgenson-degeneration-connected-20261028/receipt.json",
+      "sha256": "d7020cffa43ae80abd3b27a16c3f4bf6a523e4f6333b88cdb64117992dfb2605",
+      "source_config_hashes_match": true,
+      "passed": true
+    },
+    {
+      "path": "verification/jorgenson-degeneration-total-family-20261028/receipt.json",
+      "sha256": "223361edda54509e61a4ab9d41546e7abe67ff99f6bfc66e576473b760ad2dbb",
+      "source_config_hashes_match": true,
+      "passed": true
+    },
+    {
+      "path": "verification/jorgenson-degeneration-holomorphic-total-20261028/receipt.json",
+      "sha256": "3a2ce8100fd7b554d3a40158d54b7f69343ffbfb6a6e6ae6aedaae1809516aad",
+      "source_config_hashes_match": true,
+      "passed": true
+    },
+    {
+      "path": "verification/jorgenson-degeneration-central-normalization-20261028/receipt.json",
+      "sha256": "7ba287a0703178bd5bf04fa574ad016b4e72d10375e1f13077a76f99e7da6e28",
+      "source_config_hashes_match": true,
+      "passed": true
+    }
+  ],
+  "toolchain": "leanprover/lean4:v4.28.0",
+  "mathlib_commit": "8f9d9cff6bd728b17a24e163c9402775d9e6a365",
+  "mathlib_provenance": "Existing local Mathlib v4.28.0 compiled artifacts. All five new modules are freshly compiled sequentially; their unchanged project dependencies match the seven referenced source-pinned passing receipts. The unchanged local dependencies match the two earlier passing source-pinned receipts.",
+  "limits": {
+    "seconds_per_command": 180,
+    "threads_per_compiler": 1,
+    "heartbeats": "default (no increase)"
+  },
+  "audit_scope": "All explicit definitions, abbreviations, theorems, structures, structure constructors, and named instances in the five freshly compiled modules; generated projections/recursors not separately enumerated.",
+  "terminal_records": [
+    {
+      "name": "build-PlumbingCentralHolomorphic",
+      "argv": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "-o",
+        ".lake/build/lib/lean/RequestProject/Jorgenson/Degeneration/PlumbingCentralHolomorphic.olean",
+        "RequestProject/Jorgenson/Degeneration/PlumbingCentralHolomorphic.lean"
+      ],
+      "exit_code": 0,
+      "started_at_utc": "2026-10-28T18:08:54.689610+00:00",
+      "completed_at_utc": "2026-10-28T18:09:07.274577+00:00",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "build-PlumbingVanishingCore",
+      "argv": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "-o",
+        ".lake/build/lib/lean/RequestProject/Jorgenson/Degeneration/PlumbingVanishingCore.olean",
+        "RequestProject/Jorgenson/Degeneration/PlumbingVanishingCore.lean"
+      ],
+      "exit_code": 0,
+      "started_at_utc": "2026-10-28T18:09:07.274847+00:00",
+      "completed_at_utc": "2026-10-28T18:09:09.913594+00:00",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "build-PlumbingTotalCoreCover",
+      "argv": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "-o",
+        ".lake/build/lib/lean/RequestProject/Jorgenson/Degeneration/PlumbingTotalCoreCover.olean",
+        "RequestProject/Jorgenson/Degeneration/PlumbingTotalCoreCover.lean"
+      ],
+      "exit_code": 0,
+      "started_at_utc": "2026-10-28T18:09:09.913751+00:00",
+      "completed_at_utc": "2026-10-28T18:09:12.504187+00:00",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "build-PlumbingTotalProper",
+      "argv": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "-o",
+        ".lake/build/lib/lean/RequestProject/Jorgenson/Degeneration/PlumbingTotalProper.olean",
+        "RequestProject/Jorgenson/Degeneration/PlumbingTotalProper.lean"
+      ],
+      "exit_code": 0,
+      "started_at_utc": "2026-10-28T18:09:12.504339+00:00",
+      "completed_at_utc": "2026-10-28T18:09:14.971110+00:00",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "build-PlumbingCriticalNode",
+      "argv": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "-o",
+        ".lake/build/lib/lean/RequestProject/Jorgenson/Degeneration/PlumbingCriticalNode.olean",
+        "RequestProject/Jorgenson/Degeneration/PlumbingCriticalNode.lean"
+      ],
+      "exit_code": 0,
+      "started_at_utc": "2026-10-28T18:09:14.971266+00:00",
+      "completed_at_utc": "2026-10-28T18:09:17.504570+00:00",
+      "log_sha256": "4b05d94b8f71a3cb80c55536bf3136b872b73e4670f9e6b94a2204e2e235fcaa",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "audit",
+      "argv": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "Verification/JorgensonDegenerationProperNodalAudit.lean"
+      ],
+      "exit_code": 0,
+      "started_at_utc": "2026-10-28T18:09:17.504932+00:00",
+      "completed_at_utc": "2026-10-28T18:09:47.880647+00:00",
+      "log_sha256": "8cb98445a4888e4c2abcd5bdc04379b52a6b218ca2da9accfd1311f33f213dfc",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "axiom_gate": {
+    "gate": "listed_axiom_receipts",
+    "expected_count": 31,
+    "observed_count": 31,
+    "missing": {},
+    "unexpected": {},
+    "violations": [],
+    "lean_errors": false,
+    "passed": true,
+    "scope": "Only declarations explicitly listed in the audit source."
+  },
+  "source_gate": {
+    "gate": "source_scan",
+    "files_scanned": 3639,
+    "passed": true,
+    "findings": [],
+    "limitation": "Static token scan only; build and axiom audit are separate gates."
+  },
+  "source_and_config_hashes_unchanged": true,
+  "passed": true
+}

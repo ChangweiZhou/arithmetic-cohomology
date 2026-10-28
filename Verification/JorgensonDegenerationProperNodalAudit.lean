@@ -1,0 +1,37 @@
+import RequestProject.Jorgenson.Degeneration.PlumbingCentralHolomorphic
+import RequestProject.Jorgenson.Degeneration.PlumbingVanishingCore
+import RequestProject.Jorgenson.Degeneration.PlumbingTotalCoreCover
+import RequestProject.Jorgenson.Degeneration.PlumbingTotalProper
+import RequestProject.Jorgenson.Degeneration.PlumbingCriticalNode
+
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.normalizationToTotal
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.totalChart_mem_maximalAtlas
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.normalizationToTotal_first_holomorphic
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.normalizationToTotal_second_holomorphic
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.normalizationToTotal_exterior_holomorphicAt
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.normalizationToTotal_holomorphic
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.totalCorePoint
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.totalCorePoint_coordinates
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.totalCorePoint_norm
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.coreRadius_tendsto_zero
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.totalCorePoint_tendsto
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.totalCoreCurve
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.totalCoreCurve_eq
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.totalCoreCurve_tendsto_node
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.totalNeckCore
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.totalGlue_first
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.totalGlue_second
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.total_branch_ratio_small
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.total_core_cover
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.nodeCoreOver
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.nodeCoreAmbient
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.nodeCoreAmbient_compact
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.nodeCoreOver_image
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.nodeCoreOver_compact
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.total_preimage_core_cover
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.totalProjection_isCompact_preimage
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.totalProjection_isProperMap
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.centralNode_not_exterior
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.totalProjection_chart_fderiv
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.totalProjection_critical_in_chart
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.totalProjection_mfderiv_eq_zero_iff
