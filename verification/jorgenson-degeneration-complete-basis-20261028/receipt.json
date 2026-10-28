@@ -1,0 +1,500 @@
+{
+  "scope": "Actual restriction of arbitrary glued covectors; a precise classical fixed-base first-kind normalization/completeness interface; actual fixed-kernel correction principal parts and zero periods for arbitrary bounded coefficients; fixed-base regular remainder of arbitrary zero-residue global forms; analytic continuation and exact Cauchy coefficient uniqueness; derived varying sewing equation a=T_tau a; Neumann zero-period uniqueness in genuine geometric differential classes; exact A-period expansion, spanning and a complete normalized geometric basis on every common plumbing sequence fiber.",
+  "fixed_base_inputs": [
+    "The allowed fixed scalar first/third-kind seed/kernel data and their actual normalized A-periods, inherited from NormalizedSeedCollection.",
+    "FixedNormalizedFirstKindBasis states precisely the permitted classical completeness of normalized first-kind differentials on the fixed normalization. Its expansion applies only to fixed-exterior covectors with actual holomorphic marked-disk germs. It has no plumbing parameter, varying form/basis, sewing equation or asymptotic as a field. An unconditional inhabitant of this fixed classical input is not asserted."
+  ],
+  "open_inputs": [
+    "The genuine normalized plumbing basis is proved, conditional only on the explicitly permitted fixed classical data. Numerical genus and actual homological symplectic marking, period-matrix identification/asymptotics and OneNodePeriods assembly remain open.",
+    "The user has superseded the old work split and assigned root full Jorgenson ownership, including former Claude analytic/D3 lanes. Inherited scalar D3, Polyakov and P1 outputs must be reused; remaining full analytic and degeneration endpoints are not claimed completed."
+  ],
+  "source_pin": {
+    "base_commit": "717932019c95c0f2a81d2d6a18a4941b5ab415cb",
+    "files": {
+      "RequestProject/Jorgenson/Degeneration/SurfaceGluedDifferentialRestriction.lean": "ad3f8fd4286b938b4b98c2168c33ed18dc73b1f2f106390e03eaa2ee9f9a43a6",
+      "RequestProject/Jorgenson/Degeneration/FayFixedBaseNormalization.lean": "58dbc3a8067808f2f19a7e11463688294f8236595de3aab010adbf0e0c84c3e4",
+      "RequestProject/Jorgenson/Degeneration/FayKernelCorrection.lean": "6a221e90559ff807c58383074a3b7385fa00c55ab7ada6c588966a24e9488df4",
+      "RequestProject/Jorgenson/Degeneration/FayArbitraryExteriorReduction.lean": "9fd8f64efd23dfc975c8ba500a8e3247d28043c49e2b7b82b02423abb7ef6780",
+      "RequestProject/Jorgenson/Degeneration/FayDiskCoefficientUniqueness.lean": "73cd980a57aee1b3fcabf44b9c774f4144eb35f9ab10b307d157666d7bc7e8b0",
+      "RequestProject/Jorgenson/Degeneration/FayArbitrarySewingEquation.lean": "e328c06b21d53f6069a552b74d19f06d4b2d385214a0504e3ad1bbf038119fb0",
+      "RequestProject/Jorgenson/Degeneration/FayZeroCoefficients.lean": "f79a8f84b89b9a709096cf27ad2d581b0ebf4375312b508e36b9daa1bde8c10d",
+      "RequestProject/Jorgenson/Degeneration/FayAPeriodUniqueness.lean": "843f8f9c1234a56fb072508eac6e4e2cf81ac7b4ef668b64f4bd18dbcc621d19",
+      "RequestProject/Jorgenson/Degeneration/SurfaceNormalizedBasisCompleteness.lean": "86a5fcca4c96f283695ff0a056d541e44ba6333f914519eb4211a3af6d0c0729",
+      "RequestProject/Jorgenson/Degeneration/FayCompletePlumbingForms.lean": "ad9335fbcf5cc4009c92d05b17d467a132a39c6846fd383e827b0b1274216ac5",
+      "Verification/JorgensonDegenerationCompleteBasisAudit.lean": "ecd6ac519240bc4081dc2b18756fc7d705175be89ec84d060f9ac9d95ff926ca"
+    }
+  },
+  "configs": {
+    "lakefile.toml": "b1481968ce2912f2b85288fc18aa05fb22750e4083f9e03f49f59a8814ba268a",
+    "lake-manifest.json": "116c6ef00aa899fb38c08c5e4c92c0e434d0e7f9d574fcb5d4d42cc90ffb07cb",
+    "lean-toolchain": "db7bb24b756d745bbde83fe92718b51bd3625dae3701ba0f598d0eedcd3f3028"
+  },
+  "prior_local_dependency_receipts": [
+    {
+      "path": "verification/jorgenson-degeneration-cylinder-20261028/receipt.json",
+      "sha256": "5a11347359feda3c214974f1f9f1b16a6c3b02beabf9e929353c7c6ab2956ae9",
+      "source_config_hashes_match": true,
+      "passed": true
+    },
+    {
+      "path": "verification/jorgenson-degeneration-plumbing-topology-20261028/receipt.json",
+      "sha256": "1d92cbaeb18f460063fbad675bede446e7e6f3f1b0020f2442e3edb63a368858",
+      "source_config_hashes_match": true,
+      "passed": true
+    },
+    {
+      "path": "verification/jorgenson-degeneration-global-metric-20261028/receipt.json",
+      "sha256": "6a5266fb93968e3469a3d6d57cb0c345a9aa8d9862fb88beca126dcbcd514823",
+      "source_config_hashes_match": true,
+      "passed": true
+    },
+    {
+      "path": "verification/jorgenson-degeneration-connected-20261028/receipt.json",
+      "sha256": "d7020cffa43ae80abd3b27a16c3f4bf6a523e4f6333b88cdb64117992dfb2605",
+      "source_config_hashes_match": true,
+      "passed": true
+    },
+    {
+      "path": "verification/jorgenson-degeneration-total-family-20261028/receipt.json",
+      "sha256": "223361edda54509e61a4ab9d41546e7abe67ff99f6bfc66e576473b760ad2dbb",
+      "source_config_hashes_match": true,
+      "passed": true
+    },
+    {
+      "path": "verification/jorgenson-degeneration-holomorphic-total-20261028/receipt.json",
+      "sha256": "3a2ce8100fd7b554d3a40158d54b7f69343ffbfb6a6e6ae6aedaae1809516aad",
+      "source_config_hashes_match": true,
+      "passed": true
+    },
+    {
+      "path": "verification/jorgenson-degeneration-central-normalization-20261028/receipt.json",
+      "sha256": "7ba287a0703178bd5bf04fa574ad016b4e72d10375e1f13077a76f99e7da6e28",
+      "source_config_hashes_match": true,
+      "passed": true
+    },
+    {
+      "path": "verification/jorgenson-degeneration-proper-nodal-20261028/receipt.json",
+      "sha256": "d18899cc9ee6bb001263be1984efe6f481ae2a1b3c4b6e81260756f866e3e079",
+      "source_config_hashes_match": true,
+      "passed": true
+    },
+    {
+      "path": "verification/jorgenson-degeneration-local-sewing-periods-20261028/receipt.json",
+      "sha256": "7913460188a39edfbfc3c3c7985a9a028baf5c53db8b48ecd214aad80d1e2e3d",
+      "source_config_hashes_match": true,
+      "passed": true
+    },
+    {
+      "path": "verification/jorgenson-shared-surface-dependencies-20261028/receipt.json",
+      "sha256": "db1057de94300bf2d93a97733515cc4fafa18270a7a727ceccece0d21e06f4b3",
+      "source_config_hashes_match": true,
+      "passed": true
+    },
+    {
+      "path": "verification/jorgenson-degeneration-infinite-sewing-20261028/receipt.json",
+      "sha256": "36c590facb5193349aa115c22f9d0a4c0f936405da115f9554d6433e4728b278",
+      "source_config_hashes_match": true,
+      "passed": true
+    },
+    {
+      "path": "verification/jorgenson-degeneration-exterior-sewing-20261028/receipt.json",
+      "sha256": "eb49fc7f27b799eac7f88f14551d01e5dcc4f24e82429983eb880ef428d433e3",
+      "source_config_hashes_match": true,
+      "passed": true
+    },
+    {
+      "path": "verification/jorgenson-degeneration-global-differential-20261028/receipt.json",
+      "sha256": "7a8a6d3be10c5e0b01a235ce2a4083b2c271437346ae76f9c9fb494e8a4ffe03",
+      "source_config_hashes_match": true,
+      "passed": true
+    },
+    {
+      "path": "verification/jorgenson-degeneration-kernel-matching-20261028/receipt.json",
+      "sha256": "36ac5b43a2c3b2ec80d4fa412ec7e393d2f2518f2126af9fb6b05d77ce4d643a",
+      "source_config_hashes_match": true,
+      "passed": true
+    },
+    {
+      "path": "verification/jorgenson-degeneration-fixed-kernel-family-20261028/receipt.json",
+      "sha256": "3b3eaeb79f3f91c91e5e3a2b2326a828d49a7ef94f5b6589dfce0836831426c7",
+      "source_config_hashes_match": true,
+      "passed": true
+    },
+    {
+      "path": "verification/jorgenson-degeneration-neck-period-20261028/receipt.json",
+      "sha256": "18f8cfcf7bb804846e838c1630cb717c91ba1a9e3481f0ea17433209bc33b44e",
+      "source_config_hashes_match": true,
+      "passed": true
+    },
+    {
+      "path": "verification/jorgenson-degeneration-crossing-cycle-20261028/receipt.json",
+      "sha256": "a496e6caf78d1e55807d2164d72c8a7fdf87f70098272062d510aec91b6c488c",
+      "source_config_hashes_match": true,
+      "passed": true
+    },
+    {
+      "path": "verification/jorgenson-degeneration-actual-sequences-20261028/receipt.json",
+      "sha256": "f10a41430ed84c6a7411a447da36db0a0c4cba7dee72fa12790d8138b2f389be",
+      "source_config_hashes_match": true,
+      "passed": true
+    },
+    {
+      "path": "verification/jorgenson-degeneration-scalar-kernel-20261028/receipt.json",
+      "sha256": "09da1752049a0b158ba53ebd0f2e029baaa6fa8502b4fa177d038cc8a1b6b2c1",
+      "source_config_hashes_match": true,
+      "passed": true
+    },
+    {
+      "path": "verification/jorgenson-degeneration-normalized-forms-20261028/receipt.json",
+      "sha256": "04d6b5db37b9fb0d4b97a5a35a88410e51197cd9ff3c17beeaae9e99e72971e8",
+      "source_config_hashes_match": true,
+      "passed": true
+    },
+    {
+      "path": "verification/jorgenson-degeneration-annular-decomposition-20261028/receipt.json",
+      "sha256": "e09f2f563dcf85b5bee315002fa927e4321b6a53d69536737b72c1f71504a64c",
+      "source_config_hashes_match": true,
+      "passed": true
+    },
+    {
+      "path": "verification/jorgenson-degeneration-arbitrary-neck-20261028/receipt.json",
+      "sha256": "12e8821b09fa8cfcde67bc902d0369eada43dfaf1cdbdd8370eac622a4c6e140",
+      "source_config_hashes_match": true,
+      "passed": true
+    },
+    {
+      "path": "verification/jorgenson-degeneration-bounded-neck-20261028/receipt.json",
+      "sha256": "e3d7c60b026af84b091dc55fa5da570313e14ed9224242962c2c9ea991746f67",
+      "source_config_hashes_match": true,
+      "passed": true
+    }
+  ],
+  "toolchain": "leanprover/lean4:v4.28.0",
+  "mathlib_commit": "8f9d9cff6bd728b17a24e163c9402775d9e6a365",
+  "mathlib_provenance": "Existing local Mathlib v4.28.0 artifacts. New modules freshly compiled sequentially; prior project dependencies checked against twenty-three passing source/config-pinned receipts.",
+  "limits": {
+    "seconds_per_compiler_command": 180,
+    "queue_wait_excluded": true,
+    "threads_per_compiler": 1,
+    "heartbeats": "default (no increase)",
+    "shared_lock": "/private/tmp/arithmetic-cohomology-lean-serial.py, acquired/released per module; child timeout kills the complete owned process group"
+  },
+  "audit_scope": "All explicit definitions, abbreviations and theorems in the ten new modules. Generated projections and recursors are not separately enumerated.",
+  "terminal_records": [
+    {
+      "name": "build-SurfaceGluedDifferentialRestriction",
+      "argv": [
+        "python3",
+        "/private/tmp/arithmetic-cohomology-lean-serial.py",
+        "--owner",
+        "jorgenson-audit",
+        "--cwd",
+        "/Users/pencilbard/.codex/worktrees/jorgenson-analytic-assist/arithmetic_cohomology",
+        "--",
+        "python3",
+        "/private/tmp/jorgenson-lean-command-timeout.py",
+        "180",
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "-o",
+        ".lake/build/lib/lean/RequestProject/Jorgenson/Degeneration/SurfaceGluedDifferentialRestriction.olean",
+        "RequestProject/Jorgenson/Degeneration/SurfaceGluedDifferentialRestriction.lean"
+      ],
+      "exit_code": 0,
+      "started_at_utc": "2026-10-28T22:07:30.346695+00:00",
+      "completed_at_utc": "2026-10-28T22:07:41.703094+00:00",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "build-FayFixedBaseNormalization",
+      "argv": [
+        "python3",
+        "/private/tmp/arithmetic-cohomology-lean-serial.py",
+        "--owner",
+        "jorgenson-audit",
+        "--cwd",
+        "/Users/pencilbard/.codex/worktrees/jorgenson-analytic-assist/arithmetic_cohomology",
+        "--",
+        "python3",
+        "/private/tmp/jorgenson-lean-command-timeout.py",
+        "180",
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "-o",
+        ".lake/build/lib/lean/RequestProject/Jorgenson/Degeneration/FayFixedBaseNormalization.olean",
+        "RequestProject/Jorgenson/Degeneration/FayFixedBaseNormalization.lean"
+      ],
+      "exit_code": 0,
+      "started_at_utc": "2026-10-28T22:07:41.703375+00:00",
+      "completed_at_utc": "2026-10-28T22:07:45.266275+00:00",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "build-FayKernelCorrection",
+      "argv": [
+        "python3",
+        "/private/tmp/arithmetic-cohomology-lean-serial.py",
+        "--owner",
+        "jorgenson-audit",
+        "--cwd",
+        "/Users/pencilbard/.codex/worktrees/jorgenson-analytic-assist/arithmetic_cohomology",
+        "--",
+        "python3",
+        "/private/tmp/jorgenson-lean-command-timeout.py",
+        "180",
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "-o",
+        ".lake/build/lib/lean/RequestProject/Jorgenson/Degeneration/FayKernelCorrection.olean",
+        "RequestProject/Jorgenson/Degeneration/FayKernelCorrection.lean"
+      ],
+      "exit_code": 0,
+      "started_at_utc": "2026-10-28T22:07:45.266557+00:00",
+      "completed_at_utc": "2026-10-28T22:07:52.483313+00:00",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "build-FayArbitraryExteriorReduction",
+      "argv": [
+        "python3",
+        "/private/tmp/arithmetic-cohomology-lean-serial.py",
+        "--owner",
+        "jorgenson-audit",
+        "--cwd",
+        "/Users/pencilbard/.codex/worktrees/jorgenson-analytic-assist/arithmetic_cohomology",
+        "--",
+        "python3",
+        "/private/tmp/jorgenson-lean-command-timeout.py",
+        "180",
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "-o",
+        ".lake/build/lib/lean/RequestProject/Jorgenson/Degeneration/FayArbitraryExteriorReduction.olean",
+        "RequestProject/Jorgenson/Degeneration/FayArbitraryExteriorReduction.lean"
+      ],
+      "exit_code": 0,
+      "started_at_utc": "2026-10-28T22:07:52.483592+00:00",
+      "completed_at_utc": "2026-10-28T22:08:03.379979+00:00",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "build-FayDiskCoefficientUniqueness",
+      "argv": [
+        "python3",
+        "/private/tmp/arithmetic-cohomology-lean-serial.py",
+        "--owner",
+        "jorgenson-audit",
+        "--cwd",
+        "/Users/pencilbard/.codex/worktrees/jorgenson-analytic-assist/arithmetic_cohomology",
+        "--",
+        "python3",
+        "/private/tmp/jorgenson-lean-command-timeout.py",
+        "180",
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "-o",
+        ".lake/build/lib/lean/RequestProject/Jorgenson/Degeneration/FayDiskCoefficientUniqueness.olean",
+        "RequestProject/Jorgenson/Degeneration/FayDiskCoefficientUniqueness.lean"
+      ],
+      "exit_code": 0,
+      "started_at_utc": "2026-10-28T22:08:03.380245+00:00",
+      "completed_at_utc": "2026-10-28T22:08:09.347967+00:00",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "build-FayArbitrarySewingEquation",
+      "argv": [
+        "python3",
+        "/private/tmp/arithmetic-cohomology-lean-serial.py",
+        "--owner",
+        "jorgenson-audit",
+        "--cwd",
+        "/Users/pencilbard/.codex/worktrees/jorgenson-analytic-assist/arithmetic_cohomology",
+        "--",
+        "python3",
+        "/private/tmp/jorgenson-lean-command-timeout.py",
+        "180",
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "-o",
+        ".lake/build/lib/lean/RequestProject/Jorgenson/Degeneration/FayArbitrarySewingEquation.olean",
+        "RequestProject/Jorgenson/Degeneration/FayArbitrarySewingEquation.lean"
+      ],
+      "exit_code": 0,
+      "started_at_utc": "2026-10-28T22:08:09.348255+00:00",
+      "completed_at_utc": "2026-10-28T22:08:14.429059+00:00",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "build-FayZeroCoefficients",
+      "argv": [
+        "python3",
+        "/private/tmp/arithmetic-cohomology-lean-serial.py",
+        "--owner",
+        "jorgenson-audit",
+        "--cwd",
+        "/Users/pencilbard/.codex/worktrees/jorgenson-analytic-assist/arithmetic_cohomology",
+        "--",
+        "python3",
+        "/private/tmp/jorgenson-lean-command-timeout.py",
+        "180",
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "-o",
+        ".lake/build/lib/lean/RequestProject/Jorgenson/Degeneration/FayZeroCoefficients.olean",
+        "RequestProject/Jorgenson/Degeneration/FayZeroCoefficients.lean"
+      ],
+      "exit_code": 0,
+      "started_at_utc": "2026-10-28T22:08:14.429378+00:00",
+      "completed_at_utc": "2026-10-28T22:08:18.379949+00:00",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "build-FayAPeriodUniqueness",
+      "argv": [
+        "python3",
+        "/private/tmp/arithmetic-cohomology-lean-serial.py",
+        "--owner",
+        "jorgenson-audit",
+        "--cwd",
+        "/Users/pencilbard/.codex/worktrees/jorgenson-analytic-assist/arithmetic_cohomology",
+        "--",
+        "python3",
+        "/private/tmp/jorgenson-lean-command-timeout.py",
+        "180",
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "-o",
+        ".lake/build/lib/lean/RequestProject/Jorgenson/Degeneration/FayAPeriodUniqueness.olean",
+        "RequestProject/Jorgenson/Degeneration/FayAPeriodUniqueness.lean"
+      ],
+      "exit_code": 0,
+      "started_at_utc": "2026-10-28T22:08:18.380225+00:00",
+      "completed_at_utc": "2026-10-28T22:08:21.860105+00:00",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "build-SurfaceNormalizedBasisCompleteness",
+      "argv": [
+        "python3",
+        "/private/tmp/arithmetic-cohomology-lean-serial.py",
+        "--owner",
+        "jorgenson-audit",
+        "--cwd",
+        "/Users/pencilbard/.codex/worktrees/jorgenson-analytic-assist/arithmetic_cohomology",
+        "--",
+        "python3",
+        "/private/tmp/jorgenson-lean-command-timeout.py",
+        "180",
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "-o",
+        ".lake/build/lib/lean/RequestProject/Jorgenson/Degeneration/SurfaceNormalizedBasisCompleteness.olean",
+        "RequestProject/Jorgenson/Degeneration/SurfaceNormalizedBasisCompleteness.lean"
+      ],
+      "exit_code": 0,
+      "started_at_utc": "2026-10-28T22:08:21.860290+00:00",
+      "completed_at_utc": "2026-10-28T22:08:30.191356+00:00",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "build-FayCompletePlumbingForms",
+      "argv": [
+        "python3",
+        "/private/tmp/arithmetic-cohomology-lean-serial.py",
+        "--owner",
+        "jorgenson-audit",
+        "--cwd",
+        "/Users/pencilbard/.codex/worktrees/jorgenson-analytic-assist/arithmetic_cohomology",
+        "--",
+        "python3",
+        "/private/tmp/jorgenson-lean-command-timeout.py",
+        "180",
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "-o",
+        ".lake/build/lib/lean/RequestProject/Jorgenson/Degeneration/FayCompletePlumbingForms.olean",
+        "RequestProject/Jorgenson/Degeneration/FayCompletePlumbingForms.lean"
+      ],
+      "exit_code": 0,
+      "started_at_utc": "2026-10-28T22:08:30.191682+00:00",
+      "completed_at_utc": "2026-10-28T22:08:45.124932+00:00",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "audit",
+      "argv": [
+        "python3",
+        "/private/tmp/arithmetic-cohomology-lean-serial.py",
+        "--owner",
+        "jorgenson-audit",
+        "--cwd",
+        "/Users/pencilbard/.codex/worktrees/jorgenson-analytic-assist/arithmetic_cohomology",
+        "--",
+        "python3",
+        "/private/tmp/jorgenson-lean-command-timeout.py",
+        "180",
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "Verification/JorgensonDegenerationCompleteBasisAudit.lean"
+      ],
+      "exit_code": 0,
+      "started_at_utc": "2026-10-28T22:08:45.125182+00:00",
+      "completed_at_utc": "2026-10-28T22:10:07.033857+00:00",
+      "log_sha256": "4f9c7a854a920cb0c6fa9ed7889750b4aa4f99478e2eb3bcee9c121a394cdbcc",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "axiom_gate": {
+    "gate": "listed_axiom_receipts",
+    "expected_count": 38,
+    "observed_count": 38,
+    "missing": {},
+    "unexpected": {},
+    "violations": [],
+    "lean_errors": false,
+    "passed": true,
+    "scope": "Only declarations explicitly listed in the audit source."
+  },
+  "source_gate": {
+    "gate": "source_scan",
+    "files_scanned": 4210,
+    "passed": true,
+    "findings": [],
+    "limitation": "Static token scan only; build and axiom audit are separate gates."
+  },
+  "source_and_config_hashes_unchanged": true,
+  "passed": true
+}

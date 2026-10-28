@@ -731,3 +731,75 @@ All four new modules freshly compiled sequentially, all 13 declaration axiom che
 gate passed, and twenty-two prior source/config-pinned dependency receipts match in
 `verification/jorgenson-degeneration-bounded-neck-20261028/receipt.json` and
 `Verification/JorgensonDegenerationBoundedNeckAudit.lean`.
+
+## Full Jorgenson takeover and three-agent coordination (2026-10-28)
+
+The user's later instruction supersedes the previous Claude/Codex ownership split: the primary
+Codex agent now owns the **entire Jorgenson branch**, including the former Claude-owned D3 and
+analytic Deligne lanes. The old entries above record historical ownership, not current exclusions.
+Two user-authorized collaborators own Faltings and Mumford+DRR, respectively. The visible dashboard
+is http://127.0.0.1:60503/; the user requested disabling periodic wakeups, so the ten-minute heartbeat
+is paused while the proof goal and all three workers continue.
+
+Claude's final handoff through `717932019` has been inspected and integrated. Reuse its checked
+UniformSeeley/Polyakov, scalar model kernels, P¹ spin spectrum, line-metric anomaly, analytic Serre
+duality and Deligne §10/§11 results. Their remaining named inputs are still real tasks: Hodge
+intertwining/eigenspace multiplicities with smoothness and domains; the actual Laplacian chart
+chain rule; actual omegaAdj/Kähler realization; family pairing and right-hand-side metric
+realizations; and the unfinished spinor kernel and scalar heat-equation/model estimate details.
+The full degeneration endpoints D1b, D2, D4, D5 and D6 remain required.
+
+The Mumford+DRR collaborator owns the exact omegaAdj/Kähler producer, including the reviewed
+Jacobian/frame handoff and actual chart nondegeneracy; no assumed isomorphism wrapper will suffice.
+Its quotient-first Jacobian wedge convention differs from the separately checked quotient-last
+conormal adjunction map by `(-1)^codimension`; this sign must be retained when attaching traces and
+metrics. The Faltings collaborator is proving the finite-flat LCI residue-duality and actual
+metric interfaces on the latest reviewed Claude source base, preserving the consolidation branch.
+
+The user's build rule is one full `lake build` at a time. Focused `lake env lean -j1` checks on
+isolated worktree artifacts now run in parallel, at most three total and one per agent owner.
+The common runner keeps full builds and unclassified compiler drivers exclusive and records each
+actual process separately. This replaces the unnecessarily strict earlier one-focused-compiler
+protocol. No Lean heartbeat limit is increased.
+
+## Complete normalized geometric bases on the actual plumbing fibers
+
+The new ten-module chain closes the previously open **spanning** step. The precise permitted
+classical input is `FixedNormalizedFirstKindBasis`: normalized holomorphic first-kind forms on the
+fixed base, with expansion of fixed-exterior covectors having actual regular marked-disk germs by
+their actual fixed A-periods. This interface has no plumbing parameter or varying-basis conclusion.
+It is supplied alongside the existing permitted fixed scalar first/third-kind kernel data, not
+asserted as an unconditional inhabitant.
+
+`SurfaceGluedDifferentialRestriction` restricts arbitrary global forms to the actual exterior.
+`FayKernelCorrection` computes the actual correction principal parts for arbitrary bounded
+coefficients and preserves zero whole-chain kernel periods. `FayArbitraryExteriorReduction`
+subtracts these corrections from an arbitrary zero-residue global form, proves the remaining
+marked-disk germs are regular and preserves its old A-periods. Fixed-base completeness then forces
+the remainder to vanish.
+
+`FayDiskCoefficientUniqueness` analytically continues equality from the exterior annulus and
+identifies the actual power-series/Cauchy coefficients. `FayArbitrarySewingEquation` thus derives
+`a = T_tau a`; it is not an input about the varying form. `FayZeroCoefficients` applies the existing
+Neumann uniqueness theorem and proves the actual zero-correction identities.
+`FayAPeriodUniqueness.zero_class_of_a_periods` proves that an arbitrary global form with all A-periods
+zero has zero genuine geometric differential class.
+
+`SurfaceNormalizedBasisCompleteness` derives exact A-period expansions, spanning and a Lean
+`Module.Basis` in the geometric quotient (not in the space of arbitrary off-chart extensions).
+`FayCompletePlumbingForms` applies this to the existing simultaneous family:
+`NormalizedSeedCollection.geometricBasis` is the actual complete normalized basis at each common
+sequence parameter; `geometricBasis_apply` identifies its vectors with the previously constructed
+forms, and `geometric_expansion` gives the expansion of every global form by its actual A-periods.
+No varying completeness or sewing equation remains as a hypothesis.
+
+**Still open for D1b:** numerical/topological genus and actual compatible homological symplectic
+marking, identifying the genuine B-period matrix and its block asymptotics, and `OneNodePeriods`
+assembly. Fixed classical normalization/kernel inhabitants remain explicit allowed inputs. The
+other full Jorgenson analytic and degeneration endpoints remain open as described above.
+
+All ten new modules freshly compiled, all **38** explicit declaration/constructor axiom checks and
+the source gate passed. Twenty-three earlier source/config-pinned receipts match in
+`verification/jorgenson-degeneration-complete-basis-20261028/receipt.json` and
+`Verification/JorgensonDegenerationCompleteBasisAudit.lean`. Each focused Lean command retained
+`-j1`, default heartbeats and a 180-second execution limit excluding shared-runner queue time.
