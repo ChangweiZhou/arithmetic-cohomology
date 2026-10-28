@@ -62,8 +62,12 @@ Spectral input for this section:
 
 - Δ_O on the round sphere has eigenvalues n(n+1) with multiplicity 2n+1.
 - Δ_S = D²|_S has eigenvalues (k+1)² with multiplicity 2(k+1).
-- These are the classical enumerations; identifying them with the geometric operators on P¹ is
-  open.
+- The scalar spectrum is now proved for the round sphere S² ⊂ ℝ³ (`ForwardSphereSpectrum`):
+  spherical harmonics H_n are eigenfunctions with eigenvalue n(n+1); dim H_n = 2n+1; their span is
+  dense in C(S²) and in L²(S²); and they are orthogonal across degrees. The existing sphere zeta is
+  the spectral zeta of these eigenspaces (`sphereSpectralZeta_eq_spectral`).
+- Still open: excluding other eigenvalues (symmetry of Δ_S), the stereographic identification
+  with Δ_O on P¹, and the spin spectrum.
 - Consistency check: both give ζ(0) = (1−g)/3 + d/2 − h⁰ (−2/3 and −1/6).
 
 ## Section 7: Faltings and Quillen metrics
