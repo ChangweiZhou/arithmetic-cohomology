@@ -25,7 +25,7 @@ Status values:
 | §4.8 | Lemma 4.8 (`3 × 3` diagrams) | `Deligne/Lemma48.lean` (`lemma_4_8`) | **general** (D2) |
 | §4.2–4.6 | the universal Picard category `V(Vect)` with its determinant functor; the factorization `det : V(Vect) ⥤ GrLine` | `Deligne/DetData.lean` (`DetData`, `detData`); `Deligne/VirtualObjects.lean` (`VObj`, `isPicardV`, `genData`, `lift`, `lift_unique`, `detV`) | **general** (D2b; categorical description 4.3; the topological description 4.2 is not formalized) |
 | §6 | the norm `N_{A/R}` of finite locally free algebras; relative effective divisors finite over `S` and `⟨𝒪(D), M⟩ = N_{D/S}(M)`; additivity in `D` and in `M`; base change; on `ℙ¹_S`: `N = Res`, Weil reciprocity, relation (6.1.2), symmetry sign `(−1)^{deg L}` | `Deligne/Norm.lean` (`Nm`, `normOf_smul`, `normTensor_indep`, `Nm_baseChange`); `Deligne/RelDivisor.lean` (`EffDiv`, `nm_add`, `pairingOf_smul`, `pairingAdd_indep`); `Deligne/ProjectiveLine.lean` (`nm_ofMonic_eq_resultant`, `weil_reciprocity`, `effTrans_symbol`, `symmetry_sign`); Weierstrass: `Deligne.lean`, `DeligneSymbols.lean`, `WeilReciprocity.lean`, `DivisorNorm.lean`, `EffectiveSymbols.lean` | **general** algebra (D3, any base) and `ℙ¹_S`; symbols and Weil reciprocity on general curves, chart gluing and `⟨L, M⟩` for arbitrary `L`: **open** |
-| §7 | (7.1.1) norms of virtual bundles with transitivity `det_R = Nm ∘ det_A`; `det` of short exact sequences of two-term complexes (with base change); (7.1.4)/(7.2.1) for `𝒪(D)` on perfect complexes | `Deligne/NormVirtual.lean` (`detEnd_restrictScalars`, `ner`, `ner_apply`, `ner_indep`); `Deligne/ComplexSES.lean` (`detSES`, `detSES_baseChange`, `detDivisor`); Weierstrass VAR2: `Infrastructure/Var2Step.lean`, `Var2Uniform.lean`, `DRRUniform.lean` | **general** algebra (D4a); geometric realization (Čech sequences of `M(−D) → M → M|_D`), (7.2.1) for arbitrary virtual bundles, Serre duality for curves in two-chart form (D4b-2); VAR2 (7.5.1) as a line assembly, **general** (D4c-1, `Deligne/Var2Lines.lean`, `var2Lines`); (7.5.1) on `ℙ¹_R` for `L = 𝒪(d·[0])`, **done** (D4c-1, `Deligne/P1Var2.lean`, `p1DivisorDet`, `p1Var2`); UniversalWeierstrass models of `𝒪(±n·O)` and their `λ` identified with Deligne's `det RΓ` (D4c-2, `Deligne/WeierstrassTwist.lean`, `lamEquiv`, `lamModelIso`, `lam0Equiv`); (7.5.1) for the Weierstrass family, general `L`, and (7.6): **open** |
+| §7 | (7.1.1) norms of virtual bundles with transitivity `det_R = Nm ∘ det_A`; `det` of short exact sequences of two-term complexes (with base change); (7.1.4)/(7.2.1) for `𝒪(D)` on perfect complexes | `Deligne/NormVirtual.lean` (`detEnd_restrictScalars`, `ner`, `ner_apply`, `ner_indep`); `Deligne/ComplexSES.lean` (`detSES`, `detSES_baseChange`, `detDivisor`); Weierstrass VAR2: `Infrastructure/Var2Step.lean`, `Var2Uniform.lean`, `DRRUniform.lean` | **general** algebra (D4a); geometric realization (Čech sequences of `M(−D) → M → M|_D`), (7.2.1) for arbitrary virtual bundles, Serre duality for curves in two-chart form (D4b-2); VAR2 (7.5.1) as a line assembly, **general** (D4c-1, `Deligne/Var2Lines.lean`, `var2Lines`); (7.5.1) on `ℙ¹_R` for `L = 𝒪(d·[0])`, **done** (D4c-1, `Deligne/P1Var2.lean`, `p1DivisorDet`, `p1Var2`); UniversalWeierstrass models of `𝒪(±n·O)` and their `λ` identified with Deligne's `det RΓ` (D4c-2, `Deligne/WeierstrassTwist.lean`, `lamEquiv`, `lamModelIso`, `lam0Equiv`); Serre duality for `π^*𝒪(±m)` on the Weierstrass family via the trace to the `y`-line (D4c-3, `Deligne/WeierstrassTrace.lean`, `wTwistData`, `wTwistSerreDet`); (7.5.1) for the Weierstrass family, general `L`, and (7.6): **open** |
 | §9 | `I_{X/S}c²`; Mumford `(det Rf_*𝒪)^{12} ≅ ⟨ω, ω⟩`; Theorem 9.9 | `C2.lean` (localized `c₂`), `Lambda.lean`/`Closing.lean` (Mumford, Weierstrass), `DRRIso.lean` … | Weierstrass |
 | Problems 2.1–2.2 | additivity, exact sequences, semisimplification | — | open |
 | §8 | higher relative dimension | — | optional, open |
@@ -763,3 +763,49 @@ the UniversalWeierstrass Čech complexes `dN W n` (`TwistN.lean`, `𝒪(n·O)`) 
 - **Receipt.** `verification/universal_weierstrass/RECEIPT_2026-10-28_D4c2_weierstrass_models.txt`:
   17 reports, all `[propext, Classical.choice, Quot.sound]`; both commands exit 0; the source
   scan is clean.
+
+## D4c-3 details (2026-10-28): the trace to the `y`-line; Serre duality for `π^*𝒪(±m)` on the Weierstrass family
+
+`Deligne/WeierstrassTrace.lean`, over any nontrivial commutative ring `k : Type`.
+
+- **The projection.** Let `z = Z/Y = 1/y` and `π : E_W → ℙ¹_z`.
+  - `D₊Y` lies over `U₀ = Spec k[z]` and `D₊Z` over `U∞ = Spec k[y]`. `O` is the only point over
+    `z = 0`, with `π^*(0) = 3·O`.
+  - `π_*𝒪 = 𝒪 ⊕ 𝒪(−1) ⊕ 𝒪(−2)` in the frames `1, x', x'²` and `1, x, x²`, since `x = x'/z`.
+  - So `π^*𝒪(m)` (which is `𝒪(3m·O)` for `m ≥ 0`) has `π_* = 𝒪(m) ⊕ 𝒪(m−1) ⊕ 𝒪(m−2)`.
+- **The trace-dual frame** `cubPhiE` (any ring `S`, monic `p = X³ + A X² + B X + C`):
+  `w ↦ (coeff_{r²}(rⁱ w))ᵢ` is an isomorphism `S[X]/(p) ≃ S³`. By Euler, `coeff_{r²}(w) = Tr(w/p'(r))`.
+  `cubPhi_eps` proves `coeff_{r²}(rⁱ εʲ) = δᵢⱼ` for `ε = (r² + A r + B, r + A, 1)`; bijectivity
+  follows from Orzech's property.
+- **Frames.**
+  - `e0`, `e1`, `e01`: `L` in `1, x', x'²` and `1, x, x²`, written in `z`-Laurent coordinates on
+    the overlap.
+  - `f0`, `f1`, `f01`: `L' = ω ⊗ L^{-1} = π^*𝒪(−m)` in the trace-dual frames of `YRing`
+    (over `k[z]`), `ZRing` (over `k[y]`) and `OvRing` (over `k[y^±]`).
+  - `ω` is trivialized by the invariant differential, as in D4b-2b.
+- **Compatibilities.**
+  - `w_hr0`, `w_hr1`, `w_hs0`, `w_hs1`: the frames carry `resY`, `y^{∓m}·resZ` to main's `res0`
+    and `resInf` on the three summands.
+  - **`w_hβ`, the trace identity**: `coeff_{x²y^{-1}}(c c') = Σᵢ Res_{z=0}(aᵢ bᵢ dz)`, that is,
+    `Res_E = Res_{ℙ¹} ∘ Tr`.
+  - All of these are proved on `k`-bases from the basis bookkeeping of the charts
+    (`repr_resY_apply`, `repr_resZ_apply`, `repr_ovY_mul`, `root_pow_mul_resY`). No cubic
+    reduction is needed beyond `cubPhi_eps`.
+- **`wTwistData m`** is `SerreData.transfer` of `splitData m [m−1, m−2]` to the Weierstrass data
+  `(YRing, ZRing, OvRing; resY, y^{−m}·resZ)` / `(…; resY, y^m·resZ)` with the residue `wRes`.
+  **`wTwistSerreDet`** is `det RΓ(π^*𝒪(−m)) ≃ det RΓ(π^*𝒪(m))`. This is the concrete instance of
+  D4b-2c's transfer that was missing.
+- **Reused vs new.**
+  - Reused: UniversalWeierstrass charts (`yBasis`, `zBasis`, `ovBasis`, `resY_root`,
+    `repr_resY`, `repr_resZ`, `repr_map_of_basis`, `ovY` lemmas); D4b-2b `wRes`; D4b-2c
+    `transfer`, `splitData`; main's `res0_apply`, `resInf_apply`, `laurentRes_apply`; Mathlib
+    `AdjoinRoot.powerBasis'`, `Basis.smulTower_repr_mk`, `OrzechProperty`.
+  - New: the declarations in the audit.
+- **Next.** Weierstrass (7.5.1) for `L = 𝒪(3m·O)`:
+  - `D = V(z^m) = 3m·O` is principal in `YRing`;
+  - the divisor steps for `L` and for `ω ≅ 𝒪` via `twoChart_detDivisor`;
+  - Serre duality from `wTwistSerreDet` and `weierstrassData`;
+  - assembled by `var2Lines`.
+- **Receipt.** `verification/universal_weierstrass/RECEIPT_2026-10-28_D4c3_weierstrass_trace.txt`:
+  15 reports, all `[propext, Classical.choice, Quot.sound]`; both commands exit 0; the source scan
+  is clean.

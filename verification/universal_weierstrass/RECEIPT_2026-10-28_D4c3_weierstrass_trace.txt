@@ -1,0 +1,56 @@
+# Receipt (targeted: the listed modules' oleans were deleted and rebuilt; imports are covered by earlier receipts)
+date_utc: 2026-10-28T07:42:57Z
+git_head_before_commit: 2ed6186c5dac91e602e3bfc85787d0d679334c93
+lean: Lean (version 4.28.0, x86_64-unknown-linux-gnu, commit 7e01a1bf5c70fc6167d49c345d3bf80596e9a79b, Release)
+lake: Lake version 5.0.0-src+7e01a1b (Lean version 4.28.0)
+mathlib checkout HEAD: 8f9d9cff6bd728b17a24e163c9402775d9e6a365
+
+## sha256 of checked sources
+dfacf03f1abec8f0539a09f8734b9a16e33b20797378a911a011ac1ff370e387  RequestProject/Deligne/WeierstrassTrace.lean
+ca16c39e72ed8de3894a7aa30588017a7baace76328383a16a29005f9b9a1056  Verification/DeligneD4c3Audit.lean
+
+## command 1: lake build RequestProject.Deligne.WeierstrassTrace
+⚠ [2312/2377] Replayed RequestProject.Deligne.DetExact
+⚠ [2313/2377] Replayed RequestProject.Deligne.DetCompat
+⚠ [2371/2377] Replayed RequestProject.Deligne.LineInvertible
+⚠ [2373/2377] Replayed RequestProject.Deligne.TwoTermComp
+⚠ [2374/2377] Replayed RequestProject.Deligne.TwoTermModel
+⚠ [2375/2377] Replayed RequestProject.Deligne.TwoTermBaseChange
+⚠ [2768/2826] Replayed RequestProject.Deligne.HermitianCompare
+⚠ [2770/2826] Replayed RequestProject.Deligne.Norm
+⚠ [2773/2826] Replayed RequestProject.Deligne.LocSign
+⚠ [2774/2826] Replayed RequestProject.Deligne.GradedLine
+⚠ [2775/2826] Replayed RequestProject.Deligne.DetFunctor
+⚠ [2776/2826] Replayed RequestProject.Deligne.ComplexSES
+⚠ [2783/2826] Replayed RequestProject.Deligne.CohModel
+⚠ [2786/2826] Replayed RequestProject.Deligne.UniversalModel
+⚠ [2787/2826] Replayed RequestProject.Deligne.TwoChart
+⚠ [2788/2826] Replayed RequestProject.Deligne.DualComplex
+⚠ [2789/2826] Replayed RequestProject.Deligne.TwoChartDuality
+⚠ [2825/2826] Replayed RequestProject.Deligne.NormVirtual
+⚠ [8060/8062] Replayed RequestProject.Deligne.P1Duality
+⚠ [8061/8062] Replayed RequestProject.Deligne.SerreData
+⚠ [8062/8062] Built RequestProject.Deligne.WeierstrassTrace (23s)
+Build completed successfully (8062 jobs).
+exit_code: 0
+
+## command 2: lake env lean Verification/DeligneD4c3Audit.lean
+'ArithCoh.Deligne.cubPhi_eps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.cubPhi_bijective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.cubPhiE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.splitN' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.cmp_e01' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.cmp_f01' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.repr_ovY_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.root_pow_mul_resY' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.w_hr0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.w_hr1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.w_hs0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.w_hs1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.w_hβ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.wTwistData' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.wTwistSerreDet' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit_code: 0
+
+## source scan: grep -nwE sorry|admit|axiom|unsafe|implemented_by|native_decide (lines containing #print axioms removed)
+(no matches)
