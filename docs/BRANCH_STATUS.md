@@ -5,6 +5,13 @@ Updated 2026-10-28 for `codex/mumford-branch` (newest entry first; the 2026-10-1
 This page is the branch's current navigation and proof-boundary summary;
 dated reports remain historical evidence.
 
+## October 28 (Deligne F1a, partial): curves over a field, chart coordinates (checked)
+
+Receipt `verification/universal_weierstrass/RECEIPT_2026-10-28_F1a_field_chart.txt` (7 reports, standard).
+`Deligne/FieldChart.lean`: `chartMap` and its bijectivity from `A₀₁ = A[1/x]`. This is the first
+step towards `P1Cover.ofField`. Next: F1b (`P1Cover.ofField`), then base change along `σ`, then §9.
+The remaining D3 sign rows are deprioritized and recorded as open.
+
 ## October 28 (Deligne D3d-4b, partial): normalized (7.2.1) is model-independent (checked)
 
 Receipt `verification/universal_weierstrass/RECEIPT_2026-10-28_D3d4b_divisor_pairing_models.txt` (19 reports,

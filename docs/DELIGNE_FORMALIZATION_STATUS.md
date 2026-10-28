@@ -12,6 +12,49 @@ Status values:
 - **Weierstrass**: proved only on the Weierstrass chart model, as a seed and regression test;
 - **open**: not yet done.
 
+## Current state and next steps (2026-10-28, end of session)
+
+**Done on this branch (all receipted).**
+- D1–D4: determinants, `V(Vect)`, norms, `⟨𝒪(D), M⟩`, (7.2.1)/(7.3.1), the cube, Serre duality,
+  and (7.5.1) for general two-chart curves (see the table below).
+- D3c/D3d: biadditivity of `⟨,⟩` for chart-trivial bundles on curves finite over `ℙ¹_R`, and the
+  canonical `canonBiadd`.
+- D3d-4a/4b (partial): sign bookkeeping for the normalized steps.
+  - (7.5.1) carries the sign `(−1)^{(a+b)·deg D}`; it is `+1` on the Weierstrass and `ℙ¹` instances.
+  - The normalized (7.2.1) is model-independent (`pairDetDivisorN_remodel`).
+- F1a (partial): `Deligne/FieldChart.lean`, the overlap coordinates `chartMap` and their
+  bijectivity from `A₀₁ = A[1/x]`. This is the first step of "curves over a field".
+
+**Open, deprioritized** (bookkeeping, recorded in the sign table): the GDiv rows, `mPairMul`,
+`twoChart_detDivisor`, the comparison of `biaddOfSection` with `canonBiadd`, and the normalized
+cube `pairDetAdd`. The normalized cube is needed only if Theorem 9.9 uses `pairDetAdd` directly.
+
+**Exact next item on the critical path: F1b, `P1Cover.ofField`.**
+- **Setup.** Over a field `k`:
+  - `A₀`, `A₁` are finite and torsion-free over `k[X]`; they are free by
+    `Module.free_of_finite_type_torsion_free'`, with bases `Module.finBasis`.
+  - `ρ₀`, `ρ₁` are injective, with `ρ₀ x · ρ₁ y = 1`.
+  - `A₀₁ = A₀[1/x] = A₁[1/y]`, in the form `∀ z, ∃ N a, x^N z = ρ a`.
+- **Steps.**
+  1. Set `Φ₀ = chartMap u₀ ρ₀ b₀` (`θ = toLaurent`) and `Φ₁ = chartMap u₀ ρ₁ b₁` (`θ = invert ∘ toLaurent`).
+  2. Both are bijective by `chartMap_injective`/`_surjective` with `fill_toLaurent`/`fill_invert`.
+     - Needed: `ψ(toLaurent p) = ρ₀(algebraMap p)`, by `eval₂_toLaurent` and induction on `p`.
+     - Needed: `ψ(invert(toLaurent p)) = ρ₁(algebraMap p)`.
+  3. `F = Φ₀⁻¹ ∘ Φ₁` is `k[T^±]`-linear (`chartMap_smul`), so the ranks agree
+     (`LinearEquiv.finrank_eq`, `Module.finrank_fin_fun`).
+  4. Read off the data: `e01 = Φ₀⁻¹`, `g = lamMat F`, `g' = lamMat F⁻¹`. Prove `g g' = 1` via
+     `mulVec_injective`; `hr1` holds by `lamMat_mulVec`.
+- **Then.**
+  1. Base change of a `P1Cover` along `σ : K → ℂ`.
+  2. State the geometric input precisely as hypotheses: a finite flat `f : X → ℙ¹_k` whose charts
+     trivialize the given bundles.
+  3. Then §9: `I c²`, Theorem 9.9, Mumford, and the theta-characteristic form. Record the Lean
+     names in the interface section below as they land.
+
+**Technical rule learned.** State comparisons between `detCx`-typed and `CBun.lam`/`var2Lines`
+maps as equalities of whole `LinearEquiv`s between definitions with the same declared type.
+Elementwise statements hit a non-terminating instance-diamond check. Keep `CBun.lam` a `def`.
+
 ## Generality summary (updated 2026-10-28, D3d-4b)
 
 This table separates what is proved **in general** from what is proved **only for specific
@@ -98,15 +141,15 @@ of the sub-bundle's model); restate via `stepN`**. The restatements are part of 
 
 | Milestone | File | Declarations | Steps used |
 |---|---|---|---|
-| D4b-1 | `TwoChart.lean` | `twoChart_detDivisor` | one step `M(−D) → M` (window of `M(−D)`) |
+| D4b-1 | `TwoChart.lean` | `twoChart_detDivisor` | one step `M(−D) → M` (window of `M(−D)`). **Open (deprioritized 2026-10-28)**: not restated; used only by `p1DivisorDet`, whose (7.5.1) is sign-free (`p1Var2GenN_eq`) |
 | D4c-1 | `P1Var2.lean` | `p1DivisorDet`, `p1Var2Gen`, `p1Var2` | `twoChart_detDivisor` for `𝒪 → 𝒪(d·[0])` and for `ω → ω(d·[0])`. **Restated (D3d-4a)**: with normalized steps the sign is `+1` (`p1Var2GenN_eq`) |
 | D4c-4 | `DivisorModel.lean` | `divisorDetOfModels` | one step, for arbitrary models. **Restated (D3d-3b)**: `(−1)^{n·deg D}·divisorDetOfModels`, `n = rank Q¹`, is model-independent (`divisorDetOfModels_canon`) |
 | D4c-4 | `WeierstrassVar2.lean` | `wDivL`, `wDivω`, `wVar2` | `divisorDetOfModels` along `zDiv m`. **Restated (D3d-4a)**: with normalized steps the sign is `+1` (`wVar2N_eq`) |
 | D4e-1 | `GeneralVar2.lean` | `var2OfSerreData`, `var2OfP1Transfer`, `wVar2General` | `divisorDetOfModels` (two steps). **Restated (D3d-4a)**: `var2OfSerreDataN = (−1)^{(a+b)·deg D}·var2OfSerreData` (`var2OfSerreDataN_eq`) |
 | D3b-1 | `DetPairing.lean` | `divStep`, `pairDetDivisor`, `pairDetAdd`, `pairDetAddLeft`, `pairDetDiff`, `pairDetTwoCharts` | `divisorDetOfModels` (`divStep`), two to eight steps. **Restated (D3d-4b)** for `divStep` (`divStepN`, `divStepN_remodel_equiv`) and `pairDetDivisor` (`pairDetDivisorN_eq`: sign `(−1)^{(n_M+n_𝒪)·deg D}`; `pairDetDivisorN_remodel`: model-independent). The cube and its corollaries: open |
-| D4f-1 | `Var2Structure.lean` | `mPairMul` (pairing side of (7.6.1)) | `pairDetDivisor` |
-| D3b-2 | `GenDivisor.lean` | `GDiv.step`, `pairDetGDiv`, `pairDetAddGen`, `pairDetDiffGen`, `pairDetBiadd` | `GDiv.step` |
-| D3c-2 | `MovingLemma.lean` | `biaddOfSection`, `biadd` | `pairDetBiadd` (twelve steps). **Superseded** by D3d-3's `canonBiadd`, which uses only `stepN` and is presentation-independent; not compared with `biaddOfSection` |
+| D4f-1 | `Var2Structure.lean` | `mPairMul` (pairing side of (7.6.1)) | `pairDetDivisor`. **Open (deprioritized 2026-10-28)**: not restated |
+| D3b-2 | `GenDivisor.lean` | `GDiv.step`, `pairDetGDiv`, `pairDetAddGen`, `pairDetDiffGen`, `pairDetBiadd` | `GDiv.step`. **Open (deprioritized 2026-10-28)**: `GDiv.remodel`, `stepN_remodel` drafted in scratch, not promoted (instance-path timeouts; to be redone at the equivalence level) |
+| D3c-2 | `MovingLemma.lean` | `biaddOfSection`, `biadd` | `pairDetBiadd` (twelve steps). **Superseded** by D3d-3's `canonBiadd`, which uses only `stepN` and is presentation-independent; not compared with `biaddOfSection`. **Open (deprioritized 2026-10-28)**: comparison with `canonBiadd` not done; downstream work uses `canonBiadd` |
 
 Not affected:
 - the determinant-side (7.6) maps `mDetMul` and `mDetDual`, which use no divisor step;
@@ -1576,3 +1619,18 @@ commutative ring, for D3b-1's two-chart bundles `CBun`.
 - **Receipt.** `verification/universal_weierstrass/RECEIPT_2026-10-28_D3d4b_divisor_pairing_models.txt`:
   19 reports, all within `[propext, Classical.choice, Quot.sound]`; both commands exit 0; the
   source scan is clean.
+
+## F1a details (2026-10-28, partial): chart coordinates on the overlap
+
+`Deligne/FieldChart.lean`, over a field `k`, for a unit `u₀ ∈ A₀₁ˣ`, with `ψ = eval₂ (T ↦ u₀)`:
+- `chartMap u₀ σ b : k[T^±]ⁿ → A₀₁`, `v ↦ ∑ ψ(vᵢ) σ(bᵢ)`, for a chart basis `b` over `k[X]`;
+- `chartMap_smul`: it is `ψ`-semilinear;
+- `chartMap_coords`: it restricts to `σ` on coordinates;
+- `chartMap_injective`, `chartMap_surjective`: it is bijective when `σ` is injective and
+  `A₀₁ = A[1/θ(X)]`;
+- `fill_toLaurent`, `fill_invert`: clearing denominators for both charts.
+
+These are general (any field `k`, any chart ring with a finite basis). Open: F1b `P1Cover.ofField`
+(see "Current state and next steps"). Receipt
+`verification/universal_weierstrass/RECEIPT_2026-10-28_F1a_field_chart.txt`: 7 reports, all
+`[propext, Classical.choice, Quot.sound]`; both commands exit 0; the source scan is clean.

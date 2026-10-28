@@ -1,0 +1,53 @@
+# Receipt (targeted: the listed modules' oleans were deleted and rebuilt; imports are covered by earlier receipts)
+date_utc: 2026-10-28T21:36:15Z
+git_head_before_commit: 838e5eb0f8d906a86ce0982840a2926cefb27243
+lean: Lean (version 4.28.0, x86_64-unknown-linux-gnu, commit 7e01a1bf5c70fc6167d49c345d3bf80596e9a79b, Release)
+lake: Lake version 5.0.0-src+7e01a1b (Lean version 4.28.0)
+mathlib checkout HEAD: 8f9d9cff6bd728b17a24e163c9402775d9e6a365
+
+## sha256 of checked sources
+9bc508b7d03eac7578257a8a5b3417b1c1af40406011ddb3107ce260799b4c57  RequestProject/Deligne/FieldChart.lean
+412987d49bf7aef174afb8cc54dcdaf975162b4c9e426efa70a3f20a3d27c654  Verification/DeligneF1aAudit.lean
+
+## command 1: lake build RequestProject.Deligne.FieldChart
+⚠ [2312/2369] Replayed RequestProject.Deligne.DetExact
+⚠ [2313/2369] Replayed RequestProject.Deligne.DetCompat
+⚠ [2371/2408] Replayed RequestProject.Deligne.LineInvertible
+⚠ [2373/2408] Replayed RequestProject.Deligne.TwoTermComp
+⚠ [2765/2792] Replayed RequestProject.Deligne.TwoTermModel
+⚠ [2766/2792] Replayed RequestProject.Deligne.TwoTermBaseChange
+⚠ [2769/2792] Replayed RequestProject.Deligne.LocSign
+⚠ [2770/2792] Replayed RequestProject.Deligne.GradedLine
+⚠ [2771/2792] Replayed RequestProject.Deligne.DetFunctor
+⚠ [2777/2792] Replayed RequestProject.Deligne.DualComplex
+⚠ [2779/2927] Replayed RequestProject.Deligne.HermitianCompare
+⚠ [2780/2927] Replayed RequestProject.Deligne.Norm
+⚠ [2783/2927] Replayed RequestProject.Deligne.ComplexSES
+⚠ [2786/2927] Replayed RequestProject.Deligne.CohModel
+⚠ [2788/2927] Replayed RequestProject.Deligne.UniversalModel
+⚠ [2789/2927] Replayed RequestProject.Deligne.TwoChart
+⚠ [2790/2927] Replayed RequestProject.Deligne.TwoChartDuality
+⚠ [2826/2927] Replayed RequestProject.Deligne.NormVirtual
+⚠ [8054/8071] Replayed RequestProject.Deligne.ProjectiveLine
+⚠ [8056/8071] Replayed RequestProject.Deligne.LatticeDuality
+⚠ [8063/8071] Replayed RequestProject.Deligne.P1Duality
+⚠ [8066/8071] Replayed RequestProject.Deligne.DetPairing
+⚠ [8068/8071] Replayed RequestProject.Deligne.SerreData
+⚠ [8069/8071] Replayed RequestProject.Deligne.P1Bundle
+⚠ [8070/8071] Replayed RequestProject.Deligne.P1Cover
+✔ [8071/8071] Built RequestProject.Deligne.FieldChart (13s)
+Build completed successfully (8071 jobs).
+exit_code: 0
+
+## command 2: lake env lean Verification/DeligneF1aAudit.lean
+'ArithCoh.Deligne.FieldChart.fill_toLaurent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FieldChart.fill_invert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FieldChart.chartMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FieldChart.chartMap_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FieldChart.chartMap_coords' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FieldChart.chartMap_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FieldChart.chartMap_surjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit_code: 0
+
+## source scan: grep -nwE sorry|admit|axiom|unsafe|implemented_by|native_decide (lines containing #print axioms removed)
+(no matches)
