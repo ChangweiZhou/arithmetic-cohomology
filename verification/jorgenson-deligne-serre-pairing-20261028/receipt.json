@@ -1,0 +1,29 @@
+{
+ "slug": "deligne-serre-pairing",
+ "date": "20261028",
+ "base": "5f49f6d5d7b9a4bb8552a594f96b1728a1507217",
+ "scope": "Deligne 1987 Lemma 1.3 at the metric level (abstract finite Hermitian model: canonical Serre map on determinant lines, L2 and torsion isometry; spectral part via conjugate-linear Serre/Hodge intertwining; degree-one instance on X_sigma with explicit 2i, 1/pi, 2pi i factors), Deligne's 1/pi normalization of the Quillen metric on X_sigma, and the metric (1.5.1) on the Deligne pairing in a P1 chart model with (1.4.1), Weil reciprocity, bi-additivity and symmetry (log point charge proved from main's chart log-norm files, imported unchanged).",
+ "open": "degree zero of Lemma 1.3 on X_sigma (H^1(X_sigma, V')), the actual Serre/Hodge conjugations J0, J1, and (1.5.1) on a general X_sigma (meromorphic sections, Poincare-Lelong)",
+ "audit_command": "lake env lean Verification/DeligneSerrePairingAudit.lean",
+ "sources": {
+  "RequestProject/Jorgenson/ForwardDeligneSerreDeterminant.lean": "2be03397ffd5ad4df5d5eb60a77f9b095d23b7434a4ea1df621d0b21075ed608",
+  "RequestProject/Jorgenson/ForwardDeligneSerreSpectral.lean": "3aac60fb0633f3b31963dfd7f5f5900e6573d6ba5a94b4d322d81087d7f248f3",
+  "RequestProject/Jorgenson/ForwardDeligneSerreNormalization.lean": "365f2c4e04d17b7641145863d9c4a397c52cea4b7db8f4a3951fd82c91b40ca4",
+  "RequestProject/Jorgenson/ForwardDeligneSerreActual.lean": "e62535f0c5d3ad6e949f4d62e95d4a49dc31b73ff708d219195752eced380c17",
+  "RequestProject/Jorgenson/ForwardDelignePairingMetric.lean": "129286e091720e4adaee155d33463097b3be783922f40e9cc6d0988ca202103d",
+  "RequestProject/Jorgenson/ForwardDelignePairingPointCharge.lean": "c957b919034c27aabc10b708f34e4d32c398b1e888a15d73ac49c7526a210856",
+  "Verification/DeligneSerrePairingAudit.lean": "8d74264db1960dea0555df2e2b86fe4f82874ac2244cb7b44636760ea2a1e194"
+ },
+ "axiom_gate": {
+  "gate": "listed_axiom_receipts",
+  "expected_count": 30,
+  "observed_count": 30,
+  "missing": {},
+  "unexpected": {},
+  "violations": [],
+  "lean_errors": false,
+  "passed": true,
+  "scope": "Only declarations explicitly listed in the audit source."
+ },
+ "passed": true
+}

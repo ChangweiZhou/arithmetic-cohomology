@@ -1,0 +1,37 @@
+import RequestProject.Jorgenson.ForwardDeligneSerreDeterminant
+import RequestProject.Jorgenson.ForwardDeligneSerreSpectral
+import RequestProject.Jorgenson.ForwardDeligneSerreNormalization
+import RequestProject.Jorgenson.ForwardDeligneSerreActual
+import RequestProject.Jorgenson.ForwardDelignePairingMetric
+import RequestProject.Jorgenson.ForwardDelignePairingPointCharge
+
+#print axioms ArithCoh.Jorgenson.DeligneSerre.serreDetMapOfBases_basis_independent
+#print axioms ArithCoh.Jorgenson.DeligneSerre.serreDetMapOfBases_injective
+#print axioms ArithCoh.Jorgenson.DeligneSerre.IsHermitianSerrePairing.serreDualBasis_orthonormal
+#print axioms ArithCoh.Jorgenson.DeligneSerre.serreDetMapOfBases_norm
+#print axioms ArithCoh.Jorgenson.DeligneSerre.serreDetMapOfBases_torsionNorm
+#print axioms ArithCoh.Jorgenson.DeligneSerre.compEigenspace_map_serre
+#print axioms ArithCoh.Jorgenson.DeligneSerre.finrank_compEigenspace_serre
+#print axioms ArithCoh.Jorgenson.DeligneSerre.zetaDet_serre
+#print axioms ArithCoh.Jorgenson.DeligneSerre.deligne_density_dz_wedge_dzbar
+#print axioms ArithCoh.Jorgenson.DeligneSerre.deligne_serre_trace_factor
+#print axioms ArithCoh.Jorgenson.DeligneSerre.inner_complementaryEquiv_symm
+#print axioms ArithCoh.Jorgenson.DeligneSerre.deligne_serrePairing_eq_inner
+#print axioms ArithCoh.Jorgenson.DeligneSerre.deligne_serre_eq_normalized
+#print axioms ArithCoh.Jorgenson.DeligneSerre.serreOneNormalized_isPerfPair
+#print axioms ArithCoh.Jorgenson.DeligneSerre.serreOneNormalized_isHermitian
+#print axioms ArithCoh.Jorgenson.DeligneSerre.deligneTorsionNorm_lineMetricScale
+#print axioms ArithCoh.Jorgenson.DeligneSerre.deligneTorsionNorm_deligneNormalization
+#print axioms ArithCoh.Jorgenson.DeligneSerre.log_deligneTorsionNorm_deligneNormalization
+#print axioms ArithCoh.Jorgenson.DeligneSerre.deligne_ddc_constant
+#print axioms ArithCoh.Jorgenson.DeligneSerre.integral_chartLaplacian
+#print axioms ArithCoh.Jorgenson.DeligneSerre.poincareLelong_chart
+#print axioms ArithCoh.Jorgenson.DeligneSerre.ChartLogNorm.delignePairingLog_eq
+#print axioms ArithCoh.Jorgenson.DeligneSerre.ChartLogNorm.delignePairingLog_rational_left
+#print axioms ArithCoh.Jorgenson.DeligneSerre.ChartLogNorm.delignePairingLog_rational_right
+#print axioms ArithCoh.Jorgenson.DeligneSerre.ChartLogNorm.weil_reciprocity_abs
+#print axioms ArithCoh.Jorgenson.DeligneSerre.ChartLogNorm.delignePairingLog_symm
+#print axioms ArithCoh.Jorgenson.DeligneSerre.poincareLelong_chart'
+#print axioms ArithCoh.Jorgenson.DeligneSerre.ChartLogNorm.delignePairingLog_rational_left'
+#print axioms ArithCoh.Jorgenson.DeligneSerre.ChartLogNorm.delignePairingLog_rational_right'
+#print axioms ArithCoh.Jorgenson.DeligneSerre.ChartLogNorm.delignePairingLog_symm'
