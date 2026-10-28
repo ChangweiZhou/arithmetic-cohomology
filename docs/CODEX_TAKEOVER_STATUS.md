@@ -16,8 +16,9 @@ Finite torsion-free `k[X]` chart modules obtain bases from the PID theorem.
 This producer and its ordinary recursive axiom audit passed: five standard-axiom
 reports, source-bound in
 `verification/codex-takeover-20261028/field-cover/receipt.json`.
-Publication of this new F1b packet is awaiting explicit user approval after an
-automatic export-authorization review rejection. Compiler calls acquire the shared
+The user explicitly approved this packet and later audited milestone pushes;
+`d245eb0391ef9bc6810c0da9f75e13583f146120` is now published on the existing
+private `ChangweiZhou/arithmetic-cohomology` Mumford branch. Compiler calls acquire the shared
 `/private/tmp/arithmetic-cohomology-lean-serial.py` lock per module, with one thread.
 
 The new `Jorgenson/OmegaAdjKaehler/TensorAdjunctionBaseChange.lean` and
@@ -58,6 +59,6 @@ Picard-class equality does not close any missing canonical map.
 
 `2b9240430` (published): normalized conormal adjunction scalar-extension law
 and arbitrary-frame whole-map naturality, five-report ordinary audit.
-F1b `P1Cover.ofField`: checked locally by its five-report source-bound receipt;
-publication awaits explicit approval after export-authorization review rejection.
+`d245eb039` (published): F1b `P1Cover.ofField`, five-report source-bound audit
+and 38 fresh dependency-check bindings.
 The fetched upstream receipts certify only their bound sources.

@@ -29,7 +29,7 @@ Status values:
 `twoChart_detDivisor`, the comparison of `biaddOfSection` with `canonBiadd`, and the normalized
 cube `pairDetAdd`. The normalized cube is needed only if Theorem 9.9 uses `pairDetAdd` directly.
 
-**Codex F1b continuation (2026-10-28), checked locally.**
+**Codex F1b continuation (2026-10-28), checked and published.**
 `Deligne/FieldCover.lean` constructs `P1Cover.ofField` from finite torsion-free
 `k[X]` chart algebras, injective restrictions and both genuine localizations.
 `FieldChart.chartEquiv` constructs overlap coordinates; `FieldChart.change`
@@ -38,7 +38,8 @@ is Laurent-linear; `FieldChart.ranks_eq` derives equality of chart ranks.
 `P1Cover.ofField` obtains bases by the PID theorem. Producer and ordinary audit
 passed: five standard-axiom reports, bound by
 `verification/codex-takeover-20261028/field-cover/receipt.json`.
-Publication of this packet awaits explicit export approval.
+Published at `d245eb039` after explicit user approval; the same authorization
+covers later audited milestones on the assigned branches in this repository.
 
 **Exact next producers.**
 1. Base change of `P1Cover` along `σ : K → ℂ` with actual coordinate compatibility.
