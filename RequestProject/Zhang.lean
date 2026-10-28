@@ -1,0 +1,14 @@
+import RequestProject.Zhang.BoundedBasis
+import RequestProject.Zhang.FibreTwist
+import RequestProject.Zhang.FiltrationLemma
+import RequestProject.Zhang.Theorem15Estimate
+import RequestProject.Zhang.Heights
+import RequestProject.Zhang.IntersectionDeductions
+import RequestProject.Zhang.ArithmeticCurve
+
+/-!
+Zhang (1992), *Positive line bundles on arithmetic surfaces*: formalization
+workbench. See `docs/ZHANG/README.md` for the paper-to-Lean map and for the
+inputs that enter as explicit hypotheses. Importing this module does not
+claim the whole paper is formalized.
+-/

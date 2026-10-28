@@ -1,0 +1,59 @@
+# Zhang branch: *Positive line bundles on arithmetic surfaces*
+
+Source: Shouwu Zhang, *Positive line bundles on arithmetic surfaces*,
+Ann. of Math. **136** (1992), 569–587.
+
+Lean sources live in `RequestProject/Zhang/` and are collected by
+`RequestProject/Zhang.lean`. They reuse:
+
+* `RequestProject/Faltings/IntersectionMatrix.lean`,
+  `IntersectionMatrixRadical.lean` (Faltings branch, on main):
+  component intersection matrices of fibres, Zariski's lemma, the
+  connectivity predicate `MatrixReachable`;
+* `RequestProject/Faltings/Calculus/ArakelovFractionalLineDegree.lean`
+  (Faltings branch, on main): actual hermitian line bundles on
+  `Spec O_K` (`MetrizedFractionalLine`) and their Arakelov degree;
+* Mathlib: heights (`Height.logHeight₁`), Minkowski's convex body theorem
+  for fractional ideals, finite-dimensional normed spaces and quotients.
+
+Nothing here adds axioms or `sorry`. Statements whose proofs need inputs
+that are not formalized (Faltings–Gillet–Soulé, Tian, Faltings–Hriljac,
+Ihara–Serre–Tate, Riemann–Roch on fibres, the geometry of arithmetic
+surfaces) take those inputs as explicit hypotheses named after the result
+of the paper they come from. Such a theorem is a checked *deduction*, not a
+proof of the input.
+
+## Paper map
+
+| Paper | Lean | Status |
+|---|---|---|
+| Def. 1.1, degree on an arithmetic curve | `Zhang/ArithmeticCurve.lean`: `sectionNorm`, `IsStrictlyEffective`, `deg_eq_of_section` | proved for actual `Spec O_K` lines |
+| Thm 1.3, 1.5 (arithmetic Nakai–Moishezon) | — | not formalized (needs arithmetic surfaces) |
+| Lemma 1.6, (2) ⇒ (1) | `Theorem15Estimate.lean`: `lemma_1_6_two_imp_one` | analytic step proved; `μ ≤ rank·λ` is supplied by Lemma 1.7 |
+| Lemma 1.7 | `BoundedBasis.lean`: `zhang_lemma_1_7` (+ `exists_index_of_finrank`, `exists_box_basis`) | **proved** |
+| `λ(Γ) ≤ μ(Γ) ≤ rank Γ · λ(Γ)` | `BoundedBasis.lean`: `exists_basis_norm_le` | **proved** (the nontrivial half) |
+| Thm 2.1 (Faltings, Gillet–Soulé) | hypothesis `h21` | input |
+| Thm 2.2 ("only if") | `ArithmeticCurve.lean`: `deg_pos_of_pow_isStrictlyEffective` | **proved** |
+| Thm 2.2 ("if", Minkowski step) | `ArithmeticCurve.lean`: `exists_isStrictlyEffective_of_deg_pos` | **proved**; spanning a full-rank sublattice not formalized |
+| Lemma 2.3 (RR on arithmetic curves) | `deg_eq_of_section`, `deg_pow` | degree identities proved; volume form not formalized |
+| Thm 3.1 (Tian), Thm 3.2 | — | input |
+| Thm 4.1, Lemma 4.2 | hypotheses of `combine_subexponential` | input |
+| Lemma 4.3 | `FibreTwist.lean`: `exists_positive_twist` | **proved** (numerical form, one connected fibre) |
+| Lemma 5.1 (induced-norm case) | `FiltrationLemma.lean`: `lam_le_lam_quotient_add` | **proved** |
+| §5, completion of Thm 1.5 | `Theorem15Estimate.lean`: `combine_subexponential`, `filtration_sum_le`, `eventually_lambda_lt_one` | estimates proved from (a),(b),(c), Lemma 5.1, RR |
+| §6, `d_∞` semipositive distance | `Heights.lean`: `dInf_nonneg`, `dInf_comm`, `dInf_triangle`, `dInf_eq_zero_of_torsion`, `dInf_mul_right` | **proved** (Kronecker converse open) |
+| Thm 6.2 from 6.3 + 6.5 | `IntersectionDeductions.lean`: `finite_small_points_of_selfIntersection_pos` | deduction proved |
+| Thm 6.3 | `IntersectionDeductions.lean`: `zhang_successive_minima`, `essentialMinimum`, `absoluteMinimum` | deduction proved from the §8 section inputs |
+| Thm 6.5 | `sum_square_nonneg`, `pairwise_zero_of_sum_square_zero`, `sq_sub_eq_zero_of_sum_square_zero`, `sum_square_pos_of_torsion` | algebraic core proved; Thm 7.1/9.1 inputs |
+| Thm 7.1 (Faltings–Hriljac), sign and equality | `faltingsHriljac_nonpos`, `faltingsHriljac_eq_zero_iff` | proved from the decomposition, reusing Faltings's fibre matrices |
+| §8, `L'·L' ≥ 0` | `selfIntersection_nonneg_of_twists` | **proved** from the Thm 2.1 consequence |
+| Thm 9.1 (Ihara–Serre–Tate) | hypothesis `hT` | input |
+
+## Not yet formalized
+
+* Arithmetic surfaces as schemes, hermitian line bundles with continuous
+  semipositive metrics, Deligne's intersection pairing, and the passage
+  from geometric data to the numerical inputs above.
+* The general form of Lemma 5.1 (with comparison constants `ρ(Γᵢ)`).
+* Kronecker's theorem (`d_∞(x, y) = 0 ⇒ x y⁻¹` torsion).
+* Theorems 3.1/3.2 (Tian; Fubini–Study approximation) and 4.1.
