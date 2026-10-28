@@ -1,0 +1,142 @@
+{
+  "scope": "D1 topology substep: actual two-piece plumbing quotients with explicit transitions, open embeddings, Hausdorffness from closed overlap graphs, compact-core covers, a constructed complex-coordinate topological atlas and second countability.",
+  "fixed_base_inputs": [
+    "A fixed Hausdorff space X with two disjoint open partial homeomorphisms to C whose targets contain the closed unit disk.",
+    "CompactSpace X for compactness of the fibers; ChartedSpace C X for the constructed fiber atlas and second-countability theorem."
+  ],
+  "open_inputs": [
+    "Holomorphic compatibility of the fiber atlas with the fixed base complex structure (IsManifold over C).",
+    "Connectedness/genus and a holomorphic total family with nodal central fiber.",
+    "Grafting a smooth positive metric, its exact agreement with the central collar, and the core geodesic and length theorem.",
+    "hwolpert, OneNodePeriods, spinor operators/heat kernels, relative spectral theory, and OneNodeDegeneration remain open."
+  ],
+  "source_pin": {
+    "base_commit": "3e63effaa939533d3afccfcd32db28f46bb471d6",
+    "files": {
+      "RequestProject/Jorgenson/Degeneration/PlumbingGluing.lean": "6454ae1481dc3b8e4be448f9ea7fcb16860c83adf811a08819c53a040c6b778e",
+      "RequestProject/Jorgenson/Degeneration/PlumbingFamily.lean": "3533a393701f4ac69312557fe2dce909683fe449939404bd95d14afa90a3e851",
+      "RequestProject/Jorgenson/Degeneration/PlumbingCompactness.lean": "cc29e5bb9c50f7f7d78d7583e1198f50521171e640b46806241a6cde3352bc9a",
+      "RequestProject/Jorgenson/Degeneration/PlumbingCharts.lean": "3bed0be6ab45c71196b9cd29115c2e047cda01175f32f11befb9e655291cfcaa",
+      "Verification/JorgensonDegenerationPlumbingAudit.lean": "3ae386f72cf4b95bc7e658c573a10ad3e7041499cee8853090c12bc4c702401f"
+    }
+  },
+  "configs": {
+    "lakefile.toml": "b1481968ce2912f2b85288fc18aa05fb22750e4083f9e03f49f59a8814ba268a",
+    "lake-manifest.json": "116c6ef00aa899fb38c08c5e4c92c0e434d0e7f9d574fcb5d4d42cc90ffb07cb",
+    "lean-toolchain": "db7bb24b756d745bbde83fe92718b51bd3625dae3701ba0f598d0eedcd3f3028"
+  },
+  "mathlib_commit": "8f9d9cff6bd728b17a24e163c9402775d9e6a365",
+  "mathlib_provenance": "Existing local Mathlib v4.28.0 compiled artifacts; all four listed project modules freshly compiled sequentially.",
+  "limits": {
+    "seconds_per_command": 180,
+    "threads_per_compiler": 1,
+    "heartbeats": "default (no increase)"
+  },
+  "audit_scope": "All explicitly named definitions, theorems, structures, structure constructors and instances in the four new modules; generated projections/recursors are not enumerated separately.",
+  "terminal_records": [
+    {
+      "name": "build-PlumbingGluing",
+      "argv": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "-o",
+        ".lake/build/lib/lean/RequestProject/Jorgenson/Degeneration/PlumbingGluing.olean",
+        "RequestProject/Jorgenson/Degeneration/PlumbingGluing.lean"
+      ],
+      "exit_code": 0,
+      "started_at_utc": "2026-10-28T15:14:31.158147+00:00",
+      "completed_at_utc": "2026-10-28T15:14:40.467121+00:00",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "build-PlumbingFamily",
+      "argv": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "-o",
+        ".lake/build/lib/lean/RequestProject/Jorgenson/Degeneration/PlumbingFamily.olean",
+        "RequestProject/Jorgenson/Degeneration/PlumbingFamily.lean"
+      ],
+      "exit_code": 0,
+      "started_at_utc": "2026-10-28T15:14:40.467317+00:00",
+      "completed_at_utc": "2026-10-28T15:14:44.378038+00:00",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "build-PlumbingCompactness",
+      "argv": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "-o",
+        ".lake/build/lib/lean/RequestProject/Jorgenson/Degeneration/PlumbingCompactness.olean",
+        "RequestProject/Jorgenson/Degeneration/PlumbingCompactness.lean"
+      ],
+      "exit_code": 0,
+      "started_at_utc": "2026-10-28T15:14:44.378203+00:00",
+      "completed_at_utc": "2026-10-28T15:14:47.675578+00:00",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "build-PlumbingCharts",
+      "argv": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "-o",
+        ".lake/build/lib/lean/RequestProject/Jorgenson/Degeneration/PlumbingCharts.olean",
+        "RequestProject/Jorgenson/Degeneration/PlumbingCharts.lean"
+      ],
+      "exit_code": 0,
+      "started_at_utc": "2026-10-28T15:14:47.675782+00:00",
+      "completed_at_utc": "2026-10-28T15:14:49.990408+00:00",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "audit",
+      "argv": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "Verification/JorgensonDegenerationPlumbingAudit.lean"
+      ],
+      "exit_code": 0,
+      "started_at_utc": "2026-10-28T15:14:49.990519+00:00",
+      "completed_at_utc": "2026-10-28T15:15:10.254205+00:00",
+      "log_sha256": "b64ce6739a7511a71e9d7a517c188e5b7ead43301664e940a98cb4a6264a74b2",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "axiom_gate": {
+    "gate": "listed_axiom_receipts",
+    "expected_count": 87,
+    "observed_count": 87,
+    "missing": {},
+    "unexpected": {},
+    "violations": [],
+    "lean_errors": false,
+    "passed": true,
+    "scope": "Only declarations explicitly listed in the audit source."
+  },
+  "source_gate": {
+    "gate": "source_scan",
+    "files_scanned": 3573,
+    "passed": true,
+    "findings": [],
+    "limitation": "Static token scan only; build and axiom audit are separate gates."
+  },
+  "source_and_config_hashes_unchanged": true,
+  "passed": true,
+  "toolchain": "leanprover/lean4:v4.28.0"
+}
