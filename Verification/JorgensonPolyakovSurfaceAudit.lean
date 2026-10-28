@@ -1,0 +1,11 @@
+import RequestProject.Jorgenson.ForwardJorgensonPolyakovSurface
+
+#print axioms ArithCoh.Archimedean.polyakov_surface
+#print axioms ArithCoh.Archimedean.polyakov_surface_curvature
+#print axioms ArithCoh.Archimedean.ComplexFibreSmoothWeight.weightedLaplacianIntegral_one_re_eq_zero
+#print axioms ArithCoh.Archimedean.complexFibreZeroModeCount_conformal_eq
+#print axioms ArithCoh.Archimedean.ComplexFibreSmoothWeight.constantTerm_conformal
+#print axioms ArithCoh.Jorgenson.PolyakovSurface.twoTermZetaDerivativeValue_eq_derivValue
+#print axioms ArithCoh.Archimedean.ComplexFibreSmoothWeight.integral_weightedCurvatureIntegral_conformal
+#print axioms ArithCoh.Archimedean.ConformalResolvent.resolvent_fixed_iff
+#print axioms ArithCoh.Archimedean.complexFibreIntegratedZetaDeterminant_log_eq_derivValue
