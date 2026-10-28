@@ -54,9 +54,9 @@ private theorem actualRRHorizontalInverseToFixedFrames_isIso :
     intro x _
     have h1 : x ∈ ⨆ i, c.U i := by rw [c.iSup_eq_top]; trivial
     have h2 : x ∈ ⨆ k, U k := by rw [lineInverseCover_covers]; trivial
-    obtain ⟨i,hi⟩ := Opens.mem_iSup.mp h1
-    obtain ⟨k,hk⟩ := Opens.mem_iSup.mp h2
-    exact Opens.mem_iSup.mpr ⟨(i,k),hi,hk⟩
+    obtain ⟨i,hi⟩ := TopologicalSpace.Opens.mem_iSup.mp h1
+    obtain ⟨k,hk⟩ := TopologicalSpace.Opens.mem_iSup.mp h2
+    exact TopologicalSpace.Opens.mem_iSup.mpr ⟨(i,k),hi,hk⟩
   change IsIso (pairingToInverseHom (lineInverseSectionPairing I (E).cartier) c.U c.B)
   apply pairingToInverseHom_isIso (lineInverseSectionPairing I (E).cartier) c.U c.B
     V hV Prod.fst (fun _ => inf_le_left)
@@ -74,7 +74,7 @@ private theorem actualRRHorizontalInverseToFixedFrames_isIso :
     change eA u * eJ v = eA (eB.symm (eJ v))
     have hv : eB.symm (eJ v) = eJ v • u := by
       change eB.symm (eJ v) = eJ v • eB.symm 1
-      simpa only [smul_eq_mul, mul_one] using (eB.symm.map_smul (eJ v) 1).symm
+      simpa only [smul_eq_mul, mul_one] using (eB.symm.map_smul (eJ v) 1)
     rw [hv, map_smul, smul_eq_mul, mul_comm]
   change Function.Bijective ((lineInverseSectionPairing I (E).cartier).app W u)
   rw [he]
@@ -107,6 +107,16 @@ theorem actualRRHorizontalInverseFixedPositiveIso_pairing
   exact pairingToInverseHom_evaluation (lineInverseSectionPairing I (E).cartier)
     c.U c.B c.iSup_eq_top W x y
 
+/-- Generic form: transport along an equality of cocycles does not change
+chart coordinates. -/
+private theorem actualRRChartSections_eqToIso {X : Scheme.{0}} {ι : Type}
+    {U : ι → X.Opens} {g g' : ChartCocycle U} (h : g = g') (i : ι)
+    (W : X.Opens) (hW : W ≤ U i) (z : Γ(chartModule U g, W)) :
+    chartSections g' i hW ((eqToIso (congrArg (chartModule U) h)).hom.app W z) =
+      chartSections g i hW z := by
+  subst h
+  rfl
+
 /-- Same-cocycle transport preserves the literal original inverse coordinate;
 only equality transport occurs here, not a change of frame by a unit. -/
 private theorem actualRRHorizontalSameFrameInverse_coordinate
@@ -121,8 +131,7 @@ private theorem actualRRHorizontalSameFrameInverse_coordinate
   have h := (resCarrierInverse% actualRRPrimeInverseCocycle_eq) C₀ hregular hdim p
   change chartSections (inverseLineFrameCocycle c.U c.B) i hW
     ((eqToIso (congrArg (chartModule c.U) h)).hom.app W z) = _
-  cases h
-  rfl
+  exact actualRRChartSections_eqToIso h i W hW z
 
 /-- The evaluation-normalized map feeds the SAME original fixed-prime tensor
 evaluation. In particular the original ideal generator and its original inverse
@@ -137,12 +146,16 @@ theorem actualRRHorizontalInverseFixedPositiveIso_original_evaluation
           (actualRRHorizontalInverseFixedPositiveIso C hregular hdim p hp).hom.app W y)) =
       (lineInverseSectionPairing I (E).cartier).app W x y := by
   let c := commonFrames I I (E).cartier (E).cartier
-  rw [(resCarrierInverse% actualRRPrimeNegativePositiveIso_section_coordinates)
-    C₀ hregular hdim p i W hW]
+  have h1 := (resCarrierInverse% actualRRPrimeNegativePositiveIso_section_coordinates)
+    C₀ hregular hdim p i W hW x
+    ((actualRRHorizontalInverseFixedPositiveIso C hregular hdim p hp).hom.app W y)
+  refine h1.trans ?_
   have h := actualRRHorizontalInverseFixedPositiveIso_pairing
     C hregular hdim p hp W x y
-  rw [inverseLineSectionPairing_coordinates c.U c.B c.iSup_eq_top i W hW,
-    actualRRHorizontalSameFrameInverse_coordinate C hregular hdim p hp i W hW] at h
+  have h3 := actualRRHorizontalSameFrameInverse_coordinate C hregular hdim p hp i W hW
+    ((actualRRHorizontalInverseFixedPositiveIso C hregular hdim p hp).hom.app W y)
+  dsimp only at h h3
+  rw [inverseLineSectionPairing_coordinates _ _ _ i W hW, h3] at h
   exact h
 
 variable (omega_rel : (resCarrierLines% actualRRDivisor) (C.toProjectiveFlatRelativeCurve))

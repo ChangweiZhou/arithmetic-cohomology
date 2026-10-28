@@ -56,7 +56,7 @@ private theorem actualRRResidueOtherGreenProduct_cons
     congr 1
     apply List.map_congr_left
     intro q hq
-    rw [if_neg (fun h => hp (h ▸ hq))]
+    rw [if_neg (fun h : q = p => hp (h ▸ hq))]
   have htail :
       (ss.map (fun q => ((p :: ss).map (fun r => if r = q then 1 else G r q)).prod)).prod =
       (ss.map (fun q => G p q)).prod * (ss.map H).prod := by
@@ -64,7 +64,7 @@ private theorem actualRRResidueOtherGreenProduct_cons
         ss.map (fun q => G p q * H q) := by
       apply List.map_congr_left
       intro q hq
-      simp only [List.map_cons, List.prod_cons, if_neg (fun h => hp (h.symm ▸ hq)), H]
+      simp only [List.map_cons, List.prod_cons, if_neg (fun h : p = q => hp (h ▸ hq)), H]
     rw [he, List.prod_map_mul]
   have hsym : (ss.map (fun q => G p q)).prod = (ss.map (fun q => G q p)).prod := by
     congr 1
@@ -73,9 +73,8 @@ private theorem actualRRResidueOtherGreenProduct_cons
     exact complexFibreMultiplicativeGreen_reciprocity C σ hSmooth P A hConnected p q
   change ((p :: ss).map (fun q => ((p :: ss).map
     (fun r => if r = q then 1 else G r q)).prod)).prod = _
-  rw [List.map_cons, List.prod_cons]
-  simp only [List.map_cons, List.prod_cons, if_pos rfl, one_mul]
-  rw [hhead, htail, hsym]
+  rw [List.map_cons, List.prod_cons, List.map_cons, List.prod_cons, if_pos rfl, one_mul,
+    hhead, htail, hsym]
   change _ = _ * (ss.map H).prod
   ring
 
@@ -92,6 +91,17 @@ theorem actualRRResidueOtherGreenProduct_eq_unitFactor
         p ss (List.nodup_cons.mp hs).1, ih (List.nodup_cons.mp hs).2,
         actualRRUnitOrderedGreenFactor_cons, mul_inv_rev, inv_inv, mul_pow]
       ring
+
+private theorem actualRRResidueOtherGreenProduct_eq_finProd (l : List Pt) :
+    (∏ j : Fin l.length, ∏ k : Fin l.length,
+      if l.get k = l.get j then 1 else G (l.get k) (l.get j)) =
+      actualRRResidueOtherGreenProduct C σ hSmooth P A hConnected l := by
+  have hprod (f : Pt → ℝ) : (∏ j : Fin l.length, f (l.get j)) = (l.map f).prod := by
+    rw [← List.prod_ofFn]
+    exact congrArg List.prod (List.ofFn_getElem_eq_map l f)
+  rw [actualRRResidueOtherGreenProduct, ← hprod]
+  refine Finset.prod_congr rfl (fun j _ => ?_)
+  exact hprod (fun r => if r = l.get j then 1 else G r (l.get j))
 
 variable [IsIntegral C.X]
   (hregular : ∀ y : C.X,
@@ -112,13 +122,11 @@ theorem actualRRHorizontalResidueGreenProduct_eq_unitFactor :
         (σ := σ) (hSmooth := hSmooth) (P := P) (A := A)
         (hConnected := hConnected) j)) =
       (actualRRUnitOrderedGreenFactor C σ hSmooth P A hConnected ss)⁻¹ ^ 2 := by
-  have hprod (f : Pt → ℝ) : (∏ j : Fin (ss).length, f ss[j.val]) = ((ss).map f).prod := by
-    rw [← List.prod_ofFn, List.ofFn_getElem_eq_map]
-  change (∏ j : Fin (ss).length, ∏ k : Fin (ss).length,
-    if ss[k.val] = ss[j.val] then 1 else G ss[k.val] ss[j.val]) = _
-  simp_rw [hprod]
-  change actualRRResidueOtherGreenProduct C σ hSmooth P A hConnected ss = _
-  exact actualRRResidueOtherGreenProduct_eq_unitFactor C σ hSmooth P A hConnected ss
-    ((resProdNodup%) C E σ)
+  have hdef := fun j => (resProdFibre% actualRRHorizontalAffine_otherOriginalGreenProduct.eq_1)
+    C p hdim hp σ hregular hSmooth P A hConnected j
+  rw [Finset.prod_congr rfl (fun j _ => hdef j)]
+  exact (actualRRResidueOtherGreenProduct_eq_finProd C σ hSmooth P A hConnected ss).trans
+    (actualRRResidueOtherGreenProduct_eq_unitFactor C σ hSmooth P A hConnected ss
+      ((resProdNodup%) C E σ))
 
 end ArithCoh.Faltings.RiemannRochConstruction

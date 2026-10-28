@@ -78,7 +78,7 @@ theorem actualRRHorizontalPrimeSection_logScale (hpq : p ≠ q) :
     hSmooth P A hConnected
   change ‖σ d‖ * QN = QU * ∏ j : J, a[j] at h
   have hd : ‖σ d‖ ≠ 0 := norm_ne_zero_iff.mpr
-    (map_ne_zero (actualRRHorizontalPrimeSectionDeterminant_ne_zero C hregular hdim p q hp hpq))
+    ((map_ne_zero σ).mpr (actualRRHorizontalPrimeSectionDeterminant_ne_zero C hregular hdim p q hp hpq))
   have hN : QN ≠ 0 := ne_of_gt (actualRRRestrictionCanonicalFrameNorm_pos
     C hregular hdim E σ hSmooth P A hConnected Dq)
   have hU : QU ≠ 0 := ne_of_gt (actualRRRestrictionUnitFrameNorm_pos C E σ)
@@ -115,28 +115,40 @@ local instance : IsIntegral (E).D := (sectionLogLines% actualRRPrimeClosure_isIn
 restriction line. Only the actual section fibre Green evaluation remains
 for the already-defined I04 off-diagonal kernel. -/
 theorem actualRRHorizontalPrimeSection_restriction_degree :
-    letI : Algebra K ℂ := σ.toAlgebra
-    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
-    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     (actualRRMetrizedHorizontalRestriction C hregular hdim hSmooth P A hConnected Dq p hp).arakelovDegree =
       actualRRDistinctPrimeFiniteIntersection C hdim p q hpq -
         ∑ w : InfinitePlace K, (w.mult : ℝ) *
           actualRRHorizontalPrimeSectionFibreLogSum C hregular hdim p q hp w.embedding
             hSmooth (P w) (A w) (hConnected w) := by
-  letI : Algebra K ℂ := σ.toAlgebra
-  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
-  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
-  have hf := actualRRHorizontalPrimeSection_finite_degree C hregular hdim p q hp hpq
-  have hs := Finset.sum_congr (s := Finset.univ) (t := Finset.univ) rfl (fun w _ =>
-    congrArg (fun x : ℝ => (w.mult : ℝ) * x)
-      (actualRRHorizontalPrimeSection_logScale C hregular hdim p q hp w.embedding
-        hSmooth (P w) (A w) (hConnected w) hpq))
-  simp only [mul_sub, Finset.sum_sub_distrib, InfinitePlace.norm_embedding_eq] at hs
-  change -Real.log (ActualBoundaryFlag.latticeNorm
-      (originalSupportedNormLineCanonicalLattice C E Nq hNq)) -
-      (∑ w : InfinitePlace K, (w.mult : ℝ) *
+  have hdeg : (actualRRMetrizedHorizontalRestriction C hregular hdim hSmooth P A hConnected
+      Dq p hp).arakelovDegree =
+      -Real.log (ActualBoundaryFlag.latticeNorm
+        (originalSupportedNormLineCanonicalLattice C E Nq hNq)) -
+      ∑ w : InfinitePlace K, (w.mult : ℝ) *
         actualRRRestrictionNormLogScale C E w.embedding hregular hdim hSmooth
-          (P w) (A w) (hConnected w) Dq 0) = _
+          (P w) (A w) (hConnected w) Dq 0 := rfl
+  have hf := actualRRHorizontalPrimeSection_finite_degree C hregular hdim p q hp hpq
+  have hw : ∀ w : InfinitePlace K,
+      actualRRRestrictionNormLogScale C E w.embedding hregular hdim hSmooth
+          (P w) (A w) (hConnected w) Dq 0 =
+        actualRRHorizontalPrimeSectionFibreLogSum C hregular hdim p q hp w.embedding
+            hSmooth (P w) (A w) (hConnected w) -
+          Real.log (w (actualRRHorizontalPrimeSectionDeterminant C hregular hdim p q hp hpq)) := by
+    intro w
+    rw [← InfinitePlace.norm_embedding_eq]
+    exact actualRRHorizontalPrimeSection_logScale C hregular hdim p q hp w.embedding
+      hSmooth (P w) (A w) (hConnected w) hpq
+  have hs : (∑ w : InfinitePlace K, (w.mult : ℝ) *
+        actualRRRestrictionNormLogScale C E w.embedding hregular hdim hSmooth
+          (P w) (A w) (hConnected w) Dq 0) =
+      (∑ w : InfinitePlace K, (w.mult : ℝ) *
+          actualRRHorizontalPrimeSectionFibreLogSum C hregular hdim p q hp w.embedding
+            hSmooth (P w) (A w) (hConnected w)) -
+        ∑ w : InfinitePlace K, (w.mult : ℝ) *
+          Real.log (w (actualRRHorizontalPrimeSectionDeterminant C hregular hdim p q hp hpq)) := by
+    rw [← Finset.sum_sub_distrib]
+    exact Finset.sum_congr rfl fun w _ => by rw [hw w, mul_sub]
+  rw [hdeg]
   linarith only [hf, hs]
 end AllPlaces
 end ArithCoh.Faltings.RiemannRochConstruction
