@@ -66,8 +66,19 @@ Spectral input for this section:
   spherical harmonics H_n are eigenfunctions with eigenvalue n(n+1); dim H_n = 2n+1; their span is
   dense in C(S²) and in L²(S²); and they are orthogonal across degrees. The existing sphere zeta is
   the spectral zeta of these eigenspaces (`sphereSpectralZeta_eq_spectral`).
-- Still open: excluding other eigenvalues (symmetry of Δ_S), the stereographic identification
-  with Δ_O on P¹, and the spin spectrum.
+- `ForwardSphereSpectrumComplete`: Δ_S is symmetric. Every C² eigenfunction lies in some H_n, so
+  the spectrum is exactly {n(n+1)} (`sphere_spectrum_eq`, `sphere_eigenspace_eq`).
+- `ForwardSphereStereographic`: under inverse stereographic projection the round metric is
+  µ_ah = 4|dz|²/(1+|z|²)². The Laplacian of µ_d = e^d µ_ah has eigenvalues e^{−d} n(n+1)
+  (`p1Laplacian_harmonic`). This covers the paper's µ_ah, µ_ca and µ_Ar (`roundDensity_metrics`) and
+  their volumes.
+- `ForwardSphereSpinSpectrum`: the model spin operator K = σ·L + 1 on ℂ²-valued spherical harmonics
+  has K² eigenvalues (k+1)² with multiplicity 2(k+1). This matches the spin tables
+  (`dirac_spectral_table`, `spinor_spectral_table`).
+- Still open:
+  - eigenfunctions that are only L² (elliptic regularity);
+  - the identification of K with the spin-connection Dirac operator of the round S²;
+  - the identification of its chiral square with the d-Laplacian on O(−1).
 - Consistency check: both give ζ(0) = (1−g)/3 + d/2 − h⁰ (−2/3 and −1/6).
 
 ## Section 7: Faltings and Quillen metrics
