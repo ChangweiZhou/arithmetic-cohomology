@@ -18,7 +18,7 @@ The paper's own proofs cite external results; those appear under "Cited inputs".
 | Item | Status | Lean / notes |
 |---|---|---|
 | (0.5)–(0.7) spectral zeta, det*, Quillen norm | Proved for the flat torus, P¹ and the spin covers | heat-zeta and determinant modules; no general compact-surface construction yet |
-| Prop 1.1 (Polyakov) | Open (cited: Seeley, ABMNV/BK/F1) | Exact on P¹ and the torus under constant rescaling (Lemma 6.2) |
+| Prop 1.1 (Polyakov) | j = 0 proved from Seeley's theorem (inputs: integrated Duhamel identity, Seeley's coefficient (1/12π)∫φK) | `Polyakov.proposition_1_1`, `logDet_variation`, Mellin step `derivValue_neg_t_deriv`. Exact on P¹ and the torus under constant rescaling (Lemma 6.2) |
 | Thm 1.2 | Proof formalized from cited inputs; g = 1 proved unconditionally | `theorem_1_2` (`ForwardJorgensonTheorem12`): inputs are Moret-Bailly Thm 2.9 (1.7), Faltings (1.8)–(1.10), Serre duality (1.12) and Deligne's factor. The printed (1.13) needs bracket exponent −1/2. g = 1: `theorem_8_2` |
 | Def 1.3, a(0) | Proved | `deligneA0Jorgenson`, metric-independent |
 

@@ -1,0 +1,54 @@
+{
+  "scope": "Jorgenson Proposition 1.1 (Polyakov, j = 0) from Seeley's theorem: the Mellin integration-by-parts step (the zeta'(0) finite-part value of -t V'(t) is v0 - V_inf), the log-det variation along mu_u = e^{u phi} mu_0 from the integrated Duhamel identity, and the structure-constant formula c1 - c0 = -(1/12pi)(int phi K0 + 1/4 int phi Delta0 phi).",
+  "open_inputs": "Duhamel's variation formula for e^{-u phi} Delta_0 and Seeley's local constant coefficient (1/12pi) int phi K dmu on an actual surface",
+  "source_pin": {
+    "base_commit": "31ac030ebabf7d22bdc8caa94de4b0e0a58070da",
+    "files": {
+      "RequestProject/Jorgenson/ForwardJorgensonPolyakov.lean": "0991e60108f42d47634ffed231ea4978c8051d41007c71f5db4191b8cb9dfc06",
+      "Verification/JorgensonPolyakovAudit.lean": "2d59d6c2577c48ee4dc9cb86748f842561205943ebc36f50ab78635ac8f47d57"
+    }
+  },
+  "configs": {
+    "lakefile.toml": "b1481968ce2912f2b85288fc18aa05fb22750e4083f9e03f49f59a8814ba268a",
+    "lake-manifest.json": "116c6ef00aa899fb38c08c5e4c92c0e434d0e7f9d574fcb5d4d42cc90ffb07cb",
+    "lean-toolchain": "db7bb24b756d745bbde83fe92718b51bd3625dae3701ba0f598d0eedcd3f3028"
+  },
+  "toolchain": "leanprover/lean4:v4.28.0",
+  "mathlib_provenance": "Mathlib v4.28.0 built from source in this environment; no cache.",
+  "limits": {
+    "seconds": 180,
+    "virtual_memory_mib": 6500,
+    "threads": 1,
+    "heartbeats": "default (no increase)"
+  },
+  "terminal_records": [
+    {
+      "name": "build-ForwardJorgensonPolyakov",
+      "command": "lake --no-cache -v build +RequestProject.Jorgenson.ForwardJorgensonPolyakov:leanArts",
+      "exit_code": 0,
+      "log_sha256": "25b08f9b6c0d205f31a6e3e48a293040ed5930177de6b505b56715c3bf8f0e4c"
+    },
+    {
+      "name": "audit",
+      "command": "lake env lean -j1 --setup verification/jorgenson-polyakov-20261027/setup.json Verification/JorgensonPolyakovAudit.lean",
+      "exit_code": 0,
+      "log_sha256": "b5076434b6d51c6e2f74b5e70b3f1c55e511f443e60a90da22e692e1eb20ca1b"
+    }
+  ],
+  "axiom_gate": {
+    "gate": "listed_axiom_receipts",
+    "expected_count": 4,
+    "observed_count": 4,
+    "missing": {},
+    "unexpected": {},
+    "violations": [],
+    "lean_errors": false,
+    "passed": true,
+    "scope": "Only declarations explicitly listed in the audit source."
+  },
+  "source_gate": {
+    "command": "python3 scripts/check_source.py",
+    "exit_code": 0
+  },
+  "passed": true
+}
