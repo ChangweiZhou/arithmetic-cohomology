@@ -1,0 +1,51 @@
+# Receipt (targeted: the listed modules' oleans were deleted and rebuilt; imports are covered by earlier receipts)
+date_utc: 2026-10-28T06:46:48Z
+git_head_before_commit: 9f1d12d7656da40ce006d48cd2337cfd7e007772
+lean: Lean (version 4.28.0, x86_64-unknown-linux-gnu, commit 7e01a1bf5c70fc6167d49c345d3bf80596e9a79b, Release)
+lake: Lake version 5.0.0-src+7e01a1b (Lean version 4.28.0)
+mathlib checkout HEAD: 8f9d9cff6bd728b17a24e163c9402775d9e6a365
+
+## sha256 of checked sources
+9bbe138db33a43044636ccd8855df8c5a42047e790f3060b96001e9287d72d95  RequestProject/Deligne/SerreData.lean
+6787ca737f631961177829f69fc9e41a235c0c5eddd68aa966225b1b56aad73f  Verification/DeligneD4b2cAudit.lean
+
+## command 1: lake build RequestProject.Deligne.SerreData
+⚠ [2312/2421] Replayed RequestProject.Deligne.DetExact
+⚠ [2313/2421] Replayed RequestProject.Deligne.DetCompat
+⚠ [2371/2421] Replayed RequestProject.Deligne.LineInvertible
+⚠ [2373/2421] Replayed RequestProject.Deligne.TwoTermComp
+⚠ [2374/2421] Replayed RequestProject.Deligne.TwoTermModel
+⚠ [2375/2421] Replayed RequestProject.Deligne.TwoTermBaseChange
+⚠ [2768/2826] Replayed RequestProject.Deligne.HermitianCompare
+⚠ [2770/2826] Replayed RequestProject.Deligne.Norm
+⚠ [2773/2826] Replayed RequestProject.Deligne.LocSign
+⚠ [2774/2826] Replayed RequestProject.Deligne.GradedLine
+⚠ [2775/2826] Replayed RequestProject.Deligne.DetFunctor
+⚠ [2776/2826] Replayed RequestProject.Deligne.ComplexSES
+⚠ [2783/2826] Replayed RequestProject.Deligne.CohModel
+⚠ [2786/2826] Replayed RequestProject.Deligne.UniversalModel
+⚠ [2787/2826] Replayed RequestProject.Deligne.TwoChart
+⚠ [2788/2826] Replayed RequestProject.Deligne.DualComplex
+⚠ [2789/2826] Replayed RequestProject.Deligne.TwoChartDuality
+⚠ [2825/2826] Replayed RequestProject.Deligne.NormVirtual
+⚠ [8060/8061] Replayed RequestProject.Deligne.P1Duality
+⚠ [8061/8061] Built RequestProject.Deligne.SerreData (20s)
+Build completed successfully (8061 jobs).
+exit_code: 0
+
+## command 2: lake env lean Verification/DeligneD4b2cAudit.lean
+'ArithCoh.Deligne.IsQIso.prod' depends on axioms: [propext, Quot.sound]
+'ArithCoh.Deligne.SerreData.det' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.SerreData.cech2_prod' depends on axioms: [propext, Quot.sound]
+'ArithCoh.Deligne.SerreData.sum_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.SerreData.sum_duality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.SerreData.sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.SerreData.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.SerreData.p1Data' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.SerreData.splitData' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.SerreData.splitSerreDet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.SerreData.weierstrassData' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit_code: 0
+
+## source scan: grep -nwE sorry|admit|axiom|unsafe|implemented_by|native_decide (lines containing #print axioms removed)
+(no matches)

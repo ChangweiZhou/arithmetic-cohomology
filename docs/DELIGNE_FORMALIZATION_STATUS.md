@@ -621,3 +621,43 @@ included.
   - General two-chart curves finite and locally free over `ℙ¹_R`, including `ℙ¹` duality with
     vector-bundle coefficients.
   - VAR2 (7.5.1)/(7.6).
+
+## D4b-2c details (2026-10-28): Serre duality data, split bundles on `ℙ¹_R`, transfer
+
+`Deligne/SerreData.lean`, over any commutative ring.
+
+- **`SerreData R`** bundles a full Čech-form Serre duality situation:
+  - two-chart data of `L` and `L' = ω ⊗ L^∨`;
+  - a residue pairing satisfying the residue theorem on the cover;
+  - perfect models of both Čech complexes, with constant ranks;
+  - `IsSerreDuality`.
+
+  `SerreData.det` is `det Rf_* L' ≅ det Rf_* L`.
+- `IsQIso.prod`: products of quasi-isomorphisms are quasi-isomorphisms.
+- **`SerreData.sum`** (`sum_model`, `sum_duality`): Serre duality for direct sums `L₁ ⊕ L₂`. The
+  proof transports along shuffles and `Module.dualProdDualEquivDual`.
+- **`p1Data n`** packages `O(n)` on `ℙ¹_R` from D4b-2.
+- **`splitData n l`**: the split vector bundle `E = O(n) ⊕ ⨁_{m ∈ l} O(m)`, with
+  `E^∨ ⊗ ω = ⊕ O(−m−2)`. This is `ℙ¹` Serre duality with vector-bundle coefficients for split
+  bundles.
+- `splitSerreDet`: `det Rf_*(E^∨ ⊗ ω) ≅ det Rf_* E` for split `E`.
+- **`SerreData.transfer`**: Serre duality transfers along isomorphisms of two-chart data (charts
+  and overlap) that are compatible with the restriction maps and with the pairing.
+  - For a two-chart curve `π : X → ℙ¹_R`, finite over `ℙ¹`, with chart rings over `R[x]`, `R[y]`
+    and `R[x^±]`, the Čech data of `L` on `X` are those of `π_* L` on `ℙ¹`.
+  - The residue pairing of `X` is `Res ∘ Tr`, with `ω_X = Hom(π_* 𝒪_X, ω_{ℙ¹})`.
+  - So when `π_* L` splits in chart frames and the dual data match, `transfer` from `splitData`
+    gives Serre duality for `L` on `X`, with the model transported.
+- `weierstrassData`: the Weierstrass family `(𝒪, ω)` (D4b-2b), packaged as `SerreData`.
+- **Not covered.**
+  - Vector bundles on `ℙ¹_R` that do not split in chart frames, which can occur over a general
+    base.
+  - A route was considered through truncations by pole order. The truncated Čech complexes of
+    `E` and `E^∨ ⊗ ω` are exact duals under the residue pairing, but proving the truncations are
+    quasi-isomorphic to the full complexes for an arbitrary transition matrix was not done.
+  - Formalizing the finite cover `X → ℙ¹` itself, with the trace computation for a specific
+    curve such as the Weierstrass `y`-projection. Here it enters only through the hypotheses of
+    `transfer`.
+- **Receipt.** `verification/universal_weierstrass/RECEIPT_2026-10-28_D4b2c_serredata.txt`: 11
+  reports, 9 `[propext, Classical.choice, Quot.sound]` and 2 `[propext, Quot.sound]`; the source
+  scan is clean.

@@ -5,6 +5,22 @@ Updated 2026-10-28 for `codex/mumford-branch` (newest entry first; the 2026-10-1
 This page is the branch's current navigation and proof-boundary summary;
 dated reports remain historical evidence.
 
+## October 28 (Deligne D4b-2c): Serre duality data; split bundles on `ℙ¹_R`; transfer (checked)
+
+Receipt `verification/universal_weierstrass/RECEIPT_2026-10-28_D4b2c_serredata.txt` (11 reports, standard or fewer).
+`Deligne/SerreData.lean`:
+- bundled Serre duality data with `det Rf_* L' ≅ det Rf_* L`;
+- direct sums;
+- `O(n)` and split bundles `⊕ O(nᵢ)` on `ℙ¹_R`;
+- transfer along isomorphisms of two-chart data, which covers curves finite over `ℙ¹` with
+  split pushforward;
+- the Weierstrass data.
+
+Open:
+- non-split bundles on `ℙ¹_R`;
+- explicit finite-cover instances;
+- VAR2.
+
 ## October 28 (Deligne D4b-2b): Weierstrass Serre duality (checked)
 
 Receipt `verification/universal_weierstrass/RECEIPT_2026-10-28_D4b2b_weierstrass.txt` (8 reports, standard or fewer).
