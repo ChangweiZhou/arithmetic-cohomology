@@ -1,18 +1,23 @@
-import FaltingsRRActualCanonicalResidueFrame
+import FaltingsRRActualCanonicalResidueEvaluation
 import FaltingsRRActualAdjunctionUnitCoordinates
 import FaltingsRRActualUnitOrderedGreenFactor
 import FaltingsRRActualRestrictionGreenFrame
 import FaltingsPrimeHorizontalOrderedKernel
 
-/-! THE CUT POINT OF THE FIRST MILESTONE.
+/-! THE OPEN SCALAR HALF OF THE ARCHIMEDEAN ADJUNCTION (NOT YET PROVED).
 
 `actualRRAdjunctionCanonicalScalar_metric` (the archimedean half of the
-metrized arithmetic adjunction at the complex points of a horizontal prime) is
-left as the single named `sorry` of the Faltings–Riemann–Roch milestone. Its
-intended proof (kept below in a comment) goes through the archimedean Serre /
-residue-determinant cluster `FaltingsRRActualCanonicalResidueEvaluation` and
-`FaltingsRRActualAdjunctionComplexScalar`, whose drafts are not yet complete.
-The statement keeps its full hypotheses, including `hcanonical`. -/
+metrized arithmetic adjunction) is proved here from two halves:
+* the frame half `actualRRHorizontalCanonicalResidueFrameNorm_eq_residueDet`
+  (imported, FaltingsRRActualCanonicalResidueEvaluation), and
+* the scalar half `actualRRAdjunctionCanonicalScalar_residueDet`: the norm of
+  the integral adjunction scalar equals |det(residue evaluation matrix)| times
+  the unit restriction frame norm. Its real proof lives in the unbuilt
+  FaltingsRRActualAdjunctionComplexScalar cluster and needs the theorem
+  "Serre trace of the connecting map = sum of residues at the points of E_σ".
+  It is stated below with `sorry` UNTIL THAT CLUSTER IS PROVED; then this
+  local statement is deleted and FaltingsRRActualAdjunctionComplexScalar is
+  imported instead. Faltings-Riemann-Roch is NOT proved while this sorry stands. -/
 noncomputable section
 set_option quotPrecheck false
 set_option autoImplicit false
@@ -93,6 +98,15 @@ local notation "e" => actualRRSupportFramePointIndex C₀ E w.embedding S hS
   (fun j => c[j]) (fun j => a[j]) (fun j => ha[j])
 
 
+/-- OPEN (scalar half, see the module header): to be replaced by the proved
+theorem of the same name in FaltingsRRActualAdjunctionComplexScalar. -/
+theorem actualRRAdjunctionCanonicalScalar_residueDet :
+    ‖w.embedding (originalAdjunctionCanonicalScalar C E (locallyRankOne_unit C.X))‖ =
+      ‖(actualRRHorizontalCanonicalResidueEvaluationMatrix C hregular hdim hSmooth
+        P A hConnected omega_rel eOmega hcanonical w p hp).det‖ *
+      actualRRRestrictionUnitFrameNorm C₀ E w.embedding := by
+  sorry
+
 include hcanonical in
 /-- Actual determinant-level adjunction metric identity. The input is the
 chosen genuine canonical Arakelov object, not an adjunction norm assumption. -/
@@ -103,12 +117,10 @@ theorem actualRRAdjunctionCanonicalScalar_metric :
       actualRRHorizontalCanonicalResidueFrameNorm C hregular hdim hSmooth
         w (P w) (A w) (hConnected w) p hp omega_rel eOmega *
       actualRRRestrictionUnitFrameNorm C₀ E w.embedding := by
-  -- Intended proof, via the archimedean residue-determinant cluster:
-  --   rw [actualRRAdjunctionCanonicalScalar_residueDet C hregular hdim hSmooth
-  --     P A hConnected omega_rel eOmega hcanonical w p hp,
-  --     actualRRHorizontalCanonicalResidueFrameNorm_eq_residueDet C hregular hdim hSmooth
-  --       P A hConnected omega_rel eOmega hcanonical w p hp]
-  --   ring
-  sorry
+  rw [actualRRAdjunctionCanonicalScalar_residueDet C hregular hdim hSmooth
+    P A hConnected omega_rel eOmega hcanonical w p hp,
+    actualRRHorizontalCanonicalResidueFrameNorm_eq_residueDet C hregular hdim hSmooth
+      P A hConnected omega_rel eOmega hcanonical w p hp]
+  ring
 
 end ArithCoh.Faltings.RiemannRochConstruction
