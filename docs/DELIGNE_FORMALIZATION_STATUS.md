@@ -12,7 +12,7 @@ Status values:
 - **Weierstrass**: proved only on the Weierstrass chart model, as a seed and regression test;
 - **open**: not yet done.
 
-## Generality summary (updated 2026-10-28, D3c-1)
+## Generality summary (updated 2026-10-28, D3c-2)
 
 This table separates what is proved **in general** from what is proved **only for specific
 curves**. Instances (`ℙ¹`, Weierstrass) serve as regression tests, not as the deliverable.
@@ -23,7 +23,7 @@ curves**. Instances (`ℙ¹`, Weierstrass) serve as regression tests, not as the
 | 1.1 | geometric input (flat Čech terms, finitely generated `Rf_*`) | projective flat curves over noetherian `R` with a two-open trivializing cover (`CurveCoherence`) | — | ≥ 3 opens; non-projective proper curves |
 | 4 | Picard categories, `det` as a determinant functor, `V(Vect)` | **general** | — | — |
 | 6 | `N_{A/R}`; `⟨𝒪(D), M⟩ = N_{D/S}(M|_D)` for `D` finite locally free; additivity; base change; **`⟨L, M⟩` for arbitrary line bundles** as `det Rf_*((L−𝒪)(M−𝒪))`, with symmetry | **general** (D3; D3b-1 `pairDet`, `pairDetComm`, for two-chart curves with chart-trivial bundles) | Weil reciprocity, symbols, symmetry sign: `ℙ¹_S` only | symbols / Weil reciprocity on general curves; bundles not trivial on the charts |
-| 7.1–7.4 | (7.1.1); `det` of short exact sequences of complexes; (7.2.1) for `𝒪(D)` on arbitrary perfect models; (7.2.1)/(7.3.1) in determinant form, `⟨𝒪(D), M⟩ ≅ N_D(M)` for arbitrary `M`; the cube (7.4.1) when a factor is `𝒪(E)`, i.e. biadditivity in each slot; `⟨M, 𝒪(D − E)⟩ ≅ N_D(M) N_E(M)^{-1}`; `D = D₀ + D₁` meeting both charts | **general** for two-chart curves (`ner`, `detSES`, `divisorDetOfModels`; D3b-1 `pairDetDivisor`, `pairDetAdd`, `pairDetAddLeft`, `pairDetDiff`, `pairDetTwoCharts`) | — ; **general divisors** meeting both charts (D3b-2 `GDiv`, `GDiv.step`, `pairDetGDiv`, `pairDetAddGen`); **general biadditivity** `⟨a⊗b, c⟩ ≅ ⟨a,c⟩⊗⟨b,c⟩` for all `a`, `b` and every `c` with a presentation `𝒪(D − E)` (`pairDetBiadd`) | the moving lemma for curves finite and locally free over `ℙ¹_R` (`P1Cover`): Serre vanishing `H¹(L_u(kE)) = 0` (`h1_twist_vanish`), the moving section with `s|_E = 1` **uniformly over `R`** (`exists_section`), and `div(s)`, `nE` as general divisor steps (`secDiv`, `sDiv`, `eDiv`) are **done** (D3c-1); still open: `Γ(D, ·)` finite projective of rank `deg D` (flatness), the restriction isomorphisms, and the assembled biadditivity (D3c-2) |
+| 7.1–7.4 | (7.1.1); `det` of short exact sequences of complexes; (7.2.1) for `𝒪(D)` on arbitrary perfect models; (7.2.1)/(7.3.1) in determinant form, `⟨𝒪(D), M⟩ ≅ N_D(M)` for arbitrary `M`; the cube (7.4.1) when a factor is `𝒪(E)`, i.e. biadditivity in each slot; `⟨M, 𝒪(D − E)⟩ ≅ N_D(M) N_E(M)^{-1}`; `D = D₀ + D₁` meeting both charts | **general** for two-chart curves (`ner`, `detSES`, `divisorDetOfModels`; D3b-1 `pairDetDivisor`, `pairDetAdd`, `pairDetAddLeft`, `pairDetDiff`, `pairDetTwoCharts`) | — ; **general divisors** meeting both charts (D3b-2 `GDiv`, `GDiv.step`, `pairDetGDiv`, `pairDetAddGen`); **general biadditivity** `⟨a⊗b, c⟩ ≅ ⟨a,c⟩⊗⟨b,c⟩` for all `a`, `b` and every `c` with a presentation `𝒪(D − E)` (`pairDetBiadd`) | **biadditivity of `⟨,⟩` for all chart-trivial line bundles** on curves finite and locally free over `ℙ¹_R`, connected base (`P1Cover.biadd`, D3c-2), via the moving lemma (D3c-1/D3c-2: Serre vanishing, the uniform section `s|_E = 1`, flatness of `Γ(D, ·)` after any base change); still open: curves not finite over `ℙ¹_R` in this form, bundles not trivial on the charts, disconnected bases (D4e-2) |
 | 7.5 (Serre duality) | Serre duality `C(ω ⊗ L^{-1}) ≃ C(L)^∨[−1]` and `det RΓ(ω ⊗ L^{-1}) ≅ det RΓ(L)` | **general** for two-chart data satisfying the lattice conditions (`isSerreDuality_of_lattice`), with the window models (`fp_finite_of_box`, `fp_hext`); **every** vector bundle on `ℙ¹_R` trivial on the two charts, split or not (`p1Bundle_isSerreDuality`, `p1BundleData`); transfer along chart isomorphisms (`SerreData.transfer`) | Weierstrass `𝒪`, `π^*𝒪(±m)` (via transfer from `ℙ¹`) | lattice conditions for general curves finite over `ℙ¹` (local trace duality); bundles not trivial on the charts |
 | 7.5.1 | `(det Rf_*(L − 𝒪))^{⊗2} ≅ ⟨L, L ⊗ ω^{-1}⟩` | **general** for any two-chart curve with Serre duality data and `L = 𝒪(D)`, `D` a relative effective divisor principal in a chart (`var2OfSerreData`, D4e-1); for two-chart curves finite and locally free over `ℙ¹_R` with `π_*𝒪`, `π_*L` trivial on the charts, connected base, Serre duality supplied by transfer (`var2OfP1Transfer`) | regression: `𝒪(d·[0])` on `ℙ¹_R` (`p1Var2`), `𝒪(3m·O)` on the Weierstrass family (`wVar2`, `wVar2General`) | `L` not of the form `𝒪(D)` with `D` principal in a chart; disconnected bases (D4e-2) |
 | 7.6 | `M(L ⊗ N) ≅ M(L) ⊗ M(N) ⊗ ⟨L, N⟩`, `M(L^{-1} ⊗ ω) ≅ M(L)`, and compatibility | determinant side, **general** (any `L`, `N`): `mDetMul` (with `⟨L,N⟩⊗⟨N,L⟩`), `mDetDual` (D4f-1); pairing side of (7.6.1) for `L = 𝒪(D)`, `N = 𝒪(E)`: `mPairMul` | — | pairing side of (7.6.2); commutativity of (7.5.1) with the two structures |
@@ -1154,4 +1154,62 @@ with chart rings `A₀`, `A₁`.
     the twisted inverse `x^{−k} h⁻¹` does not have uniformly in `k`.
 - **Receipt.** `verification/universal_weierstrass/RECEIPT_2026-10-28_D3c1_moving_section.txt`:
   19 reports, all `[propext, Classical.choice, Quot.sound]`; both commands exit 0; the source
+  scan is clean.
+
+## D3c-2 details (2026-10-28): the moving lemma, part 2; biadditivity for all line bundles
+
+`Deligne/MovingLemma.lean`, for D3c-1's curves finite and locally free over `ℙ¹_R`, over a
+connected base.
+
+- **Proved in general.**
+  - `flat_of_coker`: if `F` is flat and `φ ⊗ Q` is injective for every `Q`, then `F/φF` is flat.
+    This is a diagram chase on right-exact rows (Mathlib's `lTensor_exact`, `rTensor_exact`).
+  - **Regularity after any base change, uniformly over `R`.** No fibres or residue fields enter.
+    - `tensor_sep`: `Q ⊗ A₁` is `y`-adically separated, using `R`-linear truncations.
+    - `mT_one_add_y_injective`: `1 + y c` is regular on `Q ⊗ A₁`.
+    - `…01`: the same on `Q ⊗ A₀₁ = (Q ⊗ A₁)[1/y]` (`tensor_xpow`, with the retraction
+      `retr1`).
+    - `mT_ypow_injective`: `yⁿ` is regular on `Q ⊗ A₁`.
+  - **Flatness of the divisor modules.**
+    - `flat_quot_s0`: `A₀/s₀` is flat, because `ρ₀ s₀ = w ρ₁(1 + y c)` and `ρ₀` has the
+      retraction `retr0`.
+    - `flat_quot_ypow`: `A₁/yⁿ` is flat.
+  - **Finite presentation.**
+    - `hb_gen` generalizes D4d-1's `win_hb` to any window of bounded degree.
+    - `fp_fin_proj`: then the fibre-product models are finite projective.
+    - `secDiv_V_fp`: so `Γ(D, ·) = coker(P' → P)` is finitely presented.
+  - **The identifications** (`secV0`, `sDiv_hinj`, `secV1`):
+    - `Γ(D, L_v|_D) ≅ A₀/s₀`, since `D = div(s)` misses `E` (`A₁/s₁ ≅ A₀₁/s`);
+    - `Γ(nE, L_v|_{nE}) ≅ A₁/yⁿ`.
+
+    Hence (`eRank`, `dRank`) all these modules are finite projective of one constant rank,
+    for every bundle.
+  - **`biaddOfSection`, `biadd`**: `⟨L_a ⊗ L_b, L_t⟩ ≅ ⟨L_a, L_t⟩ ⊗ ⟨L_b, L_t⟩` for **all** units
+    `a`, `b`, `t`. It is D3b-2's `pairDetBiadd`, applied to the presentation
+    `L_t ≅ 𝒪(div s − nE)` built from twelve divisor steps.
+    - The restriction isomorphisms `mD`, `mE` are the chart-frame identifications
+      `Γ ≅ A₀/s₀` and `Γ ≅ A₁/yⁿ` (`sSwap`, `eSwap`), which hold for every bundle.
+    - With `pairDetComm` the other slot follows.
+- **Only in instances.** None new. `P1Cover.self` (D3c-1) is the regression instance; the
+  Weierstrass family as a `P1Cover` is next.
+- **Not claimed.**
+  - Bundles not trivial on the two charts.
+  - Disconnected bases: D4e-2. The connectedness is used only for the ranks of the models.
+  - Comparison of `mD`, `mE` with D3's frame-independent `normTensor`. Here they are the
+    chart-frame identifications.
+- **Reused vs new.**
+  - Reused:
+    - D3b-2: `GDiv`, `GDiv.m_ses`, `GDiv.hf`, `pairDetBiadd`;
+    - D3c-1: `P1Cover`, `secDiv`, `eDiv`, `sDiv`, `exists_section`, `exists_xpow_mul`,
+      `ρ1_injective`, `he1_pow`, `iI_injective`;
+    - D4d-1: `mem_box`, `box`, `mulVec_apply_ub`/`lb`, `fW_coeff_zero`, `bundleN`,
+      `exists_matrix_bound`, `hasRank_of_preconnected`;
+    - D4d-1 `LatticeDuality`: `fp_finite_of_box`, `fp_projective_of_box`;
+    - D4b-1: `fpEquiv`;
+    - D2: `extEquiv`;
+    - Mathlib: flatness criteria, `projective_of_finitePresentation`,
+      `finitePresentation_of_surjective`.
+  - New: the declarations in the audit.
+- **Receipt.** `verification/universal_weierstrass/RECEIPT_2026-10-28_D3c2_biadditivity.txt`:
+  17 reports, all `[propext, Classical.choice, Quot.sound]`; both commands exit 0; the source
   scan is clean.

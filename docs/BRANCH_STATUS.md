@@ -5,6 +5,16 @@ Updated 2026-10-28 for `codex/mumford-branch` (newest entry first; the 2026-10-1
 This page is the branch's current navigation and proof-boundary summary;
 dated reports remain historical evidence.
 
+## October 28 (Deligne D3c-2): biadditivity of `⟨,⟩` for all line bundles (checked)
+
+Receipt `verification/universal_weierstrass/RECEIPT_2026-10-28_D3c2_biadditivity.txt` (17 reports, standard).
+`Deligne/MovingLemma.lean`, for curves finite and locally free over `ℙ¹_R`, connected base:
+- `Γ(D, ·)` for `D = div(s)` and for `nE` is finite projective, by flatness after any base
+  change (uniform over `R`);
+- `⟨L_a ⊗ L_b, L_t⟩ ≅ ⟨L_a, L_t⟩ ⊗ ⟨L_b, L_t⟩` for all chart-trivial line bundles (`P1Cover.biadd`).
+
+Next: the Weierstrass family as a `P1Cover`; then (7.5.1)/(7.6) commutativity.
+
 ## October 28 (Deligne D3c-1): the moving lemma, part 1 (checked)
 
 Receipt `verification/universal_weierstrass/RECEIPT_2026-10-28_D3c1_moving_section.txt` (19 reports, standard).

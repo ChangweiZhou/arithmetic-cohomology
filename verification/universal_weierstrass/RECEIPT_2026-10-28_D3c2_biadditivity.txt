@@ -1,0 +1,63 @@
+# Receipt (targeted: the listed modules' oleans were deleted and rebuilt; imports are covered by earlier receipts)
+date_utc: 2026-10-28T10:27:05Z
+git_head_before_commit: 6e794172bcb43fe4abee1777ea947d11cae7843b
+lean: Lean (version 4.28.0, x86_64-unknown-linux-gnu, commit 7e01a1bf5c70fc6167d49c345d3bf80596e9a79b, Release)
+lake: Lake version 5.0.0-src+7e01a1b (Lean version 4.28.0)
+mathlib checkout HEAD: 8f9d9cff6bd728b17a24e163c9402775d9e6a365
+
+## sha256 of checked sources
+73e1544f960be365d20c0855c02597cf8e85ffc2cda700c78d099bb183edb4b5  RequestProject/Deligne/MovingLemma.lean
+7d49ca58e7ec5034e757f4a61d51567cb94e8c206c385ac6b1e2256f816a3618  Verification/DeligneD3c2Audit.lean
+
+## command 1: lake build RequestProject.Deligne.MovingLemma
+⚠ [2312/2495] Replayed RequestProject.Deligne.DetExact
+⚠ [2313/2495] Replayed RequestProject.Deligne.DetCompat
+⚠ [2371/2495] Replayed RequestProject.Deligne.LineInvertible
+⚠ [2373/2495] Replayed RequestProject.Deligne.TwoTermComp
+⚠ [2766/2890] Replayed RequestProject.Deligne.HermitianCompare
+⚠ [2767/2890] Replayed RequestProject.Deligne.TwoTermModel
+⚠ [2768/2890] Replayed RequestProject.Deligne.TwoTermBaseChange
+⚠ [2770/2890] Replayed RequestProject.Deligne.Norm
+⚠ [2774/2890] Replayed RequestProject.Deligne.LocSign
+⚠ [2775/2890] Replayed RequestProject.Deligne.GradedLine
+⚠ [2776/2890] Replayed RequestProject.Deligne.DetFunctor
+⚠ [2777/2890] Replayed RequestProject.Deligne.ComplexSES
+⚠ [2784/2890] Replayed RequestProject.Deligne.CohModel
+⚠ [2787/2890] Replayed RequestProject.Deligne.UniversalModel
+⚠ [2788/2890] Replayed RequestProject.Deligne.TwoChart
+⚠ [2789/2890] Replayed RequestProject.Deligne.DualComplex
+⚠ [2790/2890] Replayed RequestProject.Deligne.TwoChartDuality
+⚠ [2826/2890] Replayed RequestProject.Deligne.NormVirtual
+⚠ [8054/8071] Replayed RequestProject.Deligne.ProjectiveLine
+⚠ [8056/8071] Replayed RequestProject.Deligne.LatticeDuality
+⚠ [8063/8071] Replayed RequestProject.Deligne.P1Duality
+⚠ [8066/8071] Replayed RequestProject.Deligne.DetPairing
+⚠ [8068/8071] Replayed RequestProject.Deligne.SerreData
+⚠ [8069/8071] Replayed RequestProject.Deligne.P1Bundle
+⚠ [8070/8071] Replayed RequestProject.Deligne.P1Cover
+⚠ [8071/8071] Built RequestProject.Deligne.MovingLemma (34s)
+Build completed successfully (8071 jobs).
+exit_code: 0
+
+## command 2: lake env lean Verification/DeligneD3c2Audit.lean
+'ArithCoh.Deligne.flat_of_coker' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.hb_gen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.P1Cover.tensor_sep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.P1Cover.mT_one_add_y_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.P1Cover.mT_one_add_y_injective01' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.P1Cover.mT_ypow_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.P1Cover.fp_fin_proj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.P1Cover.secDiv_V_fp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.P1Cover.secV0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.P1Cover.secV1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.P1Cover.sDiv_hinj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.P1Cover.flat_quot_s0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.P1Cover.flat_quot_ypow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.P1Cover.eRank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.P1Cover.dRank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.P1Cover.biaddOfSection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.P1Cover.biadd' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit_code: 0
+
+## source scan: grep -nwE sorry|admit|axiom|unsafe|implemented_by|native_decide (lines containing #print axioms removed)
+(no matches)
