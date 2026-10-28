@@ -361,6 +361,7 @@ def IsCommonFrameLift (y : extendedAmbientModule C.toProjectiveFlatRelativeCurve
     (-1 : R) ^ i.val • exteriorPower.ιMulti R C.dimension
       (extendedAmbientBasis C.toProjectiveFlatRelativeCurve σ i F)
 
+set_option maxHeartbeats 1000000 in
 include hSmooth in
 /-- **Uniqueness of the frame value on the common receiver.** -/
 theorem commonFrameLift_unique
