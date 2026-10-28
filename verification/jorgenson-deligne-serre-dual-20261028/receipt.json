@@ -1,0 +1,28 @@
+{
+ "slug": "deligne-serre-dual",
+ "date": "20261028",
+ "base": "dbd76a4cd2ccba64d5055f8c62bb521ee65dc5ca",
+ "scope": "Analytic Serre duality on X_sigma: metric independence of the analytic Serre pairing; dual data on L' = omegaAdj (x) L^-1 (area density A, metric (AH)^-1, gauge-fixed partition); isometry H0(K (x) L^-1) = H0(L'); conjugate-linear isometry H1(L) = conj H0(L') via harmonic alpha -> H conj alpha (constant 1 in dx dy normalization); the hH1 input of the BGS line anomaly; LineSerreDual from the remaining fields.",
+ "hypotheses": "DerivativeFrameAtlas for omegaAdj; det'_L = det'_L' for the conformal and line-metric families (spectral Hodge intertwining on L2 completions); partition independence of curvature, Laplacian and line-log integrals (Laplacian chain rule under holomorphic maps).",
+ "audit_command": "lake env lean Verification/DeligneSerreDualAudit.lean",
+ "sources": {
+  "RequestProject/Jorgenson/ForwardDeligneSerreDualAnomaly.lean": "41c6d12417a3159b1acdb6f617c92b873df453538a0a56aff95595c93dc0d3a0",
+  "RequestProject/Jorgenson/ForwardDeligneSerreDualExtension.lean": "783e5f794ec9bc31f604cdc87b6a9bea86fe77ec6afeeef7c5a2fb2e9c35c172",
+  "RequestProject/Jorgenson/ForwardDeligneSerreDualGram.lean": "e27382a80e48ed4b5af4899addb209feed3d88e641286c762c84ded4cf901f01",
+  "RequestProject/Jorgenson/ForwardDeligneSerreDualIsometry.lean": "edfdcce4554799c5458aee55b088cac0e6714b622abb9ffa1e33710c5a596b12",
+  "RequestProject/Jorgenson/ForwardDeligneSerreDualMetric.lean": "ee45fad5ddcd60416ccba57b2c0ce4c0de9664de900e2aa5df2be6191bf4c472",
+  "Verification/DeligneSerreDualAudit.lean": "25974a71f4405272065ab04dcaf4734e27c842f8c9e8ad6158c6dba2da2d690a"
+ },
+ "axiom_gate": {
+  "gate": "listed_axiom_receipts",
+  "expected_count": 22,
+  "observed_count": 22,
+  "missing": {},
+  "unexpected": {},
+  "violations": [],
+  "lean_errors": false,
+  "passed": true,
+  "scope": "Only declarations explicitly listed in the audit source."
+ },
+ "passed": true
+}
