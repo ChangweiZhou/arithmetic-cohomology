@@ -57,8 +57,13 @@ def pointFibreReadbackLinear :
     ((ΓC).map ((Scheme.Modules.pullbackComp (Spec.map ψ) hW.fromSpec).inv.app L)).hom ∘ₗ
     ((ΓC).map ((Scheme.Modules.pullbackCongr hx.symm).hom.app L)).hom
 
+theorem specC_map_apply {M N : (Spec (CommRingCat.of ℂ)).Modules} (f : M ⟶ N)
+    (v : (ΓC).obj M) : ((ΓC).map f).hom v = f.app ⊤ v := rfl
+
 theorem pointFibreReadback_eq_linear (v : GeometricComplexPointFibre L x) :
-    pointFibreReadback L W hW Q e ψ x hx v = pointFibreReadbackLinear L W hW Q e ψ x hx v := rfl
+    pointFibreReadback L W hW Q e ψ x hx v = pointFibreReadbackLinear L W hW Q e ψ x hx v := by
+  simp only [pointFibreReadbackLinear, LinearMap.comp_apply, specC_map_apply]
+  rfl
 
 /-- The point fibre readback is `ℂ`-linear. -/
 theorem pointFibreReadback_smul (c : ℂ) (v : GeometricComplexPointFibre L x) :
