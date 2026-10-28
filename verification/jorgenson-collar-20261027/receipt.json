@@ -1,0 +1,59 @@
+{
+  "scope": "Jorgenson Lemma 3.6: the hyperbolic collar model {|tau| < |z| < 1}, its curvature -1 conformal factor, the circle-length profile minimized at the core |z| = |tau|^{1/2}, and the core length l with l/2pi = 2pi/(-log|tau|^2); plus the ratio form used by Theorem 3.13 from Wolpert's metric comparison.",
+  "endpoint": {
+    "curvature_eq": "(log lambda)'' = lambda^2, i.e. K = -1",
+    "core_length": "l/2pi = 2pi/(-log tau^2)",
+    "lemma_3_6_ratio": "(2pi/(-log|tau|^2))/l -> 1/(2pi), given l / model core length -> 1",
+    "open_inputs": "Wolpert's comparison of the hyperbolic metric of X_tau with the collar model"
+  },
+  "source_pin": {
+    "base_commit": "7e59992b8c20c3f49b141b163f76512b2837c1f4",
+    "files": {
+      "RequestProject/Jorgenson/ForwardJorgensonCollar.lean": "da275b4568385203571cb426e4f64ed1fa2be0a472a0c02b2547ad4e46875a93",
+      "Verification/JorgensonCollarAudit.lean": "d1c1f0899113110928c79815af5d1d095da5f03c57b684ec9ae7d9ac4876f804"
+    }
+  },
+  "configs": {
+    "lakefile.toml": "b1481968ce2912f2b85288fc18aa05fb22750e4083f9e03f49f59a8814ba268a",
+    "lake-manifest.json": "116c6ef00aa899fb38c08c5e4c92c0e434d0e7f9d574fcb5d4d42cc90ffb07cb",
+    "lean-toolchain": "db7bb24b756d745bbde83fe92718b51bd3625dae3701ba0f598d0eedcd3f3028"
+  },
+  "toolchain": "leanprover/lean4:v4.28.0",
+  "mathlib_provenance": "Mathlib v4.28.0 built from source in this environment; no cache.",
+  "limits": {
+    "seconds": 180,
+    "virtual_memory_mib": 6500,
+    "threads": 1,
+    "heartbeats": "default (no increase)"
+  },
+  "terminal_records": [
+    {
+      "name": "build-ForwardJorgensonCollar",
+      "command": "lake --no-cache -v build +RequestProject.Jorgenson.ForwardJorgensonCollar:leanArts",
+      "exit_code": 0,
+      "log_sha256": "8db364afedf6a3f336645b874ff7ab3c7efda0c8ba7a342713661765e505defa"
+    },
+    {
+      "name": "audit",
+      "command": "lake env lean -j1 --setup verification/jorgenson-collar-20261027/setup.json Verification/JorgensonCollarAudit.lean",
+      "exit_code": 0,
+      "log_sha256": "c77691f5d5cbd718a0f330347dc1de11c855773d2ed79445e4767b2826afda79"
+    }
+  ],
+  "axiom_gate": {
+    "gate": "listed_axiom_receipts",
+    "expected_count": 4,
+    "observed_count": 4,
+    "missing": {},
+    "unexpected": {},
+    "violations": [],
+    "lean_errors": false,
+    "passed": true,
+    "scope": "Only declarations explicitly listed in the audit source."
+  },
+  "source_gate": {
+    "command": "python3 scripts/check_source.py",
+    "exit_code": 0
+  },
+  "passed": true
+}
