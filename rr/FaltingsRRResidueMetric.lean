@@ -44,32 +44,24 @@ variable {X : Scheme.{0}} (L : X.Modules) (W : X.Opens) (hW : IsAffineOpen W)
 
 local notation "ΓC" => moduleSpecΓFunctor (R := CommRingCat.of ℂ)
 
-/-- The point fibre readback as a composite of `ℂ`-linear maps. -/
-def pointFibreReadbackLinear :
-    GeometricComplexPointFibre L x →ₗ[ℂ] (ModuleCat.extendScalars ψ.hom).obj Q :=
-  (tilde.isoTop ((ModuleCat.extendScalars ψ.hom).obj Q)).inv.hom ∘ₗ
-    ((ΓC).map ((affineTildePullbackIso ψ).hom.app Q)).hom ∘ₗ
-    ((ΓC).map ((Scheme.Modules.pullback (Spec.map ψ)).map e.hom)).hom ∘ₗ
-    ((ΓC).map ((Scheme.Modules.pullback (Spec.map ψ)).map
-      ((Scheme.Modules.restrictFunctorComp hW.isoSpec.inv W.ι).hom.app L))).hom ∘ₗ
-    ((ΓC).map ((Scheme.Modules.pullback (Spec.map ψ)).map
-      ((Scheme.Modules.restrictFunctorIsoPullback hW.fromSpec).inv.app L))).hom ∘ₗ
-    ((ΓC).map ((Scheme.Modules.pullbackComp (Spec.map ψ) hW.fromSpec).inv.app L)).hom ∘ₗ
-    ((ΓC).map ((Scheme.Modules.pullbackCongr hx.symm).hom.app L)).hom
-
-theorem specC_map_apply {M N : (Spec (CommRingCat.of ℂ)).Modules} (f : M ⟶ N)
-    (v : (ΓC).obj M) : ((ΓC).map f).hom v = f.app ⊤ v := rfl
-
-theorem pointFibreReadback_eq_linear (v : GeometricComplexPointFibre L x) :
-    pointFibreReadback L W hW Q e ψ x hx v = pointFibreReadbackLinear L W hW Q e ψ x hx v := by
-  simp only [pointFibreReadbackLinear, LinearMap.comp_apply, specC_map_apply]
-  rfl
+theorem readback_shape {M₀ M₁ M₂ M₃ M₄ M₅ M₆ : (Spec (CommRingCat.of ℂ)).Modules}
+    {N : ModuleCat.{0} ℂ}
+    (f₁ : M₀ ⟶ M₁) (f₂ : M₁ ⟶ M₂) (f₃ : M₂ ⟶ M₃) (f₄ : M₃ ⟶ M₄) (f₅ : M₄ ⟶ M₅) (f₆ : M₅ ⟶ M₆)
+    (T : N ≅ (ΓC).obj M₆) (c : ℂ) (v : (ΓC).obj M₀) :
+    T.inv (f₆.app ⊤ (f₅.app ⊤ (f₄.app ⊤ (f₃.app ⊤ (f₂.app ⊤ (f₁.app ⊤ (c • v : (ΓC).obj M₀))))))) =
+      c • T.inv (f₆.app ⊤ (f₅.app ⊤ (f₄.app ⊤ (f₃.app ⊤ (f₂.app ⊤ (f₁.app ⊤ v)))))) := by
+  show (T.inv.hom ∘ₗ ((ΓC).map f₆).hom ∘ₗ ((ΓC).map f₅).hom ∘ₗ ((ΓC).map f₄).hom ∘ₗ
+      ((ΓC).map f₃).hom ∘ₗ ((ΓC).map f₂).hom ∘ₗ ((ΓC).map f₁).hom) (c • v) =
+    c • (T.inv.hom ∘ₗ ((ΓC).map f₆).hom ∘ₗ ((ΓC).map f₅).hom ∘ₗ ((ΓC).map f₄).hom ∘ₗ
+      ((ΓC).map f₃).hom ∘ₗ ((ΓC).map f₂).hom ∘ₗ ((ΓC).map f₁).hom) v
+  exact LinearMap.map_smul _ c v
 
 /-- The point fibre readback is `ℂ`-linear. -/
 theorem pointFibreReadback_smul (c : ℂ) (v : GeometricComplexPointFibre L x) :
     pointFibreReadback L W hW Q e ψ x hx (c • v) =
       c • pointFibreReadback L W hW Q e ψ x hx v := by
-  rw [pointFibreReadback_eq_linear, pointFibreReadback_eq_linear, map_smul]
+  unfold pointFibreReadback
+  exact readback_shape _ _ _ _ _ _ _ c v
 
 theorem pointFibreReadback_zero :
     pointFibreReadback L W hW Q e ψ x hx 0 = 0 := by
