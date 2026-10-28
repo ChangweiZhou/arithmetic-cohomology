@@ -639,3 +639,32 @@ pass, and nineteen prior source/config-pinned dependency receipts match in
 The updated assignment has been read: **D3 is now Claude-owned** (`ModelHeat/*.lean`). The Claude
 spectral/zeta port on plumbing fibers is available and should be reused for D4-D5. Codex retains
 D1b, D2, D4, D5 and D6; their remaining endpoints are not claimed complete by this normalization batch.
+
+## Arbitrary annular coefficient: actual regular sewing decomposition
+
+`ComplexAnnulusGeometry` proves the actual open/closed annular neighborhood and boundary-circle
+facts. `AnnularCauchyFormula` derives the two-boundary Cauchy formula from the holomorphic removable
+difference quotient and the annular Cauchy-Goursat theorem. `CircleKernelHolomorphy` proves that
+actual contour integration preserves holomorphic parameter dependence from joint scalar continuity
+and scalar holomorphy, using the existing compact pole-circle Banach construction.
+
+`AnnularRegularParts` explicitly constructs the positive outer disk function, reflected inner disk
+function and residue by actual circle integrals of an arbitrary coefficient. Both regular functions
+are proved holomorphic on their full disks, including their centers. `AnnularSewingDecomposition`
+proves the exact identity
+`f(z) = c/z + a(z) - τ/z² * b(τ/z)` throughout the annulus. Its `unit_neck_decomposition` specializes
+to the actual plumbing radii, giving both regular functions on the unit disk. No Laurent expansion
+or sewing representation is an input.
+
+The hypothesis is holomorphy on the **closed** annulus. Applying it to an arbitrary global plumbing
+form still requires extending its neck coefficient through the boundary circles using the actual
+exterior charts. Reduction to fixed-base differential data, deriving the coefficient sewing equation
+for an arbitrary global form, and spanning remain open. This batch does not close D1b or establish
+numerical genus, homological symplectic marking or a genuine period matrix/`OneNodePeriods`.
+D2, D4, D5 and D6 remain open; D3 remains Claude-owned.
+
+All five new modules freshly compiled sequentially, all 30 declaration axiom checks and the source
+gate passed, and twenty prior source/config-pinned dependency receipts match in
+`verification/jorgenson-degeneration-annular-decomposition-20261028/receipt.json` and
+`Verification/JorgensonDegenerationAnnularDecompositionAudit.lean`. Default compiler heartbeats
+and one compiler at a time were retained.

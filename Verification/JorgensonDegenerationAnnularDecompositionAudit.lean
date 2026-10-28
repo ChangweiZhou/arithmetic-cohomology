@@ -1,0 +1,36 @@
+import RequestProject.Jorgenson.Degeneration.ComplexAnnulusGeometry
+import RequestProject.Jorgenson.Degeneration.AnnularCauchyFormula
+import RequestProject.Jorgenson.Degeneration.CircleKernelHolomorphy
+import RequestProject.Jorgenson.Degeneration.AnnularRegularParts
+import RequestProject.Jorgenson.Degeneration.AnnularSewingDecomposition
+
+#print axioms ArithCoh.Jorgenson.Degeneration.ComplexAnnulus.closedAnnulus
+#print axioms ArithCoh.Jorgenson.Degeneration.ComplexAnnulus.openAnnulus
+#print axioms ArithCoh.Jorgenson.Degeneration.ComplexAnnulus.mem_closedAnnulus
+#print axioms ArithCoh.Jorgenson.Degeneration.ComplexAnnulus.mem_openAnnulus
+#print axioms ArithCoh.Jorgenson.Degeneration.ComplexAnnulus.openAnnulus_isOpen
+#print axioms ArithCoh.Jorgenson.Degeneration.ComplexAnnulus.open_subset_closed
+#print axioms ArithCoh.Jorgenson.Degeneration.ComplexAnnulus.closedAnnulus_mem_nhds
+#print axioms ArithCoh.Jorgenson.Degeneration.ComplexAnnulus.sphere_subset_closedAnnulus
+#print axioms ArithCoh.Jorgenson.Degeneration.ComplexAnnulus.ne_of_inner_sphere
+#print axioms ArithCoh.Jorgenson.Degeneration.ComplexAnnulus.ne_of_outer_sphere
+#print axioms ArithCoh.Jorgenson.Degeneration.ComplexAnnulus.reciprocal_integral_zero
+#print axioms ArithCoh.Jorgenson.Degeneration.ComplexAnnulus.cauchy_boundary_difference
+#print axioms ArithCoh.Jorgenson.Degeneration.ComplexAnnulus.cauchy_normalized_boundary_difference
+#print axioms ArithCoh.Jorgenson.Degeneration.Fay.circleDerivative
+#print axioms ArithCoh.Jorgenson.Degeneration.Fay.circleDerivative_apply
+#print axioms ArithCoh.Jorgenson.Degeneration.Fay.circleIntegral_eq_weighted
+#print axioms ArithCoh.Jorgenson.Degeneration.Fay.circleIntegral_holomorphic
+#print axioms ArithCoh.Jorgenson.Degeneration.ComplexAnnulus.positivePart
+#print axioms ArithCoh.Jorgenson.Degeneration.ComplexAnnulus.reflectedPart
+#print axioms ArithCoh.Jorgenson.Degeneration.ComplexAnnulus.residue
+#print axioms ArithCoh.Jorgenson.Degeneration.ComplexAnnulus.positivePart_holomorphic
+#print axioms ArithCoh.Jorgenson.Degeneration.ComplexAnnulus.circle_ne_zero
+#print axioms ArithCoh.Jorgenson.Degeneration.ComplexAnnulus.reflected_denominator_ne
+#print axioms ArithCoh.Jorgenson.Degeneration.ComplexAnnulus.reflectedKernel_continuousOn
+#print axioms ArithCoh.Jorgenson.Degeneration.ComplexAnnulus.reflectedPart_holomorphic
+#print axioms ArithCoh.Jorgenson.Degeneration.ComplexAnnulus.reflected_argument_mem
+#print axioms ArithCoh.Jorgenson.Degeneration.ComplexAnnulus.inner_contour_identity
+#print axioms ArithCoh.Jorgenson.Degeneration.ComplexAnnulus.sewing_decomposition
+#print axioms ArithCoh.Jorgenson.Degeneration.ComplexAnnulus.exists_regular_decomposition
+#print axioms ArithCoh.Jorgenson.Degeneration.ComplexAnnulus.unit_neck_decomposition

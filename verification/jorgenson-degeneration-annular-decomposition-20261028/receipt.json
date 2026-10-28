@@ -1,0 +1,280 @@
+{
+  "scope": "Actual complex annulus geometry; annular Cauchy formula derived from the removable difference quotient; holomorphic dependence of actual contour integrals from scalar holomorphy and joint continuity; actual outer positive and inner reflected regular disk functions, including holomorphy at their centers; exact residue-plus-two-disk sewing decomposition for an arbitrary holomorphic annular coefficient.",
+  "fixed_base_inputs": [
+    "No fixed surface kernel is needed. The input is an arbitrary coefficient differentiable on the actual closed annulus, with positive inner radius and a nonzero reflection parameter."
+  ],
+  "open_inputs": [
+    "Applying this decomposition to an arbitrary geometric global plumbing form, extending the coefficient through the neck boundary charts, reducing to fixed-base differential data, and deriving the sewing equation remain open.",
+    "This decomposition does not prove spanning, genus, symplectic marking, or OneNodePeriods.",
+    "D2, D4, D5 and D6 remain open; D3 is Claude-owned."
+  ],
+  "source_pin": {
+    "base_commit": "0e3a9c95920fe0b6d52217c1d3d4fd7349b569f2",
+    "files": {
+      "RequestProject/Jorgenson/Degeneration/ComplexAnnulusGeometry.lean": "7f1cecc05f2a26408cbc7e004e6a40a2c2a6408e8baa1869bbf77755e2523be2",
+      "RequestProject/Jorgenson/Degeneration/AnnularCauchyFormula.lean": "ccb7af222799d758c5772c16fd14122f6afe790e41106dacf20244244572f4cb",
+      "RequestProject/Jorgenson/Degeneration/CircleKernelHolomorphy.lean": "5f964b2bc4254215f20d909b636c0288c6dd408a85c602b53b4a19bf0cb16c2d",
+      "RequestProject/Jorgenson/Degeneration/AnnularRegularParts.lean": "a852c5eb75ba27248ec6ac715f312b4ee54e365e5e787c8308d42aa6c56f7f9c",
+      "RequestProject/Jorgenson/Degeneration/AnnularSewingDecomposition.lean": "01335f8217c61467f84ff72a3f38a066fa36178b224672dd4ece4fd92e09d24d",
+      "Verification/JorgensonDegenerationAnnularDecompositionAudit.lean": "94da6f38be5c3370fad59dbbfe68a7584f701fd2544dbc7a34a4e1c2daa1814b"
+    }
+  },
+  "configs": {
+    "lakefile.toml": "b1481968ce2912f2b85288fc18aa05fb22750e4083f9e03f49f59a8814ba268a",
+    "lake-manifest.json": "116c6ef00aa899fb38c08c5e4c92c0e434d0e7f9d574fcb5d4d42cc90ffb07cb",
+    "lean-toolchain": "db7bb24b756d745bbde83fe92718b51bd3625dae3701ba0f598d0eedcd3f3028"
+  },
+  "prior_local_dependency_receipts": [
+    {
+      "path": "verification/jorgenson-degeneration-cylinder-20261028/receipt.json",
+      "sha256": "5a11347359feda3c214974f1f9f1b16a6c3b02beabf9e929353c7c6ab2956ae9",
+      "source_config_hashes_match": true,
+      "passed": true
+    },
+    {
+      "path": "verification/jorgenson-degeneration-plumbing-topology-20261028/receipt.json",
+      "sha256": "1d92cbaeb18f460063fbad675bede446e7e6f3f1b0020f2442e3edb63a368858",
+      "source_config_hashes_match": true,
+      "passed": true
+    },
+    {
+      "path": "verification/jorgenson-degeneration-global-metric-20261028/receipt.json",
+      "sha256": "6a5266fb93968e3469a3d6d57cb0c345a9aa8d9862fb88beca126dcbcd514823",
+      "source_config_hashes_match": true,
+      "passed": true
+    },
+    {
+      "path": "verification/jorgenson-degeneration-connected-20261028/receipt.json",
+      "sha256": "d7020cffa43ae80abd3b27a16c3f4bf6a523e4f6333b88cdb64117992dfb2605",
+      "source_config_hashes_match": true,
+      "passed": true
+    },
+    {
+      "path": "verification/jorgenson-degeneration-total-family-20261028/receipt.json",
+      "sha256": "223361edda54509e61a4ab9d41546e7abe67ff99f6bfc66e576473b760ad2dbb",
+      "source_config_hashes_match": true,
+      "passed": true
+    },
+    {
+      "path": "verification/jorgenson-degeneration-holomorphic-total-20261028/receipt.json",
+      "sha256": "3a2ce8100fd7b554d3a40158d54b7f69343ffbfb6a6e6ae6aedaae1809516aad",
+      "source_config_hashes_match": true,
+      "passed": true
+    },
+    {
+      "path": "verification/jorgenson-degeneration-central-normalization-20261028/receipt.json",
+      "sha256": "7ba287a0703178bd5bf04fa574ad016b4e72d10375e1f13077a76f99e7da6e28",
+      "source_config_hashes_match": true,
+      "passed": true
+    },
+    {
+      "path": "verification/jorgenson-degeneration-proper-nodal-20261028/receipt.json",
+      "sha256": "d18899cc9ee6bb001263be1984efe6f481ae2a1b3c4b6e81260756f866e3e079",
+      "source_config_hashes_match": true,
+      "passed": true
+    },
+    {
+      "path": "verification/jorgenson-degeneration-local-sewing-periods-20261028/receipt.json",
+      "sha256": "7913460188a39edfbfc3c3c7985a9a028baf5c53db8b48ecd214aad80d1e2e3d",
+      "source_config_hashes_match": true,
+      "passed": true
+    },
+    {
+      "path": "verification/jorgenson-shared-surface-dependencies-20261028/receipt.json",
+      "sha256": "db1057de94300bf2d93a97733515cc4fafa18270a7a727ceccece0d21e06f4b3",
+      "source_config_hashes_match": true,
+      "passed": true
+    },
+    {
+      "path": "verification/jorgenson-degeneration-infinite-sewing-20261028/receipt.json",
+      "sha256": "36c590facb5193349aa115c22f9d0a4c0f936405da115f9554d6433e4728b278",
+      "source_config_hashes_match": true,
+      "passed": true
+    },
+    {
+      "path": "verification/jorgenson-degeneration-exterior-sewing-20261028/receipt.json",
+      "sha256": "eb49fc7f27b799eac7f88f14551d01e5dcc4f24e82429983eb880ef428d433e3",
+      "source_config_hashes_match": true,
+      "passed": true
+    },
+    {
+      "path": "verification/jorgenson-degeneration-global-differential-20261028/receipt.json",
+      "sha256": "7a8a6d3be10c5e0b01a235ce2a4083b2c271437346ae76f9c9fb494e8a4ffe03",
+      "source_config_hashes_match": true,
+      "passed": true
+    },
+    {
+      "path": "verification/jorgenson-degeneration-kernel-matching-20261028/receipt.json",
+      "sha256": "36ac5b43a2c3b2ec80d4fa412ec7e393d2f2518f2126af9fb6b05d77ce4d643a",
+      "source_config_hashes_match": true,
+      "passed": true
+    },
+    {
+      "path": "verification/jorgenson-degeneration-fixed-kernel-family-20261028/receipt.json",
+      "sha256": "3b3eaeb79f3f91c91e5e3a2b2326a828d49a7ef94f5b6589dfce0836831426c7",
+      "source_config_hashes_match": true,
+      "passed": true
+    },
+    {
+      "path": "verification/jorgenson-degeneration-neck-period-20261028/receipt.json",
+      "sha256": "18f8cfcf7bb804846e838c1630cb717c91ba1a9e3481f0ea17433209bc33b44e",
+      "source_config_hashes_match": true,
+      "passed": true
+    },
+    {
+      "path": "verification/jorgenson-degeneration-crossing-cycle-20261028/receipt.json",
+      "sha256": "a496e6caf78d1e55807d2164d72c8a7fdf87f70098272062d510aec91b6c488c",
+      "source_config_hashes_match": true,
+      "passed": true
+    },
+    {
+      "path": "verification/jorgenson-degeneration-actual-sequences-20261028/receipt.json",
+      "sha256": "f10a41430ed84c6a7411a447da36db0a0c4cba7dee72fa12790d8138b2f389be",
+      "source_config_hashes_match": true,
+      "passed": true
+    },
+    {
+      "path": "verification/jorgenson-degeneration-scalar-kernel-20261028/receipt.json",
+      "sha256": "09da1752049a0b158ba53ebd0f2e029baaa6fa8502b4fa177d038cc8a1b6b2c1",
+      "source_config_hashes_match": true,
+      "passed": true
+    },
+    {
+      "path": "verification/jorgenson-degeneration-normalized-forms-20261028/receipt.json",
+      "sha256": "04d6b5db37b9fb0d4b97a5a35a88410e51197cd9ff3c17beeaae9e99e72971e8",
+      "source_config_hashes_match": true,
+      "passed": true
+    }
+  ],
+  "toolchain": "leanprover/lean4:v4.28.0",
+  "mathlib_commit": "8f9d9cff6bd728b17a24e163c9402775d9e6a365",
+  "mathlib_provenance": "Existing local Mathlib v4.28.0 artifacts. New modules freshly compiled sequentially; prior project dependencies checked against twenty passing source/config-pinned receipts.",
+  "limits": {
+    "seconds_per_command": 180,
+    "threads_per_compiler": 1,
+    "heartbeats": "default (no increase)"
+  },
+  "audit_scope": "All explicit definitions, abbreviations and theorems in the five new modules. Generated projections and recursors are not separately enumerated.",
+  "terminal_records": [
+    {
+      "name": "build-ComplexAnnulusGeometry",
+      "argv": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "-o",
+        ".lake/build/lib/lean/RequestProject/Jorgenson/Degeneration/ComplexAnnulusGeometry.olean",
+        "RequestProject/Jorgenson/Degeneration/ComplexAnnulusGeometry.lean"
+      ],
+      "exit_code": 0,
+      "started_at_utc": "2026-10-28T21:03:03.485618+00:00",
+      "completed_at_utc": "2026-10-28T21:03:05.707110+00:00",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "build-AnnularCauchyFormula",
+      "argv": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "-o",
+        ".lake/build/lib/lean/RequestProject/Jorgenson/Degeneration/AnnularCauchyFormula.olean",
+        "RequestProject/Jorgenson/Degeneration/AnnularCauchyFormula.lean"
+      ],
+      "exit_code": 0,
+      "started_at_utc": "2026-10-28T21:03:05.707295+00:00",
+      "completed_at_utc": "2026-10-28T21:03:08.172710+00:00",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "build-CircleKernelHolomorphy",
+      "argv": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "-o",
+        ".lake/build/lib/lean/RequestProject/Jorgenson/Degeneration/CircleKernelHolomorphy.olean",
+        "RequestProject/Jorgenson/Degeneration/CircleKernelHolomorphy.lean"
+      ],
+      "exit_code": 0,
+      "started_at_utc": "2026-10-28T21:03:08.172925+00:00",
+      "completed_at_utc": "2026-10-28T21:03:13.789940+00:00",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "build-AnnularRegularParts",
+      "argv": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "-o",
+        ".lake/build/lib/lean/RequestProject/Jorgenson/Degeneration/AnnularRegularParts.olean",
+        "RequestProject/Jorgenson/Degeneration/AnnularRegularParts.lean"
+      ],
+      "exit_code": 0,
+      "started_at_utc": "2026-10-28T21:03:13.790134+00:00",
+      "completed_at_utc": "2026-10-28T21:03:16.447593+00:00",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "build-AnnularSewingDecomposition",
+      "argv": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "-o",
+        ".lake/build/lib/lean/RequestProject/Jorgenson/Degeneration/AnnularSewingDecomposition.olean",
+        "RequestProject/Jorgenson/Degeneration/AnnularSewingDecomposition.lean"
+      ],
+      "exit_code": 0,
+      "started_at_utc": "2026-10-28T21:03:16.447766+00:00",
+      "completed_at_utc": "2026-10-28T21:03:19.174149+00:00",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "audit",
+      "argv": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "Verification/JorgensonDegenerationAnnularDecompositionAudit.lean"
+      ],
+      "exit_code": 0,
+      "started_at_utc": "2026-10-28T21:03:19.174268+00:00",
+      "completed_at_utc": "2026-10-28T21:03:42.652181+00:00",
+      "log_sha256": "8c2fbbfe6fc4c16ec152afb7bd1c15007aa88c9252888c8f106518c5ebfbabd1",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "axiom_gate": {
+    "gate": "listed_axiom_receipts",
+    "expected_count": 30,
+    "observed_count": 30,
+    "missing": {},
+    "unexpected": {},
+    "violations": [],
+    "lean_errors": false,
+    "passed": true,
+    "scope": "Only declarations explicitly listed in the audit source."
+  },
+  "source_gate": {
+    "gate": "source_scan",
+    "files_scanned": 4177,
+    "passed": true,
+    "findings": [],
+    "limitation": "Static token scan only; build and axiom audit are separate gates."
+  },
+  "source_and_config_hashes_unchanged": true,
+  "passed": true
+}
