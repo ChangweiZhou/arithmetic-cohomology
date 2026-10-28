@@ -11,6 +11,33 @@ This is the authoritative current register; earlier “current”, “next” an
 - General-period quadratic/shifted heat summability, Gaussian/Poisson interchange, the two-stage Poisson and reciprocal theta equation, actual spectral control, the HeatTwoTerm O(t) remainder, WeakFEPair and auxiliary theta Mellin receiver are checked and published. See [ForwardEllipticAreaOneThetaPoissonCore.lean](https://github.com/ChangweiZhou/arithmetic-cohomology/blob/7c524e8a791e44c8b441d1d7e05dabd2e81c3475/RequestProject/Jorgenson/ForwardEllipticAreaOneThetaPoissonCore.lean) and [ForwardEllipticAreaOneThetaMellinCore.lean](https://github.com/ChangweiZhou/arithmetic-cohomology/blob/7c524e8a791e44c8b441d1d7e05dabd2e81c3475/RequestProject/Jorgenson/ForwardEllipticAreaOneThetaMellinCore.lean). Lambda is meromorphic; Lambda-zero is the entire regular part. The checked HasMellin statement is on Re(s)>1.
 - Previously completed square/row/eta and source-bound recovery packets are included in baseline `7c524e8a`. Their specific checked scope does not establish the general arbitrary-period endpoint below.
 
+## Whole branch compiles and is axiom-clean: 2026-10-28
+
+Receipt: `verification/jorgenson-whole-branch-sweep-20261027/receipt.json`.
+
+- **Full build.** All 388 `RequestProject/Jorgenson` modules build against Lean 4.28.0 / Mathlib
+  v4.28.0 (3515 jobs, no errors).
+  - The repairs were proof-only, apart from three recorded exceptions:
+    - `IsOpenQuotientMap` moved to the root namespace, so its namespace changed;
+    - two subtype-topology instances were added on `OriginalSpinAssociatedLocalTotal` and
+      `OriginalSpinAssociatedFiber`.
+  - `λ` binders were renamed because `λ` is now a keyword.
+- **Axiom sweep.** Every theorem and definition in `ArithCoh.Jorgenson` was checked.
+  - The sweep runs in 10 import chunks (`Verification/JorgensonSweep/Chunk*.lean`).
+  - None depends on any axiom beyond propext, Classical.choice and Quot.sound; in particular no
+    `sorryAx`.
+  - A planted-`sorry` negative control is reported by the same code.
+
+**Scope.** This certifies that every stated Jorgenson theorem is *proved*. It does not certify
+that a statement is the right formalization of the corresponding paper claim.
+
+- Modules whose docstrings still say "uncompiled source candidate" are now compiled and proved as
+  stated.
+- Their mathematical adequacy for the J09/J11–J15 endpoints is still judged by the open entries
+  below.
+- The "aggregate facade/import compatibility and a whole-branch build remain unverified" clause of
+  the validation boundary is superseded.
+
 ## Newly checked genus-one consistency of Wentworth's constants: 2026-10-27
 
 Receipt: `verification/jorgenson-genus-one-wentworth-consistency-20261027/receipt.json`.
@@ -501,4 +528,4 @@ All four exact-move compatibility facades preserve original imports and 14 unmov
 
 ## Validation/publication boundary
 
-Historical source candidates for arbitrary-period, spin and compact-family endpoints are not silently upgraded by narrow checks. Exact checked backlog through raw positive heat/Mellin scaling, generic positive-heat Mellin and complex-Dirichlet convergence, the original raw-zeta definitions/actual TwoTermExpansion wrapper, the original heat-Mellin remainder analysis/actual differentiability, and cutoff reconstruction with actual scalar raw-zeta/Dirichlet/Mellin equality are published. Original raw-to-auxiliary scaling on complex Re(s)>1 is now published. Genuine complex-neighborhood-zero continuation is now published. The actual general eta finite part, zero-derivative computation/transfer and raw scalar determinant are now checked in the focused packets above. The exact full signed covering heat identity and actual zero-count/expansion/cutoff-remainder direct sum are now checked above. Remaining cover/spin Mellin convergence, analytic continuations and determinants, canonical-frame and family endpoints retain their separate validation status. Aggregate facade/import compatibility and a whole-branch build remain unverified. No new proof execution or publication grant is created by this status refresh.
+Historical source candidates for arbitrary-period, spin and compact-family endpoints are not silently upgraded by narrow checks. Exact checked backlog through raw positive heat/Mellin scaling, generic positive-heat Mellin and complex-Dirichlet convergence, the original raw-zeta definitions/actual TwoTermExpansion wrapper, the original heat-Mellin remainder analysis/actual differentiability, and cutoff reconstruction with actual scalar raw-zeta/Dirichlet/Mellin equality are published. Original raw-to-auxiliary scaling on complex Re(s)>1 is now published. Genuine complex-neighborhood-zero continuation is now published. The actual general eta finite part, zero-derivative computation/transfer and raw scalar determinant are now checked in the focused packets above. The exact full signed covering heat identity and actual zero-count/expansion/cutoff-remainder direct sum are now checked above. Remaining cover/spin Mellin convergence, analytic continuations and determinants, canonical-frame and family endpoints retain their separate validation status. Aggregate facade/import compatibility and the whole-branch build are now verified (2026-10-28 sweep above); semantic adequacy of the open endpoints is not. No new proof execution or publication grant is created by this status refresh.

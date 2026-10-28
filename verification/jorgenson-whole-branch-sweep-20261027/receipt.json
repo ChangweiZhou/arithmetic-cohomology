@@ -1,0 +1,76 @@
+{
+  "scope": "Whole-branch axiom sweep: every theorem and definition in namespace ArithCoh.Jorgenson across all 388 RequestProject/Jorgenson modules (10 import chunks of <=40 modules, each sweeping its whole import closure). A declaration fails if its transitive dependency closure reaches any axiom other than propext, Classical.choice, Quot.sound (sorryAx included).",
+  "base_commit": "787483b8ebccb39d2c4560dae915e1cf7969ddb3",
+  "full_build": {
+    "command": "lake build $(all 388 Jorgenson modules)",
+    "log": "full-build.log",
+    "log_sha256": "f96eeedaca3879982080d6683372c3623b7db9ae97d71958a3c66307f6157132"
+  },
+  "chunks": [
+    {
+      "source": "Verification/JorgensonSweep/Chunk01.lean",
+      "source_sha256": "86e5f619c444376ce2185d31863c6f0b57e08f92afed14e373c2023939fbd9cb",
+      "log_sha256": "ef036f81f5eea4c043a66ceb8bfa8965f64a6e7e2f57c3c233d00eb20e663bd2",
+      "result": "JORGENSON_SWEEP total=1425 violations=0"
+    },
+    {
+      "source": "Verification/JorgensonSweep/Chunk02.lean",
+      "source_sha256": "0879e5b5dafa78890767659f15a66f311b7f5167ef53da6061c7ece9251058da",
+      "log_sha256": "b389e223d6316b1e9efaefec8c9ee07483f75936e0a500f610fa962b51c3b0e3",
+      "result": "JORGENSON_SWEEP total=1198 violations=0"
+    },
+    {
+      "source": "Verification/JorgensonSweep/Chunk03.lean",
+      "source_sha256": "1a0b09fe1e45aa2696c8d87e41e4dfea105fef7fc198e7170cbc3a3d06f37b27",
+      "log_sha256": "f637a0ad8b53ac3e4d5746f5d6a6fdcca7b075e5b48ed94d8561673d505fcd79",
+      "result": "JORGENSON_SWEEP total=1349 violations=0"
+    },
+    {
+      "source": "Verification/JorgensonSweep/Chunk04.lean",
+      "source_sha256": "4f05e7a95ddcd82ba8e4c731d25a74ac8101a23543edfeeb27ccab093d045929",
+      "log_sha256": "61dc0be5d14eccd4d17aebf4c2e036d347519b6e47c2f74a36a755d674f163be",
+      "result": "JORGENSON_SWEEP total=1093 violations=0"
+    },
+    {
+      "source": "Verification/JorgensonSweep/Chunk05.lean",
+      "source_sha256": "88772b2de5f7e1ae108510050bb9611b3e630c21fee40e3af614bf8ccbb72755",
+      "log_sha256": "4ff2938414667f3f8744dfdde455155b79b3b77d9c8c3ba705ed36507199a22f",
+      "result": "JORGENSON_SWEEP total=877 violations=0"
+    },
+    {
+      "source": "Verification/JorgensonSweep/Chunk06.lean",
+      "source_sha256": "af2b779086adbff9e6aa17de551ab57e88d4f83e6737cf9138056b97ac530fe8",
+      "log_sha256": "b13514770de2a7f3e783fed046f869e4b351454064cc551cea5fa2adaaff0458",
+      "result": "JORGENSON_SWEEP total=1819 violations=0"
+    },
+    {
+      "source": "Verification/JorgensonSweep/Chunk07.lean",
+      "source_sha256": "f3175b1d7e3eed87e6e16d1b8527c952d3342266d8370c26a810e3f0442b6099",
+      "log_sha256": "a5dce4bcbc2aa6939979d54915d365bac775fcb46f299f8d08e453c27376718e",
+      "result": "JORGENSON_SWEEP total=1863 violations=0"
+    },
+    {
+      "source": "Verification/JorgensonSweep/Chunk08.lean",
+      "source_sha256": "d9358cfe0b4b609baa88ca9155c4e8a83affa3a3ffd6144a00fb37d4ee84711b",
+      "log_sha256": "af2bb1e37278c6b8a1adbf69068fa7f8fb0d411b4b8c35e6cb20cee5b7aac913",
+      "result": "JORGENSON_SWEEP total=1728 violations=0"
+    },
+    {
+      "source": "Verification/JorgensonSweep/Chunk09.lean",
+      "source_sha256": "dad3e8b02a958ffb6a0771e1f87395f2a170a48a819d55242b65041ef5a2745e",
+      "log_sha256": "e96e8dd6e5db29c29387bf19ec641dcf51e434e0a7418de065a0c60f9869dc50",
+      "result": "JORGENSON_SWEEP total=1423 violations=0"
+    },
+    {
+      "source": "Verification/JorgensonSweep/Chunk10.lean",
+      "source_sha256": "dc1ac5c752a64cc36d7d3bff748843f0cedad2128e24e9e47201d20f3a1026db",
+      "log_sha256": "148bb23fe0bea6ee31dbb51ea422a26a4e33bacc236bb2bed84e3c10598ac759",
+      "result": "JORGENSON_SWEEP total=651 violations=0"
+    }
+  ],
+  "negative_control": "A planted `theorem planted : 1 = 2 := sorry` and a theorem using it are both reported as violations [sorryAx] by the same sweep code.",
+  "toolchain": "leanprover/lean4:v4.28.0",
+  "mathlib_provenance": "Mathlib v4.28.0 built from source; no cache.",
+  "violations_total": 0,
+  "passed": true
+}
