@@ -61,7 +61,7 @@ targets contain the closed unit disk. Parameters satisfy `0 < ‖τ‖ < 1/16`.
   with the marked charts, these are actual compact Hausdorff topological surfaces.
 
 The topology result alone is not completion of D1. Holomorphic compatibility and the local neck
-metric/length computations are now proved below. Connectedness/genus and a holomorphic total family
+metric/length computations are now proved below. Genus and a holomorphic total family
 extending to the nodal central fiber remain open.
 
 ## D1 analytic ingredients now checked
@@ -130,7 +130,7 @@ compatibility hypothesis about the varying surface.
 
 These results complete the metric construction and core-geodesic comparison part of D1 from
 fixed base curve/chart/metric data. Full degeneration-family geometry still needs the fibers'
-connectedness and genus, a holomorphic total family with a nodal central fiber, and the
+genus, a holomorphic total family with a nodal central fiber, and the
 identification of the core homotopy class as its nonseparating vanishing cycle. The geodesic proof
 is the explicit conformal-coordinate equation; a general Levi-Civita connection and a theorem
 that this equation is invariant in arbitrary charts are not constructed. No global minimizing or
@@ -140,14 +140,14 @@ unique-geodesic claim is made. No global uniformization is needed for the assign
 
 | Milestone | Current status |
 |---|---|
-| D1: plumbing and metric hyperbolic near the node | Compact complex fibers, global smooth metric, explicit hyperbolic neighborhood, regular simple core geodesic, exact global length, and Lemma 3.6 comparison checked. Connectedness/genus and nodal-family/vanishing-cycle identification remain open. |
+| D1: plumbing and metric hyperbolic near the node | Compact complex fibers, global smooth metric, explicit hyperbolic neighborhood, regular simple core geodesic, exact global length, and Lemma 3.6 comparison checked. Genus and nodal-family/vanishing-cycle identification remain open. Connectedness and path connectedness are now checked below. |
 | D1b: Fay Prop 2.2 | Shared nonzero-parameter compact complex fiber is constructed. Normalized differentials, periods and `OneNodePeriods` remain open. |
 | D2: spinor operator | Scalar cylinder and anti-periodic mode prerequisites checked in the first milestone; spin connection and Dolbeault identification remain open. |
 | D3–D4: heat kernels and gluing | Kernel construction, uniform bounds and pointwise convergence remain open. No `UniformControl` inhabitant is supplied. |
 | D5: Jorgenson–Lundelius | Cusp geometry, continuous spectrum, relative traces and degeneration estimates remain open. No inputs of `theorem_3_11` are discharged. |
 | D6: assembly | No `OneNodeDegeneration` inhabitant is supplied. |
 
-Next steps: establish the remaining topology of the shared family and construct the normalized
+Next steps: establish the genus and nodal total-space geometry of the shared family and construct the normalized
 holomorphic differentials and periods (D1b) on that same carrier. The full collar density is
 singular at the annular ends; only its open central subcollar is kept exactly hyperbolic. No
 change to the consuming theorem statement shapes is proposed at this stage.
@@ -185,3 +185,20 @@ and the eleven new metric/geodesic modules. The first two unchanged source-pinne
 receipts are checked. The earlier analytic-graft receipt is historical and is not reused as
 verification of the changed holomorphic-atlas source. All explicit declarations in these nineteen
 modules are axiom-audited; generated projections/recursors are not individually enumerated.
+
+## D1 connectedness now checked
+
+`OpenAttachmentConnected.lean` proves that removing an open attachment whose overlap is
+preconnected cannot disconnect the other open piece. `ComplexAnnulusConnected.lean` proves
+preconnectedness of complex annuli using the actual exponential log-polar covering, without a
+continuous choice of argument. `PlumbingExteriorConnected.lean` identifies the two half-disk
+attachments' overlaps with those annuli and proves the fixed exterior is connected whenever the
+normalization is preconnected. `PlumbingConnected.lean` proves the actual glued fiber is connected
+from its two openly embedded connected pieces and an explicit common point. It is path connected
+when the fixed base has its complex charted-space structure. Connectedness of the exterior or
+varying fiber is not an extra input.
+
+The four-module audit in `Verification/JorgensonDegenerationConnectedAudit.lean` has 21 passing
+explicit-declaration axiom receipts. The source-pinned build and dependency checks are recorded in
+`verification/jorgenson-degeneration-connected-20261028/receipt.json`. Genus, nodal total-family
+geometry, vanishing-cycle identification, Fay periods, and D2-D6 remain open.
