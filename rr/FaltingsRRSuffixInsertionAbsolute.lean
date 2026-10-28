@@ -149,6 +149,70 @@ variable
   (A : ComplexFibreSmoothAreaDensity C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf))
   (hConnected : PreconnectedSpace (ComplexRationalPoint C σ))
 
+/-- Absolute original insertion on the recursively adapted generator, for any
+suffix core family whose point norms are read by the linear coordinates `L`. -/
+theorem actualRRSuffixInsertion_absolute_core
+    (N : (complexFibre C σ).Modules) (hN : LocallyRankOne N)
+    (cN : ∀ q : Pt, InnerProductSpace.Core ℂ (GeometricComplexPointFibre N q.val))
+    (L : ∀ q : Pt, GeometricComplexPointFibre N q.val →ₗ[ℂ] ℂ)
+    (hL : ∀ q x, coreNorm (cN q) x = ‖L q x‖)
+    (η : (pairedNorm% actualRRNormPacket) C σ N)
+    (ss : List Pt) (hss : ss.Nodup)
+    (z : pointLambda C σ (iteratedKernel f N ss)) :
+    η.val (actualRRSuffixInsertion C σ hSmooth N hN ss
+        (z ⊗ₜ[ℂ] topDetVector (actualRRAdaptedSuffixBasis C σ hSmooth N hN ss))) =
+      ((pairedNorm% actualRROrderedDownNorm) C σ hSmooth P A hConnected N hN cN η ss hss).val z *
+        ‖actualRREvaluatedSuffixForm C σ hSmooth N hN L ss
+          (topDetVector (actualRRAdaptedSuffixBasis C σ hSmooth N hN ss))‖ *
+        actualRRUnitOrderedGreenFactor C σ hSmooth P A hConnected ss := by
+  letI : SmoothOfRelativeDimension 1 f := complexFibreMap_smoothOfRelativeDimensionOne C σ hSmooth
+  induction ss with
+  | nil =>
+      have h0 := actualRRSuffixInsertion_empty C σ N hSmooth hN z
+      have h1 : actualRREvaluatedSuffixForm C σ hSmooth N hN L []
+          (topDetVector (actualRRAdaptedSuffixBasis C σ hSmooth N hN [])) = 1 := by
+        rw [actualRREvaluatedSuffixForm, actualRRSuffixTopEvaluation_topDetVector]
+        exact Matrix.det_fin_zero
+      have ha : actualRRAdaptedSuffixBasis C σ hSmooth N hN [] = actualRRSuffixEmptyH0Basis C σ N := rfl
+      rw [h1, norm_one, mul_one, actualRRUnitOrderedGreenFactor_nil, mul_one, ha, h0]
+      rfl
+  | cons p ss ih =>
+      have hs := (List.nodup_cons.mp hss).2
+      have hp := (List.nodup_cons.mp hss).1
+      let NN := iteratedKernel f N ss
+      let hNN := iteratedKernel_locallyRankOne f N hN ss
+      letI : FiniteDimensional ℂ (pointH C σ NN 0) :=
+        complexFibre_line_cohomology_finite C σ NN hNN 0
+      letI : FiniteDimensional ℂ (pointH C σ NN 1) :=
+        complexFibre_line_cohomology_finite C σ NN hNN 1
+      let v := supportedH0PointFibre f p.val p.property NN
+        (actualRRSuffixHeadBasis C σ hSmooth N hN p ss 0)
+      let κc := (pairedNorm% actualRRDistinctSuffixPointCore)
+        C σ hSmooth P A hConnected N cN ss p hp
+      let ηT := (pairedNorm% actualRROrderedDownNorm) C σ hSmooth P A hConnected N hN cN η ss hs
+      let z' := complexPointGeometricInsertion C σ p NN hNN (z ⊗ₜ[ℂ] v)
+      have h := ih hs z'
+      have hn := pointDownNorm_isometry C σ p NN hNN ηT.val (coreNorm κc) ηT.property.1
+        (coreNorm_smul _) (ActualDoubleDownNorm.coreNorm_pos _) z v
+      have hg := actualRRSuffixGreenAbsolute C σ hSmooth P A hConnected N cN ss p hp v
+      rw [hL] at hg
+      have hvec := actualRRAdaptedSuffixBasis_vector_cons C σ hSmooth N hN p ss
+      have hcons := actualRRSuffixInsertion_norm_cons C σ hSmooth N hN p ss η.val η.property.1 z
+        (topDetVector (actualRRSuffixHeadBasis C σ hSmooth N hN p ss))
+        (topDetVector (actualRRAdaptedSuffixBasis C σ hSmooth N hN ss))
+      have hfib := actualRRSuffixHeadBasis_fibre C σ hSmooth N hN p ss
+        (actualRRSuffixHeadBasis C σ hSmooth N hN p ss)
+      have hform := actualRREvaluatedSuffixForm_cons C σ hSmooth N hN L p ss
+      have hd : ((pairedNorm% actualRROrderedDownNorm) C σ hSmooth P A hConnected
+          N hN cN η (p :: ss) hss).val z = pointDownNorm C σ p NN hNN ηT.val (coreNorm κc) z := rfl
+      dsimp only at hvec hcons hfib
+      rw [hvec, hcons, hfib]
+      change ηT.val z' * _ * _ = _ at h
+      change η.val (actualRRSuffixInsertion C σ hSmooth N hN ss
+        (z' ⊗ₜ[ℂ] topDetVector (actualRRAdaptedSuffixBasis C σ hSmooth N hN ss))) = _
+      rw [h, hn, hg, hform, actualRRUnitOrderedGreenFactor_cons, hd]
+      ring
+
 /-- Absolute original insertion on the same recursively adapted generator. -/
 theorem actualRRSuffixInsertion_absolute_basis
     (N : (complexFibre C σ).Modules) (hN : LocallyRankOne N)
@@ -163,43 +227,11 @@ theorem actualRRSuffixInsertion_absolute_basis
     let u := topDetVector (actualRRAdaptedSuffixBasis C σ hSmooth N hN ss)
     η.val (actualRRSuffixInsertion C σ hSmooth N hN ss (z ⊗ₜ[ℂ] u)) =
       down.val z * ‖actualRREvaluatedSuffixForm C σ hSmooth N hN L ss u‖ *
-        actualRRUnitOrderedGreenFactor C σ hSmooth P A hConnected ss := by
-  let CN := fun p : Pt => geometricFibreWeightedHermitianCore N p.val (c p) (w p) (hw p)
-  let L := fun p : Pt => actualRRWeightedPointCoordinate C σ p (c p) (w p)
-  induction ss generalizing z with
-  | nil =>
-      simp only [actualRRAdaptedSuffixBasis, actualRRSuffixInsertion_empty,
-        pairedNorm% actualRROrderedDownNorm, actualRREvaluatedSuffixForm,
-        actualRRSuffixTopEvaluation, originalEvaluatedTopForm_empty, norm_one,
-        actualRRUnitOrderedGreenFactor_nil, mul_one]
-  | cons p ss ih =>
-      have hs := (List.nodup_cons.mp hss).2
-      have hp := (List.nodup_cons.mp hss).1
-      let NN := iteratedKernel f N ss
-      let hNN := iteratedKernel_locallyRankOne f N hN ss
-      letI : FiniteDimensional ℂ (pointH C σ NN 0) := complexFibre_line_cohomology_finite C σ NN hNN 0
-      letI : FiniteDimensional ℂ (pointH C σ NN 1) := complexFibre_line_cohomology_finite C σ NN hNN 1
-      let a := actualRRSuffixHeadBasis C σ hSmooth N hN p ss
-      let v := supportedH0PointFibre f p.val p.property NN (a 0)
-      let κ := coreNorm ((pairedNorm% actualRRDistinctSuffixPointCore)
-        C σ hSmooth P A hConnected N CN ss p hp)
-      let ηT := (pairedNorm% actualRROrderedDownNorm) C σ hSmooth P A hConnected N hN CN η ss hs
-      let z' := complexPointGeometricInsertion C σ p NN hNN (z ⊗ₜ[ℂ] v)
-      have h := ih hs z'
-      have hn := pointDownNorm_isometry C σ p NN hNN ηT.val κ ηT.property.1
-        (coreNorm_smul _) (ActualDoubleDownNorm.coreNorm_pos _) z v
-      change ηT.val z' = _ at hn
-      have hg := actualRRSuffixGreenAbsolute C σ hSmooth P A hConnected N CN ss p hp v
-      rw [actualRRWeightedPointCoordinate_norm C σ p (c p) (w p) (hw p)] at hg
-      dsimp only at h ⊢
-      rw [hn, hg] at h
-      rw [actualRREvaluatedSuffixForm_cons, actualRRAdaptedSuffixBasis_vector_cons,
-        actualRRSuffixInsertion_norm_cons C σ hSmooth N hN p ss η.val η.property.1,
-        actualRRSuffixHeadBasis_fibre, actualRRUnitOrderedGreenFactor_cons]
-      change η.val (actualRRSuffixInsertion C σ hSmooth N hN ss
-        (z' ⊗ₜ[ℂ] topDetVector (actualRRAdaptedSuffixBasis C σ hSmooth N hN ss))) = _
-      rw [h]
-      ring
+        actualRRUnitOrderedGreenFactor C σ hSmooth P A hConnected ss :=
+  actualRRSuffixInsertion_absolute_core C σ hSmooth P A hConnected N hN
+    (fun p : Pt => geometricFibreWeightedHermitianCore N p.val (c p) (w p) (hw p))
+    (fun p : Pt => actualRRWeightedPointCoordinate C σ p (c p) (w p))
+    (fun q x => actualRRWeightedPointCoordinate_norm C σ q (c q) (w q) (hw q) x) η ss hss z
 
 /-- Arbitrary quotient exterior vector, including each retained original
 arithmetic frame. Only exterior linearity extends the same generator proof. -/

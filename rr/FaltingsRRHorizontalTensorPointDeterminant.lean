@@ -38,15 +38,15 @@ variable
   (dM : ∀ q : ComplexRationalPoint C σ, (tensorPointDatum% ActualRRPointGreenDatum) C σ M q)
 local notation "dLM" => fun q => (tensorPointDatum% actualRRTensorPointGreenDatum)
   C σ L M hL hM q (dL q) (dM q)
-local notation "cL" => fun j => (dL q[j]).coordinate
-local notation "cM" => fun j => (dM q[j]).coordinate
-local notation "cLM" => fun j => (dLM q[j]).coordinate
-local notation "wL" => fun j => (dL q[j]).coefficient
-local notation "wM" => fun j => (dM q[j]).coefficient
-local notation "wLM" => fun j => (dLM q[j]).coefficient
-local notation "hwL" => fun j => (dL q[j]).coefficient_pos
-local notation "hwM" => fun j => (dM q[j]).coefficient_pos
-local notation "hwLM" => fun j => (dLM q[j]).coefficient_pos
+local notation "cL" => fun j => (tensorPointDatum% ActualRRPointGreenDatum.coordinate) (dL q[j])
+local notation "cM" => fun j => (tensorPointDatum% ActualRRPointGreenDatum.coordinate) (dM q[j])
+local notation "cLM" => fun j => (tensorPointDatum% ActualRRPointGreenDatum.coordinate) (dLM q[j])
+local notation "wL" => fun j => (tensorPointDatum% ActualRRPointGreenDatum.coefficient) (dL q[j])
+local notation "wM" => fun j => (tensorPointDatum% ActualRRPointGreenDatum.coefficient) (dM q[j])
+local notation "wLM" => fun j => (tensorPointDatum% ActualRRPointGreenDatum.coefficient) (dLM q[j])
+local notation "hwL" => fun j => (tensorPointDatum% ActualRRPointGreenDatum.coefficient_pos) (dL q[j])
+local notation "hwM" => fun j => (tensorPointDatum% ActualRRPointGreenDatum.coefficient_pos) (dM q[j])
+local notation "hwLM" => fun j => (tensorPointDatum% ActualRRPointGreenDatum.coefficient_pos) (dLM q[j])
 local notation "vL" => actualRRSupportWeightedEvaluation C E σ L cL wL hwL
 local notation "vM" => actualRRSupportWeightedEvaluation C E σ M cM wM hwM
 local notation "vLM" => actualRRSupportWeightedEvaluation C E σ LM cLM wLM hwLM
