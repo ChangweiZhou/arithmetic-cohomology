@@ -63,6 +63,9 @@ local macro "sectionGreenTensor%" n:ident : term =>
 local macro "sectionGreenSingleton%" n:ident : term =>
   return Lean.mkIdent (Lean.mkPrivateNameCore `FaltingsRRActualPrimeSingletonSection
     (`ArithCoh.Faltings.RiemannRochConstruction ++ n.getId.eraseMacroScopes))
+local macro "sectionGreenScalar%" n:ident : term =>
+  return Lean.mkIdent (Lean.mkPrivateNameCore `FaltingsRRActualSignedTensorScalarReceiver
+    (`ArithCoh.Faltings.RiemannRochConstruction ++ n.getId.eraseMacroScopes))
 namespace ArithCoh.Faltings.RiemannRochConstruction
 attribute [local instance] coordinateAlgebra
 
@@ -705,6 +708,99 @@ private theorem actualRRHorizontalSection_negativeCoordinate (j : J)
     refine sectionGreen_unitEval_hom _ _ _ _ ?_ v
     rfl
 
+/-- Generic singleton-coefficient step: for the coefficient `z = 1` the
+literal integer prime datum is the positive datum tensored with the unit,
+and the singleton transport `eqToHom` is the identity. -/
+private theorem sectionGreen_singletonCoefficient (pt : ComplexRationalPoint C σ)
+    (z : ℤ) (hz : z = 1)
+    (s' : One ⟶ sheafTensor (sheafTensor
+      ((sectionGreenLines% actualRRPrimePositive) C hregular hdim q) One) One)
+    (h : sheafTensor (sheafTensor
+      ((sectionGreenLines% actualRRPrimePositive) C hregular hdim q) One) One =
+      sheafTensor ((sectionGreenLines% actualRRIntegerPrimeSheaf) C hregular hdim q z) One)
+    (v : GeometricComplexPointFibre (complexLine C σ One) pt.val) :
+    (sectionGreenScalar% actualRRLiteralTensorPointCoordinates_receiver)
+      (complexFibreι C σ) pt.val
+      ((sectionGreenLines% actualRRIntegerPrimeSheaf) C hregular hdim q z) One
+      ((sectionGreenLines% actualRRIntegerPrimeSheaf_locallyRankOne) C hregular hdim q z)
+      (locallyRankOne_unit C.X)
+      ((sectionGreenMetric% ActualRRPointGreenDatum.coordinate)
+        ((sectionGreenMetric% actualRRIntegerPrimePointGreenDatum)
+          C hregular hdim σ hSmooth P A hConnected q z pt))
+      ((sectionGreenMetric% ActualRRPointGreenDatum.coordinate)
+        ((sectionGreenMetric% actualRRUnitPointGreenDatum) C σ pt))
+      (((moduleSpecΓFunctor (R := CommRingCat.of ℂ)).map
+        ((Scheme.Modules.pullback pt.val).map
+          ((Scheme.Modules.pullback (complexFibreι C σ)).map (s' ≫ eqToHom h)))).hom v) =
+    (sectionGreenScalar% actualRRLiteralTensorPointCoordinates_receiver)
+      (complexFibreι C σ) pt.val
+      (sheafTensor ((sectionGreenLines% actualRRPrimePositive) C hregular hdim q) One) One
+      (sheafTensor_locallyRankOne _ _
+        ((sectionGreenLines% actualRRPrimePositive_locallyRankOne) C hregular hdim q)
+        (locallyRankOne_unit C.X))
+      (locallyRankOne_unit C.X)
+      ((sectionGreenScalar% actualRRLiteralTensorPointCoordinates_receiver)
+        (complexFibreι C σ) pt.val
+        ((sectionGreenLines% actualRRPrimePositive) C hregular hdim q) One
+        ((sectionGreenLines% actualRRPrimePositive_locallyRankOne) C hregular hdim q)
+        (locallyRankOne_unit C.X)
+        ((sectionGreenTensor% actualRRPrimePositivePointCoordinates) C σ pt hregular hdim q
+          ((sectionGreenMetric% ActualRRPointGreenDatum.coordinate)
+            ((sectionGreenMetric% actualRRPrimeNegativePointGreenDatum)
+              C hregular hdim σ hSmooth P A hConnected q pt)))
+        ((sectionGreenMetric% ActualRRPointGreenDatum.coordinate)
+          ((sectionGreenMetric% actualRRUnitPointGreenDatum) C σ pt)))
+      ((sectionGreenMetric% ActualRRPointGreenDatum.coordinate)
+        ((sectionGreenMetric% actualRRUnitPointGreenDatum) C σ pt))
+      (((moduleSpecΓFunctor (R := CommRingCat.of ℂ)).map
+        ((Scheme.Modules.pullback pt.val).map
+          ((Scheme.Modules.pullback (complexFibreι C σ)).map s'))).hom v) := by
+  subst hz
+  rw [show eqToHom h = 𝟙 _ from rfl, Category.comp_id]
+  rfl
+
+/-- Generic singleton-list step: a list equal to `[q]` with coefficient one. -/
+private theorem sectionGreen_singletonList (pt : ComplexRationalPoint C σ)
+    (d : Prime →₀ ℤ) (ps : List Prime) (hps : ps = [q]) (hd : d q = 1)
+    (s : One ⟶ (sectionGreenLines% actualRRFiniteSheafList) C hregular hdim d ps)
+    (s' : One ⟶ sheafTensor (sheafTensor
+      ((sectionGreenLines% actualRRPrimePositive) C hregular hdim q) One) One)
+    (hs : ∃ h, s = s' ≫ eqToHom h)
+    (v : GeometricComplexPointFibre (complexLine C σ One) pt.val) :
+    (sectionGreenMetric% ActualRRPointGreenDatum.coordinate)
+      ((sectionGreenMetric% actualRRFiniteSheafListPointGreenDatum)
+        C hregular hdim σ hSmooth P A hConnected d ps pt)
+      (((moduleSpecΓFunctor (R := CommRingCat.of ℂ)).map
+        ((Scheme.Modules.pullback pt.val).map
+          ((Scheme.Modules.pullback (complexFibreι C σ)).map s))).hom v) =
+    (sectionGreenScalar% actualRRLiteralTensorPointCoordinates_receiver)
+      (complexFibreι C σ) pt.val
+      (sheafTensor ((sectionGreenLines% actualRRPrimePositive) C hregular hdim q) One) One
+      (sheafTensor_locallyRankOne _ _
+        ((sectionGreenLines% actualRRPrimePositive_locallyRankOne) C hregular hdim q)
+        (locallyRankOne_unit C.X))
+      (locallyRankOne_unit C.X)
+      ((sectionGreenScalar% actualRRLiteralTensorPointCoordinates_receiver)
+        (complexFibreι C σ) pt.val
+        ((sectionGreenLines% actualRRPrimePositive) C hregular hdim q) One
+        ((sectionGreenLines% actualRRPrimePositive_locallyRankOne) C hregular hdim q)
+        (locallyRankOne_unit C.X)
+        ((sectionGreenTensor% actualRRPrimePositivePointCoordinates) C σ pt hregular hdim q
+          ((sectionGreenMetric% ActualRRPointGreenDatum.coordinate)
+            ((sectionGreenMetric% actualRRPrimeNegativePointGreenDatum)
+              C hregular hdim σ hSmooth P A hConnected q pt)))
+        ((sectionGreenMetric% ActualRRPointGreenDatum.coordinate)
+          ((sectionGreenMetric% actualRRUnitPointGreenDatum) C σ pt)))
+      ((sectionGreenMetric% ActualRRPointGreenDatum.coordinate)
+        ((sectionGreenMetric% actualRRUnitPointGreenDatum) C σ pt))
+      (((moduleSpecΓFunctor (R := CommRingCat.of ℂ)).map
+        ((Scheme.Modules.pullback pt.val).map
+          ((Scheme.Modules.pullback (complexFibreι C σ)).map s'))).hom v) := by
+  subst hps
+  obtain ⟨h, rfl⟩ := hs
+  exact sectionGreen_singletonCoefficient C hregular hdim q σ hSmooth P A hConnected
+    pt (d q) hd s' h v
+
 include hpq in
 /-- This is the actual positive singleton coordinate, retaining its power
 unit and its list unit. No vector or metric is chosen by this statement. -/
@@ -719,26 +815,59 @@ theorem actualRRHorizontalPrimeSection_coordinate (j : J) :
   letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   let F := Scheme.Modules.pullback (complexFibreι C σ) ⋙
     Scheme.Modules.pullback x[j].val ⋙ moduleSpecΓFunctor (R := CommRingCat.of ℂ)
-  let sq := (sectionGreenOriginal% actualRRPrimeSingletonCanonicalSection) C hregular hdim q
-  let word := (sectionGreenZero% positiveZeroWordIso) C hregular hdim q
-  let eU := (sectionGreenMetric% ActualRRPointGreenDatum.coordinate)
-    ((sectionGreenMetric% actualRRUnitPointGreenDatum) C σ x[j])
+  let Pq := (sectionGreenLines% actualRRPrimePositive) C hregular hdim q
+  let s' : One ⟶ sheafTensor (sheafTensor Pq One) One :=
+    ((sectionGreenCancel% actualRRPositiveCancellation) C hregular hdim q
+      One (locallyRankOne_unit C.X)).inv ≫
+    (insertionSequence ((sectionGreenLines% actualRRPrimeImmersion) C q)
+      (sheafTensor Pq One)).f ≫
+    (sheafTensorRightUnitIso (sheafTensor Pq One)).inv
+  have hps : (Dq).1.support.toList = [q] := by
+    simp [finitePrime, includeFinite, Finsupp.support_single_ne_zero]
+  have hd : (Dq).1 q = 1 := by simp [finitePrime, includeFinite]
+  have h0 : sheafTensor (sheafTensor Pq One) One =
+      (sectionGreenLines% actualRRDivisorSheaf) C hregular hdim Dq := by
+    rw [sectionGreenLines% actualRRDivisorSheaf.eq_1, hps,
+      sectionGreenLines% actualRRFiniteSheafList.eq_2,
+      sectionGreenLines% actualRRFiniteSheafList.eq_1, hd]
+    rfl
+  have hs : ∃ h, (sectionGreenOriginal% actualRRPrimeSingletonCanonicalSection) C hregular hdim q =
+      s' ≫ eqToHom h := by
+    refine ⟨h0, ?_⟩
+    rw [sectionGreenOriginal% actualRRPrimeSingletonCanonicalSection.eq_1,
+      show ((sectionGreenOriginal% actualRRPrimeSingletonWordIso) C hregular hdim q).inv =
+        eqToHom h0 from rfl]
+    simp only [Category.assoc, s', Pq]
+  have hm : (sectionGreenOriginal% actualRRPrimeSingletonCanonicalSection) C hregular hdim q ≫
+      ((sectionGreenZero% positiveZeroWordIso) C hregular hdim q).hom =
+      s' ≫ (sheafTensorRightUnitIso (sheafTensor Pq One)).hom ≫
+      (sheafTensorRightUnitIso Pq).hom := by
+    rw [sectionGreenOriginal% actualRRPrimeSingletonCanonicalSection.eq_1,
+      show ((sectionGreenOriginal% actualRRPrimeSingletonWordIso) C hregular hdim q).inv =
+        eqToHom h0 from rfl,
+      sectionGreenZero% positiveZeroWordIso.eq_1, Iso.trans_hom,
+      show ((sectionGreenSingleton% actualRRPrimeSingletonWordIso) C hregular hdim q).hom =
+        eqToHom h0.symm from rfl]
+    simp only [Iso.trans_hom, Category.assoc, eqToHom_trans_assoc, eqToHom_refl,
+      Category.id_comp, s', Pq]
   have hpos := actualRRPrimePositiveSection_coordinate C hregular hdim q σ x[j]
     ((sectionGreenMetric% ActualRRPointGreenDatum.coordinate) (dI[j])) (actualRRHorizontalSection_negativeCoordinate
       C hregular hdim p q hp hpq σ hSmooth P A hConnected j)
-  simpa only [finitePrime, includeFinite, Finsupp.support_single_ne_zero,
-    Finset.toList_singleton, Finsupp.single_eq_same,
-    sectionGreenMetric% actualRRFiniteSheafListPointGreenDatum,
-    sectionGreenMetric% actualRRIntegerPrimePointGreenDatum,
-    sectionGreenMetric% actualRRPrimePowerPointGreenDatum,
-    sectionGreenMetric% actualRRTensorPointGreenDatum,
-    sectionGreenMetric% actualRRPrimePositivePointGreenDatum,
-    sectionGreenTensor% actualRRArithmeticTensorPointCoordinates,
-    actualRRLiteralTensorPointCoordinates_rightUnit,
-    actualRRHorizontalPrimeSectionFibreVector, actualRRHorizontalPrimeSectionFibreMap,
-    sectionGreenZero% positiveZeroWordIso, sectionGreenOriginal% actualRRPrimeSingletonWordIso,
-    Functor.map_comp, Functor.mapIso_hom, Iso.trans_hom, ConcreteCategory.comp_apply,
-    F, word, sq, eU] using hpos
+  dsimp only [actualRRHorizontalPrimeSectionFibreVector, actualRRHorizontalPrimeSectionFibreMap]
+  refine (sectionGreen_singletonList C hregular hdim q σ hSmooth P A hConnected x[j]
+    (Dq).1 (Dq).1.support.toList hps hd _ s' hs _).trans ?_
+  run_tac do
+    let id0 := Lean.mkIdent (Lean.mkPrivateNameCore `FaltingsRRActualFiniteSignedPointGreenNorm
+      `ArithCoh.Faltings.RiemannRochConstruction.actualRRUnitPointGreenDatum)
+    Lean.Elab.Tactic.evalTactic (← `(tactic| dsimp only [$id0:ident]))
+  rw [actualRRLiteralTensorPointCoordinates_rightUnit,
+    actualRRLiteralTensorPointCoordinates_rightUnit]
+  refine Eq.trans ?_ hpos
+  congr 1
+  rw [hm]
+  simp only [F, Functor.comp_map, Functor.map_comp, ConcreteCategory.comp_apply]
+  rfl
+
 
 include hpq in
 /-- The actual section norm is the retained negative-prime Green coefficient:
