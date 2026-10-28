@@ -12,7 +12,7 @@ Status values:
 - **Weierstrass**: proved only on the Weierstrass chart model, as a seed and regression test;
 - **open**: not yet done.
 
-## Generality summary (updated 2026-10-28, D3d-2c)
+## Generality summary (updated 2026-10-28, D3d-3)
 
 This table separates what is proved **in general** from what is proved **only for specific
 curves**. Instances (`ℙ¹`, Weierstrass) serve as regression tests, not as the deliverable.
@@ -23,7 +23,7 @@ curves**. Instances (`ℙ¹`, Weierstrass) serve as regression tests, not as the
 | 1.1 | geometric input (flat Čech terms, finitely generated `Rf_*`) | projective flat curves over noetherian `R` with a two-open trivializing cover (`CurveCoherence`) | — | ≥ 3 opens; non-projective proper curves |
 | 4 | Picard categories, `det` as a determinant functor, `V(Vect)` | **general** | — | — |
 | 6 | `N_{A/R}`; `⟨𝒪(D), M⟩ = N_{D/S}(M|_D)` for `D` finite locally free; additivity; base change; **`⟨L, M⟩` for arbitrary line bundles** as `det Rf_*((L−𝒪)(M−𝒪))`, with symmetry | **general** (D3; D3b-1 `pairDet`, `pairDetComm`, for two-chart curves with chart-trivial bundles) | Weil reciprocity, symbols, symmetry sign: `ℙ¹_S` only | symbols / Weil reciprocity on general curves; bundles not trivial on the charts |
-| 7.1–7.4 | (7.1.1); `det` of short exact sequences of complexes; (7.2.1) for `𝒪(D)` on arbitrary perfect models; (7.2.1)/(7.3.1) in determinant form, `⟨𝒪(D), M⟩ ≅ N_D(M)` for arbitrary `M`; the cube (7.4.1) when a factor is `𝒪(E)`, i.e. biadditivity in each slot; `⟨M, 𝒪(D − E)⟩ ≅ N_D(M) N_E(M)^{-1}`; `D = D₀ + D₁` meeting both charts | **general** for two-chart curves (`ner`, `detSES`, `divisorDetOfModels`; D3b-1 `pairDetDivisor`, `pairDetAdd`, `pairDetAddLeft`, `pairDetDiff`, `pairDetTwoCharts`) | — ; **general divisors** meeting both charts (D3b-2 `GDiv`, `GDiv.step`, `pairDetGDiv`, `pairDetAddGen`); **general biadditivity** `⟨a⊗b, c⟩ ≅ ⟨a,c⟩⊗⟨b,c⟩` for all `a`, `b` and every `c` with a presentation `𝒪(D − E)` (`pairDetBiadd`) | **biadditivity of `⟨,⟩` for all chart-trivial line bundles** on curves finite and locally free over `ℙ¹_R`, connected base (`P1Cover.biadd`, D3c-2) — **constructed from a presentation; the restriction isomorphisms are the frame-independent norm cubes (D3d-1); comparison of two moving sections of one bundle by a character of `A₀₁ˣ` (D3d-2c, `reciprocity`, `chi_mul`); independence of the presentation open (D3d-3)**, via the moving lemma (D3c-1/D3c-2: Serre vanishing, the uniform section `s|_E = 1`, flatness of `Γ(D, ·)` after any base change); still open: curves not finite over `ℙ¹_R` in this form, bundles not trivial on the charts, disconnected bases (D4e-2) |
+| 7.1–7.4 | (7.1.1); `det` of short exact sequences of complexes; (7.2.1) for `𝒪(D)` on arbitrary perfect models; (7.2.1)/(7.3.1) in determinant form, `⟨𝒪(D), M⟩ ≅ N_D(M)` for arbitrary `M`; the cube (7.4.1) when a factor is `𝒪(E)`, i.e. biadditivity in each slot; `⟨M, 𝒪(D − E)⟩ ≅ N_D(M) N_E(M)^{-1}`; `D = D₀ + D₁` meeting both charts | **general** for two-chart curves (`ner`, `detSES`, `divisorDetOfModels`; D3b-1 `pairDetDivisor`, `pairDetAdd`, `pairDetAddLeft`, `pairDetDiff`, `pairDetTwoCharts`) | — ; **general divisors** meeting both charts (D3b-2 `GDiv`, `GDiv.step`, `pairDetGDiv`, `pairDetAddGen`); **general biadditivity** `⟨a⊗b, c⟩ ≅ ⟨a,c⟩⊗⟨b,c⟩` for all `a`, `b` and every `c` with a presentation `𝒪(D − E)` (`pairDetBiadd`) | **biadditivity of `⟨,⟩` for all chart-trivial line bundles** on curves finite and locally free over `ℙ¹_R`, connected base (`P1Cover.biadd`, D3c-2) — **constructed from a presentation; the restriction isomorphisms are the frame-independent norm cubes (D3d-1); comparison of two moving sections of one bundle by a character of `A₀₁ˣ` (D3d-2c, `reciprocity`, `chi_mul`); **canonical** biadditivity `canonBiadd`, independent of the presentation (D3d-3, `presBiadd_indep`); D3c-2's `biaddOfSection` is superseded and not compared with it**, via the moving lemma (D3c-1/D3c-2: Serre vanishing, the uniform section `s|_E = 1`, flatness of `Γ(D, ·)` after any base change); still open: curves not finite over `ℙ¹_R` in this form, bundles not trivial on the charts, disconnected bases (D4e-2) |
 | 7.1–7.4 (models) | dependence of the divisor step `λ(B) ≃ λ(B') ⊗ det V` on the model of `B'` | **general** (D3d-2a): it changes by `(−1)^{lv}` when the window grows by `l` (`stepW_extend`); the normalized step `stepN = (−1)^{nv} step` is model-independent (`stepN_eq_stepW`) | — | D3c-2's isomorphisms use the un-normalized `step`; their sign behaviour is settled in D3d-3 |
 | 7.5 (Serre duality) | Serre duality `C(ω ⊗ L^{-1}) ≃ C(L)^∨[−1]` and `det RΓ(ω ⊗ L^{-1}) ≅ det RΓ(L)` | **general** for two-chart data satisfying the lattice conditions (`isSerreDuality_of_lattice`), with the window models (`fp_finite_of_box`, `fp_hext`); **every** vector bundle on `ℙ¹_R` trivial on the two charts, split or not (`p1Bundle_isSerreDuality`, `p1BundleData`); transfer along chart isomorphisms (`SerreData.transfer`) | Weierstrass `𝒪`, `π^*𝒪(±m)` (via transfer from `ℙ¹`) | lattice conditions for general curves finite over `ℙ¹` (local trace duality); bundles not trivial on the charts |
 | 7.5.1 | `(det Rf_*(L − 𝒪))^{⊗2} ≅ ⟨L, L ⊗ ω^{-1}⟩` | **general** for any two-chart curve with Serre duality data and `L = 𝒪(D)`, `D` a relative effective divisor principal in a chart (`var2OfSerreData`, D4e-1); for two-chart curves finite and locally free over `ℙ¹_R` with `π_*𝒪`, `π_*L` trivial on the charts, connected base, Serre duality supplied by transfer (`var2OfP1Transfer`) | regression: `𝒪(d·[0])` on `ℙ¹_R` (`p1Var2`), `𝒪(3m·O)` on the Weierstrass family (`wVar2`, `wVar2General`) | `L` not of the form `𝒪(D)` with `D` principal in a chart; disconnected bases (D4e-2) |
@@ -106,7 +106,7 @@ of the sub-bundle's model); restate via `stepN`**. The restatements are part of 
 | D3b-1 | `DetPairing.lean` | `divStep`, `pairDetDivisor`, `pairDetAdd`, `pairDetAddLeft`, `pairDetDiff`, `pairDetTwoCharts` | `divisorDetOfModels` (`divStep`), two to eight steps |
 | D4f-1 | `Var2Structure.lean` | `mPairMul` (pairing side of (7.6.1)) | `pairDetDivisor` |
 | D3b-2 | `GenDivisor.lean` | `GDiv.step`, `pairDetGDiv`, `pairDetAddGen`, `pairDetDiffGen`, `pairDetBiadd` | `GDiv.step` |
-| D3c-2 | `MovingLemma.lean` | `biaddOfSection`, `biadd` | `pairDetBiadd` (twelve steps) |
+| D3c-2 | `MovingLemma.lean` | `biaddOfSection`, `biadd` | `pairDetBiadd` (twelve steps). **Superseded** by D3d-3's `canonBiadd`, which uses only `stepN` and is presentation-independent; not compared with `biaddOfSection` |
 
 Not affected:
 - the determinant-side (7.6) maps `mDetMul` and `mDetDual`, which use no divisor step;
@@ -1421,4 +1421,54 @@ connected base.
   instantiated directly, kernel checking took over 6 minutes.
 - **Receipt.** `verification/universal_weierstrass/RECEIPT_2026-10-28_D3d2c_reciprocity.txt`:
   21 reports, all `[propext, Classical.choice, Quot.sound]`; both commands exit 0; the source
+  scan is clean.
+
+## D3d-3 details (2026-10-28): the canonical biadditivity isomorphism
+
+`Deligne/CanonicalPairing.lean`.
+
+- **Line algebra, proved in general** (any commutative ring):
+  - `cancelEquiv`: cancelling an invertible factor.
+  - `pairOf f g : L₁ ⊗ M₂ ≃ M₁ ⊗ L₂`, for `f : L₁ ⊗ A ≃ M₁ ⊗ B` and `g : L₂ ⊗ A ≃ M₂ ⊗ B`
+    (`B` invertible): `g⁻¹`, then `f`, then cancel `B`.
+  - `pairOf_compare`: changing the auxiliary lines by `j_A : A ⊗ C → A'` and
+    `j_B : B ⊗ C → B'` (`j_B` onto), with a scalar `c` on `f`, gives
+    `c · pairOf f' g' = pairOf f g`. Specializations: `pairOf_compare_lin`, `pairOf_compare_same`.
+  - `lineOfIso e : R ≃ Hom(L, M)`; `biaddOf` sends `e_{ab}` to `e_a ⊗ e_b`.
+  - `biaddOf_indep`: `biaddOf` is unchanged when the generators are rescaled by units with
+    `κ_{ab} = κ_a κ_b`.
+- **On `P1Cover`s** (connected base, chart-trivial bundles `L_u`):
+  - `Pres t` is a presentation of `L_t`: a moving section `ξ` of `L_W`, with `W = t xⁿ`. The
+    denominator is the fixed section `eₙ = (x₀ⁿ, 1)` of `L_{xⁿ}` (`eSec`).
+    `presΦ P x : λ(L_x) ⊗ det(div ξ) ≃ λ(L_{xt}) ⊗ det(div eₙ)` goes down along `ξ` and up
+    along `eₙ`, using D3d-2c's frame steps.
+  - `presElt P x := pairOf (presΦ P x) (presΦ P 1)`, a generator of `⟨L_x, L_t⟩`.
+  - `presBiadd P a b := biaddOf (presElt P (ab)) (presElt P a) (presElt P b)`.
+  - `presElt_same_n`: for presentations with the same `n`,
+    `χ(x) · presElt P' x = presElt P x`, with `χ` D3d-2c's character.
+  - `presElt_mulE`: refining `(n, ξ)` to `(n + m, ξ eₘ)` does not change `presElt`
+    (`presΦ_mulE`, with `det(eₙ) ⊗ det(eₘ) ≃ det(eₙ₊ₘ)` from `fstep_comp` and `fstep_congr`).
+  - **`presBiadd_indep`**: `presBiadd P a b = presBiadd P' a b` for all presentations `P`, `P'`.
+    Both are refined to level `n + n'`, then compared by `presElt_same_n` and `biaddOf_indep`.
+  - `exists_pres` (from D3c-1's `exists_section`); `canonBiadd`, `canonBiadd_eq`,
+    `canonBiadd_elt`.
+- **What is and is not canonical.**
+  - The isomorphism `canonBiadd a b t` is canonical: independent of the moving section, of `n`,
+    and of all choices in the steps (it uses only `stepN`, which is model-independent by D3d-2a).
+  - The generators `presElt P x` are not canonical: they move by a character of `A₀₁ˣ`.
+  - The chart frames are part of the setup (`L_u` is given by its transition function `u` on the
+    two charts).
+- **Not done.**
+  - Comparing D3c-2's `biaddOfSection`, which uses un-normalized steps along `nE` and `cubeNorm`,
+    with `canonBiadd`. Downstream work uses `canonBiadd`.
+  - Restating the other rows of "Results that inherit the model-dependent sign" via `stepN`
+    (D3d-3b).
+- **Reused.** D3d-2c (`fstep`, `fstep_comp`, `fstep_congr`, `reciprocity`, `chi_mul`, `eSec`),
+  D3c-1 (`exists_section`), `homCancel`, `endLineEquiv`, `pairDet`.
+- **Generality.** All `P1Cover`s over connected bases; all chart-trivial line bundles.
+- **Elaboration.** About 2 minutes. `presElt_same_n` and `presΦ_mulE` need raised heartbeats
+  (2M, 4M). The slow steps were rewrites inside frame steps, which were replaced by explicit
+  `congrArg`/`trans` terms and pre-stated hypotheses.
+- **Receipt.** `verification/universal_weierstrass/RECEIPT_2026-10-28_D3d3_canonical_biadditivity.txt`:
+  20 reports, all `[propext, Classical.choice, Quot.sound]`; both commands exit 0; the source
   scan is clean.

@@ -5,6 +5,19 @@ Updated 2026-10-28 for `codex/mumford-branch` (newest entry first; the 2026-10-1
 This page is the branch's current navigation and proof-boundary summary;
 dated reports remain historical evidence.
 
+## October 28 (Deligne D3d-3): the canonical biadditivity isomorphism of `⟨ , ⟩` (checked)
+
+Receipt `verification/universal_weierstrass/RECEIPT_2026-10-28_D3d3_canonical_biadditivity.txt` (20 reports, standard).
+`Deligne/CanonicalPairing.lean`:
+- presentations `L_t ≅ 𝒪(div ξ − n·[x₀ = 0])` (`Pres`), their pairing generators `presElt` and
+  biadditivity isomorphisms `presBiadd`;
+- **`presBiadd_indep`**: the biadditivity isomorphism does not depend on the presentation;
+  `canonBiadd` is the canonical one, for all chart-trivial `L_a`, `L_b`, `L_t` on curves finite
+  over `ℙ¹_R`, connected base.
+
+Not done: comparing D3c-2's `biaddOfSection` with `canonBiadd` (superseded), and restating the
+other sign-inheriting results via `stepN` (D3d-3b).
+
 ## October 28 (Deligne D3d-2c): reciprocity for frame steps on curves finite over `ℙ¹_R` (checked)
 
 Receipt `verification/universal_weierstrass/RECEIPT_2026-10-28_D3d2c_reciprocity.txt` (21 reports, standard).
