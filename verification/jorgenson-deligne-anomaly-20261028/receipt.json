@@ -1,0 +1,26 @@
+{
+ "slug": "deligne-anomaly",
+ "date": "20261028",
+ "base": "21327222e86004dd765b688a3999d5ed69e2e073",
+ "scope": "Deligne 11.1 metric independence via anomalies: change-of-metric formulas for the Deligne pairing in the P1 chart model; Noether anomaly on X_sigma (12 Delta h_Q(O) = Delta log||<omega,omega>||, from polyakov_scalar) and conformal invariance of Phi(X,O); abstract anomaly calculus (cocycle, Riemann-Roch combination for split bundles, balance with the BGS shape, metric independence of Phi), constant changes on X_sigma, and the bridge to deligne_11_2.",
+ "hypotheses": "BGS torsion anomaly for non-constant line-metric changes and for L != O; Riemann-Roch h0-h1 on X_sigma; torsion additivity on orthogonal sums; pairing anomaly on X_sigma beyond the chart model; ConnectedSpace and UniformSeeley inherited from polyakov_scalar; non-split metrics",
+ "audit_command": "lake env lean Verification/DeligneAnomalyAudit.lean",
+ "sources": {
+  "RequestProject/Jorgenson/ForwardDeligneAnomalyPairing.lean": "dbb878860cfd204d661de4ee4e50890580a7b868bb4c77e57b6ece5fed6453f5",
+  "RequestProject/Jorgenson/ForwardDeligneAnomalyNoether.lean": "65f1ac2912357b6396f3ab18d01786be8cdaa00d530c5f546352907f9ada6423",
+  "RequestProject/Jorgenson/ForwardDeligneAnomalyBalance.lean": "1532dc8e90081d5dd7663e5a1c637d138058cd353567931f166d2e10845e3fcc",
+  "Verification/DeligneAnomalyAudit.lean": "f76ab8d14b0535a55ab19b356265d3d45f75e37e13104995d5b5fec9f22db2e9"
+ },
+ "axiom_gate": {
+  "gate": "listed_axiom_receipts",
+  "expected_count": 13,
+  "observed_count": 13,
+  "missing": {},
+  "unexpected": {},
+  "violations": [],
+  "lean_errors": false,
+  "passed": true,
+  "scope": "Only declarations explicitly listed in the audit source."
+ },
+ "passed": true
+}
