@@ -27,7 +27,7 @@ The paper's own proofs cite external results; those appear under "Cited inputs".
 | Item | Status | Notes |
 |---|---|---|
 | Prop 2.1, 2.2 (Fay period asymptotics) | Open (cited: Fay [F2]) | Wentworth branch: Fay plumbing series |
-| Cor 2.3, Thm 2.4 (theta-norm limit) | Open | Finite-theta one-node limit checked earlier (conditional on coefficient inputs) |
+| Cor 2.3, Thm 2.4 (theta-norm limit) | Proved (input: Prop 2.2), one node, irreducible limit | `corollary_2_3`, `theorem_2_4` (`ForwardRiemannThetaDegeneration`): genus-g theta, dominated convergence of the theta series, Schur complement for det Im Ω. The printed Thm 2.4 constant log 2 must be ½ log 2 (forced by Cor 2.3); it cancels in Thm 3.13 |
 
 ## Section 3: proof of Deligne's conjecture
 

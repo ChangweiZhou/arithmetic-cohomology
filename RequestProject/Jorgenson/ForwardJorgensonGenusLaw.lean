@@ -97,12 +97,13 @@ structure OneNodeDegeneration (A : ℕ → ℝ) (g₁ g₀ : ℕ) where
   thm312 : Tendsto (fun t => logDetS₁ t - logDetS₀ t) F (𝓝 (logDetS₁' - logDetS₀'))
   /-- Theorem 3.11, with no small eigenvalues approaching zero -/
   thm311 : Tendsto (fun t => c₁ t - c₀ t) F (𝓝 (c₁' - c₀'))
-  /-- Theorem 2.4 for each family: theta_i = ½ log x_i + log 2 + theta_i' + o(1),
-  where x_i = 2π/(-log|τ_i|²) -/
+  /-- Theorem 2.4 for each family: theta_i = ½ log x_i + ½ log 2 + theta_i' + o(1),
+  where x_i = 2π/(-log|τ_i|²) (`Theta.OneNodePeriods.theorem_2_4`; the printed
+  constant log 2 is corrected to ½ log 2, and it cancels here) -/
   x₁ : α → ℝ
   x₀ : α → ℝ
-  thm24₁ : Tendsto (fun t => theta₁ t - (Real.log (x₁ t) / 2 + Real.log 2 + theta₁')) F (𝓝 0)
-  thm24₀ : Tendsto (fun t => theta₀ t - (Real.log (x₀ t) / 2 + Real.log 2 + theta₀')) F (𝓝 0)
+  thm24₁ : Tendsto (fun t => theta₁ t - (Real.log (x₁ t) / 2 + Real.log 2 / 2 + theta₁')) F (𝓝 0)
+  thm24₀ : Tendsto (fun t => theta₀ t - (Real.log (x₀ t) / 2 + Real.log 2 / 2 + theta₀')) F (𝓝 0)
   /-- Lemma 3.6 for each family, same rate ℓ -/
   lemma36₁ : Tendsto (fun t => x₁ t / ℓ t) F (𝓝 (1 / (2 * Real.pi)))
   lemma36₀ : Tendsto (fun t => x₀ t / ℓ t) F (𝓝 (1 / (2 * Real.pi)))
