@@ -1,0 +1,177 @@
+import RequestProject.Jorgenson.OmegaAdjKaehler.OmegaAdjFrames
+import RequestProject.Jorgenson.ForwardDeligneDualLineKaehler
+
+noncomputable section
+open AlgebraicGeometry CategoryTheory Opposite NumberField TopologicalSpace
+open ArithCoh.Projective ArithCoh.RelativeCanonical ArithCoh.SerreLambda ArithCoh.Geom
+open ArithCoh.Archimedean ArithCoh.Curves ArithCoh.Jorgenson.DeligneDualLine
+open ArithCoh.Archimedean.AffineSchemePoint
+
+namespace ArithCoh.Jorgenson.OmegaAdjKaehler
+
+variable {K : Type} [Field K] [NumberField K] (C : LCIProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : SmoothOfRelativeDimension 1 (genericFibreMap C.toProjectiveFlatRelativeCurve))
+
+local notation "C₀" => C.toProjectiveFlatRelativeCurve
+local notation "P" => space (𝓞 K) C.dimension
+local notation "Xσ" => complexFibre C.toProjectiveFlatRelativeCurve σ
+
+local instance atlasComplexAlgebra (Z : (complexFibre C.toProjectiveFlatRelativeCurve σ).Opens) :
+    Algebra ℂ Γ(complexFibre C.toProjectiveFlatRelativeCurve σ, Z) :=
+  affineSectionAlgebra (complexFibreMap C.toProjectiveFlatRelativeCurve σ) Z
+
+local instance : IsClosedImmersion C.embedding := C.closed
+
+local instance atlasPointTopology :
+    TopologicalSpace (ComplexRationalPoint C.toProjectiveFlatRelativeCurve σ) :=
+  complexRationalPointTopology C.toProjectiveFlatRelativeCurve σ
+
+/-- **Adjunction chart at `c`**: charts `j`, `a`, an affine ambient `V ⊆ U_j ∩ D₊(x_a)`, a basic
+open `D(g) ∋ c` of `ι⁻¹(X ∩ V)` inside the chosen coordinate chart of `c`, an adjunction
+derivation `δ` on it, and the **nondegeneracy** `δ(φ_c)(c) ≠ 0` (as membership of `c` in
+`D(δ φ_c)`). -/
+structure AdjunctionChart (c : ComplexRationalPoint C₀ σ) where
+  j : C.regularImmersion.ι
+  a : Fin (C.dimension + 1)
+  V : (P).Opens
+  hV : IsAffineOpen V
+  hj : V ≤ C.regularImmersion.U j
+  ha : V ≤ standardOpen (𝓞 K) C.dimension a
+  g : Γ(Xσ, fibreOpen C σ V)
+  hφ : (Xσ).basicOpen g ≤ (complexFibreChosenChart C₀ σ hSmooth c).affineOpen
+  δ : Derivation ℂ Γ(Xσ, (Xσ).basicOpen g) Γ(Xσ, (Xσ).basicOpen g)
+  hδ : IsAdjunctionDerivation C σ j a hj ha ((Xσ).basicOpen_le g) δ
+  mem : c.val default ∈ (Xσ).basicOpen
+    (δ (affineSectionRestriction hφ (complexFibreChosenChart C₀ σ hSmooth c).coordinate))
+
+namespace AdjunctionChart
+
+variable {C σ hSmooth} {c : ComplexRationalPoint C₀ σ} (D : AdjunctionChart C σ hSmooth c)
+
+/-- `u_c = δ(φ_c)`. -/
+def u : Γ(Xσ, (Xσ).basicOpen D.g) :=
+  D.δ (affineSectionRestriction D.hφ (complexFibreChosenChart C₀ σ hSmooth c).coordinate)
+
+/-- The frame domain `D(u_c)`. -/
+def dom : (Xσ).Opens := (Xσ).basicOpen D.u
+
+theorem mem_dom : c.val default ∈ D.dom := by
+  unfold dom u
+  exact D.mem
+
+theorem dom_le : D.dom ≤ (Xσ).basicOpen D.g := (Xσ).basicOpen_le D.u
+
+theorem dom_le_omega : D.dom ≤ complexFibreι C₀ σ ⁻¹ᵁ
+    (conormalCover C D.j ⊓ C.embedding ⁻¹ᵁ standardOpen (𝓞 K) C.dimension D.a) :=
+  fun x hx => by
+    have h := (Xσ).basicOpen_le D.g (D.dom_le hx)
+    exact ⟨D.hj h, D.ha h⟩
+
+theorem isUnit_u : IsUnit (resO D.dom_le D.u) :=
+  (Xσ).toRingedSpace.isUnit_res_basicOpen D.u
+
+/-- The frame of `complexLine (omegaAdj C)` at `c`: the pulled-back `omegaAdj` frame with its
+coordinate divided by `u_c`. -/
+def frame : ModuleTrivialOn (complexLine C₀ σ (omegaAdj C)) D.dom :=
+  scaleFrame ((fibreFrame C₀ σ (omegaAdjFrame C D.j D.a)).mono D.dom_le_omega)
+    (↑(D.isUnit_u.unit⁻¹)) (↑D.isUnit_u.unit) (by simp)
+
+
+theorem u_restrict {Z : (Xσ).Opens} (hZ : Z ≤ (Xσ).basicOpen D.g) (hZW : Z ≤ fibreOpen C σ W)
+    {W : (P).Opens} (hWV : W ≤ D.V) (δ' : Derivation ℂ Γ(Xσ, Z) Γ(Xσ, Z))
+    (hδ' : IsAdjunctionDerivation C σ D.j D.a (hWV.trans D.hj) (hWV.trans D.ha) hZW δ') :
+    resO hZ D.u = δ' (affineSectionRestriction (hZ.trans D.hφ)
+      (complexFibreChosenChart C₀ σ hSmooth c).coordinate) := by
+  rw [u, isAdjunctionDerivation_restrict C σ D.j D.a D.hV hWV D.hj D.ha D.g D.δ D.hδ hZ hZW δ' hδ']
+  congr 1
+  change resO hZ (resO D.hφ _) = resO _ _
+  rw [resO_resO]
+
+end AdjunctionChart
+
+
+theorem appLE_eq_resO {X Y : Scheme.{0}} (f : X ⟶ Y) {U U' : Y.Opens} {V : X.Opens}
+    (hU' : U' ≤ U) (e : V ≤ f ⁻¹ᵁ U') (x : Γ(Y, U)) :
+    f.appLE U V (e.trans (f.preimage_mono hU')) x = resO e (f.app U' (resO hU' x)) := by
+  simp only [resO, Scheme.Hom.appLE, ← CommRingCat.comp_apply, Category.assoc]
+  rw [Scheme.Hom.naturality_assoc, ← Functor.map_comp]
+  rfl
+
+/-- The pulled-back `omegaAdj` frames have transition `ρ(T_{ab} det A_{jk})` on `Z`. -/
+theorem fibre_omegaAdjFrame_transition (j k : C.regularImmersion.ι) (a b : Fin (C.dimension + 1))
+    {W : (P).Opens} (hW : IsAffineOpen W) (hj : W ≤ C.regularImmersion.U j)
+    (hk : W ≤ C.regularImmersion.U k) (ha : W ≤ standardOpen (𝓞 K) C.dimension a)
+    (hb : W ≤ standardOpen (𝓞 K) C.dimension b) {Z : (Xσ).Opens} (hZW : Z ≤ fibreOpen C σ W)
+    (h₁ : Z ≤ complexFibreι C₀ σ ⁻¹ᵁ
+      (conormalCover C j ⊓ C.embedding ⁻¹ᵁ standardOpen (𝓞 K) C.dimension a))
+    (h₂ : Z ≤ complexFibreι C₀ σ ⁻¹ᵁ
+      (conormalCover C k ⊓ C.embedding ⁻¹ᵁ standardOpen (𝓞 K) C.dimension b)) :
+    lineTransition (fibreFrame C₀ σ (omegaAdjFrame C j a)) (fibreFrame C₀ σ (omegaAdjFrame C k b))
+        Z h₁ h₂ =
+      ambientToFibre C σ W hZW (resO (le_inf ha hb)
+          ((coordinatePowerCocycle (𝓞 K) C.dimension (-((C.dimension + 1 : ℕ) : ℤ))).transition a b) *
+        (atlasEquationMatrix C.regularImmersion j k hW hj hk).det) := by
+  have hO : C.embedding ⁻¹ᵁ W ≤ (conormalCover C j ⊓ C.embedding ⁻¹ᵁ standardOpen (𝓞 K) C.dimension a) ⊓
+      (conormalCover C k ⊓ C.embedding ⁻¹ᵁ standardOpen (𝓞 K) C.dimension b) :=
+    le_inf (le_inf (C.embedding.preimage_mono hj) (C.embedding.preimage_mono ha))
+      (le_inf (C.embedding.preimage_mono hk) (C.embedding.preimage_mono hb))
+  unfold fibreFrame
+  rw [lineTransition_pullbackCoordinates]
+  have := appLE_eq_resO (complexFibreι C₀ σ) hO hZW
+    (lineTransition (omegaAdjFrame C j a) (omegaAdjFrame C k b) _ inf_le_left inf_le_right)
+  refine this.trans ?_
+  rw [lineTransition_res, omegaAdjFrame_transition C j k a b hW hj hk ha hb]
+  rfl
+
+
+/-- **Main transition law.** -/
+theorem AdjunctionChart.frame_transition {c c' : ComplexRationalPoint C₀ σ}
+    (D : AdjunctionChart C σ hSmooth c) (D' : AdjunctionChart C σ hSmooth c')
+    (p : ComplexRationalPoint C₀ σ) (h : p.val default ∈ D.dom) (h' : p.val default ∈ D'.dom)
+    (hs : p ∈ (complexFibreGlobalChartAt C₀ σ hSmooth c).source)
+    (hs' : p ∈ (complexFibreGlobalChartAt C₀ σ hSmooth c').source) :
+    complexLineTransitionAt (L := omegaAdj C) (U := D.dom) (V := D'.dom) C₀ σ D.frame D'.frame p h h' =
+      deriv ((complexFibreGlobalChartAt C₀ σ hSmooth c).symm.trans
+        (complexFibreGlobalChartAt C₀ σ hSmooth c'))
+        (complexFibreGlobalChartAt C₀ σ hSmooth c p) := by
+  have hz : complexFibreGlobalChartAt C₀ σ hSmooth c p ∈
+      ((complexFibreGlobalChartAt C₀ σ hSmooth c).symm.trans
+        (complexFibreGlobalChartAt C₀ σ hSmooth c')).source := by
+    refine ⟨(complexFibreGlobalChartAt C₀ σ hSmooth c).map_source hs, ?_⟩
+    change (complexFibreGlobalChartAt C₀ σ hSmooth c).symm
+      (complexFibreGlobalChartAt C₀ σ hSmooth c p) ∈ (complexFibreGlobalChartAt C₀ σ hSmooth c').source
+    rw [(complexFibreGlobalChartAt C₀ σ hSmooth c).left_inv hs]
+    exact hs'
+  obtain ⟨Z₀, i₀, i₁, a₀, a₁, hZ₀₀, hZ₀₁, r, b₀, b₁, hb₀, hb₁, hanchor, hs₀, hs₁, ht⟩ :=
+    complexFibreGlobalTransition_exists_coordinateCotangentFrames C₀ σ hSmooth c c' _ hz
+  have hr := principalChart_point_eq C₀ σ hSmooth c p hs Z₀ i₀ a₀ hZ₀₀ r hanchor hs₀
+  have hpZ₀ : p.val default ∈ Z₀ := by
+    rw [← hr]
+    exact (ComplexFibreAffinePoint.mem_range_toComplexRationalPoint_iff C₀ σ Z₀ _).mp ⟨r, rfl⟩
+  -- a common ambient affine open
+  have hxV : (C.embedding ≫ (𝟙 _)).base ((complexFibreι C₀ σ).base (p.val default)) ∈ D.V :=
+    (Xσ).basicOpen_le D.g (D.dom_le h)
+  have hxV' : (C.embedding ≫ (𝟙 _)).base ((complexFibreι C₀ σ).base (p.val default)) ∈ D'.V :=
+    (Xσ).basicOpen_le D'.g (D'.dom_le h')
+  obtain ⟨f, hfle, hxf⟩ := D.hV.exists_basicOpen_le ⟨_, hxV⟩ (show _ ∈ D.V ⊓ D'.V from ⟨hxV, hxV'⟩)
+  have hW : IsAffineOpen ((P).basicOpen f) := D.hV.basicOpen f
+  have hWV : (P).basicOpen f ≤ D.V := hfle.trans inf_le_left
+  have hWV' : (P).basicOpen f ≤ D'.V := hfle.trans inf_le_right
+  have hpW : p.val default ∈ fibreOpen C σ ((P).basicOpen f) := hxf
+  obtain ⟨g', hg'le, hpg'⟩ := (fibreOpen_isAffine C σ _ hW).exists_basicOpen_le ⟨_, hpW⟩
+    (show p.val default ∈ D.dom ⊓ D'.dom ⊓ Z₀ from ⟨⟨h, h'⟩, hpZ₀⟩)
+  have hZW : (Xσ).basicOpen g' ≤ fibreOpen C σ ((P).basicOpen f) := (Xσ).basicOpen_le g'
+  have hZD : (Xσ).basicOpen g' ≤ D.dom := hg'le.trans (inf_le_left.trans inf_le_left)
+  have hZD' : (Xσ).basicOpen g' ≤ D'.dom := hg'le.trans (inf_le_left.trans inf_le_right)
+  have hZ0 : (Xσ).basicOpen g' ≤ Z₀ := hg'le.trans inf_le_right
+  obtain ⟨δ1, hδ1⟩ := exists_isAdjunctionDerivation C σ D.j D.a hW (hWV.trans D.hj)
+    (hWV.trans D.ha) g'
+  obtain ⟨δ2, hδ2⟩ := exists_isAdjunctionDerivation C σ D'.j D'.a hW (hWV'.trans D'.hj)
+    (hWV'.trans D'.ha) g'
+  have e1 := D.u_restrict (hZD.trans D.dom_le) hZW hWV δ1 hδ1
+  have e2 := D'.u_restrict (hZD'.trans D'.dom_le) hZW hWV' δ2 hδ2
+  have hcmp := isAdjunctionDerivation_compare C σ D.j D'.j D.a D'.a hW (hWV.trans D.hj)
+    (hWV'.trans D'.hj) (hWV.trans D.ha) (hWV'.trans D'.ha) g' δ1 δ2 hδ1 hδ2
+  sorry
+
+end ArithCoh.Jorgenson.OmegaAdjKaehler
