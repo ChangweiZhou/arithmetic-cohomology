@@ -39,13 +39,11 @@ noncomputable section
 open scoped BigOperators nonZeroDivisors NNReal ENNReal
 open NumberField
 
-namespace ArithCoh.Zhang
-
-open ArithCoh.Faltings.Calculus
+-- Zhang's notions are added in the namespace of the Faltings structure so
+-- that dot notation `L.pow n`, `L.IsStrictlyEffective x` is available.
+namespace ArithCoh.Faltings.Calculus.MetrizedFractionalLine
 
 variable {K : Type*} [Field K] [NumberField K]
-
-namespace MetrizedFractionalLine
 
 /-- The hermitian norm `‖x‖_v = |x|_v · exp(s_v)` of a section `x`. -/
 def sectionNorm (L : MetrizedFractionalLine K) (x : K) (v : InfinitePlace K) : ℝ :=
@@ -75,11 +73,12 @@ theorem deg_pow (L : MetrizedFractionalLine K) (n : ℕ) :
   rw [map_pow]
   push_cast
   rw [Real.log_pow]
-  simp only [Finset.mul_sum]
-  rw [mul_sub, ← Finset.sum_neg_distrib]
-  congr 1
-  · ring
-  · exact Finset.sum_congr rfl fun v _ => by ring
+  have h : ∑ v : InfinitePlace K, (v.mult : ℝ) * ((n : ℝ) * L.logScale v) =
+      n * ∑ v : InfinitePlace K, (v.mult : ℝ) * L.logScale v := by
+    rw [Finset.mul_sum]
+    exact Finset.sum_congr rfl fun v _ => by ring
+  rw [h]
+  ring
 
 /-- A nonzero element of a fractional ideal has norm at least that ideal. -/
 theorem absNorm_le_of_mem (I : FractionalIdeal (𝓞 K)⁰ K) (hI : I ≠ 0) {x : K}
@@ -193,7 +192,7 @@ theorem exists_isStrictlyEffective_of_deg_pos (L : MetrizedFractionalLine K)
   obtain ⟨N, hN⟩ := exists_nat_gt (Real.log (m₁ / φ + 1) / d)
   refine ⟨N, fun n hn => ?_⟩
   set S := ∑ v : InfinitePlace K, (v.mult : ℝ) * L.logScale v with hS
-  set A : ℝ := (FractionalIdeal.absNorm L.lattice : ℚ) with hA
+  set A : ℝ := ((FractionalIdeal.absNorm L.lattice : ℚ) : ℝ) with hA
   have hApos : 0 < A := by rw [hA]; exact_mod_cast L.absNorm_pos
   have hdeg' : d = -Real.log A - S := rfl
   -- `m₁ / φ < exp(n d)`
@@ -219,13 +218,12 @@ theorem exists_isStrictlyEffective_of_deg_pos (L : MetrizedFractionalLine K)
       congr 1
       rw [hS, Finset.mul_sum, ← Finset.sum_neg_distrib]
       exact Finset.sum_congr rfl fun v _ => by ring
-    rw [hnorm, ← ENNReal.ofReal_toReal hM₁top, ← hm₁,
+    rw [hnorm, ← hM₁, ← ENNReal.ofReal_toReal hM₁top, ← hm₁,
       ← ENNReal.ofReal_mul (by positivity)]
-    have : ((φ : ℝ≥0∞) * ∏ w, ((f w : ℝ≥0∞)) ^ (InfinitePlace.mult w)) =
+    have : ((convexBodyLTFactor K : ℝ≥0∞) *
+        ((∏ w, (f w) ^ (InfinitePlace.mult w) : ℝ≥0) : ℝ≥0∞)) =
         ENNReal.ofReal (φ * Real.exp (-(n * S))) := by
-      rw [← hprod, ← NNReal.coe_mul, ENNReal.ofReal_coe_nnreal]
-      push_cast
-      rfl
+      rw [← ENNReal.coe_mul, ← ENNReal.ofReal_coe_nnreal, NNReal.coe_mul, hprod]
     rw [this, ENNReal.ofReal_lt_ofReal_iff (by positivity)]
     -- `A^n m₁ < φ exp(-n S)` ⟸ `m₁/φ < exp(n d) = exp(-n S) / A^n`
     have hAn : 0 < A ^ n := pow_pos hApos n
@@ -244,6 +242,4 @@ theorem exists_isStrictlyEffective_of_deg_pos (L : MetrizedFractionalLine K)
         mul_lt_mul_of_pos_right this (Real.exp_pos _)
     _ = 1 := by rw [← Real.exp_add]; simp [pow]
 
-end MetrizedFractionalLine
-
-end ArithCoh.Zhang
+end ArithCoh.Faltings.Calculus.MetrizedFractionalLine

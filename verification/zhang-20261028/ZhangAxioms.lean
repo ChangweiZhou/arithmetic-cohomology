@@ -1,0 +1,22 @@
+import RequestProject.Zhang
+open ArithCoh.Zhang ArithCoh.Faltings.Calculus
+#print axioms zhang_lemma_1_7
+#print axioms exists_basis_norm_le
+#print axioms exists_positive_twist
+#print axioms lam_le_lam_quotient_add
+#print axioms exists_basis_norm_le_lam
+#print axioms lemma_1_6_two_imp_one
+#print axioms combine_subexponential
+#print axioms eventually_lambda_lt_one
+#print axioms dInf_triangle
+#print axioms dInf_eq_zero_of_torsion
+#print axioms dInf_mul_right
+#print axioms selfIntersection_nonneg_of_twists
+#print axioms zhang_successive_minima
+#print axioms finite_small_points_of_selfIntersection_pos
+#print axioms sq_sub_eq_zero_of_sum_square_zero
+#print axioms sum_square_pos_of_torsion
+#print axioms faltingsHriljac_eq_zero_iff
+#print axioms MetrizedFractionalLine.deg_pos_of_pow_isStrictlyEffective
+#print axioms MetrizedFractionalLine.exists_isStrictlyEffective_of_deg_pos
+#print axioms subsingleton_of_prime_smul_surjective

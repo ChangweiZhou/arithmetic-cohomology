@@ -1,5 +1,8 @@
 # Arithmetic cohomology
 
+**Zhang branch (2026-10-28):** formalization workbench for Zhang, *Positive
+line bundles on arithmetic surfaces* (1992); see [docs/ZHANG/README.md](docs/ZHANG/README.md).
+
 ## Branch guide (2026-10-12)
 
 Start with [this branch's current status and critical path](docs/BRANCH_STATUS.md).
