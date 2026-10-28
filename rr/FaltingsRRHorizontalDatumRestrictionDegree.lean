@@ -28,9 +28,9 @@ coordinate/coefficient datum. The point map itself is not an argument. -/
 def actualRRDatumRestrictionFrameNorm (σ : K →+* ℂ)
     (d : ∀ q : ComplexRationalPoint C σ, (datumDegree% ActualRRPointGreenDatum) C σ N q) : ℝ :=
   ‖(actualRRSupportFrameMetricMatrix C E σ N hN
-    (fun j => (d (primeHorizontalOriginalPoint C E σ j)).coordinate)
-    (fun j => (d (primeHorizontalOriginalPoint C E σ j)).coefficient)
-    (fun j => (d (primeHorizontalOriginalPoint C E σ j)).coefficient_pos)).det‖
+    (fun j => (datumDegree% ActualRRPointGreenDatum.coordinate) (d (primeHorizontalOriginalPoint C E σ j)))
+    (fun j => (datumDegree% ActualRRPointGreenDatum.coefficient) (d (primeHorizontalOriginalPoint C E σ j)))
+    (fun j => (datumDegree% ActualRRPointGreenDatum.coefficient_pos) (d (primeHorizontalOriginalPoint C E σ j)))).det‖
 
 theorem actualRRDatumRestrictionFrameNorm_pos (σ : K →+* ℂ)
     (d : ∀ q : ComplexRationalPoint C σ, (datumDegree% ActualRRPointGreenDatum) C σ N q) :

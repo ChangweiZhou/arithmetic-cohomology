@@ -97,6 +97,33 @@ private theorem actualRRTransOfBijective_toLinearMap {M₁ M₂ M₃ : Type*}
   ext x
   rfl
 
+/-- Generic: flat base change of an exact pair, phrased with `baseChange`. -/
+private theorem actualRRBaseChange_exact {R M₁ M₂ M₃ : Type*} [CommRing R]
+    [AddCommGroup M₁] [Module R M₁] [AddCommGroup M₂] [Module R M₂]
+    [AddCommGroup M₃] [Module R M₃] [Algebra R ℂ] [Module.Flat R ℂ]
+    (f : M₁ →ₗ[R] M₂) (g : M₂ →ₗ[R] M₃) (h : Function.Exact f g) :
+    Function.Exact (f.baseChange ℂ) (g.baseChange ℂ) := by
+  rw [LinearMap.baseChange_eq_ltensor, LinearMap.baseChange_eq_ltensor]
+  exact Module.Flat.lTensor_exact ℂ h
+
+/-- Generic: flat base change preserves injectivity. -/
+private theorem actualRRBaseChange_injective {R M₁ M₂ : Type*} [CommRing R]
+    [AddCommGroup M₁] [Module R M₁] [AddCommGroup M₂] [Module R M₂]
+    [Algebra R ℂ] [Module.Flat R ℂ]
+    (f : M₁ →ₗ[R] M₂) (h : Function.Injective f) :
+    Function.Injective (f.baseChange ℂ) := by
+  rw [LinearMap.baseChange_eq_ltensor]
+  exact Module.Flat.lTensor_preserves_injective_linearMap (M := ℂ) f h
+
+/-- Generic: base change preserves surjectivity. -/
+private theorem actualRRBaseChange_surjective {R M₁ M₂ : Type*} [CommRing R]
+    [AddCommGroup M₁] [Module R M₁] [AddCommGroup M₂] [Module R M₂]
+    [Algebra R ℂ]
+    (f : M₁ →ₗ[R] M₂) (h : Function.Surjective f) :
+    Function.Surjective (f.baseChange ℂ) := by
+  rw [LinearMap.baseChange_eq_ltensor]
+  exact LinearMap.lTensor_surjective ℂ h
+
 set_option maxHeartbeats 1000000 in
 /-- Literal exterior square for the original arithmetic five-term row after
 scalar extension. The original inclusion, restriction and Ext connecting
@@ -185,17 +212,16 @@ def arithmeticOriginalFiveTermInsertion_naturality
   have sh : eB1.toLinearMap.comp f1 = g1.comp eA1.toLinearMap := by
     rw [hA1]
     exact (originalPointInclusion1% C σ E N hN).trans (LinearMap.comp_assoc _ _ _)
-  let hf0 : Function.Exact f0 fq :=
-    Module.Flat.lTensor_exact ℂ (originalH0Exact% C E N hN)
-  let hfq : Function.Exact fq fδ :=
-    Module.Flat.lTensor_exact ℂ (originalQDeltaExact% C E N hN)
-  let hfδ : Function.Exact fδ f1 :=
-    Module.Flat.lTensor_exact ℂ (originalDeltaH1Exact% C E N hN)
-  let hf0inj : Function.Injective f0 :=
-    Module.Flat.lTensor_preserves_injective_linearMap (M := ℂ)
-      (originalImageInclusion C E N 0) (originalH0Injective% C E N hN)
-  let hf1surj : Function.Surjective f1 :=
-    LinearMap.lTensor_surjective ℂ (originalH1Surjective% C E N hN)
+  have hf0 : Function.Exact f0 fq :=
+    actualRRBaseChange_exact _ _ (originalH0Exact% C E N hN)
+  have hfq : Function.Exact fq fδ :=
+    actualRRBaseChange_exact _ _ (originalQDeltaExact% C E N hN)
+  have hfδ : Function.Exact fδ f1 :=
+    actualRRBaseChange_exact _ _ (originalDeltaH1Exact% C E N hN)
+  have hf0inj : Function.Injective f0 :=
+    actualRRBaseChange_injective _ (originalH0Injective% C E N hN)
+  have hf1surj : Function.Surjective f1 :=
+    actualRRBaseChange_surjective _ (originalH1Surjective% C E N hN)
   imageFiveTermInsertion_naturality f0 fq fδ f1 g0 gq gδ g1
     hf0inj hf0 hfq hfδ hf1surj
     (PointPair.seqF_zero_injective φ S hS) (PointPair.seqFG_exact φ S hS 0)
