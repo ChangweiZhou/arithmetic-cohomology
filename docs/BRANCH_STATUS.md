@@ -5,6 +5,18 @@ Updated 2026-10-28 for `codex/mumford-branch` (newest entry first; the 2026-10-1
 This page is the branch's current navigation and proof-boundary summary;
 dated reports remain historical evidence.
 
+## October 28 (Deligne D3d-2c): reciprocity for frame steps on curves finite over `ℙ¹_R` (checked)
+
+Receipt `verification/universal_weierstrass/RECEIPT_2026-10-28_D3d2c_reciprocity.txt` (21 reports, standard).
+`Deligne/Reciprocity.lean`:
+- moving sections as data (`MovSec`) and the frame step `fstep` (normalized step + chart frame);
+- frame steps compose (`fstep_comp`) and commute up to a bundle-independent constant
+  (`fstep_commute`);
+- two moving sections of one bundle differ by `χ(y)·(1 ⊗ ρ)` with `χ` a character of `A₀₁ˣ`
+  (`reciprocity`, `chi_mul`).
+
+Next: D3d-3, the canonical biadditivity isomorphism and its independence of the presentation.
+
 ## October 28 (Deligne D3d-2b): composition of divisor steps (checked)
 
 Receipt `verification/universal_weierstrass/RECEIPT_2026-10-28_D3d2b_step_composition.txt` (13 reports, standard).

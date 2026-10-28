@@ -12,7 +12,7 @@ Status values:
 - **Weierstrass**: proved only on the Weierstrass chart model, as a seed and regression test;
 - **open**: not yet done.
 
-## Generality summary (updated 2026-10-28, D3d-2b)
+## Generality summary (updated 2026-10-28, D3d-2c)
 
 This table separates what is proved **in general** from what is proved **only for specific
 curves**. Instances (`ℙ¹`, Weierstrass) serve as regression tests, not as the deliverable.
@@ -23,7 +23,7 @@ curves**. Instances (`ℙ¹`, Weierstrass) serve as regression tests, not as the
 | 1.1 | geometric input (flat Čech terms, finitely generated `Rf_*`) | projective flat curves over noetherian `R` with a two-open trivializing cover (`CurveCoherence`) | — | ≥ 3 opens; non-projective proper curves |
 | 4 | Picard categories, `det` as a determinant functor, `V(Vect)` | **general** | — | — |
 | 6 | `N_{A/R}`; `⟨𝒪(D), M⟩ = N_{D/S}(M|_D)` for `D` finite locally free; additivity; base change; **`⟨L, M⟩` for arbitrary line bundles** as `det Rf_*((L−𝒪)(M−𝒪))`, with symmetry | **general** (D3; D3b-1 `pairDet`, `pairDetComm`, for two-chart curves with chart-trivial bundles) | Weil reciprocity, symbols, symmetry sign: `ℙ¹_S` only | symbols / Weil reciprocity on general curves; bundles not trivial on the charts |
-| 7.1–7.4 | (7.1.1); `det` of short exact sequences of complexes; (7.2.1) for `𝒪(D)` on arbitrary perfect models; (7.2.1)/(7.3.1) in determinant form, `⟨𝒪(D), M⟩ ≅ N_D(M)` for arbitrary `M`; the cube (7.4.1) when a factor is `𝒪(E)`, i.e. biadditivity in each slot; `⟨M, 𝒪(D − E)⟩ ≅ N_D(M) N_E(M)^{-1}`; `D = D₀ + D₁` meeting both charts | **general** for two-chart curves (`ner`, `detSES`, `divisorDetOfModels`; D3b-1 `pairDetDivisor`, `pairDetAdd`, `pairDetAddLeft`, `pairDetDiff`, `pairDetTwoCharts`) | — ; **general divisors** meeting both charts (D3b-2 `GDiv`, `GDiv.step`, `pairDetGDiv`, `pairDetAddGen`); **general biadditivity** `⟨a⊗b, c⟩ ≅ ⟨a,c⟩⊗⟨b,c⟩` for all `a`, `b` and every `c` with a presentation `𝒪(D − E)` (`pairDetBiadd`) | **biadditivity of `⟨,⟩` for all chart-trivial line bundles** on curves finite and locally free over `ℙ¹_R`, connected base (`P1Cover.biadd`, D3c-2) — **constructed from a presentation; the restriction isomorphisms are the frame-independent norm cubes (D3d-1); independence of the moving section open (D3d-2/3)**, via the moving lemma (D3c-1/D3c-2: Serre vanishing, the uniform section `s|_E = 1`, flatness of `Γ(D, ·)` after any base change); still open: curves not finite over `ℙ¹_R` in this form, bundles not trivial on the charts, disconnected bases (D4e-2) |
+| 7.1–7.4 | (7.1.1); `det` of short exact sequences of complexes; (7.2.1) for `𝒪(D)` on arbitrary perfect models; (7.2.1)/(7.3.1) in determinant form, `⟨𝒪(D), M⟩ ≅ N_D(M)` for arbitrary `M`; the cube (7.4.1) when a factor is `𝒪(E)`, i.e. biadditivity in each slot; `⟨M, 𝒪(D − E)⟩ ≅ N_D(M) N_E(M)^{-1}`; `D = D₀ + D₁` meeting both charts | **general** for two-chart curves (`ner`, `detSES`, `divisorDetOfModels`; D3b-1 `pairDetDivisor`, `pairDetAdd`, `pairDetAddLeft`, `pairDetDiff`, `pairDetTwoCharts`) | — ; **general divisors** meeting both charts (D3b-2 `GDiv`, `GDiv.step`, `pairDetGDiv`, `pairDetAddGen`); **general biadditivity** `⟨a⊗b, c⟩ ≅ ⟨a,c⟩⊗⟨b,c⟩` for all `a`, `b` and every `c` with a presentation `𝒪(D − E)` (`pairDetBiadd`) | **biadditivity of `⟨,⟩` for all chart-trivial line bundles** on curves finite and locally free over `ℙ¹_R`, connected base (`P1Cover.biadd`, D3c-2) — **constructed from a presentation; the restriction isomorphisms are the frame-independent norm cubes (D3d-1); comparison of two moving sections of one bundle by a character of `A₀₁ˣ` (D3d-2c, `reciprocity`, `chi_mul`); independence of the presentation open (D3d-3)**, via the moving lemma (D3c-1/D3c-2: Serre vanishing, the uniform section `s|_E = 1`, flatness of `Γ(D, ·)` after any base change); still open: curves not finite over `ℙ¹_R` in this form, bundles not trivial on the charts, disconnected bases (D4e-2) |
 | 7.1–7.4 (models) | dependence of the divisor step `λ(B) ≃ λ(B') ⊗ det V` on the model of `B'` | **general** (D3d-2a): it changes by `(−1)^{lv}` when the window grows by `l` (`stepW_extend`); the normalized step `stepN = (−1)^{nv} step` is model-independent (`stepN_eq_stepW`) | — | D3c-2's isomorphisms use the un-normalized `step`; their sign behaviour is settled in D3d-3 |
 | 7.5 (Serre duality) | Serre duality `C(ω ⊗ L^{-1}) ≃ C(L)^∨[−1]` and `det RΓ(ω ⊗ L^{-1}) ≅ det RΓ(L)` | **general** for two-chart data satisfying the lattice conditions (`isSerreDuality_of_lattice`), with the window models (`fp_finite_of_box`, `fp_hext`); **every** vector bundle on `ℙ¹_R` trivial on the two charts, split or not (`p1Bundle_isSerreDuality`, `p1BundleData`); transfer along chart isomorphisms (`SerreData.transfer`) | Weierstrass `𝒪`, `π^*𝒪(±m)` (via transfer from `ℙ¹`) | lattice conditions for general curves finite over `ℙ¹` (local trace duality); bundles not trivial on the charts |
 | 7.5.1 | `(det Rf_*(L − 𝒪))^{⊗2} ≅ ⟨L, L ⊗ ω^{-1}⟩` | **general** for any two-chart curve with Serre duality data and `L = 𝒪(D)`, `D` a relative effective divisor principal in a chart (`var2OfSerreData`, D4e-1); for two-chart curves finite and locally free over `ℙ¹_R` with `π_*𝒪`, `π_*L` trivial on the charts, connected base, Serre duality supplied by transfer (`var2OfP1Transfer`) | regression: `𝒪(d·[0])` on `ℙ¹_R` (`p1Var2`), `𝒪(3m·O)` on the Weierstrass family (`wVar2`, `wVar2General`) | `L` not of the form `𝒪(D)` with `D` principal in a chart; disconnected bases (D4e-2) |
@@ -1378,3 +1378,47 @@ connected base.
   multiplicativity of the comparison character.
 - **Receipt.** `verification/universal_weierstrass/RECEIPT_2026-10-28_D3d2b_step_composition.txt`
   13 reports, all `[propext, Classical.choice, Quot.sound]`; both commands exit 0; the source scan is clean.
+
+## D3d-2c details (2026-10-28): reciprocity for frame steps
+
+`Deligne/Reciprocity.lean`. Setting: `P1Cover` (a curve finite and locally free of degree `d` over
+`ℙ¹_R`), connected base, chart-trivial line bundles `L_u`, `u ∈ A₀₁ˣ`.
+
+- **New definitions.**
+  - `MovSec w`: a moving section `σ = (σ₀, 1 + y c)` of `L_w` (`ρ₀ σ₀ = w ρ₁(1 + y c)`), with the
+    rank `d` of `A₀/σ₀`. `MovSec.mul` is the product (`s₀ = τ₀σ₀`). `eSec n = (x₀ⁿ, 1)` is the
+    denominator section of `L_{xⁿ}`.
+  - `fstep σ y v : λ(L_v) ≃ λ(L_y) ⊗ det(A₀/σ₀)` for `v = y w`: D3d-2a's normalized step `stepN`
+    along `sDiv`, followed by the chart-`0` frame `sV`.
+  - `mulΔ σ τ : det σ ⊗ det τ ≃ det(στ)`, from `0 → A₀/σ₀ →(τ₀·) A₀/τ₀σ₀ → A₀/τ₀ → 0`
+    (`ses_mulQ_redQ`).
+  - `commΔ σ ξ : det σ ⊗ det ξ ≃ det ξ ⊗ det σ`, from the two filtrations of `A₀/σ₀ξ₀`. It does
+    not involve any bundle.
+  - `ratio ξ ξ' y`, `chi ξ ξ' y`.
+- **Proved.**
+  - `fstep_comp`: `σ` then `τ` is the step along `στ`, through `mulΔ`. It comes from D3d-2b's
+    `stepN_comp`, via `sDiv_stepN_comp`.
+  - `fstep_congr`: congruence in the data `(w, s₀, c, d)`.
+  - `fstep_commute`: the steps along `σ` and `ξ` commute up to `commΔ σ ξ`, for every bundle
+    `L_y`.
+  - `square_compare`, `thetaOf_spec`: abstract line lemmas. They give the square argument:
+    `r_{yz} = Θ_σ(r_y)`, with `Θ_σ` a fixed endomorphism of the line `Hom(det ξ, det ξ')`, hence
+    a scalar (`ratio_mul_eq`, `ratio_mul`).
+  - **`reciprocity`**: for two moving sections `ξ`, `ξ'` of the same `L_u` and **every** `y`,
+    `T_{ξ'}(y) T_ξ(y)⁻¹ = χ(y) · (1 ⊗ ρ)` with `ρ = r_1`.
+  - **`chi_mul`**, `chi_one`: `χ` is a character of `A₀₁ˣ`. The square argument gives
+    `χ(yz) = χ(y)χ(z)` for every `z` with a moving section (`chi_mul_of_mov`). These are
+    `xⁿ` (`eSec`) and `b xⁿ` for `n` large (the uniform moving lemma `exists_section`, D3c-1);
+    cancelling `χ(xⁿ)` gives all `a, b`.
+- **Reused.** D3c-1/D3c-2 (`sDiv`, `sV`, `exists_section`, flatness), D3d-2a (`stepN`), D3d-2b
+  (`stepN_comp`), `homCancel`, `endLineEquiv`, `invertible_hom`, `detMulEquiv`,
+  `detMulEquiv_natural`.
+- **Generality.** All `P1Cover`s over connected bases and all chart-trivial line bundles. The
+  local symbol is not computed explicitly. Only its existence as a bundle-independent constant is
+  used, which is all that canonicity needs.
+- **Elaboration.** About 1.5 minutes. `fstep_symm_tmul`, `fstep_comp` and `ratio_mul_eq` need
+  `maxRecDepth 8000`. The operator `Θ_σ` is stated abstractly (`thetaOf`): when it was
+  instantiated directly, kernel checking took over 6 minutes.
+- **Receipt.** `verification/universal_weierstrass/RECEIPT_2026-10-28_D3d2c_reciprocity.txt`:
+  21 reports, all `[propext, Classical.choice, Quot.sound]`; both commands exit 0; the source
+  scan is clean.
