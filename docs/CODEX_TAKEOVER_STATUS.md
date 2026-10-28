@@ -20,7 +20,7 @@ bytes bound by `verification/codex-takeover-20261028/actual-line-defect/receipt.
 and `Quot.sound`. Coefficients also respect composition of actual maps.
 This is an actual-object interface, not a construction of a canonical DRR map.
 
-## Exact open gates
+## Historical full-branch gates (outside the narrowed assignment)
 
 1. Attach the checked actual-carrier adapter to the actual
    canonical determinant/Deligne equivalence, carrier identifications and actual
@@ -69,3 +69,22 @@ source-bound producers and twenty-nine standard-axiom reports; it has been
 sent for Jorgenson integration. This supplies the chart-level consumer
 geometry. It does not close DRR's canonical determinant map, integral D2
 filtration equality, global sheaf gluing or the same-map metric comparison.
+
+## Current assignment: Deligne's paper and Jorgenson glue only
+
+The latest user instruction limits this agent to formalizing Deligne's
+paper and gluing it to Jorgenson. The historical DRR Stage-1/full-branch
+gates above remain mathematical context, not independent active objectives.
+No further work is requested beyond a numbered Deligne result or its exact
+Jorgenson consumer. The surface scope remains the original arithmetic
+surfaces; no arbitrary-base expansion.
+
+Required global glue is checked in local `bada98c40`: the actual original
+omegaAdj/Kähler complex-fibre sheaf isomorphism, six bound producers and
+twelve fully qualified ordinary reports. Root owns integration.
+The next active paper item is Deligne §9/Theorem 9.9 via the actual
+K-to-complex field-cover base change (F1c), its geometric/bundle attachment
+and canonical same-carrier maps. Standalone supported-row/D2 or metric
+infrastructure is inactive unless an exact paper/consumer dependency
+requires it. A class-level equality or norm-defect adapter is not a
+canonical-map endpoint.
