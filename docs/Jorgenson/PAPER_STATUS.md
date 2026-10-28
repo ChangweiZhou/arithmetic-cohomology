@@ -70,9 +70,9 @@ Spectral input for this section:
 
 | Item | Status | Notes |
 |---|---|---|
-| Prop 7.1, Thm 7.2 | Open (cited: Faltings, [ABMNV], [Sm]) | g = 1 cases of 7.2 proved: `theorem_8_2` for all three spin twists |
-| Thm 7.3 | Proved at g = 1 (input: Faltings' explicit genus-one δ); open in general | `equations_8_8_8_9` |
-| Thm 7.4 | Open | |
+| Prop 7.1, Thm 7.2 | Thm 7.2 deduction proved (inputs: constancy of (7.7), Thm 1.2); Prop 7.1 cited | `Section7.theorem_7_2`. g = 1 cases of 7.2 proved unconditionally: `theorem_8_2` for all three spin twists |
+| Thm 7.3 | Deduction proved (inputs: (7.13) from [J1], (7.14)); g = 1 proved with Faltings' explicit δ | `Section7.theorem_7_3`, `summary_theorem_7_3`; g = 1: `equations_8_8_8_9` |
+| Thm 7.4 | Deduction proved (inputs: equal Chern forms, normalization (7.6)) | `Section7.theorem_7_4` |
 
 ## Section 8: elliptic curves
 

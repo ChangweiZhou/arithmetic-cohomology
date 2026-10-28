@@ -1,0 +1,57 @@
+{
+  "scope": "Jorgenson Section 7: the paper's deductions of Theorem 7.2 (from constancy of (7.7) and Theorem 1.2), Theorem 7.3 (from (7.13) and (7.14)), Theorem 7.4 (from equal Chern forms and the normalization (7.6)) and the summary relations.",
+  "endpoint": {
+    "theorem_7_3": "delta(X) + 8 log 2pi = -6 c_Ar + a(g)",
+    "open_inputs": "Faltings' Prop 7.1, constancy of (7.7) (ABMNV/Smith), [J1] Thm 7.1 giving (7.13), the Chern-form comparison and the normalization computation for Thm 7.4"
+  },
+  "source_pin": {
+    "base_commit": "f53503bf5e59b4b14a4ddc7ce5f66a35d144f941",
+    "files": {
+      "RequestProject/Jorgenson/ForwardJorgensonSection7.lean": "b74beeff6a56616ebdcf8250da3809be20fbf9563a4bd1144461aa281256b8ed",
+      "Verification/JorgensonSection7Audit.lean": "4485b97dd7414f0487f63150e3b9e4606f69251909123a44d369adcec2f71415"
+    }
+  },
+  "configs": {
+    "lakefile.toml": "b1481968ce2912f2b85288fc18aa05fb22750e4083f9e03f49f59a8814ba268a",
+    "lake-manifest.json": "116c6ef00aa899fb38c08c5e4c92c0e434d0e7f9d574fcb5d4d42cc90ffb07cb",
+    "lean-toolchain": "db7bb24b756d745bbde83fe92718b51bd3625dae3701ba0f598d0eedcd3f3028"
+  },
+  "toolchain": "leanprover/lean4:v4.28.0",
+  "mathlib_provenance": "Mathlib v4.28.0 built from source in this environment; no cache.",
+  "limits": {
+    "seconds": 180,
+    "virtual_memory_mib": 6500,
+    "threads": 1,
+    "heartbeats": "default (no increase)"
+  },
+  "terminal_records": [
+    {
+      "name": "build-ForwardJorgensonSection7",
+      "command": "lake --no-cache -v build +RequestProject.Jorgenson.ForwardJorgensonSection7:leanArts",
+      "exit_code": 0,
+      "log_sha256": "412b19913025c13ac44543ccb703eee67c17406d4b4087a34018435d6b2a5097"
+    },
+    {
+      "name": "audit",
+      "command": "lake env lean -j1 --setup verification/jorgenson-section-7-20261027/setup.json Verification/JorgensonSection7Audit.lean",
+      "exit_code": 0,
+      "log_sha256": "3b76fddf585af1b97e7703cc786f8e42be57f446ec5eaad0f7423f1c571b0a78"
+    }
+  ],
+  "axiom_gate": {
+    "gate": "listed_axiom_receipts",
+    "expected_count": 4,
+    "observed_count": 4,
+    "missing": {},
+    "unexpected": {},
+    "violations": [],
+    "lean_errors": false,
+    "passed": true,
+    "scope": "Only declarations explicitly listed in the audit source."
+  },
+  "source_gate": {
+    "command": "python3 scripts/check_source.py",
+    "exit_code": 0
+  },
+  "passed": true
+}
