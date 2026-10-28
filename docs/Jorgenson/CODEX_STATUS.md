@@ -431,3 +431,28 @@ The four fresh builds and all 13 explicit-declaration axiom checks pass, with tw
 source/config-pinned dependency receipts checked in
 `verification/jorgenson-degeneration-global-differential-20261028/receipt.json` and
 `Verification/JorgensonDegenerationGlobalDifferentialAudit.lean`.
+
+## Function-level fixed-kernel matching
+
+Six modules (`FayPrincipalCoefficients`, `FayRegularReconstruction`, `FayVectorCauchy`,
+`FayExteriorKernelColumns`, `FayRegularKernelSewing`, `FayLocalKernelMatching`) now bridge the
+infinite coefficient solution to actual holomorphic functions. The actual regularized principal
+Cauchy kernel has coefficients `z^(-n-2)`, and its contour correction is exactly the reflected
+Laurent tail `τ*f(τ/z)/z²`. This reuses Mathlib's proved reciprocal binomial series and holomorphic
+power-series uniqueness. Banach-valued Cauchy coefficients commute with the bounded contour
+functional. The fixed double-Cauchy columns, with exterior extraction first, are thus the actual
+Taylor coefficients of the regular contour correction; they have the same derived geometric
+bound required by the existing infinite operator and Neumann theory.
+
+`solved_regularKernelTail` proves the actual regular function identity from the solved infinite
+coefficient equation. `sewnExterior_firstBranch` and `sewnExterior_secondBranch` combine it with
+the fixed kernel's marked-chart principal expansions to identify the actual exterior differential
+with the Laurent neck formula on both branches. No varying function-level sewing equation is
+assumed in the regular-kernel theorem. The fixed normalized third-kind kernel itself, and the
+transfer from these marked identities to the all-chart quotient overlap, remain to be supplied.
+The global symplectic marking, period asymptotics, genuine `OneNodePeriods`, and D2-D6 remain open.
+
+All six new modules freshly compiled sequentially; 26 explicit-declaration axiom checks and the
+source gate passed. Thirteen earlier source/config-pinned dependency receipts were checked in
+`verification/jorgenson-degeneration-kernel-matching-20261028/receipt.json` and
+`Verification/JorgensonDegenerationKernelMatchingAudit.lean`.
