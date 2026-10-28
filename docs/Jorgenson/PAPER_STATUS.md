@@ -168,6 +168,29 @@ They are to be proved on this branch from the algebraic isomorphism supplied by 
     X_σ, so it is requested from `codex/mumford-branch`.
   - Still open: H¹(V′) ≅ conj H⁰(V), H′ from H⁻¹ and A, and J₀/J₁.
 
+### Resume notes (2026-10-28, 21:00 UTC)
+
+Commit `5077c9e7` pushed in-progress modules. Each compiles and has no `sorry`, but has no final
+audit yet. They are:
+
+- the Polyakov layer ported to `LineAtlas` (`Surface/AtlasPort/ForwardJorgenson*`,
+  `Surface/AtlasPort/UniformHeat/`, `AreaScaling*`);
+- `ModelHeat/McKean.lean` (D3);
+- `ForwardDeligneMetricIndependenceH1.lean`;
+- `ForwardFayNeumann.lean`, an older partial Fay file.
+
+Still uncommitted and still being edited:
+
+- `ForwardDeligneMetricIndependence.lean` (§11.1–11.2 with the spectral Quillen norm);
+- `ForwardDeligneSerreDualSpectral.lean` (det′_L = det′_{L′} via eigenspace Hodge maps);
+- `ModelHeat/HyperbolicPeriodization.lean`;
+- `Surface/AtlasPlumbingPolyakov.lean` and `Surface/AtlasScalarPolyakov.lean` (Polyakov on
+  plumbing fibres);
+- five `Surface/AtlasPort/*` support files.
+
+Pending from `codex/mumford-branch`: `ForwardDeligneOmegaAdjKaehler` (ω ≅ Kähler, and the
+`DerivativeFrameAtlas`), which unblocks Lemma 1.3 (2)–(3) and Serre duality without hypotheses.
+
 ## Inputs handled on other branches
 
 - Faltings' results go to the Faltings branch:
