@@ -11,6 +11,25 @@ This is the authoritative current register; earlier “current”, “next” an
 - General-period quadratic/shifted heat summability, Gaussian/Poisson interchange, the two-stage Poisson and reciprocal theta equation, actual spectral control, the HeatTwoTerm O(t) remainder, WeakFEPair and auxiliary theta Mellin receiver are checked and published. See [ForwardEllipticAreaOneThetaPoissonCore.lean](https://github.com/ChangweiZhou/arithmetic-cohomology/blob/7c524e8a791e44c8b441d1d7e05dabd2e81c3475/RequestProject/Jorgenson/ForwardEllipticAreaOneThetaPoissonCore.lean) and [ForwardEllipticAreaOneThetaMellinCore.lean](https://github.com/ChangweiZhou/arithmetic-cohomology/blob/7c524e8a791e44c8b441d1d7e05dabd2e81c3475/RequestProject/Jorgenson/ForwardEllipticAreaOneThetaMellinCore.lean). Lambda is meromorphic; Lambda-zero is the entire regular part. The checked HasMellin statement is on Re(s)>1.
 - Previously completed square/row/eta and source-bound recovery packets are included in baseline `7c524e8a`. Their specific checked scope does not establish the general arbitrary-period endpoint below.
 
+## Newly checked paper Sections 5, 6, 8 and 9 in Jorgenson's normalization: 2026-10-28
+
+Receipt: `verification/jorgenson-paper-sections-5-6-8-9-20261027/receipt.json`.
+Audit: 26 axiom reports, using only the standard three axioms.
+
+The statement-by-statement map of the 2019 paper is now in
+[PAPER_STATUS.md](PAPER_STATUS.md). Proved in this packet:
+
+- **Sections 5–6:** Thm 5.1, Prop 6.1, Lemma 6.2, the §6 determinants and structure constants,
+  Thm 6.3 and a(0) = 6c_{Δ^c,Ar}.
+- **Section 8:** (8.3), Thm 8.2 and (8.8)–(8.9).
+- **Section 9:** Thm 9.2, Thm 9.3, Cor 9.4 (O-part) and (9.6)–(9.7).
+
+**Corrections to the printed text,** each with a Lean witness:
+
+- the µ_ca determinant constant is 3, not 1;
+- (9.1) needs the sign −2r·a;
+- the O(1)-part of Cor 9.4 and the final remark are normalization slips.
+
 ## Whole branch compiles and is axiom-clean: 2026-10-28
 
 Receipt: `verification/jorgenson-whole-branch-sweep-20261027/receipt.json`.

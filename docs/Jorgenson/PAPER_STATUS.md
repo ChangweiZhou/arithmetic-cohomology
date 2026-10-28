@@ -1,0 +1,110 @@
+# Jorgenson's paper: statement-by-statement status
+
+The paper is J. Jorgenson, *Degenerating hyperbolic Riemann surfaces and an evaluation of the
+constant in Deligne's arithmetic Riemann-Roch theorem*. This is the 30 May 2019 version, PDF
+SHA-256 `4d5994f70df575f0b87a0a04cc2d96c7d07e45d84e04a669f755dff925c9c9b4`.
+
+**Legend.**
+
+- **Proved**: compiled, and the axiom audit shows only `propext`, `Classical.choice` and
+  `Quot.sound`.
+- **Proved (input)**: proved from an explicitly named input, which is listed.
+- **Open**: not yet formalized.
+
+The paper's own proofs cite external results; those appear under "Cited inputs".
+
+## Section 0–1: Quillen metrics and the Mumford isomorphism
+
+| Item | Status | Lean / notes |
+|---|---|---|
+| (0.5)–(0.7) spectral zeta, det*, Quillen norm | Proved for the flat torus, P¹ and the spin covers | heat-zeta and determinant modules; no general compact-surface construction yet |
+| Prop 1.1 (Polyakov) | Open (cited: Seeley, ABMNV/BK/F1) | Exact on P¹ and the torus under constant rescaling (Lemma 6.2) |
+| Thm 1.2 | Open; g = 1 case proved | g = 1: `theorem_8_2`. The general case needs Moret-Bailly Thm 2.9 and Faltings norms |
+| Def 1.3, a(0) | Proved | `deligneA0Jorgenson`, metric-independent |
+
+## Section 2: degeneration of holomorphic data
+
+| Item | Status | Notes |
+|---|---|---|
+| Prop 2.1, 2.2 (Fay period asymptotics) | Open (cited: Fay [F2]) | Wentworth branch: Fay plumbing series |
+| Cor 2.3, Thm 2.4 (theta-norm limit) | Open | Finite-theta one-node limit checked earlier (conditional on coefficient inputs) |
+
+## Section 3: proof of Deligne's conjecture
+
+| Item | Status | Notes |
+|---|---|---|
+| Defs 3.1–3.3, Props 3.4–3.5 | Open (cited: [Lu], [JoLu1]) | Relative spectral theory with cusps |
+| Lemma 3.6 (collar length) | Open (cited: Wolpert) | |
+| Props 3.8, 3.10, Thm 3.11 | Open (cited: [JoLu1], [JoLu2]) | |
+| Thm 3.12 | Open (proved in §4) | |
+| Thm 3.13, a(g) = (1−g)a(0) | Open | The deduction from Thm 1.2, 2.4, 3.11, 3.12 and a(1) = 0 is next |
+
+## Section 4: relative hyperbolic spectral theory for S
+
+| Item | Status | Notes |
+|---|---|---|
+| Thms 4.1–4.3 (heat-kernel convergence) | Open | Wentworth: frozen-coefficient heat parametrix and Volterra correction |
+| Def 4.4, Thm 4.5, Def 4.6 | Open | |
+
+## Sections 5–6: a(0)
+
+| Item | Status | Lean |
+|---|---|---|
+| Lemmas 5.2, 5.3 | Superseded by a direct spectral proof of Thm 5.1 | |
+| Thm 5.1 | Proved (spectral input) | `theorem_5_1` |
+| Prop 6.1 (Vardi) | Proved (spectral input) | `proposition_6_1`; continuation in `ForwardSphereZetaContinuationCore` |
+| Lemma 6.2, (6.3) at g = 0, (6.4) | Proved | `lemma_6_2`, `zetaO_zero_genus_zero`, `volumes_6_4` |
+| §6 determinants and structure constants | Proved | `determinants_section_6` (constant **3** for µ_ca; the printed 1 is a typo), `structureConstants_section_6` |
+| Thm 6.3 | Proved (spectral input) | `theorem_6_3`, which equals `jorgensonA0` |
+| Additional Remark, a(0) = 6c_{Δ^c,Ar} | Proved | `a0_eq_six_cDeltaC_Ar` |
+
+Spectral input for this section:
+
+- Δ_O on the round sphere has eigenvalues n(n+1) with multiplicity 2n+1.
+- Δ_S = D²|_S has eigenvalues (k+1)² with multiplicity 2(k+1).
+- These are the classical enumerations; identifying them with the geometric operators on P¹ is
+  open.
+- Consistency check: both give ζ(0) = (1−g)/3 + d/2 − h⁰ (−2/3 and −1/6).
+
+## Section 7: Faltings and Quillen metrics
+
+| Item | Status | Notes |
+|---|---|---|
+| Prop 7.1, Thm 7.2 | Open (cited: Faltings, [ABMNV], [Sm]) | g = 1 cases of 7.2 proved: `theorem_8_2` for all three spin twists |
+| Thm 7.3 | Proved at g = 1 (input: Faltings' explicit genus-one δ); open in general | `equations_8_8_8_9` |
+| Thm 7.4 | Open | |
+
+## Section 8: elliptic curves
+
+| Item | Status | Lean |
+|---|---|---|
+| Prop 8.1 (small eigenvalue) | Not needed | The route via Wentworth Def 3.2 and the triple product avoids it |
+| (8.3), c_{Δ,fl} = log‖η‖⁴ | Proved | `equation_8_3` |
+| Thm 8.2, a(1) = 0 | Proved | `theorem_8_2` (Jacobi triple product, theta-null/eta identities, spin determinants) |
+| (8.8)–(8.9) | Proved (input: Faltings' explicit genus-one δ) | `equations_8_8_8_9` |
+
+## Section 9: Riemann–Roch metric
+
+| Item | Status | Lean |
+|---|---|---|
+| Def 9.1, Thm 9.2 | Proved (input: Deligne's (9.1), sign −2r·a) | `theorem_9_2`. The printed +2r·a leaves a 4r·a defect: `theorem_9_2_printed_sign_defect` |
+| Thm 9.3 | Proved (spectral input) | `theorem_9_3` |
+| Cor 9.4 | O-part proved | `corollary_9_4_O`. The O(1)-part does not follow (ζ_{O(1)}(0) = −7/6) |
+| (9.6) | Proved at g = 0 (δ(P¹) := −4 log 2π) and g = 1 | `equation_9_6_genus_zero`, `equation_9_6_genus_one` |
+| (9.7) | Proved at g = 0 | `equation_9_7_genus_zero` |
+| Final Additional Remark | Not reproducible | It equates a log 2π expression with the number ζ(0) |
+
+## Cited inputs to discharge
+
+1. Seeley small-time asymptotics and the Polyakov formula (Prop 1.1).
+2. Moret-Bailly Thm 2.9 and Faltings' metrics (Thm 1.2, Prop 7.1).
+3. Fay's period asymptotics (Props 2.1, 2.2).
+4. Wolpert's collar lemma (Lemma 3.6).
+5. Jorgenson–Lundelius relative spectral theory (Props 3.4, 3.5, 3.8, 3.10).
+6. The heat parametrix on degenerating surfaces (§4).
+7. The P¹ spectra.
+
+Foundations: the Wentworth branch's complex-fibre infrastructure (same toolchain). The
+differential-geometry repository (`qinz1yang/differential-geometry`) supplies ideas and targeted
+code: closed-manifold Laplacian spectrum, Weyl bounds, Euclidean heat kernel, and conformal
+Gauss–Bonnet.
