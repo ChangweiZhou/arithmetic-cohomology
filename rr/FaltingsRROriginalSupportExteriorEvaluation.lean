@@ -34,8 +34,8 @@ theorem originalEvaluatedTopForm_topDetVector
     {V : Type*} [AddCommGroup V] [Module ℂ V] {n : ℕ}
     (b : Module.Basis (Fin n) ℂ V) (e : V →ₗ[ℂ] (Fin n → ℂ)) :
     originalEvaluatedTopForm b e (topDetVector b) =
-      (fun i j : Fin n => e (b j) i).det := by
-  rw [originalEvaluatedTopForm, LinearMap.comp_apply, topDetVector,
+      Matrix.det (fun i j : Fin n => e (b j) i) := by
+  rw [originalEvaluatedTopForm, LinearMap.comp_apply, LinearEquiv.coe_coe, topDetVector,
     LinearEquiv.symm_apply_apply, detVector,
     exteriorPower.alternatingMapLinearEquiv_apply_ιMulti]
   change Matrix.det (fun i j : Fin n => e (b i) j) = _
@@ -92,8 +92,9 @@ def actualRRSuffixRowTopEvaluation :
 
 @[simp] theorem actualRRSuffixTopEvaluation_topDetVector :
     actualRRSuffixTopEvaluation C σ N ss b c (topDetVector b) =
-      (actualRRSuffixTailEvaluationMatrix C σ N ss b c).det :=
-  originalEvaluatedTopForm_topDetVector _ _
+      (actualRRSuffixTailEvaluationMatrix C σ N ss b c).det := by
+  rw [actualRRSuffixTopEvaluation, originalEvaluatedTopForm_topDetVector]
+  rfl
 
 @[simp] theorem actualRRSuffixRowTopEvaluation_topDetVector :
     actualRRSuffixRowTopEvaluation C σ hSmooth N hN p ss a b c₀ c
@@ -110,8 +111,12 @@ def actualRRSuffixRowTopEvaluation :
             (List.mem_cons_self))
         | .inr t => (c t).comp (actualRRSuffixPointEvaluation C σ N (p :: ss) ss[t.val]
             (List.mem_cons_of_mem p (List.getElem_mem t.isLt)))) (ab j) i)
-  simpa only [Matrix.submatrix_apply, Equiv.symm_apply_apply,
-    LinearMap.pi_apply, LinearMap.comp_apply, actualRRSuffixAdaptedEvaluationMatrix] using hd
+  rw [← hd]
+  congr 1
+  ext j k
+  rcases j with j | j <;>
+    simp only [Matrix.submatrix_apply, Equiv.symm_apply_apply, LinearMap.pi_apply,
+      LinearMap.comp_apply] <;> rfl
 
 /-- One exact rowExterior product, on an arbitrary retained tail exterior
 vector. There is no division by a coordinate or a chosen vector norm. -/

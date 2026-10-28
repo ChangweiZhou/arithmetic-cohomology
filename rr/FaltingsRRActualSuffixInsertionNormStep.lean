@@ -19,6 +19,8 @@ variable {K : Type} [Field K] [NumberField K]
 
 attribute [local instance] primeNormHasExt primeNormPointHasExt primeNormPointInjectives
 
+set_option maxHeartbeats 4000000 in
+set_option cleanup.letToHave false in
 /-- One literal suffix in the actual finite-prime ordering. This applies the
 existing original-image transitivity, not a replacement determinant map. -/
 def actualRRSuffixImageNormStep
