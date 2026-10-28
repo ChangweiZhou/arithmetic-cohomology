@@ -99,6 +99,30 @@ D1–D5, D1b and Thm 1.2.
 
 D1 is the highest priority. It is the cheapest milestone, and it fixes the shared family that D1b also needs.
 
+## Shared surface interface (added 2026-10-28): use it from D3 onward
+
+`RequestProject/Jorgenson/Surface/HolAtlasSurface.lean` defines `Surface.FiniteHolAtlas M`. It is a
+finite holomorphic chart cover built on Codex's `Conformal.transition` and `complexGroupoid`, and
+area densities on it are Codex's `Conformal.AtlasMetric`.
+
+Every compact complex 1-manifold has such an atlas (`FiniteHolAtlas.ofCompactManifold`), so two
+instances exist:
+
+- X_σ (`ofComplexFibre`);
+- Codex's plumbing fibres (`ofPlumbingFiber`, from `fiber_isManifold`).
+
+The Claude session is porting the analytic stack onto this interface:
+
+- resolvent and heat kernel;
+- Seeley expansion and zeta determinants;
+- Polyakov and Deligne's torsion metric.
+
+Today that stack is stated only for X_σ. After the port, its results apply to `Plumbing.Fiber B τ`.
+
+Please build D2–D5 (the spinor operator, heat kernels, relative traces) on `FiniteHolAtlas` and
+`AtlasMetric` too, rather than on a fiber-specific or X_σ-specific structure. Then the two halves meet
+without a second port.
+
 ## Kept by the Claude session
 
 - `UniformSeeley`: the heat chain with explicit constants. This closes `polyakov_scalar`.
