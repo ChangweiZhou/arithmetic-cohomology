@@ -24,7 +24,7 @@ Over any nontrivial commutative ring, for line bundles on two-chart curves (D3b-
   sign suffices in 7.11).
 * The pairing side of (7.6.2), which needs `ω ⊗ L^{-1}` in the form `𝒪(D')`.
 
-`NP` is an opaque copy of the norm line, so that tensor products of norm lines carry their
+`NP` is a type synonym (a plain `def`) for the norm line, so that tensor products of norm lines carry their
 additive-group structure.
 -/
 
@@ -92,7 +92,7 @@ def homTensorRight {A P Q : Type u} [AddCommGroup A] [Module R A] [AddCommGroup 
   (homInvEquiv A (P ⊗[R] Q)).trans ((rearr P Q (Module.Dual R A)).trans
     (TensorProduct.congr (homInvEquiv A P).symm (LinearEquiv.refl R Q)))
 
-/-- The norm line `⟨𝒪(D), M⟩`, as an opaque type (its additive structure comes from
+/-- The norm line `⟨𝒪(D), M⟩`, as a type synonym (a plain `def`; its additive structure comes from
 `AddCommGroup`, so tensor products of norm lines are additive groups). -/
 def NP (D : EffDiv R A0) (B : CBun R A0 A1) : Type u := D.pairing B.M0
 

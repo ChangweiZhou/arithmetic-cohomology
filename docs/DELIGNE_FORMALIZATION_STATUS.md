@@ -23,7 +23,7 @@ curves**. Instances (`ℙ¹`, Weierstrass) serve as regression tests, not as the
 | 1.1 | geometric input (flat Čech terms, finitely generated `Rf_*`) | projective flat curves over noetherian `R` with a two-open trivializing cover (`CurveCoherence`) | — | ≥ 3 opens; non-projective proper curves |
 | 4 | Picard categories, `det` as a determinant functor, `V(Vect)` | **general** | — | — |
 | 6 | `N_{A/R}`; `⟨𝒪(D), M⟩ = N_{D/S}(M|_D)` for `D` finite locally free; additivity; base change; **`⟨L, M⟩` for arbitrary line bundles** as `det Rf_*((L−𝒪)(M−𝒪))`, with symmetry | **general** (D3; D3b-1 `pairDet`, `pairDetComm`, for two-chart curves with chart-trivial bundles) | Weil reciprocity, symbols, symmetry sign: `ℙ¹_S` only | symbols / Weil reciprocity on general curves; bundles not trivial on the charts |
-| 7.1–7.4 | (7.1.1); `det` of short exact sequences of complexes; (7.2.1) for `𝒪(D)` on arbitrary perfect models; (7.2.1)/(7.3.1) in determinant form, `⟨𝒪(D), M⟩ ≅ N_D(M)` for arbitrary `M`; the cube (7.4.1) when a factor is `𝒪(E)`, i.e. biadditivity in each slot; `⟨M, 𝒪(D − E)⟩ ≅ N_D(M) N_E(M)^{-1}`; `D = D₀ + D₁` meeting both charts | **general** for two-chart curves (`ner`, `detSES`, `divisorDetOfModels`; D3b-1 `pairDetDivisor`, `pairDetAdd`, `pairDetAddLeft`, `pairDetDiff`, `pairDetTwoCharts`) | — | the cube with no factor of the form `𝒪(E)`; divisors that are not principal on a chart, or not of the form `D₀ + D₁` |
+| 7.1–7.4 | (7.1.1); `det` of short exact sequences of complexes; (7.2.1) for `𝒪(D)` on arbitrary perfect models; (7.2.1)/(7.3.1) in determinant form, `⟨𝒪(D), M⟩ ≅ N_D(M)` for arbitrary `M`; the cube (7.4.1) when a factor is `𝒪(E)`, i.e. biadditivity in each slot; `⟨M, 𝒪(D − E)⟩ ≅ N_D(M) N_E(M)^{-1}`; `D = D₀ + D₁` meeting both charts | **general** for two-chart curves (`ner`, `detSES`, `divisorDetOfModels`; D3b-1 `pairDetDivisor`, `pairDetAdd`, `pairDetAddLeft`, `pairDetDiff`, `pairDetTwoCharts`) | — ; **general divisors** meeting both charts (D3b-2 `GDiv`, `GDiv.step`, `pairDetGDiv`, `pairDetAddGen`); **general biadditivity** `⟨a⊗b, c⟩ ≅ ⟨a,c⟩⊗⟨b,c⟩` for all `a`, `b` and every `c` with a presentation `𝒪(D − E)` (`pairDetBiadd`) | the existence of presentations `𝒪(D − E)` (moving lemma via Serre vanishing) |
 | 7.5 (Serre duality) | Serre duality `C(ω ⊗ L^{-1}) ≃ C(L)^∨[−1]` and `det RΓ(ω ⊗ L^{-1}) ≅ det RΓ(L)` | **general** for two-chart data satisfying the lattice conditions (`isSerreDuality_of_lattice`), with the window models (`fp_finite_of_box`, `fp_hext`); **every** vector bundle on `ℙ¹_R` trivial on the two charts, split or not (`p1Bundle_isSerreDuality`, `p1BundleData`); transfer along chart isomorphisms (`SerreData.transfer`) | Weierstrass `𝒪`, `π^*𝒪(±m)` (via transfer from `ℙ¹`) | lattice conditions for general curves finite over `ℙ¹` (local trace duality); bundles not trivial on the charts |
 | 7.5.1 | `(det Rf_*(L − 𝒪))^{⊗2} ≅ ⟨L, L ⊗ ω^{-1}⟩` | **general** for any two-chart curve with Serre duality data and `L = 𝒪(D)`, `D` a relative effective divisor principal in a chart (`var2OfSerreData`, D4e-1); for two-chart curves finite and locally free over `ℙ¹_R` with `π_*𝒪`, `π_*L` trivial on the charts, connected base, Serre duality supplied by transfer (`var2OfP1Transfer`) | regression: `𝒪(d·[0])` on `ℙ¹_R` (`p1Var2`), `𝒪(3m·O)` on the Weierstrass family (`wVar2`, `wVar2General`) | `L` not of the form `𝒪(D)` with `D` principal in a chart; disconnected bases (D4e-2) |
 | 7.6 | `M(L ⊗ N) ≅ M(L) ⊗ M(N) ⊗ ⟨L, N⟩`, `M(L^{-1} ⊗ ω) ≅ M(L)`, and compatibility | determinant side, **general** (any `L`, `N`): `mDetMul` (with `⟨L,N⟩⊗⟨N,L⟩`), `mDetDual` (D4f-1); pairing side of (7.6.1) for `L = 𝒪(D)`, `N = 𝒪(E)`: `mPairMul` | — | pairing side of (7.6.2); commutativity of (7.5.1) with the two structures |
@@ -1051,3 +1051,49 @@ with chart rings `A₀`, `A₁`.
 - **Receipt.** `verification/universal_weierstrass/RECEIPT_2026-10-28_D4f1_var2_structures.txt`: 7
   reports, all `[propext, Classical.choice, Quot.sound]`; both commands exit 0; the source scan
   is clean.
+
+## D3b-2 details (2026-10-28): general divisors; general biadditivity modulo presentations
+
+`Deligne/GenDivisor.lean`, over any nontrivial commutative ring, for D3b-1's bundles.
+
+- **`GDiv B' B`** is a divisor step `B' = B(−D)`, given as a termwise exact sequence of Čech
+  complexes `0 → C(B') → C(B) → K → 0` with `H¹(K) = 0`. Here `V = H⁰(K) = Γ(D, B|_D)`.
+  - `D` may meet both charts and the overlap; nothing is assumed about its position.
+  - D3b-1's chart-supported divisors are the special case `GDiv.ofTwist`.
+  - The divisor of a section `s` is the case `K = coker(·s)`.
+- **Results.**
+  - `GDiv.m_ses`: the compatible fibre-product models form `0 → P' → P → V → 0`.
+  - **`GDiv.step`**: `λ(B) ≃ λ(B') ⊗ det V`.
+  - **`pairDetGDiv`**: `⟨𝒪(D), M⟩ ≃ Hom(det V_𝒪, det V_M) = N_{D/S}(M|_D)`.
+  - **`pairDetAddGen`**: the cube `⟨a, b(E)⟩ ≃ ⟨a, b⟩ ⊗ ⟨a, 𝒪(E)⟩` for general `E`. Its
+    restriction isomorphism comes from `𝒪_E`-module structures by `cubeNorm` (D3's
+    `normTensor`).
+  - **`pairDetDiffGen`**: `⟨x, c⟩ ≅ N_D(x) ⊗ N_E(x)^{-1}` for `c ⊗ 𝒪(E) = 𝒪(D)`.
+  - **`pairDetBiadd`**: `⟨a ⊗ b, c⟩ ≅ ⟨a, c⟩ ⊗ ⟨b, c⟩` for arbitrary `a`, `b` and every `c` that
+    has a presentation `𝒪(D − E)` by general divisors. With symmetry it holds in both slots.
+- **What remains: existence of presentations (the moving lemma).**
+  - Deligne's route is: for a relatively ample `E` and `n ≫ 0`, `H¹(L(nE)) = 0` (Serre vanishing)
+    and `H⁰` commutes with base change; a section `s` of `L(nE)` then gives `D = div(s)`, and
+    `L ≅ 𝒪(D − nE)`.
+  - In this framework `div(s)` is a `GDiv` with `K = coker(·s)`. `H¹(K) = 0` follows from
+    `H¹(L(nE)) = 0`, and `V` is finite projective by the cone of perfect models.
+  - Constructing `s` needs the overlap ring structure, which `CBun` does not record. The planned
+    setting is curves finite and locally free over `ℙ¹_R` with `E = π^*∞`:
+    - D4d-1's windows give `H¹` vanishing for `n ≥ N` and surjectivity
+      `H⁰(L(nE)) → L(nE)|_E`;
+    - lifting `1` gives `s` with `s|_E` a unit;
+    - then the norm of `s` along `π` has unit constant term at `∞`, so `·s` is injective on the
+      charts.
+
+    This works over any `R`, with no local-on-base or infinite-residue-field step. It is the
+    next milestone.
+- **Reused vs new.**
+  - Reused: D3b-1 (`CBun`, `pairDet`, `pairDetComm`, `cubeSwap`, `homTensorInv`, `rearr`,
+    `splitOff`, `normCongr`); D4a (`detSES`, `detConc0`); D4b-1 (`fpP0`, `fp_isQIso`, `ses1`,
+    `cechSES0_exact`); D4d-1 (`fpEquiv`); D1c (`modelIso`); D3 (`normTensor`).
+  - New: the declarations in the audit.
+- **Note.** `Var2Structure.lean` changed after D4f-1 in docstrings only ("type synonym" instead
+  of "opaque"); this receipt rebuilds it.
+- **Receipt.** `verification/universal_weierstrass/RECEIPT_2026-10-28_D3b2_general_divisors.txt`:
+  10 reports, all `[propext, Classical.choice, Quot.sound]`; both commands exit 0; the source
+  scan is clean.

@@ -5,6 +5,16 @@ Updated 2026-10-28 for `codex/mumford-branch` (newest entry first; the 2026-10-1
 This page is the branch's current navigation and proof-boundary summary;
 dated reports remain historical evidence.
 
+## October 28 (Deligne D3b-2): general divisors; general biadditivity modulo presentations (checked)
+
+Receipt `verification/universal_weierstrass/RECEIPT_2026-10-28_D3b2_general_divisors.txt` (10 reports, standard).
+`Deligne/GenDivisor.lean`:
+- divisors meeting both charts (`GDiv`) and the general divisor step;
+- (7.2.1) for general divisors, and the cube;
+- `⟨a⊗b, c⟩ ≅ ⟨a,c⟩⊗⟨b,c⟩` whenever `c = 𝒪(D − E)`.
+
+Next: existence of presentations (the moving lemma), for curves finite over `ℙ¹_R`.
+
 ## October 28 (Deligne D4f-1): the structures (7.6) (checked)
 
 Receipt `verification/universal_weierstrass/RECEIPT_2026-10-28_D4f1_var2_structures.txt` (7 reports, standard).
