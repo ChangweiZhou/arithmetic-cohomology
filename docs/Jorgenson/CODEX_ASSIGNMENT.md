@@ -149,6 +149,20 @@ case.
 - D4 should consume D3's outputs. Their statement shapes will be recorded in
   `docs/Jorgenson/PAPER_STATUS.md`.
 
+## D3 status (scalar part done, `ModelHeat/`)
+
+These are the outputs D4 consumes. Kernels are functions `ℝ → ℍ → ℍ → ℝ`. The convention is
+∂ₜ = y²(∂ₓ²+∂ᵧ²), so Wentworth's ∂̄*∂̄ = ¼(−Δ) uses K_h(t/4, ρ).
+
+- `heatKernel`, with the Gaussian bound `heatKernel_le`.
+- `hypKernel ℓ`, the Γ_ℓ periodization; `hypKernel_le` gives explicit ℓ-dependence.
+- `conjKernel ℓ`, the same kernel in collar coordinates (`conjKernel_conjQ`), and `parKernel`, the
+  parabolic periodization.
+- (4.13): `tendstoUniformlyOn_conjKernel` on compact collar boxes.
+- (4.14): `conjKernel_sub_le`, the off-diagonal decay estimate, uniform in ℓ.
+
+Not done: the heat equation for K_h, and the spinor kernel.
+
 ## Kept by the Claude session
 
 - `UniformSeeley`: the heat chain with explicit constants. This closes `polyakov_scalar`.

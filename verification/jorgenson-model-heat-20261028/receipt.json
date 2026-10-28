@@ -1,0 +1,27 @@
+{
+ "slug": "model-heat",
+ "date": "20261028",
+ "base": "74ce04817f4357c2ce4b1aa2bfff32caf46a89f0",
+ "scope": "D3 scalar: McKean heat kernel on h with Gaussian and exponential bounds, joint continuity; Gamma_ell periodization with explicit ell-dependence, invariance, uniform convergence; conjugated family uniform in ell with lattice counting, parabolic limit kernel, (4.14) off-diagonal estimate uniform in ell; (4.13) uniform convergence to the parabolic kernel on compact collar boxes.",
+ "hypotheses": "Heat equation/smoothness of K_h not proved; spinor kernel not started; (4.14) shape chosen without paper text, needs comparison with Jorgenson.",
+ "audit_command": "lake env lean Verification/JorgensonModelHeatAudit.lean",
+ "sources": {
+  "RequestProject/Jorgenson/ModelHeat/McKean.lean": "0b9543d43e969bd9ac0625a21e1ce098b5f7fbab92aa06f1b77f3f3bc38f1c92",
+  "RequestProject/Jorgenson/ModelHeat/HyperbolicPeriodization.lean": "c9c390b1ca5c70b7cf213df2b46287934b52169bcb891268a3c06c167d18b982",
+  "RequestProject/Jorgenson/ModelHeat/ConjugateFamily.lean": "dc7a0b5bf3535943050978fe1460fc70d88b9c2d7cdcfbf1adcb602dcac5df7a",
+  "RequestProject/Jorgenson/ModelHeat/CollarLimit.lean": "73acdfc1cd2a23aaef67dfb444960f42946c52fe12a5408cb3d20eda6276cd13",
+  "Verification/JorgensonModelHeatAudit.lean": "9cae09276873b5ad74a562ef411275484de9b7e694551ce5b41d38ac81d42c04"
+ },
+ "axiom_gate": {
+  "gate": "listed_axiom_receipts",
+  "expected_count": 42,
+  "observed_count": 42,
+  "missing": {},
+  "unexpected": {},
+  "violations": [],
+  "lean_errors": false,
+  "passed": true,
+  "scope": "Only declarations explicitly listed in the audit source."
+ },
+ "passed": true
+}
