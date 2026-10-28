@@ -16,7 +16,15 @@ Lean sources live in `RequestProject/Zhang/` and are collected by
 * Mathlib: heights (`Height.logHeight₁`), Minkowski's convex body theorem
   for fractional ideals, finite-dimensional normed spaces and quotients.
 
-Nothing here adds axioms or `sorry`. Statements whose proofs need inputs
+The Theorem 2.2 notions (`pow`, `sectionNorm`, `IsStrictlyEffective`) are
+declared in the namespace `ArithCoh.Faltings.Calculus.MetrizedFractionalLine`
+so that dot notation works on the Faltings structure; all other Zhang
+declarations live in `ArithCoh.Zhang`.
+
+Nothing here adds axioms or `sorry`. Verified 2026-10-28 with Lean 4.28.0 /
+Mathlib v4.28.0: `lake build RequestProject.Zhang` succeeds and every main
+theorem depends only on `propext`, `Classical.choice`, `Quot.sound`
+(`verification/zhang-20261028/`). Statements whose proofs need inputs
 that are not formalized (Faltings–Gillet–Soulé, Tian, Faltings–Hriljac,
 Ihara–Serre–Tate, Riemann–Roch on fibres, the geometry of arithmetic
 surfaces) take those inputs as explicit hypotheses named after the result
@@ -29,9 +37,10 @@ proof of the input.
 |---|---|---|
 | Def. 1.1, degree on an arithmetic curve | `Zhang/ArithmeticCurve.lean`: `sectionNorm`, `IsStrictlyEffective`, `deg_eq_of_section` | proved for actual `Spec O_K` lines |
 | Thm 1.3, 1.5 (arithmetic Nakai–Moishezon) | — | not formalized (needs arithmetic surfaces) |
+| Proof 1.5 ⇒ 1.3, `H¹ = 0` step | `NakaiReduction.lean`: `subsingleton_of_prime_smul_surjective` | **proved** (algebraic step) |
 | Lemma 1.6, (2) ⇒ (1) | `Theorem15Estimate.lean`: `lemma_1_6_two_imp_one` | analytic step proved; `μ ≤ rank·λ` is supplied by Lemma 1.7 |
 | Lemma 1.7 | `BoundedBasis.lean`: `zhang_lemma_1_7` (+ `exists_index_of_finrank`, `exists_box_basis`) | **proved** |
-| `λ(Γ) ≤ μ(Γ) ≤ rank Γ · λ(Γ)` | `BoundedBasis.lean`: `exists_basis_norm_le` | **proved** (the nontrivial half) |
+| `λ(Γ) ≤ μ(Γ) ≤ rank Γ · λ(Γ)` | `BoundedBasis.lean`: `exists_basis_norm_le`; `FiltrationLemma.lean`: `exists_basis_norm_le_lam` | **proved** (the nontrivial half, for Zhang's `λ`) |
 | Thm 2.1 (Faltings, Gillet–Soulé) | hypothesis `h21` | input |
 | Thm 2.2 ("only if") | `ArithmeticCurve.lean`: `deg_pos_of_pow_isStrictlyEffective` | **proved** |
 | Thm 2.2 ("if", Minkowski step) | `ArithmeticCurve.lean`: `exists_isStrictlyEffective_of_deg_pos` | **proved**; spanning a full-rank sublattice not formalized |
