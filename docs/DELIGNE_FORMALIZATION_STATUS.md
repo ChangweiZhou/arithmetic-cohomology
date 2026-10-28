@@ -18,7 +18,8 @@ Status values:
 | §1.1 | `det` of two-term perfect complexes `Hom(det P¹, det P⁰)`; determinant of quasi-isomorphisms, functorial, homotopy invariant | `Deligne/LineInvertible.lean` (`invertible_of_hasRank_one`); `Deligne/TwoTermDet.lean` (`detCx`, `IsQIso`, `conePhi`, `pushQ`); `Deligne/TwoTermComp.lean` (`detQ`, `detQ_comp`, `detQ_id`, `detQ_homotopy`, `detQ_iso`) | **general** (D1b, any nontrivial commutative ring, constant ranks) |
 | §1.1 | comparison with the finite Hermitian lines over `ℂ`; class-level statements | `Deligne/HermitianCompare.lean` (`toDetCx`, `toDetCx_detLineMap`, `acyclicContraction_eq`); `Deligne/PicClass.lean` (`pic_det_exact`, `pic_det_cone`) | **general** (D1b) |
 | §1.1 | free seed (Weierstrass) | `Infrastructure/DetLine.lean`, `Infrastructure/DetStep.lean`, `Infrastructure/CechPointStep.lean` | free modules |
-| §1.1 | `det Rf_*` from a Čech model, independence of the model, base change | `UniversalWeierstrass/Lambda*.lean`, `BaseChangeIso.lean` (`lambdaBCIso`) | Weierstrass |
+| §1.1 | `det` of a two-term complex `C` (for instance a Čech complex of `Rf_*F`) through perfect models; independence of the model; base change | `Deligne/TwoTermModel.lean` (`exists_lift`, `lift_homotopic`, `modelIso`, `modelIso_self`, `modelIso_trans`); `Deligne/TwoTermBaseChange.lean` (`IsQIso.baseChange`, `detQ_baseChange`, `modelIso_baseChange`); `Deligne/CohModel.lean` (`cohModel_isQIso`) | **general** (D1c); existence of universal perfect models for proper flat `f` **open** |
+| §1.1 | regression: Weierstrass Čech complex of `𝒪` | `Deligne/CohModel.lean` (`weierstrass_cohModel_isQIso`, `weierstrass_H0_rank`, `weierstrass_H1_rank`); older `UniversalWeierstrass/Lambda*.lean`, `BaseChangeIso.lean` | Weierstrass |
 | §4 | Picard categories, `V(X)`, `det` on `V(X)` | — | open |
 | §6 | `⟨L, M⟩`, norms `N_{D/S}`, symbols, Weil reciprocity, `⟨𝒪(D), M⟩ ≅ N_{D/S}(M)` | `Deligne.lean`, `NormLine.lean`, `NormMap.lean`, `DeligneSymbols.lean`, `WeilReciprocity.lean`, `DivisorNorm.lean` | Weierstrass |
 | §7 | VAR2: `det Rf_*L ⊗ det Rf_*𝒪^{-1}` is a square root of `⟨L, L ⊗ ω⁻¹⟩` | `Infrastructure/Var2Step.lean` (`var2Up`, `var2Down`); `Var2Uniform.lean`, `DRRUniform.lean`, `DRRUniformY.lean` | Weierstrass: `𝒪(n·O)` and `𝒪(n·O − Q)` |
@@ -121,8 +122,39 @@ finite projective of constant ranks `p₀`, `p₁`.
   fibre. They are a different framework, and D1a/D1b prove section independence at the ring
   level.
 
+## D1c details (2026-10-28): models, independence of the model, base change
+
+- **Models.** `C = (C⁰ → C¹)` is an arbitrary two-term complex. A model is a two-term perfect
+  complex `K` with a quasi-isomorphism `u : K → C`.
+  - `IsQIso.of_homotopy`: being a quasi-isomorphism is homotopy invariant.
+  - `IsQIso.of_comp`: two out of three.
+- **Lifts.**
+  - `exists_lift` (needs `P¹` projective): a model lifts along any other model up to homotopy.
+    `Q⁰` is identified with the kernel of the cone map (`coneKerEquiv`).
+  - `lift_homotopic`: two lifts are homotopic.
+  - `IsLift.isQIso`: a lift is a quasi-isomorphism.
+- **The canonical isomorphism.** `modelIso : detCx K ≃ detCx K'` is `detQ` of any lift
+  (`modelIso_eq`), with `modelIso_self` and the cocycle `modelIso_trans`. So `det C` is well
+  defined independently of the model.
+- **Base change.**
+  - `bcAlg`: the map `⋀_R → ⋀_S` induced by an `R`-linear map.
+  - `IsQIso.baseChange`: the cone of perfect complexes splits, so it stays exact.
+  - `bcDet`, characterized by `bcDet φ (extBCR γ) = extBCR (φ γ)`.
+  - `conePhi_baseChange`, `pushQ_baseChange`, `detQ_baseChange`.
+  - `modelIso_baseChange`, for universal models: those that stay quasi-isomorphisms after
+    base change.
+- **Cohomology model.** `cohModel_isQIso`: when `H¹` has a section `s : H¹ → C¹`,
+  `(H⁰ →0 H¹) → C` is a quasi-isomorphism. So `det C ≅ det H⁰ ⊗ (det H¹)⁻¹` when the cohomology
+  is finite projective.
+- **Regression.** `weierstrass_cohModel_isQIso`: the Weierstrass Čech complex `cechD W` of `𝒪`,
+  over any nontrivial ring, has this perfect model. `H⁰` and `H¹` are free of rank 1.
+- **Receipt.** `verification/universal_weierstrass/RECEIPT_2026-10-28_D1c_models.txt`: 22 axiom
+  reports. Twenty are `[propext, Classical.choice, Quot.sound]` and two are
+  `[propext, Quot.sound]`; the source scan is clean.
+
 Still open in D1:
-- the graded-line version and the commutativity sign `(-1)^{ac}`;
-- longer perfect complexes (D1b covers two-term ones);
-- `det Rf_*` for proper flat `f` from models, with model independence via homotopy lifting;
-- base change for `detQ`.
+- **Existence of universal perfect models for proper flat `f`.** This is coherence and
+  flatness of `Rf_*`. Here `det Rf_*` is defined from a given universal model of a given Čech
+  complex.
+- Bounded perfect complexes of length > 2, which are not needed for curves.
+- The graded-line formalism with the commutativity sign `(-1)^{ac}` (this belongs with D2).

@@ -1,0 +1,51 @@
+# Receipt (targeted: the listed modules' oleans were deleted and rebuilt; imports are covered by earlier receipts)
+date_utc: 2026-10-28T01:35:36Z
+git_head_before_commit: 36c245bb0f23336ea82c32a1657e59f58482aa5e
+lean: Lean (version 4.28.0, x86_64-unknown-linux-gnu, commit 7e01a1bf5c70fc6167d49c345d3bf80596e9a79b, Release)
+lake: Lake version 5.0.0-src+7e01a1b (Lean version 4.28.0)
+mathlib checkout HEAD: 8f9d9cff6bd728b17a24e163c9402775d9e6a365
+
+## sha256 of checked sources
+b60543048ee185b9b48c416ddc389ce95b9d2a962e73ea673273ac8c4a2a6def  RequestProject/Deligne/TwoTermModel.lean
+94403b375bfa7be4b680cb8aae5c17591b9e2093d3b856ce2c7f0c19ac3b95f3  RequestProject/Deligne/TwoTermBaseChange.lean
+a4799e44a605ff459e69c1da2c97716107dcd8d2a15231e88e88a19c7d34bbc9  RequestProject/Deligne/CohModel.lean
+65feddab73f849fd9ab7f86119c7d0f14b97ac95c7dbb4eaeaf85162e8c0f3d1  Verification/DeligneD1cAudit.lean
+
+## command 1: lake build RequestProject.Deligne.TwoTermModel RequestProject.Deligne.TwoTermBaseChange RequestProject.Deligne.CohModel
+⚠ [2313/2393] Replayed RequestProject.Deligne.DetExact
+⚠ [2314/2393] Replayed RequestProject.Deligne.DetCompat
+⚠ [2372/2393] Replayed RequestProject.Deligne.LineInvertible
+⚠ [2374/2393] Replayed RequestProject.Deligne.TwoTermComp
+⚠ [2391/2393] Built RequestProject.Deligne.TwoTermModel (8.5s)
+⚠ [2392/2393] Built RequestProject.Deligne.CohModel (4.4s)
+⚠ [2393/2393] Built RequestProject.Deligne.TwoTermBaseChange (117s)
+Build completed successfully (2393 jobs).
+exit_code: 0
+
+## command 2: lake env lean Verification/DeligneD1cAudit.lean
+'ArithCoh.Deligne.IsQIso.of_homotopy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.IsQIso.of_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.exists_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.lift_homotopic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.IsLift.isQIso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.IsLift.trans' depends on axioms: [propext, Quot.sound]
+'ArithCoh.Deligne.detQ_lift_indep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.modelIso_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.modelIso_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.modelIso_trans' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.bcAlg_coe_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.IsQIso.baseChange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.bcDet_extBCR' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.conePhi_baseChange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.pushQ_baseChange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.detQ_baseChange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.IsLift.baseChange' depends on axioms: [propext, Quot.sound]
+'ArithCoh.Deligne.modelIso_baseChange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.cohModel_isQIso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.UniversalWeierstrass.weierstrass_cohModel_isQIso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.UniversalWeierstrass.weierstrass_H0_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.UniversalWeierstrass.weierstrass_H1_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit_code: 0
+
+## source scan: grep -nwE sorry|admit|axiom|unsafe|implemented_by|native_decide (lines containing #print axioms removed)
+(no matches)

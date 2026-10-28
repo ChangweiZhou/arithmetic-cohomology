@@ -5,6 +5,17 @@ Updated 2026-10-28 for `codex/mumford-branch` (newest entry first; the 2026-10-1
 This page is the branch's current navigation and proof-boundary summary;
 dated reports remain historical evidence.
 
+## October 28 (Deligne D1c): perfect models, independence of the model, base change (checked)
+
+Receipt `verification/universal_weierstrass/RECEIPT_2026-10-28_D1c_models.txt` (22 reports, standard or fewer axioms). Details:
+`docs/DELIGNE_FORMALIZATION_STATUS.md`, section "D1c details".
+- `Deligne/TwoTermModel.lean`: lifting along quasi-isomorphisms and homotopy uniqueness;
+  `modelIso` with `modelIso_self` and `modelIso_trans`.
+- `Deligne/TwoTermBaseChange.lean`: base change of quasi-isomorphisms, of `detQ` and of
+  `modelIso`.
+- `Deligne/CohModel.lean`: the cohomology model, and the Weierstrass regression test
+  `weierstrass_cohModel_isQIso`.
+
 ## October 28 (Deligne D1b): two-term perfect complexes; functorial determinant of quasi-isomorphisms (checked)
 
 Receipt `verification/universal_weierstrass/RECEIPT_2026-10-28_D1b_twoTerm.txt` (25 reports, standard). Details and the reuse survey:
