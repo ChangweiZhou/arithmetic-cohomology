@@ -13,7 +13,9 @@ Receipt `verification/universal_weierstrass/RECEIPT_2026-10-28_D3c2_biadditivity
   change (uniform over `R`);
 - `⟨L_a ⊗ L_b, L_t⟩ ≅ ⟨L_a, L_t⟩ ⊗ ⟨L_b, L_t⟩` for all chart-trivial line bundles (`P1Cover.biadd`).
 
-Next: the Weierstrass family as a `P1Cover`; then (7.5.1)/(7.6) commutativity.
+The isomorphism is constructed from a presentation; its canonicity is open (D3d: frames, Weil
+reciprocity on the cover, independence of the section).
+Next: D3d-1 to D3d-3; then the Weierstrass family as a `P1Cover`.
 
 ## October 28 (Deligne D3c-1): the moving lemma, part 1 (checked)
 
