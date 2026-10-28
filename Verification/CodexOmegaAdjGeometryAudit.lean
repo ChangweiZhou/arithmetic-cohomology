@@ -1,0 +1,36 @@
+import RequestProject.Jorgenson.OmegaAdjKaehler.DerivativeAtlas
+#print axioms ArithCoh.Jorgenson.OmegaAdjKaehler.pushoutDerivation
+#print axioms ArithCoh.Jorgenson.OmegaAdjKaehler.localizationDerivation
+#print axioms ArithCoh.Jorgenson.OmegaAdjKaehler.quotientDerivation
+#print axioms ArithCoh.Jorgenson.OmegaAdjKaehler.complexFibreAffine_isPushout
+#print axioms ArithCoh.Jorgenson.OmegaAdjKaehler.exists_isAdjunctionDerivation
+#print axioms ArithCoh.Jorgenson.OmegaAdjKaehler.derivation_ext_fibre
+#print axioms ArithCoh.Jorgenson.OmegaAdjKaehler.isAdjunctionDerivation_compare
+#print axioms ArithCoh.Jorgenson.OmegaAdjKaehler.omegaAdjFrame_transition
+#print axioms ArithCoh.Jorgenson.OmegaAdjKaehler.curvePointAlgebra_arithmeticTower
+#print axioms ArithCoh.Jorgenson.OmegaAdjKaehler.extendCurvePointDerivation
+#print axioms ArithCoh.Jorgenson.OmegaAdjKaehler.restrictCurvePointDerivation
+#print axioms ArithCoh.Jorgenson.OmegaAdjKaehler.ambientPointEvaluation
+#print axioms ArithCoh.Jorgenson.OmegaAdjKaehler.extendAmbientPointDerivation
+#print axioms ArithCoh.Jorgenson.OmegaAdjKaehler.restrictAmbientPointDerivation
+#print axioms ArithCoh.Jorgenson.OmegaAdjKaehler.ambientPointEvaluation_apply
+#print axioms ArithCoh.Jorgenson.OmegaAdjKaehler.coordinateDifferentialBasis
+#print axioms ArithCoh.Jorgenson.OmegaAdjKaehler.coordinateDifferentialBasis_apply
+#print axioms ArithCoh.Jorgenson.OmegaAdjKaehler.exists_ambient_coordinate_derivative_ne_zero
+#print axioms ArithCoh.Jorgenson.OmegaAdjKaehler.exists_actual_jacobian_minor_ne_zero
+#print axioms ArithCoh.Jorgenson.OmegaAdjKaehler.actual_adjunction_coordinate_ne_zero
+#check @ArithCoh.Jorgenson.OmegaAdjKaehler.AdjunctionChart
+#check @ArithCoh.Jorgenson.OmegaAdjKaehler.AdjunctionChart.mk
+#check @ArithCoh.Jorgenson.OmegaAdjKaehler.AdjunctionChart.u
+#check @ArithCoh.Jorgenson.OmegaAdjKaehler.AdjunctionChart.dom
+#check @ArithCoh.Jorgenson.OmegaAdjKaehler.AdjunctionChart.frame
+#print axioms ArithCoh.Jorgenson.OmegaAdjKaehler.AdjunctionChart.mk
+#print axioms ArithCoh.Jorgenson.OmegaAdjKaehler.AdjunctionChart.u
+#print axioms ArithCoh.Jorgenson.OmegaAdjKaehler.AdjunctionChart.dom
+#print axioms ArithCoh.Jorgenson.OmegaAdjKaehler.AdjunctionChart.mem_dom
+#print axioms ArithCoh.Jorgenson.OmegaAdjKaehler.AdjunctionChart.u_restrict
+#print axioms ArithCoh.Jorgenson.OmegaAdjKaehler.AdjunctionChart.frame
+#print axioms ArithCoh.Jorgenson.OmegaAdjKaehler.nonempty_adjunctionChart
+#print axioms ArithCoh.Jorgenson.OmegaAdjKaehler.AdjunctionChart.frame_transition_value
+#print axioms ArithCoh.Jorgenson.OmegaAdjKaehler.omegaAdjDerivativeFrameAtlas
+#check @ArithCoh.Jorgenson.OmegaAdjKaehler.omegaAdjDerivativeFrameAtlas

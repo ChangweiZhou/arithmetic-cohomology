@@ -1,0 +1,162 @@
+Waiting for the focused check slot: mumford-drr
+'ArithCoh.Jorgenson.OmegaAdjKaehler.pushoutDerivation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Jorgenson.OmegaAdjKaehler.localizationDerivation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Jorgenson.OmegaAdjKaehler.quotientDerivation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Jorgenson.OmegaAdjKaehler.complexFibreAffine_isPushout' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Jorgenson.OmegaAdjKaehler.exists_isAdjunctionDerivation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Jorgenson.OmegaAdjKaehler.derivation_ext_fibre' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Jorgenson.OmegaAdjKaehler.isAdjunctionDerivation_compare' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Jorgenson.OmegaAdjKaehler.omegaAdjFrame_transition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Jorgenson.OmegaAdjKaehler.curvePointAlgebra_arithmeticTower' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Jorgenson.OmegaAdjKaehler.extendCurvePointDerivation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Jorgenson.OmegaAdjKaehler.restrictCurvePointDerivation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Jorgenson.OmegaAdjKaehler.ambientPointEvaluation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Jorgenson.OmegaAdjKaehler.extendAmbientPointDerivation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Jorgenson.OmegaAdjKaehler.restrictAmbientPointDerivation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Jorgenson.OmegaAdjKaehler.ambientPointEvaluation_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Jorgenson.OmegaAdjKaehler.coordinateDifferentialBasis' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Jorgenson.OmegaAdjKaehler.coordinateDifferentialBasis_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Jorgenson.OmegaAdjKaehler.exists_ambient_coordinate_derivative_ne_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Jorgenson.OmegaAdjKaehler.exists_actual_jacobian_minor_ne_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Jorgenson.OmegaAdjKaehler.actual_adjunction_coordinate_ne_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Jorgenson.OmegaAdjKaehler.AdjunctionChart : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K) →
+        (σ : K →+* ℂ) →
+          AlgebraicGeometry.SmoothOfRelativeDimension 1
+              (ArithCoh.Archimedean.genericFibreMap C.toProjectiveFlatRelativeCurve) →
+            ArithCoh.Archimedean.ComplexRationalPoint C.toProjectiveFlatRelativeCurve σ → Type
+@ArithCoh.Jorgenson.OmegaAdjKaehler.AdjunctionChart.mk : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      {C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K} →
+        {σ : K →+* ℂ} →
+          {hSmooth :
+              AlgebraicGeometry.SmoothOfRelativeDimension 1
+                (ArithCoh.Archimedean.genericFibreMap C.toProjectiveFlatRelativeCurve)} →
+            {c : ArithCoh.Archimedean.ComplexRationalPoint C.toProjectiveFlatRelativeCurve σ} →
+              (j : C.regularImmersion.ι) →
+                (a : Fin (C.dimension + 1)) →
+                  (V : (ArithCoh.Projective.space (NumberField.RingOfIntegers K) C.dimension).Opens) →
+                    AlgebraicGeometry.IsAffineOpen V →
+                      (hj : V ≤ C.regularImmersion.U j) →
+                        (ha : V ≤ ArithCoh.Projective.standardOpen (NumberField.RingOfIntegers K) C.dimension a) →
+                          (g :
+                              ↑((ArithCoh.Archimedean.complexFibre C.toProjectiveFlatRelativeCurve σ).presheaf.obj
+                                  (Opposite.op (ArithCoh.Jorgenson.OmegaAdjKaehler.fibreOpen C σ V)))) →
+                            (hφ :
+                                (ArithCoh.Archimedean.complexFibre C.toProjectiveFlatRelativeCurve σ).basicOpen g ≤
+                                  (ArithCoh.Archimedean.complexFibreChosenChart C.toProjectiveFlatRelativeCurve σ
+                                      hSmooth c).affineOpen) →
+                              (δ :
+                                  Derivation ℂ
+                                    ↑((ArithCoh.Archimedean.complexFibre C.toProjectiveFlatRelativeCurve σ).presheaf.obj
+                                        (Opposite.op
+                                          ((ArithCoh.Archimedean.complexFibre C.toProjectiveFlatRelativeCurve
+                                                σ).basicOpen
+                                            g)))
+                                    ↑((ArithCoh.Archimedean.complexFibre C.toProjectiveFlatRelativeCurve σ).presheaf.obj
+                                        (Opposite.op
+                                          ((ArithCoh.Archimedean.complexFibre C.toProjectiveFlatRelativeCurve
+                                                σ).basicOpen
+                                            g)))) →
+                                ArithCoh.Jorgenson.OmegaAdjKaehler.IsAdjunctionDerivation C σ j a hj ha ⋯ δ →
+                                  ↑c default ∈
+                                      (ArithCoh.Archimedean.complexFibre C.toProjectiveFlatRelativeCurve σ).basicOpen
+                                        (δ
+                                          ((CategoryTheory.ConcreteCategory.hom
+                                              (ArithCoh.Archimedean.affineSectionRestriction hφ))
+                                            (ArithCoh.Archimedean.complexFibreChosenChart
+                                                C.toProjectiveFlatRelativeCurve σ hSmooth c).coordinate)) →
+                                    ArithCoh.Jorgenson.OmegaAdjKaehler.AdjunctionChart C σ hSmooth c
+@ArithCoh.Jorgenson.OmegaAdjKaehler.AdjunctionChart.u : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      {C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K} →
+        {σ : K →+* ℂ} →
+          {hSmooth :
+              AlgebraicGeometry.SmoothOfRelativeDimension 1
+                (ArithCoh.Archimedean.genericFibreMap C.toProjectiveFlatRelativeCurve)} →
+            {c : ArithCoh.Archimedean.ComplexRationalPoint C.toProjectiveFlatRelativeCurve σ} →
+              (D : ArithCoh.Jorgenson.OmegaAdjKaehler.AdjunctionChart C σ hSmooth c) →
+                ↑((ArithCoh.Archimedean.complexFibre C.toProjectiveFlatRelativeCurve σ).presheaf.obj
+                    (Opposite.op ((ArithCoh.Archimedean.complexFibre C.toProjectiveFlatRelativeCurve σ).basicOpen D.g)))
+@ArithCoh.Jorgenson.OmegaAdjKaehler.AdjunctionChart.dom : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      {C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K} →
+        {σ : K →+* ℂ} →
+          {hSmooth :
+              AlgebraicGeometry.SmoothOfRelativeDimension 1
+                (ArithCoh.Archimedean.genericFibreMap C.toProjectiveFlatRelativeCurve)} →
+            {c : ArithCoh.Archimedean.ComplexRationalPoint C.toProjectiveFlatRelativeCurve σ} →
+              ArithCoh.Jorgenson.OmegaAdjKaehler.AdjunctionChart C σ hSmooth c →
+                (ArithCoh.Archimedean.complexFibre C.toProjectiveFlatRelativeCurve σ).Opens
+@ArithCoh.Jorgenson.OmegaAdjKaehler.AdjunctionChart.frame : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      {C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K} →
+        {σ : K →+* ℂ} →
+          {hSmooth :
+              AlgebraicGeometry.SmoothOfRelativeDimension 1
+                (ArithCoh.Archimedean.genericFibreMap C.toProjectiveFlatRelativeCurve)} →
+            {c : ArithCoh.Archimedean.ComplexRationalPoint C.toProjectiveFlatRelativeCurve σ} →
+              (D : ArithCoh.Jorgenson.OmegaAdjKaehler.AdjunctionChart C σ hSmooth c) →
+                ArithCoh.Curves.ModuleTrivialOn
+                  (ArithCoh.Archimedean.complexLine C.toProjectiveFlatRelativeCurve σ
+                    (ArithCoh.RelativeCanonical.omegaAdj C))
+                  D.dom
+'ArithCoh.Jorgenson.OmegaAdjKaehler.AdjunctionChart.mk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Jorgenson.OmegaAdjKaehler.AdjunctionChart.u' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Jorgenson.OmegaAdjKaehler.AdjunctionChart.dom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Jorgenson.OmegaAdjKaehler.AdjunctionChart.mem_dom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Jorgenson.OmegaAdjKaehler.AdjunctionChart.u_restrict' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Jorgenson.OmegaAdjKaehler.AdjunctionChart.frame' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Jorgenson.OmegaAdjKaehler.nonempty_adjunctionChart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Jorgenson.OmegaAdjKaehler.AdjunctionChart.frame_transition_value' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Jorgenson.OmegaAdjKaehler.omegaAdjDerivativeFrameAtlas' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Jorgenson.OmegaAdjKaehler.omegaAdjDerivativeFrameAtlas : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K) →
+        (σ : K →+* ℂ) →
+          (hSmooth :
+              AlgebraicGeometry.SmoothOfRelativeDimension 1
+                (ArithCoh.Archimedean.genericFibreMap C.toProjectiveFlatRelativeCurve)) →
+            ArithCoh.Jorgenson.DeligneDualLine.DerivativeFrameAtlas C.toProjectiveFlatRelativeCurve σ hSmooth
+              (ArithCoh.RelativeCanonical.omegaAdj C)
