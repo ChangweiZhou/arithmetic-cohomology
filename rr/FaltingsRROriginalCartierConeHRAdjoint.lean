@@ -13,7 +13,7 @@ open AlgebraicGeometry CategoryTheory CategoryTheory.Limits HomologicalComplex N
 open ArithCoh ArithCoh.Curves ArithCoh.RelativeCanonical ArithCoh.SerreLambda
 open ArithCoh.PNSerre ArithCoh.DRR.Divisor ArithCoh.Projective
 local macro "coneHRData%" n:ident : term =>
-  return Lean.mkIdent (Lean.mkPrivateNameCore `FaltingsRRPointOriginalData29
+  return Lean.mkIdent (Lean.mkPrivateNameCore `FaltingsRRPointOriginalData36
     (`ArithCoh.Faltings.RRPointOriginalApplication ++ n.getId.eraseMacroScopes))
 local macro "coneHRPair%" n:ident : term =>
   return Lean.mkIdent (Lean.mkPrivateNameCore `FaltingsRROriginalCartierConePairing

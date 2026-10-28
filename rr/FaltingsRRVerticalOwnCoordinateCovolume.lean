@@ -56,10 +56,6 @@ local macro "verticalOwnH1%" n:ident : term =>
 local macro "verticalOwnIndexHaar%" n:ident : term =>
   return Lean.mkIdent (Lean.mkPrivateNameCore `FaltingsRRVerticalOwnIndexHaar
     (`ArithCoh.Faltings.RiemannRochConstruction ++ n.getId.eraseMacroScopes))
-elab "ownCovMarker " msg:str : command => do
-  let err ← IO.getStderr
-  err.putStrLn msg.getString
-  err.flush
 namespace ArithCoh.Faltings.RiemannRochConstruction
 variable {K : Type} [Field K] [NumberField K]
   (C : ProjectiveFlatRelativeCurve K) [IsIntegral C.X]
@@ -89,14 +85,12 @@ private def verticalOwnImage (q : Fin 2) :=
   ZLattice.comap ℝ (verticalOwnL C N hN q)
     (verticalOwnE C hregular hdim x v hx N hN q).symm.toLinearMap
 
-ownCovMarker "OWN COV: reached private instance verticalOwnLowerDiscrete"
 private instance verticalOwnLowerDiscrete (q : Fin 2) :
     DiscreteTopology (verticalOwnL C N hN q) :=
   (verticalChiDensity% originalHRMixedLattice_isDiscrete) C N hN q
 private instance verticalOwnLowerLattice (q : Fin 2) :
     IsZLattice ℝ (E := originalHRMixedSpace C N q) (verticalOwnL C N hN q) :=
   (verticalChiDensity% originalHRMixedLattice_isZLattice) C N hN q
-ownCovMarker "OWN COV: reached private instance verticalOwnImageDiscrete"
 private instance verticalOwnImageDiscrete (q : Fin 2) :
     DiscreteTopology (verticalOwnImage C hregular hdim x v hx N hN q) := by
   unfold verticalOwnImage
@@ -107,7 +101,6 @@ private instance verticalOwnImageLattice (q : Fin 2) :
   unfold verticalOwnImage
   infer_instance
 
-ownCovMarker "OWN COV: reached private instance verticalOwnBorel"
 private instance verticalOwnBorel (L : C.X.Modules) (q : ℕ) :
     BorelSpace (originalHRMixedSpace C L q) := by
   exact @Pi.borelSpace (Fin (originalHRRank C L q))
@@ -121,7 +114,6 @@ private instance verticalOwnPlainHaar (L : C.X.Modules) (q : ℕ) :
     (fun _ => inferInstance) (fun _ => inferInstance) (fun _ => inferInstance)
     (fun _ => inferInstance) (fun _ => inferInstance)
 
-ownCovMarker "OWN COV: reached private theorem verticalOwnJ_pos"
 private theorem verticalOwnJ_pos (q : Fin 2) :
     0 < verticalOwnJ C hregular hdim x v hx N hN q :=
   abs_pos.mpr ((verticalOwnMap% verticalOwnReal_det_ne_zero)
@@ -129,7 +121,6 @@ private theorem verticalOwnJ_pos (q : Fin 2) :
 
 /- Exact Jacobian of the ORIGINAL vertical cohomology map, retaining its
 actual independent lower and upper mixed coordinates. -/
-ownCovMarker "OWN COV: reached private theorem verticalOwn_measurePreserving"
 private theorem verticalOwn_measurePreserving (q : Fin 2) :
     MeasurePreserving (verticalOwnE C hregular hdim x v hx N hN q)
       (ENNReal.ofReal (verticalOwnJ C hregular hdim x v hx N hN q) • volume) volume := by
@@ -156,7 +147,6 @@ private theorem verticalOwn_measurePreserving (q : Fin 2) :
     rw [Measure.map_smul, hi.map_eq]
   exact hm.comp hi'
 
-ownCovMarker "OWN COV: reached private theorem verticalOwnImage_comap"
 private theorem verticalOwnImage_comap (q : Fin 2) :
     ZLattice.comap ℝ (verticalOwnImage C hregular hdim x v hx N hN q)
       (verticalOwnE C hregular hdim x v hx N hN q).toLinearMap =
@@ -167,7 +157,6 @@ private theorem verticalOwnImage_comap (q : Fin 2) :
       verticalOwnL C N hN q ↔ _
   rw [ContinuousLinearEquiv.symm_apply_apply]
 
-ownCovMarker "OWN COV: reached private theorem verticalOwnImage_covolume"
 private theorem verticalOwnImage_covolume (q : Fin 2) :
     ZLattice.covolume (E := originalHRMixedSpace C M q)
       (verticalOwnImage C hregular hdim x v hx N hN q) volume =
@@ -190,7 +179,6 @@ private theorem verticalOwnImage_covolume (q : Fin 2) :
   exact hc.symm
 
 /- The image whose volume is evaluated is the ORIGINAL integral row image. -/
-ownCovMarker "OWN COV: reached private theorem verticalOwnImage_eq_range"
 private theorem verticalOwnImage_eq_range (q : Fin 2) :
     (verticalOwnImage C hregular hdim x v hx N hN q :
       Set (originalHRMixedSpace C M q)) =
@@ -218,14 +206,12 @@ private theorem verticalOwnImage_eq_range (q : Fin 2) :
     change jN a = e.symm (jM (f a))
     exact (e.symm_apply_apply (jN a)).symm.trans (congrArg e.symm (hmap a))
 
-ownCovMarker "OWN COV: reached private theorem verticalOwnImage_eq_coherent0"
 private theorem verticalOwnImage_eq_coherent0 :
     verticalOwnImage C hregular hdim x v hx N hN 0 =
       (verticalChiCoherent% verticalCoherentLower0) C hregular hdim x v hx N hN := by
   apply SetLike.coe_injective
   exact verticalOwnImage_eq_range C hregular hdim x v hx N hN 0
 
-ownCovMarker "OWN COV: reached private theorem verticalOwnImage_eq_coherent1"
 private theorem verticalOwnImage_eq_coherent1 :
     verticalOwnImage C hregular hdim x v hx N hN 1 =
       (verticalChiCoherent% verticalCoherentLower1) C hregular hdim x v hx N hN := by
@@ -234,5 +220,4 @@ private theorem verticalOwnImage_eq_coherent1 :
     (verticalOwnH1% verticalOriginalH1_coherent_image)]
   rfl
 
-ownCovMarker "OWN COV: exact source complete; separate import audit required"
 end ArithCoh.Faltings.RiemannRochConstruction

@@ -23,7 +23,7 @@ local macro "cartierConeCoverage%" n:ident : term =>
   return Lean.mkIdent (Lean.mkPrivateNameCore `FaltingsRROriginalCartierCoefficientCoverage
     (`ArithCoh.Faltings.RiemannRochConstruction ++ n.getId.eraseMacroScopes))
 local macro "cartierConePoint%" n:ident : term =>
-  return Lean.mkIdent (Lean.mkPrivateNameCore `FaltingsRRPointOriginalData29
+  return Lean.mkIdent (Lean.mkPrivateNameCore `FaltingsRRPointOriginalData36
     (`ArithCoh.Faltings.RRPointOriginalApplication ++ n.getId.eraseMacroScopes))
 namespace ArithCoh.Faltings.RiemannRochConstruction
 

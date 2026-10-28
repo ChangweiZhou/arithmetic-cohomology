@@ -386,7 +386,7 @@ theorem originalCartierRawDualConeStalk_point :
     eqToHom_refl,Category.id_comp]
 
 local macro "rawPoint29%" n:ident : term =>
-  return Lean.mkIdent (Lean.mkPrivateNameCore `FaltingsRRPointOriginalData29
+  return Lean.mkIdent (Lean.mkPrivateNameCore `FaltingsRRPointOriginalData36
     (`ArithCoh.Faltings.RRPointOriginalApplication ++ n.getId.eraseMacroScopes))
 
 /-- Data36 retains the same original Data29 κ/H cone definition. This

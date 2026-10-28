@@ -80,7 +80,6 @@ append this INSIDE FaltingsRRActualArithmeticPointDeterminant's existing
 namespace and variable section before its final end. Reuses its EXACT local
 coordinate-core instances, private bases, and actual H0/full-H1 maps. -/
 
-#eval IO.eprintln "ARITHMETIC_POINT before originalArithmeticExteriorToPointLambda_contraction"
 
 /-- The finite compatible-extension calculation uses exactly the already
 fixed geometric lambda comparison. No new cochain core or metric is chosen. -/
@@ -100,10 +99,6 @@ theorem originalArithmeticExteriorToPointLambda_contraction :
       (OriginalCompatibleExtension.lineDegree (complexTermBasis p₀) (complexTermBasis p₁)).trans
         ((OriginalCompatibleExtension.cohomologyContraction d).trans
           (cohomologyExteriorTransport e₀ e₁)) := by
-  run_tac do
-    let err ← IO.getStderr
-    err.putStrLn "ARITHMETIC_POINT contraction BODY_ENTER"
-    err.flush
   letI : Algebra K ℂ := σ.toAlgebra
   letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
   letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
@@ -115,17 +110,9 @@ theorem originalArithmeticExteriorToPointLambda_contraction :
   letI : InnerProductSpace ℂ V₁ := InnerProductSpace.ofCore _
   letI : FiniteDimensional ℂ H₀ := Module.Finite.equiv e₀
   letI : FiniteDimensional ℂ H₁ := Module.Finite.equiv e₁
-  run_tac do
-    let err ← IO.getStderr
-    err.putStrLn "ARITHMETIC_POINT contraction SCOPES_READY"
-    err.flush
   let a := originalArithmeticPointH0Basis C L hL σ
   let c := (Module.finBasis ℂ H₁).map (e₁).symm
   let b := originalArithmeticPointBBasis C L hL σ
-  run_tac do
-    let err ← IO.getStderr
-    err.putStrLn "ARITHMETIC_POINT contraction HC_BEGIN"
-    err.flush
   have hc : c.map (cokernelHarmonicEquiv d) =
       originalArithmeticPointH1Basis C L hL σ := by
     change ((Module.finBasis ℂ H₁).map (e₁).symm).map
@@ -135,18 +122,10 @@ theorem originalArithmeticExteriorToPointLambda_contraction :
     apply Module.Basis.eq_of_apply_eq
     intro i
     simp only [Module.Basis.map_apply, LinearEquiv.trans_apply]
-  run_tac do
-    let err ← IO.getStderr
-    err.putStrLn "ARITHMETIC_POINT contraction HC_RETURNED"
-    err.flush
   have hb : b.map (dA d).symm = originalArithmeticPointABasis C L hL σ := by
     apply Module.Basis.eq_of_apply_eq
     intro i
     exact (dA d).symm_apply_apply _
-  run_tac do
-    let err ← IO.getStderr
-    err.putStrLn "ARITHMETIC_POINT contraction HDEG_BEGIN"
-    err.flush
   have hdeg : OriginalCompatibleExtension.lineDegree (a.map e₀) (c.map e₁) =
       LinearEquiv.refl ℂ (pointLambda C.toProjectiveFlatRelativeCurve σ
         (complexLine C.toProjectiveFlatRelativeCurve σ L)) := by
@@ -157,18 +136,6 @@ theorem originalArithmeticExteriorToPointLambda_contraction :
         (complexLine C.toProjectiveFlatRelativeCurve σ L))
     rw [LinearEquiv.refl_symm, LinearEquiv.dualMap_refl,
       TensorProduct.congr_refl_refl]
-  run_tac do
-    let err ← IO.getStderr
-    err.putStrLn "ARITHMETIC_POINT contraction HDEG_RETURNED"
-    err.flush
-  run_tac do
-    let err ← IO.getStderr
-    err.putStrLn "ARITHMETIC_POINT contraction FRAME_INDEPENDENCE_REWRITE_BEGIN"
-    err.flush
-  run_tac do
-    let err ← IO.getStderr
-    err.putStrLn "ARITHMETIC_POINT contraction EXISTING_INDEPENDENCE_APPLY_BEGIN"
-    err.flush
   have hframes :
       OriginalCompatibleExtension.cohomologyContraction d =
         OriginalCompatibleExtension.contractionInFrames d a c b :=
@@ -177,45 +144,13 @@ theorem originalArithmeticExteriorToPointLambda_contraction :
       (Module.finBasis ℂ (H0 d))
       (Module.finBasis ℂ (V₁ ⧸ LinearMap.range d))
       (Module.finBasis ℂ (B d)) a c b
-  run_tac do
-    let err ← IO.getStderr
-    err.putStrLn "ARITHMETIC_POINT contraction EXISTING_INDEPENDENCE_APPLY_RETURNED"
-    err.flush
-  run_tac do
-    let err ← IO.getStderr
-    err.putStrLn "ARITHMETIC_POINT contraction EXISTING_INDEPENDENCE_PASTE_BEGIN"
-    err.flush
   refine Eq.trans ?_ (congrArg
     (fun F : CohomologyLine V₀ V₁ ≃ₗ[ℂ]
         CohomologyLine (H0 d) (V₁ ⧸ LinearMap.range d) =>
       (OriginalCompatibleExtension.lineDegree (complexTermBasis p₀)
         (complexTermBasis p₁)).trans
         (F.trans (cohomologyExteriorTransport e₀ e₁))) hframes.symm)
-  run_tac do
-    let err ← IO.getStderr
-    err.putStrLn "ARITHMETIC_POINT contraction EXISTING_INDEPENDENCE_PASTE_RETURNED"
-    err.flush
-  run_tac do
-    let err ← IO.getStderr
-    err.putStrLn "ARITHMETIC_POINT contraction FRAME_INDEPENDENCE_REWRITE_RETURNED"
-    err.flush
-  run_tac do
-    let err ← IO.getStderr
-    err.putStrLn "ARITHMETIC_POINT contraction FRAMES_UNFOLD_BEGIN"
-    err.flush
   unfold OriginalCompatibleExtension.contractionInFrames
-  run_tac do
-    let err ← IO.getStderr
-    err.putStrLn "ARITHMETIC_POINT contraction FRAMES_UNFOLD_RETURNED"
-    err.flush
-  run_tac do
-    let err ← IO.getStderr
-    err.putStrLn "ARITHMETIC_POINT contraction LINE_DEGREE_REWRITE_BEGIN"
-    err.flush
-  run_tac do
-    let err ← IO.getStderr
-    err.putStrLn "ARITHMETIC_POINT contraction EXISTING_LINE_DEGREE_APPLY_BEGIN"
-    err.flush
   have hpoint :
       (OriginalCompatibleExtension.lineDegree a c).trans
           (cohomologyExteriorTransport e₀ e₁) =
@@ -223,14 +158,6 @@ theorem originalArithmeticExteriorToPointLambda_contraction :
     (OriginalCompatibleExtension.lineDegree_detLineMap a c e₀ e₁).trans
       ((congrArg (fun G => (detLineMap e₀ e₁).trans G) hdeg).trans
         (LinearEquiv.trans_refl (detLineMap e₀ e₁)))
-  run_tac do
-    let err ← IO.getStderr
-    err.putStrLn "ARITHMETIC_POINT contraction EXISTING_LINE_DEGREE_APPLY_RETURNED"
-    err.flush
-  run_tac do
-    let err ← IO.getStderr
-    err.putStrLn "ARITHMETIC_POINT contraction EXISTING_LINE_ASSOC_COMPOSE_BEGIN"
-    err.flush
   have hcontext :
       ((OriginalCompatibleExtension.lineDegree
           (OriginalCompatibleExtension.sourceBasis d a b
@@ -269,45 +196,13 @@ theorem originalArithmeticExteriorToPointLambda_contraction :
           (congrArg
             (fun G => (OriginalCompatibleExtension.contraction d a c b).trans G)
             hpoint)))
-  run_tac do
-    let err ← IO.getStderr
-    err.putStrLn "ARITHMETIC_POINT contraction EXISTING_LINE_ASSOC_COMPOSE_RETURNED"
-    err.flush
-  run_tac do
-    let err ← IO.getStderr
-    err.putStrLn "ARITHMETIC_POINT contraction EXISTING_LINE_DEGREE_PASTE_BEGIN"
-    err.flush
   refine Eq.trans ?_ (congrArg
     (fun F : CohomologyLine V₀ V₁ ≃ₗ[ℂ]
         pointLambda C.toProjectiveFlatRelativeCurve σ
           (complexLine C.toProjectiveFlatRelativeCurve σ L) =>
       (OriginalCompatibleExtension.lineDegree (complexTermBasis p₀)
         (complexTermBasis p₁)).trans F) hcontext.symm)
-  run_tac do
-    let err ← IO.getStderr
-    err.putStrLn "ARITHMETIC_POINT contraction EXISTING_LINE_DEGREE_PASTE_RETURNED"
-    err.flush
-  run_tac do
-    let err ← IO.getStderr
-    err.putStrLn "ARITHMETIC_POINT contraction LINE_DEGREE_REWRITE_RETURNED"
-    err.flush
-  run_tac do
-    let err ← IO.getStderr
-    err.putStrLn "ARITHMETIC_POINT contraction CONTRACTION_UNFOLD_BEGIN"
-    err.flush
   unfold OriginalCompatibleExtension.contraction
-  run_tac do
-    let err ← IO.getStderr
-    err.putStrLn "ARITHMETIC_POINT contraction CONTRACTION_UNFOLD_RETURNED"
-    err.flush
-  run_tac do
-    let err ← IO.getStderr
-    err.putStrLn "ARITHMETIC_POINT contraction HC_HB_REWRITE_BEGIN"
-    err.flush
-  run_tac do
-    let err ← IO.getStderr
-    err.putStrLn "ARITHMETIC_POINT contraction EXISTING_BASIS_CONGRUENCE_BEGIN"
-    err.flush
   have hbases :=
     (congrArg
       (fun c' : Module.Basis (Fin (Module.finrank ℂ H₁)) ℂ (H1 d) =>
@@ -316,14 +211,6 @@ theorem originalArithmeticExteriorToPointLambda_contraction :
         (fun b' : Module.Basis (Fin (Module.finrank ℂ (A d))) ℂ (A d) =>
           cohomologyDeterminantEquiv d a
             (originalArithmeticPointH1Basis C L hL σ) b' b) hb)
-  run_tac do
-    let err ← IO.getStderr
-    err.putStrLn "ARITHMETIC_POINT contraction EXISTING_BASIS_CONGRUENCE_RETURNED"
-    err.flush
-  run_tac do
-    let err ← IO.getStderr
-    err.putStrLn "ARITHMETIC_POINT contraction EXISTING_BASIS_PASTE_BEGIN"
-    err.flush
   refine Eq.trans ?_ (congrArg
     (fun F :
         DetLine (Module.finrank ℂ H₀ + Module.finrank ℂ (A d))
@@ -338,27 +225,7 @@ theorem originalArithmeticExteriorToPointLambda_contraction :
           (OriginalCompatibleExtension.targetBasis d c b
             (OriginalCompatibleExtension.targetRow d).chooseSection)).symm.trans
           (F.trans (detLineMap e₀ e₁)))) hbases.symm)
-  run_tac do
-    let err ← IO.getStderr
-    err.putStrLn "ARITHMETIC_POINT contraction EXISTING_BASIS_PASTE_RETURNED"
-    err.flush
-  run_tac do
-    let err ← IO.getStderr
-    err.putStrLn "ARITHMETIC_POINT contraction HC_HB_REWRITE_RETURNED"
-    err.flush
-  run_tac do
-    let err ← IO.getStderr
-    err.putStrLn "ARITHMETIC_POINT contraction EXTERIOR_MAP_UNFOLD_BEGIN"
-    err.flush
   unfold originalArithmeticExteriorToPointLambda
-  run_tac do
-    let err ← IO.getStderr
-    err.putStrLn "ARITHMETIC_POINT contraction EXTERIOR_MAP_UNFOLD_RETURNED"
-    err.flush
-  run_tac do
-    let err ← IO.getStderr
-    err.putStrLn "ARITHMETIC_POINT contraction FINAL_EXACT_BEGIN"
-    err.flush
   exact @OriginalCompatibleExtension.lineDegree_rewrite
     V₀ V₁ (DetLine (Module.finrank ℂ H₀) (Module.finrank ℂ H₁) H₀ H₁)
     (inferInstance : AddCommGroup V₀) (inferInstance : Module ℂ V₀)
@@ -380,17 +247,8 @@ theorem originalArithmeticExteriorToPointLambda_contraction :
         (detLineMap (n := Module.finrank ℂ H₀) (m := Module.finrank ℂ H₁)
           (V0 := H0 d) (V1 := V₁ ⧸ LinearMap.range d)
           (W0 := H₀) (W1 := H₁) e₀ e₁))
-  run_tac do
-    let err ← IO.getStderr
-    err.putStrLn "ARITHMETIC_POINT contraction FINAL_EXACT_RETURNED"
-    err.flush
 
-#eval do
-  let err ← IO.getStderr
-  err.putStrLn "ARITHMETIC_POINT contraction POST_DECLARATION_COMMAND"
-  err.flush
 
-#eval IO.eprintln "ARITHMETIC_POINT before originalArithmeticPointLambdaEquiv_cohomology"
 
 /-- The scalar-extended original arithmetic lambda map is unchanged. -/
 theorem originalArithmeticPointLambdaEquiv_cohomology :
@@ -410,10 +268,6 @@ theorem originalArithmeticPointLambdaEquiv_cohomology :
         ((OriginalCompatibleExtension.lineDegree (complexTermBasis p₀) (complexTermBasis p₁)).trans
           ((OriginalCompatibleExtension.cohomologyContraction d).trans
             (cohomologyExteriorTransport e₀ e₁))) := by
-  run_tac do
-    let err ← IO.getStderr
-    err.putStrLn "ARITHMETIC_POINT second BODY_ENTRY; STATEMENT_FORMATION_RETURNED"
-    err.flush
   letI : Algebra K ℂ := σ.toAlgebra
   letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
   letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
@@ -425,27 +279,14 @@ theorem originalArithmeticPointLambdaEquiv_cohomology :
   letI : InnerProductSpace ℂ V₁ := InnerProductSpace.ofCore _
   letI : FiniteDimensional ℂ H₀ := Module.Finite.equiv e₀
   letI : FiniteDimensional ℂ H₁ := Module.Finite.equiv e₁
-  run_tac do
-    let err ← IO.getStderr
-    err.putStrLn "ARITHMETIC_POINT second DIRECT_LIFT_BEGIN"
-    err.flush
   exact congrArg
     (fun F : DetLine (p₀).rank (p₁).rank V₀ V₁ ≃ₗ[ℂ]
         pointLambda C.toProjectiveFlatRelativeCurve σ
           (complexLine C.toProjectiveFlatRelativeCurve σ L) =>
       (integralExteriorCoordinate p₀ p₁).trans F)
     (originalArithmeticExteriorToPointLambda_contraction C L hL σ)
-  run_tac do
-    let err ← IO.getStderr
-    err.putStrLn "ARITHMETIC_POINT second DIRECT_LIFT_RETURNED"
-    err.flush
 
-#eval do
-  let err ← IO.getStderr
-  err.putStrLn "ARITHMETIC_POINT second ORDINARY_DECLARATION_RETURNED"
-  err.flush
 
-#eval IO.eprintln "ARITHMETIC_POINT before originalArithmeticPointLambdaEquiv_cohomologyCoordinate"
 
 /-- The fixed original point lambda map in the exact generic cone receiver's
 notation. Its auxiliary core is the same one used in the definition above. -/
@@ -464,10 +305,6 @@ theorem originalArithmeticPointLambdaEquiv_cohomologyCoordinate :
     originalArithmeticPointLambdaEquiv C L hL σ =
       (originalIntegralCohomologyCoordinate p₀ p₁ (M).d).trans
         (cohomologyExteriorTransport e₀ e₁) := by
-  run_tac do
-    let err ← IO.getStderr
-    err.putStrLn "ARITHMETIC_POINT third BODY_ENTRY; STATEMENT_FORMATION_RETURNED"
-    err.flush
   letI : Algebra K ℂ := σ.toAlgebra
   letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
   letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
@@ -479,10 +316,6 @@ theorem originalArithmeticPointLambdaEquiv_cohomologyCoordinate :
   letI : InnerProductSpace ℂ V₁ := InnerProductSpace.ofCore _
   letI : FiniteDimensional ℂ H₀ := Module.Finite.equiv e₀
   letI : FiniteDimensional ℂ H₁ := Module.Finite.equiv e₁
-  run_tac do
-    let err ← IO.getStderr
-    err.putStrLn "ARITHMETIC_POINT third EXISTING_ASSOCIATIVITY_BEGIN"
-    err.flush
   have hassoc :=
     (LinearEquiv.trans_assoc
       (integralExteriorCoordinate p₀ p₁)
@@ -496,27 +329,10 @@ theorem originalArithmeticPointLambdaEquiv_cohomologyCoordinate :
             (complexTermBasis p₁))
           (OriginalCompatibleExtension.cohomologyContraction d)
           (cohomologyExteriorTransport e₀ e₁)))
-  run_tac do
-    let err ← IO.getStderr
-    err.putStrLn "ARITHMETIC_POINT third EXISTING_ASSOCIATIVITY_RETURNED"
-    err.flush
-  run_tac do
-    let err ← IO.getStderr
-    err.putStrLn "ARITHMETIC_POINT third DIRECT_APPLICATION_BEGIN"
-    err.flush
   exact (originalArithmeticPointLambdaEquiv_cohomology C L hL σ).trans hassoc.symm
-  run_tac do
-    let err ← IO.getStderr
-    err.putStrLn "ARITHMETIC_POINT third DIRECT_APPLICATION_RETURNED"
-    err.flush
 
 
-#eval do
-  let err ← IO.getStderr
-  err.putStrLn "ARITHMETIC_POINT third ORDINARY_DECLARATION_RETURNED"
-  err.flush
 
-#eval IO.eprintln "ARITHMETIC_POINT required three declarations complete"
 
 
 /- Appendix restored from the recovered head draft: the σ-free conjugation

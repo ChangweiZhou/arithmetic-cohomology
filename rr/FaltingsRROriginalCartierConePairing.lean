@@ -1,4 +1,4 @@
-import FaltingsRRPointOriginalData29
+import FaltingsRRPointOriginalData36
 import RequestProject.SerreLambda.PolyTotalTraceNaturality
 import Mathlib.Algebra.Homology.ShortComplex.ModuleCat
 
@@ -204,7 +204,7 @@ private theorem cartierConeRawPairing_delta_right
 end Components
 
 local macro "cartierPointData%" n:ident : term =>
-  return Lean.mkIdent (Lean.mkPrivateNameCore `FaltingsRRPointOriginalData29
+  return Lean.mkIdent (Lean.mkPrivateNameCore `FaltingsRRPointOriginalData36
     (`ArithCoh.Faltings.RRPointOriginalApplication ++ n.getId.eraseMacroScopes))
 variable {K : Type} [Field K] [NumberField K]
   (C : LCIProjectiveFlatRelativeCurve K) (E : RelEffCartierDivisor C.f)

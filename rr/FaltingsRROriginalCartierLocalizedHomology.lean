@@ -304,7 +304,7 @@ private theorem cartierRestrictionHomology_cycle
   exact h₂.symm
 
 local macro "localPoint29%" n:ident : term =>
-  return Lean.mkIdent (Lean.mkPrivateNameCore `FaltingsRRPointOriginalData29
+  return Lean.mkIdent (Lean.mkPrivateNameCore `FaltingsRRPointOriginalData36
     (`ArithCoh.Faltings.RRPointOriginalApplication ++ n.getId.eraseMacroScopes))
 local notation "zPoint" => originalCartierPointConeAtCodimension C hregular hdim w p hp j
 local notation "zLocal" => actualRRFrozenCorrectionSignedConeTop C hregular hdim w p hp j

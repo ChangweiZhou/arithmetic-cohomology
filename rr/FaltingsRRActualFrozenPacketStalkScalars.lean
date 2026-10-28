@@ -142,7 +142,7 @@ local instance : Algebra.IsSeparable K (primeHorizontalGenericField C₀ E) :=
   primeHorizontalGenericField_separable C₀ E
 
 local macro "packetPoint%" n:ident : term =>
-  return Lean.mkIdent (Lean.mkPrivateNameCore `FaltingsRRPointOriginalData32
+  return Lean.mkIdent (Lean.mkPrivateNameCore `FaltingsRRPointOriginalData36
     (`ArithCoh.Faltings.RRPointOriginalApplication ++ n.getId.eraseMacroScopes))
 
 /-- The point-resolution chart has the SAME structural action. This only

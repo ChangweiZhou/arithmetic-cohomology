@@ -18,7 +18,7 @@ open ArithCoh.TwistGeneration ArithCoh.Archimedean.ComplexProjectiveAmbientDiffe
 open ArithCoh.Faltings.RiemannRochConstruction
 open scoped Classical TensorProduct BigOperators
 local macro "singletonData%" n:ident : term =>
-  return Lean.mkIdent (Lean.mkPrivateNameCore `FaltingsRRPointOriginalData29
+  return Lean.mkIdent (Lean.mkPrivateNameCore `FaltingsRRPointOriginalData36
     (`ArithCoh.Faltings.RRPointOriginalApplication ++ n.getId.eraseMacroScopes))
 local macro "singletonAug%" n:ident : term =>
   return Lean.mkIdent (Lean.mkPrivateNameCore `FaltingsRRActualPointTotalAugmentation

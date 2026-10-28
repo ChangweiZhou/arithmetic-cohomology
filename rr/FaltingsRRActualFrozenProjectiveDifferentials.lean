@@ -61,7 +61,7 @@ local notation "ePoly" => complexProjectiveAmbientPolynomialAlgEquiv C₀ w.embe
 
 open ArithCoh.Projective ArithCoh.Geom Opposite
 local macro "crossPoint%" n:ident : term =>
-  return Lean.mkIdent (Lean.mkPrivateNameCore `FaltingsRRPointOriginalData32
+  return Lean.mkIdent (Lean.mkPrivateNameCore `FaltingsRRPointOriginalData36
     (`ArithCoh.Faltings.RRPointOriginalApplication ++ n.getId.eraseMacroScopes))
 attribute [local instance] coordinateAlgebra
 local instance : Algebra K ℂ := w.embedding.toAlgebra

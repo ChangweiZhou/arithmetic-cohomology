@@ -1,4 +1,4 @@
-import FaltingsRRPointOriginalData34
+import FaltingsRRPointOriginalData36
 import FaltingsRRActualFrozenPointEquationChangeAt
 import FaltingsRRAddedEquationZeroExtBoundary
 import FaltingsRRAddedEquationTopExtBoundary
@@ -45,7 +45,7 @@ local macro "greenResidueNodup%" : term =>
   return Lean.mkIdent (Lean.mkPrivateNameCore `FaltingsPrimeHorizontalOrderedKernelIso
     `ArithCoh.Faltings.RiemannRochConstruction.primeHorizontalOrderedPoints_nodup)
 local macro "frozenConeData%" n:ident : term =>
-  return Lean.mkIdent (Lean.mkPrivateNameCore `FaltingsRRPointOriginalData34
+  return Lean.mkIdent (Lean.mkPrivateNameCore `FaltingsRRPointOriginalData36
     (`ArithCoh.Faltings.RRPointOriginalApplication ++ n.getId.eraseMacroScopes))
 namespace ArithCoh.Faltings.RiemannRochConstruction
 variable {K : Type} [Field K] [NumberField K]

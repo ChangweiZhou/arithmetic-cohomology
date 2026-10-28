@@ -28,7 +28,7 @@ local macro "unitQuotientData%" n:ident : term =>
   return Lean.mkIdent (Lean.mkPrivateNameCore `FaltingsRROriginalCartierPrimalPointQuotient
     (`ArithCoh.Faltings.RiemannRochConstruction ++ n.getId.eraseMacroScopes))
 local macro "unitQuotientPoint%" n:ident : term =>
-  return Lean.mkIdent (Lean.mkPrivateNameCore `FaltingsRRPointOriginalData29
+  return Lean.mkIdent (Lean.mkPrivateNameCore `FaltingsRRPointOriginalData36
     (`ArithCoh.Faltings.RRPointOriginalApplication ++ n.getId.eraseMacroScopes))
 local macro "unitQuotientProjection%" : term =>
   return Lean.mkIdent (Lean.mkPrivateNameCore `FaltingsOriginalProjectionSquare

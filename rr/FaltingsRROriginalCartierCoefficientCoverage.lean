@@ -26,7 +26,7 @@ local macro "cartierWindow%" n:ident : term =>
   return Lean.mkIdent (Lean.mkPrivateNameCore `RequestProject.PNSerreDuality.S3BKProjective
     (`ArithCoh.PNSerre ++ n.getId.eraseMacroScopes))
 local macro "cartierCoveragePoint%" n:ident : term =>
-  return Lean.mkIdent (Lean.mkPrivateNameCore `FaltingsRRPointOriginalData29
+  return Lean.mkIdent (Lean.mkPrivateNameCore `FaltingsRRPointOriginalData36
     (`ArithCoh.Faltings.RRPointOriginalApplication ++ n.getId.eraseMacroScopes))
 namespace ArithCoh.Faltings.RiemannRochConstruction
 

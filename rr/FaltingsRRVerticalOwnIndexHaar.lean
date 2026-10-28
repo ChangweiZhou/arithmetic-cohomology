@@ -34,5 +34,4 @@ private theorem verticalOwnIndex_measurePreserving (q : Fin 2) :
 
   exact h
 
-#print axioms verticalOwnIndex_measurePreserving
 end ArithCoh.Faltings.RiemannRochConstruction

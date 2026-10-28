@@ -17,7 +17,7 @@ open ArithCoh.Archimedean.ComplexPointInsertion.ActualSwapCohomology
 open ArithCoh.TwistGeneration CochainComplex
 open scoped TensorProduct nonZeroDivisors
 local macro "dualQuotientPoint%" n:ident : term =>
-  return Lean.mkIdent (Lean.mkPrivateNameCore `FaltingsRRPointOriginalData29
+  return Lean.mkIdent (Lean.mkPrivateNameCore `FaltingsRRPointOriginalData36
     (`ArithCoh.Faltings.RRPointOriginalApplication ++ n.getId.eraseMacroScopes))
 namespace ArithCoh.Faltings.RiemannRochConstruction
 variable {K : Type} [Field K] [NumberField K]

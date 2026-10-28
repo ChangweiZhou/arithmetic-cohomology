@@ -1,4 +1,4 @@
-import FaltingsRRPointOriginalData29
+import FaltingsRRPointOriginalData36
 import RequestProject.PNSerreDuality.LaurentTotalLocal
 import RequestProject.PNSerreDuality.LaurentRetraction
 import Mathlib.RingTheory.Localization.Away.Basic
@@ -20,7 +20,7 @@ open ArithCoh.Faltings.RiemannRochConstruction
 open ArithCoh.Faltings.RRIndexedPointLaurent
 open scoped Classical BigOperators
 local macro "pointTotalData%" n:ident : term =>
-  return Lean.mkIdent (Lean.mkPrivateNameCore `FaltingsRRPointOriginalData29
+  return Lean.mkIdent (Lean.mkPrivateNameCore `FaltingsRRPointOriginalData36
     (`ArithCoh.Faltings.RRPointOriginalApplication ++ n.getId.eraseMacroScopes))
 local macro "pointTotalCoordinates%" n:ident : term =>
   return Lean.mkIdent (Lean.mkPrivateNameCore `FaltingsRRPointHomogeneousComparison

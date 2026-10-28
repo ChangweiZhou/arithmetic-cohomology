@@ -51,6 +51,4 @@ private theorem verticalOriginalJ_weightedLog (q : Fin 2) :
   rw [Real.log_prod (fun w _ => pow_ne_zero _ (hn w))]
   simp only [Real.log_pow]
 
-#print axioms verticalOriginalJ_weightedNorm
-#print axioms verticalOriginalJ_weightedLog
 end ArithCoh.Faltings.RiemannRochConstruction

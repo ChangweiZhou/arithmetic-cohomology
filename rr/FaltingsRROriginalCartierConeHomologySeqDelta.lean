@@ -16,7 +16,7 @@ open ArithCoh.DRR.Divisor ArithCoh.DRR.InsertionMaps ArithCoh.TwistGeneration
 open ArithCoh.Archimedean ArithCoh.Archimedean.ComplexPointInsertion
 open ArithCoh.Archimedean.ComplexPointInsertion.ActualSwapCohomology
 local macro "coneSeqDeltaData%" n:ident : term =>
-  return Lean.mkIdent (Lean.mkPrivateNameCore `FaltingsRRPointOriginalData29
+  return Lean.mkIdent (Lean.mkPrivateNameCore `FaltingsRRPointOriginalData36
     (`ArithCoh.Faltings.RRPointOriginalApplication ++ n.getId.eraseMacroScopes))
 namespace ArithCoh.Faltings.RiemannRochConstruction
 variable {K : Type} [Field K] [NumberField K]

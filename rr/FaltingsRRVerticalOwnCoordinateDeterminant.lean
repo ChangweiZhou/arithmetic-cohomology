@@ -55,10 +55,6 @@ local macro "unfoldVerticalOriginalMaps" : tactic => do
 local macro "verticalGenericReadback%" n:ident : term =>
   return Lean.mkIdent (Lean.mkPrivateNameCore `FaltingsRRVerticalGenericMapReadback
     (`ArithCoh.Faltings.RiemannRochConstruction ++ n.getId.eraseMacroScopes))
-elab "ownMarker " msg:str : command => do
-  let err ← IO.getStderr
-  err.putStrLn msg.getString
-  err.flush
 namespace ArithCoh.Faltings.RiemannRochConstruction
 variable {K : Type} [Field K] [NumberField K]
   (C : ProjectiveFlatRelativeCurve K) [IsIntegral C.X]
@@ -85,12 +81,10 @@ private abbrev verticalOwnGenericIso (q : Fin 2) :=
 private def verticalOwnLowerBasis (q : Fin 2) :=
   ((verticalChiCoordinates% originalHRBasis) C N hN q).reindex
     (finCongr (verticalOwnRank C hregular hdim x v hx N hN q))
-ownMarker "OWN PREFIX: lower actual basis complete"
 private def verticalOwnMatrix (q : Fin 2) :=
   LinearMap.toMatrix (verticalOwnLowerBasis C hregular hdim x v hx N hN q)
     ((verticalChiCoordinates% originalHRBasis) C M hM q)
     ((verticalOwnMixed% verticalOriginalGenericMap) C hregular hdim x v hx N hN q)
-ownMarker "OWN PREFIX: exact original matrix complete"
 private theorem verticalOwnMatrix_det_ne_zero (q : Fin 2) :
     (verticalOwnMatrix C hregular hdim x v hx N hN q).det ≠ 0 := by
   have h := (verticalOwnGenericIso C hregular hdim x v hx N hN q).isUnit_det
@@ -98,7 +92,5 @@ private theorem verticalOwnMatrix_det_ne_zero (q : Fin 2) :
     ((verticalChiCoordinates% originalHRBasis) C M hM q)
   rw [(verticalGenericReadback% verticalOwnGenericMap_eq)] at h
   exact h.ne_zero
-ownMarker "OWN PREFIX: determinant theorem complete"
-#print axioms verticalOwnMatrix_det_ne_zero
 
 end ArithCoh.Faltings.RiemannRochConstruction

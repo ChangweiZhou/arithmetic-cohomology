@@ -65,10 +65,6 @@ local macro "unfoldVerticalOwnPrefix" : tactic => do
   let mat := Lean.mkIdent (Lean.mkPrivateNameCore `FaltingsRRVerticalOwnCoordinateDeterminant (ns ++ `verticalOwnMatrix))
   let bas := Lean.mkIdent (Lean.mkPrivateNameCore `FaltingsRRVerticalOwnCoordinateDeterminant (ns ++ `verticalOwnLowerBasis))
   `(tactic| delta $mat $bas)
-elab "ownMapMarker " msg:str : command => do
-  let err ← IO.getStderr
-  err.putStrLn msg.getString
-  err.flush
 namespace ArithCoh.Faltings.RiemannRochConstruction
 variable {K : Type} [Field K] [NumberField K]
   (C : ProjectiveFlatRelativeCurve K) [IsIntegral C.X]
@@ -98,7 +94,6 @@ private abbrev verticalOwnMatrix (q : Fin 2) :=
 private theorem verticalOwnMatrix_det_ne_zero (q : Fin 2) :
     (verticalOwnMatrix C hregular hdim x v hx N hN q).det ≠ 0 :=
   (verticalOwnPrefix% verticalOwnMatrix_det_ne_zero) C hregular hdim x v hx N hN q
-ownMapMarker "OWN MAP: checked original matrix prefix imported"
 private theorem verticalOwnReal_det_ne_zero (q : Fin 2) :
     LinearMap.det (originalHRMixedCoordinateMap C M q
       (verticalOwnMatrix C hregular hdim x v hx N hN q)) ≠ 0 := by
@@ -111,9 +106,6 @@ private theorem verticalOwnReal_det_ne_zero (q : Fin 2) :
   rw [← originalHRMixedCoordinateMap_det C M q] at hp
   exact abs_pos.mp hp
 
-ownMapMarker "OWN MAP: actual real determinant nonzero complete"
-#print axioms verticalOwnReal_det_ne_zero
-ownMapMarker "OWN MAP: real determinant audit complete"
 private def verticalOwnIndexEquiv (q : Fin 2) :
     originalHRMixedSpace C N q ≃L[ℝ] originalHRMixedSpace C M q :=
   ContinuousLinearEquiv.piCongrLeft ℝ
@@ -129,7 +121,6 @@ private def verticalOwnMixedEquiv (q : Fin 2) :
   (verticalOwnIndexEquiv C hregular hdim x v hx N hN q).trans
     (verticalOwnMatrixEquiv C hregular hdim x v hx N hN q)
 
-ownMapMarker "OWN MAP: actual real equivalence constructed"
 /-- Identification with the ORIGINAL scalar-extended vertical arrow, not a
 supplied equivalence. Only a finite index permutation is cancelled. -/
 private theorem verticalOwnMixedEquiv_eq (q : Fin 2) :
@@ -155,6 +146,4 @@ private theorem verticalOwnMixedEquiv_eq (q : Fin 2) :
   simp only [LinearMap.toMatrix_apply, e]
 
 
-ownMapMarker "OWN MAP: original mixed map equality complete"
-ownMapMarker "OWN MAP: unchanged proof source complete; separate import audit required"
 end ArithCoh.Faltings.RiemannRochConstruction

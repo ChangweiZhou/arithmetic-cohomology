@@ -15,7 +15,7 @@ open ArithCoh ArithCoh.Curves ArithCoh.RelativeCanonical ArithCoh.PNSerre
 open ArithCoh.SerreLambda ArithCoh.DRR.Divisor ArithCoh.Projective
 open scoped Classical TensorProduct nonZeroDivisors
 local macro "cartierCycleData%" n:ident : term =>
-  return Lean.mkIdent (Lean.mkPrivateNameCore `FaltingsRRPointOriginalData29
+  return Lean.mkIdent (Lean.mkPrivateNameCore `FaltingsRRPointOriginalData36
     (`ArithCoh.Faltings.RRPointOriginalApplication ++ n.getId.eraseMacroScopes))
 namespace ArithCoh.Faltings.RiemannRochConstruction
 

@@ -154,7 +154,4 @@ private theorem verticalOriginalPointHaarChi_readback
   simp only [mul_sub, Finset.sum_sub_distrib]
   linarith only [h]
 
-#print axioms verticalActualH0TorsionOrder
-#print axioms verticalOriginalReferenceHaarChi_readback
-#print axioms verticalOriginalPointHaarChi_readback
 end ArithCoh.Faltings.RiemannRochConstruction
