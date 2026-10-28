@@ -1,0 +1,24 @@
+{
+ "slug": "deligne-quillen-metric",
+ "date": "20261028",
+ "base": "dcc7e5a79489e2a588fab9f97c3f872eae25f9b3",
+ "scope": "Deligne 1.2 analytic-torsion metric on det H(X_sigma, V): norm = L2 norm times det'^{1/2}, its square det' times L2 metric, positivity, homogeneity, and the relation to the branch's inverse-square-root (Quillen/Jorgenson) convention: Deligne norm = spectral norm times det'.",
+ "open": "Serre-duality isometry 1.3.1 for the metric; Deligne's 1/pi pre-Hilbert factor conversion",
+ "audit_command": "lake env lean Verification/DeligneQuillenMetricAudit.lean",
+ "sources": {
+  "RequestProject/Jorgenson/ForwardDeligneQuillenMetric.lean": "36906cc951bc9c3030ac3e9307110219b98eae21312725d41856d60a3793429d",
+  "Verification/DeligneQuillenMetricAudit.lean": "cdae3d69bfee37cfa66ea99f6d7e11fd54da6a9adf3424d869e2e56608b1fd58"
+ },
+ "axiom_gate": {
+  "gate": "listed_axiom_receipts",
+  "expected_count": 4,
+  "observed_count": 4,
+  "missing": {},
+  "unexpected": {},
+  "violations": [],
+  "lean_errors": false,
+  "passed": true,
+  "scope": "Only declarations explicitly listed in the audit source."
+ },
+ "passed": true
+}
