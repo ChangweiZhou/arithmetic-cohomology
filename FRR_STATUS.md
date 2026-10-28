@@ -19,7 +19,7 @@ Remaining:
    modules (ResidueFrame, ResidueEvaluation, ResidueRepresentative, ResiduePointNorm,
    ResidueDeterminant, AdjunctionProductFormula, CanonicalRestrictionIntersection),
    then HorizontalQuadraticHead and the final assembly.
-2. Finite residue duality (FRR_DIRECT_ADJUNCTION_DESIGN.md; started:
+2. Finite residue duality (rr/FaltingsRRResidueDualityDelta.lean: 380 lines, easy half J·B^∨ ⊆ B; DOES NOT COMPILE yet — rewrite failure at line 264, agent was interrupted; not in roots) (FRR_DIRECT_ADJUNCTION_DESIGN.md; started:
    rr/FaltingsRRResidueDuality*.lean, FRR_RESIDUE_DUALITY_PLAN.md if present).
 3. hConnected from hGI.
 4. Speed: VerticalFixedPowerChi file check 565 s (optimization in progress);
