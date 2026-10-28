@@ -118,6 +118,43 @@ private theorem powerChi_pull_three {X : Scheme.{0}}
     _ = ν (determinantEquiv φ g y) :=
         actualRRDeterminantPull_trans φ a (s ≪≫ t) g hg hA0 hA1 ν y
 
+/-- Generic successor transport: all objects, isos and norms are variables. -/
+private theorem powerChi_succ_transport (L Q Mn N' : C.X.Modules) (hL : LocallyRankOne L)
+    (hQ : LocallyRankOne Q) (e : L ≅ Q)
+    (η : ∀ w : InfinitePlace K, pointLambda C w.embedding (complexLine C w.embedding Q) → ℝ)
+    (hη : ∀ w (c : ℂ) x, η w (c • x) = ‖c‖ * η w x)
+    (hηpos : ∀ w x, x ≠ 0 → 0 < η w x)
+    (s : ∀ w : InfinitePlace K, (Scheme.Modules.pullback (complexFibreι C w.embedding)).obj Q ≅
+      (Scheme.Modules.pullback (complexFibreι C w.embedding)).obj Mn)
+    (t : ∀ w : InfinitePlace K, (Scheme.Modules.pullback (complexFibreι C w.embedding)).obj Mn ≅
+      (Scheme.Modules.pullback (complexFibreι C w.embedding)).obj N')
+    (g : ∀ w : InfinitePlace K, (Scheme.Modules.pullback (complexFibreι C w.embedding)).obj L ≅
+      (Scheme.Modules.pullback (complexFibreι C w.embedding)).obj N')
+    (hg : ∀ w, g w =
+      (Scheme.Modules.pullback (complexFibreι C w.embedding)).mapIso e ≪≫ s w ≪≫ t w)
+    (ν : ∀ w : InfinitePlace K, pointLambda C w.embedding (complexLine C w.embedding N') → ℝ)
+    (mu : ∀ w : InfinitePlace K, pointLambda C w.embedding (complexLine C w.embedding L) → ℝ)
+    (hηdef : ∀ w z, η w z = actualRRDeterminantPull (baseHom (complexFibreMap C w.embedding))
+      (s w) (fun y => ν w (determinantEquiv (baseHom (complexFibreMap C w.embedding)) (t w) y)) z)
+    (hmudef : ∀ w x, mu w x =
+      ν w (determinantEquiv (baseHom (complexFibreMap C w.embedding)) (g w) x)) :
+    (powerChiDensity% originalPointNormHaarChi) C L hL mu =
+      (powerChiDensity% originalPointNormHaarChi) C Q hQ η := by
+  refine powerChi_chi_congr_iso C L Q hL hQ e η hη hηpos mu ?_
+  intro w x
+  rw [hηdef, hmudef]
+  exact powerChi_pull_three (baseHom (complexFibreMap C w.embedding))
+    ((Scheme.Modules.pullback (complexFibreι C w.embedding)).mapIso e) (s w) (t w) (g w) (hg w)
+    (complexFibre_line_cohomology_finite C w.embedding _
+      (pullback_locallyRankOne (complexFibreι C w.embedding) _ hL) 0)
+    (complexFibre_line_cohomology_finite C w.embedding _
+      (pullback_locallyRankOne (complexFibreι C w.embedding) _ hL) 1)
+    (complexFibre_line_cohomology_finite C w.embedding _
+      (pullback_locallyRankOne (complexFibreι C w.embedding) _ hQ) 0)
+    (complexFibre_line_cohomology_finite C w.embedding _
+      (pullback_locallyRankOne (complexFibreι C w.embedding) _ hQ) 1)
+    (ν w) _ (fun _ => rfl) x
+
 /-- The scalar bookkeeping of one successor step. -/
 private theorem powerChi_increment_arith (b : Bool) (n : ℕ) (top c m bot l : ℝ)
     (D dd a o : ℤ)
@@ -172,26 +209,17 @@ theorem actualRRVerticalPowerHaarChi_increment (positive : Bool) (n : ℕ) :
       have hηpos := actualRRVerticalSignedStepNorm_pos C hregular hdim p hp
         (M positive n) (hM positive n) (μ positive n) hμpos positive
       have he' : χM positive (n+1) = (powerChiDensity% originalPointNormHaarChi) C Q hQ η :=
-        powerChi_chi_congr_iso C (M positive (n+1)) Q (hM positive (n+1)) hQ Aso η hη hηpos
-          (μ positive (n+1)) (fun w x => powerChi_pull_three
-            (baseHom (complexFibreMap C w.embedding))
-            ((Scheme.Modules.pullback (complexFibreι C w.embedding)).mapIso Aso)
-            (actualRRVerticalSignedFactorTailIso C hregular hdim p hp w.embedding
-              (M positive n) (hM positive n) positive)
-            (actualRRVerticalPowerTailComplexIso C hregular hdim p hp w.embedding N hN positive n)
-            (actualRRVerticalPowerTailComplexIso C hregular hdim p hp w.embedding N hN positive
-              (n+1))
-            (actualRRVerticalPowerTailComplexIso_succ C hregular hdim p hp w.embedding N hN
-              positive n)
-            (complexFibre_line_cohomology_finite C w.embedding _
-              (pullback_locallyRankOne (complexFibreι C w.embedding) _ (hM positive (n+1))) 0)
-            (complexFibre_line_cohomology_finite C w.embedding _
-              (pullback_locallyRankOne (complexFibreι C w.embedding) _ (hM positive (n+1))) 1)
-            (complexFibre_line_cohomology_finite C w.embedding _
-              (pullback_locallyRankOne (complexFibreι C w.embedding) _ hQ) 0)
-            (complexFibre_line_cohomology_finite C w.embedding _
-              (pullback_locallyRankOne (complexFibreι C w.embedding) _ hQ) 1)
-            (ν w) ((μ positive n) w) (fun _ => rfl) x)
+        powerChi_succ_transport C (M positive (n+1)) Q (M positive n) N (hM positive (n+1)) hQ
+          Aso η hη hηpos
+          (fun w => actualRRVerticalSignedFactorTailIso C hregular hdim p hp w.embedding
+            (M positive n) (hM positive n) positive)
+          (fun w => actualRRVerticalPowerTailComplexIso C hregular hdim p hp w.embedding N hN
+            positive n)
+          (fun w => actualRRVerticalPowerTailComplexIso C hregular hdim p hp w.embedding N hN
+            positive (n+1))
+          (fun w => actualRRVerticalPowerTailComplexIso_succ C hregular hdim p hp w.embedding N hN
+            positive n)
+          ν (μ positive (n+1)) (fun _ _ => rfl) (fun _ _ => rfl)
       have hd : actualRRNativeRestrictionDegree C p hp (M positive n) (hM positive n) =
           (n : ℤ) * (if positive then α else -α) + dN := by
         rw [actualRRNativeRestrictionDegree_tensor C p hp (Power positive n) N
