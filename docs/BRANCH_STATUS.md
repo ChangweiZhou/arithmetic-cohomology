@@ -5,6 +5,22 @@ Updated 2026-10-28 for `codex/mumford-branch` (newest entry first; the 2026-10-1
 This page is the branch's current navigation and proof-boundary summary;
 dated reports remain historical evidence.
 
+## October 28 (Deligne D4a): §7.1–7.2 algebraic core (checked)
+
+Receipt `verification/universal_weierstrass/RECEIPT_2026-10-28_D4a_norms_ses.txt` (16 reports, standard). Details:
+`docs/DELIGNE_FORMALIZATION_STATUS.md`, section "D4a details".
+- `Deligne/NormVirtual.lean`: transitivity `det_R = Nm_{A/R} ∘ det_A`; (7.1.1) `ner`, independent
+  of the isomorphism.
+- `Deligne/ComplexSES.lean`: `det` of short exact sequences of two-term complexes (`detSES`,
+  with base change); (7.1.4) in rank one; (7.2.1) for `𝒪(D)` on perfect complexes
+  (`detDivisor`).
+- `Deligne/Reconcile.lean`: D3's norm = resultant derived from the earlier
+  `Infrastructure/NormResultant.lean`, which D3 had duplicated.
+- Open:
+  - the geometric realization on Čech complexes and its compatibility with models;
+  - (7.2.1) for general virtual bundles;
+  - Serre duality and VAR2 (7.5.1) for general curves.
+
 ## October 28 (Deligne D1e): disconnected-base splitting; geometric input for `det Rf_*` (checked)
 
 Receipt `verification/universal_weierstrass/RECEIPT_2026-10-28_D1e_coherence.txt` (15 reports, standard). Details:

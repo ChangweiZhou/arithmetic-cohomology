@@ -25,7 +25,7 @@ Status values:
 | §4.8 | Lemma 4.8 (`3 × 3` diagrams) | `Deligne/Lemma48.lean` (`lemma_4_8`) | **general** (D2) |
 | §4.2–4.6 | the universal Picard category `V(Vect)` with its determinant functor; the factorization `det : V(Vect) ⥤ GrLine` | `Deligne/DetData.lean` (`DetData`, `detData`); `Deligne/VirtualObjects.lean` (`VObj`, `isPicardV`, `genData`, `lift`, `lift_unique`, `detV`) | **general** (D2b; categorical description 4.3; the topological description 4.2 is not formalized) |
 | §6 | the norm `N_{A/R}` of finite locally free algebras; relative effective divisors finite over `S` and `⟨𝒪(D), M⟩ = N_{D/S}(M)`; additivity in `D` and in `M`; base change; on `ℙ¹_S`: `N = Res`, Weil reciprocity, relation (6.1.2), symmetry sign `(−1)^{deg L}` | `Deligne/Norm.lean` (`Nm`, `normOf_smul`, `normTensor_indep`, `Nm_baseChange`); `Deligne/RelDivisor.lean` (`EffDiv`, `nm_add`, `pairingOf_smul`, `pairingAdd_indep`); `Deligne/ProjectiveLine.lean` (`nm_ofMonic_eq_resultant`, `weil_reciprocity`, `effTrans_symbol`, `symmetry_sign`); Weierstrass: `Deligne.lean`, `DeligneSymbols.lean`, `WeilReciprocity.lean`, `DivisorNorm.lean`, `EffectiveSymbols.lean` | **general** algebra (D3, any base) and `ℙ¹_S`; symbols and Weil reciprocity on general curves, chart gluing and `⟨L, M⟩` for arbitrary `L`: **open** |
-| §7 | VAR2: `det Rf_*L ⊗ det Rf_*𝒪^{-1}` is a square root of `⟨L, L ⊗ ω⁻¹⟩` | `Infrastructure/Var2Step.lean` (`var2Up`, `var2Down`); `Var2Uniform.lean`, `DRRUniform.lean`, `DRRUniformY.lean` | Weierstrass: `𝒪(n·O)` and `𝒪(n·O − Q)` |
+| §7 | (7.1.1) norms of virtual bundles with transitivity `det_R = Nm ∘ det_A`; `det` of short exact sequences of two-term complexes (with base change); (7.1.4)/(7.2.1) for `𝒪(D)` on perfect complexes | `Deligne/NormVirtual.lean` (`detEnd_restrictScalars`, `ner`, `ner_apply`, `ner_indep`); `Deligne/ComplexSES.lean` (`detSES`, `detSES_baseChange`, `detDivisor`); Weierstrass VAR2: `Infrastructure/Var2Step.lean`, `Var2Uniform.lean`, `DRRUniform.lean` | **general** algebra (D4a); geometric realization (Čech sequences of `M(−D) → M → M|_D`), (7.2.1) for arbitrary virtual bundles, Serre duality and VAR2 (7.5.1) for general curves: **open** |
 | §9 | `I_{X/S}c²`; Mumford `(det Rf_*𝒪)^{12} ≅ ⟨ω, ω⟩`; Theorem 9.9 | `C2.lean` (localized `c₂`), `Lambda.lean`/`Closing.lean` (Mumford, Weierstrass), `DRRIso.lean` … | Weierstrass |
 | Problems 2.1–2.2 | additivity, exact sequences, semisimplification | — | open |
 | §8 | higher relative dimension | — | optional, open |
@@ -420,4 +420,64 @@ This closes the two items left open in D1d, except for the parts listed under "S
      base change. The model is universal for the algebraic base change `C ⊗_R S`.
   4. The glued determinant line over a disconnected base as one invertible `R`-module.
 - **Receipt.** `verification/universal_weierstrass/RECEIPT_2026-10-28_D1e_coherence.txt`: 15 axiom
+  reports, all `[propext, Classical.choice, Quot.sound]`; the source scan is clean.
+
+## D4a details (2026-10-28): §7.1–7.2, algebraic core
+
+Everything here is over an arbitrary commutative ring `R`.
+
+- **Transitivity and (7.1.1)** (`Deligne/NormVirtual.lean`).
+  - `detEnd_restrictScalars`: for `A` finite free over `R`, `F` finite free over `A`, and
+    `v ∈ End_A(F)`, `det_R(v) = Nm_{A/R}(det_A v)`. The proof combines D1's `detEnd`, D3's
+    `Nm` and Mathlib's `LinearMap.det_restrictScalars`.
+  - **`ner`** (Deligne (7.1.1)): for free `F₀`, `F₁` of rank `r` over `A`, the isomorphism is
+    `Hom_R(det_R F₁, det_R F₀) ≃ Hom_R(N(det_A F₁), N(det_A F₀))`.
+  - `ner_apply`: it sends `⋀_R u ↦ N(⋀_A u)` for **every** `A`-isomorphism `u : F₁ ≃ F₀`. This
+    is Deligne's characterization through the trivializations induced by `F₁ ≃ F₀`.
+  - `ner_indep`: so it does not depend on the isomorphism used to build it.
+  - `homFrame`: `Hom(L₁, L₀)` is free of rank one on any isomorphism of lines.
+- **Short exact sequences of two-term complexes** (`Deligne/ComplexSES.lean`).
+  - Line lemmas:
+    - `exists_sum_dual_eq_one`, `line_expand`: an invertible module has `Σ ξᵢ(xᵢ) = 1`, and a
+      map out of a rank-one module is `Σ ξᵢ(·) φ(xᵢ)`.
+    - `homTensorLine`: `Hom(L₁, L₀) ⊗ Hom(L₁', L₀') ≃ Hom(L₁ ⊗ L₁', L₀ ⊗ L₀')` for lines,
+      via Mathlib's `homTensorHomMap` and `Module.Invertible.bijective_of_surjective`.
+    - `evalLine`: `L ⊗ Hom(L, L') ≃ L'`.
+  - **`detSES`**: for a termwise exact sequence `0 → K' → K → K'' → 0` of two-term complexes,
+    `det K' ⊗ det K'' ≃ det K`, `φ' ⊗ φ'' ↦ μ⁰ ∘ (φ' ⊗ φ'') ∘ (μ¹)⁻¹`. Here `μⁱ` is D1a's
+    `detMulEquiv` in degree `i`.
+  - `detSES_tmul` and **`detSES_baseChange`**: compatibility with every base change.
+  - `detConc0`: `det(Q → 0) ≃ det Q`.
+  - `detRestrict` ((7.1.4) in rank one): `det_R(M|_D) ≃ det_R(𝒪_D) ⊗ ⟨𝒪(D), M⟩`.
+  - **`detDivisor`** ((7.2.1) for `𝒪(D)`, on perfect complexes): for a termwise exact sequence
+    `0 → K' → K → (M|_D → 0) → 0`, `det K ≃ det K' ⊗ (det 𝒪_D ⊗ ⟨𝒪(D), M⟩)`. Since
+    `⟨𝒪(D), 𝒪⟩` is canonically `R` (D3's `pairingFrame` with the identity frame), the ratio of
+    the cases `M` and `𝒪` is `⟨𝒪(D), M⟩`.
+- **Reconciliation with earlier work** (`Deligne/Reconcile.lean`).
+  - D3's `nm_ofMonic_eq_resultant` duplicates the earlier
+    `Infrastructure/NormResultant.lean` (`norm_mk_eq_resultant`, Sylvester-map proof), which D3
+    should have reused. `nm_ofMonic_eq_resultant'` now derives D3's statement from it, and
+    `nm_ofMonic_eq_algebraNorm` identifies the two norms.
+  - D3's `normTensor` likewise generalizes the free-case `Infrastructure/NormFunctor.lean`
+    (`normTensor`).
+- **Reused versus new.**
+  - Reused: D1 (`detEnd`, `detMulEquiv`, `detMulEquiv_baseChange`, `bcDet`, `extBCR_induction`,
+    `smul_comm_of_rank_one`); D3 (`Nm`, `normMap`, `normLine_invertible`, `invertible_hom`,
+    `pairing`); Mathlib (`LinearMap.det_restrictScalars`, `Module.Basis.exteriorPower`,
+    `homTensorHomMap`, `exteriorPower.zeroEquiv`).
+  - New: transitivity in `detEnd` form, `ner`, `homTensorLine`, `evalLine`, `detSES` and its
+    base change, `detDivisor`.
+- **Open in D4.**
+  1. The geometric realization: Čech complexes of `M(−D) → M → M|_D` forming a termwise exact
+     sequence, together with models of exact sequences of flat complexes and the compatibility
+     of `detSES` with `modelIso`.
+  2. Scheme-level base change of Čech complexes (D1e open item 3).
+  3. (7.2.1) for general rank-zero virtual bundles: biadditivity and independence of the
+     auxiliary maps `u`, `v`.
+  4. Serre duality for relative curves and VAR2 (7.5.1)/(7.6).
+
+  Item 4 needs a relative dualizing sheaf and Serre duality over a general base. These are not
+  available on this branch for general curves; `main`'s `PNSerreDuality` covers projective
+  space, and `Arith/CodifferentDuality` covers the `𝓞_K` models.
+- **Receipt.** `verification/universal_weierstrass/RECEIPT_2026-10-28_D4a_norms_ses.txt`: 16 axiom
   reports, all `[propext, Classical.choice, Quot.sound]`; the source scan is clean.
