@@ -152,23 +152,30 @@ private theorem actualRROriginalSupportSections_apply (N : C.X.Modules)
   rw [originalSupportSections_transport_apply]
   rfl
 
-/-- The support evaluation identity over abstract morphisms. -/
+local macro "evalEquiv%" n:ident : term =>
+  return Lean.mkIdent (Lean.mkPrivateNameCore `FaltingsRRActualRestrictionPointEvaluationEquiv
+    (`ArithCoh.Faltings.RiemannRochConstruction ++ n.getId.eraseMacroScopes))
+
+/-- The support evaluation identity over abstract morphisms. The two component
+proofs are kept separate so that the concrete instantiation is syntactic. -/
 private theorem originalSupportEvaluation_generic {D X : Scheme.{0}} (ι₀ : D ⟶ X)
-    (r : Spec (CommRingCat.of ℂ) ⟶ D) (p : Spec (CommRingCat.of ℂ) ⟶ X) (h : r ≫ ι₀ = p)
+    (r : Spec (CommRingCat.of ℂ) ⟶ D) (p : Spec (CommRingCat.of ℂ) ⟶ X) (h h' : r ≫ ι₀ = p)
     (M : X.Modules)
     (s : Γ((Scheme.Modules.pushforward ι₀).obj ((Scheme.Modules.pullback ι₀).obj M), ⊤)) :
-    ((Scheme.Modules.pullbackCongr h).hom.app M).app ⊤
+    @Eq (GeometricComplexPointFibre M p)
+    (((Scheme.Modules.pullbackCongr h).hom.app M).app ⊤
       (((Scheme.Modules.pullbackComp r ι₀).hom.app M).app ⊤
         (((Scheme.Modules.pullbackPushforwardAdjunction r).unit.app
-          ((Scheme.Modules.pullback ι₀).obj M)).app ⊤ s)) =
-    ((moduleSpecΓFunctor (R := CommRingCat.of ℂ)).mapIso ((Scheme.Modules.pullbackComp r ι₀).app M ≪≫
-      (Scheme.Modules.pullbackCongr h).app M)).hom
+          ((Scheme.Modules.pullback ι₀).obj M)).app ⊤ s)))
+    (((moduleSpecΓFunctor (R := CommRingCat.of ℂ)).mapIso
+      ((Scheme.Modules.pullbackComp r ι₀).app M ≪≫ (Scheme.Modules.pullbackCongr h').app M :
+        (Scheme.Modules.pullback r).obj ((Scheme.Modules.pullback ι₀).obj M) ≅
+          (Scheme.Modules.pullback p).obj M)).hom
       (((Scheme.Modules.pullbackPushforwardAdjunction r).unit.app
           ((Scheme.Modules.pullback ι₀).obj M)).app ⊤
-        (ArithCoh.ClosedImmersion.globalSectionsEquiv ι₀ ((Scheme.Modules.pullback ι₀).obj M) s)) :=
+        (ArithCoh.ClosedImmersion.globalSectionsEquiv ι₀ ((Scheme.Modules.pullback ι₀).obj M) s))) :=
   rfl
 
-set_option maxHeartbeats 2000000 in
 /-- The component H0 map is exactly the retained support evaluation, with its
 original pullbackComp and pullbackCongr normalization. -/
 theorem actualRROriginalSupportComponentMap_evaluation (N : C.X.Modules) (j : J)
@@ -190,12 +197,15 @@ theorem actualRROriginalSupportComponentMap_evaluation (N : C.X.Modules) (j : J)
       ((moduleSheafToAb (complexFibre C σ)).map
         (actualRROriginalSupportComponentMap C E σ (complexLine C σ N) j))]
   rw [actualRROriginalSupportComponentMap, originalSupportComponentMap_app_top]
-  change _ = actualRRRestrictionPointEvaluation C E σ N j x
-  unfold actualRRRestrictionPointEvaluation
-  rw [actualRROriginalSupportSections_apply C E σ N x]
-  rw [originalSupportEvaluation_generic i r[j] (p[j]).val (originalSupportComponent_eq C E σ j)
-    (complexLine C σ N)]
-  rfl
+  -- Rewrite the evaluation into the generic shape with the built equation lemmas
+  -- (avoids unfolding its `let`/`have` body, which the kernel cannot compare cheaply).
+  rw [(evalEquiv% actualRRRestrictionPointEvaluation_fun) C E σ N j x,
+    actualRROriginalSupportSections_apply C E σ N x,
+    (evalEquiv% actualRRRestrictionSectionsPointFun.eq_1),
+    (evalEquiv% actualRRRestrictionSupportFibreIso.eq_1)]
+  exact originalSupportEvaluation_generic i r[j] (p[j]).val
+    (originalSupportComponent_eq C E σ j) (actualRRRestrictionPointEvaluation._proof_5 C E σ j)
+    (complexLine C σ N) (H0AddEquiv (modAb (restrictQuot i (complexLine C σ N))) ⊤ x)
 
 /-- Full-list endpoint of the suffix readbacks. This is the SAME evaluation
 matrix as the canonical numerator/unit Gram construction, not an independent
