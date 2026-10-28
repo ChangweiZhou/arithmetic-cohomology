@@ -1,0 +1,9 @@
+import RequestProject.Jorgenson.ForwardJorgensonConformalHeatVariation
+
+#print axioms ArithCoh.Archimedean.TraceTaylor.trace_taylor
+#print axioms ArithCoh.Archimedean.TraceTaylor.trace_hasDerivAt
+#print axioms ArithCoh.Archimedean.ConformalHeat.heatG_taylor
+#print axioms ArithCoh.Archimedean.ConformalHeat.summable_inv_sq_of_heat
+#print axioms ArithCoh.Archimedean.ComplexFibreSmoothWeight.tOp_tBasis
+#print axioms ArithCoh.Archimedean.ComplexFibreSmoothWeight.heatTrace_hasDerivAt
+#print axioms ArithCoh.Archimedean.ComplexFibreSmoothWeight.heatTrace_sub_eq_integral
