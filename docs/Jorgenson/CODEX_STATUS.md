@@ -848,3 +848,34 @@ The user has explicitly authorized this and later audited milestone pushes to th
 `jorgenson/branch`, `codex/faltings-branch`, `codex/mumford-branch` and `codex/drr-branch` of their
 private `ChangweiZhou/arithmetic-cohomology` repository. The standing authorization does not permit
 force pushes, unverified completion claims, or expanding to another destination.
+
+## Actual spin frame, Chern connection and Dolbeault energy (2026-10-28)
+
+Integrated the collaborator's checked point-Jacobian packet as `502c56ba0`; all fourteen
+source/configuration hashes match its receipt and its 24 standard-axiom reports. This
+supplies genuine ambient Kähler bases, signed Jacobian evaluations and point derivations.
+The unconditional omegaAdj–Kähler atlas/nondegeneracy endpoint remains with that collaborator.
+
+The new D2 packet constructs the coordinate cotangent equivalence and the actual tensor-square
+map of the trivial holomorphic line, e⊗e↦dz. The exponential half-frame squares to the genuine
+Fréchet derivative of exp. Its minus-one deck law derives the anti-periodic spin coefficients.
+The spin Hermitian metric on the actual neck squares to the inverse of the existing model
+density, and covariant logarithmic pullback preserves the actual pointwise norm.
+
+From this metric, the packet derives the Chern coefficient, its curvature, and an actual
+positive unit gauge. The orientation-preserving Fermi coordinate uses collarCoordinate(a,-r);
+the gauge-transformed angular connection is exactly -i f′/2, f=2πa cosh r. The separated
+coefficient's derivative is the existing `Archimedean.localDbar`, not an assigned mode symbol.
+Its exact energy is H(s)·(v′−(n+1/2)v)² in logarithmic coordinate area, with the paper's
+Δ=2 dbar* dbar convention. It gives a uniform nonnegative finite-strip quadratic-form bound.
+
+All seven new modules and both unchanged literal-Wirtinger prerequisites freshly compiled.
+All **54** explicit new declaration/selected consumer axiom checks and the source gate passed.
+Twenty-five prior source/config-pinned receipts match. See
+`verification/jorgenson-degeneration-spin-frame-20261028/receipt.json` and
+`Verification/JorgensonDegenerationSpinFrameAudit.lean`.
+
+**Still open:** global spin structure on the plumbing fibre, the closed/self-adjoint operator,
+mode completeness, and spin heat kernels. The scalar one-quarter lower bound is not asserted
+for this spin operator; its current proved energy bound is nonnegativity. Thus this is a
+local geometric/Dolbeault D2 milestone, not completion of D2 or the remaining degeneration work.
