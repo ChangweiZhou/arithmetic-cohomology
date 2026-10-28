@@ -1,0 +1,68 @@
+# Receipt (targeted: the listed modules' oleans were deleted and rebuilt; imports are covered by earlier receipts)
+date_utc: 2026-10-28T20:48:28Z
+git_head_before_commit: fb7b9ecb3b1c60b0f2034ce996430dce91aa2d80
+lean: Lean (version 4.28.0, x86_64-unknown-linux-gnu, commit 7e01a1bf5c70fc6167d49c345d3bf80596e9a79b, Release)
+lake: Lake version 5.0.0-src+7e01a1b (Lean version 4.28.0)
+mathlib checkout HEAD: 8f9d9cff6bd728b17a24e163c9402775d9e6a365
+
+## sha256 of checked sources
+067fc7ef9eb78c0d2edabf0eeff0c73dfb8209f9a5b4134d21b1980054ed1f0b  RequestProject/Deligne/LineScale.lean
+d3e45a9a6b7ad1517139d40d444754dd99ec54a9f9d65804e330102f9b3f5640  RequestProject/Deligne/Var2Sign.lean
+113ea558af4319f6a22148534347313ec5a0e759df9efbba5649a7e53df2c0e7  Verification/DeligneD3d4aAudit.lean
+
+## command 1: lake build RequestProject.Deligne.LineScale RequestProject.Deligne.Var2Sign
+⚠ [2312/2461] Replayed RequestProject.Deligne.DetExact
+⚠ [2313/2461] Replayed RequestProject.Deligne.DetCompat
+⚠ [2371/2461] Replayed RequestProject.Deligne.LineInvertible
+⚠ [2373/2461] Replayed RequestProject.Deligne.TwoTermComp
+⚠ [2766/2828] Replayed RequestProject.Deligne.HermitianCompare
+⚠ [2767/2828] Replayed RequestProject.Deligne.TwoTermModel
+⚠ [2768/2828] Replayed RequestProject.Deligne.TwoTermBaseChange
+⚠ [2770/2828] Replayed RequestProject.Deligne.Norm
+⚠ [2774/2828] Replayed RequestProject.Deligne.LocSign
+⚠ [2775/2828] Replayed RequestProject.Deligne.GradedLine
+⚠ [2776/2828] Replayed RequestProject.Deligne.DetFunctor
+⚠ [2777/2828] Replayed RequestProject.Deligne.ComplexSES
+⚠ [2784/2828] Replayed RequestProject.Deligne.CohModel
+⚠ [2787/2828] Replayed RequestProject.Deligne.UniversalModel
+⚠ [2788/2828] Replayed RequestProject.Deligne.TwoChart
+⚠ [2789/2828] Replayed RequestProject.Deligne.DualComplex
+⚠ [2790/2828] Replayed RequestProject.Deligne.TwoChartDuality
+⚠ [2826/2874] Replayed RequestProject.Deligne.NormVirtual
+⚠ [8054/8072] Replayed RequestProject.Deligne.ProjectiveLine
+⚠ [8057/8072] Replayed RequestProject.Deligne.LatticeDuality
+⚠ [8063/8072] Replayed RequestProject.Deligne.P1Duality
+⚠ [8066/8072] Replayed RequestProject.Deligne.SerreData
+⚠ [8067/8072] Replayed RequestProject.Deligne.WeierstrassTrace
+⚠ [8068/8072] Replayed RequestProject.Deligne.WeierstrassVar2
+⚠ [8069/8072] Replayed RequestProject.Deligne.P1Bundle
+✔ [8071/8072] Built RequestProject.Deligne.LineScale (12s)
+✔ [8072/8072] Built RequestProject.Deligne.Var2Sign (125s)
+Build completed successfully (8072 jobs).
+exit_code: 0
+
+## command 2: lake env lean Verification/DeligneD3d4aAudit.lean
+'ArithCoh.Deligne.arrowCongr_smul' depends on axioms: [propext, Quot.sound]
+'ArithCoh.Deligne.homCancel_natural' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.homCancel_symm_natural' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.congr_refl_smul' depends on axioms: [propext, Quot.sound]
+'ArithCoh.Deligne.congr_refl_smul'' depends on axioms: [propext, Quot.sound]
+'ArithCoh.Deligne.assembly_smul' depends on axioms: [propext, Quot.sound]
+'ArithCoh.Deligne.assembly_natural' depends on axioms: [propext, Quot.sound]
+'ArithCoh.Deligne.neg_one_units_ratio'' depends on axioms: [propext]
+'ArithCoh.Deligne.neg_one_units_ratio_one' depends on axioms: [propext]
+'ArithCoh.Deligne.var2Lines_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.var2LinesN_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.var2LinesN_eq_trans' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.var2LinesN_eq_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.var2OfSerreDataN' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.var2OfSerreDataN_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.q1B_card' depends on axioms: [propext, Quot.sound]
+'ArithCoh.Deligne.wVar2N' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.wVar2N_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.p1Var2GenN' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.p1Var2GenN_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit_code: 0
+
+## source scan: grep -nwE sorry|admit|axiom|unsafe|implemented_by|native_decide (lines containing #print axioms removed)
+(no matches)

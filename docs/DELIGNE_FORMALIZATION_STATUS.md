@@ -12,7 +12,7 @@ Status values:
 - **Weierstrass**: proved only on the Weierstrass chart model, as a seed and regression test;
 - **open**: not yet done.
 
-## Generality summary (updated 2026-10-28, D3d-3)
+## Generality summary (updated 2026-10-28, D3d-4a)
 
 This table separates what is proved **in general** from what is proved **only for specific
 curves**. Instances (`ℙ¹`, Weierstrass) serve as regression tests, not as the deliverable.
@@ -99,10 +99,10 @@ of the sub-bundle's model); restate via `stepN`**. The restatements are part of 
 | Milestone | File | Declarations | Steps used |
 |---|---|---|---|
 | D4b-1 | `TwoChart.lean` | `twoChart_detDivisor` | one step `M(−D) → M` (window of `M(−D)`) |
-| D4c-1 | `P1Var2.lean` | `p1DivisorDet`, `p1Var2Gen`, `p1Var2` | `twoChart_detDivisor` for `𝒪 → 𝒪(d·[0])` and for `ω → ω(d·[0])` |
+| D4c-1 | `P1Var2.lean` | `p1DivisorDet`, `p1Var2Gen`, `p1Var2` | `twoChart_detDivisor` for `𝒪 → 𝒪(d·[0])` and for `ω → ω(d·[0])`. **Restated (D3d-4a)**: with normalized steps the sign is `+1` (`p1Var2GenN_eq`) |
 | D4c-4 | `DivisorModel.lean` | `divisorDetOfModels` | one step, for arbitrary models. **Restated (D3d-3b)**: `(−1)^{n·deg D}·divisorDetOfModels`, `n = rank Q¹`, is model-independent (`divisorDetOfModels_canon`) |
-| D4c-4 | `WeierstrassVar2.lean` | `wDivL`, `wDivω`, `wVar2` | `divisorDetOfModels` along `zDiv m` |
-| D4e-1 | `GeneralVar2.lean` | `var2OfSerreData`, `var2OfP1Transfer`, `wVar2General` | `divisorDetOfModels` (two steps) |
+| D4c-4 | `WeierstrassVar2.lean` | `wDivL`, `wDivω`, `wVar2` | `divisorDetOfModels` along `zDiv m`. **Restated (D3d-4a)**: with normalized steps the sign is `+1` (`wVar2N_eq`) |
+| D4e-1 | `GeneralVar2.lean` | `var2OfSerreData`, `var2OfP1Transfer`, `wVar2General` | `divisorDetOfModels` (two steps). **Restated (D3d-4a)**: `var2OfSerreDataN = (−1)^{(a+b)·deg D}·var2OfSerreData` (`var2OfSerreDataN_eq`) |
 | D3b-1 | `DetPairing.lean` | `divStep`, `pairDetDivisor`, `pairDetAdd`, `pairDetAddLeft`, `pairDetDiff`, `pairDetTwoCharts` | `divisorDetOfModels` (`divStep`), two to eight steps |
 | D4f-1 | `Var2Structure.lean` | `mPairMul` (pairing side of (7.6.1)) | `pairDetDivisor` |
 | D3b-2 | `GenDivisor.lean` | `GDiv.step`, `pairDetGDiv`, `pairDetAddGen`, `pairDetDiffGen`, `pairDetBiadd` | `GDiv.step` |
@@ -1497,4 +1497,39 @@ cached modules of under 200 lines each).
   model-independent maps, so its normalization is the product of the per-step signs.
 - **Receipt.** `verification/universal_weierstrass/RECEIPT_2026-10-28_D3d3b_divisor_step_canon.txt`:
   10 reports, all `[propext, Classical.choice, Quot.sound]`; both commands exit 0; the source
+  scan is clean.
+
+## D3d-4a details (2026-10-28, partial): the sign of (7.5.1) under normalized steps
+
+`Deligne/LineScale.lean`, `Deligne/Var2Sign.lean`.
+
+- **General line algebra** (any commutative ring): `arrowCongr_smul`; `homCancel_natural`,
+  `homCancel_symm_natural`; `congr_refl_smul(')`; `assembly_smul`, `assembly_natural` (for
+  assemblies `T ∘ arrowCongr α β`); `var2Lines_smul`: rescaling D4c-1's two steps by `c`, `d`
+  rescales `var2Lines` by `c d⁻¹`; `var2LinesN`, `var2LinesN_eq_trans`, `var2LinesN_eq_self`.
+- **(7.5.1), general** (`var2OfSerreDataN`, `var2OfSerreDataN_eq`): built from D3d-3b's normalized
+  steps `(−1)^{n·deg D}·divisorDetOfModels`, it equals `(−1)^{(a+b)·deg D}·var2OfSerreData`, `a`,
+  `b` the windows of the models of `𝒪` and `ω ⊗ L^{-1}`. Its two steps are model-independent by
+  `divisorDetOfModels_canon`. The Serre duality maps `SL.det`, `SO.det` are taken as given; their
+  own model dependence is not examined here.
+- **Instances**: `wVar2N_eq` (Weierstrass, windows `1` and `3m`, or `1`, `1` for `m = 0`;
+  `deg = 3m`) and `p1Var2GenN_eq` (`ℙ¹_R`, windows `0` and `d + 1`; `deg = d`): the sign is `+1`,
+  since the exponent is of the form `n(n+1)`.
+- **Technical finding (affects the rest of D3d-4).** Equations between maps on `detCx`-typed lines
+  and maps through `var2Lines`/`CBun.lam` must be stated as equalities of `LinearEquiv`s between
+  definitions with the same declared type. Elementwise statements make the unifier compare
+  `LinearMap.addCommMonoid` with `AddCommGroup.toAddCommMonoid LinearMap.addCommGroup` on nested
+  hom-types, which does not terminate within 2M heartbeats. For the same reason `CBun.lam` must stay
+  a `def` with `inferInstanceAs` instances: the previous WIP made it an `abbrev`, which breaks
+  instance synthesis for `λ ⊗ λ` (`DetPairing.lean`); that change is reverted.
+- **Reused.** D4c-1 `var2Lines`, `homCancel`; D4e-1 `var2OfSerreData`; D4c-4 `wDivL`, `wDivω`,
+  `wVar2`; D4c-1 `p1DivisorDet`, `p1Var2Gen`; D3d-3b `divisorDetOfModels_canon` (for the claim
+  that the normalized steps are canonical).
+- **Open in D3d-4.** D3b-1 (`pairDetDivisor`, `pairDetAdd`, …), D3b-2 (`GDiv.step`-based) and
+  D4f-1 (`mPairMul`) restatements with model independence over `CBun.withModel`. These are in
+  progress in the uncommitted `Remodel.lean`/`LineNat.lean`, to be redone at the `LinearEquiv`
+  level. D4b-1's `twoChart_detDivisor` (used by `p1DivisorDet`) is not restated separately. The
+  comparison of D3c-2's `biaddOfSection` with `canonBiadd` is also open.
+- **Receipt.** `verification/universal_weierstrass/RECEIPT_2026-10-28_D3d4a_var2_sign.txt`: 20
+  reports, all within `[propext, Classical.choice, Quot.sound]`; both commands exit 0; the source
   scan is clean.

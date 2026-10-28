@@ -5,6 +5,21 @@ Updated 2026-10-28 for `codex/mumford-branch` (newest entry first; the 2026-10-1
 This page is the branch's current navigation and proof-boundary summary;
 dated reports remain historical evidence.
 
+## October 28 (Deligne D3d-4a, partial): the sign of (7.5.1) under normalized steps (checked)
+
+Receipt `verification/universal_weierstrass/RECEIPT_2026-10-28_D3d4a_var2_sign.txt` (20 reports, all
+within `[propext, Classical.choice, Quot.sound]`). Partial milestone of D3d-4 (pushed early on request).
+`Deligne/LineScale.lean` (general line algebra), `Deligne/Var2Sign.lean`:
+- `var2OfSerreDataN_eq`: D4e-1's (7.5.1) built from D3d-3b's normalized steps is
+  `(−1)^{(a+b)·deg D}` times `var2OfSerreData` (`a`, `b` the windows of the models of `𝒪` and
+  `ω ⊗ L^{-1}`); this covers `var2OfP1Transfer` and `wVar2General`, which are instances;
+- `wVar2N_eq`, `p1Var2GenN_eq`: on the Weierstrass family and on `ℙ¹_R` the sign is `+1`, so
+  `wVar2` and `p1Var2Gen` already equal their normalized versions.
+
+Still open in D3d-4: the D3b-1/D3b-2/D4f-1 composites (WIP `Remodel.lean`, `LineNat.lean`, not
+committed: they do not compile yet, because of the `CBun.lam` / `detCx` instance diamond, see the
+status doc); the comparison of `biaddOfSection` with `canonBiadd`.
+
 ## October 28 (Deligne D3d-3b): canonicity of the chart divisor step (checked)
 
 Receipt `verification/universal_weierstrass/RECEIPT_2026-10-28_D3d3b_divisor_step_canon.txt` (10 reports, standard).
