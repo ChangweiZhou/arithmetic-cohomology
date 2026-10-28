@@ -35,8 +35,8 @@ The paper's own proofs cite external results; those appear under "Cited inputs".
 |---|---|---|
 | Defs 3.1–3.3, Props 3.4–3.5 | Open (cited: [Lu], [JoLu1]) | Relative spectral theory with cusps |
 | Lemma 3.6 (collar length) | Main term proved; input: Wolpert's metric comparison | `ForwardJorgensonCollar`: collar model metric has curvature −1 (`curvature_eq`); circle lengths are minimized at the core (`circleLength_ge`); ℓ/2π = 2π/(−log\|τ\|²) (`core_length`); the ratio form used in Thm 3.13 is `lemma_3_6_ratio` |
-| Props 3.8, 3.10, Thm 3.11 | Open (cited: [JoLu1], [JoLu2]) | |
-| Thm 3.12 | Open (proved in §4) | |
+| Props 3.8, 3.10, Thm 3.11 | Thm 3.11 deduction proved (inputs: Props 3.8, 3.10, relative Polyakov) | `ZetaContinuity.theorem_3_11` |
+| Thm 3.12 | Deduction proved (inputs: §4 Thms 4.1–4.3, 4.5) | `ZetaContinuity.theorem_3_12`: ζ′(0) is continuous under uniform heat-trace control (`derivValue_tendsto`, dominated convergence of the finite-part Mellin integral) and additive (`derivValue_sub`) |
 | Thm 3.13, a(g) = (1−g)a(0) | Deduction proved; inputs open | `theorem_3_13`, `adjacent_difference` (`ForwardJorgensonGenusLaw`). The (3.5) theta cancellation is proved from Lemma 3.6. The `OneNodeDegeneration` inputs (Thms 1.2, 2.4, 3.11, 3.12, Lemma 3.6 for actual families) are open |
 
 ## Section 4: relative hyperbolic spectral theory for S
