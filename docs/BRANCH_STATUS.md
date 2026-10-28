@@ -5,6 +5,12 @@ Updated 2026-10-28 for `codex/mumford-branch` (newest entry first; the 2026-10-1
 This page is the branch's current navigation and proof-boundary summary;
 dated reports remain historical evidence.
 
+## October 28 (Deligne D3d-2b): composition of divisor steps (checked)
+
+Receipt `verification/universal_weierstrass/RECEIPT_2026-10-28_D3d2b_step_composition.txt` (13 reports, standard).
+`Deligne/StepComp.lean`: associativity of `detSES` for complexes; composition of divisor steps;
+the normalized steps compose with no sign (`GDiv.stepN_comp`).
+
 ## October 28 (Deligne D3d-2a): divisor steps and models; the normalized step (checked)
 
 Receipt `verification/universal_weierstrass/RECEIPT_2026-10-28_D3d2a_step_models.txt` (14 reports, standard).

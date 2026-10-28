@@ -12,7 +12,7 @@ Status values:
 - **Weierstrass**: proved only on the Weierstrass chart model, as a seed and regression test;
 - **open**: not yet done.
 
-## Generality summary (updated 2026-10-28, D3d-2a)
+## Generality summary (updated 2026-10-28, D3d-2b)
 
 This table separates what is proved **in general** from what is proved **only for specific
 curves**. Instances (`ℙ¹`, Weierstrass) serve as regression tests, not as the deliverable.
@@ -48,6 +48,41 @@ curves**. Instances (`ℙ¹`, Weierstrass) serve as regression tests, not as the
 | §9 | `I_{X/S}c²`; Mumford `(det Rf_*𝒪)^{12} ≅ ⟨ω, ω⟩`; Theorem 9.9 | `C2.lean` (localized `c₂`), `Lambda.lean`/`Closing.lean` (Mumford, Weierstrass), `DRRIso.lean` … | Weierstrass |
 | Problems 2.1–2.2 | additivity, exact sequences, semisimplification | — | open |
 | §8 | higher relative dimension | — | optional, open |
+
+## Interface for the analytic side (Jorgenson session)
+
+The analytic side (§1.2–1.4, §5, §10, §11) is formalized by the Jorgenson session on
+`jorgenson/branch`; this branch does not edit it. Its consumers:
+- `RequestProject/Jorgenson/ForwardJorgensonTheorem12.lean`, `MumfordNormData.deligne`;
+- `ForwardJorgensonRiemannRochMetric.lean`, `theorem_9_2`, with hypothesis
+  `12*hE = -2*r*a + r*hL + 6*hM - 12*hIC2`, which is (9.1) for rank `r`. The printed `+2ra` there
+  should read `−2ra`.
+
+**What this branch must supply.** Each item is an isomorphism of lines, functorial in `E`,
+together with a base-change lemma, so that pulling back along `σ : K → ℂ` is a single step.
+1. Theorem 9.9 / (11.1.1): `(det RΓ(X, E))^{12} ≅ ⟨ω,ω⟩^{rk E} ⊗ ⟨det E, det E ⊗ ω^{-1}⟩^6 ⊗ I c²(E)^{-12}`, for vector bundles of any rank.
+2. Mumford, in the theta-characteristic form (Jorgenson (1.6)): `λ(S)` against `λ(𝒪)`, for
+   `S² ≅ ω`.
+3. The compatibilities:
+   - (11.1.3), additivity for direct sums and extensions;
+   - (11.1.4), Serre duality for line bundles;
+   - the pairing/projection structure (6.6.1).
+
+**Conventions.**
+- `det` is cohomological.
+- `⟨𝒪(D), M⟩ = N_{D/S}(M|_D)`.
+- `ω = det T^∨`.
+- Our residue and trace are the algebraic `Res`, with no `2πi`; the analytic side handles the
+  `2π` factors.
+
+**Generality needed: curves over a field.** Planned milestone: every smooth projective curve
+over a field `k`, with finitely many given line bundles, fits the `P1Cover`/`CBun` setup.
+- Choose a finite flat `f : X → ℙ¹_k` whose two charts trivialize the given bundles.
+- `π_*` of a locally free sheaf is free on both charts, because `k[x]` is a PID.
+
+Rank-`r` bundles are handled by filtrations by line bundles (Deligne §9), as part of D5.
+
+**Statement names.** These will be recorded here as they land; none is final yet.
 
 ## Results that inherit the model-dependent sign (found in D3d-2a)
 
@@ -1318,3 +1353,28 @@ connected base.
 - **Receipt.** `verification/universal_weierstrass/RECEIPT_2026-10-28_D3d2a_step_models.txt`:
   14 reports, all `[propext, Classical.choice, Quot.sound]`; both commands exit 0; the source
   scan is clean.
+
+## D3d-2b details (2026-10-28): composition of divisor steps
+
+`Deligne/StepComp.lean`.
+
+- **Proved in general** (any nontrivial commutative ring):
+  - `detSES_assoc`: associativity of `detSES` for two-step filtrations of two-term complexes
+    (degree-wise from D1a's `detMul_assoc`). Rank numerals are handled by `castDet`,
+    `detSES'_eq`, `modelIso_castDet` and `detSES_castDet`.
+  - `detConc0_detSES`: `det` of a short exact sequence of modules, viewed as complexes in degree
+    `0`.
+  - `GDiv.stepW_comp`: for `B ⊂ B' ⊂ B''` with steps `G₁`, `G₂`, a step `G` for the composite
+    (`ι_G = ι₂ ι₁`), and `0 → V₁ → V → V₂ → 0` compatible with the projections (stated at the
+    level of the `K`-complexes), the step of `G` is the composite of the steps of `G₁` and
+    `G₂`, all with the window of `B` pushed forward. It is stated for `reι G₁ G₂ G`, which
+    equals `G` (`reι_eq`).
+  - **`GDiv.stepN_comp`**: the same for the normalized steps of D3d-2a, with no sign. The
+    window-change signs of `stepW_comp` cancel exactly.
+- **Elaboration.** About 5 minutes. The slow part is unifying the two windows `(ι₂ ∘ ι₁) ∘ f`
+  and `ι₂ ∘ (ι₁ ∘ f)` in the last step (`maxRecDepth 8000`).
+- **Next.** Reciprocity on the cover: compare the steps along `s`, `σ`, `sσ` through
+  `stepN_comp` on both orders; the local symbol from the two filtrations of `A₀/(s₀σ₀)`; and
+  multiplicativity of the comparison character.
+- **Receipt.** `verification/universal_weierstrass/RECEIPT_2026-10-28_D3d2b_step_composition.txt`
+  13 reports, all `[propext, Classical.choice, Quot.sound]`; both commands exit 0; the source scan is clean.

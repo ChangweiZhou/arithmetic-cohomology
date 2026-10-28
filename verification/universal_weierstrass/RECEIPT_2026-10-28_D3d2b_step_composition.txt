@@ -1,0 +1,56 @@
+# Receipt (targeted: the listed modules' oleans were deleted and rebuilt; imports are covered by earlier receipts)
+date_utc: 2026-10-28T14:14:43Z
+git_head_before_commit: c5c449bb2f5e6426cf29411823d01ae1da6d1fd5
+lean: Lean (version 4.28.0, x86_64-unknown-linux-gnu, commit 7e01a1bf5c70fc6167d49c345d3bf80596e9a79b, Release)
+lake: Lake version 5.0.0-src+7e01a1b (Lean version 4.28.0)
+mathlib checkout HEAD: 8f9d9cff6bd728b17a24e163c9402775d9e6a365
+
+## sha256 of checked sources
+70b79a2e95d516abbaa0505a869e3f739190d90f746e81b863c593b3dc8bb71d  RequestProject/Deligne/StepComp.lean
+d3006884aca0cadef12a36249508b1364b853a36ae6c84557704063c5ba1357d  Verification/DeligneD3d2bAudit.lean
+
+## command 1: lake build RequestProject.Deligne.StepComp
+⚠ [2312/2423] Replayed RequestProject.Deligne.DetExact
+⚠ [2313/2423] Replayed RequestProject.Deligne.DetCompat
+⚠ [2371/2423] Replayed RequestProject.Deligne.LineInvertible
+⚠ [2373/2423] Replayed RequestProject.Deligne.TwoTermComp
+⚠ [2766/2827] Replayed RequestProject.Deligne.HermitianCompare
+⚠ [2767/2827] Replayed RequestProject.Deligne.TwoTermModel
+⚠ [2768/2827] Replayed RequestProject.Deligne.TwoTermBaseChange
+⚠ [2770/2827] Replayed RequestProject.Deligne.Norm
+⚠ [2774/2827] Replayed RequestProject.Deligne.LocSign
+⚠ [2775/2827] Replayed RequestProject.Deligne.GradedLine
+⚠ [2776/2827] Replayed RequestProject.Deligne.DetFunctor
+⚠ [2777/2827] Replayed RequestProject.Deligne.ComplexSES
+⚠ [2784/2827] Replayed RequestProject.Deligne.CohModel
+⚠ [2787/2827] Replayed RequestProject.Deligne.UniversalModel
+⚠ [2788/2827] Replayed RequestProject.Deligne.TwoChart
+⚠ [2789/2827] Replayed RequestProject.Deligne.DualComplex
+⚠ [2790/2827] Replayed RequestProject.Deligne.TwoChartDuality
+⚠ [2826/2827] Replayed RequestProject.Deligne.NormVirtual
+⚠ [8054/8067] Replayed RequestProject.Deligne.ProjectiveLine
+⚠ [8061/8067] Replayed RequestProject.Deligne.P1Duality
+⚠ [8064/8067] Replayed RequestProject.Deligne.DetPairing
+⚠ [8066/8067] Replayed RequestProject.Deligne.StepCanon
+⚠ [8067/8067] Built RequestProject.Deligne.StepComp (275s)
+Build completed successfully (8067 jobs).
+exit_code: 0
+
+## command 2: lake env lean Verification/DeligneD3d2bAudit.lean
+'ArithCoh.Deligne.detSES_assoc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.castDet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.detSES'_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.detSES_congr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.modelIso_castDet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.modelIso_self'' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.detSES_castDet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.detConc0_detSES' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.GDiv.reι_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.GDiv.stepW_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.GDiv.stepN_reι' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.GDiv.stepN_symm_eq_stepW' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.GDiv.stepN_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit_code: 0
+
+## source scan: grep -nwE sorry|admit|axiom|unsafe|implemented_by|native_decide (lines containing #print axioms removed)
+(no matches)
