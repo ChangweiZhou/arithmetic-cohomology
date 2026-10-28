@@ -1,0 +1,7 @@
+import RequestProject.Jorgenson.ForwardJorgensonGenusLaw
+
+#print axioms ArithCoh.Jorgenson.GenusLaw.loglog_difference_tendsto_zero
+#print axioms ArithCoh.Jorgenson.GenusLaw.OneNodeDegeneration.theta_difference_tendsto
+#print axioms ArithCoh.Jorgenson.GenusLaw.OneNodeDegeneration.adjacent_difference
+#print axioms ArithCoh.Jorgenson.GenusLaw.linear_of_second_difference
+#print axioms ArithCoh.Jorgenson.GenusLaw.theorem_3_13
