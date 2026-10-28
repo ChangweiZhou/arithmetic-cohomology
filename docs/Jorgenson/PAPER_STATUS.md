@@ -110,6 +110,30 @@ Spectral input for this section:
 | (9.7) | Proved at g = 0 | `equation_9_7_genus_zero` |
 | Final Additional Remark | Not reproducible | It equates a log 2π expression with the number ζ(0) |
 
+## The big picture: Jorgenson finishes Deligne
+
+Deligne, *Le déterminant de la cohomologie* (1987), Theorem 11.4, says the metrized Riemann–Roch
+isomorphism (11.1.1) is an isometry up to exp(a(X) rk E). There a(X) is pluriharmonic on moduli
+and constant for g ≠ 1, 2. Remark 11.5 conjectures a(X) = c·χ(X).
+
+Jorgenson's paper determines the constant: a(g) = (1−g)a(0) (Thm 3.13) for all g, a(1) = 0
+(Thm 8.2) and a(0) (Thm 6.3). The joint target is Theorem 11.4 with an explicit constant.
+
+Division of labour, approved by the user:
+
+- **Algebraic parts on `codex/mumford-branch` (RequestProject/Deligne):** Deligne §1.1, §2–4, §6–9.
+  These include the Riemann–Roch isomorphism 9.9 and the Deligne pairing.
+- **Analytic parts on this branch:**
+  - Deligne §1.2–1.4: analytic torsion and the Quillen metric normalization;
+  - §5: metrized virtual bundles and Bott–Chern classes;
+  - §10: metrizing IC²;
+  - §11: Φ, its metric independence (anomaly and Polyakov), additivity, Serre duality, b = 0 and
+    constancy;
+  - Jorgenson's evaluation of a(g).
+
+The `deligne` hypotheses of `MumfordNormData` (Thm 1.2) and `theorem_9_2` are Deligne's Theorem 11.4.
+They are to be proved on this branch from the algebraic isomorphism supplied by `codex/mumford-branch`.
+
 ## Inputs handled on other branches
 
 - Faltings' results go to the Faltings branch:
@@ -117,11 +141,10 @@ Spectral input for this section:
   - Prop 7.1 and δ;
   - the [J1]/Faltings relation (7.13);
   - the metric comparison behind Thm 7.4.
-- Deligne's results go to the DRR branch:
-  - the isometry with factor e^{−a/4} used in Thm 1.2;
-  - (9.1) in Thm 9.2.
+- Deligne's algebraic results (the isomorphisms themselves) come from `codex/mumford-branch`. The
+  analytic parts are on this branch; see above.
 
-Here they stay named inputs of the Jorgenson deductions.
+Faltings' results stay named inputs of the Jorgenson deductions here.
 
 ## Cited inputs to discharge
 
