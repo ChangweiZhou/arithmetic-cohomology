@@ -606,3 +606,36 @@ All nine new modules freshly compiled sequentially; all 50 declaration axiom che
 gate passed. Eighteen earlier source/config-pinned dependency receipts matched in
 `verification/jorgenson-degeneration-scalar-kernel-20261028/receipt.json` and
 `Verification/JorgensonDegenerationScalarKernelAudit.lean`.
+
+## Actual A-normalization and geometric independence
+
+`SurfacePeriodLinearMaps` proves that the actual chart-chain integrals are linear maps and that an
+identity period matrix implies independence. `PlumbingACycles` constructs the actual lifted old
+A-cycles and the new pinching-core chart cycle, proves their closure as surface endpoint equalities,
+and identifies the core-chain integral with the existing actual core integral.
+
+For a correct geometric basis statement, `SurfaceDifferentialClasses` removes irrelevant values
+of coefficient representatives outside chart targets: `DifferentialClass` is the quotient by
+representatives zero on every actual target. `classOf_eq_iff` proves equality is exactly equality
+of the actual target coefficients. Actual period maps descend to this quotient. This avoids
+mistaking arbitrary off-chart extensions for geometric holomorphic differentials.
+
+`FayNormalizedSeedCollection` takes only fixed normalization facts: closed old A-cycles, normalized
+scalar first/third-kind seed periods and residues, and zero scalar whole-cycle kernel periods.
+It constructs the simultaneous global forms and actual old/core cycles on the common plumbing
+sequence. `FayNormalizedPlumbingForms.a_periods` derives the full identity A-period matrix at every
+sequence parameter; no varying normalization is an input. `geometricForms_linearIndependent`
+proves that these genuine holomorphic one-form classes are linearly independent.
+
+This does not prove spanning of all holomorphic one-forms. The next analytic requirement is a
+Cauchy-Laurent decomposition of an arbitrary form on the annulus, followed by reduction to the fixed
+base and the existing Neumann uniqueness theorem. Numerical genus, full homological symplectic
+marking and genuine normalized period-matrix/`OneNodePeriods` assembly remain open.
+All five modules freshly compiled sequentially, all 33 declaration axiom checks and the source gate
+pass, and nineteen prior source/config-pinned dependency receipts match in
+`verification/jorgenson-degeneration-normalized-forms-20261028/receipt.json` and
+`Verification/JorgensonDegenerationNormalizedFormsAudit.lean`.
+
+The updated assignment has been read: **D3 is now Claude-owned** (`ModelHeat/*.lean`). The Claude
+spectral/zeta port on plumbing fibers is available and should be reused for D4-D5. Codex retains
+D1b, D2, D4, D5 and D6; their remaining endpoints are not claimed complete by this normalization batch.
