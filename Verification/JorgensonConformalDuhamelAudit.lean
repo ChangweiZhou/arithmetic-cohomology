@@ -1,0 +1,11 @@
+import RequestProject.Jorgenson.ForwardJorgensonConformalDuhamel
+
+#print axioms ArithCoh.Archimedean.ConformalResolvent.isUnit_aOp
+#print axioms ArithCoh.Archimedean.ConformalResolvent.hasDerivAt_resolvent
+#print axioms ArithCoh.Archimedean.ConformalResolvent.hellmannFeynman
+#print axioms ArithCoh.Archimedean.ComplexFibreSmoothWeight.conformalResolvent_isLittleO
+#print axioms ArithCoh.Archimedean.ComplexFibreSmoothWeight.conformal_hellmannFeynman
+#print axioms ArithCoh.Archimedean.ComplexFibreSmoothWeight.weakResolvent_conformalTransport
+#print axioms ArithCoh.Archimedean.ComplexFibreSmoothWeight.conformalResolvent_eq_conj
+#print axioms ArithCoh.Archimedean.ComplexFibreSmoothWeight.conformal_hellmannFeynman_basis
+#print axioms ArithCoh.Archimedean.hasDerivAt_exp_neg_t_resolventEigenvalue
