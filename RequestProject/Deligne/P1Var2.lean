@@ -39,7 +39,7 @@ are computed in the frame `e₀`.
 **Reuse.** Main's `P1Cech`/`P1Laurent`/`P1Cohomology` (`cechD`, `res0`, `resInf`, the Laurent
 model); D1b's `modelIso`, `IsQIso.comp`; D1a's `ShortExact.finite/projective/hasRank`; D3's
 `EffDiv.ofMonic`, `pairing`, `pairingFrame`; D4b-1's `twoChart_detDivisor`, `fp_isQIso`,
-`fp_ses`; D4b-2's `p1SerreDet`. **New:** `isQIso_of_equiv`, `fpEquiv`, `twistE`, `shiftE`,
+`fp_ses`; D4b-2's `p1SerreDet`; D1b's `isQIso_of_iso`. **New:** `fpEquiv`, `twistE`, `shiftE`,
 `cechTw_equiv`, `p1DivisorDet`, `p1Var2`.
 -/
 
@@ -59,25 +59,6 @@ section Gen
 
 variable {P0 P1 Q0 Q1 : Type u} [AddCommGroup P0] [Module R P0] [AddCommGroup P1] [Module R P1]
   [AddCommGroup Q0] [Module R Q0] [AddCommGroup Q1] [Module R Q1]
-
-/-- **An isomorphism of complexes is a quasi-isomorphism.** -/
-theorem isQIso_of_equiv {d : P0 →ₗ[R] P1} {d' : Q0 →ₗ[R] Q1} (e0 : P0 ≃ₗ[R] Q0)
-    (e1 : P1 ≃ₗ[R] Q1) (hc : ∀ x, e1 (d x) = d' (e0 x)) :
-    IsQIso d d' e0.toLinearMap e1.toLinearMap where
-  inj x y h := e0.injective (congrArg Prod.snd h)
-  exact := by
-    intro y
-    constructor
-    · intro hy
-      simp only [coneOut_apply, LinearEquiv.coe_coe, sub_eq_zero] at hy
-      refine ⟨e0.symm y.2, ?_⟩
-      ext
-      · apply e1.injective
-        simp [hc, hy]
-      · simp
-    · rintro ⟨x, rfl⟩
-      simp [hc]
-  surj z := ⟨(e1.symm z, 0), by simp⟩
 
 lemma HasRank.of_equiv {A B : Type*} [AddCommGroup A] [Module R A] [AddCommGroup B] [Module R B]
     {a : ℕ} (e : A ≃ₗ[R] B) (h : HasRank (R := R) A a) : HasRank (R := R) B a := fun p => by
@@ -153,7 +134,7 @@ theorem laurentP (n : ℤ) :
     IsQIso (PnD R R n) (cechP R n)
       (((polyE R).symm.prodCongr (LinearEquiv.refl R _)).toLinearMap ∘ₗ h0SectionC R R n)
       ((LinearEquiv.refl R (ℤ →₀ R)).toLinearMap ∘ₗ h1LiftC R R n) :=
-  (p1_model_isQIso n).comp (isQIso_of_equiv _ _ fun x => (cechP_polyE n x).symm)
+  (p1_model_isQIso n).comp (isQIso_of_iso _ _ (LinearMap.ext fun x => (cechP_polyE n x).symm))
 
 /-! ### The divisor `D = d·[0]` -/
 
@@ -219,7 +200,7 @@ theorem laurentTw (n : ℤ) (d : ℕ) :
           h0SectionC R R (n - d)))
       ((shiftE R d).symm.toLinearMap ∘ₗ
         ((LinearEquiv.refl R (ℤ →₀ R)).toLinearMap ∘ₗ h1LiftC R R (n - d))) :=
-  (laurentP (n - d)).comp (isQIso_of_equiv _ _ fun y => cechTw_equiv n d y)
+  (laurentP (n - d)).comp (isQIso_of_iso _ _ (LinearMap.ext fun y => cechTw_equiv n d y))
 
 end P1
 

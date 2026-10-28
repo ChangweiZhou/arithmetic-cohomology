@@ -10,7 +10,7 @@ open ArithCoh.Deligne
 #print axioms homSelfTensor
 #print axioms homTensorSelf
 #print axioms var2Lines
-#print axioms isQIso_of_equiv
+#print axioms isQIso_of_iso
 #print axioms fpEquiv
 #print axioms laurentP
 #print axioms resD_eq_zero_iff

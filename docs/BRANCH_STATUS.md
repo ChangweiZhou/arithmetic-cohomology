@@ -5,6 +5,20 @@ Updated 2026-10-28 for `codex/mumford-branch` (newest entry first; the 2026-10-1
 This page is the branch's current navigation and proof-boundary summary;
 dated reports remain historical evidence.
 
+## October 28 (Deligne D4c-2): UniversalWeierstrass `𝒪(±n·O)` models in the Deligne framework (checked)
+
+Receipt `verification/universal_weierstrass/RECEIPT_2026-10-28_D4c2_weierstrass_models.txt` (17 reports, standard).
+`Deligne/WeierstrassTwist.lean` reuses the existing models:
+- the old `DetLine` is `detCx` (`detLineEquiv`);
+- `dN` and `dNeg` are two-chart Čech complexes with cohomology models;
+- the old `λ(𝒪(±n·O))` is canonically Deligne's `det RΓ` for any perfect model (`lamModelIso`,
+  `lamNegModelIso`);
+- `lam W 0` is the `λ(𝒪)` of `weierstrassData`.
+
+`P1Var2` now uses D1b's `isQIso_of_iso`; the duplicate is removed.
+
+Open: Weierstrass (7.5.1), which needs `𝒪(3m·O)` duality via the `y`-line trace.
+
 ## October 28 (Deligne D4c-1): VAR2 (7.5.1) on `ℙ¹_R` for `L = 𝒪(d·[0])` (checked)
 
 Receipt `verification/universal_weierstrass/RECEIPT_2026-10-28_D4c1_var2_p1.txt` (15 reports, standard or fewer).

@@ -1,0 +1,71 @@
+# Receipt (targeted: the listed modules' oleans were deleted and rebuilt; imports are covered by earlier receipts)
+date_utc: 2026-10-28T07:23:57Z
+git_head_before_commit: 7f9949b99018f34cf38daf2808ba52cd35d5e7e1
+lean: Lean (version 4.28.0, x86_64-unknown-linux-gnu, commit 7e01a1bf5c70fc6167d49c345d3bf80596e9a79b, Release)
+lake: Lake version 5.0.0-src+7e01a1b (Lean version 4.28.0)
+mathlib checkout HEAD: 8f9d9cff6bd728b17a24e163c9402775d9e6a365
+
+## sha256 of checked sources
+16f0860cf7e614a983344f5a6760dfb95cdf4b1e70455ab5465f2b9f742a8dbf  RequestProject/Deligne/P1Var2.lean
+87ac58dd45a2998b6235468746a4f264fb2c401bf95587dccfb147ac322f492f  RequestProject/Deligne/WeierstrassTwist.lean
+63cf98c6665b216aa92613f493b176f0d5ba52d044f8baea51ad86322556c3db  Verification/DeligneD4c2Audit.lean
+
+## command 1: lake build RequestProject.Deligne.P1Var2 RequestProject.Deligne.WeierstrassTwist
+⚠ [2312/2419] Replayed RequestProject.Deligne.DetExact
+⚠ [2313/2419] Replayed RequestProject.Deligne.DetCompat
+⚠ [2371/2419] Replayed RequestProject.Deligne.LineInvertible
+⚠ [2373/2419] Replayed RequestProject.Deligne.TwoTermComp
+⚠ [2766/2827] Replayed RequestProject.Deligne.HermitianCompare
+⚠ [2767/2827] Replayed RequestProject.Deligne.TwoTermModel
+⚠ [2768/2827] Replayed RequestProject.Deligne.TwoTermBaseChange
+⚠ [2770/2827] Replayed RequestProject.Deligne.Norm
+⚠ [2774/2827] Replayed RequestProject.Deligne.LocSign
+⚠ [2775/2827] Replayed RequestProject.Deligne.GradedLine
+⚠ [2776/2827] Replayed RequestProject.Deligne.DetFunctor
+⚠ [2777/2827] Replayed RequestProject.Deligne.ComplexSES
+⚠ [2784/2827] Replayed RequestProject.Deligne.CohModel
+⚠ [2787/2827] Replayed RequestProject.Deligne.UniversalModel
+⚠ [2788/2827] Replayed RequestProject.Deligne.TwoChart
+⚠ [2789/2827] Replayed RequestProject.Deligne.DualComplex
+⚠ [2790/2827] Replayed RequestProject.Deligne.TwoChartDuality
+⚠ [2826/2827] Replayed RequestProject.Deligne.NormVirtual
+⚠ [8054/8086] Replayed RequestProject.Deligne.ProjectiveLine
+⚠ [8059/8086] Replayed RequestProject.Mumford.UniversalWeierstrass.Weight
+⚠ [8060/8086] Replayed RequestProject.Infrastructure.SubBasis
+⚠ [8061/8086] Replayed RequestProject.Mumford.UniversalWeierstrass.TwistN
+⚠ [8063/8086] Replayed RequestProject.Infrastructure.DetLine
+⚠ [8070/8086] Replayed RequestProject.Infrastructure.DetLineBC
+⚠ [8071/8086] Replayed RequestProject.Infrastructure.CotangentDet
+⚠ [8072/8086] Replayed RequestProject.Infrastructure.CotangentLocalization
+⚠ [8073/8086] Replayed RequestProject.Infrastructure.CotangentDetMap
+⚠ [8074/8086] Replayed RequestProject.Infrastructure.DetCompute
+⚠ [8075/8086] Replayed RequestProject.Mumford.UniversalWeierstrass.Omega
+⚠ [8083/8086] Replayed RequestProject.Deligne.P1Duality
+⚠ [8084/8086] Replayed RequestProject.Deligne.SerreData
+✔ [8085/8086] Built RequestProject.Deligne.WeierstrassTwist (23s)
+✔ [8086/8086] Built RequestProject.Deligne.P1Var2 (50s)
+Build completed successfully (8086 jobs).
+exit_code: 0
+
+## command 2: lake env lean Verification/DeligneD4c2Audit.lean
+'ArithCoh.Deligne.detLineEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.cohSec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.cohSec_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.UniversalWeierstrass.cechN_prodComm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.UniversalWeierstrass.modelN_isQIso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.UniversalWeierstrass.lamEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.UniversalWeierstrass.lamModelIso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.UniversalWeierstrass.cechN_yEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.UniversalWeierstrass.lam0Equiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.UniversalWeierstrass.cechNeg_prodComm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.UniversalWeierstrass.modelNeg_isQIso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.UniversalWeierstrass.lamNegEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.UniversalWeierstrass.lamNegModelIso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.laurentP' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.laurentTw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.p1DivisorDet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.p1Var2' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit_code: 0
+
+## source scan: grep -nwE sorry|admit|axiom|unsafe|implemented_by|native_decide (lines containing #print axioms removed)
+(no matches)
