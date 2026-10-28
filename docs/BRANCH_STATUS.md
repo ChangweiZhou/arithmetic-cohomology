@@ -5,6 +5,20 @@ Updated 2026-10-28 for `codex/mumford-branch` (newest entry first; the 2026-10-1
 This page is the branch's current navigation and proof-boundary summary;
 dated reports remain historical evidence.
 
+## October 28 (Deligne D4c-1): VAR2 (7.5.1) on `ℙ¹_R` for `L = 𝒪(d·[0])` (checked)
+
+Receipt `verification/universal_weierstrass/RECEIPT_2026-10-28_D4c1_var2_p1.txt` (15 reports, standard or fewer).
+- `Deligne/Var2Lines.lean`: (7.5.1) as an assembly of line isomorphisms (`var2Lines`).
+- `Deligne/P1Var2.lean`:
+  - (7.2.1) on the Laurent models of `ℙ¹_R` for `D = d·[0]` (`p1DivisorDet`), from
+    `twoChart_detDivisor` and `modelIso`;
+  - `p1Var2`: `Hom(λ𝒪, λ𝒪(d))^{⊗2} ≃ Hom(⟨𝒪(D), ω⟩, ⟨𝒪(D), L⟩)`.
+
+Open:
+- the Weierstrass family, which needs `𝒪(nO)` duality;
+- general `L`;
+- (7.6).
+
 ## October 28 (Deligne D4b-2c): Serre duality data; split bundles on `ℙ¹_R`; transfer (checked)
 
 Receipt `verification/universal_weierstrass/RECEIPT_2026-10-28_D4b2c_serredata.txt` (11 reports, standard or fewer).

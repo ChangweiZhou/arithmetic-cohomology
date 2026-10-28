@@ -25,7 +25,7 @@ Status values:
 | §4.8 | Lemma 4.8 (`3 × 3` diagrams) | `Deligne/Lemma48.lean` (`lemma_4_8`) | **general** (D2) |
 | §4.2–4.6 | the universal Picard category `V(Vect)` with its determinant functor; the factorization `det : V(Vect) ⥤ GrLine` | `Deligne/DetData.lean` (`DetData`, `detData`); `Deligne/VirtualObjects.lean` (`VObj`, `isPicardV`, `genData`, `lift`, `lift_unique`, `detV`) | **general** (D2b; categorical description 4.3; the topological description 4.2 is not formalized) |
 | §6 | the norm `N_{A/R}` of finite locally free algebras; relative effective divisors finite over `S` and `⟨𝒪(D), M⟩ = N_{D/S}(M)`; additivity in `D` and in `M`; base change; on `ℙ¹_S`: `N = Res`, Weil reciprocity, relation (6.1.2), symmetry sign `(−1)^{deg L}` | `Deligne/Norm.lean` (`Nm`, `normOf_smul`, `normTensor_indep`, `Nm_baseChange`); `Deligne/RelDivisor.lean` (`EffDiv`, `nm_add`, `pairingOf_smul`, `pairingAdd_indep`); `Deligne/ProjectiveLine.lean` (`nm_ofMonic_eq_resultant`, `weil_reciprocity`, `effTrans_symbol`, `symmetry_sign`); Weierstrass: `Deligne.lean`, `DeligneSymbols.lean`, `WeilReciprocity.lean`, `DivisorNorm.lean`, `EffectiveSymbols.lean` | **general** algebra (D3, any base) and `ℙ¹_S`; symbols and Weil reciprocity on general curves, chart gluing and `⟨L, M⟩` for arbitrary `L`: **open** |
-| §7 | (7.1.1) norms of virtual bundles with transitivity `det_R = Nm ∘ det_A`; `det` of short exact sequences of two-term complexes (with base change); (7.1.4)/(7.2.1) for `𝒪(D)` on perfect complexes | `Deligne/NormVirtual.lean` (`detEnd_restrictScalars`, `ner`, `ner_apply`, `ner_indep`); `Deligne/ComplexSES.lean` (`detSES`, `detSES_baseChange`, `detDivisor`); Weierstrass VAR2: `Infrastructure/Var2Step.lean`, `Var2Uniform.lean`, `DRRUniform.lean` | **general** algebra (D4a); geometric realization (Čech sequences of `M(−D) → M → M|_D`), (7.2.1) for arbitrary virtual bundles, Serre duality and VAR2 (7.5.1) for general curves: **open** |
+| §7 | (7.1.1) norms of virtual bundles with transitivity `det_R = Nm ∘ det_A`; `det` of short exact sequences of two-term complexes (with base change); (7.1.4)/(7.2.1) for `𝒪(D)` on perfect complexes | `Deligne/NormVirtual.lean` (`detEnd_restrictScalars`, `ner`, `ner_apply`, `ner_indep`); `Deligne/ComplexSES.lean` (`detSES`, `detSES_baseChange`, `detDivisor`); Weierstrass VAR2: `Infrastructure/Var2Step.lean`, `Var2Uniform.lean`, `DRRUniform.lean` | **general** algebra (D4a); geometric realization (Čech sequences of `M(−D) → M → M|_D`), (7.2.1) for arbitrary virtual bundles, Serre duality for curves in two-chart form (D4b-2); VAR2 (7.5.1) as a line assembly, **general** (D4c-1, `Deligne/Var2Lines.lean`, `var2Lines`); (7.5.1) on `ℙ¹_R` for `L = 𝒪(d·[0])`, **done** (D4c-1, `Deligne/P1Var2.lean`, `p1DivisorDet`, `p1Var2`); (7.5.1) for the Weierstrass family, general `L`, and (7.6): **open** |
 | §9 | `I_{X/S}c²`; Mumford `(det Rf_*𝒪)^{12} ≅ ⟨ω, ω⟩`; Theorem 9.9 | `C2.lean` (localized `c₂`), `Lambda.lean`/`Closing.lean` (Mumford, Weierstrass), `DRRIso.lean` … | Weierstrass |
 | Problems 2.1–2.2 | additivity, exact sequences, semisimplification | — | open |
 | §8 | higher relative dimension | — | optional, open |
@@ -661,3 +661,60 @@ included.
 - **Receipt.** `verification/universal_weierstrass/RECEIPT_2026-10-28_D4b2c_serredata.txt`: 11
   reports, 9 `[propext, Classical.choice, Quot.sound]` and 2 `[propext, Quot.sound]`; the source
   scan is clean.
+
+## D4c-1 details (2026-10-28): VAR2 (7.5.1) on `ℙ¹_R` for `L = 𝒪(d·[0])`
+
+`Deligne/Var2Lines.lean` and `Deligne/P1Var2.lean`, over any nontrivial commutative ring.
+
+- **`var2Lines`** (any ring, invertible modules) is Deligne's construction of (7.5.1) for
+  `L = 𝒪(D)`, as an isomorphism of lines. Its inputs are:
+  - the divisor step `λ(L) ≃ λ(𝒪) ⊗ (det 𝒪_D ⊗ ⟨𝒪(D), L⟩)`;
+  - the divisor step `λ(ω) ≃ λ(ω ⊗ L^{-1}) ⊗ (det 𝒪_D ⊗ ⟨𝒪(D), ω⟩)`;
+  - Serre duality `λ(ω ⊗ L^{-1}) ≃ λ(L)` and `λ(ω) ≃ λ(𝒪)`.
+
+  Its output is `Hom(λ𝒪, λL)^{⊗2} ≃ Hom(⟨𝒪(D), ω⟩, ⟨𝒪(D), L⟩)`, that is,
+  `(det Rf_*(L − 𝒪))^{⊗2} ≅ ⟨𝒪(D), L ⊗ ω^{-1}⟩`. It is built from `homCancel`,
+  `homSelfTensor` and `homTensorSelf` (Mathlib's `Module.Invertible.rTensorEquiv`) and D3's
+  `homInvEquiv`.
+- **`p1DivisorDet n m d`** (`m = n − d`) is (7.2.1) on the Laurent models of `ℙ¹_R`:
+  `λ(𝒪(n)) ≃ λ(𝒪(m)) ⊗ (det 𝒪_D ⊗ ⟨𝒪(D), 𝒪(n)⟩)`, for `D = V(x^d) ⊂ U₀`.
+  `λ(𝒪(k))` is the `detCx` of main's Laurent model `(H⁰, H¹)`. The proof:
+  - `cechTw_equiv`: the Čech complex of `𝒪(n)(−D)` (D4b-1's `twist0`/`cechTw`, with
+    `M(U₀) = R[x]`) is isomorphic to that of `𝒪(n − d)`. The isomorphism is
+    `x^d R[x] ≅ R[x]` (`twistE`, using `resD_eq_zero_iff`) together with the shift on the
+    overlap (`shiftE`).
+  - `isQIso_of_equiv`, `laurentP`, `laurentTw`: main's Laurent model of `𝒪(n − d)` is therefore
+    a model of `C(M(−D))`, and its `H¹` lift is the `f` of D4b-1's compatible fibre-product
+    models.
+  - `fpEquiv`: a model with `P¹ = Rᵏ` is its own fibre product, which gives finiteness,
+    projectivity and rank. `fp_ses` and D1a's `ShortExact.finite/projective/hasRank` do the same
+    for the model of `C(M)`.
+  - D4b-1's `twoChart_detDivisor` gives the divisor isomorphism on the fibre-product models.
+    D1c's canonical `modelIso` carries both sides to the Laurent models.
+- **`p1Var2 d`** is `var2Lines` with `L = 𝒪(d)`, `ω = 𝒪(−2)` and `ω ⊗ L^{-1} = 𝒪(−2 − d)`. The
+  divisor steps are `p1DivisorDet d 0 d` and `p1DivisorDet (−2) (−2−d) d`; the Serre duality
+  isomorphisms are D4b-2's `p1SerreDet` at `d` and at `0`. The result is
+  `Hom(λ𝒪, λ𝒪(d))^{⊗2} ≃ Hom(⟨𝒪(D), ω⟩, ⟨𝒪(D), L⟩)`.
+  - Both pairing lines are D3's `pairing (divX d) R[x]`. They are `⟨𝒪(D), M⟩` read through the
+    chart frame `e₀` of `M`, which trivializes `M` near `D`. So they are the same `R`-module.
+  - The isomorphism is canonical given the frames. `pairingFrame` trivializes each line.
+  - `p1Var2Gen` is the same assembly with the twists as variables. This keeps elaboration from
+    evaluating `h0rank`/`h1rank` at concrete integers.
+- **Reused vs new.**
+  - Reused: main's `P1Cech`/`P1Laurent`/`P1Cohomology` (`cechD`, `res0`, `resInf`,
+    `h0SectionC`, `h1LiftC`); `p1_model_isQIso`; D1a, D1b and D1c (`ShortExact.*`, `detQ`,
+    `IsQIso.comp`, `modelIso`); D3 (`EffDiv.ofMonic`, `pairing`, `pairingFrame`,
+    `homInvEquiv`, `invertible_hom`); D4b-1 (`twoChart_detDivisor`, `fp_isQIso`, `fp_ses`);
+    D4b-2 (`p1SerreDet`).
+  - `Infrastructure/Var2Step.lean` (Weierstrass `var2Up`/`var2Down`) is not used. It works on
+    free Weierstrass lines.
+  - New: all declarations listed in the audit.
+- **Not covered.**
+  - (7.5.1) for the Weierstrass family. This needs models of `𝒪(nO)` and their Serre duality
+    `λ(𝒪(−nO)) ≃ λ(𝒪(nO))`, which are not yet available.
+  - (7.5.1) for divisors other than `d·[0]` on `ℙ¹_R`, and for general `L`.
+  - (7.6).
+  - Compatibility of `p1Var2` with base change and with adding divisors.
+- **Receipt.** `verification/universal_weierstrass/RECEIPT_2026-10-28_D4c1_var2_p1.txt`: 15
+  reports, 14 `[propext, Classical.choice, Quot.sound]` and 1 `[propext, Quot.sound]`; both
+  commands exit 0; the source scan is clean.
