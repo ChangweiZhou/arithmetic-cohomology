@@ -387,3 +387,28 @@ For the shared surface API, all 58 project modules in its dependency closure wer
 sequentially, then its existing three-theorem axiom audit passed. Source/configuration pins and
 terminal logs are in `verification/jorgenson-shared-surface-dependencies-20261028/receipt.json`.
 The infinite-sewing audit checks this dependency receipt along with nine preceding project receipts.
+
+## Actual contour-integrated exterior sewing batch
+
+Seven new modules (`SurfaceDifferentials`, `FayContourFunctional`, `FayExteriorCorrection`,
+`FayAngularWeights`, `FayAngularSeries`, `FayContourCoefficients`, `FaySewnExterior`) provide actual
+holomorphic covector coefficients on the shared finite atlas, chart-invariant periods, and a
+bounded contour functional preserving holomorphy, integrability and zero periods. The reflected
+pole-circle weights are constructed from the actual reconstructed disk functions, with a uniform
+first-order bound. Their series converges in the bounded-continuous-function Banach norm, so
+termwise contour integration is justified. `exteriorCorrection_series` identifies the actual
+exterior differential coefficients with the convergent fixed-kernel Cauchy expansion.
+`sewnExterior` adds both global branch corrections to the fixed seed; its coefficient error is
+first order and all supplied zero-kernel old periods are preserved exactly.
+
+The input is a fixed Banach-valued holomorphic kernel differential on the exterior. Its geometric
+realization from normalized third-kind differentials on the fixed normalization remains open.
+The neck matching, actual global normalized fiber differentials, symplectic marking, numerical
+genus, period matrix and `OneNodePeriods` remain open. No such existence or matching is assumed
+as a theorem in this batch. D2-D6 remain open.
+
+All seven modules freshly compiled sequentially with default heartbeats and one compiler thread.
+The 45 explicit-declaration axiom checks and source gate pass in
+`Verification/JorgensonDegenerationExteriorSewingAudit.lean` and
+`verification/jorgenson-degeneration-exterior-sewing-20261028/receipt.json`. Eleven earlier
+dependency receipts were checked for matching source/configuration hashes.
