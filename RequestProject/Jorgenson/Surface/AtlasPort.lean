@@ -2,6 +2,7 @@ module
 
 public import RequestProject.Jorgenson.Surface.AtlasPlumbing
 public import RequestProject.Jorgenson.Surface.AtlasComplexFibre
+public import RequestProject.Jorgenson.Surface.AtlasPlumbingPolyakov
 
 /-!
 # Porting the X_σ analytic stack to abstract holomorphic atlases
@@ -72,4 +73,21 @@ grafted metric `finitePlumbingMetric`: `plumbingSpectralZeta` (Dirichlet series 
 regular at `0`, simple pole at `1` with residue `area/π`), `plumbingZetaDeterminant > 0`,
 `plumbingHilbertBasis_laplacian`, and `plumbing_heatTraceAsymptotic`
 (`Θ(t) = area/(πt) − (∫ Δ log A)/(24π) + O(√t)`; the line term vanishes for the unit metric).
+
+## Stage D: Polyakov and Lemma 6.2
+
+The conformal-variation layer (`ForwardJorgensonSeeleyWeighted`, `…WeightedSpectralTrace`,
+`…ConformalDuhamel`, `…ConformalHeatVariation`, `…PolyakovSurface`, `…PolyakovSurfaceV`,
+section (A) of `…PolyakovSurfaceFinal`, `…Lemma62Surface`), all of `UniformHeat/**` on the
+path to `UniformHeat/Polyakov.lean` (general section), the area-scaling chain
+(`ComplexFibreAreaScaling*`) and the weak-to-smooth regularity chain
+(`ComplexFibreIntegratedDbarSmoothRegularity` and deps) are ported to `AtlasPort/` with the same
+script (namespaces `ArithCoh.Archimedean.UHG*`, `ConformalHeat`, … moved under `AtlasPort`).
+The `L = O` scalar layer of X_σ (`ComplexFibreScalar*`, canonical unit metric, Faltings unit
+frames) is *not* ported: it is replaced by `AtlasScalarPolyakov.lean`, which proves directly on
+any connected scalar atlas with unit metric that the zero modes are the constants (smooth
+regularity + gluing of the holomorphic chart pieces into an `MDifferentiable` function, constant
+by `MDifferentiable.exists_eq_const_of_compactSpace`), hence `polyakov_scalar_atlas`.
+`AtlasPlumbingPolyakov.lean` gives `plumbing_polyakov_scalar`, `plumbing_polyakov_curvature`
+and `plumbing_lemma_6_2` on `Fiber B τ` (connectedness from Codex's `fiberConnected`).
 -/
