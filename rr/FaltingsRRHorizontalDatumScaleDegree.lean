@@ -47,6 +47,7 @@ theorem actualRRDatumRestrictionFrameNorm_expScale_log
         actualRRSupportFramePointIndex C E σ N hN c w hw := rfl
     ext i k
     rw [actualRRSupportFrameMetricMatrix_apply, hidx, Matrix.smul_apply, smul_eq_mul,
+      show B i k = actualRRSupportFrameMetricMatrix C E σ N hN c w hw i k from rfl,
       actualRRSupportFrameMetricMatrix_apply]
     simp only [Complex.ofReal_mul, div_eq_mul_inv, mul_inv_rev]
     ring

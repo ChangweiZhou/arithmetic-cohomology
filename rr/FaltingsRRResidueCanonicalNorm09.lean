@@ -71,4 +71,92 @@ theorem commonFrameLift_value_eq
 
 end Generic
 
+section NestedIso
+
+variable {A S T R : CommRingCat.{0}} (f : A ⟶ S) (g : S ⟶ T) (τ : T ⟶ R)
+
+/-- `nestedToCommon` is an isomorphism. -/
+def nestedToCommonIso (X : ModuleCat.{0} A) :
+    (ModuleCat.extendScalars τ.hom).obj
+        ((ModuleCat.extendScalars g.hom).obj ((ModuleCat.extendScalars f.hom).obj X)) ≅
+      (ModuleCat.extendScalars ((f ≫ g) ≫ τ).hom).obj X :=
+  (ModuleCat.extendScalars τ.hom).mapIso ((ModuleCat.extendScalarsComp f.hom g.hom).symm.app X) ≪≫
+    (ModuleCat.extendScalarsComp (f ≫ g).hom τ.hom).symm.app X
+
+theorem nestedToCommonIso_hom (X : ModuleCat.{0} A) :
+    (nestedToCommonIso f g τ X).hom = nestedToCommon f g τ X := rfl
+
+/-- A rank-one basis of the nested module gives one of the common receiver. -/
+def nestedToCommonBasis {X : ModuleCat.{0} A}
+    (q : Module.Basis (Fin 1) T ((ModuleCat.extendScalars g.hom).obj
+      ((ModuleCat.extendScalars f.hom).obj X))) :
+    Module.Basis (Fin 1) R ((ModuleCat.extendScalars ((f ≫ g) ≫ τ).hom).obj X) := by
+  letI : Algebra T R := τ.hom.toAlgebra
+  exact (q.baseChange R).map ((LinearEquiv.refl R (R ⊗[T] ((ModuleCat.extendScalars g.hom).obj
+      ((ModuleCat.extendScalars f.hom).obj X))) :
+      R ⊗[T] ((ModuleCat.extendScalars g.hom).obj ((ModuleCat.extendScalars f.hom).obj X)) ≃ₗ[R]
+        (ModuleCat.extendScalars τ.hom).obj
+          ((ModuleCat.extendScalars g.hom).obj ((ModuleCat.extendScalars f.hom).obj X))).trans
+    (nestedToCommonIso f g τ X).toLinearEquiv)
+
+end NestedIso
+
+section Principal
+
+open ArithCoh.Curves ArithCoh.Archimedean
+open ArithCoh.Archimedean.ComplexFibreExtendedConormal
+open ArithCoh.Archimedean.ComplexFibreNestedAdjunctionReceiver
+open ArithCoh.Archimedean.ComplexFibreNormalizedNestedAdjunction
+open ArithCoh.Archimedean.ComplexFibreOriginalPrincipalAdjunction
+open ArithCoh.Archimedean.CommonAdjunctionAnalyticRefinement
+open ArithCoh.Archimedean.ComplexFibreAmbientDifferentialFrame
+
+variable {K : Type} [Field K] [NumberField K]
+variable (C : LCIProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+variable (i : Fin (C.dimension + 1))
+local instance : Algebra ℂ (chartRing C.toProjectiveFlatRelativeCurve σ i) :=
+  affineSectionAlgebra (complexFibreMap C.toProjectiveFlatRelativeCurve σ)
+    (complexFibreCurveChartOpen C.toProjectiveFlatRelativeCurve σ i)
+variable (a : chartRing C.toProjectiveFlatRelativeCurve σ i) (r : principalRing C σ i a)
+local instance : Algebra ℂ (principalRing C σ i a) :=
+  affineSectionAlgebra (complexFibreMap C.toProjectiveFlatRelativeCurve σ) _
+local instance : Algebra ℂ (localizedRing C σ i a r) :=
+  ((algebraMap (principalRing C σ i a) (Localization.Away r)).comp
+    (algebraMap ℂ (principalRing C σ i a))).toAlgebra
+variable (k : C.regularImmersion.ι)
+variable (b : Spec (localizedRing C σ i a r) ⟶ (conormalCover C k).toScheme)
+variable (h : refinedChartMap C.toProjectiveFlatRelativeCurve σ i
+    (principalRestriction C σ i a ≫ localizationMap C σ i a r) ≫
+      complexFibreι C.toProjectiveFlatRelativeCurve σ = b ≫ (conormalCover C k).ι)
+variable (hSmooth : SmoothOfRelativeDimension 1 (genericFibreMap C.toProjectiveFlatRelativeCurve))
+variable (q : Module.Basis (Fin 1) (localizedRing C σ i a r)
+  (nestedKaehlerModule C σ i (principalRestriction C σ i a) (localizationMap C σ i a r)))
+variable (W : (complexFibre C.toProjectiveFlatRelativeCurve σ).Opens) (hW : IsAffineOpen W)
+variable (hRange : W ≤ (refinedChartMap C.toProjectiveFlatRelativeCurve σ i
+    (principalRestriction C σ i a ≫ localizationMap C σ i a r)).opensRange)
+local instance : Algebra ℂ Γ(complexFibre C.toProjectiveFlatRelativeCurve σ,W) :=
+  affineSectionAlgebra (complexFibreMap C.toProjectiveFlatRelativeCurve σ) W
+
+attribute [-instance] OreLocalization.instSMulOfIsScalarTower
+
+/-- **Common frame lift of a principal refinement.** -/
+theorem exists_principalCommonFrameLift :
+    ∃ y : extendedAmbientModule C.toProjectiveFlatRelativeCurve σ i
+        ((principalRestriction C σ i a ≫ localizationMap C σ i a r) ≫
+          principalCommonMap C σ i a r W hW hRange),
+      IsCommonFrameLift C σ i _ k (Spec.map (principalCommonMap C σ i a r W hW hRange) ≫ b)
+        (OriginalConormalFrameRefinement.factorization C σ i _
+          (principalCommonMap C σ i a r W hW hRange) k b h) y ∧
+      principalKaehlerMap C σ i a r W hW hRange (frameDifferential C σ i a r k b h hSmooth q) =
+        principalCommonKaehlerMap C σ i a r W hW hRange (commonProjection C σ i _ y) := by
+  obtain ⟨x, hx1, hx2⟩ := exists_frameLift C σ i (principalRestriction C σ i a)
+    (localizationMap C σ i a r) k b h hSmooth q
+  refine ⟨_, nestedToCommon_frameWedge C σ i (principalRestriction C σ i a)
+    (localizationMap C σ i a r) (principalCommonMap C σ i a r W hW hRange) k b h x hx2, ?_⟩
+  change principalKaehlerMap C σ i a r W hW hRange (principalKaehlerReceiverEquiv C σ i a r
+    (normalizedNestedAdjunction C σ i _ _ k b h hSmooth q _)) = _
+  rw [← hx1, kaehlerMap_receiver, nestedToCommon_kaehlerProjection]
+
+end Principal
+
 end ArithCoh.Faltings.ResidueCanonicalNorm
