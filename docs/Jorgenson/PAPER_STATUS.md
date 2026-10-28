@@ -168,28 +168,45 @@ They are to be proved on this branch from the algebraic isomorphism supplied by 
     X_σ, so it is requested from `codex/mumford-branch`.
   - Still open: H¹(V′) ≅ conj H⁰(V), H′ from H⁻¹ and A, and J₀/J₁.
 
-### Resume notes (2026-10-28, 21:00 UTC)
+### Resume notes (2026-10-28, end of session)
 
-Commit `5077c9e7` pushed in-progress modules. Each compiles and has no `sorry`, but has no final
-audit yet. They are:
+Committed today on this branch. Every item has an audit and a receipt with only
+`propext`/`Classical.choice`/`Quot.sound`.
 
-- the Polyakov layer ported to `LineAtlas` (`Surface/AtlasPort/ForwardJorgenson*`,
-  `Surface/AtlasPort/UniformHeat/`, `AreaScaling*`);
-- `ModelHeat/McKean.lean` (D3);
-- `ForwardDeligneMetricIndependenceH1.lean`;
-- `ForwardFayNeumann.lean`, an older partial Fay file.
+- **Polyakov on X_σ**: `UniformSeeley` proved; `polyakov_scalar_unconditional` assumes only that
+  X_σ is connected.
+- **a(0)**: unconditional in its spectral inputs (`ForwardJorgensonA0Unconditional*`).
+- **P¹ spectra**: the full L² spin spectrum (`ForwardSphereSpinL2`).
+- **BGS line-metric anomaly**: proved for the spectral Quillen norm (`ForwardDeligneLineAnomaly*`).
+- **Analytic Serre duality on X_σ** (`ForwardDeligneSerreDual*`): the H¹ input of the anomaly is
+  proved, and det′ reduces to eigenspace multiplicities.
+- **Deligne Lemma 1.3**: proved from a `DerivativeFrameAtlas` for `omegaAdj`
+  (`ForwardDeligneDualLine*`).
+- **Deligne §10**: 10.2–10.6 (`ForwardDeligneIC2*`, `ForwardDeligneBottChern2*`), including
+  Bott–Chern flag transitivity proved exactly.
+- **Analytic stack on `LineAtlas`** (`Surface/AtlasPort/**`), instantiated on Codex's plumbing
+  fibres: zeta determinant, heat trace, Polyakov, Lemma 6.2.
+- **D3 scalar model heat kernels** (`ModelHeat/`): McKean's kernel, the Γ_ℓ periodization, (4.13)
+  and (4.14).
 
-Still uncommitted and still being edited:
+Open, in priority order:
 
-- `ForwardDeligneMetricIndependence.lean` (§11.1–11.2 with the spectral Quillen norm);
-- `ForwardDeligneSerreDualSpectral.lean` (det′_L = det′_{L′} via eigenspace Hodge maps);
-- `ModelHeat/HyperbolicPeriodization.lean`;
-- `Surface/AtlasPlumbingPolyakov.lean` and `Surface/AtlasScalarPolyakov.lean` (Polyakov on
-  plumbing fibres);
-- five `Surface/AtlasPort/*` support files.
-
-Pending from `codex/mumford-branch`: `ForwardDeligneOmegaAdjKaehler` (ω ≅ Kähler, and the
-`DerivativeFrameAtlas`), which unblocks Lemma 1.3 (2)–(3) and Serre duality without hypotheses.
+1. **`hconf`/`hline`**: the Hodge map α ↦ H·conj α preserves Laplacian eigenspace multiplicities.
+   Three steps are missing:
+   - smoothness of degree-one eigenforms;
+   - the chart intertwining identity;
+   - domain membership.
+2. **`curv`/`lap`/`lineLog`**: these need the Laplacian chain rule Δ(g∘T) = |T′|²(Δg)∘T.
+3. **`DerivativeFrameAtlas` / ω ≅ Kähler**: being built by `codex/mumford-branch`, which will
+   deliver files for `RequestProject/Jorgenson/OmegaAdjKaehler/`.
+4. **§11 metric independence with the spectral norm**:
+   - `ForwardDeligneMetricIndependenceH1.lean` is committed.
+   - `ForwardDeligneMetricIndependence.lean` is the agent's final state; see its commit message.
+5. **Remaining §10 hypotheses**: the algebraic symmetry ⟨ℓ,m⟩ = ±⟨m,ℓ⟩, the integral-plus-point
+   split of the pairing, the transition rule of chart δ² forms, and a family base.
+6. **Remaining D3 work**: the heat equation for K_h, and the spinor kernel. Check the shape of
+   (4.14) against the paper.
+7. **Codex**: D1b (Fay → `OneNodePeriods`), D2, D4, D5, D6.
 
 ## Inputs handled on other branches
 
