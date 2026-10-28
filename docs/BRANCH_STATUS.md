@@ -5,6 +5,22 @@ Updated 2026-10-28 for `codex/mumford-branch` (newest entry first; the 2026-10-1
 This page is the branch's current navigation and proof-boundary summary;
 dated reports remain historical evidence.
 
+## October 28 (Deligne D3d-4b, partial): normalized (7.2.1) is model-independent (checked)
+
+Receipt `verification/universal_weierstrass/RECEIPT_2026-10-28_D3d4b_divisor_pairing_models.txt` (19 reports,
+all within `[propext, Classical.choice, Quot.sound]`). `Deligne/Remodel.lean`, `LineNat.lean`,
+`PairDivisorN.lean`:
+- `CBun.Model`, `CBun.withModel`, `CBun.remodel`: another perfect model of a bundle's Čech complex,
+  and `λ` compared on the two models;
+- `divStepN_remodel_equiv`: D3b-1's divisor step, normalized by `(−1)^{n·deg D}`, commutes with
+  every change of the models of `B` and `B(−D)`;
+- `pairDetDivisorN_eq`: the normalized (7.2.1) is `(−1)^{(n_M+n_𝒪)·deg D}·pairDetDivisor`;
+  `pairDetDivisorN_remodel`: it is independent of the models of all four bundles.
+
+Still open in D3d-4: the cube `pairDetAdd` and its corollaries (`pairDetDiff`, `pairDetTwoCharts`,
+`pairDetAddLeft`), the D3b-2 `GDiv.step` rows (scratch `stepN_remodel` exists, not promoted),
+D4f-1's `mPairMul`, D4b-1's `twoChart_detDivisor`, and the `biaddOfSection` vs `canonBiadd` comparison.
+
 ## October 28 (Deligne D3d-4a, partial): the sign of (7.5.1) under normalized steps (checked)
 
 Receipt `verification/universal_weierstrass/RECEIPT_2026-10-28_D3d4a_var2_sign.txt` (20 reports, all

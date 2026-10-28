@@ -1,0 +1,67 @@
+# Receipt (targeted: the listed modules' oleans were deleted and rebuilt; imports are covered by earlier receipts)
+date_utc: 2026-10-28T21:16:34Z
+git_head_before_commit: d33f311c2e66083c48dddb47afa70dcc51be7568
+lean: Lean (version 4.28.0, x86_64-unknown-linux-gnu, commit 7e01a1bf5c70fc6167d49c345d3bf80596e9a79b, Release)
+lake: Lake version 5.0.0-src+7e01a1b (Lean version 4.28.0)
+mathlib checkout HEAD: 8f9d9cff6bd728b17a24e163c9402775d9e6a365
+
+## sha256 of checked sources
+37e6fdbd387acf0a8d73aad6279362c7d11f771663505481818b553a5d598954  RequestProject/Deligne/Remodel.lean
+0c03eb62d16ce020131a1d9c763cdf608c71137e3b5ac123cedcbd08682b05ee  RequestProject/Deligne/LineNat.lean
+281549f3732f51e5de35c243e31aae3a68c520e45b74aaa1e6d4c0563e6fc5e2  RequestProject/Deligne/PairDivisorN.lean
+14fcf83cdbaa875bae3572082f3ce97d3b6a2c7775542803733a94bcf6a17ebd  Verification/DeligneD3d4bAudit.lean
+
+## command 1: lake build RequestProject.Deligne.Remodel RequestProject.Deligne.LineNat RequestProject.Deligne.PairDivisorN
+⚠ [2312/2331] Replayed RequestProject.Deligne.DetExact
+⚠ [2313/2331] Replayed RequestProject.Deligne.DetCompat
+⚠ [2371/2594] Replayed RequestProject.Deligne.LineInvertible
+⚠ [2373/2594] Replayed RequestProject.Deligne.TwoTermComp
+⚠ [2766/2800] Replayed RequestProject.Deligne.HermitianCompare
+⚠ [2767/2800] Replayed RequestProject.Deligne.TwoTermModel
+⚠ [2768/2800] Replayed RequestProject.Deligne.TwoTermBaseChange
+⚠ [2770/2800] Replayed RequestProject.Deligne.Norm
+⚠ [2774/2800] Replayed RequestProject.Deligne.LocSign
+⚠ [2775/2800] Replayed RequestProject.Deligne.GradedLine
+⚠ [2776/2800] Replayed RequestProject.Deligne.DetFunctor
+⚠ [2777/2800] Replayed RequestProject.Deligne.ComplexSES
+⚠ [2784/2800] Replayed RequestProject.Deligne.CohModel
+⚠ [2787/2800] Replayed RequestProject.Deligne.UniversalModel
+⚠ [2788/2800] Replayed RequestProject.Deligne.TwoChart
+⚠ [2789/2800] Replayed RequestProject.Deligne.DualComplex
+⚠ [2790/2800] Replayed RequestProject.Deligne.TwoChartDuality
+⚠ [2826/3013] Replayed RequestProject.Deligne.NormVirtual
+⚠ [8054/8073] Replayed RequestProject.Deligne.ProjectiveLine
+⚠ [8062/8073] Replayed RequestProject.Deligne.P1Duality
+⚠ [8065/8073] Replayed RequestProject.Deligne.DetPairing
+⚠ [8067/8073] Replayed RequestProject.Deligne.StepCanon
+⚠ [8070/8073] Replayed RequestProject.Deligne.DivisorCanonModels
+✔ [8071/8073] Built RequestProject.Deligne.Remodel (78s)
+✔ [8072/8073] Built RequestProject.Deligne.LineNat (14s)
+✔ [8073/8073] Built RequestProject.Deligne.PairDivisorN (159s)
+Build completed successfully (8073 jobs).
+exit_code: 0
+
+## command 2: lake env lean Verification/DeligneD3d4bAudit.lean
+'ArithCoh.Deligne.IsLift.compIso' depends on axioms: [propext, Quot.sound]
+'ArithCoh.Deligne.modelIso_compIso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.CBun.withModel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.CBun.remodel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.IsTwist.remodel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.smulOfUnit_apply'' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.trans_smulOfUnit_comm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.divStepN' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.divStepN_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.divStepN_remodel_equiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.divStepN_remodel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.pairLines_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.pairLines_natural' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.pairLines_smulOfUnit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.pairLines_natural_equiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.pairRemodel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.pairDetDivisorN' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.pairDetDivisorN_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.pairDetDivisorN_remodel' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit_code: 0
+
+## source scan: grep -nwE sorry|admit|axiom|unsafe|implemented_by|native_decide (lines containing #print axioms removed)
+(no matches)

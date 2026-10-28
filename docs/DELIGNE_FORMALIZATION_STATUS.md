@@ -12,7 +12,7 @@ Status values:
 - **Weierstrass**: proved only on the Weierstrass chart model, as a seed and regression test;
 - **open**: not yet done.
 
-## Generality summary (updated 2026-10-28, D3d-4a)
+## Generality summary (updated 2026-10-28, D3d-4b)
 
 This table separates what is proved **in general** from what is proved **only for specific
 curves**. Instances (`ℙ¹`, Weierstrass) serve as regression tests, not as the deliverable.
@@ -103,7 +103,7 @@ of the sub-bundle's model); restate via `stepN`**. The restatements are part of 
 | D4c-4 | `DivisorModel.lean` | `divisorDetOfModels` | one step, for arbitrary models. **Restated (D3d-3b)**: `(−1)^{n·deg D}·divisorDetOfModels`, `n = rank Q¹`, is model-independent (`divisorDetOfModels_canon`) |
 | D4c-4 | `WeierstrassVar2.lean` | `wDivL`, `wDivω`, `wVar2` | `divisorDetOfModels` along `zDiv m`. **Restated (D3d-4a)**: with normalized steps the sign is `+1` (`wVar2N_eq`) |
 | D4e-1 | `GeneralVar2.lean` | `var2OfSerreData`, `var2OfP1Transfer`, `wVar2General` | `divisorDetOfModels` (two steps). **Restated (D3d-4a)**: `var2OfSerreDataN = (−1)^{(a+b)·deg D}·var2OfSerreData` (`var2OfSerreDataN_eq`) |
-| D3b-1 | `DetPairing.lean` | `divStep`, `pairDetDivisor`, `pairDetAdd`, `pairDetAddLeft`, `pairDetDiff`, `pairDetTwoCharts` | `divisorDetOfModels` (`divStep`), two to eight steps |
+| D3b-1 | `DetPairing.lean` | `divStep`, `pairDetDivisor`, `pairDetAdd`, `pairDetAddLeft`, `pairDetDiff`, `pairDetTwoCharts` | `divisorDetOfModels` (`divStep`), two to eight steps. **Restated (D3d-4b)** for `divStep` (`divStepN`, `divStepN_remodel_equiv`) and `pairDetDivisor` (`pairDetDivisorN_eq`: sign `(−1)^{(n_M+n_𝒪)·deg D}`; `pairDetDivisorN_remodel`: model-independent). The cube and its corollaries: open |
 | D4f-1 | `Var2Structure.lean` | `mPairMul` (pairing side of (7.6.1)) | `pairDetDivisor` |
 | D3b-2 | `GenDivisor.lean` | `GDiv.step`, `pairDetGDiv`, `pairDetAddGen`, `pairDetDiffGen`, `pairDetBiadd` | `GDiv.step` |
 | D3c-2 | `MovingLemma.lean` | `biaddOfSection`, `biadd` | `pairDetBiadd` (twelve steps). **Superseded** by D3d-3's `canonBiadd`, which uses only `stepN` and is presentation-independent; not compared with `biaddOfSection` |
@@ -1533,3 +1533,46 @@ cached modules of under 200 lines each).
 - **Receipt.** `verification/universal_weierstrass/RECEIPT_2026-10-28_D3d4a_var2_sign.txt`: 20
   reports, all within `[propext, Classical.choice, Quot.sound]`; both commands exit 0; the source
   scan is clean.
+
+## D3d-4b details (2026-10-28, partial): the normalized (7.2.1) is independent of the models
+
+`Deligne/Remodel.lean`, `Deligne/LineNat.lean`, `Deligne/PairDivisorN.lean`. Over any nontrivial
+commutative ring, for D3b-1's two-chart bundles `CBun`.
+
+- **Changing models.** `CBun.Model B` is another perfect model `P → C(B)` with `P¹ = Rⁿ`;
+  `B.withModel m` is the same bundle with that model; `B.remodel m : λ(B) ≃ λ(B with m)` is D1c's
+  `modelIso`. `modelIso_compIso`: `modelIso` is unchanged under an isomorphism of the target
+  complex. `IsTwist.remodel`: a twist stays a twist for any models.
+- **`divStepN`** `= (−1)^{n'·deg D}·divStep` (`n'` the window of `B(−D)`).
+  **`divStepN_remodel_equiv`**: `remodel ≫ divStepN' = divStepN ≫ (remodel' ⊗ 1)` for all model
+  changes of `B` and `B(−D)`, from D3d-3b's `divisorDetOfModels_canon`.
+- **Line algebra** (any commutative ring): `pairLines_smul`, `pairLines_natural`, and their
+  equivalence-level forms `pairLines_smulOfUnit`, `pairLines_natural_equiv`;
+  `trans_smulOfUnit_comm`.
+- **(7.2.1).** `pairDetDivisorN`, D3b-1's `pairDetDivisor` with normalized steps;
+  **`pairDetDivisorN_eq`**: `pairDetDivisorN = (−1)^{(n_M+n_𝒪)·deg D}·pairDetDivisor`, as
+  equivalences; **`pairDetDivisorN_remodel`**: `pairRemodel ≫ pairDetDivisorN' = pairDetDivisorN`
+  for every change of the models of `𝒪`, `𝒪(D)`, `M`, `M(D)`. So `⟨𝒪(D), M⟩ ≅ N_{D/S}(M|_D)`
+  is canonical after normalization.
+- **Heartbeats.**
+  - `divStepN_remodel_equiv` needs 1M: one transport from the `detCx` instance world to the
+    `CBun.lam` world.
+  - `pairDetDivisorN_eq` needs 1M and `pairDetDivisorN_remodel` needs 4M, the same bounds as
+    D3b-1's own `pairDetDivisor`/`pairDetAdd`: matching steps against `pairLines`' slots compares
+    the exterior-power and norm-line instance paths.
+  - The previous WIP's attempt to make `CBun.lam` an `abbrev` is reverted; see D3d-4a.
+- **Reused.** D3d-3b `divisorDetOfModels_canon`; D1c `modelIso_eq`, `IsLift.exists`; D3b-1 `CBun`,
+  `IsTwist`, `divStep`, `pairDetDivisor`, `pairLines`, `rearr`, `rearr'`; D4c-1 `homCancel`;
+  D3d-4a `arrowCongr_smul`, `homCancel_symm_natural`, `neg_one_units_ratio'`.
+- **Open in D3d-4.**
+  - The cube `pairDetAdd` and its corollaries (`pairDetAddLeft`, `pairDetDiff`,
+    `pairDetTwoCharts`): same method, needs `cubeLeft`/`cubeRight` naturality, including
+    naturality of `homTensorInv`.
+  - D3b-2's `GDiv.step` rows: `GDiv.remodel` and `stepN_remodel` exist in scratch
+    (`../s/i.lean`), not yet promoted.
+  - D4f-1's `mPairMul`.
+  - D4b-1's `twoChart_detDivisor`.
+  - D3c-2's `biaddOfSection` vs `canonBiadd`.
+- **Receipt.** `verification/universal_weierstrass/RECEIPT_2026-10-28_D3d4b_divisor_pairing_models.txt`:
+  19 reports, all within `[propext, Classical.choice, Quot.sound]`; both commands exit 0; the
+  source scan is clean.
