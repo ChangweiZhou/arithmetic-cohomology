@@ -1,0 +1,51 @@
+# Receipt (targeted: the listed modules' oleans were deleted and rebuilt; imports are covered by earlier receipts)
+date_utc: 2026-10-28T08:35:51Z
+git_head_before_commit: 174c30227371575948eb258f09b2b85c1820b633
+lean: Lean (version 4.28.0, x86_64-unknown-linux-gnu, commit 7e01a1bf5c70fc6167d49c345d3bf80596e9a79b, Release)
+lake: Lake version 5.0.0-src+7e01a1b (Lean version 4.28.0)
+mathlib checkout HEAD: 8f9d9cff6bd728b17a24e163c9402775d9e6a365
+
+## sha256 of checked sources
+415594d4f232166c3455aea2cd2fc0b5157a3668cd43d21f98b417026a617d77  RequestProject/Deligne/GeneralVar2.lean
+b4bfd4c3700be4e648009604ed8d84650d31f89f1fe8c287924c684680b23c6d  Verification/DeligneD4e1Audit.lean
+
+## command 1: lake build RequestProject.Deligne.GeneralVar2
+⚠ [2312/2375] Replayed RequestProject.Deligne.DetExact
+⚠ [2313/2375] Replayed RequestProject.Deligne.DetCompat
+⚠ [2371/2375] Replayed RequestProject.Deligne.LineInvertible
+⚠ [2373/2375] Replayed RequestProject.Deligne.TwoTermComp
+⚠ [2766/2772] Replayed RequestProject.Deligne.HermitianCompare
+⚠ [2767/2772] Replayed RequestProject.Deligne.TwoTermModel
+⚠ [2768/2772] Replayed RequestProject.Deligne.TwoTermBaseChange
+⚠ [2770/2891] Replayed RequestProject.Deligne.Norm
+⚠ [2774/2891] Replayed RequestProject.Deligne.LocSign
+⚠ [2775/2891] Replayed RequestProject.Deligne.GradedLine
+⚠ [2776/2891] Replayed RequestProject.Deligne.DetFunctor
+⚠ [2777/2891] Replayed RequestProject.Deligne.ComplexSES
+⚠ [2784/2891] Replayed RequestProject.Deligne.CohModel
+⚠ [2787/2891] Replayed RequestProject.Deligne.UniversalModel
+⚠ [2788/2891] Replayed RequestProject.Deligne.TwoChart
+⚠ [2789/2891] Replayed RequestProject.Deligne.DualComplex
+⚠ [2790/2891] Replayed RequestProject.Deligne.TwoChartDuality
+⚠ [2826/2891] Replayed RequestProject.Deligne.NormVirtual
+⚠ [8054/8070] Replayed RequestProject.Deligne.ProjectiveLine
+⚠ [8057/8070] Replayed RequestProject.Deligne.LatticeDuality
+⚠ [8063/8070] Replayed RequestProject.Deligne.P1Duality
+⚠ [8066/8070] Replayed RequestProject.Deligne.SerreData
+⚠ [8067/8070] Replayed RequestProject.Deligne.WeierstrassTrace
+⚠ [8068/8070] Replayed RequestProject.Deligne.WeierstrassVar2
+⚠ [8069/8070] Replayed RequestProject.Deligne.P1Bundle
+✔ [8070/8070] Built RequestProject.Deligne.GeneralVar2 (41s)
+Build completed successfully (8070 jobs).
+exit_code: 0
+
+## command 2: lake env lean Verification/DeligneD4e1Audit.lean
+'ArithCoh.Deligne.var2OfSerreData' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.curveDataL' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.curveDataO' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.var2OfP1Transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.wVar2General' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit_code: 0
+
+## source scan: grep -nwE sorry|admit|axiom|unsafe|implemented_by|native_decide (lines containing #print axioms removed)
+(no matches)

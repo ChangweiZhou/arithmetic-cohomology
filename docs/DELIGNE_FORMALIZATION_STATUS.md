@@ -25,7 +25,7 @@ curves**. Instances (`ℙ¹`, Weierstrass) serve as regression tests, not as the
 | 6 | `N_{A/R}`; `⟨𝒪(D), M⟩ = N_{D/S}(M|_D)` for `D` finite locally free; additivity; base change | **general** | Weil reciprocity, symbols, symmetry sign: `ℙ¹_S` only | symbols / Weil reciprocity on general curves; `⟨L, M⟩` for arbitrary `L` |
 | 7.1–7.2 | (7.1.1); `det` of short exact sequences of complexes; (7.2.1) for `𝒪(D)`, `D` principal in a chart, on **arbitrary** perfect models of the two-chart Čech complexes | **general** (`ner`, `detSES`, `detDivisor`, `twoChart_detDivisor`, `divisorDetOfModels`) | — | (7.2.1) for arbitrary rank-zero virtual bundles; non-principal `D` |
 | 7.5 (Serre duality) | Serre duality `C(ω ⊗ L^{-1}) ≃ C(L)^∨[−1]` and `det RΓ(ω ⊗ L^{-1}) ≅ det RΓ(L)` | **general** for two-chart data satisfying the lattice conditions (`isSerreDuality_of_lattice`), with the window models (`fp_finite_of_box`, `fp_hext`); **every** vector bundle on `ℙ¹_R` trivial on the two charts, split or not (`p1Bundle_isSerreDuality`, `p1BundleData`); transfer along chart isomorphisms (`SerreData.transfer`) | Weierstrass `𝒪`, `π^*𝒪(±m)` (via transfer from `ℙ¹`) | lattice conditions for general curves finite over `ℙ¹` (local trace duality); bundles not trivial on the charts |
-| 7.5.1 | `(det Rf_*(L − 𝒪))^{⊗2} ≅ ⟨L, L ⊗ ω^{-1}⟩` | the line assembly from divisor steps and Serre duality (`var2Lines`), with model-generic inputs | `L = 𝒪(d·[0])` on `ℙ¹_R` (`p1Var2`); `L = 𝒪(3m·O)` on the Weierstrass family (`wVar2`) | general curves and general `L` |
+| 7.5.1 | `(det Rf_*(L − 𝒪))^{⊗2} ≅ ⟨L, L ⊗ ω^{-1}⟩` | **general** for any two-chart curve with Serre duality data and `L = 𝒪(D)`, `D` a relative effective divisor principal in a chart (`var2OfSerreData`, D4e-1); for two-chart curves finite and locally free over `ℙ¹_R` with `π_*𝒪`, `π_*L` trivial on the charts, connected base, Serre duality supplied by transfer (`var2OfP1Transfer`) | regression: `𝒪(d·[0])` on `ℙ¹_R` (`p1Var2`), `𝒪(3m·O)` on the Weierstrass family (`wVar2`, `wVar2General`) | `L` not of the form `𝒪(D)` with `D` principal in a chart; disconnected bases (D4e-2) |
 | 7.6 | `M(L ⊗ N) ≅ M(L) ⊗ M(N) ⊗ ⟨L, N⟩`, `M(L^{-1} ⊗ ω) ≅ M(L)`, and compatibility | — | — | **open** |
 | 9 | `I c²`, Mumford, Theorem 9.9 | — | Weierstrass (UniversalWeierstrass) | general |
 | 2.1–2.2 | Problems | — | — | open |
@@ -933,5 +933,49 @@ the UniversalWeierstrass Čech complexes `dN W n` (`TwistN.lean`, `𝒪(n·O)`) 
     `Module.isLocallyConstant_rankAtStalk`, `Module.Projective.of_split`).
   - New: the declarations in the audit.
 - **Receipt.** `verification/universal_weierstrass/RECEIPT_2026-10-28_D4d1_p1_bundles.txt`: 20
+  reports, all `[propext, Classical.choice, Quot.sound]`; both commands exit 0; the source scan
+  is clean.
+
+## D4e-1 details (2026-10-28): (7.5.1) for general two-chart curves
+
+`Deligne/GeneralVar2.lean`, over any nontrivial commutative ring.
+
+- **`var2OfSerreData`**: (7.5.1) for **any** two-chart curve and `L = 𝒪(D)`, `D` a relative
+  effective divisor principal in the first chart ring `A₀`. Inputs:
+  - Serre duality data `SL` for `(L, ω ⊗ L^{-1})` and `SO` for `(𝒪, ω)`, with arbitrary perfect
+    models;
+  - the `A₀`-module structures on `L(U₀)` and `ω(U₀)`;
+  - the twist isomorphisms `C(𝒪) ≅ C(L(−D))` and `C(ω ⊗ L^{-1}) ≅ C(ω(−D))`, which say
+    `L = 𝒪(D)`;
+  - bases of the degree-one model terms;
+  - `rank L|_D = rank ω|_D = deg D`.
+
+  The pairing lines are the canonical `N_{D/S}(L|_D)` and `N_{D/S}(ω|_D)` of the chart modules,
+  with no frame choice. The proof is `divisorDetOfModels` (twice), `SL.det`, `SO.det`, then
+  `var2Lines`.
+- **`var2OfP1Transfer`**: the corollary for a two-chart curve finite and locally free over
+  `ℙ¹_R` (connected base). The curve's chart data of `L`, `ω ⊗ L^{-1}`, `𝒪`, `ω` are identified
+  with those of `π_*` on `ℙ¹_R`:
+  - the frames `e`, `f` are the trace frames;
+  - the pairing is `Res ∘ Tr`;
+  - `π_*L` and `π_*𝒪` are given by arbitrary transition matrices, split or not.
+
+  Serre duality is then `p1BundleData` (D4d-1) transferred by `SerreData.transfer`. The
+  hypotheses are chart-level identifications, i.e. local trace duality. There is no global
+  hypothesis.
+- **Regression**: `wVar2General` recovers D4c-4's Weierstrass case as the instance
+  `SL = wTwistData m`, `SO = weierstrassData`, `D = V(z^m)`.
+- **Reused vs new.**
+  - Reused: D4c-4 `divisorDetOfModels`; D4c-1 `var2Lines`; D4b-2c `SerreData`, `.det`,
+    `.transfer`; D4d-1 `p1BundleData`; D1b `isQIso_of_iso`.
+  - New: `var2OfSerreData`, `curveDataL`, `curveDataO`, `var2OfP1Transfer`, `wVar2General`.
+- **Not covered.**
+  - `L` not of the form `𝒪(D)` with `D` principal in a chart (e.g. `L = 𝒪(D₁ − D₂)`, or
+    divisors meeting both charts). Deligne passes to these via (7.2.1)/(7.3.1) for rank-zero
+    virtual bundles.
+  - (7.6).
+  - Disconnected bases: the next step (D4e-2) is flat base change of Serre duality data to the
+    pieces `R[1/e]` of `BaseSplitting`.
+- **Receipt.** `verification/universal_weierstrass/RECEIPT_2026-10-28_D4e1_general_var2.txt`: 5
   reports, all `[propext, Classical.choice, Quot.sound]`; both commands exit 0; the source scan
   is clean.

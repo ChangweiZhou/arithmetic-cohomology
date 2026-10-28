@@ -5,6 +5,18 @@ Updated 2026-10-28 for `codex/mumford-branch` (newest entry first; the 2026-10-1
 This page is the branch's current navigation and proof-boundary summary;
 dated reports remain historical evidence.
 
+## October 28 (Deligne D4e-1): (7.5.1) for general two-chart curves (checked)
+
+Receipt `verification/universal_weierstrass/RECEIPT_2026-10-28_D4e1_general_var2.txt` (5 reports, standard).
+`Deligne/GeneralVar2.lean`:
+- `var2OfSerreData`: (7.5.1) for any two-chart curve with Serre duality data and `L = 𝒪(D)`;
+- `var2OfP1Transfer`: curves finite and locally free over `ℙ¹_R`, via transfer from D4d-1;
+- `wVar2General`: the Weierstrass case as a regression instance.
+
+Next:
+- disconnected bases (flat base change of Serre data, D4e-2);
+- (7.6).
+
 ## October 28 (Deligne D4d-1): Serre duality from lattice conditions; all vector bundles on `ℙ¹_R` (checked)
 
 Receipt `verification/universal_weierstrass/RECEIPT_2026-10-28_D4d1_p1_bundles.txt` (20 reports, standard).
