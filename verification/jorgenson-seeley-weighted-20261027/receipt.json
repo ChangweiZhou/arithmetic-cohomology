@@ -1,0 +1,24 @@
+{
+ "slug": "seeley-weighted",
+ "date": "20261027",
+ "base": "4025abf2a4e9aa297897a1a18fd698c08e371f15",
+ "scope": "Seeley's weighted small-time heat trace expansion on the actual surface X_sigma: int phi K_t(x,x) dmu = (int phi dmu)/(pi t) + (1/12pi) int phi K dmu - W_logH(phi)/(8pi) + O(sqrt t) for smooth real chart weights; the line term vanishes for flat line metrics (L = O, unit metric). Operator: the resolvent-basis Laplacian (dbar* dbar normalization, leading term Area/(pi t)).",
+ "open": "eigenfunction form sum e^{-t lambda_i}<phi e_i,e_i>; intrinsic surface-function packaging of the chart weights; Duhamel variation",
+ "audit_command": "lake env lean Verification/JorgensonSeeleyWeightedAudit.lean",
+ "sources": {
+  "RequestProject/Jorgenson/ForwardJorgensonSeeleyWeighted.lean": "883ffae314fdbfa1e3048b5f71ef055968fea2e8f0749cef9644cf622c717efc",
+  "Verification/JorgensonSeeleyWeightedAudit.lean": "5337bf37ba5e1267a4cda1f47c37d1e0bbf3e652edea563ea4e1acedd3a1889b"
+ },
+ "axiom_gate": {
+  "gate": "listed_axiom_receipts",
+  "expected_count": 8,
+  "observed_count": 8,
+  "missing": {},
+  "unexpected": {},
+  "violations": [],
+  "lean_errors": false,
+  "passed": true,
+  "scope": "Only declarations explicitly listed in the audit source."
+ },
+ "passed": true
+}
