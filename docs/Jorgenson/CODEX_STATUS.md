@@ -901,3 +901,39 @@ the source gate passed. All twenty-six prior source/config-pinned receipts match
 The global spin structure, closed/self-adjoint realization, Fourier completeness and model
 spin heat kernel remain open; the above is a genuine local differential-expression and
 quadratic-form result, not a claimed spectral or heat-kernel completion.
+
+## Actual closed radial spin factor and weak resolvent (2026-10-28)
+
+The radial Hilbert space is now the actual complex L²(ℝ), with a proved dense embedding
+of genuine compactly supported smooth tests. The literal derivative preserves that core;
+whole-line integration by parts derives the Hermitian formal adjoint. Multiplication by
+the actual smooth real k/(ℓ cosh r) supplies the precise spin factor previously derived
+from the geometric Dolbeault energy.
+
+Closing its original test graph gives a single-valued, closed densely defined operator A.
+Its genuine Hilbert adjoint is closed, has dense domain, and agrees on tests with the
+proved formal-adjoint differential expression. The same graph with its actual Hilbert
+norm constructs a unique variational solution and a positive self-adjoint injective
+bounded resolvent R, with ||R f||≤||f|| uniformly in circumference and angular mode.
+
+For every actual L² forcing term, Rf is proved to lie in the genuine A-domain, A(Rf) lies
+in the genuine A*-domain, and A*A(Rf)=f−Rf. Every original smooth test is in both required
+composite domains; its actual Hilbert composite is exactly -f″+Vf for the previously
+proved signed spin potential. No abstract supplied closed operator or resolvent is used.
+
+All eight new producers freshly compiled; all **83** explicit new/selected-consumer
+ordinary recursive axiom checks and the source gate passed. All twenty-seven prior
+source/configuration-pinned receipts match. The first importing audit omitted the prior
+barrier module needed by its last consumer report; that audit import was corrected and
+the full focused pipeline rerun to a clean exit. See
+`verification/jorgenson-degeneration-spin-closed-20261028/receipt.json` and
+`Verification/JorgensonDegenerationSpinClosedAudit.lean`.
+
+All new producers and audit commands use unchanged default Lean limits. Imported legacy
+sources retain their own original scoped options; no legacy resource-option changes
+or new resource-limit increases are part of this packet.
+
+**Still open:** a self-adjointness theorem for the unbounded radial second-order composite,
+Fourier completeness and the assembled full cylinder operator, global plumbing spin
+structure, and model spin heat kernels. The noncompact radial resolvent is not asserted
+compact. D2-D6 and all remaining inherited Jorgenson analytic obligations remain active.
