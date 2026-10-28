@@ -18,7 +18,7 @@ Status values:
 | §1.1 | `det` of two-term perfect complexes `Hom(det P¹, det P⁰)`; determinant of quasi-isomorphisms, functorial, homotopy invariant | `Deligne/LineInvertible.lean` (`invertible_of_hasRank_one`); `Deligne/TwoTermDet.lean` (`detCx`, `IsQIso`, `conePhi`, `pushQ`); `Deligne/TwoTermComp.lean` (`detQ`, `detQ_comp`, `detQ_id`, `detQ_homotopy`, `detQ_iso`) | **general** (D1b, any nontrivial commutative ring, constant ranks) |
 | §1.1 | comparison with the finite Hermitian lines over `ℂ`; class-level statements | `Deligne/HermitianCompare.lean` (`toDetCx`, `toDetCx_detLineMap`, `acyclicContraction_eq`); `Deligne/PicClass.lean` (`pic_det_exact`, `pic_det_cone`) | **general** (D1b) |
 | §1.1 | free seed (Weierstrass) | `Infrastructure/DetLine.lean`, `Infrastructure/DetStep.lean`, `Infrastructure/CechPointStep.lean` | free modules |
-| §1.1 | `det` of a two-term complex `C` (for instance a Čech complex of `Rf_*F`) through perfect models; independence of the model; base change | `Deligne/TwoTermModel.lean` (`exists_lift`, `lift_homotopic`, `modelIso`, `modelIso_self`, `modelIso_trans`); `Deligne/TwoTermBaseChange.lean` (`IsQIso.baseChange`, `detQ_baseChange`, `modelIso_baseChange`); `Deligne/CohModel.lean` (`cohModel_isQIso`) | **general** (D1c); existence of universal perfect models for flat complexes with finitely generated cohomology: **general** (D1d, `Deligne/UniversalModel.lean`, `exists_universal_model`); the geometric input for proper flat curves (flat Čech terms, finitely generated cohomology) and the disconnected-base splitting **open** |
+| §1.1 | `det` of a two-term complex `C` (for instance a Čech complex of `Rf_*F`) through perfect models; independence of the model; base change | `Deligne/TwoTermModel.lean` (`exists_lift`, `lift_homotopic`, `modelIso`, `modelIso_self`, `modelIso_trans`); `Deligne/TwoTermBaseChange.lean` (`IsQIso.baseChange`, `detQ_baseChange`, `modelIso_baseChange`); `Deligne/CohModel.lean` (`cohModel_isQIso`) | **general** (D1c); existence of universal perfect models for flat complexes with finitely generated cohomology: **general** (D1d, `Deligne/UniversalModel.lean`, `exists_universal_model`); disconnected-base splitting: **general** (D1e, `Deligne/BaseSplitting.lean`); geometric input (flat Čech terms, finitely generated cohomology) for projective flat `X ⊂ ℙᴺ_R` over noetherian `R` with a two-open trivializing cover: **done** (D1e, `Deligne/CurveCoherence.lean`, `curve_universal_model_split`); covers by ≥ 3 opens, non-projective proper curves, scheme-level base change of the Čech complex: **open** |
 | §1.1 | regression: Weierstrass Čech complex of `𝒪` | `Deligne/CohModel.lean` (`weierstrass_cohModel_isQIso`, `weierstrass_H0_rank`, `weierstrass_H1_rank`); older `UniversalWeierstrass/Lambda*.lean`, `BaseChangeIso.lean` | Weierstrass |
 | §4.1 | commutative Picard categories; graded lines with the Koszul rule; `ε((a,L)) = (-1)^a` | `Deligne/GradedLine.lean` (`IsPicard`, `GrLine`, `GrLine.isPicard`, `GrLine.epsilon`; a `SymmetricCategory` instance) | **general** (D2; locally constant degrees `LocDeg R` since D2b, signs `sgn` in `Deligne/LocSign.lean`) |
 | §4.3, 4.9, 4.12 | `det` as a determinant functor: (a) additivity, naturally in isomorphisms; (b)/(c) zero objects; (d) associativity; (4.3.1) Koszul compatibility; `det(-1) = ε` | `Deligne/DetFunctor.lean` (`detGr`, `detGrMap`, `sigma`, `sigma_natural`, `sigma_left`, `sigma_right`, `sigma_assoc`, `sigma_comm`, `detGrMap_neg`) | **general** (D2) |
@@ -351,4 +351,73 @@ Everything here is over an arbitrary commutative ring `R` (`S = Spec R`).
   These need the geometric input that is still missing from D1 (see D1d): flat Čech terms,
   finitely generated cohomology, and the disconnected-base splitting.
 - **Receipt.** `verification/universal_weierstrass/RECEIPT_2026-10-28_D3_norms.txt`: 28 axiom
+  reports, all `[propext, Classical.choice, Quot.sound]`; the source scan is clean.
+
+## D1e details (2026-10-28): the disconnected-base splitting and the geometric input
+
+This closes the two items left open in D1d, except for the parts listed under "Still open".
+
+- **The disconnected-base splitting** (`Deligne/BaseSplitting.lean`, any commutative ring).
+  - `rankIdem R P v`: for `P` finitely presented and projective, the idempotent of the clopen
+    set `{rank_p P = v}`.
+  - `rankValues R P`: the finite set of ranks that occur (`Spec R` is quasi-compact).
+  - `rankIdem_mul_of_ne` and `sum_rankIdem`: the rank idempotents form a complete orthogonal
+    family.
+  - `away_prod_bijective`: for any complete orthogonal family of idempotents,
+    `R → ∏ₖ R[1/eₖ]` is bijective.
+  - `hasRank_away_rankIdem`: over `R[1/e_v]`, the module `P` has constant rank `v`.
+  - **`exists_universal_model_split`**: Mumford's lemma (D1d) over an arbitrary noetherian
+    base, with no connectedness assumed. The model `(P⁰ → Rⁿ) → C` is a quasi-isomorphism
+    after every base change, and on each piece `R[1/e_v]` of `R ≅ ∏_v R[1/e_v]` it has constant
+    ranks `(v, n)`.
+  - So `det` of the model, and its independence of the model and its base change (D1c/D1d),
+    apply piecewise. The degree `v − n` is the locally constant `LocDeg` of D2b.
+  - The glued line `∏_v det_v`, as an invertible `R`-module, is not formalized; it is used
+    only piecewise.
+- **The geometric input** (`Deligne/CurveCoherence.lean`). This uses `main`'s actual `R`-linear
+  Čech complex `cechComplexR φ L 𝔘 : C⁰ → Ž¹` of a line bundle `L` trivialized on a finite
+  affine cover. Its cohomology is Mathlib's sheaf cohomology `HR` (`cechComplexR_H0_sheaf`,
+  `cechComplexR_H1_sheaf`).
+  - Flat Čech terms:
+    - `cechC0_flat`: `C⁰` is flat for `X` flat over `Spec R`.
+    - `cechC1_flat`: `C¹` is flat for `X` separated and flat. The proof uses `main`'s
+      `flat_ΓR_of_flat` and frames `frameC0R`/`frameC1R`.
+    - `z1Equiv`: for a cover by two opens, `Ž¹ ≅ L(U₀ ∩ U₁)`. This holds for any abelian sheaf
+      with an `R`-action. The proof uses `main`'s `cocycle_diag` and `sres_injective_of_le`.
+    - `cechZ1_flat`: hence `Ž¹` is flat.
+  - Finitely generated cohomology:
+    - `projective_HR_finite`: for `X ⊂ ℙᴺ_R` closed with `R` noetherian, every `Hᵠ(X, L)` is
+      finite.
+    - `cech_H0_finite` and `cech_H1_finite`.
+    - This reuses `main`'s `projective_fp_sheaf_cohomology_finite` (finiteness on projective
+      space), `closedImmersion_pushforward_isFinitePresentation`,
+      `projectiveSpace_isLocallyNoetherian` and `closedImmersion_sheafH_overBase_linearEquiv`.
+      These previously appeared only for the `𝓞_K` curves of `main`.
+  - **`curve_universal_model`** and **`curve_universal_model_split`**. Let `X ⊂ ℙᴺ_R` be closed
+    and flat over a noetherian `R`, and let `L` be trivialized on two affine opens. Then the
+    actual Čech complex of `L` satisfies every hypothesis of Mumford's lemma, with cohomology
+    `H⁰(X, L)` and `H¹(X, L)`. Its universal perfect model and its rank splitting are as above.
+- **Build fix.** `RequestProject/SheafCohomology/AffineCech.lean` did not compile on this
+  branch. The branch had narrowed `Geometry/TwoChartGluing.lean`'s `import Mathlib`, and that
+  had been supplying the missing imports. The fix adds the three Mathlib imports
+  `AlgebraicGeometry.AffineScheme`, `Morphisms.QuasiSeparated` and `Morphisms.QuasiCompact`, the
+  same ones already noted in `Mumford/UniversalWeierstrass/Reuse/AffineCech.lean`. No
+  declaration changed. With it, the `BaseLinear`/`ClosedImmersion`/`ProjectiveFiniteness`
+  chain builds at this pin.
+- **Reused versus new.**
+  - Reused: `main`'s Čech complex, Čech-to-sheaf comparisons, flatness of section rings, frames,
+    cocycle lemmas, finiteness on projective space and closed-immersion transport; D1d's
+    `mumP0`/`mum_isQIso`/`IsQIso.baseChange_of_flat`; Mathlib's idempotent–clopen
+    correspondence.
+  - New: the splitting, the ring decomposition, `z1Equiv`, the flatness of the Čech terms over
+    a general base, and the assembly over a general noetherian base.
+- **Still open** (needed for full generality in D4/D5):
+  1. Covers by three or more opens. Flatness of `Ž¹` then needs the vanishing
+     `Hᵠ(X, L) = 0` for `q ≥ 2` (or a cover by two affines trivializing `L`). Neither is
+     available for general relative curves.
+  2. Proper curves that are not projective.
+  3. The identification of `C ⊗_R S` with the Čech complex of `X ×_R S`, which is scheme-level
+     base change. The model is universal for the algebraic base change `C ⊗_R S`.
+  4. The glued determinant line over a disconnected base as one invertible `R`-module.
+- **Receipt.** `verification/universal_weierstrass/RECEIPT_2026-10-28_D1e_coherence.txt`: 15 axiom
   reports, all `[propext, Classical.choice, Quot.sound]`; the source scan is clean.

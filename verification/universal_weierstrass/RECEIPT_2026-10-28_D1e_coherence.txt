@@ -1,0 +1,56 @@
+# Receipt (targeted: the listed modules' oleans were deleted and rebuilt; imports are covered by earlier receipts)
+date_utc: 2026-10-28T05:30:20Z
+git_head_before_commit: 722f1afff8447a8e40858fae6906789c0cb82c27
+lean: Lean (version 4.28.0, x86_64-unknown-linux-gnu, commit 7e01a1bf5c70fc6167d49c345d3bf80596e9a79b, Release)
+lake: Lake version 5.0.0-src+7e01a1b (Lean version 4.28.0)
+mathlib checkout HEAD: 8f9d9cff6bd728b17a24e163c9402775d9e6a365
+
+## sha256 of checked sources
+45824b385abfe4bbde3151b78511db5b8a06af1ec3081d8a0b37dcc14f342129  RequestProject/SheafCohomology/AffineCech.lean
+53890a9e9b776e5f95fc09f014ba628abe4be59c9eca1697e58fd9b7c19caf5e  RequestProject/Deligne/BaseSplitting.lean
+093d8b421e69e6a11c1b6b7c775655ab09b499d4ed0c5965fdca804f90cf4b44  RequestProject/Deligne/CurveCoherence.lean
+4e74f359f1f0f95bdffdf653a356ea61aa1ce12a4c2ff9f98b569b1c3a75f5ea  Verification/DeligneD1eAudit.lean
+
+## command 1: lake build RequestProject.SheafCohomology.AffineCech RequestProject.Deligne.BaseSplitting RequestProject.Deligne.CurveCoherence
+⚠ [2648/2725] Replayed RequestProject.Deligne.DetExact
+⚠ [2649/2725] Replayed RequestProject.Deligne.DetCompat
+⚠ [2683/2725] Replayed RequestProject.Deligne.LineInvertible
+⚠ [2685/2725] Replayed RequestProject.Deligne.TwoTermComp
+⚠ [2686/2725] Replayed RequestProject.Deligne.TwoTermModel
+⚠ [2687/2725] Replayed RequestProject.Deligne.TwoTermBaseChange
+⚠ [2704/2725] Replayed RequestProject.Deligne.CohModel
+⚠ [2707/2725] Replayed RequestProject.Deligne.UniversalModel
+⚠ [2709/2725] Replayed RequestProject.Deligne.LocSign
+⚠ [8058/8221] Replayed RequestProject.ClosedImmersion.CoherenceDescent
+⚠ [8065/8221] Replayed RequestProject.ProjectiveTwists.CoordinateRatios
+⚠ [8074/8221] Replayed RequestProject.TwistGeneration.FiniteDenominatorGluing
+⚠ [8076/8221] Replayed RequestProject.TwistGeneration.ProjectiveDenominators
+⚠ [8108/8221] Replayed RequestProject.ClosedImmersion.RestrictionPushforward
+⚠ [8112/8221] Replayed RequestProject.ClosedImmersion.DerivedAdjunction
+✔ [8163/8221] Built RequestProject.SheafCohomology.AffineCech (5.0s)
+⚠ [8194/8221] Replayed RequestProject.TwistGeneration.ProjectiveKernels
+✔ [8220/8221] Built RequestProject.Deligne.BaseSplitting (7.6s)
+⚠ [8221/8221] Built RequestProject.Deligne.CurveCoherence (35s)
+Build completed successfully (8221 jobs).
+exit_code: 0
+
+## command 2: lake env lean Verification/DeligneD1eAudit.lean
+'ArithCoh.Deligne.away_prod_bijective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.rankIdem_mul_of_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.sum_rankIdem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.hasRank_away_rankIdem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.exists_universal_model_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.z1Proj_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.z1Proj_surjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.cechC0_flat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.cechC1_flat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.cechZ1_flat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.projective_HR_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.cech_H0_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.cech_H1_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.curve_universal_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.curve_universal_model_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit_code: 0
+
+## source scan: grep -nwE sorry|admit|axiom|unsafe|implemented_by|native_decide (lines containing #print axioms removed)
+(no matches)

@@ -5,6 +5,25 @@ Updated 2026-10-28 for `codex/mumford-branch` (newest entry first; the 2026-10-1
 This page is the branch's current navigation and proof-boundary summary;
 dated reports remain historical evidence.
 
+## October 28 (Deligne D1e): disconnected-base splitting; geometric input for `det Rf_*` (checked)
+
+Receipt `verification/universal_weierstrass/RECEIPT_2026-10-28_D1e_coherence.txt` (15 reports, standard). Details:
+`docs/DELIGNE_FORMALIZATION_STATUS.md`, section "D1e details".
+- `Deligne/BaseSplitting.lean`: Mumford's lemma over any noetherian base, with no connectedness
+  assumed. Rank idempotents give `R ≅ ∏_v R[1/e_v]`, with constant ranks on each piece.
+- `Deligne/CurveCoherence.lean`: works with `main`'s actual Čech complex of a line bundle.
+  - Its terms are flat: `C⁰`, `C¹`, and `Ž¹` for a two-open cover.
+  - `Hᵠ(X, L)` is finite for `X ⊂ ℙᴺ_R` over noetherian `R`.
+  - `curve_universal_model_split`: universal perfect models for projective flat `X` with a
+    two-open trivializing cover.
+- Build fix: three missing Mathlib imports added to `SheafCohomology/AffineCech.lean`, which did
+  not compile at this pin.
+- Open:
+  - covers by three or more opens (needs `H^{≥2} = 0`);
+  - non-projective proper curves;
+  - scheme-level base change of the Čech complex;
+  - the glued line over a disconnected base.
+
 ## October 28 (Deligne D3): norms `N_{D/S}`, `⟨𝒪(D), M⟩`, Weil reciprocity and symbols on `ℙ¹_S` (checked)
 
 Receipt `verification/universal_weierstrass/RECEIPT_2026-10-28_D3_norms.txt` (28 reports, standard). Details:
