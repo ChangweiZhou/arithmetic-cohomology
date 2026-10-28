@@ -506,3 +506,34 @@ source gate passed, and fifteen earlier source/config-pinned dependency receipts
 `verification/jorgenson-degeneration-neck-period-20261028/receipt.json` and
 `Verification/JorgensonDegenerationNeckPeriodAudit.lean`. Fixed normalization kernel instantiation,
 normalized basis completeness, numerical genus, period matrix assembly and D2-D6 remain open.
+
+## Complete actual crossing-cycle period asymptotics
+
+`SurfacePeriodBounds` derives pullback integrability, compact speed/kernel bounds and actual
+period errors. `FayExteriorPeriodBounds` gives uniform first-order error and convergence on fixed
+exterior chart curves. `SurfaceChartChains` represents joined piecewise smooth surface arcs,
+constructs each actual segment path, and **explicitly concatenates the specified segments** into
+their surface path. Its Banach-valued period sum commutes with contour functionals.
+`PlumbingExteriorChains` lifts these arcs through the original quotient inclusion with their
+actual endpoints and joins preserved. It proves first-order period convergence and preserves
+normalization from a zero **whole-chain** kernel period; segment periods need not vanish.
+
+`PlumbingCrossingCycle` constructs fixed cut points in the actual exterior, proves the exact
+quotient identifications of both neck-path endpoints, and concatenates the exterior arc with the
+neck crossing into an actual closed loop. `FayCrossingCyclePeriods` includes the fixed joined arc
+and its endpoint equalities in `CrossingArc`. Its period is the sum of the genuine piecewise
+smooth exterior and neck integrals of the constructed global form. Both
+`crossingCyclePeriod_log_limit` and `crossingCyclePeriod_first_order` now prove the **complete**
+crossing-cycle logarithmic asymptotic, with the fixed exterior arc included and an explicit finite
+constant. These are derived from the constructed forms; no varying period convergence is assumed.
+
+This construction takes fixed normalization kernel data and a fixed joined exterior arc. General
+existence of that piecewise smooth arc data on every connected normalization has not yet been
+packaged. The crossing loop has not been identified as part of a homological symplectic basis.
+Numerical genus, normalized basis completeness and full period matrix/`OneNodePeriods` assembly
+remain open, as do the classical kernel interface instantiation and D2-D6.
+
+All six new modules freshly compiled sequentially after the final explicit-path construction;
+all 41 declaration axiom checks and the source gate pass. Sixteen earlier source/config-pinned
+receipts matched in `verification/jorgenson-degeneration-crossing-cycle-20261028/receipt.json`
+and `Verification/JorgensonDegenerationCrossingCycleAudit.lean`.

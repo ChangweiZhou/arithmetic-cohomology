@@ -1,0 +1,275 @@
+{
+  "scope": "Actual holomorphic covector pullback integrability, compact fixed-curve speed and Banach-kernel bounds, uniform first-order exterior period errors; genuine joined multi-chart chains with actual continuous paths and linear Banach-valued periods; lift to the original plumbing quotient preserving endpoints and joins; exact whole-chain normalization and uniform first-order convergence; actual fixed cut points, logarithmic neck path endpoint gluing, and closed crossing loop; full piecewise crossing-cycle period including its fixed exterior arc, finite logarithmically renormalized limit and uniform first-order remainder.",
+  "fixed_base_inputs": [
+    "The existing explicitly stated FixedKernelData on the fixed normalization, and a fixed joined exterior chart arc with the two specified cut-point endpoints. No varying period limit or remainder estimate is assumed.",
+    "Zero whole-chain fixed-kernel periods, when exact normalization is asserted. Individual chart-segment periods need not vanish."
+  ],
+  "open_inputs": [
+    "CrossingArc is actual fixed joined exterior arc data, with a constructed actual closed loop for every plumbing parameter. General existence of this piecewise smooth arc data on every connected normalization has not been packaged here.",
+    "The constructed crossing loop has not been identified as part of a homological symplectic basis. Numerical genus, basis completeness, full normalized period matrix assembly and genuine OneNodePeriods remain open.",
+    "Fixed classical normalization-kernel instantiation and D2-D6 remain open."
+  ],
+  "source_pin": {
+    "base_commit": "93e65bd3a2ebe5efafecb0f9393242ce926093f5",
+    "files": {
+      "RequestProject/Jorgenson/Degeneration/SurfacePeriodBounds.lean": "192e29397098bf8ce76c6126f2bd6edd83c2775953e80a64046979fbcead3681",
+      "RequestProject/Jorgenson/Degeneration/FayExteriorPeriodBounds.lean": "c456bd5f160fb0b5ffeca81e18b0019e3cb5f7d26fc9dd1b6ed2a1e285c29a59",
+      "RequestProject/Jorgenson/Degeneration/SurfaceChartChains.lean": "8431bf796110c775425970532c3d2cbfed2ef40bf0e70489f5c2281e83a0d7d7",
+      "RequestProject/Jorgenson/Degeneration/PlumbingExteriorChains.lean": "96814eb6f5e4cd9f504baf53ad1e5aa6177ec0be83ee5ae55a7281bd29909b94",
+      "RequestProject/Jorgenson/Degeneration/PlumbingCrossingCycle.lean": "92808de0d657c9442b689a6ba3b0f4491237fbd497654a101fc03af60b91951c",
+      "RequestProject/Jorgenson/Degeneration/FayCrossingCyclePeriods.lean": "fabecdff7ad2380f48f9c0fc1bf176575bec784488a1b791edf37a0b3e4c4274",
+      "Verification/JorgensonDegenerationCrossingCycleAudit.lean": "d6812680573d1ea64144b1b3a9a1c3763c45d4bfecebe2de585ab4782f8a509f"
+    }
+  },
+  "configs": {
+    "lakefile.toml": "b1481968ce2912f2b85288fc18aa05fb22750e4083f9e03f49f59a8814ba268a",
+    "lake-manifest.json": "116c6ef00aa899fb38c08c5e4c92c0e434d0e7f9d574fcb5d4d42cc90ffb07cb",
+    "lean-toolchain": "db7bb24b756d745bbde83fe92718b51bd3625dae3701ba0f598d0eedcd3f3028"
+  },
+  "prior_local_dependency_receipts": [
+    {
+      "path": "verification/jorgenson-degeneration-cylinder-20261028/receipt.json",
+      "sha256": "5a11347359feda3c214974f1f9f1b16a6c3b02beabf9e929353c7c6ab2956ae9",
+      "source_config_hashes_match": true,
+      "passed": true
+    },
+    {
+      "path": "verification/jorgenson-degeneration-plumbing-topology-20261028/receipt.json",
+      "sha256": "1d92cbaeb18f460063fbad675bede446e7e6f3f1b0020f2442e3edb63a368858",
+      "source_config_hashes_match": true,
+      "passed": true
+    },
+    {
+      "path": "verification/jorgenson-degeneration-global-metric-20261028/receipt.json",
+      "sha256": "6a5266fb93968e3469a3d6d57cb0c345a9aa8d9862fb88beca126dcbcd514823",
+      "source_config_hashes_match": true,
+      "passed": true
+    },
+    {
+      "path": "verification/jorgenson-degeneration-connected-20261028/receipt.json",
+      "sha256": "d7020cffa43ae80abd3b27a16c3f4bf6a523e4f6333b88cdb64117992dfb2605",
+      "source_config_hashes_match": true,
+      "passed": true
+    },
+    {
+      "path": "verification/jorgenson-degeneration-total-family-20261028/receipt.json",
+      "sha256": "223361edda54509e61a4ab9d41546e7abe67ff99f6bfc66e576473b760ad2dbb",
+      "source_config_hashes_match": true,
+      "passed": true
+    },
+    {
+      "path": "verification/jorgenson-degeneration-holomorphic-total-20261028/receipt.json",
+      "sha256": "3a2ce8100fd7b554d3a40158d54b7f69343ffbfb6a6e6ae6aedaae1809516aad",
+      "source_config_hashes_match": true,
+      "passed": true
+    },
+    {
+      "path": "verification/jorgenson-degeneration-central-normalization-20261028/receipt.json",
+      "sha256": "7ba287a0703178bd5bf04fa574ad016b4e72d10375e1f13077a76f99e7da6e28",
+      "source_config_hashes_match": true,
+      "passed": true
+    },
+    {
+      "path": "verification/jorgenson-degeneration-proper-nodal-20261028/receipt.json",
+      "sha256": "d18899cc9ee6bb001263be1984efe6f481ae2a1b3c4b6e81260756f866e3e079",
+      "source_config_hashes_match": true,
+      "passed": true
+    },
+    {
+      "path": "verification/jorgenson-degeneration-local-sewing-periods-20261028/receipt.json",
+      "sha256": "7913460188a39edfbfc3c3c7985a9a028baf5c53db8b48ecd214aad80d1e2e3d",
+      "source_config_hashes_match": true,
+      "passed": true
+    },
+    {
+      "path": "verification/jorgenson-shared-surface-dependencies-20261028/receipt.json",
+      "sha256": "db1057de94300bf2d93a97733515cc4fafa18270a7a727ceccece0d21e06f4b3",
+      "source_config_hashes_match": true,
+      "passed": true
+    },
+    {
+      "path": "verification/jorgenson-degeneration-infinite-sewing-20261028/receipt.json",
+      "sha256": "36c590facb5193349aa115c22f9d0a4c0f936405da115f9554d6433e4728b278",
+      "source_config_hashes_match": true,
+      "passed": true
+    },
+    {
+      "path": "verification/jorgenson-degeneration-exterior-sewing-20261028/receipt.json",
+      "sha256": "eb49fc7f27b799eac7f88f14551d01e5dcc4f24e82429983eb880ef428d433e3",
+      "source_config_hashes_match": true,
+      "passed": true
+    },
+    {
+      "path": "verification/jorgenson-degeneration-global-differential-20261028/receipt.json",
+      "sha256": "7a8a6d3be10c5e0b01a235ce2a4083b2c271437346ae76f9c9fb494e8a4ffe03",
+      "source_config_hashes_match": true,
+      "passed": true
+    },
+    {
+      "path": "verification/jorgenson-degeneration-kernel-matching-20261028/receipt.json",
+      "sha256": "36ac5b43a2c3b2ec80d4fa412ec7e393d2f2518f2126af9fb6b05d77ce4d643a",
+      "source_config_hashes_match": true,
+      "passed": true
+    },
+    {
+      "path": "verification/jorgenson-degeneration-fixed-kernel-family-20261028/receipt.json",
+      "sha256": "3b3eaeb79f3f91c91e5e3a2b2326a828d49a7ef94f5b6589dfce0836831426c7",
+      "source_config_hashes_match": true,
+      "passed": true
+    },
+    {
+      "path": "verification/jorgenson-degeneration-neck-period-20261028/receipt.json",
+      "sha256": "18f8cfcf7bb804846e838c1630cb717c91ba1a9e3481f0ea17433209bc33b44e",
+      "source_config_hashes_match": true,
+      "passed": true
+    }
+  ],
+  "toolchain": "leanprover/lean4:v4.28.0",
+  "mathlib_commit": "8f9d9cff6bd728b17a24e163c9402775d9e6a365",
+  "mathlib_provenance": "Existing local Mathlib v4.28.0 artifacts. New modules freshly compiled sequentially; prior project dependencies checked against sixteen passing source/config-pinned receipts.",
+  "limits": {
+    "seconds_per_command": 180,
+    "threads_per_compiler": 1,
+    "heartbeats": "default (no increase)"
+  },
+  "audit_scope": "All explicit definitions, abbreviations and theorems in the six new modules. Generated projections and recursors are not separately enumerated.",
+  "terminal_records": [
+    {
+      "name": "build-SurfacePeriodBounds",
+      "argv": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "-o",
+        ".lake/build/lib/lean/RequestProject/Jorgenson/Degeneration/SurfacePeriodBounds.olean",
+        "RequestProject/Jorgenson/Degeneration/SurfacePeriodBounds.lean"
+      ],
+      "exit_code": 0,
+      "started_at_utc": "2026-10-28T20:03:05.419936+00:00",
+      "completed_at_utc": "2026-10-28T20:03:07.917638+00:00",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "build-FayExteriorPeriodBounds",
+      "argv": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "-o",
+        ".lake/build/lib/lean/RequestProject/Jorgenson/Degeneration/FayExteriorPeriodBounds.olean",
+        "RequestProject/Jorgenson/Degeneration/FayExteriorPeriodBounds.lean"
+      ],
+      "exit_code": 0,
+      "started_at_utc": "2026-10-28T20:03:07.917787+00:00",
+      "completed_at_utc": "2026-10-28T20:03:10.531501+00:00",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "build-SurfaceChartChains",
+      "argv": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "-o",
+        ".lake/build/lib/lean/RequestProject/Jorgenson/Degeneration/SurfaceChartChains.olean",
+        "RequestProject/Jorgenson/Degeneration/SurfaceChartChains.lean"
+      ],
+      "exit_code": 0,
+      "started_at_utc": "2026-10-28T20:03:10.531645+00:00",
+      "completed_at_utc": "2026-10-28T20:03:12.962490+00:00",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "build-PlumbingExteriorChains",
+      "argv": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "-o",
+        ".lake/build/lib/lean/RequestProject/Jorgenson/Degeneration/PlumbingExteriorChains.olean",
+        "RequestProject/Jorgenson/Degeneration/PlumbingExteriorChains.lean"
+      ],
+      "exit_code": 0,
+      "started_at_utc": "2026-10-28T20:03:12.962638+00:00",
+      "completed_at_utc": "2026-10-28T20:03:15.515512+00:00",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "build-PlumbingCrossingCycle",
+      "argv": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "-o",
+        ".lake/build/lib/lean/RequestProject/Jorgenson/Degeneration/PlumbingCrossingCycle.olean",
+        "RequestProject/Jorgenson/Degeneration/PlumbingCrossingCycle.lean"
+      ],
+      "exit_code": 0,
+      "started_at_utc": "2026-10-28T20:03:15.515681+00:00",
+      "completed_at_utc": "2026-10-28T20:03:18.317054+00:00",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "build-FayCrossingCyclePeriods",
+      "argv": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "-o",
+        ".lake/build/lib/lean/RequestProject/Jorgenson/Degeneration/FayCrossingCyclePeriods.olean",
+        "RequestProject/Jorgenson/Degeneration/FayCrossingCyclePeriods.lean"
+      ],
+      "exit_code": 0,
+      "started_at_utc": "2026-10-28T20:03:18.317205+00:00",
+      "completed_at_utc": "2026-10-28T20:03:21.203602+00:00",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "audit",
+      "argv": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "Verification/JorgensonDegenerationCrossingCycleAudit.lean"
+      ],
+      "exit_code": 0,
+      "started_at_utc": "2026-10-28T20:03:21.203707+00:00",
+      "completed_at_utc": "2026-10-28T20:03:49.290741+00:00",
+      "log_sha256": "44a76eb19d910722e0b632cbb98ac89841ddac8f46b826ddb858af87de840632",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "axiom_gate": {
+    "gate": "listed_axiom_receipts",
+    "expected_count": 41,
+    "observed_count": 41,
+    "missing": {},
+    "unexpected": {},
+    "violations": [],
+    "lean_errors": false,
+    "passed": true,
+    "scope": "Only declarations explicitly listed in the audit source."
+  },
+  "source_gate": {
+    "gate": "source_scan",
+    "files_scanned": 3804,
+    "passed": true,
+    "findings": [],
+    "limitation": "Static token scan only; build and axiom audit are separate gates."
+  },
+  "source_and_config_hashes_unchanged": true,
+  "passed": true
+}
