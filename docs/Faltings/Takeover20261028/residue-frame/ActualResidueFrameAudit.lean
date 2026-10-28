@@ -1,0 +1,8 @@
+import FaltingsRRActualResidueFrame
+#print axioms ArithCoh.Faltings.RiemannRochConstruction.actualResidueFrameOpen_covers
+#print axioms ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueFrame
+#print axioms ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueRestrictionFrame
+#print axioms ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueRestrictionFrame_covers
+#print axioms ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueCoordinates_tmul
+
+#print axioms ArithCoh.Faltings.RiemannRochConstruction.actualResidueCartierGenerator_inverse_pairing

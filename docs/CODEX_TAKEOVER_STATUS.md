@@ -105,3 +105,19 @@ residue metric, for every supplied area density including genus zero.
 
 No global/general duality, old incidence, Serre-trace, canonical-Weil/UFD,
 Arakelov-admissibility, Bergman or GAGA work is included in this active lane.
+
+## Actual residue-line normalization
+
+Checked genuine frames now cover the original `omegaAdj(E)|E`, via the actual
+`E.ι` pullback of omegaAdj tensored with the actual Cartier ideal inverse.
+The original three-factor tensor coordinate and the SAME Cartier-generator
+inverse pairing equal to one are proved, with six standard-only importing
+reports in both environments. See `residue-frame/receipt.json`.
+The signed Jacobian division and trace-dual lattice equality remain open.
+
+The old `FRR_RESIDUE_DUALITY_PLAN.md` global-presentation shortcut is not accepted:
+a finite special-fibre support need not lie in one standard coordinate chart
+or one original atlas chart. Over a finite residue field it can meet every
+coordinate hyperplane. No such chart existence is assumed. The next comparison
+must descend justified local Jacobian/lattice calculations (or prove a valid
+semilocal affine construction). The approved line-bundle final endpoint is unchanged.
