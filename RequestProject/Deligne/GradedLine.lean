@@ -1,12 +1,14 @@
 import Mathlib.Algebra.Category.ModuleCat.Monoidal.Symmetric
 import Mathlib.CategoryTheory.Monoidal.Transport
 import Mathlib.RingTheory.PicardGroup
+import RequestProject.Deligne.LocSign
 
 /-!
 # Graded line bundles: a commutative Picard category with the Koszul rule
 
 Deligne §4.1 (D2), over an arbitrary commutative ring `R`. A graded line is a pair `(a, L)` with
-`a : ℤ` and `L` an invertible `R`-module. Morphisms `(a, L) → (b, M)` exist only when `a = b`,
+`a` a locally constant integer on `Spec R` (Deligne's `Γ(S, ℤ)`, `LocDeg R`) and `L` an
+invertible `R`-module. Morphisms `(a, L) → (b, M)` exist only when `a = b`,
 and are then the isomorphisms `L ≃ M`. We prove:
 * `GrLine R` is a groupoid, with monoidal structure `(a, L) ⊗ (b, M) = (a + b, L ⊗ M)`;
 * it is symmetric for the **Koszul rule** `ℓ ⊗ m ↦ (-1)^{ab} m ⊗ ℓ`;
@@ -14,8 +16,7 @@ and are then the isomorphisms `L ≃ M`. We prove:
   (`isPicard`);
 * `ε((a, L)) = (-1)^a` (`GrLine.epsilon`): the symmetry of `X ⊗ X` is `(-1)^a`.
 
-The degree is a constant integer. Over a disconnected base one would take locally constant
-degrees instead.
+The signs `(-1)^a` of locally constant degrees are the units `sgn a` of `LocSign.lean`.
 -/
 
 noncomputable section
@@ -40,7 +41,7 @@ variable (R : Type u) [CommRing R]
 
 /-- A graded line: a degree and an invertible module. -/
 structure GrLine where
-  deg : ℤ
+  deg : LocDeg R
   L : ModuleCat.{u} R
   [inv : Module.Invertible R L]
 
@@ -151,18 +152,20 @@ instance : MonoidalCategory (GrLine R) :=
     ((α_ X Y Z).inv : Hom _ _).iso.hom = (α_ X.L Y.L Z.L).inv := rfl
 
 /-- The Koszul sign `(-1)^{ab}`. -/
-def koz (a b : ℤ) : Rˣ := (-1) ^ (a * b)
+def koz (a b : LocDeg R) : Rˣ := sgn (a * b)
 
-lemma koz_add_right (a b c : ℤ) : koz (R := R) a (b + c) = koz a b * koz a c := by
-  simp [koz, mul_add, zpow_add]
+lemma koz_add_right (a b c : LocDeg R) : koz a (b + c) = koz a b * koz a c := by
+  rw [koz, mul_add, sgn_add]; rfl
 
-lemma koz_add_left (a b c : ℤ) : koz (R := R) (a + b) c = koz a c * koz b c := by
-  simp [koz, add_mul, zpow_add]
+lemma koz_add_left (a b c : LocDeg R) : koz (a + b) c = koz a c * koz b c := by
+  rw [koz, add_mul, sgn_add]; rfl
 
-lemma koz_mul_koz (a b : ℤ) : koz (R := R) a b * koz b a = 1 := by
-  rw [koz, koz, mul_comm b a, ← zpow_add, ← two_mul, zpow_mul]
-  have : ((-1 : Rˣ)) ^ (2 : ℤ) = 1 := by rw [zpow_two, neg_one_mul, neg_neg]
-  rw [this, one_zpow]
+lemma koz_mul_koz (a b : LocDeg R) : koz a b * koz b a = 1 := by
+  rw [koz, koz, ← sgn_add]
+  apply sgn_of_even
+  intro p
+  simp only [LocallyConstant.add_apply, LocallyConstant.mul_apply]
+  exact ⟨a p * b p, by ring⟩
 
 /-- The Koszul braiding of modules, `ℓ ⊗ m ↦ (-1)^{ab} m ⊗ ℓ`. -/
 def braidIso (X Y : GrLine R) : X.L ⊗ Y.L ≅ Y.L ⊗ X.L :=
@@ -287,19 +290,16 @@ instance isPicard : IsPicard (GrLine R) where
   isIso f := inferInstance
   inv X := ⟨dual X, ⟨tensorDual X⟩⟩
 
-lemma neg_one_zpow_mul_self (a : ℤ) : ((-1 : Rˣ)) ^ (a * a) = (-1) ^ a := by
-  have h : a * a = a + (a - 1) * (a - 1 + 1) := by ring
-  rw [h, zpow_add, (Int.even_mul_succ_self (a - 1)).neg_one_zpow, mul_one]
 
 /-- **`ε((a, L)) = (-1)^a`**: the symmetry of `X ⊗ X` is multiplication by `(-1)^a`. -/
 theorem epsilon (X : GrLine R) :
-    ((β_ X X).hom : Hom _ _).iso.hom.hom = (((-1 : Rˣ) ^ X.deg : Rˣ) : R) • LinearMap.id := by
+    ((β_ X X).hom : Hom _ _).iso.hom.hom = ((sgn X.deg : Rˣ) : R) • LinearMap.id := by
   refine TensorProduct.ext' (R := R) fun (x : X.L) (y : X.L) => ?_
   have h := congrArg (fun e : X.L ⊗[R] X.L ≃ₗ[R] X.L ⊗[R] X.L => e (y ⊗ₜ x))
     (Module.Invertible.tensorProductComm_eq_refl R X.L)
   simp only [TensorProduct.comm_tmul, LinearEquiv.refl_apply] at h
   change ((koz X.deg X.deg : Rˣ) : R) • (y ⊗ₜ[R] x) = _
-  rw [koz, neg_one_zpow_mul_self, h]
+  rw [koz, sgn_sq, h]
   rfl
 
 end GrLine

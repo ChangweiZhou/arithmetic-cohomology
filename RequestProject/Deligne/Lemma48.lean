@@ -194,7 +194,7 @@ theorem lemma_4_8 (hr1 : ShortExact u11 v1) (hr2 : ShortExact u21 v2)
     simp [σG, retr_σ, this]
   -- the key identity, at the level of the multiplicativity maps
   have core : ∀ a11 a21 a12 a22,
-      muEquiv hF h1 hX h2 (((koz (x21 : ℤ) (x12 : ℤ) : Rˣ) : R) •
+      muEquiv hF h1 hX h2 (((koz (LocallyConstant.const (PrimeSpectrum R) (x21 : ℤ)) (LocallyConstant.const (PrimeSpectrum R) (x12 : ℤ)) : Rˣ) : R) •
         (muEquiv hr1 h11 h1 h12 (a11 ⊗ₜ a12) ⊗ₜ muEquiv hr2 h21 h2 h22 (a21 ⊗ₜ a22))) =
       muEquiv hG hu1 hX hu2 (muEquiv hc1 h11 hu1 h21 (a11 ⊗ₜ a21) ⊗ₜ
         muEquiv hc2 h12 hu2 h22 (a12 ⊗ₜ a22)) := by
@@ -202,7 +202,7 @@ theorem lemma_4_8 (hr1 : ShortExact u11 v1) (hr2 : ShortExact u21 v2)
     rw [map_smul]
     apply Subtype.ext
     have alg : ∀ (P T : ExteriorAlgebra R X) (Q : ⋀[R]^x12 X) (S : ⋀[R]^x21 X),
-        ((koz (x21 : ℤ) (x12 : ℤ) : Rˣ) : R) • ((P * (Q : ExteriorAlgebra R X)) * (S * T)) =
+        ((koz (LocallyConstant.const (PrimeSpectrum R) (x21 : ℤ)) (LocallyConstant.const (PrimeSpectrum R) (x12 : ℤ)) : Rˣ) : R) • ((P * (Q : ExteriorAlgebra R X)) * (S * T)) =
           (P * S) * (Q * T) := by
       intro P T Q S
       rw [mul_assoc, ← mul_assoc (Q : ExteriorAlgebra R X), mul_comm_graded Q S, smul_mul_assoc,

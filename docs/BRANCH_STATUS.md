@@ -5,6 +5,17 @@ Updated 2026-10-28 for `codex/mumford-branch` (newest entry first; the 2026-10-1
 This page is the branch's current navigation and proof-boundary summary;
 dated reports remain historical evidence.
 
+## October 28 (Deligne D2b): locally constant degrees; the universal Picard category `V(Vect)` (checked)
+
+Receipt `verification/universal_weierstrass/RECEIPT_2026-10-28_D2b_virtual.txt` (16 reports, standard). Details:
+`docs/DELIGNE_FORMALIZATION_STATUS.md`, section "D2b details".
+- `Deligne/LocSign.lean`: signs `(-1)^d` of locally constant degrees. `GrLine` now uses
+  locally constant degrees.
+- `Deligne/DetData.lean`: Deligne's determinant functors abstractly; `detData`.
+- `Deligne/VirtualObjects.lean`: `V(Vect)` by generators and relations. It is a commutative
+  Picard category with the universal factorization `lift` and strict uniqueness, and
+  `detV : V(Vect) ⥤ GrLine`.
+
 ## October 28 (Deligne D2): Picard categories, graded lines, `det` as a determinant functor, Lemma 4.8 (checked)
 
 Receipt `verification/universal_weierstrass/RECEIPT_2026-10-28_D2_picard.txt` (13 reports, standard or fewer axioms). Details:

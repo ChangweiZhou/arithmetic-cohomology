@@ -30,7 +30,7 @@ open GrLine
 /-- **The graded determinant** `[A] = (rk A, ⋀^{rk} A)`. -/
 def detGr (A : Type u) [AddCommGroup A] [Module R A] [Module.Finite R A] [Module.Projective R A]
     {a : ℕ} (hA : HasRank (R := R) A a) : GrLine R :=
-  @GrLine.mk R _ (a : ℤ) (ModuleCat.of R (⋀[R]^a A))
+  @GrLine.mk R _ (LocallyConstant.const _ (a : ℤ)) (ModuleCat.of R (⋀[R]^a A))
     (invertible_of_hasRank_one (hasRank_det _ hA))
 
 section Map
@@ -120,7 +120,7 @@ lemma muEquiv_coe (h : ShortExact i π) (hA : HasRank (R := R) A a) (hB : HasRan
 /-- **The additivity datum** `{Σ} : [B] ≅ [A] ⊗ [C]` (Deligne 4.3(a)). -/
 def sigma (h : ShortExact i π) (hA : HasRank (R := R) A a) (hB : HasRank (R := R) B b)
     (hC : HasRank (R := R) C c) : detGr B hB ≅ detGr A hA ⊗ detGr C hC :=
-  mkIso (by simp [detGr, h.rank_eq hA hB hC]) (muEquiv h hA hB hC).symm.toModuleIso
+  mkIso (by ext p; simp [detGr, h.rank_eq hA hB hC]) (muEquiv h hA hB hC).symm.toModuleIso
 
 lemma sigma_inv_apply (h : ShortExact i π) (hA : HasRank (R := R) A a)
     (hB : HasRank (R := R) B b) (hC : HasRank (R := R) C c) (x : ⋀[R]^a A ⊗[R] ⋀[R]^c C) :
@@ -276,8 +276,12 @@ variable {A' A'' : Type u} [AddCommGroup A'] [Module R A'] [AddCommGroup A''] [M
 lemma splitSE' : ShortExact (LinearMap.inr R A' A'') (LinearMap.fst R A' A'') :=
   ⟨LinearMap.inr_injective, Function.Exact.inr_fst, LinearMap.fst_surjective⟩
 
-lemma koz_natCast (a c : ℕ) : ((GrLine.koz (a : ℤ) (c : ℤ) : Rˣ) : R) = (-1 : R) ^ (a * c) := by
-  rw [GrLine.koz, ← Nat.cast_mul, zpow_natCast, Units.val_pow_eq_pow_val, Units.val_neg,
+lemma koz_natCast (a c : ℕ) :
+    ((GrLine.koz (LocallyConstant.const (PrimeSpectrum R) (a : ℤ))
+      (LocallyConstant.const (PrimeSpectrum R) (c : ℤ)) : Rˣ) : R) = (-1 : R) ^ (a * c) := by
+  have : LocallyConstant.const (PrimeSpectrum R) (a : ℤ) * LocallyConstant.const _ (c : ℤ) =
+      LocallyConstant.const _ ((a * c : ℕ) : ℤ) := by ext; simp
+  rw [GrLine.koz, this, sgn_const, zpow_natCast, Units.val_pow_eq_pow_val, Units.val_neg,
     Units.val_one]
 
 /-- **(4.3.1)**: for `A' × A''`, the two additivity isomorphisms differ by the Koszul symmetry. -/
@@ -289,7 +293,8 @@ theorem sigma_comm (hA' : HasRank (R := R) A' a) (hA'' : HasRank (R := R) A'' c)
       (sigma splitSE hA' hB hA'').inv := by
     ext1
     refine ModuleCat.hom_ext (TensorProduct.ext' fun α γ => ?_)
-    change muEquiv splitSE' hA'' hB hA' (((GrLine.koz (a : ℤ) (c : ℤ) : Rˣ) : R) • (γ ⊗ₜ α)) =
+    change muEquiv splitSE' hA'' hB hA' (((GrLine.koz (LocallyConstant.const _ (a : ℤ))
+      (LocallyConstant.const _ (c : ℤ)) : Rˣ) : R) • (γ ⊗ₜ α)) =
       muEquiv splitSE hA' hB hA'' (α ⊗ₜ γ)
     apply Subtype.ext
     rw [map_smul, Submodule.coe_smul,

@@ -20,10 +20,10 @@ Status values:
 | §1.1 | free seed (Weierstrass) | `Infrastructure/DetLine.lean`, `Infrastructure/DetStep.lean`, `Infrastructure/CechPointStep.lean` | free modules |
 | §1.1 | `det` of a two-term complex `C` (for instance a Čech complex of `Rf_*F`) through perfect models; independence of the model; base change | `Deligne/TwoTermModel.lean` (`exists_lift`, `lift_homotopic`, `modelIso`, `modelIso_self`, `modelIso_trans`); `Deligne/TwoTermBaseChange.lean` (`IsQIso.baseChange`, `detQ_baseChange`, `modelIso_baseChange`); `Deligne/CohModel.lean` (`cohModel_isQIso`) | **general** (D1c); existence of universal perfect models for proper flat `f` **open** |
 | §1.1 | regression: Weierstrass Čech complex of `𝒪` | `Deligne/CohModel.lean` (`weierstrass_cohModel_isQIso`, `weierstrass_H0_rank`, `weierstrass_H1_rank`); older `UniversalWeierstrass/Lambda*.lean`, `BaseChangeIso.lean` | Weierstrass |
-| §4.1 | commutative Picard categories; graded lines with the Koszul rule; `ε((a,L)) = (-1)^a` | `Deligne/GradedLine.lean` (`IsPicard`, `GrLine`, `GrLine.isPicard`, `GrLine.epsilon`; a `SymmetricCategory` instance) | **general** (D2; constant degrees) |
+| §4.1 | commutative Picard categories; graded lines with the Koszul rule; `ε((a,L)) = (-1)^a` | `Deligne/GradedLine.lean` (`IsPicard`, `GrLine`, `GrLine.isPicard`, `GrLine.epsilon`; a `SymmetricCategory` instance) | **general** (D2; locally constant degrees `LocDeg R` since D2b, signs `sgn` in `Deligne/LocSign.lean`) |
 | §4.3, 4.9, 4.12 | `det` as a determinant functor: (a) additivity, naturally in isomorphisms; (b)/(c) zero objects; (d) associativity; (4.3.1) Koszul compatibility; `det(-1) = ε` | `Deligne/DetFunctor.lean` (`detGr`, `detGrMap`, `sigma`, `sigma_natural`, `sigma_left`, `sigma_right`, `sigma_assoc`, `sigma_comm`, `detGrMap_neg`) | **general** (D2) |
 | §4.8 | Lemma 4.8 (`3 × 3` diagrams) | `Deligne/Lemma48.lean` (`lemma_4_8`) | **general** (D2) |
-| §4.2–4.6 | the universal Picard category `V(A)` and the factorization `det : V(Vect X) → P` | — | **open** |
+| §4.2–4.6 | the universal Picard category `V(Vect)` with its determinant functor; the factorization `det : V(Vect) ⥤ GrLine` | `Deligne/DetData.lean` (`DetData`, `detData`); `Deligne/VirtualObjects.lean` (`VObj`, `isPicardV`, `genData`, `lift`, `lift_unique`, `detV`) | **general** (D2b; categorical description 4.3; the topological description 4.2 is not formalized) |
 | §6 | `⟨L, M⟩`, norms `N_{D/S}`, symbols, Weil reciprocity, `⟨𝒪(D), M⟩ ≅ N_{D/S}(M)` | `Deligne.lean`, `NormLine.lean`, `NormMap.lean`, `DeligneSymbols.lean`, `WeilReciprocity.lean`, `DivisorNorm.lean` | Weierstrass |
 | §7 | VAR2: `det Rf_*L ⊗ det Rf_*𝒪^{-1}` is a square root of `⟨L, L ⊗ ω⁻¹⟩` | `Infrastructure/Var2Step.lean` (`var2Up`, `var2Down`); `Var2Uniform.lean`, `DRRUniform.lean`, `DRRUniformY.lean` | Weierstrass: `𝒪(n·O)` and `𝒪(n·O − Q)` |
 | §9 | `I_{X/S}c²`; Mumford `(det Rf_*𝒪)^{12} ≅ ⟨ω, ω⟩`; Theorem 9.9 | `C2.lean` (localized `c₂`), `Lambda.lean`/`Closing.lean` (Mumford, Weierstrass), `DRRIso.lean` … | Weierstrass |
@@ -188,9 +188,47 @@ Still open in D1:
   - Proof: the sections are chosen adapted to the diagram, using a common lift `X₂² → X` (a
     projective lift through `X → X₂ ×_{X₂²} X²`). Then the two wedge expressions differ only by
     swapping the middle factors.
-- **Open in D2.** The universal Picard category `V(A)` of 4.2–4.6 is not constructed, in either
-  the topological or the categorical version. What is formalized is that `det` carries the data
-  (a)–(d), (4.3.1) and Lemma 4.8, which are the data that factor through `V(Vect X)`.
+- **Open in D2** (as of D2a, resolved in D2b below). The universal Picard category `V(A)` was
+  not yet constructed.
 - **Receipt.** `verification/universal_weierstrass/RECEIPT_2026-10-28_D2_picard.txt`: 13 axiom
   reports, 12 of them `[propext, Classical.choice, Quot.sound]` and one `[propext]`; the source
   scan is clean.
+
+## D2b details (2026-10-28): locally constant degrees; the universal category `V(Vect)`
+
+- **Locally constant degrees** (`LocSign.lean`).
+  - Degrees are `LocDeg R = LocallyConstant (Spec R) ℤ`, which is Deligne's `Γ(S, ℤ)`.
+  - The Koszul sign `(-1)^d` is the unit `sgn d = 1 − 2e`, where `e` is the idempotent of the
+    clopen set `{d odd}` (Mathlib's idempotent–clopen correspondence).
+  - Lemmas: `sgn_add`, `sgn_congr`, `sgn_const`, `sgn_mul_self` and `sgn_sq`.
+  - `GrLine` now uses locally constant degrees, with Koszul braiding `sgn (a b)`, and
+    `GrLine.epsilon` gives `ε((a, L)) = sgn a`. D1/D2 determinants have constant degree.
+- **Determinant functors** (`DetData.lean`).
+  - `FPModN R n` bundles a finite projective module of constant rank `n`; these make up
+    `Vect(Spec R)`, graded by rank.
+  - `DetData R P` is Deligne's system 4.3 for a braided monoidal `P`: functor, (a), (b)/(c), (d)
+    and (4.3.1).
+  - `detData : DetData R (GrLine R)` packages D2.
+- **`V(Vect)`** (`VirtualObjects.lean`), following Mathlib's free monoidal category.
+  - **Construction.**
+    - Objects (`VObj`): formal tensor products of `[A]`, formal inverses `dual A`, and the unit.
+    - Morphisms: formal composites of identities, inverses, associators, unitors, braidings,
+      `ev`, `[e]`, `{Σ}` and `[0] → 1`.
+    - These are taken modulo the axioms of a symmetric monoidal groupoid together with 4.3
+      (`Rel`).
+  - **Structure.** `VObj R` is a `SymmetricCategory` groupoid and every object is invertible
+    (`isPicardV`). `genData` is its tautological determinant functor.
+  - **Existence.** `lift D : V ⥤ P`, for any determinant functor into a commutative Picard
+    category. It is a strict braided monoidal functor, with `lift D [A] = D.obj A`, and it sends
+    `[e]`, `{Σ}` and `[0] → 1` to `D.map`, `D.sig` and `D.zero`.
+  - **Uniqueness** (`lift_unique`). A functor that agrees with `lift D` on objects, is strictly
+    compatible with the monoidal and braided structure, and agrees on the generators equals
+    `lift D`.
+  - **`det` on virtual objects.** `detV = lift detData : V(Vect) ⥤ GrLine R` has
+    `detV [A] = (rk A, ⋀^{rk} A)`.
+  - **Scope.** This is the categorical description 4.3 of `V`. The topological description 4.2
+    (loops in `BQA`) is not formalized, and neither is uniqueness up to natural isomorphism
+    (the full 2-categorical universal property). Only uniqueness among strict functors is
+    proved.
+- **Receipt.** `verification/universal_weierstrass/RECEIPT_2026-10-28_D2b_virtual.txt`: 16 axiom
+  reports, all `[propext, Classical.choice, Quot.sound]`; the source scan is clean.

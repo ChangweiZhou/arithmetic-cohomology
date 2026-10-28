@@ -1,0 +1,51 @@
+# Receipt (targeted: the listed modules' oleans were deleted and rebuilt; imports are covered by earlier receipts)
+date_utc: 2026-10-28T02:33:26Z
+git_head_before_commit: b808f73e80c81539928bc7e5a11d5b165f2e0e93
+lean: Lean (version 4.28.0, x86_64-unknown-linux-gnu, commit 7e01a1bf5c70fc6167d49c345d3bf80596e9a79b, Release)
+lake: Lake version 5.0.0-src+7e01a1b (Lean version 4.28.0)
+mathlib checkout HEAD: 8f9d9cff6bd728b17a24e163c9402775d9e6a365
+
+## sha256 of checked sources
+c00e130e71ebdb99463fe27b19d0b3ae22c41ddef9f72e595e53df7099925df4  RequestProject/Deligne/LocSign.lean
+8a0c958ee2dc225eafdbc86f00b58e81658e24b22181c21f69f368270ae3a709  RequestProject/Deligne/GradedLine.lean
+1fc0bf5790c1f77fbe0615780ea9766f8930737ccf92f7be0008103ec800481c  RequestProject/Deligne/DetFunctor.lean
+4c0e8db559f78e5d21db80ae5d8226e1bc12fb8f0bf8f010e73e8f9a4926d898  RequestProject/Deligne/Lemma48.lean
+edd374f178c82ca775e689c1cca10d6108f9a1bc9f8565e7f80fbd948d0d0bee  RequestProject/Deligne/DetData.lean
+2340bc75f0c4a57ea00418610eb40b998f7410a5282d96c85ca499f7667c23c0  RequestProject/Deligne/VirtualObjects.lean
+f9ee273259512206486e53c205e1ead318f460d2193ce154024d72063f9fdb95  Verification/DeligneD2bAudit.lean
+
+## command 1: lake build RequestProject.Deligne.LocSign RequestProject.Deligne.GradedLine RequestProject.Deligne.DetFunctor RequestProject.Deligne.Lemma48 RequestProject.Deligne.DetData RequestProject.Deligne.VirtualObjects
+⚠ [2371/2381] Replayed RequestProject.Deligne.DetExact
+⚠ [2372/2381] Replayed RequestProject.Deligne.DetCompat
+⚠ [2373/2381] Replayed RequestProject.Deligne.LineInvertible
+⚠ [2375/2381] Replayed RequestProject.Deligne.TwoTermComp
+⚠ [2376/2381] Built RequestProject.Deligne.LocSign (3.1s)
+⚠ [2377/2381] Built RequestProject.Deligne.GradedLine (6.9s)
+⚠ [2378/2381] Built RequestProject.Deligne.DetFunctor (10s)
+⚠ [2379/2381] Built RequestProject.Deligne.Lemma48 (12s)
+✔ [2380/2381] Built RequestProject.Deligne.DetData (4.7s)
+⚠ [2381/2381] Built RequestProject.Deligne.VirtualObjects (11s)
+Build completed successfully (2381 jobs).
+exit_code: 0
+
+## command 2: lake env lean Verification/DeligneD2bAudit.lean
+'ArithCoh.Deligne.sgn_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.sgn_congr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.sgn_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.sgn_mul_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.sgn_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.GrLine.isPicard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.GrLine.epsilon' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.lemma_4_8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.detData' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.VObj.genData' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.VObj.isPicardV' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.VObj.lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.VObj.liftMapAux_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.VObj.lift_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.detV' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.detV_obj_gen' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit_code: 0
+
+## source scan: grep -nwE sorry|admit|axiom|unsafe|implemented_by|native_decide (lines containing #print axioms removed)
+(no matches)
