@@ -5,6 +5,33 @@ Updated 2026-10-28 for `codex/mumford-branch` (newest entry first; the 2026-10-1
 This page is the branch's current navigation and proof-boundary summary;
 dated reports remain historical evidence.
 
+## October 28 (Deligne D3): norms `N_{D/S}`, `⟨𝒪(D), M⟩`, Weil reciprocity and symbols on `ℙ¹_S` (checked)
+
+Receipt `verification/universal_weierstrass/RECEIPT_2026-10-28_D3_norms.txt` (28 reports, standard). Details:
+`docs/DELIGNE_FORMALIZATION_STATUS.md`, section "D3 details".
+- `Deligne/Norm.lean`: covers a finite locally free algebra over any ring:
+  - `detEnd` and its multiplicativity on short exact sequences;
+  - the norm `Nm`, compared with `Algebra.norm`;
+  - the norm line `N_{A/R}(M)` with the norm rule;
+  - frames, `N(M ⊗ M') ≅ N(M) ⊗ N(M')` (independent of the frames), and base change.
+- `Deligne/RelDivisor.lean`: relative effective divisors that are finite locally free over the
+  base, in an affine chart. Proves additivity `N_{D+D'} = N_D · N_{D'}` and defines
+  `⟨𝒪(D), M⟩ := N_{D/S}(M)` with the norm rule. `⟨𝒪(D+D'), M⟩ ≅ ⟨𝒪(D), M⟩ ⊗ ⟨𝒪(D'), M⟩`
+  is independent of the frame.
+- `Deligne/ProjectiveLine.lean`: works on `ℙ¹_S` over any base:
+  - `N_{V(f)}(g) = Res(f, g)`;
+  - Weil reciprocity, with sign `(−1)^{deg f deg g}`;
+  - base change;
+  - Deligne's relation (6.1.2) in cross-multiplied form;
+  - the symmetry sign `(−1)^{deg L}` on `⟨L, L⟩`.
+- Open:
+  - symbols and Weil reciprocity for general proper flat curves (only `ℙ¹_S` and the
+    Weierstrass family are done);
+  - gluing over charts;
+  - `⟨L, M⟩` for arbitrary `L`.
+- Still open in D1 (see D1d): flat Čech terms with finitely generated cohomology for general
+  curves, and the disconnected-base splitting.
+
 ## October 28 (Deligne D1d): universal perfect models of flat two-term complexes (checked)
 
 Receipt `verification/universal_weierstrass/RECEIPT_2026-10-28_D1d_universal.txt` (11 reports, standard). Details:
@@ -12,7 +39,8 @@ Receipt `verification/universal_weierstrass/RECEIPT_2026-10-28_D1d_universal.txt
 - `Deligne/UniversalModel.lean`: Mumford's lemma in the two-term case (`exists_universal_model`).
   Models of flat complexes are universal, and `det` of a flat complex is independent of the
   model and commutes with base change. Includes the Weierstrass regression.
-- Open: coherence of the Čech complex for general proper flat curves.
+- Open: coherence of the Čech complex for general proper flat curves (flat Čech terms, finitely
+  generated cohomology), and the disconnected-base splitting. Both are needed by D4/D5.
 
 ## October 28 (Deligne D2b): locally constant degrees; the universal Picard category `V(Vect)` (checked)
 

@@ -18,13 +18,13 @@ Status values:
 | §1.1 | `det` of two-term perfect complexes `Hom(det P¹, det P⁰)`; determinant of quasi-isomorphisms, functorial, homotopy invariant | `Deligne/LineInvertible.lean` (`invertible_of_hasRank_one`); `Deligne/TwoTermDet.lean` (`detCx`, `IsQIso`, `conePhi`, `pushQ`); `Deligne/TwoTermComp.lean` (`detQ`, `detQ_comp`, `detQ_id`, `detQ_homotopy`, `detQ_iso`) | **general** (D1b, any nontrivial commutative ring, constant ranks) |
 | §1.1 | comparison with the finite Hermitian lines over `ℂ`; class-level statements | `Deligne/HermitianCompare.lean` (`toDetCx`, `toDetCx_detLineMap`, `acyclicContraction_eq`); `Deligne/PicClass.lean` (`pic_det_exact`, `pic_det_cone`) | **general** (D1b) |
 | §1.1 | free seed (Weierstrass) | `Infrastructure/DetLine.lean`, `Infrastructure/DetStep.lean`, `Infrastructure/CechPointStep.lean` | free modules |
-| §1.1 | `det` of a two-term complex `C` (for instance a Čech complex of `Rf_*F`) through perfect models; independence of the model; base change | `Deligne/TwoTermModel.lean` (`exists_lift`, `lift_homotopic`, `modelIso`, `modelIso_self`, `modelIso_trans`); `Deligne/TwoTermBaseChange.lean` (`IsQIso.baseChange`, `detQ_baseChange`, `modelIso_baseChange`); `Deligne/CohModel.lean` (`cohModel_isQIso`) | **general** (D1c); existence of universal perfect models for flat complexes with finitely generated cohomology: **general** (D1d, `Deligne/UniversalModel.lean`, `exists_universal_model`); the geometric input for proper flat curves **open** |
+| §1.1 | `det` of a two-term complex `C` (for instance a Čech complex of `Rf_*F`) through perfect models; independence of the model; base change | `Deligne/TwoTermModel.lean` (`exists_lift`, `lift_homotopic`, `modelIso`, `modelIso_self`, `modelIso_trans`); `Deligne/TwoTermBaseChange.lean` (`IsQIso.baseChange`, `detQ_baseChange`, `modelIso_baseChange`); `Deligne/CohModel.lean` (`cohModel_isQIso`) | **general** (D1c); existence of universal perfect models for flat complexes with finitely generated cohomology: **general** (D1d, `Deligne/UniversalModel.lean`, `exists_universal_model`); the geometric input for proper flat curves (flat Čech terms, finitely generated cohomology) and the disconnected-base splitting **open** |
 | §1.1 | regression: Weierstrass Čech complex of `𝒪` | `Deligne/CohModel.lean` (`weierstrass_cohModel_isQIso`, `weierstrass_H0_rank`, `weierstrass_H1_rank`); older `UniversalWeierstrass/Lambda*.lean`, `BaseChangeIso.lean` | Weierstrass |
 | §4.1 | commutative Picard categories; graded lines with the Koszul rule; `ε((a,L)) = (-1)^a` | `Deligne/GradedLine.lean` (`IsPicard`, `GrLine`, `GrLine.isPicard`, `GrLine.epsilon`; a `SymmetricCategory` instance) | **general** (D2; locally constant degrees `LocDeg R` since D2b, signs `sgn` in `Deligne/LocSign.lean`) |
 | §4.3, 4.9, 4.12 | `det` as a determinant functor: (a) additivity, naturally in isomorphisms; (b)/(c) zero objects; (d) associativity; (4.3.1) Koszul compatibility; `det(-1) = ε` | `Deligne/DetFunctor.lean` (`detGr`, `detGrMap`, `sigma`, `sigma_natural`, `sigma_left`, `sigma_right`, `sigma_assoc`, `sigma_comm`, `detGrMap_neg`) | **general** (D2) |
 | §4.8 | Lemma 4.8 (`3 × 3` diagrams) | `Deligne/Lemma48.lean` (`lemma_4_8`) | **general** (D2) |
 | §4.2–4.6 | the universal Picard category `V(Vect)` with its determinant functor; the factorization `det : V(Vect) ⥤ GrLine` | `Deligne/DetData.lean` (`DetData`, `detData`); `Deligne/VirtualObjects.lean` (`VObj`, `isPicardV`, `genData`, `lift`, `lift_unique`, `detV`) | **general** (D2b; categorical description 4.3; the topological description 4.2 is not formalized) |
-| §6 | `⟨L, M⟩`, norms `N_{D/S}`, symbols, Weil reciprocity, `⟨𝒪(D), M⟩ ≅ N_{D/S}(M)` | `Deligne.lean`, `NormLine.lean`, `NormMap.lean`, `DeligneSymbols.lean`, `WeilReciprocity.lean`, `DivisorNorm.lean` | Weierstrass |
+| §6 | the norm `N_{A/R}` of finite locally free algebras; relative effective divisors finite over `S` and `⟨𝒪(D), M⟩ = N_{D/S}(M)`; additivity in `D` and in `M`; base change; on `ℙ¹_S`: `N = Res`, Weil reciprocity, relation (6.1.2), symmetry sign `(−1)^{deg L}` | `Deligne/Norm.lean` (`Nm`, `normOf_smul`, `normTensor_indep`, `Nm_baseChange`); `Deligne/RelDivisor.lean` (`EffDiv`, `nm_add`, `pairingOf_smul`, `pairingAdd_indep`); `Deligne/ProjectiveLine.lean` (`nm_ofMonic_eq_resultant`, `weil_reciprocity`, `effTrans_symbol`, `symmetry_sign`); Weierstrass: `Deligne.lean`, `DeligneSymbols.lean`, `WeilReciprocity.lean`, `DivisorNorm.lean`, `EffectiveSymbols.lean` | **general** algebra (D3, any base) and `ℙ¹_S`; symbols and Weil reciprocity on general curves, chart gluing and `⟨L, M⟩` for arbitrary `L`: **open** |
 | §7 | VAR2: `det Rf_*L ⊗ det Rf_*𝒪^{-1}` is a square root of `⟨L, L ⊗ ω⁻¹⟩` | `Infrastructure/Var2Step.lean` (`var2Up`, `var2Down`); `Var2Uniform.lean`, `DRRUniform.lean`, `DRRUniformY.lean` | Weierstrass: `𝒪(n·O)` and `𝒪(n·O − Q)` |
 | §9 | `I_{X/S}c²`; Mumford `(det Rf_*𝒪)^{12} ≅ ⟨ω, ω⟩`; Theorem 9.9 | `C2.lean` (localized `c₂`), `Lambda.lean`/`Closing.lean` (Mumford, Weierstrass), `DRRIso.lean` … | Weierstrass |
 | Problems 2.1–2.2 | additivity, exact sequences, semisimplification | — | open |
@@ -259,8 +259,96 @@ Still open in D1:
   with `modelIso_self` and `modelIso_trans`, this gives `det Rf_*` from any universal model,
   independently of the model and compatibly with base change.
 - **Regression.** `weierstrass_cohModel_universal`: the Weierstrass cohomology model is universal.
-- **Still open.** The geometric input: for a proper flat curve `X → Spec R` with a finite affine
-  cover, the Čech complex of an `R`-flat quasi-coherent sheaf has flat terms and finitely
-  generated cohomology (coherence of `Rf_*`). It is proved for the Weierstrass family.
+- **Still open (the geometric half of the D1 gap; D4 and D5 need it for general curves, so it
+  will be taken up again no later than the start of D4).**
+  1. *Flat Čech terms and finitely generated cohomology.* For a proper flat curve `X → Spec R`
+     with a finite affine cover, the Čech complex of an `R`-flat quasi-coherent sheaf has flat
+     terms, and its cohomology is finitely generated (coherence of `Rf_*`). It is proved only
+     for the Weierstrass family.
+  2. *Disconnected-base splitting.* `exists_universal_model` assumes `Spec R` is connected, so
+     that `P⁰` has constant rank. For a general noetherian `R`, one must split `R` along the
+     finitely many clopen pieces where the rank is constant, using the idempotents of
+     `LocSign`/`LocDeg`. One must then glue the resulting models and determinants with
+     locally constant degrees. This step is not formalized.
 - **Receipt.** `verification/universal_weierstrass/RECEIPT_2026-10-28_D1d_universal.txt`: 11 axiom
+  reports, all `[propext, Classical.choice, Quot.sound]`; the source scan is clean.
+
+## D3 details (2026-10-28): norms, `⟨𝒪(D), M⟩`, Weil reciprocity on `ℙ¹_S` (Deligne §6)
+
+Everything here is over an arbitrary commutative ring `R` (`S = Spec R`).
+
+- **The norm of a finite locally free algebra** (`Deligne/Norm.lean`). Let `A` be finite
+  projective of constant rank `n` over `R`.
+  - `detEnd hP φ`: the scalar of `⋀ⁿφ` on the D1 line `det P`. It satisfies `detEnd_comp`,
+    `detEnd_smul_id` (`rⁿ`), and `detEnd_eq_det` (equal to Mathlib's `LinearMap.det` for free
+    `P`).
+  - `detMulEquiv_natural_end`: `detMulEquiv` is natural for arbitrary endomorphisms of short
+    exact sequences, not only isomorphisms. The proof uses D1a's `wedge_map_indep`.
+  - `detEnd_shortExact`: `det(f_B) = det(f_A) det(f_C)`.
+  - `Nm hA a := detEnd (a·)`, with:
+    - multiplicativity (`Nm_mul`), `Nm(r) = rⁿ`, and `Nm_isUnit`;
+    - `Nm_eq_algebraNorm`: equality with `Algebra.norm` for free `A`;
+    - `Nm_baseChange`: `Nm_{S⊗A/S}(1 ⊗ a) = Nm(a)`.
+  - The norm line `N_{A/R}(M) := Hom_R(det A, det M)` (D1's `detCx M A n n`) and the section
+    `N(m) := ⋀ⁿ(a ↦ a·m)`:
+    - the norm rule `normOf_smul : N(a·m) = Nm(a)·N(m)`;
+    - functoriality `normMap_normOf`;
+    - `normLine_invertible`: `N(M)` is a line;
+    - frames: `normFrameEquiv : R ≃ N(M)`, `1 ↦ N(τ 1)`, and `normOf_frame_change`, which says
+      two generators differ by `Nm` of a unit;
+    - base change: `bcDet_normOf`.
+  - **Multiplicativity in `M`.** `normTensor : N(M) ⊗ N(M') ≃ N(M ⊗_A M')` sends
+    `N(m) ⊗ N(m') ↦ N(m ⊗ m')` for **all** `m`, `m'` (`normTensor_normOf`). Hence it does not
+    depend on the frames used to define it (`normTensor_indep`).
+- **Relative divisors and `⟨𝒪(D), M⟩`** (`Deligne/RelDivisor.lean`).
+  - `EffDiv R B`: `D = V(f)` in an affine chart `Spec B`, with `f` a non-zero-divisor and
+    `B/(f)` finite projective of constant rank `deg D` over `R`. This is a relative effective
+    Cartier divisor finite locally free over `S`.
+  - `nm D h = N_{D/S}(h)`.
+  - `addSES`: the sequence `0 → B/(f') → B/(ff') → B/(f) → 0` is exact. Hence `D + D'` is
+    again such a divisor.
+  - **`nm_add`**: `N_{D+D'}(h) = N_D(h) · N_{D'}(h)`, via `detEnd_shortExact`.
+  - `pairing D M := N_{𝒪_D/R}(𝒪_D ⊗_B M)`: this is `⟨𝒪(D), M⟩` in the norm convention, so
+    (6.1.3) `⟨𝒪(D), M⟩ ≅ N_{D/S}(M)` holds by definition. Its symbol `pairingOf D m = ⟨1, m⟩`
+    satisfies the norm rule `pairingOf_smul`.
+  - **`pairingAdd`**: `⟨𝒪(D), M⟩ ⊗ ⟨𝒪(D'), M⟩ ≃ ⟨𝒪(D+D'), M⟩` sends `⟨1,m⟩ ⊗ ⟨1,m⟩ ↦ ⟨1,m⟩`
+    for every `m` (`pairingAdd_pairingOf`). Hence it does not depend on the frame
+    (`pairingAdd_indep`).
+  - Together with `normTensor` (additivity in the second slot, on `𝒪_D`-modules), this is the
+    biadditivity of §6.2 for divisors finite over `S`.
+- **`ℙ¹_S` over any base** (`Deligne/ProjectiveLine.lean`).
+  - `EffDiv.ofMonic f`: the divisor `V(f) ⊂ 𝔸¹_S` of a monic `f`.
+  - **`nm_ofMonic_eq_resultant`**: `N_{V(f)/S}(g) = Res(f, g)`. The proof uses Mathlib's
+    resultant induction principle and reduces to a split `f` over a field. There
+    `nm_prod_X_sub_C` (from `nm_add` and `N_{V(X−a)}(g) = g(a)`) and `resultant_eq_prod_eval`
+    agree.
+  - **`weil_reciprocity`**: `N_{V(f)}(g) = (−1)^{deg f · deg g} N_{V(g)}(f)`. The sign is the
+    tame symbol at `∞`. No disjointness is needed.
+  - `nm_baseChange`: compatibility with base change.
+  - **`effTrans_symbol`**: Deligne's (6.1.2), `⟨χℓ, m⟩ = χ(div m)⟨ℓ, m⟩` for `χ = f'/f`, in
+    cross-multiplied form and for every `m`. Here `effTrans` sends `⟨f, 1⟩ ↦ ⟨f', 1⟩`.
+  - **`symmetry_sign`** (§6.2): `N_{V(f')}(f) = (−1)^d N_{V(f)}(f')` for `f`, `f'` of degree
+    `d`. Thus the symmetry `⟨ℓ, ℓ'⟩ ↦ ⟨ℓ', ℓ⟩` of `⟨L, L⟩` is `(−1)^{deg L}`.
+- **Reused versus new.**
+  - Reused: D1's `det`, `endLineEquiv`, `invertible_of_hasRank_one`, `detMulEquiv`,
+    `wedge_map_indep`, `bcDet`, `extBCR_map` and `HasRank.baseChange`. From Mathlib: the
+    resultant API, `Algebra.norm`, `AdjoinRoot.powerBasis'`, `Module.Invertible.rTensorEquiv`.
+  - Generalized from the free, Weierstrass-specific versions:
+    - `UniversalWeierstrass/NormLine.lean` (`normOf_smul`);
+    - `DivisorNorm.lean` (`norm_mul_divisor` becomes `nm_add`);
+    - `Deligne.lean` (`pairingOf_smul`);
+    - `EffectiveSymbols.lean` (`effTrans_symbol`).
+
+    The Weierstrass `WeilReciprocity.lean` remains the reciprocity for that family.
+  - Not used: main's class-level `DRR/Divisor/NormLine.lean`, which works with classes in `Pic`.
+- **Open.**
+  - Symbols and Weil reciprocity for general proper flat curves over `S`. Here they are proved
+    for `ℙ¹_S` and the Weierstrass family.
+  - Divisors not contained in one affine chart, and gluing over charts.
+  - `⟨L, M⟩` for arbitrary `L` by Deligne's generators and relations, together with its
+    independence of the choice of sections.
+
+  These need the geometric input that is still missing from D1 (see D1d): flat Čech terms,
+  finitely generated cohomology, and the disconnected-base splitting.
+- **Receipt.** `verification/universal_weierstrass/RECEIPT_2026-10-28_D3_norms.txt`: 28 axiom
   reports, all `[propext, Classical.choice, Quot.sound]`; the source scan is clean.
