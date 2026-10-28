@@ -1,0 +1,67 @@
+@ArithCoh.Jorgenson.OmegaAdjKaehler.ArithmeticOverlapNeighborhood.mk : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      {C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K} →
+        {σ : K →+* ℂ} →
+          {hSmooth :
+              AlgebraicGeometry.SmoothOfRelativeDimension 1
+                (ArithCoh.Archimedean.genericFibreMap C.toProjectiveFlatRelativeCurve)} →
+            {c c' : ArithCoh.Archimedean.ComplexRationalPoint C.toProjectiveFlatRelativeCurve σ} →
+              {D : ArithCoh.Jorgenson.OmegaAdjKaehler.AdjunctionChart C σ hSmooth c} →
+                {D' : ArithCoh.Jorgenson.OmegaAdjKaehler.AdjunctionChart C σ hSmooth c'} →
+                  {Z : (ArithCoh.Archimedean.complexFibre C.toProjectiveFlatRelativeCurve σ).Opens} →
+                    {x : ↥Z} →
+                      (W : (ArithCoh.Projective.space (NumberField.RingOfIntegers K) C.dimension).Opens) →
+                        AlgebraicGeometry.IsAffineOpen W →
+                          W ≤ D.V →
+                            W ≤ D'.V →
+                              (g :
+                                  ↑((ArithCoh.Archimedean.complexFibre C.toProjectiveFlatRelativeCurve σ).presheaf.obj
+                                      (Opposite.op (ArithCoh.Jorgenson.OmegaAdjKaehler.fibreOpen C σ W)))) →
+                                (ArithCoh.Archimedean.complexFibre C.toProjectiveFlatRelativeCurve σ).basicOpen g ≤ Z →
+                                  ↑x ∈
+                                      (ArithCoh.Archimedean.complexFibre C.toProjectiveFlatRelativeCurve σ).basicOpen
+                                        g →
+                                    ArithCoh.Jorgenson.OmegaAdjKaehler.ArithmeticOverlapNeighborhood C σ hSmooth D D' Z
+                                      x
+@ArithCoh.Jorgenson.OmegaAdjKaehler.omegaAdjKaehlerIso : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K) →
+        (σ : K →+* ℂ) →
+          AlgebraicGeometry.SmoothOfRelativeDimension 1
+              (ArithCoh.Archimedean.genericFibreMap C.toProjectiveFlatRelativeCurve) →
+            (ArithCoh.Archimedean.complexLine C.toProjectiveFlatRelativeCurve σ
+                (ArithCoh.RelativeCanonical.omegaAdj C) ≅
+              AlgebraicGeometry.Scheme.Hom.kaehler
+                (ArithCoh.Archimedean.complexFibreMap C.toProjectiveFlatRelativeCurve σ))
+'ArithCoh.Jorgenson.OmegaAdjKaehler.iSup_eq_top_of_algebraPoints' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Jorgenson.OmegaAdjKaehler.derivativeFrameAtlas_cover' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Jorgenson.OmegaAdjKaehler.derivativeFrameAtlas_cotangent_cover' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Jorgenson.OmegaAdjKaehler.coordinateDifferentialBasis_repr' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Jorgenson.OmegaAdjKaehler.coordinateDifferentialBasis_transition' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Jorgenson.OmegaAdjKaehler.normalizedFrame_transition_eq_cotangent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Jorgenson.OmegaAdjKaehler.ArithmeticOverlapNeighborhood.mk' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Jorgenson.OmegaAdjKaehler.nonempty_arithmeticOverlapNeighborhood' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Jorgenson.OmegaAdjKaehler.normalizedFrame_transition_eq_cotangent_on_open' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.RelativeCanonical.lineFrameCocycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.RelativeCanonical.lineFrameIso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Jorgenson.OmegaAdjKaehler.omegaAdjKaehlerIso' depends on axioms: [propext, Classical.choice, Quot.sound]
