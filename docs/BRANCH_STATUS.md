@@ -5,6 +5,22 @@ Updated 2026-10-28 for `codex/mumford-branch` (newest entry first; the 2026-10-1
 This page is the branch's current navigation and proof-boundary summary;
 dated reports remain historical evidence.
 
+## October 28 (Deligne D4c-4): model-generic (7.2.1); Weierstrass VAR2 (7.5.1) for `𝒪(3m·O)` (checked)
+
+Receipt `verification/universal_weierstrass/RECEIPT_2026-10-28_D4c4_weierstrass_var2.txt` (14 reports, standard).
+- `Deligne/DivisorModel.lean`: `divisorDetOfModels`, the divisor step for arbitrary perfect models.
+- `Deligne/WeierstrassVar2.lean`:
+  - `3m·O = V(z^m)` as a relative effective divisor of degree `3m`;
+  - the twisted Čech complexes;
+  - `wVar2`: `(det Rf_*(L − 𝒪))^{⊗2} ≅ ⟨𝒪(D), L ⊗ ω^{-1}⟩` for `L = 𝒪(3m·O)`, from divisor
+    steps and Serre duality.
+
+Open:
+- `3 ∤ n`;
+- general `L`;
+- (7.6);
+- comparison with the old `var2Iso`.
+
 ## October 28 (Deligne D4c-3): the `y`-line trace; Serre duality for `π^*𝒪(±m)` on the Weierstrass family (checked)
 
 Receipt `verification/universal_weierstrass/RECEIPT_2026-10-28_D4c3_weierstrass_trace.txt` (15 reports, standard).
