@@ -38,10 +38,10 @@ namespace ArithCoh.Zhang
 
 open ArithCoh.Faltings.Arithmetic
 
-variable {V : Type*} [Fintype V] [DecidableEq V]
+variable {V : Type*}
 
 /-- Degree of `L^{⊗ n}(∑ W j Fⱼ)` on the component `Fᵢ`. -/
-def twistDegree (M : V → V → ℤ) (d : V → ℤ) (n : ℕ) (W : V → ℕ) (i : V) : ℤ :=
+def twistDegree [Fintype V] (M : V → V → ℤ) (d : V → ℤ) (n : ℕ) (W : V → ℕ) (i : V) : ℤ :=
   (n : ℤ) * d i + ∑ j, M i j * (W j : ℤ)
 
 /-- The real matrix underlying an integral intersection matrix, used to
@@ -75,6 +75,8 @@ theorem exists_crossing_edge (M : V → V → ℝ) (P : V → Prop) {x y : V}
     (h : MatrixReachable M x y) (hx : P x) (hy : ¬ P y) :
     ∃ a b, P a ∧ ¬ P b ∧ (0 < M a b ∨ 0 < M b a) :=
   (reachable_iff_or_crossing M P h).resolve_left fun hxy => hy (hxy.mp hx)
+
+variable [Fintype V] [DecidableEq V]
 
 /-- Twisting `L^{⊗ n}(W)` to `L^{⊗ m n}(m W + G)` multiplies all
 component degrees by `m` and adds the column `M · G`. -/
@@ -118,9 +120,9 @@ theorem twistDegree_step {M : V → V → ℤ} (hM : FibreMatrix M) (d : V → �
   have hF0 : D F = 0 := le_antisymm (not_lt.mp hF) (hnn F)
   have hMFG : 0 < M F G := by
     rcases hGF with h | h
-    · have : 0 < M G F := by exact_mod_cast h
+    · have : 0 < M G F := by unfold realMatrix at h; exact_mod_cast h
       rwa [hM.symm]
-    · exact_mod_cast h
+    · unfold realMatrix at h; exact_mod_cast h
   set c : ℤ := ∑ i, |M i G| with hc
   set m : ℕ := c.toNat + 1 with hm
   have hcm : c < (m : ℤ) := by
