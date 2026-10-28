@@ -1,4 +1,4 @@
-# Consolidated plan after the detour reviews (2026-10-28) — PROPOSED, awaiting approval
+# Consolidated plan after the detour reviews (2026-10-28) — APPROVED by the user (with decisions below)
 
 Sources: FRR_DIRECT_ADJUNCTION_DESIGN.md, FRR_REVIEW_HORIZONTAL_INSERTION.md,
 FRR_REVIEW_HCANONICAL_ROUTE.md. All sizes are estimates from reading sources.
@@ -23,3 +23,14 @@ FRR_REVIEW_HCANONICAL_ROUTE.md. All sizes are estimates from reading sources.
 Detours explicitly avoided: Serre-trace cluster; Arakelov admissibility; fixed-point
 definitions of A; canonical Weil divisors / UFD theory; Bergman positivity unless the
 μ_Ar instance is wanted; Jorgenson spectral Green function; GAGA surjectivity.
+
+## Decisions (user, 2026-10-28)
+- Endpoint: LINE-BUNDLE FORM (ω = omegaAdj with its residue metric, every area
+  density A). hcanonical / omega_rel / eOmega and Arakelov admissibility are dropped
+  from the critical path; the divisor form may come later as a corollary.
+- Finite residue duality: prove ONLY what FRR needs — the case of the horizontal
+  primes E occurring in the proof (Cartier divisors on the regular LCI arithmetic
+  surface, i.e. finite flat complete intersections over O_K, via the existing LCI
+  atlas), and only in the form the product formula consumes (the norm/lattice
+  identity span{c′}·DB·DW = 1, or just its norm if that suffices). The general
+  duality theory is left to the DRR / Mumford branch.
