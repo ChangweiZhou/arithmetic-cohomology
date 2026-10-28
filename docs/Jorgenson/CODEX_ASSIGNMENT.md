@@ -48,10 +48,19 @@ uniformization.**
 - Prove that the pinching geodesic of µ_τ is the core circle and that its length is exactly
   `2π·lam …`. Then `hwolpert` of `Collar.lemma_3_6_ratio` holds with limit 1, and the ratio is
   identically 1.
-- Coordinate the surface construction with Claude's Fay agent (`ForwardFay*`), which builds the
-  normalized differentials and periods of the same family. Define the family once, in
-  `Degeneration/PlumbingFamily.lean`, and record its shape in `CODEX_STATUS.md` early so the Fay side
-  can import it.
+- Define the family once, in `Degeneration/PlumbingFamily.lean`.
+
+**D1b. Fay's Prop 2.2 on the same family (moved to Codex; the Claude-side Fay agent was stopped).**
+
+- Construct the normalized holomorphic differentials of X_τ and its period matrix in the basis of §2
+  (A_{g+1} = ∂U₁, B_{g+1} through the node).
+- Prove Ω_τ = [[Ω₀ + O(τ), a + O(τ)], [aᵗ, (1/2πi) log τ + c + O(τ)]].
+- Output: an inhabitant of `Theta.OneNodePeriods` (`ForwardRiemannThetaDegeneration.lean`). It then
+  yields Cor 2.3 and Thm 2.4 for the actual family.
+- You may assume classical facts about the fixed base surface X if they are stated precisely:
+  normalized differentials of the first and third kind, and the Riemann bilinear relations.
+- An uncommitted partial attempt from the stopped agent is in the worktree as
+  `RequestProject/Jorgenson/ForwardFayNeumann.lean`. Use it or ignore it.
 
 **D2. The spinor operator on the cylinder.**
 
@@ -86,16 +95,13 @@ uniformization.**
 - Output: the hypotheses of `ZetaContinuity.theorem_3_11`.
 
 **D6. Assembly: inhabitants of `GenusLaw.OneNodeDegeneration` for (g, g−1), g ≥ 2.** This combines
-D1–D5, the Fay periods (Claude) and Thm 1.2.
+D1–D5, D1b and Thm 1.2.
 
-D1 is the highest priority. It is the cheapest milestone, and it fixes the shared family that the Fay
-work also needs.
+D1 is the highest priority. It is the cheapest milestone, and it fixes the shared family that D1b also needs.
 
 ## Kept by the Claude session
 
 - `UniformSeeley`: the heat chain with explicit constants. This closes `polyakov_scalar`.
-- Fay Prop 2.2 for the non-separating plumbing. Target: an inhabitant of `Theta.OneNodePeriods`
-  (`ForwardRiemannThetaDegeneration.lean`). Files use the prefix `ForwardFay*`.
 - The spin spectrum on P¹ (`ForwardSphereSpin*`).
 - Deligne's analytic sections: §1.2–1.5 (Quillen metric, Lemma 1.3, the metric on ⟨L,M⟩ and
   isometry 1.5), §5 (Bott–Chern), §10 (IC²) and §11.1 (metric independence). These are coordinated
