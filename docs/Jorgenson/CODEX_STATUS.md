@@ -803,3 +803,48 @@ the source gate passed. Twenty-three earlier source/config-pinned receipts match
 `verification/jorgenson-degeneration-complete-basis-20261028/receipt.json` and
 `Verification/JorgensonDegenerationCompleteBasisAudit.lean`. Each focused Lean command retained
 `-j1`, default heartbeats and a 180-second execution limit excluding shared-runner queue time.
+
+## Actual closed B-cycles, uniform block asymptotics and OneNodePeriods
+
+`SurfaceChartChainAppendIntegral` computes the actual appended-segment integral.
+`PlumbingCrossingChartChains` turns the fixed exterior arc and logarithmic neck path into an actual
+joined smooth chart chain and proves its endpoint closure in the quotient surface. Its integral
+is exactly the previously proved full crossing-cycle integral.
+
+`FayFixedBPeriodData` states only fixed data: actual closed old B-cycle chart chains, a fixed
+crossing arc, and the permitted fixed Riemann-bilinear coupling identity between a normalized
+third-kind B-period and the first-kind Abel integral with its two disk primitive corrections.
+No varying matrix, limit, error estimate or spin/spectral conclusion is a field.
+
+`FayBPeriodMatrix` constructs the actual closed varying B-cycles and their matrix of integrals of
+the constructed global forms. `bPeriodMatrix_geometricBasis` identifies every entry with the
+actual descended chain integral of the complete normalized geometric basis. `FayBPeriodLimits`
+derives the four block limits. `FayBPeriodFirstOrder.period_matrix_uniform_first_order` derives
+one fixed nonnegative constant bounding **all entries at every common sequence parameter** by
+`C * |tau|` relative to the full block main term, including `log(tau)/(2*pi*i)+c` in the corner.
+
+`FayActualOneNodePeriods.oneNodePeriods` is an inhabitant of the existing `Theta.OneNodePeriods`
+interface with those actual cycle-integral entries and the actual punctured plumbing sequence.
+`oneNodePeriods_geometricBasis` gives its concrete geometric-basis interpretation.
+`actual_theta_norm_limit` and `actual_inverse_imaginary_det_limit` apply the existing Thm 2.4 and
+Cor 2.3 to these matrices. Their extra positivity/nonvanishing inputs concern only the fixed
+normalization. The existing theta consumer was freshly built from its unchanged source as part
+of this audit.
+
+**Scope still open:** no theorem identifying the constructed cycle system with a topological
+homological symplectic marking is asserted. Numerical/topological genus, complete all-parameter
+normalizations beyond the explicit common sequence if needed, and unconditional fixed-data/family
+inhabitants for every genus still require work. Thus the actual analytic OneNodePeriods endpoint
+and uniform cycle-period asymptotics are now supplied; canonical geometric marking/existence are
+not silently assumed or declared complete. The rest of the full Jorgenson scope remains active.
+
+All seven new modules and the unchanged theta-consumer module freshly compiled. All **40** explicit
+new declaration/constructor and selected theta-consumer axiom checks, plus the source gate, passed.
+Twenty-four earlier source/config-pinned receipts match in
+`verification/jorgenson-degeneration-actual-period-matrix-20261028/receipt.json` and
+`Verification/JorgensonDegenerationActualPeriodMatrixAudit.lean`.
+
+The user has explicitly authorized this and later audited milestone pushes to the existing
+`jorgenson/branch`, `codex/faltings-branch`, `codex/mumford-branch` and `codex/drr-branch` of their
+private `ChangweiZhou/arithmetic-cohomology` repository. The standing authorization does not permit
+force pushes, unverified completion claims, or expanding to another destination.
