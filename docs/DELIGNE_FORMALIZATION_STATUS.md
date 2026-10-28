@@ -26,7 +26,7 @@ curves**. Instances (`ℙ¹`, Weierstrass) serve as regression tests, not as the
 | 7.1–7.4 | (7.1.1); `det` of short exact sequences of complexes; (7.2.1) for `𝒪(D)` on arbitrary perfect models; (7.2.1)/(7.3.1) in determinant form, `⟨𝒪(D), M⟩ ≅ N_D(M)` for arbitrary `M`; the cube (7.4.1) when a factor is `𝒪(E)`, i.e. biadditivity in each slot; `⟨M, 𝒪(D − E)⟩ ≅ N_D(M) N_E(M)^{-1}`; `D = D₀ + D₁` meeting both charts | **general** for two-chart curves (`ner`, `detSES`, `divisorDetOfModels`; D3b-1 `pairDetDivisor`, `pairDetAdd`, `pairDetAddLeft`, `pairDetDiff`, `pairDetTwoCharts`) | — | the cube with no factor of the form `𝒪(E)`; divisors that are not principal on a chart, or not of the form `D₀ + D₁` |
 | 7.5 (Serre duality) | Serre duality `C(ω ⊗ L^{-1}) ≃ C(L)^∨[−1]` and `det RΓ(ω ⊗ L^{-1}) ≅ det RΓ(L)` | **general** for two-chart data satisfying the lattice conditions (`isSerreDuality_of_lattice`), with the window models (`fp_finite_of_box`, `fp_hext`); **every** vector bundle on `ℙ¹_R` trivial on the two charts, split or not (`p1Bundle_isSerreDuality`, `p1BundleData`); transfer along chart isomorphisms (`SerreData.transfer`) | Weierstrass `𝒪`, `π^*𝒪(±m)` (via transfer from `ℙ¹`) | lattice conditions for general curves finite over `ℙ¹` (local trace duality); bundles not trivial on the charts |
 | 7.5.1 | `(det Rf_*(L − 𝒪))^{⊗2} ≅ ⟨L, L ⊗ ω^{-1}⟩` | **general** for any two-chart curve with Serre duality data and `L = 𝒪(D)`, `D` a relative effective divisor principal in a chart (`var2OfSerreData`, D4e-1); for two-chart curves finite and locally free over `ℙ¹_R` with `π_*𝒪`, `π_*L` trivial on the charts, connected base, Serre duality supplied by transfer (`var2OfP1Transfer`) | regression: `𝒪(d·[0])` on `ℙ¹_R` (`p1Var2`), `𝒪(3m·O)` on the Weierstrass family (`wVar2`, `wVar2General`) | `L` not of the form `𝒪(D)` with `D` principal in a chart; disconnected bases (D4e-2) |
-| 7.6 | `M(L ⊗ N) ≅ M(L) ⊗ M(N) ⊗ ⟨L, N⟩`, `M(L^{-1} ⊗ ω) ≅ M(L)`, and compatibility | — | — | **open** |
+| 7.6 | `M(L ⊗ N) ≅ M(L) ⊗ M(N) ⊗ ⟨L, N⟩`, `M(L^{-1} ⊗ ω) ≅ M(L)`, and compatibility | determinant side, **general** (any `L`, `N`): `mDetMul` (with `⟨L,N⟩⊗⟨N,L⟩`), `mDetDual` (D4f-1); pairing side of (7.6.1) for `L = 𝒪(D)`, `N = 𝒪(E)`: `mPairMul` | — | pairing side of (7.6.2); commutativity of (7.5.1) with the two structures |
 | 9 | `I c²`, Mumford, Theorem 9.9 | — | Weierstrass (UniversalWeierstrass) | general |
 | 2.1–2.2 | Problems | — | — | open |
 
@@ -1022,5 +1022,32 @@ with chart rings `A₀`, `A₁`.
     `isQIso_of_iso`; Mathlib `distribBaseChange`, `exteriorPower.map`.
   - New: the declarations in the audit.
 - **Receipt.** `verification/universal_weierstrass/RECEIPT_2026-10-28_D3b1_det_pairing.txt`: 12
+  reports, all `[propext, Classical.choice, Quot.sound]`; both commands exit 0; the source scan
+  is clean.
+
+## D4f-1 details (2026-10-28): the structures (7.6)
+
+`Deligne/Var2Structure.lean`, over any nontrivial commutative ring, for D3b-1's bundles.
+
+- **Determinant side**, `M(L) = (det Rf_*(L − 𝒪))^{⊗2}` (`mDet`).
+  - `mDetMul` (7.6.1): `M(L ⊗ N) ≃ M(L) ⊗ M(N) ⊗ ⟨L, N⟩ ⊗ ⟨N, L⟩` for **arbitrary** `L`, `N`.
+    It comes from the line identity `mulLine`. With D3b-1's symmetry, the last factor is
+    `⟨L, N⟩^{⊗2}`.
+  - `mDetDual` (7.6.2): `M(L^{-1} ⊗ ω) ≃ M(L)`, from Serre duality `λ(ω ⊗ L^{-1}) ≃ λ(L)`.
+- **Pairing side**, `M(𝒪(D)) = ⟨𝒪(D), L⟩ ⊗ ⟨𝒪(D), ω⟩^{-1}` (`mPair`, the target of
+  `var2OfSerreData`).
+  - `mPairMul` (7.6.1) for `L = 𝒪(D)`, `N = 𝒪(E)`:
+    `M(L ⊗ N) ≃ M(L) ⊗ M(N) ⊗ (⟨𝒪(D), N⟩ ⊗ ⟨𝒪(E), L⟩)`.
+  - The proof uses D3's `pairingAdd` (additivity in the divisor) and `pairingMul`.
+  - The extra factor is `⟨L, N⟩ ⊗ ⟨N, L⟩` under (7.2.1).
+- **Not covered.**
+  - The commutativity of (7.5.1) with both structures.
+  - The pairing side of (7.6.2), which needs `ω ⊗ L^{-1} = 𝒪(D')`.
+  - Both wait for the general presentation `L = 𝒪(D − E)`, which is the next milestone.
+- **Reused vs new.**
+  - Reused: D3b-1 (`pairDet`, `pairDetComm`, `homTensorInv`, `rearr`, `pairingMul`,
+    `pairingCongr`); D3 `pairingAdd`; D4c-1 `homCancel`; D3 `homInvEquiv`.
+  - New: the declarations in the audit.
+- **Receipt.** `verification/universal_weierstrass/RECEIPT_2026-10-28_D4f1_var2_structures.txt`: 7
   reports, all `[propext, Classical.choice, Quot.sound]`; both commands exit 0; the source scan
   is clean.

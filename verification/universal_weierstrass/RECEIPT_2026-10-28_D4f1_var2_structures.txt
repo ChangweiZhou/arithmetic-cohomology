@@ -1,0 +1,49 @@
+# Receipt (targeted: the listed modules' oleans were deleted and rebuilt; imports are covered by earlier receipts)
+date_utc: 2026-10-28T09:10:21Z
+git_head_before_commit: 35a5b8c4463b04b08ab3edeccf71e4011db8b80f
+lean: Lean (version 4.28.0, x86_64-unknown-linux-gnu, commit 7e01a1bf5c70fc6167d49c345d3bf80596e9a79b, Release)
+lake: Lake version 5.0.0-src+7e01a1b (Lean version 4.28.0)
+mathlib checkout HEAD: 8f9d9cff6bd728b17a24e163c9402775d9e6a365
+
+## sha256 of checked sources
+1626a33e9b9d2047aa78dcd664a898d99148a2d572ec18d724da6240d4fa09f4  RequestProject/Deligne/Var2Structure.lean
+5d6a36b9001423890306ce05e97ab1d1a6e0dc119a1c852fdb0a6e25d7bc7982  Verification/DeligneD4f1Audit.lean
+
+## command 1: lake build RequestProject.Deligne.Var2Structure
+⚠ [2312/2374] Replayed RequestProject.Deligne.DetExact
+⚠ [2313/2374] Replayed RequestProject.Deligne.DetCompat
+⚠ [2371/2374] Replayed RequestProject.Deligne.LineInvertible
+⚠ [2373/2374] Replayed RequestProject.Deligne.TwoTermComp
+⚠ [2766/2785] Replayed RequestProject.Deligne.HermitianCompare
+⚠ [2767/2785] Replayed RequestProject.Deligne.TwoTermModel
+⚠ [2768/2785] Replayed RequestProject.Deligne.TwoTermBaseChange
+⚠ [2770/2785] Replayed RequestProject.Deligne.Norm
+⚠ [2774/2785] Replayed RequestProject.Deligne.LocSign
+⚠ [2775/2785] Replayed RequestProject.Deligne.GradedLine
+⚠ [2776/2785] Replayed RequestProject.Deligne.DetFunctor
+⚠ [2777/2785] Replayed RequestProject.Deligne.ComplexSES
+⚠ [2784/2944] Replayed RequestProject.Deligne.CohModel
+⚠ [2787/2944] Replayed RequestProject.Deligne.UniversalModel
+⚠ [2788/2944] Replayed RequestProject.Deligne.TwoChart
+⚠ [2789/2944] Replayed RequestProject.Deligne.DualComplex
+⚠ [2790/2944] Replayed RequestProject.Deligne.TwoChartDuality
+⚠ [2826/2944] Replayed RequestProject.Deligne.NormVirtual
+⚠ [8054/8065] Replayed RequestProject.Deligne.ProjectiveLine
+⚠ [8061/8065] Replayed RequestProject.Deligne.P1Duality
+⚠ [8064/8065] Replayed RequestProject.Deligne.DetPairing
+✔ [8065/8065] Built RequestProject.Deligne.Var2Structure (20s)
+Build completed successfully (8065 jobs).
+exit_code: 0
+
+## command 2: lake env lean Verification/DeligneD4f1Audit.lean
+'ArithCoh.Deligne.compLine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.mulLine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.mDetMul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.mDetDual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.npMul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.npAdd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.mPairMul' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit_code: 0
+
+## source scan: grep -nwE sorry|admit|axiom|unsafe|implemented_by|native_decide (lines containing #print axioms removed)
+(no matches)

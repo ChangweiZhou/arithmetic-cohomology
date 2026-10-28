@@ -5,6 +5,16 @@ Updated 2026-10-28 for `codex/mumford-branch` (newest entry first; the 2026-10-1
 This page is the branch's current navigation and proof-boundary summary;
 dated reports remain historical evidence.
 
+## October 28 (Deligne D4f-1): the structures (7.6) (checked)
+
+Receipt `verification/universal_weierstrass/RECEIPT_2026-10-28_D4f1_var2_structures.txt` (7 reports, standard).
+`Deligne/Var2Structure.lean`:
+- (7.6.1) and (7.6.2) on the determinant side, for arbitrary `L`, `N`;
+- (7.6.1) on the pairing side, for `L = 𝒪(D)`, `N = 𝒪(E)`.
+
+Open: commutativity of (7.5.1) with the structures.
+Next: the general presentation `L = 𝒪(D − E)` (Serre vanishing).
+
 ## October 28 (Deligne D3b-1): `⟨L, M⟩` for arbitrary `L`; (7.2.1)/(7.3.1); biadditivity (checked)
 
 Receipt `verification/universal_weierstrass/RECEIPT_2026-10-28_D3b1_det_pairing.txt` (12 reports, standard).
