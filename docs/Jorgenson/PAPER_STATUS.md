@@ -78,8 +78,11 @@ Spectral input for this section:
   (`dirac_spectral_table`, `spinor_spectral_table`).
 - Still open:
   - eigenfunctions that are only L² (elliptic regularity);
-  - the identification of K with the spin-connection Dirac operator of the round S²;
-  - the identification of its chiral square with the d-Laplacian on O(−1).
+  - the model operator K is no longer needed for the eigenvalues. The d-Laplacian on O(−1) for
+    µ_ah is computed directly (`ForwardSphereSpinGeometric.Lop_spec`).
+- Proved for that operator: the eigenvalue (k+1)² (`Lop_Phi`) and the multiplicity 2(k+1)
+  (`ForwardSphereSpinMult.finrank_E`).
+- Still open on the spin side: that no other eigenvalues occur (completeness on all sections).
 - Consistency check: both give ζ(0) = (1−g)/3 + d/2 − h⁰ (−2/3 and −1/6).
 
 ## Section 7: Faltings and Quillen metrics
