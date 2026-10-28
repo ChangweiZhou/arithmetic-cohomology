@@ -879,3 +879,25 @@ Twenty-five prior source/config-pinned receipts match. See
 mode completeness, and spin heat kernels. The scalar one-quarter lower bound is not asserted
 for this spin operator; its current proved energy bound is nonnegativity. Thus this is a
 local geometric/Dolbeault D2 milestone, not completion of D2 or the remaining degeneration work.
+
+## Derived spin radial expression and half-mode barrier (2026-10-28)
+
+The actual Dolbeault energy and mass now pull back along the oriented collar coordinate:
+radial mass is |v|² and energy is |v′−(k/f)v|², with f=ℓ cosh r and k=2π(n+1/2).
+The derived first-order factor and its formal adjoint compose, using actual derivatives,
+to -v″+Vv with V=(k/f)²−k f′/f². This is linked to the genuine local spin metric/Dolbeault
+construction, rather than identified with the old twisted scalar expression.
+
+An exact integrated boundary-flux identity proves nonnegativity for Dirichlet endpoint
+values. Completing the square gives V≥k²/(2f²)−1/2. Hence on |r|≤R the actual half-mode
+Dirichlet form is bounded below by [π²/(2f(R)²)−1/2] times the radial mass. This is an explicit
+shrinking-circumference barrier for §4.
+
+All four new sources freshly compiled; all **28** new/selected-consumer axiom checks and
+the source gate passed. All twenty-six prior source/config-pinned receipts match:
+`verification/jorgenson-degeneration-spin-radial-20261028/receipt.json` and
+`Verification/JorgensonDegenerationSpinRadialAudit.lean`.
+
+The global spin structure, closed/self-adjoint realization, Fourier completeness and model
+spin heat kernel remain open; the above is a genuine local differential-expression and
+quadratic-form result, not a claimed spectral or heat-kernel completion.
