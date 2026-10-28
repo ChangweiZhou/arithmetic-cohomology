@@ -109,7 +109,7 @@ theorem actualRRGreenHaarChi_finite_riemannRoch (d : Prime →₀ ℤ) :
 
 variable (σ : K →+* ℂ) (hGI : GeometricallyIrreducible (genericFibreMap (C.toProjectiveFlatRelativeCurve)))
 
-include eOmega hcanonical hGI in
+include eOmega hcanonical σ hGI in
 /-- Actual divisor-family RR endpoint in the source-connected draft.
 The whole selected dependency closure and this theorem remain unvalidated.
 The actual weighted Haar scaling removes only the infinite defect; the finite
