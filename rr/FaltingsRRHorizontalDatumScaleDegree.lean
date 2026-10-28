@@ -24,10 +24,10 @@ local instance : Algebra.IsSeparable K (primeHorizontalGenericField C E) := prim
 /-- No new coordinate: only multiply the already computed coefficient. -/
 def actualRRDatumExpScale (σ : K →+* ℂ) (a : ℝ)
     (d : ∀ q : ComplexRationalPoint C σ, (scaleDatum% ActualRRPointGreenDatum) C σ N q)
-    (q : ComplexRationalPoint C σ) : (scaleDatum% ActualRRPointGreenDatum) C σ N q where
-  coordinate := (d q).coordinate
-  coefficient := Real.exp a * (d q).coefficient
-  coefficient_pos := mul_pos (Real.exp_pos a) (d q).coefficient_pos
+    (q : ComplexRationalPoint C σ) : (scaleDatum% ActualRRPointGreenDatum) C σ N q :=
+  (scaleDatum% ActualRRPointGreenDatum.mk) ((scaleDatum% ActualRRPointGreenDatum.coordinate) (d q))
+    (Real.exp a * (scaleDatum% ActualRRPointGreenDatum.coefficient) (d q))
+    (mul_pos (Real.exp_pos a) ((scaleDatum% ActualRRPointGreenDatum.coefficient_pos) (d q)))
 
 theorem actualRRDatumRestrictionFrameNorm_expScale_log
     (σ : K →+* ℂ) (a : ℝ)
@@ -35,19 +35,23 @@ theorem actualRRDatumRestrictionFrameNorm_expScale_log
     Real.log (actualRRDatumRestrictionFrameNorm C E N hN σ (actualRRDatumExpScale C N σ a d)) =
       Real.log (actualRRDatumRestrictionFrameNorm C E N hN σ d) -
         ((originalSupportedCanonicalDetData C E N hN).rank : ℝ) * a := by
-  let c := fun j => (d (primeHorizontalOriginalPoint C E σ j)).coordinate
-  let w := fun j => (d (primeHorizontalOriginalPoint C E σ j)).coefficient
-  let hw := fun j => (d (primeHorizontalOriginalPoint C E σ j)).coefficient_pos
+  let c := fun j => (scaleDatum% ActualRRPointGreenDatum.coordinate) (d (primeHorizontalOriginalPoint C E σ j))
+  let w := fun j => (scaleDatum% ActualRRPointGreenDatum.coefficient) (d (primeHorizontalOriginalPoint C E σ j))
+  let hw := fun j => (scaleDatum% ActualRRPointGreenDatum.coefficient_pos) (d (primeHorizontalOriginalPoint C E σ j))
   let B := actualRRSupportFrameMetricMatrix C E σ N hN c w hw
   have hmat : actualRRSupportFrameMetricMatrix C E σ N hN c
       (fun j => Real.exp a * w j) (fun j => mul_pos (Real.exp_pos a) (hw j)) =
       ((Real.exp a : ℂ)⁻¹) • B := by
+    have hidx : actualRRSupportFramePointIndex C E σ N hN c (fun j => Real.exp a * w j)
+        (fun j => mul_pos (Real.exp_pos a) (hw j)) =
+        actualRRSupportFramePointIndex C E σ N hN c w hw := rfl
     ext i k
-    simp only [actualRRSupportFrameMetricMatrix_apply, Matrix.smul_apply,
-      Complex.ofReal_mul, smul_eq_mul, div_eq_mul_inv, mul_inv_rev]
+    rw [actualRRSupportFrameMetricMatrix_apply, hidx, Matrix.smul_apply, smul_eq_mul,
+      actualRRSupportFrameMetricMatrix_apply]
+    simp only [Complex.ofReal_mul, div_eq_mul_inv, mul_inv_rev]
     ring
   change Real.log ‖(actualRRSupportFrameMetricMatrix C E σ N hN c
-    (fun j => Real.exp a * w j) (fun j => mul_pos (Real.exp_pos a) (hw j))).det‖ = _
+    (fun j => Real.exp a * w j) (fun j => mul_pos (Real.exp_pos a) (hw j))).det‖ = Real.log ‖B.det‖ - _
   rw [hmat, Matrix.det_smul, norm_mul, norm_pow, norm_inv]
   simp only [Fintype.card_fin]
   have hn : ‖B.det‖ ≠ 0 := norm_ne_zero_iff.mpr
