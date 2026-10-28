@@ -1,0 +1,24 @@
+{
+ "slug": "polyakov-surface-final",
+ "date": "20261027",
+ "base": "53fad82f88ccf846c2fab248be4af2e6e0869f1a",
+ "scope": "Scalar Polyakov formula on X_sigma (L = O, unit metric) for the actual zeta determinants: log det(e^Phi A) - log det(A) = log vol_1 - log vol_0 - (1/12pi)(int Phi K0 + 1/4 int Phi Delta0 Phi); zero modes are the constants (dimension 1, connected X_sigma), the unit metric is flat, and UniformSeeley reduces to a family-uniform weighted Seeley remainder.",
+ "hypotheses": "ConnectedSpace X_sigma; UniformSeeley (family-uniform constants in the weighted Seeley expansion)",
+ "audit_command": "lake env lean Verification/JorgensonPolyakovSurfaceFinalAudit.lean",
+ "sources": {
+  "RequestProject/Jorgenson/ForwardJorgensonPolyakovSurfaceFinal.lean": "c4e0939b2aba4c870a3265c083a709f2095d2fc06b0062753c6aae83706a9185",
+  "Verification/JorgensonPolyakovSurfaceFinalAudit.lean": "213bf2adb7c9ed7c7492a2f5806a33fdbac3a5ea46adccef463c88c6993fed35"
+ },
+ "axiom_gate": {
+  "gate": "listed_axiom_receipts",
+  "expected_count": 6,
+  "observed_count": 6,
+  "missing": {},
+  "unexpected": {},
+  "violations": [],
+  "lean_errors": false,
+  "passed": true,
+  "scope": "Only declarations explicitly listed in the audit source."
+ },
+ "passed": true
+}
