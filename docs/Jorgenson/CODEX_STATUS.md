@@ -60,27 +60,64 @@ targets contain the closed unit disk. Parameters satisfy `0 < ‖τ‖ < 1/16`.
   countable (`fiberSecondCountable`). Thus, given a fixed compact Hausdorff topological surface
   with the marked charts, these are actual compact Hausdorff topological surfaces.
 
-This is **not completion of D1**. Holomorphic compatibility of the fiber atlas (`IsManifold` over ℂ),
-connectedness/genus, and a holomorphic total family extending to the nodal central fiber have not been
-proved. No grafted metric, core-geodesic theorem, or exact core-length theorem on this quotient is
-claimed. The existing local collar results still do not discharge `hwolpert` for this family.
+The topology result alone is not completion of D1. Holomorphic compatibility and the local neck
+metric/length computations are now proved below. Connectedness/genus and a holomorphic total family
+extending to the nodal central fiber remain open.
+
+## D1 analytic ingredients now checked
+
+- **`GluingAtlas.lean`** identifies the actual quotient's cross-piece coordinate transition with
+  the plumbing identification read in coordinates. It proves the restriction and disjoint-branch
+  locality tools used to establish holomorphic compatibility.
+- **`PlumbingHolomorphic.lean`** proves `fiber_isManifold`: the constructed `fiberChartedSpace`
+  is a complex smooth manifold, assuming the two marked charts belong to the fixed base curve's
+  maximal holomorphic atlas. Both branches are checked, including the actual map z ↦ τ/z;
+  holomorphic compatibility of the varying fiber is not an assumed input.
+- **`PlumbingGraft.lean`** gives explicit fixed smooth cutoffs between radii 1/4 and 1/2. Their
+  supports are disjoint for the allowed parameters. The log-polar graft is positive and smooth,
+  is exactly the hyperbolic model on an open central band containing the core, agrees with the
+  fixed metric at each end, and obeys the exact branch-reflection law.
+- **`PlumbingNeckMetric.lean`** expresses the graft on the actual complex annulus. It proves
+  positivity and real C-infinity smoothness (`neckDensity_pos`, `neckDensity_smooth`), exact
+  background/model agreement at the ends and center, and the tensor law
+  `neckDensity τ A₂ A₁ (τ/z) * |τ/z²|² = neckDensity τ A₁ A₂ z`.
+  The Jacobian is identified with the actual derivative (`swapJacobian_eq_deriv`).
+- **`PlumbingGraftCover.lean`** supplies a smaller fixed exterior, removing closed half-disks,
+  and proves that its image together with the same neck covers the **unchanged** `Plumbing.Fiber`.
+  Thus the metric can be glued where the annular coefficient already equals the fixed background;
+  no redefinition of the shared family is needed.
+- **`PlumbingCoreCircle.lean`** constructs the actual periodic core curve in the neck and in the
+  fiber. Its norm, actual derivative, and arc speed in the annular metric are proved. The exact
+  annular length is `2π * (π / (-log ‖τ‖))` (`core_annular_length`). This is an actual curve and
+  an actual integral of its metric speed, not a length function stipulated to equal the model.
+- **`ConformalAtlasMetric.lean`** generalizes the coordinate-density interface used by the repo's
+  `ComplexFibreSmoothAreaDensity` to the constructed holomorphic surfaces. It proves the actual
+  derivative cocycle/inverse identities and chart-independent tangent norms and speeds.
+- **`ConformalMetricGluing.lean`** constructs a smooth positive metric on a two-piece covering
+  atlas from local metrics and their forward overlap tensor law. The reverse law is proved from
+  the actual inverse derivative identity.
+
+D1 remains open: the generic metric gluing must still be instantiated with the fixed background
+metric on the smaller exterior and the explicit neck density. The core-geodesic theorem and
+transfer of its annular length to that global metric remain open. `hwolpert` is not yet discharged.
 
 ## Assignment endpoints still open
 
 | Milestone | Current status |
 |---|---|
-| D1: plumbing and metric hyperbolic near the node | Compact Hausdorff quotient fibers and topological atlas checked. Holomorphic compatibility, smooth positive metric grafting, exact central-collar agreement, and the core geodesic/length remain open. No global uniformization is needed for the assigned grafted-metric route. |
-| D1b: Fay Prop 2.2 | Shared nonzero-parameter fiber carrier is defined. Normalized differentials, periods and `OneNodePeriods` remain open. |
+| D1: plumbing and metric hyperbolic near the node | Compact Hausdorff complex fibers checked. Smooth positive annular graft, exact central/end agreement, and actual core annular length checked. Global metric gluing and the core-geodesic/length transfer remain open. No global uniformization is needed for the assigned grafted-metric route. |
+| D1b: Fay Prop 2.2 | Shared nonzero-parameter compact complex fiber is constructed. Normalized differentials, periods and `OneNodePeriods` remain open. |
 | D2: spinor operator | Scalar cylinder and anti-periodic mode prerequisites checked in the first milestone; spin connection and Dolbeault identification remain open. |
 | D3–D4: heat kernels and gluing | Kernel construction, uniform bounds and pointwise convergence remain open. No `UniformControl` inhabitant is supplied. |
 | D5: Jorgenson–Lundelius | Cusp geometry, continuous spectrum, relative traces and degeneration estimates remain open. No inputs of `theorem_3_11` are discharged. |
 | D6: assembly | No `OneNodeDegeneration` inhabitant is supplied. |
 
-Next D1 steps: establish holomorphic compatibility of the glued atlas from compatible fixed base
-charts, then construct the smooth grafted metric with exact agreement on a central subcollar and
-prove the core-geodesic/length statement. The complete collar density is singular at the annular
-ends, so the graft must transition to the fixed base metric there; exact agreement on the central
-subcollar is the needed property. D1b must use the same `Plumbing.Fiber` carrier.
+Next D1 steps: restrict the fixed background conformal metric to `metricExterior`, instantiate
+`glueAtlasMetric` using the exact end matches, and prove the core is geodesic in the resulting
+metric. The overlap tensor calculation splits into the first branch and second branch; the latter
+uses `neckDensity_inner` and the inverse-Jacobian identity. The global gluing must use the existing
+fiber carrier. The complete collar density is singular at the annular ends; only the central
+subcollar is kept exactly hyperbolic. D1b must use the same `Plumbing.Fiber` carrier.
 No change to the consuming theorem statement shapes is proposed at this stage.
 
 ## Verification
@@ -100,3 +137,10 @@ compiled sequentially. The audit enumerates their explicit definitions, theorems
 structure constructors and named instances. Fixed-base hypotheses and all remaining analytic
 obligations are recorded in that receipt. Generated projections/recursors are not enumerated
 separately.
+
+The analytic graft run is recorded in
+`verification/jorgenson-degeneration-analytic-graft-20261028/receipt.json`, with audit source
+`Verification/JorgensonDegenerationAnalyticGraftAudit.lean`. It freshly compiles the eight new
+modules sequentially and checks that the unchanged local dependencies still match the first two
+passing receipts. The source pin, exact commands, exits, and explicit-declaration axiom audit are
+recorded separately from the open global-metric/geodesic obligations.
