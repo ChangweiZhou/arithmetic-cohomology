@@ -456,3 +456,29 @@ All six new modules freshly compiled sequentially; 26 explicit-declaration axiom
 source gate passed. Thirteen earlier source/config-pinned dependency receipts were checked in
 `verification/jorgenson-degeneration-kernel-matching-20261028/receipt.json` and
 `Verification/JorgensonDegenerationKernelMatchingAudit.lean`.
+
+## Global family from precise fixed-normalization kernel data
+
+`PlumbingDifferentialOverlap` proves that the marked first/second local identities imply the
+covector law on **every actual quotient chart**, including the derivative factor on the reflected
+second branch. `FayFixedKernelData` states the remaining classical fixed-normalization seed and
+third-kind kernel data precisely. Every field is fixed-base data: the structure contains no
+plumbing parameter, varying differential, sewing equation, degeneration limit or contraction.
+It includes the actual fixed exterior covectors and their marked regular/principal expansions.
+An inhabitant of this structure has not been proved unconditionally.
+
+`FayPlumbingDifferentialFamily` constructs the actual varying exterior form, proves both local
+branch identities from the Neumann solution, discharges `ExteriorNeckMatch`, and constructs a
+global holomorphic differential on the **original** plumbing quotient. Its core period is exactly
+`2πi*residue`. Zero fixed-kernel periods imply exact preservation of the fixed seed's exterior
+periods. The actual global exterior coefficients have a uniform first-order error bound whose
+constants depend only on the fixed kernel and seed. Thus the varying matching law is no longer a
+hypothesis of this assembled construction; only the explicitly stated fixed-base kernel data is.
+
+The allowed fixed first/third-kind facts still need to be instantiated or explicitly cited through
+this interface. Actual global A/B homological marking, numerical genus and normalized basis
+completeness, period matrix asymptotics and `OneNodePeriods` remain open; D2-D6 remain open.
+All three modules freshly compiled sequentially, with 19 passing explicit-declaration axiom checks
+and fourteen matching source/config-pinned dependency receipts in
+`verification/jorgenson-degeneration-fixed-kernel-family-20261028/receipt.json` and
+`Verification/JorgensonDegenerationFixedKernelFamilyAudit.lean`.
