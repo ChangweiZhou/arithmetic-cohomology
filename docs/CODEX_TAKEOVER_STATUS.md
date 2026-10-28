@@ -39,8 +39,11 @@ a nonzero evaluated cofactor and the actual adjunction derivation has nonzero
 coordinate value. Its closure excludes AtlasData. The latter draft exposed
 notation/variable-generated hidden sorry terms before integration; explicit
 declarations repair the issue, with clean exported types and seven ordinary
-declaration reports. Chart existence and final transition/atlas assembly
-remain unaccepted until their full audited packet is complete.
+declaration reports. Actual chart existence, exact normalized transitions and the unconditional
+`omegaAdjDerivativeFrameAtlas` are now independently accepted in local
+`e9539cd80`: six source-bound producers and twenty-nine fully qualified
+ordinary reports, with clean dependent exported types. The packet has been
+sent for Jorgenson integration. Global scheme-sheaf gluing remains separate.
 Qualified donor caches remain subject to joint-import checks; a leaked old
 LieRing instance was removed by rebuilding its exact projective-coordinate
 predecessor.
@@ -74,3 +77,12 @@ The fetched upstream receipts certify only their bound sources.
 `21945f0e1` (local OmegaAdj scratch; integrated as Jorgenson `c084126a6`):
 actual original adjunction point nondegeneracy. This is not yet the
 unconditional derivative frame atlas or the global omegaAdj/Kaehler sheaf iso.
+
+## Arithmetic-surface scope
+
+The requested endpoint is the original arithmetic-surface setting, beyond
+the checked Weierstrass example. References above to a general Mumford or
+canonical map mean those arithmetic surfaces; arbitrary-base generalization
+is not requested. Generic-fibre algebra is used only as a necessary internal
+step. The actual atlas packet closes the chart-level Jorgenson producer, not
+the global sheaf isomorphism or the arithmetic-surface Mumford/DRR endpoints.
