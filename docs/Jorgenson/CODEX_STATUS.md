@@ -3,6 +3,22 @@
 Updated 2026-10-29. Assignment: `CODEX_ASSIGNMENT.md`. Root Lean additions are under
 `RequestProject/Jorgenson/Degeneration/`; separately owned checked cross-branch inputs are integrated unchanged.
 
+## Latest checked geometric construction: actual holomorphic spin transitions and canonical square law
+
+Independent default-limit audit PASS: six fresh owners, 24 ordinary axiom reports, recursive
+source/configuration pins unchanged. The SAME actual clutched plumbing line now has produced
+holomorphic coordinate changes. Their square is the actual canonical coordinate derivative on
+EVERY exterior/exterior, exterior/neck, neck/exterior and neck/neck overlap, and the actual original
+bundle linear change satisfies the square identity for EVERY scalar fibre coordinate. The proof
+produces both branch derivative identities and derives holomorphy from continuous nonzero square
+roots of the genuine holomorphic derivative. No varying global line, holomorphy or square-law
+compatibility premise is supplied. Inputs are only fixed normalization spin data and fixed marked
+holomorphic charts. This closes the holomorphic canonical-square TRANSITION-LAW attachment;
+a separately packaged global tensor-bundle isomorphism, the compatible intrinsic metric/global spin
+operator, parameter-family compatibility, surface heat gluing/relative traces and full original
+paper endpoints remain open. No parameter-holomorphic root on a punctured disk is asserted.
+Receipt: `verification/jorgenson-degeneration-plumbing-holomorphic-spin-20261029/receipt.json`.
+
 ## Latest checked geometric construction: clutched complex line on each actual plumbing fibre
 
 Independent default-limit audit PASS: five fresh owners, 26 ordinary axiom reports, all prior
@@ -145,12 +161,13 @@ Receipt: `verification/jorgenson-degeneration-cylinder-source-derivative-square-
   actual compatible symplectic homology marking, identification with the genuine marked Riemann
   period matrix, and the full original Fay-family endpoint remain open. These are distinct from
   the completed D1 metric/core construction.
-- **D2 cylinder spin analysis: CHECKED model; clutched compact complex line CHECKED; holomorphic/operator attachment OPEN.** Actual spin frame,
+- **D2 cylinder spin analysis: CHECKED model; clutched compact complex line and holomorphic square transition law CHECKED; metric/operator attachment OPEN.** Actual spin frame,
   connection, Dolbeault energy, complete half-mode separation, original closed radial/full-cylinder
   operators and exact domains are constructed. Fixed normalization spin data now produce a genuine
   clutched complex line on each actual compact plumbing fibre, with original exterior and neck
-  transition formulas. Global holomorphic canonical-square identification, metric/global spin
-  operator attachment and parameter-family compatibility remain open.
+  transition formulas. Their holomorphic canonical-square transition law is now CHECKED on every
+  actual overlap and scalar fibre coordinate. A separately packaged tensor-bundle square isomorphism,
+  compatible metric/global spin operator and parameter-family compatibility remain open.
 - **D3 model heat analysis: substantial checked results; full paper endpoint OPEN.** SAME original
   full-cylinder/physical spin heat kernels, all-point integral action/native heat identification,
   uniform radial Gaussian bounds including moving bounded-warp collars, actual separated-strip
