@@ -544,3 +544,12 @@ actualHorizontalResidueOpenPointEvaluation_eq_embedding proves actual point-sche
 Both4 ordinary recursive importing reports standard-only;224 exact source pins;all223 unchanged dependencies match tracked HEAD;3configs separately bound;independent default-limit compiler outputs silent (wrapper queues separately recorded). Receipt: docs/Faltings/Takeover20261028/residue-actual-point-scalar-evaluation/receipt.json.
 
 Next: Compose actual section coefficient/J and SAME-e residue comparison;native receiver and intrinsic Green gates remain open.
+
+
+## ACTUAL point-frame equals tau of SAME coefficient/J — 2026-10-29
+
+actualHorizontalResiduePointFibreCoordinate_eq_embedding proves the WHOLE actual original point-pullback/frame map is SAME tau of original rational coefficient. actualHorizontalResiduePointFibreCoordinate_div_jacobian identifies its actual point coefficient/J with the EXISTING original localJacobianResidue;actual denominator nonzero already produced. No compatibility/scalar/isometry premise.
+
+Both4 ordinary recursive importing reports standard-only;225 exact source pins;all224 unchanged dependencies match tracked HEAD;3configs separately bound;independent default-limit compiler outputs silent (wrapper queues separately recorded). Receipt: docs/Faltings/Takeover20261028/residue-actual-point-coefficient-jacobian/receipt.json.
+
+Next: Consume root SAME-e J*e(raw beta)=dt at these original support points,then exact native receiver;intrinsic Green/full original FRR gates stay open.
