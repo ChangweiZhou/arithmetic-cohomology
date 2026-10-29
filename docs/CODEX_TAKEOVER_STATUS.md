@@ -508,3 +508,12 @@ actualResidueOmegaCoordinates_symm_one_raw identifies the genuine residue omegaA
 Both4 ordinary recursive importing reports standard-only;220 exact source pins;all219 unchanged dependencies match tracked HEAD;3configs separately bound;independent default-limit compiler outputs silent (wrapper queues separately recorded). Receipt: docs/Faltings/Takeover20261028/residue-original-raw-omega-frame/receipt.json.
 
 Next: SAME-e raw generator/Jacobian application,actual original support residue pairing and native norm receiver;intrinsic normalized Green identification remains OPEN.
+
+
+## SAME native trace determinant on ORIGINAL support points — 2026-10-29
+
+actualHorizontalResidueSupportPoint constructs genuine original complex-curve points. Exact generic/arithmetic Spec triangles identify their SAME original coordinate maps. actualHorizontalResidueSupportEmbedding_bijective produces every generic embedding exactly once. actualHorizontalNativeResidueTraceScalar_support_factorization expresses SAME native c-prime as unit evaluation determinant times residue evaluation determinant on these ORIGINAL components,with complete order produced. No point-list,evaluation,rank,trace-compatibility,scalar or metric premise supplied.
+
+Both8 ordinary recursive importing reports standard-only;221 exact source pins;all220 unchanged dependencies match tracked HEAD;3configs separately bound;independent default-limit compiler outputs silent (wrapper queues separately recorded). Receipt: docs/Faltings/Takeover20261028/residue-original-support-trace/receipt.json.
+
+Next: Actual original residue-frame evaluation via accepted SAME-e J*e(raw beta)=dt and native norm/contraction receiver;intrinsic normalized Green identification remains OPEN.
