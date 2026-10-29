@@ -1,0 +1,81 @@
+[
+  {
+    "name": "build-SpinRadialKernelBounds",
+    "argv": [
+      "python3",
+      "/private/tmp/arithmetic-cohomology-lean-serial.py",
+      "--owner",
+      "jorgenson-audit",
+      "--cwd",
+      "/Users/pencilbard/.codex/worktrees/jorgenson-analytic-assist/arithmetic_cohomology",
+      "--",
+      "python3",
+      "/private/tmp/jorgenson-lean-command-timeout.py",
+      "180",
+      "lake",
+      "env",
+      "lean",
+      "-j1",
+      "-o",
+      ".lake/build/lib/lean/RequestProject/Jorgenson/Degeneration/SpinRadialKernelBounds.olean",
+      "RequestProject/Jorgenson/Degeneration/SpinRadialKernelBounds.lean"
+    ],
+    "exit_code": 0,
+    "started_at_utc": "2026-10-29T18:12:59.122526+00:00",
+    "completed_at_utc": "2026-10-29T18:13:44.596008+00:00",
+    "log_sha256": "b8fe3e63c74aa8f55d661bd60d8385d87b2798809a29dce470350ebc8f067868",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "name": "build-SpinRadialLocalizedKernel",
+    "argv": [
+      "python3",
+      "/private/tmp/arithmetic-cohomology-lean-serial.py",
+      "--owner",
+      "jorgenson-audit",
+      "--cwd",
+      "/Users/pencilbard/.codex/worktrees/jorgenson-analytic-assist/arithmetic_cohomology",
+      "--",
+      "python3",
+      "/private/tmp/jorgenson-lean-command-timeout.py",
+      "180",
+      "lake",
+      "env",
+      "lean",
+      "-j1",
+      "-o",
+      ".lake/build/lib/lean/RequestProject/Jorgenson/Degeneration/SpinRadialLocalizedKernel.olean",
+      "RequestProject/Jorgenson/Degeneration/SpinRadialLocalizedKernel.lean"
+    ],
+    "exit_code": 0,
+    "started_at_utc": "2026-10-29T18:13:44.596535+00:00",
+    "completed_at_utc": "2026-10-29T18:13:47.299259+00:00",
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "name": "audit",
+    "argv": [
+      "python3",
+      "/private/tmp/arithmetic-cohomology-lean-serial.py",
+      "--owner",
+      "jorgenson-audit",
+      "--cwd",
+      "/Users/pencilbard/.codex/worktrees/jorgenson-analytic-assist/arithmetic_cohomology",
+      "--",
+      "python3",
+      "/private/tmp/jorgenson-lean-command-timeout.py",
+      "180",
+      "lake",
+      "env",
+      "lean",
+      "-j1",
+      "Verification/JorgensonDegenerationRadialLocalizedSpinKernelAudit.lean"
+    ],
+    "exit_code": 0,
+    "started_at_utc": "2026-10-29T18:13:47.299530+00:00",
+    "completed_at_utc": "2026-10-29T18:14:05.350339+00:00",
+    "log_sha256": "814fab299797e06fddf17052bc5aea0d15b1b597d881c2c14c3f1015a3f6dad9",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+]
