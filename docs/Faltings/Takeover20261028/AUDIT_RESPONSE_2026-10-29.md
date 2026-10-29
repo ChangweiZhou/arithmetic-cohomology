@@ -77,3 +77,31 @@ with17 new Core owners. No wholesale owner migration or old-receipt acceptance o
 The required next analytic attachment is an actual full weak equation and mean-zero
 normalization, then uniqueness against the SAME accepted Green; local smooth pole and
 coordinate covariance must be tied to that function before the intrinsic final metric.
+
+
+## Actual original-native point receiver and consumer boundary
+
+The original unit-carrier mismatch is now closed by the actual canonical
+pullbackUnitIso/H0 map and its computed native determinant scalar: published
+59717aa2f retains the literal original supported-unit native DB and proves
+span{S} DB_original=DB_unitE together with the whole normalized scalar map.
+Published93807c378 computes the trace determinant DIRECTLY in those original
+supported native bases and proves the finite product and absolute norm.
+Published e817ccfdc constructs actual original native H0 point residues via
+their OWN sheaf pullback adjunction/frame/J and proves the whole generic
+evaluation square. The current checked NativePointTrace packet factors the
+SAME trace determinant into ACTUAL unit and residue point-value determinants,
+with every support component/order produced. This is algebraic actual-point
+normalization,not intrinsic Green metric covariance.
+
+Reinspection of FaltingsRRHorizontalAdjunctionProductFormula and
+FaltingsRRActualCanonicalResidueDeterminant confirms their historical scalar
+consumer still refers to the uncompiled originalAdjunctionCanonicalScalar
+and Serre-trace/sum-of-residues cluster. That route is excluded from the
+approved minimal proof. The new actual omegaAdj(E)|E trace/native/point maps
+must feed an honest original line-bundle/metric consumer rewrite;no equality
+with that old Serre scalar is asserted. SAME-global-e composition is being
+checked by the sibling against the accepted global-e environment without
+overlaying divergent full/Core owners. Intrinsic SAME-Green weak-equation,
+mean-zero,pole regularization/covariance and the final line-bundle endpoint
+remain open.

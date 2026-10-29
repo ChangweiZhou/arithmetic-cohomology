@@ -580,3 +580,12 @@ actualHorizontalResidueH0PointValue is defined through actual original H0 sectio
 Both7 ordinary recursive importing reports standard-only;228 exact source pins;all227 unchanged dependencies match tracked HEAD;3configs separately bound;independent default-limit compiler outputs silent (wrapper queues separately recorded). Receipt: docs/Faltings/Takeover20261028/residue-native-actual-point-evaluation/receipt.json.
 
 Next: Attach actual point-value determinant to SAME-e original residue comparison and original native norm receiver;intrinsic Green and final original FRR gates remain open.
+
+
+## ORIGINAL native trace factors through ACTUAL point residue maps — 2026-10-29
+
+actualHorizontalSupportedResidueTraceScalar_actual_point_factorization proves SAME actual finite trace determinant in literal original supported native bases equals determinant of ACTUAL unit point values times determinant of ACTUAL residue point/J values. Unit H0 point evaluation is constructed through canonical pullbackUnitIso/H0 and original scheme map;both whole generic point squares are proved. All components and basis ordering are produced.
+
+Both7 ordinary recursive importing reports standard-only;229 exact source pins;all228 unchanged dependencies match tracked HEAD;3configs separately bound;independent default-limit compiler outputs silent (wrapper queues separately recorded). Receipt: docs/Faltings/Takeover20261028/residue-original-native-point-trace/receipt.json.
+
+Next: SAME global-e residue identification and intrinsic Green metric/native complex-term receiver;replace stale unbuilt Serre-scalar consumer rather than assuming scalar equality,then final intrinsic line-bundle FRR.
