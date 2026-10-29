@@ -355,3 +355,12 @@ FrameTransport.actualHorizontalResidueRestriction_coordinates_transition proves 
 Both10 ordinary recursive importing reports standard-only;200 exact source pins;all199 unchanged dependency sources match tracked HEAD;3configs separately bound per environment. One existing Faltings-owned adapter extended;only2 exact existing Mathlib-only shared dependency owners added to closure,freshly checked in both environments and byte-identical b461 donor. No owner overlays;all producer/dependency logs silent/default limits. Receipt: docs/Faltings/Takeover20261028/residue-actual-pullback-covariance/receipt.json.
 
 Next: actual TRUE equation/conormal matrix and PN scalar identification,then exact coefficient/J overlap and global native H0/trace-dual descent. Minimal finite norm/product,actual Archimedean trace/residue,intrinsic metric and final original arithmetic-surface FRR remain OPEN.
+
+
+## EXACT original PN residue-frame scalar — 2026-10-29
+
+FrameTransport.actualResidueAmbientCoordinates_PN proves the actual original ambient frame transition is EXACTLY the original embedding pullback of the PN canonical cocycle. Both pullback generators are produced;no transition scalar premise. This supplies the coefficient scalar matching the already checked PN Jacobian change.
+
+Both11 ordinary recursive reports standard-only;200 exact source pins;all199 unchanged dependencies match tracked HEAD;3configs separately bound. One Faltings-owned adapter extended;silent independent default-limit builds. The2 unchanged shared unit dependencies are qualified by prior residue-actual-pullback-covariance receipt. Receipt: docs/Faltings/Takeover20261028/residue-pn-frame-covariance/receipt.json.
+
+Next: exact coefficient/J Cartier and PN independence;TRUE equation/conormal matrix comparison;global native H0/trace-dual lattice descent. Minimal finite norm/product,actual Archimedean comparison,intrinsic metric and final original arithmetic-surface FRR remain OPEN.

@@ -741,4 +741,81 @@ theorem actualHorizontalResidueRestriction_coordinates_transition
     (actualHorizontalResidueCoordinates C E j) W hi hj = _ at h
   rw [h]
 
+section ResiduePullbackChart
+variable {S₂ T₂ : Scheme.{0}} (p₂ : S₂ ⟶ T₂) {ι₂ : Type}
+    {V₂ : ι₂ → T₂.Opens} (g₂ : ChartCocycle V₂)
+
+private def residuePullbackChartFullGenerator (a : ι₂) :=
+  residuePullbackLineGeneratorTyped   p₂ (chartModule V₂ g₂) (V₂ a)
+    (chartRestrictIso g₂ a) ((chartSections g₂ a (le_refl (V₂ a))).symm 1)
+    (residueChartRestrictGenerator g₂ a)
+
+/-- Pullback of the original chart generator, on every ambient refinement,
+has coordinate one in the fixed actual pullback frame. -/
+private theorem residuePullbackChartGenerator (a : ι₂) {V : T₂.Opens}
+    (ha : V ≤ V₂ a) :
+    (lineCoordinatesOfRestrictionIso
+        (pullbackLocalFrame p₂ (chartModule V₂ g₂) (V₂ a) (chartRestrictIso g₂ a))).e
+      (p₂ ⁻¹ᵁ V) (p₂.preimage_mono ha)
+      (residuePullbackSection p₂ (chartModule V₂ g₂) V ((chartSections g₂ a ha).symm 1)) = 1 := by
+  let s := (chartSections g₂ a le_rfl).symm (1 : Γ(T₂, V₂ a))
+  have hres : (chartModule V₂ g₂).presheaf.map (homOfLE ha).op s =
+      (chartSections g₂ a ha).symm 1 := by
+    apply (chartSections g₂ a ha).injective
+    change chartSections g₂ a ha (chartRes ha s) = _
+    rw [chartSections_res g₂ a le_rfl ha s,LinearEquiv.apply_symm_apply]
+    simp only [LinearEquiv.apply_symm_apply,map_one]
+  have hgen := residuePullbackGeneratorRestrict    
+    p₂ (chartModule V₂ g₂)
+    (lineCoordinatesOfRestrictionIso
+      (pullbackLocalFrame p₂ (chartModule V₂ g₂) (V₂ a) (chartRestrictIso g₂ a)))
+    s (residuePullbackChartFullGenerator   p₂ g₂ a) ha
+  rw [hres] at hgen
+  exact hgen
+
+/-- Actual pullback-coordinate transition on an ambient common subopen.
+No transition datum is supplied: it is the original chart coefficient. -/
+private theorem residuePullbackChartTransition (a b : ι₂) {V : T₂.Opens}
+    (ha : V ≤ V₂ a) (hb : V ≤ V₂ b) :
+    lineTransition
+        (lineCoordinatesOfRestrictionIso
+          (pullbackLocalFrame p₂ (chartModule V₂ g₂) (V₂ a) (chartRestrictIso g₂ a)))
+        (lineCoordinatesOfRestrictionIso
+          (pullbackLocalFrame p₂ (chartModule V₂ g₂) (V₂ b) (chartRestrictIso g₂ b)))
+        (p₂ ⁻¹ᵁ V) (p₂.preimage_mono ha) (p₂.preimage_mono hb) =
+      p₂.app V (chartSections g₂ a ha ((chartSections g₂ b hb).symm 1)) := by
+  have hresult := residuePullbackTransitionOfGenerators  
+      
+    p₂ (chartModule V₂ g₂)
+    (lineCoordinatesOfRestrictionIso
+      (pullbackLocalFrame p₂ (chartModule V₂ g₂) (V₂ a) (chartRestrictIso g₂ a)))
+    (lineCoordinatesOfRestrictionIso
+      (pullbackLocalFrame p₂ (chartModule V₂ g₂) (V₂ b) (chartRestrictIso g₂ b))) ha hb
+    (chartSections g₂ a ha) (chartSections g₂ b hb)
+    (residuePullbackChartGenerator    p₂ g₂ a ha)
+    (residuePullbackChartGenerator    p₂ g₂ b hb)
+  exact hresult
+
+
+end ResiduePullbackChart
+
+/-- SAME original ambient canonical coordinate has EXACT PN cocycle on
+an actual original embedding preimage. Both pullback units are produced. -/
+theorem actualResidueAmbientCoordinates_PN (i j : actualResidueFrameIndex C)
+    (V : (ArithCoh.Projective.space (NumberField.RingOfIntegers K) C.dimension).Opens)
+    (hi : C.embedding ⁻¹ᵁ V ≤ actualResidueFrameOpen C E i)
+    (hj : C.embedding ⁻¹ᵁ V ≤ actualResidueFrameOpen C E j)
+    (ha : V ≤ ArithCoh.Projective.standardOpen (NumberField.RingOfIntegers K) C.dimension i.2.1)
+    (hb : V ≤ ArithCoh.Projective.standardOpen (NumberField.RingOfIntegers K) C.dimension j.2.1) :
+    lineTransition (actualResidueAmbientCoordinates C E i) (actualResidueAmbientCoordinates C E j)
+      (C.embedding ⁻¹ᵁ V) hi hj =
+      C.embedding.app V (resO (le_inf ha hb)
+        ((ArithCoh.Projective.coordinatePowerCocycle (NumberField.RingOfIntegers K) C.dimension
+          (-((C.dimension : ℤ)+1))).transition i.2.1 j.2.1)) := by
+  have h := residuePullbackChartTransition C.embedding
+    (ArithCoh.Projective.coordinatePowerCocycle (NumberField.RingOfIntegers K) C.dimension
+      (-((C.dimension : ℤ)+1))) i.2.1 j.2.1 ha hb
+  rw [chartSections_transition _ i.2.1 j.2.1 (le_inf ha hb),LinearEquiv.apply_symm_apply,mul_one] at h
+  exact h
+
 end ArithCoh.Faltings.RiemannRochConstruction.FrameTransport
