@@ -1164,3 +1164,30 @@ reports passed; the source gate and all 34 prior source/config-pinned dependency
 receipts also passed. Receipt:
 `verification/jorgenson-degeneration-spin-cylinder-attachment-20261028/receipt.json`. These
 are model-cylinder statements and do not close compact-surface spin/gluing.
+
+## Actual grafted cusp limit and model area (2026-10-28; checked)
+
+Four new modules address the metric-family gap identified in the hostile audit.
+The actual collar sine quotient is regularized at pinching scale zero using
+sinc, giving the punctured-disk cusp density. Along every actual plumbing
+parameter whose modulus tends to zero, the reflected cutoff eventually
+vanishes at each fixed punctured coordinate point. The original neckDensity
+therefore converges to the explicitly constructed positive grafted cusp density.
+
+The actual cusp density's logarithmic-coordinate area factor is proved, as are
+integrability and the exact tail area 2π/T. Compactness constructs a positive
+background rescaling on the fixed transition annulus; one common scale works
+for both nonnegative original branch coefficients, and the limiting density
+domination extends into the punctured half-disks. This does not assume the
+background domination that it constructs.
+
+Fresh default-limit builds of all four modules, 29 fully qualified ordinary-axiom
+reports, the source gate and all 35 prior source/config-pinned dependency
+receipts passed. Receipt:
+`verification/jorgenson-degeneration-cusp-metric-limit-20261028/receipt.json`.
+
+The full C∞ metric-family convergence, original global background-metric
+rescaling attachment and complete geometric-volume condition (2.4) remain
+open. These pointwise density/model area facts are not the full §2 family
+theorem. Symplectic marking, actual kernel PDE/initial bounds, compact
+parametrix/relative traces, cusp theory and all-genus degeneration remain open.
