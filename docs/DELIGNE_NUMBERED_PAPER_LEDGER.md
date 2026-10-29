@@ -632,3 +632,26 @@ higher-rank perfect derived determinant attachment and absolute metrics open.
 The required SAME-global-e coordinate packet a57e43375 was integrated unchanged
 on Jorgenson as96a905dcc with independent377-source/12-report validation;
 its finite moduleSpecΓ/Cartier-frame and metric gates remain separate.
+
+## Actual generic coefficient frames and DERIVED ranks — checked 2026-10-29
+
+The original section comparison now preserves the FULL coefficient-algebra
+action. `arithmeticCartierGenericFrameTransport` PRODUCES genuine generic-
+algebra-linear coefficient frames with exact coordinates on EVERY local
+section. `arithmeticCartierGenericFrameFromLocal` takes only N/hN: both local
+and generic frames are produced from original geometry. The actual local
+finite basis maps to a genuine basis of SAME canonical generic algebra;
+local/generic algebra rank and coefficient-section rank are DERIVED.
+No frame-linearity,rank equality or determinant comparison is supplied.
+
+Receipt `verification/codex-deligne-arithmetic-cartier-norm-frame-basechange-20261029`
+binds20 standard-only ordinary/type reports,all16 public types,and322 exact
+owners (1fresh,321retained). New defaults;inherited options unchanged;
+no transported module action or optional-index exclusion. Whole native-H0
+and multiplication squares remain checked against SAME original carriers.
+
+Next exact arrow: determinant-basis and tensor-frame transport,comparison of
+local norm with SAME canonical generic norm map,then global lattice descent.
+Produced frames/ranks do not by themselves prove those. FULL Deligne paper
+ACTIVE;independent Mumford12,full graded cube/coherence,higher-rank perfect
+derived determinant attachment and absolute metrics remain explicit gates.

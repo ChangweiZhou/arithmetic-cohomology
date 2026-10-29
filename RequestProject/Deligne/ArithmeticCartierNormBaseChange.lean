@@ -33,6 +33,49 @@ private theorem sectionFieldCancellation_tmul (x : F) (r : S) (b : B) (p : P) :
     TensorProduct.AlgebraTensorModule.cancelBaseChange_tmul,
     algebraModuleBaseChange_symm_tmul]
 
+private theorem sectionFieldCancellation_unit_coefficient (x : F) (b : B) (p : P) :
+    (x ⊗ₜ[R] b) ⊗ₜ[B] p = (x ⊗ₜ[R] (1 : B)) ⊗ₜ[B] (b • p) := by
+  apply (algebraModuleBaseChange (R := R) (S := F) (B := B) (P := P)).injective
+  simp only [algebraModuleBaseChange_tmul,one_smul]
+
+private theorem sectionFieldCancellation_smul_pure
+    (x y : F) (r s : S) (b c : B) (p : P) :
+    sectionFieldCancellation (P := P)
+      ((x*y) ⊗ₜ[S] ((r ⊗ₜ[R] b) • ((s ⊗ₜ[R] c) ⊗ₜ[B] p))) =
+    (Algebra.TensorProduct.cancelBaseChange R S F F B).toLinearEquiv
+      (x ⊗ₜ[S] (r ⊗ₜ[R] b)) •
+      sectionFieldCancellation (y ⊗ₜ[S] ((s ⊗ₜ[R] c) ⊗ₜ[B] p)) := by
+  have hc : (Algebra.TensorProduct.cancelBaseChange R S F F B).toLinearEquiv
+      (x ⊗ₜ[S] (r ⊗ₜ[R] b)) = (r • x) ⊗ₜ[R] b := rfl
+  have hf : (r*s) • (x*y) = (r • x)*(s • y) := by
+    simp only [Algebra.smul_def,map_mul]
+    ring
+  simp only [hc,TensorProduct.smul_tmul',smul_eq_mul,
+    Algebra.TensorProduct.tmul_mul_tmul,sectionFieldCancellation_tmul,mul_one]
+  conv_rhs => rw [sectionFieldCancellation_unit_coefficient,smul_smul]
+  rw [hf]
+
+private theorem sectionFieldCancellation_smul
+    (x y : F) (a : S ⊗[R] B) (n : (S ⊗[R] B) ⊗[B] P) :
+    sectionFieldCancellation (P := P) ((x*y) ⊗ₜ[S] (a • n)) =
+    (Algebra.TensorProduct.cancelBaseChange R S F F B).toLinearEquiv
+      (x ⊗ₜ[S] a) • sectionFieldCancellation (y ⊗ₜ[S] n) := by
+  induction a using TensorProduct.induction_on with
+  | zero => simp only [zero_smul,TensorProduct.tmul_zero,LinearEquiv.map_zero]
+  | add a a' ha ha' =>
+    simp only [add_smul,TensorProduct.tmul_add,LinearEquiv.map_add,ha,ha']
+  | tmul r b =>
+    induction n using TensorProduct.induction_on with
+    | zero => simp only [smul_zero,TensorProduct.tmul_zero,LinearEquiv.map_zero]
+    | add n n' hn hn' =>
+      simp only [smul_add,TensorProduct.tmul_add,LinearEquiv.map_add,hn,hn']
+    | tmul a p =>
+      induction a using TensorProduct.induction_on with
+      | zero => simp only [TensorProduct.zero_tmul,smul_zero,TensorProduct.tmul_zero,LinearEquiv.map_zero]
+      | add a a' ha ha' =>
+        simp only [TensorProduct.add_tmul,smul_add,TensorProduct.tmul_add,LinearEquiv.map_add,ha,ha']
+      | tmul s c => exact sectionFieldCancellation_smul_pure x y r s b c p
+
 variable {Q T : Type*}
   [AddCommGroup Q] [Module B Q] [Module R Q] [IsScalarTower R B Q]
   [AddCommGroup T] [Module B T] [Module R T] [IsScalarTower R B T]
@@ -113,6 +156,63 @@ private theorem sectionComparison_ext
     | zero => simp only [map_zero,TensorProduct.tmul_zero]
     | add a b ha hb => simp only [map_add,TensorProduct.tmul_add,ha,hb]
     | tmul r h => exact hgen x r h
+
+section FrameTransport
+variable {S F A B P Q : Type*} [CommRing S] [CommRing F] [Algebra S F]
+  [CommRing A] [Algebra S A] [CommRing B] [Algebra F B]
+  [AddCommGroup P] [Module A P] [Module S P] [IsScalarTower S A P]
+  [AddCommGroup Q] [Module F Q]
+  (φ : F ⊗[S] A ≃ₐ[F] B) (Φ : F ⊗[S] P ≃ₗ[F] Q)
+
+private def extendedFrameLinear (e : P ≃ₗ[A] A) : Q ≃ₗ[F] B :=
+  Φ.symm.trans ((LinearEquiv.baseChange S F _ _ (e.restrictScalars S)).trans φ.toLinearEquiv)
+
+private theorem extendedFrameLinear_tmul (e : P ≃ₗ[A] A) (x : F) (p : P) :
+    extendedFrameLinear φ Φ e (Φ (x ⊗ₜ[S] p)) = φ (x ⊗ₜ[S] e p) := by
+  simp only [extendedFrameLinear,LinearEquiv.trans_apply,LinearEquiv.symm_apply_apply,
+    LinearEquiv.baseChange_tmul,LinearEquiv.restrictScalars_apply]
+  rfl
+
+variable [Module B Q]
+
+private theorem extendedFrameLinear_smul
+    (hscale : ∀ x y a p, Φ ((x*y) ⊗ₜ[S] (a • p)) = φ (x ⊗ₜ[S] a) • Φ (y ⊗ₜ[S] p))
+    (e : P ≃ₗ[A] A) (b : B) (q : Q) :
+    extendedFrameLinear φ Φ e (b • q) = b • extendedFrameLinear φ Φ e q := by
+  obtain ⟨a,rfl⟩ := φ.surjective b
+  obtain ⟨z,rfl⟩ := Φ.surjective q
+  induction a using TensorProduct.induction_on with
+  | zero => simp only [map_zero,zero_smul]
+  | add a a' ha ha' => simp only [map_add,add_smul,ha,ha']
+  | tmul x a =>
+    induction z using TensorProduct.induction_on with
+    | zero => simp only [map_zero,smul_zero]
+    | add z z' hz hz' => simp only [map_add,smul_add,hz,hz']
+    | tmul y p =>
+      calc
+        _ = extendedFrameLinear φ Φ e (Φ ((x*y) ⊗ₜ[S] (a • p))) :=
+          congrArg (extendedFrameLinear φ Φ e) (hscale x y a p).symm
+        _ = φ ((x*y) ⊗ₜ[S] e (a • p)) := extendedFrameLinear_tmul φ Φ e _ _
+        _ = φ ((x*y) ⊗ₜ[S] (a * e p)) := by rw [map_smul,smul_eq_mul]
+        _ = φ ((x ⊗ₜ[S] a) * (y ⊗ₜ[S] e p)) := by
+          rw [Algebra.TensorProduct.tmul_mul_tmul]
+        _ = φ (x ⊗ₜ[S] a) * φ (y ⊗ₜ[S] e p) := map_mul φ _ _
+        _ = φ (x ⊗ₜ[S] a) * extendedFrameLinear φ Φ e (Φ (y ⊗ₜ[S] p)) := by
+          rw [extendedFrameLinear_tmul]
+        _ = _ := (smul_eq_mul _ _).symm
+
+private def extendedFrame
+    (hscale : ∀ x y a p, Φ ((x*y) ⊗ₜ[S] (a • p)) = φ (x ⊗ₜ[S] a) • Φ (y ⊗ₜ[S] p))
+    (e : P ≃ₗ[A] A) : Q ≃ₗ[B] B where
+  __ := (extendedFrameLinear φ Φ e).toAddEquiv
+  map_smul' b q := extendedFrameLinear_smul φ Φ hscale e b q
+
+private theorem extendedFrame_tmul
+    (hscale : ∀ x y a p, Φ ((x*y) ⊗ₜ[S] (a • p)) = φ (x ⊗ₜ[S] a) • Φ (y ⊗ₜ[S] p))
+    (e : P ≃ₗ[A] A) (x : F) (p : P) :
+    extendedFrame φ Φ hscale e (Φ (x ⊗ₜ[S] p)) = φ (x ⊗ₜ[S] e p) :=
+  extendedFrameLinear_tmul φ Φ e x p
+end FrameTransport
 
 variable {K : Type} [Field K] [NumberField K]
   (C : LCIProjectiveFlatRelativeCurve K) (E : RelEffCartierDivisor C.f)
@@ -300,5 +400,74 @@ theorem arithmeticCartierGenericSectionCancellation_multiplication
     (Q := RestrictScalars (𝓞 K) Γ(E.D, ⊤) Γ((Scheme.Modules.pullback E.ι).obj M, ⊤))
     (T := RestrictScalars (𝓞 K) Γ(E.D, ⊤) Γ((Scheme.Modules.pullback E.ι).obj (sheafTensor L M), ⊤))
     (arithmeticCartierTensorSections C.toProjectiveFlatRelativeCurve E L M hL hM) x y n m
+
+/-- The produced field section comparison preserves the ACTUAL coefficient
+algebra action, through the SAME canonical algebra cancellation. -/
+theorem arithmeticCartierGenericSectionCancellation_smul (N : C.X.Modules)
+    (x y : K) (a : arithmeticCartierLocalAlgebra C E v)
+    (n : arithmeticCartierLocalSections C E v N) :
+    arithmeticCartierGenericSectionCancellation C E v N
+      ((x*y) ⊗ₜ[arithmeticCartierLocalBase v] (a • n)) =
+    (arithmeticCartierGenericAlgebraCancellation C E v).toLinearEquiv
+      (x ⊗ₜ[arithmeticCartierLocalBase v] a) •
+      arithmeticCartierGenericSectionCancellation C E v N (y ⊗ₜ[arithmeticCartierLocalBase v] n) := by
+  exact sectionFieldCancellation_smul
+    (R := 𝓞 K) (S := arithmeticCartierLocalBase v) (F := K) (B := Γ(E.D, ⊤))
+    (P := RestrictScalars (𝓞 K) Γ(E.D, ⊤) Γ((Scheme.Modules.pullback E.ι).obj N, ⊤))
+    x y a n
+
+/-- Genuine generic coefficient frame obtained from ANY actual local frame.
+Its B_generic-linearity is derived from the PRODUCED coefficient-action square. -/
+def arithmeticCartierGenericFrameTransport (N : C.X.Modules)
+    (e : arithmeticCartierLocalSections C E v N ≃ₗ[arithmeticCartierLocalAlgebra C E v]
+      arithmeticCartierLocalAlgebra C E v) :=
+  extendedFrame (arithmeticCartierGenericAlgebraCancellation C E v)
+    (arithmeticCartierGenericSectionCancellation C E v N)
+    (arithmeticCartierGenericSectionCancellation_smul C E v N) e
+
+/-- Exact coordinate square for EVERY local section under that genuine frame. -/
+theorem arithmeticCartierGenericFrameTransport_tmul (N : C.X.Modules)
+    (e : arithmeticCartierLocalSections C E v N ≃ₗ[arithmeticCartierLocalAlgebra C E v]
+      arithmeticCartierLocalAlgebra C E v) (x : K) (n : arithmeticCartierLocalSections C E v N) :
+    arithmeticCartierGenericFrameTransport C E v N e
+      (arithmeticCartierGenericSectionCancellation C E v N (x ⊗ₜ[arithmeticCartierLocalBase v] n)) =
+    arithmeticCartierGenericAlgebraCancellation C E v (x ⊗ₜ[arithmeticCartierLocalBase v] e n) := by
+  exact extendedFrame_tmul (arithmeticCartierGenericAlgebraCancellation C E v)
+    (arithmeticCartierGenericSectionCancellation C E v N)
+    (arithmeticCartierGenericSectionCancellation_smul C E v N) e x n
+
+/-- Original line geometry produces the local frame,then its genuine generic
+frame; neither an original nor a generic frame is an input. -/
+def arithmeticCartierGenericFrameFromLocal (N : C.X.Modules) (hN : LocallyRankOne N) :=
+  arithmeticCartierGenericFrameTransport C E v N (arithmeticCartierLocalFrame C E v N hN)
+
+/-- Actual geometry-produced generic frame on every original local section. -/
+theorem arithmeticCartierGenericFrameFromLocal_tmul (N : C.X.Modules) (hN : LocallyRankOne N)
+    (x : K) (n : arithmeticCartierLocalSections C E v N) :
+    arithmeticCartierGenericFrameFromLocal C E v N hN
+      (arithmeticCartierGenericSectionCancellation C E v N (x ⊗ₜ[arithmeticCartierLocalBase v] n)) =
+    arithmeticCartierGenericAlgebraCancellation C E v
+      (x ⊗ₜ[arithmeticCartierLocalBase v] arithmeticCartierLocalFrame C E v N hN n) :=
+  arithmeticCartierGenericFrameTransport_tmul C E v N (arithmeticCartierLocalFrame C E v N hN) x n
+
+/-- The ORIGINAL local finite basis gives a genuine basis of the SAME
+canonical generic algebra under its produced algebra cancellation. -/
+def arithmeticCartierGenericBasisFromLocal :
+    Module.Basis (Fin (Module.finrank (arithmeticCartierLocalBase v) (arithmeticCartierLocalAlgebra C E v)))
+      K (arithmeticCartierGenericAlgebra C E) :=
+  ((arithmeticCartierLocalBasis C E v).baseChange K).map
+    (arithmeticCartierGenericAlgebraCancellation C E v).toLinearEquiv
+
+/-- Exact rank compatibility is PRODUCED,not assumed or read from a model. -/
+theorem arithmeticCartierGenericRank_eq_local :
+    Module.finrank K (arithmeticCartierGenericAlgebra C E) =
+      Module.finrank (arithmeticCartierLocalBase v) (arithmeticCartierLocalAlgebra C E v) := by
+  rw [Module.finrank_eq_card_basis (arithmeticCartierGenericBasisFromLocal C E v),Fintype.card_fin]
+
+/-- The genuine coefficient frame derives the original generic section rank. -/
+theorem arithmeticCartierGenericSections_rank (v : IsDedekindDomain.HeightOneSpectrum (𝓞 K)) (N : C.X.Modules) (hN : LocallyRankOne N) :
+    Module.finrank K (arithmeticCartierGenericSections C E N) =
+      Module.finrank K (arithmeticCartierGenericAlgebra C E) :=
+  (arithmeticCartierGenericFrameFromLocal C E v N hN).restrictScalars K |>.finrank_eq
 
 end ArithCoh.Deligne
