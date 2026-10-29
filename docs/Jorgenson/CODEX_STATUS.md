@@ -1361,3 +1361,20 @@ is used explicitly; this is not merely coordinate-density equality.
 Receipt: `verification/jorgenson-degeneration-surface-area-overlap-20261028/receipt.json`.
 A globally assembled measure with its local restriction and cusp/normalization
 identifications is still required before the complete area comparison (2.4).
+
+## Constructed unique global native area (2026-10-28)
+
+`AtlasMetric.area` is now an actual measure on the original nonempty
+second-countable surface. Its countable chart sequence is constructed from
+the SAME original atlas cover, using the Lindelof property; no chart sequence
+or area measure is supplied as an input. Disjointized chart pieces assemble
+the native local surface measures. `area_apply` proves the original local
+restriction law on every measurable chart subset. `area_unique` shows this
+law uniquely determines the global measure, and `areaFromCover_eq_area`
+proves independence of the chosen countable subcover and ordering.
+
+Receipt: `verification/jorgenson-degeneration-global-native-area-20261028/receipt.json`.
+Attaching the constructed measure to the actual plumbing and cusp-limit
+metrics, and proving full paper area comparison (2.4), remain open. The full
+Fay marking, model kernels, compact/cusp relative spectral theory and all-genus
+degeneration endpoints remain open as before.
