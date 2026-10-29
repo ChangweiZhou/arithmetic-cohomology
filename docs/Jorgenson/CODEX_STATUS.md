@@ -1459,3 +1459,16 @@ Receipt: `verification/jorgenson-degeneration-cusp-lifted-charts-20261028/receip
 The lifted atlas's transition/groupoid and tensor compatibility assembly,
 then global cusp metric and native area attachment, remain required before
 claiming the full area comparison (2.4) or any later degeneration endpoint.
+
+## Actual covering holomorphic cusp atlas (2026-10-29)
+
+`cuspMetricChart` assembles the original exterior and both cusp charts on the
+actual punctured normalization. `cuspMetricChart_holomorphic` proves all its
+transitions belong to the original complex groupoid, using the proved
+original-chart restriction identities. `cuspMetricChart_cover` proves the
+atlas covers every actual point, from the original metric cover and original
+cusp inclusion cover. These are constructed atlas data, not supplied inputs.
+
+Receipt: `verification/jorgenson-degeneration-cusp-atlas-20261029/receipt.json`.
+Global metric tensor assembly on this atlas and the full paper area comparison
+remain open. D1 is not marked complete; D3/D4 endpoints remain open.
