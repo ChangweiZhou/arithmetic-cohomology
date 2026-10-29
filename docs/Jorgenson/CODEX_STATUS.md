@@ -1428,3 +1428,19 @@ Receipt: `verification/jorgenson-degeneration-punctured-normalization-20261028/r
 Global cusp metric gluing on this actual cover, its native area attachment,
 and the complete paper comparison (2.4) remain open, together with the
 remaining full degeneration endpoints.
+
+## Exact original cusp/exterior metric matches (2026-10-28)
+
+The actual first and second cusp inclusion images in the punctured
+normalization are proved disjoint. On each actual cusp/exterior overlap,
+the constructed grafted cusp density is exactly the original background
+weight, using the original exterior's proved coordinate norm bound.
+`firstCusp_original_tensor_match` and `secondCusp_original_tensor_match`
+combine this identity with the SAME original AtlasMetric derivative/tensor
+transition law. Thus both original-base-atlas cross-metric identities are
+proved, not assumed.
+
+Receipt: `verification/jorgenson-degeneration-cusp-exterior-match-20261028/receipt.json`.
+Transfer to the actual lifted punctured-normalization atlas and global metric
+gluing remain required, followed by native global area attachment and full
+comparison (2.4). No global limit-metric endpoint is claimed yet.
