@@ -6,12 +6,20 @@ SHA-256 `4d5994f70df575f0b87a0a04cc2d96c7d07e45d84e04a669f755dff925c9c9b4`.
 
 **Legend.**
 
-- **Proved**: compiled, and the axiom audit shows only `propext`, `Classical.choice` and
-  `Quot.sound`.
+- **Proved**: the referenced declaration is compiled and audited with ordinary axioms.
+  This label alone does not prove that a conditional/interface statement is the full printed theorem;
+  actual geometric carriers, hypotheses, canonical maps and metrics must also be identified.
 - **Proved (input)**: proved from an explicitly named input, which is listed.
 - **Open**: not yet formalized.
 
 The paper's own proofs cite external results; those appear under "Cited inputs".
+
+**Source-fidelity gates:** see [the hostile-audit response](HOSTILE_AUDIT_RESPONSE_20261028.md).
+In particular D1b still lacks the actual symplectic marking; the cylinder is an infinite
+model, not the compact-surface heat trace; grafted metrics are not uniformizing metrics;
+and the complex-fibre omegaAdj–Kähler isomorphism is not integral derived duality.
+Independent Mumford, intrinsic pairing descent, actual Quillen metrics and all remaining
+printed-paper hypotheses remain open until their own geometric producers are checked.
 
 ## Section 0–1: Quillen metrics and the Mumford isomorphism
 

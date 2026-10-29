@@ -1,0 +1,26 @@
+import RequestProject.Jorgenson.Degeneration.SpinCylinderPhysicalAction
+import RequestProject.Jorgenson.Degeneration.SpinCylinderPhysicalSelfAdjoint
+import RequestProject.Jorgenson.Degeneration.SpinCylinderSectionSquare
+import RequestProject.Jorgenson.Degeneration.SpinFermiConnection
+
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.normalizePhysicalDomain
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.denormalizeCylinderDomain
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.physicalCylinderLaplacian_normalize
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.physicalCylinderLaplacian_denseDomain
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.physicalCylinderLaplacian_formalAdjoint
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.physicalCylinderLaplacian_nonnegative
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.physical_adjoint_normalized_domain
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.physical_adjoint_mem_domain
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.physical_adjoint_apply
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.physicalCylinderLaplacian_isSelfAdjoint
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.physicalCylinderLaplacian_isClosed
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.coverSpinPair_periodic
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.spinPairCoefficient
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.spinPairCoefficient_coe
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.spinPairCovector
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.spinPairCovector_square
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.coordinateCovector_norm
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.spinPairCovector_metric
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.logHalfFrame_differential
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.logCoefficient_metric
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.angular_connection_fermi

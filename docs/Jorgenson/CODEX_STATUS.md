@@ -1127,3 +1127,40 @@ Physical-operator adjoint/energy transfer and global tensor-square section
 attachment remain separate, so D2 is not declared complete here. D1b's full
 marked-family statement and D3–D6 remain active. The full Deligne paper and
 arithmetic-surface Faltings–Riemann–Roch remain mandatory final deliverables.
+
+## Hostile source-fidelity audits: corrective acceptance gates (2026-10-28)
+
+The user requested remediation of both supplied audits, excluding IUT and Muse.
+See `HOSTILE_AUDIT_RESPONSE_20261028.md` for source evidence, dispositions, owners
+and concrete acceptance gates. `PAPER_STATUS.md` now distinguishes kernel/axiom
+integrity from full printed-theorem adequacy.
+
+Confirmed Jorgenson gaps: `FixedBPeriodData` does not impose a symplectic marking;
+`OneNodePeriods` supplies integral-matrix asymptotics rather than an unconditional
+marked Riemann period matrix. D1b remains open. The infinite cylinder operator
+is a model only; no ordinary infinite-cylinder heat trace is accepted for a
+compact determinant. The grafted length theorem is only for the grafted metric.
+The primary text nevertheless permits metrics hyperbolic near nodes (Thms
+3.11–3.12), and explicitly uses the infinite cylinder in §4. Global uniformization
+is therefore not a prerequisite simply by virtue of those two facts. The full
+§2 family conditions, notably C∞/exterior compatibility and bound (2.4), still
+require their own concrete producers. Any uniformizing-metric consumer remains
+separately gated.
+
+The complex-fibre omegaAdj–Kähler result is not integral derived duality or an
+isometry. Independent Mumford, actual derived RΓ attachment, intrinsic pairing
+descent, genuine same-map Quillen/Serre/anomaly data and active Faltings residue
+lattice/metric closure retain explicit owners and open acceptance gates. The
+full Deligne paper is retained; unrelated standalone arithmetic DRR extensions
+are not silently restored.
+
+In response to the actual spin attachment concern, the new physical-action and
+adjoint proofs establish dense domain, exact unitary action, nonnegative
+physical energy and closed self-adjointness. The new section-square proof
+descends products of actual spin covering sections to genuine coordinate
+covectors and matches their original tensor-square map and frame metric.
+All three fresh default-limit producers and 21 fully qualified ordinary-axiom
+reports passed; the source gate and all 34 prior source/config-pinned dependency
+receipts also passed. Receipt:
+`verification/jorgenson-degeneration-spin-cylinder-attachment-20261028/receipt.json`. These
+are model-cylinder statements and do not close compact-surface spin/gluing.
