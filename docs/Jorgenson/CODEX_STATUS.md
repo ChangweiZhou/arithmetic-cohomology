@@ -1690,3 +1690,16 @@ this to the SAME actual Schur operators on ALL radial L² inputs. Contractivity
 and the already produced strong initial value yield explicit time-difference
 control and positive-time strong continuity. The full integral-operator strong
 original heat PDE and geometric degeneration bounds remain open.
+
+### 2026-10-29 — ALL L² Gaussian outputs in the SAME original domain
+
+Four fresh default-limit builds and all 24 requested ordinary axiom reports pass
+in `verification/jorgenson-degeneration-radial-gaussian-full-domain-20261029/receipt.json`.
+The actual Schur Gaussian integral maps EVERY radial L² input into the SAME
+original free radial Laplacian domain, with action minus the genuine literal
+second-jet kernel operator. This uses produced continuous L¹ profiles, existing
+shared Schur theory, actual twice integration by parts on original compact tests,
+and closure of the original graph with original test density. An earlier failed
+profile draft triggered a compiler panic after malformed integral elaboration;
+it was rejected, repaired, and the fresh accepted logs are panic-free. The full
+integral-operator strong time PDE and geometric degeneration bounds remain open.
