@@ -708,3 +708,10 @@ Next:Actual inverse-Cartier point pairing=1,canonical tensor/SAME-e metric ident
 actualHorizontalCartierPointTensorEvaluation_raw now proves SAME original Cartier generator and inverse unit pair to1 under the actual point tensor and evaluation maps. No supplied pairing value,isometry or metric.233 source/config pins,both4ordinary reports/all4actual types,5default producers per environment;two exact benign inherited helper warnings retained. Receipt:docs/Faltings/Takeover20261028/residue-cartier-point-evaluation/receipt.json.
 
 Next:actual canonical tensor/SAME-e metric identification then native complex determinant and intrinsic arithmetic-surface RR. Accepted Green construction remains CLOSED.
+
+
+## Canonical inverse-Cartier sheaf dual map —2026-10-29
+
+actualCartierInverseDualIso now identifies the actual inverse ideal line with the actual sheaf dual through SAME evaluation on EVERY original open. actualCartierInverseDualIso_generator sends the original inverse unit to EXACT canonical dualFrame,scalar1. No arbitrary isomorphism,isometry or frame scalar.243source/configpins,both7ordinary/all7actual types,9fresh default producer checks per environment;unchanged benign ModuleLocalHomSheaf diagnostics retained. Exact Root-qualified AnthropicModuleFrames source/artifact reused,not recompiled. Receipt:docs/Faltings/Takeover20261028/cartier-inverse-dual/receipt.json.
+
+Next:canonical actual omegaAdj/Cartier point tensor metric then native complex determinant and intrinsic arithmetic-surface RR. Green construction remains CLOSED.
