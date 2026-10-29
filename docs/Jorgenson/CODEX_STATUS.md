@@ -3,6 +3,18 @@
 Updated 2026-10-29. Assignment: `CODEX_ASSIGNMENT.md`. Root Lean additions are under
 `RequestProject/Jorgenson/Degeneration/`; separately owned checked cross-branch inputs are integrated unchanged.
 
+## Latest checked model input: uniform localized derivative energy
+
+Independent default-limit audit PASS: four fresh owners, eight ordinary axiom reports, all prior
+receipt/configuration pins unchanged. The actual heat source-basis-square is bounded by the source
+strip width times the native double-time diagonal constant. The genuine radial derivative has the
+corresponding half-time bound, uniform in cylinder length. A localized Caccioppoli inequality for the
+original radial derivative is derived from the original spin cutoff energy and free-factor comparison,
+then reconstructed across ALL angular modes via actual Parseval and Hölder. This reduces localized
+full-cylinder derivative estimates to already constructed heat bounds and native Laplacian smoothing.
+Off-diagonal derivative-square decay and compact-family spin attachment/gluing remain open.
+Receipt: `verification/jorgenson-degeneration-cylinder-localized-derivative-energy-20261029/receipt.json`.
+
 ## Latest checked model input: genuine cutoff commutator and error squares
 
 Independent audit PASS: seven fresh source owners, 22 ordinary axiom reports, default limits,
