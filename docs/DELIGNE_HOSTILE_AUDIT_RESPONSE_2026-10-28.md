@@ -8,7 +8,7 @@ an integral bad-reduction theorem. IUT and Muse are outside this response.
 
 | Finding | Verified source/type boundary | Required gate / verdict |
 |---|---|---|
-| S4 derived meaning | `ProjectiveFiniteness/ArithmeticModel.lean::projectiveCurve_OKModel` exports H0/H1 comparisons. `BaseLinear/OKModel.lean::OKGeomModel` is a `FiniteProjectiveModel` with `toC` and two-term `quasiIso` to the actual Čech differential, stronger than two unrelated abstract cohomology isomorphisms. `curve_OKModel` does not use relDimOne. `SheafCohomology/H2Vanishing.lean::H2_subsingleton_of_trivialOn_affine` proves only H² vanishing on trivialized affine opens. | CONFIRMED OPEN: all-q≥2 cohomology vanishing on the original curve, and an actual derived RΓ comparison natural in the geometric maps. The existing two-term quasiIso alone does not identify full RΓ. Do not label S4 as full derived determinant attachment. |
+| S4 derived meaning | `ProjectiveFiniteness/ArithmeticModel.lean::projectiveCurve_OKModel` exports H0/H1 comparisons. `BaseLinear/OKModel.lean::OKGeomModel` is a `FiniteProjectiveModel` with `toC` and two-term `quasiIso` to the actual Čech differential, stronger than two unrelated abstract cohomology isomorphisms. `curve_OKModel` does not use relDimOne. `SheafCohomology/H2Vanishing.lean::H2_subsingleton_of_trivialOn_affine` proves only H² vanishing on trivialized affine opens. | CORRECTED BY BROADER EXISTING-DONOR INVENTORY: `SerreLambda/ArithmeticAmplitude::arithmetic_HR_subsingleton` already proves all-q≥2 original-curve vanishing, and `CommonCechFiniteModel::commonCechModelToFullZ_quasiIso` supplies an actual full-complex quasi-isomorphism. Current owner bytes match accepted October10 receipts; current dependency closure is being freshly revalidated. The precise derived RΓ/determinant interpretation and attachment to actual consumer maps still require inspection. The original H0/H1 interface alone is insufficient. See `DELIGNE_DERIVED_DONOR_REUSE_2026-10-28.md`. |
 | Virtual category | `Deligne/DetData.lean::FPModN.hr : HasRank M n`; `VirtualObjects.lean::VObj.gen` uses one n. | CONFIRMED SCOPE: constant-rank finite projectives. Product-ring modules of unequal component ranks are not covered. For the connected arithmetic base use an actual constant-rank producer; do not claim arbitrary disconnected V(Vect). No locally-constant-rank expansion is requested. |
 | Pairing carrier | `DetPairing.lean::pairDet O L M LM` is the determinant cross-effect of four independent CBun objects. | CONFIRMED OPEN: geometric unit identification, tensor-product identification, actual RΓ determinant comparison, and restriction compatibility at the intrinsic pairing interface. Generic algebraic cube naturality does not close these. |
 | Descent | `CanonicalPairing.lean::presBiadd_indep` keeps the same overlap unit t. `PairDivisorN.lean::pairDetDivisorN_remodel` changes perfect models of fixed CBun objects. | CONFIRMED OPEN: nonconstant frame-change square, change-of-cover square and base-change square of the same intrinsic geometric pairing/map. These are separate from moving-section or model independence. |
@@ -36,3 +36,13 @@ Faltings; its actual original coefficient/J/nonzero-J and square-CI trace-dual
 producers feed our required residue normalization. Neither final RR theorem
 is an input. The remaining original finite-order local-to-global residue
 lattice identification is explicitly not supplied by an abstract CI theorem.
+
+## Later checked corrections/progress
+
+The full normalized cube now has checked8-model transport and the fixed-module
+16-chart-frame square. These are genuine same-map results, not original-scheme
+carrier attachment or change-of-cover/base-change. The higher-vanishing claim
+above was corrected after locating existing accepted SerreLambda amplitude/
+full-Čech donors. Their required current closure is being revalidated without
+re-proving them. Independent Mumford and exact geometric/derived consumer
+normalization remain explicit, as do all numbered paper obligations.

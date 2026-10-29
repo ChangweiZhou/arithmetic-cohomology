@@ -165,4 +165,15 @@ supplied chart modules/restrictions/models. Existing normTensor_indep is
 reused for norm multiplicativity. Ten clean ordinary constructor/field/type
 reports and fourteen source-bound builds are in the chart-frames receipt.
 This is not original-scheme carrier attachment, cover change or scheme base
-change; the full cube frame square still awaits explicit carrier transport.
+change; the full fixed-CBun cube frame square is now checked by the subsequent cube-frames receipt.
+
+Full fixed-CBun chart-frame square checked: CubeFrameNaturality proves the
+SAME normalized cube commutes with all16 arbitrary local frame changes using
+explicit unchanged determinant-carrier transports. Eight clean ordinary type
+reports and sixteen bound builds are recorded in the cube-frames receipt.
+Actual original-scheme attachment/cover/base-change and intrinsic coherence
+are not claimed. Existing original arithmetic all-q≥2 vanishing and actual
+finite-model→full-Čech quasi-isomorphism donors were located with matching
+accepted source hashes; their required269-owner closure is being revalidated
+(188 affected modules,81 unaffected qualified leaves). Do not call higher
+vanishing mathematically missing. See the derived-donor reuse document.

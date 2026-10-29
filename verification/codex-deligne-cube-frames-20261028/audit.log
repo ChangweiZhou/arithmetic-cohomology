@@ -1,0 +1,66 @@
+ArithCoh.Deligne.CBun.frameLam.{u} {R : Type u} [CommRing R] {A0 A1 : Type u} [CommRing A0] [Algebra R A0] [CommRing A1]
+  [Algebra R A1] (B : ArithCoh.Deligne.CBun R A0 A1) (f : B.ChartFrames) : B.lam ≃ₗ[R] (B.reframe f).lam
+'ArithCoh.Deligne.CBun.frameLam' depends on axioms: [propext, Classical.choice, Quot.sound]
+ArithCoh.Deligne.pairReframe.{u} {R : Type u} [CommRing R] {A0 A1 : Type u} [CommRing A0] [Algebra R A0] [CommRing A1]
+  [Algebra R A1] (O L M LM : ArithCoh.Deligne.CBun R A0 A1) (fO : O.ChartFrames) (fL : L.ChartFrames)
+  (fM : M.ChartFrames) (fLM : LM.ChartFrames) :
+  ArithCoh.Deligne.pairDet O L M LM ≃ₗ[R]
+    ArithCoh.Deligne.pairDet (O.reframe fO) (L.reframe fL) (M.reframe fM) (LM.reframe fLM)
+'ArithCoh.Deligne.pairReframe' depends on axioms: [propext, Classical.choice, Quot.sound]
+ArithCoh.Deligne.pairReframe_eq_refl.{u} {R : Type u} [CommRing R] [Nontrivial R] {A0 A1 : Type u} [CommRing A0]
+  [Algebra R A0] [CommRing A1] [Algebra R A1] (O L M LM : ArithCoh.Deligne.CBun R A0 A1) (fO : O.ChartFrames)
+  (fL : L.ChartFrames) (fM : M.ChartFrames) (fLM : LM.ChartFrames) :
+  ArithCoh.Deligne.pairReframe O L M LM fO fL fM fLM = LinearEquiv.refl R (ArithCoh.Deligne.pairDet O L M LM)
+'ArithCoh.Deligne.pairReframe_eq_refl' depends on axioms: [propext, Classical.choice, Quot.sound]
+ArithCoh.Deligne.divStepNP_frameTransport.{u} {R : Type u} [CommRing R] [Nontrivial R] {A0 A1 : Type u} [CommRing A0]
+  [Algebra R A0] [CommRing A1] [Algebra R A1] (E : ArithCoh.Deligne.EffDiv R A0) {B B' : ArithCoh.Deligne.CBun R A0 A1}
+  (h : ArithCoh.Deligne.IsTwist E B B') (f : B.ChartFrames) (f' : B'.ChartFrames) (x : B.lam) :
+  (ArithCoh.Deligne.divStepNP E (h.reframe f f')) ((B.frameLam f) x) =
+    (TensorProduct.congr (B'.frameLam f')
+        (LinearEquiv.refl R (TensorProduct R (↥(⋀[R]^E.deg (A0 ⧸ Ideal.span {E.f}))) (ArithCoh.Deligne.NP E B))))
+      ((ArithCoh.Deligne.divStepNP E h) x)
+'ArithCoh.Deligne.divStepNP_frameTransport' depends on axioms: [propext, Classical.choice, Quot.sound]
+ArithCoh.Deligne.pairCubeRightNP_frameTransport.{u} {R : Type u} [CommRing R] [Nontrivial R] {A0 A1 : Type u}
+  [CommRing A0] [Algebra R A0] [CommRing A1] [Algebra R A1] (E : ArithCoh.Deligne.EffDiv R A0)
+  (O a OE aE : ArithCoh.Deligne.CBun R A0 A1) (hO : ArithCoh.Deligne.IsTwist E OE O)
+  (ha : ArithCoh.Deligne.IsTwist E aE a) (fO : O.ChartFrames) (fa : a.ChartFrames) (fOE : OE.ChartFrames)
+  (faE : aE.ChartFrames) :
+  ArithCoh.Deligne.pairReframe O a OE aE fO fa fOE faE ≪≫ₗ
+      ArithCoh.Deligne.pairCubeRightNP E (O.reframe fO) (a.reframe fa) (OE.reframe fOE) (aE.reframe faE)
+        (hO.reframe fOE fO) (ha.reframe faE fa) =
+    ArithCoh.Deligne.pairCubeRightNP E O a OE aE hO ha
+'ArithCoh.Deligne.pairCubeRightNP_frameTransport' depends on axioms: [propext, Classical.choice, Quot.sound]
+ArithCoh.Deligne.pairCubeLeftNP_frameTransport.{u} {R : Type u} [CommRing R] [Nontrivial R] {A0 A1 : Type u}
+  [CommRing A0] [Algebra R A0] [CommRing A1] [Algebra R A1] (E : ArithCoh.Deligne.EffDiv R A0)
+  (O a b ab bE abE : ArithCoh.Deligne.CBun R A0 A1) (hb : ArithCoh.Deligne.IsTwist E bE b)
+  (hab : ArithCoh.Deligne.IsTwist E abE ab) (fO : O.ChartFrames) (fa : a.ChartFrames) (fb : b.ChartFrames)
+  (fab : ab.ChartFrames) (fbE : bE.ChartFrames) (fabE : abE.ChartFrames) :
+  ArithCoh.Deligne.pairReframe O a bE abE fO fa fbE fabE ≪≫ₗ
+      ArithCoh.Deligne.pairCubeLeftNP E (O.reframe fO) (a.reframe fa) (b.reframe fb) (ab.reframe fab) (bE.reframe fbE)
+        (abE.reframe fabE) (hb.reframe fbE fb) (hab.reframe fabE fab) =
+    ArithCoh.Deligne.pairCubeLeftNP E O a b ab bE abE hb hab ≪≫ₗ
+      TensorProduct.congr (ArithCoh.Deligne.pairReframe O a b ab fO fa fb fab)
+        (LinearEquiv.refl R (ArithCoh.Deligne.NP E bE →ₗ[R] ArithCoh.Deligne.NP E abE))
+'ArithCoh.Deligne.pairCubeLeftNP_frameTransport' depends on axioms: [propext, Classical.choice, Quot.sound]
+ArithCoh.Deligne.pairCubeNormSwapNP_reframe.{u} {R : Type u} [CommRing R] [Nontrivial R] {A0 A1 : Type u} [CommRing A0]
+  [Algebra R A0] [CommRing A1] [Algebra R A1] (E : ArithCoh.Deligne.EffDiv R A0)
+  (OE aE bE abE : ArithCoh.Deligne.CBun R A0 A1) (ι : TensorProduct A0 abE.M0 OE.M0 ≃ₗ[A0] TensorProduct A0 aE.M0 bE.M0)
+  (fOE : OE.ChartFrames) (faE : aE.ChartFrames) (fbE : bE.ChartFrames) (fabE : abE.ChartFrames) :
+  ArithCoh.Deligne.pairCubeNormSwapNP E (OE.reframe fOE) (aE.reframe faE) (bE.reframe fbE) (abE.reframe fabE) ι =
+    ArithCoh.Deligne.pairCubeNormSwapNP E OE aE bE abE ι
+'ArithCoh.Deligne.pairCubeNormSwapNP_reframe' depends on axioms: [propext, Classical.choice, Quot.sound]
+ArithCoh.Deligne.pairDetAddNP_reframe.{u} {R : Type u} [CommRing R] [Nontrivial R] {A0 A1 : Type u} [CommRing A0]
+  [Algebra R A0] [CommRing A1] [Algebra R A1] (E : ArithCoh.Deligne.EffDiv R A0)
+  (O a b ab OE aE bE abE : ArithCoh.Deligne.CBun R A0 A1) (hO : ArithCoh.Deligne.IsTwist E OE O)
+  (ha : ArithCoh.Deligne.IsTwist E aE a) (hb : ArithCoh.Deligne.IsTwist E bE b)
+  (hab : ArithCoh.Deligne.IsTwist E abE ab) (ι : TensorProduct A0 abE.M0 OE.M0 ≃ₗ[A0] TensorProduct A0 aE.M0 bE.M0)
+  (fO : O.ChartFrames) (fa : a.ChartFrames) (fb : b.ChartFrames) (fab : ab.ChartFrames) (fOE : OE.ChartFrames)
+  (faE : aE.ChartFrames) (fbE : bE.ChartFrames) (fabE : abE.ChartFrames) :
+  ArithCoh.Deligne.pairReframe O a bE abE fO fa fbE fabE ≪≫ₗ
+      ArithCoh.Deligne.pairDetAddNP E (O.reframe fO) (a.reframe fa) (b.reframe fb) (ab.reframe fab) (OE.reframe fOE)
+        (aE.reframe faE) (bE.reframe fbE) (abE.reframe fabE) (hO.reframe fOE fO) (ha.reframe faE fa) (hb.reframe fbE fb)
+        (hab.reframe fabE fab) ι =
+    ArithCoh.Deligne.pairDetAddNP E O a b ab OE aE bE abE hO ha hb hab ι ≪≫ₗ
+      TensorProduct.congr (ArithCoh.Deligne.pairReframe O a b ab fO fa fb fab)
+        (ArithCoh.Deligne.pairReframe O a OE aE fO fa fOE faE)
+'ArithCoh.Deligne.pairDetAddNP_reframe' depends on axioms: [propext, Classical.choice, Quot.sound]

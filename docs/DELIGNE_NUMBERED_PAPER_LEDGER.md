@@ -16,7 +16,7 @@ whole-paper or whole-branch completion receipt.
 
 | Paper | Current accepted ingredients | Remaining exact paper/consumer work | Lane |
 |---|---|---|---|
-| §1.1 determinants and cohomology | `Deligne/ProjDet`, `DetExact`, `TwoTermDet`, `TwoTermComp`, `TwoTermModel`, `TwoTermBaseChange`, `UniversalModel`, `BaseSplitting`; prior D1 receipts | Attach the actual curve/bundle derived cohomological determinant models; all-q≥2 higher vanishing and derived RΓ comparison remain open, beyond checked H0/H1 and two-term Čech comparison | Mumford/Deligne |
+| §1.1 determinants and cohomology | `Deligne/ProjDet`, `DetExact`, `TwoTermDet`, `TwoTermComp`, `TwoTermModel`, `TwoTermBaseChange`, `UniversalModel`, `BaseSplitting`; prior D1 receipts | Reuse existing original `ArithmeticAmplitude` all-q≥2 vanishing and `CommonCechFiniteModel` full-Čech quasi-isomorphism; current required closure is being freshly revalidated. Exact derived RΓ/determinant interpretation and actual consumer attachment remain, not a missing vanishing theorem | Mumford/Deligne |
 | §1.2–1.5 analytic torsion and conventions | Root Jorgenson analytic work and accepted finite Hermitian determinant comparisons | Actual analytic realization, normalization and same-map norm comparison | Root Jorgenson |
 | §2 program, reductions and questions | Paper statements distinguish the program from proved theorems | Record statements faithfully; prove the required curve/surface specializations and metric reductions. Do not advertise the paper's program/questions as proved | Shared, analytic reductions on root |
 | §3 analogies | Existing determinant/norm/trace algebra, including checked Faltings local arithmetic donors | Match each used analogy to the actual paper objects; no extra independent endpoint | Shared |
@@ -151,5 +151,19 @@ sources are bound in `verification/codex-deligne-chart-frames-20261028`.
 This is a fixed-CBun frame-choice square, distinct from moving-section
 presentation independence. It is not an actual original-scheme carrier
 producer or a change-of-cover/scheme-base-change theorem. The full cube
-frame square is still unaccepted while explicit unchanged-line transports
-are assembled; intrinsic geometric/derived/Mumford gates remain unchanged.
+frame square is now checked with explicit unchanged-line transports in
+the cube-frames receipt below; intrinsic geometric/derived/Mumford gates remain unchanged.
+
+## Full fixed-module chart-frame square checked
+
+`CBunFrameTransport` constructs the actual identity transports on unchanged
+determinant carriers, and `CubeFrameNaturality.pairDetAddNP_reframe` proves
+the SAME normalized cube commutes with all sixteen arbitrary chart-frame
+changes. Eight exported-type/ordinary reports and sixteen bound producer/
+predecessor builds are in `verification/codex-deligne-cube-frames-20261028`.
+This closes the fixed-CBun frame square; original geometric attachment,
+cover/scheme-base-change and intrinsic associativity/symmetry remain separate.
+
+The broader donor inventory also corrects the earlier higher-vanishing gap:
+see `DELIGNE_DERIVED_DONOR_REUSE_2026-10-28.md`. Existing accepted arithmetic
+amplitude/full-Čech model producers are being reused/revalidated, not re-proved.
