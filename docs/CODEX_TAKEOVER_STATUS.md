@@ -82,9 +82,21 @@ surfaces; no arbitrary-base expansion.
 Required global glue is checked in local `bada98c40`: the actual original
 omegaAdj/Kähler complex-fibre sheaf isomorphism, six bound producers and
 twelve fully qualified ordinary reports. Root owns integration.
-The next active paper item is Deligne §9/Theorem 9.9 via the actual
-K-to-complex field-cover base change (F1c), its geometric/bundle attachment
-and canonical same-carrier maps. Standalone supported-row/D2 or metric
+The next active paper route is the primary determinant construction
+§9.7→§9.8→Theorem9.9, reusing the actual normalized determinant/pairing
+coherences and checked same-order Faltings donors. The optional F1c
+expansion is preserved unaccepted, not treated as mandatory. Standalone supported-row/D2 or metric
 infrastructure is inactive unless an exact paper/consumer dependency
 requires it. A class-level equality or norm-defect adapter is not a
 canonical-map endpoint.
+
+## Deligne paper formalization — ACTIVE (full paper)
+
+The entire Deligne paper remains mandatory, not only §9 or the glue.
+The complete numbered ledger (all sections1–11, algebraic lane here and
+analytic lane with root Jorgenson) is maintained on codex/mumford-branch at
+`docs/DELIGNE_NUMBERED_PAPER_LEDGER.md`.
+The next uncovered arrow is normalized cube(7.4.1) model coherence required
+by9.7.4–9.7.9, followed by Ic²/9.8/9.9. Independent DRR objectives beyond
+the paper are not part of this lane; full Deligne and sibling Faltings RR
+remain separate mandatory final deliverables sharing checked infrastructure.
