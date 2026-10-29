@@ -1059,3 +1059,25 @@ This is the actual Hilbert decomposition required for assembling the spin
 cylinder operator. The full cylinder operator, heat kernels, gluing, cusp theory,
 full Fay marking/asymptotics and all-genus degeneration endpoints remain open.
 The full Deligne paper remains active across the algebraic and analytic lanes.
+
+## Full cylinder operator assembly (2026-10-28; checked)
+
+The actual half-mode radial resolvents define a bounded operator on the full
+square-summable mode space, with a uniform contraction bound. Its symmetry and
+injectivity are proved componentwise; dense range follows from its actual
+Hilbert adjoint. The checked separation unitary transports it to the original
+cylinder product L² space. Its genuine inverse-resolvent graph constructs the
+unbounded cylinder Laplacian, with a dense actual domain, resolvent equation,
+and both adjoint-domain inclusions proving closed self-adjointness.
+
+The graph is characterized in BOTH directions by the original radial spin
+operator graph in every half-integral mode. Full-domain nonnegative energy is
+proved by the actual convergent Hilbert inner-product sum and the previously
+checked radial energies. The fresh audit rebuilt all eight modules at default
+Lean limits, checked 47 fully qualified declarations with ordinary axioms only,
+and passed the source gate and all 31 prior source/config-pinned receipts.
+Receipt: `verification/jorgenson-degeneration-spin-cylinder-operator-20261028/receipt.json`.
+
+Explicit smooth-core identification and subsequent heat-kernel construction
+remain open, so D2 is not yet declared complete. D1b's full marked-family
+statement and D3–D6 remain active. Full Deligne paper obligations are retained.
