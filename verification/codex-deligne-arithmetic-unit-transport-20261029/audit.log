@@ -1,0 +1,32 @@
+ArithCoh.Deligne.arithmeticPairingUnitTensorMap_naturality {K : Type} [Field K] [NumberField K]
+  (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K) {N N' : C.X.Modules}
+  (hN : ArithCoh.RelativeCanonical.LocallyRankOne N) (hN' : ArithCoh.RelativeCanonical.LocallyRankOne N') (e : N ≅ N') :
+  ArithCoh.SerreLambda.arithmeticLambdaIsoMap C ⋯ ⋯
+        (ArithCoh.RelativeCanonical.sheafTensorIso (CategoryTheory.Iso.refl (SheafOfModules.unit C.X.ringCatSheaf))
+          e) ≪≫ₗ
+      ArithCoh.Deligne.arithmeticPairingUnitTensorMap C N' hN' =
+    ArithCoh.Deligne.arithmeticPairingUnitTensorMap C N hN ≪≫ₗ ArithCoh.SerreLambda.arithmeticLambdaIsoMap C hN hN' e
+'ArithCoh.Deligne.arithmeticPairingUnitTensorMap_naturality' depends on axioms: [propext, Classical.choice, Quot.sound]
+ArithCoh.Deligne.arithmeticPairingUnitTensorMap_natural_apply {K : Type} [Field K] [NumberField K]
+  (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K) {N N' : C.X.Modules}
+  (hN : ArithCoh.RelativeCanonical.LocallyRankOne N) (hN' : ArithCoh.RelativeCanonical.LocallyRankOne N') (e : N ≅ N')
+  (a :
+    ArithCoh.SerreLambda.arithmeticLambdaLine C
+      (ArithCoh.RelativeCanonical.sheafTensor (SheafOfModules.unit C.X.ringCatSheaf) N) ⋯) :
+  (ArithCoh.Deligne.arithmeticPairingUnitTensorMap C N' hN')
+      ((ArithCoh.SerreLambda.arithmeticLambdaIsoMap C ⋯ ⋯
+          (ArithCoh.RelativeCanonical.sheafTensorIso (CategoryTheory.Iso.refl (SheafOfModules.unit C.X.ringCatSheaf))
+            e))
+        a) =
+    (ArithCoh.SerreLambda.arithmeticLambdaIsoMap C hN hN' e)
+      ((ArithCoh.Deligne.arithmeticPairingUnitTensorMap C N hN) a)
+'ArithCoh.Deligne.arithmeticPairingUnitTensorMap_natural_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ArithCoh.Deligne.arithmeticPairingUnitChangeMap {K : Type} [Field K] [NumberField K]
+  (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K) {N N' : C.X.Modules}
+  (hN : ArithCoh.RelativeCanonical.LocallyRankOne N) (hN' : ArithCoh.RelativeCanonical.LocallyRankOne N') (e : N ≅ N') :
+  ArithCoh.Deligne.arithmeticPairingLine C (SheafOfModules.unit C.X.ringCatSheaf) N ⋯
+      hN ≃ₗ[NumberField.RingOfIntegers K]
+    ArithCoh.Deligne.arithmeticPairingLine C (SheafOfModules.unit C.X.ringCatSheaf) N' ⋯ hN'
+'ArithCoh.Deligne.arithmeticPairingUnitChangeMap' depends on axioms: [propext, Classical.choice, Quot.sound]

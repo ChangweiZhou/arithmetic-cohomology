@@ -107,3 +107,18 @@ Thus higher-rank coefficient vanishing is no longer an open gate. Actual
 higher-rank cohomology finiteness/perfect model, normalized RΓ/determinant
 attachment, intrinsic pairing/cube/descent, independent constant12 Mumford
 and metric comparisons remain open. Full Deligne paper — ACTIVE.
+
+### Checked actual tensor-unit transport square (2026-10-29)
+
+`ArithmeticPairingUnitTransport` proves the native lambda tensor-unit
+transport square from the actual sheaf square and coefficient-induced
+composition, plus its all-input formula and actual pairing change-map
+constructor. Three ordinary exported-type/recursive reports are clean,
+with626 bound source/object owners (one new default-limit owner,625
+rechecked b461 owners). The receipt explicitly records a Lean4.28 optional
+premise-index export panic and the documented metadata-only exclusion of
+two new theorem basenames; the accepted fresh build/audit are panic-free.
+Actual declarations, kernel checks and limits are unchanged by that index
+exclusion. The final ordinary unit cancellation remains an unaccepted local
+draft, and full graded pairing/cube/descent/Mumford/metrics remain open.
+Full Deligne paper — ACTIVE.
