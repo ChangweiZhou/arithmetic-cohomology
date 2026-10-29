@@ -1,0 +1,44 @@
+import RequestProject.Jorgenson.Degeneration.SpinCylinderHeatPointVectors
+import RequestProject.Jorgenson.Degeneration.SpinCylinderHeatCoefficients
+import RequestProject.Jorgenson.Degeneration.SpinCylinderHeatPointAction
+import RequestProject.Jorgenson.Degeneration.SpinCylinderHeatKernelMeasurability
+import RequestProject.Jorgenson.Degeneration.SpinCylinderHeatKernelAction
+import RequestProject.Jorgenson.Degeneration.SpinCylinderHeatKernelSemigroup
+import RequestProject.Jorgenson.Degeneration.SpinCylinderHeatKernelBounds
+import RequestProject.Jorgenson.Degeneration.PlumbingGraftedMetric
+
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialModeHeatPointRiesz_summable_norm_sq
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.cylinderHeatPointRadialCoefficient
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.cylinderHeatPointRadialCoefficient_summable
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.cylinderHeatPointCoefficientVector
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.cylinderHeatPointRiesz
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.cylinderHeatPointRiesz_coefficient
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.cylinderHeatPoint_inner_mode
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.cylinderHeatPointRiesz_inner_hasSum
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.cylinderHeat_isSelfAdjoint
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.cylinderHeat_inner
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.cylinderHeat_coefficient
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.cylinderHeatPointRiesz_add
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.cylinderL2_coeFn_sum
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.cylinderHeatPointRiesz_original_heat
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.cylinderHeatKernelSeries_measurable
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.cylinderHeatKernelSeries_gram
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.cylinderHeatPointRiesz_half
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.cylinderHeatKernelSeries_row_ae
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.cylinderHeatKernelSeries_mul_integrable
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.cylinderHeatPointRiesz_kernel
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.cylinderHeat_original_kernel
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.cylinderHeatKernelSeries_hermitian
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.cylinderHeatKernelSeries_diagonal
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.cylinderHeatKernelSeries_split
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.cylinderHeatKernelSeries_convolution_integrable
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.cylinderHeatKernelSeries_add
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.halfFrequencySquareSum
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.halfFrequencySquareSum_nonneg
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.cylinderHeatKernelSeries_window_bound
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.cylinderHeatWindowBound
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.cylinderHeatWindowBound_nonneg
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.cylinderHeatKernelSeries_length_bound
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedMetric_exterior_weight
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedMetric_neck_weight
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedCoreLength_exact
