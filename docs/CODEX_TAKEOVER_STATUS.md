@@ -553,3 +553,12 @@ actualHorizontalResiduePointFibreCoordinate_eq_embedding proves the WHOLE actual
 Both4 ordinary recursive importing reports standard-only;225 exact source pins;all224 unchanged dependencies match tracked HEAD;3configs separately bound;independent default-limit compiler outputs silent (wrapper queues separately recorded). Receipt: docs/Faltings/Takeover20261028/residue-actual-point-coefficient-jacobian/receipt.json.
 
 Next: Consume root SAME-e J*e(raw beta)=dt at these original support points,then exact native receiver;intrinsic Green/full original FRR gates stay open.
+
+
+## ORIGINAL supported-unit canonical H0/native determinant transport — 2026-10-29
+
+actualHorizontalSupportedUnitH0 is actual canonical pullbackUnitIso transported through H0LinearEquiv. Generic tensor/canLattice transport is WHOLE-map. actualHorizontalSupportedUnitDetEquiv is the existing normalized determinant map on literal native original supported-unit determinant lattice;its actual scalar S is computed in native reference bases and span{S}DB_original=DB_unitE is proved.
+
+Both12 ordinary recursive importing reports standard-only;226 exact source pins;all225 unchanged dependencies match tracked HEAD;3configs separately bound;independent default-limit compiler outputs silent (wrapper queues separately recorded). Receipt: docs/Faltings/Takeover20261028/residue-original-unit-native-transport/receipt.json.
+
+Next: Finite trace/norm on literal original supported-unit DB with canonical scalar S;SAME-e,intrinsic Green and original final FRR gates remain open.
