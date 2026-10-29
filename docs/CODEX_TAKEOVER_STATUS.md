@@ -535,3 +535,12 @@ actualHorizontalResiduePointFibreCoordinate_section computes actual original sec
 Both6 ordinary recursive importing reports standard-only;223 exact source pins;all222 unchanged dependencies match tracked HEAD;3configs separately bound;independent default-limit compiler outputs silent (wrapper queues separately recorded). Receipt: docs/Faltings/Takeover20261028/residue-actual-point-section-evaluation/receipt.json.
 
 Next: Actual scheme scalar=tau(generic coefficient),then SAME coefficient/J and accepted SAME-e J*e(raw beta)=dt,native norm receiver;intrinsic Green remains OPEN.
+
+
+## ACTUAL original support scalar equals generic embedding — 2026-10-29
+
+actualHorizontalResidueOpenPointEvaluation_eq_embedding proves actual point-scheme evaluation equals the SAME generic embedding on every nonempty original support open. actualHorizontalResidueJacobian_point_ne_zero derives nonvanishing of the actual Jacobian at every produced point,with no supplied hJ.
+
+Both4 ordinary recursive importing reports standard-only;224 exact source pins;all223 unchanged dependencies match tracked HEAD;3configs separately bound;independent default-limit compiler outputs silent (wrapper queues separately recorded). Receipt: docs/Faltings/Takeover20261028/residue-actual-point-scalar-evaluation/receipt.json.
+
+Next: Compose actual section coefficient/J and SAME-e residue comparison;native receiver and intrinsic Green gates remain open.
