@@ -1,0 +1,13 @@
+import RequestProject.Deligne.ArithmeticCartierTensorComparison
+
+#check ArithCoh.Deligne.arithmeticCartierTensorPullbackUnit
+#print axioms ArithCoh.Deligne.arithmeticCartierTensorPullbackUnit
+#check ArithCoh.Deligne.arithmeticCartierTensorComparison
+#print axioms ArithCoh.Deligne.arithmeticCartierTensorComparison
+#check ArithCoh.Deligne.arithmeticCartierTensorComparison_unit
+#print axioms ArithCoh.Deligne.arithmeticCartierTensorComparison_unit
+#check ArithCoh.Deligne.arithmeticCartierTensorComparison_section
+#print axioms ArithCoh.Deligne.arithmeticCartierTensorComparison_section
+
+#check ArithCoh.Mumford.ExternalTensorSections.sheafTensorSection_res
+#print axioms ArithCoh.Mumford.ExternalTensorSections.sheafTensorSection_res

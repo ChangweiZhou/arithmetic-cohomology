@@ -1,0 +1,51 @@
+ArithCoh.Deligne.arithmeticCartierTensorPullbackUnit {K : Type} [Field K] [NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f)
+  (L M : C.X.Modules) :
+  ArithCoh.RelativeCanonical.sheafTensor L M ⟶
+    (AlgebraicGeometry.Scheme.Modules.pushforward E.ι).obj
+      (ArithCoh.RelativeCanonical.sheafTensor ((AlgebraicGeometry.Scheme.Modules.pullback E.ι).obj L)
+        ((AlgebraicGeometry.Scheme.Modules.pullback E.ι).obj M))
+'ArithCoh.Deligne.arithmeticCartierTensorPullbackUnit' depends on axioms: [propext, Classical.choice, Quot.sound]
+ArithCoh.Deligne.arithmeticCartierTensorComparison {K : Type} [Field K] [NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f)
+  (L M : C.X.Modules) :
+  (AlgebraicGeometry.Scheme.Modules.pullback E.ι).obj (ArithCoh.RelativeCanonical.sheafTensor L M) ⟶
+    ArithCoh.RelativeCanonical.sheafTensor ((AlgebraicGeometry.Scheme.Modules.pullback E.ι).obj L)
+      ((AlgebraicGeometry.Scheme.Modules.pullback E.ι).obj M)
+'ArithCoh.Deligne.arithmeticCartierTensorComparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+ArithCoh.Deligne.arithmeticCartierTensorComparison_unit {K : Type} [Field K] [NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f)
+  (L M : C.X.Modules) :
+  CategoryTheory.CategoryStruct.comp
+      ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction E.ι).unit.app
+        (ArithCoh.RelativeCanonical.sheafTensor L M))
+      ((AlgebraicGeometry.Scheme.Modules.pushforward E.ι).map
+        (ArithCoh.Deligne.arithmeticCartierTensorComparison C E L M)) =
+    ArithCoh.Deligne.arithmeticCartierTensorPullbackUnit C E L M
+'ArithCoh.Deligne.arithmeticCartierTensorComparison_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+ArithCoh.Deligne.arithmeticCartierTensorComparison_section {K : Type} [Field K] [NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f)
+  (L M : C.X.Modules) (W : C.X.Opens) (x : ↑(L.presheaf.obj (Opposite.op W))) (y : ↑(M.presheaf.obj (Opposite.op W))) :
+  (CategoryTheory.ConcreteCategory.hom
+        (AlgebraicGeometry.Scheme.Modules.Hom.app (ArithCoh.Deligne.arithmeticCartierTensorComparison C E L M)
+          ((TopologicalSpace.Opens.map E.ι.base).obj W)))
+      ((ArithCoh.SerreLambda.serrePullbackSection E.ι (ArithCoh.RelativeCanonical.sheafTensor L M) W)
+        ((ArithCoh.SerreLambda.sheafTensorSection L M W) (x ⊗ₜ[↑(C.X.presheaf.obj (Opposite.op W))] y))) =
+    (ArithCoh.SerreLambda.sheafTensorSection ((AlgebraicGeometry.Scheme.Modules.pullback E.ι).obj L)
+        ((AlgebraicGeometry.Scheme.Modules.pullback E.ι).obj M) ((TopologicalSpace.Opens.map E.ι.base).obj W))
+      ((ArithCoh.SerreLambda.serrePullbackSection E.ι L W)
+          x ⊗ₜ[↑(E.D.presheaf.obj (Opposite.op ((TopologicalSpace.Opens.map E.ι.base).obj W)))]
+        (ArithCoh.SerreLambda.serrePullbackSection E.ι M W) y)
+'ArithCoh.Deligne.arithmeticCartierTensorComparison_section' depends on axioms: [propext, Classical.choice, Quot.sound]
+ArithCoh.Mumford.ExternalTensorSections.sheafTensorSection_res {P : AlgebraicGeometry.Scheme} (F G : P.Modules)
+  {W W' : P.Opens} (h : W' ≤ W) (x : ↑(F.presheaf.obj (Opposite.op W))) (y : ↑(G.presheaf.obj (Opposite.op W))) :
+  (CategoryTheory.ConcreteCategory.hom
+        ((ArithCoh.RelativeCanonical.sheafTensor F G).presheaf.map (CategoryTheory.homOfLE h).op))
+      ((ArithCoh.SerreLambda.sheafTensorSection F G W) (x ⊗ₜ[↑(P.presheaf.obj (Opposite.op W))] y)) =
+    (ArithCoh.SerreLambda.sheafTensorSection F G W')
+      ((CategoryTheory.ConcreteCategory.hom (F.presheaf.map (CategoryTheory.homOfLE h).op))
+          x ⊗ₜ[↑(P.presheaf.obj (Opposite.op W'))]
+        (CategoryTheory.ConcreteCategory.hom (G.presheaf.map (CategoryTheory.homOfLE h).op)) y)
+'ArithCoh.Mumford.ExternalTensorSections.sheafTensorSection_res' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

@@ -1,0 +1,105 @@
+section TensorPullback
+
+variable {P X : Scheme.{0}} (u : P ⟶ X) (M N : X.Modules)
+
+/-- The actual two pullback units give a balanced section tensor in the
+genuine pushforward module, with its original source-ring action. -/
+def tensorPullbackBilinear (W : X.Opens) :
+    Γ(M, W) →ₗ[Γ(X, W)] Γ(N, W) →ₗ[Γ(X, W)]
+      Γ((Scheme.Modules.pushforward u).obj
+        (sheafTensor ((Scheme.Modules.pullback u).obj M)
+          ((Scheme.Modules.pullback u).obj N)), W) where
+  toFun x :=
+    { toFun := fun y => sheafTensorSection ((Scheme.Modules.pullback u).obj M)
+        ((Scheme.Modules.pullback u).obj N) (u ⁻¹ᵁ W)
+        (serrePullbackSection u M W x ⊗ₜ[Γ(P, u ⁻¹ᵁ W)] serrePullbackSection u N W y)
+      map_add' y y' := by rw [map_add, TensorProduct.tmul_add, map_add]
+      map_smul' r y := by
+        change sheafTensorSection _ _ (u ⁻¹ᵁ W)
+          (serrePullbackSection u M W x ⊗ₜ[Γ(P, u ⁻¹ᵁ W)]
+            serrePullbackSection u N W (r • y)) = (u.app W r) • _
+        rw [serrePullbackSection_smul, TensorProduct.tmul_smul, map_smul] }
+  map_add' x x' := by
+    ext y
+    change sheafTensorSection _ _ _
+      (serrePullbackSection u M W (x + x') ⊗ₜ[Γ(P, u ⁻¹ᵁ W)]
+        serrePullbackSection u N W y) = _
+    rw [map_add, TensorProduct.add_tmul, map_add]
+    rfl
+  map_smul' r x := by
+    ext y
+    change sheafTensorSection _ _ (u ⁻¹ᵁ W)
+      (serrePullbackSection u M W (r • x) ⊗ₜ[Γ(P, u ⁻¹ᵁ W)]
+        serrePullbackSection u N W y) = (u.app W r) • _
+    rw [serrePullbackSection_smul, ← TensorProduct.smul_tmul', map_smul]
+    rfl
+
+/-- The genuine tensor-unit map on module presheaves. -/
+def tensorPullbackPresheafUnit :
+    PresheafOfModules.Monoidal.tensorObj (R := X.presheaf) M.val N.val ⟶
+      ((Scheme.Modules.pushforward u).obj
+        (sheafTensor ((Scheme.Modules.pullback u).obj M)
+          ((Scheme.Modules.pullback u).obj N))).val where
+  app W := by
+    change ModuleCat.of Γ(X, W.unop) (Γ(M, W.unop) ⊗[Γ(X, W.unop)] Γ(N, W.unop)) ⟶
+      ModuleCat.of Γ(X, W.unop) Γ((Scheme.Modules.pushforward u).obj
+        (sheafTensor ((Scheme.Modules.pullback u).obj M)
+          ((Scheme.Modules.pullback u).obj N)), W.unop)
+    exact ModuleCat.ofHom (TensorProduct.lift (tensorPullbackBilinear u M N W.unop))
+  naturality {W W'} k := by
+    apply ModuleCat.hom_ext
+    apply TensorProduct.ext'
+    intro x y
+    change sheafTensorSection _ _ (u ⁻¹ᵁ W'.unop)
+      (serrePullbackSection u M W'.unop (M.presheaf.map k x) ⊗ₜ[Γ(P, u ⁻¹ᵁ W'.unop)]
+        serrePullbackSection u N W'.unop (N.presheaf.map k y)) =
+      (sheafTensor ((Scheme.Modules.pullback u).obj M)
+        ((Scheme.Modules.pullback u).obj N)).presheaf.map
+          (homOfLE (u.preimage_mono k.unop.le)).op
+          (sheafTensorSection _ _ (u ⁻¹ᵁ W.unop)
+            (serrePullbackSection u M W.unop x ⊗ₜ[Γ(P, u ⁻¹ᵁ W.unop)]
+              serrePullbackSection u N W.unop y))
+    rw [show k = (homOfLE k.unop.le).op from Subsingleton.elim _ _]
+    rw [serrePullbackSection_res, serrePullbackSection_res, sheafTensorSection_res]
+
+/-- Sheafification produces the actual tensor-unit sheaf morphism. -/
+def tensorPullbackUnit : sheafTensor M N ⟶
+    (Scheme.Modules.pushforward u).obj
+      (sheafTensor ((Scheme.Modules.pullback u).obj M) ((Scheme.Modules.pullback u).obj N)) :=
+  (sheafTensorHomEquiv M N _).symm (tensorPullbackPresheafUnit u M N)
+
+theorem tensorPullbackUnit_section (W : X.Opens) (x : Γ(M, W)) (y : Γ(N, W)) :
+    (tensorPullbackUnit u M N).app W (sheafTensorSection M N W (x ⊗ₜ[Γ(X, W)] y)) =
+      sheafTensorSection ((Scheme.Modules.pullback u).obj M)
+        ((Scheme.Modules.pullback u).obj N) (u ⁻¹ᵁ W)
+        (serrePullbackSection u M W x ⊗ₜ[Γ(P, u ⁻¹ᵁ W)] serrePullbackSection u N W y) := by
+  rw [sheafTensorSection_post]
+  unfold tensorPullbackUnit
+  rw [Equiv.apply_symm_apply]
+  rfl
+
+/-- The actual comparison from pullback of a tensor sheaf to the tensor of
+the genuine pullbacks, obtained by the pullback adjunction. -/
+def pullbackTensorComparison : (Scheme.Modules.pullback u).obj (sheafTensor M N) ⟶
+    sheafTensor ((Scheme.Modules.pullback u).obj M) ((Scheme.Modules.pullback u).obj N) :=
+  ((Scheme.Modules.pullbackPushforwardAdjunction u).homEquiv _ _).symm
+    (tensorPullbackUnit u M N)
+
+/-- The comparison has exactly the original adjunction-unit normalization. -/
+theorem pullbackTensorComparison_unit :
+    (Scheme.Modules.pullbackPushforwardAdjunction u).unit.app (sheafTensor M N) ≫
+      (Scheme.Modules.pushforward u).map (pullbackTensorComparison u M N) =
+      tensorPullbackUnit u M N :=
+  ((Scheme.Modules.pullbackPushforwardAdjunction u).homEquiv _ _).apply_symm_apply _
+
+theorem pullbackTensorComparison_section (W : X.Opens) (x : Γ(M, W)) (y : Γ(N, W)) :
+    (pullbackTensorComparison u M N).app (u ⁻¹ᵁ W)
+      (serrePullbackSection u (sheafTensor M N) W (sheafTensorSection M N W (x ⊗ₜ[Γ(X, W)] y))) =
+      sheafTensorSection ((Scheme.Modules.pullback u).obj M)
+        ((Scheme.Modules.pullback u).obj N) (u ⁻¹ᵁ W)
+        (serrePullbackSection u M W x ⊗ₜ[Γ(P, u ⁻¹ᵁ W)] serrePullbackSection u N W y) := by
+  have he := congrArg (fun k => k.app W (sheafTensorSection M N W (x ⊗ₜ[Γ(X, W)] y)))
+    (pullbackTensorComparison_unit u M N)
+  exact he.trans (tensorPullbackUnit_section u M N W x y)
+
+end TensorPullback

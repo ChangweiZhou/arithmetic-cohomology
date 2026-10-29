@@ -319,3 +319,22 @@ map is checked; independence from the chosen common frames and the global
 integral determinant norm map are NOT yet conclusions. Intrinsic graded
 cube/descent, independent Mumford and metrics remain open. Full Deligne
 paper formalization — ACTIVE.
+
+### Checked intrinsic original Cartier tensor comparison (2026-10-29)
+
+`ArithmeticCartierTensorComparison` constructs the frame-free original
+C/E tensor-pullback comparison from the actual adjunction/sheafification
+units, and proves its exact unit and pure-section normalization. The
+public interface contains literal original sheaves/maps, with no private
+helper endpoint or supplied comparison/inverse. It privately reuses the
+existing `ProductFactorSwapGeometry.TensorPullback` map bodies; scalar
+verification is factored through abstract bilinearity before explicit
+native instantiation. No broad product-Cech owner is imported or migrated.
+Five ordinary/type reports are clean, including the existing tensor-section
+restriction donor, with285 bound source/object owners: two fresh default-limit
+checks (one unchanged donor and one new source), the published864c1d05c
+receiver and282 rechecked b461 owners. All accepted logs are panic-free.
+The map and normalization are checked; its isomorphism for rank-one inputs,
+equality with the chosen-frame Γ tensor arrow and frame independence,
+global determinant norm, graded cube/descent/Mumford/metrics remain OPEN.
+Full Deligne paper formalization — ACTIVE.
