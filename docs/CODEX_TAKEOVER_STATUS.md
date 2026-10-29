@@ -601,3 +601,25 @@ global lattice descent. This module/determinant-ideal attachment alone is not
 global norm descent or a canonical isometry. Full Deligne paper remains ACTIVE;
 intrinsic graded cube/coherence, higher-rank perfect derived determinant
 attachment, independent Mumford12 and absolute metrics remain open.
+
+## Actual ORIGINAL generic Cartier norm square — checked 2026-10-29
+
+`ArithmeticCartierGenericNorm` constructs the actual generic target of the
+height-one norm comparison: algebra K⊗Γ(E,O), actual scalar-extended coefficient
+sections for L/M/L⊗M, and SAME intrinsic original section multiplication.
+Geometry produces the finite basis/invertibility. Existing narrow finite norm
+multiplication constructs the map, with WHOLE basis independence and generator
+coefficient1 for EVERY genuine frame. No determinant map/frame/scalar is supplied.
+
+Receipt `verification/codex-deligne-arithmetic-cartier-generic-norm-20261029`
+binds12 standard-only ordinary/type reports and321 exact owners (2fresh,
+319retained). Existing FiniteNormMultiplicationCore freshly reused. New defaults,
+no new optional-index exclusion. No whole-branch acceptance.
+
+The height-one maps STILL require comparison to this SAME generic map through
+actual section/base-change identifications, then global lattice descent. This
+actual generic target alone is not arithmetic descent or final pairing/cube/
+Mumford/isometry. FULL paper ACTIVE; independent Mumford12, higher-rank perfect
+derived determinant attachment and absolute metrics remain open. Required
+SAME-global-e original-point residue glue is being composed in an isolated
+Jorgenson receiver, preserving this norm-descent critical path.

@@ -1,0 +1,14 @@
+import RequestProject.Deligne.ArithmeticCartierGenericNorm
+
+#print axioms ArithCoh.Deligne.arithmeticCartierGenericAlgebra
+#print axioms ArithCoh.Deligne.arithmeticCartierGenericSections
+#print axioms ArithCoh.Deligne.arithmeticCartierGenericSections_invertible
+#print axioms ArithCoh.Deligne.arithmeticCartierGenericBasis
+#print axioms ArithCoh.Deligne.arithmeticCartierGenericTensor
+#print axioms ArithCoh.Deligne.arithmeticCartierGenericNormSquareInBasis
+#print axioms ArithCoh.Deligne.arithmeticCartierGenericNormSquare
+#print axioms ArithCoh.Deligne.arithmeticCartierGenericNormSquare_eq_basis
+#print axioms ArithCoh.Deligne.arithmeticCartierGenericNormSquare_generator
+#print axioms ArithCoh.Mumford.FiniteNormSquare.localNormSquareAlongMultiplication
+#print axioms ArithCoh.Mumford.FiniteNormSquare.localNormSquareAlongMultiplication_basis_independent
+#print axioms ArithCoh.Mumford.FiniteNormSquare.localNormSquareAlongMultiplication_generator
