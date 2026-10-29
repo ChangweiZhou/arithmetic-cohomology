@@ -621,3 +621,12 @@ Next: Actual constructed cutoff and original area-chart transport,normalized ori
 ## CURRENT original weak-Green producer qualified —2026-10-29
 
 318tracked source/artifact pins asserted;284fresh focused compiler checks plus34exact retained source/artifacts;54distinct ordinary recursive reports standard-only and8actual operator/test types printed. Historical312source/58entry scoped receipt included exact4arithmetic+2Wentworth inputs;these provenance/scopes remain explicit. Commands use default resources,while existing scoped source limits (8max800k,2synth100k) are unchanged and bound;no blanket200klegacy claim. No source owner migrated or edited,including5scratch/full-Core facade differences. Actual normalized-potential L2/direct weak uniqueness are next unaccepted new proofs;no intrinsic metric/spectral identification/final RR claim. Receipt:docs/Faltings/Takeover20261028/green-current-original-weak-qualification/receipt.json.
+
+
+## ACTUAL original normalized Green potential L2 —2026-10-29
+
+actualGreenGlobalCutoff_memLp_two transports genuine logarithmic square integrability through the original Borel chart and SAME actual area. actualGreenNormalizedPotential_memLp_two proves SAME actual normalized potential is L2 using constructed smooth regular part. All3literal-type certificates/recursive reports standard-only;prior alias-corrupted candidate rejected and repaired.
+
+322exact source/config pins;independent selected producer/importing audits in exact-current source fixture and publication;both6standard-only ordinary reports including3LITERAL original-type certificates. New source default limits;historical input scoped options retained explicitly. Receipt:docs/Faltings/Takeover20261028/green-actual-original-potential-l2/receipt.json.
+
+Next:Direct SAME actual full-test weak uniqueness,then intrinsic Green pole/frame covariance and original final metric/RR consumer.

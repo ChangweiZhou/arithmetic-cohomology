@@ -128,3 +128,28 @@ requires actual operator/eigenfunction/area/sign/scaling attachment and an
 L2 logarithmic pole producer. No inference from that abstract uniqueness
 to intrinsic original metric covariance is made. The older four-input
 provenance remains explicit until current qualification.
+
+
+## Actual original Green L2 producer after admission guard repair
+
+The current original full-test weak-Green closure is now qualified at318
+source/artifact pins,284fresh focused checks and54distinct standard-only
+recursive reports (historical58entries included duplicates). Its exact
+scoped inputs and inherited source options remain recorded;no unrelated
+main/canonical-measure release or abstract-spectrum identification follows.
+
+New actualGreenGlobalCutoff_memLp_two transports the genuine constructed
+cutoff's squared singularity through the actual Borel chart and SAME area.
+actualGreenNormalizedPotential_memLp_two proves SAME original normalized
+potential is L2 from its actual smooth correction.322source/config pins and
+independent selected producer/audits pass in both exact-current environments,
+with6standard-only reports INCLUDING3literal original-type certificates.
+An earlier UNPUBLISHED local-alias candidate corrupted P/A binder types and
+printed sorryAx;it was rejected,all aliases removed,and literal original
+binders plus exported-type guards now pass. The diagnostic is preserved as
+rejected evidence,not an accepted source.
+
+Direct full-original-test weak uniqueness via actual smooth mean-zero
+Poisson surjectivity and actual L2 density is implemented and under audit.
+No intrinsic pole/frame metric covariance or final original FRR is claimed
+until the actual same-function/map comparisons and remaining consumers pass.

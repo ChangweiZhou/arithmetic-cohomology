@@ -1,0 +1,142 @@
+REJECTED UNPUBLISHED CANDIDATE ONLY. Literal-binder repaired source and both6-report/type-guard audits are the accepted result.
+
+'ArithCoh.Faltings.RiemannRochConstruction.actualGreenConstructedCutoff_memLp_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Faltings.RiemannRochConstruction.actualGreenGlobalCutoff_memLp_two' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Faltings.RiemannRochConstruction.actualGreenNormalizedPotential_memLp_two' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Faltings.RiemannRochConstruction.actualGreenGlobalCutoff_memLp_two : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth :
+    AlgebraicGeometry.SmoothOfRelativeDimension 1
+      (ArithCoh.Archimedean.genericFibreMap C.toProjectiveFlatRelativeCurve))
+  (P : ArithCoh.Archimedean.ComplexFibreFiniteFramePartition sorry σ ⋯ sorry)
+  (A : ArithCoh.Archimedean.ComplexFibreSmoothAreaDensity sorry σ ⋯ sorry)
+  (q : ArithCoh.Archimedean.ComplexRationalPoint C.toProjectiveFlatRelativeCurve σ),
+  MeasureTheory.MemLp (ArithCoh.Archimedean.complexFibreGlobalCutoffNegLog C.toProjectiveFlatRelativeCurve σ hSmooth q)
+    2
+    (ArithCoh.Archimedean.complexFibreGlobalAreaMeasure C.toProjectiveFlatRelativeCurve σ hSmooth
+      (SheafOfModules.unit C.X.ringCatSheaf) sorry sorry)
+theorem ArithCoh.Faltings.RiemannRochConstruction.actualGreenGlobalCutoff_memLp_two : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth :
+    AlgebraicGeometry.SmoothOfRelativeDimension 1
+      (ArithCoh.Archimedean.genericFibreMap C.toProjectiveFlatRelativeCurve))
+  (P : ArithCoh.Archimedean.ComplexFibreFiniteFramePartition sorry σ ⋯ sorry)
+  (A : ArithCoh.Archimedean.ComplexFibreSmoothAreaDensity sorry σ ⋯ sorry)
+  (q : ArithCoh.Archimedean.ComplexRationalPoint C.toProjectiveFlatRelativeCurve σ),
+  MeasureTheory.MemLp (ArithCoh.Archimedean.complexFibreGlobalCutoffNegLog C.toProjectiveFlatRelativeCurve σ hSmooth q)
+    2
+    (ArithCoh.Archimedean.complexFibreGlobalAreaMeasure C.toProjectiveFlatRelativeCurve σ hSmooth
+      (SheafOfModules.unit C.X.ringCatSheaf) sorry sorry) :=
+fun {K} [Field K] [NumberField K] C σ hSmooth P A q =>
+  let Ω := ArithCoh.Archimedean.complexFibreCutoffLogChartTarget C.toProjectiveFlatRelativeCurve σ hSmooth q;
+  let a := ArithCoh.Archimedean.complexFibreCutoffLogChartPole C.toProjectiveFlatRelativeCurve σ hSmooth q;
+  let ha := ArithCoh.Archimedean.complexFibreCutoffLogChartPole_mem C.toProjectiveFlatRelativeCurve σ hSmooth q;
+  let j := ArithCoh.Archimedean.complexFibreCanonicalUnitFrameChart C.toProjectiveFlatRelativeCurve σ q;
+  let g := ArithCoh.Archimedean.chartCutoffNegLogPotential Ω a ha;
+  have hgm := ArithCoh.Archimedean.chartCutoffNegLogPotential_measurable Ω a ha;
+  have hg := ArithCoh.Faltings.RiemannRochConstruction.actualGreenConstructedCutoff_memLp_two Ω a ha;
+  have hs := (MeasureTheory.memLp_two_iff_integrable_sq_norm (Measurable.aestronglyMeasurable hgm)).mp hg;
+  have hi :=
+    ArithCoh.Archimedean.complexFibreBorelChartExtension_integrable C.toProjectiveFlatRelativeCurve σ hSmooth
+      (SheafOfModules.unit C.X.ringCatSheaf) sorry sorry j (fun z => ↑(‖g z‖ ^ 2))
+      (Measurable.comp Complex.measurable_ofReal (Measurable.pow_const (Measurable.norm hgm) 2))
+      (MeasureTheory.Integrable.ofReal hs) (tsupport ⇑(ArithCoh.Archimedean.chartLogCutoff Ω a ha))
+      (TestFunction.hasCompactSupport (ArithCoh.Archimedean.chartLogCutoff Ω a ha))
+      (TestFunction.tsupport_subset (ArithCoh.Archimedean.chartLogCutoff Ω a ha)) fun z hz =>
+      have he := ArithCoh.Archimedean.chartCutoffNegLogPotential_eq_zero_off_cutoff Ω a ha hz;
+      of_eq_true
+        (Eq.trans
+          (congrFun'
+            (congrArg Eq
+              (congrArg Complex.ofReal
+                (Eq.trans (congrFun' (congrArg HPow.hPow (Eq.trans (congrArg norm he) norm_zero)) 2)
+                  (zero_pow (of_eq_true (Eq.trans (congrArg Not (OfNat.ofNat_ne_zero._simp_1 2)) not_false_eq_true))))))
+            0)
+          (eq_self 0));
+  have heq := fun p =>
+    id
+      (if hp :
+          p ∈
+            (ArithCoh.Archimedean.complexFibreLineFrameChart C.toProjectiveFlatRelativeCurve σ hSmooth
+                (SheafOfModules.unit C.X.ringCatSheaf) j).source then
+        of_eq_true
+          (Eq.trans
+            (congr
+              (congrArg Eq
+                (congrArg Complex.re
+                  ((fun x_0 x_1 f => (fun x_0 x_1 => Set.indicator_of_mem hp) x_0 x_1 f) ℂ Complex.instZero fun p =>
+                    ↑(‖g
+                            (↑(ArithCoh.Archimedean.complexFibreLineFrameChart C.toProjectiveFlatRelativeCurve σ hSmooth
+                                  (SheafOfModules.unit C.X.ringCatSheaf) j)
+                              p)‖ ^
+                        2))))
+              (congrFun'
+                (congrArg HPow.hPow
+                  (congrArg norm
+                    ((fun x_0 x_1 f => (fun x_0 x_1 => Set.indicator_of_mem hp) x_0 x_1 f) ℂ Complex.instZero fun p =>
+                      g
+                        (↑(ArithCoh.Archimedean.complexFibreLineFrameChart C.toProjectiveFlatRelativeCurve σ hSmooth
+                              (SheafOfModules.unit C.X.ringCatSheaf) j)
+                          p))))
+                2))
+            (eq_self
+              (‖g
+                    (↑(ArithCoh.Archimedean.complexFibreLineFrameChart C.toProjectiveFlatRelativeCurve σ hSmooth
+                          (SheafOfModules.unit C.X.ringCatSheaf) j)
+                      p)‖ ^
+                2)))
+      else
+        of_eq_true
+          (Eq.trans
+            (congr
+              (congrArg Eq
+                (congrArg Complex.re
+                  (Eq.trans
+                    (congrFun'
+                      (congrArg
+                        (ArithCoh.Archimedean.complexFibreLineFrameChart C.toProjectiveFlatRelativeCurve σ hSmooth
+                              (SheafOfModules.unit C.X.ringCatSheaf) j).source.indicator
+                        (funext fun p =>
+                          Complex.ofReal_pow
+                            ‖g
+                                (↑(ArithCoh.Archimedean.complexFibreLineFrameChart C.toProjectiveFlatRelativeCurve σ
+                                      hSmooth (SheafOfModules.unit C.X.ringCatSheaf) j)
+                                  p)‖
+                            2))
+                      p)
+                    (Set.indicator_of_notMem (of_eq_true (Eq.trans (congrArg Not (eq_false hp)) not_false_eq_true))
+                      fun p =>
+                      ↑‖g
+                              (↑(ArithCoh.Archimedean.complexFibreLineFrameChart C.toProjectiveFlatRelativeCurve σ
+                                    hSmooth (SheafOfModules.unit C.X.ringCatSheaf) j)
+                                p)‖ ^
+                        2))))
+              (Eq.trans
+                (congrFun'
+                  (congrArg HPow.hPow
+                    (Eq.trans
+                      (congrArg norm
+                        (Set.indicator_of_notMem (of_eq_true (Eq.trans (congrArg Not (eq_false hp)) not_false_eq_true))
+                          fun p =>
+                          g
+                            (↑(ArithCoh.Archimedean.complexFibreLineFrameChart C.toProjectiveFlatRelativeCurve σ hSmooth
+                                  (SheafOfModules.unit C.X.ringCatSheaf) j)
+                              p)))
+                      norm_zero))
+                  2)
+                (zero_pow (of_eq_true (Eq.trans (congrArg Not (OfNat.ofNat_ne_zero._simp_1 2)) not_false_eq_true)))))
+            (eq_self 0)));
+  have hsGlobal := MeasureTheory.Integrable.congr (MeasureTheory.Integrable.re hi) (Filter.Eventually.of_forall heq);
+  (MeasureTheory.memLp_two_iff_integrable_sq_norm
+        (Measurable.aestronglyMeasurable
+          (ArithCoh.Archimedean.complexFibreGlobalCutoffNegLog_measurable C.toProjectiveFlatRelativeCurve σ hSmooth
+            q))).mpr
+    hsGlobal
