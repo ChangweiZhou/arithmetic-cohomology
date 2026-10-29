@@ -112,9 +112,10 @@ adapters retain their hypotheses. None constructs the actual Quillen metric,
 Bott–Chern anomaly, canonical DRR map or same-map isometry.
 
 Independent constant-12 Mumford is a prerequisite to Deligne9.9;9.7/9.8
-do not prove it. Actual RΓ attachment, higher vanishing, intrinsic pairing
-unit/tensor attachment and frame/cover/base-change descent remain explicit
-required gates. The published complex-fibre omegaAdj/Kähler map on Jorgenson
+do not prove it. Actual RΓ/determinant attachment, intrinsic pairing unit/tensor and
+cover/base-change descent remain explicit required gates. Existing original
+higher-vanishing/full-Cech-model producers are now located and must be reused,
+not re-proved; see the donor correction below. The published complex-fibre omegaAdj/Kähler map on Jorgenson
 `bd5aa1830` closes genuine complex-fibre sheaf gluing only, superseding the
 older local-atlas status above; integral duality/lattices are separate.
 
@@ -123,3 +124,21 @@ the paper. This does not remove any integral comparison actually required by
 a numbered paper statement or its Jorgenson consumer. Smooth9.9 is consumed
 only with its actual smoothness/base hypotheses. No new theorem or proof
 acceptance is asserted by this documentation correction.
+
+## Existing derived/cohomology donor correction
+
+The original all-q≥2 vanishing is already proved by
+SerreLambda.ArithmeticAmplitude.arithmetic_HR_subsingleton. The original finite
+projective model maps to the FULL integer-graded ambient Cech complex by
+CommonCechFiniteModel.commonCechModelToFullZ_quasiIso. These current DRR owner
+bytes (also FullCechAtlasComparison) match Mumford3c46760b3's inventory and
+the accepted October10 source manifest. This corrects the earlier inference
+that higher vanishing was mathematically missing.
+
+The required CURRENT import closure is being freshly revalidated in the
+Mumford lane (269 owners,188 affected checks,81 unaffected qualified leaves);
+this source identity is not a whole-current-DRR-closure acceptance. Exact
+derived RΓ/determinant interpretation and actual consumer attachment still
+require inspection. Independent constant12 Mumford, actual intrinsic maps
+and metrics remain separate. Reuse the existing infrastructure; do not
+restart the standalone outside-paper DRR backlog.
