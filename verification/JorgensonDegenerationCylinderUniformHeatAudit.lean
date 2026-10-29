@@ -1,0 +1,15 @@
+import RequestProject.Jorgenson.Degeneration.SpinHeatSmoothingMultiplier
+import RequestProject.Jorgenson.Degeneration.SpinCylinderHeatSmoothing
+import RequestProject.Jorgenson.Degeneration.SpinCylinderHeatTimeBound
+import RequestProject.Jorgenson.Degeneration.DelignePicardRankReduction
+import RequestProject.Jorgenson.Degeneration.PlumbingGraftedMetric
+
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.heatGeneratorMultiplier_bounds
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.cylinderHeat_laplacian_opNorm_le
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.cylinderHeat_laplacian_norm_le
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.cylinderHeat_time_difference_bound
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.physicalCylinderHeat_laplacian_norm_le
+#print axioms ArithCoh.Jorgenson.Degeneration.DelignePicard.rank_only
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedMetric_exterior_weight
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedMetric_neck_weight
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedCoreLength_exact

@@ -1594,3 +1594,13 @@ New user audit received and sent in full to both existing collaborators. Its all
 Constructed the actual heat semigroup in the original metric-weighted physical spin L² space using the previously constructed normalization unitary. Proved exact normalization, zero-time identity, nonnegative-time composition, contraction, strong initial value, physical Laplacian domain/action and its time heat equation. Proved uniqueness of classical cylinder L² heat trajectories with a specified strong initial value, directly from nonnegative energy; uniqueness is not supplied as an input.
 
 Verification: `verification/jorgenson-degeneration-physical-cylinder-heat-20261029/receipt.json`: three fresh default-limit builds, fifteen ordinary reports, source/config/prior-receipt checks and panic rejection passed. Pointwise geometric heat-kernel construction, uniform pointwise estimates, compact gluing and relative trace theory remain open.
+
+## 2026-10-29 — Uniform cylinder smoothing and whole-Picard reduction
+
+Proved `||Δ H(t)|| ≤ exp(-1)/t` for the SAME original cylinder operator, independently of the pinching length, the corresponding original metric-weighted spin estimate, and operator-norm time control for `0 < s ≤ t` with constant `exp(-1)/s`. These are operator bounds; no uniform pointwise geometric kernel or relative trace bound is inferred.
+
+In direct response to the new audit, `DelignePicardRankReduction.rank_only` proves the §11.2 algebraic reduction on any entire additive Picard group × rank. It uses Serre symmetry for every class and requires no degree factorization or degree-indexed selected family. This repairs the algebraic statement scope only: production of the actual canonical-map defect, extension-additivity and all-line-bundle Serre compatibility remains open.
+
+Verification: `verification/jorgenson-degeneration-cylinder-uniform-heat-20261029/receipt.json`: four fresh default-limit builds, nine ordinary axiom reports, source/config/prior-receipt checks, no PANIC.
+
+Convention gate: the source's positive-square-root torsion norm and inverse-square-root spectral norm are on the same displayed carrier and differ by the actual determinant. The older claim that these are automatically dual conventions is not an accepted canonical-map comparison. Anomaly cancellation does not determine an absolute norm. A candidate native comparison file is uncommitted/unverified; its missing native analytic dependency artifacts must be validated before acceptance.
