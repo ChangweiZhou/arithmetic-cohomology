@@ -1518,3 +1518,22 @@ Receipt: `verification/jorgenson-degeneration-cusp-neighborhood-area-20261029/re
 Exact original W/epsilon neighborhood and family cutoff attachment still need
 checking before a full D1 completion claim. D1b and later degeneration
 endpoints remain open; this result is not D3/D4 heat analysis.
+
+## Original W-exterior comparison and SAME global family limit (2026-10-29)
+
+`exists_normalization_area_comparison` PRODUCES a positive epsilon and proves
+native global area of the complement of the ORIGINAL coordinate W_(2epsilon)
+exterior is bounded by ofReal(2-2*pi/log(2epsilon)) for one node. The actual
+coordinate exterior is defined by the original two marked charts, and its
+closed-boundary complement is bounded by slightly larger actual open cusp
+neighborhoods. No comparison, volume, or cutoff witness is supplied.
+`graftedMetric_first_to_cuspGlobalMetric` and the second-branch Jacobian
+version attach every spatial differential's compact-uniform family limit to
+the SAME constructed global cusp metric. Exterior coefficient equality is
+literal and parameter-independent.
+
+Receipt: `verification/jorgenson-degeneration-original-exterior-area-20261029/receipt.json`.
+The final source-convention audit must still align the printed epsilon/2 vs
+epsilon fixed/hyperbolic regions with the construction's fixed radius>1/2,
+hyperbolic radius<=1/4 and transition annulus. D1 is not promoted to full
+completion before that audit. D1b, compact spin attachment and D3-D6 remain open.

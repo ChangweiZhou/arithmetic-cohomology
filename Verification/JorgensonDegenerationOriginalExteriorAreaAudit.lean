@@ -1,0 +1,16 @@
+import RequestProject.Jorgenson.Degeneration.PlumbingCuspExteriorRadius
+import RequestProject.Jorgenson.Degeneration.PlumbingActualMetricFamilyLimit
+import RequestProject.Jorgenson.Degeneration.PlumbingGraftedMetric
+
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.normalizationExteriorAt
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.first_coordinate_neighborhood
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.second_coordinate_neighborhood
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.normalizationExteriorAt_compl_subset
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.normalizationExteriorAt_area_comparison
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.exists_normalization_area_comparison
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedMetric_first_to_cuspGlobalMetric
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedMetric_second_to_cuspGlobalMetric
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedMetric_exterior_cuspGlobalMetric
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedMetric_exterior_weight
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedMetric_neck_weight
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedCoreLength_exact
