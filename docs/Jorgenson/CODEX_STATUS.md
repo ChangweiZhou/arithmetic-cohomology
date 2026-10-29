@@ -1580,3 +1580,11 @@ The TIME derivative heat PDE, pointwise kernels, periodization and uniform
 geometric bounds still remain OPEN. Domain membership/action is not claimed
 as a completed heat equation or D3/D4 theorem. Full paper objective remains
 active, including the remaining geometry, marked periods and relative traces.
+
+## 2026-10-29 — Actual cylinder heat time equation
+
+Produced the operator-norm time derivative of the actual cylinder heat semigroup, and proved every L² trajectory solves the heat equation for the SAME original closed unbounded cylinder Laplacian, with its produced domain witness. The proof differentiates compact spectral Banach curves by Bochner integration and evaluation, then applies the actual continuous functional calculus. No derivative/PDE endpoint is an input.
+
+Verification: `verification/jorgenson-degeneration-cylinder-heat-equation-20261029/receipt.json`: five fresh default-limit builds, fifteen ordinary axiom reports, source/config pins and prior receipts verified; PANIC/exception/backtrace output rejected. This is the infinite-cylinder operator equation, not a pointwise geometric heat kernel, compact relative trace, or full D3/D4 result.
+
+New user audit received and sent in full to both existing collaborators. Its all-Picard scope, absolute canonical-map normalization and spectral convention findings remain substantive obligations. Algebraic anomaly cancellation does not fix absolute normalization. Older whole-branch sweeps certify only their recorded scope, not the entire current branch.
