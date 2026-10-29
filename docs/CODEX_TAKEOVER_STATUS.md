@@ -683,3 +683,12 @@ actualHorizontalResiduePointTensorIso_sequential_section and _native_raw elimina
 228exact source/config pins;independent selected producer/importing audits in exact-current source fixture and publication;both4standard-only ordinary reports including0LITERAL original-type certificates. New source default limits;historical input scoped options retained explicitly. Receipt:docs/Faltings/Takeover20261028/residue-point-tensor-sequential/receipt.json.
 
 Next:Compute genuine residue point tensor norm with SAME e and actual Cartier dual metric,including OTHER-support Green product;compare native complex determinant.
+
+
+## Genuine native residue point metric with whole frame independence —2026-10-29
+
+The actual native point norm is constructed on the literal sheaf-pullback carrier and computed as |actual coordinate/J| times ALL OTHER support Green values. Supportpoints,positive factors and J nonvanishing are produced. Actual global sections normalize the SAME point-fibre vector;one nonzero original section is produced from invertibility and proves WHOLE residue functional equality across arbitrary original frames. The resulting whole point norm is frame independent. Original October11 Green construction is CLOSED and reused unchanged;this is its concrete residue metric consumer. Canonical tensor/SAME-e identification is not inferred merely from defining a core.
+
+514exact source/config pins;independent selected producer/importing audits in exact-current source fixture and publication;both14standard-only ordinary reports including0LITERAL original-type certificates. New source default limits;historical input scoped options retained explicitly. Receipt:docs/Faltings/Takeover20261028/residue-point-intrinsic-metric/receipt.json.
+
+Next:Apply exact SAME-global-e/Cartier tensor normalization to identify canonical metric,then SAME native complex determinant and original horizontal adjunction→quadratic→intrinsic RR.
