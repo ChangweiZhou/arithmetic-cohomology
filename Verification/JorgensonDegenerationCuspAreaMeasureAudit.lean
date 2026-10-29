@@ -1,0 +1,11 @@
+import RequestProject.Jorgenson.Degeneration.PlumbingCuspAreaMeasure
+import RequestProject.Jorgenson.Degeneration.PlumbingGraftedMetric
+
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.cuspHalfDisk
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.cuspChartArea
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.cuspChartArea_mono
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedCuspChartArea_le
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.cuspAdaptedBackground_area_measure_bounds
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedMetric_exterior_weight
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedMetric_neck_weight
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedCoreLength_exact

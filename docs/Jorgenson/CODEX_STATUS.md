@@ -1285,3 +1285,17 @@ plumbing parameter. Both branch limits now refer to actual geometric domains.
 Receipt: `verification/jorgenson-degeneration-two-branch-limit-20261028/receipt.json`.
 The global area comparison and global limit-space/metric attachment remain
 open, as do full Fay marking, kernel/relative trace and all-genus endpoints.
+
+## Native limiting cusp area measures (2026-10-28)
+
+`cuspChartArea` is the actual complex-coordinate area measure: Euclidean area
+restricted to the punctured half-disk, weighted by the conformal density.
+`cuspAdaptedBackground_area_measure_bounds` produces domination by the
+hyperbolic cusp area measure on BOTH branches of the SAME constructed global
+background. This is an inequality of measures, not an assumed integral bound.
+
+Receipt: `verification/jorgenson-degeneration-cusp-area-measure-20261028/receipt.json`.
+The exact finite cusp volume in this native complex-coordinate measure,
+global atlas/normalization area gluing and full paper bound (2.4) remain open.
+The earlier exact logarithmic model integral is not yet identified with this
+native measure's mass. No full degeneration endpoint is inferred.
