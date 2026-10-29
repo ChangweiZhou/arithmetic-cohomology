@@ -1,0 +1,33 @@
+import RequestProject.Jorgenson.Degeneration.FaltingsOriginalPointOmegaAdjKaehler
+
+#print axioms ArithCoh.Jorgenson.Degeneration.FaltingsOriginalPointOmegaAdjKaehler.originalPointEvaluation
+#print axioms ArithCoh.Jorgenson.Degeneration.FaltingsOriginalPointOmegaAdjKaehler.originalDifferential
+#print axioms ArithCoh.Jorgenson.Degeneration.FaltingsOriginalPointOmegaAdjKaehler.originalRawCoordinate
+#print axioms ArithCoh.Jorgenson.Degeneration.FaltingsOriginalPointOmegaAdjKaehler.originalGlobalCoordinate
+#print axioms ArithCoh.Jorgenson.Degeneration.FaltingsOriginalPointOmegaAdjKaehler.originalJacobian
+#print axioms ArithCoh.Jorgenson.Degeneration.FaltingsOriginalPointOmegaAdjKaehler.originalGlobal_jacobian_coordinates
+#print axioms ArithCoh.Jorgenson.Degeneration.FaltingsOriginalPointOmegaAdjKaehler.actualPoint_differential_ne_zero
+#print axioms ArithCoh.Jorgenson.Degeneration.FaltingsOriginalPointOmegaAdjKaehler.actualPoint_omegaAdjKaehler_coefficient_div_jacobian
+#print axioms ArithCoh.Jorgenson.OmegaAdjKaehler.omegaAdjKaehlerIso
+#print axioms ArithCoh.Jorgenson.OmegaAdjKaehler.omegaAdjKaehlerIso_raw_coordinates
+#print axioms ArithCoh.Jorgenson.OmegaAdjKaehler.omegaAdjKaehlerIso_raw_generator
+#print axioms ArithCoh.Jorgenson.OmegaAdjKaehler.omegaAdjKaehlerIso_jacobian_generator_basic
+
+-- Inspect the EXACT inferred certificate propositions, not just their names.
+
+#check ArithCoh.Jorgenson.Degeneration.FaltingsOriginalPointOmegaAdjKaehler.originalPointEvaluation
+#check ArithCoh.Jorgenson.Degeneration.FaltingsOriginalPointOmegaAdjKaehler.originalDifferential
+#check ArithCoh.Jorgenson.Degeneration.FaltingsOriginalPointOmegaAdjKaehler.originalRawCoordinate
+#check ArithCoh.Jorgenson.Degeneration.FaltingsOriginalPointOmegaAdjKaehler.originalGlobalCoordinate
+#check ArithCoh.Jorgenson.Degeneration.FaltingsOriginalPointOmegaAdjKaehler.originalJacobian
+#check ArithCoh.Jorgenson.Degeneration.FaltingsOriginalPointOmegaAdjKaehler.originalGlobal_jacobian_coordinates
+#check ArithCoh.Jorgenson.Degeneration.FaltingsOriginalPointOmegaAdjKaehler.actualPoint_differential_ne_zero
+#check ArithCoh.Jorgenson.Degeneration.FaltingsOriginalPointOmegaAdjKaehler.actualPoint_omegaAdjKaehler_coefficient_div_jacobian
+
+run_cmd Lean.Elab.Command.liftTermElabM do
+  for n in [``ArithCoh.Jorgenson.Degeneration.FaltingsOriginalPointOmegaAdjKaehler.originalGlobal_jacobian_coordinates,
+    ``ArithCoh.Jorgenson.Degeneration.FaltingsOriginalPointOmegaAdjKaehler.actualPoint_differential_ne_zero,
+    ``ArithCoh.Jorgenson.Degeneration.FaltingsOriginalPointOmegaAdjKaehler.actualPoint_omegaAdjKaehler_coefficient_div_jacobian] do
+    let ci ← Lean.getConstInfo n
+    unless (← Lean.Meta.isProp ci.type) do
+      throwError "Expected an actual proved proposition: {n}"
