@@ -393,3 +393,23 @@ comparisons. Canonical pairing/cube descent, higher-rank perfect model,
 independent constant12 Mumford and SAME-map absolute metrics stay open.
 Full Deligne paper formalization remains ACTIVE, with paper-specific proper
 smooth-family hypotheses; no extra bad-reduction arithmetic extension.
+
+## SAME native contraction and complex-extension square — checked 2026-10-29
+
+`IntegralExteriorContraction` directly consumes existing HermitianCompare's
+acyclicDet/spec. The WHOLE native integral determinant transport composed with
+the explicit exterior-Hom comparison equals that same contraction scalar times
+identity, orientation exterior(d) composed with psi. Its literal K-coordinate
+formula is proved. `IntegralExteriorScalarExtension` proves the WHOLE native
+coordinate square under generic-field scalar extension, including the actual
+complex embeddings via their algebra structures. No free correcting scalar,
+map-square premise or absolute norm is supplied.
+
+Nine ordinary reports include the original HermitianCompare transport and
+acyclic-contraction identifications. Exact20-owner receipt:
+`verification/codex-deligne-integral-contraction-20261029` (8 retained b30 owners,
+10 freshly checked existing HermitianCompare owners,2 new default-limit owners).
+TwoTermComp's two inherited local2M options are unchanged and documented;
+no new increase. Ordered exact-sequence/graded signs remain the next comparison.
+Canonical pairing/cube descent, higher-rank perfect models, independent Mumford12
+and SAME canonical-map metric normalization remain open; full paper ACTIVE.

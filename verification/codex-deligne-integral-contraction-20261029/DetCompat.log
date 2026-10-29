@@ -1,0 +1,9 @@
+RequestProject/Deligne/DetCompat.lean:173:0: warning: automatically included section variable(s) unused in theorem `ArithCoh.Deligne.detMul_baseChange`:
+  [Module.Finite R A]
+  [Projective R A]
+  [Module.Finite R C]
+  [Projective R C]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Module.Finite R A] [Projective R A] [Module.Finite R C] [Projective R C] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
