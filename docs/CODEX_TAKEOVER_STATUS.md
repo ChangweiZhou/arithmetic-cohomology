@@ -10,7 +10,8 @@ files are not blindly merged. Only reviewed source closures are integrated.
 
 `rr/FaltingsRRActualFinalAssembly03.lean::actualFaltingsRiemannRoch`, rewritten
 as the approved original arithmetic-surface line-bundle formula
-χ(D) = (D·D − κ_ω(D))/2 + χ(0), ω = omegaAdj C with chosen-chart residue metric,
+χ(D) = (D·D − κ_ω(D))/2 + χ(0), ω = omegaAdj C with its required original intrinsic metric (chosen-chart residue construction
+is intermediate until covariance/identification is proved),
 for every supplied area density, including genus zero. The existing reviewed
 source still uses its superseded divisor interface; no final acceptance is claimed.
 
@@ -36,6 +37,13 @@ source still uses its superseded divisor interface; no final acceptance is claim
   and native determinant-image datum. Every E point has a produced nonzero-J
   original chart. Eight selected producers, 163-source bound closure and 51
   standard-only named reports in both environments: residue-h0/receipt.json.
+
+* **Checked new remediation:** actual global Γ(E,O)-linear coefficient/J residue
+  embedding of literal native H0. Its literal image is finite/full K-span in
+  SAME original generic field (IsLattice K), with native image equivalence.
+  One producer, 164 bound sources and 62 standard-only named reports in both
+  environments: residue-global/receipt.json. No trace-dual or chart independence
+  premise/claim. Source-adequacy response: FALTINGS_HOSTILE_AUDIT_RESPONSE_20261028.md.
 
 ## Shortest remaining dependency chain
 
@@ -71,3 +79,25 @@ upstream scoped resource options are inventoried in receipts and never raised.
 All compiler calls use the shared owner-faltings wrapper. Standing human approval
 covers audited milestone pushes to this exact private branch, after fetch/rebase,
 without force. No unrelated source owner is changed.
+
+## Hostile-audit acceptance gates (active Faltings only)
+
+Both supplied October28 source audits were read. IUT/Muse are outside this lane.
+The older J≠0 criticism is obsolete: a1b22eb94 proves actual nonvanishing without
+hJ or nondegeneracy input; fedd8f88c proves native H0 and pointwise chart existence.
+The newer audit correctly leaves the SAME coefficient/J lattice → trace dual →
+finite determinant norm → Archimedean residue/trace comparison open.
+An abstract isomorphic rank-one module does not satisfy this gate.
+
+Required metric test: at one actual complex point and two actual local
+coordinates z and z′=a z, prove the precise coefficient/Jacobian transformation,
+the Green regularization/dualizing-frame covariance, and equality of the resulting
+norms if an intrinsic metric theorem is claimed. Also compare the independently
+constructed determinant norm through the SAME normalized geometric map, rather
+than define one norm by rescaling the other. Classical.choice of a chart is not
+an invariance theorem. A chosen-data numerical identity may retain its choices only as an intermediate;
+it does not complete the original intrinsic FRR theorem. The intrinsic metric
+identification/covariance must be proved or derived through the SAME canonical
+map before final acceptance. No weakening of the final theorem is authorized.
+The published complex-fibre omegaAdjKaehlerIso is only the geometric sheaf
+comparison; it is neither integral derived duality nor a trace/metric isometry.
