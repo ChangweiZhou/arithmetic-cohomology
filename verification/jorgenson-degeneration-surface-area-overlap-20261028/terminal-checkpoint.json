@@ -1,0 +1,54 @@
+[
+  {
+    "name": "build-ConformalSurfaceAreaOverlap",
+    "argv": [
+      "python3",
+      "/private/tmp/arithmetic-cohomology-lean-serial.py",
+      "--owner",
+      "jorgenson-audit",
+      "--cwd",
+      "/Users/pencilbard/.codex/worktrees/jorgenson-analytic-assist/arithmetic_cohomology",
+      "--",
+      "python3",
+      "/private/tmp/jorgenson-lean-command-timeout.py",
+      "180",
+      "lake",
+      "env",
+      "lean",
+      "-j1",
+      "-o",
+      ".lake/build/lib/lean/RequestProject/Jorgenson/Degeneration/ConformalSurfaceAreaOverlap.olean",
+      "RequestProject/Jorgenson/Degeneration/ConformalSurfaceAreaOverlap.lean"
+    ],
+    "exit_code": 0,
+    "started_at_utc": "2026-10-29T02:01:59.168931+00:00",
+    "completed_at_utc": "2026-10-29T02:02:10.099985+00:00",
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "name": "audit",
+    "argv": [
+      "python3",
+      "/private/tmp/arithmetic-cohomology-lean-serial.py",
+      "--owner",
+      "jorgenson-audit",
+      "--cwd",
+      "/Users/pencilbard/.codex/worktrees/jorgenson-analytic-assist/arithmetic_cohomology",
+      "--",
+      "python3",
+      "/private/tmp/jorgenson-lean-command-timeout.py",
+      "180",
+      "lake",
+      "env",
+      "lean",
+      "-j1",
+      "Verification/JorgensonDegenerationSurfaceAreaOverlapAudit.lean"
+    ],
+    "exit_code": 0,
+    "started_at_utc": "2026-10-29T02:02:10.100376+00:00",
+    "completed_at_utc": "2026-10-29T02:02:39.486296+00:00",
+    "log_sha256": "40dce2ff353c19651d1d3d304c36a76f54b1a8b49b5e3f492a980baa58e16169",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+]

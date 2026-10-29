@@ -1347,3 +1347,17 @@ Receipt: `verification/jorgenson-degeneration-local-surface-area-20261028/receip
 These are actual local surface measures; their globally assembled measure,
 normalization/cusp attachment and full paper comparison (2.4) remain open.
 The construction is not yet claimed to close the global area endpoint.
+
+## Actual surface area measure overlap equality (2026-10-28)
+
+`AtlasMetric.chartArea_overlap` proves the actual pushed-forward surface area
+measures agree on every measurable subset of the original chart-source
+overlap. The proof constructs the measurable original coordinate regions of
+the SAME surface subset, proves the actual coordinate transition maps one
+region exactly onto the other, and applies the native coordinate measure
+identity. The local surface measures' zero mass outside their chart targets
+is used explicitly; this is not merely coordinate-density equality.
+
+Receipt: `verification/jorgenson-degeneration-surface-area-overlap-20261028/receipt.json`.
+A globally assembled measure with its local restriction and cusp/normalization
+identifications is still required before the complete area comparison (2.4).
