@@ -1859,3 +1859,12 @@ Independent audit `verification/jorgenson-degeneration-cylinder-moving-gaussian-
 Actual translated fixed-size smooth compact cutoffs now have produced plateau/support/reality/norm and centre-independent derivative bounds. Native original-domain Caccioppoli and heat point/Riesz estimates cover every actual half-mode; the literal hyperbolic warp comparison controls moving radial centres. Summing actual original mode kernels gives the SAME full-cylinder heat bound `C(W,t)*exp(-(r-s)^2/(16*t))`, where C is independent of length AND radial position whenever both ACTUAL warp factors are bounded by W. The SAME physical metric-mass kernel has exactly the additional `1/(2*pi)` factor. Radially separated supports retain the corresponding Gaussian gap.
 
 This CLOSES the fixed-window restriction of da8168979 for bounded-warp moving collars. It does NOT prove a full intrinsic hyperbolic-distance estimate, derivative/commutator bounds, compact plumbing spin attachment, surface parametrix/relative traces, cusps, full Fay marking/all-genus assembly or full paper endpoints. Actual separated-strip square integrals and explicit small-time constant growth are being checked next.
+
+
+### 2026-10-29: actual separated physical heat square blocks and small-time powers
+
+Independent audit `verification/jorgenson-degeneration-cylinder-separated-heat-square-20261029/receipt.json`: 6 fresh modules, 27 ordinary standard-only axiom reports, default limits/no PANIC; all prior source/config pins revalidated.
+
+Constructed actual finite radial cylinder strips with their literal measure and joint square-integrability of the SAME original full heat kernel between separated bounded-warp strips. The square integral has the exact strip-width/product Gaussian bound. Both ACTUAL physical measure factors 2*pi cancel the physical kernel square normalization, producing equality of the original physical and coefficient square blocks. Constructed cutoff constants give `C(W,t)<=M(W)/t^4` for 0<t<=1; the genuine exponential series supplies explicit O(t^2) separated original kernel decay and O(t^4) for its literal physical square block, independent of length and moving strip centres.
+
+These are actual model integral estimates, NOT a supplied Hilbert-Schmidt/trace endpoint. The localized original L2 operator/basis-square attachment is next, followed by commutator/compact-family parametrix construction. Actual compact plumbing spin attachment, surface relative traces/cusp spectral theory, full Fay marking/all-genus assembly and full paper endpoints remain OPEN.
