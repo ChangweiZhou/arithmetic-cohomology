@@ -562,3 +562,12 @@ actualHorizontalSupportedUnitH0 is actual canonical pullbackUnitIso transported 
 Both12 ordinary recursive importing reports standard-only;226 exact source pins;all225 unchanged dependencies match tracked HEAD;3configs separately bound;independent default-limit compiler outputs silent (wrapper queues separately recorded). Receipt: docs/Faltings/Takeover20261028/residue-original-unit-native-transport/receipt.json.
 
 Next: Finite trace/norm on literal original supported-unit DB with canonical scalar S;SAME-e,intrinsic Green and original final FRR gates remain open.
+
+
+## ORIGINAL supported native trace determinant and finite norm — 2026-10-29
+
+actualHorizontalSupportedResidueTraceScalar is computed DIRECTLY from actual finite trace in literal original supported-unit and residue native H0 reference bases via canonical pullbackUnitIso/H0 generic map. Its span times literal original DB and SAME residue DW is1,with exact fractional/absolute finite norm and complex-embedding norm product. This reuses the proved global residue trace product,not an assumed determinant scalar.
+
+Both6 ordinary recursive importing reports standard-only;227 exact source pins;all226 unchanged dependencies match tracked HEAD;3configs separately bound;independent default-limit compiler outputs silent (wrapper queues separately recorded). Receipt: docs/Faltings/Takeover20261028/residue-original-supported-trace-norm/receipt.json.
+
+Next: SAME global-e point receiver and exact original negative-Cartier/native complex-term metric comparison;intrinsic normalized Green/final original FRR gates remain open.
