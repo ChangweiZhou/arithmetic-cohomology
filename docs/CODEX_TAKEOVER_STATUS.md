@@ -391,3 +391,12 @@ actualHorizontalLocalJacobianResidue_chart proves literal original coefficient/J
 Both8 ordinary recursive reports standard-only;205 exact source pins;all202 unchanged dependencies match tracked HEAD;21 checked b461 donor source bodies pinned from Git;3configs separately bound;all6 independent producer compiler outputs silent/default limits (wrapper queues separately recorded). Private narrow donor adaptation retains current Core owners;no shared-owner overlay or artifact-identity claim. Receipt: docs/Faltings/Takeover20261028/residue-normal-map-independence/receipt.json.
 
 Next: actual affine restriction compatibility and global original residueH0/trace-dual lattice descent. Minimal finite determinant norm/product,actual Archimedean same-map trace/residue,intrinsic metric covariance and final original arithmetic-surface FRR remain OPEN.
+
+
+## SAME actual residue commutes with affine restriction — 2026-10-29
+
+ResidueRestriction.actualHorizontalLocalJacobianResidue_restrict proves literal original coefficient/J residue commutes with actual sheaf restriction. SAME original signed/rational Jacobian and Cartier generator/equation restrict exactly,without a unit factor;chosen ambient lifts removed geometrically.
+
+Both6 ordinary recursive importing reports standard-only;206 exact source pins;all205 unchanged dependencies match tracked HEAD;3configs separately bound;independent default-limit compiler outputs silent (wrapper queues separately recorded). Receipt: docs/Faltings/Takeover20261028/residue-restriction-compatibility/receipt.json.
+
+Next: arbitrary affine-chart global map independence and original residueH0/trace-dual lattice descent. Minimal finite norm/product,actual Archimedean same-map comparison,intrinsic metric covariance and final original arithmetic-surface FRR remain OPEN.
