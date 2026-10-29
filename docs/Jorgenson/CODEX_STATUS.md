@@ -3,6 +3,19 @@
 Updated 2026-10-29. Assignment: `CODEX_ASSIGNMENT.md`. Root Lean additions are under
 `RequestProject/Jorgenson/Degeneration/`; separately owned checked cross-branch inputs are integrated unchanged.
 
+## Latest checked geometric inputs: normalization-to-neck spin clutching
+
+Independent default-limit audit PASS: two fresh owners, every explicitly named public theorem and
+selected original metric consumers checked; recursive source/configuration pins unchanged. Actual spin
+coordinate changes have proved nonzero inverse changes and holomorphy in either original chart.
+Literal exterior-to-neck clutching coefficients are constructed from fixed normalization spin data,
+the actual marked plumbing charts, actual branch regions and the produced root of minus tau. Their
+first/second branch formulas, exact normalization-spin cocycle compatibility and nonvanishing on every
+actual exterior-neck overlap are proved. This supplies local clutching data; global compact spin
+atlas/bundle assembly, its overlap square-law attachment, original global spin operator, surface
+gluing/relative traces and full paper endpoints remain open.
+Receipt: `verification/jorgenson-degeneration-plumbing-spin-clutching-20261029/receipt.json`.
+
 ## Latest checked geometric inputs: actual spin atlas and neck transitions
 
 Independent default-limit audit PASS: three fresh owners, 20 ordinary axiom reports, recursive

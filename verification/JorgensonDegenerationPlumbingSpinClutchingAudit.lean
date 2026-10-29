@@ -1,0 +1,16 @@
+import RequestProject.Jorgenson.Degeneration.SurfaceSpinTransitionProperties
+import RequestProject.Jorgenson.Degeneration.PlumbingSpinClutching
+import RequestProject.Jorgenson.Degeneration.PlumbingGraftedMetric
+
+#print axioms ArithCoh.Jorgenson.Degeneration.SpinGeometry.SpinAtlas.change_inverse
+#print axioms ArithCoh.Jorgenson.Degeneration.SpinGeometry.SpinAtlas.change_ne_zero
+#print axioms ArithCoh.Jorgenson.Degeneration.SpinGeometry.SpinAtlas.change_eq_inv
+#print axioms ArithCoh.Jorgenson.Degeneration.SpinGeometry.SpinAtlas.change_holomorphic_left
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.spinClutching
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.spinClutching_first
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.spinClutching_second
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.spinClutching_comp
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.spinClutching_ne_zero
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedMetric_exterior_weight
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedMetric_neck_weight
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedCoreLength_exact
