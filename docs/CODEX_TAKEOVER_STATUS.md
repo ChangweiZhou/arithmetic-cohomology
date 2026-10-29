@@ -463,3 +463,12 @@ actualHorizontalResidueH0Image_traceProduct proves span{c-prime} times determina
 Both4 ordinary recursive importing reports standard-only;214 exact source pins;all213 unchanged dependencies match tracked HEAD;3configs separately bound;independent default-limit compiler outputs silent (wrapper queues separately recorded). Receipt: docs/Faltings/Takeover20261028/residue-local-trace-determinant-product/receipt.json.
 
 Next: SAME native unit/residue H0 generic coordinate maps,DB/DW/c-prime attachment and global finite norm/product. Actual Archimedean same-map comparison,intrinsic metric and final original arithmetic-surface FRR remain OPEN.
+
+
+## SAME native determinant lattice geometric coordinate attachment — 2026-10-29
+
+Actual native unit/residue H0 K-base-change equivalences are produced with exact pure-tensor normalization. Their canLattice images are the SAME original finite order and geometric residue image. Both native determinant lattices equal determinant ideals of those actual images in mapped native bases. No pairing,scalar,lattice-equality or integral basis premise supplied.
+
+Both8 ordinary recursive importing reports standard-only;215 exact source pins;all214 unchanged dependencies match tracked HEAD;3configs separately bound;independent default-limit compiler outputs silent (wrapper queues separately recorded). Receipt: docs/Faltings/Takeover20261028/residue-native-det-coordinates/receipt.json.
+
+Next: Globalize local trace-product on SAME native determinant coordinates;finite norm. Actual SAME-map Archimedean comparison and intrinsic metric remain OPEN.
