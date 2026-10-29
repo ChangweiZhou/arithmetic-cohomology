@@ -571,3 +571,12 @@ actualHorizontalSupportedResidueTraceScalar is computed DIRECTLY from actual fin
 Both6 ordinary recursive importing reports standard-only;227 exact source pins;all226 unchanged dependencies match tracked HEAD;3configs separately bound;independent default-limit compiler outputs silent (wrapper queues separately recorded). Receipt: docs/Faltings/Takeover20261028/residue-original-supported-trace-norm/receipt.json.
 
 Next: SAME global-e point receiver and exact original negative-Cartier/native complex-term metric comparison;intrinsic normalized Green/final original FRR gates remain open.
+
+
+## LITERAL native H0 actual point residue and whole generic square — 2026-10-29
+
+actualHorizontalResidueH0PointValue is defined through actual original H0 sections,point pullback/frame coordinate and SAME point Jacobian. Its equality to SAME generic embedding is proved. The actual point map is extended by tensor universal property;actualHorizontalResidueH0PointGenericLinear_eq proves the WHOLE native generic square,not only a generator formula or assumed evaluation interface.
+
+Both7 ordinary recursive importing reports standard-only;228 exact source pins;all227 unchanged dependencies match tracked HEAD;3configs separately bound;independent default-limit compiler outputs silent (wrapper queues separately recorded). Receipt: docs/Faltings/Takeover20261028/residue-native-actual-point-evaluation/receipt.json.
+
+Next: Attach actual point-value determinant to SAME-e original residue comparison and original native norm receiver;intrinsic Green and final original FRR gates remain open.
