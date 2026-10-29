@@ -158,3 +158,11 @@ transport arrow only. Actual geometric unit/tensor and derived RΓ attachment,
 SAME-map associativity/symmetry/disjoint-divisor normalization and intrinsic
 frame/cover/base-change descent remain before intrinsic9.7/9.8. Independent
 constant-12 Mumford remains a separate prerequisite before9.9.
+
+Fixed-CBun chart-frame milestone: CBunFrameNaturality preserves normalized
+step/right/left maps under arbitrary local chart frames, retaining the SAME
+supplied chart modules/restrictions/models. Existing normTensor_indep is
+reused for norm multiplicativity. Ten clean ordinary constructor/field/type
+reports and fourteen source-bound builds are in the chart-frames receipt.
+This is not original-scheme carrier attachment, cover change or scheme base
+change; the full cube frame square still awaits explicit carrier transport.

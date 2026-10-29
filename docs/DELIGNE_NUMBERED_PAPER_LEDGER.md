@@ -136,3 +136,20 @@ producer/predecessor sources in
 This closes the named model-independence arrow, not intrinsic geometric
 associativity or a final9.7/9.8/9.9 theorem. See the immediate uncovered-arrow
 section and hostile response for the remaining actual-object gates.
+
+## Arbitrary chart-frame invariance on fixed CBun modules
+
+`CBunFrameNaturality` changes actual `fr0/fr1` equivalences by arbitrary
+chart-linear isomorphisms while retaining the supplied chart modules,
+restriction complex and perfect model. The normalized divisor step and
+right/left cube heads are unchanged. `pairingMul_frames` reuses the existing
+`normTensor_indep`; no duplicate norm theory or base-scalar-only restriction
+is used. Ten ordinary reports audit the exported `ChartFrames` type, its
+constructor/fields, and these same-map equalities; fourteen producer/predecessor
+sources are bound in `verification/codex-deligne-chart-frames-20261028`.
+
+This is a fixed-CBun frame-choice square, distinct from moving-section
+presentation independence. It is not an actual original-scheme carrier
+producer or a change-of-cover/scheme-base-change theorem. The full cube
+frame square is still unaccepted while explicit unchanged-line transports
+are assembled; intrinsic geometric/derived/Mumford gates remain unchanged.

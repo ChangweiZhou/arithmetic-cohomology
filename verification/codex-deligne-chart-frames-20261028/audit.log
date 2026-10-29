@@ -1,0 +1,49 @@
+ArithCoh.Deligne.CBun.ChartFrames.{u} {R : Type u} [CommRing R] {A0 A1 : Type u} [CommRing A0] [Algebra R A0]
+  [CommRing A1] [Algebra R A1] (B : ArithCoh.Deligne.CBun R A0 A1) : Type u
+'ArithCoh.Deligne.CBun.ChartFrames' depends on axioms: [propext, Classical.choice, Quot.sound]
+ArithCoh.Deligne.CBun.ChartFrames.mk.{u} {R : Type u} [CommRing R] {A0 A1 : Type u} [CommRing A0] [Algebra R A0]
+  [CommRing A1] [Algebra R A1] {B : ArithCoh.Deligne.CBun R A0 A1} (zero : A0 ≃ₗ[A0] B.M0) (one : A1 ≃ₗ[A1] B.M1) :
+  B.ChartFrames
+'ArithCoh.Deligne.CBun.ChartFrames.mk' depends on axioms: [propext, Classical.choice, Quot.sound]
+ArithCoh.Deligne.CBun.ChartFrames.zero.{u} {R : Type u} [CommRing R] {A0 A1 : Type u} [CommRing A0] [Algebra R A0]
+  [CommRing A1] [Algebra R A1] {B : ArithCoh.Deligne.CBun R A0 A1} (self : B.ChartFrames) : A0 ≃ₗ[A0] B.M0
+'ArithCoh.Deligne.CBun.ChartFrames.zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+ArithCoh.Deligne.CBun.ChartFrames.one.{u} {R : Type u} [CommRing R] {A0 A1 : Type u} [CommRing A0] [Algebra R A0]
+  [CommRing A1] [Algebra R A1] {B : ArithCoh.Deligne.CBun R A0 A1} (self : B.ChartFrames) : A1 ≃ₗ[A1] B.M1
+'ArithCoh.Deligne.CBun.ChartFrames.one' depends on axioms: [propext, Classical.choice, Quot.sound]
+ArithCoh.Deligne.CBun.reframe.{u} {R : Type u} [CommRing R] {A0 A1 : Type u} [CommRing A0] [Algebra R A0] [CommRing A1]
+  [Algebra R A1] (B : ArithCoh.Deligne.CBun R A0 A1) (f : B.ChartFrames) : ArithCoh.Deligne.CBun R A0 A1
+'ArithCoh.Deligne.CBun.reframe' depends on axioms: [propext, Classical.choice, Quot.sound]
+ArithCoh.Deligne.IsTwist.reframe.{u} {R : Type u} [CommRing R] {A0 A1 : Type u} [CommRing A0] [Algebra R A0]
+  [CommRing A1] [Algebra R A1] {E : ArithCoh.Deligne.EffDiv R A0} {B B' : ArithCoh.Deligne.CBun R A0 A1}
+  (h : ArithCoh.Deligne.IsTwist E B B') (f : B.ChartFrames) (f' : B'.ChartFrames) :
+  ArithCoh.Deligne.IsTwist E (B.reframe f) (B'.reframe f')
+'ArithCoh.Deligne.IsTwist.reframe' depends on axioms: [propext, Classical.choice, Quot.sound]
+ArithCoh.Deligne.divStepNP_reframe.{u} {R : Type u} [CommRing R] {A0 A1 : Type u} [CommRing A0] [Algebra R A0]
+  [CommRing A1] [Algebra R A1] [Nontrivial R] (E : ArithCoh.Deligne.EffDiv R A0) {B B' : ArithCoh.Deligne.CBun R A0 A1}
+  (h : ArithCoh.Deligne.IsTwist E B B') (f : B.ChartFrames) (f' : B'.ChartFrames) :
+  ArithCoh.Deligne.divStepNP E (h.reframe f f') = ArithCoh.Deligne.divStepNP E h
+'ArithCoh.Deligne.divStepNP_reframe' depends on axioms: [propext, Classical.choice, Quot.sound]
+ArithCoh.Deligne.pairCubeRightNP_reframe.{u} {R : Type u} [CommRing R] {A0 A1 : Type u} [CommRing A0] [Algebra R A0]
+  [CommRing A1] [Algebra R A1] [Nontrivial R] (E : ArithCoh.Deligne.EffDiv R A0)
+  (O a OE aE : ArithCoh.Deligne.CBun R A0 A1) (hO : ArithCoh.Deligne.IsTwist E OE O)
+  (ha : ArithCoh.Deligne.IsTwist E aE a) (fO : O.ChartFrames) (fa : a.ChartFrames) (fOE : OE.ChartFrames)
+  (faE : aE.ChartFrames) :
+  ArithCoh.Deligne.pairCubeRightNP E (O.reframe fO) (a.reframe fa) (OE.reframe fOE) (aE.reframe faE) (hO.reframe fOE fO)
+      (ha.reframe faE fa) =
+    ArithCoh.Deligne.pairCubeRightNP E O a OE aE hO ha
+'ArithCoh.Deligne.pairCubeRightNP_reframe' depends on axioms: [propext, Classical.choice, Quot.sound]
+ArithCoh.Deligne.pairCubeLeftNP_reframe.{u} {R : Type u} [CommRing R] {A0 A1 : Type u} [CommRing A0] [Algebra R A0]
+  [CommRing A1] [Algebra R A1] [Nontrivial R] (E : ArithCoh.Deligne.EffDiv R A0)
+  (O a b ab bE abE : ArithCoh.Deligne.CBun R A0 A1) (hb : ArithCoh.Deligne.IsTwist E bE b)
+  (hab : ArithCoh.Deligne.IsTwist E abE ab) (fO : O.ChartFrames) (fa : a.ChartFrames) (fb : b.ChartFrames)
+  (fab : ab.ChartFrames) (fbE : bE.ChartFrames) (fabE : abE.ChartFrames) :
+  ArithCoh.Deligne.pairCubeLeftNP E (O.reframe fO) (a.reframe fa) (b.reframe fb) (ab.reframe fab) (bE.reframe fbE)
+      (abE.reframe fabE) (hb.reframe fbE fb) (hab.reframe fabE fab) =
+    ArithCoh.Deligne.pairCubeLeftNP E O a b ab bE abE hb hab
+'ArithCoh.Deligne.pairCubeLeftNP_reframe' depends on axioms: [propext, Classical.choice, Quot.sound]
+ArithCoh.Deligne.pairingMul_frames.{u} {R : Type u} [CommRing R] {A0 : Type u} [CommRing A0] [Algebra R A0]
+  [Nontrivial R] (E : ArithCoh.Deligne.EffDiv R A0) {M M' : Type u} [AddCommGroup M] [Module A0 M] [Module R M]
+  [IsScalarTower R A0 M] [AddCommGroup M'] [Module A0 M'] [Module R M'] [IsScalarTower R A0 M'] (f g : A0 ≃ₗ[A0] M)
+  (f' g' : A0 ≃ₗ[A0] M') : ArithCoh.Deligne.pairingMul E f f' = ArithCoh.Deligne.pairingMul E g g'
+'ArithCoh.Deligne.pairingMul_frames' depends on axioms: [propext, Classical.choice, Quot.sound]
