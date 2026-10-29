@@ -1,0 +1,98 @@
+import RequestProject.Jorgenson.Degeneration.SpinRadialGaussianBridge
+import RequestProject.Jorgenson.Degeneration.SpinRadialPositiveWeight
+import RequestProject.Jorgenson.Degeneration.SpinRadialPositiveGaussian
+import RequestProject.Jorgenson.Degeneration.SpinRadialPositiveDyson
+import RequestProject.Jorgenson.Degeneration.SpinRadialPositiveDysonBound
+import RequestProject.Jorgenson.Degeneration.SpinRadialPositiveDysonSeries
+import RequestProject.Jorgenson.Degeneration.SpinRadialPositiveDysonMeasurability
+import RequestProject.Jorgenson.Degeneration.SpinRadialPositiveDysonSchur
+import RequestProject.Jorgenson.Degeneration.SpinRadialShiftedGaussian
+import RequestProject.Jorgenson.Degeneration.SpinRadialShiftedDuhamel
+import RequestProject.Jorgenson.Degeneration.SpinRadialShiftedVolterraUniqueness
+import RequestProject.Jorgenson.Degeneration.SpinRadialGaussianTimeBridge
+import RequestProject.Jorgenson.Degeneration.SpinRadialPositiveDysonInsertion
+import RequestProject.Jorgenson.Degeneration.SpinRadialPositiveDysonEquation
+import RequestProject.Jorgenson.Degeneration.SpinRadialShiftedKernelEquation
+import RequestProject.Jorgenson.Degeneration.SpinRadialPositiveDysonEvolution
+import RequestProject.Jorgenson.Degeneration.PlumbingGraftedMetric
+
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialGaussianBridgeTime
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialGaussianBridgeCenter
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialGaussianBridgeTime_pos
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialGaussianKernel_bridge
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialGaussianKernel_product_integrable
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialGaussianKernel_spatial_convolution
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialPositiveWeight
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialPositiveWeightBound
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialPositiveWeightBound_nonneg
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialPositiveWeight_nonneg
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialPositiveWeight_le
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialPositiveWeight_contDiff
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialPositiveWeightMultiplier
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialPositiveWeightMultiplier_ae
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialPositiveWeightMultiplier_norm
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialPositiveWeightMultiplier_opNorm
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialPositiveWeight_exp_cancellation
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialPositiveGaussianCompose
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialPositiveGaussianCompose_integrable
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialPositiveGaussianCompose_nonneg
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialPositiveGaussianCompose_bound
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialPositiveDysonStep
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialPositiveDysonTerm
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialPositiveDysonStep_measurable
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialPositiveDysonTerm_measurable
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialPositiveDysonTerm_nonneg
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialPositiveDysonTerm_gaussian_bound
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialPositiveDysonKernel
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialPositiveDysonMajorant_hasSum
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialPositiveDysonTerm_summable
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialPositiveDysonKernel_nonneg
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialPositiveDysonKernel_uniform_gaussian
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialGaussianKernel_nonpos_time
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialPositiveDysonTerm_nonpos_time
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialPositiveDysonTerm_summable_all_time
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialPositiveDysonKernel_measurable
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialPositiveDysonKernel_spatial_measurable
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialPositiveDysonKernel_row_integrable
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialPositiveDysonKernel_column_integrable
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialPositiveDysonKernel_row_mass
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialPositiveDysonKernel_column_mass
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialPositiveDysonSchur
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialPositiveDysonOperator
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialPositiveDysonOperator_norm
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialPositiveDysonOperator_ae
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialShiftedGaussianEvolution
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialShiftedGaussianEvolution_zero
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialShiftedGaussianEvolution_contracts
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialModeHeat_shifted_duhamel_hasDerivAt
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialShiftedGaussianEvolution_apply_tendsto
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialModeHeat_shifted_duhamel
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialShiftedVolterra_zero
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialGaussianTimeBridge
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialGaussianTimeBridge_measurable
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialGaussianTimeBridge_nonneg
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialGaussianTimeBridge_row_integral
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialGaussianTimeBridge_integrable
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialPositiveDysonInsertion
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialPositiveDysonInsertionConstant
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialPositiveDysonInsertion_measurable
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialPositiveDysonInsertion_nonneg
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialPositiveDysonInsertion_bound
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialGaussianTimeBridge_ae_time
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialPositiveDysonInsertion_integrable
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialPositiveDysonSum
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialPositiveDysonInsertionConstant_hasSum
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialPositiveDysonInsertion_hasSum_integral
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialPositiveDysonSum_equation
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialShiftedGaussianKernel
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialShiftedGaussianKernel_exponential_split
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialPositiveDysonKernel_shifted_equation
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialPositiveDysonEvolution
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialPositiveDysonEvolution_positive
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialPositiveDysonKernel_nonpos_time
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialPositiveDysonEvolution_ae
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialPositiveDysonEvolution_stronglyMeasurable
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialPositiveDysonEvolution_norm
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedMetric_exterior_weight
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedMetric_neck_weight
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedCoreLength_exact
