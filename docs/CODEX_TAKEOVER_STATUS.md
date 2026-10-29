@@ -364,3 +364,12 @@ FrameTransport.actualResidueAmbientCoordinates_PN proves the actual original amb
 Both11 ordinary recursive reports standard-only;200 exact source pins;all199 unchanged dependencies match tracked HEAD;3configs separately bound. One Faltings-owned adapter extended;silent independent default-limit builds. The2 unchanged shared unit dependencies are qualified by prior residue-actual-pullback-covariance receipt. Receipt: docs/Faltings/Takeover20261028/residue-pn-frame-covariance/receipt.json.
 
 Next: exact coefficient/J Cartier and PN independence;TRUE equation/conormal matrix comparison;global native H0/trace-dual lattice descent. Minimal finite norm/product,actual Archimedean comparison,intrinsic metric and final original arithmetic-surface FRR remain OPEN.
+
+
+## SAME actual residue is independent of Cartier equation — 2026-10-29
+
+actualHorizontalLocalJacobianResidue_Cartier proves literal original coefficient/J residue unchanged under actual Cartier equation change. actualHorizontalResidueRestrictionCoordinates_Cartier identifies EVERY actual E-pullback coefficient multiplier with the SAME original Cartier multiplier already proved for J. Both J nonvanishing proofs are produced geometrically,no nonzero or scalar premise.
+
+Both4 ordinary recursive reports standard-only;201 exact source pins;all200 unchanged dependencies match tracked HEAD;3configs separately bound;silent independent default-limit builds. Receipt: docs/Faltings/Takeover20261028/residue-cartier-map-independence/receipt.json.
+
+Next: PN quotient independence,TRUE equation/conormal matrix and normal quotient independence,restriction/overlap descent;global native H0/trace-dual lattice,finite norm/product,actual Archimedean comparison,intrinsic metric and final original arithmetic-surface FRR remain OPEN.
