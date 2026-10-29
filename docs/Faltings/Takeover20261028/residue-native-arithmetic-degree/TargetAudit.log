@@ -1,0 +1,98 @@
+'ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalNativeResidueArithmeticDeterminantDegree' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalNativeResidueArithmeticDeterminantDegree : ∀ {K : Type}
+  [inst : Field K] [inst_1 : NumberField K] (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K)
+  (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f) [inst_2 : AlgebraicGeometry.IsIntegral E.D]
+  (hSmooth :
+    AlgebraicGeometry.SmoothOfRelativeDimension 1
+      (ArithCoh.Archimedean.genericFibreMap C.toProjectiveFlatRelativeCurve))
+  (P :
+    (w : NumberField.InfinitePlace K) →
+      ArithCoh.Archimedean.ComplexFibreFiniteFramePartition C.toProjectiveFlatRelativeCurve w.embedding hSmooth
+        (SheafOfModules.unit C.X.ringCatSheaf))
+  (A :
+    (w : NumberField.InfinitePlace K) →
+      ArithCoh.Archimedean.ComplexFibreSmoothAreaDensity C.toProjectiveFlatRelativeCurve w.embedding hSmooth
+        (SheafOfModules.unit C.X.ringCatSheaf))
+  (hConnected :
+    ∀ (w : NumberField.InfinitePlace K),
+      PreconnectedSpace (ArithCoh.Archimedean.ComplexRationalPoint C.toProjectiveFlatRelativeCurve w.embedding))
+  (k : ArithCoh.Faltings.RiemannRochConstruction.actualResidueFrameIndex C)
+  (V : ↑(ArithCoh.Projective.space (NumberField.RingOfIntegers K) C.dimension).affineOpens)
+  (hV :
+    (TopologicalSpace.Opens.map C.embedding.base).obj ↑V ≤
+      ArithCoh.Faltings.RiemannRochConstruction.actualResidueFrameOpen C E k)
+  (hj : ↑V ≤ C.regularImmersion.U k.1)
+  (ha : ↑V ≤ ArithCoh.Projective.standardOpen (NumberField.RingOfIntegers K) C.dimension k.2.1)
+  [inst_3 : Nonempty ↥↑((TopologicalSpace.Opens.map (CategoryTheory.CategoryStruct.comp E.ι C.embedding).base).obj ↑V)],
+  ∃ orders,
+    Real.log
+            ↑(FractionalIdeal.absNorm
+                ↑(ArithCoh.Faltings.ActualRR.fractionalCoordinates
+                    (ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalSupportedUnitH0DetData C E).lattice)) +
+          Real.log
+            ↑(FractionalIdeal.absNorm
+                ↑(ArithCoh.Faltings.ActualRR.fractionalCoordinates
+                    (ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueH0DetData C E).lattice)) +
+        ∑ w,
+          ↑w.mult *
+            (Real.log
+                ‖Matrix.det fun a j =>
+                    (ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalSupportedUnitH0PointGenericLinear C E
+                        w.embedding ((orders w) a))
+                      ((ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalSupportedUnitH0DetData C E).basis
+                        j)‖ +
+              Real.log
+                √(ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueNativePointGram C E w.embedding
+                        hSmooth (P w) (A w) ⋯ k V hV hj ha (orders w) fun j =>
+                        (ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueH0DetData C E).basis
+                          ((((ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueH0DetData C E).basis.map
+                                    (ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueH0GenericEquiv C E
+                                      k V hV hj ha)).indexEquiv
+                                ((ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalSupportedUnitH0DetData C
+                                        E).basis.map
+                                  (ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalSupportedUnitH0GenericEquiv
+                                    C E))).symm
+                            j)).det.re) =
+      ∑ w,
+        ↑w.mult *
+          ∑ a,
+            Real.log
+              (ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueOtherGreenProduct C E w.embedding
+                hSmooth (P w) (A w) ⋯ ((orders w) a))
+PASS literal native finite absNorm + actual point Gram + infinite-place weights + actual Green interaction
+LITERAL_NATIVE_ARITHMETIC_DEGREE: ∃ orders,
+  Real.log
+          ↑(FractionalIdeal.absNorm
+              ↑(ArithCoh.Faltings.ActualRR.fractionalCoordinates
+                  (ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalSupportedUnitH0DetData C E).lattice)) +
+        Real.log
+          ↑(FractionalIdeal.absNorm
+              ↑(ArithCoh.Faltings.ActualRR.fractionalCoordinates
+                  (ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueH0DetData C E).lattice)) +
+      ∑ w,
+        ↑w.mult *
+          (Real.log
+              ‖Matrix.det fun a j =>
+                  (ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalSupportedUnitH0PointGenericLinear C E
+                      w.embedding ((orders w) a))
+                    ((ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalSupportedUnitH0DetData C E).basis j)‖ +
+            Real.log
+              √(ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueNativePointGram C E w.embedding hSmooth
+                      (P w) (A w) ⋯ k V hV hj ha (orders w) fun j =>
+                      (ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueH0DetData C E).basis
+                        ((((ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueH0DetData C E).basis.map
+                                  (ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueH0GenericEquiv C E k
+                                    V hV hj ha)).indexEquiv
+                              ((ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalSupportedUnitH0DetData C
+                                      E).basis.map
+                                (ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalSupportedUnitH0GenericEquiv C
+                                  E))).symm
+                          j)).det.re) =
+    ∑ w,
+      ↑w.mult *
+        ∑ a,
+          Real.log
+            (ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueOtherGreenProduct C E w.embedding hSmooth
+              (P w) (A w) ⋯ ((orders w) a))

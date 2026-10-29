@@ -8,6 +8,21 @@ The final consumer remains `rr/FaltingsRRActualFinalAssembly03.lean::actualFalti
 
 The new finite results concern integral horizontal finite-flat LCI support. They do not silently cover vertical,composite or nonreduced supports,or prove integral derived duality.
 
+## Current remediation snapshot —2026-10-29
+
+Finite actual native DB/DW trace-dual/product/norm attachment is checked. Published
+1798a978b computes the TRUE original supported-term point Gram determinant and
+its SAME trace scalar;16ordinary/type/native-object reports pass independently
+in both environments. Actual inverse-Cartier→canonical-dual and its point-unit
+normalization are publishede36bd1e6/e1d08178c. Roote1ebe30a supplies SAME global e
+on whole point fibres;Root2d2fdcbda attaches literal dt to analytic derivative.
+The local SAME-e point tensor norm cancellation is independently importing-audited
+and ready for Root integration. The remaining canonical metric gate is the exact
+raw Ω/composite-pullback/common Cartier support specialization and the accepted
+Green coefficient substitution,not Green construction. Native finite+Arch degree
+cancellation has passed its producer/primary audit and is independently checking.
+Final intrinsic RR remains OPEN;no full derived determinant/isometry is inferred.
+
 ## Checked producer/consumer inventory
 
 | Producer and owner | Actual objects/maps and hypotheses | Checked revision/receipt | Immediate consumer |

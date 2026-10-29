@@ -15,15 +15,47 @@ is intermediate until covariance/identification is proved),
 for every supplied area density, including genus zero. The existing reviewed
 source still uses its superseded divisor interface; no final acceptance is claimed.
 
-## Immediate remaining hypotheses of the final intrinsic formula — 2026-10-29
+## Current exact endpoint status — 2026-10-29
 
-1. Intrinsic original Green pole/coordinate and actual omegaAdj sheaf-frame metric covariance. SAME original full-test Green uniqueness is now checked/published5799081a1; a.e. uniqueness alone does not discharge this metric gate.
-2. SAME canonical omegaAdj/global-e/Cartier point receiver and native complex determinant norm comparison, preserving actual maps and bases. The finite native trace/product/log half is already checked.
-3. Actual horizontal adjunction consumer using those two halves, then the horizontal quadratic head and connectedness from hGI, and the final original line-bundle assembly above.
+The final intrinsic arithmetic-surface line-bundle RR formula above is STILL OPEN.
+The normalized original Green construction is ACCEPTED/CLOSED (October11);its
+coordinate covariance was reused and source-qualified in8a5f4e0e. No Green
+reconstruction,abstract spectrum or new general duality workstream is active.
 
-Only this chain is active. Abstract spectral reconstruction, general duality, bulk analytic migration, historical Serre scalar, and optional generic norm machinery are dropped.
+Checked/published Faltings1798a978b8c826d4026feed3d7727950b7df0153 computes the
+TRUE native supported-term point Gram determinant and SAME original trace scalar,
+with produced original bases/support ordering and all other-support Green factors.
+Both16-report/type/native-object importing audits pass. Canonical inverse-Cartier
+sheaf-dual/point normalization is publishede36bd1e6/e1d08178c. Root published the
+SAME whole-point global-e mape1ebe30a and SAME original dt=analytic-derivative
+attachment2d2fdcbda. The local SAME-e tensor norm cancellation is ALSO proved and
+audited in the exact Root fixture(391pins),ready for Root integration.
 
-## Checked inputs
+The actual native finite+Archimedean arithmetic determinant-degree cancellation
+is CHECKED in both environments with its ordinary/type/native-data guards and
+exact515-source/config bindings. It uses the ORIGINAL DB/DW,TRUE point Gram and
+existing number-field product formula,leaving only actual OTHER-G interaction.
+Its separate audited publication follows1798a978b.
+
+## Immediate remaining obligations of intrinsic RR
+
+1. Finish the SAME original raw-omega/point pullback-composition triangle and
+   specialize to the produced horizontal support point,common Cartier lift and
+   native N tensor. Root is independently helping the two exact small helpers.
+   Substitute the ACCEPTED actual Green regular-part/pole coefficient and
+   OTHER-support product in the checked local SAME-e cancellation;identify the
+   genuine canonical tensor metric with the already frame-independent point core.
+2. Consume the checked native Gram/trace norm and finite+Arch native degree in
+   actual horizontal adjunction/Haar χ insertion,retaining original H1/torsion.
+   Numerical χ/additivity does NOT require the sibling's separate full derived
+   determinant/RΓ paper endpoint;do not add that framework as a Faltings gate.
+3. Rewire original adjunction consumers,horizontal quadratic head,connectedness
+   from hGI,and the coherent original line-bundle actualFaltingsRiemannRoch.
+
+Only this shortest chain is active. No historical Serre scalar,canonical-Weil,
+Bergman/GAGA/admissibility route,bulk analytic migration or optional infrastructure.
+
+## Initial checked inputs (historical; later receipts supersede old open-status prose)
 
 * Finite square-CI Tate algebra: actual difference matrix and derived fibre
   primitivity, no supplied hF (576716055; complete-intersection receipt).
@@ -55,16 +87,13 @@ Only this chain is active. Abstract spectral reconstruction, general duality, bu
 
 ## Shortest remaining dependency chain
 
-1. **Immediate producer:** identify the SAME actual local residue coefficient/J
-   lattice with the actual trace-dual lattice, at least at determinant norm level.
-   The finite-CI theorem still requires matching its polynomial/localized
-   presentation to these original geometric objects. This is new proof work,
-   not a supplied interface or a completed duality theorem.
-2. Minimal span{c′}·DB·DW = 1 (or sufficient norm), plus actual Archimedean
-   residue/trace pairing and chosen-chart metric comparison, consumed by
-   `actualRRHorizontalConstant_canonical_restriction`.
-3. Rewire seven original residue/adjunction consumers, horizontal quadratic
-   head, hConnected from hGI, and final coherent line-bundle RR assembly.
+SAME raw omega/Cartier point maps + accepted Green pole coefficient → canonical
+N tensor point norm → already checked native point Gram/trace and actual native
+finite+Arch determinant degree → original horizontal adjunction/Haar χ increment
+→ horizontal quadratic/hGI-connectedness → intrinsic original line-bundle RR.
+
+The old finite residue-lattice/trace-dual matching and minimal
+span{c′}·DB·DW=1 producers below are now CHECKED;they are inputs,not open gates.
 
 A finite special-fibre support may meet every coordinate hyperplane over a
 finite residue field. A single global standard/LCI chart is neither assumed nor
@@ -729,3 +758,10 @@ Next:substitute actual Cartier derivative/Green pole coefficient plus OTHER-supp
 actualHorizontalSupportedResidueTraceScalar_native_gram_volume proves |det(actual original unit-point matrix)|*sqrt(re det(TRUE native residue point Gram))=|sigma(SAME original trace determinant)|*product(ALL OTHER-support Green factors),with produced support order and unchanged native reference bases/index maps. The actual native K-point vectors agree with original integral H0 adjunction-section vectors;the genuine point-core isometry retains J phase and proves Gram=M^H M before norms. This is the ACTUAL finite-supported quotient term,not generic H0/H1 substituted for curve RΓ.513exact source/configpins,511retained all-artifact qualifications,both16ordinary/all16types+literal native-object/support guard,2freshdefault selected producers per environment. Receipt:docs/Faltings/Takeover20261028/residue-native-point-gram/receipt.json.
 
 Next:canonical same-point/raw tensor/SAME Cartier lift and accepted Green coefficient specialization;finite+Arch native degree cancellation is separately producer-passed;then actual horizontal/quadratic,hGI-connectedness,intrinsic RR. Green construction remains CLOSED.
+
+
+## Actual native arithmetic determinant-degree cancellation —2026-10-29
+
+actualHorizontalNativeResidueArithmeticDeterminantDegree proves ORIGINAL finite logNorm(DB)+logNorm(DW)+sum infinite-place mult*(log actual unit-point determinant volume+log TRUE residue point Gram volume)=sum mult*sum log ALL OTHER-support Green factors. The SAME actual original trace determinant cancels by its checked finite product formula. Support orders/native bases/index transport are produced at every infinite place.515exact sources/configs,514retained all-artifact qualifications,both ordinary/type/literal native-data guards,default selected source/command limits. Receipt:docs/Faltings/Takeover20261028/residue-native-arithmetic-degree/receipt.json.
+
+Next:exact canonical same-point/raw Ω/pullback/common Cartier and accepted Green coefficient attachment;actual H1/torsion-aware Haar χ insertion→horizontal adjunction/quadratic,hGI-connectedness,intrinsic line-bundle RR. No final derived determinant/RΓ theorem is assumed or added as a numerical Faltings gate.
