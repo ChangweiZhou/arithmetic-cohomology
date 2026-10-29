@@ -1472,3 +1472,20 @@ cusp inclusion cover. These are constructed atlas data, not supplied inputs.
 Receipt: `verification/jorgenson-degeneration-cusp-atlas-20261029/receipt.json`.
 Global metric tensor assembly on this atlas and the full paper area comparison
 remain open. D1 is not marked complete; D3/D4 endpoints remain open.
+
+## Constructed global cusp-limit metric (2026-10-29)
+
+`cuspGlobalMetric` now constructs an actual smooth positive AtlasMetric on the
+original punctured normalization. The atlas covers all actual points; its
+transitions are holomorphic. Original exterior and both constructed cusp
+weights satisfy the tensor law in every direction. The proof identifies
+actual transition values and derivatives with the SAME original base-chart
+transitions, uses the proved original exterior/cusp matches, derives reverse
+matches from the actual inverse derivative identity, and rules out crossing
+between the disjoint cusp images. No global limit metric is supplied as input.
+
+Receipt: `verification/jorgenson-degeneration-global-cusp-metric-20261029/receipt.json`.
+This closes global cusp-limit metric gluing, subject to the recorded audit.
+D1 remains OPEN: native global area attachment and full paper comparison (2.4)
+are still required. This is not a model kernel, relative trace or full paper
+endpoint, and D3/D4 remain open.
