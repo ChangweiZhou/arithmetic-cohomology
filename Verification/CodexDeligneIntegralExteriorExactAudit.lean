@@ -1,0 +1,11 @@
+import RequestProject.Deligne.IntegralExteriorExact
+
+#print axioms ArithCoh.Deligne.integralExteriorExactEquiv
+#print axioms ArithCoh.Deligne.integralExteriorExactEquiv_square
+#print axioms ArithCoh.Deligne.integralExteriorExactEquiv_wedge
+#print axioms ArithCoh.Deligne.integralExteriorCoordinate_permutation
+#print axioms ArithCoh.Deligne.integralExteriorDeterminantEquiv_blockSwap
+#print axioms ArithCoh.Deligne.detMulEquiv
+#print axioms ArithCoh.Deligne.detMulEquiv_apply_eq
+#print axioms ArithCoh.SerreLambda.sign_finAddFlip_cast
+#print axioms ArithCoh.SerreLambda.determinantScalar_finProdBasis_prodComm

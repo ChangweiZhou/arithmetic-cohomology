@@ -413,3 +413,22 @@ TwoTermComp's two inherited local2M options are unchanged and documented;
 no new increase. Ordered exact-sequence/graded signs remain the next comparison.
 Canonical pairing/cube descent, higher-rank perfect models, independent Mumford12
 and SAME canonical-map metric normalization remain open; full paper ACTIVE.
+
+## Ordered exact-sequence native comparison and signs — checked 2026-10-29
+
+`IntegralExteriorExact` constructs the actual native integral determinant
+exact-sequence equivalence from SAME existing section-independent detMulEquiv.
+The WHOLE exterior/native square commutes. The ordered wedge formula is the
+determinant of injection(u) THEN section(v), valid for ANY section of the SAME
+quotient. The explicit native comparison has the actual permutation sign and
+Koszul block-exchange sign (-1)^(a*c), with the Fin cast retained; existing
+checked native sign producers are reused. Nine ordinary/type reports and
+exact24-owner closure (1fresh default-limit owner,23retained checked owners)
+are bound in `verification/codex-deligne-integral-exact-20261029`.
+
+This closes the specific ordered term-exact-sequence/sign comparison, not
+all graded derived/cube coherences. Next use the EXISTING normLine/normOf
+actual multiplication map in SAME native B/W lattice coordinates; no second
+norm theory. Intrinsic pairing/cube descent, higher-rank perfect models,
+independent Mumford12 and SAME-map absolute metrics remain open. Full Deligne
+paper ACTIVE with proper smooth-family hypotheses preserved.
