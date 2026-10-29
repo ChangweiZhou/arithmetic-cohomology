@@ -1,0 +1,81 @@
+{
+  "checkedRef": "b461513f2cf2d2b6e18f71df68cc0e4dee6248dc",
+  "sourceRoot": "/Users/pencilbard/Documents/arithmetic_mumford_consolidation",
+  "scope": "read-only original source extraction for actual section pullback/frame covariance; any Faltings-owned adaptation needs its own check",
+  "axiomGate": {
+    "gate": "listed_axiom_receipts",
+    "expected_count": 3,
+    "observed_count": 3,
+    "missing": {},
+    "unexpected": {},
+    "violations": [],
+    "lean_errors": false,
+    "passed": true,
+    "scope": "Only declarations explicitly listed in the audit source."
+  },
+  "ownerInventory": [
+    {
+      "source": "RequestProject/SerreLambda/SerreTargetFramesNormalization.lean",
+      "sha256": "ea2ff2134ab7cff29ad6e9e8f0d593516ae32f9efcabd72aa7375b818dd8e36e"
+    },
+    {
+      "source": "RequestProject/SerreLambda/SerreTargetFramesOmega.lean",
+      "sha256": "e188eb8e46f15c9a2df846198d5378287193ad9788f2228c233e6571cf862396"
+    },
+    {
+      "source": "RequestProject/SerreLambda/ExtOverFrameGenerator.lean",
+      "sha256": "8e74abe8e3a6992cfa6deafaa45802c3944882afe454df27ad0d755f2d7fca5f"
+    },
+    {
+      "source": "RequestProject/SerreLambda/ExtGlobalConormalChartUnitCore.lean",
+      "sha256": "22b7365c9342bfade270ec953223fbb83892fd4180516afa3eae0a596bb81d3a"
+    },
+    {
+      "source": "RequestProject/SerreLambda/ExtAtlasRefinedFrameTransition.lean",
+      "sha256": "5bc7d4f6403716f04184a125475b1408a8db0492e43e6159f9cbdf128c8ea83c"
+    },
+    {
+      "source": "RequestProject/SerreLambda/PullbackUnitCoherence.lean",
+      "sha256": "ecc3f3c46e21d59dc2e56d0d0a92ba16ac3d999d87de77f9d980359ca1f71987"
+    },
+    {
+      "source": "RequestProject/RelativeCanonical/ModuleRankFrames.lean",
+      "sha256": "ad2a45dd75a940b50760362964977d91e526369b383331166721ac601d7be4bd"
+    },
+    {
+      "source": "RequestProject/RelativeCanonical/PullbackLocalFramesCore.lean",
+      "sha256": "6b0a6f8725cc811732dac6f9ab3bb86066192a33267dda19afc8309e1228ea57"
+    },
+    {
+      "source": "RequestProject/RelativeCanonical/ModuleLineCoordinatesCore.lean",
+      "sha256": "0b59690bec6c241c655c66b6bd95644e4c59eb9bdfb9adeb1db8efedc2ab32b6"
+    },
+    {
+      "source": "RequestProject/SerreLambda/ExtAtlasExtCoordinates.lean",
+      "sha256": "2bb6d8b3176f81dcb1fb2593c98fca2b2f05e9d5f92226d6b72efd0e68c05066"
+    },
+    {
+      "source": "RequestProject/SerreLambda/ExtAtlasFrameTransition.lean",
+      "sha256": "274d188cae70a7370aabf1a14c93f8596ebc9067121dbc6a808382de6d24cc28"
+    }
+  ],
+  "pullbackSectionSelection": {
+    "source": "RequestProject/SerreLambda/SerreTargetFramesOmega.lean",
+    "startLine": 49,
+    "endLine": 123,
+    "sha256": "fe5b51708cf4a5946a7180f25754fc3681106a46aa7452d80c9dee096a70c0e2"
+  },
+  "normalizationDeclarationsNeeded": [
+    "serreFreeOneIso_inv",
+    "serreLineCoordinates_generator",
+    "serreOpenPullbackUnit_originalSections_inv (+generated reassoc)",
+    "serrePullbackLocalFrame_unit",
+    "serrePullbackLineCoordinates_generator"
+  ],
+  "unusedNormalizationDeclaration": "serrePullbackUnitScalar is not required by these selected generic frame normalization/transition proofs",
+  "sourceArtifactManifest": "verification/codex-deligne-arithmetic-pairing-20261028/source-artifact-bindings.json",
+  "normalMatrixDonors": [
+    "atlasEquationMatrix_spec: g_j=A g_k on actual affine ambient overlap",
+    "atlasConormalFrameTransition_eq_matrix: true frameTransition k,j = A.transpose.map(i.app V)"
+  ]
+}

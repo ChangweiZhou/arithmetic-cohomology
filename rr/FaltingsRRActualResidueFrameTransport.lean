@@ -252,4 +252,76 @@ theorem actualResidueNormalCoordinates_transition (i j : actualResidueFrameIndex
       (hj.trans (inf_le_left.trans inf_le_left))).symm 1)
   simpa only [LinearEquiv.apply_symm_apply,mul_one] using h
 
+private theorem mappedChartFrame_generator {Y : Scheme.{0}} (M : Y.Modules)
+    {ι : Type} {V : ι → Y.Opens} (g : ChartCocycle V)
+    (e : M ≅ chartModule V g) (i : ι) :
+    (((Scheme.Modules.restrictFunctor (V i).ι).mapIso e) ≪≫ chartRestrictIso g i).hom.app ⊤
+      (M.presheaf.map (eqToHom (V i).ι_image_top).op
+        (e.inv.app (V i) ((chartSections g i le_rfl).symm 1))) =
+      (1 : Γ((V i).toScheme,⊤)) := by
+  let z := (chartSections g i le_rfl).symm (1 : Γ(Y,V i))
+  change (chartRestrictIso g i).hom.app ⊤
+    (e.hom.val.app (op ((V i).ι ''ᵁ ⊤))
+      (M.val.map (eqToHom (V i).ι_image_top).op (e.inv.app (V i) z))) =
+      (1 : Γ((V i).toScheme,⊤))
+  have hn := PresheafOfModules.naturality_apply e.hom.val
+    (eqToHom (V i).ι_image_top).op (e.inv.app (V i) z)
+  rw [hn]
+  have he : e.hom.val.app (op (V i)) (e.inv.app (V i) z) = z := by
+    change e.hom.app (V i) (e.inv.app (V i) z) = z
+    rw [←ConcreteCategory.comp_apply,←Scheme.Modules.Hom.comp_app,e.inv_hom_id]
+    rfl
+  rw [he]
+  exact residueChartRestrictGenerator g i
+
+private theorem mappedChartFrameCoordinates_eq {Y : Scheme.{0}} (M : Y.Modules)
+    {ι : Type} {V : ι → Y.Opens} (g : ChartCocycle V)
+    (e : M ≅ chartModule V g) (i : ι) (W : Y.Opens) (hW : W ≤ V i)
+    (w : Γ(M,W)) :
+    (lineCoordinatesOfRestrictionIso
+      (((Scheme.Modules.restrictFunctor (V i).ι).mapIso e) ≪≫ chartRestrictIso g i)).e W hW w =
+      chartSections g i hW (e.hom.app W w) := by
+  let T := ((Scheme.Modules.restrictFunctor (V i).ι).mapIso e) ≪≫ chartRestrictIso g i
+  let A := lineCoordinatesOfRestrictionIso T
+  let z := e.inv.app (V i) ((chartSections g i le_rfl).symm (1 : Γ(Y,V i)))
+  have hA : A.e (V i) le_rfl z = 1 :=
+    residueLineGenerator T z (mappedChartFrame_generator M g e i)
+  let zW := M.presheaf.map (homOfLE hW).op z
+  have hAW : A.e W hW zW = 1 := by
+    rw [A.res (V i) W le_rfl hW z,hA,map_one]
+  have hCW : chartSections g i hW (e.hom.app W zW) = 1 := by
+    have hn := PresheafOfModules.naturality_apply e.hom.val (homOfLE hW).op z
+    change chartSections g i hW (e.hom.val.app (op W) (M.val.map (homOfLE hW).op z)) = 1
+    rw [hn]
+    have he : e.hom.val.app (op (V i)) z = (chartSections g i le_rfl).symm 1 := by
+      change e.hom.app (V i) (e.inv.app (V i) _) = _
+      rw [←ConcreteCategory.comp_apply,←Scheme.Modules.Hom.comp_app,e.inv_hom_id]
+      rfl
+    rw [he]
+    change chartSections g i hW (chartRes hW _) = 1
+    rw [chartSections_res g i le_rfl hW]
+    simp only [LinearEquiv.apply_symm_apply,map_one]
+  have hw : w = chartSections g i hW (e.hom.app W w) • zW := by
+    apply (ArithCoh.DRR.Divisor.appLinearEquiv e W).injective
+    apply (chartSections g i hW).injective
+    change chartSections g i hW (e.hom.app W w) =
+      chartSections g i hW (e.hom.app W (chartSections g i hW (e.hom.app W w) • zW))
+    rw [Scheme.Modules.Hom.app_smul,map_smul,hCW,smul_eq_mul,mul_one]
+  change A.e W hW w = _
+  calc
+    _ = A.e W hW (chartSections g i hW (e.hom.app W w) • zW) := congrArg (A.e W hW) hw
+    _ = _ := by rw [map_smul,hAW,smul_eq_mul,mul_one]
+
+/-- The SAME original residue frame iso induces EXACTLY the originally
+constructed tensor coordinates,including its literal unit normalization. -/
+theorem actualHorizontalResidueFrame_coordinates (k : actualResidueFrameIndex C)
+    (W : C.X.Opens) (hW : W ≤ actualResidueFrameOpen C E k)
+    (s : Γ(actualHorizontalResidueLine C E,W)) :
+    (lineCoordinatesOfRestrictionIso (actualHorizontalResidueFrame C E k)).e W hW s =
+      (actualHorizontalResidueCoordinates C E k).e W hW s := by
+  exact mappedChartFrameCoordinates_eq (actualHorizontalResidueLine C E) _
+    (ArithCoh.SerreLambda.tensorLineFrameIso (actualResidueFrameOpen C E)
+      (actualResidueOmegaCoordinates C E) (actualResidueInverseCoordinates C E)
+      (actualResidueFrameOpen_covers C E)) k W hW s
+
 end ArithCoh.Faltings.RiemannRochConstruction.FrameTransport

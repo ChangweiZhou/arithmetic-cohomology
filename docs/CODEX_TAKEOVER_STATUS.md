@@ -337,3 +337,12 @@ FrameTransport.actualResidueNormalCoordinates_transition proves the ORIGINAL res
 Both6 ordinary recursive reports standard-only;198 exact source pins;3configs separately bound per environment;one new source;silent independent default-limit builds. Receipt: docs/Faltings/Takeover20261028/residue-normal-frame-covariance/receipt.json.
 
 Next: remaining checked donor actual PN/E-pullback generator normalization and TRUE normal-equation/conormal matrix comparison;exact coefficient/J overlap and global residueH0/trace-dual descent. Minimal finite norm/product,actual Archimedean same-map pairing,intrinsic metric and original final arithmetic-surface FRR remain OPEN.
+
+
+## SAME original residue frame iso = original tensor coordinates — 2026-10-29
+
+FrameTransport.actualHorizontalResidueFrame_coordinates identifies EXACT original residue frame iso coordinates with the SAME original tensor coordinates used in the coefficient/J formula. Actual mapped chart generator,naturality and inverse identities produce unit normalization; no unspecified rank-one scalar. Prior ORIGINAL normal-frame inverse-determinant transition is freshly reaudited.
+
+Both7 ordinary recursive reports standard-only;198 exact source pins;3configs separately bound per environment;one existing Faltings-owned source extended;silent independent default-limit builds. Receipt: docs/Faltings/Takeover20261028/residue-original-frame-identification/receipt.json. Checked Mumford donor body selections/Core differences retained;no owner overlay or donor-artifact identity claim.
+
+Next: actual E-pullback coefficient/frame unit normalization and TRUE normal-equation/conormal matrix comparison,then exact coefficient/J overlap and global residueH0/trace-dual descent. Minimal finite norm/product,actual Archimedean pairing,intrinsic metric and final original arithmetic-surface FRR remain OPEN.
