@@ -1,0 +1,54 @@
+[
+  {
+    "name": "build-PlumbingPrintedCutoffObstruction",
+    "argv": [
+      "python3",
+      "/private/tmp/arithmetic-cohomology-lean-serial.py",
+      "--owner",
+      "jorgenson-audit",
+      "--cwd",
+      "/Users/pencilbard/.codex/worktrees/jorgenson-analytic-assist/arithmetic_cohomology",
+      "--",
+      "python3",
+      "/private/tmp/jorgenson-lean-command-timeout.py",
+      "180",
+      "lake",
+      "env",
+      "lean",
+      "-j1",
+      "-o",
+      ".lake/build/lib/lean/RequestProject/Jorgenson/Degeneration/PlumbingPrintedCutoffObstruction.olean",
+      "RequestProject/Jorgenson/Degeneration/PlumbingPrintedCutoffObstruction.lean"
+    ],
+    "exit_code": 0,
+    "started_at_utc": "2026-10-29T16:07:14.982870+00:00",
+    "completed_at_utc": "2026-10-29T16:07:21.174983+00:00",
+    "log_sha256": "a984619ede0a562635a338c4039fd446d56259b7fb3cf1b3768f93ec3f8438c5",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "name": "audit",
+    "argv": [
+      "python3",
+      "/private/tmp/arithmetic-cohomology-lean-serial.py",
+      "--owner",
+      "jorgenson-audit",
+      "--cwd",
+      "/Users/pencilbard/.codex/worktrees/jorgenson-analytic-assist/arithmetic_cohomology",
+      "--",
+      "python3",
+      "/private/tmp/jorgenson-lean-command-timeout.py",
+      "180",
+      "lake",
+      "env",
+      "lean",
+      "-j1",
+      "Verification/JorgensonDegenerationPrintedCutoffObstructionAudit.lean"
+    ],
+    "exit_code": 0,
+    "started_at_utc": "2026-10-29T16:07:21.175475+00:00",
+    "completed_at_utc": "2026-10-29T16:07:31.595345+00:00",
+    "log_sha256": "db2e59f85711bec010db4eb1c8ded967d4139d77d4af01c106b1460207291f65",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+]

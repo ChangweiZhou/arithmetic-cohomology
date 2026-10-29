@@ -1630,3 +1630,9 @@ Constructed the literal variance-2t Gaussian, with exact formula, positivity, sy
 Verification: `verification/jorgenson-degeneration-radial-gaussian-initial-20261029/receipt.json`: eight fresh default-limit builds (six new producers and two unchanged shared Schur donors), thirty-nine ordinary axiom reports, source/config/prior-receipt checks and panic rejection passed. The reused Schur bound retains its existing unused-variable warning; its source is unchanged.
 
 Still open: identify this Gaussian integral operator with the SAME original free-Laplacian semigroup, construct bounded-potential radial kernels and full geometric cylinder/upper-half-plane kernels, prove uniform degeneration pointwise bounds, and perform compact gluing/relative traces. Pointwise kernel PDE + strong initial limit are not being relabelled as the missing original unbounded-operator attachment.
+
+## 2026-10-29 — Concrete printed cutoff-overlap obstruction
+
+The D1 source-convention issue now has a checked concrete obstruction. For the original admitted parameters tau=1/256 and tau=1/65536 at the SAME coordinate z=1/16, exact model coefficients differ. That point belongs to BOTH actual annuli and lies between epsilon/2 and epsilon for epsilon=1/12. Therefore parameter independence and exact model equality cannot both hold on that printed overlap throughout the full original Parameter family. The constructed graft uses disjoint fixed/hyperbolic regions, as previously proved.
+
+Verification: `verification/jorgenson-degeneration-printed-cutoff-obstruction-20261029/receipt.json`: one fresh default-limit build, thirteen ordinary reports, pins/prior receipts checked, no PANIC. Scope is deliberately concrete: no claim about EVERY possible epsilon or arbitrarily restricted parameter tail, and no silent correction of the paper's printed regions. This is evidence for the convention issue, not a new family/heat-kernel producer or automatic full-D1 completion.
