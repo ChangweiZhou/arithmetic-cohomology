@@ -427,3 +427,12 @@ actualHorizontalFixedResidueH0Image_principal_traceDual compares C-spans of SAME
 Both4 ordinary recursive importing reports standard-only;209 exact source pins;all208 unchanged dependencies match tracked HEAD;3configs separately bound;independent default-limit compiler outputs silent (wrapper queues separately recorded). Receipt: docs/Faltings/Takeover20261028/residue-fixed-image-localization/receipt.json.
 
 Next: descend these fixed-lattice equalities using the produced unit-ideal denominator cover,then minimal finite norm/product. Actual Archimedean same-map comparison,intrinsic metric and final original arithmetic-surface FRR remain OPEN.
+
+
+## WHOLE original localized coordinate-order residue lattice equals trace dual — 2026-10-29
+
+actualHorizontalResidueH0Image_localOrder_traceDual descends EVERY genuine principal chart: N-span of the LITERAL original native H0 image equals ORIGINAL finite-order trace dual restricted to N (N=A_P tensor ORIGINAL divisor coordinate ring,canonically equivalent to actual local finite order). Actual unit-ideal denominators and private localization power clearing prove both inclusions. Principal-open order need not be finite over the arithmetic base.
+
+Both4 ordinary recursive importing reports standard-only;210 exact source pins;all209 unchanged dependencies match tracked HEAD;3configs separately bound;independent default-limit compiler outputs silent (wrapper queues separately recorded). Receipt: docs/Faltings/Takeover20261028/residue-whole-local-order-trace-dual/receipt.json.
+
+Next: arithmetic A_P-span versus N-span via ORIGINAL global-coordinate linearity,then determinant norm/minimal product. Actual Archimedean same-map comparison,intrinsic metric and final original arithmetic-surface FRR remain OPEN.
