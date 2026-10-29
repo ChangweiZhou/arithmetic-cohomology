@@ -100,3 +100,26 @@ The next uncovered arrow is normalized cube(7.4.1) model coherence required
 by9.7.4–9.7.9, followed by Ic²/9.8/9.9. Independent DRR objectives beyond
 the paper are not part of this lane; full Deligne and sibling Faltings RR
 remain separate mandatory final deliverables sharing checked infrastructure.
+
+## Hostile interface review: 2026-10-28
+
+Deligne paper formalization — ACTIVE, all §§1–11. Mumford commit947c1ae75
+records the source-bound response and exact unresolved gates. The checked
+`ActualLineNormDefect` receives an arbitrary f: replacing f by2f changes its
+defect; frame independence does not fix the canonical map. Historical
+`quillen_anomaly_eq` is a modeled norm-rescaling identity, and proportionality
+adapters retain their hypotheses. None constructs the actual Quillen metric,
+Bott–Chern anomaly, canonical DRR map or same-map isometry.
+
+Independent constant-12 Mumford is a prerequisite to Deligne9.9;9.7/9.8
+do not prove it. Actual RΓ attachment, higher vanishing, intrinsic pairing
+unit/tensor attachment and frame/cover/base-change descent remain explicit
+required gates. The published complex-fibre omegaAdj/Kähler map on Jorgenson
+`bd5aa1830` closes genuine complex-fibre sheaf gluing only, superseding the
+older local-atlas status above; integral duality/lattices are separate.
+
+The user excludes a standalone bad-reduction arithmetic DRR extension beyond
+the paper. This does not remove any integral comparison actually required by
+a numbered paper statement or its Jorgenson consumer. Smooth9.9 is consumed
+only with its actual smoothness/base hypotheses. No new theorem or proof
+acceptance is asserted by this documentation correction.
