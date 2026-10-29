@@ -113,10 +113,33 @@ Its independent source/config-bound receipt is residue-local-fibre/receipt.json:
 173 source pins and BOTH64-report joint importing audits passed; selected
 source forbidden-token gate passed; no consuming-adapter source is imported.
 
-The consuming localized-primitivity adapter remains unaccepted/scratch: its
+The previous scratch localized-primitivity adapter was rejected: its
 importing audit caught sorryAx in an elaborated `CommRing sorry` adapter and a
 missing endpoint despite zero compiler exit. No such source or artifact is in
-this publication closure. Explicit actual types replace its local notation
-before further checks. A compiler exit alone never accepts this consumer.
+this publication closure. It has since been replaced by the fully proved and importing-audited
+producer recorded below. A compiler exit alone never accepts this consumer.
 The actual SAME geometric trace-dual equality, determinant norm and intrinsic
 metric/same-map gates remain open; no final theorem is weakened.
+
+
+## Localized primitivity repair and genuine producer
+
+The rejected adapter is replaced by a complete private symbolic calculation
+specialized as the proof-valued `actualHorizontalPrincipalOrder_diagonal_uniformizer_primitive`.
+It derives hF on the original principal-open arithmetic order from the actual
+Artinian fibre/tensor. There is no supplied hF or B_s-finite premise. Its full
+expanded square-presentation statement is checked by importing #check; the
+natural presentation/kernel/difference-matrix data must still be produced from
+the actual geometric chart. Receipt: residue-local-primitivity/receipt.json,
+174 source pins and BOTH four-report focused joint recursive endpoint audits
+passed; selected source gate passed; full actual signature checked. Previous accepted
+sources/configurations are bound separately; no shared source owner migration.
+
+The finite comparison on B_s must use B_s·D_B, the span of the ORIGINAL finite
+order trace dual, not traceDual over A_p of B_s (which can collapse with
+nonintegral denominators). Next short route: clear diagonal left denominators
+using diagonal commutation, expand in the original finite basis, identify
+coefficients as J times the original trace-dual basis, and use hF plus the
+actual Artinian fibre to prove the coefficient ideal is unit. This avoids a
+general tensor-injectivity/global-duality or reflexive-lattice detour. It is a
+remaining proof plan, not a claimed equality.
