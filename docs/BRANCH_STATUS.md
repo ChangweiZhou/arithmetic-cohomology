@@ -47,3 +47,41 @@ are historical context. The later Noether-bridge note supersedes the
 degree-sign note's proposed generic finite-sum implementation.
 
 All Lean sources, audit files, receipts and dated reports are preserved.
+
+## 2026-10-29 checked Deligne producer reuse
+
+Full Deligne paper formalization — ACTIVE, §§1–11. The primary algebraic
+proof lane is `codex/mumford-branch`; analytical sections/Jorgenson glue are
+on `jorgenson/branch`. This DRR status records exact checked donors for
+reuse and does not duplicate their source owners or restart outside-paper
+standalone arithmetic DRR objectives.
+
+- Mumford `5b54d4585`: explicit derived-category iso from the SAME native
+  finite model to the SAME full ambient Cech complex, with exact hom identity;
+  four ordinary/type reports and270 source/object owners.
+- Mumford `77d9cca2e`: SAME-target derived model comparison triangle,
+  uniqueness, identity and composition; six reports and271 owners.
+- Mumford `049fba7a8`: actual sheaf tensor-unit naturality/iso square from
+  sheafification; two reports and an exact five-owner closure.
+- Mumford `b461513f2`: actual literal O/sheafTensor determinant carrier,
+  negative-Cartier comparison from actual multiplication and nonacyclic
+  insertion, native coefficient-induced lambda identity/composition/inverse,
+  and constructed ordinary unit map/evaluation. Twenty-one ordinary/type
+  reports,628 source/object owners,303 focused builds,269 validated reused
+  groups,56 post-build-qualified leaves. An inherited cover elaboration
+  repair retains all three statements and original helper proofs; exact
+  diff/original failure are in its receipt.
+
+The last receipt is `verification/codex-deligne-arithmetic-pairing-20261028`
+on Mumford. Its source/object bindings must be matched before importing
+into this DRR environment; it is not a fresh acceptance of this entire tree.
+The ordinary unit covariance draft remains unaccepted/local. These native
+ordinary maps do not yet identify the full normalized graded pairing/cube
+or prove its actual intrinsic symmetry/associativity/disjoint-divisor and
+cover/embedding/base-change coherence.
+
+Independent constant12 Mumford remains required before9.9. Actual canonical
+comparison and same-map metrics remain open; the arbitrary-f norm-defect
+adapter cannot supply them. No smooth-fibre result is silently extended to
+bad reduction. Full Deligne paper remains mandatory; only independent extra
+DRR objectives beyond the paper are outside scope.

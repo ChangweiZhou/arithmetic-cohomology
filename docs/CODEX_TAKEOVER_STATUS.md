@@ -135,10 +135,48 @@ bytes (also FullCechAtlasComparison) match Mumford3c46760b3's inventory and
 the accepted October10 source manifest. This corrects the earlier inference
 that higher vanishing was mathematically missing.
 
-The required CURRENT import closure is being freshly revalidated in the
-Mumford lane (269 owners,188 affected checks,81 unaffected qualified leaves);
+The required CURRENT Mumford donor closure was revalidated and published as
+`f14db5e95` (269 owners,188 affected checks,81 qualified leaves,14 ordinary reports);
 this source identity is not a whole-current-DRR-closure acceptance. Exact
 derived RΓ/determinant interpretation and actual consumer attachment still
 require inspection. Independent constant12 Mumford, actual intrinsic maps
 and metrics remain separate. Reuse the existing infrastructure; do not
 restart the standalone outside-paper DRR backlog.
+
+## 2026-10-29 checked Deligne producer reuse
+
+Full Deligne paper formalization — ACTIVE, §§1–11. The primary algebraic
+proof lane is `codex/mumford-branch`; analytical sections/Jorgenson glue are
+on `jorgenson/branch`. This DRR status records exact checked donors for
+reuse and does not duplicate their source owners or restart outside-paper
+standalone arithmetic DRR objectives.
+
+- Mumford `5b54d4585`: explicit derived-category iso from the SAME native
+  finite model to the SAME full ambient Cech complex, with exact hom identity;
+  four ordinary/type reports and270 source/object owners.
+- Mumford `77d9cca2e`: SAME-target derived model comparison triangle,
+  uniqueness, identity and composition; six reports and271 owners.
+- Mumford `049fba7a8`: actual sheaf tensor-unit naturality/iso square from
+  sheafification; two reports and an exact five-owner closure.
+- Mumford `b461513f2`: actual literal O/sheafTensor determinant carrier,
+  negative-Cartier comparison from actual multiplication and nonacyclic
+  insertion, native coefficient-induced lambda identity/composition/inverse,
+  and constructed ordinary unit map/evaluation. Twenty-one ordinary/type
+  reports,628 source/object owners,303 focused builds,269 validated reused
+  groups,56 post-build-qualified leaves. An inherited cover elaboration
+  repair retains all three statements and original helper proofs; exact
+  diff/original failure are in its receipt.
+
+The last receipt is `verification/codex-deligne-arithmetic-pairing-20261028`
+on Mumford. Its source/object bindings must be matched before importing
+into this DRR environment; it is not a fresh acceptance of this entire tree.
+The ordinary unit covariance draft remains unaccepted/local. These native
+ordinary maps do not yet identify the full normalized graded pairing/cube
+or prove its actual intrinsic symmetry/associativity/disjoint-divisor and
+cover/embedding/base-change coherence.
+
+Independent constant12 Mumford remains required before9.9. Actual canonical
+comparison and same-map metrics remain open; the arbitrary-f norm-defect
+adapter cannot supply them. No smooth-fibre result is silently extended to
+bad reduction. Full Deligne paper remains mandatory; only independent extra
+DRR objectives beyond the paper are outside scope.
