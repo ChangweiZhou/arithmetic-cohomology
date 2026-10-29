@@ -1,0 +1,103 @@
+'ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalCartierPointTensorSheafIso' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalCartierPointTensorSheafIso : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K) →
+        (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f) →
+          [inst_2 : AlgebraicGeometry.IsIntegral E.D] →
+            (σ : K →+* ℂ) →
+              (i : ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueSupportIndex C E σ) →
+                (AlgebraicGeometry.Scheme.Modules.pullback
+                        (CategoryTheory.CategoryStruct.comp
+                          (ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueDivisorPoint C E σ i)
+                          E.ι)).obj
+                    (ArithCoh.RelativeCanonical.sheafTensor (ArithCoh.RelativeCanonical.immersionIdealSheaf E.ι)
+                      (ArithCoh.SerreLambda.lineInverse (ArithCoh.RelativeCanonical.immersionIdealSheaf E.ι) ⋯)) ≅
+                  ArithCoh.RelativeCanonical.sheafTensor
+                    ((AlgebraicGeometry.Scheme.Modules.pullback
+                          (CategoryTheory.CategoryStruct.comp
+                            (ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueDivisorPoint C E σ i)
+                            E.ι)).obj
+                      (ArithCoh.RelativeCanonical.immersionIdealSheaf E.ι))
+                    ((AlgebraicGeometry.Scheme.Modules.pullback
+                          (CategoryTheory.CategoryStruct.comp
+                            (ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueDivisorPoint C E σ i)
+                            E.ι)).obj
+                      (ArithCoh.SerreLambda.lineInverse (ArithCoh.RelativeCanonical.immersionIdealSheaf E.ι) ⋯))
+'ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalCartierPointTensorEvaluation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalCartierPointTensorEvaluation : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K) →
+        (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f) →
+          [inst_2 : AlgebraicGeometry.IsIntegral E.D] →
+            (σ : K →+* ℂ) →
+              (i : ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueSupportIndex C E σ) →
+                ↑(AlgebraicGeometry.moduleSpecΓFunctor.obj
+                      (ArithCoh.RelativeCanonical.sheafTensor
+                        ((AlgebraicGeometry.Scheme.Modules.pullback
+                              (CategoryTheory.CategoryStruct.comp
+                                (ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueDivisorPoint C E σ i)
+                                E.ι)).obj
+                          (ArithCoh.RelativeCanonical.immersionIdealSheaf E.ι))
+                        ((AlgebraicGeometry.Scheme.Modules.pullback
+                              (CategoryTheory.CategoryStruct.comp
+                                (ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueDivisorPoint C E σ i)
+                                E.ι)).obj
+                          (ArithCoh.SerreLambda.lineInverse (ArithCoh.RelativeCanonical.immersionIdealSheaf E.ι)
+                            ⋯)))) →ₗ[ℂ]
+                  ℂ
+'ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalCartierPointTensorRaw' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalCartierPointTensorRaw : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K) →
+        (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f) →
+          [inst_2 : AlgebraicGeometry.IsIntegral E.D] →
+            (σ : K →+* ℂ) →
+              (i : ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueSupportIndex C E σ) →
+                (k : ArithCoh.Faltings.RiemannRochConstruction.actualResidueFrameIndex C) →
+                  (V : ↑(ArithCoh.Projective.space (NumberField.RingOfIntegers K) C.dimension).affineOpens) →
+                    (TopologicalSpace.Opens.map C.embedding.base).obj ↑V ≤
+                        ArithCoh.Faltings.RiemannRochConstruction.actualResidueFrameOpen C E k →
+                      [Nonempty
+                            ↥↑((TopologicalSpace.Opens.map
+                                      (CategoryTheory.CategoryStruct.comp E.ι C.embedding).base).obj
+                                  ↑V)] →
+                        ↑(AlgebraicGeometry.moduleSpecΓFunctor.obj
+                            (ArithCoh.RelativeCanonical.sheafTensor
+                              ((AlgebraicGeometry.Scheme.Modules.pullback
+                                    (CategoryTheory.CategoryStruct.comp
+                                      (ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueDivisorPoint C E
+                                        σ i)
+                                      E.ι)).obj
+                                (ArithCoh.RelativeCanonical.immersionIdealSheaf E.ι))
+                              ((AlgebraicGeometry.Scheme.Modules.pullback
+                                    (CategoryTheory.CategoryStruct.comp
+                                      (ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueDivisorPoint C E
+                                        σ i)
+                                      E.ι)).obj
+                                (ArithCoh.SerreLambda.lineInverse (ArithCoh.RelativeCanonical.immersionIdealSheaf E.ι)
+                                  ⋯))))
+'ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalCartierPointTensorEvaluation_raw' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalCartierPointTensorEvaluation_raw : ∀ {K : Type}
+  [inst : Field K] [inst_1 : NumberField K] (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K)
+  (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f) [inst_2 : AlgebraicGeometry.IsIntegral E.D] (σ : K →+* ℂ)
+  (i : ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueSupportIndex C E σ)
+  (k : ArithCoh.Faltings.RiemannRochConstruction.actualResidueFrameIndex C)
+  (V : ↑(ArithCoh.Projective.space (NumberField.RingOfIntegers K) C.dimension).affineOpens)
+  (hV :
+    (TopologicalSpace.Opens.map C.embedding.base).obj ↑V ≤
+      ArithCoh.Faltings.RiemannRochConstruction.actualResidueFrameOpen C E k)
+  [inst_3 : Nonempty ↥↑((TopologicalSpace.Opens.map (CategoryTheory.CategoryStruct.comp E.ι C.embedding).base).obj ↑V)],
+  (ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalCartierPointTensorEvaluation C E σ i)
+      (ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalCartierPointTensorRaw C E σ i k V hV) =
+    1

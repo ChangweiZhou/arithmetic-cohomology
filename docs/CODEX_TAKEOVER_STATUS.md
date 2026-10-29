@@ -701,3 +701,10 @@ actualHorizontalResidueComplexTensorSheafIso and its moduleSpecGamma point versi
 229exact source/config pins;independent selected producer/importing audits in exact-current source fixture and publication;both7standard-only ordinary reports including0LITERAL original-type certificates. New source default limits;historical input scoped options retained explicitly. Receipt:docs/Faltings/Takeover20261028/residue-complex-tensor/receipt.json.
 
 Next:Actual inverse-Cartier point pairing=1,canonical tensor/SAME-e metric identification,then native complex determinant and actual adjunction→RR.
+
+
+## Actual inverse-Cartier point evaluation —2026-10-29
+
+actualHorizontalCartierPointTensorEvaluation_raw now proves SAME original Cartier generator and inverse unit pair to1 under the actual point tensor and evaluation maps. No supplied pairing value,isometry or metric.233 source/config pins,both4ordinary reports/all4actual types,5default producers per environment;two exact benign inherited helper warnings retained. Receipt:docs/Faltings/Takeover20261028/residue-cartier-point-evaluation/receipt.json.
+
+Next:actual canonical tensor/SAME-e metric identification then native complex determinant and intrinsic arithmetic-surface RR. Accepted Green construction remains CLOSED.
