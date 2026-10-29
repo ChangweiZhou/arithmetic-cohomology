@@ -3,6 +3,20 @@
 Updated 2026-10-29. Assignment: `CODEX_ASSIGNMENT.md`. Root Lean additions are under
 `RequestProject/Jorgenson/Degeneration/`; separately owned checked cross-branch inputs are integrated unchanged.
 
+## Latest checked model input: genuine cutoff commutator and error squares
+
+Independent audit PASS: seven fresh source owners, 22 ordinary axiom reports, default limits,
+all recursively pinned predecessors/configurations unchanged. Real compact smooth radial multiplication
+preserves the SAME original full-cylinder heat Laplacian domain, with exact commutator
+`L(phi H)-phi L(H) = -2 phi' D(H)-phi'' H`. The proof uses the original closed factor graph,
+genuine Hilbert adjoint, original free/spin unbounded domains, actual pointwise cylinder multiplier
+and all-mode reconstruction. Realness of the actual derivative is produced. The error is an actual
+bounded operator; restricting its source to a finite bounded-warp collar strip gives a summable
+basis-square in every countable complete basis. No domain compatibility, trace/HS endpoint or
+replacement realization is assumed. Compact-family spin attachment/gluing and full paper endpoints
+remain open. Receipt:
+`verification/jorgenson-degeneration-cylinder-cutoff-commutator-20261029/receipt.json`.
+
 ## Latest checked model input: source-localized heat and radial derivative squares
 
 Independent default-limit audit PASS: two fresh source owners, 12 ordinary axiom reports,
@@ -44,7 +58,7 @@ Receipt: `verification/jorgenson-degeneration-cylinder-source-derivative-square-
   square integrals and explicit small-time decay, actual localized operator/basis-square identity,
   basis-independent positive-square diagonals, and native radial heat differentiation with exact
   weak-domain/semigroup identification are checked. Full
-  intrinsic geometric/commutator bounds and compact-family gluing are not claimed finished.
+  intrinsic geometric bounds and compact-family gluing are not claimed finished.
 - **D4–D6: OPEN.** Actual compact-family parametrix/relative heat trace limits, cusp/Jorgenson–Lundelius
   spectral theory and actual all-genus `OneNodeDegeneration` inhabitants remain required.
 - **Full paper ownership remains active.** The complete original Jorgenson endpoints and former

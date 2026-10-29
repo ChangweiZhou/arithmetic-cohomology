@@ -1,0 +1,31 @@
+import RequestProject.Jorgenson.Degeneration.SpinRadialCutoffAdjoint
+import RequestProject.Jorgenson.Degeneration.SpinRadialCutoffLaplacian
+import RequestProject.Jorgenson.Degeneration.SpinRadialCutoffSpinLaplacian
+import RequestProject.Jorgenson.Degeneration.SpinCylinderRadialMultiplier
+import RequestProject.Jorgenson.Degeneration.SpinCylinderHeatCutoffCommutator
+import RequestProject.Jorgenson.Degeneration.SpinRadialRealCutoffDerivative
+import RequestProject.Jorgenson.Degeneration.SpinCylinderHeatCutoffErrorSquare
+import RequestProject.Jorgenson.Degeneration.PlumbingGraftedMetric
+
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.closedFactor_adjoint_cutoff_domain_action
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.closedFreeLaplacian_cutoff_domain_action
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialPotentialMultiplier_cutoff_comm
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.closedSpinLaplacian_cutoff_domain_action
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.cylinderRadialBounded_mul_memLp
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.cylinderRadialBoundedMulLinear
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.cylinderRadialBoundedMulLinear_ae
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.cylinderRadialBoundedMulLinear_norm
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.cylinderRadialBoundedMultiplier
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.cylinderRadialBoundedMultiplier_ae
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.cylinderRadialBoundedMultiplier_norm
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.cylinderRadialBoundedMultiplier_opNorm_le
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.cylinderRadialBoundedMultiplier_mul
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.cylinderRadialBoundedMultiplier_coefficient
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.cylinderHeat_cutoff_commutator
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialTestDerivative_real
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.cylinderHeatCutoffError
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.cylinderHeatCutoffError_original_commutator
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.cylinderHeatCutoffError_source_basis_summable
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedMetric_exterior_weight
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedMetric_neck_weight
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedCoreLength_exact
