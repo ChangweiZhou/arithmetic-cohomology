@@ -1,0 +1,61 @@
+'ArithCoh.Faltings.RiemannRochConstruction.ConormalEquationCoordinates.actualConormalBasis_equation_repr' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Faltings.RiemannRochConstruction.actualConormalEquationMatrix_exists' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueJacobian_Normal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueRestrictionCoordinates_Normal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalLocalJacobianResidue_Normal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalLocalJacobianResidue_chart' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalLocalJacobianResidue_PN' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalLocalJacobianResidue_Cartier' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ArithCoh.Faltings.RiemannRochConstruction.actualConormalEquationMatrix_exists {K : Type} [Field K] [NumberField K]
+  (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K) (j k : C.regularImmersion.ι)
+  (V : ↑(ArithCoh.Projective.space (NumberField.RingOfIntegers K) C.dimension).affineOpens)
+  (hj : ↑V ≤ C.regularImmersion.U j) (hk : ↑V ≤ C.regularImmersion.U k) :
+  ∃ A,
+    (∀ (b : Fin C.codimension),
+        ArithCoh.Faltings.RiemannRochConstruction.ResidueJacobianCoordinates.residueAtlasEquationFamilyOn C j hj b =
+          ∑ d,
+            A b d *
+              ArithCoh.Faltings.RiemannRochConstruction.ResidueJacobianCoordinates.residueAtlasEquationFamilyOn C k hk
+                d) ∧
+      (ArithCoh.Geom.resO ⋯)
+          ((ArithCoh.RelativeCanonical.normalDeterminantCocycle (ArithCoh.RelativeCanonical.conormalCover C)
+                (ArithCoh.RelativeCanonical.conormalCoordinates C)).transition
+            j k) =
+        (CategoryTheory.ConcreteCategory.hom (AlgebraicGeometry.Scheme.Hom.app C.embedding ↑V)) A.det
+ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalLocalJacobianResidue_chart {K : Type} [Field K]
+  [NumberField K] (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K)
+  (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f) [AlgebraicGeometry.IsIntegral E.D]
+  (i l : ArithCoh.Faltings.RiemannRochConstruction.actualResidueFrameIndex C)
+  (V : ↑(ArithCoh.Projective.space (NumberField.RingOfIntegers K) C.dimension).affineOpens)
+  (hi :
+    (TopologicalSpace.Opens.map C.embedding.base).obj ↑V ≤
+      ArithCoh.Faltings.RiemannRochConstruction.actualResidueFrameOpen C E i)
+  (hl :
+    (TopologicalSpace.Opens.map C.embedding.base).obj ↑V ≤
+      ArithCoh.Faltings.RiemannRochConstruction.actualResidueFrameOpen C E l)
+  (hji : ↑V ≤ C.regularImmersion.U i.1) (hjl : ↑V ≤ C.regularImmersion.U l.1)
+  (hai : ↑V ≤ ArithCoh.Projective.standardOpen (NumberField.RingOfIntegers K) C.dimension i.2.1)
+  (hal : ↑V ≤ ArithCoh.Projective.standardOpen (NumberField.RingOfIntegers K) C.dimension l.2.1)
+  [Nonempty ↥↑((TopologicalSpace.Opens.map (CategoryTheory.CategoryStruct.comp E.ι C.embedding).base).obj ↑V)]
+  (s :
+    ↑((ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueRestriction C E).presheaf.obj
+        (Opposite.op
+          ((TopologicalSpace.Opens.map (CategoryTheory.CategoryStruct.comp E.ι C.embedding).base).obj ↑V)))) :
+  ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalLocalJacobianResidue C E i V hi hji hai s =
+    ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalLocalJacobianResidue C E l V hl hjl hal s

@@ -382,3 +382,12 @@ actualHorizontalLocalJacobianResidue_PN proves literal original coefficient/J re
 Both4 ordinary recursive reports standard-only;202 exact source pins;all201 unchanged dependencies match tracked HEAD;3configs separately bound;silent independent default-limit builds. Receipt: docs/Faltings/Takeover20261028/residue-pn-map-independence/receipt.json.
 
 Next: TRUE equation/conormal matrix and normal quotient independence,restriction/overlap descent;global native H0/trace-dual lattice,finite norm/product,actual Archimedean comparison,intrinsic metric and final original arithmetic-surface FRR remain OPEN.
+
+
+## SAME actual residue independent of ALL original charts — 2026-10-29
+
+actualHorizontalLocalJacobianResidue_chart proves literal original coefficient/J residue independent of ALL original normal,PN and Cartier chart choices on SAME actual affine overlap. actualConormalEquationMatrix_exists PRODUCES matrix from SAME actual embedding ideal and proves its determinant equals ORIGINAL normal-frame cocycle. Normal J and EVERY actual E-pullback coefficient have EXACT same cocycle;original equation classes have literal ordered conormal coordinates. No matrix,scalar,nonvanishing or duality interface supplied. Quotient-first sign retained.
+
+Both8 ordinary recursive reports standard-only;205 exact source pins;all202 unchanged dependencies match tracked HEAD;21 checked b461 donor source bodies pinned from Git;3configs separately bound;all6 independent producer compiler outputs silent/default limits (wrapper queues separately recorded). Private narrow donor adaptation retains current Core owners;no shared-owner overlay or artifact-identity claim. Receipt: docs/Faltings/Takeover20261028/residue-normal-map-independence/receipt.json.
+
+Next: actual affine restriction compatibility and global original residueH0/trace-dual lattice descent. Minimal finite determinant norm/product,actual Archimedean same-map trace/residue,intrinsic metric covariance and final original arithmetic-surface FRR remain OPEN.
