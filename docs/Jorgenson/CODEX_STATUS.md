@@ -1647,3 +1647,14 @@ L² function with L² derivative, and identifying its action with the literal
 derivative. This is a domain bridge toward Gaussian kernel identification;
 the Gaussian operator identification and geometric degeneration heat kernels
 remain open. No full-paper endpoint is inferred from this bridge.
+
+### 2026-10-29 — literal Gaussian columns in the original Laplacian domain
+
+Three fresh default-limit builds and all 20 requested ordinary axiom reports
+pass in `verification/jorgenson-degeneration-radial-gaussian-domain-20261029/receipt.json`.
+Smooth L² functions with two L² derivatives now have produced domain membership
+and literal minus-second-derivative action in the SAME original free radial
+Laplacian. Explicit polynomial-Gaussian integrability supplies those hypotheses
+for every positive-time complex Gaussian column. The full Gaussian integral
+operator/heat-semigroup identification, uniform geometric kernel bounds and
+D4–D6 endpoints remain open.

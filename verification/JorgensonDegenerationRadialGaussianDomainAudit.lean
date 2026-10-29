@@ -1,0 +1,25 @@
+import RequestProject.Jorgenson.Degeneration.SpinRadialSmoothLaplacian
+import RequestProject.Jorgenson.Degeneration.SpinRadialGaussianL2
+import RequestProject.Jorgenson.Degeneration.SpinRadialGaussianDomain
+import RequestProject.Jorgenson.Degeneration.PlumbingGraftedMetric
+
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.closedFree_skew_pair
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.closedFree_mem_adjoint
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.closedFree_adjoint_on_domain
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.smooth_mem_freeLaplacian
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialPolynomialGaussian_memLp
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialGaussianKernel_contDiff
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialGaussianKernel_memLp
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialGaussianKernel_deriv_memLp
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialGaussianKernel_second_memLp
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialComplexGaussian
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialComplexGaussian_contDiff
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialComplexGaussian_deriv
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialComplexGaussian_second
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialComplexGaussian_memLp
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialComplexGaussian_deriv_memLp
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialComplexGaussian_second_memLp
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialGaussianColumn_original_domain_action
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedMetric_exterior_weight
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedMetric_neck_weight
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedCoreLength_exact
