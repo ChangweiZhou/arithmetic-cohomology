@@ -1,0 +1,14 @@
+import RequestProject.Deligne.ArithmeticCechDerivedModels
+
+#check ArithCoh.Deligne.arithmeticModelToCechDerivedIso
+#print axioms ArithCoh.Deligne.arithmeticModelToCechDerivedIso
+#check ArithCoh.Deligne.arithmeticCechDerivedModelComparison
+#print axioms ArithCoh.Deligne.arithmeticCechDerivedModelComparison
+#check ArithCoh.Deligne.arithmeticCechDerivedModelComparison_triangle
+#print axioms ArithCoh.Deligne.arithmeticCechDerivedModelComparison_triangle
+#check ArithCoh.Deligne.arithmeticCechDerivedModelComparison_unique
+#print axioms ArithCoh.Deligne.arithmeticCechDerivedModelComparison_unique
+#check ArithCoh.Deligne.arithmeticCechDerivedModelComparison_refl
+#print axioms ArithCoh.Deligne.arithmeticCechDerivedModelComparison_refl
+#check ArithCoh.Deligne.arithmeticCechDerivedModelComparison_trans
+#print axioms ArithCoh.Deligne.arithmeticCechDerivedModelComparison_trans

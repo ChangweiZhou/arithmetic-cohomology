@@ -1,0 +1,64 @@
+Waiting for the focused check slot: mumford-drr
+ArithCoh.Deligne.arithmeticModelToCechDerivedIso {K : Type} [Field K] [NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (L : C.X.Modules)
+  (hL : ArithCoh.RelativeCanonical.LocallyRankOne L)
+  (M : ArithCoh.FiniteProjectiveModel (NumberField.RingOfIntegers K) (ArithCoh.SerreLambda.commonCechTruncation C L)) :
+  DerivedCategory.Q.obj
+      (HomologicalComplex.extend (ArithCoh.SerreLambda.twoTermCochain M.d) ComplexShape.embeddingUpNat) ≅
+    ArithCoh.Deligne.arithmeticCechDerivedObject C L
+'ArithCoh.Deligne.arithmeticModelToCechDerivedIso' depends on axioms: [propext, Classical.choice, Quot.sound]
+ArithCoh.Deligne.arithmeticCechDerivedModelComparison {K : Type} [Field K] [NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (L : C.X.Modules)
+  (hL : ArithCoh.RelativeCanonical.LocallyRankOne L)
+  (M N :
+    ArithCoh.FiniteProjectiveModel (NumberField.RingOfIntegers K) (ArithCoh.SerreLambda.commonCechTruncation C L)) :
+  DerivedCategory.Q.obj
+      (HomologicalComplex.extend (ArithCoh.SerreLambda.twoTermCochain M.d) ComplexShape.embeddingUpNat) ≅
+    DerivedCategory.Q.obj
+      (HomologicalComplex.extend (ArithCoh.SerreLambda.twoTermCochain N.d) ComplexShape.embeddingUpNat)
+'ArithCoh.Deligne.arithmeticCechDerivedModelComparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+ArithCoh.Deligne.arithmeticCechDerivedModelComparison_triangle {K : Type} [Field K] [NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (L : C.X.Modules)
+  (hL : ArithCoh.RelativeCanonical.LocallyRankOne L)
+  (M N :
+    ArithCoh.FiniteProjectiveModel (NumberField.RingOfIntegers K) (ArithCoh.SerreLambda.commonCechTruncation C L)) :
+  CategoryTheory.CategoryStruct.comp (ArithCoh.Deligne.arithmeticCechDerivedModelComparison C L hL M N).hom
+      (ArithCoh.Deligne.arithmeticModelToCechDerivedIso C L hL N).hom =
+    (ArithCoh.Deligne.arithmeticModelToCechDerivedIso C L hL M).hom
+'ArithCoh.Deligne.arithmeticCechDerivedModelComparison_triangle' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ArithCoh.Deligne.arithmeticCechDerivedModelComparison_unique {K : Type} [Field K] [NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (L : C.X.Modules)
+  (hL : ArithCoh.RelativeCanonical.LocallyRankOne L)
+  (M N : ArithCoh.FiniteProjectiveModel (NumberField.RingOfIntegers K) (ArithCoh.SerreLambda.commonCechTruncation C L))
+  (f :
+    DerivedCategory.Q.obj
+        (HomologicalComplex.extend (ArithCoh.SerreLambda.twoTermCochain M.d) ComplexShape.embeddingUpNat) ⟶
+      DerivedCategory.Q.obj
+        (HomologicalComplex.extend (ArithCoh.SerreLambda.twoTermCochain N.d) ComplexShape.embeddingUpNat))
+  (hf :
+    CategoryTheory.CategoryStruct.comp f (ArithCoh.Deligne.arithmeticModelToCechDerivedIso C L hL N).hom =
+      (ArithCoh.Deligne.arithmeticModelToCechDerivedIso C L hL M).hom) :
+  f = (ArithCoh.Deligne.arithmeticCechDerivedModelComparison C L hL M N).hom
+'ArithCoh.Deligne.arithmeticCechDerivedModelComparison_unique' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ArithCoh.Deligne.arithmeticCechDerivedModelComparison_refl {K : Type} [Field K] [NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (L : C.X.Modules)
+  (hL : ArithCoh.RelativeCanonical.LocallyRankOne L)
+  (M : ArithCoh.FiniteProjectiveModel (NumberField.RingOfIntegers K) (ArithCoh.SerreLambda.commonCechTruncation C L)) :
+  ArithCoh.Deligne.arithmeticCechDerivedModelComparison C L hL M M =
+    CategoryTheory.Iso.refl
+      (DerivedCategory.Q.obj
+        (HomologicalComplex.extend (ArithCoh.SerreLambda.twoTermCochain M.d) ComplexShape.embeddingUpNat))
+'ArithCoh.Deligne.arithmeticCechDerivedModelComparison_refl' depends on axioms: [propext, Classical.choice, Quot.sound]
+ArithCoh.Deligne.arithmeticCechDerivedModelComparison_trans {K : Type} [Field K] [NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (L : C.X.Modules)
+  (hL : ArithCoh.RelativeCanonical.LocallyRankOne L)
+  (M N P :
+    ArithCoh.FiniteProjectiveModel (NumberField.RingOfIntegers K) (ArithCoh.SerreLambda.commonCechTruncation C L)) :
+  ArithCoh.Deligne.arithmeticCechDerivedModelComparison C L hL M N ≪≫
+      ArithCoh.Deligne.arithmeticCechDerivedModelComparison C L hL N P =
+    ArithCoh.Deligne.arithmeticCechDerivedModelComparison C L hL M P
+'ArithCoh.Deligne.arithmeticCechDerivedModelComparison_trans' depends on axioms: [propext, Classical.choice, Quot.sound]

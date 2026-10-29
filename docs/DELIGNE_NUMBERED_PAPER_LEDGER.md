@@ -186,3 +186,13 @@ all-degree original amplitude/model donors are reused. Remaining §1.1/S4
 attachment is the specified right-derived-global-sections/determinant consumer
 and its canonical coherence, not existence of a represented derived object.
 Full Deligne paper formalization remains ACTIVE.
+
+Checked SAME-target derived model comparison: `ArithmeticCechDerivedModels`
+compares arbitrary actual finite models of `commonCechTruncation C L` via
+their original full-Cech chain maps. The triangle, uniqueness over that target,
+identity and composition are proved; no Formality or cohomology-matching
+choice is inserted. Six ordinary exported-type/axiom reports and271 exact
+source/object bindings are in `codex-deligne-derived-models-20261028`. This
+addresses model coherence in the represented derived category. It does not
+claim normalized determinant compatibility or change of cover/embedding/base.
+Full Deligne paper remains ACTIVE.

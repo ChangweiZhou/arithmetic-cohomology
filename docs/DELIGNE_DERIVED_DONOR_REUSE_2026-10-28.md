@@ -87,3 +87,13 @@ This closes the ambiguity about whether these particular complexes represent
 the same derived object. It does not identify a separately chosen right-derived
 global-sections functor, transport a normalized determinant functor, or prove
 intrinsic cover/base-change coherence. Those actual consumers remain explicit.
+
+Checked SAME-target derived model comparison: `ArithmeticCechDerivedModels`
+compares arbitrary actual finite models of `commonCechTruncation C L` via
+their original full-Cech chain maps. The triangle, uniqueness over that target,
+identity and composition are proved; no Formality or cohomology-matching
+choice is inserted. Six ordinary exported-type/axiom reports and271 exact
+source/object bindings are in `codex-deligne-derived-models-20261028`. This
+addresses model coherence in the represented derived category. It does not
+claim normalized determinant compatibility or change of cover/embedding/base.
+Full Deligne paper remains ACTIVE.

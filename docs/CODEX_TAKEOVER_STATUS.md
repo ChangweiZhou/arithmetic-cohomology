@@ -201,3 +201,13 @@ close normalized determinant/consumer or intrinsic cover/base-change coherence.
 The literal unit/tensor negative-Cartier receiver and its separate λ-transport
 coherence drafts remain unaccepted while their exact closure is checking.
 Full Deligne paper remains ACTIVE; independent constant12 Mumford remains open.
+
+Checked SAME-target derived model comparison: `ArithmeticCechDerivedModels`
+compares arbitrary actual finite models of `commonCechTruncation C L` via
+their original full-Cech chain maps. The triangle, uniqueness over that target,
+identity and composition are proved; no Formality or cohomology-matching
+choice is inserted. Six ordinary exported-type/axiom reports and271 exact
+source/object bindings are in `codex-deligne-derived-models-20261028`. This
+addresses model coherence in the represented derived category. It does not
+claim normalized determinant compatibility or change of cover/embedding/base.
+Full Deligne paper remains ACTIVE.
