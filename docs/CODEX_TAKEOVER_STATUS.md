@@ -101,3 +101,22 @@ identification/covariance must be proved or derived through the SAME canonical
 map before final acceptance. No weakening of the final theorem is authorized.
 The published complex-fibre omegaAdjKaehlerIso is only the geometric sheaf
 comparison; it is neither integral derived duality nor a trace/metric isometry.
+
+
+## Actual principal-order fibre producer
+
+`actualHorizontalPrincipalOrder_uniformizerFibre_isArtinian` derives the
+Artinian uniformizer fibre of the ORIGINAL (A_p⊗Γ(E,O))_s. It assumes no false
+finiteness of that principal-open ring over A_p. This is the immediate input of
+localized Tate primitivity on the arithmetic-surface residue/norm path.
+Its independent source/config-bound receipt is residue-local-fibre/receipt.json:
+173 source pins and BOTH64-report joint importing audits passed; selected
+source forbidden-token gate passed; no consuming-adapter source is imported.
+
+The consuming localized-primitivity adapter remains unaccepted/scratch: its
+importing audit caught sorryAx in an elaborated `CommRing sorry` adapter and a
+missing endpoint despite zero compiler exit. No such source or artifact is in
+this publication closure. Explicit actual types replace its local notation
+before further checks. A compiler exit alone never accepts this consumer.
+The actual SAME geometric trace-dual equality, determinant norm and intrinsic
+metric/same-map gates remain open; no final theorem is weakened.
