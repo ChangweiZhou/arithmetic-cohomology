@@ -589,3 +589,12 @@ actualHorizontalSupportedResidueTraceScalar_actual_point_factorization proves SA
 Both7 ordinary recursive importing reports standard-only;229 exact source pins;all228 unchanged dependencies match tracked HEAD;3configs separately bound;independent default-limit compiler outputs silent (wrapper queues separately recorded). Receipt: docs/Faltings/Takeover20261028/residue-original-native-point-trace/receipt.json.
 
 Next: SAME global-e residue identification and intrinsic Green metric/native complex-term receiver;replace stale unbuilt Serre-scalar consumer rather than assuming scalar equality,then final intrinsic line-bundle FRR.
+
+
+## ACTUAL finite and original point logarithmic scalar half — 2026-10-29
+
+actualHorizontalSupportedResidueTraceScalar_logNormProduct supplies the exact finite logarithmic input for original horizontal constant using literal native DB_original and DW. actual_point_log_factorization supplies the scalar half from ACTUAL point-value/J matrices;nonzero determinants follow from same actual trace scalar. The historical uncompiled originalAdjunctionCanonicalScalar is not imported or identified by assertion.
+
+Both2 ordinary recursive importing reports standard-only;230 exact source pins;all229 unchanged dependencies match tracked HEAD;3configs separately bound;independent default-limit compiler outputs silent (wrapper queues separately recorded). Receipt: docs/Faltings/Takeover20261028/residue-original-finite-point-log/receipt.json.
+
+Next: Actual intrinsic Green metric/native complex-term receiver and honest final original line-bundle consumer rewrite;SAME-e coordination remains active.

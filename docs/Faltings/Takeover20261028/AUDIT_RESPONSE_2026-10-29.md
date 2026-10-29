@@ -105,3 +105,26 @@ checked by the sibling against the accepted global-e environment without
 overlaying divergent full/Core owners. Intrinsic SAME-Green weak-equation,
 mean-zero,pole regularization/covariance and the final line-bundle endpoint
 remain open.
+
+
+## Narrow historical Green weak-donor qualification update
+
+The subsequent ComplexFibreNormalizedGreenPotential source (distinct from
+NormalizedLogPotential alone) does contain the full original smooth-test
+weak positive Faltings equation. Historical source-bound receipt
+docs/Integration/FALTINGS_NORMALIZED_GREEN_2026-10-11.verification.json
+records312owners,27focused checks,58standard-only reports and explicit scoped
+Faltings approval INCLUDING the exact four arithmetic/two Wentworth inputs.
+Its operator is (2/pi)T*T,with local -Delta/(2pi A),original arbitrary area
+mu,and forcing t(q)-mu(X)^(-1)integral(t);mean-zero and smooth logarithmic
+regular part are constructed. Current source/artifact/changed-Core closure
+still must be qualified before reuse;this does not automatically release
+other bundles or prove SAME spectral Green.
+
+ForwardArakelovGreen.LaplaceSpectrum stores a Hilbert basis,positive values
+and pointwise representatives but no actual operator eigen-equation or
+smooth-representative certificate. Its coefficient uniqueness therefore
+requires actual operator/eigenfunction/area/sign/scaling attachment and an
+L2 logarithmic pole producer. No inference from that abstract uniqueness
+to intrinsic original metric covariance is made. The older four-input
+provenance remains explicit until current qualification.
