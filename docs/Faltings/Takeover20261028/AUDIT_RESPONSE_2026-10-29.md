@@ -44,3 +44,36 @@ For the finite local trace product,reuse only the checked `DRR.detIdeal_dual_mul
 3. Original insertion consumers,horizontal quadratic head,connectedness from hGI and coherent final intrinsic line-bundle RR.
 
 Reuse `LineAtlas` at actual required analytic consumers;bulk porting hundreds of analytic modules is not a new prerequisite. The independent Mumford relation and Deligne paper/analytic normalization obligations remain separate and must not be discharged circularly from an unproved final RR theorem.
+
+
+## Checked remediation following the first response
+
+The finite native lattice gate is now proved rather than supplied: remote
+`76aba6d74b2070cee9f992856eb862c0d18d1a1d` proves the global original order/residue-image product;
+`c49982f59295226f361b4cddecbe17214311a4ff` specializes to the SAME native H0 determinant bases,
+defines c-prime as the actual trace determinant, and proves both `span{c-prime} DB DW = 1`
+and the exact absolute-norm/embedding-norm product. Their receipts bind216/218 sources and
+both4/both6 ordinary standard-only report sets, respectively. This does not assert an
+Archimedean residue/metric comparison. The current complex-embedding packet further
+computes the SAME scalar as the unit evaluation determinant times residue evaluation
+determinant, producing a complete embedding order from the actual basis rank. It still
+requires the actual original support-point/frame attachment.
+
+The unit carrier boundary remains explicit: our literal native unit H0 is H0(E,unitE).
+The original negative-Cartier receiver may use H0(E,pullback(unitC)). Their canonical
+pullbackUnitIso induces an actual H0 map; determinant transport must retain its explicit
+basis scalar. No equality of these carriers or their chosen bases is asserted.
+
+Historical Green source verification found an exact coordinate covariance calculation in
+`RequestProject/Faltings/Calculus/Theorem1OriginalGreenResidueCovariance.lean`.
+Here rho is DEFINED as minus the real smooth logarithmic regular part, so its displayed
+rho-prime=rho-log|transition derivative| has the required sign. However, the underlying
+`ComplexFibreNormalizedLogPotential` explicitly does not assert the global weak equation
+and retains four publication holds: GlobalChartTestDecomposition, FormL2SmoothReconstruction,
+LineOneFromFrame and FormL2OverlapCompatibility. The old cutoff construction and its
+positive ratio limit are therefore NOT accepted as the SAME normalized spectral Green.
+Its current325-owner closure differs from the historical337-owner receipt in25 owners,
+with17 new Core owners. No wholesale owner migration or old-receipt acceptance occurred.
+The required next analytic attachment is an actual full weak equation and mean-zero
+normalization, then uniqueness against the SAME accepted Green; local smooth pole and
+coordinate covariance must be tied to that function before the intrinsic final metric.

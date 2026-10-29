@@ -490,3 +490,12 @@ actualHorizontalNativeResidueTraceScalar is the determinant of ACTUAL finite tra
 Both6 ordinary recursive importing reports standard-only;218 exact source pins;all217 unchanged dependencies match tracked HEAD;3configs separately bound;independent default-limit compiler outputs silent (wrapper queues separately recorded). Receipt: docs/Faltings/Takeover20261028/residue-native-trace-norm-product/receipt.json.
 
 Next: SAME native norm/contraction and actual Archimedean residue trace comparison,intrinsic Green metric covariance,then original FRR consumers.
+
+
+## SAME native trace scalar under complex embeddings — 2026-10-29
+
+actualHorizontalNativeResidueTraceScalar_embedding identifies σ(c-prime) with the literal determinant of sums of evaluations of SAME original generic coordinates. Complete embedding order is produced from actual basis rank;actualHorizontalNativeResidueTraceScalar_embedding_factorization gives UNIT evaluation determinant times RESIDUE evaluation determinant with no hidden sign,trace compatibility or scalar premise. This is algebraic complexification,not yet actual sheaf residue/isometry or intrinsic metric.
+
+Both6 ordinary recursive importing reports standard-only;219 exact source pins;all218 unchanged dependencies match tracked HEAD;3configs separately bound;independent default-limit compiler outputs silent (wrapper queues separately recorded). Receipt: docs/Faltings/Takeover20261028/residue-trace-complex-embedding/receipt.json.
+
+Next: Same actual original support/frame residue identification via accepted SAME-e Jacobian normalization and native norm receiver;intrinsic Green remains OPEN.
