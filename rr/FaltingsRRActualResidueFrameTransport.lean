@@ -1,4 +1,5 @@
 import FaltingsRRActualResidueFrameCovariance
+import RequestProject.SerreLambda.ExtGlobalConormalUnitTransport
 
 /-! Narrow source-bound adaptation of checked Mumford b461513f2 generic
 frame-generator normalization against existing Faltings CORE owners.
@@ -323,5 +324,421 @@ theorem actualHorizontalResidueFrame_coordinates (k : actualResidueFrameIndex C)
     (ArithCoh.SerreLambda.tensorLineFrameIso (actualResidueFrameOpen C E)
       (actualResidueOmegaCoordinates C E) (actualResidueInverseCoordinates C E)
       (actualResidueFrameOpen_covers C E)) k W hW s
+
+
+open ArithCoh.SerreLambda
+
+private theorem residuePullbackChartUnit
+    {S T X Y : Scheme.{0}}
+    (i : X ⟶ Y) (g : S ⟶ X) (p : S ⟶ T) (q : T ⟶ Y)
+    [IsOpenImmersion g] [IsOpenImmersion q]
+    (h : g ≫ i = p ≫ q)
+    (M : Y.Modules) (N : T.Modules) (P : S.Modules)
+    (e : M.restrict q ≅ N)
+    (a : (Scheme.Modules.pullback p).obj N ≅ P)
+    (U : Y.Opens)
+    (hg : g ⁻¹ᵁ (i ⁻¹ᵁ U) = ⊤)
+    (hq : q ⁻¹ᵁ U = ⊤) :
+    ((Scheme.Modules.pullbackPushforwardAdjunction i).unit.app M).app U ≫
+      ((Scheme.Modules.pullbackPushforwardAdjunction g).unit.app
+        ((Scheme.Modules.pullback i).obj M)).app (i ⁻¹ᵁ U) ≫
+      ((Scheme.Modules.pullback g).obj
+        ((Scheme.Modules.pullback i).obj M)).presheaf.map
+          (eqToHom hg.symm).op ≫
+      ((Scheme.Modules.restrictFunctorIsoPullback g).inv.app
+        ((Scheme.Modules.pullback i).obj M)).app ⊤ ≫
+      ((Scheme.Modules.restrictFunctorIsoPullback g).app
+          ((Scheme.Modules.pullback i).obj M) ≪≫
+        (Scheme.Modules.pullbackComp g i).app M ≪≫
+        (Scheme.Modules.pullbackCongr h).app M ≪≫
+        (Scheme.Modules.pullbackComp p q).symm.app M ≪≫
+        (Scheme.Modules.pullback p).mapIso
+          ((Scheme.Modules.restrictFunctorIsoPullback q).symm.app M ≪≫ e) ≪≫
+        a).hom.app ⊤ =
+    ((Scheme.Modules.pullbackPushforwardAdjunction q).unit.app M).app U ≫
+      ((Scheme.Modules.pullback q).obj M).presheaf.map
+        (eqToHom hq.symm).op ≫
+      ((Scheme.Modules.restrictFunctorIsoPullback q).inv.app M).app ⊤ ≫
+      e.hom.app ⊤ ≫
+      ((Scheme.Modules.pullbackPushforwardAdjunction p).unit.app N).app ⊤ ≫
+      a.hom.app ⊤ := by
+  let F : X.Modules := (Scheme.Modules.pullback i).obj M
+  let G : S.Modules := (Scheme.Modules.pullback g).obj F
+  let H : S.Modules := (Scheme.Modules.pullback (g ≫ i)).obj M
+  let J : S.Modules := (Scheme.Modules.pullback (p ≫ q)).obj M
+  let Q : T.Modules := (Scheme.Modules.pullback q).obj M
+  let R : S.Modules := (Scheme.Modules.pullback p).obj Q
+  let L : S.Modules := (Scheme.Modules.pullback p).obj N
+  let c : G ⟶ H := (Scheme.Modules.pullbackComp g i).hom.app M
+  let d : H ⟶ J := (Scheme.Modules.pullbackCongr h).hom.app M
+  let b : J ⟶ R := (Scheme.Modules.pullbackComp p q).inv.app M
+  let β : Q ⟶ N := (Scheme.Modules.restrictFunctorIsoPullback q).inv.app M ≫ e.hom
+  let ui := ((Scheme.Modules.pullbackPushforwardAdjunction i).unit.app M).app U
+  let ug := ((Scheme.Modules.pullbackPushforwardAdjunction g).unit.app F).app (i ⁻¹ᵁ U)
+  let ugi := ((Scheme.Modules.pullbackPushforwardAdjunction (g ≫ i)).unit.app M).app U
+  let upq := ((Scheme.Modules.pullbackPushforwardAdjunction (p ≫ q)).unit.app M).app U
+  let uq := ((Scheme.Modules.pullbackPushforwardAdjunction q).unit.app M).app U
+  let upQ : Q ⟶ (Scheme.Modules.pushforward p).obj R :=
+    (Scheme.Modules.pullbackPushforwardAdjunction p).unit.app Q
+  let upN : N ⟶ (Scheme.Modules.pushforward p).obj L :=
+    (Scheme.Modules.pullbackPushforwardAdjunction p).unit.app N
+  have hgi : (g ≫ i) ⁻¹ᵁ U = ⊤ := by
+    simpa only [Scheme.Hom.comp_preimage] using hg
+  have hpq : (p ≫ q) ⁻¹ᵁ U = ⊤ := by
+    simp only [Scheme.Hom.comp_preimage, hq, Scheme.Hom.preimage_top]
+  let tG := G.presheaf.map (eqToHom hg.symm).op
+  let tH := H.presheaf.map (eqToHom hgi.symm).op
+  let tJ := J.presheaf.map (eqToHom hpq.symm).op
+  let tR := R.presheaf.map (eqToHom hpq.symm).op
+  let tQ := Q.presheaf.map (eqToHom hq.symm).op
+  have hc : tG ≫ c.app ⊤ = c.app ((g ≫ i) ⁻¹ᵁ U) ≫ tH :=
+    c.mapPresheaf.naturality (eqToHom hgi.symm).op
+  have hu₁ : ui ≫ ug ≫ tG ≫ c.app ⊤ = ugi ≫ tH := by
+    calc
+      _ = (ui ≫ ug ≫ c.app ((g ≫ i) ⁻¹ᵁ U)) ≫ tH := by
+        rw [hc]
+        simp only [Category.assoc]
+      _ = _ := by
+        simpa only [Category.assoc] using congrArg
+          (fun k : M.presheaf.obj (op U) ⟶ H.presheaf.obj (op ((g ≫ i) ⁻¹ᵁ U)) =>
+            k ≫ tH) (pullbackUnit_comp_app g i M U)
+  have hd : tH ≫ d.app ⊤ =
+      d.app ((g ≫ i) ⁻¹ᵁ U) ≫ J.presheaf.map (eqToHom hgi.symm).op :=
+    d.mapPresheaf.naturality (eqToHom hgi.symm).op
+  have ht : J.presheaf.map (eqToHom hgi.symm).op =
+      ((Scheme.Modules.pushforwardCongr h).hom.app J).app U ≫ tJ := by
+    rw [Scheme.Modules.pushforwardCongr_hom_app_app]
+    change J.presheaf.map _ = J.presheaf.map _ ≫ J.presheaf.map _
+    rw [← J.presheaf.map_comp]
+    exact congrArg J.presheaf.map (Subsingleton.elim _ _)
+  have hcongr := congrArg
+    (fun k : M ⟶ (Scheme.Modules.pushforward (p ≫ q)).obj J => k.app U)
+    (pullbackUnit_congr h M)
+  simp only [Scheme.Modules.Hom.comp_app, Scheme.Modules.pushforward_map_app] at hcongr
+  have hu₂ : ugi ≫ tH ≫ d.app ⊤ = upq ≫ tJ := by
+    calc
+      _ = (ugi ≫ d.app ((g ≫ i) ⁻¹ᵁ U) ≫
+          ((Scheme.Modules.pushforwardCongr h).hom.app J).app U) ≫ tJ := by
+        rw [hd, ht]
+        simp only [Category.assoc]
+      _ = _ := by
+        simpa only [Category.assoc] using congrArg
+          (fun k : M.presheaf.obj (op U) ⟶ J.presheaf.obj (op ((p ≫ q) ⁻¹ᵁ U)) =>
+            k ≫ tJ) hcongr
+  have hb : tJ ≫ b.app ⊤ = b.app ((p ≫ q) ⁻¹ᵁ U) ≫ tR :=
+    b.mapPresheaf.naturality (eqToHom hpq.symm).op
+  have hη := upQ.mapPresheaf.naturality (eqToHom hq.symm).op
+  simp only [Scheme.Modules.mapPresheaf_app,
+    Scheme.Modules.pushforward_obj_presheaf_map] at hη
+  have hpre : ((Opens.map p.base).map (eqToHom hq.symm)).op =
+      (eqToHom hpq.symm).op := Subsingleton.elim _ _
+  rw [hpre] at hη
+  change tQ ≫ upQ.app ⊤ = upQ.app (q ⁻¹ᵁ U) ≫ tR at hη
+  have hu₃ : upq ≫ tJ ≫ b.app ⊤ = uq ≫ tQ ≫ upQ.app ⊤ := by
+    calc
+      _ = (upq ≫ b.app ((p ≫ q) ⁻¹ᵁ U)) ≫ tR := by
+        rw [hb]
+        simp only [Category.assoc]
+      _ = (uq ≫ upQ.app (q ⁻¹ᵁ U)) ≫ tR := by
+        simpa only [Category.assoc] using congrArg
+          (fun k : M.presheaf.obj (op U) ⟶ R.presheaf.obj (op ((p ≫ q) ⁻¹ᵁ U)) =>
+            k ≫ tR) (pullbackUnit_comp_inv_app p q M U).symm
+      _ = _ := by
+        rw [Category.assoc, ← hη]
+  have hβ := congrArg
+    (fun k : Q ⟶ (Scheme.Modules.pushforward p).obj L => k.app ⊤)
+    ((Scheme.Modules.pullbackPushforwardAdjunction p).unit.naturality β)
+  simp only [Scheme.Modules.Hom.comp_app, Functor.comp_map, Functor.id_map,
+    Scheme.Modules.pushforward_map_app, Scheme.Hom.preimage_top] at hβ
+  change β.app ⊤ ≫ upN.app ⊤ =
+    upQ.app ⊤ ≫ ((Scheme.Modules.pullback p).map β).app ⊤ at hβ
+  have hcancel (k : G.presheaf.obj (op ⊤) ⟶ P.presheaf.obj (op ⊤)) :
+      ((Scheme.Modules.restrictFunctorIsoPullback g).inv.app F).app ⊤ ≫
+        ((Scheme.Modules.restrictFunctorIsoPullback g).hom.app F).app ⊤ ≫ k = k := by
+    rw [← Category.assoc, ← Scheme.Modules.Hom.comp_app,
+      Iso.inv_hom_id_app, Scheme.Modules.Hom.id_app, Category.id_comp]
+  simp only [Iso.trans_hom, Iso.app_hom, Iso.symm_hom, Functor.mapIso_hom,
+    Scheme.Modules.Hom.comp_app]
+  change ui ≫ ug ≫ tG ≫
+      ((Scheme.Modules.restrictFunctorIsoPullback g).inv.app F).app ⊤ ≫
+      ((Scheme.Modules.restrictFunctorIsoPullback g).hom.app F).app ⊤ ≫
+      c.app ⊤ ≫ d.app ⊤ ≫ b.app ⊤ ≫
+      ((Scheme.Modules.pullback p).map β).app ⊤ ≫ a.hom.app ⊤ =
+    uq ≫ tQ ≫ ((Scheme.Modules.restrictFunctorIsoPullback q).inv.app M).app ⊤ ≫
+      e.hom.app ⊤ ≫ upN.app ⊤ ≫ a.hom.app ⊤
+  rw [hcancel]
+  calc
+    _ = (ui ≫ ug ≫ tG ≫ c.app ⊤) ≫ d.app ⊤ ≫ b.app ⊤ ≫
+        ((Scheme.Modules.pullback p).map β).app ⊤ ≫ a.hom.app ⊤ := by
+      simp only [Category.assoc]
+    _ = (ugi ≫ tH ≫ d.app ⊤) ≫ b.app ⊤ ≫
+        ((Scheme.Modules.pullback p).map β).app ⊤ ≫ a.hom.app ⊤ := by
+      rw [hu₁]
+      simp only [Category.assoc]
+    _ = (upq ≫ tJ ≫ b.app ⊤) ≫
+        ((Scheme.Modules.pullback p).map β).app ⊤ ≫ a.hom.app ⊤ := by
+      rw [hu₂]
+      simp only [Category.assoc]
+    _ = (uq ≫ tQ ≫ upQ.app ⊤) ≫
+        ((Scheme.Modules.pullback p).map β).app ⊤ ≫ a.hom.app ⊤ := by rw [hu₃]
+    _ = _ := by
+      simpa only [β, Scheme.Modules.Hom.comp_app, Category.assoc] using congrArg
+        (fun k : Q.presheaf.obj (op ⊤) ⟶ L.presheaf.obj (op ⊤) =>
+          uq ≫ tQ ≫ k ≫ a.hom.app ⊤) hβ.symm
+
+private theorem residuePullbackUnitTop {S T : Scheme.{0}} (f : S ⟶ T)
+    (s : Γ(T, ⊤)) :
+    (pullbackUnitIso f).hom.app ⊤
+      (((Scheme.Modules.pullbackPushforwardAdjunction f).unit.app
+        (SheafOfModules.unit T.ringCatSheaf)).app ⊤ s) = f.app ⊤ s := by
+  have h := SheafOfModules.pullbackPushforwardAdjunction_homEquiv_pullbackObjUnitToUnit
+    f.toRingCatSheafHom
+  rw [Adjunction.homEquiv_unit] at h
+  exact ConcreteCategory.congr_hom
+    (congrArg (fun k => Scheme.Modules.Hom.app k (⊤ : T.Opens)) h) s
+
+@[reassoc]
+private theorem residueOpenPullbackUnit {X : Scheme.{0}}
+    (F : X.Modules) (U : X.Opens) :
+    ((Scheme.Modules.pullbackPushforwardAdjunction U.ι).unit.app F).app U ≫
+      ((Scheme.Modules.pullback U.ι).obj F).presheaf.map
+        (eqToHom U.ι_preimage_self.symm).op ≫
+      ((Scheme.Modules.restrictFunctorIsoPullback U.ι).inv.app F).app ⊤ =
+    F.presheaf.map (eqToHom U.ι_image_top).op := by
+  let e := (Scheme.Modules.restrictFunctorIsoPullback U.ι).app F
+  have hu := congrArg (fun k : F ⟶ (Scheme.Modules.pushforward U.ι).obj
+      ((Scheme.Modules.pullback U.ι).obj F) => k.app U)
+    (pullbackUnit_restrict U.ι F)
+  simp only [Scheme.Modules.Hom.comp_app, Scheme.Modules.pushforward_map_app] at hu
+  rw [← hu]
+  simp only [Category.assoc]
+  have hn := e.inv.mapPresheaf.naturality (eqToHom U.ι_preimage_self.symm).op
+  change ((Scheme.Modules.pullback U.ι).obj F).presheaf.map
+      (eqToHom U.ι_preimage_self.symm).op ≫ e.inv.app ⊤ =
+    e.inv.app (U.ι ⁻¹ᵁ U) ≫ (F.restrict U.ι).presheaf.map
+      (eqToHom U.ι_preimage_self.symm).op at hn
+  dsimp only [e, Iso.app_inv] at hn
+  have hcancel : e.hom.app (U.ι ⁻¹ᵁ U) ≫ e.inv.app (U.ι ⁻¹ᵁ U) ≫
+      (F.restrict U.ι).presheaf.map (eqToHom U.ι_preimage_self.symm).op =
+    (F.restrict U.ι).presheaf.map (eqToHom U.ι_preimage_self.symm).op := by
+    rw [← Category.assoc, ← Scheme.Modules.Hom.comp_app, e.hom_inv_id,
+      Scheme.Modules.Hom.id_app, Category.id_comp]
+  rw [hn]
+  change ((Scheme.Modules.restrictAdjunction U.ι).unit.app F).app U ≫
+    (e.hom.app (U.ι ⁻¹ᵁ U) ≫ e.inv.app (U.ι ⁻¹ᵁ U) ≫
+      (F.restrict U.ι).presheaf.map (eqToHom U.ι_preimage_self.symm).op) = _
+  rw [hcancel]
+  rw [Scheme.Modules.restrictAdjunction_unit_app_app, Scheme.Modules.restrict_map,
+    ← F.presheaf.map_comp]
+  exact congrArg F.presheaf.map (Subsingleton.elim _ _)
+
+private theorem residuePullbackLocalFrameUnit {X Y : Scheme.{0}} (f : X ⟶ Y)
+    (F : Y.Modules) (U : Y.Opens)
+    (t : F.restrict U.ι ≅ SheafOfModules.unit U.toScheme.ringCatSheaf)
+    (s : Γ(F, U)) :
+    (pullbackLocalFrame f F U t).hom.app ⊤
+        (((Scheme.Modules.pullback f).obj F).presheaf.map
+          (eqToHom (f ⁻¹ᵁ U).ι_image_top).op
+            (((Scheme.Modules.pullbackPushforwardAdjunction f).unit.app F).app U s)) =
+      (f ∣_ U).app ⊤
+        (t.hom.app ⊤ (F.presheaf.map (eqToHom U.ι_image_top).op s)) := by
+  have hc := residuePullbackChartUnit
+    (S := (f ⁻¹ᵁ U).toScheme) (T := U.toScheme) (X := X) (Y := Y)
+    f (f ⁻¹ᵁ U).ι (f ∣_ U) U.ι (morphismRestrict_ι f U).symm
+    F (SheafOfModules.unit U.toScheme.ringCatSheaf)
+    (SheafOfModules.unit (f ⁻¹ᵁ U).toScheme.ringCatSheaf)
+    t (pullbackUnitIso (f ∣_ U)) U (f ⁻¹ᵁ U).ι_preimage_self U.ι_preimage_self
+  rw [residueOpenPullbackUnit_assoc
+      ((Scheme.Modules.pullback f).obj F) (f ⁻¹ᵁ U),
+    residueOpenPullbackUnit_assoc F U] at hc
+  have hs := ConcreteCategory.congr_hom hc s
+  simp only [ConcreteCategory.comp_apply] at hs
+  have hu := residuePullbackUnitTop (S := (f ⁻¹ᵁ U).toScheme) (T := U.toScheme)
+    (f ∣_ U) (t.hom.app ⊤ (F.presheaf.map (eqToHom U.ι_image_top).op s))
+  have hs' := hs.trans hu
+  simpa only [pullbackLocalFrame, pullbackRestrictionIso, Iso.trans_hom,
+    Iso.app_hom, Iso.symm_hom, Functor.mapIso_hom, Functor.map_comp,
+    Category.assoc, Scheme.Modules.Hom.comp_app, ConcreteCategory.comp_apply] using hs'
+
+/-- A literal unit generator remains normalized in the existing coordinates
+of the fixed pullback frame. -/
+private theorem residuePullbackLineGenerator {X Y : Scheme.{0}} (f : X ⟶ Y)
+    (F : Y.Modules) (U : Y.Opens)
+    (t : F.restrict U.ι ≅ SheafOfModules.unit U.toScheme.ringCatSheaf)
+    (s : Γ(F, U))
+    (hs : t.hom.app ⊤ (F.presheaf.map (eqToHom U.ι_image_top).op s) =
+      (1 : Γ(U.toScheme, ⊤))) :
+    (lineCoordinatesOfRestrictionIso (pullbackLocalFrame f F U t)).e
+      (f ⁻¹ᵁ U) le_rfl
+        (((Scheme.Modules.pullbackPushforwardAdjunction f).unit.app F).app U s) = 1 := by
+  apply residueLineGenerator
+  rw [residuePullbackLocalFrameUnit, hs]
+  change (f ∣_ U).app ⊤ (1 : Γ(U.toScheme, ⊤)) =
+    (1 : Γ((f ⁻¹ᵁ U).toScheme, ⊤))
+  exact ((f ∣_ U).app ⊤).hom.map_one
+
+
+attribute [local irreducible] lineCoordinatesOfRestrictionIso
+
+section PullbackSections
+variable {S₁ T₁ : Scheme.{0}} (p₁ : S₁ ⟶ T₁) (M₁ : T₁.Modules)
+
+/-- The actual adjunction unit, with its codomain presented as the original
+pullback sections so that their source-ring scalar action is explicit. -/
+private def residuePullbackSection (V : T₁.Opens) :
+    Γ(M₁, V) →+ Γ((Scheme.Modules.pullback p₁).obj M₁, p₁ ⁻¹ᵁ V) :=
+  (((Scheme.Modules.pullbackPushforwardAdjunction p₁).unit.app M₁).app V).hom
+
+private theorem residuePullbackSection_res {U V : T₁.Opens} (h : V ≤ U) (s : Γ(M₁, U)) :
+    residuePullbackSection p₁ M₁ V (M₁.presheaf.map (homOfLE h).op s) =
+      ((Scheme.Modules.pullback p₁).obj M₁).presheaf.map
+        (homOfLE (p₁.preimage_mono h)).op (residuePullbackSection p₁ M₁ U s) :=
+  PresheafOfModules.naturality_apply
+    ((Scheme.Modules.pullbackPushforwardAdjunction p₁).unit.app M₁).val (homOfLE h).op s
+
+private theorem residuePullbackSection_smul (V : T₁.Opens) (r : Γ(T₁, V)) (s : Γ(M₁, V)) :
+    residuePullbackSection p₁ M₁ V (r • s) =
+      (p₁.app V r) • residuePullbackSection p₁ M₁ V s :=
+  (((Scheme.Modules.pullbackPushforwardAdjunction p₁).unit.app M₁).val.app (op V)).hom.map_smul r s
+
+/-- Convert the checked unit-generator theorem to the explicit pullback
+section carrier while its sheaf and frame are still abstract. -/
+private theorem residuePullbackLineGeneratorTyped (U : T₁.Opens)
+    (t : M₁.restrict U.ι ≅ SheafOfModules.unit U.toScheme.ringCatSheaf)
+    (s : Γ(M₁, U))
+    (hs : t.hom.app ⊤ (M₁.presheaf.map (eqToHom U.ι_image_top).op s) =
+      (1 : Γ(U.toScheme, ⊤))) :
+    (lineCoordinatesOfRestrictionIso (pullbackLocalFrame p₁ M₁ U t)).e
+      (p₁ ⁻¹ᵁ U) le_rfl (residuePullbackSection p₁ M₁ U s) = 1 :=
+  residuePullbackLineGenerator (X := S₁) (Y := T₁) p₁ M₁ U t s hs
+
+/-- Restrict a previously normalized generator before substituting concrete
+coordinates or chart modules. -/
+private theorem residuePullbackGeneratorRestrict {U : T₁.Opens}
+    (A : ModuleTrivialOn ((Scheme.Modules.pullback p₁).obj M₁) (p₁ ⁻¹ᵁ U))
+    (s : Γ(M₁, U)) (hs : A.e (p₁ ⁻¹ᵁ U) le_rfl (residuePullbackSection p₁ M₁ U s) = 1)
+    {V : T₁.Opens} (h : V ≤ U) :
+    A.e (p₁ ⁻¹ᵁ V) (p₁.preimage_mono h)
+      (residuePullbackSection p₁ M₁ V (M₁.presheaf.map (homOfLE h).op s)) = 1 := by
+  rw [residuePullbackSection_res,
+    A.res (p₁ ⁻¹ᵁ U) (p₁ ⁻¹ᵁ V) le_rfl (p₁.preimage_mono h), hs, map_one]
+
+/-- The source-ring coefficient of two genuinely normalized pullback
+generators, proved with abstract sheaves and explicit section carriers. -/
+private theorem residuePullbackTransitionOfGenerators {U U' V : T₁.Opens}
+    (A : ModuleTrivialOn ((Scheme.Modules.pullback p₁).obj M₁) (p₁ ⁻¹ᵁ U))
+    (B : ModuleTrivialOn ((Scheme.Modules.pullback p₁).obj M₁) (p₁ ⁻¹ᵁ U'))
+    (ha : V ≤ U) (hb : V ≤ U')
+    (ea eb : Γ(M₁, V) ≃ₗ[Γ(T₁, V)] Γ(T₁, V))
+    (hsa : A.e (p₁ ⁻¹ᵁ V) (p₁.preimage_mono ha)
+      (residuePullbackSection p₁ M₁ V (ea.symm 1)) = 1)
+    (hsb : B.e (p₁ ⁻¹ᵁ V) (p₁.preimage_mono hb)
+      (residuePullbackSection p₁ M₁ V (eb.symm 1)) = 1) :
+    lineTransition A B (p₁ ⁻¹ᵁ V) (p₁.preimage_mono ha) (p₁.preimage_mono hb) =
+      p₁.app V (ea (eb.symm 1)) := by
+  have hbunit : (B.e (p₁ ⁻¹ᵁ V) (p₁.preimage_mono hb)).symm 1 =
+      residuePullbackSection p₁ M₁ V (eb.symm 1) := by
+    apply (B.e (p₁ ⁻¹ᵁ V) (p₁.preimage_mono hb)).injective
+    rw [LinearEquiv.apply_symm_apply, hsb]
+  have hs : eb.symm 1 = ea (eb.symm 1) • ea.symm 1 := by
+    apply ea.injective
+    rw [map_smul, LinearEquiv.apply_symm_apply, smul_eq_mul, mul_one]
+  change A.e (p₁ ⁻¹ᵁ V) (p₁.preimage_mono ha)
+      ((B.e (p₁ ⁻¹ᵁ V) (p₁.preimage_mono hb)).symm 1) = _
+  rw [hbunit]
+  have hp := congrArg (residuePullbackSection p₁ M₁ V) hs
+  rw [residuePullbackSection_smul] at hp
+  calc
+    _ = A.e (p₁ ⁻¹ᵁ V) (p₁.preimage_mono ha)
+        ((p₁.app V (ea (eb.symm 1))) • residuePullbackSection p₁ M₁ V (ea.symm 1)) :=
+      congrArg (A.e (p₁ ⁻¹ᵁ V) (p₁.preimage_mono ha)) hp
+    _ = _ := by rw [map_smul, hsa, smul_eq_mul, mul_one]
+
+end PullbackSections
+
+
+/-- The original frame iso takes its SAME original tensor-coordinate unit
+generator to literal one, before any divisor pullback. -/
+theorem actualHorizontalResidueFrame_unit (k : actualResidueFrameIndex C) :
+    (actualHorizontalResidueFrame C E k).hom.app ⊤
+      ((actualHorizontalResidueLine C E).presheaf.map
+        (eqToHom (actualResidueFrameOpen C E k).ι_image_top).op
+        (((actualHorizontalResidueCoordinates C E k).e (actualResidueFrameOpen C E k) le_rfl).symm 1)) =
+      (1 : Γ((actualResidueFrameOpen C E k).toScheme,⊤)) := by
+  exact mappedChartFrame_generator (actualHorizontalResidueLine C E) _
+    (ArithCoh.SerreLambda.tensorLineFrameIso (actualResidueFrameOpen C E)
+      (actualResidueOmegaCoordinates C E) (actualResidueInverseCoordinates C E)
+      (actualResidueFrameOpen_covers C E)) k
+
+/-- The literal actual E-pullback unit section retains coefficient one in
+SAME original residue restriction frame. No pullback scalar is supplied. -/
+theorem actualHorizontalResidueRestriction_generator (k : actualResidueFrameIndex C) :
+    (actualHorizontalResidueRestrictionCoordinates C E k).e
+      (E.ι ⁻¹ᵁ actualResidueFrameOpen C E k) le_rfl
+      ((((Scheme.Modules.pullbackPushforwardAdjunction E.ι).unit.app
+        (actualHorizontalResidueLine C E)).app (actualResidueFrameOpen C E k))
+        (((actualHorizontalResidueCoordinates C E k).e (actualResidueFrameOpen C E k) le_rfl).symm 1)) = 1 := by
+  unfold actualHorizontalResidueRestrictionCoordinates actualHorizontalResidueRestrictionFrame
+  exact residuePullbackLineGenerator E.ι (actualHorizontalResidueLine C E)
+    (actualResidueFrameOpen C E k) (actualHorizontalResidueFrame C E k) _
+    (actualHorizontalResidueFrame_unit C E k)
+
+private theorem actualRestrictionGenerator_on (k : actualResidueFrameIndex C)
+    (W : C.X.Opens) (hW : W ≤ actualResidueFrameOpen C E k) :
+    (actualHorizontalResidueRestrictionCoordinates C E k).e (E.ι ⁻¹ᵁ W)
+      (E.ι.preimage_mono hW)
+      (residuePullbackSection E.ι (actualHorizontalResidueLine C E) W
+        (((actualHorizontalResidueCoordinates C E k).e W hW).symm 1)) = 1 := by
+  let U := actualResidueFrameOpen C E k
+  let z := ((actualHorizontalResidueCoordinates C E k).e U le_rfl).symm (1 : Γ(C.X,U))
+  have hr : (actualHorizontalResidueLine C E).presheaf.map (homOfLE hW).op z =
+      ((actualHorizontalResidueCoordinates C E k).e W hW).symm 1 := by
+    simpa only [map_one] using ModuleTrivialOn.symm_res
+      (actualHorizontalResidueCoordinates C E k) U W le_rfl hW (1 : Γ(C.X,U))
+  have h := residuePullbackGeneratorRestrict E.ι (actualHorizontalResidueLine C E)
+    (actualHorizontalResidueRestrictionCoordinates C E k) z
+    (actualHorizontalResidueRestriction_generator C E k) hW
+  rw [hr] at h
+  exact h
+
+/-- SAME original residue frame transitions pull back by the LITERAL actual
+Cartier structure map. Both generator normalizations are produced above. -/
+theorem actualHorizontalResidueRestriction_transition (i j : actualResidueFrameIndex C)
+    (W : C.X.Opens) (hi : W ≤ actualResidueFrameOpen C E i)
+    (hj : W ≤ actualResidueFrameOpen C E j) :
+    lineTransition (actualHorizontalResidueRestrictionCoordinates C E i)
+      (actualHorizontalResidueRestrictionCoordinates C E j) (E.ι ⁻¹ᵁ W)
+      (E.ι.preimage_mono hi) (E.ι.preimage_mono hj) =
+    E.ι.app W (lineTransition (actualHorizontalResidueCoordinates C E i)
+      (actualHorizontalResidueCoordinates C E j) W hi hj) := by
+  exact residuePullbackTransitionOfGenerators E.ι (actualHorizontalResidueLine C E)
+    (actualHorizontalResidueRestrictionCoordinates C E i)
+    (actualHorizontalResidueRestrictionCoordinates C E j) hi hj
+    ((actualHorizontalResidueCoordinates C E i).e W hi)
+    ((actualHorizontalResidueCoordinates C E j).e W hj)
+    (actualRestrictionGenerator_on C E i W hi) (actualRestrictionGenerator_on C E j W hj)
+
+/-- EVERY actual residue-restriction section has the EXACT pullback of the
+original three-factor coefficient cocycle; no hidden frame rescaling. -/
+theorem actualHorizontalResidueRestriction_coordinates_transition
+    (i j : actualResidueFrameIndex C) (W : C.X.Opens)
+    (hi : W ≤ actualResidueFrameOpen C E i) (hj : W ≤ actualResidueFrameOpen C E j)
+    (s : Γ(actualHorizontalResidueRestriction C E,E.ι ⁻¹ᵁ W)) :
+    (actualHorizontalResidueRestrictionCoordinates C E i).e (E.ι ⁻¹ᵁ W) (E.ι.preimage_mono hi) s =
+      E.ι.app W
+        ((lineTransition (actualResidueNormalCoordinates C E i) (actualResidueNormalCoordinates C E j) W hi hj *
+          lineTransition (actualResidueAmbientCoordinates C E i) (actualResidueAmbientCoordinates C E j) W hi hj) *
+          lineTransition (actualResidueInverseCoordinates C E i) (actualResidueInverseCoordinates C E j) W hi hj) *
+        (actualHorizontalResidueRestrictionCoordinates C E j).e (E.ι ⁻¹ᵁ W) (E.ι.preimage_mono hj) s := by
+  rw [lineTransition_apply (actualHorizontalResidueRestrictionCoordinates C E i)
+    (actualHorizontalResidueRestrictionCoordinates C E j) (E.ι ⁻¹ᵁ W)
+    (E.ι.preimage_mono hi) (E.ι.preimage_mono hj) s,
+    actualHorizontalResidueRestriction_transition C E i j W hi hj]
+  have h := actualHorizontalResidueCoordinates_transition C E i j W hi hj
+    (((actualHorizontalResidueCoordinates C E j).e W hj).symm 1)
+  rw [LinearEquiv.apply_symm_apply,mul_one] at h
+  change lineTransition (actualHorizontalResidueCoordinates C E i)
+    (actualHorizontalResidueCoordinates C E j) W hi hj = _ at h
+  rw [h]
 
 end ArithCoh.Faltings.RiemannRochConstruction.FrameTransport

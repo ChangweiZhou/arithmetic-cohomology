@@ -346,3 +346,12 @@ FrameTransport.actualHorizontalResidueFrame_coordinates identifies EXACT origina
 Both7 ordinary recursive reports standard-only;198 exact source pins;3configs separately bound per environment;one existing Faltings-owned source extended;silent independent default-limit builds. Receipt: docs/Faltings/Takeover20261028/residue-original-frame-identification/receipt.json. Checked Mumford donor body selections/Core differences retained;no owner overlay or donor-artifact identity claim.
 
 Next: actual E-pullback coefficient/frame unit normalization and TRUE normal-equation/conormal matrix comparison,then exact coefficient/J overlap and global residueH0/trace-dual descent. Minimal finite norm/product,actual Archimedean pairing,intrinsic metric and final original arithmetic-surface FRR remain OPEN.
+
+
+## ACTUAL E-pullback residue coefficient cocycle,with PRODUCED units — 2026-10-29
+
+FrameTransport.actualHorizontalResidueRestriction_coordinates_transition proves EVERY actual E-pullback residue section has EXACT original three-factor coefficient cocycle. actualHorizontalResidueRestriction_transition pulls the SAME frame transition back by LITERAL original E structure map; actualHorizontalResidueRestriction_generator and actualHorizontalResidueFrame_unit PRODUCE coefficient-one generators through real adjunction-unit/coherence maps. No hsa/hsb,frame scalar or generic duality interface.
+
+Both10 ordinary recursive importing reports standard-only;200 exact source pins;all199 unchanged dependency sources match tracked HEAD;3configs separately bound per environment. One existing Faltings-owned adapter extended;only2 exact existing Mathlib-only shared dependency owners added to closure,freshly checked in both environments and byte-identical b461 donor. No owner overlays;all producer/dependency logs silent/default limits. Receipt: docs/Faltings/Takeover20261028/residue-actual-pullback-covariance/receipt.json.
+
+Next: actual TRUE equation/conormal matrix and PN scalar identification,then exact coefficient/J overlap and global native H0/trace-dual descent. Minimal finite norm/product,actual Archimedean trace/residue,intrinsic metric and final original arithmetic-surface FRR remain OPEN.
