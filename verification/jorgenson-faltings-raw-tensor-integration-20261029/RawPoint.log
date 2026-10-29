@@ -1,0 +1,79 @@
+'ArithCoh.Faltings.RiemannRochConstruction.CanonicalRawPoint.actualOmegaAdjRawPointCoordinate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Faltings.RiemannRochConstruction.CanonicalRawPoint.actualOmegaAdjRawPointCoordinate : ∀ {K : Type}
+  [inst : Field K] [inst_1 : NumberField K] (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K)
+  (σ : K →+* ℂ)
+  (hSmooth :
+    AlgebraicGeometry.SmoothOfRelativeDimension 1
+      (ArithCoh.Archimedean.genericFibreMap C.toProjectiveFlatRelativeCurve))
+  {c : ArithCoh.Archimedean.ComplexRationalPoint C.toProjectiveFlatRelativeCurve σ}
+  (D : ArithCoh.Jorgenson.OmegaAdjKaehler.AdjunctionChart C σ hSmooth c)
+  (g :
+    ↑((ArithCoh.Archimedean.complexFibre C.toProjectiveFlatRelativeCurve σ).presheaf.obj
+        (Opposite.op (ArithCoh.Jorgenson.OmegaAdjKaehler.fibreOpen C σ D.V))))
+  (hD : (ArithCoh.Archimedean.complexFibre C.toProjectiveFlatRelativeCurve σ).basicOpen g ≤ D.dom)
+  (q :
+    ArithCoh.Archimedean.AffineSchemePoint (ArithCoh.Archimedean.complexFibreMap C.toProjectiveFlatRelativeCurve σ)
+      ((ArithCoh.Archimedean.complexFibre C.toProjectiveFlatRelativeCurve σ).basicOpen g))
+  (W : C.X.Opens)
+  (hW :
+    W ≤
+      ArithCoh.RelativeCanonical.conormalCover C D.j ⊓
+        (TopologicalSpace.Opens.map C.embedding.base).obj
+          (ArithCoh.Projective.standardOpen (NumberField.RingOfIntegers K) C.dimension D.a))
+  (hU :
+    (ArithCoh.Archimedean.complexFibre C.toProjectiveFlatRelativeCurve σ).basicOpen g ≤
+      (TopologicalSpace.Opens.map (ArithCoh.Archimedean.complexFibreι C.toProjectiveFlatRelativeCurve σ).base).obj W),
+  ArithCoh.Faltings.RiemannRochConstruction.CanonicalRawPoint.rawPointStatement✝
+    (ArithCoh.Archimedean.complexFibreι C.toProjectiveFlatRelativeCurve σ)
+    (ArithCoh.Jorgenson.OmegaAdjKaehler.omegaAdjFrame C D.j D.a)
+    ((ArithCoh.SerreLambda.serreChartCoordinates
+          (ArithCoh.RelativeCanonical.normalDeterminantCocycle (ArithCoh.RelativeCanonical.conormalCover C)
+            (ArithCoh.RelativeCanonical.conormalCoordinates C))
+          D.j).mono
+      ⋯)
+    ((ArithCoh.RelativeCanonical.lineCoordinatesOfRestrictionIso
+          (ArithCoh.SerreLambda.serreTargetAmbientFrame C D.a)).mono
+      ⋯)
+    W hW ((ArithCoh.Archimedean.complexFibre C.toProjectiveFlatRelativeCurve σ).basicOpen g) hU ⋯
+    (CategoryTheory.CategoryStruct.comp (↑q)
+      ((ArithCoh.Archimedean.complexFibre C.toProjectiveFlatRelativeCurve σ).basicOpen g).ι)
+    ↑q ⋯ ⋯
+PASS literal original raw Omega frame + actual pulled section + genuine point coordinate ONE
+LITERAL_RAW_POINT: (ArithCoh.Faltings.RiemannRochConstruction.CanonicalPointFibre.actualPointCoordinates✝
+      ((AlgebraicGeometry.Scheme.Modules.pullback
+            (ArithCoh.Archimedean.complexFibreι C.toProjectiveFlatRelativeCurve σ)).obj
+        (ArithCoh.RelativeCanonical.sheafTensor (ArithCoh.RelativeCanonical.arithmeticNormalDeterminant C)
+          (ArithCoh.RelativeCanonical.arithmeticAmbientCanonical C)))
+      (CategoryTheory.CategoryStruct.comp (↑q)
+        ((ArithCoh.Archimedean.complexFibre C.toProjectiveFlatRelativeCurve σ).basicOpen g).ι)
+      ((ArithCoh.Archimedean.complexFibre C.toProjectiveFlatRelativeCurve σ).basicOpen g) ↑q ⋯
+      ((ArithCoh.Mumford.ExternalTensorOpenIso.pullbackCoordinates
+            (ArithCoh.Archimedean.complexFibreι C.toProjectiveFlatRelativeCurve σ)
+            (ArithCoh.Jorgenson.OmegaAdjKaehler.omegaAdjFrame C D.j D.a)).mono
+        ⋯))
+    (ArithCoh.RelativeCanonical.geometricComplexPointSection
+      ((AlgebraicGeometry.Scheme.Modules.pullback
+            (ArithCoh.Archimedean.complexFibreι C.toProjectiveFlatRelativeCurve σ)).obj
+        (ArithCoh.RelativeCanonical.sheafTensor (ArithCoh.RelativeCanonical.arithmeticNormalDeterminant C)
+          (ArithCoh.RelativeCanonical.arithmeticAmbientCanonical C)))
+      (CategoryTheory.CategoryStruct.comp (↑q)
+        ((ArithCoh.Archimedean.complexFibre C.toProjectiveFlatRelativeCurve σ).basicOpen g).ι)
+      ((ArithCoh.Archimedean.complexFibre C.toProjectiveFlatRelativeCurve σ).basicOpen g) ⋯
+      ((ArithCoh.Mumford.ExternalTensorSections.pulledSection
+          (ArithCoh.Archimedean.complexFibreι C.toProjectiveFlatRelativeCurve σ)
+          (ArithCoh.RelativeCanonical.sheafTensor (ArithCoh.RelativeCanonical.arithmeticNormalDeterminant C)
+            (ArithCoh.RelativeCanonical.arithmeticAmbientCanonical C))
+          W ((ArithCoh.Archimedean.complexFibre C.toProjectiveFlatRelativeCurve σ).basicOpen g) hU)
+        (ArithCoh.Faltings.RiemannRochConstruction.CanonicalRawPoint.rawSection✝
+          ((ArithCoh.SerreLambda.serreChartCoordinates
+                (ArithCoh.RelativeCanonical.normalDeterminantCocycle (ArithCoh.RelativeCanonical.conormalCover C)
+                  (ArithCoh.RelativeCanonical.conormalCoordinates C))
+                D.j).mono
+            ⋯)
+          ((ArithCoh.RelativeCanonical.lineCoordinatesOfRestrictionIso
+                (ArithCoh.SerreLambda.serreTargetAmbientFrame C D.a)).mono
+            ⋯)
+          W hW))) =
+  1
