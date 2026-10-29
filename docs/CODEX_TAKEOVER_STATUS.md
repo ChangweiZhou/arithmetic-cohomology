@@ -148,3 +148,24 @@ pre-existing scoped resource options, inventoried in the current receipt;
 none were increased. The narrow Jacobian adaptation avoids eight divergent
 legacy source owners, including duplicate LCIAtlas declarations, without any
 publication RequestProject owner migration.
+
+## Actual Jacobian nonvanishing — checked
+
+`actualHorizontalRationalResidueJacobian_ne_zero` is now a genuine producer on
+original arithmetic C/E objects: the SAME Cartier lift's exact composite LCI
+kernel and length, original arithmetic scalar diagram, fraction-field theorem,
+separability and standard differential exactness force the actual signed
+Jacobian determinant to be nonzero. No hJ/nondegeneracy/duality premise is
+supplied. Actual local residue coefficient cancellation and injectivity follow
+without hJ. Thirty-eight importing recursive reports pass in both environments;
+exact current hashes, no-hJ signature and inherited-resource inventory are in
+`residue-cotangent/receipt.json` and its logs.
+
+The next finite gate is the SAME actual residue-lattice/trace-dual determinant
+norm, followed by the approved minimal scalar product/norm and Archimedean
+pairing. It is not a general duality endpoint. Bidirectional reuse is active:
+checked CartierLineH0FiniteCore/H0LinearSectionsCore/native determinant data
+will supply the actual omegaAdj(E)|E H0/lattice; Deligne Norm/NormVirtual and
+Mumford normalized tensor adjunction/fixed-reference transport will supply
+norm and base-change bookkeeping wherever exact objects/hypotheses match.
+The still-unproved final Deligne canonical theorem is never a premise.

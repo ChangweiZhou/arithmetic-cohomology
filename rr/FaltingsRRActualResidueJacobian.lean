@@ -76,6 +76,24 @@ theorem actualResidueAmbientEquation_lifts (k : actualResidueFrameIndex C)
       actualResidueCartierEquation C E k _ hV :=
   (C.embedding.app_surjective V.1 V.2 _).choose_spec
 
+/-- The SAME produced Cartier lift gives actual square-length LCI equations
+for the original finite horizontal divisor in the actual ambient affine ring. -/
+theorem actualHorizontalResidueJacobian_LCIEquations (k : actualResidueFrameIndex C)
+    (V : (ArithCoh.Projective.space (𝓞 K) C.dimension).affineOpens)
+    (hV : C.embedding ⁻¹ᵁ V.1 ≤ actualResidueFrameOpen C E k)
+    (hj : V.1 ≤ C.regularImmersion.U k.1) :
+    let ρ := ((ArithCoh.Projective.space (𝓞 K) C.dimension).presheaf.map (homOfLE hj).op).hom
+    let g := (C.regularImmersion.equations k.1).map ρ ++
+      [actualResidueAmbientEquation C E k V hV]
+    RingTheory.Sequence.IsWeaklyRegular
+      Γ(ArithCoh.Projective.space (𝓞 K) C.dimension,V.1) g ∧
+      Ideal.ofList g = RingHom.ker ((E.ι ≫ C.embedding).app V.1).hom ∧
+      g.length = C.dimension :=
+  actualHorizontalResidue_refinedLCIChart_lift C E k.1 V hj
+    (actualResidueCartierNativeBasis C E k _ hV)
+    (actualResidueAmbientEquation C E k V hV)
+    (actualResidueAmbientEquation_lifts C E k V hV)
+
 /-- The quotient-first signed Jacobian does not depend on the chosen ambient
 lift of the actual Cartier equation. This follows from actual ideal preservation. -/
 theorem actualResidueJacobian_lift_independent (k : actualResidueFrameIndex C)

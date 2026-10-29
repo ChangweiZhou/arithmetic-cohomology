@@ -127,6 +127,45 @@ theorem actualResidue_refinedAmbientEquations
         (Ideal.map_ofList ρ _).symm
       _ = _ := by rw [C.regularImmersion.generates j]; exact hm
 
+/-- The actual original composite LCI equations for any lift of the SAME
+native Cartier-ideal basis generator. The inputs are actual presentation data,
+not regularity, a kernel equality or a residue-duality interface. -/
+theorem actualHorizontalResidue_refinedLCIChart_lift
+    (V : (ArithCoh.Projective.space (𝓞 K) C.dimension).affineOpens) (hV : V.1 ≤ U)
+    (b : Module.Basis Unit Γ(C.X, C.embedding ⁻¹ᵁ V.1)
+      (RingHom.ker (E.ι.app (C.embedding ⁻¹ᵁ V.1)).hom))
+    (h : Γ(ArithCoh.Projective.space (𝓞 K) C.dimension,V.1))
+    (hh : C.embedding.app V.1 h = (b () : Γ(C.X, C.embedding ⁻¹ᵁ V.1))) :
+    let ρ := ((ArithCoh.Projective.space (𝓞 K) C.dimension).presheaf.map (homOfLE hV).op).hom
+    RingTheory.Sequence.IsWeaklyRegular
+      Γ(ArithCoh.Projective.space (𝓞 K) C.dimension,V.1)
+      ((C.regularImmersion.equations j).map ρ ++ [h]) ∧
+    Ideal.ofList ((C.regularImmersion.equations j).map ρ ++ [h]) =
+      RingHom.ker ((E.ι ≫ C.embedding).app V.1).hom ∧
+    ((C.regularImmersion.equations j).map ρ ++ [h]).length = C.dimension := by
+  letI : IsClosedImmersion C.embedding := C.closed
+  let t : Γ(C.X, C.embedding ⁻¹ᵁ V.1) := (b () : _)
+  have ht : t ∈ nonZeroDivisors Γ(C.X, C.embedding ⁻¹ᵁ V.1) := by
+    apply mem_nonZeroDivisors_iff_right.mpr
+    intro a ha
+    have hz : a • b () = 0 := Subtype.ext (by simpa only [smul_eq_mul] using ha)
+    have hr := congrArg (fun v => b.repr v ()) hz
+    simpa using hr
+  have hspan : RingHom.ker (E.ι.app (C.embedding ⁻¹ᵁ V.1)).hom = Ideal.span {t} :=
+    originalNativeIdeal_span_of_unitBasis _ b
+  obtain ⟨hg,hgen⟩ := actualResidue_refinedAmbientEquations C j V hV
+  have hrows := append_actual_regular_equation (C.embedding.app V.1).hom
+    (C.embedding.app_surjective V.1 V.2) (E.ι.app (C.embedding ⁻¹ᵁ V.1)).hom
+    _ hg hgen t ht hspan h hh
+  have hcomp : ((E.ι ≫ C.embedding).app V.1).hom =
+      (E.ι.app (C.embedding ⁻¹ᵁ V.1)).hom.comp (C.embedding.app V.1).hom := by
+    simpa only [CommRingCat.hom_comp] using
+      congrArg CommRingCat.Hom.hom (Scheme.Hom.comp_app E.ι C.embedding V.1)
+  refine ⟨hrows.1, ?_, ?_⟩
+  · rw [hcomp]; exact hrows.2
+  · rw [List.length_append, List.length_singleton, List.length_map,
+      C.regularImmersion.length j, C.codimension_add_one]
+
 /-- Actual LCI equations after a genuine affine refinement of the original
 ambient chart. Only the original sheaf frame is input; its equation is produced. -/
 theorem actualHorizontalResidue_refinedLCIChart
