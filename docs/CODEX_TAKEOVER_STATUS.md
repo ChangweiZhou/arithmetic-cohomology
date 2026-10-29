@@ -418,3 +418,12 @@ actualResiduePrincipalChart_exists constructs a genuine original principal resid
 Both4 ordinary recursive importing reports standard-only;208 exact source pins;all207 unchanged dependencies match tracked HEAD;3configs separately bound;independent default-limit compiler outputs silent (wrapper queues separately recorded). Receipt: docs/Faltings/Takeover20261028/residue-principal-cover/receipt.json.
 
 Next: clear denominators in the checked local C-span trace-dual equalities and descend the SAME original H0 lattice. Minimal finite norm/product,actual Archimedean comparison,intrinsic metric and final original arithmetic-surface FRR remain OPEN.
+
+
+## EVERY principal chart compares the SAME fixed original H0 image with trace dual — 2026-10-29
+
+actualHorizontalFixedResidueH0Image_principal_traceDual compares C-spans of SAME FIXED original native H0 image and ORIGINAL arithmetic finite-order trace dual on EVERY genuine principal residue chart. Actual chart/image identity is proved geometrically;no lattice or compatibility interface assumed. The principal-open order is not assumed finite over the arithmetic base.
+
+Both4 ordinary recursive importing reports standard-only;209 exact source pins;all208 unchanged dependencies match tracked HEAD;3configs separately bound;independent default-limit compiler outputs silent (wrapper queues separately recorded). Receipt: docs/Faltings/Takeover20261028/residue-fixed-image-localization/receipt.json.
+
+Next: descend these fixed-lattice equalities using the produced unit-ideal denominator cover,then minimal finite norm/product. Actual Archimedean same-map comparison,intrinsic metric and final original arithmetic-surface FRR remain OPEN.
