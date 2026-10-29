@@ -3,6 +3,22 @@
 Updated 2026-10-29. Assignment: `CODEX_ASSIGNMENT.md`. Root Lean additions are under
 `RequestProject/Jorgenson/Degeneration/`; separately owned checked cross-branch inputs are integrated unchanged.
 
+## Latest checked geometric construction: clutched complex line on each actual plumbing fibre
+
+Independent default-limit audit PASS: five fresh owners, 26 ordinary axiom reports, all prior
+source/configuration pins unchanged. From FIXED normalization spin-atlas data containing the two
+actual plumbing charts, constructs a genuine Mathlib complex VectorBundleCore and VectorBundle on
+the SAME actual quotient plumbing fibre. The original exterior-neck preimage/overlap equality,
+branchwise clutching continuity, nonvanishing and scalar cocycle are produced. The actual global
+bundle coordinate changes recover the original normalization spin transitions and the literal
+constructed neck clutching coefficient at every original point and scalar fibre coordinate.
+No varying/global bundle or gluing compatibility premise is supplied. This constructs the clutched
+TOPOLOGICAL complex line for each fixed parameter. Existence of fixed-base spin data, a global
+holomorphic square identification with the canonical bundle, compatible intrinsic metric/global
+spin operator, surface heat gluing/relative traces and full paper endpoints remain open. No
+parameter-holomorphic choice of a square root on the punctured parameter disk is claimed.
+Receipt: `verification/jorgenson-degeneration-plumbing-spin-bundle-20261029/receipt.json`.
+
 ## Latest checked geometric inputs: normalization-to-neck spin clutching
 
 Independent default-limit audit PASS: two fresh owners, every explicitly named public theorem and
@@ -129,10 +145,12 @@ Receipt: `verification/jorgenson-degeneration-cylinder-source-derivative-square-
   actual compatible symplectic homology marking, identification with the genuine marked Riemann
   period matrix, and the full original Fay-family endpoint remain open. These are distinct from
   the completed D1 metric/core construction.
-- **D2 cylinder spin analysis: CHECKED model; compact attachment OPEN.** Actual spin frame,
+- **D2 cylinder spin analysis: CHECKED model; clutched compact complex line CHECKED; holomorphic/operator attachment OPEN.** Actual spin frame,
   connection, Dolbeault energy, complete half-mode separation, original closed radial/full-cylinder
-  operators and exact domains are constructed. Attaching the spin bundle/operator to the actual
-  compact plumbing family remains open.
+  operators and exact domains are constructed. Fixed normalization spin data now produce a genuine
+  clutched complex line on each actual compact plumbing fibre, with original exterior and neck
+  transition formulas. Global holomorphic canonical-square identification, metric/global spin
+  operator attachment and parameter-family compatibility remain open.
 - **D3 model heat analysis: substantial checked results; full paper endpoint OPEN.** SAME original
   full-cylinder/physical spin heat kernels, all-point integral action/native heat identification,
   uniform radial Gaussian bounds including moving bounded-warp collars, actual separated-strip

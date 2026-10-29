@@ -1,0 +1,33 @@
+import RequestProject.Jorgenson.Degeneration.PlumbingSpinClutchingContinuity
+import RequestProject.Jorgenson.Degeneration.SurfaceSpinClutchingGauge
+import RequestProject.Jorgenson.Degeneration.SurfaceSpinClutchingBundle
+import RequestProject.Jorgenson.Degeneration.PlumbingSpinBundle
+import RequestProject.Jorgenson.Degeneration.PlumbingSpinBundleTransition
+import RequestProject.Jorgenson.Degeneration.PlumbingGraftedMetric
+
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.spinClutching_continuousAt_first
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.spinClutching_continuousAt_second
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.spinClutching_continuousOn
+#print axioms ArithCoh.Jorgenson.Degeneration.SpinGeometry.clutchGauge
+#print axioms ArithCoh.Jorgenson.Degeneration.SpinGeometry.clutchGauge_nonzero
+#print axioms ArithCoh.Jorgenson.Degeneration.SpinGeometry.clutchGauge_comp
+#print axioms ArithCoh.Jorgenson.Degeneration.SpinGeometry.extendedClutchGauge
+#print axioms ArithCoh.Jorgenson.Degeneration.SpinGeometry.clutchedSpinChange
+#print axioms ArithCoh.Jorgenson.Degeneration.SpinGeometry.clutchedSpinChange_body_body
+#print axioms ArithCoh.Jorgenson.Degeneration.SpinGeometry.clutchedSpinChange_body_neck
+#print axioms ArithCoh.Jorgenson.Degeneration.SpinGeometry.clutchedSpinChange_neck_body
+#print axioms ArithCoh.Jorgenson.Degeneration.SpinGeometry.clutchedSpinBaseSet
+#print axioms ArithCoh.Jorgenson.Degeneration.SpinGeometry.clutchedSpinBaseSet_cover
+#print axioms ArithCoh.Jorgenson.Degeneration.SpinGeometry.extendedClutchGauge_nonzero
+#print axioms ArithCoh.Jorgenson.Degeneration.SpinGeometry.clutchedSpinChange_comp
+#print axioms ArithCoh.Jorgenson.Degeneration.SpinGeometry.clutchedSpinChange_continuousOn
+#print axioms ArithCoh.Jorgenson.Degeneration.SpinGeometry.clutchedSpinBundleCore
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.exteriorInclusion_mem_neck_range
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.exteriorInclusion_preimage_neck_range
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinBundleCore
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinBundle_vectorBundle
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinBundleCore_exterior_transition
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinBundleCore_neck_transition
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedMetric_exterior_weight
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedMetric_neck_weight
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedCoreLength_exact
