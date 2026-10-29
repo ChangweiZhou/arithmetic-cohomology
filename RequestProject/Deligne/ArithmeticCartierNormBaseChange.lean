@@ -214,6 +214,177 @@ private theorem extendedFrame_tmul
   extendedFrameLinear_tmul φ Φ e x p
 end FrameTransport
 
+section ProductBasisTransport
+variable {R F B G P Q T P' Q' T' : Type*}
+  [CommRing R] [CommRing F] [Algebra R F] [CommRing B] [Algebra R B]
+  [CommRing G] [Algebra F G]
+  [AddCommGroup P] [Module B P] [Module R P] [IsScalarTower R B P]
+  [AddCommGroup Q] [Module B Q] [Module R Q] [IsScalarTower R B Q]
+  [AddCommGroup T] [Module B T] [Module R T] [IsScalarTower R B T]
+  [AddCommGroup P'] [Module G P'] [Module F P'] [IsScalarTower F G P']
+  [AddCommGroup Q'] [Module G Q'] [Module F Q'] [IsScalarTower F G Q']
+  [AddCommGroup T'] [Module G T'] [Module F T'] [IsScalarTower F G T'] {n : ℕ}
+omit [IsScalarTower R B Q] [IsScalarTower F G Q'] in
+private theorem multiplicationBasisTransport
+    (b : Module.Basis (Fin n) R B) (φ : F ⊗[R] B ≃ₗ[F] G)
+    (μ : P ⊗[B] Q ≃ₗ[B] T) (ν : P' ⊗[G] Q' ≃ₗ[G] T')
+    (uP : F ⊗[R] P ≃ₗ[F] P') (uQ : F ⊗[R] Q ≃ₗ[F] Q')
+    (uT : F ⊗[R] T ≃ₗ[F] T')
+    (e : P ≃ₗ[B] B) (f : Q ≃ₗ[B] B) (e' : P' ≃ₗ[G] G) (f' : Q' ≃ₗ[G] G)
+    (he : ∀ a, e'.symm (φ ((1 : F) ⊗ₜ[R] a)) = uP ((1 : F) ⊗ₜ[R] e.symm a))
+    (hf : ∀ a, f'.symm (φ ((1 : F) ⊗ₜ[R] a)) = uQ ((1 : F) ⊗ₜ[R] f.symm a))
+    (hφ : φ ((1 : F) ⊗ₜ[R] (1 : B)) = 1)
+    (hμ : ∀ p q, uT ((1 : F) ⊗ₜ[R] μ (p ⊗ₜ[B] q)) =
+      ν (uP ((1 : F) ⊗ₜ[R] p) ⊗ₜ[G] uQ ((1 : F) ⊗ₜ[R] q))) :
+    (((frameBasis b (tensorFrame e f)).map (μ.restrictScalars R)).baseChange F).map uT =
+      (frameBasis ((b.baseChange F).map φ) (tensorFrame e' f')).map (ν.restrictScalars F) := by
+  apply DFunLike.ext
+  intro i
+  simp only [Module.Basis.map_apply,Module.Basis.baseChange_apply,
+    LinearEquiv.restrictScalars_apply,frameBasis]
+  have ht (a : B) : (tensorFrame e f).symm a = e.symm a ⊗ₜ[B] f.symm 1 := by
+    apply (tensorFrame e f).injective
+    simp only [LinearEquiv.apply_symm_apply,tensorFrame_tmul,mul_one]
+  have hg (a : G) : (tensorFrame e' f').symm a = e'.symm a ⊗ₜ[G] f'.symm 1 := by
+    apply (tensorFrame e' f').injective
+    simp only [LinearEquiv.apply_symm_apply,tensorFrame_tmul,mul_one]
+  simp only [ht,hg]
+  rw [he,← hφ,hf]
+  exact hμ (e.symm (b i)) (f.symm 1)
+end ProductBasisTransport
+
+section ExteriorComparison
+variable {R F U V U' V' : Type*} [CommRing R] [CommRing F] [Algebra R F]
+  [AddCommGroup U] [Module R U] [AddCommGroup V] [Module R V]
+  [AddCommGroup U'] [Module F U'] [AddCommGroup V'] [Module F V'] {n : ℕ}
+private def exteriorPairComparison (u : F ⊗[R] U ≃ₗ[F] U') (v : F ⊗[R] V ≃ₗ[F] V')
+    (z : (⋀[R]^n U) ⊗[R] (⋀[R]^n V)) : (⋀[F]^n U') ⊗[F] (⋀[F]^n V') :=
+  TensorProduct.congr (exteriorMapEquiv n u) (exteriorMapEquiv n v)
+    (tensorExteriorScalarExtension (S := F) z)
+private theorem exteriorPairComparison_coordinate
+    (b : Module.Basis (Fin n) R U) (c : Module.Basis (Fin n) R V)
+    (u : F ⊗[R] U ≃ₗ[F] U') (v : F ⊗[R] V ≃ₗ[F] V')
+    (z : (⋀[R]^n U) ⊗[R] (⋀[R]^n V)) :
+    tensorDetCoordinate ((b.baseChange F).map u) ((c.baseChange F).map v)
+      (exteriorPairComparison u v z) = algebraMap R F (tensorDetCoordinate b c z) := by
+  induction z using TensorProduct.induction_on with
+  | zero => simp only [exteriorPairComparison,LinearMap.map_zero,LinearEquiv.map_zero,RingHom.map_zero]
+  | add x y hx hy =>
+    simp only [exteriorPairComparison,LinearMap.map_add,LinearEquiv.map_add,RingHom.map_add] at hx hy ⊢
+    exact congrArg₂ (· + ·) hx hy
+  | tmul x y =>
+    simp only [exteriorPairComparison,tensorExteriorScalarExtension_tmul,
+      TensorProduct.congr_tmul,tensorDetCoordinate_tmul,detCoordinate_exteriorMapEquiv,
+      detCoordinate_scalarExtension,map_mul]
+end ExteriorComparison
+section NormalizedSquare
+variable {R F A B P Q A' B' P' Q' : Type*}
+  [CommRing R] [CommRing F] [Algebra R F]
+  [AddCommGroup A] [Module R A] [AddCommGroup B] [Module R B]
+  [AddCommGroup P] [Module R P] [AddCommGroup Q] [Module R Q]
+  [AddCommGroup A'] [Module F A'] [AddCommGroup B'] [Module F B']
+  [AddCommGroup P'] [Module F P'] [AddCommGroup Q'] [Module F Q'] {n : ℕ}
+private theorem normalizedExteriorSquare
+    (a : Module.Basis (Fin n) R A) (b : Module.Basis (Fin n) R B)
+    (p : Module.Basis (Fin n) R P) (q : Module.Basis (Fin n) R Q)
+    (a' : Module.Basis (Fin n) F A') (b' : Module.Basis (Fin n) F B')
+    (p' : Module.Basis (Fin n) F P') (q' : Module.Basis (Fin n) F Q')
+    (uA : F ⊗[R] A ≃ₗ[F] A') (uB : F ⊗[R] B ≃ₗ[F] B')
+    (uP : F ⊗[R] P ≃ₗ[F] P') (uQ : F ⊗[R] Q ≃ₗ[F] Q')
+    (ha : (a.baseChange F).map uA = a') (hb : (b.baseChange F).map uB = b')
+    (hp : (p.baseChange F).map uP = p') (hq : (q.baseChange F).map uQ = q')
+    (μ : ((⋀[R]^n A) ⊗[R] (⋀[R]^n B)) ≃ₗ[R] ((⋀[R]^n P) ⊗[R] (⋀[R]^n Q)))
+    (ν : ((⋀[F]^n A') ⊗[F] (⋀[F]^n B')) ≃ₗ[F] ((⋀[F]^n P') ⊗[F] (⋀[F]^n Q')))
+    (hμ : ∀ z, tensorDetCoordinate p q (μ z) = tensorDetCoordinate a b z)
+    (hν : ∀ z, tensorDetCoordinate p' q' (ν z) = tensorDetCoordinate a' b' z)
+    (z : (⋀[R]^n A) ⊗[R] (⋀[R]^n B)) :
+    ν (exteriorPairComparison uA uB z) = exteriorPairComparison uP uQ (μ z) := by
+  apply (tensorDetCoordinate p' q').injective
+  rw [hν,← ha,← hb,exteriorPairComparison_coordinate,
+    ← hp,← hq,exteriorPairComparison_coordinate,hμ]
+end NormalizedSquare
+section AlongMultiplicationCoordinates
+variable {R B P Q T : Type*} [CommRing R] [IsLocalRing R]
+  [CommRing B] [Algebra R B] [Module.Finite R B]
+  [AddCommGroup P] [Module B P] [Module R P] [IsScalarTower R B P]
+  [AddCommGroup Q] [Module B Q] [Module R Q] [IsScalarTower R B Q]
+  [AddCommGroup T] [Module B T] [Module R T] [IsScalarTower R B T]
+  [Module.Invertible B P] [Module.Invertible B Q] {n : ℕ}
+omit [IsLocalRing R] [Module.Finite R B] [Module R Q] [IsScalarTower R B Q]
+  [Module.Invertible B P] [Module.Invertible B Q] in
+private theorem productFrameBasis (b : Module.Basis (Fin n) R B)
+    (μ : P ⊗[B] Q ≃ₗ[B] T) (e : P ≃ₗ[B] B) (f : Q ≃ₗ[B] B) :
+    frameBasis b (μ.symm.trans (tensorFrame e f)) =
+      (frameBasis b (tensorFrame e f)).map (μ.restrictScalars R) := by
+  ext i
+  rfl
+private theorem alongMultiplication_coordinate (b : Module.Basis (Fin n) R B)
+    (μ : P ⊗[B] Q ≃ₗ[B] T) (e : P ≃ₗ[B] B) (f : Q ≃ₗ[B] B)
+    (z : (⋀[R]^n T) ⊗[R] (⋀[R]^n B)) :
+    tensorDetCoordinate (frameBasis b e) (frameBasis b f)
+      (localNormSquareAlongMultiplication b μ z) =
+    tensorDetCoordinate ((frameBasis b (tensorFrame e f)).map (μ.restrictScalars R)) b z := by
+  change tensorDetCoordinate (frameBasis b e) (frameBasis b f)
+    (localFiniteNormSquare b ((TensorProduct.congr
+      (exteriorMapEquiv n (μ.symm.restrictScalars R))
+      (LinearEquiv.refl R (⋀[R]^n B))) z)) = _
+  rw [localFiniteNormSquare_eq b e f,finiteNormSquare_coordinate,← productFrameBasis]
+  induction z using TensorProduct.induction_on with
+  | zero => simp only [LinearEquiv.map_zero]
+  | add x y hx hy => simp only [LinearEquiv.map_add,hx,hy]
+  | tmul x y =>
+    simp only [TensorProduct.congr_tmul,LinearEquiv.refl_apply,
+      tensorDetCoordinate_tmul,frameCoordinate_transport]
+end AlongMultiplicationCoordinates
+section NormRankComparison
+variable {F B P Q T : Type*} [Field F] [CommRing B] [Algebra F B] [Module.Finite F B]
+  [AddCommGroup P] [Module B P] [Module F P] [IsScalarTower F B P]
+  [AddCommGroup Q] [Module B Q] [Module F Q] [IsScalarTower F B Q]
+  [AddCommGroup T] [Module B T] [Module F T] [IsScalarTower F B T]
+  [Module.Invertible B P] [Module.Invertible B Q] {n m : ℕ}
+private theorem alongMultiplication_rank_independent
+    (b : Module.Basis (Fin n) F B) (c : Module.Basis (Fin m) F B)
+    (μ : P ⊗[B] Q ≃ₗ[B] T) :
+    HEq (localNormSquareAlongMultiplication b μ) (localNormSquareAlongMultiplication c μ) := by
+  have hn : Module.finrank F B = n := by simpa using Module.finrank_eq_card_basis b
+  have hm : Module.finrank F B = m := by simpa using Module.finrank_eq_card_basis c
+  have h : n = m := hn.symm.trans hm
+  cases h
+  exact heq_of_eq (localNormSquareAlongMultiplication_basis_independent c b μ)
+end NormRankComparison
+
+section OriginalNormSquareReceiver
+variable {R F A B P Q G P' Q' T' : Type*}
+  [CommRing R] [Field F] [Algebra R F]
+  [AddCommGroup A] [Module R A] [AddCommGroup B] [Module R B]
+  [AddCommGroup P] [Module R P] [AddCommGroup Q] [Module R Q]
+  [CommRing G] [Algebra F G] [Module.Finite F G]
+  [AddCommGroup P'] [Module G P'] [Module F P'] [IsScalarTower F G P']
+  [AddCommGroup Q'] [Module G Q'] [Module F Q'] [IsScalarTower F G Q']
+  [AddCommGroup T'] [Module G T'] [Module F T'] [IsScalarTower F G T']
+  [Module.Invertible G P'] [Module.Invertible G Q'] {n : ℕ}
+private def normalizedNormSquareReceiver
+    (a : Module.Basis (Fin n) R A) (b : Module.Basis (Fin n) R B)
+    (p : Module.Basis (Fin n) R P) (q : Module.Basis (Fin n) R Q)
+    (b' : Module.Basis (Fin n) F G) (e' : P' ≃ₗ[G] G) (f' : Q' ≃ₗ[G] G)
+    (ν : P' ⊗[G] Q' ≃ₗ[G] T')
+    (uA : F ⊗[R] A ≃ₗ[F] T') (uB : F ⊗[R] B ≃ₗ[F] G)
+    (uP : F ⊗[R] P ≃ₗ[F] P') (uQ : F ⊗[R] Q ≃ₗ[F] Q')
+    (ha : (a.baseChange F).map uA =
+      (frameBasis b' (tensorFrame e' f')).map (ν.restrictScalars F))
+    (hb : (b.baseChange F).map uB = b')
+    (hp : (p.baseChange F).map uP = frameBasis b' e')
+    (hq : (q.baseChange F).map uQ = frameBasis b' f')
+    (μ : ((⋀[R]^n A) ⊗[R] (⋀[R]^n B)) ≃ₗ[R] ((⋀[R]^n P) ⊗[R] (⋀[R]^n Q)))
+    (hμ : ∀ z, tensorDetCoordinate p q (μ z) = tensorDetCoordinate a b z)
+    (z : (⋀[R]^n A) ⊗[R] (⋀[R]^n B)) :=
+  normalizedExteriorSquare a b p q
+    ((frameBasis b' (tensorFrame e' f')).map (ν.restrictScalars F)) b'
+    (frameBasis b' e') (frameBasis b' f')
+    uA uB uP uQ ha hb hp hq μ (localNormSquareAlongMultiplication b' ν)
+    hμ (alongMultiplication_coordinate b' ν e' f') z
+end OriginalNormSquareReceiver
+
 variable {K : Type} [Field K] [NumberField K]
   (C : LCIProjectiveFlatRelativeCurve K) (E : RelEffCartierDivisor C.f)
   (v : IsDedekindDomain.HeightOneSpectrum (𝓞 K))
@@ -469,5 +640,133 @@ theorem arithmeticCartierGenericSections_rank (v : IsDedekindDomain.HeightOneSpe
     Module.finrank K (arithmeticCartierGenericSections C E N) =
       Module.finrank K (arithmeticCartierGenericAlgebra C E) :=
   (arithmeticCartierGenericFrameFromLocal C E v N hN).restrictScalars K |>.finrank_eq
+
+/-- Exact inverse frame coordinate on EVERY generic pure coefficient. -/
+theorem arithmeticCartierGenericFrameTransport_symm_tmul (N : C.X.Modules)
+    (e : arithmeticCartierLocalSections C E v N ≃ₗ[arithmeticCartierLocalAlgebra C E v]
+      arithmeticCartierLocalAlgebra C E v) (x : K) (a : arithmeticCartierLocalAlgebra C E v) :
+    (arithmeticCartierGenericFrameTransport C E v N e).symm
+      (arithmeticCartierGenericAlgebraCancellation C E v (x ⊗ₜ[arithmeticCartierLocalBase v] a)) =
+    arithmeticCartierGenericSectionCancellation C E v N
+      (x ⊗ₜ[arithmeticCartierLocalBase v] e.symm a) := by
+  apply (arithmeticCartierGenericFrameTransport C E v N e).injective
+  rw [LinearEquiv.apply_symm_apply,arithmeticCartierGenericFrameTransport_tmul,
+    LinearEquiv.apply_symm_apply]
+
+/-- Ordered generic algebra basis is EXACTLY the image of original basis,
+with coefficient1 and its original Fin index. -/
+theorem arithmeticCartierGenericBasisFromLocal_apply
+    (i : Fin (Module.finrank (arithmeticCartierLocalBase v) (arithmeticCartierLocalAlgebra C E v))) :
+    arithmeticCartierGenericBasisFromLocal C E v i =
+      arithmeticCartierGenericAlgebraCancellation C E v
+        ((1 : K) ⊗ₜ[arithmeticCartierLocalBase v] arithmeticCartierLocalBasis C E v i) := by
+  rw [arithmeticCartierGenericBasisFromLocal,Module.Basis.map_apply,Module.Basis.baseChange_apply]
+  rfl
+
+/-- WHOLE ordered coefficient-basis transport under the SAME original
+section comparison and genuine algebra-linear transported frame. -/
+theorem arithmeticCartierGenericFrameBasisFromLocal (N : C.X.Modules)
+    (e : arithmeticCartierLocalSections C E v N ≃ₗ[arithmeticCartierLocalAlgebra C E v]
+      arithmeticCartierLocalAlgebra C E v) :
+    ((frameBasis (arithmeticCartierLocalBasis C E v) e).baseChange K).map
+      (arithmeticCartierGenericSectionCancellation C E v N) =
+    frameBasis (arithmeticCartierGenericBasisFromLocal C E v)
+      (arithmeticCartierGenericFrameTransport C E v N e) := by
+  ext i
+  simp only [frameBasis,Module.Basis.map_apply,Module.Basis.baseChange_apply,
+    LinearEquiv.restrictScalars_apply]
+  rw [arithmeticCartierGenericBasisFromLocal_apply]
+  exact (arithmeticCartierGenericFrameTransport_symm_tmul C E v N e 1
+    (arithmeticCartierLocalBasis C E v i)).symm
+
+/-- Whole ordered source basis of the ACTUAL multiplication target transports
+with coefficient one. No permutation or basis equality is assumed. -/
+theorem arithmeticCartierGenericMultiplicationBasisFromLocal
+    (L M : C.X.Modules) (hL : LocallyRankOne L) (hM : LocallyRankOne M)
+    (e : arithmeticCartierLocalSections C E v L ≃ₗ[arithmeticCartierLocalAlgebra C E v]
+      arithmeticCartierLocalAlgebra C E v)
+    (f : arithmeticCartierLocalSections C E v M ≃ₗ[arithmeticCartierLocalAlgebra C E v]
+      arithmeticCartierLocalAlgebra C E v) :
+    (((frameBasis (arithmeticCartierLocalBasis C E v) (tensorFrame e f)).map
+      ((arithmeticCartierLocalizedTensor C E v L M hL hM).restrictScalars
+        (arithmeticCartierLocalBase v))).baseChange K).map
+        (arithmeticCartierGenericSectionCancellation C E v (sheafTensor L M)) =
+    (frameBasis (arithmeticCartierGenericBasisFromLocal C E v)
+      (tensorFrame (arithmeticCartierGenericFrameTransport C E v L e)
+        (arithmeticCartierGenericFrameTransport C E v M f))).map
+      ((arithmeticCartierGenericTensor C E L M hL hM).restrictScalars K) := by
+  exact multiplicationBasisTransport (arithmeticCartierLocalBasis C E v)
+    (arithmeticCartierGenericAlgebraCancellation C E v).toLinearEquiv
+    (arithmeticCartierLocalizedTensor C E v L M hL hM)
+    (arithmeticCartierGenericTensor C E L M hL hM)
+    (arithmeticCartierGenericSectionCancellation C E v L)
+    (arithmeticCartierGenericSectionCancellation C E v M)
+    (arithmeticCartierGenericSectionCancellation C E v (sheafTensor L M))
+    e f (arithmeticCartierGenericFrameTransport C E v L e)
+    (arithmeticCartierGenericFrameTransport C E v M f)
+    (arithmeticCartierGenericFrameTransport_symm_tmul C E v L e 1)
+    (arithmeticCartierGenericFrameTransport_symm_tmul C E v M f 1)
+    (by rw [← Algebra.TensorProduct.one_def]; exact map_one (arithmeticCartierGenericAlgebraCancellation C E v))
+    (by intro p q; simpa only [one_mul] using
+      arithmeticCartierGenericSectionCancellation_multiplication C E v L M hL hM 1 1 p q)
+
+/-- The SAME canonical generic norm construction, at the original local rank.
+The local rank is produced equal to the generic rank,not supplied as a premise. -/
+def arithmeticCartierGenericNormSquareFromLocal
+    (L M : C.X.Modules) (hL : LocallyRankOne L) (hM : LocallyRankOne M) := by
+  haveI := originalCartierAlgebra_finite C E
+  haveI := arithmeticCartierGenericSections_invertible C E L hL
+  haveI := arithmeticCartierGenericSections_invertible C E M hM
+  exact localNormSquareAlongMultiplication (arithmeticCartierGenericBasisFromLocal C E v)
+    (arithmeticCartierGenericTensor C E L M hL hM)
+
+/-- WHOLE original local determinant norm square commutes with the actual
+exterior/section generic comparison. This proof constructs every frame and
+basis from original geometry; no determinant square is a hypothesis. -/
+def arithmeticCartierNormSquare_genericComparison
+    (L M : C.X.Modules) (hL : LocallyRankOne L) (hM : LocallyRankOne M)
+    (z : (⋀[arithmeticCartierLocalBase v]^(Module.finrank (arithmeticCartierLocalBase v)
+      (arithmeticCartierLocalAlgebra C E v)) (arithmeticCartierLocalSections C E v (sheafTensor L M)))
+      ⊗[arithmeticCartierLocalBase v]
+      (⋀[arithmeticCartierLocalBase v]^(Module.finrank (arithmeticCartierLocalBase v)
+        (arithmeticCartierLocalAlgebra C E v)) (arithmeticCartierLocalAlgebra C E v))) :=
+  letI := originalCartierAlgebra_finite C E
+  letI := arithmeticCartierGenericSections_invertible C E L hL
+  letI := arithmeticCartierGenericSections_invertible C E M hM
+  let b := arithmeticCartierLocalBasis C E v
+  let e := arithmeticCartierLocalFrame C E v L hL
+  let f := arithmeticCartierLocalFrame C E v M hM
+  let μ := arithmeticCartierLocalizedTensor C E v L M hL hM
+  let b' := arithmeticCartierGenericBasisFromLocal C E v
+  let e' := arithmeticCartierGenericFrameTransport C E v L e
+  let f' := arithmeticCartierGenericFrameTransport C E v M f
+  let ν := arithmeticCartierGenericTensor C E L M hL hM
+  normalizedNormSquareReceiver
+    ((frameBasis b (tensorFrame e f)).map (μ.restrictScalars (arithmeticCartierLocalBase v))) b
+    (frameBasis b e) (frameBasis b f)
+    b' e' f' ν
+    (arithmeticCartierGenericSectionCancellation C E v (sheafTensor L M))
+    (arithmeticCartierGenericAlgebraCancellation C E v).toLinearEquiv
+    (arithmeticCartierGenericSectionCancellation C E v L)
+    (arithmeticCartierGenericSectionCancellation C E v M)
+    (arithmeticCartierGenericMultiplicationBasisFromLocal C E v L M hL hM e f)
+    rfl (arithmeticCartierGenericFrameBasisFromLocal C E v L e)
+    (arithmeticCartierGenericFrameBasisFromLocal C E v M f)
+    (arithmeticCartierLocalNormSquare C E v L M hL hM)
+    (fun w => (arithmeticCartierLocalNormSquare_coordinate C E v L M hL hM b e f w).trans
+      (congrArg (fun a => tensorDetCoordinate a b w) (productFrameBasis b μ e f)))
+    z
+/-- The local-rank generic construction is EXACTLY the already accepted
+canonical generic norm square,with only the PRODUCED degree equality.
+HEq records differing exterior-degree types without supplying a cast premise. -/
+theorem arithmeticCartierGenericNormSquareFromLocal_heq
+    (L M : C.X.Modules) (hL : LocallyRankOne L) (hM : LocallyRankOne M) :
+    HEq (arithmeticCartierGenericNormSquareFromLocal C E v L M hL hM)
+      (arithmeticCartierGenericNormSquare C E L M hL hM) := by
+  haveI := originalCartierAlgebra_finite C E
+  haveI := arithmeticCartierGenericSections_invertible C E L hL
+  haveI := arithmeticCartierGenericSections_invertible C E M hM
+  exact alongMultiplication_rank_independent (arithmeticCartierGenericBasisFromLocal C E v)
+    (arithmeticCartierGenericBasis C E) (arithmeticCartierGenericTensor C E L M hL hM)
 
 end ArithCoh.Deligne

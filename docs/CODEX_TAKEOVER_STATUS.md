@@ -670,3 +670,30 @@ local norm with SAME canonical generic norm map,then global lattice descent.
 Produced frames/ranks do not by themselves prove those. FULL Deligne paper
 ACTIVE;independent Mumford12,full graded cube/coherence,higher-rank perfect
 derived determinant attachment and absolute metrics remain explicit gates.
+
+## Whole actual determinant norm comparison — checked 2026-10-29
+
+`ArithmeticCartierNormBaseChange.arithmeticCartierNormSquare_genericComparison`
+now proves, on EVERY original local determinant vector, that the actual
+exterior/section generic image followed by the canonical generic norm equals
+the local norm followed by the actual exterior/section generic image. Original
+inverse frames and ordered coefficient/product bases transport with coefficient
+one; all bases/frames are produced. The local-rank generic map is HEq to the
+already accepted canonical generic norm by a DERIVED degree equality, with no
+rank/cast premise. This is a whole map comparison, not a class or arbitrary-map
+norm-defect identity.
+
+Receipt `verification/codex-deligne-arithmetic-cartier-norm-comparison-20261029`
+binds27 standard-only ordinary reports, all23 public types in the current owner,
+and a Meta.isProp guard on the exact inferred comparison proposition;322 exact
+source owners,1fresh/321retained. Producer and audit logs clean at default new
+limits. Private typed coordinate calculations avoid expanding the original
+geometric carriers repeatedly; no action, scalar or desired square is assumed.
+
+Exact next consumer: SAME native determinant-lattice global descent for the
+finite-Cartier norm, then actual pairing unit/tensor and coherent cube(7.4.1),
+Ic²(9.7), factorization(9.8.1) and Theorem9.9. Global descent is STILL OPEN;
+this packet closes its local/generic determinant-map compatibility input.
+Independent Mumford12, actual perfect derivedRΓ determinant attachment,
+normalized Serre comparison and SAME-map metrics remain separate open gates.
+FULL Deligne paper ACTIVE; original smooth/base hypotheses retained.

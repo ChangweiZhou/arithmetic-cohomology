@@ -1,0 +1,62 @@
+import RequestProject.Deligne.ArithmeticCartierNormBaseChange
+
+#print axioms ArithCoh.Deligne.arithmeticCartierGenericAlgebraCancellation
+#print axioms ArithCoh.Deligne.arithmeticCartierGenericSectionCancellation
+#print axioms ArithCoh.Deligne.arithmeticCartierGenericAlgebraCancellation_tmul
+#print axioms ArithCoh.Deligne.arithmeticCartierGenericSectionCancellation_tmul
+#print axioms ArithCoh.Deligne.arithmeticCartierH0ToGenericSections
+#print axioms ArithCoh.Deligne.arithmeticCartierH0ToGenericSections_tmul
+#print axioms ArithCoh.Deligne.arithmeticCartierGenericSectionCancellation_nativeH0_square
+#print axioms ArithCoh.Deligne.arithmeticCartierGenericSectionCancellation_multiplication
+#print axioms ArithCoh.Deligne.arithmeticCartierLocalizedTensor
+#print axioms ArithCoh.Deligne.arithmeticCartierGenericTensor
+#print axioms ArithCoh.Deligne.arithmeticCartierGenericKToH0
+#print axioms ArithCoh.Deligne.arithmeticCartierH0ToLocalSections
+
+#check ArithCoh.Deligne.arithmeticCartierGenericAlgebraCancellation
+#check ArithCoh.Deligne.arithmeticCartierGenericSectionCancellation
+#check ArithCoh.Deligne.arithmeticCartierGenericAlgebraCancellation_tmul
+#check ArithCoh.Deligne.arithmeticCartierGenericSectionCancellation_tmul
+#check ArithCoh.Deligne.arithmeticCartierH0ToGenericSections
+#check ArithCoh.Deligne.arithmeticCartierH0ToGenericSections_tmul
+#check ArithCoh.Deligne.arithmeticCartierGenericSectionCancellation_nativeH0_square
+#check ArithCoh.Deligne.arithmeticCartierGenericSectionCancellation_multiplication
+
+#print axioms ArithCoh.Deligne.arithmeticCartierGenericSectionCancellation_smul
+#print axioms ArithCoh.Deligne.arithmeticCartierGenericFrameTransport
+#print axioms ArithCoh.Deligne.arithmeticCartierGenericFrameTransport_tmul
+#print axioms ArithCoh.Deligne.arithmeticCartierGenericFrameFromLocal
+#print axioms ArithCoh.Deligne.arithmeticCartierGenericFrameFromLocal_tmul
+#print axioms ArithCoh.Deligne.arithmeticCartierGenericBasisFromLocal
+#print axioms ArithCoh.Deligne.arithmeticCartierGenericRank_eq_local
+#print axioms ArithCoh.Deligne.arithmeticCartierGenericSections_rank
+
+#check ArithCoh.Deligne.arithmeticCartierGenericSectionCancellation_smul
+#check ArithCoh.Deligne.arithmeticCartierGenericFrameTransport
+#check ArithCoh.Deligne.arithmeticCartierGenericFrameTransport_tmul
+#check ArithCoh.Deligne.arithmeticCartierGenericFrameFromLocal
+#check ArithCoh.Deligne.arithmeticCartierGenericFrameFromLocal_tmul
+#check ArithCoh.Deligne.arithmeticCartierGenericBasisFromLocal
+#check ArithCoh.Deligne.arithmeticCartierGenericRank_eq_local
+#check ArithCoh.Deligne.arithmeticCartierGenericSections_rank
+
+#print axioms ArithCoh.Deligne.arithmeticCartierGenericFrameTransport_symm_tmul
+#print axioms ArithCoh.Deligne.arithmeticCartierGenericBasisFromLocal_apply
+#print axioms ArithCoh.Deligne.arithmeticCartierGenericFrameBasisFromLocal
+#print axioms ArithCoh.Deligne.arithmeticCartierGenericMultiplicationBasisFromLocal
+#print axioms ArithCoh.Deligne.arithmeticCartierGenericNormSquareFromLocal
+#print axioms ArithCoh.Deligne.arithmeticCartierNormSquare_genericComparison
+#print axioms ArithCoh.Deligne.arithmeticCartierGenericNormSquareFromLocal_heq
+
+#check ArithCoh.Deligne.arithmeticCartierGenericFrameTransport_symm_tmul
+#check ArithCoh.Deligne.arithmeticCartierGenericBasisFromLocal_apply
+#check ArithCoh.Deligne.arithmeticCartierGenericFrameBasisFromLocal
+#check ArithCoh.Deligne.arithmeticCartierGenericMultiplicationBasisFromLocal
+#check ArithCoh.Deligne.arithmeticCartierGenericNormSquareFromLocal
+#check ArithCoh.Deligne.arithmeticCartierNormSquare_genericComparison
+#check ArithCoh.Deligne.arithmeticCartierGenericNormSquareFromLocal_heq
+
+run_cmd Lean.Elab.Command.liftTermElabM do
+  let info ← Lean.getConstInfo ``ArithCoh.Deligne.arithmeticCartierNormSquare_genericComparison
+  unless ← Lean.Meta.isProp info.type do
+    throwError "actual norm comparison must export a proposition"

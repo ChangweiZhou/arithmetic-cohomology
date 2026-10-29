@@ -23,9 +23,11 @@ coherences and base change, followed by its same-map metric comparison.
 
 The immediate producer is the actual finite-Cartier determinant norm comparison
 and global descent needed by §6 and the geometric tensor/cube construction
-(7.4.1). Commit `caf8335d8` produces the same local/generic section multiplication
-square, algebra-linear frame transport and rank compatibility. It does not yet
-prove the whole determinant norm comparison or global descent.
+(7.4.1). Commit `caf8335d8` supplies the actual section/frame/rank inputs. The checked
+`codex-deligne-arithmetic-cartier-norm-comparison-20261029` receipt now proves
+the WHOLE local/generic determinant norm comparison on every vector, with
+coefficient one and produced degree compatibility. Global native determinant-
+lattice descent remains the immediate open arrow.
 
 The shortest remaining algebraic chain is:
 1. Finish that actual determinant norm comparison and global descent.
