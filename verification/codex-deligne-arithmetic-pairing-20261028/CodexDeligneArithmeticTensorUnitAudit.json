@@ -1,0 +1,33 @@
+{
+  "audit": {
+    "source": "Verification/CodexDeligneArithmeticTensorUnitAudit.lean",
+    "sha256": "62211d6632ebaf04857ff6f8a7cece38d35e87e2175245b395a81b6df9f12e5d",
+    "command": [
+      "python3",
+      "/private/tmp/arithmetic-cohomology-lean-serial.py",
+      "--owner",
+      "mumford-drr",
+      "--cwd",
+      "/Users/pencilbard/Documents/arithmetic_mumford_consolidation",
+      "--",
+      "lake",
+      "env",
+      "lean",
+      "-j1",
+      "Verification/CodexDeligneArithmeticTensorUnitAudit.lean"
+    ],
+    "exit": 0,
+    "hiddenSorryGate": true
+  },
+  "axiomGate": {
+    "gate": "listed_axiom_receipts",
+    "expected_count": 2,
+    "observed_count": 2,
+    "missing": {},
+    "unexpected": {},
+    "violations": [],
+    "lean_errors": false,
+    "passed": true,
+    "scope": "Only declarations explicitly listed in the audit source."
+  }
+}

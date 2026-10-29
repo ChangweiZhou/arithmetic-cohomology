@@ -1,0 +1,93 @@
+RequestProject/SerreLambda/IntegralDualDeterminantCoherence.lean:31:0: warning: automatically included section variable(s) unused in theorem `ArithCoh.SerreLambda.integralDualChart_tmul_evaluation`:
+  [Module.Finite R A]
+  [Module.Projective R A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Module.Finite R A] [Module.Projective R A] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+RequestProject/SerreLambda/IntegralDualDeterminantCoherence.lean:53:8: warning: automatically included section variable(s) unused in theorem `ArithCoh.SerreLambda.genericProdEquiv_symm`:
+  [IsDomain R]
+  [IsDedekindDomain R]
+  [IsFractionRing R K]
+  [Module.Finite R A]
+  [Module.Projective R A]
+  [Module.Finite R B]
+  [Module.Projective R B]
+  [Module.Finite R C]
+  [Module.Projective R C]
+  [Module.Finite R D]
+  [Module.Projective R D]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsDomain
+  R] [IsDedekindDomain
+  R] [IsFractionRing R
+  K] [Module.Finite R
+  A] [Module.Projective R
+  A] [Module.Finite R
+  B] [Module.Projective R
+  B] [Module.Finite R C] [Module.Projective R C] [Module.Finite R D] [Module.Projective R D] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+RequestProject/SerreLambda/IntegralDualDeterminantCoherence.lean:78:58: warning: This simp argument is unused:
+  LinearMap.inr_apply
+
+Hint: Omit it from the simp argument list.
+  simp only [LinearMap.comp_apply, LinearEquiv.coe_coe, LinearEquiv.trans_apply,
+          LinearEquiv.prodCongr_apply, LinearMap.inl_apply, L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵i̵n̵r̵_̵a̵p̵p̵l̵y̵,̵ ̵map_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+RequestProject/SerreLambda/IntegralDualDeterminantCoherence.lean:80:12: warning: This simp argument is unused:
+  integralDualBaseChange_tmul_evaluation
+
+Hint: Omit it from the simp argument list.
+  simp [̵i̵n̵t̵e̵g̵r̵a̵l̵D̵u̵a̵l̵B̵a̵s̵e̵C̵h̵a̵n̵g̵e̵_̵t̵m̵u̵l̵_̵e̵v̵a̵l̵u̵a̵t̵i̵o̵n̵,̵ ̵i̵n̵t̵e̵g̵r̵a̵l̵D̵u̵a̵l̵C̵h̵a̵r̵t̵_̵t̵m̵u̵l̵_̵e̵v̵a̵l̵u̵a̵t̵i̵o̵n̵,̵[̲i̲n̲t̲e̲g̲r̲a̲l̲D̲u̲a̲l̲C̲h̲a̲r̲t̲_̲t̲m̲u̲l̲_̲e̲v̲a̲l̲u̲a̲t̲i̲o̲n̲,̲ reversedDualProd_fst]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+RequestProject/SerreLambda/IntegralDualDeterminantCoherence.lean:88:58: warning: This simp argument is unused:
+  LinearMap.inr_apply
+
+Hint: Omit it from the simp argument list.
+  simp only [LinearMap.comp_apply, LinearEquiv.coe_coe, LinearEquiv.trans_apply,
+          LinearEquiv.prodCongr_apply, LinearMap.inl_apply, L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵i̵n̵r̵_̵a̵p̵p̵l̵y̵,̵ ̵map_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+RequestProject/SerreLambda/IntegralDualDeterminantCoherence.lean:90:12: warning: This simp argument is unused:
+  integralDualBaseChange_tmul_evaluation
+
+Hint: Omit it from the simp argument list.
+  simp [̵i̵n̵t̵e̵g̵r̵a̵l̵D̵u̵a̵l̵B̵a̵s̵e̵C̵h̵a̵n̵g̵e̵_̵t̵m̵u̵l̵_̵e̵v̵a̵l̵u̵a̵t̵i̵o̵n̵,̵ ̵i̵n̵t̵e̵g̵r̵a̵l̵D̵u̵a̵l̵C̵h̵a̵r̵t̵_̵t̵m̵u̵l̵_̵e̵v̵a̵l̵u̵a̵t̵i̵o̵n̵,̵[̲i̲n̲t̲e̲g̲r̲a̲l̲D̲u̲a̲l̲C̲h̲a̲r̲t̲_̲t̲m̲u̲l̲_̲e̲v̲a̲l̲u̲a̲t̲i̲o̲n̲,̲ reversedDualProd_snd]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+RequestProject/SerreLambda/IntegralDualDeterminantCoherence.lean:101:37: warning: This simp argument is unused:
+  LinearMap.inl_apply
+
+Hint: Omit it from the simp argument list.
+  simp only [LinearMap.comp_apply, LinearEquiv.coe_coe, LinearEquiv.trans_apply,
+          LinearEquiv.prodCongr_apply, LinearMap.inl̵_̵a̵p̵p̵l̵y̵,̵ ̵L̵i̵n̵e̵a̵rM̵a̵p̵.̵i̵n̵r̵_apply, map_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+RequestProject/SerreLambda/IntegralDualDeterminantCoherence.lean:103:12: warning: This simp argument is unused:
+  integralDualBaseChange_tmul_evaluation
+
+Hint: Omit it from the simp argument list.
+  simp [̵i̵n̵t̵e̵g̵r̵a̵l̵D̵u̵a̵l̵B̵a̵s̵e̵C̵h̵a̵n̵g̵e̵_̵t̵m̵u̵l̵_̵e̵v̵a̵l̵u̵a̵t̵i̵o̵n̵,̵ ̵i̵n̵t̵e̵g̵r̵a̵l̵D̵u̵a̵l̵C̵h̵a̵r̵t̵_̵t̵m̵u̵l̵_̵e̵v̵a̵l̵u̵a̵t̵i̵o̵n̵,̵[̲i̲n̲t̲e̲g̲r̲a̲l̲D̲u̲a̲l̲C̲h̲a̲r̲t̲_̲t̲m̲u̲l̲_̲e̲v̲a̲l̲u̲a̲t̲i̲o̲n̲,̲ reversedDualProd_fst]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+RequestProject/SerreLambda/IntegralDualDeterminantCoherence.lean:111:37: warning: This simp argument is unused:
+  LinearMap.inl_apply
+
+Hint: Omit it from the simp argument list.
+  simp only [LinearMap.comp_apply, LinearEquiv.coe_coe, LinearEquiv.trans_apply,
+          LinearEquiv.prodCongr_apply, LinearMap.inl̵_̵a̵p̵p̵l̵y̵,̵ ̵L̵i̵n̵e̵a̵rM̵a̵p̵.̵i̵n̵r̵_apply, map_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+RequestProject/SerreLambda/IntegralDualDeterminantCoherence.lean:113:12: warning: This simp argument is unused:
+  integralDualBaseChange_tmul_evaluation
+
+Hint: Omit it from the simp argument list.
+  simp [̵i̵n̵t̵e̵g̵r̵a̵l̵D̵u̵a̵l̵B̵a̵s̵e̵C̵h̵a̵n̵g̵e̵_̵t̵m̵u̵l̵_̵e̵v̵a̵l̵u̵a̵t̵i̵o̵n̵,̵ ̵i̵n̵t̵e̵g̵r̵a̵l̵D̵u̵a̵l̵C̵h̵a̵r̵t̵_̵t̵m̵u̵l̵_̵e̵v̵a̵l̵u̵a̵t̵i̵o̵n̵,̵[̲i̲n̲t̲e̲g̲r̲a̲l̲D̲u̲a̲l̲C̲h̲a̲r̲t̲_̲t̲m̲u̲l̲_̲e̲v̲a̲l̲u̲a̲t̲i̲o̲n̲,̲ reversedDualProd_snd]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+RequestProject/SerreLambda/IntegralDualDeterminantCoherence.lean:227:25: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`

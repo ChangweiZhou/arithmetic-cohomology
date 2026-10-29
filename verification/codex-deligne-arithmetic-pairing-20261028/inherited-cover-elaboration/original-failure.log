@@ -1,0 +1,36 @@
+RequestProject/SerreLambda/ArithmeticSerreCoverDeterminant.lean:154:4: error: Application type mismatch: The argument
+  arithmeticCoverModelDeterminant_comp C L hL M M' P p0 p1 p0' p1' b0 b1
+has type
+  arithmeticCoverModelDeterminant C L hL M M' p0 p1 p0' p1' ≪≫ₗ
+      arithmeticCoverModelDeterminant C L hL M' P p0' p1' b0 b1 =
+    arithmeticCoverModelDeterminant C L hL M P p0 p1 b0 b1
+but is expected to have type
+  ?m.350 ≪≫ₗ ?m.356 = ?m.362
+in the application
+  linearEquivSandwich_source ?m.350 ?m.356 ?m.362 ?m.366 ?m.378
+    (arithmeticCoverModelDeterminant_comp C L hL M M' P p0 p1 p0' p1' b0 b1)
+RequestProject/SerreLambda/ArithmeticSerreCoverDeterminant.lean:191:4: error: Application type mismatch: The argument
+  arithmeticCoverModelDeterminant_comp C (arithmeticSerreTarget C L hL) (arithmeticSerreTarget_locallyRankOne C L hL) Q
+    N N' c0 c1 q0 q1 q0' q1'
+has type
+  arithmeticCoverModelDeterminant C (arithmeticSerreTarget C L hL) ⋯ Q N c0 c1 q0 q1 ≪≫ₗ
+      arithmeticCoverModelDeterminant C (arithmeticSerreTarget C L hL) ⋯ N N' q0 q1 q0' q1' =
+    arithmeticCoverModelDeterminant C (arithmeticSerreTarget C L hL) ⋯ Q N' c0 c1 q0' q1'
+but is expected to have type
+  ?m.375 ≪≫ₗ ?m.387 = ?m.399
+in the application
+  linearEquivSandwich_target ?m.359 ?m.363 ?m.375 ?m.387 ?m.399
+    (arithmeticCoverModelDeterminant_comp C (arithmeticSerreTarget C L hL) (arithmeticSerreTarget_locallyRankOne C L hL)
+      Q N N' c0 c1 q0 q1 q0' q1')
+RequestProject/SerreLambda/ArithmeticSerreCoverDeterminant.lean:215:4: error: Application type mismatch: The argument
+  arithmeticCoverModelDeterminant_id C (arithmeticSerreTarget C L hL) (arithmeticSerreTarget_locallyRankOne C L hL) Q c0
+    c1
+has type
+  arithmeticCoverModelDeterminant C (arithmeticSerreTarget C L hL) ⋯ Q Q c0 c1 c0 c1 =
+    LinearEquiv.refl (𝓞 K) (LambdaLine c0.lattice c1.lattice)
+but is expected to have type
+  ?m.244 = LinearEquiv.refl ?m.215 ?m.217
+in the application
+  linearEquivSandwich_eq_of_refl ?m.226 ?m.232 ?m.244 ?m.249
+    (arithmeticCoverModelDeterminant_id C (arithmeticSerreTarget C L hL) (arithmeticSerreTarget_locallyRankOne C L hL) Q
+      c0 c1)

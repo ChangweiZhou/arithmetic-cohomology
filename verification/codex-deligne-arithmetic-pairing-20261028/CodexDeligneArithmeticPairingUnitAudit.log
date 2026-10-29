@@ -1,0 +1,31 @@
+Waiting for the focused check slot: mumford-drr
+ArithCoh.Deligne.arithmeticPairingUnitTensorMap {K : Type} [Field K] [NumberField K]
+  (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K) (N : C.X.Modules)
+  (hN : ArithCoh.RelativeCanonical.LocallyRankOne N) :
+  ArithCoh.SerreLambda.arithmeticLambdaLine C
+      (ArithCoh.RelativeCanonical.sheafTensor (SheafOfModules.unit C.X.ringCatSheaf) N)
+      ⋯ ≃ₗ[NumberField.RingOfIntegers K]
+    ArithCoh.SerreLambda.arithmeticLambdaLine C N hN
+'ArithCoh.Deligne.arithmeticPairingUnitTensorMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+ArithCoh.Deligne.arithmeticPairingUnitLeft {K : Type} [Field K] [NumberField K]
+  (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K) (N : C.X.Modules)
+  (hN : ArithCoh.RelativeCanonical.LocallyRankOne N) :
+  ArithCoh.Deligne.arithmeticPairingLine C (SheafOfModules.unit C.X.ringCatSheaf) N ⋯
+      hN ≃ₗ[NumberField.RingOfIntegers K]
+    NumberField.RingOfIntegers K
+'ArithCoh.Deligne.arithmeticPairingUnitLeft' depends on axioms: [propext, Classical.choice, Quot.sound]
+ArithCoh.Deligne.arithmeticPairingUnitLeft_tmul {K : Type} [Field K] [NumberField K]
+  (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K) (N : C.X.Modules)
+  (hN : ArithCoh.RelativeCanonical.LocallyRankOne N)
+  (a :
+    ArithCoh.SerreLambda.arithmeticLambdaLine C
+      (ArithCoh.RelativeCanonical.sheafTensor (SheafOfModules.unit C.X.ringCatSheaf) N) ⋯)
+  (b : Module.Dual (NumberField.RingOfIntegers K) (ArithCoh.SerreLambda.arithmeticLambdaLine C N hN))
+  (u :
+    Module.Dual (NumberField.RingOfIntegers K)
+      (ArithCoh.SerreLambda.arithmeticLambdaLine C (SheafOfModules.unit C.X.ringCatSheaf) ⋯))
+  (v : ArithCoh.SerreLambda.arithmeticLambdaLine C (SheafOfModules.unit C.X.ringCatSheaf) ⋯) :
+  (ArithCoh.Deligne.arithmeticPairingUnitLeft C N hN)
+      (a ⊗ₜ[NumberField.RingOfIntegers K] b ⊗ₜ[NumberField.RingOfIntegers K] (u ⊗ₜ[NumberField.RingOfIntegers K] v)) =
+    b ((ArithCoh.Deligne.arithmeticPairingUnitTensorMap C N hN) a) * u v
+'ArithCoh.Deligne.arithmeticPairingUnitLeft_tmul' depends on axioms: [propext, Classical.choice, Quot.sound]

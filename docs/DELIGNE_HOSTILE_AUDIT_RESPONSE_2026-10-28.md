@@ -8,10 +8,10 @@ an integral bad-reduction theorem. IUT and Muse are outside this response.
 
 | Finding | Verified source/type boundary | Required gate / verdict |
 |---|---|---|
-| S4 derived meaning | `ProjectiveFiniteness/ArithmeticModel.lean::projectiveCurve_OKModel` exports H0/H1 comparisons. `BaseLinear/OKModel.lean::OKGeomModel` is a `FiniteProjectiveModel` with `toC` and two-term `quasiIso` to the actual Čech differential, stronger than two unrelated abstract cohomology isomorphisms. `curve_OKModel` does not use relDimOne. `SheafCohomology/H2Vanishing.lean::H2_subsingleton_of_trivialOn_affine` proves only H² vanishing on trivialized affine opens. | CORRECTED BY BROADER EXISTING-DONOR INVENTORY: `SerreLambda/ArithmeticAmplitude::arithmetic_HR_subsingleton` already proves all-q≥2 original-curve vanishing, and `CommonCechFiniteModel::commonCechModelToFullZ_quasiIso` supplies an actual full-complex quasi-isomorphism. Current owner bytes match accepted October10 receipts; required current269-owner dependency closure is now revalidated (188 fresh affected builds/81 qualified leaves,14 ordinary/type reports). The precise derived RΓ/determinant interpretation and attachment to actual consumer maps still require inspection. The original H0/H1 interface alone is insufficient. See `DELIGNE_DERIVED_DONOR_REUSE_2026-10-28.md`. |
+| S4 derived meaning | `ProjectiveFiniteness/ArithmeticModel.lean::projectiveCurve_OKModel` exports H0/H1 comparisons. `BaseLinear/OKModel.lean::OKGeomModel` is a `FiniteProjectiveModel` with `toC` and two-term `quasiIso` to the actual Čech differential, stronger than two unrelated abstract cohomology isomorphisms. `curve_OKModel` does not use relDimOne. `SheafCohomology/H2Vanishing.lean::H2_subsingleton_of_trivialOn_affine` proves only H² vanishing on trivialized affine opens. | CORRECTED BY BROADER EXISTING-DONOR INVENTORY: `SerreLambda/ArithmeticAmplitude::arithmetic_HR_subsingleton` already proves all-q≥2 original-curve vanishing, and `CommonCechFiniteModel::commonCechModelToFullZ_quasiIso` supplies an actual full-complex quasi-isomorphism. Current owner bytes match accepted October10 receipts; required current269-owner dependency closure is now revalidated (188 fresh affected builds/81 qualified leaves,14 ordinary/type reports). The new explicit localized original map and unique SAME-target derived model comparisons are checked in5b54d4585/77d9cca2e. The separately specified RΓ/determinant consumer and canonical cover/base-change attachment remain separate. The original H0/H1 interface alone is insufficient. See `DELIGNE_DERIVED_DONOR_REUSE_2026-10-28.md`. |
 | Virtual category | `Deligne/DetData.lean::FPModN.hr : HasRank M n`; `VirtualObjects.lean::VObj.gen` uses one n. | CONFIRMED SCOPE: constant-rank finite projectives. Product-ring modules of unequal component ranks are not covered. For the connected arithmetic base use an actual constant-rank producer; do not claim arbitrary disconnected V(Vect). No locally-constant-rank expansion is requested. |
-| Pairing carrier | `DetPairing.lean::pairDet O L M LM` is the determinant cross-effect of four independent CBun objects. | CONFIRMED OPEN: geometric unit identification, tensor-product identification, actual RΓ determinant comparison, and restriction compatibility at the intrinsic pairing interface. Generic algebraic cube naturality does not close these. |
-| Descent | `CanonicalPairing.lean::presBiadd_indep` keeps the same overlap unit t. `PairDivisorN.lean::pairDetDivisorN_remodel` changes perfect models of fixed CBun objects. | CONFIRMED OPEN: nonconstant frame-change square, change-of-cover square and base-change square of the same intrinsic geometric pairing/map. These are separate from moving-section or model independence. |
+| Pairing carrier | `DetPairing.lean::pairDet O L M LM` is the determinant cross-effect of four independent CBun objects. | CONFIRMED for that generic interface. The new `arithmeticPairingLine` fixes literal O and sheafTensor in the actual native lambda carrier; its negative-Cartier and ordinary unit maps now pass the21-report628-owner receipt. Identification with the full normalized intrinsic graded pairing/cube and restriction/base-change compatibility remain open; the generic CBun cube alone does not supply them. |
+| Descent | `CanonicalPairing.lean::presBiadd_indep` keeps the same overlap unit t. `PairDivisorN.lean::pairDetDivisorN_remodel` changes perfect models of fixed CBun objects. | PARTLY SUPERSEDED: the full fixed-CBun16-frame SAME-cube square is checked. Native arithmetic cover determinant composition/identity and transported Serre source/target/anchor squares are freshly checked in the21-report receiver receipt. The normalized intrinsic geometric pairing/cube still needs its actual frame/cover/base-change identification; these separate producers are not inferred from abstract model independence. |
 | Mumford constant 12 | Primary §9.7 constructs Ic², §9.8 factors λ; §9.9 invokes Mumford λ(O)^12 ≅ ⟨ω,ω⟩. | CONFIRMED INDEPENDENT GATE: construct/prove MUM-global without assuming 9.9 or an equivalent endpoint. Ic²/9.8 cannot replace it. The ledger's previously open Mumford row remains open. |
 | Smoothness/integral attachment | Primary9.9 assumes proper smooth family with geometrically connected fibres. `FieldCover.lean::P1Cover.ofField` concerns k[x], not O_K[x]. | CONFIRMED: exact hypotheses must be discharged on each requested smooth generic/complex fibre. Any integral statement actually consumed by paper/glue needs its own original-carrier lattice/trace/descent proof. Optional P1Cover expansion does not erase that gate. DISPUTED SCOPE: standalone bad-reduction arithmetic DRR is not a requested final deliverable. |
 | Dualizing comparison | Published Jorgenson `OmegaAdjKaehler/GlobalIso.lean::omegaAdjKaehlerIso` compares the actual line sheaves on C_sigma. | CHECKED COMPLEX-FIBRE ONLY: integral derived duality, finite-prime lattices, trace normalization and torsion behavior remain separate. No inference through a vertical twist is allowed. |
@@ -46,3 +46,30 @@ above was corrected after locating existing accepted SerreLambda amplitude/
 full-Čech donors. Their required current closure is now revalidated without
 re-proving them (see the exact derived-donor receipt). Independent Mumford and exact geometric/derived consumer
 normalization remain explicit, as do all numbered paper obligations.
+
+### Original unit/tensor and Cartier receiver checked
+
+`ArithmeticPairingCarriers` fixes the LITERAL structure sheaf and tensor
+product in the native arithmetic lambda cross-effect. Its negative-Cartier
+comparison is induced by the actual O(-E) tensor N → N(-E) multiplication
+isomorphism and the existing nonacyclic geometric insertion, retaining full
+integral H1. `ArithmeticLambdaIsoCoherence` proves identity/composition/inverse
+for the actual coefficient-induced lambda transport. `ArithmeticPairingUnit`
+constructs the ordinary unit map and exact evaluation formula; the geometric
+unit square is independently checked in `ArithmeticTensorUnitNaturality`.
+
+The receipt `codex-deligne-arithmetic-pairing-20261028` binds628 source/object
+owners:297 additional affected focused builds, six narrow fresh owners,269
+validated existing groups rechecked,56 unaffected leaves with post-build Lake
+hash checks, and21 fully qualified ordinary/type reports. Six reports directly
+audit the arithmetic cover determinant and source/target/anchor transport
+coherence. One inherited owner needed local coordinate-constructor opacity and
+explicit actual LambdaLine endpoints; all three declaration statements are
+text-identical. Its original failure and exact repair diff are preserved.
+
+These are ordinary native line maps. The full normalized graded pairing/cube,
+intrinsic associativity/symmetry/disjoint-divisor normalization, and actual
+cover/embedding/base-change comparison for that SAME pairing remain open.
+The standalone ordinary unit covariance draft is still unaccepted. The
+independent constant12 Mumford input before9.9 and actual metric comparison
+remain separate. Full Deligne paper formalization — ACTIVE.

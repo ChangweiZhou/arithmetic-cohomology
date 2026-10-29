@@ -1,0 +1,44 @@
+PANIC at _private.Lean.LibrarySuggestions.SymbolFrequency.0.Lean.Environment.unsafeRunMetaM Lean.LibrarySuggestions.SymbolFrequency:75:24: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.(invalid MessageData.lazy, missing context)
+backtrace:
+0   libleanshared.dylib                 0x00000001153f7168 _ZN4leanL15lean_panic_implEPKcmb + 268
+1   libleanshared.dylib                 0x00000001153f763c lean_panic_fn + 40
+2   libleanshared.dylib                 0x0000000111a2ad00 l_Lean_LibrarySuggestions_initFn___lam__2_00___x40_Lean_LibrarySuggestions_SymbolFrequency_277729666____hygCtx___hyg_2____boxed + 36
+3   libleanshared.dylib                 0x0000000115406b18 lean_apply_3 + 412
+4   libleanshared.dylib                 0x00000001118dfbc8 l___private_Init_Data_Array_Basic_0__Array_mapMUnsafe_map___at___00Lean_mkModuleData_spec__0 + 548
+5   libleanshared.dylib                 0x00000001118dfec4 l_Lean_mkModuleData + 140
+6   libleanshared.dylib                 0x00000001118e0608 l_Lean_writeModule + 188
+7   libleanshared.dylib                 0x00000001154030e0 lean_apply_1 + 460
+8   libleanshared.dylib                 0x00000001151694a0 l_Lean_profileitIOUnsafe___redArg___lam__0 + 20
+9   libleanshared.dylib                 0x00000001154030cc lean_apply_1 + 440
+10  libleanshared.dylib                 0x00000001154030cc lean_apply_1 + 440
+11  libleanshared.dylib                 0x00000001152f3a80 lean_profileit + 128
+12  libleanshared.dylib                 0x0000000115169698 l_Lean_profileitIOUnsafe___redArg + 156
+13  libleanshared.dylib                 0x000000010fa94ae4 l_Lean_Elab_runFrontend + 4080
+14  libleanshared.dylib                 0x00000001150c6c70 lean_shell_main + 13344
+15  libleanshared.dylib                 0x000000010dfa13d0 _ZN4lean14run_shell_mainEiPPcRKNS_10object_refE + 356
+16  libleanshared.dylib                 0x000000010dfa1ad0 lean_main + 456
+17  dyld                                0x000000018fdb84e4 start + 6992
+PANIC at _private.Lean.LibrarySuggestions.SymbolFrequency.0.Lean.Environment.unsafeRunMetaM Lean.LibrarySuggestions.SymbolFrequency:75:24: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.(invalid MessageData.lazy, missing context)
+backtrace:
+0   libleanshared.dylib                 0x00000001153f7168 _ZN4leanL15lean_panic_implEPKcmb + 268
+1   libleanshared.dylib                 0x00000001153f763c lean_panic_fn + 40
+2   libleanshared.dylib                 0x0000000111a086c4 l_Lean_LibrarySuggestions_SineQuaNon_initFn___lam__2_00___x40_Lean_LibrarySuggestions_SineQuaNon_1146880649____hygCtx___hyg_2____boxed + 20
+3   libleanshared.dylib                 0x0000000115406b18 lean_apply_3 + 412
+4   libleanshared.dylib                 0x00000001118dfbc8 l___private_Init_Data_Array_Basic_0__Array_mapMUnsafe_map___at___00Lean_mkModuleData_spec__0 + 548
+5   libleanshared.dylib                 0x00000001118dfec4 l_Lean_mkModuleData + 140
+6   libleanshared.dylib                 0x00000001118e0608 l_Lean_writeModule + 188
+7   libleanshared.dylib                 0x00000001154030e0 lean_apply_1 + 460
+8   libleanshared.dylib                 0x00000001151694a0 l_Lean_profileitIOUnsafe___redArg___lam__0 + 20
+9   libleanshared.dylib                 0x00000001154030cc lean_apply_1 + 440
+10  libleanshared.dylib                 0x00000001154030cc lean_apply_1 + 440
+11  libleanshared.dylib                 0x00000001152f3a80 lean_profileit + 128
+12  libleanshared.dylib                 0x0000000115169698 l_Lean_profileitIOUnsafe___redArg + 156
+13  libleanshared.dylib                 0x000000010fa94ae4 l_Lean_Elab_runFrontend + 4080
+14  libleanshared.dylib                 0x00000001150c6c70 lean_shell_main + 13344
+15  libleanshared.dylib                 0x000000010dfa13d0 _ZN4lean14run_shell_mainEiPPcRKNS_10object_refE + 356
+16  libleanshared.dylib                 0x000000010dfa1ad0 lean_main + 456
+17  dyld                                0x000000018fdb84e4 start + 6992

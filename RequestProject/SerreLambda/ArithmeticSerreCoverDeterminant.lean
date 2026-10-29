@@ -20,7 +20,7 @@ namespace ArithCoh.SerreLambda
 variable {K : Type} [Field K] [NumberField K]
   (C : LCIProjectiveFlatRelativeCurve K) (L : C.X.Modules) (hL : LocallyRankOne L)
 
-attribute [local irreducible] commonCechFiniteModel arithmeticSerreTarget
+attribute [local irreducible] commonCechFiniteModel arithmeticSerreTarget integralDeterminantData
 
 local instance : C.X.IsSeparated := arithmeticCurve_isSeparated C.toProjectiveFlatRelativeCurve
 local instance : CompactSpace C.X := arithmeticCurve_compactSpace C.toProjectiveFlatRelativeCurve
@@ -144,7 +144,10 @@ theorem arithmeticSerreLambdaOnCovers_source
   let b1 := integralDeterminantData (𝓞 K) K P.P1
   let c0 := integralDeterminantData (𝓞 K) K Q.P0
   let c1 := integralDeterminantData (𝓞 K) K Q.P1
-  exact linearEquivSandwich_source
+  exact linearEquivSandwich_source (R := 𝓞 K)
+    (A := LambdaLine p0.lattice p1.lattice) (A' := LambdaLine p0'.lattice p1'.lattice)
+    (P := LambdaLine b0.lattice b1.lattice) (Q := LambdaLine c0.lattice c1.lattice)
+    (B := LambdaLine q0.lattice q1.lattice)
     (arithmeticCoverModelDeterminant C L hL M M' p0 p1 p0' p1')
     (arithmeticCoverModelDeterminant C L hL M' P p0' p1' b0 b1)
     (arithmeticCoverModelDeterminant C L hL M P p0 p1 b0 b1)
@@ -179,7 +182,10 @@ theorem arithmeticSerreLambdaOnCovers_target
   let b1 := integralDeterminantData (𝓞 K) K P.P1
   let c0 := integralDeterminantData (𝓞 K) K Q.P0
   let c1 := integralDeterminantData (𝓞 K) K Q.P1
-  exact linearEquivSandwich_target
+  exact linearEquivSandwich_target (R := 𝓞 K)
+    (A := LambdaLine p0.lattice p1.lattice) (P := LambdaLine b0.lattice b1.lattice)
+    (Q := LambdaLine c0.lattice c1.lattice) (B := LambdaLine q0.lattice q1.lattice)
+    (B' := LambdaLine q0'.lattice q1'.lattice)
     (arithmeticCoverModelDeterminant C L hL M P p0 p1 b0 b1)
     (SERRE_lambda_chosen C L hL)
     (arithmeticCoverModelDeterminant C (arithmeticSerreTarget C L hL)
@@ -207,7 +213,9 @@ theorem arithmeticSerreLambdaOnCovers_anchor :
   let b1 := integralDeterminantData (𝓞 K) K P.P1
   let c0 := integralDeterminantData (𝓞 K) K Q.P0
   let c1 := integralDeterminantData (𝓞 K) K Q.P1
-  exact linearEquivSandwich_eq_of_refl (SERRE_lambda_chosen C L hL)
+  exact linearEquivSandwich_eq_of_refl (R := 𝓞 K)
+    (A := LambdaLine b0.lattice b1.lattice) (B := LambdaLine c0.lattice c1.lattice)
+    (SERRE_lambda_chosen C L hL)
     (arithmeticCoverModelDeterminant C L hL P P b0 b1 b0 b1)
     (arithmeticCoverModelDeterminant C (arithmeticSerreTarget C L hL)
       (arithmeticSerreTarget_locallyRankOne C L hL) Q Q c0 c1 c0 c1)

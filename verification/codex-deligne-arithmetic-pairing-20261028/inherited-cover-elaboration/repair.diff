@@ -1,0 +1,22 @@
+--- RequestProject/SerreLambda/ArithmeticSerreCoverDeterminant.lean.before
++++ RequestProject/SerreLambda/ArithmeticSerreCoverDeterminant.lean
+@@ -23 +23 @@
+-attribute [local irreducible] commonCechFiniteModel arithmeticSerreTarget
++attribute [local irreducible] commonCechFiniteModel arithmeticSerreTarget integralDeterminantData
+@@ -147 +147,4 @@
+-  exact linearEquivSandwich_source
++  exact linearEquivSandwich_source (R := 𝓞 K)
++    (A := LambdaLine p0.lattice p1.lattice) (A' := LambdaLine p0'.lattice p1'.lattice)
++    (P := LambdaLine b0.lattice b1.lattice) (Q := LambdaLine c0.lattice c1.lattice)
++    (B := LambdaLine q0.lattice q1.lattice)
+@@ -182 +185,4 @@
+-  exact linearEquivSandwich_target
++  exact linearEquivSandwich_target (R := 𝓞 K)
++    (A := LambdaLine p0.lattice p1.lattice) (P := LambdaLine b0.lattice b1.lattice)
++    (Q := LambdaLine c0.lattice c1.lattice) (B := LambdaLine q0.lattice q1.lattice)
++    (B' := LambdaLine q0'.lattice q1'.lattice)
+@@ -210 +216,3 @@
+-  exact linearEquivSandwich_eq_of_refl (SERRE_lambda_chosen C L hL)
++  exact linearEquivSandwich_eq_of_refl (R := 𝓞 K)
++    (A := LambdaLine b0.lattice b1.lattice) (B := LambdaLine c0.lattice c1.lattice)
++    (SERRE_lambda_chosen C L hL)

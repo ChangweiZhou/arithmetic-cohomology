@@ -1,0 +1,8 @@
+import RequestProject.Deligne.ArithmeticPairingUnit
+
+#check ArithCoh.Deligne.arithmeticPairingUnitTensorMap
+#print axioms ArithCoh.Deligne.arithmeticPairingUnitTensorMap
+#check ArithCoh.Deligne.arithmeticPairingUnitLeft
+#print axioms ArithCoh.Deligne.arithmeticPairingUnitLeft
+#check ArithCoh.Deligne.arithmeticPairingUnitLeft_tmul
+#print axioms ArithCoh.Deligne.arithmeticPairingUnitLeft_tmul

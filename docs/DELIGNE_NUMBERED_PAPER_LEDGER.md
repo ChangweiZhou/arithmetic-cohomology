@@ -205,3 +205,30 @@ source/object closure is in `codex-deligne-tensor-unit-naturality-20261028`.
 No unit compatibility is assumed. The lambda/unit covariance draft remains
 unaccepted, and full graded pairing normalization/descent is not inferred.
 Full Deligne paper formalization remains ACTIVE.
+
+### Original unit/tensor and Cartier receiver checked
+
+`ArithmeticPairingCarriers` fixes the LITERAL structure sheaf and tensor
+product in the native arithmetic lambda cross-effect. Its negative-Cartier
+comparison is induced by the actual O(-E) tensor N → N(-E) multiplication
+isomorphism and the existing nonacyclic geometric insertion, retaining full
+integral H1. `ArithmeticLambdaIsoCoherence` proves identity/composition/inverse
+for the actual coefficient-induced lambda transport. `ArithmeticPairingUnit`
+constructs the ordinary unit map and exact evaluation formula; the geometric
+unit square is independently checked in `ArithmeticTensorUnitNaturality`.
+
+The receipt `codex-deligne-arithmetic-pairing-20261028` binds628 source/object
+owners:297 additional affected focused builds, six narrow fresh owners,269
+validated existing groups rechecked,56 unaffected leaves with post-build Lake
+hash checks, and21 fully qualified ordinary/type reports. Six reports directly
+audit the arithmetic cover determinant and source/target/anchor transport
+coherence. One inherited owner needed local coordinate-constructor opacity and
+explicit actual LambdaLine endpoints; all three declaration statements are
+text-identical. Its original failure and exact repair diff are preserved.
+
+These are ordinary native line maps. The full normalized graded pairing/cube,
+intrinsic associativity/symmetry/disjoint-divisor normalization, and actual
+cover/embedding/base-change comparison for that SAME pairing remain open.
+The standalone ordinary unit covariance draft is still unaccepted. The
+independent constant12 Mumford input before9.9 and actual metric comparison
+remain separate. Full Deligne paper formalization — ACTIVE.

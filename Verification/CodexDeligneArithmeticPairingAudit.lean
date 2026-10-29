@@ -1,0 +1,35 @@
+import RequestProject.Deligne.ArithmeticLambdaIsoCoherence
+import RequestProject.SerreLambda.ArithmeticFullComparison
+
+#check ArithCoh.Deligne.arithmeticPairingLine
+#print axioms ArithCoh.Deligne.arithmeticPairingLine
+#check ArithCoh.Deligne.arithmeticNegativePairingToInsertion
+#print axioms ArithCoh.Deligne.arithmeticNegativePairingToInsertion
+#check ArithCoh.Deligne.arithmeticPairingNegativeDivisor
+#print axioms ArithCoh.Deligne.arithmeticPairingNegativeDivisor
+#check ArithCoh.Deligne.arithmeticLambdaIsoMap_refl
+#print axioms ArithCoh.Deligne.arithmeticLambdaIsoMap_refl
+#check ArithCoh.Deligne.arithmeticLambdaIsoMap_trans
+#print axioms ArithCoh.Deligne.arithmeticLambdaIsoMap_trans
+#check ArithCoh.Deligne.arithmeticLambdaIsoMap_inverse
+#print axioms ArithCoh.Deligne.arithmeticLambdaIsoMap_inverse
+#check ArithCoh.SerreLambda.arithmeticLambdaIsoMap
+#print axioms ArithCoh.SerreLambda.arithmeticLambdaIsoMap
+#check ArithCoh.DRR.Divisor.arithmeticNegativeInsertionCrossEffect
+#print axioms ArithCoh.DRR.Divisor.arithmeticNegativeInsertionCrossEffect
+#check ArithCoh.SerreLambda.commonCechModelToFullZ_quasiIso
+#print axioms ArithCoh.SerreLambda.commonCechModelToFullZ_quasiIso
+#check ArithCoh.SerreLambda.exists_S4_fullCech_quasiIso_zigzag
+#print axioms ArithCoh.SerreLambda.exists_S4_fullCech_quasiIso_zigzag
+#check ArithCoh.SerreLambda.arithmeticCoverModelDeterminant
+#print axioms ArithCoh.SerreLambda.arithmeticCoverModelDeterminant
+#check ArithCoh.SerreLambda.arithmeticCoverModelDeterminant_comp
+#print axioms ArithCoh.SerreLambda.arithmeticCoverModelDeterminant_comp
+#check ArithCoh.SerreLambda.arithmeticCoverModelDeterminant_id
+#print axioms ArithCoh.SerreLambda.arithmeticCoverModelDeterminant_id
+#check ArithCoh.SerreLambda.arithmeticSerreLambdaOnCovers_source
+#print axioms ArithCoh.SerreLambda.arithmeticSerreLambdaOnCovers_source
+#check ArithCoh.SerreLambda.arithmeticSerreLambdaOnCovers_target
+#print axioms ArithCoh.SerreLambda.arithmeticSerreLambdaOnCovers_target
+#check ArithCoh.SerreLambda.arithmeticSerreLambdaOnCovers_anchor
+#print axioms ArithCoh.SerreLambda.arithmeticSerreLambdaOnCovers_anchor
