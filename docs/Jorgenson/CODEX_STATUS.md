@@ -3,6 +3,17 @@
 Updated 2026-10-29. Assignment: `CODEX_ASSIGNMENT.md`. Root Lean additions are under
 `RequestProject/Jorgenson/Degeneration/`; separately owned checked cross-branch inputs are integrated unchanged.
 
+## Latest checked shared input: SAME Cartier differential/analytic derivative
+
+Unchanged Faltings `ActualCartierDifferentialPointCoordinate.lean` integrated: literal original
+dt point-coordinate in the accepted SAME-global-e/J formula equals the analytic derivative of the
+SAME actual arithmetic ambient lift in the genuine principal chart. All 389 accepted predecessor
+sources and 1,331 artifacts matched exactly. One upstream producer-checked owner/artifacts reused;
+independent root import audit passed two ordinary axiom reports and printed both actual types.
+No shared-owner overlay, Green reconstruction or new metric/isometry/derivative premise. Canonical
+tensor metric attachment, native complex determinant and intrinsic Faltings–RR remain open.
+Receipt: `verification/jorgenson-faltings-cartier-derivative-integration-20261029/receipt.json`.
+
 ## Latest checked model input: separated derivative and actual cutoff-error Gaussian squares
 
 Two independent audits PASS: six fresh owners in total, 12 plus seven ordinary axiom reports,
