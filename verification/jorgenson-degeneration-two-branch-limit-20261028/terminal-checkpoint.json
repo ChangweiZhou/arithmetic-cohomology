@@ -1,0 +1,54 @@
+[
+  {
+    "name": "build-PlumbingTwoBranchMetricLimit",
+    "argv": [
+      "python3",
+      "/private/tmp/arithmetic-cohomology-lean-serial.py",
+      "--owner",
+      "jorgenson-audit",
+      "--cwd",
+      "/Users/pencilbard/.codex/worktrees/jorgenson-analytic-assist/arithmetic_cohomology",
+      "--",
+      "python3",
+      "/private/tmp/jorgenson-lean-command-timeout.py",
+      "180",
+      "lake",
+      "env",
+      "lean",
+      "-j1",
+      "-o",
+      ".lake/build/lib/lean/RequestProject/Jorgenson/Degeneration/PlumbingTwoBranchMetricLimit.olean",
+      "RequestProject/Jorgenson/Degeneration/PlumbingTwoBranchMetricLimit.lean"
+    ],
+    "exit_code": 0,
+    "started_at_utc": "2026-10-29T01:41:17.797555+00:00",
+    "completed_at_utc": "2026-10-29T01:41:30.320288+00:00",
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "name": "audit",
+    "argv": [
+      "python3",
+      "/private/tmp/arithmetic-cohomology-lean-serial.py",
+      "--owner",
+      "jorgenson-audit",
+      "--cwd",
+      "/Users/pencilbard/.codex/worktrees/jorgenson-analytic-assist/arithmetic_cohomology",
+      "--",
+      "python3",
+      "/private/tmp/jorgenson-lean-command-timeout.py",
+      "180",
+      "lake",
+      "env",
+      "lean",
+      "-j1",
+      "Verification/JorgensonDegenerationTwoBranchLimitAudit.lean"
+    ],
+    "exit_code": 0,
+    "started_at_utc": "2026-10-29T01:41:30.321199+00:00",
+    "completed_at_utc": "2026-10-29T01:41:43.383747+00:00",
+    "log_sha256": "d58b614e9448ed804b0b9c565d80754d7e30007c449da2c693f8df8a43a0d09d",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+]

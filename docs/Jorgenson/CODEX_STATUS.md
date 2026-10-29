@@ -1269,3 +1269,19 @@ attachment and opposite-branch identification remain open. Previously proved
 fixed exterior coefficients combine with this actual neck-chart convergence;
 no compact kernel, relative heat trace, full Fay marking or degeneration
 inhabitant is claimed.
+
+## Both original branches and uniform actual neck membership (2026-10-28)
+
+`graftedMetric_second_spatial_uniform` proves the all-order compact-uniform
+limit of the SAME original global metric in the second coordinate. Its
+coefficient is the first neck weight composed with the actual neckSwap,
+multiplied by its actual squared derivative Jacobian. The tensor identity is
+proved on neighborhoods before taking spatial derivatives. The limit uses
+the original second background chart weight and its existing smoothness.
+`compact_eventually_neck` proves every fixed compact subset of a punctured
+unit disk lies uniformly in the actual varying neck for sufficiently small
+plumbing parameter. Both branch limits now refer to actual geometric domains.
+
+Receipt: `verification/jorgenson-degeneration-two-branch-limit-20261028/receipt.json`.
+The global area comparison and global limit-space/metric attachment remain
+open, as do full Fay marking, kernel/relative trace and all-genus endpoints.

@@ -1,0 +1,10 @@
+import RequestProject.Jorgenson.Degeneration.PlumbingTwoBranchMetricLimit
+import RequestProject.Jorgenson.Degeneration.PlumbingGraftedMetric
+
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.neckDensity_second_spatial
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.neckDensity_second_spatial_uniform
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.compact_eventually_neck
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedMetric_second_spatial_uniform
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedMetric_exterior_weight
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedMetric_neck_weight
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedCoreLength_exact
