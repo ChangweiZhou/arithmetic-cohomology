@@ -162,3 +162,17 @@ attachment, with SAME signed Jacobian comparison; then the short diagonal
 coefficient-content proof of actual residue/trace-dual norm. The unfinished
 quotient source is absent from this publication closure. No trace-dual or
 metric conclusion is claimed by the chart presentation alone.
+
+
+## Original horizontal quotient presentation
+
+`actualHorizontalLCIQuotientPresentation` gives a native zero-generator
+presentation of the ORIGINAL horizontal section quotient over its ORIGINAL
+ambient section ring, by exactly dimension(C) relations: original equations
+and SAME Cartier lift. Surjectivity/kernel/length are actual producers.
+One new source,177 pins,3configs, BOTH4 standard-only joint importing reports;
+selected source gate passed: residue-quotient-presentation/receipt.json.
+Normal-first order is explicit. Native O_K composition, square indexing,
+actual B_s attachment and SAME signed J matching remain next; the composition
+draft is excluded from this publication closure. No trace-dual/norm/metric
+conclusion follows from the quotient presentation alone.
