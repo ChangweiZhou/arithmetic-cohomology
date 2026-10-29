@@ -1,0 +1,25 @@
+import RequestProject.Jorgenson.Degeneration.SpinRadialKernelPatchTime
+import RequestProject.Jorgenson.Degeneration.SpinRadialGlobalKernel
+import RequestProject.Jorgenson.Degeneration.PlumbingGraftedMetric
+
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialKernelPatchCount
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialKernelPatchStep
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialKernelPatchCount_pos
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialKernelPatchCount_real_pos
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialKernelPatchStep_pos
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialKernelPatchStep_lt
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialKernelPatchStep_total
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.spinRadialLocalHeatSchur
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.spinRadialLocalHeatSchur_operator
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialSchurPositivePower
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialSchurPositivePower_mode_operator
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.spinRadialGlobalHeatSchur
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.spinRadialGlobalHeatSchur_operator
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.spinRadialGlobalKernel
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialModeHeat_global_kernel
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.spinRadialGlobalKernel_measurable
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.spinRadialGlobalKernel_row_integrable
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.spinRadialGlobalKernel_column_integrable
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedMetric_exterior_weight
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedMetric_neck_weight
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedCoreLength_exact
