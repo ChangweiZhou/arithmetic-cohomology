@@ -328,3 +328,12 @@ actualHorizontalResidueCoordinates_transition gives EVERY actual omegaAdj(E) sec
 Both6 ordinary recursive importing reports standard-only;197 exact source pins;3configs separately bound per environment;one new source;silent independent default-limit builds. Receipt: docs/Faltings/Takeover20261028/residue-frame-coefficient-covariance/receipt.json.
 
 Next: source-bound checked donor normal/PN generator normalization and actual E-pullback coordinate transition,TRUE conormal equation-matrix comparison. Exact coefficient/J overlap,global native H0/trace-dual descent,finite norm/product,actual Archimedean same-map pairing,intrinsic metric and final original arithmetic-surface FRR remain OPEN.
+
+
+## ORIGINAL normal frame has EXACT inverse-determinant coordinates — 2026-10-29
+
+FrameTransport.actualResidueNormalCoordinates_transition proves the ORIGINAL restriction-iso normal frame has EXACT inverse-determinant chart cocycle,including PRODUCED unit normalization. Narrow source-bound reuse of checked Mumford b461 generic generator bodies against existing Faltings Core owners;all generic calculations PRIVATE,no shared owner overlays or broad ExtAtlas import. Structural differences and donor pins recorded in receipt; no cross-branch artifact identity claimed.
+
+Both6 ordinary recursive reports standard-only;198 exact source pins;3configs separately bound per environment;one new source;silent independent default-limit builds. Receipt: docs/Faltings/Takeover20261028/residue-normal-frame-covariance/receipt.json.
+
+Next: remaining checked donor actual PN/E-pullback generator normalization and TRUE normal-equation/conormal matrix comparison;exact coefficient/J overlap and global residueH0/trace-dual descent. Minimal finite norm/product,actual Archimedean same-map pairing,intrinsic metric and original final arithmetic-surface FRR remain OPEN.

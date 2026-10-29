@@ -1,0 +1,31 @@
+'ArithCoh.Faltings.RiemannRochConstruction.FrameTransport.actualResidueNormalCoordinates_transition' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueCoordinates_Cartier' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueJacobian_Cartier' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueH0Image_local_traceDual' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.RelativeCanonical.arithmeticNormalDeterminant_locallyRankOne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalRationalResidueJacobian_ne_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ArithCoh.Faltings.RiemannRochConstruction.FrameTransport.actualResidueNormalCoordinates_transition {K : Type} [Field K]
+  [NumberField K] (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K)
+  (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f)
+  (i j : ArithCoh.Faltings.RiemannRochConstruction.actualResidueFrameIndex C) (W : C.X.Opens)
+  (hi : W ≤ ArithCoh.Faltings.RiemannRochConstruction.actualResidueFrameOpen C E i)
+  (hj : W ≤ ArithCoh.Faltings.RiemannRochConstruction.actualResidueFrameOpen C E j) :
+  ArithCoh.RelativeCanonical.lineTransition
+      (ArithCoh.Faltings.RiemannRochConstruction.actualResidueNormalCoordinates C E i)
+      (ArithCoh.Faltings.RiemannRochConstruction.actualResidueNormalCoordinates C E j) W hi hj =
+    (ArithCoh.Geom.resO ⋯)
+      ((ArithCoh.RelativeCanonical.normalDeterminantCocycle (ArithCoh.RelativeCanonical.conormalCover C)
+            (ArithCoh.RelativeCanonical.conormalCoordinates C)).transition
+        i.1 j.1)
