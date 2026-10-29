@@ -472,3 +472,12 @@ Actual native unit/residue H0 K-base-change equivalences are produced with exact
 Both8 ordinary recursive importing reports standard-only;215 exact source pins;all214 unchanged dependencies match tracked HEAD;3configs separately bound;independent default-limit compiler outputs silent (wrapper queues separately recorded). Receipt: docs/Faltings/Takeover20261028/residue-native-det-coordinates/receipt.json.
 
 Next: Globalize local trace-product on SAME native determinant coordinates;finite norm. Actual SAME-map Archimedean comparison and intrinsic metric remain OPEN.
+
+
+## GLOBAL actual original residue trace determinant product — 2026-10-29
+
+actualHorizontalResidueH0Image_globalTraceProduct proves span_R0{actual trace-coordinate determinant} times determinant ideals of SAME original global horizontal order and LITERAL native residue H0 image equals ONE. Actual original local/global order comparison is produced;all arithmetic maximal localizations use the checked actual local trace-dual. No pairing,duality or scalar premise.
+
+Both4 ordinary recursive importing reports standard-only;216 exact source pins;all215 unchanged dependencies match tracked HEAD;3configs separately bound;independent default-limit compiler outputs silent (wrapper queues separately recorded). Receipt: docs/Faltings/Takeover20261028/residue-global-trace-product/receipt.json.
+
+Next: Native DB/DW/c-prime specialization and exact finite norm product;SAME-map Archimedean residue/intrinsic metric remain OPEN.
