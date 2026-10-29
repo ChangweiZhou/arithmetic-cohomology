@@ -1850,3 +1850,12 @@ Independent audit `verification/jorgenson-degeneration-cylinder-radial-gaussian-
 The actual ALL-angular-mode original cylinder kernel now has radial off-diagonal Gaussian decay on every fixed radial window. Gaussian/inverse-square-frequency interpolation produces a summable actual inverse-three-halves half-mode majorant; summation retains `exp(-(r-s)^2/(16*t))`. The coefficient is explicitly `abs(length)^(3/2) * C(window,t)`, with C independent of length. The SAME original metric-weighted physical kernel has exactly the additional normalization `1/(2*pi)`.
 
 This is NOT a full intrinsic hyperbolic-distance estimate or a uniform estimate at moving collar ends. Concrete translated fixed-size cutoffs and position-independent estimates are being proved next, followed by derivative/gluing consumers. Actual compact plumbing spin attachment, parametrix/relative traces, cusps, full Fay marking and full paper endpoints remain OPEN.
+
+
+### 2026-10-29: original moving-collar full spin Gaussian estimate
+
+Independent audit `verification/jorgenson-degeneration-cylinder-moving-gaussian-bound-20261029/receipt.json`: 6 fresh modules, 35 ordinary standard-only axiom reports, default limits/no PANIC; all prior exact source/config receipts revalidated.
+
+Actual translated fixed-size smooth compact cutoffs now have produced plateau/support/reality/norm and centre-independent derivative bounds. Native original-domain Caccioppoli and heat point/Riesz estimates cover every actual half-mode; the literal hyperbolic warp comparison controls moving radial centres. Summing actual original mode kernels gives the SAME full-cylinder heat bound `C(W,t)*exp(-(r-s)^2/(16*t))`, where C is independent of length AND radial position whenever both ACTUAL warp factors are bounded by W. The SAME physical metric-mass kernel has exactly the additional `1/(2*pi)` factor. Radially separated supports retain the corresponding Gaussian gap.
+
+This CLOSES the fixed-window restriction of da8168979 for bounded-warp moving collars. It does NOT prove a full intrinsic hyperbolic-distance estimate, derivative/commutator bounds, compact plumbing spin attachment, surface parametrix/relative traces, cusps, full Fay marking/all-genus assembly or full paper endpoints. Actual separated-strip square integrals and explicit small-time constant growth are being checked next.
