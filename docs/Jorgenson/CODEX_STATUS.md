@@ -1716,3 +1716,19 @@ The operator derivative is proved from literal L¹ dominated profile difference
 quotients; uniqueness follows from original nonnegative Laplace energy. This
 closes the free Gaussian/operator attachment, not D3's spin bounded-potential
 kernels or uniform hyperbolic/cylinder bounds. D4–D6 and marked Fay remain open.
+
+### 2026-10-29 — actual spin residual and convergent local Volterra kernel
+
+All 24 fresh default-limit builds (seven new modules and 17 unchanged shared
+Volterra donors) and 41 ordinary axiom reports pass in
+`verification/jorgenson-degeneration-radial-spin-volterra-20261029/receipt.json`.
+For the SAME original separated spin potential, the literal residual V(x)K0 has
+produced row/column/pointwise bounds and an explicit positive convergence interval.
+Actual residual and correction series converge absolutely, satisfy their Volterra
+identities, and produce a literal corrected L² kernel operator with strong initial
+value and O(sqrt(t)) operator error. The residual operator equals the actual
+potential multiplier composed with the Gaussian; the parametrix equation is
+attached to the SAME original unbounded spin Laplacian. The corrected evolution's
+original spin heat equation/identification, positivity/sharp Gaussian bounds and
+length-uniform degeneration estimates remain OPEN. These are fixed-parameter
+local bounds, not D3 completion.
