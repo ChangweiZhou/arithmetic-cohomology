@@ -495,3 +495,25 @@ reference-basis determinant transport and actual norm/cube descent are next
 receivers. No metric/isometry or complete canonical pairing/Mumford endpoint
 is inferred. Full Deligne paper remains ACTIVE, with independent Mumford12,
 higher-rank perfect models and SAME-map absolute normalization still open.
+
+## Actual arithmetic-height-one Cartier norm square — checked 2026-10-29
+
+`ArithmeticCartierLocalNorm` (Deligne6.1/7.4) now uses the ORIGINAL arithmetic
+LCI surface, actual finite-flat Cartier algebra and localized actual sections.
+Geometry produces the algebra basis and both line frames. The intrinsic SAME
+section multiplication yields a WHOLE norm-square equivalence independent of
+EVERY auxiliary basis/frame, with exact determinant-generator coefficient1.
+The native supported H0-to-local-sections map and pure tensor formulas are
+checked. Existing LocalFiniteNormSquare and original Cartier finite/projective
+Core producers are freshly reused; duplicate draft helpers were removed.
+
+Receipt `verification/codex-deligne-arithmetic-local-norm-20261029` binds
+33 standard-only ordinary/type reports and295 exact source owners (7fresh,
+288retained). New proofs use defaults; inherited donor options unchanged.
+This supersedes source-candidate status ONLY for the exact audited exports.
+
+Next required arrow is SAME generic-map compatibility/global lattice descent.
+The local square alone does not prove global pairing/cube descent or isometry.
+Higher-rank perfect derived determinant attachment, independent Mumford12 and
+SAME canonical-map absolute normalization remain open. FULL Deligne paper
+formalization remains ACTIVE, with exact smooth-family hypotheses preserved.
