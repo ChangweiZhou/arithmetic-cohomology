@@ -665,3 +665,12 @@ actualHorizontalResiduePointTensorIso and _section prove the literal sheaf-level
 225exact source/config pins;independent selected producer/importing audits in exact-current source fixture and publication;both4standard-only ordinary reports including0LITERAL original-type certificates. New source default limits;historical input scoped options retained explicitly. Receipt:docs/Faltings/Takeover20261028/residue-point-tensor/receipt.json.
 
 Next:Consume SAME raw native section as raw omegaAdj tensor actual inverse-Cartier generator,then SAME e and geometric metric/native determinant comparison.
+
+
+## Literal native residue raw frame attached to actual omegaAdj/Cartier factors —2026-10-29
+
+actualHorizontalResidueCoordinates_symm_one_tensor and actualHorizontalResidueRestrictionRawGenerator_tensor prove genuine equality of original sheaf sections,not a scalar/frame normalization premise. This consumes the actual original tensor coordinates and raw normal/PN generator,immediately feeding SAME-e and Cartier inverse point-metric comparison.
+
+227exact source/config pins;independent selected producer/importing audits in exact-current source fixture and publication;both4standard-only ordinary reports including0LITERAL original-type certificates. New source default limits;historical input scoped options retained explicitly. Receipt:docs/Faltings/Takeover20261028/residue-point-tensor-raw/receipt.json.
+
+Next:Compose literal native E-restriction with point adjunction and actual tensor arrow;then SAME global-e J formula and actual Cartier inverse pairing.
