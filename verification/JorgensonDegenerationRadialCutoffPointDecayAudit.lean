@@ -1,0 +1,58 @@
+import RequestProject.Jorgenson.Degeneration.SpinRadialBoundedMultiplier
+import RequestProject.Jorgenson.Degeneration.SpinRadialCutoffGraph
+import RequestProject.Jorgenson.Degeneration.SpinRadialMultiplierPairing
+import RequestProject.Jorgenson.Degeneration.SpinRadialCutoffEnergy
+import RequestProject.Jorgenson.Degeneration.SpinRadialAngularFormLocalization
+import RequestProject.Jorgenson.Degeneration.SpinRadialMultiplierLocalization
+import RequestProject.Jorgenson.Degeneration.SpinRadialCutoffCoercivity
+import RequestProject.Jorgenson.Degeneration.SpinRadialCutoffHeatMass
+import RequestProject.Jorgenson.Degeneration.SpinRadialCutoffHeatSuppression
+import RequestProject.Jorgenson.Degeneration.SpinRadialCutoffPointEnergy
+import RequestProject.Jorgenson.Degeneration.SpinRadialCutoffPointSuppression
+import RequestProject.Jorgenson.Degeneration.PlumbingGraftedMetric
+
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialBounded_mul_memLp
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialBoundedMulLinear
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialBoundedMulLinear_ae
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialBoundedMulLinear_norm
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialBoundedMultiplier
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialBoundedMultiplier_ae
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialBoundedMultiplier_norm
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialBoundedMultiplier_opNorm_le
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialBoundedMultiplier_mul
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialTestProduct
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialBoundedMultiplier_onTest
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.testFactor_radialTestProduct
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialCutoffGraphMap
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialCutoffGraphMap_test
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialCutoffGraphMap_mem
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.closedFactor_cutoff_domain_action
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialBoundedMultiplier_comm
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialBoundedMultiplier_pair
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialBoundedMultiplier_real_pair
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialBoundedMultiplier_real_selfAdjoint
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.closedRadialLaplacian_cutoff_energy
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialAngularMass_le_factor_energy
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.closedRadialLaplacian_cutoff_angular_mass
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.closedRadialLaplacian_cutoff_angular_mass_norm
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialBoundedMultiplier_norm_sq_integral
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialBoundedMultiplier_norm_sq_on_support
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialBoundedMultiplier_output_norm_sq_on_support
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialBoundedMultiplier_norm_sq_local_le
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialQuadratic_absorption
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.closedRadialLaplacian_cutoff_coercivity
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.closedRadialLaplacian_cutoff_norm_sq_le
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialTestDeriv_zero_outside
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialModeHeat_cutoff_derivative_error
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialCutoffHeatConstant
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialCutoffHeatConstant_nonneg
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialModeHeat_cutoff_mass_strong
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.closedFactor_free_energy_le
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialModeHeat_cutoff_point_form
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialModeHeat_cutoff_point_action
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialCutoffPointConstant
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialCutoffPointConstant_nonneg
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialModeHeat_cutoff_point_strong
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedMetric_exterior_weight
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedMetric_neck_weight
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedCoreLength_exact
