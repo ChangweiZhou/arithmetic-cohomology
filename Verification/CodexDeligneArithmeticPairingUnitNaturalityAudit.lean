@@ -1,0 +1,10 @@
+import RequestProject.Deligne.ArithmeticPairingUnitNaturality
+
+#check ArithCoh.Deligne.arithmeticPairingUnitTensorMap_naturality
+#print axioms ArithCoh.Deligne.arithmeticPairingUnitTensorMap_naturality
+#check ArithCoh.Deligne.arithmeticPairingUnitTensorMap_natural_apply
+#print axioms ArithCoh.Deligne.arithmeticPairingUnitTensorMap_natural_apply
+#check ArithCoh.Deligne.arithmeticPairingUnitChangeMap
+#print axioms ArithCoh.Deligne.arithmeticPairingUnitChangeMap
+#check ArithCoh.Deligne.arithmeticPairingUnitLeft_naturality
+#print axioms ArithCoh.Deligne.arithmeticPairingUnitLeft_naturality

@@ -296,3 +296,23 @@ Actual declarations, kernel checks and limits are unchanged by that index
 exclusion. The final ordinary unit cancellation remains an unaccepted local
 draft, and full graded pairing/cube/descent/Mumford/metrics remain open.
 Full Deligne paper — ACTIVE.
+
+### Checked full ordinary unit covariance (2026-10-29)
+
+`ArithmeticPairingUnitNaturality.arithmeticPairingUnitLeft_naturality`
+now proves equality of the two FULL ordinary native unit maps under the
+actual coefficient sheaf isomorphism, with the produced tensor-unit lambda
+square and contragredient inverse-lambda transport. No compatibility or unit
+trivialization endpoint is supplied as a premise. A private abstract canonical
+evaluation calculation is instantiated with the five actual determinant
+carriers before matching the native goal. Four ordinary exported-type/axiom
+reports are clean, with627 bound source/object owners: one fresh default-limit
+owner, the published8463b9640 square and625 rechecked b461 owners. The accepted
+producer/audit are panic-free; the documented optional premise-index exclusion
+adds only the new theorem basename and changes no kernel checks or limits.
+
+The ordinary unit covariance gate is CLOSED. Full graded pairing/cube,
+intrinsic symmetry/associativity/disjoint-divisor normalization and geometric
+descent, higher-rank cohomology finiteness/perfect determinant attachment,
+independent constant12 Mumford and same-map metrics remain OPEN. Full Deligne
+paper formalization — ACTIVE.
