@@ -1,0 +1,136 @@
+'ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueComplexFactorSheafIso' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueComplexNativeSheafIso' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueComplexNativeSheafIso_gamma' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueComplexTensorSheafIso' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueComplexTensorSheafIso_native_triangle' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueComplexTensorPointIso' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueComplexTensorPointIso_native_triangle' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueComplexFactorSheafIso : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K) →
+        (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f) →
+          [inst_2 : AlgebraicGeometry.IsIntegral E.D] →
+            (σ : K →+* ℂ) →
+              (i : ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueSupportIndex C E σ) →
+                (F : C.X.Modules) →
+                  (AlgebraicGeometry.Scheme.Modules.pullback
+                          ↑(ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueSupportPoint C E σ i)).obj
+                      (ArithCoh.Archimedean.complexLine C.toProjectiveFlatRelativeCurve σ F) ≅
+                    (AlgebraicGeometry.Scheme.Modules.pullback
+                          (CategoryTheory.CategoryStruct.comp
+                            (ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueDivisorPoint C E σ i)
+                            E.ι)).obj
+                      F
+@ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueComplexNativeSheafIso : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K) →
+        (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f) →
+          [inst_2 : AlgebraicGeometry.IsIntegral E.D] →
+            (σ : K →+* ℂ) →
+              (i : ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueSupportIndex C E σ) →
+                (AlgebraicGeometry.Scheme.Modules.pullback
+                        ↑(ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueSupportPoint C E σ i)).obj
+                    (ArithCoh.Archimedean.complexLine C.toProjectiveFlatRelativeCurve σ
+                      (ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueLine C E)) ≅
+                  (AlgebraicGeometry.Scheme.Modules.pullback
+                        (ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueDivisorPoint C E σ i)).obj
+                    (ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueRestriction C E)
+@ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueComplexNativeSheafIso_gamma : ∀ {K : Type}
+  [inst : Field K] [inst_1 : NumberField K] (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K)
+  (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f) [inst_2 : AlgebraicGeometry.IsIntegral E.D] (σ : K →+* ℂ)
+  (i : ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueSupportIndex C E σ),
+  AlgebraicGeometry.moduleSpecΓFunctor.mapIso
+      (ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueComplexNativeSheafIso C E σ i) =
+    ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueComplexPointFibreIso C E σ i
+@ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueComplexTensorSheafIso : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K) →
+        (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f) →
+          [inst_2 : AlgebraicGeometry.IsIntegral E.D] →
+            (σ : K →+* ℂ) →
+              (i : ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueSupportIndex C E σ) →
+                (AlgebraicGeometry.Scheme.Modules.pullback
+                        ↑(ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueSupportPoint C E σ i)).obj
+                    (ArithCoh.Archimedean.complexLine C.toProjectiveFlatRelativeCurve σ
+                      (ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueLine C E)) ≅
+                  ArithCoh.RelativeCanonical.sheafTensor
+                    ((AlgebraicGeometry.Scheme.Modules.pullback
+                          ↑(ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueSupportPoint C E σ i)).obj
+                      (ArithCoh.Archimedean.complexLine C.toProjectiveFlatRelativeCurve σ
+                        (ArithCoh.RelativeCanonical.omegaAdj C)))
+                    ((AlgebraicGeometry.Scheme.Modules.pullback
+                          ↑(ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueSupportPoint C E σ i)).obj
+                      (ArithCoh.Archimedean.complexLine C.toProjectiveFlatRelativeCurve σ
+                        (ArithCoh.SerreLambda.lineInverse (ArithCoh.RelativeCanonical.immersionIdealSheaf E.ι) ⋯)))
+@ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueComplexTensorSheafIso_native_triangle : ∀ {K : Type}
+  [inst : Field K] [inst_1 : NumberField K] (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K)
+  (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f) [inst_2 : AlgebraicGeometry.IsIntegral E.D] (σ : K →+* ℂ)
+  (i : ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueSupportIndex C E σ),
+  CategoryTheory.CategoryStruct.comp
+      (ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueComplexTensorSheafIso C E σ i).hom
+      (ArithCoh.RelativeCanonical.sheafTensorIso
+          (ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueComplexFactorSheafIso C E σ i
+            (ArithCoh.RelativeCanonical.omegaAdj C))
+          (ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueComplexFactorSheafIso C E σ i
+            (ArithCoh.SerreLambda.lineInverse (ArithCoh.RelativeCanonical.immersionIdealSheaf E.ι) ⋯))).hom =
+    CategoryTheory.CategoryStruct.comp
+      (ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueComplexNativeSheafIso C E σ i).hom
+      (ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResiduePointTensorIso C E σ i).hom
+@ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueComplexTensorPointIso : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K) →
+        (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f) →
+          [inst_2 : AlgebraicGeometry.IsIntegral E.D] →
+            (σ : K →+* ℂ) →
+              (i : ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueSupportIndex C E σ) →
+                AlgebraicGeometry.moduleSpecΓFunctor.obj
+                    ((AlgebraicGeometry.Scheme.Modules.pullback
+                          ↑(ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueSupportPoint C E σ i)).obj
+                      (ArithCoh.Archimedean.complexLine C.toProjectiveFlatRelativeCurve σ
+                        (ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueLine C E))) ≅
+                  AlgebraicGeometry.moduleSpecΓFunctor.obj
+                    (ArithCoh.RelativeCanonical.sheafTensor
+                      ((AlgebraicGeometry.Scheme.Modules.pullback
+                            ↑(ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueSupportPoint C E σ
+                                i)).obj
+                        (ArithCoh.Archimedean.complexLine C.toProjectiveFlatRelativeCurve σ
+                          (ArithCoh.RelativeCanonical.omegaAdj C)))
+                      ((AlgebraicGeometry.Scheme.Modules.pullback
+                            ↑(ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueSupportPoint C E σ
+                                i)).obj
+                        (ArithCoh.Archimedean.complexLine C.toProjectiveFlatRelativeCurve σ
+                          (ArithCoh.SerreLambda.lineInverse (ArithCoh.RelativeCanonical.immersionIdealSheaf E.ι) ⋯))))
+@ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueComplexTensorPointIso_native_triangle : ∀ {K : Type}
+  [inst : Field K] [inst_1 : NumberField K] (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K)
+  (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f) [inst_2 : AlgebraicGeometry.IsIntegral E.D] (σ : K →+* ℂ)
+  (i : ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueSupportIndex C E σ),
+  CategoryTheory.CategoryStruct.comp
+      (ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueComplexTensorPointIso C E σ i).hom
+      (AlgebraicGeometry.moduleSpecΓFunctor.map
+        (ArithCoh.RelativeCanonical.sheafTensorIso
+            (ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueComplexFactorSheafIso C E σ i
+              (ArithCoh.RelativeCanonical.omegaAdj C))
+            (ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueComplexFactorSheafIso C E σ i
+              (ArithCoh.SerreLambda.lineInverse (ArithCoh.RelativeCanonical.immersionIdealSheaf E.ι) ⋯))).hom) =
+    CategoryTheory.CategoryStruct.comp
+      (ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueComplexPointFibreIso C E σ i).hom
+      (AlgebraicGeometry.moduleSpecΓFunctor.map
+        (ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResiduePointTensorIso C E σ i).hom)

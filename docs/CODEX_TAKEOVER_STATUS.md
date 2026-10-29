@@ -692,3 +692,12 @@ The actual native point norm is constructed on the literal sheaf-pullback carrie
 514exact source/config pins;independent selected producer/importing audits in exact-current source fixture and publication;both14standard-only ordinary reports including0LITERAL original-type certificates. New source default limits;historical input scoped options retained explicitly. Receipt:docs/Faltings/Takeover20261028/residue-point-intrinsic-metric/receipt.json.
 
 Next:Apply exact SAME-global-e/Cartier tensor normalization to identify canonical metric,then SAME native complex determinant and original horizontal adjunction→quadratic→intrinsic RR.
+
+
+## Actual N/Cartier complex tensor instantiation and whole native point triangle —2026-10-29
+
+actualHorizontalResidueComplexTensorSheafIso and its moduleSpecGamma point version place the SAME literal native residue fibre on the TWO genuine complex omegaAdj/inverse-Cartier factors. Both whole native triangles commute and the earlier point fibre comparison is retained EXACTLY. Accepted Root e1ebe30a88a54e59875d2f62d24d62d3eae10e55 supplies SAME-global-e whole-point first-factor normalization. No supplied base-change/frame/tensor scalar;no Green or global-e reconstruction.
+
+229exact source/config pins;independent selected producer/importing audits in exact-current source fixture and publication;both7standard-only ordinary reports including0LITERAL original-type certificates. New source default limits;historical input scoped options retained explicitly. Receipt:docs/Faltings/Takeover20261028/residue-complex-tensor/receipt.json.
+
+Next:Actual inverse-Cartier point pairing=1,canonical tensor/SAME-e metric identification,then native complex determinant and actual adjunction→RR.
