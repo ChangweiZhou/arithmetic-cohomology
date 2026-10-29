@@ -1668,3 +1668,14 @@ from dominated literal difference quotients. The normalized literal Gaussian
 column solves the SAME original free radial unbounded Laplace heat equation
 strongly, with domain membership produced. The full Gaussian integral-operator
 identification is still open; no geometric degeneration endpoint is claimed.
+
+### 2026-10-29 — actual Gaussian integral operator on original tests
+
+Two fresh default-limit builds and all 15 requested ordinary axiom reports pass
+in `verification/jorgenson-degeneration-radial-gaussian-operator-domain-20261029/receipt.json`.
+The SAME actual Schur Gaussian operator has a literal smooth convolution
+representative on original compact smooth tests. Its first and second
+spatial derivatives are the Gaussian applied to those original test derivatives.
+The actual Gaussian operator output belongs to the SAME original free Laplacian
+domain, with action minus the Gaussian of the original second test derivative.
+Full integral-operator time evolution and geometric heat kernel bounds remain open.
