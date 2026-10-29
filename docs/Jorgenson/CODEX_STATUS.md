@@ -3,6 +3,22 @@
 Updated 2026-10-29. Assignment: `CODEX_ASSIGNMENT.md`. Root Lean additions are under
 `RequestProject/Jorgenson/Degeneration/`; separately owned checked cross-branch inputs are integrated unchanged.
 
+## Latest checked model input: separated derivative and actual cutoff-error Gaussian squares
+
+Two independent audits PASS: six fresh owners in total, 12 plus seven ordinary axiom reports,
+default limits, all source/configuration and prior receipt pins unchanged. The actual original
+ALL-mode radial heat derivative, localized by a real smooth compact cutoff and sourced on a separated
+finite collar strip, has a proved basis-square bound retaining Gaussian off-diagonal decay. The actual
+native cutoff commutator has the corresponding separated-source Gaussian square bound. Constants
+are uniform in cylinder length and position on the stated bounded-warp strips; they retain the actual
+cutoff/derivative norms and strip widths. Derivative support is produced from the original cutoff.
+Native Laplacian-heat domain/action and half-time factorization supply the global source smoothing
+bound. A separate exponential-series proof supplies arbitrary-order suppression of the separated
+Gaussian constant. The combined cutoff-error all-order power estimate, actual compact spin attachment,
+surface gluing/relative traces and full paper endpoints remain open.
+Receipts: `verification/jorgenson-degeneration-cylinder-separated-derivative-square-20261029/receipt.json`
+and `verification/jorgenson-degeneration-cylinder-separated-cutoff-error-20261029/receipt.json`.
+
 ## Latest checked model input: uniform localized derivative energy
 
 Independent default-limit audit PASS: four fresh owners, eight ordinary axiom reports, all prior
