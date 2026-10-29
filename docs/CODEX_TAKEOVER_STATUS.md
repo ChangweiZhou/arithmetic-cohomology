@@ -532,3 +532,25 @@ The local square alone does not prove global pairing/cube descent or isometry.
 Higher-rank perfect derived determinant attachment, independent Mumford12 and
 SAME canonical-map absolute normalization remain open. FULL Deligne paper
 formalization remains ACTIVE, with exact smooth-family hypotheses preserved.
+
+## SAME local norm exterior scalar-extension coordinates — checked 2026-10-29
+
+The original `arithmeticCartierLocalNormSquare` now has an exact WHOLE
+coordinate formula in every genuine local basis/frame. Its actual two-exterior
+scalar-extension map commutes on EVERY vector with the SAME normalized source
+coordinate, coefficient1. `FiniteNormSquareScalarExtension` proves this using
+actual extBCR maps, rather than only algebra-norm coefficient extension.
+
+Receipt `verification/codex-deligne-arithmetic-local-norm-scalar-extension-20261029`
+binds40 standard-only ordinary/type reports and297 exact source owners
+(2fresh,295retained). A sampled optional SymbolFrequency export required only
+the2 new heavy actual signatures to be excluded from optional premise-search
+indexing; all kernel/type/ordinary reports remain. New proofs use defaults;
+source/log/sample and official compiler API pins document the diagnosed restart.
+
+This closes scalar-extension coordinate normalization on the SAME localized
+original sections. Identification with fixed generic/native determinant spaces
+and global lattice descent remain OPEN. It does not infer full graded pairing/
+cube coherence, higher-rank perfect derived determinant attachment, independent
+Mumford12 or SAME canonical-map absolute metric normalization. FULL Deligne
+paper remains ACTIVE, retaining exact smoothness/base hypotheses.

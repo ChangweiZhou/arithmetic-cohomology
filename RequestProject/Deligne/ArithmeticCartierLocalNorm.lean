@@ -1,3 +1,4 @@
+import RequestProject.Mumford.FiniteNormSquareScalarExtension
 import RequestProject.Deligne.ArithmeticCartierTensorSectionsIntrinsic
 import RequestProject.Mumford.LocalFiniteNormSquare
 import RequestProject.Mumford.OriginalS6CartierAlgebraProjectiveCore
@@ -7,6 +8,14 @@ import RequestProject.DRR.PairingMaps.ExtendedInsertionCore
 /-! Deligne6.1/7.4: actual arithmetic-height-one Cartier norm square.
 Finite-flat geometry, genuine coefficient sheaves and existing finite-norm
 maps PRODUCE the basis/frames/multiplication. Global descent is subsequent. -/
+-- Stack-sampled module export traversed these large signatures in the
+-- OPTIONAL premise-search frequency index. Kernel checking and ordinary
+-- recursive/type audits are unchanged.
+run_cmd Lean.modifyEnv (fun env =>
+  (["arithmeticCartierLocalNormSquare_coordinate",
+    "arithmeticCartierLocalNormSquare_scalarExtension_coordinate"] : List String).foldl
+      (fun e n => Lean.LibrarySuggestions.nameDenyListExt.addEntry e n) env)
+
 set_option autoImplicit false
 noncomputable section
 open AlgebraicGeometry CategoryTheory NumberField TopologicalSpace
@@ -41,6 +50,21 @@ private theorem localNormSquareWith_generator (μ : P ⊗[B] Q ≃ₗ[B] W)
     (exteriorMapEquiv n (μ.symm.restrictScalars R)) (LinearEquiv.refl R (⋀[R]^n B))) _) = _
   rw [TensorProduct.congr_tmul, LinearEquiv.refl_apply, exteriorMapEquiv_detVector, frameBasis_transport]
   exact finiteNormSquare_generator b e f
+private theorem localNormSquareWith_coordinate (μ : P ⊗[B] Q ≃ₗ[B] W)
+    (b : Module.Basis (Fin n) R B) (e : P ≃ₗ[B] B) (f : Q ≃ₗ[B] B)
+    (z : (⋀[R]^n W) ⊗[R] (⋀[R]^n B)) :
+    tensorDetCoordinate (frameBasis b e) (frameBasis b f) (localNormSquareWith μ b e f z) =
+      tensorDetCoordinate (frameBasis b (μ.symm.trans (tensorFrame e f))) b z := by
+  change tensorDetCoordinate (frameBasis b e) (frameBasis b f)
+    (finiteNormSquare b e f ((TensorProduct.congr
+      (exteriorMapEquiv n (μ.symm.restrictScalars R)) (LinearEquiv.refl R (⋀[R]^n B))) z)) = _
+  rw [finiteNormSquare_coordinate]
+  induction z using TensorProduct.induction_on with
+  | zero => simp only [LinearEquiv.map_zero]
+  | add x y hx hy => simp only [LinearEquiv.map_add, hx, hy]
+  | tmul x y =>
+    simp only [TensorProduct.congr_tmul, LinearEquiv.refl_apply,
+      tensorDetCoordinate_tmul, frameCoordinate_transport]
 end SquareNormalization
 
 variable {K : Type} [Field K] [NumberField K]
@@ -263,5 +287,53 @@ theorem arithmeticCartierLocalNormSquare_generator (v : IsDedekindDomain.HeightO
     ((arithmeticCartierLocalizedTensor C E v L M hL hM).symm.trans (tensorFrame e f))) ⊗ₜ[arithmeticCartierLocalBase v] detVector b))
     (arithmeticCartierLocalNormSquare_eq_all C E v L M hL hM b e f)
   exact h.trans (localNormSquareWith_generator (arithmeticCartierLocalizedTensor C E v L M hL hM) b e f)
+
+/-- WHOLE actual local norm square in the SAME original section bases. -/
+theorem arithmeticCartierLocalNormSquare_coordinate (v : IsDedekindDomain.HeightOneSpectrum (𝓞 K))
+    (L M : C.X.Modules) (hL : LocallyRankOne L) (hM : LocallyRankOne M)
+    (b : Module.Basis (Fin (Module.finrank (arithmeticCartierLocalBase v) (arithmeticCartierLocalAlgebra C E v)))
+      (arithmeticCartierLocalBase v) (arithmeticCartierLocalAlgebra C E v))
+    (e : arithmeticCartierLocalSections C E v L ≃ₗ[arithmeticCartierLocalAlgebra C E v] arithmeticCartierLocalAlgebra C E v)
+    (f : arithmeticCartierLocalSections C E v M ≃ₗ[arithmeticCartierLocalAlgebra C E v] arithmeticCartierLocalAlgebra C E v)
+    (z : (⋀[arithmeticCartierLocalBase v]^(Module.finrank (arithmeticCartierLocalBase v) (arithmeticCartierLocalAlgebra C E v))
+      (arithmeticCartierLocalSections C E v (sheafTensor L M))) ⊗[arithmeticCartierLocalBase v]
+      (⋀[arithmeticCartierLocalBase v]^(Module.finrank (arithmeticCartierLocalBase v) (arithmeticCartierLocalAlgebra C E v))
+      (arithmeticCartierLocalAlgebra C E v))) :
+    tensorDetCoordinate (frameBasis b e) (frameBasis b f)
+      (arithmeticCartierLocalNormSquare C E v L M hL hM z) =
+    tensorDetCoordinate (frameBasis b ((arithmeticCartierLocalizedTensor C E v L M hL hM).symm.trans
+      (tensorFrame e f))) b z := by
+  have h := congrArg (fun τ => tensorDetCoordinate (frameBasis b e) (frameBasis b f) (τ z))
+    (arithmeticCartierLocalNormSquare_eq_all C E v L M hL hM b e f)
+  exact h.trans (localNormSquareWith_coordinate
+    (arithmeticCartierLocalizedTensor C E v L M hL hM) b e f z)
+
+/-- Actual exterior scalar extension of the ORIGINAL geometric norm square
+commutes on EVERY vector, with exact coefficient one. This retains the
+localized original Γ carriers; their later generic-section identification
+and global lattice descent are separate arrows. -/
+theorem arithmeticCartierLocalNormSquare_scalarExtension_coordinate (v : IsDedekindDomain.HeightOneSpectrum (𝓞 K))
+    (L M : C.X.Modules) (hL : LocallyRankOne L) (hM : LocallyRankOne M)
+    (b : Module.Basis (Fin (Module.finrank (arithmeticCartierLocalBase v) (arithmeticCartierLocalAlgebra C E v)))
+      (arithmeticCartierLocalBase v) (arithmeticCartierLocalAlgebra C E v))
+    (e : arithmeticCartierLocalSections C E v L ≃ₗ[arithmeticCartierLocalAlgebra C E v] arithmeticCartierLocalAlgebra C E v)
+    (f : arithmeticCartierLocalSections C E v M ≃ₗ[arithmeticCartierLocalAlgebra C E v] arithmeticCartierLocalAlgebra C E v)
+    (S : Type*) [CommRing S] [Algebra (arithmeticCartierLocalBase v) S]
+    (z : (⋀[arithmeticCartierLocalBase v]^(Module.finrank (arithmeticCartierLocalBase v) (arithmeticCartierLocalAlgebra C E v))
+      (arithmeticCartierLocalSections C E v (sheafTensor L M))) ⊗[arithmeticCartierLocalBase v]
+      (⋀[arithmeticCartierLocalBase v]^(Module.finrank (arithmeticCartierLocalBase v) (arithmeticCartierLocalAlgebra C E v))
+      (arithmeticCartierLocalAlgebra C E v))) :
+    tensorDetCoordinate ((frameBasis b e).baseChange S) ((frameBasis b f).baseChange S)
+      (tensorExteriorScalarExtension (S := S) (arithmeticCartierLocalNormSquare C E v L M hL hM z)) =
+    tensorDetCoordinate ((frameBasis b ((arithmeticCartierLocalizedTensor C E v L M hL hM).symm.trans
+      (tensorFrame e f))).baseChange S) (b.baseChange S)
+      (tensorExteriorScalarExtension (S := S) z) := by
+  exact (tensorDetCoordinate_scalarExtension (S := S) (frameBasis b e) (frameBasis b f)
+    (arithmeticCartierLocalNormSquare C E v L M hL hM z)).trans
+      ((congrArg (algebraMap (arithmeticCartierLocalBase v) S)
+        (arithmeticCartierLocalNormSquare_coordinate C E v L M hL hM b e f z)).trans
+          (tensorDetCoordinate_scalarExtension (S := S)
+            (frameBasis b ((arithmeticCartierLocalizedTensor C E v L M hL hM).symm.trans
+              (tensorFrame e f))) b z).symm)
 
 end ArithCoh.Deligne

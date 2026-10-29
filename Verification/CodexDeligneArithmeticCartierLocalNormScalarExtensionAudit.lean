@@ -1,0 +1,43 @@
+import RequestProject.Deligne.ArithmeticCartierLocalNorm
+
+#print axioms ArithCoh.Deligne.arithmeticCartierSections_invertible
+#print axioms ArithCoh.Deligne.arithmeticCartierLocalBase
+#print axioms ArithCoh.Deligne.arithmeticCartierLocalAlgebra
+#print axioms ArithCoh.Deligne.arithmeticCartierLocalSections
+#print axioms ArithCoh.Deligne.arithmeticCartierLocalBasis
+#print axioms ArithCoh.Deligne.arithmeticCartierLocalFrame
+#print axioms ArithCoh.Deligne.arithmeticCartierLocalizedTensor
+#print axioms ArithCoh.Deligne.arithmeticCartierH0ToLocalSections
+#print axioms ArithCoh.Deligne.arithmeticCartierH0ToLocalSections_tmul
+#print axioms ArithCoh.Deligne.arithmeticCartierLocalizedTensor_tmul
+#print axioms ArithCoh.Deligne.arithmeticCartierLocalNormSquareInFrames
+#print axioms ArithCoh.Deligne.arithmeticCartierLocalNormSquare
+#print axioms ArithCoh.Deligne.arithmeticCartierLocalNormSquare_eq_all
+#print axioms ArithCoh.Deligne.arithmeticCartierLocalNormSquare_generator
+#print axioms ArithCoh.Mumford.FiniteNormSquare.finiteNormSquare_frame_independent
+#print axioms ArithCoh.Mumford.FiniteNormSquare.finiteNormSquare_basis_independent
+#print axioms ArithCoh.Mumford.FiniteNormSquare.finiteNormSquare_generator
+#print axioms ArithCoh.Mumford.FiniteNormSquare.finiteMaximalSpectrum_of_finite_local
+#print axioms ArithCoh.Mumford.FiniteNormSquare.invertible_free_of_finite_local
+#print axioms ArithCoh.Mumford.FiniteNormSquare.localFiniteNormSquare
+#print axioms ArithCoh.Mumford.FiniteNormSquare.localFiniteNormSquare_eq
+#print axioms ArithCoh.Mumford.FiniteNormSquare.localFiniteNormSquare_basis_independent
+#print axioms ArithCoh.Mumford.FiniteNormSquare.localFiniteNormSquare_natural
+#print axioms ArithCoh.Mumford.FiniteNormSquare.localFiniteFlatNormSquare
+#print axioms ArithCoh.Mumford.FiniteNormSquare.algebraModuleBaseChange
+#print axioms ArithCoh.Mumford.FiniteNormSquare.algebraModuleBaseChange_tmul
+#print axioms ArithCoh.Mumford.FiniteNormSquare.algebraModuleBaseChange_symm_tmul
+#print axioms ArithCoh.Mumford.OriginalS6Divisor.originalCartierAlgebra
+#print axioms ArithCoh.Mumford.OriginalS6Divisor.originalCartierAlgebra_finite
+#print axioms ArithCoh.Mumford.OriginalS6Divisor.originalCartierAlgebra_flat
+#print axioms ArithCoh.Mumford.OriginalS6Divisor.originalCartierAlgebra_projective
+#print axioms ArithCoh.DRR.PairingMaps.extendedInsertion
+#print axioms ArithCoh.DRR.PairingMaps.extendedInsertion_tmul
+
+#print axioms ArithCoh.Mumford.FiniteNormSquare.detCoordinate_scalarExtension
+#print axioms ArithCoh.Mumford.FiniteNormSquare.tensorExteriorScalarExtension
+#print axioms ArithCoh.Mumford.FiniteNormSquare.tensorExteriorScalarExtension_tmul
+#print axioms ArithCoh.Mumford.FiniteNormSquare.tensorDetCoordinate_scalarExtension
+#print axioms ArithCoh.Mumford.FiniteNormSquare.finiteNormSquare_scalarExtension_coordinate
+#print axioms ArithCoh.Deligne.arithmeticCartierLocalNormSquare_coordinate
+#print axioms ArithCoh.Deligne.arithmeticCartierLocalNormSquare_scalarExtension_coordinate
