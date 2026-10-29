@@ -578,3 +578,26 @@ comparison is not global norm descent or a final RR/Mumford isometry. Full
 Deligne paper remains ACTIVE; intrinsic graded cube/coherence, higher-rank
 perfect derived determinant attachment, independent Mumford12 and SAME-map
 absolute metrics remain mandatory open gates.
+
+## ORIGINAL K-linear comparison and exact native determinant ideal — checked 2026-10-29
+
+`ArithmeticCartierGenericKSections` supplies the genuinely ORIGINAL-K-linear
+comparison to literal supported H0, its SAME local-linear function, exact
+native pure/coefficient1 formulas, WHOLE local lattice image and EXACT
+fixed-reference determinant-ideal scalar-span identity. The original finite
+reference index/basis is pulled back unchanged; no determinant scalar or
+class-level replacement is supplied. Existing direct-K/fixed-reference Core
+producers are freshly reused; a duplicate private draft tensor helper was
+removed. A small private receiver packages those existing proved arrows before
+actual large-carrier specialization. Actual finite basis indices stay Type0.
+
+Receipt `verification/codex-deligne-arithmetic-cartier-generic-k-sections-20261029`
+binds14 standard-only ordinary/type reports and319 exact owners (4fresh,
+315retained). New receiver defaults, inherited options unchanged, no new
+optional-index exclusion. Both exported K/local map types/functions audited.
+
+Next is the actual norm square under these SAME exterior/native maps, then
+global lattice descent. This module/determinant-ideal attachment alone is not
+global norm descent or a canonical isometry. Full Deligne paper remains ACTIVE;
+intrinsic graded cube/coherence, higher-rank perfect derived determinant
+attachment, independent Mumford12 and absolute metrics remain open.

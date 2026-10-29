@@ -1,0 +1,17 @@
+import RequestProject.Deligne.ArithmeticCartierGenericKSections
+
+#print axioms ArithCoh.Deligne.arithmeticCartierGenericKToH0
+#print axioms ArithCoh.Deligne.arithmeticCartierGenericKToH0_tmul
+#print axioms ArithCoh.Deligne.arithmeticCartierGenericKToH0_one
+#print axioms ArithCoh.Deligne.arithmeticCartierGenericKToH0_canLattice
+#print axioms ArithCoh.Deligne.arithmeticCartierGenericKToH0_fixedReference_detIdeal
+#print axioms ArithCoh.Mumford.OriginalS6Divisor.integralGenericKEquiv
+#print axioms ArithCoh.Mumford.OriginalS6Divisor.integralGenericKEquiv_tmul_integral
+#print axioms ArithCoh.Mumford.OriginalS6Divisor.integralGenericKEquiv_one
+#print axioms ArithCoh.Mumford.OriginalS6Divisor.integralGenericKEquiv_fieldChange
+#print axioms ArithCoh.Mumford.OriginalS6Divisor.integralGenericKEquiv_canLattice
+#print axioms ArithCoh.Mumford.OriginalS6Divisor.integralGenericKEquiv_fixedReference_detIdeal
+#print axioms ArithCoh.Mumford.detIdeal_scalarSpan
+
+#print axioms ArithCoh.Deligne.arithmeticCartierGenericKToH0Local
+#print axioms ArithCoh.Deligne.arithmeticCartierGenericKToH0Local_apply
