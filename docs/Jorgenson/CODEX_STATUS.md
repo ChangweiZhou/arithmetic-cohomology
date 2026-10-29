@@ -1081,3 +1081,26 @@ Receipt: `verification/jorgenson-degeneration-spin-cylinder-operator-20261028/re
 Explicit smooth-core identification and subsequent heat-kernel construction
 remain open, so D2 is not yet declared complete. D1b's full marked-family
 statement and D3–D6 remain active. Full Deligne paper obligations are retained.
+
+## Original smooth spin domain and complex Fermi energy (2026-10-28; checked)
+
+Actual compact smooth separated spin coefficients belong to the constructed
+full-cylinder operator domain. Its action is literally the half-mode times
+`-f″ + V f`, with the previously derived signed spin potential. Its Hermitian
+pairing equals the original first-order spin factor pairing, and its energy is
+the square of that factor's L² norm. The span of these original smooth modes
+is proved dense in the actual cylinder L² topology; this is explicitly not
+a graph-norm density claim.
+
+The actual local Dolbeault calculation now covers arbitrary COMPLEX radial
+coefficients. The oriented Fermi pullback includes the genuine spin metric and
+radial Jacobian, with exact complex energy and mass-density identities. All
+five source modules were freshly rebuilt at default Lean limits. All 24
+fully qualified importing axiom reports use ordinary axioms only; the source
+gate and all 32 prior dependency receipts passed with unchanged source/config pins.
+Receipt: `verification/jorgenson-degeneration-spin-cylinder-smooth-20261028/receipt.json`.
+
+The geometric spin-section Hilbert-space attachment remains separate; D2 is
+not declared complete here. Model heat kernels, gluing, cusp theory, full Fay
+marking/asymptotics and all-genus degeneration endpoints remain active, as do
+the full Deligne paper and arithmetic-surface Faltings–Riemann–Roch.

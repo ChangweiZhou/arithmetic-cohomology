@@ -1,0 +1,31 @@
+import RequestProject.Jorgenson.Degeneration.SpinCylinderSmoothModes
+import RequestProject.Jorgenson.Degeneration.SpinCylinderSmoothDomain
+import RequestProject.Jorgenson.Degeneration.SpinCylinderSmoothEnergy
+import RequestProject.Jorgenson.Degeneration.SpinComplexDolbeaultModes
+import RequestProject.Jorgenson.Degeneration.SpinComplexRadialPullback
+import RequestProject.Jorgenson.Degeneration.SpinFermiConnection
+
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.cylinderSeparationUnitary_single
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.cylinderCoefficientL2_mode
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.cylinder_mode_insert_graph
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.cylinder_smooth_mode_graph
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.smoothMode_mem_cylinderDomain
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.closedCylinderLaplacian_onSmoothMode
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.coeFn_closedCylinderLaplacian_onSmoothMode
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.cylinderSmoothSpan
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.cylinderSmoothSpan_le_domain
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.cylinderSmoothSpan_dense
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.closedCylinderLaplacian_smooth_pair
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.closedCylinderLaplacian_smooth_energy
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.complexModeCoefficient
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.complexModeCoefficient_deck
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.localDbar_complexModeCoefficient
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.localDbar_complexMode_norm
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.complexRadialPullback
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.complexRadialPullback_deriv
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.complexFermiSpinEnergy
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.complexFermiSpinEnergy_factor
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.complexFermiSpinMass
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.logHalfFrame_differential
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.logCoefficient_metric
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.angular_connection_fermi
