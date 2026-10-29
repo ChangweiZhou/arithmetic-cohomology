@@ -1588,3 +1588,9 @@ Produced the operator-norm time derivative of the actual cylinder heat semigroup
 Verification: `verification/jorgenson-degeneration-cylinder-heat-equation-20261029/receipt.json`: five fresh default-limit builds, fifteen ordinary axiom reports, source/config pins and prior receipts verified; PANIC/exception/backtrace output rejected. This is the infinite-cylinder operator equation, not a pointwise geometric heat kernel, compact relative trace, or full D3/D4 result.
 
 New user audit received and sent in full to both existing collaborators. Its all-Picard scope, absolute canonical-map normalization and spectral convention findings remain substantive obligations. Algebraic anomaly cancellation does not fix absolute normalization. Older whole-branch sweeps certify only their recorded scope, not the entire current branch.
+
+## 2026-10-29 — Geometric spin heat equation and uniqueness
+
+Constructed the actual heat semigroup in the original metric-weighted physical spin L² space using the previously constructed normalization unitary. Proved exact normalization, zero-time identity, nonnegative-time composition, contraction, strong initial value, physical Laplacian domain/action and its time heat equation. Proved uniqueness of classical cylinder L² heat trajectories with a specified strong initial value, directly from nonnegative energy; uniqueness is not supplied as an input.
+
+Verification: `verification/jorgenson-degeneration-physical-cylinder-heat-20261029/receipt.json`: three fresh default-limit builds, fifteen ordinary reports, source/config/prior-receipt checks and panic rejection passed. Pointwise geometric heat-kernel construction, uniform pointwise estimates, compact gluing and relative trace theory remain open.
