@@ -1317,3 +1317,17 @@ Global atlas/normalization measure gluing and the full paper comparison (2.4)
 remain open; this result computes the native half-disk areas. Full Fay marking,
 kernel PDE/initial estimates, compact gluing/relative traces, cusp spectral
 theory and all-genus degeneration remain open.
+
+## Actual original atlas area coordinate invariance (2026-10-28)
+
+`AtlasMetric.area_coordinate_change` proves equality of native area integrals
+across every original holomorphic atlas transition, for every measurable
+subset of its overlap. It uses the proved real determinant identity for the
+actual complex derivative, the real Jacobian theorem, injectivity of the
+actual chart transition and the SAME AtlasMetric tensor transformation law.
+This supplies local measure compatibility for surface area construction.
+
+Receipt: `verification/jorgenson-degeneration-area-coordinate-change-20261028/receipt.json`.
+The globally assembled normalization measure and the complete paper area
+comparison (2.4) remain open. This is actual local coordinate invariance, not
+a claim that the global measure has already been assembled.
