@@ -16,7 +16,7 @@ whole-paper or whole-branch completion receipt.
 
 | Paper | Current accepted ingredients | Remaining exact paper/consumer work | Lane |
 |---|---|---|---|
-| §1.1 determinants and cohomology | `Deligne/ProjDet`, `DetExact`, `TwoTermDet`, `TwoTermComp`, `TwoTermModel`, `TwoTermBaseChange`, `UniversalModel`, `BaseSplitting`; prior D1 receipts | Reuse existing original `ArithmeticAmplitude` all-q≥2 vanishing and `CommonCechFiniteModel` full-Čech quasi-isomorphism; current required closure is being freshly revalidated. Exact derived RΓ/determinant interpretation and actual consumer attachment remain, not a missing vanishing theorem | Mumford/Deligne |
+| §1.1 determinants and cohomology | `Deligne/ProjDet`, `DetExact`, `TwoTermDet`, `TwoTermComp`, `TwoTermModel`, `TwoTermBaseChange`, `UniversalModel`, `BaseSplitting`; prior D1 receipts | Reuse existing original `ArithmeticAmplitude` all-q≥2 vanishing and `CommonCechFiniteModel` full-Čech quasi-isomorphism; current269-owner required closure now revalidated (188 fresh affected builds/81 qualified leaves,14 ordinary reports). Exact derived RΓ/determinant interpretation and actual consumer attachment remain, not a missing vanishing theorem | Mumford/Deligne |
 | §1.2–1.5 analytic torsion and conventions | Root Jorgenson analytic work and accepted finite Hermitian determinant comparisons | Actual analytic realization, normalization and same-map norm comparison | Root Jorgenson |
 | §2 program, reductions and questions | Paper statements distinguish the program from proved theorems | Record statements faithfully; prove the required curve/surface specializations and metric reductions. Do not advertise the paper's program/questions as proved | Shared, analytic reductions on root |
 | §3 analogies | Existing determinant/norm/trace algebra, including checked Faltings local arithmetic donors | Match each used analogy to the actual paper objects; no extra independent endpoint | Shared |
@@ -166,4 +166,12 @@ cover/scheme-base-change and intrinsic associativity/symmetry remain separate.
 
 The broader donor inventory also corrects the earlier higher-vanishing gap:
 see `DELIGNE_DERIVED_DONOR_REUSE_2026-10-28.md`. Existing accepted arithmetic
-amplitude/full-Čech model producers are being reused/revalidated, not re-proved.
+amplitude/full-Čech model producers are now revalidated/reused, not re-proved.
+
+Current existing arithmetic derived/cohomology donor receipt is complete:
+269 source/object owners,188 fresh affected builds+81 qualified leaves,14 clean
+ordinary/type reports, unchanged compiler/three config bindings. It certifies
+original all-q≥2 vanishing and native model→SAME full ambient Cech quasiIso,
+with exact original HR target comparisons. The selected derived-object/
+determinant consumer interpretation remains separate; no whole-S4 or final
+9.7/9.9 completion is claimed solely from these endpoints.

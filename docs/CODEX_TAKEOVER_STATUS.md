@@ -177,3 +177,15 @@ finite-model→full-Čech quasi-isomorphism donors were located with matching
 accepted source hashes; their required269-owner closure is being revalidated
 (188 affected modules,81 unaffected qualified leaves). Do not call higher
 vanishing mathematically missing. See the derived-donor reuse document.
+
+Existing original amplitude/full-Cech donors CURRENT closure accepted:
+188 affected module builds and81 consistently qualified unaffected leaves
+(269 owners),14 clean fully-qualified ordinary/type reports, all relevant
+source/object/official-compiler/three-config hashes bound in the derived-donor
+revalidation receipt. SAME full ambient Cech homology targets the original
+HR(C,L), including all positive degrees. This reuses existing proofs rather
+than re-proving higher vanishing. Exact selected derived-object/determinant
+consumer attachment remains distinct. Next unaccepted source candidate
+ArithmeticPairingCarriers uses L⊗M and the actual structure sheaf literally,
+then existing actual negative-Cartier insertion; its larger required closure
+and fresh checks are not yet accepted. Independent Mumford remains open.

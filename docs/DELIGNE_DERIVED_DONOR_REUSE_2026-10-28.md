@@ -28,9 +28,9 @@ standard axioms. Exact source/accepted-manifest hashes are bound in
 This historical source identity is not a fresh acceptance of the entire
 CURRENT import closure. Subsequent Core extractions change dependencies.
 The required amplitude/full-model closure has269 project owners:188 affected
-modules are being freshly checked, sequentially through the shared per-module
+modules have now passed fresh sequential checks through the shared per-module
 wrapper;81 unchanged unaffected leaves have exact source/all-object Lake-hash
-qualification. No full Lake build or new vanishing proof is being substituted.
+qualification both before and after these builds. No full Lake build or new vanishing proof is being substituted.
 The broader cover/determinant closure is not yet freshly accepted here.
 
 Remaining inspection/attachment is precise: identify the intended derived
@@ -40,3 +40,22 @@ cover/base-change coherence. Neither mere H0/H1 matching nor the existence of
 all-degree cohomology isomorphisms automatically supplies a specified derived
 morphism/determinant normalization. Integral dualizing/trace identification,
 canonical Mumford constant12 and metric comparisons remain separate.
+
+## Current required closure accepted
+
+`verification/codex-deligne-derived-donor-revalidation-20261028/receipt.json`
+binds all269 project owners and relevant object groups, the matching official
+compiler and three configs,188 fresh affected builds,81 consistently qualified
+unaffected leaves, a clean269-source scan, and fourteen fully qualified ordinary
+exported-type/axiom reports. The three additional exact target reports include
+`commonCechTruncationH0`, `commonCechTruncationH1`, and
+`commonCechPositiveHomology`: the SAME full ambient complex identifies with
+the original curve's cohomology in every positive degree.
+
+Thus original arithmetic amplitude and the actual native finite-model-to-full-
+Cech quasi-isomorphism are accepted existing donors in the current environment.
+This is a revalidation/reuse milestone, not a newly invented vanishing proof.
+The precise selected derived RΓ representative/determinant normalization and
+actual Deligne consumer attachment remain to be stated/checked without
+conflating different models or covers. No integral trace/omegaAdj isometry or
+independent Mumford theorem is inferred from this receipt.

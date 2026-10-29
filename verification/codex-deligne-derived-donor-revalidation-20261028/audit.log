@@ -1,0 +1,99 @@
+ArithCoh.SerreLambda.arithmetic_HR_subsingleton {K : Type} [Field K] [NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (L : C.X.Modules)
+  (hL : ArithCoh.RelativeCanonical.LocallyRankOne L) (q : ℕ) (hq : 2 ≤ q) :
+  Subsingleton (ArithCoh.Curves.HR (ArithCoh.Curves.baseHom C.f) L q)
+'ArithCoh.SerreLambda.arithmetic_HR_subsingleton' depends on axioms: [propext, Classical.choice, Quot.sound]
+ArithCoh.SerreLambda.commonCechHomologySubsingleton {K : Type} [Field K] [NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (L : C.X.Modules)
+  (hL : ArithCoh.RelativeCanonical.LocallyRankOne L) (q : ℕ) (hq : 2 ≤ q) :
+  Subsingleton
+    ↑(HomologicalComplex.homology
+        (ArithCoh.PNSerre.sheafCechComplex
+          (ArithCoh.Curves.baseAction (ArithCoh.PNCoh.pnBase (NumberField.RingOfIntegers K) C.dimension)
+            ((AlgebraicGeometry.Scheme.Modules.pushforward C.embedding).obj L))
+          (ArithCoh.PNCoh.pnSys (NumberField.RingOfIntegers K) C.dimension))
+        q)
+'ArithCoh.SerreLambda.commonCechHomologySubsingleton' depends on axioms: [propext, Classical.choice, Quot.sound]
+ArithCoh.SerreLambda.exists_commonCechFiniteModel {K : Type} [Field K] [NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (L : C.X.Modules)
+  (hL : ArithCoh.RelativeCanonical.LocallyRankOne L) :
+  Nonempty
+    (ArithCoh.FiniteProjectiveModel (NumberField.RingOfIntegers K) (ArithCoh.SerreLambda.commonCechTruncation C L))
+'ArithCoh.SerreLambda.exists_commonCechFiniteModel' depends on axioms: [propext, Classical.choice, Quot.sound]
+ArithCoh.SerreLambda.commonCechFiniteModel {K : Type} [Field K] [NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (L : C.X.Modules)
+  (hL : ArithCoh.RelativeCanonical.LocallyRankOne L) :
+  ArithCoh.FiniteProjectiveModel (NumberField.RingOfIntegers K) (ArithCoh.SerreLambda.commonCechTruncation C L)
+'ArithCoh.SerreLambda.commonCechFiniteModel' depends on axioms: [propext, Classical.choice, Quot.sound]
+ArithCoh.SerreLambda.commonCechModelToFull {K : Type} [Field K] [NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (L : C.X.Modules)
+  (M : ArithCoh.FiniteProjectiveModel (NumberField.RingOfIntegers K) (ArithCoh.SerreLambda.commonCechTruncation C L)) :
+  ArithCoh.SerreLambda.twoTermCochain M.d ⟶
+    ArithCoh.PNSerre.sheafCechComplex
+      (ArithCoh.Curves.baseAction (ArithCoh.PNCoh.pnBase (NumberField.RingOfIntegers K) C.dimension)
+        ((AlgebraicGeometry.Scheme.Modules.pushforward C.embedding).obj L))
+      (ArithCoh.PNCoh.pnSys (NumberField.RingOfIntegers K) C.dimension)
+'ArithCoh.SerreLambda.commonCechModelToFull' depends on axioms: [propext, Classical.choice, Quot.sound]
+ArithCoh.SerreLambda.commonCechModelToFull_quasiIso {K : Type} [Field K] [NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (L : C.X.Modules)
+  (hL : ArithCoh.RelativeCanonical.LocallyRankOne L)
+  (M : ArithCoh.FiniteProjectiveModel (NumberField.RingOfIntegers K) (ArithCoh.SerreLambda.commonCechTruncation C L)) :
+  QuasiIso (ArithCoh.SerreLambda.commonCechModelToFull C L M)
+'ArithCoh.SerreLambda.commonCechModelToFull_quasiIso' depends on axioms: [propext, Classical.choice, Quot.sound]
+ArithCoh.SerreLambda.commonCechModelToFullZ {K : Type} [Field K] [NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (L : C.X.Modules)
+  (M : ArithCoh.FiniteProjectiveModel (NumberField.RingOfIntegers K) (ArithCoh.SerreLambda.commonCechTruncation C L)) :
+  HomologicalComplex.extend (ArithCoh.SerreLambda.twoTermCochain M.d) ComplexShape.embeddingUpNat ⟶
+    ArithCoh.PNSerre.sheafCechComplexZ
+      (ArithCoh.Curves.baseAction (ArithCoh.PNCoh.pnBase (NumberField.RingOfIntegers K) C.dimension)
+        ((AlgebraicGeometry.Scheme.Modules.pushforward C.embedding).obj L))
+      (ArithCoh.PNCoh.pnSys (NumberField.RingOfIntegers K) C.dimension)
+'ArithCoh.SerreLambda.commonCechModelToFullZ' depends on axioms: [propext, Classical.choice, Quot.sound]
+ArithCoh.SerreLambda.commonCechModelToFullZ_quasiIso {K : Type} [Field K] [NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (L : C.X.Modules)
+  (hL : ArithCoh.RelativeCanonical.LocallyRankOne L)
+  (M : ArithCoh.FiniteProjectiveModel (NumberField.RingOfIntegers K) (ArithCoh.SerreLambda.commonCechTruncation C L)) :
+  QuasiIso (ArithCoh.SerreLambda.commonCechModelToFullZ C L M)
+'ArithCoh.SerreLambda.commonCechModelToFullZ_quasiIso' depends on axioms: [propext, Classical.choice, Quot.sound]
+ArithCoh.SerreLambda.fullAtlasPositiveHomologyEquiv {X : AlgebraicGeometry.Scheme} {R : Type} [CommRing R]
+  (f : X ⟶ AlgebraicGeometry.Spec { carrier := R, commRing := inst✝ }) (F : X.Modules)
+  (𝔘 : ArithCoh.Curves.FiniteAffineCover X) [LinearOrder 𝔘.ι] [Fintype 𝔘.ι] [X.IsSeparated]
+  (A : ArithCoh.Curves.LineBundleAtlas F 𝔘) (m : ℕ) :
+  ↑(HomologicalComplex.homology (ArithCoh.SerreLambda.fullAtlasCechComplex f F 𝔘) (m + 1)) ≃ₗ[R]
+    ArithCoh.Curves.HR (ArithCoh.Curves.baseHom f) F (m + 1)
+'ArithCoh.SerreLambda.fullAtlasPositiveHomologyEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+ArithCoh.SerreLambda.fullAtlasZeroHomologyEquiv {X : AlgebraicGeometry.Scheme} {R : Type} [CommRing R]
+  (f : X ⟶ AlgebraicGeometry.Spec { carrier := R, commRing := inst✝ }) (F : X.Modules)
+  (𝔘 : ArithCoh.Curves.FiniteAffineCover X) [LinearOrder 𝔘.ι] [Fintype 𝔘.ι] :
+  ↑(HomologicalComplex.homology (ArithCoh.SerreLambda.fullAtlasCechComplex f F 𝔘) 0) ≃ₗ[R]
+    ArithCoh.Curves.HR (ArithCoh.Curves.baseHom f) F 0
+'ArithCoh.SerreLambda.fullAtlasZeroHomologyEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+ArithCoh.SerreLambda.fullAtlasHomologyEquiv {X : AlgebraicGeometry.Scheme} {R : Type} [CommRing R]
+  (f : X ⟶ AlgebraicGeometry.Spec { carrier := R, commRing := inst✝ }) (F : X.Modules)
+  (𝔘 : ArithCoh.Curves.FiniteAffineCover X) [LinearOrder 𝔘.ι] [Fintype 𝔘.ι] [X.IsSeparated]
+  (A : ArithCoh.Curves.LineBundleAtlas F 𝔘) (q : ℕ) :
+  ↑(HomologicalComplex.homology (ArithCoh.SerreLambda.fullAtlasCechComplex f F 𝔘) q) ≃ₗ[R]
+    ArithCoh.Curves.HR (ArithCoh.Curves.baseHom f) F q
+'ArithCoh.SerreLambda.fullAtlasHomologyEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+ArithCoh.SerreLambda.commonCechTruncationH0 {K : Type} [Field K] [NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (L : C.X.Modules) :
+  ↥(ArithCoh.TwoTermH0 (ArithCoh.SerreLambda.commonCechTruncation C L)) ≃ₗ[NumberField.RingOfIntegers K]
+    ArithCoh.Curves.HR (ArithCoh.Curves.baseHom C.f) L 0
+'ArithCoh.SerreLambda.commonCechTruncationH0' depends on axioms: [propext, Classical.choice, Quot.sound]
+ArithCoh.SerreLambda.commonCechTruncationH1 {K : Type} [Field K] [NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (L : C.X.Modules)
+  (hL : ArithCoh.RelativeCanonical.LocallyRankOne L) :
+  ArithCoh.TwoTermH1 (ArithCoh.SerreLambda.commonCechTruncation C L) ≃ₗ[NumberField.RingOfIntegers K]
+    ArithCoh.Curves.HR (ArithCoh.Curves.baseHom C.f) L 1
+'ArithCoh.SerreLambda.commonCechTruncationH1' depends on axioms: [propext, Classical.choice, Quot.sound]
+ArithCoh.SerreLambda.commonCechPositiveHomology {K : Type} [Field K] [NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (L : C.X.Modules)
+  (hL : ArithCoh.RelativeCanonical.LocallyRankOne L) (m : ℕ) :
+  ↑(HomologicalComplex.homology
+        (ArithCoh.PNSerre.sheafCechComplex
+          (ArithCoh.Curves.baseAction (ArithCoh.PNCoh.pnBase (NumberField.RingOfIntegers K) C.dimension)
+            ((AlgebraicGeometry.Scheme.Modules.pushforward C.embedding).obj L))
+          (ArithCoh.PNCoh.pnSys (NumberField.RingOfIntegers K) C.dimension))
+        (m + 1)) ≃ₗ[NumberField.RingOfIntegers K]
+    ArithCoh.Curves.HR (ArithCoh.Curves.baseHom C.f) L (m + 1)
+'ArithCoh.SerreLambda.commonCechPositiveHomology' depends on axioms: [propext, Classical.choice, Quot.sound]

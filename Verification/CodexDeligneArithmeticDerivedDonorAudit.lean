@@ -1,0 +1,30 @@
+import RequestProject.SerreLambda.CommonCechFiniteModel
+
+#check ArithCoh.SerreLambda.arithmetic_HR_subsingleton
+#print axioms ArithCoh.SerreLambda.arithmetic_HR_subsingleton
+#check ArithCoh.SerreLambda.commonCechHomologySubsingleton
+#print axioms ArithCoh.SerreLambda.commonCechHomologySubsingleton
+#check ArithCoh.SerreLambda.exists_commonCechFiniteModel
+#print axioms ArithCoh.SerreLambda.exists_commonCechFiniteModel
+#check ArithCoh.SerreLambda.commonCechFiniteModel
+#print axioms ArithCoh.SerreLambda.commonCechFiniteModel
+#check ArithCoh.SerreLambda.commonCechModelToFull
+#print axioms ArithCoh.SerreLambda.commonCechModelToFull
+#check ArithCoh.SerreLambda.commonCechModelToFull_quasiIso
+#print axioms ArithCoh.SerreLambda.commonCechModelToFull_quasiIso
+#check ArithCoh.SerreLambda.commonCechModelToFullZ
+#print axioms ArithCoh.SerreLambda.commonCechModelToFullZ
+#check ArithCoh.SerreLambda.commonCechModelToFullZ_quasiIso
+#print axioms ArithCoh.SerreLambda.commonCechModelToFullZ_quasiIso
+#check ArithCoh.SerreLambda.fullAtlasPositiveHomologyEquiv
+#print axioms ArithCoh.SerreLambda.fullAtlasPositiveHomologyEquiv
+#check ArithCoh.SerreLambda.fullAtlasZeroHomologyEquiv
+#print axioms ArithCoh.SerreLambda.fullAtlasZeroHomologyEquiv
+#check ArithCoh.SerreLambda.fullAtlasHomologyEquiv
+#print axioms ArithCoh.SerreLambda.fullAtlasHomologyEquiv
+#check ArithCoh.SerreLambda.commonCechTruncationH0
+#print axioms ArithCoh.SerreLambda.commonCechTruncationH0
+#check ArithCoh.SerreLambda.commonCechTruncationH1
+#print axioms ArithCoh.SerreLambda.commonCechTruncationH1
+#check ArithCoh.SerreLambda.commonCechPositiveHomology
+#print axioms ArithCoh.SerreLambda.commonCechPositiveHomology
