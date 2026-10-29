@@ -1658,3 +1658,13 @@ Laplacian. Explicit polynomial-Gaussian integrability supplies those hypotheses
 for every positive-time complex Gaussian column. The full Gaussian integral
 operator/heat-semigroup identification, uniform geometric kernel bounds and
 D4–D6 endpoints remain open.
+
+### 2026-10-29 — strong original Gaussian-column heat equation
+
+Five fresh default-limit builds and 19 requested ordinary axiom reports pass in
+`verification/jorgenson-degeneration-radial-gaussian-strong-pde-20261029/receipt.json`.
+Polynomial Gaussian columns have produced genuine L² continuity and derivatives
+from dominated literal difference quotients. The normalized literal Gaussian
+column solves the SAME original free radial unbounded Laplace heat equation
+strongly, with domain membership produced. The full Gaussian integral-operator
+identification is still open; no geometric degeneration endpoint is claimed.
