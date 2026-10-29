@@ -1,0 +1,21 @@
+import RequestProject.Jorgenson.Degeneration.SpinRadialAngularMass
+import RequestProject.Jorgenson.Degeneration.SpinRadialAngularHeatLocalization
+import RequestProject.Jorgenson.Degeneration.PlumbingGraftedMetric
+
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialAngularWeight
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialAngularWeight_nonneg
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialAngularWeight_le_potential
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialAngularWeight_bound
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialAngularWeight_continuous
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialPotential_integrand_integrable
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialPotentialMultiplier_inner_integral
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialAngularMass_integrable
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialAngularMass_le_potential
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialAngularMass_le_spin_energy
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialAngularWeight_window
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialAngularMass_window
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialModeHeat_angular_mass
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialModeHeat_window_mass_decay
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedMetric_exterior_weight
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedMetric_neck_weight
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedCoreLength_exact
