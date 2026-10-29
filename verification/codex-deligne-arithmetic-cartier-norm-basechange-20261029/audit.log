@@ -1,0 +1,106 @@
+'ArithCoh.Deligne.arithmeticCartierGenericAlgebraCancellation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Deligne.arithmeticCartierGenericSectionCancellation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Deligne.arithmeticCartierGenericAlgebraCancellation_tmul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Deligne.arithmeticCartierGenericSectionCancellation_tmul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Deligne.arithmeticCartierH0ToGenericSections' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.arithmeticCartierH0ToGenericSections_tmul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.arithmeticCartierGenericSectionCancellation_nativeH0_square' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Deligne.arithmeticCartierGenericSectionCancellation_multiplication' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Deligne.arithmeticCartierLocalizedTensor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.arithmeticCartierGenericTensor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.arithmeticCartierGenericKToH0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.arithmeticCartierH0ToLocalSections' depends on axioms: [propext, Classical.choice, Quot.sound]
+ArithCoh.Deligne.arithmeticCartierGenericAlgebraCancellation {K : Type} [Field K] [NumberField K]
+  (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K) (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f)
+  (v : IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers K)) :
+  TensorProduct (ArithCoh.Deligne.arithmeticCartierLocalBase v) K
+      (ArithCoh.Deligne.arithmeticCartierLocalAlgebra C E v) ≃ₐ[K]
+    ArithCoh.Deligne.arithmeticCartierGenericAlgebra C E
+ArithCoh.Deligne.arithmeticCartierGenericSectionCancellation {K : Type} [Field K] [NumberField K]
+  (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K) (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f)
+  (v : IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers K)) (N : C.X.Modules) :
+  TensorProduct (ArithCoh.Deligne.arithmeticCartierLocalBase v) K
+      (TensorProduct (↑(E.D.presheaf.obj (Opposite.op ⊤)))
+        (TensorProduct (NumberField.RingOfIntegers K) (ArithCoh.Deligne.arithmeticCartierLocalBase v)
+          ↑(E.D.presheaf.obj (Opposite.op ⊤)))
+        (RestrictScalars (NumberField.RingOfIntegers K) ↑(E.D.presheaf.obj (Opposite.op ⊤))
+          ↑(((AlgebraicGeometry.Scheme.Modules.pullback E.ι).obj N).presheaf.obj (Opposite.op ⊤)))) ≃ₗ[K]
+    TensorProduct (↑(E.D.presheaf.obj (Opposite.op ⊤)))
+      (TensorProduct (NumberField.RingOfIntegers K) K ↑(E.D.presheaf.obj (Opposite.op ⊤)))
+      (RestrictScalars (NumberField.RingOfIntegers K) ↑(E.D.presheaf.obj (Opposite.op ⊤))
+        ↑(((AlgebraicGeometry.Scheme.Modules.pullback E.ι).obj N).presheaf.obj (Opposite.op ⊤)))
+ArithCoh.Deligne.arithmeticCartierGenericAlgebraCancellation_tmul {K : Type} [Field K] [NumberField K]
+  (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K) (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f)
+  (v : IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers K)) (x : K)
+  (r : ArithCoh.Deligne.arithmeticCartierLocalBase v) (b : ↑(E.D.presheaf.obj (Opposite.op ⊤))) :
+  (ArithCoh.Deligne.arithmeticCartierGenericAlgebraCancellation C E v)
+      (x ⊗ₜ[ArithCoh.Deligne.arithmeticCartierLocalBase v] (r ⊗ₜ[NumberField.RingOfIntegers K] b)) =
+    ((ArithCoh.Mumford.OriginalS6Divisor.originalHeightOneToNumberField v) r * x) ⊗ₜ[NumberField.RingOfIntegers K] b
+ArithCoh.Deligne.arithmeticCartierGenericSectionCancellation_tmul {K : Type} [Field K] [NumberField K]
+  (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K) (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f)
+  (v : IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers K)) (N : C.X.Modules) (x : K)
+  (r : ArithCoh.Deligne.arithmeticCartierLocalBase v) (b : ↑(E.D.presheaf.obj (Opposite.op ⊤)))
+  (p :
+    RestrictScalars (NumberField.RingOfIntegers K) ↑(E.D.presheaf.obj (Opposite.op ⊤))
+      ↑(((AlgebraicGeometry.Scheme.Modules.pullback E.ι).obj N).presheaf.obj (Opposite.op ⊤))) :
+  (ArithCoh.Deligne.arithmeticCartierGenericSectionCancellation C E v N)
+      (x ⊗ₜ[ArithCoh.Deligne.arithmeticCartierLocalBase v]
+        (r ⊗ₜ[NumberField.RingOfIntegers K] b ⊗ₜ[↑(E.D.presheaf.obj (Opposite.op ⊤))] p)) =
+    ((ArithCoh.Mumford.OriginalS6Divisor.originalHeightOneToNumberField v) r * x) ⊗ₜ[NumberField.RingOfIntegers K]
+        1 ⊗ₜ[↑(E.D.presheaf.obj (Opposite.op ⊤))]
+      (b • p)
+ArithCoh.Deligne.arithmeticCartierH0ToGenericSections {K : Type} [Field K] [NumberField K]
+  (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K) (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f)
+  (N : C.X.Modules) :
+  TensorProduct (NumberField.RingOfIntegers K) K
+      (ArithCoh.Curves.HR (ArithCoh.Curves.baseHom (CategoryTheory.CategoryStruct.comp E.ι C.f))
+        ((AlgebraicGeometry.Scheme.Modules.pullback E.ι).obj N) 0) ≃ₗ[K]
+    TensorProduct (↑(E.D.presheaf.obj (Opposite.op ⊤)))
+      (TensorProduct (NumberField.RingOfIntegers K) K ↑(E.D.presheaf.obj (Opposite.op ⊤)))
+      (RestrictScalars (NumberField.RingOfIntegers K) ↑(E.D.presheaf.obj (Opposite.op ⊤))
+        ↑(((AlgebraicGeometry.Scheme.Modules.pullback E.ι).obj N).presheaf.obj (Opposite.op ⊤)))
+ArithCoh.Deligne.arithmeticCartierH0ToGenericSections_tmul {K : Type} [Field K] [NumberField K]
+  (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K) (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f)
+  (N : C.X.Modules) (x : K)
+  (w :
+    ArithCoh.Curves.HR (ArithCoh.Curves.baseHom (CategoryTheory.CategoryStruct.comp E.ι C.f))
+      ((AlgebraicGeometry.Scheme.Modules.pullback E.ι).obj N) 0) :
+  (ArithCoh.Deligne.arithmeticCartierH0ToGenericSections C E N) (x ⊗ₜ[NumberField.RingOfIntegers K] w) =
+    x ⊗ₜ[NumberField.RingOfIntegers K] 1 ⊗ₜ[↑(E.D.presheaf.obj (Opposite.op ⊤))]
+      (ArithCoh.DRR.Divisor.H0LinearEquiv (ArithCoh.Curves.baseHom (CategoryTheory.CategoryStruct.comp E.ι C.f)) ⋯
+          ((AlgebraicGeometry.Scheme.Modules.pullback E.ι).obj N))
+        w
+ArithCoh.Deligne.arithmeticCartierGenericSectionCancellation_nativeH0_square {K : Type} [Field K] [NumberField K]
+  (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K) (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f)
+  (v : IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers K)) (N : C.X.Modules) :
+  ArithCoh.Deligne.arithmeticCartierGenericSectionCancellation C E v N =
+    ArithCoh.Deligne.arithmeticCartierGenericKToH0 C E v N ≪≫ₗ
+      ArithCoh.Deligne.arithmeticCartierH0ToGenericSections C E N
+ArithCoh.Deligne.arithmeticCartierGenericSectionCancellation_multiplication {K : Type} [Field K] [NumberField K]
+  (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K) (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f)
+  (v : IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers K)) (L M : C.X.Modules)
+  (hL : ArithCoh.RelativeCanonical.LocallyRankOne L) (hM : ArithCoh.RelativeCanonical.LocallyRankOne M) (x y : K)
+  (n : ArithCoh.Deligne.arithmeticCartierLocalSections C E v L)
+  (m : ArithCoh.Deligne.arithmeticCartierLocalSections C E v M) :
+  (ArithCoh.Deligne.arithmeticCartierGenericSectionCancellation C E v (ArithCoh.RelativeCanonical.sheafTensor L M))
+      ((x * y) ⊗ₜ[ArithCoh.Deligne.arithmeticCartierLocalBase v]
+        (ArithCoh.Deligne.arithmeticCartierLocalizedTensor C E v L M hL hM)
+          (n ⊗ₜ[ArithCoh.Deligne.arithmeticCartierLocalAlgebra C E v] m)) =
+    (ArithCoh.Deligne.arithmeticCartierGenericTensor C E L M hL hM)
+      ((ArithCoh.Deligne.arithmeticCartierGenericSectionCancellation C E v L)
+          (x ⊗ₜ[ArithCoh.Deligne.arithmeticCartierLocalBase v]
+            n) ⊗ₜ[ArithCoh.Deligne.arithmeticCartierGenericAlgebra C E]
+        (ArithCoh.Deligne.arithmeticCartierGenericSectionCancellation C E v M)
+          (y ⊗ₜ[ArithCoh.Deligne.arithmeticCartierLocalBase v] m))

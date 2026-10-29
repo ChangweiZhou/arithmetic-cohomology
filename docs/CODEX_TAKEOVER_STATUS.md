@@ -623,3 +623,27 @@ Mumford/isometry. FULL paper ACTIVE; independent Mumford12, higher-rank perfect
 derived determinant attachment and absolute metrics remain open. Required
 SAME-global-e original-point residue glue is being composed in an isolated
 Jorgenson receiver, preserving this norm-descent critical path.
+
+## WHOLE original section and multiplication generic square — checked 2026-10-29
+
+`ArithmeticCartierNormBaseChange` constructs actual local→generic algebra and
+coefficient-section cancellation, with exact original coefficient formulas.
+The WHOLE section map equals the SAME published native H0 route. FULL original
+geometric tensor multiplication commutes on EVERY local coefficient section.
+No base-change square/scalar/basis equality or final determinant map is supplied.
+Private tensor generator induction proves the square before specialization;
+EXACT accepted canonical scalar-parent constructors preserve literal actions.
+
+Receipt `verification/codex-deligne-arithmetic-cartier-norm-basechange-20261029`
+binds12 standard-only ordinary/type reports,all8 new types printed,and322 exact
+source owners (1fresh,321retained). New defaults; no optional-index exclusion,
+new limit or transported scalar action. Existing owners unchanged.
+
+Next genuine arrow: transport local coefficient frames and compare local
+DETERMINANT norm maps to the SAME canonical generic map,then global lattice
+descent. Section/multiplication compatibility alone does not close these.
+FULL Deligne paper ACTIVE; graded cube/coherence,independent Mumford12,
+higher-rank perfect derived determinant attachment and absolute metrics open.
+The required SAME-global-e coordinate packet a57e43375 was integrated unchanged
+on Jorgenson as96a905dcc with independent377-source/12-report validation;
+its finite moduleSpecΓ/Cartier-frame and metric gates remain separate.
