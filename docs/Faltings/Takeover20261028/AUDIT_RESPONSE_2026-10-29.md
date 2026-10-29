@@ -153,3 +153,9 @@ Direct full-original-test weak uniqueness via actual smooth mean-zero
 Poisson surjectivity and actual L2 density is implemented and under audit.
 No intrinsic pole/frame metric covariance or final original FRR is claimed
 until the actual same-function/map comparisons and remaining consumers pass.
+
+## Historical Green reconciliation and direct metric consumer
+
+October11 FALTINGS_NORMALIZED_GREEN_2026-10-11.verification.json already accepted the actual real normalized fixed-pole potential, global L1, zero mean, smooth logarithmic regular part and full original smooth-test weak equation. That construction is CLOSED. Current-source9e37d4 requalified those existing producers; it did not construct Green anew. New75d9/5799081 supply L2/full-test uniqueness downstream. Coordinate covariance reuses the existing Theorem1OriginalGreenResidueCovariance argument narrowly; the current new checkpoint checks it and consumes it in actual chart coefficient-norm cancellation, including z'=az.
+
+The discharged metric obligation is coordinate scaling of the SAME original Green regularization against inverse cotangent coefficients. This is not yet the actual omegaAdj/Cartier tensor-fibre metric or native complex determinant comparison. For a horizontal prime of degree greater than one, cancellation of the local pole factor retains the product of OTHER support Green values; that factor must enter the final determinant comparison. Old CanonicalResiduePointNorm/Metric sources are explicitly uncompiled and cannot be treated as accepted maps. No more broad Green reconstruction/qualification lane is active.

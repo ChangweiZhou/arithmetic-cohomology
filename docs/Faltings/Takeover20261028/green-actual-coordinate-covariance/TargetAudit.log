@@ -1,0 +1,146 @@
+'ArithCoh.Faltings.RiemannRochConstruction.actualGreenCanonicalResidueLog' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Faltings.RiemannRochConstruction.actualGreenResidue_chart_change' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Faltings.RiemannRochConstruction.actualGreenResidue_rescaling' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Faltings.RiemannRochConstruction.actualGreenResidue_rescaling_norm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Faltings.RiemannRochConstruction.actualGreenResidue_chart_norm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.complexFibreMultiplicativeGreen_ratio_limit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Faltings.RiemannRochConstruction.actualGreenResidue_chart_change : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth :
+    AlgebraicGeometry.SmoothOfRelativeDimension 1
+      (ArithCoh.Archimedean.genericFibreMap C.toProjectiveFlatRelativeCurve))
+  (FP :
+    ArithCoh.Archimedean.ComplexFibreFiniteFramePartition C.toProjectiveFlatRelativeCurve σ hSmooth
+      (SheafOfModules.unit C.X.ringCatSheaf))
+  (A :
+    ArithCoh.Archimedean.ComplexFibreSmoothAreaDensity C.toProjectiveFlatRelativeCurve σ hSmooth
+      (SheafOfModules.unit C.X.ringCatSheaf))
+  (hConnected : PreconnectedSpace (ArithCoh.Archimedean.ComplexRationalPoint C.toProjectiveFlatRelativeCurve σ))
+  (q : ArithCoh.Archimedean.ComplexRationalPoint C.toProjectiveFlatRelativeCurve σ)
+  (j :
+    ArithCoh.Archimedean.ComplexFibreLineFrameChartIndex C.toProjectiveFlatRelativeCurve σ
+      (SheafOfModules.unit C.X.ringCatSheaf)),
+  ArithCoh.Archimedean.complexFibreCutoffLogChartPole C.toProjectiveFlatRelativeCurve σ hSmooth q ∈
+      ((ArithCoh.Archimedean.complexFibreLineFrameChart C.toProjectiveFlatRelativeCurve σ hSmooth
+                (SheafOfModules.unit C.X.ringCatSheaf)
+                (ArithCoh.Archimedean.complexFibreCanonicalUnitFrameChart C.toProjectiveFlatRelativeCurve σ
+                  q)).symm.trans
+          (ArithCoh.Archimedean.complexFibreLineFrameChart C.toProjectiveFlatRelativeCurve σ hSmooth
+            (SheafOfModules.unit C.X.ringCatSheaf) j)).source →
+    let O := SheafOfModules.unit C.X.ringCatSheaf;
+    have i := ArithCoh.Archimedean.complexFibreCanonicalUnitFrameChart C.toProjectiveFlatRelativeCurve σ q;
+    have z := ArithCoh.Archimedean.complexFibreCutoffLogChartPole C.toProjectiveFlatRelativeCurve σ hSmooth q;
+    have f :=
+      (ArithCoh.Archimedean.complexFibreLineFrameChart C.toProjectiveFlatRelativeCurve σ hSmooth O i).symm.trans
+        (ArithCoh.Archimedean.complexFibreLineFrameChart C.toProjectiveFlatRelativeCurve σ hSmooth O j);
+    Filter.Tendsto
+      (fun w =>
+        ArithCoh.Archimedean.complexFibreMultiplicativeGreen C.toProjectiveFlatRelativeCurve σ hSmooth FP A hConnected q
+            (↑(ArithCoh.Archimedean.complexFibreLineFrameChart C.toProjectiveFlatRelativeCurve σ hSmooth O i).symm w) /
+          ‖↑f w - ↑f z‖)
+      (nhdsWithin z {z}ᶜ)
+      (nhds
+        (Real.exp
+          (ArithCoh.Faltings.RiemannRochConstruction.actualGreenCanonicalResidueLog C σ hSmooth FP A hConnected q -
+            Real.log ‖deriv (↑f) z‖)))
+@ArithCoh.Faltings.RiemannRochConstruction.actualGreenResidue_rescaling : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth :
+    AlgebraicGeometry.SmoothOfRelativeDimension 1
+      (ArithCoh.Archimedean.genericFibreMap C.toProjectiveFlatRelativeCurve))
+  (FP :
+    ArithCoh.Archimedean.ComplexFibreFiniteFramePartition C.toProjectiveFlatRelativeCurve σ hSmooth
+      (SheafOfModules.unit C.X.ringCatSheaf))
+  (A :
+    ArithCoh.Archimedean.ComplexFibreSmoothAreaDensity C.toProjectiveFlatRelativeCurve σ hSmooth
+      (SheafOfModules.unit C.X.ringCatSheaf))
+  (hConnected : PreconnectedSpace (ArithCoh.Archimedean.ComplexRationalPoint C.toProjectiveFlatRelativeCurve σ))
+  (q : ArithCoh.Archimedean.ComplexRationalPoint C.toProjectiveFlatRelativeCurve σ) (a : ℂ),
+  a ≠ 0 →
+    have i := ArithCoh.Archimedean.complexFibreCanonicalUnitFrameChart C.toProjectiveFlatRelativeCurve σ q;
+    have z := ArithCoh.Archimedean.complexFibreCutoffLogChartPole C.toProjectiveFlatRelativeCurve σ hSmooth q;
+    Filter.Tendsto
+      (fun w =>
+        ArithCoh.Archimedean.complexFibreMultiplicativeGreen C.toProjectiveFlatRelativeCurve σ hSmooth FP A hConnected q
+            (↑(ArithCoh.Archimedean.complexFibreLineFrameChart C.toProjectiveFlatRelativeCurve σ hSmooth
+                    (SheafOfModules.unit C.X.ringCatSheaf) i).symm
+              w) /
+          ‖a * w - a * z‖)
+      (nhdsWithin z {z}ᶜ)
+      (nhds
+        (Real.exp
+          (ArithCoh.Faltings.RiemannRochConstruction.actualGreenCanonicalResidueLog C σ hSmooth FP A hConnected q -
+            Real.log ‖a‖)))
+@ArithCoh.Faltings.RiemannRochConstruction.actualGreenResidue_rescaling_norm : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth :
+    AlgebraicGeometry.SmoothOfRelativeDimension 1
+      (ArithCoh.Archimedean.genericFibreMap C.toProjectiveFlatRelativeCurve))
+  (FP :
+    ArithCoh.Archimedean.ComplexFibreFiniteFramePartition C.toProjectiveFlatRelativeCurve σ hSmooth
+      (SheafOfModules.unit C.X.ringCatSheaf))
+  (A :
+    ArithCoh.Archimedean.ComplexFibreSmoothAreaDensity C.toProjectiveFlatRelativeCurve σ hSmooth
+      (SheafOfModules.unit C.X.ringCatSheaf))
+  (hConnected : PreconnectedSpace (ArithCoh.Archimedean.ComplexRationalPoint C.toProjectiveFlatRelativeCurve σ))
+  (q : ArithCoh.Archimedean.ComplexRationalPoint C.toProjectiveFlatRelativeCurve σ) (a c : ℂ),
+  a ≠ 0 →
+    ‖a⁻¹ * c‖ *
+        Real.exp
+          (-(ArithCoh.Faltings.RiemannRochConstruction.actualGreenCanonicalResidueLog C σ hSmooth FP A hConnected q -
+              Real.log ‖a‖)) =
+      ‖c‖ *
+        Real.exp
+          (-ArithCoh.Faltings.RiemannRochConstruction.actualGreenCanonicalResidueLog C σ hSmooth FP A hConnected q)
+@ArithCoh.Faltings.RiemannRochConstruction.actualGreenResidue_chart_norm : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth :
+    AlgebraicGeometry.SmoothOfRelativeDimension 1
+      (ArithCoh.Archimedean.genericFibreMap C.toProjectiveFlatRelativeCurve))
+  (FP :
+    ArithCoh.Archimedean.ComplexFibreFiniteFramePartition C.toProjectiveFlatRelativeCurve σ hSmooth
+      (SheafOfModules.unit C.X.ringCatSheaf))
+  (A :
+    ArithCoh.Archimedean.ComplexFibreSmoothAreaDensity C.toProjectiveFlatRelativeCurve σ hSmooth
+      (SheafOfModules.unit C.X.ringCatSheaf))
+  (hConnected : PreconnectedSpace (ArithCoh.Archimedean.ComplexRationalPoint C.toProjectiveFlatRelativeCurve σ))
+  (q : ArithCoh.Archimedean.ComplexRationalPoint C.toProjectiveFlatRelativeCurve σ)
+  (j :
+    ArithCoh.Archimedean.ComplexFibreLineFrameChartIndex C.toProjectiveFlatRelativeCurve σ
+      (SheafOfModules.unit C.X.ringCatSheaf)),
+  ArithCoh.Archimedean.complexFibreCutoffLogChartPole C.toProjectiveFlatRelativeCurve σ hSmooth q ∈
+      ((ArithCoh.Archimedean.complexFibreLineFrameChart C.toProjectiveFlatRelativeCurve σ hSmooth
+                (SheafOfModules.unit C.X.ringCatSheaf)
+                (ArithCoh.Archimedean.complexFibreCanonicalUnitFrameChart C.toProjectiveFlatRelativeCurve σ
+                  q)).symm.trans
+          (ArithCoh.Archimedean.complexFibreLineFrameChart C.toProjectiveFlatRelativeCurve σ hSmooth
+            (SheafOfModules.unit C.X.ringCatSheaf) j)).source →
+    ∀ (c : ℂ),
+      have f :=
+        (ArithCoh.Archimedean.complexFibreLineFrameChart C.toProjectiveFlatRelativeCurve σ hSmooth
+                (SheafOfModules.unit C.X.ringCatSheaf)
+                (ArithCoh.Archimedean.complexFibreCanonicalUnitFrameChart C.toProjectiveFlatRelativeCurve σ
+                  q)).symm.trans
+          (ArithCoh.Archimedean.complexFibreLineFrameChart C.toProjectiveFlatRelativeCurve σ hSmooth
+            (SheafOfModules.unit C.X.ringCatSheaf) j);
+      have a :=
+        deriv (↑f) (ArithCoh.Archimedean.complexFibreCutoffLogChartPole C.toProjectiveFlatRelativeCurve σ hSmooth q);
+      ‖a⁻¹ * c‖ *
+          Real.exp
+            (-(ArithCoh.Faltings.RiemannRochConstruction.actualGreenCanonicalResidueLog C σ hSmooth FP A hConnected q -
+                Real.log ‖a‖)) =
+        ‖c‖ *
+          Real.exp
+            (-ArithCoh.Faltings.RiemannRochConstruction.actualGreenCanonicalResidueLog C σ hSmooth FP A hConnected q)

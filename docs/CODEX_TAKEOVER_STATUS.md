@@ -15,6 +15,14 @@ is intermediate until covariance/identification is proved),
 for every supplied area density, including genus zero. The existing reviewed
 source still uses its superseded divisor interface; no final acceptance is claimed.
 
+## Immediate remaining hypotheses of the final intrinsic formula — 2026-10-29
+
+1. Intrinsic original Green pole/coordinate and actual omegaAdj sheaf-frame metric covariance. SAME original full-test Green uniqueness is now checked/published5799081a1; a.e. uniqueness alone does not discharge this metric gate.
+2. SAME canonical omegaAdj/global-e/Cartier point receiver and native complex determinant norm comparison, preserving actual maps and bases. The finite native trace/product/log half is already checked.
+3. Actual horizontal adjunction consumer using those two halves, then the horizontal quadratic head and connectedness from hGI, and the final original line-bundle assembly above.
+
+Only this chain is active. Abstract spectral reconstruction, general duality, bulk analytic migration, historical Serre scalar, and optional generic norm machinery are dropped.
+
 ## Checked inputs
 
 * Finite square-CI Tate algebra: actual difference matrix and derived fibre
@@ -639,3 +647,12 @@ actualGreenSmoothMeanZeroPoisson constructs smooth normalized solutions for ever
 323exact source/config pins;independent selected producer/importing audits in exact-current source fixture and publication;both7standard-only ordinary reports including3LITERAL original-type certificates. New source default limits;historical input scoped options retained explicitly. Receipt:docs/Faltings/Takeover20261028/green-actual-original-weak-uniqueness/receipt.json.
 
 Next:Actual normalized Green pole/coordinate/sheaf-frame covariance,then SAME-e/native metric receiver and honest intrinsic line-bundle FRR assembly.
+
+
+## Actual Green coordinate covariance and direct residue coefficient norm cancellation —2026-10-29
+
+Reuses the EXISTING original Green coordinate-limit argument narrowly (Theorem1OriginalGreenResidueCovariance),freshly checks its actual ratio producer,and proves explicit z′=az norm cancellation plus EVERY actual original chart-overlap specialization on arithmetic surfaces. This is reuse/qualification of old coordinate mathematics with a direct coefficient-norm consumer,not a reconstruction of the October11 accepted Green function. No M5/spectral model or target limit input. Does not claim actual omegaAdj sheaf metric/native determinant attachment.
+
+325exact source/config pins;independent selected producer/importing audits in exact-current source fixture and publication;both6standard-only ordinary reports including0LITERAL original-type certificates. New source default limits;historical input scoped options retained explicitly. Receipt:docs/Faltings/Takeover20261028/green-actual-coordinate-covariance/receipt.json.
+
+Next:Immediately attach actual omegaAdj/e/Cartier residue coefficients to this intrinsic coordinate norm and compare SAME native complex determinant maps.
