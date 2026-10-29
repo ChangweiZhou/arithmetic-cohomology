@@ -1489,3 +1489,18 @@ This closes global cusp-limit metric gluing, subject to the recorded audit.
 D1 remains OPEN: native global area attachment and full paper comparison (2.4)
 are still required. This is not a model kernel, relative trace or full paper
 endpoint, and D3/D4 remain open.
+
+## Native global area attached to actual cusp-limit metric (2026-10-29)
+
+`cuspGlobalArea` now constructs the native global area of the SAME produced
+`cuspGlobalMetric` on the original punctured normalization. Original compact
+normalization charts supply second-countability; an actual cusp point supplies
+nonemptiness. `cuspGlobalArea_chart_integral` identifies global area on every
+measurable chart subset with the integral of the SAME actual cusp metric
+weight over its original coordinate region.
+
+Receipt: `verification/jorgenson-degeneration-global-cusp-area-20261029/receipt.json`.
+The paper's (2.4) concerns volumes of cusp neighborhoods (complements of the
+fixed exterior W), not total normalization volume. Its actual neighborhood
+identification and quantitative comparison remain open. No full D1 endpoint
+is claimed from measure construction alone.
