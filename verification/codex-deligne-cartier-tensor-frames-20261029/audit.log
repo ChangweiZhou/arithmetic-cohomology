@@ -1,0 +1,80 @@
+ArithCoh.Deligne.arithmeticCartierLeftFrameIso {K : Type} [Field K] [NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f)
+  {L M : C.X.Modules} (a : ArithCoh.DRR.Divisor.AffineCommonFrames L M) :
+  (AlgebraicGeometry.Scheme.Modules.pullback E.ι).obj L ≅
+    ArithCoh.Geom.chartModule (fun i => (TopologicalSpace.Opens.map E.ι.base).obj (a.U i))
+      (ArithCoh.DRR.Divisor.pullbackCocycle E.ι (ArithCoh.RelativeCanonical.lineFrameCocycle a.U a.A))
+'ArithCoh.Deligne.arithmeticCartierLeftFrameIso' depends on axioms: [propext, Classical.choice, Quot.sound]
+ArithCoh.Deligne.arithmeticCartierRightFrameIso {K : Type} [Field K] [NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f)
+  {L M : C.X.Modules} (a : ArithCoh.DRR.Divisor.AffineCommonFrames L M) :
+  (AlgebraicGeometry.Scheme.Modules.pullback E.ι).obj M ≅
+    ArithCoh.Geom.chartModule (fun i => (TopologicalSpace.Opens.map E.ι.base).obj (a.U i))
+      (ArithCoh.DRR.Divisor.pullbackCocycle E.ι (ArithCoh.RelativeCanonical.lineFrameCocycle a.U a.B))
+'ArithCoh.Deligne.arithmeticCartierRightFrameIso' depends on axioms: [propext, Classical.choice, Quot.sound]
+ArithCoh.Deligne.arithmeticCartierProductFrameIso {K : Type} [Field K] [NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f)
+  {L M : C.X.Modules} (a : ArithCoh.DRR.Divisor.AffineCommonFrames L M) :
+  (AlgebraicGeometry.Scheme.Modules.pullback E.ι).obj (ArithCoh.RelativeCanonical.sheafTensor L M) ≅
+    ArithCoh.Geom.chartModule (fun i => (TopologicalSpace.Opens.map E.ι.base).obj (a.U i))
+      (ArithCoh.DRR.Divisor.pullbackCocycle E.ι
+        (ArithCoh.RelativeCanonical.productChartCocycle (ArithCoh.RelativeCanonical.lineFrameCocycle a.U a.A)
+          (ArithCoh.RelativeCanonical.lineFrameCocycle a.U a.B)))
+'ArithCoh.Deligne.arithmeticCartierProductFrameIso' depends on axioms: [propext, Classical.choice, Quot.sound]
+ArithCoh.Deligne.arithmeticCartierTensorFrameIso {K : Type} [Field K] [NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f)
+  {L M : C.X.Modules} (a : ArithCoh.DRR.Divisor.AffineCommonFrames L M) :
+  ArithCoh.RelativeCanonical.sheafTensor ((AlgebraicGeometry.Scheme.Modules.pullback E.ι).obj L)
+      ((AlgebraicGeometry.Scheme.Modules.pullback E.ι).obj M) ≅
+    ArithCoh.Geom.chartModule (fun i => (TopologicalSpace.Opens.map E.ι.base).obj (a.U i))
+      (ArithCoh.DRR.Divisor.pullbackCocycle E.ι
+        (ArithCoh.RelativeCanonical.productChartCocycle (ArithCoh.RelativeCanonical.lineFrameCocycle a.U a.A)
+          (ArithCoh.RelativeCanonical.lineFrameCocycle a.U a.B)))
+'ArithCoh.Deligne.arithmeticCartierTensorFrameIso' depends on axioms: [propext, Classical.choice, Quot.sound]
+ArithCoh.Deligne.arithmeticCartierTensorComparison_frame_square {K : Type} [Field K] [NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f)
+  {L M : C.X.Modules} (a : ArithCoh.DRR.Divisor.AffineCommonFrames L M) :
+  CategoryTheory.CategoryStruct.comp (ArithCoh.Deligne.arithmeticCartierTensorComparison C E L M)
+      (ArithCoh.Deligne.arithmeticCartierTensorFrameIso C E a).hom =
+    (ArithCoh.Deligne.arithmeticCartierProductFrameIso C E a).hom
+'ArithCoh.Deligne.arithmeticCartierTensorComparison_frame_square' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ArithCoh.Deligne.arithmeticCartierTensorIsoOn {K : Type} [Field K] [NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f)
+  {L M : C.X.Modules} (a : ArithCoh.DRR.Divisor.AffineCommonFrames L M) :
+  (AlgebraicGeometry.Scheme.Modules.pullback E.ι).obj (ArithCoh.RelativeCanonical.sheafTensor L M) ≅
+    ArithCoh.RelativeCanonical.sheafTensor ((AlgebraicGeometry.Scheme.Modules.pullback E.ι).obj L)
+      ((AlgebraicGeometry.Scheme.Modules.pullback E.ι).obj M)
+'ArithCoh.Deligne.arithmeticCartierTensorIsoOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+ArithCoh.Deligne.arithmeticCartierTensorIsoOn_hom {K : Type} [Field K] [NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f)
+  {L M : C.X.Modules} (a : ArithCoh.DRR.Divisor.AffineCommonFrames L M) :
+  (ArithCoh.Deligne.arithmeticCartierTensorIsoOn C E a).hom = ArithCoh.Deligne.arithmeticCartierTensorComparison C E L M
+'ArithCoh.Deligne.arithmeticCartierTensorIsoOn_hom' depends on axioms: [propext, Classical.choice, Quot.sound]
+ArithCoh.Deligne.arithmeticCartierTensorIsoOn_independent {K : Type} [Field K] [NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f)
+  {L M : C.X.Modules} (a b : ArithCoh.DRR.Divisor.AffineCommonFrames L M) :
+  ArithCoh.Deligne.arithmeticCartierTensorIsoOn C E a = ArithCoh.Deligne.arithmeticCartierTensorIsoOn C E b
+'ArithCoh.Deligne.arithmeticCartierTensorIsoOn_independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+ArithCoh.Deligne.arithmeticCartierTensorComparison_isIso {K : Type} [Field K] [NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f)
+  {L M : C.X.Modules} (hL : ArithCoh.RelativeCanonical.LocallyRankOne L)
+  (hM : ArithCoh.RelativeCanonical.LocallyRankOne M) :
+  CategoryTheory.IsIso (ArithCoh.Deligne.arithmeticCartierTensorComparison C E L M)
+'ArithCoh.Deligne.arithmeticCartierTensorComparison_isIso' depends on axioms: [propext, Classical.choice, Quot.sound]
+ArithCoh.Deligne.arithmeticCartierTensorIso {K : Type} [Field K] [NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f)
+  {L M : C.X.Modules} (hL : ArithCoh.RelativeCanonical.LocallyRankOne L)
+  (hM : ArithCoh.RelativeCanonical.LocallyRankOne M) :
+  (AlgebraicGeometry.Scheme.Modules.pullback E.ι).obj (ArithCoh.RelativeCanonical.sheafTensor L M) ≅
+    ArithCoh.RelativeCanonical.sheafTensor ((AlgebraicGeometry.Scheme.Modules.pullback E.ι).obj L)
+      ((AlgebraicGeometry.Scheme.Modules.pullback E.ι).obj M)
+'ArithCoh.Deligne.arithmeticCartierTensorIso' depends on axioms: [propext, Classical.choice, Quot.sound]
+ArithCoh.Deligne.arithmeticCartierTensorIso_hom {K : Type} [Field K] [NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f)
+  {L M : C.X.Modules} (hL : ArithCoh.RelativeCanonical.LocallyRankOne L)
+  (hM : ArithCoh.RelativeCanonical.LocallyRankOne M) :
+  (ArithCoh.Deligne.arithmeticCartierTensorIso C E hL hM).hom =
+    ArithCoh.Deligne.arithmeticCartierTensorComparison C E L M
+'ArithCoh.Deligne.arithmeticCartierTensorIso_hom' depends on axioms: [propext, Classical.choice, Quot.sound]

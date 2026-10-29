@@ -338,3 +338,24 @@ The map and normalization are checked; its isomorphism for rank-one inputs,
 equality with the chosen-frame Γ tensor arrow and frame independence,
 global determinant norm, graded cube/descent/Mumford/metrics remain OPEN.
 Full Deligne paper formalization — ACTIVE.
+
+### Checked SAME-frame square and genuine Cartier tensor isomorphism (2026-10-29)
+
+`ArithmeticCartierTensorFrames.arithmeticCartierTensorComparison_frame_square`
+proves that the intrinsic map followed by the actual pulled-factor tensor
+frame equals the actual pulled ORIGINAL product frame. The proof uses actual
+adjunction injectivity and original chart unit generators; no compatibility
+square or inverse is an input. Genuine rank-one coefficients then produce
+`arithmeticCartierTensorComparison_isIso`, the actual isomorphism and its hom
+identity. `arithmeticCartierTensorIsoOn_independent` identifies the WHOLE
+sheaf isomorphisms produced by any two original common frames, because each
+hom is the same intrinsic map. Eleven ordinary exported-type/axiom reports
+are clean;286 source/object owners are bound (one fresh default-limit owner,
+285 rechecked published62a owners), with panic-free logs.
+
+This closes the actual sheaf comparison and its presentation independence.
+The chosen Γ tensor/H0 receiver still requires the intrinsic-section-unit
+triangle before its own frame independence is claimed. Global determinant
+norm, graded cube/descent, higher-rank perfect determinant attachment,
+independent constant12 Mumford and same-map metrics remain OPEN. Full Deligne
+paper formalization — ACTIVE.

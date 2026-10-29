@@ -1,0 +1,24 @@
+import RequestProject.Deligne.ArithmeticCartierTensorFrames
+
+#check ArithCoh.Deligne.arithmeticCartierLeftFrameIso
+#print axioms ArithCoh.Deligne.arithmeticCartierLeftFrameIso
+#check ArithCoh.Deligne.arithmeticCartierRightFrameIso
+#print axioms ArithCoh.Deligne.arithmeticCartierRightFrameIso
+#check ArithCoh.Deligne.arithmeticCartierProductFrameIso
+#print axioms ArithCoh.Deligne.arithmeticCartierProductFrameIso
+#check ArithCoh.Deligne.arithmeticCartierTensorFrameIso
+#print axioms ArithCoh.Deligne.arithmeticCartierTensorFrameIso
+#check ArithCoh.Deligne.arithmeticCartierTensorComparison_frame_square
+#print axioms ArithCoh.Deligne.arithmeticCartierTensorComparison_frame_square
+#check ArithCoh.Deligne.arithmeticCartierTensorIsoOn
+#print axioms ArithCoh.Deligne.arithmeticCartierTensorIsoOn
+#check ArithCoh.Deligne.arithmeticCartierTensorIsoOn_hom
+#print axioms ArithCoh.Deligne.arithmeticCartierTensorIsoOn_hom
+#check ArithCoh.Deligne.arithmeticCartierTensorIsoOn_independent
+#print axioms ArithCoh.Deligne.arithmeticCartierTensorIsoOn_independent
+#check ArithCoh.Deligne.arithmeticCartierTensorComparison_isIso
+#print axioms ArithCoh.Deligne.arithmeticCartierTensorComparison_isIso
+#check ArithCoh.Deligne.arithmeticCartierTensorIso
+#print axioms ArithCoh.Deligne.arithmeticCartierTensorIso
+#check ArithCoh.Deligne.arithmeticCartierTensorIso_hom
+#print axioms ArithCoh.Deligne.arithmeticCartierTensorIso_hom
