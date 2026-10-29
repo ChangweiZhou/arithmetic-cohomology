@@ -89,3 +89,21 @@ arithmetic surface remains required by paper7.2 and9.7/9.9; constant-rank
 projective-module algebra alone does not supply a vector bundle on C.X. This
 is a full-paper obligation within the surface scope, not an arbitrary-base
 or standalone arithmetic DRR expansion.
+
+### Checked actual higher-rank coefficient amplitude (2026-10-29)
+
+`ArithmeticQuasicoherentAmplitude.arithmetic_quasicoherent_HR_subsingleton`
+now proves all-q≥2 vanishing for any genuine quasicoherent coefficient on
+the original arithmetic surface. `ArithmeticBundleAmplitude` produces its
+finite-presentation and quasicoherence hypotheses from actual pointwise
+restriction isomorphisms to finite free sheaves, allowing locally varying
+rank, then derives `arithmeticBundle_HR_subsingleton`. These are default-limit
+producers with six clean ordinary exported-type/recursive axiom reports;
+their exact268-owner closure reuses266 published b461 source/object owners
+and adds two freshly checked owners. Receipts are
+`verification/codex-deligne-{quasicoherent,bundle}-amplitude-20261029`.
+
+Thus higher-rank coefficient vanishing is no longer an open gate. Actual
+higher-rank cohomology finiteness/perfect model, normalized RΓ/determinant
+attachment, intrinsic pairing/cube/descent, independent constant12 Mumford
+and metric comparisons remain open. Full Deligne paper — ACTIVE.

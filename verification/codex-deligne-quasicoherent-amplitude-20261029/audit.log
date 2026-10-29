@@ -1,0 +1,9 @@
+ArithCoh.SerreLambda.arithmetic_finiteAffineCover {K : Type} [Field K] [NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) : Nonempty (ArithCoh.Curves.FiniteAffineCover C.X)
+'ArithCoh.SerreLambda.arithmetic_finiteAffineCover' depends on axioms: [propext, Classical.choice, Quot.sound]
+ArithCoh.SerreLambda.arithmetic_quasicoherent_HR_subsingleton {K : Type} [Field K] [NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (L : C.X.Modules) [SheafOfModules.IsQuasicoherent L] (q : ℕ)
+  (hq : 2 ≤ q) : Subsingleton (ArithCoh.Curves.HR (ArithCoh.Curves.baseHom C.f) L q)
+'ArithCoh.SerreLambda.arithmetic_quasicoherent_HR_subsingleton' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

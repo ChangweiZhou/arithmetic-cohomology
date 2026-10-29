@@ -1,0 +1,6 @@
+import RequestProject.SerreLambda.ArithmeticQuasicoherentAmplitude
+
+#check ArithCoh.SerreLambda.arithmetic_finiteAffineCover
+#print axioms ArithCoh.SerreLambda.arithmetic_finiteAffineCover
+#check ArithCoh.SerreLambda.arithmetic_quasicoherent_HR_subsingleton
+#print axioms ArithCoh.SerreLambda.arithmetic_quasicoherent_HR_subsingleton

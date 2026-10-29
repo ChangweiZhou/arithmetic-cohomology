@@ -1,0 +1,16 @@
+ArithCoh.SerreLambda.ArithmeticBundleFrames {K : Type} [Field K] [NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (F : C.X.Modules) : Prop
+'ArithCoh.SerreLambda.ArithmeticBundleFrames' depends on axioms: [propext, Classical.choice, Quot.sound]
+ArithCoh.SerreLambda.arithmeticBundle_isFinitePresentation {K : Type} [Field K] [NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (F : C.X.Modules)
+  (hF : ArithCoh.SerreLambda.ArithmeticBundleFrames C F) : SheafOfModules.IsFinitePresentation F
+'ArithCoh.SerreLambda.arithmeticBundle_isFinitePresentation' depends on axioms: [propext, Classical.choice, Quot.sound]
+ArithCoh.SerreLambda.arithmeticBundle_isQuasicoherent {K : Type} [Field K] [NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (F : C.X.Modules)
+  (hF : ArithCoh.SerreLambda.ArithmeticBundleFrames C F) : SheafOfModules.IsQuasicoherent F
+'ArithCoh.SerreLambda.arithmeticBundle_isQuasicoherent' depends on axioms: [propext, Classical.choice, Quot.sound]
+ArithCoh.SerreLambda.arithmeticBundle_HR_subsingleton {K : Type} [Field K] [NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (F : C.X.Modules)
+  (hF : ArithCoh.SerreLambda.ArithmeticBundleFrames C F) (q : ℕ) (hq : 2 ≤ q) :
+  Subsingleton (ArithCoh.Curves.HR (ArithCoh.Curves.baseHom C.f) F q)
+'ArithCoh.SerreLambda.arithmeticBundle_HR_subsingleton' depends on axioms: [propext, Classical.choice, Quot.sound]

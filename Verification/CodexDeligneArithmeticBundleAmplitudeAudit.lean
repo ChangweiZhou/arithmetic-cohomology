@@ -1,0 +1,10 @@
+import RequestProject.SerreLambda.ArithmeticBundleAmplitude
+
+#check ArithCoh.SerreLambda.ArithmeticBundleFrames
+#print axioms ArithCoh.SerreLambda.ArithmeticBundleFrames
+#check ArithCoh.SerreLambda.arithmeticBundle_isFinitePresentation
+#print axioms ArithCoh.SerreLambda.arithmeticBundle_isFinitePresentation
+#check ArithCoh.SerreLambda.arithmeticBundle_isQuasicoherent
+#print axioms ArithCoh.SerreLambda.arithmeticBundle_isQuasicoherent
+#check ArithCoh.SerreLambda.arithmeticBundle_HR_subsingleton
+#print axioms ArithCoh.SerreLambda.arithmeticBundle_HR_subsingleton
