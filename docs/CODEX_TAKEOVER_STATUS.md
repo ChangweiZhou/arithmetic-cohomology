@@ -517,3 +517,12 @@ actualHorizontalResidueSupportPoint constructs genuine original complex-curve po
 Both8 ordinary recursive importing reports standard-only;221 exact source pins;all220 unchanged dependencies match tracked HEAD;3configs separately bound;independent default-limit compiler outputs silent (wrapper queues separately recorded). Receipt: docs/Faltings/Takeover20261028/residue-original-support-trace/receipt.json.
 
 Next: Actual original residue-frame evaluation via accepted SAME-e J*e(raw beta)=dt and native norm/contraction receiver;intrinsic normalized Green identification remains OPEN.
+
+
+## ACTUAL original support point fibres and frame coordinates — 2026-10-29
+
+Actual support maps factor through every nonempty original E-frame because their arithmetic image is the ORIGINAL generic point. The actual omegaAdj(E)|E point fibre retains the genuine sheaf pullback/ModuleSpecGamma carrier. Arithmetic/complex fibre comparison and original-frame coordinates are CONSTRUCTED from canonical pullback composition and produced frame membership;no fibre equivalence,scalar or metric premise.
+
+Both12 ordinary recursive importing reports standard-only;222 exact source pins;all221 unchanged dependencies match tracked HEAD;3configs separately bound;independent default-limit compiler outputs silent (wrapper queues separately recorded). Receipt: docs/Faltings/Takeover20261028/residue-actual-support-fibre-coordinates/receipt.json.
+
+Next: Actual point-section coefficient/J evaluation,accepted SAME-e Jacobian normalization and native norm/unit transport;intrinsic normalized Green remains OPEN.
