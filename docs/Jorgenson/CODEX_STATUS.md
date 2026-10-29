@@ -1233,3 +1233,21 @@ independent Mumford, derived RΓ and geometric pairing-descent gates stay open.
 Integration receipt:
 `verification/jorgenson-omegaadj-normalization-integration-20261028/receipt.json`.
 The unchanged producer packet and its audit are retained alongside it.
+
+## All-order compact-uniform actual neck metric limit (2026-10-28)
+
+The regularized collar coefficient is jointly smooth through pinching scale
+zero, proved using the removable holomorphic sine quotient. The genuine neck
+density therefore has a joint smooth extension. Every joint differential is
+compact-uniformly convergent on fixed compact subsets of the punctured unit
+disk. Parameter-dependent differentiation also proves joint smoothness of
+all spatial derivatives; neighborhood equality identifies these with the
+spatial derivatives of the SAME actual neckModelDensity. Consequently every
+actual spatial derivative converges uniformly to the corresponding derivative
+of cuspDensity on each such compact set, for the original plumbing parameter.
+
+Four fresh default-limit builds and the importing audit are recorded in
+`verification/jorgenson-degeneration-smooth-neck-20261028/receipt.json`.
+The full grafted transition-region convergence and the global area comparison
+(2.4) remain open. This is not the full metric-family theorem, Fay marking,
+a model heat kernel, compact relative trace, or OneNodeDegeneration endpoint.
