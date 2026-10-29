@@ -1,0 +1,8 @@
+import RequestProject.Deligne.ArithmeticCartierTensorSectionsIntrinsic
+
+#print axioms ArithCoh.Deligne.arithmeticCartierSectionTensorUnit
+#print axioms ArithCoh.Deligne.arithmeticCartierComparisonSections
+#print axioms ArithCoh.Deligne.arithmeticCartierTensorSectionsOn_intrinsic
+#print axioms ArithCoh.Deligne.arithmeticCartierComparisonSections_injective
+#print axioms ArithCoh.Deligne.arithmeticCartierTensorSectionsOn_independent
+#print axioms ArithCoh.Deligne.arithmeticCartierTensorToH0_intrinsic

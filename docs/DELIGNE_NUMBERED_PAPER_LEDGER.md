@@ -359,3 +359,18 @@ triangle before its own frame independence is claimed. Global determinant
 norm, graded cube/descent, higher-rank perfect determinant attachment,
 independent constant12 Mumford and same-map metrics remain OPEN. Full Deligne
 paper formalization — ACTIVE.
+
+## Intrinsic original Cartier Gamma/H0 receiver — checked 2026-10-29
+
+`ArithmeticCartierTensorSectionsIntrinsic` proves the exact native Gamma
+multiplication→intrinsic sheaf comparison→section-unit triangle. The WHOLE
+Gamma tensor equivalence is independent of the original common frames;
+the literal original H0 receiver satisfies that same triangle through its
+accepted H0/global-section map. Six ordinary exported-type/recursive reports
+and the exact 287-owner closure are recorded in
+`verification/codex-deligne-cartier-tensor-sections-intrinsic-20261029`.
+This closes this specific receiver gate of Deligne6.1/7.1. Full Deligne paper
+formalization remains ACTIVE. Graded cube/coherent determinant descent,
+finite-projective term exterior↔native detIdeal transport/sign/scalar-extension
+comparison, higher-rank perfect models, independent constant12 Mumford and
+same-canonical-map absolute metric normalization remain open.
