@@ -3,6 +3,20 @@
 Updated 2026-10-29. Assignment: `CODEX_ASSIGNMENT.md`. Root Lean additions are under
 `RequestProject/Jorgenson/Degeneration/`; separately owned checked cross-branch inputs are integrated unchanged.
 
+## Latest checked geometric inputs: actual spin atlas and neck transitions
+
+Independent default-limit audit PASS: three fresh owners, 20 ordinary axiom reports, recursive
+source/configuration pins unchanged. Spin transition data on the SAME finite holomorphic surface
+atlas produce an actual Mathlib complex vector bundle. Coordinate continuity is derived from local
+holomorphy and the original covector derivative square law is retained. Restriction to the SAME
+actual open atlas preserves holomorphy, cocycle and square laws. Every fixed actual plumbing parameter
+has a produced nonzero square root of minus tau and holomorphic neck spin transitions with the actual
+swap derivative as square; reverse transition has the necessary opposite sign and composes to one.
+Existence of base spin data, globally parameter-holomorphic roots, actual compact-family spin
+attachment/operator, gluing and full paper endpoints are NOT asserted here. Current work assembles
+exterior-to-neck clutching from fixed normalization spin data.
+Receipt: `verification/jorgenson-degeneration-plumbing-spin-atlas-inputs-20261029/receipt.json`.
+
 ## Latest checked model endpoint: full native cutoff Duhamel identity
 
 Two independent audits PASS: eight fresh owners, 13 plus eight ordinary axiom reports,
