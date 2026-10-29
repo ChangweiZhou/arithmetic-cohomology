@@ -616,3 +616,8 @@ actualGreenLogNormAt_cutoff_memLp_two proves the actual shifted logarithm times 
 Both3 ordinary recursive importing reports standard-only;234 exact source pins;all233 unchanged dependencies match tracked HEAD;3configs separately bound;independent default-limit compiler outputs silent (wrapper queues separately recorded). Receipt: docs/Faltings/Takeover20261028/green-actual-translated-cutoff-l2/receipt.json.
 
 Next: Actual constructed cutoff and original area-chart transport,normalized original Green L2 and operator uniqueness;intrinsic metric/final line-bundle FRR remain open.
+
+
+## CURRENT original weak-Green producer qualified —2026-10-29
+
+318tracked source/artifact pins asserted;284fresh focused compiler checks plus34exact retained source/artifacts;54distinct ordinary recursive reports standard-only and8actual operator/test types printed. Historical312source/58entry scoped receipt included exact4arithmetic+2Wentworth inputs;these provenance/scopes remain explicit. Commands use default resources,while existing scoped source limits (8max800k,2synth100k) are unchanged and bound;no blanket200klegacy claim. No source owner migrated or edited,including5scratch/full-Core facade differences. Actual normalized-potential L2/direct weak uniqueness are next unaccepted new proofs;no intrinsic metric/spectral identification/final RR claim. Receipt:docs/Faltings/Takeover20261028/green-current-original-weak-qualification/receipt.json.
