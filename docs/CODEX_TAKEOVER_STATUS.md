@@ -607,3 +607,12 @@ actualGreenLogNorm_memLp_two_ball proves actual logarithmic singularity is L2 on
 Both5 ordinary recursive importing reports standard-only;233 exact source pins;all232 unchanged dependencies match tracked HEAD;3configs separately bound;independent default-limit compiler outputs silent (wrapper queues separately recorded). Receipt: docs/Faltings/Takeover20261028/green-actual-logarithmic-pole-l2/receipt.json.
 
 Next: Actual original chart/area Green L2 and current-qualified weak/mean-zero operator uniqueness,then intrinsic canonical metric coordinate covariance;finite/native point inputs already published.
+
+
+## ACTUAL translated cutoff Green pole L2 — 2026-10-29
+
+actualGreenLogNormAt_cutoff_memLp_two proves the actual shifted logarithm times its continuous compact cutoff is L2,using proved square integrability and exact area-preserving translation. This supplies singularity integrability to the original constructed Green cutoff;no abstract Green/L2/metric interface is a premise.
+
+Both3 ordinary recursive importing reports standard-only;234 exact source pins;all233 unchanged dependencies match tracked HEAD;3configs separately bound;independent default-limit compiler outputs silent (wrapper queues separately recorded). Receipt: docs/Faltings/Takeover20261028/green-actual-translated-cutoff-l2/receipt.json.
+
+Next: Actual constructed cutoff and original area-chart transport,normalized original Green L2 and operator uniqueness;intrinsic metric/final line-bundle FRR remain open.
