@@ -1830,3 +1830,14 @@ Fresh independent audit: `verification/jorgenson-degeneration-radial-positive-ga
 Constructed the actual positive perturbation series for the original mode potential: literal Gaussian bridge/convolution, positive weight M-V bounded by M+1/2, measurable positive terms with factorial Gaussian majorants, convergent kernel bounded by exp(t/2) times the free Gaussian uniformly in length and mode, an actual bounded Schur operator and measurable L2 trajectories. Joint space-time insertion integrability produces the summed literal kernel equation and its exact shifted normalization. Independently the SAME original spin evolution satisfies the shifted Duhamel equation; global uniqueness for that actual mild equation follows by factorial iteration.
 
 **Open identification gate:** transfer the produced kernel equation to the L2 operator equation. The constructed series has NOT yet been identified with the original spin heat, so the original canonical kernel Gaussian bound is NOT claimed. Full-cylinder geometric estimates, compact plumbing gluing/relative traces, cusp spectral theory, full marked Fay periods, all-genus degeneration and the full paper endpoints remain open. The genuine metric-weighted full cylinder heat-kernel representation was already closed by dc95a8141.
+
+
+### 2026-10-29: SAME original radial spin kernel, uniform Gaussian bound
+
+Independent audit `verification/jorgenson-degeneration-radial-original-gaussian-bound-20261029/receipt.json`: 10 fresh modules, 32 ordinary standard-only axiom reports, default limits, no PANIC; all prior source/config pins revalidated.
+
+The positive series operator is now proved equal to the SAME original spin heat on EVERY L2 input (unit positive-time interval), using the produced literal equation, actual Bochner forcing, accepted L2 Fubini bridge, genuine dense test space and factorial uniqueness. Actual countable Hilbert-basis row uniqueness identifies it with the native canonical kernel AE; native separate continuity upgrades the estimate to EVERY point pair. The SAME original kernel semigroup and produced finite subdivisions give EVERY positive time:
+
+`norm K_n(t,r,s) <= exp(t/2) / sqrt(4*pi*t) * exp(-(s-r)^2/(4*t))`.
+
+The bound is uniform in pinching length and actual angular half-mode. This CLOSES the original radial spin Gaussian bound and the operator-identification gate left by 1709948b7. Full-cylinder radial summation is being checked next; intrinsic geometric/moving-collar/derivative bounds, compact plumbing spin attachment and gluing, relative traces/cusp spectral theory, full Fay marking/all-genus family assembly and full paper endpoints remain OPEN.
