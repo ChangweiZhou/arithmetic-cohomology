@@ -1191,3 +1191,22 @@ rescaling attachment and complete geometric-volume condition (2.4) remain
 open. These pointwise density/model area facts are not the full §2 family
 theorem. Symplectic marking, actual kernel PDE/initial bounds, compact
 parametrix/relative traces, cusp theory and all-genus degeneration remain open.
+
+## Original global cusp-adapted background (2026-10-28; checked)
+
+The positive scale is now attached to the SAME original global AtlasMetric.
+All chart weights are rescaled by one parameter-independent scalar, and the
+original smoothness, positivity and tensor transition law are retained. The
+constructed cuspAdaptedBackground satisfies both actual branch cusp bounds.
+For its actual global grafted metric, the neck coefficient has the proved
+cusp limit and limiting density domination, fixed exterior weights, and the
+unchanged exact pinching length. Fixed punctured coordinate points eventually
+belong to the genuine varying neck.
+
+Two fresh default-limit builds, 14 fully qualified ordinary-axiom reports,
+the source gate and all 36 prior source/config-pinned receipts passed.
+Receipt: `verification/jorgenson-degeneration-normalized-background-20261028/receipt.json`.
+This closes the original-global-background rescaling attachment. Full C∞
+family convergence and the complete global geometric area bound (2.4),
+symplectic marking, kernel PDE/initial bounds and compact/cusp degeneration
+endpoints remain open.
