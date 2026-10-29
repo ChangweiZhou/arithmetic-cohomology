@@ -292,3 +292,12 @@ Next is literal residueH0 image localization and descent across genuine charts, 
 Both5 ordinary recursive reports standard-only;193 exact source pins;3configs separately bound per environment; one new source; both selected producer builds silent/default limits. Receipt: docs/Faltings/Takeover20261028/residue-local-sections-trace-dual/receipt.json.
 
 Next is literal residueH0 image localization and descent across genuine charts, then minimal finite determinant norm/product. Actual Archimedean trace/residue comparison,intrinsic metric covariance and coherent original arithmetic-surface FRR remain OPEN. This local finite trace-dual equality does not prove integral derived duality or a metric isometry.
+
+
+## Actual GLOBAL same-frame denominator-power extension — 2026-10-29
+
+actualHorizontalResidue_globalFramePower / _On PRODUCE an actual GLOBAL residue-line section whose SAME original local frame coefficient is res(s^n), with literal original restriction and principal-open normalization. actualHorizontalLine_globalFramePowerOn is the exact arithmetic-Cartier-line version for residueH0 and sibling finite norm-coordinate receivers; arbitrary-scheme implementation remains PRIVATE.
+
+Existing chartLoc_surj and actual lineFrameMap_coordinates/naturality are reused, appending the SAME requested frame to actual affineCommonFrames. No new general localization theory or unknown frame scalar. Both6 importing ordinary recursive reports standard-only;194 exact project-source pins;3configs bound separately per environment; exact one source; silent independent default-limit builds. Receipt: docs/Faltings/Takeover20261028/residue-global-frame-extension/receipt.json.
+
+Next: native denominator unit gives global residueH0 image span on each valid chart; exact chart covariance and global lattice descent remain open. Minimal finite norm/product, actual Archimedean trace/residue, intrinsic metric covariance and original final arithmetic-surface FRR remain OPEN.

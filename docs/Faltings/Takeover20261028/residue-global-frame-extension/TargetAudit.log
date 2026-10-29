@@ -1,0 +1,33 @@
+'ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidue_globalFramePower' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalLocalResidue_span_traceDual' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueH0Image_isLattice' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueH0SectionsEquiv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidue_globalFramePowerOn' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalLine_globalFramePowerOn' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidue_globalFramePower {K : Type} [Field K] [NumberField K]
+  (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K) (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f)
+  (k : ArithCoh.Faltings.RiemannRochConstruction.actualResidueFrameIndex C) (s : ↑(E.D.presheaf.obj (Opposite.op ⊤)))
+  (hU :
+    E.D.basicOpen s ≤
+      (TopologicalSpace.Opens.map E.ι.base).obj
+        (ArithCoh.Faltings.RiemannRochConstruction.actualResidueFrameOpen C E k)) :
+  ∃ n w,
+    (((ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueRestrictionCoordinates C E k).mono hU).e
+          (E.D.basicOpen s) ⋯)
+        ((CategoryTheory.ConcreteCategory.hom
+            ((ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueRestriction C E).presheaf.map
+              (CategoryTheory.homOfLE ⋯).op))
+          w) =
+      (ArithCoh.Geom.resO ⋯) (s ^ n)
