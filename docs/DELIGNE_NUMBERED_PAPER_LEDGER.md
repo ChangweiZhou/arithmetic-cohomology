@@ -432,3 +432,23 @@ actual multiplication map in SAME native B/W lattice coordinates; no second
 norm theory. Intrinsic pairing/cube descent, higher-rank perfect models,
 independent Mumford12 and SAME-map absolute metrics remain open. Full Deligne
 paper ACTIVE with proper smooth-family hypotheses preserved.
+
+## Existing finite norm in SAME native B/W coordinates — checked 2026-10-29
+
+`IntegralExteriorNorm` maps the EXISTING normLine(B,W)=Hom(detB,detW) to
+Hom of the SAME native integral determinant lattices. Actual normOf(w) has
+EXACT determinant-of-multiplication coordinates. Its Nm scalar law, WHOLE
+coefficient-transport square and WHOLE reference-basis square in BOTH terms
+are proved. Seven ordinary/type reports and exact23-owner bindings are in
+`verification/codex-deligne-integral-norm-20261029`:4fresh focused builds
+(existing TwoTermModel/TwoTermBaseChange/Norm plus new default-limit receiver),
+19 retained checked owners. The inherited donor-local limits are unchanged
+and explicitly documented, no new increase.
+
+This shared receiver is ready for actual native Cartier DB/DW and Faltings
+finite trace product. It is not global projective norm multiplicativity/descent,
+a trace→Archimedean residue pairing identification or intrinsic/absolute metric
+normalization. Actual original negative-Cartier pairing attachment to its
+supported exterior inverse-norm carrier is the next concrete receiver.
+Intrinsic graded cube/coherence, higher-rank perfect models, independent
+Mumford12 and SAME-map absolute metrics remain open; full paper ACTIVE.

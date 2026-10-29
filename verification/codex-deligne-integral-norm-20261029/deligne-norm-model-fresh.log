@@ -1,0 +1,13 @@
+RequestProject/Deligne/TwoTermModel.lean:104:72: warning: This simp argument is unused:
+  Prod.mk_zero_zero
+
+Hint: Omit it from the simp argument list.
+  simp only [coneIn_apply, map_sub, hd, hx.1, hw, hx.2, sub_self,̵ ̵P̵r̵o̵d̵.̵m̵k̵_̵z̵e̵r̵o̵_̵z̵e̵r̵o̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+RequestProject/Deligne/TwoTermModel.lean:152:0: warning: automatically included section variable(s) unused in theorem `ArithCoh.Deligne.lift_homotopic`:
+  [Projective R P1]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Projective R P1] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
