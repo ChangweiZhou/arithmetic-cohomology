@@ -1604,3 +1604,9 @@ In direct response to the new audit, `DelignePicardRankReduction.rank_only` prov
 Verification: `verification/jorgenson-degeneration-cylinder-uniform-heat-20261029/receipt.json`: four fresh default-limit builds, nine ordinary axiom reports, source/config/prior-receipt checks, no PANIC.
 
 Convention gate: the source's positive-square-root torsion norm and inverse-square-root spectral norm are on the same displayed carrier and differ by the actual determinant. The older claim that these are automatically dual conventions is not an accepted canonical-map comparison. Anomaly cancellation does not determine an absolute norm. A candidate native comparison file is uncommitted/unverified; its missing native analytic dependency artifacts must be validated before acceptance.
+
+## 2026-10-29 — Actual upper-half-plane cylinder quotient
+
+Constructed the global Fermi homeomorphism onto the actual upper half-plane with explicit inverse `(arsinh(re/im), log(im*cosh(r))/ell)`. Constructed actual positive dilations `z -> exp(ell*t)z`; the continuous surjective cylinder projection has precisely their integer orbits as fibres, and its quotient topology is homeomorphic to `R × (R/Z)`. Reused the original exact Poincare metric differential pullback. Proved these deck dilations are isometries of mathlib's actual hyperbolic distance, exact core distance `abs(ell)*abs(theta-phi)`, and logarithmic height/deck-distance lower bounds. No quotient or distance comparison is an assumed endpoint.
+
+Verification: `verification/jorgenson-degeneration-hyperbolic-cylinder-quotient-20261029/receipt.json`: four fresh default-limit builds, thirty-three ordinary reports, pins/prior receipts checked and panic rejection passed. This supplies the global geometry behind paper (4.3); heat-kernel existence/periodization identities and uniform pointwise estimates are still open.

@@ -1,0 +1,39 @@
+import RequestProject.Jorgenson.Degeneration.HyperbolicCylinderGlobalChart
+import RequestProject.Jorgenson.Degeneration.HyperbolicCylinderDeckQuotient
+import RequestProject.Jorgenson.Degeneration.HyperbolicCylinderQuotientHomeomorph
+import RequestProject.Jorgenson.Degeneration.HyperbolicCylinderDistance
+import RequestProject.Jorgenson.Degeneration.PlumbingGraftedMetric
+
+#print axioms ArithCoh.Jorgenson.Degeneration.Cylinder.radialCoordinate
+#print axioms ArithCoh.Jorgenson.Degeneration.Cylinder.angularCoordinate
+#print axioms ArithCoh.Jorgenson.Degeneration.Cylinder.point_ratio
+#print axioms ArithCoh.Jorgenson.Degeneration.Cylinder.radialCoordinate_point
+#print axioms ArithCoh.Jorgenson.Degeneration.Cylinder.angularCoordinate_point
+#print axioms ArithCoh.Jorgenson.Degeneration.Cylinder.point_coordinates
+#print axioms ArithCoh.Jorgenson.Degeneration.Cylinder.fermiEquiv
+#print axioms ArithCoh.Jorgenson.Degeneration.Cylinder.radialCoordinate_continuous
+#print axioms ArithCoh.Jorgenson.Degeneration.Cylinder.angularCoordinate_continuous
+#print axioms ArithCoh.Jorgenson.Degeneration.Cylinder.point_continuous
+#print axioms ArithCoh.Jorgenson.Degeneration.Cylinder.fermiHomeomorph
+#print axioms ArithCoh.Jorgenson.Degeneration.Cylinder.hyperbolicDilation
+#print axioms ArithCoh.Jorgenson.Degeneration.Cylinder.hyperbolicDilation_point
+#print axioms ArithCoh.Jorgenson.Degeneration.Cylinder.hyperbolicDilation_coordinates
+#print axioms ArithCoh.Jorgenson.Degeneration.Cylinder.cylinderProjection
+#print axioms ArithCoh.Jorgenson.Degeneration.Cylinder.cylinderProjection_point
+#print axioms ArithCoh.Jorgenson.Degeneration.Cylinder.cylinderProjection_surjective
+#print axioms ArithCoh.Jorgenson.Degeneration.Cylinder.cylinderProjection_eq_iff
+#print axioms ArithCoh.Jorgenson.Degeneration.Cylinder.cylinderProjection_continuous
+#print axioms ArithCoh.Jorgenson.Degeneration.Cylinder.cyclicDilationSetoid
+#print axioms ArithCoh.Jorgenson.Degeneration.Cylinder.cyclicDilationSetoid_iff
+#print axioms ArithCoh.Jorgenson.Degeneration.Cylinder.HyperbolicCylinderQuotient
+#print axioms ArithCoh.Jorgenson.Degeneration.Cylinder.cylinderProjection_isOpenMap
+#print axioms ArithCoh.Jorgenson.Degeneration.Cylinder.cylinderProjection_isQuotientMap
+#print axioms ArithCoh.Jorgenson.Degeneration.Cylinder.cyclicDilationQuotientHomeomorph
+#print axioms ArithCoh.Jorgenson.Degeneration.Cylinder.log_point_im
+#print axioms ArithCoh.Jorgenson.Degeneration.Cylinder.point_log_height_le_distance
+#print axioms ArithCoh.Jorgenson.Degeneration.Cylinder.point_deck_log_height_le_distance
+#print axioms ArithCoh.Jorgenson.Degeneration.Cylinder.hyperbolicDilation_isometry
+#print axioms ArithCoh.Jorgenson.Degeneration.Cylinder.core_distance
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedMetric_exterior_weight
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedMetric_neck_weight
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedCoreLength_exact
