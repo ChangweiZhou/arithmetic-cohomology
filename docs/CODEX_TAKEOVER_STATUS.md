@@ -223,3 +223,12 @@ actualHorizontalDoublePrincipal_gradientDeterminant computes the WHOLE square po
 Both9 ordinary recursive importing reports are standard-only;184 source pins/3configs per environment match. Existing PolynomialRelations extends by2 actual differential producers; JacobianBlocks is new; all other owners unchanged. New producers silent/default limits. Unfinished signedJ and diagonalcontent sources excluded.
 
 Next: normal-first→quotient-first(-1)^codimension and PN(-1)^a identification,then native localized-order transport. SAME geometric residue/trace-dual lattice,norm/product,actual Archimedean pairing,intrinsic metric covariance and coherent intrinsic original arithmetic-surface FRR remain OPEN. No weaker chosen-chart final theorem is accepted.
+
+
+## SAME original polynomial/geometric residue Jacobian ideal
+
+actualHorizontalPolynomialJacobian_residue_sign compares the actual square polynomial Jacobian evaluated by SAME original horizontal section polynomial map with SAME original geometric residueJacobian. EXACT PN(-1)^a and normal-first/quotient-first(-1)^codimension factors are retained; the inverse-block unit is PRODUCED from genuine localizations. actualHorizontalPolynomialJacobian_residue_ideal then proves their principal ideals EXACTLY equal in native original horizontal sections. No hJ,nondegeneracy,frame scalar or duality interface is supplied.
+
+The original normal list and SAME Cartierlift are related by literal length transports and Fin.snoc/cons rotation. Existing finRotate/alternating determinant and previously produced polynomial-gradient/inverse Jacobian identities are reused. Both9 importing ordinary recursive reports are standard-only;185 source pins/3configs per environment match; new producer silent/default limits; exact one-source gate passes. Unfinished trace-dual consumer excluded.
+
+Next: transport to SAME native A_p B_s order through already checked base-change/localization presentation; consume actual finitebasis and diagonalcontent in localized ORIGINAL finite-order trace-dual lattice. Determinantnorm/product, actual Archimedean pairing,intrinsic metric covariance and final coherent intrinsic original arithmetic-surface FRR remain OPEN. This is geometric Jacobian/frame normalization,not a claim of integral duality/isometry.
