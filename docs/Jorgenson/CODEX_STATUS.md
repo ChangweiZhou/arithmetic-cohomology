@@ -1299,3 +1299,21 @@ The exact finite cusp volume in this native complex-coordinate measure,
 global atlas/normalization area gluing and full paper bound (2.4) remain open.
 The earlier exact logarithmic model integral is not yet identified with this
 native measure's mass. No full degeneration endpoint is inferred.
+
+## Exact native complex cusp volume (2026-10-28)
+
+`cuspChartArea_mass` computes the actual Euclidean-density measure of the
+punctured cusp half-disk as ENNReal.ofReal (2*pi/log(2)). The proof uses the
+genuine complex polar-coordinate Jacobian, Tonelli with the actual angular
+period, and an injective radius substitution r=exp(-t) with its proved
+derivative. The resulting inverse-square integral is computed exactly.
+This identifies the previously separate logarithmic calculation with the
+native complex-coordinate measure, including the null radial boundary.
+`cuspAdaptedBackground_native_area_bounds` supplies the explicit finite native
+area bounds for BOTH branches of the SAME constructed original global metric.
+
+Receipt: `verification/jorgenson-degeneration-native-cusp-volume-20261028/receipt.json`.
+Global atlas/normalization measure gluing and the full paper comparison (2.4)
+remain open; this result computes the native half-disk areas. Full Fay marking,
+kernel PDE/initial estimates, compact gluing/relative traces, cusp spectral
+theory and all-genus degeneration remain open.
