@@ -436,3 +436,12 @@ actualHorizontalResidueH0Image_localOrder_traceDual descends EVERY genuine princ
 Both4 ordinary recursive importing reports standard-only;210 exact source pins;all209 unchanged dependencies match tracked HEAD;3configs separately bound;independent default-limit compiler outputs silent (wrapper queues separately recorded). Receipt: docs/Faltings/Takeover20261028/residue-whole-local-order-trace-dual/receipt.json.
 
 Next: arithmetic A_P-span versus N-span via ORIGINAL global-coordinate linearity,then determinant norm/minimal product. Actual Archimedean same-map comparison,intrinsic metric and final original arithmetic-surface FRR remain OPEN.
+
+
+## ACTUAL arithmetic residue H0 lattice equals ORIGINAL finite-order trace dual — 2026-10-29
+
+actualHorizontalResidueH0Image_arithmetic_traceDual proves the ARITHMETIC A_P-span of LITERAL original native residue H0 image equals the ARITHMETIC restriction of ORIGINAL finite-order trace dual,at EVERY nonzero arithmetic prime. actualHorizontalResidueH0Image_arithmetic_span matches arithmetic versus coordinate-order spans through PROVED original B0-linearity and SAME tensor coefficient map. All actual chart/covariance/cover/descent producers retained;no duality or closure interface.
+
+Both4 ordinary recursive importing reports standard-only;211 exact source pins;all210 unchanged dependencies match tracked HEAD;3configs separately bound;independent default-limit compiler outputs silent (wrapper queues separately recorded). Receipt: docs/Faltings/Takeover20261028/residue-arithmetic-trace-dual/receipt.json.
+
+Next: actual native determinant trace pairing/c-prime and minimal finite DB/DW norm/product. Actual Archimedean same-map residue comparison,intrinsic metric covariance,original consumers and final original arithmetic-surface FRR remain OPEN.
