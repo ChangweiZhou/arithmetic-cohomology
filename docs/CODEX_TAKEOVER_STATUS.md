@@ -499,3 +499,12 @@ actualHorizontalNativeResidueTraceScalar_embedding identifies σ(c-prime) with t
 Both6 ordinary recursive importing reports standard-only;219 exact source pins;all218 unchanged dependencies match tracked HEAD;3configs separately bound;independent default-limit compiler outputs silent (wrapper queues separately recorded). Receipt: docs/Faltings/Takeover20261028/residue-trace-complex-embedding/receipt.json.
 
 Next: Same actual original support/frame residue identification via accepted SAME-e Jacobian normalization and native norm receiver;intrinsic Green remains OPEN.
+
+
+## ACTUAL original omegaAdj raw normal/PN generator — 2026-10-29
+
+actualResidueOmegaCoordinates_symm_one_raw identifies the genuine residue omegaAdj unit with literal original normal-cocycle chartSections.symm1 tensor SAME pulled PNTwist frame.symm1. Coordinate-one and arbitrary-section decomposition are produced. No frame/scalar/sign assumption. Immediate consumer is accepted SAME-e J*e(raw beta)=dt,which remains a separate original complex-fibre application.
+
+Both4 ordinary recursive importing reports standard-only;220 exact source pins;all219 unchanged dependencies match tracked HEAD;3configs separately bound;independent default-limit compiler outputs silent (wrapper queues separately recorded). Receipt: docs/Faltings/Takeover20261028/residue-original-raw-omega-frame/receipt.json.
+
+Next: SAME-e raw generator/Jacobian application,actual original support residue pairing and native norm receiver;intrinsic normalized Green identification remains OPEN.
