@@ -1703,3 +1703,16 @@ and closure of the original graph with original test density. An earlier failed
 profile draft triggered a compiler panic after malformed integral elaboration;
 it was rejected, repaired, and the fresh accepted logs are panic-free. The full
 integral-operator strong time PDE and geometric degeneration bounds remain open.
+
+### 2026-10-29 — literal Gaussian identified with original free radial heat
+
+Five fresh default-limit builds and all 28 requested ordinary axiom reports pass
+in `verification/jorgenson-degeneration-radial-gaussian-original-heat-20261029/receipt.json`.
+The SAME actual Schur Gaussian integral is the unique classical strong L² heat
+evolution for the SAME original free radial unbounded Laplacian, for EVERY L²
+input. Original domain membership, literal second-jet action, operator-norm time
+derivative, actual semigroup law and strong initial value are all produced.
+The operator derivative is proved from literal L¹ dominated profile difference
+quotients; uniqueness follows from original nonnegative Laplace energy. This
+closes the free Gaussian/operator attachment, not D3's spin bounded-potential
+kernels or uniform hyperbolic/cylinder bounds. D4–D6 and marked Fay remain open.
