@@ -145,4 +145,44 @@ theorem actualAmbientDoublePrincipal_val_coordinate (a : Fin (C.dimension + 1))
     Sum.elim_inr,Function.comp_apply,actualAmbientStandardPresentation_val]
   rfl
 
+
+/-- Universal differential chain rule for EVERY row of the SAME actual
+horizontal presentation,including both genuine inverse relations. -/
+def actualHorizontalDoublePrincipal_fullRelation_differential (k : actualResidueFrameIndex C)
+    (f : Γ(space (𝓞 K) C.dimension,standardOpen (𝓞 K) C.dimension k.2.1))
+    (g : Γ(space (𝓞 K) C.dimension,(space (𝓞 K) C.dimension).basicOpen f))
+    (hV : C.embedding ⁻¹ᵁ (space (𝓞 K) C.dimension).basicOpen g ≤ actualResidueFrameOpen C E k)
+    (hj : (space (𝓞 K) C.dimension).basicOpen g ≤ C.regularImmersion.U k.1)
+    (r : Fin C.dimension ⊕ (Unit ⊕ (Unit ⊕ PEmpty))) := by
+  classical
+  let Z : (space (𝓞 K) C.dimension).affineOpens :=
+    ⟨(space (𝓞 K) C.dimension).basicOpen g,
+      ((standardOpen_isAffine (𝓞 K) C.dimension k.2.1).basicOpen f).basicOpen g⟩
+  letI := ResidueJacobianCoordinates.ambientAlgebra C Z.1
+  letI := (E.ι ≫ C.f).sectionsAlgebra ((E.ι ≫ C.embedding) ⁻¹ᵁ Z.1)
+  letI := ((E.ι ≫ C.embedding).app Z.1).hom.toAlgebra
+  letI : IsScalarTower (𝓞 K) Γ(space (𝓞 K) C.dimension,Z.1)
+      Γ(E.D,(E.ι ≫ C.embedding) ⁻¹ᵁ Z.1) :=
+    IsScalarTower.of_algebraMap_eq (fun x =>
+      (actualAmbientToDivisorSections C E Z.1).commutes x |>.symm)
+  let Q := actualHorizontalLCIQuotientPresentation C E k Z hV hj
+  let P := actualAmbientDoublePrincipalPresentation C k.2.1 f g
+  exact originalPolynomial_differential (Sum.elim PEmpty.elim P.val) ((Q.comp P).relation r)
+
+/-- Every genuine inverse relation has ZERO actual ambient differential,
+with coefficients in precisely its SAME polynomial partial derivatives. -/
+def actualAmbientDoublePrincipal_inverseDifferential
+    (a : Fin (C.dimension + 1))
+    (f : Γ(space (𝓞 K) C.dimension,standardOpen (𝓞 K) C.dimension a))
+    (g : Γ(space (𝓞 K) C.dimension,(space (𝓞 K) C.dimension).basicOpen f))
+    (r : Unit ⊕ (Unit ⊕ PEmpty)) := by
+  classical
+  letI := ResidueJacobianCoordinates.ambientAlgebra C ((space (𝓞 K) C.dimension).basicOpen g)
+  let P := actualAmbientDoublePrincipalPresentation C a f g
+  have h := congrArg (KaehlerDifferential.D (𝓞 K)
+    Γ(space (𝓞 K) C.dimension,(space (𝓞 K) C.dimension).basicOpen g))
+      (P.aeval_val_relation r)
+  rw [originalPolynomial_differential,map_zero] at h
+  exact h
+
 end ArithCoh.Faltings.RiemannRochConstruction
