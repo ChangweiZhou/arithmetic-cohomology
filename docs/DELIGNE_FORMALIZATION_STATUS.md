@@ -12,7 +12,13 @@ Status values:
 - **Weierstrass**: proved only on the Weierstrass chart model, as a seed and regression test;
 - **open**: not yet done.
 
-## Current state and next steps (2026-10-28, end of session)
+## Deligne paper formalization — ACTIVE (full paper)
+
+The full numbered-paper ledger is `DELIGNE_NUMBERED_PAPER_LEDGER.md`.
+Sections9.7–9.9 are the next algebraic step, not the full scope limit.
+Analytic sections remain active on the root Jorgenson lane.
+
+## Current state and next steps (2026-10-28, reconciled)
 
 **Done on this branch (all receipted).**
 - D1–D4: determinants, `V(Vect)`, norms, `⟨𝒪(D), M⟩`, (7.2.1)/(7.3.1), the cube, Serre duality,
@@ -41,12 +47,20 @@ passed: five standard-axiom reports, bound by
 Published at `d245eb039` after explicit user approval; the same authorization
 covers later audited milestones on the assigned branches in this repository.
 
-**Exact next producers.**
-1. Base change of `P1Cover` along `σ : K → ℂ` with actual coordinate compatibility.
-2. Attach the chart hypotheses to an actual finite-flat `X → ℙ¹_k` and the given
-   bundles; this constructor does not prove existence of such a scheme map.
-3. General §9: `I c²`, Theorem 9.9, Mumford and theta-characteristic maps with
-   canonical same-carrier functorial coherence. F1b is not these isomorphisms.
+**Exact next producers (primary-paper determinant route).**
+1. Complete the normalized cube (7.4.1) model-coherence arrow needed by
+   the canonical (9.7.4)–(9.7.9) construction, reusing existing normalized
+   divisor steps, determinant/norm transitivity and checked line naturality.
+2. Construct Ic² by (9.7.2), its canonical addition/trivialization/coherence,
+   and the actual factorization (9.8.1).
+3. Construct all parts of Theorem9.9 and required Mumford/theta-characteristic
+   maps on the original arithmetic-surface carriers, with actual same-map
+   functoriality/base change and the §10–11 consumer.
+
+F1b remains checked. The old F1c/P1Cover expansion is an optional route,
+not an intrinsic dependency of §9.9: the primary text supplies §9.7's
+second existence proof. Its uncommitted F1c work is preserved unaccepted
+outside the branch; no current Jorgenson P1Cover consumer was found.
 
 **Technical rule learned.** State comparisons between `detCx`-typed and `CBun.lam`/`var2Lines`
 maps as equalities of whole `LinearEquiv`s between definitions with the same declared type.
@@ -95,8 +109,10 @@ The analytic side (§1.2–1.4, §5, §10, §11) is formalized by the Jorgenson 
 `jorgenson/branch`; this branch does not edit it. Its consumers:
 - `RequestProject/Jorgenson/ForwardJorgensonTheorem12.lean`, `MumfordNormData.deligne`;
 - `ForwardJorgensonRiemannRochMetric.lean`, `theorem_9_2`, with hypothesis
-  `12*hE = -2*r*a + r*hL + 6*hM - 12*hIC2`, which is (9.1) for rank `r`. The printed `+2ra` there
-  should read `−2ra`.
+  `12*hE = -2*r*a + r*hL + 6*hM - 12*hIC2`. The earlier sign assertion is not
+  accepted independently: verify the primary formula, map direction, Φ and
+  metric normalization together on the same actual isomorphism. Root owns
+  that analytic convention comparison.
 
 **What this branch must supply.** Each item is an isomorphism of lines, functorial in `E`,
 together with a base-change lemma, so that pulling back along `σ : K → ℂ` is a single step.
@@ -115,12 +131,14 @@ together with a base-change lemma, so that pulling back along `σ : K → ℂ` i
 - Our residue and trace are the algebraic `Res`, with no `2πi`; the analytic side handles the
   `2π` factors.
 
-**Generality needed: curves over a field.** Planned milestone: every smooth projective curve
-over a field `k`, with finitely many given line bundles, fits the `P1Cover`/`CBun` setup.
-- Choose a finite flat `f : X → ℙ¹_k` whose two charts trivialize the given bundles.
-- `π_*` of a locally free sheaf is free on both charts, because `k[x]` is a PID.
-
-Rank-`r` bundles are handled by filtrations by line bundles (Deligne §9), as part of D5.
+**Arithmetic-surface scope and route.** The required result is the paper on
+original arithmetic surfaces (with their smooth complex fibres), beyond the
+Weierstrass regression. The previous finite-P1-cover/filtration proposal is
+retained as optional history; §9.7's determinant-functor existence proof
+avoids treating it as mandatory. Reuse checked Faltings same-order
+trace/Jacobian/Cartier/norm donors where objects match; no final numerical RR
+or metric theorem is assumed. Numerical equalities alone do not define the
+canonical paper maps and coherences.
 
 **Statement names.** These will be recorded here as they land; none is final yet.
 

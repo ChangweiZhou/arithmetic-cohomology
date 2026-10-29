@@ -100,10 +100,9 @@ with six source-bound producers and twelve fully qualified ordinary reports.
 No comparison, covering or matching-transition endpoint is assumed. It has
 been sent to root for integration after atlas `e9539cd80`.
 
-The next active item is F1c in `DELIGNE_FORMALIZATION_STATUS.md`: actual
-K-to-complex chart scalar extension for Deligne §9/Theorem 9.9 and its
-complex-fibre Jorgenson comparison. Then attach the actual field-cover
-geometry/bundles and construct the paper's same-carrier canonical maps.
+The earlier F1c proposal is optional and preserved unaccepted outside the
+branch. The primary-paper §9.7 determinant route is active as detailed in
+`DELIGNE_NUMBERED_PAPER_LEDGER.md`, followed by canonical §9.8/9.9 maps.
 Other normalization work is active only when a numbered Deligne result or
 that exact consumer requires it. Class equality and norm-defect adapters
 do not replace a canonical-map construction.
