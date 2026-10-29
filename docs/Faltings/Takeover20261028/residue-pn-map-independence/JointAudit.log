@@ -1,0 +1,32 @@
+'ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueRestrictionCoordinates_PN' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalLocalJacobianResidue_PN' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalLocalJacobianResidue_Cartier' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalRationalResidueJacobian_ne_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalLocalJacobianResidue_PN {K : Type} [Field K] [NumberField K]
+  (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K) (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f)
+  [AlgebraicGeometry.IsIntegral E.D] (j : C.regularImmersion.ι) (a b : Fin (C.dimension + 1)) (x : ↥C.X)
+  (V : ↑(ArithCoh.Projective.space (NumberField.RingOfIntegers K) C.dimension).affineOpens)
+  (ha :
+    (TopologicalSpace.Opens.map C.embedding.base).obj ↑V ≤
+      ArithCoh.Faltings.RiemannRochConstruction.actualResidueFrameOpen C E (j, a, x))
+  (hb :
+    (TopologicalSpace.Opens.map C.embedding.base).obj ↑V ≤
+      ArithCoh.Faltings.RiemannRochConstruction.actualResidueFrameOpen C E (j, b, x))
+  (hj : ↑V ≤ C.regularImmersion.U j)
+  (hVa : ↑V ≤ ArithCoh.Projective.standardOpen (NumberField.RingOfIntegers K) C.dimension a)
+  (hVb : ↑V ≤ ArithCoh.Projective.standardOpen (NumberField.RingOfIntegers K) C.dimension b)
+  [Nonempty ↥↑((TopologicalSpace.Opens.map (CategoryTheory.CategoryStruct.comp E.ι C.embedding).base).obj ↑V)]
+  (s :
+    ↑((ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueRestriction C E).presheaf.obj
+        (Opposite.op
+          ((TopologicalSpace.Opens.map (CategoryTheory.CategoryStruct.comp E.ι C.embedding).base).obj ↑V)))) :
+  ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalLocalJacobianResidue C E (j, a, x) V ha hj hVa s =
+    ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalLocalJacobianResidue C E (j, b, x) V hb hj hVb s

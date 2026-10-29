@@ -373,3 +373,12 @@ actualHorizontalLocalJacobianResidue_Cartier proves literal original coefficient
 Both4 ordinary recursive reports standard-only;201 exact source pins;all200 unchanged dependencies match tracked HEAD;3configs separately bound;silent independent default-limit builds. Receipt: docs/Faltings/Takeover20261028/residue-cartier-map-independence/receipt.json.
 
 Next: PN quotient independence,TRUE equation/conormal matrix and normal quotient independence,restriction/overlap descent;global native H0/trace-dual lattice,finite norm/product,actual Archimedean comparison,intrinsic metric and final original arithmetic-surface FRR remain OPEN.
+
+
+## SAME actual residue is independent of projective coordinate chart — 2026-10-29
+
+actualHorizontalLocalJacobianResidue_PN proves literal original coefficient/J residue unchanged under actual projective coordinate chart change. actualHorizontalResidueRestrictionCoordinates_PN identifies EVERY actual E-pullback coefficient multiplier with the SAME original PN cocycle multiplier already proved for J. Both J nonvanishing proofs are produced geometrically,no nonzero or scalar premise.
+
+Both4 ordinary recursive reports standard-only;202 exact source pins;all201 unchanged dependencies match tracked HEAD;3configs separately bound;silent independent default-limit builds. Receipt: docs/Faltings/Takeover20261028/residue-pn-map-independence/receipt.json.
+
+Next: TRUE equation/conormal matrix and normal quotient independence,restriction/overlap descent;global native H0/trace-dual lattice,finite norm/product,actual Archimedean comparison,intrinsic metric and final original arithmetic-surface FRR remain OPEN.
