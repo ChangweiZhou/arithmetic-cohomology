@@ -1,0 +1,17 @@
+import RequestProject.Jorgenson.Degeneration.PlumbingSmoothGraftedLimit
+import RequestProject.Jorgenson.Degeneration.PlumbingGraftedSpatialLimit
+import RequestProject.Jorgenson.Degeneration.PlumbingSmoothMetricFamily
+import RequestProject.Jorgenson.Degeneration.PlumbingGraftedMetric
+
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.regularGraftedDensity
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.regularGraftedDensity_zero
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.regularGraftedDensity_joint_contDiffAt
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.regularGraftedDensity_spatial_contDiffAt
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.regularGraftedDensity_spatial_uniform
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.neckDensity_spatial_eq_regularGrafted
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.compact_neck_separation
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.neckDensity_spatial_uniform_graftedCusp
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedMetric_neck_spatial_uniform
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedMetric_exterior_weight
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedMetric_neck_weight
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedCoreLength_exact

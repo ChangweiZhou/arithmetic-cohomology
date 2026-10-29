@@ -1251,3 +1251,21 @@ Four fresh default-limit builds and the importing audit are recorded in
 The full grafted transition-region convergence and the global area comparison
 (2.4) remain open. This is not the full metric-family theorem, Fay marking,
 a model heat kernel, compact relative trace, or OneNodeDegeneration endpoint.
+
+## All-order actual grafted transition limit (2026-10-28)
+
+`graftedMetric_neck_spatial_uniform` now proves compact-uniform convergence of
+every spatial derivative of the SAME original global AtlasMetric neck weight
+to the actual grafted cusp coefficient. This includes the fixed cutoff
+transition region, using smoothness of the original background metric rather
+than an independently supplied smooth coefficient. A single compact-set
+separation bound makes the opposite cutoff vanish on neighborhoods, so its
+spatial derivatives disappear as well. The background on that opposite branch
+does not need extra analytic assumptions for this local limit.
+
+Receipt: `verification/jorgenson-degeneration-smooth-graft-20261028/receipt.json`.
+The global area comparison (2.4), coordinate-independent global family/limit
+attachment and opposite-branch identification remain open. Previously proved
+fixed exterior coefficients combine with this actual neck-chart convergence;
+no compact kernel, relative heat trace, full Fay marking or degeneration
+inhabitant is claimed.
