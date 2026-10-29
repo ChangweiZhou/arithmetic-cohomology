@@ -1,0 +1,12 @@
+import RequestProject.Jorgenson.Degeneration.PlumbingCuspBranchMetric
+import RequestProject.Jorgenson.Degeneration.PlumbingGraftedMetric
+
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.cuspDisk
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.cuspDisk_nonempty
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedCuspDensity_smooth
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.branchCuspMetric
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedCuspDensity_inner
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedCuspDensity_outer
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedMetric_exterior_weight
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedMetric_neck_weight
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedCoreLength_exact

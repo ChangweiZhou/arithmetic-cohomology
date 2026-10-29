@@ -1396,3 +1396,19 @@ The cusp-limit/normalization metric and its native global measure still need
 attachment, followed by full area comparison (2.4). Existing smooth family
 limits and exact native half-disk area calculations are not yet claimed as
 that global comparison or a compact heat-trace construction.
+
+## Constructed smooth normalization cusp branch metrics (2026-10-28)
+
+`branchCuspMetric` constructs a smooth positive metric on the fixed punctured
+unit coordinate disk of either original marked normalization chart. Its only
+metric input is the SAME existing background AtlasMetric. Smoothness of the
+actual grafted cusp density is proved through its joint parameter extension;
+positivity follows from the original background weight. The inner quarter-disk
+coefficient is exactly the hyperbolic cusp density, and the outer half-disk
+coefficient is exactly the original background. Thus the local metric gluing
+inputs are proved rather than supplied as hypotheses.
+
+Receipt: `verification/jorgenson-degeneration-cusp-branch-metric-20261028/receipt.json`.
+These branch metrics still require global gluing on the punctured
+normalization and attachment to its global native area. Full comparison (2.4)
+and the remaining degeneration endpoints remain open.
