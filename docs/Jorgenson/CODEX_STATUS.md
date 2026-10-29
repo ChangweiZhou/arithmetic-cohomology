@@ -3,6 +3,19 @@
 Updated 2026-10-29. Assignment: `CODEX_ASSIGNMENT.md`. Root Lean additions are under
 `RequestProject/Jorgenson/Degeneration/`; separately owned checked cross-branch inputs are integrated unchanged.
 
+## Latest checked shared input: SAME-e/Cartier canonical point metric cancellation
+
+Unchanged Faltings `ActualOmegaCartierPointMetric.lean` integrated. For EVERY original omegaAdj
+point vector, the SAME-global-e/J differential norm factor times the literal inverse-Cartier pole
+factor equals the original raw-point coordinate/J norm times the other-support weight. The
+regular-part scalar and other-support weight are arbitrary; no isometry, metric comparison or
+point/evaluation compatibility premise is supplied. All 390 retained owners and 1,332 artifacts
+match exactly. One checked upstream owner/artifacts reused; independent root import PASS with
+one ordinary axiom report and literal Prop/SAME-global-e/every-vector guards. Instantiating the
+actual Green regular part/support product and raw-point canonical tensor normalization, native
+complex determinant attachment and intrinsic Faltings–RR remain open. Existing Green data is reused.
+Receipt: `verification/jorgenson-faltings-omega-cartier-metric-integration-20261029/receipt.json`.
+
 ## Latest checked geometric construction: actual holomorphic spin transitions and canonical square law
 
 Independent default-limit audit PASS: six fresh owners, 24 ordinary axiom reports, recursive
