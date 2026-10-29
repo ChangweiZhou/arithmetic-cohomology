@@ -1746,3 +1746,16 @@ equation down to time zero, moving the Laplacian onto the original compact test.
 Identification of the literal corrected Volterra kernel with these original
 mode heat operators, sharp pointwise bounds and geometric degeneration estimates
 remain open.
+
+### 2026-10-29 — original spin Duhamel formula and local mild uniqueness
+
+Five fresh default-limit builds and 12 ordinary axiom reports pass in
+`verification/jorgenson-degeneration-radial-original-duhamel-20261029/receipt.json`.
+The SAME actual Gaussian commutes with the SAME original free resolvent and full
+unbounded Laplace domain/action. Original spin half-mode heat satisfies the actual
+bounded-potential Duhamel Bochner formula, including both endpoint limits. The
+produced Volterra interval is contractive, and bounded zero-initial differences
+satisfying the literal mild integral equation vanish there. The corrected kernel
+has NOT yet been proved to satisfy that mild equation; its identification with
+original spin heat, positivity/sharp bounds and degeneration-uniform estimates
+remain open.
