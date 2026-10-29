@@ -3,6 +3,19 @@
 Updated 2026-10-29. Assignment: `CODEX_ASSIGNMENT.md`. Root Lean additions are under
 `RequestProject/Jorgenson/Degeneration/`; separately owned checked cross-branch inputs are integrated unchanged.
 
+## Latest checked model input: source-localized heat and radial derivative squares
+
+Independent default-limit audit PASS: two fresh source owners, 12 ordinary axiom reports,
+unchanged source/configuration pins and all prior receipt pins. The actual original heat kernel,
+restricted at its source to a finite bounded-warp collar strip, is jointly square integrable even
+with receiver on the entire infinite cylinder. Its column-square integral is the native heat
+point-vector norm squared, bounded by the actual double-time diagonal. The corresponding actual
+heat operator has a summable basis-square in every countable complete Hilbert basis. The native
+half-time derivative factorization proves the same property for the genuine radial heat derivative.
+No finite-total-volume cylinder or assumed Hilbert-Schmidt endpoint is used. This is a D3/D4 model
+input; compact-family attachment, cutoff commutators and full paper endpoints remain open.
+Receipt: `verification/jorgenson-degeneration-cylinder-source-derivative-square-20261029/receipt.json`.
+
 ## Current endpoint summary — authoritative; earlier milestone sections below are historical
 
 - **D1 assigned construction and Lemma 3.6 comparison: CHECKED.** The proper holomorphic plumbing
