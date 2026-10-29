@@ -3,6 +3,22 @@
 Updated 2026-10-29. Assignment: `CODEX_ASSIGNMENT.md`. Root Lean additions are under
 `RequestProject/Jorgenson/Degeneration/`; separately owned checked cross-branch inputs are integrated unchanged.
 
+## Latest checked shared input: original Cartier canonical-dual point metric
+
+The original relative finite-flat Cartier record and actual canonical inverse/dual-point metric
+now coexist with the SAME global-e environment. Canonical `RelativeCartierCore` QName and record
+body retained EXACTLY; the sole Core-to-existing-FULL frame import adaptation is independently
+byte-checked and recorded. Broad unaccepted `Insertion` remains excluded; no duplicate record or
+shared-owner overlay is accepted. All 393 retained owners and 1,335 artifacts match exactly.
+Twelve upstream-fresh owner/artifact changes reused; root importing audits PASS 16 ordinary
+reports, all actual types and literal original point-unit guard. The original inverse-to-dual
+sheaf map, whole evaluation/frame law, actual inverse point unit coordinate ONE and its genuine
+weighted Hermitian norm H are checked. Actual Green pole assignment/native Gram canonical metric
+composition and intrinsic RR remain open. The first monolithic importing audit reached the fixed
+180-second cap and was rejected; the SAME full scope then passed in two smaller checks without
+changing limits. Failure evidence retained.
+Receipt: `verification/jorgenson-faltings-canonical-cartier-metric-integration-20261029/receipt.json`.
+
 ## Latest checked geometric construction: intrinsic metric on the actual plumbing spin line
 
 Independent default-limit audit PASS: five fresh owners, 26 ordinary axiom reports, recursive
