@@ -1,0 +1,85 @@
+# Deligne paper formalization — ACTIVE
+
+The full paper remains a mandatory deliverable. The next algebraic step is
+§9.7 → §9.8 → Theorem 9.9; this is not a reduction of the final scope to
+§9 or to glue. The user requests the original arithmetic-surface setting.
+Generic algebra is an internal tool only. Independent DRR Stage-1 work
+outside a numbered paper result or its exact consumer is not an objective.
+
+Primary text: `references/deligne_determinant_cohomology_en.tex`, sections
+1–11, before its later historical addendum. The older detailed producer
+catalog and receipt links remain in `DELIGNE_FORMALIZATION_STATUS.md`.
+Prior receipts certify only their exact sources and hypotheses; none is a
+whole-paper or whole-branch completion receipt.
+
+## Numbered-paper ledger
+
+| Paper | Current accepted ingredients | Remaining exact paper/consumer work | Lane |
+|---|---|---|---|
+| §1.1 determinants and cohomology | `Deligne/ProjDet`, `DetExact`, `TwoTermDet`, `TwoTermComp`, `TwoTermModel`, `TwoTermBaseChange`, `UniversalModel`, `BaseSplitting`; prior D1 receipts | Attach the actual curve/bundle cohomological determinant models used by later canonical maps; do not identify unrelated models by rank | Mumford/Deligne |
+| §1.2–1.4 analytic torsion and conventions | Root Jorgenson analytic work and accepted finite Hermitian determinant comparisons | Actual analytic realization, normalization and same-map norm comparison | Root Jorgenson |
+| §2 program, reductions and questions | Paper statements distinguish the program from proved theorems | Record statements faithfully; prove the required curve/surface specializations and metric reductions. Do not advertise the paper's program/questions as proved | Shared, analytic reductions on root |
+| §3 analogies | Existing determinant/norm/trace algebra, including checked Faltings local arithmetic donors | Match each used analogy to the actual paper objects; no extra independent endpoint | Shared |
+| §4 virtual objects, determinant functor, 4.3–4.12 | `DetFunctor`, `DetData`, `VirtualObjects`, `Lemma48`; prior D2 receipts | Actual curve/vector-bundle functor attachment and the coherences invoked by §9.7 | Mumford/Deligne |
+| §5 metrized virtual vector bundles | Root analytic/metric work and existing finite Hermitian line transport | Required metric exact-sequence and Bott–Chern compatibility on the same objects | Root Jorgenson, algebraic maps supplied here |
+| §6 norms, pairing, symmetry/projection/curvature | `Norm`, `RelDivisor`, `ProjectiveLine`; `normTensor_indep`, `Nm_baseChange`, prior D3 receipts | Canonical actual-surface pairing attachment, symbol/reciprocity/coherence where later results require it; (6.6.1) same-pairing compatibility | Mumford/Deligne; curvature/root |
+| §7.1–7.4 pairing and cohomology | `NormVirtual`, `ComplexSES`, `DivisorModel`, `DivisorCanonModels`, `DetPairing`, `PairDivisorN`, `LineNat`; actual norm/determinant transitivity, normalized step canonicity and normalized (7.2.1) model naturality | The uncovered normalized cube (7.4.1) model-independence arrow, including `homTensorInv`/`cubeLeft`/`cubeRight` naturality; actual carrier attachment and required coherence | Mumford/Deligne |
+| §7.5–7.6 duality and structures | `SerreData`, `GeneralVar2`, `Var2Structure`, `Var2Sign`; exact given-data assemblies and checked instances | Actual original Serre/residue pairing inputs, canonical general line-bundle comparison, both structure compatibilities with normalized signs | Mumford/Deligne, bidirectional Faltings reuse; analytic/root |
+| §8 general-case sketch | For arithmetic surfaces the relative-dimension-one content uses §6 | Preserve the paper statement and specialize its used content to surfaces; no new arbitrary-base/higher-dimensional proof expansion | Mumford/Deligne, metric/root |
+| §9.1–9.4 Ic² and signed Picard target | §4 determinant functor and §6/§7 pairing/norm donors | Construct actual Ic², canonical rank-one trivialization, addition/associativity/symmetry and section normalization (9.4.1) | Mumford/Deligne |
+| §9.5–9.7 existence/uniqueness | Primary text §9.7 gives determinant-functor alternative (9.7.2) | Use this shorter route; prove (9.7.4)–(9.7.9) canonical coherence from checked/uncovered §7 arrows. No separate filtration/P1Cover route unless an exact consumer needs it | Mumford/Deligne |
+| §9.8 | Existing actual determinant operations | Construct canonical same-carrier factorization (9.8.1), natural in actual bundles/models | Mumford/Deligne |
+| Theorem 9.9(i)–(iii) | Determinant/pairing donors above; checked Weierstrass regression only | Actual surface canonical maps for every part, §7.5 input, canonical Mumford λ(O)^12 → ⟨ω,ω⟩, functoriality/base change and required theta-characteristic consumer | Mumford/Deligne |
+| §10 metrizing Ic² | Root metric and connection lane | Ic² metric, exact-sequence/Bott–Chern comparison and (10.4.1) for the same algebraic Ic² map | Root Jorgenson, algebraic Ic² supplied here |
+| §11.1–11.4 theorem | Root analytic work; actual geometric dualizing-line glue now published | Same canonical (11.1.1) map, Φ curvature/additivity/Serre-duality (11.1.2–4), rank/degree reduction, metric independence, genus constant and exact convention comparison | Root Jorgenson; canonical maps/coherence supplied here |
+
+## Completed required geometric glue
+
+Root Jorgenson `bd5aa1830` integrates the actual original arithmetic-surface
+`OmegaAdjKaehler/GlobalIso.lean::omegaAdjKaehlerIso`. It constructs
+`complexLine C₀ σ (omegaAdj C) ≅ (complexFibreMap C₀ σ).kaehler` from the
+original curve, embedding and genuine generic-fibre smoothness, with no
+comparison/cover/nondegeneracy endpoint supplied. Root validated its exact
+371 project-source closure/three configs and twelve ordinary standard-axiom
+reports. The actual derivative atlas/nondegeneracy packets precede it.
+This closes the geometric line-identification input, not Theorem 9.9 or §11.
+
+## Bidirectional checked reuse and the boundary of numerical RR
+
+- Deligne → Faltings: `Norm.lean` supplies actual finite-algebra determinant
+  norms, frame changes and tensor multiplicativity; `NormVirtual.lean`
+  supplies determinant/norm transitivity (7.1.1). The actual arithmetic
+  ambient differential basis/Jacobian signs and normalized adjunction
+  scalar-extension/naturality donors, plus `omegaAdjKaehlerIso`, supply
+  geometric residue/canonical-line comparison ingredients. Match the same
+  finite order, line, multiplication and scalar action before use.
+- Faltings → Deligne: checked through `4d171eac6` are the actual square-LCI
+  trace-dual/Jacobian inverse theorem, actual original horizontal finite
+  orders/maps/spans, omegaAdj with Cartier inverse residue-line covering
+  frames and pairing one, and the lift-independent signed local Jacobian
+  and coefficient/J formulas. Reuse these for the exact §6/§7 trace/norm
+  and residue normalizations, after matching the same arithmetic objects.
+- There is not yet a newly checked original-surface numerical Faltings RR
+  or isometry endpoint to use. Do not import the old unaccepted final
+  assembly or source-only metric theorem. Later exact ordinary χ/rank/degree
+  identities could replace numerical grading/sign calculations (for example
+  the zero rank/degree reduction in §9.7 and numerical reductions in §11.2).
+  An arithmetic degree identity alone does not choose a canonical line map,
+  its scalar/phase, model/presentation coherence, or the norm of that same
+  map at each complex fibre. An actual checked trace/isometry map can be
+  reused if its objects and conventions match; no final theorem is assumed.
+
+## Optional candidate bank, not a required path
+
+F1b `FieldCover.lean` is checked and retained. Optional uncommitted F1c
+sources are preserved as **unaccepted** at
+`/private/tmp/deligne-f1c-paused-20261028`; they are absent from the active
+branch. The primary §9.7 route and current Jorgenson consumers do not require
+that expansion. This prunes an implementation route, not Deligne's paper.
+
+## Immediate uncovered arrow
+
+For the canonical (9.7.4)–(9.7.9) construction, complete the normalized
+(7.4.1) cube's model independence using the existing actual normalized divisor
+step and line-naturality producers. Then construct Ic²/(9.8.1), and supply
+Theorem 9.9's canonical surface maps rather than class/norm-defect adapters.

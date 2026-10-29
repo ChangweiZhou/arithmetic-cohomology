@@ -107,3 +107,17 @@ geometry/bundles and construct the paper's same-carrier canonical maps.
 Other normalization work is active only when a numbered Deligne result or
 that exact consumer requires it. Class equality and norm-defect adapters
 do not replace a canonical-map construction.
+
+## Deligne paper formalization — ACTIVE (full paper)
+
+The entire paper remains mandatory; §9.7→§9.8→9.9 is the next step, not
+the final scope boundary. Algebraic sections/canonical maps are on this
+lane; analytic sections§1.2–1.4,5,10,11 are coordinated with root Jorgenson.
+See `DELIGNE_NUMBERED_PAPER_LEDGER.md` for all sections and bidirectional
+checked Faltings reuse. Root published the actual global glue asbd5aa1830.
+
+The optional F1c expansion was preserved unaccepted outside the branch:
+primary §9.7 provides the determinant-functor route without it. Only
+independent DRR objectives outside the paper are not active. The immediate
+uncovered paper arrow is normalized cube(7.4.1) model coherence, required
+by the canonical9.7.4–9.7.9 construction; then Ic²/9.8 and Theorem9.9.
