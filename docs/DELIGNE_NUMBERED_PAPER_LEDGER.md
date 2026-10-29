@@ -539,3 +539,27 @@ and global lattice descent remain OPEN. It does not infer full graded pairing/
 cube coherence, higher-rank perfect derived determinant attachment, independent
 Mumford12 or SAME canonical-map absolute metric normalization. FULL Deligne
 paper remains ACTIVE, retaining exact smoothness/base hypotheses.
+
+## SAME original sections → native generic H0 and whole lattice — checked 2026-10-29
+
+`ArithmeticCartierGenericSections` (Deligne6.1/7.4 receiver) constructs actual
+local generic coefficient sections → LITERAL original supported generic H0.
+The exact native double-pure coefficient formula, coefficient1 on original
+integral sections, and ENTIRE local canonical lattice image are proved. No
+generic comparison, normalization scalar or lattice square is supplied.
+
+Receipt `verification/codex-deligne-arithmetic-cartier-generic-sections-20261029`
+binds15 standard-only ordinary/type reports and314 source owners (13fresh:
+12previously unaccepted existing Core predecessors plus actual receiver;
+301exact retained). Candidate headers are superseded ONLY for audited exports.
+Neither our earlier packets nor Faltings222-source closure validated these
+Core owners; they were freshly checked here, without inferred artifact reuse.
+Explicit canonical tensor/carrier parameters solve large elaboration; new
+receiver uses defaults and no optional-index exclusion.
+
+The actual norm square's exterior attachment through these SAME native maps,
+then global lattice descent, remain open. This whole-lattice coefficient
+comparison is not global norm descent or a final RR/Mumford isometry. Full
+Deligne paper remains ACTIVE; intrinsic graded cube/coherence, higher-rank
+perfect derived determinant attachment, independent Mumford12 and SAME-map
+absolute metrics remain mandatory open gates.
