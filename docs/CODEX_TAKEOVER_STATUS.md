@@ -630,3 +630,12 @@ actualGreenGlobalCutoff_memLp_two transports genuine logarithmic square integrab
 322exact source/config pins;independent selected producer/importing audits in exact-current source fixture and publication;both6standard-only ordinary reports including3LITERAL original-type certificates. New source default limits;historical input scoped options retained explicitly. Receipt:docs/Faltings/Takeover20261028/green-actual-original-potential-l2/receipt.json.
 
 Next:Direct SAME actual full-test weak uniqueness,then intrinsic Green pole/frame covariance and original final metric/RR consumer.
+
+
+## DIRECT SAME actual full-test normalized Green uniqueness —2026-10-29
+
+actualGreenSmoothMeanZeroPoisson constructs smooth normalized solutions for every actual smooth mean-zero forcing. actualGreenWeakHarmonic_zero uses the produced actual Poisson range and original L2 density. actualGreenNormalizedPotential_unique proves SAME original normalized Green potential is uniquely characterized a.e.by SAME actual area/operator/full smooth-test equation and zero mean,without abstract LaplaceSpectrum reconstruction. Connectedness is explicitly retained.
+
+323exact source/config pins;independent selected producer/importing audits in exact-current source fixture and publication;both7standard-only ordinary reports including3LITERAL original-type certificates. New source default limits;historical input scoped options retained explicitly. Receipt:docs/Faltings/Takeover20261028/green-actual-original-weak-uniqueness/receipt.json.
+
+Next:Actual normalized Green pole/coordinate/sheaf-frame covariance,then SAME-e/native metric receiver and honest intrinsic line-bundle FRR assembly.
