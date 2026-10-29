@@ -1444,3 +1444,18 @@ Receipt: `verification/jorgenson-degeneration-cusp-exterior-match-20261028/recei
 Transfer to the actual lifted punctured-normalization atlas and global metric
 gluing remain required, followed by native global area attachment and full
 comparison (2.4). No global limit-metric endpoint is claimed yet.
+
+## Actual lifted normalization chart identification (2026-10-28)
+
+`firstCuspLiftedChart_original` and `secondCuspLiftedChart_original` identify
+the actual cusp charts lifted through their proved open embeddings with
+restrictions of the SAME original marked charts on the punctured
+normalization. `cuspExteriorLiftedChart_original` gives the corresponding
+identity for every original exterior chart. Both the source equality and the
+coordinate values are proved. Punctured-normalization nonemptiness is
+constructed from an actual cusp point.
+
+Receipt: `verification/jorgenson-degeneration-cusp-lifted-charts-20261028/receipt.json`.
+The lifted atlas's transition/groupoid and tensor compatibility assembly,
+then global cusp metric and native area attachment, remain required before
+claiming the full area comparison (2.4) or any later degeneration endpoint.
