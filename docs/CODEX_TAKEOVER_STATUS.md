@@ -180,3 +180,22 @@ comparison and same-map metrics remain open; the arbitrary-f norm-defect
 adapter cannot supply them. No smooth-fibre result is silently extended to
 bad reduction. Full Deligne paper remains mandatory; only independent extra
 DRR objectives beyond the paper are outside scope.
+
+## Checked Deligne coefficient donor update (2026-10-29)
+
+Mumford remote `ffbc637d2ef8b31c4c2f6028e0012a6f0a12e6b5` now produces
+all-q≥2 vanishing for genuine quasicoherent coefficients on the original
+arithmetic surface. Actual finite-free restriction frames produce finite
+presentation/quasicoherence and hence the same vanishing, with locally
+varying ranks allowed. `ArithmeticQuasicoherentAmplitude` and
+`ArithmeticBundleAmplitude` have six clean ordinary/type reports and an
+exact268-owner closure (two new default-limit owners,266 rechecked published
+b461 owners). This is a checked donor inventory, not a DRR-tree import or
+whole-branch acceptance. Match source/object closures before consumption.
+
+Higher-rank coefficient vanishing is closed on that checked Mumford lane.
+Actual cohomology finiteness/perfect-model/normalized RΓ determinant
+attachment, intrinsic pairing/cube/descent, independent constant12 Mumford
+and same-map metric comparison remain required paper gates. Full Deligne
+paper formalization — ACTIVE; standalone DRR expansion beyond the paper
+remains outside the authorized scope.
