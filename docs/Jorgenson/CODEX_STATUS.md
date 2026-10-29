@@ -1504,3 +1504,17 @@ The paper's (2.4) concerns volumes of cusp neighborhoods (complements of the
 fixed exterior W), not total normalization volume. Its actual neighborhood
 identification and quantitative comparison remain open. No full D1 endpoint
 is claimed from measure construction alone.
+
+## Exact actual cusp-neighborhood areas and numerical comparison (2026-10-29)
+
+`cuspNeighborhood_area` proves native global area of EITHER actual cusp-chart
+image of the punctured disk of radius exp(-T) equals ofReal(2*pi/T), when that
+radius is inside the actual hyperbolic quarter-disk. This uses the SAME global
+cusp metric/area, genuine chart-image identification and variable-radius polar
+and radial integrals. `twoCusp_area_comparison` proves the union satisfies
+ofReal(2-2*pi/log(exp(-T))) for T>=pi. No volume or comparison premise is supplied.
+
+Receipt: `verification/jorgenson-degeneration-cusp-neighborhood-area-20261029/receipt.json`.
+Exact original W/epsilon neighborhood and family cutoff attachment still need
+checking before a full D1 completion claim. D1b and later degeneration
+endpoints remain open; this result is not D3/D4 heat analysis.
