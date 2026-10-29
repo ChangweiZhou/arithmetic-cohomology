@@ -1562,3 +1562,21 @@ uniform geometric bounds and D4 compact relative traces remain OPEN. It is
 not a completed D3 or D4 theorem. The same packet verifies the exact original
 hyperbolic graft region and actual core membership for D1 cutoff auditing;
 full D1 printed cutoff-convention alignment remains open.
+
+## Actual cylinder heat domain/action and positive-time continuity (2026-10-29)
+
+The actual heat operator is now operator-norm continuous at every positive
+time, from compact-uniform limits of the actual jointly smooth spectral
+multiplier. `cylinderHeat_mem_laplacianDomain` proves EVERY positive-time
+output lies in the SAME original closed unbounded cylinder Laplacian domain.
+`cylinderHeat_laplacian_graph` and `cylinderHeat_laplacian_action` identify its
+exact graph/action, using a produced smooth inverse-resolvent multiplier and
+the original checked resolvent graph. No domain/action hypothesis is supplied.
+
+Four fresh default-limit builds and16 ordinary fully-qualified reports passed,
+with panic/backtrace rejection and the previous exact source/config closure.
+Receipt: `verification/jorgenson-degeneration-cylinder-heat-domain-20261029/receipt.json`.
+The TIME derivative heat PDE, pointwise kernels, periodization and uniform
+geometric bounds still remain OPEN. Domain membership/action is not claimed
+as a completed heat equation or D3/D4 theorem. Full paper objective remains
+active, including the remaining geometry, marked periods and relative traces.
