@@ -20,7 +20,8 @@ The local SAME-e point tensor norm cancellation is independently importing-audit
 and ready for Root integration. The remaining canonical metric gate is the exact
 raw Ω/composite-pullback/common Cartier support specialization and the accepted
 Green coefficient substitution,not Green construction. Native finite+Arch degree
-cancellation has passed its producer/primary audit and is independently checking.
+cancellation is now published7d6c7a5df,both independent ordinary/type/native-data
+guards and515source/config pins checked.
 Final intrinsic RR remains OPEN;no full derived determinant/isometry is inferred.
 
 ## Checked producer/consumer inventory

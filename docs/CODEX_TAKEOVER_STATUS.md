@@ -35,7 +35,7 @@ The actual native finite+Archimedean arithmetic determinant-degree cancellation
 is CHECKED in both environments with its ordinary/type/native-data guards and
 exact515-source/config bindings. It uses the ORIGINAL DB/DW,TRUE point Gram and
 existing number-field product formula,leaving only actual OTHER-G interaction.
-Its separate audited publication follows1798a978b.
+It is published7d6c7a5df48dc920beb21e2187dfd0d9dfeee676.
 
 ## Immediate remaining obligations of intrinsic RR
 
@@ -765,3 +765,10 @@ Next:canonical same-point/raw tensor/SAME Cartier lift and accepted Green coeffi
 actualHorizontalNativeResidueArithmeticDeterminantDegree proves ORIGINAL finite logNorm(DB)+logNorm(DW)+sum infinite-place mult*(log actual unit-point determinant volume+log TRUE residue point Gram volume)=sum mult*sum log ALL OTHER-support Green factors. The SAME actual original trace determinant cancels by its checked finite product formula. Support orders/native bases/index transport are produced at every infinite place.515exact sources/configs,514retained all-artifact qualifications,both ordinary/type/literal native-data guards,default selected source/command limits. Receipt:docs/Faltings/Takeover20261028/residue-native-arithmetic-degree/receipt.json.
 
 Next:exact canonical same-point/raw Ω/pullback/common Cartier and accepted Green coefficient attachment;actual H1/torsion-aware Haar χ insertion→horizontal adjunction/quadratic,hGI-connectedness,intrinsic line-bundle RR. No final derived determinant/RΓ theorem is assumed or added as a numerical Faltings gate.
+
+
+## Exact arithmetic/complex factor point sections —2026-10-29
+
+CHECKED actualHorizontalResidueComplexFactor_section: the previously published actual complex/arithmetic factor isomorphism sends EVERY genuinely pulled original arithmetic section point vector to the SAME original arithmetic point section under the produced support square. Applies literally to omegaAdj, Cartier inverse and N=omegaAdj(E). This consumes the checked adjunction-unit pullback-composition donor; no section/vector/map comparison premise is supplied. Both default producer/importing ordinary/type/literal-map audits pass,230exact source/config bindings and229retained all-artifact qualifications. Receipt:docs/Faltings/Takeover20261028/residue-complex-factor-sections/receipt.json.
+
+Next exact obligation: raw original normal/PN omegaAdj generator has coordinate1 after actual complex and point pullback, then canonical SAME-e tensor norm OTHERG/|J| using the checked391-source cancellation packet. Common actual Cartier lift/Green coefficient specialization and native metric comparison remain explicit. Green construction remains CLOSED. The intrinsic original arithmetic-surface RR theorem remains OPEN; numerical horizontal Haar chi with integral H1/torsion, quadratic/hGI-connectedness and final line-bundle assembly follow the metric attachment.

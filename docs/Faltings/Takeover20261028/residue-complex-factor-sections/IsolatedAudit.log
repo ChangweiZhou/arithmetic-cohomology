@@ -1,0 +1,67 @@
+Waiting for the focused check slot: faltings
+'ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueFactorPoint_range' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueFactorPoint_range : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K)
+  (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f) [inst_2 : AlgebraicGeometry.IsIntegral E.D] (σ : K →+* ℂ)
+  (i : ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueSupportIndex C E σ) (W : C.X.Opens),
+  ∀ U ≤ (TopologicalSpace.Opens.map (ArithCoh.Archimedean.complexFibreι C.toProjectiveFlatRelativeCurve σ).base).obj W,
+    Set.range ⇑↑(ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueSupportPoint C E σ i) ⊆ ↑U →
+      Set.range
+          ⇑(CategoryTheory.CategoryStruct.comp
+              (ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueDivisorPoint C E σ i) E.ι) ⊆
+        ↑W
+'ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueComplexFactor_section' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueComplexFactor_section : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K)
+  (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f) [inst_2 : AlgebraicGeometry.IsIntegral E.D] (σ : K →+* ℂ)
+  (i : ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueSupportIndex C E σ) (W : C.X.Opens)
+  (U : (ArithCoh.Archimedean.complexFibre C.toProjectiveFlatRelativeCurve σ).Opens)
+  (hU :
+    U ≤ (TopologicalSpace.Opens.map (ArithCoh.Archimedean.complexFibreι C.toProjectiveFlatRelativeCurve σ).base).obj W)
+  (hpU : Set.range ⇑↑(ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueSupportPoint C E σ i) ⊆ ↑U)
+  (F : C.X.Modules) (β : ↑(F.presheaf.obj (Opposite.op W))),
+  (CategoryTheory.ConcreteCategory.hom
+        (AlgebraicGeometry.moduleSpecΓFunctor.mapIso
+            (ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueComplexFactorSheafIso C E σ i F)).hom)
+      (ArithCoh.RelativeCanonical.geometricComplexPointSection
+        (ArithCoh.Archimedean.complexLine C.toProjectiveFlatRelativeCurve σ F)
+        (↑(ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueSupportPoint C E σ i)) U hpU
+        ((CategoryTheory.ConcreteCategory.hom
+            ((ArithCoh.Archimedean.complexLine C.toProjectiveFlatRelativeCurve σ F).presheaf.map
+              (CategoryTheory.homOfLE hU).op))
+          ((CategoryTheory.ConcreteCategory.hom
+              (AlgebraicGeometry.Scheme.Modules.Hom.app
+                ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction
+                        (ArithCoh.Archimedean.complexFibreι C.toProjectiveFlatRelativeCurve σ)).unit.app
+                  F)
+                W))
+            β))) =
+    ArithCoh.RelativeCanonical.geometricComplexPointSection F
+      (CategoryTheory.CategoryStruct.comp
+        (ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueDivisorPoint C E σ i) E.ι)
+      W ⋯ β
+PASS exact original complex factor iso + produced support/arithmetic points + SAME genuine section vectors
+LITERAL_FACTOR_SECTION_TRIANGLE: (CategoryTheory.ConcreteCategory.hom
+      (AlgebraicGeometry.moduleSpecΓFunctor.mapIso
+          (ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueComplexFactorSheafIso C E σ i F)).hom)
+    (ArithCoh.RelativeCanonical.geometricComplexPointSection
+      (ArithCoh.Archimedean.complexLine C.toProjectiveFlatRelativeCurve σ F)
+      (↑(ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueSupportPoint C E σ i)) U hpU
+      ((CategoryTheory.ConcreteCategory.hom
+          ((ArithCoh.Archimedean.complexLine C.toProjectiveFlatRelativeCurve σ F).presheaf.map
+            (CategoryTheory.homOfLE hU).op))
+        ((CategoryTheory.ConcreteCategory.hom
+            (AlgebraicGeometry.Scheme.Modules.Hom.app
+              ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction
+                      (ArithCoh.Archimedean.complexFibreι C.toProjectiveFlatRelativeCurve σ)).unit.app
+                F)
+              W))
+          β))) =
+  ArithCoh.RelativeCanonical.geometricComplexPointSection F
+    (CategoryTheory.CategoryStruct.comp
+      (ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueDivisorPoint C E σ i) E.ι)
+    W ⋯ β
