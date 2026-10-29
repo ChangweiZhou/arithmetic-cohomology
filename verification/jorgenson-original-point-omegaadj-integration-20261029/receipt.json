@@ -1,0 +1,84 @@
+{
+  "passed": true,
+  "source_files": 377,
+  "configs": [
+    {
+      "source": "lean-toolchain",
+      "sha256": "db7bb24b756d745bbde83fe92718b51bd3625dae3701ba0f598d0eedcd3f3028"
+    },
+    {
+      "source": "lakefile.toml",
+      "sha256": "b1481968ce2912f2b85288fc18aa05fb22750e4083f9e03f49f59a8814ba268a"
+    },
+    {
+      "source": "lake-manifest.json",
+      "sha256": "116c6ef00aa899fb38c08c5e4c92c0e434d0e7f9d574fcb5d4d42cc90ffb07cb"
+    }
+  ],
+  "source_manifest_sha256": "f991c3b41f2618ad7eecedcd33a9dfb74253499562846f65c776750a4171c96e",
+  "all_source_hashes_match": true,
+  "unchanged_donor_artifacts_match": 1309,
+  "axiom_gate": {
+    "gate": "listed_axiom_receipts",
+    "expected_count": 12,
+    "observed_count": 12,
+    "missing": {},
+    "unexpected": {},
+    "violations": [],
+    "lean_errors": false,
+    "passed": true,
+    "scope": "Only declarations explicitly listed in the audit source."
+  },
+  "terminal_records": [
+    {
+      "name": "producer",
+      "argv": [
+        "python3",
+        "/private/tmp/arithmetic-cohomology-lean-serial.py",
+        "--owner",
+        "jorgenson",
+        "--cwd",
+        "/Users/pencilbard/.codex/worktrees/jorgenson-analytic-assist/arithmetic_cohomology",
+        "--",
+        "python3",
+        "/private/tmp/jorgenson-lean-command-timeout.py",
+        "180",
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "-o",
+        ".lake/build/lib/lean/RequestProject/Jorgenson/Degeneration/FaltingsOriginalPointOmegaAdjKaehler.olean",
+        "RequestProject/Jorgenson/Degeneration/FaltingsOriginalPointOmegaAdjKaehler.lean"
+      ],
+      "exit_code": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "audit",
+      "argv": [
+        "python3",
+        "/private/tmp/arithmetic-cohomology-lean-serial.py",
+        "--owner",
+        "jorgenson",
+        "--cwd",
+        "/Users/pencilbard/.codex/worktrees/jorgenson-analytic-assist/arithmetic_cohomology",
+        "--",
+        "python3",
+        "/private/tmp/jorgenson-lean-command-timeout.py",
+        "180",
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "Verification/CodexFaltingsOriginalPointOmegaAdjKaehlerAudit.lean"
+      ],
+      "exit_code": 0,
+      "log_sha256": "309a5eb19ce70f78eb02e555c63509892b98a482c6dffc1a47f605d2cd56bf20",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "limits": "default heartbeats/recursion; one thread;180seconds per command excluding queue",
+  "scope": "Unchanged isolated SAME original global-e coordinate packet, independently compiled and audited in current Jorgenson tree. Exact source/config and unchanged analytic donor artifact bindings verified. Finite moduleSpec\u0393 attachment, SAME Cartier point/base-change compatibility and intrinsic metrics remain open."
+}
