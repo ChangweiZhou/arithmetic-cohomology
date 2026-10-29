@@ -1,0 +1,15 @@
+Waiting for the focused check slot: mumford-drr
+ArithCoh.Deligne.arithmeticTensorLeftUnit_naturality {K : Type} [Field K] [NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) {N N' : C.X.Modules} (f : N ⟶ N') :
+  CategoryTheory.CategoryStruct.comp
+      (ArithCoh.RelativeCanonical.sheafTensorMap
+        (CategoryTheory.CategoryStruct.id (SheafOfModules.unit C.X.ringCatSheaf)) f)
+      (ArithCoh.RelativeCanonical.sheafTensorLeftUnitIso N').hom =
+    CategoryTheory.CategoryStruct.comp (ArithCoh.RelativeCanonical.sheafTensorLeftUnitIso N).hom f
+'ArithCoh.Deligne.arithmeticTensorLeftUnit_naturality' depends on axioms: [propext, Classical.choice, Quot.sound]
+ArithCoh.Deligne.arithmeticTensorLeftUnit_iso_naturality {K : Type} [Field K] [NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) {N N' : C.X.Modules} (e : N ≅ N') :
+  ArithCoh.RelativeCanonical.sheafTensorIso (CategoryTheory.Iso.refl (SheafOfModules.unit C.X.ringCatSheaf)) e ≪≫
+      ArithCoh.RelativeCanonical.sheafTensorLeftUnitIso N' =
+    ArithCoh.RelativeCanonical.sheafTensorLeftUnitIso N ≪≫ e
+'ArithCoh.Deligne.arithmeticTensorLeftUnit_iso_naturality' depends on axioms: [propext, Classical.choice, Quot.sound]

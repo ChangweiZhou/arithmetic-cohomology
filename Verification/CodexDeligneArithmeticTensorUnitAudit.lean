@@ -1,0 +1,6 @@
+import RequestProject.Deligne.ArithmeticTensorUnitNaturality
+
+#check ArithCoh.Deligne.arithmeticTensorLeftUnit_naturality
+#print axioms ArithCoh.Deligne.arithmeticTensorLeftUnit_naturality
+#check ArithCoh.Deligne.arithmeticTensorLeftUnit_iso_naturality
+#print axioms ArithCoh.Deligne.arithmeticTensorLeftUnit_iso_naturality

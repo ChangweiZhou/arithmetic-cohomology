@@ -97,3 +97,12 @@ source/object bindings are in `codex-deligne-derived-models-20261028`. This
 addresses model coherence in the represented derived category. It does not
 claim normalized determinant compatibility or change of cover/embedding/base.
 Full Deligne paper remains ACTIVE.
+
+Checked geometric unit square: `ArithmeticTensorUnitNaturality` proves
+actual `sheafTensorMap(id_unit,f)` commutes with the actual left unit map,
+and its iso version, from presheaf naturality and sheafification counit.
+Two ordinary exported-type/axiom reports are clean; the exact FIVE-owner
+source/object closure is in `codex-deligne-tensor-unit-naturality-20261028`.
+No unit compatibility is assumed. The lambda/unit covariance draft remains
+unaccepted, and full graded pairing normalization/descent is not inferred.
+Full Deligne paper formalization remains ACTIVE.
