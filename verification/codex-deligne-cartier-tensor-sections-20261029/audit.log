@@ -1,0 +1,50 @@
+ArithCoh.Deligne.arithmeticCartierTensorSectionsOn {K : Type} [Field K] [NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f)
+  (L M : C.X.Modules) (a : ArithCoh.DRR.Divisor.AffineCommonFrames L M) :
+  TensorProduct (↑(E.D.presheaf.obj (Opposite.op ⊤)))
+      (RestrictScalars (NumberField.RingOfIntegers K) ↑(E.D.presheaf.obj (Opposite.op ⊤))
+        ↑(((AlgebraicGeometry.Scheme.Modules.pullback E.ι).obj L).presheaf.obj (Opposite.op ⊤)))
+      (RestrictScalars (NumberField.RingOfIntegers K) ↑(E.D.presheaf.obj (Opposite.op ⊤))
+        ↑(((AlgebraicGeometry.Scheme.Modules.pullback E.ι).obj M).presheaf.obj
+            (Opposite.op ⊤))) ≃ₗ[↑(E.D.presheaf.obj (Opposite.op ⊤))]
+    RestrictScalars (NumberField.RingOfIntegers K) ↑(E.D.presheaf.obj (Opposite.op ⊤))
+      ↑(((AlgebraicGeometry.Scheme.Modules.pullback E.ι).obj (ArithCoh.RelativeCanonical.sheafTensor L M)).presheaf.obj
+          (Opposite.op ⊤))
+'ArithCoh.Deligne.arithmeticCartierTensorSectionsOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+ArithCoh.Deligne.arithmeticCartierTensorSections {K : Type} [Field K] [NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f)
+  (L M : C.X.Modules) (hL : ArithCoh.RelativeCanonical.LocallyRankOne L)
+  (hM : ArithCoh.RelativeCanonical.LocallyRankOne M) :
+  TensorProduct (↑(E.D.presheaf.obj (Opposite.op ⊤)))
+      (RestrictScalars (NumberField.RingOfIntegers K) ↑(E.D.presheaf.obj (Opposite.op ⊤))
+        ↑(((AlgebraicGeometry.Scheme.Modules.pullback E.ι).obj L).presheaf.obj (Opposite.op ⊤)))
+      (RestrictScalars (NumberField.RingOfIntegers K) ↑(E.D.presheaf.obj (Opposite.op ⊤))
+        ↑(((AlgebraicGeometry.Scheme.Modules.pullback E.ι).obj M).presheaf.obj
+            (Opposite.op ⊤))) ≃ₗ[↑(E.D.presheaf.obj (Opposite.op ⊤))]
+    RestrictScalars (NumberField.RingOfIntegers K) ↑(E.D.presheaf.obj (Opposite.op ⊤))
+      ↑(((AlgebraicGeometry.Scheme.Modules.pullback E.ι).obj (ArithCoh.RelativeCanonical.sheafTensor L M)).presheaf.obj
+          (Opposite.op ⊤))
+'ArithCoh.Deligne.arithmeticCartierTensorSections' depends on axioms: [propext, Classical.choice, Quot.sound]
+ArithCoh.Deligne.arithmeticCartierTensorToH0 {K : Type} [Field K] [NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f)
+  (L M : C.X.Modules) (hL : ArithCoh.RelativeCanonical.LocallyRankOne L)
+  (hM : ArithCoh.RelativeCanonical.LocallyRankOne M) :
+  TensorProduct (↑(E.D.presheaf.obj (Opposite.op ⊤)))
+      (RestrictScalars (NumberField.RingOfIntegers K) ↑(E.D.presheaf.obj (Opposite.op ⊤))
+        ↑(((AlgebraicGeometry.Scheme.Modules.pullback E.ι).obj L).presheaf.obj (Opposite.op ⊤)))
+      (RestrictScalars (NumberField.RingOfIntegers K) ↑(E.D.presheaf.obj (Opposite.op ⊤))
+        ↑(((AlgebraicGeometry.Scheme.Modules.pullback E.ι).obj M).presheaf.obj
+            (Opposite.op ⊤))) ≃ₗ[NumberField.RingOfIntegers K]
+    ArithCoh.Curves.HR (ArithCoh.Curves.baseHom (CategoryTheory.CategoryStruct.comp E.ι C.f))
+      ((AlgebraicGeometry.Scheme.Modules.pullback E.ι).obj (ArithCoh.RelativeCanonical.sheafTensor L M)) 0
+'ArithCoh.Deligne.arithmeticCartierTensorToH0' depends on axioms: [propext, Classical.choice, Quot.sound]
+ArithCoh.Deligne.arithmeticCartierTensorToH0_sections {K : Type} [Field K] [NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f)
+  (L M : C.X.Modules) (hL : ArithCoh.RelativeCanonical.LocallyRankOne L)
+  (hM : ArithCoh.RelativeCanonical.LocallyRankOne M) :
+  ArithCoh.Deligne.arithmeticCartierTensorToH0 C E L M hL hM ≪≫ₗ
+      ArithCoh.DRR.Divisor.H0LinearEquiv (ArithCoh.Curves.baseHom (CategoryTheory.CategoryStruct.comp E.ι C.f)) ⋯
+        ((AlgebraicGeometry.Scheme.Modules.pullback E.ι).obj (ArithCoh.RelativeCanonical.sheafTensor L M)) =
+    LinearEquiv.restrictScalars (NumberField.RingOfIntegers K)
+      (ArithCoh.Deligne.arithmeticCartierTensorSections C E L M hL hM)
+'ArithCoh.Deligne.arithmeticCartierTensorToH0_sections' depends on axioms: [propext, Classical.choice, Quot.sound]

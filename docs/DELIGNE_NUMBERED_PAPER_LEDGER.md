@@ -301,3 +301,21 @@ intrinsic symmetry/associativity/disjoint-divisor normalization and geometric
 descent, higher-rank cohomology finiteness/perfect determinant attachment,
 independent constant12 Mumford and same-map metrics remain OPEN. Full Deligne
 paper formalization — ACTIVE.
+
+### Checked original finite-divisor tensor/H0 receiver (2026-10-29)
+
+`ArithmeticCartierTensorSections` exports the actual B-linear tensor
+equivalence on the literal original finite Cartier E, B=Γ(E,O), from
+original L/M common frames and actual tensor/pullback sheaf maps. The
+constructor chooses those common frames from genuine
+rank-one L/M, with no tensor/H0/determinant equivalence supplied. It also
+constructs the map into the ORIGINAL HR degree-zero cohomology receiver
+and proves its exact triangle with the accepted H0/global-section map.
+This reuses the existing internal geometric arrow of `curveNormLine_tensor`
+without importing its broad uncompiled facade or substituting a Pic equality.
+Four ordinary/type reports are clean;164 exact source/object owners comprise
+one fresh default-limit owner and163 rechecked b461 owners. The actual
+map is checked; independence from the chosen common frames and the global
+integral determinant norm map are NOT yet conclusions. Intrinsic graded
+cube/descent, independent Mumford and metrics remain open. Full Deligne
+paper formalization — ACTIVE.

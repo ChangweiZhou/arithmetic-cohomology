@@ -1,0 +1,10 @@
+import RequestProject.Deligne.ArithmeticCartierTensorSections
+
+#check ArithCoh.Deligne.arithmeticCartierTensorSectionsOn
+#print axioms ArithCoh.Deligne.arithmeticCartierTensorSectionsOn
+#check ArithCoh.Deligne.arithmeticCartierTensorSections
+#print axioms ArithCoh.Deligne.arithmeticCartierTensorSections
+#check ArithCoh.Deligne.arithmeticCartierTensorToH0
+#print axioms ArithCoh.Deligne.arithmeticCartierTensorToH0
+#check ArithCoh.Deligne.arithmeticCartierTensorToH0_sections
+#print axioms ArithCoh.Deligne.arithmeticCartierTensorToH0_sections
