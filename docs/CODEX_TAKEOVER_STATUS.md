@@ -598,3 +598,12 @@ actualHorizontalSupportedResidueTraceScalar_logNormProduct supplies the exact fi
 Both2 ordinary recursive importing reports standard-only;230 exact source pins;all229 unchanged dependencies match tracked HEAD;3configs separately bound;independent default-limit compiler outputs silent (wrapper queues separately recorded). Receipt: docs/Faltings/Takeover20261028/residue-original-finite-point-log/receipt.json.
 
 Next: Actual intrinsic Green metric/native complex-term receiver and honest final original line-bundle consumer rewrite;SAME-e coordination remains active.
+
+
+## ACTUAL logarithmic Green pole L2 — 2026-10-29
+
+actualGreenLogNorm_memLp_two_ball proves actual logarithmic singularity is L2 on every finite complex disk. New sharp square majorant uses norm squared+4*norm reciprocal,which is genuinely area-integrable in dimension2. No abstract Green,operator regularity or pole integrability premise. Only2existing project analytic source parents,unchanged tracked source,fresh default-rebuilt.
+
+Both5 ordinary recursive importing reports standard-only;233 exact source pins;all232 unchanged dependencies match tracked HEAD;3configs separately bound;independent default-limit compiler outputs silent (wrapper queues separately recorded). Receipt: docs/Faltings/Takeover20261028/green-actual-logarithmic-pole-l2/receipt.json.
+
+Next: Actual original chart/area Green L2 and current-qualified weak/mean-zero operator uniqueness,then intrinsic canonical metric coordinate covariance;finite/native point inputs already published.

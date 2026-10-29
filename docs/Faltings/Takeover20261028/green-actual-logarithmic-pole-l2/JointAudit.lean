@@ -1,0 +1,7 @@
+import FaltingsRRActualGreenLogL2
+import FaltingsRRActualResidueNativeFiniteLog
+#print axioms ArithCoh.Faltings.RiemannRochConstruction.actualGreenLogNorm_sq_bound
+#print axioms ArithCoh.Faltings.RiemannRochConstruction.actualGreenLogNorm_sq_integrableOn_ball
+#print axioms ArithCoh.Faltings.RiemannRochConstruction.actualGreenLogNorm_memLp_two_ball
+#print axioms ArithCoh.Archimedean.complexInv_integrableOn_ball
+#print axioms ArithCoh.Archimedean.chartLogNorm_integrableOn_ball
