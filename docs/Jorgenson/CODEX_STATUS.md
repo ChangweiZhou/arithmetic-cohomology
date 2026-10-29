@@ -1331,3 +1331,19 @@ Receipt: `verification/jorgenson-degeneration-area-coordinate-change-20261028/re
 The globally assembled normalization measure and the complete paper area
 comparison (2.4) remain open. This is actual local coordinate invariance, not
 a claim that the global measure has already been assembled.
+
+## Original local surface area measures (2026-10-28)
+
+`AtlasMetric.coordinateArea` is the native conformal area measure with the
+actual original chart target restriction. `coordinateArea_overlap` proves
+equality of these measures on every measurable holomorphic overlap subset.
+`AtlasMetric.chartArea` pushes this measure through the SAME original inverse
+chart to the actual surface. The inverse chart's required area-a.e.
+measurability is proved from its actual continuity and absolute continuity of
+the conformal density measure. The measurable-set evaluation formula and zero
+mass outside the original chart source/target are proved explicitly.
+
+Receipt: `verification/jorgenson-degeneration-local-surface-area-20261028/receipt.json`.
+These are actual local surface measures; their globally assembled measure,
+normalization/cusp attachment and full paper comparison (2.4) remain open.
+The construction is not yet claimed to close the global area endpoint.
