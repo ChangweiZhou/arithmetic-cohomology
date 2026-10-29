@@ -1,0 +1,14 @@
+import RequestProject.Deligne.IntegralExteriorDeterminant
+
+#print axioms ArithCoh.Deligne.integralExteriorCoordinate
+#print axioms ArithCoh.Deligne.integralExteriorCoordinate_wedge
+#print axioms ArithCoh.Deligne.integralExteriorCoordinate_range
+#print axioms ArithCoh.Deligne.integralExteriorCoordinate_injective
+#print axioms ArithCoh.Deligne.integralExteriorDeterminantEquiv
+#print axioms ArithCoh.Deligne.integralExteriorDeterminantEquiv_coe
+#print axioms ArithCoh.Deligne.integralExteriorDeterminantEquiv_wedge
+#print axioms ArithCoh.Deligne.integralExteriorCoordinate_scalarExtension
+#print axioms ArithCoh.Deligne.integralExteriorCoordinate_transport
+#print axioms ArithCoh.Deligne.integralExteriorDeterminantEquiv_transport
+#print axioms ArithCoh.Deligne.integralExteriorNativeDataEquiv
+#print axioms ArithCoh.Deligne.integralExteriorNativeDataEquiv_wedge

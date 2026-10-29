@@ -374,3 +374,22 @@ formalization remains ACTIVE. Graded cube/coherent determinant descent,
 finite-projective term exterior↔native detIdeal transport/sign/scalar-extension
 comparison, higher-rank perfect models, independent constant12 Mumford and
 same-canonical-map absolute metric normalization remain open.
+
+## Explicit exterior/native integral determinant bridge — checked 2026-10-29
+
+`IntegralExteriorDeterminant` constructs the actual termwise isomorphism
+`⋀^n_R M ≃ detIdeal b(canLattice R K M)` for finite-projective M, with
+EXACT ordered formula `wedge(m_i) ↦ b.det(1 tensor m_i)`. Its actual range,
+injectivity, native IntegralDeterminantData lattice attachment, WHOLE
+normalized native transport square and literal fraction-field extension
+square are proved. Receipt `verification/codex-deligne-integral-exterior-20261029`
+contains12 clean ordinary/type reports, three fresh default-limit builds and
+five exact accepted b461 source/all-artifact owners (eight total).
+
+This is the narrow shared Deligne1.1/Faltings DB-DW bridge on actual finite
+projective TERMS, preserving global complex torsion. Exact-sequence/contraction
+signs and complex embedding/HermitianCompare compatibility remain open next
+comparisons. Canonical pairing/cube descent, higher-rank perfect model,
+independent constant12 Mumford and SAME-map absolute metrics stay open.
+Full Deligne paper formalization remains ACTIVE, with paper-specific proper
+smooth-family hypotheses; no extra bad-reduction arithmetic extension.
