@@ -1,0 +1,33 @@
+import RequestProject.Jorgenson.Degeneration.ConformalMetricRead
+import RequestProject.Jorgenson.Degeneration.ConformalMetricRechart
+import RequestProject.Jorgenson.Degeneration.SurfaceSpinMetric
+import RequestProject.Jorgenson.Degeneration.PlumbingSpinAtlasMetric
+import RequestProject.Jorgenson.Degeneration.PlumbingSpinMetric
+import RequestProject.Jorgenson.Degeneration.PlumbingGraftedMetric
+
+#print axioms ArithCoh.Jorgenson.Degeneration.Conformal.AtlasMetric.readWeight
+#print axioms ArithCoh.Jorgenson.Degeneration.Conformal.AtlasMetric.readWeight_eq
+#print axioms ArithCoh.Jorgenson.Degeneration.Conformal.AtlasMetric.readWeight_positive
+#print axioms ArithCoh.Jorgenson.Degeneration.Conformal.AtlasMetric.readWeight_smooth
+#print axioms ArithCoh.Jorgenson.Degeneration.Conformal.AtlasMetric.readWeight_transform
+#print axioms ArithCoh.Jorgenson.Degeneration.Conformal.AtlasMetric.rechart
+#print axioms ArithCoh.Jorgenson.Degeneration.SpinGeometry.spinFrameMetric
+#print axioms ArithCoh.Jorgenson.Degeneration.SpinGeometry.spinFrameMetric_positive
+#print axioms ArithCoh.Jorgenson.Degeneration.SpinGeometry.spinFrameMetric_smooth
+#print axioms ArithCoh.Jorgenson.Degeneration.SpinGeometry.spinFrameMetric_square
+#print axioms ArithCoh.Jorgenson.Degeneration.SpinGeometry.spinFrameMetric_transform
+#print axioms ArithCoh.Jorgenson.Degeneration.SpinGeometry.spinPointNorm_invariant
+#print axioms ArithCoh.Jorgenson.Degeneration.SpinGeometry.spinSquarePair_isometric
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.plumbing_metric_spin_mixed_holomorphic
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinAtlasMetric
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinAtlasMetric_original_weight
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinAtlasMetric_neck_weight
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinFrameMetric
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinFrameMetric_positive
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinFrameMetric_smooth
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinFrameMetric_neck
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinBundle_norm_invariant
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinFrameMetric_central_model
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedMetric_exterior_weight
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedMetric_neck_weight
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedCoreLength_exact
