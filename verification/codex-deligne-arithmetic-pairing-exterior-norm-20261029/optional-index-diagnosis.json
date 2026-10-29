@@ -1,0 +1,40 @@
+{
+  "scope": "Official optional premise-search frequency-index exclusion only; all declarations/kernel/ordinary recursive audits retained",
+  "excludedExactBasenames": [
+    "arithmeticSupportedExteriorDetEquiv",
+    "arithmeticPairingNegativeHomNorm",
+    "arithmeticNegativeReceiverData",
+    "arithmeticPairingNegativeExteriorNorm",
+    "arithmeticPairingNegativeExteriorNorm_square"
+  ],
+  "officialCompilerSourcePins": [
+    {
+      "path": "/Users/pencilbard/.elan/toolchains/leanprover--lean4---v4.28.0/src/lean/Lean/LibrarySuggestions/Basic.lean",
+      "sha256": "e53e10e5272b4a83fc9581c3874647ca12130e408707d96c154ac6e7a19777e5"
+    },
+    {
+      "path": "/Users/pencilbard/.elan/toolchains/leanprover--lean4---v4.28.0/src/lean/Lean/LibrarySuggestions/SymbolFrequency.lean",
+      "sha256": "943be6cce09e9e3118c3bc801259ea8de30beb0e44df6671c1f667b51df4eb5d"
+    }
+  ],
+  "diagnoses": [
+    {
+      "sample": "/private/tmp/deligne-arithmetic-exterior-13809.sample.txt",
+      "sha256": "f7044918ac1237da96dec7de8c4d4befef5c0856b962c39dc96e86615c06ccae",
+      "observation": "rw\u2192rewriteTarget\u2192Lean.Meta.kabstract traversal; replaced by genuinely proved private generic cancellation construction",
+      "interruptedAttemptCountedAsPassing": false
+    },
+    {
+      "sample": "/private/tmp/deligne-arithmetic-exterior-14700.sample.txt",
+      "sha256": "92af81705712f851abc971f7d370b7b9905db310b067e13ef90dbb93c9113067",
+      "observation": "specialized kernel normalization; private four-factor proved receiver stores exact map and square",
+      "interruptedAttemptCountedAsPassing": false
+    },
+    {
+      "sample": "/private/tmp/deligne-arithmetic-exterior-17117.sample.txt",
+      "sha256": "b8b120865159e3b8e10b5253d1fcdbc3fefad97b4c8c735dae001051c8680868",
+      "observation": "optional LibrarySuggestions.SymbolFrequency unsafeRunMetaM during export; excluded only five exact heavy signatures",
+      "interruptedAttemptCountedAsPassing": false
+    }
+  ]
+}

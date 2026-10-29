@@ -467,3 +467,29 @@ normalization. Actual original negative-Cartier pairing attachment to its
 supported exterior inverse-norm carrier is the next concrete receiver.
 Intrinsic graded cube/coherence, higher-rank perfect models, independent
 Mumford12 and SAME-map absolute metrics remain open; full paper ACTIVE.
+
+## ORIGINAL negative-Cartier pairing/exterior receiver — checked 2026-10-29
+
+`ArithmeticPairingExteriorNorm` constructs the actual original negative-Cartier
+pairing→supported exterior inverse-determinant-norm Hom line, through SAME
+native supported H0 determinant data and existing nonacyclic insertion arrows.
+Finite/projective H0 is produced from finite-flat support. The WHOLE actual
+receiver square holds on every pairing element and exterior vector. Original
+global H1/torsion remain; no ambient acyclicity, final RR/Mumford/metric map,
+compatibility square or scalar is supplied. The private four-factor constructor
+genuinely proves the square before instantiation at the original maps.
+
+Four standard-only ordinary/type reports and exact641-owner bindings are in
+`verification/codex-deligne-arithmetic-pairing-exterior-norm-20261029` (1fresh
+default-limit owner,640exact retained owners). Read-only samples diagnosed large
+rewrite/kernel conversion followed by OPTIONAL premise-search frequency export;
+only4public heavy signatures and private actual-data constructor are excluded
+from that optional index via official API. Every declaration/kernel/ordinary
+report is retained. No new limit increase or assumed endpoint.
+
+Unit boundary remains explicit: this supported unit is HR0(pullback unitC),
+DISTINCT from Faltings DB's HR0(unitE). Canonical pullback-unit H0 transport and
+its actual determinant-basis scalar are next; no equality of carriers/bases.
+Global projective norm multiplicativity/graded cube descent, higher-rank perfect
+models, independent Mumford12 and SAME-map absolute metrics remain open. Full
+Deligne paper stays ACTIVE, preserving exact proper smooth-family hypotheses.

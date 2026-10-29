@@ -1,0 +1,6 @@
+import RequestProject.Deligne.ArithmeticPairingExteriorNorm
+
+#print axioms ArithCoh.Deligne.arithmeticSupportedExteriorDetEquiv
+#print axioms ArithCoh.Deligne.arithmeticPairingNegativeHomNorm
+#print axioms ArithCoh.Deligne.arithmeticPairingNegativeExteriorNorm
+#print axioms ArithCoh.Deligne.arithmeticPairingNegativeExteriorNorm_square
