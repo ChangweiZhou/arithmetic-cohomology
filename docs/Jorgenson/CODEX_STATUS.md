@@ -1,25 +1,48 @@
 # Codex status: Jorgenson degeneration theory
 
-Updated 2026-10-28. Assignment: `CODEX_ASSIGNMENT.md`. All Lean additions are new files under
-`RequestProject/Jorgenson/Degeneration/`; the existing collar and consuming theorems are unchanged.
+Updated 2026-10-29. Assignment: `CODEX_ASSIGNMENT.md`. Root Lean additions are under
+`RequestProject/Jorgenson/Degeneration/`; separately owned checked cross-branch inputs are integrated unchanged.
 
-## Current endpoint summary
+## Current endpoint summary — authoritative; earlier milestone sections below are historical
 
-- **D1 construction:** proper holomorphic total plumbing family, unique ordinary critical node,
-  exact global central normalization, compact connected fibers, grafted hyperbolic-neck metric,
-  actual simple geodesic core, exact core length/Lemma 3.6 ratio, and collapse at the actual node
-  are checked. Numerical genus and homological/symplectic marking remain open.
-- **D1b:** local sewn differentials and exact normalized actual core A-period are checked.
-  The infinite coefficient equation now has a constructed unique solution with explicit first-order
-  error; actual double Cauchy integrals produce the columns, and bounded coefficient solutions
-  reconstruct holomorphic disk functions with uniform interior O(|τ|) bounds. **Still open:**
-  realizing the fixed canonical third-kind kernel in the surface differential interface, global
-  differential gluing and normalization, genuine period matrix asymptotics and `OneNodePeriods`.
-- **D2-D6:** actual spinor operator, heat kernels, relative spectral theory and final
-  `OneNodeDegeneration` inhabitants remain open. The scalar 1/4 bound is not a spinor bound.
-- **Shared interface:** the original metric plumbing family now has a `Surface.FiniteHolAtlas`
-  indexed by one fixed type `S.ι ⊕ Unit` for all τ, with the original grafted `AtlasMetric`.
-  D2-D5 will use this shared interface. No second metric or surface carrier is introduced.
+- **D1 assigned construction and Lemma 3.6 comparison: CHECKED.** The proper holomorphic plumbing
+  family, actual central normalization/node, compact connected fibers, grafted hyperbolic-neck
+  metric, actual core geodesic, exact core length, ratio-identically-one `hwolpert`, collapse at
+  the actual node, global cusp-limit metric, native area comparison and all-order compact-uniform
+  SAME-family metric convergence are proved.
+- **D1 printed cutoff convention: OPEN source-text alignment issue.** The currently literal
+  epsilon/2 versus epsilon interpretation overlaps the parameter-independent and exact-model
+  regions. A concrete admitted-parameter conflict is checked in the printed-cutoff-obstruction
+  receipt. This is NOT a missing plumbing/metric/length proof, nor a proved contradiction on every
+  possible asymptotic tail. No silent correction or full printed-paper alignment is claimed.
+- **D1b full Fay/marked periods: OPEN.** Actual analytic sewing, unique coefficient solution,
+  global normalized geometric differential basis and constructed geometric A/B cycles and period
+  estimates are checked from the stated fixed-base inputs. Numerical/topological genus and an
+  actual compatible symplectic homology marking, identification with the genuine marked Riemann
+  period matrix, and the full original Fay-family endpoint remain open. These are distinct from
+  the completed D1 metric/core construction.
+- **D2 cylinder spin analysis: CHECKED model; compact attachment OPEN.** Actual spin frame,
+  connection, Dolbeault energy, complete half-mode separation, original closed radial/full-cylinder
+  operators and exact domains are constructed. Attaching the spin bundle/operator to the actual
+  compact plumbing family remains open.
+- **D3 model heat analysis: substantial checked results; full paper endpoint OPEN.** SAME original
+  full-cylinder/physical spin heat kernels, all-point integral action/native heat identification,
+  uniform radial Gaussian bounds including moving bounded-warp collars, actual separated-strip
+  square integrals and explicit small-time decay, actual localized operator/basis-square identity,
+  basis-independent positive-square diagonals, and native radial heat differentiation with exact
+  weak-domain/semigroup identification are checked. Full
+  intrinsic geometric/commutator bounds and compact-family gluing are not claimed finished.
+- **D4–D6: OPEN.** Actual compact-family parametrix/relative heat trace limits, cusp/Jorgenson–Lundelius
+  spectral theory and actual all-genus `OneNodeDegeneration` inhabitants remain required.
+- **Full paper ownership remains active.** The complete original Jorgenson endpoints and former
+  Claude-side analytic sections have not been dropped. Faltings owns intrinsic arithmetic-surface
+  Faltings–RR; the Deligne agent owns the full Deligne paper/Mumford/glue. Checked infrastructure is
+  reused across branches without treating an assumed endpoint as a construction.
+- **Shared interface:** one actual metric plumbing family and one `Surface.FiniteHolAtlas` carrier
+  with its original grafted `AtlasMetric`; no substitute family is introduced.
+
+The sections below record what was open AT EACH HISTORICAL MILESTONE. They do not override this
+current summary or the later source/config-pinned receipts.
 
 ## Checked milestone: local cylinder coordinates and scalar mode energies
 
@@ -1893,3 +1916,12 @@ Independent audit `verification/jorgenson-degeneration-cylinder-localized-positi
 The ACTUAL original localized heat square sum now transfers to EVERY complete Hilbert basis. Its actual positive square `T.adjoint*T` has an absolutely convergent basis diagonal with the SAME value in every basis: the literal original physical heat square integral. The complex diagonal norm has the produced O(t^4) separated-strip bound, uniform in length and moving centres under actual bounded-warp/strip-gap geometry. Existing shared adjoint/Parseval infrastructure was reused; no trace, heat or Hilbert-Schmidt endpoint is supplied.
 
 The model positive-square diagonal is closed; radial derivative/cutoff commutator and actual compact-surface gluing/relative traces remain next. All other full-paper gates previously listed remain OPEN.
+
+
+### 2026-10-29: actual all-mode original radial heat differentiation
+
+Independent audit `verification/jorgenson-degeneration-cylinder-radial-heat-derivative-20261029/receipt.json`: 3 fresh modules,25 ordinary standard-only axiom reports, default limits/no PANIC; all prior source/config pins revalidated.
+
+Actual radial differentiation of the SAME original spin heat is constructed through the proved closed free derivative domain in every actual half-mode, then reconstructed over ALL modes in the genuine cylinder L2 space. The operator norm is bounded by `sqrt(exp(-1)/t+1/2)` independently of length, mode and radial position. Every full-heat coefficient and actual derivative coefficient lie in the SAME closed derivative graph; literal weak differentiation against every smooth compact radial test is proved. Native heat semigroup and graph uniqueness give exact derivative-heat composition and half-time factorization. No formal-symbol/domain replacement or differentiated-heat endpoint input.
+
+This supplies a genuine derivative operator for cutoff-commutator/HS estimates. Full pointwise gradient/commutator estimates and actual compact plumbing spin attachment/surface parametrix/relative traces remain OPEN. The headline summary was also corrected: completed D1 metric/core construction is separate from the still-open printed cutoff convention and D1b marking; historical milestone paragraphs do not override current status.

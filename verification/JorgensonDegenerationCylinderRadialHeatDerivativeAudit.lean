@@ -1,0 +1,30 @@
+import RequestProject.Jorgenson.Degeneration.SpinRadialFreeHeatDerivative
+import RequestProject.Jorgenson.Degeneration.SpinCylinderRadialHeatDerivative
+import RequestProject.Jorgenson.Degeneration.SpinCylinderHeatDerivativeSemigroup
+import RequestProject.Jorgenson.Degeneration.PlumbingGraftedMetric
+
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialModeHeatFreeDomainLinear
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialModeHeatFreeDerivativeLinear
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialModeHeatFreeDerivative_energy
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialModeHeatFreeDerivative_norm
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialModeHeatFreeDerivative
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialModeHeatFreeDerivative_graph
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialModeHeatFreeDerivative_opNorm
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.modeRadialHeatDerivative_memℓp
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.modeRadialHeatDerivativeLinear
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.modeRadialHeatDerivativeLinear_norm_sq
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.modeRadialHeatDerivativeLinear_norm
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.modeRadialHeatDerivative
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.cylinderRadialHeatDerivative
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.cylinderRadialHeatDerivative_coefficient
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.cylinderRadialHeatDerivative_original_graph
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.cylinderRadialHeatDerivative_norm
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.cylinderRadialHeatDerivative_opNorm
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialModeHeatFreeDerivative_add
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.cylinderRadialHeatDerivative_add
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.cylinderRadialHeatDerivative_half
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.testAdjoint_zero_eq_neg_deriv
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.cylinderRadialHeatDerivative_weak_mode_test
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedMetric_exterior_weight
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedMetric_neck_weight
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedCoreLength_exact
