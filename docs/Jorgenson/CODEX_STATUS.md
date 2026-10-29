@@ -1636,3 +1636,14 @@ Still open: identify this Gaussian integral operator with the SAME original free
 The D1 source-convention issue now has a checked concrete obstruction. For the original admitted parameters tau=1/256 and tau=1/65536 at the SAME coordinate z=1/16, exact model coefficients differ. That point belongs to BOTH actual annuli and lies between epsilon/2 and epsilon for epsilon=1/12. Therefore parameter independence and exact model equality cannot both hold on that printed overlap throughout the full original Parameter family. The constructed graft uses disjoint fixed/hyperbolic regions, as previously proved.
 
 Verification: `verification/jorgenson-degeneration-printed-cutoff-obstruction-20261029/receipt.json`: one fresh default-limit build, thirteen ordinary reports, pins/prior receipts checked, no PANIC. Scope is deliberately concrete: no claim about EVERY possible epsilon or arbitrarily restricted parameter tail, and no silent correction of the paper's printed regions. This is evidence for the convention issue, not a new family/heat-kernel producer or automatic full-D1 completion.
+
+### 2026-10-29 — actual smooth radial graph approximation
+
+Fresh default-limit builds of five new modules and 39 ordinary axiom reports pass
+in `verification/jorgenson-degeneration-radial-smooth-graph-20261029/receipt.json`.
+Actual compact smooth cutoffs converge in both L² graph coordinates, producing
+membership in the SAME original free radial derivative domain for every smooth
+L² function with L² derivative, and identifying its action with the literal
+derivative. This is a domain bridge toward Gaussian kernel identification;
+the Gaussian operator identification and geometric degeneration heat kernels
+remain open. No full-paper endpoint is inferred from this bridge.
