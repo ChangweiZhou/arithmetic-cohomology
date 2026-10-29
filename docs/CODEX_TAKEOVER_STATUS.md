@@ -722,3 +722,10 @@ Next:canonical actual omegaAdj/Cartier point tensor metric then native complex d
 actualHorizontalCartierInverseDualPointCoordinate_unit derives coordinate1 of the ORIGINAL inverse point vector through SAME canonical sheaf-dual map. actualHorizontalCartierInverseDualPointCore_norm and _unit_norm give the WHOLE vector/actual unit norms for positive dual coefficient H. This still explicitly requires Green pole H instantiation;no full canonical tensor isometry is claimed.252source/configpins,both7ordinary/all7actual types,7fresh default producer checks each. Receipt:docs/Faltings/Takeover20261028/cartier-dual-point-metric/receipt.json.
 
 Next:substitute actual Cartier derivative/Green pole coefficient plus OTHER-support factors,compose SAME-e tensor norm,then native complex determinant and intrinsic arithmetic-surface RR. Green construction stays CLOSED.
+
+
+## Actual native complex point Gram/trace determinant —2026-10-29
+
+actualHorizontalSupportedResidueTraceScalar_native_gram_volume proves |det(actual original unit-point matrix)|*sqrt(re det(TRUE native residue point Gram))=|sigma(SAME original trace determinant)|*product(ALL OTHER-support Green factors),with produced support order and unchanged native reference bases/index maps. The actual native K-point vectors agree with original integral H0 adjunction-section vectors;the genuine point-core isometry retains J phase and proves Gram=M^H M before norms. This is the ACTUAL finite-supported quotient term,not generic H0/H1 substituted for curve RΓ.513exact source/configpins,511retained all-artifact qualifications,both16ordinary/all16types+literal native-object/support guard,2freshdefault selected producers per environment. Receipt:docs/Faltings/Takeover20261028/residue-native-point-gram/receipt.json.
+
+Next:canonical same-point/raw tensor/SAME Cartier lift and accepted Green coefficient specialization;finite+Arch native degree cancellation is separately producer-passed;then actual horizontal/quadratic,hGI-connectedness,intrinsic RR. Green construction remains CLOSED.
