@@ -1759,3 +1759,9 @@ satisfying the literal mild integral equation vanish there. The corrected kernel
 has NOT yet been proved to satisfy that mild equation; its identification with
 original spin heat, positivity/sharp bounds and degeneration-uniform estimates
 remain open.
+
+### 2026-10-29 — actual local radial spin heat kernel
+
+The convergent Volterra correction is now identified with the original radial spin heat evolution in every actual angular half-mode, for every L2 input, on a produced positive interval for each fixed length and mode. Joint measurability, absolute compact-test Fubini, Bochner integrability, convolution identities and the corrected mild equation are proved, rather than assumed. The fresh audit rebuilt 23 modules (13 new and 10 unchanged shared analytic donors), obtained 46 ordinary axiom reports, rejected fatal compiler diagnostics, and preserved all prior source/config pins. Receipt: `verification/jorgenson-degeneration-radial-local-spin-kernel-20261029/receipt.json`.
+
+This supplies a genuine local radial kernel, not the full geometric cylinder/upper-plane kernel or degeneration-uniform bounds. Sharp bounds, mode summation, compact parametrix gluing, relative traces, cusp theory, Fay and full original paper endpoints remain open. Next: extend this fixed-mode kernel to every positive time using actual Schur composition and the original semigroup law.
