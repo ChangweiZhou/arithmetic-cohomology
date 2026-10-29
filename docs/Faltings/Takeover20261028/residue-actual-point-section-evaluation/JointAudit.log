@@ -1,0 +1,36 @@
+'ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueRestrictionRawGenerator' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueRestrictionFrame_raw_unit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueLocalPointSection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueLocalPointSectionScalar' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResiduePointFibreCoordinate_section' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResiduePointFibreCoordinate_raw_generator' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResiduePointFibreCoordinate_section {K : Type} [Field K]
+  [NumberField K] (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K)
+  (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f) [AlgebraicGeometry.IsIntegral E.D]
+  (k : ArithCoh.Faltings.RiemannRochConstruction.actualResidueFrameIndex C)
+  (V : ↑(ArithCoh.Projective.space (NumberField.RingOfIntegers K) C.dimension).affineOpens)
+  (hV :
+    (TopologicalSpace.Opens.map C.embedding.base).obj ↑V ≤
+      ArithCoh.Faltings.RiemannRochConstruction.actualResidueFrameOpen C E k)
+  [Nonempty ↥↑((TopologicalSpace.Opens.map (CategoryTheory.CategoryStruct.comp E.ι C.embedding).base).obj ↑V)]
+  (σ : K →+* ℂ) (i : ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueSupportIndex C E σ)
+  (s :
+    ↑((ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueRestriction C E).presheaf.obj
+        (Opposite.op
+          ((TopologicalSpace.Opens.map E.ι.base).obj
+            (ArithCoh.Faltings.RiemannRochConstruction.actualResidueFrameOpen C E k))))) :
+  (ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResiduePointFibreCoordinate C E k V hV σ i)
+      (ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueLocalPointSection C E k V hV σ i s) =
+    ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueLocalPointSectionScalar C E k V hV σ i s

@@ -526,3 +526,12 @@ Actual support maps factor through every nonempty original E-frame because their
 Both12 ordinary recursive importing reports standard-only;222 exact source pins;all221 unchanged dependencies match tracked HEAD;3configs separately bound;independent default-limit compiler outputs silent (wrapper queues separately recorded). Receipt: docs/Faltings/Takeover20261028/residue-actual-support-fibre-coordinates/receipt.json.
 
 Next: Actual point-section coefficient/J evaluation,accepted SAME-e Jacobian normalization and native norm/unit transport;intrinsic normalized Green remains OPEN.
+
+
+## ACTUAL original section-to-point coordinate and raw generator — 2026-10-29
+
+actualHorizontalResiduePointFibreCoordinate_section computes actual original section evaluation through its OWN pullback adjunction and constructed original point-fibre coordinate as actual frame-morphism scheme evaluation. actualHorizontalResidueRestrictionFrame_raw_unit and actualHorizontalResiduePointFibreCoordinate_raw_generator prove SAME raw residue unit has coefficient1 both before and after taking actual point fibre. No evaluation,fibre/frame/scalar or metric compatibility premise.
+
+Both6 ordinary recursive importing reports standard-only;223 exact source pins;all222 unchanged dependencies match tracked HEAD;3configs separately bound;independent default-limit compiler outputs silent (wrapper queues separately recorded). Receipt: docs/Faltings/Takeover20261028/residue-actual-point-section-evaluation/receipt.json.
+
+Next: Actual scheme scalar=tau(generic coefficient),then SAME coefficient/J and accepted SAME-e J*e(raw beta)=dt,native norm receiver;intrinsic Green remains OPEN.
