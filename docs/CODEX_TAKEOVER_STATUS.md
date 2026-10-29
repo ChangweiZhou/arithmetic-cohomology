@@ -143,3 +143,22 @@ coefficients as J times the original trace-dual basis, and use hF plus the
 actual Artinian fibre to prove the coefficient ideal is unit. This avoids a
 general tensor-injectivity/global-duality or reflexive-lattice detour. It is a
 remaining proof plan, not a claimed equality.
+
+
+## Original arithmetic polynomial chart attachment
+
+`actualAmbientPolynomialChartEquiv` and its exact X→original section formula
+identify the native ORIGINAL arithmetic PN standard chart with its polynomial
+coordinates. `actualAmbientStandardPresentation` has no relations;
+`actualAmbientPrincipalPresentation` adds the actual inverse generator/relation
+on the genuine principal open. Native structural scalar naturality is proved,
+not assumed or transported. Existing checked coordinate equivalences and
+Mathlib Presentation localization/comp are reused. Two new sources,176 pins,
+three configs per environment, BOTH7 standard-only joint importing reports;
+selected source gate passed: residue-polynomial-presentation/receipt.json.
+
+Next: original horizontal LCI quotient composition and genuine principal-order
+attachment, with SAME signed Jacobian comparison; then the short diagonal
+coefficient-content proof of actual residue/trace-dual norm. The unfinished
+quotient source is absent from this publication closure. No trace-dual or
+metric conclusion is claimed by the chart presentation alone.
