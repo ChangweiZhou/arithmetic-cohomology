@@ -1537,3 +1537,28 @@ The final source-convention audit must still align the printed epsilon/2 vs
 epsilon fixed/hyperbolic regions with the construction's fixed radius>1/2,
 hyperbolic radius<=1/4 and transition annulus. D1 is not promoted to full
 completion before that audit. D1b, compact spin attachment and D3-D6 remain open.
+
+## D3 operator-stage cylinder semigroup (2026-10-29)
+
+`cylinderHeat` is constructed by real continuous functional calculus of the
+SAME genuine full-cylinder resolvent, with identity at time zero. Positivity
+of that resolvent is derived from the actual radial energy identity, the
+complete mode basis and the proved cylinder separation unitary; its spectrum
+lies in [0,1]. The positive-time multiplier is proved smooth through zero
+spectrum by the existing exponential-glue function. Nonnegative-time
+composition, uniform operator norm <=1, quantitative error <=t on the
+original dense resolvent range, and strong initial convergence for EVERY
+actual cylinder L2 vector are proved. No semigroup or initial-value premise
+is supplied. The Hilbert-operator C-star algebra instance is imported from
+mathlib; no such instance is postulated.
+
+Eight fresh default-limit builds,28 fully-qualified ordinary axiom reports,
+source/config and prior receipt checks passed; producer/audit logs were also
+rejected on PANIC/backtrace even if a compiler returned zero.
+Receipt: `verification/jorgenson-degeneration-cylinder-heat-semigroup-20261029/receipt.json`.
+This is D3 OPERATOR STAGE ONLY: generator/PDE identification, actual pointwise
+upper-half-plane/cylinder kernels, periodization, initial kernel distribution,
+uniform geometric bounds and D4 compact relative traces remain OPEN. It is
+not a completed D3 or D4 theorem. The same packet verifies the exact original
+hyperbolic graft region and actual core membership for D1 cutoff auditing;
+full D1 printed cutoff-convention alignment remains open.
