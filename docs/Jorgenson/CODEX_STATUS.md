@@ -1210,3 +1210,26 @@ This closes the original-global-background rescaling attachment. Full C∞
 family convergence and the complete global geometric area bound (2.4),
 symplectic marking, kernel PDE/initial bounds and compact/cusp degeneration
 endpoints remain open.
+
+## Same-map complex-fibre normalization integrated (2026-10-28; checked)
+
+Integrated the collaborator's exact normalization packet `642321787` without
+changing an existing source owner. All 376 project sources and three
+configuration files match its checked closure. The five new sources were
+freshly compiled here at default limits, followed by all 20 fully qualified
+ordinary-axiom importing reports and the source gate. The accepted unchanged
+371-source GlobalIso dependency cache was reused with recorded artifact hashes;
+this is not claimed as a fresh rebuild of every legacy dependency.
+
+`omegaAdjKaehlerIso_jacobian_generator_basic` constructs the adjunction
+derivation on an actual original basic open and proves quotient-first
+`J · (SAME omegaAdjKaehlerIso)(raw original generator) = d(SAME ambient lift)`.
+No arbitrary map/scalar, supplied derivation, J-nonvanishing or isometry
+endpoint is supplied. This is the exact geometric normalization needed by
+the active Faltings residue comparison. It is still a complex-fibre result: the
+finite residue/trace-dual lattice, intrinsic metric/isometry, integral duality,
+independent Mumford, derived RΓ and geometric pairing-descent gates stay open.
+
+Integration receipt:
+`verification/jorgenson-omegaadj-normalization-integration-20261028/receipt.json`.
+The unchanged producer packet and its audit are retained alongside it.
