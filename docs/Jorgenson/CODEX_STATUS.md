@@ -1378,3 +1378,21 @@ Attaching the constructed measure to the actual plumbing and cusp-limit
 metrics, and proving full paper area comparison (2.4), remain open. The full
 Fay marking, model kernels, compact/cusp relative spectral theory and all-genus
 degeneration endpoints remain open as before.
+
+## Native global area on actual plumbing fibres (2026-10-28)
+
+`graftedArea` constructs native global area on the actual compact `Fiber B τ`
+from the SAME previously constructed `graftedMetric`. Its Borel measurable
+structure is explicit; second-countability is supplied by the existing proved
+plumbing chart theorem, and nonemptiness by an actual point of its neck.
+`graftedArea_apply` gives the original chart restriction law.
+`graftedArea_neck_integral` proves that on measurable subsets of the original
+neck chart the actual global fibre area integrates the SAME `neckDensity`
+with the original two background chart weights. No volume measure is supplied
+as an unproved analytic input.
+
+Receipt: `verification/jorgenson-degeneration-actual-fibre-area-20261028/receipt.json`.
+The cusp-limit/normalization metric and its native global measure still need
+attachment, followed by full area comparison (2.4). Existing smooth family
+limits and exact native half-disk area calculations are not yet claimed as
+that global comparison or a compact heat-trace construction.
