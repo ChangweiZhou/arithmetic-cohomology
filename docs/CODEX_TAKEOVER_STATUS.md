@@ -301,3 +301,12 @@ actualHorizontalResidue_globalFramePower / _On PRODUCE an actual GLOBAL residue-
 Existing chartLoc_surj and actual lineFrameMap_coordinates/naturality are reused, appending the SAME requested frame to actual affineCommonFrames. No new general localization theory or unknown frame scalar. Both6 importing ordinary recursive reports standard-only;194 exact project-source pins;3configs bound separately per environment; exact one source; silent independent default-limit builds. Receipt: docs/Faltings/Takeover20261028/residue-global-frame-extension/receipt.json.
 
 Next: native denominator unit gives global residueH0 image span on each valid chart; exact chart covariance and global lattice descent remain open. Minimal finite norm/product, actual Archimedean trace/residue, intrinsic metric covariance and original final arithmetic-surface FRR remain OPEN.
+
+
+## Literal native residueH0 image localizes to ORIGINAL trace dual — 2026-10-29
+
+actualHorizontalResidueH0Image_local_traceDual proves C-span of LITERAL ORIGINAL native residueH0 image equals C-span ORIGINAL finite-order traceDual in SAME original generic field on each genuine original arithmetic chart. actualHorizontalResidueH0Image_coe_eq_global identifies EXACT H0/global-section image sets through SAME original H0 equivalence. actualHorizontalGlobalResidue_span_traceDual consumes actual global coefficient res(s^n), original generic normalization and PRODUCED native denominator unit. No assumed localization/surjectivity/duality/frame-scalar/hF/hJ interface.
+
+Both8 ordinary recursive importing reports standard-only;195 exact project-source pins;3configs separately bound per environment;one new source;silent independent default-limit builds. Receipt: docs/Faltings/Takeover20261028/residue-global-image-trace-dual/receipt.json.
+
+Next is exact covariance across original normal,PN and Cartier charts and global lattice descent, then minimal finite determinant norm/product. Actual Archimedean same-map trace/residue,intrinsic metric covariance and coherent original arithmetic-surface FRR remain OPEN. A local image equality is not global derived duality or an intrinsic metric isometry.
