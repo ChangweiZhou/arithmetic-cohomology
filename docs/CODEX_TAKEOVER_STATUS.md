@@ -493,3 +493,20 @@ its actual determinant-basis scalar are next; no equality of carriers/bases.
 Global projective norm multiplicativity/graded cube descent, higher-rank perfect
 models, independent Mumford12 and SAME-map absolute metrics remain open. Full
 Deligne paper stays ACTIVE, preserving exact proper smooth-family hypotheses.
+
+## Canonical supported pullback-unit H0 bridge — checked 2026-10-29
+
+`ArithmeticSupportedUnitPullback` constructs the actual R-linear equivalence
+HR0(pullback unitC)→HR0(unitE) from SAME canonical pullbackUnitIso on literal
+sections and accepted H0LinearEquiv maps. The H0/section square commutes.
+These remain distinct carriers; no native basis equality is asserted. Existing
+normalized determinant transport computes the actual basis scalar at the
+Faltings DB consumer. Three ordinary/type reports and exact641-owner closure
+(1fresh default-limit owner,640retained owners) are bound in
+`verification/codex-deligne-arithmetic-supported-unit-pullback-20261029`.
+
+This closes this explicit canonical H0-carrier conversion. Its native
+reference-basis determinant transport and actual norm/cube descent are next
+receivers. No metric/isometry or complete canonical pairing/Mumford endpoint
+is inferred. Full Deligne paper remains ACTIVE, with independent Mumford12,
+higher-rank perfect models and SAME-map absolute normalization still open.

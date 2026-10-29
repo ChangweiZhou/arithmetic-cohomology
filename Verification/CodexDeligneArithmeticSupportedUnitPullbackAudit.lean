@@ -1,0 +1,5 @@
+import RequestProject.Deligne.ArithmeticSupportedUnitPullback
+
+#print axioms ArithCoh.Deligne.arithmeticSupportedUnitSections
+#print axioms ArithCoh.Deligne.arithmeticSupportedUnitH0
+#print axioms ArithCoh.Deligne.arithmeticSupportedUnitH0_sections
