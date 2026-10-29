@@ -400,3 +400,12 @@ ResidueRestriction.actualHorizontalLocalJacobianResidue_restrict proves literal 
 Both6 ordinary recursive importing reports standard-only;206 exact source pins;all205 unchanged dependencies match tracked HEAD;3configs separately bound;independent default-limit compiler outputs silent (wrapper queues separately recorded). Receipt: docs/Faltings/Takeover20261028/residue-restriction-compatibility/receipt.json.
 
 Next: arbitrary affine-chart global map independence and original residueH0/trace-dual lattice descent. Minimal finite norm/product,actual Archimedean same-map comparison,intrinsic metric covariance and final original arithmetic-surface FRR remain OPEN.
+
+
+## GLOBAL original residue map and native H0 image independent of ALL charts — 2026-10-29
+
+actualHorizontalGlobalJacobianResidue_independent proves SAME original global residue map independent of ALL normal,PN,Cartier and ambient affine charts. A genuine common basic affine refinement is PRODUCED at the ORIGINAL divisor generic point. actualHorizontalResidueH0Image_independent proves equality of the LITERAL native H0 image lattices;no overlap/refinement/scalar or duality interface.
+
+Both4 ordinary recursive importing reports standard-only;207 exact source pins;all206 unchanged dependencies match tracked HEAD;3configs separately bound;independent default-limit compiler outputs silent (wrapper queues separately recorded). Receipt: docs/Faltings/Takeover20261028/residue-global-map-independence/receipt.json.
+
+Next: descend checked local C-span comparisons to SAME global original H0 image=ORIGINAL trace-dual lattice. Minimal finite norm/product,actual Archimedean same-map comparison,intrinsic metric covariance and final original arithmetic-surface FRR remain OPEN.

@@ -1,0 +1,51 @@
+'ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalGlobalJacobianResidue_restrict' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalGlobalJacobianResidue_independent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueH0Image_independent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Faltings.RiemannRochConstruction.actualConormalEquationMatrix_exists' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalGlobalJacobianResidue_independent {K : Type} [Field K]
+  [NumberField K] (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K)
+  (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f) [AlgebraicGeometry.IsIntegral E.D]
+  (i l : ArithCoh.Faltings.RiemannRochConstruction.actualResidueFrameIndex C)
+  (V V' : ↑(ArithCoh.Projective.space (NumberField.RingOfIntegers K) C.dimension).affineOpens)
+  (hi :
+    (TopologicalSpace.Opens.map C.embedding.base).obj ↑V ≤
+      ArithCoh.Faltings.RiemannRochConstruction.actualResidueFrameOpen C E i)
+  (hl :
+    (TopologicalSpace.Opens.map C.embedding.base).obj ↑V' ≤
+      ArithCoh.Faltings.RiemannRochConstruction.actualResidueFrameOpen C E l)
+  (hji : ↑V ≤ C.regularImmersion.U i.1) (hjl : ↑V' ≤ C.regularImmersion.U l.1)
+  (hai : ↑V ≤ ArithCoh.Projective.standardOpen (NumberField.RingOfIntegers K) C.dimension i.2.1)
+  (hal : ↑V' ≤ ArithCoh.Projective.standardOpen (NumberField.RingOfIntegers K) C.dimension l.2.1)
+  [Nonempty ↥↑((TopologicalSpace.Opens.map (CategoryTheory.CategoryStruct.comp E.ι C.embedding).base).obj ↑V)]
+  [Nonempty ↥↑((TopologicalSpace.Opens.map (CategoryTheory.CategoryStruct.comp E.ι C.embedding).base).obj ↑V')]
+  (s :
+    ↑((ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueRestriction C E).presheaf.obj
+        (Opposite.op ⊤))) :
+  ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalGlobalJacobianResidue C E i V hi hji hai s =
+    ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalGlobalJacobianResidue C E l V' hl hjl hal s
+ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueH0Image_independent {K : Type} [Field K]
+  [NumberField K] (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K)
+  (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f) [AlgebraicGeometry.IsIntegral E.D]
+  (i l : ArithCoh.Faltings.RiemannRochConstruction.actualResidueFrameIndex C)
+  (V V' : ↑(ArithCoh.Projective.space (NumberField.RingOfIntegers K) C.dimension).affineOpens)
+  (hi :
+    (TopologicalSpace.Opens.map C.embedding.base).obj ↑V ≤
+      ArithCoh.Faltings.RiemannRochConstruction.actualResidueFrameOpen C E i)
+  (hl :
+    (TopologicalSpace.Opens.map C.embedding.base).obj ↑V' ≤
+      ArithCoh.Faltings.RiemannRochConstruction.actualResidueFrameOpen C E l)
+  (hji : ↑V ≤ C.regularImmersion.U i.1) (hjl : ↑V' ≤ C.regularImmersion.U l.1)
+  (hai : ↑V ≤ ArithCoh.Projective.standardOpen (NumberField.RingOfIntegers K) C.dimension i.2.1)
+  (hal : ↑V' ≤ ArithCoh.Projective.standardOpen (NumberField.RingOfIntegers K) C.dimension l.2.1)
+  [Nonempty ↥↑((TopologicalSpace.Opens.map (CategoryTheory.CategoryStruct.comp E.ι C.embedding).base).obj ↑V)]
+  [Nonempty ↥↑((TopologicalSpace.Opens.map (CategoryTheory.CategoryStruct.comp E.ι C.embedding).base).obj ↑V')] :
+  ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueH0Image C E i V hi hji hai =
+    ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueH0Image C E l V' hl hjl hal
