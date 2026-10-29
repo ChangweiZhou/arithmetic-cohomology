@@ -1104,3 +1104,26 @@ The geometric spin-section Hilbert-space attachment remains separate; D2 is
 not declared complete here. Model heat kernels, gluing, cusp theory, full Fay
 marking/asymptotics and all-genus degeneration endpoints remain active, as do
 the full Deligne paper and arithmetic-surface Faltings–Riemann–Roch.
+
+## Physical cylinder spin measure and covering sections (2026-10-28; checked)
+
+The actual logarithmic half-frame metric times the Fermi area density is
+exactly 2π. Its geometric coefficient mass measure is proved equal to the
+2π-scaled cylinder measure. An explicit unitary, multiplication by √(2π),
+normalizes this physical L² norm, with its literal reciprocal inverse.
+
+Fundamental-interval coefficients correspond bijectively to actual covering
+sections satisfying the spin anti-periodic deck law. Both restriction/extension
+inverses are proved using the genuine quotient circle and half-frame phase.
+Every physical L² class has a representative measurable on the whole cover.
+The physical cylinder partial operator is constructed by pulling back the
+checked operator graph through this unitary; exact graph and actual-domain
+equivalences are proved. Four fresh default-limit producer builds and all
+45 fully qualified ordinary-axiom reports passed, along with the source gate
+and all 33 prior source/config-pinned dependency receipts.
+Receipt: `verification/jorgenson-degeneration-spin-cylinder-physical-20261028/receipt.json`.
+
+Physical-operator adjoint/energy transfer and global tensor-square section
+attachment remain separate, so D2 is not declared complete here. D1b's full
+marked-family statement and D3–D6 remain active. The full Deligne paper and
+arithmetic-surface Faltings–Riemann–Roch remain mandatory final deliverables.
