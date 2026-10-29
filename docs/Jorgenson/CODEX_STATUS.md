@@ -1732,3 +1732,17 @@ attached to the SAME original unbounded spin Laplacian. The corrected evolution'
 original spin heat equation/identification, positivity/sharp Gaussian bounds and
 length-uniform degeneration estimates remain OPEN. These are fixed-parameter
 local bounds, not D3 completion.
+
+### 2026-10-29 — original half-mode heat and tested integrated parametrix
+
+Four fresh default-limit builds and 21 ordinary axiom reports pass in
+`verification/jorgenson-degeneration-radial-original-mode-heat-20261029/receipt.json`.
+The SAME actual cylinder heat preserves every original spin half-mode. Extracted
+radial mode operators have produced original domain/action, strong heat PDE,
+strong initial value and uniqueness by original nonnegative energy; the actual
+mode semigroup law and contractivity are uniform in length and mode. The actual
+Gaussian parametrix also satisfies a produced tested integrated original-spin
+equation down to time zero, moving the Laplacian onto the original compact test.
+Identification of the literal corrected Volterra kernel with these original
+mode heat operators, sharp pointwise bounds and geometric degeneration estimates
+remain open.
