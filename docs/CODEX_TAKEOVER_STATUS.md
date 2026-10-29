@@ -232,3 +232,14 @@ actualHorizontalPolynomialJacobian_residue_sign compares the actual square polyn
 The original normal list and SAME Cartierlift are related by literal length transports and Fin.snoc/cons rotation. Existing finRotate/alternating determinant and previously produced polynomial-gradient/inverse Jacobian identities are reused. Both9 importing ordinary recursive reports are standard-only;185 source pins/3configs per environment match; new producer silent/default limits; exact one-source gate passes. Unfinished trace-dual consumer excluded.
 
 Next: transport to SAME native A_p B_s order through already checked base-change/localization presentation; consume actual finitebasis and diagonalcontent in localized ORIGINAL finite-order trace-dual lattice. Determinantnorm/product, actual Archimedean pairing,intrinsic metric covariance and final coherent intrinsic original arithmetic-surface FRR remain OPEN. This is geometric Jacobian/frame normalization,not a claim of integral duality/isometry.
+
+
+## SAME native localized arithmetic Jacobian ideal
+
+actualHorizontalNativeLocalPrePresentation transports the SAME original square presentation via SAME actual basic-section congruence,arithmetic A_p tensor and original native localization iso. Forgetting is DEFINITIONALLY the actual A_p B_s polynomial presentation already used by Tate primitivity. Existing Mathlib jacobian_ofAlgEquiv/baseChange_jacobian give its exact scalar formula; evaluated Tate polynomial Jacobian equals this scalar.
+
+actualHorizontalNativeLocalJacobian_residue produces exact PN/codimension signed identity, genuine transported inverse unit and EXACT principal ideal equality between native Tate polynomialJacobian and SAME transported original geometric residueJ. actualHorizontalNativeResidueScalarMap is the literal composite of the actual section congruence,tensor inclusion and native localization iso. No polynomial/kernel,hJ,frame scalar or duality interface is supplied.
+
+Both12 ordinary recursive importing reports are standard-only;186 source pins/3configs per environment match; exact3source gate passes; selected producers silent/default limits. BasicSections only exports an actual-chart wrapper of its SAME existing congruence; JacobianBlocks extends actual original/native producers; NativeJacobian is new. Six affected owners freshly built in dependency order; other source bytes unchanged. Unfinished diagonalcontent excluded.
+
+Next is the explicit scalar-map formula on original GLOBAL coordinate sections and identification with SAME generic-field inclusion. Actual finitebasis/native diagonal attachment and localized ORIGINAL trace-dual/coefficient-J lattice equality,determinantnorm/product,actual Archimedean pairing,intrinsic metric covariance and coherent original arithmetic-surface FRR remain OPEN. Native J ideal equality alone is not a duality/isometry claim.

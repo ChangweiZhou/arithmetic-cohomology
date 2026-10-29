@@ -1,5 +1,6 @@
 import FaltingsRRActualResidueInverseJacobian
 import FaltingsRRResidueDualityDelta
+import FaltingsRRActualResidueLocalPrimitivity
 import Mathlib.Data.Matrix.ColumnRowPartitioned
 
 /-! Actual original differential-coordinate blocks. Immediate consumer:
@@ -153,6 +154,24 @@ private theorem evaluatedInverseGradient_det {R U ι σ : Type}
     (RingHom.map_det (MvPolynomial.aeval (R := R) P.val).toRingHom P.jacobiMatrix).symm
   rw [hmap,Algebra.PreSubmersivePresentation.jacobian_eq_jacobiMatrix_det]
   rw [Algebra.Generators.algebraMap_apply]
+
+private theorem squarePre_jacobian_eval {R S ι σ : Type}
+    [CommRing R] [CommRing S] [Algebra R S] [Fintype σ] [DecidableEq σ]
+    (P : Algebra.PreSubmersivePresentation R S ι σ) (e : σ ≃ ι)
+    (he : ∀ j, P.map j = e j) :
+    MvPolynomial.aeval (R := R) P.val
+      (ArithCoh.Faltings.ResidueDuality.jacobianMatrix P.relation e).det = P.jacobian := by
+  let J := ArithCoh.Faltings.ResidueDuality.jacobianMatrix P.relation e
+  have hmap : MvPolynomial.aeval (R := R) P.val J.det =
+      (J.map (MvPolynomial.aeval (R := R) P.val)).det :=
+    RingHom.map_det (MvPolynomial.aeval (R := R) P.val).toRingHom J
+  have hm : J.map (MvPolynomial.aeval (R := R) P.val) =
+      (fun r j => MvPolynomial.aeval (R := R) P.val
+        (MvPolynomial.pderiv (P.map j) (P.relation r))) := by
+    ext r j
+    rw [he]
+    rfl
+  exact hmap.trans ((congrArg Matrix.det hm).trans (evaluatedInverseGradient_det P))
 
 /-- The actual inverse-gradient square determinant is EXACTLY the already
 normalized original inverse Jacobian,including its native choice of lifts. -/
@@ -311,5 +330,131 @@ def actualHorizontalDoublePrincipal_gradientDeterminant
       (J.map (MvPolynomial.aeval (R := 𝓞 K) v)).det :=
     RingHom.map_det (MvPolynomial.aeval (R := 𝓞 K) v).toRingHom J
   exact hmapped.trans ((congrArg Matrix.det hmat).trans h)
+
+
+/-- The SAME produced original horizontal square presentation with its
+already produced variable/relation index equivalence. -/
+def actualHorizontalDoublePrincipalPrePresentation
+    (k : actualResidueFrameIndex C)
+    (f : Γ(space (𝓞 K) C.dimension,standardOpen (𝓞 K) C.dimension k.2.1))
+    (g : Γ(space (𝓞 K) C.dimension,(space (𝓞 K) C.dimension).basicOpen f))
+    (hV : C.embedding ⁻¹ᵁ (space (𝓞 K) C.dimension).basicOpen g ≤ actualResidueFrameOpen C E k)
+    (hj : (space (𝓞 K) C.dimension).basicOpen g ≤ C.regularImmersion.U k.1) :=
+  letI := (E.ι ≫ C.f).sectionsAlgebra
+    ((E.ι ≫ C.embedding) ⁻¹ᵁ (space (𝓞 K) C.dimension).basicOpen g)
+  ({ toPresentation := actualHorizontalDoublePrincipalLCIPresentation C E k f g hV hj
+     map := actualHorizontalDoublePrincipalLCIIndexEquiv.{0,0} C k
+     map_inj := (actualHorizontalDoublePrincipalLCIIndexEquiv.{0,0} C k).injective } :
+    Algebra.PreSubmersivePresentation (𝓞 K)
+      Γ(E.D,(E.ι ≫ C.embedding) ⁻¹ᵁ (space (𝓞 K) C.dimension).basicOpen g)
+      (PEmpty ⊕ (Unit ⊕ (Unit ⊕ {j : Fin (C.dimension + 1) // j ≠ k.2.1})))
+      (Fin C.dimension ⊕ (Unit ⊕ (Unit ⊕ PEmpty))))
+
+/-- Its actual pre-presentation scalar is EXACTLY the Jacobian scalar
+used by the already checked localized Tate construction. -/
+def actualHorizontalDoublePrincipalPrePresentation_jacobian_eval
+    (k : actualResidueFrameIndex C)
+    (f : Γ(space (𝓞 K) C.dimension,standardOpen (𝓞 K) C.dimension k.2.1))
+    (g : Γ(space (𝓞 K) C.dimension,(space (𝓞 K) C.dimension).basicOpen f))
+    (hV : C.embedding ⁻¹ᵁ (space (𝓞 K) C.dimension).basicOpen g ≤ actualResidueFrameOpen C E k)
+    (hj : (space (𝓞 K) C.dimension).basicOpen g ≤ C.regularImmersion.U k.1) :=
+  letI := (E.ι ≫ C.f).sectionsAlgebra
+    ((E.ι ≫ C.embedding) ⁻¹ᵁ (space (𝓞 K) C.dimension).basicOpen g)
+  squarePre_jacobian_eval (actualHorizontalDoublePrincipalPrePresentation C E k f g hV hj)
+    (actualHorizontalDoublePrincipalLCIIndexEquiv.{0,0} C k) (fun _ => rfl)
+
+
+open scoped TensorProduct
+attribute [local instance] actualBasicSectionsCoordinateAlgebra actualResiduePrincipalOrderCommRing
+
+/-- Existing natural PrePresentation transport on SAME actual geometric
+order; forgetting is checked against the literal native presentation. -/
+def actualHorizontalNativeLocalPrePresentation
+    (P : Ideal (𝓞 K)) [P.IsPrime] (k : actualResidueFrameIndex C)
+    (f : Γ(ArithCoh.Projective.space (𝓞 K) C.dimension,
+      ArithCoh.Projective.standardOpen (𝓞 K) C.dimension k.2.1))
+    (g : Γ(ArithCoh.Projective.space (𝓞 K) C.dimension,
+      (ArithCoh.Projective.space (𝓞 K) C.dimension).basicOpen f))
+    (hV : C.embedding ⁻¹ᵁ (ArithCoh.Projective.space (𝓞 K) C.dimension).basicOpen g ≤
+      actualResidueFrameOpen C E k)
+    (hj : (ArithCoh.Projective.space (𝓞 K) C.dimension).basicOpen g ≤ C.regularImmersion.U k.1)
+    (s : Γ(E.D,⊤))
+    (hpre : (E.ι ≫ C.embedding) ⁻¹ᵁ
+      (ArithCoh.Projective.space (𝓞 K) C.dimension).basicOpen g = E.D.basicOpen s) :=
+  letI := (E.ι ≫ C.f).sectionsAlgebra ((E.ι ≫ C.embedding) ⁻¹ᵁ
+    (space (𝓞 K) C.dimension).basicOpen g)
+  letI := (E.ι ≫ C.f).sectionsAlgebra (E.D.basicOpen s)
+  let Q := actualHorizontalDoublePrincipalPrePresentation C E k f g hV hj
+  let e := actualHorizontalChartBasicSectionsEquiv C E
+    ((space (𝓞 K) C.dimension).basicOpen g) s hpre
+  ((Q.ofAlgEquiv e).baseChange (Localization.AtPrime P)).ofAlgEquiv
+    (T := Localization.Away (Algebra.TensorProduct.includeRight
+      (R := 𝓞 K) (A := Localization.AtPrime P) s))
+    (actualHorizontalBasicLocalEquiv C E P s)
+
+
+/-- Definitional identity with the EXACT native localized presentation
+already supplied to original Tate primitivity. -/
+def actualHorizontalNativeLocalPrePresentation_forget
+    (P : Ideal (𝓞 K)) [P.IsPrime] (k : actualResidueFrameIndex C)
+    (f : Γ(ArithCoh.Projective.space (𝓞 K) C.dimension,
+      ArithCoh.Projective.standardOpen (𝓞 K) C.dimension k.2.1))
+    (g : Γ(ArithCoh.Projective.space (𝓞 K) C.dimension,
+      (ArithCoh.Projective.space (𝓞 K) C.dimension).basicOpen f))
+    (hV : C.embedding ⁻¹ᵁ (ArithCoh.Projective.space (𝓞 K) C.dimension).basicOpen g ≤
+      actualResidueFrameOpen C E k)
+    (hj : (ArithCoh.Projective.space (𝓞 K) C.dimension).basicOpen g ≤ C.regularImmersion.U k.1)
+    (s : Γ(E.D,⊤))
+    (hpre : (E.ι ≫ C.embedding) ⁻¹ᵁ
+      (ArithCoh.Projective.space (𝓞 K) C.dimension).basicOpen g = E.D.basicOpen s) := by
+  have h : (actualHorizontalNativeLocalPrePresentation C E P k f g hV hj s hpre).toPresentation =
+      actualHorizontalNativeLocalLCIPresentation C E P k f g hV hj s hpre := rfl
+  exact h
+
+/-- The SAME scalar Jacobian is transported by the actual basic-section
+congruence,actual arithmetic base change and SAME native localization iso. -/
+def actualHorizontalNativeLocalPrePresentation_jacobian_baseChange
+    (P : Ideal (𝓞 K)) [P.IsPrime] (k : actualResidueFrameIndex C)
+    (f : Γ(ArithCoh.Projective.space (𝓞 K) C.dimension,
+      ArithCoh.Projective.standardOpen (𝓞 K) C.dimension k.2.1))
+    (g : Γ(ArithCoh.Projective.space (𝓞 K) C.dimension,
+      (ArithCoh.Projective.space (𝓞 K) C.dimension).basicOpen f))
+    (hV : C.embedding ⁻¹ᵁ (ArithCoh.Projective.space (𝓞 K) C.dimension).basicOpen g ≤
+      actualResidueFrameOpen C E k)
+    (hj : (ArithCoh.Projective.space (𝓞 K) C.dimension).basicOpen g ≤ C.regularImmersion.U k.1)
+    (s : Γ(E.D,⊤))
+    (hpre : (E.ι ≫ C.embedding) ⁻¹ᵁ
+      (ArithCoh.Projective.space (𝓞 K) C.dimension).basicOpen g = E.D.basicOpen s) := by
+  letI := (E.ι ≫ C.f).sectionsAlgebra ((E.ι ≫ C.embedding) ⁻¹ᵁ
+    (space (𝓞 K) C.dimension).basicOpen g)
+  letI := (E.ι ≫ C.f).sectionsAlgebra (E.D.basicOpen s)
+  let Q := actualHorizontalDoublePrincipalPrePresentation C E k f g hV hj
+  let e := actualHorizontalChartBasicSectionsEquiv C E
+    ((space (𝓞 K) C.dimension).basicOpen g) s hpre
+  let e' := actualHorizontalBasicLocalEquiv C E P s
+  have h1 := Algebra.PreSubmersivePresentation.jacobian_ofAlgEquiv
+    ((Q.ofAlgEquiv e).baseChange (Localization.AtPrime P)) e'
+  have h2 := Algebra.PreSubmersivePresentation.baseChange_jacobian
+    (Localization.AtPrime P) (Q.ofAlgEquiv e)
+  have h3 := Algebra.PreSubmersivePresentation.jacobian_ofAlgEquiv Q e
+  have h := h1.trans (congrArg e' (h2.trans
+    (congrArg (fun x => (1 : Localization.AtPrime P) ⊗ₜ[𝓞 K] x) h3)))
+  exact h
+
+/-- EXACT localized Tate scalar for SAME native original presentation. -/
+def actualHorizontalNativeLocalPrePresentation_jacobian_eval
+    (P : Ideal (𝓞 K)) [P.IsPrime] (k : actualResidueFrameIndex C)
+    (f : Γ(ArithCoh.Projective.space (𝓞 K) C.dimension,
+      ArithCoh.Projective.standardOpen (𝓞 K) C.dimension k.2.1))
+    (g : Γ(ArithCoh.Projective.space (𝓞 K) C.dimension,
+      (ArithCoh.Projective.space (𝓞 K) C.dimension).basicOpen f))
+    (hV : C.embedding ⁻¹ᵁ (ArithCoh.Projective.space (𝓞 K) C.dimension).basicOpen g ≤
+      actualResidueFrameOpen C E k)
+    (hj : (ArithCoh.Projective.space (𝓞 K) C.dimension).basicOpen g ≤ C.regularImmersion.U k.1)
+    (s : Γ(E.D,⊤))
+    (hpre : (E.ι ≫ C.embedding) ⁻¹ᵁ
+      (ArithCoh.Projective.space (𝓞 K) C.dimension).basicOpen g = E.D.basicOpen s) :=
+  squarePre_jacobian_eval (actualHorizontalNativeLocalPrePresentation C E P k f g hV hj s hpre)
+    (actualHorizontalDoublePrincipalLCIIndexEquiv.{0,0} C k) (fun _ => rfl)
 
 end ArithCoh.Faltings.RiemannRochConstruction

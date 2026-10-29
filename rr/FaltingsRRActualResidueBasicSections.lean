@@ -95,6 +95,14 @@ private def actualDivisorSectionsCongr (U V : E.D.Opens) (h : U = V) :
   letI := (E.ι ≫ C.f).sectionsAlgebra U
   exact AlgEquiv.refl
 
+/-- Public actual-chart specialization of the SAME section congruence
+already used in the native localized presentation; no second model/map. -/
+def actualHorizontalChartBasicSectionsEquiv
+    (V : (ArithCoh.Projective.space (𝓞 K) C.dimension).Opens)
+    (s : Γ(E.D,⊤))
+    (hpre : (E.ι ≫ C.embedding) ⁻¹ᵁ V = E.D.basicOpen s) :=
+  actualDivisorSectionsCongr C E ((E.ι ≫ C.embedding) ⁻¹ᵁ V) (E.D.basicOpen s) hpre
+
 variable [IsIntegral E.D]
 
 /-- Produced polynomial LCI presentation on the SAME native principal
