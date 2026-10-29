@@ -1679,3 +1679,14 @@ spatial derivatives are the Gaussian applied to those original test derivatives.
 The actual Gaussian operator output belongs to the SAME original free Laplacian
 domain, with action minus the Gaussian of the original second test derivative.
 Full integral-operator time evolution and geometric heat kernel bounds remain open.
+
+### 2026-10-29 — actual full L² Gaussian integral semigroup
+
+Three fresh default-limit builds and 14 requested ordinary axiom reports pass in
+`verification/jorgenson-degeneration-radial-gaussian-semigroup-20261029/receipt.json`.
+The literal Gaussian integrals compose by variance addition, reusing mathlib's
+Gaussian probability convolution theorem. Original compact test density extends
+this to the SAME actual Schur operators on ALL radial L² inputs. Contractivity
+and the already produced strong initial value yield explicit time-difference
+control and positive-time strong continuity. The full integral-operator strong
+original heat PDE and geometric degeneration bounds remain open.
