@@ -1,0 +1,50 @@
+ArithCoh.SerreLambda.serrePullbackLocalFrame_unit {X Y : AlgebraicGeometry.Scheme} (f : X ⟶ Y) (F : Y.Modules)
+  (U : Y.Opens) (t : F.restrict U.ι ≅ SheafOfModules.unit (↑U).ringCatSheaf) (s : ↑(F.presheaf.obj (Opposite.op U))) :
+  (CategoryTheory.ConcreteCategory.hom
+        (AlgebraicGeometry.Scheme.Modules.Hom.app (ArithCoh.RelativeCanonical.pullbackLocalFrame f F U t).hom ⊤))
+      ((CategoryTheory.ConcreteCategory.hom
+          (((AlgebraicGeometry.Scheme.Modules.pullback f).obj F).presheaf.map (CategoryTheory.eqToHom ⋯).op))
+        ((CategoryTheory.ConcreteCategory.hom
+            (AlgebraicGeometry.Scheme.Modules.Hom.app
+              ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction f).unit.app F) U))
+          s)) =
+    (CategoryTheory.ConcreteCategory.hom (AlgebraicGeometry.Scheme.Hom.app (f ∣_ U) ⊤))
+      ((CategoryTheory.ConcreteCategory.hom (AlgebraicGeometry.Scheme.Modules.Hom.app t.hom ⊤))
+        ((CategoryTheory.ConcreteCategory.hom (F.presheaf.map (CategoryTheory.eqToHom ⋯).op)) s))
+'ArithCoh.SerreLambda.serrePullbackLocalFrame_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+ArithCoh.SerreLambda.serrePullbackLineCoordinates_generator {X Y : AlgebraicGeometry.Scheme} (f : X ⟶ Y) (F : Y.Modules)
+  (U : Y.Opens) (t : F.restrict U.ι ≅ SheafOfModules.unit (↑U).ringCatSheaf) (s : ↑(F.presheaf.obj (Opposite.op U)))
+  (hs :
+    (CategoryTheory.ConcreteCategory.hom (AlgebraicGeometry.Scheme.Modules.Hom.app t.hom ⊤))
+        ((CategoryTheory.ConcreteCategory.hom (F.presheaf.map (CategoryTheory.eqToHom ⋯).op)) s) =
+      1) :
+  ((ArithCoh.RelativeCanonical.lineCoordinatesOfRestrictionIso
+            (ArithCoh.RelativeCanonical.pullbackLocalFrame f F U t)).e
+        ((TopologicalSpace.Opens.map f.base).obj U) ⋯)
+      ((CategoryTheory.ConcreteCategory.hom
+          (AlgebraicGeometry.Scheme.Modules.Hom.app
+            ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction f).unit.app F) U))
+        s) =
+    1
+'ArithCoh.SerreLambda.serrePullbackLineCoordinates_generator' depends on axioms: [propext, Classical.choice, Quot.sound]
+ArithCoh.SerreLambda.serrePullbackTransition_of_generators {X Y : AlgebraicGeometry.Scheme} (f : X ⟶ Y) (F : Y.Modules)
+  {U U' V : Y.Opens}
+  (A :
+    ArithCoh.Curves.ModuleTrivialOn ((AlgebraicGeometry.Scheme.Modules.pullback f).obj F)
+      ((TopologicalSpace.Opens.map f.base).obj U))
+  (B :
+    ArithCoh.Curves.ModuleTrivialOn ((AlgebraicGeometry.Scheme.Modules.pullback f).obj F)
+      ((TopologicalSpace.Opens.map f.base).obj U'))
+  (ha : V ≤ U) (hb : V ≤ U')
+  (ea eb : ↑(F.presheaf.obj (Opposite.op V)) ≃ₗ[↑(Y.presheaf.obj (Opposite.op V))] ↑(Y.presheaf.obj (Opposite.op V)))
+  (hsa :
+    (A.e ((TopologicalSpace.Opens.map f.base).obj V) ⋯)
+        ((ArithCoh.SerreLambda.serrePullbackSection f F V) (ea.symm 1)) =
+      1)
+  (hsb :
+    (B.e ((TopologicalSpace.Opens.map f.base).obj V) ⋯)
+        ((ArithCoh.SerreLambda.serrePullbackSection f F V) (eb.symm 1)) =
+      1) :
+  ArithCoh.RelativeCanonical.lineTransition A B ((TopologicalSpace.Opens.map f.base).obj V) ⋯ ⋯ =
+    (CategoryTheory.ConcreteCategory.hom (AlgebraicGeometry.Scheme.Hom.app f V)) (ea (eb.symm 1))
+'ArithCoh.SerreLambda.serrePullbackTransition_of_generators' depends on axioms: [propext, Classical.choice, Quot.sound]

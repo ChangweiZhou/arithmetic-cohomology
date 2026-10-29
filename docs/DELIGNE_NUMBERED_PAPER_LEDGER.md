@@ -232,3 +232,19 @@ cover/embedding/base-change comparison for that SAME pairing remain open.
 The standalone ordinary unit covariance draft is still unaccepted. The
 independent constant12 Mumford input before9.9 and actual metric comparison
 remain separate. Full Deligne paper formalization — ACTIVE.
+
+### Coefficient scope of the native surface model
+
+“All-q vanishing” means all cohomological degrees q≥2 for the stated
+coefficient, not all vector bundles. The checked
+`ArithmeticAmplitude.arithmetic_HR_subsingleton`,
+`CommonCechFiniteModel.commonCechFiniteModel` and native
+`arithmeticLambdaLine` require `LocallyRankOne L`.
+`ProjectiveFiniteness.ArithmeticCurve.arithmeticCurve_Hq_finite` takes genuine
+rank-one local frames (`ModuleTrivialOn L U`). The generic PN
+finite-presentation cohomology-finiteness donor already exists and must be
+reused. Actual higher-rank vector-bundle lambda/RΓ attachment on the original
+arithmetic surface remains required by paper7.2 and9.7/9.9; constant-rank
+projective-module algebra alone does not supply a vector bundle on C.X. This
+is a full-paper obligation within the surface scope, not an arbitrary-base
+or standalone arithmetic DRR expansion.

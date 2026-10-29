@@ -1,0 +1,75 @@
+section PullbackSections
+variable {X Y : Scheme.{0}} (f : X ⟶ Y) (F : Y.Modules)
+
+/-- The actual adjunction unit, with its codomain presented as the original
+pullback sections so that their source-ring scalar action is explicit. -/
+def serrePullbackSection (V : Y.Opens) :
+    Γ(F, V) →+ Γ((Scheme.Modules.pullback f).obj F, f ⁻¹ᵁ V) :=
+  (((Scheme.Modules.pullbackPushforwardAdjunction f).unit.app F).app V).hom
+
+theorem serrePullbackSection_res {U V : Y.Opens} (h : V ≤ U) (s : Γ(F, U)) :
+    serrePullbackSection f F V (F.presheaf.map (homOfLE h).op s) =
+      ((Scheme.Modules.pullback f).obj F).presheaf.map
+        (homOfLE (f.preimage_mono h)).op (serrePullbackSection f F U s) :=
+  PresheafOfModules.naturality_apply
+    ((Scheme.Modules.pullbackPushforwardAdjunction f).unit.app F).val (homOfLE h).op s
+
+theorem serrePullbackSection_smul (V : Y.Opens) (r : Γ(Y, V)) (s : Γ(F, V)) :
+    serrePullbackSection f F V (r • s) =
+      (f.app V r) • serrePullbackSection f F V s :=
+  (((Scheme.Modules.pullbackPushforwardAdjunction f).unit.app F).val.app (op V)).hom.map_smul r s
+
+/-- Convert the checked unit-generator theorem to the explicit pullback
+section carrier while its sheaf and frame are still abstract. -/
+theorem serrePullbackLineCoordinates_generator_typed (U : Y.Opens)
+    (t : F.restrict U.ι ≅ SheafOfModules.unit U.toScheme.ringCatSheaf)
+    (s : Γ(F, U))
+    (hs : t.hom.app ⊤ (F.presheaf.map (eqToHom U.ι_image_top).op s) =
+      (1 : Γ(U.toScheme, ⊤))) :
+    (lineCoordinatesOfRestrictionIso (pullbackLocalFrame f F U t)).e
+      (f ⁻¹ᵁ U) le_rfl (serrePullbackSection f F U s) = 1 :=
+  serrePullbackLineCoordinates_generator (X := X) (Y := Y) f F U t s hs
+
+/-- Restrict a previously normalized generator before substituting concrete
+coordinates or chart modules. -/
+theorem serrePullbackGenerator_restrict {U : Y.Opens}
+    (A : ModuleTrivialOn ((Scheme.Modules.pullback f).obj F) (f ⁻¹ᵁ U))
+    (s : Γ(F, U)) (hs : A.e (f ⁻¹ᵁ U) le_rfl (serrePullbackSection f F U s) = 1)
+    {V : Y.Opens} (h : V ≤ U) :
+    A.e (f ⁻¹ᵁ V) (f.preimage_mono h)
+      (serrePullbackSection f F V (F.presheaf.map (homOfLE h).op s)) = 1 := by
+  rw [serrePullbackSection_res,
+    A.res (f ⁻¹ᵁ U) (f ⁻¹ᵁ V) le_rfl (f.preimage_mono h), hs, map_one]
+
+/-- The source-ring coefficient of two genuinely normalized pullback
+generators, proved with abstract sheaves and explicit section carriers. -/
+theorem serrePullbackTransition_of_generators {U U' V : Y.Opens}
+    (A : ModuleTrivialOn ((Scheme.Modules.pullback f).obj F) (f ⁻¹ᵁ U))
+    (B : ModuleTrivialOn ((Scheme.Modules.pullback f).obj F) (f ⁻¹ᵁ U'))
+    (ha : V ≤ U) (hb : V ≤ U')
+    (ea eb : Γ(F, V) ≃ₗ[Γ(Y, V)] Γ(Y, V))
+    (hsa : A.e (f ⁻¹ᵁ V) (f.preimage_mono ha)
+      (serrePullbackSection f F V (ea.symm 1)) = 1)
+    (hsb : B.e (f ⁻¹ᵁ V) (f.preimage_mono hb)
+      (serrePullbackSection f F V (eb.symm 1)) = 1) :
+    lineTransition A B (f ⁻¹ᵁ V) (f.preimage_mono ha) (f.preimage_mono hb) =
+      f.app V (ea (eb.symm 1)) := by
+  have hbunit : (B.e (f ⁻¹ᵁ V) (f.preimage_mono hb)).symm 1 =
+      serrePullbackSection f F V (eb.symm 1) := by
+    apply (B.e (f ⁻¹ᵁ V) (f.preimage_mono hb)).injective
+    rw [LinearEquiv.apply_symm_apply, hsb]
+  have hs : eb.symm 1 = ea (eb.symm 1) • ea.symm 1 := by
+    apply ea.injective
+    rw [map_smul, LinearEquiv.apply_symm_apply, smul_eq_mul, mul_one]
+  change A.e (f ⁻¹ᵁ V) (f.preimage_mono ha)
+      ((B.e (f ⁻¹ᵁ V) (f.preimage_mono hb)).symm 1) = _
+  rw [hbunit]
+  have hp := congrArg (serrePullbackSection f F V) hs
+  rw [serrePullbackSection_smul] at hp
+  calc
+    _ = A.e (f ⁻¹ᵁ V) (f.preimage_mono ha)
+        ((f.app V (ea (eb.symm 1))) • serrePullbackSection f F V (ea.symm 1)) :=
+      congrArg (A.e (f ⁻¹ᵁ V) (f.preimage_mono ha)) hp
+    _ = _ := by rw [map_smul, hsa, smul_eq_mul, mul_one]
+
+end PullbackSections

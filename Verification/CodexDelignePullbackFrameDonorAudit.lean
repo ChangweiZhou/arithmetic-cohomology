@@ -1,0 +1,8 @@
+import RequestProject.SerreLambda.SerreTargetFramesOmega
+
+#check ArithCoh.SerreLambda.serrePullbackLocalFrame_unit
+#print axioms ArithCoh.SerreLambda.serrePullbackLocalFrame_unit
+#check ArithCoh.SerreLambda.serrePullbackLineCoordinates_generator
+#print axioms ArithCoh.SerreLambda.serrePullbackLineCoordinates_generator
+#check ArithCoh.SerreLambda.serrePullbackTransition_of_generators
+#print axioms ArithCoh.SerreLambda.serrePullbackTransition_of_generators
