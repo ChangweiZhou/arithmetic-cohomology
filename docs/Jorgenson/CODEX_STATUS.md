@@ -1412,3 +1412,19 @@ Receipt: `verification/jorgenson-degeneration-cusp-branch-metric-20261028/receip
 These branch metrics still require global gluing on the punctured
 normalization and attachment to its global native area. Full comparison (2.4)
 and the remaining degeneration endpoints remain open.
+
+## Actual punctured normalization and open cusp cover (2026-10-28)
+
+`BaseCharts.puncturedNormalization` removes exactly the two original marked
+points from the original normalization X. The original inverse coordinate
+maps produce both `firstCuspInclusion` and `secondCuspInclusion` from the
+constructed punctured unit disk; `cuspExteriorInclusion` uses the original
+fixed metric exterior. `puncturedNormalization_cover` proves these actual
+maps cover every point. Each inclusion is proved to be an open embedding,
+using the original coordinate homeomorphisms and open subtype inclusions.
+No punctured normalization, covering map, or embedding is an assumed input.
+
+Receipt: `verification/jorgenson-degeneration-punctured-normalization-20261028/receipt.json`.
+Global cusp metric gluing on this actual cover, its native area attachment,
+and the complete paper comparison (2.4) remain open, together with the
+remaining full degeneration endpoints.
