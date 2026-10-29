@@ -1,0 +1,24 @@
+import RequestProject.Jorgenson.Degeneration.HyperbolicCylinderDeckGrowth
+import RequestProject.Jorgenson.Degeneration.HyperbolicCylinderGaussianOrbit
+import RequestProject.Jorgenson.Degeneration.HyperbolicSpinPeriodization
+import RequestProject.Jorgenson.Degeneration.PlumbingGraftedMetric
+
+#print axioms ArithCoh.Jorgenson.Degeneration.Cylinder.deckHeightOffset
+#print axioms ArithCoh.Jorgenson.Degeneration.Cylinder.deck_displacement_growth
+#print axioms ArithCoh.Jorgenson.Degeneration.Cylinder.deck_distance_sq_lower
+#print axioms ArithCoh.Jorgenson.Degeneration.Cylinder.summable_integer_gaussian
+#print axioms ArithCoh.Jorgenson.Degeneration.Cylinder.hyperbolic_deck_gaussian_bound
+#print axioms ArithCoh.Jorgenson.Degeneration.Cylinder.hyperbolic_deck_gaussian_summable
+#print axioms ArithCoh.Jorgenson.Degeneration.Cylinder.hyperbolicDilation_add
+#print axioms ArithCoh.Jorgenson.Degeneration.Cylinder.spinDeckPhase
+#print axioms ArithCoh.Jorgenson.Degeneration.Cylinder.spinDeckPhase_norm
+#print axioms ArithCoh.Jorgenson.Degeneration.Cylinder.spinPeriodization
+#print axioms ArithCoh.Jorgenson.Degeneration.Cylinder.gaussian_dilation_summable
+#print axioms ArithCoh.Jorgenson.Degeneration.Cylinder.spinPeriodization_summable
+#print axioms ArithCoh.Jorgenson.Degeneration.Cylinder.spinDeckPhase_add_one
+#print axioms ArithCoh.Jorgenson.Degeneration.Cylinder.spinPeriodization_deck_right
+#print axioms ArithCoh.Jorgenson.Degeneration.Cylinder.spinPeriodization_deck_diagonal
+#print axioms ArithCoh.Jorgenson.Degeneration.Cylinder.spinPeriodization_deck_left
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedMetric_exterior_weight
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedMetric_neck_weight
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedCoreLength_exact
