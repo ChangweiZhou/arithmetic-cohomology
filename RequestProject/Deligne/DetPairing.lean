@@ -11,7 +11,7 @@ Over any nontrivial commutative ring `R`; a relative curve with two affine chart
 restrictions, and a perfect model of the Čech complex. `λ(B) = det Rf_* B` is `lam`.
 `CBun.swap` exchanges the charts; `λ` is unchanged (`lam_swap`).
 
-**The pairing** (`pairDet`). For bundles `𝒪`, `L`, `M`, `LM`,
+**The determinant cross-effect** (`pairDet`). For four supplied bundles `𝒪`, `L`, `M`, `LM`,
 `⟨L, M⟩ := Hom(λL ⊗ λM, λ(LM) ⊗ λ𝒪) = det Rf_*((L − 𝒪) ⊗ (M − 𝒪))`. This is Deligne's (7.3.1)
 for the rank-zero virtual bundles `L − 𝒪`, `M − 𝒪`, taken as the definition. It is defined for
 **arbitrary** line bundles.
@@ -232,8 +232,10 @@ section Pairing
 variable {R : Type u} [CommRing R] [Nontrivial R] {A0 A1 : Type u} [CommRing A0] [Algebra R A0]
   [CommRing A1] [Algebra R A1]
 
-/-- **The Deligne pairing in determinant form**: for line bundles `𝒪`, `L`, `M`, `LM = L ⊗ M`,
-`⟨L, M⟩ = λ(L ⊗ M) ⊗ λ(𝒪) ⊗ (λ(L) ⊗ λ(M))^{-1} = det Rf_*((L − 𝒪) ⊗ (M − 𝒪))`. -/
+/-- Algebraic determinant cross-effect of four supplied bundles. Its type does
+not identify O with the geometric unit or LM with L tensor M. A geometric
+Deligne-pairing consumer must provide those identifications, the actual derived
+cohomology comparison, and frame/cover/base-change descent separately. -/
 abbrev pairDet (O L M LM : CBun R A0 A1) : Type u := L.lam ⊗[R] M.lam →ₗ[R] LM.lam ⊗[R] O.lam
 
 instance (O L M LM : CBun R A0 A1) : Module.Invertible R (pairDet O L M LM) :=

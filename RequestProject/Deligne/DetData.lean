@@ -4,8 +4,11 @@ import RequestProject.Deligne.Lemma48
 # Determinant functors (Deligne 4.3), abstractly
 
 `FPModN R n` bundles a finite projective `R`-module of constant rank `n`. These modules, their
-isomorphisms and their short exact sequences make up the exact category `Vect(Spec R)`, graded
-by rank (`Vect = ⨆ₙ Vectₙ` over a nontrivial ring).
+isomorphisms and short exact sequences form the constant-rank part of
+`Vect(Spec R)`, graded by one natural number. Over a disconnected ring this
+excludes projectives with unequal ranks on different components. A geometric
+consumer must supply its actual constant-rank identification; the construction
+does not assert a locally-constant-rank extension.
 
 A **determinant functor** `DetData P` into a braided monoidal category `P` is Deligne's
 system 4.3:

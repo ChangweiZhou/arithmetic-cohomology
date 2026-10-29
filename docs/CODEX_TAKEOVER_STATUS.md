@@ -111,7 +111,7 @@ do not replace a canonical-map construction.
 
 The entire paper remains mandatory; §9.7→§9.8→9.9 is the next step, not
 the final scope boundary. Algebraic sections/canonical maps are on this
-lane; analytic sections§1.2–1.4,5,10,11 are coordinated with root Jorgenson.
+lane; analytic sections§1.2–1.5,5,10,11 are coordinated with root Jorgenson.
 See `DELIGNE_NUMBERED_PAPER_LEDGER.md` for all sections and bidirectional
 checked Faltings reuse. Root published the actual global glue asbd5aa1830.
 
@@ -120,3 +120,17 @@ primary §9.7 provides the determinant-functor route without it. Only
 independent DRR objectives outside the paper are not active. The immediate
 uncovered paper arrow is normalized cube(7.4.1) model coherence, required
 by the canonical9.7.4–9.7.9 construction; then Ic²/9.8 and Theorem9.9.
+
+## 2026-10-28 hostile interface review
+
+Full Deligne paper formalization remains ACTIVE. Source-bound confirmed
+gates and disputed scope claims are recorded in
+`DELIGNE_HOSTILE_AUDIT_RESPONSE_2026-10-28.md`. S4's actual two-term Čech
+comparison is not yet an all-degree derived RΓ attachment. The virtual
+category currently uses constant-rank generators. `pairDet` is an algebraic
+four-object cross-effect pending geometric unit/tensor and descent inputs.
+The independent constant-12 Mumford map is a prerequisite to9.9, not a
+consequence of9.7/9.8. Complex-fibre omegaAdj comparison does not close
+integral duality. Conditional norm/rescaling adapters remain conditional.
+The correction receipt certifies unchanged noncomment source tokens; it
+contains no new mathematical proof or endpoint-acceptance claim.
