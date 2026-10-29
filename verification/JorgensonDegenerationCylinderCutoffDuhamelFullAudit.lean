@@ -1,0 +1,14 @@
+import RequestProject.Jorgenson.Degeneration.SpinCylinderHeatCutoffErrorNorm
+import RequestProject.Jorgenson.Degeneration.SpinCylinderCutoffDuhamelIntegrability
+import RequestProject.Jorgenson.Degeneration.SpinCylinderHeatJointInitial
+import RequestProject.Jorgenson.Degeneration.SpinCylinderCutoffDuhamel
+import RequestProject.Jorgenson.Degeneration.PlumbingGraftedMetric
+
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.cylinderHeatCutoffError_norm
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.cylinderHeatCutoffError_inverse_sqrt_bound
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.cylinderHeat_cutoff_forcing_integrable
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.cylinderHeat_apply_initial_tendsto
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.cylinderHeat_cutoff_duhamel
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedMetric_exterior_weight
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedMetric_neck_weight
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedCoreLength_exact

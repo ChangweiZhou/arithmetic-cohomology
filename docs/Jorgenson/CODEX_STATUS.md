@@ -3,6 +3,21 @@
 Updated 2026-10-29. Assignment: `CODEX_ASSIGNMENT.md`. Root Lean additions are under
 `RequestProject/Jorgenson/Degeneration/`; separately owned checked cross-branch inputs are integrated unchanged.
 
+## Latest checked model endpoint: full native cutoff Duhamel identity
+
+Two independent audits PASS: eight fresh owners, 13 plus eight ordinary axiom reports,
+default limits and all prior source/configuration pins unchanged. The SAME original full cylinder
+heat preserves and commutes with the native unbounded Laplacian domain. Its backward-cutoff-forward
+heat trajectory has the actual cutoff-error derivative. Positive-time operator continuity of the
+genuine radial heat derivative and error is produced by semigroup factorization. Integration on
+interior time intervals and then the FULL [0,t] identity are proved. The actual forcing is integrable
+at time zero by an explicit s^(-1/2) majorant; both endpoint limits, including joint strong initial
+heat continuity, are proved. No domain compatibility, derivative, integrability or endpoint premise
+is supplied. Actual compact plumbing spin attachment/surface gluing, relative traces and full paper
+endpoints remain open.
+Receipts: `verification/jorgenson-degeneration-cylinder-cutoff-duhamel-interior-20261029/receipt.json`
+and `verification/jorgenson-degeneration-cylinder-cutoff-duhamel-full-20261029/receipt.json`.
+
 ## Latest checked shared input: SAME Cartier differential/analytic derivative
 
 Unchanged Faltings `ActualCartierDifferentialPointCoordinate.lean` integrated: literal original
