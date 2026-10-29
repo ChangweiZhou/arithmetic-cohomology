@@ -1,0 +1,21 @@
+Waiting for the focused check slot: mumford-drr
+ArithCoh.Deligne.arithmeticCechDerivedObject {K : Type} [Field K] [NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (L : C.X.Modules) :
+  DerivedCategory (ModuleCat (NumberField.RingOfIntegers K))
+'ArithCoh.Deligne.arithmeticCechDerivedObject' depends on axioms: [propext, Classical.choice, Quot.sound]
+ArithCoh.Deligne.arithmeticFiniteDerivedObject {K : Type} [Field K] [NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (L : C.X.Modules)
+  (hL : ArithCoh.RelativeCanonical.LocallyRankOne L) : DerivedCategory (ModuleCat (NumberField.RingOfIntegers K))
+'ArithCoh.Deligne.arithmeticFiniteDerivedObject' depends on axioms: [propext, Classical.choice, Quot.sound]
+ArithCoh.Deligne.arithmeticFiniteToCechDerivedIso {K : Type} [Field K] [NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (L : C.X.Modules)
+  (hL : ArithCoh.RelativeCanonical.LocallyRankOne L) :
+  ArithCoh.Deligne.arithmeticFiniteDerivedObject C L hL ≅ ArithCoh.Deligne.arithmeticCechDerivedObject C L
+'ArithCoh.Deligne.arithmeticFiniteToCechDerivedIso' depends on axioms: [propext, Classical.choice, Quot.sound]
+ArithCoh.Deligne.arithmeticFiniteToCechDerivedIso_hom {K : Type} [Field K] [NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (L : C.X.Modules)
+  (hL : ArithCoh.RelativeCanonical.LocallyRankOne L) :
+  (ArithCoh.Deligne.arithmeticFiniteToCechDerivedIso C L hL).hom =
+    DerivedCategory.Q.map
+      (ArithCoh.SerreLambda.commonCechModelToFullZ C L (ArithCoh.SerreLambda.commonCechFiniteModel C L hL))
+'ArithCoh.Deligne.arithmeticFiniteToCechDerivedIso_hom' depends on axioms: [propext, Classical.choice, Quot.sound]

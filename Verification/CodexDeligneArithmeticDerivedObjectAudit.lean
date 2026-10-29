@@ -1,0 +1,10 @@
+import RequestProject.Deligne.ArithmeticCechDerivedObject
+
+#check ArithCoh.Deligne.arithmeticCechDerivedObject
+#print axioms ArithCoh.Deligne.arithmeticCechDerivedObject
+#check ArithCoh.Deligne.arithmeticFiniteDerivedObject
+#print axioms ArithCoh.Deligne.arithmeticFiniteDerivedObject
+#check ArithCoh.Deligne.arithmeticFiniteToCechDerivedIso
+#print axioms ArithCoh.Deligne.arithmeticFiniteToCechDerivedIso
+#check ArithCoh.Deligne.arithmeticFiniteToCechDerivedIso_hom
+#print axioms ArithCoh.Deligne.arithmeticFiniteToCechDerivedIso_hom

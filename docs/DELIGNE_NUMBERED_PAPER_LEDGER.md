@@ -175,3 +175,14 @@ original all-q≥2 vanishing and native model→SAME full ambient Cech quasiIso,
 with exact original HR target comparisons. The selected derived-object/
 determinant consumer interpretation remains separate; no whole-S4 or final
 9.7/9.9 completion is claimed solely from these endpoints.
+
+### Explicit original derived-object map
+
+The checked `ArithmeticCechDerivedObject.arithmeticFiniteToCechDerivedIso`
+localizes the actual native finite-model-to-full-Cech map, with its exact hom
+identity. Four ordinary exported-type/axiom reports and270 source/object
+bindings are recorded in `codex-deligne-derived-object-20261028`. The existing
+all-degree original amplitude/model donors are reused. Remaining §1.1/S4
+attachment is the specified right-derived-global-sections/determinant consumer
+and its canonical coherence, not existence of a represented derived object.
+Full Deligne paper formalization remains ACTIVE.

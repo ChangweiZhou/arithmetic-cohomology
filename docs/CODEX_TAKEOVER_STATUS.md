@@ -125,8 +125,11 @@ by the canonical9.7.4–9.7.9 construction; then Ic²/9.8 and Theorem9.9.
 
 Full Deligne paper formalization remains ACTIVE. Source-bound confirmed
 gates and disputed scope claims are recorded in
-`DELIGNE_HOSTILE_AUDIT_RESPONSE_2026-10-28.md`. S4's actual two-term Čech
-comparison is not yet an all-degree derived RΓ attachment. The virtual
+`DELIGNE_HOSTILE_AUDIT_RESPONSE_2026-10-28.md`. The initial S4 inventory is superseded by the derived-donor revalidation below:
+original all-q≥2 vanishing and the actual native full-Cech quasi-isomorphism
+are checked. Existing ArithmeticFullComparison also supplies a noncanonical
+S4/full-curve-Cech zigzag; canonical determinant/consumer coherence remains
+separate. The virtual
 category currently uses constant-rank generators. `pairDet` is an algebraic
 four-object cross-effect pending geometric unit/tensor and descent inputs.
 The independent constant-12 Mumford map is a prerequisite to9.9, not a
@@ -189,3 +192,12 @@ consumer attachment remains distinct. Next unaccepted source candidate
 ArithmeticPairingCarriers uses L⊗M and the actual structure sheaf literally,
 then existing actual negative-Cartier insertion; its larger required closure
 and fresh checks are not yet accepted. Independent Mumford remains open.
+
+Checked original derived-object milestone: `arithmeticFiniteToCechDerivedIso`
+is the localization of the SAME actual full-Cech model map; `_hom` identifies
+the exact map. Four ordinary exported-type/axiom reports are clean, with270
+source/object owners bound and269 predecessor groups rechecked. This does not
+close normalized determinant/consumer or intrinsic cover/base-change coherence.
+The literal unit/tensor negative-Cartier receiver and its separate λ-transport
+coherence drafts remain unaccepted while their exact closure is checking.
+Full Deligne paper remains ACTIVE; independent constant12 Mumford remains open.

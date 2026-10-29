@@ -59,3 +59,31 @@ The precise selected derived RΓ representative/determinant normalization and
 actual Deligne consumer attachment remain to be stated/checked without
 conflating different models or covers. No integral trace/omegaAdj isometry or
 independent Mumford theorem is inferred from this receipt.
+
+## Further exact existing S4 donor
+
+`ArithmeticFullComparison.lean::exists_S4_fullCech_quasiIso_zigzag`
+already connects an arbitrary actual S4 `OKGeomModel` to the full curve-atlas
+Cech complex by actual categorical quasi-isomorphisms. Its S4-directed leg
+uses the existing noncanonical `DRR.Formality` comparison from H0/H1. This
+is a represented-derived-object equivalence; the source explicitly does not
+claim a canonical determinant map or compatibility between chosen Cech
+realizations. Do not invent a duplicate existence proof. These three narrow
+owners are scheduled for fresh checking with the actual pairing carrier audit;
+they are not included in the earlier269-owner receipt.
+
+## Explicit localized original map checked
+
+`Deligne/ArithmeticCechDerivedObject.lean` now defines the SAME native
+finite-model object and SAME full integer-graded ambient Cech object in
+`DerivedCategory (ModuleCat O_K)`. `arithmeticFiniteToCechDerivedIso` is the
+localization of the actual `commonCechModelToFullZ`, and its `_hom` theorem
+records that exact map. No new cohomology-matching or formality choice is
+inserted. Four exported-type/ordinary axiom reports are clean; the receipt
+`verification/codex-deligne-derived-object-20261028` binds270 source/object
+owners, rechecking all269 accepted predecessor object groups.
+
+This closes the ambiguity about whether these particular complexes represent
+the same derived object. It does not identify a separately chosen right-derived
+global-sections functor, transport a normalized determinant functor, or prove
+intrinsic cover/base-change coherence. Those actual consumers remain explicit.
