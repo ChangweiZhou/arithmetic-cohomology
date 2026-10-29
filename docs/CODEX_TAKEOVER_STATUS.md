@@ -481,3 +481,12 @@ actualHorizontalResidueH0Image_globalTraceProduct proves span_R0{actual trace-co
 Both4 ordinary recursive importing reports standard-only;216 exact source pins;all215 unchanged dependencies match tracked HEAD;3configs separately bound;independent default-limit compiler outputs silent (wrapper queues separately recorded). Receipt: docs/Faltings/Takeover20261028/residue-global-trace-product/receipt.json.
 
 Next: Native DB/DW/c-prime specialization and exact finite norm product;SAME-map Archimedean residue/intrinsic metric remain OPEN.
+
+
+## NATIVE actual finite trace determinant product and norm — 2026-10-29
+
+actualHorizontalNativeResidueTraceScalar is the determinant of ACTUAL finite trace in SAME native unit/residue H0 bases,with basis-index equivalence produced. Its span times literal native DB times literal native DW equals ONE over original ring of integers. Identical fractional coordinates yield exact absNorm/product-of-embedding-norms identity. No integral basis,pairing,scalar or duality premise supplied.
+
+Both6 ordinary recursive importing reports standard-only;218 exact source pins;all217 unchanged dependencies match tracked HEAD;3configs separately bound;independent default-limit compiler outputs silent (wrapper queues separately recorded). Receipt: docs/Faltings/Takeover20261028/residue-native-trace-norm-product/receipt.json.
+
+Next: SAME native norm/contraction and actual Archimedean residue trace comparison,intrinsic Green metric covariance,then original FRR consumers.
