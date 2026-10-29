@@ -445,3 +445,12 @@ actualHorizontalResidueH0Image_arithmetic_traceDual proves the ARITHMETIC A_P-sp
 Both4 ordinary recursive importing reports standard-only;211 exact source pins;all210 unchanged dependencies match tracked HEAD;3configs separately bound;independent default-limit compiler outputs silent (wrapper queues separately recorded). Receipt: docs/Faltings/Takeover20261028/residue-arithmetic-trace-dual/receipt.json.
 
 Next: actual native determinant trace pairing/c-prime and minimal finite DB/DW norm/product. Actual Archimedean same-map residue comparison,intrinsic metric covariance,original consumers and final original arithmetic-surface FRR remain OPEN.
+
+
+## Actual paired residue/order trace Gram determinant is ONE — 2026-10-29
+
+actualHorizontalResidueH0Image_traceDeterminant PRODUCES K-bases spanning over A_P the ORIGINAL finite arithmetic order and LITERAL original residue H0 image. The actual finite trace Gram matrix is IDENTITY and determinant ONE. This consumes the proved arithmetic trace-dual identity;no supplied perfect pairing,basis or alternative lattice.
+
+Both4 ordinary recursive importing reports standard-only;212 exact source pins;all211 unchanged dependencies match tracked HEAD;3configs separately bound;independent default-limit compiler outputs silent (wrapper queues separately recorded). Receipt: docs/Faltings/Takeover20261028/residue-trace-gram-determinant/receipt.json.
+
+Next: attach SAME native determinant DB/DW coordinates and c-prime to this actual trace determinant,then minimal finite norm/product. Actual Archimedean same-map residue comparison,intrinsic metric and final original arithmetic-surface FRR remain OPEN.
