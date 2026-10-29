@@ -134,3 +134,10 @@ consequence of9.7/9.8. Complex-fibre omegaAdj comparison does not close
 integral duality. Conditional norm/rescaling adapters remain conditional.
 The correction receipt certifies unchanged noncomment source tokens; it
 contains no new mathematical proof or endpoint-acceptance claim.
+
+Checked algebraic milestone: CubeNaturality's five actual linear-equivalence
+naturality/assembly arrows now have five clean ordinary reports and nine
+source-bound fresh producer/predecessor builds. See the numbered ledger and
+verification/codex-deligne-cube-naturality-20261028. PairCubeN is still an
+unaccepted proof candidate; the geometric/derived/independent-Mumford gates
+from the hostile response remain open.

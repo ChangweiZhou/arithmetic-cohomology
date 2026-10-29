@@ -23,7 +23,7 @@ whole-paper or whole-branch completion receipt.
 | §4 virtual objects, determinant functor, 4.3–4.12 | `DetFunctor`, `DetData`, `VirtualObjects`, `Lemma48` for constant-rank projective generators; prior D2 receipts | Actual curve/vector-bundle functor attachment and the coherences invoked by §9.7 | Mumford/Deligne |
 | §5 metrized virtual vector bundles | Root analytic/metric work and existing finite Hermitian line transport | Required metric exact-sequence and Bott–Chern compatibility on the same objects | Root Jorgenson, algebraic maps supplied here |
 | §6 norms, pairing, symmetry/projection/curvature | `Norm`, `RelDivisor`, `ProjectiveLine`; `normTensor_indep`, `Nm_baseChange`, prior D3 receipts | Canonical actual-surface pairing attachment, symbol/reciprocity/coherence where later results require it; (6.6.1) same-pairing compatibility | Mumford/Deligne; curvature/root |
-| §7.1–7.4 pairing and cohomology | `NormVirtual`, `ComplexSES`, `DivisorModel`, `DivisorCanonModels`, `DetPairing`, `PairDivisorN`, `LineNat`; actual norm/determinant transitivity, normalized step canonicity and normalized (7.2.1) model naturality | The uncovered normalized cube (7.4.1) model-independence arrow, including `homTensorInv`/`cubeLeft`/`cubeRight` naturality; actual carrier attachment and required coherence | Mumford/Deligne |
+| §7.1–7.4 pairing and cohomology | `NormVirtual`, `ComplexSES`, `DivisorModel`, `DivisorCanonModels`, `DetPairing`, `PairDivisorN`, `LineNat`; actual norm/determinant transitivity, normalized step canonicity and normalized (7.2.1) model naturality | Five generic naturality/assembly arrows in `CubeNaturality` now checked (five ordinary reports); actual normalized cube (7.4.1) CBun model receiver remains unaccepted at default elaboration limit, followed by actual carrier attachment and required coherence | Mumford/Deligne |
 | §7.5–7.6 duality and structures | `SerreData`, `GeneralVar2`, `Var2Structure`, `Var2Sign`; exact given-data assemblies and checked instances | Actual original Serre/residue pairing inputs, canonical general line-bundle comparison, both structure compatibilities with normalized signs | Mumford/Deligne, bidirectional Faltings reuse; analytic/root |
 | §8 general-case sketch | For arithmetic surfaces the relative-dimension-one content uses §6 | Preserve the paper statement and specialize its used content to surfaces; no new arbitrary-base/higher-dimensional proof expansion | Mumford/Deligne, metric/root |
 | §9.1–9.4 Ic² and signed Picard target | §4 determinant functor and §6/§7 pairing/norm donors | Construct actual Ic², canonical rank-one trivialization, addition/associativity/symmetry and section normalization (9.4.1) | Mumford/Deligne |
@@ -88,3 +88,15 @@ proved constant-12 Mumford comparison; neither §9.7 nor §9.8 proves that
 input, and using 9.9 to obtain it would be circular. Every final map must
 also discharge the actual-carrier/derived-model and geometric descent gates
 listed in `DELIGNE_HOSTILE_AUDIT_RESPONSE_2026-10-28.md`.
+
+## Checked next-step algebra, not geometric closure
+
+`CubeNaturality.lean` proves five genuine whole-line naturality/assembly
+arrows (`homTensorInv_natural`, inverse transport, right/left cube naturality
+and complete assembly). Its exact producer and eight reviewed predecessors
+are bound in `verification/codex-deligne-cube-naturality-20261028`, with five
+fully-qualified ordinary standard-axiom reports. This is algebra needed by
+7.4.1/9.7.4–9.7.9, not intrinsic geometric pairing descent. The actual CBun
+model receiver remains unaccepted: its full Prop elaborates at default
+limits, but the current proof exceeds default200k whnf. No limits were raised
+and no model-coherence or final Mumford/RR endpoint is assumed.
