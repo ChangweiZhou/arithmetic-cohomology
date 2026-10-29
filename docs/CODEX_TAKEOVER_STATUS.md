@@ -141,3 +141,10 @@ source-bound fresh producer/predecessor builds. See the numbered ledger and
 verification/codex-deligne-cube-naturality-20261028. PairCubeN is still an
 unaccepted proof candidate; the geometric/derived/independent-Mumford gates
 from the hostile response remain open.
+
+Actual receiver milestone: PairCubeNP.pairCubeRightNP_remodel is now checked
+at default limits, with four clean exported-type/ordinary reports and eleven
+bound producer/predecessor builds. It uses the EXISTING NP norm-line synonym
+directly, so no new norm theory or raised limits are needed. Left/full cube
+transport remains pending; intrinsic geometry/derived/independent-Mumford
+gates remain open. See the numbered ledger and cube-right-model receipt.

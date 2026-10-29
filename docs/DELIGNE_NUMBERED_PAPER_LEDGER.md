@@ -23,7 +23,7 @@ whole-paper or whole-branch completion receipt.
 | §4 virtual objects, determinant functor, 4.3–4.12 | `DetFunctor`, `DetData`, `VirtualObjects`, `Lemma48` for constant-rank projective generators; prior D2 receipts | Actual curve/vector-bundle functor attachment and the coherences invoked by §9.7 | Mumford/Deligne |
 | §5 metrized virtual vector bundles | Root analytic/metric work and existing finite Hermitian line transport | Required metric exact-sequence and Bott–Chern compatibility on the same objects | Root Jorgenson, algebraic maps supplied here |
 | §6 norms, pairing, symmetry/projection/curvature | `Norm`, `RelDivisor`, `ProjectiveLine`; `normTensor_indep`, `Nm_baseChange`, prior D3 receipts | Canonical actual-surface pairing attachment, symbol/reciprocity/coherence where later results require it; (6.6.1) same-pairing compatibility | Mumford/Deligne; curvature/root |
-| §7.1–7.4 pairing and cohomology | `NormVirtual`, `ComplexSES`, `DivisorModel`, `DivisorCanonModels`, `DetPairing`, `PairDivisorN`, `LineNat`; actual norm/determinant transitivity, normalized step canonicity and normalized (7.2.1) model naturality | Five generic naturality/assembly arrows in `CubeNaturality` now checked (five ordinary reports); actual normalized cube (7.4.1) CBun model receiver remains unaccepted at default elaboration limit, followed by actual carrier attachment and required coherence | Mumford/Deligne |
+| §7.1–7.4 pairing and cohomology | `NormVirtual`, `ComplexSES`, `DivisorModel`, `DivisorCanonModels`, `DetPairing`, `PairDivisorN`, `LineNat`; actual norm/determinant transitivity, normalized step canonicity and normalized (7.2.1) model naturality | Five generic naturality/assembly arrows in `CubeNaturality` now checked (five ordinary reports); actual normalized right-head CBun model receiver `PairCubeNP.pairCubeRightNP_remodel` now checked (four ordinary reports), left/full cube still pending, followed by actual carrier attachment and required coherence | Mumford/Deligne |
 | §7.5–7.6 duality and structures | `SerreData`, `GeneralVar2`, `Var2Structure`, `Var2Sign`; exact given-data assemblies and checked instances | Actual original Serre/residue pairing inputs, canonical general line-bundle comparison, both structure compatibilities with normalized signs | Mumford/Deligne, bidirectional Faltings reuse; analytic/root |
 | §8 general-case sketch | For arithmetic surfaces the relative-dimension-one content uses §6 | Preserve the paper statement and specialize its used content to surfaces; no new arbitrary-base/higher-dimensional proof expansion | Mumford/Deligne, metric/root |
 | §9.1–9.4 Ic² and signed Picard target | §4 determinant functor and §6/§7 pairing/norm donors | Construct actual Ic², canonical rank-one trivialization, addition/associativity/symmetry and section normalization (9.4.1) | Mumford/Deligne |
@@ -100,3 +100,20 @@ fully-qualified ordinary standard-axiom reports. This is algebra needed by
 model receiver remains unaccepted: its full Prop elaborates at default
 limits, but the current proof exceeds default200k whnf. No limits were raised
 and no model-coherence or final Mumford/RR endpoint is assumed.
+
+## Actual normalized right-head model square checked
+
+`PairCubeNP.lean::pairCubeRightNP_remodel` now proves the actual CBun
+normalized right-head model-independence square. The existing `NP` carrier
+is used definitionally: `divStepNP := divStepN`; its model transport is
+the previously checked normalized divisor-step theorem. This avoids
+unnecessary concrete-norm bridge tensors and checks at default limits.
+Four exported types/ordinary axiom reports pass, bound with eleven fresh
+producer/predecessor sources in
+`verification/codex-deligne-cube-right-model-20261028`.
+
+This supersedes the earlier right-receiver elaboration gate. The left head
+and full cube assembly remain pending. Old raw-norm candidate `PairCubeN`
+is unaccepted. Nothing here supplies the geometric unit/tensor attachment,
+intrinsic frame/cover/base-change descent, derived RΓ comparison or independent
+constant-12 Mumford prerequisite. Those source-bound gates remain open.

@@ -1,0 +1,28 @@
+ArithCoh.Deligne.divStepNP.{u} {R : Type u} [CommRing R] [Nontrivial R] {A0 A1 : Type u} [CommRing A0] [Algebra R A0]
+  [CommRing A1] [Algebra R A1] (E : ArithCoh.Deligne.EffDiv R A0) {B B' : ArithCoh.Deligne.CBun R A0 A1}
+  (h : ArithCoh.Deligne.IsTwist E B B') :
+  B.lam ≃ₗ[R] TensorProduct R B'.lam (TensorProduct R (↥(⋀[R]^E.deg (A0 ⧸ Ideal.span {E.f}))) (ArithCoh.Deligne.NP E B))
+'ArithCoh.Deligne.divStepNP' depends on axioms: [propext, Classical.choice, Quot.sound]
+ArithCoh.Deligne.divStepNP_remodel.{u} {R : Type u} [CommRing R] [Nontrivial R] {A0 A1 : Type u} [CommRing A0]
+  [Algebra R A0] [CommRing A1] [Algebra R A1] (E : ArithCoh.Deligne.EffDiv R A0) {B B' : ArithCoh.Deligne.CBun R A0 A1}
+  (h : ArithCoh.Deligne.IsTwist E B B') (m : B.Model) (m' : B'.Model) (x : B.lam) :
+  (ArithCoh.Deligne.divStepNP E (h.remodel m m')) ((B.remodel m) x) =
+    (TensorProduct.congr (B'.remodel m')
+        (LinearEquiv.refl R (TensorProduct R (↥(⋀[R]^E.deg (A0 ⧸ Ideal.span {E.f}))) (ArithCoh.Deligne.NP E B))))
+      ((ArithCoh.Deligne.divStepNP E h) x)
+'ArithCoh.Deligne.divStepNP_remodel' depends on axioms: [propext, Classical.choice, Quot.sound]
+ArithCoh.Deligne.pairCubeRightNP.{u} {R : Type u} [CommRing R] [Nontrivial R] {A0 A1 : Type u} [CommRing A0]
+  [Algebra R A0] [CommRing A1] [Algebra R A1] (E : ArithCoh.Deligne.EffDiv R A0)
+  (O a OE aE : ArithCoh.Deligne.CBun R A0 A1) (hO : ArithCoh.Deligne.IsTwist E OE O)
+  (ha : ArithCoh.Deligne.IsTwist E aE a) :
+  ArithCoh.Deligne.pairDet O a OE aE ≃ₗ[R] ArithCoh.Deligne.NP E OE →ₗ[R] ArithCoh.Deligne.NP E aE
+'ArithCoh.Deligne.pairCubeRightNP' depends on axioms: [propext, Classical.choice, Quot.sound]
+ArithCoh.Deligne.pairCubeRightNP_remodel.{u} {R : Type u} [CommRing R] [Nontrivial R] {A0 A1 : Type u} [CommRing A0]
+  [Algebra R A0] [CommRing A1] [Algebra R A1] (E : ArithCoh.Deligne.EffDiv R A0)
+  (O a OE aE : ArithCoh.Deligne.CBun R A0 A1) (hO : ArithCoh.Deligne.IsTwist E OE O)
+  (ha : ArithCoh.Deligne.IsTwist E aE a) (mO : O.Model) (ma : a.Model) (mOE : OE.Model) (maE : aE.Model) :
+  ArithCoh.Deligne.pairRemodel O a OE aE mO ma mOE maE ≪≫ₗ
+      ArithCoh.Deligne.pairCubeRightNP E (O.withModel mO) (a.withModel ma) (OE.withModel mOE) (aE.withModel maE)
+        (hO.remodel mOE mO) (ha.remodel maE ma) =
+    ArithCoh.Deligne.pairCubeRightNP E O a OE aE hO ha
+'ArithCoh.Deligne.pairCubeRightNP_remodel' depends on axioms: [propext, Classical.choice, Quot.sound]
