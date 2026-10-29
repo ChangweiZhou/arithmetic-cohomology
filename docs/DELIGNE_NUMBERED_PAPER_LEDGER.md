@@ -23,7 +23,7 @@ whole-paper or whole-branch completion receipt.
 | §4 virtual objects, determinant functor, 4.3–4.12 | `DetFunctor`, `DetData`, `VirtualObjects`, `Lemma48` for constant-rank projective generators; prior D2 receipts | Actual curve/vector-bundle functor attachment and the coherences invoked by §9.7 | Mumford/Deligne |
 | §5 metrized virtual vector bundles | Root analytic/metric work and existing finite Hermitian line transport | Required metric exact-sequence and Bott–Chern compatibility on the same objects | Root Jorgenson, algebraic maps supplied here |
 | §6 norms, pairing, symmetry/projection/curvature | `Norm`, `RelDivisor`, `ProjectiveLine`; `normTensor_indep`, `Nm_baseChange`, prior D3 receipts | Canonical actual-surface pairing attachment, symbol/reciprocity/coherence where later results require it; (6.6.1) same-pairing compatibility | Mumford/Deligne; curvature/root |
-| §7.1–7.4 pairing and cohomology | `NormVirtual`, `ComplexSES`, `DivisorModel`, `DivisorCanonModels`, `DetPairing`, `PairDivisorN`, `LineNat`; actual norm/determinant transitivity, normalized step canonicity and normalized (7.2.1) model naturality | Five generic naturality/assembly arrows in `CubeNaturality` now checked (five ordinary reports); actual normalized right-head CBun model receiver `PairCubeNP.pairCubeRightNP_remodel` now checked (four ordinary reports), left/full cube still pending, followed by actual carrier attachment and required coherence | Mumford/Deligne |
+| §7.1–7.4 pairing and cohomology | `NormVirtual`, `ComplexSES`, `DivisorModel`, `DivisorCanonModels`, `DetPairing`, `PairDivisorN`, `LineNat`; actual norm/determinant transitivity, normalized step canonicity and normalized (7.2.1) model naturality | Five generic naturality/assembly arrows in `CubeNaturality` now checked (five ordinary reports); actual normalized right-head CBun model receiver `PairCubeNP.pairCubeRightNP_remodel` now checked (four ordinary reports), full eight-model cube `PairCubeNPAssembly.pairDetAddNP_remodel` now checked (six further reports), followed by actual carrier attachment and intrinsic coherence | Mumford/Deligne |
 | §7.5–7.6 duality and structures | `SerreData`, `GeneralVar2`, `Var2Structure`, `Var2Sign`; exact given-data assemblies and checked instances | Actual original Serre/residue pairing inputs, canonical general line-bundle comparison, both structure compatibilities with normalized signs | Mumford/Deligne, bidirectional Faltings reuse; analytic/root |
 | §8 general-case sketch | For arithmetic surfaces the relative-dimension-one content uses §6 | Preserve the paper statement and specialize its used content to surfaces; no new arbitrary-base/higher-dimensional proof expansion | Mumford/Deligne, metric/root |
 | §9.1–9.4 Ic² and signed Picard target | §4 determinant functor and §6/§7 pairing/norm donors | Construct actual Ic², canonical rank-one trivialization, addition/associativity/symmetry and section normalization (9.4.1) | Mumford/Deligne |
@@ -81,13 +81,15 @@ that expansion. This prunes an implementation route, not Deligne's paper.
 
 ## Immediate uncovered arrow
 
-For the canonical (9.7.4)–(9.7.9) construction, complete the normalized
-(7.4.1) cube's model independence using the existing actual normalized divisor
-step and line-naturality producers. Then construct Ic²/(9.8.1). Theorem 9.9 separately requires an independently
-proved constant-12 Mumford comparison; neither §9.7 nor §9.8 proves that
-input, and using 9.9 to obtain it would be circular. Every final map must
-also discharge the actual-carrier/derived-model and geometric descent gates
-listed in `DELIGNE_HOSTILE_AUDIT_RESPONSE_2026-10-28.md`.
+For (9.7.4)–(9.7.9), the normalized (7.4.1) cube model-independence
+arrow is now checked on the actual CBun cross-effect carriers. Remaining
+are the actual geometric unit/tensor and derived RΓ attachment, plus SAME-map
+associativity/symmetry/disjoint-divisor normalization and frame/cover/base-change
+squares. These cannot be replaced by model independence. Only after the
+required geometric coherence is attached can Ic²/(9.8.1) be consumed as an
+intrinsic family construction. Theorem9.9 separately requires the independently
+proved constant-12 Mumford comparison;9.7/9.8 do not prove that input.
+The source-bound hostile response retains these distinct gates.
 
 ## Checked next-step algebra, not geometric closure
 
@@ -96,10 +98,10 @@ arrows (`homTensorInv_natural`, inverse transport, right/left cube naturality
 and complete assembly). Its exact producer and eight reviewed predecessors
 are bound in `verification/codex-deligne-cube-naturality-20261028`, with five
 fully-qualified ordinary standard-axiom reports. This is algebra needed by
-7.4.1/9.7.4–9.7.9, not intrinsic geometric pairing descent. The actual CBun
-model receiver remains unaccepted: its full Prop elaborates at default
-limits, but the current proof exceeds default200k whnf. No limits were raised
-and no model-coherence or final Mumford/RR endpoint is assumed.
+7.4.1/9.7.4–9.7.9, not intrinsic geometric pairing descent. The raw-norm candidate failed default elaboration and remains unaccepted.
+The actual NP-based model receiver and full cube are now checked in the
+subsequent receipts below; no limits were raised. No geometric descent or
+final Mumford/RR endpoint is thereby assumed.
 
 ## Actual normalized right-head model square checked
 
@@ -113,7 +115,24 @@ producer/predecessor sources in
 `verification/codex-deligne-cube-right-model-20261028`.
 
 This supersedes the earlier right-receiver elaboration gate. The left head
-and full cube assembly remain pending. Old raw-norm candidate `PairCubeN`
+and full cube assembly are now also checked in the full-cube receipt below.
+Old raw-norm candidate `PairCubeN`
 is unaccepted. Nothing here supplies the geometric unit/tensor attachment,
 intrinsic frame/cover/base-change descent, derived RΓ comparison or independent
 constant-12 Mumford prerequisite. Those source-bound gates remain open.
+
+## Full actual normalized cube model square checked
+
+`PairCubeNPLeft.pairCubeLeftNP_remodel` and
+`PairCubeNPAssembly.pairDetAddNP_remodel` prove transport of the original
+normalized cube under all eight perfect-model changes, with source and both
+target pairing lines transported by the actual `pairRemodel` maps. The norm
+comparison reuses `pairingMul`/`pairingCongr`; its model invariance follows
+from unchanged actual chart modules/frames. Two fresh default-limit producers
+and six exported-type/ordinary standard-only reports are bound with thirteen
+producer/predecessor sources in
+`verification/codex-deligne-cube-assembly-model-20261028`.
+
+This closes the named model-independence arrow, not intrinsic geometric
+associativity or a final9.7/9.8/9.9 theorem. See the immediate uncovered-arrow
+section and hostile response for the remaining actual-object gates.

@@ -138,7 +138,7 @@ contains no new mathematical proof or endpoint-acceptance claim.
 Checked algebraic milestone: CubeNaturality's five actual linear-equivalence
 naturality/assembly arrows now have five clean ordinary reports and nine
 source-bound fresh producer/predecessor builds. See the numbered ledger and
-verification/codex-deligne-cube-naturality-20261028. PairCubeN is still an
+verification/codex-deligne-cube-naturality-20261028. The old raw-norm PairCubeN remains an
 unaccepted proof candidate; the geometric/derived/independent-Mumford gates
 from the hostile response remain open.
 
@@ -146,5 +146,15 @@ Actual receiver milestone: PairCubeNP.pairCubeRightNP_remodel is now checked
 at default limits, with four clean exported-type/ordinary reports and eleven
 bound producer/predecessor builds. It uses the EXISTING NP norm-line synonym
 directly, so no new norm theory or raised limits are needed. Left/full cube
-transport remains pending; intrinsic geometry/derived/independent-Mumford
+transport is now checked by the later assembly receipt; intrinsic geometry/derived/independent-Mumford
 gates remain open. See the numbered ledger and cube-right-model receipt.
+
+Full actual model-cube milestone: PairCubeNPLeft.pairCubeLeftNP_remodel and
+PairCubeNPAssembly.pairDetAddNP_remodel now check at default limits under
+all eight perfect-model changes. Six clean exported-type/ordinary reports
+and thirteen bound producer/predecessor builds are recorded in
+verification/codex-deligne-cube-assembly-model-20261028. This closes that model
+transport arrow only. Actual geometric unit/tensor and derived RΓ attachment,
+SAME-map associativity/symmetry/disjoint-divisor normalization and intrinsic
+frame/cover/base-change descent remain before intrinsic9.7/9.8. Independent
+constant-12 Mumford remains a separate prerequisite before9.9.
