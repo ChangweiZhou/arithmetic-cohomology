@@ -41,7 +41,9 @@ def deligneA0 : ℝ := 24 * ζd - 1 + 2 * Real.log 2 + 2 * Real.log (2 * Real.pi
 /-- Addendum, equation (19): Deligne's constant `a(g) = (1−g)·a(0)`. -/
 def deligneAg (g : ℕ) : ℝ := (1 - (g : ℝ)) * deligneA0 ζd
 
-/-- Wentworth 2008, Remark 1.5 (raw formula):
+/-- Historical raw expression from Wentworth 2008, Remark 1.5.
+The comparison interpreting this as a different normalized constant was
+corrected in the addendum; this is NOT a production metric convention:
 `a₀ = −24ζ'(−1) + 1 + 2·log(2π) − 2·log2`. -/
 def boseA0 : ℝ := -24 * ζd + 1 + 2 * Real.log (2 * Real.pi) - 2 * Real.log 2
 

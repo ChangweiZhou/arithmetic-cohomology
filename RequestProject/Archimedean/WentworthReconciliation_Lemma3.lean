@@ -5,10 +5,12 @@ public import RequestProject.Archimedean.WentworthConstants
 /-!
 # Reconciliation lemma 3: sign-convention ledger and shift propagation
 
-The three `a(0)` sign/normalization conventions in the literature (addendum,
-Jorgenson, Wentworth 2008 raw) as one inductive type with proved pairwise
-conversions (importing worker 1's theorems), the `(1−g)`-propagation of the
-`4·log(2π)` raw-formula shift, and Proposition 3.3 in Remark 3.4 form.
+The addendum/Jorgenson sign presentations are the production convention
+ledger. The retracted historical 2008 comparison is NOT a metric convention:
+its raw expression is retained only as a real-valued formula outside the
+convention type. Its algebraic shift does not establish an isometry or a
+conversion of actual metrics. Wentworth's addendum introduction states that
+the constants agree after normalization.
 
 Part of the divide-and-rule split of `WentworthReconciliation`.
 -/
@@ -17,12 +19,11 @@ public noncomputable section
 
 namespace ArithCoh.Archimedean.Wentworth
 
-/-- The three sign/normalization conventions for Deligne's `a(0)` in the
-literature. -/
+/-- Production sign presentations of Deligne's `a(0)`. The retracted
+historical raw comparison is deliberately not a constructor. -/
 inductive A0Convention where
   | Addendum : A0Convention
   | Jorgenson : A0Convention
-  | Bose2008 : A0Convention
   deriving DecidableEq
 
 /-- The `a(0)` value in each convention, as a function of `ζ'(−1)`.
@@ -30,7 +31,6 @@ Uses the canonical definitions from `WentworthConstants` (never redefined). -/
 def a0Of : A0Convention → (ℝ → ℝ)
   | .Addendum => deligneA0
   | .Jorgenson => jorgensonA0
-  | .Bose2008 => boseA0
 
 /-- Jorgenson's convention is the negation of the addendum's (the addendum:
 "we again note the difference in sign"). -/
@@ -38,20 +38,20 @@ theorem conv_jorgenson_addendum (ζd : ℝ) :
     a0Of .Jorgenson ζd = -(a0Of .Addendum ζd) :=
   jorgenson_neg_deligne ζd
 
-/-- Wentworth 2008's raw `a₀` differs from Jorgenson's by `4·log(2π)`
-(the route-analysis qualification: do not cite Remark 1.5 alone). -/
+/-- Historical raw-formula arithmetic only. This is NOT a conversion
+between valid metrized RR conventions or evidence of a different constant. -/
 theorem conv_bose_jorgenson (ζd : ℝ) :
-    a0Of .Bose2008 ζd = a0Of .Jorgenson ζd + 4 * Real.log (2 * Real.pi) :=
+    boseA0 ζd = a0Of .Jorgenson ζd + 4 * Real.log (2 * Real.pi) :=
   bose_a0_vs_jorgenson ζd
 
-/-- Composite conversion: 2008 raw vs the addendum. -/
+/-- Historical raw-formula arithmetic versus the addendum expression only. -/
 theorem conv_bose_addendum (ζd : ℝ) :
-    a0Of .Bose2008 ζd = -(a0Of .Addendum ζd) + 4 * Real.log (2 * Real.pi) := by
+    boseA0 ζd = -(a0Of .Addendum ζd) + 4 * Real.log (2 * Real.pi) := by
   have h1 := conv_jorgenson_addendum ζd
   have h2 := conv_bose_jorgenson ζd
   linarith
 
-/-- `a(g) = (1−g)·a(0)` in each convention. -/
+/-- `a(g) = (1−g)·a(0)` in each production sign presentation. -/
 def agOf (c : A0Convention) (ζd : ℝ) (g : ℕ) : ℝ :=
   (1 - (g : ℝ)) * a0Of c ζd
 
@@ -67,10 +67,10 @@ theorem conv_ag_jorgenson_addendum (ζd : ℝ) (g : ℕ) :
   rw [conv_jorgenson_addendum]
   ring
 
-/-- The `4·log(2π)` raw-formula shift propagates with the factor `(1−g)`:
-at genus `g` the 2008/Jorgenson difference is `4(1−g)·log(2π)`. -/
+/-- Propagation of historical raw-formula arithmetic only. No production
+metric conversion is asserted; the corrected normalized constants agree. -/
 theorem shift_propagation (ζd : ℝ) (g : ℕ) :
-    agOf .Bose2008 ζd g
+    (1 - (g : ℝ)) * boseA0 ζd
       = agOf .Jorgenson ζd g + 4 * (1 - (g : ℝ)) * Real.log (2 * Real.pi) := by
   unfold agOf
   rw [conv_bose_jorgenson]

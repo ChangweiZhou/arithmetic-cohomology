@@ -16,7 +16,7 @@ Two more feeder streams have landed since Lemma 6:
     scalar `a` from `det_identification_scalar` — the "isometry up to the
     explicitly named analytic factor" at the level of norm defects.
 (b) **4·log(2π) reconciliation.** The isometry's pinned `shift_2pi` is exactly
-    the Bose2008–Jorgenson raw-formula difference (`bose_a0_vs_jorgenson`),
+    the historical raw-formula difference (not a metric conversion) (`bose_a0_vs_jorgenson`),
     propagating to genus `g` with the `(1−g)` factor (`shift_propagation`).
 
 Deliberately NOT weakened here (no genuine bridge exists in the current
@@ -91,8 +91,8 @@ theorem gaga_det_defect_log_scalar {J : DetLattice K} [Algebra (𝓞 K) ℂ]
 
 /-! ## (b) The 4·log(2π) shift, reconciled -/
 
-/-- **Shift reconciliation.** The isometry's pinned `shift_2pi` is exactly
-the Bose2008–Jorgenson raw-formula difference (`bose_a0_vs_jorgenson`). -/
+/-- Historical raw-expression arithmetic for the pinned scalar only.
+This does not justify the scalar as a production metric conversion. -/
 theorem shift_reconciliation (ζd : ℝ) (C : WentworthConstants) :
     (NormalizationConstants.ofWentworth C).shift_2pi
       = boseA0 ζd - jorgensonA0 ζd := by
@@ -100,11 +100,11 @@ theorem shift_reconciliation (ζd : ℝ) (C : WentworthConstants) :
   show 4 * Real.log (2 * Real.pi) = boseA0 ζd - jorgensonA0 ζd
   linarith
 
-/-- **Shift reconciliation at genus `g`.** The `(1−g)`-propagation
-(`shift_propagation`): the 2008/Jorgenson genus-`g` difference is the pinned
-shift scaled by `(1−g)`. -/
+/-- Historical raw-expression arithmetic at genus g only. The retracted
+comparison is not a metric convention; an actual canonical norm comparison
+must independently establish its normalization. -/
 theorem shift_reconciliation_genus (ζd : ℝ) (C : WentworthConstants) :
-    agOf .Bose2008 ζd C.g
+    (1 - (C.g : ℝ)) * boseA0 ζd
       = agOf .Jorgenson ζd C.g
         + (1 - (C.g : ℝ)) * (NormalizationConstants.ofWentworth C).shift_2pi := by
   have h := shift_propagation ζd C.g

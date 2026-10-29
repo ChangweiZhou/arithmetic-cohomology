@@ -32,10 +32,11 @@ and states the dependency ledger.
   supplied `logT`, not the geometric Quillen/Bott–Chern theorem.
   The formerly impossible `anomaly_ag` field was removed.
   `arithmeticDRR_isometry_quillen` proves only the model cocycle;
-* WENTWORTH: LANDED (Lemmas 6–7) — `WentworthConstants` with proved sum
+* WENTWORTH: scalar algebra only (Lemmas 6–7) — `WentworthConstants` with proved sum
   relation (`ofWentworth`, `totalDefect_wentworth_sum`); the 4·log(2π) shift
-  reconciled with the Bose2008–Jorgenson sign ledger (`shift_reconciliation`,
-  `shift_reconciliation_genus`);
+  identified with a historical raw-expression difference only
+  (`shift_reconciliation`, `shift_reconciliation_genus`). The retracted
+  comparison is not a production metric convention or isometry proof;
 * DELIGNE-CONSTANT: PARTIAL — `ag_factor` proved from defs; the `a(0)`
   evaluation stays conditional on named `A0SpectralData`. The universal
   comparison is now `DeligneUniversalComparison`, an explicit missing
@@ -108,7 +109,7 @@ def drrIsometryLedger : List (String × Bool) :=
       Faltings-δ formula proved, metric-defect bridge analytic)", false)
   , ("a(0) analytic evaluation (DELIGNE-CONSTANT; conditional on named \
       A0SpectralData; torsion = a(g) needs Bott–Chern)", false)
-  , ("4log(2π) shift = Bose2008−Jorgenson difference, (1−g)-propagated \
+  , ("Historical raw-expression difference only, (1−g)-propagated \
       (shift_reconciliation, shift_reconciliation_genus)", true)
   , ("Actual arithmetic realization of scoped IsometryDegreeBridge I", false)
   ]
