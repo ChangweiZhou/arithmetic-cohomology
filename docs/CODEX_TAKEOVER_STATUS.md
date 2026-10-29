@@ -319,3 +319,12 @@ actualHorizontalResidueJacobian_PN proves SAME residueJ has EXACT original PN ca
 Both6 ordinary recursive importing reports standard-only;196 exact source pins;3configs separately bound per environment;one new source;silent independent default-limit builds. Receipt: docs/Faltings/Takeover20261028/residue-chart-jacobian-covariance/receipt.json.
 
 Next: normal-equation determinant = TRUE conormal frame transition, matching original coefficient cocycles and actual E-pullback transition. Then coefficient/J exact chart covariance,global native H0/trace-dual descent and minimal norm/product. Actual Archimedean same-map comparison,intrinsic metric covariance and original final arithmetic-surface FRR remain OPEN.
+
+
+## EXACT original tensor and Cartier coefficient cocycles — 2026-10-29
+
+actualHorizontalResidueCoordinates_transition gives EVERY actual omegaAdj(E) section the EXACT product of original normal,PN and inverse-Cartier transitions. actualResidueOmegaCoordinates_transition and actualResidueInverseCoordinates_transition retain original tensor grouping and reversed Cartier ideal transition. actualHorizontalResidueCoordinates_Cartier fixes SAME original Cartier multiplier already proved for residueJ,with no frame scalar premise.
+
+Both6 ordinary recursive importing reports standard-only;197 exact source pins;3configs separately bound per environment;one new source;silent independent default-limit builds. Receipt: docs/Faltings/Takeover20261028/residue-frame-coefficient-covariance/receipt.json.
+
+Next: source-bound checked donor normal/PN generator normalization and actual E-pullback coordinate transition,TRUE conormal equation-matrix comparison. Exact coefficient/J overlap,global native H0/trace-dual descent,finite norm/product,actual Archimedean same-map pairing,intrinsic metric and final original arithmetic-surface FRR remain OPEN.

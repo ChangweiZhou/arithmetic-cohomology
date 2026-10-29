@@ -1,0 +1,36 @@
+'ArithCoh.Faltings.RiemannRochConstruction.actualResidueOmegaCoordinates_transition' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueCoordinates_transition' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Faltings.RiemannRochConstruction.actualResidueInverseCoordinates_transition' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueCoordinates_Cartier' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueJacobian_Cartier' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueH0Image_local_traceDual' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueCoordinates_transition {K : Type} [Field K]
+  [NumberField K] (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K)
+  (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f)
+  (i j : ArithCoh.Faltings.RiemannRochConstruction.actualResidueFrameIndex C) (W : C.X.Opens)
+  (hi : W ≤ ArithCoh.Faltings.RiemannRochConstruction.actualResidueFrameOpen C E i)
+  (hj : W ≤ ArithCoh.Faltings.RiemannRochConstruction.actualResidueFrameOpen C E j)
+  (s : ↑((ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueLine C E).presheaf.obj (Opposite.op W))) :
+  ((ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueCoordinates C E i).e W hi) s =
+    ArithCoh.RelativeCanonical.lineTransition
+            (ArithCoh.Faltings.RiemannRochConstruction.actualResidueNormalCoordinates C E i)
+            (ArithCoh.Faltings.RiemannRochConstruction.actualResidueNormalCoordinates C E j) W hi hj *
+          ArithCoh.RelativeCanonical.lineTransition
+            (ArithCoh.Faltings.RiemannRochConstruction.actualResidueAmbientCoordinates C E i)
+            (ArithCoh.Faltings.RiemannRochConstruction.actualResidueAmbientCoordinates C E j) W hi hj *
+        ArithCoh.RelativeCanonical.lineTransition
+          (ArithCoh.Faltings.RiemannRochConstruction.actualResidueInverseCoordinates C E i)
+          (ArithCoh.Faltings.RiemannRochConstruction.actualResidueInverseCoordinates C E j) W hi hj *
+      ((ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueCoordinates C E j).e W hj) s
