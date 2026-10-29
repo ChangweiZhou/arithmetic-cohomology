@@ -310,3 +310,12 @@ actualHorizontalResidueH0Image_local_traceDual proves C-span of LITERAL ORIGINAL
 Both8 ordinary recursive importing reports standard-only;195 exact project-source pins;3configs separately bound per environment;one new source;silent independent default-limit builds. Receipt: docs/Faltings/Takeover20261028/residue-global-image-trace-dual/receipt.json.
 
 Next is exact covariance across original normal,PN and Cartier charts and global lattice descent, then minimal finite determinant norm/product. Actual Archimedean same-map trace/residue,intrinsic metric covariance and coherent original arithmetic-surface FRR remain OPEN. A local image equality is not global derived duality or an intrinsic metric isometry.
+
+
+## EXACT original PN and Cartier Jacobian cocycles — 2026-10-29
+
+actualHorizontalResidueJacobian_PN proves SAME residueJ has EXACT original PN canonical-line cocycle, preserving SAME Cartier generator and eliminating independently chosen ambient lifts by original ideal preservation. actualResidueCartierEquation_transition and actualHorizontalResidueJacobian_Cartier fix the EXACT original ideal-frame multiplier; Leibniz's t·du term vanishes on actual E. No assumed frame scalar,hJ or duality/metric interface.
+
+Both6 ordinary recursive importing reports standard-only;196 exact source pins;3configs separately bound per environment;one new source;silent independent default-limit builds. Receipt: docs/Faltings/Takeover20261028/residue-chart-jacobian-covariance/receipt.json.
+
+Next: normal-equation determinant = TRUE conormal frame transition, matching original coefficient cocycles and actual E-pullback transition. Then coefficient/J exact chart covariance,global native H0/trace-dual descent and minimal norm/product. Actual Archimedean same-map comparison,intrinsic metric covariance and original final arithmetic-surface FRR remain OPEN.
