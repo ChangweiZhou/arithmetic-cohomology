@@ -674,3 +674,12 @@ actualHorizontalResidueCoordinates_symm_one_tensor and actualHorizontalResidueRe
 227exact source/config pins;independent selected producer/importing audits in exact-current source fixture and publication;both4standard-only ordinary reports including0LITERAL original-type certificates. New source default limits;historical input scoped options retained explicitly. Receipt:docs/Faltings/Takeover20261028/residue-point-tensor-raw/receipt.json.
 
 Next:Compose literal native E-restriction with point adjunction and actual tensor arrow;then SAME global-e J formula and actual Cartier inverse pairing.
+
+
+## Native sequential point section attached to exact omegaAdj/Cartier metric factors —2026-10-29
+
+actualHorizontalResiduePointTensorIso_sequential_section and _native_raw eliminate the sequential E-then-point attachment premise. Both sides are actual original sheaf sections and canonical adjunction/composition arrows. The literal native raw section now reaches the EXACT two factors needed for SAME-global-e J*e(raw beta)=dt and ξ(t)=1 metric calculation.
+
+228exact source/config pins;independent selected producer/importing audits in exact-current source fixture and publication;both4standard-only ordinary reports including0LITERAL original-type certificates. New source default limits;historical input scoped options retained explicitly. Receipt:docs/Faltings/Takeover20261028/residue-point-tensor-sequential/receipt.json.
+
+Next:Compute genuine residue point tensor norm with SAME e and actual Cartier dual metric,including OTHER-support Green product;compare native complex determinant.
