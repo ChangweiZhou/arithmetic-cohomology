@@ -283,3 +283,12 @@ Next: combine exact signed/unit Jacobian normalization with SAME geometric resid
 Both4 ordinary recursive reports standard-only;192 exact source pins;3configs separately bound per environment; one new source; both selected producer builds silent/default limits. Receipt: docs/Faltings/Takeover20261028/residue-geometric-trace-dual/receipt.json.
 
 Next is literal residueH0 image localization and descent across genuine charts, then minimal finite determinant norm/product. Actual Archimedean trace/residue comparison,intrinsic metric covariance and coherent original arithmetic-surface FRR remain OPEN. This local finite trace-dual equality does not prove integral derived duality or a metric isometry.
+
+
+## Literal LOCAL residue sections span ORIGINAL trace dual — 2026-10-29
+
+`actualHorizontalLocalResidue_span_traceDual` identifies the C-span of the LITERAL original LOCAL residue-line section coefficient/J image with localized ORIGINAL finite-order trace dual. The actual frame coordinate equivalence produces coefficient1, the exact whole-map normalization identifies every actual coefficient, and the checked geometric reciprocal-J theorem gives the same trace-dual lattice. All geometry/J/fibre data are produced; no frame scalar,duality,hF,hJ or C-finiteness premise.
+
+Both5 ordinary recursive reports standard-only;193 exact source pins;3configs separately bound per environment; one new source; both selected producer builds silent/default limits. Receipt: docs/Faltings/Takeover20261028/residue-local-sections-trace-dual/receipt.json.
+
+Next is literal residueH0 image localization and descent across genuine charts, then minimal finite determinant norm/product. Actual Archimedean trace/residue comparison,intrinsic metric covariance and coherent original arithmetic-surface FRR remain OPEN. This local finite trace-dual equality does not prove integral derived duality or a metric isometry.
