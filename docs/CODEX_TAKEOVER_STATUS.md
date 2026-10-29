@@ -409,3 +409,12 @@ actualHorizontalGlobalJacobianResidue_independent proves SAME original global re
 Both4 ordinary recursive importing reports standard-only;207 exact source pins;all206 unchanged dependencies match tracked HEAD;3configs separately bound;independent default-limit compiler outputs silent (wrapper queues separately recorded). Receipt: docs/Faltings/Takeover20261028/residue-global-map-independence/receipt.json.
 
 Next: descend checked local C-span comparisons to SAME global original H0 image=ORIGINAL trace-dual lattice. Minimal finite norm/product,actual Archimedean same-map comparison,intrinsic metric covariance and final original arithmetic-surface FRR remain OPEN.
+
+
+## Actual original residue denominators generate the unit ideal — 2026-10-29
+
+actualResiduePrincipalChart_exists constructs a genuine original principal residue chart around EVERY horizontal Epoint. actualResiduePrincipalChart_cover and actualResiduePrincipalChart_denominators_span prove these SAME original global-coordinate denominators cover E and generate its unit ideal. No cover or localization interface assumed;this is the exact cover certificate for trace-dual lattice descent.
+
+Both4 ordinary recursive importing reports standard-only;208 exact source pins;all207 unchanged dependencies match tracked HEAD;3configs separately bound;independent default-limit compiler outputs silent (wrapper queues separately recorded). Receipt: docs/Faltings/Takeover20261028/residue-principal-cover/receipt.json.
+
+Next: clear denominators in the checked local C-span trace-dual equalities and descend the SAME original H0 lattice. Minimal finite norm/product,actual Archimedean comparison,intrinsic metric and final original arithmetic-surface FRR remain OPEN.
