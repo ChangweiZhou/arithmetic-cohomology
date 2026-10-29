@@ -2,38 +2,55 @@
 
 Reference: `docs/references/deligne_determinant_cohomology_en.tex`.
 
-Scope:
-- The algebraic parts D1–D6 are done on `codex/mumford-branch`.
-- The analytic parts (§1.2–1.4, §5, §10, §11) belong to the separate "Jorgenson" agent and are
-  not done here.
-
-Status values:
-- **general**: proved over a general base `S`;
-- **Weierstrass**: proved only on the Weierstrass chart model, as a seed and regression test;
-- **open**: not yet done.
-
 ## Deligne paper formalization — ACTIVE (full paper)
 
-The full numbered-paper ledger is `DELIGNE_NUMBERED_PAPER_LEDGER.md`.
-Sections9.7–9.9 are the next algebraic step, not the full scope limit.
-Analytic sections remain active on the root Jorgenson lane.
+The authoritative current obligations are in `DELIGNE_NUMBERED_PAPER_LEDGER.md`.
+The earlier claim that “the algebraic parts D1–D6 are done” was incorrect:
+it conflated checked algebra and supplied-model constructions with the actual
+geometric canonical maps. The full paper remains an active deliverable.
+This branch owns its algebraic statements and required arithmetic-surface glue;
+the Jorgenson lane owns the analytic comparisons. Preserve the paper's smoothness,
+properness and base hypotheses statement by statement. No bad-reduction extension
+is inferred from a smooth-family theorem.
 
-## Current state and next steps (2026-10-28, reconciled)
+## Current endpoint and critical path (2026-10-29)
 
-**Done on this branch (all receipted).**
-- D1–D4: determinants, `V(Vect)`, norms, `⟨𝒪(D), M⟩`, (7.2.1)/(7.3.1), the cube, Serre duality,
-  and (7.5.1) for general two-chart curves (see the table below).
-- D3c/D3d: biadditivity of `⟨,⟩` for chart-trivial bundles on curves finite over `ℙ¹_R`, and the
-  canonical `canonBiadd`.
-- D3d-4a/4b (partial): sign bookkeeping for the normalized steps.
-  - (7.5.1) carries the sign `(−1)^{(a+b)·deg D}`; it is `+1` on the Weierstrass and `ℙ¹` instances.
-  - The normalized (7.2.1) is model-independent (`pairDetDivisorN_remodel`).
-- F1a (partial): `Deligne/FieldChart.lean`, the overlap coordinates `chartMap` and their
-  bijectivity from `A₀₁ = A[1/x]`. This is the first step of "curves over a field".
+**Original Theorem 9.9(i)–(iii) remains open.** For proper smooth curves with
+geometrically connected fibres, its general isomorphism (9.9.1) is
+`(det Rf_* v)^12 ≅ ⟨ω,ω⟩^(rk v) ⊗ ⟨det v,det v ⊗ ω⁻¹⟩^6 ⊗ Ic²(v)^(-12)`.
+The required result is a canonical map on the actual carriers, with the stated
+coherences and base change, followed by its same-map metric comparison.
 
-**Open, deprioritized** (bookkeeping, recorded in the sign table): the GDiv rows, `mPairMul`,
-`twoChart_detDivisor`, the comparison of `biaddOfSection` with `canonBiadd`, and the normalized
-cube `pairDetAdd`. The normalized cube is needed only if Theorem 9.9 uses `pairDetAdd` directly.
+The immediate producer is the actual finite-Cartier determinant norm comparison
+and global descent needed by §6 and the geometric tensor/cube construction
+(7.4.1). Commit `caf8335d8` produces the same local/generic section multiplication
+square, algebra-linear frame transport and rank compatibility. It does not yet
+prove the whole determinant norm comparison or global descent.
+
+The shortest remaining algebraic chain is:
+1. Finish that actual determinant norm comparison and global descent.
+2. Consume it in the actual pairing unit/tensor maps and coherent cube (7.4.1).
+3. Construct `Ic²` and its canonical addition/trivialization/coherence by
+   (9.7.2), (9.7.4)–(9.7.9), then the determinant factorization (9.8.1).
+4. Assemble all parts of Theorem 9.9 using the independent prerequisites below.
+
+Independent prerequisites remain: the determinant identification with the actual
+perfect derived `RΓ` model, the normalized geometric Serre map of §7.5, and
+Mumford's canonical twelfth-root isomorphism. The primary text explicitly invokes
+Mumford at §9.8; §9.7–9.9 cannot prove that input without circularity. Existing
+all-`q ≥ 2` vanishing and full Čech comparisons are checked donors, not a reason
+to re-prove vanishing or to identify `H⁰/H¹` with the integral perfect complex
+without its determinant comparison. Root owns the remaining analytic §§10–11
+same-map metric comparisons.
+
+The historical tables below are a donor catalog, not endpoint completion claims.
+“General” in those tables describes the explicit algebraic/model hypotheses of
+the listed declarations. It does not certify an arbitrary-ring virtual category,
+a geometric pairing for arbitrary bundles, descent from supplied charts, or an
+actual original-surface theorem. The constant-rank category and supplied `pairDet`
+interfaces must retain their restrictions; geometric tensor/unit and cover/base-
+change descent are open until the actual producers are attached. Seed Weierstrass
+and projective-line results remain regression examples.
 
 **Codex F1b continuation (2026-10-28), checked and published.**
 `Deligne/FieldCover.lean` constructs `P1Cover.ofField` from finite torsion-free
@@ -53,9 +70,10 @@ covers later audited milestones on the assigned branches in this repository.
    divisor steps, determinant/norm transitivity and checked line naturality.
 2. Construct Ic² by (9.7.2), its canonical addition/trivialization/coherence,
    and the actual factorization (9.8.1).
-3. Construct all parts of Theorem9.9 and required Mumford/theta-characteristic
-   maps on the original arithmetic-surface carriers, with actual same-map
-   functoriality/base change and the §10–11 consumer.
+3. Construct the independent Mumford twelfth-root prerequisite and normalized
+   Serre comparison, then all parts of Theorem9.9 on the matching original
+   smooth-family carriers, with actual functoriality/base change and the
+   §10–11 same-map consumer.
 
 F1b remains checked. The old F1c/P1Cover expansion is an optional route,
 not an intrinsic dependency of §9.9: the primary text supplies §9.7's
@@ -68,21 +86,22 @@ Elementwise statements hit a non-terminating instance-diamond check. Keep `CBun.
 
 ## Generality summary (updated 2026-10-28, D3d-4b)
 
-This table separates what is proved **in general** from what is proved **only for specific
-curves**. Instances (`ℙ¹`, Weierstrass) serve as regression tests, not as the deliverable.
+Historical donor classification follows. Each entry is conditional on the listed
+model/algebra hypotheses; the current endpoint obligations above take precedence.
+Instances (`ℙ¹`, Weierstrass) serve as regression tests, not as the deliverable.
 
 | § | Statement | Proved in general | Only in instances | Open |
 |---|---|---|---|---|
 | 1.1 | `det` of finite projective modules and two-term perfect complexes; `detQ`; independence of the model; base change; universal models | **general** (any commutative ring, constant ranks; disconnected bases via `BaseSplitting`) | — | — |
 | 1.1 | geometric input (flat Čech terms, finitely generated `Rf_*`) | projective flat curves over noetherian `R` with a two-open trivializing cover (`CurveCoherence`) | — | ≥ 3 opens; non-projective proper curves |
-| 4 | Picard categories, `det` as a determinant functor, `V(Vect)` | **general** | — | — |
+| 4 | Picard categories, `det` as a determinant functor, `V(Vect)` | checked constant-rank algebraic category; see explicit declaration hypotheses | — | actual geometric virtual-functor attachment/coherence; no arbitrary-ring category completion inferred |
 | 6 | `N_{A/R}`; `⟨𝒪(D), M⟩ = N_{D/S}(M|_D)` for `D` finite locally free; additivity; base change; **`⟨L, M⟩` for arbitrary line bundles** as `det Rf_*((L−𝒪)(M−𝒪))`, with symmetry | **general** (D3; D3b-1 `pairDet`, `pairDetComm`, for two-chart curves with chart-trivial bundles) | Weil reciprocity, symbols, symmetry sign: `ℙ¹_S` only | symbols / Weil reciprocity on general curves; bundles not trivial on the charts |
 | 7.1–7.4 | (7.1.1); `det` of short exact sequences of complexes; (7.2.1) for `𝒪(D)` on arbitrary perfect models; (7.2.1)/(7.3.1) in determinant form, `⟨𝒪(D), M⟩ ≅ N_D(M)` for arbitrary `M`; the cube (7.4.1) when a factor is `𝒪(E)`, i.e. biadditivity in each slot; `⟨M, 𝒪(D − E)⟩ ≅ N_D(M) N_E(M)^{-1}`; `D = D₀ + D₁` meeting both charts | **general** for two-chart curves (`ner`, `detSES`, `divisorDetOfModels`; D3b-1 `pairDetDivisor`, `pairDetAdd`, `pairDetAddLeft`, `pairDetDiff`, `pairDetTwoCharts`) | — ; **general divisors** meeting both charts (D3b-2 `GDiv`, `GDiv.step`, `pairDetGDiv`, `pairDetAddGen`); **general biadditivity** `⟨a⊗b, c⟩ ≅ ⟨a,c⟩⊗⟨b,c⟩` for all `a`, `b` and every `c` with a presentation `𝒪(D − E)` (`pairDetBiadd`) | **biadditivity of `⟨,⟩` for all chart-trivial line bundles** on curves finite and locally free over `ℙ¹_R`, connected base (`P1Cover.biadd`, D3c-2) — **constructed from a presentation; the restriction isomorphisms are the frame-independent norm cubes (D3d-1); comparison of two moving sections of one bundle by a character of `A₀₁ˣ` (D3d-2c, `reciprocity`, `chi_mul`); **canonical** biadditivity `canonBiadd`, independent of the presentation (D3d-3, `presBiadd_indep`); D3c-2's `biaddOfSection` is superseded and not compared with it**, via the moving lemma (D3c-1/D3c-2: Serre vanishing, the uniform section `s|_E = 1`, flatness of `Γ(D, ·)` after any base change); still open: curves not finite over `ℙ¹_R` in this form, bundles not trivial on the charts, disconnected bases (D4e-2) |
 | 7.1–7.4 (models) | dependence of the divisor step `λ(B) ≃ λ(B') ⊗ det V` on the model of `B'` | **general** (D3d-2a): it changes by `(−1)^{lv}` when the window grows by `l` (`stepW_extend`); the normalized step `stepN = (−1)^{nv} step` is model-independent (`stepN_eq_stepW`) | — | D3c-2's isomorphisms use the un-normalized `step`; their sign behaviour is settled in D3d-3 |
 | 7.5 (Serre duality) | Serre duality `C(ω ⊗ L^{-1}) ≃ C(L)^∨[−1]` and `det RΓ(ω ⊗ L^{-1}) ≅ det RΓ(L)` | **general** for two-chart data satisfying the lattice conditions (`isSerreDuality_of_lattice`), with the window models (`fp_finite_of_box`, `fp_hext`); **every** vector bundle on `ℙ¹_R` trivial on the two charts, split or not (`p1Bundle_isSerreDuality`, `p1BundleData`); transfer along chart isomorphisms (`SerreData.transfer`) | Weierstrass `𝒪`, `π^*𝒪(±m)` (via transfer from `ℙ¹`) | lattice conditions for general curves finite over `ℙ¹` (local trace duality); bundles not trivial on the charts |
 | 7.5.1 | `(det Rf_*(L − 𝒪))^{⊗2} ≅ ⟨L, L ⊗ ω^{-1}⟩` | **general** for any two-chart curve with Serre duality data and `L = 𝒪(D)`, `D` a relative effective divisor principal in a chart (`var2OfSerreData`, D4e-1); for two-chart curves finite and locally free over `ℙ¹_R` with `π_*𝒪`, `π_*L` trivial on the charts, connected base, Serre duality supplied by transfer (`var2OfP1Transfer`) | regression: `𝒪(d·[0])` on `ℙ¹_R` (`p1Var2`), `𝒪(3m·O)` on the Weierstrass family (`wVar2`, `wVar2General`) | `L` not of the form `𝒪(D)` with `D` principal in a chart; disconnected bases (D4e-2) |
 | 7.6 | `M(L ⊗ N) ≅ M(L) ⊗ M(N) ⊗ ⟨L, N⟩`, `M(L^{-1} ⊗ ω) ≅ M(L)`, and compatibility | determinant side, **general** (any `L`, `N`): `mDetMul` (with `⟨L,N⟩⊗⟨N,L⟩`), `mDetDual` (D4f-1); pairing side of (7.6.1) for `L = 𝒪(D)`, `N = 𝒪(E)`: `mPairMul` | — | pairing side of (7.6.2); commutativity of (7.5.1) with the two structures |
-| 9 | `I c²`, Mumford, Theorem 9.9 | — | Weierstrass (UniversalWeierstrass) | general |
+| 9 | `I c²`, independent Mumford prerequisite, Theorem 9.9 | — | Weierstrass (UniversalWeierstrass) | actual authorized smooth-family canonical maps; all parts of Theorem9.9 |
 | 2.1–2.2 | Problems | — | — | open |
 
 | Paper | Target | Lean declarations (seed or general) | Status |
@@ -96,12 +115,12 @@ curves**. Instances (`ℙ¹`, Weierstrass) serve as regression tests, not as the
 | §4.1 | commutative Picard categories; graded lines with the Koszul rule; `ε((a,L)) = (-1)^a` | `Deligne/GradedLine.lean` (`IsPicard`, `GrLine`, `GrLine.isPicard`, `GrLine.epsilon`; a `SymmetricCategory` instance) | **general** (D2; locally constant degrees `LocDeg R` since D2b, signs `sgn` in `Deligne/LocSign.lean`) |
 | §4.3, 4.9, 4.12 | `det` as a determinant functor: (a) additivity, naturally in isomorphisms; (b)/(c) zero objects; (d) associativity; (4.3.1) Koszul compatibility; `det(-1) = ε` | `Deligne/DetFunctor.lean` (`detGr`, `detGrMap`, `sigma`, `sigma_natural`, `sigma_left`, `sigma_right`, `sigma_assoc`, `sigma_comm`, `detGrMap_neg`) | **general** (D2) |
 | §4.8 | Lemma 4.8 (`3 × 3` diagrams) | `Deligne/Lemma48.lean` (`lemma_4_8`) | **general** (D2) |
-| §4.2–4.6 | the universal Picard category `V(Vect)` with its determinant functor; the factorization `det : V(Vect) ⥤ GrLine` | `Deligne/DetData.lean` (`DetData`, `detData`); `Deligne/VirtualObjects.lean` (`VObj`, `isPicardV`, `genData`, `lift`, `lift_unique`, `detV`) | **general** (D2b; categorical description 4.3; the topological description 4.2 is not formalized) |
+| §4.2–4.6 | constant-rank algebraic virtual category and its determinant functor | `Deligne/DetData.lean` (`DetData`, `detData`); `Deligne/VirtualObjects.lean` (`VObj`, `isPicardV`, `genData`, `lift`, `lift_unique`, `detV`) | conditional on these category objects and explicit constant-rank hypotheses; no arbitrary-ring or actual geometric attachment completion; topological description4.2 remains unformalized |
 | §6 | the norm `N_{A/R}` of finite locally free algebras; relative effective divisors finite over `S` and `⟨𝒪(D), M⟩ = N_{D/S}(M)`; additivity in `D` and in `M`; base change; on `ℙ¹_S`: `N = Res`, Weil reciprocity, relation (6.1.2), symmetry sign `(−1)^{deg L}` | `Deligne/Norm.lean` (`Nm`, `normOf_smul`, `normTensor_indep`, `Nm_baseChange`); `Deligne/RelDivisor.lean` (`EffDiv`, `nm_add`, `pairingOf_smul`, `pairingAdd_indep`); `Deligne/ProjectiveLine.lean` (`nm_ofMonic_eq_resultant`, `weil_reciprocity`, `effTrans_symbol`, `symmetry_sign`); Weierstrass: `Deligne.lean`, `DeligneSymbols.lean`, `WeilReciprocity.lean`, `DivisorNorm.lean`, `EffectiveSymbols.lean` | **general** algebra (D3, any base) and `ℙ¹_S`; symbols and Weil reciprocity on general curves, chart gluing and `⟨L, M⟩` for arbitrary `L`: **open** |
 | §7 | (7.1.1) norms of virtual bundles with transitivity `det_R = Nm ∘ det_A`; `det` of short exact sequences of two-term complexes (with base change); (7.1.4)/(7.2.1) for `𝒪(D)` on perfect complexes | `Deligne/NormVirtual.lean` (`detEnd_restrictScalars`, `ner`, `ner_apply`, `ner_indep`); `Deligne/ComplexSES.lean` (`detSES`, `detSES_baseChange`, `detDivisor`); Weierstrass VAR2: `Infrastructure/Var2Step.lean`, `Var2Uniform.lean`, `DRRUniform.lean` | **general** algebra (D4a); geometric realization (Čech sequences of `M(−D) → M → M|_D`), (7.2.1) for arbitrary virtual bundles, Serre duality for curves in two-chart form (D4b-2); VAR2 (7.5.1) as a line assembly, **general** (D4c-1, `Deligne/Var2Lines.lean`, `var2Lines`); (7.5.1) on `ℙ¹_R` for `L = 𝒪(d·[0])`, **done** (D4c-1, `Deligne/P1Var2.lean`, `p1DivisorDet`, `p1Var2`); UniversalWeierstrass models of `𝒪(±n·O)` and their `λ` identified with Deligne's `det RΓ` (D4c-2, `Deligne/WeierstrassTwist.lean`, `lamEquiv`, `lamModelIso`, `lam0Equiv`); Serre duality for `π^*𝒪(±m)` on the Weierstrass family via the trace to the `y`-line (D4c-3, `Deligne/WeierstrassTrace.lean`, `wTwistData`, `wTwistSerreDet`); model-generic (7.2.1) (D4c-4, `Deligne/DivisorModel.lean`, `divisorDetOfModels`); (7.5.1) for the Weierstrass family and `L = 𝒪(3m·O)`, **done** (D4c-4, `Deligne/WeierstrassVar2.lean`, `wVar2`); general `L` and (7.6): **open** |
 | §9 | `I_{X/S}c²`; Mumford `(det Rf_*𝒪)^{12} ≅ ⟨ω, ω⟩`; Theorem 9.9 | `C2.lean` (localized `c₂`), `Lambda.lean`/`Closing.lean` (Mumford, Weierstrass), `DRRIso.lean` … | Weierstrass |
 | Problems 2.1–2.2 | additivity, exact sequences, semisimplification | — | open |
-| §8 | higher relative dimension | — | optional, open |
+| §8 | statements applicable to the authorized arithmetic-surface setting | see numbered ledger | open where required by the paper; no independent higher-dimensional expansion |
 
 ## Interface for the analytic side (Jorgenson session)
 
