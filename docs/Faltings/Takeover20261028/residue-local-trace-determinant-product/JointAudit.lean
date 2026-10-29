@@ -1,0 +1,6 @@
+import FaltingsRRActualResidueTraceProduct
+#print axioms ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueH0Image_traceProduct
+#print axioms ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueH0Image_traceDeterminant
+#print axioms ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueH0Image_arithmetic_traceDual
+#print axioms ArithCoh.DRR.exists_one_eq_sum_det_mul_det
+#check ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueH0Image_traceProduct

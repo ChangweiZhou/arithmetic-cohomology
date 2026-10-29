@@ -1,0 +1,37 @@
+'ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueH0Image_traceProduct' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueH0Image_traceDeterminant' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueH0Image_arithmetic_traceDual' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.DRR.exists_one_eq_sum_det_mul_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueH0Image_traceProduct {K : Type} [Field K]
+  [NumberField K] (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K)
+  (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f) [AlgebraicGeometry.IsIntegral E.D]
+  (P : Ideal (NumberField.RingOfIntegers K)) [P.IsPrime] (hP : P ≠ ⊥)
+  (k : ArithCoh.Faltings.RiemannRochConstruction.actualResidueFrameIndex C)
+  (V : ↑(ArithCoh.Projective.space (NumberField.RingOfIntegers K) C.dimension).affineOpens)
+  (hV :
+    (TopologicalSpace.Opens.map C.embedding.base).obj ↑V ≤
+      ArithCoh.Faltings.RiemannRochConstruction.actualResidueFrameOpen C E k)
+  (hj : ↑V ≤ C.regularImmersion.U k.1)
+  (ha : ↑V ≤ ArithCoh.Projective.standardOpen (NumberField.RingOfIntegers K) C.dimension k.2.1)
+  [Nonempty ↥↑((TopologicalSpace.Opens.map (CategoryTheory.CategoryStruct.comp E.ι C.embedding).base).obj ↑V)]
+  {ι : Type} [Fintype ι] [DecidableEq ι]
+  (r s :
+    Module.Basis ι K
+      (ArithCoh.Faltings.RiemannRochConstruction.primeHorizontalGenericField C.toProjectiveFlatRelativeCurve E)) :
+  (Localization.AtPrime P ∙
+        ArithCoh.SerreLambda.determinantScalar s r.dualBasis
+          ((Algebra.traceForm K
+                (ArithCoh.Faltings.RiemannRochConstruction.primeHorizontalGenericField C.toProjectiveFlatRelativeCurve
+                  E)).toDual
+            ⋯)) *
+      (ArithCoh.DRR.detIdeal r (Submodule.restrictScalars (Localization.AtPrime P) 1) *
+        ArithCoh.DRR.detIdeal s
+          (Submodule.span (Localization.AtPrime P)
+            ↑(ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueH0Image C E k V hV hj ha))) =
+    1

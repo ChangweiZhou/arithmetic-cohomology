@@ -454,3 +454,12 @@ actualHorizontalResidueH0Image_traceDeterminant PRODUCES K-bases spanning over A
 Both4 ordinary recursive importing reports standard-only;212 exact source pins;all211 unchanged dependencies match tracked HEAD;3configs separately bound;independent default-limit compiler outputs silent (wrapper queues separately recorded). Receipt: docs/Faltings/Takeover20261028/residue-trace-gram-determinant/receipt.json.
 
 Next: attach SAME native determinant DB/DW coordinates and c-prime to this actual trace determinant,then minimal finite norm/product. Actual Archimedean same-map residue comparison,intrinsic metric and final original arithmetic-surface FRR remain OPEN.
+
+
+## MINIMAL actual local trace-determinant product equals ONE — 2026-10-29
+
+actualHorizontalResidueH0Image_traceProduct proves span{c-prime} times determinant ideals of SAME actual order and LITERAL residue H0 arithmetic image equals ONE over A_P,in ANY K-reference bases. c-prime is the explicit coordinate determinant of ACTUAL finite trace equivalence. Integral pairing and finite dual reconstruction are produced;no duality/scalar or perfect-pairing premise. This is not yet the global native DB/DW frame-coordinate identity.
+
+Both4 ordinary recursive importing reports standard-only;214 exact source pins;all213 unchanged dependencies match tracked HEAD;3configs separately bound;independent default-limit compiler outputs silent (wrapper queues separately recorded). Receipt: docs/Faltings/Takeover20261028/residue-local-trace-determinant-product/receipt.json.
+
+Next: SAME native unit/residue H0 generic coordinate maps,DB/DW/c-prime attachment and global finite norm/product. Actual Archimedean same-map comparison,intrinsic metric and final original arithmetic-surface FRR remain OPEN.
