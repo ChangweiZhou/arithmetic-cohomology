@@ -715,3 +715,10 @@ Next:actual canonical tensor/SAME-e metric identification then native complex de
 actualCartierInverseDualIso now identifies the actual inverse ideal line with the actual sheaf dual through SAME evaluation on EVERY original open. actualCartierInverseDualIso_generator sends the original inverse unit to EXACT canonical dualFrame,scalar1. No arbitrary isomorphism,isometry or frame scalar.243source/configpins,both7ordinary/all7actual types,9fresh default producer checks per environment;unchanged benign ModuleLocalHomSheaf diagnostics retained. Exact Root-qualified AnthropicModuleFrames source/artifact reused,not recompiled. Receipt:docs/Faltings/Takeover20261028/cartier-inverse-dual/receipt.json.
 
 Next:canonical actual omegaAdj/Cartier point tensor metric then native complex determinant and intrinsic arithmetic-surface RR. Green construction remains CLOSED.
+
+
+## Actual canonical-dual point metric factor —2026-10-29
+
+actualHorizontalCartierInverseDualPointCoordinate_unit derives coordinate1 of the ORIGINAL inverse point vector through SAME canonical sheaf-dual map. actualHorizontalCartierInverseDualPointCore_norm and _unit_norm give the WHOLE vector/actual unit norms for positive dual coefficient H. This still explicitly requires Green pole H instantiation;no full canonical tensor isometry is claimed.252source/configpins,both7ordinary/all7actual types,7fresh default producer checks each. Receipt:docs/Faltings/Takeover20261028/cartier-dual-point-metric/receipt.json.
+
+Next:substitute actual Cartier derivative/Green pole coefficient plus OTHER-support factors,compose SAME-e tensor norm,then native complex determinant and intrinsic arithmetic-surface RR. Green construction stays CLOSED.
