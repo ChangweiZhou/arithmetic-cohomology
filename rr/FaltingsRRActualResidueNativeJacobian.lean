@@ -73,4 +73,32 @@ def actualHorizontalNativeLocalJacobian_residue
   rw [hscalar] at hi
   exact And.intro (And.intro hn hu) hi
 
+
+/-- EXACT original GLOBAL coefficient normalization of the native scalar
+map: original section restriction maps to the SAME native tensor generator.
+This is consumed by identification with the original generic-field map. -/
+def actualHorizontalNativeResidueScalarMap_global (P : Ideal (𝓞 K)) [P.IsPrime]
+    (V : (space (𝓞 K) C.dimension).Opens) (s b : Γ(E.D,⊤))
+    (hpre : (E.ι ≫ C.embedding) ⁻¹ᵁ V = E.D.basicOpen s) := by
+  letI := (E.ι ≫ C.f).sectionsAlgebra ((E.ι ≫ C.embedding) ⁻¹ᵁ V)
+  letI := (E.ι ≫ C.f).sectionsAlgebra (E.D.basicOpen s)
+  have he := actualHorizontalChartBasicSectionsEquiv_global C E V s b hpre
+  have ht := actualHorizontalBasicLocalEquiv_global C E P s b
+  have h : actualHorizontalNativeResidueScalarMap C E P V s hpre
+      (E.D.presheaf.map (homOfLE
+        (le_top : (E.ι ≫ C.embedding) ⁻¹ᵁ V ≤ ⊤)).op b) =
+      algebraMap (Localization.AtPrime P ⊗[𝓞 K] Γ(E.D,⊤))
+        (Localization.Away (Algebra.TensorProduct.includeRight
+          (R := 𝓞 K) (A := Localization.AtPrime P) s))
+          ((1 : Localization.AtPrime P) ⊗ₜ[𝓞 K] b) := by
+    change actualHorizontalBasicLocalEquiv C E P s
+      ((1 : Localization.AtPrime P) ⊗ₜ[𝓞 K]
+        (actualHorizontalChartBasicSectionsEquiv C E V s hpre
+          (E.D.presheaf.map (homOfLE
+            (le_top : (E.ι ≫ C.embedding) ⁻¹ᵁ V ≤ ⊤)).op b))) = _
+    dsimp only [actualHorizontalChartBasicSectionsEquiv]
+    rw [he]
+    exact ht
+  exact h
+
 end ArithCoh.Faltings.RiemannRochConstruction
