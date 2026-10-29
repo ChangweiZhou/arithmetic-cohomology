@@ -1,0 +1,23 @@
+import RequestProject.Jorgenson.Degeneration.SpinCylinderGaussianInterpolation
+import RequestProject.Jorgenson.Degeneration.SpinCylinderRadialGaussianBound
+import RequestProject.Jorgenson.Degeneration.SpinCylinderGaussianLengthFactor
+import RequestProject.Jorgenson.Degeneration.PlumbingGraftedMetric
+
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.nonneg_gaussian_frequency_interpolation
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.summable_half_frequency_inv_rpow
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.halfFrequencyThreeHalvesSum
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.halfFrequencyThreeHalvesSum_nonneg
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialGaussianFrequency_majorant
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.cylinderRadialGaussianCoefficient
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.cylinderHeatKernelSeries_gaussian_interpolated
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.cylinderHeatKernelSeries_radial_gaussian
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.physicalCylinderHeatKernel_radial_gaussian
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.cylinderGaussianWindowBase
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.cylinderGaussianWindowConstant
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.cylinderGaussianWindowBase_nonneg
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.cylinderRadialGaussianCoefficient_length_factor
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.cylinderHeatKernelSeries_uniform_radial_gaussian
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.physicalCylinderHeatKernel_uniform_radial_gaussian
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedMetric_exterior_weight
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedMetric_neck_weight
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedCoreLength_exact

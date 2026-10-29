@@ -1841,3 +1841,12 @@ The positive series operator is now proved equal to the SAME original spin heat 
 `norm K_n(t,r,s) <= exp(t/2) / sqrt(4*pi*t) * exp(-(s-r)^2/(4*t))`.
 
 The bound is uniform in pinching length and actual angular half-mode. This CLOSES the original radial spin Gaussian bound and the operator-identification gate left by 1709948b7. Full-cylinder radial summation is being checked next; intrinsic geometric/moving-collar/derivative bounds, compact plumbing spin attachment and gluing, relative traces/cusp spectral theory, full Fay marking/all-genus family assembly and full paper endpoints remain OPEN.
+
+
+### 2026-10-29: actual full-cylinder radial Gaussian decay
+
+Independent audit `verification/jorgenson-degeneration-cylinder-radial-gaussian-bound-20261029/receipt.json`: 3 fresh modules, 18 ordinary standard-only axiom reports, default limits/no PANIC, all prior pinned source/configs revalidated.
+
+The actual ALL-angular-mode original cylinder kernel now has radial off-diagonal Gaussian decay on every fixed radial window. Gaussian/inverse-square-frequency interpolation produces a summable actual inverse-three-halves half-mode majorant; summation retains `exp(-(r-s)^2/(16*t))`. The coefficient is explicitly `abs(length)^(3/2) * C(window,t)`, with C independent of length. The SAME original metric-weighted physical kernel has exactly the additional normalization `1/(2*pi)`.
+
+This is NOT a full intrinsic hyperbolic-distance estimate or a uniform estimate at moving collar ends. Concrete translated fixed-size cutoffs and position-independent estimates are being proved next, followed by derivative/gluing consumers. Actual compact plumbing spin attachment, parametrix/relative traces, cusps, full Fay marking and full paper endpoints remain OPEN.
