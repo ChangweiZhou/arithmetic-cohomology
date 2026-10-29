@@ -1019,5 +1019,43 @@ no e/cover/transition/nondegeneracy endpoint is supplied. Six source-bound produ
 and twelve fully qualified ordinary axiom/exported-type reports are clean. All **371**
 project import owners and three configuration files match the checked collaborator
 closure. Receipt: `verification/jorgenson-omegaadj-globaliso-integration-20261028/receipt.json`.
-This closes the actual global e geometry gate. The collaborator has returned exclusively
-to Deligne §9/Theorem 9.9 and its required Jorgenson comparisons, as the user requested.
+This closes the actual global e geometry gate. The collaborator has returned to the full Deligne paper formalization, with
+§9/Theorem 9.9 as the next algebraic milestone and all other paper obligations retained.
+Root retains the analytic sections and the required Jorgenson comparisons.
+
+## Bidirectional infrastructure reuse; both final proofs retained (user clarification)
+
+The user explicitly retains BOTH final deliverables: the original arithmetic-surface
+Faltings–Riemann–Roch theorem, and formalization of Deligne's paper with its Jorgenson
+integration. The scope pruning removes extra independent DRR objectives, not either
+of these proofs. Existing checked infrastructure is to be reused BOTH ways between
+the Faltings and Deligne/Mumford lanes. Both agents were instructed to inspect exact
+existing donor theorems before building a dependency, share concrete inventories,
+verify same-object hypotheses and normalized maps, and avoid circular reliance on
+unproved final endpoints. Branches organize proof work; they do not prohibit reuse.
+
+The FULL DELIGNE PAPER formalization remains ACTIVE across both lanes: the companion
+owns its algebraic canonical maps/coherence and root retains the analytic sections and
+Jorgenson integration. Section 9.7→9.8→Theorem 9.9 is only the companion's next step,
+not a reduction of the deliverable. The live monitor's assignment label and both live
+scope descriptions were made explicit to prevent confusing unrelated standalone DRR
+pruning with dropping Deligne's paper.
+
+## Actual cylinder Hilbert separation (2026-10-28; checked)
+
+Nine new cylinder modules construct the actual product-measure L² space and
+isometric spin mode insertions, prove their orthogonality by the literal Hermitian
+integral, and construct radial coefficient functions by angular integration. Fubini
+identifies the genuine bounded mode adjoints with these coefficient functions.
+Countable angular completeness proves coefficient detection in the full cylinder
+space; this gives a surjective separation unitary, identifies every inverse
+component with its actual coefficient integral, and proves norm-convergent Fourier
+reconstruction. The fresh audit rebuilt all nine modules at default Lean limits and checked
+56 fully qualified declarations with ordinary axioms only. The source gate and
+all 30 prior dependency receipts passed with unchanged source/configuration pins.
+Receipt: `verification/jorgenson-degeneration-spin-cylinder-separation-20261028/receipt.json`.
+
+This is the actual Hilbert decomposition required for assembling the spin
+cylinder operator. The full cylinder operator, heat kernels, gluing, cusp theory,
+full Fay marking/asymptotics and all-genus degeneration endpoints remain open.
+The full Deligne paper remains active across the algebraic and analytic lanes.
