@@ -1,0 +1,78 @@
+'ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResiduePointTensorIso' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResiduePointTensorIso_section' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.OriginalTensorPullbackNormalization.originalTensorPullbackIso' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.OriginalTensorPullbackNormalization.originalTensorPullbackIso_unit_tmul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResiduePointTensorIso : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K) →
+        (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f) →
+          [inst_2 : AlgebraicGeometry.IsIntegral E.D] →
+            (σ : K →+* ℂ) →
+              (i : ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueSupportIndex C E σ) →
+                (AlgebraicGeometry.Scheme.Modules.pullback
+                        (ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueDivisorPoint C E σ i)).obj
+                    (ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueRestriction C E) ≅
+                  ArithCoh.RelativeCanonical.sheafTensor
+                    ((AlgebraicGeometry.Scheme.Modules.pullback
+                          (CategoryTheory.CategoryStruct.comp
+                            (ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueDivisorPoint C E σ i)
+                            E.ι)).obj
+                      (ArithCoh.RelativeCanonical.omegaAdj C))
+                    ((AlgebraicGeometry.Scheme.Modules.pullback
+                          (CategoryTheory.CategoryStruct.comp
+                            (ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueDivisorPoint C E σ i)
+                            E.ι)).obj
+                      (ArithCoh.SerreLambda.lineInverse (ArithCoh.RelativeCanonical.immersionIdealSheaf E.ι) ⋯))
+@ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResiduePointTensorIso_section : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K)
+  (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f) [inst_2 : AlgebraicGeometry.IsIntegral E.D] (σ : K →+* ℂ)
+  (i : ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueSupportIndex C E σ)
+  (k : ArithCoh.Faltings.RiemannRochConstruction.actualResidueFrameIndex C),
+  ∀ W ≤ ArithCoh.Faltings.RiemannRochConstruction.actualResidueFrameOpen C E k,
+    ∀ (x : ↑((ArithCoh.RelativeCanonical.omegaAdj C).presheaf.obj (Opposite.op W)))
+      (y :
+        ↑((ArithCoh.SerreLambda.lineInverse (ArithCoh.RelativeCanonical.immersionIdealSheaf E.ι) ⋯).presheaf.obj
+            (Opposite.op W))),
+      let f :=
+        CategoryTheory.CategoryStruct.comp
+          (ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueDivisorPoint C E σ i) E.ι;
+      have η := (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction f).unit;
+      (CategoryTheory.ConcreteCategory.hom
+            (AlgebraicGeometry.Scheme.Modules.Hom.app
+              (ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResiduePointTensorIso C E σ i).hom
+              ((TopologicalSpace.Opens.map f.base).obj W)))
+          ((CategoryTheory.ConcreteCategory.hom
+              (AlgebraicGeometry.Scheme.Modules.Hom.app
+                ((AlgebraicGeometry.Scheme.Modules.pullbackComp
+                        (ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueDivisorPoint C E σ i)
+                        E.ι).inv.app
+                  (ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueLine C E))
+                ((TopologicalSpace.Opens.map f.base).obj W)))
+            ((CategoryTheory.ConcreteCategory.hom
+                (AlgebraicGeometry.Scheme.Modules.Hom.app
+                  (η.app (ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueLine C E)) W))
+              ((ArithCoh.SerreLambda.sheafTensorSection (ArithCoh.RelativeCanonical.omegaAdj C)
+                  (ArithCoh.SerreLambda.lineInverse (ArithCoh.RelativeCanonical.immersionIdealSheaf E.ι) ⋯) W)
+                (x ⊗ₜ[↑(C.X.presheaf.obj (Opposite.op W))] y)))) =
+        (ArithCoh.SerreLambda.sheafTensorSection
+            ((AlgebraicGeometry.Scheme.Modules.pullback f).obj (ArithCoh.RelativeCanonical.omegaAdj C))
+            ((AlgebraicGeometry.Scheme.Modules.pullback f).obj
+              (ArithCoh.SerreLambda.lineInverse (ArithCoh.RelativeCanonical.immersionIdealSheaf E.ι) ⋯))
+            ((TopologicalSpace.Opens.map f.base).obj W))
+          ((CategoryTheory.ConcreteCategory.hom
+                (AlgebraicGeometry.Scheme.Modules.Hom.app (η.app (ArithCoh.RelativeCanonical.omegaAdj C)) W))
+              x ⊗ₜ[↑((AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing }).presheaf.obj
+                (Opposite.op ((TopologicalSpace.Opens.map f.base).obj W)))]
+            (CategoryTheory.ConcreteCategory.hom
+                (AlgebraicGeometry.Scheme.Modules.Hom.app
+                  (η.app (ArithCoh.SerreLambda.lineInverse (ArithCoh.RelativeCanonical.immersionIdealSheaf E.ι) ⋯)) W))
+              y)

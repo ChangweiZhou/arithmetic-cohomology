@@ -656,3 +656,12 @@ Reuses the EXISTING original Green coordinate-limit argument narrowly (Theorem1O
 325exact source/config pins;independent selected producer/importing audits in exact-current source fixture and publication;both6standard-only ordinary reports including0LITERAL original-type certificates. New source default limits;historical input scoped options retained explicitly. Receipt:docs/Faltings/Takeover20261028/green-actual-coordinate-covariance/receipt.json.
 
 Next:Immediately attach actual omegaAdj/e/Cartier residue coefficients to this intrinsic coordinate norm and compare SAME native complex determinant maps.
+
+
+## Actual omegaAdj/Cartier point tensor arrow and section triangle —2026-10-29
+
+actualHorizontalResiduePointTensorIso and _section prove the literal sheaf-level point tensor triangle required by SAME global-e residue metric comparison.222exact retained source/artifact owners from accepted point-section receipt,2fresh existing narrow tensor/pullback donors,1new direct receiver. No new Green construction,metric/scalar premise or changed limit.
+
+225exact source/config pins;independent selected producer/importing audits in exact-current source fixture and publication;both4standard-only ordinary reports including0LITERAL original-type certificates. New source default limits;historical input scoped options retained explicitly. Receipt:docs/Faltings/Takeover20261028/residue-point-tensor/receipt.json.
+
+Next:Consume SAME raw native section as raw omegaAdj tensor actual inverse-Cartier generator,then SAME e and geometric metric/native determinant comparison.
