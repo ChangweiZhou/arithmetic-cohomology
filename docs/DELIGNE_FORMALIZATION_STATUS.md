@@ -184,6 +184,25 @@ Notes.
 - Open: `νS` in `pairDet` form (comparison of `var2OfSerreData`'s norm line
   with `pairDet` through `pairDetDivisor`).
 
+### Chart track RR7: `OmegaData` for `ℙ¹_R`; hypothesis-free 9.9 on `ℙ¹_R` (2026-10-30)
+
+New module `Deligne/RRSelf`. Receipt
+`verification/universal_weierstrass/RECEIPT_2026-10-30_RR7_p1_omega.txt` (3 reports, all
+standard); audit `Verification/DeligneRR7Audit.lean`.
+
+- `selfOmega`: `OmegaData` on `P1Cover.self`, with `Θ = id` and `ω = L_{x⁻²}`. This is the
+  sanity instance: the structure is satisfiable.
+- `rr12P1Line` — **instance only**. Theorem 9.9(iii) on `ℙ¹_R` (connected nontrivial `R`)
+  with no hypotheses, using C's `p1Mumford`.
+- `thetaP1Line` — **instance only**. The theta form on `ℙ¹_R`, with no hypotheses.
+
+Caveat, inherited from C's MT2: `p1Mumford` is built from the standard trivializations and is
+not proved to be Mumford's canonical isomorphism. In `rr12P1Line`, `λ(E)` is an arbitrary
+invertible line; B's bundle `λ(E)` can be supplied.
+
+Next: `OmegaData` for monogenic covers, with `Θ = Tr(·/F')` (Euler's dual-basis lemma). Then
+the Weierstrass family packaged as a `P1Cover` and shown to be an instance.
+
 ### Chart track RR6: `ω` as the trace dual; canonical local trace duality for all `L_t` (2026-10-30)
 
 New module `Deligne/RROmega` (namespace `RR.P1C`). Receipt
@@ -668,6 +687,10 @@ Worker C (MT1, `Deligne/MumfordTheta.lean`, `Deligne/MumfordWeierstrass.lean`):
   to one global sign; `RR.iso_eq_unit_smul`: two `MumfordIso`s differ by a unit of the base.
 - `RR.wMumford W : MumfordIso k (rrLamO (weierstrassData W)) k` (section ↦ `Δ`) and
   `RR.wMumC2 hΔ : MumfordIso k (rrLamO (weierstrassData W)) (c2Line W)`: genus-one instances.
+
+Worker A (RR7, `Deligne/RRSelf.lean`), instance `ℙ¹_R`:
+- `rr12P1Line R t r : ⨂^12 λE ⊗ ⨂^12 ic2 ≃ ⨂^r ⟨ω,ω⟩ ⊗ ⨂^6 ⟨L_t, L_t ω⁻¹⟩`, no hypotheses.
+- `thetaP1Line R : ⨂^4 ((λθ⊗λθ)⊗λ𝒪) ≃ R`, no hypotheses.
 
 Worker A (RR6, `Deligne/RROmega.lean`):
 - `rr12Omega Ω t r μ : ⨂^12 λE ⊗ ⨂^12 ic2 ≃ ⨂^r (C.pr Ω.w Ω.w) ⊗ ⨂^6 (C.pr t (t*Ω.w⁻¹))`.

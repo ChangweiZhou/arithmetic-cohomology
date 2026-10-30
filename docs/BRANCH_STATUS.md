@@ -103,6 +103,14 @@ Receipt `verification/universal_weierstrass/RECEIPT_2026-10-30_MT1_theta_weierst
 Still open: genus 0 on `ℙ¹_R`; `νS` in `pairDet` form; a square-root theta form, which is not
 in Deligne §9.8–9.9 (only twelfth root of `⟨ω,ω⟩` and (7.5.1)).
 
+## Claude chart track RR7, 2026-10-30: `OmegaData` for `ℙ¹_R`; hypothesis-free 9.9 on `ℙ¹_R`
+
+`Deligne/RRSelf`:
+- `selfOmega` (`Θ = id`, `ω = L_{x⁻²}`);
+- `rr12P1Line` and `thetaP1Line`, with C's `p1Mumford`. **Instance only.**
+
+Receipt `verification/universal_weierstrass/RECEIPT_2026-10-30_RR7_p1_omega.txt`.
+
 ## Claude chart track RR6, 2026-10-30: `ω` as the trace dual; canonical trace duality for all `L_t`
 
 `Deligne/RROmega`:
