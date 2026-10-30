@@ -179,4 +179,45 @@ theorem nativeCartier_zero :
     exact ((actualResidueCartierNativeBasis C E k _ hV) ()).property
   rw [nativeAmbientEvaluation C E σ i W hpW V hWV,hz,map_zero]
 
+
+include hpW in
+/-- Produced original curve-open membership for the SAME actual support square. -/
+theorem nativeCurvePoint_range (U : C.X.Opens)
+    (hWU : W ≤ complexFibreι C.toProjectiveFlatRelativeCurve σ ⁻¹ᵁ U) :
+    Set.range (actualHorizontalResidueDivisorPoint C E σ i ≫ E.ι) ⊆ (U : Set C.X) := by
+  rw [nativeSupportSquare C E σ i W hpW]
+  rintro _ ⟨z,rfl⟩
+  exact hWU ((nativeSupportLift C E σ i W hpW).val z).property
+
+/-- Curve-section scalar attachment for the actual Cartier frame unit.
+Immediate consumer:original Green coefficient covariance joins SAME actual
+inverse-point coordinate covariance. No point-square/evaluation premise. -/
+theorem nativeCurveEvaluation (U : C.X.Opens)
+    (hWU : W ≤ complexFibreι C.toProjectiveFlatRelativeCurve σ ⁻¹ᵁ U)
+    (u : Γ(C.X,U)) :
+    nativeEvaluation (complexFibreMap C.toProjectiveFlatRelativeCurve σ) W
+      (nativeSupportLift C E σ i W hpW)
+      ((complexFibre C.toProjectiveFlatRelativeCurve σ).presheaf.map (homOfLE hWU).op
+        ((complexFibreι C.toProjectiveFlatRelativeCurve σ).app U u)) =
+    pointScalar (actualHorizontalResidueDivisorPoint C E σ i ≫ E.ι) U
+      (nativeCurvePoint_range C E σ i W hpW U hWU) u := by
+  let q := nativeSupportLift C E σ i W hpW
+  let pc := q.val ≫ W.ι
+  let pa := actualHorizontalResidueDivisorPoint C E σ i ≫ E.ι
+  have hs : pa = pc ≫ complexFibreι C.toProjectiveFlatRelativeCurve σ := nativeSupportSquare C E σ i W hpW
+  have hp : Set.range pc ⊆ (W : Set (complexFibre C.toProjectiveFlatRelativeCurve σ)) := by
+    rintro _ ⟨z,rfl⟩;exact (q.val z).property
+  have hpc : Set.range pc ⊆ ((complexFibreι C.toProjectiveFlatRelativeCurve σ ⁻¹ᵁ U) : Set (complexFibre C.toProjectiveFlatRelativeCurve σ)) := by
+    rintro _ ⟨z,rfl⟩;exact hWU (q.val z).property
+  have hcomp : Set.range (pc ≫ complexFibreι C.toProjectiveFlatRelativeCurve σ) ⊆ (U : Set C.X) := by
+    rintro _ ⟨z,rfl⟩;exact hWU (q.val z).property
+  have he := pointScalar_congr pa (pc ≫ complexFibreι C.toProjectiveFlatRelativeCurve σ) hs U
+    (nativeCurvePoint_range C E σ i W hpW U hWU) hcomp u
+  have hc := pointScalar_comp (complexFibreι C.toProjectiveFlatRelativeCurve σ) pc U hcomp u
+  have hr := pointScalar_restrict pc W (complexFibreι C.toProjectiveFlatRelativeCurve σ ⁻¹ᵁ U)
+    hWU hp hpc ((complexFibreι C.toProjectiveFlatRelativeCurve σ).app U u)
+  have ho := pointScalar_original (complexFibreMap C.toProjectiveFlatRelativeCurve σ) W q
+    ((complexFibre C.toProjectiveFlatRelativeCurve σ).presheaf.map (homOfLE hWU).op
+      ((complexFibreι C.toProjectiveFlatRelativeCurve σ).app U u))
+  exact ho.symm.trans (hr.trans (hc.symm.trans he.symm))
 end ArithCoh.Faltings.RiemannRochConstruction.NativeGreenScalar
