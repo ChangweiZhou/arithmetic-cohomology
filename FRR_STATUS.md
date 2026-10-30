@@ -1,7 +1,14 @@
-# Faltings–Riemann–Roch status (2026-10-28)
+# Faltings–Riemann–Roch status
 
-NOT yet proved. Endpoint: rr/FaltingsRRActualFinalAssembly03.lean (to be restated in
-line-bundle form, see FRR_PLAN_AFTER_REVIEW.md, decisions).
+**Current (2026-10-30):** the divisor-level Riemann–Roch for the insertion-defined λ-norm
+is proved sorry-free. The statement is `faltingsRiemannRoch`, explained in the section at
+the end of this file. Read FRR_CRITIC_REVIEW.md for what that theorem does and does not
+cover. In particular, Faltings' Theorem 1 (existence and well-definedness of the metric
+on λ) is NOT formalized: χ is defined by an insertion fold along one ordering, starting
+from the free norm ν0.
+
+The historical notes below (2026-10-28) are kept for reference. The old endpoint
+rr/FaltingsRRActualFinalAssembly03.lean is superseded.
 
 Built and verified (no sorry): vertical increment (VerticalQuadraticHead),
 horizontal insertion step (short route: SuffixInsertionAbsolute,
@@ -38,7 +45,10 @@ include_scan.py, AGENT_BRIEF.md) — not in the repo.
 `ArithCoh.Faltings.RiemannRochConstruction.faltingsRiemannRoch` is in rr/FaltingsRRFinalTheorem.lean. It is built, has no sorry, and `#print axioms` gives [propext, Classical.choice, Quot.sound].
 
 Statement: χ(D) = (D·D − κ_ω(D))/2 + χ(0), with κ_ω = `actualRRLineBundleCanonicalPairing`.
-- κ_ω(D) is D·omega_rel plus, on each horizontal prime, the log-ratio of the residue metric on ω to the Green metric on ω.
+- κ_ω(D) is D·omega_rel plus, on each horizontal prime E, the correction δ(E) = Σ_w mult_w Σ_{x∈E(ℂ_w)} [log‖u‖_Green − log‖eOmega u‖_res]. This is the log of the Green metric over the residue metric, transported through eOmega.
+- Scope (see FRR_CRITIC_REVIEW.md, B1): χ is the arithmetic degree of det RΓ(O(D)) with the λ-norm *defined* by insertion along d.support.toList. This is a divisor-level RR, not RR for Faltings' metric.
+  - "For every area density" is NOT a generalization. For A ≠ μ_Ar the insertion norm is not invariant under D ↦ D + div̂ f, because κ_ω(div̂ f) ≠ 0.
+  - The theorem becomes Faltings' RR once Theorem 1 is proved for A = μ_Ar with the residue metric shown to be admissible (roadmap M3–M5).
 - Inputs: the LCI regular arithmetic surface C, smooth and geometrically irreducible generic fibre, frame partitions P, area densities A, a norm ν0 on λ(O), and an auxiliary divisor omega_rel with eOmega : O(omega_rel) ≅ ω.
 - No `hcanonical` and no `hConnected`. Connectedness is derived from hGI by `complexRationalPoint_preconnected`.
 
