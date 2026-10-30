@@ -3,6 +3,23 @@
 Updated 2026-10-29. Assignment: `CODEX_ASSIGNMENT.md`. Root Lean additions are under
 `RequestProject/Jorgenson/Degeneration/`; separately owned checked cross-branch inputs are integrated unchanged.
 
+## Latest checked geometric norm: original L2 norm equals actual bundle norm integral
+
+EVERY original smooth spin coefficient section has a continuous, nonnegative genuine dependent
+bundle squared norm, with its exact original coefficient expression. Each original subordinate
+partition piece is genuinely integrable against SAME original graftedArea: finiteness follows
+from its actual coordinate norm integral, not a possibly undefined Bochner equality. Every piece
+integral equals the original supported chart energy; the actual partition sums to the genuine
+bundle energy. The original global spin L2 completion embedding has squared norm EXACTLY the
+integral of that independently constructed bundle-section point norm against original graftedArea.
+No section/metric/measure/energy/L2 comparison premise is supplied. Four fresh owners/19ordinary
+standard-only reports/all actual types/literal original embedding+native section+point norm+area
+guard PASS at default limits. The short partition-weight continuity argument is reused privately
+from existing LineL2SmoothReconstruction, avoiding its unrelated weak-Weyl reconstruction closure.
+General measurable dependent-bundle Lp equivalence, paper-scaled global spin Laplacian/cylinder
+domain, parameter-compatible families, compact gluing/relative traces/cusps/full paper remain OPEN.
+Receipt: `verification/jorgenson-degeneration-plumbing-spin-integrated-norm-20261030/receipt.json`.
+
 ## Latest checked geometric measure: SAME native area on the actual spin atlas
 
 The original conformal metric is read on the union of original and spin atlases, with old
