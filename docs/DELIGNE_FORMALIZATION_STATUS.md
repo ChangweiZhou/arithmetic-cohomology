@@ -491,7 +491,7 @@ All **general**.
 - `VecBundleAssoc`: `detMul_assoc_ea` (one degree, adapted sections);
   `CxFilt3 dA dB dC dD dE dF` (fields `AB BD AD CF : CxSES …`, `i0 i1 p0 p1 c0 c1`);
   `castCx a0 a1 c0 c1 e0 e1 : detCx D0 D1 (a0 + (c0 + e0)) (a1 + (c1 + e1)) ≃ₗ[R] detCx D0 D1 (a0 + c0 + e0) (a1 + c1 + e1)`;
-  **`detSES_assoc X … φa φc φe : detSES X.BD.h0 X.BD.h1 … (detSES X.AB.h0 X.AB.h1 … (φa ⊗ₜ φc) ⊗ₜ φe) =
+  **`detSES_assocFilt3 X … φa φc φe` (named `detSES_assoc` until F3) `: detSES X.BD.h0 X.BD.h1 … (detSES X.AB.h0 X.AB.h1 … (φa ⊗ₜ φc) ⊗ₜ φe) =
   castCx … (detSES X.AD.h0 X.AD.h1 … (φa ⊗ₜ detSES X.CF.h0 X.CF.h1 … (φc ⊗ₜ φe)))`**;
   **`detSESK_assoc`** (same shape for `detSESK`; signs agree exactly).
 - `VecBundleFilt` (`ArithCoh.Deligne.RR.RRBunModel`): `lamList : List (RRBunModel R) → ModuleCat R`
@@ -591,8 +591,8 @@ All **general** (any (nontrivial) commutative ring, any ranks). Closes item 1 of
 - Elaboration note: `E.lam` (a `def`) and `E.self.lam` (`detCx`) are defeq but not reducibly
   so; mixing them in one `rw` goal times out in `whnf`. The proofs keep the types consistent
   (`toLam`/`ofLam`) and use explicit term-mode instantiation (`congr_congr_lin`).
-- Found, not fixed: `RequestProject.Deligne.StepComp` and B's `VecBundleAssoc` both declare
-  `ArithCoh.Deligne.detSES_assoc`, so the two modules cannot be imported together.
+- Found in F1, fixed in F3: `RequestProject.Deligne.StepComp` and B's `VecBundleAssoc` both
+  declared `ArithCoh.Deligne.detSES_assoc`. B's copy is now `detSES_assocFilt3`.
 
 #### §9 inputs F2 (worker F, 2026-10-30): base change of short exact sequences of bundles
 
@@ -616,6 +616,14 @@ All **general** (nontrivial `R → S`, any ranks). Closes item 2 of B's handoff.
 - Not done: `ic2Add` base change. There is no base change of `ic2`/`detLine`/`pairLine` yet;
   it would need base change of `Hom` and duals of invertible lines (C's MT6a covers `Hom` with a
   projective source) plus `redAdd`/`detAdd` naturality under it.
+
+#### F3 (worker F, 2026-10-30): name clash fixed
+
+Receipt `RECEIPT_2026-10-30_F3_detSES_assoc_rename.txt`, audit `Verification/DeligneF3Audit.lean`
+(imports `StepComp` and `VecBundleAssoc` together). B's `ArithCoh.Deligne.detSES_assoc`
+(`VecBundleAssoc`, `CxFilt3` form) is renamed **`detSES_assocFilt3`**. Its only consumer is
+`detSESK_assoc` in the same file, and the VB5 audit is updated. `StepComp`'s `detSES_assoc` is
+unchanged. The modules downstream of `VecBundleAssoc` were rebuilt in the receipt.
 
 Open in §9 inputs: `ic2Add` base change; iterated filtrations beyond regrouping the top two
 steps; `π_*` of a rank-`r` bundle on `P1Cover`.

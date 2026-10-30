@@ -1,0 +1,70 @@
+# Receipt (targeted: the listed modules' oleans were deleted and rebuilt; imports are covered by earlier receipts)
+date_utc: 2026-10-30T19:07:44Z
+git_head_before_commit: 2e1c25456334e0dbf2a32903a33eeed26e0a5e12
+lean: Lean (version 4.28.0, x86_64-unknown-linux-gnu, commit 7e01a1bf5c70fc6167d49c345d3bf80596e9a79b, Release)
+lake: Lake version 5.0.0-src+7e01a1b (Lean version 4.28.0)
+mathlib checkout HEAD: 8f9d9cff6bd728b17a24e163c9402775d9e6a365
+
+## sha256 of checked sources
+5cf1e43faaf192860572252a4dda27f838c584e53e266f91f06fdced6b8526a0  RequestProject/Deligne/VecBundleAssoc.lean
+67ee1079b224856956c0f8c3147d039c180cffa9833d4154b70a115e74a8d821  RequestProject/Deligne/VecBundleFilt.lean
+60eaf7863eb8be3ae47f6aadf7f5fa5b0ec6d088cfb4f8248a1a05d5dd16294a  RequestProject/Deligne/VecBundleFilt3.lean
+f6039a50cbb0a8b3284a42648fb6c18c547fe608564b5059620c81923050fcdd  RequestProject/Deligne/VecBundleFilt3Assoc.lean
+8cbab2cb49335d9e91ba2b0c787a3bb6f5c97ac22a6148cef0d6f5152ccf6a0c  RequestProject/Deligne/VecBundleFilt3Regroup.lean
+9a010a647db1d9f475ecdc54ce4b6bb508ba1f53ce7a23c567650235a25f783b  RequestProject/Deligne/VecBundleSESBC.lean
+4b8328faafb2342bf1e8efb934389dae79f4b88bd87e947461d784c62f2c7617  RequestProject/Deligne/VecBundleSESBCLam.lean
+a045b933e7f9701ce0e3a673482eff9e0c4c3154ebf49ffa720a746f32035dae  Verification/DeligneF3Audit.lean
+
+## command 1: lake build RequestProject.Deligne.VecBundleAssoc RequestProject.Deligne.VecBundleFilt RequestProject.Deligne.VecBundleFilt3 RequestProject.Deligne.VecBundleFilt3Assoc RequestProject.Deligne.VecBundleFilt3Regroup RequestProject.Deligne.VecBundleSESBC RequestProject.Deligne.VecBundleSESBCLam
+⚠ [2312/2423] Replayed RequestProject.Deligne.DetExact
+⚠ [2313/2423] Replayed RequestProject.Deligne.DetCompat
+⚠ [2371/2423] Replayed RequestProject.Deligne.LineInvertible
+⚠ [2373/2423] Replayed RequestProject.Deligne.TwoTermComp
+⚠ [2374/2423] Replayed RequestProject.Deligne.TwoTermModel
+⚠ [2375/2423] Replayed RequestProject.Deligne.TwoTermBaseChange
+⚠ [2768/2835] Replayed RequestProject.Deligne.HermitianCompare
+⚠ [2770/2835] Replayed RequestProject.Deligne.Norm
+⚠ [2773/2835] Replayed RequestProject.Deligne.LocSign
+⚠ [2774/2835] Replayed RequestProject.Deligne.GradedLine
+⚠ [2775/2835] Replayed RequestProject.Deligne.DetFunctor
+⚠ [2776/2835] Replayed RequestProject.Deligne.ComplexSES
+⚠ [2777/2835] Replayed RequestProject.Deligne.Lemma48
+⚠ [2791/2835] Replayed RequestProject.Deligne.CohModel
+⚠ [2794/2835] Replayed RequestProject.Deligne.UniversalModel
+⚠ [2795/2835] Replayed RequestProject.Deligne.TwoChart
+⚠ [2796/2835] Replayed RequestProject.Deligne.DualComplex
+⚠ [2797/2835] Replayed RequestProject.Deligne.TwoChartDuality
+⚠ [2833/2835] Replayed RequestProject.Deligne.NormVirtual
+⚠ [8061/8101] Replayed RequestProject.Deligne.ProjectiveLine
+⚠ [8064/8101] Replayed RequestProject.Deligne.LatticeDuality
+⚠ [8073/8101] Replayed RequestProject.Deligne.P1Duality
+⚠ [8076/8101] Replayed RequestProject.Deligne.SerreData
+⚠ [8077/8101] Replayed RequestProject.Deligne.WeierstrassTrace
+⚠ [8078/8101] Replayed RequestProject.Deligne.WeierstrassVar2
+⚠ [8079/8101] Replayed RequestProject.Deligne.P1Bundle
+⚠ [8082/8101] Replayed RequestProject.Deligne.DetPairing
+⚠ [8084/8101] Replayed RequestProject.Deligne.StepCanon
+⚠ [8087/8101] Replayed RequestProject.Deligne.DivisorCanonModels
+⚠ [8094/8101] Replayed RequestProject.Deligne.VecBundleAddBC
+⚠ [8095/8101] Built RequestProject.Deligne.VecBundleAssoc (25s)
+✔ [8096/8101] Built RequestProject.Deligne.VecBundleFilt (21s)
+✔ [8097/8101] Built RequestProject.Deligne.VecBundleFilt3 (14s)
+✔ [8098/8101] Built RequestProject.Deligne.VecBundleFilt3Assoc (25s)
+✔ [8099/8101] Built RequestProject.Deligne.VecBundleSESBC (13s)
+✔ [8100/8101] Built RequestProject.Deligne.VecBundleFilt3Regroup (15s)
+✔ [8101/8101] Built RequestProject.Deligne.VecBundleSESBCLam (14s)
+Build completed successfully (8101 jobs).
+exit_code: 0
+
+## command 2: lake env lean Verification/DeligneF3Audit.lean
+'ArithCoh.Deligne.detSES_assoc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.detSES_assocFilt3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.detSESK_assoc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.RR.RRBunModel.ModelFilt3.assoc_tmul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.RR.RRBunModel.SES.lamAdd_assoc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.RR.RRBunModel.Filt.lam_regroup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.RR.RRBunModel.SES.lamAdd_baseChange_flat' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit_code: 0
+
+## source scan: grep -nwE sorry|admit|axiom|unsafe|implemented_by|native_decide (lines containing #print axioms removed)
+(no matches)

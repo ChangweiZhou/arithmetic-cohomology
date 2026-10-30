@@ -20,6 +20,13 @@ Updated 2026-10-28 for `codex/mumford-branch` (newest entry first; the 2026-10-1
 This page is the branch's current navigation and proof-boundary summary;
 dated reports remain historical evidence.
 
+## Claude worker F F3, 2026-10-30: `detSES_assoc` name clash fixed
+
+B's `detSES_assoc` (`Deligne/VecBundleAssoc`) is renamed `detSES_assocFilt3`, so `StepComp` and
+`VecBundleAssoc` now import together (`Verification/DeligneF3Audit.lean`). Receipt
+`verification/universal_weierstrass/RECEIPT_2026-10-30_F3_detSES_assoc_rename.txt` (7 rebuilt modules,
+7 reports, standard axioms).
+
 ## Claude worker F F2, 2026-10-30: base change of `SES` of bundles and of `lamAdd`
 
 New modules `Deligne/VecBundleSESBC`, `VecBundleSESBCLam` (status doc, "§9 inputs", F2). All **general**.

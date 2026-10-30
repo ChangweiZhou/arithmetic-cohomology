@@ -10,7 +10,7 @@ For a filtration `A ⊂ B ⊂ D` of perfect two-term complexes with `C = B/A`, `
 
 * `detMul_assoc_ea` (one degree, in the exterior algebra): `μ_{AD}(α ⊗ μ_{CF}(γ ⊗ ε)) =
   μ_{BD}(μ_{AB}(α ⊗ γ) ⊗ ε)`, with sections adapted to the filtration;
-* **`detSES_assoc`**: `detSES_{BD}(detSES_{AB}(φ_A ⊗ φ_C) ⊗ φ_E) =
+* **`detSES_assocFilt3`**: `detSES_{BD}(detSES_{AB}(φ_A ⊗ φ_C) ⊗ φ_E) =
   detSES_{AD}(φ_A ⊗ detSES_{CF}(φ_C ⊗ φ_E))` (up to the identification of the degrees
   `(a + c) + e = a + (c + e)`, `castCx`);
 * **`detSESK_assoc`**: the same for the Koszul-corrected `detSESK`. The signs agree exactly:
@@ -161,7 +161,7 @@ lemma detSES_assoc_elt (X : CxFilt3 dA dB dC dD dE dF)
     _ _ _).symm
 
 /-- **Associativity of `detSES`** along a filtration (Deligne 4.3(d)). -/
-theorem detSES_assoc (X : CxFilt3 dA dB dC dD dE dF)
+theorem detSES_assocFilt3 (X : CxFilt3 dA dB dC dD dE dF)
     (hA0 : HasRank (R := R) A0 a0) (hA1 : HasRank (R := R) A1 a1)
     (hC0 : HasRank (R := R) C0 c0) (hC1 : HasRank (R := R) C1 c1)
     (hE0 : HasRank (R := R) E0 e0) (hE1 : HasRank (R := R) E1 e1)
@@ -200,7 +200,7 @@ theorem detSESK_assoc (X : CxFilt3 dA dB dC dD dE dF)
         (φa ⊗ₜ detSESK X.CF hC0 hC1 hE0 hE1 (φc ⊗ₜ φe))) := by
   rw [detSESK_apply, detSESK_apply, detSESK_apply, detSESK_apply, ← smul_tmul', tmul_smul]
   simp only [LinearEquiv.map_smul, smul_smul]
-  rw [detSES_assoc X hA0 hA1 hC0 hC1 hE0 hE1 hB0 hB1 hF0 hF1 φa φc φe, ← pow_add, ← pow_add]
+  rw [detSES_assocFilt3 X hA0 hA1 hC0 hC1 hE0 hE1 hB0 hB1 hF0 hF1 φa φc φe, ← pow_add, ← pow_add]
   congr 2
   ring
 
