@@ -3,6 +3,19 @@
 Updated 2026-10-29. Assignment: `CODEX_ASSIGNMENT.md`. Root Lean additions are under
 `RequestProject/Jorgenson/Degeneration/`; separately owned checked cross-branch inputs are integrated unchanged.
 
+## Latest checked shared input: genuine native Cartier point carrier and metric
+
+Unchanged checked ActualNativeCartierTensorPointMetric integrated. The original E-restriction
+then point carrier is transported by actual moduleSpecGamma(pullbackComp then pullbackCongr).
+The WHOLE original sequential adjunction-unit section triangle is specialized to N=omegaAdj(E).
+EVERY vector/pair has exact inner/norm transport to the SAME true tensor metric and its native
+coefficient/J times OTHERG formula. No metric-isometry or point-evaluation comparison premise.
+All409retained owners/1,357artifacts/configs unchanged; one upstream fresh owner/artifacts reused;
+root independent6ordinary standard-only/all actual types/literal original native carrier/map/whole
+norm guards PASS. Actual hp support instantiation, old native frame-coordinate calibration,
+phase/Gram/arithmetic degree/Haar chi and final arithmetic-surface RR remain OPEN.
+Receipt: `verification/jorgenson-faltings-native-point-metric-integration-20261030/receipt.json`.
+
 ## Latest checked global spin operator: self-adjoint genuine dbar-adjoint composite
 
 The SAME actual spin line/global Hilbert space, with its proved intrinsic bundle norm integral,
