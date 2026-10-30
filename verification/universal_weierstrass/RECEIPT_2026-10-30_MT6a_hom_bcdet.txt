@@ -1,0 +1,78 @@
+# Receipt (targeted: the listed modules' oleans were deleted and rebuilt; imports are covered by earlier receipts)
+date_utc: 2026-10-30T17:51:03Z
+git_head_before_commit: 6f12a4f9ed8c159accc4149b5e377b4c02b9fb86
+lean: Lean (version 4.28.0, x86_64-unknown-linux-gnu, commit 7e01a1bf5c70fc6167d49c345d3bf80596e9a79b, Release)
+lake: Lake version 5.0.0-src+7e01a1b (Lean version 4.28.0)
+mathlib checkout HEAD: 8f9d9cff6bd728b17a24e163c9402775d9e6a365
+
+## sha256 of checked sources
+646e032f228994f5fea720970fe5fd2902bcc2ea34656424f2b505330bc8b275  RequestProject/Deligne/BaseChangeHom.lean
+a2cc9210bbbc164370c5865f4bbef09254e17a1bf3f847a9ebd6e34ee5832295  Verification/DeligneMT6aAudit.lean
+
+## command 1: lake build RequestProject.Deligne.BaseChangeHom
+⚠ [2312/2510] Replayed RequestProject.Deligne.DetExact
+⚠ [2313/2510] Replayed RequestProject.Deligne.DetCompat
+⚠ [2371/2510] Replayed RequestProject.Deligne.LineInvertible
+⚠ [2373/2510] Replayed RequestProject.Deligne.TwoTermComp
+⚠ [2766/2875] Replayed RequestProject.Deligne.HermitianCompare
+⚠ [2767/2875] Replayed RequestProject.Deligne.TwoTermModel
+⚠ [2768/2875] Replayed RequestProject.Deligne.TwoTermBaseChange
+⚠ [2770/2875] Replayed RequestProject.Deligne.Norm
+⚠ [2776/2875] Replayed RequestProject.Deligne.LocSign
+⚠ [2777/2875] Replayed RequestProject.Deligne.GradedLine
+⚠ [2778/2875] Replayed RequestProject.Deligne.DetFunctor
+⚠ [2779/2875] Replayed RequestProject.Deligne.ComplexSES
+⚠ [2786/2875] Replayed RequestProject.Deligne.CohModel
+⚠ [2789/2875] Replayed RequestProject.Deligne.UniversalModel
+⚠ [2790/2875] Replayed RequestProject.Deligne.TwoChart
+⚠ [2791/2875] Replayed RequestProject.Deligne.DualComplex
+⚠ [2792/2875] Replayed RequestProject.Deligne.TwoChartDuality
+⚠ [2828/2875] Replayed RequestProject.Deligne.NormVirtual
+⚠ [8055/8118] Replayed RequestProject.Deligne.ProjectiveLine
+⚠ [8057/8118] Replayed RequestProject.Deligne.LatticeDuality
+⚠ [8063/8118] Replayed RequestProject.Mumford.UniversalWeierstrass.Weight
+⚠ [8064/8118] Replayed RequestProject.Infrastructure.SubBasis
+⚠ [8065/8118] Replayed RequestProject.Mumford.UniversalWeierstrass.TwistN
+⚠ [8067/8118] Replayed RequestProject.Infrastructure.DetLine
+⚠ [8069/8118] Replayed RequestProject.Mumford.UniversalWeierstrass.LambdaVar
+⚠ [8077/8118] Replayed RequestProject.Infrastructure.DetLineBC
+⚠ [8078/8118] Replayed RequestProject.Infrastructure.CotangentDet
+⚠ [8079/8118] Replayed RequestProject.Infrastructure.CotangentLocalization
+⚠ [8080/8118] Replayed RequestProject.Infrastructure.CotangentDetMap
+⚠ [8081/8118] Replayed RequestProject.Infrastructure.DetCompute
+⚠ [8082/8118] Replayed RequestProject.Mumford.UniversalWeierstrass.Omega
+⚠ [8084/8118] Replayed RequestProject.Mumford.UniversalWeierstrass.PairingN
+⚠ [8085/8118] Replayed RequestProject.Mumford.UniversalWeierstrass.Var2
+⚠ [8086/8118] Replayed RequestProject.Mumford.UniversalWeierstrass.C2Weights
+⚠ [8087/8118] Replayed RequestProject.Infrastructure.Fitting
+⚠ [8088/8118] Replayed RequestProject.Infrastructure.SingularLocus
+⚠ [8097/8132] Replayed RequestProject.Mumford.UniversalWeierstrass.Group
+⚠ [8101/8132] Replayed RequestProject.Mumford.UniversalWeierstrass.DivisorIdeals
+⚠ [8109/8132] Replayed RequestProject.Deligne.P1Duality
+⚠ [8112/8132] Replayed RequestProject.Deligne.DetPairing
+⚠ [8114/8132] Replayed RequestProject.Deligne.StepCanon
+⚠ [8115/8132] Replayed RequestProject.Deligne.StepComp
+⚠ [8116/8132] Replayed RequestProject.Deligne.SerreData
+⚠ [8117/8132] Replayed RequestProject.Deligne.P1Bundle
+⚠ [8118/8132] Replayed RequestProject.Deligne.P1Cover
+⚠ [8119/8132] Replayed RequestProject.Deligne.MovingLemma
+⚠ [8120/8132] Replayed RequestProject.Deligne.Canonicity
+⚠ [8121/8132] Replayed RequestProject.Deligne.Reciprocity
+⚠ [8122/8132] Replayed RequestProject.Deligne.CanonicalPairing
+⚠ [8125/8132] Replayed RequestProject.Deligne.WeierstrassTrace
+⚠ [8126/8132] Replayed RequestProject.Deligne.WeierstrassVar2
+✔ [8132/8132] Built RequestProject.Deligne.BaseChangeHom (16s)
+Build completed successfully (8132 jobs).
+exit_code: 0
+
+## command 2: lake env lean Verification/DeligneMT6aAudit.lean
+'ArithCoh.Deligne.BC.isBaseChange_of_retract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.BC.homMap_isBaseChange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.BC.extBCR_isBaseChange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.BC.bcDetL' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.BC.bcDetL_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.BC.bcDetL_isBaseChange' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit_code: 0
+
+## source scan: grep -nwE sorry|admit|axiom|unsafe|implemented_by|native_decide (lines containing #print axioms removed)
+(no matches)

@@ -16,6 +16,22 @@ is inferred from a smooth-family theorem.
 
 
 
+### Worker C MT6a: `Hom` base change for projective sources; `bcDet` is a base change (2026-10-30)
+
+Module `Deligne/BaseChangeHom.lean`. Receipt
+`verification/universal_weierstrass/RECEIPT_2026-10-30_MT6a_hom_bcdet.txt`; audit
+`Verification/DeligneMT6aAudit.lean` (6 reports, standard axioms).
+
+| Declaration | Statement | Status |
+|---|---|---|
+| `BC.isBaseChange_of_retract` | a compatible retract of a base change is a base change | **general**, proved |
+| `BC.homMap_isBaseChange` | `M` finite projective: `S ⊗ Hom(M,N) ≃ Hom_S(M_S, N_S)` via `homMap` (Mathlib has only free `M`) | **general**, proved |
+| `BC.extBCR_isBaseChange` | `⋀ⁿ M → ⋀ⁿ_S(S ⊗ M)` is a base change | **general**, proved |
+| `BC.bcDetL`, `bcDetL_apply`, `bcDetL_isBaseChange` | B's `bcDet` as a linear map; it is a base change `S ⊗ det Cx ≃ det Cx_S` | **general**, proved |
+
+Consequence: every line built from `λ`'s by `⊗`, `⨂ⁿ`, `Hom` has a base change in the
+`IsBaseChange` sense (`tensorMap`, `powMap`, `homMap`), in particular `pairDet` lines.
+
 ### Worker C MT5: base change of lines and of Mumford's isomorphism (2026-10-30)
 
 Worker C owns all base change (coordinator, 2026-10-30). Modules `Deligne/BaseChangeLines.lean`,
@@ -29,7 +45,7 @@ change along `R → S` is a map `α : A →ₗ[R] A'` with Mathlib's `IsBaseChan
 |---|---|---|
 | `tensorMap α β`, `tensorMap_isBaseChange` | `a ⊗ b ↦ α a ⊗ β b`; `S ⊗ (A ⊗ B) ≃ A' ⊗_S B'` | **general**, proved |
 | `powMap α n`, `powMap_tprod`, `powMap_isBaseChange` | `⊗ aᵢ ↦ ⊗ α aᵢ`; `S ⊗ A^{⊗n} ≃ A'^{⊗n}` | **general**, proved |
-| `homMap hα β`, `homMap_apply` | `f ↦ f_S`, `f_S (α a) = β (f a)` | **general**; it is a base change for free finite `A` (Mathlib `linearMapLeftRight`, `dual`); projective case **open** |
+| `homMap hα β`, `homMap_apply` | `f ↦ f_S`, `f_S (α a) = β (f a)` | **general**; a base change for every finite projective `A` (`homMap_isBaseChange`, MT6a) |
 | `Compat α β μ μ'`, `isoBC`, `isoBC_compat`, `compat_unique` | base change of an isomorphism exists and is the unique compatible one | **general**, proved |
 | `compat_smul`, `rigid_bc` | `μ' = c·μ ⇒ μ'_S = c·μ_S`; over `R` with units `±1`, compatible base changes agree up to the same sign | **general**, proved |
 | `mumfordBC hα hγ μ` (`MumfordIso.baseChange`), `MumfordCompat`, `mumfordBC_compat`, `mumfordBC_unique` | base change of `μ : λ(𝒪)^{⊗12} ≃ W` along base changes of `λ(𝒪)` and `W` | **general**, proved |

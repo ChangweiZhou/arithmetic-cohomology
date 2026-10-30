@@ -20,6 +20,12 @@ Updated 2026-10-28 for `codex/mumford-branch` (newest entry first; the 2026-10-1
 This page is the branch's current navigation and proof-boundary summary;
 dated reports remain historical evidence.
 
+## Claude worker C MT6a, 2026-10-30: `Hom` base change for projective sources; `bcDet` is a base change
+
+New module `Deligne/BaseChangeHom`: `homMap_isBaseChange` (finite projective source, via
+`isBaseChange_of_retract`), `extBCR_isBaseChange`, `bcDetL`/`bcDetL_isBaseChange`. **General.**
+Receipt `verification/universal_weierstrass/RECEIPT_2026-10-30_MT6a_hom_bcdet.txt` (6 reports).
+
 ## Claude worker C MT5, 2026-10-30: base change of lines and of `MumfordIso`
 
 New modules `Deligne/BaseChangeLines`, `Deligne/BaseChangeMumford` (`ArithCoh.Deligne.BC`), all
