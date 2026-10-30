@@ -88,6 +88,26 @@ what each item asks and which curve parts the branch proves:
 
 The problems themselves stay open. Documentation only; no new Lean.
 
+## Claude worker H H3b, 2026-10-30: Weil reciprocity on `P1Cover`s; Deligne's symmetry
+
+New modules `Deligne/SymmLocal`, `Deligne/SymmSwap`, `Deligne/SymmDeligne`, `Deligne/SymmP1`
+(status doc, "Worker H H3b"; sign-audit table status column updated).
+
+**General**, every `P1Cover` over a connected base:
+- `localSymbol`, `commΔ_coprime`: Weil reciprocity in determinant form (the local symbol).
+- `prComm_dSymb`: `prComm ⟨σ,τ⟩ = (−1)^{deg σ deg τ} ⟨τ,σ⟩` for disjoint moving sections.
+- `prSymm_isDeligneSymm`: S8a's `prSymm` with true degrees is Deligne's symmetry
+  (`IsDeligneSymm`, unique given one disjoint pair).
+
+**Regressions (`ℙ¹_R`):** `p1_prComm_symbE` (agrees with D3's `weil_reciprocity`),
+`p1_prSymmDeg_O1` (`−1` on `⟨𝒪(1),𝒪(1)⟩`).
+
+**Open:** a disjoint pair of moving sections for every `(w, t)`; restating the "canonical up to
+sign" rows with `prSymmDeg`.
+
+Receipt `verification/universal_weierstrass/RECEIPT_2026-10-30_H3b_deligne_symmetry.txt` (20 reports,
+standard axioms).
+
 ## Claude worker H H3a, 2026-10-30: the degree of `L_u` on `P1Cover`s
 
 New modules `Deligne/Degree`, `Deligne/DegreeHyp` (status doc, "Worker H H3a").

@@ -1,0 +1,80 @@
+# Receipt (targeted: the listed modules' oleans were deleted and rebuilt; imports are covered by earlier receipts)
+date_utc: 2026-10-30T21:01:30Z
+git_head_before_commit: 0cea8f14b196bb29e7675af8a06af0230197803e
+lean: Lean (version 4.28.0, x86_64-unknown-linux-gnu, commit 7e01a1bf5c70fc6167d49c345d3bf80596e9a79b, Release)
+lake: Lake version 5.0.0-src+7e01a1b (Lean version 4.28.0)
+mathlib checkout HEAD: 8f9d9cff6bd728b17a24e163c9402775d9e6a365
+
+## sha256 of checked sources
+eadc0414ab6125534d081c089683d623251580674a23f81399f4ae41125a848a  RequestProject/Deligne/SymmLocal.lean
+5d3284a999b59008139be65a20c260b8f49bb60428da9af5fede00f1f31f8d89  RequestProject/Deligne/SymmSwap.lean
+ecf9c1e269b3e398565ae6dc9d5e7d0e0836ef57b74823af593c98a8cfd87fdc  RequestProject/Deligne/SymmDeligne.lean
+edbee41541d3cd37737431b8180979ea4d1dec68ceeff1221bda9ac201b0dd16  RequestProject/Deligne/SymmP1.lean
+deef43b42b80b7fbbde25c31bbee25b3e315862e9ccac30934276df95a72c14a  Verification/DeligneH3bAudit.lean
+
+## command 1: lake build RequestProject.Deligne.SymmLocal RequestProject.Deligne.SymmSwap RequestProject.Deligne.SymmDeligne RequestProject.Deligne.SymmP1
+⚠ [2312/2326] Replayed RequestProject.Deligne.DetExact
+⚠ [2313/2326] Replayed RequestProject.Deligne.DetCompat
+⚠ [2371/2506] Replayed RequestProject.Deligne.LineInvertible
+⚠ [2373/2506] Replayed RequestProject.Deligne.TwoTermComp
+⚠ [2766/2908] Replayed RequestProject.Deligne.HermitianCompare
+⚠ [2767/2908] Replayed RequestProject.Deligne.TwoTermModel
+⚠ [2768/2908] Replayed RequestProject.Deligne.TwoTermBaseChange
+⚠ [2770/2908] Replayed RequestProject.Deligne.Norm
+⚠ [2774/2908] Replayed RequestProject.Deligne.LocSign
+⚠ [2775/2908] Replayed RequestProject.Deligne.GradedLine
+⚠ [2776/2908] Replayed RequestProject.Deligne.DetFunctor
+⚠ [2777/2908] Replayed RequestProject.Deligne.ComplexSES
+⚠ [2784/2908] Replayed RequestProject.Deligne.CohModel
+⚠ [2787/2908] Replayed RequestProject.Deligne.UniversalModel
+⚠ [2788/2908] Replayed RequestProject.Deligne.TwoChart
+⚠ [2789/2908] Replayed RequestProject.Deligne.DualComplex
+⚠ [2790/2908] Replayed RequestProject.Deligne.TwoChartDuality
+⚠ [2826/2908] Replayed RequestProject.Deligne.NormVirtual
+⚠ [8054/8101] Replayed RequestProject.Deligne.ProjectiveLine
+⚠ [8056/8101] Replayed RequestProject.Deligne.LatticeDuality
+⚠ [8067/8101] Replayed RequestProject.Deligne.P1Duality
+⚠ [8070/8101] Replayed RequestProject.Deligne.DetPairing
+⚠ [8072/8101] Replayed RequestProject.Deligne.StepCanon
+⚠ [8073/8101] Replayed RequestProject.Deligne.StepComp
+⚠ [8074/8101] Replayed RequestProject.Deligne.SerreData
+⚠ [8075/8101] Replayed RequestProject.Deligne.P1Bundle
+⚠ [8076/8101] Replayed RequestProject.Deligne.P1Cover
+⚠ [8077/8101] Replayed RequestProject.Deligne.MovingLemma
+⚠ [8078/8101] Replayed RequestProject.Deligne.Canonicity
+⚠ [8079/8101] Replayed RequestProject.Deligne.Reciprocity
+⚠ [8080/8101] Replayed RequestProject.Deligne.CanonicalPairing
+⚠ [8085/8101] Replayed RequestProject.Deligne.WeierstrassTrace
+⚠ [8086/8101] Replayed RequestProject.Deligne.WeierstrassVar2
+✔ [8098/8101] Built RequestProject.Deligne.SymmLocal (19s)
+⚠ [8099/8101] Built RequestProject.Deligne.SymmSwap (28s)
+⚠ [8100/8101] Built RequestProject.Deligne.SymmDeligne (9.1s)
+⚠ [8101/8101] Built RequestProject.Deligne.SymmP1 (8.9s)
+Build completed successfully (8101 jobs).
+exit_code: 0
+
+## command 2: lake env lean Verification/DeligneH3bAudit.lean
+'ArithCoh.Deligne.localSymbol' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.P1Cover.commΔ_coprime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.P1Cover.fstep_commute_gen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.P1Cover.symbE_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.P1Cover.dSymb' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.P1Cover.ext_frames' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.P1Cover.symb_key' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.P1Cover.prComm_dSymb' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.P1Cover.prSymmDeg_isDeligneSymm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.P1Cover.prSymm_eq_prSymmDeg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.P1Cover.prSymm_isDeligneSymm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.P1Cover.isUnit_Nm_of_coprime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.P1Cover.exists_smul_symbE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.P1Cover.isDeligneSymm_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.P1Cover.monicSec_d' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.P1Cover.Nm_monicSec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.P1Cover.p1_prComm_symbE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.P1Cover.prSymmDeg_self_of_deg_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.P1Cover.secLin_coprime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.P1Cover.p1_prSymmDeg_O1' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit_code: 0
+
+## source scan: grep -nwE sorry|admit|axiom|unsafe|implemented_by|native_decide (lines containing #print axioms removed)
+(no matches)

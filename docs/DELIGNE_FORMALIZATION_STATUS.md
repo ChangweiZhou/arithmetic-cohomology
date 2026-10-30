@@ -169,6 +169,34 @@ first-projection computation) and `c₀ = prodRight`, `c₁ = refl` (`cech_L_bas
 for `presElt`; (4) `presBiadd`/`canonBiadd` via `canonBiadd_eq` over `S` with the presentation
 `(n, unitBC W, movBC ξ)`, transporting along `unitBC (a b) = unitBC a * unitBC b` by stating
 everything for variables `X` with `hX : X = …` (as `fstep` already does).
+### Worker H H3b: Weil reciprocity on `P1Cover`s; `prSymm` with true degrees is Deligne's symmetry (2026-10-30)
+
+Modules `Deligne/SymmLocal`, `Deligne/SymmSwap`, `Deligne/SymmDeligne`, `Deligne/SymmP1`. Receipt
+`verification/universal_weierstrass/RECEIPT_2026-10-30_H3b_deligne_symmetry.txt`; audit
+`Verification/DeligneH3bAudit.lean` (20 reports, `[propext, Classical.choice, Quot.sound]`).
+
+| Declaration | Statement | Status |
+|---|---|---|
+| **`localSymbol`** | coprime regular `a`, `b` (`u a + v b = 1`), `A/(a)`, `A/(b)` of ranks `p`, `q`: the two filtrations of `A/(ab)` give `N_{(b)}(a)·(α∧β) = (−1)^{pq} N_{(a)}(b)·(β∧α)` (CRT sections, graded commutativity) | **general** (any commutative ring) |
+| **`commΔ_coprime`** | D3d-2c's commutation constant for disjoint moving sections: `N_τ(σ₀)·commΔ σ τ (α⊗β) = (−1)^{deg σ deg τ} N_σ(τ₀)·(β⊗α)` | **general** (`P1Cover`) |
+| `symbE`, `dSymb` | unit symbol `⟨σ,1⟩` from the **normalized** steps `fstep`; `⟨σ,m⟩ = N_{div σ}(m)·⟨σ,1⟩` | definitions |
+| **`prComm_dSymb`** | disjoint `div σ`, `div τ`: `prComm ⟨σ, τ₀⟩ = (−1)^{deg σ·deg τ} ⟨τ, σ₀⟩` (from `fstep_commute` and `commΔ_coprime`) | **general** |
+| `IsDeligneSymm`, `prSymmDeg` | Deligne's symmetry characterized by `⟨σ,τ⟩ ↦ ⟨τ,σ⟩` on disjoint pairs; `prSymmDeg = (−1)^{deg L_w deg L_t}·prComm` | definitions |
+| **`prSymmDeg_isDeligneSymm`**, `prSymm_eq_prSymmDeg`, **`prSymm_isDeligneSymm`** | S8a's `prSymm w t m n` with `m = deg L_w`, `n = deg L_t` is Deligne's symmetry | **general** |
+| `isDeligneSymm_unique` | two isomorphisms with the symbol property agree, given one disjoint pair | **general** |
+| `p1_prComm_symbE` | regression vs D3: on `ℙ¹_R`, for coprime monic `f`, `g`, plain `prComm` swaps the unit symbols, i.e. the sign of `prComm_dSymb` is D3's `weil_reciprocity` sign (`Nm_monicSec`: symbol norms = `EffDiv.nm`) | instance (`ℙ¹_R`) |
+| `p1_prSymmDeg_O1`, `secLin_coprime` | on `⟨𝒪(1),𝒪(1)⟩`: Deligne's symmetry is `−1 = (−1)^{deg 𝒪(1)}` (D3's `symmetry_sign`), `prComm = id`; `x`, `x+1` disjoint | instance |
+
+**Notes.**
+- *Normalization.* The symbols use D3d-2a's normalized `stepN` (via `fstep`), which is
+  model-independent. S8a's `prSymb` uses the un-normalized `GDiv.step`; it differs from `dSymb` by
+  the model-dependent sign of D3d-2a (`stepN = (−1)^{n v} step`), so it is not used here.
+- *Not needed.* D3d-2c's character `χ` is not computed: the comparison goes directly through
+  `fstep_commute` and the local symbol. Identifying `χ(f) = N_{div}(f)` remains unstated.
+- *Open.* Existence of a pair of moving sections of `L_w`, `L_t` with disjoint divisors for every
+  `(w, t)` (moving lemma with avoidance); on `ℙ¹_R` for `𝒪(1)`: `secLin`. Elaboration needed
+  `maxRecDepth 8000` (as D3d-2c) on four lemmas; no heartbeat options.
+
 ### Worker H H3a: the degree `deg L_u = χ(L_u) − χ(𝒪)` on `P1Cover`s (2026-10-30)
 
 Modules `Deligne/Degree`, `Deligne/DegreeHyp`. Receipt
@@ -187,34 +215,41 @@ Modules `Deligne/Degree`, `Deligne/DegreeHyp`. Receipt
 | `degL_self` | regression, `ℙ¹_R` (`P1Cover.self`): `deg L_{xᵏ} = k` | instance |
 | `hypOmega_w`, **`hyp_degL_omega`** | regression, hyperelliptic of every genus: MG6's `ω = L_{x^{g−1}}`, `deg ω = 2g − 2` | instance family (all `g`) |
 
-### Worker G: audit of the ungraded symmetry `prComm`/`pairDetComm` in downstream results (2026-10-30)
+### Worker G: audit of the ungraded symmetry `prComm`/`pairDetComm` in downstream results (2026-10-30; status column updated by worker H)
 
-**Assumption behind every row.** Deligne's symmetry is taken to be `(−1)^{deg L·deg M}·prComm`
-(S8a's `prSymm` with the true degrees). That identification is **not proved**, and neither the
-degree function on `L_u` nor its additivity exists on the branch. The degree identities used
-below, such as `deg L_a + deg L_b = deg L_{ab}` and `deg ω = 2g − 2`, are therefore
-**assumptions**.
+**Status of the assumption behind every row (updated by worker H, 2026-10-30).** G wrote this
+table assuming Deligne's symmetry is `(−1)^{deg L·deg M}·prComm` and assuming the degree identities.
+Both are now **proved** on every `P1Cover` (connected base):
+- `degL`, `degL_mul` (H3a): `deg L_a + deg L_b = deg L_{ab}`; `deg ω = 2g − 2` only for MG6's
+  hyperelliptic `ω` (`hyp_degL_omega`) and `deg 𝒪(k) = k` on `ℙ¹_R` (`degL_self`);
+- `prSymmDeg_isDeligneSymm`, `prSymm_isDeligneSymm` (H3b): `(−1)^{deg L_w deg L_t}·prComm` is
+  Deligne's symmetry, characterized as `⟨σ, τ⟩ ↦ ⟨τ, σ⟩` on symbols of disjoint moving sections
+  (`IsDeligneSymm`; unique once a disjoint pair exists, `isDeligneSymm_unique`).
+
+So the "Sign" column is now a theorem-backed statement wherever it only uses `degL_mul`. A row
+marked "canonical up to sign" becomes "canonical" only when its statement is restated with
+`prSymmDeg` in place of `prComm`; **none has been restated yet** (status column below).
 
 **What the sign column means.** "Sign" is the factor by which a result changes if every swap in
 it is replaced by Deligne's symmetry. Every result below is a correct isomorphism either way. The
 question is only whether it is Deligne's canonical one. A change by a sign never affects
 "up to sign" statements, such as `ε² = 1` in `Resp76x`.
 
-| Result | Swaps used | Sign | Matters? |
+| Result | Swaps used | Sign | Status (H, 2026-10-30) |
 |---|---|---|---|
-| D3b-1 `pairDetDiff` | `⟨M,𝒪(E)⟩`, `⟨M,𝒪(D)⟩` | `(−1)^{deg M (deg D + deg E)}` | canonicity only |
-| D3b-1 `pairDetTwoCharts` | `D`, `D₀`, `D₁` with `deg D = deg D₀ + deg D₁` | `+1` | no |
-| D3b-1 `pairDetAddLeft` | `⟨bE,a⟩`, `⟨a,b⟩`, `⟨a,𝒪(E)⟩` | `+1` | no |
-| D3b-2 `GDiv` difference form (`GenDivisor` l. 371–372) | `⟨x,𝒪(E)⟩`, `⟨x,𝒪(D)⟩`, `c = 𝒪(D − E)` | `(−1)^{deg x · deg c}` | canonicity only |
-| RR4 `prPairTriv` (`a b = 1`) | `⟨t,a⟩`, `⟨t,b⟩` | `(−1)^{deg t (deg a + deg b)} = +1` | no |
-| RR4–RR7, VB4, MG2, MG6 `var2Pr`, `var2Trace`, `rr12P1`, `rr12Trace`, `rr12Omega`, `rr12Vec`, `wRR12Mono`, `wRR12Vec`, `hypRR12` | only through `prPairTriv` | `+1` | **no: the 9.9(iii) assemblies are unaffected** |
-| MT1 `thetaSω` (`w = s²`), `thetaGamma`; MT2 `p1Mumford` (via `thetaGamma`) | `⟨s,w⟩` (twice in `thetaGamma`) | `(−1)^{deg s · 2 deg s} = +1` | no |
-| MT1 `thetaBeta` | `⟨s,s⁻¹⟩` | `(−1)^{deg S} = (−1)^{g−1}` | yes for canonicity when `g` is even (e.g. `ℙ¹`, `g = 0`); `+1` for odd `g` (Weierstrass `g = 1`, `hypThetaOdd`) |
+| D3b-1 `pairDetDiff` | `⟨M,𝒪(E)⟩`, `⟨M,𝒪(D)⟩` | `(−1)^{deg M (deg D + deg E)}` | canonical up to sign; restate with `prSymmDeg`: open |
+| D3b-1 `pairDetTwoCharts` | `D`, `D₀`, `D₁` with `deg D = deg D₀ + deg D₁` | `+1` | unaffected (G's sign computation; two-chart curves, no `degL` there) |
+| D3b-1 `pairDetAddLeft` | `⟨bE,a⟩`, `⟨a,b⟩`, `⟨a,𝒪(E)⟩` | `+1` | unaffected (G's sign computation) |
+| D3b-2 `GDiv` difference form (`GenDivisor` l. 371–372) | `⟨x,𝒪(E)⟩`, `⟨x,𝒪(D)⟩`, `c = 𝒪(D − E)` | `(−1)^{deg x · deg c}` | canonical up to sign; restate: open |
+| RR4 `prPairTriv` (`a b = 1`) | `⟨t,a⟩`, `⟨t,b⟩` | `(−1)^{deg t (deg a + deg b)} = +1` | **canonical**: `deg a + deg b = deg(ab) = 0` is now `degL_mul`, `degL_one` |
+| RR4–RR7, VB4, MG2, MG6 `var2Pr`, `var2Trace`, `rr12P1`, `rr12Trace`, `rr12Omega`, `rr12Vec`, `wRR12Mono`, `wRR12Vec`, `hypRR12` | only through `prPairTriv` | `+1` | **canonical** with respect to the symmetry (as `prPairTriv`): the 9.9(iii) assemblies are unaffected |
+| MT1 `thetaSω` (`w = s²`), `thetaGamma`; MT2 `p1Mumford` (via `thetaGamma`) | `⟨s,w⟩` (twice in `thetaGamma`) | `(−1)^{deg s · 2 deg s} = +1` | **canonical** (`deg w = 2 deg s` by `degL_mul`) |
+| MT1 `thetaBeta` | `⟨s,s⁻¹⟩` | `(−1)^{deg S}`, `deg S = −deg s⁻¹` (`degL_inv`); `= (−1)^{g−1}` when `deg ω = 2g − 2` | canonical up to sign for even `g` (e.g. `ℙ¹`, `g = 0`); `+1` for odd `g` (Weierstrass `g = 1`, `hypThetaOdd`, `deg ω` proved by `hyp_degL_omega`); restate: open |
 | MT1 `thetaVar2P1` | `thetaBeta` once | `(−1)^{g−1}` | as `thetaBeta` |
-| MT1/RR1 `thetaMumfordP1`, `thetaMumfordSerre`, `thetaTrace`, `thetaOmega`, `hypTheta`, `wThetaMono`, `thetaP1Line` | `thetaBeta` inside `thetaVar2`, raised to the 4th power (`theta8`) | `(±1)^4 = +1` | no |
-| D4f-1 `mDetMul` | `⟨L,N⟩ → ⟨N,L⟩` (cross term) | `(−1)^{deg L deg N}` | canonicity of (7.6.1) only |
-| S76a `prBiadd2`, `mPrMul` | `⟨x,yz⟩`, `⟨y,x⟩`, `⟨z,x⟩` | `+1` | no |
-| S76a `mPrDual` | `⟨wt⁻¹, t⁻¹⟩` | `(−1)^{(2g−2−d)d} = (−1)^d`, `d = deg L` | sign of `Resp762`'s `ε` only; `ε² = 1` unaffected |
+| MT1/RR1 `thetaMumfordP1`, `thetaMumfordSerre`, `thetaTrace`, `thetaOmega`, `hypTheta`, `wThetaMono`, `thetaP1Line` | `thetaBeta` inside `thetaVar2`, raised to the 4th power (`theta8`) | `(±1)^4 = +1` | **canonical** with respect to the symmetry |
+| D4f-1 `mDetMul` | `⟨L,N⟩ → ⟨N,L⟩` (cross term) | `(−1)^{deg L deg N}` | canonical up to sign; restate: open |
+| S76a `prBiadd2`, `mPrMul` | `⟨x,yz⟩`, `⟨y,x⟩`, `⟨z,x⟩` | `+1` | **canonical** (`deg(yz) = deg y + deg z`, `degL_mul`) |
+| S76a `mPrDual` | `⟨wt⁻¹, t⁻¹⟩` | `(−1)^{(deg ω − d)(−d)} = (−1)^d` if `deg ω` is even, `d = deg L` | sign of `Resp762`'s `ε` only; `ε² = 1` unaffected; `deg ω` even proved only for hyperelliptic `ω` |
 
 **Handoff for the coordinator's step order (3, then 1, then 2). Not started; context limit.**
 - **3a. Degree.** Define `deg u := χ(L_u) − χ(𝒪)`. Here `χ(B)` is the Euler characteristic of
@@ -259,12 +294,12 @@ where explicitly said. The authoritative obligations remain in `DELIGNE_NUMBERED
 | 3 | analogies (arithmetic/Arakelov) | **heuristic**; nothing formalized |
 | 4 | virtual objects, Picard categories, `det` as a determinant functor, Lemma 4.8 | **general** for the constant-rank algebraic category (D2, D2b); topological description 4.2 and geometric attachment **open** |
 | 5 | metrized virtual bundles | **analytic (Jorgenson)** |
-| 6.1–6.2 | `⟨L,M⟩`, (6.1.3), biadditivity, symmetry with sign `(−1)^{deg L}` | construction, (6.1.3)/(7.2.1), canonical biadditivity: **general** on `P1Cover` (D3b-1/2, D3c, D3d-3 `canonBiadd`); (6.1.2a) in `C.pr` form **general** (S8a `prSymb_mul`); (6.1.2b)/Weil reciprocity and the symmetry sign: **instances** (`ℙ¹_S`, D3); on `P1Cover`, `prComm` is the ungraded swap (S8a), Deligne's signed symmetry **open** |
+| 6.1–6.2 | `⟨L,M⟩`, (6.1.3), biadditivity, symmetry with sign `(−1)^{deg L}` | construction, (6.1.3)/(7.2.1), canonical biadditivity: **general** on `P1Cover` (D3b-1/2, D3c, D3d-3 `canonBiadd`); (6.1.2a) in `C.pr` form **general** (S8a `prSymb_mul`); Weil reciprocity in determinant form (`localSymbol`, `commΔ_coprime`) and the symmetry on symbols of disjoint moving sections (`prComm_dSymb`): **general** on `P1Cover` (H3b); Deligne's symmetry = `prSymmDeg = (−1)^{deg·deg}·prComm` (`prSymmDeg_isDeligneSymm`, unique given a disjoint pair): **general**; existence of a disjoint pair for every `(w,t)`: **open** (`ℙ¹`: `secLin`); (6.1.2b) as D3d-2c's `χ = N_{div}`: not separately stated |
 | 6.3–6.7 | metric on `⟨L,M⟩`, (6.6.1), admissible metrics | **analytic (Jorgenson)** |
 | 7.1–7.4 | norms of virtual bundles, (7.2.1), (7.3.1), cube (7.4.1) | (7.1)–(7.3): **general** on two-chart curves (D4a, D3b); (7.4.1) when a factor is `𝒪(E)` **general**; fully symmetric (7.4.1) coherence **open** (Codex `ArithmeticNegative*Cube*` track) |
 | 7.5 | (7.5.1) | **general** on `P1Cover` (`var2Pr`, Serre inputs supplied; `var2Trace`/`rr12Omega` with Serre duality from `OmegaData`); **instances** with `OmegaData` built: `ℙ¹_R`, Weierstrass, monogenic/hyperelliptic covers (MG1–MG6) |
 | 7.6 | (7.6.1), (7.6.2), compatibility with (7.5.1) | both structures on both sides: **general** (D4f-1, S76a); compatibility up to sign: **open** (stated as `Resp761`/`Resp762`) |
-| 8 | general relative dimension (sketch) | `N = 1` reductions: see §8 ledger (8.1.1 in `C.pr` form **general**; 8.4 sign derived, `prSymm` vs Deligne **open**; 8.3, 8.5 **analytic**); `N ≥ 2`: **out of scope (curves only)** |
+| 8 | general relative dimension (sketch) | `N = 1` reductions: see §8 ledger (8.1.1 in `C.pr` form **general**; 8.4 sign derived, `prSymm` with true degrees is Deligne's symmetry **general** (H3b `prSymm_isDeligneSymm`); 8.3, 8.5 **analytic**); `N ≥ 2`: **out of scope (curves only)** |
 | 9.1 | (9.1.3), (9.1.4) | (9.1.3) `ic2LineTriv` **general**; (9.1.4) `SES.ic2Add` (VB3) **general** for chart bundles (sign convention `detSESK`) |
 | 9.2–9.6 | uniqueness, first existence proof via torsion sheaves | **open** (not formalized) |
 | 9.7–9.8 | second existence proof, (9.7.2), (9.7.4)–(9.7.9), (9.8.1) | (9.7.2), (9.8.1): **general** line algebra (RR1); (9.7.9) on chart bundles via VB3; coherence (9.7.4)–(9.7.8) on actual bundles **open** |
@@ -400,7 +435,7 @@ being built.
 | 8.1, (8.1.1) | `⟨ℓ₀,…,fℓᵢ,…,ℓ_N⟩ = f(Zᵢ)⟨ℓ₀,…,ℓ_N⟩`; chain independence by Weil reciprocity | (8.1.1) in `C.pr` form, slot of the second section: **proved** (`prSymb_mul`, S8a). Slot of the first section: D3d-2c `reciprocity` (uncomputed character `χ`); `χ = f(div ·)` and Weil reciprocity on general `P1Cover`s: **open**; on `ℙ¹_S` **proved** (D3 `weil_reciprocity`, `effTrans_symbol`). Canonicity of `⟨,⟩` independent of choices: `canonBiadd`/`presBiadd_indep` (D3d-3) | out of scope (curves only) |
 | 8.2 | auxiliary very ample `A`, `ℓᵢ = ℓᵢ′/ℓᵢ″`, regularity, `f(Zᵢ)` as a norm | the moving lemma D3c-1/2, D3d-3 presentations (`exists_section`, `MovSec`, `Pres`, regular `1 + yc`, flatness of `A₀/s₀`): **proved** on `P1Cover` | out of scope (curves only) |
 | 8.3, (8.3.1), (8.3.2) | metric by integrals over `D(J)` | `N = 1` is (6.3.1): analytic, Jorgenson side | out of scope (curves only) |
-| 8.4 | symmetry `α(σ)`; `(−1)^n` when `Lᵢ = Lⱼ`, `n = ∫c¹(Lᵢ)∏_{k≠i,j}c¹(L_k)` (derived above) | `n = deg L`. `prComm_self` (the ungraded swap is `+1`), `prSymm_self` (`(−1)^n` with supplied `n`): **proved**. `prSymm` = Deligne's symmetry: **open** (needs a degree on `L_u` and Weil reciprocity on `P1Cover`). `ℙ¹_S` symbol side: **proved** (`symmetry_sign`) | out of scope (curves only) |
+| 8.4 | symmetry `α(σ)`; `(−1)^n` when `Lᵢ = Lⱼ`, `n = ∫c¹(Lᵢ)∏_{k≠i,j}c¹(L_k)` (derived above) | `n = deg L`. `prComm_self` (the ungraded swap is `+1`), `prSymm_self` (`(−1)^n` with supplied `n`): **proved**. `prSymm` = Deligne's symmetry: **proved** (H3a `degL`, H3b `prSymm_isDeligneSymm`). `ℙ¹_S` symbol side: **proved** (`symmetry_sign`) | out of scope (curves only) |
 | Prop. 8.5, (8.5.1) | `c¹⟨L₀,…,L_N⟩ = ∫ Π c¹(Lᵢ)` | `N = 1` is (6.6.1): analytic, Jorgenson side | out of scope (curves only) |
 
 ### Worker E MT7b: fibre-product models of isomorphic windows; principal quotients; moving sections on `C_S` (2026-10-30)
