@@ -1,0 +1,24 @@
+{
+ "slug": "genus-law-curves",
+ "date": "20261030",
+ "base": "ad6931bbd2b1126fdcdf9a21d74fdaaef706df08",
+ "scope": "Curve-dependent genus law (Phase 0 / M0 skeleton): OneNodePair interface with the paper's limit relation, cited inputs C1, C2 (flagged), C1', C0 as named Props, PairSupply, theorem_3_13_curves J X = (1 - genus X) J P1, limit_of_analytic deriving the pair limit from the Thm 1.2/2.4/3.11/3.12/3.6 shapes, bridge to the old (3.6) recursion, linear model (non-vacuity), B3 counterexample showing C2 is necessary, and the R-a closure repair.",
+ "hypotheses": "C1 (Deligne 11.3), C2 (genus-2 constancy) or the R-a closure data, C1', P1 normalization pair21_B0, and a PairSupply produced from concrete GeometricOneNodePair data (anti-vacuity).",
+ "audit_command": "lake env lean Verification/JorgensonGenusLawCurvesAudit.lean",
+ "sources": {
+  "RequestProject/Jorgenson/ForwardJorgensonGenusLawCurves.lean": "7b34811a2d8a93dbb85578056ad90eab4150e6d2e98f38f33b6c9ad8855d0d62",
+  "Verification/JorgensonGenusLawCurvesAudit.lean": "72ff3223737e17e438117925871be8a8f0d6fba66c01f3998604fa0368171f2d"
+ },
+ "axiom_gate": {
+  "gate": "listed_axiom_receipts",
+  "expected_count": 46,
+  "observed_count": 46,
+  "missing": {},
+  "unexpected": {},
+  "violations": [],
+  "lean_errors": false,
+  "passed": true,
+  "scope": "Only declarations explicitly listed in the audit source."
+ },
+ "passed": true
+}
