@@ -23,5 +23,6 @@ if a.artifact_cache:
    dst=a.destination/path;dst.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(src,dst);facets+=1
  (a.destination/'.lake/packages').symlink_to((a.artifact_cache/'.lake/packages').resolve(),target_is_directory=True)
 shutil.copy2(bundle/'PublicationAudit.lean',a.destination/'PublicationAudit.lean')
+shutil.copy2(bundle/'ScalarAudit.lean',a.destination/'ScalarAudit.lean')
 (a.destination/'materialization.json').write_text(json.dumps({'base_commit':m['base_commit'],'source_count':len(m['sources']),'delta_count':m['delta_count'],'source_configs_all_verified':True,'qualified_cached_artifact_facets_reused':facets,'producer_rebuild_claimed':False,'scope':'Standalone importing cut;NOT default Faltings branch build or intrinsic metric/Haarχ/terminal RR completion'},indent=2)+'\n')
 print('Exact standalone cut materialized:',a.destination,';cached facets reused:',facets)

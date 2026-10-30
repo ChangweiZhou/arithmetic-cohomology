@@ -2,7 +2,7 @@
 
 This publishes the smallest qualified successor of the SAME-global-e environment
 through the actual horizontal support source square and original named native
-point-coordinate comparison. It adds only fifteen absent owners to published
+point-coordinate comparison. It adds only sixteen absent owners to published
 Jorgenson baseline `34be67425a54e8db34ef601f54f36bc5ad4e03b8`.
 
 This is a **standalone importing target**, not a claim that the default Faltings
@@ -44,3 +44,12 @@ python3 /private/tmp/arithmetic-cohomology-lean-serial.py --owner faltings \
 `publication-check.json` records the fresh importing audit of the materialized
 cut separately from the original focused producer checks. This receipt plumbing
 does not resolve the audit's active intrinsic terminal-theorem gap.
+
+The scalar-normalization successor proves, for EVERY original ambient section,
+that the actual complex support evaluation is the original E-point evaluation.
+`ScalarAudit.lean` freshly imports this one new owner in the425-source geometric
+environment; its ordinary axiom/type/actual-map guard log is `ScalarAudit.log`.
+Run it with the same wrapper after materialization. The original publication
+check remains historical evidence for425; this successor reuses its unchanged
+sources/configs/artifacts with every pin verified in the426 receipt. This
+closes scalar attachment, not the original Green metric or Haar-chi gates.

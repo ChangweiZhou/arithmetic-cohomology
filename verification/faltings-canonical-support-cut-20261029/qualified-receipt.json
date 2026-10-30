@@ -1,7 +1,7 @@
 {
   "status": "CHECKED_READY_FOR_PUBLICATION",
-  "confirmedAt": "2026-10-30T02:56:43.827192+00:00",
-  "source_count": 425,
+  "confirmedAt": "2026-10-30T04:23:11.433184+00:00",
+  "source_count": 426,
   "source_records": [
     {
       "source": "RequestProject/Archimedean/AffineChartCoordinate.lean",
@@ -4353,6 +4353,14 @@
         ".lake/build/lib/lean/RequestProject/Faltings/Calculus/ActualHorizontalSupportCanonicalMetric.olean": "bf6d0b25a4fa6db4572a0c3488c536df438bb2b39c5de1409876d8f28aae2b93"
       },
       "qualification": "Fresh default producer+fully-qualified ordinary/type importing audit;actual source-square and original named native coordinate guards;4original Field binder warnings retained/classified,other final checks clean"
+    },
+    {
+      "source": "RequestProject/Faltings/Calculus/ActualHorizontalSupportScalarEvaluation.lean",
+      "sha256": "558de2f624bb34aa45d61eda4068cee49173f085e43eba68e9ddb29b10d4e18b",
+      "qualification": "Fresh default producer and independent actual importing ordinary axiom/type/literal-map audit",
+      "artifacts": {
+        ".lake/build/lib/lean/RequestProject/Faltings/Calculus/ActualHorizontalSupportScalarEvaluation.olean": "2eccff5088e99060c89b2ef6881a15641c26c37134b233f74110ba5b656af31e"
+      }
     }
   ],
   "configs": {
@@ -4361,58 +4369,38 @@
     "lean-toolchain": "db7bb24b756d745bbde83fe92718b51bd3625dae3701ba0f598d0eedcd3f3028"
   },
   "retained": {
-    "sources": 421,
+    "sources": 425,
     "all_source_artifact_config_pins_matched": true
   },
-  "fresh_producers": 4,
+  "fresh_producers": 1,
   "audit": {
-    "ordinary_reports": 10,
-    "actual_exported_types_printed": true,
+    "ordinary_reports": 1,
     "standard_axioms_only": true,
-    "literal_ACTUAL_support_source_square_exact12inputs_no_comparison_premise_guard": true,
-    "literal_actual_original_named_native_coordinate_guard": true
+    "literal_actual_support_scalar_eq_every_ambient_section_exact13inputs_no_comparison_premise": true
+  },
+  "producer": {
+    "source": "RequestProject/Faltings/Calculus/ActualHorizontalSupportScalarEvaluation.lean",
+    "log": "verification/faltings-horizontal-support-scalar-evaluation-20261030/Producer-qualified.log",
+    "source_sha256": "558de2f624bb34aa45d61eda4068cee49173f085e43eba68e9ddb29b10d4e18b",
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "returncode": 0
+  },
+  "importing_audit": {
+    "source": "verification/faltings-horizontal-support-scalar-evaluation-20261030/Audit.lean",
+    "source_sha256": "7fc0f6dcc7fa74f07fee128fffb37a4d04e3dd4529f9870cea38a8fde198889a",
+    "log": "verification/faltings-horizontal-support-scalar-evaluation-20261030/Audit.log",
+    "log_sha256": "fbc425ae9cd1411f6e8c0ac4f2876b12f8a740db733c15aa6ca3771b186f8fad",
+    "returncode": 0
   },
   "checked": [
-    "Existing ORIGINAL horizontal field,split support SpecC points,arithmetic/divisor source maps reused narrowly against retained full Root owners",
-    "ACTUAL horizontal support hp E\u2192arithmetic point source square PRODUCED from original support Spec maps and actual open lift",
-    "420original support coordinate is LITERALLY old named actualHorizontalResiduePointFibreCoordinate consumed by1798/7d6;no point/frame comparison premise"
+    "EVERY original ambient section evaluates equally through the produced actual horizontal complex/E support square",
+    "Specialization to original ambient Jacobian supplies the scalar denominator attachment421\u2192native degree7d6;no new nonvanishing or scalar premise"
   ],
   "remaining": [
     "Specialize421rho/OTHERG/inverse-pole weight to independently accepted ORIGINAL Green metric family;do NOT identify arbitrary frame-core weights with canonical metric by assertion",
     "Actual supported canonical/residue-Green norm comparison\u2192checked native arithmetic determinant degree\u2192actual H1/torsion-aware horizontal Haar\u03c7 increment",
     "Intrinsic/presentation-independent line-bundle terminal RR and complete checked closure still open"
   ],
-  "donor_binding": {
-    "path": "verification/faltings-actual-horizontal-support-20261029/donor-binding.json",
-    "sha256": "da1d80748c9756ce27f0e47483dad2950f1f414c561c0a059bde7d0f5217e92b",
-    "contents": {
-      "scope": "Existing checked original arithmetic-surface prime-horizontal field/support source maps adapted solely for actual421native metric support hp/point instantiation;NOT new field/Green theory or bulk Core migration",
-      "donors": {
-        "rr/FaltingsPrimeHorizontalField.lean": "2b5e61569499c3e2f4674c11530a8357e569ebbb7b000f5fc4f308da4928563a",
-        "rr/FaltingsRRActualResidueSupportPoints.lean": "7ac61d3cf56086e5ac026a1743e89620f780e8a8a7cdbfb37ca2b179ec7ba242",
-        "rr/FaltingsRRActualResidueSupportFramePoint.lean": "46b52a7f13c42e6cb954484896c98814fc2e28a44b736ea76c55716d8d76af70",
-        "rr/FaltingsRRActualHorizontalTraceOrder.lean": "7a5ab2cfeef7940210ec6e20d510f65d6a921e0425ab38245b7dd25e544a7473"
-      },
-      "changes": [
-        "Field source BYTE IDENTICAL;fresh check against retained full Root owners",
-        "Support points retains original split/Spec maps bodies and public support declarations;omit unrelated trailing native trace factorization;replace broad import by exact field+existing full LCIAtlas",
-        "Support frame retains original E-point/source-square/fibre-coordinate bodies through actualHorizontalResiduePointFibreCoordinate;omit later receivers;replace injectivity helper call by its SAME checked localization proof to avoid broad trace/order import"
-      ],
-      "shared_owners": {
-        "RequestProject/Archimedean/AlgebraicFibres.lean": {
-          "donor": "afd428cbcc3efc4580de325bbcc76b8d49dcd2c5e25f01a8b709f4885a4b30c4",
-          "retained_root": "a3601bd8d99487b21b4b3758501fc0ff972badf4248404a1cfceb87125d7582a",
-          "retained_root_unchanged": true
-        },
-        "RequestProject/DRR/Divisor/RelativeCartierCore.lean": {
-          "donor": "f9d18eb0541da9593d1c5302dc49503b7af2152b978341d685a2aed022cd62d9",
-          "retained_root": "798f7258b7eeeb7fc0b9982ecb62541634cd40ef1993b50b46ab833ef0df3b77",
-          "retained_root_unchanged": true
-        }
-      }
-    }
-  },
-  "source_gate": true,
-  "limits": "Default limits;explicit existing tensorRight instance replaces expensive inference,no raised options/no suppressed diagnostics/no shared owner overlay",
-  "diagnostics": "Rejected missing notation-scope/typeclass-search and missing-prerequisite attempts preserved/excluded;Exact unchanged original Field owner preserves4 historical unused integral-section-binder warnings,classified verbatim;all other final selected producers/importing audits clean/PANIC-free"
+  "limits": "Defaults;no new axioms/admissions/native_decide/options;no shared owner changed",
+  "diagnostics": "Earlier dependent scheme-point coercion failures and rejected unused inferred-corollary syntax log retained/excluded;final producer/importing audit clean"
 }

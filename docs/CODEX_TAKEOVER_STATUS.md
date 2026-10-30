@@ -809,3 +809,15 @@ Root-environment packet393 CHECKED: actual original raw normal/PN Omega section 
 Packet405 CHECKED in SAME global-e source environment: the SAME original RelEffCartierDivisor defining record/body (sole Core-to-FULL frame import adaptation),actual canonical inverse-to-dual evaluation map and TRUE Cartier point unit coordinate1/norm(unit)=H.394retained all-source/artifact/config pins,11fresh selected/donor producers,14ordinary reports/actual types/point-map guard. Receipt:/private/tmp/faltings-canonical-e-point-20261029/verification/faltings-canonical-cartier-tensor-20261029/receipt.json. No389source-owner overlay; broad unaccepted Insertion duplicate remains excluded.
 
 Current actual consumer computes ambient r FROM the SAME original Cartier ideal frame,then joins the two TRUE point Hermitian unit norms. It remains under focused check; no claim of canonical native Gram identification from scalar cancellation alone. Root has checked prescribed j/a/V and common g/a principal chart existence. Next use accepted Green pole values and exact raw tensor section triangles to identify the intrinsic N metric,then consume native arithmetic determinant degree in actual H1/torsion-aware Haar chi/horizontal adjunction/quadratic and final intrinsic line-bundle RR. Green construction stays CLOSED.
+
+
+2026-10-30 terminal-driven update: actual horizontal ambient-section evaluation
+through the produced complex/E support square is now default-checked and
+independently imported with a literal13-input actual-map guard (standard axioms
+only). It is appended to the existing transparent support cut, not a separate
+endpoint. Terminal draft import recovery stopped at the old affine tensor-chart
+subtree: current support/section maps replace that calculation. Current direct
+unmet consumers are the ORIGINAL inverse-Cartier Green metric transport, the
+same nonacyclic term/insertion cohomological Haar scalar retaining H1 torsion,
+and intrinsic line-bundle presentation descent. No intrinsic RR completion or
+actual metric specialization is claimed by this scalar-normalization proof.

@@ -1,0 +1,33 @@
+'ArithCoh.Faltings.RiemannRochConstruction.SupportPointScalar.actualHorizontalSupport_ambient_evaluation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Faltings.RiemannRochConstruction.SupportPointScalar.actualHorizontalSupport_ambient_evaluation : ∀ {K : Type}
+  [inst : Field K] [inst_1 : NumberField K] (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K)
+  (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f) [inst_2 : AlgebraicGeometry.IsIntegral E.D] (σ : K →+* ℂ)
+  (hSmooth :
+    AlgebraicGeometry.SmoothOfRelativeDimension 1
+      (ArithCoh.Archimedean.genericFibreMap C.toProjectiveFlatRelativeCurve))
+  (i : ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueSupportIndex C E σ)
+  (D :
+    ArithCoh.Jorgenson.OmegaAdjKaehler.AdjunctionChart C σ hSmooth
+      (ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueSupportPoint C E σ i))
+  (g :
+    ↑((ArithCoh.Archimedean.complexFibre C.toProjectiveFlatRelativeCurve σ).presheaf.obj
+        (Opposite.op (ArithCoh.Jorgenson.OmegaAdjKaehler.fibreOpen C σ D.V))))
+  (hm :
+    ↑(ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueSupportPoint C E σ i) default ∈
+      (ArithCoh.Archimedean.complexFibre C.toProjectiveFlatRelativeCurve σ).basicOpen g)
+  (r : ↑((ArithCoh.Projective.space (NumberField.RingOfIntegers K) C.dimension).presheaf.obj (Opposite.op D.V))),
+  (ArithCoh.Jorgenson.Degeneration.FaltingsOriginalPointOmegaAdjKaehler.originalPointEvaluation
+        (ArithCoh.Archimedean.complexFibreMap C.toProjectiveFlatRelativeCurve σ)
+        ((ArithCoh.Archimedean.complexFibre C.toProjectiveFlatRelativeCurve σ).basicOpen g)
+        (ArithCoh.Faltings.RiemannRochConstruction.HorizontalSupportCanonicalMetric.actualHorizontalResidueCanonicalLift
+          C E σ hSmooth i D g hm))
+      ((ArithCoh.Jorgenson.OmegaAdjKaehler.ambientToFibre C σ D.V ⋯) r) =
+    (ArithCoh.Faltings.RiemannRochConstruction.SupportPointScalar.pointScalar✝
+        (ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueDivisorPoint C E σ i)
+        ((TopologicalSpace.Opens.map (CategoryTheory.CategoryStruct.comp E.ι C.embedding).base).obj D.V) ⋯)
+      ((CategoryTheory.ConcreteCategory.hom
+          (AlgebraicGeometry.Scheme.Hom.app (CategoryTheory.CategoryStruct.comp E.ι C.embedding) D.V))
+        r)
+PASS WHOLE actual ambient-section scalar through produced horizontal support square,exact13inputs/no comparison premise
