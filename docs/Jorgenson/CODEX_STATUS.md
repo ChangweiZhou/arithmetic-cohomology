@@ -3,6 +3,18 @@
 Updated 2026-10-29. Assignment: `CODEX_ASSIGNMENT.md`. Root Lean additions are under
 `RequestProject/Jorgenson/Degeneration/`; separately owned checked cross-branch inputs are integrated unchanged.
 
+## Latest checked integrated original surface-to-radial mass
+
+The SAME original global plumbing-spin L2 embedding norm squared now equals 2π times
+the genuine radial Lebesgue mass for produced centrally supported original tests. Exact
+annulus norm/density, actual polar integration/angular period, explicit full-strip Fermi
+inverse/bijectivity/strict monotonicity and genuine radius/Fermi real and extended integral
+substitutions are proved. No assumed unitary/norm/coordinate/metric identity is used.
+Three fresh owners/14 ordinary standard-only reports/all actual types/default limits PASS.
+This establishes the test-level norm comparison. Radial test/domain production, completed
+local comparison maps, paper form-metric/Laplacian scaling/full graph and full paper remain OPEN.
+Receipt: `verification/jorgenson-degeneration-plumbing-spin-radial-mass-20261030/receipt.json`.
+
 ## Latest checked actual central model energy and global mass
 
 The ORIGINAL global spin mode dbar energy and mass, using the SAME original grafted metric
