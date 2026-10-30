@@ -821,3 +821,15 @@ unmet consumers are the ORIGINAL inverse-Cartier Green metric transport, the
 same nonacyclic term/insertion cohomological Haar scalar retaining H1 torsion,
 and intrinsic line-bundle presentation descent. No intrinsic RR completion or
 actual metric specialization is claimed by this scalar-normalization proof.
+
+
+2026-10-30 actual cochain χ consumer: actualSurfaceCochainHaar_original_readback
+is now default-checked and independently imported with original-model/HR0/FULL
+HR1/H1-torsion guards. Actual H1 torsion finiteness is produced; no scalar or
+insertion increment is supplied. Exact sources/receipts live in
+verification/faltings-original-cochain-haar-readback-20261030. Haar realizations
+and measures still need their accepted original point-lambda density
+specialization, followed by the SAME insertion contraction scalar. This is a
+coherent published native-term Full profile; Root425's40 differing owners were
+not overlaid or identified. The intrinsic metric/horizontal increment/terminal
+line-bundle RR and single coherent full closure remain open.
