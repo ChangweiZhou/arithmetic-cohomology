@@ -20,6 +20,16 @@ Updated 2026-10-28 for `codex/mumford-branch` (newest entry first; the 2026-10-1
 This page is the branch's current navigation and proof-boundary summary;
 dated reports remain historical evidence.
 
+## Claude worker D MG1, 2026-10-30: monogenic covers and `OmegaData` with `Θ = Tr(·/∂F₀)`
+
+New modules `Deligne/MonogenicAlg`, `MonogenicCover`, `MonogenicOmega` (namespace
+`ArithCoh.Deligne.Mgc`). General: Euler's dual basis `ell_pow_mul_eps` and perfectness
+`delta_bijective` for `B[X]/(f)`, `f` monic, any commutative ring; `MonoData.cover : P1Cover R`
+from `F₀` over `R[x]`, `F₁` over `R[y]`, `r₁ = x^{-m} r₀`, transition `diag(x^{-mi})` derived;
+`MonoData.omega : OmegaData` with `ω = L_{x^{mn−2}}`; `rr12Mono`, `thetaMono` (only Mumford
+remains). Not formalized: the trace identity `Tr = ℓ(f′ ·)`.
+Receipt `verification/universal_weierstrass/RECEIPT_2026-10-30_MG1_monogenic_omega.txt`
+(14 reports, standard axioms).
 ## Claude worker C MT6b, 2026-10-30: `P1Cover.baseChange`
 
 New module `Deligne/P1CoverBaseChange`: the base change `C_S` of a curve finite over `ℙ¹_R`

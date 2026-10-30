@@ -1,0 +1,72 @@
+# Receipt (targeted: the listed modules' oleans were deleted and rebuilt; imports are covered by earlier receipts)
+date_utc: 2026-10-30T18:03:58Z
+git_head_before_commit: ec1eb437a5b4238f0f9aa02868cb64beba0d4ea1
+lean: Lean (version 4.28.0, x86_64-unknown-linux-gnu, commit 7e01a1bf5c70fc6167d49c345d3bf80596e9a79b, Release)
+lake: Lake version 5.0.0-src+7e01a1b (Lean version 4.28.0)
+mathlib checkout HEAD: 8f9d9cff6bd728b17a24e163c9402775d9e6a365
+
+## sha256 of checked sources
+8d9f5029169603b2a6c9a4f78e0b565c50eb0e0eff0a5933ed3118f2e9a702ee  RequestProject/Deligne/MonogenicAlg.lean
+c5e656070eb1ec5e43bb6c450b1b92045604a57ec26350a9c12895f3ebe505d1  RequestProject/Deligne/MonogenicCover.lean
+c484e87f6ec2000ac4b2c8d630199f736e80db5f5f2a9106149ca631cf26ee11  RequestProject/Deligne/MonogenicOmega.lean
+6af55da70d7c0f8103f46e985375cfa5a60ce3452b08bac3bf93127a7dce7b4a  Verification/DeligneMG1Audit.lean
+
+## command 1: lake build RequestProject.Deligne.MonogenicAlg RequestProject.Deligne.MonogenicCover RequestProject.Deligne.MonogenicOmega
+⚠ [2322/2386] Replayed RequestProject.Deligne.DetExact
+⚠ [2323/2386] Replayed RequestProject.Deligne.DetCompat
+⚠ [2381/2386] Replayed RequestProject.Deligne.LineInvertible
+⚠ [2383/2386] Replayed RequestProject.Deligne.TwoTermComp
+⚠ [2766/2810] Replayed RequestProject.Deligne.HermitianCompare
+⚠ [2767/2810] Replayed RequestProject.Deligne.TwoTermModel
+⚠ [2768/2810] Replayed RequestProject.Deligne.TwoTermBaseChange
+⚠ [2770/2810] Replayed RequestProject.Deligne.Norm
+⚠ [2774/2810] Replayed RequestProject.Deligne.LocSign
+⚠ [2775/2810] Replayed RequestProject.Deligne.GradedLine
+⚠ [2776/2810] Replayed RequestProject.Deligne.DetFunctor
+⚠ [2777/2810] Replayed RequestProject.Deligne.ComplexSES
+⚠ [2784/2810] Replayed RequestProject.Deligne.CohModel
+⚠ [2787/2810] Replayed RequestProject.Deligne.UniversalModel
+⚠ [2788/2810] Replayed RequestProject.Deligne.TwoChart
+⚠ [2789/2810] Replayed RequestProject.Deligne.DualComplex
+⚠ [2790/2810] Replayed RequestProject.Deligne.TwoChartDuality
+⚠ [2826/2978] Replayed RequestProject.Deligne.NormVirtual
+⚠ [8054/8090] Replayed RequestProject.Deligne.ProjectiveLine
+⚠ [8056/8090] Replayed RequestProject.Deligne.LatticeDuality
+✔ [8061/8090] Built RequestProject.Deligne.MonogenicAlg (4.2s)
+⚠ [8067/8090] Replayed RequestProject.Deligne.P1Duality
+⚠ [8070/8090] Replayed RequestProject.Deligne.DetPairing
+⚠ [8072/8090] Replayed RequestProject.Deligne.SerreData
+⚠ [8073/8090] Replayed RequestProject.Deligne.P1Bundle
+⚠ [8074/8090] Replayed RequestProject.Deligne.P1Cover
+⚠ [8075/8090] Replayed RequestProject.Deligne.StepCanon
+⚠ [8076/8090] Replayed RequestProject.Deligne.StepComp
+⚠ [8077/8090] Replayed RequestProject.Deligne.MovingLemma
+⚠ [8078/8090] Replayed RequestProject.Deligne.Canonicity
+⚠ [8079/8090] Replayed RequestProject.Deligne.WeierstrassTrace
+⚠ [8080/8090] Replayed RequestProject.Deligne.WeierstrassVar2
+⚠ [8083/8090] Replayed RequestProject.Deligne.Reciprocity
+⚠ [8084/8090] Replayed RequestProject.Deligne.CanonicalPairing
+✔ [8089/8090] Built RequestProject.Deligne.MonogenicCover (12s)
+✔ [8090/8090] Built RequestProject.Deligne.MonogenicOmega (21s)
+Build completed successfully (8090 jobs).
+exit_code: 0
+
+## command 2: lake env lean Verification/DeligneMG1Audit.lean
+'ArithCoh.Deligne.Mgc.pb_repr_mk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.Mgc.ell_pow_mul_eps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.Mgc.delta_eps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.Mgc.delta_bijective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.Mgc.pb_repr_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.Mgc.MonoData.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.Mgc.MonoData.repr_rho0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.Mgc.MonoData.repr_rho1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.Mgc.MonoData.theta_frame' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.Mgc.MonoData.theta_chart0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.Mgc.MonoData.theta_chart1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.Mgc.MonoData.omega' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.Mgc.MonoData.rr12Mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.Mgc.MonoData.thetaMono' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit_code: 0
+
+## source scan: grep -nwE sorry|admit|axiom|unsafe|implemented_by|native_decide (lines containing #print axioms removed)
+(no matches)
