@@ -40,7 +40,7 @@ Receipt `verification/codex-deligne-native-pairing-tensor-20261029` binds
 679exact owners/all artifacts/3configs,1fresh,6ordinary standard-only reports
 and all exported types/actual-map/every-vector guards.
 
-Checked local successor `7ad6f1dd625c49d194e48f98c242e1276a099266` constructs the actual ORDINARY negative-Cartier pairing tensor map:
+Published successor `7ad6f1dd625c49d194e48f98c242e1276a099266` constructs the actual ORDINARY negative-Cartier pairing tensor map:
 `ArithmeticNegativeCartierPairingTensor` constructs
 P(O(-E),L⊗M)→P(O(-E),L)⊗P(O(-E),M), with WHOLE native-Hom square and exact
 every-native-φ,t,o evaluation o⊗φ(t), no correcting scalar. Receipt
@@ -49,8 +49,19 @@ every-native-φ,t,o evaluation o⊗φ(t), no correcting scalar. Receipt
 6ordinary standard-only reports/all types/actual-carrier/map/order guards.
 New proofs use defaults; original donor local budgets remain unchanged.
 
-Next: graded/model/frame-cover-base-change coherence and balanced genuine
-twist/cube (7.4.1)→Ic²(9.7)→factorization9.8→9.9.
+Freshly checked local balanced packet `ArithmeticBalancedNegativeTwist` now
+constructs L⊗N(-E) ≅ (L⊗N)(-E) on ORIGINAL arithmetic C/E. The WHOLE
+coefficient-one kernel-inclusion square, every-open actual pure-section law
+and uniqueness prove its frame/cover independence. The SAME map is
+transported through actual arithmetic lambda and original nonacyclic
+arithmeticInsertion, retaining literal native support for L⊗N. Receipt:
+`verification/codex-deligne-balanced-negative-twist-20261029/receipt.json`.
+687 exact owners/all artifacts/3configs,2fresh at defaults,6ordinary
+standard-only reports/all6types/actual-map/whole-square/section guards.
+
+Next: consume these actual insertion arrows in the normalized negative cube
+(7.4.1), prove graded/model/base-change coherence, then Ic²(9.7)→9.8→9.9.
+The balanced sheaf map alone is not the full intrinsic cube.
 Independent Mumford12, actual derived RΓ determinant identification,
 normalized Serre comparison and SAME-map metrics remain open. Existing
 higher vanishing/full Čech comparison donors remain checked. Preserve

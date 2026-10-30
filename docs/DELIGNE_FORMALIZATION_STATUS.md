@@ -33,6 +33,15 @@ The immediate consumer is its native exterior/unit tensor attachment for
 §6/7.4, followed by the intrinsic geometric pairing and coherent cube(7.4.1).
 This finite-support arrow does not establish the final canonical RR map.
 
+The actual ordinary negative-Cartier pairing tensor and native evaluation
+are published through `9e98b0125`. The freshly checked balanced packet
+`ArithmeticBalancedNegativeTwist` supplies the genuine L⊗N(-E) ≅ (L⊗N)(-E),
+its WHOLE coefficient-one original kernel square, every-section law and
+frame/cover uniqueness, followed by actual lambda transport and original
+nonacyclic insertion. Receipt `codex-deligne-balanced-negative-twist-20261029`
+binds687owners/3configs with6standard-only ordinary reports. Full graded
+cube/model/base-change coherence and the final canonical theorem remain open.
+
 The shortest remaining algebraic chain is:
 1. Attach the checked SAME norm map to actual native exterior/unit tensor lines, including its graded signs and naturality.
 2. Consume it in the actual pairing unit/tensor maps and coherent cube (7.4.1).

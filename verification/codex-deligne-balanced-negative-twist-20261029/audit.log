@@ -1,0 +1,126 @@
+'ArithCoh.Deligne.arithmeticBalancedNegativeTwist' depends on axioms: [propext, Classical.choice, Quot.sound]
+ArithCoh.Deligne.arithmeticBalancedNegativeTwist {K : Type} [Field K] [NumberField K]
+  (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K) (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f)
+  (L N : C.X.Modules) (hL : ArithCoh.RelativeCanonical.LocallyRankOne L)
+  (hN : ArithCoh.RelativeCanonical.LocallyRankOne N) :
+  ArithCoh.RelativeCanonical.sheafTensor L (ArithCoh.DRR.Divisor.twistDown E.ι N) ≅
+    ArithCoh.DRR.Divisor.twistDown E.ι (ArithCoh.RelativeCanonical.sheafTensor L N)
+'ArithCoh.Deligne.arithmeticBalancedNegativeTwist_kernel_square' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ArithCoh.Deligne.arithmeticBalancedNegativeTwist_kernel_square {K : Type} [Field K] [NumberField K]
+  (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K) (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f)
+  (L N : C.X.Modules) (hL : ArithCoh.RelativeCanonical.LocallyRankOne L)
+  (hN : ArithCoh.RelativeCanonical.LocallyRankOne N) :
+  CategoryTheory.CategoryStruct.comp (ArithCoh.Deligne.arithmeticBalancedNegativeTwist C E L N hL hN).hom
+      (ArithCoh.DRR.Divisor.insertionSequence E.ι (ArithCoh.RelativeCanonical.sheafTensor L N)).f =
+    ArithCoh.RelativeCanonical.sheafTensorMap (CategoryTheory.CategoryStruct.id L)
+      (ArithCoh.DRR.Divisor.insertionSequence E.ι N).f
+'ArithCoh.Deligne.arithmeticBalancedNegativeTwist_section' depends on axioms: [propext, Classical.choice, Quot.sound]
+ArithCoh.Deligne.arithmeticBalancedNegativeTwist_section {K : Type} [Field K] [NumberField K]
+  (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K) (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f)
+  (L N : C.X.Modules) (hL : ArithCoh.RelativeCanonical.LocallyRankOne L)
+  (hN : ArithCoh.RelativeCanonical.LocallyRankOne N) (W : C.X.Opens) (l : ↑(L.presheaf.obj (Opposite.op W)))
+  (a : ↑((ArithCoh.DRR.Divisor.twistDown E.ι (SheafOfModules.unit C.X.ringCatSheaf)).presheaf.obj (Opposite.op W)))
+  (n : ↑(N.presheaf.obj (Opposite.op W))) :
+  (CategoryTheory.ConcreteCategory.hom
+        (AlgebraicGeometry.Scheme.Modules.Hom.app (ArithCoh.Deligne.arithmeticBalancedNegativeTwist C E L N hL hN).hom
+          W))
+      ((ArithCoh.SerreLambda.sheafTensorSection L (ArithCoh.DRR.Divisor.twistDown E.ι N) W)
+        (l ⊗ₜ[↑(C.X.presheaf.obj (Opposite.op W))]
+          (CategoryTheory.ConcreteCategory.hom
+              (AlgebraicGeometry.Scheme.Modules.Hom.app (ArithCoh.DRR.Divisor.twistDownTensorIso E.ι N hN).hom W))
+            ((ArithCoh.SerreLambda.sheafTensorSection
+                (ArithCoh.DRR.Divisor.twistDown E.ι (SheafOfModules.unit C.X.ringCatSheaf)) N W)
+              (a ⊗ₜ[↑(C.X.presheaf.obj (Opposite.op W))] n)))) =
+    (CategoryTheory.ConcreteCategory.hom
+        (AlgebraicGeometry.Scheme.Modules.Hom.app
+          (ArithCoh.DRR.Divisor.twistDownTensorIso E.ι (ArithCoh.RelativeCanonical.sheafTensor L N) ⋯).hom W))
+      ((ArithCoh.SerreLambda.sheafTensorSection
+          (ArithCoh.DRR.Divisor.twistDown E.ι (SheafOfModules.unit C.X.ringCatSheaf))
+          (ArithCoh.RelativeCanonical.sheafTensor L N) W)
+        (a ⊗ₜ[↑(C.X.presheaf.obj (Opposite.op W))]
+          (ArithCoh.SerreLambda.sheafTensorSection L N W) (l ⊗ₜ[↑(C.X.presheaf.obj (Opposite.op W))] n)))
+'ArithCoh.Deligne.arithmeticBalancedNegativeTwist_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+ArithCoh.Deligne.arithmeticBalancedNegativeTwist_unique {K : Type} [Field K] [NumberField K]
+  (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K) (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f)
+  (L N : C.X.Modules) (hL : ArithCoh.RelativeCanonical.LocallyRankOne L)
+  (hN : ArithCoh.RelativeCanonical.LocallyRankOne N)
+  (e :
+    ArithCoh.RelativeCanonical.sheafTensor L (ArithCoh.DRR.Divisor.twistDown E.ι N) ≅
+      ArithCoh.DRR.Divisor.twistDown E.ι (ArithCoh.RelativeCanonical.sheafTensor L N))
+  (he :
+    CategoryTheory.CategoryStruct.comp e.hom
+        (ArithCoh.DRR.Divisor.insertionSequence E.ι (ArithCoh.RelativeCanonical.sheafTensor L N)).f =
+      ArithCoh.RelativeCanonical.sheafTensorMap (CategoryTheory.CategoryStruct.id L)
+        (ArithCoh.DRR.Divisor.insertionSequence E.ι N).f) :
+  e = ArithCoh.Deligne.arithmeticBalancedNegativeTwist C E L N hL hN
+'ArithCoh.Deligne.arithmeticBalancedNegativeTwistLambda' depends on axioms: [propext, Classical.choice, Quot.sound]
+ArithCoh.Deligne.arithmeticBalancedNegativeTwistLambda {K : Type} [Field K] [NumberField K]
+  (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K) (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f)
+  (L N : C.X.Modules) (hL : ArithCoh.RelativeCanonical.LocallyRankOne L)
+  (hN : ArithCoh.RelativeCanonical.LocallyRankOne N) :
+  ArithCoh.SerreLambda.arithmeticLambdaLine C
+      (ArithCoh.RelativeCanonical.sheafTensor L (ArithCoh.DRR.Divisor.twistDown E.ι N))
+      ⋯ ≃ₗ[NumberField.RingOfIntegers K]
+    ArithCoh.SerreLambda.arithmeticLambdaLine C
+      (ArithCoh.DRR.Divisor.twistDown E.ι (ArithCoh.RelativeCanonical.sheafTensor L N)) ⋯
+'ArithCoh.Deligne.arithmeticBalancedNegativeInsertion' depends on axioms: [propext, Classical.choice, Quot.sound]
+ArithCoh.Deligne.arithmeticBalancedNegativeInsertion {K : Type} [Field K] [NumberField K]
+  (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K) (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f)
+  (L N : C.X.Modules) (hL : ArithCoh.RelativeCanonical.LocallyRankOne L)
+  (hN : ArithCoh.RelativeCanonical.LocallyRankOne N) :
+  TensorProduct (NumberField.RingOfIntegers K)
+      (ArithCoh.SerreLambda.arithmeticLambdaLine C
+        (ArithCoh.RelativeCanonical.sheafTensor L (ArithCoh.DRR.Divisor.twistDown E.ι N)) ⋯)
+      ↥↑(ArithCoh.DRR.Divisor.curveAcyclicQuotientData C.toProjectiveFlatRelativeCurve E
+              (ArithCoh.RelativeCanonical.sheafTensor L N) ⋯).lattice ≃ₗ[NumberField.RingOfIntegers K]
+    ArithCoh.SerreLambda.arithmeticLambdaLine C (ArithCoh.RelativeCanonical.sheafTensor L N) ⋯
+WHOLE ORIGINAL BALANCED KERNEL SQUARE:
+∀ {K : Type} [inst : Field K] [inst_1 : NumberField K] (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K)
+  (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f) (L N : C.X.Modules)
+  (hL : ArithCoh.RelativeCanonical.LocallyRankOne L) (hN : ArithCoh.RelativeCanonical.LocallyRankOne N),
+  CategoryTheory.CategoryStruct.comp (ArithCoh.Deligne.arithmeticBalancedNegativeTwist C E L N hL hN).hom
+      (ArithCoh.DRR.Divisor.insertionSequence E.ι (ArithCoh.RelativeCanonical.sheafTensor L N)).f =
+    ArithCoh.RelativeCanonical.sheafTensorMap (CategoryTheory.CategoryStruct.id L)
+      (ArithCoh.DRR.Divisor.insertionSequence E.ι N).f
+EVERY ORIGINAL PURE SECTION/SAME MULTIPLICATION:
+∀ {K : Type} [inst : Field K] [inst_1 : NumberField K] (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K)
+  (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f) (L N : C.X.Modules)
+  (hL : ArithCoh.RelativeCanonical.LocallyRankOne L) (hN : ArithCoh.RelativeCanonical.LocallyRankOne N) (W : C.X.Opens)
+  (l : ↑(L.presheaf.obj (Opposite.op W)))
+  (a : ↑((ArithCoh.DRR.Divisor.twistDown E.ι (SheafOfModules.unit C.X.ringCatSheaf)).presheaf.obj (Opposite.op W)))
+  (n : ↑(N.presheaf.obj (Opposite.op W))),
+  (CategoryTheory.ConcreteCategory.hom
+        (AlgebraicGeometry.Scheme.Modules.Hom.app (ArithCoh.Deligne.arithmeticBalancedNegativeTwist C E L N hL hN).hom
+          W))
+      ((ArithCoh.SerreLambda.sheafTensorSection L (ArithCoh.DRR.Divisor.twistDown E.ι N) W)
+        (l ⊗ₜ[↑(C.X.presheaf.obj (Opposite.op W))]
+          (CategoryTheory.ConcreteCategory.hom
+              (AlgebraicGeometry.Scheme.Modules.Hom.app (ArithCoh.DRR.Divisor.twistDownTensorIso E.ι N hN).hom W))
+            ((ArithCoh.SerreLambda.sheafTensorSection
+                (ArithCoh.DRR.Divisor.twistDown E.ι (SheafOfModules.unit C.X.ringCatSheaf)) N W)
+              (a ⊗ₜ[↑(C.X.presheaf.obj (Opposite.op W))] n)))) =
+    (CategoryTheory.ConcreteCategory.hom
+        (AlgebraicGeometry.Scheme.Modules.Hom.app
+          (ArithCoh.DRR.Divisor.twistDownTensorIso E.ι (ArithCoh.RelativeCanonical.sheafTensor L N) ⋯).hom W))
+      ((ArithCoh.SerreLambda.sheafTensorSection
+          (ArithCoh.DRR.Divisor.twistDown E.ι (SheafOfModules.unit C.X.ringCatSheaf))
+          (ArithCoh.RelativeCanonical.sheafTensor L N) W)
+        (a ⊗ₜ[↑(C.X.presheaf.obj (Opposite.op W))]
+          (ArithCoh.SerreLambda.sheafTensorSection L N W) (l ⊗ₜ[↑(C.X.presheaf.obj (Opposite.op W))] n)))
+ORIGINAL BALANCED NONACYCLIC INSERTION:
+{K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K) →
+        (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f) →
+          (L N : C.X.Modules) →
+            (hL : ArithCoh.RelativeCanonical.LocallyRankOne L) →
+              (hN : ArithCoh.RelativeCanonical.LocallyRankOne N) →
+                TensorProduct (NumberField.RingOfIntegers K)
+                    (ArithCoh.SerreLambda.arithmeticLambdaLine C
+                      (ArithCoh.RelativeCanonical.sheafTensor L (ArithCoh.DRR.Divisor.twistDown E.ι N)) ⋯)
+                    ↥↑(ArithCoh.DRR.Divisor.curveAcyclicQuotientData C.toProjectiveFlatRelativeCurve E
+                            (ArithCoh.RelativeCanonical.sheafTensor L N) ⋯).lattice ≃ₗ[NumberField.RingOfIntegers K]
+                  ArithCoh.SerreLambda.arithmeticLambdaLine C (ArithCoh.RelativeCanonical.sheafTensor L N) ⋯

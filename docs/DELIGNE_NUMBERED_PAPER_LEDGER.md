@@ -33,6 +33,18 @@ whole-paper or whole-branch completion receipt.
 | §10 metrizing Ic² | Root metric and connection lane | Ic² metric, exact-sequence/Bott–Chern comparison and (10.4.1) for the same algebraic Ic² map | Root Jorgenson, algebraic Ic² supplied here |
 | §11.1–11.4 theorem | Root analytic work; actual geometric dualizing-line glue now published | Same canonical (11.1.1) map, Φ curvature/additivity/Serre-duality (11.1.2–4), rank/degree reduction, metric independence, genus constant and exact convention comparison | Root Jorgenson; canonical maps/coherence supplied here |
 
+## Current actual §7.4 receiver
+
+Published `9e98b0125` proves ordinary negative-Cartier pairing tensor and
+native evaluation. Fresh balanced receiver `ArithmeticBalancedNegativeTwist`
+constructs ORIGINAL L⊗N(-E)≅(L⊗N)(-E), its WHOLE coefficient-one kernel
+square/every-section normalization/frame-cover uniqueness, then actual
+arithmetic lambda transport and original nonacyclic insertion. Receipt
+`codex-deligne-balanced-negative-twist-20261029`:687owners/3configs,
+6standard-only ordinary reports/all types/actual-map guards. This supplies
+the next actual cube insertion slot; it does not close graded/model/base-change
+cube coherence,Ic²,9.8/9.9,independent Mumford12,derivedRΓ/Serre or metrics.
+
 ## Completed required geometric glue
 
 Root Jorgenson `bd5aa1830` integrates the actual original arithmetic-surface
