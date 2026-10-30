@@ -3,6 +3,18 @@
 Updated 2026-10-30. Assignment: `CODEX_ASSIGNMENT.md`. Root Lean additions are under
 `RequestProject/Jorgenson/Degeneration/`; separately owned checked cross-branch inputs are integrated unchanged.
 
+## Latest checked compact original spin heat equation
+
+The SAME compact plumbing Hilbert space/resolvent defines the normalized 4*t CFC heat
+operator, with positive-time semigroup and contraction laws. Every positive-time
+output belongs to the ORIGINAL normalized global Laplacian domain with exact action.
+Actual operator-norm/vector differentiation proves the ORIGINAL heat equation; neither
+the domain nor evolution is assumed. Four fresh owners/21 ordinary standard-only
+reports/all types/defaults and recursive prior pins PASS. Strong initial convergence,
+compact parametrix/gluing, full geometric Hodge identification and subsequent paper
+endpoints remain open.
+Receipt: `verification/jorgenson-degeneration-plumbing-spin-heat-equation-20261030/receipt.json`.
+
 ## Latest checked completed original second-order graph comparison
 
 The genuine supported mode comparison now extends to the completion of its ORIGINAL
