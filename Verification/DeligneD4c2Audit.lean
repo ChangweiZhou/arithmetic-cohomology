@@ -16,7 +16,7 @@ open ArithCoh.Deligne ArithCoh.UniversalWeierstrass
 #print axioms lamEquiv
 #print axioms lamModelIso
 #print axioms cechN_yEquiv
-#print axioms lam0Equiv
+#print axioms lam0EquivDeligne
 #print axioms cechNeg_prodComm
 #print axioms modelNeg_isQIso
 #print axioms lamNegEquiv

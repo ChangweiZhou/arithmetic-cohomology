@@ -27,7 +27,9 @@ This file reuses them; it writes no new models.
 * **`lamEquiv`, `lamNegEquiv`**: the old `λ(𝒪(±n·O))` is canonically Deligne's
   `det RΓ(𝒪(±n·O))`. **`lamModelIso`**, **`lamNegModelIso`**: for **any** perfect model of the
   Čech complex, D1c's `modelIso` identifies its determinant with the old line.
-* **`lam0Equiv`**: for `n = 0`, the old `lam W 0` is the line `detCx H⁰ H¹` of D4b-2b's
+* **`lam0EquivDeligne`** (renamed from `lam0Equiv` on 2026-10-30, since `LambdaCompare.lean`
+  declares `ArithCoh.UniversalWeierstrass.lam0Equiv : lam W 0 ≃ lambdaO W`): for `n = 0`, the
+  old `lam W 0` is the line `detCx H⁰ H¹` of D4b-2b's
   `weierstrassData`, compared through the complex isomorphism `O(D₊Y) ≅ I_O^0` (`yEquivMtw`).
   So the λ(𝒪) on which `SerreData.det (weierstrassData W)` acts is the old `λ(𝒪)`.
 
@@ -145,7 +147,7 @@ lemma cechN_yEquiv {K : Type} [CommRing K] [Nontrivial K] (W : WeierstrassCurve 
 
 /-- **`λ(𝒪)`: the old line is the line of `weierstrassData`** (D4b-2b), on which
 `SerreData.det` acts. -/
-def lam0Equiv {K : Type} [CommRing K] [Nontrivial K] (W : WeierstrassCurve K) :
+def lam0EquivDeligne {K : Type} [CommRing K] [Nontrivial K] (W : WeierstrassCurve K) :
     lam W 0 ≃ₗ[K] detCx (R := K) (H0 W) (H1 W) 1 1 :=
   (lamModelIso W 0 ((w_model_isQIso W).comp (isQIso_of_iso _ _ (cechN_yEquiv W)))
     (weierstrass_H0_rank W) (weierstrass_H1_rank W)).symm

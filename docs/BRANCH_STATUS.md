@@ -20,6 +20,14 @@ Updated 2026-10-28 for `codex/mumford-branch` (newest entry first; the 2026-10-1
 This page is the branch's current navigation and proof-boundary summary;
 dated reports remain historical evidence.
 
+## Claude worker C MT3, 2026-10-30: `lam0Equiv` name clash fixed
+
+D4c-2's `ArithCoh.UniversalWeierstrass.lam0Equiv` (`Deligne/WeierstrassTwist.lean`) is renamed
+`lam0EquivDeligne`; `LambdaCompare.lean`'s `lam0Equiv` keeps its name. Consumer
+`Verification/DeligneD4c2Audit.lean` updated. The two modules now import together.
+Receipt `verification/universal_weierstrass/RECEIPT_2026-10-30_MT3_lam0Equiv_rename.txt`
+(19 reports, standard axioms; includes the D4c-2 audit rerun).
+
 ## Claude worker C MT2, 2026-10-30: genus 0, `λ(𝒪)^{⊗12} ≃ ⟨ω, ω⟩` on `ℙ¹_R`
 
 New module `Deligne/MumfordP1`. `P1Cover.selfLam`: `λ(L_{xⁿ})` on `P1Cover.self` is the Laurent-model
