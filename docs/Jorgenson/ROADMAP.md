@@ -6,7 +6,16 @@ branch, including `Degeneration/` (D1b, D2, D4, D5, D6 and the spin part of D3).
 Mumford collaborators keep their branches.
 
 This file is a scoping report produced from the paper (read in full) and spot checks of the Lean
-source. A critic review follows in `ROADMAP_REVIEW.md` once it is done.
+source. **Read `ROADMAP_REVIEW.md` first.** An independent critic review (2026-10-30) confirmed 21 of 23 factual
+claims below. It found three blockers in the plan:
+
+- **B1.** `OneNodeDegeneration` and `MumfordNormData` can be inhabited by constants, so "inhabit them"
+  is not a meaningful milestone.
+- **B2.** For G8, restate Thm 3.13 for the analytic invariant J of Thm 1.2 instead of porting Φ.
+- **B3.** The g = 2 repair below leaves a free constant.
+
+It also proposes a revised critical path, with Phase 0 and the conditional milestone M0. Where the
+two documents disagree, the review takes precedence until this file is revised.
 
 Worktree `/home/user/jorgenson`, branch `jorgenson/branch` @ `64ad23dcc`. Read-only review.
 Primary source: the 30 May 2019 PDF (49 pp.), read in full. Lean was spot-checked by grep and by reading the source.
