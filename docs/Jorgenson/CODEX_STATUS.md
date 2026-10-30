@@ -3,6 +3,18 @@
 Updated 2026-10-30. Assignment: `CODEX_ASSIGNMENT.md`. Root Lean additions are under
 `RequestProject/Jorgenson/Degeneration/`; separately owned checked cross-branch inputs are integrated unchanged.
 
+## Latest checked logarithmic second-order covariance
+
+The SAME supported global normalized Laplacian output has receiving coefficient equal
+to the literal weighted second-order differential. Its logarithmic spin half-frame
+transformation, conjugate-Jacobian cancellation and weighted covariance are proved
+from real derivatives. Both transformed weights are exactly the ORIGINAL collar spin
+metric and hyperbolic density. Four fresh owners/21 ordinary standard-only reports,
+all types/defaults and recursive prior source pins PASS. The original radial-model
+operator comparison, geometric Hodge-map identification and compact heat gluing remain
+open; this does not close relative/cusp/Fay/all-genus paper endpoints.
+Receipt: `verification/jorgenson-degeneration-plumbing-spin-log-differential-20261030/receipt.json`.
+
 ## Latest checked cutoff identity for the same global output
 
 The actual supported normalized Laplacian output is represented by a produced smooth
