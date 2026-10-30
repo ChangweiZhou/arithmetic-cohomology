@@ -20,6 +20,13 @@ Updated 2026-10-28 for `codex/mumford-branch` (newest entry first; the 2026-10-1
 This page is the branch's current navigation and proof-boundary summary;
 dated reports remain historical evidence.
 
+## Claude worker J MT7e, 2026-10-30: `stepW_bc` (base change of a divisor step)
+
+New modules `Deligne/BCStepW0`, `Deligne/BCStepW`. **General.** `GDivBC.stepW_bc` is proved, with
+`stepW_bc_left` and `stepW_bc_right`, the seven one-arrow lemmas, `gStep_trE`, `extApp` and the
+instance shortcuts. It elaborates under the default limits. The method is `local irreducible gStep`,
+unification-produced arguments, `extApp` and `Eq.trans` chains (status doc MT7e). Receipt
+`verification/universal_weierstrass/RECEIPT_2026-10-30_MT7e_stepW_bc.txt` (17 reports).
 ## Claude worker E MT7d, 2026-10-30: `castLam` bridge; named steps for base change (handoff)
 
 New module `Deligne/BCStepCast`. **General.** `castLam`, `castLamT`, `GDivStep.stepW_cast`,

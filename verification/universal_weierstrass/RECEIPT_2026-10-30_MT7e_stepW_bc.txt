@@ -1,0 +1,65 @@
+# Receipt (targeted: the listed modules' oleans were deleted and rebuilt; imports are covered by earlier receipts)
+date_utc: 2026-10-30T21:16:02Z
+git_head_before_commit: 3cff1c6798a73872db0b81cc5cb9d58a07ecb1d7
+lean: Lean (version 4.28.0, x86_64-unknown-linux-gnu, commit 7e01a1bf5c70fc6167d49c345d3bf80596e9a79b, Release)
+lake: Lake version 5.0.0-src+7e01a1b (Lean version 4.28.0)
+mathlib checkout HEAD: 8f9d9cff6bd728b17a24e163c9402775d9e6a365
+
+## sha256 of checked sources
+808b6198666057ee3047a80b1561d6b678cc910326656646f80bf232f218fbcb  RequestProject/Deligne/BCStepW0.lean
+97c6ed630142bdda14186ce17d4f969ed01024c47cd65f8eb4ad16aa4bf48f26  RequestProject/Deligne/BCStepW.lean
+79ee5a3b28a400795f643c37eaf288545c272699862886679a29482850f88651  Verification/DeligneMT7eAudit.lean
+
+## command 1: lake build RequestProject.Deligne.BCStepW0 RequestProject.Deligne.BCStepW
+⚠ [2312/2382] Replayed RequestProject.Deligne.DetExact
+⚠ [2313/2382] Replayed RequestProject.Deligne.DetCompat
+⚠ [2371/2382] Replayed RequestProject.Deligne.LineInvertible
+⚠ [2373/2382] Replayed RequestProject.Deligne.TwoTermComp
+⚠ [2766/2913] Replayed RequestProject.Deligne.HermitianCompare
+⚠ [2767/2913] Replayed RequestProject.Deligne.TwoTermModel
+⚠ [2768/2913] Replayed RequestProject.Deligne.TwoTermBaseChange
+⚠ [2770/2913] Replayed RequestProject.Deligne.Norm
+⚠ [2774/2913] Replayed RequestProject.Deligne.LocSign
+⚠ [2775/2913] Replayed RequestProject.Deligne.GradedLine
+⚠ [2776/2913] Replayed RequestProject.Deligne.DetFunctor
+⚠ [2777/2913] Replayed RequestProject.Deligne.ComplexSES
+⚠ [2784/2913] Replayed RequestProject.Deligne.CohModel
+⚠ [2787/2913] Replayed RequestProject.Deligne.UniversalModel
+⚠ [2788/2913] Replayed RequestProject.Deligne.TwoChart
+⚠ [2789/2913] Replayed RequestProject.Deligne.DualComplex
+⚠ [2790/2913] Replayed RequestProject.Deligne.TwoChartDuality
+⚠ [2826/2913] Replayed RequestProject.Deligne.NormVirtual
+⚠ [8054/8077] Replayed RequestProject.Deligne.ProjectiveLine
+⚠ [8061/8077] Replayed RequestProject.Deligne.P1Duality
+⚠ [8064/8077] Replayed RequestProject.Deligne.DetPairing
+⚠ [8066/8077] Replayed RequestProject.Deligne.StepCanon
+⚠ [8071/8077] Replayed RequestProject.Deligne.DivisorCanonModels
+⚠ [8074/8077] Replayed RequestProject.Deligne.BCStepData
+⚠ [8075/8077] Replayed RequestProject.Deligne.BCStepCast
+✔ [8076/8077] Built RequestProject.Deligne.BCStepW0 (11s)
+⚠ [8077/8077] Built RequestProject.Deligne.BCStepW (98s)
+Build completed successfully (8077 jobs).
+exit_code: 0
+
+## command 2: lake env lean Verification/DeligneMT7eAudit.lean
+'ArithCoh.Deligne.BC.projBCJ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.BC.finBCJ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.BC.freeSelfJ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.BC.projPiJ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.BC.finPiJ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.BC.extApp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.BC.gStep_trE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.BC.GDivBC.bcStepW_cast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.BC.GDivBC.bcStepW_gStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.BC.GDivBC.bcStepW_compIso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.BC.GDivBC.bcStepW_changeB' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.BC.GDivBC.stepS_cast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.BC.GDivBC.stepS_changeB'' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.BC.GDivBC.stepS'_tr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.BC.GDivBC.stepW_bc_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.BC.GDivBC.stepW_bc_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.BC.GDivBC.stepW_bc' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit_code: 0
+
+## source scan: grep -nwE sorry|admit|axiom|unsafe|implemented_by|native_decide (lines containing #print axioms removed)
+(no matches)

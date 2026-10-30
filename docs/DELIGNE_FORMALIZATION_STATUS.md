@@ -16,6 +16,41 @@ is inferred from a smooth-family theorem.
 
 
 
+### Worker J MT7e: `stepW_bc`, the base change of a divisor step (2026-10-30)
+
+Modules `Deligne/BCStepW0.lean`, `Deligne/BCStepW.lean`. Receipt
+`verification/universal_weierstrass/RECEIPT_2026-10-30_MT7e_stepW_bc.txt`; audit
+`Verification/DeligneMT7eAudit.lean` (17 reports, `[propext, Classical.choice, Quot.sound]`).
+**General.** No `maxHeartbeats`, `maxRecDepth` or `synthInstance` option is set.
+
+| Declaration | Statement | Status |
+|---|---|---|
+| `projBCJ`, `finBCJ`, `freeSelfJ`, `projPiJ`, `finPiJ` | `Projective`/`Finite` of `S ⊗ X`, `Free A A`, `Projective`/`Finite` of `Fin n → A` (used as `local instance` shortcuts) | **general**, proved |
+| `extApp ν e` | `⋀ᵛ e ν` with `ν` first | **general**, definition |
+| `gStep_trE` | `gStep_tr` with `extApp` | **general**, proved |
+| `GDivBC.bcStepW_cast`, `bcStepW_gStep`, `bcStepW_compIso`, `bcStepW_changeB` | the `R` side, from `bcDet (castLam (stepW⁻¹ (φ' ⊗ ν)))` to `stepBC'⁻¹ (bcDet φ' ⊗ extBCR ν)` | **general**, proved |
+| `GDivBC.stepS_cast`, `stepS_changeB'`, `stepS'_tr` | the `S` side, from `castLam (stepW_S(fS)⁻¹ (…))` to `stepBC'⁻¹ (…)` (`gStep_trE` with `e0'`, `piScalarRight`, `e0`, `eV`, `eT`, `hi0`, `hπ0`) | **general**, proved |
+| `GDivBC.stepW_bc_left`, `stepW_bc_right`, **`GDivBC.stepW_bc`** | `modelIso (hBc) BS.model (bcDet (castLam B (stepW_R⁻¹ (φ' ⊗ ν)))) = castLam BS (stepW_S(fS)⁻¹ ((castLam B'S)⁻¹ (modelIso (hB'c) B'S.model (bcDet (castLam B' φ'))) ⊗ extApp (extBCR ν) eV))` | **general**, proved |
+
+What made it elaborate (strategy 1 of the MT7d handoff, and three findings):
+1. `attribute [local irreducible] gStep`. With it, `bcStepW_gStep` and `bcStepW_compIso`
+   (E's `L1b`, `L1c`) close as terms. Without it they hit `maxRecDepth` or time out.
+2. The bound arguments are left to unification (`(x : _)`, `(β : _)`). Writing
+   `detCx … ⊗[S] ⋀[S]^v (S ⊗[R] G.V)` by hand costs a `whnf` timeout.
+3. `extApp ν e`, with `ν` first. With `map v eV.toLinearMap x`, the type `S ⊗[R] G.V` was taken
+   from `eV`'s declared type. That type carries `Submodule.addCommMonoid` and the `Module S S` found
+   by search, through `LieAlgebra.ofAssociativeAlgebra`. The step's own type comes from
+   `ShortExact.baseChange`, with `AddCommGroup.toAddCommMonoid` and `Algebra.toModule`. Both are
+   the same up to definitional unfolding, but comparing them inside `⋀`/`CliffordAlgebra` timed
+   out. I found this with a syntactic expression-diff tactic in scratch.
+4. The final assembly uses `Eq.trans` chains, not `rw`. Each `rw` runs `kabstract` over many
+   `DFunLike.coe` subterms and timed out. The instance shortcuts cut type-class time. The search for
+   `Module.Free S S` otherwise runs through the Dedekind, Artinian and `Pic` instances.
+
+Next: steps 1–5 of the MT7c list: `sDiv` instance of the comparison data
+(`eV = sV_S⁻¹ ∘ qBC ∘ (S ⊗ sV)`, `heV`, `c₀ = prodRight`, `c₁ = refl`), `fframe`, `fstep`,
+`presElt`, `canonBiadd` base change, then `p1Mumford` and the 9.9 assembly.
+
 ### Worker E MT7d: the `castLam` bridge; named steps; handoff for `stepW_bc` (2026-10-30)
 
 Module `Deligne/BCStepCast.lean`. Receipt
@@ -344,7 +379,7 @@ Nothing below claims a solution of the problems; it records which curve parts th
 | Item | What Deligne asks | What the branch proves for curves (`N = 1`) |
 |---|---|---|
 | **Problem 2.1.2** | for proper flat `f`, relative dimension `N`, `P` isobaric of weight `N + 1`: construct "functorially" a line bundle `I_{X/S}P(Vᵢ)` with `c¹ = ∫_{X/S} P(c(Vᵢ))` | general `P`: **open**. Weight-2 building blocks: `P = c¹c¹` is `⟨det Vᵢ, det Vⱼ⟩` (**general** on `P1Cover`, chart-trivial); `P = c²` is `Ic²` by (9.7.2) (**general** line algebra, `ic2`). No functor `I_{X/S}P` for arbitrary `P` is defined |
-| (2.1.3) | functor on isomorphisms of bundles; compatible with base change | naturality in isomorphisms: `modelIso`, `ic2Map`, `rr12_nat` (**general**). Base change: `λ` (MT5, MT6c), pairing lines (MT6d), `SES.lamAdd` (F2) **general**; `canonBiadd` base change in progress (worker E); `ic2Add` base change **open** |
+| (2.1.3) | functor on isomorphisms of bundles; compatible with base change | naturality in isomorphisms: `modelIso`, `ic2Map`, `rr12_nat` (**general**). Base change: `λ` (MT5, MT6c), pairing lines (MT6d), `SES.lamAdd` (F2) **general**; `canonBiadd` base change in progress (`stepW_bc` done, MT7e, worker J); `ic2Add` base change **open** |
 | (2.1.4) | `λ ∈ 𝒪_S^*` acting on `V_j` acts by `λ^{n_j}` | **open** (not stated on the branch) |
 | (2.1.5) | additivity in `P` | **open** as a statement (no `I_{X/S}P` for general `P`) |
 | (2.1.6) | additivity for exact sequences | `λ`: `SES.lamAdd` (VB2; Koszul-corrected `detSESK`); `Ic²`: `SES.ic2Add` with the factor `⟨det E', det E''⟩` (VB3); `⟨,⟩` of line bundles: biadditivity. All **general** for chart bundles on two-chart curves / `P1Cover`. Deligne's sign problems: handled only through the `detSESK` convention |
