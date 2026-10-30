@@ -169,6 +169,34 @@ first-projection computation) and `c₀ = prodRight`, `c₁ = refl` (`cech_L_bas
 for `presElt`; (4) `presBiadd`/`canonBiadd` via `canonBiadd_eq` over `S` with the presentation
 `(n, unitBC W, movBC ξ)`, transporting along `unitBC (a b) = unitBC a * unitBC b` by stating
 everything for variables `X` with `hX : X = …` (as `fstep` already does).
+### Worker H handoff (2026-10-30): after H3a/H3b; Steps 1–2 not started (context limit)
+
+**Done (receipted):** 3a degree (H3a), 3b Deligne's symmetry (H3b). See those sections.
+
+**Next steps, in order.**
+1. *Restate the "canonical up to sign" rows with `prSymmDeg`* (cheap, uses only H3a/H3b):
+   `thetaBeta` (factor `(−1)^{deg s}`, `degL_inv`), `thetaVar2P1`, `mDetMul` (cross term
+   `prComm a b` ↦ `prSymmDeg a b`), `mPrDual`, `pairDetDiff`/`GDiv` difference form (two-chart
+   curves: needs a two-chart degree, or restrict to `P1Cover`). Each restated row becomes
+   "canonical" in the audit table.
+2. *Step 1, Serre inputs* (`RRSerre`/`RROmega`; not started). Precise target, for
+   `Ω : OmegaData C`, `T t := traceDualOf Ω t`, `t' := Ω.w * t⁻¹`:
+   - involutivity: `∃ ε, ε² = 1 ∧ serreOfTrace C (T t') =
+     ((C.lamOfEq h).trans (serreOfTrace C (T t)).symm).trans (smulOfUnit ε)` with
+     `h : Ω.w * t'⁻¹ = t`;
+   - multiplicativity: compatibility of `serreOfTrace (T (ab))` with `serreOfTrace (T a)`,
+     `serreOfTrace (T b)` through `mDetMul`/`mPrMul` (no `mulLine` exists on the Serre side yet; it
+     has to be defined first).
+   Missing infrastructure (grep found none): double duality for D4d-1's `SerreData`
+   (`p1BundleData (bm t)` vs `p1BundleData (bm t')` through `dualM (bm' t)` and the frames
+   `Ω.c0`, `Ω.c1`, `Ω.δe`); symmetry of the determinant of a perfect pairing of two-term
+   complexes, with its sign. Also G's rescaling lemma `var2Pr (c • sL) = c⁻¹ • var2Pr sL`.
+3. *Step 2, `ε² = 1`* in `Resp761`/`Resp762`: needs Step 1 and the slot coherence of
+   `canonBiadd` with `prBiadd2` (S76a handoff, item 2).
+4. *Open from H3b:* a disjoint pair of moving sections of `L_w`, `L_t` for every `(w, t)` (moving
+   lemma with avoidance; then `isDeligneSymm_unique` makes Deligne's symmetry unconditional);
+   `χ(f) = N_{div}(f)` for D3d-2c's character (not needed for H3b).
+
 ### Worker H H3b: Weil reciprocity on `P1Cover`s; `prSymm` with true degrees is Deligne's symmetry (2026-10-30)
 
 Modules `Deligne/SymmLocal`, `Deligne/SymmSwap`, `Deligne/SymmDeligne`, `Deligne/SymmP1`. Receipt

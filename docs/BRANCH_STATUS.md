@@ -88,6 +88,12 @@ what each item asks and which curve parts the branch proves:
 
 The problems themselves stay open. Documentation only; no new Lean.
 
+## Claude worker H handoff, 2026-10-30
+
+H3a (degree) and H3b (Deligne's symmetry) are receipted and pushed. Steps 1 (Serre involutivity,
+multiplicativity) and 2 (`ε² = 1`) are **not started**; status doc "Worker H handoff" gives the
+precise targets and the missing infrastructure.
+
 ## Claude worker H H3b, 2026-10-30: Weil reciprocity on `P1Cover`s; Deligne's symmetry
 
 New modules `Deligne/SymmLocal`, `Deligne/SymmSwap`, `Deligne/SymmDeligne`, `Deligne/SymmP1`
