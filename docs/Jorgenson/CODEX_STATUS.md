@@ -3,6 +3,16 @@
 Updated 2026-10-29. Assignment: `CODEX_ASSIGNMENT.md`. Root Lean additions are under
 `RequestProject/Jorgenson/Degeneration/`; separately owned checked cross-branch inputs are integrated unchanged.
 
+## Latest checked geometric Hodge quadratic energy
+
+Twice the genuine integrated original covector energy equals4 times the ORIGINAL closed
+coefficient-dbar output norm squared. This consumes the computed orthonormal-frame metric
+and its original grafted-area integral. One fresh owner/5 ordinary standard-only reports,
+all actual types/default limits PASS. This is the quadratic-form identity; actual paper
+Hodge/adjoint/Laplacian identification, self-adjoint scaling and full second-order/cutoff
+gluing remain OPEN. No operator identification is inferred from this definition alone.
+Receipt: `verification/jorgenson-degeneration-plumbing-spin-hodge-energy-20261030/receipt.json`.
+
 ## Latest checked geometric antiholomorphic form metric
 
 The actual conformal real tangent frame has proved unit norms, orthogonality and an
