@@ -3,6 +3,20 @@
 Updated 2026-10-29. Assignment: `CODEX_ASSIGNMENT.md`. Root Lean additions are under
 `RequestProject/Jorgenson/Degeneration/`; separately owned checked cross-branch inputs are integrated unchanged.
 
+## Latest checked original global dbar native form norm
+
+The ORIGINAL global dbar form norm is the integral of a PRODUCED continuous nonnegative,
+chart-independent scalar against the SAME original grafted area. Its value is original
+H|dbar|² divided by original area density; both original transition laws prove invariance.
+Partition-piece integrability is proved, and the SAME original closed dbar operator on actual
+supported chart sections has squared form norm EXACTLY the SINGLE original chart H|localDbar u|²
+integral. No form norm/area/metric/operator identity is assumed. Joint imports with the actual
+neck modes and native-coordinate guards are checked, including distinctly named local instances.
+Five fresh owners/22 ordinary standard-only reports/all actual types/default limits PASS.
+This is the UNSCALED coefficient form norm. Integrated radial factor energy, true paper
+form-metric/Laplacian scaling/full graph,compact gluing/relative traces/cusps/full paper remain OPEN.
+Receipt: `verification/jorgenson-degeneration-plumbing-spin-dbar-native-norm-20261030/receipt.json`.
+
 ## Latest checked completed geometric local comparison
 
 Literal original profile/annulus/radial test factories and original surface/radial Hilbert

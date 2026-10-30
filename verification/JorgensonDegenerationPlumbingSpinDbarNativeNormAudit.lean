@@ -1,0 +1,55 @@
+import RequestProject.Jorgenson.Degeneration.SurfaceDbarAreaEnergy
+import RequestProject.Jorgenson.Degeneration.PlumbingSpinDbarAreaEnergy
+import RequestProject.Jorgenson.Degeneration.PlumbingSpinDbarPartitionEnergy
+import RequestProject.Jorgenson.Degeneration.PlumbingSpinDbarNativeNorm
+import RequestProject.Jorgenson.Degeneration.PlumbingSpinChartDbarNorm
+import RequestProject.Jorgenson.Degeneration.PlumbingGraftedMetric
+import RequestProject.Jorgenson.Degeneration.PlumbingSpinNeckModes
+
+#print axioms ArithCoh.Jorgenson.Degeneration.lineDbarAreaDensity
+#print axioms ArithCoh.Jorgenson.Degeneration.lineDbarAreaDensity_transition
+#print axioms ArithCoh.Jorgenson.Degeneration.surfaceDbarAreaEnergy
+#print axioms ArithCoh.Jorgenson.Degeneration.surfaceDbarAreaEnergy_chart
+#print axioms ArithCoh.Jorgenson.Degeneration.surfaceDbarAreaEnergy_nonneg
+#print axioms ArithCoh.Jorgenson.Degeneration.surfaceDbarAreaEnergy_continuous
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinDbarAreaEnergy_coordinate
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinDbarPartitionEnergy_continuous
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinDbarPartitionEnergy_support
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinDbarPartitionEnergy_coordinate
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinDbarPartitionEnergy_integrable
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinDbarPartitionEnergy_integral
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinDbarAreaEnergy_partition
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinDbarAreaEnergy_integrable
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinDbarAreaEnergy_integral
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinDbar_native_norm_sq
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinChartDbarAreaEnergy_support
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinChartDbarAreaEnergy_integral
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinChartDbar_norm_sq
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedMetric_exterior_weight
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedMetric_neck_weight
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedCoreLength_exact
+
+#check @ArithCoh.Jorgenson.Degeneration.lineDbarAreaDensity
+#check @ArithCoh.Jorgenson.Degeneration.lineDbarAreaDensity_transition
+#check @ArithCoh.Jorgenson.Degeneration.surfaceDbarAreaEnergy
+#check @ArithCoh.Jorgenson.Degeneration.surfaceDbarAreaEnergy_chart
+#check @ArithCoh.Jorgenson.Degeneration.surfaceDbarAreaEnergy_nonneg
+#check @ArithCoh.Jorgenson.Degeneration.surfaceDbarAreaEnergy_continuous
+#check @ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinDbarAreaEnergy_coordinate
+#check @ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinDbarPartitionEnergy_continuous
+#check @ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinDbarPartitionEnergy_support
+#check @ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinDbarPartitionEnergy_coordinate
+#check @ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinDbarPartitionEnergy_integrable
+#check @ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinDbarPartitionEnergy_integral
+#check @ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinDbarAreaEnergy_partition
+#check @ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinDbarAreaEnergy_integrable
+#check @ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinDbarAreaEnergy_integral
+#check @ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinDbar_native_norm_sq
+#check @ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinChartDbarAreaEnergy_support
+#check @ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinChartDbarAreaEnergy_integral
+#check @ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinChartDbar_norm_sq
+#check @ArithCoh.Jorgenson.Degeneration.Plumbing.graftedMetric_exterior_weight
+#check @ArithCoh.Jorgenson.Degeneration.Plumbing.graftedMetric_neck_weight
+#check @ArithCoh.Jorgenson.Degeneration.Plumbing.graftedCoreLength_exact
+#print ArithCoh.Jorgenson.Degeneration.Spin.annulusModeTest
+#print ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinNeckModeNativeCoordinate
