@@ -4,6 +4,7 @@ import FaltingsRRActualSupportedOriginalGreenCoefficient
 import FaltingsRRActualCartierGreenMetricCovariance
 import FaltingsRRActualCanonicalResidueMetric
 import FaltingsRRHorizontalResidueGreenSymmetry
+import FaltingsRRHorizontalTraceFrameCartierFactorGreen
 
 /-! Phase A3, (R3): the O(E) factor of `ActualRRTraceFramePointNorm`.
 
@@ -389,6 +390,63 @@ theorem actualRRTraceFrameCartierFactor_of_unit_coefficient
   rw [actualRRCartierFactor_coefficient C hregular hdim hSmooth P A hConnected p hp w j i hj,
     div_inv_eq_mul, ← mul_assoc, h]
   rfl
+
+/-- The fibre restriction of Codex's ambient Cartier lift, on the principal open. -/
+def actualRRCartierFactorFibreFrame : Γ(complexFibre C₀ w.embedding, Ug) :=
+  ambientToFibre C w.embedding (D).V
+    ((actualRRCartierFactorPrincipal_spec C hregular hdim hSmooth p hp w i).2.1.trans
+      ((D).dom_le.trans ((complexFibre C₀ w.embedding).basicOpen_le (D).g)))
+    (actualRRCartierFactorAmbient C hregular hdim hSmooth p hp w i)
+
+local notation "GD[" k "]" => (cfPoint% actualRRHorizontalPointOriginalGreenData)
+  (C := C₀) (hregular := hregular) (hdim := hdim) (p := p) (hp := hp)
+  (σ := w.embedding) (j := k) (hSmooth := hSmooth) (P := P w) (A := A w)
+  (hConnected := hConnected w)
+
+/-- **(R3), reduction to the local factor.** Write Codex's fibre Cartier frame as
+`s = λ · t'` near the support point, with `t'` our frozen Green equation. If the
+dP coordinate of `f t₀` has norm `‖λ(c)‖⁻¹`, the two point metrics agree. -/
+theorem actualRRTraceFrameCartierFactor_of_localFactor
+    (j : Fin (primeHorizontalOrderedPoints C₀ E w.embedding).length)
+    (hj : q[w,j] = primeHorizontalOriginalPoint C₀ E w.embedding i)
+    (W₁ : (complexFibre C₀ w.embedding).Opens)
+    (h₁' : W₁ ≤ (complexFibre C₀ w.embedding).basicOpen (GD[j]).1)
+    (h₁U : W₁ ≤ Ug)
+    (hc₁ : (actualHorizontalResidueSupportPoint C E w.embedding i).val default ∈ W₁)
+    (l : Γ(complexFibre C₀ w.embedding, W₁))
+    (hs : affineSectionRestriction h₁U (actualRRCartierFactorFibreFrame C hregular hdim hSmooth p hp w i) =
+      l * affineSectionRestriction h₁' (GD[j]).2.2.1)
+    (hnorm : ‖dCoord ((dP w) (primeHorizontalOriginalPoint C₀ E w.embedding i))
+        (actualRRCartierFactorPointMap C hregular hdim hSmooth p hp w i
+          (actualRRCartierFactorUnit C hregular hdim hSmooth p hp w i))‖ *
+      ‖AffineSchemePoint.sectionEvaluation (complexFibreMap C₀ w.embedding)
+        (complexRationalPointLift C₀ w.embedding W₁
+          (actualHorizontalResidueSupportPoint C E w.embedding i) hc₁) l‖ = 1) :
+    ActualRRTraceFrameCartierFactor C hregular hdim hSmooth P A hConnected p hp w i := by
+  have spec := actualRRCartierFactorPrincipal_spec C hregular hdim hSmooth p hp w i
+  have hUa : IsAffineOpen Ug :=
+    (fibreOpen_isAffine C w.embedding (D).V (D).hV).basicOpen g
+  have hG := TraceFrameCartierGreen.coefficient_div_eq_cotangent_of_eq C₀ w.embedding hSmooth
+    (P w) (A w) (hConnected w) (actualHorizontalResidueSupportPoint C E w.embedding i) (q[w,j]) hj
+    spec.2.2 hUa ((complexFibre C₀ w.embedding).basicOpen_le (GD[j]).1) (GD[j]).1 rfl (GD[j]).2.1
+    ((complexFibreChosenChart C₀ w.embedding hSmooth (q[w,j])).isAffineOpen.basicOpen (GD[j]).1)
+    h₁' h₁U hc₁ (GD[j]).2.2.1 (actualRRCartierFactorFibreFrame C hregular hdim hSmooth p hp w i) l hs
+    (GD[j]).2.2.2.2.1
+  apply actualRRTraceFrameCartierFactor_of_unit_coefficient C hregular hdim hSmooth P A hConnected
+    p hp w i j hj
+  set x := ‖dCoord ((dP w) (primeHorizontalOriginalPoint C₀ E w.embedding i))
+        (actualRRCartierFactorPointMap C hregular hdim hSmooth p hp w i
+          (actualRRCartierFactorUnit C hregular hdim hSmooth p hp w i))‖ with hx
+  set y := ‖AffineSchemePoint.sectionEvaluation (complexFibreMap C₀ w.embedding)
+        (complexRationalPointLift C₀ w.embedding W₁
+          (actualHorizontalResidueSupportPoint C E w.embedding i) hc₁) l‖ with hy
+  have hy0 : y ≠ 0 := by
+    intro h0
+    rw [h0, mul_zero] at hnorm
+    exact zero_ne_one hnorm
+  have hxy : x = y⁻¹ := eq_inv_of_mul_eq_one_left hnorm
+  rw [hxy, inv_mul_eq_div]
+  exact hG
 
 end Codex
 

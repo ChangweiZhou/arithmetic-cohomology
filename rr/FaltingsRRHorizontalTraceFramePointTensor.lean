@@ -1,6 +1,7 @@
 import FaltingsRRHorizontalTensorPointScalar
 import FaltingsRRActualPointCoordinateRefinement
 import RequestProject.Archimedean.ComplexPointInsertion.CoreWeightedHermitian
+import FaltingsRRActualGlobalNativeCartierTensorPointMetric
 
 /-! Phase A3, generic point lemmas for `ActualRRTraceFramePointNorm`.
 
@@ -32,6 +33,9 @@ local macro "pnReceiver%" n:ident : term =>
 local macro "pnScalar%" n:ident : term =>
   return Lean.mkIdent (Lean.mkPrivateNameCore `FaltingsRRHorizontalTensorPointScalar
     (`ArithCoh.Faltings.RiemannRochConstruction ++ n.getId.eraseMacroScopes))
+local macro "pnNative%" n:ident : term =>
+  return Lean.mkIdent (Lean.mkPrivateNameCore `FaltingsRRActualGlobalNativeCartierTensorPointMetric
+    (`ArithCoh.Faltings.RiemannRochConstruction.NativePointTransport ++ n.getId.eraseMacroScopes))
 namespace ArithCoh.Faltings.RiemannRochConstruction.TraceFramePointNorms
 local notation "Γp" => moduleSpecΓFunctor (R := CommRingCat.of ℂ)
 
@@ -232,5 +236,94 @@ theorem omegaCore_pointCongr {X : Scheme.{0}} {F G : X.Modules} (e : F ≅ G)
         H hH) (geometricComplexPointSection F p' W hr' s) := by
   subst h
   rfl
+
+/-- Restriction along `le_rfl` is the identity. -/
+theorem res_refl {X : Scheme.{0}} (F : X.Modules) (W : X.Opens) (s : Γ(F, W)) :
+    F.presheaf.map (homOfLE (le_refl W)).op s = s := by
+  change F.presheaf.map (𝟙 (op W)) s = s
+  exact ConcreteCategory.congr_hom (F.presheaf.map_id _) s
+
+/-- The point value of a pulled-back section, through `pullbackComp`. -/
+theorem pointSection_comp {A B : Scheme.{0}} (f : B ⟶ A) (F : A.Modules)
+    (p : Spec (CommRingCat.of ℂ) ⟶ B) (W : A.Opens)
+    (hpU : Set.range p ⊆ ((f ⁻¹ᵁ W : B.Opens) : Set B))
+    (hW : Set.range (p ≫ f) ⊆ (W : Set A)) (β : Γ(F, W)) :
+    ((Γp).mapIso ((Scheme.Modules.pullbackComp p f).app F)).hom
+      (geometricComplexPointSection ((Scheme.Modules.pullback f).obj F) p (f ⁻¹ᵁ W) hpU
+        (((Scheme.Modules.pullbackPushforwardAdjunction f).unit.app F).app W β)) =
+    geometricComplexPointSection F (p ≫ f) W hW β := by
+  have hs := (pnNative% root_pointSection_pullbackComp) f F p W (f ⁻¹ᵁ W) le_rfl hpU β
+  rw [res_refl] at hs
+  exact hs
+
+/-- Inverse form of `pointSection_comp`. -/
+theorem pointSection_comp_inv {A B : Scheme.{0}} (f : B ⟶ A) (F : A.Modules)
+    (p : Spec (CommRingCat.of ℂ) ⟶ B) (W : A.Opens)
+    (hpU : Set.range p ⊆ ((f ⁻¹ᵁ W : B.Opens) : Set B))
+    (hW : Set.range (p ≫ f) ⊆ (W : Set A)) (β : Γ(F, W)) :
+    (Γp).map ((Scheme.Modules.pullbackComp p f).inv.app F)
+      (geometricComplexPointSection F (p ≫ f) W hW β) =
+    geometricComplexPointSection ((Scheme.Modules.pullback f).obj F) p (f ⁻¹ᵁ W) hpU
+        (((Scheme.Modules.pullbackPushforwardAdjunction f).unit.app F).app W β) := by
+  rw [← pointSection_comp f F p W hpU hW β]
+  change ((Γp).map ((Scheme.Modules.pullbackComp p f).hom.app F) ≫
+    (Γp).map ((Scheme.Modules.pullbackComp p f).inv.app F)) _ = _
+  rw [← Functor.map_comp, Iso.hom_inv_id_app, CategoryTheory.Functor.map_id]
+  rfl
+
+/-- Transport of a point value along an equality of points. -/
+theorem pointSection_congr {X : Scheme.{0}} (F : X.Modules)
+    {p q : Spec (CommRingCat.of ℂ) ⟶ X} (h : p = q)
+    (W : X.Opens) (hp : Set.range p ⊆ (W : Set X))
+    (hq : Set.range q ⊆ (W : Set X)) (s : Γ(F, W)) :
+    (Γp).map ((Scheme.Modules.pullbackCongr h).hom.app F)
+      (geometricComplexPointSection F p W hp s) = geometricComplexPointSection F q W hq s := by
+  subst h
+  change (Γp).map (𝟙 _) _ = _
+  rw [CategoryTheory.Functor.map_id]
+  rfl
+
+/-- **Carrier on point values.** The carrier shape (E-then-point to
+fibre-then-point) sends the point value of a pulled-back section to the point
+value of the other pulled-back section. -/
+theorem carrier_section {X D' Y : Scheme.{0}} (ιE : D' ⟶ X) (ιF : Y ⟶ X) (F : X.Modules)
+    (a : Spec (CommRingCat.of ℂ) ⟶ D') (x : Spec (CommRingCat.of ℂ) ⟶ Y)
+    (h : a ≫ ιE = x ≫ ιF) (W : X.Opens)
+    (ha : Set.range a ⊆ ((ιE ⁻¹ᵁ W : D'.Opens) : Set D'))
+    (hx : Set.range x ⊆ ((ιF ⁻¹ᵁ W : Y.Opens) : Set Y)) (β : Γ(F, W)) :
+    ((Γp).mapIso ((Scheme.Modules.pullbackComp a ιE).app F ≪≫
+        (Scheme.Modules.pullbackCongr h).app F ≪≫
+        (Scheme.Modules.pullbackComp x ιF).symm.app F)).hom
+      (geometricComplexPointSection ((Scheme.Modules.pullback ιE).obj F) a (ιE ⁻¹ᵁ W) ha
+        (((Scheme.Modules.pullbackPushforwardAdjunction ιE).unit.app F).app W β)) =
+    geometricComplexPointSection ((Scheme.Modules.pullback ιF).obj F) x (ιF ⁻¹ᵁ W) hx
+        (((Scheme.Modules.pullbackPushforwardAdjunction ιF).unit.app F).app W β) := by
+  have haW : Set.range (a ≫ ιE) ⊆ (W : Set X) := by
+    rintro _ ⟨y, rfl⟩; exact ha ⟨y, rfl⟩
+  have hxW : Set.range (x ≫ ιF) ⊆ (W : Set X) := by
+    rintro _ ⟨y, rfl⟩; exact hx ⟨y, rfl⟩
+  change (Γp).map ((Scheme.Modules.pullbackComp x ιF).inv.app F)
+    ((Γp).map ((Scheme.Modules.pullbackCongr h).hom.app F)
+      (((Γp).mapIso ((Scheme.Modules.pullbackComp a ιE).app F)).hom _)) = _
+  rw [pointSection_comp ιE F a W ha haW, pointSection_congr F h W haW hxW,
+    pointSection_comp_inv ιF F x W hx hxW]
+
+/-- **Point map of an iso followed by the point-composition shape.** -/
+theorem pointMap_iso_section {X Y : Scheme.{0}} (ιF : Y ⟶ X) {L O : X.Modules} (φ : L ≅ O)
+    (pa : Spec (CommRingCat.of ℂ) ⟶ X) (x : Spec (CommRingCat.of ℂ) ⟶ Y) (h : pa = x ≫ ιF)
+    (W : X.Opens) (hr : Set.range pa ⊆ (W : Set X))
+    (hx : Set.range x ⊆ ((ιF ⁻¹ᵁ W : Y.Opens) : Set Y)) (t : Γ(L, W)) :
+    ((Γp).mapIso ((Scheme.Modules.pullback pa).mapIso φ ≪≫
+        (Scheme.Modules.pullbackCongr h).app O ≪≫
+        (Scheme.Modules.pullbackComp x ιF).symm.app O)).hom
+      (geometricComplexPointSection L pa W hr t) =
+    geometricComplexPointSection ((Scheme.Modules.pullback ιF).obj O) x (ιF ⁻¹ᵁ W) hx
+        (((Scheme.Modules.pullbackPushforwardAdjunction ιF).unit.app O).app W (φ.hom.app W t)) := by
+  have hxW : Set.range (x ≫ ιF) ⊆ (W : Set X) := by
+    rintro _ ⟨y, rfl⟩; exact hx ⟨y, rfl⟩
+  change (Γp).map ((Scheme.Modules.pullbackComp x ιF).inv.app O)
+    ((Γp).map ((Scheme.Modules.pullbackCongr h).hom.app O)
+      ((Γp).map ((Scheme.Modules.pullback pa).map φ.hom) _)) = _
+  rw [pointMap_section, pointSection_congr O h W hr hxW, pointSection_comp_inv ιF O x W hx hxW]
 
 end ArithCoh.Faltings.RiemannRochConstruction.TraceFramePointNorms
