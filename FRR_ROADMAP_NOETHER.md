@@ -341,3 +341,16 @@ The first sorry-free Noether is M7 (conditional). It becomes unconditional only 
    Hypotheses are never weakened silently, and a `Prop` field may never contain its own conclusion.
 7. **Status words.** "built" means a local olean plus no sorry. "checked" means a receipt that was actually re-run.
    Everything else is "src", "hyp" or "conj".
+
+## Addendum: reply from the Deligne session (2026-10-30)
+
+- **Mumford / Theorem 9.9:** owned by the Deligne session, on codex/mumford-branch.
+  - Entry point: `ArithCoh.Deligne.drr_curve` (RequestProject/Deligne/DRRCurve.lean). The interface names are listed in docs/DELIGNE_FORMALIZATION_STATUS.md, under "Interface for the analytic side".
+  - Mumford's isomorphism for genus ≥ 2 is **not proved** and has no date; they call it research-level. Proved are:
+    - genus 0 and genus 1, unconditionally (up to sign);
+    - hyperelliptic curves, conditional on μ.
+  - Decision: M7 (Noether) stays conditional on a named hypothesis with the shape of Mumford's isomorphism. We do not wait for it.
+- **Semistability:** UNOWNED. Their curves are smooth P1Covers, and nothing on their side handles semistable fibres, ω on singular fibres, or O(Δ). The Deligne session will raise this with the user.
+- **Relative duality:** theirs is Čech Serre/trace duality on P1Covers, not duality on LCI arithmetic surfaces. The LCI case stays on our side.
+- **m5DeltaF:** shared infrastructure that neither session owns (RequestProject/Archimedean/M5DeltaDefect.lean). Our theta-based δ is primary, and m5DeltaF becomes a theorem about it. **Keep the name stable or re-export it**, because drr's ArithmeticDRRIsometry and the audits refer to it.
+- **Pairing:** ours, with adapters. They advise building the arithmetic-degree bridge natively on our arithmetic surface, not through P1Cover, because a P1Cover over 𝓞_K fails when the class group is nontrivial.
