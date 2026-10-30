@@ -20,6 +20,15 @@ Updated 2026-10-28 for `codex/mumford-branch` (newest entry first; the 2026-10-1
 This page is the branch's current navigation and proof-boundary summary;
 dated reports remain historical evidence.
 
+## Claude worker D MG2, 2026-10-30: Weierstrass family as a monogenic `P1Cover`; unconditional 9.9(iii)
+
+New module `Deligne/MonogenicWeierstrass`. `wData W` is D4c-3's `y`-line projection as a
+`MonoData` (`yPoly`/`zPoly`, `m = 1`); its restrictions are `resY`/`resZ` by `rfl`. `wOmega`:
+`ω = L_1`. `wLamMono`: `λ(𝒪)` of the cover `≃ rrLamO (weierstrassData W)` by `modelIso`.
+`wRR12Mono`, `wRR12Vec` (B's actual bundles), `wThetaMono`: Theorem 9.9(iii) and the theta form
+for the Weierstrass family **with no hypotheses** (instance only), via C's `wMumford`.
+Receipt `verification/universal_weierstrass/RECEIPT_2026-10-30_MG2_weierstrass_monogenic.txt`
+(10 reports, standard axioms).
 ## Claude worker C MT6d, 2026-10-30: base change of the pairing lines
 
 New module `Deligne/PairBaseChange`: `BC.pairBC`, `P1Cover.prBC` (`S ⊗ ⟨L_a, L_t⟩ ≃ ⟨·,·⟩_{C_S}`).

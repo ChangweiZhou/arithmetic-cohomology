@@ -16,6 +16,35 @@ is inferred from a smooth-family theorem.
 
 
 
+### Worker D MG2: the Weierstrass family as a monogenic `P1Cover`; unconditional 9.9(iii) (2026-10-30)
+
+Module `Deligne/MonogenicWeierstrass` (namespace `ArithCoh.Deligne.Mgc`). Receipt
+`verification/universal_weierstrass/RECEIPT_2026-10-30_MG2_weierstrass_monogenic.txt`; audit
+`Verification/DeligneMG2Audit.lean` (10 reports, `[propext, Classical.choice, Quot.sound]`).
+Any nontrivial commutative `k : Type`; connected `Spec k` from `wCover_cech` on.
+
+| Declaration | Statement | Status |
+|---|---|---|
+| `wData W : MonoData k` | D4c-3's `y`-line projection: `F₀ = yPoly` over `k[z]`, `F₁ = zPoly` over `k[y]`, `x = z⁻¹x'` (`m = 1`, `n = 2`); `hrel = yPoly_eval₂_root` | **instance**, definition |
+| `wData_rho0`, `wData_rho1` | the cover's restrictions **are** `resY W`, `resZ W` (`rfl`); its rings are `YRing`, `ZRing`, `OvRing` | **instance**, proved |
+| `wOmega W` | `OmegaData` from MG1's `omega`, `ω = L_1` (`w = x^{mn−2} = 1`) | **instance**, proved |
+| `wCover_cech`, `wLamMono W` | the Čech complex of `L_1` is `weierstrassData`'s; `λ(𝒪)_{cover} ≃ rrLamO (weierstrassData W)` by `modelIso` | **instance**, proved; canonical (model-independent) |
+| `wMumMono W` | `MumfordIso k λ(𝒪) ⟨ω,ω⟩`: C's `wMumford` via `wLamMono` and `prOne 1` | **instance**, definition |
+| **`wRR12Mono W t r`** | Theorem 9.9(iii), `rr12Omega (wOmega W) t r (wMumMono W)`: `λ(E)^{12} ⊗ Ic²(E)^{12} ≃ ⟨ω,ω⟩^r ⊗ ⟨L_t, L_t ω⁻¹⟩^6`, any line `λ(E)`, any chart-trivial `det E = L_t`, **no hypotheses** | **instance only** |
+| **`wRR12Vec W G G' h h'`** | the same for B's actual rank-`n` bundle `E_G` (`rr12Vec`), `λ(E) = E_G.lam`, `det E = L_{det G}` constructed, **no hypotheses** | **instance only** |
+| `wThetaMono W hs` | theta form `⨂^4((λS⊗λS)⊗λ𝒪) ≃ k`, `S = L_s`, `s² = 1` | **instance only** |
+
+Compared with MT1's `wRR12` (`rr12Chart`, `L = 𝒪(3m·O)` only, `⟨𝒪(D), L ω⁻¹⟩` norm-line target):
+`wRR12Mono`/`wRR12Vec` take every chart-trivial `det E`, actual bundles, and Deligne's pairing
+`C.pr`, with Serre duality induced by `Res ∘ Tr` (`traceDualOf_pairing`).
+
+Reused: MG1 (`MonoData`, `omega`); UniversalWeierstrass `yPoly`, `zPoly`, `resY`, `resZ`,
+`yPoly_eval₂_root`; `weierstrassData`; `modelIso`; C's `wMumford`, `prOne`; A's `rr12Omega`,
+`thetaOmega`; B's `rr12Vec`. New: the declarations above.
+
+Caveats: `wMumford` is normalized by `Δ` (unique up to one global sign, MT4); `ω` is identified
+with `L_1` through `Θ`, i.e. `ω` is trivialized by `η = Θ` itself. Comparison of `Θ` with the
+invariant differential of D4b-2b is not formalized.
 ### Worker C MT6d: base change of the pairing lines; reduction of `canonBiadd` (2026-10-30)
 
 Module `Deligne/PairBaseChange.lean`. Receipt
@@ -876,6 +905,13 @@ Worker C (MT1, `Deligne/MumfordTheta.lean`, `Deligne/MumfordWeierstrass.lean`):
   to one global sign; `RR.iso_eq_unit_smul`: two `MumfordIso`s differ by a unit of the base.
 - `RR.wMumford W : MumfordIso k (rrLamO (weierstrassData W)) k` (section ↦ `Δ`) and
   `RR.wMumC2 hΔ : MumfordIso k (rrLamO (weierstrassData W)) (c2Line W)`: genus-one instances.
+
+Worker D (MG2, `Deligne/MonogenicWeierstrass.lean`, namespace `ArithCoh.Deligne.Mgc`),
+**instance only**, Weierstrass family, no hypotheses (connected `Spec k`):
+- `wRR12Mono W t r : ⨂^12 λE ⊗ ⨂^12 ic2 ≃ ⨂^r (C.pr w w) ⊗ ⨂^6 (C.pr t (t*w⁻¹))`,
+  `C = (wData W).cover`, `w = (wOmega W).w = 1`.
+- `wRR12Vec W G G' hGG hG'G`: the same for actual rank-`n` bundles `E_G` (B's `vbun`).
+- `wThetaMono W hs`; `wLamMono W : λ(𝒪)_C ≃ rrLamO (weierstrassData W)` (`modelIso`).
 
 Worker D (MG1, `Deligne/MonogenicOmega.lean`, namespace `ArithCoh.Deligne.Mgc.MonoData`),
 **general** on monogenic covers `D : MonoData R`:
