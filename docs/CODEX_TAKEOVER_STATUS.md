@@ -28,8 +28,23 @@ with produced original bases/support ordering and all other-support Green factor
 Both16-report/type/native-object importing audits pass. Canonical inverse-Cartier
 sheaf-dual/point normalization is publishede36bd1e6/e1d08178c. Root published the
 SAME whole-point global-e mape1ebe30a and SAME original dt=analytic-derivative
-attachment2d2fdcbda. The local SAME-e tensor norm cancellation is ALSO proved and
-audited in the exact Root fixture(391pins),ready for Root integration.
+attachment2d2fdcbda. The actual tensor metric product is now independently
+integrated/published Rootc862761c49439bcc7fb6581162158bcd998dd926. Its canonical
+inverse-Cartier point metric and SAME global-e omega point metric are multiplied
+on EVERY genuinely pulled original tensor section;no isometry premise is supplied.
+Actual native E-restriction→point carrier and WHOLE canonical metric transport
+are independently published Root34be67425a54e8db34ef601f54f36bc5ad4e03b8(410sources).
+
+The next exact endpoint is locally CHECKED/READY411:
+`ActualNativeResiduePointIsometry.actualNativeResiduePointIsometry` and
+`actualNativeResiduePointCore_inner` construct the phase-retaining native
+coefficient/J isometry and actual Gram entry for EVERY pair of native point
+vectors. Selected default producer and3ordinary/type/literal-map importing
+reports pass;411sources/configs and all410retained source/artifact pins match.
+One audit-only unused binder warning is classified explicitly;producer clean.
+Receipt: `/private/tmp/faltings-canonical-e-point-20261029/verification/faltings-native-residue-point-isometry-20261029/receipt.json`.
+Root handles unchanged integration/publication. Actual support square hp and
+old ORIGINAL residue frame/J identification are still explicit next inputs.
 
 The actual native finite+Archimedean arithmetic determinant-degree cancellation
 is CHECKED in both environments with its ordinary/type/native-data guards and
@@ -39,12 +54,15 @@ It is published7d6c7a5df48dc920beb21e2187dfd0d9dfeee676.
 
 ## Immediate remaining obligations of intrinsic RR
 
-1. Finish the SAME original raw-omega/point pullback-composition triangle and
-   specialize to the produced horizontal support point,common Cartier lift and
-   native N tensor. Root is independently helping the two exact small helpers.
-   Substitute the ACCEPTED actual Green regular-part/pole coefficient and
-   OTHER-support product in the checked local SAME-e cancellation;identify the
-   genuine canonical tensor metric with the already frame-independent point core.
+1. Calibrate the actual native canonical tensor coordinate against the ORIGINAL
+   residue point frame using their SAME genuine normal/PN/inverse-Cartier raw
+   unit;specialize the produced E→point support square and identify the SAME
+   Cartier lift/J through existing lift-independence. The native carrier and
+   whole canonical metric transport are already proved above. The pending
+   original-frame calibration is an exact source-map equality,not a new Green
+   construction or a generic-H0 replacement. Then use accepted Green/pole
+   covariance to identify the canonical intrinsic metric with the checked
+   frame-independent residue/J core and apply existing1798Gram/7d6degree.
 2. Consume the checked native Gram/trace norm and finite+Arch native degree in
    actual horizontal adjunction/Haar χ insertion,retaining original H1/torsion.
    Numerical χ/additivity does NOT require the sibling's separate full derived
@@ -772,3 +790,12 @@ Next:exact canonical same-point/raw Ω/pullback/common Cartier and accepted Gree
 CHECKED actualHorizontalResidueComplexFactor_section: the previously published actual complex/arithmetic factor isomorphism sends EVERY genuinely pulled original arithmetic section point vector to the SAME original arithmetic point section under the produced support square. Applies literally to omegaAdj, Cartier inverse and N=omegaAdj(E). This consumes the checked adjunction-unit pullback-composition donor; no section/vector/map comparison premise is supplied. Both default producer/importing ordinary/type/literal-map audits pass,230exact source/config bindings and229retained all-artifact qualifications. Receipt:docs/Faltings/Takeover20261028/residue-complex-factor-sections/receipt.json.
 
 Next exact obligation: raw original normal/PN omegaAdj generator has coordinate1 after actual complex and point pullback, then canonical SAME-e tensor norm OTHERG/|J| using the checked391-source cancellation packet. Common actual Cartier lift/Green coefficient specialization and native metric comparison remain explicit. Green construction remains CLOSED. The intrinsic original arithmetic-surface RR theorem remains OPEN; numerical horizontal Haar chi with integral H1/torsion, quadratic/hGI-connectedness and final line-bundle assembly follow the metric attachment.
+
+
+## SAME-map canonical metric source composition —2026-10-29
+
+Root-environment packet393 CHECKED: actual original raw normal/PN Omega section has genuine pulled-point coordinate1,and SAME global e tensor cancellation gives OTHERG/|J|. Both new default producers/ordinary actual-type/literal-map guards pass. Receipts remain at /private/tmp/faltings-canonical-e-point-20261029/verification/faltings-omega-raw-{point,tensor}-20261029/receipt.json pending Root publication.
+
+Packet405 CHECKED in SAME global-e source environment: the SAME original RelEffCartierDivisor defining record/body (sole Core-to-FULL frame import adaptation),actual canonical inverse-to-dual evaluation map and TRUE Cartier point unit coordinate1/norm(unit)=H.394retained all-source/artifact/config pins,11fresh selected/donor producers,14ordinary reports/actual types/point-map guard. Receipt:/private/tmp/faltings-canonical-e-point-20261029/verification/faltings-canonical-cartier-tensor-20261029/receipt.json. No389source-owner overlay; broad unaccepted Insertion duplicate remains excluded.
+
+Current actual consumer computes ambient r FROM the SAME original Cartier ideal frame,then joins the two TRUE point Hermitian unit norms. It remains under focused check; no claim of canonical native Gram identification from scalar cancellation alone. Root has checked prescribed j/a/V and common g/a principal chart existence. Next use accepted Green pole values and exact raw tensor section triangles to identify the intrinsic N metric,then consume native arithmetic determinant degree in actual H1/torsion-aware Haar chi/horizontal adjunction/quadratic and final intrinsic line-bundle RR. Green construction stays CLOSED.
