@@ -10,6 +10,23 @@ roadmap is `DELIGNE_FORMALIZATION_STATUS.md`, including its explicit scope limit
 
 
 
+### Checked whole original CrossEffect cube five-model square (2026-10-30)
+
+`ArithmeticNegativeCrossEffectCubeModelCoherence` proves the WHOLE actual
+negative cube square on EVERY vector while the FIVE genuine determinant
+models vary independently. Both sides use the SAME published actual cube;
+source/target comparisons preserve EVERY forward/inverse vector of the
+original tensor/dual model maps. Eight SAME-action equalities are PRODUCED
+from actual scalar functions,not supplied. Receipt:
+`verification/codex-deligne-cross-effect-cube-model-coherence-20261030/receipt.json`.
+
+This closes the five-model §7.4 obligation with L/unit models and the original
+negative factor fixed canonical. Next full graded/iteration/cover/base-change/
+L-unit model and arbitrary-line coherence feeds Ic²9.7→9.8→original9.9.
+Independent canonical Mumford12 remains required for9.9(iii); actual derived
+RΓ determinant attachment,normalized Serre and SAME-map metrics remain OPEN.
+Full Deligne paper §§1–11 ACTIVE,with original hypotheses retained.
+
 ### Checked actual CrossEffect cube carrier attachment (2026-10-30)
 
 `ArithmeticNegativeCrossEffectCubeModels` now attaches the ORIGINAL pairing
@@ -23,8 +40,9 @@ functions;their equality normalization preserves all forward/inverse values.
 No cube/action/comparison/metric endpoint is supplied. Receipt:
 `verification/codex-deligne-actual-cross-effect-cube-20261030/receipt.json`.
 
-Next prove the WHOLE CrossEffect cube five-model square,then graded/iteration/
-cover/base-change/arbitrary-line coherence and Ic²9.7→9.8→original9.9.
+The WHOLE five-model square is checked in the milestone above. Remaining
+are full graded/iteration/cover/base-change/L-unit model/arbitrary-line
+coherence and actual Ic²9.7→9.8→original9.9.
 Independent canonical Mumford12(9.9iii),derivedRΓ determinant attachment,
 normalized Serre and SAME-map metrics remain OPEN. Full Deligne paper §§1–11
 stays ACTIVE;original smooth/proper/base hypotheses are retained. The older

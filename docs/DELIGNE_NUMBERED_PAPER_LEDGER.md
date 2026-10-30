@@ -15,6 +15,23 @@ whole-paper or whole-branch completion receipt.
 
 
 
+### Checked whole original CrossEffect cube five-model square (2026-10-30)
+
+`ArithmeticNegativeCrossEffectCubeModelCoherence` proves the WHOLE actual
+negative cube square on EVERY vector while the FIVE genuine determinant
+models vary independently. Both sides use the SAME published actual cube;
+source/target comparisons preserve EVERY forward/inverse vector of the
+original tensor/dual model maps. Eight SAME-action equalities are PRODUCED
+from actual scalar functions,not supplied. Receipt:
+`verification/codex-deligne-cross-effect-cube-model-coherence-20261030/receipt.json`.
+
+This closes the five-model §7.4 obligation with L/unit models and the original
+negative factor fixed canonical. Next full graded/iteration/cover/base-change/
+L-unit model and arbitrary-line coherence feeds Ic²9.7→9.8→original9.9.
+Independent canonical Mumford12 remains required for9.9(iii); actual derived
+RΓ determinant attachment,normalized Serre and SAME-map metrics remain OPEN.
+Full Deligne paper §§1–11 ACTIVE,with original hypotheses retained.
+
 ### Checked actual CrossEffect cube carrier attachment (2026-10-30)
 
 `ArithmeticNegativeCrossEffectCubeModels` now attaches the ORIGINAL pairing
@@ -28,8 +45,9 @@ functions;their equality normalization preserves all forward/inverse values.
 No cube/action/comparison/metric endpoint is supplied. Receipt:
 `verification/codex-deligne-actual-cross-effect-cube-20261030/receipt.json`.
 
-Next prove the WHOLE CrossEffect cube five-model square,then graded/iteration/
-cover/base-change/arbitrary-line coherence and Ic²9.7→9.8→original9.9.
+The WHOLE five-model square is checked in the milestone above. Remaining
+are full graded/iteration/cover/base-change/L-unit model/arbitrary-line
+coherence and actual Ic²9.7→9.8→original9.9.
 Independent canonical Mumford12(9.9iii),derivedRΓ determinant attachment,
 normalized Serre and SAME-map metrics remain OPEN. Full Deligne paper §§1–11
 stays ACTIVE;original smooth/proper/base hypotheses are retained. The older
@@ -102,7 +120,7 @@ hypothesis retained; no bad-reduction extension is inferred.
 | §4 virtual objects, determinant functor, 4.3–4.12 | `DetFunctor`, `DetData`, `VirtualObjects`, `Lemma48` for constant-rank projective generators; prior D2 receipts | Actual curve/vector-bundle functor attachment and the coherences invoked by §9.7 | Mumford/Deligne |
 | §5 metrized virtual vector bundles | Root analytic/metric work and existing finite Hermitian line transport | Required metric exact-sequence and Bott–Chern compatibility on the same objects | Root Jorgenson, algebraic maps supplied here |
 | §6 norms, pairing, symmetry/projection/curvature | `Norm`, `RelDivisor`, `ProjectiveLine`; `normTensor_indep`, `Nm_baseChange`, prior D3 receipts | Canonical actual-surface pairing attachment, symbol/reciprocity/coherence where later results require it; (6.6.1) same-pairing compatibility | Mumford/Deligne; curvature/root |
-| §7.1–7.4 pairing and cohomology | `NormVirtual`, `ComplexSES`, `DivisorModel`, `DivisorCanonModels`, `DetPairing`, `PairDivisorN`, `LineNat`; actual norm/determinant transitivity, normalized step canonicity and normalized (7.2.1) model naturality | Five generic naturality/assembly arrows in `CubeNaturality` now checked (five ordinary reports); actual normalized right-head CBun model receiver `PairCubeNP.pairCubeRightNP_remodel` now checked (four ordinary reports), full eight-model cube `PairCubeNPAssembly.pairDetAddNP_remodel` now checked (six further reports), followed by actual carrier attachment and intrinsic coherence | Mumford/Deligne |
+| §7.1–7.4 pairing and cohomology | Actual negative-Cartier native determinant norm/descent, ordinary pairing tensor/evaluation, coefficient-one balanced twist, genuine nonacyclic insertion/model squares, actual negative CrossEffect cube and WHOLE five-model naturality; original term grading and one output Koszul braid checked | Full graded/source/iteration/cover/base-change/L-unit model/arbitrary-line coherence and intrinsic pairing descent; generic CBun calculations alone do not discharge these geometric obligations | Mumford/Deligne |
 | §7.5–7.6 duality and structures | `SerreData`, `GeneralVar2`, `Var2Structure`, `Var2Sign`; exact given-data assemblies and checked instances | Actual original Serre/residue pairing inputs, canonical general line-bundle comparison, both structure compatibilities with normalized signs | Mumford/Deligne, bidirectional Faltings reuse; analytic/root |
 | §8 general-case sketch | For arithmetic surfaces the relative-dimension-one content uses §6 | Preserve the paper statement and specialize its used content to surfaces; no new arbitrary-base/higher-dimensional proof expansion | Mumford/Deligne, metric/root |
 | §9.1–9.4 Ic² and signed Picard target | §4 determinant functor and §6/§7 pairing/norm donors | Construct actual Ic², canonical rank-one trivialization, addition/associativity/symmetry and section normalization (9.4.1) | Mumford/Deligne |
@@ -192,14 +210,17 @@ that expansion. This prunes an implementation route, not Deligne's paper.
 
 ## Immediate uncovered arrow
 
-For (9.7.4)–(9.7.9), the normalized (7.4.1) cube model-independence
-arrow is now checked on the actual CBun cross-effect carriers. Remaining
-are the actual geometric unit/tensor and derived RΓ attachment, plus SAME-map
-associativity/symmetry/disjoint-divisor normalization and frame/cover/base-change
-squares. These cannot be replaced by model independence. Only after the
-required geometric coherence is attached can Ic²/(9.8.1) be consumed as an
-intrinsic family construction. Theorem9.9 separately requires the independently
-proved constant-12 Mumford comparison;9.7/9.8 do not prove that input.
+For (9.7.4)–(9.7.9), the actual original negative cube now has its WHOLE
+five-model square,with L/unit models and negative factor fixed canonical.
+Actual negative-Cartier tensor/unit arrows are checked separately;full
+SAME-map associativity/symmetry/iteration/disjoint-divisor normalization,
+L-unit model/frame/cover/base-change and arbitrary-line descent remain open.
+The actual derived RΓ determinant attachment also remains open. Model
+independence alone cannot discharge these distinct geometric obligations.
+Only after the required coherence is attached can Ic²/(9.8.1) be consumed
+intrinsically. Theorem9.9(iii) additionally requires independent canonical
+Mumford12;9.7/9.8 do not prove it. Part(ii) requires actual §7.5/Serre;
+part(i) still requires the actual Ic²/RΓ attachment,without a Mumford premise.
 The source-bound hostile response retains these distinct gates.
 
 ## Checked next-step algebra, not geometric closure

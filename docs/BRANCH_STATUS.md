@@ -1,5 +1,12 @@
 # Mumford branch status
 
+Full Deligne paper ACTIVE. Latest checked WHOLE actual negative CrossEffect
+cube five-model square,EVERY vector,canonical L/unit/negative factor fixed:
+`verification/codex-deligne-cross-effect-cube-model-coherence-20261030/receipt.json`.
+Full graded/iteration/cover/base-change/L-unit-model/arbitrary-line coherence,
+Ic²/9.8/9.9,independent Mumford12,derivedRΓ/Serre and SAME-map metrics OPEN.
+
+
 Full Deligne paper ACTIVE. Latest checked actual CrossEffect cube carrier
 attachment/native-Hom square/pure normalization:
 `verification/codex-deligne-actual-cross-effect-cube-20261030/receipt.json`.

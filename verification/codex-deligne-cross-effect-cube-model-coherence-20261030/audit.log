@@ -1,0 +1,242 @@
+'ArithCoh.Deligne.arithmeticNegativeCrossEffectCube_sourceModelChange' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ArithCoh.Deligne.arithmeticNegativeCrossEffectCube_sourceModelChange {K : Type} [Field K] [NumberField K]
+  (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K) (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f)
+  (L N : C.X.Modules) (hL : ArithCoh.RelativeCanonical.LocallyRankOne L)
+  (hN : ArithCoh.RelativeCanonical.LocallyRankOne N)
+  (M P : ArithCoh.Deligne.arithmeticLineModel C (ArithCoh.DRR.Divisor.twistDown E.ι N))
+  (T U : ArithCoh.Deligne.arithmeticLineModel C N)
+  (B D :
+    ArithCoh.Deligne.arithmeticLineModel C
+      (ArithCoh.RelativeCanonical.sheafTensor L (ArithCoh.DRR.Divisor.twistDown E.ι N)))
+  (Q S :
+    ArithCoh.Deligne.arithmeticLineModel C
+      (ArithCoh.DRR.Divisor.twistDown E.ι (ArithCoh.RelativeCanonical.sheafTensor L N)))
+  (V W : ArithCoh.Deligne.arithmeticLineModel C (ArithCoh.RelativeCanonical.sheafTensor L N)) :
+  TensorProduct (NumberField.RingOfIntegers K)
+      (TensorProduct (NumberField.RingOfIntegers K) (ArithCoh.Deligne.arithmeticLambdaLineOfModel C B)
+        (Module.Dual (NumberField.RingOfIntegers K) (ArithCoh.Deligne.arithmeticLambdaLineOfModel C M)))
+      (TensorProduct (NumberField.RingOfIntegers K)
+        (Module.Dual (NumberField.RingOfIntegers K) (ArithCoh.SerreLambda.arithmeticLambdaLine C L hL))
+        (ArithCoh.SerreLambda.arithmeticLambdaLine C (SheafOfModules.unit C.X.ringCatSheaf)
+          ⋯)) ≃ₗ[NumberField.RingOfIntegers K]
+    TensorProduct (NumberField.RingOfIntegers K)
+      (TensorProduct (NumberField.RingOfIntegers K) (ArithCoh.Deligne.arithmeticLambdaLineOfModel C D)
+        (Module.Dual (NumberField.RingOfIntegers K) (ArithCoh.Deligne.arithmeticLambdaLineOfModel C P)))
+      (TensorProduct (NumberField.RingOfIntegers K)
+        (Module.Dual (NumberField.RingOfIntegers K) (ArithCoh.SerreLambda.arithmeticLambdaLine C L hL))
+        (ArithCoh.SerreLambda.arithmeticLambdaLine C (SheafOfModules.unit C.X.ringCatSheaf) ⋯))
+'ArithCoh.Deligne.arithmeticNegativeCrossEffectCube_sourceModelChangeStatement' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ArithCoh.Deligne.arithmeticNegativeCrossEffectCube_sourceModelChangeStatement {K : Type} [Field K] [NumberField K]
+  (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K) (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f)
+  (L N : C.X.Modules) (hL : ArithCoh.RelativeCanonical.LocallyRankOne L)
+  (hN : ArithCoh.RelativeCanonical.LocallyRankOne N)
+  (M P : ArithCoh.Deligne.arithmeticLineModel C (ArithCoh.DRR.Divisor.twistDown E.ι N))
+  (T U : ArithCoh.Deligne.arithmeticLineModel C N)
+  (B D :
+    ArithCoh.Deligne.arithmeticLineModel C
+      (ArithCoh.RelativeCanonical.sheafTensor L (ArithCoh.DRR.Divisor.twistDown E.ι N)))
+  (Q S :
+    ArithCoh.Deligne.arithmeticLineModel C
+      (ArithCoh.DRR.Divisor.twistDown E.ι (ArithCoh.RelativeCanonical.sheafTensor L N)))
+  (V W : ArithCoh.Deligne.arithmeticLineModel C (ArithCoh.RelativeCanonical.sheafTensor L N)) : Prop
+'ArithCoh.Deligne.arithmeticNegativeCrossEffectCube_sourceModelChange_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ArithCoh.Deligne.arithmeticNegativeCrossEffectCube_sourceModelChange_eq {K : Type} [Field K] [NumberField K]
+  (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K) (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f)
+  (L N : C.X.Modules) (hL : ArithCoh.RelativeCanonical.LocallyRankOne L)
+  (hN : ArithCoh.RelativeCanonical.LocallyRankOne N)
+  (M P : ArithCoh.Deligne.arithmeticLineModel C (ArithCoh.DRR.Divisor.twistDown E.ι N))
+  (T U : ArithCoh.Deligne.arithmeticLineModel C N)
+  (B D :
+    ArithCoh.Deligne.arithmeticLineModel C
+      (ArithCoh.RelativeCanonical.sheafTensor L (ArithCoh.DRR.Divisor.twistDown E.ι N)))
+  (Q S :
+    ArithCoh.Deligne.arithmeticLineModel C
+      (ArithCoh.DRR.Divisor.twistDown E.ι (ArithCoh.RelativeCanonical.sheafTensor L N)))
+  (V W : ArithCoh.Deligne.arithmeticLineModel C (ArithCoh.RelativeCanonical.sheafTensor L N)) :
+  ArithCoh.Deligne.arithmeticNegativeCrossEffectCube_sourceModelChangeStatement C E L N hL hN M P T U B D Q S V W
+'ArithCoh.Deligne.arithmeticNegativeCrossEffectCube_sourceModelChangeInverseStatement' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ArithCoh.Deligne.arithmeticNegativeCrossEffectCube_sourceModelChangeInverseStatement {K : Type} [Field K]
+  [NumberField K] (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K)
+  (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f) (L N : C.X.Modules)
+  (hL : ArithCoh.RelativeCanonical.LocallyRankOne L) (hN : ArithCoh.RelativeCanonical.LocallyRankOne N)
+  (M P : ArithCoh.Deligne.arithmeticLineModel C (ArithCoh.DRR.Divisor.twistDown E.ι N))
+  (T U : ArithCoh.Deligne.arithmeticLineModel C N)
+  (B D :
+    ArithCoh.Deligne.arithmeticLineModel C
+      (ArithCoh.RelativeCanonical.sheafTensor L (ArithCoh.DRR.Divisor.twistDown E.ι N)))
+  (Q S :
+    ArithCoh.Deligne.arithmeticLineModel C
+      (ArithCoh.DRR.Divisor.twistDown E.ι (ArithCoh.RelativeCanonical.sheafTensor L N)))
+  (V W : ArithCoh.Deligne.arithmeticLineModel C (ArithCoh.RelativeCanonical.sheafTensor L N)) : Prop
+'ArithCoh.Deligne.arithmeticNegativeCrossEffectCube_sourceModelChangeInverse_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ArithCoh.Deligne.arithmeticNegativeCrossEffectCube_sourceModelChangeInverse_eq {K : Type} [Field K] [NumberField K]
+  (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K) (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f)
+  (L N : C.X.Modules) (hL : ArithCoh.RelativeCanonical.LocallyRankOne L)
+  (hN : ArithCoh.RelativeCanonical.LocallyRankOne N)
+  (M P : ArithCoh.Deligne.arithmeticLineModel C (ArithCoh.DRR.Divisor.twistDown E.ι N))
+  (T U : ArithCoh.Deligne.arithmeticLineModel C N)
+  (B D :
+    ArithCoh.Deligne.arithmeticLineModel C
+      (ArithCoh.RelativeCanonical.sheafTensor L (ArithCoh.DRR.Divisor.twistDown E.ι N)))
+  (Q S :
+    ArithCoh.Deligne.arithmeticLineModel C
+      (ArithCoh.DRR.Divisor.twistDown E.ι (ArithCoh.RelativeCanonical.sheafTensor L N)))
+  (V W : ArithCoh.Deligne.arithmeticLineModel C (ArithCoh.RelativeCanonical.sheafTensor L N)) :
+  ArithCoh.Deligne.arithmeticNegativeCrossEffectCube_sourceModelChangeInverseStatement C E L N hL hN M P T U B D Q S V W
+'ArithCoh.Deligne.arithmeticNegativeCrossEffectCube_targetModelChange' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ArithCoh.Deligne.arithmeticNegativeCrossEffectCube_targetModelChange {K : Type} [Field K] [NumberField K]
+  (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K) (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f)
+  (L N : C.X.Modules) (hL : ArithCoh.RelativeCanonical.LocallyRankOne L)
+  (hN : ArithCoh.RelativeCanonical.LocallyRankOne N)
+  (M P : ArithCoh.Deligne.arithmeticLineModel C (ArithCoh.DRR.Divisor.twistDown E.ι N))
+  (T U : ArithCoh.Deligne.arithmeticLineModel C N)
+  (B D :
+    ArithCoh.Deligne.arithmeticLineModel C
+      (ArithCoh.RelativeCanonical.sheafTensor L (ArithCoh.DRR.Divisor.twistDown E.ι N)))
+  (Q S :
+    ArithCoh.Deligne.arithmeticLineModel C
+      (ArithCoh.DRR.Divisor.twistDown E.ι (ArithCoh.RelativeCanonical.sheafTensor L N)))
+  (V W : ArithCoh.Deligne.arithmeticLineModel C (ArithCoh.RelativeCanonical.sheafTensor L N)) :
+  TensorProduct (NumberField.RingOfIntegers K)
+      (TensorProduct (NumberField.RingOfIntegers K) (ArithCoh.Deligne.arithmeticLambdaLineOfModel C V)
+        (Module.Dual (NumberField.RingOfIntegers K) (ArithCoh.Deligne.arithmeticLambdaLineOfModel C T)))
+      (TensorProduct (NumberField.RingOfIntegers K)
+        (Module.Dual (NumberField.RingOfIntegers K) (ArithCoh.SerreLambda.arithmeticLambdaLine C L hL))
+        (ArithCoh.SerreLambda.arithmeticLambdaLine C (SheafOfModules.unit C.X.ringCatSheaf)
+          ⋯)) ≃ₗ[NumberField.RingOfIntegers K]
+    TensorProduct (NumberField.RingOfIntegers K)
+      (TensorProduct (NumberField.RingOfIntegers K) (ArithCoh.Deligne.arithmeticLambdaLineOfModel C W)
+        (Module.Dual (NumberField.RingOfIntegers K) (ArithCoh.Deligne.arithmeticLambdaLineOfModel C U)))
+      (TensorProduct (NumberField.RingOfIntegers K)
+        (Module.Dual (NumberField.RingOfIntegers K) (ArithCoh.SerreLambda.arithmeticLambdaLine C L hL))
+        (ArithCoh.SerreLambda.arithmeticLambdaLine C (SheafOfModules.unit C.X.ringCatSheaf) ⋯))
+'ArithCoh.Deligne.arithmeticNegativeCrossEffectCube_targetModelChangeStatement' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ArithCoh.Deligne.arithmeticNegativeCrossEffectCube_targetModelChangeStatement {K : Type} [Field K] [NumberField K]
+  (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K) (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f)
+  (L N : C.X.Modules) (hL : ArithCoh.RelativeCanonical.LocallyRankOne L)
+  (hN : ArithCoh.RelativeCanonical.LocallyRankOne N)
+  (M P : ArithCoh.Deligne.arithmeticLineModel C (ArithCoh.DRR.Divisor.twistDown E.ι N))
+  (T U : ArithCoh.Deligne.arithmeticLineModel C N)
+  (B D :
+    ArithCoh.Deligne.arithmeticLineModel C
+      (ArithCoh.RelativeCanonical.sheafTensor L (ArithCoh.DRR.Divisor.twistDown E.ι N)))
+  (Q S :
+    ArithCoh.Deligne.arithmeticLineModel C
+      (ArithCoh.DRR.Divisor.twistDown E.ι (ArithCoh.RelativeCanonical.sheafTensor L N)))
+  (V W : ArithCoh.Deligne.arithmeticLineModel C (ArithCoh.RelativeCanonical.sheafTensor L N)) : Prop
+'ArithCoh.Deligne.arithmeticNegativeCrossEffectCube_targetModelChange_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ArithCoh.Deligne.arithmeticNegativeCrossEffectCube_targetModelChange_eq {K : Type} [Field K] [NumberField K]
+  (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K) (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f)
+  (L N : C.X.Modules) (hL : ArithCoh.RelativeCanonical.LocallyRankOne L)
+  (hN : ArithCoh.RelativeCanonical.LocallyRankOne N)
+  (M P : ArithCoh.Deligne.arithmeticLineModel C (ArithCoh.DRR.Divisor.twistDown E.ι N))
+  (T U : ArithCoh.Deligne.arithmeticLineModel C N)
+  (B D :
+    ArithCoh.Deligne.arithmeticLineModel C
+      (ArithCoh.RelativeCanonical.sheafTensor L (ArithCoh.DRR.Divisor.twistDown E.ι N)))
+  (Q S :
+    ArithCoh.Deligne.arithmeticLineModel C
+      (ArithCoh.DRR.Divisor.twistDown E.ι (ArithCoh.RelativeCanonical.sheafTensor L N)))
+  (V W : ArithCoh.Deligne.arithmeticLineModel C (ArithCoh.RelativeCanonical.sheafTensor L N)) :
+  ArithCoh.Deligne.arithmeticNegativeCrossEffectCube_targetModelChangeStatement C E L N hL hN M P T U B D Q S V W
+'ArithCoh.Deligne.arithmeticNegativeCrossEffectCube_targetModelChangeInverseStatement' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ArithCoh.Deligne.arithmeticNegativeCrossEffectCube_targetModelChangeInverseStatement {K : Type} [Field K]
+  [NumberField K] (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K)
+  (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f) (L N : C.X.Modules)
+  (hL : ArithCoh.RelativeCanonical.LocallyRankOne L) (hN : ArithCoh.RelativeCanonical.LocallyRankOne N)
+  (M P : ArithCoh.Deligne.arithmeticLineModel C (ArithCoh.DRR.Divisor.twistDown E.ι N))
+  (T U : ArithCoh.Deligne.arithmeticLineModel C N)
+  (B D :
+    ArithCoh.Deligne.arithmeticLineModel C
+      (ArithCoh.RelativeCanonical.sheafTensor L (ArithCoh.DRR.Divisor.twistDown E.ι N)))
+  (Q S :
+    ArithCoh.Deligne.arithmeticLineModel C
+      (ArithCoh.DRR.Divisor.twistDown E.ι (ArithCoh.RelativeCanonical.sheafTensor L N)))
+  (V W : ArithCoh.Deligne.arithmeticLineModel C (ArithCoh.RelativeCanonical.sheafTensor L N)) : Prop
+'ArithCoh.Deligne.arithmeticNegativeCrossEffectCube_targetModelChangeInverse_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ArithCoh.Deligne.arithmeticNegativeCrossEffectCube_targetModelChangeInverse_eq {K : Type} [Field K] [NumberField K]
+  (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K) (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f)
+  (L N : C.X.Modules) (hL : ArithCoh.RelativeCanonical.LocallyRankOne L)
+  (hN : ArithCoh.RelativeCanonical.LocallyRankOne N)
+  (M P : ArithCoh.Deligne.arithmeticLineModel C (ArithCoh.DRR.Divisor.twistDown E.ι N))
+  (T U : ArithCoh.Deligne.arithmeticLineModel C N)
+  (B D :
+    ArithCoh.Deligne.arithmeticLineModel C
+      (ArithCoh.RelativeCanonical.sheafTensor L (ArithCoh.DRR.Divisor.twistDown E.ι N)))
+  (Q S :
+    ArithCoh.Deligne.arithmeticLineModel C
+      (ArithCoh.DRR.Divisor.twistDown E.ι (ArithCoh.RelativeCanonical.sheafTensor L N)))
+  (V W : ArithCoh.Deligne.arithmeticLineModel C (ArithCoh.RelativeCanonical.sheafTensor L N)) :
+  ArithCoh.Deligne.arithmeticNegativeCrossEffectCube_targetModelChangeInverseStatement C E L N hL hN M P T U B D Q S V W
+'ArithCoh.Deligne.arithmeticNegativeCrossEffectCube_modelSquare' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ArithCoh.Deligne.arithmeticNegativeCrossEffectCube_modelSquare {K : Type} [Field K] [NumberField K]
+  (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K) (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f)
+  (L N : C.X.Modules) (hL : ArithCoh.RelativeCanonical.LocallyRankOne L)
+  (hN : ArithCoh.RelativeCanonical.LocallyRankOne N)
+  (M P : ArithCoh.Deligne.arithmeticLineModel C (ArithCoh.DRR.Divisor.twistDown E.ι N))
+  (T U : ArithCoh.Deligne.arithmeticLineModel C N)
+  (B D :
+    ArithCoh.Deligne.arithmeticLineModel C
+      (ArithCoh.RelativeCanonical.sheafTensor L (ArithCoh.DRR.Divisor.twistDown E.ι N)))
+  (Q S :
+    ArithCoh.Deligne.arithmeticLineModel C
+      (ArithCoh.DRR.Divisor.twistDown E.ι (ArithCoh.RelativeCanonical.sheafTensor L N)))
+  (V W : ArithCoh.Deligne.arithmeticLineModel C (ArithCoh.RelativeCanonical.sheafTensor L N)) : Prop
+'ArithCoh.Deligne.arithmeticNegativeCrossEffectCube_natural' depends on axioms: [propext, Classical.choice, Quot.sound]
+ArithCoh.Deligne.arithmeticNegativeCrossEffectCube_natural {K : Type} [Field K] [NumberField K]
+  (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K) (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f)
+  (L N : C.X.Modules) (hL : ArithCoh.RelativeCanonical.LocallyRankOne L)
+  (hN : ArithCoh.RelativeCanonical.LocallyRankOne N)
+  (M P : ArithCoh.Deligne.arithmeticLineModel C (ArithCoh.DRR.Divisor.twistDown E.ι N))
+  (T U : ArithCoh.Deligne.arithmeticLineModel C N)
+  (B D :
+    ArithCoh.Deligne.arithmeticLineModel C
+      (ArithCoh.RelativeCanonical.sheafTensor L (ArithCoh.DRR.Divisor.twistDown E.ι N)))
+  (Q S :
+    ArithCoh.Deligne.arithmeticLineModel C
+      (ArithCoh.DRR.Divisor.twistDown E.ι (ArithCoh.RelativeCanonical.sheafTensor L N)))
+  (V W : ArithCoh.Deligne.arithmeticLineModel C (ArithCoh.RelativeCanonical.sheafTensor L N)) :
+  ArithCoh.Deligne.arithmeticNegativeCrossEffectCube_modelSquare C E L N hL hN M P T U B D Q S V W
+CHECKED EVERY-VECTOR ACTUAL MODEL COMPARISON ArithCoh.Deligne.arithmeticNegativeCrossEffectCube_sourceModelChange_eq (20 exact binders):
+(ArithCoh.Deligne.arithmeticNegativeCrossEffectCube_sourceModelChange C E L N hL hN M P T U B D Q S V W) x =
+  (ArithCoh.Deligne.arithmeticPairingModelsChange✝ C L hL M P B D) x
+CHECKED EVERY-VECTOR ACTUAL MODEL COMPARISON ArithCoh.Deligne.arithmeticNegativeCrossEffectCube_sourceModelChangeInverse_eq (20 exact binders):
+(ArithCoh.Deligne.arithmeticNegativeCrossEffectCube_sourceModelChange C E L N hL hN M P T U B D Q S V W).symm x =
+  (ArithCoh.Deligne.arithmeticPairingModelsChange✝ C L hL M P B D).symm x
+CHECKED EVERY-VECTOR ACTUAL MODEL COMPARISON ArithCoh.Deligne.arithmeticNegativeCrossEffectCube_targetModelChange_eq (20 exact binders):
+(ArithCoh.Deligne.arithmeticNegativeCrossEffectCube_targetModelChange C E L N hL hN M P T U B D Q S V W) x =
+  (ArithCoh.Deligne.arithmeticPairingModelsChange✝ C L hL T U V W) x
+CHECKED EVERY-VECTOR ACTUAL MODEL COMPARISON ArithCoh.Deligne.arithmeticNegativeCrossEffectCube_targetModelChangeInverse_eq (20 exact binders):
+(ArithCoh.Deligne.arithmeticNegativeCrossEffectCube_targetModelChange C E L N hL hN M P T U B D Q S V W).symm x =
+  (ArithCoh.Deligne.arithmeticPairingModelsChange✝ C L hL T U V W).symm x
+CHECKED WHOLE ORIGINAL CUBE FIVE-MODEL SQUARE (20 exact binders):
+(ArithCoh.Deligne.arithmeticNegativeCrossEffectCubeOfModels C E L N hL hN P U D S W)
+    ((ArithCoh.Deligne.arithmeticNegativeCrossEffectCube_sourceModelChange C E L N hL hN M P T U B D Q S V W) x) =
+  (TensorProduct.congr
+      (ArithCoh.Deligne.arithmeticNegativeCrossEffectCube_targetModelChange C E L N hL hN M P T U B D Q S V W)
+      (LinearEquiv.refl (NumberField.RingOfIntegers K)
+        (ArithCoh.Deligne.arithmeticPairingLine C
+          (ArithCoh.DRR.Divisor.twistDown E.ι (SheafOfModules.unit C.X.ringCatSheaf)) L ⋯ hL)))
+    ((ArithCoh.Deligne.arithmeticNegativeCrossEffectCubeOfModels C E L N hL hN M T B Q V) x)
