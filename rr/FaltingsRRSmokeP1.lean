@@ -815,4 +815,134 @@ end Infinity
 
 end RegularAlgebra
 
+section Final
+variable (K : Type) [Field K] [NumberField K]
+
+local notation "C₀" => (curve K).toProjectiveFlatRelativeCurve
+local instance (w : InfinitePlace K) : TopologicalSpace (ComplexRationalPoint C₀ w.embedding) :=
+  complexRationalPointTopology C₀ w.embedding
+
+/-- `IsIntegral C.X` for the ℙ¹ curve. -/
+instance curve_isIntegral : IsIntegral (curve K).X := p1_isIntegral (𝓞 K)
+
+/-- `hregular` for the ℙ¹ curve. -/
+theorem curve_regular (y : (curve K).X) :
+    ((IsLocalRing.maximalIdeal ((curve K).X.presheaf.stalk y)).spanFinrank : WithBot ℕ∞) =
+      ringKrullDim ((curve K).X.presheaf.stalk y) :=
+  p1_regular (R := 𝓞 K) y
+
+/-- `hdim` for the ℙ¹ curve. -/
+theorem curve_dim (y : (curve K).X) : ringKrullDim ((curve K).X.presheaf.stalk y) ≤ 2 :=
+  p1_dim_le_two (R := 𝓞 K) y
+
+theorem unit_locallyRankOne :
+    LocallyRankOne (SheafOfModules.unit (curve K).X.ringCatSheaf) :=
+  fun _ => ⟨⊤, trivial, ⟨Scheme.Modules.restrictUnitIso (⊤ : (curve K).X.Opens).ι⟩⟩
+
+/-- `P`: the constructed finite frame partition at every infinite place. -/
+def partition (w : InfinitePlace K) :
+    ComplexFibreFiniteFramePartition C₀ w.embedding (curve_genericSmooth K)
+      (SheafOfModules.unit (curve K).X.ringCatSheaf) :=
+  complexFibreFiniteFramePartition C₀ w.embedding (curve_genericSmooth K) _
+    (unit_locallyRankOne K)
+
+/-- `A`: the constructed smooth area density at every infinite place. -/
+def areaDensity (w : InfinitePlace K) :
+    ComplexFibreSmoothAreaDensity C₀ w.embedding (curve_genericSmooth K)
+      (SheafOfModules.unit (curve K).X.ringCatSheaf) :=
+  complexFibreSmoothAreaDensity C₀ w.embedding (curve_genericSmooth K) _
+    (unit_locallyRankOne K)
+
+/-- `ν0`: the ℓ¹ norm in a chosen basis of the point λ-line of `O`. -/
+def nu0 (w : InfinitePlace K) :
+    pointLambda C₀ w.embedding (complexLine C₀ w.embedding
+      (SheafOfModules.unit (curve K).X.ringCatSheaf)) → ℝ :=
+  basisL1Norm
+
+theorem nu0_hom (w : InfinitePlace K) (c : ℂ)
+    (x : pointLambda C₀ w.embedding (complexLine C₀ w.embedding
+      (SheafOfModules.unit (curve K).X.ringCatSheaf))) :
+    nu0 K w (c • x) = ‖c‖ * nu0 K w x :=
+  basisL1Norm_smul c x
+
+theorem nu0_pos (w : InfinitePlace K)
+    (x : pointLambda C₀ w.embedding (complexLine C₀ w.embedding
+      (SheafOfModules.unit (curve K).X.ringCatSheaf))) (hx : x ≠ 0) :
+    0 < nu0 K w x :=
+  basisL1Norm_pos hx
+
+/-- `σ`: some complex embedding. -/
+def sigma : K →+* ℂ := (Classical.arbitrary (InfinitePlace K)).embedding
+
+/-- `∞` as a prime divisor of the arithmetic surface. -/
+def infinityPrime : (frLines% actualRRPrime) C₀ :=
+  ⟨infinityPt (𝓞 K), infinityPt_stalk_dim (𝓞 K)⟩
+
+/-- `omega_rel := -2·[∞]` (no archimedean part). -/
+def omegaRel : (frLines% actualRRDivisor) C₀ :=
+  (Finsupp.single (infinityPrime K) (-2), 0)
+
+/-- `O(-[∞])`: the ideal sheaf of the closure of `∞`. -/
+abbrev infinityIdeal : (curve K).X.Modules :=
+  immersionIdealSheaf ((frLines% actualRRPrimeImmersion) C₀ (infinityPrime K))
+
+/-- The divisor sheaf of `omega_rel` is literally `(O(-[∞]) ⊗ (O(-[∞]) ⊗ O)) ⊗ O`. -/
+theorem omegaRel_sheaf_eq :
+    (frLines% actualRRDivisorSheaf) C₀ (curve_regular K) (curve_dim K) (omegaRel K) =
+      sheafTensor (sheafTensor (infinityIdeal K) (sheafTensor (infinityIdeal K)
+        (SheafOfModules.unit (curve K).X.ringCatSheaf)))
+        (SheafOfModules.unit (curve K).X.ringCatSheaf) := by
+  have hsupp : (omegaRel K).1.support = {infinityPrime K} :=
+    Finsupp.support_single_ne_zero _ (by norm_num)
+  change (frLines% actualRRFiniteSheafList) C₀ (curve_regular K) (curve_dim K) (omegaRel K).1
+    (omegaRel K).1.support.toList = _
+  rw [hsupp, Finset.toList_singleton]
+  change sheafTensor ((frLines% actualRRIntegerPrimeSheaf) C₀ (curve_regular K) (curve_dim K)
+    (infinityPrime K) ((omegaRel K).1 (infinityPrime K))) _ = _
+  rw [show (omegaRel K).1 (infinityPrime K) = -2 from Finsupp.single_eq_same]
+  rfl
+
+/-- `eOmega`, built from `O(-[∞]) ≅ O(-1)`, `O(-1) ⊗ O(-1) ≅ O(-2)` and
+`omegaAdj ≅ O(-2)`. -/
+def eOmega
+    (hIdeal : infinityIdeal K ≅ P1Twist (𝓞 K) (-1))
+    (hTensor : sheafTensor (P1Twist (𝓞 K) (-1)) (P1Twist (𝓞 K) (-1)) ≅ P1Twist (𝓞 K) (-2)) :
+    (frLines% actualRRDivisorSheaf) C₀ (curve_regular K) (curve_dim K) (omegaRel K) ≅
+      omegaAdj (curve K) :=
+  eqToIso (omegaRel_sheaf_eq K) ≪≫ sheafTensorRightUnitIso _ ≪≫
+    sheafTensorIso hIdeal (sheafTensorRightUnitIso _ ≪≫ hIdeal) ≪≫ hTensor ≪≫
+      (omegaAdjIso K).symm
+
+/-- **Partial instantiation of `faltingsRiemannRoch` on ℙ¹ over `𝓞 K`.** Every hypothesis
+of `faltingsRiemannRoch` is instantiated except the three explicit hypotheses:
+`hGI` (geometrically irreducible generic fibre), `hIdeal : O(-[∞]) ≅ O(-1)` and
+`hTensor : O(-1) ⊗ O(-1) ≅ O(-2)`; `eOmega` is built from the last two. -/
+theorem faltingsRiemannRoch_P1_of_GI_of_infinityIdeal
+    (hGI : GeometricallyIrreducible (genericFibreMap C₀))
+    (hIdeal : infinityIdeal K ≅ P1Twist (𝓞 K) (-1))
+    (hTensor : sheafTensor (P1Twist (𝓞 K) (-1)) (P1Twist (𝓞 K) (-1)) ≅ P1Twist (𝓞 K) (-2))
+    (D : (frLines% actualRRDivisor) C₀) :
+    actualRRGreenHaarChi C₀ (curve_regular K) (curve_dim K) (curve_genericSmooth K)
+        (partition K) (areaDensity K)
+        (fun w => complexRationalPoint_preconnected C₀ w.embedding (curve_genericSmooth K) hGI)
+        (nu0 K) (nu0_hom K) (nu0_pos K) D =
+      ((actualRRIntersection C₀ (curve_regular K) (curve_dim K) (curve_genericSmooth K)
+          (partition K) (areaDensity K)
+          (fun w => complexRationalPoint_preconnected C₀ w.embedding (curve_genericSmooth K)
+            hGI)).pair D D -
+        actualRRLineBundleCanonicalPairing (curve K) (curve_regular K) (curve_dim K)
+          (curve_genericSmooth K) (partition K) (areaDensity K)
+          (fun w => complexRationalPoint_preconnected C₀ w.embedding (curve_genericSmooth K)
+            hGI)
+          (omegaRel K) (eOmega K hIdeal hTensor) D) / 2 +
+      actualRRGreenHaarChi C₀ (curve_regular K) (curve_dim K) (curve_genericSmooth K)
+        (partition K) (areaDensity K)
+        (fun w => complexRationalPoint_preconnected C₀ w.embedding (curve_genericSmooth K) hGI)
+        (nu0 K) (nu0_hom K) (nu0_pos K) 0 :=
+  faltingsRiemannRoch (curve K) (curve_regular K) (curve_dim K) (curve_genericSmooth K)
+    (partition K) (areaDensity K) (nu0 K) (nu0_hom K) (nu0_pos K) (omegaRel K)
+    (eOmega K hIdeal hTensor) (sigma K) hGI D
+
+end Final
+
 end ArithCoh.Faltings.RR.P1

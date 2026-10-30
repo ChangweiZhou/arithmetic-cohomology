@@ -101,8 +101,8 @@ def frrCanonicalGaugeIso (h : ∀ i, (Γ(X, U i))ˣ)
         intro W₁ W₂ f
         ext s
         apply ChartSec.ext'; intro i
-        change resO _ (resO _ (h i : Γ(X, U i)) * s.1 i) =
-          resO _ (h i : Γ(X, U i)) * resO _ (s.1 i)
+        change resO _ (h i : Γ(X, U i)) * resO _ (s.1 i) =
+          resO _ (resO _ (h i : Γ(X, U i)) * s.1 i)
         rw [map_mul, resO_resO]))
 
 end ArithCoh.Faltings.CanonicalCartier
