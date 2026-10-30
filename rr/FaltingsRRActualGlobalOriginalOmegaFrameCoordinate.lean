@@ -1,0 +1,5 @@
+import FaltingsRRActualGlobalOmegaFrameNormalization
+namespace ArithCoh.Faltings.RiemannRochConstruction.OriginalOmegaFrameCoordinate
+export ArithCoh.Faltings.RiemannRochConstruction.NativeGlobalOmegaFrame
+  (actualOriginalOmegaRaw_rootFrame actualOriginalOmegaCoordinate_rootFrame)
+end ArithCoh.Faltings.RiemannRochConstruction.OriginalOmegaFrameCoordinate

@@ -208,7 +208,7 @@ end ResiduePointSectionEvaluation
 
 local elab "actualPullbackFrameUnit%" : term => do
   let env ← Lean.getEnv
-  for owner in [`rr.FaltingsRRActualResidueFrameTransport,`FaltingsRRActualResidueFrameTransport] do
+  for owner in [`FaltingsRRActualResidueFrameTransport] do
     let n := Lean.mkPrivateNameCore owner
       `ArithCoh.Faltings.RiemannRochConstruction.FrameTransport.residuePullbackLocalFrameUnit
     if env.contains n then return ← Lean.Elab.Term.elabTerm (Lean.mkIdent n) none
