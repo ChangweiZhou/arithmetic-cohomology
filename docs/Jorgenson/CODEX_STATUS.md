@@ -3,6 +3,17 @@
 Updated 2026-10-30. Assignment: `CODEX_ASSIGNMENT.md`. Root Lean additions are under
 `RequestProject/Jorgenson/Degeneration/`; separately owned checked cross-branch inputs are integrated unchanged.
 
+## Latest checked global cutoff graph comparison
+
+The produced arbitrary-domain supported completion witness now feeds the SAME actual
+compact plumbing Laplacian graph comparison. Its radial completed graph equals the
+actual cutoff-plus-potential graph exactly, and the actual global input/output maps
+both preserve norm squared with normalization 2*pi. Two fresh modules, six ordinary
+standard-only reports, full types and recursive prior pins pass at default limits.
+The actual positive-time spin heat specialization and compact heat gluing remain open,
+as do the later relative/cusp and full paper endpoints.
+Receipt: `verification/jorgenson-degeneration-global-cutoff-comparison-20261030/receipt.json`.
+
 ## Latest checked arbitrary-domain supported completion
 
 Every original free radial Laplacian graph cutoff in the central neck has a produced
