@@ -3,6 +3,24 @@
 Updated 2026-10-29. Assignment: `CODEX_ASSIGNMENT.md`. Root Lean additions are under
 `RequestProject/Jorgenson/Degeneration/`; separately owned checked cross-branch inputs are integrated unchanged.
 
+## Latest checked collar input: actual supported chart sections, domain and mass
+
+Every original compact smooth chart test extends to a genuine original global spin section.
+Its WHOLE-plane receiving coefficient and original dbar coefficient are exactly the input test
+and its actual chart dbar. Every receiving native Mathlib bundle coordinate recovers the input.
+The genuine dependent bundle section vanishes outside its transported compact support, and its
+original derivative vanishes off the receiving chart. Its ORIGINAL global L2 embedding belongs
+to the SAME closed global dbar domain, and its squared norm is EXACTLY the SINGLE receiving-chart
+mass integral with original grafted density and intrinsic spin metric; no partition or assumed
+norm/gluing/domain comparison remains in that formula. Six missing unchanged dependency owners
+were freshly built (43owner closure,4ordinary reports); three new owners/13ordinary standard-only
+reports/all types and literal constructor PASS at default limits. Initial namespace/target
+membership errors were rejected and repaired; failed evidence retained. Physical half-mode
+cylinder pullback, paper metric normalization/full cylinder-surface graph identification,
+compact parametrix/relative traces/cusps/marked all-genus/full paper endpoints remain OPEN.
+Receipts: `verification/jorgenson-spin-supported-sections-dependencies-20261030/receipt.json` and
+`verification/jorgenson-degeneration-plumbing-spin-chart-tests-20261030/receipt.json`.
+
 ## Latest checked shared input: genuine native Cartier point carrier and metric
 
 Unchanged checked ActualNativeCartierTensorPointMetric integrated. The original E-restriction

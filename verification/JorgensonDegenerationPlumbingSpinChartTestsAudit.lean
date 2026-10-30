@@ -1,0 +1,33 @@
+import RequestProject.Jorgenson.Degeneration.PlumbingSpinChartTests
+import RequestProject.Jorgenson.Degeneration.PlumbingSpinChartSupport
+import RequestProject.Jorgenson.Degeneration.PlumbingSpinChartNorm
+import RequestProject.Jorgenson.Degeneration.PlumbingGraftedMetric
+
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinChartSection
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinChartSection_coefficient
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinChartSection_dbar_coefficient
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinChartSection_native_coordinate
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinChartSection_mem_dbarDomain
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinChartSection_zero_off
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinChartSection_dbar_zero_off
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinChartEnergy_support
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinChartEnergy_integral
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinChartSection_norm_sq
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedMetric_exterior_weight
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedMetric_neck_weight
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedCoreLength_exact
+
+#check @ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinChartSection
+#check @ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinChartSection_coefficient
+#check @ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinChartSection_dbar_coefficient
+#check @ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinChartSection_native_coordinate
+#check @ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinChartSection_mem_dbarDomain
+#check @ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinChartSection_zero_off
+#check @ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinChartSection_dbar_zero_off
+#check @ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinChartEnergy_support
+#check @ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinChartEnergy_integral
+#check @ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinChartSection_norm_sq
+#check @ArithCoh.Jorgenson.Degeneration.Plumbing.graftedMetric_exterior_weight
+#check @ArithCoh.Jorgenson.Degeneration.Plumbing.graftedMetric_neck_weight
+#check @ArithCoh.Jorgenson.Degeneration.Plumbing.graftedCoreLength_exact
+#print ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinChartSection

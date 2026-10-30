@@ -1,0 +1,49 @@
+RequestProject/Jorgenson/Degeneration/PlumbingSpinChartTests.lean:34:0: warning: automatically included section variable(s) unused in theorem `ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinChartSection_coefficient`:
+  [IsManifold complexModel ∞ X]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsManifold complexModel ∞ X] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+RequestProject/Jorgenson/Degeneration/PlumbingSpinChartTests.lean:39:54: error: Function expected at
+  chartDbar
+but this term has type
+  ?m.60
+
+Note: Expected a function because this term is being applied to the argument
+  failed to pretty print term (use 'set_option pp.rawOnError true' for raw representation)
+
+Hint: The identifier `chartDbar` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+RequestProject/Jorgenson/Degeneration/PlumbingSpinChartTests.lean:49:42: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  dite (↑(differentialChart B τ S j) p ∈ (differentialChart B τ S j).target) ?m.143 ?m.144
+in the target expression
+  (if hz : ↑(differentialChart B τ S j) p ∈ (complexFibreLineFrameChart L j).target then
+      ↑f j ⟨↑(differentialChart B τ S j) p, ⋯⟩
+    else 0) =
+    u (↑(differentialChart B τ S j) p)
+
+X : Type
+inst✝⁴ : TopologicalSpace X
+inst✝³ : T2Space X
+inst✝² : ChartedSpace ℂ X
+inst✝¹ : IsManifold complexModel ∞ X
+inst✝ : CompactSpace X
+B : BaseCharts X
+τ : Parameter
+S : FiniteHolAtlas X
+P : SpinAtlas S
+e₁ e₂ : S.ι
+he₁ : S.chart e₁ = B.first
+he₂ : S.chart e₂ = B.second
+hcharts : ∀ (i : S.ι), S.chart i ∈ StructureGroupoid.maximalAtlas X complexGroupoid
+j : S.ι ⊕ Unit
+u : 𝓓(complexFibreLineFrameTarget L j, ℂ)
+p : Fiber B τ
+hp : p ∈ (differentialChart B τ S j).source
+hh :
+  (if hz : ↑(differentialChart B τ S j) p ∈ (complexFibreLineFrameChart L j).target then
+      ↑f j ⟨↑(differentialChart B τ S j) p, ⋯⟩
+    else 0) =
+    u (↑(differentialChart B τ S j) p)
+⊢ (↑((plumbingSpinBundleCore B τ S P e₁ e₂ he₁ he₂).localTriv j)
+        { proj := p, snd := plumbingSpinBundleSection B τ S P e₁ e₂ he₁ he₂ hcharts f p }).2 =
+    u (↑(differentialChart B τ S j) p)
