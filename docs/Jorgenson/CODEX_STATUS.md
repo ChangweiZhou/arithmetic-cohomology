@@ -3,6 +3,19 @@
 Updated 2026-10-29. Assignment: `CODEX_ASSIGNMENT.md`. Root Lean additions are under
 `RequestProject/Jorgenson/Degeneration/`; separately owned checked cross-branch inputs are integrated unchanged.
 
+## Latest checked actual central model energy and global mass
+
+The ORIGINAL global spin mode dbar energy and mass, using the SAME original grafted metric
+and BOTH actual exponential/Fermi coordinate Jacobians, equal the separated radial energy
+and Lebesgue mass densities on the central model region. Actual central-strip TEST FUNCTIONS
+produce original annulus tests whose ENTIRE compact support lies strictly in that region.
+For those genuine original global sections, the SAME global L2 embedding norm squared equals
+the literal hyperbolic model collar integral. Support and metric comparison are produced.
+Three fresh owners/11 ordinary standard-only reports/all actual types/default limits PASS.
+Paper form-metric/Laplacian scaling, integrated physical unitary and full domain comparison,
+compact heat gluing/relative traces/cusps/marked Fay/all-genus/full paper remain OPEN.
+Receipt: `verification/jorgenson-degeneration-plumbing-spin-central-fermi-20261030/receipt.json`.
+
 ## Latest checked actual global dbar mode pullback
 
 The SAME actual global spin section's original dbar coefficient pulls back through the
