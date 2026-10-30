@@ -16,6 +16,19 @@ is inferred from a smooth-family theorem.
 
 
 
+### Worker C MT6c: `λ(L_u)` commutes with base change on a `P1Cover` (2026-10-30)
+
+Module `Deligne/LamBaseChange.lean`. Receipt
+`verification/universal_weierstrass/RECEIPT_2026-10-30_MT6c_lambda_basechange.txt`; audit
+`Verification/DeligneMT6cAudit.lean` (8 reports, standard axioms). **General** (every `P1Cover`,
+connected nontrivial `R` and `S`).
+
+- `P1Cover.lamBCEquiv C S u : S ⊗ λ(L_u) ≃ λ(L_{1⊗u})` on `C_S`: B's `bcDet` (`BC.bcDetEquiv`)
+  followed by `modelIso` (`lamBCModel`) from the base-changed window model, a model by flat Čech
+  base change (`L_model_baseChange`, `cech_L_baseChange`, `flat_A01`). `lamBCEquiv_tmul`.
+- Note on conventions: base change of a line is an `S`-equivalence `S ⊗[R] L ≃ L'` (`L'` has no
+  `R`-module instance in general); MT5's `IsBaseChange` maps are used with `L' = S ⊗ L`.
+
 ### Worker D MG1: monogenic covers, Euler's dual basis, `OmegaData` with `Θ = Tr(·/∂F₀)` (2026-10-30)
 
 Modules `Deligne/MonogenicAlg`, `Deligne/MonogenicCover`, `Deligne/MonogenicOmega` (namespace

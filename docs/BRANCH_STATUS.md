@@ -20,6 +20,12 @@ Updated 2026-10-28 for `codex/mumford-branch` (newest entry first; the 2026-10-1
 This page is the branch's current navigation and proof-boundary summary;
 dated reports remain historical evidence.
 
+## Claude worker C MT6c, 2026-10-30: `λ(L_u)` commutes with base change on a `P1Cover`
+
+New module `Deligne/LamBaseChange`: `lamBCEquiv : S ⊗ λ(L_u) ≃ λ(L_{1⊗u})` (B's `bcDet` +
+`modelIso`, flat Čech base change). **General.** Receipt
+`verification/universal_weierstrass/RECEIPT_2026-10-30_MT6c_lambda_basechange.txt` (8 reports).
+
 ## Claude worker D MG1, 2026-10-30: monogenic covers and `OmegaData` with `Θ = Tr(·/∂F₀)`
 
 New modules `Deligne/MonogenicAlg`, `MonogenicCover`, `MonogenicOmega` (namespace
