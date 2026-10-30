@@ -3,6 +3,19 @@
 Updated 2026-10-29. Assignment: `CODEX_ASSIGNMENT.md`. Root Lean additions are under
 `RequestProject/Jorgenson/Degeneration/`; separately owned checked cross-branch inputs are integrated unchanged.
 
+## Latest checked mode identification: actual single-valued annulus half-modes
+
+The literal coefficient z^n exp(-(n+1/2)log|z|)v(log|z|) is SINGLE-VALUED for EVERY integer
+mode. Pullback by the genuine logarithmic square-root covector frame is EXACTLY the original
+anti-periodic complex cylinder half-mode at EVERY covering point. Real smoothness away from zero
+is proved for every smooth radial profile, including all negative angular powers. The SAME
+original neck/log-frame metric gives its exact point-norm comparison, with no branch choice or
+assumed mode/metric identification. One fresh owner/7ordinary standard-only reports/all types
+and literal constructor PASS at defaults. Compactly supported annulus test construction,
+admissible central-neck placement and integrated physical unitary/global-domain comparison,
+paper normalization and all remaining original-paper gates stay OPEN.
+Receipt: `verification/jorgenson-degeneration-spin-annulus-modes-20261030/receipt.json`.
+
 ## Latest checked collar input: actual supported chart sections, domain and mass
 
 Every original compact smooth chart test extends to a genuine original global spin section.
