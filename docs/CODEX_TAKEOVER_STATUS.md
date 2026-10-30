@@ -40,7 +40,7 @@ Receipt `verification/codex-deligne-native-pairing-tensor-20261029` binds
 679exact owners/all artifacts/3configs,1fresh,6ordinary standard-only reports
 and all exported types/actual-map/every-vector guards.
 
-The actual ORDINARY negative-Cartier pairing tensor map now passes too:
+Checked local successor `7ad6f1dd625c49d194e48f98c242e1276a099266` constructs the actual ORDINARY negative-Cartier pairing tensor map:
 `ArithmeticNegativeCartierPairingTensor` constructs
 P(O(-E),L⊗M)→P(O(-E),L)⊗P(O(-E),M), with WHOLE native-Hom square and exact
 every-native-φ,t,o evaluation o⊗φ(t), no correcting scalar. Receipt
