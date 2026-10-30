@@ -1,5 +1,13 @@
 # Mumford branch status
 
+Full Deligne paper ACTIVE. Latest checked actual CrossEffect cube carrier
+attachment/native-Hom square/pure normalization:
+`verification/codex-deligne-actual-cross-effect-cube-20261030/receipt.json`.
+Whole cube model/graded/cover-base-change coherence,Ic²/9.8/9.9,independent
+Mumford12,derivedRΓ/Serre and exact-map metrics remain OPEN. Current numbered
+obligations are in `docs/DELIGNE_NUMBERED_PAPER_LEDGER.md`.
+
+
 Updated 2026-10-28 for `codex/mumford-branch` (newest entry first; the 2026-10-12 snapshot below is unchanged). Reviewed source snapshot:
 [`e1f60e2f`](https://github.com/ChangweiZhou/arithmetic-cohomology/commit/e1f60e2fdc3fb9a2dc5c557792760e54d27316d8).
 This page is the branch's current navigation and proof-boundary summary;

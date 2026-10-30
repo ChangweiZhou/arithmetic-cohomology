@@ -15,6 +15,26 @@ whole-paper or whole-branch completion receipt.
 
 
 
+### Checked actual CrossEffect cube carrier attachment (2026-10-30)
+
+`ArithmeticNegativeCrossEffectCubeModels` now attaches the ORIGINAL pairing
+carriers to the SAME published native Hom cube and canonical negative factor.
+The actual cube and its WHOLE native-Hom square hold on EVERY CrossEffect
+vector. Both canonical identifications preserve EVERY forward/inverse vector;
+the actual pure evaluation is `(a⊗f)⊗(g⊗o)` on `d⊗b` equal to
+`(f(b)·a)⊗(g(d)·o)`,in the original factor order,with no correcting scalar.
+Two intermediate Module dictionaries are PROVED equal from their actual scalar
+functions;their equality normalization preserves all forward/inverse values.
+No cube/action/comparison/metric endpoint is supplied. Receipt:
+`verification/codex-deligne-actual-cross-effect-cube-20261030/receipt.json`.
+
+Next prove the WHOLE CrossEffect cube five-model square,then graded/iteration/
+cover/base-change/arbitrary-line coherence and Ic²9.7→9.8→original9.9.
+Independent canonical Mumford12(9.9iii),derivedRΓ determinant attachment,
+normalized Serre and SAME-map metrics remain OPEN. Full Deligne paper §§1–11
+stays ACTIVE;original smooth/proper/base hypotheses are retained. The older
+milestones below retain historical then-current next-step descriptions.
+
 ### Checked original cube in Hom presentation (2026-10-30)
 
 `ArithmeticNegativeHomCubeModels` now consumes the actual original head,
@@ -25,8 +45,9 @@ compatibility/metric endpoint is supplied. Canonical pointwise Hom Module
 aliases are rfl-identical to existing actions. Receipt:
 `verification/codex-deligne-actual-hom-cube-models-20261030/receipt.json`.
 
-Next attach original CrossEffect pairing carriers and their model naturality,
-then graded/iteration/cover/base-change/arbitrary-line coherence. L/unit models
+Original CrossEffect carrier attachment is checked in the milestone above.
+Next prove its whole cube model naturality,then graded/iteration/cover/
+base-change/arbitrary-line coherence. L/unit models
 and canonical negative factor remain fixed in this checked result. Ic²/9.8/9.9,
 independent Mumford12,derived RΓ/Serre and SAME-map metrics remain OPEN.
 Full Deligne paper formalization stays ACTIVE.
