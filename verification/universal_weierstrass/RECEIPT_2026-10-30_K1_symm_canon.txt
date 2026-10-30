@@ -1,0 +1,80 @@
+# Receipt (targeted: the listed modules' oleans were deleted and rebuilt; imports are covered by earlier receipts)
+date_utc: 2026-10-30T21:21:54Z
+git_head_before_commit: 3cff1c6798a73872db0b81cc5cb9d58a07ecb1d7
+lean: Lean (version 4.28.0, x86_64-unknown-linux-gnu, commit 7e01a1bf5c70fc6167d49c345d3bf80596e9a79b, Release)
+lake: Lake version 5.0.0-src+7e01a1b (Lean version 4.28.0)
+mathlib checkout HEAD: 8f9d9cff6bd728b17a24e163c9402775d9e6a365
+
+## sha256 of checked sources
+d928d2353d4ecc21438d056f882cf9507c517395bdb5ce493d88f518d8fc1f9e  RequestProject/Deligne/SymmCanonGen.lean
+15a3195aa9b93021903f0e8f241d5be1a9c4835afc676ec9d569084a3a3e4975  RequestProject/Deligne/SymmCanonGDiv.lean
+9d5aa5b008b85e1c92e2eacc21ee0efb1973cd3468bc3c101f8bc298cdda904e  RequestProject/Deligne/SymmCanonP1.lean
+fcd7b31d77c140eb613129a11f87dea45cf7822c3f9481b69c98e7e50febe91b  Verification/DeligneK1Audit.lean
+
+## command 1: lake build RequestProject.Deligne.SymmCanonGen RequestProject.Deligne.SymmCanonGDiv RequestProject.Deligne.SymmCanonP1
+⚠ [2312/2367] Replayed RequestProject.Deligne.DetExact
+⚠ [2313/2367] Replayed RequestProject.Deligne.DetCompat
+⚠ [2371/2575] Replayed RequestProject.Deligne.LineInvertible
+⚠ [2373/2575] Replayed RequestProject.Deligne.TwoTermComp
+⚠ [2766/2822] Replayed RequestProject.Deligne.HermitianCompare
+⚠ [2767/2822] Replayed RequestProject.Deligne.TwoTermModel
+⚠ [2768/2822] Replayed RequestProject.Deligne.TwoTermBaseChange
+⚠ [2770/2822] Replayed RequestProject.Deligne.Norm
+⚠ [2774/2822] Replayed RequestProject.Deligne.LocSign
+⚠ [2775/2822] Replayed RequestProject.Deligne.GradedLine
+⚠ [2776/2822] Replayed RequestProject.Deligne.DetFunctor
+⚠ [2777/2822] Replayed RequestProject.Deligne.ComplexSES
+⚠ [2784/2822] Replayed RequestProject.Deligne.CohModel
+⚠ [2787/2822] Replayed RequestProject.Deligne.UniversalModel
+⚠ [2788/2822] Replayed RequestProject.Deligne.TwoChart
+⚠ [2789/2822] Replayed RequestProject.Deligne.DualComplex
+⚠ [2790/2822] Replayed RequestProject.Deligne.TwoChartDuality
+⚠ [2826/2981] Replayed RequestProject.Deligne.NormVirtual
+⚠ [8053/8077] Replayed RequestProject.Deligne.ProjectiveLine
+⚠ [8055/8077] Replayed RequestProject.Deligne.LatticeDuality
+⚠ [8066/8096] Replayed RequestProject.Deligne.P1Duality
+⚠ [8069/8096] Replayed RequestProject.Deligne.DetPairing
+⚠ [8071/8096] Replayed RequestProject.Deligne.StepCanon
+⚠ [8072/8096] Replayed RequestProject.Deligne.StepComp
+⚠ [8073/8096] Replayed RequestProject.Deligne.SerreData
+⚠ [8074/8096] Replayed RequestProject.Deligne.P1Bundle
+⚠ [8075/8096] Replayed RequestProject.Deligne.P1Cover
+⚠ [8076/8096] Replayed RequestProject.Deligne.MovingLemma
+⚠ [8077/8096] Replayed RequestProject.Deligne.Canonicity
+⚠ [8078/8096] Replayed RequestProject.Deligne.Reciprocity
+⚠ [8079/8096] Replayed RequestProject.Deligne.CanonicalPairing
+⚠ [8085/8096] Replayed RequestProject.Deligne.SymmSwap
+⚠ [8086/8096] Replayed RequestProject.Deligne.SymmDeligne
+⚠ [8087/8096] Replayed RequestProject.Deligne.WeierstrassTrace
+⚠ [8088/8096] Replayed RequestProject.Deligne.WeierstrassVar2
+✔ [8094/8096] Built RequestProject.Deligne.SymmCanonGen (32s)
+✔ [8095/8096] Built RequestProject.Deligne.SymmCanonP1 (12s)
+✔ [8096/8096] Built RequestProject.Deligne.SymmCanonGDiv (51s)
+Build completed successfully (8096 jobs).
+exit_code: 0
+
+## command 2: lake env lean Verification/DeligneK1Audit.lean
+'ArithCoh.Deligne.smulOfUnit_trans_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.congr_trans_smul_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.congr_trans_smul_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.arrowCongr_trans_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.trans_arrowCongr_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.negOne_zpow_mul_neg_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.pairDetCommDeg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.mDetMulDeg_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.pairDetDiffDeg_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.degRel_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.pairDetDiffGenDeg_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.pairDetDiffGenDeg_eq'' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.RR.thetaVar2_trans_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.P1Cover.pairDetCommDeg_P1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.P1Cover.mDetMulDeg_P1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.P1Cover.thetaBetaDeg_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.P1Cover.thetaVar2P1Deg_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.RR.P1C.mPrDualDeg_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.RR.P1C.sign_dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.RR.P1C.mPrDualDeg_eq'' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit_code: 0
+
+## source scan: grep -nwE sorry|admit|axiom|unsafe|implemented_by|native_decide (lines containing #print axioms removed)
+(no matches)

@@ -16,6 +16,29 @@ is inferred from a smooth-family theorem.
 
 
 
+### Worker K K1: the "canonical up to sign" rows restated with Deligne's symmetry (2026-10-30)
+
+Modules `Deligne/SymmCanonGen`, `SymmCanonGDiv`, `SymmCanonP1` (new files; no old file edited).
+Receipt `verification/universal_weierstrass/RECEIPT_2026-10-30_K1_symm_canon.txt`; audit
+`Verification/DeligneK1Audit.lean` (20 reports, all `[propext, Classical.choice, Quot.sound]`).
+No heartbeat or recursion-depth options.
+
+| Declaration | Statement | Status |
+|---|---|---|
+| `CBun.degRel O B`, `pairDetCommDeg` | `deg B := χ(B) − χ(O)`; graded swap `(−1)^{deg L deg M}·pairDetComm` | **general** (two-chart curves) definitions |
+| `pairDetCommDeg_P1` | on `L_a`, `L_b` of a `P1Cover`: `pairDetCommDeg = prSymmDeg a b` (`rfl`), i.e. Deligne's symmetry (H3b) | **general** (`P1Cover`) |
+| `mDetMulDeg`, **`mDetMulDeg_eq`**, **`mDetMulDeg_P1`** | (7.6.1) det. side with the graded cross term; `= mDetMul ≫ (−1)^{deg L deg N}`; on `P1Cover` `(−1)^{deg a deg b}` | **general** |
+| `pairDetDiffDeg`, **`pairDetDiffDeg_eq`** | D3b-1 `⟨M,𝒪(D−E)⟩`; `= pairDetDiff ≫ (−1)^{deg M deg 𝒪(D) + deg M deg 𝒪(E)}` | **general** (two-chart) |
+| `degRel_step`, `pairDetDiffGenDeg`, **`pairDetDiffGenDeg_eq`**, `pairDetDiffGenDeg_eq'` | a rank-`v` divisor step has `deg = v`; D3b-2 general difference form; `= pairDetDiffGen ≫ (−1)^{deg x (d + e)}` | **general** (two-chart) |
+| `RR.thetaVar2_trans_smul` | `thetaVar2 νS (β ≫ c) = thetaVar2 νS β ≫ c` | **general** (line algebra) |
+| `thetaBetaDeg`, **`thetaBetaDeg_eq`**; `thetaVar2P1Deg`, **`thetaVar2P1Deg_eq`** | with `prSymmDeg`; both `= old ≫ (−1)^{deg S}` (`degL_inv`) | **general** (`P1Cover`) |
+| `mPrDualDeg`, **`mPrDualDeg_eq`**, **`mPrDualDeg_eq'`** | (7.6.2) pairing side with `prSymmDeg`; `= mPrDual ≫ (−1)^{deg(ωL⁻¹) deg L⁻¹} = mPrDual ≫ (−1)^{deg L (deg ω + 1)}` | **general** (`P1Cover`) |
+
+**Caveat (exact).** On general two-chart curves `pairDetCommDeg` is the swap graded by the
+`χ`-degrees; that it is Deligne's symmetry (`IsDeligneSymm`) is proved only for bundles `L_u` on
+`P1Cover`s. The `pairDetDiff`/`pairDetDiffGen` restatements are therefore canonical relative to
+that identification. Not done: `Resp761`/`Resp762` restated with `mDetMulDeg`/`mPrDualDeg` (it
+changes `ε` by an explicit sign and leaves `ε² = 1` unchanged).
 ### Worker J MT7e: `stepW_bc`, the base change of a divisor step (2026-10-30)
 
 Modules `Deligne/BCStepW0.lean`, `Deligne/BCStepW.lean`. Receipt
@@ -291,7 +314,7 @@ Both are now **proved** on every `P1Cover` (connected base):
 
 So the "Sign" column is now a theorem-backed statement wherever it only uses `degL_mul`. A row
 marked "canonical up to sign" becomes "canonical" only when its statement is restated with
-`prSymmDeg` in place of `prComm`; **none has been restated yet** (status column below).
+`prSymmDeg` in place of `prComm`. **Worker K (K1) restated all of them**; see the status column.
 
 **What the sign column means.** "Sign" is the factor by which a result changes if every swap in
 it is replaced by Deligne's symmetry. Every result below is a correct isomorphism either way. The
@@ -300,19 +323,19 @@ question is only whether it is Deligne's canonical one. A change by a sign never
 
 | Result | Swaps used | Sign | Status (H, 2026-10-30) |
 |---|---|---|---|
-| D3b-1 `pairDetDiff` | `⟨M,𝒪(E)⟩`, `⟨M,𝒪(D)⟩` | `(−1)^{deg M (deg D + deg E)}` | canonical up to sign; restate with `prSymmDeg`: open |
+| D3b-1 `pairDetDiff` | `⟨M,𝒪(E)⟩`, `⟨M,𝒪(D)⟩` | `(−1)^{deg M (deg D + deg E)}` | **restated (K1)**: `pairDetDiffDeg` (graded swap `pairDetCommDeg`, `χ`-degrees `degRel`), `pairDetDiffDeg_eq`: `= pairDetDiff ≫ (−1)^{deg M deg 𝒪(D) + deg M deg 𝒪(E)}`. Canonical as far as `pairDetCommDeg` is Deligne's symmetry; that is proved for `L_u` on `P1Cover`s (`pairDetCommDeg_P1`), not for the general two-chart bundles here |
 | D3b-1 `pairDetTwoCharts` | `D`, `D₀`, `D₁` with `deg D = deg D₀ + deg D₁` | `+1` | unaffected (G's sign computation; two-chart curves, no `degL` there) |
 | D3b-1 `pairDetAddLeft` | `⟨bE,a⟩`, `⟨a,b⟩`, `⟨a,𝒪(E)⟩` | `+1` | unaffected (G's sign computation) |
-| D3b-2 `GDiv` difference form (`GenDivisor` l. 371–372) | `⟨x,𝒪(E)⟩`, `⟨x,𝒪(D)⟩`, `c = 𝒪(D − E)` | `(−1)^{deg x · deg c}` | canonical up to sign; restate: open |
+| D3b-2 `GDiv` difference form (`GenDivisor` l. 371–372) | `⟨x,𝒪(E)⟩`, `⟨x,𝒪(D)⟩`, `c = 𝒪(D − E)` | `(−1)^{deg x · deg c}` | **restated (K1)**: `pairDetDiffGenDeg`, `pairDetDiffGenDeg_eq'`: `= pairDetDiffGen ≫ (−1)^{deg x · (d + e)}` (`d`, `e` the step ranks, `degRel_step`; `deg c = d − e`). Same caveat as `pairDetDiff` |
 | RR4 `prPairTriv` (`a b = 1`) | `⟨t,a⟩`, `⟨t,b⟩` | `(−1)^{deg t (deg a + deg b)} = +1` | **canonical**: `deg a + deg b = deg(ab) = 0` is now `degL_mul`, `degL_one` |
 | RR4–RR7, VB4, MG2, MG6 `var2Pr`, `var2Trace`, `rr12P1`, `rr12Trace`, `rr12Omega`, `rr12Vec`, `wRR12Mono`, `wRR12Vec`, `hypRR12` | only through `prPairTriv` | `+1` | **canonical** with respect to the symmetry (as `prPairTriv`): the 9.9(iii) assemblies are unaffected |
 | MT1 `thetaSω` (`w = s²`), `thetaGamma`; MT2 `p1Mumford` (via `thetaGamma`) | `⟨s,w⟩` (twice in `thetaGamma`) | `(−1)^{deg s · 2 deg s} = +1` | **canonical** (`deg w = 2 deg s` by `degL_mul`) |
-| MT1 `thetaBeta` | `⟨s,s⁻¹⟩` | `(−1)^{deg S}`, `deg S = −deg s⁻¹` (`degL_inv`); `= (−1)^{g−1}` when `deg ω = 2g − 2` | canonical up to sign for even `g` (e.g. `ℙ¹`, `g = 0`); `+1` for odd `g` (Weierstrass `g = 1`, `hypThetaOdd`, `deg ω` proved by `hyp_degL_omega`); restate: open |
-| MT1 `thetaVar2P1` | `thetaBeta` once | `(−1)^{g−1}` | as `thetaBeta` |
+| MT1 `thetaBeta` | `⟨s,s⁻¹⟩` | `(−1)^{deg S}`, `deg S = −deg s⁻¹` (`degL_inv`); `= (−1)^{g−1}` when `deg ω = 2g − 2` | **canonical (K1)**: `thetaBetaDeg` (with `prSymmDeg`), `thetaBetaDeg_eq`: `= thetaBeta ≫ (−1)^{deg S}`, every `P1Cover` |
+| MT1 `thetaVar2P1` | `thetaBeta` once | `(−1)^{g−1}` | **canonical (K1)**: `thetaVar2P1Deg`, `thetaVar2P1Deg_eq`: `= thetaVar2P1 ≫ (−1)^{deg S}` |
 | MT1/RR1 `thetaMumfordP1`, `thetaMumfordSerre`, `thetaTrace`, `thetaOmega`, `hypTheta`, `wThetaMono`, `thetaP1Line` | `thetaBeta` inside `thetaVar2`, raised to the 4th power (`theta8`) | `(±1)^4 = +1` | **canonical** with respect to the symmetry |
-| D4f-1 `mDetMul` | `⟨L,N⟩ → ⟨N,L⟩` (cross term) | `(−1)^{deg L deg N}` | canonical up to sign; restate: open |
+| D4f-1 `mDetMul` | `⟨L,N⟩ → ⟨N,L⟩` (cross term) | `(−1)^{deg L deg N}` | **restated (K1)**: `mDetMulDeg`, `mDetMulDeg_eq` (two-chart, `χ`-degrees); **canonical on `P1Cover`s**: `mDetMulDeg_P1` (cross term is `prSymmDeg a b`, `= mDetMul ≫ (−1)^{deg a deg b}`) |
 | S76a `prBiadd2`, `mPrMul` | `⟨x,yz⟩`, `⟨y,x⟩`, `⟨z,x⟩` | `+1` | **canonical** (`deg(yz) = deg y + deg z`, `degL_mul`) |
-| S76a `mPrDual` | `⟨wt⁻¹, t⁻¹⟩` | `(−1)^{(deg ω − d)(−d)} = (−1)^d` if `deg ω` is even, `d = deg L` | sign of `Resp762`'s `ε` only; `ε² = 1` unaffected; `deg ω` even proved only for hyperelliptic `ω` |
+| S76a `mPrDual` | `⟨wt⁻¹, t⁻¹⟩` | `(−1)^{(deg ω − d)(−d)} = (−1)^d` if `deg ω` is even, `d = deg L` | **canonical (K1)**: `mPrDualDeg`, `mPrDualDeg_eq'`: `= mPrDual ≫ (−1)^{deg L (deg ω + 1)}` (any `P1Cover`, no parity assumption on `deg ω`); `Resp761`/`Resp762` still use `mDetMul`/`mPrDual`, which changes `ε` by a sign and not `ε² = 1` |
 
 **Handoff for the coordinator's step order (3, then 1, then 2). Not started; context limit.**
 - **3a. Degree.** Define `deg u := χ(L_u) − χ(𝒪)`. Here `χ(B)` is the Euler characteristic of

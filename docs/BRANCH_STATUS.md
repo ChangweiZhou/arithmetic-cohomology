@@ -20,6 +20,15 @@ Updated 2026-10-28 for `codex/mumford-branch` (newest entry first; the 2026-10-1
 This page is the branch's current navigation and proof-boundary summary;
 dated reports remain historical evidence.
 
+## Claude worker K K1, 2026-10-30: the "canonical up to sign" rows restated with Deligne's symmetry
+
+New modules `Deligne/SymmCanonGen`, `SymmCanonGDiv`, `SymmCanonP1` (status doc, "Worker K K1"; sign-audit
+table updated row by row). `thetaBetaDeg`, `thetaVar2P1Deg`, `mDetMulDeg`, `mPrDualDeg`, `pairDetDiffDeg`,
+`pairDetDiffGenDeg` use the graded swap (`= prSymmDeg` on `P1Cover`s), each proved equal to the old
+isomorphism followed by its `(−1)^{deg}` sign. Receipt
+`verification/universal_weierstrass/RECEIPT_2026-10-30_K1_symm_canon.txt` (20 reports,
+`[propext, Classical.choice, Quot.sound]`).
+
 ## Claude worker J MT7e, 2026-10-30: `stepW_bc` (base change of a divisor step)
 
 New modules `Deligne/BCStepW0`, `Deligne/BCStepW`. **General.** `GDivBC.stepW_bc` is proved, with
