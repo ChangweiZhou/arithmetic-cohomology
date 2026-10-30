@@ -3,6 +3,19 @@
 Updated 2026-10-29. Assignment: `CODEX_ASSIGNMENT.md`. Root Lean additions are under
 `RequestProject/Jorgenson/Degeneration/`; separately owned checked cross-branch inputs are integrated unchanged.
 
+## Latest checked shared input: actual original tensor point norm product
+
+Unchanged checked `ActualCartierTensorPointNormProduct.lean` integrated. EVERY pair of genuine
+original tensor-section vectors has actual N point norm equal to the product of the TRUE original
+Omega and inverse-Cartier factor norms. The SAME independent-factor N core, global e, canonical
+Cartier dual and produced ambient lift are literal; no metric/isometry comparison is supplied.
+All408accepted owners/1,356artifacts unchanged; one upstream default producer/artifacts reused.
+Independent root import PASS one ordinary standard-only report, all actual types and literal
+SAME-map/EVERY-section/exact19parameter guard. Qualifying upstream source/log hashes verified;
+its explicitly preserved failed inferred-result diagnostic is evidence only. Intrinsic frame
+covariance, native support/Green specialization/Gram and full arithmetic-surface RR remain open.
+Receipt: `verification/jorgenson-faltings-tensor-norm-product-integration-20261029/receipt.json`.
+
 ## Latest checked geometric identification: actual dependent spin sections and point norms
 
 Every original smooth spin coefficient section reconstructs a CONTINUOUS dependent section of
