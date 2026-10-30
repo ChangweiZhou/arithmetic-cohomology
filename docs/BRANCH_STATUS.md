@@ -28,6 +28,15 @@ isomorphic to the fibre-product model of the transported window; gives `S ⊗ fp
 Receipt `verification/universal_weierstrass/RECEIPT_2026-10-30_MT7b_fp_quot_movsec.txt`
 (12 reports).
 
+## Claude worker D MG7, 2026-10-30: isomorphisms of `P1Cover`s; §8 ledger draft (handoff)
+
+New module `Deligne/MonogenicCoverIso`. General: `CoverIso` (algebra isos intertwining `ρ₀, ρ₁`),
+`lamIso` (`λ(L_u) ≃ λ(L_{φu})` by `modelIso`), `prIso` (`pairDet`), `MonoData.bcCoverIso`
+(base change of monogenic covers). Status doc: §8 ledger draft and handoff (`N = 1` reductions
+proved via §6/§7 machinery; `N ≥ 2` and the 8.4 sign open).
+Receipt `verification/universal_weierstrass/RECEIPT_2026-10-30_MG7_cover_iso.txt` (5 reports,
+standard axioms).
+
 ## Claude worker D MG6, 2026-10-30: hyperelliptic curves of every genus
 
 New module `Deligne/MonogenicHyperelliptic`. `hyp g f hf : MonoData R` for `y² = f(x)`,

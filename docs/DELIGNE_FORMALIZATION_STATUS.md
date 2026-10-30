@@ -36,6 +36,46 @@ isomorphism `S ⊗ V ≃ V_S` compatible with the projections; for `sDiv` it is 
 Next (MT7c): `stepW` base change for a pair of divisor steps with isomorphic Čech complexes
 (from `gStep_bc`, `gStep_compIso`, `gStep_symm_changeB/'`, `gStep_tr`), then `fstep` of `sDiv`.
 
+### Worker D MG7: isomorphisms of `P1Cover`s; transport of `L_u`, `λ`, `⟨,⟩` (2026-10-30)
+
+Module `Deligne/MonogenicCoverIso` (namespace `ArithCoh.Deligne.Mgc`). Receipt
+`verification/universal_weierstrass/RECEIPT_2026-10-30_MG7_cover_iso.txt`; audit
+`Verification/DeligneMG7Audit.lean` (5 reports, `[propext, Classical.choice, Quot.sound]`).
+
+| Declaration | Statement | Status |
+|---|---|---|
+| `Mgc.CoverIso C C'` | `R`-algebra isos `φ₀, φ₁, φ₀₁` intertwining `ρ₀, ρ₁` (no coordinate condition) | definition |
+| `CoverIso.unit`, `unit_mul`, `unit_one` | `u ↦ φ₀₁(u)` on transition units | **general** |
+| `CoverIso.cech_comm` | `φ` is an isomorphism of the Čech complexes of `L_u` and `L_{φ(u)}` | **general**, proved |
+| **`CoverIso.lamIso φ u`** | `λ(L_u) ≃ λ(L_{φ(u)})`: `modelIso` (canonical, lift-independent) | **general** |
+| **`CoverIso.prIso φ a t`** | `C.pr a t ≃ C'.pr (φa) (φt)` (`pairDet`, via `lamIso`, `lamOfEq`) | **general** |
+| **`MonoData.bcCoverIso D S`** | `CoverIso (D.cover.baseChange S) (D.bc S).cover` from MG5 | **general** |
+
+For C/E: base-change results stated on `D.cover.baseChange S` (lines `L_u`, `λ`, `pr`) transfer to
+`(D.bc S).cover` by `lamIso`/`prIso` of `bcCoverIso`. Not proved: `lamIso` of a composite is the
+composite; compatibility of `prIso` with `canonBiadd`, `prComm`, `prOne`.
+
+### §8 ledger (worker D, draft, 2026-10-30): "The integral of a product of first Chern classes: general case (sketch)"
+
+Source: `docs/references/deligne_determinant_cohomology_en.tex`, lines 3035–3127. §8 is the
+relative-dimension-`N` generalization of §6. The chart track works with curves (`N = 1`), where
+§8 reduces to §6/§7; for `N ≥ 2` there is no framework on this branch.
+
+| Statement | Content | Status |
+|---|---|---|
+| 8.1, (8.1.1) | `⟨ℓ₀,…,fℓᵢ,…,ℓ_N⟩ = f(Zᵢ)⟨ℓ₀,…,ℓ_N⟩`; independence of the chain by Weil reciprocity | `N = 1`: the norm relation and reciprocity of §6 (D3, D3d-2c frame steps, `pairDetDivisor`): **proved** on two-chart curves. `N ≥ 2`: **open** |
+| 8.2 | auxiliary very ample `A`, `ℓᵢ = ℓᵢ′/ℓᵢ″`, regularity on intersections, `f(Zᵢ)` as a norm of a virtual finite flat cover | `N = 1`: the moving lemma D3c-1/2 (`exists_section`, `secDiv`, regular `1 + yc`) is the analogue: **proved** on `P1Cover`. `N ≥ 2`: **open** |
+| 8.3, (8.3.1), (8.3.2) | metric `log‖⟨ℓ₀,…,ℓ_N⟩‖` by integrals over `D(J)` | analytic: **open** here (Jorgenson side) |
+| 8.4 | symmetry `α(σ)`; sign `(−1)^n` when `Lᵢ = Lⱼ` | `N = 1`: `pairDetComm`/`prComm` (symmetry) **proved**; the sign `(−1)^n` for `L = M` is **open** (not stated on the chart track). `N ≥ 2`: **open** |
+| Prop. 8.5, (8.5.1) | `c¹⟨L₀,…,L_N⟩ = ∫ Π c¹(Lᵢ)` | analytic: **open** here |
+
+**Handoff (worker D stopped here for context).** Next steps for §8 on the chart track:
+(a) the `N = 1` sign of 8.4: on `C.pr t t`, `prComm t t` versus the identity, expected
+`(−1)^{deg …}`-type sign; compare with D3d-4a's sign of (7.5.1);
+(b) restate (8.1.1) for `N = 1` in `C.pr` form (`P1Cover.secDiv` + `pairDetGDiv`), which the
+existing divisor steps already give modulo packaging;
+(c) record that `N ≥ 2` needs a higher-dimensional chart framework (not present).
+
 ### Worker D MG6: hyperelliptic curves of every genus; 9.9(iii) with only Mumford (2026-10-30)
 
 Module `Deligne/MonogenicHyperelliptic`. Receipt
@@ -1121,6 +1161,8 @@ Worker D (MG1, `Deligne/MonogenicOmega.lean`, namespace `ArithCoh.Deligne.Mgc.Mo
 - `D.bc S`, `D.bcIso0/1/01 S`, `D.bc_rho0/1` (MG5): base change of monogenic covers.
 - `hypRR12 g f hf t r μ`, `hypTheta g f hf hs μ`, `hypThetaOdd h f hf μ` (MG6): hyperelliptic
   curves of every genus; Mumford `μ` is the only hypothesis (not constructed for `g ≥ 2`).
+- `Mgc.CoverIso`, `CoverIso.lamIso`, `CoverIso.prIso`, `MonoData.bcCoverIso` (MG7): transport of
+  `λ(L_u)` and `⟨L_a, L_t⟩` along isomorphisms of covers.
 
 Worker A (RR7, `Deligne/RRSelf.lean`), instance `ℙ¹_R`:
 - `rr12P1Line R t r : ⨂^12 λE ⊗ ⨂^12 ic2 ≃ ⨂^r ⟨ω,ω⟩ ⊗ ⨂^6 ⟨L_t, L_t ω⁻¹⟩`, no hypotheses.

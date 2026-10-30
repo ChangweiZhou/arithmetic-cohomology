@@ -1,0 +1,59 @@
+# Receipt (targeted: the listed modules' oleans were deleted and rebuilt; imports are covered by earlier receipts)
+date_utc: 2026-10-30T19:04:21Z
+git_head_before_commit: 015a63ab92d92ca98536f63df6885087981d9a46
+lean: Lean (version 4.28.0, x86_64-unknown-linux-gnu, commit 7e01a1bf5c70fc6167d49c345d3bf80596e9a79b, Release)
+lake: Lake version 5.0.0-src+7e01a1b (Lean version 4.28.0)
+mathlib checkout HEAD: 8f9d9cff6bd728b17a24e163c9402775d9e6a365
+
+## sha256 of checked sources
+69a40d12226d5db3d5228ad024e54ec1a87e208149cf7666ef93635fccaa7c4d  RequestProject/Deligne/MonogenicCoverIso.lean
+eabcaa92917be5651a0c962b2c1129a63e98d9cb78123fddf3055e9053743d24  Verification/DeligneMG7Audit.lean
+
+## command 1: lake build RequestProject.Deligne.MonogenicCoverIso
+⚠ [2323/2386] Replayed RequestProject.Deligne.DetExact
+⚠ [2324/2386] Replayed RequestProject.Deligne.DetCompat
+⚠ [2382/2386] Replayed RequestProject.Deligne.LineInvertible
+⚠ [2384/2386] Replayed RequestProject.Deligne.TwoTermComp
+⚠ [2766/2770] Replayed RequestProject.Deligne.TwoTermModel
+⚠ [2768/2898] Replayed RequestProject.Deligne.HermitianCompare
+⚠ [2769/2898] Replayed RequestProject.Deligne.TwoTermBaseChange
+⚠ [2771/2898] Replayed RequestProject.Deligne.Norm
+⚠ [2775/2898] Replayed RequestProject.Deligne.LocSign
+⚠ [2776/2898] Replayed RequestProject.Deligne.GradedLine
+⚠ [2777/2898] Replayed RequestProject.Deligne.DetFunctor
+⚠ [2778/2898] Replayed RequestProject.Deligne.ComplexSES
+⚠ [2785/2898] Replayed RequestProject.Deligne.CohModel
+⚠ [2788/2898] Replayed RequestProject.Deligne.UniversalModel
+⚠ [2789/2898] Replayed RequestProject.Deligne.TwoChart
+⚠ [2790/2898] Replayed RequestProject.Deligne.DualComplex
+⚠ [2791/2898] Replayed RequestProject.Deligne.TwoChartDuality
+⚠ [2827/2898] Replayed RequestProject.Deligne.NormVirtual
+⚠ [8055/8098] Replayed RequestProject.Deligne.ProjectiveLine
+⚠ [8057/8098] Replayed RequestProject.Deligne.LatticeDuality
+⚠ [8067/8098] Replayed RequestProject.Deligne.P1Duality
+⚠ [8070/8098] Replayed RequestProject.Deligne.DetPairing
+⚠ [8072/8098] Replayed RequestProject.Deligne.SerreData
+⚠ [8073/8098] Replayed RequestProject.Deligne.P1Bundle
+⚠ [8074/8098] Replayed RequestProject.Deligne.P1Cover
+⚠ [8076/8098] Replayed RequestProject.Deligne.StepCanon
+⚠ [8077/8098] Replayed RequestProject.Deligne.StepComp
+⚠ [8078/8098] Replayed RequestProject.Deligne.MovingLemma
+⚠ [8079/8098] Replayed RequestProject.Deligne.Canonicity
+⚠ [8080/8098] Replayed RequestProject.Deligne.Reciprocity
+⚠ [8081/8098] Replayed RequestProject.Deligne.CanonicalPairing
+⚠ [8083/8098] Replayed RequestProject.Deligne.WeierstrassTrace
+⚠ [8084/8098] Replayed RequestProject.Deligne.WeierstrassVar2
+✔ [8098/8098] Built RequestProject.Deligne.MonogenicCoverIso (9.1s)
+Build completed successfully (8098 jobs).
+exit_code: 0
+
+## command 2: lake env lean Verification/DeligneMG7Audit.lean
+'ArithCoh.Deligne.Mgc.CoverIso.unit_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.Mgc.CoverIso.cech_comm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.Mgc.CoverIso.lamIso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.Mgc.CoverIso.prIso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.Mgc.MonoData.bcCoverIso' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit_code: 0
+
+## source scan: grep -nwE sorry|admit|axiom|unsafe|implemented_by|native_decide (lines containing #print axioms removed)
+(no matches)
