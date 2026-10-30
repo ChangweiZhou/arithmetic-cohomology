@@ -594,8 +594,31 @@ All **general** (any (nontrivial) commutative ring, any ranks). Closes item 1 of
 - Found, not fixed: `RequestProject.Deligne.StepComp` and B's `VecBundleAssoc` both declare
   `ArithCoh.Deligne.detSES_assoc`, so the two modules cannot be imported together.
 
-Open in §9 inputs: `SES.baseChange` of bundles (item 2 of B's handoff); iterated filtrations
-beyond regrouping the top two steps; `π_*` of a rank-`r` bundle on `P1Cover`.
+#### §9 inputs F2 (worker F, 2026-10-30): base change of short exact sequences of bundles
+
+Receipt `RECEIPT_2026-10-30_F2_ses_basechange.txt`, audit `Verification/DeligneF2Audit.lean`.
+All **general** (nontrivial `R → S`, any ranks). Closes item 2 of B's handoff.
+
+- `VecBundleSESBC` (`RR.RRBunModel`): `Model.BCQ S m` (the base change of `m` stays a
+  quasi-isomorphism: the hypothesis of `baseChange`/`Model.bc`); `prodRight_comp_baseChange_prodMap`;
+  **`SES.baseChange S SE hS' hS hS'' : SES (E'.baseChange S hS') (E.baseChange S hS) (E''.baseChange S hS'')`**
+  for `[Module.Flat R E''.E0] [… E''.E1] [… E''.E01]` (maps `.baseChange S`,
+  `ShortExact.baseChange_of_flat`, compatibilities by `LinearMap.baseChange_comp`);
+  **`SES.Model.bc S σ hm' hm'' hσ : (SE.baseChange …).Model (Model.bc S m' hm') (Model.bc S m'' hm'')`**
+  (`P := S ⊗ σ.P`, `S := σ.S.baseChange S`, `u` through `prodRight`, the pattern of `Model.bc`).
+- `VecBundleSESBCLam`: `cmp_symm`; **`SES.lamAdd_symm_tmul SE σ`** (`lamAdd.symm (φ' ⊗ φ'') =
+  cmp σ self (σ.add.symm (φ' ⊗ φ''))` for any `σ` over the given models);
+  **`SES.lamAdd_baseChange S SE hS' hS hS'' σ hσ φ' φ'' : E.lamBC S hS (SE.lamAdd.symm (φ' ⊗ₜ φ'')) =
+  (SE.baseChange S hS' hS hS'').lamAdd.symm (E'.lamBC S hS' φ' ⊗ₜ E''.lamBC S hS'' φ'')`**
+  (from `SES.Model.add_baseChange`, `cmp_baseChange`, `SES.lamAdd_eq_any`);
+  **`SES.lamAdd_baseChange_flat`** (`[Module.Flat R E.E01]` supplies `σ`, `hσ`).
+  Stated on pure tensors (which span); the two `lamAdd`s live over different rings.
+- Not done: `ic2Add` base change. There is no base change of `ic2`/`detLine`/`pairLine` yet;
+  it would need base change of `Hom` and duals of invertible lines (C's MT6a covers `Hom` with a
+  projective source) plus `redAdd`/`detAdd` naturality under it.
+
+Open in §9 inputs: `ic2Add` base change; iterated filtrations beyond regrouping the top two
+steps; `π_*` of a rank-`r` bundle on `P1Cover`.
 
 ### Worker C MT1: theta-characteristic inputs and genus-one Mumford on Deligne's lines (2026-10-30)
 

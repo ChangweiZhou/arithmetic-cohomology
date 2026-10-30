@@ -1,0 +1,62 @@
+# Receipt (targeted: the listed modules' oleans were deleted and rebuilt; imports are covered by earlier receipts)
+date_utc: 2026-10-30T19:04:18Z
+git_head_before_commit: 7c20d2a8b69a2e536c38ce5f9d127af28f60d225
+lean: Lean (version 4.28.0, x86_64-unknown-linux-gnu, commit 7e01a1bf5c70fc6167d49c345d3bf80596e9a79b, Release)
+lake: Lake version 5.0.0-src+7e01a1b (Lean version 4.28.0)
+mathlib checkout HEAD: 8f9d9cff6bd728b17a24e163c9402775d9e6a365
+
+## sha256 of checked sources
+9a010a647db1d9f475ecdc54ce4b6bb508ba1f53ce7a23c567650235a25f783b  RequestProject/Deligne/VecBundleSESBC.lean
+4b8328faafb2342bf1e8efb934389dae79f4b88bd87e947461d784c62f2c7617  RequestProject/Deligne/VecBundleSESBCLam.lean
+4f78b83108f8ec5aa52e04fb4708a04bb175f59de933045dcfc8192b3bfabf6f  Verification/DeligneF2Audit.lean
+
+## command 1: lake build RequestProject.Deligne.VecBundleSESBC RequestProject.Deligne.VecBundleSESBCLam
+⚠ [2312/2389] Replayed RequestProject.Deligne.DetExact
+⚠ [2313/2389] Replayed RequestProject.Deligne.DetCompat
+⚠ [2371/2389] Replayed RequestProject.Deligne.LineInvertible
+⚠ [2373/2389] Replayed RequestProject.Deligne.TwoTermComp
+⚠ [2766/2775] Replayed RequestProject.Deligne.HermitianCompare
+⚠ [2767/2775] Replayed RequestProject.Deligne.TwoTermModel
+⚠ [2768/2775] Replayed RequestProject.Deligne.TwoTermBaseChange
+⚠ [2770/2775] Replayed RequestProject.Deligne.Norm
+⚠ [2776/2934] Replayed RequestProject.Deligne.LocSign
+⚠ [2777/2934] Replayed RequestProject.Deligne.GradedLine
+⚠ [2778/2934] Replayed RequestProject.Deligne.DetFunctor
+⚠ [2779/2934] Replayed RequestProject.Deligne.ComplexSES
+⚠ [2786/2934] Replayed RequestProject.Deligne.CohModel
+⚠ [2789/2934] Replayed RequestProject.Deligne.UniversalModel
+⚠ [2790/2934] Replayed RequestProject.Deligne.TwoChart
+⚠ [2791/2934] Replayed RequestProject.Deligne.DualComplex
+⚠ [2792/2934] Replayed RequestProject.Deligne.TwoChartDuality
+⚠ [2828/2934] Replayed RequestProject.Deligne.NormVirtual
+⚠ [8056/8100] Replayed RequestProject.Deligne.ProjectiveLine
+⚠ [8059/8100] Replayed RequestProject.Deligne.LatticeDuality
+⚠ [8061/8100] Replayed RequestProject.Deligne.Lemma48
+⚠ [8068/8100] Replayed RequestProject.Deligne.VecBundleAssoc
+⚠ [8074/8100] Replayed RequestProject.Deligne.P1Duality
+⚠ [8077/8100] Replayed RequestProject.Deligne.SerreData
+⚠ [8078/8100] Replayed RequestProject.Deligne.WeierstrassTrace
+⚠ [8079/8100] Replayed RequestProject.Deligne.WeierstrassVar2
+⚠ [8080/8100] Replayed RequestProject.Deligne.P1Bundle
+⚠ [8083/8100] Replayed RequestProject.Deligne.DetPairing
+⚠ [8085/8100] Replayed RequestProject.Deligne.StepCanon
+⚠ [8088/8100] Replayed RequestProject.Deligne.DivisorCanonModels
+⚠ [8094/8100] Replayed RequestProject.Deligne.VecBundleAddBC
+✔ [8099/8100] Built RequestProject.Deligne.VecBundleSESBC (11s)
+✔ [8100/8100] Built RequestProject.Deligne.VecBundleSESBCLam (15s)
+Build completed successfully (8100 jobs).
+exit_code: 0
+
+## command 2: lake env lean Verification/DeligneF2Audit.lean
+'ArithCoh.Deligne.RR.RRBunModel.Model.BCQ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.RR.RRBunModel.prodRight_comp_baseChange_prodMap' depends on axioms: [propext, Quot.sound]
+'ArithCoh.Deligne.RR.RRBunModel.SES.baseChange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.RR.RRBunModel.SES.Model.bc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.RR.RRBunModel.cmp_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.RR.RRBunModel.SES.lamAdd_symm_tmul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.RR.RRBunModel.SES.lamAdd_baseChange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.RR.RRBunModel.SES.lamAdd_baseChange_flat' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit_code: 0
+
+## source scan: grep -nwE sorry|admit|axiom|unsafe|implemented_by|native_decide (lines containing #print axioms removed)
+(no matches)

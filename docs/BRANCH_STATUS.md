@@ -20,6 +20,18 @@ Updated 2026-10-28 for `codex/mumford-branch` (newest entry first; the 2026-10-1
 This page is the branch's current navigation and proof-boundary summary;
 dated reports remain historical evidence.
 
+## Claude worker F F2, 2026-10-30: base change of `SES` of bundles and of `lamAdd`
+
+New modules `Deligne/VecBundleSESBC`, `VecBundleSESBCLam` (status doc, "§9 inputs", F2). All **general**.
+- `SES.baseChange S SE hS' hS hS''` (flat charts of `E''`); `SES.Model.bc σ hm' hm'' hσ`
+  (`CxSES.baseChange`, compatibilities through `TensorProduct.prodRight`).
+- **`SES.lamAdd_baseChange`**: `lamBC (SE.lamAdd.symm (φ' ⊗ φ'')) =
+  (SE.baseChange …).lamAdd.symm (lamBC φ' ⊗ lamBC φ'')`, given one model `σ` whose base change
+  stays a quasi-isomorphism; `SES.lamAdd_baseChange_flat` (flat `E(U₀₁)`). `SES.lamAdd_symm_tmul`.
+- Open: `ic2Add` base change (there is no base change of the `ic2` lines yet).
+Receipt `verification/universal_weierstrass/RECEIPT_2026-10-30_F2_ses_basechange.txt`
+(8 reports: 7 `[propext, Classical.choice, Quot.sound]`, 1 `[propext, Quot.sound]`).
+
 ## Claude worker E MT7b, 2026-10-30: fibre-product models of isomorphic windows; `S ⊗ A/s`; moving sections on `C_S`
 
 New modules `Deligne/BCFp`, `Deligne/BCMov`. **General.** `fpEquivOf` (a model with `P¹ ≃ Rᵏ` is
