@@ -3,6 +3,24 @@
 Updated 2026-10-29. Assignment: `CODEX_ASSIGNMENT.md`. Root Lean additions are under
 `RequestProject/Jorgenson/Degeneration/`; separately owned checked cross-branch inputs are integrated unchanged.
 
+## Latest checked global spin operator: self-adjoint genuine dbar-adjoint composite
+
+The SAME actual spin line/global Hilbert space, with its proved intrinsic bundle norm integral,
+has a produced compact, positive, self-adjoint, injective contractive resolvent. Its inverse graph
+constructs a genuine densely-defined CLOSED SELF-ADJOINT unbounded operator. BOTH directions of
+its full domain equality with the ORIGINAL unbounded dbar-adjoint*dbar are proved; every domain
+vector has exactly that adjoint-composite action and nonnegative energy equal to its actual dbar
+norm squared. No domain/factorization/self-adjointness/compactness endpoint is supplied. The
+inverse-resolvent proof reuses the original radial argument. Five missing unchanged owners qualify
+the70owner existing adjoint/resolvent closure with12ordinary reports; no existing source/settings
+modified. Three new default-limit owners/36ordinary standard-only reports/all types/literal
+original dbar/adjoint/full-domain BOTH directions/action/body guards PASS. This is the UNSCALED
+coefficient dbar-adjoint*dbar. Paper metric normalization and actual cylinder-to-surface domain
+attachment, general measurable dependent-bundle Lp equivalence, compatible spin families, compact
+heat gluing/relative traces/cusps/all-genus/full original paper endpoints remain OPEN.
+Receipts: `verification/jorgenson-spin-adjoint-resolvent-dependencies-20261030/receipt.json` and
+`verification/jorgenson-degeneration-plumbing-spin-laplacian-domain-20261030/receipt.json`.
+
 ## Latest checked geometric norm: original L2 norm equals actual bundle norm integral
 
 EVERY original smooth spin coefficient section has a continuous, nonnegative genuine dependent
