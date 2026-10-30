@@ -2665,3 +2665,11 @@ Independent audit `verification/jorgenson-degeneration-cylinder-radial-heat-deri
 Actual radial differentiation of the SAME original spin heat is constructed through the proved closed free derivative domain in every actual half-mode, then reconstructed over ALL modes in the genuine cylinder L2 space. The operator norm is bounded by `sqrt(exp(-1)/t+1/2)` independently of length, mode and radial position. Every full-heat coefficient and actual derivative coefficient lie in the SAME closed derivative graph; literal weak differentiation against every smooth compact radial test is proved. Native heat semigroup and graph uniqueness give exact derivative-heat composition and half-time factorization. No formal-symbol/domain replacement or differentiated-heat endpoint input.
 
 This supplies a genuine derivative operator for cutoff-commutator/HS estimates. Full pointwise gradient/commutator estimates and actual compact plumbing spin attachment/surface parametrix/relative traces remain OPEN. The headline summary was also corrected: completed D1 metric/core construction is separate from the still-open printed cutoff convention and D1b marking; historical milestone paragraphs do not override current status.
+
+## Ownership returned to the Claude session (2026-10-30)
+
+This entry was added by the Claude session at the user's direction. Codex is out of tokens, so the
+Claude session now owns the whole Jorgenson branch, including `Degeneration/`. The "Full Jorgenson
+takeover" entry above (2026-10-28) is superseded. Codex's work through `64ad23dcc` is the baseline,
+and the remaining work is in `docs/Jorgenson/ROADMAP.md`. See `CODEX_ASSIGNMENT.md`, "Current
+ownership".

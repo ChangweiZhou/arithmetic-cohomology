@@ -1,5 +1,20 @@
 # Work split on `jorgenson/branch`: Claude session and Codex
 
+## Current ownership (2026-10-30, supersedes everything below)
+
+Codex is out of tokens for now. The user directed the Claude session to take over the **whole
+branch**, including `RequestProject/Jorgenson/Degeneration/` and milestones D1b, D2, D3 (spin), D4,
+D5 and D6.
+
+- The sections below, and `CODEX_STATUS.md`, are a historical record of who did what. They do not
+  restrict who works where.
+- In particular, the "Full Jorgenson takeover" entry in `CODEX_STATUS.md` (2026-10-28) no longer
+  applies.
+- The Claude session may now add files under `Degeneration/`. It still does not edit existing
+  Codex files without need; it extends them with new files.
+- If Codex returns, ownership will be re-split explicitly here first.
+- The remaining work, with its critical path, is in `docs/Jorgenson/ROADMAP.md`.
+
 Both agents work on `jorgenson/branch` toward the full formalization of Jorgenson's paper. That paper
 completes Deligne's Theorem 11.4; see `PAPER_STATUS.md`, "The big picture". The split below avoids
 duplicate work.

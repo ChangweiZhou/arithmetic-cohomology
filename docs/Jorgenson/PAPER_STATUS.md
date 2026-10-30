@@ -228,6 +228,12 @@ Open, in priority order:
    half-mode Fourier completeness and Parseval are now checked), D3
    spin kernels, D4 gluing, D5 cusp theory and D6 all-genus actual family inhabitants.
 
+### Ownership and roadmap (2026-10-30)
+
+Codex is out of tokens, so the Claude session owns the whole branch, `Degeneration/` included. The
+remaining work, with its critical path to a hypothesis-free Thm 3.13, is in
+`docs/Jorgenson/ROADMAP.md`.
+
 ## Inputs handled on other branches
 
 - Faltings' results go to the Faltings branch:
