@@ -20,6 +20,13 @@ Updated 2026-10-28 for `codex/mumford-branch` (newest entry first; the 2026-10-1
 This page is the branch's current navigation and proof-boundary summary;
 dated reports remain historical evidence.
 
+## Claude worker E MT7d, 2026-10-30: `castLam` bridge; named steps for base change (handoff)
+
+New module `Deligne/BCStepCast`. **General.** `castLam`, `castLamT`, `GDivStep.stepW_cast`,
+`stepW_symm_cast` (resolves the `CBun.lam`/`detCx` instance clash); `GDivBC.hBc`, `hB'c`,
+`stepBC`, `stepBC'`, `stepS'`, `stepS`. `stepW_bc` still open (per-declaration heartbeat budget;
+handoff in the status doc and `docs/handoff_E/stepW_bc_wip.lean.txt`). Receipt
+`verification/universal_weierstrass/RECEIPT_2026-10-30_MT7d_steps_cast.txt` (11 reports).
 ## Claude worker F F4, 2026-10-30: base change of `I c²` additivity
 
 New modules `Deligne/Ic2BCLines`, `Ic2BC`, `VecBundleIc2BC` (status doc, "§9 inputs", F4). All **general**.

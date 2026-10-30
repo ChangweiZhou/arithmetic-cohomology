@@ -16,6 +16,52 @@ is inferred from a smooth-family theorem.
 
 
 
+### Worker E MT7d: the `castLam` bridge; named steps; handoff for `stepW_bc` (2026-10-30)
+
+Module `Deligne/BCStepCast.lean`. Receipt
+`verification/universal_weierstrass/RECEIPT_2026-10-30_MT7d_steps_cast.txt`; audit
+`Verification/DeligneMT7dAudit.lean` (11 reports, `[propext, Classical.choice, Quot.sound]`).
+**General.**
+
+| Declaration | Statement | Status |
+|---|---|---|
+| `castLam`, `castLamT`, `castLamT_tmul` | `λ(B) ≃ detCx …`, `λ(B) ⊗ W ≃ detCx … ⊗ W` (identities); `castLamT (φ ⊗ₜ w) = castLam φ ⊗ₜ w` (`rfl`) | **general** |
+| `GDivStep.stepW_cast` | `stepW = castLam ≪≫ gStep ≪≫ castLamT⁻¹` (`LinearEquiv.ext fun _ => rfl`) | **general**, proved |
+| `GDivStep.stepW_symm_cast` | `castLam (stepW⁻¹ (φ ⊗ₜ ν)) = gStep⁻¹ (castLam φ ⊗ₜ ν)` | **general**, proved |
+| `GDivBC.hBc`, `hB'c` | base-changed window models, as models of the Čech complexes over `S` | **general**, proved |
+| `GDivBC.stepBC`, `stepBC'`, `stepS'`, `stepS` | the four generic steps of the comparison | **general**, definitions |
+
+The bridge works: the coordinator's option 2 needed the cast on the tensor product itself
+(`castLamT`), because `TensorProduct.congr (castLam⁻¹) refl` is not pointwise `rfl`. With
+`stepW_symm_cast` both `stepW` rewrites in one goal elaborate quickly.
+
+**Handoff: `stepW_bc` (open).** Its statement, in cast form, elaborates:
+`modelIso hBc BS.model … (bcDet S (castLam B (stepW_R⁻¹ (φ' ⊗ₜ ν)))) =
+castLam BS (stepW_S(fS)⁻¹ ((castLam B'S)⁻¹ (modelIso hB'c B'S.model … (bcDet S (castLam B' φ'))) ⊗ₜ
+⋀(eV) (extBCR ν)))`. The remaining obstacle is the **per-declaration** `maxHeartbeats 200000`.
+Each instantiation of `gStep_bc`/`gStep_compIso`/`gStep_symm_changeB` (about 30 explicit
+arguments) costs a large share of it. Two in one declaration exceed it, and the timeout is
+reported at the declaration (`whnf`). `rw` with an instantiated `gStep_bc` times out where
+`simp only [e1]` (with `e1` a `have`) succeeds. Planned split, one declaration per arrow; all
+statements are on the `detCx` side through the named steps:
+1. `L1`: `bcDet (castLam B (stepW_R⁻¹ (φ'⊗ν))) = stepBC⁻¹ (bcDet (castLam B' φ') ⊗ extBCR ν)`:
+   `stepW_symm_cast`, then `gStep_bc` (via `have`/`simp only`), then `(gStep_compIso …).symm`.
+   This single lemma also hit the budget. Split it further: `L1a` = `stepW_symm_cast` under
+   `congrArg (bcDet S)`; `L1b` = `gStep_bc` as stated; `L1c` = `gStep_compIso`.
+2. `L3`: `modelIso hBc BS (stepBC⁻¹ x) = stepBC'⁻¹ x` (`(gStep_symm_changeB …).symm`).
+3. `L4`: `castLam BS (stepW_S⁻¹ ((castLam B'S)⁻¹ β ⊗ w)) = stepS⁻¹ (β ⊗ w)` (`stepW_symm_cast`,
+   `LinearEquiv.apply_symm_apply` via `simp only`).
+4. `L5`: `stepS⁻¹ (modelIso hB'c B'S β ⊗ w) = stepS'⁻¹ (β ⊗ w)` (`gStep_symm_changeB'`).
+5. `L6`: `stepS'⁻¹ (β ⊗ ⋀eV x) = stepBC'⁻¹ (β ⊗ x)` (`gStep_tr` with `e0'`, `piScalarRight`, `e0`,
+   `piScalarRight`, `eV`, `eT`; the hypotheses are `fpEquivOf_D`, `fpEquivOf_U0`, `fS_comp`,
+   `fS_comp2`, `hi0`, `hπ0`, and two subsingleton or `baseChange_id` facts).
+6. `stepW_bc` by `rw [L1a, L1b, L1c, L3, L4, L5, L6]` (all named).
+
+Worker E's scratch, with the statement and the start of `L1`, is
+`docs/handoff_E/stepW_bc_wip.lean.txt` (not a module). After `stepW_bc`, the remaining steps are
+1–5 of the MT7c section (`sDiv` instance via `eV = sV_S⁻¹ ∘ qBC ∘ (S ⊗ sV)` and `c₀ = prodRight`,
+`fframe`, `pairOf`, `presBiadd`/`canonBiadd`, then `p1Mumford` and the 9.9 assembly).
+
 ### Worker E MT7c (partial): comparison data for base change of a divisor step; the open assembly (2026-10-30)
 
 Module `Deligne/BCStepData.lean` (namespace `ArithCoh.Deligne.BC.GDivBC`). Receipt
