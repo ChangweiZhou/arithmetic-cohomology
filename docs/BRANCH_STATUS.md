@@ -20,6 +20,14 @@ Updated 2026-10-28 for `codex/mumford-branch` (newest entry first; the 2026-10-1
 This page is the branch's current navigation and proof-boundary summary;
 dated reports remain historical evidence.
 
+## Claude worker E MT7b, 2026-10-30: fibre-product models of isomorphic windows; `S ⊗ A/s`; moving sections on `C_S`
+
+New modules `Deligne/BCFp`, `Deligne/BCMov`. **General.** `fpEquivOf` (a model with `P¹ ≃ Rᵏ` is
+isomorphic to the fibre-product model of the transported window; gives `S ⊗ fpP0 ≃ fpP0_S`),
+`gStep_symm_changeB/'`, `gStep_compIso`, `qBC : S ⊗ A/s ≃ₐ (S ⊗ A)/(1 ⊗ s)`, `P1CoverBC.movBC`.
+Receipt `verification/universal_weierstrass/RECEIPT_2026-10-30_MT7b_fp_quot_movsec.txt`
+(12 reports).
+
 ## Claude worker D MG6, 2026-10-30: hyperelliptic curves of every genus
 
 New module `Deligne/MonogenicHyperelliptic`. `hyp g f hf : MonoData R` for `y² = f(x)`,

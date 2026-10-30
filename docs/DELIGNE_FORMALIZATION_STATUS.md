@@ -16,6 +16,26 @@ is inferred from a smooth-family theorem.
 
 
 
+### Worker E MT7b: fibre-product models of isomorphic windows; principal quotients; moving sections on `C_S` (2026-10-30)
+
+Modules `Deligne/BCFp.lean`, `Deligne/BCMov.lean`. Receipt
+`verification/universal_weierstrass/RECEIPT_2026-10-30_MT7b_fp_quot_movsec.txt`; audit
+`Verification/DeligneMT7bAudit.lean` (12 reports, standard axioms or fewer). Steps 2 and 4 (first
+half) of MT6d's route.
+
+| Declaration | Statement | Status |
+|---|---|---|
+| `fpEquivOf`, `fpEquivOf_D`, `fpEquivOf_U0`, `fpEquivOf_apply`, `hf_of` | a model `P` with `e₁ : P¹ ≃ Rᵏ` is isomorphic to `fpP0 dC (u₁ ∘ e₁⁻¹)`, compatibly with all model maps; the window spans. With `IsQIso.baseChange_of_flat` this is `S ⊗ fpP0 ≃ fpP0_S` (flat `C¹`) | **general**, proved |
+| `gStep_symm_changeB`, `gStep_symm_changeB'` | changing the end models of `gStep` composes with `modelIso` | **general**, proved |
+| `gStep_compIso` | `gStep` is unchanged by isomorphisms of both target complexes | **general**, proved |
+| `qBC`, `qBC_tmul` | `S ⊗ A/s ≃ₐ[S] (S ⊗ A)/(1 ⊗ s)` (right exactness, principal case) | **general**, proved |
+| `P1CoverBC.inc0/1/01`, `hs_bc`, **`movBC`** | a moving section `(s₀, c)` of `L_w` on `C` gives `(1⊗s₀, 1⊗c)` of `L_{1⊗w}` on `C_S`, same rank | **general** (connected nontrivial `R`, `S`), proved |
+
+Not needed after all: a separate `GDiv.baseChange` (K-flatness). The step comparison only needs an
+isomorphism `S ⊗ V ≃ V_S` compatible with the projections; for `sDiv` it is `sV_S⁻¹ ∘ qBC ∘ (S ⊗ sV)`.
+Next (MT7c): `stepW` base change for a pair of divisor steps with isomorphic Čech complexes
+(from `gStep_bc`, `gStep_compIso`, `gStep_symm_changeB/'`, `gStep_tr`), then `fstep` of `sDiv`.
+
 ### Worker D MG6: hyperelliptic curves of every genus; 9.9(iii) with only Mumford (2026-10-30)
 
 Module `Deligne/MonogenicHyperelliptic`. Receipt
