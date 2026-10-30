@@ -887,7 +887,41 @@ Receipt `RECEIPT_2026-10-30_F3_detSES_assoc_rename.txt`, audit `Verification/Del
 `detSESK_assoc` in the same file, and the VB5 audit is updated. `StepComp`'s `detSES_assoc` is
 unchanged. The modules downstream of `VecBundleAssoc` were rebuilt in the receipt.
 
-Open in §9 inputs: `ic2Add` base change; iterated filtrations beyond regrouping the top two
+#### §9 inputs F4 (worker F, 2026-10-30): base change of `I c²` and of `ic2Add`
+
+Receipt `RECEIPT_2026-10-30_F4_ic2Add_basechange.txt`, audit `Verification/DeligneF4Audit.lean`.
+All **general** (any `R → S`; invertible lines; bundles over nontrivial rings, flat `E''` charts).
+Built on C's `BC.homMap`, `tensorMap`, `powMap`, `Compat`, `isoBC`, `compat_unique`,
+`homMap_isBaseChange`, `tensorMap_isBaseChange`, `powMap_isBaseChange`, `bcDetL_isBaseChange`.
+
+- `Ic2BCLines` (`ArithCoh.Deligne.BC`): `compat_refl`, `compat_trans`, `compat_symm`, `compat_comm`,
+  `compat_congr`, **`compat_arrowCongr`** (`homMap` on both sides), **`compat_tH`**, **`compat_cancO`**,
+  **`compat_compL`**, **`compat_tP`**, **`compat_mulEquiv`** (`TensorPower.mulEquiv` along `powMap`).
+- `Ic2BC`: `redBC`, `detBC`, `ic2BC`, `pairLineBC` (the base-change maps of `redLine`, `detLine`,
+  `ic2`, `pairLine`; all `IsBaseChange`: `redBC_isBaseChange`, …); `compat_redAdd`,
+  `compat_detAdd`, `compat_homSplitP`;
+  **`compat_ic2Add hO hE hE' hE'' hD' hD'' (ha : Compat αE (tensorMap αE' αE'') a aS) :
+  Compat (ic2BC …) (tensorMap (tensorMap ic2BC' ic2BC'') pairLineBC) (ic2Add a) (ic2Add aS)`**;
+  **`ic2Add_isoBC`**: `ic2Add aS = isoBC … (ic2Add a)`, i.e. `ic2Add aS` is *the* base change.
+- `VecBundleIc2BC` (`RR.RRBunModel`):
+  - `lamBCL E hS : E.lam →ₗ[R] (E.baseChange S hS).lam`, with `λ(E_S)` an `R`-module through
+    `R → S` (file-local `Module.compHom` instances); **`lamBCL_isBaseChange`**.
+  - **`SES.compat_lamAdd`** (from F2's `SES.lamAdd_baseChange`).
+  - **`SES.ic2Add_baseChange`** (one model `σ` with `σ.toModel.BCQ S`), `SES.ic2Add_baseChange_flat`
+    (flat `E(U₀₁)`): `RR.ic2Add (SE.baseChange …).lamAdd` is compatible with `RR.ic2Add SE.lamAdd`.
+  - These are `SES.ic2Add` of the base-changed and original data by definition. The statement
+    uses `RR.ic2Add` because elaborating `SES.ic2Add`'s type against `Compat` times out: its
+    `AddCommMonoid` instances on `ic2 ⊗ ic2` differ syntactically from the `AddCommGroup`-derived
+    ones.
+- Elaboration notes:
+  - The triple tensor `(ic2 ⊗ ic2) ⊗ pairLine` exceeds the default instance-synthesis budget;
+    file-local instance shortcuts for `ic2 ⊗ ic2` are used, with no heartbeat changes.
+  - `compat_trans` across the middle `Hom` type also exceeds that budget, so `compat_ic2Add`
+    composes pointwise.
+- Name clash avoided: `ArithCoh.Deligne.BC.pairBC` is C's (`PairBaseChange`), so the line map is
+  `pairLineBC`.
+
+Open in §9 inputs: iterated filtrations beyond regrouping the top two
 steps; `π_*` of a rank-`r` bundle on `P1Cover`.
 
 ### Worker C MT1: theta-characteristic inputs and genus-one Mumford on Deligne's lines (2026-10-30)

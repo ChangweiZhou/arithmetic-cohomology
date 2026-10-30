@@ -20,6 +20,17 @@ Updated 2026-10-28 for `codex/mumford-branch` (newest entry first; the 2026-10-1
 This page is the branch's current navigation and proof-boundary summary;
 dated reports remain historical evidence.
 
+## Claude worker F F4, 2026-10-30: base change of `I c²` additivity
+
+New modules `Deligne/Ic2BCLines`, `Ic2BC`, `VecBundleIc2BC` (status doc, "§9 inputs", F4). All **general**.
+- `BC.compat_ic2Add`: `ic2Add aS` is compatible with `ic2Add a` along C's base-change maps
+  (`ic2BC`, `pairLineBC`) whenever `aS` is compatible with `a`. `BC.ic2Add_isoBC`: it is the
+  unique base change. Line lemmas: `compat_tH`, `compat_cancO`, `compat_compL`, `compat_tP`,
+  `compat_arrowCongr`, `compat_mulEquiv`.
+- Bundles: `lamBCL_isBaseChange`, `SES.compat_lamAdd`, `SES.ic2Add_baseChange(_flat)`.
+Receipt `verification/universal_weierstrass/RECEIPT_2026-10-30_F4_ic2Add_basechange.txt`
+(25 reports: 21 `[propext, Classical.choice, Quot.sound]`, 4 `[propext, Quot.sound]`).
+
 ## Claude worker E MT7c (partial), 2026-10-30: comparison data for base change of a divisor step
 
 New module `Deligne/BCStepData` (`BC.GDivBC`). **General.** Base-changed window `fS`, models

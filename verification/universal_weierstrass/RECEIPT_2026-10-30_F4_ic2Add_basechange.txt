@@ -1,0 +1,106 @@
+# Receipt (targeted: the listed modules' oleans were deleted and rebuilt; imports are covered by earlier receipts)
+date_utc: 2026-10-30T19:52:33Z
+git_head_before_commit: 02eee2ca593e634d4e20585d062bd61d3c5ba377
+lean: Lean (version 4.28.0, x86_64-unknown-linux-gnu, commit 7e01a1bf5c70fc6167d49c345d3bf80596e9a79b, Release)
+lake: Lake version 5.0.0-src+7e01a1b (Lean version 4.28.0)
+mathlib checkout HEAD: 8f9d9cff6bd728b17a24e163c9402775d9e6a365
+
+## sha256 of checked sources
+e20e465a078ea1a0896fb7913557dcb85b998a6ecba4cba63547fad8694cb3af  RequestProject/Deligne/Ic2BCLines.lean
+d15a2548e5f3901260f1e6f3bb996de278995658a1cb82ae400ca813708913e2  RequestProject/Deligne/Ic2BC.lean
+7704171f935a3e813d11ec9bf500b098740eba84aa30e7bf0ae119f06cb2886f  RequestProject/Deligne/VecBundleIc2BC.lean
+a151304466f8c6d98246de136d65cf2e56ea70ea514234a46c171f1376485343  Verification/DeligneF4Audit.lean
+
+## command 1: lake build RequestProject.Deligne.Ic2BCLines RequestProject.Deligne.Ic2BC RequestProject.Deligne.VecBundleIc2BC
+⚠ [2312/2439] Replayed RequestProject.Deligne.DetExact
+⚠ [2313/2439] Replayed RequestProject.Deligne.DetCompat
+⚠ [2371/2439] Replayed RequestProject.Deligne.LineInvertible
+⚠ [2373/2439] Replayed RequestProject.Deligne.TwoTermComp
+⚠ [2766/2837] Replayed RequestProject.Deligne.HermitianCompare
+⚠ [2767/2837] Replayed RequestProject.Deligne.TwoTermModel
+⚠ [2768/2837] Replayed RequestProject.Deligne.TwoTermBaseChange
+⚠ [2770/2837] Replayed RequestProject.Deligne.Norm
+⚠ [2776/2837] Replayed RequestProject.Deligne.LocSign
+⚠ [2777/2837] Replayed RequestProject.Deligne.GradedLine
+⚠ [2778/2837] Replayed RequestProject.Deligne.DetFunctor
+⚠ [2779/2837] Replayed RequestProject.Deligne.ComplexSES
+⚠ [2786/2837] Replayed RequestProject.Deligne.CohModel
+⚠ [2789/2837] Replayed RequestProject.Deligne.UniversalModel
+⚠ [2790/2837] Replayed RequestProject.Deligne.TwoChart
+⚠ [2791/2837] Replayed RequestProject.Deligne.DualComplex
+⚠ [2792/2837] Replayed RequestProject.Deligne.TwoChartDuality
+⚠ [2828/2837] Replayed RequestProject.Deligne.NormVirtual
+⚠ [8056/8164] Replayed RequestProject.Deligne.ProjectiveLine
+⚠ [8058/8164] Replayed RequestProject.Deligne.LatticeDuality
+⚠ [8064/8164] Replayed RequestProject.Mumford.UniversalWeierstrass.Weight
+⚠ [8065/8164] Replayed RequestProject.Infrastructure.SubBasis
+⚠ [8066/8164] Replayed RequestProject.Mumford.UniversalWeierstrass.TwistN
+⚠ [8068/8164] Replayed RequestProject.Infrastructure.DetLine
+⚠ [8070/8164] Replayed RequestProject.Mumford.UniversalWeierstrass.LambdaVar
+⚠ [8078/8164] Replayed RequestProject.Infrastructure.DetLineBC
+⚠ [8079/8164] Replayed RequestProject.Infrastructure.CotangentDet
+⚠ [8080/8164] Replayed RequestProject.Infrastructure.CotangentLocalization
+⚠ [8081/8164] Replayed RequestProject.Infrastructure.CotangentDetMap
+⚠ [8082/8164] Replayed RequestProject.Infrastructure.DetCompute
+⚠ [8083/8164] Replayed RequestProject.Mumford.UniversalWeierstrass.Omega
+⚠ [8085/8164] Replayed RequestProject.Mumford.UniversalWeierstrass.PairingN
+⚠ [8086/8164] Replayed RequestProject.Mumford.UniversalWeierstrass.Var2
+⚠ [8087/8164] Replayed RequestProject.Mumford.UniversalWeierstrass.C2Weights
+⚠ [8088/8164] Replayed RequestProject.Infrastructure.Fitting
+⚠ [8089/8164] Replayed RequestProject.Infrastructure.SingularLocus
+⚠ [8097/8164] Replayed RequestProject.Mumford.UniversalWeierstrass.Group
+⚠ [8101/8164] Replayed RequestProject.Mumford.UniversalWeierstrass.DivisorIdeals
+⚠ [8107/8164] Replayed RequestProject.Deligne.Lemma48
+⚠ [8114/8164] Replayed RequestProject.Deligne.VecBundleAssoc
+⚠ [8120/8164] Replayed RequestProject.Deligne.P1Duality
+⚠ [8123/8164] Replayed RequestProject.Deligne.DetPairing
+⚠ [8125/8164] Replayed RequestProject.Deligne.StepCanon
+⚠ [8126/8164] Replayed RequestProject.Deligne.StepComp
+⚠ [8127/8164] Replayed RequestProject.Deligne.SerreData
+⚠ [8128/8164] Replayed RequestProject.Deligne.P1Bundle
+⚠ [8129/8164] Replayed RequestProject.Deligne.P1Cover
+⚠ [8130/8164] Replayed RequestProject.Deligne.MovingLemma
+⚠ [8131/8164] Replayed RequestProject.Deligne.Canonicity
+⚠ [8132/8164] Replayed RequestProject.Deligne.Reciprocity
+⚠ [8133/8164] Replayed RequestProject.Deligne.CanonicalPairing
+⚠ [8136/8164] Replayed RequestProject.Deligne.WeierstrassTrace
+⚠ [8137/8164] Replayed RequestProject.Deligne.WeierstrassVar2
+⚠ [8145/8164] Replayed RequestProject.Deligne.VecBundleIc2
+⚠ [8148/8164] Replayed RequestProject.Deligne.DivisorCanonModels
+⚠ [8155/8164] Replayed RequestProject.Deligne.VecBundleAddBC
+✔ [8162/8164] Built RequestProject.Deligne.Ic2BCLines (21s)
+✔ [8163/8164] Built RequestProject.Deligne.Ic2BC (58s)
+✔ [8164/8164] Built RequestProject.Deligne.VecBundleIc2BC (36s)
+Build completed successfully (8164 jobs).
+exit_code: 0
+
+## command 2: lake env lean Verification/DeligneF4Audit.lean
+'ArithCoh.Deligne.BC.compat_refl' depends on axioms: [propext, Quot.sound]
+'ArithCoh.Deligne.BC.compat_trans' depends on axioms: [propext, Quot.sound]
+'ArithCoh.Deligne.BC.compat_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.BC.compat_comm' depends on axioms: [propext, Quot.sound]
+'ArithCoh.Deligne.BC.compat_congr' depends on axioms: [propext, Quot.sound]
+'ArithCoh.Deligne.BC.compat_arrowCongr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.BC.compat_tH' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.BC.compat_cancO' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.BC.compat_compL' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.BC.compat_tP' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.BC.compat_mulEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.BC.redBC_isBaseChange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.BC.detBC_isBaseChange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.BC.ic2BC_isBaseChange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.BC.pairLineBC_isBaseChange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.BC.compat_redAdd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.BC.compat_detAdd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.BC.compat_homSplitP' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.BC.compat_ic2Add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.BC.ic2Add_isoBC' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.RR.RRBunModel.lamBCL' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.RR.RRBunModel.lamBCL_isBaseChange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.RR.RRBunModel.SES.compat_lamAdd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.RR.RRBunModel.SES.ic2Add_baseChange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.RR.RRBunModel.SES.ic2Add_baseChange_flat' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit_code: 0
+
+## source scan: grep -nwE sorry|admit|axiom|unsafe|implemented_by|native_decide (lines containing #print axioms removed)
+(no matches)
