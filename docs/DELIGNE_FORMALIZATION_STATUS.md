@@ -57,6 +57,23 @@ statements are on the `detCx` side through the named steps:
    `fS_comp2`, `hi0`, `hπ0`, and two subsingleton or `baseChange_id` facts).
 6. `stepW_bc` by `rw [L1a, L1b, L1c, L3, L4, L5, L6]` (all named).
 
+**Update (worker E, after MT7d).** The split was tried as separate declarations
+(`docs/handoff_E/stepW_bc_L1_wip.lean.txt`):
+* `L1a` (`congrArg (bcDet S) (stepW_symm_cast …)`) **elaborates**.
+* `L1b` (`gStep_bc S _ …` against an explicitly written statement with `haveI` instances) hits
+  `maxRecDepth` while elaborating.
+* `L1c` (`(gStep_compIso … x).symm` against `stepBC … x`) times out at `whnf` (200000).
+
+So even one heavy lemma per declaration fails when it is matched against a statement written out
+by hand. It succeeded only when the instantiated lemma was used through `have e := …; simp only [e]`
+inside a goal produced by rewriting. Suggested next attempts:
+(a) state `L1b`/`L1c` with the right-hand side left to unification (`∃ y, … = y`, or a `def`
+whose body is the lemma's right-hand side read off by `#check`), never re-elaborating the long
+`gStep` argument lists;
+(b) pass every `HasRank`/instance argument of the named steps as section variables, so that the
+statements contain only variables;
+(c) make `gStep` `@[irreducible]` after `gStep_symm_tmul`, so that unification cannot unfold it.
+
 Worker E's scratch, with the statement and the start of `L1`, is
 `docs/handoff_E/stepW_bc_wip.lean.txt` (not a module). After `stepW_bc`, the remaining steps are
 1–5 of the MT7c section (`sDiv` instance via `eV = sV_S⁻¹ ∘ qBC ∘ (S ⊗ sV)` and `c₀ = prodRight`,

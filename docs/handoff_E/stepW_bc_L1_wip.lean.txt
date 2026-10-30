@@ -1,0 +1,80 @@
+import RequestProject.Deligne.BCStepCast
+
+noncomputable section
+open TensorProduct Module exteriorPower
+universe u
+
+namespace ArithCoh.Deligne.BC
+
+namespace GDivBC
+variable {R : Type u} [CommRing R] [Nontrivial R] (S : Type u) [CommRing S] [Algebra R S]
+  [Nontrivial S]
+  {A0 A1 : Type u} [CommRing A0] [Algebra R A0] [CommRing A1] [Algebra R A1]
+  {B' B : CBun R A0 A1} (G : GDiv B' B) [Module.Finite R G.V] [Module.Projective R G.V]
+  {v : ℕ} (hV : HasRank (R := R) G.V v)
+  {A0S A1S : Type u} [CommRing A0S] [Algebra S A0S] [CommRing A1S] [Algebra S A1S]
+  {B'S BS : CBun S A0S A1S} (GS : GDiv B'S BS) [Module.Finite S GS.V] [Module.Projective S GS.V]
+  (hVS : HasRank (R := S) GS.V v)
+  (c0' : S ⊗[R] (B'.M0 × B'.M1) ≃ₗ[S] (B'S.M0 × B'S.M1)) (c1' : S ⊗[R] B'.M01 ≃ₗ[S] B'S.M01)
+  (hc' : c1'.toLinearMap ∘ₗ (cech2 B'.r0 B'.r1).baseChange S =
+    cech2 B'S.r0 B'S.r1 ∘ₗ c0'.toLinearMap)
+  (c0 : S ⊗[R] (B.M0 × B.M1) ≃ₗ[S] (BS.M0 × BS.M1)) (c1 : S ⊗[R] B.M01 ≃ₗ[S] BS.M01)
+  (hc : c1.toLinearMap ∘ₗ (cech2 B.r0 B.r1).baseChange S = cech2 BS.r0 BS.r1 ∘ₗ c0.toLinearMap)
+  {k : ℕ} (f : (Fin k → R) →ₗ[R] B'.M01)
+
+variable [Module.Flat R B'.M01] [Module.Flat R B.M01]
+  (hf : ∀ z, ∃ y c, z = f y - cech2 B'.r0 B'.r1 c)
+
+  (hι1 : GS.ι1 ∘ₗ c1'.toLinearMap = c1.toLinearMap ∘ₗ G.ι1.baseChange S)
+  (hι0 : GS.ι0 ∘ₗ c0'.toLinearMap = c0.toLinearMap ∘ₗ G.ι0.baseChange S)
+variable (eV : S ⊗[R] G.V ≃ₗ[S] GS.V)
+  (heV : ∀ (x : B.M0 × B.M1) (hx : G.π0 x ∈ G.V),
+    ((eV ((1 : S) ⊗ₜ[R] (⟨G.π0 x, hx⟩ : G.V)) : GS.V) : GS.K0) = GS.π0 (c0 ((1 : S) ⊗ₜ[R] x)))
+
+
+variable [Module.Finite R (fpP0 (cech2 B'.r0 B'.r1) f)]
+  [Module.Projective R (fpP0 (cech2 B'.r0 B'.r1) f)]
+  [Module.Finite R (fpP0 (cech2 B.r0 B.r1) (G.ι1 ∘ₗ f))]
+  [Module.Projective R (fpP0 (cech2 B.r0 B.r1) (G.ι1 ∘ₗ f))] {r : ℕ}
+  (hr : HasRank (R := R) (fpP0 (cech2 B'.r0 B'.r1) f) r)
+  [Module.Finite S (fpP0 (cech2 B'S.r0 B'S.r1) (fS S c1' f))]
+  [Module.Projective S (fpP0 (cech2 B'S.r0 B'S.r1) (fS S c1' f))]
+  (hrS : HasRank (R := S) (fpP0 (cech2 B'S.r0 B'S.r1) (fS S c1' f)) r)
+
+
+theorem L1a (φ' : B'.lam) (ν : ⋀[R]^v G.V) :
+    bcDet S (castLam B ((G.stepW hV f hf hr).symm (φ' ⊗ₜ ν))) =
+      bcDet S ((gStep B.model (fp_isQIso (cech2 B.r0 B.r1) (G.ι1 ∘ₗ f) (G.hfW f hf))
+      (fp_isQIso _ _ hf) B'.model (G.m_sesW f hf) (ses1 (n := k)) B.hP0
+      (hasRank_of_basis (Pi.basisFun R _)) hr hV (hasRank_of_basis (Pi.basisFun R _))
+      (GDiv.hasRank_punit (R := R)) B'.hP0 (hasRank_of_basis (Pi.basisFun R _))).symm (castLam B' φ' ⊗ₜ ν)) :=
+  congrArg (bcDet S) (GDivStep.stepW_symm_cast G hV f hf hr φ' ν)
+
+theorem L1b (φ' : B'.lam) (ν : ⋀[R]^v G.V) :
+    haveI := (G.m_sesW f hf).finite; haveI := (G.m_sesW f hf).projective
+    bcDet S ((gStep B.model (fp_isQIso (cech2 B.r0 B.r1) (G.ι1 ∘ₗ f) (G.hfW f hf))
+      (fp_isQIso _ _ hf) B'.model (G.m_sesW f hf) (ses1 (n := k)) B.hP0
+      (hasRank_of_basis (Pi.basisFun R _)) hr hV (hasRank_of_basis (Pi.basisFun R _))
+      (GDiv.hasRank_punit (R := R)) B'.hP0 (hasRank_of_basis (Pi.basisFun R _))).symm (castLam B' φ' ⊗ₜ ν)) =
+      (gStep (B.model.baseChange_of_flat S) ((fp_isQIso _ _ (G.hfW f hf)).baseChange_of_flat S)
+      ((fp_isQIso _ _ hf).baseChange_of_flat S) (B'.model.baseChange_of_flat S)
+      ((G.m_sesW f hf).baseChange S) ((ses1 (R := R) (n := k)).baseChange S)
+      (B.hP0.baseChange S) ((hasRank_of_basis (Pi.basisFun R (Fin B.n))).baseChange S)
+      (hr.baseChange S) (hV.baseChange S) ((hasRank_of_basis (Pi.basisFun R (Fin k))).baseChange S)
+      ((GDiv.hasRank_punit (R := R)).baseChange S) (B'.hP0.baseChange S)
+      ((hasRank_of_basis (Pi.basisFun R (Fin B'.n))).baseChange S)).symm (bcDet S (castLam B' φ') ⊗ₜ extBCR S v ν) :=
+  gStep_bc S _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+theorem L1c (x : detCx (R := S) (S ⊗[R] B'.P0) (S ⊗[R] (Fin B'.n → R)) B'.p0 B'.n ⊗[S]
+      ⋀[S]^v (S ⊗[R] G.V)) :
+    (gStep (B.model.baseChange_of_flat S) ((fp_isQIso _ _ (G.hfW f hf)).baseChange_of_flat S)
+      ((fp_isQIso _ _ hf).baseChange_of_flat S) (B'.model.baseChange_of_flat S)
+      ((G.m_sesW f hf).baseChange S) ((ses1 (R := R) (n := k)).baseChange S)
+      (B.hP0.baseChange S) ((hasRank_of_basis (Pi.basisFun R (Fin B.n))).baseChange S)
+      (hr.baseChange S) (hV.baseChange S) ((hasRank_of_basis (Pi.basisFun R (Fin k))).baseChange S)
+      ((GDiv.hasRank_punit (R := R)).baseChange S) (B'.hP0.baseChange S)
+      ((hasRank_of_basis (Pi.basisFun R (Fin B'.n))).baseChange S)).symm x = (stepBC S G hV c0' c1' hc' c0 c1 hc f hf hr).symm x :=
+  (gStep_compIso c0 c1 hc c0' c1' hc' _ _ _ _ _ _ _ _ _ _ _ _ _ _ x).symm
+
+end GDivBC
+end ArithCoh.Deligne.BC
