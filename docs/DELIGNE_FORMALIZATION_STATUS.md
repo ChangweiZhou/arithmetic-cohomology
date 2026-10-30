@@ -132,6 +132,32 @@ Notes.
 - Open: `νS` in `pairDet` form (comparison of `var2OfSerreData`'s norm line
   with `pairDet` through `pairDetDivisor`).
 
+### Chart track RR5: Serre duality on `P1Cover` from local trace duality (2026-10-30)
+
+New module `Deligne/RRSerre` (namespace `RR.P1C`). Receipt
+`verification/universal_weierstrass/RECEIPT_2026-10-30_RR5_serre_trace.txt` (7 reports, all
+standard); audit `Verification/DeligneRR5Audit.lean`.
+
+- `sD C t`: D4d-1's `p1BundleData` for `π_*L_t`. Its P-side is literally the window model of
+  `C.L t`, so `lamP` is a `modelIso`.
+- `TraceDual C w t`: local trace duality in coordinates. It identifies the Čech complex of
+  `ω⊗L_t^{-1} = L_{wt⁻¹}` with the dual side of `sD C t`, i.e. with `(π_*L_t)^∨ ⊗ ω_{ℙ¹}`.
+  The intended reading is that `ω_X` is **defined** as `Hom(π_*𝒪_X, ω_{ℙ¹})`, with residue
+  pairing `Res ∘ Tr`, and that `ω_X = L_w` is chart-trivial.
+- `serreOfTrace` / `serreOOfTrace` — **general**. They prove `λ(ω⊗L^{-1}) ≃ λ(L)` and
+  `λ(ω) ≃ λ(𝒪)` from `TraceDual`, through D4d-1's Serre duality on `ℙ¹`.
+- `var2Trace`, `rr12Trace`, `thetaTrace`: (7.5.1), Theorem 9.9(iii) and the theta form with
+  both Serre inputs discharged. The **remaining inputs** are `TraceDual C w t`,
+  `TraceDual C w 1` and Mumford.
+
+**Open:**
+- deriving `TraceDual C w t` for every `t` from `TraceDual C w 1`, which needs
+  self-adjointness of multiplication for the trace form (`mulMat` against `dualM`);
+- constructing `TraceDual C w 1` from a trace-dual generator, using D4c-3's `cubPhiE` as
+  the template;
+- pinning `τ` to the trace-dual frame. `TraceDual` accepts any Čech isomorphism, and
+  `serreOfTrace` depends on that choice.
+
 ### Chart track RR4: (7.5.1) and Theorem 9.9 in Deligne's pairing, `ω` chart-trivial (2026-10-30)
 
 New module `Deligne/RRPair` (namespace `ArithCoh.Deligne.RR.P1C`). Receipt
@@ -558,6 +584,11 @@ Worker C (MT1, `Deligne/MumfordTheta.lean`, `Deligne/MumfordWeierstrass.lean`):
   genus 0 on `ℙ¹_R` (MT2, `Deligne/MumfordP1.lean`); not shown to be Mumford's canonical map.
 - `RR.wMumford W : MumfordIso k (rrLamO (weierstrassData W)) k` (section ↦ `Δ`) and
   `RR.wMumC2 hΔ : MumfordIso k (rrLamO (weierstrassData W)) (c2Line W)`: genus-one instances.
+
+Worker A (RR5, `Deligne/RRSerre.lean`):
+- `rr12Trace C TL TO r μ`: `rr12P1` with Serre duality proved from local trace duality
+  (`TL : TraceDual C w t`, `TO : TraceDual C w 1`).
+- `thetaTrace C hw TS TO μ`: the theta form on the same inputs.
 
 Worker A (RR4, `Deligne/RRPair.lean`, namespace `RR.P1C`):
 - `var2Pr C serreL serreO : Hom(λ𝒪, λL_t)^{⊗2} ≃ C.pr t (t * w⁻¹)`, i.e. (7.5.1) in Deligne's

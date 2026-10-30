@@ -78,6 +78,18 @@ Receipt `verification/universal_weierstrass/RECEIPT_2026-10-30_MT1_theta_weierst
 Still open: genus 0 on `ℙ¹_R`; `νS` in `pairDet` form; a square-root theta form, which is not
 in Deligne §9.8–9.9 (only twelfth root of `⟨ω,ω⟩` and (7.5.1)).
 
+## Claude chart track RR5, 2026-10-30: Serre duality on `P1Cover` from local trace duality
+
+`Deligne/RRSerre`:
+- `serreOfTrace` proves `λ(ω⊗L⁻¹) ≃ λ(L)` from `TraceDual` (a coordinate identification of
+  `π_*(ω⊗L⁻¹)` with `(π_*L)^∨⊗ω_{ℙ¹}`), through D4d-1's Serre duality on `ℙ¹`;
+- `rr12Trace` and `thetaTrace` have no Serre-duality hypothesis left.
+
+Receipt `verification/universal_weierstrass/RECEIPT_2026-10-30_RR5_serre_trace.txt`.
+
+Open: deriving `TraceDual` for every `t` from `t = 1`; building `TraceDual` from a
+trace-dual generator.
+
 ## Claude chart track RR4, 2026-10-30: (7.5.1)/9.9 in Deligne's pairing, `ω` chart-trivial
 
 `Deligne/RRPair` (`RR.P1C`):
