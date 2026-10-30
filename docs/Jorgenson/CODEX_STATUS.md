@@ -3,6 +3,20 @@
 Updated 2026-10-29. Assignment: `CODEX_ASSIGNMENT.md`. Root Lean additions are under
 `RequestProject/Jorgenson/Degeneration/`; separately owned checked cross-branch inputs are integrated unchanged.
 
+## Latest checked geometric measure: SAME native area on the actual spin atlas
+
+The original conformal metric is read on the union of original and spin atlases, with old
+coefficients equal on their WHOLE original targets and new coefficients literal read weights.
+Native-area uniqueness proves recharting preserves the EXACT original surface measure. Native
+Lebesgue/Bochner chart integrals and supported global Bochner integrals follow directly from
+its actual inverse-chart pushforward density. On the actual plumbing fibre the independently
+constructed spin-atlas measure is EXACTLY the original graftedArea. No metric/measure/integral
+comparison endpoint is supplied. Four fresh owners/20ordinary standard-only reports, all types,
+literal original graftedArea guard and prior source/config pins PASS at default limits.
+Intrinsic smooth-section integrated norm/Lp completion, paper-scaled spin Laplacian/cylinder
+domain, compact gluing/relative traces/cusp theory/all-genus and full paper remain OPEN.
+Receipt: `verification/jorgenson-degeneration-plumbing-spin-native-area-20261029/receipt.json`.
+
 ## Latest checked shared input: actual original tensor point norm product
 
 Unchanged checked `ActualCartierTensorPointNormProduct.lean` integrated. EVERY pair of genuine
