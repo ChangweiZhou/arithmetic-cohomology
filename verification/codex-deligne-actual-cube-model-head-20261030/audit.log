@@ -1,0 +1,106 @@
+'ArithCoh.Deligne.arithmeticNegativeCubeModelHead' depends on axioms: [propext, Classical.choice, Quot.sound]
+ArithCoh.Deligne.arithmeticNegativeCubeModelHead {K : Type} [Field K] [NumberField K]
+  (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K) (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f)
+  (L N : C.X.Modules) (hL : ArithCoh.RelativeCanonical.LocallyRankOne L)
+  (hN : ArithCoh.RelativeCanonical.LocallyRankOne N)
+  (M : ArithCoh.Deligne.arithmeticLineModel C (ArithCoh.DRR.Divisor.twistDown E.ι N))
+  (T : ArithCoh.Deligne.arithmeticLineModel C N)
+  (B :
+    ArithCoh.Deligne.arithmeticLineModel C
+      (ArithCoh.RelativeCanonical.sheafTensor L (ArithCoh.DRR.Divisor.twistDown E.ι N)))
+  (Q :
+    ArithCoh.Deligne.arithmeticLineModel C
+      (ArithCoh.DRR.Divisor.twistDown E.ι (ArithCoh.RelativeCanonical.sheafTensor L N)))
+  (V : ArithCoh.Deligne.arithmeticLineModel C (ArithCoh.RelativeCanonical.sheafTensor L N)) :
+  (TensorProduct (NumberField.RingOfIntegers K) (ArithCoh.SerreLambda.arithmeticLambdaLine C L hL)
+        (ArithCoh.Deligne.arithmeticLambdaLineOfModel C T) →ₗ[NumberField.RingOfIntegers K]
+      TensorProduct (NumberField.RingOfIntegers K) (ArithCoh.Deligne.arithmeticLambdaLineOfModel C V)
+        (ArithCoh.SerreLambda.arithmeticLambdaLine C (SheafOfModules.unit C.X.ringCatSheaf)
+          ⋯)) ≃ₗ[NumberField.RingOfIntegers K]
+    TensorProduct (NumberField.RingOfIntegers K)
+      (TensorProduct (NumberField.RingOfIntegers K) (ArithCoh.SerreLambda.arithmeticLambdaLine C L hL)
+          (ArithCoh.Deligne.arithmeticLambdaLineOfModel C M) →ₗ[NumberField.RingOfIntegers K]
+        TensorProduct (NumberField.RingOfIntegers K) (ArithCoh.Deligne.arithmeticLambdaLineOfModel C B)
+          (ArithCoh.SerreLambda.arithmeticLambdaLine C (SheafOfModules.unit C.X.ringCatSheaf) ⋯))
+      (↥↑(ArithCoh.DRR.Divisor.curveAcyclicQuotientData C.toProjectiveFlatRelativeCurve E N
+                hN).lattice →ₗ[NumberField.RingOfIntegers K]
+        ↥↑(ArithCoh.DRR.Divisor.curveAcyclicQuotientData C.toProjectiveFlatRelativeCurve E
+                (ArithCoh.RelativeCanonical.sheafTensor L N) ⋯).lattice)
+'ArithCoh.Deligne.arithmeticNegativeCubeHomChange' depends on axioms: [propext, Classical.choice, Quot.sound]
+ArithCoh.Deligne.arithmeticNegativeCubeHomChange {K : Type} [Field K] [NumberField K]
+  (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K) (L : C.X.Modules)
+  (hL : ArithCoh.RelativeCanonical.LocallyRankOne L) {N Q : C.X.Modules}
+  (M P : ArithCoh.Deligne.arithmeticLineModel C N) (T U : ArithCoh.Deligne.arithmeticLineModel C Q) :
+  (TensorProduct (NumberField.RingOfIntegers K) (ArithCoh.SerreLambda.arithmeticLambdaLine C L hL)
+        (ArithCoh.Deligne.arithmeticLambdaLineOfModel C M) →ₗ[NumberField.RingOfIntegers K]
+      TensorProduct (NumberField.RingOfIntegers K) (ArithCoh.Deligne.arithmeticLambdaLineOfModel C T)
+        (ArithCoh.SerreLambda.arithmeticLambdaLine C (SheafOfModules.unit C.X.ringCatSheaf)
+          ⋯)) ≃ₗ[NumberField.RingOfIntegers K]
+    TensorProduct (NumberField.RingOfIntegers K) (ArithCoh.SerreLambda.arithmeticLambdaLine C L hL)
+        (ArithCoh.Deligne.arithmeticLambdaLineOfModel C P) →ₗ[NumberField.RingOfIntegers K]
+      TensorProduct (NumberField.RingOfIntegers K) (ArithCoh.Deligne.arithmeticLambdaLineOfModel C U)
+        (ArithCoh.SerreLambda.arithmeticLambdaLine C (SheafOfModules.unit C.X.ringCatSheaf) ⋯)
+'ArithCoh.Deligne.arithmeticNegativeCubeNormHom' depends on axioms: [propext, Classical.choice, Quot.sound]
+ArithCoh.Deligne.arithmeticNegativeCubeNormHom {K : Type} [Field K] [NumberField K]
+  (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K) (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f)
+  (L N : C.X.Modules) (hL : ArithCoh.RelativeCanonical.LocallyRankOne L)
+  (hN : ArithCoh.RelativeCanonical.LocallyRankOne N) : Type
+'ArithCoh.Deligne.arithmeticNegativeCubeModelHeadSquare' depends on axioms: [propext, Classical.choice, Quot.sound]
+ArithCoh.Deligne.arithmeticNegativeCubeModelHeadSquare {K : Type} [Field K] [NumberField K]
+  (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K) (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f)
+  (L N : C.X.Modules) (hL : ArithCoh.RelativeCanonical.LocallyRankOne L)
+  (hN : ArithCoh.RelativeCanonical.LocallyRankOne N)
+  (M P : ArithCoh.Deligne.arithmeticLineModel C (ArithCoh.DRR.Divisor.twistDown E.ι N))
+  (T U : ArithCoh.Deligne.arithmeticLineModel C N)
+  (B D :
+    ArithCoh.Deligne.arithmeticLineModel C
+      (ArithCoh.RelativeCanonical.sheafTensor L (ArithCoh.DRR.Divisor.twistDown E.ι N)))
+  (Q S :
+    ArithCoh.Deligne.arithmeticLineModel C
+      (ArithCoh.DRR.Divisor.twistDown E.ι (ArithCoh.RelativeCanonical.sheafTensor L N)))
+  (V W : ArithCoh.Deligne.arithmeticLineModel C (ArithCoh.RelativeCanonical.sheafTensor L N)) : Prop
+'ArithCoh.Deligne.arithmeticNegativeCubeModelHead_natural' depends on axioms: [propext, Classical.choice, Quot.sound]
+ArithCoh.Deligne.arithmeticNegativeCubeModelHead_natural {K : Type} [Field K] [NumberField K]
+  (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K) (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f)
+  (L N : C.X.Modules) (hL : ArithCoh.RelativeCanonical.LocallyRankOne L)
+  (hN : ArithCoh.RelativeCanonical.LocallyRankOne N)
+  (M P : ArithCoh.Deligne.arithmeticLineModel C (ArithCoh.DRR.Divisor.twistDown E.ι N))
+  (T U : ArithCoh.Deligne.arithmeticLineModel C N)
+  (B D :
+    ArithCoh.Deligne.arithmeticLineModel C
+      (ArithCoh.RelativeCanonical.sheafTensor L (ArithCoh.DRR.Divisor.twistDown E.ι N)))
+  (Q S :
+    ArithCoh.Deligne.arithmeticLineModel C
+      (ArithCoh.DRR.Divisor.twistDown E.ι (ArithCoh.RelativeCanonical.sheafTensor L N)))
+  (V W : ArithCoh.Deligne.arithmeticLineModel C (ArithCoh.RelativeCanonical.sheafTensor L N)) :
+  ArithCoh.Deligne.arithmeticNegativeCubeModelHeadSquare C E L N hL hN M P T U B D Q S V W
+EVERY ORIGINAL HOM VECTOR DOMAIN:
+TensorProduct (NumberField.RingOfIntegers K) (ArithCoh.SerreLambda.arithmeticLambdaLine C L hL)
+    (ArithCoh.Deligne.arithmeticLambdaLineOfModel C T) →ₗ[NumberField.RingOfIntegers K]
+  TensorProduct (NumberField.RingOfIntegers K) (ArithCoh.Deligne.arithmeticLambdaLineOfModel C V)
+    (ArithCoh.SerreLambda.arithmeticLambdaLine C (SheafOfModules.unit C.X.ringCatSheaf) ⋯)
+WHOLE ACTUAL FIVE-MODEL CUBE HEAD SQUARE:
+(ArithCoh.Deligne.modelCubeInsertion✝ (ArithCoh.Deligne.arithmeticInsertionOnModels C E N hN P U).symm
+      (ArithCoh.Deligne.arithmeticBalancedInsertionOnModels C E L N hL hN D S W).symm)
+    (((TensorProduct.congr
+            (LinearEquiv.refl (NumberField.RingOfIntegers K) (ArithCoh.SerreLambda.arithmeticLambdaLine C L hL))
+            (ArithCoh.Deligne.arithmeticLambdaModelComparison C T U)).arrowCongr
+        (TensorProduct.congr (ArithCoh.Deligne.arithmeticLambdaModelComparison C V W)
+          (LinearEquiv.refl (NumberField.RingOfIntegers K)
+            (ArithCoh.SerreLambda.arithmeticLambdaLine C (SheafOfModules.unit C.X.ringCatSheaf) ⋯))))
+      F) =
+  (TensorProduct.congr
+      ((TensorProduct.congr
+            (LinearEquiv.refl (NumberField.RingOfIntegers K) (ArithCoh.SerreLambda.arithmeticLambdaLine C L hL))
+            (ArithCoh.Deligne.arithmeticLambdaModelComparison C M P)).arrowCongr
+        (TensorProduct.congr (ArithCoh.Deligne.arithmeticLambdaModelComparison C B D)
+          (LinearEquiv.refl (NumberField.RingOfIntegers K)
+            (ArithCoh.SerreLambda.arithmeticLambdaLine C (SheafOfModules.unit C.X.ringCatSheaf) ⋯))))
+      (LinearEquiv.refl (NumberField.RingOfIntegers K)
+        (↥↑(ArithCoh.DRR.Divisor.curveAcyclicQuotientData C.toProjectiveFlatRelativeCurve E N
+                  hN).lattice →ₗ[NumberField.RingOfIntegers K]
+          ↥↑(ArithCoh.DRR.Divisor.curveAcyclicQuotientData C.toProjectiveFlatRelativeCurve E
+                  (ArithCoh.RelativeCanonical.sheafTensor L N) ⋯).lattice)))
+    ((ArithCoh.Deligne.modelCubeInsertion✝¹ (ArithCoh.Deligne.arithmeticInsertionOnModels C E N hN M T).symm
+        (ArithCoh.Deligne.arithmeticBalancedInsertionOnModels C E L N hL hN B Q V).symm)
+      F)

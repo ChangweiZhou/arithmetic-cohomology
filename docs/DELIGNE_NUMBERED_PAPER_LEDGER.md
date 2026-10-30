@@ -13,6 +13,24 @@ Prior receipts certify only their exact sources and hypotheses; none is a
 whole-paper or whole-branch completion receipt.
 
 
+
+### Checked whole actual cube head (2026-10-30)
+
+`ArithmeticNegativeCubeModelHead` consumes the produced original insertion
+and balanced model squares. Its WHOLE square holds for EVERY actual Hom
+vector while independently changing the FIVE original models of N(-E),N,
+L⊗N(-E),true (L⊗N)(-E),and L⊗N. The actual native norm-Hom factor is fixed;
+L and unit models stay canonical. No compatibility square or CBun data is
+supplied. Receipt:
+`verification/codex-deligne-actual-cube-model-head-20261030/receipt.json`.
+All five public types and the closed specification are independently checked;
+full δ-unfolding exposes all20binders and the exact original map equality.
+
+Next consume this head in the native contraction/negative-factor cube
+assembly. Whole graded/iteration/cover/base-change/arbitrary-line coherence,
+Ic²/9.8/9.9, independent Mumford12, derived RΓ/Serre and exact-map metrics
+remain OPEN. This head square is not a final Deligne RR isomorphism.
+
 ### Checked original model squares (2026-10-30)
 
 `ArithmeticNegativeInsertionModelCoherence` recomputes the ORIGINAL
