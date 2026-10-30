@@ -16,6 +16,35 @@ is inferred from a smooth-family theorem.
 
 
 
+### Worker C MT6d: base change of the pairing lines; reduction of `canonBiadd` (2026-10-30)
+
+Module `Deligne/PairBaseChange.lean`. Receipt
+`verification/universal_weierstrass/RECEIPT_2026-10-30_MT6d_pairing_basechange.txt`; audit
+`Verification/DeligneMT6dAudit.lean` (3 reports, standard axioms). **General.**
+
+- `BC.pairBC`, `pairBC_tmul`: `S ⊗ Hom(A ⊗ B, C ⊗ D) ≃ Hom_S(A' ⊗ B', C' ⊗ D')`.
+- `P1Cover.prBC C S a t : S ⊗ ⟨L_a, L_t⟩ ≃ pairDet (L 1⊗1) (L 1⊗a) (L 1⊗t) (L 1⊗at)` on `C_S`.
+
+**`canonBiadd` and base change: status (not done, no failing piece found).** The claim is
+`prBC ∘ (S ⊗ canonBiadd_R) = (prBC ⊗ prBC) ∘ canonBiadd_S`. Reduction, with what exists:
+1. `canonBiadd = presBiadd P` for every presentation (`canonBiadd_eq`), and `presBiadd` is
+   `biaddOf` of the elements `presElt P x` (line algebra; base change of `biaddOf`/`pairOf` is
+   formal). So it suffices that `prBC (1 ⊗ presElt_R P x) = presElt_S P_S x_S` for the base
+   changed presentation `P_S`.
+2. `P_S`: `MovSec` base changes by `s₀ ↦ 1 ⊗ s₀`, `c ↦ 1 ⊗ c` (the equation `hs` is preserved);
+   `hd` needs `S ⊗ A₀/s₀ ≃ S ⊗ A₀ / (1 ⊗ s₀)` (right exactness, Mathlib
+   `Algebra.TensorProduct.quotIdealMapEquivTensorQuot`) and `HasRank.baseChange`. **Not built.**
+3. `presElt` is built from `fstep = stepN ∘ fframe`. `fframe` is `extE` along
+   `V ≃ A₀/s₀`, compatible with `extBCEquiv` (naturality, `extBC_naturality`). **Not built.**
+4. `stepN = (−1)^{n v} step`, model-independent (`stepN_eq_stepW`). `step` is `modelIso`
+   (B's `modelIso_baseChange`, available), `detSES` of the fibre-product sequence
+   (`detSES_baseChange`, available) and `detConc0`. **The first unproven input**: the base change
+   of the general divisor step needs a `GDiv` over `S` from one over `R` — exactness of
+   `0 → B' → B → K → 0` after `S ⊗` (true because `K = A₀/s₀ × A₁/s₁` is flat, MovingLemma's
+   flatness) — and that the fibre-product model `fpP0` commutes with base change (`fpP0` is a
+   kernel; flatness of the Čech terms makes it commute). Neither is built yet; no step is known
+   to fail.
+
 ### Worker C MT6c: `λ(L_u)` commutes with base change on a `P1Cover` (2026-10-30)
 
 Module `Deligne/LamBaseChange.lean`. Receipt

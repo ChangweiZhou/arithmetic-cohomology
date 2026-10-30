@@ -20,6 +20,13 @@ Updated 2026-10-28 for `codex/mumford-branch` (newest entry first; the 2026-10-1
 This page is the branch's current navigation and proof-boundary summary;
 dated reports remain historical evidence.
 
+## Claude worker C MT6d, 2026-10-30: base change of the pairing lines
+
+New module `Deligne/PairBaseChange`: `BC.pairBC`, `P1Cover.prBC` (`S ⊗ ⟨L_a, L_t⟩ ≃ ⟨·,·⟩_{C_S}`).
+**General.** `canonBiadd` base change: reduced to `GDiv`/`fpP0` base change (status doc); not
+done. Receipt `verification/universal_weierstrass/RECEIPT_2026-10-30_MT6d_pairing_basechange.txt`
+(3 reports).
+
 ## Claude worker C MT6c, 2026-10-30: `λ(L_u)` commutes with base change on a `P1Cover`
 
 New module `Deligne/LamBaseChange`: `lamBCEquiv : S ⊗ λ(L_u) ≃ λ(L_{1⊗u})` (B's `bcDet` +
