@@ -1,0 +1,81 @@
+[
+  {
+    "name": "build-ConformalAntiholomorphicFormMetric",
+    "argv": [
+      "python3",
+      "/private/tmp/arithmetic-cohomology-lean-serial.py",
+      "--owner",
+      "jorgenson-audit",
+      "--cwd",
+      "/Users/pencilbard/.codex/worktrees/jorgenson-analytic-assist/arithmetic_cohomology",
+      "--",
+      "python3",
+      "/private/tmp/jorgenson-lean-command-timeout.py",
+      "180",
+      "lake",
+      "env",
+      "lean",
+      "-j1",
+      "-o",
+      ".lake/build/lib/lean/RequestProject/Jorgenson/Degeneration/ConformalAntiholomorphicFormMetric.olean",
+      "RequestProject/Jorgenson/Degeneration/ConformalAntiholomorphicFormMetric.lean"
+    ],
+    "exit_code": 0,
+    "started_at_utc": "2026-10-30T03:35:10.427532+00:00",
+    "completed_at_utc": "2026-10-30T03:35:21.054159+00:00",
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "name": "build-PlumbingSpinFormMetric",
+    "argv": [
+      "python3",
+      "/private/tmp/arithmetic-cohomology-lean-serial.py",
+      "--owner",
+      "jorgenson-audit",
+      "--cwd",
+      "/Users/pencilbard/.codex/worktrees/jorgenson-analytic-assist/arithmetic_cohomology",
+      "--",
+      "python3",
+      "/private/tmp/jorgenson-lean-command-timeout.py",
+      "180",
+      "lake",
+      "env",
+      "lean",
+      "-j1",
+      "-o",
+      ".lake/build/lib/lean/RequestProject/Jorgenson/Degeneration/PlumbingSpinFormMetric.olean",
+      "RequestProject/Jorgenson/Degeneration/PlumbingSpinFormMetric.lean"
+    ],
+    "exit_code": 0,
+    "started_at_utc": "2026-10-30T03:35:21.054796+00:00",
+    "completed_at_utc": "2026-10-30T03:35:27.351850+00:00",
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "name": "audit",
+    "argv": [
+      "python3",
+      "/private/tmp/arithmetic-cohomology-lean-serial.py",
+      "--owner",
+      "jorgenson-audit",
+      "--cwd",
+      "/Users/pencilbard/.codex/worktrees/jorgenson-analytic-assist/arithmetic_cohomology",
+      "--",
+      "python3",
+      "/private/tmp/jorgenson-lean-command-timeout.py",
+      "180",
+      "lake",
+      "env",
+      "lean",
+      "-j1",
+      "Verification/JorgensonDegenerationPlumbingSpinFormMetricAudit.lean"
+    ],
+    "exit_code": 0,
+    "started_at_utc": "2026-10-30T03:35:27.352157+00:00",
+    "completed_at_utc": "2026-10-30T03:35:48.861682+00:00",
+    "log_sha256": "dcce08f0c5c7df1b5c735f46466b07727a54a81dc00132481c0aa6cc85d89b64",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+]

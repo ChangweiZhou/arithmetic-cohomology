@@ -3,6 +3,19 @@
 Updated 2026-10-29. Assignment: `CODEX_ASSIGNMENT.md`. Root Lean additions are under
 `RequestProject/Jorgenson/Degeneration/`; separately owned checked cross-branch inputs are integrated unchanged.
 
+## Latest checked geometric antiholomorphic form metric
+
+The actual conformal real tangent frame has proved unit norms, orthogonality and an
+explicit spanning formula. Evaluating the literal form01 on that frame computes its
+spin-valued squared norm as2H/rho times coefficient norm squared. The SAME original
+plumbing differential, grafted area and spin metric produce this norm in EVERY original
+chart, proving choice independence. Continuity and native integrability are proved; the
+native integral is EXACTLY2 times the original closed coefficient-dbar output norm squared.
+Two fresh owners/17 ordinary standard-only reports/all types/default limits PASS.
+Paper Hodge/adjoint/Laplacian identification and scaling4, full second-order/cutoff gluing
+and the remaining original paper endpoints remain OPEN.
+Receipt: `verification/jorgenson-degeneration-plumbing-spin-form-metric-20261030/receipt.json`.
+
 ## Latest checked completed ORIGINAL closed-domain transport
 
 Actual supported profiles map linearly into BOTH ORIGINAL closed Hilbert operator graphs.
