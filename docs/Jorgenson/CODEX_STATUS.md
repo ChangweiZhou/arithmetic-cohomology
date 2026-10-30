@@ -3,6 +3,17 @@
 Updated 2026-10-30. Assignment: `CODEX_ASSIGNMENT.md`. Root Lean additions are under
 `RequestProject/Jorgenson/Degeneration/`; separately owned checked cross-branch inputs are integrated unchanged.
 
+## Latest checked supported cutoff transfer
+
+Actual inverse Fermi smoothness produces supported central tests for radial cutoffs.
+The bounded multiplier identities hold for original tests and smooth L2 functions;
+cutoffs of actual Gaussian evolution have produced original spin Laplacian domain
+membership and supported second-order comparison graph witnesses. Five fresh modules,
+16 ordinary standard-only reports, full declaration types and recursive prior pins pass
+with default compiler limits. General spin heat cutoff transfer, compact gluing and the
+full original paper endpoints remain open.
+Receipt: `verification/jorgenson-degeneration-central-cutoff-transfer-20261030/receipt.json`.
+
 ## Latest checked compact heat strong initial condition
 
 The SAME normalized compact spin heat trajectory converges strongly to EVERY original

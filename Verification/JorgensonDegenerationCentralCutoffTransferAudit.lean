@@ -1,0 +1,43 @@
+import RequestProject.Jorgenson.Degeneration.SpinInverseFermiSmooth
+import RequestProject.Jorgenson.Degeneration.SpinCentralCutoffTransfer
+import RequestProject.Jorgenson.Degeneration.SpinCentralCutoffSecondGraph
+import RequestProject.Jorgenson.Degeneration.SpinCentralSmoothCutoff
+import RequestProject.Jorgenson.Degeneration.SpinCentralGaussianGraph
+import RequestProject.Jorgenson.Degeneration.PlumbingGraftedMetric
+import RequestProject.Jorgenson.Degeneration.PlumbingSpinNeckModes
+
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.inverseOrientedCoordinate_contDiffOn
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.realChartSmoothMultiplierTest
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.inverseFermi_central_smooth
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.centralCutoffLogTest
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.centralCutoffLogTest_radial
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.centralCutoffLogTest_multiplier
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.centralCutoffSecondGraph_mem_range
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.centralSmoothCutoffLogTest
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.centralSmoothCutoffLogTest_radial
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.centralSmoothCutoffLogTest_multiplier
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.centralGaussianCutoff_actualTest
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.centralGaussianCutoff_graph_range
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.centralGaussianCutoff_mem_originalDomain
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedMetric_exterior_weight
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedMetric_neck_weight
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedCoreLength_exact
+
+#check @ArithCoh.Jorgenson.Degeneration.Spin.inverseOrientedCoordinate_contDiffOn
+#check @ArithCoh.Jorgenson.Degeneration.Spin.realChartSmoothMultiplierTest
+#check @ArithCoh.Jorgenson.Degeneration.Spin.inverseFermi_central_smooth
+#check @ArithCoh.Jorgenson.Degeneration.Spin.centralCutoffLogTest
+#check @ArithCoh.Jorgenson.Degeneration.Spin.centralCutoffLogTest_radial
+#check @ArithCoh.Jorgenson.Degeneration.Spin.centralCutoffLogTest_multiplier
+#check @ArithCoh.Jorgenson.Degeneration.Spin.centralCutoffSecondGraph_mem_range
+#check @ArithCoh.Jorgenson.Degeneration.Spin.centralSmoothCutoffLogTest
+#check @ArithCoh.Jorgenson.Degeneration.Spin.centralSmoothCutoffLogTest_radial
+#check @ArithCoh.Jorgenson.Degeneration.Spin.centralSmoothCutoffLogTest_multiplier
+#check @ArithCoh.Jorgenson.Degeneration.Spin.centralGaussianCutoff_actualTest
+#check @ArithCoh.Jorgenson.Degeneration.Spin.centralGaussianCutoff_graph_range
+#check @ArithCoh.Jorgenson.Degeneration.Spin.centralGaussianCutoff_mem_originalDomain
+#check @ArithCoh.Jorgenson.Degeneration.Plumbing.graftedMetric_exterior_weight
+#check @ArithCoh.Jorgenson.Degeneration.Plumbing.graftedMetric_neck_weight
+#check @ArithCoh.Jorgenson.Degeneration.Plumbing.graftedCoreLength_exact
+#print ArithCoh.Jorgenson.Degeneration.Spin.annulusModeTest
+#print ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinNeckModeNativeCoordinate
