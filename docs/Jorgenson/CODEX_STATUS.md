@@ -3,6 +3,21 @@
 Updated 2026-10-29. Assignment: `CODEX_ASSIGNMENT.md`. Root Lean additions are under
 `RequestProject/Jorgenson/Degeneration/`; separately owned checked cross-branch inputs are integrated unchanged.
 
+## Latest checked actual neck modes: compact radial tests give native spin sections
+
+Compact smooth radial profiles now give GLOBAL smooth COMPACT annulus coefficients by proved
+zero extension at the missing origin. Actual test functions in the ORIGINAL plumbing logarithmic
+strip produce actual annulus TEST FUNCTIONS: all smoothness/compact-support/neck membership
+fields are produced. They extend to genuine original global spin sections in the SAME original
+closed global dbar domain. Their receiving coefficients pull back EXACTLY to the original
+anti-periodic complex half-modes. The identity also holds directly in the ACTUAL Mathlib bundle
+native trivialization of that genuine section at EVERY admissible covering point. No assumed
+mode/gluing/domain/coordinate identification. Three fresh owners/28ordinary standard-only
+reports/all actual types/literal test and native bundle constructors PASS at default limits.
+Actual differential pullback/closed-operator action, central model placement/integrated physical
+unitary/full Laplacian graph/paper normalization and the remaining full-paper gates stay OPEN.
+Receipt: `verification/jorgenson-degeneration-plumbing-spin-neck-mode-tests-20261030/receipt.json`.
+
 ## Latest checked mode identification: actual single-valued annulus half-modes
 
 The literal coefficient z^n exp(-(n+1/2)log|z|)v(log|z|) is SINGLE-VALUED for EVERY integer
