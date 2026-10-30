@@ -357,6 +357,20 @@ theorem frrUnitCoefficient_generic {X D F Sσ : Scheme.{0}} (ι : D ⟶ X) (jσ 
   rw [pullbackMap_unit_top first (pullbackUnitIso ι).hom t,
     pullbackUnitIso_unit_top first]
 
+/-- The same, with the coefficient comparison written as the component of the
+natural isomorphism (the shape of `arithmeticComplexSupportPullbackIso`). -/
+theorem frrUnitCoefficient_generic_iso {X D F Sσ : Scheme.{0}} (ι : D ⟶ X) (jσ : F ⟶ X)
+    (i : Sσ ⟶ F) (first : Sσ ⟶ D) (h : i ≫ jσ = first ≫ ι)
+    (t : Γ((Scheme.Modules.pullback ι).obj (SheafOfModules.unit X.ringCatSheaf), ⊤)) :
+    ((Scheme.Modules.pullback i).map (pullbackUnitIso jσ).hom ≫ (pullbackUnitIso i).hom).app ⊤
+      ((((Scheme.Modules.pullbackComp first ι ≪≫ Scheme.Modules.pullbackCongr h.symm ≪≫
+          (Scheme.Modules.pullbackComp i jσ).symm).app
+            (SheafOfModules.unit X.ringCatSheaf)).hom).app ⊤
+        (((Scheme.Modules.pullbackPushforwardAdjunction first).unit.app
+          ((Scheme.Modules.pullback ι).obj (SheafOfModules.unit X.ringCatSheaf))).app ⊤ t)) =
+      first.app ⊤ ((pullbackUnitIso ι).hom.app ⊤ t) :=
+  frrUnitCoefficient_generic ι jσ i first h t
+
 /-! ### The unit readback on the actual support -/
 attribute [local instance] coordinateAlgebra
 variable {K : Type} [Field K] [NumberField K]
@@ -479,17 +493,6 @@ theorem frrUnitMetricEvaluation_scalar
     (actualRRRestrictionSupportPoint C₀ E σ j) (primeHorizontalOriginalPoint C₀ E σ j).val
     (actualRRRestrictionPointEvaluation._proof_5 C₀ E σ j) ((unitReadbackSections%) C₀ σ E O x)
 
-omit [IsIntegral E.D] in
-/-- The coefficient comparison at the unit, in composite form (rfl). -/
-theorem frrCoefficientIso_unit_hom :
-    (arithmeticComplexSupportCoefficientIso C₀ σ E O).hom =
-      (Scheme.Modules.pullbackComp (arithmeticComplexSupportFirst C₀ σ E) E.ι).hom.app O ≫
-        (Scheme.Modules.pullbackCongr (arithmeticComplexSupportInclusion_first C₀ σ E).symm).hom.app O ≫
-        (Scheme.Modules.pullbackComp (arithmeticComplexSupportInclusion C₀ σ E)
-          (complexFibreι C₀ σ)).inv.app O := by
-  rw [arithmeticComplexSupportCoefficientIso, arithmeticComplexSupportPullbackIso]
-  simp only [Iso.app_hom, Iso.trans_hom, NatTrans.comp_app, Iso.symm_hom]
-
 /-- (C) The support scalar section of a pure-tensor unit quotient class is the
 first projection of its arithmetic unit section. -/
 theorem frrUnitQuotientH0_scalar
@@ -505,8 +508,8 @@ theorem frrUnitQuotientH0_scalar
   letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
   rw [(unitReadbackSectionsApply%) C₀ σ E O, (unitReadbackSupportH0Apply%),
     arithmeticOriginalQuotientH0_tmul C₀ σ E O ((unitReadbackUnitLine%) C₀) 1 y,
-    map_one, one_smul, frrCoefficientIso_unit_hom C E σ]
-  exact frrUnitCoefficient_generic E.ι (complexFibreι C₀ σ)
+    map_one, one_smul]
+  exact frrUnitCoefficient_generic_iso E.ι (complexFibreι C₀ σ)
     (arithmeticComplexSupportInclusion C₀ σ E) (arithmeticComplexSupportFirst C₀ σ E)
     (arithmeticComplexSupportInclusion_first C₀ σ E)
     (H0AddEquiv (modAb (restrictQuot E.ι O)) ⊤ y)
