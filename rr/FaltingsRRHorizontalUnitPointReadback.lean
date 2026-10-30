@@ -486,7 +486,9 @@ theorem frrCoefficientIso_unit_hom :
       (Scheme.Modules.pullbackComp (arithmeticComplexSupportFirst C₀ σ E) E.ι).hom.app O ≫
         (Scheme.Modules.pullbackCongr (arithmeticComplexSupportInclusion_first C₀ σ E).symm).hom.app O ≫
         (Scheme.Modules.pullbackComp (arithmeticComplexSupportInclusion C₀ σ E)
-          (complexFibreι C₀ σ)).inv.app O := rfl
+          (complexFibreι C₀ σ)).inv.app O := by
+  rw [arithmeticComplexSupportCoefficientIso, arithmeticComplexSupportPullbackIso]
+  simp only [Iso.app_hom, Iso.trans_hom, NatTrans.comp_app, Iso.symm_hom]
 
 /-- (C) The support scalar section of a pure-tensor unit quotient class is the
 first projection of its arithmetic unit section. -/
@@ -566,13 +568,10 @@ theorem frrUnitPointScalarExtension_tmul
   letI : Algebra K ℂ := σ.toAlgebra
   letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
   letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
-  change arithmeticOriginalQuotientH0 C₀ σ E O ((unitReadbackUnitLine%) C₀)
-    ((LinearEquiv.baseChange (𝓞 K) ℂ _ _ (originalSupportedUnitQuotientEquiv C₀ E).symm)
-      ((TensorProduct.AlgebraTensorModule.cancelBaseChange (𝓞 K) K ℂ ℂ
-        (HR (baseHom (E.ι ≫ C.f)) (SheafOfModules.unit E.D.ringCatSheaf) 0))
-        ((1 : ℂ) ⊗ₜ[K] ((1 : K) ⊗ₜ[𝓞 K] y)))) = _
-  rw [TensorProduct.AlgebraTensorModule.cancelBaseChange_tmul, one_smul]
-  rfl
+  unfold originalSupportedUnitPointScalarExtension
+  rw [LinearEquiv.trans_apply, LinearEquiv.trans_apply,
+    TensorProduct.AlgebraTensorModule.cancelBaseChange_tmul, one_smul,
+    LinearEquiv.baseChange_tmul]
 
 /-- (ii, pure tensors) The unit metric evaluation of a pure native unit vector. -/
 theorem frrUnitMetricEvaluation_tmul (j : actualHorizontalResidueSupportIndex C E σ)
@@ -601,6 +600,7 @@ theorem frrUnitMetricEvaluation_tmul (j : actualHorizontalResidueSupportIndex C 
     (congrArg (H0AddEquiv (modAb (SheafOfModules.unit E.D.ringCatSheaf)) ⊤)
       ((originalSupportedUnitQuotientEquiv C₀ E).apply_symm_apply y))
 
+set_option maxHeartbeats 1000000 in
 /-- (ii, all native vectors) by K-linearity. -/
 theorem frrUnitMetricEvaluation_native (j : actualHorizontalResidueSupportIndex C E σ)
     (v : K ⊗[𝓞 K] HR (baseHom (E.ι ≫ C.f)) (SheafOfModules.unit E.D.ringCatSheaf) 0) :
@@ -628,6 +628,7 @@ theorem frrUnitMetricEvaluation_native (j : actualHorizontalResidueSupportIndex 
 
 variable [IsIntegral C.X]
 
+set_option maxHeartbeats 1000000 in
 /-- (ii) Every entry of the retained unit metric matrix is the native generic
 evaluation of the SAME DB basis vector at the SAME support point. -/
 theorem actualRRRestrictionUnitMetricMatrix_eq_embedding
