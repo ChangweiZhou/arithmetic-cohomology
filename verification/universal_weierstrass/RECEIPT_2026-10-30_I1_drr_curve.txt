@@ -1,0 +1,120 @@
+# Receipt (targeted: the listed modules' oleans were deleted and rebuilt; imports are covered by earlier receipts)
+date_utc: 2026-10-30T20:15:51Z
+git_head_before_commit: 02eee2ca593e634d4e20585d062bd61d3c5ba377
+lean: Lean (version 4.28.0, x86_64-unknown-linux-gnu, commit 7e01a1bf5c70fc6167d49c345d3bf80596e9a79b, Release)
+lake: Lake version 5.0.0-src+7e01a1b (Lean version 4.28.0)
+mathlib checkout HEAD: 8f9d9cff6bd728b17a24e163c9402775d9e6a365
+
+## sha256 of checked sources
+ee5eef146aaad91b35309a37e36ce66ef0519dc660fe0c441b71745657389d1e  RequestProject/Deligne/OmegaPrincipalChart.lean
+400059c70116c32f2a8d5cbb92386ea1e2cc205781483b36a465694563794b48  RequestProject/Deligne/OmegaPrincipalLoc.lean
+a96ed189b8213c4031a8f45e3f51f71a394512807bcfccb975fd57909c885523  RequestProject/Deligne/OmegaPrincipal.lean
+72f1d21a6e08ebf85fb631b5517764d1f8f8f27fe9627743a449728e77dca590  RequestProject/Deligne/OmegaPrincipalInst.lean
+4ae4274f57da83282b882b0fa41708a12ab098c586aff097c73d2b85a6912531  RequestProject/Deligne/DRRCurve.lean
+5da6e989c42d387e4cc724a5a40654a4b7cd73799fd560a6970b57f9d2377edd  Verification/DeligneI1Audit.lean
+
+## command 1: lake build RequestProject.Deligne.OmegaPrincipalChart RequestProject.Deligne.OmegaPrincipalLoc RequestProject.Deligne.OmegaPrincipal RequestProject.Deligne.OmegaPrincipalInst RequestProject.Deligne.DRRCurve
+⚠ [2312/2392] Replayed RequestProject.Deligne.DetExact
+⚠ [2313/2392] Replayed RequestProject.Deligne.DetCompat
+⚠ [2371/2392] Replayed RequestProject.Deligne.LineInvertible
+⚠ [2373/2392] Replayed RequestProject.Deligne.TwoTermComp
+⚠ [2766/2876] Replayed RequestProject.Deligne.HermitianCompare
+⚠ [2767/2876] Replayed RequestProject.Deligne.TwoTermModel
+⚠ [2768/2876] Replayed RequestProject.Deligne.TwoTermBaseChange
+⚠ [2770/2876] Replayed RequestProject.Deligne.Norm
+⚠ [2774/2876] Replayed RequestProject.Deligne.LocSign
+⚠ [2775/2876] Replayed RequestProject.Deligne.GradedLine
+⚠ [2776/2876] Replayed RequestProject.Deligne.DetFunctor
+⚠ [2777/2876] Replayed RequestProject.Deligne.ComplexSES
+⚠ [2784/2876] Replayed RequestProject.Deligne.CohModel
+⚠ [2787/2876] Replayed RequestProject.Deligne.UniversalModel
+⚠ [2788/2876] Replayed RequestProject.Deligne.TwoChart
+⚠ [2789/2876] Replayed RequestProject.Deligne.DualComplex
+⚠ [2790/2876] Replayed RequestProject.Deligne.TwoChartDuality
+⚠ [2826/2876] Replayed RequestProject.Deligne.NormVirtual
+⚠ [8053/8120] Replayed RequestProject.Deligne.ProjectiveLine
+⚠ [8055/8120] Replayed RequestProject.Deligne.LatticeDuality
+⚠ [8063/8120] Replayed RequestProject.Mumford.UniversalWeierstrass.Weight
+⚠ [8064/8120] Replayed RequestProject.Infrastructure.SubBasis
+⚠ [8065/8120] Replayed RequestProject.Mumford.UniversalWeierstrass.TwistN
+⚠ [8067/8120] Replayed RequestProject.Infrastructure.DetLine
+⚠ [8069/8120] Replayed RequestProject.Mumford.UniversalWeierstrass.LambdaVar
+⚠ [8077/8120] Replayed RequestProject.Infrastructure.DetLineBC
+⚠ [8078/8120] Replayed RequestProject.Infrastructure.CotangentDet
+⚠ [8079/8120] Replayed RequestProject.Infrastructure.CotangentLocalization
+⚠ [8080/8120] Replayed RequestProject.Infrastructure.CotangentDetMap
+⚠ [8081/8120] Replayed RequestProject.Infrastructure.DetCompute
+⚠ [8082/8120] Replayed RequestProject.Mumford.UniversalWeierstrass.Omega
+⚠ [8084/8120] Replayed RequestProject.Mumford.UniversalWeierstrass.PairingN
+⚠ [8085/8120] Replayed RequestProject.Mumford.UniversalWeierstrass.Var2
+⚠ [8087/8155] Replayed RequestProject.Mumford.UniversalWeierstrass.C2Weights
+⚠ [8088/8155] Replayed RequestProject.Infrastructure.Fitting
+⚠ [8089/8155] Replayed RequestProject.Infrastructure.SingularLocus
+⚠ [8097/8155] Replayed RequestProject.Mumford.UniversalWeierstrass.Group
+⚠ [8101/8155] Replayed RequestProject.Mumford.UniversalWeierstrass.DivisorIdeals
+⚠ [8109/8155] Replayed RequestProject.Deligne.P1Duality
+⚠ [8112/8155] Replayed RequestProject.Deligne.DetPairing
+⚠ [8114/8155] Replayed RequestProject.Deligne.StepCanon
+⚠ [8115/8155] Replayed RequestProject.Deligne.StepComp
+⚠ [8116/8155] Replayed RequestProject.Deligne.SerreData
+⚠ [8117/8155] Replayed RequestProject.Deligne.P1Bundle
+⚠ [8118/8155] Replayed RequestProject.Deligne.P1Cover
+⚠ [8119/8155] Replayed RequestProject.Deligne.MovingLemma
+⚠ [8120/8155] Replayed RequestProject.Deligne.Canonicity
+⚠ [8121/8155] Replayed RequestProject.Deligne.Reciprocity
+⚠ [8122/8155] Replayed RequestProject.Deligne.CanonicalPairing
+⚠ [8124/8155] Replayed RequestProject.Deligne.WeierstrassTrace
+⚠ [8125/8155] Replayed RequestProject.Deligne.WeierstrassVar2
+⚠ [8139/8155] Replayed RequestProject.Deligne.DivisorCanonModels
+✔ [8151/8155] Built RequestProject.Deligne.OmegaPrincipalChart (14s)
+✔ [8152/8155] Built RequestProject.Deligne.OmegaPrincipalLoc (9.8s)
+✔ [8153/8155] Built RequestProject.Deligne.OmegaPrincipal (9.8s)
+✔ [8154/8155] Built RequestProject.Deligne.OmegaPrincipalInst (15s)
+✔ [8155/8155] Built RequestProject.Deligne.DRRCurve (11s)
+Build completed successfully (8155 jobs).
+exit_code: 0
+
+## command 2: lake env lean Verification/DeligneI1Audit.lean
+'ArithCoh.Deligne.RR.P1C.OP.trD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.RR.P1C.OP.trD_expand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.RR.P1C.OP.trDEv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.RR.P1C.OP.trDualMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.RR.P1C.OP.cdual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.RR.P1C.OP.principal_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.RR.P1C.OP.frame01' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.RR.P1C.OP.theta_mul_of' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.RR.P1C.OP.loc0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.RR.P1C.OP.loc0_rho0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.RR.P1C.OP.loc0_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.RR.P1C.OP.dco' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.RR.P1C.OP.dco_rho0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.RR.P1C.OP.dco_bijective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.RR.P1C.OP.dco_g' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.RR.P1C.OP.dco_w_rho1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.RR.P1C.PrincipalTraceDual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.RR.P1C.PrincipalTraceDual.bij0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.RR.P1C.PrincipalTraceDual.bij1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.RR.P1C.OmegaData.ofPrincipal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.RR.P1C.OmegaData.ofPrincipal_w' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.RR.P1C.OmegaData.ext_of' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.Mgc.MonoData.prin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.Mgc.MonoData.loc0_ell0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.Mgc.MonoData.ofPrincipal_prin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.RR.P1C.selfPrin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.RR.P1C.ofPrincipal_selfPrin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.Mgc.wPrin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.Mgc.ofPrincipal_wPrin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.Mgc.hypPrin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.Mgc.ofPrincipal_hypPrin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.drr_curve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.drr_curve_rk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.drr_curve_ii' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.drr_curve_i' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.drr_curve_theta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.drr_curve_P1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.drr_curve_hyp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.drr_curve_weierstrass' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit_code: 0
+
+## source scan: grep -nwE sorry|admit|axiom|unsafe|implemented_by|native_decide (lines containing #print axioms removed)
+(no matches)

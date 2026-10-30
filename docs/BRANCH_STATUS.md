@@ -38,6 +38,18 @@ New modules `Deligne/Ic2BCLines`, `Ic2BC`, `VecBundleIc2BC` (status doc, "§9 in
 Receipt `verification/universal_weierstrass/RECEIPT_2026-10-30_F4_ic2Add_basechange.txt`
 (25 reports: 21 `[propext, Classical.choice, Quot.sound]`, 4 `[propext, Quot.sound]`).
 
+## Claude worker I I1, 2026-10-30: `OmegaData` from a principal trace dual; top-level `drr_curve`
+
+New modules `Deligne/OmegaPrincipalChart`, `OmegaPrincipalLoc`, `OmegaPrincipal`,
+`OmegaPrincipalInst`, `DRRCurve`. **General:** `OmegaData.ofPrincipal` builds `OmegaData` from
+`PrincipalTraceDual C` (trace dual of `π_*𝒪_X` free of rank one on each chart, ratio `w` on the
+overlap); perfectness on the overlap is proved from chart-0 principality and freeness. MG1's
+`omega`, RR7's `selfOmega`, MG2's `wOmega`, MG6's `hypOmega` are proved equal to `ofPrincipal` of
+constructed `PrincipalTraceDual`s. **`drr_curve`** (Theorem 9.9(iii) for rank-`n` chart bundles
+on a `P1Cover`, hypotheses: principal trace dual and Mumford) with 9.9(i)/(ii), theta form, and
+instances `drr_curve_P1`, `drr_curve_weierstrass` (hypothesis-free), `drr_curve_hyp` (Mumford
+only). Receipt `verification/universal_weierstrass/RECEIPT_2026-10-30_I1_drr_curve.txt` (39
+reports). Open: base change of `drr_curve`, Mumford for `g ≥ 2`, canonicity of `μ`.
 ## Claude worker E MT7c (partial), 2026-10-30: comparison data for base change of a divisor step
 
 New module `Deligne/BCStepData` (`BC.GDivBC`). **General.** Base-changed window `fS`, models

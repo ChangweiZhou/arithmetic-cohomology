@@ -78,6 +78,47 @@ Worker E's scratch, with the statement and the start of `L1`, is
 `docs/handoff_E/stepW_bc_wip.lean.txt` (not a module). After `stepW_bc`, the remaining steps are
 1–5 of the MT7c section (`sDiv` instance via `eV = sV_S⁻¹ ∘ qBC ∘ (S ⊗ sV)` and `c₀ = prodRight`,
 `fframe`, `pairOf`, `presBiadd`/`canonBiadd`, then `p1Mumford` and the 9.9 assembly).
+### Worker I I1: `OmegaData` from a principal trace dual; the top-level theorem `drr_curve` (2026-10-30)
+
+Modules `Deligne/OmegaPrincipalChart`, `OmegaPrincipalLoc`, `OmegaPrincipal`, `OmegaPrincipalInst`,
+`DRRCurve`. Receipt `verification/universal_weierstrass/RECEIPT_2026-10-30_I1_drr_curve.txt`; audit
+`Verification/DeligneI1Audit.lean` (39 reports, all `[propext, Classical.choice, Quot.sound]`).
+
+| Declaration | Statement | Status |
+|---|---|---|
+| `OP.trD x`, `trD_expand`, `trDEv` | `Hom_{R[x]}(A, R[x])` for `A` free over `R[x]` (coordinates `e`, `e(xa) = X·e a`); `φ(a) = Σⱼ (e a)ⱼ φ(bⱼ)`; `Hom_{R[x]}(A,R[x]) ≅ R[x]^d` | **general**, proved |
+| `OP.trDualMap x η hη`, `cdual e η`, **`principal_iff`** | `a ↦ η(a·)`, `A → Hom_{R[x]}(A, R[x])`; bijective (trace dual principal with generator `η`) **iff** the dual coordinates `a ↦ (η(a bᵢ))ᵢ` are bijective | **general**, proved |
+| `OP.loc0`, `loc0_rho0`, `loc0_unique` | the `R[x^±]`-linear extension of `η₀` to `A₀₁`, unique | **general**, proved |
+| **`OP.dco_bijective`** | perfectness on the overlap from principality on chart 0 and the freeness of `A₀`: the matrix of `δ ∘ e₀₁⁻¹` is the image of an invertible matrix over `R[x]` | **general**, proved |
+| `OP.dco_g`, **`OP.dco_w_rho1`** | `(gᵀ δ z)ⱼ = Θ(z ρ₁ b¹ⱼ)`; the chart-1 lattice `δ(w ρ₁ c) = rB (dualM g′) (δ₁ c)` from the ratio | **general**, proved |
+| **`PrincipalTraceDual C`** | `η₀ ∈ Hom_{R[x]}(A₀,R[x])`, `η₁ ∈ Hom_{R[y]}(A₁,R[y])`, both generating freely (`prin0`, `prin1`: `trDualMap` bijective), `w : A₀₁ˣ` with `ratio : loc0 η₀ (w ρ₁ c) = x⁻² η₁(c)(x⁻¹)` (`η₁ dy = w η₀ dx`, D4d-1's `dy ↦ x⁻² dx`, sign dropped as in `dualM`) | definition (the hypothesis) |
+| **`OmegaData.ofPrincipal P`** | `OmegaData C` with `Θ = loc0 η₀`, `w = P.w`, `c₀ = δ₀⁻¹`, `c₁ = δ₁⁻¹` | **general**, proved |
+| `OmegaData.ext_of` | `OmegaData` is determined by `w, Θ, c₀, c₁` | **general** |
+| `MonoData.prin`, **`ofPrincipal_prin`** | monogenic covers: `η = ℓ₀, ℓ₁` (Euler; `= Tr(·/∂F)` by MG3), `w = x^{mn−2}`; **`ofPrincipal (D.prin w hw) = D.omega w hw`** (MG1's `omega` is an instance) | **general** (all monogenic covers), proved |
+| `selfPrin`, `ofPrincipal_selfPrin` | `ℙ¹_R`: `η = id`, `w = x⁻²`; `= selfOmega` (RR7) | instance, proved |
+| `Mgc.wPrin`, `ofPrincipal_wPrin`; `Mgc.hypPrin`, `ofPrincipal_hypPrin` | Weierstrass (`= wOmega`, MG2); hyperelliptic every genus (`= hypOmega`, MG6) | instances, proved |
+| **`drr_curve C P μ G G' hGG hG'G`** | Theorem 9.9(iii), see "Interface" below | **general** on `P1Cover` with principal trace dual; **hypotheses `P` and Mumford `μ`** |
+| `drr_curve_rk` | `rk E_G = n` | **general** |
+| `drr_curve_ii C P t` | 9.9(ii) (RR1's `rr2`): `λ(v)^{⊗2} ⊗ Ic²(v)^{⊗2} ≃ ⟨L_t, L_t ω⁻¹⟩`, rank-0 `v`, `λ(v)` any line; input `P` only | **general** |
+| `drr_curve_i C` | 9.9(i) (RR1's `rr1`, `det v = 𝒪`): `λ(v) ⊗ Ic²(v) ≃ R`; line algebra, no geometric input | **general** |
+| `drr_curve_theta C P hs μ` | theta form `⨂^4((λS⊗λS)⊗λ𝒪) ≃ R`, `S = L_s`, `s² = w` | **general**; hypotheses `P`, `μ` |
+| **`drr_curve_P1 R G …`**, **`drr_curve_weierstrass W G …`** | `drr_curve` with `P` and `μ` constructed (`selfPrin`/`p1Mumford`; `wPrin`/`wMumMono`), any rank | **instances, no hypotheses** |
+| **`drr_curve_hyp g f hf μ G …`** | hyperelliptic of every genus, any rank, `P = hypPrin` constructed | instance family; **Mumford `μ` the only hypothesis** |
+
+**What the principal-trace-dual hypothesis is.** On `U₀ = Spec R[x]`, `ω_X|_{U₀} = Hom_{R[x]}(A₀, R[x]) dx`;
+`prin0` says it is a free `A₀`-module of rank one on `η₀`. Likewise on `U₁`. `ratio` says the two
+generators differ by the unit `w` on the overlap, so `ω_X ≅ L_w` is chart-trivial. For a smooth
+curve the trace dual is an invertible `𝒪_X`-module (it is `π_*ω_X`), but an invertible module on
+an affine chart need not be free: the hypothesis is exactly that it is trivial on each of the two
+charts, the chart-triviality restriction RR4 already makes (coordinator's scope decision). It is
+not derived from smoothness here. The sign of `dy = −x⁻² dx` is not tracked (D4d-1's convention); replacing it
+would replace `w` by `−w`.
+
+**Not done.** `drr_curve` is not compared, as an isomorphism, with `rr12VecP1`/`wRR12Vec` (the
+types differ only through `(ofPrincipal P).w` vs `(selfOmega R).w`, which are defeq; the
+`OmegaData` equalities `ofPrincipal_selfPrin`, `ofPrincipal_wPrin` are proved). Base change of
+`drr_curve` (needs worker E/F's `canonBiadd`/`Ic²` base change), Mumford for `g ≥ 2`, canonicity
+of `μ`, and covers that are not chart-trivial remain open.
 
 ### Worker E MT7c (partial): comparison data for base change of a divisor step; the open assembly (2026-10-30)
 
@@ -227,7 +268,7 @@ where explicitly said. The authoritative obligations remain in `DELIGNE_NUMBERED
 | 9.1 | (9.1.3), (9.1.4) | (9.1.3) `ic2LineTriv` **general**; (9.1.4) `SES.ic2Add` (VB3) **general** for chart bundles (sign convention `detSESK`) |
 | 9.2–9.6 | uniqueness, first existence proof via torsion sheaves | **open** (not formalized) |
 | 9.7–9.8 | second existence proof, (9.7.2), (9.7.4)–(9.7.9), (9.8.1) | (9.7.2), (9.8.1): **general** line algebra (RR1); (9.7.9) on chart bundles via VB3; coherence (9.7.4)–(9.7.8) on actual bundles **open** |
-| 9.9 | Theorem 9.9 (i)–(iii) | (iii) **general** on `P1Cover` with `OmegaData`, **conditional on Mumford** (`rr12Omega`, `rr12Vec`); unconditional **instances**: `ℙ¹_R` (`rr12P1Line`, `rr12VecP1`; `p1Mumford` unique up to sign only over bases with `Rˣ = ±1`), Weierstrass genus 1 (`wRR12Mono`, `wRR12Vec`; `wMumford` canonical up to sign, MT4); hyperelliptic every genus **conditional on Mumford** (`hypRR12`, MG6). Mumford for `g ≥ 2`, canonicity, and 9.9 for arbitrary proper smooth curves: **open** |
+| 9.9 | Theorem 9.9 (i)–(iii) | **entry point `drr_curve`** (I1, `Deligne/DRRCurve`): (iii) **general** on `P1Cover` (connected base) for actual rank-`n` chart bundles `E_G`, with `ω`, `det E`, `Ic²`, `⟨,⟩` constructed; **hypotheses: principal trace dual (`PrincipalTraceDual`, from which `OmegaData` is now constructed, `OmegaData.ofPrincipal`) and Mumford `μ`**; (i), (ii) in RR1 forms (`drr_curve_i`, `drr_curve_ii`), theta form `drr_curve_theta`. Unconditional **instances**: `ℙ¹_R` (`drr_curve_P1`; `p1Mumford` unique up to sign only over bases with `Rˣ = ±1`), Weierstrass genus 1 (`drr_curve_weierstrass`; `wMumford` canonical up to sign, MT4); hyperelliptic every genus **conditional on Mumford** (`drr_curve_hyp`); principal trace dual **proved** for all monogenic covers (`MonoData.prin`). Mumford for `g ≥ 2`, canonicity, base change of `drr_curve`, and 9.9 for arbitrary proper smooth curves: **open** |
 | 10 | metrizing `Ic²` | **analytic (Jorgenson)** |
 | 11 | the theorem, `Φ`, (11.1.2)–(11.1.4) | **analytic (Jorgenson)**; its algebraic input (11.1.4), compatibility with Serre duality, is the open `Resp762`-type statement |
 
@@ -1495,6 +1536,25 @@ avoids treating it as mandatory. Reuse checked Faltings same-order
 trace/Jacobian/Cartier/norm donors where objects match; no final numerical RR
 or metric theorem is assumed. Numerical equalities alone do not define the
 canonical paper maps and coherences.
+
+**Recommended entry point (worker I, I1, `Deligne/DRRCurve.lean`, namespace `ArithCoh.Deligne`).**
+`drr_curve C P μ G G' hGG hG'G`, a `LinearEquiv` over `R`:
+```
+⨂[R]^12 (C.vbun G G' hGG hG'G).lam ⊗[R]
+  ⨂[R]^12 (ic2 R (C.vbun G G' hGG hG'G).lam (C.L 1).lam (C.detBun G G' hGG hG'G).lam
+    (C.vbun G G' hGG hG'G).rk)
+≃ₗ[R] ⨂[R]^(C.vbun G G' hGG hG'G).rk (C.pr P.w P.w) ⊗[R]
+  ⨂[R]^6 (C.pr (C.detUnit G G' hGG hG'G) (C.detUnit G G' hGG hG'G * P.w⁻¹))
+```
+i.e. `(det RΓ E)^{12} ⊗ Ic²(E)^{12} ≃ ⟨ω,ω⟩^{rk E} ⊗ ⟨det E, det E ⊗ ω⁻¹⟩^6`. Hypotheses:
+`[CommRing R] [Nontrivial R] [PreconnectedSpace (PrimeSpectrum R)]`; `C : P1Cover R`;
+**`P : RR.P1C.PrincipalTraceDual C`** (geometric: the trace dual of `π_*𝒪_X` is principal on both
+charts, ratio `w`; `ω := L_{P.w}`); **`μ : RR.MumfordIso R (C.L 1).lam (C.pr P.w P.w)`** (geometric:
+Mumford); `G G' : Matrix (Fin n) (Fin n) C.A01`, `G * G' = 1`, `G' * G = 1` (the bundle). It is
+`rr12Vec (OmegaData.ofPrincipal P) …`, so it inherits `rr12Omega`'s construction (Serre duality
+induced by `Res ∘ Tr`). Corollaries `drr_curve_i`, `drr_curve_ii`, `drr_curve_theta`; instances
+`drr_curve_P1`, `drr_curve_weierstrass` (no hypotheses), `drr_curve_hyp` (Mumford only). No
+base-change lemma for `drr_curve` yet.
 
 **Statement names.** These are recorded as they land. All of them are in namespace
 `ArithCoh.Deligne.RR`, and all are `LinearEquiv`s over a commutative ring `R`. Lines are
