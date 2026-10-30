@@ -288,4 +288,139 @@ theorem actualRRTraceFrameEval_tmul (w : actualHorizontalResidueH0 C E) :
     (actualHorizontalResidueDivisorPoint C E σ j) (actualRRRestrictionSupportPoint_first C E σ j)
     (actualHorizontalResidueDivisorPoint_arithmetic C E σ j).symm _
 
+section Chart
+variable (k : actualResidueFrameIndex C)
+  (V : (ArithCoh.Projective.space (𝓞 K) C.dimension).affineOpens)
+  (hV : C.embedding ⁻¹ᵁ V.1 ≤ actualResidueFrameOpen C E k)
+  (hj : V.1 ≤ C.regularImmersion.U k.1)
+  (ha : V.1 ≤ ArithCoh.Projective.standardOpen (𝓞 K) C.dimension k.2.1)
+  [Nonempty ((E.ι ≫ C.embedding) ⁻¹ᵁ V.1)]
+
+theorem actualRRTraceFrameVector_smul (a : K) (v : K ⊗[𝓞 K] actualHorizontalResidueH0 C E) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    actualHorizontalResidueH0PointGenericVector C E σ k V hV hj ha j (a • v) =
+      (algebraMap K ℂ a) • actualHorizontalResidueH0PointGenericVector C E σ k V hV hj ha j v := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  unfold actualHorizontalResidueH0PointGenericVector
+  rw [LinearMap.map_smul, Algebra.smul_def, mul_left_comm, ← smul_eq_mul (algebraMap K ℂ a),
+    LinearEquiv.map_smul]
+
+set_option maxHeartbeats 1000000 in
+/-- **(R4)** Our support evaluation of the scalar extension of EVERY native
+vector is the carrier image of its native generic point vector. -/
+theorem actualRRTraceFrameEval_native (v : K ⊗[𝓞 K] actualHorizontalResidueH0 C E) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+    actualRRRestrictionPointEvaluation C₀ E σ S j
+        (originalSupportedCanonicalPointScalarExtension C₀ E S hS σ ((1 : ℂ) ⊗ₜ[K] v)) =
+      actualRRTraceFrameCarrier C E σ j
+        (actualHorizontalResidueH0PointGenericVector C E σ k V hV hj ha j v) := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+  rw [← actualRRRestrictionPointEvaluationEquiv_apply]
+  induction v using TensorProduct.induction_on with
+  | zero =>
+      rw [TensorProduct.tmul_zero, map_zero, map_zero, Pi.zero_apply]
+      have h0 : actualHorizontalResidueH0PointGenericVector C E σ k V hV hj ha j 0 = 0 := by
+        have := actualRRTraceFrameVector_smul C E σ j k V hV hj ha 0 0
+        rwa [zero_smul, map_zero, zero_smul] at this
+      rw [h0, map_zero]
+  | add v w hv hw =>
+      have hadd : actualHorizontalResidueH0PointGenericVector C E σ k V hV hj ha j (v + w) =
+          actualHorizontalResidueH0PointGenericVector C E σ k V hV hj ha j v +
+            actualHorizontalResidueH0PointGenericVector C E σ k V hV hj ha j w := by
+        unfold actualHorizontalResidueH0PointGenericVector
+        rw [map_add, mul_add, map_add]
+      rw [TensorProduct.tmul_add, map_add, map_add, Pi.add_apply, hv, hw, hadd, map_add]
+  | tmul a y =>
+      have ha' : (a ⊗ₜ[𝓞 K] y : K ⊗[𝓞 K] actualHorizontalResidueH0 C E) =
+          a • ((1 : K) ⊗ₜ[𝓞 K] y) := by
+        rw [TensorProduct.smul_tmul', smul_eq_mul, mul_one]
+      rw [ha', TensorProduct.tmul_smul, ← algebraMap_smul ℂ a, map_smul, map_smul, Pi.smul_apply,
+        actualRRRestrictionPointEvaluationEquiv_apply, actualRRTraceFrameEval_tmul, actualRRTraceFrameVector_smul, map_smul,
+        actualRRTraceFrameNative_tmul]
+
+/-- Basis form of (R4). -/
+theorem actualRRTraceFrameEval_basis (m : Fin (actualHorizontalResidueH0DetData C E).rank) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    actualRRRestrictionPointEvaluation C₀ E σ S j
+        (originalSupportedCanonicalPointBasis C₀ E S hS σ m) =
+      actualRRTraceFrameCarrier C E σ j
+        (actualHorizontalResidueH0PointGenericVector C E σ k V hV hj ha j
+          ((actualHorizontalResidueH0DetData C E).basis m)) := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+  unfold originalSupportedCanonicalPointBasis
+  rw [Module.Basis.map_apply, Module.Basis.baseChange_apply]
+  exact actualRRTraceFrameEval_native C E σ j k V hV hj ha _
+
+variable (hSmooth : SmoothOfRelativeDimension 1 (genericFibreMap C.toProjectiveFlatRelativeCurve))
+local instance carrierTopology :
+    TopologicalSpace (ComplexRationalPoint C.toProjectiveFlatRelativeCurve σ) :=
+  complexRationalPointTopology C.toProjectiveFlatRelativeCurve σ
+variable (P : ComplexFibreFiniteFramePartition C.toProjectiveFlatRelativeCurve σ hSmooth
+    (SheafOfModules.unit C.X.ringCatSheaf))
+  (A : ComplexFibreSmoothAreaDensity C.toProjectiveFlatRelativeCurve σ hSmooth
+    (SheafOfModules.unit C.X.ringCatSheaf))
+  (hConnected : PreconnectedSpace (ComplexRationalPoint C.toProjectiveFlatRelativeCurve σ))
+  (c : ∀ j : actualHorizontalResidueSupportIndex C E σ,
+    GeometricComplexPointFibre (complexLine C.toProjectiveFlatRelativeCurve σ
+        (arithmeticSerreTarget C (immersionIdealSheaf E.ι) E.cartier))
+      (primeHorizontalOriginalPoint C.toProjectiveFlatRelativeCurve E σ j).val ≃ₗ[ℂ] ℂ)
+  (w : actualHorizontalResidueSupportIndex C E σ → ℝ) (hw : ∀ j, 0 < w j)
+  (ρ : actualHorizontalResidueSupportIndex C E σ → ℝ)
+
+include hw in
+/-- **Row factor from one norm comparison.** If at one nonzero native vector the
+datum norm of its carrier image is `exp (ρ j)` times its native residue norm, the
+datum row at `j` is the native row times a scalar of norm `OtherG j · exp (ρ j)`. -/
+theorem actualRRTraceFrameRowFactor_of_norm
+    (hnorm : ∃ v : actualHorizontalResiduePointFibre C E σ j, v ≠ 0 ∧
+      ‖c j (actualRRTraceFrameCarrier C E σ j v)‖ / w j =
+        Real.exp (ρ j) *
+          (‖actualHorizontalResiduePointFibreCoordinate C E k V hV σ j v /
+            actualHorizontalResidueOpenPointEvaluation C E σ j ((E.ι ≫ C.embedding) ⁻¹ᵁ V.1)
+              (actualHorizontalResidueJacobian C E k V hV hj ha)‖ *
+            actualHorizontalResidueOtherGreenProduct C E σ hSmooth P A hConnected j)) :
+    ActualRRTraceFrameRowFactor C E σ hSmooth P A hConnected k V hV hj ha c w ρ j := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  obtain ⟨v, hv0, hv⟩ := hnorm
+  let κ := actualHorizontalResiduePointFibreCoordinate C E k V hV σ j
+  let J := actualHorizontalResidueOpenPointEvaluation C E σ j ((E.ι ≫ C.embedding) ⁻¹ᵁ V.1)
+    (actualHorizontalResidueJacobian C E k V hV hj ha)
+  have hJ : J ≠ 0 := actualHorizontalResidueJacobian_point_ne_zero C E k V hV hj ha σ j
+  let u := κ.symm 1
+  let χ := actualRRTraceFrameCarrier C E σ j
+  have hsymm : ∀ z : ℂ, κ.symm z = z • u := by
+    intro z
+    rw [show z = z • (1 : ℂ) by rw [smul_eq_mul, mul_one], LinearEquiv.map_smul, smul_eq_mul,
+      mul_one]
+  have hw0 : (w j : ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr (hw j).ne'
+  refine ⟨J * c j (χ u) / (w j : ℂ), ?_, ?_⟩
+  · have hvu : v = κ v • u := by rw [← hsymm, LinearEquiv.symm_apply_apply]
+    have hκ : κ v ≠ 0 := by
+      intro h0; apply hv0; rw [hvu, h0, zero_smul]
+    have hcv : c j (χ v) = κ v * c j (χ u) := by
+      conv_lhs => rw [hvu]
+      rw [map_smul, map_smul, smul_eq_mul]
+    change ‖c j (χ v)‖ / w j = Real.exp (ρ j) * (‖κ v / J‖ *
+      actualHorizontalResidueOtherGreenProduct C E σ hSmooth P A hConnected j) at hv
+    rw [hcv, norm_mul] at hv
+    rw [norm_div, norm_mul, Complex.norm_real, Real.norm_eq_abs, abs_of_pos (hw j)]
+    have hκn : 0 < ‖κ v‖ := norm_pos_iff.mpr hκ
+    have hJn : 0 < ‖J‖ := norm_pos_iff.mpr hJ
+    rw [norm_div] at hv
+    field_simp at hv ⊢
+    nlinarith [hv, hκn, hJn]
+  · intro m
+    rw [actualRRTraceFrameEval_basis C E σ j k V hV hj ha m]
+    change c j (χ (κ.symm (J * _))) / (w j : ℂ) = _
+    rw [hsymm, map_smul, map_smul, smul_eq_mul]
+    field_simp
+
+end Chart
+
 end ArithCoh.Faltings.RiemannRochConstruction
