@@ -20,6 +20,14 @@ Updated 2026-10-28 for `codex/mumford-branch` (newest entry first; the 2026-10-1
 This page is the branch's current navigation and proof-boundary summary;
 dated reports remain historical evidence.
 
+## Claude worker D MG6, 2026-10-30: hyperelliptic curves of every genus
+
+New module `Deligne/MonogenicHyperelliptic`. `hyp g f hf : MonoData R` for `y² = f(x)`,
+`deg f ≤ 2g+2`, chart at infinity `y'² = reflect (2g+2) f`, `y' = x^{-(g+1)}y`; `hypOmega`
+(`ω = L_{x^{g−1}}`); `hypRR12`, `hypTheta`, `hypThetaOdd`: 9.9(iii) and the theta form for every
+genus with **only Mumford as hypothesis** (not constructed for `g ≥ 2`).
+Receipt `verification/universal_weierstrass/RECEIPT_2026-10-30_MG6_hyperelliptic.txt`
+(9 reports, standard axioms).
 ## Claude worker F F1, 2026-10-30: the `3 × 3` horseshoe; associativity of `lamAdd` on bundles
 
 New modules `Deligne/VecBundleHorseshoeData`, `VecBundleHorseshoeQIso`, `VecBundleSESData`,

@@ -16,6 +16,26 @@ is inferred from a smooth-family theorem.
 
 
 
+### Worker D MG6: hyperelliptic curves of every genus; 9.9(iii) with only Mumford (2026-10-30)
+
+Module `Deligne/MonogenicHyperelliptic`. Receipt
+`verification/universal_weierstrass/RECEIPT_2026-10-30_MG6_hyperelliptic.txt`; audit
+`Verification/DeligneMG6Audit.lean` (9 reports, `[propext, Classical.choice, Quot.sound]`).
+Any nontrivial commutative `R` (no smoothness, `2` not inverted).
+
+| Declaration | Statement | Status |
+|---|---|---|
+| `Mgc.toLaurent_reflect` | `toLaurent (reflect N f) = x^N f(x⁻¹)`, `deg f ≤ N` | **general**, proved |
+| **`Mgc.hyp g f hf : MonoData R`** | `y² = f(x)`, `deg f ≤ 2g+2`; chart at infinity `y'² = f̃(x')`, `f̃ = reflect (2g+2) f`, `y' = x^{-(g+1)} y` (`m = g+1`, `n = 1`) | **general** (all `g`, `f`), proved |
+| `MonoData.xPow`, `xPow_hw` | `xᵏ` as an overlap unit; `x^{mn−2}` is `omega`'s `w` | **general** |
+| `hypOmega g f hf` | `OmegaData` with `Θ = Tr(·/2y)` (MG4), `ω = L_{x^{g−1}}` (degree `2g−2`) | **general**, proved |
+| **`hypRR12 g f hf t r μ`**, **`hypTheta g f hf hs μ`** | Theorem 9.9(iii) and the theta form | **general**; **only hypothesis: Mumford `μ`** |
+| `hyp_theta_odd`, `hypThetaOdd h f hf μ` | `g = 2h+1`: `S = L_{x^h}` has `S² = ω`; theta form for it | **general** in `h`; hypothesis `μ` |
+
+**Mumford for `g ≥ 2` stays a hypothesis.** `MumfordIso` is constructed on this branch only for
+`g = 0` (`p1Mumford`, MT2) and `g = 1` (`wMumford`, MT1; `wMumMono`, MG2). For even `g` the
+theta characteristic is not of the form `L_{xᵏ}` and `hs` is left to the caller.
+
 ### Worker D MG5: `MonoData.cover` commutes with `P1Cover.baseChange` (2026-10-30)
 
 Modules `Deligne/MonogenicBCData`, `MonogenicBCPoly`, `MonogenicBCOverlap`, `MonogenicBC`.
@@ -1079,6 +1099,8 @@ Worker D (MG1, `Deligne/MonogenicOmega.lean`, namespace `ArithCoh.Deligne.Mgc.Mo
 - `D.theta_trace z` (MG3): `Θ(∂F₁ · z) = x^{-mn} Tr(z)`; `Mgc.trace_eq_ell` (Euler).
 - `D.theta_trace0 z` (MG4): `Θ(∂F₀ · z) = Tr(z)`; `wRes_eq_theta` (MG4): `η ↔ Θ dz`.
 - `D.bc S`, `D.bcIso0/1/01 S`, `D.bc_rho0/1` (MG5): base change of monogenic covers.
+- `hypRR12 g f hf t r μ`, `hypTheta g f hf hs μ`, `hypThetaOdd h f hf μ` (MG6): hyperelliptic
+  curves of every genus; Mumford `μ` is the only hypothesis (not constructed for `g ≥ 2`).
 
 Worker A (RR7, `Deligne/RRSelf.lean`), instance `ℙ¹_R`:
 - `rr12P1Line R t r : ⨂^12 λE ⊗ ⨂^12 ic2 ≃ ⨂^r ⟨ω,ω⟩ ⊗ ⨂^6 ⟨L_t, L_t ω⁻¹⟩`, no hypotheses.
