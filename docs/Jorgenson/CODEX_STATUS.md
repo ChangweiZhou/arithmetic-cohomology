@@ -3,6 +3,20 @@
 Updated 2026-10-29. Assignment: `CODEX_ASSIGNMENT.md`. Root Lean additions are under
 `RequestProject/Jorgenson/Degeneration/`; separately owned checked cross-branch inputs are integrated unchanged.
 
+## Latest checked shared input: actual N point core and original tensor sections
+
+Two unchanged checked owners integrated. The original N=omegaAdj(E) point core is constructed
+with weight equal to the product of the INDEPENDENT TRUE Omega/Cartier unit norms; the desired
+J value is not its defining weight. Its WHOLE-vector point norm is computed as
+abs(original Npoint coordinate(v)/J)*OTHERG. EVERY pair of genuine original tensor sections has
+Npoint coordinate exactly the product of the actual factor point coordinates, using the original
+tensor-section and point-map constructors. All 406 retained owners/1,354 artifacts unchanged;
+two upstream fresh producers/artifacts reused. Independent root importing audits PASS 3+1ordinary
+reports, all actual types, the independent-factor definition guard and exact13parameter/EVERY-section
+SAME-map guard. Intrinsic tensor norm-product/frame covariance, actual Green specialization/native
+Gram and final RR remain open; no model point core is presented as that completed identification.
+Receipt: `verification/jorgenson-faltings-factor-tensor-sections-integration-20261029/receipt.json`.
+
 ## Latest checked geometric analysis: actual global spin-coefficient Dolbeault operator
 
 The SAME constructed plumbing spin line, original grafted area and intrinsic metric now feed the
