@@ -305,7 +305,25 @@ VB4 (receipt `RECEIPT_2026-10-30_VB4_vector_bundle_rr12.txt`, audit `Verificatio
   detSESK (P.baseChange S) … (bcDet S φ' ⊗ₜ bcDet S φ'')`; `SES.Model.add_baseChange`.
   Packaging this as `SES.baseChange` of bundles (flat `E''`) is not done.
 
-Open in §9 inputs: `SES.baseChange` of bundles; iterated filtrations with associativity;
+VB5 (receipt `RECEIPT_2026-10-30_VB5_assoc_filtrations.txt`, audit `Verification/DeligneVB5Audit.lean`).
+All **general**.
+
+- `VecBundleAssoc`: `detMul_assoc_ea` (one degree, adapted sections);
+  `CxFilt3 dA dB dC dD dE dF` (fields `AB BD AD CF : CxSES …`, `i0 i1 p0 p1 c0 c1`);
+  `castCx a0 a1 c0 c1 e0 e1 : detCx D0 D1 (a0 + (c0 + e0)) (a1 + (c1 + e1)) ≃ₗ[R] detCx D0 D1 (a0 + c0 + e0) (a1 + c1 + e1)`;
+  **`detSES_assoc X … φa φc φe : detSES X.BD.h0 X.BD.h1 … (detSES X.AB.h0 X.AB.h1 … (φa ⊗ₜ φc) ⊗ₜ φe) =
+  castCx … (detSES X.AD.h0 X.AD.h1 … (φa ⊗ₜ detSES X.CF.h0 X.CF.h1 … (φc ⊗ₜ φe)))`**;
+  **`detSESK_assoc`** (same shape for `detSESK`; signs agree exactly).
+- `VecBundleFilt` (`ArithCoh.Deligne.RR.RRBunModel`): `lamList : List (RRBunModel R) → ModuleCat R`
+  (`[] ↦ R`, `L :: Ls ↦ lamList Ls ⊗ L.lam`); `Filt E Ls` (`base L : Filt L [L]`,
+  `step (SE : SES E' E L) (F : Filt E' Ls) : Filt E (L :: Ls)`); **`Filt.lam : Filt E Ls → (E.lam ≃ₗ[R] lamList Ls)`**,
+  `Filt.lam_step` (`rfl`: each step is `SES.lamAdd`); `ModelFilt3 S12 S23 S13 SF m1 n2 n3`,
+  `ModelFilt3.σ23`, `σ13`, `cx`; **`ModelFilt3.assoc_tmul : X.σ13.add (castCx….symm (X.σ23.add.symm
+  (X.σ12.add.symm (φa ⊗ₜ φc) ⊗ₜ φe))) = φa ⊗ₜ X.σF.add.symm (φc ⊗ₜ φe)`**.
+
+Open in §9 inputs: existence of `ModelFilt3` for every three-step filtration of bundles (a
+`3 × 3` horseshoe; needs the five lemma for sub-models), hence associativity of `lamAdd` on the
+given models and regrouping-independence of `Filt.lam`; `SES.baseChange` of bundles; iterated filtrations with associativity;
 `π_*` of a rank-`r` bundle on `P1Cover`. (Superseded line below kept for VB1 history.)
 
 Open after VB1: the bundle-level additivity `λ(E) ≅ λ(E') ⊗ λ(E'')` (packaging

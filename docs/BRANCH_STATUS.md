@@ -92,6 +92,19 @@ leaves only (7.5.1) for `θ = 𝒪(−1)` as a hypothesis. **Instance only.** Ag
 Mumford's canonical isomorphism (up to sign) is not proved.
 Receipt `verification/universal_weierstrass/RECEIPT_2026-10-30_MT2_p1_mumford.txt` (11 reports,
 standard axioms).
+## Claude worker B VB5, 2026-10-30: associativity (Deligne 4.3(d)) and filtrations
+
+New modules: `Deligne/VecBundleAssoc`, `VecBundleFilt` (status doc, "§9 inputs").
+- `detSES_assoc`, `detSESK_assoc`: for a filtration `A ⊂ B ⊂ D` of perfect complexes
+  (`CxFilt3`), the two isomorphisms `det A ⊗ det C ⊗ det E ≃ det D` agree (up to `castCx`).
+  The Koszul signs of `detSESK` agree exactly (`ring`). **General.**
+- `RRBunModel.Filt E Ls`, `Filt.lam : E.lam ≃ lamList Ls`: `λ(E) ≃ ⊗ λ(Lᵢ)` along a filtration,
+  the iterate of `SES.lamAdd` (`Filt.lam_step`). `ModelFilt3.assoc_tmul`: associativity of
+  (11.1.3) on a three-step filtration of models. **General.**
+- Open: the existence of a `ModelFilt3` for every three-step filtration of bundles. Without
+  it, regrouping steps in `Filt.lam` is not yet proved independent.
+Receipt `verification/universal_weierstrass/RECEIPT_2026-10-30_VB5_assoc_filtrations.txt` (11 reports).
+
 ## Claude worker B VB4, 2026-10-30: Theorem 9.9(iii) for actual rank-`n` bundles; `π_*` on `P1Cover`; base change of `lamAdd`
 
 New modules: `Deligne/VecBundleP1Mat`, `VecBundleP1`, `VecBundleRR`, `VecBundleAddBC` (status doc, "§9 inputs").

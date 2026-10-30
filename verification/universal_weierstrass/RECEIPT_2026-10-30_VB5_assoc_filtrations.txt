@@ -1,0 +1,63 @@
+# Receipt (targeted: the listed modules' oleans were deleted and rebuilt; imports are covered by earlier receipts)
+date_utc: 2026-10-30T18:16:45Z
+git_head_before_commit: 82e1dc21e3b2c9f26196f73179ab8147bf3ec4ff
+lean: Lean (version 4.28.0, x86_64-unknown-linux-gnu, commit 7e01a1bf5c70fc6167d49c345d3bf80596e9a79b, Release)
+lake: Lake version 5.0.0-src+7e01a1b (Lean version 4.28.0)
+mathlib checkout HEAD: 8f9d9cff6bd728b17a24e163c9402775d9e6a365
+
+## sha256 of checked sources
+07b5e1298f77229cd3559ae454bd92dad6445e14913aca085c92f047a60a44c2  RequestProject/Deligne/VecBundleAssoc.lean
+67ee1079b224856956c0f8c3147d039c180cffa9833d4154b70a115e74a8d821  RequestProject/Deligne/VecBundleFilt.lean
+896ef477b5d1ea35c70aeab8d22a8a56451673a7b650388e8def1c75f8488f6e  Verification/DeligneVB5Audit.lean
+
+## command 1: lake build RequestProject.Deligne.VecBundleAssoc RequestProject.Deligne.VecBundleFilt
+⚠ [2312/2467] Replayed RequestProject.Deligne.DetExact
+⚠ [2313/2467] Replayed RequestProject.Deligne.DetCompat
+⚠ [2371/2467] Replayed RequestProject.Deligne.LineInvertible
+⚠ [2373/2467] Replayed RequestProject.Deligne.TwoTermComp
+⚠ [2374/2467] Replayed RequestProject.Deligne.TwoTermModel
+⚠ [2375/2467] Replayed RequestProject.Deligne.TwoTermBaseChange
+⚠ [2768/2835] Replayed RequestProject.Deligne.HermitianCompare
+⚠ [2770/2835] Replayed RequestProject.Deligne.Norm
+⚠ [2773/2835] Replayed RequestProject.Deligne.LocSign
+⚠ [2774/2835] Replayed RequestProject.Deligne.GradedLine
+⚠ [2775/2835] Replayed RequestProject.Deligne.DetFunctor
+⚠ [2776/2835] Replayed RequestProject.Deligne.ComplexSES
+⚠ [2777/2835] Replayed RequestProject.Deligne.Lemma48
+⚠ [2791/2835] Replayed RequestProject.Deligne.CohModel
+⚠ [2794/2835] Replayed RequestProject.Deligne.UniversalModel
+⚠ [2795/2835] Replayed RequestProject.Deligne.TwoChart
+⚠ [2796/2835] Replayed RequestProject.Deligne.DualComplex
+⚠ [2797/2835] Replayed RequestProject.Deligne.TwoChartDuality
+⚠ [2833/2835] Replayed RequestProject.Deligne.NormVirtual
+⚠ [8061/8092] Replayed RequestProject.Deligne.ProjectiveLine
+⚠ [8064/8092] Replayed RequestProject.Deligne.LatticeDuality
+⚠ [8071/8092] Replayed RequestProject.Deligne.P1Duality
+⚠ [8074/8092] Replayed RequestProject.Deligne.SerreData
+⚠ [8075/8092] Replayed RequestProject.Deligne.WeierstrassTrace
+⚠ [8076/8092] Replayed RequestProject.Deligne.WeierstrassVar2
+⚠ [8077/8092] Replayed RequestProject.Deligne.P1Bundle
+⚠ [8080/8092] Replayed RequestProject.Deligne.DetPairing
+⚠ [8082/8092] Replayed RequestProject.Deligne.StepCanon
+⚠ [8085/8092] Replayed RequestProject.Deligne.DivisorCanonModels
+⚠ [8091/8092] Built RequestProject.Deligne.VecBundleAssoc (24s)
+✔ [8092/8092] Built RequestProject.Deligne.VecBundleFilt (20s)
+Build completed successfully (8092 jobs).
+exit_code: 0
+
+## command 2: lake env lean Verification/DeligneVB5Audit.lean
+'ArithCoh.Deligne.detMul_assoc_ea' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.CxFilt3' depends on axioms: [propext, Quot.sound]
+'ArithCoh.Deligne.castCx' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.detSES_assoc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.detSESK_assoc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.RR.RRBunModel.lamList' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.RR.RRBunModel.Filt.lam' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.RR.RRBunModel.Filt.lam_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.RR.RRBunModel.ModelFilt3.σ23' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.RR.RRBunModel.ModelFilt3.σ13' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.RR.RRBunModel.ModelFilt3.assoc_tmul' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit_code: 0
+
+## source scan: grep -nwE sorry|admit|axiom|unsafe|implemented_by|native_decide (lines containing #print axioms removed)
+(no matches)
