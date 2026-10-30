@@ -3,6 +3,18 @@
 Updated 2026-10-30. Assignment: `CODEX_ASSIGNMENT.md`. Root Lean additions are under
 `RequestProject/Jorgenson/Degeneration/`; separately owned checked cross-branch inputs are integrated unchanged.
 
+## Latest checked arbitrary-domain supported completion
+
+Every original free radial Laplacian graph cutoff in the central neck has a produced
+witness in the completion of the SAME supported spin comparison graph range. Both
+coordinates agree exactly after adding the actual spin potential. The proof uses
+Gaussian graph density, the actual graph derivative energy bound, the continuous
+second-order cutoff commutator and completion preimages; it assumes no approximation
+or completion endpoint. Ten fresh modules, 24 ordinary standard-only reports, full
+types and recursive prior pins pass at default limits. Global comparison composition,
+compact heat gluing and full paper endpoints remain open.
+Receipt: `verification/jorgenson-degeneration-supported-graph-completion-20261030/receipt.json`.
+
 ## Latest checked actual compact Gaussian graph
 
 Supported Gaussian modes now inhabit the SAME actual compact plumbing normalized
