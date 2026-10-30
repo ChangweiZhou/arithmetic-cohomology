@@ -51,6 +51,17 @@ Receipt `codex-deligne-negative-twist-cube-20261029` binds688exactowners/3config
 Full graded/model/embedding/base-change/iterated-divisor coherence and actual
 arbitrary-line descent remain open;this is not full intrinsic §7.4 or9.9.
 
+The next grading packet is also checked:`ArithmeticNegativeTwistCubeGrading`
+proves EVERY-prime original finite-projective TERM ranks,actual insertion
+and support degree,degree0 of P(I_E,L),and a SAME-map GrLine lift of the
+published cube.It proves one WHOLE output Koszul commutation comparison.
+Receipt `codex-deligne-negative-cube-grading-20261030`:689owners/3configs,
+15standard-only ordinary reports/all types/body guards and FULLY UNFOLDED
+EVERY-vector original-map equality.Normal indexing,no exclusions.
+This does not complete all graded coherence:first unresolved is the WHOLE
+recomputed actual model/source/iterated-insertion cube square,followed by
+embedding/base-change/arbitrary-line descent and the numbered final gates.
+
 The shortest remaining algebraic chain is:
 1. Attach the checked SAME norm map to actual native exterior/unit tensor lines, including its graded signs and naturality.
 2. Consume it in the actual pairing unit/tensor maps and coherent cube (7.4.1).

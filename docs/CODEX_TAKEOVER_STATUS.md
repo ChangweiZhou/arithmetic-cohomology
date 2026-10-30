@@ -59,7 +59,7 @@ arithmeticInsertion, retaining literal native support for L⊗N. Receipt:
 687 exact owners/all artifacts/3configs,2fresh at defaults,6ordinary
 standard-only reports/all6types/actual-map/whole-square/section guards.
 
-Freshly checked actual ORDINARY negative cube `ArithmeticNegativeTwistCube`
+Published actual ORDINARY negative cube `ArithmeticNegativeTwistCube`
 now consumes those insertion arrows and the SAME original native determinant
 norm: P(L,N(-E))≅P(L,N)⊗P(I_E,L). The EVERY-vector square fixes the original
 insertion/inverse-native-contraction normalization and tensor order,with no
@@ -68,9 +68,20 @@ correcting scalar or independent CBun/cube endpoint premise. Receipt
 688exact owners/all artifacts/3configs,1fresh at defaults,2ordinary standard-only
 reports,both exported types and actual-map/whole-vector/body guards.
 
-Next: graded/model/embedding/base-change/iterated-divisor coherence and actual
-arbitrary-line descent for this cube,then Ic²(9.7)→9.8→9.9. The single ordinary
-negative-twist step is not full intrinsic biadditivity or finalRR.
+Freshly checked `ArithmeticNegativeTwistCubeGrading` now proves the native
+finite-projective TERM degree equals rankAtStalk at EVERY arithmetic prime,
+actual insertion degree change and degree0 for P(I_E,L). It constructs the
+SAME cube in existing GrLine with every-vector underlying-map equality,plus
+one WHOLE output Koszul braid comparison (no sign for the produced degree0
+factor). Receipt `verification/codex-deligne-negative-cube-grading-20261030`:
+689exact owners/all artifacts/3configs,1fresh at defaults,15ordinary standard-only
+reports/all15types,actual source/body/prime/rank guards and FULLY UNFOLDED
+10-binder comparison. Public theorem indexing remains normal;no exclusions.
+
+Next:first unresolved attachment is the WHOLE cube square under recomputed
+actual model/source and iterated-divisor insertion,then embedding/base-change/
+arbitrary-line descent and Ic²(9.7)→9.8→9.9. The graded lift and one output
+sign comparison are not all graded cube coherence or finalRR.
 Independent Mumford12, actual derived RΓ determinant identification,
 normalized Serre comparison and SAME-map metrics remain open. Existing
 higher vanishing/full Čech comparison donors remain checked. Preserve

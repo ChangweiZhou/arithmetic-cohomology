@@ -54,6 +54,17 @@ not the full graded/model/base-change/iterated-divisor cube or arbitrary-line
 descent. These and all Ic²/9.8/9.9,Mumford12,derivedRΓ/Serre/metric gates
 remain active exactly as recorded above.
 
+The actual grading step is checked in `ArithmeticNegativeTwistCubeGrading`:
+EVERY-prime rank of original finite-projective TERMS,insertion/support degree,
+SAME-map GrLine cube lift and one WHOLE output Koszul braid comparison.
+Receipt `codex-deligne-negative-cube-grading-20261030`:689owners/3configs,
+15standard-only ordinary reports/all types/actual-map/body guards;the closed
+actual comparison Prop is FULLY UNFOLDED to10binders/EVERY original vector.
+No arbitrary-ring constant-rank claim,index exclusion or new model appears.
+Full graded/model/source/embedding/base-change/iterated-divisor coherence,
+arbitrary-line descent,and all Ic²/9.8/9.9/Mumford12/derivedRΓ/Serre/metric
+obligations above remain ACTIVE;this is not a full-paper completion claim.
+
 ## Completed required geometric glue
 
 Root Jorgenson `bd5aa1830` integrates the actual original arithmetic-surface

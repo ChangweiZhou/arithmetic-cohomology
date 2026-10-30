@@ -1,0 +1,144 @@
+'ArithCoh.Deligne.arithmeticLambdaModelDegree' depends on axioms: [propext, Classical.choice, Quot.sound]
+ArithCoh.Deligne.arithmeticLambdaModelDegree {K : Type} [Field K] [NumberField K]
+  (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K) (L : C.X.Modules)
+  (hL : ArithCoh.RelativeCanonical.LocallyRankOne L) : ℤ
+'ArithCoh.Deligne.arithmeticLambdaModelDegree_iso' depends on axioms: [propext, Classical.choice, Quot.sound]
+ArithCoh.Deligne.arithmeticLambdaModelDegree_iso {K : Type} [Field K] [NumberField K]
+  (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K) {L M : C.X.Modules}
+  (hL : ArithCoh.RelativeCanonical.LocallyRankOne L) (hM : ArithCoh.RelativeCanonical.LocallyRankOne M) (e : L ≅ M) :
+  ArithCoh.Deligne.arithmeticLambdaModelDegree C L hL = ArithCoh.Deligne.arithmeticLambdaModelDegree C M hM
+'ArithCoh.Deligne.arithmeticLambdaModelDegree_insertion' depends on axioms: [propext, Classical.choice, Quot.sound]
+ArithCoh.Deligne.arithmeticLambdaModelDegree_insertion {K : Type} [Field K] [NumberField K]
+  (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K) (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f)
+  (N : C.X.Modules) (hN : ArithCoh.RelativeCanonical.LocallyRankOne N) :
+  ArithCoh.Deligne.arithmeticLambdaModelDegree C N hN -
+      ArithCoh.Deligne.arithmeticLambdaModelDegree C (ArithCoh.DRR.Divisor.twistDown E.ι N) ⋯ =
+    ↑(ArithCoh.DRR.Divisor.curveAcyclicQuotientData C.toProjectiveFlatRelativeCurve E N hN).rank
+'ArithCoh.Deligne.arithmeticPairingModelDegree' depends on axioms: [propext, Classical.choice, Quot.sound]
+ArithCoh.Deligne.arithmeticPairingModelDegree {K : Type} [Field K] [NumberField K]
+  (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K) (L N : C.X.Modules)
+  (hL : ArithCoh.RelativeCanonical.LocallyRankOne L) (hN : ArithCoh.RelativeCanonical.LocallyRankOne N) : ℤ
+'ArithCoh.Deligne.arithmeticNegativePairingModelDegree_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+ArithCoh.Deligne.arithmeticNegativePairingModelDegree_zero {K : Type} [Field K] [NumberField K]
+  (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K) (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f)
+  (N : C.X.Modules) (hN : ArithCoh.RelativeCanonical.LocallyRankOne N) :
+  ArithCoh.Deligne.arithmeticPairingModelDegree C
+      (ArithCoh.DRR.Divisor.twistDown E.ι (SheafOfModules.unit C.X.ringCatSheaf)) N ⋯ hN =
+    0
+'ArithCoh.Deligne.arithmeticNegativeTwistCube_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+ArithCoh.Deligne.arithmeticNegativeTwistCube_degree {K : Type} [Field K] [NumberField K]
+  (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K) (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f)
+  (L N : C.X.Modules) (hL : ArithCoh.RelativeCanonical.LocallyRankOne L)
+  (hN : ArithCoh.RelativeCanonical.LocallyRankOne N) :
+  ArithCoh.Deligne.arithmeticPairingModelDegree C L (ArithCoh.DRR.Divisor.twistDown E.ι N) hL ⋯ =
+    ArithCoh.Deligne.arithmeticPairingModelDegree C L N hL hN +
+      ArithCoh.Deligne.arithmeticPairingModelDegree C
+        (ArithCoh.DRR.Divisor.twistDown E.ι (SheafOfModules.unit C.X.ringCatSheaf)) L ⋯ hL
+'ArithCoh.Deligne.arithmeticLambdaModelDegree_stalk' depends on axioms: [propext, Classical.choice, Quot.sound]
+ArithCoh.Deligne.arithmeticLambdaModelDegree_stalk {K : Type} [Field K] [NumberField K]
+  (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K) (L : C.X.Modules)
+  (hL : ArithCoh.RelativeCanonical.LocallyRankOne L) (p : PrimeSpectrum (NumberField.RingOfIntegers K)) :
+  ArithCoh.Deligne.arithmeticLambdaModelDegree C L hL =
+    ↑(Module.rankAtStalk (ArithCoh.SerreLambda.commonCechFiniteModel C.toProjectiveFlatRelativeCurve L hL).P0 p) -
+      ↑(Module.rankAtStalk (ArithCoh.SerreLambda.commonCechFiniteModel C.toProjectiveFlatRelativeCurve L hL).P1 p)
+'ArithCoh.Deligne.arithmeticModelGradedLambda' depends on axioms: [propext, Classical.choice, Quot.sound]
+ArithCoh.Deligne.arithmeticModelGradedLambda {K : Type} [Field K] [NumberField K]
+  (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K) (L : C.X.Modules)
+  (hL : ArithCoh.RelativeCanonical.LocallyRankOne L) : ArithCoh.Deligne.GrLine (NumberField.RingOfIntegers K)
+'ArithCoh.Deligne.arithmeticModelGradedPairing' depends on axioms: [propext, Classical.choice, Quot.sound]
+ArithCoh.Deligne.arithmeticModelGradedPairing {K : Type} [Field K] [NumberField K]
+  (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K) (L N : C.X.Modules)
+  (hL : ArithCoh.RelativeCanonical.LocallyRankOne L) (hN : ArithCoh.RelativeCanonical.LocallyRankOne N) :
+  ArithCoh.Deligne.GrLine (NumberField.RingOfIntegers K)
+'ArithCoh.Deligne.arithmeticModelGradedPairing_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+ArithCoh.Deligne.arithmeticModelGradedPairing_degree {K : Type} [Field K] [NumberField K]
+  (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K) (L N : C.X.Modules)
+  (hL : ArithCoh.RelativeCanonical.LocallyRankOne L) (hN : ArithCoh.RelativeCanonical.LocallyRankOne N) :
+  (ArithCoh.Deligne.arithmeticModelGradedPairing C L N hL hN).deg =
+    LocallyConstant.const (PrimeSpectrum (NumberField.RingOfIntegers K))
+      (ArithCoh.Deligne.arithmeticPairingModelDegree C L N hL hN)
+'ArithCoh.Deligne.arithmeticModelGradedNegativeTwistCube' depends on axioms: [propext, Classical.choice, Quot.sound]
+ArithCoh.Deligne.arithmeticModelGradedNegativeTwistCube {K : Type} [Field K] [NumberField K]
+  (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K) (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f)
+  (L N : C.X.Modules) (hL : ArithCoh.RelativeCanonical.LocallyRankOne L)
+  (hN : ArithCoh.RelativeCanonical.LocallyRankOne N) :
+  ArithCoh.Deligne.arithmeticModelGradedPairing C L (ArithCoh.DRR.Divisor.twistDown E.ι N) hL ⋯ ≅
+    CategoryTheory.MonoidalCategoryStruct.tensorObj (ArithCoh.Deligne.arithmeticModelGradedPairing C L N hL hN)
+      (ArithCoh.Deligne.arithmeticModelGradedPairing C
+        (ArithCoh.DRR.Divisor.twistDown E.ι (SheafOfModules.unit C.X.ringCatSheaf)) L ⋯ hL)
+'ArithCoh.Deligne.arithmeticModelGradedNegativeTwistCubeUnderlying' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ArithCoh.Deligne.arithmeticModelGradedNegativeTwistCubeUnderlying {K : Type} [Field K] [NumberField K]
+  (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K) (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f)
+  (L N : C.X.Modules) (hL : ArithCoh.RelativeCanonical.LocallyRankOne L)
+  (hN : ArithCoh.RelativeCanonical.LocallyRankOne N) : Prop
+'ArithCoh.Deligne.arithmeticModelGradedNegativeTwistCube_underlying' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ArithCoh.Deligne.arithmeticModelGradedNegativeTwistCube_underlying {K : Type} [Field K] [NumberField K]
+  (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K) (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f)
+  (L N : C.X.Modules) (hL : ArithCoh.RelativeCanonical.LocallyRankOne L)
+  (hN : ArithCoh.RelativeCanonical.LocallyRankOne N) :
+  ArithCoh.Deligne.arithmeticModelGradedNegativeTwistCubeUnderlying C E L N hL hN
+'ArithCoh.Deligne.arithmeticNegativeModelGradedPairing_degree_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ArithCoh.Deligne.arithmeticNegativeModelGradedPairing_degree_zero {K : Type} [Field K] [NumberField K]
+  (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K) (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f)
+  (L : C.X.Modules) (hL : ArithCoh.RelativeCanonical.LocallyRankOne L) :
+  (ArithCoh.Deligne.arithmeticModelGradedPairing C
+        (ArithCoh.DRR.Divisor.twistDown E.ι (SheafOfModules.unit C.X.ringCatSheaf)) L ⋯ hL).deg =
+    0
+'ArithCoh.Deligne.arithmeticNegativeTwistCube_output_braid' depends on axioms: [propext, Classical.choice, Quot.sound]
+ArithCoh.Deligne.arithmeticNegativeTwistCube_output_braid {K : Type} [Field K] [NumberField K]
+  (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K) (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f)
+  (L N : C.X.Modules) (hL : ArithCoh.RelativeCanonical.LocallyRankOne L)
+  (hN : ArithCoh.RelativeCanonical.LocallyRankOne N) :
+  (ArithCoh.Deligne.arithmeticModelGradedPairing C
+          (ArithCoh.DRR.Divisor.twistDown E.ι (SheafOfModules.unit C.X.ringCatSheaf)) L ⋯ hL).braidIso
+      (ArithCoh.Deligne.arithmeticModelGradedPairing C L N hL hN) =
+    (TensorProduct.comm (NumberField.RingOfIntegers K)
+        ↑(ArithCoh.Deligne.arithmeticModelGradedPairing C
+              (ArithCoh.DRR.Divisor.twistDown E.ι (SheafOfModules.unit C.X.ringCatSheaf)) L ⋯ hL).L
+        ↑(ArithCoh.Deligne.arithmeticModelGradedPairing C L N hL hN).L).toModuleIso
+FULLY UNFOLDED EVERY ORIGINAL VECTOR COMPARISON:
+(ModuleCat.Hom.hom (ArithCoh.Deligne.arithmeticModelGradedNegativeTwistCube C E L N hL hN).hom.iso.hom) x =
+  (ArithCoh.Deligne.arithmeticNegativeTwistCube C E L N hL hN) x
+EVERY ORIGINAL PRIME/FINITE-TERM DEGREE:
+∀ {K : Type} [inst : Field K] [inst_1 : NumberField K] (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K)
+  (L : C.X.Modules) (hL : ArithCoh.RelativeCanonical.LocallyRankOne L)
+  (p : PrimeSpectrum (NumberField.RingOfIntegers K)),
+  ArithCoh.Deligne.arithmeticLambdaModelDegree C L hL =
+    ↑(Module.rankAtStalk (ArithCoh.SerreLambda.commonCechFiniteModel C.toProjectiveFlatRelativeCurve L hL).P0 p) -
+      ↑(Module.rankAtStalk (ArithCoh.SerreLambda.commonCechFiniteModel C.toProjectiveFlatRelativeCurve L hL).P1 p)
+ACTUAL DEGREE-COMPATIBLE GRADED CUBE:
+{K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K) →
+        (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f) →
+          (L N : C.X.Modules) →
+            (hL : ArithCoh.RelativeCanonical.LocallyRankOne L) →
+              (hN : ArithCoh.RelativeCanonical.LocallyRankOne N) →
+                ArithCoh.Deligne.arithmeticModelGradedPairing C L (ArithCoh.DRR.Divisor.twistDown E.ι N) hL ⋯ ≅
+                  CategoryTheory.MonoidalCategoryStruct.tensorObj
+                    (ArithCoh.Deligne.arithmeticModelGradedPairing C L N hL hN)
+                    (ArithCoh.Deligne.arithmeticModelGradedPairing C
+                      (ArithCoh.DRR.Divisor.twistDown E.ι (SheafOfModules.unit C.X.ringCatSheaf)) L ⋯ hL)
+WHOLE SAME ORIGINAL UNDERLYING LINEAR MAP:
+∀ {K : Type} [inst : Field K] [inst_1 : NumberField K] (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K)
+  (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f) (L N : C.X.Modules)
+  (hL : ArithCoh.RelativeCanonical.LocallyRankOne L) (hN : ArithCoh.RelativeCanonical.LocallyRankOne N),
+  ArithCoh.Deligne.arithmeticModelGradedNegativeTwistCubeUnderlying C E L N hL hN
+ACTUAL WHOLE OUTPUT KOSZUL COMPARISON:
+∀ {K : Type} [inst : Field K] [inst_1 : NumberField K] (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K)
+  (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f) (L N : C.X.Modules)
+  (hL : ArithCoh.RelativeCanonical.LocallyRankOne L) (hN : ArithCoh.RelativeCanonical.LocallyRankOne N),
+  (ArithCoh.Deligne.arithmeticModelGradedPairing C
+          (ArithCoh.DRR.Divisor.twistDown E.ι (SheafOfModules.unit C.X.ringCatSheaf)) L ⋯ hL).braidIso
+      (ArithCoh.Deligne.arithmeticModelGradedPairing C L N hL hN) =
+    (TensorProduct.comm (NumberField.RingOfIntegers K)
+        ↑(ArithCoh.Deligne.arithmeticModelGradedPairing C
+              (ArithCoh.DRR.Divisor.twistDown E.ι (SheafOfModules.unit C.X.ringCatSheaf)) L ⋯ hL).L
+        ↑(ArithCoh.Deligne.arithmeticModelGradedPairing C L N hL hN).L).toModuleIso
