@@ -1,0 +1,21 @@
+import RequestProject.Jorgenson.Degeneration.PlumbingSpinCentralGaussian
+import RequestProject.Jorgenson.Degeneration.PlumbingGraftedMetric
+import RequestProject.Jorgenson.Degeneration.PlumbingSpinNeckModes
+
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinCentralGaussianGraph
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinCentralGaussian_input_norm_sq
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinCentralGaussian_mem_originalDomain
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinCentralGaussian_output_norm_sq
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedMetric_exterior_weight
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedMetric_neck_weight
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedCoreLength_exact
+
+#check @ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinCentralGaussianGraph
+#check @ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinCentralGaussian_input_norm_sq
+#check @ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinCentralGaussian_mem_originalDomain
+#check @ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinCentralGaussian_output_norm_sq
+#check @ArithCoh.Jorgenson.Degeneration.Plumbing.graftedMetric_exterior_weight
+#check @ArithCoh.Jorgenson.Degeneration.Plumbing.graftedMetric_neck_weight
+#check @ArithCoh.Jorgenson.Degeneration.Plumbing.graftedCoreLength_exact
+#print ArithCoh.Jorgenson.Degeneration.Spin.annulusModeTest
+#print ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinNeckModeNativeCoordinate

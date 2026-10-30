@@ -3,6 +3,17 @@
 Updated 2026-10-30. Assignment: `CODEX_ASSIGNMENT.md`. Root Lean additions are under
 `RequestProject/Jorgenson/Degeneration/`; separately owned checked cross-branch inputs are integrated unchanged.
 
+## Latest checked actual compact Gaussian graph
+
+Supported Gaussian modes now inhabit the SAME actual compact plumbing normalized
+Laplacian graph. Original domain membership is produced. Input and output norms have
+exact mass normalization 2*pi; the output is compared with the original signed radial
+adjoint-factor differential on the produced cutoff test. One fresh module, seven
+ordinary standard-only reports, full declaration types and recursive prior pins pass
+at default limits. This closes the Gaussian test comparison; general spin heat cutoff
+transfer, compact gluing and full paper endpoints remain open.
+Receipt: `verification/jorgenson-degeneration-compact-gaussian-graph-20261030/receipt.json`.
+
 ## Latest checked supported cutoff transfer
 
 Actual inverse Fermi smoothness produces supported central tests for radial cutoffs.
