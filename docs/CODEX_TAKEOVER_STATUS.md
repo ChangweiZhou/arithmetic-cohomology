@@ -49,7 +49,7 @@ every-native-φ,t,o evaluation o⊗φ(t), no correcting scalar. Receipt
 6ordinary standard-only reports/all types/actual-carrier/map/order guards.
 New proofs use defaults; original donor local budgets remain unchanged.
 
-Freshly checked local balanced packet `ArithmeticBalancedNegativeTwist` now
+Published balanced packet `ArithmeticBalancedNegativeTwist` now
 constructs L⊗N(-E) ≅ (L⊗N)(-E) on ORIGINAL arithmetic C/E. The WHOLE
 coefficient-one kernel-inclusion square, every-open actual pure-section law
 and uniqueness prove its frame/cover independence. The SAME map is
@@ -59,9 +59,18 @@ arithmeticInsertion, retaining literal native support for L⊗N. Receipt:
 687 exact owners/all artifacts/3configs,2fresh at defaults,6ordinary
 standard-only reports/all6types/actual-map/whole-square/section guards.
 
-Next: consume these actual insertion arrows in the normalized negative cube
-(7.4.1), prove graded/model/base-change coherence, then Ic²(9.7)→9.8→9.9.
-The balanced sheaf map alone is not the full intrinsic cube.
+Freshly checked actual ORDINARY negative cube `ArithmeticNegativeTwistCube`
+now consumes those insertion arrows and the SAME original native determinant
+norm: P(L,N(-E))≅P(L,N)⊗P(I_E,L). The EVERY-vector square fixes the original
+insertion/inverse-native-contraction normalization and tensor order,with no
+correcting scalar or independent CBun/cube endpoint premise. Receipt
+`verification/codex-deligne-negative-twist-cube-20261029/receipt.json`:
+688exact owners/all artifacts/3configs,1fresh at defaults,2ordinary standard-only
+reports,both exported types and actual-map/whole-vector/body guards.
+
+Next: graded/model/embedding/base-change/iterated-divisor coherence and actual
+arbitrary-line descent for this cube,then Ic²(9.7)→9.8→9.9. The single ordinary
+negative-twist step is not full intrinsic biadditivity or finalRR.
 Independent Mumford12, actual derived RΓ determinant identification,
 normalized Serre comparison and SAME-map metrics remain open. Existing
 higher vanishing/full Čech comparison donors remain checked. Preserve

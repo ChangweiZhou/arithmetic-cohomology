@@ -42,6 +42,15 @@ nonacyclic insertion. Receipt `codex-deligne-balanced-negative-twist-20261029`
 binds687owners/3configs with6standard-only ordinary reports. Full graded
 cube/model/base-change coherence and the final canonical theorem remain open.
 
+The actual ORDINARY negative-twist cube is now checked in
+`ArithmeticNegativeTwistCube`: P(L,N(-E))≅P(L,N)⊗P(I_E,L),using the original
+nonacyclic/balanced insertion and SAME geometric native norm. Its every-vector
+normalization square has no correcting scalar or supplied CBun/cube endpoint.
+Receipt `codex-deligne-negative-twist-cube-20261029` binds688exactowners/3configs,
+2standard-only ordinary reports,both types and exact actual-map/body guards.
+Full graded/model/embedding/base-change/iterated-divisor coherence and actual
+arbitrary-line descent remain open;this is not full intrinsic §7.4 or9.9.
+
 The shortest remaining algebraic chain is:
 1. Attach the checked SAME norm map to actual native exterior/unit tensor lines, including its graded signs and naturality.
 2. Consume it in the actual pairing unit/tensor maps and coherent cube (7.4.1).

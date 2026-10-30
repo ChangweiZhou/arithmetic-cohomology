@@ -45,6 +45,15 @@ arithmetic lambda transport and original nonacyclic insertion. Receipt
 the next actual cube insertion slot; it does not close graded/model/base-change
 cube coherence,Ic²,9.8/9.9,independent Mumford12,derivedRΓ/Serre or metrics.
 
+The next actual ORDINARY step is also checked: `ArithmeticNegativeTwistCube`
+constructs P(L,N(-E))≅P(L,N)⊗P(I_E,L),with EVERY-vector original insertion/
+SAME-native-contraction square and fixed tensor order,no correcting scalar.
+Receipt `codex-deligne-negative-twist-cube-20261029`:688owners/3configs,
+2standard-only ordinary reports,both types/actual-native-map guards. It is
+not the full graded/model/base-change/iterated-divisor cube or arbitrary-line
+descent. These and all Ic²/9.8/9.9,Mumford12,derivedRΓ/Serre/metric gates
+remain active exactly as recorded above.
+
 ## Completed required geometric glue
 
 Root Jorgenson `bd5aa1830` integrates the actual original arithmetic-surface

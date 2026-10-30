@@ -1,0 +1,152 @@
+'ArithCoh.Deligne.arithmeticNegativeTwistCube' depends on axioms: [propext, Classical.choice, Quot.sound]
+ArithCoh.Deligne.arithmeticNegativeTwistCube {K : Type} [Field K] [NumberField K]
+  (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K) (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f)
+  (L N : C.X.Modules) (hL : ArithCoh.RelativeCanonical.LocallyRankOne L)
+  (hN : ArithCoh.RelativeCanonical.LocallyRankOne N) :
+  ArithCoh.DRR.PairingMaps.CrossEffectLine (NumberField.RingOfIntegers K)
+      (ArithCoh.SerreLambda.arithmeticLambdaLine C
+        (ArithCoh.RelativeCanonical.sheafTensor L (ArithCoh.DRR.Divisor.twistDown E.ι N)) ⋯)
+      (ArithCoh.SerreLambda.arithmeticLambdaLine C (ArithCoh.DRR.Divisor.twistDown E.ι N) ⋯)
+      (ArithCoh.SerreLambda.arithmeticLambdaLine C L hL)
+      (ArithCoh.SerreLambda.arithmeticLambdaLine C (SheafOfModules.unit C.X.ringCatSheaf)
+        ⋯) ≃ₗ[NumberField.RingOfIntegers K]
+    TensorProduct (NumberField.RingOfIntegers K)
+      (ArithCoh.DRR.PairingMaps.CrossEffectLine (NumberField.RingOfIntegers K)
+        (ArithCoh.SerreLambda.arithmeticLambdaLine C (ArithCoh.RelativeCanonical.sheafTensor L N) ⋯)
+        (ArithCoh.SerreLambda.arithmeticLambdaLine C N hN) (ArithCoh.SerreLambda.arithmeticLambdaLine C L hL)
+        (ArithCoh.SerreLambda.arithmeticLambdaLine C (SheafOfModules.unit C.X.ringCatSheaf) ⋯))
+      (ArithCoh.Deligne.arithmeticPairingLine C
+        (ArithCoh.DRR.Divisor.twistDown E.ι (SheafOfModules.unit C.X.ringCatSheaf)) L ⋯ hL)
+'ArithCoh.Deligne.arithmeticNegativeTwistCube_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+ArithCoh.Deligne.arithmeticNegativeTwistCube_square {K : Type} [Field K] [NumberField K]
+  (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K) (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f)
+  (L N : C.X.Modules) (hL : ArithCoh.RelativeCanonical.LocallyRankOne L)
+  (hN : ArithCoh.RelativeCanonical.LocallyRankOne N)
+  (x :
+    ArithCoh.DRR.PairingMaps.CrossEffectLine (NumberField.RingOfIntegers K)
+      (ArithCoh.SerreLambda.arithmeticLambdaLine C
+        (ArithCoh.RelativeCanonical.sheafTensor L (ArithCoh.DRR.Divisor.twistDown E.ι N)) ⋯)
+      (ArithCoh.SerreLambda.arithmeticLambdaLine C (ArithCoh.DRR.Divisor.twistDown E.ι N) ⋯)
+      (ArithCoh.SerreLambda.arithmeticLambdaLine C L hL)
+      (ArithCoh.SerreLambda.arithmeticLambdaLine C (SheafOfModules.unit C.X.ringCatSheaf) ⋯)) :
+  (TensorProduct.congr (ArithCoh.Deligne.actualNegativeCubeInsertion✝ C E L N hL hN)
+        (LinearEquiv.refl (NumberField.RingOfIntegers K)
+          (ArithCoh.Deligne.arithmeticPairingLine C
+            (ArithCoh.DRR.Divisor.twistDown E.ι (SheafOfModules.unit C.X.ringCatSheaf)) L ⋯ hL)))
+      ((ArithCoh.Deligne.cubeNegative✝ (ArithCoh.Deligne.actualNegativeCubeInsertion✝¹ C E L N hL hN)
+          (ArithCoh.Deligne.actualNegativeCubeContraction✝ C E L N hL hN))
+        x) =
+    (TensorProduct.assoc (NumberField.RingOfIntegers K)
+          (ArithCoh.DRR.PairingMaps.CrossEffectLine (NumberField.RingOfIntegers K)
+            (ArithCoh.SerreLambda.arithmeticLambdaLine C
+              (ArithCoh.RelativeCanonical.sheafTensor L (ArithCoh.DRR.Divisor.twistDown E.ι N)) ⋯)
+            (ArithCoh.SerreLambda.arithmeticLambdaLine C (ArithCoh.DRR.Divisor.twistDown E.ι N) ⋯)
+            (ArithCoh.SerreLambda.arithmeticLambdaLine C L hL)
+            (ArithCoh.SerreLambda.arithmeticLambdaLine C (SheafOfModules.unit C.X.ringCatSheaf) ⋯))
+          (↥↑(ArithCoh.DRR.Divisor.curveAcyclicQuotientData C.toProjectiveFlatRelativeCurve E N
+                    hN).lattice →ₗ[NumberField.RingOfIntegers K]
+            ↥↑(ArithCoh.DRR.Divisor.curveAcyclicQuotientData C.toProjectiveFlatRelativeCurve E
+                    (ArithCoh.RelativeCanonical.sheafTensor L N) ⋯).lattice)
+          (ArithCoh.Deligne.arithmeticPairingLine C
+            (ArithCoh.DRR.Divisor.twistDown E.ι (SheafOfModules.unit C.X.ringCatSheaf)) L ⋯ hL)).symm
+      (x ⊗ₜ[NumberField.RingOfIntegers K] (ArithCoh.Deligne.actualNegativeCubeContraction✝¹ C E L N hL hN).symm 1)
+ACTUAL ORIGINAL ORDINARY NEGATIVE-TWIST CUBE:
+{K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K) →
+        (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f) →
+          (L N : C.X.Modules) →
+            (hL : ArithCoh.RelativeCanonical.LocallyRankOne L) →
+              (hN : ArithCoh.RelativeCanonical.LocallyRankOne N) →
+                ArithCoh.DRR.PairingMaps.CrossEffectLine (NumberField.RingOfIntegers K)
+                    (ArithCoh.SerreLambda.arithmeticLambdaLine C
+                      (ArithCoh.RelativeCanonical.sheafTensor L (ArithCoh.DRR.Divisor.twistDown E.ι N)) ⋯)
+                    (ArithCoh.SerreLambda.arithmeticLambdaLine C (ArithCoh.DRR.Divisor.twistDown E.ι N) ⋯)
+                    (ArithCoh.SerreLambda.arithmeticLambdaLine C L hL)
+                    (ArithCoh.SerreLambda.arithmeticLambdaLine C (SheafOfModules.unit C.X.ringCatSheaf)
+                      ⋯) ≃ₗ[NumberField.RingOfIntegers K]
+                  TensorProduct (NumberField.RingOfIntegers K)
+                    (ArithCoh.DRR.PairingMaps.CrossEffectLine (NumberField.RingOfIntegers K)
+                      (ArithCoh.SerreLambda.arithmeticLambdaLine C (ArithCoh.RelativeCanonical.sheafTensor L N) ⋯)
+                      (ArithCoh.SerreLambda.arithmeticLambdaLine C N hN)
+                      (ArithCoh.SerreLambda.arithmeticLambdaLine C L hL)
+                      (ArithCoh.SerreLambda.arithmeticLambdaLine C (SheafOfModules.unit C.X.ringCatSheaf) ⋯))
+                    (ArithCoh.Deligne.arithmeticPairingLine C
+                      (ArithCoh.DRR.Divisor.twistDown E.ι (SheafOfModules.unit C.X.ringCatSheaf)) L ⋯ hL)
+WHOLE ORIGINAL INSERTION / SAME NATIVE CONTRACTION SQUARE:
+∀ {K : Type} [inst : Field K] [inst_1 : NumberField K] (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K)
+  (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f) (L N : C.X.Modules)
+  (hL : ArithCoh.RelativeCanonical.LocallyRankOne L) (hN : ArithCoh.RelativeCanonical.LocallyRankOne N)
+  (x :
+    ArithCoh.DRR.PairingMaps.CrossEffectLine (NumberField.RingOfIntegers K)
+      (ArithCoh.SerreLambda.arithmeticLambdaLine C
+        (ArithCoh.RelativeCanonical.sheafTensor L (ArithCoh.DRR.Divisor.twistDown E.ι N)) ⋯)
+      (ArithCoh.SerreLambda.arithmeticLambdaLine C (ArithCoh.DRR.Divisor.twistDown E.ι N) ⋯)
+      (ArithCoh.SerreLambda.arithmeticLambdaLine C L hL)
+      (ArithCoh.SerreLambda.arithmeticLambdaLine C (SheafOfModules.unit C.X.ringCatSheaf) ⋯)),
+  (TensorProduct.congr (ArithCoh.Deligne.actualNegativeCubeInsertion✝ C E L N hL hN)
+        (LinearEquiv.refl (NumberField.RingOfIntegers K)
+          (ArithCoh.Deligne.arithmeticPairingLine C
+            (ArithCoh.DRR.Divisor.twistDown E.ι (SheafOfModules.unit C.X.ringCatSheaf)) L ⋯ hL)))
+      ((ArithCoh.Deligne.cubeNegative✝ (ArithCoh.Deligne.actualNegativeCubeInsertion✝¹ C E L N hL hN)
+          (ArithCoh.Deligne.actualNegativeCubeContraction✝ C E L N hL hN))
+        x) =
+    (TensorProduct.assoc (NumberField.RingOfIntegers K)
+          (ArithCoh.DRR.PairingMaps.CrossEffectLine (NumberField.RingOfIntegers K)
+            (ArithCoh.SerreLambda.arithmeticLambdaLine C
+              (ArithCoh.RelativeCanonical.sheafTensor L (ArithCoh.DRR.Divisor.twistDown E.ι N)) ⋯)
+            (ArithCoh.SerreLambda.arithmeticLambdaLine C (ArithCoh.DRR.Divisor.twistDown E.ι N) ⋯)
+            (ArithCoh.SerreLambda.arithmeticLambdaLine C L hL)
+            (ArithCoh.SerreLambda.arithmeticLambdaLine C (SheafOfModules.unit C.X.ringCatSheaf) ⋯))
+          (↥↑(ArithCoh.DRR.Divisor.curveAcyclicQuotientData C.toProjectiveFlatRelativeCurve E N
+                    hN).lattice →ₗ[NumberField.RingOfIntegers K]
+            ↥↑(ArithCoh.DRR.Divisor.curveAcyclicQuotientData C.toProjectiveFlatRelativeCurve E
+                    (ArithCoh.RelativeCanonical.sheafTensor L N) ⋯).lattice)
+          (ArithCoh.Deligne.arithmeticPairingLine C
+            (ArithCoh.DRR.Divisor.twistDown E.ι (SheafOfModules.unit C.X.ringCatSheaf)) L ⋯ hL)).symm
+      (x ⊗ₜ[NumberField.RingOfIntegers K] (ArithCoh.Deligne.actualNegativeCubeContraction✝¹ C E L N hL hN).symm 1)
+ACTUAL NONACYCLIC INSERTION SLOT:
+{K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K) →
+        (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f) →
+          (L N : C.X.Modules) →
+            (hL : ArithCoh.RelativeCanonical.LocallyRankOne L) →
+              (hN : ArithCoh.RelativeCanonical.LocallyRankOne N) →
+                ArithCoh.DRR.PairingMaps.CrossEffectLine (NumberField.RingOfIntegers K)
+                    (ArithCoh.SerreLambda.arithmeticLambdaLine C (ArithCoh.RelativeCanonical.sheafTensor L N) ⋯)
+                    (ArithCoh.SerreLambda.arithmeticLambdaLine C N hN)
+                    (ArithCoh.SerreLambda.arithmeticLambdaLine C L hL)
+                    (ArithCoh.SerreLambda.arithmeticLambdaLine C (SheafOfModules.unit C.X.ringCatSheaf)
+                      ⋯) ≃ₗ[NumberField.RingOfIntegers K]
+                  TensorProduct (NumberField.RingOfIntegers K)
+                    (ArithCoh.DRR.PairingMaps.CrossEffectLine (NumberField.RingOfIntegers K)
+                      (ArithCoh.SerreLambda.arithmeticLambdaLine C
+                        (ArithCoh.RelativeCanonical.sheafTensor L (ArithCoh.DRR.Divisor.twistDown E.ι N)) ⋯)
+                      (ArithCoh.SerreLambda.arithmeticLambdaLine C (ArithCoh.DRR.Divisor.twistDown E.ι N) ⋯)
+                      (ArithCoh.SerreLambda.arithmeticLambdaLine C L hL)
+                      (ArithCoh.SerreLambda.arithmeticLambdaLine C (SheafOfModules.unit C.X.ringCatSheaf) ⋯))
+                    (↥↑(ArithCoh.DRR.Divisor.curveAcyclicQuotientData C.toProjectiveFlatRelativeCurve E N
+                              hN).lattice →ₗ[NumberField.RingOfIntegers K]
+                      ↥↑(ArithCoh.DRR.Divisor.curveAcyclicQuotientData C.toProjectiveFlatRelativeCurve E
+                              (ArithCoh.RelativeCanonical.sheafTensor L N) ⋯).lattice)
+ACTUAL NATIVE NORM CONTRACTION SLOT:
+{K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K) →
+        (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f) →
+          (L N : C.X.Modules) →
+            (hL : ArithCoh.RelativeCanonical.LocallyRankOne L) →
+              (hN : ArithCoh.RelativeCanonical.LocallyRankOne N) →
+                TensorProduct (NumberField.RingOfIntegers K)
+                    (↥↑(ArithCoh.DRR.Divisor.curveAcyclicQuotientData C.toProjectiveFlatRelativeCurve E N
+                              hN).lattice →ₗ[NumberField.RingOfIntegers K]
+                      ↥↑(ArithCoh.DRR.Divisor.curveAcyclicQuotientData C.toProjectiveFlatRelativeCurve E
+                              (ArithCoh.RelativeCanonical.sheafTensor L N) ⋯).lattice)
+                    (ArithCoh.Deligne.arithmeticPairingLine C
+                      (ArithCoh.DRR.Divisor.twistDown E.ι (SheafOfModules.unit C.X.ringCatSheaf)) L ⋯
+                      hL) ≃ₗ[NumberField.RingOfIntegers K]
+                  NumberField.RingOfIntegers K
