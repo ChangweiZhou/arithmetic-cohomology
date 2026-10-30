@@ -44,6 +44,37 @@ that conflict with them.
    exactly 4. `paperJ` carries the explicit `4 •`. The numeric tests J(flat torus) =
    `jorgensonGenusOneA` and J(P¹) = Def 1.3 come before any D4 work.
 
+### Cross-branch interfaces (agreed 2026-10-30, after the external audit)
+
+These were agreed with both other sessions after the external audit.
+
+- **Determinant line and canonical maps.**
+  - Producer: the Deligne–Mumford session (`codex/mumford-branch`).
+  - After its drr merge lands, it will publish the Mumford interface in Faltings' form on
+    `LCIProjectiveFlatRelativeCurve`, with fixed O(Δ)/δ_p signs, plus the relative-duality Prop for
+    omegaAdj.
+  - Our M0 Mumford/RR hypotheses must import that interface rather than restate it.
+  - The DRR field a_g = (1−g)a₀ stays open, documented as "Jorgenson Thm 3.13 (pending)", for our
+    Thm 3.13 to discharge.
+- **Dualizing line and pairing metrics.**
+  - Producer: the Faltings/FRR session (`claude/gifted-allen-66nogn`), via `ArakelovOmegaMetric`
+    and `OmegaAdmissible` (`rr/FaltingsIfaceOmegaMetric.lean`) and `ArakelovPairingSpec`
+    (`rr/FaltingsIfacePairing.lean`).
+  - μ_Ar on X_σ is their milestone M3 (`Archimedean/ComplexFibreArakelovAreaDensity.lean`, as a
+    `ComplexFibreSmoothAreaDensity`), not yet started.
+  - Our Track C consumers code against these names.
+- **Quillen normalization and the universal defect.**
+  - Producer: this branch. The convention is ‖·‖_{L²}·det′^{−1/2} on det H⁰ ⊗ (det H¹)⁻¹, and the
+    conversion to det′^{+1/2} is `deligneTorsionNorm_eq_spectralNorm_mul`.
+- **Normalization acceptance test (audit §5.4).**
+  - One neutral, non-module test file owned by the Deligne session.
+  - Each branch contributes a proved conversion lemma from its own convention:
+    - ours: det′^{−1/2} and the factor 4;
+    - Deligne's: algebraic Res without 2πi, and `detSESK` Koszul signs;
+    - Faltings': (i/2)∫ω∧η̄ versus 1/2π, deg Ô_K = 0, and ½ log|d_K|.
+  - No constant may absorb a mismatch.
+- `codex/faltings-branch` is frozen. The Faltings/FRR session is the single Faltings owner.
+
 **Read `ROADMAP_REVIEW.md` first.** An independent critic review (2026-10-30) confirmed 21 of 23 factual
 claims below. It found three blockers in the plan:
 
