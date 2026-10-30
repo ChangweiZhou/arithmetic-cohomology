@@ -377,14 +377,14 @@ theorem coord_chain {X Y : Scheme.{0}} (ι : Y ⟶ X) (I : X.Modules) (q : Spec 
     (hb : geometricComplexPointFibreCoordinates I (q ≫ ι) U qU hqU e
       (geometricComplexPointSection I (q ≫ ι) V hV s) = ptEval q W₁ hq₁ l₀) :
     cartierGeometricPointCoordinates q.ker UG t' ht' hG q hpG
-      ((cartierGeometricPointCoordinates q.ker WI tA htA hA q hpW).symm
-        ((((moduleSpecΓFunctor (R := CommRingCat.of ℂ)).mapIso
+      (((((moduleSpecΓFunctor (R := CommRingCat.of ℂ)).mapIso
           ((Scheme.Modules.pullbackComp q ι).app I)).toLinearEquiv.trans
-          (geometricComplexPointFibreCoordinates I (q ≫ ι) U qU hqU e))
+          (geometricComplexPointFibreCoordinates I (q ≫ ι) U qU hqU e)).trans
+        (cartierGeometricPointCoordinates q.ker WI tA htA hA q hpW).symm)
           (geometricComplexPointSection ((Scheme.Modules.pullback ι).obj I) q (ι ⁻¹ᵁ V) hx
-            (((Scheme.Modules.pullbackPushforwardAdjunction ι).unit.app I).app V s)))) =
+            (((Scheme.Modules.pullbackPushforwardAdjunction ι).unit.app I).app V s))) =
       ptEval q W₁ hq₁ (l₀ * Y.presheaf.map (homOfLE h₁).op v) := by
-  rw [LinearEquiv.trans_apply, Iso.toLinearEquiv_apply,
+  rw [LinearEquiv.trans_apply, LinearEquiv.trans_apply, Iso.toLinearEquiv_apply,
     TraceFramePointNorms.pointSection_comp ι I q V hx hV s, hb,
     cartier_ratio q.ker UG WI hWU t' ht' hG q hpG hpW tA htA hA v hv, ptEval_mul, ptEval_res]
 
@@ -442,6 +442,25 @@ local instance : IsOpenImmersion (gu) :=
 local notation "gd[" j "]" => (cfrPoint% actualRRHorizontalPointOriginalGreenData)
   (C := C₀) (hregular := hregular) (hdim := hdim) (p := p) (hp := hp)
   (σ := w.embedding) (j := j) (hSmooth := hSmooth) (P := P) (A := A) (hConnected := hConnected)
+
+/-- `AtChart` is the arithmetic point equivalence, for any regularity proof of `tA`. -/
+theorem actualRRCartierFactor_atChart_unfold :
+    letI : Algebra (𝓞 K) ℂ := (w.embedding.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : Algebra K ℂ := w.embedding.toAlgebra
+    ∀ (j : Fin (primeHorizontalOrderedPoints C₀ (E) w.embedding).length)
+      (W : (Spec (CommRingCat.of (ℂ ⊗[𝓞 K] (U.toScheme.presheaf.obj (Opposite.op ⊤))))).affineOpens)
+      (hAway : ∀ b : primeHorizontalPointIndex K (primeHorizontalGenericField C₀ (E)),
+        primeHorizontalOriginalPoint C₀ (E) w.embedding b ≠ q[j] →
+          (primeHorizontalOriginalPoint C₀ (E) w.embedding b).val default ∉ ((gu) ''ᵁ W.1))
+      (hWG : (gu) ''ᵁ W.1 ≤ (complexFibre C₀ w.embedding).basicOpen (gd[j]).1)
+      (hqW : Set.range (q[j]).val ⊆ (((gu) ''ᵁ W.1 : (Y).Opens) : Set (Y))) htA,
+      (cfrResidue% actualRRCanonicalSelectedArithmeticIdealPointEquivAtChart)
+          C hregular hdim hSmooth w P A hConnected p hp U hU e j W hAway hWG hqW =
+        (cfrFibre% actualRRHorizontalAffine_originalArithmeticPointEquiv)
+          (C := C₀) (p := p) (U := U) (e := e) (hdim := hdim) (hp := hp) (hU := hU)
+          (σ := w.embedding) (hregular := hregular) j W hAway hqW htA := by
+  intro j W hAway hWG hqW htA
+  rfl
 
 set_option maxHeartbeats 2000000 in
 /-- **(D) at an abstract original chart.** -/
@@ -539,24 +558,7 @@ theorem actualRRCartierFactor_frameRatio_atChart :
     congr 1
     rw [← ConcreteCategory.comp_apply, ← Functor.map_comp]
     rfl
-  · have hcoord : (cfrResidue% actualRRCanonicalSelectedArithmeticIdealPointEquivAtChart)
-          C hregular hdim hSmooth w P A hConnected p hp U hU e j W hAway hWG hqW
-          (geometricComplexPointSection ((Scheme.Modules.pullback ιw).obj I) (q[j]).val
-            (ιw ⁻¹ᵁ Vc) hx
-            (((Scheme.Modules.pullbackPushforwardAdjunction ιw).unit.app I).app Vc sx)) =
-        (cartierGeometricPointCoordinates (q[j]).val.ker
-          ⟨(gu) ''ᵁ W.1, W.2.image_of_isOpenImmersion (gu)⟩ _
-          (Classical.choose (Classical.choose_spec hg))
-          ((cfrFibre% actualRRHorizontalAffine_originalOrderedPoint_span)
-            (C := C₀) (p := p) (U := U) (e := e) (hdim := hdim) (hp := hp) (hU := hU)
-            (σ := w.embedding) (hregular := hregular) j W hAway) (q[j]).val hqW).symm
-          (geometricComplexPointFibreCoordinates I ((q[j]).val ≫ ιw) U (qS ≫ ψ) hp' e
-            (((moduleSpecΓFunctor (R := CommRingCat.of ℂ)).mapIso
-              ((Scheme.Modules.pullbackComp (q[j]).val ιw).app I)).hom
-              (geometricComplexPointSection ((Scheme.Modules.pullback ιw).obj I) (q[j]).val
-                (ιw ⁻¹ᵁ Vc) hx
-                (((Scheme.Modules.pullbackPushforwardAdjunction ιw).unit.app I).app Vc sx)))) := rfl
-    have hGC : (cfrPoint% actualRRHorizontalPointOriginalGreenCoordinates)
+  · have hGC : (cfrPoint% actualRRHorizontalPointOriginalGreenCoordinates)
           (C := C₀) (hregular := hregular) (hdim := hdim) (p := p) (hp := hp)
           (σ := w.embedding) (j := j) (hSmooth := hSmooth) (P := P) (A := A)
           (hConnected := hConnected) =
@@ -564,32 +566,19 @@ theorem actualRRCartierFactor_frameRatio_atChart :
           ⟨(complexFibre C₀ w.embedding).basicOpen (gd[j]).1,
             (complexFibreChosenChart C₀ w.embedding hSmooth (q[j])).isAffineOpen.basicOpen (gd[j]).1⟩
           (gd[j]).2.2.1 (gd[j]).2.2.2.1 (gd[j]).2.2.2.2.1 (q[j]).val (gd[j]).2.2.2.2.2.1 := rfl
-    have hpc := TraceFramePointNorms.pointSection_comp ιw I (q[j]).val Vc hx hV sx
-    rw [hGC]
-    refine (congrArg (cartierGeometricPointCoordinates (q[j]).val.ker
-          ⟨(complexFibre C₀ w.embedding).basicOpen (gd[j]).1,
-            (complexFibreChosenChart C₀ w.embedding hSmooth (q[j])).isAffineOpen.basicOpen (gd[j]).1⟩
-          (gd[j]).2.2.1 (gd[j]).2.2.2.1 (gd[j]).2.2.2.2.1 (q[j]).val (gd[j]).2.2.2.2.2.1)
-      hcoord).trans ?_
-    have hz := (congrArg (geometricComplexPointFibreCoordinates I ((q[j]).val ≫ ιw) U (qS ≫ ψ) hp' e)
-      hpc).trans hb
-    refine (congrArg (fun z => cartierGeometricPointCoordinates (q[j]).val.ker
-          ⟨(complexFibre C₀ w.embedding).basicOpen (gd[j]).1,
-            (complexFibreChosenChart C₀ w.embedding hSmooth (q[j])).isAffineOpen.basicOpen (gd[j]).1⟩
-          (gd[j]).2.2.1 (gd[j]).2.2.2.1 (gd[j]).2.2.2.2.1 (q[j]).val (gd[j]).2.2.2.2.2.1
-        ((cartierGeometricPointCoordinates (q[j]).val.ker
-          ⟨(gu) ''ᵁ W.1, W.2.image_of_isOpenImmersion (gu)⟩ _
-          (Classical.choose (Classical.choose_spec hg))
-          ((cfrFibre% actualRRHorizontalAffine_originalOrderedPoint_span)
-            (C := C₀) (p := p) (U := U) (e := e) (hdim := hdim) (hp := hp) (hU := hU)
-            (σ := w.embedding) (hregular := hregular) j W hAway) (q[j]).val hqW).symm z)) hz).trans ?_
-    refine (cartier_ratio (q[j]).val.ker
-      ⟨(complexFibre C₀ w.embedding).basicOpen (gd[j]).1,
-        (complexFibreChosenChart C₀ w.embedding hSmooth (q[j])).isAffineOpen.basicOpen (gd[j]).1⟩
-      ⟨(gu) ''ᵁ W.1, W.2.image_of_isOpenImmersion (gu)⟩ hWG
-      (gd[j]).2.2.1 (gd[j]).2.2.2.1 (gd[j]).2.2.2.2.1 (q[j]).val (gd[j]).2.2.2.2.2.1 hqW _
-      (Classical.choose (Classical.choose_spec hg)) _ (v : Γ(Y, (gu) ''ᵁ W.1)) hspec.1 _).trans ?_
-    rw [ptEval_mul, ptEval_res]
+    rw [hGC, actualRRCartierFactor_atChart_unfold C hregular hdim hSmooth w P A hConnected p hp U hU e
+      j W hAway hWG hqW (Classical.choose (Classical.choose_spec hg))]
+    run_tac do
+      let rr := `ArithCoh.Faltings.RiemannRochConstruction
+      let id1 := Lean.mkIdent (Lean.mkPrivateNameCore `FaltingsRRActualHorizontalArithmeticGreenFibre
+        (rr ++ `actualRRHorizontalAffine_originalArithmeticPointEquiv))
+      let id2 := Lean.mkIdent (Lean.mkPrivateNameCore `FaltingsRRActualHorizontalArithmeticGreenFibre
+        (rr ++ `actualRRHorizontalAffine_originalArithmeticPointCoordinates))
+      let id3 := Lean.mkIdent (Lean.mkPrivateNameCore `FaltingsRRActualHorizontalArithmeticGreenFibre
+        (rr ++ `actualRRArithmeticFibreCoordinate_receiver))
+      Lean.Elab.Tactic.evalTactic (← `(tactic| dsimp only [$id1:ident, $id2:ident, $id3:ident]))
+    refine coord_chain ιw I (q[j]).val U _ _ e _ _ _ _ _ _ _ _ _ _ _ _ hspec.1 Vc sx hx hV W₁ h₁ hq₁ l₀ ?_
+    exact hb
 
 end OriginalChart
 end ArithCoh.Faltings.RiemannRochConstruction
