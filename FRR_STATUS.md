@@ -32,3 +32,17 @@ Remaining:
    HorizontalPowerHeadTransport two declarations 67–85 s.
 Tools: /home/user/rrwork (tl.sh, lb.sh, slot.sh, bisect.py, sorry_prefix.py,
 include_scan.py, AGENT_BRIEF.md) — not in the repo.
+
+## 2026-10-30: Faltings–Riemann–Roch proved (sorry-free)
+
+`ArithCoh.Faltings.RiemannRochConstruction.faltingsRiemannRoch` is in rr/FaltingsRRFinalTheorem.lean. It is built, has no sorry, and `#print axioms` gives [propext, Classical.choice, Quot.sound].
+
+Statement: χ(D) = (D·D − κ_ω(D))/2 + χ(0), with κ_ω = `actualRRLineBundleCanonicalPairing`.
+- κ_ω(D) is D·omega_rel plus, on each horizontal prime, the log-ratio of the residue metric on ω to the Green metric on ω.
+- Inputs: the LCI regular arithmetic surface C, smooth and geometrically irreducible generic fibre, frame partitions P, area densities A, a norm ν0 on λ(O), and an auxiliary divisor omega_rel with eOmega : O(omega_rel) ≅ ω.
+- No `hcanonical` and no `hConnected`. Connectedness is derived from hGI by `complexRationalPoint_preconnected`.
+
+Known follow-ups (see FRR_ROADMAP_NOETHER.md, M1/M2):
+- remove omega_rel/eOmega by proving a Cartier divisor for ω exists;
+- prove independence of P and of the insertion order;
+- the proof of `actualRRCanonicalSelected_exists_chart` (rr/FaltingsRRHorizontalTraceFrameCartierFactorInstance.lean) names auto-generated `_proof_N` terms of `actualRRCanonicalSelectedArithmeticIdealPointEquiv`, so it is fragile under edits to that definition.

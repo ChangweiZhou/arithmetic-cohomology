@@ -7,7 +7,11 @@ set_option autoImplicit false
 open AlgebraicGeometry CategoryTheory NumberField Module
 open ArithCoh.Curves ArithCoh.RelativeCanonical ArithCoh.SerreLambda
 open ArithCoh.DRR ArithCoh.DRR.Divisor ArithCoh.SheafCoh ArithCoh.Archimedean
-open ArithCoh.Jorgenson.OmegaAdjKaehler
+open ArithCoh.Archimedean.ComplexPointInsertion
+open ArithCoh.Jorgenson.OmegaAdjKaehler ArithCoh.Jorgenson.DeligneDualLine
+open ArithCoh.Jorgenson.Degeneration.FaltingsOriginalPointOmegaAdjKaehler
+open ArithCoh.Projective ArithCoh.Mumford.ExternalTensorSections
+open scoped Classical BigOperators TensorProduct
 local macro "frLines%" n:ident : term =>
   return Lean.mkIdent (Lean.mkPrivateNameCore `FaltingsRRActualSignedDivisorLines
     (`ArithCoh.Faltings.RiemannRochConstruction ++ n.getId.eraseMacroScopes))
