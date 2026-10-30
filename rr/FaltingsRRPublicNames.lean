@@ -26,11 +26,15 @@ every smooth area density `A`. It is not Faltings' Theorem 1/Theorem 3 metric.
 noncomputable section
 set_option quotPrecheck false
 set_option autoImplicit false
-open AlgebraicGeometry CategoryTheory NumberField
-open ArithCoh.Curves ArithCoh.RelativeCanonical ArithCoh.Faltings.Calculus
-open ArithCoh.Archimedean ArithCoh.Archimedean.ComplexPointInsertion
+open AlgebraicGeometry CategoryTheory NumberField Module
+open ArithCoh.Curves ArithCoh.RelativeCanonical ArithCoh.SerreLambda
+open ArithCoh.DRR ArithCoh.DRR.Divisor ArithCoh.SheafCoh ArithCoh.Archimedean
+open ArithCoh.Archimedean.ComplexPointInsertion ArithCoh.Faltings.Calculus
+open ArithCoh.Jorgenson.OmegaAdjKaehler ArithCoh.Jorgenson.DeligneDualLine
+open ArithCoh.Jorgenson.Degeneration.FaltingsOriginalPointOmegaAdjKaehler
+open ArithCoh.Projective ArithCoh.Mumford.ExternalTensorSections
 open ArithCoh.Faltings.RiemannRochConstruction
-open scoped Classical
+open scoped Classical BigOperators TensorProduct
 
 /- The single bridge to the private divisor sheaf (the other two names are restated). -/
 local macro "publicNamesSignedLines%" n:ident : term =>
