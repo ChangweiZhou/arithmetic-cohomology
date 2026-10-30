@@ -3,6 +3,19 @@
 Updated 2026-10-30. Assignment: `CODEX_ASSIGNMENT.md`. Root Lean additions are under
 `RequestProject/Jorgenson/Degeneration/`; separately owned checked cross-branch inputs are integrated unchanged.
 
+## Latest checked completed original second-order graph comparison
+
+The genuine supported mode comparison now extends to the completion of its ORIGINAL
+radial Laplacian graph range. EVERY completed vector belongs to BOTH ORIGINAL global
+normalized and closed radial Laplacian domains, with exact original actions and input
+and output norm-squared factors 2*pi. Completeness comes from the SAME self-adjoint
+operators; agreement on the true test range is proved. Six fresh owners/38 ordinary
+standard-only reports/all types/defaults and recursive prior pins PASS. Small canonical
+instance/projection boundaries resolve elaboration without changing inherited actions.
+Compact heat gluing, full geometric Hodge identification, relative/cusp/Fay/all-genus
+and full paper endpoints remain open.
+Receipt: `verification/jorgenson-degeneration-plumbing-spin-second-graph-20261030/receipt.json`.
+
 ## Latest checked original global and closed radial operator norms
 
 On genuine central modes, the SAME actual global normalized spin Laplacian output

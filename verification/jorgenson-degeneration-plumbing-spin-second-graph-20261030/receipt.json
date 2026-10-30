@@ -1,0 +1,1114 @@
+{
+  "scope": "Actual linear supported mode maps into BOTH ORIGINAL normalizedGLOBAL and CLOSED RADIAL Laplacian graphs,with BOTH originaldomains produced. Provedinput/output norms give bounded genuine graph-range comparison;ORIGINAL selfadjointgraph completeness extends to completion with provedagreement. EVERY completedvector lies in BOTH ORIGINAL operator domains,has EXACT originaloperator actions,and input/output norm\u00b22pi identities. NO completed-domain/action/norm endpoint supplied. Explicit source canonical NormedSpace and small abstract completion/projection boundaries preserve SAME inherited structures/defaultlimits. Compact heat gluing,full geometric Hodge-map identification,relative traces/cusps/full marked Fay/all-genus/full paper remain OPEN.",
+  "open_inputs": [
+    "Compact heat gluing and full geometric Hodge-map identification.",
+    "Relative spectral/cusp theory,full marked Fay/all-genus/full paper endpoints."
+  ],
+  "source_pin": {
+    "base_commit": "b8f0ed96cfa308a3c77eadf184f768ac2c6aaa33",
+    "files": {
+      "RequestProject/Jorgenson/Degeneration/ClosedOperatorTestGraph.lean": "48193a1087e75936c1048cd47d7bd3a812c438876aba9fec50d3ef1011c87edc",
+      "RequestProject/Jorgenson/Degeneration/OriginalCompletionExtension.lean": "8531858a6a40000b5c0ebdbccc2ef9c3dc6114e6e36beb8d1a8c5f8bde7c2943",
+      "RequestProject/Jorgenson/Degeneration/OperatorGraphNormBound.lean": "cf7b6975fc794a154fe91151db42eb101f173260354dd4a9369d7fa47074e5b1",
+      "RequestProject/Jorgenson/Degeneration/OriginalGraphProjections.lean": "9406c9f92c62957c27ae4a596c9d69877aca5e9fed7ba0a615f7fa8bdfce523a",
+      "RequestProject/Jorgenson/Degeneration/PlumbingSpinSecondGraphMaps.lean": "7e5c9e9c584ef298f0e8f2bc2f7135af33da1093a404fcdf201f5108ca47c5b9",
+      "RequestProject/Jorgenson/Degeneration/PlumbingSpinSecondGraphComparison.lean": "9f175862671ef35d29770ea693915c24f77b2dc01e0c5a129c84522950c65534",
+      "Verification/JorgensonDegenerationPlumbingSpinSecondGraphAudit.lean": "43a6aed979e30f7f72842dbdcb9a92a864c3e8caa358855af3139689559910ea"
+    }
+  },
+  "configs": {
+    "lakefile.toml": "b1481968ce2912f2b85288fc18aa05fb22750e4083f9e03f49f59a8814ba268a",
+    "lake-manifest.json": "116c6ef00aa899fb38c08c5e4c92c0e434d0e7f9d574fcb5d4d42cc90ffb07cb",
+    "lean-toolchain": "db7bb24b756d745bbde83fe92718b51bd3625dae3701ba0f598d0eedcd3f3028"
+  },
+  "prior_local_dependency_receipts": [
+    {
+      "path": "verification/jorgenson-degeneration-cylinder-20261028/receipt.json",
+      "sha256": "5a11347359feda3c214974f1f9f1b16a6c3b02beabf9e929353c7c6ab2956ae9",
+      "source_config_hashes_match": true,
+      "passed": true
+    },
+    {
+      "path": "verification/jorgenson-degeneration-plumbing-topology-20261028/receipt.json",
+      "sha256": "1d92cbaeb18f460063fbad675bede446e7e6f3f1b0020f2442e3edb63a368858",
+      "source_config_hashes_match": true,
+      "passed": true
+    },
+    {
+      "path": "verification/jorgenson-degeneration-global-metric-20261028/receipt.json",
+      "sha256": "6a5266fb93968e3469a3d6d57cb0c345a9aa8d9862fb88beca126dcbcd514823",
+      "source_config_hashes_match": true,
+      "passed": true
+    },
+    {
+      "path": "verification/jorgenson-degeneration-connected-20261028/receipt.json",
+      "sha256": "d7020cffa43ae80abd3b27a16c3f4bf6a523e4f6333b88cdb64117992dfb2605",
+      "source_config_hashes_match": true,
+      "passed": true
+    },
+    {
+      "path": "verification/jorgenson-degeneration-total-family-20261028/receipt.json",
+      "sha256": "223361edda54509e61a4ab9d41546e7abe67ff99f6bfc66e576473b760ad2dbb",
+      "source_config_hashes_match": true,
+      "passed": true
+    },
+    {
+      "path": "verification/jorgenson-degeneration-holomorphic-total-20261028/receipt.json",
+      "sha256": "3a2ce8100fd7b554d3a40158d54b7f69343ffbfb6a6e6ae6aedaae1809516aad",
+      "source_config_hashes_match": true,
+      "passed": true
+    },
+    {
+      "path": "verification/jorgenson-degeneration-central-normalization-20261028/receipt.json",
+      "sha256": "7ba287a0703178bd5bf04fa574ad016b4e72d10375e1f13077a76f99e7da6e28",
+      "source_config_hashes_match": true,
+      "passed": true
+    },
+    {
+      "path": "verification/jorgenson-degeneration-proper-nodal-20261028/receipt.json",
+      "sha256": "d18899cc9ee6bb001263be1984efe6f481ae2a1b3c4b6e81260756f866e3e079",
+      "source_config_hashes_match": true,
+      "passed": true
+    },
+    {
+      "path": "verification/jorgenson-degeneration-local-sewing-periods-20261028/receipt.json",
+      "sha256": "7913460188a39edfbfc3c3c7985a9a028baf5c53db8b48ecd214aad80d1e2e3d",
+      "source_config_hashes_match": true,
+      "passed": true
+    },
+    {
+      "path": "verification/jorgenson-shared-surface-dependencies-20261028/receipt.json",
+      "sha256": "db1057de94300bf2d93a97733515cc4fafa18270a7a727ceccece0d21e06f4b3",
+      "source_config_hashes_match": true,
+      "passed": true
+    },
+    {
+      "path": "verification/jorgenson-degeneration-infinite-sewing-20261028/receipt.json",
+      "sha256": "36c590facb5193349aa115c22f9d0a4c0f936405da115f9554d6433e4728b278",
+      "source_config_hashes_match": true,
+      "passed": true
+    },
+    {
+      "path": "verification/jorgenson-degeneration-exterior-sewing-20261028/receipt.json",
+      "sha256": "eb49fc7f27b799eac7f88f14551d01e5dcc4f24e82429983eb880ef428d433e3",
+      "source_config_hashes_match": true,
+      "passed": true
+    },
+    {
+      "path": "verification/jorgenson-degeneration-global-differential-20261028/receipt.json",
+      "sha256": "7a8a6d3be10c5e0b01a235ce2a4083b2c271437346ae76f9c9fb494e8a4ffe03",
+      "source_config_hashes_match": true,
+      "passed": true
+    },
+    {
+      "path": "verification/jorgenson-degeneration-kernel-matching-20261028/receipt.json",
+      "sha256": "36ac5b43a2c3b2ec80d4fa412ec7e393d2f2518f2126af9fb6b05d77ce4d643a",
+      "source_config_hashes_match": true,
+      "passed": true
+    },
+    {
+      "path": "verification/jorgenson-degeneration-fixed-kernel-family-20261028/receipt.json",
+      "sha256": "3b3eaeb79f3f91c91e5e3a2b2326a828d49a7ef94f5b6589dfce0836831426c7",
+      "source_config_hashes_match": true,
+      "passed": true
+    },
+    {
+      "path": "verification/jorgenson-degeneration-neck-period-20261028/receipt.json",
+      "sha256": "18f8cfcf7bb804846e838c1630cb717c91ba1a9e3481f0ea17433209bc33b44e",
+      "source_config_hashes_match": true,
+      "passed": true
+    },
+    {
+      "path": "verification/jorgenson-degeneration-crossing-cycle-20261028/receipt.json",
+      "sha256": "a496e6caf78d1e55807d2164d72c8a7fdf87f70098272062d510aec91b6c488c",
+      "source_config_hashes_match": true,
+      "passed": true
+    },
+    {
+      "path": "verification/jorgenson-degeneration-actual-sequences-20261028/receipt.json",
+      "sha256": "f10a41430ed84c6a7411a447da36db0a0c4cba7dee72fa12790d8138b2f389be",
+      "source_config_hashes_match": true,
+      "passed": true
+    },
+    {
+      "path": "verification/jorgenson-degeneration-scalar-kernel-20261028/receipt.json",
+      "sha256": "09da1752049a0b158ba53ebd0f2e029baaa6fa8502b4fa177d038cc8a1b6b2c1",
+      "source_config_hashes_match": true,
+      "passed": true
+    },
+    {
+      "path": "verification/jorgenson-degeneration-normalized-forms-20261028/receipt.json",
+      "sha256": "04d6b5db37b9fb0d4b97a5a35a88410e51197cd9ff3c17beeaae9e99e72971e8",
+      "source_config_hashes_match": true,
+      "passed": true
+    },
+    {
+      "path": "verification/jorgenson-degeneration-annular-decomposition-20261028/receipt.json",
+      "sha256": "e09f2f563dcf85b5bee315002fa927e4321b6a53d69536737b72c1f71504a64c",
+      "source_config_hashes_match": true,
+      "passed": true
+    },
+    {
+      "path": "verification/jorgenson-degeneration-arbitrary-neck-20261028/receipt.json",
+      "sha256": "12e8821b09fa8cfcde67bc902d0369eada43dfaf1cdbdd8370eac622a4c6e140",
+      "source_config_hashes_match": true,
+      "passed": true
+    },
+    {
+      "path": "verification/jorgenson-degeneration-bounded-neck-20261028/receipt.json",
+      "sha256": "e3d7c60b026af84b091dc55fa5da570313e14ed9224242962c2c9ea991746f67",
+      "source_config_hashes_match": true,
+      "passed": true
+    },
+    {
+      "path": "verification/jorgenson-degeneration-complete-basis-20261028/receipt.json",
+      "sha256": "f7963603e4b43a72bb4f83ab5ac0b1d6f101619913d249c99f74fcd008731a97",
+      "source_config_hashes_match": true,
+      "passed": true
+    },
+    {
+      "path": "verification/jorgenson-degeneration-actual-period-matrix-20261028/receipt.json",
+      "sha256": "ccfa90a301eeb2e9637058fed608c6c21147d592bd51186f2e9f55a8640aa7b4",
+      "source_config_hashes_match": true,
+      "passed": true
+    },
+    {
+      "path": "verification/jorgenson-degeneration-spin-frame-20261028/receipt.json",
+      "sha256": "0ecac4246b063ec6102de47dd0b314c957ef114ff6f6ed837bb43b3ded8c8eff",
+      "source_config_hashes_match": true,
+      "passed": true
+    },
+    {
+      "path": "verification/jorgenson-degeneration-spin-radial-20261028/receipt.json",
+      "sha256": "3cf3b064885df2abd5aa1c2d96081a8c6d21fc11ca9218a1a78c370125e42b57",
+      "source_config_hashes_match": true,
+      "passed": true
+    },
+    {
+      "path": "verification/jorgenson-degeneration-spin-closed-20261028/receipt.json",
+      "sha256": "8a5ca1ea981f3deb42b2dbaf0513ea4120b3d75f8d185ea5988995cc64e73d33",
+      "source_config_hashes_match": true,
+      "passed": true
+    },
+    {
+      "path": "verification/jorgenson-degeneration-spin-selfadjoint-20261028/receipt.json",
+      "sha256": "a5807d688bb076891c76de0ccb11b8e61f0e9177b828749103127b427b03aaff",
+      "source_config_hashes_match": true,
+      "passed": true
+    },
+    {
+      "path": "verification/jorgenson-degeneration-spin-angular-20261028/receipt.json",
+      "sha256": "4ff1f78282b28645f1b6d7c76cabffefabb90767099ce46e3cf1c7ba17173bea",
+      "source_config_hashes_match": true,
+      "passed": true
+    },
+    {
+      "path": "verification/jorgenson-degeneration-spin-cylinder-separation-20261028/receipt.json",
+      "sha256": "880051494d4894a37304b37d7bed3ca4a784e787087adfee426b06374d446b07",
+      "source_config_hashes_match": true,
+      "passed": true
+    },
+    {
+      "path": "verification/jorgenson-degeneration-spin-cylinder-operator-20261028/receipt.json",
+      "sha256": "f582896bf3e91f39f01337caddf1de0bad82083173090160500739fa06f96e52",
+      "source_config_hashes_match": true,
+      "passed": true
+    },
+    {
+      "path": "verification/jorgenson-degeneration-spin-cylinder-smooth-20261028/receipt.json",
+      "sha256": "6c4cd51d09c38de3fc7b3c410ce1c524d6b103e44801d126a6e03910853d7549",
+      "source_config_hashes_match": true,
+      "passed": true
+    },
+    {
+      "path": "verification/jorgenson-degeneration-spin-cylinder-physical-20261028/receipt.json",
+      "sha256": "1a5b164111f069f1a4957611d0d3f1461e051e4e85a8120ead56132de3feb031",
+      "source_config_hashes_match": true,
+      "passed": true
+    },
+    {
+      "path": "verification/jorgenson-degeneration-spin-cylinder-attachment-20261028/receipt.json",
+      "sha256": "9fae5e401812077effc52e5846eb7613d2f7aa7a7ad59d00df58046447b02832",
+      "source_config_hashes_match": true,
+      "passed": true
+    },
+    {
+      "path": "verification/jorgenson-degeneration-cusp-metric-limit-20261028/receipt.json",
+      "sha256": "1a5b1dc29e99d60ad694e9e6c47cb11cd3e11fb787c07058d8696aae71306c92",
+      "source_config_hashes_match": true,
+      "passed": true
+    },
+    {
+      "path": "verification/jorgenson-degeneration-normalized-background-20261028/receipt.json",
+      "sha256": "0cec32640b61cd2f0b45c2d58ef66a4e6ed71d0c5be61d175506bb2837d29408",
+      "source_config_hashes_match": true,
+      "passed": true
+    },
+    {
+      "path": "verification/jorgenson-degeneration-smooth-neck-20261028/receipt.json",
+      "sha256": "8848ed87ed32364828cf15736c63fd7cc7aea9bf88b0531553e0e7e713c14893",
+      "source_config_hashes_match": true,
+      "passed": true
+    },
+    {
+      "path": "verification/jorgenson-degeneration-smooth-graft-20261028/receipt.json",
+      "sha256": "ee372fa296d46efbc2ebb5a25b74a905777ce759556d6c70ee3186ed00cd45af",
+      "source_config_hashes_match": true,
+      "passed": true
+    },
+    {
+      "path": "verification/jorgenson-degeneration-two-branch-limit-20261028/receipt.json",
+      "sha256": "3509e3d4d9969cb30adcb33941d04918410c9b9e892bb63f775dea37d28b68a8",
+      "source_config_hashes_match": true,
+      "passed": true
+    },
+    {
+      "path": "verification/jorgenson-degeneration-cusp-area-measure-20261028/receipt.json",
+      "sha256": "d9a6f713a2c81f535ff0eb6a7b45d63b20fe456799c100b4bce289b5d3b6e639",
+      "source_config_hashes_match": true,
+      "passed": true
+    },
+    {
+      "path": "verification/jorgenson-degeneration-native-cusp-volume-20261028/receipt.json",
+      "sha256": "67ac44ef295d59faf55eaf003c4b2d249653c7735c0a3178233b7976aa1c4c1c",
+      "source_config_hashes_match": true,
+      "passed": true
+    },
+    {
+      "path": "verification/jorgenson-degeneration-area-coordinate-change-20261028/receipt.json",
+      "sha256": "3f74d523567bdbcd79044491632f6586f80453d6a17adc1f2be2ae97d2790435",
+      "source_config_hashes_match": true,
+      "passed": true
+    },
+    {
+      "path": "verification/jorgenson-degeneration-local-surface-area-20261028/receipt.json",
+      "sha256": "0aa75cd46aef1440e828c7239d829d66dd4069c8059c7300a407c1fd2bcff4b8",
+      "source_config_hashes_match": true,
+      "passed": true
+    },
+    {
+      "path": "verification/jorgenson-degeneration-surface-area-overlap-20261028/receipt.json",
+      "sha256": "e56b634df371f2eefb54aa68b026b1915a15b6b019a3d0216accd7faed73986b",
+      "source_config_hashes_match": true,
+      "passed": true
+    },
+    {
+      "path": "verification/jorgenson-degeneration-global-native-area-20261028/receipt.json",
+      "sha256": "9c57db8624ecf145d864e719358a82e4b737eef4cc714d565c550459353b1d42",
+      "source_config_hashes_match": true,
+      "passed": true
+    },
+    {
+      "path": "verification/jorgenson-degeneration-actual-fibre-area-20261028/receipt.json",
+      "sha256": "c74a06739bd1abc5597bcb6234052dee61668021cd54d9659fa79f4bf290d8ed",
+      "source_config_hashes_match": true,
+      "passed": true
+    },
+    {
+      "path": "verification/jorgenson-degeneration-cusp-branch-metric-20261028/receipt.json",
+      "sha256": "2941f1fa346ec5391b9e14af082d53074b43250a3601af0b34f6953ce359dff1",
+      "source_config_hashes_match": true,
+      "passed": true
+    },
+    {
+      "path": "verification/jorgenson-degeneration-punctured-normalization-20261028/receipt.json",
+      "sha256": "1bfd06b28621eded874ac226557fa77c11ecba8a71856de0b6fc955d07fd4474",
+      "source_config_hashes_match": true,
+      "passed": true
+    },
+    {
+      "path": "verification/jorgenson-degeneration-cusp-exterior-match-20261028/receipt.json",
+      "sha256": "baa9c4e1dd919d0c436265c2afdb5aae7af7cc7d270a18d648cd030df329f8d1",
+      "source_config_hashes_match": true,
+      "passed": true
+    },
+    {
+      "path": "verification/jorgenson-degeneration-cusp-lifted-charts-20261028/receipt.json",
+      "sha256": "95d4feb49ae8940d58370764683ce3b2716dfa19c7c3820c57af68b022217076",
+      "source_config_hashes_match": true,
+      "passed": true
+    },
+    {
+      "path": "verification/jorgenson-degeneration-cusp-atlas-20261029/receipt.json",
+      "sha256": "ebe5bc20553a5a258fe2c4889620c9712ebde56e713b5a7ba1e57251f8f512b1",
+      "source_config_hashes_match": true,
+      "passed": true
+    },
+    {
+      "path": "verification/jorgenson-degeneration-global-cusp-metric-20261029/receipt.json",
+      "sha256": "d57722d52a7bb98847a4a1bd57eeace2253762f5d7a079b97252f511c2382034",
+      "source_config_hashes_match": true,
+      "passed": true
+    },
+    {
+      "path": "verification/jorgenson-degeneration-global-cusp-area-20261029/receipt.json",
+      "sha256": "f9521544b953a431f0da39ae867115f530b68edad67b83feea62302d12bb4e44",
+      "source_config_hashes_match": true,
+      "passed": true
+    },
+    {
+      "path": "verification/jorgenson-degeneration-cusp-neighborhood-area-20261029/receipt.json",
+      "sha256": "00fa498c2a7a8fb86faaa523e09ba2f08f180369e0b7fc4b928913b538243aa4",
+      "source_config_hashes_match": true,
+      "passed": true
+    },
+    {
+      "path": "verification/jorgenson-degeneration-original-exterior-area-20261029/receipt.json",
+      "sha256": "fa429432d128ae4956287b752bfc4eed389842c73106818e7107100d87ef1a50",
+      "source_config_hashes_match": true,
+      "passed": true
+    },
+    {
+      "path": "verification/jorgenson-degeneration-cylinder-heat-semigroup-20261029/receipt.json",
+      "sha256": "e80ea5749aab91f473f2c5834641f62ac44f6ed157c2462dbc8c24e1fce4c877",
+      "source_config_hashes_match": true,
+      "passed": true
+    },
+    {
+      "path": "verification/jorgenson-degeneration-cylinder-heat-domain-20261029/receipt.json",
+      "sha256": "d3446c45a72ed66bb36a31f34d6be4ca23bf33cfedaaabd39f5e62db68183389",
+      "source_config_hashes_match": true,
+      "passed": true
+    },
+    {
+      "path": "verification/jorgenson-degeneration-cylinder-heat-equation-20261029/receipt.json",
+      "sha256": "292cbdc897666c2c6b7fa1c5fce5d8684a21f80c9bd91e9b1499e615de10014d",
+      "source_config_hashes_match": true,
+      "passed": true
+    },
+    {
+      "path": "verification/jorgenson-degeneration-physical-cylinder-heat-20261029/receipt.json",
+      "sha256": "7690c1b98ff8b4f0d2a3c0f70c4f2cac5c32480e1e9099b40b5460f6ec673e1a",
+      "source_config_hashes_match": true,
+      "passed": true
+    },
+    {
+      "path": "verification/jorgenson-degeneration-cylinder-uniform-heat-20261029/receipt.json",
+      "sha256": "790130612e85433cd38aa5db6d1d27d21831e0e91376decf894e2f5b6b364098",
+      "source_config_hashes_match": true,
+      "passed": true
+    },
+    {
+      "path": "verification/jorgenson-degeneration-hyperbolic-cylinder-quotient-20261029/receipt.json",
+      "sha256": "d10fad10981eb98af7328c7ab4f8b346ff3c63b6593c5548b8a94820a693193c",
+      "source_config_hashes_match": true,
+      "passed": true
+    },
+    {
+      "path": "verification/jorgenson-degeneration-hyperbolic-spin-periodization-20261029/receipt.json",
+      "sha256": "689749172628f22d3c72abb1ab2ddde4764b4fd0c3d217b4f0768fd2a1c0fef5",
+      "source_config_hashes_match": true,
+      "passed": true
+    },
+    {
+      "path": "verification/jorgenson-degeneration-radial-bounded-perturbation-20261029/receipt.json",
+      "sha256": "4a724b3fff626089ee54fac3302a8cb3eea2f93a0c1c9d82fe9fa2432668dc77",
+      "source_config_hashes_match": true,
+      "passed": true
+    },
+    {
+      "path": "verification/jorgenson-degeneration-radial-gaussian-initial-20261029/receipt.json",
+      "sha256": "f393507ad25da469d61f67495d3b4f1204646b60582997d32675961cf4a81fee",
+      "source_config_hashes_match": true,
+      "passed": true
+    },
+    {
+      "path": "verification/jorgenson-degeneration-printed-cutoff-obstruction-20261029/receipt.json",
+      "sha256": "8c75ad35dda8eba85ad224e2bd6441facf2c7484af20fa927747d475c8f085b6",
+      "source_config_hashes_match": true,
+      "passed": true
+    },
+    {
+      "path": "verification/jorgenson-degeneration-radial-smooth-graph-20261029/receipt.json",
+      "sha256": "7800c1d89f9f1870fda5582f4007ff27ad41b58d8a27bb25e45df66c1537e479",
+      "source_config_hashes_match": true,
+      "passed": true
+    },
+    {
+      "path": "verification/jorgenson-degeneration-radial-gaussian-domain-20261029/receipt.json",
+      "sha256": "3e0b1653deccb4f4f51fbc6e42d516292737dcb5278f4b058e28df4ca78056b2",
+      "source_config_hashes_match": true,
+      "passed": true
+    },
+    {
+      "path": "verification/jorgenson-degeneration-radial-gaussian-strong-pde-20261029/receipt.json",
+      "sha256": "e0fdddea15e227ff7c83c8c976bfaca5f16f996e92f87d221c8bdc8f5e817b92",
+      "source_config_hashes_match": true,
+      "passed": true
+    },
+    {
+      "path": "verification/jorgenson-degeneration-radial-gaussian-operator-domain-20261029/receipt.json",
+      "sha256": "392ba5f24555c6140d5a405a669bb054b2212e20bb01476ef04ac5a88bbb8f2e",
+      "source_config_hashes_match": true,
+      "passed": true
+    },
+    {
+      "path": "verification/jorgenson-degeneration-radial-gaussian-semigroup-20261029/receipt.json",
+      "sha256": "681fbc9556a6e3a24781f1ac6c313f3401f1c808860dd6e3fcc1cfc83c8b2b11",
+      "source_config_hashes_match": true,
+      "passed": true
+    },
+    {
+      "path": "verification/jorgenson-degeneration-radial-gaussian-full-domain-20261029/receipt.json",
+      "sha256": "7c1a9a2a528205ffe765ae086fbd84e96786309d626bc6c953533df9e1afd5ef",
+      "source_config_hashes_match": true,
+      "passed": true
+    },
+    {
+      "path": "verification/jorgenson-degeneration-radial-gaussian-original-heat-20261029/receipt.json",
+      "sha256": "5031bf60d7a0fc1acaf945a43656491468ea2c8580556648fd82394997058d6b",
+      "source_config_hashes_match": true,
+      "passed": true
+    },
+    {
+      "path": "verification/jorgenson-degeneration-radial-spin-volterra-20261029/receipt.json",
+      "sha256": "1c03715b375ea52311d8861609d2faacac1738550ccb2fc5fb5f245b0a7c8e28",
+      "source_config_hashes_match": true,
+      "passed": true
+    },
+    {
+      "path": "verification/jorgenson-degeneration-radial-original-mode-heat-20261029/receipt.json",
+      "sha256": "0a7bfea808e97e160e15f78434fc36378b53629bf8deb21efb943a54904963f4",
+      "source_config_hashes_match": true,
+      "passed": true
+    },
+    {
+      "path": "verification/jorgenson-degeneration-radial-original-duhamel-20261029/receipt.json",
+      "sha256": "e7b09d0f2de7732f271bbb976bbc7ecba9b2cdaec5f0d0dc7478b6dec4f4c992",
+      "source_config_hashes_match": true,
+      "passed": true
+    },
+    {
+      "path": "verification/jorgenson-degeneration-radial-local-spin-kernel-20261029/receipt.json",
+      "sha256": "673eebfd5d912d29fd10ba73fc803dc1cda29a57a6e69a132fc530fa3e6ccac8",
+      "source_config_hashes_match": true,
+      "passed": true
+    },
+    {
+      "path": "verification/jorgenson-degeneration-radial-global-spin-kernel-20261029/receipt.json",
+      "sha256": "57c49d8c23e5b5366034085ac03cbb621d3dbb92f6ba43b47b2b85ab3718d303",
+      "source_config_hashes_match": true,
+      "passed": true
+    },
+    {
+      "path": "verification/jorgenson-degeneration-radial-localized-spin-kernel-20261029/receipt.json",
+      "sha256": "ee3b742441cfcce8860f22d284f647b7185155a5225a5b987f4187d84d8e80d6",
+      "source_config_hashes_match": true,
+      "passed": true
+    },
+    {
+      "path": "verification/jorgenson-degeneration-radial-localized-heat-square-20261029/receipt.json",
+      "sha256": "5f947910d22be5741aa35236b54a5c7607a6298b3b5650df8bc47932f48b0e73",
+      "source_config_hashes_match": true,
+      "passed": true
+    },
+    {
+      "path": "verification/jorgenson-degeneration-radial-uniform-heat-square-20261029/receipt.json",
+      "sha256": "e1a825ad67b2a602fff765e6fbc39381549b8db1db608072f231a9bc4cde31f7",
+      "source_config_hashes_match": true,
+      "passed": true
+    },
+    {
+      "path": "verification/jorgenson-degeneration-radial-canonical-heat-kernel-20261029/receipt.json",
+      "sha256": "f0b98faeb5d85eef257a97262eaa27b10dc43c62857c9a41916e63f66f1c6041",
+      "source_config_hashes_match": true,
+      "passed": true
+    },
+    {
+      "path": "verification/jorgenson-degeneration-radial-angular-localization-20261029/receipt.json",
+      "sha256": "e07a461098fc4b7ab7a01d84edc85b9e3b9fbf17b261c62f678d4a432219a853",
+      "source_config_hashes_match": true,
+      "passed": true
+    },
+    {
+      "path": "verification/jorgenson-degeneration-radial-cutoff-point-decay-20261029/receipt.json",
+      "sha256": "db24c795cca1b86e8591a0c09b4c683a925fa75e63737c21c84fcf663a37632e",
+      "source_config_hashes_match": true,
+      "passed": true
+    },
+    {
+      "path": "verification/jorgenson-degeneration-cylinder-angular-kernel-series-20261029/receipt.json",
+      "sha256": "e3853aa1969ceb317ed972f069878f7024cd77b811617d89d3efe21684670e80",
+      "source_config_hashes_match": true,
+      "passed": true
+    },
+    {
+      "path": "verification/jorgenson-degeneration-cylinder-original-spin-kernel-20261029/receipt.json",
+      "sha256": "e463626eff024ceff4c684b0897bd1e0ab08338b748a79740e8768a97cef36c7",
+      "source_config_hashes_match": true,
+      "passed": true
+    },
+    {
+      "path": "verification/jorgenson-degeneration-cylinder-physical-spin-kernel-20261029/receipt.json",
+      "sha256": "9032b5c81b1a2e89d37f9a380f3adcdf1326e3b0126af72ddc9d5701b9a12afb",
+      "source_config_hashes_match": true,
+      "passed": true
+    },
+    {
+      "path": "verification/jorgenson-degeneration-radial-positive-gaussian-series-20261029/receipt.json",
+      "sha256": "c975761628589f1a90d45ada316aba6a64209829f75e77fa29b4f092807719c3",
+      "source_config_hashes_match": true,
+      "passed": true
+    },
+    {
+      "path": "verification/jorgenson-degeneration-radial-original-gaussian-bound-20261029/receipt.json",
+      "sha256": "ce7579cb06a02f33d889ba398673ed9b53af9b4180ce2e3046ce1d2380f1d749",
+      "source_config_hashes_match": true,
+      "passed": true
+    },
+    {
+      "path": "verification/jorgenson-degeneration-cylinder-radial-gaussian-bound-20261029/receipt.json",
+      "sha256": "6d1915ec17e1fcbbd0fcc0e1bfb23e5aefb0627394e507f15cfff4169dea78b8",
+      "source_config_hashes_match": true,
+      "passed": true
+    },
+    {
+      "path": "verification/jorgenson-degeneration-cylinder-moving-gaussian-bound-20261029/receipt.json",
+      "sha256": "156ea8ff554fc420d819b894bccd49f45e353a01ff047b327f14ec56c79a067f",
+      "source_config_hashes_match": true,
+      "passed": true
+    },
+    {
+      "path": "verification/jorgenson-degeneration-cylinder-separated-heat-square-20261029/receipt.json",
+      "sha256": "26834f4269b87b53740e7e03bf74496368293ca68214833e97f2016af9babf4a",
+      "source_config_hashes_match": true,
+      "passed": true
+    },
+    {
+      "path": "verification/jorgenson-faltings-whole-point-e-integration-20261029/receipt.json",
+      "sha256": "2f8d947004428a605243db3c278d6c3d93a9dd2aeca83fb5a96740c87b8107ab",
+      "source_config_hashes_match": true,
+      "passed": true
+    },
+    {
+      "path": "verification/jorgenson-degeneration-cylinder-localized-basis-square-20261029/receipt.json",
+      "sha256": "11bf484f6b9803cbe4c2d85ff994d4efb5a4c63120dbd9b783cb49117c389c26",
+      "source_config_hashes_match": true,
+      "passed": true
+    },
+    {
+      "path": "verification/jorgenson-degeneration-cylinder-localized-positive-trace-20261029/receipt.json",
+      "sha256": "b7b2d0e9d4c3ca7675c7ee6ced1eba43387a8c7da28bf8aa2e6f4b5df6371dac",
+      "source_config_hashes_match": true,
+      "passed": true
+    },
+    {
+      "path": "verification/jorgenson-degeneration-cylinder-radial-heat-derivative-20261029/receipt.json",
+      "sha256": "7dc519fd81186bbbdb5dfc287cd9c75f0af2db33d61c65bc615912b3f33847a7",
+      "source_config_hashes_match": true,
+      "passed": true
+    },
+    {
+      "path": "verification/jorgenson-degeneration-cylinder-source-derivative-square-20261029/receipt.json",
+      "sha256": "1c5244613f4883de50eb1e1ebb96096a6e460dcb4318afe83227df6b04a60692",
+      "source_config_hashes_match": true,
+      "passed": true
+    },
+    {
+      "path": "verification/jorgenson-degeneration-cylinder-cutoff-commutator-20261029/receipt.json",
+      "sha256": "2d761b8c624436f1c5c8d5a9efb78f6b20223b875b591068a19754e2ad12bb73",
+      "source_config_hashes_match": true,
+      "passed": true
+    },
+    {
+      "path": "verification/jorgenson-degeneration-cylinder-localized-derivative-energy-20261029/receipt.json",
+      "sha256": "d57ae10be2d0323d1adf072f79db638da3262e9c266195fb79ede4eba74203d1",
+      "source_config_hashes_match": true,
+      "passed": true
+    },
+    {
+      "path": "verification/jorgenson-degeneration-cylinder-separated-derivative-square-20261029/receipt.json",
+      "sha256": "3fb2017a47b1d2788c0f4d61ead55a12dd881b01e0907ff1e59002cb983dfe08",
+      "source_config_hashes_match": true,
+      "passed": true
+    },
+    {
+      "path": "verification/jorgenson-degeneration-cylinder-separated-cutoff-error-20261029/receipt.json",
+      "sha256": "1c8c8b7910f857d68d685165f9412bd075e6c65f14c05228e9178b8e366274c8",
+      "source_config_hashes_match": true,
+      "passed": true
+    },
+    {
+      "path": "verification/jorgenson-faltings-cartier-derivative-integration-20261029/receipt.json",
+      "sha256": "d6029f18d221d4859c768ac9524f68895e818e9038c672003e2329e50d4b0afe",
+      "source_config_hashes_match": true,
+      "passed": true
+    },
+    {
+      "path": "verification/jorgenson-degeneration-cylinder-cutoff-duhamel-interior-20261029/receipt.json",
+      "sha256": "16d8ba629d6ce3b267f79dccb6d31edb3265b53cf58b1c9982c9d20e599b6549",
+      "source_config_hashes_match": true,
+      "passed": true
+    },
+    {
+      "path": "verification/jorgenson-degeneration-cylinder-cutoff-duhamel-full-20261029/receipt.json",
+      "sha256": "cf95e85fc7a38328f9a396e3081548f5965295cf77dcf6525de688ec2d0ab29a",
+      "source_config_hashes_match": true,
+      "passed": true
+    },
+    {
+      "path": "verification/jorgenson-degeneration-plumbing-spin-atlas-inputs-20261029/receipt.json",
+      "sha256": "e29ebfd28aa914d35931aa3141c9361b0652a85a192a5e9e51d44bef57f2de44",
+      "source_config_hashes_match": true,
+      "passed": true
+    },
+    {
+      "path": "verification/jorgenson-degeneration-plumbing-spin-clutching-20261029/receipt.json",
+      "sha256": "fda41dfa66f609e92b9278ec882b57fc60103298faacaa15df76be1cb6fe0a30",
+      "source_config_hashes_match": true,
+      "passed": true
+    },
+    {
+      "path": "verification/jorgenson-degeneration-plumbing-spin-bundle-20261029/receipt.json",
+      "sha256": "19b076604ddefb7e1b788ede21aa7c705439403110cfd3193a421f15cbfc0b49",
+      "source_config_hashes_match": true,
+      "passed": true
+    },
+    {
+      "path": "verification/jorgenson-faltings-omega-cartier-metric-integration-20261029/receipt.json",
+      "sha256": "a0bdca39dbacf25071037725cac988598a28db18b607ab56399d3fdb94a094f5",
+      "source_config_hashes_match": true,
+      "passed": true
+    },
+    {
+      "path": "verification/jorgenson-degeneration-plumbing-holomorphic-spin-20261029/receipt.json",
+      "sha256": "3fb8e46e93b8f919fee30968f0416a4eec7e8c2bb76a75a7f1a33a79df1521cc",
+      "source_config_hashes_match": true,
+      "passed": true
+    },
+    {
+      "path": "verification/jorgenson-faltings-raw-tensor-integration-20261029/receipt.json",
+      "sha256": "6dd0c938788e61aca4502d47229ab0061b186fc179beb66229b39f3e64727130",
+      "source_config_hashes_match": true,
+      "passed": true
+    },
+    {
+      "path": "verification/jorgenson-degeneration-plumbing-spin-metric-20261029/receipt.json",
+      "sha256": "01215785fbfab79e97b57dec70938dc6b245d292fb8477b0df18347f18964934",
+      "source_config_hashes_match": true,
+      "passed": true
+    },
+    {
+      "path": "verification/jorgenson-faltings-canonical-cartier-metric-integration-20261029/receipt.json",
+      "sha256": "6de193b1b8b5ee8794ef4f6ec93df893d18f857efa8fcad770e991e511d61005",
+      "source_config_hashes_match": true,
+      "passed": true
+    },
+    {
+      "path": "verification/jorgenson-faltings-canonical-point-norm-integration-20261029/receipt.json",
+      "sha256": "52b2922e8ebb7d57ab2b621243361294fe091ff474fc6ee16fcf4696055914e6",
+      "source_config_hashes_match": true,
+      "passed": true
+    },
+    {
+      "path": "verification/jorgenson-degeneration-plumbing-spin-dolbeault-20261029/receipt.json",
+      "sha256": "412ecc8bb53cc01449c1ccd19e6bf3a0fe5b13078638bb465334f49609525a80",
+      "source_config_hashes_match": true,
+      "passed": true
+    },
+    {
+      "path": "verification/jorgenson-faltings-factor-tensor-sections-integration-20261029/receipt.json",
+      "sha256": "045ac2023c860e12a7bc57bc09f5b1901f097b48940602818a3bb37a4c9af9bc",
+      "source_config_hashes_match": true,
+      "passed": true
+    },
+    {
+      "path": "verification/jorgenson-degeneration-plumbing-spin-sections-20261029/receipt.json",
+      "sha256": "6926cea93a61add4d2fd0599711f3904a4459a02edfa40efa0f1e75d93d44556",
+      "source_config_hashes_match": true,
+      "passed": true
+    },
+    {
+      "path": "verification/jorgenson-faltings-tensor-norm-product-integration-20261029/receipt.json",
+      "sha256": "206e4f935e093a1a949263ea808ff0400e92c02a449cae542df8c0c75fd11c02",
+      "source_config_hashes_match": true,
+      "passed": true
+    },
+    {
+      "path": "verification/jorgenson-degeneration-plumbing-spin-native-area-20261029/receipt.json",
+      "sha256": "20cfbb68a94c9e96e869fcedc07f85d60b8477f468101330003fb900237db957",
+      "source_config_hashes_match": true,
+      "passed": true
+    },
+    {
+      "path": "verification/jorgenson-degeneration-plumbing-spin-integrated-norm-20261030/receipt.json",
+      "sha256": "4db7bfc6719a0589f5031c15c1db0a00d64ed62729d77ca2d9e4cba21638617f",
+      "source_config_hashes_match": true,
+      "passed": true
+    },
+    {
+      "path": "verification/jorgenson-spin-adjoint-resolvent-dependencies-20261030/receipt.json",
+      "sha256": "aef96ee4210d5da9f96ece1e3f4fb6aba3faf6ebc4e9714d19a80b6c88b7036e",
+      "source_config_hashes_match": true,
+      "passed": true
+    },
+    {
+      "path": "verification/jorgenson-degeneration-plumbing-spin-laplacian-domain-20261030/receipt.json",
+      "sha256": "7d5b42ca4c3fdc71dd6f5e6fb71d07afe3b7938ac39416b45ede597811c5f2ae",
+      "source_config_hashes_match": true,
+      "passed": true
+    },
+    {
+      "path": "verification/jorgenson-faltings-native-point-metric-integration-20261030/receipt.json",
+      "sha256": "b4a69bab6018e378382f52aacb959f45800778fee6834d1661a28446d1fb1f5b",
+      "source_config_hashes_match": true,
+      "passed": true
+    },
+    {
+      "path": "verification/jorgenson-spin-supported-sections-dependencies-20261030/receipt.json",
+      "sha256": "66c762cacbc800eb0d46cc1d3ab559c72847b87f908d83577625591dc8d4b5bc",
+      "source_config_hashes_match": true,
+      "passed": true
+    },
+    {
+      "path": "verification/jorgenson-degeneration-plumbing-spin-chart-tests-20261030/receipt.json",
+      "sha256": "da723239be6c469f819ff90e4a709f852cf03ec98f50c541af8f994e7b45af44",
+      "source_config_hashes_match": true,
+      "passed": true
+    },
+    {
+      "path": "verification/jorgenson-degeneration-spin-annulus-modes-20261030/receipt.json",
+      "sha256": "f7ec05295cd7a28ec57142fd59d61ceb72571409e5ae0c3aa2dd8d9fdb408ae1",
+      "source_config_hashes_match": true,
+      "passed": true
+    },
+    {
+      "path": "verification/jorgenson-degeneration-plumbing-spin-neck-mode-tests-20261030/receipt.json",
+      "sha256": "a573496d7e690f70d906fd2929bcddb01fcd33e90974a53da3f136d89def798c",
+      "source_config_hashes_match": true,
+      "passed": true
+    },
+    {
+      "path": "verification/jorgenson-degeneration-plumbing-spin-neck-dbar-20261030/receipt.json",
+      "sha256": "94a4016f2ebb85b0c6be77c0dd73e707536cdbde90704853a9eed5186292de1b",
+      "source_config_hashes_match": true,
+      "passed": true
+    },
+    {
+      "path": "verification/jorgenson-degeneration-plumbing-spin-central-fermi-20261030/receipt.json",
+      "sha256": "0fa2b88817b04dda1ec71efcb220a932c2d9e8d61077ba16d064bcd44dcb16b7",
+      "source_config_hashes_match": true,
+      "passed": true
+    },
+    {
+      "path": "verification/jorgenson-degeneration-plumbing-spin-radial-mass-20261030/receipt.json",
+      "sha256": "612358df5eb4ca763c62e5cc07be845fd035714df941b22342ef0bf54d0d3f89",
+      "source_config_hashes_match": true,
+      "passed": true
+    },
+    {
+      "path": "verification/jorgenson-degeneration-plumbing-spin-radial-domain-20261030/receipt.json",
+      "sha256": "bd5816e595a221e9999ea1adddfbdf8caddf15fd1663040f7271b62e6e570cea",
+      "source_config_hashes_match": true,
+      "passed": true
+    },
+    {
+      "path": "verification/jorgenson-degeneration-plumbing-spin-local-comparison-20261030/receipt.json",
+      "sha256": "a804e482237019ae0bcd7c2da8447a9dd323b449da594f6f4c7e5b13d0375d15",
+      "source_config_hashes_match": true,
+      "passed": true
+    },
+    {
+      "path": "verification/jorgenson-degeneration-plumbing-spin-dbar-native-norm-20261030/receipt.json",
+      "sha256": "f7b3beba9b58c69e28c0c5d2aed016d722188470dd6b93915259bc9e7d085a90",
+      "source_config_hashes_match": true,
+      "passed": true
+    },
+    {
+      "path": "verification/jorgenson-degeneration-plumbing-spin-radial-dbar-energy-20261030/receipt.json",
+      "sha256": "33abe3557b08e2010c0ad5a40191a76c04b40cec9ce740932b5b5b2c7e6af942",
+      "source_config_hashes_match": true,
+      "passed": true
+    },
+    {
+      "path": "verification/jorgenson-degeneration-plumbing-spin-completed-graph-20261030/receipt.json",
+      "sha256": "025a361ab8c0efed3dfe794fd552c0563799c4581315cd897e8c8eb51f7c30ea",
+      "source_config_hashes_match": true,
+      "passed": true
+    },
+    {
+      "path": "verification/jorgenson-degeneration-plumbing-spin-form-metric-20261030/receipt.json",
+      "sha256": "9e1c5840923f0ac2bf01e6ffcc03b9679e79627254a377e05cf44a6b88039562",
+      "source_config_hashes_match": true,
+      "passed": true
+    },
+    {
+      "path": "verification/jorgenson-degeneration-plumbing-spin-hodge-energy-20261030/receipt.json",
+      "sha256": "56da4a79acc84412bdc42946ce54f108a73bd012092560d8c7ad92ebb2db6a8b",
+      "source_config_hashes_match": true,
+      "passed": true
+    },
+    {
+      "path": "verification/jorgenson-degeneration-plumbing-spin-form-laplacian-20261030/receipt.json",
+      "sha256": "60a43f7e1062f208680e3bc74ea683fb274daf2f2992644497b0c7c9e308b362",
+      "source_config_hashes_match": true,
+      "passed": true
+    },
+    {
+      "path": "verification/jorgenson-degeneration-plumbing-spin-native-pairings-20261030/receipt.json",
+      "sha256": "3562116a4b40568a7f99abf8aa912f7b2947d1d7885032e9561cd1b4d9d7de6f",
+      "source_config_hashes_match": true,
+      "passed": true
+    },
+    {
+      "path": "verification/jorgenson-degeneration-plumbing-spin-supported-laplacian-20261030/receipt.json",
+      "sha256": "face817e90c1ee313548c79ca3b8ee4fd2346fab73062f699f7be5188d03ec78",
+      "source_config_hashes_match": true,
+      "passed": true
+    },
+    {
+      "path": "verification/jorgenson-degeneration-plumbing-spin-chart-cutoff-20261030/receipt.json",
+      "sha256": "445e1ddce288f5a4b4b925cea7be01d518244d1d946b6fdb3e6692ee29c5a416",
+      "source_config_hashes_match": true,
+      "passed": true
+    },
+    {
+      "path": "verification/jorgenson-degeneration-plumbing-spin-log-differential-20261030/receipt.json",
+      "sha256": "c0b7b7a83457c3b08c68d51928224e57697c0829c70c18d7d9895cf06109ccad",
+      "source_config_hashes_match": true,
+      "passed": true
+    },
+    {
+      "path": "verification/jorgenson-degeneration-spin-collar-radial-core-20261030/receipt.json",
+      "sha256": "5d510b3d8f7078668f94260a2d3efbef4ca2d2ec643135612d4c0419f6c4fb21",
+      "source_config_hashes_match": true,
+      "passed": true
+    },
+    {
+      "path": "verification/jorgenson-degeneration-plumbing-spin-neck-laplacian-20261030/receipt.json",
+      "sha256": "864fbda5f1375960d1068682167fc4de8af04a280fe9baf4eb03c6adb472886a",
+      "source_config_hashes_match": true,
+      "passed": true
+    },
+    {
+      "path": "verification/jorgenson-degeneration-plumbing-spin-whole-neck-20261030/receipt.json",
+      "sha256": "4d77a30de256c521cc6164ef5dc942f012b8906eb0ce12b6b157d33686c9788f",
+      "source_config_hashes_match": true,
+      "passed": true
+    },
+    {
+      "path": "verification/jorgenson-degeneration-plumbing-spin-operator-norm-20261030/receipt.json",
+      "sha256": "9b70a761fc6d2bdac2999d39a9d2d69602a1782e4b0e2db9a1e0a8a85183eeec",
+      "source_config_hashes_match": true,
+      "passed": true
+    }
+  ],
+  "toolchain": "leanprover/lean4:v4.28.0",
+  "mathlib_commit": "8f9d9cff6bd728b17a24e163c9402775d9e6a365",
+  "limits": {
+    "seconds_per_compiler_command": 180,
+    "queue_wait_excluded": true,
+    "threads_per_compiler": 1,
+    "heartbeats": "default (no increase)"
+  },
+  "audit_scope": "All named declarations/types in the original integrated Hodge quadratic energy module,plus retained original metric consumers and native mode constructor guards.",
+  "terminal_records": [
+    {
+      "name": "build-ClosedOperatorTestGraph",
+      "argv": [
+        "python3",
+        "/private/tmp/arithmetic-cohomology-lean-serial.py",
+        "--owner",
+        "jorgenson-audit",
+        "--cwd",
+        "/Users/pencilbard/.codex/worktrees/jorgenson-analytic-assist/arithmetic_cohomology",
+        "--",
+        "python3",
+        "/private/tmp/jorgenson-lean-command-timeout.py",
+        "180",
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "-o",
+        ".lake/build/lib/lean/RequestProject/Jorgenson/Degeneration/ClosedOperatorTestGraph.olean",
+        "RequestProject/Jorgenson/Degeneration/ClosedOperatorTestGraph.lean"
+      ],
+      "exit_code": 0,
+      "started_at_utc": "2026-10-30T09:25:47.143799+00:00",
+      "completed_at_utc": "2026-10-30T09:25:49.217735+00:00",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "build-OriginalCompletionExtension",
+      "argv": [
+        "python3",
+        "/private/tmp/arithmetic-cohomology-lean-serial.py",
+        "--owner",
+        "jorgenson-audit",
+        "--cwd",
+        "/Users/pencilbard/.codex/worktrees/jorgenson-analytic-assist/arithmetic_cohomology",
+        "--",
+        "python3",
+        "/private/tmp/jorgenson-lean-command-timeout.py",
+        "180",
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "-o",
+        ".lake/build/lib/lean/RequestProject/Jorgenson/Degeneration/OriginalCompletionExtension.olean",
+        "RequestProject/Jorgenson/Degeneration/OriginalCompletionExtension.lean"
+      ],
+      "exit_code": 0,
+      "started_at_utc": "2026-10-30T09:25:49.218138+00:00",
+      "completed_at_utc": "2026-10-30T09:25:51.030192+00:00",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "build-OperatorGraphNormBound",
+      "argv": [
+        "python3",
+        "/private/tmp/arithmetic-cohomology-lean-serial.py",
+        "--owner",
+        "jorgenson-audit",
+        "--cwd",
+        "/Users/pencilbard/.codex/worktrees/jorgenson-analytic-assist/arithmetic_cohomology",
+        "--",
+        "python3",
+        "/private/tmp/jorgenson-lean-command-timeout.py",
+        "180",
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "-o",
+        ".lake/build/lib/lean/RequestProject/Jorgenson/Degeneration/OperatorGraphNormBound.olean",
+        "RequestProject/Jorgenson/Degeneration/OperatorGraphNormBound.lean"
+      ],
+      "exit_code": 0,
+      "started_at_utc": "2026-10-30T09:25:51.030519+00:00",
+      "completed_at_utc": "2026-10-30T09:25:52.929213+00:00",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "build-OriginalGraphProjections",
+      "argv": [
+        "python3",
+        "/private/tmp/arithmetic-cohomology-lean-serial.py",
+        "--owner",
+        "jorgenson-audit",
+        "--cwd",
+        "/Users/pencilbard/.codex/worktrees/jorgenson-analytic-assist/arithmetic_cohomology",
+        "--",
+        "python3",
+        "/private/tmp/jorgenson-lean-command-timeout.py",
+        "180",
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "-o",
+        ".lake/build/lib/lean/RequestProject/Jorgenson/Degeneration/OriginalGraphProjections.olean",
+        "RequestProject/Jorgenson/Degeneration/OriginalGraphProjections.lean"
+      ],
+      "exit_code": 0,
+      "started_at_utc": "2026-10-30T09:25:52.929573+00:00",
+      "completed_at_utc": "2026-10-30T09:25:54.870702+00:00",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "build-PlumbingSpinSecondGraphMaps",
+      "argv": [
+        "python3",
+        "/private/tmp/arithmetic-cohomology-lean-serial.py",
+        "--owner",
+        "jorgenson-audit",
+        "--cwd",
+        "/Users/pencilbard/.codex/worktrees/jorgenson-analytic-assist/arithmetic_cohomology",
+        "--",
+        "python3",
+        "/private/tmp/jorgenson-lean-command-timeout.py",
+        "180",
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "-o",
+        ".lake/build/lib/lean/RequestProject/Jorgenson/Degeneration/PlumbingSpinSecondGraphMaps.olean",
+        "RequestProject/Jorgenson/Degeneration/PlumbingSpinSecondGraphMaps.lean"
+      ],
+      "exit_code": 0,
+      "started_at_utc": "2026-10-30T09:25:54.871030+00:00",
+      "completed_at_utc": "2026-10-30T09:25:59.161042+00:00",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "build-PlumbingSpinSecondGraphComparison",
+      "argv": [
+        "python3",
+        "/private/tmp/arithmetic-cohomology-lean-serial.py",
+        "--owner",
+        "jorgenson-audit",
+        "--cwd",
+        "/Users/pencilbard/.codex/worktrees/jorgenson-analytic-assist/arithmetic_cohomology",
+        "--",
+        "python3",
+        "/private/tmp/jorgenson-lean-command-timeout.py",
+        "180",
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "-o",
+        ".lake/build/lib/lean/RequestProject/Jorgenson/Degeneration/PlumbingSpinSecondGraphComparison.olean",
+        "RequestProject/Jorgenson/Degeneration/PlumbingSpinSecondGraphComparison.lean"
+      ],
+      "exit_code": 0,
+      "started_at_utc": "2026-10-30T09:25:59.161412+00:00",
+      "completed_at_utc": "2026-10-30T09:26:14.276480+00:00",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "audit",
+      "argv": [
+        "python3",
+        "/private/tmp/arithmetic-cohomology-lean-serial.py",
+        "--owner",
+        "jorgenson-audit",
+        "--cwd",
+        "/Users/pencilbard/.codex/worktrees/jorgenson-analytic-assist/arithmetic_cohomology",
+        "--",
+        "python3",
+        "/private/tmp/jorgenson-lean-command-timeout.py",
+        "180",
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "Verification/JorgensonDegenerationPlumbingSpinSecondGraphAudit.lean"
+      ],
+      "exit_code": 0,
+      "started_at_utc": "2026-10-30T09:26:14.276842+00:00",
+      "completed_at_utc": "2026-10-30T09:26:59.603550+00:00",
+      "log_sha256": "74699264ead5d421d967c560890c7cef44f91e9079c1c5aab6bd5b6cb7af7f52",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "axiom_gate": {
+    "gate": "listed_axiom_receipts",
+    "expected_count": 38,
+    "observed_count": 38,
+    "missing": {},
+    "unexpected": {},
+    "violations": [],
+    "lean_errors": false,
+    "passed": true,
+    "scope": "Only declarations explicitly listed in the audit source."
+  },
+  "source_gate": {
+    "gate": "source_scan",
+    "files_scanned": 4741,
+    "passed": true,
+    "findings": [],
+    "limitation": "Static token scan only; build and axiom audit are separate gates."
+  },
+  "source_and_config_hashes_unchanged": true,
+  "passed": true
+}
