@@ -16,6 +16,51 @@ is inferred from a smooth-family theorem.
 
 
 
+### Worker K handoff (2026-10-30): after K1–K3; Step 1 proper and Step 2 not done (context limit)
+
+**Done (receipted, pushed):** K1 (canonical rows), K2 (disjoint pairs after twisting), K3 (G's
+rescaling lemma; necessity of tied Serre inputs). See those sections.
+
+**Open, in order, with what is known.**
+1. *Involutivity of `serreOfTrace`* (H's target, unchanged): for `Ω : OmegaData C`,
+   `t' = Ω.w * t⁻¹`, `∃ ε, ε² = 1 ∧ serreOfTrace C (traceDualOf Ω t') =
+   ((C.lamOfEq h).trans (serreOfTrace C (traceDualOf Ω t)).symm).trans (smulOfUnit ε)`.
+   `serreOfTrace = lamQ ≫ (sD t).det ≫ lamP`, `(sD t).det = serreDet' = detQ (hv.comp hS) ≫ detDual`
+   (`TwoChartDuality`, `DualRank`). Suggested pieces, none started:
+   (a) the flipped data `(N, M, β.flip)` is Serre duality data when `(M, N, β)` is and the models are
+   perfect (the flipped `Φ` is `Φ^∨` composed with the double-dual map, up to the sign of `dualD`);
+   (b) for a quasi-isomorphism `f : Q → P^∨[−1]` of two-term perfect complexes,
+   `detQ (f^∨) = (detQ f)^∨` through `detDual`, with an explicit sign `(−1)^{…}` from `detDual`;
+   (c) `traceDualOf Ω t'` against the flip of `traceDualOf Ω t`: `p1BundleData (bm t')` versus
+   `dualM (bm' t)` in the frames `Ω.c0`, `Ω.c1`, `Ω.δe`.
+   K3's `resp762_rescale` shows the involutivity hypothesis is necessary for `Resp762`.
+2. *Multiplicativity*: define the Serre-side `mulLine` analogue (no definition exists), then
+   compatibility of `serreOfTrace (T (ab))` with `T a`, `T b`; `resp761_rescale` shows it is
+   necessary for `Resp761`.
+3. *Step 2, `ε² = 1`* in `Resp761`/`Resp762`: needs 1, 2 and the slot coherence of `canonBiadd`
+   with `prBiadd2` (S76a item 2). With K1, `ε` for the `prSymmDeg` versions differs by the explicit
+   signs of `mDetMulDeg_P1`/`mPrDualDeg_eq'`.
+4. *From K2:* uniqueness of Deligne's symmetry for untwisted `(w, t)` needs a characterization that
+   includes compatibility with `canonBiadd` in the twist `L_{t xᵐ} = L_t ⊗ L_{xᵐ}`.
+
+### Worker K K3: G's rescaling lemma; `Resp761`/`Resp762` need tied Serre inputs (2026-10-30)
+
+Module `Deligne/SerreInvRescale`. Receipt
+`verification/universal_weierstrass/RECEIPT_2026-10-30_K3_serre_rescale.txt`; audit
+`Verification/DeligneK3Audit.lean` (10 reports, all `[propext, Classical.choice, Quot.sound]`).
+
+| Declaration | Statement | Status |
+|---|---|---|
+| `prSerre_trans_smul`, **`var2Pr_trans_smul`** | `var2Pr (sL ≫ c) sO = var2Pr sL sO ≫ c⁻¹` (S76a's informal rescaling claim) | **general** (`P1Cover`) |
+| `mDetDual_trans_smul` | `mDetDual (s ≫ c) = mDetDual s ≫ c²` | **general** (two-chart) |
+| **`resp762_rescale`** | `Resp762 t sL sD sO ∧ Resp762 t (sL ≫ c) sD sO ⇒ c² = 1` | **general** |
+| **`resp761_rescale`** | `Resp761 a b sA sB sAB sO ∧ Resp761 a b (sA ≫ c) sB sAB sO ⇒ c² = 1` | **general** |
+| `unit_eq_of_trans_smul`, `unit_eq_of_comp`, `arrowCongr_trans_smul_left/right`, `smulOfUnit_trans_smulOfUnit` | line algebra | **general** |
+
+So over any ring with a unit `c`, `c² ≠ 1` (e.g. `2 ∈ ℚ`), `Resp761`/`Resp762` are false for some
+choice of independent inputs: Step 1 (involutivity, multiplicativity of `serreOfTrace`) is a
+necessary hypothesis, not only a sufficient one. Not done: Step 1 itself, Step 2 (`ε² = 1`).
+
 ### Worker K K2: disjoint moving sections after twisting; Deligne's symmetry unique (2026-10-30)
 
 Module `Deligne/SymmAvoid`. Receipt
@@ -409,7 +454,7 @@ where explicitly said. The authoritative obligations remain in `DELIGNE_NUMBERED
 | 6.3–6.7 | metric on `⟨L,M⟩`, (6.6.1), admissible metrics | **analytic (Jorgenson)** |
 | 7.1–7.4 | norms of virtual bundles, (7.2.1), (7.3.1), cube (7.4.1) | (7.1)–(7.3): **general** on two-chart curves (D4a, D3b); (7.4.1) when a factor is `𝒪(E)` **general**; fully symmetric (7.4.1) coherence **open** (Codex `ArithmeticNegative*Cube*` track) |
 | 7.5 | (7.5.1) | **general** on `P1Cover` (`var2Pr`, Serre inputs supplied; `var2Trace`/`rr12Omega` with Serre duality from `OmegaData`); **instances** with `OmegaData` built: `ℙ¹_R`, Weierstrass, monogenic/hyperelliptic covers (MG1–MG6) |
-| 7.6 | (7.6.1), (7.6.2), compatibility with (7.5.1) | both structures on both sides: **general** (D4f-1, S76a); compatibility up to sign: **open** (stated as `Resp761`/`Resp762`) |
+| 7.6 | (7.6.1), (7.6.2), compatibility with (7.5.1) | both structures on both sides: **general** (D4f-1, S76a), with Deligne's symmetry (K1 `mDetMulDeg`, `mPrDualDeg`); compatibility up to sign: **open** (stated as `Resp761`/`Resp762`); false for independent Serre inputs (K3 `resp761_rescale`, `resp762_rescale`) |
 | 8 | general relative dimension (sketch) | `N = 1` reductions: see §8 ledger (8.1.1 in `C.pr` form **general**; 8.4 sign derived, `prSymm` with true degrees is Deligne's symmetry **general** (H3b `prSymm_isDeligneSymm`); 8.3, 8.5 **analytic**); `N ≥ 2`: **out of scope (curves only)** |
 | 9.1 | (9.1.3), (9.1.4) | (9.1.3) `ic2LineTriv` **general**; (9.1.4) `SES.ic2Add` (VB3) **general** for chart bundles (sign convention `detSESK`) |
 | 9.2–9.6 | uniqueness, first existence proof via torsion sheaves | **open** (not formalized) |

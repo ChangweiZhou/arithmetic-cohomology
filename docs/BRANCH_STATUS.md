@@ -20,6 +20,15 @@ Updated 2026-10-28 for `codex/mumford-branch` (newest entry first; the 2026-10-1
 This page is the branch's current navigation and proof-boundary summary;
 dated reports remain historical evidence.
 
+## Claude worker K K3 and handoff, 2026-10-30: G's rescaling lemma
+
+New module `Deligne/SerreInvRescale` (status doc, "Worker K K3", "Worker K handoff"). **General**:
+`var2Pr_trans_smul` (`var2Pr (sL ≫ c) = var2Pr sL ≫ c⁻¹`), `mDetDual_trans_smul`, and
+`resp762_rescale`/`resp761_rescale` (`Resp76x` for `s` and `s ≫ c` forces `c² = 1`: tied Serre inputs
+are necessary). Serre involutivity/multiplicativity and `ε² = 1` remain open (handoff). Receipt
+`verification/universal_weierstrass/RECEIPT_2026-10-30_K3_serre_rescale.txt` (10 reports,
+`[propext, Classical.choice, Quot.sound]`).
+
 ## Claude worker K K2, 2026-10-30: disjoint moving sections after twisting
 
 New module `Deligne/SymmAvoid` (status doc, "Worker K K2"). **General**, any commutative ring:
