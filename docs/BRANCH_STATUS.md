@@ -20,6 +20,25 @@ Updated 2026-10-28 for `codex/mumford-branch` (newest entry first; the 2026-10-1
 This page is the branch's current navigation and proof-boundary summary;
 dated reports remain historical evidence.
 
+## Claude worker G, 2026-10-30: audit of the ungraded symmetry in downstream results (docs only)
+
+Status doc, "audit of the ungraded symmetry".
+
+*Assumption.* Deligne's symmetry is `(−1)^{deg·deg}·prComm`; that identification and the degree
+function are unproved. Under it:
+- The 9.9(iii) assemblies are unchanged: `var2Pr`, `rr12*` and `hypRR12`.
+- The fourth-power theta forms are unchanged, and so are `thetaGamma`/`p1Mumford`.
+- `thetaBeta` and `thetaVar2P1` change by `(−1)^{g−1}`.
+- `mPrDual` changes by `(−1)^{deg L}`; `mDetMul`, `pairDetDiff` and the `GDiv` difference form
+  change by degree products.
+
+All of these remain isomorphisms; only canonicity is affected.
+
+*Not started (handoff in the status doc):*
+- the degree function;
+- `prSymm` = Deligne's symmetry, via Weil reciprocity on `P1Cover`;
+- the Serre compatibility steps.
+
 ## Claude worker G, 2026-10-30: paper-level ledger (curves only); Problems 2.1–2.2 ledger
 
 Status doc, top: one row per numbered section of the paper (§1–§11), marked general / instances

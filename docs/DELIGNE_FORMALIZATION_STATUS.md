@@ -16,6 +16,52 @@ is inferred from a smooth-family theorem.
 
 
 
+### Worker G: audit of the ungraded symmetry `prComm`/`pairDetComm` in downstream results (2026-10-30)
+
+**Assumption behind every row.** Deligne's symmetry is taken to be `(−1)^{deg L·deg M}·prComm`
+(S8a's `prSymm` with the true degrees). That identification is **not proved**, and neither the
+degree function on `L_u` nor its additivity exists on the branch. The degree identities used
+below, such as `deg L_a + deg L_b = deg L_{ab}` and `deg ω = 2g − 2`, are therefore
+**assumptions**.
+
+**What the sign column means.** "Sign" is the factor by which a result changes if every swap in
+it is replaced by Deligne's symmetry. Every result below is a correct isomorphism either way. The
+question is only whether it is Deligne's canonical one. A change by a sign never affects
+"up to sign" statements, such as `ε² = 1` in `Resp76x`.
+
+| Result | Swaps used | Sign | Matters? |
+|---|---|---|---|
+| D3b-1 `pairDetDiff` | `⟨M,𝒪(E)⟩`, `⟨M,𝒪(D)⟩` | `(−1)^{deg M (deg D + deg E)}` | canonicity only |
+| D3b-1 `pairDetTwoCharts` | `D`, `D₀`, `D₁` with `deg D = deg D₀ + deg D₁` | `+1` | no |
+| D3b-1 `pairDetAddLeft` | `⟨bE,a⟩`, `⟨a,b⟩`, `⟨a,𝒪(E)⟩` | `+1` | no |
+| D3b-2 `GDiv` difference form (`GenDivisor` l. 371–372) | `⟨x,𝒪(E)⟩`, `⟨x,𝒪(D)⟩`, `c = 𝒪(D − E)` | `(−1)^{deg x · deg c}` | canonicity only |
+| RR4 `prPairTriv` (`a b = 1`) | `⟨t,a⟩`, `⟨t,b⟩` | `(−1)^{deg t (deg a + deg b)} = +1` | no |
+| RR4–RR7, VB4, MG2, MG6 `var2Pr`, `var2Trace`, `rr12P1`, `rr12Trace`, `rr12Omega`, `rr12Vec`, `wRR12Mono`, `wRR12Vec`, `hypRR12` | only through `prPairTriv` | `+1` | **no: the 9.9(iii) assemblies are unaffected** |
+| MT1 `thetaSω` (`w = s²`), `thetaGamma`; MT2 `p1Mumford` (via `thetaGamma`) | `⟨s,w⟩` (twice in `thetaGamma`) | `(−1)^{deg s · 2 deg s} = +1` | no |
+| MT1 `thetaBeta` | `⟨s,s⁻¹⟩` | `(−1)^{deg S} = (−1)^{g−1}` | yes for canonicity when `g` is even (e.g. `ℙ¹`, `g = 0`); `+1` for odd `g` (Weierstrass `g = 1`, `hypThetaOdd`) |
+| MT1 `thetaVar2P1` | `thetaBeta` once | `(−1)^{g−1}` | as `thetaBeta` |
+| MT1/RR1 `thetaMumfordP1`, `thetaMumfordSerre`, `thetaTrace`, `thetaOmega`, `hypTheta`, `wThetaMono`, `thetaP1Line` | `thetaBeta` inside `thetaVar2`, raised to the 4th power (`theta8`) | `(±1)^4 = +1` | no |
+| D4f-1 `mDetMul` | `⟨L,N⟩ → ⟨N,L⟩` (cross term) | `(−1)^{deg L deg N}` | canonicity of (7.6.1) only |
+| S76a `prBiadd2`, `mPrMul` | `⟨x,yz⟩`, `⟨y,x⟩`, `⟨z,x⟩` | `+1` | no |
+| S76a `mPrDual` | `⟨wt⁻¹, t⁻¹⟩` | `(−1)^{(2g−2−d)d} = (−1)^d`, `d = deg L` | sign of `Resp762`'s `ε` only; `ε² = 1` unaffected |
+
+**Handoff for the coordinator's step order (3, then 1, then 2). Not started; context limit.**
+- **3a. Degree.** Define `deg u := χ(L_u) − χ(𝒪)`. Here `χ(B)` is the Euler characteristic of
+  `B`'s window model, `p₀` minus the number of `P¹` columns. Then prove:
+  - `χ` is model-independent (from D1c `modelIso` / D3d-2a window growth `stepW_extend`);
+  - `deg(ab) = deg a + deg b`, via a presentation `L_t = 𝒪(div ξ − div eₙ)`, which should give
+    `deg L_t = ξ.d − n·C.d` (to be proved), and the rank additivity in D3d-2b `fstep_comp`.
+- **3b. Comparing `prSymm` with Deligne's symmetry.** There is no definition of Deligne's
+  symmetry on the branch to compare against.
+  - Natural characterization: on symbols `⟨σ,τ⟩` (S8a `prSymb`) for disjoint moving sections,
+    `⟨σ,τ⟩ ↦ ⟨τ,σ⟩`.
+  - Proving that `prSymm` does this is Weil reciprocity on `P1Cover`: D3d-2c's character `χ`
+    must be computed as `f ↦ f(div ·)`, with the `(−1)^{deg·deg}` sign of D3's
+    `weil_reciprocity`.
+  - This is the main open step. Regression test: `P1Cover.self` against D3's `symmetry_sign`.
+- **1. Serre inputs.** Prove involutivity and multiplicativity of `serreOfTrace (traceDualOf Ω t)`.
+- **2. `ε² = 1`.** See the S76a handoff above.
+
 ### Paper-level ledger, curves only (worker G, 2026-10-30)
 
 Scope: relative curves (`N = 1`), by user decision; statements that exist only for relative
