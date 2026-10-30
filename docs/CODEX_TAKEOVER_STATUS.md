@@ -1,3 +1,13 @@
+# Current intrinsic arithmetic-surface Faltings–Riemann–Roch target
+
+For each original arithmetic-surface line bundle L,the intrinsic target remains χ(L)=(L·L−κ_ω(L))/2+χ(0),with ω=omegaAdj and its canonical residue/Green metric. The final intrinsic line-bundle theorem is OPEN;the historical divisor draft is not accepted as completion.
+
+Latest checked direct input (2026-10-30):the SAME original arithmetic Cartier lift generates the actual analytic point ideal on a produced common principal chart,has positive original Green coefficient,and satisfies the literal punctured Green/absolute-section quotient limit. No kernel,derivative,Jacobian,derivation,free Green weight or metric-comparison premise is supplied. This is active live rr source,not a standalone source substitute;see verification/faltings-actual-cartier-green-metric-20261030/receipt.json. Green construction remains CLOSED/reused.
+
+Immediate remaining chain:whole original inverse-Cartier fibre metric (including ALL OTHER actual support Green values)→SAME-e canonical tensor norm equals native1798 core→checked7d6 determinant degree→canonical ν-induced Haar measures and SAME nonacyclic insertion scalar retaining integral H1/torsion→horizontal/quadratic/hGI-connectedness and intrinsic presentation-independent line-bundle RR in one coherent terminal closure. Published8076 provides actual term/full-HR1 Haar readback and produced H1 torsion finiteness;it does not supply canonical measures or the insertion scalar.
+
+---
+
 # Faltings–Riemann–Roch critical path — 2026-10-28
 
 Owner: Codex Faltings subagent. Publication: codex/faltings-branch, private
