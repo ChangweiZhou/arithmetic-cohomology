@@ -94,21 +94,20 @@ theorem exists_smul_mem (hspan : Submodule.span K (B : Set L) = ⊤) (x : L) :
     have hs0 : s ≠ 0 := nonZeroDivisors.ne_zero hs
     refine ⟨s * a, mul_ne_zero hs0 ha, r • β, ?_⟩
     have hsK : algebraMap A K s ≠ 0 := IsFractionRing.to_map_ne_zero_of_mem_nonZeroDivisors hs
-    rw [Subalgebra.coe_smul, hβ, ← hk, smul_smul, smul_smul]
+    rw [Subalgebra.coe_smul, hβ, ← hk, smul_smul]
     rw [← algebraMap_smul (A := K) (s * a), ← algebraMap_smul (A := K) (r * a)]
     rw [smul_smul]
     congr 1
     rw [map_mul, map_mul]
     field_simp
 
-omit [IsDiscreteValuationRing A] in
 theorem one_mem_traceDual_one : (1 : L) ∈ (1 : Submodule B L)ᵛ := by
   rw [Submodule.mem_traceDual]
   intro a ha
   obtain ⟨β, rfl⟩ := exists_of_mem_one B ha
   rw [Algebra.traceForm_apply, one_mul]
   have hint : IsIntegral A (β : L) := (Algebra.IsIntegral.isIntegral β).map B.val
-  have := Algebra.isIntegral_trace (R := A) (K := K) hint
+  have := Algebra.isIntegral_trace (R := A) (L := K) (F := L) hint
   exact IsIntegrallyClosed.isIntegral_iff.mp this
 
 omit [IsDiscreteValuationRing A] in
@@ -227,7 +226,7 @@ theorem traceDual_eq_jacobian_inv (hφs : Function.Surjective φ) (hf : ∀ i, �
   have hinj := tensorToField_injective (K := K) hinjA B.val bA bL hbA
   have hdual : ∀ k, bL.traceDual k ∈ (1 : Submodule B L)ᵛ := by
     intro k
-    have h := traceDual_span_of_basis A (1 : Submodule B L) bL hbL
+    have h := Submodule.traceDual_span_of_basis A (1 : Submodule B L) bL hbL
     have : bL.traceDual k ∈ ((1 : Submodule B L)ᵛ).restrictScalars A := by
       rw [h]; exact Submodule.subset_span ⟨k, rfl⟩
     exact this
@@ -256,13 +255,15 @@ theorem traceDual_eq_jacobian_inv (hφs : Function.Surjective φ) (hf : ∀ i, �
         rw [← hγ]; exact val_mem_one B γ
       | succ m ih =>
         rintro ⟨γ, hγ⟩
+        have hγval : B.val γ = ϖ ^ (m + 1) • (J⁻¹ * y) := hγ
         have hEq : (γ ⊗ₜ[A] (1 : B)) * z = ϖ • (ϖ ^ m • Z) := by
           apply hinj
           rw [map_mul, ← hwdef, hwe, map_smul, map_smul, hZ, tensorToField_tmul, map_one,
-            ← mul_assoc, Algebra.TensorProduct.tmul_mul_tmul, mul_one, hγ, smul_smul, ← pow_succ',
-            ← smul_mul_assoc, TensorProduct.smul_tmul']
-          congr 2
-          rw [smul_mul_assoc, mul_comm, ← mul_assoc, mul_inv_cancel₀ hJ, one_mul]
+            ← mul_assoc, Algebra.TensorProduct.tmul_mul_tmul, mul_one, hγval, smul_smul, ← pow_succ',
+            smul_mul_assoc]
+          have hcancel : J⁻¹ * y * J = y := by
+            rw [mul_comm J⁻¹ y, mul_assoc, inv_mul_cancel₀ hJ, mul_one]
+          rw [hcancel, ← TensorProduct.smul_tmul', smul_mul_assoc]
         obtain ⟨γ', hγ'⟩ := hF γ _ hEq
         refine ih ⟨γ', ?_⟩
         have h1 : ((ϖ • γ' : B) : L) = ϖ • (γ' : L) := rfl

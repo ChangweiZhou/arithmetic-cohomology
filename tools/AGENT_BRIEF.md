@@ -36,6 +36,15 @@ expansion / instance placement; never add hypotheses that make it trivially true
   module name (e.g. /tmp/claude-0/out_<Module>_N.txt, rr/Scratch_<Module>_N.lean); never use
   short shared names like sa.txt — other agents run in parallel and would overwrite them.
 
+- REUSE BEFORE BUILDING (avoid rebuilding the wheel): before writing any new lemma, search
+  not only our tree but also the parallel branches origin/codex/faltings-branch,
+  origin/codex/drr-branch (Deligne RR), origin/codex/mumford-branch, origin/jorgenson/branch:
+  `git -C /home/user/falt grep -n <pattern> origin/codex/drr-branch -- rr RequestProject` etc.
+  If an equivalent result exists there, report it and prefer porting it (copy the file with
+  `git -C /home/user/falt show <branch>:<path> > <path>` only if your task allows it) over
+  re-proving. Note duplicate-declaration clashes: ported files must not redefine names that
+  already exist in our tree.
+
 ## Known fixes (from earlier repairs)
 - A local notation used inside a `variable` binder type silently becomes `sorry`: expand it.
 - A notation followed by `.field` lexes as one identifier: write `(N).field`.
