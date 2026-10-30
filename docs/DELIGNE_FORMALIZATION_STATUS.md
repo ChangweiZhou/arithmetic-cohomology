@@ -16,6 +16,24 @@ is inferred from a smooth-family theorem.
 
 
 
+### Worker H H3a: the degree `deg L_u = χ(L_u) − χ(𝒪)` on `P1Cover`s (2026-10-30)
+
+Modules `Deligne/Degree`, `Deligne/DegreeHyp`. Receipt
+`verification/universal_weierstrass/RECEIPT_2026-10-30_H3a_degree.txt`; audit
+`Verification/DeligneH3aAudit.lean` (14 reports, `[propext, Classical.choice, Quot.sound]`).
+
+| Declaration | Statement | Status |
+|---|---|---|
+| `model_euler_eq` | two perfect models of one two-term complex have the same `p₀ − p₁` (a lift is a quasi-isomorphism, then `IsQIso.euler`) | **general** (any nontrivial ring) |
+| `CBun.eulerChar`, `eulerChar_eq_of_model` | `χ(B) = p₀ − n` of the window model; equal to `q₀ − q₁` for **any** perfect model of `B`'s Čech complex | **general** |
+| `GDiv.eulerChar_step` | a divisor step `B' → B` with `rk Γ(D, B\|_D) = v` gives `χ(B) = χ(B') + v` | **general** |
+| `P1Cover.degL u` | `deg L_u := χ(L_u) − χ(𝒪)` | **general** (every `P1Cover`, connected base) |
+| `degL_mul_mov`, `degL_mov` | `deg(L_y L_w) = deg L_y + rk 𝒪_{div σ}`; `deg L_w = rk 𝒪_{div σ}` for a moving section `σ` | **general** |
+| **`degL_mul`**, `degL_inv`, `degL_zpow` | `deg(ab) = deg a + deg b` (through a presentation `L_b = 𝒪(div ξ − div eₙ)`, `exists_pres`) | **general** |
+| `quotX`, `eSec_one_d`, **`degL_xU_zpow`** | `A₀/(x₀) ≃ R^d`; `deg L_{xᵏ} = k·d`, `k ∈ ℤ` (sign: D4d-1's `L_{u xⁿ} = L_u(nE)`, `E = π^*∞`, so `+`) | **general** |
+| `degL_self` | regression, `ℙ¹_R` (`P1Cover.self`): `deg L_{xᵏ} = k` | instance |
+| `hypOmega_w`, **`hyp_degL_omega`** | regression, hyperelliptic of every genus: MG6's `ω = L_{x^{g−1}}`, `deg ω = 2g − 2` | instance family (all `g`) |
+
 ### Worker G: audit of the ungraded symmetry `prComm`/`pairDetComm` in downstream results (2026-10-30)
 
 **Assumption behind every row.** Deligne's symmetry is taken to be `(−1)^{deg L·deg M}·prComm`

@@ -1,0 +1,70 @@
+# Receipt (targeted: the listed modules' oleans were deleted and rebuilt; imports are covered by earlier receipts)
+date_utc: 2026-10-30T19:39:31Z
+git_head_before_commit: c09aef0bf89f50fefb4d244a86306214c0702c1b
+lean: Lean (version 4.28.0, x86_64-unknown-linux-gnu, commit 7e01a1bf5c70fc6167d49c345d3bf80596e9a79b, Release)
+lake: Lake version 5.0.0-src+7e01a1b (Lean version 4.28.0)
+mathlib checkout HEAD: 8f9d9cff6bd728b17a24e163c9402775d9e6a365
+
+## sha256 of checked sources
+0dde705bd316e947556e33a29562801087f4066c61b08116f84bc2b6bc96fcbf  RequestProject/Deligne/Degree.lean
+d6ae9f1b064346b377ad660a5e1e4e680efd301f1ae3fd0c33fdbfff4af4534c  RequestProject/Deligne/DegreeHyp.lean
+1eea21eba69737436d72fcdd575a6e40cec828fcb1e34a5c52fe83d133d4e0ee  Verification/DeligneH3aAudit.lean
+
+## command 1: lake build RequestProject.Deligne.Degree RequestProject.Deligne.DegreeHyp
+⚠ [2312/2393] Replayed RequestProject.Deligne.DetExact
+⚠ [2313/2393] Replayed RequestProject.Deligne.DetCompat
+⚠ [2371/2393] Replayed RequestProject.Deligne.LineInvertible
+⚠ [2373/2393] Replayed RequestProject.Deligne.TwoTermComp
+⚠ [2766/2822] Replayed RequestProject.Deligne.HermitianCompare
+⚠ [2767/2822] Replayed RequestProject.Deligne.TwoTermModel
+⚠ [2768/2822] Replayed RequestProject.Deligne.TwoTermBaseChange
+⚠ [2770/2822] Replayed RequestProject.Deligne.Norm
+⚠ [2774/2822] Replayed RequestProject.Deligne.LocSign
+⚠ [2775/2822] Replayed RequestProject.Deligne.GradedLine
+⚠ [2776/2822] Replayed RequestProject.Deligne.DetFunctor
+⚠ [2777/2822] Replayed RequestProject.Deligne.ComplexSES
+⚠ [2784/2822] Replayed RequestProject.Deligne.CohModel
+⚠ [2787/2822] Replayed RequestProject.Deligne.UniversalModel
+⚠ [2788/2822] Replayed RequestProject.Deligne.TwoChart
+⚠ [2789/2822] Replayed RequestProject.Deligne.DualComplex
+⚠ [2790/2822] Replayed RequestProject.Deligne.TwoChartDuality
+⚠ [2826/3057] Replayed RequestProject.Deligne.NormVirtual
+⚠ [8054/8097] Replayed RequestProject.Deligne.ProjectiveLine
+⚠ [8056/8097] Replayed RequestProject.Deligne.LatticeDuality
+⚠ [8067/8097] Replayed RequestProject.Deligne.P1Duality
+⚠ [8070/8097] Replayed RequestProject.Deligne.DetPairing
+⚠ [8072/8097] Replayed RequestProject.Deligne.StepCanon
+⚠ [8073/8097] Replayed RequestProject.Deligne.StepComp
+⚠ [8074/8097] Replayed RequestProject.Deligne.SerreData
+⚠ [8075/8097] Replayed RequestProject.Deligne.P1Bundle
+⚠ [8076/8097] Replayed RequestProject.Deligne.P1Cover
+⚠ [8077/8097] Replayed RequestProject.Deligne.MovingLemma
+⚠ [8078/8097] Replayed RequestProject.Deligne.Canonicity
+⚠ [8079/8097] Replayed RequestProject.Deligne.Reciprocity
+⚠ [8080/8097] Replayed RequestProject.Deligne.CanonicalPairing
+⚠ [8083/8097] Replayed RequestProject.Deligne.WeierstrassTrace
+⚠ [8084/8097] Replayed RequestProject.Deligne.WeierstrassVar2
+✔ [8096/8097] Built RequestProject.Deligne.Degree (10s)
+✔ [8097/8097] Built RequestProject.Deligne.DegreeHyp (6.5s)
+Build completed successfully (8097 jobs).
+exit_code: 0
+
+## command 2: lake env lean Verification/DeligneH3aAudit.lean
+'ArithCoh.Deligne.model_euler_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.CBun.eulerChar_eq_of_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.GDiv.eulerChar_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.P1Cover.degL_mul_mov' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.P1Cover.degL_mov' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.P1Cover.degL_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.P1Cover.degL_inv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.P1Cover.degL_zpow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.P1Cover.eSec_one_d' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.P1Cover.degL_xU_zpow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.P1Cover.degL_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.Mgc.MonoData.xPow_eq_zpow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.Mgc.hypOmega_w' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.Mgc.hyp_degL_omega' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit_code: 0
+
+## source scan: grep -nwE sorry|admit|axiom|unsafe|implemented_by|native_decide (lines containing #print axioms removed)
+(no matches)

@@ -51,6 +51,20 @@ what each item asks and which curve parts the branch proves:
 
 The problems themselves stay open. Documentation only; no new Lean.
 
+## Claude worker H H3a, 2026-10-30: the degree of `L_u` on `P1Cover`s
+
+New modules `Deligne/Degree`, `Deligne/DegreeHyp` (status doc, "Worker H H3a").
+
+**General**, every `P1Cover` over a connected base:
+- `model_euler_eq`, `CBun.eulerChar_eq_of_model`: `χ` of a perfect model is model-independent.
+- `degL u = χ(L_u) − χ(𝒪)`; `degL_mul`: `deg(ab) = deg a + deg b`; `degL_xU_zpow`: `deg L_{xᵏ} = k·d`.
+
+**Regressions:** `degL_self` (`ℙ¹_R`: `deg L_{xᵏ} = k`), `hyp_degL_omega` (hyperelliptic, every `g`:
+`deg ω = 2g − 2`).
+
+Receipt `verification/universal_weierstrass/RECEIPT_2026-10-30_H3a_degree.txt` (14 reports,
+standard axioms).
+
 ## Claude worker G S76a, 2026-10-30: (7.6) on the pairing side in `C.pr` form
 
 New module `Deligne/Sec76Pair` (status doc, "Worker G S76a").
