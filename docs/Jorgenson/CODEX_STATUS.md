@@ -3,6 +3,18 @@
 Updated 2026-10-29. Assignment: `CODEX_ASSIGNMENT.md`. Root Lean additions are under
 `RequestProject/Jorgenson/Degeneration/`; separately owned checked cross-branch inputs are integrated unchanged.
 
+## Latest checked actual global dbar mode pullback
+
+The SAME actual global spin section's original dbar coefficient pulls back through the
+logarithmic half-frame with the genuine conjugate tangent-coordinate Jacobian. Its exact
+anti-periodic first-order radial formula and squared norm identity are proved. The original
+L2 embedding belongs to the SAME closed global dbar domain and that operator returns the
+original smooth dbar. Two fresh owners/9 ordinary standard-only reports, all actual types
+and retained literal original test/native-coordinate constructors PASS at default limits.
+This is the unscaled coefficient operator: central model placement, integrated physical
+unitary, paper metric/Laplacian normalization and full graph comparison remain OPEN.
+Receipt: `verification/jorgenson-degeneration-plumbing-spin-neck-dbar-20261030/receipt.json`.
+
 ## Latest checked actual neck modes: compact radial tests give native spin sections
 
 Compact smooth radial profiles now give GLOBAL smooth COMPACT annulus coefficients by proved

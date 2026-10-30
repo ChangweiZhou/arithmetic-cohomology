@@ -1,0 +1,81 @@
+[
+  {
+    "name": "build-SpinLogDbarPullback",
+    "argv": [
+      "python3",
+      "/private/tmp/arithmetic-cohomology-lean-serial.py",
+      "--owner",
+      "jorgenson-audit",
+      "--cwd",
+      "/Users/pencilbard/.codex/worktrees/jorgenson-analytic-assist/arithmetic_cohomology",
+      "--",
+      "python3",
+      "/private/tmp/jorgenson-lean-command-timeout.py",
+      "180",
+      "lake",
+      "env",
+      "lean",
+      "-j1",
+      "-o",
+      ".lake/build/lib/lean/RequestProject/Jorgenson/Degeneration/SpinLogDbarPullback.olean",
+      "RequestProject/Jorgenson/Degeneration/SpinLogDbarPullback.lean"
+    ],
+    "exit_code": 0,
+    "started_at_utc": "2026-10-30T02:19:13.597652+00:00",
+    "completed_at_utc": "2026-10-30T02:19:23.745788+00:00",
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "name": "build-PlumbingSpinNeckDbar",
+    "argv": [
+      "python3",
+      "/private/tmp/arithmetic-cohomology-lean-serial.py",
+      "--owner",
+      "jorgenson-audit",
+      "--cwd",
+      "/Users/pencilbard/.codex/worktrees/jorgenson-analytic-assist/arithmetic_cohomology",
+      "--",
+      "python3",
+      "/private/tmp/jorgenson-lean-command-timeout.py",
+      "180",
+      "lake",
+      "env",
+      "lean",
+      "-j1",
+      "-o",
+      ".lake/build/lib/lean/RequestProject/Jorgenson/Degeneration/PlumbingSpinNeckDbar.olean",
+      "RequestProject/Jorgenson/Degeneration/PlumbingSpinNeckDbar.lean"
+    ],
+    "exit_code": 0,
+    "started_at_utc": "2026-10-30T02:19:23.746448+00:00",
+    "completed_at_utc": "2026-10-30T02:19:34.303877+00:00",
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "name": "audit",
+    "argv": [
+      "python3",
+      "/private/tmp/arithmetic-cohomology-lean-serial.py",
+      "--owner",
+      "jorgenson-audit",
+      "--cwd",
+      "/Users/pencilbard/.codex/worktrees/jorgenson-analytic-assist/arithmetic_cohomology",
+      "--",
+      "python3",
+      "/private/tmp/jorgenson-lean-command-timeout.py",
+      "180",
+      "lake",
+      "env",
+      "lean",
+      "-j1",
+      "Verification/JorgensonDegenerationPlumbingSpinNeckDbarAudit.lean"
+    ],
+    "exit_code": 0,
+    "started_at_utc": "2026-10-30T02:19:34.304298+00:00",
+    "completed_at_utc": "2026-10-30T02:20:31.314067+00:00",
+    "log_sha256": "7fca8871e94dad738f17085bdb5e3e5e4a3ce2f361155468cb5a0f79fd2fbd2d",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+]

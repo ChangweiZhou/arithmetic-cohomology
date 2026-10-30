@@ -1,0 +1,25 @@
+import RequestProject.Jorgenson.Degeneration.SpinLogDbarPullback
+import RequestProject.Jorgenson.Degeneration.PlumbingSpinNeckDbar
+import RequestProject.Jorgenson.Degeneration.PlumbingGraftedMetric
+
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.logCoefficient_localDbar
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinNeckMode_dbar_coefficient
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinNeckMode_dbar_pullback
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinNeckMode_dbar_firstOrder
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinNeckMode_dbar_norm
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinNeckMode_onSmooth
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedMetric_exterior_weight
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedMetric_neck_weight
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedCoreLength_exact
+
+#check @ArithCoh.Jorgenson.Degeneration.Spin.logCoefficient_localDbar
+#check @ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinNeckMode_dbar_coefficient
+#check @ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinNeckMode_dbar_pullback
+#check @ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinNeckMode_dbar_firstOrder
+#check @ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinNeckMode_dbar_norm
+#check @ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinNeckMode_onSmooth
+#check @ArithCoh.Jorgenson.Degeneration.Plumbing.graftedMetric_exterior_weight
+#check @ArithCoh.Jorgenson.Degeneration.Plumbing.graftedMetric_neck_weight
+#check @ArithCoh.Jorgenson.Degeneration.Plumbing.graftedCoreLength_exact
+#print ArithCoh.Jorgenson.Degeneration.Spin.annulusModeTest
+#print ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinNeckModeNativeCoordinate
