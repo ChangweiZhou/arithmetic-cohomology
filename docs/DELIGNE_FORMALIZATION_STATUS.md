@@ -16,6 +16,42 @@ is inferred from a smooth-family theorem.
 
 
 
+### Worker C MT1: theta-characteristic inputs and genus-one Mumford on Deligne's lines (2026-10-30)
+
+Modules `Deligne/MumfordTheta.lean`, `Deligne/MumfordWeierstrass.lean`. Receipt
+`verification/universal_weierstrass/RECEIPT_2026-10-30_MT1_theta_weierstrass_mumford.txt`;
+audit `Verification/DeligneMT1Audit.lean` (21 reports, `[propext, Classical.choice, Quot.sound]`
+or fewer).
+
+| Declaration | Statement | Status |
+|---|---|---|
+| `RR.MumfordIso R λO W` | `⨂^12 λO ≃ W`: the type of A's `μ` (`rr12`, `rr12Chart`, `thetaMumford`) | definition; an inhabitant is a **hypothesis** unless it is an instance below |
+| `P1Cover.pr C a t` | `⟨L_a, L_t⟩ := pairDet (L 1) (L a) (L t) (L (a t))` | definition |
+| `P1Cover.prComm`, `prOne`, `prInvTriv` | symmetry (`pairDetComm`); `⟨𝒪, L_t⟩ ≃ R` (swap element); `⟨L_a,L_t⟩ ⊗ ⟨L_{a⁻¹},L_t⟩ ≃ R` (`canonBiadd`) | **general**, proved |
+| `P1Cover.thetaBeta hw` | `⟨S, S ⊗ ω^{-1}⟩ ≃ ⟨S,S⟩^∨` for `S = L_s`, `ω = L_w`, `hw : s * s = w` | **general**, proved |
+| `P1Cover.thetaGamma hw` | `⟨ω, ω⟩ ≃ ⨂^4 ⟨S,S⟩` (`canonBiadd` in both slots) | **general**, proved |
+| `P1Cover.thetaVar2P1 hw νS` | `(λS ⊗ λS) ⊗ ⟨S,S⟩ ≃ λO ⊗ λO` | **general**; hypothesis `νS` |
+| `P1Cover.thetaMumfordP1 hw νS μ` | `⨂^4 ((λS ⊗ λS) ⊗ λO) ≃ R` | **general**; hypotheses `νS : Hom(λO,λS)^{⊗2} ≃ ⟨S, S⊗ω^{-1}⟩` ((7.5.1) in the `pairDet` line) and `μ : MumfordIso R λO ⟨ω,ω⟩` |
+| `RR.wLamEquiv W` | `rrLamO (weierstrassData W) ≃ lambdaO W` (`⋀¹`, `dualTensorHomEquiv`; no choices) | **instance only** (Weierstrass), proved |
+| `RR.wMumford W`, `wMumford_section` | `MumfordIso k λO k`; Mumford section `Δ·ell^{⊗12}` (`= Δ·wGen^{⊗12}`, `wMumfordSection_eq`) ↦ `Δ` | **instance only**, proved |
+| `RR.wMumC2 hΔ`, `wMumC2_section` | `MumfordIso k λO (c2Line W)`, section ↦ canonical section of `𝒪(Δ)` | **instance only** (`Δ` a non-zero-divisor), proved |
+| `RR.wRR12 W m E` | `rr12Chart` with `L = 𝒪(3m·O)`, `μ = wMumford`: 9.9(iii) with no Mumford hypothesis | **instance only** |
+
+Notes.
+- D4c-2's `lam0Equiv` (`WeierstrassTwist.lean`) and `LambdaCompare.lean`'s `lam0Equiv` have the
+  same full name `ArithCoh.UniversalWeierstrass.lam0Equiv`, so the two modules cannot be imported
+  together. `wLamEquiv` replaces the chain on the common model `H⁰ →0 H¹`.
+- The `𝔾ₘ`/change-of-variables invariance, base change and the uniqueness up to sign over
+  `ℤ[a]` (`universalWeierstrass_mumford_M1`) are stated on the old line; they transport along the
+  fixed `wLamEquiv` and are not restated.
+- **Exponent of the theta form.** Deligne §9.8 says only that `det Rf_*𝒪` is a twelfth root of
+  `⟨ω,ω⟩` (Mumford) and that `det Rf_*(L − 𝒪)` is a square root of `⟨L, L⊗ω^{-1}⟩` (7.5).
+  These give `λ(S)^{⊗2} ⊗ λ(𝒪)^{⊗-2} ≅ ⟨S,S⟩^{-1}` and `⟨S,S⟩^{⊗4} ≅ λ(𝒪)^{⊗12}`, so
+  `(λ(S)^{⊗2} ⊗ λ(𝒪))^{⊗4} ≅ 𝒪`. 9.9(iii) for `L = S` gives nothing more: it is built from the
+  same two inputs. A square root `λ(S)^{⊗2} ⊗ λ(𝒪) ≅ 𝒪` would need `⟨S,S⟩ ≅ λ(𝒪)^{⊗3}`, a
+  cube root of Mumford, which the paper does not supply. It is not formalized.
+- Open: genus 0 on `ℙ¹_R`; `νS` in `pairDet` form (comparison of `var2OfSerreData`'s norm line
+  with `pairDet` through `pairDetDivisor`).
 ### Chart track RR2: (7.5.1) and Theorem 9.9 for `det E = 𝒪(D − D')` (2026-10-30)
 
 New module `Deligne/RRDiff`. Receipt
@@ -378,6 +414,19 @@ invertible `R`-modules. In the shapes below, `λE`, `λO` and `λD` stand for `�
   `Hom(⟨𝒪(D),ω⟩, ⟨𝒪(D),L⟩)`.
 - `rr12ChartDiff SD SO SA D D' E μ …`: the case `det E = 𝒪(D − D')`, with
   `P = rrPairL SD SO D ⊗ Dual(rrPairL SD SA D')`. `nuChartDiff` is its (7.5.1) input.
+
+Worker C (MT1, `Deligne/MumfordTheta.lean`, `Deligne/MumfordWeierstrass.lean`):
+- `MumfordIso R λO W := ⨂^12 λO ≃ₗ[R] W` (namespace `RR`): the type of `μ`.
+- `P1Cover.thetaBeta hw : C.pr s (s * w⁻¹) ≃ Dual (C.pr s s)` and
+  `P1Cover.thetaGamma hw : C.pr w w ≃ ⨂^4 (C.pr s s)`, for `hw : s * s = w` (theta
+  characteristic `S = L_s`, `ω = L_w`); proved from `canonBiadd` (general).
+- `P1Cover.thetaMumfordP1 hw νS μ : ⨂^4 ((λS ⊗ λS) ⊗ λO) ≃ R`, `λS = (C.L s).lam`,
+  `λO = (C.L 1).lam`; hypotheses `νS` ((7.5.1) for `S`) and `μ : MumfordIso R λO (C.pr w w)`.
+  This is the algebraic input for `MumfordNormData.deligne`. Only if the analytic side shows
+  the isomorphism is an isometry (up to its own constants) does it give
+  `4·(2·log‖λS‖ + log‖λO‖) = const`, i.e. Jorgenson (1.6). No metric statement is made here.
+- `RR.wMumford W : MumfordIso k (rrLamO (weierstrassData W)) k` (section ↦ `Δ`) and
+  `RR.wMumC2 hΔ : MumfordIso k (rrLamO (weierstrassData W)) (c2Line W)`: genus-one instances.
 
 The analytic side should use the product form `rr12`. Its log-norm identity is
 `12·log‖λE‖ + 12·log‖Ic²‖ = r·log‖W‖ + 6·log‖P‖`. No base-change lemma has landed yet.

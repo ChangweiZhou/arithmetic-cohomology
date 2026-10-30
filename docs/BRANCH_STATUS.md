@@ -20,6 +20,25 @@ Updated 2026-10-28 for `codex/mumford-branch` (newest entry first; the 2026-10-1
 This page is the branch's current navigation and proof-boundary summary;
 dated reports remain historical evidence.
 
+## Claude worker C MT1, 2026-10-30: theta inputs on `P1Cover`, genus-one Mumford on Deligne's lines
+
+New modules: `Deligne/MumfordTheta`, `Deligne/MumfordWeierstrass`.
+
+- `RR.MumfordIso R λO W := ⨂^12 λO ≃ W` names the type of A's Mumford input `μ`.
+- `P1Cover.thetaBeta` (`⟨S,S⊗ω⁻¹⟩ ≃ ⟨S,S⟩⁻¹`) and `P1Cover.thetaGamma` (`⟨ω,ω⟩ ≃ ⟨S,S⟩^{⊗4}`)
+  discharge `RR.thetaMumford`'s biadditivity inputs from `canonBiadd`, for `S = L_s`,
+  `ω = L_w`, `s·s = w`. **General** on `P1Cover`. Result: `P1Cover.thetaMumfordP1`, whose
+  remaining hypotheses are (7.5.1) for `S` in the `pairDet` line (`νS`) and Mumford (`μ`).
+- `RR.wMumford`, `RR.wMumC2`: genus-one instances of `μ` on `rrLamO (weierstrassData W)`,
+  through `RR.wLamEquiv` (old `lambdaO` = Deligne `λ(𝒪)`); sections go to `Δ` and to the
+  canonical section of `𝒪(Δ)`. `RR.wRR12`: 9.9(iii) for the Weierstrass family with no
+  Mumford hypothesis. **Instance only.**
+
+Receipt `verification/universal_weierstrass/RECEIPT_2026-10-30_MT1_theta_weierstrass_mumford.txt`
+(21 reports, standard axioms).
+
+Still open: genus 0 on `ℙ¹_R`; `νS` in `pairDet` form; a square-root theta form, which is not
+in Deligne §9.8–9.9 (only twelfth root of `⟨ω,ω⟩` and (7.5.1)).
 ## Claude chart track RR2, 2026-10-30: (7.5.1)/9.9 for `det E = 𝒪(D − D')`
 
 `Deligne/RRDiff`:
