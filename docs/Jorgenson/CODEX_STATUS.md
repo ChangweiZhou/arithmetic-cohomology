@@ -3,6 +3,20 @@
 Updated 2026-10-29. Assignment: `CODEX_ASSIGNMENT.md`. Root Lean additions are under
 `RequestProject/Jorgenson/Degeneration/`; separately owned checked cross-branch inputs are integrated unchanged.
 
+## Latest checked original closed dbar versus original closed radial factor
+
+The SAME ORIGINAL global CLOSED dbar on produced centrally supported plumbing spin sections
+has squared form norm EXACTLY π/2 times the SAME ORIGINAL CLOSED radial factor output norm.
+Original annulus derivative/half-frame/tangent Jacobian, genuine polar/angular2π integration,
+log radius and full-strip Fermi substitutions produce the coefficient-energy factor1/4.
+Derivative support and produced central test support identify the ACTUAL original grafted
+metric with the model on the whole contributing support. Closed-factor domain and action
+are the existing original ones. No norm/operator/metric identity is supplied as a premise.
+Five fresh owners/12 ordinary standard-only reports/all actual types/default limits PASS.
+Input mass factor is2π, coefficient dbar output factorπ/2. True paper form metric/Laplacian
+identification,completed graph transport,compact gluing/relative traces/cusps/full paper remain OPEN.
+Receipt: `verification/jorgenson-degeneration-plumbing-spin-radial-dbar-energy-20261030/receipt.json`.
+
 ## Latest checked original global dbar native form norm
 
 The ORIGINAL global dbar form norm is the integral of a PRODUCED continuous nonnegative,
