@@ -3,6 +3,22 @@
 Updated 2026-10-29. Assignment: `CODEX_ASSIGNMENT.md`. Root Lean additions are under
 `RequestProject/Jorgenson/Degeneration/`; separately owned checked cross-branch inputs are integrated unchanged.
 
+## Latest checked geometric identification: actual dependent spin sections and point norms
+
+Every original smooth spin coefficient section reconstructs a CONTINUOUS dependent section of
+the SAME actual Mathlib plumbing spin bundle. EVERY original native trivialization coordinate is
+exactly the original coefficient. An independently defined active-chart intrinsic bundle point
+norm is proved invariant and recovers the original analytic coefficient metric in EVERY chart.
+Generic coordinate descent and continuity are produced; no section/metric comparison is assumed.
+Three fresh owners and21ordinary standard-only recursive axiom reports PASS at default limits,
+with all declaration types and literal original raw-core/input/total-space/every-coefficient guards.
+The failed private notation-dependent input was rejected and repaired before qualification;
+the independent guard's initial missing noncomputable annotation and failed log are retained.
+This closes the smooth geometric section and POINT NORM identification. Lp completion isometry,
+paper-scaled global spin Laplacian/cylinder-domain and parameter-family attachment, compact heat
+gluing/relative traces/cusp spectral theory and full paper endpoints remain OPEN.
+Receipt: `verification/jorgenson-degeneration-plumbing-spin-sections-20261029/receipt.json`.
+
 ## Latest checked shared input: actual N point core and original tensor sections
 
 Two unchanged checked owners integrated. The original N=omegaAdj(E) point core is constructed
