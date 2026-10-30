@@ -1,0 +1,71 @@
+# Receipt (targeted: the listed modules' oleans were deleted and rebuilt; imports are covered by earlier receipts)
+date_utc: 2026-10-30T17:44:53Z
+git_head_before_commit: 6f12a4f9ed8c159accc4149b5e377b4c02b9fb86
+lean: Lean (version 4.28.0, x86_64-unknown-linux-gnu, commit 7e01a1bf5c70fc6167d49c345d3bf80596e9a79b, Release)
+lake: Lake version 5.0.0-src+7e01a1b (Lean version 4.28.0)
+mathlib checkout HEAD: 8f9d9cff6bd728b17a24e163c9402775d9e6a365
+
+## sha256 of checked sources
+02c04a4a7def5619a1c49c063caba98b75b32535057c17a213444d3fec4d11cf  RequestProject/Deligne/VecBundleIc2Lines.lean
+0d3fcf093ec5b52095b84eda0ee516e6478e7143d6ed472e20fad98361403b3b  RequestProject/Deligne/VecBundleIc2.lean
+5719fa0af8fb182427f66d1b3d05bbc177a5415e8a656811d02e919f868c311c  RequestProject/Deligne/VecBundleIc2Bun.lean
+6ca2529ce8f401a6f7164c8547c444ad046b7de11f2b62f2cc29fde7f933c1d0  Verification/DeligneVB3Audit.lean
+
+## command 1: lake build RequestProject.Deligne.VecBundleIc2Lines RequestProject.Deligne.VecBundleIc2 RequestProject.Deligne.VecBundleIc2Bun
+⚠ [2312/2376] Replayed RequestProject.Deligne.DetExact
+⚠ [2313/2376] Replayed RequestProject.Deligne.DetCompat
+⚠ [2371/2376] Replayed RequestProject.Deligne.LineInvertible
+⚠ [2373/2376] Replayed RequestProject.Deligne.TwoTermComp
+⚠ [2766/2877] Replayed RequestProject.Deligne.HermitianCompare
+⚠ [2767/2877] Replayed RequestProject.Deligne.TwoTermModel
+⚠ [2768/2877] Replayed RequestProject.Deligne.TwoTermBaseChange
+⚠ [2770/2877] Replayed RequestProject.Deligne.Norm
+⚠ [2778/2877] Replayed RequestProject.Deligne.LocSign
+⚠ [2779/2877] Replayed RequestProject.Deligne.GradedLine
+⚠ [2780/2877] Replayed RequestProject.Deligne.DetFunctor
+⚠ [2781/2877] Replayed RequestProject.Deligne.ComplexSES
+⚠ [2788/2877] Replayed RequestProject.Deligne.CohModel
+⚠ [2791/2877] Replayed RequestProject.Deligne.UniversalModel
+⚠ [2792/2877] Replayed RequestProject.Deligne.TwoChart
+⚠ [2793/2877] Replayed RequestProject.Deligne.DualComplex
+⚠ [2794/2877] Replayed RequestProject.Deligne.TwoChartDuality
+⚠ [2830/2877] Replayed RequestProject.Deligne.NormVirtual
+⚠ [8057/8070] Replayed RequestProject.Deligne.ProjectiveLine
+⚠ [8061/8095] Replayed RequestProject.Deligne.LatticeDuality
+⚠ [8063/8095] Replayed RequestProject.Deligne.Lemma48
+⚠ [8073/8095] Replayed RequestProject.Deligne.P1Duality
+⚠ [8076/8095] Replayed RequestProject.Deligne.DetPairing
+⚠ [8077/8095] Replayed RequestProject.Deligne.SerreData
+⚠ [8078/8095] Replayed RequestProject.Deligne.WeierstrassTrace
+⚠ [8079/8095] Replayed RequestProject.Deligne.WeierstrassVar2
+⚠ [8080/8095] Replayed RequestProject.Deligne.P1Bundle
+⚠ [8084/8095] Replayed RequestProject.Deligne.StepCanon
+⚠ [8087/8095] Replayed RequestProject.Deligne.DivisorCanonModels
+✔ [8093/8095] Built RequestProject.Deligne.VecBundleIc2Lines (13s)
+⚠ [8094/8095] Built RequestProject.Deligne.VecBundleIc2 (21s)
+✔ [8095/8095] Built RequestProject.Deligne.VecBundleIc2Bun (13s)
+Build completed successfully (8095 jobs).
+exit_code: 0
+
+## command 2: lake env lean Verification/DeligneVB3Audit.lean
+'ArithCoh.Deligne.RR.tH_nat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.RR.cancO_nat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.RR.compL_tmul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.RR.compL_nat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.RR.tP_tmul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.RR.tP_nat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.RR.redAdd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.RR.detAdd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.RR.homSplitP' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.RR.ic2Add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.RR.redAdd_nat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.RR.detAdd_nat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.RR.homSplitP_nat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.RR.ic2Add_nat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.RR.RRBunModel.SES.lamAdd_remodel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.RR.RRBunModel.SES.ic2Add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.RR.RRBunModel.SES.ic2Add_indep' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit_code: 0
+
+## source scan: grep -nwE sorry|admit|axiom|unsafe|implemented_by|native_decide (lines containing #print axioms removed)
+(no matches)

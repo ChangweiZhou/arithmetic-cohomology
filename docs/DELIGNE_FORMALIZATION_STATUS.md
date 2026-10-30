@@ -156,6 +156,28 @@ VB2 (receipt `RECEIPT_2026-10-30_VB2_lambda_additivity.txt`, audit
   τ.add (E.cmp σ.toModel τ.toModel φ)`** for arbitrary models;
   `SES.lamAdd_eq SE σ φ : SE.lamAdd φ = σ.add (E.cmp E.self σ.toModel φ)`.
 
+VB3 (receipt `RECEIPT_2026-10-30_VB3_ic2_additivity.txt`, audit `Verification/DeligneVB3Audit.lean`).
+All **general**. Namespace `ArithCoh.Deligne.RR`.
+
+- `VecBundleIc2Lines`: `tH` (`= homTensorInv`) with `tH_tmul`, `tH_nat`; `cancO` (`f ↦ f ⊗ Λ`),
+  `cancO_nat`; `compL : Hom(A,B) ⊗ Hom(B,C) ≃ Hom(A,C)`, `compL_tmul : compL (φ ⊗ₜ ψ) = ψ ∘ₗ φ`,
+  `compL_nat`; `tP : Hom(A,B) ⊗ P ≃ Hom(A, B ⊗ P)`, `tP_tmul`, `tP_nat`.
+- `VecBundleIc2`: `pairLine R LO LD LD' LD'' := LD' ⊗[R] LD'' →ₗ[R] LD ⊗[R] LO`, `pairMap`;
+  `redAdd a : redLine R LE LO (r'+r'') ≃ redLine R LE' LO r' ⊗ redLine R LE'' LO r''`;
+  `detAdd : detLine R LO LD ≃ (detLine R LO LD' ⊗ detLine R LO LD'') ⊗ pairLine R LO LD LD' LD''`;
+  `homSplitP`; **`ic2Add (a : LE ≃ₗ[R] LE' ⊗[R] LE'') : ic2 R LE LO LD (r'+r'') ≃ₗ[R]
+  (ic2 R LE' LO LD' r' ⊗[R] ic2 R LE'' LO LD'' r'') ⊗[R] pairLine R LO LD LD' LD''`**;
+  **`ic2Add_nat a a2 fE fE' fE'' (ha : fE.trans a2 = a.trans (congr fE' fE'')) fD fD' fD'' :
+  (ic2Map (r'+r'') fE fD).trans (ic2Add a2) = (ic2Add a).trans (congr (congr (ic2Map r' fE' fD')
+  (ic2Map r'' fE'' fD'')) (pairMap fD fD' fD''))`**. Exponent of `⟨det E', det E''⟩`: `+1`
+  (`Ic²(E) − Ic²(E') − Ic²(E'') = λ(det E) − λ(det E') − λ(det E'') + λO = ⟨det E', det E''⟩`,
+  matching `c₂ = c₂' + c₂'' + c₁'c₁''` in 9.7); no sign beyond `detSESK`'s.
+- `VecBundleIc2Bun` (`ArithCoh.Deligne.RR.RRBunModel`): `SES.Model.addW`, `SES.lamAdd_remodel`;
+  **`SES.ic2Add SE O D D' D'' : ic2 R E.lam O.lam D.lam (E'.rk + E''.rk) ≃ₗ[R]
+  (ic2 R E'.lam O.lam D'.lam E'.rk ⊗ ic2 R E''.lam O.lam D''.lam E''.rk) ⊗ pairLine R O.lam D.lam D'.lam D''.lam`**;
+  **`SES.ic2Add_indep`** (any model `σ` of the sequence and any models of `D, D', D''`).
+  For `CBun`s use `B.toVBun.toRRBunModel` (`lam` unchanged, `rfl`); `pairLine` is then `pairDet O D' D'' D`.
+
 Open in §9 inputs: base change of `lamAdd`; iterated filtrations with associativity;
 `π_*` of a rank-`r` bundle on `P1Cover`. (Superseded line below kept for VB1 history.)
 

@@ -57,6 +57,19 @@ leaves only (7.5.1) for `θ = 𝒪(−1)` as a hypothesis. **Instance only.** Ag
 Mumford's canonical isomorphism (up to sign) is not proved.
 Receipt `verification/universal_weierstrass/RECEIPT_2026-10-30_MT2_p1_mumford.txt` (11 reports,
 standard axioms).
+## Claude worker B VB3, 2026-10-30: additivity (9.7.9) of `I c²` on extensions
+
+New modules: `Deligne/VecBundleIc2Lines`, `VecBundleIc2`, `VecBundleIc2Bun` (status doc, "§9 inputs").
+- `RR.ic2Add a : ic2 R λE λO λD (r'+r'') ≃ (ic2 R λE' λO λD' r' ⊗ ic2 R λE'' λO λD'' r'') ⊗ pairLine R λO λD λD' λD''`,
+  `pairLine = Hom(λD' ⊗ λD'', λD ⊗ λO)` = D3b-1's `pairDet`. Exponent `+1`, checked by the
+  virtual-class computation `Ic²(E) − Ic²(E') − Ic²(E'') = ⟨det E', det E''⟩`. **General.**
+- `RR.ic2Add_nat`: natural in `λE, λE', λE''` (compatible with `a`) and the three determinant
+  lines, via A's `ic2Map` (whole equivalences). **General.**
+- `RRBunModel.SES.ic2Add` (`= ic2Add SE.lamAdd`, Koszul sign from `detSESK`) and
+  `SES.ic2Add_indep` (independent of every model). **General.** `D ≅ D' ⊗ D''`, `D = det E` are
+  the caller's identification, as in `RRChart`.
+Receipt `verification/universal_weierstrass/RECEIPT_2026-10-30_VB3_ic2_additivity.txt` (17 reports).
+
 ## Claude worker B VB2, 2026-10-30: `λ(E) ≅ λ(E') ⊗ λ(E'')`, independent of all models
 
 New modules: `Deligne/VecBundleAdd`, `VecBundleSum`, `VecBundleAddIndep` (status doc, "§9 inputs").
