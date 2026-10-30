@@ -1,0 +1,9 @@
+# Same nonacyclic insertion scalar
+
+The actual existing integral compatibleInsertion, its canonical complex tensor/product extension and the actual nonacyclic cohomology contraction agree with the existing imageFiveTermInsertion on EVERY vector, with the explicitly calculated Koszul sign. Both full H1 cokernels are retained. The canonical product also intertwines the SAME original middle differential. No comparison scalar or commuting-square identity is supplied as an assumption.
+
+This is a scoped mathematical input to the actual horizontal Haar-chi consumer. Its original arithmetic C/E/N specialization is still under default-limit elaboration repair and is explicitly EXCLUDED. The canonical original nu-induced Haar density and final intrinsic arithmetic-surface line-bundle RR are NOT proved here. Settled Green/residue/finite-degree inputs are not reopened.
+
+There are six independent ordinary axiom reports and printed complete endpoint types, all standard-only, plus clean default-limit producer checks bound to exact sources and raw logs. The 72-owner importing closure has 30 freshly checked narrow original proof adapters and 42 exact retained FULL predecessors with every listed artifact rechecked. All scoped sources are snapshotted under source/; no shared active source owner is overlaid. adaptation-plan.json records original hashes, removal of historical nondefault options, diagnosed unused-binder/simp cleanup and typed proof staging. Additional transport bodies are exact generic exterior/ordered-generator extractions; no broad geometric or Cech migration is included.
+
+The final coherent original RR source closure, actual original nu/Haar identification and horizontal H1/torsion-aware chi increment remain mandatory. This scoped source publication is not that terminal endpoint.
