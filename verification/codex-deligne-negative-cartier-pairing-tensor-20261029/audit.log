@@ -1,0 +1,116 @@
+'ArithCoh.Deligne.arithmeticNegativeCartierNativeHomSplit' depends on axioms: [propext, Classical.choice, Quot.sound]
+ArithCoh.Deligne.arithmeticNegativeCartierNativeHomSplit {K : Type} [Field K] [NumberField K]
+  (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K) (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f)
+  (L M : C.X.Modules) (hL : ArithCoh.RelativeCanonical.LocallyRankOne L)
+  (hM : ArithCoh.RelativeCanonical.LocallyRankOne M) :
+  (↥↑(ArithCoh.Deligne.nativeSupportedDet✝ C E (ArithCoh.RelativeCanonical.sheafTensor L M)
+            ⋯) →ₗ[NumberField.RingOfIntegers K]
+      ↥↑(ArithCoh.Deligne.nativeSupportedDet✝¹ C E (SheafOfModules.unit C.X.ringCatSheaf)
+            ⋯)) ≃ₗ[NumberField.RingOfIntegers K]
+    TensorProduct (NumberField.RingOfIntegers K)
+      (↥↑(ArithCoh.Deligne.nativeSupportedDet✝² C E L hL) →ₗ[NumberField.RingOfIntegers K]
+        ↥↑(ArithCoh.Deligne.nativeSupportedDet✝³ C E (SheafOfModules.unit C.X.ringCatSheaf) ⋯))
+      (↥↑(ArithCoh.Deligne.nativeSupportedDet✝⁴ C E M hM) →ₗ[NumberField.RingOfIntegers K]
+        ↥↑(ArithCoh.Deligne.nativeSupportedDet✝⁵ C E (SheafOfModules.unit C.X.ringCatSheaf) ⋯))
+'ArithCoh.Deligne.arithmeticNegativeCartierNativeHomSplit_eval' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ArithCoh.Deligne.arithmeticNegativeCartierNativeHomSplit_eval {K : Type} [Field K] [NumberField K]
+  (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K) (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f)
+  (L M : C.X.Modules) (hL : ArithCoh.RelativeCanonical.LocallyRankOne L)
+  (hM : ArithCoh.RelativeCanonical.LocallyRankOne M)
+  (f :
+    ↥↑(ArithCoh.Deligne.nativeSupportedDet✝ C E (ArithCoh.RelativeCanonical.sheafTensor L M)
+            ⋯) →ₗ[NumberField.RingOfIntegers K]
+      ↥↑(ArithCoh.Deligne.nativeSupportedDet✝¹ C E (SheafOfModules.unit C.X.ringCatSheaf) ⋯))
+  (t : ↥↑(ArithCoh.Deligne.nativeSupportedDet✝² C E (ArithCoh.RelativeCanonical.sheafTensor L M) ⋯))
+  (o : ↥↑(ArithCoh.Deligne.nativeSupportedDet✝³ C E (SheafOfModules.unit C.X.ringCatSheaf) ⋯)) :
+  ((ArithCoh.Deligne.nativeHomTensor✝ ↥↑(ArithCoh.Deligne.nativeSupportedDet✝⁴ C E L hL)
+          ↥↑(ArithCoh.Deligne.nativeSupportedDet✝⁵ C E M hM)
+          ↥↑(ArithCoh.Deligne.nativeSupportedDet✝⁶ C E (SheafOfModules.unit C.X.ringCatSheaf) ⋯)
+          ↥↑(ArithCoh.Deligne.nativeSupportedDet✝⁷ C E (SheafOfModules.unit C.X.ringCatSheaf) ⋯))
+        ((ArithCoh.Deligne.NativeInverseHomSplitData.equiv✝
+            (ArithCoh.Deligne.actualNegativeNativeHomSplitData✝ C E L M hL hM))
+          f))
+      ((ArithCoh.Deligne.arithmeticCartierNativeDeterminantTensorEquiv C E L M hL hM)
+        (t ⊗ₜ[NumberField.RingOfIntegers K] o)) =
+    o ⊗ₜ[NumberField.RingOfIntegers K] f t
+'ArithCoh.Deligne.arithmeticNegativeCartierPairingTensor' depends on axioms: [propext, Classical.choice, Quot.sound]
+ArithCoh.Deligne.arithmeticNegativeCartierPairingTensor {K : Type} [Field K] [NumberField K]
+  (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K) (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f)
+  (L M : C.X.Modules) (hL : ArithCoh.RelativeCanonical.LocallyRankOne L)
+  (hM : ArithCoh.RelativeCanonical.LocallyRankOne M) :
+  ArithCoh.Deligne.arithmeticPairingLine C (ArithCoh.DRR.Divisor.twistDown E.ι (SheafOfModules.unit C.X.ringCatSheaf))
+      (ArithCoh.RelativeCanonical.sheafTensor L M) ⋯ ⋯ ≃ₗ[NumberField.RingOfIntegers K]
+    TensorProduct (NumberField.RingOfIntegers K)
+      (ArithCoh.Deligne.arithmeticPairingLine C
+        (ArithCoh.DRR.Divisor.twistDown E.ι (SheafOfModules.unit C.X.ringCatSheaf)) L ⋯ hL)
+      (ArithCoh.Deligne.arithmeticPairingLine C
+        (ArithCoh.DRR.Divisor.twistDown E.ι (SheafOfModules.unit C.X.ringCatSheaf)) M ⋯ hM)
+'ArithCoh.Deligne.arithmeticNegativeCartierPairingTensor_square' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ArithCoh.Deligne.arithmeticNegativeCartierPairingTensor_square {K : Type} [Field K] [NumberField K]
+  (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K) (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f)
+  (L M : C.X.Modules) (hL : ArithCoh.RelativeCanonical.LocallyRankOne L)
+  (hM : ArithCoh.RelativeCanonical.LocallyRankOne M)
+  (x :
+    ArithCoh.Deligne.arithmeticPairingLine C (ArithCoh.DRR.Divisor.twistDown E.ι (SheafOfModules.unit C.X.ringCatSheaf))
+      (ArithCoh.RelativeCanonical.sheafTensor L M) ⋯ ⋯) :
+  (ArithCoh.Deligne.actualNegativePairingTensorTarget✝ C E L M hL hM)
+      ((ArithCoh.Deligne.arithmeticPairingNegativeHomNorm C E (ArithCoh.RelativeCanonical.sheafTensor L M) ⋯ ≪≫ₗ
+          (ArithCoh.Deligne.arithmeticNegativeCartierNativeHomSplit C E L M hL hM ≪≫ₗ
+            (ArithCoh.Deligne.actualNegativePairingTensorTarget✝¹ C E L M hL hM).symm))
+        x) =
+    (ArithCoh.Deligne.arithmeticNegativeCartierNativeHomSplit C E L M hL hM)
+      ((ArithCoh.Deligne.arithmeticPairingNegativeHomNorm C E (ArithCoh.RelativeCanonical.sheafTensor L M) ⋯) x)
+'ArithCoh.Deligne.homTensorLine' depends on axioms: [propext, Classical.choice, Quot.sound]
+ArithCoh.Deligne.homTensorLine.{u_1, u_3, u_4, u_5, u_6} {R : Type u_1} [CommRing R] {L0 : Type u_3} {L1 : Type u_4}
+  {L0' : Type u_5} {L1' : Type u_6} [AddCommGroup L0] [Module R L0] [AddCommGroup L1] [Module R L1] [AddCommGroup L0']
+  [Module R L0'] [AddCommGroup L1'] [Module R L1'] [Module.Finite R L1] [Module.Projective R L1] [Module.Finite R L1']
+  [Module.Projective R L1'] [Module.Finite R L0] [Module.Projective R L0] [Module.Finite R L0']
+  [Module.Projective R L0'] (h0 : ArithCoh.Deligne.HasRank L0 1) (h1 : ArithCoh.Deligne.HasRank L1 1)
+  (h0' : ArithCoh.Deligne.HasRank L0' 1) (h1' : ArithCoh.Deligne.HasRank L1' 1) :
+  TensorProduct R (L1 →ₗ[R] L0) (L1' →ₗ[R] L0') ≃ₗ[R] TensorProduct R L1 L1' →ₗ[R] TensorProduct R L0 L0'
+'ArithCoh.Deligne.homTensorLine_tmul' depends on axioms: [propext, Classical.choice, Quot.sound]
+ArithCoh.Deligne.homTensorLine_tmul.{u_1, u_3, u_4, u_5, u_6} {R : Type u_1} [CommRing R] {L0 : Type u_3}
+  {L1 : Type u_4} {L0' : Type u_5} {L1' : Type u_6} [AddCommGroup L0] [Module R L0] [AddCommGroup L1] [Module R L1]
+  [AddCommGroup L0'] [Module R L0'] [AddCommGroup L1'] [Module R L1'] [Module.Finite R L1] [Module.Projective R L1]
+  [Module.Finite R L1'] [Module.Projective R L1'] [Module.Finite R L0] [Module.Projective R L0] [Module.Finite R L0']
+  [Module.Projective R L0'] (h0 : ArithCoh.Deligne.HasRank L0 1) (h1 : ArithCoh.Deligne.HasRank L1 1)
+  (h0' : ArithCoh.Deligne.HasRank L0' 1) (h1' : ArithCoh.Deligne.HasRank L1' 1) (φ : L1 →ₗ[R] L0) (φ' : L1' →ₗ[R] L0') :
+  (ArithCoh.Deligne.homTensorLine h0 h1 h0' h1') (φ ⊗ₜ[R] φ') = TensorProduct.map φ φ'
+WHOLE ORIGINAL PAIRING TENSOR/NATIVE-HOM SQUARE:
+∀ {K : Type} [inst : Field K] [inst_1 : NumberField K] (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K)
+  (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f) (L M : C.X.Modules)
+  (hL : ArithCoh.RelativeCanonical.LocallyRankOne L) (hM : ArithCoh.RelativeCanonical.LocallyRankOne M)
+  (x :
+    ArithCoh.Deligne.arithmeticPairingLine C (ArithCoh.DRR.Divisor.twistDown E.ι (SheafOfModules.unit C.X.ringCatSheaf))
+      (ArithCoh.RelativeCanonical.sheafTensor L M) ⋯ ⋯),
+  (ArithCoh.Deligne.actualNegativePairingTensorTarget✝ C E L M hL hM)
+      ((ArithCoh.Deligne.arithmeticPairingNegativeHomNorm C E (ArithCoh.RelativeCanonical.sheafTensor L M) ⋯ ≪≫ₗ
+          (ArithCoh.Deligne.arithmeticNegativeCartierNativeHomSplit C E L M hL hM ≪≫ₗ
+            (ArithCoh.Deligne.actualNegativePairingTensorTarget✝¹ C E L M hL hM).symm))
+        x) =
+    (ArithCoh.Deligne.arithmeticNegativeCartierNativeHomSplit C E L M hL hM)
+      ((ArithCoh.Deligne.arithmeticPairingNegativeHomNorm C E (ArithCoh.RelativeCanonical.sheafTensor L M) ⋯) x)
+WHOLE ORIGINAL NATIVE EVALUATION ORDER/PHASE CONTRACT:
+∀ {K : Type} [inst : Field K] [inst_1 : NumberField K] (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K)
+  (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f) (L M : C.X.Modules)
+  (hL : ArithCoh.RelativeCanonical.LocallyRankOne L) (hM : ArithCoh.RelativeCanonical.LocallyRankOne M)
+  (f :
+    ↥↑(ArithCoh.Deligne.nativeSupportedDet✝ C E (ArithCoh.RelativeCanonical.sheafTensor L M)
+            ⋯) →ₗ[NumberField.RingOfIntegers K]
+      ↥↑(ArithCoh.Deligne.nativeSupportedDet✝¹ C E (SheafOfModules.unit C.X.ringCatSheaf) ⋯))
+  (t : ↥↑(ArithCoh.Deligne.nativeSupportedDet✝² C E (ArithCoh.RelativeCanonical.sheafTensor L M) ⋯))
+  (o : ↥↑(ArithCoh.Deligne.nativeSupportedDet✝³ C E (SheafOfModules.unit C.X.ringCatSheaf) ⋯)),
+  ((ArithCoh.Deligne.nativeHomTensor✝ ↥↑(ArithCoh.Deligne.nativeSupportedDet✝⁴ C E L hL)
+          ↥↑(ArithCoh.Deligne.nativeSupportedDet✝⁵ C E M hM)
+          ↥↑(ArithCoh.Deligne.nativeSupportedDet✝⁶ C E (SheafOfModules.unit C.X.ringCatSheaf) ⋯)
+          ↥↑(ArithCoh.Deligne.nativeSupportedDet✝⁷ C E (SheafOfModules.unit C.X.ringCatSheaf) ⋯))
+        ((ArithCoh.Deligne.NativeInverseHomSplitData.equiv✝
+            (ArithCoh.Deligne.actualNegativeNativeHomSplitData✝ C E L M hL hM))
+          f))
+      ((ArithCoh.Deligne.arithmeticCartierNativeDeterminantTensorEquiv C E L M hL hM)
+        (t ⊗ₜ[NumberField.RingOfIntegers K] o)) =
+    o ⊗ₜ[NumberField.RingOfIntegers K] f t

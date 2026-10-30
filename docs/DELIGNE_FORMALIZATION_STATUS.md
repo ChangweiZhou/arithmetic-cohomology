@@ -1738,3 +1738,36 @@ change descent. Then Ic²9.7→factor9.8→original Theorem9.9. Independent
 Mumford12, genuine derived RΓ determinant identification, normalized Serre
 and SAME-map metrics remain OPEN. Full Deligne paper ACTIVE; original
 proper/smooth/base hypotheses retained.
+
+
+## Actual ordinary negative-Cartier pairing tensor — checked 2026-10-29
+
+`ArithmeticNegativeCartierPairingTensor` constructs the actual ordinary
+map `P(O(-E),L⊗M) ≃ P(O(-E),L)⊗P(O(-E),M)` on the original chosen arithmetic
+lambda carriers. No four independent CBun objects or supplied tensor norm,
+Serre or RR endpoint occurs in its interface. The actual native determinant
+tensor norm produces the inverse-Hom split; invertible projective lines
+are used without a global integral basis.
+
+The WHOLE arithmetic pairing/native-Hom square holds on EVERY pairing
+vector. The native evaluation law holds for EVERY original native φ,t,o:
+applying the canonical Hom-tensor map to the produced split at the SAME
+native tensor image of `t⊗o` gives exactly `o⊗φ(t)`. Order is retained
+explicitly and there is no correcting scalar. The native-Hom map, square
+and evaluation certificate are constructed together from C/E/L/M.
+
+Receipt `verification/codex-deligne-negative-cartier-pairing-tensor-20261029`
+binds685 source owners/all artifacts/3configs:6fresh (1new actual owner and
+5unchanged pure line/determinant donors),679exact retained. Six ordinary
+standard-only reports cover all4actual and2used donor types. Independent
+actual-carrier/9parameter/every-vector10parameter/every-native-φ,t,o12parameter/
+SAME-native-map/exact-evaluation-order/no-correction guards pass. New proofs
+use default limits; existing donor local budgets are preserved. The exact
+pre-existing finite-model opacity barriers are reused without kernel trust
+changes or model/action transport.
+
+These are ORDINARY maps on the original chosen arithmetic lambda carriers.
+Full graded/model/frame-cover-base-change coherence remains OPEN, as do
+balanced genuine twist/cube, Ic²9.7→9.8→original9.9, independent Mumford12,
+genuine derived RΓ determinant identification, normalized Serre and SAME-map
+metrics. Full Deligne paper ACTIVE; proper/smooth/base hypotheses retained.

@@ -32,7 +32,7 @@ and the canonical pullback-unit H0 map. Receipt:
 One fresh owner;329 exact owners/all artifacts/3configs;9ordinary
 standard-only reports/all types and actual-map/Prop/every-vector guards.
 
-Checked local successor `7ee696f0192e00c770ef167a8ef9215c4dcc60f4` attaches actual native determinant-data degree/reference coordinates:
+Published successor `7ee696f0192e00c770ef167a8ef9215c4dcc60f4` attaches actual native determinant-data degree/reference coordinates:
 `ArithmeticCartierNativePairingTensor` consumes the original negative-Cartier
 pairing and constructs the original native determinant-data tensor arrow,
 with its WHOLE square to the SAME canonical supported exterior norm.
@@ -40,8 +40,17 @@ Receipt `verification/codex-deligne-native-pairing-tensor-20261029` binds
 679exact owners/all artifacts/3configs,1fresh,6ordinary standard-only reports
 and all exported types/actual-map/every-vector guards.
 
-Next: actual negative-Cartier pairing tensor map and balanced genuine twist
-cube/coherence (7.4.1)→Ic²(9.7)→factorization9.8→9.9.
+The actual ORDINARY negative-Cartier pairing tensor map now passes too:
+`ArithmeticNegativeCartierPairingTensor` constructs
+P(O(-E),L⊗M)→P(O(-E),L)⊗P(O(-E),M), with WHOLE native-Hom square and exact
+every-native-φ,t,o evaluation o⊗φ(t), no correcting scalar. Receipt
+`verification/codex-deligne-negative-cartier-pairing-tensor-20261029` binds
+685owners/all artifacts/3configs,6fresh (1new+5unchanged pure donors),
+6ordinary standard-only reports/all types/actual-carrier/map/order guards.
+New proofs use defaults; original donor local budgets remain unchanged.
+
+Next: graded/model/frame-cover-base-change coherence and balanced genuine
+twist/cube (7.4.1)→Ic²(9.7)→factorization9.8→9.9.
 Independent Mumford12, actual derived RΓ determinant identification,
 normalized Serre comparison and SAME-map metrics remain open. Existing
 higher vanishing/full Čech comparison donors remain checked. Preserve
