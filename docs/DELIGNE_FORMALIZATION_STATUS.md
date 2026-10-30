@@ -16,6 +16,24 @@ is inferred from a smooth-family theorem.
 
 
 
+### Worker C MT2: genus 0, `λ(𝒪)^{⊗12} ≃ ⟨ω, ω⟩` on `ℙ¹_R` (2026-10-30)
+
+Module `Deligne/MumfordP1.lean`. Receipt
+`verification/universal_weierstrass/RECEIPT_2026-10-30_MT2_p1_mumford.txt`; audit
+`Verification/DeligneMT2Audit.lean` (11 reports, `[propext, Classical.choice, Quot.sound]`).
+Setting: `P1Cover.self` over a connected nontrivial `R`.
+
+| Declaration | Statement | Status |
+|---|---|---|
+| `P1Cover.selfL_cech u n hu` | for `uL u = T n`, the Čech map of `L_u` is main's `cechP n` in coordinates `selfE0`, `selfE1` | **instance only** (`ℙ¹_R`), proved |
+| `P1Cover.selfLam u n hu` | `λ(L_u) ≃ p1Det R n` (`modelIso` of the window model with `laurentP n`) | **instance only**, proved |
+| `P1Cover.detCxStd`, `p1DetStd n hn` | `p1Det R n ≃ R` for `n ∈ {0,−1,−2}` (standard bases; `H⁰(𝒪) = R·1`, `H¹(𝒪(−2)) = R·[x⁻¹]`) | proved |
+| `P1Cover.selfPrθ` | `⟨θ, θ⟩ ≃ R`, `θ = L_{x⁻¹} = 𝒪(−1)` (`sθ`) | **instance only**, proved |
+| `P1Cover.p1Mumford` | `RR.MumfordIso R λ(𝒪) (pr (sθ·sθ) (sθ·sθ))`, i.e. `λ(𝒪)^{⊗12} ≃ ⟨ω, ω⟩`, `ω = L_{x⁻²}` | **instance only**, proved; built from the coordinate-dependent standard trivializations and `thetaGamma` |
+| `P1Cover.p1ThetaMumford νS` | `thetaMumfordP1` on `ℙ¹_R` with `μ = p1Mumford` | **instance only**; hypothesis `νS` ((7.5.1) for `θ`) |
+
+Not proved: that `p1Mumford` is Mumford's canonical isomorphism (up to sign). That needs
+compatibility with base change and with `PGL₂`.
 ### §9 inputs (worker B): vector bundles of any rank, `λ`, additivity (2026-10-30)
 
 Owner: Claude worker B. Consumer: the 9.9 assembly (`RRChart`, worker A). Namespace
@@ -106,7 +124,7 @@ Notes.
   `(λ(S)^{⊗2} ⊗ λ(𝒪))^{⊗4} ≅ 𝒪`. 9.9(iii) for `L = S` gives nothing more: it is built from the
   same two inputs. A square root `λ(S)^{⊗2} ⊗ λ(𝒪) ≅ 𝒪` would need `⟨S,S⟩ ≅ λ(𝒪)^{⊗3}`, a
   cube root of Mumford, which the paper does not supply. It is not formalized.
-- Open: genus 0 on `ℙ¹_R`; `νS` in `pairDet` form (comparison of `var2OfSerreData`'s norm line
+- Open: `νS` in `pairDet` form (comparison of `var2OfSerreData`'s norm line
   with `pairDet` through `pairDetDivisor`).
 
 ### Chart track RR3: Theorem 9.9(iii) is functorial in `E` (2026-10-30)
@@ -501,6 +519,8 @@ Worker C (MT1, `Deligne/MumfordTheta.lean`, `Deligne/MumfordWeierstrass.lean`):
   This is the algebraic input for `MumfordNormData.deligne`. Only if the analytic side shows
   the isomorphism is an isometry (up to its own constants) does it give
   `4·(2·log‖λS‖ + log‖λO‖) = const`, i.e. Jorgenson (1.6). No metric statement is made here.
+- `P1Cover.p1Mumford : RR.MumfordIso R ((self).L 1).lam ((self).pr (sθ R * sθ R) (sθ R * sθ R))`:
+  genus 0 on `ℙ¹_R` (MT2, `Deligne/MumfordP1.lean`); not shown to be Mumford's canonical map.
 - `RR.wMumford W : MumfordIso k (rrLamO (weierstrassData W)) k` (section ↦ `Δ`) and
   `RR.wMumC2 hΔ : MumfordIso k (rrLamO (weierstrassData W)) (c2Line W)`: genus-one instances.
 

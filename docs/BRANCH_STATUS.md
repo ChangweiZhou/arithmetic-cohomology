@@ -20,6 +20,15 @@ Updated 2026-10-28 for `codex/mumford-branch` (newest entry first; the 2026-10-1
 This page is the branch's current navigation and proof-boundary summary;
 dated reports remain historical evidence.
 
+## Claude worker C MT2, 2026-10-30: genus 0, `λ(𝒪)^{⊗12} ≃ ⟨ω, ω⟩` on `ℙ¹_R`
+
+New module `Deligne/MumfordP1`. `P1Cover.selfLam`: `λ(L_{xⁿ})` on `P1Cover.self` is the Laurent-model
+`λ(𝒪(n))` (`modelIso` with `laurentP`). `P1Cover.p1Mumford : RR.MumfordIso R λ(𝒪) ⟨ω,ω⟩`
+(`ω = θ² = L_{x⁻²}`) from the standard trivializations and `thetaGamma`; `p1ThetaMumford`
+leaves only (7.5.1) for `θ = 𝒪(−1)` as a hypothesis. **Instance only.** Agreement with
+Mumford's canonical isomorphism (up to sign) is not proved.
+Receipt `verification/universal_weierstrass/RECEIPT_2026-10-30_MT2_p1_mumford.txt` (11 reports,
+standard axioms).
 ## Claude worker B VB1, 2026-10-30: rank-`r` bundles, model independence, Koszul-corrected `detSES` naturality
 
 New modules: `Deligne/VecBundle`, `VecBundleChart`, `VecBundleHorseshoe`, `VecBundleSESAux`,
