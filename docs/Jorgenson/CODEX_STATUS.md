@@ -3,6 +3,16 @@
 Updated 2026-10-30. Assignment: `CODEX_ASSIGNMENT.md`. Root Lean additions are under
 `RequestProject/Jorgenson/Degeneration/`; separately owned checked cross-branch inputs are integrated unchanged.
 
+## Latest checked compact heat strong initial condition
+
+The SAME normalized compact spin heat trajectory converges strongly to EVERY original
+Hilbert-space input as positive time tends to zero. Actual resolvent density is proved
+from original injectivity/self-adjointness; quantitative range error and contraction
+are consumed. Two fresh owners/eight ordinary standard-only reports/all types/defaults
+and recursive prior pins PASS. Compact parametrix/gluing, full geometric Hodge
+identification and relative/cusp/Fay/all-genus/full paper endpoints remain open.
+Receipt: `verification/jorgenson-degeneration-plumbing-spin-heat-initial-20261030/receipt.json`.
+
 ## Latest checked compact original spin heat equation
 
 The SAME compact plumbing Hilbert space/resolvent defines the normalized 4*t CFC heat
