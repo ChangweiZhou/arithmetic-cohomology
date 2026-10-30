@@ -20,6 +20,15 @@ Updated 2026-10-28 for `codex/mumford-branch` (newest entry first; the 2026-10-1
 This page is the branch's current navigation and proof-boundary summary;
 dated reports remain historical evidence.
 
+## Claude worker C MT5, 2026-10-30: base change of lines and of `MumfordIso`
+
+New modules `Deligne/BaseChangeLines`, `Deligne/BaseChangeMumford` (`ArithCoh.Deligne.BC`), all
+**general**: `tensorMap_isBaseChange`, `powMap_isBaseChange` (`S ⊗ A^{⊗n} ≃ (S ⊗ A)^{⊗n}`),
+`homMap` (Hom base change; `IsBaseChange` for free finite source via Mathlib), `isoBC` /
+`compat_unique`, `compat_smul`, `rigid_bc`, `mumfordBC` (`MumfordIso.baseChange`) with
+`mumfordBC_unique`. Receipt
+`verification/universal_weierstrass/RECEIPT_2026-10-30_MT5_basechange_lines.txt` (18 reports).
+
 ## Claude worker C MT4, 2026-10-30: rigidity of the Mumford instances
 
 New module `Deligne/MumfordRigidity`. General: `RR.iso_eq_unit_smul`, `RR.iso_eq_or_neg` (two

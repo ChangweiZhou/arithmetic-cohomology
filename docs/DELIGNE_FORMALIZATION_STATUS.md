@@ -16,6 +16,28 @@ is inferred from a smooth-family theorem.
 
 
 
+### Worker C MT5: base change of lines and of Mumford's isomorphism (2026-10-30)
+
+Worker C owns all base change (coordinator, 2026-10-30). Modules `Deligne/BaseChangeLines.lean`,
+`Deligne/BaseChangeMumford.lean` (namespace `ArithCoh.Deligne.BC`). Receipt
+`verification/universal_weierstrass/RECEIPT_2026-10-30_MT5_basechange_lines.txt`; audit
+`Verification/DeligneMT5Audit.lean` (18 reports, standard axioms or fewer). Convention: a base
+change along `R → S` is a map `α : A →ₗ[R] A'` with Mathlib's `IsBaseChange S α`; B's `bcDet`
+(`TwoTermBaseChange`) is the standard for determinant lines.
+
+| Declaration | Statement | Status |
+|---|---|---|
+| `tensorMap α β`, `tensorMap_isBaseChange` | `a ⊗ b ↦ α a ⊗ β b`; `S ⊗ (A ⊗ B) ≃ A' ⊗_S B'` | **general**, proved |
+| `powMap α n`, `powMap_tprod`, `powMap_isBaseChange` | `⊗ aᵢ ↦ ⊗ α aᵢ`; `S ⊗ A^{⊗n} ≃ A'^{⊗n}` | **general**, proved |
+| `homMap hα β`, `homMap_apply` | `f ↦ f_S`, `f_S (α a) = β (f a)` | **general**; it is a base change for free finite `A` (Mathlib `linearMapLeftRight`, `dual`); projective case **open** |
+| `Compat α β μ μ'`, `isoBC`, `isoBC_compat`, `compat_unique` | base change of an isomorphism exists and is the unique compatible one | **general**, proved |
+| `compat_smul`, `rigid_bc` | `μ' = c·μ ⇒ μ'_S = c·μ_S`; over `R` with units `±1`, compatible base changes agree up to the same sign | **general**, proved |
+| `mumfordBC hα hγ μ` (`MumfordIso.baseChange`), `MumfordCompat`, `mumfordBC_compat`, `mumfordBC_unique` | base change of `μ : λ(𝒪)^{⊗12} ≃ W` along base changes of `λ(𝒪)` and `W` | **general**, proved |
+
+Next (MT6): base change of the `P1Cover.self` lines along `R → S` through `bcDet`/`modelIso`,
+compatibility of the standard trivializations, and hence `p1Mumford`-type uniqueness up to sign
+for every `R`. Then (MT7) base change of the 9.9 assembly.
+
 ### Worker C MT4: rigidity, Mumford's isomorphism unique up to sign on the instances (2026-10-30)
 
 Module `Deligne/MumfordRigidity.lean`. Receipt

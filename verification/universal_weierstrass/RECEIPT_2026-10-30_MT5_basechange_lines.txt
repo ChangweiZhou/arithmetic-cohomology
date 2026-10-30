@@ -1,0 +1,92 @@
+# Receipt (targeted: the listed modules' oleans were deleted and rebuilt; imports are covered by earlier receipts)
+date_utc: 2026-10-30T17:39:35Z
+git_head_before_commit: 2da12cbdb8b31d6cbe5d39dfa1f36e38a64a95ca
+lean: Lean (version 4.28.0, x86_64-unknown-linux-gnu, commit 7e01a1bf5c70fc6167d49c345d3bf80596e9a79b, Release)
+lake: Lake version 5.0.0-src+7e01a1b (Lean version 4.28.0)
+mathlib checkout HEAD: 8f9d9cff6bd728b17a24e163c9402775d9e6a365
+
+## sha256 of checked sources
+e774522dbea645a961b540f933c504d933f915cb8937157f7399637b033799b8  RequestProject/Deligne/BaseChangeLines.lean
+49734f4a87dbfcf0f304b8c406994076df29b757a401224a44f58872c2269d5d  RequestProject/Deligne/BaseChangeMumford.lean
+e2c972e7b72a39f9d15fcaa4b6b11920b906abf8ab6296b2f1e596cae668774f  Verification/DeligneMT5Audit.lean
+
+## command 1: lake build RequestProject.Deligne.BaseChangeLines RequestProject.Deligne.BaseChangeMumford
+⚠ [2312/2438] Replayed RequestProject.Deligne.DetExact
+⚠ [2313/2438] Replayed RequestProject.Deligne.DetCompat
+⚠ [2371/2438] Replayed RequestProject.Deligne.LineInvertible
+⚠ [2373/2438] Replayed RequestProject.Deligne.TwoTermComp
+⚠ [2766/2829] Replayed RequestProject.Deligne.HermitianCompare
+⚠ [2767/2829] Replayed RequestProject.Deligne.TwoTermModel
+⚠ [2768/2829] Replayed RequestProject.Deligne.TwoTermBaseChange
+⚠ [2770/2829] Replayed RequestProject.Deligne.Norm
+⚠ [2775/2829] Replayed RequestProject.Deligne.LocSign
+⚠ [2776/2829] Replayed RequestProject.Deligne.GradedLine
+⚠ [2777/2829] Replayed RequestProject.Deligne.DetFunctor
+⚠ [2778/2829] Replayed RequestProject.Deligne.ComplexSES
+⚠ [2785/2829] Replayed RequestProject.Deligne.CohModel
+⚠ [2788/2829] Replayed RequestProject.Deligne.UniversalModel
+⚠ [2789/2829] Replayed RequestProject.Deligne.TwoChart
+⚠ [2790/2829] Replayed RequestProject.Deligne.DualComplex
+⚠ [2791/2829] Replayed RequestProject.Deligne.TwoChartDuality
+⚠ [2827/2829] Replayed RequestProject.Deligne.NormVirtual
+⚠ [8055/8131] Replayed RequestProject.Deligne.ProjectiveLine
+⚠ [8057/8131] Replayed RequestProject.Deligne.LatticeDuality
+⚠ [8063/8131] Replayed RequestProject.Mumford.UniversalWeierstrass.Weight
+⚠ [8064/8131] Replayed RequestProject.Infrastructure.SubBasis
+⚠ [8065/8131] Replayed RequestProject.Mumford.UniversalWeierstrass.TwistN
+⚠ [8067/8131] Replayed RequestProject.Infrastructure.DetLine
+⚠ [8069/8131] Replayed RequestProject.Mumford.UniversalWeierstrass.LambdaVar
+⚠ [8077/8131] Replayed RequestProject.Infrastructure.DetLineBC
+⚠ [8078/8131] Replayed RequestProject.Infrastructure.CotangentDet
+⚠ [8079/8131] Replayed RequestProject.Infrastructure.CotangentLocalization
+⚠ [8080/8131] Replayed RequestProject.Infrastructure.CotangentDetMap
+⚠ [8081/8131] Replayed RequestProject.Infrastructure.DetCompute
+⚠ [8082/8131] Replayed RequestProject.Mumford.UniversalWeierstrass.Omega
+⚠ [8084/8131] Replayed RequestProject.Mumford.UniversalWeierstrass.PairingN
+⚠ [8085/8131] Replayed RequestProject.Mumford.UniversalWeierstrass.Var2
+⚠ [8086/8131] Replayed RequestProject.Mumford.UniversalWeierstrass.C2Weights
+⚠ [8087/8131] Replayed RequestProject.Infrastructure.Fitting
+⚠ [8088/8131] Replayed RequestProject.Infrastructure.SingularLocus
+⚠ [8096/8131] Replayed RequestProject.Mumford.UniversalWeierstrass.Group
+⚠ [8100/8131] Replayed RequestProject.Mumford.UniversalWeierstrass.DivisorIdeals
+⚠ [8108/8131] Replayed RequestProject.Deligne.P1Duality
+⚠ [8109/8131] Replayed RequestProject.Deligne.SerreData
+⚠ [8112/8131] Replayed RequestProject.Deligne.DetPairing
+⚠ [8114/8131] Replayed RequestProject.Deligne.StepCanon
+⚠ [8115/8131] Replayed RequestProject.Deligne.StepComp
+⚠ [8116/8131] Replayed RequestProject.Deligne.P1Bundle
+⚠ [8117/8131] Replayed RequestProject.Deligne.P1Cover
+⚠ [8118/8131] Replayed RequestProject.Deligne.MovingLemma
+⚠ [8119/8131] Replayed RequestProject.Deligne.Canonicity
+⚠ [8120/8131] Replayed RequestProject.Deligne.Reciprocity
+⚠ [8121/8131] Replayed RequestProject.Deligne.CanonicalPairing
+⚠ [8124/8131] Replayed RequestProject.Deligne.WeierstrassTrace
+⚠ [8125/8131] Replayed RequestProject.Deligne.WeierstrassVar2
+✔ [8130/8131] Built RequestProject.Deligne.BaseChangeLines (7.5s)
+✔ [8131/8131] Built RequestProject.Deligne.BaseChangeMumford (9.6s)
+Build completed successfully (8131 jobs).
+exit_code: 0
+
+## command 2: lake env lean Verification/DeligneMT5Audit.lean
+'ArithCoh.Deligne.BC.isBaseChange_comp_equiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.BC.isBaseChange_equiv_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.BC.tensorMap' depends on axioms: [propext, Quot.sound]
+'ArithCoh.Deligne.BC.tensorMap_isBaseChange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.BC.powSucc_tprod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.BC.powMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.BC.powMap_tprod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.BC.powMap_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.BC.powMap_isBaseChange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.BC.homMap_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.BC.isoBC' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.BC.isoBC_compat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.BC.compat_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.BC.compat_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.BC.rigid_bc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.BC.mumfordBC' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.BC.mumfordBC_compat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.BC.mumfordBC_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit_code: 0
+
+## source scan: grep -nwE sorry|admit|axiom|unsafe|implemented_by|native_decide (lines containing #print axioms removed)
+(no matches)
