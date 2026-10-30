@@ -20,6 +20,22 @@ Updated 2026-10-28 for `codex/mumford-branch` (newest entry first; the 2026-10-1
 This page is the branch's current navigation and proof-boundary summary;
 dated reports remain historical evidence.
 
+## Claude worker F F1, 2026-10-30: the `3 × 3` horseshoe; associativity of `lamAdd` on bundles
+
+New modules `Deligne/VecBundleHorseshoeData`, `VecBundleHorseshoeQIso`, `VecBundleSESData`,
+`VecBundleFilt3`, `VecBundleFilt3Assoc`, `VecBundleFilt3Regroup` (status doc, "§9 inputs", F1).
+All **general**.
+- `hs_isQIso`: the horseshoe `P' ⊕ P''` on **any** lift data `(ℓ₀, ℓ₁, h, k)` is a
+  quasi-isomorphism; `exists_hs_data`; `SES.HsData`, `SES.Model.ofData`.
+- `Filt3Compat` (chartwise compatibility of `S12`, `S23`, `S13`, `SF`); **`ModelFilt3.exists`**
+  (closes VB5's open item). B's plan works without a five lemma: `σF` is the horseshoe of `SF`
+  on the lift data of `S23` pushed to `F` (`Filt3Compat.dataF`).
+- **`SES.lamAdd_assoc`** (Deligne 4.3(d) for (11.1.3) on the given models, as an equality of
+  equivalences `E₃.lam ≃ E₁.lam ⊗ (L₂.lam ⊗ L₃.lam)`); **`Filt.lam_regroup`**;
+  `SES.lamAdd_eq_any` (`lamAdd` on a model over any models).
+Receipt `verification/universal_weierstrass/RECEIPT_2026-10-30_F1_filt3_horseshoe_assoc.txt`
+(35 reports: 23 `[propext, Classical.choice, Quot.sound]`, 12 `[propext, Quot.sound]`).
+
 ## Claude worker D MG5, 2026-10-30: `MonoData.cover` commutes with `P1Cover.baseChange`
 
 New modules `Deligne/MonogenicBCData`, `MonogenicBCPoly`, `MonogenicBCOverlap`, `MonogenicBC`.

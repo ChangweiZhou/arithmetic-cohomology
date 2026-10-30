@@ -477,6 +477,46 @@ The compatibility hypotheses between the four bundle sequences, chartwise, mirro
 
 **Not needed by A's 9.9 assembly:** VB4's `rr12Vec`/`rr12VecP1` do not use these items.
 
+#### §9 inputs F1 (worker F, 2026-10-30): the `3 × 3` horseshoe and associativity on bundles
+
+Receipt `RECEIPT_2026-10-30_F1_filt3_horseshoe_assoc.txt`, audit `Verification/DeligneF1Audit.lean`.
+All **general** (any (nontrivial) commutative ring, any ranks). Closes item 1 of B's handoff.
+
+- `VecBundleHorseshoeData` (`ArithCoh.Deligne`): `hsD d' d'' h`, `hsU0 I0 u'0 k ℓ0`, `hsU1 I1 u'1 ℓ1`
+  (the explicit formulas of `exists_horseshoe`), the six structural identities (`hsD_inl`,
+  `snd_hsD`, `hsU0_inl`, `K0_hsU0`, `hsU1_inl`, `K1_hsU1`), **`exists_hs_data`** (lift data exist,
+  `P''` projective).
+- `VecBundleHorseshoeQIso`: **`hs_isQIso`**: for any lift data with `K ∘ ℓ = u''` and
+  `I₁(u'¹ h b − d k b) = d_C ℓ₀ b − ℓ₁ d'' b`, the horseshoe is a quasi-isomorphism (B's proof
+  with the data as parameters; no projectivity).
+- `VecBundleSESData` (`RR.RRBunModel`): `SES.HsData SE m' m''`, `SES.HsData.exists`,
+  **`SES.Model.ofData`** (the horseshoe model on given data); `ShortExact.inl_comp_prodMap`.
+- `VecBundleFilt3`: **`Filt3Compat S12 S23 S13 SF`** (nine chartwise equations: `E₁ → E₃` through
+  `E₂`, `E₃ → L₃` through `F`, `E₂ → E₃ → F = E₂ → L₂ → F`, on `U₀, U₁, U₀₁`), `ci0`, `cp0`, `cc0`;
+  `Filt3Compat.dataF` (the data of `S23` over `(σ12, n3)` pushed to `F`:
+  `ℓ ↦ π₁₃ ∘ ℓ`, `h ↦ π(σ12) ∘ h`, `k ↦ π₁₂ ∘ k`); **`ModelFilt3.ofData hc σ12 hd`**
+  (`P(E₃) = (m1 ⊕ n2) ⊕ n3` = `ofData hd`, `σF = ofData (dataF σ12 hd)`,
+  `AD = (inl ∘ i(σ12), π(σ12) × id)`); **`ModelFilt3.exists hc m1 n2 n3`**.
+  **Route:** B's plan, verified. No five lemma is needed: both quasi-isomorphisms are
+  horseshoes (`hs_isQIso`), because `σF` is built from the pushed data instead of taken
+  arbitrary. `σ12` is arbitrary (any `S12.Model m1 n2`).
+- `VecBundleFilt3Assoc`: `modelIso_self_castExt`; `ModelFilt3.cmp_σ23_σ13 : E₃.cmp σ23 σ13 = castCx.symm`;
+  **`ModelFilt3.assoc_equiv`** (`assoc_tmul` as an equality of equivalences); `toLam`, `ofLam`
+  (`cmp` typed into `E.lam`), `cmp_refl`, `toLam_ofLam`;
+  **`SES.lamAdd_eq_any SE σ : SE.lamAdd = (ofLam σ ≪≫ σ.add) ≪≫ congr (toLam m') (toLam m'')`**
+  for `σ` over any models; `SES.cmp_lamAdd`; `congr_congr_lin`, `congr_assoc_lin`.
+- `VecBundleFilt3Regroup`: **`SES.lamAdd_assoc hc : (S23.lamAdd ≪≫ congr S12.lamAdd refl) ≪≫ assoc =
+  S13.lamAdd ≪≫ congr refl SF.lamAdd`** (as `E₃.lam ≃ₗ[R] E₁.lam ⊗ (L₂.lam ⊗ L₃.lam)`);
+  **`Filt.lam_regroup hc G : (step S23 (step S12 G)).lam = (S13.lamAdd ≪≫ congr G.lam SF.lamAdd) ≪≫ assoc.symm`**.
+- Elaboration note: `E.lam` (a `def`) and `E.self.lam` (`detCx`) are defeq but not reducibly
+  so; mixing them in one `rw` goal times out in `whnf`. The proofs keep the types consistent
+  (`toLam`/`ofLam`) and use explicit term-mode instantiation (`congr_congr_lin`).
+- Found, not fixed: `RequestProject.Deligne.StepComp` and B's `VecBundleAssoc` both declare
+  `ArithCoh.Deligne.detSES_assoc`, so the two modules cannot be imported together.
+
+Open in §9 inputs: `SES.baseChange` of bundles (item 2 of B's handoff); iterated filtrations
+beyond regrouping the top two steps; `π_*` of a rank-`r` bundle on `P1Cover`.
+
 ### Worker C MT1: theta-characteristic inputs and genus-one Mumford on Deligne's lines (2026-10-30)
 
 Modules `Deligne/MumfordTheta.lean`, `Deligne/MumfordWeierstrass.lean`. Receipt
