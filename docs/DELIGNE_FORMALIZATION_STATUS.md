@@ -16,6 +16,31 @@ is inferred from a smooth-family theorem.
 
 
 
+### Worker K K2: disjoint moving sections after twisting; Deligne's symmetry unique (2026-10-30)
+
+Module `Deligne/SymmAvoid`. Receipt
+`verification/universal_weierstrass/RECEIPT_2026-10-30_K2_disjoint_pairs.txt`; audit
+`Verification/DeligneK2Audit.lean` (7 reports, all `[propext, Classical.choice, Quot.sound]`).
+Every `P1Cover` over a connected base; **any** commutative ring (no residue-field condition, no
+finite étale or flat base change).
+
+| Declaration | Statement | Status |
+|---|---|---|
+| `avoid_eq` | section equation of `τ₀ = 1 + s₀(σ)a`, `τ₁ = 1 + y(c(1−c') + (1+yc)g)` (ring identity) | **general** |
+| **`exists_disjoint_mov σ t`** | `σ : MovSec w`, any `t`: `∃ N, ∀ m > N, ∃ τ : MovSec (t xᵐ), a s₀(σ) + b s₀(τ) = 1`. Proof: `surj_mod` (`A₁/(1+yc) ≅ A₀₁/(1+yc)`) gives a `U₁`-lift equal to `1` on `E` and to `T⁻¹` on `div σ` (CRT, `(1+yc) − yc = 1`); the error is `(1+yc)·z`, removed by `H¹(L_{tw⁻¹}((m−1)E)) = 0` (`h1_twist_vanish`) | **general** |
+| `exists_mov_twist`, **`exists_disjoint_pair w t`** | `MovSec (w xⁿ)` for `n > N₁` (D3c `exists_section`); disjoint pairs for `(w xⁿ, t xᵐ)`, `n > N₁`, `m > N₂(n)` | **general** |
+| **`isDeligneSymm_unique_of_mov`**, **`isDeligneSymm_eq_prSymmDeg`** | uniqueness without the disjoint-pair hypothesis on `⟨L_w, L_{t xᵐ}⟩` (`σ` given) and on `⟨L_{w xⁿ}, L_{t xᵐ}⟩`; there every isomorphism with the symbol property **equals** `prSymmDeg` | **general** |
+| `isEmpty_movSec_of_degL_neg` | `deg L_w < 0 ⇒ MovSec w = ∅` | **general** |
+
+**What is not true / not proved, exactly.** `isDeligneSymm_unique` cannot be made unconditional
+for **every** `(w, t)` with the present definition `IsDeligneSymm` (a condition on moving sections
+of `L_w`, `L_t` themselves): if `deg L_w < 0` there are no moving sections and every `f`
+satisfies `IsDeligneSymm w t f` (`isEmpty_movSec_of_degL_neg`); informally, for `L_w = L_t = 𝒪(P)`
+on a curve of genus `≥ 1` the unique normalized section is shared, so no disjoint pair exists. The
+twist by `E` (`xᵐ`) is therefore needed. Extending uniqueness to all `(w, t)` requires a
+characterization that also asks compatibility with `canonBiadd` in the twist (`L_{t xᵐ} = L_t ⊗ L_{xᵐ}`);
+not stated.
+
 ### Worker K K1: the "canonical up to sign" rows restated with Deligne's symmetry (2026-10-30)
 
 Modules `Deligne/SymmCanonGen`, `SymmCanonGDiv`, `SymmCanonP1` (new files; no old file edited).
@@ -380,7 +405,7 @@ where explicitly said. The authoritative obligations remain in `DELIGNE_NUMBERED
 | 3 | analogies (arithmetic/Arakelov) | **heuristic**; nothing formalized |
 | 4 | virtual objects, Picard categories, `det` as a determinant functor, Lemma 4.8 | **general** for the constant-rank algebraic category (D2, D2b); topological description 4.2 and geometric attachment **open** |
 | 5 | metrized virtual bundles | **analytic (Jorgenson)** |
-| 6.1–6.2 | `⟨L,M⟩`, (6.1.3), biadditivity, symmetry with sign `(−1)^{deg L}` | construction, (6.1.3)/(7.2.1), canonical biadditivity: **general** on `P1Cover` (D3b-1/2, D3c, D3d-3 `canonBiadd`); (6.1.2a) in `C.pr` form **general** (S8a `prSymb_mul`); Weil reciprocity in determinant form (`localSymbol`, `commΔ_coprime`) and the symmetry on symbols of disjoint moving sections (`prComm_dSymb`): **general** on `P1Cover` (H3b); Deligne's symmetry = `prSymmDeg = (−1)^{deg·deg}·prComm` (`prSymmDeg_isDeligneSymm`, unique given a disjoint pair): **general**; existence of a disjoint pair for every `(w,t)`: **open** (`ℙ¹`: `secLin`); (6.1.2b) as D3d-2c's `χ = N_{div}`: not separately stated |
+| 6.1–6.2 | `⟨L,M⟩`, (6.1.3), biadditivity, symmetry with sign `(−1)^{deg L}` | construction, (6.1.3)/(7.2.1), canonical biadditivity: **general** on `P1Cover` (D3b-1/2, D3c, D3d-3 `canonBiadd`); (6.1.2a) in `C.pr` form **general** (S8a `prSymb_mul`); Weil reciprocity in determinant form (`localSymbol`, `commΔ_coprime`) and the symmetry on symbols of disjoint moving sections (`prComm_dSymb`): **general** on `P1Cover` (H3b); Deligne's symmetry = `prSymmDeg = (−1)^{deg·deg}·prComm` (`prSymmDeg_isDeligneSymm`, unique given a disjoint pair): **general**; existence of a disjoint pair: **general after twisting** (`(w xⁿ, t xᵐ)`, K2 `exists_disjoint_pair`; uniqueness there unconditional, `isDeligneSymm_eq_prSymmDeg`); for untwisted `(w,t)` false in general with the present `IsDeligneSymm` (K2 section); (6.1.2b) as D3d-2c's `χ = N_{div}`: not separately stated |
 | 6.3–6.7 | metric on `⟨L,M⟩`, (6.6.1), admissible metrics | **analytic (Jorgenson)** |
 | 7.1–7.4 | norms of virtual bundles, (7.2.1), (7.3.1), cube (7.4.1) | (7.1)–(7.3): **general** on two-chart curves (D4a, D3b); (7.4.1) when a factor is `𝒪(E)` **general**; fully symmetric (7.4.1) coherence **open** (Codex `ArithmeticNegative*Cube*` track) |
 | 7.5 | (7.5.1) | **general** on `P1Cover` (`var2Pr`, Serre inputs supplied; `var2Trace`/`rr12Omega` with Serre duality from `OmegaData`); **instances** with `OmegaData` built: `ℙ¹_R`, Weierstrass, monogenic/hyperelliptic covers (MG1–MG6) |

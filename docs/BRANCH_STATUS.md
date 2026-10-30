@@ -20,6 +20,16 @@ Updated 2026-10-28 for `codex/mumford-branch` (newest entry first; the 2026-10-1
 This page is the branch's current navigation and proof-boundary summary;
 dated reports remain historical evidence.
 
+## Claude worker K K2, 2026-10-30: disjoint moving sections after twisting
+
+New module `Deligne/SymmAvoid` (status doc, "Worker K K2"). **General**, any commutative ring:
+`exists_disjoint_mov` (moving lemma with avoidance), `exists_disjoint_pair` (pairs for `(w xⁿ, t xᵐ)`),
+`isDeligneSymm_unique_of_mov`, `isDeligneSymm_eq_prSymmDeg` (uniqueness with no disjoint-pair hypothesis
+on those pairs). For untwisted `(w, t)` the uniqueness is false with the present `IsDeligneSymm`
+(`isEmpty_movSec_of_degL_neg`). Receipt
+`verification/universal_weierstrass/RECEIPT_2026-10-30_K2_disjoint_pairs.txt` (7 reports,
+`[propext, Classical.choice, Quot.sound]`).
+
 ## Claude worker K K1, 2026-10-30: the "canonical up to sign" rows restated with Deligne's symmetry
 
 New modules `Deligne/SymmCanonGen`, `SymmCanonGDiv`, `SymmCanonP1` (status doc, "Worker K K1"; sign-audit
