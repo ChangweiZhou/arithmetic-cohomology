@@ -3,6 +3,17 @@
 Updated 2026-10-30. Assignment: `CODEX_ASSIGNMENT.md`. Root Lean additions are under
 `RequestProject/Jorgenson/Degeneration/`; separately owned checked cross-branch inputs are integrated unchanged.
 
+## Latest checked actual spin heat cutoff completion
+
+For every original L2 input and positive time, the SAME original radial spin heat
+has a produced original free-Laplacian graph and supported comparison completion
+witness. Its completed radial input is exactly the actual central bounded cutoff
+multiplied by that same heat output. No heat, domain or completion endpoint is an
+assumed premise. Two fresh modules, seven ordinary standard-only reports, full types
+and recursive prior pins pass at default limits. Global heat gluing and full original
+paper endpoints remain open.
+Receipt: `verification/jorgenson-degeneration-central-mode-heat-completion-20261030/receipt.json`.
+
 ## Latest checked global cutoff graph comparison
 
 The produced arbitrary-domain supported completion witness now feeds the SAME actual
