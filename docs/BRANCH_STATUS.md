@@ -20,6 +20,18 @@ Updated 2026-10-28 for `codex/mumford-branch` (newest entry first; the 2026-10-1
 This page is the branch's current navigation and proof-boundary summary;
 dated reports remain historical evidence.
 
+## Claude worker G, 2026-10-30: paper-level ledger (curves only); Problems 2.1–2.2 ledger
+
+Status doc, top: one row per numbered section of the paper (§1–§11), marked general / instances
+/ open / analytic (Jorgenson) / out of scope (curves only, for `N ≥ 2`). Problems 2.1–2.2 ledger:
+what each item asks and which curve parts the branch proves:
+- 9.9 conditional on Mumford on `P1Cover`;
+- unconditional on `ℙ¹_R` and the Weierstrass family;
+- hyperelliptic covers conditional on Mumford;
+- theta form, fourth power only.
+
+The problems themselves stay open. Documentation only; no new Lean.
+
 ## Claude worker G S76a, 2026-10-30: (7.6) on the pairing side in `C.pr` form
 
 New module `Deligne/Sec76Pair` (status doc, "Worker G S76a").

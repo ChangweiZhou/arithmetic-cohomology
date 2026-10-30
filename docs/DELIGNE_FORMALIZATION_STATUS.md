@@ -16,6 +16,65 @@ is inferred from a smooth-family theorem.
 
 
 
+### Paper-level ledger, curves only (worker G, 2026-10-30)
+
+Scope: relative curves (`N = 1`), by user decision; statements that exist only for relative
+dimension `≥ 2` are **out of scope (curves only)**.
+
+**Status labels.**
+- **general**: proved for the general class the branch formalizes (two-chart curves, or
+  `P1Cover`s, i.e. curves finite and locally free over `ℙ¹_R`, over a connected base, with
+  chart-trivial line bundles), with the hypotheses listed.
+- **instances**: proved only on `ℙ¹_R`, the Weierstrass family, or hyperelliptic covers.
+- **open**: not proved.
+- **analytic (Jorgenson)**: owned by the Jorgenson lane.
+- **heuristic**: the section has no formal statement.
+
+None of this is the paper's original setting (proper smooth curves over arbitrary bases) except
+where explicitly said. The authoritative obligations remain in `DELIGNE_NUMBERED_PAPER_LEDGER.md`.
+
+| § | Content | Status |
+|---|---|---|
+| 1.1 | `det` of perfect complexes, models, base change | **general** (D1a–D1e; any commutative ring, constant ranks); geometric input only for two-open covers; derived-`RΓ` attachment for arbitrary proper curves **open** |
+| 1.2–1.6 | analytic torsion, Quillen metric, the main theorem's statement | **analytic (Jorgenson)** |
+| 2.1–2.2 | Problems 2.1.2, 2.2.2 and requirements | problems for general `N`: **open** (posed, not solved, by Deligne); curve parts: see "Problems 2.1–2.2 ledger" below |
+| 2.3–2.4 | metrics (Problem 2.4.1, 2.4.2) | **analytic (Jorgenson)**; for `N ≥ 2` **out of scope (curves only)** |
+| 3 | analogies (arithmetic/Arakelov) | **heuristic**; nothing formalized |
+| 4 | virtual objects, Picard categories, `det` as a determinant functor, Lemma 4.8 | **general** for the constant-rank algebraic category (D2, D2b); topological description 4.2 and geometric attachment **open** |
+| 5 | metrized virtual bundles | **analytic (Jorgenson)** |
+| 6.1–6.2 | `⟨L,M⟩`, (6.1.3), biadditivity, symmetry with sign `(−1)^{deg L}` | construction, (6.1.3)/(7.2.1), canonical biadditivity: **general** on `P1Cover` (D3b-1/2, D3c, D3d-3 `canonBiadd`); (6.1.2a) in `C.pr` form **general** (S8a `prSymb_mul`); (6.1.2b)/Weil reciprocity and the symmetry sign: **instances** (`ℙ¹_S`, D3); on `P1Cover`, `prComm` is the ungraded swap (S8a), Deligne's signed symmetry **open** |
+| 6.3–6.7 | metric on `⟨L,M⟩`, (6.6.1), admissible metrics | **analytic (Jorgenson)** |
+| 7.1–7.4 | norms of virtual bundles, (7.2.1), (7.3.1), cube (7.4.1) | (7.1)–(7.3): **general** on two-chart curves (D4a, D3b); (7.4.1) when a factor is `𝒪(E)` **general**; fully symmetric (7.4.1) coherence **open** (Codex `ArithmeticNegative*Cube*` track) |
+| 7.5 | (7.5.1) | **general** on `P1Cover` (`var2Pr`, Serre inputs supplied; `var2Trace`/`rr12Omega` with Serre duality from `OmegaData`); **instances** with `OmegaData` built: `ℙ¹_R`, Weierstrass, monogenic/hyperelliptic covers (MG1–MG6) |
+| 7.6 | (7.6.1), (7.6.2), compatibility with (7.5.1) | both structures on both sides: **general** (D4f-1, S76a); compatibility up to sign: **open** (stated as `Resp761`/`Resp762`) |
+| 8 | general relative dimension (sketch) | `N = 1` reductions: see §8 ledger (8.1.1 in `C.pr` form **general**; 8.4 sign derived, `prSymm` vs Deligne **open**; 8.3, 8.5 **analytic**); `N ≥ 2`: **out of scope (curves only)** |
+| 9.1 | (9.1.3), (9.1.4) | (9.1.3) `ic2LineTriv` **general**; (9.1.4) `SES.ic2Add` (VB3) **general** for chart bundles (sign convention `detSESK`) |
+| 9.2–9.6 | uniqueness, first existence proof via torsion sheaves | **open** (not formalized) |
+| 9.7–9.8 | second existence proof, (9.7.2), (9.7.4)–(9.7.9), (9.8.1) | (9.7.2), (9.8.1): **general** line algebra (RR1); (9.7.9) on chart bundles via VB3; coherence (9.7.4)–(9.7.8) on actual bundles **open** |
+| 9.9 | Theorem 9.9 (i)–(iii) | (iii) **general** on `P1Cover` with `OmegaData`, **conditional on Mumford** (`rr12Omega`, `rr12Vec`); unconditional **instances**: `ℙ¹_R` (`rr12P1Line`, `rr12VecP1`; `p1Mumford` unique up to sign only over bases with `Rˣ = ±1`), Weierstrass genus 1 (`wRR12Mono`, `wRR12Vec`; `wMumford` canonical up to sign, MT4); hyperelliptic every genus **conditional on Mumford** (`hypRR12`, MG6). Mumford for `g ≥ 2`, canonicity, and 9.9 for arbitrary proper smooth curves: **open** |
+| 10 | metrizing `Ic²` | **analytic (Jorgenson)** |
+| 11 | the theorem, `Φ`, (11.1.2)–(11.1.4) | **analytic (Jorgenson)**; its algebraic input (11.1.4), compatibility with Serre duality, is the open `Resp762`-type statement |
+
+### Problems 2.1–2.2 ledger (worker G, 2026-10-30)
+
+Source: §2, lines 523–767 of the translation. Deligne poses these as **problems**, for general
+relative dimension `N`; the paper solves only the curve case of the instances used (§6–§9).
+Nothing below claims a solution of the problems; it records which curve parts the branch proves.
+
+| Item | What Deligne asks | What the branch proves for curves (`N = 1`) |
+|---|---|---|
+| **Problem 2.1.2** | for proper flat `f`, relative dimension `N`, `P` isobaric of weight `N + 1`: construct "functorially" a line bundle `I_{X/S}P(Vᵢ)` with `c¹ = ∫_{X/S} P(c(Vᵢ))` | general `P`: **open**. Weight-2 building blocks: `P = c¹c¹` is `⟨det Vᵢ, det Vⱼ⟩` (**general** on `P1Cover`, chart-trivial); `P = c²` is `Ic²` by (9.7.2) (**general** line algebra, `ic2`). No functor `I_{X/S}P` for arbitrary `P` is defined |
+| (2.1.3) | functor on isomorphisms of bundles; compatible with base change | naturality in isomorphisms: `modelIso`, `ic2Map`, `rr12_nat` (**general**). Base change: `λ` (MT5, MT6c), pairing lines (MT6d), `SES.lamAdd` (F2) **general**; `canonBiadd` base change in progress (worker E); `ic2Add` base change **open** |
+| (2.1.4) | `λ ∈ 𝒪_S^*` acting on `V_j` acts by `λ^{n_j}` | **open** (not stated on the branch) |
+| (2.1.5) | additivity in `P` | **open** as a statement (no `I_{X/S}P` for general `P`) |
+| (2.1.6) | additivity for exact sequences | `λ`: `SES.lamAdd` (VB2; Koszul-corrected `detSESK`); `Ic²`: `SES.ic2Add` with the factor `⟨det E', det E''⟩` (VB3); `⟨,⟩` of line bundles: biadditivity. All **general** for chart bundles on two-chart curves / `P1Cover`. Deligne's sign problems: handled only through the `detSESK` convention |
+| (2.1.7) | invariance under semisimplification; factorization through virtual bundles | constant-rank virtual category (D2, D2b) **general**; associativity of `lamAdd` on 3-step filtrations (VB5, F1) **general**; factorization of `I_{X/S}P` through virtual bundles **open** |
+| (2.1.8) | lift the Chern-class identities (tensor, dual, exterior powers) | **open** |
+| **Problem 2.2.2** | integer `M` with `M·RR_{N+1}` integral and a canonical `(det Rf_*V)^{⊗M} ≃ I_{X/S}(M·RR_{N+1})(V, T_{X/S})` | for `N = 1`, `M = 12` this is Theorem 9.9 (9.9.1). **Proved for curves only as follows**: 9.9(iii) on `P1Cover`s with `OmegaData`, conditional on Mumford (`rr12Omega`, `rr12Vec`); unconditional on `ℙ¹_R` and the Weierstrass family (genus 0, 1); hyperelliptic of every genus conditional on Mumford (MG6). **Canonicity** is not proved (instances: unique up to sign, MT4). The general proper smooth curve case is **open**. General `N`: **out of scope (curves only)** |
+| (2.2.3) (first) | the additivity of the right side compatible with that of `det Rf_*` | **open** (naturality `rr12_nat` is proved; compatibility with `lamAdd`/`ic2Add` is not) |
+| 2.2.3 (second) | for rank-0 virtual `Vᵢ`, `i ≤ N + 2`: canonical trivialization of `det Rf_*(⊗Vᵢ)` | for `N = 1` this is (7.4.1): **general** when a factor is `𝒪(E)` (biadditivity); fully symmetric trivialization **open** |
+| theta form (Jorgenson (1.6) input) | — (used in 9.9 applications) | `(λ(S)^{⊗2} ⊗ λ𝒪)^{⊗4}` trivial: `thetaOmega` (conditional on Mumford), `hypTheta`/`hypThetaOdd` (conditional on Mumford), `wThetaMono`, `thetaP1Line` (unconditional instances). Fourth power only |
+
 ### Worker G S76a: (7.6) on the pairing side in `C.pr` form; the compatibility statements (2026-10-30)
 
 Module `Deligne/Sec76Pair` (namespace `ArithCoh.Deligne.RR.P1C`). Receipt
@@ -54,6 +113,18 @@ the target of `var2Pr`/`var2Trace`.
 - **Typo in the translation.** The translation's (7.6.1) has a single `⟨L, N⟩`. Since `M(L)` is a
   square, both sides carry `⟨L,N⟩ ⊗ ⟨N,L⟩`, which is `⟨L,N⟩^{⊗2}` under symmetry; the
   declarations use that.
+
+**Handoff / next steps (worker G, 2026-10-30).**
+1. *Serre inputs.* Prove the compatibility hypotheses that `Resp761`/`Resp762` need, for the
+   canonical Serre duality `serreOfTrace (traceDualOf Ω t)`:
+   - involutivity, `sD = serreL⁻¹` up to sign;
+   - multiplicativity, compatibility with `mulLine`.
+   Formalize the rescaling lemma `var2Pr (c·sL) = c^{-1}·var2Pr sL`, which shows the hypotheses
+   are necessary.
+2. *Slot coherence.* Prove the slot-coherence of biadditivity on `P1Cover`: `canonBiadd` against
+   `prBiadd2`, the (7.4.1) symmetry. With 1 and 2, prove `ε² = 1`.
+3. *Symmetry sign.* Add a degree function on `L_u` and Weil reciprocity on `P1Cover` (identify
+   D3d-2c's `χ`), then show `prSymm` with the true degrees is Deligne's symmetry.
 
 ### Worker G S8a: §8 for curves (`N = 1`): the 8.4 sign and (8.1.1) in `C.pr` form (2026-10-30)
 
@@ -1158,7 +1229,7 @@ Instances (`ℙ¹`, Weierstrass) serve as regression tests, not as the deliverab
 | 7.5.1 | `(det Rf_*(L − 𝒪))^{⊗2} ≅ ⟨L, L ⊗ ω^{-1}⟩` | **general** for any two-chart curve with Serre duality data and `L = 𝒪(D)`, `D` a relative effective divisor principal in a chart (`var2OfSerreData`, D4e-1); for two-chart curves finite and locally free over `ℙ¹_R` with `π_*𝒪`, `π_*L` trivial on the charts, connected base, Serre duality supplied by transfer (`var2OfP1Transfer`) | regression: `𝒪(d·[0])` on `ℙ¹_R` (`p1Var2`), `𝒪(3m·O)` on the Weierstrass family (`wVar2`, `wVar2General`) | `L` not of the form `𝒪(D)` with `D` principal in a chart; disconnected bases (D4e-2) |
 | 7.6 | `M(L ⊗ N) ≅ M(L) ⊗ M(N) ⊗ ⟨L, N⟩^{⊗2}`, `M(L^{-1} ⊗ ω) ≅ M(L)`, and compatibility | determinant side, **general** (any `L`, `N`): `mDetMul` (with `⟨L,N⟩⊗⟨N,L⟩`), `mDetDual` (D4f-1); pairing side in `C.pr` form, **general** on `P1Cover` for all chart-trivial `L`, `N`: `mPrMul`, `mPrDual` (S76a; D4f-1's `mPairMul` for `𝒪(D)`, `𝒪(E)`) | — | commutativity of (7.5.1) with the two structures: stated (`Resp761`, `Resp762`), true up to an unspecified unit (`resp76x_unit`), **`ε² = 1` open** (needs multiplicative/involutive Serre inputs and slot-coherence of biadditivity) |
 | 9 | `I c²`, independent Mumford prerequisite, Theorem 9.9 | — | Weierstrass (UniversalWeierstrass) | actual authorized smooth-family canonical maps; all parts of Theorem9.9 |
-| 2.1–2.2 | Problems | — | — | open |
+| 2.1–2.2 | Problems | — | — | open as problems; curve parts recorded in "Problems 2.1–2.2 ledger" (worker G) |
 
 | Paper | Target | Lean declarations (seed or general) | Status |
 |---|---|---|---|
@@ -1176,7 +1247,7 @@ Instances (`ℙ¹`, Weierstrass) serve as regression tests, not as the deliverab
 | §7 | (7.1.1) norms of virtual bundles with transitivity `det_R = Nm ∘ det_A`; `det` of short exact sequences of two-term complexes (with base change); (7.1.4)/(7.2.1) for `𝒪(D)` on perfect complexes | `Deligne/NormVirtual.lean` (`detEnd_restrictScalars`, `ner`, `ner_apply`, `ner_indep`); `Deligne/ComplexSES.lean` (`detSES`, `detSES_baseChange`, `detDivisor`); Weierstrass VAR2: `Infrastructure/Var2Step.lean`, `Var2Uniform.lean`, `DRRUniform.lean` | **general** algebra (D4a); geometric realization (Čech sequences of `M(−D) → M → M|_D`), (7.2.1) for arbitrary virtual bundles, Serre duality for curves in two-chart form (D4b-2); VAR2 (7.5.1) as a line assembly, **general** (D4c-1, `Deligne/Var2Lines.lean`, `var2Lines`); (7.5.1) on `ℙ¹_R` for `L = 𝒪(d·[0])`, **done** (D4c-1, `Deligne/P1Var2.lean`, `p1DivisorDet`, `p1Var2`); UniversalWeierstrass models of `𝒪(±n·O)` and their `λ` identified with Deligne's `det RΓ` (D4c-2, `Deligne/WeierstrassTwist.lean`, `lamEquiv`, `lamModelIso`, `lam0EquivDeligne`); Serre duality for `π^*𝒪(±m)` on the Weierstrass family via the trace to the `y`-line (D4c-3, `Deligne/WeierstrassTrace.lean`, `wTwistData`, `wTwistSerreDet`); model-generic (7.2.1) (D4c-4, `Deligne/DivisorModel.lean`, `divisorDetOfModels`); (7.5.1) for the Weierstrass family and `L = 𝒪(3m·O)`, **done** (D4c-4, `Deligne/WeierstrassVar2.lean`, `wVar2`); general `L` and (7.6): **open** |
 | §9 | `I_{X/S}c²`; Mumford `(det Rf_*𝒪)^{12} ≅ ⟨ω, ω⟩`; Theorem 9.9 | `C2.lean` (localized `c₂`), `Lambda.lean`/`Closing.lean` (Mumford, Weierstrass), `DRRIso.lean` … | Weierstrass |
 | Problems 2.1–2.2 | additivity, exact sequences, semisimplification | — | open |
-| §8 | statements applicable to the authorized arithmetic-surface setting | see numbered ledger | open where required by the paper; no independent higher-dimensional expansion |
+| §8 | statements applicable to the authorized arithmetic-surface setting | `N = 1`: `Sec8Curve` (S8a), see §8 ledger | `N ≥ 2`: out of scope (curves only) |
 
 ## Interface for the analytic side (Jorgenson session)
 
