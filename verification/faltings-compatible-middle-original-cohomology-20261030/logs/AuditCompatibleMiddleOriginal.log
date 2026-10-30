@@ -1,0 +1,79 @@
+Waiting for the focused check slot: faltings
+'ArithCoh.Faltings.ActualRR.SurfaceInsertionCohomology.actualInsertionMiddleModel' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Faltings.ActualRR.SurfaceInsertionCohomology.actualCompatibleMiddleH0Original' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Faltings.ActualRR.SurfaceInsertionCohomology.actualCompatibleMiddleH1Original' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Faltings.ActualRR.SurfaceInsertionCohomology.actualCompatibleMiddleH0TorsionOriginal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Faltings.ActualRR.SurfaceInsertionCohomology.actualCompatibleMiddleH1TorsionOriginal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Faltings.ActualRR.SurfaceInsertionCohomology.actualCompatibleMiddleH0FreeOriginal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Faltings.ActualRR.SurfaceInsertionCohomology.actualCompatibleMiddleH1FreeOriginal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Faltings.ActualRR.SurfaceInsertionCohomology.actualCompatibleMiddleH0Torsion_card_original' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Faltings.ActualRR.SurfaceInsertionCohomology.actualCompatibleMiddleH1Torsion_card_original' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Faltings.ActualRR.SurfaceInsertionCohomology.actualCompatibleMiddleH0Torsion_bot' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Faltings.ActualRR.SurfaceInsertionCohomology.actualCompatibleMiddleH1Torsion_finite' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Faltings.ActualRR.SurfaceInsertionCohomology.actualCompatibleMiddleH1Original : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K) →
+        (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f) →
+          (N : C.X.Modules) →
+            (hN : ArithCoh.RelativeCanonical.LocallyRankOne N) →
+              ArithCoh.Faltings.ActualRR.integralH1
+                  (ArithCoh.Faltings.ActualRR.SurfaceInsertionCohomology.actualInsertionMiddleModel C E N
+                      hN).d ≃ₗ[NumberField.RingOfIntegers K]
+                ArithCoh.Curves.HR (ArithCoh.Curves.baseHom C.f) N 1
+@ArithCoh.Faltings.ActualRR.SurfaceInsertionCohomology.actualCompatibleMiddleH1TorsionOriginal : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K) →
+        (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f) →
+          (N : C.X.Modules) →
+            (hN : ArithCoh.RelativeCanonical.LocallyRankOne N) →
+              ↥(ArithCoh.Faltings.ActualRR.integralH1Torsion
+                    (ArithCoh.Faltings.ActualRR.SurfaceInsertionCohomology.actualInsertionMiddleModel C E N
+                        hN).d) ≃ₗ[NumberField.RingOfIntegers K]
+                ↥(Submodule.torsion (NumberField.RingOfIntegers K)
+                    (ArithCoh.Curves.HR (ArithCoh.Curves.baseHom C.f) N 1))
+@ArithCoh.Faltings.ActualRR.SurfaceInsertionCohomology.actualCompatibleMiddleH1FreeOriginal : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K) →
+        (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f) →
+          (N : C.X.Modules) →
+            (hN : ArithCoh.RelativeCanonical.LocallyRankOne N) →
+              ArithCoh.Faltings.ActualRR.integralH1Free
+                  (ArithCoh.Faltings.ActualRR.SurfaceInsertionCohomology.actualInsertionMiddleModel C E N
+                      hN).d ≃ₗ[NumberField.RingOfIntegers K]
+                ArithCoh.Curves.HR (ArithCoh.Curves.baseHom C.f) N 1 ⧸
+                  Submodule.torsion (NumberField.RingOfIntegers K)
+                    (ArithCoh.Curves.HR (ArithCoh.Curves.baseHom C.f) N 1)
+@ArithCoh.Faltings.ActualRR.SurfaceInsertionCohomology.actualCompatibleMiddleH1Torsion_card_original : ∀ {K : Type}
+  [inst : Field K] [inst_1 : NumberField K] (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K)
+  (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f) (N : C.X.Modules)
+  (hN : ArithCoh.RelativeCanonical.LocallyRankOne N),
+  Nat.card
+      ↥(ArithCoh.Faltings.ActualRR.integralH1Torsion
+          (ArithCoh.Faltings.ActualRR.SurfaceInsertionCohomology.actualInsertionMiddleModel C E N hN).d) =
+    Nat.card ↥(Submodule.torsion (NumberField.RingOfIntegers K) (ArithCoh.Curves.HR (ArithCoh.Curves.baseHom C.f) N 1))
+PASS original arithmetic Cartier middle model→literal HR0/FULL HR1,torsion/free quotients/cards;exact7inputs,no cohomology/vanishing/scalar/metric premise
