@@ -1,0 +1,47 @@
+-- Worker J scratch (not a module). Paste after the imports of a scratch file.
+-- `cmpGoal`: syntactic diff of the two sides of an `Eq` goal; prints the first 25 differing
+-- leaves with their argument paths. This is how the instance-path mismatches of MT7e/MT7f were found.
+
+open Lean Meta Elab Tactic in
+partial def exprDiff (cnt : IO.Ref Nat) (a b : Expr) (depth : Nat) (path : String) : MetaM Unit := do
+  if (← cnt.get) > 25 then return
+  if a == b then return
+  let fa := a.getAppFn; let fb := b.getAppFn
+  let aa := a.getAppArgs; let ab := b.getAppArgs
+  if fa == fb && aa.size == ab.size && aa.size > 0 then
+    for i in [0:aa.size] do
+      unless aa[i]! == ab[i]! do
+        exprDiff cnt aa[i]! ab[i]! (depth+1) (path ++ s!" {fa.constName?.getD `x}#{i}")
+  else
+    cnt.modify (· + 1)
+    logInfo m!"LEAF at {path}:\n{a}\nvs\n{b}"
+
+open Lean Meta Elab Tactic in
+elab "cmpGoal" : tactic => withMainContext do
+  let ty ← instantiateMVars (← getMainTarget)
+  let some (_, lhs, b) := ty.eq? | throwError "not eq"
+  let cnt ← IO.mkRef 0
+  exprDiff cnt lhs b 0 ""
+
+
+-- The open junction (MT7f), in the context of `Deligne/BCSDiv.lean` (namespace `BC.SDivBC`):
+-- `rfl`, `with_reducible_and_instances rfl` (after `unfold lamBCModel castLam`) both time out.
+-- `cmpGoal` shows `(fpP0 …).addCommMonoid` vs `(C.L u).iP0.toAddCommMonoid`,
+-- `(fpP0 …).module` vs `(C.L u).mP0`, `LieAlgebra.ofAssociativeAlgebra.toModule` vs `Algebra.toModule`
+-- inside `detCx (S ⊗ (C.L u).P0) …`.
+/-
+lemma lamBCModel_cast (u : C.A01ˣ) (X : (C.L u).lam) :
+    haveI := (C.L u).fP0
+    haveI := (C.L u).pP0
+    haveI := ((C.baseChange S).L (C.unitBC S u)).fP0
+    haveI := ((C.baseChange S).L (C.unitBC S u)).pP0
+    C.lamBCModel S u (bcDet S X) =
+      modelIso (GDivBC.hBc S (cL0 C S u) (cL1 C S u) (hcL C S u))
+        ((C.baseChange S).L (C.unitBC S u)).model ((C.L u).hP0.baseChange S)
+        ((hasRank_of_basis (Pi.basisFun R (Fin (C.L u).n))).baseChange S)
+        ((C.baseChange S).L (C.unitBC S u)).hP0 (hasRank_of_basis (Pi.basisFun S _))
+        (bcDet S (castLam (C.L u) X)) := by
+  unfold lamBCModel castLam
+  cmpGoal
+  sorry
+-/

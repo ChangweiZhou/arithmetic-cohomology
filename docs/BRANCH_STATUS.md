@@ -20,6 +20,15 @@ Updated 2026-10-28 for `codex/mumford-branch` (newest entry first; the 2026-10-1
 This page is the branch's current navigation and proof-boundary summary;
 dated reports remain historical evidence.
 
+## Claude worker J MT7f, 2026-10-30: `sDiv` base-change data; `sStepW_bc` (handoff)
+
+New module `Deligne/BCSDiv`. **General.** It provides `c₀ = prodRight`, `c₁ = refl`, `hι0`, `hι1`,
+`eVs` with `heVs`, and the window models over `R` and `S`. It also proves **`sStepW_bc`**, which is
+`stepW_bc` for the step along `div σ`. Still open: identifying the cast form with `lamBCEquiv`.
+The blocker is instance paths through the `abbrev` `C.L`; the details and two routes are in the
+status doc (MT7f) and in `docs/handoff_J/`. Receipt
+`verification/universal_weierstrass/RECEIPT_2026-10-30_MT7f_sdiv_bc_data.txt` (21 reports).
+
 ## Claude worker K K3 and handoff, 2026-10-30: G's rescaling lemma
 
 New module `Deligne/SerreInvRescale` (status doc, "Worker K K3", "Worker K handoff"). **General**:

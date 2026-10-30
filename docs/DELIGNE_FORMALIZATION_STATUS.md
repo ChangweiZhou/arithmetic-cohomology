@@ -16,6 +16,46 @@ is inferred from a smooth-family theorem.
 
 
 
+### Worker J MT7f: comparison data for `sDiv`; `stepW_bc` for a step along `div σ` (2026-10-30)
+
+Module `Deligne/BCSDiv.lean` (namespace `ArithCoh.Deligne.BC.SDivBC`). Receipt
+`verification/universal_weierstrass/RECEIPT_2026-10-30_MT7f_sdiv_bc_data.txt`; audit
+`Verification/DeligneMT7fAudit.lean` (21 reports, `[propext, Classical.choice, Quot.sound]`).
+**General** (connected nontrivial `R`, `S`, every `P1Cover`). No limits raised.
+
+| Declaration | Statement | Status |
+|---|---|---|
+| `cL0`, `cL1`, `hcL` | `c₀ = prodRight`, `c₁ = refl` intertwine the Čech differentials of `L_u` and `L_{1⊗u}` | **general**, proved |
+| `hvBC`, `GR`, `GSS` | `1⊗v = (1⊗y)(1⊗w)`; `G = sDiv y v w σ`, `G_S = sDiv (1⊗y) (1⊗v) (1⊗w) (movBC σ)` | **general** |
+| `hι1`, `hι0` | `ι` compatibility (multiplication by `ρ₀ s₀`, by `(s₀, 1 + y c)`) | **general**, proved |
+| `eVs`, `dK_mk`, `dKS_mk`, **`heVs`** | `eV = sV_S⁻¹ ∘ qBC ∘ (S ⊗ sV)`; it is compatible with `π₀` (MT7c's `heV`) | **general**, proved |
+| `hfL`, `finFpL`, `projFpL`, `hrL`, `finFpS`, `projFpS`, `hrLS` | the window `u₁` of `L_y`: it spans, and its fibre-product model is finite projective of rank `p₀`, over `R` and (via `e0'`) over `S` | **general**, proved |
+| **`sStepW_bc`** | MT7e's `stepW_bc` for `G`, `G_S` and the window `u₁` (the statement is the instance, `type_of%`) | **general**, proved |
+
+**Open, with the exact blocker (handoff).** The next step is to identify the cast-form sides of
+`sStepW_bc` with C's `lamBCEquiv` (MT6c):
+`lamBCModel (bcDet X) = modelIso (hBc …) BS.model … (bcDet (castLam X))`.
+The two sides are definitionally equal, but `rfl` and `with_reducible_and_instances rfl` (after
+`unfold lamBCModel castLam`) time out. `cmpGoal` (scratch,
+`docs/handoff_J/lamBC_junction_wip.lean.txt`) shows the cause: on `detCx (S ⊗ (C.L u).P0) …`,
+`lamBCModel` was elaborated through the `abbrev`s `L`/`bun`. Its instances are
+`(fpP0 …).addCommMonoid`, `(fpP0 …).module` and `LieAlgebra.ofAssociativeAlgebra.toModule`. The
+generic `CBun` side has `(C.L u).iP0.toAddCommMonoid`, `(C.L u).mP0` and `Algebra.toModule`.
+Suggested routes:
+(a) Do not use `lamBCEquiv` in the base change of `presElt`. Define the base change of `λ(L_u)` as
+the cast-form map (`modelIso (hBc …) … ∘ bcDet`) in a generic `CBun` section. Then restate
+`prBC` (MT6d) with it, or prove the two equal once by `LinearEquiv.ext` + `modelIso_eq`, with
+the instance arguments generalized (a lemma over a `CBun` `B` with `hB : B = C.L u`).
+(b) State everything downstream for a variable bundle `B` with `hB : B = C.L u`, as D3d-3 did
+for `fstep` with `hX`. Statements then only mention `CBun` field instances.
+
+After that the plan is unchanged:
+1. `fstep0 = stepN = (−1)^{kv} stepW u₁` on both sides (`stepN_eq_stepW`, same `k = (C.L y).n`, same
+   `v = σ.d`), so the signs cancel.
+2. `fframe` base change: `extE (sV_S) ∘ ⋀(eVs) = extE (qBC) ∘ extBCR ∘ extE (sV)`.
+3. `presElt`, `presBiadd`, `canonBiadd` through `canonBiadd_eq` over `S` with `(n, unitBC W, movBC ξ)`.
+4. `p1Mumford` uniqueness over every `R` (`rigid_bc` from `ℤ`), then the 9.9 assembly.
+
 ### Worker K handoff (2026-10-30): after K1–K3; Step 1 proper and Step 2 not done (context limit)
 
 **Done (receipted, pushed):** K1 (canonical rows), K2 (disjoint pairs after twisting), K3 (G's
