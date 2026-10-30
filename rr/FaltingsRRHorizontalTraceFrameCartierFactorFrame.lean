@@ -360,6 +360,34 @@ theorem frame_ratio' {X Y T : Scheme.{0}} (ι : Y ⟶ X) (I : X.Modules)
   subst hq
   exact frame_ratio ι I incl U e t ht u ψ hψ W qS hqS V hV s O hO hp
 
+/-- **Coordinate chain (generic).** The selected-support coordinate of the point
+value of `s`, read in the `t'` frame, is the point value of `l₀ · v`. -/
+theorem coord_chain {X Y : Scheme.{0}} (ι : Y ⟶ X) (I : X.Modules) (q : Spec (CommRingCat.of ℂ) ⟶ Y)
+    (U : X.Opens) (qU : Spec (CommRingCat.of ℂ) ⟶ U.toScheme) (hqU : qU ≫ U.ι = q ≫ ι)
+    (e : I.restrict U.ι ≅ SheafOfModules.unit U.toScheme.ringCatSheaf)
+    (UG WI : Y.affineOpens) (hWU : WI.1 ≤ UG.1) (t' : Γ(Y, UG.1))
+    (ht' : t' ∈ nonZeroDivisors Γ(Y, UG.1)) (hG : q.ker.ideal UG = Ideal.span {t'})
+    (hpG : Set.range q ⊆ (UG.1 : Set Y)) (hpW : Set.range q ⊆ (WI.1 : Set Y))
+    (tA : Γ(Y, WI.1)) (htA : tA ∈ nonZeroDivisors Γ(Y, WI.1))
+    (hA : q.ker.ideal WI = Ideal.span {tA}) (v : Γ(Y, WI.1))
+    (hv : tA = v * Y.presheaf.map (homOfLE hWU).op t')
+    (V : X.Opens) (s : Γ(I, V)) (hx : Set.range q ⊆ ((ι ⁻¹ᵁ V : Y.Opens) : Set Y))
+    (hV : Set.range (q ≫ ι) ⊆ (V : Set X))
+    (W₁ : Y.Opens) (h₁ : W₁ ≤ WI.1) (hq₁ : Set.range q ⊆ (W₁ : Set Y)) (l₀ : Γ(Y, W₁))
+    (hb : geometricComplexPointFibreCoordinates I (q ≫ ι) U qU hqU e
+      (geometricComplexPointSection I (q ≫ ι) V hV s) = ptEval q W₁ hq₁ l₀) :
+    cartierGeometricPointCoordinates q.ker UG t' ht' hG q hpG
+      ((cartierGeometricPointCoordinates q.ker WI tA htA hA q hpW).symm
+        ((((moduleSpecΓFunctor (R := CommRingCat.of ℂ)).mapIso
+          ((Scheme.Modules.pullbackComp q ι).app I)).toLinearEquiv.trans
+          (geometricComplexPointFibreCoordinates I (q ≫ ι) U qU hqU e))
+          (geometricComplexPointSection ((Scheme.Modules.pullback ι).obj I) q (ι ⁻¹ᵁ V) hx
+            (((Scheme.Modules.pullbackPushforwardAdjunction ι).unit.app I).app V s)))) =
+      ptEval q W₁ hq₁ (l₀ * Y.presheaf.map (homOfLE h₁).op v) := by
+  rw [LinearEquiv.trans_apply, Iso.toLinearEquiv_apply,
+    TraceFramePointNorms.pointSection_comp ι I q V hx hV s, hb,
+    cartier_ratio q.ker UG WI hWU t' ht' hG q hpG hpW tA htA hA v hv, ptEval_mul, ptEval_res]
+
 end ArithCoh.Faltings.RiemannRochConstruction.TraceFrameCartierFrame
 
 namespace ArithCoh.Faltings.RiemannRochConstruction
@@ -555,7 +583,10 @@ theorem actualRRCartierFactor_frameRatio_atChart :
           ((cfrFibre% actualRRHorizontalAffine_originalOrderedPoint_span)
             (C := C₀) (p := p) (U := U) (e := e) (hdim := hdim) (hp := hp) (hU := hU)
             (σ := w.embedding) (hregular := hregular) j W hAway) (q[j]).val hqW).symm z)) hz).trans ?_
-    refine (cartier_ratio (q[j]).val.ker _ ⟨(gu) ''ᵁ W.1, W.2.image_of_isOpenImmersion (gu)⟩ hWG
+    refine (cartier_ratio (q[j]).val.ker
+      ⟨(complexFibre C₀ w.embedding).basicOpen (gd[j]).1,
+        (complexFibreChosenChart C₀ w.embedding hSmooth (q[j])).isAffineOpen.basicOpen (gd[j]).1⟩
+      ⟨(gu) ''ᵁ W.1, W.2.image_of_isOpenImmersion (gu)⟩ hWG
       (gd[j]).2.2.1 (gd[j]).2.2.2.1 (gd[j]).2.2.2.2.1 (q[j]).val (gd[j]).2.2.2.2.2.1 hqW _
       (Classical.choose (Classical.choose_spec hg)) _ (v : Γ(Y, (gu) ''ᵁ W.1)) hspec.1 _).trans ?_
     rw [ptEval_mul, ptEval_res]
