@@ -3,6 +3,18 @@
 Updated 2026-10-29. Assignment: `CODEX_ASSIGNMENT.md`. Root Lean additions are under
 `RequestProject/Jorgenson/Degeneration/`; separately owned checked cross-branch inputs are integrated unchanged.
 
+## Latest checked original radial domains and exact differential action
+
+Actual compact plumbing-strip profiles produce genuine smooth COMPACT radial tests; support
+is proved from original support extrema and the produced Fermi inverse/strict monotonicity.
+Their actual Hilbert classes lie in the ORIGINAL closed spin-factor domain, with exact original
+closed-operator action. The SAME global surface norm is 2π times the ORIGINAL radial Hilbert
+norm. Exact first-order global dbar pullback equals the original radial test factor at EVERY
+radial/angular point, including its half-mode phase and genuine half-frame/tangent/Fermi factors.
+Three fresh owners/10 ordinary standard-only reports/all actual types/default limits PASS.
+Completed local maps, full Laplacian-domain transport/paper normalization and full paper remain OPEN.
+Receipt: `verification/jorgenson-degeneration-plumbing-spin-radial-domain-20261030/receipt.json`.
+
 ## Latest checked integrated original surface-to-radial mass
 
 The SAME original global plumbing-spin L2 embedding norm squared now equals 2π times
