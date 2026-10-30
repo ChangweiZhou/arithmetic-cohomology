@@ -3,6 +3,20 @@
 Updated 2026-10-30. Assignment: `CODEX_ASSIGNMENT.md`. Root Lean additions are under
 `RequestProject/Jorgenson/Degeneration/`; separately owned checked cross-branch inputs are integrated unchanged.
 
+## Latest checked supported second-order domain and action
+
+Actual compact chart sections now belong to the SAME normalized self-adjoint global
+spin Laplacian domain. Compact localization proves weighted chart integration by parts
+against EVERY original global smooth section. Original smooth graph density extends it
+to the WHOLE closed dbar domain, producing adjoint membership and exact adjoint action.
+The normalized Laplacian acts as FOUR TIMES the original embedding of the produced
+weighted chart adjoint of chart dbar. No second-order membership or action is assumed.
+Five fresh owners plus one unchanged donor,22 ordinary standard-only reports/all types,
+default limits and recursive prior source pins PASS. The paper geometric Hodge-map
+identification, model/cutoff second-order comparison, compact heat gluing, relative
+traces/cusps, full marked Fay and all-genus endpoints remain OPEN.
+Receipt: `verification/jorgenson-degeneration-plumbing-spin-supported-laplacian-20261030/receipt.json`.
+
 ## Latest checked original native Hilbert pairings and receiving-chart bridge
 
 Original scalar and dbar coefficients are literal complex-linear maps. Polarizing the
