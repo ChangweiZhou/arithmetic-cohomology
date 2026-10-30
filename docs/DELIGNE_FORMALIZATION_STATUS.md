@@ -16,6 +16,62 @@ is inferred from a smooth-family theorem.
 
 
 
+### §9 inputs (worker B): vector bundles of any rank, `λ`, additivity (2026-10-30)
+
+Owner: Claude worker B. Consumer: the 9.9 assembly (`RRChart`, worker A). Namespace
+`ArithCoh.Deligne` (bundle API under `ArithCoh.Deligne.RR.RRBunModel`).
+
+**Reuse survey.** D1/D1c/D1d/D4b-1 (`cech2`, `IsQIso`, `modelIso`, `fpP0`, `fp_isQIso`,
+`exists_universal_model`, `cech2_baseChange`, `modelIso_baseChange`) are stated for arbitrary
+`R`-modules, so they apply to any rank unchanged. `DRR/InsertionMaps/ExtensionKernelDeterminant` and
+`SerreLambda/CommonCechFiniteModel` work in the integral-lattice framework over a fraction field
+(`IntegralDeterminantData`), not with `detCx`/`detQ`; not reused. The Codex `Arithmetic*` files are
+line-bundle only. The rank-`r` bundle is A's `RR.RRBunModel` (no new bundle type for `λ`).
+
+VB1 (receipt `RECEIPT_2026-10-30_VB1_vecbundle_detSES_naturality.txt`, audit
+`Verification/DeligneVB1Audit.lean`). All **general**.
+
+- `VecBundle`:
+  - `RRBunModel.Model E` (another perfect model of `C(E)`), `withModel`, `Model.lam`.
+  - `RRBunModel.cmp E m m' : m.lam ≃ₗ[R] m'.lam` (D1c `modelIso`);
+    `remodel E m : E.lam ≃ₗ[R] (E.withModel m).lam`.
+  - `cmp_self : E.cmp m m φ = φ`; `cmp_trans : E.cmp m' m'' (E.cmp m m' φ) = E.cmp m m'' φ`.
+  - `RRBunModel.baseChange S E hS : RRBunModel S` (Čech data `S ⊗ E(Uᵢ)`, base-changed model;
+    `hS` = the model stays a quasi-isomorphism), `baseChangeFlat` (flat `E(U₀₁)`),
+    `lamBC S E hS : E.lam → (E.baseChange S hS).lam` (`bcDet`), `Model.bc`.
+  - `cmp_baseChange : bcDet S (E.cmp m m' φ) = (E.baseChange S hS).cmp (m.bc hm) (m'.bc hm') (bcDet S φ)`;
+    `cmp_baseChange_flat` (no hypotheses beyond flatness).
+- `VecBundleChart`:
+  - `VBun R A₀ A₁ extends RRBunModel R` with `fr0 : (Fin rk → A₀) ≃ₗ[A₀] E0`,
+    `fr1 : (Fin rk → A₁) ≃ₗ[A₁] E1`.
+  - `CBun.toVBun : VBun R A₀ A₁`; `CBun.lam_toVBun : B.toVBun.lam = B.lam` (`rfl`);
+    `CBun.rk_toVBun : B.toVBun.rk = 1`.
+  - `RRBunModel.ofCech rk r0 r1` (noetherian, connected spectrum, flat Čech data, finite `H⁰`,
+    `H¹`); `ofCech_universal : ∀ S, IsQIso (… .baseChange S)`; `VBun.ofCech`.
+- `VecBundleHorseshoe`: `exists_horseshoe (hI0 hI1 cI cK hu' hu'') : ∃ dH uH0 uH1,
+  IsQIso dH dC uH0 uH1 ∧ dH ∘ inl = inl ∘ d' ∧ snd ∘ dH = d'' ∘ snd ∧ uH0 ∘ inl = I0 ∘ u'0 ∧
+  K0 ∘ uH0 = u''0 ∘ snd ∧ uH1 ∘ inl = I1 ∘ u'1 ∧ K1 ∘ uH1 = u''1 ∘ snd`, on `P' ⊕ P''`, for any
+  termwise short exact `0 → C' → C → C'' → 0` (only `P''` projective).
+- `VecBundleSESAux`: `CxSES dA dB dC` (termwise short exact sequence of two-term complexes),
+  `ShortExact.prodMap`, `eaMap_absorb`, `detMulEquiv_ea`, `pushQ_ea`, `exists_adapted_section`.
+- `VecBundleSESNat`: `detSES_nat_key` (exterior-algebra core).
+- `VecBundleSESPush`: **`pushQ_detSES`** :
+  `pushQ hf hP0 hP1 hQ0 hQ1 (detSES SP.h0 SP.h1 … (φ' ⊗ₜ φ'')) =
+   (-1)^(q''1 * p'0 + q'0 * p''1) • detSES SQ.h0 SQ.h1 … (pushQ hf' … φ' ⊗ₜ pushQ hf'' … φ'')`
+  for `SP : CxSES dP' dP dP''`, `SQ : CxSES dQ' dQ dQ''`, quasi-isomorphisms `f', f, f''`
+  commuting with the sequences.
+- `VecBundleSESSign`: **Koszul convention made explicit.**
+  `detSESK S … := detSES S.h0 S.h1 … ≪≫ₗ smulOfUnit ((-1)^(p'0 * (p''0 + p''1)))`
+  (`detSESK_apply`). **`detQ_detSESK`** :
+  `detQ hf hP0 hP1 hQ0 hQ1 (detSESK SP … x) = detSESK SQ … (TensorProduct.map (detQ hf' …) (detQ hf'' …) x)`.
+  D4a's uncorrected `detSES` is not natural for `detQ` (counterexample `P' = (R → R)`, `Q' = 0`,
+  `P'' = Q'' = (R → R)`). `detQ_sign_parity` is the parity identity (uses only `χ(f'')`).
+
+Open in §9 inputs: the bundle-level additivity `λ(E) ≅ λ(E') ⊗ λ(E'')` (packaging
+`exists_horseshoe` + `detSESK`), its model independence along arbitrary pairs of models
+(zigzag through sum models), its base change, iterated filtrations with associativity, and
+`π_*` of a rank-`r` bundle on `P1Cover`.
+
 ### Worker C MT1: theta-characteristic inputs and genus-one Mumford on Deligne's lines (2026-10-30)
 
 Modules `Deligne/MumfordTheta.lean`, `Deligne/MumfordWeierstrass.lean`. Receipt

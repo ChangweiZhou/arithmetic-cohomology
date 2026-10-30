@@ -20,6 +20,27 @@ Updated 2026-10-28 for `codex/mumford-branch` (newest entry first; the 2026-10-1
 This page is the branch's current navigation and proof-boundary summary;
 dated reports remain historical evidence.
 
+## Claude worker B VB1, 2026-10-30: rank-`r` bundles, model independence, Koszul-corrected `detSES` naturality
+
+New modules: `Deligne/VecBundle`, `VecBundleChart`, `VecBundleHorseshoe`, `VecBundleSESAux`,
+`VecBundleSESNat`, `VecBundleSESPush`, `VecBundleSESSign`. Details and Lean shapes:
+`DELIGNE_FORMALIZATION_STATUS.md`, section "§9 inputs".
+
+- `RR.RRBunModel` (A's interface) is the rank-`r` bundle: `RRBunModel.cmp`, `cmp_trans`,
+  `cmp_baseChange` (λ is model independent and commutes with base change); `VBun` adds chart
+  frames `A_i^r ≅ E(U_i)`; `CBun.toVBun` (line bundles, `λ` unchanged by `rfl`);
+  `RRBunModel.ofCech` (Mumford's universal model for flat Čech data). **General.**
+- `exists_horseshoe`: compatible models for `0 → C' → C → C'' → 0`. **General.**
+- `pushQ_detSES`, `detQ_detSESK`: naturality of `detSES` for quasi-isomorphisms of short exact
+  sequences. D4a's `detSES` is natural only up to `(-1)^{q''₁p'₀+q'₀p''₁}`; the corrected
+  `detSESK = (-1)^{p'₀(p''₀+p''₁)} detSES` is strictly natural for `detQ`. **General.**
+
+Receipt `verification/universal_weierstrass/RECEIPT_2026-10-30_VB1_vecbundle_detSES_naturality.txt`
+(25 reports: 23 `[propext, Classical.choice, Quot.sound]`, 2 `[propext, Quot.sound]`).
+
+Open: bundle-level `λ(E) ≅ λ(E') ⊗ λ(E'')` (next, from `exists_horseshoe` + `detSESK`), its full
+model independence (zigzag of strict model maps), filtrations, `π_*` on `P1Cover`.
+
 ## Claude worker C MT1, 2026-10-30: theta inputs on `P1Cover`, genus-one Mumford on Deligne's lines
 
 New modules: `Deligne/MumfordTheta`, `Deligne/MumfordWeierstrass`.
