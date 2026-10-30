@@ -144,21 +144,17 @@ theorem actualRRCanonicalSelected_exists_chart
             C hregular hdim hSmooth w P A hConnected p hp j =
           (cfiResidue% actualRRCanonicalSelectedArithmeticIdealPointEquivAtChart)
             C hregular hdim hSmooth w P A hConnected p hp U hU e j W hAway hWG hqW := by
-  letI : Algebra K ℂ := w.embedding.toAlgebra
-  have av := actualRRHorizontal_originalChart_available
-    C₀ hregular hdim p hp w.embedding (q[j]) _
-    ((cfiPoint% actualRRHorizontalPointOriginalGreenData)
-      (C := C₀) (hregular := hregular) (hdim := hdim) (p := p) (hp := hp)
-      (σ := w.embedding) (j := j) (hSmooth := hSmooth) (P := P) (A := A)
-      (hConnected := hConnected)).2.2.2.2.2.1
-  have s1 := av.choose_spec
-  have s3 := s1.snd.choose_spec
-  have s4 := s3.choose_spec
-  refine ⟨_, ?_, _, _, ?_, ?_, ?_, rfl⟩
-  · exact s1.fst
-  · exact s4.2.2
-  · exact s4.2.1
-  · exact s4.1
+  let av := actualRRCanonicalSelectedArithmeticIdealPointEquiv._proof_3 C hregular hdim hSmooth w P A hConnected p hp j
+  let U0 := Classical.choose av
+  let x0 := actualRRCanonicalSelectedArithmeticIdealPointEquiv._proof_18 C hregular hdim hSmooth w P A hConnected p hp j av
+  let hU0 := actualRRCanonicalSelectedArithmeticIdealPointEquiv._proof_10 C hregular hdim hSmooth w P A hConnected p hp j U0 x0
+  let x1 := actualRRCanonicalSelectedArithmeticIdealPointEquiv._proof_13 C hregular hdim hSmooth w P A hConnected p hp j U0 x0
+  let e0 := Classical.choose x1
+  let x2 := actualRRCanonicalSelectedArithmeticIdealPointEquiv._proof_9 C hregular hdim hSmooth w P A hConnected p hp j U0 hU0 x1
+  let W0 := Classical.choose x2
+  let x3 := actualRRCanonicalSelectedArithmeticIdealPointEquiv._proof_8 C hregular hdim hSmooth w P A hConnected p hp j U0 hU0 x2
+  exact ⟨U0, hU0, e0, W0, actualRRCanonicalSelectedArithmeticIdealPointEquiv._proof_4 C hregular hdim hSmooth w P A hConnected p hp j U0 hU0 W0 x3,
+    actualRRCanonicalSelectedArithmeticIdealPointEquiv._proof_5 C hregular hdim hSmooth w P A hConnected p hp j U0 hU0 W0 x3, actualRRCanonicalSelectedArithmeticIdealPointEquiv._proof_6 C hregular hdim hSmooth w P A hConnected p hp j U0 hU0 W0 x3, rfl⟩
 
 /-- At a support point the negative datum coordinate is the Green coordinate of
 the selected arithmetic point equivalence. -/
@@ -182,7 +178,6 @@ end ArithCoh.Faltings.RiemannRochConstruction
 
 namespace ArithCoh.Faltings.RiemannRochConstruction
 open TraceFrameCartierFrame TraceFrameCartierInstance
-local notation "dCoord" => (cfiGreen% ActualRRPointGreenDatum.coordinate)
 variable {K : Type} [Field K] [NumberField K]
   (C : LCIProjectiveFlatRelativeCurve K) [IsIntegral C.X]
   (hregular : ∀ y : C.X,
@@ -282,7 +277,8 @@ theorem actualRRTraceFrameCartierFactor_holds :
       (actualHorizontalResidueSupportPoint C E w.embedding i) hc₁ (q[j]).val
       (congrArg Subtype.val hj') hq₁ l
     rw [hT, actualRRNegativeCoordinate_at_support C hregular hdim hSmooth w (P w) (A w)
-      (hConnected w) p hp j, hsel, h2, hE]
+      (hConnected w) p hp j, hsel]
+    exact congrArg norm (h2.trans hE)
 
 /-- **(R3)** All O(E) factors. -/
 theorem actualRRTraceFrameCartierFactors_holds :
