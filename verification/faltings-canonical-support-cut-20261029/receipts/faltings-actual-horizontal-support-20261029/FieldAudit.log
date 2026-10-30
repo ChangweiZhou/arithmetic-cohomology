@@ -1,0 +1,22 @@
+'ArithCoh.Faltings.RiemannRochConstruction.primeHorizontalGenericField_field' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Faltings.RiemannRochConstruction.primeHorizontalGenericField_field : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f) →
+          [AlgebraicGeometry.IsIntegral E.D] →
+            Field (ArithCoh.Faltings.RiemannRochConstruction.primeHorizontalGenericField C E)
+'ArithCoh.Faltings.RiemannRochConstruction.primeHorizontalGenericAffineIso_divisor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Faltings.RiemannRochConstruction.primeHorizontalGenericAffineIso_divisor : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K)
+  (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f) [inst_2 : AlgebraicGeometry.IsIntegral E.D],
+  CategoryTheory.CategoryStruct.comp (ArithCoh.Faltings.RiemannRochConstruction.primeHorizontalGenericAffineIso C E).hom
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom Algebra.TensorProduct.includeRight.toRingHom)) =
+    CategoryTheory.CategoryStruct.comp
+      (CategoryTheory.Limits.pullback.snd (ArithCoh.Archimedean.genericBaseMap K)
+        (CategoryTheory.CategoryStruct.comp E.ι C.f))
+      E.D.isoSpec.hom

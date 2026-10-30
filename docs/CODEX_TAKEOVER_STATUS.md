@@ -54,21 +54,31 @@ It is published7d6c7a5df48dc920beb21e2187dfd0d9dfeee676.
 
 ## Immediate remaining obligations of intrinsic RR
 
-1. Calibrate the actual native canonical tensor coordinate against the ORIGINAL
-   residue point frame using their SAME genuine normal/PN/inverse-Cartier raw
-   unit;specialize the produced E→point support square and identify the SAME
-   Cartier lift/J through existing lift-independence. The native carrier and
-   whole canonical metric transport are already proved above. The pending
-   original-frame calibration is an exact source-map equality,not a new Green
-   construction or a generic-H0 replacement. Then use accepted Green/pole
-   covariance to identify the canonical intrinsic metric with the checked
-   frame-independent residue/J core and apply existing1798Gram/7d6degree.
-2. Consume the checked native Gram/trace norm and finite+Arch native degree in
-   actual horizontal adjunction/Haar χ insertion,retaining original H1/torsion.
-   Numerical χ/additivity does NOT require the sibling's separate full derived
-   determinant/RΓ paper endpoint;do not add that framework as a Faltings gate.
-3. Rewire original adjunction consumers,horizontal quadratic head,connectedness
-   from hGI,and the coherent original line-bundle actualFaltingsRiemannRoch.
+1. ACTUAL support/source-map attachment is now checked: the horizontal
+   Spec C→E→X source square is produced, and the canonical native coordinate
+   is the literal old named residue point coordinate. The standalone importing
+   cut is at `verification/faltings-canonical-support-cut-20261029/README.md`.
+   It reproduces the exact published Root410 baseline plus the fifteen absent
+   owners; existing different Core owners are untouched. This is transparent
+   publication plumbing, NOT a whole-default-branch or terminal-RR build.
+2. Intrinsic P0 remains OPEN: specialize the frame-core parameters rho/OTHERG
+   and inverse-Cartier pole weight to the independently accepted ORIGINAL
+   Green metric family under the SAME actual Cartier/support map. Prove the
+   actual inverse-frame unit norm equals exp(rho)/|dt| times ALL other-support
+   Green factors; do not substitute a constructed scalar weight for this
+   conclusion. Accepted Green construction/covariance is CLOSED. The local
+   actual tensor/core/coordinate/Jacobian formulas are checked inputs.
+3. Apply checked1798Gram/7d6degree to the ORIGINAL horizontal restriction
+   metric, then prove one ACTUAL H1/torsion-aware horizontal Haar-chi increment.
+   The old OriginalInsertionHaarChiReadback/Product cluster is SOURCE-ONLY,
+   has historical raised limits and an unaccepted exact five-term scalar
+   attachment; it is not an accepted increment. Reuse original cohomology
+   rows/determinant maps narrowly at defaults, without incidence rebuilding,
+   supplied endpoint-comparison fields, full derived-RGamma or Quillen waits.
+4. Bring and CHECK the terminal intrinsic line-bundle theorem using the
+   existing quadratic induction and prove presentation independence. The old
+   Claude divisor-interface terminal source remains uncompiled/unaccepted;
+   the active branch still has NO accepted actualFaltingsRiemannRoch.
 
 Only this shortest chain is active. No historical Serre scalar,canonical-Weil,
 Bergman/GAGA/admissibility route,bulk analytic migration or optional infrastructure.

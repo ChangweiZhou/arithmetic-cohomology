@@ -1,0 +1,106 @@
+'ArithCoh.Faltings.RiemannRochConstruction.CanonicalOriginalCartier.actualCanonicalCartierEquation_original' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Faltings.RiemannRochConstruction.CanonicalOriginalCartier.actualCanonicalCartierEquation_original : ∀
+  {K : Type} [inst : Field K] [inst_1 : NumberField K] (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K)
+  (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f) (σ : K →+* ℂ)
+  (hSmooth :
+    AlgebraicGeometry.SmoothOfRelativeDimension 1
+      (ArithCoh.Archimedean.genericFibreMap C.toProjectiveFlatRelativeCurve))
+  {c : ArithCoh.Archimedean.ComplexRationalPoint C.toProjectiveFlatRelativeCurve σ}
+  (D : ArithCoh.Jorgenson.OmegaAdjKaehler.AdjunctionChart C σ hSmooth c) (x : ↥C.X)
+  (hV :
+    (TopologicalSpace.Opens.map C.embedding.base).obj D.V ≤
+      ArithCoh.Faltings.RiemannRochConstruction.actualResidueFrameOpen C E (D.j, D.a, x)),
+  ArithCoh.Faltings.RiemannRochConstruction.CanonicalTensorPoleMetric.actualCartierFrameEquation C E x
+      ((TopologicalSpace.Opens.map C.embedding.base).obj D.V) ⋯ =
+    ArithCoh.Faltings.RiemannRochConstruction.actualResidueCartierEquation C E (D.j, D.a, x)
+      ((TopologicalSpace.Opens.map C.embedding.base).obj D.V) hV
+'ArithCoh.Faltings.RiemannRochConstruction.CanonicalOriginalCartier.actualCanonicalCartierJacobian_original' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Faltings.RiemannRochConstruction.CanonicalOriginalCartier.actualCanonicalCartierJacobian_original : ∀
+  {K : Type} [inst : Field K] [inst_1 : NumberField K] (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K)
+  (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f) (σ : K →+* ℂ)
+  (hSmooth :
+    AlgebraicGeometry.SmoothOfRelativeDimension 1
+      (ArithCoh.Archimedean.genericFibreMap C.toProjectiveFlatRelativeCurve))
+  {c : ArithCoh.Archimedean.ComplexRationalPoint C.toProjectiveFlatRelativeCurve σ}
+  (D : ArithCoh.Jorgenson.OmegaAdjKaehler.AdjunctionChart C σ hSmooth c) (x : ↥C.X)
+  (hV :
+    (TopologicalSpace.Opens.map C.embedding.base).obj D.V ≤
+      ArithCoh.Faltings.RiemannRochConstruction.actualResidueFrameOpen C E (D.j, D.a, x)),
+  (CategoryTheory.ConcreteCategory.hom (AlgebraicGeometry.Scheme.Hom.app C.embedding D.V))
+      ((ArithCoh.Jorgenson.OmegaAdjKaehler.ambientJacobian C D.j D.a ⋯ ⋯)
+        (ArithCoh.Faltings.RiemannRochConstruction.CanonicalTensorPoleMetric.actualCartierFrameAmbientLift C E σ hSmooth
+          D x ⋯)) =
+    (CategoryTheory.ConcreteCategory.hom (AlgebraicGeometry.Scheme.Hom.app C.embedding D.V))
+      ((ArithCoh.Jorgenson.OmegaAdjKaehler.ambientJacobian C D.j D.a ⋯ ⋯)
+        (ArithCoh.Faltings.RiemannRochConstruction.actualResidueAmbientEquation C E (D.j, D.a, x) ⟨D.V, ⋯⟩ hV))
+'ArithCoh.Faltings.RiemannRochConstruction.CanonicalOriginalCartier.actualCanonicalCartierComplexJacobian_original' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Faltings.RiemannRochConstruction.CanonicalOriginalCartier.actualCanonicalCartierComplexJacobian_original : ∀
+  {K : Type} [inst : Field K] [inst_1 : NumberField K] (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K)
+  (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f) (σ : K →+* ℂ)
+  (hSmooth :
+    AlgebraicGeometry.SmoothOfRelativeDimension 1
+      (ArithCoh.Archimedean.genericFibreMap C.toProjectiveFlatRelativeCurve))
+  {c : ArithCoh.Archimedean.ComplexRationalPoint C.toProjectiveFlatRelativeCurve σ}
+  (D : ArithCoh.Jorgenson.OmegaAdjKaehler.AdjunctionChart C σ hSmooth c) (x : ↥C.X)
+  (hV :
+    (TopologicalSpace.Opens.map C.embedding.base).obj D.V ≤
+      ArithCoh.Faltings.RiemannRochConstruction.actualResidueFrameOpen C E (D.j, D.a, x))
+  (g :
+    ↑((ArithCoh.Archimedean.complexFibre C.toProjectiveFlatRelativeCurve σ).presheaf.obj
+        (Opposite.op (ArithCoh.Jorgenson.OmegaAdjKaehler.fibreOpen C σ D.V))))
+  (hD : (ArithCoh.Archimedean.complexFibre C.toProjectiveFlatRelativeCurve σ).basicOpen g ≤ D.dom),
+  ArithCoh.Jorgenson.Degeneration.FaltingsOriginalPointOmegaAdjKaehler.originalJacobian C σ hSmooth D g hD
+      (ArithCoh.Faltings.RiemannRochConstruction.CanonicalTensorPoleMetric.actualCartierFrameAmbientLift C E σ hSmooth D
+        x ⋯) =
+    ArithCoh.Jorgenson.Degeneration.FaltingsOriginalPointOmegaAdjKaehler.originalJacobian C σ hSmooth D g hD
+      (ArithCoh.Faltings.RiemannRochConstruction.actualResidueAmbientEquation C E (D.j, D.a, x) ⟨D.V, ⋯⟩ hV)
+'ArithCoh.Faltings.RiemannRochConstruction.CanonicalOriginalCartier.actualCanonicalCartierPointJacobian_original' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Faltings.RiemannRochConstruction.CanonicalOriginalCartier.actualCanonicalCartierPointJacobian_original : ∀
+  {K : Type} [inst : Field K] [inst_1 : NumberField K] (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K)
+  (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f) (σ : K →+* ℂ)
+  (hSmooth :
+    AlgebraicGeometry.SmoothOfRelativeDimension 1
+      (ArithCoh.Archimedean.genericFibreMap C.toProjectiveFlatRelativeCurve))
+  {c : ArithCoh.Archimedean.ComplexRationalPoint C.toProjectiveFlatRelativeCurve σ}
+  (D : ArithCoh.Jorgenson.OmegaAdjKaehler.AdjunctionChart C σ hSmooth c) (x : ↥C.X)
+  (hV :
+    (TopologicalSpace.Opens.map C.embedding.base).obj D.V ≤
+      ArithCoh.Faltings.RiemannRochConstruction.actualResidueFrameOpen C E (D.j, D.a, x))
+  (g :
+    ↑((ArithCoh.Archimedean.complexFibre C.toProjectiveFlatRelativeCurve σ).presheaf.obj
+        (Opposite.op (ArithCoh.Jorgenson.OmegaAdjKaehler.fibreOpen C σ D.V))))
+  (hD : (ArithCoh.Archimedean.complexFibre C.toProjectiveFlatRelativeCurve σ).basicOpen g ≤ D.dom)
+  (q :
+    ArithCoh.Archimedean.AffineSchemePoint (ArithCoh.Archimedean.complexFibreMap C.toProjectiveFlatRelativeCurve σ)
+      ((ArithCoh.Archimedean.complexFibre C.toProjectiveFlatRelativeCurve σ).basicOpen g)),
+  (ArithCoh.Jorgenson.Degeneration.FaltingsOriginalPointOmegaAdjKaehler.originalPointEvaluation
+        (ArithCoh.Archimedean.complexFibreMap C.toProjectiveFlatRelativeCurve σ)
+        ((ArithCoh.Archimedean.complexFibre C.toProjectiveFlatRelativeCurve σ).basicOpen g) q)
+      (ArithCoh.Jorgenson.Degeneration.FaltingsOriginalPointOmegaAdjKaehler.originalJacobian C σ hSmooth D g hD
+        (ArithCoh.Faltings.RiemannRochConstruction.CanonicalTensorPoleMetric.actualCartierFrameAmbientLift C E σ hSmooth
+          D x ⋯)) =
+    (ArithCoh.Jorgenson.Degeneration.FaltingsOriginalPointOmegaAdjKaehler.originalPointEvaluation
+        (ArithCoh.Archimedean.complexFibreMap C.toProjectiveFlatRelativeCurve σ)
+        ((ArithCoh.Archimedean.complexFibre C.toProjectiveFlatRelativeCurve σ).basicOpen g) q)
+      (ArithCoh.Jorgenson.Degeneration.FaltingsOriginalPointOmegaAdjKaehler.originalJacobian C σ hSmooth D g hD
+        (ArithCoh.Faltings.RiemannRochConstruction.actualResidueAmbientEquation C E (D.j, D.a, x) ⟨D.V, ⋯⟩ hV))
+PASS SAME canonical/original Cartier point Jacobian,literal actual scalar equality,exact14inputs/no Jacobian comparison or nonvanishing premise
+ACTUAL_CARTIER_JACOBIAN_POINT_TYPE: (ArithCoh.Jorgenson.Degeneration.FaltingsOriginalPointOmegaAdjKaehler.originalPointEvaluation
+      (ArithCoh.Archimedean.complexFibreMap C.toProjectiveFlatRelativeCurve σ)
+      ((ArithCoh.Archimedean.complexFibre C.toProjectiveFlatRelativeCurve σ).basicOpen g) q)
+    (ArithCoh.Jorgenson.Degeneration.FaltingsOriginalPointOmegaAdjKaehler.originalJacobian C σ hSmooth D g hD
+      (ArithCoh.Faltings.RiemannRochConstruction.CanonicalTensorPoleMetric.actualCartierFrameAmbientLift C E σ hSmooth D
+        x ⋯)) =
+  (ArithCoh.Jorgenson.Degeneration.FaltingsOriginalPointOmegaAdjKaehler.originalPointEvaluation
+      (ArithCoh.Archimedean.complexFibreMap C.toProjectiveFlatRelativeCurve σ)
+      ((ArithCoh.Archimedean.complexFibre C.toProjectiveFlatRelativeCurve σ).basicOpen g) q)
+    (ArithCoh.Jorgenson.Degeneration.FaltingsOriginalPointOmegaAdjKaehler.originalJacobian C σ hSmooth D g hD
+      (ArithCoh.Faltings.RiemannRochConstruction.actualResidueAmbientEquation C E (D.j, D.a, x) ⟨D.V, ⋯⟩ hV))

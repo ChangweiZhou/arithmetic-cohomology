@@ -1,0 +1,17 @@
+'ArithCoh.Faltings.Calculus.immersionIdealSectionsIso' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.Faltings.Calculus.immersionIdealSectionsIso : {X Y : AlgebraicGeometry.Scheme} →
+  (i : X ⟶ Y) →
+    (U : Y.Opens) →
+      (SheafOfModules.evaluation Y.ringCatSheaf (Opposite.op U)).obj
+          (ArithCoh.RelativeCanonical.immersionIdealSheaf i) ≅
+        ModuleCat.of ↑(Y.presheaf.obj (Opposite.op U))
+          ↥(RingHom.ker (CommRingCat.Hom.hom (AlgebraicGeometry.Scheme.Hom.app i U)))
+'ArithCoh.Faltings.Calculus.immersionIdealSectionsIso_inv_inclusion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Faltings.Calculus.immersionIdealSectionsIso_inv_inclusion : ∀ {X Y : AlgebraicGeometry.Scheme} (i : X ⟶ Y)
+  (U : Y.Opens),
+  CategoryTheory.CategoryStruct.comp (ArithCoh.Faltings.Calculus.immersionIdealSectionsIso i U).inv
+      ((SheafOfModules.evaluation Y.ringCatSheaf (Opposite.op U)).map
+        (ArithCoh.RelativeCanonical.immersionIdealInclusion i)) =
+    ModuleCat.ofHom (Submodule.subtype (RingHom.ker (CommRingCat.Hom.hom (AlgebraicGeometry.Scheme.Hom.app i U))))

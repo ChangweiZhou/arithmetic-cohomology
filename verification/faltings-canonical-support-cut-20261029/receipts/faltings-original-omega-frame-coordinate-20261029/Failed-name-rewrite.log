@@ -1,0 +1,15 @@
+Waiting for the focused check slot: faltings
+RequestProject/Faltings/Calculus/ActualOriginalOmegaFrameCoordinate.lean:20:10: error(lean.unknownIdentifier): Unknown identifier `tensorFrame`
+RequestProject/Faltings/Calculus/ActualOriginalOmegaFrameCoordinate.lean:36:56: error: unsolved goals
+K : Type
+inst✝¹ : Field K
+inst✝ : NumberField K
+C : LCIProjectiveFlatRelativeCurve K
+E : DRR.Divisor.RelEffCartierDivisor C.f
+k : actualResidueFrameIndex C
+W : C.X.Opens
+hW : W ≤ actualResidueFrameOpen C E k
+s : ↑Γ(omegaAdj C, W)
+⊢ ((actualResidueOmegaCoordinates C E k).e W hW) s =
+    ((actualResidueOmegaCoordinates C E k).e W hW)
+      (((actualResidueOmegaCoordinates C E k).e W hW) s • actualResidueOmegaRawGenerator C E k W hW)

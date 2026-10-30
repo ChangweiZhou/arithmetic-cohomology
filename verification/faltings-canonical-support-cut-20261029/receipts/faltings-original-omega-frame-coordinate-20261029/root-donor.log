@@ -1,0 +1,21 @@
+'RootOriginalOmegaFrame.rawStatement_produced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootOriginalOmegaFrame.actualOriginalRawCertificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+@actualOriginalRawCertificate : ∀ {K : Type} [inst : Field K] [inst_1 : NumberField K]
+  (C : LCIProjectiveFlatRelativeCurve K) (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f)
+  (k : ArithCoh.Faltings.RiemannRochConstruction.actualResidueFrameIndex C) (W : C.X.Opens)
+  (hW : W ≤ ArithCoh.Faltings.RiemannRochConstruction.actualResidueFrameOpen C E k),
+  rawStatement (omegaAdjFrame C k.1 k.2.1) W ⋯
+    (ArithCoh.Faltings.RiemannRochConstruction.actualResidueOmegaRawGenerator C E k W hW)
+'RootOriginalOmegaFrame.actualOriginalOmegaRaw_rootFrame' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootOriginalOmegaFrame.actualOriginalOmegaCoordinate_rootFrame' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@actualOriginalOmegaRaw_rootFrame : ∀ {K : Type} [inst : Field K] [inst_1 : NumberField K]
+  (C : LCIProjectiveFlatRelativeCurve K) (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f)
+  (k : actualResidueFrameIndex C) (W : C.X.Opens) (hW : W ≤ actualResidueFrameOpen C E k),
+  ((omegaAdjFrame C k.1 k.2.1).e W ⋯) (actualResidueOmegaRawGenerator C E k W hW) = 1
+@actualOriginalOmegaCoordinate_rootFrame : ∀ {K : Type} [inst : Field K] [inst_1 : NumberField K]
+  (C : LCIProjectiveFlatRelativeCurve K) (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f)
+  (k : actualResidueFrameIndex C) (W : C.X.Opens) (hW : W ≤ actualResidueFrameOpen C E k) (s : ↑Γ(omegaAdj C, W)),
+  ((omegaAdjFrame C k.1 k.2.1).e W ⋯) s = ((actualResidueOmegaCoordinates C E k).e W hW) s
+PASS exact8actual parameters/literal SAME omegaAdjFrame/original residue raw generator/no comparison premise
