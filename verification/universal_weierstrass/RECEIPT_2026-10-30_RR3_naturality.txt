@@ -1,0 +1,45 @@
+# Receipt (targeted: the listed modules' oleans were deleted and rebuilt; imports are covered by earlier receipts)
+date_utc: 2026-10-30T17:12:35Z
+git_head_before_commit: c5a7f1a996db52e6e946df240a53cbb0a2128a6f
+lean: Lean (version 4.28.0, x86_64-unknown-linux-gnu, commit 7e01a1bf5c70fc6167d49c345d3bf80596e9a79b, Release)
+lake: Lake version 5.0.0-src+7e01a1b (Lean version 4.28.0)
+mathlib checkout HEAD: 8f9d9cff6bd728b17a24e163c9402775d9e6a365
+
+## sha256 of checked sources
+ad90948a24de16a9766debaa26316a1621cc27caeba44d19ff1ab965cd4a1757  RequestProject/Deligne/RRPowNat.lean
+e3bdae9768b851c2a0ec2f7091b97b429ae7c2e198df56a6183f55189c8e0052  RequestProject/Deligne/RRNat.lean
+00068e5928be0e1cc6ec70d9fe6daa3566c96097e60636a857fee08b57991210  Verification/DeligneRR3Audit.lean
+
+## command 1: lake build RequestProject.Deligne.RRPowNat RequestProject.Deligne.RRNat
+⚠ [2312/2529] Replayed RequestProject.Deligne.DetExact
+⚠ [2313/2529] Replayed RequestProject.Deligne.DetCompat
+⚠ [2371/2529] Replayed RequestProject.Deligne.LineInvertible
+⚠ [2373/2529] Replayed RequestProject.Deligne.TwoTermComp
+⚠ [2767/2776] Replayed RequestProject.Deligne.HermitianCompare
+⚠ [2768/2776] Replayed RequestProject.Deligne.TwoTermModel
+⚠ [2769/2776] Replayed RequestProject.Deligne.TwoTermBaseChange
+⚠ [2771/2776] Replayed RequestProject.Deligne.Norm
+✔ [2775/2776] Built RequestProject.Deligne.RRPowNat (10s)
+✔ [2776/2776] Built RequestProject.Deligne.RRNat (17s)
+Build completed successfully (2776 jobs).
+exit_code: 0
+
+## command 2: lake env lean Verification/DeligneRR3Audit.lean
+'ArithCoh.Deligne.RR.powCongr_trans' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.RR.mulEquiv_nat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.RR.powSucc_nat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.RR.powTensor_nat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.RR.powMul_nat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.RR.powDouble_nat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.RR.cast_nat_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.RR.homInvEquiv_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.RR.coev_nat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.RR.evalEquiv_natX' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.RR.evalEquiv_natY' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.RR.ic2Map' depends on axioms: [propext, Quot.sound]
+'ArithCoh.Deligne.RR.ic2Factor_nat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.RR.rr12_nat' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit_code: 0
+
+## source scan: grep -nwE sorry|admit|axiom|unsafe|implemented_by|native_decide (lines containing #print axioms removed)
+(no matches)

@@ -39,6 +39,17 @@ Receipt `verification/universal_weierstrass/RECEIPT_2026-10-30_MT1_theta_weierst
 
 Still open: genus 0 on `ℙ¹_R`; `νS` in `pairDet` form; a square-root theta form, which is not
 in Deligne §9.8–9.9 (only twelfth root of `⟨ω,ω⟩` and (7.5.1)).
+
+## Claude chart track RR3, 2026-10-30: functoriality of 9.9(iii)
+
+`Deligne/RRPowNat` and `Deligne/RRNat`:
+- `ic2Map` makes `I c²` functorial in `(λ(E), λ(det E))`;
+- `ic2Factor_nat`: (9.8.1) is natural;
+- `rr12_nat`: Theorem 9.9(iii) is natural in `E`.
+
+All are general and stated as equalities of whole equivalences. Receipt
+`verification/universal_weierstrass/RECEIPT_2026-10-30_RR3_naturality.txt`.
+
 ## Claude chart track RR2, 2026-10-30: (7.5.1)/9.9 for `det E = 𝒪(D − D')`
 
 `Deligne/RRDiff`:

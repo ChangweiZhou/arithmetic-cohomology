@@ -52,6 +52,26 @@ Notes.
   cube root of Mumford, which the paper does not supply. It is not formalized.
 - Open: genus 0 on `ℙ¹_R`; `νS` in `pairDet` form (comparison of `var2OfSerreData`'s norm line
   with `pairDet` through `pairDetDivisor`).
+
+### Chart track RR3: Theorem 9.9(iii) is functorial in `E` (2026-10-30)
+
+New modules: `Deligne/RRPowNat` (naturality of the tensor-power regroupings) and
+`Deligne/RRNat`. Receipt
+`verification/universal_weierstrass/RECEIPT_2026-10-30_RR3_naturality.txt` (14 reports, all
+within the standard set); audit `Verification/DeligneRR3Audit.lean`.
+
+All of the following are **general**: any commutative ring, invertible lines, stated as
+equalities of whole equivalences.
+- `ic2Map fE fD` makes `I c²` functorial in `(λ(E), λ(det E))`.
+- `ic2Factor_nat`: (9.8.1) is natural.
+- `rr12_nat`: for `fE : λ(E) ≃ λ(E')` and `fD : λ(det E) ≃ λ(det E')` whose induced map
+  on `λ(det − 𝒪)^{⊗2}` carries `ν` to `ν'`,
+  `(fE^{⊗12} ⊗ ic2Map^{⊗12}) ≫ rr12 r μ ν' = rr12 r μ ν`.
+- The naturality of evaluation needs no zig-zag identity. Evaluation is computed through
+  the coevaluation `c_X` (`evalEquiv_eq`), and `coev_nat` shows that `c_X` is natural.
+
+Open: base change of the assembly along `R → S`; base change of `P1Cover`.
+
 ### Chart track RR2: (7.5.1) and Theorem 9.9 for `det E = 𝒪(D − D')` (2026-10-30)
 
 New module `Deligne/RRDiff`. Receipt
@@ -427,6 +447,10 @@ Worker C (MT1, `Deligne/MumfordTheta.lean`, `Deligne/MumfordWeierstrass.lean`):
   `4·(2·log‖λS‖ + log‖λO‖) = const`, i.e. Jorgenson (1.6). No metric statement is made here.
 - `RR.wMumford W : MumfordIso k (rrLamO (weierstrassData W)) k` (section ↦ `Δ`) and
   `RR.wMumC2 hΔ : MumfordIso k (rrLamO (weierstrassData W)) (c2Line W)`: genus-one instances.
+
+Worker A (RR3, `Deligne/RRNat.lean`):
+- `rr12_nat fE fD μ ν ν' hν`: naturality of `rr12` in `E`; `ic2Map fE fD` is the
+  functoriality map of `ic2`.
 
 The analytic side should use the product form `rr12`. Its log-norm identity is
 `12·log‖λE‖ + 12·log‖Ic²‖ = r·log‖W‖ + 6·log‖P‖`. No base-change lemma has landed yet.
