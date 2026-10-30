@@ -287,3 +287,10 @@ marking. That is genuinely useful: plumbing data, once proved to be a marking, l
   a bridge.
 - Whether marking loops come with embedded C¹ representatives, which `spinQuadratic` needs.
 - The HolAtlasCore commit hash, needed to vendor the file.
+
+## Resolved with the Jorgenson session (2026-10-30)
+- **Zero outside the chart target:** confirmed for both differentials and LineAtlas sections. Jorgenson adds this condition to `differentialSpace` when they rebase it.
+- **Codex's SurfaceDifferentials, SurfacePeriodBounds and SurfaceChartChains:** Jorgenson rebases them onto HolAtlasCore in the commit that wires that file in. The namespace stays `ArithCoh.Jorgenson.Differentials`. We vendor all four files and do NOT write our own `ClosedChain`.
+- **Marking loops:** the T0 marking structure must REQUIRE embedded C¹ representatives. Jorgenson proves their plumbing B_{g+1} satisfies this by smoothing at its two junctions. A_{g+1}, the core circle of the neck, is already embedded and smooth.
+- **Universe 0** for the spin statements is accepted.
+- **Hash for HolAtlasCore plus the rebased files:** pending. T0 starts once it arrives.
