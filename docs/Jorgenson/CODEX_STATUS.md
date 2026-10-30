@@ -3,6 +3,17 @@
 Updated 2026-10-30. Assignment: `CODEX_ASSIGNMENT.md`. Root Lean additions are under
 `RequestProject/Jorgenson/Degeneration/`; separately owned checked cross-branch inputs are integrated unchanged.
 
+## Latest checked actual global cutoff spin heat
+
+Actual original positive-time radial spin heat for EVERY original L2 input now
+produces global compact plumbing input/output vectors through the SAME supported
+graph comparison. Original normalized global Laplacian domain and action are proved;
+the input norm squared equals 2*pi times the actual central cutoff heat mass. One
+fresh module, eight ordinary standard-only reports, full types and recursive prior
+pins pass at default limits. Compact heat Duhamel gluing, relative/cusp spectral theory
+and full original paper endpoints remain open.
+Receipt: `verification/jorgenson-degeneration-global-mode-heat-20261030/receipt.json`.
+
 ## Latest checked actual spin heat cutoff completion
 
 For every original L2 input and positive time, the SAME original radial spin heat
