@@ -1,0 +1,28 @@
+import RequestProject.Jorgenson.Degeneration.OriginalGraphInputAction
+import RequestProject.Jorgenson.Degeneration.SpinCentralModeHeatAction
+import RequestProject.Jorgenson.Degeneration.SpinRadialCutoffOutput
+import RequestProject.Jorgenson.Degeneration.SpinCentralModeHeatCommutator
+import RequestProject.Jorgenson.Degeneration.PlumbingGraftedMetric
+import RequestProject.Jorgenson.Degeneration.PlumbingSpinNeckModes
+
+#print axioms ArithCoh.Jorgenson.Degeneration.originalGraph_action_of_input
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.centralModeHeatCompletion_originalAction
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialCutoffOutputIdentity
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialCutoffOutput_of_action
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.centralModeHeatCompletion_commutator
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedMetric_exterior_weight
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedMetric_neck_weight
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedCoreLength_exact
+
+#check @ArithCoh.Jorgenson.Degeneration.originalGraph_action_of_input
+#check @ArithCoh.Jorgenson.Degeneration.Spin.centralModeHeatCompletion_originalAction
+#check @ArithCoh.Jorgenson.Degeneration.Spin.radialCutoffOutputIdentity
+#check @ArithCoh.Jorgenson.Degeneration.Spin.radialCutoffOutput_of_action
+#check @ArithCoh.Jorgenson.Degeneration.Spin.centralModeHeatCompletion_commutator
+#check @ArithCoh.Jorgenson.Degeneration.Plumbing.graftedMetric_exterior_weight
+#check @ArithCoh.Jorgenson.Degeneration.Plumbing.graftedMetric_neck_weight
+#check @ArithCoh.Jorgenson.Degeneration.Plumbing.graftedCoreLength_exact
+#print ArithCoh.Jorgenson.Degeneration.Spin.annulusModeTest
+#print ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinNeckModeNativeCoordinate
+
+#print ArithCoh.Jorgenson.Degeneration.Spin.radialCutoffOutputIdentity

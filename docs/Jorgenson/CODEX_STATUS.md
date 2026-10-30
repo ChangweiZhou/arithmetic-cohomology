@@ -3,6 +3,17 @@
 Updated 2026-10-30. Assignment: `CODEX_ASSIGNMENT.md`. Root Lean additions are under
 `RequestProject/Jorgenson/Degeneration/`; separately owned checked cross-branch inputs are integrated unchanged.
 
+## Latest checked actual spin heat cutoff commutator
+
+The completed radial output is the ORIGINAL spin Laplacian acting on the literal
+cutoff heat vector, with domain produced. Its exact commutator is cutoff times the
+original heat generator, minus twice the first cutoff derivative times the original
+free derivative, minus the second cutoff derivative times heat. Four fresh modules,
+eight ordinary standard-only reports, full types, the expanded output proposition
+and recursive prior pins pass at default limits. Global Duhamel gluing and full
+original paper endpoints remain open.
+Receipt: `verification/jorgenson-degeneration-mode-heat-commutator-20261030/receipt.json`.
+
 ## Latest checked actual global cutoff spin heat
 
 Actual original positive-time radial spin heat for EVERY original L2 input now
