@@ -3,6 +3,18 @@
 Updated 2026-10-30. Assignment: `CODEX_ASSIGNMENT.md`. Root Lean additions are under
 `RequestProject/Jorgenson/Degeneration/`; separately owned checked cross-branch inputs are integrated unchanged.
 
+## Latest checked actual global neck-mode Laplacian comparison
+
+The SAME actual global normalized spin Laplacian output on genuine annulus half-modes,
+pulled through the actual logarithmic half-frame and oriented Fermi coordinates,
+equals the ORIGINAL closed radial Laplacian smooth-core representative with the SAME
+angular phase at EVERY central Fermi point. Both original grafted metric germs and
+all derivative regularity are produced on a genuine central neighborhood. Six fresh
+owners/12 ordinary standard-only reports/all types/defaults and recursive prior pins PASS.
+Completed cutoff-range comparison and compact heat gluing remain open; this does not
+close full geometric Hodge-map identification, relative/cusp/Fay/all-genus endpoints.
+Receipt: `verification/jorgenson-degeneration-plumbing-spin-neck-laplacian-20261030/receipt.json`.
+
 ## Latest checked collar differential and original closed radial core
 
 For EVERY genuine compact logarithmic profile, the original collar second-order
