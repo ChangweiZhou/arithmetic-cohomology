@@ -3,6 +3,18 @@
 Updated 2026-10-30. Assignment: `CODEX_ASSIGNMENT.md`. Root Lean additions are under
 `RequestProject/Jorgenson/Degeneration/`; separately owned checked cross-branch inputs are integrated unchanged.
 
+## Latest checked original global and closed radial operator norms
+
+On genuine central modes, the SAME actual global normalized spin Laplacian output
+norm squared equals exactly 2*pi times the SAME ORIGINAL closed radial Laplacian
+output norm squared. BOTH original operator domains are produced. Actual output
+point norms, true surface chart measure/metric/support and polar/log/Fermi integrals
+are proved and consumed; no operator-norm comparison is assumed. Seven fresh owners,
+17 ordinary standard-only reports/all types/defaults and recursive prior pins PASS.
+Completed second-order graph comparison, compact heat gluing and full geometric Hodge
+identification remain open, as do relative/cusp/Fay/all-genus/full paper endpoints.
+Receipt: `verification/jorgenson-degeneration-plumbing-spin-operator-norm-20261030/receipt.json`.
+
 ## Latest checked whole radial-coordinate operator comparison
 
 For genuine central logarithmic profiles, the SAME actual global normalized Laplacian
