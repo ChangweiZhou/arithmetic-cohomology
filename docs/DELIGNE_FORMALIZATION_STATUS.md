@@ -360,6 +360,52 @@ Open after VB1: the bundle-level additivity `λ(E) ≅ λ(E') ⊗ λ(E'')` (pack
 (zigzag through sum models), its base change, iterated filtrations with associativity, and
 `π_*` of a rank-`r` bundle on `P1Cover`.
 
+#### §9 inputs: handoff after VB5 (worker B, 2026-10-30)
+
+Stopped at the last receipted milestone (VB5, 91bf01d1b) because of context size. The two
+open items and the planned proofs:
+
+**1. `ModelFilt3` existence** (`VecBundleFilt.lean`). Target:
+`theorem ModelFilt3.exists (S12 S23 S13 SF) (compat) (m1 n2 n3) : Nonempty (ModelFilt3 S12 S23 S13 SF m1 n2 n3)`.
+The compatibility hypotheses between the four bundle sequences, chartwise, mirror `CxFilt3`'s
+`i0 … c1` on `SES.cech`.
+- Step a: `σF := (SF.exists_model n2 n3).some`, whose model is `n2 ⊕ n3` termwise
+  (`exists_horseshoe`).
+- Step b: a **relative horseshoe**, a variant of `exists_horseshoe`. It takes the models
+  `P(E₁) = m1` and `P(F) = σF` of the outer terms of `S13`, and also `σ12 : S12.Model m1 n2`.
+  It builds `P(E₃) = m1 ⊕ (n2 ⊕ n3)` so that `m1 ⊕ n2 ⊕ 0` is a subcomplex that is a model of
+  `E₂` over `S23`.
+  - Choose the lifts in `exists_horseshoe` adapted to the filtration. The lift `ℓ` of
+    `u_F` on the `n2` summand must factor through `E₂ → E₃`: take `ℓ|_{n2} = I₂₃ ∘ (σ12's lift)`.
+  - The defect correction `(h, k)` on `n2` must use `σ12`'s.
+  - Concretely: lift `u_{L₃}` along `E₃ → L₃` instead of `F → L₃`, through `S23`.
+- Step c: the qiso of `P(E₃)` is `exists_horseshoe`'s proof. The qiso of the sub-model `P(E₂)`
+  is `σ12.model`, by choice. So no five lemma is needed if `P(E₃)` is built as the horseshoe of
+  `S23` over `(σ12.toModel, n3)`, with the lifts chosen compatibly with `S13`/`SF`. Its
+  quotient by `m1` is then `n2 ⊕ n3`, with differential and `u` induced, and must equal
+  `σF`. So build `σF` from the same lift data (the `n3` lift and defect of the `S23` horseshoe,
+  pushed to `F`) rather than taking `σF` arbitrary.
+- Recommended order: prove a variant `exists_horseshoe_data` that returns its lift data
+  `(ℓ0, ℓ1, h, k)` explicitly (the current proof's `obtain`s). Then define `σ23`, then `σF`
+  as the image of that data under `S13`'s projection. Check `CxFilt3`'s six equations, which
+  are all `inl`/`snd` bookkeeping on products.
+- Corollary to then prove: `SES.lamAdd` associativity on the given models, from
+  `ModelFilt3.assoc_tmul` + `SES.lamAdd_eq` + `SES.Model.add_indep` + `cmp_trans`.
+
+**2. `SES.baseChange` of bundles** (new file, imports `VecBundleAddBC`, `VecBundle`).
+- Define `SES.baseChange S SE hS hS' hS''` with `[Module.Flat R E''.E0]`, `[… E''.E1]`,
+  `[… E''.E01]`.
+- Charts `S ⊗ Eᵢ`; maps `.baseChange S`; `ShortExact.baseChange_of_flat` (UniversalModel).
+  Compatibilities: `LinearMap.baseChange_comp`.
+- `SES.Model.bc σ : (SE.baseChange …).Model (m'.bc …) (m''.bc …)`:
+  - `P := S ⊗ σ.P`, `S := σ.S.baseChange S` (`CxSES.baseChange`);
+  - `cu0` through `TensorProduct.prodRight` (the same pattern as `RRBunModel.Model.bc`);
+  - the qiso hypothesis `hm` as in `cmp_baseChange`.
+- Then `SES.lamAdd_baseChange`: `bcDet` intertwines `SE.lamAdd` with `(SE.baseChange).lamAdd`.
+  It follows from `SES.Model.add_baseChange`, `cmp_baseChange`, `SES.lamAdd_eq` and `add_indep`.
+
+**Not needed by A's 9.9 assembly:** VB4's `rr12Vec`/`rr12VecP1` do not use these items.
+
 ### Worker C MT1: theta-characteristic inputs and genus-one Mumford on Deligne's lines (2026-10-30)
 
 Modules `Deligne/MumfordTheta.lean`, `Deligne/MumfordWeierstrass.lean`. Receipt
