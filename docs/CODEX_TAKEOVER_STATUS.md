@@ -24,7 +24,7 @@ Four fresh default-limit owners;326 exact owners/all artifacts/3configs;
 32 standard-only ordinary reports, all public types,5inferred-Prop guards,
 and independent every-vector/native-domain/actual-map/unfolded-type checks.
 
-Checked local successor `464322f4676109a003dc82fb254721e2add0d7cb` constructs the actual native exterior/unit tensor receiver:
+Published successor `464322f4676109a003dc82fb254721e2add0d7cb` constructs the actual native exterior/unit tensor receiver:
 `arithmeticCartierNormSupportedExteriorEquiv`, its whole integral square and
 SAME-generic-norm triangle use literal original supported HR0 exterior lines
 and the canonical pullback-unit H0 map. Receipt:
@@ -32,7 +32,7 @@ and the canonical pullback-unit H0 map. Receipt:
 One fresh owner;329 exact owners/all artifacts/3configs;9ordinary
 standard-only reports/all types and actual-map/Prop/every-vector guards.
 
-Actual native determinant-data degree/reference attachment now passes too:
+Checked local successor `7ee696f0192e00c770ef167a8ef9215c4dcc60f4` attaches actual native determinant-data degree/reference coordinates:
 `ArithmeticCartierNativePairingTensor` consumes the original negative-Cartier
 pairing and constructs the original native determinant-data tensor arrow,
 with its WHOLE square to the SAME canonical supported exterior norm.
