@@ -16,6 +16,45 @@ is inferred from a smooth-family theorem.
 
 
 
+### Worker G S76a: (7.6) on the pairing side in `C.pr` form; the compatibility statements (2026-10-30)
+
+Module `Deligne/Sec76Pair` (namespace `ArithCoh.Deligne.RR.P1C`). Receipt
+`verification/universal_weierstrass/RECEIPT_2026-10-30_S76a_pairing_76.txt`; audit
+`Verification/DeligneS76aAudit.lean` (8 reports, `[propext, Classical.choice, Quot.sound]`).
+Every `P1Cover`, connected base, `ω = L_w` chart-trivial. Pairing side: `M(L_t) = C.pr t (t w⁻¹)`,
+the target of `var2Pr`/`var2Trace`.
+
+| Declaration | Statement | Status |
+|---|---|---|
+| `prBiadd2 x y z` | second-slot biadditivity `⟨L_x, L_yL_z⟩ ≃ ⟨L_x,L_y⟩ ⊗ ⟨L_x,L_z⟩` (`prComm`, `canonBiadd`, `prComm`) | **general** |
+| **`mPrMul a b`** | **(7.6.1), pairing side, all `L_a`, `L_b`**: `M(L_aL_b) ≃ M(L_a) ⊗ M(L_b) ⊗ (⟨L_a,L_b⟩ ⊗ ⟨L_b,L_a⟩)`; the cross factor is literally `mDetMul`'s | **general**; supersedes D4f-1's `mPairMul` (`L = 𝒪(D)`, `N = 𝒪(E)` only) |
+| **`mPrDual t`** | **(7.6.2), pairing side, all `L_t`**: `M(ωL^{-1}) ≃ M(L)` (`prComm`, `prInvTriv`, `prPairTriv`) | **general** |
+| `Resp761 a b sA sB sAB sO`, `Resp762 t sL sD sO` | "(7.5.1) respects (7.6.1)/(7.6.2) up to sign": `∃ ε, ε² = 1 ∧ var2Pr ≫ mPr… = (mDet… ≫ var2Pr…) ≫ ε` | **statements only (`Prop`), not proved** |
+| `s76_equiv_eq_unit`, `resp761_unit`, `resp762_unit` | the squares commute up to **some** unit `ε ∈ Rˣ` (equivalence-level form of MT4's `iso_eq_unit_smul`) | **general**, proved |
+
+**What is open in (7.6), and why.**
+- The open content of Deligne's "respects both structures, up to sign" is exactly `ε² = 1` in
+  `Resp761`/`Resp762`.
+- **First obstruction: the Serre inputs are independent.** `var2Pr` takes its Serre duality
+  isomorphisms (`serreL` for each `t`, and `serreO`) as independent inputs.
+  - *Expected effect of rescaling (informal, not formalized).* Rescale `sL` by `c ∈ Rˣ`. Then
+    `mDetDual` scales by `c²`, and `var2Pr` by `c^{-1}` through `prSerre`'s `arrowCongr` and
+    `dualMap`. The right side of `Resp762` therefore moves by `c` while the left side is fixed.
+  - So `Resp762` cannot hold for all inputs. It needs the inputs tied together: `sD` determined
+    by `sL` (Serre duality involutive). For `Resp761`, `sAB` must be determined by `sA`, `sB`
+    (Serre duality multiplicative, i.e. compatible with `mulLine`).
+  - For the canonical inputs `serreOfTrace (traceDualOf Ω t)` (RR5/RR6) neither property is
+    proved.
+- **Second obstruction: biadditivity coherence.** Both squares mix first-slot `canonBiadd` with
+  second-slot `prBiadd2`, at different third arguments. Their compatibility (the symmetry of the
+  cube (7.4.1) between the slots) is not proved on the branch. D3d-3 computes `canonBiadd` only
+  through the generators of one presentation of the fixed second argument (`canonBiadd_elt`).
+- **Sign of the symmetry.** `prComm` is the ungraded swap (S8a `prComm_self`), so the sign in any
+  such compatibility is relative to that convention, not Deligne's.
+- **Typo in the translation.** The translation's (7.6.1) has a single `⟨L, N⟩`. Since `M(L)` is a
+  square, both sides carry `⟨L,N⟩ ⊗ ⟨N,L⟩`, which is `⟨L,N⟩^{⊗2}` under symmetry; the
+  declarations use that.
+
 ### Worker G S8a: §8 for curves (`N = 1`): the 8.4 sign and (8.1.1) in `C.pr` form (2026-10-30)
 
 Module `Deligne/Sec8Curve` (namespace `ArithCoh.Deligne.P1Cover`). Receipt
@@ -1117,7 +1156,7 @@ Instances (`ℙ¹`, Weierstrass) serve as regression tests, not as the deliverab
 | 7.1–7.4 (models) | dependence of the divisor step `λ(B) ≃ λ(B') ⊗ det V` on the model of `B'` | **general** (D3d-2a): it changes by `(−1)^{lv}` when the window grows by `l` (`stepW_extend`); the normalized step `stepN = (−1)^{nv} step` is model-independent (`stepN_eq_stepW`) | — | D3c-2's isomorphisms use the un-normalized `step`; their sign behaviour is settled in D3d-3 |
 | 7.5 (Serre duality) | Serre duality `C(ω ⊗ L^{-1}) ≃ C(L)^∨[−1]` and `det RΓ(ω ⊗ L^{-1}) ≅ det RΓ(L)` | **general** for two-chart data satisfying the lattice conditions (`isSerreDuality_of_lattice`), with the window models (`fp_finite_of_box`, `fp_hext`); **every** vector bundle on `ℙ¹_R` trivial on the two charts, split or not (`p1Bundle_isSerreDuality`, `p1BundleData`); transfer along chart isomorphisms (`SerreData.transfer`) | Weierstrass `𝒪`, `π^*𝒪(±m)` (via transfer from `ℙ¹`) | lattice conditions for general curves finite over `ℙ¹` (local trace duality); bundles not trivial on the charts |
 | 7.5.1 | `(det Rf_*(L − 𝒪))^{⊗2} ≅ ⟨L, L ⊗ ω^{-1}⟩` | **general** for any two-chart curve with Serre duality data and `L = 𝒪(D)`, `D` a relative effective divisor principal in a chart (`var2OfSerreData`, D4e-1); for two-chart curves finite and locally free over `ℙ¹_R` with `π_*𝒪`, `π_*L` trivial on the charts, connected base, Serre duality supplied by transfer (`var2OfP1Transfer`) | regression: `𝒪(d·[0])` on `ℙ¹_R` (`p1Var2`), `𝒪(3m·O)` on the Weierstrass family (`wVar2`, `wVar2General`) | `L` not of the form `𝒪(D)` with `D` principal in a chart; disconnected bases (D4e-2) |
-| 7.6 | `M(L ⊗ N) ≅ M(L) ⊗ M(N) ⊗ ⟨L, N⟩`, `M(L^{-1} ⊗ ω) ≅ M(L)`, and compatibility | determinant side, **general** (any `L`, `N`): `mDetMul` (with `⟨L,N⟩⊗⟨N,L⟩`), `mDetDual` (D4f-1); pairing side of (7.6.1) for `L = 𝒪(D)`, `N = 𝒪(E)`: `mPairMul` | — | pairing side of (7.6.2); commutativity of (7.5.1) with the two structures |
+| 7.6 | `M(L ⊗ N) ≅ M(L) ⊗ M(N) ⊗ ⟨L, N⟩^{⊗2}`, `M(L^{-1} ⊗ ω) ≅ M(L)`, and compatibility | determinant side, **general** (any `L`, `N`): `mDetMul` (with `⟨L,N⟩⊗⟨N,L⟩`), `mDetDual` (D4f-1); pairing side in `C.pr` form, **general** on `P1Cover` for all chart-trivial `L`, `N`: `mPrMul`, `mPrDual` (S76a; D4f-1's `mPairMul` for `𝒪(D)`, `𝒪(E)`) | — | commutativity of (7.5.1) with the two structures: stated (`Resp761`, `Resp762`), true up to an unspecified unit (`resp76x_unit`), **`ε² = 1` open** (needs multiplicative/involutive Serre inputs and slot-coherence of biadditivity) |
 | 9 | `I c²`, independent Mumford prerequisite, Theorem 9.9 | — | Weierstrass (UniversalWeierstrass) | actual authorized smooth-family canonical maps; all parts of Theorem9.9 |
 | 2.1–2.2 | Problems | — | — | open |
 

@@ -20,6 +20,24 @@ Updated 2026-10-28 for `codex/mumford-branch` (newest entry first; the 2026-10-1
 This page is the branch's current navigation and proof-boundary summary;
 dated reports remain historical evidence.
 
+## Claude worker G S76a, 2026-10-30: (7.6) on the pairing side in `C.pr` form
+
+New module `Deligne/Sec76Pair` (status doc, "Worker G S76a").
+
+**General**, on every `P1Cover` with `ω = L_w`:
+- `mPrMul`: (7.6.1) on the pairing side, for all chart-trivial `L_a`, `L_b`.
+- `mPrDual`: (7.6.2) on the pairing side, for all chart-trivial `L_t`.
+- `prBiadd2`: second-slot biadditivity.
+
+**Stated, not proved:** `Resp761` and `Resp762`, the compatibility of (7.5.1) = `var2Pr` with
+(7.6), up to sign.
+- Proved: `resp761_unit` and `resp762_unit`, compatibility up to *some* unit.
+- Open: `ε² = 1`. It needs Serre duality inputs that are multiplicative and involutive, and
+  coherence of biadditivity between the two slots.
+
+Receipt `verification/universal_weierstrass/RECEIPT_2026-10-30_S76a_pairing_76.txt` (8 reports,
+standard axioms).
+
 ## Claude worker G S8a, 2026-10-30: §8 for curves — the 8.4 sign and (8.1.1) in `C.pr` form
 
 New module `Deligne/Sec8Curve` (status doc, "Worker G S8a" and the §8 ledger). **General**
