@@ -20,6 +20,12 @@ Updated 2026-10-28 for `codex/mumford-branch` (newest entry first; the 2026-10-1
 This page is the branch's current navigation and proof-boundary summary;
 dated reports remain historical evidence.
 
+## Claude worker C MT6b, 2026-10-30: `P1Cover.baseChange`
+
+New module `Deligne/P1CoverBaseChange`: the base change `C_S` of a curve finite over `ℙ¹_R`
+(**general**), `unitBC`. Receipt
+`verification/universal_weierstrass/RECEIPT_2026-10-30_MT6b_p1cover_basechange.txt` (11 reports).
+
 ## Claude worker C MT6a, 2026-10-30: `Hom` base change for projective sources; `bcDet` is a base change
 
 New module `Deligne/BaseChangeHom`: `homMap_isBaseChange` (finite projective source, via

@@ -16,6 +16,18 @@ is inferred from a smooth-family theorem.
 
 
 
+### Worker C MT6b: base change of a `P1Cover` (2026-10-30)
+
+Module `Deligne/P1CoverBaseChange.lean`. Receipt
+`verification/universal_weierstrass/RECEIPT_2026-10-30_MT6b_p1cover_basechange.txt`; audit
+`Verification/DeligneMT6bAudit.lean` (11 reports, standard axioms). **General** (any `R → S`).
+
+- `P1Cover.baseChange C S : P1Cover S`: charts `S ⊗ Aᵢ`, restrictions `id ⊗ ρᵢ`, `x₀ = 1 ⊗ x₀`,
+  `y₁ = 1 ⊗ y₁`, coordinates `eBC0/eBC1/eBC01` (`BC.eP`, `BC.eL`: Mathlib's `polyEquivTensor'`,
+  `AddMonoidAlgebra.scalarTensorEquiv`), `g ↦ g.map lmap`. The axioms `heBC0`, `heBC1`, `heBC01`,
+  `hrBC0`, `hrBC1` are proved (via `BC.iA_map`, `BC.rB_map`, `lmap_toLaurent`, `lmap_invert`).
+- `P1Cover.unitBC`: `u ↦ 1 ⊗ u` on transition units.
+
 ### Worker C MT6a: `Hom` base change for projective sources; `bcDet` is a base change (2026-10-30)
 
 Module `Deligne/BaseChangeHom.lean`. Receipt
