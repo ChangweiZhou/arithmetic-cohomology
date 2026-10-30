@@ -1,0 +1,289 @@
+# Theta package plan (Riemann surfaces, genus g ≥ 1)
+
+Consumers: Faltings δ (M8 in FRR_ROADMAP_NOETHER.md) and the Jorgenson session, which uses it on plumbing
+surfaces. Status markers: **[C]** checked in source or Mathlib during this survey. **[M]** classical
+mathematics, not yet in Lean. **[?]** a conjecture or design guess that still needs confirming.
+No file was compiled for this plan.
+
+## 0. Survey facts
+
+| Item | Status |
+|---|---|
+| `ArithCoh.Jorgenson.Surface.FiniteHolAtlas M` (ι, fintype, chart, cover, holo), frozen in `Surface/HolAtlasCore.lean`. This is a Mathlib-only `module`. `ofCompactManifold` is an **existential** (`∃ S, ∀ i, S.chart i ∈ atlas ℂ M`). `ofComplexFibre` gives `Nonempty`. | [C] (coordinator; HolAtlasSurface.lean on branch) |
+| `ArithCoh.Archimedean.AtlasPort.LineAtlas M`, from `Surface/AtlasPort/Core.lean` (129 lines). Here `M : Type` (universe 0) and `ι : Type`, with no Fintype. `compact` and `t2` are fields. There is no bridge to FiniteHolAtlas. | [C] |
+| Codex `Degeneration/SurfaceDifferentials.lean`: `differentialSpace S E`, `Differential`, `coefficient_transform`, `period` (143 lines). Also `SurfaceChartChains.lean`: `ChartChain S n` with `start`, `finish`, `path`, `integral` (89 lines). These import the heavy `HolAtlasSurface` (Plumbing). | [C] |
+| **Junk defect.** `differentialSpace` constrains `a i z` only on `(chart i).target`, so its values off the target are free. That makes the space infinite-dimensional, and `finrank` is 0. A genus defined as finrank of this space would be wrong. The same holds for any section space of the "tᵢ holomorphic on target + cocycle" shape. | [C] (carrier read) |
+| Jorgenson `ForwardRiemannThetaDegeneration.lean` (559 lines, Mathlib-only), namespace `ArithCoh.Jorgenson.Theta`. It has `thetaTerm`, `riemannTheta Ω` (**z = 0 only**), `imMat`, `quad`, `summable_gauss*`, `exists_uniform_of_pos`, `det_schur` and `OneNodePeriods`. `FayActualOneNodePeriods.oneNodePeriods` has `Ω n i j = (bCycles n i).integral (form n j)`: row = B-cycle, column = A-normalised form. Its docstring says "symplectic-marking theorem remains separate". | [C] |
+| X_σ `ThetaFamily/` (310 files, 28.7k lines). No `.olean` exists for any Abel* file. Neither `ComplexFibreUnitCorrectedHolomorphicForms`, `ComplexFibreAnalyticSerrePerfectPairing` nor `M5GagaRR` is built. The Green files (`M5ArakelovGreen`, `ComplexFibre*Green*`) are built. Abel* contains no `sorry` or `axiom`. | [C] |
+| X_σ periods (unbuilt): `abelPeriodHom : Additive π₁ →+ (Forms →ₗ ℂ)` via the homotopy-invariant path integral; `abelNormedIntegralPeriods_isZLattice`; `abelIntegralPeriods_finrank_eq` (rank = dim_ℝ Forms*); `AbelPeriodTorus` (compact, T2, complex manifold); `abelPeriodMap_contMDiff`; `abelPeriodCharacterH1Map_injective`; `abelUnitDolbeaultH1_real_finrank_eq_dualForms`. **Basis-free**: there is no marking, no Ω and no intersection form. | [C] |
+| Riemann–Roch on X_σ: `M5GagaRR.CurveRRData` is a **numerical shell**. Serre duality, χ-step, degrees and h⁰ vanishing are all structure fields (named hypotheses). No analytic or algebraic `h⁰(D) − h⁰(K−D) = deg D − g + 1` exists anywhere in the tree. | [C] |
+| X_σ ∂̄-kernel: `ComplexFibreLineZeroHolomorphic` and `complexFibreGlobalLineDbar_eq_zero_iff_holomorphic` (ComplexFibreLineDbarKernel.lean). | [C] |
+| Mathlib, present: `jacobiTheta₂` (with `_add_left`, `_add_left'`, `hasFDerivAt_jacobiTheta₂`), `differentiable_tsum` and `hasFDerivAt_tsum` (any normed domain, so usable on ι → ℂ), `ZLattice`/`IsZLattice`/`ZSpan`, `Matrix.PosDef`, `FundamentalGroup`, `Abelianization`, covering-space lifting, `IsManifold`, `contDiffGroupoid`. | [C] |
+| Mathlib, missing: complex tori; Hartogs or several-variable analyticity from differentiability; a usable singular H₁ (`singularHomologyFunctor` exists, but only the totally-disconnected computation is there); the Hurewicz theorem; intersection forms; surface classification and canonical dissection; Riemann theta in g variables. | [C] |
+
+## (a) Setting decision: the abstract FiniteHolAtlas (decided by the coordinator)
+
+Trade-offs, for the record. X_σ-only would reuse 28.7k lines of Abel periods directly. But it locks out the
+plumbing family, which is the Jorgenson consumer, and X_σ's period theory is basis-free and unbuilt anyway.
+The abstract route serves both consumers. Its cost is that it must re-establish finite-dimensionality and
+periods on the atlas, and that X_σ facts reach it only through bridges (§d). Neither setting has H₁ or an
+intersection form. We therefore make the **marking an explicit input whose defining property is analytic**
+(§b). X_σ then becomes one instance through `ofComplexFibre`, or through `ofCompactManifold` together with
+`complexFibre_isManifold`.
+
+**What the interface must expose:** (i) a junk-free holomorphic section space for a cocycle on a
+FiniteHolAtlas; K is the cocycle `deriv ∘ transition`. (ii) Integrals of sections of K along closed chart
+chains. (iii) An area pairing ⟨ω,η⟩ = (i/2)∫ω∧η̄ through a chart partition of unity. (iv) A
+FiniteHolAtlas+cocycle → LineAtlas bridge (Jorgenson asked for it).
+
+Universe note. Their `LineAtlas` needs `M : Type`, so the spin statement is stated for
+`S : FiniteHolAtlas.{0} M`. Everything else stays universe-polymorphic.
+
+## (b) Route with the fewest new foundations
+
+1. **No homology: use a marking characterised by the Riemann bilinear identity.** Let κ be finite, and let
+   aᵢ, bᵢ be closed chart chains. A marking requires:
+   (α) for all holomorphic ω, η: Σᵢ (Aᵢω·Bᵢη − Bᵢω·Aᵢη) = 0;
+   (β) ⟨ω,η⟩ = (i/2)·Σᵢ (Aᵢω·conj Bᵢη − Bᵢω·conj Aᵢη), for every chart partition;
+   (γ) generation: every closed chain's holomorphic period functional is a ℤ-combination of the A- and
+   B-functionals.
+   [M] By Hodge, H¹(ℂ) = H^{1,0} ⊕ conj H^{1,0}, and the cup product pairs these as in (α) and (β). So
+   (α)+(β)+(γ) is equivalent to the classical condition that "[aᵢ],[bᵢ] is a ℤ-basis of H₁ with
+   intersection matrix J". This equivalence is a documented theorem, not an assumption. No H₁, π₁
+   abelianisation or polygon model is needed. The topological content lies in *producing* a marking
+   (T6), which is where the canonical dissection or Stokes argument lives. For plumbing, that is the
+   Jorgenson session's "separate marking theorem".
+   Sign check [C by hand]: for ω = Σ xⱼωⱼ with x real, A = x and B = Ωx, so ⟨ω,ω⟩ = Σ Im(x̄ᵢ(Ωx)ᵢ) = xᵀ(Im Ω)x.
+   This matches the classical a·b = +1 with Ωᵢⱼ = ∫_{bᵢ} ωⱼ (Jorgenson's row/column convention).
+2. **The bilinear relations then cost only analysis on the atlas.** (α) gives Ω symmetric. (β) gives
+   Im Ω > 0 and A-period injectivity, hence genus ≤ |κ|. The reverse inequality (|κ| = genus, which is
+   existence of the normalised basis) is Hodge-level. On X_σ it comes from
+   `abelIntegralPeriods_finrank_eq` + `abelUnitDolbeaultH1_real_finrank_eq_dualForms` together with (γ).
+   On the abstract atlas it needs the ported Dolbeault stack.
+3. **θ needs no surface** (T1, T2). Port the Gauss bounds from Jorgenson's Mathlib-only file. Get
+   holomorphy in z from `differentiable_tsum` on ι → ℂ; Mathlib has no Hartogs, so we state
+   `Differentiable ℂ`, not analyticity. Get non-vanishing from the Fourier coefficient
+   ∫_{[0,1]^g} θ(x+iy) dx = 1.
+4. **Riemann vanishing without a polygon** [M, the route is a design choice]. Treat θ(A(P)−e) as a section
+   of a line bundle on M. Then: deg = g by curvature (Poincaré–Lelong with the θ-metric, and ∫ A*ω_J = g
+   via (β)); the X_σ Green function is built and can supply the log-singular Stokes step. Use Abel in
+   Picard form: Pic⁰ ≅ H¹(O)/H¹(ℤ) ≅ J, which reuses the character→Dolbeault injection. Define κ as the
+   constant with O(div θ(A(·)−e)) ≅ L₀ ⊗ χ_e. Then RR (deg g−1 and deg g) together with Jacobi inversion
+   give Θ = W_{g−1} + κ. **RR must be built**: the tree has only the `CurveRRData` shell. Analytic RR
+   comes from Serre duality (exists on X_σ, unbuilt) plus the skyscraper step. Its dimension input is the
+   genus T0 defines. Avoid the classical ∮ θ'/θ over a cut polygon; it needs the dissection.
+5. **Spin characteristic, defined intrinsically by monodromy** [M; the convention is ?]. For an embedded,
+   C¹-closed chain γ and a spin cocycle (c, h) with h·c² = T'·(h∘T), set q(γ) = 1 iff the continuous
+   square root u with u²·h·γ′ > 0 returns to itself. Then ε = (q(aᵢ)), ε′ = (q(bᵢ)). Checked by hand: on a
+   torus with trivial L and straight loops, the lift is periodic, so ε = ε′ = 1 and θ[1,1] = θ₁ is odd,
+   consistent with h⁰(O) = 1. Parity agrees with Atiyah: h⁰ ≡ Arf q = ε·ε′ (mod 2). The general
+   identification of q with the half-period A(D) + κ (Johnson) is milestone T11.
+
+## (c) Milestones (namespace `ArithCoh.Theta`, directory `RequestProject/Theta/`; every file a `module` with `public import`, defs under `@[expose] public section`)
+
+Size calibration: AbelPeriodQuotient + Atlas + ChartTransitions + ComplexManifold come to 285 lines for a
+period torus with its complex atlas. The Abel path-homotopy invariance files come to 323. AbelCharacter*
+is 2.1k. Codex Fay* is 4.1k. The whole ThetaFamily is 28.7k.
+
+### T0: Statement file for (a)–(d), with fixed names (Jorgenson's first request)
+Files: `Theta/Core/Sections.lean`, `Theta/Core/Marking.lean`, `Theta/Core/Theta.lean`,
+`Theta/Core/Statements.lean`. Imports: vendored HolAtlasCore (exact commit hash), cherry-picked
+`AtlasPort/Core.lean` (its 6 Chart* imports are byte-identical here [coordinator]), Mathlib. Codex chains
+are reached either by asking Jorgenson to re-base SurfaceDifferentials, SurfacePeriodBounds and
+SurfaceChartChains onto HolAtlasCore, or, as a fallback, through our own `Theta.ClosedChain` with the same
+fields and a bridge lemma kept on their branch.
+Size 500–800 lines. Risk: low mathematically, high in design, because the names freeze. Contents:
+definitions, Props and the trivial lemmas (submodule closure, `toLineAtlas`).
+```lean
+variable {M : Type u} [TopologicalSpace M] (S : FiniteHolAtlas M)
+-- Sections.lean
+structure LineCocycle where coeff : S.ι → S.ι → ℂ → ℂ; coeff_zero; coeff_analytic; coeff_self; coeff_comp
+  -- field shapes copied verbatim from LineAtlas; transition := Conformal.transition S.chart
+def canonicalCocycle : LineCocycle S          -- coeff i j z = if z ∈ (transition ..).source then deriv (transition S.chart i j) z else 0
+def LineCocycle.sections (c) : Submodule ℂ (S.ι → ℂ → ℂ)
+  -- t i AnalyticOnNhd on (chart i).target ∧ t i z = 0 off target (junk-free; fixes the finrank defect)
+  -- ∧ ∀ i j z ∈ (transition S.chart i j).source, t i z = c.coeff i j z * t j (transition S.chart i j z)
+def LineCocycle.h0 (c) : ℕ := Module.finrank ℂ c.sections
+abbrev holForms : Submodule ℂ (S.ι → ℂ → ℂ) := (canonicalCocycle S).sections
+def genus : ℕ := Module.finrank ℂ (holForms S)        -- (d); the genus-law `genus : Surf → ℕ` instantiates with this
+def AtlasPort.LineAtlas.holSections (L : LineAtlas M) : Submodule ℂ (L.ι → ℂ → ℂ)  -- same shape, for any LineAtlas
+def AtlasPort.LineAtlas.h0 (L) : ℕ := Module.finrank ℂ L.holSections               -- exposed analytic h⁰ (c)
+def LineCocycle.toLineAtlas [CompactSpace M] [T2Space M] (c : LineCocycle S) : LineAtlas M  -- (M : Type)
+theorem LineCocycle.h0_toLineAtlas : c.toLineAtlas.h0 = c.h0
+def differentialToHolForm : Differentials.Differential S ℂ →ₗ[ℂ] holForms S   -- indicator of target (only if re-based)
+-- Marking.lean
+def chainIntegral (γ : ClosedChain S) : holForms S →ₗ[ℂ] ℂ            -- Σ segment periods, as in Codex `integral`
+structure ChartPartition where ρ : S.ι → M → ℝ; cont; nonneg; tsupport_sub : tsupport (ρ i) ⊆ (S.chart i).source; sum_one
+def formInner (P : ChartPartition S) (ω η : holForms S) : ℂ :=
+  ∑ i, ∫ z in (S.chart i).target, (P.ρ i ((S.chart i).symm z) : ℂ) * ω.1 i z * conj (η.1 i z)
+structure SymplecticMarking (κ : Type*) [Fintype κ] [DecidableEq κ] where
+  a b : κ → ClosedChain S
+  holo_alt : ∀ ω η, ∑ i, (A i ω * B i η - B i ω * A i η) = 0                 -- (α)
+  inner_eq : ∀ P ω η, formInner S P ω η = (I/2) * ∑ i, (A i ω * conj (B i η) - B i ω * conj (A i η))  -- (β)
+  generates : ∀ γ : ClosedChain S, ∃ m n : κ → ℤ, ∀ ω, chainIntegral S γ ω = ∑ i, (m i * A i ω + n i * B i ω)  -- (γ)
+def IsNormalizedPeriodMatrix (m) (Ω : Matrix κ κ ℂ) : Prop :=
+  ∃ ω : κ → holForms S, (∀ i j, A i (ω j) = if i = j then 1 else 0) ∧ ∀ i j, Ω i j = B i (ω j)
+def periodMatrix (m) : Matrix κ κ ℂ := if h : ∃ Ω, IsNormalizedPeriodMatrix S m Ω then h.choose else 0  -- (a)
+-- Theta.lean (Mathlib only; shared with T1)
+def IsSiegel (Ω : Matrix ι ι ℂ) : Prop := Ω.IsSymm ∧ (Ω.map Complex.im).PosDef
+def thetaTerm (Ω) (z : ι → ℂ) (n : ι → ℤ) : ℂ := cexp (π*I*∑ i, ∑ j, n i*Ω i j*n j + 2*π*I*∑ i, n i*z i)
+def riemannTheta (Ω) (z) : ℂ := ∑' n, thetaTerm Ω z n
+def thetaChar (α β : ι → ℝ) (Ω) (z) : ℂ := ∑' n, cexp (π*I*Q Ω (n+α) + 2*π*I*⟪n+α, z+β⟫)
+abbrev HalfChar (ι) := (ι → ZMod 2) × (ι → ZMod 2)
+def HalfChar.theta (c : HalfChar ι) Ω z := thetaChar (c.1.val/2) (c.2.val/2) Ω z
+-- Statements.lean: Props only, proved later
+def NormalizedBasisExists (m) : Prop := ∃ Ω, IsNormalizedPeriodMatrix S m Ω                     -- (b)
+def RiemannBilinear (m) : Prop := NormalizedBasisExists S m ∧ IsSiegel (periodMatrix S m)       -- (b)
+def GenusEqMarkingCard (m : SymplecticMarking S κ) : Prop := genus S = Fintype.card κ           -- (d)
+structure ImmersedLoop ... -- embedded, C¹-closed chain (velocity transported across joins and the seam)
+def SpinData (c : LineCocycle S) : Prop :=          -- L ⊗ L ≅ K
+  ∃ h : S.ι → ℂ → ℂ, (∀ i, AnalyticOnNhd ℂ (h i) (S.chart i).target ∧ ∀ z ∈ (S.chart i).target, h i z ≠ 0) ∧
+    ∀ i j z, z ∈ (transition S.chart i j).source →
+      h i z * c.coeff i j z ^ 2 = (canonicalCocycle S).coeff i j z * h j (transition S.chart i j z)
+def spinQuadratic (c) (hc : SpinData S c) (γ : ImmersedLoop S) : ZMod 2   -- 1 iff the square-root lift is periodic
+def IsSpinCharacteristic (m) (hm : ∀ i, embedded (m.a i) ∧ embedded (m.b i)) (c) (hc) (ε : HalfChar κ) : Prop :=
+  ε = (fun i => spinQuadratic .. (m.a i), fun i => spinQuadratic .. (m.b i))
+def SpinThetaVanishing (m) (c) (hc) : Prop :=                                                     -- (c)
+  ∀ ε, IsSpinCharacteristic .. ε → (c.h0 = 0 ↔ ε.theta (periodMatrix S m) 0 ≠ 0)
+```
+Notes. `A i ω := chainIntegral S (m.a i) ω`, and likewise for B. Jorgenson's (a) is met by T4's
+`periodMatrix_eq_of_isNormalized`. For their data, `IsNormalizedPeriodMatrix` follows from
+`a_periods` + `oneNodePeriods_matrix` via `differentialToHolForm`, because chains run inside chart
+targets. They still owe the proof that their cycles form a `SymplecticMarking`.
+Bridges to keep on their branch: `riemannTheta Ω 0 = Jorgenson.Theta.riemannTheta Ω` (by rfl modulo the
+z-term) and `Ω.map im = imMat Ω`.
+[?] Whether `ImmersedLoop` should instead be fields of the marking, as optional `regular` data, needs
+agreement with Jorgenson. If their chains have corners, `spinQuadratic` needs smoothed representatives.
+
+### T1: θ for abstract Ω with Im Ω > 0 (no surface)
+`Theta/Analytic/{Summable,Holomorphic,QuasiPeriodic,Characteristic,Nonvanishing}.lean`.
+Declarations:
+- `summable_thetaTerm (hΩ : (Ω.map im).PosDef) (z)`, locally uniform on compacts;
+- `riemannTheta_differentiable : Differentiable ℂ (riemannTheta Ω)`;
+- `riemannTheta_add_int (m : ι → ℤ)`;
+- `riemannTheta_add_period : θ(z + Ωn) = cexp (-π*I*Q Ω n - 2*π*I*⟪n,z⟫) * θ z`;
+- `riemannTheta_neg`;
+- `thetaChar_eq_shift` (θ[α,β](z) = exp(…)·θ(z + Ωα + β));
+- `HalfChar.theta_neg = (-1)^(ε·ε′)`, hence `HalfChar.theta_zero_of_odd`;
+- `integral_riemannTheta_cube = 1`, hence `riemannTheta_ne_zero_somewhere`;
+- `riemannTheta_jacobiTheta₂` (for g = 1, equal to Mathlib's).
+
+Dependencies: Mathlib, plus Jorgenson's `summable_gauss_fin` and `exists_uniform_of_pos`, copied because
+they are Mathlib-only. Size 1.5–3k. Risk: low; the Fourier-integral swap is the only fiddly part.
+Interface first: none needed.
+
+### T2: Abstract Jacobian and theta divisor
+`Theta/Analytic/Jacobian.lean`, `ThetaDivisor.lean`.
+Declarations:
+- `periodLattice Ω : Submodule ℤ (ι → ℂ)` (ℤ^g + Ωℤ^g), with `periodLattice_isZLattice (hΩ)`;
+- `Jac Ω := (ι → ℂ) ⧸ periodLattice Ω`, compact and T2, with `Jac.complexManifold`; generalise the
+  285-line AbelPeriodQuotient/ChartTransitions/ComplexManifold pattern to any discrete full ZLattice;
+- `thetaDivisor Ω : Set (Jac Ω)`, well defined by T1;
+- `thetaDivisor_isClosed` and `thetaDivisor_ne_univ`.
+
+Size 1–2k. Risk: low.
+
+### T3: Forms and periods on the atlas
+- `holForms_finiteDimensional`, which needs compactness. Route: Montel or Cauchy estimates on a shrunk
+  finite cover (sup-norm unit ball compact), via Riesz.
+- `genus_eq_of_compatible`, so the genus does not depend on the atlas.
+- `formInner_indep` (partition independence) and `formInner_self_pos`.
+- `chainIntegral` well defined: reuse Codex `period_chart_invariant`.
+- Junk-free iso `holForms ≃ₗ Differential S ℂ ⧸ junk`.
+
+Size 3–6k. Risk: medium; finite-dimensionality is the real analysis.
+
+### T4: Bilinear relations from a marking
+- `periodMatrix_symm` (α); `periodMatrix_im_posDef` (β);
+- `aPeriods_injective`, giving `genus_le_card`;
+- `periodMatrix_eq_of_isNormalized` (uniqueness);
+- `riemannBilinear_of_card (h : genus S = card κ) : RiemannBilinear S m`;
+- `periodLattice_eq_marking_periods` (γ).
+
+Size 1–2k. Risk: low–medium. Dependencies: T0, T3.
+
+### T5: Genus equals the marking rank (Hodge)
+- `genusEqMarkingCard` for X_σ, through bridge B1 (§d) and the ThetaFamily lattice rank 2·dim;
+- for the abstract atlas, via the ported Dolbeault/Laplacian AtlasPort stack.
+
+Size 5–15k. Risk: high (abstract), medium (X_σ, once ThetaFamily builds). Interface first: state it as
+`GenusEqMarkingCard`, which T0 already does.
+
+### T6: Existence of markings
+- X_σ: build loops from ThetaFamily's π₁ lattice basis. Proving (α) and (β) for them is Stokes on a
+  dissection, i.e. surface classification.
+- Plumbing: Jorgenson's separate theorem.
+
+Size 10–30k+. Risk: **research-scale**, the main topological wall. Interface first: `Nonempty (SymplecticMarking S κ)` as a hypothesis of downstream results.
+
+### T7: Abel–Jacobi and the theta section on M
+- `abelJacobi m p₀ : M → Jac (periodMatrix S m)`, holomorphic; reuse `abelPeriodMap_contMDiff` on X_σ,
+  composed with the normalised-basis iso V*/Λ ≅ ℂ^g/(ℤ^g+Ωℤ^g);
+- `thetaPullback_degree = g`, via the θ-metric curvature, Poincaré–Lelong and the Green function.
+
+Size 5–10k. Risk: high.
+
+### T8: Abel's theorem and Jacobi inversion
+Picard form: `abel_iff : D ~ D' ↔ AJ D = AJ D'`, using exp-sequence, Serre duality and character
+injection; `jacobi_inversion : Surjective (AJ on effective deg-g)`.
+
+Size 8–20k. Risk: high.
+
+### T9: Riemann–Roch for line cocycles
+Statement: `h0 c - h0 (K ⊗ c⁻¹) = deg c - genus S + 1`. Turn `CurveRRData`'s fields into theorems: Serre
+duality (X_σ pairing, then ported) and the skyscraper step.
+
+Size 8–20k. Risk: high. Interface first: `RiemannRochStatement S : Prop` in T0′.
+
+### T10: Riemann vanishing and the spin form
+- `riemannConstant m p₀`;
+- `thetaDivisor_eq_W_add_kappa : Θ = W_{g−1} + κ`;
+- `riemannVanishing_spin`, which discharges `SpinThetaVanishing` in Abel-characteristic form.
+
+Size 5–15k. Risk: high. Dependencies: T7–T9.
+
+### T11: Monodromy characteristic versus half-period (Johnson/Atiyah)
+`isSpinCharacteristic_iff_halfPeriod : IsSpinCharacteristic .. ε ↔ AJ D + κ = (Ω ε + ε′)/2`.
+
+Size 5–15k. Risk: high, and the conventions are uncertain [?]. Fallback: if this stalls, T0 can add
+`IsSpinCharacteristicAbel` as a second, provably equivalent name.
+
+Total for T0–T11: about 55–140k lines. This is consistent with M8's 80–200k once θ-metric curvature and
+`faltingsDelta` are added.
+
+## (d) Reuse map and build prerequisites
+
+| Milestone | Feeds from | Must build or port first |
+|---|---|---|
+| T0 | HolAtlasCore (vendor at hash), AtlasPort/Core.lean (cherry-pick), Codex chains (re-base request) | nothing heavy; check the module-import chain compiles |
+| T1 | Jorgenson `ForwardRiemannThetaDegeneration` Gauss lemmas; Mathlib `jacobiTheta₂`, `differentiable_tsum` | none |
+| T2 | ThetaFamily AbelPeriodQuotient/Atlas/ChartTransitions/ComplexManifold (pattern only) | none (generalise; do not import X_σ) |
+| T3 | Codex SurfaceDifferentials (`period_chart_invariant`), Jorgenson `Conformal.AtlasMetric` / area overlap | re-base onto HolAtlasCore |
+| T4 | T0, T3 | none |
+| T5 (X_σ) | AbelLoopPeriods, AbelPeriodLattice, AbelIntegerRealBasis, AbelDolbeaultDimension, ComplexFibreUnitCorrectedHolomorphicForms | **compile ThetaFamily (Abel* closure) and UnitCorrectedForms**; bridge B1: `holForms (ofComplexFibre atlas) ≃ₗ ComplexFibreUnitCorrectedHolomorphicOneForms` (2–4k) |
+| T5 (abstract) | AtlasPort Dolbeault/Laplacian ports (AreaScalingClosedDbar …) | Jorgenson's port status |
+| T7 | `abelPeriodMap_contMDiff`, AbelPeriodComplexManifold; M5ArakelovGreen / ComplexFibreGreen* (built) | T5-X_σ |
+| T8 | AbelCharacterInjection, AbelCharacterDolbeault, ComplexFibreAnalyticSerrePerfectPairing | **compile the Serre pairing** |
+| T9 | ComplexFibreAnalyticSerrePerfectPairing, ComplexFibreLineDbarKernel, `CurveRRData` (as target shape) | Serre pairing compiled |
+| T10/T11 | T7–T9, T1–T2 | — |
+
+## (e) The smallest milestones useful on their own
+
+1. **T0**, the statements. It unblocks Jorgenson immediately: they can cite `genus`, `periodMatrix`,
+   `SymplecticMarking`, `RiemannBilinear`, `LineAtlas.h0`, `SpinThetaVanishing` and
+   `GenusEqMarkingCard`. Besides the definitions, the only proofs are the submodule axioms and
+   `toLineAtlas`; about 1 week.
+2. **T1**, θ(z,Ω) for any Ω with Im Ω > 0. It is Mathlib-only, needs no surface, strictly extends
+   Jorgenson's z = 0 θ, and provides quasi-periodicity, holomorphy, characteristics, parity and
+   non-vanishing. M8 needs these, whatever happens with T5–T6.
+
+Then come T2, T3 and T4, which give Ω with the bilinear relations *conditional on* `genus = |κ|` and a
+marking. That is genuinely useful: plumbing data, once proved to be a marking, lands in the Siegel space.
+
+## Open items for coordinator and Jorgenson
+- Agree the junk-free convention: tᵢ = 0 off the target. It is compatible with their shape, and their
+  "= L² ker ∂̄" proof is unaffected. Otherwise `genus` and `h0` are 0.
+- Re-base SurfaceDifferentials and SurfaceChartChains onto HolAtlasCore, or accept our `ClosedChain` and
+  a bridge.
+- Whether marking loops come with embedded C¹ representatives, which `spinQuadratic` needs.
+- The HolAtlasCore commit hash, needed to vendor the file.
