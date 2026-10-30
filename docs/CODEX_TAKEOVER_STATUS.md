@@ -7,7 +7,36 @@ contains ten reviewed Jacobian-route modules developed against Jorgenson;
 its inactive Atlas draft is not a checked endpoint and was not activated. The current authoritative
 roadmap is `DELIGNE_FORMALIZATION_STATUS.md`, including its explicit scope limits.
 
-## Current work
+## Current work (2026-10-29)
+
+Full Deligne paper formalization remains ACTIVE. Original arithmetic-surface
+Theorem9.9 and its canonical map/metric comparison are not complete.
+
+Checked commit `e41a7d8018c0e1857988cdedae71cec78ad439fe` closes the actual finite-Cartier
+native determinant norm descent prerequisite for Deligne6.1/7.4. It proves
+local and GLOBAL products on literal supported-H0 determinant lattices,
+constructs their integral norm map, and proves the WHOLE triangle with the
+SAME canonical generic norm on every native vector. The canonical original
+supported-unit H0→Γ(E,O) arrow, whole lattice map and fixed-reference
+transport are checked too. Receipt:
+`verification/codex-deligne-arithmetic-cartier-norm-descent-20261029/receipt.json`.
+Four fresh default-limit owners;326 exact owners/all artifacts/3configs;
+32 standard-only ordinary reports, all public types,5inferred-Prop guards,
+and independent every-vector/native-domain/actual-map/unfolded-type checks.
+
+Next: attach this SAME norm map to native exterior/unit tensor lines and
+consume it in intrinsic pairing/cube(7.4.1)→Ic²(9.7)→factorization9.8→9.9.
+Independent Mumford12, actual derived RΓ determinant identification,
+normalized Serre comparison and SAME-map metrics remain open. Existing
+higher vanishing/full Čech comparison donors remain checked. Preserve
+proper/smooth/base hypotheses. No optional FieldCover/P1Cover expansion
+is on the active critical path.
+
+## Historical checked checkpoints
+
+The entries below preserve earlier checkpoints; the numbered paper ledger
+records current obligations.
+
 
 `RequestProject/Deligne/FieldCover.lean` implements F1b: actual overlap coordinate
 equivalences from chart localization, a Laurent-linear coordinate change,

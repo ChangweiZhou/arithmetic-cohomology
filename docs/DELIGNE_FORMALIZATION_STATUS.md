@@ -21,16 +21,20 @@ geometrically connected fibres, its general isomorphism (9.9.1) is
 The required result is a canonical map on the actual carriers, with the stated
 coherences and base change, followed by its same-map metric comparison.
 
-The immediate producer is the actual finite-Cartier determinant norm comparison
-and global descent needed by §6 and the geometric tensor/cube construction
-(7.4.1). Commit `caf8335d8` supplies the actual section/frame/rank inputs. The checked
-`codex-deligne-arithmetic-cartier-norm-comparison-20261029` receipt now proves
-the WHOLE local/generic determinant norm comparison on every vector, with
-coefficient one and produced degree compatibility. Global native determinant-
-lattice descent remains the immediate open arrow.
+The finite-Cartier determinant norm prerequisite is now checked in
+`e41a7d801` (receipt
+`codex-deligne-arithmetic-cartier-norm-descent-20261029`): GLOBAL equality
+of literal native supported-H0 determinant products, integral norm map,
+WHOLE every-vector triangle with the SAME canonical generic norm, and
+canonical supported-unit H0→Γ(E,O) normalization. All32 ordinary reports
+and independent actual-map/type guards pass on326 source owners.
+
+The immediate consumer is its native exterior/unit tensor attachment for
+§6/7.4, followed by the intrinsic geometric pairing and coherent cube(7.4.1).
+This finite-support arrow does not establish the final canonical RR map.
 
 The shortest remaining algebraic chain is:
-1. Finish that actual determinant norm comparison and global descent.
+1. Attach the checked SAME norm map to actual native exterior/unit tensor lines, including its graded signs and naturality.
 2. Consume it in the actual pairing unit/tensor maps and coherent cube (7.4.1).
 3. Construct `Ic²` and its canonical addition/trivialization/coherence by
    (9.7.2), (9.7.4)–(9.7.9), then the determinant factorization (9.8.1).

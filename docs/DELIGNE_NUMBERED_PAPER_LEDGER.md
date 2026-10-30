@@ -682,3 +682,36 @@ this packet closes its local/generic determinant-map compatibility input.
 Independent Mumford12, actual perfect derivedRΓ determinant attachment,
 normalized Serre comparison and SAME-map metrics remain separate open gates.
 FULL Deligne paper ACTIVE; original smooth/base hypotheses retained.
+
+
+## Checked actual finite-Cartier GLOBAL norm prerequisite (e41a7d801, 2026-10-29)
+
+`ArithmeticCartierNormDescent` now proves
+`arithmeticCartierNormNativeLattices_global` on the literal original
+supported-H0 determinant lattices. Every maximal localization is discharged
+by produced original frames/bases and SAME multiplication; Mathlib's maximal
+localization criterion proves the global equality. The integral
+`arithmeticCartierNormNativeEquiv` has coefficient one in the produced
+compatible references; `arithmeticCartierNormNativeEquiv_generic` proves
+the WHOLE every-vector triangle with the SAME actual canonical generic norm.
+No desired comparison, action, rank, frame or descent hypothesis is supplied.
+
+`ArithmeticCartierNormUnit` attaches literal supported HR0(pullback(unitC))
+to Γ(E,O) by the canonical H0/pullback-unit/unit-frame arrows, with exact
+pure-tensor formula, whole canLattice map and fixed-reference determinant
+transport. Distinct carriers/bases are related by this map, not identified.
+
+Receipt `verification/codex-deligne-arithmetic-cartier-norm-descent-20261029`
+binds326 source owners/all artifacts/3configs (4fresh,322retained),32ordinary
+standard-only reports and all27receiver+5donor types. Five inferred assertions
+are Prop-guarded; the full generic triangle has an independent10parameter/
+every-vector/native-domain/SAME-map guard and unfolded-carrier type print.
+This qualifies the two unchanged narrow local determinant-coordinate donors
+whose source headers still preserve their earlier pending-check status.
+
+Exact next paper consumer: actual native exterior/unit tensor receiver,
+then intrinsic pairing/cube7.4.1→Ic²9.7.4–9.7.9→factor9.8.1→Theorem9.9.
+The finite-support global norm gate is closed; full geometric pairing/cube,
+independent Mumford12, actual derived RΓ determinant identification,
+normalized Serre and SAME-map metrics remain OPEN. Full Deligne paper ACTIVE;
+all numbered obligations and original proper/smooth/base hypotheses retained.
