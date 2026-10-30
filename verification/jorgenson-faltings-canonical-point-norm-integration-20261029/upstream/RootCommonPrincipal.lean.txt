@@ -1,0 +1,55 @@
+import RequestProject.Faltings.Calculus.ActualCartierDifferentialPointCoordinate
+
+noncomputable section
+open AlgebraicGeometry CategoryTheory NumberField TopologicalSpace
+open ArithCoh.Curves ArithCoh.Archimedean ArithCoh.RelativeCanonical
+open ArithCoh.Jorgenson.DeligneDualLine ArithCoh.Jorgenson.OmegaAdjKaehler
+namespace RootCommonPrincipal
+
+theorem exists_common_basicOpen_inside {X : Scheme} {U V O : X.Opens}
+    (hU : IsAffineOpen U) (hV : IsAffineOpen V) (x : X)
+    (hxU : x ∈ U) (hxV : x ∈ V) (hxO : x ∈ O) :
+    ∃ (f : Γ(X,U)) (g : Γ(X,V)), X.basicOpen f = X.basicOpen g ∧
+      x ∈ X.basicOpen f ∧ X.basicOpen f ≤ O := by
+  obtain ⟨f₀,hfO,hxf⟩ := hU.exists_basicOpen_le ⟨x,hxO⟩ hxU
+  obtain ⟨b,g,hbg,hxb⟩ := exists_basicOpen_le_affine_inter (hU.basicOpen f₀) hV x ⟨hxf,hxV⟩
+  obtain ⟨f,hfb⟩ := hU.basicOpen_basicOpen_is_basicOpen f₀ b
+  refine ⟨f,g,hfb.trans hbg,?_,?_⟩
+  · rwa [hfb]
+  · rw [hfb]
+    exact (X.basicOpen_le b).trans hfO
+
+variable {K : Type} [Field K] [NumberField K]
+  (C : LCIProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : SmoothOfRelativeDimension 1 (genericFibreMap C.toProjectiveFlatRelativeCurve))
+  {c : ComplexRationalPoint C.toProjectiveFlatRelativeCurve σ}
+
+theorem exists_actual_same_principal_neighbourhood
+    (D : AdjunctionChart C σ hSmooth c)
+    (O : (complexFibre C.toProjectiveFlatRelativeCurve σ).Opens) (hO : c.val default ∈ O) :
+    ∃ (g : Γ(complexFibre C.toProjectiveFlatRelativeCurve σ,fibreOpen C σ D.V))
+      (a : ComplexFibreChartSectionRing C.toProjectiveFlatRelativeCurve σ hSmooth c),
+      Scheme.basicOpen (complexFibre C.toProjectiveFlatRelativeCurve σ) g =
+        Scheme.basicOpen (complexFibre C.toProjectiveFlatRelativeCurve σ) a ∧
+      Scheme.basicOpen (complexFibre C.toProjectiveFlatRelativeCurve σ) g ≤ D.dom ∧
+      Scheme.basicOpen (complexFibre C.toProjectiveFlatRelativeCurve σ) g ≤
+        cotangentFrameDom C.toProjectiveFlatRelativeCurve σ hSmooth c ∧
+      Scheme.basicOpen (complexFibre C.toProjectiveFlatRelativeCurve σ) g ≤ O ∧
+      c.val default ∈ Scheme.basicOpen (complexFibre C.toProjectiveFlatRelativeCurve σ) g := by
+  have hxU : c.val default ∈ fibreOpen C σ D.V :=
+    (complexFibre C.toProjectiveFlatRelativeCurve σ).basicOpen_le D.g (D.dom_le D.mem_dom)
+  have hxV : c.val default ∈ (complexFibreChosenChart C.toProjectiveFlatRelativeCurve σ hSmooth c).affineOpen :=
+    cotangentFrameDom_le C.toProjectiveFlatRelativeCurve σ hSmooth c
+      (cotangentFrameDom_mem C.toProjectiveFlatRelativeCurve σ hSmooth c)
+  obtain ⟨g,a,he,hm,hle⟩ := exists_common_basicOpen_inside
+    (fibreOpen_isAffine C σ D.V D.hV)
+    (complexFibreChosenChart C.toProjectiveFlatRelativeCurve σ hSmooth c).isAffineOpen
+    (c.val default) hxU hxV
+    (show c.val default ∈ D.dom ⊓ cotangentFrameDom C.toProjectiveFlatRelativeCurve σ hSmooth c ⊓ O from
+      ⟨⟨D.mem_dom,cotangentFrameDom_mem C.toProjectiveFlatRelativeCurve σ hSmooth c⟩,hO⟩)
+  exact ⟨g,a,he,hle.trans (inf_le_left.trans inf_le_left),
+    hle.trans (inf_le_left.trans inf_le_right),hle.trans inf_le_right,hm⟩
+
+#print axioms exists_common_basicOpen_inside
+#print axioms exists_actual_same_principal_neighbourhood
+end RootCommonPrincipal

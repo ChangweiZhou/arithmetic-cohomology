@@ -3,6 +3,20 @@
 Updated 2026-10-29. Assignment: `CODEX_ASSIGNMENT.md`. Root Lean additions are under
 `RequestProject/Jorgenson/Degeneration/`; separately owned checked cross-branch inputs are integrated unchanged.
 
+## Latest checked shared input: TRUE Omega and Cartier point-factor norms
+
+Unchanged checked `ActualOmegaCartierCanonicalPointNorm.lean` integrated. The ambient r is
+PRODUCED from the SAME original Cartier ideal-frame inclusion by actual closed-immersion section
+surjectivity, with exact lift equality. BOTH factors are genuine point Hermitian-core norms:
+Omega through SAME global e and inverse Cartier through actual canonical-dual evaluation. On
+original raw units their product equals OTHERG/abs(J), for every rho/OTHERG. Positivity reuses
+`actualPoint_differential_ne_zero`; no comparison, normalization or desired norm is assumed.
+All 405 retained owners and 1,353 artifacts match exactly. One upstream default producer/artifacts
+reused; independent root importing audit PASS four ordinary reports/all actual types/literal
+produced-Cartier-r/global-e/actual-dual-unit guard. Genuine N tensor-core/whole point-metric and
+frame-independence attachment, actual Green specialization, native Gram and intrinsic RR remain open.
+Receipt: `verification/jorgenson-faltings-canonical-point-norm-integration-20261029/receipt.json`.
+
 ## Latest checked shared input: original Cartier canonical-dual point metric
 
 The original relative finite-flat Cartier record and actual canonical inverse/dual-point metric
