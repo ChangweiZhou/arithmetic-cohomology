@@ -3,6 +3,19 @@
 Updated 2026-10-30. Assignment: `CODEX_ASSIGNMENT.md`. Root Lean additions are under
 `RequestProject/Jorgenson/Degeneration/`; separately owned checked cross-branch inputs are integrated unchanged.
 
+## Latest checked collar differential and original closed radial core
+
+For EVERY genuine compact logarithmic profile, the original collar second-order
+operator becomes exactly the SAME testAdjoint(testFactor) representative used by
+the ORIGINAL closed self-adjoint radial Laplacian. Its radial domain membership is
+produced. Half-mode derivatives, the weighted metric derivative, actual second Fermi
+derivative and signed radial-potential identity are proved with the same angular phase.
+Seven fresh owners/13 ordinary standard-only reports/all types/defaults and recursive
+prior source pins PASS. Actual compact-global annulus-mode operator attachment and
+compact heat gluing remain open, as do geometric Hodge-map identification and the
+relative/cusp/Fay/all-genus paper endpoints.
+Receipt: `verification/jorgenson-degeneration-spin-collar-radial-core-20261030/receipt.json`.
+
 ## Latest checked logarithmic second-order covariance
 
 The SAME supported global normalized Laplacian output has receiving coefficient equal
