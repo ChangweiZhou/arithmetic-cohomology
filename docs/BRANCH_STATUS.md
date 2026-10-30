@@ -20,6 +20,13 @@ Updated 2026-10-28 for `codex/mumford-branch` (newest entry first; the 2026-10-1
 This page is the branch's current navigation and proof-boundary summary;
 dated reports remain historical evidence.
 
+## Claude worker E MT7c (partial), 2026-10-30: comparison data for base change of a divisor step
+
+New module `Deligne/BCStepData` (`BC.GDivBC`). **General.** Base-changed window `fS`, models
+`hF'bc`/`hFbc`, `S ⊗ fpP0 ≃ fpP0_S` (`e0'`, `e0`), sequence compatibilities `hi0`, `hπ0`, `eT`: the
+hypotheses of `gStep_tr`. **Open:** the assembled `stepW_bc` (and so `fstep`/`presElt`/`canonBiadd`
+base change); blocker recorded in the status doc (MT7c). Receipt
+`verification/universal_weierstrass/RECEIPT_2026-10-30_MT7c_step_bc_data.txt` (11 reports).
 ## Claude worker G, 2026-10-30: audit of the ungraded symmetry in downstream results (docs only)
 
 Status doc, "audit of the ungraded symmetry".

@@ -16,6 +16,55 @@ is inferred from a smooth-family theorem.
 
 
 
+### Worker E MT7c (partial): comparison data for base change of a divisor step; the open assembly (2026-10-30)
+
+Module `Deligne/BCStepData.lean` (namespace `ArithCoh.Deligne.BC.GDivBC`). Receipt
+`verification/universal_weierstrass/RECEIPT_2026-10-30_MT7c_step_bc_data.txt`; audit
+`Verification/DeligneMT7cAudit.lean` (11 reports, `[propext, Classical.choice, Quot.sound]`).
+**General**: `G : GDiv B' B` over `R`, `GS : GDiv B'_S B_S` over `S`, isomorphisms
+`c₀ : S ⊗ (M₀ × M₁) ≃ M₀_S × M₁_S`, `c₁ : S ⊗ M₀₁ ≃ M₀₁_S` (and primed) intertwining the Čech
+differentials, flat `M₀₁`, `ι` compatible (`hι0`, `hι1`), a window `f` of `B'`.
+
+| Declaration | Statement | Status |
+|---|---|---|
+| `fS`, `fS_comp` | base-changed window `c₁' ∘ f_S ∘ piScalarRight⁻¹` | **general**, definition |
+| `hF'bc`, `hFbc` | `S ⊗` fibre-product models are models of `C(B'_S)`, `C(B_S)` | **general**, proved |
+| `e0'`, `e0`, `hfS` | `S ⊗ fpP0 ≃ fpP0_S` for `B'` and for `B`; the window `fS` spans | **general**, proved |
+| `hi0`, `hπ0` | compatibility with `mInclW`, and with `mProjW` given `eV : S ⊗ V ≃ V_S` with `heV` | **general**, proved |
+| `eT` | `S ⊗ PUnit ≃ PUnit` | **general** |
+
+These are all hypotheses of `gStep_tr` (MT7a) for the comparison
+`modelIso(S⊗model_B → model_{B_S}) (bcDet (stepW_R⁻¹ (φ' ⊗ ν))) =
+stepW_S(fS)⁻¹ (lamBC φ' ⊗ ⋀(eV) (extBCR ν))`.
+
+**Open, with the exact blocker.** The assembled statement `stepW_bc` (stated and type-checked in
+worker E's scratch, proof not closed) did not close under the default limits:
+* `GDiv.stepW` has type `B.lam ≃ B'.lam ⊗ ⋀V`, where `CBun.lam` is a `def` with `inferInstanceAs`
+  instances. `gStep` (MT7a) is elaborated at `detCx … ⊗ ⋀V` with directly synthesized `detCx`
+  instances. `stepW = gStep` holds by `rfl` (`stepW_eq_gStep`), but no rewrite of
+  `(stepW).symm (φ ⊗ₜ ν)` by a `gStep` lemma matches (`rw`/`simp` fail; `erw` succeeds once and
+  times out when applied on both sides; `rfl`/`congrArg` bridges hit `maxRecDepth`).
+* Working instead from D3d-2a's `GDiv.stepW_symm_tmul` (the `B.lam`-world unfolding, proved there
+  with `maxHeartbeats 4000000`), the `R` side rewrites cleanly through `modelIso_baseChange`,
+  `modelIso_compIso`, `modelIso_trans`, `detSES_baseChange`, `bcDet_detConcT` (`rw`/`simp only`).
+  But the result is not closed by `rfl` against the same expression written out by hand (`midBC`):
+  `rfl` hits `maxRecDepth`, `congr` times out at `whnf`. Rewriting `stepW_symm_tmul` on both sides
+  of one goal times out (200000) at the declaration.
+* Not tried, and the suggested next steps: (i) state `midBC` as the literal output of the rewrite
+  chain via `exact`-free `Eq.trans` of the component lemmas (`(modelIso_baseChange …).trans …`),
+  never re-elaborating it; (ii) make `CBun.lam`-typed copies of `gStep_bc`/`gStep_tr` by
+  restating `gStep` with an explicit `L ≃ₗ detCx` cast argument (identity) so that no
+  instance-world change happens inside a rewrite; (iii) `irreducible_def` wrappers for
+  `modelIso`/`detSES` applications to keep `whnf` from unfolding them.
+
+Consequently `fstep`, `presElt`, `presBiadd`, `canonBiadd` base change, the `p1Mumford`
+canonicity over every `R`, and the base change of `rr12`/`rr12Omega`/`rr12Vec` are **not done**.
+What remains after `stepW_bc`: (1) `eV := sV_S⁻¹ ∘ qBC ∘ (S ⊗ sV)` for `sDiv` (`heV` is the
+first-projection computation) and `c₀ = prodRight`, `c₁ = refl` (`cech_L_baseChange`);
+(2) `fframe` by `extBCR_map`, `ΔBC = extE qBC ∘ extBCEquiv`; (3) `pairOf` base change (line algebra)
+for `presElt`; (4) `presBiadd`/`canonBiadd` via `canonBiadd_eq` over `S` with the presentation
+`(n, unitBC W, movBC ξ)`, transporting along `unitBC (a b) = unitBC a * unitBC b` by stating
+everything for variables `X` with `hX : X = …` (as `fstep` already does).
 ### Worker H H3a: the degree `deg L_u = χ(L_u) − χ(𝒪)` on `P1Cover`s (2026-10-30)
 
 Modules `Deligne/Degree`, `Deligne/DegreeHyp`. Receipt
