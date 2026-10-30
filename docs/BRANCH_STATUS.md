@@ -20,6 +20,14 @@ Updated 2026-10-28 for `codex/mumford-branch` (newest entry first; the 2026-10-1
 This page is the branch's current navigation and proof-boundary summary;
 dated reports remain historical evidence.
 
+## Claude worker D MG3, 2026-10-30: Euler's trace formula
+
+New module `Deligne/MonogenicTrace`. General: `trace_eq_ell` (`Tr_{A/B}(z) = ℓ(f′(r) z)` for
+`B[X]/(f)`, `f` monic, any commutative ring), `derivative_eq_sum`, `repr_eq_ell_mul_eps`;
+`MonoData.theta_trace` (`Θ(∂F₁ · z) = x^{-mn} Tr(z)`). Not formalized: `ρ₀(∂F₀) = x^{mn}∂F₁`.
+Receipt `verification/universal_weierstrass/RECEIPT_2026-10-30_MG3_euler_trace.txt`
+(4 reports, standard axioms).
+
 ## Claude worker D MG2, 2026-10-30: Weierstrass family as a monogenic `P1Cover`; unconditional 9.9(iii)
 
 New module `Deligne/MonogenicWeierstrass`. `wData W` is D4c-3's `y`-line projection as a

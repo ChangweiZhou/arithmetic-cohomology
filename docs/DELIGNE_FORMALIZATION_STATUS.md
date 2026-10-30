@@ -16,6 +16,23 @@ is inferred from a smooth-family theorem.
 
 
 
+### Worker D MG3: Euler's trace formula; `Θ` is the trace-dual generator (2026-10-30)
+
+Module `Deligne/MonogenicTrace`. Receipt
+`verification/universal_weierstrass/RECEIPT_2026-10-30_MG3_euler_trace.txt`; audit
+`Verification/DeligneMG3Audit.lean` (4 reports, `[propext, Classical.choice, Quot.sound]`).
+
+| Declaration | Statement | Status |
+|---|---|---|
+| `Mgc.repr_eq_ell_mul_eps` | `coordⱼ(z) = ℓ(z εⱼ)` (Euler's dual basis computes coordinates) | **general**, proved |
+| `Mgc.derivative_eq_sum` | `f′ = Σᵢ Xⁱ · divX^[i+1] f` | **general**, proved |
+| **`Mgc.trace_eq_ell`** | `Algebra.trace B (B[X]/(f)) z = ℓ(f′(r) z)`, `f` monic, any commutative ring `B` | **general**, proved |
+| `MonoData.theta_trace` | `Θ(∂F₁(r₁) z) = x^{-mn} · invert (Tr_{A₀₁/R[y^±]} z)` | **general**, proved |
+
+So `theta` is `x^{-mn} Tr(·/∂F₁)`. Not formalized: `ρ₀(∂F₀(r₀)) = x^{mn} ∂F₁(r₁)`, the
+literal form `Θ = Tr(·/∂F₀)`; it needs the polynomial identity `F₀(x, xᵐY) = x^{m(n+1)} F₁(Y)`,
+which `MonoData` does not record (only its evaluation `hrel`).
+
 ### Worker D MG2: the Weierstrass family as a monogenic `P1Cover`; unconditional 9.9(iii) (2026-10-30)
 
 Module `Deligne/MonogenicWeierstrass` (namespace `ArithCoh.Deligne.Mgc`). Receipt
@@ -102,7 +119,7 @@ Modules `Deligne/MonogenicAlg`, `Deligne/MonogenicCover`, `Deligne/MonogenicOmeg
 | `Mgc.pb_repr_map` | a ring map that is `φ` on the base and sends `r ↦ s r'` multiplies coordinate `i` by `sⁱ` | **general**, proved |
 | `Mgc.MonoData R` | `F₀ ∈ R[x][r₀]`, `F₁ ∈ R[y][r₁]` monic of degree `n+1`, gluing `r₁ = x^{-m} r₀` (`hrel : F₀(x, xᵐ r₁) = 0` in `R[y^±][r₁]/(F₁)`) | definition |
 | `MonoData.cover D : P1Cover R` | charts `R[x][r₀]/(F₀)`, `R[y][r₁]/(F₁)`, overlap `R[y^±][r₁]/(F₁)`; power-basis coordinates; **transition matrix `gM = diag(x^{-mi})`** derived from `r₁ = x^{-m} r₀` (`hr1`), not supplied | **general** (any comm. ring `R`), proved |
-| `MonoData.theta` | `Θ(z) = x^{-mn} ℓ(z)` on the overlap, `= Tr(·/∂F₀)` by Euler (`∂F₁ = x^{-mn} ∂F₀`; the trace identity itself is not formalized, see below) | definition |
+| `MonoData.theta` | `Θ(z) = x^{-mn} ℓ(z)` on the overlap, `= Tr(·/∂F₀)` by Euler (`∂F₁ = x^{-mn} ∂F₀`; trace identity in MG3) | definition |
 | `MonoData.theta_frame`, `theta_chart0`, `theta_chart1` | dual coordinates of `Θ` are `tw(mn−mi) ∘ δ` (perfect); chart 0: `Θ(ρ₀(a) bᵢ) = δ₀(a)ᵢ`; chart 1: `Θ(x^{mn−2} ρ₁(c) bᵢ) = (rB (dualM g′) δ₁(c))ᵢ` | **general**, proved |
 | `MonoData.omega w hw` | `RR.P1C.OmegaData D.cover` with `Θ = theta`, `c₀ = δ₀⁻¹`, `c₁ = δ₁⁻¹` and `ω = L_w`, **`w = x^{mn−2}`** (forced by the chart-1 lattice) | **general**, proved |
 | `MonoData.rr12Mono w hw t r μ`, `thetaMono w hw hs μ` | Theorem 9.9(iii) and the theta form on every monogenic cover; only Mumford `μ` remains | **general** (connected nontrivial base) |
@@ -118,9 +135,8 @@ D4c-3's `cubPhiE`/`cubPhi_eps` (`d = 3`) is the template; MG1 is the all-degree 
 does not import it. Codex's `ofFieldWithBases` is mirrored (explicit power bases over any `R`),
 not reused. The FRR trace-dual files were surveyed; they are field-level and were not ported.
 
-Not done: the identity `Tr_{A/B}(z) = ℓ(f′(r) z)` itself (Euler's trace formula) is not
-formalized; `Θ = Tr(·/∂F₀)` is the documented meaning of `theta`, while the lattice conditions
-that `OmegaData` requires are proved.
+Euler's trace formula `Tr_{A/B}(z) = ℓ(f′(r) z)` is proved in MG3 (`trace_eq_ell`,
+`MonoData.theta_trace`).
 ### Worker C MT6b: base change of a `P1Cover` (2026-10-30)
 
 Module `Deligne/P1CoverBaseChange.lean`. Receipt
@@ -965,6 +981,7 @@ Worker D (MG1, `Deligne/MonogenicOmega.lean`, namespace `ArithCoh.Deligne.Mgc.Mo
 - `D.rr12Mono w hw t r μ : ⨂^12 λE ⊗ ⨂^12 ic2 ≃ ⨂^r (C.pr w w) ⊗ ⨂^6 (C.pr t (t*w⁻¹))`,
   `C = D.cover`; Mumford `μ` is the only hypothesis.
 - `D.thetaMono w hw hs μ : ⨂^4 ((λS⊗λS)⊗λ𝒪) ≃ R`.
+- `D.theta_trace z` (MG3): `Θ(∂F₁ · z) = x^{-mn} Tr(z)`; `Mgc.trace_eq_ell` (Euler).
 
 Worker A (RR7, `Deligne/RRSelf.lean`), instance `ℙ¹_R`:
 - `rr12P1Line R t r : ⨂^12 λE ⊗ ⨂^12 ic2 ≃ ⨂^r ⟨ω,ω⟩ ⊗ ⨂^6 ⟨L_t, L_t ω⁻¹⟩`, no hypotheses.
