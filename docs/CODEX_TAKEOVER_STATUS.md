@@ -32,9 +32,16 @@ and the canonical pullback-unit H0 map. Receipt:
 One fresh owner;329 exact owners/all artifacts/3configs;9ordinary
 standard-only reports/all types and actual-map/Prop/every-vector guards.
 
-Next: transport actual native determinant-data degree/reference coordinates
-into this common exterior receiver and consume it in intrinsic pairing/cube
-(7.4.1)→Ic²(9.7)→factorization9.8→9.9.
+Actual native determinant-data degree/reference attachment now passes too:
+`ArithmeticCartierNativePairingTensor` consumes the original negative-Cartier
+pairing and constructs the original native determinant-data tensor arrow,
+with its WHOLE square to the SAME canonical supported exterior norm.
+Receipt `verification/codex-deligne-native-pairing-tensor-20261029` binds
+679exact owners/all artifacts/3configs,1fresh,6ordinary standard-only reports
+and all exported types/actual-map/every-vector guards.
+
+Next: actual negative-Cartier pairing tensor map and balanced genuine twist
+cube/coherence (7.4.1)→Ic²(9.7)→factorization9.8→9.9.
 Independent Mumford12, actual derived RΓ determinant identification,
 normalized Serre comparison and SAME-map metrics remain open. Existing
 higher vanishing/full Čech comparison donors remain checked. Preserve

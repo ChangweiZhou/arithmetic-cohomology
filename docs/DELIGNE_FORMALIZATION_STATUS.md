@@ -1707,3 +1707,34 @@ This closes the native exterior/unit norm prerequisite, not intrinsic cube
 or final RR. Independent Mumford12, derived RΓ determinant identification,
 normalized Serre and SAME-map metrics remain OPEN. Full Deligne paper ACTIVE;
 all numbered obligations and original proper/smooth/base hypotheses retained.
+
+
+## Original native determinant-data pairing/tensor attachment — checked 2026-10-29
+
+`ArithmeticCartierNativePairingTensor` proves the actual
+`curveAcyclicQuotientData.rank` equals the produced generic Cartier-algebra
+rank, then transports literal supported HR0 exterior degrees. Its
+`arithmeticPairingNegativeCommonExteriorNorm` consumes the ORIGINAL
+negative-Cartier arithmetic pairing, with its original nonacyclic insertion
+and finite-projective complex TERMS; no generic H0/H1 replacement is made.
+
+`arithmeticSupportedNativeDetToCommonExterior` uses the SAME explicit native
+wedge/reference isomorphism and produced degree transport.
+`arithmeticCartierNativeDeterminantTensorEquiv` therefore acts on the actual
+original native determinant-data lattices, using the published canonical
+supported-unit exterior norm. The WHOLE every-native-vector receiver square
+is proved. No rank, reference-basis equality, tensor comparison, correcting
+scalar or final RR premise is supplied.
+
+Receipt `verification/codex-deligne-native-pairing-tensor-20261029` binds679
+source owners/all artifacts/3configs (1fresh,678exact retained),6ordinary
+standard-only reports/all types and proposition/every-vector/native-data/
+SAME-map/exact-conjugation guards. Joint old pairing and new norm owners
+match without source conflicts, donor edits or overlays. Default new limits.
+
+Next exact §7.4 consumer: actual negative-Cartier pairing tensor map and
+balanced genuine twist cube, with intrinsic coherence and frame/cover/base
+change descent. Then Ic²9.7→factor9.8→original Theorem9.9. Independent
+Mumford12, genuine derived RΓ determinant identification, normalized Serre
+and SAME-map metrics remain OPEN. Full Deligne paper ACTIVE; original
+proper/smooth/base hypotheses retained.
