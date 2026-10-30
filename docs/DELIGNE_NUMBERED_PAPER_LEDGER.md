@@ -12,6 +12,29 @@ catalog and receipt links remain in `DELIGNE_FORMALIZATION_STATUS.md`.
 Prior receipts certify only their exact sources and hypotheses; none is a
 whole-paper or whole-branch completion receipt.
 
+
+### Checked original model squares (2026-10-30)
+
+`ArithmeticNegativeInsertionModelCoherence` recomputes the ORIGINAL
+nonacyclic insertion on genuine finite-projective models and proves its
+whole source/target model square. The SAME normalized balanced sheaf arrow
+and original insertion commute with ALL THREE model choices independently.
+The negative insertion cross-effect commutes with ALL FOUR determinant-model
+choices, with both inverse-dual factors; its canonical default is the SAME
+published arithmetic map. Receipt:
+`verification/codex-deligne-negative-insertion-model-coherence-20261030/receipt.json`.
+The public closed actual Prop specifications have ONLY original curve/divisor/
+line and genuine-model inputs; independent guards fully unfold their exact
+map equalities. Full integral H1/torsion remain in the complex TERMS.
+
+This closes actual model-square inputs, NOT the whole normalized cube.
+Next: consume them in the recomputed actual cube head, then its graded,
+iterated-divisor, cover/base-change and arbitrary-line descent. Intrinsic
+Ic²/9.8/9.9, the derived RΓ determinant attachment, independent canonical
+Mumford12, normalized Serre and SAME-map metrics remain OPEN. Full Deligne
+paper formalization remains ACTIVE, with each original smooth/proper/base
+hypothesis retained; no bad-reduction extension is inferred.
+
 ## Numbered-paper ledger
 
 | Paper | Current accepted ingredients | Remaining exact paper/consumer work | Lane |
