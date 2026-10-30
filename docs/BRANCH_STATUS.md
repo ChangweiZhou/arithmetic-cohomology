@@ -37,6 +37,20 @@ leaves only (7.5.1) for `θ = 𝒪(−1)` as a hypothesis. **Instance only.** Ag
 Mumford's canonical isomorphism (up to sign) is not proved.
 Receipt `verification/universal_weierstrass/RECEIPT_2026-10-30_MT2_p1_mumford.txt` (11 reports,
 standard axioms).
+## Claude worker B VB2, 2026-10-30: `λ(E) ≅ λ(E') ⊗ λ(E'')`, independent of all models
+
+New modules: `Deligne/VecBundleAdd`, `VecBundleSum`, `VecBundleAddIndep` (status doc, "§9 inputs").
+- `RRBunModel.SES E' E E''`: a chartwise short exact sequence of bundles; `SES.cech`.
+- `SES.Model m' m''`, a model of the sequence; `SES.exists_model` (horseshoe);
+  `SES.Model.add` (`detSESK⁻¹`); `SES.lamAdd : E.lam ≃ₗ[R] E'.lam ⊗[R] E''.lam`.
+- `SES.Model.add_indep`: the comparisons of all three `λ`'s intertwine any two models of the
+  sequence, over any models of `E'`, `E''`. `SES.lamAdd_eq`: any model computes `lamAdd`.
+  Proof: strict maps into a sum model (`Model.sum`, `SES.Model.sum`) and `detQ_detSESK`.
+**General.** Receipt `verification/universal_weierstrass/RECEIPT_2026-10-30_VB2_lambda_additivity.txt`
+(18 reports, standard axioms).
+
+Open: base change of `lamAdd`; filtrations with associativity; `π_*` on `P1Cover`.
+
 ## Claude worker B VB1, 2026-10-30: rank-`r` bundles, model independence, Koszul-corrected `detSES` naturality
 
 New modules: `Deligne/VecBundle`, `VecBundleChart`, `VecBundleHorseshoe`, `VecBundleSESAux`,

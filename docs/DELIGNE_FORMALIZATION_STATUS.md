@@ -85,7 +85,33 @@ VB1 (receipt `RECEIPT_2026-10-30_VB1_vecbundle_detSES_naturality.txt`, audit
   D4a's uncorrected `detSES` is not natural for `detQ` (counterexample `P' = (R → R)`, `Q' = 0`,
   `P'' = Q'' = (R → R)`). `detQ_sign_parity` is the parity identity (uses only `χ(f'')`).
 
-Open in §9 inputs: the bundle-level additivity `λ(E) ≅ λ(E') ⊗ λ(E'')` (packaging
+VB2 (receipt `RECEIPT_2026-10-30_VB2_lambda_additivity.txt`, audit
+`Verification/DeligneVB2Audit.lean`). All **general**. Namespace `ArithCoh.Deligne.RR.RRBunModel`.
+
+- `VecBundleAdd`:
+  - `SES E' E E''` (fields `i0 p0 i1 p1 i01 p01`, `ShortExact` on each chart and the overlap,
+    compatibility with `r0`, `r1`); `SES.cech : CxSES (cech2 E'.r0 E'.r1) (cech2 E.r0 E.r1) (cech2 E''.r0 E''.r1)`.
+  - `SES.Model SE m' m''`: model `P` of `C(E)` with `hP0 : HasRank P0 (m'.p0 + m''.p0)`,
+    `hP1`, `S : CxSES m'.dP dP m''.dP`, compatibilities `cu0 cu0' cu1 cu1'`; `toModel : E.Model`.
+  - `SES.Model.add σ : σ.toModel.lam ≃ₗ[R] m'.lam ⊗[R] m''.lam := (detSESK σ.S …).symm`.
+  - `SES.exists_model SE m' m'' : Nonempty (SE.Model m' m'')`.
+  - **`SES.lamAdd SE : E.lam ≃ₗ[R] E'.lam ⊗[R] E''.lam`** (Deligne (11.1.3); Koszul sign
+    `(-1)^{p'₀ (p''₀ + p''₁)}` built in through `detSESK`).
+  - `Model.Hom m n` (strict map: chain map with `u_n ∘ g = u_m`), `Model.Hom.cmp_eq`
+    (`cmp = detQ g`), `SES.Model.Hom σ τ`, `SES.Model.add_natural (G : σ.Hom τ) φ :
+    TensorProduct.map (E'.cmp m' n') (E''.cmp m'' n'') (σ.add φ) = τ.add (E.cmp σ.toModel τ.toModel φ)`.
+- `VecBundleSum`: `kerM`, `ker_isQIso`; `Model.sum m n`, `Model.sumSES`, `Model.inlHom`,
+  `Model.inrHom`.
+- `VecBundleAddIndep`: `SES.Model.sum σ τ : SE.Model (m'.sum n') (m''.sum n'')`,
+  `SES.Model.sum_ses`, `inlHom`, `inrHom`;
+  **`SES.Model.add_indep σ τ φ : TensorProduct.map (E'.cmp m' n') (E''.cmp m'' n'') (σ.add φ) =
+  τ.add (E.cmp σ.toModel τ.toModel φ)`** for arbitrary models;
+  `SES.lamAdd_eq SE σ φ : SE.lamAdd φ = σ.add (E.cmp E.self σ.toModel φ)`.
+
+Open in §9 inputs: base change of `lamAdd`; iterated filtrations with associativity;
+`π_*` of a rank-`r` bundle on `P1Cover`. (Superseded line below kept for VB1 history.)
+
+Open after VB1: the bundle-level additivity `λ(E) ≅ λ(E') ⊗ λ(E'')` (packaging
 `exists_horseshoe` + `detSESK`), its model independence along arbitrary pairs of models
 (zigzag through sum models), its base change, iterated filtrations with associativity, and
 `π_*` of a rank-`r` bundle on `P1Cover`.
