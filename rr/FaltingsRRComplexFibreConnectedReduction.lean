@@ -147,6 +147,8 @@ theorem complexUnitLineEval_mdifferentiableAt (W : (complexFibre C σ).Opens)
   have hqW : q.val default ∈ W := hq.2
   change complexUnitLineEval C σ W s q = c (φ q)
   rw [complexUnitLineEval_of_mem C σ W s q hqW]
+  change _ = complexFibreOpenAlgebraicLineCoefficient C σ hSmooth
+    (SheafOfModules.unit C.X.ringCatSheaf) W s i (φ q)
   rw [complexFibreOpenAlgebraicLineCoefficient_apply C σ hSmooth
     (SheafOfModules.unit C.X.ringCatSheaf) W s i (φ q) hqt]
   exact complexOpenLineSectionAt_congr_point C σ s (φ.left_inv hq).symm _ _ _ _
