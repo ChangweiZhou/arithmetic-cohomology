@@ -6,7 +6,45 @@ branch, including `Degeneration/` (D1b, D2, D4, D5, D6 and the spin part of D3).
 Mumford collaborators keep their branches.
 
 This file is a scoping report produced from the paper (read in full) and spot checks of the Lean
-source. **Read `ROADMAP_REVIEW.md` first.** An independent critic review (2026-10-30) confirmed 21 of 23 factual
+source. ## Joint decisions (2026-10-30)
+
+Agreed with the Deligne–Mumford session (`codex/mumford-branch`) and the Faltings/FRR session
+(`claude/gifted-allen-66nogn`), at the user's direction. They supersede the parts of the plan below
+that conflict with them.
+
+1. **Thm 3.13 is proved for the analytic invariant J** of Thm 1.2:
+
+       J(X) = 4[log det Δ_S + ½ c_Δ(X) − log‖θ‖²(0,Ω)],
+
+   on `FiniteHolAtlas`/`LineAtlas` surfaces, i.e. plumbing fibres.
+
+   - "Deligne's a(X_σ) = J(X_σ)" is a separate **bridge track** on X_σ (Track C), and it is not on
+     the ★ path. It runs from `MumfordNormData` with actual quantities to
+     `theorem_11_4_constant`.
+   - Φ is **not** ported to abstract surfaces.
+   - The Mumford isomorphism for g ≥ 2 is a permanent named hypothesis on the Mumford branch. Our
+     hypotheses import its published interface once it is pushed, so the two sides do not diverge.
+2. **Cited inputs are stated as named Props about concrete objects.** The first target is an
+   honest conditional Thm 3.13, milestone M0 of `ROADMAP_REVIEW.md` §5. The cited inputs are:
+   - **C1:** Deligne 11.3, constancy of a on M_g for g ≥ 3, together with Thm 1.2 and Riemann
+     existence.
+   - **C2:** genus-2 constancy, a separate flagged hypothesis. The printed argument leaves it open
+     (review B3).
+   - **C1′:** genus-1 vanishing on genus-1 plumbing fibres, unless review M1 is done.
+   - **C3:** Jorgenson–Lundelius O-relative theory (Thm 3.11), in compact-endpoint form.
+   - **C5:** classical facts on the bases: the bilinear relations, Riemann vanishing and the genus.
+
+   Whether the Faltings branch takes on any of C5 is pending its user's decision. Its detailed
+   infrastructure inventory (`Archimedean/ThetaFamily`) is expected.
+3. **Anti-vacuity rule (review B1).** No milestone may be met by inhabiting `OneNodeDegeneration`
+   or `MumfordNormData` with free data. D6 is accepted only through a `GeometricOneNodePair` whose
+   map `toOneNodeDegeneration` has every analytic field `rfl`-equal to a named concrete
+   definition.
+4. **Normalization (review M8).** The factor between the branch's operators and the paper's is
+   exactly 4. `paperJ` carries the explicit `4 •`. The numeric tests J(flat torus) =
+   `jorgensonGenusOneA` and J(P¹) = Def 1.3 come before any D4 work.
+
+**Read `ROADMAP_REVIEW.md` first.** An independent critic review (2026-10-30) confirmed 21 of 23 factual
 claims below. It found three blockers in the plan:
 
 - **B1.** `OneNodeDegeneration` and `MumfordNormData` can be inhabited by constants, so "inhabit them"
