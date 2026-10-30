@@ -3,6 +3,19 @@
 Updated 2026-10-29. Assignment: `CODEX_ASSIGNMENT.md`. Root Lean additions are under
 `RequestProject/Jorgenson/Degeneration/`; separately owned checked cross-branch inputs are integrated unchanged.
 
+## Latest checked completed geometric local comparison
+
+Literal original profile/annulus/radial test factories and original surface/radial Hilbert
+maps are complex-linear, with exact norm and difference transport. The geometric surface
+map descends to the actual radial profile range as a bounded continuous linear map. Its
+extension to the GENUINE completion agrees on every original range vector, preserves the
+exact 2π squared-norm factor on EVERY completed vector, and is injective. Agreement is proved;
+it is not assumed or inferred from merely defining a conditional extension.
+Three fresh owners/19 ordinary standard-only reports/all actual types/default limits PASS.
+This is the completed LOCAL profile subspace. Original global dbar form-energy, paper scaling,
+full Laplacian graph/cutoff domains and remaining full-paper endpoints remain OPEN.
+Receipt: `verification/jorgenson-degeneration-plumbing-spin-local-comparison-20261030/receipt.json`.
+
 ## Latest checked original radial domains and exact differential action
 
 Actual compact plumbing-strip profiles produce genuine smooth COMPACT radial tests; support

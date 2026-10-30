@@ -1,0 +1,46 @@
+import RequestProject.Jorgenson.Degeneration.SpinPlumbingTestMaps
+import RequestProject.Jorgenson.Degeneration.PlumbingSpinComparisonMaps
+import RequestProject.Jorgenson.Degeneration.PlumbingSpinLocalComparison
+import RequestProject.Jorgenson.Degeneration.PlumbingGraftedMetric
+
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.centralProfileLinear
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.annulusModeTestLinear
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.plumbingRadialTestLinear
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinNeckModeTestLinear
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinCentralSurfaceLinear
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinCentralRadialLinear
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinCentralLinear_norm_sq
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinCentralLinear_sub_norm_sq
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinCentralLinear_bound
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinLocalComparison
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinLocalComparison_onProfile
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinLocalComparison_norm_sq
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinCompletedLocalComparison
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinCompletedLocalComparison_onRange
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinCompletedLocalComparison_norm_sq
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinCompletedLocalComparison_injective
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedMetric_exterior_weight
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedMetric_neck_weight
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedCoreLength_exact
+
+#check @ArithCoh.Jorgenson.Degeneration.Spin.centralProfileLinear
+#check @ArithCoh.Jorgenson.Degeneration.Spin.annulusModeTestLinear
+#check @ArithCoh.Jorgenson.Degeneration.Spin.plumbingRadialTestLinear
+#check @ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinNeckModeTestLinear
+#check @ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinCentralSurfaceLinear
+#check @ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinCentralRadialLinear
+#check @ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinCentralLinear_norm_sq
+#check @ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinCentralLinear_sub_norm_sq
+#check @ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinCentralLinear_bound
+#check @ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinLocalComparison
+#check @ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinLocalComparison_onProfile
+#check @ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinLocalComparison_norm_sq
+#check @ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinCompletedLocalComparison
+#check @ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinCompletedLocalComparison_onRange
+#check @ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinCompletedLocalComparison_norm_sq
+#check @ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinCompletedLocalComparison_injective
+#check @ArithCoh.Jorgenson.Degeneration.Plumbing.graftedMetric_exterior_weight
+#check @ArithCoh.Jorgenson.Degeneration.Plumbing.graftedMetric_neck_weight
+#check @ArithCoh.Jorgenson.Degeneration.Plumbing.graftedCoreLength_exact
+#print ArithCoh.Jorgenson.Degeneration.Spin.annulusModeTest
+#print ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinNeckModeNativeCoordinate
