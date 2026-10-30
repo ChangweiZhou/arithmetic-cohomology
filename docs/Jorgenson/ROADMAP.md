@@ -73,6 +73,22 @@ These were agreed with both other sessions after the external audit.
     - Deligne's: algebraic Res without 2πi, and `detSESK` Koszul signs;
     - Faltings': (i/2)∫ω∧η̄ versus 1/2π, deg Ô_K = 0, and ½ log|d_K|.
   - No constant may absorb a mismatch.
+- **Faltings infrastructure inventory (2026-10-30).** Everything below is on X_σ only, and most of
+  it is unbuilt source.
+  - **Exists:**
+    - the period lattice (rank 2g);
+    - a holomorphic Abel map into a compact torus;
+    - the Bergman density (mass 1; positivity not proved);
+    - analytic genus, i.e. dim H¹(O) = dim H⁰(Ω¹);
+    - analytic Serre duality;
+    - the Green function for any area density (built);
+    - connectedness of X_σ (built).
+  - **Exists nowhere on any branch:** a g×g period matrix Ω, a symplectic basis, the bilinear
+    relations, θ(z,Ω), the theta divisor, Riemann vanishing, Riemann existence/GAGA, and Faltings'
+    λ-metric and δ.
+  - **Consequence for C5:** our closest source of Ω is Codex's D1b sewing on plumbing fibres. The
+    agreed direction is to state abstract results on `FiniteHolAtlas` and have the Faltings session
+    instantiate them on X_σ via `FiniteHolAtlas.ofComplexFibre`, rather than porting its files.
 - `codex/faltings-branch` is frozen. The Faltings/FRR session is the single Faltings owner.
 
 **Read `ROADMAP_REVIEW.md` first.** An independent critic review (2026-10-30) confirmed 21 of 23 factual
