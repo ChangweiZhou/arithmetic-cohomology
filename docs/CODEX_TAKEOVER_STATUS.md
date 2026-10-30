@@ -24,8 +24,17 @@ Four fresh default-limit owners;326 exact owners/all artifacts/3configs;
 32 standard-only ordinary reports, all public types,5inferred-Prop guards,
 and independent every-vector/native-domain/actual-map/unfolded-type checks.
 
-Next: attach this SAME norm map to native exterior/unit tensor lines and
-consume it in intrinsic pairing/cube(7.4.1)→Ic²(9.7)→factorization9.8→9.9.
+The actual native exterior/unit tensor receiver is now checked too:
+`arithmeticCartierNormSupportedExteriorEquiv`, its whole integral square and
+SAME-generic-norm triangle use literal original supported HR0 exterior lines
+and the canonical pullback-unit H0 map. Receipt:
+`verification/codex-deligne-arithmetic-cartier-native-exterior-20261029/receipt.json`.
+One fresh owner;329 exact owners/all artifacts/3configs;9ordinary
+standard-only reports/all types and actual-map/Prop/every-vector guards.
+
+Next: transport actual native determinant-data degree/reference coordinates
+into this common exterior receiver and consume it in intrinsic pairing/cube
+(7.4.1)→Ic²(9.7)→factorization9.8→9.9.
 Independent Mumford12, actual derived RΓ determinant identification,
 normalized Serre comparison and SAME-map metrics remain open. Existing
 higher vanishing/full Čech comparison donors remain checked. Preserve

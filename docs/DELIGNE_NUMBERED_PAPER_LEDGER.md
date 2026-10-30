@@ -715,3 +715,36 @@ The finite-support global norm gate is closed; full geometric pairing/cube,
 independent Mumford12, actual derived RΓ determinant identification,
 normalized Serre and SAME-map metrics remain OPEN. Full Deligne paper ACTIVE;
 all numbered obligations and original proper/smooth/base hypotheses retained.
+
+
+## Actual native exterior/unit norm receiver — checked 2026-10-29
+
+`ArithmeticCartierNormDescent` now constructs
+`arithmeticCartierNormNativeExteriorEquiv` on the literal original
+finite-support HR0 exterior lines. Its degree is the PRODUCED generic
+Cartier-algebra rank; finite/projective hypotheses are discharged from the
+original finite-flat divisor. Explicit universal-wedge/native-ideal maps
+and ideal multiplication attach the SAME published integral norm.
+
+`arithmeticCartierNormSupportedExteriorEquiv` uses literal
+HR0(pullback Eι unitC), via the canonical supported-unit H0→Γ(E,O) map.
+Native and supported-unit squares, and WHOLE every-vector triangles to the
+SAME canonical geometric generic norm, are proved. The data-first generic
+precomposition retains the original module dictionaries; no action or
+comparison premise is supplied. Distinct supported-unit/unitE carriers and
+native reference bases are still related by maps, not identified.
+
+Receipt `verification/codex-deligne-arithmetic-cartier-native-exterior-20261029`
+binds329 source owners/all artifacts/3configs (1fresh,328retained),9ordinary
+standard-only reports/all exported types,4Prop guards,two10parameter/
+every-vector/actual-HR0/SAME-generic-norm guards and exact canonical
+precomposition producer/body guards. New proofs use default limits.
+
+Immediate exact paper consumer: transport the actual supported determinant
+DATA degree/reference coordinates to this common exterior degree and feed
+the original pairing/cube7.4.1 middle arrow. Then actual intrinsic cube
+coherence→Ic²9.7.4–9.7.9→factor9.8.1→original Theorem9.9.
+This closes the native exterior/unit norm prerequisite, not intrinsic cube
+or final RR. Independent Mumford12, derived RΓ determinant identification,
+normalized Serre and SAME-map metrics remain OPEN. Full Deligne paper ACTIVE;
+all numbered obligations and original proper/smooth/base hypotheses retained.

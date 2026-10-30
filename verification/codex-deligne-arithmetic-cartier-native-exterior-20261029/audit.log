@@ -1,0 +1,216 @@
+'ArithCoh.Deligne.arithmeticCartierNormNativeExteriorEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+ArithCoh.Deligne.arithmeticCartierNormNativeExteriorEquiv {K : Type} [Field K] [NumberField K]
+  (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K) (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f)
+  (L M : C.X.Modules) (hL : ArithCoh.RelativeCanonical.LocallyRankOne L)
+  (hM : ArithCoh.RelativeCanonical.LocallyRankOne M) :
+  TensorProduct (NumberField.RingOfIntegers K)
+      ↥(⋀[NumberField.RingOfIntegers K]^(Module.finrank K (ArithCoh.Deligne.arithmeticCartierGenericAlgebra C E))
+          (ArithCoh.Curves.HR (ArithCoh.Curves.baseHom (CategoryTheory.CategoryStruct.comp E.ι C.f))
+            ((AlgebraicGeometry.Scheme.Modules.pullback E.ι).obj (ArithCoh.RelativeCanonical.sheafTensor L M)) 0))
+      ↥(⋀[NumberField.RingOfIntegers K]^(Module.finrank K (ArithCoh.Deligne.arithmeticCartierGenericAlgebra C E))
+          ↑(E.D.presheaf.obj (Opposite.op ⊤))) ≃ₗ[NumberField.RingOfIntegers K]
+    TensorProduct (NumberField.RingOfIntegers K)
+      ↥(⋀[NumberField.RingOfIntegers K]^(Module.finrank K (ArithCoh.Deligne.arithmeticCartierGenericAlgebra C E))
+          (ArithCoh.Curves.HR (ArithCoh.Curves.baseHom (CategoryTheory.CategoryStruct.comp E.ι C.f))
+            ((AlgebraicGeometry.Scheme.Modules.pullback E.ι).obj L) 0))
+      ↥(⋀[NumberField.RingOfIntegers K]^(Module.finrank K (ArithCoh.Deligne.arithmeticCartierGenericAlgebra C E))
+          (ArithCoh.Curves.HR (ArithCoh.Curves.baseHom (CategoryTheory.CategoryStruct.comp E.ι C.f))
+            ((AlgebraicGeometry.Scheme.Modules.pullback E.ι).obj M) 0))
+'ArithCoh.Deligne.arithmeticCartierNormNativeExteriorSource' depends on axioms: [propext, Classical.choice, Quot.sound]
+ArithCoh.Deligne.arithmeticCartierNormNativeExteriorSource {K : Type} [Field K] [NumberField K]
+  (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K) (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f)
+  (L M : C.X.Modules) (hL : ArithCoh.RelativeCanonical.LocallyRankOne L)
+  (hM : ArithCoh.RelativeCanonical.LocallyRankOne M) :
+  TensorProduct (NumberField.RingOfIntegers K)
+      ↥(⋀[NumberField.RingOfIntegers K]^(Module.finrank K (ArithCoh.Deligne.arithmeticCartierGenericAlgebra C E))
+          (ArithCoh.Curves.HR (ArithCoh.Curves.baseHom (CategoryTheory.CategoryStruct.comp E.ι C.f))
+            ((AlgebraicGeometry.Scheme.Modules.pullback E.ι).obj (ArithCoh.RelativeCanonical.sheafTensor L M)) 0))
+      ↥(⋀[NumberField.RingOfIntegers K]^(Module.finrank K (ArithCoh.Deligne.arithmeticCartierGenericAlgebra C E))
+          ↑(E.D.presheaf.obj (Opposite.op ⊤))) ≃ₗ[NumberField.RingOfIntegers K]
+    ↥(ArithCoh.Deligne.arithmeticCartierNormTensorNativeLattice C E L M hL hM *
+        ArithCoh.Deligne.arithmeticCartierNormAlgebraNativeLattice C E)
+'ArithCoh.Deligne.arithmeticCartierNormNativeExteriorTarget' depends on axioms: [propext, Classical.choice, Quot.sound]
+ArithCoh.Deligne.arithmeticCartierNormNativeExteriorTarget {K : Type} [Field K] [NumberField K]
+  (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K) (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f)
+  (L M : C.X.Modules) (hL : ArithCoh.RelativeCanonical.LocallyRankOne L)
+  (hM : ArithCoh.RelativeCanonical.LocallyRankOne M) :
+  TensorProduct (NumberField.RingOfIntegers K)
+      ↥(⋀[NumberField.RingOfIntegers K]^(Module.finrank K (ArithCoh.Deligne.arithmeticCartierGenericAlgebra C E))
+          (ArithCoh.Curves.HR (ArithCoh.Curves.baseHom (CategoryTheory.CategoryStruct.comp E.ι C.f))
+            ((AlgebraicGeometry.Scheme.Modules.pullback E.ι).obj L) 0))
+      ↥(⋀[NumberField.RingOfIntegers K]^(Module.finrank K (ArithCoh.Deligne.arithmeticCartierGenericAlgebra C E))
+          (ArithCoh.Curves.HR (ArithCoh.Curves.baseHom (CategoryTheory.CategoryStruct.comp E.ι C.f))
+            ((AlgebraicGeometry.Scheme.Modules.pullback E.ι).obj M) 0)) ≃ₗ[NumberField.RingOfIntegers K]
+    ↥(ArithCoh.Deligne.arithmeticCartierNormLineNativeLattice C E L hL *
+        ArithCoh.Deligne.arithmeticCartierNormLineNativeLattice C E M hM)
+'ArithCoh.Deligne.arithmeticCartierNormNativeExterior_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+ArithCoh.Deligne.arithmeticCartierNormNativeExterior_square {K : Type} [Field K] [NumberField K]
+  (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K) (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f)
+  (L M : C.X.Modules) (hL : ArithCoh.RelativeCanonical.LocallyRankOne L)
+  (hM : ArithCoh.RelativeCanonical.LocallyRankOne M)
+  (x :
+    TensorProduct (NumberField.RingOfIntegers K)
+      ↥(⋀[NumberField.RingOfIntegers K]^(Module.finrank K (ArithCoh.Deligne.arithmeticCartierGenericAlgebra C E))
+          (ArithCoh.Curves.HR (ArithCoh.Curves.baseHom (CategoryTheory.CategoryStruct.comp E.ι C.f))
+            ((AlgebraicGeometry.Scheme.Modules.pullback E.ι).obj (ArithCoh.RelativeCanonical.sheafTensor L M)) 0))
+      ↥(⋀[NumberField.RingOfIntegers K]^(Module.finrank K (ArithCoh.Deligne.arithmeticCartierGenericAlgebra C E))
+          ↑(E.D.presheaf.obj (Opposite.op ⊤)))) :
+  (ArithCoh.Deligne.arithmeticCartierNormNativeExteriorTarget C E L M hL hM)
+      ((ArithCoh.Deligne.arithmeticCartierNormNativeExteriorEquiv C E L M hL hM) x) =
+    (ArithCoh.Deligne.arithmeticCartierNormNativeEquiv C E L M hL hM)
+      ((ArithCoh.Deligne.arithmeticCartierNormNativeExteriorSource C E L M hL hM) x)
+'ArithCoh.Deligne.arithmeticCartierNormSupportedExteriorSource' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ArithCoh.Deligne.arithmeticCartierNormSupportedExteriorSource {K : Type} [Field K] [NumberField K]
+  (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K) (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f)
+  (L M : C.X.Modules) :
+  TensorProduct (NumberField.RingOfIntegers K)
+      ↥(⋀[NumberField.RingOfIntegers K]^(Module.finrank K (ArithCoh.Deligne.arithmeticCartierGenericAlgebra C E))
+          (ArithCoh.Curves.HR (ArithCoh.Curves.baseHom (CategoryTheory.CategoryStruct.comp E.ι C.f))
+            ((AlgebraicGeometry.Scheme.Modules.pullback E.ι).obj (ArithCoh.RelativeCanonical.sheafTensor L M)) 0))
+      ↥(⋀[NumberField.RingOfIntegers K]^(Module.finrank K (ArithCoh.Deligne.arithmeticCartierGenericAlgebra C E))
+          (ArithCoh.Curves.HR (ArithCoh.Curves.baseHom (CategoryTheory.CategoryStruct.comp E.ι C.f))
+            ((AlgebraicGeometry.Scheme.Modules.pullback E.ι).obj (SheafOfModules.unit C.X.ringCatSheaf))
+            0)) ≃ₗ[NumberField.RingOfIntegers K]
+    TensorProduct (NumberField.RingOfIntegers K)
+      ↥(⋀[NumberField.RingOfIntegers K]^(Module.finrank K (ArithCoh.Deligne.arithmeticCartierGenericAlgebra C E))
+          (ArithCoh.Curves.HR (ArithCoh.Curves.baseHom (CategoryTheory.CategoryStruct.comp E.ι C.f))
+            ((AlgebraicGeometry.Scheme.Modules.pullback E.ι).obj (ArithCoh.RelativeCanonical.sheafTensor L M)) 0))
+      ↥(⋀[NumberField.RingOfIntegers K]^(Module.finrank K (ArithCoh.Deligne.arithmeticCartierGenericAlgebra C E))
+          ↑(E.D.presheaf.obj (Opposite.op ⊤)))
+'ArithCoh.Deligne.arithmeticCartierNormSupportedExteriorEquiv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ArithCoh.Deligne.arithmeticCartierNormSupportedExteriorEquiv {K : Type} [Field K] [NumberField K]
+  (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K) (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f)
+  (L M : C.X.Modules) (hL : ArithCoh.RelativeCanonical.LocallyRankOne L)
+  (hM : ArithCoh.RelativeCanonical.LocallyRankOne M) :
+  TensorProduct (NumberField.RingOfIntegers K)
+      ↥(⋀[NumberField.RingOfIntegers K]^(Module.finrank K (ArithCoh.Deligne.arithmeticCartierGenericAlgebra C E))
+          (ArithCoh.Curves.HR (ArithCoh.Curves.baseHom (CategoryTheory.CategoryStruct.comp E.ι C.f))
+            ((AlgebraicGeometry.Scheme.Modules.pullback E.ι).obj (ArithCoh.RelativeCanonical.sheafTensor L M)) 0))
+      ↥(⋀[NumberField.RingOfIntegers K]^(Module.finrank K (ArithCoh.Deligne.arithmeticCartierGenericAlgebra C E))
+          (ArithCoh.Curves.HR (ArithCoh.Curves.baseHom (CategoryTheory.CategoryStruct.comp E.ι C.f))
+            ((AlgebraicGeometry.Scheme.Modules.pullback E.ι).obj (SheafOfModules.unit C.X.ringCatSheaf))
+            0)) ≃ₗ[NumberField.RingOfIntegers K]
+    TensorProduct (NumberField.RingOfIntegers K)
+      ↥(⋀[NumberField.RingOfIntegers K]^(Module.finrank K (ArithCoh.Deligne.arithmeticCartierGenericAlgebra C E))
+          (ArithCoh.Curves.HR (ArithCoh.Curves.baseHom (CategoryTheory.CategoryStruct.comp E.ι C.f))
+            ((AlgebraicGeometry.Scheme.Modules.pullback E.ι).obj L) 0))
+      ↥(⋀[NumberField.RingOfIntegers K]^(Module.finrank K (ArithCoh.Deligne.arithmeticCartierGenericAlgebra C E))
+          (ArithCoh.Curves.HR (ArithCoh.Curves.baseHom (CategoryTheory.CategoryStruct.comp E.ι C.f))
+            ((AlgebraicGeometry.Scheme.Modules.pullback E.ι).obj M) 0))
+'ArithCoh.Deligne.arithmeticCartierNormNativeExterior_generic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ArithCoh.Deligne.arithmeticCartierNormNativeExterior_generic {K : Type} [Field K] [NumberField K]
+  (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K) (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f)
+  (L M : C.X.Modules) (hL : ArithCoh.RelativeCanonical.LocallyRankOne L)
+  (hM : ArithCoh.RelativeCanonical.LocallyRankOne M)
+  (x :
+    TensorProduct (NumberField.RingOfIntegers K)
+      ↥(⋀[NumberField.RingOfIntegers K]^(Module.finrank K (ArithCoh.Deligne.arithmeticCartierGenericAlgebra C E))
+          (ArithCoh.Curves.HR (ArithCoh.Curves.baseHom (CategoryTheory.CategoryStruct.comp E.ι C.f))
+            ((AlgebraicGeometry.Scheme.Modules.pullback E.ι).obj (ArithCoh.RelativeCanonical.sheafTensor L M)) 0))
+      ↥(⋀[NumberField.RingOfIntegers K]^(Module.finrank K (ArithCoh.Deligne.arithmeticCartierGenericAlgebra C E))
+          ↑(E.D.presheaf.obj (Opposite.op ⊤)))) :
+  ↑((ArithCoh.Deligne.arithmeticCartierNormNativeExteriorTarget C E L M hL hM)
+        ((ArithCoh.Deligne.arithmeticCartierNormNativeExteriorEquiv C E L M hL hM) x)) =
+    (ArithCoh.Mumford.FiniteNormSquare.tensorDetCoordinate (ArithCoh.Deligne.normLineFieldBasis✝ C E L hL)
+        (ArithCoh.Deligne.normLineFieldBasis✝¹ C E M hM))
+      ((ArithCoh.Deligne.arithmeticCartierGenericNormSquare C E L M hL hM)
+        ((ArithCoh.Mumford.FiniteNormSquare.tensorDetCoordinate (ArithCoh.Deligne.normTensorFieldBasis✝ C E L M hL hM)
+              (ArithCoh.Deligne.arithmeticCartierGenericBasis C E)).symm
+          ↑((ArithCoh.Deligne.arithmeticCartierNormNativeExteriorSource C E L M hL hM) x)))
+'ArithCoh.Deligne.arithmeticCartierNormSupportedExterior_square' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ArithCoh.Deligne.arithmeticCartierNormSupportedExterior_square {K : Type} [Field K] [NumberField K]
+  (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K) (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f)
+  (L M : C.X.Modules) (hL : ArithCoh.RelativeCanonical.LocallyRankOne L)
+  (hM : ArithCoh.RelativeCanonical.LocallyRankOne M)
+  (x :
+    TensorProduct (NumberField.RingOfIntegers K)
+      ↥(⋀[NumberField.RingOfIntegers K]^(Module.finrank K (ArithCoh.Deligne.arithmeticCartierGenericAlgebra C E))
+          (ArithCoh.Curves.HR (ArithCoh.Curves.baseHom (CategoryTheory.CategoryStruct.comp E.ι C.f))
+            ((AlgebraicGeometry.Scheme.Modules.pullback E.ι).obj (ArithCoh.RelativeCanonical.sheafTensor L M)) 0))
+      ↥(⋀[NumberField.RingOfIntegers K]^(Module.finrank K (ArithCoh.Deligne.arithmeticCartierGenericAlgebra C E))
+          (ArithCoh.Curves.HR (ArithCoh.Curves.baseHom (CategoryTheory.CategoryStruct.comp E.ι C.f))
+            ((AlgebraicGeometry.Scheme.Modules.pullback E.ι).obj (SheafOfModules.unit C.X.ringCatSheaf)) 0))) :
+  (ArithCoh.Deligne.NativeExteriorNormData.targetEquiv✝
+        (ArithCoh.Deligne.arithmeticCartierNormSupportedExteriorData✝ C E L M hL hM))
+      ((ArithCoh.Deligne.NativeExteriorNormData.equiv✝
+          (ArithCoh.Deligne.arithmeticCartierNormSupportedExteriorData✝¹ C E L M hL hM))
+        x) =
+    (ArithCoh.Deligne.arithmeticCartierNormNativeEquiv C E L M hL hM)
+      ((ArithCoh.Deligne.NativeExteriorNormData.sourceEquiv✝
+          (ArithCoh.Deligne.arithmeticCartierNormSupportedExteriorData✝² C E L M hL hM))
+        x)
+'ArithCoh.Deligne.arithmeticCartierNormSupportedExterior_generic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ArithCoh.Deligne.arithmeticCartierNormSupportedExterior_generic {K : Type} [Field K] [NumberField K]
+  (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K) (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f)
+  (L M : C.X.Modules) (hL : ArithCoh.RelativeCanonical.LocallyRankOne L)
+  (hM : ArithCoh.RelativeCanonical.LocallyRankOne M)
+  (x :
+    TensorProduct (NumberField.RingOfIntegers K)
+      ↥(⋀[NumberField.RingOfIntegers K]^(Module.finrank K (ArithCoh.Deligne.arithmeticCartierGenericAlgebra C E))
+          (ArithCoh.Curves.HR (ArithCoh.Curves.baseHom (CategoryTheory.CategoryStruct.comp E.ι C.f))
+            ((AlgebraicGeometry.Scheme.Modules.pullback E.ι).obj (ArithCoh.RelativeCanonical.sheafTensor L M)) 0))
+      ↥(⋀[NumberField.RingOfIntegers K]^(Module.finrank K (ArithCoh.Deligne.arithmeticCartierGenericAlgebra C E))
+          (ArithCoh.Curves.HR (ArithCoh.Curves.baseHom (CategoryTheory.CategoryStruct.comp E.ι C.f))
+            ((AlgebraicGeometry.Scheme.Modules.pullback E.ι).obj (SheafOfModules.unit C.X.ringCatSheaf)) 0))) :
+  ↑((ArithCoh.Deligne.arithmeticCartierNormNativeExteriorTarget C E L M hL hM)
+        ((ArithCoh.Deligne.arithmeticCartierNormNativeExteriorEquiv C E L M hL hM)
+          ((ArithCoh.Deligne.arithmeticCartierNormSupportedExteriorSource C E L M) x))) =
+    (ArithCoh.Mumford.FiniteNormSquare.tensorDetCoordinate (ArithCoh.Deligne.normLineFieldBasis✝ C E L hL)
+        (ArithCoh.Deligne.normLineFieldBasis✝¹ C E M hM))
+      ((ArithCoh.Deligne.arithmeticCartierGenericNormSquare C E L M hL hM)
+        ((ArithCoh.Mumford.FiniteNormSquare.tensorDetCoordinate (ArithCoh.Deligne.normTensorFieldBasis✝ C E L M hL hM)
+              (ArithCoh.Deligne.arithmeticCartierGenericBasis C E)).symm
+          ↑((ArithCoh.Deligne.arithmeticCartierNormNativeExteriorSource C E L M hL hM)
+              ((ArithCoh.Deligne.arithmeticCartierNormSupportedExteriorSource C E L M) x))))
+EXTERIOR WHOLE TRIANGLE CONTRACT:
+∀ {K : Type} [inst : Field K] [inst_1 : NumberField K] (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K)
+  (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f) (L M : C.X.Modules)
+  (hL : ArithCoh.RelativeCanonical.LocallyRankOne L) (hM : ArithCoh.RelativeCanonical.LocallyRankOne M)
+  (x :
+    TensorProduct (NumberField.RingOfIntegers K)
+      ↥(⋀[NumberField.RingOfIntegers K]^(Module.finrank K (ArithCoh.Deligne.arithmeticCartierGenericAlgebra C E))
+          (ArithCoh.Curves.HR (ArithCoh.Curves.baseHom (CategoryTheory.CategoryStruct.comp E.ι C.f))
+            ((AlgebraicGeometry.Scheme.Modules.pullback E.ι).obj (ArithCoh.RelativeCanonical.sheafTensor L M)) 0))
+      ↥(⋀[NumberField.RingOfIntegers K]^(Module.finrank K (ArithCoh.Deligne.arithmeticCartierGenericAlgebra C E))
+          ↑(E.D.presheaf.obj (Opposite.op ⊤)))),
+  ↑((ArithCoh.Deligne.arithmeticCartierNormNativeExteriorTarget C E L M hL hM)
+        ((ArithCoh.Deligne.arithmeticCartierNormNativeExteriorEquiv C E L M hL hM) x)) =
+    (ArithCoh.Mumford.FiniteNormSquare.tensorDetCoordinate (ArithCoh.Deligne.normLineFieldBasis✝ C E L hL)
+        (ArithCoh.Deligne.normLineFieldBasis✝¹ C E M hM))
+      ((ArithCoh.Deligne.arithmeticCartierGenericNormSquare C E L M hL hM)
+        ((ArithCoh.Mumford.FiniteNormSquare.tensorDetCoordinate (ArithCoh.Deligne.normTensorFieldBasis✝ C E L M hL hM)
+              (ArithCoh.Deligne.arithmeticCartierGenericBasis C E)).symm
+          ↑((ArithCoh.Deligne.arithmeticCartierNormNativeExteriorSource C E L M hL hM) x)))
+EXTERIOR WHOLE TRIANGLE CONTRACT:
+∀ {K : Type} [inst : Field K] [inst_1 : NumberField K] (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K)
+  (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f) (L M : C.X.Modules)
+  (hL : ArithCoh.RelativeCanonical.LocallyRankOne L) (hM : ArithCoh.RelativeCanonical.LocallyRankOne M)
+  (x :
+    TensorProduct (NumberField.RingOfIntegers K)
+      ↥(⋀[NumberField.RingOfIntegers K]^(Module.finrank K (ArithCoh.Deligne.arithmeticCartierGenericAlgebra C E))
+          (ArithCoh.Curves.HR (ArithCoh.Curves.baseHom (CategoryTheory.CategoryStruct.comp E.ι C.f))
+            ((AlgebraicGeometry.Scheme.Modules.pullback E.ι).obj (ArithCoh.RelativeCanonical.sheafTensor L M)) 0))
+      ↥(⋀[NumberField.RingOfIntegers K]^(Module.finrank K (ArithCoh.Deligne.arithmeticCartierGenericAlgebra C E))
+          (ArithCoh.Curves.HR (ArithCoh.Curves.baseHom (CategoryTheory.CategoryStruct.comp E.ι C.f))
+            ((AlgebraicGeometry.Scheme.Modules.pullback E.ι).obj (SheafOfModules.unit C.X.ringCatSheaf)) 0))),
+  ↑((ArithCoh.Deligne.arithmeticCartierNormNativeExteriorTarget C E L M hL hM)
+        ((ArithCoh.Deligne.arithmeticCartierNormNativeExteriorEquiv C E L M hL hM)
+          ((ArithCoh.Deligne.arithmeticCartierNormSupportedExteriorSource C E L M) x))) =
+    (ArithCoh.Mumford.FiniteNormSquare.tensorDetCoordinate (ArithCoh.Deligne.normLineFieldBasis✝ C E L hL)
+        (ArithCoh.Deligne.normLineFieldBasis✝¹ C E M hM))
+      ((ArithCoh.Deligne.arithmeticCartierGenericNormSquare C E L M hL hM)
+        ((ArithCoh.Mumford.FiniteNormSquare.tensorDetCoordinate (ArithCoh.Deligne.normTensorFieldBasis✝ C E L M hL hM)
+              (ArithCoh.Deligne.arithmeticCartierGenericBasis C E)).symm
+          ↑((ArithCoh.Deligne.arithmeticCartierNormNativeExteriorSource C E L M hL hM)
+              ((ArithCoh.Deligne.arithmeticCartierNormSupportedExteriorSource C E L M) x))))
+SUPPORTED ACTUAL MAP DATA CONTRACT: _private.RequestProject.Deligne.ArithmeticCartierNormDescent.0.ArithCoh.Deligne.arithmeticCartierNormSupportedExteriorData

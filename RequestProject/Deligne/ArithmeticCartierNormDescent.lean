@@ -1,6 +1,9 @@
 import RequestProject.Deligne.ArithmeticCartierNormBaseChange
 import RequestProject.Mumford.LocalDeterminantCoordinates
 import Mathlib.RingTheory.LocalProperties.Submodule
+import RequestProject.Deligne.IntegralExteriorDeterminant
+import RequestProject.Deligne.ArithmeticCartierNormUnit
+import Mathlib.RingTheory.PicardGroup
 
 /-! Deligne6.1/7.4 immediate actual receiver: global original native determinant
 lattice descent of the SAME Cartier norm map. No metric or final RR inference. -/
@@ -12,6 +15,72 @@ open ArithCoh.DRR ArithCoh.DRR.Divisor ArithCoh.DRR.PairingMaps
 open ArithCoh.Mumford ArithCoh.Mumford.OriginalS6Divisor ArithCoh.Mumford.FiniteNormSquare
 open scoped TensorProduct
 namespace ArithCoh.Deligne
+
+section NativeExteriorNormReceiver
+variable {R F P Q : Type*} [CommRing R] [IsDomain R] [IsDedekindDomain R]
+  [Field F] [Algebra R F] [IsFractionRing R F]
+  [AddCommGroup P] [Module R P] [Module.Finite R P] [Module.Projective R P]
+  [AddCommGroup Q] [Module R Q] [Module.Finite R Q] [Module.Projective R Q] {n : ℕ}
+omit [Module.Projective R P] in
+private theorem nativeBasisIdeal_isUnit
+    (b : Module.Basis (Fin n) F (F ⊗[R] P)) :
+    IsUnit (detIdeal b (canLattice R F P)) :=
+  isUnit_detIdeal _ _ (canLattice_fg R F P) (canLattice_span_eq_top R F P)
+private def idealTensorMul (I J : Submodule R F) (hI : IsUnit I) (hJ : IsUnit J) :
+    I ⊗[R] J ≃ₗ[R] I * J :=
+  (TensorProduct.congr
+    (LinearEquiv.ofEq I (hI.unit : Submodule R F) hI.unit_spec.symm)
+    (LinearEquiv.ofEq J (hJ.unit : Submodule R F) hJ.unit_spec.symm)).trans
+    ((Submodule.tensorEquivMul hI.unit hJ.unit).trans
+      (LinearEquiv.ofEq _ _ (by
+        change (hI.unit : Submodule R F) * (hJ.unit : Submodule R F) = I * J
+        rw [hI.unit_spec,hJ.unit_spec])))
+omit [IsDomain R] [IsDedekindDomain R] in
+private theorem idealTensorMul_coe_tmul (I J : Submodule R F)
+    (hI : IsUnit I) (hJ : IsUnit J) (x : I) (y : J) :
+    (idealTensorMul I J hI hJ (x ⊗ₜ[R] y) : F) = (x : F) * (y : F) := rfl
+private def nativeExteriorTensorToProduct
+    (bP : Module.Basis (Fin n) F (F ⊗[R] P))
+    (bQ : Module.Basis (Fin n) F (F ⊗[R] Q)) :=
+  (TensorProduct.congr (integralExteriorDeterminantEquiv bP)
+    (integralExteriorDeterminantEquiv bQ)).trans
+    (idealTensorMul _ _ (nativeBasisIdeal_isUnit bP) (nativeBasisIdeal_isUnit bQ))
+private theorem nativeExteriorTensorToProduct_tmul
+    (bP : Module.Basis (Fin n) F (F ⊗[R] P))
+    (bQ : Module.Basis (Fin n) F (F ⊗[R] Q))
+    (x : ⋀[R]^n P) (y : ⋀[R]^n Q) :
+    (nativeExteriorTensorToProduct bP bQ (x ⊗ₜ[R] y) : F) =
+      integralExteriorCoordinate bP x * integralExteriorCoordinate bQ y := by
+  simp only [nativeExteriorTensorToProduct,LinearEquiv.trans_apply,
+    TensorProduct.congr_tmul,idealTensorMul_coe_tmul,
+    integralExteriorDeterminantEquiv_coe]
+end NativeExteriorNormReceiver
+
+section ExteriorReceiverData
+variable {R U V A B : Type*} [CommRing R]
+  [AddCommGroup U] [Module R U] [AddCommGroup V] [Module R V]
+  [AddCommGroup A] [Module R A] [AddCommGroup B] [Module R B]
+private structure NativeExteriorNormData (f : A ≃ₗ[R] B) where
+  sourceEquiv : U ≃ₗ[R] A
+  targetEquiv : V ≃ₗ[R] B
+  equiv : U ≃ₗ[R] V
+  square : ∀ x, targetEquiv (equiv x) = f (sourceEquiv x)
+private def nativeExteriorReceiverMake (f : A ≃ₗ[R] B)
+    (eS : U ≃ₗ[R] A) (eT : V ≃ₗ[R] B) : NativeExteriorNormData (U := U) (V := V) f where
+  sourceEquiv := eS
+  targetEquiv := eT
+  equiv := eS.trans (f.trans eT.symm)
+  square x := eT.apply_symm_apply (f (eS x))
+private def nativeExteriorDataPrecompose {W : Type*} [AddCommGroup W] [Module R W]
+    {f : A ≃ₗ[R] B} (d : NativeExteriorNormData (U := U) (V := V) f)
+    (e : W ≃ₗ[R] U) : NativeExteriorNormData (U := W) (V := V) f where
+  sourceEquiv := e.trans d.sourceEquiv
+  targetEquiv := d.targetEquiv
+  equiv := e.trans d.equiv
+  square x := d.square (e x)
+end ExteriorReceiverData
+
+
 
 section ActualMapFixedReference
 variable {R S F M N : Type*} [CommRing R] [CommRing S] [Field F]
@@ -693,5 +762,114 @@ def arithmeticCartierNormNativeEquiv_generic (L M : C.X.Modules)
     (normLineFieldBasis C E L hL) (normLineFieldBasis C E M hM)
     (normTensorFieldBasis C E L M hL hM) rfl rfl rfl rfl (x : K)
   exact (arithmeticCartierNormNativeEquiv_coe C E L M hL hM x).trans htriangle.symm
+
+
+/-- Deligne6.1/7.4 actual integral determinant norm arrow on the literal
+finite-Cartier native H0 exterior lines. Every finite/projective hypothesis
+is produced; the source coefficient-algebra slot is attached to native unit
+H0 separately through the canonical pullback-unit comparison. -/
+private def arithmeticCartierNormNativeExteriorData
+    (L M : C.X.Modules) (hL : LocallyRankOne L) (hM : LocallyRankOne M) := by
+  let hT := sheafTensor_locallyRankOne L M hL hM
+  let hPL := pullback_locallyRankOne E.ι L hL
+  let hPM := pullback_locallyRankOne E.ι M hM
+  let hPT := pullback_locallyRankOne E.ι (sheafTensor L M) hT
+  letI := cartierLineH0_finite E ((Scheme.Modules.pullback E.ι).obj L) hPL
+  letI := cartierLineH0_projective E ((Scheme.Modules.pullback E.ι).obj L) hPL
+  letI := cartierLineH0_finite E ((Scheme.Modules.pullback E.ι).obj M) hPM
+  letI := cartierLineH0_projective E ((Scheme.Modules.pullback E.ι).obj M) hPM
+  letI := cartierLineH0_finite E ((Scheme.Modules.pullback E.ι).obj (sheafTensor L M)) hPT
+  letI := cartierLineH0_projective E ((Scheme.Modules.pullback E.ι).obj (sheafTensor L M)) hPT
+  letI := originalCartierAlgebra_finite C E
+  letI := originalCartierAlgebra_projective C E
+  exact nativeExteriorReceiverMake (arithmeticCartierNormNativeEquiv C E L M hL hM)
+    (nativeExteriorTensorToProduct
+    ((normTensorFieldBasis C E L M hL hM).map
+      (arithmeticCartierH0ToGenericSections C E (sheafTensor L M)).symm)
+    (arithmeticCartierGenericBasis C E))
+    (nativeExteriorTensorToProduct
+        ((normLineFieldBasis C E L hL).map (arithmeticCartierH0ToGenericSections C E L).symm)
+        ((normLineFieldBasis C E M hM).map (arithmeticCartierH0ToGenericSections C E M).symm))
+
+
+/-- Actual native exterior tensor arrow required by Deligne §7.4. -/
+def arithmeticCartierNormNativeExteriorEquiv
+    (L M : C.X.Modules) (hL : LocallyRankOne L) (hM : LocallyRankOne M) :=
+  (arithmeticCartierNormNativeExteriorData C E L M hL hM).equiv
+/-- Literal exterior source coordinate map, normalized by universal wedges. -/
+def arithmeticCartierNormNativeExteriorSource
+    (L M : C.X.Modules) (hL : LocallyRankOne L) (hM : LocallyRankOne M) :=
+  (arithmeticCartierNormNativeExteriorData C E L M hL hM).sourceEquiv
+/-- Literal exterior target coordinate map, normalized by universal wedges. -/
+def arithmeticCartierNormNativeExteriorTarget
+    (L M : C.X.Modules) (hL : LocallyRankOne L) (hM : LocallyRankOne M) :=
+  (arithmeticCartierNormNativeExteriorData C E L M hL hM).targetEquiv
+/-- WHOLE exterior receiver square with the SAME actual integral norm. -/
+theorem arithmeticCartierNormNativeExterior_square
+    (L M : C.X.Modules) (hL : LocallyRankOne L) (hM : LocallyRankOne M)
+    (x : (⋀[𝓞 K]^(Module.finrank K (arithmeticCartierGenericAlgebra C E))
+      (HR (baseHom (E.ι ≫ C.f))
+        ((Scheme.Modules.pullback E.ι).obj (sheafTensor L M)) 0)) ⊗[𝓞 K]
+      (⋀[𝓞 K]^(Module.finrank K (arithmeticCartierGenericAlgebra C E)) Γ(E.D,⊤))) :
+    arithmeticCartierNormNativeExteriorTarget C E L M hL hM
+      (arithmeticCartierNormNativeExteriorEquiv C E L M hL hM x) =
+    arithmeticCartierNormNativeEquiv C E L M hL hM
+      (arithmeticCartierNormNativeExteriorSource C E L M hL hM x) :=
+  (arithmeticCartierNormNativeExteriorData C E L M hL hM).square x
+
+/-- Canonical supported-unit substitution on the actual exterior source:
+no identification of pullback(unitC) with unitE carriers or native bases. -/
+def arithmeticCartierNormSupportedExteriorSource
+    (L M : C.X.Modules) := by
+  let n := Module.finrank K (arithmeticCartierGenericAlgebra C E)
+  exact TensorProduct.congr
+    (LinearEquiv.refl (𝓞 K) (⋀[𝓞 K]^n
+      (HR (baseHom (E.ι ≫ C.f))
+        ((Scheme.Modules.pullback E.ι).obj (sheafTensor L M)) 0)))
+    (exteriorMapEquiv n (arithmeticCartierNormUnitH0ToAlgebra C E))
+
+private def arithmeticCartierNormSupportedExteriorData
+    (L M : C.X.Modules) (hL : LocallyRankOne L) (hM : LocallyRankOne M) :=
+  nativeExteriorDataPrecompose
+    (arithmeticCartierNormNativeExteriorData C E L M hL hM)
+    (arithmeticCartierNormSupportedExteriorSource C E L M)
+
+/-- Deligne §7.4 actual native supported exterior tensor comparison,
+with its literal supported-unit H0 input and produced canonical norm. -/
+def arithmeticCartierNormSupportedExteriorEquiv
+    (L M : C.X.Modules) (hL : LocallyRankOne L) (hM : LocallyRankOne M) :=
+  (arithmeticCartierNormSupportedExteriorData C E L M hL hM).equiv
+
+/-- WHOLE native exterior coordinate square with the SAME canonical generic
+norm. No coordinate or comparison compatibility premise is supplied. -/
+def arithmeticCartierNormNativeExterior_generic
+    (L M : C.X.Modules) (hL : LocallyRankOne L) (hM : LocallyRankOne M)
+    (x : (⋀[𝓞 K]^(Module.finrank K (arithmeticCartierGenericAlgebra C E))
+      (HR (baseHom (E.ι ≫ C.f))
+        ((Scheme.Modules.pullback E.ι).obj (sheafTensor L M)) 0)) ⊗[𝓞 K]
+      (⋀[𝓞 K]^(Module.finrank K (arithmeticCartierGenericAlgebra C E)) Γ(E.D,⊤))) := by
+  have hs := arithmeticCartierNormNativeExterior_square C E L M hL hM x
+  have hg := arithmeticCartierNormNativeEquiv_generic C E L M hL hM
+    (arithmeticCartierNormNativeExteriorSource C E L M hL hM x)
+  exact (congrArg (fun z : arithmeticCartierNormLineNativeLattice C E L hL *
+    arithmeticCartierNormLineNativeLattice C E M hM => (z : K)) hs).trans hg
+
+/-- WHOLE supported-unit square, retaining the canonical pullback-unit map. -/
+def arithmeticCartierNormSupportedExterior_square
+    (L M : C.X.Modules) (hL : LocallyRankOne L) (hM : LocallyRankOne M) :=
+  (arithmeticCartierNormSupportedExteriorData C E L M hL hM).square
+
+/-- WHOLE original supported-unit exterior triangle to the SAME canonical
+geometric generic norm, with every compatibility produced internally. -/
+def arithmeticCartierNormSupportedExterior_generic
+    (L M : C.X.Modules) (hL : LocallyRankOne L) (hM : LocallyRankOne M)
+    (x : (⋀[𝓞 K]^(Module.finrank K (arithmeticCartierGenericAlgebra C E))
+      (HR (baseHom (E.ι ≫ C.f))
+        ((Scheme.Modules.pullback E.ι).obj (sheafTensor L M)) 0)) ⊗[𝓞 K]
+      (⋀[𝓞 K]^(Module.finrank K (arithmeticCartierGenericAlgebra C E))
+        (HR (baseHom (E.ι ≫ C.f))
+          ((Scheme.Modules.pullback E.ι).obj (SheafOfModules.unit C.X.ringCatSheaf)) 0))) :=
+  arithmeticCartierNormNativeExterior_generic C E L M hL hM
+    (arithmeticCartierNormSupportedExteriorSource C E L M x)
 
 end ArithCoh.Deligne
