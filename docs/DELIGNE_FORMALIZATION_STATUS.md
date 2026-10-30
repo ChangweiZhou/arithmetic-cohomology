@@ -16,6 +16,51 @@ is inferred from a smooth-family theorem.
 
 
 
+### Chart track RR1: Ic² by (9.7.2), (9.8.1), Theorem 9.9 as a line assembly (2026-10-30)
+
+New modules (Claude, chart track): `Deligne/RRLinePow`, `RRIc2`, `RRTheta`, `RRChart`,
+namespace `ArithCoh.Deligne.RR`. Receipt
+`verification/universal_weierstrass/RECEIPT_2026-10-30_RR1_ic2_theorem99.txt`;
+audit `Verification/DeligneRR1Audit.lean`.
+
+- **F1b was already done** by Codex (`FieldCover.lean`, `P1Cover.ofField`, d245eb039). Not
+  redone. Its base change along `K → ℂ` is still open (see below).
+- `RRLinePow` — **general**. Basis-free tensor powers of lines over any commutative ring.
+  `Infrastructure/LinePowers.lean` (Weierstrass `drrAssemble`) needs bases, so it does not
+  apply to non-free invertible modules.
+- `RRIc2` — **general** (any commutative ring, arbitrary invertible lines). `ic2` is
+  Deligne's (9.7.2) definition, `Hom(Hom(λ𝒪^{⊗r}, λE), Hom(λ𝒪, λ det E))`.
+  - `ic2Factor`/`ic2Factor'` give (9.8.1).
+  - `rr12`/`rr12'` give 9.9(iii) from two inputs: Mumford `μ : λ𝒪^{⊗12} ≃ W` and (7.5.1)
+    for `det E`, `ν : λ(det E − 𝒪)^{⊗2} ≃ P`. Both are **explicit hypotheses**.
+  - `rr2` gives 9.9(ii) and `rr1` gives 9.9(i).
+  - `ic2LineTriv` is the rank-one trivialization.
+- `RRTheta` — **general**, with these explicit inputs:
+  - (7.5.1) for `S`;
+  - `⟨S,S⊗ω⁻¹⟩ ≅ ⟨S,S⟩⁻¹`;
+  - `⟨ω,ω⟩ ≅ ⟨S,S⟩^{⊗4}`;
+  - Mumford.
+
+  The output `thetaMumford` says that `(λ(S)^{⊗2} ⊗ λ(𝒪))^{⊗4}` is trivial. That is the
+  **fourth power** of Jorgenson (1.6). The fourth root is not canonical from these inputs.
+- `RRChart` — **general** over any two-chart curve with Serre data, for `det E = 𝒪(D)` with
+  `D` effective in the first chart. `rr12Chart` is `rr12` with `ν = var2OfSerreData`.
+  - Mumford is an explicit hypothesis.
+  - `E` enters only through a perfect model of its Čech complex (`RRBunModel`) and its rank.
+  - **The identification `det E ≅ L` is not checked**: it is the caller's responsibility.
+
+**Not proved (open):**
+- additivity (9.7.9) of `Ic²` on extensions and its sign;
+- (11.1.3) for extensions;
+- (9.7.4) on actual bundles;
+- naturality of `rr12` in isomorphisms of `E`;
+- base change of the assembly and of `P1Cover` along `σ : K → ℂ`;
+- Mumford's isomorphism itself, which exists only as the Weierstrass instance `mumC2`;
+- (7.5.1) for `det E` not of the form `𝒪(D)`, `D` in a chart.
+
+What 9.9 contributes here is the definition (9.7.2). The assembly is formal; the
+mathematical content of `Ic²` (9.7.9) remains open.
+
 ### Checked whole original CrossEffect cube five-model square (2026-10-30)
 
 `ArithmeticNegativeCrossEffectCubeModelCoherence` proves the WHOLE actual
@@ -291,7 +336,25 @@ trace/Jacobian/Cartier/norm donors where objects match; no final numerical RR
 or metric theorem is assumed. Numerical equalities alone do not define the
 canonical paper maps and coherences.
 
-**Statement names.** These will be recorded here as they land; none is final yet.
+**Statement names.** These are recorded as they land. All of them are in namespace
+`ArithCoh.Deligne.RR`, and all are `LinearEquiv`s over a commutative ring `R`. Lines are
+invertible `R`-modules. In the shapes below, `λE`, `λO` and `λD` stand for `λ(E)`, `λ(𝒪)` and
+`λ(det E)`, and `r = rk E`.
+
+- `ic2 R λE λO λD r := Hom(Hom(⨂^r λO, λE), Hom(λO, λD))` is the (9.7.2) definition.
+- `ic2Factor`: `λE ⊗ ic2 ≃ ⨂^r λO ⊗ Hom(λO, λD)`, i.e. (9.8.1).
+- `rr12 r μ ν`: `⨂^12 λE ⊗ ⨂^12 ic2 ≃ ⨂^r W ⊗ ⨂^6 P`, where:
+  - `μ : ⨂^12 λO ≃ W` is Mumford;
+  - `ν : Hom(λO,λD) ⊗ Hom(λO,λD) ≃ P` is (7.5.1) for `det E`.
+- `rr12'`: the same with `⊗ Dual(⨂^12 ic2)` on the right.
+- `rr2 ν` is 9.9(ii) and `rr1 τ` is 9.9(i).
+- `ic2LineTriv : ic2 R λL λO λL 1 ≃ R`.
+- `thetaMumford νS β γ μ : ⨂^4 ((λS ⊗ λS) ⊗ λO) ≃ R`. This is the fourth power of (1.6).
+- `rr12Chart SL SO D E μ …`: two-chart curves, with `P = rrPairL SL SO D`, i.e.
+  `Hom(⟨𝒪(D),ω⟩, ⟨𝒪(D),L⟩)`.
+
+The analytic side should use the product form `rr12`. Its log-norm identity is
+`12·log‖λE‖ + 12·log‖Ic²‖ = r·log‖W‖ + 6·log‖P‖`. No base-change lemma has landed yet.
 
 ## Results that inherit the model-dependent sign (found in D3d-2a)
 

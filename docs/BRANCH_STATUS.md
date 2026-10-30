@@ -20,6 +20,27 @@ Updated 2026-10-28 for `codex/mumford-branch` (newest entry first; the 2026-10-1
 This page is the branch's current navigation and proof-boundary summary;
 dated reports remain historical evidence.
 
+## Claude chart track RR1, 2026-10-30: Ic² (9.7.2), (9.8.1), Theorem 9.9 assembly
+
+New modules: `Deligne/RRLinePow`, `RRIc2`, `RRTheta`, `RRChart`, in `ArithCoh.Deligne.RR`.
+
+- `ic2` is defined by (9.7.2). `ic2Factor` gives (9.8.1).
+- `rr12`/`rr12'`/`rr2`/`rr1` give 9.9(iii)/(ii)/(i). They are **general** line assemblies;
+  Mumford and (7.5.1) are explicit inputs.
+- `thetaMumford` gives the fourth power of Jorgenson (1.6).
+- `rr12Chart` is 9.9(iii) on two-chart curves with `det E = 𝒪(D)`, via `var2OfSerreData`.
+
+Receipt `verification/universal_weierstrass/RECEIPT_2026-10-30_RR1_ic2_theorem99.txt`.
+
+Still open:
+- Ic² additivity (9.7.9);
+- (11.1.3);
+- naturality in `E`;
+- base change;
+- an actual Mumford isomorphism.
+
+See `DELIGNE_FORMALIZATION_STATUS.md`.
+
 ## Codex F1b, 2026-10-28: actual field-cover constructor (checked and published)
 
 `Deligne/FieldCover.lean` constructs `P1Cover.ofField` from finite torsion-free
