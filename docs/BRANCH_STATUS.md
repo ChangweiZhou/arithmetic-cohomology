@@ -103,6 +103,19 @@ Receipt `verification/universal_weierstrass/RECEIPT_2026-10-30_MT1_theta_weierst
 Still open: genus 0 on `ℙ¹_R`; `νS` in `pairDet` form; a square-root theta form, which is not
 in Deligne §9.8–9.9 (only twelfth root of `⟨ω,ω⟩` and (7.5.1)).
 
+## Claude chart track RR6, 2026-10-30: `ω` as the trace dual; canonical trace duality for all `L_t`
+
+`Deligne/RROmega`:
+- `OmegaData` defines `ω = Hom(π_*𝒪, ω_{ℙ¹})`, chart-trivial, in coordinates;
+- `δ_mul` proves self-adjointness of multiplication;
+- `traceDualOf Ω t` gives local trace duality for every `L_t`, and `traceDualOf_pairing`
+  shows it is compatible with `Res ∘ Tr`;
+- `rr12Omega` and `thetaOmega` have Mumford as their only hypothesis.
+
+Receipt `verification/universal_weierstrass/RECEIPT_2026-10-30_RR6_omega_trace_dual.txt`.
+
+Open: an `OmegaData` instance for a concrete cover.
+
 ## Claude chart track RR5, 2026-10-30: Serre duality on `P1Cover` from local trace duality
 
 `Deligne/RRSerre`:

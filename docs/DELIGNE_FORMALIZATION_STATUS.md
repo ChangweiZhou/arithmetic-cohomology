@@ -184,6 +184,35 @@ Notes.
 - Open: `νS` in `pairDet` form (comparison of `var2OfSerreData`'s norm line
   with `pairDet` through `pairDetDivisor`).
 
+### Chart track RR6: `ω` as the trace dual; canonical local trace duality for all `L_t` (2026-10-30)
+
+New module `Deligne/RROmega` (namespace `RR.P1C`). Receipt
+`verification/universal_weierstrass/RECEIPT_2026-10-30_RR6_omega_trace_dual.txt` (9 reports, all
+standard); audit `Verification/DeligneRR6Audit.lean`. This closes RR5's caveat.
+
+- **Definition of `ω`.** `OmegaData C` **defines** `ω_X := Hom_{𝒪_{ℙ¹}}(π_*𝒪_X, ω_{ℙ¹})`,
+  assumed chart-trivial, in coordinates. It consists of:
+  - a generator functional `Θ : A₀₁ → R[x^±]`, i.e. `η`, which is `R[x^±]`-linear;
+  - perfectness of the dual coordinates `δ(z)ᵢ = Θ(z bᵢ)`;
+  - the chart lattices `ω|_{U₀} = A₀η` and `ω|_{U₁} = A₁wη`. These match the lattices of
+    `(π_*𝒪)^∨ ⊗ ω_{ℙ¹}` in D4d-1's convention `dualM g' = x^{-2}g'ᵀ`.
+- **(a) Pairing compatibility.** `traceDualOf_pairing` shows `β(e₀₁ z, n) = Res Θ(z · τ₁ n)`.
+  Here `τ₁ = δ⁻¹` is forced by `Θ`, so the Serre duality used is the one induced by
+  `Res ∘ Tr`, not an arbitrary isomorphism.
+- **(b) Construction for `𝒪`.** `traceDualOf Ω 1`.
+- **(c) All `t`.** `traceDualOf Ω t` uses the same chart maps and the same overlap map, via:
+  - `δ_mul`: multiplication is self-adjoint for the trace form, `δ(uz) = (mulMat u)ᵀ δ(z)`;
+  - `dualM_bm'`: `dualM(bm' t) = (mulMat t⁻¹)ᵀ dualM g'`.
+- `rr12Omega` and `thetaOmega` give Theorem 9.9(iii) and the theta form. Their **only
+  remaining input is Mumford**. They are **general** on `P1Cover` (connected base) whose trace
+  dual is chart-trivial.
+
+**Precise gap.** No `OmegaData` instance is built for a specific cover. That would need a
+generator `η` of the trace dual on both charts, for example `Tr(·/F')` for monogenic chart
+algebras (D4c-3's `cubPhiE` computes this for the Weierstrass cubic). It would also need its
+chart lattices in D4d-1's coordinates. The Weierstrass family is not a `P1Cover` on this
+branch, so that instance is not available either.
+
 ### Chart track RR5: Serre duality on `P1Cover` from local trace duality (2026-10-30)
 
 New module `Deligne/RRSerre` (namespace `RR.P1C`). Receipt
@@ -639,6 +668,13 @@ Worker C (MT1, `Deligne/MumfordTheta.lean`, `Deligne/MumfordWeierstrass.lean`):
   to one global sign; `RR.iso_eq_unit_smul`: two `MumfordIso`s differ by a unit of the base.
 - `RR.wMumford W : MumfordIso k (rrLamO (weierstrassData W)) k` (section ↦ `Δ`) and
   `RR.wMumC2 hΔ : MumfordIso k (rrLamO (weierstrassData W)) (c2Line W)`: genus-one instances.
+
+Worker A (RR6, `Deligne/RROmega.lean`):
+- `rr12Omega Ω t r μ : ⨂^12 λE ⊗ ⨂^12 ic2 ≃ ⨂^r (C.pr Ω.w Ω.w) ⊗ ⨂^6 (C.pr t (t*Ω.w⁻¹))`.
+  `Ω : OmegaData C` defines `ω` as the trace dual; Mumford `μ` is the only remaining
+  hypothesis.
+- `thetaOmega Ω hw μ : ⨂^4 ((λS⊗λS)⊗λ𝒪) ≃ R`.
+- `traceDualOf_pairing`: the Serre duality used is the one induced by `Res ∘ Tr`.
 
 Worker A (RR5, `Deligne/RRSerre.lean`):
 - `rr12Trace C TL TO r μ`: `rr12P1` with Serre duality proved from local trace duality
