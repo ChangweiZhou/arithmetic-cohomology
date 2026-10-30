@@ -26,6 +26,7 @@ open AlgebraicGeometry CategoryTheory CategoryTheory.Limits NumberField Module O
   TopologicalSpace
 open ArithCoh.Curves ArithCoh.RelativeCanonical ArithCoh.SheafCoh ArithCoh.Archimedean
 open ArithCoh.DRR ArithCoh.DRR.Divisor ArithCoh.SerreLambda ArithCoh.ClosedImmersion
+open ArithCoh.TwistGeneration
 open scoped TensorProduct
 local macro "unitReadbackSections%" : term =>
   return Lean.mkIdent (Lean.mkPrivateNameCore `FaltingsRROriginalQuotientH0Construction07Check
@@ -425,5 +426,165 @@ theorem frrUnitPointCoordinate_generic {Sσ F : Scheme.{0}} (i : Sσ ⟶ F) (M :
   rw [pullbackMap_unit_top r U s, pullbackUnitIso_unit_top r (U.app ⊤ s),
     geometricComplexUnitFibreIso_hom_apply]
   rfl
+
+local macro "unitReadbackEval%" n:ident : term =>
+  return Lean.mkIdent (Lean.mkPrivateNameCore `FaltingsRRActualRestrictionPointEvaluationEquiv
+    (`ArithCoh.Faltings.RiemannRochConstruction ++ n.getId.eraseMacroScopes))
+
+/-- (B) Unit metric coordinate of a point value = the point value of the
+support scalar section. -/
+theorem frrUnitMetricEvaluation_scalar
+    (x : HR (baseHom (complexFibreMap C₀ σ))
+      (restrictQuot (arithmeticComplexSupportInclusion C₀ σ E) (complexLine C₀ σ O)) 0)
+    (j : actualHorizontalResidueSupportIndex C E σ) :
+    actualRRRestrictionUnitMetricEvaluationEquiv C₀ E σ x j =
+      (StructureSheaf.globalSectionsIso (CommRingCat.of ℂ)).inv
+        ((actualRRRestrictionSupportPoint C₀ E σ j).appTop
+          ((((Scheme.Modules.pullback (arithmeticComplexSupportInclusion C₀ σ E)).map
+              (pullbackUnitIso (complexFibreι C₀ σ)).hom ≫
+            (pullbackUnitIso (arithmeticComplexSupportInclusion C₀ σ E)).hom).app ⊤)
+            ((unitReadbackSections%) C₀ σ E O x))) := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  unfold actualRRRestrictionUnitMetricEvaluationEquiv
+  rw [LinearEquiv.trans_apply, LinearEquiv.piCongrRight_apply,
+    actualRRRestrictionPointEvaluationEquiv_apply,
+    (unitReadbackEval% actualRRRestrictionPointEvaluation_fun) C₀ E σ O j x,
+    (unitReadbackEval% actualRRRestrictionSectionsPointFun.eq_1),
+    (unitReadbackEval% actualRRRestrictionSupportFibreIso.eq_1)]
+  exact frrUnitPointCoordinate_generic (arithmeticComplexSupportInclusion C₀ σ E)
+    (complexLine C₀ σ O) (pullbackUnitIso (complexFibreι C₀ σ))
+    (actualRRRestrictionSupportPoint C₀ E σ j) (primeHorizontalOriginalPoint C₀ E σ j).val
+    (actualRRRestrictionPointEvaluation._proof_5 C₀ E σ j) ((unitReadbackSections%) C₀ σ E O x)
+
+/-- (C) The support scalar section of a pure-tensor unit quotient class is the
+first projection of its arithmetic unit section. -/
+theorem frrUnitQuotientH0_scalar
+    (y : HR (baseHom C.f) (restrictQuot E.ι O) 0) :
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    (((Scheme.Modules.pullback (arithmeticComplexSupportInclusion C₀ σ E)).map
+        (pullbackUnitIso (complexFibreι C₀ σ)).hom ≫
+      (pullbackUnitIso (arithmeticComplexSupportInclusion C₀ σ E)).hom).app ⊤)
+      ((unitReadbackSections%) C₀ σ E O
+        (arithmeticOriginalQuotientH0 C₀ σ E O ((unitReadbackUnitLine%) C₀) (1 ⊗ₜ[𝓞 K] y))) =
+    (arithmeticComplexSupportFirst C₀ σ E).appTop
+      ((pullbackUnitIso E.ι).hom.app ⊤ (H0AddEquiv (modAb (restrictQuot E.ι O)) ⊤ y)) := by
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  rw [(unitReadbackSectionsApply%) C₀ σ E O]
+  change (((Scheme.Modules.pullback (arithmeticComplexSupportInclusion C₀ σ E)).map
+        (pullbackUnitIso (complexFibreι C₀ σ)).hom ≫
+      (pullbackUnitIso (arithmeticComplexSupportInclusion C₀ σ E)).hom).app ⊤)
+      (H0AddEquiv (modAb (restrictQuot (arithmeticComplexSupportInclusion C₀ σ E)
+        (complexLine C₀ σ O))) ⊤
+        (arithmeticOriginalQuotientH0 C₀ σ E O ((unitReadbackUnitLine%) C₀) (1 ⊗ₜ[𝓞 K] y))) = _
+  rw [arithmeticOriginalQuotientH0_tmul C₀ σ E O ((unitReadbackUnitLine%) C₀) 1 y,
+    map_one, one_smul]
+  exact frrUnitCoefficient_generic E.ι (complexFibreι C₀ σ)
+    (arithmeticComplexSupportInclusion C₀ σ E) (arithmeticComplexSupportFirst C₀ σ E)
+    (arithmeticComplexSupportInclusion_first C₀ σ E)
+    (H0AddEquiv (modAb (restrictQuot E.ι O)) ⊤ y)
+
+/-- (E) The unit quotient comparison is the pullback-unit map on sections. -/
+theorem frrUnitQuotientEquiv_sections
+    (y : HR (baseHom C.f) (restrictQuot E.ι O) 0) :
+    (pullbackUnitIso E.ι).hom.app ⊤ (H0AddEquiv (modAb (restrictQuot E.ι O)) ⊤ y) =
+      H0AddEquiv (modAb (SheafOfModules.unit E.D.ringCatSheaf)) ⊤
+        (originalSupportedUnitQuotientEquiv C₀ E y) := by
+  let z := closedImmersion_sheafH_overBase_linearEquiv E.ι
+    ((Scheme.Modules.pullback E.ι).obj O) 0 C.f y
+  have h1 : originalSupportedUnitQuotientEquiv C₀ E y =
+      cohomologyLinearMap (baseHom (E.ι ≫ C.f)) (pullbackUnitIso E.ι).hom 0 z := rfl
+  have h2 : H0AddEquiv (modAb (SheafOfModules.unit E.D.ringCatSheaf)) ⊤
+      (cohomologyLinearMap (baseHom (E.ι ≫ C.f)) (pullbackUnitIso E.ι).hom 0 z) =
+      ((moduleSheafToAb E.D).map (pullbackUnitIso E.ι).hom).val.app (op ⊤)
+        (H0AddEquiv (modAb ((Scheme.Modules.pullback E.ι).obj O)) ⊤ z) :=
+    H0AddEquiv_comp_mk₀ ⊤ z ((moduleSheafToAb E.D).map (pullbackUnitIso E.ι).hom)
+  rw [h1, h2]
+  have h3 : H0AddEquiv (modAb ((Scheme.Modules.pullback E.ι).obj O)) ⊤ z =
+      H0AddEquiv (modAb (restrictQuot E.ι O)) ⊤ y :=
+    frrClosedImmersionOverBaseH0_sections E.ι ((Scheme.Modules.pullback E.ι).obj O) C.f y
+  rw [h3]
+  rfl
+
+variable [IsIntegral C.X]
+
+/-- (ii) Every entry of the retained unit metric matrix is the native generic
+evaluation of the SAME DB basis vector at the SAME support point. -/
+theorem actualRRRestrictionUnitMetricMatrix_eq_embedding
+    (a k : Fin (originalSupportedUnitDetData C₀ E).rank) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    actualRRRestrictionUnitMetricMatrix C₀ E σ a k =
+      actualHorizontalResidueSupportEmbedding C E σ
+        (actualRRRestrictionUnitPointIndexEquiv C₀ E σ a)
+        (actualHorizontalUnitH0GenericEquiv C E ((originalSupportedUnitDetData C₀ E).basis k)) := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+  letI : Fintype (primeHorizontalPointIndex K (primeHorizontalGenericField C₀ E)) :=
+    Fintype.ofFinite _
+  let j : actualHorizontalResidueSupportIndex C E σ := actualRRRestrictionUnitPointIndexEquiv C₀ E σ a
+  let H := HR (baseHom (E.ι ≫ C.f)) (SheafOfModules.unit E.D.ringCatSheaf) 0
+  let EU := actualRRRestrictionUnitMetricEvaluationEquiv C₀ E σ
+  let X := originalSupportedUnitPointScalarExtension C₀ E σ
+  let τ := actualHorizontalResidueSupportEmbedding C E σ j
+  let Φ₁ : (K ⊗[𝓞 K] H) →ₗ[K] ℂ :=
+    ((LinearMap.proj j).comp (EU.toLinearMap.comp X.toLinearMap)).restrictScalars K ∘ₗ
+      TensorProduct.mk K ℂ (K ⊗[𝓞 K] H) 1
+  let Φ₂ : (K ⊗[𝓞 K] H) →ₗ[K] ℂ :=
+    τ.toLinearMap ∘ₗ (actualHorizontalUnitH0GenericEquiv C E).toLinearMap
+  have key (y : H) : Φ₁ (1 ⊗ₜ[𝓞 K] y) = Φ₂ (1 ⊗ₜ[𝓞 K] y) := by
+    have hX : X ((1 : ℂ) ⊗ₜ[K] ((1 : K) ⊗ₜ[𝓞 K] y)) =
+        arithmeticOriginalQuotientH0 C₀ σ E O ((unitReadbackUnitLine%) C₀)
+          (1 ⊗ₜ[𝓞 K] (originalSupportedUnitQuotientEquiv C₀ E).symm y) := by
+      change arithmeticOriginalQuotientH0 C₀ σ E O ((unitReadbackUnitLine%) C₀)
+        ((LinearEquiv.baseChange (𝓞 K) ℂ _ _ (originalSupportedUnitQuotientEquiv C₀ E).symm)
+          ((TensorProduct.AlgebraTensorModule.cancelBaseChange (𝓞 K) K ℂ ℂ H)
+            ((1 : ℂ) ⊗ₜ[K] ((1 : K) ⊗ₜ[𝓞 K] y)))) = _
+      rw [TensorProduct.AlgebraTensorModule.cancelBaseChange_tmul, one_smul]
+      rfl
+    change EU (X ((1 : ℂ) ⊗ₜ[K] ((1 : K) ⊗ₜ[𝓞 K] y))) j =
+      τ (actualHorizontalUnitH0GenericEquiv C E (1 ⊗ₜ[𝓞 K] y))
+    rw [hX, frrUnitMetricEvaluation_scalar, frrUnitQuotientH0_scalar,
+      frrUnitQuotientEquiv_sections, LinearEquiv.apply_symm_apply,
+      actualHorizontalUnitH0GenericEquiv_tmul]
+    rw [← ConcreteCategory.comp_apply, ← Scheme.comp_appTop,
+      actualRRRestrictionSupportPoint_first]
+    unfold actualHorizontalResidueDivisorPoint
+    rw [(unitReadbackAffineEval%)]
+    rfl
+  have hΦ : Φ₁ = Φ₂ := by
+    apply TensorProduct.AlgebraTensorModule.curry_injective
+    apply LinearMap.ext_ring
+    apply LinearMap.ext
+    intro y
+    exact key y
+  have hb : originalSupportedUnitPointBasis C₀ E σ k =
+      X ((1 : ℂ) ⊗ₜ[K] (originalSupportedUnitDetData C₀ E).basis k) := by
+    unfold originalSupportedUnitPointBasis
+    rw [Basis.map_apply, Basis.baseChange_apply]
+  unfold actualRRRestrictionUnitMetricMatrix
+  rw [LinearMap.toMatrix_apply, Basis.repr_reindex_apply, Pi.basisFun_repr, Equiv.symm_symm,
+    LinearEquiv.coe_coe, hb]
+  exact LinearMap.congr_fun hΦ ((originalSupportedUnitDetData C₀ E).basis k)
+
+/-- (iii) QB is the norm of the native generic evaluation determinant, in EVERY
+ordering of the support. -/
+theorem actualRRRestrictionUnitFrameNorm_eq_embedding_det
+    (e : Fin (originalSupportedUnitDetData C₀ E).rank ≃ actualHorizontalResidueSupportIndex C E σ) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    actualRRRestrictionUnitFrameNorm C₀ E σ =
+      ‖Matrix.det (fun a k => actualHorizontalResidueSupportEmbedding C E σ (e a)
+        (actualHorizontalUnitH0GenericEquiv C E ((originalSupportedUnitDetData C₀ E).basis k)))‖ := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  let ι := actualRRRestrictionUnitPointIndexEquiv C₀ E σ
+  let π : Equiv.Perm (Fin (originalSupportedUnitDetData C₀ E).rank) := e.trans ι.symm
+  have hM : (fun a k => actualHorizontalResidueSupportEmbedding C E σ (e a)
+      (actualHorizontalUnitH0GenericEquiv C E ((originalSupportedUnitDetData C₀ E).basis k))) =
+      (actualRRRestrictionUnitMetricMatrix C₀ E σ).submatrix π id := by
+    funext a k
+    rw [Matrix.submatrix_apply, actualRRRestrictionUnitMetricMatrix_eq_embedding]
+    simp only [π, ι, Equiv.trans_apply, Equiv.apply_symm_apply, id]
+  rw [actualRRRestrictionUnitFrameNorm_eq_det, hM, Matrix.det_permute, norm_mul]
+  rw [show ‖((Equiv.Perm.sign π : ℤ) : ℂ)‖ = 1 by
+    rcases Int.units_eq_one_or (Equiv.Perm.sign π) with h | h <;> simp [h], one_mul]
 
 end ArithCoh.Faltings.RiemannRochConstruction
