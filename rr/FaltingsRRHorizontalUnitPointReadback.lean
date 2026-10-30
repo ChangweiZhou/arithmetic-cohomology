@@ -42,9 +42,6 @@ local macro "unitReadbackUnitLine%" : term =>
   return Lean.mkIdent (Lean.mkPrivateNameCore
     `RequestProject.Faltings.OriginalSupportedUnitDeterminantCoordinates
     `ArithCoh.Faltings.RiemannRochConstruction.originalSupportedUnitLine)
-local macro "unitReadbackAffineEval%" : term =>
-  return Lean.mkIdent (Lean.mkPrivateNameCore `FaltingsRRActualResiduePointScalarEvaluation
-    `ArithCoh.Faltings.RiemannRochConstruction.ResiduePointScalarEvaluation.affinePoint_eval)
 namespace ArithCoh.Faltings.RiemannRochConstruction
 
 /-! ### Degree-zero closed-immersion H0 readback (generic closed immersion) -/
@@ -302,6 +299,29 @@ theorem frrClosedImmersionOverBaseH0_sections {R : Type} [CommRing R]
 
 end ClosedH0
 
+/-- Point evaluation through `isoSpec` (copy of Codex's private
+`ResiduePointScalarEvaluation.affinePoint_eval`). -/
+theorem frrAffinePoint_eval {X : Scheme.{0}} [IsAffine X]
+    (φ : Γ(X,⊤) →+* ℂ) (b : Γ(X,⊤)) :
+    (StructureSheaf.globalSectionsIso (CommRingCat.of ℂ)).inv
+      ((Spec.map (CommRingCat.ofHom φ) ≫ X.isoSpec.inv).appTop b) = φ b := by
+  have hi : X.isoSpec.inv.appTop = (Scheme.ΓSpecIso Γ(X,⊤)).inv := by
+    change (inv X.toSpecΓ).appTop = _
+    simp
+  have hm : (Spec.map (CommRingCat.ofHom φ) ≫ X.isoSpec.inv).appTop ≫
+      (Scheme.ΓSpecIso (CommRingCat.of ℂ)).hom = CommRingCat.ofHom φ := by
+    rw [Scheme.Hom.comp_appTop,hi,← Scheme.ΓSpecIso_inv_naturality]
+    simp only [Category.assoc,Iso.inv_hom_id,Category.comp_id]
+  have hc : (Scheme.ΓSpecIso (CommRingCat.of ℂ)).hom =
+      (StructureSheaf.globalSectionsIso (CommRingCat.of ℂ)).inv := by
+    have hInv : (Scheme.ΓSpecIso (CommRingCat.of ℂ)).inv =
+        (StructureSheaf.globalSectionsIso (CommRingCat.of ℂ)).hom := by
+      rw [Scheme.ΓSpecIso_inv,StructureSheaf.globalSectionsIso_hom]
+    apply (cancel_epi (Scheme.ΓSpecIso (CommRingCat.of ℂ)).inv).mp
+    rw [Iso.inv_hom_id,hInv,Iso.hom_inv_id]
+  rw [hc] at hm
+  exact ConcreteCategory.congr_hom hm b
+
 /-! ### Generic unit coherence for the coefficient square -/
 
 /-- Canonical unit maps intertwine the support coefficient comparison with the
@@ -526,12 +546,22 @@ theorem actualRRRestrictionUnitMetricMatrix_eq_embedding
   let EU := actualRRRestrictionUnitMetricEvaluationEquiv C₀ E σ
   let X := originalSupportedUnitPointScalarExtension C₀ E σ
   let τ := actualHorizontalResidueSupportEmbedding C E σ j
-  let Φ₁ : (K ⊗[𝓞 K] H) →ₗ[K] ℂ :=
-    ((LinearMap.proj j).comp (EU.toLinearMap.comp X.toLinearMap)).restrictScalars K ∘ₗ
-      TensorProduct.mk K ℂ (K ⊗[𝓞 K] H) 1
-  let Φ₂ : (K ⊗[𝓞 K] H) →ₗ[K] ℂ :=
-    τ.toLinearMap ∘ₗ (actualHorizontalUnitH0GenericEquiv C E).toLinearMap
-  have key (y : H) : Φ₁ (1 ⊗ₜ[𝓞 K] y) = Φ₂ (1 ⊗ₜ[𝓞 K] y) := by
+  have hP (t : Γ(E.D, ⊤)) : (StructureSheaf.globalSectionsIso (CommRingCat.of ℂ)).inv
+      ((actualRRRestrictionSupportPoint C₀ E σ j).appTop
+        ((arithmeticComplexSupportFirst C₀ σ E).appTop t)) =
+      actualHorizontalResidueSupportCoordinateMap C E σ j t := by
+    rw [← ConcreteCategory.comp_apply, ← Scheme.comp_appTop,
+      actualRRRestrictionSupportPoint_first]
+    unfold actualHorizontalResidueDivisorPoint
+    exact frrAffinePoint_eval _ t
+  have key (y : H) : EU (X ((1 : ℂ) ⊗ₜ[K] ((1 : K) ⊗ₜ[𝓞 K] y))) j =
+      τ (actualHorizontalUnitH0GenericEquiv C E (1 ⊗ₜ[𝓞 K] y)) := by
+    have hR : τ (actualHorizontalUnitH0GenericEquiv C E (1 ⊗ₜ[𝓞 K] y)) =
+        actualHorizontalResidueSupportCoordinateMap C E σ j
+          (actualHorizontalUnitH0SectionsEquiv C E y) := by
+      rw [actualHorizontalUnitH0GenericEquiv_tmul]
+      rfl
+    rw [hR]
     have hX : X ((1 : ℂ) ⊗ₜ[K] ((1 : K) ⊗ₜ[𝓞 K] y)) =
         arithmeticOriginalQuotientH0 C₀ σ E O ((unitReadbackUnitLine%) C₀)
           (1 ⊗ₜ[𝓞 K] (originalSupportedUnitQuotientEquiv C₀ E).symm y) := by
@@ -541,22 +571,23 @@ theorem actualRRRestrictionUnitMetricMatrix_eq_embedding
             ((1 : ℂ) ⊗ₜ[K] ((1 : K) ⊗ₜ[𝓞 K] y)))) = _
       rw [TensorProduct.AlgebraTensorModule.cancelBaseChange_tmul, one_smul]
       rfl
-    change EU (X ((1 : ℂ) ⊗ₜ[K] ((1 : K) ⊗ₜ[𝓞 K] y))) j =
-      τ (actualHorizontalUnitH0GenericEquiv C E (1 ⊗ₜ[𝓞 K] y))
-    rw [hX, frrUnitMetricEvaluation_scalar, frrUnitQuotientH0_scalar,
-      frrUnitQuotientEquiv_sections, LinearEquiv.apply_symm_apply,
-      actualHorizontalUnitH0GenericEquiv_tmul]
-    rw [← ConcreteCategory.comp_apply, ← Scheme.comp_appTop,
-      actualRRRestrictionSupportPoint_first]
-    unfold actualHorizontalResidueDivisorPoint
-    rw [(unitReadbackAffineEval%)]
-    rfl
-  have hΦ : Φ₁ = Φ₂ := by
-    apply TensorProduct.AlgebraTensorModule.curry_injective
-    apply LinearMap.ext_ring
-    apply LinearMap.ext
-    intro y
-    exact key y
+    rw [hX]
+    rw [frrUnitMetricEvaluation_scalar]
+    rw [frrUnitQuotientH0_scalar]
+    rw [frrUnitQuotientEquiv_sections]
+    rw [(originalSupportedUnitQuotientEquiv C₀ E).apply_symm_apply y]
+    exact hP _
+  have hall (v : K ⊗[𝓞 K] H) : EU (X ((1 : ℂ) ⊗ₜ[K] v)) j =
+      τ (actualHorizontalUnitH0GenericEquiv C E v) := by
+    induction v using TensorProduct.induction_on with
+    | zero => simp only [TensorProduct.tmul_zero, map_zero, Pi.zero_apply]
+    | add v w hv hw =>
+        rw [TensorProduct.tmul_add, map_add, map_add, Pi.add_apply, hv, hw, map_add, map_add]
+    | tmul a y =>
+        have ha : (a ⊗ₜ[𝓞 K] y : K ⊗[𝓞 K] H) = a • ((1 : K) ⊗ₜ[𝓞 K] y) := by
+          rw [TensorProduct.smul_tmul', smul_eq_mul, mul_one]
+        rw [ha, TensorProduct.tmul_smul, ← algebraMap_smul ℂ a, map_smul, map_smul,
+          Pi.smul_apply, smul_eq_mul, key, map_smul, map_smul, Algebra.smul_def]
   have hb : originalSupportedUnitPointBasis C₀ E σ k =
       X ((1 : ℂ) ⊗ₜ[K] (originalSupportedUnitDetData C₀ E).basis k) := by
     unfold originalSupportedUnitPointBasis
@@ -564,7 +595,7 @@ theorem actualRRRestrictionUnitMetricMatrix_eq_embedding
   unfold actualRRRestrictionUnitMetricMatrix
   rw [LinearMap.toMatrix_apply, Basis.repr_reindex_apply, Pi.basisFun_repr, Equiv.symm_symm,
     LinearEquiv.coe_coe, hb]
-  exact LinearMap.congr_fun hΦ ((originalSupportedUnitDetData C₀ E).basis k)
+  exact hall ((originalSupportedUnitDetData C₀ E).basis k)
 
 /-- (iii) QB is the norm of the native generic evaluation determinant, in EVERY
 ordering of the support. -/
