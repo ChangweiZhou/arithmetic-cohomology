@@ -1,7 +1,21 @@
 # Codex status: Jorgenson degeneration theory
 
-Updated 2026-10-29. Assignment: `CODEX_ASSIGNMENT.md`. Root Lean additions are under
+Updated 2026-10-30. Assignment: `CODEX_ASSIGNMENT.md`. Root Lean additions are under
 `RequestProject/Jorgenson/Degeneration/`; separately owned checked cross-branch inputs are integrated unchanged.
+
+## Latest checked original native Hilbert pairings and receiving-chart bridge
+
+Original scalar and dbar coefficients are literal complex-linear maps. Polarizing the
+PRODUCED native energies gives continuous chart-independent complex point pairings.
+Original integrability and norm laws PRODUCE their native integrals as BOTH ORIGINAL
+scalar/form Hilbert inner products. For an actual supported chart section and EVERY
+original smooth global test, those products reduce EXACTLY to SINGLE receiving-chart
+integrals with original rho*H and H weights. Support and metric cancellation are proved.
+Seven fresh owners/24 ordinary standard-only reports/all types/default limits PASS.
+The next consumer is existing chart weighted adjoint IBP, to PRODUCE supported global
+smooth adjoint/second-order membership and action. This domain step, paper Hodge map,
+cutoff/all-mode compact gluing/relative traces/cusps/full paper remain OPEN.
+Receipt: `verification/jorgenson-degeneration-plumbing-spin-native-pairings-20261030/receipt.json`.
 
 ## Latest checked normalized self-adjoint operator and original full domain
 

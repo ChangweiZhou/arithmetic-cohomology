@@ -1,0 +1,61 @@
+import RequestProject.Jorgenson.Degeneration.SurfaceDbarCoefficientLinear
+import RequestProject.Jorgenson.Degeneration.IntegralComplexPolarization
+import RequestProject.Jorgenson.Degeneration.SurfaceDbarAreaPairing
+import RequestProject.Jorgenson.Degeneration.PlumbingSpinDbarNativePairing
+import RequestProject.Jorgenson.Degeneration.PlumbingSpinNativeLinePairing
+import RequestProject.Jorgenson.Degeneration.PlumbingSpinChartDbarPairing
+import RequestProject.Jorgenson.Degeneration.PlumbingSpinChartLinePairing
+import RequestProject.Jorgenson.Degeneration.PlumbingGraftedMetric
+import RequestProject.Jorgenson.Degeneration.PlumbingSpinNeckModes
+
+#print axioms ArithCoh.Jorgenson.Degeneration.originalDbarCoefficientLinear
+#print axioms ArithCoh.Jorgenson.Degeneration.originalLineCoefficientLinear
+#print axioms ArithCoh.Jorgenson.Degeneration.polarizedRealEnergy
+#print axioms ArithCoh.Jorgenson.Degeneration.polarizedRealEnergy_integrable
+#print axioms ArithCoh.Jorgenson.Degeneration.polarizedRealEnergy_integral
+#print axioms ArithCoh.Jorgenson.Degeneration.weightedComplexPolarization
+#print axioms ArithCoh.Jorgenson.Degeneration.surfaceDbarAreaPairing
+#print axioms ArithCoh.Jorgenson.Degeneration.surfaceDbarAreaPairing_chart
+#print axioms ArithCoh.Jorgenson.Degeneration.surfaceDbarAreaPairing_continuous
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinDbarAreaPairing_integrable
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinDbarAreaPairing_integral
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinNativeLinePairing
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinNativeLinePairing_integrable
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinNativeLinePairing_integral
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinNativeLinePairing_chart
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinNativeLinePairing_continuous
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinNativeLinePairing_norm_sq
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinChartDbarPairing_support
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinChartDbarPairing_integral
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinChartLinePairing_support
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinChartLinePairing_integral
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedMetric_exterior_weight
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedMetric_neck_weight
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedCoreLength_exact
+
+#check @ArithCoh.Jorgenson.Degeneration.originalDbarCoefficientLinear
+#check @ArithCoh.Jorgenson.Degeneration.originalLineCoefficientLinear
+#check @ArithCoh.Jorgenson.Degeneration.polarizedRealEnergy
+#check @ArithCoh.Jorgenson.Degeneration.polarizedRealEnergy_integrable
+#check @ArithCoh.Jorgenson.Degeneration.polarizedRealEnergy_integral
+#check @ArithCoh.Jorgenson.Degeneration.weightedComplexPolarization
+#check @ArithCoh.Jorgenson.Degeneration.surfaceDbarAreaPairing
+#check @ArithCoh.Jorgenson.Degeneration.surfaceDbarAreaPairing_chart
+#check @ArithCoh.Jorgenson.Degeneration.surfaceDbarAreaPairing_continuous
+#check @ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinDbarAreaPairing_integrable
+#check @ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinDbarAreaPairing_integral
+#check @ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinNativeLinePairing
+#check @ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinNativeLinePairing_integrable
+#check @ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinNativeLinePairing_integral
+#check @ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinNativeLinePairing_chart
+#check @ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinNativeLinePairing_continuous
+#check @ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinNativeLinePairing_norm_sq
+#check @ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinChartDbarPairing_support
+#check @ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinChartDbarPairing_integral
+#check @ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinChartLinePairing_support
+#check @ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinChartLinePairing_integral
+#check @ArithCoh.Jorgenson.Degeneration.Plumbing.graftedMetric_exterior_weight
+#check @ArithCoh.Jorgenson.Degeneration.Plumbing.graftedMetric_neck_weight
+#check @ArithCoh.Jorgenson.Degeneration.Plumbing.graftedCoreLength_exact
+#print ArithCoh.Jorgenson.Degeneration.Spin.annulusModeTest
+#print ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinNeckModeNativeCoordinate
