@@ -20,6 +20,23 @@ Updated 2026-10-28 for `codex/mumford-branch` (newest entry first; the 2026-10-1
 This page is the branch's current navigation and proof-boundary summary;
 dated reports remain historical evidence.
 
+## Claude worker G S8a, 2026-10-30: §8 for curves — the 8.4 sign and (8.1.1) in `C.pr` form
+
+New module `Deligne/Sec8Curve` (status doc, "Worker G S8a" and the §8 ledger). **General**
+on every `P1Cover`:
+- `prComm_self`: the branch's symmetry `prComm` is the identity on `⟨L_t, L_t⟩`, so it is not
+  Deligne's symmetry when `deg L` is odd.
+- `prSymm`/`prSymm_self`: `(−1)^{mn}·prComm` gives `(−1)^n` on the diagonal; the degrees are
+  supplied by the caller.
+- `prDiv`: `⟨L_w, L_t⟩ ≃ N_{div σ}(L_t)`.
+- `prSymb_mul`: (8.1.1) for `N = 1`, `⟨σ, f m⟩ = N_D(f)⟨σ, m⟩`.
+
+The correct 8.4 exponent is derived: `n = ∫c¹(Lᵢ)∏_{k≠i,j}c¹(L_k)`, which is `deg L` for curves.
+Still open: identifying `prSymm` with Deligne's symmetry, which needs Weil reciprocity on a
+general `P1Cover`. `N ≥ 2` is out of scope (curves only).
+Receipt `verification/universal_weierstrass/RECEIPT_2026-10-30_S8a_sec8_curves.txt` (7 reports,
+standard axioms).
+
 ## Claude worker F F3, 2026-10-30: `detSES_assoc` name clash fixed
 
 B's `detSES_assoc` (`Deligne/VecBundleAssoc`) is renamed `detSES_assocFilt3`, so `StepComp` and

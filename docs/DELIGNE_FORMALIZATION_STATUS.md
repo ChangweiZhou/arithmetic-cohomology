@@ -16,6 +16,66 @@ is inferred from a smooth-family theorem.
 
 
 
+### Worker G S8a: §8 for curves (`N = 1`): the 8.4 sign and (8.1.1) in `C.pr` form (2026-10-30)
+
+Module `Deligne/Sec8Curve` (namespace `ArithCoh.Deligne.P1Cover`). Receipt
+`verification/universal_weierstrass/RECEIPT_2026-10-30_S8a_sec8_curves.txt`; audit
+`Verification/DeligneS8aAudit.lean` (7 reports, `[propext, Classical.choice, Quot.sound]`).
+Every `P1Cover`, connected nontrivial base.
+
+| Declaration | Statement | Status |
+|---|---|---|
+| `pairDetComm_self_refl` | D3b-1's `pairDetComm O L L LL LL refl` is the identity (any two-chart bundles) | **general**, proved |
+| **`prComm_self`** | `C.prComm t t = refl` on `⟨L_t, L_t⟩` | **general**, proved |
+| `prComm_trans_prComm` | `prComm t a ∘ prComm a t = refl` | **general**, proved |
+| `prSymm a t m n`, **`prSymm_self`** | `(−1)^{mn}·prComm`; on the diagonal `(−1)^n` | **general**; `m`, `n` are caller-supplied (no degree function on `P1Cover`) |
+| **`prDiv σ t`** | `⟨L_w, L_t⟩ ≃ N_{D/S}(L_t|_D) = Hom(det 𝒪_D, det 𝒪_D)`, `D = div σ` (`pairDetGDiv` along `sDiv`, chart frames `sV`) | **general** |
+| `prSymb σ t m`, **`prSymb_mul`**, `prSymb_one` | symbol `⟨σ, m⟩`; **(8.1.1)/(6.1.2a)**: `⟨σ, f m⟩ = N_D(f)·⟨σ, m⟩`; `⟨σ, 1⟩ ↦ id` (6.1.3) | **general**, proved |
+
+**The exponent in 8.4 (derived, since the translation garbles it).** The translated formula
+contains `½∫c¹(Lᵢ)² ∏_{k≠i,j} c¹(L_k)`. That integrand has cohomological degree `N + 1`, not
+`N`. The formula also has an overall factor `½`, which for `N = 1` would give `deg L / 2`, not an
+integer when `deg L` is odd. Both are impossible. The exponent consistent with §6.2 is
+`n = ∫_{X/S} c¹(Lᵢ) ∏_{k ≠ i,j} c¹(L_k)`. Reason: by multilinearity, restrict to the curve
+`Y = ⋂_{k≠i,j} D_k`, where the swap is the §6.2 symmetry of `⟨L|_Y, L|_Y⟩`, i.e.
+`(−1)^{deg L|_Y}`. For `N = 1` this gives `n = deg L`. On `ℙ¹_S` the symbol-side sign is D3's
+`symmetry_sign` (`(−1)^{d²} = (−1)^d`, from `weil_reciprocity`'s `(−1)^{deg f · deg g}`).
+
+**Comparison.**
+- *With D3d-4a.* D3d-4a's sign `(−1)^{(a+b)·deg D}` is a different sign: it is the
+  window/model normalization of the two divisor steps in (7.5.1), not a symmetry. It is `+1` on the
+  instances.
+- *With `prComm`.* `prComm` is the ungraded swap on `Hom(λL ⊗ λM, λ(LM) ⊗ λ𝒪)`, and
+  `prComm_self` shows it is trivial on the diagonal. So **`prComm` is not Deligne's symmetry when
+  `deg L` is odd.**
+- *Expected form of Deligne's symmetry.* In Deligne's graded `λ`, the virtual objects `L − 𝒪` and
+  `M − 𝒪` have degrees `deg L` and `deg M`, and the Koszul rule predicts Deligne's symmetry to be
+  `(−1)^{deg L · deg M}·prComm`, i.e. `prSymm` with the true degrees.
+- *Still open.* This identification is **not proved**. The remaining steps are:
+  1. a degree function on `L_u`;
+  2. the comparison of `prSymm` with the symbol swap under `prDiv` for two disjoint moving
+     sections, which is Weil reciprocity on a general `P1Cover`. That reciprocity is open: D3d-2c's
+     `reciprocity` gives only an uncomputed character `χ`.
+- *Consequence for MT1/MG6.* `thetaBeta`, `thetaSω` and `thetaGamma` use the unsigned `prComm`.
+  They are isomorphisms, but their canonicity is up to these signs.
+
+### §8 ledger (worker D draft; completed by worker G, 2026-10-30): "The integral of a product of first Chern classes: general case (sketch)"
+
+Source: `docs/references/deligne_determinant_cohomology_en.tex`, lines 3035–3127. §8 is the
+relative-dimension-`N` generalization of §6. **Scope: curves only (user decision, 2026-10-30).**
+Every `N ≥ 2` statement is **out of scope (curves only)**, not open. It would need a
+higher-dimensional chart framework (`N`-fold intersections of divisors, norms of virtual finite
+flat covers of `N`-fold intersections). No such framework exists on this branch, and none is
+being built.
+
+| Statement | Content | `N = 1` status | `N ≥ 2` |
+|---|---|---|---|
+| 8.1, (8.1.1) | `⟨ℓ₀,…,fℓᵢ,…,ℓ_N⟩ = f(Zᵢ)⟨ℓ₀,…,ℓ_N⟩`; chain independence by Weil reciprocity | (8.1.1) in `C.pr` form, slot of the second section: **proved** (`prSymb_mul`, S8a). Slot of the first section: D3d-2c `reciprocity` (uncomputed character `χ`); `χ = f(div ·)` and Weil reciprocity on general `P1Cover`s: **open**; on `ℙ¹_S` **proved** (D3 `weil_reciprocity`, `effTrans_symbol`). Canonicity of `⟨,⟩` independent of choices: `canonBiadd`/`presBiadd_indep` (D3d-3) | out of scope (curves only) |
+| 8.2 | auxiliary very ample `A`, `ℓᵢ = ℓᵢ′/ℓᵢ″`, regularity, `f(Zᵢ)` as a norm | the moving lemma D3c-1/2, D3d-3 presentations (`exists_section`, `MovSec`, `Pres`, regular `1 + yc`, flatness of `A₀/s₀`): **proved** on `P1Cover` | out of scope (curves only) |
+| 8.3, (8.3.1), (8.3.2) | metric by integrals over `D(J)` | `N = 1` is (6.3.1): analytic, Jorgenson side | out of scope (curves only) |
+| 8.4 | symmetry `α(σ)`; `(−1)^n` when `Lᵢ = Lⱼ`, `n = ∫c¹(Lᵢ)∏_{k≠i,j}c¹(L_k)` (derived above) | `n = deg L`. `prComm_self` (the ungraded swap is `+1`), `prSymm_self` (`(−1)^n` with supplied `n`): **proved**. `prSymm` = Deligne's symmetry: **open** (needs a degree on `L_u` and Weil reciprocity on `P1Cover`). `ℙ¹_S` symbol side: **proved** (`symmetry_sign`) | out of scope (curves only) |
+| Prop. 8.5, (8.5.1) | `c¹⟨L₀,…,L_N⟩ = ∫ Π c¹(Lᵢ)` | `N = 1` is (6.6.1): analytic, Jorgenson side | out of scope (curves only) |
+
 ### Worker E MT7b: fibre-product models of isomorphic windows; principal quotients; moving sections on `C_S` (2026-10-30)
 
 Modules `Deligne/BCFp.lean`, `Deligne/BCMov.lean`. Receipt
@@ -54,27 +114,6 @@ Module `Deligne/MonogenicCoverIso` (namespace `ArithCoh.Deligne.Mgc`). Receipt
 For C/E: base-change results stated on `D.cover.baseChange S` (lines `L_u`, `λ`, `pr`) transfer to
 `(D.bc S).cover` by `lamIso`/`prIso` of `bcCoverIso`. Not proved: `lamIso` of a composite is the
 composite; compatibility of `prIso` with `canonBiadd`, `prComm`, `prOne`.
-
-### §8 ledger (worker D, draft, 2026-10-30): "The integral of a product of first Chern classes: general case (sketch)"
-
-Source: `docs/references/deligne_determinant_cohomology_en.tex`, lines 3035–3127. §8 is the
-relative-dimension-`N` generalization of §6. The chart track works with curves (`N = 1`), where
-§8 reduces to §6/§7; for `N ≥ 2` there is no framework on this branch.
-
-| Statement | Content | Status |
-|---|---|---|
-| 8.1, (8.1.1) | `⟨ℓ₀,…,fℓᵢ,…,ℓ_N⟩ = f(Zᵢ)⟨ℓ₀,…,ℓ_N⟩`; independence of the chain by Weil reciprocity | `N = 1`: the norm relation and reciprocity of §6 (D3, D3d-2c frame steps, `pairDetDivisor`): **proved** on two-chart curves. `N ≥ 2`: **open** |
-| 8.2 | auxiliary very ample `A`, `ℓᵢ = ℓᵢ′/ℓᵢ″`, regularity on intersections, `f(Zᵢ)` as a norm of a virtual finite flat cover | `N = 1`: the moving lemma D3c-1/2 (`exists_section`, `secDiv`, regular `1 + yc`) is the analogue: **proved** on `P1Cover`. `N ≥ 2`: **open** |
-| 8.3, (8.3.1), (8.3.2) | metric `log‖⟨ℓ₀,…,ℓ_N⟩‖` by integrals over `D(J)` | analytic: **open** here (Jorgenson side) |
-| 8.4 | symmetry `α(σ)`; sign `(−1)^n` when `Lᵢ = Lⱼ` | `N = 1`: `pairDetComm`/`prComm` (symmetry) **proved**; the sign `(−1)^n` for `L = M` is **open** (not stated on the chart track). `N ≥ 2`: **open** |
-| Prop. 8.5, (8.5.1) | `c¹⟨L₀,…,L_N⟩ = ∫ Π c¹(Lᵢ)` | analytic: **open** here |
-
-**Handoff (worker D stopped here for context).** Next steps for §8 on the chart track:
-(a) the `N = 1` sign of 8.4: on `C.pr t t`, `prComm t t` versus the identity, expected
-`(−1)^{deg …}`-type sign; compare with D3d-4a's sign of (7.5.1);
-(b) restate (8.1.1) for `N = 1` in `C.pr` form (`P1Cover.secDiv` + `pairDetGDiv`), which the
-existing divisor steps already give modulo packaging;
-(c) record that `N ≥ 2` needs a higher-dimensional chart framework (not present).
 
 ### Worker D MG6: hyperelliptic curves of every genus; 9.9(iii) with only Mumford (2026-10-30)
 
