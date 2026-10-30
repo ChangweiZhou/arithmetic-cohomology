@@ -206,7 +206,30 @@ All **general**. Namespace `ArithCoh.Deligne.RR`.
   **`SES.ic2Add_indep`** (any model `σ` of the sequence and any models of `D, D', D''`).
   For `CBun`s use `B.toVBun.toRRBunModel` (`lam` unchanged, `rfl`); `pairLine` is then `pairDet O D' D'' D`.
 
-Open in §9 inputs: base change of `lamAdd`; iterated filtrations with associativity;
+VB4 (receipt `RECEIPT_2026-10-30_VB4_vector_bundle_rr12.txt`, audit `Verification/DeligneVB4Audit.lean`).
+
+- `VecBundleP1Mat` (namespace `ArithCoh.Deligne.P1Cover`, **general**, any ring, any `P1Cover`):
+  `mulMat_add`, `mulMat_zero`, `mulMatHom`, `e01_mul_ρ1 : C.e01 (u * C.ρ1 c) = rB (C.mulMat u * C.g) (C.e1 c)`;
+  `vbm G : Matrix (Fin (n * C.d)) (Fin (n * C.d)) R[T;T⁻¹]` (block matrix `(mulMat (G i j) * g)`, via
+  `Matrix.comp` and `finProdFinEquiv`), `vbm'`; `vbm_mul (h : G * G' = 1) : C.vbm G * C.vbm' G' = 1`,
+  `vbm'_mul`; `blockEquiv`; `vr0`, `vr1 G` (`c ↦ G · ρ₁ c`);
+  `vco_r0 : C.blockEquiv n C.e01 (C.vr0 a) = iA R (n * C.d) (C.blockEquiv n C.e0 a)`,
+  **`vco_r1 : C.blockEquiv n C.e01 (C.vr1 G c) = rB (C.vbm G) (C.blockEquiv n C.e1 c)`**
+  (`π_* E_G` is the `ℙ¹_R`-bundle of transition `vbm G`; item 2 of the §9 inputs).
+- `VecBundleP1`: `topWedge_transition (G : Matrix (Fin n) (Fin n) A) : ιMulti A n (fun i => G *ᵥ Pi.single i 1) =
+  G.det • ιMulti A n (fun i => Pi.single i 1)` (**general**); `vbun G G' hGG hG'G : VBun R C.A0 C.A1`
+  (connected base; `rk = n`, `vbun_rk`), `detUnit G G' hGG hG'G : C.A01ˣ` (`det G`),
+  `detBun … := C.L (C.detUnit …)`.
+- `VecBundleRR` (namespace `ArithCoh.Deligne.RR.P1C`): **`rr12Vec Ω G G' hGG hG'G μ`**:
+  `⨂^12 (C.vbun …).lam ⊗ ⨂^12 (ic2 R (C.vbun …).lam (C.L 1).lam (C.detBun …).lam (C.vbun …).rk) ≃
+  ⨂^n (C.pr Ω.w Ω.w) ⊗ ⨂^6 (C.pr (C.detUnit …) (C.detUnit … * Ω.w⁻¹))` (A's `rr12Omega`; **general** given
+  `OmegaData` and Mumford); **`rr12VecP1 G G' hGG hG'G`** (`P1Cover.self`, `selfOmega`,
+  `p1Mumford`): hypothesis-free (**instance**, `ℙ¹_R`).
+- `VecBundleAddBC` (**general**): `CxSES.baseChange`; `detSESK_baseChange : bcDet S (detSESK P … (φ' ⊗ₜ φ'')) =
+  detSESK (P.baseChange S) … (bcDet S φ' ⊗ₜ bcDet S φ'')`; `SES.Model.add_baseChange`.
+  Packaging this as `SES.baseChange` of bundles (flat `E''`) is not done.
+
+Open in §9 inputs: `SES.baseChange` of bundles; iterated filtrations with associativity;
 `π_*` of a rank-`r` bundle on `P1Cover`. (Superseded line below kept for VB1 history.)
 
 Open after VB1: the bundle-level additivity `λ(E) ≅ λ(E') ⊗ λ(E'')` (packaging

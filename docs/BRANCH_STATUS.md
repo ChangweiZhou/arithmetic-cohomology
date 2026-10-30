@@ -69,6 +69,22 @@ leaves only (7.5.1) for `θ = 𝒪(−1)` as a hypothesis. **Instance only.** Ag
 Mumford's canonical isomorphism (up to sign) is not proved.
 Receipt `verification/universal_weierstrass/RECEIPT_2026-10-30_MT2_p1_mumford.txt` (11 reports,
 standard axioms).
+## Claude worker B VB4, 2026-10-30: Theorem 9.9(iii) for actual rank-`n` bundles; `π_*` on `P1Cover`; base change of `lamAdd`
+
+New modules: `Deligne/VecBundleP1Mat`, `VecBundleP1`, `VecBundleRR`, `VecBundleAddBC` (status doc, "§9 inputs").
+- `P1Cover.vbm G`, `vbm_mul`, `vbm'_mul`, `vco_r0`, `vco_r1`: `π_*` of the rank-`n` bundle with
+  transition `G ∈ GL_n(A₀₁)` is the vector bundle on `ℙ¹_R` with transition matrix `vbm G`.
+  **General.**
+- `P1Cover.vbun G G' h h' : VBun R C.A0 C.A1` (window model of D4d-1). `P1Cover.detBun = L_{det G}`, with
+  `topWedge_transition` (`⋀ⁿ G` acts on `e₁ ∧ … ∧ eₙ` as `det G`). **General** (connected base).
+- `RR.P1C.rr12Vec Ω G G' h h' μ`: 9.9(iii) with `λ(E) = E.lam`, rank `E.rk`, and `det E`
+  constructed. **General** given `OmegaData` and Mumford.
+- `RR.P1C.rr12VecP1 G G' h h'`: hypothesis-free 9.9(iii) for every rank-`n` chart bundle on `ℙ¹_R`.
+  **Instance.**
+- `detSESK_baseChange`, `SES.Model.add_baseChange`: additivity commutes with base change on
+  models. **General.**
+Receipt `verification/universal_weierstrass/RECEIPT_2026-10-30_VB4_vector_bundle_rr12.txt` (18 reports).
+
 ## Claude worker B VB3, 2026-10-30: additivity (9.7.9) of `I c²` on extensions
 
 New modules: `Deligne/VecBundleIc2Lines`, `VecBundleIc2`, `VecBundleIc2Bun` (status doc, "§9 inputs").
