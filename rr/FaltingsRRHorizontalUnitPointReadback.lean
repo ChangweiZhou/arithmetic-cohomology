@@ -525,8 +525,18 @@ theorem frrUnitQuotientEquiv_sections
   rw [h3]
   rfl
 
+omit [IsIntegral E.D] in
+/-- Codex's unit sections map is the literal H0 section map. -/
+theorem frrUnitSectionsEquiv_eq_H0
+    (y : HR (baseHom (E.ι ≫ C.f)) (SheafOfModules.unit E.D.ringCatSheaf) 0) :
+    (actualHorizontalUnitH0SectionsEquiv C E y : Γ(E.D, ⊤)) =
+      H0AddEquiv (modAb (SheafOfModules.unit E.D.ringCatSheaf)) ⊤ y := by
+  unfold actualHorizontalUnitH0SectionsEquiv
+  rfl
+
 variable [IsIntegral C.X]
 
+set_option maxHeartbeats 2000000 in
 /-- (ii) Every entry of the retained unit metric matrix is the native generic
 evaluation of the SAME DB basis vector at the SAME support point. -/
 theorem actualRRRestrictionUnitMetricMatrix_eq_embedding
@@ -558,8 +568,8 @@ theorem actualRRRestrictionUnitMetricMatrix_eq_embedding
       τ (actualHorizontalUnitH0GenericEquiv C E (1 ⊗ₜ[𝓞 K] y)) := by
     have hR : τ (actualHorizontalUnitH0GenericEquiv C E (1 ⊗ₜ[𝓞 K] y)) =
         actualHorizontalResidueSupportCoordinateMap C E σ j
-          (actualHorizontalUnitH0SectionsEquiv C E y) := by
-      rw [actualHorizontalUnitH0GenericEquiv_tmul]
+          (H0AddEquiv (modAb (SheafOfModules.unit E.D.ringCatSheaf)) ⊤ y) := by
+      rw [actualHorizontalUnitH0GenericEquiv_tmul, ← frrUnitSectionsEquiv_eq_H0]
       rfl
     rw [hR]
     have hX : X ((1 : ℂ) ⊗ₜ[K] ((1 : K) ⊗ₜ[𝓞 K] y)) =
@@ -575,8 +585,10 @@ theorem actualRRRestrictionUnitMetricMatrix_eq_embedding
     rw [frrUnitMetricEvaluation_scalar]
     rw [frrUnitQuotientH0_scalar]
     rw [frrUnitQuotientEquiv_sections]
-    rw [(originalSupportedUnitQuotientEquiv C₀ E).apply_symm_apply y]
-    exact hP _
+    have hy := (originalSupportedUnitQuotientEquiv C₀ E).apply_symm_apply y
+    refine (hP _).trans ?_
+    exact congrArg (actualHorizontalResidueSupportCoordinateMap C E σ j)
+      (congrArg (H0AddEquiv (modAb (SheafOfModules.unit E.D.ringCatSheaf)) ⊤) hy)
   have hall (v : K ⊗[𝓞 K] H) : EU (X ((1 : ℂ) ⊗ₜ[K] v)) j =
       τ (actualHorizontalUnitH0GenericEquiv C E v) := by
     induction v using TensorProduct.induction_on with
