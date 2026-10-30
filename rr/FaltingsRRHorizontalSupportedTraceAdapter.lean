@@ -31,12 +31,15 @@ attribute [local instance] actualBasicSectionsCoordinateAlgebra localTraceCoordi
 variable {K : Type} [Field K] [NumberField K]
   (C : LCIProjectiveFlatRelativeCurve K) (E : RelEffCartierDivisor C.f)
 
+omit [NumberField K] in
+private theorem supportedTraceAdapter_span_mul (x y : K) :
+    Submodule.span (𝓞 K) {x} * Submodule.span (𝓞 K) {y} = Submodule.span (𝓞 K) {x * y} := by
+  rw [Submodule.span_mul_span, Set.singleton_mul_singleton]
+
 /-- Our DW is literally Codex's native residue H0 determinant lattice. -/
 theorem originalAdjunctionDualQuotientDet_eq_actualResidue :
     originalAdjunctionDualQuotientDet C E = (actualHorizontalResidueH0DetData C E).lattice :=
   rfl
-
-variable [IsIntegral E.D]
 
 /-- Our DB data is literally Codex's native unit H0 determinant data. -/
 theorem originalSupportedUnitDetData_eq_actualUnit :
@@ -49,6 +52,8 @@ theorem originalSupportedUnitDetData_lattice_eq_actualUnit :
     (originalSupportedUnitDetData C.toProjectiveFlatRelativeCurve E).lattice =
       (actualHorizontalUnitH0DetData C E).lattice :=
   rfl
+
+variable [IsIntegral E.D]
 
 local instance supportedTraceAdapterGenericField :
     Field (primeHorizontalGenericField C.toProjectiveFlatRelativeCurve E) :=
@@ -180,13 +185,13 @@ theorem actualHorizontalSupportedResidueTraceScalar_product_originalDB :
   have hd0 := actualHorizontalSupportedUnitDetScalar_ne_zero C E
   have hinv : Submodule.span (𝓞 K) {(actualHorizontalSupportedUnitDetScalar C E)⁻¹} *
       Submodule.span (𝓞 K) {actualHorizontalSupportedUnitDetScalar C E} = 1 := by
-    rw [Submodule.span_singleton_mul_span_singleton, inv_mul_cancel₀ hd0,
+    rw [supportedTraceAdapter_span_mul, inv_mul_cancel₀ hd0,
       ← Submodule.one_eq_span]
   change Submodule.span (𝓞 K) {actualHorizontalSupportedResidueTraceScalar C E k V hV hj ha *
       (actualHorizontalSupportedUnitDetScalar C E)⁻¹} *
     (((actualHorizontalUnitH0DetData C E).lattice : Submodule (𝓞 K) K) *
       ((actualHorizontalResidueH0DetData C E).lattice : Submodule (𝓞 K) K)) = 1
-  rw [← hd, ← Submodule.span_singleton_mul_span_singleton]
+  rw [← hd, ← supportedTraceAdapter_span_mul]
   calc _ = Submodule.span (𝓞 K) {actualHorizontalSupportedResidueTraceScalar C E k V hV hj ha} *
         (Submodule.span (𝓞 K) {(actualHorizontalSupportedUnitDetScalar C E)⁻¹} *
           Submodule.span (𝓞 K) {actualHorizontalSupportedUnitDetScalar C E}) *
@@ -255,4 +260,9 @@ theorem originalAdjunctionCanonicalScalar_normProduct_eq_trace :
       (Units.ne_zero (ActualRR.fractionalCoordinates (originalAdjunctionDualQuotientDet C E))))
   exact mul_right_cancel₀ (mul_ne_zero hB hW) (h1.trans h2.symm)
 
+#print axioms originalSupportedResidueTraceScalar_logNormProduct
+#print axioms actualHorizontalSupportedResidueTraceScalar_product_originalDB
+#print axioms originalSupportedResidueTraceScalar_span_eq_codex
+#print axioms originalAdjunctionCanonicalScalar_eq_unit_smul_trace
+#print axioms originalAdjunctionCanonicalScalar_normProduct_eq_trace
 end ArithCoh.Faltings.RiemannRochConstruction
