@@ -1,0 +1,83 @@
+'ArithCoh.Deligne.arithmeticNativeCubeHomContraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+ArithCoh.Deligne.arithmeticNativeCubeHomContraction {K : Type} [Field K] [NumberField K]
+  (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K) (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f)
+  (L N : C.X.Modules) (hL : ArithCoh.RelativeCanonical.LocallyRankOne L)
+  (hN : ArithCoh.RelativeCanonical.LocallyRankOne N) :
+  TensorProduct (NumberField.RingOfIntegers K)
+      (↥↑(ArithCoh.Deligne.assemblySupportLine✝ C E N hN) →ₗ[NumberField.RingOfIntegers K]
+        ↥↑(ArithCoh.Deligne.assemblySupportLine✝¹ C E (ArithCoh.RelativeCanonical.sheafTensor L N) ⋯))
+      (ArithCoh.Deligne.arithmeticPairingLine C
+        (ArithCoh.DRR.Divisor.twistDown E.ι (SheafOfModules.unit C.X.ringCatSheaf)) L ⋯
+        hL) ≃ₗ[NumberField.RingOfIntegers K]
+    NumberField.RingOfIntegers K
+'ArithCoh.Deligne.arithmeticNegativeHomCubeOfModels' depends on axioms: [propext, Classical.choice, Quot.sound]
+ArithCoh.Deligne.arithmeticNegativeHomCubeOfModels {K : Type} [Field K] [NumberField K]
+  (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K) (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f)
+  (L N : C.X.Modules) (hL : ArithCoh.RelativeCanonical.LocallyRankOne L)
+  (hN : ArithCoh.RelativeCanonical.LocallyRankOne N)
+  (M : ArithCoh.Deligne.arithmeticLineModel C (ArithCoh.DRR.Divisor.twistDown E.ι N))
+  (T : ArithCoh.Deligne.arithmeticLineModel C N)
+  (B :
+    ArithCoh.Deligne.arithmeticLineModel C
+      (ArithCoh.RelativeCanonical.sheafTensor L (ArithCoh.DRR.Divisor.twistDown E.ι N)))
+  (Q :
+    ArithCoh.Deligne.arithmeticLineModel C
+      (ArithCoh.DRR.Divisor.twistDown E.ι (ArithCoh.RelativeCanonical.sheafTensor L N)))
+  (V : ArithCoh.Deligne.arithmeticLineModel C (ArithCoh.RelativeCanonical.sheafTensor L N)) :
+  (TensorProduct (NumberField.RingOfIntegers K) (ArithCoh.SerreLambda.arithmeticLambdaLine C L hL)
+        (ArithCoh.Deligne.arithmeticLambdaLineOfModel C M) →ₗ[NumberField.RingOfIntegers K]
+      TensorProduct (NumberField.RingOfIntegers K) (ArithCoh.Deligne.arithmeticLambdaLineOfModel C B)
+        (ArithCoh.SerreLambda.arithmeticLambdaLine C (SheafOfModules.unit C.X.ringCatSheaf)
+          ⋯)) ≃ₗ[NumberField.RingOfIntegers K]
+    TensorProduct (NumberField.RingOfIntegers K)
+      (TensorProduct (NumberField.RingOfIntegers K) (ArithCoh.SerreLambda.arithmeticLambdaLine C L hL)
+          (ArithCoh.Deligne.arithmeticLambdaLineOfModel C T) →ₗ[NumberField.RingOfIntegers K]
+        TensorProduct (NumberField.RingOfIntegers K) (ArithCoh.Deligne.arithmeticLambdaLineOfModel C V)
+          (ArithCoh.SerreLambda.arithmeticLambdaLine C (SheafOfModules.unit C.X.ringCatSheaf) ⋯))
+      (ArithCoh.Deligne.arithmeticPairingLine C
+        (ArithCoh.DRR.Divisor.twistDown E.ι (SheafOfModules.unit C.X.ringCatSheaf)) L ⋯ hL)
+'ArithCoh.Deligne.arithmeticNegativeHomCubeModelSquare' depends on axioms: [propext, Classical.choice, Quot.sound]
+ArithCoh.Deligne.arithmeticNegativeHomCubeModelSquare {K : Type} [Field K] [NumberField K]
+  (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K) (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f)
+  (L N : C.X.Modules) (hL : ArithCoh.RelativeCanonical.LocallyRankOne L)
+  (hN : ArithCoh.RelativeCanonical.LocallyRankOne N)
+  (M P : ArithCoh.Deligne.arithmeticLineModel C (ArithCoh.DRR.Divisor.twistDown E.ι N))
+  (T U : ArithCoh.Deligne.arithmeticLineModel C N)
+  (B D :
+    ArithCoh.Deligne.arithmeticLineModel C
+      (ArithCoh.RelativeCanonical.sheafTensor L (ArithCoh.DRR.Divisor.twistDown E.ι N)))
+  (Q S :
+    ArithCoh.Deligne.arithmeticLineModel C
+      (ArithCoh.DRR.Divisor.twistDown E.ι (ArithCoh.RelativeCanonical.sheafTensor L N)))
+  (V W : ArithCoh.Deligne.arithmeticLineModel C (ArithCoh.RelativeCanonical.sheafTensor L N)) : Prop
+'ArithCoh.Deligne.arithmeticNegativeHomCubeOfModels_natural' depends on axioms: [propext, Classical.choice, Quot.sound]
+ArithCoh.Deligne.arithmeticNegativeHomCubeOfModels_natural {K : Type} [Field K] [NumberField K]
+  (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K) (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f)
+  (L N : C.X.Modules) (hL : ArithCoh.RelativeCanonical.LocallyRankOne L)
+  (hN : ArithCoh.RelativeCanonical.LocallyRankOne N)
+  (M P : ArithCoh.Deligne.arithmeticLineModel C (ArithCoh.DRR.Divisor.twistDown E.ι N))
+  (T U : ArithCoh.Deligne.arithmeticLineModel C N)
+  (B D :
+    ArithCoh.Deligne.arithmeticLineModel C
+      (ArithCoh.RelativeCanonical.sheafTensor L (ArithCoh.DRR.Divisor.twistDown E.ι N)))
+  (Q S :
+    ArithCoh.Deligne.arithmeticLineModel C
+      (ArithCoh.DRR.Divisor.twistDown E.ι (ArithCoh.RelativeCanonical.sheafTensor L N)))
+  (V W : ArithCoh.Deligne.arithmeticLineModel C (ArithCoh.RelativeCanonical.sheafTensor L N)) :
+  ArithCoh.Deligne.arithmeticNegativeHomCubeModelSquare C E L N hL hN M P T U B D Q S V W
+EVERY ORIGINAL NEGATIVE HOM VECTOR:
+TensorProduct (NumberField.RingOfIntegers K) (ArithCoh.SerreLambda.arithmeticLambdaLine C L hL)
+    (ArithCoh.Deligne.arithmeticLambdaLineOfModel C M) →ₗ[NumberField.RingOfIntegers K]
+  TensorProduct (NumberField.RingOfIntegers K) (ArithCoh.Deligne.arithmeticLambdaLineOfModel C B)
+    (ArithCoh.SerreLambda.arithmeticLambdaLine C (SheafOfModules.unit C.X.ringCatSheaf) ⋯)
+WHOLE ACTUAL ORIGINAL MODEL CUBE SQUARE:
+(ArithCoh.Deligne.assemblyNegative✝ (ArithCoh.Deligne.arithmeticNegativeCubeModelHead C E L N hL hN P U D S W)
+      (ArithCoh.Deligne.arithmeticNativeCubeHomContraction C E L N hL hN))
+    ((ArithCoh.Deligne.arithmeticNegativeCubeHomChange C L hL M P B D) x) =
+  (TensorProduct.congr (ArithCoh.Deligne.arithmeticNegativeCubeHomChange C L hL T U V W)
+      (LinearEquiv.refl (NumberField.RingOfIntegers K)
+        (ArithCoh.Deligne.arithmeticPairingLine C
+          (ArithCoh.DRR.Divisor.twistDown E.ι (SheafOfModules.unit C.X.ringCatSheaf)) L ⋯ hL)))
+    ((ArithCoh.Deligne.assemblyNegative✝¹ (ArithCoh.Deligne.arithmeticNegativeCubeModelHead C E L N hL hN M T B Q V)
+        (ArithCoh.Deligne.arithmeticNativeCubeHomContraction C E L N hL hN))
+      x)

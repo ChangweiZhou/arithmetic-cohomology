@@ -14,6 +14,23 @@ whole-paper or whole-branch completion receipt.
 
 
 
+
+### Checked original cube in Hom presentation (2026-10-30)
+
+`ArithmeticNegativeHomCubeModels` now consumes the actual original head,
+SAME native determinant tensor norm/contraction and canonical ORIGINAL
+negative-pairing factor. The actual negative cube Hom arrow and WHOLE
+five-model square hold for EVERY original vector. No cube/contraction/
+compatibility/metric endpoint is supplied. Canonical pointwise Hom Module
+aliases are rfl-identical to existing actions. Receipt:
+`verification/codex-deligne-actual-hom-cube-models-20261030/receipt.json`.
+
+Next attach original CrossEffect pairing carriers and their model naturality,
+then graded/iteration/cover/base-change/arbitrary-line coherence. L/unit models
+and canonical negative factor remain fixed in this checked result. Ic²/9.8/9.9,
+independent Mumford12,derived RΓ/Serre and SAME-map metrics remain OPEN.
+Full Deligne paper formalization stays ACTIVE.
+
 ### Checked whole actual cube head (2026-10-30)
 
 `ArithmeticNegativeCubeModelHead` consumes the produced original insertion
