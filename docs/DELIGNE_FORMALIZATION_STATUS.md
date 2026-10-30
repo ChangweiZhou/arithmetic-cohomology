@@ -16,6 +16,23 @@ is inferred from a smooth-family theorem.
 
 
 
+### Worker D MG4: the polynomial identity, literal `Θ = Tr(·/∂F₀)`, `Θ` vs. the invariant differential (2026-10-30)
+
+Modules `Deligne/MonogenicDeriv`, `Deligne/MonogenicEta`. Receipt
+`verification/universal_weierstrass/RECEIPT_2026-10-30_MG4_deriv_eta.txt`; audit
+`Verification/DeligneMG4Audit.lean` (7 reports, `[propext, Classical.choice, Quot.sound]`).
+
+| Declaration | Statement | Status |
+|---|---|---|
+| `MonoData.subst_F0` | `F₀(y⁻¹, y^{-m}Y) = y^{-m(n+1)} F₁(Y)` in `R[y^±][Y]`, i.e. `F₀(x, xᵐY) = x^{m(n+1)} F₁(Y)`; **derived** from `hrel` (degree `≤ n` difference vanishing at `r₁`), no new field | **general**, proved |
+| `MonoData.rho0_mk`, `rho0_derivative` | `ρ₀(p(r₀)) = (subst p)(r₁)`; `ρ₀(∂F₀(r₀)) = x^{mn} ∂F₁(r₁)` | **general**, proved |
+| **`MonoData.theta_trace0`** | `Θ(ρ₀(∂F₀(r₀)) · z) = Tr_{A₀₁/R[x^±]}(z)`: **`Θ = Tr(·/∂F₀)` literally** | **general**, proved |
+| `coeffXi_eq_theta`, **`wRes_eq_theta`** | D4b-2b's residue pairing `wRes c c' = coeff_{x²y⁻¹}(cc')` (Čech data of `ω` in the frame of the invariant differential `η`) equals `Res_{z=0}(Θ(cc') dz)` | **instance** (Weierstrass), proved (`rfl`) |
+
+So on the Weierstrass family `η` corresponds to `Θ·dz` with no sign or unit
+(`η = dx/(2y+a₁x+a₃) = dy/∂ₓzPoly`), and MG2's trivialization `ω = L_1` is the one by `η`.
+This closes MG2's caveat and MG3's "not formalized" item.
+
 ### Worker D MG3: Euler's trace formula; `Θ` is the trace-dual generator (2026-10-30)
 
 Module `Deligne/MonogenicTrace`. Receipt
@@ -29,9 +46,7 @@ Module `Deligne/MonogenicTrace`. Receipt
 | **`Mgc.trace_eq_ell`** | `Algebra.trace B (B[X]/(f)) z = ℓ(f′(r) z)`, `f` monic, any commutative ring `B` | **general**, proved |
 | `MonoData.theta_trace` | `Θ(∂F₁(r₁) z) = x^{-mn} · invert (Tr_{A₀₁/R[y^±]} z)` | **general**, proved |
 
-So `theta` is `x^{-mn} Tr(·/∂F₁)`. Not formalized: `ρ₀(∂F₀(r₀)) = x^{mn} ∂F₁(r₁)`, the
-literal form `Θ = Tr(·/∂F₀)`; it needs the polynomial identity `F₀(x, xᵐY) = x^{m(n+1)} F₁(Y)`,
-which `MonoData` does not record (only its evaluation `hrel`).
+So `theta` is `x^{-mn} Tr(·/∂F₁)`; the literal form `Θ = Tr(·/∂F₀)` is MG4's `theta_trace0`.
 
 ### Worker D MG2: the Weierstrass family as a monogenic `P1Cover`; unconditional 9.9(iii) (2026-10-30)
 
@@ -60,8 +75,7 @@ Reused: MG1 (`MonoData`, `omega`); UniversalWeierstrass `yPoly`, `zPoly`, `resY`
 `thetaOmega`; B's `rr12Vec`. New: the declarations above.
 
 Caveats: `wMumford` is normalized by `Δ` (unique up to one global sign, MT4); `ω` is identified
-with `L_1` through `Θ`, i.e. `ω` is trivialized by `η = Θ` itself. Comparison of `Θ` with the
-invariant differential of D4b-2b is not formalized.
+with `L_1` through `Θ`; MG4's `wRes_eq_theta` shows this is the invariant differential's frame.
 ### Worker C MT6d: base change of the pairing lines; reduction of `canonBiadd` (2026-10-30)
 
 Module `Deligne/PairBaseChange.lean`. Receipt
@@ -982,6 +996,7 @@ Worker D (MG1, `Deligne/MonogenicOmega.lean`, namespace `ArithCoh.Deligne.Mgc.Mo
   `C = D.cover`; Mumford `μ` is the only hypothesis.
 - `D.thetaMono w hw hs μ : ⨂^4 ((λS⊗λS)⊗λ𝒪) ≃ R`.
 - `D.theta_trace z` (MG3): `Θ(∂F₁ · z) = x^{-mn} Tr(z)`; `Mgc.trace_eq_ell` (Euler).
+- `D.theta_trace0 z` (MG4): `Θ(∂F₀ · z) = Tr(z)`; `wRes_eq_theta` (MG4): `η ↔ Θ dz`.
 
 Worker A (RR7, `Deligne/RRSelf.lean`), instance `ℙ¹_R`:
 - `rr12P1Line R t r : ⨂^12 λE ⊗ ⨂^12 ic2 ≃ ⨂^r ⟨ω,ω⟩ ⊗ ⨂^6 ⟨L_t, L_t ω⁻¹⟩`, no hypotheses.

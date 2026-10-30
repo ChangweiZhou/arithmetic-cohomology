@@ -20,6 +20,14 @@ Updated 2026-10-28 for `codex/mumford-branch` (newest entry first; the 2026-10-1
 This page is the branch's current navigation and proof-boundary summary;
 dated reports remain historical evidence.
 
+## Claude worker D MG4, 2026-10-30: polynomial identity; literal `Θ = Tr(·/∂F₀)`; `η = Θ dz`
+
+New modules `Deligne/MonogenicDeriv`, `MonogenicEta`. General: `subst_F0`
+(`F₀(x, xᵐY) = x^{m(n+1)}F₁(Y)`, derived from `hrel`), `rho0_derivative`, `theta_trace0`
+(`Θ(∂F₀ · z) = Tr z`). Instance: `wRes_eq_theta` (D4b-2b's `η`-pairing is `Res(Θ(·) dz)`).
+Receipt `verification/universal_weierstrass/RECEIPT_2026-10-30_MG4_deriv_eta.txt` (7 reports,
+standard axioms).
+
 ## Claude worker D MG3, 2026-10-30: Euler's trace formula
 
 New module `Deligne/MonogenicTrace`. General: `trace_eq_ell` (`Tr_{A/B}(z) = ℓ(f′(r) z)` for

@@ -1,0 +1,82 @@
+# Receipt (targeted: the listed modules' oleans were deleted and rebuilt; imports are covered by earlier receipts)
+date_utc: 2026-10-30T18:30:27Z
+git_head_before_commit: 6ae3368e241f5d76f42215549cfe26eaf344dd4c
+lean: Lean (version 4.28.0, x86_64-unknown-linux-gnu, commit 7e01a1bf5c70fc6167d49c345d3bf80596e9a79b, Release)
+lake: Lake version 5.0.0-src+7e01a1b (Lean version 4.28.0)
+mathlib checkout HEAD: 8f9d9cff6bd728b17a24e163c9402775d9e6a365
+
+## sha256 of checked sources
+2e1dc7ebcf00b807c5b347e93b7821b17b85555e0194692cbefb981c27d9a27d  RequestProject/Deligne/MonogenicDeriv.lean
+769a7d03f8c8c0f13079d750867338e5b817b295eae90ddf2e66c365e038a011  RequestProject/Deligne/MonogenicEta.lean
+6d933900317ede4e83c1f87475e0254075982b06b63813cb211ea9ba425fa45f  Verification/DeligneMG4Audit.lean
+
+## command 1: lake build RequestProject.Deligne.MonogenicDeriv RequestProject.Deligne.MonogenicEta
+⚠ [2323/2488] Replayed RequestProject.Deligne.DetExact
+⚠ [2324/2488] Replayed RequestProject.Deligne.DetCompat
+⚠ [2382/2488] Replayed RequestProject.Deligne.LineInvertible
+⚠ [2384/2488] Replayed RequestProject.Deligne.TwoTermComp
+⚠ [2767/2828] Replayed RequestProject.Deligne.HermitianCompare
+⚠ [2768/2828] Replayed RequestProject.Deligne.TwoTermModel
+⚠ [2769/2828] Replayed RequestProject.Deligne.TwoTermBaseChange
+⚠ [2771/2828] Replayed RequestProject.Deligne.Norm
+⚠ [2775/2828] Replayed RequestProject.Deligne.LocSign
+⚠ [2776/2828] Replayed RequestProject.Deligne.GradedLine
+⚠ [2777/2828] Replayed RequestProject.Deligne.DetFunctor
+⚠ [2778/2828] Replayed RequestProject.Deligne.ComplexSES
+⚠ [2785/2828] Replayed RequestProject.Deligne.CohModel
+⚠ [2788/2828] Replayed RequestProject.Deligne.UniversalModel
+⚠ [2789/2828] Replayed RequestProject.Deligne.TwoChart
+⚠ [2790/2828] Replayed RequestProject.Deligne.DualComplex
+⚠ [2791/2828] Replayed RequestProject.Deligne.TwoChartDuality
+⚠ [2827/2828] Replayed RequestProject.Deligne.NormVirtual
+⚠ [8054/8123] Replayed RequestProject.Deligne.ProjectiveLine
+⚠ [8056/8123] Replayed RequestProject.Deligne.LatticeDuality
+⚠ [8063/8123] Replayed RequestProject.Mumford.UniversalWeierstrass.Weight
+⚠ [8064/8123] Replayed RequestProject.Infrastructure.SubBasis
+⚠ [8065/8123] Replayed RequestProject.Mumford.UniversalWeierstrass.TwistN
+⚠ [8067/8123] Replayed RequestProject.Infrastructure.DetLine
+⚠ [8069/8123] Replayed RequestProject.Mumford.UniversalWeierstrass.LambdaVar
+⚠ [8077/8123] Replayed RequestProject.Infrastructure.DetLineBC
+⚠ [8078/8123] Replayed RequestProject.Infrastructure.CotangentDet
+⚠ [8079/8123] Replayed RequestProject.Infrastructure.CotangentLocalization
+⚠ [8080/8123] Replayed RequestProject.Infrastructure.CotangentDetMap
+⚠ [8081/8123] Replayed RequestProject.Infrastructure.DetCompute
+⚠ [8082/8123] Replayed RequestProject.Mumford.UniversalWeierstrass.Omega
+⚠ [8084/8123] Replayed RequestProject.Mumford.UniversalWeierstrass.PairingN
+⚠ [8085/8123] Replayed RequestProject.Mumford.UniversalWeierstrass.Var2
+⚠ [8086/8123] Replayed RequestProject.Mumford.UniversalWeierstrass.C2Weights
+⚠ [8087/8123] Replayed RequestProject.Infrastructure.Fitting
+⚠ [8088/8123] Replayed RequestProject.Infrastructure.SingularLocus
+⚠ [8097/8148] Replayed RequestProject.Mumford.UniversalWeierstrass.Group
+⚠ [8101/8148] Replayed RequestProject.Mumford.UniversalWeierstrass.DivisorIdeals
+⚠ [8109/8148] Replayed RequestProject.Deligne.P1Duality
+⚠ [8112/8148] Replayed RequestProject.Deligne.DetPairing
+⚠ [8114/8148] Replayed RequestProject.Deligne.SerreData
+⚠ [8115/8148] Replayed RequestProject.Deligne.P1Bundle
+⚠ [8116/8148] Replayed RequestProject.Deligne.P1Cover
+⚠ [8118/8148] Replayed RequestProject.Deligne.StepCanon
+⚠ [8119/8148] Replayed RequestProject.Deligne.StepComp
+⚠ [8120/8148] Replayed RequestProject.Deligne.MovingLemma
+⚠ [8121/8148] Replayed RequestProject.Deligne.Canonicity
+⚠ [8122/8148] Replayed RequestProject.Deligne.Reciprocity
+⚠ [8123/8148] Replayed RequestProject.Deligne.CanonicalPairing
+⚠ [8125/8148] Replayed RequestProject.Deligne.WeierstrassTrace
+⚠ [8126/8148] Replayed RequestProject.Deligne.WeierstrassVar2
+⚠ [8138/8148] Replayed RequestProject.Deligne.DivisorCanonModels
+✔ [8147/8148] Built RequestProject.Deligne.MonogenicEta (8.5s)
+✔ [8148/8148] Built RequestProject.Deligne.MonogenicDeriv (10s)
+Build completed successfully (8148 jobs).
+exit_code: 0
+
+## command 2: lake env lean Verification/DeligneMG4Audit.lean
+'ArithCoh.Deligne.Mgc.coeff_comp_C_mul_X' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.Mgc.MonoData.rho0_mk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.Mgc.MonoData.subst_F0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.Mgc.MonoData.rho0_derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.Mgc.MonoData.theta_trace0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.Mgc.coeffXi_eq_theta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.Mgc.wRes_eq_theta' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit_code: 0
+
+## source scan: grep -nwE sorry|admit|axiom|unsafe|implemented_by|native_decide (lines containing #print axioms removed)
+(no matches)
