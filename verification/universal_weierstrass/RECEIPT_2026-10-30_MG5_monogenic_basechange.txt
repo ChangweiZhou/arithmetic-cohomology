@@ -1,0 +1,78 @@
+# Receipt (targeted: the listed modules' oleans were deleted and rebuilt; imports are covered by earlier receipts)
+date_utc: 2026-10-30T18:53:59Z
+git_head_before_commit: 68ee16e67ccd6ea1acbaa1dc5918ca29b4919f67
+lean: Lean (version 4.28.0, x86_64-unknown-linux-gnu, commit 7e01a1bf5c70fc6167d49c345d3bf80596e9a79b, Release)
+lake: Lake version 5.0.0-src+7e01a1b (Lean version 4.28.0)
+mathlib checkout HEAD: 8f9d9cff6bd728b17a24e163c9402775d9e6a365
+
+## sha256 of checked sources
+7a9d2b502e4ec5593e9b9b3bca4aac1adc1e96c790e09bb0c76a4e40f40a33d0  RequestProject/Deligne/MonogenicBCData.lean
+ad2943af207b8c4b7a2c9005503440d004ae6563868238b3a8404dc7b92009e5  RequestProject/Deligne/MonogenicBCPoly.lean
+e73922ab20e78046b1d438532542d631dae091423c1f791367874c435eae224c  RequestProject/Deligne/MonogenicBCOverlap.lean
+32ddafce5cfbd9d72eaccb6bd2a4c122444668a7df765f9f16fb69367021006c  RequestProject/Deligne/MonogenicBC.lean
+ee894217bb1dc22b0f0fe8575e8392a977827b0a3ab3197852b483db7a6b9b4e  Verification/DeligneMG5Audit.lean
+
+## command 1: lake build RequestProject.Deligne.MonogenicBCData RequestProject.Deligne.MonogenicBCPoly RequestProject.Deligne.MonogenicBCOverlap RequestProject.Deligne.MonogenicBC
+⚠ [2323/2449] Replayed RequestProject.Deligne.DetExact
+⚠ [2324/2449] Replayed RequestProject.Deligne.DetCompat
+⚠ [2382/2449] Replayed RequestProject.Deligne.LineInvertible
+⚠ [2384/2449] Replayed RequestProject.Deligne.TwoTermComp
+⚠ [2767/2828] Replayed RequestProject.Deligne.HermitianCompare
+⚠ [2768/2828] Replayed RequestProject.Deligne.TwoTermModel
+⚠ [2769/2828] Replayed RequestProject.Deligne.TwoTermBaseChange
+⚠ [2771/2828] Replayed RequestProject.Deligne.Norm
+⚠ [2775/2828] Replayed RequestProject.Deligne.LocSign
+⚠ [2776/2828] Replayed RequestProject.Deligne.GradedLine
+⚠ [2777/2828] Replayed RequestProject.Deligne.DetFunctor
+⚠ [2778/2828] Replayed RequestProject.Deligne.ComplexSES
+⚠ [2785/2828] Replayed RequestProject.Deligne.CohModel
+⚠ [2788/2828] Replayed RequestProject.Deligne.UniversalModel
+⚠ [2789/2828] Replayed RequestProject.Deligne.TwoChart
+⚠ [2790/2828] Replayed RequestProject.Deligne.DualComplex
+⚠ [2791/2828] Replayed RequestProject.Deligne.TwoChartDuality
+⚠ [2827/2828] Replayed RequestProject.Deligne.NormVirtual
+⚠ [8055/8097] Replayed RequestProject.Deligne.ProjectiveLine
+⚠ [8057/8097] Replayed RequestProject.Deligne.LatticeDuality
+⚠ [8067/8097] Replayed RequestProject.Deligne.P1Duality
+⚠ [8070/8097] Replayed RequestProject.Deligne.DetPairing
+⚠ [8072/8097] Replayed RequestProject.Deligne.SerreData
+⚠ [8073/8097] Replayed RequestProject.Deligne.P1Bundle
+⚠ [8074/8097] Replayed RequestProject.Deligne.P1Cover
+⚠ [8076/8097] Replayed RequestProject.Deligne.StepCanon
+⚠ [8077/8097] Replayed RequestProject.Deligne.StepComp
+⚠ [8078/8097] Replayed RequestProject.Deligne.MovingLemma
+⚠ [8079/8097] Replayed RequestProject.Deligne.Canonicity
+⚠ [8080/8097] Replayed RequestProject.Deligne.Reciprocity
+⚠ [8081/8097] Replayed RequestProject.Deligne.WeierstrassTrace
+⚠ [8082/8097] Replayed RequestProject.Deligne.WeierstrassVar2
+⚠ [8086/8097] Replayed RequestProject.Deligne.CanonicalPairing
+✔ [8094/8097] Built RequestProject.Deligne.MonogenicBCData (9.2s)
+✔ [8095/8097] Built RequestProject.Deligne.MonogenicBCPoly (19s)
+✔ [8096/8097] Built RequestProject.Deligne.MonogenicBCOverlap (23s)
+✔ [8097/8097] Built RequestProject.Deligne.MonogenicBC (10s)
+Build completed successfully (8097 jobs).
+exit_code: 0
+
+## command 2: lake env lean Verification/DeligneMG5Audit.lean
+'ArithCoh.Deligne.Mgc.coord_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.Mgc.lift_bijective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.Mgc.MonoData.bc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.Mgc.isoP' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.Mgc.isoP_coord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.Mgc.isoO' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.Mgc.isoO_coord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.Mgc.MonoData.bcIso0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.Mgc.MonoData.bcIso1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.Mgc.MonoData.bcIso01' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.Mgc.MonoData.bcIso0_coord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.Mgc.MonoData.bcIso1_coord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.Mgc.MonoData.bcIso01_coord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.Mgc.MonoData.bc_g' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.Mgc.MonoData.bc_rho0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.Mgc.MonoData.bc_rho1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.Mgc.MonoData.bc_x0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.Mgc.MonoData.bc_y1' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit_code: 0
+
+## source scan: grep -nwE sorry|admit|axiom|unsafe|implemented_by|native_decide (lines containing #print axioms removed)
+(no matches)

@@ -16,6 +16,25 @@ is inferred from a smooth-family theorem.
 
 
 
+### Worker D MG5: `MonoData.cover` commutes with `P1Cover.baseChange` (2026-10-30)
+
+Modules `Deligne/MonogenicBCData`, `MonogenicBCPoly`, `MonogenicBCOverlap`, `MonogenicBC`.
+Receipt `verification/universal_weierstrass/RECEIPT_2026-10-30_MG5_monogenic_basechange.txt`;
+audit `Verification/DeligneMG5Audit.lean` (18 reports, `[propext, Classical.choice, Quot.sound]`).
+Any `R → S`, `S` nontrivial.
+
+| Declaration | Statement | Status |
+|---|---|---|
+| `Mgc.coord_lift`, `lift_bijective` | a lift out of `B[X]/(f)` read in semilinear coordinates sending `ζⁱ ↦ eᵢ` is the power-basis coordinate map (bijective if the coordinates are) | **general**, proved |
+| `MonoData.bc D S` | `D_S`: `F₀`, `F₁` mapped coefficientwise; `hrel` transported through MG4's `subst_F0` | **general**, definition |
+| `isoP`, `isoP_coord`; `isoO`, `isoO_coord` | `S ⊗_R R[x][r]/(F) ≃ₐ[S] S[x][r]/(F_S)`; `S ⊗_R R[y^±][r]/(F₁) ≃ₐ[S] S[y^±][r]/(F₁_S)`, carrying C's coordinates to the power-basis ones | **general**, proved |
+| `MonoData.bcIso0`, `bcIso1`, `bcIso01` (+ `_coord`) | the three isomorphisms `(D.cover.baseChange S).Aᵢ ≃ₐ[S] (D.bc S).cover.Aᵢ`; coordinates `eBC0/1/01 = e0/1/01 ∘ iso` | **general**, proved |
+| `MonoData.bc_g`, **`bc_rho0`**, **`bc_rho1`**, `bc_x0`, `bc_y1` | transition matrices agree; the isomorphisms intertwine `ρ₀`, `ρ₁` and send `x₀ ↦ x₀`, `y₁ ↦ y₁` | **general**, proved |
+
+So the base change of a monogenic cover is the monogenic cover of the base-changed polynomials,
+compatibly with all `P1Cover` data. For worker E (coordination through this doc): the lines `L_u`,
+`λ`, `⟨,⟩` are not transported along `bcIso*` here; C's `baseChange` results apply to
+`D.cover.baseChange S` directly, and `bcIso*` identify it with `(D.bc S).cover`.
 ### Worker E MT7a: the generic divisor step; naturality and base change (2026-10-30)
 
 Modules `Deligne/BCStepNat.lean`, `Deligne/BCStep.lean`. Receipt
@@ -1019,6 +1038,7 @@ Worker D (MG1, `Deligne/MonogenicOmega.lean`, namespace `ArithCoh.Deligne.Mgc.Mo
 - `D.thetaMono w hw hs μ : ⨂^4 ((λS⊗λS)⊗λ𝒪) ≃ R`.
 - `D.theta_trace z` (MG3): `Θ(∂F₁ · z) = x^{-mn} Tr(z)`; `Mgc.trace_eq_ell` (Euler).
 - `D.theta_trace0 z` (MG4): `Θ(∂F₀ · z) = Tr(z)`; `wRes_eq_theta` (MG4): `η ↔ Θ dz`.
+- `D.bc S`, `D.bcIso0/1/01 S`, `D.bc_rho0/1` (MG5): base change of monogenic covers.
 
 Worker A (RR7, `Deligne/RRSelf.lean`), instance `ℙ¹_R`:
 - `rr12P1Line R t r : ⨂^12 λE ⊗ ⨂^12 ic2 ≃ ⨂^r ⟨ω,ω⟩ ⊗ ⨂^6 ⟨L_t, L_t ω⁻¹⟩`, no hypotheses.

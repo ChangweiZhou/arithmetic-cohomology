@@ -20,6 +20,14 @@ Updated 2026-10-28 for `codex/mumford-branch` (newest entry first; the 2026-10-1
 This page is the branch's current navigation and proof-boundary summary;
 dated reports remain historical evidence.
 
+## Claude worker D MG5, 2026-10-30: `MonoData.cover` commutes with `P1Cover.baseChange`
+
+New modules `Deligne/MonogenicBCData`, `MonogenicBCPoly`, `MonogenicBCOverlap`, `MonogenicBC`.
+General: `MonoData.bc` (polynomials base changed; `hrel` via `subst_F0`); `S`-algebra isomorphisms
+`bcIso0/1/01 : (D.cover.baseChange S).Aᵢ ≃ₐ[S] (D.bc S).cover.Aᵢ` carrying C's coordinates to
+the power-basis ones, intertwining `ρ₀`, `ρ₁`, `x₀`, `y₁`; `bc_g`.
+Receipt `verification/universal_weierstrass/RECEIPT_2026-10-30_MG5_monogenic_basechange.txt`
+(18 reports, standard axioms).
 ## Claude worker E MT7a, 2026-10-30: the generic divisor step, its naturality and base change
 
 New modules `Deligne/BCStepNat`, `Deligne/BCStep` (namespace `ArithCoh.Deligne.BC`). **General.**
