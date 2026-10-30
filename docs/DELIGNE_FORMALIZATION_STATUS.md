@@ -16,6 +16,28 @@ is inferred from a smooth-family theorem.
 
 
 
+### Worker E MT7a: the generic divisor step; naturality and base change (2026-10-30)
+
+Modules `Deligne/BCStepNat.lean`, `Deligne/BCStep.lean`. Receipt
+`verification/universal_weierstrass/RECEIPT_2026-10-30_MT7a_generic_step_bc.txt`; audit
+`Verification/DeligneMT7aAudit.lean` (14 reports, `[propext, Classical.choice, Quot.sound]`).
+Step 1 of MT6d's route. No `maxHeartbeats` option is used.
+
+| Declaration | Statement | Status |
+|---|---|---|
+| `trDet`, `detConcT`, `detConcT_punit` | transport of `detCx` along isomorphisms; `det(Q → T) ≃ ⋀ᶜQ` for any `T` (`= detConc0` for `PUnit`, `rfl`) | **general**, definitions |
+| `detSES_tr` | `detSES` is natural for an isomorphism of pairs of short exact sequences | **general**, proved (from `detMulEquiv_natural`) |
+| `modelIso_tr`, `modelIso_tr'`, `detConcT_tr` | `modelIso` into/out of an isomorphic model, and `detConcT`, commute with `trDet` | **general**, proved |
+| `bcDet_detConcT`, `zeroEquiv_extBCR` | `detConcT` commutes with `bcDet` | **general**, proved |
+| `gStep`, `gStep_symm_tmul` | the generic step `det Q ≃ det P' ⊗ ⋀ᵛV` of compatible models `F' ↪ F ↠ (V, T)` | **general**, definition |
+| `GDivStep.stepW_eq_gStep` | `GDiv.stepW` is `gStep` of the fibre-product models (`rfl`) | **general** |
+| **`gStep_tr`** | naturality of `gStep` under an isomorphism of `(F', F, V, T)` compatible with model maps and sequences | **general**, proved |
+| **`gStep_bc`** | `bcDet (gStep⁻¹ (β ⊗ ν)) = gStep_S⁻¹ (bcDet β ⊗ extBCR ν)` for the base-changed data, given that the four models stay models | **general**, proved |
+
+Reused: B's `modelIso_baseChange`, `detSES_baseChange`, `bcDet`, `extBCR_induction`; D1's
+`modelIso_eq`, `modelIso_trans`, `detQ_iso`, `detMulEquiv_natural`. Next (MT7b): `S ⊗ fpP0 ≃ fpP0_S`
+for flat Čech terms and `S ⊗ V ≃ V_S`, then `stepN` of `sDiv` base change via `stepN_eq_stepW`.
+
 ### Worker D MG4: the polynomial identity, literal `Θ = Tr(·/∂F₀)`, `Θ` vs. the invariant differential (2026-10-30)
 
 Modules `Deligne/MonogenicDeriv`, `Deligne/MonogenicEta`. Receipt

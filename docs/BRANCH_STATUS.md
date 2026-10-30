@@ -20,6 +20,14 @@ Updated 2026-10-28 for `codex/mumford-branch` (newest entry first; the 2026-10-1
 This page is the branch's current navigation and proof-boundary summary;
 dated reports remain historical evidence.
 
+## Claude worker E MT7a, 2026-10-30: the generic divisor step, its naturality and base change
+
+New modules `Deligne/BCStepNat`, `Deligne/BCStep` (namespace `ArithCoh.Deligne.BC`). **General.**
+`gStep` (generic `modelIso ∘ detSES⁻¹ ∘ (modelIso ⊗ detConcT)`), `GDivStep.stepW_eq_gStep` (`rfl`),
+`gStep_tr` (naturality under isomorphic data), `gStep_bc` (base change), with `detSES_tr`,
+`modelIso_tr`, `bcDet_detConcT`. No heartbeat options. Receipt
+`verification/universal_weierstrass/RECEIPT_2026-10-30_MT7a_generic_step_bc.txt` (14 reports).
+
 ## Claude worker D MG4, 2026-10-30: polynomial identity; literal `Θ = Tr(·/∂F₀)`; `η = Θ dz`
 
 New modules `Deligne/MonogenicDeriv`, `MonogenicEta`. General: `subst_F0`
