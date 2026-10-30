@@ -3,6 +3,20 @@
 Updated 2026-10-29. Assignment: `CODEX_ASSIGNMENT.md`. Root Lean additions are under
 `RequestProject/Jorgenson/Degeneration/`; separately owned checked cross-branch inputs are integrated unchanged.
 
+## Latest checked normalized self-adjoint operator and original full domain
+
+Genuine unbounded adjoint-domain/action/equality under nonzero real-valued scaling are proved.
+The SAME original compact spin coefficient Laplacian gives a normalized SELF-ADJOINT operator
+on its FULL ORIGINAL dbar-adjoint-dbar composite domain. Its full-domain energy is4 times
+the original coefficient-dbar output norm squared. For original smooth vectors in that domain,
+this equals the independently computed geometric Hodge quadratic energy. No domain,
+self-adjointness or energy comparison is supplied as a premise.
+Two fresh owners/12 ordinary standard-only reports/all types/default limits PASS.
+This does NOT yet identify the original paper's geometric Hodge map or prove all original
+smooth/local cutoff sections lie in the second-order domain. Those and all-mode compact
+heat gluing/relative traces/cusps/full marked Fay/all-genus/full paper remain OPEN.
+Receipt: `verification/jorgenson-degeneration-plumbing-spin-form-laplacian-20261030/receipt.json`.
+
 ## Latest checked geometric Hodge quadratic energy
 
 Twice the genuine integrated original covector energy equals4 times the ORIGINAL closed
