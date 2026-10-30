@@ -127,6 +127,36 @@ Notes.
 - Open: `νS` in `pairDet` form (comparison of `var2OfSerreData`'s norm line
   with `pairDet` through `pairDetDivisor`).
 
+### Chart track RR4: (7.5.1) and Theorem 9.9 in Deligne's pairing, `ω` chart-trivial (2026-10-30)
+
+New module `Deligne/RRPair` (namespace `ArithCoh.Deligne.RR.P1C`). Receipt
+`verification/universal_weierstrass/RECEIPT_2026-10-30_RR4_var2_pairing.txt` (8 reports, all
+standard); audit `Verification/DeligneRR4Audit.lean`.
+
+**Scope decision (coordinator, 2026-10-30).** `ω ≅ L_w` is taken to be chart-trivial, as part
+of the cover data. This is the same choice as worker C's MT1. It is mathematically harmless:
+- over a field, `P1Cover.ofField` lets one choose `f` so that the finitely many bundles
+  involved (`ω` and `det E`) are trivial on both charts;
+- over a general base, this holds locally on the base.
+
+`⟨ , ⟩` is **not** built for bundles that are not chart-trivial.
+
+- **`var2Pr`** — **general** on `P1Cover`. It gives (7.5.1) in Deligne's pairing,
+  `λ(L−𝒪)^{⊗2} ≃ ⟨L, L⊗ω^{-1}⟩ = C.pr t (t * w⁻¹)` for `L = L_t`.
+  - Serre duality alone reduces `⟨L, ωL^{-1}⟩` to `λ(L−𝒪)^{⊗-2}` (Deligne §7.5).
+  - Second-slot biadditivity (`prPairTriv`: `canonBiadd` with C's `prComm` and `prOne`)
+    inverts that pairing.
+  - There is no norm-line step, so RR2's norm-line target is superseded for chart-trivial
+    `ω`.
+  - Explicit hypotheses: `serreL : λ(ω⊗L^{-1}) ≃ λ(L)` and `serreO : λ(ω) ≃ λ(𝒪)`. Local
+    trace duality on `P1Cover` is not built.
+- **`rr12P1`, `rr12P1'`** — Theorem 9.9(iii) with values in Deligne's lines:
+  `λ(E)^{12} ⊗ Ic²(E)^{12} ≃ ⟨ω,ω⟩^{rk E} ⊗ ⟨det E, det E⊗ω^{-1}⟩^6`, with `det E = L_t`.
+  The pairing lines are worker C's `C.pr`. Mumford is an input,
+  `μ : MumfordIso R (C.L 1).lam (C.pr w w)`.
+- **`thetaMumfordSerre`** — worker C's `thetaMumfordP1` with its (7.5.1) input `νS`
+  discharged by `var2Pr`.
+
 ### Chart track RR3: Theorem 9.9(iii) is functorial in `E` (2026-10-30)
 
 New modules: `Deligne/RRPowNat` (naturality of the tensor-power regroupings) and
@@ -524,6 +554,13 @@ Worker C (MT1, `Deligne/MumfordTheta.lean`, `Deligne/MumfordWeierstrass.lean`):
 - `RR.wMumford W : MumfordIso k (rrLamO (weierstrassData W)) k` (section ↦ `Δ`) and
   `RR.wMumC2 hΔ : MumfordIso k (rrLamO (weierstrassData W)) (c2Line W)`: genus-one instances.
 
+Worker A (RR4, `Deligne/RRPair.lean`, namespace `RR.P1C`):
+- `var2Pr C serreL serreO : Hom(λ𝒪, λL_t)^{⊗2} ≃ C.pr t (t * w⁻¹)`, i.e. (7.5.1) in Deligne's
+  pairing, with `ω = L_w` chart-trivial.
+- `rr12P1 C serreL serreO r μ : ⨂^12 λE ⊗ ⨂^12 ic2 ≃ ⨂^r (C.pr w w) ⊗ ⨂^6 (C.pr t (t*w⁻¹))`.
+  This is the recommended consumer form.
+- `thetaMumfordSerre C hw serreS serreO μ : ⨂^4 ((λS⊗λS)⊗λ𝒪) ≃ R`.
+
 Worker A (RR3, `Deligne/RRNat.lean`):
 - `rr12_nat fE fD μ ν ν' hν`: naturality of `rr12` in `E`; `ic2Map fE fD` is the
   functoriality map of `ic2`.
@@ -554,6 +591,8 @@ of the sub-bundle's model); restate via `stepN`**. The restatements are part of 
 | D4f-1 | `Var2Structure.lean` | `mPairMul` (pairing side of (7.6.1)) | `pairDetDivisor`. **Open (deprioritized 2026-10-28)**: not restated |
 | D3b-2 | `GenDivisor.lean` | `GDiv.step`, `pairDetGDiv`, `pairDetAddGen`, `pairDetDiffGen`, `pairDetBiadd` | `GDiv.step`. **Open (deprioritized 2026-10-28)**: `GDiv.remodel`, `stepN_remodel` drafted in scratch, not promoted (instance-path timeouts; to be redone at the equivalence level) |
 | D3c-2 | `MovingLemma.lean` | `biaddOfSection`, `biadd` | `pairDetBiadd` (twelve steps). **Superseded** by D3d-3's `canonBiadd`, which uses only `stepN` and is presentation-independent; not compared with `biaddOfSection`. **Open (deprioritized 2026-10-28)**: comparison with `canonBiadd` not done; downstream work uses `canonBiadd` |
+
+| RR1–RR4 | `RRChart.lean`, `RRDiff.lean`, `RRPair.lean` | `nuChart`, `nuChartDiff`, `rr12Chart`, `rr12ChartDiff` (through `var2OfSerreData` → `divisorDetOfModels` → `detDivisor` → `detSES`); `var2Pr`, `rr12P1` (through `canonBiadd` → `GDiv.step` → `detSES`) | `detSES`. **Worker B's VB1 finding:** `detSES` is natural only up to `(−1)^{q''₁p'₀ + q'₀p''₁}`; `detSESK` is strictly natural. The isomorphisms themselves are unaffected. **Naturality is affected:** `rr12_nat` takes compatibility of `ν` with `fD` as a hypothesis (`hν`). Supplying `hν` geometrically for these `ν` must go through `detSESK` or carry that sign. Ic² additivity (9.7.9) will use `detSESK` |
 
 Not affected:
 - the determinant-side (7.6) maps `mDetMul` and `mDetDual`, which use no divisor step;

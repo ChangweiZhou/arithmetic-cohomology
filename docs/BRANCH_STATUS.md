@@ -70,6 +70,21 @@ Receipt `verification/universal_weierstrass/RECEIPT_2026-10-30_MT1_theta_weierst
 Still open: genus 0 on `ℙ¹_R`; `νS` in `pairDet` form; a square-root theta form, which is not
 in Deligne §9.8–9.9 (only twelfth root of `⟨ω,ω⟩` and (7.5.1)).
 
+## Claude chart track RR4, 2026-10-30: (7.5.1)/9.9 in Deligne's pairing, `ω` chart-trivial
+
+`Deligne/RRPair` (`RR.P1C`):
+- `var2Pr`: `λ(L−𝒪)^{⊗2} ≃ ⟨L, L⊗ω⁻¹⟩` on `P1Cover` with `ω = L_w`, from Serre duality and
+  `canonBiadd`;
+- `rr12P1`: Theorem 9.9(iii) in Deligne's pairing lines;
+- `thetaMumfordSerre`: discharges C's `νS`.
+
+Explicit hypotheses: the two Serre duality isomorphisms and Mumford. Receipt
+`verification/universal_weierstrass/RECEIPT_2026-10-30_RR4_var2_pairing.txt`.
+
+`detSES` sign (worker B, VB1): the RR inputs reach `detSES` (via `detDivisor` and
+`GDiv.step`), so geometric naturality hypotheses must use `detSESK`. This is recorded in the
+status doc's sign table.
+
 ## Claude chart track RR3, 2026-10-30: functoriality of 9.9(iii)
 
 `Deligne/RRPowNat` and `Deligne/RRNat`:
