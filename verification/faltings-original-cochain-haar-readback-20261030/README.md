@@ -34,3 +34,5 @@ CanonicalSections, CochainHaar, Haar, ReadbackInternal,
 ActualSurfaceCochainHaar, ReadbackTorsionFinite, ActualSurfaceCohomology,
 ActualOriginalCochainHaar; then Audit.lean and AuditOriginal.lean.
 All compiler commands must pass through the shared owner=faltings wrapper.
+
+Extension (2026-10-30):actual model torsion/free quotients now transport canonically to literal ORIGINAL HR0/HR1 torsion/free quotients,with exact Nat.card preservation. One fresh default producer and six importing standard-only reports pass;all289 predecessor source/artifact pins and configs revalidated. This supplies actual carriers for canonical ν/Haar measures;it does not assume/prove their density or insertion metric scalar.
