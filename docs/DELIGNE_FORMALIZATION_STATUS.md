@@ -16,6 +16,32 @@ is inferred from a smooth-family theorem.
 
 
 
+### Worker C MT4: rigidity, Mumford's isomorphism unique up to sign on the instances (2026-10-30)
+
+Module `Deligne/MumfordRigidity.lean`. Receipt
+`verification/universal_weierstrass/RECEIPT_2026-10-30_MT4_mumford_rigidity.txt`; audit
+`Verification/DeligneMT4Audit.lean` (13 reports, `[propext, Classical.choice, Quot.sound]`).
+
+| Declaration | Statement | Status |
+|---|---|---|
+| `RR.iso_eq_unit_smul e e'` | `e, e' : L ≃ M`, `L` invertible: `∃ c : Rˣ, ∀ x, e' x = c • e x` | **general**, proved |
+| `RR.iso_eq_or_neg hR e e'` | if `Rˣ = {±1}`: `e' = e` or `e' = −e` (pointwise) | **general**, proved |
+| `RR.univ_wMumford_unique μ` | over `RUniv = ℤ[a₁,a₂,a₃,a₄,a₆]`: every `MumfordIso RUniv λ(𝒪) RUniv` of `Wuniv` is `± wMumford Wuniv` | **instance** (universal Weierstrass), proved |
+| `RR.wMumC2_unique_of_units hk hΔ μ` | over any `k` with `kˣ = ±1` (e.g. `RUniv`, `Wuniv_Δ_nzd`): every `λ(𝒪)^{⊗12} ≃ 𝒪(Δ)` is `± wMumC2` | **instance**, proved |
+| `RR.mumford_family_rigid μ hμ` | a family `μ_W : lambdaPow12 W ≃ k` over all Weierstrass curves over all nontrivial `k : Type`, with `μ_{W_{k'}}(lambdaPow12BCIso (1 ⊗ x)) = algebraMap (μ_W x)` for all `k → k'`, is `ε · lambdaPow12Equiv` with one `ε = ±1` | **instance** (Weierstrass family), proved |
+| `RR.wMumford_family_rigid μ hμ` | the same on Deligne's lines (base change transported by `wLamEquiv`): `μ = ± wMumford` | **instance**, proved |
+| `RR.lambdaPow12Equiv_baseChange`, `RR.wMumford_baseChange` | `wMumford` satisfies `hμ` (so the hypothesis is not vacuous) | proved |
+| `RR.p1Mumford_unique hR μ`, `RR.p1Mumford_unique_int μ` | on `ℙ¹_R`, `R` connected with `Rˣ = ±1` (e.g. `ℤ`): every `λ(𝒪)^{⊗12} ≃ ⟨ω, ω⟩` is `± p1Mumford` | **instance**, proved |
+
+What this gives. For the Weierstrass family: **`wMumford` is canonical up to sign**, in the sense
+that it is (up to one global sign) the only base-change-compatible family of trivializations of
+`λ(𝒪)^{⊗12}`; the base change is the old-line `lambdaPow12BCIso` along arbitrary ring maps
+`k → k'` between nontrivial rings, and every curve is a pullback of `Wuniv`
+(`Wuniv_map_classify`). For `ℙ¹`: uniqueness up to sign over `ℤ` (and any connected base with
+units `±1`) only. **Not proved:** base change of the `P1Cover` lines along `ℤ → R`, hence
+canonicity of `p1Mumford` over a general `R` (only "up to a unit of `R`", by `iso_eq_unit_smul`);
+base change of `MumfordIso` in the Deligne framework in general (item (3), coordinate with A).
+
 ### Worker C MT2: genus 0, `λ(𝒪)^{⊗12} ≃ ⟨ω, ω⟩` on `ℙ¹_R` (2026-10-30)
 
 Module `Deligne/MumfordP1.lean`. Receipt
@@ -607,7 +633,10 @@ Worker C (MT1, `Deligne/MumfordTheta.lean`, `Deligne/MumfordWeierstrass.lean`):
   the isomorphism is an isometry (up to its own constants) does it give
   `4·(2·log‖λS‖ + log‖λO‖) = const`, i.e. Jorgenson (1.6). No metric statement is made here.
 - `P1Cover.p1Mumford : RR.MumfordIso R ((self).L 1).lam ((self).pr (sθ R * sθ R) (sθ R * sθ R))`:
-  genus 0 on `ℙ¹_R` (MT2, `Deligne/MumfordP1.lean`); not shown to be Mumford's canonical map.
+  genus 0 on `ℙ¹_R` (MT2, `Deligne/MumfordP1.lean`); unique up to sign over `ℤ`
+  (`RR.p1Mumford_unique_int`, MT4).
+- `RR.wMumford_family_rigid` (MT4): `wMumford` is the unique base-change-compatible family up
+  to one global sign; `RR.iso_eq_unit_smul`: two `MumfordIso`s differ by a unit of the base.
 - `RR.wMumford W : MumfordIso k (rrLamO (weierstrassData W)) k` (section ↦ `Δ`) and
   `RR.wMumC2 hΔ : MumfordIso k (rrLamO (weierstrassData W)) (c2Line W)`: genus-one instances.
 

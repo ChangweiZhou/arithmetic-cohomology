@@ -20,6 +20,17 @@ Updated 2026-10-28 for `codex/mumford-branch` (newest entry first; the 2026-10-1
 This page is the branch's current navigation and proof-boundary summary;
 dated reports remain historical evidence.
 
+## Claude worker C MT4, 2026-10-30: rigidity of the Mumford instances
+
+New module `Deligne/MumfordRigidity`. General: `RR.iso_eq_unit_smul`, `RR.iso_eq_or_neg` (two
+isomorphisms of lines differ by a unit; by `±1` if the base has units `±1`). Instances:
+`univ_wMumford_unique`, `wMumC2_unique_of_units` (universal Weierstrass over `ℤ[a]`);
+`mumford_family_rigid`, `wMumford_family_rigid` (base-change-compatible families are
+`± wMumford`, one sign; `wMumford_baseChange` shows the hypothesis holds for `wMumford`);
+`p1Mumford_unique_int` (`ℙ¹_ℤ`). Not proved: base change of `p1Mumford` along `ℤ → R`.
+Receipt `verification/universal_weierstrass/RECEIPT_2026-10-30_MT4_mumford_rigidity.txt`
+(13 reports, standard axioms).
+
 ## Claude worker C MT3, 2026-10-30: `lam0Equiv` name clash fixed
 
 D4c-2's `ArithCoh.UniversalWeierstrass.lam0Equiv` (`Deligne/WeierstrassTwist.lean`) is renamed

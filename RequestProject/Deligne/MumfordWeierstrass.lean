@@ -10,9 +10,8 @@ Genus one: the instances of `RR.MumfordIso` (the input `μ` of `RR.rr12`, `rr12C
 
 * `wLamEquiv`: **Deligne's `λ(𝒪)` is the old `λ(𝒪)`**. Both live on the model `H⁰ →0 H¹`:
   `Hom(⋀¹H¹, ⋀¹H⁰) ≃ Hom(H¹, H⁰) ≃ H⁰ ⊗ (H¹)^∨ = lambdaO W` (`exteriorPower.oneEquiv`,
-  `dualTensorHomEquiv`), with no choices. (D4c-2's `lam0Equiv` in `WeierstrassTwist.lean`
-  cannot be imported together with `LambdaCompare.lean`: both declare
-  `ArithCoh.UniversalWeierstrass.lam0Equiv`.)
+  `dualTensorHomEquiv`), with no choices. (D4c-2's chain through `lam0EquivDeligne`,
+  `WeierstrassTwist.lean`, is an alternative; it was renamed in MT3 to remove a name clash.)
 * `wMumford`: `λ(𝒪)^{⊗12} ≃ 𝒪`, i.e. `lambdaPow12Equiv` of `universalWeierstrass_mumford`
   transported; `wMumford_section`: the Mumford section `Δ · ell^{⊗12}` (`wMumfordSection_eq`:
   `Δ · wGen^{⊗12}`) goes to `Δ`.
