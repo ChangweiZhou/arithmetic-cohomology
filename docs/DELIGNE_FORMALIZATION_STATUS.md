@@ -16,6 +16,30 @@ is inferred from a smooth-family theorem.
 
 
 
+### Chart track RR2: (7.5.1) and Theorem 9.9 for `det E = 𝒪(D − D')` (2026-10-30)
+
+New module `Deligne/RRDiff`. Receipt
+`verification/universal_weierstrass/RECEIPT_2026-10-30_RR2_var2_difference.txt` (7 reports, all
+standard); audit `Verification/DeligneRR2Audit.lean`.
+
+- `var2Diff` (via `homComp`, `homComp2`) — **general** line algebra. It combines two
+  (7.5.1) isomorphisms: one along `𝒪 → 𝒪(D)` and a relative one along `L → L(D') = 𝒪(D)`.
+  The result is `λ(L−𝒪)^{⊗2} ≃ P_D ⊗ P_{D'}^∨`.
+- `nuChartDiff` and `rr12ChartDiff` — **general** for two-chart curves with Serre data for
+  `𝒪(D)`, `𝒪` and `L`, where `D` and `D'` are effective in the first chart. Both inputs come
+  from `var2OfSerreData`; Mumford is still a hypothesis.
+- `movSecEffDiv` and `presDivisors` — **general** on `P1Cover` (connected base). Every
+  chart-trivial `L_t` is `𝒪(div ξ − div eₙ)` (`exists_pres`), and both divisors are proved
+  to be genuine `EffDiv R A₀` in chart 0. So `rr12ChartDiff` covers every chart-trivial
+  `det E`, provided Serre data and twist isomorphisms are supplied.
+
+**Open.** The (7.5.1) target is still a product of norm lines `N_D(·)`. It has not been
+identified with the single pairing `⟨det E, det E ⊗ ω^{-1}⟩`. `canonBiadd` cannot do this:
+it applies only when all three line bundles are chart-trivial (`L_a`, `L_b`, `L_t`), and
+`ω` is not chart-trivial in general. The step needs `⟨ , ⟩` and its biadditivity for bundles
+that are not trivial on the charts. That item is already listed as open in the generality
+table.
+
 ### Chart track RR1: Ic² by (9.7.2), (9.8.1), Theorem 9.9 as a line assembly (2026-10-30)
 
 New modules (Claude, chart track): `Deligne/RRLinePow`, `RRIc2`, `RRTheta`, `RRChart`,
@@ -352,6 +376,8 @@ invertible `R`-modules. In the shapes below, `λE`, `λO` and `λD` stand for `�
 - `thetaMumford νS β γ μ : ⨂^4 ((λS ⊗ λS) ⊗ λO) ≃ R`. This is the fourth power of (1.6).
 - `rr12Chart SL SO D E μ …`: two-chart curves, with `P = rrPairL SL SO D`, i.e.
   `Hom(⟨𝒪(D),ω⟩, ⟨𝒪(D),L⟩)`.
+- `rr12ChartDiff SD SO SA D D' E μ …`: the case `det E = 𝒪(D − D')`, with
+  `P = rrPairL SD SO D ⊗ Dual(rrPairL SD SA D')`. `nuChartDiff` is its (7.5.1) input.
 
 The analytic side should use the product form `rr12`. Its log-norm identity is
 `12·log‖λE‖ + 12·log‖Ic²‖ = r·log‖W‖ + 6·log‖P‖`. No base-change lemma has landed yet.

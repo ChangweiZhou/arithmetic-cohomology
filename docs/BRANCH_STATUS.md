@@ -20,6 +20,19 @@ Updated 2026-10-28 for `codex/mumford-branch` (newest entry first; the 2026-10-1
 This page is the branch's current navigation and proof-boundary summary;
 dated reports remain historical evidence.
 
+## Claude chart track RR2, 2026-10-30: (7.5.1)/9.9 for `det E = 𝒪(D − D')`
+
+`Deligne/RRDiff`:
+- `var2Diff`, `nuChartDiff` and `rr12ChartDiff` give (7.5.1) and 9.9(iii) for
+  `det E = 𝒪(D − D')`, with `D` and `D'` in chart 0.
+- `movSecEffDiv` and `presDivisors` show that every chart-trivial line bundle on a
+  `P1Cover` has this form.
+
+Receipt `verification/universal_weierstrass/RECEIPT_2026-10-30_RR2_var2_difference.txt`.
+
+Open: identifying the target with the single pairing `⟨det E, det E ⊗ ω⁻¹⟩`. `canonBiadd`
+needs `ω` to be chart-trivial.
+
 ## Claude chart track RR1, 2026-10-30: Ic² (9.7.2), (9.8.1), Theorem 9.9 assembly
 
 New modules: `Deligne/RRLinePow`, `RRIc2`, `RRTheta`, `RRChart`, in `ArithCoh.Deligne.RR`.
