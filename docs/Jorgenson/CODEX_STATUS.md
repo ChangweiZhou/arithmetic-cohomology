@@ -3,6 +3,18 @@
 Updated 2026-10-30. Assignment: `CODEX_ASSIGNMENT.md`. Root Lean additions are under
 `RequestProject/Jorgenson/Degeneration/`; separately owned checked cross-branch inputs are integrated unchanged.
 
+## Latest checked cutoff identity for the same global output
+
+The actual supported normalized Laplacian output is represented by a produced smooth
+section on the SAME original spin bundle. Its original receiving coefficient satisfies
+the exact second-order cutoff identity, including inverse-area and first-derivative
+corrections. Both cutoff inputs have the previously proved actual operator domain and
+action; the weighted adjoint product and dbar product rules are proved on genuine tests.
+Three fresh owners/14 ordinary standard-only reports/all types/defaults and recursive
+prior source pins PASS. The log/Fermi model comparison and compact heat gluing remain
+open, as do the paper geometric Hodge map and subsequent relative/cusp/Fay endpoints.
+Receipt: `verification/jorgenson-degeneration-plumbing-spin-chart-cutoff-20261030/receipt.json`.
+
 ## Latest checked supported second-order domain and action
 
 Actual compact chart sections now belong to the SAME normalized self-adjoint global

@@ -1,0 +1,37 @@
+import RequestProject.Jorgenson.Degeneration.ChartWeightedAdjointMultiplier
+import RequestProject.Jorgenson.Degeneration.ChartSecondOrderCutoff
+import RequestProject.Jorgenson.Degeneration.PlumbingSpinChartCutoff
+import RequestProject.Jorgenson.Degeneration.PlumbingGraftedMetric
+import RequestProject.Jorgenson.Degeneration.PlumbingSpinNeckModes
+
+#print axioms ArithCoh.Jorgenson.Degeneration.chartComplementaryCoefficient
+#print axioms ArithCoh.Jorgenson.Degeneration.chartComplementaryCoefficient_mul
+#print axioms ArithCoh.Jorgenson.Degeneration.chartWeightedAdjoint_multiplier
+#print axioms ArithCoh.Jorgenson.Degeneration.chartTestProduct
+#print axioms ArithCoh.Jorgenson.Degeneration.chartTestProduct_dbar
+#print axioms ArithCoh.Jorgenson.Degeneration.chartWeightedAdjoint_add
+#print axioms ArithCoh.Jorgenson.Degeneration.chartWeightedSecondOrder_cutoff
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinChartLaplacianSection
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinChartLaplacianSection_action
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinChartLaplacianSection_coefficient
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinChartLaplacianSection_cutoff
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedMetric_exterior_weight
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedMetric_neck_weight
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedCoreLength_exact
+
+#check @ArithCoh.Jorgenson.Degeneration.chartComplementaryCoefficient
+#check @ArithCoh.Jorgenson.Degeneration.chartComplementaryCoefficient_mul
+#check @ArithCoh.Jorgenson.Degeneration.chartWeightedAdjoint_multiplier
+#check @ArithCoh.Jorgenson.Degeneration.chartTestProduct
+#check @ArithCoh.Jorgenson.Degeneration.chartTestProduct_dbar
+#check @ArithCoh.Jorgenson.Degeneration.chartWeightedAdjoint_add
+#check @ArithCoh.Jorgenson.Degeneration.chartWeightedSecondOrder_cutoff
+#check @ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinChartLaplacianSection
+#check @ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinChartLaplacianSection_action
+#check @ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinChartLaplacianSection_coefficient
+#check @ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinChartLaplacianSection_cutoff
+#check @ArithCoh.Jorgenson.Degeneration.Plumbing.graftedMetric_exterior_weight
+#check @ArithCoh.Jorgenson.Degeneration.Plumbing.graftedMetric_neck_weight
+#check @ArithCoh.Jorgenson.Degeneration.Plumbing.graftedCoreLength_exact
+#print ArithCoh.Jorgenson.Degeneration.Spin.annulusModeTest
+#print ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinNeckModeNativeCoordinate
