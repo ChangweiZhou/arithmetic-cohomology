@@ -3,6 +3,21 @@
 Updated 2026-10-29. Assignment: `CODEX_ASSIGNMENT.md`. Root Lean additions are under
 `RequestProject/Jorgenson/Degeneration/`; separately owned checked cross-branch inputs are integrated unchanged.
 
+## Latest checked completed ORIGINAL closed-domain transport
+
+Actual supported profiles map linearly into BOTH ORIGINAL closed Hilbert operator graphs.
+The exact weighted graph norm yields a bounded geometric comparison on the actual supported
+radial graph range, extended to its GENUINE completion with proved original-range agreement.
+EVERY completed vector maps into BOTH ORIGINAL closed operator domains, with exact original
+global dbar and radial factor actions. The input squared-norm factor2π and derivative factorπ/2
+hold on EVERY completed vector. The original radial graph completion map is isometric.
+Four fresh owners/29 ordinary standard-only reports/all actual types/default limits PASS.
+The optional completed surface-input injectivity export hit default elaboration limits; its
+unverified draft is preserved separately and is NOT included or claimed. True paper metric/
+Laplacian identification,full second-order/cutoff graph transfer,all-mode compact heat gluing,
+relative traces/cusps/full marked Fay/compatible all-genus spin families/full paper remain OPEN.
+Receipt: `verification/jorgenson-degeneration-plumbing-spin-completed-graph-20261030/receipt.json`.
+
 ## Latest checked original closed dbar versus original closed radial factor
 
 The SAME ORIGINAL global CLOSED dbar on produced centrally supported plumbing spin sections
