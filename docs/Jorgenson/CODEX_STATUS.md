@@ -3,6 +3,17 @@
 Updated 2026-10-30. Assignment: `CODEX_ASSIGNMENT.md`. Root Lean additions are under
 `RequestProject/Jorgenson/Degeneration/`; separately owned checked cross-branch inputs are integrated unchanged.
 
+## Latest checked whole radial-coordinate operator comparison
+
+For genuine central logarithmic profiles, the SAME actual global normalized Laplacian
+output matches the ORIGINAL closed radial core representative for EVERY radial and
+angular coordinate. The central-point restriction is removed by proved support
+preservation and actual zero germs on both sides. Four fresh owners/eight ordinary
+standard-only reports/all types/defaults and recursive prior pins PASS. Completed
+second-order graph comparison and compact heat gluing remain open, along with full
+geometric Hodge-map identification and relative/cusp/Fay/all-genus endpoints.
+Receipt: `verification/jorgenson-degeneration-plumbing-spin-whole-neck-20261030/receipt.json`.
+
 ## Latest checked actual global neck-mode Laplacian comparison
 
 The SAME actual global normalized spin Laplacian output on genuine annulus half-modes,
