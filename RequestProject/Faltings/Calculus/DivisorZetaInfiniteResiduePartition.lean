@@ -27,7 +27,7 @@ This file has neither invented divisor geometry nor used theta/DRR.
 
 set_option autoImplicit false
 noncomputable section
-open scoped BigOperators
+open scoped BigOperators ENNReal
 
 namespace ArithCoh.Faltings.Calculus
 
@@ -77,13 +77,12 @@ theorem smallResidue_tsum_partition
       ∑' p : (Σ μ : {μ : ℕ // μ ∈ smallResidueDegrees m},
         {D : BaseDiv // relativeDegree D = μ.val}),
           weight (e.symm p).val := by
-      simpa using
-        (e.symm.tsum_eq (fun E : {D : BaseDiv //
-          relativeDegree D ∈ smallResidueDegrees m} => weight E.val))
+      exact (e.symm.tsum_eq (fun E : {D : BaseDiv //
+          relativeDegree D ∈ smallResidueDegrees m} => weight E.val)).symm
     _ = ∑' μ : {μ : ℕ // μ ∈ smallResidueDegrees m},
         ∑' E : {D : BaseDiv // relativeDegree D = μ.val},
           weight E.val := by
-      rw [ENNReal.tsum_sigma]
+      rw [ENNReal.tsum_sigma']
       rfl
 
 end ArithCoh.Faltings.Calculus

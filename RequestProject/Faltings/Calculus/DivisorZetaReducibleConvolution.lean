@@ -31,7 +31,7 @@ This file does not discharge (a)/(b) and is unverified Lean WIP.
 
 set_option autoImplicit false
 noncomputable section
-open scoped BigOperators
+open scoped BigOperators ENNReal
 
 namespace ArithCoh.Faltings.Calculus
 
@@ -163,6 +163,7 @@ noncomputable def positivePairDegreeSigmaEquiv :
         · omega
         · omega⟩,
       (⟨p.val.1, rfl⟩, ⟨p.val.2, by
+        show degree p.val.2 = d - degree p.val.1
         obtain ⟨_, _, hTotal⟩ := p.property
         omega⟩)⟩
   invFun p :=
@@ -181,7 +182,7 @@ noncomputable def positivePairDegreeSigmaEquiv :
     apply Subtype.ext
     rfl
   right_inv := by
-    rintro ⟨⟨j, hj⟩, ⟨⟨A, hA⟩, ⟨B, hB⟩⟩
+    rintro ⟨⟨j, hj⟩, ⟨⟨A, hA⟩, ⟨B, hB⟩⟩⟩
     cases hA
     rfl
 
@@ -203,20 +204,21 @@ theorem positive_pair_tsum_eq_degree_convolution
         {A : Div // degree A = j.val} ×
           {B : Div // degree B = d - j.val}),
         weight (e.symm z).val.1 * weight (e.symm z).val.2 := by
-          simpa using (e.symm.tsum_eq
+          exact (e.symm.tsum_eq
             (fun p : {p : Div × Div //
               IsPositivePairAtDegree degree d p} =>
-                weight p.val.1 * weight p.val.2))
+                weight p.val.1 * weight p.val.2)).symm
     _ = ∑' j : {j : ℕ // j ∈ properDegreeSplits d},
         ∑' p : {A : Div // degree A = j.val} ×
           {B : Div // degree B = d - j.val},
           weight p.1.val * weight p.2.val := by
-          rw [ENNReal.tsum_sigma]
+          rw [ENNReal.tsum_sigma']
           rfl
     _ = _ := by
       apply tsum_congr
       intro j
-      rw [ENNReal.tsum_prod]
+      rw [ENNReal.tsum_prod']
+      dsimp only
       simp_rw [ENNReal.tsum_mul_left]
       rw [ENNReal.tsum_mul_right]
 

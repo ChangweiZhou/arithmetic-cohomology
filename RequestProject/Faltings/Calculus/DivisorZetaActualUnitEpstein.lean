@@ -148,7 +148,7 @@ theorem arithmeticBalancedOrbit_L2sq_upper_of_Green
     intro w _
     congr 1
     congr 1
-    exact hLocalScale u f w
+    exact congrArg (fun z => 2*z) (hLocalScale u f w)
   change arithmeticWeightedL2Square localL2Log (u • f) ≤
     k*Real.exp (2*(weightedInfiniteLogMass K c/k+d*B+R))
   rw [hOriginal]

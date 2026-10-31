@@ -98,7 +98,7 @@ theorem arakelovGreenLog_chart_laplacian (x q : Pt) {w₀ : ℂ}
     push_cast
     ring
   have hfC : ContDiffAt ℝ 2 f w₀ :=
-    (complexFibreScalarInChart_contDiffAt C₀ σ hSmooth s.val i.center w₀ s.property hw₀).of_le
+    (complexFibreScalarInChart_contDiffAt C₀ σ hSmooth s.val i.center w₀ s.property hw₀.1).of_le
       (by decide : (2 : WithTop ℕ∞) ≤ ∞)
   -- `log G(q, ·) = -Re s` near `w₀`
   have hct : ContinuousAt φ.symm w₀ := φ.continuousAt_symm hw₀
@@ -174,7 +174,7 @@ theorem arakelovGreenRegularPart_laplacian₂ {x : Pt} {N : Set ℂ} {H : ℂ ×
     have hbz : w' - z ≠ 0 := sub_ne_zero.mpr hw'z
     have hLC : ContDiffAt ℝ 2 (fun η => ((Real.log ‖η - z‖ : ℝ) : ℂ)) w' :=
       ((Complex.ofRealCLM.contDiff.contDiffAt).comp w'
-        (arakelovContDiffAt_log_norm hb hbz)).of_le (by simp)
+        (arakelovContDiffAt_log_norm hb hbz)).of_le (by decide : (2 : WithTop ℕ∞) ≤ ∞)
     have hev : (fun w => ((Real.log (GA (φ.symm z) (φ.symm w)) : ℝ) : ℂ)) =ᶠ[𝓝 w']
         fun η => (H (z, η) : ℂ) + ((Real.log ‖η - z‖ : ℝ) : ℂ) := by
       filter_upwards [hNo.mem_nhds hw', isOpen_ne.mem_nhds hw'z] with η h1 h2

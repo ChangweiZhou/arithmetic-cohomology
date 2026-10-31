@@ -126,17 +126,16 @@ theorem nonzeroLatticeThetaReal_exponential_tail :
   have hSeries : Summable (fun v : {v:L // v ≠ 0} =>
       Real.exp (-Real.pi*t*‖v.val‖^2)) := by
     have ha : 0 < Real.pi*t := mul_pos Real.pi_pos htpos
-    have hh := (class_gaussian_summable_on_discrete_ZLattice
-      L (Real.pi*t) ha).subtype (fun v : L => v ≠ 0)
-    convert hh using 1 with v
-    congr 1
-    ring
+    have hh := class_gaussian_summable_on_discrete_ZLattice
+      L (Real.pi*t) ha
+    refine (hh.comp_injective Subtype.val_injective).congr (fun v => ?_)
+    simp only [Function.comp_apply]
+    ring_nf
   have hBase : Summable (fun v : {v:L // v ≠ 0} =>
       Real.exp (-Real.pi*‖v.val‖^2)) := by
-    have hh := (class_gaussian_summable_on_discrete_ZLattice
-      L Real.pi Real.pi_pos).subtype (fun v : L => v ≠ 0)
-    convert hh using 1 with v
-    ring
+    have hh := class_gaussian_summable_on_discrete_ZLattice
+      L Real.pi Real.pi_pos
+    exact (hh.comp_injective Subtype.val_injective).congr (fun v => rfl)
   let C : ℝ := Real.exp (-Real.pi*m^2*(t-1))
   have hMajor : Summable (fun v : {v:L // v ≠ 0} =>
       C*Real.exp (-Real.pi*‖v.val‖^2)) :=
@@ -147,7 +146,14 @@ theorem nonzeroLatticeThetaReal_exponential_tail :
     discreteLattice_gaussian_tail_pointwise L
       m t hm ht hMin v
   have hGlobal := hSeries.tsum_le_tsum hTerm hMajor
-  unfold nonzeroLatticeThetaReal
-  simpa only [C, tsum_mul_left, mul_comm] using hGlobal
+  have hEq : (∑' v : {v:L // v ≠ 0}, C*Real.exp (-Real.pi*‖v.val‖^2)) =
+      nonzeroLatticeThetaReal L 1 * C := by
+    unfold nonzeroLatticeThetaReal
+    rw [tsum_mul_left, mul_comm]
+    simp only [mul_one]
+  calc nonzeroLatticeThetaReal L t =
+        ∑' v : {v:L // v ≠ 0}, Real.exp (-Real.pi*t*‖v.val‖^2) := rfl
+    _ ≤ _ := hGlobal
+    _ = _ := hEq
 
 end ArithCoh.Faltings.Calculus

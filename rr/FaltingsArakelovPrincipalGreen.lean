@@ -251,7 +251,8 @@ theorem arakelovLogExpansion_of_local (F : Pt → ℝ) (D : Pt →₀ ℤ) (Z : 
   have hint : (∫ q, F q ∂μ) = (∫ q, s.val q ∂μ).re := by
     have hre := integral_re hsi
     simp only [RCLike.re_to_complex] at hre
-    rw [integral_congr_ae hFae, integral_add hGL.1 hsi.re, hGL.2, zero_add, hre]
+    have hsr : Integrable (fun q => (s.val q).re) μ := hsi.re
+    rw [integral_congr_ae hFae, integral_add hGL.1 hsr, hGL.2, zero_add, hre]
   rw [hF y hy, hint, arakelovSmoothScalar_eq_mean_of_laplacian_zero C σ hSmooth P A hConnected
     s hs hΔ y, Complex.re_ofReal_mul]
 

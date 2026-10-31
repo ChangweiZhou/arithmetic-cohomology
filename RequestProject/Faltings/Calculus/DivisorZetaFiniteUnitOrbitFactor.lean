@@ -36,7 +36,7 @@ All Lean source is unverified WIP.
 
 set_option autoImplicit false
 noncomputable section
-open scoped BigOperators
+open scoped BigOperators ENNReal NumberField
 
 namespace ArithCoh.Faltings.Calculus
 
@@ -99,10 +99,10 @@ theorem finiteUnitAction_full_tsum_eq_card_mul_orbits
     (∑' x : X, w x) =
       ∑' p : MulAction.orbitRel.Quotient G X × G,
         w (e p) := by
-          simpa using (e.symm.tsum_eq w)
+          exact (e.tsum_eq w).symm
     _ = ∑' q : MulAction.orbitRel.Quotient G X,
         ∑' u : G, w (u • Quotient.out q) := by
-          rw [ENNReal.tsum_prod]
+          rw [ENNReal.tsum_prod']
           rfl
     _ = ∑' q : MulAction.orbitRel.Quotient G X,
         ∑' _u : G, w (Quotient.out q) := by

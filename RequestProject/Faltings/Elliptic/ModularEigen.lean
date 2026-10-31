@@ -52,17 +52,16 @@ def faltingsEllipticTorusCoord (τ : ℂ) (z : ℂ) : UnitAddTorus (Fin 2) :=
   ![((z.re - z.im * τ.re / τ.im : ℝ) : UnitAddCircle), ((z.im / τ.im : ℝ) : UnitAddCircle)]
 
 theorem faltingsEllipticTorusCoord_real_add {τ : ℂ} (hτ : τ.im ≠ 0) (s t : ℝ) :
-    faltingsEllipticTorusCoord τ ((s : ℂ) + (t : ℂ) * τ) = ![(s : UnitAddCircle), (t : UnitAddCircle)] := by
+    faltingsEllipticTorusCoord τ ((s : ℂ) + (t : ℂ) * τ) =
+      ![(s : UnitAddCircle), (t : UnitAddCircle)] := by
   unfold faltingsEllipticTorusCoord
   congr 2
-  · congr 1
-    simp only [add_re, ofReal_re, mul_re, ofReal_im, zero_mul, sub_zero, add_im, mul_im,
+  · simp only [add_re, ofReal_re, mul_re, ofReal_im, zero_mul, sub_zero, add_im, mul_im,
       zero_add]
     field_simp
     ring
   · congr 2
-    congr 1
-    simp only [add_im, ofReal_im, mul_im, ofReal_re, zero_mul, zero_add]
+    simp only [add_im, ofReal_im, mul_im, ofReal_re, zero_mul, zero_add, add_zero]
     field_simp
 
 theorem faltingsEllipticTorusCoord_add_one (τ z : ℂ) :
@@ -125,7 +124,7 @@ theorem faltingsElliptic_hasDerivAt_cexp_affine (c d : ℂ) (x : ℝ) :
 theorem faltingsElliptic_deriv2_cexp_affine (c d : ℂ) (x : ℝ) :
     deriv (fun x' : ℝ => deriv (fun t : ℝ => cexp (c * t + d)) x') x =
       c ^ 2 * cexp (c * x + d) := by
-  have h1 : deriv (fun t : ℝ => cexp (c * t + d)) = fun t => c * cexp (c * t + d) := by
+  have h1 : deriv (fun t : ℝ => cexp (c * t + d)) = fun t : ℝ => c * cexp (c * t + d) := by
     funext t; exact (faltingsElliptic_hasDerivAt_cexp_affine c d t).deriv
   rw [h1, ((faltingsElliptic_hasDerivAt_cexp_affine c d x).const_mul c).deriv]
   ring
@@ -163,7 +162,7 @@ theorem faltingsEllipticEigenfunction_laplacian {τ : ℂ} (hτ : τ.im ≠ 0) (
   have hn : ‖(n : ℂ) - (m : ℂ) * τ‖ ^ 2 = ((n : ℝ) - m * τ.re) ^ 2 + (m * τ.im) ^ 2 := by
     rw [← Complex.normSq_eq_norm_sq, Complex.normSq_apply]
     simp only [sub_re, intCast_re, mul_re, intCast_im, zero_mul, sub_zero, sub_im, mul_im,
-      zero_sub, zero_add]
+      zero_sub]
     ring
   rw [hn]
   have hb : (τ.im : ℂ) ≠ 0 := by exact_mod_cast hτ
@@ -191,13 +190,21 @@ def faltingsEllipticEigenIndex : ℤ × ℤ ≃ (Fin 2 → ℤ) where
 a Hilbert basis of `L²((ℝ/ℤ)²)`. -/
 def faltingsEllipticEigenBasis :
     HilbertBasis (ℤ × ℤ) ℂ (Lp ℂ 2 (volume : Measure (UnitAddTorus (Fin 2)))) :=
-  (mFourierBasis (d := Fin 2)).reindex faltingsEllipticEigenIndex.symm
+  HilbertBasis.mk ((orthonormal_mFourier (d := Fin 2)).comp _
+      faltingsEllipticEigenIndex.injective) (by
+    rw [Set.range_comp, faltingsEllipticEigenIndex.range_eq_univ, Set.image_univ]
+    exact (span_mFourierLp_closure_eq_top (by simp)).ge)
+
+theorem faltingsEllipticEigenBasis_coe (n m : ℤ) :
+    faltingsEllipticEigenBasis (n, m) = mFourierLp 2 ![m, n] := by
+  unfold faltingsEllipticEigenBasis
+  rw [HilbertBasis.coe_mk]
+  rfl
 
 theorem faltingsEllipticEigenBasis_apply (n m : ℤ) :
     (faltingsEllipticEigenBasis (n, m) : UnitAddTorus (Fin 2) → ℂ) =ᵐ[volume]
       fun x => mFourier ![m, n] x := by
-  unfold faltingsEllipticEigenBasis
-  rw [HilbertBasis.reindex_apply, coe_mFourierBasis]
+  rw [faltingsEllipticEigenBasis_coe]
   exact coeFn_mFourierLp 2 _
 
 /-- The basis element `(n, m)` is `φ_{n,m}`: at the coordinates of `z` it takes the value

@@ -355,3 +355,22 @@ Done in `Theta/Surface/AbelJacobi.lean` and `Theta/Analytic/JacobianMaps.lean`:
 
 Remaining for T7: restating holomorphy as `ContMDiff` for `atlasChartedSpace` (bookkeeping), and
 `thetaPullback_degree = g` (research-scale).
+
+### Status (2026-10-31, follow-up 3)
+
+- **T7 bookkeeping: done.** `abelJacobi_contMDiff` (`Theta/Surface/AbelJacobiSmooth.lean`): the Abel–Jacobi map is
+  complex-analytic for `atlasChartedSpace S` → `Jac`.
+- **H2, planar core: done.** `integral_dx_dy_sub_dy_dx_eq_zero` (`Theta/Analytic/PlanarStokes.lean`): `∫ df ∧ dg = 0`
+  for `C²` functions on ℂ with `g` compactly supported. The global form on `M` (summing over a smooth partition of unity
+  from H0) is not yet written.
+- **H1 and H4: not started.** These are plain infrastructure, no research content: the `L²` space of cocycle 1-forms
+  and its completeness, and the decomposition `E ⊕ E* ⊕ H`.
+- **H3:** owned by the foundation worker. We consume `WeylLemmaPlane` (`Theta/Analytic/WeylLemma.lean`).
+- **H5 [R]:** stated in the sub-plan above. Not formalised as a Lean Prop yet.
+- **Degree of the theta pullback [R].** Precise statement, not yet formalised in Lean. Let `M` be compact and connected,
+  `m` a marking with normalised basis, `Ω = periodMatrix S m`, and `e ∈ ℂ^κ` such that `p ↦ θ(AJ(p) − e)` is not
+  identically zero. Its local lifts are `z ↦ θ(Ω, c + F(z) − e)`, with `F` the primitive of
+  `abelJacobi_chart_contMDiffAt`; the zero orders are independent of the lift, by quasi-periodicity and
+  `riemannTheta_add_periodLattice`. Then the zero set is finite and the sum of the orders is `genus S`.
+  Proof route: the residue theorem for `d log θ(AJ − e)` around a canonical dissection (needs T6), or the curvature of the
+  θ-metric (`thetaWeight`) integrated against `AJ*` (needs Poincaré–Lelong on `M`).

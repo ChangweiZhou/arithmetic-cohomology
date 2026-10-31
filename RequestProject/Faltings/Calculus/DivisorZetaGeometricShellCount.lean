@@ -100,8 +100,8 @@ theorem lattice_dyadic_shell_count_of_hodge_jensen
     intro x hx
     obtain ⟨f, hf, rfl⟩ := Finset.mem_image.mp hx
     simpa only [m, Submodule.norm_coe] using hShellUpper f hf
-  have hResult := haar_dyadic_shell_card_le μ S m j
-    hm hSSeparated hSRadius (genuineHaar_unitBall_real_pos μ)
+  have hResult := haar_dyadic_shell_card_le (Measure.addHaar : Measure V) S m j
+    hm hSSeparated hSRadius (genuineHaar_unitBall_real_pos (Measure.addHaar : Measure V))
   simpa only [hSCard] using hResult
 
 end ArithCoh.Faltings.Calculus

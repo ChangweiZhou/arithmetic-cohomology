@@ -41,6 +41,7 @@ open AlgebraicGeometry NumberField
 open ArithCoh.Curves ArithCoh.SerreLambda ArithCoh.SheafCoh
   ArithCoh.RelativeCanonical ArithCoh.ProjectiveFiniteness ArithCoh.ClosedImmersion
 open scoped BigOperators
+open scoped ENNReal
 
 namespace ArithCoh.Faltings.Calculus
 
@@ -65,7 +66,7 @@ noncomputable def nonzeroSectionLinearEquiv
 /-- The equivariance is a CONSEQUENCE of the O_K-linear
 equivalence and the ACTUAL integral unit scalar action,
 not a premise about its orbit classes. -/
-private theorem nonzeroSectionLinearEquiv_units
+theorem nonzeroSectionLinearEquiv_units
     {M N : Type*} [AddCommGroup M] [Module (𝓞 K) M]
     [AddCommGroup N] [Module (𝓞 K) N]
     (e : M ≃ₗ[𝓞 K] N)
@@ -92,6 +93,7 @@ noncomputable def arithmeticUnitOrbitsOfLinearEquiv
     change u • b = a at hu
     apply MulAction.orbitRel_apply.mpr
     refine ⟨u, ?_⟩
+    dsimp only
     rw [← nonzeroSectionLinearEquiv_units e u b, hu])
   invFun := Quotient.map (nonzeroSectionLinearEquiv e.symm) (by
     intro a b hab
@@ -100,6 +102,7 @@ noncomputable def arithmeticUnitOrbitsOfLinearEquiv
     change u • b = a at hu
     apply MulAction.orbitRel_apply.mpr
     refine ⟨u, ?_⟩
+    dsimp only
     rw [← nonzeroSectionLinearEquiv_units e.symm u b, hu])
   left_inv := by
     intro q
