@@ -1,0 +1,64 @@
+# Receipt (targeted: the listed modules' oleans were deleted and rebuilt; imports are covered by earlier receipts)
+date_utc: 2026-10-31T04:31:29Z
+git_head_before_commit: b48a2eec449ae071cf1ea53f6f00cf3e10d5308c
+lean: Lean (version 4.28.0, x86_64-unknown-linux-gnu, commit 7e01a1bf5c70fc6167d49c345d3bf80596e9a79b, Release)
+lake: Lake version 5.0.0-src+7e01a1b (Lean version 4.28.0)
+mathlib checkout HEAD: 8f9d9cff6bd728b17a24e163c9402775d9e6a365
+
+## sha256 of checked sources
+33661025a68e8c44aad872888c2d248aaa56d80dc8c67586fb544d7ed849ab53  RequestProject/Deligne/Noether/FibreCover.lean
+470542fdb012cbd8d6631b73af3ae0ef923d9f72690401bb39992b12eda3a55f  RequestProject/Deligne/Noether/FibreMeet.lean
+18f58f7c35fa6211f7898d505ce443fc6bccb48ec721fe2ee2a8881b6981219e  RequestProject/Deligne/Noether/FibreResidue.lean
+6c921e8ad56c1d0f5b95f225ac3f7667e6077429cd7cc27a39cc28ab0ac26ef8  RequestProject/Deligne/Noether/FibreChainForm.lean
+7886c1567cea95433aa54320cef1ea1eb90226825e8187b41254dac8fbae4440  Verification/DeligneN13CFAudit.lean
+
+## command 1: lake build RequestProject.Deligne.Noether.FibreCover RequestProject.Deligne.Noether.FibreMeet RequestProject.Deligne.Noether.FibreResidue RequestProject.Deligne.Noether.FibreChainForm
+⚠ [2744/3012] Replayed RequestProject.Deligne.DetExact
+⚠ [2745/3012] Replayed RequestProject.Deligne.DetCompat
+⚠ [2771/3012] Replayed RequestProject.Deligne.LineInvertible
+⚠ [2773/3012] Replayed RequestProject.Deligne.TwoTermComp
+⚠ [2774/3012] Replayed RequestProject.Deligne.TwoTermModel
+⚠ [2775/3012] Replayed RequestProject.Deligne.TwoTermBaseChange
+⚠ [2782/3012] Replayed RequestProject.Deligne.CohModel
+⚠ [2783/3012] Replayed RequestProject.Deligne.UniversalModel
+⚠ [2785/3012] Replayed RequestProject.Deligne.LocSign
+⚠ [8062/8239] Replayed RequestProject.ClosedImmersion.CoherenceDescent
+⚠ [8069/8239] Replayed RequestProject.ProjectiveTwists.CoordinateRatios
+⚠ [8078/8239] Replayed RequestProject.TwistGeneration.FiniteDenominatorGluing
+⚠ [8080/8239] Replayed RequestProject.TwistGeneration.ProjectiveDenominators
+⚠ [8112/8239] Replayed RequestProject.ClosedImmersion.RestrictionPushforward
+⚠ [8116/8239] Replayed RequestProject.ClosedImmersion.DerivedAdjunction
+⚠ [8199/8239] Replayed RequestProject.TwistGeneration.ProjectiveKernels
+⚠ [8230/8239] Replayed RequestProject.Deligne.CurveCoherence
+⚠ [8233/8239] Replayed RequestProject.Deligne.Noether.ZariskiFibre
+⚠ [8235/8239] Replayed RequestProject.Deligne.Noether.GenericSections
+✔ [8236/8239] Built RequestProject.Deligne.Noether.FibreCover (8.7s)
+✔ [8237/8239] Built RequestProject.Deligne.Noether.FibreMeet (6.1s)
+✔ [8238/8239] Built RequestProject.Deligne.Noether.FibreResidue (8.0s)
+✔ [8239/8239] Built RequestProject.Deligne.Noether.FibreChainForm (6.3s)
+Build completed successfully (8239 jobs).
+exit_code: 0
+
+## command 2: lake env lean Verification/DeligneN13CFAudit.lean
+'ArithCoh.Deligne.Noether.curve_chart_finiteType' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.Noether.curve_isLocallyNoetherian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.Noether.stalk_dim_eq_height' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.Noether.exists_codimOne_specializes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.Noether.closureIdealAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.Noether.vanishingIdeal_closure_ideal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.Noether.chart_prime_le_of_specializes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.Noether.closureIdealAt_prime_height' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.Noether.closureIdealAt_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.Noether.curve_chart_finiteType_O' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.Noether.residue_finite_card_ge_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.Noether.meetTerm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.Noether.meetTerm_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.Noether.meetTerm_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.Noether.f_eq_of_specializes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.Noether.fibre_chain_of_geometricallyIrreducible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+exit_code: 0
+
+## source scan: grep -nwE sorry|admit|axiom|unsafe|implemented_by|native_decide (lines containing #print axioms removed)
+(no matches)

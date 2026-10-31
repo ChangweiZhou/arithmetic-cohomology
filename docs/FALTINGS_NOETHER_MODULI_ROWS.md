@@ -222,6 +222,36 @@ Receipt `verification/universal_weierstrass/RECEIPT_2026-10-31_N13GI_generic_irr
 `Verification/DeligneN13GIAudit.lean` (9 declarations, all [propext, Classical.choice, Quot.sound],
 source scan clean).
 
+### N13-CF: chain form of fibre connectedness (proved; consumer adapter uncompiled)
+
+| statement | Lean name | file |
+|---|---|---|
+| chart rings of `C.X` are of finite type over `Γ(Spec 𝓞_K)` / over `𝓞_K`; `C.X` locally Noetherian | `curve_chart_finiteType`, `curve_chart_finiteType_O`, `curve_isLocallyNoetherian` | RequestProject/Deligne/Noether/FibreCover.lean, FibreResidue.lean |
+| `dim 𝒪_{X,x}` = height of the chart prime | `stalk_dim_eq_height` | FibreCover.lean |
+| **cover**: `C.X` integral with a point over `(0)`; every `x` over a nonzero prime is a specialization of a codimension-one `c` with `f c = f x` (Krull PIT in a chart) — the vertical primes over `v` cover `f⁻¹(v)` | `exists_codimOne_specializes` | FibreCover.lean |
+| `closureIdealAt U x hx p` (= consumer's private `actualRRPrimeIdealAt C p x` on `actualRRStalkChart`); on a chart ∋ p it is the chart prime of `p` | `closureIdealAt`, `vanishingIdeal_closure_ideal`, `chart_prime_le_of_specializes` | RequestProject/Deligne/Noether/FibreMeet.lean |
+| **`actualRRPrimeIdealAt` is a height-one prime of the stalk** (`p ⤳ x`, `dim 𝒪_p = 1`); distinct `p, q` give distinct ideals | `closureIdealAt_prime_height`, `closureIdealAt_ne` | same |
+| **`log #κ(x) > 0`**: `p ≠ q` codim one, `x ∈ closure p ∩ closure q` over `v ≠ 0`, stalk dims ≤ 2 ⇒ `x` closed, `κ(x)` finite, `#κ(x) ≥ 2` (Zariski's lemma over `𝓞_K/v`) | `residue_finite_card_ge_two` | FibreResidue.lean |
+| meeting term `ℓ(𝒪_x/(I_p+I_q)).toNat · log #κ(x)` is `≥ 0`, and `> 0` at a meeting point (N13ML + residue) | `meetTerm`, `meetTerm_nonneg`, `meetTerm_pos` | RequestProject/Deligne/Noether/FibreChainForm.lean |
+| **chain form**: `C.X` integral, stalk dims ≤ 2, generic fibre geometrically irreducible; any finite `supp p q = closure p ∩ closure q`, any chart choice ⇒ any two codim-one points over `v` are joined by a chain of distinct ones with `0 < Σ_{x∈supp} meetTerm` | `fibre_chain_of_geometricallyIrreducible` | same |
+
+Receipt `verification/universal_weierstrass/RECEIPT_2026-10-31_N13CF_chain_form.txt`, audit
+`Verification/DeligneN13CFAudit.lean` (16 declarations, all [propext, Classical.choice, Quot.sound],
+source scan clean).
+
+**Consumer adapter (uncompiled):** `docs/consumer_patches/FaltingsHodgeFibreConnectedDischarge.lean`
+(for `rr/` on `claude/gifted-allen-66nogn` b27b572d0):
+`faltingsHodgeFibreConnected_of_geometricallyIrreducible (F) (hGI : GeometricallyIrreducible
+(genericFibreMap C)) : FaltingsHodgeFibreConnected F` — the exact shape the FRR session asked for —
+instantiating `supp` with the private `actualRRDistinctPrimeMeeting_support` (coe =
+`closure p ∩ closure q` via `support_coe`, `Scheme.Pullback.range_fst_comp`,
+`actualRRPrimeImmersion_range`) and the chart with `actualRRStalkChart`; the rest is definitional
+unfolding of `actualRRDistinctPrimeFiniteIntersection`, `actualRRPrimeIdealAt`,
+`surfacePointResidueCard`. **Not compiled**: the import closure of `FaltingsHodgeFibre` is 2079
+modules (`FaltingsRRActualIntersection` alone 1087) against ~4 GB free, and 77 of the 203 modules
+in our `GenericSections` closure differ on gifted-allen (23 absent), so the adapter can only be
+checked there after the drr merge. Open (verification only) until then.
+
 ### Fibre connectedness (`FaltingsHodgeFibreConnected`) — what remains open
 
 1. **The generic-fibre input `Γ(X,𝒪_X) ↪ K` (i.e. `H⁰(X_K, 𝒪) = K`): proved (N13-GI below)** from
@@ -232,16 +262,16 @@ source scan clean).
    chain condition fails). The FRR session agreed; the discharge is stated as
    `GeometricallyIrreducible (genericFibreMap C) → FaltingsHodgeFibreConnected F`.
 2. **Zariski connectedness: proved** (N13-ZF above) given item 1.
-3. Components: the closures of the vertical primes over `v` cover `f⁻¹(v)` and are nonempty closed
-   subsets of it (finitely many: `F.components`). Then `chain_of_isPreconnected`. **Proved**
-   (the topological step); the covering statement is **open** (consumer-branch API).
+3. Components: the closures of the vertical primes over `v` cover `f⁻¹(v)`. **Proved**
+   (`exists_codimOne_specializes`, N13-CF), assembled with `chain_of_isPreconnected`.
 4. Meeting ⇒ positive term: `x ∈ Y ∩ Z` ⇒ `ℓ(O_x/(I_Y+I_Z))` finite and `≥ 1`.
    *Algebra proved*: `length_quot_sup_finite_pos` (RequestProject/Deligne/Noether/NodeMeetLength.lean;
    Noetherian local, `dim ≤ 2`, distinct height-one primes ⇒ `ℓ < ∞`, `toNat ≥ 1`; receipt
    `verification/universal_weierstrass/RECEIPT_2026-10-31_N13ML_meet_length.txt`, audit
    `Verification/DeligneN13MLAudit.lean`, 1 declaration, [propext, Classical.choice, Quot.sound]).
-   *Open*: `log #κ(x) > 0`, and identifying the private `actualRRPrimeIdealAt C p x` with a
-   height-one prime of `O_{X,x}` (consumer-branch API).
+   **Proved** (N13-CF): `log #κ(x) > 0` (`residue_finite_card_ge_two`) and
+   `actualRRPrimeIdealAt C p x` (= `closureIdealAt`) is a height-one prime of `O_{X,x}`
+   (`closureIdealAt_prime_height`). Only the uncompiled consumer adapter remains.
 
 ### N13-node — what remains open
 
@@ -363,3 +393,22 @@ Next, in order: (1) item 1 of the open connectedness list (`H⁰(X_K) = K` from 
 consumer's `FaltingsHodgeFibreConnected` must take that hypothesis (see the caution there).
 (2) The chain translation (`chain_of_isPreconnected` + N13ML) on the consumer branch. (3) Then the
 N13 consumer patch. (4) N12 order formula: not started.
+
+## Handoff (worker wN, fourth session, 2026-10-31)
+
+New local commits on `wN` (not pushed): N13GI (`b48a2eec4`), N13CF (this commit).
+* Order-of-work (1) `H⁰(X_K,𝒪) = K` and connected closed fibres: **done** (N13-GI).
+* (2) chain form: **done on our side** (N13-CF); the consumer adapter
+  `docs/consumer_patches/FaltingsHodgeFibreConnectedDischarge.lean` is written against
+  b27b572d0's private names but **uncompiled** (disk: 2079-module closure; and our Noether modules
+  are not on gifted-allen until the drr merge). FRR confirmed the statement shape
+  `GeometricallyIrreducible (genericFibreMap C) → FaltingsHodgeFibreConnected F`; their
+  `FaltingsModuliSurface.geomIrred` supplies `hGI`.
+* (3) `FaltingsModuliNodeGeometry` patch: of its listed identifications, `log #κ(x) > 0` and
+  "`actualRRPrimeIdealAt` is a height-one prime of the stalk" are now proved (N13-CF). **Open**:
+  the stalk bridge `O_{X_v,x} ≅ O_{X,x}/(π_v)` (`φ`, `hker` of `node_localLength_of_odp`), with
+  `π_v` a local generator of `v·O_{X,x}` (exists: `O_{X,x}` is over the DVR `(𝓞_K)_v`); `Y ∩ Z = {x}`
+  (meeting only at the node — from the ODP being the only singular point on `Y ∩ Z`); `(Y,F_v) = 0`
+  (their typed A01 `restrictionDegree_zero`, a field of `FaltingsHodgeFullFibreInput`, so it is
+  consumed, not proved); assembly with N13L. Not started.
+* (4) N12 order formula: not started (needs family Deligne–RR over a degenerating base).
