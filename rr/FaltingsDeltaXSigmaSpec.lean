@@ -1,5 +1,5 @@
 import FaltingsThetaPicDelta
-import FaltingsArakelovAdmissibleOmega
+import FaltingsArakelovAdmissibleOmegaFinal
 import RequestProject.Theta.Surface.FaltingsDeltaBergman
 import RequestProject.Theta.Surface.FaltingsDeltaGreen
 import RequestProject.Archimedean.ComplexFibreLineL2SmoothReconstruction
@@ -32,16 +32,24 @@ open scoped Topology ContDiff Laplacian InnerProductSpace ComplexConjugate
 
 namespace ArithCoh.Faltings.Noether
 
+local instance faltingsDeltaXSigmaTopology {K : Type} [Field K] [NumberField K]
+    (C : ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ) :
+    TopologicalSpace (ComplexRationalPoint C σ) :=
+  complexRationalPointTopology C σ
+local instance faltingsDeltaXSigmaCompact {K : Type} [Field K] [NumberField K]
+    (C : ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ) :
+    CompactSpace (ComplexRationalPoint C σ) :=
+  complexRationalPoint_compactSpace C σ
+local instance faltingsDeltaXSigmaT2 {K : Type} [Field K] [NumberField K]
+    (C : ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ) :
+    T2Space (ComplexRationalPoint C σ) :=
+  complexRationalPoint_t2Space C σ
+
+section Generic
+
 variable {K : Type} [Field K] [NumberField K]
   (C : ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
   (hSmooth : SmoothOfRelativeDimension 1 (genericFibreMap C))
-
-local instance faltingsDeltaXSigmaTopology : TopologicalSpace (ComplexRationalPoint C σ) :=
-  complexRationalPointTopology C σ
-local instance faltingsDeltaXSigmaCompact : CompactSpace (ComplexRationalPoint C σ) :=
-  complexRationalPoint_compactSpace C σ
-local instance faltingsDeltaXSigmaT2 : T2Space (ComplexRationalPoint C σ) :=
-  complexRationalPoint_t2Space C σ
 
 variable (P : ComplexFibreFiniteFramePartition C σ hSmooth
     (SheafOfModules.unit C.X.ringCatSheaf))
@@ -157,6 +165,9 @@ theorem xSigmaGreen_pole (p : ComplexRationalPoint C σ) (k : P.frames)
 
 /-! ### The energy inner product is the area pairing `formInner` -/
 
+instance xSigmaPartitionAtlasFintype : Fintype (complexFibrePartitionHolAtlas C σ hSmooth P).ι :=
+  (complexFibrePartitionHolAtlas C σ hSmooth P).fintype
+
 /-- The chart partition of the partition atlas given by the weights of `P`. -/
 def xSigmaChartPartition : ChartPartition (complexFibrePartitionHolAtlas C σ hSmooth P) where
   toPartitionOfUnity :=
@@ -166,27 +177,29 @@ def xSigmaChartPartition : ChartPartition (complexFibrePartitionHolAtlas C σ hS
       sum_eq_one' := fun x _ => by
         rw [finsum_eq_sum_of_fintype]; exact P.sum_one x
       sum_le_one' := fun x => by
-        rw [finsum_eq_sum_of_fintype, P.sum_one x] }
+        rw [finsum_eq_sum_of_fintype]
+        exact (P.sum_one x).le }
   subordinate := fun i => P.support i
 
 /-- **The energy pairing is `formInner`**: `⟨ω, ψ⟩_energy = formInner(ψ, ω)` (`(i/2)∫ ψ ∧ ω̄`). -/
-theorem xSigmaPairing_eq_formInner (ω ψ : ComplexFibreUnitCorrectedHolomorphicOneForms C σ hSmooth) :
-    complexFibreHolomorphicOneFormPairing C σ hSmooth P ω ψ =
+theorem xSigmaPairing_eq_formInner (w₁ w₂ : ComplexFibreUnitCorrectedHolomorphicOneForms C σ hSmooth) :
+    complexFibreHolomorphicOneFormPairing C σ hSmooth P w₁ w₂ =
       formInner (complexFibrePartitionHolAtlas C σ hSmooth P) (xSigmaChartPartition C σ hSmooth P)
-        (complexFibreFormsEquivPartitionHolForms C σ hSmooth P ψ)
-        (complexFibreFormsEquivPartitionHolForms C σ hSmooth P ω) := by
+        (complexFibreFormsEquivPartitionHolForms C σ hSmooth P w₂)
+        (complexFibreFormsEquivPartitionHolForms C σ hSmooth P w₁) := by
   unfold complexFibreHolomorphicOneFormPairing formInner
   rw [finsum_eq_sum_of_fintype]
   refine Finset.sum_congr rfl fun i _ => ?_
-  have hmeas : MeasurableSet ((complexFibreLineFrameChart C σ hSmooth O i.val).target) :=
-    (complexFibreLineFrameChart C σ hSmooth O i.val).open_target.measurableSet
+  have hmeas : MeasurableSet (((complexFibrePartitionHolAtlas C σ hSmooth P).chart i).target) :=
+    ((complexFibrePartitionHolAtlas C σ hSmooth P).chart i).open_target.measurableSet
   rw [← MeasureTheory.integral_indicator hmeas]
   refine MeasureTheory.integral_congr_ae (Filter.Eventually.of_forall fun z => ?_)
-  by_cases hz : z ∈ (complexFibreLineFrameChart C σ hSmooth O i.val).target
+  by_cases hz : z ∈ ((complexFibrePartitionHolAtlas C σ hSmooth P).chart i).target
   · rw [Set.indicator_of_mem hz]
     simp only [complexFibreSupportedHolomorphicOneFormPairingDensity,
       complexFibrePartitionChartWeight_apply C σ hSmooth O P i hz]
-    change _ = ((P.weight i _ : ℝ) : ℂ) * ψ.val i.val z * conj (ω.val i.val z)
+    change _ = ((P.weight i ((complexFibreLineFrameChart C σ hSmooth O i.val).symm z) : ℝ) : ℂ) *
+      w₂.val i.val z * conj (w₁.val i.val z)
     ring
   · rw [Set.indicator_of_notMem hz]
     simp only [complexFibreSupportedHolomorphicOneFormPairingDensity]
@@ -258,5 +271,117 @@ theorem xSigmaGreenKernel
   have := hA k z
   rw [mul_div_assoc, this]
   ring
+
+end Generic
+
+/-! ### The instance at `A = μ_Ar` -/
+
+section MuAr
+
+open ArithCoh.Faltings.RiemannRochConstruction ArithCoh.RelativeCanonical
+
+variable {K : Type} [Field K] [NumberField K]
+  (C : LCIProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : SmoothOfRelativeDimension 1 (genericFibreMap C.toProjectiveFlatRelativeCurve))
+  (P : ComplexFibreFiniteFramePartition C.toProjectiveFlatRelativeCurve σ hSmooth
+    (SheafOfModules.unit C.X.ringCatSheaf))
+  (hGI : GeometricallyIrreducible (genericFibreMap C.toProjectiveFlatRelativeCurve))
+  (hg : 0 < complexFibreAnalyticGenus C.toProjectiveFlatRelativeCurve σ hSmooth)
+  (hConnected : PreconnectedSpace (ComplexRationalPoint C.toProjectiveFlatRelativeCurve σ))
+
+local notation "C₀" => C.toProjectiveFlatRelativeCurve
+local notation "S₀" => complexFibrePartitionHolAtlas C.toProjectiveFlatRelativeCurve σ hSmooth P
+local notation "GAr" => complexFibreMultiplicativeGreen C.toProjectiveFlatRelativeCurve σ hSmooth P
+  (arakelovMuAr C σ hSmooth hGI hg) hConnected
+
+theorem xSigma_finrank_energy :
+    Module.finrank ℂ (ComplexFibreHolomorphicOneFormEnergySection C₀ σ hSmooth P) = genus (S₀) :=
+  (complexFibreHolomorphicOneFormEnergySectionOfForms C₀ σ hSmooth P).finrank_eq.symm.trans
+    (complexFibreAnalyticGenus_eq_theta_genus C₀ σ hSmooth P)
+
+/-- An orthonormal basis of `Γ(X_σ, Ω¹)` (energy inner product), indexed by `Fin g`. -/
+def xSigmaONBasis :
+    OrthonormalBasis (Fin (genus (S₀))) ℂ (ComplexFibreHolomorphicOneFormEnergySection C₀ σ hSmooth P) :=
+  (stdOrthonormalBasis ℂ _).reindex (finCongr (xSigma_finrank_energy C σ hSmooth P))
+
+/-- The same basis, as theta forms of the partition atlas. -/
+def xSigmaFormBasis : Module.Basis (Fin (genus (S₀))) ℂ (holForms (S₀)) :=
+  (xSigmaONBasis C σ hSmooth P).toBasis.map
+    ((complexFibreHolomorphicOneFormEnergySectionOfForms C₀ σ hSmooth P).symm.trans
+      (complexFibreFormsEquivPartitionHolForms C₀ σ hSmooth P))
+
+/-- **`‖det ω_j(P_k)‖` on `X_σ`** (Faltings p.402): `(ω_j)` orthonormal, `Ω¹` with the Arakelov
+(residue) metric of `G_{μ_Ar}`: `|det (ω_j(P_l))| · Π_l ‖dz‖_Ar(P_l)`. -/
+def detNormXSigma : (Fin (genus (S₀)) → ComplexRationalPoint C₀ σ) → ℝ :=
+  detNormG (xSigmaFormBasis C σ hSmooth P) (GAr)
+
+/-- **`μ_Ar` is the Bergman density**: `μ_Ar / V = (1/g) · bergmanForm` (and `V = 1`). -/
+theorem arakelovMuAr_bergman [Nonempty (ComplexRationalPoint C₀ σ)] (k : P.frames) (z : ℂ) :
+    (arakelovMuAr C σ hSmooth hGI hg).weight k.val z /
+        ArithCoh.Faltings.Elliptic.faltingsEllipticFibreArea C₀ σ hSmooth P
+          (arakelovMuAr C σ hSmooth hGI hg) =
+      haveI := hConnected
+      ((genus (S₀) : ℝ))⁻¹ * (xSigmaMarkingS C₀ σ hSmooth P hConnected).bergmanForm k z := by
+  haveI := hConnected
+  have hV : ArithCoh.Faltings.Elliptic.faltingsEllipticFibreArea C₀ σ hSmooth P
+      (arakelovMuAr C σ hSmooth hGI hg) = 1 :=
+    arakelovArakelovArea_real_univ C σ hSmooth P _
+  rw [hV, div_one, xSigma_bergmanForm_eq C₀ σ hSmooth P hConnected (xSigmaONBasis C σ hSmooth P)]
+  have hw := complexFibreArakelovAreaWeight_eq_basis C₀ σ hSmooth P (xSigmaONBasis C σ hSmooth P)
+    k.val z
+  have hgen : (complexFibreAnalyticGenus C₀ σ hSmooth : ℝ) = (genus (S₀) : ℝ) := by
+    exact_mod_cast complexFibreAnalyticGenus_eq_theta_genus C₀ σ hSmooth P
+  rw [hgen] at hw
+  exact hw
+
+/-- **D04: the instance of d5's `FaltingsDeltaSpec` on `X_σ` at `A = μ_Ar`** (Faltings p.402),
+from the classical inputs `RiemannClassical` and `RiemannVanishingMult` only. -/
+def faltingsDeltaSpecXSigma [Nonempty (ComplexRationalPoint C₀ σ)] {p₀ : ComplexRationalPoint C₀ σ}
+    (h : haveI := hConnected; (xSigmaMarkingD C₀ σ hSmooth P hConnected).RiemannClassical p₀)
+    (hV : haveI := hConnected; NondegChainMarking.RiemannVanishingMult h) :
+    FaltingsDeltaSpec C₀ σ hSmooth P (arakelovMuAr C σ hSmooth hGI hg) hConnected (genus (S₀))
+      (xSigmaThetaNormPic C₀ σ hSmooth P hConnected h) (detNormXSigma C σ hSmooth P hGI hg hConnected) := by
+  haveI := hConnected
+  have hgS : 0 < genus (S₀) := by
+    rw [← complexFibreAnalyticGenus_eq_theta_genus C₀ σ hSmooth P]; exact hg
+  have hG := xSigmaGreenKernel C₀ σ hSmooth P (arakelovMuAr C σ hSmooth hGI hg) hConnected
+    (arakelovMuAr_bergman C σ hSmooth P hGI hg hConnected)
+  have H := NondegChainMarking.faltingsRatio_constant h hV hG hgS (xSigmaFormBasis C σ hSmooth P)
+  have hdetpos : ∀ Pt, (evalMatrix (xSigmaFormBasis C σ hSmooth P) Pt).det ≠ 0 →
+      0 < detNormXSigma C σ hSmooth P hGI hg hConnected Pt := fun Pt hd =>
+    mul_pos (norm_pos_iff.2 hd) (Finset.prod_pos fun l _ => hG.resNorm_pos _)
+  refine ⟨-8 * Real.log H.choose, ?_, fun Pt Q hgen => ?_⟩
+  · obtain ⟨P₀, Q₀, hgood, hQ₀, hθ⟩ := H.choose_spec.2.1
+    exact ⟨P₀, Q₀, hθ, hdetpos P₀ hgood.2.1, hgood.1, hQ₀⟩
+  · obtain ⟨hθ, hdet, hinj, hQ⟩ := hgen
+    have hdet0 : (evalMatrix (xSigmaFormBasis C σ hSmooth P) Pt).det ≠ 0 := by
+      intro h0
+      have : detNormXSigma C σ hSmooth P hGI hg hConnected Pt = 0 := by
+        unfold detNormXSigma detNormG
+        rw [show (Matrix.of fun a l => evalForm (S := S₀) (Pt l)
+          (xSigmaFormBasis C σ hSmooth P a)) = evalMatrix (xSigmaFormBasis C σ hSmooth P) Pt
+          from rfl, h0, norm_zero, zero_mul]
+      linarith
+    have hgood : NondegChainMarking.GoodConfig h (xSigmaFormBasis C σ hSmooth P) Pt :=
+      ⟨hinj, hdet0, Q, hθ.ne'⟩
+    have hc := H.choose_spec.2.2 Pt Q hgood hQ
+    have hcpos := H.choose_spec.1
+    have hexp : Real.exp (-(-8 * Real.log H.choose) / 8) = H.choose := by
+      rw [show -(-8 * Real.log H.choose) / 8 = Real.log H.choose by ring, Real.exp_log hcpos]
+    rw [hexp]
+    have hGq : 0 < ∏ j, GAr (Pt j) Q :=
+      Finset.prod_pos fun j _ => hG.pos _ _ (hQ j)
+    have hpair : 0 < pairProd (GAr) Pt := Finset.prod_pos fun j _ => Finset.prod_pos fun l hl =>
+      hG.pos _ _ fun hh => (ne_of_gt (Finset.mem_Ioi.1 hl)) (hinj hh)
+    unfold faltingsDeltaRatio
+    rw [← hc]
+    unfold NondegChainMarking.faltingsRatio
+    have e : xSigmaThetaNormPic C₀ σ hSmooth P hConnected h Pt Q =
+        NondegChainMarking.thetaNormPic h Pt Q := rfl
+    have hdn : 0 < detNormG (xSigmaFormBasis C σ hSmooth P) (GAr) Pt := hdetpos Pt hdet0
+    rw [e]
+    field_simp
+
+end MuAr
 
 end ArithCoh.Faltings.Noether

@@ -1,4 +1,5 @@
 import FaltingsEllipticTheorem7b
+import FaltingsEllipticTheorem7bGenusOne
 
 /-! Axiom audit for E09 (archimedean half and Theorem 7(b) assembly). -/
 
@@ -20,3 +21,6 @@ open ArithCoh.Faltings.Elliptic
 #print axioms faltingsElliptic_theorem7b_of_theorem6_of_pair
 #print axioms faltingsElliptic_theorem7b_of_theorem6
 #print axioms faltingsElliptic_mumfordDelta_sum_eq
+#print axioms faltingsEllipticGenusOneUniformization_isDz
+#print axioms FaltingsEllipticArchimedeanInput.ofGenusOne
+#print axioms faltingsElliptic_theorem7b_genusOne
