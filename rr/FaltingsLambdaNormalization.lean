@@ -3,6 +3,7 @@ import FaltingsOriginalUnitConstants
 import RequestProject.Archimedean.ComplexFibreIntegratedH1Metric
 import RequestProject.Archimedean.ComplexFibreCanonicalUnitPartition
 import RequestProject.FiniteHermitian.DeterminantLine
+import RequestProject.Archimedean.ComplexPointInsertion.ComplexPointCohomologyInsertion
 
 /-! # M5d / T1-N: the canonical normalization `ν0` of the λ-metric on `X_σ`
 
@@ -120,10 +121,9 @@ theorem faltingsPullbackONBasis_apply (ι : V →ₗ[ℂ] W) (hι : Function.Inj
         (finCongr (LinearEquiv.ofInjective ι hι).finrank_eq i) : W) := by
   unfold faltingsPullbackONBasis
   rw [Basis.reindex_apply, Basis.map_apply, OrthonormalBasis.coe_toBasis]
-  have h := LinearEquiv.ofInjective_apply ι hι
-    ((LinearEquiv.ofInjective ι hι).symm
-      ((stdOrthonormalBasis ℂ (LinearMap.range ι))
-        ((finCongr (LinearEquiv.ofInjective ι hι).finrank_eq.symm).symm i)))
+  set y := (stdOrthonormalBasis ℂ (LinearMap.range ι))
+    ((finCongr (LinearEquiv.ofInjective ι hι).finrank_eq.symm).symm i)
+  have h := LinearEquiv.ofInjective_apply ι (h := hι) ((LinearEquiv.ofInjective ι hι).symm y)
   rw [LinearEquiv.apply_symm_apply] at h
   rw [← h]
   rfl
@@ -137,6 +137,7 @@ theorem faltingsPullbackONBasis_orthonormal (ι : V →ₗ[ℂ] W) (hι : Functi
   funext i
   exact faltingsPullbackONBasis_apply ι hι i
 
+omit [FiniteDimensional ℂ W] in
 /-- Two bases of `V` with orthonormal images have a unimodular change-of-basis determinant. -/
 theorem faltingsPullback_det_norm (ι : V →ₗ[ℂ] W) (hι : Function.Injective ι)
     {k : ℕ} (b c : Basis (Fin k) ℂ V) (hb : Orthonormal ℂ (ι ∘ b))
@@ -149,18 +150,21 @@ theorem faltingsPullback_det_norm (ι : V →ₗ[ℂ] W) (hι : Function.Injecti
     intro d hd
     refine ⟨fun i => ?_, fun i j hij => ?_⟩
     · have := hd.1 i
-      rw [Basis.map_apply, ← Submodule.coe_norm, hcoe]
+      show ‖(d.map e) i‖ = 1
+      rw [Basis.map_apply, Submodule.coe_norm, hcoe]
       exact this
     · have := hd.2 hij
+      show ⟪(d.map e) i, (d.map e) j⟫_ℂ = 0
       rw [Basis.map_apply, Basis.map_apply, Submodule.coe_inner, hcoe, hcoe]
       exact this
   let B := (b.map e).toOrthonormalBasis (hon b hb)
   let Cc := (c.map e).toOrthonormalBasis (hon c hc)
   have hdet : b.det c = B.toBasis.det Cc := by
-    rw [Basis.toOrthonormalBasis_toBasis, Basis.toOrthonormalBasis_toBasis, Basis.det_map]
+    rw [Module.Basis.toBasis_toOrthonormalBasis, Module.Basis.coe_toOrthonormalBasis,
+      Basis.det_map]
     congr 1
     funext i
-    simp [Basis.map_apply, Function.comp]
+    simp only [Function.comp_apply, Basis.map_apply, LinearEquiv.symm_apply_apply]
   rw [hdet]
   exact B.det_to_matrix_orthonormalBasis Cc
 
@@ -191,6 +195,7 @@ def faltingsLambdaH0Unit (hGI : GeometricallyIrreducible (genericFibreMap C)) :
       (AlgEquiv.ofBijective (Algebra.ofId ℂ Γ(complexFibre C σ, ⊤))
         ((unitConstants% originalComplexConstants_bijective) C σ hSmooth hGI)).toLinearEquiv.symm)
 
+include hSmooth in
 theorem faltingsLambdaH0_finrank (hGI : GeometricallyIrreducible (genericFibreMap C)) :
     1 = finrank ℂ (FaltingsLambdaUnitH C σ 0) := by
   rw [(faltingsLambdaH0Unit C σ hSmooth hGI).finrank_eq, finrank_self]

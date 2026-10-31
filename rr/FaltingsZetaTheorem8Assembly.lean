@@ -219,9 +219,15 @@ theorem faltingsZeta_sigma_pole_of_classwise
     div_le_div_of_nonneg_right (by exact_mod_cast hnN c) hr.le
   have hZnonneg : ∀ c s, 0 ≤ Z c s := fun c s => tsum_nonneg (fun _ => (Real.exp_pos _).le)
   have hTnonneg : ∀ c s, 0 ≤ T c s := fun c s => mul_nonneg (Real.exp_pos _).le (hZnonneg c s)
-  have hfib : ∀ s, σ < s → ∀ c, Summable (fun q => F s ⟨c, q⟩) := fun s hs c =>
-    ((hpole c).summable_real (lt_of_le_of_lt (hle_n c) hs)).mul_left _
-  have hfibsum : ∀ s c, ∑' q, F s ⟨c, q⟩ = T c s := fun s c => tsum_mul_left
+  have hfib : ∀ s, σ < s → ∀ c, Summable (fun q => F s ⟨c, q⟩) := by
+    intro s hs c
+    show Summable (fun q => Real.exp (-s * base c) * Real.exp (-(s * r) * lam c q))
+    exact ((hpole c).summable_real (lt_of_le_of_lt (hle_n c) hs)).mul_left _
+  have hfibsum : ∀ s c, ∑' q, F s ⟨c, q⟩ = T c s := by
+    intro s c
+    show ∑' q, Real.exp (-s * base c) * Real.exp (-(s * r) * lam c q) =
+      Real.exp (-s * base c) * ∑' q, Real.exp (-(s * r) * lam c q)
+    exact tsum_mul_left
   -- on `(σ, σ + δ)`: summability over classes and the sigma decomposition
   have hTle : ∀ c s, σ < s → s < σ + δ → T c s ≤ env c / (s - σ) := by
     intro c s hs hsδ
@@ -234,7 +240,7 @@ theorem faltingsZeta_sigma_pole_of_classwise
     intro s hs hsδ
     refine (summable_sigma_of_nonneg (fun p => mul_nonneg (Real.exp_pos _).le
       (Real.exp_pos _).le)).mpr ⟨hfib s hs, ?_⟩
-    simpa only [hfibsum] using hTsum s hs hsδ
+    exact (hTsum s hs hsδ).congr (fun c => (hfibsum s c).symm)
   have hXsum_near : ∀ s, σ < s → s < σ + δ → Summable (fun x => Real.exp (-s * h x)) := by
     intro s hs hsδ
     refine (e.symm.summable_iff).mp ?_

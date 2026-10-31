@@ -1,0 +1,21 @@
+import FaltingsEllipticTheorem7b
+
+/-! Axiom audit for E09 (archimedean half and Theorem 7(b) assembly). -/
+
+open ArithCoh.Faltings.Elliptic
+
+#print axioms FaltingsEllipticFibreUniformization.pairing_self_of_isDz
+#print axioms faltingsEllipticL2Norm_of_isDz
+#print axioms faltingsEllipticL2Norm_dz_div_sqrt
+#print axioms faltingsElliptic_discriminantSection_L2Norm
+#print axioms faltingsElliptic_discriminantSection_L2Norm_dz
+#print axioms faltingsElliptic_archimedeanDelta_eq
+#print axioms FaltingsEllipticArchimedeanInput.section_eq_delta
+#print axioms FaltingsEllipticArchimedeanInput.sectionLogNorm_eq
+#print axioms faltingsElliptic_archimedeanTerm_eq_sectionLogNorm
+#print axioms faltingsElliptic_log_discriminantNorm
+#print axioms faltingsElliptic_twelve_degree
+#print axioms faltingsElliptic_theorem7b
+#print axioms faltingsElliptic_theorem7b_faltingsDelta
+#print axioms faltingsElliptic_theorem7b_of_theorem6
+#print axioms faltingsElliptic_mumfordDelta_sum_eq

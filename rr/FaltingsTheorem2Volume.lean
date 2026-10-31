@@ -73,14 +73,14 @@ omit [MeasurableSpace X] in
 /-- A nonvanishing evaluation determinant forces distinct points. -/
 theorem faltingsT2_injective_of_det_ne_zero {r : ℕ} (φ : Fin r → X → ℂ) (P : Fin r → X)
     (h : (faltingsT2EvalMatrix φ P).det ≠ 0) : Function.Injective P := by
-  intro j k hjk
+  intro a b hab
   by_contra hne
-  exact h (Matrix.det_zero_of_column_eq hne fun i => by simp [faltingsT2EvalMatrix, hjk])
+  exact h (Matrix.det_zero_of_column_eq hne fun i => by simp [faltingsT2EvalMatrix, hab])
 
 omit [MeasurableSpace X] in
 theorem faltingsT2GreenProduct_pos (hG : ∀ x y, x ≠ y → 0 < G x y) {r : ℕ} (P : Fin r → X)
     (hP : Function.Injective P) : 0 < faltingsT2GreenProduct G P :=
-  Finset.prod_pos fun j _ => Finset.prod_pos fun k hk =>
+  Finset.prod_pos fun _ _ => Finset.prod_pos fun _ hk =>
     hG _ _ fun h => (Finset.ne_of_mem_erase hk) (hP h).symm
 
 /-- A general point exists: the evaluation determinant is not identically zero
@@ -122,11 +122,11 @@ theorem FaltingsT2VolumeData.scale_eq (hG : ∀ x y, x ≠ y → 0 < G x y) {r :
     have := Real.pi_pos; positivity
   have hne : ENNReal.ofReal (Real.pi ^ r / (r.factorial : ℝ)) ≠ 0 := by
     simpa using hpos
-  have hb' := (ENNReal.mul_left_inj' hne ENNReal.ofReal_ne_top).mp hb
+  have hb' := (ENNReal.mul_left_inj hne ENNReal.ofReal_ne_top).mp hb
   have hq : 0 ≤ ‖(faltingsT2EvalMatrix S.φ P).det‖ ^ 2 * S.v P / faltingsT2GreenProduct G P :=
     div_nonneg (mul_nonneg (by positivity) (S.v_pos P hP).le)
       (faltingsT2GreenProduct_pos hG _ (faltingsT2_injective_of_det_ne_zero _ _ hP)).le
-  exact ((ENNReal.ofReal_eq_ofReal_iff (S.scale_pos hG).le hq).mp hb'.symm).symm
+  exact ((ENNReal.ofReal_eq_ofReal_iff (S.scale_pos hG).le hq).mp hb').symm
 
 /-- `V(L) = scale · π^r / r!`. -/
 theorem faltingsT2_volume_eq (hG : ∀ x y, x ≠ y → 0 < G x y) {r : ℕ} (hr : 0 < r)
@@ -208,7 +208,8 @@ theorem faltingsT2_volume_lower (hG : ∀ x y, x ≠ y → 0 < G x y) {r : ℕ} 
   have hint : (∫ P, faltingsT2Integrand μ G S P ∂(Measure.pi fun _ : Fin r => μ)) ≤
       B / c * μ.real univ ^ r := by
     have := integral_mono_of_nonneg (Filter.Eventually.of_forall h0)
-      (integrable_const (B / c)) (Filter.Eventually.of_forall hle)
+      (integrable_const (μ := Measure.pi fun _ : Fin r => μ) (B / c))
+      (Filter.Eventually.of_forall hle)
     rw [integral_const, smul_eq_mul] at this
     have hpiu : (Measure.pi fun _ : Fin r => μ).real univ = μ.real univ ^ r := by
       rw [measureReal_def, ← Set.pi_univ, Measure.pi_pi, ENNReal.toReal_prod,

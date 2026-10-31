@@ -63,12 +63,12 @@ variable {K : Type} [Field K] [NumberField K]
 
 /-! ### Tensor powers of metrized fractional lines -/
 
-theorem faltingsElliptic_tensorPower_logMetric (L : MetrizedFractionalLine K) (n : ℕ)
+theorem faltingsElliptic_tensorPower_logMetric (L : ArithCoh.Parshin.MetrizedFractionalLine K) (n : ℕ)
     (w : InfinitePlace K) : (L.tensorPower n).logMetric w = n * L.logMetric w := by
   induction n with
-  | zero => simp [MetrizedFractionalLine.tensorPower, MetrizedFractionalLine.unit]
+  | zero => simp [ArithCoh.Parshin.MetrizedFractionalLine.tensorPower, ArithCoh.Parshin.MetrizedFractionalLine.unit]
   | succ n ih =>
-    rw [MetrizedFractionalLine.tensorPower]
+    rw [ArithCoh.Parshin.MetrizedFractionalLine.tensorPower]
     change (L.tensorPower n).logMetric w + L.logMetric w = _
     rw [ih]
     push_cast
@@ -81,7 +81,7 @@ theorem faltingsElliptic_tensorPower_logMetric (L : MetrizedFractionalLine K) (n
 `O(Δ) ≅ π_*(ω)^{⊗12}` gives a nonzero generic section `s` of `λ₁^{⊗12}`, `λ₁ = λ(π_*ω)`, whose
 divisor is the node divisor: `ord_v s = #(singular points of the geometric fibre F_v)`. -/
 structure FaltingsEllipticMumfordInput (C : ProjectiveFlatRelativeCurve K)
-    (lam1 : MetrizedFractionalLine K) where
+    (lam1 : ArithCoh.Parshin.MetrizedFractionalLine K) where
   s : K
   s_ne_zero : s ≠ 0
   ord : ∀ v : HeightOneSpectrum (𝓞 K),
@@ -96,7 +96,7 @@ uniformization `U` of `X_w` and the partition `P` defining the L² metric:
 * `section_eq` (Deligne): under `1^{⊗12} ↦ frame^{⊗12}`, `s` maps to the Weierstrass discriminant
   section `(g₂³ − 27 g₃²)(⟨1, τ⟩) dz^{⊗12}`. -/
 structure FaltingsEllipticArchimedeanInput {C : ProjectiveFlatRelativeCurve K}
-    (lam1 : MetrizedFractionalLine K) (s : K) (w : InfinitePlace K)
+    (lam1 : ArithCoh.Parshin.MetrizedFractionalLine K) (s : K) (w : InfinitePlace K)
     {hSmooth : SmoothOfRelativeDimension 1 (genericFibreMap C)}
     {A : ComplexFibreSmoothAreaDensity C w.embedding hSmooth (SheafOfModules.unit C.X.ringCatSheaf)}
     (P : ComplexFibreFiniteFramePartition C w.embedding hSmooth
@@ -114,7 +114,7 @@ structure FaltingsEllipticArchimedeanInput {C : ProjectiveFlatRelativeCurve K}
 
 section Archimedean
 
-variable {C : ProjectiveFlatRelativeCurve K} {lam1 : MetrizedFractionalLine K} {s : K}
+variable {C : ProjectiveFlatRelativeCurve K} {lam1 : ArithCoh.Parshin.MetrizedFractionalLine K} {s : K}
   {w : InfinitePlace K} {hSmooth : SmoothOfRelativeDimension 1 (genericFibreMap C)}
   {A : ComplexFibreSmoothAreaDensity C w.embedding hSmooth (SheafOfModules.unit C.X.ringCatSheaf)}
   {P : ComplexFibreFiniteFramePartition C w.embedding hSmooth
@@ -165,7 +165,7 @@ theorem faltingsElliptic_log_discriminantNorm {τ : ℂ} (hτ : 0 < τ.im) :
 
 section Degree
 
-variable {C : ProjectiveFlatRelativeCurve K} {lam1 : MetrizedFractionalLine K}
+variable {C : ProjectiveFlatRelativeCurve K} {lam1 : ArithCoh.Parshin.MetrizedFractionalLine K}
   {hSmooth : SmoothOfRelativeDimension 1 (genericFibreMap C)}
   {A : ∀ w : InfinitePlace K, ComplexFibreSmoothAreaDensity C w.embedding hSmooth
     (SheafOfModules.unit C.X.ringCatSheaf)}
@@ -184,7 +184,7 @@ theorem faltingsElliptic_twelve_degree (M : FaltingsEllipticMumfordInput C lam1)
         ∑ w : InfinitePlace K,
           (w.mult : ℝ) * -Real.log ((2 * π) ^ 12 * faltingsEllipticDeltaNorm (U w).τ) := by
   have h := faltingsNoether_degree_eq_section (lam1.tensorPower 12) M.s_ne_zero
-  rw [MetrizedFractionalLine.tensorPower_degree] at h
+  rw [ArithCoh.Parshin.MetrizedFractionalLine.tensorPower_degree] at h
   have hfin : (∑ᶠ v : HeightOneSpectrum (𝓞 K),
       (faltingsNoetherSectionOrd (lam1.tensorPower 12) M.s v : ℝ) *
         Real.log (faltingsNoetherResidueCard v : ℝ)) =
@@ -239,7 +239,7 @@ theorem faltingsElliptic_theorem7b
     (hν0Pos : ∀ w x, x ≠ 0 → 0 < ν0 w x)
     (hGI : GeometricallyIrreducible (genericFibreMap C.toProjectiveFlatRelativeCurve))
     (omegaHat : RR.Divisor C₀)
-    (lam1 : MetrizedFractionalLine K)
+    (lam1 : ArithCoh.Parshin.MetrizedFractionalLine K)
     (M : FaltingsEllipticMumfordInput C₀ lam1)
     (U : ∀ w : InfinitePlace K, FaltingsEllipticFibreUniformization C₀ w.embedding hSmooth (A w))
     (Ar : ∀ w : InfinitePlace K, FaltingsEllipticArchimedeanInput lam1 M.s w (P w) (U w))
@@ -282,7 +282,7 @@ theorem faltingsElliptic_theorem7b_faltingsDelta
     (thetaNorm : ∀ w : InfinitePlace K,
       (Fin 1 → ComplexRationalPoint C₀ w.embedding) → ComplexRationalPoint C₀ w.embedding → ℝ)
     (detNorm : ∀ w : InfinitePlace K, (Fin 1 → ComplexRationalPoint C₀ w.embedding) → ℝ)
-    (lam1 : MetrizedFractionalLine K)
+    (lam1 : ArithCoh.Parshin.MetrizedFractionalLine K)
     (M : FaltingsEllipticMumfordInput C₀ lam1)
     (D : ∀ w : InfinitePlace K,
       FaltingsEllipticTorusData C₀ w.embedding hSmooth (A w) (thetaNorm w) (detNorm w))
@@ -305,8 +305,8 @@ theorem faltingsElliptic_theorem7b_faltingsDelta
   congr 2
   refine Finset.sum_congr rfl fun w _ => ?_
   rw [faltingsElliptic_log_discriminantNorm (D w).unif.im_pos,
-    faltingsElliptic_faltingsDelta_eq_of_data (P w)
-      (complexRationalPoint_preconnected C₀ w.embedding hSmooth hGI) (D w)]
+    faltingsElliptic_faltingsDelta_eq_of_data (P := P w)
+      (hConnected := complexRationalPoint_preconnected C₀ w.embedding hSmooth hGI) (D w)]
 
 /-- **The Noether route at `g = 1`**: Theorem 6 (`faltingsNoether_theorem6`, all its hypotheses)
 together with Theorem 7(a), `(ω̂, ω̂) = 0` (`h7a`, E08: Deligne session, `frrE08_self_pair_zero`),
