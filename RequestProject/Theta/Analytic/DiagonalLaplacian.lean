@@ -1,6 +1,7 @@
 module
 
 public import RequestProject.Theta.Analytic.ThetaCurvature
+public import Mathlib.Analysis.Calculus.FDeriv.Symmetric
 
 /-!
 # D04 cut, step (2c): the Laplacian of a diagonal restriction
@@ -48,7 +49,7 @@ theorem diagLaplacian_eq {H : ℂ × ℂ → ℝ} {x : ℂ} (hH : ContDiffAt ℝ
       (h2.hasFDerivAt.comp x d.hasFDerivAt)
   have hsymm : ∀ u v : ℂ × ℂ, fderiv ℝ (fderiv ℝ H) (x, x) u v =
       fderiv ℝ (fderiv ℝ H) (x, x) v u := fun u v =>
-    hH.isSymmSndFDerivAt (by simp [minSmoothness]) u v
+    ContDiffAt.isSymmSndFDerivAt hH (by simp [minSmoothness]) u v
   rw [laplacian_eq_iteratedFDeriv_complexPlane]
   simp only [iteratedFDeriv_two_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
     Matrix.cons_val_fin_one]
