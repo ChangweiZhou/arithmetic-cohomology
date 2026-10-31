@@ -19,11 +19,13 @@ variable {k E F : Type u} [Field k] [Field E] [Algebra k E] [Field F] [Algebra E
   [IsScalarTower k E F] [FiniteDimensional E F] [Algebra.IsSeparable E F] {r : ℕ}
   {S : Type u} [CommRing S] [Algebra k S]
 
+omit [FiniteDimensional E F] [Algebra.IsSeparable E F] in
 theorem zdC_single (φ : S →ₐ[k] E) (a : Fin r → F) (i : Fin r) :
     zdC φ a (Pi.single i 1) = a i := by
   rw [zdC_apply, Finset.sum_eq_single i (fun j _ hj => by rw [Pi.single_eq_of_ne hj, map_zero,
     zero_smul]) (fun h => absurd (Finset.mem_univ i) h), Pi.single_eq_same, map_one, one_smul]
 
+omit [FiniteDimensional E F] [Algebra.IsSeparable E F] in
 theorem zd_mem_lat (φ : S →ₐ[k] E) (a : Fin r → F) (i : Fin r) : a i ∈ zdLat φ a :=
   ⟨Pi.single i 1, zdC_single φ a i⟩
 
@@ -47,6 +49,7 @@ theorem zd_mem_lat_traceDual_iff (φ : S →ₐ[k] E) (b : Basis (Fin r) E F) (z
     rw [Basis.traceDual_repr_apply, Algebra.traceForm_apply, ← hp i]
     rfl
 
+omit [FiniteDimensional E F] [Algebra.IsSeparable E F] in
 theorem zdC_smul (φ : S →ₐ[k] E) (c : E) (a : Fin r → F) (p : Fin r → S) :
     zdC φ (fun i => c • a i) p = c • zdC φ a p := by
   simp only [zdC_apply, Finset.smul_sum, smul_smul, mul_comm c]

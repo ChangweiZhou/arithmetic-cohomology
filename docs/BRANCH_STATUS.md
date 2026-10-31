@@ -20,6 +20,16 @@ Updated 2026-10-28 for `codex/mumford-branch` (newest entry first; the 2026-10-1
 This page is the branch's current navigation and proof-boundary summary;
 dated reports remain historical evidence.
 
+## Claude worker wF1, 2026-10-31: Z15M, the lattice model of O(D) from its chart sections (row Z15 `hdual`, input (R2))
+
+Proved (standard axioms; receipt `verification/universal_weierstrass/RECEIPT_2026-10-31_Z15M_lattice_model.txt`, audit
+`Verification/DeligneZ15LatticeModelAudit.lean`), `Deligne/FRR/{ZDualLatticeBasis,ZDualLatticeModel}.lean` (and `ZDualLatticeTrace.lean`
+re-receipted: three lemmas lost two unused instance arguments): `zd_exists_lattice_basis` (a finitely generated S-lattice spanning F over
+E = Frac S, S a PID, is free on an E-basis of F), `zd_exists_glue` (equal k[x^±]-lattices give b₁ = b₀·g, g ∈ GL_r(k[x^±])),
+`zd_mem_lat01_iff`/`_inv` (k[x^±]-lattice = ⋃ x⁻ⁿ·(k[x]-lattice) = ⋃ xⁿ·(k[y]-lattice)), `zd_hfrac_inv`, **`zd_lattice_model_exists`**
+(from generators of I₀ over k[x], I₁ over k[y] with the same localization over U₀ ∩ U₁: bases, gluing, and h¹(I) = h⁰(Iᵛ)). Adapter
+`FaltingsZetaDualLattice.lean` gains `frrZ_hdual_of_sections` (FRR's `hdual` from chart generators and the Čech comparisons).
+
 ## Claude worker wF3, 2026-10-31: M5b-CPU, FRR's `ArakelovComplexPointUniformizer C` proved (unramifiedness of X_σ → X at complex points)
 
 Proved (standard axioms; receipt `verification/universal_weierstrass/RECEIPT_2026-10-31_CPU_uniformizer.txt`, audit

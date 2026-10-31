@@ -831,22 +831,33 @@ to be SOME divisor, and the dual lattice of `O(D)` is described by the trace `Tr
     (`Σ k[y]·x⁻²b₁^∨ = {z : Tr(x² z·Σ k[y]b₁) ⊆ k[y]}`).
 - Adapter (uncompiled) `docs/consumer_patches/FaltingsZetaDualLattice.lean`: **`frrZ_hdual_of_latticeModel`** (FRR's exact `hdual` from
   `hx : Transcendental K x` and, per divisor `d`, a lattice model with the comparisons `hD1`, `hD0`), `frrZetaFacts_of_latticeModel`.
+- Compiled (milestone Z15M, receipt `RECEIPT_2026-10-31_Z15M_lattice_model.txt`, audit `Verification/DeligneZ15LatticeModelAudit.lean`):
+  - `ZDualLatticeBasis.lean`: `zd_coord_unique`, **`zd_exists_glue`** (`Σ k[x^±]b₀ = Σ k[x^±]b₁` ⇒ `b₁ = b₀·g`, `g g′ = g′ g = 1`),
+    `zd_mem_lat_iff_span`, **`zd_exists_lattice_basis`** (`S` a PID, `E = Frac S` via `φ` (`hfrac`): a finitely generated `S`-lattice
+    spanning `F` over `E` is `Σ S·bᵢ` for an `E`-basis `b`).
+  - `ZDualLatticeModel.lean`: `zdφ01_inv`, `zd_laurent_split`, **`zd_mem_lat01_iff`** (`Σ k[x^±]w = ⋃ₙ x⁻ⁿΣ k[x]w`),
+    **`zd_mem_lat01_iff_inv`** (`= ⋃ₙ xⁿΣ k[y]w`), `zd_hfrac_inv`, **`zd_lattice_model_exists`** (from generators `a₀`, `a₁` of `I₀` over
+    `k[x]`, `I₁` over `k[y]`, each spanning `F` over `E`, with `⋃ x⁻ⁿI₀ = ⋃ xⁿI₁`: `E`-bases `b₀`, `b₁` with `Σ k[x]b₀ = I₀`,
+    `Σ k[y]b₁ = I₁`, a gluing `g`, and `h¹(I) = h⁰(Iᵛ)`).
+  - Adapter: **`frrZ_hdual_of_sections`** (its proof term was type-checked against a mock with abstract `H1`, `H0` in place of FRR's
+    `faltingsZetaH1`, `faltingsZetaH0`).
 - A06's `P1CoverSerreRank` was checked as an alternative: it covers only chart-trivial `L_t` and needs `OmegaData` (`ω` chart-trivial),
   which A06 itself records as false in general; `zd_lattice_h1_eq_h0_dual` replaces it for arbitrary `O(D)`.
 
 ## wF1 · handoff (session 12, 2026-10-31)
 
-Done: Z15L (compiled, see § session 12). `hdual` is NOT yet discharged on FRR's surface. Exact remaining inputs of
-`frrZ_hdual_of_latticeModel`, in order (all on `X_K`, `k = K`, `F = K(X)` with `frrZConstAlgebraK`):
+Done: Z15L, Z15M (compiled, see § session 12). `hdual` is NOT yet discharged on FRR's surface. Exact remaining inputs of
+`frrZ_hdual_of_sections` (Z15M removed the bases/gluing from (R2)), in order (all on `X_K`, `k = K`, `F = K(X)` with `frrZConstAlgebraK`):
 (R1) Two affine charts. `x ∈ K(X)` non-constant (transcendental over `K`), `U₀ := X_K ∖ (poles of x)`, `U₁ := X_K ∖ (zeros of x)`
   affine with `Γ(U₀) ⊇ K[x]`, `Γ(U₁) ⊇ K[x⁻¹]` FINITE, and `U₀ ∩ U₁ = D(x) = D(x⁻¹)`. A06's `ChartFinite` (`A06.CF.finite_of_cover`,
   any field, valuative criterion) gives finiteness from a `SchemeP1Chart`; a chart of `X_K` itself is needed (A06 M13's `XC.chart` is on
   `X_σ`; its ProjChart/FormAvoid/DimOne construction is over ℂ: check whether `FormAvoid` uses only an infinite field — `K` is infinite).
   Take `E := K(x) ⊆ F`; `F/E` is finite (`[F : K(x)] = [Γ(U₀) : K[x]]`) and separable (char 0).
-(R2) Lattices. For each `d`, `I₀ := Γ(U₀, O(D))`, `I₁ := Γ(U₁, O(D))` inside `F` (session 8/9: `frrZ_mem_L_iff`,
-  `frrZ_mem_generic_iff`, valuations at closed points of `U₀`, `U₁`). Need: `I₀` finite torsion-free over the PID `K[x]` hence free
-  (`Module.free_of_finite_type_torsion_free'`), a `K[x]`-basis `b₀` which is an `E`-basis of `F` (clear denominators; `E·I₀ = F`);
-  same for `b₁` over `K[y]`; `I₀[1/x] = I₁[1/y]` (both are `Γ(U₀ ∩ U₁, O(D))`) gives `g, g′ ∈ GL_r(K[x^±])` with `b₁ = b₀·g`.
+(R2) Lattices. The algebra is done (`zd_lattice_model_exists`: freeness, `E`-bases, gluing matrix). Still needed, for each `d`,
+  with `I₀ := Γ(U₀, O(D))`, `I₁ := Γ(U₁, O(D))` inside `F` (session 8/9: `frrZ_mem_L_iff`, `frrZ_mem_generic_iff`): finitely many
+  generators over `K[x]` (resp. `K[y]`): `I₀` is a fractional ideal of the finite `K[x]`-algebra `Γ(U₀)`, so `I₀ ⊆ s⁻¹Γ(U₀)` for some
+  `s ≠ 0` and Noetherianity gives generators; `E·I₀ = F` (`I₀ ≠ 0` and `F = E·Γ(U₀)`); `hglue` (`⋃ x⁻ⁿI₀ = ⋃ xⁿI₁ = Γ(U₀ ∩ U₁, O(D))`,
+  orders at the closed points of `U₀ ∩ U₁`); `hfrac` (`E = K(x)`).
 (R3) `hD1`: `faltingsZetaH1 d = dim_K (I₀₁ / (I₀ + I₁))`. Needs (a) flat base change `K ⊗_{O_K} HR(X, O(D), 1) ≅ H¹(X_K, O(D)_K)`
   (FRR's `FaltingsRRBaseChangeFinrank.lean` consumer patch is the place) and (b) `H¹ = Čech` on the affine cover `{U₀, U₁}` of `X_K`
   (A06's `TwoChartHR.hr1Equiv`, which takes affine vanishing `affine_vanishing_H1` and `ChartSections`); or directly on `X` with a cover
@@ -859,8 +870,10 @@ Done: Z15L (compiled, see § session 12). `hdual` is NOT yet discharged on FRR's
   (`RR.Prime C →₀ ℤ`, horizontal part = closed points of `X_K` with the orders of `Γ(Uᵢ)ᵛ`; vertical part arbitrary, e.g. 0, since
   `faltingsZetaH0` only sees the horizontal part), and the valuation description of `Iᵛ` at each closed point (fractional ideal of a
   Dedekind domain ↔ its orders, `FractionalIdeal` + `IsDedekindDomain.HeightOneSpectrum.intValuation`).
-`hmul`, `h0_unit` and (ii)/(iii) are done (sessions 8–11); with (R1)–(R4), `frrZetaFacts_of_latticeModel` closes
-`FaltingsZetaGenericCurveFacts`.
+`hmul`, `h0_unit` and (ii)/(iii) are done (sessions 8–11); with (R1)–(R4), `frrZ_hdual_of_sections` gives `hdual` and
+`frrZetaFacts_of_dual` closes `FaltingsZetaGenericCurveFacts`. The hardest remaining item is (R3) (derived `H¹` over `O_K` vs two-chart
+Čech `H¹` on `X_K`); (R1) and (R4) are geometry of the curve `X_K` over a field; nothing in (R1)–(R4) needs `ℂ`, Kähler differentials
+or A06's `X_σ`.
 
 ## M5b-CPU · `ArakelovComplexPointUniformizer C` (rr/FaltingsArakelovAlgebraicMeromorphicLocalFormPoints.lean:312 at gifted-allen f77213dcd) — PROVED (worker wF3)
 
