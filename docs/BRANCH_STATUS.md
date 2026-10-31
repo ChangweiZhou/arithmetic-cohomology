@@ -20,6 +20,14 @@ Updated 2026-10-28 for `codex/mumford-branch` (newest entry first; the 2026-10-1
 This page is the branch's current navigation and proof-boundary summary;
 dated reports remain historical evidence.
 
+## Claude worker wF1, 2026-10-31: E08C, the intersection core of Theorem 7(a) (FRR row E08)
+
+Proved (standard axioms; receipt `verification/universal_weierstrass/RECEIPT_2026-10-31_E08C_core.txt`, audit
+`Verification/DeligneE08CAudit.lean`), `Deligne/FRR/E08Core.lean`: over any `AdditiveIntersection`, numerical
+minimality (FRR's `FaltingsModuliMinimal`) and (F_v, K) = 0 give (C, K) = 0 for every fibre component
+(`frrE08_component_orthogonal`); K = P + V + W with (K, P) = (K, W) = 0 then gives (K, K) = 0 (`frrE08_self_pair_zero`).
+Open: the inputs A01, A02, M5b and `fibre_right`, plus instantiation on FRR's pairing (`docs/FALTINGS_FRR_ROWS.md`).
+
 ## Claude worker wF3 FRR3B, 2026-10-31: local intersection lengths as `log #` and their base change (A05); metrized-line pullback (Z17)
 
 Proved (axioms [propext, Classical.choice, Quot.sound]; receipt
@@ -33,6 +41,7 @@ Proved (axioms [propext, Classical.choice, Quot.sound]; receipt
   `MetrizedFractionalLine`s; adapter `docs/consumer_patches/FaltingsMetrizedLinePullback.lean`, mock-checked).
 OPEN: the chart/residue-card identifications on FRR's private objects; `L|_E` and `(φ^*L)|_{E'} = π^*(L|_E)` from the
 surface; the higher-rank `H⁰` covolume (needs a Steinitz decomposition). See `docs/FALTINGS_FRR_ROWS.md`.
+
 ## Claude worker wF1, 2026-10-31: E09T, the Tate curve at the cusp (FRR row E09, step 2, local part)
 
 Proved (standard axioms; receipt `verification/universal_weierstrass/RECEIPT_2026-10-31_E09T_tate.txt`,
