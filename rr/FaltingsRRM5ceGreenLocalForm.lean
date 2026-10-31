@@ -24,6 +24,45 @@ import FaltingsArakelovAlgebraicMeromorphicCurrent
 Note: for `μ_A(X_w) ≠ 1` the literal `ArakelovOmegaRelGreenAdmissible` is not the Green
 curvature (that is `deg/V`, `m5ce_greenFrame_admissibleOn`); it is only used at `μ_Ar`.
 -/
+/-! # CONTINUATION NOTE (for the next worker on `ArakelovOmegaRelGreenFrameLocalForm`)
+
+Status: this file reduces `ArakelovOmegaRelGreenAdmissible` / `…Continuous` (and M5ce-close at
+`μ_Ar`) to the named Prop `ArakelovOmegaRelGreenFrameLocalForm` below. The datum dictionary
+needed to PROVE that Prop is being built in
+* `rr/FaltingsRRM5ceGreenNegativeAway.lean` (done): negative horizontal datum off `p_σ`
+  (coordinate = ideal functional, coefficient `∏_j G(x_j,q)`), and the COEFFICIENT of the whole
+  recursion off the support: `m5ce_listCoef_away`:
+  `coef_q(O(D)) = ∏_{p ∈ ps} (m5ceNegCoef p q)^(−d_p)`.
+* `rr/FaltingsRRM5ceGreenCoordinates.lean` (done): the coordinate LAYERS:
+  `m5ce_negativeCoordinate_away` (ideal functional, also vertical), `m5ce_positiveCoordinate_eq`
+  (`χ₊(t) = ev(τ(χ₋⁻¹ 1, t))`), `m5ce_tensorCoordinate_tau`. For point values of pure tensor
+  SECTIONS use the existing generic `TraceFramePointNorms.receiver_pointSection_tmul`,
+  `pointMap_section`, `pointSection_comp` (rr/FaltingsRRHorizontalTraceFramePointTensor.lean,
+  built) and `geometricComplexPointSection_smul`.
+
+Remaining plan (item numbers as in the coordinator's request):
+2a. Off support, for an arithmetic local frame `T = ⊗ T_p` of `O(D)` on an affine `U ∋ centre(y)`
+    (negative factor: frame `e_p` of `I_p`; positive factor: frame `f_p` of `O(p)`), the datum
+    coordinate of `T(q)` is `∏ ι(e_p)(q)^{n} · ∏ (ev(e_p ⊗ f_p)(q)/ι(e_p)(q))^{n}` by induction on
+    the insertion list (`receiver_pointSection_tmul` + the two layer lemmas + `pointMap_section`
+    for the ideal functional), i.e. the value at `q` of a regular function on `U`, hence (through
+    `arakelovValue_eq_chartCoefficient`, rr/FaltingsArakelovAlgebraicMeromorphicLocalFormPoints)
+    holomorphic in the chart.
+2b. The frame `eOmega⁻¹(dz_c)` is the point value of an algebraic section of `ι^* O(D)` on the
+    frame domain (dz_c = point value of the cotangent frame of the complex fibre's Kähler sheaf,
+    `arakelovOmegaFrameDifferential`; transport by `omegaAdjKaehlerIso` and `eOmega`); write it
+    as `h · ι^*T` with `h` a regular unit on an open of `X_σ` (holomorphic).
+    Then off support `ℓ_c = log |h · coord(T)| − ω_w + Σ_x D_w(x) log G(x,·)`
+    (`m5ce_listCoef_away`; rearrange `∏_p ∏_j` into `Σ_x D_w(x)` using
+    `RR.arakelovPrimePoints` = `primeHorizontalOrderedPoints`), and
+    `arakelovChartLogNorm_harmonicExtension` gives `H`.
+3.  At a support point `y ∈ p_σ` the negative coordinate is the SELECTED SUPPORT coordinate and
+    the coefficient the regularized pole coefficient times the other Green factors
+    (`actualRRHorizontalSupportPointGreenDatum`); show it equals the limit, i.e. supplies the
+    value `R(y)` of the Green regular part in the Prop (simple zero of the local equation:
+    `ArakelovComplexPointUniformizer`, rr/FaltingsArakelovAlgebraicMeromorphicLocalFormPoints).
+-/
+
 noncomputable section
 set_option autoImplicit false
 open AlgebraicGeometry CategoryTheory NumberField MeasureTheory Set Filter TopologicalSpace

@@ -1,9 +1,11 @@
 import FaltingsHodgeIndex
 import FaltingsTheorem5
+import FaltingsHodgeIndexSignature
 
 /-! # Audit: Faltings 1984, Theorem 4(c,d) and Theorem 5 (pp. 408–410)
 
-Axiom check of every proved declaration of `FaltingsHodgeIndex` and `FaltingsTheorem5`.
+Axiom check of the main declarations of `FaltingsHodgeIndex`, `FaltingsHodgeIndexSignature(Core)`
+and `FaltingsTheorem5`.
 Expected: `[propext, Classical.choice, Quot.sound]` only (no `sorryAx`, no new axiom).
 The named inputs are the Props of `FaltingsHodgeIndexInput` (see its module docstring).
 -/
@@ -32,3 +34,13 @@ open ArithCoh.Faltings.HodgeIndex
 #print axioms faltingsTheorem5_C05_horizontal
 #print axioms faltingsTheorem5b
 #print axioms faltingsTheorem5a
+-- Theorem 4(d), minus signs (H09)
+#print axioms faltingsHodge_no_negDef_of_numSpan
+#print axioms faltingsHodge_negDef_extend
+#print axioms faltingsHodge_fibre_negDef
+#print axioms faltingsHodge_comp_negDef
+#print axioms faltingsHodge_exists_jacobian_family
+#print axioms faltingsHodge_jacobian_negDef
+#print axioms faltingsHodge_theorem4d_minus_lower
+#print axioms faltingsHodge_theorem4d_minus_upper
+#print axioms faltingsHodge_theorem4d

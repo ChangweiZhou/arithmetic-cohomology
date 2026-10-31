@@ -1337,3 +1337,34 @@ Not done (in order of use):
    (as `thetaGreen_Q_const`, generalised from `E = ΣP_j` to `E` with `h⁰(E) = 1`); this replaces the
    X^r curvature argument of p.396–397 by one-point moves. Then (iii) reduces T1-i to degree g−1.
 4. T1-ii for general admissible `L` (needs T1-i to identify `L ≅ O(D)`).
+
+### Status (follow-up 30, theta lane): **Theorem 1 existence on X_σ at G = G_{μ_Ar}** (item (1) of follow-up 29)
+
+Built (tl.sh clean, lb.sh OK, no sorry/axiom):
+- `Surface/FaltingsTheorem1Existence.lean` (5 s): `IsClosedCochain`, `lineSum`, `extendPot`,
+  `exists_potentialOn`, `potentialOn_unique`, **`exists_potential`** (discrete Poincaré lemma on `ℤ^{(X)}`),
+  `SquareIdentity`, **`InsertionData.exists_system`** (square identity ⇒ a system with any `ν 0 = c > 0`),
+  **`exists_system_iff`** (systems exist iff the square identity holds).
+- `Surface/FaltingsLambdaLine.lean` (+): `volAbs_shear`, `volAbs_swap`, `volAbs_of_not_linearIndependent`,
+  **`volAbs_cons₂`** (codimension-two determinant isomorphism, `|det(x,y,v)| = K|det v||ℓ₁x ℓ₂y − ℓ₁y ℓ₂x|`).
+- `Surface/FaltingsTheorem1Square.lean` (14 s): `SquareCompat` (inclusions commute, coefficients at `P'` see
+  no removal of `P ≠ P'`, **residue relation** `lead_P f·res_P ω + lead_{P'} f·res_{P'} ω = 0`, κ-symmetry);
+  `square_LL`, `square_ΩΩ`, `square_LΩ_ΩL`, `square_LΩ_LΩ` (the residue case), `(Ω,L|Ω,L)` impossible,
+  **`square_of_compat`**, `squareIdentity_of_compat`, **`exists_system_of_compat`**.
+- `Surface/FaltingsLambdaXSigmaSquare.lean` (18 s): `xSigma_cL`, `xSigma_cΩ`, `xSigma_lL1/2`, `xSigma_rΩ1/2`,
+  **`xSigmaFibreWeight_square`** (from `G(P,P') = G(P',P)`), `germCoeff_mul`,
+  **`integral_localDbar_eq_germCoeff`** (`∫ ∂̄ψ·G = −π·Res`), `xSigmaPointCharts_exists`,
+  **`xSigma_resid`** (residue relation from MDol's `complexFibreRR_residue_theorem`, via `f·(ω/ω₀)·ω₀`, `ω₀ ≠ 0`),
+  **`xSigma_squareCompat`**, **`xSigma_exists_system`** (any symmetric positive `G` with positive residue metric, `g ≥ 1`).
+- `rr/FaltingsLambdaXSigmaGreen.lean` (14 s, **roots entry added**): `xSigmaGreen_pole_frame` (pole expansion of
+  `G_A` in every frame chart), `xSigmaGreen_resNorm_pos`, `xSigmaGreenInsertionData`,
+  **`xSigmaGreen_exists_system`**, `xSigmaGreen_system_unique`, and at `A = μ_Ar`:
+  **`xSigmaArakelov_exists_system`**, **`xSigmaArakelov_system_unique`**.
+So on X_σ (g ≥ 1, connected) the Theorem-1 metric on `λ(RΓ(X_σ, O(D)))` for complex-point divisors exists
+(every insertion isomorphism an isometry, both jump types, canonical admissible metrics of `G_{μ_Ar}`) and is unique
+up to the value on `λ(O)`. Hypotheses: `hGI`, `0 < g`, connectedness; nothing of Faltings assumed.
+Not done: (2) D03 on the chain — plan unchanged from follow-up 29 item 2 (chain spaces via `xSigmaOmegaRestrict`
+of the dual basis `η_m` with `η_m(P_l) = δ_{ml}`, chain image = `incΩ_{0,Q} η_m` by ext, the chart change between
+`complexFibreRRChartAt` and the partition chart for form values (`τ'`) and residue metric (`|τ'|⁻¹`), then
+`IsSystem.chain` + IsoAt at `(0,Q)` give `ν(ΣP−Q) = 1/R(P,Q) = exp(−δ/8)/‖θ‖(ΣP−Q)` under
+`ν(0)·|det 1|·|det ω_ON| = 1`; est. 0.6–0.9k); (3) T1-i in degree g−1 via `IsSystem.swap`.
