@@ -1,5 +1,5 @@
 import FaltingsRRFinalTheorem
-import RequestProject.Projective.KrullDimCover
+import RequestProject.SerreLambda.P1SerreGeometricSetup
 
 /-! # Smoke test (roadmap M1): `faltingsRiemannRoch` on ℙ¹ over 𝓞 K
 
@@ -8,12 +8,9 @@ This file instantiates the hypotheses of
 `ℙ¹_{𝓞 K} = Proj 𝓞K[X₀,X₁]` and applies the theorem.
 
 Instantiated here (no `sorry`, no new axiom):
-* `C := curve K`: ℙ¹ with the identity embedding and the empty regular-equation atlas. This
-  is the data of `ArithCoh.SerreLambda.p1SerreLCICurve`; that module and its import
-  `RequestProject.Projective.P1Structure` (source commit 51a6c85c6) do not build on the
-  current Mathlib (missing `RingHom.Flat`/`RingHom.FiniteType` imports), so the needed
-  declarations of `P1Structure`, `P1Fiber` and `P1SerreGeometricSetup` are ported below
-  under `ArithCoh.Faltings.RR.P1` (proofs unchanged up to the `p1Struct ↦ struct` rename).
+* `C := p1SerreLCICurve K` (`RequestProject.SerreLambda.P1SerreGeometricSetup`): ℙ¹ with the
+  identity embedding and the empty regular-equation atlas; its flatness and fibre dimension
+  come from `RequestProject.Projective.P1Structure` / `P1Fiber`, imported, not copied.
 * `IsIntegral C.X` (`p1_isIntegral`), `hregular` (`p1_regular`), `hdim` (`p1_dim_le_two`),
   over any Dedekind domain, via the stalks `R[X]_Q` and Krull's height theorem.
 * `hSmooth` (`curve_genericSmooth`): `R[X]` is standard smooth of relative dimension one.
@@ -26,7 +23,7 @@ Instantiated here (no `sorry`, no new axiom):
 
 Left open, as the single explicit hypothesis of `faltingsRiemannRoch_P1_of_infinityIdeal`:
 * `InfinityIdealObstruction K := O(-[∞]) ≅ O(-1)` (ideal sheaf of the closure of `∞` vs. the
-  glued twist). `eOmega` is built from it, `p1TwistTensorIso` and `omegaAdjIso`.
+  glued twist). `eOmega` is built from it, `p1TwistTensorIso` and `p1SerreOmegaAdjIso`.
 `faltingsRiemannRoch_P1_of_eOmega` takes `eOmega` itself as its only hypothesis.
 -/
 
@@ -36,7 +33,7 @@ set_option autoImplicit false
 open AlgebraicGeometry CategoryTheory NumberField HomogeneousLocalization Topology
 open ArithCoh.P1Geom ArithCoh.RelativeCanonical ArithCoh.Projective ArithCoh.Geom
 open ArithCoh.Curves ArithCoh.Archimedean ArithCoh.Archimedean.ComplexPointInsertion
-open ArithCoh.Faltings.RiemannRochConstruction
+open ArithCoh.Faltings.RiemannRochConstruction ArithCoh.SerreLambda
 
 local macro "frLines%" n:ident : term =>
   return Lean.mkIdent (Lean.mkPrivateNameCore `FaltingsRRActualSignedDivisorLines
@@ -44,235 +41,6 @@ local macro "frLines%" n:ident : term =>
 
 namespace ArithCoh.Faltings.RR.P1
 
-section Ring
-open MvPolynomial
-universe u
-variable (R : Type u) [CommRing R]
-
-/-- `R ≃+* (R[X₀,X₁])₀`. -/
-def constZeroEquiv : R ≃+* P1Grading R 0 :=
-  RingEquiv.ofBijective (constZero (R := R))
-    ⟨fun _ _ h => C_injective _ _ (congrArg Subtype.val h), fun b =>
-      ⟨coeff 0 b.1, Subtype.ext ((mem_grading_zero_iff b.1).1 b.2).symm⟩⟩
-
-/-- The structure morphism `ℙ¹_R ⟶ Spec R`. -/
-def struct : P1Proj R ⟶ Spec (CommRingCat.of R) :=
-  Proj.toSpecZero (P1Grading R) ≫ Spec.map (CommRingCat.ofHom (constZero (R := R)))
-
-
-instance : IsIso (Spec.map (CommRingCat.ofHom (constZero (R := R)))) := by
-  have : IsIso (CommRingCat.ofHom (constZero (R := R))) :=
-    (constZeroEquiv R).toCommRingCatIso.isIso_hom
-  infer_instance
-
-lemma iSup_U_eq_top :
-    (⨆ i : Fin 2, Proj.basicOpen (P1Grading R) (Xc i)) = ⊤ :=
-  Proj.iSup_basicOpen_eq_top' (P1Grading R) (Xc (R := R)) (fun i => ⟨1, Xc_mem i⟩)
-    adjoin_Xc_eq_top
-
-lemma flat_cst {i j : Fin 2} (hij : i ≠ j) : (cst (R := R) (Xc i)).Flat := by
-  have h : cst (R := R) (Xc i) =
-      (chartEquiv (R := R) i j hij).symm.toRingHom.comp Polynomial.C := by
-    refine RingHom.ext fun r => ?_
-    apply (chartEquiv (R := R) i j hij).injective
-    simp
-  rw [h]
-  refine RingHom.Flat.comp ?_ ?_
-  · change (algebraMap R (Polynomial R)).Flat
-    rw [RingHom.flat_algebraMap_iff]
-    infer_instance
-  · exact RingHom.Flat.of_bijective (chartEquiv (R := R) i j hij).symm.bijective
-
-instance struct_flat : Flat (struct R) := by
-  rw [IsZariskiLocalAtSource.iff_of_iSup_eq_top (P := @Flat) _ (iSup_U_eq_top R)]
-  intro i
-  rw [← MorphismProperty.cancel_left_of_respectsIso (P := @Flat)
-    (Proj.basicOpenIsoSpec (P1Grading R) (Xc i) (Xc_mem i) one_pos).inv, struct,
-    ← Category.assoc, ← Category.assoc, ← Proj.awayι, Proj.awayι_toSpecZero, ← Spec.map_comp,
-    HasRingHomProperty.Spec_iff (P := @Flat)]
-  change (cst (R := R) (Xc i)).Flat
-  fin_cases i
-  · exact flat_cst R zero_ne_one_fin2
-  · exact flat_cst R one_ne_zero_fin2
-
-lemma basicOpen_ι_struct (i : Fin 2) :
-    (Proj.basicOpen (P1Grading R) (Xc i)).ι ≫ struct R =
-      Proj.basicOpenToSpec (P1Grading R) (Xc i) ≫
-        Spec.map (CommRingCat.ofHom (cst (R := R) (Xc i))) := by
-  have h : (Proj.basicOpen (P1Grading R) (Xc i)).ι =
-      (Proj.basicOpenIsoSpec (P1Grading R) (Xc i) (Xc_mem i) one_pos).hom ≫
-        Proj.awayι (P1Grading R) (Xc i) (Xc_mem i) one_pos := by
-    rw [← Proj.basicOpenIsoSpec_inv_ι, Iso.hom_inv_id_assoc]
-  rw [h, struct, Category.assoc, Proj.awayι_toSpecZero_assoc, ← Spec.map_comp,
-    Proj.basicOpenIsoSpec_hom]
-  rfl
-
-/-- The fibre of `Spec R[t] → Spec R` over any prime has Krull dimension one. -/
-theorem polyFiber_dim (p : PrimeSpectrum R) :
-    topologicalKrullDim (PrimeSpectrum.comap (algebraMap R (Polynomial R)) ⁻¹' {p}) = 1 := by
-  rw [IsHomeomorph.topologicalKrullDim_eq _
-      (PrimeSpectrum.preimageHomeomorphFiber R (Polynomial R) p).isHomeomorph,
-    PrimeSpectrum.topologicalKrullDim_eq_ringKrullDim,
-    ← ringKrullDim_eq_of_ringEquiv (polyEquivTensor R p.asIdeal.ResidueField).toRingEquiv,
-    Polynomial.ringKrullDim_of_isNoetherianRing, ringKrullDim_eq_zero_of_field]
-  rfl
-
-variable {R}
-
-abbrev chartPt {i j : Fin 2} (hij : i ≠ j) (q : PrimeSpectrum (Polynomial R)) :
-    PrimeSpectrum (Away (P1Grading R) (Xc i)) :=
-  PrimeSpectrum.comap (chartEquiv (R := R) i j hij).toRingHom q
-
-abbrev chartPt' {i j : Fin 2} (hij : i ≠ j) (P : PrimeSpectrum (Away (P1Grading R) (Xc i))) :
-    PrimeSpectrum (Polynomial R) :=
-  PrimeSpectrum.comap (chartEquiv (R := R) i j hij).symm.toRingHom P
-
-lemma cst_eq_comp {i j : Fin 2} (hij : i ≠ j) :
-    cst (R := R) (Xc i) = (chartEquiv (R := R) i j hij).symm.toRingHom.comp Polynomial.C := by
-  refine RingHom.ext fun r => ?_
-  apply (chartEquiv (R := R) i j hij).injective
-  simp
-
-lemma comap_C_chartPt' {i j : Fin 2} (hij : i ≠ j) (P : PrimeSpectrum (Away (P1Grading R) (Xc i))) :
-    PrimeSpectrum.comap (algebraMap R (Polynomial R)) (chartPt' hij P) =
-      PrimeSpectrum.comap (cst (R := R) (Xc i)) P := by
-  rw [cst_eq_comp hij]
-  rfl
-
-lemma comap_cst_chartPt {i j : Fin 2} (hij : i ≠ j) (q : PrimeSpectrum (Polynomial R)) :
-    PrimeSpectrum.comap (cst (R := R) (Xc i)) (chartPt hij q) =
-      PrimeSpectrum.comap (algebraMap R (Polynomial R)) q := by
-  rw [cst_eq_comp hij]
-  ext1
-  change Ideal.comap _ (Ideal.comap _ _) = _
-  rw [Ideal.comap_comap]
-  congr 1
-  refine RingHom.ext fun r => ?_
-  simp
-
-lemma struct_basicOpenIsoSpec (i : Fin 2) (x : Proj.basicOpen (P1Grading R) (Xc i)) :
-    Spec.map (CommRingCat.ofHom (cst (R := R) (Xc i)))
-        ((Proj.basicOpenIsoSpec (P1Grading R) (Xc i) (Xc_mem i) one_pos).hom x) =
-      struct R x.1 := by
-  have h := basicOpen_ι_struct R i
-  rw [← Proj.basicOpenIsoSpec_hom (P1Grading R) (Xc i) (Xc_mem i) one_pos] at h
-  have := congrArg (fun g => g x) h
-  simpa only [Scheme.Hom.comp_apply] using this.symm
-
-lemma struct_awayι (i : Fin 2) (P : PrimeSpectrum (Away (P1Grading R) (Xc i))) :
-    struct R (Proj.awayι (P1Grading R) (Xc i) (Xc_mem i) one_pos P) =
-      PrimeSpectrum.comap (cst (R := R) (Xc i)) P := by
-  have h := Proj.awayι_toSpecZero (P1Grading R) (Xc i) (Xc_mem i) one_pos
-  have := congrArg (fun g => (g ≫ Spec.map (CommRingCat.ofHom (constZero (R := R)))) P) h
-  simpa only [Scheme.Hom.comp_apply, ← Spec.map_comp] using this
-
-/-- The fibres of `ℙ¹_R → Spec R` have topological Krull dimension one. -/
-theorem struct_fiber_dim (s : Spec (CommRingCat.of R)) :
-    topologicalKrullDim ((struct R).fiber s) = 1 := by
-  set f := struct R
-  rw [IsHomeomorph.topologicalKrullDim_eq _ (f.fiberHomeo s).isHomeomorph]
-  set F : Set (P1Proj R) := f ⁻¹' {s}
-  set V : Fin 2 → Set F := fun i => {x | x.1 ∈ Proj.basicOpen (P1Grading R) (Xc i)}
-  have hVopen : ∀ i, IsOpen (V i) := fun i =>
-    (Proj.basicOpen (P1Grading R) (Xc i)).isOpen.preimage continuous_subtype_val
-  have hVcov : ∀ x : F, ∃ i, x ∈ V i := by
-    intro x
-    have hx : x.1 ∈ (⊤ : (P1Proj R).Opens) := trivial
-    rw [← iSup_U_eq_top R] at hx
-    obtain ⟨i, hi⟩ := TopologicalSpace.Opens.mem_iSup.1 hx
-    exact ⟨i, hi⟩
-  set G : Set (PrimeSpectrum (Polynomial R)) :=
-    PrimeSpectrum.comap (algebraMap R (Polynomial R)) ⁻¹' {s}
-  have hV : ∀ (i j : Fin 2) (hij : i ≠ j), topologicalKrullDim (V i) ≤ 1 := by
-    intro i j hij
-    let U := Proj.basicOpen (P1Grading R) (Xc i)
-    let β := (Proj.basicOpenIsoSpec (P1Grading R) (Xc i) (Xc_mem i) one_pos).hom
-    let m : V i → U.toScheme := fun x => ⟨x.1.1, x.2⟩
-    have hm : IsInducing m := by
-      rw [← IsInducing.of_comp_iff (g := (Subtype.val : U → P1Proj R)) IsInducing.subtypeVal]
-      exact (IsInducing.subtypeVal.comp IsInducing.subtypeVal :
-        IsInducing ((Subtype.val : F → P1Proj R) ∘ (Subtype.val : V i → F)))
-    let g : V i → PrimeSpectrum (Polynomial R) := fun x => chartPt' hij (β (m x))
-    have hg : IsInducing g :=
-      (PrimeSpectrum.homeomorphOfRingEquiv (chartEquiv (R := R) i j hij)).isInducing.comp
-        (β.isOpenEmbedding.isInducing.comp hm)
-    have hgG : ∀ x, g x ∈ G := by
-      intro x
-      change PrimeSpectrum.comap _ (chartPt' hij (β (m x))) = s
-      rw [comap_C_chartPt']
-      exact (struct_basicOpenIsoSpec i (m x)).trans x.1.2
-    have := _root_.IsInducing.topologicalKrullDim_le (hg.codRestrict hgG)
-    rw [← polyFiber_dim R s]
-    exact this
-  have hlow : 1 ≤ topologicalKrullDim F := by
-    let ι0 := Proj.awayι (P1Grading R) (Xc 0) (Xc_mem 0) one_pos
-    let g : G → P1Proj R := fun q => ι0 (chartPt zero_ne_one_fin2 q.1)
-    have hg : IsInducing g :=
-      ι0.isOpenEmbedding.isInducing.comp
-        ((PrimeSpectrum.homeomorphOfRingEquiv
-          (chartEquiv (R := R) 0 1 zero_ne_one_fin2).symm).isInducing.comp
-          IsInducing.subtypeVal)
-    have hgF : ∀ q, g q ∈ F := by
-      intro q
-      change struct R (ι0 _) = s
-      rw [struct_awayι, comap_cst_chartPt]
-      exact q.2
-    have := _root_.IsInducing.topologicalKrullDim_le (hg.codRestrict hgF)
-    rw [← polyFiber_dim R s]
-    exact this
-  refine le_antisymm ?_ hlow
-  refine (ArithCoh.Projective.topologicalKrullDim_le_iSup_of_open_cover V hVopen hVcov).trans ?_
-  refine iSup_le fun i => ?_
-  fin_cases i
-  · exact hV 0 1 zero_ne_one_fin2
-  · exact hV 1 0 one_ne_zero_fin2
-
-end Ring
-
-section Curve
-variable (K : Type) [Field K] [NumberField K]
-
-/-- The actual projective line over `𝓞 K` as an LCI projective flat relative curve, with
-the identity projective embedding and the empty regular-equation atlas. Same data as
-`ArithCoh.SerreLambda.p1SerreLCICurve` (whose module does not build on this Mathlib). -/
-def curve : LCIProjectiveFlatRelativeCurve K where
-  X := P1Proj (𝓞 K)
-  f := struct (𝓞 K)
-  dimension := 1
-  embedding := 𝟙 _
-  closed := inferInstance
-  overBase := by rw [Category.id_comp]; rfl
-  flat := inferInstance
-  relDimOne := struct_fiber_dim
-  codimension := 0
-  codimension_add_one := rfl
-  regularImmersion := identityRegularImmersionAtlas _
-
-/-- The empty conormal frame has determinant one. -/
-def normalDeterminantIso :
-    arithmeticNormalDeterminant (curve K) ≅
-      SheafOfModules.unit (P1Proj (𝓞 K)).ringCatSheaf :=
-  chartOneIso (conormalCover (curve K))
-    (normalDeterminantCocycle (conormalCover (curve K))
-      (conormalCoordinates (curve K)))
-    (fun _ _ => by
-      letI : IsEmpty (Fin (curve K).codimension) := by
-        change IsEmpty (Fin 0)
-        infer_instance
-      exact Matrix.det_isEmpty)
-    (curve K).regularImmersion.cover
-
-/-- Identity pullback of the standard ambient canonical twist. -/
-def ambientCanonicalIso :
-    arithmeticAmbientCanonical (curve K) ≅ P1Twist (𝓞 K) (-2) :=
-  (Scheme.Modules.pullbackId _).app (omegaPN (𝓞 K) 1) ≪≫ omegaPN_p1_iso (𝓞 K)
-
-/-- `omegaAdj` of the ℙ¹ curve is `O(-2)`. -/
-def omegaAdjIso : omegaAdj (curve K) ≅ P1Twist (𝓞 K) (-2) :=
-  sheafTensorIso (normalDeterminantIso K) (ambientCanonicalIso K) ≪≫
-    sheafTensorLeftUnitIso _
-
-end Curve
 
 
 section Smooth
@@ -315,12 +83,12 @@ lemma cst_isStandardSmoothOfRelativeDimension_one {i j : Fin 2} (hij : i ≠ j) 
   simpa using RingHom.IsStandardSmoothOfRelativeDimension.comp h0 h1
 
 /-- `ℙ¹_R → Spec R` is smooth of relative dimension one. -/
-instance struct_smooth : SmoothOfRelativeDimension 1 (struct R) := by
+instance p1Struct_smooth : SmoothOfRelativeDimension 1 (p1Struct R) := by
   rw [IsZariskiLocalAtSource.iff_of_iSup_eq_top (P := @SmoothOfRelativeDimension 1) _
     (iSup_U_eq_top R)]
   intro i
   rw [← MorphismProperty.cancel_left_of_respectsIso (P := @SmoothOfRelativeDimension 1)
-    (Proj.basicOpenIsoSpec (P1Grading R) (Xc i) (Xc_mem i) one_pos).inv, struct,
+    (Proj.basicOpenIsoSpec (P1Grading R) (Xc i) (Xc_mem i) one_pos).inv, p1Struct,
     ← Category.assoc, ← Category.assoc, ← Proj.awayι, Proj.awayι_toSpecZero, ← Spec.map_comp,
     HasRingHomProperty.Spec_iff (P := @SmoothOfRelativeDimension 1)]
   apply RingHom.locally_of RingHom.isStandardSmoothOfRelativeDimension_respectsIso
@@ -334,11 +102,11 @@ end Smooth
 section CurveSmooth
 variable (K : Type) [Field K] [NumberField K]
 
-/-- `hSmooth` for the ℙ¹ curve: base change of `struct_smooth`. -/
+/-- `hSmooth` for the ℙ¹ curve: base change of `p1Struct_smooth`. -/
 theorem curve_genericSmooth :
     SmoothOfRelativeDimension 1
-      (ArithCoh.Archimedean.genericFibreMap (curve K).toProjectiveFlatRelativeCurve) := by
-  haveI : SmoothOfRelativeDimension 1 (curve K).f := struct_smooth (𝓞 K)
+      (ArithCoh.Archimedean.genericFibreMap (p1SerreLCICurve K).toProjectiveFlatRelativeCurve) := by
+  haveI : SmoothOfRelativeDimension 1 (p1SerreLCICurve K).f := p1Struct_smooth (𝓞 K)
   haveI := smoothOfRelativeDimension_isStableUnderBaseChange 1
   exact MorphismProperty.pullback_snd (P := @SmoothOfRelativeDimension 1) _ _ ‹_›
 
@@ -716,10 +484,6 @@ theorem localRing_eq_of_ringEquiv {S T : Type} [CommRing S] [CommRing T] [IsLoca
 
 variable {R : Type} [CommRing R]
 
-lemma iSup_U_eq_top' :
-    (⨆ i : Fin 2, Proj.basicOpen (P1Grading R) (Xc i)) = ⊤ :=
-  Proj.iSup_basicOpen_eq_top' (P1Grading R) (Xc (R := R)) (fun i => ⟨1, Xc_mem i⟩)
-    adjoin_Xc_eq_top
 
 /-- The stalk of `ℙ¹_R` at a point of the standard chart `D₊(Xᵢ)` is the localization of `R[X]`
 at the corresponding prime. -/
@@ -747,7 +511,7 @@ theorem exists_stalk_ringEquiv (y : P1Proj R) :
     ∃ (Q : Ideal R[X]) (_ : Q.IsPrime),
       Nonempty ((P1Proj R).presheaf.stalk y ≃+* Localization.AtPrime Q) := by
   have hy : y ∈ (⊤ : (P1Proj R).Opens) := trivial
-  rw [← iSup_U_eq_top'] at hy
+  rw [← iSup_U_eq_top R] at hy
   obtain ⟨i, hi⟩ := TopologicalSpace.Opens.mem_iSup.1 hy
   have hr : y ∈ (Proj.awayι (P1Grading R) (Xc i) (Xc_mem i) one_pos).opensRange := by
     rw [Proj.opensRange_awayι]; exact hi
@@ -869,10 +633,10 @@ theorem chart_pullback_irreducible {K : Type} [Field K] (i j : Fin 2) (hij : i �
   exact (pullbackSpecIso R (Away (P1Grading R) (Xc i)) K).hom.homeomorph.irreducibleSpace_iff.mpr
     inferInstance
 
-theorem awayι_struct (i : Fin 2) :
-    Proj.awayι (P1Grading R) (Xc i) (Xc_mem i) one_pos ≫ struct R =
+theorem awayι_p1Struct (i : Fin 2) :
+    Proj.awayι (P1Grading R) (Xc i) (Xc_mem i) one_pos ≫ p1Struct R =
       Spec.map (CommRingCat.ofHom (cst (R := R) (Xc i))) := by
-  rw [struct, ← Category.assoc, Proj.awayι_toSpecZero, ← Spec.map_comp]
+  rw [p1Struct, ← Category.assoc, Proj.awayι_toSpecZero, ← Spec.map_comp]
   rfl
 
 theorem comap_C_map_C (p : Ideal R) :
@@ -897,10 +661,10 @@ theorem X_not_mem_map_C (p : Ideal R) (hp : p ≠ ⊤) :
   exact hp ((Ideal.eq_top_iff_one p).mpr this)
 
 /-- The base change of `ℙ¹_R → Spec R` to any field is irreducible. -/
-theorem struct_pullback_irreducible {K : Type} [Field K]
+theorem p1Struct_pullback_irreducible {K : Type} [Field K]
     (y : Spec (CommRingCat.of K) ⟶ Spec (CommRingCat.of R)) :
-    IrreducibleSpace (Limits.pullback (C := Scheme) (struct R) y) := by
-  let F := Limits.pullback.fst (C := Scheme) (struct R) y
+    IrreducibleSpace (Limits.pullback (C := Scheme) (p1Struct R) y) := by
+  let F := Limits.pullback.fst (C := Scheme) (p1Struct R) y
   -- the two chart pieces
   have hirr : ∀ (i j : Fin 2) (_ : i ≠ j),
       IsIrreducible (Set.range (Limits.pullback.snd (C := Scheme)
@@ -908,9 +672,9 @@ theorem struct_pullback_irreducible {K : Type} [Field K]
     intro i j hij
     haveI : IrreducibleSpace (Limits.pullback (C := Scheme)
         (Proj.awayι (P1Grading R) (Xc i) (Xc_mem i) one_pos) F) := by
-      have e := pullbackRightPullbackFstIso (struct R) y
+      have e := pullbackRightPullbackFstIso (p1Struct R) y
         (Proj.awayι (P1Grading R) (Xc i) (Xc_mem i) one_pos) ≪≫
-          pullback.congrHom (awayι_struct i) rfl
+          pullback.congrHom (awayι_p1Struct i) rfl
       haveI := chart_pullback_irreducible (R := R) i j hij y
       exact e.hom.homeomorph.irreducibleSpace_iff.mpr inferInstance
     rw [← Set.image_univ]
@@ -940,10 +704,10 @@ theorem struct_pullback_irreducible {K : Type} [Field K]
     let q : PrimeSpectrum (Polynomial R) := ⟨s.asIdeal.map Polynomial.C, inferInstance⟩
     let x : P1Proj R := Proj.awayι (P1Grading R) (Xc 0) (Xc_mem 0) one_pos
       (chartPt zero_ne_one_fin2 q)
-    have hx : struct R x = y t := by
-      change struct R (Proj.awayι (P1Grading R) (Xc 0) (Xc_mem 0) one_pos
+    have hx : p1Struct R x = y t := by
+      change p1Struct R (Proj.awayι (P1Grading R) (Xc 0) (Xc_mem 0) one_pos
         (chartPt zero_ne_one_fin2 q)) = s
-      rw [struct_awayι, comap_cst_chartPt]
+      rw [p1Struct_awayι, comap_cst_chartPt]
       apply PrimeSpectrum.ext
       exact comap_C_map_C s.asIdeal
     obtain ⟨z, hz, -⟩ := Scheme.Pullback.exists_preimage_pullback x t hx
@@ -967,19 +731,19 @@ theorem struct_pullback_irreducible {K : Type} [Field K]
       exact X_not_mem_map_C s.asIdeal s.isPrime.ne_top
 
 /-- **`ℙ¹_R → Spec R` is geometrically irreducible.** -/
-instance struct_geometricallyIrreducible : GeometricallyIrreducible (struct R) :=
+instance p1Struct_geometricallyIrreducible : GeometricallyIrreducible (p1Struct R) :=
   ⟨(geometrically_iff_of_isClosedUnderIsomorphisms).mpr fun _ _ y =>
-    struct_pullback_irreducible y⟩
+    p1Struct_pullback_irreducible y⟩
 
 end GeomIrred
 
 section CurveGeomIrred
 variable (K : Type) [Field K] [NumberField K]
 
-/-- `hGI` for the ℙ¹ curve: base change of `struct_geometricallyIrreducible`. -/
+/-- `hGI` for the ℙ¹ curve: base change of `p1Struct_geometricallyIrreducible`. -/
 theorem curve_geometricallyIrreducible :
-    GeometricallyIrreducible (genericFibreMap (curve K).toProjectiveFlatRelativeCurve) := by
-  haveI : GeometricallyIrreducible (curve K).f := struct_geometricallyIrreducible (R := 𝓞 K)
+    GeometricallyIrreducible (genericFibreMap (p1SerreLCICurve K).toProjectiveFlatRelativeCurve) := by
+  haveI : GeometricallyIrreducible (p1SerreLCICurve K).f := p1Struct_geometricallyIrreducible (R := 𝓞 K)
   exact MorphismProperty.pullback_snd (P := @GeometricallyIrreducible) _ _ ‹_›
 
 end CurveGeomIrred
@@ -1009,56 +773,56 @@ end Tensor
 section Final
 variable (K : Type) [Field K] [NumberField K]
 
-local notation "C₀" => (curve K).toProjectiveFlatRelativeCurve
+local notation "C₀" => (p1SerreLCICurve K).toProjectiveFlatRelativeCurve
 local instance (w : InfinitePlace K) : TopologicalSpace (ComplexRationalPoint C₀ w.embedding) :=
   complexRationalPointTopology C₀ w.embedding
 
 /-- `IsIntegral C.X` for the ℙ¹ curve. -/
-instance curve_isIntegral : IsIntegral (curve K).X := p1_isIntegral (𝓞 K)
+instance curve_isIntegral : IsIntegral (p1SerreLCICurve K).X := p1_isIntegral (𝓞 K)
 
 /-- `hregular` for the ℙ¹ curve. -/
-theorem curve_regular (y : (curve K).X) :
-    ((IsLocalRing.maximalIdeal ((curve K).X.presheaf.stalk y)).spanFinrank : WithBot ℕ∞) =
-      ringKrullDim ((curve K).X.presheaf.stalk y) :=
+theorem curve_regular (y : (p1SerreLCICurve K).X) :
+    ((IsLocalRing.maximalIdeal ((p1SerreLCICurve K).X.presheaf.stalk y)).spanFinrank : WithBot ℕ∞) =
+      ringKrullDim ((p1SerreLCICurve K).X.presheaf.stalk y) :=
   p1_regular (R := 𝓞 K) y
 
 /-- `hdim` for the ℙ¹ curve. -/
-theorem curve_dim (y : (curve K).X) : ringKrullDim ((curve K).X.presheaf.stalk y) ≤ 2 :=
+theorem curve_dim (y : (p1SerreLCICurve K).X) : ringKrullDim ((p1SerreLCICurve K).X.presheaf.stalk y) ≤ 2 :=
   p1_dim_le_two (R := 𝓞 K) y
 
 theorem unit_locallyRankOne :
-    LocallyRankOne (SheafOfModules.unit (curve K).X.ringCatSheaf) :=
-  fun _ => ⟨⊤, trivial, ⟨Scheme.Modules.restrictUnitIso (⊤ : (curve K).X.Opens).ι⟩⟩
+    LocallyRankOne (SheafOfModules.unit (p1SerreLCICurve K).X.ringCatSheaf) :=
+  fun _ => ⟨⊤, trivial, ⟨Scheme.Modules.restrictUnitIso (⊤ : (p1SerreLCICurve K).X.Opens).ι⟩⟩
 
 /-- `P`: the constructed finite frame partition at every infinite place. -/
 def partition (w : InfinitePlace K) :
     ComplexFibreFiniteFramePartition C₀ w.embedding (curve_genericSmooth K)
-      (SheafOfModules.unit (curve K).X.ringCatSheaf) :=
+      (SheafOfModules.unit (p1SerreLCICurve K).X.ringCatSheaf) :=
   complexFibreFiniteFramePartition C₀ w.embedding (curve_genericSmooth K) _
     (unit_locallyRankOne K)
 
 /-- `A`: the constructed smooth area density at every infinite place. -/
 def areaDensity (w : InfinitePlace K) :
     ComplexFibreSmoothAreaDensity C₀ w.embedding (curve_genericSmooth K)
-      (SheafOfModules.unit (curve K).X.ringCatSheaf) :=
+      (SheafOfModules.unit (p1SerreLCICurve K).X.ringCatSheaf) :=
   complexFibreSmoothAreaDensity C₀ w.embedding (curve_genericSmooth K) _
     (unit_locallyRankOne K)
 
 /-- `ν0`: the ℓ¹ norm in a chosen basis of the point λ-line of `O`. -/
 def nu0 (w : InfinitePlace K) :
     pointLambda C₀ w.embedding (complexLine C₀ w.embedding
-      (SheafOfModules.unit (curve K).X.ringCatSheaf)) → ℝ :=
+      (SheafOfModules.unit (p1SerreLCICurve K).X.ringCatSheaf)) → ℝ :=
   basisL1Norm
 
 theorem nu0_hom (w : InfinitePlace K) (c : ℂ)
     (x : pointLambda C₀ w.embedding (complexLine C₀ w.embedding
-      (SheafOfModules.unit (curve K).X.ringCatSheaf))) :
+      (SheafOfModules.unit (p1SerreLCICurve K).X.ringCatSheaf))) :
     nu0 K w (c • x) = ‖c‖ * nu0 K w x :=
   basisL1Norm_smul c x
 
 theorem nu0_pos (w : InfinitePlace K)
     (x : pointLambda C₀ w.embedding (complexLine C₀ w.embedding
-      (SheafOfModules.unit (curve K).X.ringCatSheaf))) (hx : x ≠ 0) :
+      (SheafOfModules.unit (p1SerreLCICurve K).X.ringCatSheaf))) (hx : x ≠ 0) :
     0 < nu0 K w x :=
   basisL1Norm_pos hx
 
@@ -1074,15 +838,15 @@ def omegaRel : (frLines% actualRRDivisor) C₀ :=
   (Finsupp.single (infinityPrime K) (-2), 0)
 
 /-- `O(-[∞])`: the ideal sheaf of the closure of `∞`. -/
-abbrev infinityIdeal : (curve K).X.Modules :=
+abbrev infinityIdeal : (p1SerreLCICurve K).X.Modules :=
   immersionIdealSheaf ((frLines% actualRRPrimeImmersion) C₀ (infinityPrime K))
 
 /-- The divisor sheaf of `omega_rel` is literally `(O(-[∞]) ⊗ (O(-[∞]) ⊗ O)) ⊗ O`. -/
 theorem omegaRel_sheaf_eq :
     (frLines% actualRRDivisorSheaf) C₀ (curve_regular K) (curve_dim K) (omegaRel K) =
       sheafTensor (sheafTensor (infinityIdeal K) (sheafTensor (infinityIdeal K)
-        (SheafOfModules.unit (curve K).X.ringCatSheaf)))
-        (SheafOfModules.unit (curve K).X.ringCatSheaf) := by
+        (SheafOfModules.unit (p1SerreLCICurve K).X.ringCatSheaf)))
+        (SheafOfModules.unit (p1SerreLCICurve K).X.ringCatSheaf) := by
   have hsupp : (omegaRel K).1.support = {infinityPrime K} :=
     Finsupp.support_single_ne_zero _ (by norm_num)
   change (frLines% actualRRFiniteSheafList) C₀ (curve_regular K) (curve_dim K) (omegaRel K).1
@@ -1101,13 +865,13 @@ abbrev InfinityIdealObstruction : Type :=
   infinityIdeal K ≅ P1Twist (𝓞 K) (-1)
 
 /-- `eOmega`, built from `O(-[∞]) ≅ O(-1)`, the proved `O(-1) ⊗ O(-1) ≅ O(-2)`
-(`p1TwistTensorIso`) and the proved `omegaAdj ≅ O(-2)` (`omegaAdjIso`). -/
+(`p1TwistTensorIso`) and the existing `omegaAdj ≅ O(-2)` (`p1SerreOmegaAdjIso`). -/
 def eOmega (hIdeal : InfinityIdealObstruction K) :
     (frLines% actualRRDivisorSheaf) C₀ (curve_regular K) (curve_dim K) (omegaRel K) ≅
-      omegaAdj (curve K) :=
+      omegaAdj (p1SerreLCICurve K) :=
   eqToIso (omegaRel_sheaf_eq K) ≪≫ sheafTensorRightUnitIso _ ≪≫
     sheafTensorIso hIdeal (sheafTensorRightUnitIso _ ≪≫ hIdeal) ≪≫ p1TwistTensorIso (𝓞 K) ≪≫
-      (omegaAdjIso K).symm
+      (p1SerreOmegaAdjIso K).symm
 
 /-- The connectedness input of `faltingsRiemannRoch`, from `hSmooth` and `hGI`. -/
 theorem curve_connected (w : InfinitePlace K) :
@@ -1127,13 +891,13 @@ theorem faltingsRiemannRoch_P1_of_infinityIdeal (hIdeal : InfinityIdealObstructi
         (nu0 K) (nu0_hom K) (nu0_pos K) D =
       ((actualRRIntersection C₀ (curve_regular K) (curve_dim K) (curve_genericSmooth K)
           (partition K) (areaDensity K) (curve_connected K)).pair D D -
-        actualRRLineBundleCanonicalPairing (curve K) (curve_regular K) (curve_dim K)
+        actualRRLineBundleCanonicalPairing (p1SerreLCICurve K) (curve_regular K) (curve_dim K)
           (curve_genericSmooth K) (partition K) (areaDensity K) (curve_connected K)
           (omegaRel K) (eOmega K hIdeal) D) / 2 +
       actualRRGreenHaarChi C₀ (curve_regular K) (curve_dim K) (curve_genericSmooth K)
         (partition K) (areaDensity K) (curve_connected K)
         (nu0 K) (nu0_hom K) (nu0_pos K) 0 :=
-  faltingsRiemannRoch (curve K) (curve_regular K) (curve_dim K) (curve_genericSmooth K)
+  faltingsRiemannRoch (p1SerreLCICurve K) (curve_regular K) (curve_dim K) (curve_genericSmooth K)
     (partition K) (areaDensity K) (nu0 K) (nu0_hom K) (nu0_pos K) (omegaRel K)
     (eOmega K hIdeal) (sigma K) (curve_geometricallyIrreducible K) D
 
@@ -1142,20 +906,20 @@ for ℙ¹ over `𝓞 K` every hypothesis except `eOmega` has an inhabitant, and 
 `eOmega : O(-2·[∞]) ≅ omegaAdj` (e.g. `eOmega K hIdeal`) completes the instance. -/
 theorem faltingsRiemannRoch_P1_of_eOmega
     (eOm : (frLines% actualRRDivisorSheaf) C₀ (curve_regular K) (curve_dim K) (omegaRel K) ≅
-      omegaAdj (curve K))
+      omegaAdj (p1SerreLCICurve K))
     (D : (frLines% actualRRDivisor) C₀) :
     actualRRGreenHaarChi C₀ (curve_regular K) (curve_dim K) (curve_genericSmooth K)
         (partition K) (areaDensity K) (curve_connected K)
         (nu0 K) (nu0_hom K) (nu0_pos K) D =
       ((actualRRIntersection C₀ (curve_regular K) (curve_dim K) (curve_genericSmooth K)
           (partition K) (areaDensity K) (curve_connected K)).pair D D -
-        actualRRLineBundleCanonicalPairing (curve K) (curve_regular K) (curve_dim K)
+        actualRRLineBundleCanonicalPairing (p1SerreLCICurve K) (curve_regular K) (curve_dim K)
           (curve_genericSmooth K) (partition K) (areaDensity K) (curve_connected K)
           (omegaRel K) eOm D) / 2 +
       actualRRGreenHaarChi C₀ (curve_regular K) (curve_dim K) (curve_genericSmooth K)
         (partition K) (areaDensity K) (curve_connected K)
         (nu0 K) (nu0_hom K) (nu0_pos K) 0 :=
-  faltingsRiemannRoch (curve K) (curve_regular K) (curve_dim K) (curve_genericSmooth K)
+  faltingsRiemannRoch (p1SerreLCICurve K) (curve_regular K) (curve_dim K) (curve_genericSmooth K)
     (partition K) (areaDensity K) (nu0 K) (nu0_hom K) (nu0_pos K) (omegaRel K)
     eOm (sigma K) (curve_geometricallyIrreducible K) D
 
