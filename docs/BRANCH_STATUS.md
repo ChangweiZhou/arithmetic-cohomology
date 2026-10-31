@@ -81,6 +81,28 @@ Consumer adapter `docs/consumer_patches/FaltingsModuliBoundaryCoefficientsOneCon
 cannot be stated at the canonical `N` until FRR defines `lambdaOmega`, `lambdaOmega2`,
 `thetaNorm`, `detNorm`.** See `docs/FALTINGS_NOETHER_MODULI_ROWS.md` § N12-C.
 
+## Claude worker A06 M6, 2026-10-31: the fundamental local isomorphism `Ω_{B/k} ≅ Hom_A(B, A)` for monogenic `B` (Euler + Jacobian)
+
+Proved (axioms [propext, Classical.choice, Quot.sound]; receipt
+`verification/universal_weierstrass/RECEIPT_2026-10-31_A06M6_monogenic_kaehler_dual.txt`, audit
+`Verification/DeligneA06M6Audit.lean`), in `Deligne/MonogenicKaehler.lean` and `Deligne/MonogenicKaehlerDual.lean`,
+over **any** commutative rings `k → A`, `A` with a `k`-derivation `d`, `d x = 1`, `da = d(a) dx` in `Ω_{A/k}`:
+* `A06.MK.del`, `del_mk`: the derivation `δ(g(θ)) = g^d(θ) f'(θ) − g'(θ) f^d(θ)` of `B = A[X]/(f)`.
+* `A06.MK.D_mk`, `rel`: `d(g(θ)) = g^d(θ) dx + g'(θ) dθ` and `f^d(θ) dx + f'(θ) dθ = 0` in `Ω_{B/k}`.
+* `A06.MK.psiE`: under the Jacobian condition `α f'(θ) + β f^d(θ) = 1`, `Ω_{B/k} ≃ₗ[B] B`,
+  `ω ↦ f'(θ) · ω/dx` (inverse `b ↦ b(α dx − β dθ)`).
+* `A06.MK.ellE`: `B ≃ₗ[A] Hom_A(B, A)`, `z ↦ ℓ(z ·)` (Euler's functional, from `Mgc.deltaE`).
+* `A06.MK.kaehlerDual`, `kaehlerDual_apply`, `kaehlerDual_D`, `trace_eq_kaehlerDual`: for `f` monic,
+  `Ω_{B/k} ≃ₗ[k] Hom_A(B, A)` with `Φ(ω)(f'(θ) c) = Tr_{B/A}(c · f'(θ) ω/dx)`, i.e. `Φ(ω) = Tr(· ω/dx)`.
+* `A06.MK.polynomial_D_eq`: `dp = p' dX` in `Ω_{k[X]/k}`.
+This is input (b') in the monogenic case. No different ideal or tame exponent is needed: the
+Jacobian condition replaces them.
+
+OPEN: (b') for a general chart ring: local monogenicity of `B_𝔪` over `ℂ[x]_𝔪` and the Jacobian
+condition from smoothness, gluing over the maximal ideals of `ℂ[x]`, and the overlap/sign
+compatibilities `h0`/`h1`; (a) the `SchemeP1Chart` of `X_σ`.
+`arakelovAlgebraicSerreDualityRank_proof` (unconditional) is NOT provided.
+
 ## Claude worker A06 M5, 2026-10-31: FRR's statement from `omegaAdj ≅ Ω_{X_σ/ℂ}` and Kähler differentials of the chart rings
 
 Proved (axioms [propext, Classical.choice, Quot.sound]; receipt

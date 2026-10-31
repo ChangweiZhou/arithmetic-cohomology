@@ -1,0 +1,33 @@
+# Receipt (A06, targeted: listed modules' oleans deleted and rebuilt; imports covered by lake)
+date_utc: 2026-10-31T15:50:26Z
+git_head_before_commit: 53e85ccfad34f55a8829a5d8b619f7ddfd59c831
+lean: Lean (version 4.28.0, x86_64-unknown-linux-gnu, commit 7e01a1bf5c70fc6167d49c345d3bf80596e9a79b, Release)
+lake: Lake version 5.0.0-src+7e01a1b (Lean version 4.28.0)
+mathlib checkout HEAD: 8f9d9cff6bd728b17a24e163c9402775d9e6a365
+
+## sha256 of checked sources
+1bcb1d78c0026065e00bbecebca69ff677e540f470e34c234517042018dc101c  RequestProject/Deligne/MonogenicKaehler.lean
+0d2d2c4936cbbd103775780d0e3713b35812a366be1089326961d543b67c5ba6  RequestProject/Deligne/MonogenicKaehlerDual.lean
+05bb720c83e52d3cf92d34daf5bd302677fe584938b90561c63060c12c8f2ae2  Verification/DeligneA06M6Audit.lean
+
+## command 1: lake build RequestProject.Deligne.MonogenicKaehler RequestProject.Deligne.MonogenicKaehlerDual
+Build completed successfully (8093 jobs).
+exit_code: 0
+
+## command 2: lake env lean Verification/DeligneA06M6Audit.lean
+'ArithCoh.Deligne.A06.MK.del_mk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.A06.MK.D_mk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.A06.MK.rel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.A06.MK.psi_iota' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.A06.MK.iota_psi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.A06.MK.psiE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.A06.MK.ellE_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.A06.MK.kaehlerDual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.A06.MK.kaehlerDual_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.A06.MK.kaehlerDual_D' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.A06.MK.trace_eq_kaehlerDual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.A06.MK.polynomial_D_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit_code: 0
+
+## source scan: grep -nwE sorry|admit|axiom|unsafe|implemented_by|native_decide (lines containing #print axioms removed)
+(no matches)
