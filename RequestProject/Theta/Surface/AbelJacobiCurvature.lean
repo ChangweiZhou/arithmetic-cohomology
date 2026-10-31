@@ -17,7 +17,7 @@ public import RequestProject.Theta.Analytic.ThetaCurvaturePullback
 
 @[expose] public noncomputable section
 
-open Set Complex Matrix Filter
+open Set Complex Matrix Filter InnerProductSpace
 open scoped Topology Laplacian
 
 set_option linter.unusedSectionVars false
@@ -103,7 +103,7 @@ theorem laplacian_log_thetaNormJac_abelJacobi (m : NondegChainMarking S κ) (p�
   have hLa : AnalyticAt ℂ L 0 := Complex.analyticAt_iff_eventually_differentiableAt.2 hLd
   have hderiv : deriv L 0 = fun j => (m.normalizedBasis j).1 i z := by
     have h2 : HasDerivAt (fun t => F (z + t)) (fun j => (m.normalizedBasis j).1 i z) 0 := by
-      have := (hF (z + 0) (by simpa using Metric.mem_ball_self hr)).comp_const_add z 0
+      have := (hF (z + 0) (show z + 0 ∈ Metric.ball z r by rw [add_zero]; exact Metric.mem_ball_self hr)).comp_const_add z 0
       simpa using this
     exact (h2.add_const e).deriv
   have hθL : riemannTheta m.periodMatrix (L 0) ≠ 0 := by

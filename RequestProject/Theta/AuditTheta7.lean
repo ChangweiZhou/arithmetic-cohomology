@@ -1,6 +1,8 @@
 import RequestProject.Theta.Surface.ChainJacobian
 import RequestProject.Theta.Surface.FaltingsThetaPic
 import RequestProject.Theta.Analytic.ThetaCurvature
+import RequestProject.Theta.Analytic.ThetaCurvaturePullback
+import RequestProject.Theta.Surface.AbelJacobiCurvature
 
 /-! Axiom audit for M8c, theta lane follow-up 22: the period matrix and Jacobian of `X_σ` from the
 non-degenerate chain marking, the classical interface `RiemannClassical`, `‖θ‖` on `Pic_{g−1}`,
@@ -22,6 +24,12 @@ and the D02 curvature. -/
 #print axioms ArithCoh.Theta.laplacian_mul_affine
 #print axioms ArithCoh.Theta.laplacian_thetaWeight_line
 #print axioms ArithCoh.Theta.laplacian_log_thetaNorm_line
+#print axioms ArithCoh.Theta.laplacian_mul_at
+#print axioms ArithCoh.Theta.laplacian_im_mul_im
+#print axioms ArithCoh.Theta.laplacian_log_thetaNorm_comp
+#print axioms ArithCoh.Theta.NondegChainMarking.abelJacobi_chart_lift
+#print axioms ArithCoh.Theta.NondegChainMarking.laplacian_log_thetaNormJac_abelJacobi
+#check @ArithCoh.Theta.NondegChainMarking.laplacian_log_thetaNormJac_abelJacobi
 #check @ArithCoh.Theta.NondegChainMarking.RiemannClassical
 #check @ArithCoh.Theta.laplacian_log_thetaNorm_line
 #check @ArithCoh.Theta.xSigmaMarking_isSiegel
