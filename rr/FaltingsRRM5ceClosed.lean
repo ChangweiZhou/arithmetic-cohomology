@@ -1,4 +1,5 @@
 import FaltingsRRM5ceGreenSupportNegative
+import FaltingsNoetherTheorem6Lambda
 
 /-! # M5ce-close CLOSED: `ArakelovOmegaRelGreenContinuous` is a theorem
 
@@ -15,6 +16,12 @@ import FaltingsRRM5ceGreenSupportNegative
   **`arakelovOmegaRelGreenContinuous_holds`** (no hypotheses beyond the M5ce data),
   `arakelovOmegaRelGreenAdmissible_holds` (when `μ_A(X_w) = 1`), and
   **`arakelovOmegaLogRatioConstant_muAr_closed`** (M5ce-close at `μ_Ar` without the Green Props).
+* For an arbitrary iso `e : O(D) ≅ O_X`: the ratio `m5ceIsoRatio` of the trivial metric (through
+  `e`) to the Green metric, `m5ce_isoRatio_pos`, `m5ce_isoRatio_spec`, `m5ce_isoRatio_continuousAt`
+  (a first step towards `ArakelovPrincipalGreenIsometry`; see UPDATE 4 in
+  rr/FaltingsRRM5ceGreenLocalForm.lean for what remains).
+* **`faltingsNoether_theorem6_lambda_closed`**: `faltingsNoether_theorem6_lambda` without the two
+  M5ce-close Props `ArakelovOmegaRelGreenAdmissible` / `ArakelovOmegaRelGreenContinuous`.
 
 Private names of other modules are used only through the macros below.
 -/
@@ -25,6 +32,7 @@ open AlgebraicGeometry CategoryTheory NumberField MeasureTheory Set Filter Topol
 open ArithCoh.Curves ArithCoh.RelativeCanonical ArithCoh.Archimedean ArithCoh.Faltings
 open ArithCoh.Jorgenson.OmegaAdjKaehler ArithCoh.Jorgenson.DeligneDualLine
 open ArithCoh.Faltings.RootCoordinateRefinement ArithCoh.SerreLambda
+open ArithCoh.Archimedean.ComplexPointInsertion
 open ArithCoh.Faltings.RiemannRochConstruction.TraceFramePointNorms
 open scoped Classical BigOperators Topology TensorProduct
 
@@ -372,6 +380,132 @@ theorem m5ce_listFrameAt (d : RR.Prime C₀ →₀ ℤ) (ps : List (RR.Prime C�
         RR.integerPrimePointGreenDatum]
       rw [RR.finiteSheafListPointGreenDatum_eq_2, (nfm% actualRRTensorPointGreenDatum.eq_1)]
 
+/-- The unit coordinate (the two unit pull-backs) of the point fibre of `O_X` at `q`. -/
+abbrev m5ceUnitCoord (q : ComplexRationalPoint C₀ w.embedding) :
+    GeometricComplexPointFibre ((Scheme.Modules.pullback (complexFibreι C₀ w.embedding)).obj
+      (SheafOfModules.unit C.X.ringCatSheaf)) q.val ≃ₗ[ℂ] ℂ :=
+  ((moduleSpecΓFunctor (R := CommRingCat.of ℂ)).mapIso
+    ((Scheme.Modules.pullback q.val).mapIso (pullbackUnitIso (complexFibreι C₀ w.embedding)) ≪≫
+      pullbackUnitIso q.val) ≪≫ geometricComplexUnitFibreIso).toLinearEquiv
+
+/-- The point-fibre map of an iso `e : O(D) ≅ O_X`. -/
+abbrev m5ceIsoFibre (d : RR.Prime C₀ →₀ ℤ) (ps : List (RR.Prime C₀))
+    (e : RR.finiteSheafList C₀ hregular hdim d ps ≅ SheafOfModules.unit C.X.ringCatSheaf)
+    (q : ComplexRationalPoint C₀ w.embedding) :
+    GeometricComplexPointFibre ((Scheme.Modules.pullback (complexFibreι C₀ w.embedding)).obj
+      (RR.finiteSheafList C₀ hregular hdim d ps)) q.val ≃ₗ[ℂ]
+    GeometricComplexPointFibre ((Scheme.Modules.pullback (complexFibreι C₀ w.embedding)).obj
+      (SheafOfModules.unit C.X.ringCatSheaf)) q.val :=
+  ((moduleSpecΓFunctor (R := CommRingCat.of ℂ)).mapIso
+    ((Scheme.Modules.pullback q.val).mapIso
+      ((Scheme.Modules.pullback (complexFibreι C₀ w.embedding)).mapIso e))).toLinearEquiv
+
+/-- **The ratio of the trivial metric (through `e`) to the Green metric of `O(D)`** at `q`. -/
+def m5ceIsoRatio (d : RR.Prime C₀ →₀ ℤ) (ps : List (RR.Prime C₀))
+    (e : RR.finiteSheafList C₀ hregular hdim d ps ≅ SheafOfModules.unit C.X.ringCatSheaf)
+    (q : ComplexRationalPoint C₀ w.embedding) : ℝ :=
+  ‖m5ceUnitCoord C w q (m5ceIsoFibre C hregular hdim w d ps e q
+      ((RR.PointGreenDatum.coordinate C₀ w.embedding
+        (RR.finiteSheafListPointGreenDatum C₀ hregular hdim w.embedding hSmooth P A hConnected d ps
+          q)).symm 1))‖ *
+    RR.PointGreenDatum.coefficient C₀ w.embedding
+      (RR.finiteSheafListPointGreenDatum C₀ hregular hdim w.embedding hSmooth P A hConnected d ps q)
+
+theorem m5ce_isoRatio_pos (d : RR.Prime C₀ →₀ ℤ) (ps : List (RR.Prime C₀))
+    (e : RR.finiteSheafList C₀ hregular hdim d ps ≅ SheafOfModules.unit C.X.ringCatSheaf)
+    (q : ComplexRationalPoint C₀ w.embedding) :
+    0 < m5ceIsoRatio C hregular hdim hSmooth w P A hConnected d ps e q := by
+  refine mul_pos (norm_pos_iff.mpr ?_) (m5ce_datumCoef_pos _ _ _)
+  rw [LinearEquiv.map_ne_zero_iff, LinearEquiv.map_ne_zero_iff, LinearEquiv.map_ne_zero_iff]
+  exact one_ne_zero
+
+/-- **The ratio relates the two metrics**: `|e(v)| = ρ(q) · ‖v‖_Green` for every `v`. -/
+theorem m5ce_isoRatio_spec (d : RR.Prime C₀ →₀ ℤ) (ps : List (RR.Prime C₀))
+    (e : RR.finiteSheafList C₀ hregular hdim d ps ≅ SheafOfModules.unit C.X.ringCatSheaf)
+    (q : ComplexRationalPoint C₀ w.embedding)
+    (v : GeometricComplexPointFibre ((Scheme.Modules.pullback (complexFibreι C₀ w.embedding)).obj
+      (RR.finiteSheafList C₀ hregular hdim d ps)) q.val) :
+    coreNorm (actualRRUnitGreenCore C₀ w.embedding q) (m5ceIsoFibre C hregular hdim w d ps e q v) =
+      m5ceIsoRatio C hregular hdim hSmooth w P A hConnected d ps e q *
+        coreNorm (actualRRFiniteSheafListPointCore C₀ hregular hdim w.embedding hSmooth P A
+          hConnected d ps q) v := by
+  set χ := RR.PointGreenDatum.coordinate C₀ w.embedding
+    (RR.finiteSheafListPointGreenDatum C₀ hregular hdim w.embedding hSmooth P A hConnected d ps q)
+  set c := RR.PointGreenDatum.coefficient C₀ w.embedding
+    (RR.finiteSheafListPointGreenDatum C₀ hregular hdim w.embedding hSmooth P A hConnected d ps q)
+  have hc : c ≠ 0 := (m5ce_datumCoef_pos _ _ _).ne'
+  have hv : v = χ v • χ.symm 1 := by
+    apply χ.injective
+    rw [map_smul, LinearEquiv.apply_symm_apply, smul_eq_mul, mul_one]
+  have hL : coreNorm (actualRRFiniteSheafListPointCore C₀ hregular hdim w.embedding hSmooth P A
+      hConnected d ps q) v = ‖χ v‖ / c := by
+    unfold actualRRFiniteSheafListPointCore
+    rw [(nfm% actualRRPointGreenDatumCore.eq_1), m5ce_coreNorm_weighted]
+  have hU : ∀ x, coreNorm (actualRRUnitGreenCore C₀ w.embedding q) x = ‖m5ceUnitCoord C w q x‖ := by
+    intro x
+    unfold actualRRUnitGreenCore
+    rw [(nfm% actualRRPointGreenDatumCore.eq_1), m5ce_coreNorm_weighted,
+      (nfm% actualRRUnitPointGreenDatum.eq_1)]
+    exact div_one _
+  have hρ : m5ceIsoRatio C hregular hdim hSmooth w P A hConnected d ps e q =
+      ‖m5ceUnitCoord C w q (m5ceIsoFibre C hregular hdim w d ps e q (χ.symm 1))‖ * c := rfl
+  have hE : m5ceUnitCoord C w q (m5ceIsoFibre C hregular hdim w d ps e q v) =
+      χ v * m5ceUnitCoord C w q (m5ceIsoFibre C hregular hdim w d ps e q (χ.symm 1)) := by
+    conv_lhs => rw [hv]
+    rw [map_smul, map_smul, smul_eq_mul]
+  rw [hL, hU, hρ, hE, norm_mul]
+  field_simp
+
+/-- **The ratio is continuous** (from the Green frames of `O(D)`, general `d, ps`). -/
+theorem m5ce_isoRatio_continuousAt (d : RR.Prime C₀ →₀ ℤ) (ps : List (RR.Prime C₀))
+    (e : RR.finiteSheafList C₀ hregular hdim d ps ≅ SheafOfModules.unit C.X.ringCatSheaf)
+    (y : ComplexRationalPoint C₀ w.embedding) :
+    ContinuousAt (m5ceIsoRatio C hregular hdim hSmooth w P A hConnected d ps e) y := by
+  obtain ⟨U, hyU, s, hs, hcs⟩ := m5ce_listFrameAt C hregular hdim hSmooth w P A hConnected d ps y
+  set N := m5ceDatumNorm C₀ w.embedding _ (fun q => RR.finiteSheafListPointGreenDatum C₀ hregular
+    hdim w.embedding hSmooth P A hConnected d ps q) U s with hN_def
+  have hNy : N y ≠ 0 := by
+    rw [hN_def, m5ceDatumNorm_of_mem C₀ w.embedding _ _ U s y hyU
+      (m5ce_range_of_center C₀ w.embedding U y hyU)]
+    exact div_ne_zero (norm_ne_zero_iff.mpr ((LinearEquiv.map_ne_zero_iff _).mpr hs))
+      (m5ce_datumCoef_pos _ _ _).ne'
+  have hyV : y.val default ∈ complexFibreι C₀ w.embedding ⁻¹ᵁ U :=
+    (RR.arakelovCenter_mem_iff C₀ w.embedding y U).mpr hyU
+  have hF : ContinuousAt (fun q => ‖RR.m5cePointEval (complexFibreι C₀ w.embedding ⁻¹ᵁ U)
+      ((complexFibreι C₀ w.embedding).app U (e.hom.app U s)) q‖ / N q) y :=
+    (m5ce_pointEval_continuousAt C₀ w.embedding hSmooth _ _ y hyV).norm.div hcs hNy
+  refine hF.congr ?_
+  filter_upwards [(m5ce_isOpen_center C₀ w.embedding U).mem_nhds hyU, hcs.eventually_ne hNy]
+    with q hq hq0
+  have hU := m5ce_range_of_center C₀ w.embedding U q hq
+  have hqV := (RR.arakelovCenter_mem_iff C₀ w.embedding q U).mpr hq
+  set χ := RR.PointGreenDatum.coordinate C₀ w.embedding
+    (RR.finiteSheafListPointGreenDatum C₀ hregular hdim w.embedding hSmooth P A hConnected d ps q)
+  set c := RR.PointGreenDatum.coefficient C₀ w.embedding
+    (RR.finiteSheafListPointGreenDatum C₀ hregular hdim w.embedding hSmooth P A hConnected d ps q)
+  set t := m5cePv (complexFibreι C₀ w.embedding) q.val (RR.finiteSheafList C₀ hregular hdim d ps) U
+    hU s
+  have hc : c ≠ 0 := (m5ce_datumCoef_pos _ _ _).ne'
+  have hNq : N q = ‖χ t‖ / c := by
+    rw [hN_def, m5ceDatumNorm_of_mem C₀ w.embedding _ _ U s q hq hU]
+  have hχ : ‖χ t‖ ≠ 0 := fun h0 => hq0 (by rw [hNq, h0, zero_div])
+  have hev : m5ceUnitCoord C w q (m5ceIsoFibre C hregular hdim w d ps e q t) =
+      RR.m5cePointEval (complexFibreι C₀ w.embedding ⁻¹ᵁ U)
+        ((complexFibreι C₀ w.embedding).app U (e.hom.app U s)) q := by
+    rw [RR.m5cePointEval_of_mem _ _ q hqV hU]
+    exact m5ce_unitHomCoord_pointSection (complexFibreι C₀ w.embedding) q.val _ e.hom U hU s
+  have ht : t = χ t • χ.symm 1 := by
+    apply χ.injective
+    rw [map_smul, LinearEquiv.apply_symm_apply, smul_eq_mul, mul_one]
+  have hρ : m5ceIsoRatio C hregular hdim hSmooth w P A hConnected d ps e q =
+      ‖m5ceUnitCoord C w q (m5ceIsoFibre C hregular hdim w d ps e q (χ.symm 1))‖ * c := rfl
+  have hE : m5ceUnitCoord C w q (m5ceIsoFibre C hregular hdim w d ps e q t) =
+      χ t * m5ceUnitCoord C w q (m5ceIsoFibre C hregular hdim w d ps e q (χ.symm 1)) := by
+    conv_lhs => rw [ht]
+    rw [map_smul, map_smul, smul_eq_mul]
+  rw [← hev, hNq, hE, hρ, norm_mul]
+  field_simp
+
 end Divisor
 
 /-! ### (F) The Green frame log-norms of `O(omega_rel)` are continuous -/
@@ -584,3 +718,87 @@ theorem arakelovOmegaLogRatioConstant_muAr_closed
 end Omega
 
 end ArithCoh.Faltings.RiemannRochConstruction
+
+namespace ArithCoh.Faltings.Noether
+open ArithCoh.Faltings.RiemannRochConstruction ArithCoh.Faltings.CanonicalCartier
+open ArithCoh.Faltings.Lambda ArithCoh.Faltings.Lambda.RGamma IsDedekindDomain
+open ArithCoh.Archimedean.ComplexPointInsertion ArithCoh.Theta
+open scoped Real
+
+local instance faltingsTheorem6ClosedTopology {K : Type} [Field K] [NumberField K]
+    (C : ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ) :
+    TopologicalSpace (ComplexRationalPoint C σ) :=
+  complexRationalPointTopology C σ
+local instance faltingsTheorem6ClosedCompact {K : Type} [Field K] [NumberField K]
+    (C : ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ) :
+    CompactSpace (ComplexRationalPoint C σ) :=
+  complexRationalPoint_compactSpace C σ
+local instance faltingsTheorem6ClosedT2 {K : Type} [Field K] [NumberField K]
+    (C : ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ) :
+    T2Space (ComplexRationalPoint C σ) :=
+  complexRationalPoint_t2Space C σ
+
+set_option maxHeartbeats 1000000 in
+/-- **Faltings, Theorem 6 (p.412), as printed, with the λ-lines built and M5ce closed**:
+`faltingsNoether_theorem6_lambda` without the two M5ce-close Props (they are
+`arakelovOmegaRelGreenContinuous_holds` and `arakelovOmegaRelGreenAdmissible_holds`, the latter
+at `A = μ_Ar`, `μ_Ar(X_w) = 1`). Remaining inputs: `hmod` (d8), GAGA in degree one, and a
+Mumford input `M` (d4) for the two λ-lines. -/
+theorem faltingsNoether_theorem6_lambda_closed {g : ℕ}
+    (hmod : FaltingsModuliInput g (faltingsCanonicalLambdaNormalization g
+      (fun _ _ _ X w => faltingsCanonicalDetNorm X g w))) :
+    ∃ c : ℝ, ∀ (K : Type) [Field K] [NumberField K] (X : FaltingsModuliSurface K),
+      FaltingsModuliMinimal (faltingsCanonicalLambdaNormalization g
+        (fun _ _ _ X w => faltingsCanonicalDetNorm X g w)) X →
+      ArakelovOmegaMetric.genus X.C = g →
+      (∀ w : InfinitePlace K, ArakelovGagaH1Unit X.C w.embedding X.smooth) →
+      ∀ (mumfordScalar : K)
+        (_M : FaltingsMumfordInput X.C₀ (faltingsCanonicalLambdaOmega X)
+          (faltingsCanonicalLambdaOmega2 X) mumfordScalar),
+        (faltingsModuliChi (faltingsCanonicalLambdaNormalization g
+            (fun _ _ _ X w => faltingsCanonicalDetNorm X g w)) X
+            (faltingsCanonicalOmegaHat X) =
+          (1 / 12 : ℝ) *
+            ((faltingsModuliPairing (faltingsCanonicalLambdaNormalization g
+                (fun _ _ _ X w => faltingsCanonicalDetNorm X g w)) X).pair
+                (faltingsCanonicalOmegaHat X) (faltingsCanonicalOmegaHat X) +
+              ((∑ᶠ v : HeightOneSpectrum (𝓞 K), faltingsNoetherFiniteDelta X.C₀ v) +
+                ∑ w : InfinitePlace K, (w.mult : ℝ) *
+                  (faltingsModuliDelta (faltingsCanonicalLambdaNormalization g
+                    (fun _ _ _ X w => faltingsCanonicalDetNorm X g w)) X w + c)))) ∧
+        ∀ (w : InfinitePlace K) (Pt : Fin g → ComplexRationalPoint X.C₀ w.embedding)
+          (Q : ComplexRationalPoint X.C₀ w.embedding),
+          FaltingsDeltaGeneral X.C₀ w.embedding g (faltingsCanonicalThetaNorm X g w)
+            (faltingsCanonicalDetNorm X g w) Pt Q →
+          faltingsCanonicalThetaNorm X g w Pt Q =
+            Real.exp (-faltingsModuliDelta (faltingsCanonicalLambdaNormalization g
+                (fun _ _ _ X w => faltingsCanonicalDetNorm X g w)) X w / 8) *
+              faltingsDeltaRatio X.C₀ w.embedding X.smooth (faltingsCanonicalP X w)
+                (faltingsCanonicalA X w) (X.connected w) g (faltingsCanonicalDetNorm X g w) Pt Q := by
+  obtain ⟨c, hc⟩ := faltingsNoether_theorem6_lambda hmod
+  refine ⟨c, fun K _ _ X hmin hgen hGaga mumfordScalar M => ?_⟩
+  have hg : ∀ w : InfinitePlace K, 0 < complexFibreAnalyticGenus X.C₀ w.embedding X.smooth :=
+    faltingsCanonical_analyticGenus_pos X (le_trans (by norm_num) hmod.two_le) hgen hGaga
+  have hGc := arakelovOmegaRelGreenContinuous_holds X.C X.regular X.dim X.smooth
+    (faltingsCanonicalP X) (faltingsCanonicalA X) X.connected (faltingsCanonicalOmegaRel X)
+    (frrCanonicalEOmega X.C X.regular X.dim)
+  have hG : ArakelovOmegaRelGreenAdmissible X.C X.regular X.dim X.smooth (faltingsCanonicalP X)
+      (faltingsCanonicalA X) X.connected (faltingsCanonicalOmegaRel X)
+      (frrCanonicalEOmega X.C X.regular X.dim) := by
+    apply arakelovOmegaRelGreenAdmissible_holds
+    intro w hne
+    rw [faltingsCanonicalA_eq X hg]
+    exact arakelovArakelovArea_real_univ X.C w.embedding X.smooth (faltingsCanonicalP X w)
+      (complexFibreHolomorphicOneFormsBasePointFree_of_geomIrred X.C₀ w.embedding X.smooth
+        X.geomIrred (hg w))
+  exact hc K X hmin hgen hGaga hG hGc mumfordScalar M
+
+end ArithCoh.Faltings.Noether
+
+#print axioms ArithCoh.Faltings.RiemannRochConstruction.m5ce_listFrameAt
+#print axioms ArithCoh.Faltings.RiemannRochConstruction.m5ce_isoRatio_continuousAt
+#print axioms ArithCoh.Faltings.RiemannRochConstruction.m5ce_isoRatio_spec
+#print axioms ArithCoh.Faltings.RiemannRochConstruction.arakelovOmegaRelGreenContinuous_holds
+#print axioms ArithCoh.Faltings.RiemannRochConstruction.arakelovOmegaRelGreenAdmissible_holds
+#print axioms ArithCoh.Faltings.RiemannRochConstruction.arakelovOmegaLogRatioConstant_muAr_closed
+#print axioms ArithCoh.Faltings.Noether.faltingsNoether_theorem6_lambda_closed

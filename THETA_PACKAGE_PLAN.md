@@ -1447,3 +1447,39 @@ same with f⁻¹ (forms: the chart rule carries `deriv T`); inverses by ext. `a 
 `lead_comm`/`res_comm` from `germCoeff_mul`; `incL_comm`/`incΩ_comm` by ext off a finite set. `κ_comm` is the isometry condition
 `‖a P‖ = ResNorm(P)^{N P}·Π_{y≠P} G(y,P)^{N y}` (|f| = Π G(y,·)^{N y}); take it as a hypothesis ("f an isometry"), its discharge
 needs `log|f| = Σ N_y log G(y,·) + c` (`arakelovLogExpansion_of_local`, local Prop open). Estimated 0.8–1.2k lines.
+
+### Status (follow-up 34, theta lane): **T1-ii (a) done** — `ShiftIso` from an actual meromorphic `f`; Theorem 2 with `hlow` replaced by two named Props
+`rr/FaltingsLambdaT1ii.lean` (tl.sh 73 s, roots entry added, lb.sh OK, axioms `[propext, Classical.choice, Quot.sound]`).
+- Multiplication maps (renormalized by MDol's `complexFibreRRNormalize`, no new removable-singularity lemma needed):
+  `mulSupp`, `xSigmaMulL E D D' hle f : L(D) →ₗ L(D')` (`f ∈ L(E)`, `D + E ≤ D'`), `xSigmaMulΩ` (`D' ≤ D − E`), `_val`, `_eventually`,
+  `xSigmaMulL_comp`/`xSigmaMulΩ_comp` (`f'·f = 1` off `supp E` ⇒ identity).
+- `xSigmaFibreWeight_add` (`κ(A+B,P) = κ(A,P)κ(B,P)`).
+- **`XSigmaUnit N`** (`f ∈ L(−N)`, `finv ∈ L(N)`, `f·finv = 1` off `supp N`, i.e. `div f = N`); `mL`/`mΩ` (equivs by `f`, `f⁻¹`),
+  `a P = germCoeff (N P)` of `f` at P, `a_mul_b`, `incL_comm'`, `incΩ_comm'`, `lead_comm'`, `res_comm'`, `κ_comm'`;
+  `IsGreenIsometry G` (`‖a P‖ = κ_G(N,P)`), `IsGreenNorm G` (`‖f‖ = Π_{y∈supp N} G(y,·)^{N y}` off `supp N`);
+  **`XSigmaUnit.shiftIso`** : `ShiftIso (xSigmaInsertionData G) N`.
+- **`xSigmaUnit_isGreenIsometry_of_greenNorm`** (any `A`, `G = G_A`): global Green norm ⇒ fibre isometry (limits, `green_ratio_tendsto`,
+  `complexFibreMultiplicativeGreen_continuous`). The Green norm itself (Green's expansion of `log|f|` for MDol's chart functions) is NOT
+  proved; rr/FaltingsArakelovPrincipal* concern algebraic `f` on X_K and still rest on open local Props, so they do not provide it.
+- Abstract: `volFactor_of_finrank_zero`, `ShiftIso.ratio_of_finrank_zero`, `ShiftIso.nu_ratio_const`, `ShiftIso.nu_eq_of_isIsometryAt`.
+- μ_Ar: **`xSigma_T1ii_ratio_const`** (unconditional: `ν(E − div f)/ν(E)` is one constant `c_f` over all E with L = Ω = 0);
+  `XSigmaAbelPrincipal p₀` (named Prop: Abel's theorem for `div f = (ΣP−Q) − (ΣP'−Q')` ⇒ equal `picToJac`);
+  **`xSigma_T1ii`** (isometry `λ(D) ≅ λ(D − div f)` for every D, when div f is a difference of two general ΣP − Q, under Abel),
+  **`xSigma_T1ii_nu`** (`ν(E − div f) = ν(E)` when L(E) = Ω(E) = 0, same hypotheses).
+`rr/FaltingsTheorem2Final.lean` (tl.sh 38 s, roots entry added, lb.sh OK, standard axioms):
+- `XSigmaJacobiRepresentation p₀` (named Prop: every E with L = Ω = 0 is `E − div f = ΣP' − Q` general, f with Green norm),
+  `XSigmaT1iiGeneral` (named Prop: `ν(E − div f) = ν(E)` for every f with Green norm and E with L = Ω = 0);
+  **`xSigma_nu_lower_all`** (hlow from these + `xSigma_nu_lower_general`), **`faltingsTheorem2_final`** (Theorem 2 at μ_Ar, d = deg D, for
+  every system ν, no `hlow`).
+Remaining (exact):
+1. `XSigmaT1iiGeneral` for arbitrary f. `xSigma_T1ii` covers only `div f = (ΣP−Q) − (ΣP'−Q')` with both general. Since `c_f` is a
+   constant (`xSigma_T1ii_ratio_const`) and multiplicative in f (to prove: `shiftIso` of `f·g` = composite; ext off a finite set), it
+   suffices that every principal divisor be a sum of principal divisors of that pair shape, or a direct argument for `c_f = 1`
+   (e.g. a family/continuity argument over Pic_{g−1}); the D03 formula alone does not determine ν at E not of the form ΣP − Q.
+2. Abel's theorem `XSigmaAbelPrincipal` (div f ⇒ AJ(div f) = 0; classical: `∫ log|f|`/residues of `d log f` against the period basis).
+3. `XSigmaJacobiRepresentation`: for E with L = Ω = 0 and Q, `finrank L(E+Q) = 1` (RR + `Ω(E+Q) ⊆ Ω(E) = 0`); a spanning f gives
+   `XSigmaUnit` only after computing its exact zero divisor (orders of f at finitely many points, finv by `complexFibreRRNormalize` of
+   `1/f`); genericity of `div f + E + Q` in Q (`FaltingsDeltaGeneral`: det ≠ 0, distinct points, Q ∉ P', ‖θ‖ > 0) needs a dimension
+   argument; Green norm of f = item 4.
+4. Green's expansion for MDol chart functions: `log‖f‖ − Σ N_y log G_A(y,·)` harmonic off supp N with removable singularities ⇒ constant
+   (`arakelovWeakHarmonic_eq_mean`-type lemma on X_σ), giving `IsGreenNorm` after scaling f.

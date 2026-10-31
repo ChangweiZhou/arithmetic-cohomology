@@ -24,7 +24,45 @@ import FaltingsArakelovAlgebraicMeromorphicCurrent
 Note: for `μ_A(X_w) ≠ 1` the literal `ArakelovOmegaRelGreenAdmissible` is not the Green
 curvature (that is `deg/V`, `m5ce_greenFrame_admissibleOn`); it is only used at `μ_Ar`.
 -/
-/-! # CONTINUATION NOTE — UPDATE 3 (latest; supersedes UPDATE 2's item (N))
+/-! # CONTINUATION NOTE — UPDATE 4 (latest)
+
+M5ce-close is CLOSED in `rr/FaltingsRRM5ceClosed.lean` (built, ~100 s, root added, axioms
+`propext, Classical.choice, Quot.sound`):
+* generic `m5ce_pv_res`, `m5ce_pv_frame_ne_zero` (Fr); predicate `M5ceFrameAt M d y` (section near the
+  centre, `pv_y ≠ 0`, Green norm continuous at `y`), `m5ce_frame_res`, `m5ce_frameAt_tensor`,
+  `m5ce_unitFrameAt`; `m5ce_negativeFrameAt`, `m5ce_positiveFrameAt` (P, via the dual relation),
+  `m5ce_powerFrameAt`, `m5ce_intFrameAt`, **`m5ce_listFrameAt`** (every `(d, ps)`, every point; LCI `C`).
+* (F) `m5ce_coord_section_eq` (coordinate of `pv s` = `b(q) ·` coordinate of `eOmega⁻¹ dz_c`),
+  `m5ce_greenFrameLogNorm_continuousAt`, **`arakelovOmegaRelGreenContinuous_holds`** (any `P, A`),
+  `arakelovOmegaRelGreenAdmissible_holds` (if `μ_A(X_w) = 1`), **`arakelovOmegaLogRatioConstant_muAr_closed`**,
+  **`Noether.faltingsNoether_theorem6_lambda_closed`** (Theorem 6 without the two M5ce Props).
+* For an ARBITRARY iso `e : O(D) ≅ O_X` (general `d, ps`): `m5ceIsoRatio … e q` (`ρ`), `m5ce_isoRatio_pos`,
+  `m5ce_isoRatio_spec` (`|e(v)| = ρ(q) · ‖v‖_Green`, the two `coreNorm`s of `ArakelovPrincipalGreenIsometry`),
+  `m5ce_isoRatio_continuousAt`.
+REMAINING for `ArakelovPrincipalGreenIsometry f` (rr/FaltingsPrincipalFinal.lean NOT written):
+(a) The Prop is stated for a `ProjectiveFlatRelativeCurve C`; the frames need an LCI curve (the negative
+    support step uses `actualRRCanonicalSelected_exists_chart`). Prove it for `C₀ = C.toProjectiveFlat…`
+    of an LCI `C` (enough for Theorem 7(a): `X.C` is LCI); the M5b restatement then takes LCI `C`.
+    By `m5ce_isoRatio_spec` the Prop for `e` is `∀ w q, ρ_e(q) = exp(-c_w(f))`.
+(b) Off the support (`U = m5ceOffOpen`-analogue for `dv f`): with `T = m5ceListSection … U (dv f) ps`
+    (`m5ce_listCoordinate_one`, coefficient `m5ce_listCoef_away`), the proof of
+    `m5ce_isoRatio_continuousAt` gives `ρ_e(q) = |h(q)| · coef_q`, `h = m5cePointEval (ι.app U (e.hom.app U T))`;
+    with `arakelovPrincipal_greenExpansion_pointwise` (`log|f| = Σ n_x log G(x,·) − c_w(f)`, cf.
+    `m5ce_log_listCoef`) this is `log ρ_e = log |h/f| − c_w(f)` off the support.
+(c) Constancy: `log ρ_e + c_w(f)` is continuous on `X_w` (`m5ce_isoRatio_continuousAt`) and equals
+    `log|h/f|` off a finite set, where `h/f` is chart-analytic and nonvanishing
+    (`RR.m5ce_chartAnalyticAt_pointEval`, `RR.m5ce_logNorm_harmonic_of_chartAnalyticAt`; algebraic
+    meromorphy of `f`: rr/FaltingsArakelovAlgebraicMeromorphic*.lean). Removable singularity as in
+    `m5ce_greenFrameLocalForm_of_continuousAt`, then `RR.arakelovWeakHarmonic_eq_mean` ⇒ `ρ_e ≡ λ_w e^{-c_w(f)}`.
+(d) Normalisation `λ_w = 1`: needs the ALGEBRAIC identification `h = a · f` on `U` with `a ∈ Γ(X, O_X)^×`
+    (= `O_K^×`), i.e. `e ∘ (mult. by f)⁻¹ ∈ Aut(O_X)`; then use `e' = a⁻¹ • e`. Candidate input:
+    `frrZ_divisorSheaf_H0Equiv` (rr/FaltingsZetaH0NegativeDegree.lean, SOURCE ONLY, not built). Without (d)
+    only an isometry up to constants `λ_w > 0` is reachable; the A05 degree would then need
+    `Σ_w mult_w · log λ_w = 0`, which again is the product formula for the unit `a`.
+Then M5b / Theorem 7(a) without `hS`: `arakelovPrincipal_pair_eq_zero_isometry`,
+`faltingsTheorem7a_genusOne_isometry` (rr/FaltingsPrincipalUnconditional.lean) with the isometry.
+-/
+/-! # CONTINUATION NOTE — UPDATE 3 (supersedes UPDATE 2's item (N))
 
 (N) is DONE in `rr/FaltingsRRM5ceGreenSupportNegative.lean` (built, 33 s, root added, axioms standard):
 * `m5ce_supportGreen_factor` (+ `_generic`): near `y = x_j`, `G(y,q) = ‖t(q)‖ · c(q)`, `c` continuous at

@@ -24,7 +24,13 @@ off a finite set, and `κ_comm` from the hypothesis **`XSigmaUnit.IsGreenIsometr
 `‖a P‖ = κ_G(N, P) = ‖dz‖_G(P)^{−N(P)} · Π_{y ≠ P} G(y, P)^{N(y)}` at every `P`, i.e. `f` is an
 isometry `O(N) ≅ O` on every fibre (the leading-term form of `|f| = Π_y G(y, ·)^{N(y)}`, Green's
 expansion `log |f| = Σ N_y log G(y, ·)` with the constant normalized to `0`). The multiplicativity
-`κ(A + B, P) = κ(A, P) κ(B, P)` is `xSigmaFibreWeight_add`.
+`κ(A + B, P) = κ(A, P) κ(B, P)` is `xSigmaFibreWeight_add`. For `G = G_A` the leading-term form
+follows from the global form **`XSigmaUnit.IsGreenNorm`** (`‖f‖ = Π_y G(y, ·)^{N(y)}` off `supp N`):
+**`xSigmaUnit_isGreenIsometry_of_greenNorm`** (limit `w → z(P)`, the residue metric as the limit of
+`|w − z(P)|/G(P, ·)`, continuity of `G_A(y, ·)`).
+
+Abstract helpers (any insertion data): `volFactor_of_finrank_zero`, `ShiftIso.ratio_of_finrank_zero`,
+`ShiftIso.nu_ratio_const`, `ShiftIso.nu_eq_of_isIsometryAt`.
 
 **T1-ii at `G_{μ_Ar}`**:
 * **`xSigma_T1ii_ratio_const`** (unconditional): for every `f` and every Theorem-1 system `ν`, the
@@ -457,6 +463,12 @@ normalized to `0`). -/
 def IsGreenIsometry : Prop :=
   ∀ P : ComplexRationalPoint C σ, ‖u.a P‖ = xSigmaFibreWeight (hSmooth := hSmooth) G N P
 
+/-- **`|f| = Π_y G(y, ·)^{N(y)}`** off `supp N` (the global form of a Green isometry; Green's
+expansion `log |f| = Σ_y N(y) log G(y, ·)` with the constant normalized to `0`). -/
+def IsGreenNorm : Prop :=
+  ∀ (i : I) (z : ℂ), z ∈ (φ i).target → N ((φ i).symm z) = 0 →
+    ‖u.f.val i z‖ = ∏ y ∈ N.support, G y ((φ i).symm z) ^ (N y)
+
 include hG hR in
 theorem κ_comm' (hiso : u.IsGreenIsometry G) (D D' : ComplexFibreAnalyticDivisor C σ)
     (P : ComplexRationalPoint C σ) (h : D - D' = N) :
@@ -484,3 +496,242 @@ def shiftIso (hiso : u.IsGreenIsometry G) :
 end XSigmaUnit
 
 end ArithCoh.Theta.LambdaLine
+
+namespace ArithCoh.Theta.LambdaLine
+
+theorem volFactor_of_finrank_zero {V W : Type*} [AddCommGroup V] [Module ℂ V]
+    [FiniteDimensional ℂ V] [AddCommGroup W] [Module ℂ W] [FiniteDimensional ℂ W]
+    (e : V ≃ₗ[ℂ] W) (h : finrank ℂ V = 0) : volFactor e = 1 := by
+  have hW : finrank ℂ W = 0 := by rw [← e.finrank_eq, h]
+  have := volAbs_equiv_comp e (fun i : Fin 0 => i.elim0)
+  rw [volAbs_zero hW, volAbs_zero h, mul_one] at this
+  exact this.symm
+
+namespace ShiftIso
+
+variable {X AL AΩ : Type*} [AddCommGroup AL] [Module ℂ AL] [AddCommGroup AΩ] [Module ℂ AΩ]
+  {d : InsertionData X AL AΩ} {N : X →₀ ℤ} (e : ShiftIso d N)
+
+/-- At a divisor with `L(D) = Ω(D) = 0` the defect of `e` is `ν(D')/ν(D)`. -/
+theorem ratio_of_finrank_zero (ν : (X →₀ ℤ) → ℝ) (D D' : X →₀ ℤ) (h : D - D' = N)
+    (hL : finrank ℂ (d.L D) = 0) (hΩ : finrank ℂ (d.Ω D) = 0) :
+    e.ratio ν D D' h = ν D' / ν D := by
+  unfold ratio
+  rw [volFactor_of_finrank_zero _ hL, volFactor_of_finrank_zero _ hΩ, mul_one, mul_one]
+
+include e in
+/-- **The defect `c_e = ν(E − N)/ν(E)` is one constant** for all `E` with `L(E) = Ω(E) = 0`. -/
+theorem nu_ratio_const {ν : (X →₀ ℤ) → ℝ} (hν : d.IsSystem ν) (E E' : X →₀ ℤ)
+    (hL : finrank ℂ (d.L E) = 0) (hΩ : finrank ℂ (d.Ω E) = 0)
+    (hL' : finrank ℂ (d.L E') = 0) (hΩ' : finrank ℂ (d.Ω E') = 0) :
+    ν (E - N) / ν E = ν (E' - N) / ν E' := by
+  rw [← e.ratio_of_finrank_zero ν E (E - N) (sub_sub_cancel E N) hL hΩ,
+    ← e.ratio_of_finrank_zero ν E' (E' - N) (sub_sub_cancel E' N) hL' hΩ',
+    e.ratio_eq hν]
+
+/-- An isometry at `(D, D')` with `L(D) = Ω(D) = 0` means `ν(D') = ν(D)`. -/
+theorem nu_eq_of_isIsometryAt {ν : (X →₀ ℤ) → ℝ} {D D' : X →₀ ℤ} {h : D - D' = N}
+    (H : e.IsIsometryAt ν D D' h) (hL : finrank ℂ (d.L D) = 0) (hΩ : finrank ℂ (d.Ω D) = 0) :
+    ν D' = ν D := by
+  have hL' : finrank ℂ (d.L D') = 0 := by rw [← (e.mL D D' h).finrank_eq, hL]
+  have hΩ' : finrank ℂ (d.Ω D') = 0 := by rw [← (e.mΩ D D' h).finrank_eq, hΩ]
+  have := H 0 0 (fun i => i.elim0) (fun i => i.elim0)
+  rwa [volAbs_zero hL, volAbs_zero hΩ, volAbs_zero hL', volAbs_zero hΩ', mul_one, mul_one,
+    mul_one, mul_one] at this
+
+end ShiftIso
+
+end ArithCoh.Theta.LambdaLine
+
+namespace ArithCoh.Faltings.Noether
+
+local instance faltingsLambdaT1iiTopology' {K : Type} [Field K] [NumberField K]
+    (C : ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ) :
+    TopologicalSpace (ComplexRationalPoint C σ) :=
+  complexRationalPointTopology C σ
+local instance faltingsLambdaT1iiCompact {K : Type} [Field K] [NumberField K]
+    (C : ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ) :
+    CompactSpace (ComplexRationalPoint C σ) :=
+  complexRationalPoint_compactSpace C σ
+local instance faltingsLambdaT1iiT2 {K : Type} [Field K] [NumberField K]
+    (C : ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ) :
+    T2Space (ComplexRationalPoint C σ) :=
+  complexRationalPoint_t2Space C σ
+
+section GreenGlobal
+
+variable {K : Type} [Field K] [NumberField K]
+  (C : ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : SmoothOfRelativeDimension 1 (genericFibreMap C))
+  (P : ComplexFibreFiniteFramePartition C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf))
+  (A : ComplexFibreSmoothAreaDensity C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf))
+  (hConnected : PreconnectedSpace (ComplexRationalPoint C σ))
+
+local notation "O" => SheafOfModules.unit C.X.ringCatSheaf
+local notation "GA" => complexFibreMultiplicativeGreen C σ hSmooth P A hConnected
+local notation "φ" => complexFibreLineFrameChart C σ hSmooth O
+
+/-- **The global Green norm `|f| = Π G_A(y, ·)^{N(y)}` gives the fibre isometry**: the leading
+coefficient of `f` at `Q` has norm `‖dz‖(Q)^{−N(Q)} · Π_{y ≠ Q} G_A(y, Q)^{N(y)}` (limit
+`w → z(Q)` of `|w − z(Q)|^{−N(Q)} |f(w)|`, with `|w − z(Q)| / G_A(Q, ·) → ‖dz‖(Q)` and continuity
+of `G_A(y, ·)` at `Q ≠ y`). -/
+theorem xSigmaUnit_isGreenIsometry_of_greenNorm {N : ComplexFibreAnalyticDivisor C σ}
+    (u : XSigmaUnit C σ hSmooth N) (hn : u.IsGreenNorm (GA)) : u.IsGreenIsometry (GA) := by
+  classical
+  intro Q
+  have hQ : Q ∈ (φ (complexFibreRRChartAt (hSmooth := hSmooth) Q)).source :=
+    complexFibreRRChartAt_mem (hSmooth := hSmooth) Q
+  have hz := xSigma_centre_mem (hSmooth := hSmooth) Q
+  have hzQ := xSigma_centre_symm (hSmooth := hSmooth) Q
+  set c := complexFibreRRChartAt (hSmooth := hSmooth) Q with hc
+  set z₀ := complexFibreRRCentreAt (hSmooth := hSmooth) Q with hz₀
+  set T := insert Q N.support with hT
+  have h1 : Tendsto (fun w => ‖(w - z₀) ^ (-N Q) * u.f.val c w‖) (𝓝[≠] z₀) (𝓝 ‖u.a Q‖) :=
+    (germCoeff_tendsto (complexFibreRRL_meromorphicAt u.f hz) (u.ord_f Q)).norm
+  obtain ⟨r, hr, hrt⟩ := green_ratio_tendsto C σ hSmooth P A hConnected Q c hQ
+  have hrt' : Tendsto (fun w => ‖w - z₀‖ / GA Q ((φ c).symm w)) (𝓝[≠] z₀) (𝓝 r) := hrt
+  have hR : xSigmaResNorm (hSmooth := hSmooth) (GA) Q = r :=
+    xSigmaResNorm_eq_of_tendsto C σ hSmooth P A hConnected Q hrt
+  have hsymm : Tendsto (φ c).symm (𝓝[≠] z₀) (𝓝 Q) := by
+    rw [← hzQ]
+    exact ((φ c).continuousAt_symm hz).tendsto.mono_left nhdsWithin_le_nhds
+  have hGy : ∀ y, Tendsto (fun w => GA y ((φ c).symm w)) (𝓝[≠] z₀) (𝓝 (GA y Q)) := fun y =>
+    ((complexFibreMultiplicativeGreen_continuous C σ hSmooth P A hConnected y).tendsto Q).comp
+      hsymm
+  have h2 : Tendsto (fun w => (‖w - z₀‖ / GA Q ((φ c).symm w)) ^ (-N Q) *
+      ∏ y ∈ T.erase Q, GA y ((φ c).symm w) ^ (N y)) (𝓝[≠] z₀)
+      (𝓝 (r ^ (-N Q) * ∏ y ∈ T.erase Q, GA y Q ^ (N y))) :=
+    (hrt'.zpow₀ _ (Or.inl hr.ne')).mul (tendsto_finset_prod _ fun y hy =>
+      (hGy y).zpow₀ _ (Or.inl (xSigmaGreen_pos' C σ hSmooth P A hConnected y Q
+        (Finset.mem_erase.1 hy).1.symm).ne'))
+  have heq : (fun w => ‖(w - z₀) ^ (-N Q) * u.f.val c w‖) =ᶠ[𝓝[≠] z₀]
+      fun w => (‖w - z₀‖ / GA Q ((φ c).symm w)) ^ (-N Q) *
+        ∏ y ∈ T.erase Q, GA y ((φ c).symm w) ^ (N y) := by
+    filter_upwards [complexFibreRR_eventually_ne_not_mem (S := T) hz] with w hw
+    have hxQ : (φ c).symm w ≠ Q := fun h => hw.2 (h ▸ Finset.mem_insert_self _ _)
+    have hxN : N ((φ c).symm w) = 0 := Finsupp.notMem_support_iff.1
+      (fun h => hw.2 (Finset.mem_insert_of_mem h))
+    have hGQ := (xSigmaGreen_pos' C σ hSmooth P A hConnected Q _ hxQ).ne'
+    have hprod : ∏ y ∈ N.support, GA y ((φ c).symm w) ^ (N y) =
+        GA Q ((φ c).symm w) ^ (N Q) * ∏ y ∈ T.erase Q, GA y ((φ c).symm w) ^ (N y) := by
+      rw [Finset.mul_prod_erase T (fun y => GA y ((φ c).symm w) ^ (N y)) (Finset.mem_insert_self _ _)]
+      refine Finset.prod_subset (Finset.subset_insert _ _) fun y _ hy => ?_
+      rw [Finsupp.notMem_support_iff.1 hy, zpow_zero]
+    rw [norm_mul, norm_zpow, hn c w hw.1 hxN, hprod, div_zpow, zpow_neg (GA Q _), div_inv_eq_mul]
+    ring
+  have hlim := tendsto_nhds_unique h1 (h2.congr' heq.symm)
+  rw [hlim, xSigmaFibreWeight_eq_of_subset (GA) (Finset.subset_insert Q N.support) Q, hR]
+
+end GreenGlobal
+
+section MuAr
+
+open ArithCoh.Faltings.RiemannRochConstruction ArithCoh.RelativeCanonical
+
+variable {K : Type} [Field K] [NumberField K]
+  (C : LCIProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : SmoothOfRelativeDimension 1 (genericFibreMap C.toProjectiveFlatRelativeCurve))
+  (P : ComplexFibreFiniteFramePartition C.toProjectiveFlatRelativeCurve σ hSmooth
+    (SheafOfModules.unit C.X.ringCatSheaf))
+  (hGI : GeometricallyIrreducible (genericFibreMap C.toProjectiveFlatRelativeCurve))
+  (hg : 0 < complexFibreAnalyticGenus C.toProjectiveFlatRelativeCurve σ hSmooth)
+  (hConnected : PreconnectedSpace (ComplexRationalPoint C.toProjectiveFlatRelativeCurve σ))
+  [ConnectedSpace (ComplexRationalPoint C.toProjectiveFlatRelativeCurve σ)]
+  [Nonempty (ComplexRationalPoint C.toProjectiveFlatRelativeCurve σ)]
+
+local notation "C₀" => C.toProjectiveFlatRelativeCurve
+local notation "S₀" => complexFibrePartitionHolAtlas C.toProjectiveFlatRelativeCurve σ hSmooth P
+local notation "GAr" => complexFibreMultiplicativeGreen C.toProjectiveFlatRelativeCurve σ hSmooth P
+  (arakelovMuAr C σ hSmooth hGI hg) hConnected
+local notation "hGAr" => xSigmaGreen_pos' C.toProjectiveFlatRelativeCurve σ hSmooth P
+  (arakelovMuAr C σ hSmooth hGI hg) hConnected
+local notation "hRAr" => xSigmaGreen_resNorm_pos C.toProjectiveFlatRelativeCurve σ hSmooth P
+  (arakelovMuAr C σ hSmooth hGI hg) hConnected
+local notation "dAr" => xSigmaGreenInsertionData C.toProjectiveFlatRelativeCurve σ hSmooth P
+  (arakelovMuAr C σ hSmooth hGI hg) hConnected
+local notation "hRC" p₀ => xSigmaMarkingD_riemannClassical C σ hSmooth P hg hConnected p₀
+local notation "θN" p₀ => xSigmaThetaNormPic C.toProjectiveFlatRelativeCurve σ hSmooth P hConnected
+  (xSigmaMarkingD_riemannClassical C σ hSmooth P hg hConnected p₀)
+
+/-- **Abel's theorem** (the direction "principal ⇒ zero in the Jacobian"), for differences of two
+divisors `ΣP − Q`, `ΣP' − Q'` of degree `g − 1`: if `(ΣP − Q) − (ΣP' − Q')` is the divisor of a
+meromorphic function on `X_σ`, both have the same point in `Pic_{g−1} ≅ Jac` (`picToJac`).
+A named hypothesis: Abel's theorem is not available in the tree. -/
+def XSigmaAbelPrincipal (p₀ : ComplexRationalPoint C₀ σ) : Prop :=
+  ∀ (N : ComplexFibreAnalyticDivisor C₀ σ), XSigmaUnit C₀ σ hSmooth N →
+    ∀ (Pt Pt' : Fin (genus (S₀)) → ComplexRationalPoint C₀ σ) (Q Q' : ComplexRationalPoint C₀ σ),
+      (∑ j, Finsupp.single (Pt j) 1 - Finsupp.single Q 1) -
+          (∑ j, Finsupp.single (Pt' j) 1 - Finsupp.single Q' 1) = N →
+        haveI := hConnected; NondegChainMarking.picToJac (hRC p₀) Pt Q =
+          NondegChainMarking.picToJac (hRC p₀) Pt' Q'
+
+omit [Nonempty (ComplexRationalPoint C.toProjectiveFlatRelativeCurve σ)] in
+/-- **T1-ii, the defect of an actual `f` is a constant** (unconditional): for every meromorphic
+`f` on `X_σ` that is a Green isometry for `G_{μ_Ar}`, with `div f = N`, and every Theorem-1
+system `ν`, the ratio `ν(E − div f)/ν(E)` is the same for all `E` with `L(E) = Ω(E) = 0`
+(more generally the defect of `λ(D) ≅ λ(D − div f)` is the same for all `D`). -/
+theorem xSigma_T1ii_ratio_const {ν : ComplexFibreAnalyticDivisor C₀ σ → ℝ} (hν : (dAr).IsSystem ν)
+    {N : ComplexFibreAnalyticDivisor C₀ σ} (u : XSigmaUnit C₀ σ hSmooth N)
+    (hiso : u.IsGreenIsometry GAr) (E E' : ComplexFibreAnalyticDivisor C₀ σ)
+    (hL : finrank ℂ (complexFibreAnalyticLSubmodule C₀ σ hSmooth E) = 0)
+    (hΩ : finrank ℂ (complexFibreAnalyticOmegaSubmodule C₀ σ hSmooth E) = 0)
+    (hL' : finrank ℂ (complexFibreAnalyticLSubmodule C₀ σ hSmooth E') = 0)
+    (hΩ' : finrank ℂ (complexFibreAnalyticOmegaSubmodule C₀ σ hSmooth E') = 0) :
+    ν (E - N) / ν E = ν (E' - N) / ν E' :=
+  (u.shiftIso GAr hGAr hRAr hiso).nu_ratio_const hν E E' hL hΩ hL' hΩ'
+
+/-- **T1-ii on `X_σ`** (Faltings p.396, Theorem 1 (ii), for `O(D) ≅ O(D − div f)`): let `f` be a
+meromorphic function on `X_σ` with `div f = N`, a Green isometry for `G_{μ_Ar}`
+(`|f| = Π G(y, ·)^{N(y)}`, leading-term form), with `N = (ΣP − Q) − (ΣP' − Q')` for two divisors of
+degree `g − 1` in general position. Under Abel's theorem (`XSigmaAbelPrincipal`), multiplication by
+`f` (on `L`) and `f⁻¹` (on `Ω`) induces isometries `λ(RΓ(O(D))) ≅ λ(RΓ(O(D − div f)))` for
+**every** divisor `D` and every Theorem-1 system `ν`. -/
+theorem xSigma_T1ii (p₀ : ComplexRationalPoint C₀ σ)
+    (hAbel : XSigmaAbelPrincipal C σ hSmooth P hg hConnected p₀)
+    {ν : ComplexFibreAnalyticDivisor C₀ σ → ℝ} (hν : (dAr).IsSystem ν)
+    {N : ComplexFibreAnalyticDivisor C₀ σ} (u : XSigmaUnit C₀ σ hSmooth N)
+    (hiso : u.IsGreenIsometry GAr)
+    (Pt Pt' : Fin (genus (S₀)) → ComplexRationalPoint C₀ σ) (Q Q' : ComplexRationalPoint C₀ σ)
+    (hgen : FaltingsDeltaGeneral C₀ σ (genus (S₀)) (θN p₀)
+      (detNormXSigma C σ hSmooth P hGI hg hConnected) Pt Q)
+    (hgen' : FaltingsDeltaGeneral C₀ σ (genus (S₀)) (θN p₀)
+      (detNormXSigma C σ hSmooth P hGI hg hConnected) Pt' Q')
+    (hN : (∑ j, Finsupp.single (Pt j) 1 - Finsupp.single Q 1) -
+      (∑ j, Finsupp.single (Pt' j) 1 - Finsupp.single Q' 1) = N)
+    (D D' : ComplexFibreAnalyticDivisor C₀ σ) (h : D - D' = N) :
+    (u.shiftIso GAr hGAr hRAr hiso).IsIsometryAt ν D D' h :=
+  xSigma_T1i C σ hSmooth P hGI hg hConnected p₀ hν (u.shiftIso GAr hGAr hRAr hiso) Pt Pt' Q Q'
+    hgen hgen' hN (hAbel N u Pt Pt' Q Q' hN) D D' h
+
+/-- **T1-ii, the norms**: in the situation of `xSigma_T1ii`, `ν(E − div f) = ν(E)` for every `E`
+with `L(E) = Ω(E) = 0` (e.g. every `E` of degree `g − 1` with `h⁰(E) = 0`). -/
+theorem xSigma_T1ii_nu (p₀ : ComplexRationalPoint C₀ σ)
+    (hAbel : XSigmaAbelPrincipal C σ hSmooth P hg hConnected p₀)
+    {ν : ComplexFibreAnalyticDivisor C₀ σ → ℝ} (hν : (dAr).IsSystem ν)
+    {N : ComplexFibreAnalyticDivisor C₀ σ} (u : XSigmaUnit C₀ σ hSmooth N)
+    (hiso : u.IsGreenIsometry GAr)
+    (Pt Pt' : Fin (genus (S₀)) → ComplexRationalPoint C₀ σ) (Q Q' : ComplexRationalPoint C₀ σ)
+    (hgen : FaltingsDeltaGeneral C₀ σ (genus (S₀)) (θN p₀)
+      (detNormXSigma C σ hSmooth P hGI hg hConnected) Pt Q)
+    (hgen' : FaltingsDeltaGeneral C₀ σ (genus (S₀)) (θN p₀)
+      (detNormXSigma C σ hSmooth P hGI hg hConnected) Pt' Q')
+    (hN : (∑ j, Finsupp.single (Pt j) 1 - Finsupp.single Q 1) -
+      (∑ j, Finsupp.single (Pt' j) 1 - Finsupp.single Q' 1) = N)
+    (E : ComplexFibreAnalyticDivisor C₀ σ)
+    (hL : finrank ℂ (complexFibreAnalyticLSubmodule C₀ σ hSmooth E) = 0)
+    (hΩ : finrank ℂ (complexFibreAnalyticOmegaSubmodule C₀ σ hSmooth E) = 0) :
+    ν (E - N) = ν E :=
+  (u.shiftIso GAr hGAr hRAr hiso).nu_eq_of_isIsometryAt
+    (xSigma_T1ii C σ hSmooth P hGI hg hConnected p₀ hAbel hν u hiso Pt Pt' Q Q' hgen hgen' hN E
+      (E - N) (sub_sub_cancel E N)) hL hΩ
+
+end MuAr
+
+end ArithCoh.Faltings.Noether
+
+#print axioms ArithCoh.Theta.LambdaLine.XSigmaUnit.shiftIso
+#print axioms ArithCoh.Theta.LambdaLine.xSigmaFibreWeight_add
+#print axioms ArithCoh.Faltings.Noether.xSigmaUnit_isGreenIsometry_of_greenNorm
+#print axioms ArithCoh.Faltings.Noether.xSigma_T1ii_ratio_const
+#print axioms ArithCoh.Faltings.Noether.xSigma_T1ii
+#print axioms ArithCoh.Faltings.Noether.xSigma_T1ii_nu
