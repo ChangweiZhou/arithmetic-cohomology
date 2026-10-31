@@ -1,6 +1,7 @@
 import FaltingsHodgeIndexInput                 -- `FaltingsHodgeVerticalSplit`, `FaltingsHodgeAlmostAllIrreducible`
 import FaltingsHodgeFibreConnectedDischarge    -- `faltingsHodgeFibreConnected_of_geometricallyIrreducible`
 import FaltingsHodgeFibreDegree                -- sibling patch: `faltingsHodgeFD_pair_fibre`
+import FaltingsHodgeFibreDegreeHorizontal      -- `faltingsHodgeFibreDegreeActual_holds`
 import RequestProject.Deligne.FRR.HodgeVerticalSolve
 
 /-! # `FaltingsHodgeVerticalSplit` from `FaltingsHodgeFibreDegree` and `FaltingsHodgeAlmostAllIrreducible` (worker wF2)
@@ -27,7 +28,7 @@ UNCOMPILED (FRR closure ~2100 modules); core compiled (`RECEIPT_2026-10-31_HVS_v
 -/
 noncomputable section
 set_option autoImplicit false
-open AlgebraicGeometry NumberField IsDedekindDomain
+open AlgebraicGeometry NumberField IsDedekindDomain ArithCoh.Archimedean
 open ArithCoh.Curves ArithCoh.Faltings ArithCoh.Faltings.Calculus ArithCoh.Faltings.Noether
 open ArithCoh.Faltings.RiemannRochConstruction ArithCoh.Faltings.Hodge
 open scoped Classical BigOperators
@@ -99,26 +100,35 @@ theorem faltingsHodgeVS_solve_place
     have h1 : Ideal.absNorm v.asIdeal ≠ 1 := by
       rw [Ne, Ideal.absNorm_eq_one_iff]; exact v.isPrime.ne_top
     exact (Real.log_pos (by exact_mod_cast (by omega : 1 < Ideal.absNorm v.asIdeal))).ne'
-  refine ArithCoh.Deligne.FRR.frrHVS_solve_real
-    (fun i j => (faltingsModuliPairing N X).pair (fp i.1) (fp j.1))
-    (fun i => (faltingsModuliPairing N X).pair (fp i.1) D) (fun i => (F v).multiplicity i.1)
-    (Real.log (Ideal.absNorm v.asIdeal : ℝ)) hL
-    (fun i j => actualRRNativePrimeRestrictionDegree X.C₀ i.1 ((F v).vertical i) X.regular X.dim j.1)
-    (fun i => D.1.sum fun q n =>
-      n * actualRRNativePrimeRestrictionDegree X.C₀ i.1 ((F v).vertical i) X.regular X.dim q)
-    (fun i j => by
-      dsimp only
-      rw [show (faltingsModuliPairing N X).pair (fp i.1) (fp j.1) = _ from
-        faltingsHodge_pair_vertical_eq_degree SA i.1 j.1 ((F v).vertical i), hv i])
-    (fun i => by dsimp only; rw [faltingsHodgeVS_pair_vertical N X i.1 ((F v).vertical i) D, hv i])
+  let L := Real.log (Ideal.absNorm v.asIdeal : ℝ)
+  let M : (F v).components → (F v).components → ℝ :=
+    fun i j => (faltingsModuliPairing N X).pair (fp i.1) (fp j.1)
+  let B : (F v).components → ℝ := fun i => (faltingsModuliPairing N X).pair (fp i.1) D
+  let a : (F v).components → ℕ := fun i => (F v).multiplicity i.1
+  let Mi : (F v).components → (F v).components → ℤ := fun i j =>
+    actualRRNativePrimeRestrictionDegree X.C₀ i.1 ((F v).vertical i) X.regular X.dim j.1
+  let bi : (F v).components → ℤ := fun i => D.1.sum fun q n =>
+    n * actualRRNativePrimeRestrictionDegree X.C₀ i.1 ((F v).vertical i) X.regular X.dim q
+  have hM : ∀ i j, M i j = Mi i j * L := fun i j => by
+    have h := faltingsHodge_pair_vertical_eq_degree SA i.1 j.1 ((F v).vertical i)
+    rw [hv i] at h
+    exact h
+  have hB : ∀ i, B i = bi i * L := fun i => by
+    have h := faltingsHodgeVS_pair_vertical N X i.1 ((F v).vertical i) D
+    rw [hv i] at h
+    exact h
+  have hrow : ∀ i, ∑ j, M i j * a j = 0 := fun i =>
+    faltingsHodge_fibreMatrix_row_zero SA (F v) i
+  have hker : ∀ u : (F v).components → ℝ, (∑ i, ∑ j, u i * M i j * u j) = 0 →
+      ∃ c : ℝ, ∀ i, u i = c * a i := fun u hu =>
+    (faltingsHodge_fibre_square_zero_iff SA (F v) hconn u).mp hu
+  have horth : ∑ i, (a i : ℝ) * B i = 0 := by
+    have h := hfd v D
+    rw [hD, mul_zero, faltingsHodgeFD_pair_fibre N X, ← Finset.sum_coe_sort (F v).components] at h
+    exact h
+  exact ArithCoh.Deligne.FRR.frrHVS_solve_real M B a L hL Mi bi hM hB
     (fun i j => (faltingsModuliPairing N X).symm _ _)
-    (fun i => (F v).multiplicity_pos i.1 i.2)
-    (fun i => faltingsHodge_fibreMatrix_row_zero SA (F v) i)
-    (fun u hu => (faltingsHodge_fibre_square_zero_iff SA (F v) hconn u).mp hu)
-    ?_
-  have h := hfd v D
-  rw [hD, mul_zero, faltingsHodgeFD_pair_fibre N X, ← Finset.sum_coe_sort (F v).components] at h
-  exact h
+    (fun i => (F v).multiplicity_pos i.1 i.2) hrow hker horth
 
 /-- **The vertical split** (p.408), from the fibre degree and almost-all irreducibility. -/
 theorem faltingsHodgeVerticalSplit_of_fibreDegree
@@ -164,7 +174,7 @@ theorem faltingsHodgeVerticalSplit_of_fibreDegree
     have : ∑ j : (F v0.1).components, (zz ⟨v0, j⟩ : ℝ) * I.pair (fp p) (fp j.1) =
         ((M / m v0 : ℕ) : ℝ) * ∑ j : (F v0.1).components, I.pair (fp p) (fp j.1) * z v0 j := by
       rw [Finset.mul_sum]
-      exact Finset.sum_congr rfl fun j _ => by simp only [zz]; push_cast; ring
+      exact Finset.sum_congr rfl fun j _ => by simp only [zz, Int.cast_mul, Int.cast_natCast]; ring
     rw [this]
     change (M : ℝ) * I.pair (fp p) D - ((M / m v0 : ℕ) : ℝ) *
       ∑ j : (F v0.1).components, I.pair (fp (⟨p, hpc⟩ : (F v0.1).components).1) (fp j.1) * z v0 j = 0
@@ -176,10 +186,17 @@ theorem faltingsHodgeVerticalSplit_of_fibreDegree
     have hone : (F vp).components = {p} := by
       ext c
       rw [Finset.mem_singleton]
-      exact ⟨fun hc => hS vp hvS c p ((F vp).mem_components c).mp hc rfl, fun h => h ▸ hpc⟩
+      exact ⟨fun hc => hS vp hvS c p (((F vp).mem_components c).mp hc) rfl, fun h => h ▸ hpc⟩
     have h := hfd vp D
     rw [hD, mul_zero, faltingsHodgeFD_pair_fibre N X, hone, Finset.sum_singleton] at h
     have ha : (0 : ℝ) < (F vp).multiplicity p := by exact_mod_cast (F vp).multiplicity_pos p hpc
     rw [(mul_eq_zero.mp h).resolve_left ha.ne', mul_zero]
+
+/-- **The vertical split for the actual fibres**, from almost-all irreducibility alone (the fibre
+degree is proved: `faltingsHodgeFibreDegreeActual_holds`). -/
+theorem faltingsHodgeVerticalSplit_actual (hirr : FaltingsHodgeAlmostAllIrreducible X) :
+    FaltingsHodgeVerticalSplit N X (faltingsHodgeActualFibre X) :=
+  faltingsHodgeVerticalSplit_of_fibreDegree N X (faltingsHodgeActualFibre X)
+    (faltingsHodgeFibreDegreeActual_holds N X) hirr
 
 end ArithCoh.Faltings.HodgeIndex
