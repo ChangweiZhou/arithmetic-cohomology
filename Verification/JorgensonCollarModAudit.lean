@@ -1,0 +1,31 @@
+import RequestProject.Jorgenson.Gluing.CollarDtNDensityMod
+
+#print axioms ArithCoh.Jorgenson.Gluing.CollarDtN.exists_radial_cutoff
+#print axioms ArithCoh.Jorgenson.Gluing.CollarDtN.coeff_sub'
+#print axioms ArithCoh.Jorgenson.Gluing.CollarDtN.dbarCoeff_add'
+#print axioms ArithCoh.Jorgenson.Gluing.CollarDtN.dbarCoeff_sub'
+#print axioms ArithCoh.Jorgenson.Gluing.CollarDtN.cutSec
+#print axioms ArithCoh.Jorgenson.Gluing.CollarDtN.coeff_cutSec_self
+#print axioms ArithCoh.Jorgenson.Gluing.CollarDtN.dbarCoeff_cutSec_self
+#print axioms ArithCoh.Jorgenson.Gluing.CollarDtN.cutSec_supp
+#print axioms ArithCoh.Jorgenson.Gluing.CollarDtN.traceSmooth_eq_of_coeff
+#print axioms ArithCoh.Jorgenson.Gluing.CollarDtN.isCompact_closedAnnRegion
+#print axioms ArithCoh.Jorgenson.Gluing.CollarDtN.annRegion_eq_union3
+#print axioms ArithCoh.Jorgenson.Gluing.CollarDtN.integral_annRegion_split
+#print axioms ArithCoh.Jorgenson.Gluing.CollarDtN.annRestr_graph_eq_zero_of
+#print axioms ArithCoh.Jorgenson.Gluing.CollarDtN.norm_sq_nsForm_γ_graph
+#print axioms ArithCoh.Jorgenson.Gluing.CollarDtN.nsForm_γ_graph_eq_of
+#print axioms ArithCoh.Jorgenson.Gluing.CollarDtN.norm_sq_nsOutRestr_collars
+#print axioms ArithCoh.Jorgenson.Gluing.CollarDtN.nsOut_hMod
+#print axioms ArithCoh.Jorgenson.Gluing.CollarDtN.nsTwoCircle_R_eq_add_annulus''
+#print axioms ArithCoh.Jorgenson.Gluing.CollarDtN.nsForm_γ_graph_fst
+#print axioms ArithCoh.Jorgenson.Gluing.CollarDtN.nsForm_γ_graph_snd
+#print axioms ArithCoh.Jorgenson.Gluing.CollarDtN.chartCutoff
+#print axioms ArithCoh.Jorgenson.Gluing.CollarDtN.coe_chartCutoff
+#print axioms ArithCoh.Jorgenson.Gluing.CollarDtN.real_bound_of_split
+#print axioms ArithCoh.Jorgenson.Gluing.CollarDtN.exists_γVa_lift
+#print axioms ArithCoh.Jorgenson.Gluing.CollarDtN.collar_approx
+#print axioms ArithCoh.Jorgenson.Gluing.CollarDtN.annRestr_graph_sub_sub_of
+#print axioms ArithCoh.Jorgenson.Gluing.CollarDtN.norm_γVa_collar₁_le
+#print axioms ArithCoh.Jorgenson.Gluing.CollarDtN.norm_γVa_collar₂_le
+#print axioms ArithCoh.Jorgenson.Gluing.CollarDtN.norm_nsOutRestr_le_of
