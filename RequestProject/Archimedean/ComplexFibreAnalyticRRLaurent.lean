@@ -150,7 +150,7 @@ theorem complexFibreRR_taylor {U : Set ℂ} {z₀ : ℂ} (hz₀ : z₀ ∈ U) :
     ring
 
 /-- **Existence of principal parts.** -/
-theorem complexFibreR_exists_principalPart {Ω : Set ℂ} (hΩ : IsOpen Ω) {z₀ : ℂ} (hz₀ : z₀ ∈ Ω)
+theorem complexFibreRR_exists_principalPart {Ω : Set ℂ} (hΩ : IsOpen Ω) {z₀ : ℂ} (hz₀ : z₀ ∈ Ω)
     {F : ℂ → ℂ} (hF : ∀ w ∈ Ω, w ≠ z₀ → AnalyticAt ℂ F w) (hFm : MeromorphicAt F z₀) (m : ℕ)
     (ho : ((-(m : ℤ) : ℤ) : WithTop ℤ) ≤ meromorphicOrderAt F z₀) :
     ∃ c : Fin m → ℂ, ∃ G : ℂ → ℂ, AnalyticOnNhd ℂ G Ω ∧
