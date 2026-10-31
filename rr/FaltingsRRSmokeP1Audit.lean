@@ -22,3 +22,4 @@ import FaltingsRRSmokeP1
 -- the applications of `faltingsRiemannRoch`
 #print axioms ArithCoh.Faltings.RR.P1.faltingsRiemannRoch_P1_of_infinityIdeal
 #print axioms ArithCoh.Faltings.RR.P1.faltingsRiemannRoch_P1_of_eOmega
+#print axioms ArithCoh.Faltings.RR.P1.faltingsRiemannRoch_P1

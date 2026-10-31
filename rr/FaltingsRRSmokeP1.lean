@@ -1,5 +1,6 @@
 import FaltingsRRFinalTheorem
 import RequestProject.SerreLambda.P1SerreGeometricSetup
+import FaltingsCanonicalCartierRiemannRoch
 
 /-! # Smoke test (roadmap M1): `faltingsRiemannRoch` on ℙ¹ over 𝓞 K
 
@@ -25,6 +26,9 @@ Left open, as the single explicit hypothesis of `faltingsRiemannRoch_P1_of_infin
 * `InfinityIdealObstruction K := O(-[∞]) ≅ O(-1)` (ideal sheaf of the closure of `∞` vs. the
   glued twist). `eOmega` is built from it, `p1TwistTensorIso` and `p1SerreOmegaAdjIso`.
 `faltingsRiemannRoch_P1_of_eOmega` takes `eOmega` itself as its only hypothesis.
+
+**Unconditional form:** `faltingsRiemannRoch_P1` applies `frrCanonical_riemannRoch` (M2, which
+supplies `omega_rel`/`eOmega`), so it has no hypothesis; the conditional theorems are kept.
 -/
 
 noncomputable section
@@ -922,6 +926,29 @@ theorem faltingsRiemannRoch_P1_of_eOmega
   faltingsRiemannRoch (p1SerreLCICurve K) (curve_regular K) (curve_dim K) (curve_genericSmooth K)
     (partition K) (areaDensity K) (nu0 K) (nu0_hom K) (nu0_pos K) (omegaRel K)
     eOm (sigma K) (curve_geometricallyIrreducible K) D
+
+/-- **Unconditional ℙ¹ instance of Faltings–Riemann–Roch.** `frrCanonical_riemannRoch`
+(roadmap M2: `omega_rel`/`eOmega` from "every line bundle is `O(D)`") applied to
+`p1SerreLCICurve K` with every remaining hypothesis instantiated above. No hypothesis remains;
+`InfinityIdealObstruction` is not needed. -/
+theorem faltingsRiemannRoch_P1 (D : RR.Divisor C₀) :
+    actualRRGreenHaarChi C₀ (curve_regular K) (curve_dim K) (curve_genericSmooth K)
+        (partition K) (areaDensity K) (curve_connected K)
+        (nu0 K) (nu0_hom K) (nu0_pos K) D =
+      ((actualRRIntersection C₀ (curve_regular K) (curve_dim K) (curve_genericSmooth K)
+          (partition K) (areaDensity K) (curve_connected K)).pair D D -
+        actualRRLineBundleCanonicalPairing (p1SerreLCICurve K) (curve_regular K) (curve_dim K)
+          (curve_genericSmooth K) (partition K) (areaDensity K) (curve_connected K)
+          (ArithCoh.Faltings.CanonicalCartier.frrCanonicalOmegaRel (p1SerreLCICurve K)
+            (curve_regular K) (curve_dim K))
+          (ArithCoh.Faltings.CanonicalCartier.frrCanonicalEOmega (p1SerreLCICurve K)
+            (curve_regular K) (curve_dim K)) D) / 2 +
+      actualRRGreenHaarChi C₀ (curve_regular K) (curve_dim K) (curve_genericSmooth K)
+        (partition K) (areaDensity K) (curve_connected K)
+        (nu0 K) (nu0_hom K) (nu0_pos K) 0 :=
+  ArithCoh.Faltings.CanonicalCartier.frrCanonical_riemannRoch (p1SerreLCICurve K)
+    (curve_regular K) (curve_dim K) (curve_genericSmooth K) (partition K) (areaDensity K)
+    (nu0 K) (nu0_hom K) (nu0_pos K) (curve_geometricallyIrreducible K) D
 
 end Final
 
