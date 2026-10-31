@@ -267,3 +267,157 @@ theorem omegaJump_iff (i : V' ≃ₗ[ℂ] V) {j : W' →ₗ[ℂ] W} {r : W →�
 end Jumps
 
 end ArithCoh.Theta.LambdaLine
+
+namespace ArithCoh.Theta.LambdaLine
+
+section Two
+
+variable {V V'' : Type*} [AddCommGroup V] [Module ℂ V] [FiniteDimensional ℂ V]
+  [AddCommGroup V''] [Module ℂ V''] [FiniteDimensional ℂ V'']
+
+/-- `volAbs` through any basis indexed by `Fin m`. -/
+theorem volAbs_basis' {m : ℕ} (hm : m = finrank ℂ V) (B : Basis (Fin m) ℂ V) (u : Fin m → V) :
+    volAbs u = volAbs (⇑B) * ‖B.det u‖ := by
+  subst hm
+  exact volAbs_eq_basis B u
+
+theorem volAbs_eq_alt {m : ℕ} (hm : m = finrank ℂ V) :
+    ∃ c : ℝ, ∃ A : V [⋀^Fin m]→ₗ[ℂ] ℂ, ∀ u : Fin m → V, volAbs u = c * ‖A u‖ := by
+  let B : Basis (Fin m) ℂ V := (finBasis ℂ V).reindex (finCongr hm.symm)
+  exact ⟨_, B.det, volAbs_basis' hm B⟩
+
+/-- Adding a multiple of the first vector to the second does not change `volAbs`. -/
+theorem volAbs_shear {k : ℕ} (x y : V) (c : ℂ) (w : Fin k → V) :
+    volAbs (Fin.cons x (Fin.cons (y + c • x) w) : Fin (k + 2) → V) =
+      volAbs (Fin.cons x (Fin.cons y w) : Fin (k + 2) → V) := by
+  by_cases hm : k + 2 = finrank ℂ V
+  · obtain ⟨c', A, hA⟩ := volAbs_eq_alt hm
+    rw [hA, hA]
+    congr 2
+    have hu : ∀ z : V, (Fin.cons x (Fin.cons z w) : Fin (k + 2) → V) =
+        Function.update (Fin.cons x (Fin.cons y w)) 1 z := by
+      intro z
+      rw [show (1 : Fin (k + 2)) = Fin.succ 0 from rfl, ← Fin.cons_update, Fin.update_cons_zero]
+    have h01 : (0 : Fin (k + 2)) ≠ 1 := fun h => by simp [Fin.ext_iff] at h
+    rw [hu (y + c • x), A.map_update_add, A.map_update_smul, ← hu y, ← hu x,
+      A.map_eq_zero_of_eq (Fin.cons x (Fin.cons x w)) (i := 0) (j := 1) rfl h01, smul_zero,
+      add_zero]
+  · rw [volAbs_of_ne _ hm, volAbs_of_ne _ hm]
+
+/-- Swapping the first two vectors does not change `volAbs`. -/
+theorem volAbs_swap {k : ℕ} (x y : V) (w : Fin k → V) :
+    volAbs (Fin.cons y (Fin.cons x w) : Fin (k + 2) → V) =
+      volAbs (Fin.cons x (Fin.cons y w) : Fin (k + 2) → V) := by
+  by_cases hm : k + 2 = finrank ℂ V
+  · obtain ⟨c', A, hA⟩ := volAbs_eq_alt hm
+    rw [hA, hA]
+    have hsw : (Fin.cons y (Fin.cons x w) : Fin (k + 2) → V) =
+        (Fin.cons x (Fin.cons y w) : Fin (k + 2) → V) ∘ Equiv.swap 0 1 := by
+      funext j
+      refine Fin.cases ?_ (fun j => Fin.cases ?_ (fun j => ?_) j) j
+      · simp
+      · simp [show (Fin.succ 0 : Fin (k + 2)) = 1 from rfl]
+      · have h0 : (j.succ.succ : Fin (k + 2)) ≠ 0 := Fin.succ_ne_zero _
+        have h1 : (j.succ.succ : Fin (k + 2)) ≠ 1 := by
+          intro h; exact Fin.succ_ne_zero j (Fin.succ_injective _ h)
+        simp [Equiv.swap_apply_of_ne_of_ne h0 h1]
+    have h01 : (0 : Fin (k + 2)) ≠ 1 := fun h => by simp [Fin.ext_iff] at h
+    rw [hsw, A.map_swap _ h01, norm_neg]
+  · rw [volAbs_of_ne _ hm, volAbs_of_ne _ hm]
+
+theorem volAbs_of_not_linearIndependent {m : ℕ} {u : Fin m → V}
+    (hu : ¬LinearIndependent ℂ u) : volAbs u = 0 := by
+  by_cases hm : m = finrank ℂ V
+  · obtain ⟨c', A, hA⟩ := volAbs_eq_alt hm
+    rw [hA, A.map_linearDependent u hu, norm_zero, mul_zero]
+  · exact volAbs_of_ne u hm
+
+/-- **The determinant isomorphism for a codimension-two subspace** `V'' = ker ℓ₁ ∩ ker ℓ₂`:
+`|det (x, y, v)| = K · |det v| · |ℓ₁x ℓ₂y − ℓ₁y ℓ₂x|`. -/
+theorem volAbs_cons₂ {i : V'' →ₗ[ℂ] V} {ℓ₁ ℓ₂ : V →ₗ[ℂ] ℂ} (hi : Function.Injective i)
+    (hker : LinearMap.range i = LinearMap.ker ℓ₁ ⊓ LinearMap.ker ℓ₂) {e₁ e₂ : V}
+    (h11 : ℓ₁ e₁ = 1) (h12 : ℓ₁ e₂ = 0) (h22 : ℓ₂ e₂ = 1) :
+    ∃ K : ℝ, 0 < K ∧ ∀ (n : ℕ) (v : Fin n → V'') (x y : V),
+      volAbs (Fin.cons x (Fin.cons y (i ∘ v)) : Fin (n + 2) → V) =
+        K * volAbs v * ‖ℓ₁ x * ℓ₂ y - ℓ₁ y * ℓ₂ x‖ := by
+  classical
+  set V₁ := LinearMap.ker ℓ₁
+  have hℓ₁ : ℓ₁ ≠ 0 := fun h => by rw [h] at h11; simp at h11
+  have hmem : ∀ v, i v ∈ V₁ := fun v => by
+    have : i v ∈ LinearMap.range i := ⟨v, rfl⟩
+    rw [hker] at this
+    exact this.1
+  set i' : V'' →ₗ[ℂ] V₁ := LinearMap.codRestrict V₁ i hmem
+  set ℓ₂' : V₁ →ₗ[ℂ] ℂ := ℓ₂.comp V₁.subtype
+  have hi' : Function.Injective i' := fun a b h => hi (congrArg Subtype.val h)
+  have hker' : LinearMap.range i' = LinearMap.ker ℓ₂' := by
+    ext y
+    constructor
+    · rintro ⟨v, rfl⟩
+      have : i v ∈ LinearMap.range i := ⟨v, rfl⟩
+      rw [hker] at this
+      exact this.2
+    · intro hy
+      have : (y : V) ∈ LinearMap.ker ℓ₁ ⊓ LinearMap.ker ℓ₂ := ⟨y.2, hy⟩
+      rw [← hker] at this
+      obtain ⟨v, hv⟩ := this
+      exact ⟨v, Subtype.ext hv⟩
+  have hℓ₂' : ℓ₂' ≠ 0 := fun h => by
+    have := congrArg (fun F => F ⟨e₂, h12⟩) h
+    simp [ℓ₂', h22] at this
+  have hsub : LinearMap.range V₁.subtype = LinearMap.ker ℓ₁ := Submodule.range_subtype _
+  obtain ⟨K₁, hK₁, h₁⟩ := volAbs_cons (Submodule.injective_subtype V₁) hsub hℓ₁
+  obtain ⟨K₂, hK₂, h₂⟩ := volAbs_cons hi' hker' hℓ₂'
+  have hd1 := finrank_eq_succ_of_ker (Submodule.injective_subtype V₁) hsub hℓ₁
+  have hd2 := finrank_eq_succ_of_ker hi' hker' hℓ₂'
+  have main : ∀ (n : ℕ) (v : Fin n → V'') (x y : V), ℓ₁ x ≠ 0 →
+      volAbs (Fin.cons x (Fin.cons y (i ∘ v)) : Fin (n + 2) → V) =
+        K₁ * K₂ * volAbs v * ‖ℓ₁ x * ℓ₂ y - ℓ₁ y * ℓ₂ x‖ := by
+    intro n v x y hx
+    set t := ℓ₁ y / ℓ₁ x
+    have hy0 : y - t • x ∈ V₁ := by
+      change ℓ₁ (y - t • x) = 0
+      rw [map_sub, map_smul, smul_eq_mul, div_mul_cancel₀ _ hx, sub_self]
+    have hsplit : (Fin.cons x (Fin.cons y (i ∘ v)) : Fin (n + 2) → V) =
+        Fin.cons x (Fin.cons ((y - t • x) + t • x) (i ∘ v)) := by rw [sub_add_cancel]
+    rw [hsplit, volAbs_shear]
+    have hfam : (Fin.cons (y - t • x) (i ∘ v) : Fin (n + 1) → V) =
+        V₁.subtype ∘ (Fin.cons ⟨y - t • x, hy0⟩ (i' ∘ v) : Fin (n + 1) → V₁) := by
+      rw [Fin.comp_cons]; rfl
+    rw [hfam, h₁, h₂]
+    have hℓ2 : ℓ₂' ⟨y - t • x, hy0⟩ = ℓ₂ y - t * ℓ₂ x := by
+      simp [ℓ₂', map_sub, map_smul]
+    rw [hℓ2]
+    have : ‖ℓ₂ y - t * ℓ₂ x‖ * ‖ℓ₁ x‖ = ‖ℓ₁ x * ℓ₂ y - ℓ₁ y * ℓ₂ x‖ := by
+      rw [← norm_mul]
+      congr 1
+      simp only [t]
+      field_simp
+      ring
+    rw [← this]
+    ring
+  refine ⟨K₁ * K₂, mul_pos hK₁ hK₂, fun n v x y => ?_⟩
+  by_cases hx : ℓ₁ x = 0
+  · by_cases hy : ℓ₁ y = 0
+    · rw [hx, hy, zero_mul, zero_mul, sub_zero, norm_zero, mul_zero]
+      by_cases hn : n = finrank ℂ V''
+      · apply volAbs_of_not_linearIndependent
+        intro hli
+        have hfam : (Fin.cons x (Fin.cons y (i ∘ v)) : Fin (n + 2) → V) =
+            V₁.subtype ∘ (Fin.cons ⟨x, hx⟩ (Fin.cons ⟨y, hy⟩ (i' ∘ v)) : Fin (n + 2) → V₁) := by
+          rw [Fin.comp_cons, Fin.comp_cons]; rfl
+        rw [hfam] at hli
+        have hc := (LinearIndependent.of_comp _ hli).fintype_card_le_finrank
+        rw [Fintype.card_fin] at hc
+        omega
+      · exact volAbs_of_ne _ (by omega)
+    · rw [← volAbs_swap, main n v y x hy]
+      congr 1
+      rw [← norm_neg]
+      congr 1
+      ring
+  · exact main n v x y hx
+
+end Two
+
+end ArithCoh.Theta.LambdaLine

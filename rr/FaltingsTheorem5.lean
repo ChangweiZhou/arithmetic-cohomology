@@ -277,9 +277,12 @@ theorem faltingsTheorem5a (hg : 2 ≤ g) (hmin : FaltingsModuliMinimal N X)
     rw [hsq]; exact hq
   have hIn1 := hIn (q : ℝ) hpos
   have In := Classical.choice hIn1
-  obtain ⟨n₀, hn₀⟩ := faltingsRRCorollary X.C X.regular X.dim X.smooth (N.P K X) (N.A K X)
+  have hCor := faltingsRRCorollary X.C X.regular X.dim X.smooth (N.P K X) (N.A K X)
     (N.ν0 K X) (N.ν0_hom K X) (N.ν0_pos K X) (frrCanonicalOmegaRel X.C X.regular X.dim)
-    (frrCanonicalEOmega X.C X.regular X.dim) X.geomIrred _ hμ1 hpos In
+    (frrCanonicalEOmega X.C X.regular X.dim) X.geomIrred
+    (N.omegaHat K X + infiniteFibre (RR.Prime X.C₀) (InfinitePlace K) w₀ (q : ℝ)) hμ1 hpos In
+  unfold FaltingsRRCorollaryConclusion at hCor
+  obtain ⟨n₀, hn₀⟩ := hCor
   obtain ⟨f, hf⟩ := hn₀ (n₀ + 1) (by omega)
   have h5b := faltingsTheorem5b N X hg hmin hgen slot hBC hX' _ hf
   have hprinc : (faltingsModuliPairing N X).pair (N.omegaHat K X)
