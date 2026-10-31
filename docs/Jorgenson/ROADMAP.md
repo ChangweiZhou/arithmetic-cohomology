@@ -149,6 +149,26 @@ These were agreed with both other sessions after the external audit.
   - **Consequence for C5:** our closest source of Ω is Codex's D1b sewing on plumbing fibres. The
     agreed direction is to state abstract results on `FiniteHolAtlas` and have the Faltings session
     instantiate them on X_σ via `FiniteHolAtlas.ofComplexFibre`, rather than porting its files.
+- **C5 statement names: theta T0, built on `claude/gifted-allen-66nogn` (2026-10-31).**
+  - Namespace `ArithCoh.Theta`, in `RequestProject/Theta/Core/{Sections,Marking,Statements}.lean`.
+  - The six interface files are vendored byte-identically from `8d3760cf7`.
+  - Sections:
+    - `LineCocycle.h0` and `LineAtlas.h0`: junk-free ker ∂̄.
+    - `holForms` and `genus`.
+    - `holForms_eq_inf`, which equals our `differentialSpace` ⊓ junk-free.
+  - Marking:
+    - `EmbeddedLoop`: immersed, C¹ and injective.
+    - `SymplecticMarking S κ`.
+    - `periodMatrix`.
+  - Statements:
+    - `RiemannBilinear`, `GenusEqMarkingCard`.
+    - `SpinData`, `IsSpinCharacteristic` and `SpinThetaVanishing` (h⁰ = 0 ↔ θ[ε](0, Ω) ≠ 0).
+  - These are statements only; the proofs start at T2. T1 (θ itself) is proved.
+  - Our side, at the next integration:
+    - vendor these files;
+    - instantiate `GenusLawCurves.genus` with `ArithCoh.Theta.genus`;
+    - restate C5 with these exact Props;
+    - smooth Codex's B_{g+1} crossing cycle into an `EmbeddedLoop`.
 - `codex/faltings-branch` is frozen. The Faltings/FRR session is the single Faltings owner.
 
 **Read `ROADMAP_REVIEW.md` first.** An independent critic review (2026-10-30) confirmed 21 of 23 factual
