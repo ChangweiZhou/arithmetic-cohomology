@@ -1,17 +1,25 @@
-# Roadmap: Faltings 1984, §2–§6, up to and including Noether's formula
+# Roadmap: Faltings 1984, §2–§8 (the whole paper after the introduction)
 
 Revision 3, 2026-10-31. Branch `claude/gifted-allen-66nogn`, HEAD `971789ac7`. Rewritten from scratch. This is a
 read-only survey: nothing was compiled and git was not touched.
 
-**Scope (user decision).** Every statement of §2–§6 of Faltings, *Calculus on arithmetic surfaces*, Ann. Math. 119
-(1984):
+Revision 4, 2026-10-31 (extension of rev 3). §7 and §8 are now in scope. It adds register rows E01–E09 and Z01–Z21,
+lanes E and Z, interfaces d8–d9, milestones M20a–M20d, M21a–M21f and M22, and decisions 8–12. Rows, milestones and
+decisions of rev 3 are unchanged except for cross-references. Rev 4 statuses were checked on the branch with `ls`
+and `grep` (`.olean` presence and age; `sorry`/`axiom` scan). The PDF was re-read for pp. 416–424.
+
+**Scope (user decision; widened in rev 4).** Every statement of §2–§8 of Faltings, *Calculus on arithmetic surfaces*,
+Ann. Math. 119 (1984):
 - §2, the review of Arakelov's work;
 - §3, Theorems 1 and 2 and the definition of δ(X);
 - §4, Theorem 3 and its corollary;
 - §5, Theorems 4(a–d) and 5(a–b);
-- §6, Theorem 6 and N01–N14.
+- §6, Theorem 6 and N01–N14;
+- §7, the genus-one Lemma (a–c), its proof identities, and Theorem 7(a–b) (E01–E09);
+- §8, the divisor zeta function ζ(L,d,s), Theorem 8 and its Corollary, and Theorem 9(a–b) with the closing remark
+  (Z01–Z21).
 
-§7 and §8 are out of scope and are only listed (§6 below). **No in-scope row is optional.**
+**No in-scope row is optional.** §1, the introduction, has no register rows.
 
 **Sources.** Statements are copied or condensed from the repo. None is re-derived.
 - docs/FALTINGS_1984_POST_RR_ALL_ASSERTIONS_2026-10-11.md gives the IDs R00–R10, H01–H12, C01–C07, N01–N14,
@@ -23,6 +31,11 @@ read-only survey: nothing was compiled and git was not touched.
 - I checked these against the PDF in this revision; they are marked [p✓]: Theorem 1 (p.395) and its proof
   (pp.396–397), Theorem 2 (pp.398–400), θ, the metric on O(Θ) and the normalization (pp.400–401), δ(X) (p.402), and
   Theorem 6 (pp.411–412).
+- Rev 4 checked all of pp. 416–424 against the PDF, so every E and Z row is [p✓]. The §7/§8 endpoints come from
+  …_FULL_PAPER_ROADMAP_… S7-A–S7-C and S8-A–S8-D. Two corrections came out of that check:
+  - p.423 prints g′ − 1 ≥ m(g − 1). S8-D's "g′−1 > m(g−1)" is a misquote.
+  - p.417 prints φ_{n,m} = exp(2πim(x − ya/b) + 2πiny). Periodicity under z ↦ z + τ and the p.418 expansion both
+    need 2πiny/b. E06 uses y/b and marks the discrepancy AUDIT.
 
 **Status words.** Each status was checked on the branch, not guessed. "Checked" means the `.olean` exists, grep
 finds no `sorry` and no `axiom` in code, and the file was read.
@@ -74,6 +87,33 @@ finds no `sorry` and no `axiom` in code, and the file was read.
    Deligne session.
 7. **Only the user can turn a row into a hypothesis.** If a budget is exceeded (§5, rule (f)5), we write an obstacle
    note and escalate to the user. We do not drop the row.
+8. **§7 and §8 are in scope (user decision, 2026-10-31; rev 4).** Their rows E01–E09 and Z01–Z21 have the same
+   standing as §2–§6 rows. None is optional.
+9. **The §8 zeta is the arithmetic divisor Dirichlet series.** It is ζ(L,d,s) = Σ exp(−s⟨L,D⟩) over effective
+   divisors (p.420). It is NOT the spectral zeta of the heat operator: Arch/ComplexFibre*Zeta*.lean,
+   Arch/HeatConstructedZeta*.lean. No Z row may depend on the spectral files, and no Z name may reuse their names.
+   Mathlib's `LSeries` and Dedekind-zeta results are reused only as Dirichlet-series analysis.
+10. **Z01 is FLAG and is escalated to the user.** On p.420 the parenthetical "(This implies g > 1, and we may then
+    choose ω_X for L.)" does not follow from the displayed hypotheses. The assertions register gives a genus-0
+    counterexample: P¹ over ℤ with a shifted O(1). The proof of Theorem 8 does not need L = ω_X, but it divides by
+    2gd (p.421). Proposal for the user:
+    - d8 carries `1 ≤ g` as a separately named hypothesis;
+    - the parenthetical is recorded as a remark, with the counterexample in Lean.
+
+    Until the user decides, no Z row may use the implication r > 0 ⇒ g > 1.
+11. **Genus-one objects are explicit functions first and are identified afterwards.** On C/⟨1,τ⟩ the E lane defines
+    explicit functions, for example g_τ := log‖θ‖(τ, z + (1+τ)/2) − log‖η‖(τ). It proves their Green, residue and δ
+    properties on the torus. The equality theorems with G03's `complexFibreMultiplicativeGreen`, G05's
+    `residueMetric` and d5's `faltingsDelta`, at an elliptic X_w, belong to the same rows and close them (rule
+    (f)3: a second construction needs its equality theorem). Until they exist, E03–E05 are not closed.
+12. **Theorem 7(b) follows the paper's route.** The route is:
+    - Mumford's isomorphism for g = 1, O(Δ) ≅ π_*(ω)^{⊗12}. This is N02 at g = 1, which the Deligne session
+      proves (decision 5).
+    - The explicit archimedean section ω = (2π)^12 Δ(τ) dz^{⊗12}.
+
+    Its algebraicity is the identity g₂³ − 27g₃² = (2π)^12 Δ(τ) for the lattice ⟨1,τ⟩. That identity is proved
+    from E02's uniqueness and Mathlib's `PeriodPair.g₂`, `PeriodPair.g₃`. No stack of genus-one curves is built
+    in our lanes.
 
 **Conventions (from rev 2, kept).**
 - Infinite places w have ε_w = `w.mult`. A sum over embeddings Σ_σ equals Σ_w ε_w.
@@ -95,6 +135,10 @@ finds no `sorry` and no `axiom` in code, and the file was read.
 | theta T0 and T1 | RP/Theta/Core/{Sections,Marking,Theta,Statements}.lean; RP/Theta/Analytic/{Summable,Holomorphic,QuasiPeriodic,Characteristic,Nonvanishing,GenusOne}.lean | built |
 | reverse and conditional files cited by the registers | FC/NoetherReverse, RP/Faltings/RRToHodgeReverse, FC/WeightedFibreHodge, RP/Faltings/IntersectionMatrixRadical, FC/CanonicalSquareNonnegativeReverse, RP/Faltings/NoetherToRRReverse, FC/P1NaiveVolumeRemark, FC/DeterminantFrame{,Uniqueness}Reverse, FC/Section3VolumeReverse, FC/Theorem1ThetaCurvatureAlgebra | `[src]`: no `.olean`, no `sorry` |
 | in progress | M3 (μ_Ar area density); M5b (principal divisors pair to zero); M5g (discharge `hcore` and `hlog`) | in progress |
+| §7 inputs, checked in rev 4 | RP/Theta/Analytic/GenusOne.lean:`riemannTheta_jacobiTheta₂`, `riemannTheta_fin_one`; Inversion.lean:`riemannTheta_inversion_unique` (g = 1), `ThetaInversionFormula`; ThetaMetric.lean:`thetaNorm` (at g = 1 this is p.416's ‖θ‖ = b^{1/4}e^{−πy²/b}abs(θ)), `thetaNormJac`; ThetaMetricIntegral.lean:`integral_thetaNormJac_sq`; ThetaParseval.lean:`fourierChar`, `integral_fourierChar`; Jacobian.lean:`periodLattice`, `Jac` | built, no `sorry`. Not yet reflected in rev 3's D01/D02 rows (left unchanged here) |
+| §7 inputs, `[src]` | RP/Mumford/WeierstrassDiscriminant.lean:`weierstrassDelta_weight12`, `weierstrass_sectionOrd`, `weierstrass_mumford_trivialization` (Del's Mumford directory; hypotheses for the Hodge line) | `[src]` |
+| §8 inputs, `[src]` | 52 files FC/DivisorZeta*.lean, plus FC/{ClosedPointResidueDegree, EffectiveDivisorQuadraticBound, FiniteFieldSquareCoverContrast, IrreducibleDivisorPoleReverse, QuadraticBadImageLocus, ReducibleDivisorPoleGap, ReverseDivisorClassExpansion, ReverseNoetherToOriginalFibreGaussian, ReverseNoetherRRHodgeZetaGlue}.lean; RP/Lattice/Poisson.lean:`ArithCoh.tsum_eq_tsum_fourier`; audits RP/Verification/FaltingsZ0{4,7}*Audit.lean, FaltingsZ13UniformPackingAudit.lean, FaltingsReverseWaveP424Audit.lean | `[src]`: no `.olean`, no `sorry`. 40 of the DivisorZeta files still use pre-`module` `import` headers and must be ported when they are built |
+| Mathlib reuse for §7/§8 (pinned v4.28.0) | `ModularForm.eta`, `ModularForm.eta_ne_zero`, `ModularForm.logDeriv_eta_eq_E2`; `EisensteinSeries.G2_S_transform`, `E2_slash_action`; `CuspForm`; `ModularFormClass.levelOne_weight_zero_const`; `jacobiTheta₂`, `jacobiTheta₂_functional_equation`, `jacobiTheta_S_smul`; `PeriodPair.weierstrassP`, `PeriodPair.g₂`, `PeriodPair.g₃`, `derivWeierstrassP_sq`; `WeierstrassCurve.exists_isMinimal`; `LSeries`, `hasSum_mellin`, `LSeries_tendsto_sub_mul_nhds_one_of_tendsto_sum_div_and_nonneg`; `NumberField.mixedEmbedding.fundamentalCone`, `volume_normLeOne`, `NumberField.Ideal.tendsto_norm_le_and_mk_eq_div_atTop`; `Nat.infinite_setOf_prime_and_modEq` | **absent from Mathlib:** Δ (`ModularForm.delta` does not exist), the transformation η(−1/τ) = √(−iτ)η(τ), dim S₁₂(SL₂ℤ) = 1, the Jacobi triple product, Mordell–Weil, Chebotarev |
 
 ## 2. Register (paper order)
 

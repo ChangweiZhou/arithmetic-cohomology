@@ -1,6 +1,9 @@
 import FaltingsIfaceAdmissible
 import FaltingsArakelovAdmissibleGreen
 import FaltingsArakelovVolumeSmoothing
+import FaltingsArakelovAdmissiblePoincareLelong
+import FaltingsArakelovVolumeGreenKernel
+import FaltingsArakelovVolumeKernelFamily
 
 /-! Axiom audit for M14 (A03 d6, G04, G02, T2-b). -/
 
@@ -45,3 +48,15 @@ open ArithCoh.Archimedean ArithCoh.Faltings.RiemannRochConstruction
 -- T2-b
 #print axioms arakelovLogConvolution_lower
 #print axioms arakelovGreenSmoothing_offDiagonal_le
+-- follow-up: (1) chart Poincaré–Lelong, G04 unconditional
+#print axioms arakelovChartLogPoincareLelong_holds
+#print axioms arakelovGreenFramedMetric_admissible_uncond
+-- follow-up: (3) kernel identification on L²
+#print axioms arakelovGreenKernel_memLp
+#print axioms arakelovScalarGreenOperator_smooth
+#print axioms arakelovScalarGreenOperator_kernel_L2
+#print axioms arakelovGreenSmoothing_inner_eq
+-- follow-up: (2) kernel family
+#print axioms arakelovSmoothingKernel_mass
+#print axioms arakelovSmoothingDist_nhds_basis
+#print axioms arakelovSmoothingKernels

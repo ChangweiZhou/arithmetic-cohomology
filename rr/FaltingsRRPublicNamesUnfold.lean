@@ -230,3 +230,31 @@ theorem horizontalCartier_isIntegral (p : RR.Prime C) (hp : (C.f p.1).asIdeal = 
   (unfoldDifferentLines% actualRRPrimeClosure_isIntegral) C p
 
 end ArithCoh.Faltings.RR
+
+/-! ## Appended for roadmap M5b (lane Λ, rr/FaltingsArakelovPrincipal*.lean)
+
+Public form of the private native Euler readback `actualRRNativeEuler_divisor_finiteSum`
+(module `FaltingsActualNativeSignedEuler`): the generic Euler characteristic of `O(D)` is that
+of `O_X` plus the generic degree `Σ_p D_p · deg p` (`RR.primeGenericDegree`). It is used to
+prove that a principal divisor has generic degree `0`. -/
+local macro "unfoldPrincipalEuler%" n:ident : term =>
+  return Lean.mkIdent (Lean.mkPrivateNameCore `FaltingsActualNativeSignedEuler
+    (`ArithCoh.Faltings.RiemannRochConstruction ++ n.getId.eraseMacroScopes))
+
+namespace ArithCoh.Faltings.RR
+variable {K : Type} [Field K] [NumberField K] (C : ProjectiveFlatRelativeCurve K) [IsIntegral C.X]
+  (hregular : ∀ y : C.X,
+    ((IsLocalRing.maximalIdeal (C.X.presheaf.stalk y)).spanFinrank : WithBot ℕ∞) =
+      ringKrullDim (C.X.presheaf.stalk y))
+  (hdim : ∀ y : C.X, ringKrullDim (C.X.presheaf.stalk y) ≤ 2)
+
+/-- `χ_K(O(D)) = χ_K(O_X) + Σ_p D_p · deg p` (generic `H⁰ − H¹` ranks). -/
+theorem divisorSheaf_nativeEuler (D : RR.Divisor C) :
+    ((RiemannRochConstruction.originalHRRank C (RR.divisorSheaf C hregular hdim D) 0 : ℝ) -
+        RiemannRochConstruction.originalHRRank C (RR.divisorSheaf C hregular hdim D) 1) =
+      ((RiemannRochConstruction.originalHRRank C (SheafOfModules.unit C.X.ringCatSheaf) 0 : ℝ) -
+        RiemannRochConstruction.originalHRRank C (SheafOfModules.unit C.X.ringCatSheaf) 1) +
+      ∑ p ∈ D.1.support, (D.1 p : ℝ) * primeGenericDegree C hregular hdim p :=
+  (unfoldPrincipalEuler% actualRRNativeEuler_divisor_finiteSum) C hregular hdim D
+
+end ArithCoh.Faltings.RR
