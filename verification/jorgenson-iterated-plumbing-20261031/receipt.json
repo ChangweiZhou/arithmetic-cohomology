@@ -1,0 +1,24 @@
+{
+ "slug": "iterated-plumbing",
+ "date": "20261031",
+ "base": "ff7eb983948d4a0780a5bf33a2e4a8745a75dd27",
+ "scope": "Iterated plumbing: reserved marked charts on the base give second-level BaseCharts on Fiber B tau (in the maximal atlas, away from the neck); double plumbing compact/T2/connected/manifold with finite atlases; fibre-as-base metric and spin data, matched second-level disks; fibre as base is literally fibreSurface; closurePair and the hclose clause of genusTwo_of_closure (base of the genus-3 pair = genus-2 family member, FamilyReparam).",
+ "hypotheses": "Fay data on the fibre as a base and all toOneNodePair hypotheses for the second-level pair; reserved charts with matched metric on the genus-1 base; hpB0/G1 side and assembly into c2_of_closure; third level.",
+ "audit_command": "lake env lean Verification/JorgensonIteratedPlumbingAudit.lean",
+ "sources": {
+  "RequestProject/Jorgenson/Degeneration/IteratedPlumbingBase.lean": "773c260fdbeaf9a03ec7226eb0cfef714c8e623a62c700c137218a2a7784575c",
+  "Verification/JorgensonIteratedPlumbingAudit.lean": "4e7a5f5864e17b0a48adbe109ad2c6eec103ffb93c4beb52d6d0441267b2ea37"
+ },
+ "axiom_gate": {
+  "gate": "listed_axiom_receipts",
+  "expected_count": 48,
+  "observed_count": 48,
+  "missing": {},
+  "unexpected": {},
+  "violations": [],
+  "lean_errors": false,
+  "passed": true,
+  "scope": "Only declarations explicitly listed in the audit source."
+ },
+ "passed": true
+}
