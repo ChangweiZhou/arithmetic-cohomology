@@ -204,22 +204,33 @@ Receipt `verification/universal_weierstrass/RECEIPT_2026-10-31_N13ZF_zariski_fib
 `Verification/DeligneN13ZFAudit.lean` (27 declarations, all [propext, Classical.choice, Quot.sound],
 source scan clean).
 
+### N13-GI: `H⁰(X_K, 𝒪) = K` from geometric irreducibility; connected fibres (proved)
+
+| statement | Lean name | file |
+|---|---|---|
+| `T/K` finite, `T ⊗[K] T` a domain ⇒ `[T:K] = 1` | `finrank_eq_one_of_isDomain_tensor` | RequestProject/Deligne/Noether/GenericDegree.lean |
+| `T/K` finite separable, `Spec(T ⊗[K] T)` irreducible ⇒ `T ⊗[K] T` domain (reduced: formally unramified) | `isDomain_tensor_of_irreducible` | same |
+| **`g : Y → Spec K` geometrically irreducible, `g = (Y ↠ Spec T) ≫ (Spec T → Spec K)`, `T/K` finite separable ⇒ `[T:K] = 1`** (base change along `Spec T → Spec K`, cartesian pasting, `Y_T ↠ Spec(T⊗T)`) | `finrank_eq_one_of_geometricallyIrreducible` | same |
+| a point of `X` over `(0)` ⇒ `R → Γ(X,𝒪_X)` injective | `algebraMap_ΓR_injective_of_generic` | RequestProject/Deligne/Noether/GenericSections.lean |
+| `A ⊇ R` domain ⇒ `K ⊗[R] A` domain, `A ↪ K ⊗[R] A` (localization) | `tensor_frac_injective_isDomain` | same |
+| **`X` integral, `Γ(X,𝒪)` finite over `R`, `char K = 0`, generic fibre geometrically irreducible ⇒ injective `R`-algebra map `Γ(X,𝒪_X) → K`** | `exists_injective_global_toFrac` | same |
+| geometrically irreducible generic fibre ⇒ some `x` with `f x = (0)` | `exists_mem_generic_of_geometricallyIrreducible` | same |
+| **`X ⊂ ℙᴺ_R` closed, integral, flat; `R` Noetherian, integrally closed, dim ≤ 1, `char K = 0`; generic fibre geometrically irreducible ⇒ every fibre over `𝔭 ≠ 0` is connected** (nonempty: proper + dominant) | `fibre_isConnected_of_geometricallyIrreducible` | same |
+| the same for `C : ProjectiveFlatRelativeCurve K`, `IsIntegral C.X`, `GeometricallyIrreducible (pullback.snd C.f (Spec.map (algebraMap (𝓞 K) K)))` (= `genericFibreMap C` by definition; geometrically integral implies it) | `curve_fibre_isConnected` | same |
+
+Receipt `verification/universal_weierstrass/RECEIPT_2026-10-31_N13GI_generic_irreducible.txt`, audit
+`Verification/DeligneN13GIAudit.lean` (9 declarations, all [propext, Classical.choice, Quot.sound],
+source scan clean).
+
 ### Fibre connectedness (`FaltingsHodgeFibreConnected`) — what remains open
 
-1. **The generic-fibre input `Γ(X,𝒪_X) ↪ K` (i.e. `H⁰(X_K, 𝒪) = K`). Open.** This is the only
-   premise of `fibre_isPreconnected_of_generic`. **Caution: it does not follow from the hypotheses
-   of `FaltingsHodgeFibreConnected`** (`ProjectiveFlatRelativeCurve` + `IsIntegral C.X` + regular,
-   dim ≤ 2). Counterexample: a smooth projective curve over `𝓞_L`, `L ⊋ K`, seen over `𝓞_K`. It is
-   integral, regular and flat, and `Γ = 𝓞_L`. Over a place `v` that splits in `L`, the fibre is a
-   disjoint union of the fibres over the places `w | v`, so the chain condition fails. So the
-   consumer's `FaltingsHodgeFibreConnected` needs a geometric-connectedness hypothesis.
-   `FaltingsModuliSurface` has one (`geomIrred : GeometricallyIrreducible (genericFibreMap …)`,
-   plus `smooth`); `FaltingsHodgeFullFibreInput`'s context does not. The proof still to be written:
-   (a) `Γ(X,𝒪) → Γ(X_K,𝒪)` is injective (flat ⇒ torsion-free, and `Γ(X_K) = Γ(X) ⊗ K` on the
-   affine charts); (b) `Γ(X_K,𝒪)` is a finite field extension `L` of `K` (finite: `global_finite`
-   ⊗ K; field: `X_K` integral); (c) `X_K → Spec L` gives a surjection from `X_{K̄}` onto
-   `Spec(L ⊗_K K̄)`, which has `[L:K]` points, so geometric irreducibility forces `L = K`.
-   `X.IsSeparated` and `CompactSpace X` for `C.X` (closed in `ℙᴺ`) are routine instance work.
+1. **The generic-fibre input `Γ(X,𝒪_X) ↪ K` (i.e. `H⁰(X_K, 𝒪) = K`): proved (N13-GI below)** from
+   geometric irreducibility of the generic fibre. **Caution (still valid): it does not follow from
+   the hypotheses `ProjectiveFlatRelativeCurve` + `IsIntegral C.X` + regular, dim ≤ 2 alone.**
+   Counterexample: a smooth projective curve over `𝓞_L`, `L ⊋ K`, seen over `𝓞_K` (integral,
+   regular, flat, `Γ = 𝓞_L`; over a place `v` split in `L` the fibre is a disjoint union, so the
+   chain condition fails). The FRR session agreed; the discharge is stated as
+   `GeometricallyIrreducible (genericFibreMap C) → FaltingsHodgeFibreConnected F`.
 2. **Zariski connectedness: proved** (N13-ZF above) given item 1.
 3. Components: the closures of the vertical primes over `v` cover `f⁻¹(v)` and are nonempty closed
    subsets of it (finitely many: `F.components`). Then `chain_of_isPreconnected`. **Proved**

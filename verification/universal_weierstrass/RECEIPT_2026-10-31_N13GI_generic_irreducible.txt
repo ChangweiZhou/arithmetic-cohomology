@@ -1,0 +1,56 @@
+# Receipt (targeted: the listed modules' oleans were deleted and rebuilt; imports are covered by earlier receipts)
+date_utc: 2026-10-31T04:13:24Z
+git_head_before_commit: 7eae53c7b73fa9bfd760619c37293a8e116e7f2f
+lean: Lean (version 4.28.0, x86_64-unknown-linux-gnu, commit 7e01a1bf5c70fc6167d49c345d3bf80596e9a79b, Release)
+lake: Lake version 5.0.0-src+7e01a1b (Lean version 4.28.0)
+mathlib checkout HEAD: 8f9d9cff6bd728b17a24e163c9402775d9e6a365
+
+## sha256 of checked sources
+6a5fbafe7c6f48f783750f7487125b243313525d515adce0377f2281469c3bd4  RequestProject/Deligne/Noether/GenericDegree.lean
+55554f7e6b4ac4115939de8fa65fc6101034e9644fbdc33ff9209601363fe726  RequestProject/Deligne/Noether/GenericSections.lean
+14711c595f43a29d3fb3fcfa00024486eb8d5f7f49c26df365768711ade4a40c  Verification/DeligneN13GIAudit.lean
+
+## command 1: lake build RequestProject.Deligne.Noether.GenericDegree RequestProject.Deligne.Noether.GenericSections
+⚠ [2744/2931] Replayed RequestProject.Deligne.DetExact
+⚠ [2745/2931] Replayed RequestProject.Deligne.DetCompat
+⚠ [2770/2931] Replayed RequestProject.Deligne.LineInvertible
+⚠ [2772/2931] Replayed RequestProject.Deligne.TwoTermComp
+⚠ [2773/2931] Replayed RequestProject.Deligne.TwoTermModel
+⚠ [2774/2931] Replayed RequestProject.Deligne.TwoTermBaseChange
+⚠ [2781/2931] Replayed RequestProject.Deligne.CohModel
+⚠ [2782/2931] Replayed RequestProject.Deligne.UniversalModel
+⚠ [2784/2931] Replayed RequestProject.Deligne.LocSign
+⚠ [8061/8228] Replayed RequestProject.ClosedImmersion.CoherenceDescent
+⚠ [8068/8228] Replayed RequestProject.ProjectiveTwists.CoordinateRatios
+⚠ [8077/8228] Replayed RequestProject.TwistGeneration.FiniteDenominatorGluing
+⚠ [8079/8228] Replayed RequestProject.TwistGeneration.ProjectiveDenominators
+⚠ [8111/8228] Replayed RequestProject.ClosedImmersion.RestrictionPushforward
+⚠ [8115/8228] Replayed RequestProject.ClosedImmersion.DerivedAdjunction
+⚠ [8196/8228] Replayed RequestProject.TwistGeneration.ProjectiveKernels
+⚠ [8222/8228] Replayed RequestProject.Deligne.CurveCoherence
+⚠ [8225/8228] Replayed RequestProject.Deligne.Noether.ZariskiFibre
+✔ [8227/8228] Built RequestProject.Deligne.Noether.GenericDegree (5.6s)
+⚠ [8228/8228] Built RequestProject.Deligne.Noether.GenericSections (11s)
+Build completed successfully (8228 jobs).
+exit_code: 0
+
+## command 2: lake env lean Verification/DeligneN13GIAudit.lean
+'ArithCoh.Deligne.Noether.finrank_eq_one_of_isDomain_tensor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.Noether.isDomain_tensor_of_irreducible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.Noether.finrank_eq_one_of_geometricallyIrreducible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Deligne.Noether.algebraMap_ΓR_injective_of_generic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.Noether.tensor_frac_injective_isDomain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.Noether.exists_injective_global_toFrac' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.Noether.exists_mem_generic_of_geometricallyIrreducible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Deligne.Noether.fibre_isConnected_of_geometricallyIrreducible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Deligne.Noether.curve_fibre_isConnected' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit_code: 0
+
+## source scan: grep -nwE sorry|admit|axiom|unsafe|implemented_by|native_decide (lines containing #print axioms removed)
+(no matches)
