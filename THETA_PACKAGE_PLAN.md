@@ -1519,3 +1519,29 @@ pair generation of principal divisors (`XSigmaPrincipalPairGenerated`).
   `xSigmaFibreWeight`. Consumers NOT discharged: `FaltingsT1NNormIdentity` (also needs ν(K) from the λ(Ω¹) normalization, which
   `IsSystem` lacks since ν 0 is free, and the genus-one Green/discriminant computation) and `hmap` of `frrR08_volume_ge_of_map` (also the
   frame Jacobian of the λ-density and H¹ = 0).
+
+### Status (follow-up 37, theta lane): **fold step = Theorem-1 insertion isometry, given GAGA; (3),(4) need more than (1),(2)**
+`rr/FaltingsLambdaFoldBridge.lean` (tl.sh 56 s, no warnings, roots entry added, lb.sh OK, axioms `[propext, Classical.choice, Quot.sound]`).
+- Generic: `adaptedBasis`/`rowScalar_adapted` (row coordinate of an adapted frame is 1), **`imageFiveTerm_adapted`** (five-term insertion on
+  adapted frames, no scalar), determinant lemmas (`det_dualBasis_pairing`, `pairing_det_change` via `exteriorPower.pairingDual`,
+  `norm_det_append_single`, `det_append_zero`, `det_block_cons`), `oneBasis`.
+- For any `InsertionData`: analytic five-term sequence `L(D−P) → L(D) →lead ℂ →(·res) Ω(D−P)^∨ →incΩ^∨ Ω(D)^∨ → 0` (`anDelta`,
+  `anSeq_exact₀/Q/₁`, `anSeq_surj`), `anIns` (= `imageFiveTermInsertion`, same construction as `complexPointCohomologyInsertion`),
+  `refDual`, `refGen`, `anCoord`; **`isoAt_of_anIns`** (both jump cases): if `anIns` multiplies `a·|coord|`, `b·|coord|` by `κ D P`, then `IsoAt D P a b`.
+- `GagaAt d E H0 H1` (items (1),(2): `e0 : H0 ≃ L(E)`, `e1 : H1 ≃ Ω(E)^∨`), `GagaAt.chi`, `GagaAt.scalar` (μ = N(χ⁻¹ refGen)),
+  `FoldGagaComparison` (GagaAt at every divisor), `FoldGagaComparison.mu`.
+- `GagaStepData` = what (3) needs beyond (1),(2): fibre coordinate `eQ : H⁰(O(E)[P]) ≃ ℂ` and four squares
+  (`e0∘incl⁰ = incL∘e0'`, `eQ∘restr = lead∘e0`, `e1'∘δ = (·res)∘eQ`, `e1∘incl¹ = incΩ^∨∘e1'`). Item (4) = hypothesis
+  `κ_fold(eQ⁻¹ 1) = d.κ D P` (`xSigmaFibreWeight`). Neither follows from bare equivalences (rescaling e0 rescales μ).
+- **`gagaStep_isoAt`**: abstract algebraic five-term sequence + (ii) for its insertion + GagaAt at both ends + GagaStepData + (4) ⇒
+  `IsoAt D P μ_D μ_{D−P}`. Uses `imageFiveTermInsertion_naturality` (existing) + `isoAt_of_anIns`. **`FoldGagaComparison.eq_system`,
+  `eq_system_up_list`**: along fold chains, μ = ν (Theorem-1 system, μ 0 = ν 0).
+OPEN (not done):
+1. Concrete instance for the actual point step (`pointUpNorm` / `complexPointGeometricInsertion`): proof written (scratch), the only
+   obstacle is the defeq `complexPointCohomologyInsertion C σ p N hN x = imageFiveTermInsertion (pointInclusion 0) … x` by `rfl`, which
+   times out at 200k heartbeats (generic-lemma pattern needed: state the five-term map equality with pointFirstRow/… as variables).
+2. Applying to `actualRRGreenLambdaNorm … D w`: the fold also passes through `actualRRPullNorm` transports along sheaf isos
+   (pullback/associator/unit/positive cancellation); `FoldGagaComparison` must be compatible with these (one more naturality square per
+   transport: e0, e1 commute with H⁰/H¹ of the sheaf iso), and the fold's lines must be identified with `H^i(O(E))` for
+   `E = actualRRDivisorAtPlace` partial sums. Plus the scalar `exp(−D.2 w · χ)`.
+3. `hmap` (FaltingsR08Corollary) and `FaltingsT1NNormIdentity` not attempted (also need ν(K) normalisation, frame Jacobian, H¹ = 0 as in fu36).
