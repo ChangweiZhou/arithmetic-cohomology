@@ -1,4 +1,8 @@
-import Mathlib.NumberTheory.NumberField.DedekindZeta
+module
+
+public import Mathlib.NumberTheory.NumberField.DedekindZeta
+
+@[expose] public section
 
 /-!
 # Faltings (1984), p.421: positive fixed-class residue, number-field ideal model

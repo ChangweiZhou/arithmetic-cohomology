@@ -1,7 +1,11 @@
-import RequestProject.Faltings.Calculus.DivisorZetaThetaMellinEntireTail
-import Mathlib.Analysis.Normed.Group.FunctionSeries
-import Mathlib.MeasureTheory.Function.LocallyIntegrable
-import Mathlib.Tactic
+module
+
+public import RequestProject.Faltings.Calculus.DivisorZetaThetaMellinEntireTail
+public import Mathlib.Analysis.Normed.Group.FunctionSeries
+public import Mathlib.MeasureTheory.Function.LocallyIntegrable
+public import Mathlib.Tactic
+
+@[expose] public section
 
 /-!
 # Faltings 1984 Z07, p.421: CLOSE regularity of the actual large-t theta tail

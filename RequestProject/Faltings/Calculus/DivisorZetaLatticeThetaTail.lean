@@ -1,6 +1,10 @@
-import RequestProject.Faltings.Calculus.DivisorZetaActualLatticeMellin
-import Mathlib.Topology.MetricSpace.Pseudo.Lemmas
-import Mathlib.Tactic
+module
+
+public import RequestProject.Faltings.Calculus.DivisorZetaActualLatticeMellin
+public import Mathlib.Topology.MetricSpace.Pseudo.Lemmas
+public import Mathlib.Tactic
+
+@[expose] public section
 
 /-!
 # Faltings 1984 p.421: exponential decay of actual lattice theta tails

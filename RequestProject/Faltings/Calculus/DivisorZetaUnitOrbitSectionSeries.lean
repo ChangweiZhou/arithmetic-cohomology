@@ -1,9 +1,13 @@
-import Mathlib.NumberTheory.NumberField.Units.Basic
-import Mathlib.Algebra.Module.Basic
-import Mathlib.GroupTheory.GroupAction.Defs
-import Mathlib.Data.Quot
-import Mathlib.Topology.Algebra.InfiniteSum.Order
-import Mathlib.Analysis.SpecialFunctions.Exp
+module
+
+public import Mathlib.NumberTheory.NumberField.Units.Basic
+public import Mathlib.Algebra.Module.Basic
+public import Mathlib.GroupTheory.GroupAction.Defs
+public import Mathlib.Data.Quot
+public import Mathlib.Topology.Algebra.InfiniteSum.Order
+public import Mathlib.Analysis.SpecialFunctions.Exp
+
+@[expose] public section
 
 /-!
 # Faltings 1984 p.420–421: the ACTUAL O_K-unit quotient of sections

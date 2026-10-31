@@ -1,6 +1,10 @@
-import Mathlib.Analysis.Normed.Group.InfiniteSum
-import Mathlib.Topology.MetricSpace.Pseudo.Lemmas
-import Mathlib.Tactic
+module
+
+public import Mathlib.Analysis.Normed.Group.InfiniteSum
+public import Mathlib.Topology.MetricSpace.Pseudo.Lemmas
+public import Mathlib.Tactic
+
+@[expose] public section
 
 /-!
 # Faltings 1984, p.421: the missing RESIDUE TRANSFER criterion

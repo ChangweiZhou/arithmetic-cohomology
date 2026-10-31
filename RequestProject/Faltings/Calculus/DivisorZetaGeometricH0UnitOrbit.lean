@@ -1,5 +1,9 @@
-import RequestProject.Faltings.Calculus.DivisorZetaUnitOrbitSectionSeries
-import RequestProject.SerreLambda.CommonCechFiniteModel
+module
+
+public import RequestProject.Faltings.Calculus.DivisorZetaUnitOrbitSectionSeries
+public import RequestProject.SerreLambda.CommonCechFiniteModel
+
+@[expose] public section
 
 /-!
 # Faltings 1984, p.420: actual arithmetic-curve H⁰ unit orbits

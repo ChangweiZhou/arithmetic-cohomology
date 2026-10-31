@@ -1,6 +1,10 @@
-import Mathlib.Topology.Algebra.InfiniteSum.ENNReal
-import Mathlib.Algebra.Group.Action.Units
-import Mathlib.Tactic
+module
+
+public import Mathlib.Topology.Algebra.InfiniteSum.ENNReal
+public import Mathlib.Algebra.Group.Action.Units
+public import Mathlib.Tactic
+
+@[expose] public section
 
 /-!
 # Faltings 1984 p.420–421: why units MUST be quotiented BEFORE Poisson

@@ -1,6 +1,10 @@
-import RequestProject.Faltings.Calculus.DivisorZetaFullLatticeUnitDivergence
-import RequestProject.Faltings.Calculus.DivisorZetaActualUnitEpstein
-import Mathlib.NumberTheory.NumberField.Units.DirichletTheorem
+module
+
+public import RequestProject.Faltings.Calculus.DivisorZetaFullLatticeUnitDivergence
+public import RequestProject.Faltings.Calculus.DivisorZetaActualUnitEpstein
+public import Mathlib.NumberTheory.NumberField.Units.DirichletTheorem
+
+@[expose] public section
 
 /-!
 # Faltings 1984 §8 p.421: actual infinite K-unit orbit obstruction

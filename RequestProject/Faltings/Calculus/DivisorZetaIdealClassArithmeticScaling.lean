@@ -1,5 +1,9 @@
-import RequestProject.Faltings.Calculus.DivisorZetaIdealClassResidue
-import Mathlib.Tactic
+module
+
+public import RequestProject.Faltings.Calculus.DivisorZetaIdealClassResidue
+public import Mathlib.Tactic
+
+@[expose] public section
 
 /-!
 # Faltings 1984 §8 p.421: genuine ideal-class zeta at the ARITHMETIC abscissa

@@ -1,9 +1,13 @@
-import RequestProject.Faltings.Calculus.DivisorZetaDyadicPoleFactor
-import Mathlib.Analysis.SpecificLimits.Basic
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
-import Mathlib.Analysis.SpecialFunctions.Exp
-import Mathlib.Topology.Algebra.InfiniteSum.Order
-import Mathlib.Tactic
+module
+
+public import RequestProject.Faltings.Calculus.DivisorZetaDyadicPoleFactor
+public import Mathlib.Analysis.SpecificLimits.Basic
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+public import Mathlib.Analysis.SpecialFunctions.Exp
+public import Mathlib.Topology.Algebra.InfiniteSum.Order
+public import Mathlib.Tactic
+
+@[expose] public section
 
 /-!
 # Faltings 1984, Theorem 8, printed pp.421–422: uniformity producer

@@ -1,7 +1,11 @@
-import RequestProject.Faltings.Calculus.DivisorZetaFixedClassFromUnitOrbits
-import Mathlib.Analysis.Complex.Exponential
-import Mathlib.Analysis.Normed.Group.InfiniteSum
-import Mathlib.Tactic
+module
+
+public import RequestProject.Faltings.Calculus.DivisorZetaFixedClassFromUnitOrbits
+public import Mathlib.Analysis.Complex.Exponential
+public import Mathlib.Analysis.Normed.Group.InfiniteSum
+public import Mathlib.Tactic
+
+@[expose] public section
 
 /-!
 # Faltings 1984 p.421: COMPLEX right-half-plane of absolute convergence

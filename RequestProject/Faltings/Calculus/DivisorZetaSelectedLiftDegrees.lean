@@ -1,4 +1,8 @@
-import RequestProject.Faltings.Calculus.DivisorZetaInfiniteResiduePartition
+module
+
+public import RequestProject.Faltings.Calculus.DivisorZetaInfiniteResiduePartition
+
+@[expose] public section
 
 /-!
 # Faltings 1984 Theorem 9(b): cover-lift witnesses and overlapping μ

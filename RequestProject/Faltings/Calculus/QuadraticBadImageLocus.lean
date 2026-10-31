@@ -1,4 +1,8 @@
-import Mathlib.Tactic
+module
+
+public import Mathlib.Tactic
+
+@[expose] public section
 
 /-!
 # Faltings 1984 Theorem 9(a), p.423: actual low-image-degree locus

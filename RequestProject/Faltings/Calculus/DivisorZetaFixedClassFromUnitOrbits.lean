@@ -1,7 +1,11 @@
-import RequestProject.Faltings.Calculus.DivisorZetaActualUnitEpstein
-import RequestProject.Faltings.Calculus.DivisorZetaFixedClassLattice
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.Topology.Algebra.InfiniteSum.Order
+module
+
+public import RequestProject.Faltings.Calculus.DivisorZetaActualUnitEpstein
+public import RequestProject.Faltings.Calculus.DivisorZetaFixedClassLattice
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import Mathlib.Topology.Algebra.InfiniteSum.Order
+
+@[expose] public section
 
 /-!
 # Faltings 1984 p.421: actual fixed-class orbit series CONVERGENCE

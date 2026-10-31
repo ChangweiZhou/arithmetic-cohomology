@@ -1,5 +1,9 @@
-import RequestProject.Faltings.Calculus.DivisorZetaMellinPoleCoefficient
-import Mathlib.Tactic
+module
+
+public import RequestProject.Faltings.Calculus.DivisorZetaMellinPoleCoefficient
+public import Mathlib.Tactic
+
+@[expose] public section
 
 /-!
 # Faltings 1984 p.421: convert Epstein pole to the ORIGINAL s-variable

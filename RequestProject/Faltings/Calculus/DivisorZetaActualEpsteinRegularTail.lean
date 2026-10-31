@@ -1,6 +1,10 @@
-import RequestProject.Faltings.Calculus.DivisorZetaThetaTailContinuity
-import RequestProject.Faltings.Calculus.DivisorZetaMellinPoleCoefficient
-import Mathlib.Tactic
+module
+
+public import RequestProject.Faltings.Calculus.DivisorZetaThetaTailContinuity
+public import RequestProject.Faltings.Calculus.DivisorZetaMellinPoleCoefficient
+public import Mathlib.Tactic
+
+@[expose] public section
 
 /-!
 # Faltings 1984 p.421, Z07: construct the actual Epstein Mellin regular part

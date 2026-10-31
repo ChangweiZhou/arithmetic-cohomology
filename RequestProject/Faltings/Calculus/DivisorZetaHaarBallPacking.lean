@@ -1,6 +1,10 @@
-import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
-import Mathlib.MeasureTheory.Measure.Real
-import Mathlib.Tactic
+module
+
+public import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
+public import Mathlib.MeasureTheory.Measure.Real
+public import Mathlib.Tactic
+
+@[expose] public section
 
 /-!
 # Faltings 1984, p.421–422: actual dimension-only ball-packing bound

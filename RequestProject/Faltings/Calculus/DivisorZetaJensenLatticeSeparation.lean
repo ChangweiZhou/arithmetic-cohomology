@@ -1,6 +1,10 @@
-import RequestProject.Faltings.Calculus.DivisorZetaUniformSectionPacking
-import Mathlib.Algebra.Module.ZLattice.Basic
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
+module
+
+public import RequestProject.Faltings.Calculus.DivisorZetaUniformSectionPacking
+public import Mathlib.Algebra.Module.ZLattice.Basic
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+
+@[expose] public section
 
 /-!
 # Faltings 1984 p.422: a shortest section bounds ALL pairwise distances

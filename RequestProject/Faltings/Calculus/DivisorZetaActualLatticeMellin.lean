@@ -1,7 +1,11 @@
-import Mathlib.NumberTheory.LSeries.MellinEqDirichlet
-import RequestProject.Faltings.Calculus.DivisorZetaClassGaussianSummable
-import Mathlib.Analysis.Complex.Basic
-import Mathlib.Tactic
+module
+
+public import Mathlib.NumberTheory.LSeries.MellinEqDirichlet
+public import RequestProject.Faltings.Calculus.DivisorZetaClassGaussianSummable
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.Tactic
+
+@[expose] public section
 
 /-!
 # Faltings 1984, p.421: genuine lattice theta = Epstein Mellin identity

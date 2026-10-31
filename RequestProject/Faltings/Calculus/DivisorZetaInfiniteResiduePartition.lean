@@ -1,5 +1,9 @@
-import RequestProject.Faltings.Calculus.DivisorZetaAllResidueDegrees
-import Mathlib.Topology.Algebra.InfiniteSum.ENNReal
+module
+
+public import RequestProject.Faltings.Calculus.DivisorZetaAllResidueDegrees
+public import Mathlib.Topology.Algebra.InfiniteSum.ENNReal
+
+@[expose] public section
 
 /-!
 # Faltings 1984 Theorem 9(b), p.424: exact infinite partition by μ

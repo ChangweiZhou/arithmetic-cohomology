@@ -1,5 +1,9 @@
-import RequestProject.Faltings.Calculus.ReducibleDivisorPoleGap
-import Mathlib.Topology.Algebra.InfiniteSum.ENNReal
+module
+
+public import RequestProject.Faltings.Calculus.ReducibleDivisorPoleGap
+public import Mathlib.Topology.Algebra.InfiniteSum.ENNReal
+
+@[expose] public section
 
 /-!
 # Faltings 1984 pp.422-423: actual reducible-divisor convolution, step 1

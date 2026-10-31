@@ -1,7 +1,11 @@
-import Mathlib.Algebra.Order.Archimedean.Basic
-import Mathlib.Topology.Algebra.InfiniteSum.ENNReal
-import Mathlib.Algebra.Module.ZLattice.Basic
-import Mathlib.Tactic
+module
+
+public import Mathlib.Algebra.Order.Archimedean.Basic
+public import Mathlib.Topology.Algebra.InfiniteSum.ENNReal
+public import Mathlib.Algebra.Module.ZLattice.Basic
+public import Mathlib.Tactic
+
+@[expose] public section
 
 /-!
 # Faltings 1984 p.421–422: every integral section has one dyadic shell

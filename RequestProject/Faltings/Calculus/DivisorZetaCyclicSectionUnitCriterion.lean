@@ -1,5 +1,9 @@
-import RequestProject.Faltings.Calculus.DivisorZetaGeometricH0UnitOrbit
-import Mathlib.LinearAlgebra.Span.Basic
+module
+
+public import RequestProject.Faltings.Calculus.DivisorZetaGeometricH0UnitOrbit
+public import Mathlib.LinearAlgebra.Span.Basic
+
+@[expose] public section
 
 /-!
 # Faltings 1984 p.420: what exactly does quotienting sections by units identify?

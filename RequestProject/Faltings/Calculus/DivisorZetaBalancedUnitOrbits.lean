@@ -1,6 +1,10 @@
-import RequestProject.Faltings.Calculus.DivisorZetaWeightedUnitBalance
-import RequestProject.Faltings.Calculus.DivisorZetaUnitOrbitSectionSeries
-import Mathlib.Topology.Algebra.InfiniteSum.Order
+module
+
+public import RequestProject.Faltings.Calculus.DivisorZetaWeightedUnitBalance
+public import RequestProject.Faltings.Calculus.DivisorZetaUnitOrbitSectionSeries
+public import Mathlib.Topology.Algebra.InfiniteSum.Order
+
+@[expose] public section
 
 /-!
 # Faltings 1984 p.421: unit-quotiented *balanced* section representatives

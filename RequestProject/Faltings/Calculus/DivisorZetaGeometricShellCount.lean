@@ -1,5 +1,9 @@
-import RequestProject.Faltings.Calculus.DivisorZetaHaarBallPacking
-import RequestProject.Faltings.Calculus.DivisorZetaJensenLatticeSeparation
+module
+
+public import RequestProject.Faltings.Calculus.DivisorZetaHaarBallPacking
+public import RequestProject.Faltings.Calculus.DivisorZetaJensenLatticeSeparation
+
+@[expose] public section
 
 /-!
 # Faltings 1984 Theorem 8, p.421–422:

@@ -1,5 +1,9 @@
-import RequestProject.Faltings.Calculus.DivisorZetaMellinRescaledPole
-import RequestProject.Faltings.Calculus.DivisorZetaResidueFromSummableGreenError
+module
+
+public import RequestProject.Faltings.Calculus.DivisorZetaMellinRescaledPole
+public import RequestProject.Faltings.Calculus.DivisorZetaResidueFromSummableGreenError
+
+@[expose] public section
 
 /-!
 # Faltings 1984, p.421 (Z07): reverse-composed theta/Mellin → GREEN residue

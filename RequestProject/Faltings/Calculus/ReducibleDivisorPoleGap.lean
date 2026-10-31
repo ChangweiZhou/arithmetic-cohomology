@@ -1,5 +1,9 @@
-import RequestProject.Faltings.Calculus.DivisorZetaFiniteUnion
-import Mathlib.Tactic
+module
+
+public import RequestProject.Faltings.Calculus.DivisorZetaFiniteUnion
+public import Mathlib.Tactic
+
+@[expose] public section
 
 /-!
 # Faltings 1984 pp.422-423: reducible divisors have no leading pole

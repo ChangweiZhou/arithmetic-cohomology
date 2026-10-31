@@ -1,6 +1,10 @@
-import RequestProject.Faltings.Calculus.DivisorZetaUniformSectionPacking
-import RequestProject.Faltings.Calculus.DivisorZetaGlobalPole
-import Mathlib.Tactic
+module
+
+public import RequestProject.Faltings.Calculus.DivisorZetaUniformSectionPacking
+public import RequestProject.Faltings.Calculus.DivisorZetaGlobalPole
+public import Mathlib.Tactic
+
+@[expose] public section
 
 /-!
 # Faltings 1984 Theorem 8, p.422: Tannery WITHOUT a global hUniform

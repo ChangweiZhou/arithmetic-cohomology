@@ -1,7 +1,11 @@
-import RequestProject.Faltings.Calculus.DivisorZetaBalancedUnitOrbits
-import RequestProject.Faltings.Calculus.DivisorZetaUnitBalancedL2
-import RequestProject.Faltings.Calculus.DivisorZetaGreenEpsteinComparison
-import Mathlib.Tactic
+module
+
+public import RequestProject.Faltings.Calculus.DivisorZetaBalancedUnitOrbits
+public import RequestProject.Faltings.Calculus.DivisorZetaUnitBalancedL2
+public import RequestProject.Faltings.Calculus.DivisorZetaGreenEpsteinComparison
+public import Mathlib.Tactic
+
+@[expose] public section
 
 /-!
 # Faltings 1984 p.421: Green/Epstein comparison with ACTUAL K-units

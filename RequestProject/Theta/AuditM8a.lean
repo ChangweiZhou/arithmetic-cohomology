@@ -5,6 +5,8 @@ import RequestProject.Theta.Surface.JunkFree
 import RequestProject.Theta.Surface.FiniteDimensional
 import RequestProject.Theta.Surface.AtlasIndependence
 import RequestProject.Theta.Surface.PartitionIndependence
+import RequestProject.Theta.Analytic.InversionGeneral
+import RequestProject.Theta.Surface.ChartedSpace
 
 /-! Axiom audit for milestone M8a (theta T2–T5, D01 analytic half, D02).
 Not a `module`: `#print axioms` is not allowed in module files. -/
@@ -59,3 +61,16 @@ Not a `module`: `#print axioms` is not allowed in module files. -/
 #print axioms ArithCoh.Theta.genusEqMarkingCard_of_harmonicPeriodsExist
 #print axioms ArithCoh.Theta.riemannBilinear_of_harmonicPeriodsExist
 #print axioms ArithCoh.Theta.genusEqMarkingCard_iff_harmonicPeriodsExist
+-- Follow-up: D01 inversion in g variables
+#print axioms ArithCoh.Theta.tsum_eq_tsum_fourierTransform
+#print axioms ArithCoh.Theta.integral_gaussChar
+#print axioms ArithCoh.Theta.riemannTheta_inversion_real
+#print axioms ArithCoh.Theta.differentiableAt_riemannTheta_family
+#print axioms ArithCoh.Theta.IsSiegel.neg_inv
+#print axioms ArithCoh.Theta.gaussInt_sq_mul_det
+#print axioms ArithCoh.Theta.inversion_gaussInt
+#print axioms ArithCoh.Theta.thetaInversionFormula
+-- Follow-up: T5 reduction, H0
+#print axioms ArithCoh.Theta.realPeriods_injective
+#print axioms ArithCoh.Theta.harmonicPeriodsExist_iff_card_le_genus
+#print axioms ArithCoh.Theta.atlasIsManifold

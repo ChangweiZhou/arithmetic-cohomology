@@ -1,7 +1,11 @@
-import RequestProject.Faltings.Calculus.DivisorZetaUnitOrbitSectionSeries
-import Mathlib.Topology.Algebra.InfiniteSum.ENNReal
-import Mathlib.Tactic
-import RequestProject.Faltings.Calculus.DivisorZetaFullLatticeUnitDivergence
+module
+
+public import RequestProject.Faltings.Calculus.DivisorZetaUnitOrbitSectionSeries
+public import Mathlib.Topology.Algebra.InfiniteSum.ENNReal
+public import Mathlib.Tactic
+public import RequestProject.Faltings.Calculus.DivisorZetaFullLatticeUnitDivergence
+
+@[expose] public section
 
 /-!
 # Faltings 1984 p.421: exact finite-unit orbit-volume factor

@@ -1,6 +1,10 @@
-import Mathlib.LinearAlgebra.FiniteDimensional.Defs
-import Mathlib.FieldTheory.Tower
-import Mathlib.LinearAlgebra.Dimension.Free
+module
+
+public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
+public import Mathlib.FieldTheory.Tower
+public import Mathlib.LinearAlgebra.Dimension.Free
+
+@[expose] public section
 
 /-!
 # Faltings 1984 Theorem 9, printed p.423: d' = μ d

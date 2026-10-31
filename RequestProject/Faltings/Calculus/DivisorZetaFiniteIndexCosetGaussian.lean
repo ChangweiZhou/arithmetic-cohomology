@@ -1,6 +1,10 @@
-import RequestProject.Faltings.Calculus.DivisorZetaClassGaussianSummable
-import Mathlib.Tactic
-import Mathlib.Topology.Algebra.InfiniteSum.Real
+module
+
+public import RequestProject.Faltings.Calculus.DivisorZetaClassGaussianSummable
+public import Mathlib.Tactic
+public import Mathlib.Topology.Algebra.InfiniteSum.Real
+
+@[expose] public section
 
 /-!
 # Faltings 1984 p.421: analytic finite-index / coset correction

@@ -1,5 +1,9 @@
-import RequestProject.Faltings.Calculus.DivisorZetaDirichletUnitRadius
-import Mathlib.Tactic
+module
+
+public import RequestProject.Faltings.Calculus.DivisorZetaDirichletUnitRadius
+public import Mathlib.Tactic
+
+@[expose] public section
 
 /-!
 # Faltings 1984, p.421: true number-field unit balance at ALL places

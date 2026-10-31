@@ -139,6 +139,7 @@ theorem arakelovPrincipal_eq_sum (f : C.X.functionFieldˣ) :
 
 /-! ### Generic degree of a principal divisor -/
 
+omit [IsIntegral C.X] in
 /-- Generic `H⁰ − H¹` ranks are invariant under isomorphism. -/
 theorem arakelovPrincipal_originalHRRank_iso {L M : C.X.Modules} (e : L ≅ M) (q : ℕ) :
     originalHRRank C L q = originalHRRank C M q :=
@@ -386,6 +387,76 @@ theorem arakelovPrincipal_actualIntersection_eq_zero
       (arakelovPrincipal C hregular hSmooth P A f) D = 0 :=
   arakelovPrincipal_pair_eq_zero (ArakelovPairingSpec.actual C hregular hdim hSmooth P A hConnected)
     f hbal D
+
+/-! ### Refinement of the balance off the support of `div f` -/
+
+variable (C hregular hdim) in
+/-- `Σ_{y ∈ p_w} log |f|_w(y)` over the ordered complex points of a horizontal prime `p`. -/
+def arakelovPrincipalPointLogSum (f : C.X.functionFieldˣ) (p : RR.Prime C)
+    (hp : (C.f p.1).asIdeal = ⊥) (w : InfinitePlace K) : ℝ :=
+  letI : IsIntegral (RR.horizontalCartier C hregular hdim p hp).D :=
+    RR.horizontalCartier_isIntegral C hregular hdim p hp
+  ((primeHorizontalOrderedPoints C (RR.horizontalCartier C hregular hdim p hp) w.embedding).map
+    fun y => arakelovLogAbs C w.embedding (f : C.X.functionField) y).sum
+
+variable (C hregular hdim hSmooth P A hConnected) in
+/-- **Green's expansion of `log |f|_w` along a horizontal prime** (the archimedean integration
+by parts), summed over the points `y ∈ p_w`: off the support of `div f`,
+`Σ_q ord_q(f) Σ_{x∈p_w, y∈q_w} g_w(x,y) + deg p · c_w(f) = −Σ_{y∈p_w} log |f|_w(y)`.
+(Pointwise it is `log |f|_w = Σ_q ord_q(f) Σ_{x∈q_w} log G_w(x,·) − c_w(f)`; the summed form
+also uses `#p_w = deg p`.) -/
+def ArakelovPrincipalGreenExpansion (f : C.X.functionFieldˣ) : Prop :=
+  ∀ (p : RR.Prime C) (hp : (C.f p.1).asIdeal = ⊥),
+    p ∉ (actualRRFiniteOrdDivisor C hregular f).support → ∀ w : InfinitePlace K,
+      ∑ q ∈ (actualRRFiniteOrdDivisor C hregular f).support,
+          ((actualRRFiniteOrdDivisor C hregular f q : ℤ) : ℝ) *
+            actualRRPrimeGreenIntersection C hregular hdim hSmooth P A hConnected p q w +
+        RR.primeGenericDegree C hregular hdim p * arakelovPrincipalFibreCoeff C hSmooth P A f w =
+      -arakelovPrincipalPointLogSum C hregular hdim f p hp w
+
+variable (C hregular hdim) in
+/-- **The finite part and the product formula on `K(p)`**: off the support of `div f`, the
+finite Cartier lengths of `div f` along a horizontal prime `p` give
+`Σ_q ord_q(f)·(p,q)_fin = −Σ_{v finite} log |f|_p|_v = Σ_w ε_w Σ_{y∈p_w} log |f|_w(y)`. -/
+def ArakelovPrincipalFiniteProduct (f : C.X.functionFieldˣ) : Prop :=
+  ∀ (p : RR.Prime C) (hp : (C.f p.1).asIdeal = ⊥)
+    (hpf : p ∉ (actualRRFiniteOrdDivisor C hregular f).support),
+      ∑ q ∈ (actualRRFiniteOrdDivisor C hregular f).support.attach,
+          ((actualRRFiniteOrdDivisor C hregular f q.1 : ℤ) : ℝ) *
+            actualRRDistinctPrimeFiniteIntersection C hdim p q.1 (fun h => hpf (h ▸ q.2)) =
+        ∑ w : InfinitePlace K, (w.mult : ℝ) * arakelovPrincipalPointLogSum C hregular hdim f p hp w
+
+/-- Off the support of `div f`, the horizontal row vanishes given Green's expansion and the
+finite product formula. -/
+theorem arakelovPrincipalRow_eq_zero_of_not_mem
+    (f : C.X.functionFieldˣ)
+    (hG : ArakelovPrincipalGreenExpansion C hregular hdim hSmooth P A hConnected f)
+    (hF : ArakelovPrincipalFiniteProduct C hregular hdim f)
+    (p : RR.Prime C) (hp : (C.f p.1).asIdeal = ⊥)
+    (hpf : p ∉ (actualRRFiniteOrdDivisor C hregular f).support) :
+    arakelovPrincipalRow C hregular hdim hSmooth P A hConnected f p = 0 := by
+  rw [arakelovPrincipalRow_split f p hpf, hF p hp hpf, add_assoc, Finset.mul_sum,
+    ← Finset.sum_add_distrib, ← Finset.sum_add_distrib]
+  refine Finset.sum_eq_zero fun w _ => ?_
+  have h := hG p hp hpf w
+  linear_combination (w.mult : ℝ) * h
+
+/-- **M5b from the three named inputs**: Green's expansion and the finite product formula
+off the support, and the balance at the horizontal primes in the support of `div f`. -/
+theorem arakelovPrincipal_pair_eq_zero_of_parts
+    (S : ArakelovPairingSpec C hregular hdim hSmooth P A hConnected)
+    (f : C.X.functionFieldˣ)
+    (hG : ArakelovPrincipalGreenExpansion C hregular hdim hSmooth P A hConnected f)
+    (hF : ArakelovPrincipalFiniteProduct C hregular hdim f)
+    (hS : ∀ p : RR.Prime C, (C.f p.1).asIdeal = ⊥ →
+      p ∈ (actualRRFiniteOrdDivisor C hregular f).support →
+        arakelovPrincipalRow C hregular hdim hSmooth P A hConnected f p = 0)
+    (D : RR.Divisor C) :
+    S.pair (arakelovPrincipal C hregular hSmooth P A f) D = 0 := by
+  refine arakelovPrincipal_pair_eq_zero S f (fun p hp => ?_) D
+  by_cases hpf : p ∈ (actualRRFiniteOrdDivisor C hregular f).support
+  · exact hS p hp hpf
+  · exact arakelovPrincipalRow_eq_zero_of_not_mem f hG hF p hp hpf
 
 end Pairing
 

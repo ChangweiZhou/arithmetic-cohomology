@@ -316,7 +316,7 @@ Research-scale items are marked **[R]**. Estimated total 10–20k lines.
 
 | Step | Content | Size | Notes |
 |---|---|---|---|
-| H0 | `ChartedSpace ℂ M` and `IsManifold 𝓘(ℂ) ω M` from a `FiniteHolAtlas` (charts cover, transitions holomorphic). This gives Mathlib's smooth partitions of unity and bump functions on `M`. | 0.3–0.6k | within reach |
+| H0 | `ChartedSpace ℂ M` and `IsManifold 𝓘(ℂ) ω M` from a `FiniteHolAtlas` (charts cover, transitions holomorphic). This gives Mathlib's smooth partitions of unity and bump functions on `M`. | — | **done**: `atlasChartedSpace`, `atlasIsManifold` (`Theta/Surface/ChartedSpace.lean`) |
 | H1 | The real Hilbert space `L²Ω¹(M)` of measurable 1-forms `aᵢ dz + bᵢ dz̄` transforming by the cocycle, with the norm `Σᵢ ∫ ρᵢ(|aᵢ|²+|bᵢ|²)`. Partition independence is the `formInner_indep` argument (`PartitionIndependence.lean`). Completeness via `Lp`. | 1–2k | within reach |
 | H2 | The subspaces `E = closure{df}` and `E* = closure{⋆df}` for smooth `f`, and Stokes on `M` for smooth forms: `⟨df, ⋆dg⟩ = 0`, reduced to the plane through a smooth partition of unity. | 1–2k | within reach (Green/Stokes in ℂ for compactly supported smooth functions is integration by parts on ℝ²) |
 | H3 **[R]** | Weyl's lemma: a locally L² form orthogonal to `E ⊕ E*` is smooth and harmonic, so locally `α = Re(f dz)` with `f` holomorphic. In the plane: mollification by a radial `ContDiffBump`, plus the mean-value characterisation of weakly harmonic functions. Mathlib has convolution and bumps but no weak-harmonic regularity. | 2–4k | the analytic core |
@@ -328,3 +328,18 @@ The **X_σ alternative** still holds: `abelIntegralPeriods_finrank_eq` with
 `abelUnitDolbeaultH1_real_finrank_eq_dualForms` gives `card κ ≤ genus`. That needs ThetaFamily's Abel* closure to be built,
 plus the bridge `holForms (ofComplexFibre …) ≃ₗ ComplexFibreUnitCorrectedHolomorphicOneForms`. This route is blocked
 until then.
+
+### T6 and T7 (status 2026-10-31)
+
+- **T6 (existence of markings): research-scale, not started.** Downstream results already take the marking
+  `m : SymplecticMarking S κ` as an explicit argument, which is the planned interface.
+- **T7 (Abel–Jacobi): not started.** What exists: `periodLattice_eq_span_loopPeriods` (the periods of closed chart loops
+  span `ℤ^κ + Ωℤ^κ`), `Jac Ω` as a complex manifold, `atlasIsManifold`, and holomorphy of θ along holomorphic
+  period-matrix families. Next steps, all within reach:
+  (a) chart-chain reversal and concatenation into `ChartLoop`s, with additivity of `chartChainIntegral`.
+      Jorgenson's `SurfaceChartChainExtension`/`SurfaceChartChainAppendIntegral` (`appendSegment`) cover one-segment
+      appends and should be vendored first.
+  (b) existence of a chart chain between any two points of a connected `M`.
+  (c) `abelJacobi m p₀ : M → Jac (periodMatrix S m)` is well defined (by (a) and (γ)), and holomorphic: in a chart
+      disc it is a local primitive of the normalised forms.
+  `thetaPullback_degree = g` remains research-scale (θ-metric curvature and Poincaré–Lelong).
