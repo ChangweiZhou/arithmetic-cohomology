@@ -45,8 +45,8 @@ variable {K : Type} [Field K] [NumberField K]
 `RR.divisorSheaf`).** Every locally rank-one module sheaf on `C.X` is isomorphic to the divisor
 sheaf `O(D)` of some divisor `D` on the codimension-one points.
 
-Mathematically true for `C.X` integral, regular, of dimension ≤ 2 (stalks are UFDs:
-`frrCanonical_stalk_uniqueFactorization`); a proof plan with sizes is in `M2_PROBE.md`. -/
+True for `C.X` integral, regular, of dimension ≤ 2: proved as
+`frrCanonical_everyLineIsDivisorial` in `FaltingsCanonicalCartierProof`. -/
 def FrrCanonicalEveryLineIsDivisorial (C : ProjectiveFlatRelativeCurve K) [IsIntegral C.X]
     (hregular : ∀ y : C.X,
       ((IsLocalRing.maximalIdeal (C.X.presheaf.stalk y)).spanFinrank : WithBot ℕ∞) =
