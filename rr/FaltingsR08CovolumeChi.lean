@@ -32,7 +32,8 @@ on `λ(RΓ(X_w, O(nD))) = det Γ(X_w, O(nD))` to equal `actualRRGreenLambdaNorm`
 FRR) plus the frame change `Fin rk → K ⊗ ℝ ≅ Π_w ℂ^rk` (`frrR08_covolume_comap_symm`,
 `frrR08MatrixMap_det` give its Jacobian). (3) `H⁰` torsion free (removes `#H⁰_tors`).
 
-UNCOMPILED (FRR closure ~2100 modules); core compiled (`RECEIPT_2026-10-31_R08_covolume_chi.txt`).
+Compiled in FRR (only fix: `HR (baseHom C₀.f)` → `HR (baseHom (C₀).f)`, notation-before-`.f`); the
+corrected Corollary chain using this adapter is rr/FaltingsR08Corollary.lean.
 -/
 noncomputable section
 set_option quotPrecheck false
