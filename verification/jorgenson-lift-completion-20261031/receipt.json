@@ -1,0 +1,27 @@
+{
+ "slug": "lift-completion",
+ "date": "20261031",
+ "base": "d2b93f4a0b6a35fd3b2f9f82d5de8cdcd36687d5",
+ "scope": "LiftCompletion reduced: kernel-data correction by global differentials, A-normalization of seed families, extension of regular exterior differentials across marked disks, first-kind basis from Fay expansion, assembly with period matrix codexOmega; SeedLift from KernelSewing + ChainDeformation + LiftBilinear.",
+ "hypotheses": "ChainDeformation (push closed chains off the marked disks), LiftBilinear (Riemann bilinear relation for the third-kind seed on the fibre).",
+ "audit_command": "lake env lean Verification/JorgensonLiftCompletionAudit.lean",
+ "sources": {
+  "RequestProject/Jorgenson/Degeneration/LiftCompletion.lean": "cd936f07c0dc6b22b17d5fc34ae3590b40c109c55a8451b44a89bf21a2f64c59",
+  "RequestProject/Jorgenson/Degeneration/LiftCompletionCorrect.lean": "6d1ae73ed1f08b34f1e0bffda51593362181b1c39dcaef6637b86a37e187d75f",
+  "RequestProject/Jorgenson/Degeneration/LiftCompletionExtend.lean": "84329d544ebf21e37119ca50a421547ee32bbfaa1143c5863b22ca7ec9faa917",
+  "RequestProject/Jorgenson/Degeneration/LiftCompletionNormalize.lean": "2f142124b79b5f4dd1f37114a3a0fb4b57cefc8431d24610b63333768bc03a46",
+  "Verification/JorgensonLiftCompletionAudit.lean": "9b6bbd8612830559ab6bfc638121d54cf1fa931b8ca09e50764b20f20fcec918"
+ },
+ "axiom_gate": {
+  "gate": "listed_axiom_receipts",
+  "expected_count": 11,
+  "observed_count": 11,
+  "missing": {},
+  "unexpected": {},
+  "violations": [],
+  "lean_errors": false,
+  "passed": true,
+  "scope": "Only declarations explicitly listed in the audit source."
+ },
+ "passed": true
+}
