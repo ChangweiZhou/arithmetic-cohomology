@@ -217,6 +217,7 @@ theorem faltingsZeta_pair_vertical_mem_zmultiples (L : RR.Divisor C) (c : PrimeZ
   unfold finiteKernelPair
   rw [Finsupp.sum_single_index (by simp), Int.cast_one, one_mul]
   refine sum_mem fun q _ => ?_
+  show (L.1 q : ℝ) * κz c q ∈ _
   rw [← zsmul_eq_mul]
   exact zsmul_mem (faltingsZeta_kernel_mem_zmultiples C hregular hdim hSmooth P A hConnected
     c hc q) _
@@ -261,7 +262,7 @@ theorem faltingsZetaHeight_eq_sum (d : PrimeZ →₀ ℤ) :
       faltingsZetaHeight C hregular hdim hSmooth P A hConnected L
         (d.sum (fun c n => Finsupp.single c n)) := by
     rw [Finsupp.sum_single]
-  rw [hd, map_finsupp_sum]
+  rw [hd, map_finsuppSum]
   apply Finsupp.sum_congr
   intro c _
   rw [← Finsupp.smul_single_one, map_zsmul, zsmul_eq_mul]
@@ -312,6 +313,7 @@ theorem faltingsZetaHeight_eq_zero_of_mem (e : PrimeZ →₀ ℤ)
   intro c hc
   obtain ⟨𝔭, -, h0⟩ := (mem_faltingsZetaMinusTwoLattice_iff C hregular hdim hSmooth P A
     hConnected L e).mp he (Finset.mem_coe.mpr hc)
+  show (e c : ℝ) * _ = 0
   rw [h0, mul_zero]
 
 /-- The generic degree as an additive map. -/
@@ -330,6 +332,7 @@ theorem faltingsZetaDegree_eq_zero_of_mem (e : PrimeZ →₀ ℤ)
   intro c hc
   have hc' := (mem_faltingsZetaMinusTwoLattice_iff C hregular hdim hSmooth P A hConnected L e).mp
     he (Finset.mem_coe.mpr hc)
+  show (e c : ℝ) * _ = 0
   rw [RR.primeGenericDegree_vertical C hregular hdim c
     ((mem_faltingsZetaMinusTwoSet_iff C hregular hdim hSmooth P A hConnected L c).mp hc').1,
     mul_zero]
@@ -379,8 +382,11 @@ theorem faltingsZetaDegree_eq_of_mk_eq (d d' : PrimeZ →₀ ℤ)
 /-- The effective finite divisors `D_f ≥ 0`. -/
 def faltingsZetaEffectiveCone : AddSubmonoid (PrimeZ →₀ ℤ) where
   carrier := {d | 0 ≤ d}
-  add_mem' := fun ha hb => add_nonneg ha hb
-  zero_mem' := le_refl (0 : PrimeZ →₀ ℤ)
+  add_mem' := fun {a b} (ha : 0 ≤ a) (hb : 0 ≤ b) => show 0 ≤ a + b from add_nonneg ha hb
+  zero_mem' := show (0 : PrimeZ →₀ ℤ) ≤ 0 from le_refl _
+
+theorem mem_faltingsZetaEffectiveCone (d : PrimeZ →₀ ℤ) :
+    d ∈ faltingsZetaEffectiveCone C ↔ 0 ≤ d := Iff.rfl
 
 /-- **The effective-divisor monoid modulo the (−2)-curves.** -/
 def faltingsZetaEffectiveMonoid :
@@ -402,9 +408,9 @@ theorem mem_faltingsZetaEffectiveClasses_iff (n : ℕ)
         (d : FaltingsZetaClass C hregular hdim hSmooth P A hConnected L) = x := by
   constructor
   · rintro ⟨⟨d, hd, rfl⟩, hn⟩
-    exact ⟨d, hd, hn, rfl⟩
+    exact ⟨d, (mem_faltingsZetaEffectiveCone C d).mp hd, hn, rfl⟩
   · rintro ⟨d, hd, hn, rfl⟩
-    exact ⟨⟨d, hd, rfl⟩, hn⟩
+    exact ⟨⟨d, (mem_faltingsZetaEffectiveCone C d).mpr hd, rfl⟩, hn⟩
 
 /-- **Faltings' `ζ(L, d, s)`** (p.420): `Σ exp(−s⟨L, D⟩)` over the effective finite divisors of
 degree `n` modulo the (−2)-curves. A `tsum`; convergence is Theorem 8 (Z13). -/
@@ -428,7 +434,7 @@ theorem faltingsZetaClassHeight_nonneg
     (hx : x ∈ faltingsZetaEffectiveMonoid C hregular hdim hSmooth P A hConnected L) :
     0 ≤ faltingsZetaClassHeight C hregular hdim hSmooth P A hConnected L x := by
   obtain ⟨d, hd, rfl⟩ := hx
-  exact h.pos _ ⟨hd, le_refl _⟩
+  exact h.pos _ ⟨(mem_faltingsZetaEffectiveCone C d).mp hd, le_refl _⟩
 
 /-- Under d10, each term of `ζ(L, n, s)` has norm `≤ 1` for `Re s ≥ 0`. -/
 theorem faltingsZeta_term_norm_le_one
@@ -449,6 +455,7 @@ def FaltingsZetaVerticalEffective (d : PrimeZ →₀ ℤ) : Prop :=
 
 /-- The vertical primes over places of norm `≤ M` form a finite set (A01: finitely many
 components per fibre). -/
+include hregular in
 theorem faltingsZeta_vertical_normLe_finite (M : ℕ) :
     {c : PrimeZ | ∃ hc : (C.f c.1).asIdeal ≠ ⊥,
       Ideal.absNorm (faltingsZetaPlace C c hc).asIdeal ≤ M}.Finite := by
@@ -580,8 +587,7 @@ theorem faltingsZeta_locallyFinite_fixedPart
     (fun y => (H : FaltingsZetaClass C hregular hdim hSmooth P A hConnected L) + y)).subset
   rintro x ⟨d, hd, rfl, hT⟩
   refine ⟨(d : FaltingsZetaClass C hregular hdim hSmooth P A hConnected L), ⟨d, hd, rfl, ?_⟩, ?_⟩
-  · rw [faltingsZetaClassHeight_mk, QuotientAddGroup.mk_add, map_add,
-      faltingsZetaClassHeight_mk] at hT
+  · rw [faltingsZetaClassHeight_mk, map_add] at hT
     rw [faltingsZetaClassHeight_mk]
     linarith
   · rw [QuotientAddGroup.mk_add]
