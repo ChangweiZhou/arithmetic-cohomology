@@ -1368,3 +1368,16 @@ of the dual basis `η_m` with `η_m(P_l) = δ_{ml}`, chain image = `incΩ_{0,Q} 
 `complexFibreRRChartAt` and the partition chart for form values (`τ'`) and residue metric (`|τ'|⁻¹`), then
 `IsSystem.chain` + IsoAt at `(0,Q)` give `ν(ΣP−Q) = 1/R(P,Q) = exp(−δ/8)/‖θ‖(ΣP−Q)` under
 `ν(0)·|det 1|·|det ω_ON| = 1`; est. 0.6–0.9k); (3) T1-i in degree g−1 via `IsSystem.swap`.
+
+### CONTINUATION NOTE (follow-up 31, D03 in progress): `rr/FaltingsLambdaD03.lean` (no roots entry yet)
+Convention (docstring of the file): our λ(D) = ΛL(D) ⊗ ΛΩ(D) = Faltings' λ(H⁰)⊗λ(H¹)^{-1} via Serre duality; ν(D) = ‖1‖ when
+L = Ω = 0; normalization ν(0)·volAbs(![1])·volAbs(ω_ON in Ω(0)) = 1. Target: `xSigma_chain_norm`: ν(ΣP−Q)·R(P,Q) = 1, then with
+D04's spec: ν(ΣP−Q) = exp(−δ/8)/‖θ‖(ΣP−Q) (Faltings' printed form) and ν⁻¹ = exp(δ/8)‖θ‖.
+Done in the file: chainDiv_eq_Ico/chainDiv_apply_cases (E_k = Σ_{m∈Ico k g} P_m − Q), wProd (multiplicative fibre products).
+Steps left (all designed): (1) ratio tendsto in any frame chart (copy `hlim` of `xSigmaGreen_resNorm_pos`) and chart change
+r_j = |τ'| r_i (compose with T = φ_i⁻¹ ≫ φ_j, slope → τ'); (2) dual basis η_m = Σ_a (M⁻¹)_{m a} b_a in holForms S
+(η_m(P_l) = δ), moved to Ω(0) by `complexFibreFormsEquivPartitionHolForms.symm` + ofEq `complexFibreAnalyticOmegaSubmodule_zero`;
+ω_m := xSigmaOmegaRestrict E_{m+1} 0 η_m (order condition from η_m(P_l) = 0); res_m ω_m = η_m in MDol chart = τ'_m;
+(3) IsSystem.chain with Qs m = P_m, F_g = eqΩ ∘ incΩ_{0,Q} ∘ η ∘ rev (ext off T = image ∪ {Q}), volAbs perm-invariant;
+(4) IsoAt at (0,Q) (L-jump, lead(const 1) = 1, κ(0,Q) = 1, L(−Q) = 0 from finrank L(0) = 1); finrank Ω(D) = 0 by the
+Ω-step count; (5) algebra: Πκ_k/Π|res_k| = pairProd/(Π r_part(P_k) Π G(Q,P_k)), Ioi↔Ico via Fin.map_valEmbedding_Ioi.
