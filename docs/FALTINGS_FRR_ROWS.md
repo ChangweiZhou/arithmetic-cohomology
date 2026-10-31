@@ -221,9 +221,20 @@ either tree.
 ## wF1 · handoff (end of session 2, 2026-10-31)
 
 Done: E09D (`ebb36326b`), E09T (`ac3394e51`, the Tate curve at the cusp), E08C (the intersection core of E08).
-Next, in order:
-1. E09 (b'): the Weierstrass node of the specialised Tate curve has thickness v(q₀), i.e. its local ring is
-   R[x,y]_𝔪/(xy − q₀·unit). Then an n-gon model with n singular points (n charts R[x,y]/(xy − ϖ)).
-2. Instantiate `frrE08_self_pair_zero` on FRR's `faltingsModuliPairing`, using the adapter scratch tree
-   `/home/user/wt-frr1-scratch/adapt`. A01 (F_v·K) and A02 enter as hypotheses, listed as open.
-3. C01: compile the proposed shape against FRR's closure.
+Next, in order (coordinator-confirmed after E09T/E08C verification):
+1. E09 (b'), node thickness. Proof plan for the specialised Tate equation f = y² + xy − x³ − a₄x − a₆ over a
+   complete DVR (a₄ = q₀·A, a₆ = −q₀·unit, by `frrTate_Δ_eq`'s factorisation of a₄, a₆ through X):
+   - Thickness is the Jacobian quotient R[x,y]_𝔪/(f, f_x, f_y). Here f_y = 2y + x, so x = −2y, and
+     f_x = y − 3x² − a₄ becomes h(y) = y − 12y² − a₄.
+   - h′ = 1 − 24y is a unit on 𝔪, so Hensel gives a unique root y₀ ∈ (q₀). Note that 𝔪 = (y, ϖ).
+   - The quotient is R/(g(y₀)) with g(y) = −y² + 8y³ + 2a₄y − a₆. Then g(y₀) = q₀·unit, so the thickness is
+     v(q₀) = v(Δ_min).
+   - Model check, easy: for xy − c the Jacobian ideal is (x, y, c), so the quotient is R/(c).
+   - Then the n-gon: charts R[x,y]/(xy − ϖ), with n singular points, against FRR's `faltingsNoetherNodeCount`.
+     This needs a scheme model, which is the hard part.
+2. Instantiate `frrE08_self_pair_zero` on FRR's `faltingsModuliPairing N X` with K = `frrCanonicalOmegaRel`, in
+   `/home/user/wt-frr1-scratch/adapt` against byte-identical copies of rr/FaltingsModuliMinimal.lean's closure. A01
+   ((F_v, K) = 0, via `FaltingsHodgeFullFibreInput`) and A02 enter as hypotheses, listed as open. `hmin` is
+   `FaltingsModuliMinimal` (mind FRR's double-namespace name until they fix it).
+3. C01: compile the proposed shape, then the adjunction itself. This needs deg ω|_D (FRR's
+   `actualRRVerticalSelfRestrictionDegree`) and χ_{κ(v)}(O_D) for vertical D.
