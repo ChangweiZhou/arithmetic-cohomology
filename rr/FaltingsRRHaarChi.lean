@@ -63,6 +63,7 @@ variable [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]
 variable (B : Submodule ℤ F) (A : Submodule ℤ E)
   [DiscreteTopology B] [IsZLattice ℝ B] [DiscreteTopology A] [IsZLattice ℝ A]
 
+omit [MeasurableSpace E] [BorelSpace E] [MeasurableSpace F] [BorelSpace F] in
 /-- The product of two full lattices, as a span of the product basis. -/
 theorem actualRRLattice_prod_eq_span :
     B.prod A = Submodule.span ℤ (Set.range
@@ -71,9 +72,11 @@ theorem actualRRLattice_prod_eq_span :
   rw [actualRRSpan_prod_basis, (Module.Free.chooseBasis ℤ B).ofZLatticeBasis_span ℝ,
     (Module.Free.chooseBasis ℤ A).ofZLatticeBasis_span ℝ]
 
+omit [MeasurableSpace E] [BorelSpace E] [MeasurableSpace F] [BorelSpace F] in
 instance actualRRLattice_prod_discrete : DiscreteTopology (B.prod A) := by
   rw [actualRRLattice_prod_eq_span]; infer_instance
 
+omit [MeasurableSpace E] [BorelSpace E] [MeasurableSpace F] [BorelSpace F] in
 instance actualRRLattice_prod_isZLattice : IsZLattice ℝ (B.prod A) where
   span_top := by
     rw [actualRRLattice_prod_eq_span]
@@ -253,7 +256,9 @@ variable {M : Type*} [AddCommGroup M] [Module (𝓞 K) M]
 /-- **Faltings' `χ(M)`** (p. 405) for a finitely generated `O_K`-module `M` with a realization
 `j : M → E` of `M ⊗ ℝ / M` (its image is the lattice `M_free`) and a Haar measure `μ` on `E`:
 `χ(M) = −log(covol(j M, μ) / #M_tors) + rank(M)·log covol(O_K)`. -/
-def actualRRHaarChi (j : M →ₗ[ℤ] E) (μ : Measure E) : ℝ :=
+def actualRRHaarChi (K : Type*) [Field K] [NumberField K] {M : Type*} [AddCommGroup M]
+    [Module (𝓞 K) M] {E : Type*} [NormedAddCommGroup E] [MeasurableSpace E]
+    (j : M →ₗ[ℤ] E) (μ : Measure E) : ℝ :=
   -Real.log (ZLattice.covolume (LinearMap.range j) μ /
       (Nat.card (Submodule.torsion (𝓞 K) M) : ℝ)) +
     (Module.finrank (𝓞 K) M : ℝ) * Real.log (actualRRBaseCovolume K)
@@ -262,7 +267,7 @@ variable (j : M →ₗ[ℤ] E) [DiscreteTopology (LinearMap.range j)] [IsZLattic
   (μ : Measure E) [Measure.IsAddHaarMeasure μ]
 
 theorem actualRRHaarChi_expand [Finite (Submodule.torsion (𝓞 K) M)] :
-    actualRRHaarChi j μ =
+    actualRRHaarChi K j μ =
       -Real.log (ZLattice.covolume (LinearMap.range j) μ) +
         Real.log (Nat.card (Submodule.torsion (𝓞 K) M) : ℝ) +
         (Module.finrank (𝓞 K) M : ℝ) * Real.log (actualRRBaseCovolume K) := by
@@ -273,7 +278,7 @@ theorem actualRRHaarChi_expand [Finite (Submodule.torsion (𝓞 K) M)] :
 
 /-- Rescaling the Haar measure by `a > 0` changes `χ` by `−log a`. -/
 theorem actualRRHaarChi_smul [Finite (Submodule.torsion (𝓞 K) M)] (a : ℝ) (ha : 0 < a) :
-    actualRRHaarChi j (ENNReal.ofReal a • μ) = actualRRHaarChi j μ - Real.log a := by
+    actualRRHaarChi K j (ENNReal.ofReal a • μ) = actualRRHaarChi K j μ - Real.log a := by
   have hc := ZLattice.covolume_ne_zero (LinearMap.range j) μ
   have ht : (Nat.card (Submodule.torsion (𝓞 K) M) : ℝ) ≠ 0 := by
     exact_mod_cast (Nat.card_pos.ne' : Nat.card _ ≠ 0)

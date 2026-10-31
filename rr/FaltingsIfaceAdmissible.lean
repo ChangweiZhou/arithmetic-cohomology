@@ -181,7 +181,8 @@ theorem arakelovAdmissibleOn_const (U : Set Pt) (a : ℝ) :
     complexFibreGlobalAreaMeasure_integrable C σ hSmooth O P A _
       (complexFibreSmoothScalar_continuous C σ hSmooth _)
   refine ⟨hL.const_mul _, ?_⟩
-  rw [integral_const_mul, arakelovFaltingsLaplacian_integral_zero]
+  rw [integral_const_mul, arakelovFaltingsLaplacian_integral_zero, zero_div, Complex.ofReal_zero,
+    zero_mul, mul_zero]
 
 end Local
 end ArithCoh.Faltings.RiemannRochConstruction
