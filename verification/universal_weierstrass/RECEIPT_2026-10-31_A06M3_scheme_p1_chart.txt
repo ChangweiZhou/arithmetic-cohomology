@@ -1,0 +1,32 @@
+# Receipt (A06, targeted: listed modules' oleans deleted and rebuilt; imports covered by lake)
+date_utc: 2026-10-31T14:30:09Z
+git_head_before_commit: 8689939196b0244fa1ddb2c08c9babf4698663a4
+lean: Lean (version 4.28.0, x86_64-unknown-linux-gnu, commit 7e01a1bf5c70fc6167d49c345d3bf80596e9a79b, Release)
+lake: Lake version 5.0.0-src+7e01a1b (Lean version 4.28.0)
+mathlib checkout HEAD: 8f9d9cff6bd728b17a24e163c9402775d9e6a365
+
+## sha256 of checked sources
+a5750e99f2442128c380dc55f9dc0dbcc6c087eeaeda614eac97e2eb8bcab8b7  RequestProject/Deligne/SchemeP1Chart.lean
+756a40c934e9b6003c2224562d0835d938d8bb94746248430c10cb723c433f53  RequestProject/Deligne/ComplexFibreOmegaChart.lean
+5c9c05791aa66979d60a49fc81b529a818d04076b08836118abf3bb08b1cc2f2  Verification/DeligneA06M3Audit.lean
+
+## command 1: lake build RequestProject.Deligne.SchemeP1Chart RequestProject.Deligne.ComplexFibreOmegaChart
+Build completed successfully (8283 jobs).
+exit_code: 0
+
+## command 2: lake env lean Verification/DeligneA06M3Audit.lean
+'ArithCoh.Deligne.A06.frameLin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.A06.SchemeP1Chart.hloc0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.A06.SchemeP1Chart.hloc1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.A06.SchemeP1Chart.inj0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.A06.SchemeP1Chart.inj1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.A06.SchemeP1Chart.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.A06.SchemeP1Chart.frameSections' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.A06.ComplexFibreOmegaChart.toChartModel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.A06.arakelovAlgebraicSerreDualityRank_of_omegaChart' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+exit_code: 0
+
+## source scan: grep -nwE sorry|admit|axiom|unsafe|implemented_by|native_decide (lines containing #print axioms removed)
+(no matches)

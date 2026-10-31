@@ -41,6 +41,26 @@ with vanishing `H¹`, through restriction-compatible section identifications (`C
 open of `X_σ`. `A06.arakelovAlgebraicSerreDualityRank_of_chartModel` proves FRR's statement from
 `ComplexFibreChartModel C σ`. That structure holds only section-level data: a `P1Cover ℂ`,
 `OmegaData`, affine `U ⊔ V = ⊤`, and `ChartSections` for `𝒪` and `omegaAdj C`.
+**Proved (M3, receipt `verification/universal_weierstrass/RECEIPT_2026-10-31_A06M3_scheme_p1_chart.txt`).**
+`A06.arakelovAlgebraicSerreDualityRank_of_omegaChart` (`Deligne/ComplexFibreOmegaChart.lean`)
+proves FRR's statement from exactly two inputs.
+(a) `Ch : SchemeP1Chart (baseHom (complexFibreMap C₀ σ))` with
+`[Module.Finite ℂ[X] Ch.A0] [Module.IsTorsionFree ℂ[X] Ch.A0]` and the same for `A1`. Concretely:
+affine `U ⊔ V = ⊤`, `U ⊓ V = D(x) = D(y)`, `xy = 1`, and `Γ(U)` finite torsion-free over `ℂ[x]`.
+(b) `ComplexFibreOmegaChart C σ Ch`: `Ω : OmegaData Ch.cover` together with frames of
+`complexLine (omegaAdj C)` on `U` and `V` whose overlap transition is `Ω.w`.
+From these, the `P1Cover` (`SchemeP1Chart.cover`, via `P1Cover.ofField`) and all `𝒪` data are
+constructed (`Deligne/SchemeP1Chart.lean`).
+**Remaining open, precisely.** (a) The choice of two linear forms `ℓ₀`, `ℓ₁` with no common zero
+on `X_σ` makes `U = D₊(ℓ₀)`, `V = D₊(ℓ₁)` and `x = ℓ₁/ℓ₀`. What must still be proved is that
+`Γ(X_σ ∩ D₊(ℓ₀))` is finite over `ℂ[x]`, i.e. that the projection is finite (proper +
+quasi-finite), and that it is torsion-free, which follows from reducedness under `hSmooth` when
+no component lies in a fibre. (b) The core: `omegaAdj C|_U` is free with a generator `η₀` whose
+trace functional generates `Hom_{ℂ[x]}(Γ(U), ℂ[x])` (`PrincipalTraceDual`,
+`OmegaData.ofPrincipal`), and the same on `V`, with ratio `w`. A further point: `ω` need not be
+trivial on `D₊(ℓ₀)` for an arbitrary choice of `ℓ₀`, so the charts must be chosen to trivialize
+`omegaAdj` too.
+
 **Scope (coordinator, 2026-10-31).** FRR's consumers have `hSmooth`, so the final theorem may
 assume `hSmooth` (and geometric irreducibility). It still has to be *algebraic* Serre duality.
 FRR uses it to prove GAGA in degree 1, so the analytic duality route is circular.

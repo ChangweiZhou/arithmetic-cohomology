@@ -38,6 +38,25 @@ Consumer adapter `docs/consumer_patches/FaltingsModuliBoundaryCoefficientsOneCon
 cannot be stated at the canonical `N` until FRR defines `lambdaOmega`, `lambdaOmega2`,
 `thetaNorm`, `detNorm`.** See `docs/FALTINGS_NOETHER_MODULI_ROWS.md` § N12-C.
 
+## Claude worker A06 M3, 2026-10-31: `P1Cover` and `𝒪` chart sections from a ring chart of `X_σ`
+
+Proved (axioms [propext, Classical.choice, Quot.sound]; receipt
+`verification/universal_weierstrass/RECEIPT_2026-10-31_A06M3_scheme_p1_chart.txt`, audit
+`Verification/DeligneA06M3Audit.lean`):
+* `A06.SchemeP1Chart` (`Deligne/SchemeP1Chart.lean`): two affine opens `U ⊔ V = ⊤` of a scheme over
+  a field `k`, with `U ⊓ V = D(x) = D(y)` and `xy = 1`. The file proves `hloc0`/`hloc1`
+  (localization at `x`/`y`), `inj0`/`inj1` (restriction is injective when the chart is
+  torsion-free over `k[x]`), `cover : P1Cover k` (via `P1Cover.ofField`, when the charts are finite
+  and torsion-free), and `frameSections` (local frames with transition `w` give `ChartSections`).
+* `A06.ComplexFibreOmegaChart.toChartModel`, `A06.arakelovAlgebraicSerreDualityRank_of_omegaChart`
+  (`Deligne/ComplexFibreOmegaChart.lean`): FRR's statement, verbatim, from (a) a
+  `SchemeP1Chart` of `X_σ` with finite torsion-free chart rings and (b) `ComplexFibreOmegaChart`.
+  Here (b) is `OmegaData` on `Ch.cover` together with frames of `omegaAdj C` on `U` and `V` whose
+  transition is `Ω.w`. The `P1Cover` and the `𝒪` side are no longer inputs.
+
+OPEN: (a) for the actual `X_σ`, i.e. a finite projection to `ℙ¹`; (b) `omegaAdj C|_{X_σ}` is
+the trace dual. `arakelovAlgebraicSerreDualityRank_proof` (unconditional) is NOT provided.
+
 ## Claude worker A06 M2, 2026-10-31: `HR = Čech` on two charts, ℂ-linearly; chart model for FRR
 
 Proved (axioms [propext, Classical.choice, Quot.sound]; receipt
