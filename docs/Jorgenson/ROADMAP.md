@@ -748,3 +748,10 @@ genera on X_σ (`Faltings/Support/RRAllGenera.lean`, `ComplexFibreAnalyticRR*`),
 "every line bundle is O(D)" on the arithmetic surface, and jacobian-claude's
 `exists_meromorphic_of_oneChain` as a blueprint for Abel ⇐. Neither (i) nor (ii) exists for
 analytic line cocycles, and the plumbed fibres are not X_σ.
+
+### T5 finding: capped-base metric mismatch (2026-10-31)
+`Gluing/DirichletCancelMetric.lean`: the fibre's `flatNeckDensity` and the capped base's
+`cappedDensity'` use different cutoffs (`endCutoff ∘ log` vs `outerCut`) on the band 1/4 < |z| < 1/2,
+so X° in the fibre is not isometric to X° in the capped base and the Dirichlet terms would not
+cancel. Fix: rebuild `cappedBaseWeight'` from `matchedCappedDensity` (proved to match the fibre
+density and to be the convex cap on |z| ≤ 1/4) and re-prove the convex-cap gate for it.

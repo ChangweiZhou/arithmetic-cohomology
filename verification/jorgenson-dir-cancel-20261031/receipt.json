@@ -1,0 +1,26 @@
+{
+ "slug": "dir-cancel",
+ "date": "20261031",
+ "base": "73f0566fd217f6e15679072ff1e94fe47967b7e2",
+ "scope": "B6-T5: Dirichlet cancellation hdelta from decoupling (Split: resolvent and spectral trace add over components) and transport (Iso: spectral traces equal); finding: the fibre and capped-base exterior metrics differ on the band 1/4 < |z| < 1/2 (different cutoffs); repaired matchedCappedDensity agreeing with the fibre density and equal to the convex cap inside.",
+ "hypotheses": "Rebuild the capped weight from matchedCappedDensity and re-prove the convex-cap gate; concrete Split and Iso on the atlas surfaces (needs the concrete trace map); compact resolvents of the pieces.",
+ "audit_command": "lake env lean Verification/JorgensonDirCancelAudit.lean",
+ "sources": {
+  "RequestProject/Jorgenson/Gluing/DirichletCancelForm.lean": "e179193a9f08ceb70f198521416fcd8b6fe9516e4c025c9d5816b517217af5b2",
+  "RequestProject/Jorgenson/Gluing/DirichletCancelMetric.lean": "329c068f85017840f14fec15e0b6951087ce0e89e9ad69820074aac97f60a352",
+  "RequestProject/Jorgenson/Gluing/DirichletCancelTrace.lean": "9b8424c7a55c12898b6c9b64ca26b4acda6606d87348dabb6f61dbda38a38c21",
+  "Verification/JorgensonDirCancelAudit.lean": "948d5a10af45bd253d949e40f8e3d88411391783fffd07c9a45cf1735a62f293"
+ },
+ "axiom_gate": {
+  "gate": "listed_axiom_receipts",
+  "expected_count": 73,
+  "observed_count": 73,
+  "missing": {},
+  "unexpected": {},
+  "violations": [],
+  "lean_errors": false,
+  "passed": true,
+  "scope": "Only declarations explicitly listed in the audit source."
+ },
+ "passed": true
+}
