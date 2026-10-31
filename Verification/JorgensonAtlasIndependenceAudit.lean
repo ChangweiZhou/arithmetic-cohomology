@@ -1,0 +1,35 @@
+import RequestProject.Jorgenson.Surface.AtlasIndependencePlumbing
+import RequestProject.Jorgenson.Surface.AtlasIndependenceBiholomorphic
+
+-- spectral layer
+#print axioms ArithCoh.Archimedean.AtlasPort.AtlasIndependence.finrankMatch_of_unitary
+#print axioms ArithCoh.Archimedean.AtlasPort.AtlasIndependence.spectralZeta_eqOn_of_finrankMatch
+#print axioms ArithCoh.Archimedean.AtlasPort.AtlasIndependence.zetaDeterminant_eq_of_finrankMatch
+#print axioms ArithCoh.Archimedean.AtlasPort.AtlasIndependence.zetaZero_eq_of_finrankMatch
+#print axioms ArithCoh.Archimedean.AtlasPort.AtlasIndependence.vol_eq_of_finrankMatch
+#print axioms ArithCoh.Archimedean.AtlasPort.AtlasIndependence.zeroModes_card_eq
+#print axioms ArithCoh.Archimedean.AtlasPort.AtlasIndependence.paperLogDet_eq_of_finrankMatch
+#print axioms ArithCoh.Archimedean.AtlasPort.AtlasIndependence.paperStructureConst_eq_of_finrankMatch
+-- operator layer
+#print axioms ArithCoh.Archimedean.AtlasPort.AtlasIndependence.EnergySectionEquiv.resolvent_l2Unitary
+#print axioms ArithCoh.Archimedean.AtlasPort.AtlasIndependence.resolventUnitarilyEquivalent_of_sectionEquiv
+#print axioms ArithCoh.Archimedean.AtlasPort.AtlasIndependence.spectralInvariants_of_sectionEquiv
+-- partition independence
+#print axioms ArithCoh.Archimedean.AtlasPort.AtlasIndependence.ChartWeightFamily.familyIntegral_eq
+#print axioms ArithCoh.Archimedean.AtlasPort.AtlasIndependence.partitionEnergySectionEquiv
+#print axioms ArithCoh.Archimedean.AtlasPort.AtlasIndependence.spectralInvariants_partition_indep
+#print axioms ArithCoh.Archimedean.AtlasPort.AtlasIndependence.zetaDeterminant_partition_indep
+-- sub-atlas / common atlas
+#print axioms ArithCoh.Archimedean.AtlasPort.AtlasIndependence.restrictSectionEquiv
+#print axioms ArithCoh.Archimedean.AtlasPort.AtlasIndependence.restrictEnergySectionEquiv
+#print axioms ArithCoh.Archimedean.AtlasPort.AtlasIndependence.spectralInvariants_of_common_atlas
+-- scalar + plumbing
+#print axioms ArithCoh.Archimedean.AtlasPort.AtlasIndependence.scalar_spectralInvariants_of_union
+#print axioms ArithCoh.Archimedean.AtlasPort.AtlasIndependence.plumbing_spectralInvariants_eq_surfaceScalar
+#print axioms ArithCoh.Archimedean.AtlasPort.AtlasIndependence.plumbingZetaDeterminant_eq_surfaceScalar
+#print axioms ArithCoh.Archimedean.AtlasPort.AtlasIndependence.plumbing_surfaceStructureConst_eq
+#print axioms ArithCoh.Archimedean.AtlasPort.AtlasIndependence.plumbingPaperJ_eq_finiteAtlas
+-- biholomorphism
+#print axioms ArithCoh.Archimedean.AtlasPort.AtlasIndependence.pullbackSectionEquiv
+#print axioms ArithCoh.Archimedean.AtlasPort.AtlasIndependence.pullbackEnergySectionEquiv
+#print axioms ArithCoh.Archimedean.AtlasPort.AtlasIndependence.spectralInvariants_pullback

@@ -1,0 +1,29 @@
+{
+ "slug": "atlas-independence",
+ "date": "20261031",
+ "base": "7a65714170c0ee84c50edb582161db2ab077fa77",
+ "scope": "Atlas/partition independence and biholomorphism invariance of the AtlasPort zeta determinant, zeta(0), Weyl volume, zero-mode count, paperLogDet and paperStructureConst: finrank match / unitary resolvent equivalence, energy-preserving section equivalences, partition independence of chart integrals, restriction to covering sub-atlases with common atlas data, pullback along homeomorphisms; plumbingZetaDeterminant equals the scalar determinant inside plumbingPaperJ.",
+ "hypotheses": "Single packaged biholomorphism-plus-atlas-change theorem; spin-line union atlas on plumbing fibres.",
+ "audit_command": "lake env lean Verification/JorgensonAtlasIndependenceAudit.lean",
+ "sources": {
+  "RequestProject/Jorgenson/Surface/AtlasIndependenceBiholomorphic.lean": "801102c6e6f4057467235a45e4efa54da59250be1e8fe4eb3aaf444f2c6fc3f1",
+  "RequestProject/Jorgenson/Surface/AtlasIndependencePartition.lean": "559b04141e5a904fd53d04cacf5e66455c32e19cb93df04e585970c930cd24eb",
+  "RequestProject/Jorgenson/Surface/AtlasIndependencePlumbing.lean": "4c3c0f7b8637a01cc3c84531b3507af49ab1e77c5c5d98f5db82ba686382f849",
+  "RequestProject/Jorgenson/Surface/AtlasIndependenceRestrict.lean": "ce066564500976ba0c870cba0331fae96cfba60e097d1f935bccf0a23972dddc",
+  "RequestProject/Jorgenson/Surface/AtlasIndependenceSpectral.lean": "210fe90b705c600cb19578013da416ea2eceee1d270850215000340575eb2762",
+  "RequestProject/Jorgenson/Surface/AtlasIndependenceTransport.lean": "ae97bba73f9635b11667b024bef27db36be781687b16d378a568b20a9acb0c69",
+  "Verification/JorgensonAtlasIndependenceAudit.lean": "d5cd5a0d9d101890d1b18c81626aa321cedcf5a3d5e9ae688bff29da4252579a"
+ },
+ "axiom_gate": {
+  "gate": "listed_axiom_receipts",
+  "expected_count": 26,
+  "observed_count": 26,
+  "missing": {},
+  "unexpected": {},
+  "violations": [],
+  "lean_errors": false,
+  "passed": true,
+  "scope": "Only declarations explicitly listed in the audit source."
+ },
+ "passed": true
+}
