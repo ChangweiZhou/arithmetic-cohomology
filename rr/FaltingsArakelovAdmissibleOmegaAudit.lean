@@ -1,0 +1,29 @@
+import FaltingsArakelovAdmissibleOmega
+
+/-! Axiom audit for M4 (G05): the residue metric on ω is admissible for μ_Ar. -/
+
+open ArithCoh.Archimedean ArithCoh.Faltings.RiemannRochConstruction
+
+-- calculus on ℂ × ℂ
+#print axioms arakelovSecondFDeriv_comp_clm
+#print axioms arakelovSecondFDeriv_comp_affine
+#print axioms arakelovLaplacian_diagonal
+#print axioms arakelovMixedWirtinger_ofReal_re
+#print axioms arakelovLaplacian_ofReal_log_norm
+-- residue log-norm and diagonal regularization
+#print axioms arakelovOmegaResidueMetric_frameLogNorm
+#print axioms arakelovOmegaRegularPart_exp_eq
+#print axioms arakelovOmegaResidueMetric_frameLogNorm_chart
+-- Laplacians of the regular part
+#print axioms arakelovGreenLog_chart_laplacian
+#print axioms arakelovGreenRegularPart_symm
+#print axioms arakelovGreenRegularPart_laplacian₂
+#print axioms arakelovGreenRegularPart_laplacian₁
+#print axioms arakelovGreenRegularPart_laplacian_diagonal
+-- assembly
+#print axioms arakelovArakelovArea_real_univ
+#print axioms arakelovOmegaResidue_chart_laplacian
+#print axioms arakelovContMDiffAt_of_chart
+#print axioms arakelovExists_smooth_cutoff
+#print axioms arakelovOmegaResidueMetric_framed_admissibleOfDegree
+#print axioms arakelovOmegaResidueMetric_omegaAdmissible

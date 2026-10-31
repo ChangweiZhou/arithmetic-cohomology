@@ -16,12 +16,18 @@ Single complex fibre `X_σ`, any smooth area density `A`, `μ = μ_A`, `V = μ(X
 * `arakelovLogExpansion_of_local`: if `F = Σ_P n_P log G(P,·) + s` off a finite set, with `s`
   real smooth and `Δ_F s = 0`, then off that set `F = Σ_P n_P log G(P,·) + V⁻¹ ∫ F dμ`.
 
-Multi-place consequence (`arakelovPrincipal_greenExpansion_pointwise`): Green's expansion
-`log |f|_w = Σ_q ord_q(f) Σ_{x ∈ q_w} log G_w(x,·) − c_w(f)` off the points of `div f`, from the
-named local Prop `ArakelovPrincipalLocalStructure` (the difference
-`log |f|_w − Σ_q ord_q(f) Σ_x log G_w(x,·)` is a real smooth `Δ_F`-harmonic scalar off those
-points). That Prop is the local analysis (`f = z^n u` in a chart, `n` the stalk order) and is not
-proved here.
+All places (`div f` on `X_w` is `arakelovPrincipalComplexDivisor`, `Σ_q ord_q(f) Σ_{x∈q_w} x`):
+
+* `arakelovPrincipal_greenExpansion_pointwise`: Green's expansion
+  `log |f|_w = Σ_q ord_q(f) Σ_{x ∈ q_w} log G_w(x,·) − c_w(f)` off the points of `div f`, from the
+  named local Prop `ArakelovPrincipalLocalStructure` (the difference
+  `log |f|_w − Σ_q ord_q(f) Σ_x log G_w(x,·)` agrees off those points with a real smooth scalar
+  `s` with `Δ_F s = 0`). That Prop is the local analysis (`f = z^n u` in a chart with `n` the
+  stalk order, `log G_w(x,·) = log |z − z(x)| + smooth`) and is not proved here.
+* `arakelovPrincipal_greenExpansion_of_local`: the summed Prop `ArakelovPrincipalGreenExpansion`
+  of rr/FaltingsArakelovPrincipal.lean follows, given in addition `#p_w = deg p` and that the
+  points of `p_w` (for `p` off the support) are not points of `div f` on `X_w`.
+* `arakelovPrincipal_pair_eq_zero_of_local`: the resulting form of M5b.
 
 No private declaration of another module is named in this file.
 -/
@@ -447,6 +453,31 @@ theorem arakelovPrincipal_greenExpansion_of_local (f : C.X.functionFieldˣ)
   simp only [arakelovPrimeGreenIntersection_eq_points C hregular hdim hSmooth P A hConnected p _ hp w]
   simp only [neg_mul, Finset.sum_neg_distrib]
   ring
+
+/-- **M5b from the local Prop**: `(div̂ f, D) = 0` for every `D`, given the local structure of
+`log |f|_w`, the point count `#p_w = deg p`, the disjointness of `p_w` from the points of
+`div f` (for `p` off the support), the finite product formula, and the balance at the horizontal
+primes in the support of `div f`. -/
+theorem arakelovPrincipal_pair_eq_zero_of_local
+    (S : ArakelovPairingSpec C hregular hdim hSmooth P A hConnected)
+    (f : C.X.functionFieldˣ)
+    (hL : ArakelovPrincipalLocalStructure C hregular hdim hSmooth P A hConnected f)
+    (hcount : ∀ (p : RR.Prime C), (C.f p.1).asIdeal = ⊥ → ∀ w : InfinitePlace K,
+      ((arakelovPrimePoints C hregular hdim p w).length : ℝ) =
+        RR.primeGenericDegree C hregular hdim p)
+    (hdisj : ∀ (p : RR.Prime C), (C.f p.1).asIdeal = ⊥ →
+      p ∉ (actualRRFiniteOrdDivisor C hregular f).support → ∀ (w : InfinitePlace K),
+        ∀ y ∈ arakelovPrimePoints C hregular hdim p w,
+          y ∉ arakelovPrincipalPointSet C hregular hdim f w)
+    (hF : ArakelovPrincipalFiniteProduct C hregular hdim f)
+    (hS : ∀ p : RR.Prime C, (C.f p.1).asIdeal = ⊥ →
+      p ∈ (actualRRFiniteOrdDivisor C hregular f).support →
+        arakelovPrincipalRow C hregular hdim hSmooth P A hConnected f p = 0)
+    (D : RR.Divisor C) :
+    S.pair (arakelovPrincipal C hregular hSmooth P A f) D = 0 :=
+  arakelovPrincipal_pair_eq_zero_of_parts S f
+    (arakelovPrincipal_greenExpansion_of_local C hregular hdim hSmooth P A hConnected f hL hcount
+      hdisj) hF hS D
 
 end MultiPlace
 
