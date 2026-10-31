@@ -40,6 +40,43 @@ needed to PROVE that Prop is being built in
   `pointMap_section`, `pointSection_comp` (rr/FaltingsRRHorizontalTraceFramePointTensor.lean,
   built) and `geometricComplexPointSection_smul`.
 
+* `rr/FaltingsRRM5ceGreenChartAnalytic.lean` (done, built, 9 s): `RR.M5ceChartAnalyticAt y F`
+  (`F = g ∘ Φ_y` near `y`, `g` holomorphic), closed under const/mul/inv/div/`Finset.prod`,
+  `.eventually_ne`; `RR.m5ce_chartAnalyticAt_pointEval` (point evaluation `RR.m5cePointEval V T`
+  of a regular function on `V ⊆ X_σ`), `RR.m5ce_chartAnalyticAt_value` (value `RR.m5ceValue U b`
+  of `b ∈ Γ(X, U)`), `RR.m5ce_logNorm_harmonic_of_chartAnalyticAt` (`F y ≠ 0` ⇒ `log ‖F‖ = Re H`
+  near `y` inside any open `S`, `H` real, `Δ_F H = 0`), `RR.m5ce_coord_ratio`
+  (`e x = e t · (a x / a t)` for two coordinates of a line).
+* `rr/FaltingsRRM5ceGreenSectionCoordinates.lean` (done, built, 20 s): `m5cePv f p M U hU s` (point
+  value of `f^* s`); `m5ce_unitEval_pointSection`, `m5ce_unitCoord_pointSection`,
+  `m5ce_unitHomCoord_pointSection` (unit coordinates of point values = `actualPointEvaluation`);
+  `m5ce_tau_pointSection` (`τ(pv a, pv b) = pv(a ⊗ b)`); factor layers off the support:
+  `m5ce_negativeCoordinate_pointSection` (`χ₋(pv e) = ev(ι(e))`),
+  `m5ce_positiveCoordinate_pointSection` (`χ₊(pv s) · χ₋(pv e) = ev(contraction(e ⊗ s))`),
+  `m5ce_negativeUnitSection` (on `U` disjoint from `closure p`, `I_p` has a section `e` with
+  `ι(e) = 1`), `m5cePositiveSection` (`1_p` on `U`) with `m5ce_positiveSection_contraction`, and
+  **`m5ce_negativeCoordinate_one`, `m5ce_positiveCoordinate_one`**: both factor coordinates are `1`.
+
+SIMPLIFIED PLAN for 2a/2b (replaces the old one below for the off-support case):
+2a'. Let `U ∋ centre(y)` be the complement of `⋃_{p ∈ supp} range(primeImmersion p)`. Build
+    `T_D ∈ Γ(O(D), U)` by the list recursion: `primePower true n`: `1_p ⊗ (… ⊗ 1)`,
+    `primePower false n`: `e ⊗ (… ⊗ 1)`, list: `sheafTensorSection` of the factors. By
+    `receiver_pointSection_tmul` + the two `_one` lemmas + `m5ce_unitCoord_pointSection` (unit
+    layer, `map_one`), the datum coordinate of `pv(T_D)` at every away `q` over `U` is `1`.
+    Still needed: `centre(horizontalOrderedPoint p j) ∈ range(primeImmersion p)` (so points over
+    `U` are `m5ceAway`), and the unfolding of `finiteSheafListPointGreenDatum` coordinates
+    (`RR.finiteSheafListPointGreenDatum_eq_2`, `nfm% actualRRTensorPointGreenDatum.eq_1`, the
+    coordinate is `nst% actualRRArithmeticTensorPointCoordinates` = receiver for `ι`, `q.val`).
+2b'. `v_q = eOmega⁻¹(dz_c(q))` is the point value of a section `s` of `ι^*O(D)` on the frame
+    domain (`pointIso_inv_section`, `pointMap_section`). Take any trivialization `A'` of
+    `ι^*O(D)` on `W ∋ y` (`localFrames_of_locallyRankOne` + `pullback_locallyRankOne`); with
+    `a = actualPointCoordinates … A'`, `m5ce_coord_ratio` gives
+    `coord(v_q) = coord(pv T_D) · a(v_q)/a(pv T_D) = a(v_q)/a(pv T_D)`; both are
+    `m5cePointEval` of regular functions (`arakelovPointCoordinates_section`), so chart-analytic;
+    `a(pv T_D)(y) ≠ 0` since `coord(pv T_D) = 1`. Then `m5ce_greenNorm` = `|coord| / coef`,
+    `m5ce_listCoef_away` and `m5ce_logNorm_harmonic_of_chartAnalyticAt` give the local form with
+    `D_w(y) = 0`. `dz_c(q) ≠ 0` (generator, `actualPointCoordinates_generator`) gives `coord ≠ 0`.
+
 Remaining plan (item numbers as in the coordinator's request):
 2a. Off support, for an arithmetic local frame `T = ⊗ T_p` of `O(D)` on an affine `U ∋ centre(y)`
     (negative factor: frame `e_p` of `I_p`; positive factor: frame `f_p` of `O(p)`), the datum

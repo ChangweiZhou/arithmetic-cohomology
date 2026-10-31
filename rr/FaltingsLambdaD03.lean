@@ -351,6 +351,7 @@ local notation "φ" => complexFibreLineFrameChart C σ hSmooth O
 local notation "SP" => complexFibrePartitionHolAtlas C σ hSmooth P
 local notation "Ω₀" => complexFibreAnalyticOmegaSubmodule C σ hSmooth 0
 local notation "dG" => xSigmaGreenInsertionData C σ hSmooth P A hConnected
+local notation "gS" => genus (complexFibrePartitionHolAtlas C σ hSmooth P)
 
 theorem finrank_Ω_step {X AL AΩ : Type*} [AddCommGroup AL] [Module ℂ AL] [AddCommGroup AΩ]
     [Module ℂ AΩ] (d : InsertionData X AL AΩ) (D : X →₀ ℤ) (R : X) (h : d.res D R ≠ 0) :
@@ -373,25 +374,23 @@ theorem xSigma_chain_norm {ν : ComplexFibreAnalyticDivisor C σ → ℝ} (hν :
     ν (∑ j, Finsupp.single (Pt j) 1 - Finsupp.single Q 1) *
       (detNormG b (GA) Pt * (∏ j, GA (Pt j) Q) / pairProd (GA) Pt) = 1 := by
   classical
-  set g := genus (SP)
-  set d := dG
-  set Qs : ℕ → ComplexRationalPoint C σ := fun m => if h : m < g then Pt ⟨m, h⟩ else Q
-  have hQs : ∀ l : Fin g, Qs l = Pt l := fun l => by simp [Qs, l.isLt]
-  have hcp : ChainPoints Qs Q g := by
+  set Qs : ℕ → ComplexRationalPoint C σ := fun m => if h : m < gS then Pt ⟨m, h⟩ else Q
+  have hQs : ∀ l : Fin gS, Qs l = Pt l := fun l => by simp [Qs, l.isLt]
+  have hcp : ChainPoints Qs Q gS := by
     refine ⟨fun m hm m' hm' h => ?_, fun m hm h => hQ ⟨m, hm⟩ ?_⟩
     · simp only [Qs, dif_pos hm, dif_pos hm'] at h
       exact congrArg Fin.val (hinj h)
     · simp only [Qs, dif_pos hm] at h; exact h.symm
-  set D' := ∑ m ∈ Finset.range g, Finsupp.single (Qs m) 1 - Finsupp.single Q 1
+  set D' := ∑ m ∈ Finset.range gS, Finsupp.single (Qs m) (1 : ℤ) - Finsupp.single Q 1
   have hD : ∑ j, Finsupp.single (Pt j) 1 - Finsupp.single Q 1 = D' := by
     simp only [D']
     rw [← Fin.sum_univ_eq_sum_range (fun m => Finsupp.single (Qs m) (1 : ℤ))]
     simp only [hQs]
-  have hEg : chainDiv D' Qs g = subPt 0 Q := by
-    rw [chainDiv_eq_Ico Qs Q le_rfl, Finset.Ico_self, Finset.sum_empty]; simp [subPt]
+  have hEg : chainDiv D' Qs gS = subPt 0 Q := by
+    rw [chainDiv_eq_Ico Qs Q le_rfl, Finset.Ico_self, Finset.sum_empty]
   -- the dual basis
   set M := evalMatrix b Pt
-  set ηH : Fin g → holForms (SP) := fun m => ∑ a, M⁻¹ m a • b a
+  set ηH : Fin gS → holForms (SP) := fun m => ∑ a, M⁻¹ m a • b a
   have hηH : ∀ m l, evalForm (S := SP) (Pt l) (ηH m) = if m = l then 1 else 0 := by
     intro m l
     have h1 : (M⁻¹ * M) m l = if m = l then 1 else 0 := by
@@ -399,10 +398,145 @@ theorem xSigma_chain_norm {ν : ComplexFibreAnalyticDivisor C σ → ℝ} (hν :
     rw [← h1, Matrix.mul_apply]
     simp only [ηH, map_sum, map_smul, smul_eq_mul]
     rfl
-  set ηΩ : Fin g → Ω₀ := fun m => holToΩ0 C σ hSmooth P (ηH m)
+  set ηΩ : Fin gS → Ω₀ := fun m => holToΩ0 C σ hSmooth P (ηH m)
   have hηval : ∀ m l, (ηΩ m).val (atlasChartIdx (SP) (Pt l)).val
       (φ (atlasChartIdx (SP) (Pt l)).val (Pt l)) = if m = l then 1 else 0 := fun m l => by
     rw [← hηH m l, evalForm_eq_val]
+  -- vanishing of `η_m` at the other points, in any chart
+  have hvan : ∀ (m l : Fin gS), m ≠ l → ∀ (i : ComplexFibreLineFrameChartIndex C σ O) (z : ℂ),
+      z ∈ (φ i).target → (φ i).symm z = Pt l → (ηΩ m).val i z = 0 := by
+    intro m l hml i z hz hzl
+    have hzi : z = φ i (Pt l) := by rw [← hzl, (φ i).right_inv hz]
+    have hsrc : Pt l ∈ (φ i).source := hzl ▸ (φ i).map_target hz
+    rw [hzi, omega0_value_chart C σ hSmooth (ηΩ m) (Pt l) i _ hsrc (mem_atlasChartIdx (SP) _),
+      hηval, if_neg hml, zero_mul]
+  have hord : ∀ (m : ℕ) (hm : m < gS) (i : ComplexFibreLineFrameChartIndex C σ O) (z : ℂ),
+      z ∈ (φ i).target → ((chainDiv D' Qs (m + 1) ((φ i).symm z) : ℤ) : WithTop ℤ) ≤
+        meromorphicOrderAt ((ηΩ ⟨m, hm⟩).val i) z := by
+    intro m hm i z hz
+    have han : AnalyticAt ℂ ((ηΩ ⟨m, hm⟩).val i) z := (ηΩ ⟨m, hm⟩).property.1 i z hz rfl
+    obtain ⟨h1, h2, -, -, -⟩ := chainDiv_apply_cases hcp (k := m + 1) (by omega) ((φ i).symm z)
+    have h1' : chainDiv D' Qs (m + 1) ((φ i).symm z) ≤ 1 := h1
+    by_cases hE : chainDiv D' Qs (m + 1) ((φ i).symm z) = 1
+    · obtain ⟨l, hl, hly⟩ := h2 hE
+      rw [hE]
+      have hlg : l < gS := (Finset.mem_Ico.1 hl).2
+      refine one_le_order_of_zero han (hvan ⟨m, hm⟩ ⟨l, hlg⟩ ?_ i z hz ?_)
+      · intro h; have := congrArg Fin.val h; simp at this; have := (Finset.mem_Ico.1 hl).1; omega
+      · rw [← hly]; simp [Qs, hlg]
+    · have : chainDiv D' Qs (m + 1) ((φ i).symm z) ≤ 0 := by omega
+      exact le_trans (by exact_mod_cast this) han.meromorphicOrderAt_nonneg
+  let ωC : ∀ m : ℕ, (dG).Ω (chainDiv D' Qs (m + 1)) := fun m =>
+    if hm : m < gS then xSigmaOmegaRestrict (chainDiv D' Qs (m + 1)) 0 (ηΩ ⟨m, hm⟩) (hord m hm)
+    else 0
+  -- the bad set
+  set T0 : Finset (ComplexRationalPoint C σ) := (Finset.range gS).image Qs ∪ {Q}
+  have hsupp : ∀ k ≤ gS, (chainDiv D' Qs k).support ⊆ T0 := by
+    intro k hk y hy
+    by_contra hT
+    apply Finsupp.mem_support_iff.1 hy
+    simp only [T0, Finset.mem_union, Finset.mem_image, Finset.mem_range, Finset.mem_singleton,
+      not_or, not_exists, not_and] at hT
+    exact (chainDiv_apply_cases hcp hk y).2.2.2.2
+      (fun m hm h => hT.1 m (Finset.mem_Ico.1 hm).2 h) hT.2
+  have hsupp0 : (0 : ComplexFibreAnalyticDivisor C σ).support = ∅ := Finsupp.support_zero
+  have hωC : ∀ (m : ℕ) (hm : m < gS) (i : ComplexFibreLineFrameChartIndex C σ O) (z : ℂ),
+      z ∈ (φ i).target → (φ i).symm z ∉ T0 → (ωC m).val i z = (ηΩ ⟨m, hm⟩).val i z := by
+    intro m hm i z hz hT
+    simp only [ωC, dif_pos hm]
+    refine xSigmaOmegaRestrict_eq _ _ _ _ hz ?_
+    rw [hsupp0, Finset.union_empty]
+    exact fun h => hT (hsupp (m + 1) hm h)
+  -- the chain family
+  have hidx : ∀ (a a' : ℕ) (ha : a < gS) (ha' : a' < gS), a = a' →
+      ∀ (i : ComplexFibreLineFrameChartIndex C σ O) (z : ℂ),
+      (ηΩ ⟨a, ha⟩).val i z = (ηΩ ⟨a', ha'⟩).val i z := by
+    intro a a' ha ha' h i z; subst h; rfl
+  have hfam : ∀ k (hk : k ≤ gS) (jj : Fin k) (i : ComplexFibreLineFrameChartIndex C σ O) (z : ℂ),
+      z ∈ (φ i).target → (φ i).symm z ∉ T0 →
+      (chainFamily (dG) D' Qs ωC k jj).val i z = (ηΩ ⟨k - 1 - jj, by have := jj.isLt; omega⟩).val i z := by
+    intro k
+    induction k with
+    | zero => intro _ jj; exact jj.elim0
+    | succ k ih =>
+      intro hk jj i z hz hT
+      refine Fin.cases ?_ (fun jj' => ?_) jj
+      · rw [show chainFamily (dG) D' Qs ωC (k + 1) = Fin.cons (ωC k)
+            ((dG).incΩ (chainDiv D' Qs k) (Qs k) ∘ chainFamily (dG) D' Qs ωC k) from rfl,
+          Fin.cons_zero, hωC k (by omega) i z hz hT]
+        exact hidx _ _ _ _ (by simp) i z
+      · rw [show chainFamily (dG) D' Qs ωC (k + 1) = Fin.cons (ωC k)
+            ((dG).incΩ (chainDiv D' Qs k) (Qs k) ∘ chainFamily (dG) D' Qs ωC k) from rfl,
+          Fin.cons_succ, Function.comp_apply]
+        change (xSigmaIncΩ (chainDiv D' Qs k) (Qs k) (chainFamily (dG) D' Qs ωC k jj')).val i z = _
+        rw [xSigma_incΩ_val _ hz (fun h => hT (hsupp k (by omega) h))
+          (fun h => hT (hsupp (k + 1) hk h)), ih (by omega) jj' i z hz hT]
+        exact hidx _ _ _ _ (by simp only [Fin.val_succ]; omega) i z
+  -- `F_g = incΩ_{0,Q} ∘ η ∘ rev` (transported)
+  have hFg : chainFamily (dG) D' Qs ωC gS =
+      ((dG).eqΩ hEg.symm) ∘ ((dG).incΩ 0 Q ∘ (ηΩ ∘ Fin.rev)) := by
+    funext jj
+    apply complexFibreRROmega_ext T0
+    intro i z hz hT
+    rw [hfam gS le_rfl jj i z hz hT]
+    change _ = (xSigmaIncΩ (hSmooth := hSmooth) (0 : ComplexFibreAnalyticDivisor C σ) Q
+      (ηΩ (Fin.rev jj))).val i z
+    have hT' : (φ i).symm z ∉ (subPt (0 : ComplexFibreAnalyticDivisor C σ) Q).support := by
+      intro h
+      apply hT
+      apply hsupp gS le_rfl
+      rw [hEg]; exact h
+    rw [xSigma_incΩ_val _ hz (by rw [hsupp0]; exact Finset.notMem_empty _) hT']
+    exact hidx _ (Fin.rev jj).val _ (Fin.rev jj).isLt (by rw [Fin.val_rev]; omega) i z
+  have hvol : volAbs (chainFamily (dG) D' Qs ωC gS) = volAbs ((dG).incΩ 0 Q ∘ ηΩ) := by
+    rw [hFg, (dG).volAbs_eqΩ]
+    exact volAbs_comp_perm ((dG).incΩ 0 Q ∘ ηΩ) Fin.revPerm
+  -- the bottom step `(0, Q)`
+  have hconst : xSigmaLead (hSmooth := hSmooth) 0 Q (complexFibreAnalyticConst C σ hSmooth 1) = 1 := by
+    rw [xSigmaLead_eq_germ]
+    apply germCoeff_eq_of_eventually_const
+    filter_upwards [nhdsWithin_le_nhds ((φ _).open_target.mem_nhds
+      (xSigma_centre_mem (hSmooth := hSmooth) Q))] with w hw
+    change (w - _) ^ (-(-(0 : ComplexFibreAnalyticDivisor C σ) Q)) *
+      (if w ∈ (φ _).target then (1 : ℂ) else 0) = 1
+    rw [if_pos hw]; simp
+  have hl0 : (dG).lead 0 Q ≠ 0 := by
+    intro h
+    have h1 : (dG).lead 0 Q (complexFibreAnalyticConst C σ hSmooth 1) = 0 := by rw [h]; rfl
+    change xSigmaLead (hSmooth := hSmooth) 0 Q _ = 0 at h1
+    rw [hconst] at h1
+    exact one_ne_zero h1
+  have hLQ : finrank ℂ ((dG).L (subPt 0 Q)) = 0 := by
+    have h := (dG).finrank_L_step 0 Q
+    rw [if_neg hl0] at h
+    have h1 : finrank ℂ ((dG).L 0) = 1 := complexFibreAnalyticL_zero_finrank C σ hSmooth
+    omega
+  have hκ0 : (dG).κ 0 Q = 1 := by
+    change xSigmaFibreWeight (hSmooth := hSmooth) (GA) 0 Q = 1
+    unfold xSigmaFibreWeight; simp
+  have hbot := (hν.iso 0 Q).1 hl0 0 gS Fin.elim0 (complexFibreAnalyticConst C σ hSmooth 1) ηΩ
+  have hc1 : (Fin.cons (complexFibreAnalyticConst C σ hSmooth 1) ((dG).incL 0 Q ∘ Fin.elim0) :
+      Fin 1 → (dG).L 0) = fun _ => complexFibreAnalyticConst C σ hSmooth 1 := by
+    funext k; rw [Fin.fin_one_eq_zero k]; rfl
+  have hlead1 : (dG).lead 0 Q (complexFibreAnalyticConst C σ hSmooth 1) = 1 := hconst
+  rw [hc1, volAbs_zero hLQ, hκ0, hlead1, norm_one, mul_one, mul_one, mul_one] at hbot
+  -- the volume of `η`
+  have hgfin : gS = finrank ℂ Ω₀ := (holToΩ0 C σ hSmooth P).finrank_eq
+  have hvη : volAbs ηΩ = volAbs (holToΩ0 C σ hSmooth P ∘ b) * ‖M.det‖⁻¹ := by
+    have hB : ⇑(b.map (holToΩ0 C σ hSmooth P)) = holToΩ0 C σ hSmooth P ∘ b := by
+      funext a; simp
+    rw [volAbs_basis' hgfin (b.map (holToΩ0 C σ hSmooth P)) ηΩ, hB]
+    congr 1
+    rw [Basis.det_map]
+    have h1 : (holToΩ0 C σ hSmooth P).symm ∘ ηΩ = ηH := by funext m; simp [ηΩ]
+    rw [h1, Basis.det_apply]
+    have htm : b.toMatrix ηH = Matrix.transpose (M⁻¹) := by
+      ext a m
+      rw [Basis.toMatrix_apply]
+      simp only [ηH, Basis.repr_sum_self, Matrix.transpose_apply]
+    rw [htm, Matrix.det_transpose, Matrix.det_nonsing_inv, Ring.inverse_eq_inv', norm_inv]
+  have hX : ν (subPt 0 Q) * volAbs ((dG).incΩ 0 Q ∘ ηΩ) = ‖M.det‖⁻¹ := by
+    rw [← hbot, hvη, ← mul_assoc, hnorm, one_mul]
   sorry
 
 end ChainNorm
