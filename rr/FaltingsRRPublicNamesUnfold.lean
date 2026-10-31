@@ -200,3 +200,33 @@ theorem divisorSheaf_locallyRankOne (D : RR.Divisor C) :
 
 end Hodge
 end ArithCoh.Faltings.RR
+
+/-! ## Appended for roadmap M13 (lane K, rr/FaltingsCanonicalDifferent*.lean and
+rr/FaltingsCanonicalSectionAdjunction*.lean)
+
+Public names for the horizontal Cartier divisor of a horizontal prime (the private
+`actualRRHorizontalCartier`, the `E` of `actualRRHorizontalConstant`) and for the
+integrality of its support (the private `actualRRPrimeClosure_isIntegral`). -/
+local macro "unfoldDifferentLines%" n:ident : term =>
+  return Lean.mkIdent (Lean.mkPrivateNameCore `FaltingsRRActualSignedDivisorLines
+    (`ArithCoh.Faltings.RiemannRochConstruction ++ n.getId.eraseMacroScopes))
+
+namespace ArithCoh.Faltings.RR
+variable {K : Type} [Field K] [NumberField K] (C : ProjectiveFlatRelativeCurve K) [IsIntegral C.X]
+  (hregular : ∀ y : C.X,
+    ((IsLocalRing.maximalIdeal (C.X.presheaf.stalk y)).spanFinrank : WithBot ℕ∞) =
+      ringKrullDim (C.X.presheaf.stalk y))
+  (hdim : ∀ y : C.X, ringKrullDim (C.X.presheaf.stalk y) ≤ 2)
+
+/-- The horizontal Cartier divisor of a horizontal prime `p` (the private
+`actualRRHorizontalCartier`). -/
+abbrev horizontalCartier (p : RR.Prime C) (hp : (C.f p.1).asIdeal = ⊥) :
+    ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f :=
+  (unfoldDifferentLines% actualRRHorizontalCartier) C hregular hdim p hp
+
+/-- Its support is integral (the private `actualRRPrimeClosure_isIntegral`). -/
+theorem horizontalCartier_isIntegral (p : RR.Prime C) (hp : (C.f p.1).asIdeal = ⊥) :
+    IsIntegral (horizontalCartier C hregular hdim p hp).D :=
+  (unfoldDifferentLines% actualRRPrimeClosure_isIntegral) C p
+
+end ArithCoh.Faltings.RR

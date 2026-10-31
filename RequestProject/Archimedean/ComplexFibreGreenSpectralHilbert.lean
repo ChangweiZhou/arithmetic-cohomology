@@ -189,6 +189,7 @@ theorem arakelovCompact_eigen_finite {R : E →L[ℂ] E} (hc : IsCompactOperator
 
 /-! ### Quadratic form of a diagonal operator -/
 
+omit [CompleteSpace E] in
 theorem arakelovDiagonal_inner_bounds {ι : Type*} (B : HilbertBasis ι ℂ E) (c : ι → ℝ)
     {C : ℝ} (hC : 0 ≤ C) (hc0 : ∀ i, 0 ≤ c i) (hcC : ∀ i, c i ≤ C) (f w : E)
     (hw : HasSum (fun i => ((c i : ℂ) * ⟪B i, f⟫_ℂ) • B i) w) :
@@ -215,5 +216,64 @@ theorem arakelovDiagonal_inner_bounds {ι : Type*} (B : HilbertBasis ι ℂ E) (
     calc (⟪f, w⟫_ℂ).re ≤ C * ∑' i, ‖⟪B i, f⟫_ℂ‖ ^ 2 :=
           hasSum_le (fun i => mul_le_mul_of_nonneg_right (hcC i) (sq_nonneg _)) h2 h3
       _ ≤ C * ‖f‖ ^ 2 := mul_le_mul_of_nonneg_left hle hC
+
+/-! ### Spectral gap from discreteness -/
+
+/-- If `0 < μ i` and only finitely many `μ i ≥ 1/2`, the numbers `μ i⁻¹ - 1` with `μ i < 1`
+are bounded below by a positive constant. -/
+theorem arakelovSpectralGap {ι : Type*} (μ : ι → ℝ) (hpos : ∀ i, 0 < μ i)
+    (hfin : {i | (1 / 2 : ℝ) ≤ μ i}.Finite) :
+    ∃ γ : ℝ, 0 < γ ∧ ∀ i, μ i < 1 → γ ≤ (μ i)⁻¹ - 1 := by
+  classical
+  let T : Finset ι := hfin.toFinset.filter (fun i => μ i < 1)
+  have hm : ∃ m : ℝ, m < 1 ∧ 1 / 2 ≤ m ∧ ∀ i ∈ T, μ i ≤ m := by
+    rcases T.eq_empty_or_nonempty with hT | hT
+    · exact ⟨1 / 2, by norm_num, le_rfl, by simp [hT]⟩
+    · obtain ⟨j, hj, hjmax⟩ := T.exists_max_image μ hT
+      have hj1 : μ j < 1 := (Finset.mem_filter.mp hj).2
+      exact ⟨max (1 / 2) (μ j), max_lt (by norm_num) hj1, le_max_left _ _,
+        fun i hi => (hjmax i hi).trans (le_max_right _ _)⟩
+  obtain ⟨m, hm1, hm2, hmT⟩ := hm
+  have hm0 : 0 < m := by linarith
+  refine ⟨m⁻¹ - 1, by rw [sub_pos, one_lt_inv₀ hm0]; exact hm1, ?_⟩
+  intro i hi
+  have hle : μ i ≤ m := by
+    by_cases h : (1 / 2 : ℝ) ≤ μ i
+    · exact hmT i (Finset.mem_filter.mpr ⟨hfin.mem_toFinset.mpr h, hi⟩)
+    · linarith
+  have := inv_anti₀ (hpos i) hle
+  linarith
+
+/-! ### The off-diagonal sum bound (abstract form of the T2-b spectral step) -/
+
+omit [CompleteSpace E] in
+/-- For an operator `T` with `0 ≤ re⟪x, T x⟫ ≤ c ‖x‖²` and vectors `v₁ … v_r`,
+`Σ_{k ≠ l} re⟪v_k, -T v_l⟫ ≤ c Σ_k ‖v_k‖²`. With `-T` the Green operator `g` and
+`v_k = K_n(P_k, ·)` this is the estimate `Σ_{k≠l} g̃_n(P_k, P_l) ≤ (1/inf λ) Σ_k ∫ K_n(P_k,R)²`
+of p. 399. -/
+theorem arakelovOffDiagonal_sum_le (T : E →L[ℂ] E) {c : ℝ}
+    (hpos : ∀ x, 0 ≤ (⟪x, T x⟫_ℂ).re) (hle : ∀ x, (⟪x, T x⟫_ℂ).re ≤ c * ‖x‖ ^ 2)
+    {r : ℕ} (v : Fin r → E) :
+    (∑ k, ∑ l ∈ Finset.univ.erase k, (⟪v k, -T (v l)⟫_ℂ).re) ≤ c * ∑ k, ‖v k‖ ^ 2 := by
+  classical
+  have hsplit : ∀ k, (∑ l ∈ Finset.univ.erase k, (⟪v k, -T (v l)⟫_ℂ).re) =
+      (∑ l, (⟪v k, -T (v l)⟫_ℂ).re) - (⟪v k, -T (v k)⟫_ℂ).re := by
+    intro k
+    rw [Finset.sum_erase_eq_sub (Finset.mem_univ k)]
+  simp only [hsplit, Finset.sum_sub_distrib]
+  have hfull : (∑ k, ∑ l, (⟪v k, -T (v l)⟫_ℂ).re) =
+      -(⟪∑ k, v k, T (∑ l, v l)⟫_ℂ).re := by
+    rw [map_sum, sum_inner]
+    simp only [inner_sum, inner_neg_right, Complex.neg_re, Finset.sum_neg_distrib,
+      Complex.re_sum]
+  rw [hfull]
+  have h1 := hpos (∑ k, v k)
+  have h2 : (∑ k, (⟪v k, -T (v k)⟫_ℂ).re) ≥ -(c * ∑ k, ‖v k‖ ^ 2) := by
+    rw [Finset.mul_sum, ← Finset.sum_neg_distrib]
+    apply Finset.sum_le_sum
+    intro k _
+    rw [inner_neg_right, Complex.neg_re]
+    linarith [hle (v k)]
+  linarith
 
 end ArithCoh.Archimedean
