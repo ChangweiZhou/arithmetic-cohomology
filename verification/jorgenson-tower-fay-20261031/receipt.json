@@ -1,0 +1,28 @@
+{
+ "slug": "tower-fay",
+ "date": "20261031",
+ "base": "c4a0bc1b4627861b418a0f6a3d0c8b7123f16ebd",
+ "scope": "Inductive Fay data along the plumbing tower: TowerFay per level, step from fibre marking inputs and lifted seeds, synchronized tower and supply, FayBaseDataEv from TorusBaseResidual, SeedLift (= KernelSewing + LiftCompletion), MarkingLift and pair 0's markings.",
+ "hypotheses": "KernelSewing (sewing kernels with poles in reserved disks), LiftCompletion, MarkingLift, TorusBaseResidual, pair 0 I1/I0.",
+ "audit_command": "lake env lean Verification/JorgensonTowerFayAudit.lean",
+ "sources": {
+  "RequestProject/Jorgenson/Degeneration/TowerFayAssembly.lean": "62a73cedeeefd3bfd0f37e1fbd53b45473f77efd1bed808ecf7815a70f01bcda",
+  "RequestProject/Jorgenson/Degeneration/TowerFayBase.lean": "cfd89ee544cadd1be05d7e16fe4d086df49270088af02cb2b41a42eb1b96ec6f",
+  "RequestProject/Jorgenson/Degeneration/TowerFayMember.lean": "d925581abb997dad8ce554ecd5259c8a27e365678b9b699bb31b7dfbe3302351",
+  "RequestProject/Jorgenson/Degeneration/TowerFaySeedLift.lean": "5b565d146e800143783a2dd9b8f420d37d292e65761c5e35123baeab79cff855",
+  "RequestProject/Jorgenson/Degeneration/TowerFayStep.lean": "5cbe742a085aaa026051ded7f92bb9a584bfb31655f0978399dad09c59dbcc5c",
+  "Verification/JorgensonTowerFayAudit.lean": "09fde093e457b3c4d431ced97145c1d1a985ceed278528e4c0d12623fb272738"
+ },
+ "axiom_gate": {
+  "gate": "listed_axiom_receipts",
+  "expected_count": 22,
+  "observed_count": 22,
+  "missing": {},
+  "unexpected": {},
+  "violations": [],
+  "lean_errors": false,
+  "passed": true,
+  "scope": "Only declarations explicitly listed in the audit source."
+ },
+ "passed": true
+}
