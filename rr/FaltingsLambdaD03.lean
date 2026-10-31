@@ -335,4 +335,76 @@ theorem resNorm_eq_deriv_mul (p : ComplexRationalPoint C σ) :
 
 end Main
 
+section ChainNorm
+
+variable {K : Type} [Field K] [NumberField K]
+  (C : ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : SmoothOfRelativeDimension 1 (genericFibreMap C))
+  (P : ComplexFibreFiniteFramePartition C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf))
+  (A : ComplexFibreSmoothAreaDensity C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf))
+  (hConnected : PreconnectedSpace (ComplexRationalPoint C σ))
+  [ConnectedSpace (ComplexRationalPoint C σ)]
+
+local notation "O" => SheafOfModules.unit C.X.ringCatSheaf
+local notation "GA" => complexFibreMultiplicativeGreen C σ hSmooth P A hConnected
+local notation "φ" => complexFibreLineFrameChart C σ hSmooth O
+local notation "SP" => complexFibrePartitionHolAtlas C σ hSmooth P
+local notation "Ω₀" => complexFibreAnalyticOmegaSubmodule C σ hSmooth 0
+local notation "dG" => xSigmaGreenInsertionData C σ hSmooth P A hConnected
+
+theorem finrank_Ω_step {X AL AΩ : Type*} [AddCommGroup AL] [Module ℂ AL] [AddCommGroup AΩ]
+    [Module ℂ AΩ] (d : InsertionData X AL AΩ) (D : X →₀ ℤ) (R : X) (h : d.res D R ≠ 0) :
+    finrank ℂ (d.Ω (subPt D R)) = finrank ℂ (d.Ω D) + 1 := by
+  classical
+  have hrn := LinearMap.finrank_range_add_finrank_ker (d.res D R)
+  rw [← d.res_ker, LinearMap.finrank_range_of_inj (d.incΩ_inj D R), finrank_range_functional,
+    if_neg h] at hrn
+  omega
+
+/-- **The Theorem-1 norm along the chain `−Q ⊂ P₀ − Q ⊂ … ⊂ ΣP − Q`.** For a system normalized by
+`‖1 ⊗ b₁ ∧ … ∧ b_g‖ = 1` on `λ(RΓ(O))` and a configuration with `det b_a(P_l) ≠ 0`, distinct `P_l`
+and `Q ∉ {P_l}`: `ν(ΣP − Q) · R(P, Q) = 1`. -/
+theorem xSigma_chain_norm {ν : ComplexFibreAnalyticDivisor C σ → ℝ} (hν : (dG).IsSystem ν)
+    (b : Module.Basis (Fin (genus (SP))) ℂ (holForms (SP)))
+    (hnorm : ν 0 * volAbs (fun _ : Fin 1 => complexFibreAnalyticConst C σ hSmooth 1) *
+      volAbs (holToΩ0 C σ hSmooth P ∘ b) = 1)
+    (Pt : Fin (genus (SP)) → ComplexRationalPoint C σ) (hinj : Function.Injective Pt)
+    (hdet : (evalMatrix b Pt).det ≠ 0) (Q : ComplexRationalPoint C σ) (hQ : ∀ j, Q ≠ Pt j) :
+    ν (∑ j, Finsupp.single (Pt j) 1 - Finsupp.single Q 1) *
+      (detNormG b (GA) Pt * (∏ j, GA (Pt j) Q) / pairProd (GA) Pt) = 1 := by
+  classical
+  set g := genus (SP)
+  set d := dG
+  set Qs : ℕ → ComplexRationalPoint C σ := fun m => if h : m < g then Pt ⟨m, h⟩ else Q
+  have hQs : ∀ l : Fin g, Qs l = Pt l := fun l => by simp [Qs, l.isLt]
+  have hcp : ChainPoints Qs Q g := by
+    refine ⟨fun m hm m' hm' h => ?_, fun m hm h => hQ ⟨m, hm⟩ ?_⟩
+    · simp only [Qs, dif_pos hm, dif_pos hm'] at h
+      exact congrArg Fin.val (hinj h)
+    · simp only [Qs, dif_pos hm] at h; exact h.symm
+  set D' := ∑ m ∈ Finset.range g, Finsupp.single (Qs m) 1 - Finsupp.single Q 1
+  have hD : ∑ j, Finsupp.single (Pt j) 1 - Finsupp.single Q 1 = D' := by
+    simp only [D']
+    rw [← Fin.sum_univ_eq_sum_range (fun m => Finsupp.single (Qs m) (1 : ℤ))]
+    simp only [hQs]
+  have hEg : chainDiv D' Qs g = subPt 0 Q := by
+    rw [chainDiv_eq_Ico Qs Q le_rfl, Finset.Ico_self, Finset.sum_empty]; simp [subPt]
+  -- the dual basis
+  set M := evalMatrix b Pt
+  set ηH : Fin g → holForms (SP) := fun m => ∑ a, M⁻¹ m a • b a
+  have hηH : ∀ m l, evalForm (S := SP) (Pt l) (ηH m) = if m = l then 1 else 0 := by
+    intro m l
+    have h1 : (M⁻¹ * M) m l = if m = l then 1 else 0 := by
+      rw [Matrix.nonsing_inv_mul _ (isUnit_iff_ne_zero.2 hdet), Matrix.one_apply]
+    rw [← h1, Matrix.mul_apply]
+    simp only [ηH, map_sum, map_smul, smul_eq_mul]
+    rfl
+  set ηΩ : Fin g → Ω₀ := fun m => holToΩ0 C σ hSmooth P (ηH m)
+  have hηval : ∀ m l, (ηΩ m).val (atlasChartIdx (SP) (Pt l)).val
+      (φ (atlasChartIdx (SP) (Pt l)).val (Pt l)) = if m = l then 1 else 0 := fun m l => by
+    rw [← hηH m l, evalForm_eq_val]
+  sorry
+
+end ChainNorm
+
 end ArithCoh.Faltings.Noether
