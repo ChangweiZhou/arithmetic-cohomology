@@ -281,7 +281,9 @@ theorem m5ce_greenFrame_admissibleOn
     refine ⟨W, hWo, hyW, hWs, fun x hx => hWD x (by simpa using hx), H, hH, hHW, ?_⟩
     intro q hq hqy
     change ℓ q - gL q = _
-    rw [hℓ q hq, m5ce_greenLogNorm_split, hR q hq hqy, Finsupp.neg_apply, Int.cast_neg]
+    rw [show ℓ q = _ from hℓ q hq,
+      show gL q = _ from m5ce_greenLogNorm_split C hSmooth P A hConnected w D y q,
+      hR q hq hqy, Finsupp.neg_apply, Int.cast_neg]
     ring
   obtain ⟨hiu, heu⟩ := m5ce_log_current_of_localFormOn C₀ w.embedding hSmooth (P w) (A w) u (-D) _
     hloc φ hφ
@@ -323,12 +325,15 @@ theorem arakelovOmegaRelGreenContinuous_of_localForm
   refine ContinuousAt.continuousWithinAt ?_
   have hF : ContinuousAt (fun q => (∑ x ∈ D.support.erase y, (D x : ℝ) * Real.log (G x q)) +
       (D y : ℝ) * R q + (H.val q).re) y := by
-    refine ((continuousAt_finset_sum fun x hx => ?_).add (continuousAt_const.mul hRc)).add
-      (Complex.continuous_re.comp (complexFibreSmoothScalar_continuous C₀ w.embedding hSmooth H)).continuousAt
-    have hxy : y ≠ x := fun h => (Finset.mem_erase.mp hx).1 h.symm
-    exact continuousAt_const.mul ((complexFibreMultiplicativeGreen_continuous C₀ w.embedding hSmooth
-      (P w) (A w) (hConnected w) x).continuousAt.log (complexFibreMultiplicativeGreen_pos C₀
-        w.embedding hSmooth (P w) (A w) (hConnected w) x y hxy).ne')
+    have hs : ContinuousAt (fun q => ∑ x ∈ D.support.erase y, (D x : ℝ) * Real.log (G x q)) y := by
+      refine tendsto_finset_sum _ fun x hx => ?_
+      have hxy : y ≠ x := fun h => (Finset.mem_erase.mp hx).1 h.symm
+      exact continuousAt_const.mul ((complexFibreMultiplicativeGreen_continuous C₀ w.embedding
+        hSmooth (P w) (A w) (hConnected w) x).continuousAt.log (complexFibreMultiplicativeGreen_pos
+          C₀ w.embedding hSmooth (P w) (A w) (hConnected w) x y hxy).ne')
+    exact (hs.add (continuousAt_const.mul hRc)).add
+      (Complex.continuous_re.comp
+        (complexFibreSmoothScalar_continuous C₀ w.embedding hSmooth H)).continuousAt
   refine hF.congr ?_
   filter_upwards [hWo.mem_nhds hyW] with q hq
   exact (hℓ q hq).symm
