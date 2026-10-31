@@ -1,5 +1,6 @@
 module
 
+public import RequestProject.Jorgenson.Surface.HolAtlasSurface
 public import RequestProject.Jorgenson.Degeneration.SurfaceChartChainExtension
 public import Mathlib.Analysis.Normed.Module.Convex
 public import Mathlib.Topology.Connected.Clopen

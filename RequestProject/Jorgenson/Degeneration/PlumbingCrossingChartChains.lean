@@ -1,5 +1,6 @@
 module
 
+public import RequestProject.Jorgenson.Surface.HolAtlasSurface
 public import RequestProject.Jorgenson.Degeneration.SurfaceChartChainAppendIntegral
 public import RequestProject.Jorgenson.Degeneration.FayCrossingCyclePeriods
 
