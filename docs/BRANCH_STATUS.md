@@ -56,6 +56,29 @@ Consumer adapter `docs/consumer_patches/FaltingsModuliBoundaryCoefficientsOneCon
 cannot be stated at the canonical `N` until FRR defines `lambdaOmega`, `lambdaOmega2`,
 `thetaNorm`, `detNorm`.** See `docs/FALTINGS_NOETHER_MODULI_ROWS.md` § N12-C.
 
+## Claude worker A06 M4, 2026-10-31: FRR's statement from `π_* omegaAdj ≅ Hom(π_* 𝒪, ω_{ℙ¹})`, no chart triviality of `ω`
+
+Proved (axioms [propext, Classical.choice, Quot.sound]; receipt
+`verification/universal_weierstrass/RECEIPT_2026-10-31_A06M4_dual_chart.txt`, audit
+`Verification/DeligneA06M4Audit.lean`):
+* `A06.ComplexFibreDualChart`, `.toSerreModel`, `A06.arakelovAlgebraicSerreDualityRank_of_dualChart`
+  (`Deligne/ComplexFibreDualChart.lean`): FRR's statement, verbatim, from a `SchemeP1Chart` of `X_σ`
+  (finite torsion-free charts) and `ChartSections` of `omegaAdj C` against the dual side
+  `(sD Ch.cover 1).s0/s1` of D4d-1's Serre data, i.e. `(π_* 𝒪)^∨ ⊗ ω_{ℙ¹}` in chart coordinates.
+  The `𝒪` side (`SchemeP1Chart.unitSections`, `hr1UnitEquiv`) is constructed.
+* `A06.TDH.hom01`, `ev01`, `res0`, `res1`, `res0_eq`, `res1_eq` (`Deligne/TraceDualHom.lean`):
+  `Hom(π_* 𝒪, ω_{ℙ¹})` on a `P1Cover` as trace functionals (`Hom_{R[x]}(A₀, R[x])`, etc.), with
+  restriction characterized by values, and its coordinates.
+* `A06.ComplexFibreTraceDualChart.toDualChart`, `A06.arakelovAlgebraicSerreDualityRank_of_traceDualChart`
+  (`Deligne/ComplexFibreTraceDualChart.lean`): FRR's statement from the fundamental local
+  isomorphism stated as trace functionals: `Γ(W, omegaAdj) ≅ Hom(Γ(W, 𝒪), ω_{ℙ¹})` for `W = U, V, U ⊓ V`.
+  On `U` the restriction is extension; on `V` it is `dy ↦ x⁻² dx`.
+  This replaces M3's input, which needed frames of `omegaAdj` on both charts. That input is unsatisfiable
+  in general for projections by ambient forms.
+
+OPEN: (a) a finite projection `X_σ → ℙ¹` (the `SchemeP1Chart`); (b) `ComplexFibreTraceDualChart`
+for it. `arakelovAlgebraicSerreDualityRank_proof` (unconditional) is NOT provided.
+
 ## Claude worker A06 M3, 2026-10-31: `P1Cover` and `𝒪` chart sections from a ring chart of `X_σ`
 
 Proved (axioms [propext, Classical.choice, Quot.sound]; receipt

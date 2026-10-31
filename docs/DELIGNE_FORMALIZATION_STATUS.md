@@ -51,15 +51,33 @@ affine `U ⊔ V = ⊤`, `U ⊓ V = D(x) = D(y)`, `xy = 1`, and `Γ(U)` finite to
 `complexLine (omegaAdj C)` on `U` and `V` whose overlap transition is `Ω.w`.
 From these, the `P1Cover` (`SchemeP1Chart.cover`, via `P1Cover.ofField`) and all `𝒪` data are
 constructed (`Deligne/SchemeP1Chart.lean`).
+**Proved (M4, receipt `verification/universal_weierstrass/RECEIPT_2026-10-31_A06M4_dual_chart.txt`).**
+`A06.arakelovAlgebraicSerreDualityRank_of_traceDualChart` (`Deligne/ComplexFibreTraceDualChart.lean`)
+and `_of_dualChart` (`Deligne/ComplexFibreDualChart.lean`) prove FRR's statement from (a) as above
+and a weaker (b). The new (b) is `ComplexFibreTraceDualChart C σ Ch`: ℂ-linear isomorphisms
+`Γ(U, omegaAdj) ≃ Hom_{ℂ[x]}(Γ(U), ℂ[x])` (`trD x₀`), `Γ(V, omegaAdj) ≃ Hom_{ℂ[y]}(Γ(V), ℂ[y])` and
+`Γ(U ⊓ V, omegaAdj) ≃ Hom_{ℂ[x^±]}(Γ(U ⊓ V), ℂ[x^±])` (`TDH.hom01`). They must be compatible with restriction by values:
+`Θ(ρ₀ a) = η₀(a)` and `Θ(ρ₁ c) = x⁻² η₁(c)(x⁻¹)`. **No frame of `omegaAdj` on the charts is needed.**
+Why this matters: M3's (b) asked for frames of `omegaAdj` on both `D₊(ℓ₀)` and `D₊(ℓ₁)`. For forms of the ambient `ℙᴺ`
+that is false in general, since `K_X` need not be equivalent to a divisor supported on a hyperplane
+section. Do not pursue chart triviality of `ω`. `PrincipalTraceDual`/`OmegaData.ofPrincipal` remain
+available for the special charts where it holds.
 **Remaining open, precisely.** (a) The choice of two linear forms `ℓ₀`, `ℓ₁` with no common zero
 on `X_σ` makes `U = D₊(ℓ₀)`, `V = D₊(ℓ₁)` and `x = ℓ₁/ℓ₀`. What must still be proved is that
 `Γ(X_σ ∩ D₊(ℓ₀))` is finite over `ℂ[x]`, i.e. that the projection is finite (proper +
 quasi-finite), and that it is torsion-free, which follows from reducedness under `hSmooth` when
-no component lies in a fibre. (b) The core: `omegaAdj C|_U` is free with a generator `η₀` whose
-trace functional generates `Hom_{ℂ[x]}(Γ(U), ℂ[x])` (`PrincipalTraceDual`,
-`OmegaData.ofPrincipal`), and the same on `V`, with ratio `w`. A further point: `ω` need not be
-trivial on `D₊(ℓ₀)` for an arbitrary choice of `ℓ₀`, so the charts must be chosen to trivialize
-`omegaAdj` too.
+no component lies in a fibre. (b) `ComplexFibreTraceDualChart` for that chart: the trace/residue
+map `Γ(U, omegaAdj) → Hom_{ℂ[x]}(Γ(U), ℂ[x])` and its bijectivity. Route notes:
+* `omegaAdjKaehlerIso C σ hSmooth : complexLine (omegaAdj C) ≅ kaehler` exists only on
+  `origin/jorgenson/branch` (`Jorgenson/OmegaAdjKaehler/GlobalIso.lean`). Its import closure has
+  40 files (about 4000 lines) absent from mumford-branch, plus about 35 files that differ. It did NOT
+  arrive with the drr merge.
+* With it, (b) is `Ω¹_{B/ℂ} ≅ Hom_{ℂ[x]}(B, ℂ[x]) dx` for the Dedekind chart ring `B`. In other words,
+  `Ω_B = 𝔇_{B/ℂ[x]}⁻¹ dx` (Mathlib has `traceDual`/`FractionalIdeal.dual`,
+  `traceForm_dualSubmodule_adjoin` and `conductor_mul_differentIdeal`, but no Kähler link).
+* FRR's `traceDual_eq_jacobian_inv_of_completeIntersection` (`rr/FaltingsRRResidueDualityCompleteIntersection.lean`) is stated over a
+  DVR `A` with a square complete-intersection presentation. It would apply after localizing `ℂ[x]`
+  at each point, then gluing.
 
 **Scope (coordinator, 2026-10-31).** FRR's consumers have `hSmooth`, so the final theorem may
 assume `hSmooth` (and geometric irreducibility). It still has to be *algebraic* Serre duality.
@@ -73,7 +91,7 @@ FRR uses it to prove GAGA in degree 1, so the analytic duality route is circular
 Each takes one structure argument, `ComplexFibreSerreModel C σ` or `ComplexFibreP1CoverModel C σ`.
 That argument is the open input (temporary scaffolding, not a proof). FRR can close their Prop
 with `exact arakelovAlgebraicSerreDualityRank_of_p1CoverModel C σ M` once an `M` exists.
-No unconditional `arakelovAlgebraicSerreDualityRank_proof` exists.
+No unconditional `arakelovAlgebraicSerreDualityRank_proof` exists (still true after M4).
 
 **What is missing for an unconditional proof (route analysis).**
 1. FRR's Prop has **no smoothness hypothesis**. So `X_σ` is an arbitrary projective LCI curve over

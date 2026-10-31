@@ -1,0 +1,40 @@
+# Receipt (A06, targeted: listed modules' oleans deleted and rebuilt; imports covered by lake)
+date_utc: 2026-10-31T15:16:57Z
+git_head_before_commit: 5418a4c848252d18cd7b49953240d0cb9f23ea3c
+lean: Lean (version 4.28.0, x86_64-unknown-linux-gnu, commit 7e01a1bf5c70fc6167d49c345d3bf80596e9a79b, Release)
+lake: Lake version 5.0.0-src+7e01a1b (Lean version 4.28.0)
+mathlib checkout HEAD: 8f9d9cff6bd728b17a24e163c9402775d9e6a365
+
+## sha256 of checked sources
+f70a3e434e80baca657599dfec0c96d7dcfe2b481606fbcffee0c48e0c69fe7a  RequestProject/Deligne/TraceDualHom.lean
+fdb33a44d2088287e0930fafe4b3de6322d7f54737adfb114ae2a5d446bf7242  RequestProject/Deligne/ComplexFibreDualChart.lean
+634a8d61acc8e78eea73b6c7eac0566e8cce711e674e7eb3959b0b09e7228944  RequestProject/Deligne/ComplexFibreTraceDualChart.lean
+ad3cddc0e93b3947c859961020d67042c1c5dc58c22c9f7beecb5e466c45052f  Verification/DeligneA06M4Audit.lean
+
+## command 1: lake build RequestProject.Deligne.TraceDualHom RequestProject.Deligne.ComplexFibreDualChart RequestProject.Deligne.ComplexFibreTraceDualChart
+Build completed successfully (8289 jobs).
+exit_code: 0
+
+## command 2: lake env lean Verification/DeligneA06M4Audit.lean
+'ArithCoh.Deligne.A06.TDH.ev01' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.A06.TDH.res0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.A06.TDH.res1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.A06.TDH.ev01_res0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.A06.TDH.ev01_res1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.A06.TDH.res0_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.A06.TDH.res1_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.A06.SchemeP1Chart.unitSections' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.A06.SchemeP1Chart.hr1UnitEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.A06.ComplexFibreDualChart.toSerreModel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.A06.arakelovAlgebraicSerreDualityRank_of_dualChart' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Deligne.A06.p1Cover_bm'_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.A06.ComplexFibreTraceDualChart.toDualChart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.A06.arakelovAlgebraicSerreDualityRank_of_traceDualChart' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+exit_code: 0
+
+## source scan: grep -nwE sorry|admit|axiom|unsafe|implemented_by|native_decide (lines containing #print axioms removed)
+(no matches)
