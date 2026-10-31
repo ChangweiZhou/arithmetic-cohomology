@@ -1,4 +1,5 @@
 module
+public import RequestProject.Jorgenson.Degeneration.PlumbingHolomorphic
 public import RequestProject.Jorgenson.Degeneration.ConformalAtlasMetric
 
 /-! # Reversing the actual conformal tensor identity -/

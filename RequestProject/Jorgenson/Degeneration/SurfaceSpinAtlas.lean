@@ -1,4 +1,5 @@
 module
+public import RequestProject.Jorgenson.Surface.HolAtlasSurface
 public import RequestProject.Jorgenson.Degeneration.SurfaceDifferentials
 public import Mathlib.Topology.VectorBundle.Basic
 

@@ -1,7 +1,8 @@
 module
 
-public import RequestProject.Jorgenson.Surface.HolAtlasSurface
+public import RequestProject.Jorgenson.Degeneration.ConformalAtlasMetric
 public import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
+public import Mathlib.Analysis.Calculus.ContDiff.Deriv
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 
 /-! # Holomorphic differentials on the shared finite surface atlas

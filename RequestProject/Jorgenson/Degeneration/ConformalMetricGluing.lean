@@ -1,5 +1,6 @@
 module
 
+public import RequestProject.Jorgenson.Degeneration.PlumbingHolomorphic
 public import RequestProject.Jorgenson.Degeneration.ConformalAtlasMetric
 
 /-! # Gluing actual conformal metrics on an open cover

@@ -1,5 +1,6 @@
 module
 
+public import RequestProject.Jorgenson.Surface.HolAtlasSurface
 public import RequestProject.Jorgenson.Degeneration.FayScalarCircleFamily
 public import RequestProject.Jorgenson.Degeneration.SurfaceDifferentials
 

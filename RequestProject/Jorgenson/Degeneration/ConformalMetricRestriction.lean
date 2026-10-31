@@ -1,5 +1,6 @@
 module
 
+public import RequestProject.Jorgenson.Degeneration.PlumbingHolomorphic
 public import RequestProject.Jorgenson.Degeneration.ConformalAtlasMetric
 
 /-! # Restricting a smooth conformal metric to an open subset

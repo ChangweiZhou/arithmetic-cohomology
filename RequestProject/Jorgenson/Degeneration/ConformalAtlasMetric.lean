@@ -1,6 +1,6 @@
 module
 
-public import RequestProject.Jorgenson.Degeneration.PlumbingHolomorphic
+public import RequestProject.Jorgenson.Surface.HolAtlasCore
 public import Mathlib.Analysis.SpecialFunctions.Sqrt
 
 /-! # Smooth conformal metrics in holomorphic atlas coordinates
@@ -22,8 +22,7 @@ open ArithCoh.Jorgenson.Degeneration.Plumbing
 
 variable {M ι : Type*} [TopologicalSpace M]
 
-/-- The actual change of coordinates between two charts. -/
-def transition (c : ι → OpenPartialHomeomorph M ℂ) (i j : ι) := (c i).symm.trans (c j)
+-- `transition` lives in `Surface/HolAtlasCore.lean`.
 
 theorem groupoid_contDiff {e : OpenPartialHomeomorph ℂ ℂ} (he : e ∈ complexGroupoid) :
     ContDiffOn ℂ ∞ e e.source := by

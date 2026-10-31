@@ -1,5 +1,6 @@
 module
 
+public import RequestProject.Jorgenson.Surface.HolAtlasSurface
 public import RequestProject.Jorgenson.Degeneration.SurfaceChartChains
 public import RequestProject.Jorgenson.Degeneration.FayExteriorPeriodBounds
 

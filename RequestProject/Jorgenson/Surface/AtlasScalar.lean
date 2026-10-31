@@ -1,5 +1,6 @@
 module
 
+public import RequestProject.Jorgenson.Degeneration.PlumbingHolomorphic
 public import RequestProject.Jorgenson.Surface.AtlasPort.SmoothAreaDensity
 public import RequestProject.Jorgenson.Degeneration.ConformalAtlasMetric
 

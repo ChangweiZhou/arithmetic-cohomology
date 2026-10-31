@@ -1,4 +1,5 @@
 module
+public import RequestProject.Jorgenson.Degeneration.PlumbingHolomorphic
 public import RequestProject.Jorgenson.Degeneration.ConformalAtlasMetric
 public import Mathlib.Analysis.Calculus.ContDiff.Deriv
 public import Mathlib.Analysis.InnerProductSpace.Calculus

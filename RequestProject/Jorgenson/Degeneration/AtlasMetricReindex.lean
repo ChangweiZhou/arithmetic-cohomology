@@ -1,5 +1,6 @@
 module
 
+public import RequestProject.Jorgenson.Degeneration.PlumbingHolomorphic
 public import RequestProject.Jorgenson.Degeneration.ConformalAtlasMetric
 
 /-! # Restricting an actual metric to a covering subatlas -/

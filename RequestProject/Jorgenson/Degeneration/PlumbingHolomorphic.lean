@@ -3,6 +3,7 @@ module
 public import RequestProject.Jorgenson.Degeneration.GluingAtlas
 public import RequestProject.Jorgenson.Degeneration.PlumbingCharts
 public import Mathlib.Geometry.Manifold.IsManifold.Basic
+public import RequestProject.Jorgenson.Surface.HolAtlasCore
 
 /-! # Holomorphic compatibility of the constructed plumbing atlas
 
@@ -17,8 +18,7 @@ open scoped Manifold ContDiff
 
 namespace ArithCoh.Jorgenson.Degeneration.Plumbing
 
-abbrev complexModel := modelWithCornersSelf ℂ ℂ
-abbrev complexGroupoid := contDiffGroupoid ∞ complexModel
+-- `complexModel` and `complexGroupoid` live in `Surface/HolAtlasCore.lean`.
 
 theorem swap_holomorphic (τ : Parameter) : τ.swap ∈ complexGroupoid := by
   rw [complexGroupoid, contDiffGroupoid, mem_groupoid_of_pregroupoid]

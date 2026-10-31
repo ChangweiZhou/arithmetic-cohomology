@@ -1,5 +1,7 @@
 module
 
+public import RequestProject.Jorgenson.Degeneration.PlumbingHolomorphic
+public import RequestProject.Jorgenson.Surface.HolAtlasCore
 public import RequestProject.Jorgenson.Degeneration.ConformalAtlasMetric
 public import RequestProject.Jorgenson.Degeneration.PlumbingCompactness
 public import RequestProject.Archimedean.ComplexFibreIsManifold
@@ -33,29 +35,11 @@ universe u
 
 namespace ArithCoh.Jorgenson.Surface
 
-/-- A finite holomorphic atlas on a topological space. -/
-structure FiniteHolAtlas (M : Type u) [TopologicalSpace M] where
-  ι : Type u
-  fintype : Fintype ι
-  chart : ι → OpenPartialHomeomorph M ℂ
-  cover : ∀ p : M, ∃ i, p ∈ (chart i).source
-  holo : ∀ i j, transition chart i j ∈ complexGroupoid
+-- `FiniteHolAtlas` and `ofCompactManifold` live in `Surface/HolAtlasCore.lean`.
 
 namespace FiniteHolAtlas
 
 variable {M : Type u} [TopologicalSpace M]
-
-/-- Every compact complex 1-manifold has a finite holomorphic atlas made of its own charts. -/
-theorem ofCompactManifold [ChartedSpace ℂ M] [IsManifold complexModel ∞ M] [CompactSpace M] :
-    ∃ S : FiniteHolAtlas M, ∀ i, S.chart i ∈ atlas ℂ M := by
-  classical
-  obtain ⟨t, ht⟩ := isCompact_univ.elim_finite_subcover (fun p : M => (chartAt ℂ p).source)
-    (fun p => (chartAt ℂ p).open_source) (fun p _ => Set.mem_iUnion.mpr ⟨p, mem_chart_source ℂ p⟩)
-  refine ⟨⟨t, inferInstance, fun i => chartAt ℂ (i : M), fun p => ?_, fun i j => ?_⟩,
-    fun i => chart_mem_atlas ℂ _⟩
-  · obtain ⟨q, hq, hpq⟩ := Set.mem_iUnion₂.mp (ht (Set.mem_univ p))
-    exact ⟨⟨q, hq⟩, hpq⟩
-  · exact HasGroupoid.compatible (chart_mem_atlas ℂ _) (chart_mem_atlas ℂ _)
 
 /-- X_σ, the complex fibre of an arithmetic curve, has a finite holomorphic atlas. -/
 theorem ofComplexFibre {K : Type} [Field K] [NumberField K]
