@@ -20,6 +20,19 @@ Updated 2026-10-28 for `codex/mumford-branch` (newest entry first; the 2026-10-1
 This page is the branch's current navigation and proof-boundary summary;
 dated reports remain historical evidence.
 
+## Claude worker wF2, 2026-10-31: A02G, A02 at genus one: the section `s`/`heff` of `faltingsTheorem7a_of_section`
+
+Proved (standard axioms; receipt `verification/universal_weierstrass/RECEIPT_2026-10-31_A02G_genus_one_section.txt`, audit
+`Verification/DeligneA02GAudit.lean`), `Deligne/FRR/A02GenusOne.lean`, Mathlib only: `frrA02G_finrank_tower`
+(finrank_A (A ⊗_R M) = finrank_K (K ⊗_R M) for R → K → A, K and A fields), `frrA02G_genus_eq_one`, `frrA02G_horizontal_of_effective`.
+Uncompiled FRR adapter `docs/consumer_patches/FaltingsA02GenusOneSection.lean` (FRR names at gifted-allen a68839cb9):
+`frrZ_exists_effective_of_h0_ne_zero` (h⁰(D) ≠ 0 ⇒ ∃ f, D + div f ≥ 0); `faltingsA02_canonical_h0_eq_genus`
+(h⁰(O(K)) = dim_K H¹(X_K, O), via `frrCanonicalEOmega`, flat base change 𝓞_K → ℂ (`arithmeticPointH0`), A06's
+`arakelovAlgebraicSerreDualityRank_proof` with `e = omegaAdjKaehlerIso`, and FRR's `originalArithmeticUnitComplexH1_finrank`);
+`faltingsA02_genericGenus_eq_one` (from `FaltingsModuliHasGenus N X 1` and FRR's `actualRRCanonicalDegree_from_existingS3B`);
+`faltingsA02_canonical_h0_eq_one`; **`faltingsA02_exists_canonical_section`** (FRR's `s`, `heff`); **`faltingsTheorem7a_genusOne`**
+(⟨K, K⟩ = 0 from `hmin`, `hgen`, `hM5b`; no section hypothesis).
+
 ## Claude worker wF1, 2026-10-31: Z15F, (a) the DVR at a closed point of X_K and (b) K(X) ⊗_K K' a domain (row Z15 `hmul`)
 
 Proved (standard axioms; receipt `verification/universal_weierstrass/RECEIPT_2026-10-31_Z15F_closed_point_product.txt`, audit

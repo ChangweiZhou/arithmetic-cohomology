@@ -320,8 +320,11 @@ axioms [propext, Classical.choice, Quot.sound].
   (frrCanonicalOmegaRel X.C X.regular X.dim).1 hpos (fun p hp => RR.primeGenericDegree_vertical _ _ _ p hp) hK g heff
   (arakelovPrincipal_genericDegree X.C₀ X.regular X.dim g)`, with `hK` from `frrA02_degree_zero_of_genus_one` applied to
   `actual_fibre_right … K w 1` and `hgen w` (any `w : InfinitePlace K`; `w.mult ≠ 0`). Not compiled here (closure too large).
-Still OPEN, inputs of `frrA02_exists_principal` (temporary scaffolding):
-- `g`, `heff`: a rational `g` with `K.1 p + ord_p g ≥ 0` at every horizontal `p`, i.e. a nonzero section of `O(K)|_{X_K}`.
+Inputs of `frrA02_exists_principal` (temporary scaffolding):
+- `g`, `heff`: **DISCHARGED at genus one** (milestone A02G, worker wF2, see § A02G below; adapter uncompiled):
+  `faltingsA02_exists_canonical_section N X hgen` gives FRR's `s`/`heff` for `faltingsTheorem7a_of_section`, and
+  `faltingsTheorem7a_genusOne N X hmin hgen hM5b` is Theorem 7(a) without the section hypothesis. Historical note follows.
+  A rational `g` with `K.1 p + ord_p g ≥ 0` at every horizontal `p`, i.e. a nonzero section of `O(K)|_{X_K}`.
   On a `P1Cover` model this is `frrA02_exists_omega_section`. On FRR's actual `X_K` it needs (i) algebraic Serre duality on
   `X_K` in both degrees (FRR's own `ArakelovAlgebraicSerreDualityRank` is the complex-fibre analogue and is unproved), or a
   comparison of FRR's generic `HR` with a `P1Cover` Čech model, and (ii) H⁰(O(D)) = {g : D + div g ≥ 0} for FRR's `divisorSheaf`.
@@ -769,3 +772,39 @@ Open, exact:
   `germ ⊤ y trivial (actualRRBaseConst C r)` ≡ `frrZBaseGerm C.f y r` (both `(ΓSpecIso.inv ≫ C.f.appTop ≫ germ).hom r`); the
   `genericFibre C` / `genericBaseMap K` / `genericFibreMap C` names unfold to `frrZGenFib K C.f` / `frrZGenBase K` / `pullback.snd`.
 - `hdual` (A06, all-D duality) untouched; with it `frrZetaFacts_of_dual` closes `FaltingsZetaGenericCurveFacts`.
+
+## wF2 · A02G (2026-10-31): A02 at genus one, the section `s`/`heff` of `faltingsTheorem7a_of_section`
+
+Target: `faltingsTheorem7a_of_section` (rr/FaltingsDeligneA02C01Imports.lean:230 on gifted-allen) takes
+`s : X.C₀.X.functionFieldˣ` and `heff : ∀ p horizontal, 0 ≤ K.1 p + ord_p s` (K = `frrCanonicalOmegaRel`).
+- Compiled (milestone A02G, receipt `verification/universal_weierstrass/RECEIPT_2026-10-31_A02G_genus_one_section.txt`, audit
+  `Verification/DeligneA02GAudit.lean`, standard axioms), `RequestProject/Deligne/FRR/A02GenusOne.lean`, Mathlib only:
+  `frrA02G_finrank_tower` (finrank_A (A ⊗_R M) = finrank_K (K ⊗_R M), R → K → A, K, A fields; `cancelBaseChange` +
+  `finrank_baseChange`), `frrA02G_genus_eq_one` (deg K = 2g − 2 and deg K = 0 ⇒ g = 1), `frrA02G_horizontal_of_effective`.
+- Adapter (uncompiled, FRR names at gifted-allen a68839cb9) `docs/consumer_patches/FaltingsA02GenusOneSection.lean`:
+  - `Zeta.frrZ_exists_effective_of_h0_ne_zero d h0 : ∃ f, 0 ≤ d + div f` (the positive form of the proof of
+    `faltingsZetaH0_eq_zero_of_degree_neg`: nonzero class of H⁰(X, O(D)) ↦ f ∈ L(φ_D) ↦ `frrZ_mem_L_effective`).
+  - `faltingsA02_canonical_h0_eq_genus X σ : faltingsZetaH0 K.1 = finrank_K H¹(X_K, O)`, the chain
+    `faltingsZetaH0 K.1 = originalHRRank O(K) 0` (`includeFinite K.1 = K` by `frrCanonicalOmegaRel_infinite`)
+    `= originalHRRank ω 0` (`RR.arakelovPrincipal_originalHRRank_iso`, `frrCanonicalEOmega`)
+    `= finrank_ℂ (ℂ ⊗_{𝓞_K} H⁰(X, ω))` (`frrA02G_finrank_tower`) `= finrank_ℂ H⁰(X_σ, ω_σ)` (`arithmeticPointH0`,
+    `omegaAdj_locallyRankOne`) `= finrank_ℂ H¹(X_σ, O)` (A06 `arakelovAlgebraicSerreDualityRank_proof X.C σ X.smooth
+    (omegaAdjKaehlerIso X.C σ X.smooth)`) `= finrank_K H¹(X_K, O)` (`originalArithmeticUnitComplexH1_finrank`).
+    Route per FRR's pointers: no X_σ-vs-X_K comparison was built; the H⁰ sibling of `arithmeticPointH1` is `arithmeticPointH0`.
+  - `faltingsA02_genericGenus_eq_one N X hgen : finrank_K H¹(X_K, O) = 1` (`faltingsA02_canonical_degree_zero` + FRR's
+    `actualRRCanonicalDegree_from_existingS3B` at `w = arbitrary`); `faltingsA02_canonical_h0_eq_one`.
+  - **`faltingsA02_exists_canonical_section N X hgen`**: FRR's `s`, `heff` (D + div s ≥ 0 even at every prime).
+  - **`faltingsTheorem7a_genusOne N X hmin hgen hM5b : ⟨K, K⟩ = 0`**.
+- Points to watch when FRR compiles: `exact h0` in `faltingsA02_genericGenus_eq_one` relies on `Finsupp.sum` ≡ `∑ p ∈ support`
+  and `RR.primeGenericDegree` ≡ the private `actualRRPrimeGenericDegree` (the same defeq FRR's `faltingsModuliHasGenus_of_genus`
+  uses through `congr 1`); `Prod.ext rfl (frrCanonicalOmegaRel_infinite …).symm` for `includeFinite K.1 = K`; the `letI` algebra
+  pattern for `𝓞_K → K → ℂ` is the one of `originalHRPointBasis` (checked in the audit `example`).
+- Open for row A02 at genus one: nothing on our side beyond FRR compiling the adapter. Theorem 7(a) still needs FRR's M5b (`hM5b`).
+
+## wF2 · handoff (A02G, 2026-10-31)
+
+Done: A02G (this section). Open, exact: FRR to compile `docs/consumer_patches/FaltingsA02GenusOneSection.lean` (imports their
+`FaltingsDeligneA02C01Imports`, `FaltingsZetaH0NegativeDegree`, `FaltingsArakelovPrincipal`, `FaltingsRRActualCanonicalDegree`,
+`FaltingsOriginalGenericGenus03`, `FaltingsRiemannRochBaseChange`, `FaltingsCanonicalCartierRiemannRoch`, `FaltingsRRActualGlobalIso`,
+our `RequestProject.Deligne.ChartXSigma` (A06, byte-identical on gifted-allen) and compiled `RequestProject.Deligne.FRR.A02GenusOne`).
+M5b (`hM5b`) is FRR's.

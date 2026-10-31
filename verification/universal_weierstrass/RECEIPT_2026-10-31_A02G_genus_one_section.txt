@@ -1,0 +1,26 @@
+# Receipt (targeted: the listed module's olean was deleted and rebuilt)
+date_utc: 2026-10-31T19:34:22Z
+git_head_before_commit: c3d69cbbaf9725dee17beb1fb3001f0044116e28
+lean: Lean (version 4.28.0, x86_64-unknown-linux-gnu, commit 7e01a1bf5c70fc6167d49c345d3bf80596e9a79b, Release)
+mathlib checkout HEAD: 8f9d9cff6bd728b17a24e163c9402775d9e6a365
+
+## sha256 of checked sources
+8f3d861e254e9cb0008c93e84d3005c47e3fd963fe5756760d3ffe10ae3f3ac1  RequestProject/Deligne/FRR/A02GenusOne.lean
+b2d275ed02ac9d89c2c580a4c1d18caaaa9d9285194a4fa38a302e810de243e8  Verification/DeligneA02GAudit.lean
+432d79e9997283c43cf3e478d0d87e957f600e58d13431c62690df239b39e185  docs/consumer_patches/FaltingsA02GenusOneSection.lean
+
+## command 1: lake build RequestProject.Deligne.FRR.A02GenusOne
+✔ [1508/1508] Built RequestProject.Deligne.FRR.A02GenusOne (3.1s)
+Build completed successfully (1508 jobs).
+exit_code: 0
+
+## command 2: lake env lean Verification/DeligneA02GAudit.lean
+'ArithCoh.Deligne.FRR.frrA02G_finrank_tower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrA02G_genus_eq_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrA02G_horizontal_of_effective' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit_code: 0
+
+## source scan: grep -nwE sorry|admit|axiom|unsafe|implemented_by|native_decide (lines containing #print axioms removed)
+(no matches)
+
+## consumer patch docs/consumer_patches/FaltingsA02GenusOneSection.lean: SOURCE ONLY / UNCOMPILED (FRR closure not built here); FRR names read at origin/claude/gifted-allen-66nogn a68839cb9f803f16bad6d6b6d7c6aabf315ef3f4
