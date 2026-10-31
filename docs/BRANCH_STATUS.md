@@ -30,12 +30,14 @@ Proved (axioms [propext, Classical.choice, Quot.sound]; receipt
 * `card_torsion_tensor_ringOfIntegers` (`#(O_K' ⊗ M)_tors = #M_tors^{[K':K]}`).
 OPEN, with a handoff in `docs/FALTINGS_FRR_ROWS.md` § A05/X03: assembling higher-rank `χ` base change from FRR's
 `actualRRHaarChi_additive` on product realizations (FRR-side objects).
+
 ## Claude worker wF2, 2026-10-31: FRR M5b global half (index of an order = finite mass of the norm)
 
 Proved (standard axioms; receipts `RECEIPT_2026-10-31_FRR2N1_order_norm_index.txt`, `RECEIPT_2026-10-31_FRR2N2_order_norm_quotient.txt`),
 `Deligne/FRR/OrderNormIndex.lean`, `OrderNormQuotient.lean`: `log #(A/aA) = −log ∏ᶠ_v |N_{L/K} a|_v` for an order
 `A` (a domain, finite free over ℤ, `L = Frac A`; no normality), and the quotient form for `a/b`.
 `ArakelovPrincipalFiniteNormFormula` itself is still open (rows doc § wF2 · M5b, items 1–4).
+
 ## Claude worker wF1, 2026-10-31: E09N, node thickness = v(Δ_min) for the Tate equation (FRR row E09, step 2)
 
 Proved (standard axioms; receipt `verification/universal_weierstrass/RECEIPT_2026-10-31_E09N_node_thickness.txt`,
