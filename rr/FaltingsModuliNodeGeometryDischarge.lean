@@ -31,6 +31,11 @@ UNCOMPILED in the Deligne worktree (the import closure is ~2100 modules and does
 there); to be checked on `claude/gifted-allen-66nogn` after the drr merge brings
 `RequestProject/Deligne/Noether/*`. The private support/chart names are reached as in
 `FaltingsHodgeFibreConnectedDischarge.lean`.
+
+Compiled on `claude/gifted-allen-66nogn` (2026-10-31) after four local fixes in
+`faltingsModuliNodeGeometry_proof`: `classical` (for `{Y, Z} : Finset`), `haveI` of
+`curve_isLocallyNoetherian` (stalks Noetherian for `local_heightOne_principal_…`), an explicit
+binder in `hmult`, and a direct `Finset.sum_coe_sort` rewrite in `hrow`.
 -/
 noncomputable section
 set_option autoImplicit false
@@ -69,7 +74,9 @@ theorem faltingsModuli_fibreMult_eq_one (v : HeightOneSpectrum (𝓞 K)) (Y : RR
 
 /-- **N13 (p.415): `(Y,Y) = (Z,Z) = −log q_v`, `(Y,Z) = log q_v`.** -/
 theorem faltingsModuliNodeGeometry_proof : FaltingsModuliNodeGeometry N X := by
+  classical
   intro v Y Z hYZ hS hnode
+  haveI := ArithCoh.Deligne.Noether.curve_isLocallyNoetherian X.C₀
   haveI : GeometricallyIrreducible
       (pullback.snd X.C₀.f (Spec.map (CommRingCat.ofHom (algebraMap (𝓞 K) K)))) := X.geomIrred
   let S := ArakelovPairingSpec.actual X.C₀ X.regular X.dim X.smooth (N.P K X) (N.A K X) X.connected
@@ -98,11 +105,11 @@ theorem faltingsModuliNodeGeometry_proof : FaltingsModuliNodeGeometry N X := by
   have hcomp : F.components = {Y, Z} := by
     ext c
     rw [F.mem_components c, hS', Finset.mem_insert, Finset.mem_singleton]
-  have hmult : ∀ c ∈ F.components, F.mult ⟨c, ‹_›⟩ = 1 := by
+  have hmult : ∀ (c : RR.Prime X.C₀) (hc : c ∈ F.components), F.mult ⟨c, hc⟩ = 1 := by
     intro c hc
     have hcv := (F.mem_components c).mp hc
     change ((((actualRRFibreDivisor X.C₀ X.regular v).1 c).toNat : ℕ) : ℝ) = 1
-    rw [faltingsModuli_fibreMult_eq_one X v c hcv]; rfl
+    rw [faltingsModuli_fibreMult_eq_one X v c hcv]; norm_num
   have hrow : ∀ (A : RR.Prime X.C₀) (hA : A ∈ F.components),
       S.pair (finitePrime (RR.Prime X.C₀) (InfinitePlace K) A)
         (finitePrime (RR.Prime X.C₀) (InfinitePlace K) Y) +
@@ -110,12 +117,16 @@ theorem faltingsModuliNodeGeometry_proof : FaltingsModuliNodeGeometry N X := by
         (finitePrime (RR.Prime X.C₀) (InfinitePlace K) Z) = 0 := by
     intro A hA
     have h0 := faltingsHodge_fibreMatrix_row_zero S F ⟨A, hA⟩
-    rw [← Finset.sum_coe_sort F.components] at h0
-    simp only [Finset.univ_eq_attach] at h0
-    rw [Finset.sum_attach F.components (fun c => (if h : c ∈ F.components then
-      faltingsHodgeFibreMatrix S F ⟨A, hA⟩ ⟨c, h⟩ * F.mult ⟨c, h⟩ else 0))] at h0
-    rw [hcomp, Finset.sum_pair (fun h => hYZ h)] at h0
-    simpa [faltingsHodgeFibreMatrix, hmult, hcomp] using h0
+    have hf : ∀ j : F.components, faltingsHodgeFibreMatrix S F ⟨A, hA⟩ j * F.mult j =
+        S.pair (finitePrime (RR.Prime X.C₀) (InfinitePlace K) A)
+          (finitePrime (RR.Prime X.C₀) (InfinitePlace K) j.1) := by
+      intro j; rw [hmult j.1 j.2, mul_one]; rfl
+    simp only [hf] at h0
+    rw [Finset.sum_coe_sort F.components (fun c => S.pair
+      (finitePrime (RR.Prime X.C₀) (InfinitePlace K) A)
+        (finitePrime (RR.Prime X.C₀) (InfinitePlace K) c)), hcomp,
+      Finset.sum_pair hYZ] at h0
+    exact h0
   have hYrow := hrow Y (by rw [hcomp]; simp)
   have hZrow := hrow Z (by rw [hcomp]; simp)
   rw [S.symm (finitePrime (RR.Prime X.C₀) (InfinitePlace K) Z)

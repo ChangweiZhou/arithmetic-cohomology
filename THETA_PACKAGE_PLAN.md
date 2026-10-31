@@ -1005,3 +1005,34 @@ on X_σ), step 5 (closed-chain data ⇒ E integral). See follow-up 14 design.
     imaginary parts ⇒ `Im ∫_δ ν ∈ π ℤ`, i.e. `E(γ, δ) ∈ ℤ`.
 (e) *Step 1*: for γ a chart loop, Lebesgue-subdivide (as `segClaim_unit`) into pieces in convex discs and replace each by the chord in that disc's
     chart (same holomorphic period: `segPsi_hasDerivAt` primitive difference); consecutive chords share endpoints in M, giving a closed Γ.
+
+### Status (follow-up 16, theta lane): L2′ step 2 on the surface, part 1
+
+Built: `Theta/Surface/ChordFunction.lean` (7 s, lb.sh OK): `ChartSeg S` (straight chord `[a,b]` in chart `i` with cutoff
+`SegCutoff`, compact support in the target), `start`/`stop`, `E s : M → ℂ` (`segExp` in chart i, 1 off the source),
+`E_ne_zero`, `Kset` (compact), `E_eq_one` off `Kset`, `E_comp_eq` (in chart j: `segExp ∘ T`), `E_contDiffAt` (C^∞ off the endpoints),
+`ord`, `dslope_transition_contDiffAt/ne_zero`, **`E_local_form`** (vertex behaviour `(w−w₀)^{ord}·K`, K smooth non-vanishing).
+**Next (file `ChordChain.lean`):** closed chord chain Γ (list of `ChartSeg × Bool`, consecutive stop = start, cyclic); `F = Π E^{±1}`;
+Σ ord = 0 at every point; `Fs v := Π K_s(chart v)` at vertices (chart `atlasChartIdx`), `F` elsewhere; Fs smooth (vertices isolated: finite,
+T2) and non-vanishing; `θ_s^{(j)} = segTheta∘T · conj T'` (0 off source), `∂̄(Fs∘φⱼ⁻¹) = Fs·Σ±θ_s` (chain rule
+`dbarCoefficient (A ∘ (c•1)) = conj c · dbarCoefficient A`; at vertices by continuity). Then follow-up 15 (b)–(e) with the real-form
+reformulation: `η = Im(dFs/Fs)/2π` is a closed `SmoothRealForm` with integer loop periods (FTC for `Fs ∘ δ`), `Re(dFs/Fs) = d log|Fs|`
+exact, and the complex wedge identity `W(L, g dz) = 2iθg` (L = dFs/Fs) gives `∫ η ∧ Re(g dz) = Im γ(g)/2`, `∫ η ∧ Re(−ig dz) = −Re γ(g)/2`
+via `formWedge_dForm_eq_zero` + `integral_segTheta_mul`; then Hodge (`η ≡ Re(f dz)`), `formWedge_realPartForm` ⇒ `f ∝ i·rieszForm γ`,
+and integer periods of η ⇒ `E(γ, δ) ∈ ℤ`. (This replaces the (0,1)-Hodge + β argument of jacobian-variety.)
+
+### Status (follow-up 17, theta lane): L2′ — closed chord chains, `Fs`, and the forms `R`, `J`
+
+Built (lb.sh OK, no sorry): `Theta/Surface/ChordChain.lean` (7 s): `ChordLoop S` (chords `seg k`, `stop k = start (k+1)` cyclic),
+`ord_sum_eq_zero`, `prod_zpow_eq`, `F = Π E_k`, `V` (finite), `Kf`/`Kf_spec`, `F_local`, **`Fs`** (smooth extension) with `Fs_ne_zero`,
+`Fs_eq_F` off V, `Fs_local`, **`Fs_contDiffAt`** (C^∞ in every chart). `Theta/Surface/ChordLog.lean` (8 s): `G i = Fs ∘ φᵢ⁻¹`,
+`Lc i = G⁻¹ • dG` (`Lc_smooth`, `Lc_cocycle`, `Lc_eventuallyEq_fderiv_log`: locally d log), `reCov`/`imCov`, `cov_closed`,
+**`Rform`**, **`Jform`** (closed `SmoothRealForm`s, `Re`/`Im` of `dFs/Fs`), `exp_integral_Lc` (FTC: `exp ∫ L(γ')·Fs(start) = Fs(end)`),
+`Lperiod`, **`exp_Lperiod_loop`** (= 1 on chart loops), `Jform_chainPeriod_eq_im`, **`Jform_chainPeriod_mem`** (`J`-periods ∈ 2πℤ).
+**Next (file `ChordPairing.lean`, ~0.45k):** (i) `R` has zero loop periods (`Re Lperiod = 0`) ⇒ exact under Hodge (`exact_of_zero_periods`)
+⇒ `formWedge R Y = 0` for closed `Y`; (ii) pointwise algebra `cw(imCov L, Re g) + cw(reCov L, Re(−ig)) = 2 Re(dbarCoefficient L · g)`;
+(iii) `θ_j = dbarCoefficient (Lc j)` equals a.e. `Σ_k θk_j`, `θk_j w = conj(T') · segTheta_k(T w)` on the source of chord k, else 0
+(log-derivative of the product off V; chain rule `dbarCoefficient (A ∘ (c•1)) = conj c · dbarCoefficient A`); (iv) partition + density change
+`Σ_j ∫ ρ_j θk_j g_j = ∫_{T_k} segTheta_k g_k = π (b−a) ∫₀¹ g(segPt)` (`integral_segTheta_mul`); hence
+`formWedge (J/2π) (Re g) = Re (chordPeriod Γ g)`. Then assembly (Hodge ⇒ `J/2π ≡ Re(f dz)`, `f = i·rieszForm(chordPeriod)`, integer periods
+⇒ `E ∈ ℤ`) and step 1 (chart loop → chord loop with the same holomorphic periods).
