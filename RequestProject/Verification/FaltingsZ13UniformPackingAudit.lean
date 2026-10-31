@@ -1,11 +1,15 @@
-import RequestProject.Faltings.Calculus.DivisorZetaUniformSectionPacking
-import RequestProject.Faltings.Calculus.DivisorZetaGlobalPoleFromPacking
-import RequestProject.Faltings.Calculus.DivisorZetaClassGaussianSummable
-import RequestProject.Faltings.Calculus.DivisorZetaJensenLatticeSeparation
-import RequestProject.Faltings.Calculus.DivisorZetaFiniteIndexCosetGaussian
-import RequestProject.Faltings.Calculus.DivisorZetaHaarBallPacking
-import RequestProject.Faltings.Calculus.DivisorZetaGeometricShellCount
-import RequestProject.Faltings.Calculus.DivisorZetaDyadicSectionPartition
+module
+
+public import RequestProject.Faltings.Calculus.DivisorZetaUniformSectionPacking
+public import RequestProject.Faltings.Calculus.DivisorZetaGlobalPoleFromPacking
+public import RequestProject.Faltings.Calculus.DivisorZetaClassGaussianSummable
+public import RequestProject.Faltings.Calculus.DivisorZetaJensenLatticeSeparation
+public import RequestProject.Faltings.Calculus.DivisorZetaFiniteIndexCosetGaussian
+public import RequestProject.Faltings.Calculus.DivisorZetaHaarBallPacking
+public import RequestProject.Faltings.Calculus.DivisorZetaGeometricShellCount
+public import RequestProject.Faltings.Calculus.DivisorZetaDyadicSectionPartition
+
+@[expose] public section
 
 /-!
 Narrow independent acceptance test: Faltings 1984 §8 Theorem 8,

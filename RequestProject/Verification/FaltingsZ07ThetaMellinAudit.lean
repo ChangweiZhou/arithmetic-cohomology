@@ -1,12 +1,16 @@
-import RequestProject.Faltings.Calculus.DivisorZetaDiagonalThetaPoisson
-import RequestProject.Faltings.Calculus.DivisorZetaRankTwoThetaFubini
-import RequestProject.Faltings.Calculus.DivisorZetaMellinPoleCoefficient
-import RequestProject.Faltings.Calculus.DivisorZetaMellinRescaledPole
-import RequestProject.Faltings.Calculus.DivisorZetaResidueFromSummableGreenError
-import RequestProject.Faltings.Calculus.DivisorZetaFullLatticeUnitDivergence
-import RequestProject.Faltings.Calculus.DivisorZetaNumberFieldUnitDivergence
-import RequestProject.Faltings.Calculus.DivisorZetaFiniteUnitOrbitFactor
-import RequestProject.Faltings.Calculus.DivisorZetaMellinToGreenReverse
+module
+
+public import RequestProject.Faltings.Calculus.DivisorZetaDiagonalThetaPoisson
+public import RequestProject.Faltings.Calculus.DivisorZetaRankTwoThetaFubini
+public import RequestProject.Faltings.Calculus.DivisorZetaMellinPoleCoefficient
+public import RequestProject.Faltings.Calculus.DivisorZetaMellinRescaledPole
+public import RequestProject.Faltings.Calculus.DivisorZetaResidueFromSummableGreenError
+public import RequestProject.Faltings.Calculus.DivisorZetaFullLatticeUnitDivergence
+public import RequestProject.Faltings.Calculus.DivisorZetaNumberFieldUnitDivergence
+public import RequestProject.Faltings.Calculus.DivisorZetaFiniteUnitOrbitFactor
+public import RequestProject.Faltings.Calculus.DivisorZetaMellinToGreenReverse
+
+@[expose] public section
 
 /-!
 Faltings 1984 p.421 reverse sweep Z07: focused source-only audit.

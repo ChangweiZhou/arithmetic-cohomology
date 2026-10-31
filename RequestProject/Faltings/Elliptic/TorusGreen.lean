@@ -274,7 +274,8 @@ theorem faltingsEllipticTorusGreen_laplacian {τ : ℂ} (hτ : 0 < τ.im) {z : �
   rw [(laplacian_congr_nhds hsplit).eq_of_nhds]
   have hc : ContDiffAt ℝ 2 (fun _ : ℂ =>
       Real.log (τ.im ^ (1 / 4 : ℝ)) - Real.log (faltingsEllipticEtaNorm τ)) z := contDiffAt_const
-  have hqs : ContDiffAt ℝ 2 ((-(π / τ.im)) • q) z := hq2.const_smul _
+  have hqs : ContDiffAt ℝ 2 ((-(π / τ.im)) • q) z :=
+    show ContDiffAt ℝ 2 (fun y => (-(π / τ.im)) • q y) z from hq2.const_smul _
   have h1 := hc.laplacian_add (hqs.add hharm.1)
   have h2 := hqs.laplacian_add hharm.1
   simp only [Pi.add_def] at h1 h2
@@ -353,7 +354,7 @@ def faltingsEllipticGreenSingConst (τ : ℂ) : ℝ :=
 theorem faltingsEllipticTorusGreen_sub_log_tendsto {τ : ℂ} (hτ : 0 < τ.im) :
     Tendsto (fun z : ℂ => faltingsEllipticTorusGreen τ z - Real.log ‖z‖) (𝓝[≠] 0)
       (𝓝 (faltingsEllipticGreenSingConst τ)) := by
-  set z₀ := (1 + τ) / 2
+  set z₀ := (1 + τ) / 2 with hz₀def
   set D := deriv (fun z => jacobiTheta₂ z τ) z₀
   have hD0 : D ≠ 0 := by
     intro h
@@ -411,10 +412,10 @@ theorem faltingsEllipticTorusGreen_sub_log_tendsto {τ : ℂ} (hτ : 0 < τ.im) 
   have hU := norm_pos_iff.2 hu0
   have hA := Real.rpow_pos_of_pos hτ (1 / 4 : ℝ)
   simp only [Function.comp_apply]
-  rw [norm_div, ← mul_div_assoc, Real.log_div (by positivity) hU.ne']
+  rw [norm_div, ← mul_div_assoc,
+    Real.log_div (mul_pos (mul_pos hA (Real.exp_pos _)) hN).ne' hU.ne']
   unfold faltingsEllipticTorusGreen faltingsEllipticThetaNorm
-  have e : jacobiTheta₂ (z₀ + u) τ = jacobiTheta₂ ((1 + τ) / 2 + u) τ := rfl
-  rw [e]
+  rw [hz₀def, add_comm u ((1 + τ) / 2)]
   ring
 
 end ArithCoh.Faltings.Elliptic

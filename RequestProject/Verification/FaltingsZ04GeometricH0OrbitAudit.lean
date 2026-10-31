@@ -1,5 +1,9 @@
-import RequestProject.Faltings.Calculus.DivisorZetaGeometricH0UnitOrbit
-import RequestProject.Faltings.Calculus.DivisorZetaCyclicSectionUnitCriterion
+module
+
+public import RequestProject.Faltings.Calculus.DivisorZetaGeometricH0UnitOrbit
+public import RequestProject.Faltings.Calculus.DivisorZetaCyclicSectionUnitCriterion
+
+@[expose] public section
 
 /-!
 Faltings 1984 p.420: narrow geometric H0/unit-orbit verification.

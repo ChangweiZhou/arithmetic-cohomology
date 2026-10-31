@@ -1,12 +1,16 @@
-import RequestProject.Faltings.Calculus.DivisorZetaAllResidueDegrees
-import RequestProject.Faltings.Calculus.DivisorZetaInfiniteResiduePartition
-import RequestProject.Faltings.Calculus.DivisorZetaSelectedLiftDegrees
-import RequestProject.Faltings.Calculus.QuadraticBadImageLocus
-import RequestProject.Faltings.Calculus.ClosedPointResidueDegree
-import RequestProject.Faltings.Calculus.FiniteFieldSquareCoverContrast
-import RequestProject.Faltings.Calculus.IrreducibleDivisorPoleReverse
-import RequestProject.Faltings.Calculus.ReducibleDivisorPoleGap
-import RequestProject.Faltings.Calculus.DivisorZetaReducibleConvolution
+module
+
+public import RequestProject.Faltings.Calculus.DivisorZetaAllResidueDegrees
+public import RequestProject.Faltings.Calculus.DivisorZetaInfiniteResiduePartition
+public import RequestProject.Faltings.Calculus.DivisorZetaSelectedLiftDegrees
+public import RequestProject.Faltings.Calculus.QuadraticBadImageLocus
+public import RequestProject.Faltings.Calculus.ClosedPointResidueDegree
+public import RequestProject.Faltings.Calculus.FiniteFieldSquareCoverContrast
+public import RequestProject.Faltings.Calculus.IrreducibleDivisorPoleReverse
+public import RequestProject.Faltings.Calculus.ReducibleDivisorPoleGap
+public import RequestProject.Faltings.Calculus.DivisorZetaReducibleConvolution
+
+@[expose] public section
 
 /-!
 Faltings 1984 reverse wave §8 p.424 → p.422, focused declaration and

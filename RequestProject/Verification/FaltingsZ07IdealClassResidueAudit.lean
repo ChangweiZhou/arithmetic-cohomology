@@ -1,4 +1,8 @@
-import RequestProject.Faltings.Calculus.DivisorZetaIdealClassArithmeticScaling
+module
+
+public import RequestProject.Faltings.Calculus.DivisorZetaIdealClassArithmeticScaling
+
+@[expose] public section
 
 /-!
 Faltings 1984 reverse Z07, number-field ideal-class arithmetic model.

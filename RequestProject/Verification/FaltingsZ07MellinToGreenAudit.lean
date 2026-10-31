@@ -1,6 +1,10 @@
-import RequestProject.Faltings.Calculus.DivisorZetaMellinToGreenReverse
-import RequestProject.Faltings.Calculus.DivisorZetaGeometricH0UnitOrbit
-import RequestProject.Faltings.Calculus.DivisorZetaCyclicSectionUnitCriterion
+module
+
+public import RequestProject.Faltings.Calculus.DivisorZetaMellinToGreenReverse
+public import RequestProject.Faltings.Calculus.DivisorZetaGeometricH0UnitOrbit
+public import RequestProject.Faltings.Calculus.DivisorZetaCyclicSectionUnitCriterion
+
+@[expose] public section
 
 /-!
 Focused Faltings 1984 Z07 reverse-composition audit — UNEXECUTED.

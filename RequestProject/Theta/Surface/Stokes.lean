@@ -175,6 +175,130 @@ theorem exists_smoothChartPartition [CompactSpace M] [T2Space M] :
   obtain ⟨f, hf⟩ := SmoothPartitionOfUnity.exists_isSubordinate 𝓘(ℝ, ℂ) isClosed_univ
     (fun i => (S.chart i).source) (fun i => (S.chart i).open_source)
     (fun p _ => mem_iUnion.2 (S.cover p))
-  exact ⟨⟨⟨f.toPartitionOfUnity, hf⟩, fun i => chartSmooth_of_contMDiff S (f.contMDiff i)⟩⟩
+  exact ⟨⟨⟨f.toPartitionOfUnity, hf⟩, fun i => chartSmooth_of_contMDiff S (f i).contMDiff⟩⟩
+
+/-! ### Chart calculus -/
+
+variable {S}
+
+theorem ChartSmooth.differentiableAt {f : M → ℝ} (hf : ChartSmooth S f) {i : S.ι} {z : ℂ}
+    (hz : z ∈ (S.chart i).target) : DifferentiableAt ℝ (f ∘ (S.chart i).symm) z :=
+  ((hf i).differentiableOn (by simp)).differentiableAt ((S.chart i).open_target.mem_nhds hz)
+
+theorem ChartSmooth.mul {f g : M → ℝ} (hf : ChartSmooth S f) (hg : ChartSmooth S g) :
+    ChartSmooth S (fun p => f p * g p) := fun i => (hf i).mul (hg i)
+
+theorem continuousOn_jac {U : Set ℂ} (hU : IsOpen U) {F G : ℂ → ℝ} (hF : ContDiffOn ℝ ∞ F U)
+    (hG : ContDiffOn ℝ ∞ G U) : ContinuousOn (jac F G) U := by
+  have hd : ∀ {H : ℂ → ℝ}, ContDiffOn ℝ ∞ H U → ∀ v, ContinuousOn (dirDeriv H v) U :=
+    fun hH v => (hH.continuousOn_fderiv_of_isOpen hU (by simp)).clm_apply continuousOn_const
+  exact ((hd hF 1).mul (hd hG I)).sub ((hd hF I).mul (hd hG 1))
+
+theorem comp_symm_eventually_zero {ψ : M → ℝ} {i : S.ι} {z : ℂ} (hz : z ∈ (S.chart i).target)
+    (hψ : (S.chart i).symm z ∉ tsupport ψ) : (ψ ∘ (S.chart i).symm) =ᶠ[𝓝 z] fun _ => 0 := by
+  have h := ((S.chart i).continuousAt_symm hz).preimage_mem_nhds
+    ((isClosed_tsupport ψ).isOpen_compl.mem_nhds hψ)
+  filter_upwards [h] with w hw
+  exact image_eq_zero_of_notMem_tsupport hw
+
+theorem comp_symm_eventuallyEq_transition (f : M → ℝ) (i j : S.ι) {z : ℂ}
+    (hz : z ∈ (transition S.chart i j).source) :
+    (f ∘ (S.chart i).symm) =ᶠ[𝓝 z] (f ∘ (S.chart j).symm) ∘ transition S.chart i j := by
+  filter_upwards [(transition S.chart i j).open_source.mem_nhds hz] with w hw
+  change f ((S.chart i).symm w) = f ((S.chart j).symm ((S.chart j) ((S.chart i).symm w)))
+  rw [(S.chart j).left_inv hw.2]
+
+/-- The chart representatives of `df ∧ dg` transform by `|τ'|²`. -/
+theorem jac_chart_change {f g : M → ℝ} (hf : ChartSmooth S f) (hg : ChartSmooth S g)
+    (i j : S.ι) {z : ℂ} (hz : z ∈ (transition S.chart i j).source) :
+    jac (f ∘ (S.chart i).symm) (g ∘ (S.chart i).symm) z =
+      normSq (deriv (transition S.chart i j) z) *
+        jac (f ∘ (S.chart j).symm) (g ∘ (S.chart j).symm) (transition S.chart i j z) := by
+  have hτz : transition S.chart i j z ∈ (S.chart j).target :=
+    ((transition S.chart i j).map_source hz).1
+  rw [jac_congr (comp_symm_eventuallyEq_transition f i j hz)
+    (comp_symm_eventuallyEq_transition g i j hz)]
+  exact jac_comp (transition_hasDerivAt S.chart S.holo i j hz) (hf.differentiableAt hτz)
+    (hg.differentiableAt hτz)
+
+/-- **Change of chart for a 2-form density** `h` (with `hᵢ = |τ'|² hⱼ∘τ`), vanishing off the
+overlap in both charts. -/
+theorem setIntegral_density_change (h : S.ι → ℂ → ℝ) (i j : S.ι)
+    (hcoc : ∀ z ∈ (transition S.chart i j).source,
+      h i z = normSq (deriv (transition S.chart i j) z) * h j (transition S.chart i j z))
+    (hi : ∀ z ∈ (S.chart i).target, (S.chart i).symm z ∉ (S.chart j).source → h i z = 0)
+    (hj : ∀ w ∈ (S.chart j).target, (S.chart j).symm w ∉ (S.chart i).source → h j w = 0) :
+    ∫ z in (S.chart i).target, h i z = ∫ w in (S.chart j).target, h j w := by
+  set τ := transition S.chart i j
+  have hUi : τ.source ⊆ (S.chart i).target := fun z hz => hz.1
+  have hVj : τ.target ⊆ (S.chart j).target := fun w hw => hw.1
+  rw [setIntegral_eq_of_subset_of_forall_diff_eq_zero (S.chart i).open_target.measurableSet hUi
+      (fun z hz => hi z hz.1 (fun h => hz.2 ⟨hz.1, h⟩)),
+    setIntegral_eq_of_subset_of_forall_diff_eq_zero (S.chart j).open_target.measurableSet hVj
+      (fun w hw => hj w hw.1 (fun h => hw.2 ⟨hw.1, h⟩)),
+    ← τ.image_source_eq_target]
+  have hderiv : ∀ z ∈ τ.source, HasFDerivWithinAt τ
+      ((ContinuousLinearMap.toSpanSingleton ℂ (deriv τ z)).restrictScalars ℝ) τ.source z :=
+    fun z hz => ((transition_hasDerivAt S.chart S.holo i j hz).hasFDerivAt.restrictScalars ℝ
+      |>.hasFDerivWithinAt)
+  rw [integral_image_eq_integral_abs_det_fderiv_smul volume τ.open_source.measurableSet hderiv
+    τ.injOn]
+  refine setIntegral_congr_fun τ.open_source.measurableSet fun z hz => ?_
+  rw [det_restrictScalars_toSpanSingleton, abs_of_nonneg (Complex.normSq_nonneg _), hcoc z hz,
+    smul_eq_mul]
+
+theorem integrableOn_target_of_vanish (i : S.ι) {u : ℂ → ℝ}
+    (hu : ContinuousOn u (S.chart i).target) {C : Set M} (hC : IsCompact C)
+    (hCs : C ⊆ (S.chart i).source)
+    (hz : ∀ z ∈ (S.chart i).target, (S.chart i).symm z ∉ C → u z = 0) :
+    IntegrableOn u (S.chart i).target := by
+  set K := (S.chart i) '' C
+  have hK : IsCompact K := hC.image_of_continuousOn ((S.chart i).continuousOn.mono hCs)
+  have hKT : K ⊆ (S.chart i).target := by
+    rintro _ ⟨p, hp, rfl⟩
+    exact (S.chart i).map_source (hCs hp)
+  refine ((hu.mono hKT).integrableOn_compact hK).of_forall_diff_eq_zero
+    (S.chart i).open_target.measurableSet fun z hz' => hz z hz'.1 fun h => hz'.2 ?_
+  exact ⟨_, h, (S.chart i).right_inv hz'.1⟩
+
+/-- Extension by zero of a chart representative of a function supported in the chart. -/
+def chartExt (i : S.ι) (h : M → ℝ) : ℂ → ℝ :=
+  (S.chart i).target.indicator (h ∘ (S.chart i).symm)
+
+theorem chartExt_spec [CompactSpace M] {i : S.ι} {h : M → ℝ}
+    (hh : ContDiffOn ℝ ∞ (h ∘ (S.chart i).symm) (S.chart i).target)
+    (hs : tsupport h ⊆ (S.chart i).source) :
+    ContDiff ℝ ∞ (chartExt i h) ∧ HasCompactSupport (chartExt i h) ∧
+      tsupport (chartExt i h) ⊆ (S.chart i).target ∧
+      ∀ z ∈ (S.chart i).target, chartExt i h =ᶠ[𝓝 z] h ∘ (S.chart i).symm := by
+  set K := (S.chart i) '' tsupport h
+  have hK : IsCompact K := (isClosed_tsupport h).isCompact.image_of_continuousOn
+    ((S.chart i).continuousOn.mono hs)
+  have hKT : K ⊆ (S.chart i).target := by
+    rintro _ ⟨p, hp, rfl⟩
+    exact (S.chart i).map_source (hs hp)
+  have hzero : ∀ z ∉ K, chartExt i h z = 0 := by
+    intro z hz
+    by_cases hzt : z ∈ (S.chart i).target
+    · rw [chartExt, indicator_of_mem hzt]
+      exact image_eq_zero_of_notMem_tsupport fun hm =>
+        hz ⟨_, hm, (S.chart i).right_inv hzt⟩
+    · rw [chartExt, indicator_of_notMem hzt]
+  have hloc : ∀ z ∈ (S.chart i).target, chartExt i h =ᶠ[𝓝 z] h ∘ (S.chart i).symm := by
+    intro z hz
+    filter_upwards [(S.chart i).open_target.mem_nhds hz] with w hw
+    rw [chartExt, indicator_of_mem hw]
+  have hts : tsupport (chartExt i h) ⊆ K :=
+    closure_minimal (fun z hz => by_contra fun h' => hz (hzero z h')) hK.isClosed
+  refine ⟨?_, HasCompactSupport.intro hK hzero, hts.trans hKT, hloc⟩
+  rw [contDiff_iff_contDiffAt]
+  intro z
+  by_cases hz : z ∈ (S.chart i).target
+  · exact (hh.contDiffAt ((S.chart i).open_target.mem_nhds hz)).congr_of_eventuallyEq
+      (hloc z hz)
+  · have hev : chartExt i h =ᶠ[𝓝 z] fun _ => (0 : ℝ) := by
+      filter_upwards [hK.isClosed.isOpen_compl.mem_nhds fun h' => hz (hKT h')] with w hw
+      exact hzero w hw
+    exact contDiffAt_const.congr_of_eventuallyEq hev
 
 end ArithCoh.Theta
