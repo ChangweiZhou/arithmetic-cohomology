@@ -31,20 +31,47 @@ theorem faltingsRRCor_jensen (f : X → ℂ) (hf : MemLp f 2 μ) (hae : ∀ᵐ x
     (hlog : Integrable (fun x => Real.log ‖f x‖) μ) :
     (∫ x, Real.log ‖f x‖ ∂μ) ≤ (1 / 2) * Real.log (∫ x, ‖f x‖ ^ 2 ∂μ) := by
   have hint : Integrable (fun x => ‖f x‖ ^ 2) μ := hf.integrable_norm_pow two_ne_zero
-  set a := ∫ x, ‖f x‖ ^ 2 ∂μ
+  set a := ∫ x, ‖f x‖ ^ 2 ∂μ with ha_def
   have ha : 0 < a := by
     have h0 : 0 ≤ᵐ[μ] fun x => ‖f x‖ ^ 2 := Filter.Eventually.of_forall fun x => sq_nonneg _
-    rw [integral_pos_iff_support_of_nonneg_ae h0 hint]
+    rw [ha_def, integral_pos_iff_support_of_nonneg_ae h0 hint]
     have hsupp : Function.support (fun x => ‖f x‖ ^ 2) = {x | f x ≠ 0} := by
       ext x; simp
-    rw [hsupp]
-    have : μ {x | f x ≠ 0}ᶜ = 0 := by
-      rw [← ae_iff.mp hae]; congr 1
-    have h1 : μ {x | f x ≠ 0} = 1 := by
-      rw [← prob_compl_eq_zero_iff (by
-        exact (measurableSet_eq_fun hf.1.measurable.mk_measurable  measurable_const).compl |> fun _ => ?_)] at this
-      all_goals sorry
-    rw [h1]; exact one_pos
-  sorry
+    rw [hsupp, pos_iff_ne_zero]
+    intro h
+    have h2 : ∀ᵐ x ∂μ, x ∉ {x | f x ≠ 0} := measure_eq_zero_iff_ae_notMem.mp h
+    have h3 : ∀ᵐ x ∂μ, False := by
+      filter_upwards [h2, hae] with x hx1 hx2
+      exact hx1 hx2
+    have : μ Set.univ = 0 := by
+      rw [← Set.compl_empty, ← ae_iff.mp h3]; simp
+    simp at this
+  -- pointwise: `2 log ‖f‖ - log a ≤ ‖f‖² / a - 1`
+  have hpt : ∀ᵐ x ∂μ, 2 * Real.log ‖f x‖ - Real.log a ≤ ‖f x‖ ^ 2 / a - 1 := by
+    filter_upwards [hae] with x hx
+    have hx0 : 0 < ‖f x‖ := norm_pos_iff.mpr hx
+    have h := Real.log_le_sub_one_of_pos (div_pos (pow_pos hx0 2) ha)
+    rw [Real.log_div (pow_pos hx0 2).ne' ha.ne', Real.log_pow] at h
+    push_cast at h
+    linarith
+  have hL : Integrable (fun x => 2 * Real.log ‖f x‖ - Real.log a) μ :=
+    (hlog.const_mul 2).sub (integrable_const _)
+  have hR : Integrable (fun x => ‖f x‖ ^ 2 / a - 1) μ := (hint.div_const a).sub (integrable_const _)
+  have hmono := integral_mono_ae hL hR hpt
+  rw [integral_sub (hlog.const_mul 2) (integrable_const _), integral_sub (hint.div_const a)
+    (integrable_const _), integral_const_mul, integral_div, integral_const, integral_const] at hmono
+  simp only [probReal_univ, smul_eq_mul, one_mul] at hmono
+  rw [← ha_def, div_self ha.ne'] at hmono
+  linarith
+
+/-- **R06, the form used on p. 407**: `∫ ‖f‖² dμ ≤ 1` implies `∫ log ‖f‖ dμ ≤ 0`. -/
+theorem faltingsRRCor_logNorm_nonpos (f : X → ℂ) (hf : MemLp f 2 μ) (hae : ∀ᵐ x ∂μ, f x ≠ 0)
+    (h1 : (∫ x, ‖f x‖ ^ 2 ∂μ) ≤ 1) : (∫ x, Real.log ‖f x‖ ∂μ) ≤ 0 := by
+  by_cases hlog : Integrable (fun x => Real.log ‖f x‖) μ
+  · have hJ := faltingsRRCor_jensen μ f hf hae hlog
+    have hnn : 0 ≤ ∫ x, ‖f x‖ ^ 2 ∂μ := integral_nonneg fun x => sq_nonneg _
+    have : Real.log (∫ x, ‖f x‖ ^ 2 ∂μ) ≤ 0 := Real.log_nonpos hnn h1
+    linarith
+  · rw [integral_undef hlog]
 
 end ArithCoh.Faltings.RRCorollary
