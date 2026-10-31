@@ -128,6 +128,7 @@ theorem arakelovPrimeGenericMap_eq_spec :
   unfold arakelovPrimeGenericMap
   rw [← Category.assoc, h2, Category.assoc]
 
+set_option maxHeartbeats 1000000 in
 /-- The evaluation `O_{Spec Γ, generic} → L` is surjective. -/
 theorem arakelovSpecIncludeRight_surjective :
     Function.Surjective (Scheme.stalkClosedPointTo (Spec.map incR)).hom := by
@@ -157,11 +158,12 @@ theorem arakelovSpecIncludeRight_surjective :
   obtain ⟨a2, ha2⟩ := hgen s
   have hsu : IsUnit (algebraMap Γ(E.D, ⊤) (primeHorizontalGenericField C E) s) :=
     IsLocalization.map_units _ s
-  have hau : IsUnit a2 := isUnit_of_map_unit ε a2 (ha2 ▸ hsu)
+  have hau : IsUnit a2 := isUnit_of_map_unit ε a2 (by rw [ha2]; exact hsu)
   obtain ⟨b, hb⟩ := hau.exists_right_inv
   refine ⟨a1 * b, ?_⟩
-  rw [eq_comm, IsLocalization.eq_mk'_iff_mul_eq, ← ha1, ← ha2, ← map_mul, ← map_mul,
-    mul_assoc, mul_comm b a2, hb, mul_one]
+  dsimp only
+  rw [IsLocalization.mk'_eq_iff_eq_mul, ← ha1, ← ha2, ← map_mul, mul_assoc, mul_comm b a2, hb,
+    mul_one]
 
 /-- **`ρ_E` is surjective.** -/
 theorem arakelovPrimeStalkToField_surjective :
