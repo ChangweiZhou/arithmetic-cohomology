@@ -251,55 +251,58 @@ theorem faltingsTheorem5a (hg : 2 ≤ g) (hmin : FaltingsModuliMinimal N X)
         (N.ν0 K X) (N.ν0_hom K X) (N.ν0_pos K X) X.geomIrred
         (N.omegaHat K X + infiniteFibre (RR.Prime X.C₀) (InfinitePlace K) w₀ r))) :
     0 ≤ (faltingsModuliPairing N X).pair (N.omegaHat K X) (N.omegaHat K X) := by
-  set I := faltingsModuliPairing N X
-  set ω := N.omegaHat K X
-  set d : ℝ := (w₀.mult : ℝ) * (2 * (g : ℝ) - 2) with hd_def
   have hg2 : (2 : ℝ) ≤ g := by exact_mod_cast hg
-  have hd : 0 < d := by
+  have hd : 0 < (w₀.mult : ℝ) * (2 * (g : ℝ) - 2) := by
     have : (0 : ℝ) < w₀.mult := by exact_mod_cast w₀.mult_pos
-    rw [hd_def]; nlinarith
+    nlinarith
   have hdegω := faltingsTheorem5_omega_degree N X slot hgen
-  let S := ArakelovPairingSpec.actual X.C₀ X.regular X.dim X.smooth (N.P K X) (N.A K X) X.connected
-  apply canonical_square_nonneg_of_rational_effective_bounds (I.pair ω ω) d (g : ℝ) hd
-    (by linarith)
+  apply canonical_square_nonneg_of_rational_effective_bounds
+    ((faltingsModuliPairing N X).pair (N.omegaHat K X) (N.omegaHat K X))
+    ((w₀.mult : ℝ) * (2 * (g : ℝ) - 2)) (g : ℝ) hd (by linarith)
   intro q hq
-  set r : ℝ := (q : ℝ)
-  set F := infiniteFibre (RR.Prime X.C₀) (InfinitePlace K) w₀ r
-  have hsq : I.pair (ω + F) (ω + F) = I.pair ω ω + 2 * r * d := by
-    have h := faltingsHodge_fibreShift_square S ω w₀ r
-    change I.pair (ω + F) (ω + F) = I.pair ω ω + 2 * r * (w₀.mult : ℝ) * faltingsHodgeDeg X ω at h
-    rw [h, hdegω, hd_def]; ring
-  have hpos : 0 < I.pair (ω + F) (ω + F) := by rw [hsq]; exact hq
-  obtain ⟨In⟩ := hIn r hpos
+  have hsq : (faltingsModuliPairing N X).pair
+      (N.omegaHat K X + infiniteFibre (RR.Prime X.C₀) (InfinitePlace K) w₀ (q : ℝ))
+      (N.omegaHat K X + infiniteFibre (RR.Prime X.C₀) (InfinitePlace K) w₀ (q : ℝ)) =
+      (faltingsModuliPairing N X).pair (N.omegaHat K X) (N.omegaHat K X) +
+        2 * (q : ℝ) * ((w₀.mult : ℝ) * (2 * (g : ℝ) - 2)) := by
+    have h := faltingsHodge_fibreShift_square
+      (ArakelovPairingSpec.actual X.C₀ X.regular X.dim X.smooth (N.P K X) (N.A K X) X.connected)
+      (N.omegaHat K X) w₀ (q : ℝ)
+    change _ = _ + 2 * (q : ℝ) * (w₀.mult : ℝ) * faltingsHodgeDeg X (N.omegaHat K X) at h
+    rw [h, hdegω]; ring
+  have hpos := hsq ▸ hq
+  obtain ⟨In⟩ := hIn (q : ℝ) hpos
   obtain ⟨n₀, hn₀⟩ := faltingsRRCorollary X.C X.regular X.dim X.smooth (N.P K X) (N.A K X)
     (N.ν0 K X) (N.ν0_hom K X) (N.ν0_pos K X) (frrCanonicalOmegaRel X.C X.regular X.dim)
-    (frrCanonicalEOmega X.C X.regular X.dim) X.geomIrred (ω + F) hμ1 hpos In
+    (frrCanonicalEOmega X.C X.regular X.dim) X.geomIrred _ hμ1 hpos In
   obtain ⟨f, hf⟩ := hn₀ (n₀ + 1) (by omega)
-  set n : ℕ := n₀ + 1
-  set E := n • (ω + F) + RR.arakelovPrincipal X.C₀ X.regular X.smooth (N.P K X) (N.A K X) f
-  have h5b := faltingsTheorem5b N X hg hmin hgen slot hBC hX' E hf
-  have hprinc : I.pair ω (RR.arakelovPrincipal X.C₀ X.regular X.smooth (N.P K X) (N.A K X) f) = 0 :=
-    RR.arakelovPrincipal_pair_eq_zero_right S f (hM5b f) ω
-  have hωF : I.pair ω (ω + F) = I.pair ω ω + r * d := by
-    rw [I.add_right]
-    have h := faltingsHodge_fibre_pair N X ω w₀ r
-    change I.pair ω F = _ at h
-    rw [h, hdegω, hd_def]; ring
-  have hEω : I.pair ω E = n * (I.pair ω ω + r * d) := by
-    rw [I.add_right, hprinc, add_zero, faltingsHodge_pair_nsmul_right, hωF]
-  have hdegF : faltingsHodgeDeg X F = 0 := by
-    simp [F, faltingsHodgeDeg, finiteGenericDegree, infiniteFibre, includeInfinite]
+  have h5b := faltingsTheorem5b N X hg hmin hgen slot hBC hX' _ hf
+  have hprinc : (faltingsModuliPairing N X).pair (N.omegaHat K X)
+      (RR.arakelovPrincipal X.C₀ X.regular X.smooth (N.P K X) (N.A K X) f) = 0 :=
+    RR.arakelovPrincipal_pair_eq_zero_right
+      (ArakelovPairingSpec.actual X.C₀ X.regular X.dim X.smooth (N.P K X) (N.A K X) X.connected)
+      f (hM5b f) (N.omegaHat K X)
+  have hωF : (faltingsModuliPairing N X).pair (N.omegaHat K X)
+      (N.omegaHat K X + infiniteFibre (RR.Prime X.C₀) (InfinitePlace K) w₀ (q : ℝ)) =
+      (faltingsModuliPairing N X).pair (N.omegaHat K X) (N.omegaHat K X) +
+        (q : ℝ) * ((w₀.mult : ℝ) * (2 * (g : ℝ) - 2)) := by
+    rw [(faltingsModuliPairing N X).add_right, faltingsHodge_fibre_pair N X _ w₀ (q : ℝ), hdegω]
+    ring
+  have hdegF : faltingsHodgeDeg X (infiniteFibre (RR.Prime X.C₀) (InfinitePlace K) w₀ (q : ℝ)) =
+      0 := by
+    simp [faltingsHodgeDeg, finiteGenericDegree, infiniteFibre, includeInfinite]
   have hdegP : faltingsHodgeDeg X
       (RR.arakelovPrincipal X.C₀ X.regular X.smooth (N.P K X) (N.A K X) f) = 0 :=
     faltingsA02_principal_degree_zero N X f (hM5b f)
-  have hdegE : faltingsHodgeDeg X E = n * (2 * (g : ℝ) - 2) := by
-    rw [faltingsHodgeDeg_add, faltingsHodgeDeg_nsmul, faltingsHodgeDeg_add, hdegF, hdegP, hdegω]
-    ring
-  rw [hEω, hdegE] at h5b
-  have hn : (0 : ℝ) < n := by positivity
+  rw [(faltingsModuliPairing N X).add_right, hprinc, add_zero, faltingsHodge_pair_nsmul_right,
+    hωF, faltingsHodgeDeg_add, faltingsHodgeDeg_nsmul, faltingsHodgeDeg_add, hdegF, hdegP,
+    hdegω] at h5b
+  have hn : (0 : ℝ) < ((n₀ + 1 : ℕ) : ℝ) := by positivity
   have hg1 : (0 : ℝ) < (g : ℝ) - 1 := by linarith
-  have hkey : I.pair ω ω / (4 * (g : ℝ) * ((g : ℝ) - 1)) * (n * (2 * (g : ℝ) - 2)) =
-      n * (I.pair ω ω / (2 * g)) := by
+  have hkey : (faltingsModuliPairing N X).pair (N.omegaHat K X) (N.omegaHat K X) /
+      (4 * (g : ℝ) * ((g : ℝ) - 1)) * (((n₀ + 1 : ℕ) : ℝ) * (2 * (g : ℝ) - 2 + 0) + 0) =
+      ((n₀ + 1 : ℕ) : ℝ) * ((faltingsModuliPairing N X).pair (N.omegaHat K X) (N.omegaHat K X) /
+        (2 * g)) := by
     field_simp; ring
   rw [hkey] at h5b
   exact le_of_mul_le_mul_left h5b hn
