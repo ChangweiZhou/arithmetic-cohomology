@@ -24,6 +24,37 @@ import FaltingsArakelovAlgebraicMeromorphicCurrent
 Note: for `μ_A(X_w) ≠ 1` the literal `ArakelovOmegaRelGreenAdmissible` is not the Green
 curvature (that is `deg/V`, `m5ce_greenFrame_admissibleOn`); it is only used at `μ_Ar`.
 -/
+/-! # CONTINUATION NOTE — UPDATE (latest; supersedes the "NEXT" items below)
+
+Steps 1 (2b assembly with `D_w(y) = 0`) and 2 (sum rewrite) are DONE in
+`rr/FaltingsRRM5ceGreenOffSupport.lean` (built, 16 s, root added):
+`m5ceOffOpen` (`U_off`), `m5ceComplexDivisor_mem_support`, `m5ceComplexDivisor_eq_zero_of_off`,
+`m5ce_greenRegularPart` (continuous Green regular part `R` at any `y`, from
+`arakelovGreenDiagonalRegularization_holds`), `m5ce_negCoef_pos`, `m5ce_log_negCoef`,
+**`m5ce_log_listCoef`** (`log coef_q = −log ‖1_{D_w}‖_G(q)` off the support),
+`m5ceKaehlerUnitSection`/`m5ceKaehlerCoef` (fixed regular function `b`),
+**`m5ce_coord_frame_mul_eval`** (`coord(eOmega⁻¹ dz_c) · b = 1`; uses the Kähler cotangent frame
+as second coordinate, so no `localFrames_of_locallyRankOne` needed),
+`m5ce_greenFrameLogNorm_off`, and **`m5ce_greenFrameLocalForm_off`**: the full body of the Prop
+at every `y` with centre in `U_off`.
+
+REMAINING: step 3 (centre(y) = p for a horizontal `p ∈ supp`, i.e. `y = x_j ∈ p_σ`), then the
+final file. For `q ≠ y` near `y` the off-support formula already applies (points near `y` are away),
+so only the VALUE at `y` must be matched: `ℓ_c(y) = Σ_{x≠y} n_x log G(x,y) + n_y R(y) + H(y)`.
+Useful facts found: `complexFibreMultiplicativeGreen_chart_eventuallyEq`
+(RequestProject/Archimedean/ComplexFibreMultiplicativeGreen.lean): near `y`,
+`G(y,·) = ‖z − z(y)‖ · exp(−Re LRP_y(·))` with `LRP_y = complexFibreLogRegularPart … y` smooth, so
+take `R = −Re LRP_y` (continuous everywhere). The support datum coefficient is
+`horizontalGreenCoefficient · horizontalOtherGreenProduct` (`RR.horizontalSupportPointGreenDatum_coefficient`)
+and the pole coefficient is `exp(−Re LRP_y(y)) / ‖(E t)'(ξ)‖`
+(`complexFibreCartierGreenNormCoefficient_pole`, ComplexFibreCartierGreenWeight.lean). The missing
+piece is the selected support coordinate (`RR.horizontalSupportCoordinatesAt`, chosen chart of
+`RR.horizontalSupportChartFamily`): show `coord_y(v) = lim_{q→y} ι(v_q)/t(q)` with `t` the local
+equation of `horizontalGreenData`. Then use `ArakelovComplexPointUniformizer`
+(`RR.arakelovComplexPointUniformizer_holds`) for the simple zero of `t`. Coordinator request: state
+this support-point lemma for a GENERAL divisor `d, ps` (not only `omega_rel`), so that it also closes
+`ArakelovPrincipalGreenIsometry f` (rr/FaltingsPrincipalUnconditional.lean).
+-/
 /-! # CONTINUATION NOTE (for the next worker on `ArakelovOmegaRelGreenFrameLocalForm`)
 
 Status: this file reduces `ArakelovOmegaRelGreenAdmissible` / `…Continuous` (and M5ce-close at
