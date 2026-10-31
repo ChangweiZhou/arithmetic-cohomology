@@ -149,6 +149,23 @@ def RiemannVanishingMult {m : NondegChainMarking S κ} {p₀ : M} (h : RiemannCl
   * `torusMarking` (`PairZeroTorusMarking.lean:61`).
 * These give `g = 1` instances only if `S` is one of those model atlases, not `X_σ`.
 
+**Update (2026-10-31, Riemann lane).** There is now a formalization plan,
+`docs/Jorgenson/RIEMANN_THEOREM_PLAN.md`. It is polygon-free and stated on the abstract atlas, so X_σ is one
+instance. It needs no Riemann–Roch and no Abel (⇐), and is estimated at 13–27k lines.
+
+Layer R1/R2 is built. The files are `RequestProject/Theta/Support/{RiemannLift,RiemannGoodSet,RiemannLogDeriv,RiemannCorr}.lean`:
+
+* lifts, lift-independent and chart-independent vanishing orders;
+* `continuous_abelJacobi`;
+* the identity theorem on `M` (`thetaPullbackOrderChain_ne_top`) and `finite_thetaZeros`;
+* `goodSet` is open, dense and connected;
+* periodicity of the corrected log-derivative of θ.
+
+The audit is `AxRiemann1.lean`: 58 declarations, standard axioms only.
+
+**Scope flag:** `RiemannClassical` is false in genus 0 (`not_riemannClassical_of_genus_eq_zero`). The
+deliverable is therefore `riemannClassical (hg : 0 < genus S)`.
+
 **Proof route.** Classical, all for arbitrary `M`:
 
 1. Riemann vanishing (zero count `g` of `θ(AJ − e)` by the boundary integral of `d log θ` around the
