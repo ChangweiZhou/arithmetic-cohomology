@@ -354,7 +354,9 @@ theorem re_l2Inner_exactForm_star [CompactSpace M] [T2Space M] (P : SmoothChartP
         have hnot : (S.chart i).symm z ∉ tsupport (ρ i) := fun h =>
           hz.2 ⟨_, h, (S.chart i).right_inv hz.1⟩
         simp [image_eq_zero_of_notMem_tsupport hnot]
-    rw [integral_congr_ae hae, ← integral_re hint, ← integral_neg]
+    have hre := integral_re hint
+    simp only [RCLike.re_to_complex] at hre
+    rw [integral_congr_ae hae, ← hre, ← integral_neg]
     refine setIntegral_congr_fun (S.chart i).open_target.measurableSet fun z _ => ?_
     simp only
     rw [re_ofReal_mul, re_dCoeff_mul_conj_star]

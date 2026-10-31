@@ -334,7 +334,7 @@ theorem faltingsZetaMainTerm_mellin {a : ℝ} {s : ℂ} (hs : a < s.re) :
 
 theorem faltingsZetaMainTerm_locallyIntegrable {a : ℝ} (ha : 0 < a) :
     LocallyIntegrable (faltingsZetaMainTerm a) :=
-  ((continuous_ofReal_cpow_const (by simpa using ha)).locallyIntegrable).indicator
+  ((Complex.continuous_ofReal_cpow_const (by simpa using ha)).locallyIntegrable).indicator
     measurableSet_Ici
 
 theorem faltingsZetaMainTerm_isBigO_top (a : ℝ) :
@@ -383,7 +383,7 @@ theorem faltingsZetaRemainder_locallyIntegrableOn (hw : FaltingsZetaLocallyFinit
     (c : ℝ) {a : ℝ} (ha : 0 < a) :
     LocallyIntegrableOn (faltingsZetaRemainder w c a) (Set.Ioi 0) := by
   have hP : LocallyIntegrableOn (fun T => (c : ℂ) * faltingsZetaMainTerm a T) (Set.Ioi 0) :=
-    ((faltingsZetaMainTerm_locallyIntegrable ha).const_mul (c : ℂ)).locallyIntegrableOn _
+    ((faltingsZetaMainTerm_locallyIntegrable ha).smul (c : ℂ)).locallyIntegrableOn _
   exact (faltingsZetaCountC_locallyIntegrableOn hw).sub hP
 
 /-- `N(T) = O(T^a)` from the power-saving count. -/
@@ -444,7 +444,8 @@ theorem faltingsZetaWeightSeries_meromorphic {c a b : ℝ}
         (by simpa using htop) (by simp; linarith)
         (faltingsZetaRemainder_isBigO_bot hw c a _) (by linarith)
     have hd' : DifferentiableAt ℂ (fun s => mellin (faltingsZetaRemainder w c a) (-s)) s :=
-      DifferentiableAt.comp s hd differentiableAt_id.neg
+      DifferentiableAt.comp (g := mellin (faltingsZetaRemainder w c a))
+        (f := fun z : ℂ => -z) s hd differentiableAt_id.neg
     exact ((differentiableAt_const _).add (differentiableAt_id.mul hd')).differentiableWithinAt
   · intro s hs
     have hs0 : 0 < s.re := lt_trans h.a_pos hs
@@ -623,7 +624,6 @@ theorem faltingsZeta_fixedClass_meromorphic_of_orbitCount
       linarith
     push_cast
     field_simp
-    ring
   have hGd : DifferentiableOn ℂ (fun s : ℂ => G₀ (s * r)) {s : ℂ | ((n : ℝ) - δ) / r < s.re} := by
     intro s hs
     have hs' : (s * r) ∈ {z : ℂ | (n : ℝ) - δ < z.re} := by

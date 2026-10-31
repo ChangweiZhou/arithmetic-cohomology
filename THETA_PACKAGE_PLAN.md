@@ -310,7 +310,38 @@ marking. That is genuinely useful: plumbing data, once proved to be a marking, l
   (the real-period map `holForms S → ℝ^{κ⊕κ}` is injective). What remains is exactly the surjectivity of
   that map, i.e. the existence of enough holomorphic forms.
 
-### T5 sub-plan: the Hodge–Weyl step (`HarmonicPeriodsExist`)
+### T5 sub-plan, rev 5 (2026-10-31): the Dolbeault–Hodge route on X_σ
+
+This supersedes the Hodge–Weyl table below. Milestone MT5D in FRR_ROADMAP_NOETHER.md rev 5.
+
+**Target.** `HarmonicPeriodsExist S m`, equivalently `card κ ≤ genus S` (HodgeRank.lean), for S the partition atlas
+of X_σ and for every symplectic marking m. Compatible atlases follow by `genus_eq_of_compatible` and
+`complexFibreAnalyticGenus_eq_theta_genus` (Arch/ComplexFibreArakelovGenusTheta.lean, built).
+
+**What it uses.** Only the resolvent and closed-range half of the spectral stream, all built, in roadmap §1a rows
+1–4. It uses no Weyl lemma, no C⁰ estimate and no heat semigroup. Research-scale items are marked **[R]**.
+Estimated total 5–12k lines.
+
+| Step | Content | Built inputs | Size |
+|---|---|---|---|
+| D0 | Weyl's lemma is **not needed** on this route. It is proved anyway: `weylLemmaPlane : WeylLemmaPlane` (RP/Analysis/PlanarElliptic/Weyl.lean, built), which closes the old H3 | — | done |
+| D1 (replaces H1, H2, H4) | L² Dolbeault decomposition for the trivial line: L²Ω^{0,1} = closure(∂̄ C^∞) ⊕ ℋ^{0,1}, with ℋ^{0,1} = (range ∂̄)^⊥ the harmonic (0,1)-forms | `complexFibreIntegratedGlobalGraphDerivative_isClosed_range` (Arch/ComplexFibreIntegratedGlobalClosedRange.lean); Arch/ComplexFibreIntegratedHarmonicOne.lean | done (built) |
+| D2 | ℋ^{0,1} ≅ conj(holomorphic 1-forms), so dim_ℝ ℋ^{0,1} = 2·genus. One direction is built: harmonic forms are smooth with holomorphic conjugate coefficient. The converse is new: conj ω is ∂̄*-closed, by a one-line pairing computation | Arch/ComplexFibreHarmonicOneSmoothRepresentative.lean:`…_metricConjugate_analyticOnNhd`; Arch/ComplexFibreUnitCorrectedHolomorphicForms.lean | 0.5–1k |
+| D3 | The class map from closed smooth real 1-forms modulo exact ones into ℋ^{0,1}, σ ↦ π_ℋ(σ^{0,1}), is injective. Proof: (1) if σ^{0,1} = ∂̄u with u ∈ L², then u is smooth; (2) σ real gives σ = ∂ū + ∂̄u; (3) dσ = 0 gives ∂∂̄(Im u) = 0, so Im u is constant (the kernel of Δ_F is the constants); (4) hence σ = du is exact | `complexFibreIntegratedGlobalGraph_smooth_primitive`; `arakelovFaltingsEigenvalue_eq_zero_iff`, `arakelovSmoothScalar_eq_mean_of_laplacian_zero` (rr/FaltingsArakelovPrincipalGreen.lean) | 1–2k |
+| D4 **[R]** (= old H5) | Poincaré duals of the marking loops: `DeRhamPeriodsExist S m` (ResearchProps.lean), i.e. closed smooth real forms σ_γ in a collar of each embedded C¹ loop γ, with ∫_δ σ_γ = δ·γ | the global Stokes of Theta/Surface/Stokes.lean (in progress); PlanarStokes.lean | 3–6k |
+| D5 (= old H6) | Assembly. The 2·card κ duals have period matrix J, which is nondegenerate, so they are independent modulo exact forms. By D3 they stay independent in ℋ^{0,1}, so 2·card κ ≤ 2·genus (D2). HodgeRank.lean then gives `HarmonicPeriodsExist` | Theta/Surface/HodgeRank.lean | 0.3k |
+
+**Side products.**
+- The Mittag-Leffler step on the same Dolbeault theory (roadmap MDol) gives base-point-freeness of the canonical
+  system, which is μ_Ar's last input.
+- By induction on the divisor, the same step gives analytic RR on X_σ. That is T9 for X_σ.
+
+**Demoted.**
+- The abstract-atlas T5 now uses the same steps D1–D5, through Jorgenson's AtlasPort ports of these files
+  (IntegratedGlobalClosedRange, IntegratedHarmonicKernel, …) once they are vendored.
+- The X_σ Abel* alternative below is no longer needed.
+
+### T5 sub-plan (rev 4, superseded): the Hodge–Weyl step (`HarmonicPeriodsExist`)
 
 Research-scale items are marked **[R]**. Estimated total 10–20k lines.
 
