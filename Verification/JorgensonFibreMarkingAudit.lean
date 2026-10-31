@@ -1,0 +1,27 @@
+import RequestProject.Jorgenson.Degeneration.FibreMarkingAssembly
+
+#print axioms ArithCoh.Jorgenson.Degeneration.FibreMarking.periodMatrix_eq_of_isNormalizedPeriodMatrix
+#print axioms ArithCoh.Jorgenson.Degeneration.FibreMarking.periodMatrix_eq_of_periods
+#print axioms ArithCoh.Jorgenson.Degeneration.FibreMarking.periodMatrix_eq_bPeriodMatrix
+#print axioms ArithCoh.Jorgenson.Degeneration.FibreMarking.eventually_bPeriodMatrix_eq_periodMatrix
+#print axioms ArithCoh.Jorgenson.Degeneration.FibreMarking.spinLiftPeriodic_const_iff
+#print axioms ArithCoh.Jorgenson.Degeneration.FibreMarking.spinData_choose_transition
+#print axioms ArithCoh.Jorgenson.Degeneration.FibreMarking.spinData_choose_const
+#print axioms ArithCoh.Jorgenson.Degeneration.FibreMarking.spinQuadratic_spinCocycle_eq_one
+#print axioms ArithCoh.Jorgenson.Degeneration.FibreMarking.coreLoop
+#print axioms ArithCoh.Jorgenson.Degeneration.FibreMarking.coreLoop_spinQuadraticOf_one
+#print axioms ArithCoh.Jorgenson.Degeneration.FibreMarking.toBaseLoop
+#print axioms ArithCoh.Jorgenson.Degeneration.FibreMarking.pushLoop
+#print axioms ArithCoh.Jorgenson.Degeneration.FibreMarking.plumbingSpinCocycle_coeff_exterior
+#print axioms ArithCoh.Jorgenson.Degeneration.FibreMarking.pushLoop_spinQuadraticOf_one
+#print axioms ArithCoh.Jorgenson.Degeneration.FibreMarking.pushLoop_spinQuadratic
+#print axioms ArithCoh.Jorgenson.Degeneration.FibreMarking.FibreMarkingInput.marking
+#print axioms ArithCoh.Jorgenson.Degeneration.FibreMarking.FibreMarkingInput.hasFayAPeriods
+#print axioms ArithCoh.Jorgenson.Degeneration.FibreMarking.FibreMarkingInput.hasFayBPeriods
+#print axioms ArithCoh.Jorgenson.Degeneration.FibreMarking.FibreMarkingInput.bPeriodMatrix_eq
+#print axioms ArithCoh.Jorgenson.Degeneration.FibreMarking.FibreMarkingInput.char
+#print axioms ArithCoh.Jorgenson.Degeneration.FibreMarking.FibreMarkingInput.isSpinCharacteristic_char
+#print axioms ArithCoh.Jorgenson.Degeneration.FibreMarking.FibreMarkingInput.char_node
+#print axioms ArithCoh.Jorgenson.Degeneration.FibreMarking.FibreMarkingInput.restrictChar_char
+#print axioms ArithCoh.Jorgenson.Degeneration.FibreMarking.eventually_fibreSpinNoHarmonic_of_fibreMarking
+#print axioms ArithCoh.Jorgenson.Degeneration.FibreMarking.theorem312Compact_of_flatConvexCapDoubleDifference_fibreMarking
