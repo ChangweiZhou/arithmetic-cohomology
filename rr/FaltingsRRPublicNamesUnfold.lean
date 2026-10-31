@@ -46,8 +46,8 @@ theorem primeImmersion_range (p : RR.Prime C) :
 theorem primeImmersion_ker (p : RR.Prime C) (U : C.X.Opens) (hU : IsAffineOpen U)
     (hpU : p.1 ∈ U) :
     RingHom.ker ((primeImmersion C p).app U).hom = (hU.primeIdealOf ⟨p.1, hpU⟩).asIdeal := by
-  rw [← Scheme.Hom.ker_apply]
-  exact (unfoldSignedLines% actualRRPrimeImmersion_kernel_idealOn) C p U hU hpU
+  have h := (unfoldSignedLines% actualRRPrimeImmersion_kernel_idealOn) C p U hU hpU
+  rwa [Scheme.Hom.ker_apply] at h
 
 /-- `O(-p)`: the ideal sheaf of the closure of `p`. -/
 abbrev primeNegative (p : RR.Prime C) : C.X.Modules := (unfoldSignedLines% actualRRPrimeNegative) C p
@@ -62,6 +62,7 @@ variable [IsIntegral C.X]
       ringKrullDim (C.X.presheaf.stalk y))
   (hdim : ∀ y : C.X, ringKrullDim (C.X.presheaf.stalk y) ≤ 2)
 
+include hregular hdim in
 theorem primeNegative_locallyRankOne (p : RR.Prime C) : LocallyRankOne (primeNegative C p) :=
   (unfoldSignedLines% actualRRPrimeNegative_locallyRankOne) C hregular hdim p
 
