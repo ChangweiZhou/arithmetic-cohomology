@@ -1036,3 +1036,29 @@ Built (lb.sh OK, no sorry): `Theta/Surface/ChordChain.lean` (7 s): `ChordLoop S`
 `Σ_j ∫ ρ_j θk_j g_j = ∫_{T_k} segTheta_k g_k = π (b−a) ∫₀¹ g(segPt)` (`integral_segTheta_mul`); hence
 `formWedge (J/2π) (Re g) = Re (chordPeriod Γ g)`. Then assembly (Hodge ⇒ `J/2π ≡ Re(f dz)`, `f = i·rieszForm(chordPeriod)`, integer periods
 ⇒ `E ∈ ℤ`) and step 1 (chart loop → chord loop with the same holomorphic periods).
+
+### Status (follow-up 18, theta lane): L2′ proved modulo step 1 (chord realisation)
+
+Built (lb.sh OK, no sorry; AuditTheta6 61 decls, 166 s, standard axioms): `ChordTheta.lean` (`thetaK`, `dbar_E_div`,
+`dbarCoefficient_Lc`, `cw_im_re_add`, `dbarCoefficient_comp_smul`), `ChordPairing.lean` (`setIntegral_density_change_complex`,
+`thetaK_continuousOn`, `thetaK_integral`, `chordPeriod`, `chordPeriodL`, **`theta_integral`**), `ChordIntersection.lean`
+(`formInner_conj_symm`, `eq_zero_of_im_formInner`, `Rform_chainPeriod_eq_zero`, `formWedge_J_add_R`, **`formWedge_Jform`**
+(`∫ J ∧ Re(g dz) = 2π Re chordPeriod g`), **`im_chainIntegral_rieszForm_mem`** (`Im δ(rieszForm(chordPeriod Γ)) ∈ ℤ` — the `Bf_mem`
+analogue), `ChordRealizable S`, **`loopIntersectionIntegral_of_chordRealizable : Hodge → ChordRealizable → L2′`**).
+The argument is real-form: no (0,1)-Hodge decomposition and no `β`-step were needed (the `J`-periods are integral by FTC on `Fs`,
+`R` is exact by de Rham injectivity, and the pairing is pointwise algebra + the segment Cauchy–Pompeiu identity).
+
+**Remaining for L2′: step 1, `ChordRealizable S`** (est. 0.3–0.4k): for a chart loop γ, Lebesgue-subdivide each segment (as in
+`segClaim_unit`, cover by `ChartBall`s) into pieces lying in convex discs `B(c, r)` of radius r with `closedBall(c, 2r) ⊆ target`;
+replace each piece by the chord between its endpoints in that disc's chart (cutoff: `exists_contMDiffMap_one_nhds_of_subset_interior`
+on the segment inside `B(c, 2r)`; `hab` needs consecutive points distinct — drop degenerate pieces, whose holomorphic period is 0);
+the chord's holomorphic period equals the piece's (both are `segPsi`-primitive differences, `integral_segCurve_primitive`); consecutive
+chords share endpoints in M, so they form a `ChordLoop` (with `n+1 ≥ 1` chords; a constant loop has period 0 — use a pair of opposite chords).
+**Refined step-1 design (next worker):** (a) *discretisation*: with a finite `ChartBall` cover `t` and one uniform N (Lebesgue
+number per segment, min over the finitely many segments), points `x m = φ_{i_k}⁻¹(γ_k(s/N))`, `m ↔ (k, s)`, cyclic in `Fin L`,
+`L = (len+1)N`, and balls `B m ∈ t` with `x m, x (m+1) ∈ V(B m)`; then `chainIntegral γ = Σ_m (ptPsi (B m) (x (m+1)) − ptPsi (B m) (x m))`
+(`segIntegral_short` per piece, `intervalIntegral.sum_integral_adjacent_intervals` per segment, joins/closedness at the boundaries).
+(b) *chord loop from points*: midpoints `y m ∈ ball(c, r)` distinct from both ends in chart coordinates (one of `p + ε, p + 2ε`,
+`ε = (r − |p − c|)/3`); chords `x m → y m → x (m+1)` in chart `B m`, cutoff `ContDiffBump` (rIn = r, rOut = 2r) shared by the ball
+(`U = ball(c, r)`); `2L` chords indexed by `Fin (L*2)` (`divNat`/`modNat`); chord period = `segPsi B b − segPsi B a` (both primitive
+differences, `integral_segCurve_primitive`), so `chordPeriodL = Σ_m (ptPsi(B m)(x(m+1)) − ptPsi(B m)(x m)) = chainIntegral γ`.

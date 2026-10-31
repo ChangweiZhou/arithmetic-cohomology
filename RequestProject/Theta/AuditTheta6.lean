@@ -6,6 +6,8 @@ import RequestProject.Theta.Surface.WedgeIntegral
 import RequestProject.Theta.Surface.LoopAreaAnalytic
 import RequestProject.Theta.Surface.LoopIntersection
 import RequestProject.Theta.Analytic.SegmentPompeiu
+import RequestProject.Theta.Surface.ChordIntersection
+import RequestProject.Theta.Surface.ChordRealize
 
 /-! Axiom audit for T6 (loop lattice, area and intersection forms), theta lane follow-ups 8–14. -/
 
@@ -70,3 +72,16 @@ import RequestProject.Theta.Analytic.SegmentPompeiu
 #print axioms ArithCoh.Theta.log_div_eq_integral
 #print axioms ArithCoh.Theta.integral_dbar_mul_log
 #print axioms ArithCoh.Theta.integral_segTheta_mul
+-- L2′: chord functions, Fs, J/R forms, pairing, integrality (follow-ups 16–18)
+#print axioms ArithCoh.Theta.ChartSeg.E_local_form
+#print axioms ArithCoh.Theta.ChordLoop.Fs_contDiffAt
+#print axioms ArithCoh.Theta.ChordLoop.Jform_chainPeriod_mem
+#print axioms ArithCoh.Theta.ChordLoop.dbarCoefficient_Lc
+#print axioms ArithCoh.Theta.ChordLoop.thetaK_integral
+#print axioms ArithCoh.Theta.ChordLoop.theta_integral
+#print axioms ArithCoh.Theta.ChordLoop.formWedge_Jform
+#print axioms ArithCoh.Theta.ChordLoop.im_chainIntegral_rieszForm_mem
+#print axioms ArithCoh.Theta.loopIntersectionIntegral_of_chordRealizable
+#print axioms ArithCoh.Theta.chordRealizable
+#print axioms ArithCoh.Theta.loopIntersectionIntegral_of_hodge
+#print axioms ArithCoh.Theta.loopIntersectionIntegral_xSigma

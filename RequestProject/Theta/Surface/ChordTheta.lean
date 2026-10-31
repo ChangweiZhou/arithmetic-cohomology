@@ -58,13 +58,13 @@ variable (Γ : ChordLoop S)
 
 open scoped Classical in
 /-- The `(0,1)`-part of `dE_k/E_k` in chart `j`. -/
-def thetaK (k : Fin (Γ.n + 1)) (j : S.ι) (w : ℂ) : ℂ :=
+def thetaK (k : Γ.ι) (j : S.ι) (w : ℂ) : ℂ :=
   if (S.chart j).symm w ∈ (S.chart (Γ.seg k).i).source then
     conj (deriv (transition S.chart j (Γ.seg k).i) w) *
       segTheta (Γ.seg k).c (transition S.chart j (Γ.seg k).i w)
   else 0
 
-theorem dbar_E_div (k : Fin (Γ.n + 1)) (j : S.ι) {w : ℂ} (hw : w ∈ (S.chart j).target)
+theorem dbar_E_div (k : Γ.ι) (j : S.ι) {w : ℂ} (hw : w ∈ (S.chart j).target)
     (hV : (S.chart j).symm w ∉ Γ.V) :
     dbarCoefficient (((Γ.seg k).E ((S.chart j).symm w))⁻¹ •
       fderiv ℝ ((Γ.seg k).E ∘ (S.chart j).symm) w) = Γ.thetaK k j w := by

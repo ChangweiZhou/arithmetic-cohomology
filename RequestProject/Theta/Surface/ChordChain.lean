@@ -6,7 +6,7 @@ public import RequestProject.Theta.Surface.ChartedSpace
 /-!
 # Closed chord chains and their smooth non-vanishing multiplicative function
 
-A closed chord chain `Γ` (`ChordLoop S`): chords `seg k`, `k : Fin (n + 1)`, with `stop k = start (k + 1)` cyclically.
+A closed chord chain `Γ` (`ChordLoop S`): chords `seg k` over a finite index with a permutation `next`, `stop k = start (next k)`.
 Following jacobian-variety (`FChain`, `F`, `Fs`; MIT, https://github.com/tangentproofs/jacobian-variety):
 
 * `ord_sum_eq_zero`: the boundary multiplicities cancel at every point;
@@ -33,9 +33,13 @@ variable {M : Type u} [TopologicalSpace M] [T2Space M] {S : FiniteHolAtlas M}
 variable (S) in
 /-- A closed chain of chart chords. -/
 structure ChordLoop where
-  n : ℕ
-  seg : Fin (n + 1) → ChartSeg S
-  join : ∀ k, (seg k).stop = (seg (k + 1)).start
+  ι : Type
+  [fin : Fintype ι]
+  next : ι ≃ ι
+  seg : ι → ChartSeg S
+  join : ∀ k, (seg k).stop = (seg (next k)).start
+
+attribute [instance] ChordLoop.fin
 
 namespace ChordLoop
 
@@ -47,7 +51,7 @@ theorem ord_sum_eq_zero (v : M) : ∑ k, (Γ.seg k).ord v = 0 := by
   have h : ∑ k, (if v = (Γ.seg k).stop then (1 : ℤ) else 0) =
       ∑ k, (if v = (Γ.seg k).start then (1 : ℤ) else 0) := by
     simp_rw [Γ.join]
-    exact Fintype.sum_equiv (finRotate (Γ.n + 1)) _ _ fun k => by simp [finRotate_succ_apply]
+    exact Fintype.sum_equiv Γ.next _ _ fun k => rfl
   simp only [ChartSeg.ord, Finset.sum_sub_distrib]
   rw [h, sub_self]
 
@@ -73,10 +77,10 @@ abbrev jx (v : M) : S.ι := atlasChartIdx S v
 theorem mem_jx (v : M) : v ∈ (S.chart (jx v)).source := mem_atlasChartIdx S v
 
 /-- The local factors at `v`. -/
-def Kf (v : M) (k : Fin (Γ.n + 1)) : ℂ → ℂ :=
+def Kf (v : M) (k : Γ.ι) : ℂ → ℂ :=
   ((Γ.seg k).E_local_form (jx v) (mem_jx v)).choose
 
-theorem Kf_spec (v : M) (k : Fin (Γ.n + 1)) :
+theorem Kf_spec (v : M) (k : Γ.ι) :
     ContDiffAt ℝ ∞ (Γ.Kf v k) (S.chart (jx v) v) ∧ Γ.Kf v k (S.chart (jx v) v) ≠ 0 ∧
       ∀ᶠ w in 𝓝[≠] (S.chart (jx v) v), (Γ.seg k).E ((S.chart (jx v)).symm w) =
         (w - S.chart (jx v) v) ^ ((Γ.seg k).ord v) * Γ.Kf v k w :=
@@ -103,7 +107,7 @@ theorem prodK_contDiffAt (v : M) :
     fun k _ => (Γ.Kf_spec v k).1
   simpa using this
 
-theorem E_mem_V {k : Fin (Γ.n + 1)} {x : M} (h : x = (Γ.seg k).start ∨ x = (Γ.seg k).stop) :
+theorem E_mem_V {k : Γ.ι} {x : M} (h : x = (Γ.seg k).start ∨ x = (Γ.seg k).stop) :
     x ∈ Γ.V := mem_iUnion.2 ⟨k, by rcases h with h | h <;> simp [h]⟩
 
 theorem F_contDiffAt (j : S.ι) {w : ℂ} (hw : w ∈ (S.chart j).target)

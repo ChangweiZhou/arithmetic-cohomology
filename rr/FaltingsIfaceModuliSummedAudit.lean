@@ -1,0 +1,4 @@
+import FaltingsIfaceModuliSummed
+open ArithCoh.Faltings.Noether
+#print axioms faltingsModuliInput_of_boundaryCoefficientsOneSummed
+#print axioms faltingsModuliBoundaryCoefficientsOneSummed_of_perPlace

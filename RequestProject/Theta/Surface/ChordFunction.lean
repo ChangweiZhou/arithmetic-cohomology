@@ -42,7 +42,6 @@ structure ChartSeg where
   i : S.ι
   a : ℂ
   b : ℂ
-  hab : a ≠ b
   c : SegCutoff a b
   hc : HasCompactSupport c.χ
   hU : c.U ⊆ (S.chart i).target
@@ -62,8 +61,8 @@ theorem a_mem : s.a ∈ (S.chart s.i).target := s.hU (s.c.seg_sub (left_mem_segm
 
 theorem b_mem : s.b ∈ (S.chart s.i).target := s.hU (s.c.seg_sub (right_mem_segment ℝ _ _))
 
-theorem start_ne_stop : s.start ≠ s.stop := fun h =>
-  s.hab ((S.chart s.i).symm.injOn s.a_mem s.b_mem h)
+theorem start_ne_stop (hab : s.a ≠ s.b) : s.start ≠ s.stop := fun h =>
+  hab ((S.chart s.i).symm.injOn s.a_mem s.b_mem h)
 
 open scoped Classical in
 /-- The multiplicative function of the chord. -/
@@ -84,6 +83,18 @@ theorem E_ne_zero (x : M) : s.E x ≠ 0 := by
   split_ifs
   · exact segExp_ne_zero _ _
   · exact one_ne_zero
+
+/-- A degenerate chord (`a = b`) has `E ≡ 1`. -/
+theorem E_eq_one_of_eq (hab : s.a = s.b) (x : M) : s.E x = 1 := by
+  unfold E
+  split_ifs
+  · rw [segExp, segLog, segRatio]
+    have hab' : S.chart s.i x - s.a = S.chart s.i x - s.b := by rw [hab]
+    rw [hab']
+    by_cases hz : S.chart s.i x - s.b = 0
+    · rw [hz, div_zero, Complex.log_zero, mul_zero, Complex.exp_zero]
+    · rw [div_self hz, Complex.log_one, mul_zero, Complex.exp_zero]
+  · rfl
 
 theorem E_eq_one {x : M} (hx : x ∉ s.Kset) : s.E x = 1 := by
   unfold E
@@ -157,9 +168,8 @@ theorem dslope_transition_ne_zero {j : S.ι} {w₀ : ℂ}
   rw [dslope_same]
   exact transition_deriv_ne_zero S.chart S.holo j s.i hw₀
 
-/-- **Vertex behaviour**: in a chart at `v`, `E = (w − w₀)^{ord v} · K` on a punctured
-neighbourhood, with `K` smooth and non-vanishing at `w₀`. -/
-theorem E_local_form [T2Space M] (j : S.ι) {v : M} (hv : v ∈ (S.chart j).source) :
+theorem E_local_form_of_ne [T2Space M] (hab : s.a ≠ s.b) (j : S.ι) {v : M}
+    (hv : v ∈ (S.chart j).source) :
     ∃ K : ℂ → ℂ, ContDiffAt ℝ ∞ K (S.chart j v) ∧ K (S.chart j v) ≠ 0 ∧
       ∀ᶠ w in 𝓝[≠] (S.chart j v), s.E ((S.chart j).symm w) = (w - S.chart j v) ^ (s.ord v) * K w := by
   set w₀ := S.chart j v
@@ -168,11 +178,11 @@ theorem E_local_form [T2Space M] (j : S.ι) {v : M} (hv : v ∈ (S.chart j).sour
   set T := transition S.chart j s.i
   by_cases hstop : v = s.stop
   · -- a simple zero
-    have hstart : v ≠ s.start := fun h => s.start_ne_stop (h ▸ hstop)
+    have hstart : v ≠ s.start := fun h => s.start_ne_stop hab (h ▸ hstop)
     have hsrc : v ∈ (S.chart s.i).source := by rw [hstop]; exact (S.chart s.i).map_target s.b_mem
     have hwT : w₀ ∈ T.source := ⟨hw₀, show (S.chart j).symm w₀ ∈ _ by rw [hsv]; exact hsrc⟩
     have hTw₀ : T w₀ = s.b := (s.transition_apply_eq_iff hwT s.b_mem).2 (by rw [hsv]; exact hstop)
-    have hTa : T w₀ - s.a ≠ 0 := by rw [hTw₀]; exact sub_ne_zero.2 (Ne.symm s.hab)
+    have hTa : T w₀ - s.a ≠ 0 := by rw [hTw₀]; exact sub_ne_zero.2 (Ne.symm hab)
     refine ⟨fun w => dslope T w₀ w * (T w - s.a)⁻¹, ?_, ?_, ?_⟩
     · exact (s.dslope_transition_contDiffAt hwT).mul
         (((transition_contDiffAt hwT).sub contDiffAt_const).inv hTa)
@@ -189,7 +199,7 @@ theorem E_local_form [T2Space M] (j : S.ι) {v : M} (hv : v ∈ (S.chart j).sour
         apply hww
         exact T.injOn hwU.1 hwT (h.trans hTw₀.symm)
       rw [s.E_comp_eq hwU.1, segExp_eq_ratio s.c hwU.2 (sub_ne_zero.1 hwa) hwb, segRatio]
-      have hord : s.ord v = 1 := by simp [ord, hstop, Ne.symm s.start_ne_stop]
+      have hord : s.ord v = 1 := by simp [ord, hstop, Ne.symm (s.start_ne_stop hab)]
       rw [hord, zpow_one]
       have hsl := sub_smul_dslope T w₀ w
       rw [smul_eq_mul, hTw₀] at hsl
@@ -204,12 +214,12 @@ theorem E_local_form [T2Space M] (j : S.ι) {v : M} (hv : v ∈ (S.chart j).sour
       refine ⟨fun w => (T w - s.b) * (dslope T w₀ w)⁻¹, ?_, ?_, ?_⟩
       · exact ((transition_contDiffAt hwT).sub contDiffAt_const).mul
           ((s.dslope_transition_contDiffAt hwT).inv hdne)
-      · exact mul_ne_zero (by rw [hTw₀]; exact sub_ne_zero.2 s.hab) (inv_ne_zero hdne)
+      · exact mul_ne_zero (by rw [hTw₀]; exact sub_ne_zero.2 hab) (inv_ne_zero hdne)
       · have hU : T.source ∩ T ⁻¹' s.c.U ∈ 𝓝 w₀ :=
           ((T.continuousOn.isOpen_inter_preimage T.open_source s.c.isOpen)).mem_nhds
             ⟨hwT, show T w₀ ∈ s.c.U by rw [hTw₀]; exact s.c.seg_sub (left_mem_segment ℝ _ _)⟩
         have hbne : ∀ᶠ w in 𝓝 w₀, T w ≠ s.b :=
-          (transition_contDiffAt hwT).continuousAt.eventually_ne (by rw [hTw₀]; exact s.hab)
+          (transition_contDiffAt hwT).continuousAt.eventually_ne (by rw [hTw₀]; exact hab)
         filter_upwards [nhdsWithin_le_nhds hU, nhdsWithin_le_nhds hbne, self_mem_nhdsWithin]
           with w hwU hwb hww
         have hwa : T w ≠ s.a := by
@@ -217,7 +227,7 @@ theorem E_local_form [T2Space M] (j : S.ι) {v : M} (hv : v ∈ (S.chart j).sour
           apply hww
           exact T.injOn hwU.1 hwT (h.trans hTw₀.symm)
         rw [s.E_comp_eq hwU.1, segExp_eq_ratio s.c hwU.2 hwa hwb, segRatio]
-        have hord : s.ord v = -1 := by simp [ord, hstart, s.start_ne_stop]
+        have hord : s.ord v = -1 := by simp [ord, hstart, s.start_ne_stop hab]
         rw [hord, zpow_neg_one]
         have hsl := sub_smul_dslope T w₀ w
         rw [smul_eq_mul, hTw₀] at hsl
@@ -230,6 +240,18 @@ theorem E_local_form [T2Space M] (j : S.ι) {v : M} (hv : v ∈ (S.chart j).sour
       have hord : s.ord v = 0 := by simp [ord, hstop, hstart]
       rw [hord, zpow_zero, one_mul]
       rfl
+
+/-- **Vertex behaviour**: in a chart at `v`, `E = (w − w₀)^{ord v} · K` on a punctured
+neighbourhood, with `K` smooth and non-vanishing at `w₀`. -/
+theorem E_local_form [T2Space M] (j : S.ι) {v : M} (hv : v ∈ (S.chart j).source) :
+    ∃ K : ℂ → ℂ, ContDiffAt ℝ ∞ K (S.chart j v) ∧ K (S.chart j v) ≠ 0 ∧
+      ∀ᶠ w in 𝓝[≠] (S.chart j v), s.E ((S.chart j).symm w) = (w - S.chart j v) ^ (s.ord v) * K w := by
+  by_cases hab : s.a = s.b
+  · have hss : s.start = s.stop := by simp [start, stop, hab]
+    refine ⟨fun _ => 1, contDiffAt_const, one_ne_zero, Eventually.of_forall fun w => ?_⟩
+    have hord : s.ord v = 0 := by rw [ord, hss, sub_self]
+    rw [hord, zpow_zero, one_mul, s.E_eq_one_of_eq hab]
+  · exact s.E_local_form_of_ne hab j hv
 
 end ChartSeg
 
