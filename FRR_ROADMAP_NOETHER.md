@@ -128,6 +128,10 @@ finds no `sorry` and no `axiom` in code, and the file was read.
     Its algebraicity is the identity g₂³ − 27g₃² = (2π)^12 Δ(τ) for the lattice ⟨1,τ⟩. That identity is proved
     from E02's uniqueness and Mathlib's `PeriodPair.g₂`, `PeriodPair.g₃`. No stack of genus-one curves is built
     in our lanes.
+13. **Theorem 8 is out of scope (user decision, 2026-10-31; supersedes decision 8 for §8).** All work on Theorem 8
+    and on what consumes it stops. That covers Z03–Z13 (the decomposition, the fixed-class series and fundamental
+    region, the envelope), the Corollary Z14–Z15, Z16, and Theorem 9 (Z17–Z20). Existing §8 files stay as built and
+    are not extended. `hdual` (A06 all-D duality) stays in scope, because §4 R08 and the Corollary to Theorem 3 use it.
 
 **Conventions (from rev 2, kept).**
 - Infinite places w have ε_w = `w.mult`. A sum over embeddings Σ_σ equals Σ_w ε_w.
