@@ -210,7 +210,7 @@ theorem complexFibreRRCoannToOmega_bijective :
     Function.Bijective (complexFibreRRCoannToOmega hD dat) := by
   constructor
   · intro θ θ' h
-    have h' : θ.val.val = θ'.val.val := congrArg Subtype.val h
+    have h' := congrArg Subtype.val h
     exact Subtype.ext (Subtype.ext h')
   · intro η
     obtain ⟨hθ, hord⟩ := (complexFibreAnalyticOmega_mem_iff hD dat η.val).mp η.property
