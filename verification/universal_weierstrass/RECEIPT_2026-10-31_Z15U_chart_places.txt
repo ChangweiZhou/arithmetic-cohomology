@@ -1,0 +1,93 @@
+# Receipt (targeted: the listed modules' oleans were deleted and rebuilt)
+date_utc: 2026-10-31T22:09:20Z
+git_head_before_commit: 59614e4166142328dc4f1bf2b14a5a8ff0160eb7
+lean: Lean (version 4.28.0, x86_64-unknown-linux-gnu, commit 7e01a1bf5c70fc6167d49c345d3bf80596e9a79b, Release)
+lake: Lake version 5.0.0-src+7e01a1b (Lean version 4.28.0)
+mathlib checkout HEAD: 8f9d9cff6bd728b17a24e163c9402775d9e6a365
+
+## sha256 of checked sources
+537345d5e79b0acb3b31e2d6845fb16a76be8991175ceefc647c23b9d23526a3  RequestProject/Deligne/FRR/ZKChartCover.lean
+5d227c39d9c56c08201ef535d04bc01e3f05f9155f5d1186ae210d13d62d1349  RequestProject/Deligne/FRR/ZKChartDedekind.lean
+bb137933c85200af6d4cab6b5aa59c0ef1a213056282fda8dceb506c7f760e2d  RequestProject/Deligne/FRR/ZKPlaceDVR.lean
+be9ae0003309c892ff01ccece0c6bd8e2e79fb4e62e1ff68c893a8407b6838af  RequestProject/Deligne/FRR/ZKChartOrders.lean
+d5b356a8dc850f8c8ebfe6ff4d9fa064393651d932c65ffb41b103c51150ba28  RequestProject/Deligne/FRR/ZKChartNormal.lean
+0285777e645ca53c8cd4bf81cc10f364b244345af54ed417d16c6e00d85e30af  Verification/DeligneZ15ChartPlacesAudit.lean
+
+## command: lake build RequestProject.Deligne.FRR.ZKChartCover
+✔ [8342/8342] Built RequestProject.Deligne.FRR.ZKChartCover (10s)
+Build completed successfully (8342 jobs).
+exit_code: 0
+
+## command: lake build RequestProject.Deligne.FRR.ZKChartDedekind
+✔ [8075/8075] Built RequestProject.Deligne.FRR.ZKChartDedekind (18s)
+Build completed successfully (8075 jobs).
+exit_code: 0
+
+## command: lake build RequestProject.Deligne.FRR.ZKPlaceDVR
+✔ [2161/2161] Built RequestProject.Deligne.FRR.ZKPlaceDVR (4.3s)
+Build completed successfully (2161 jobs).
+exit_code: 0
+
+## command: lake build RequestProject.Deligne.FRR.ZKChartOrders
+✔ [2717/2717] Built RequestProject.Deligne.FRR.ZKChartOrders (6.6s)
+Build completed successfully (2717 jobs).
+exit_code: 0
+
+## command: lake build RequestProject.Deligne.FRR.ZKChartNormal
+✔ [8087/8087] Built RequestProject.Deligne.FRR.ZKChartNormal (11s)
+Build completed successfully (8087 jobs).
+exit_code: 0
+
+## command: lake env lean Verification/DeligneZ15ChartPlacesAudit.lean
+'ArithCoh.Deligne.FRR.frrZKW0_affine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZKW1_affine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZ_complexFibreToGeneric_isAffineHom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZ_complexFibre_compactSpace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZ_complexLine_isQuasicoherent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZK_complexH1Equiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZK_complexH1_finrank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZK_horizontal_mem_chart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.zd_chart_towerE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.zd_chart_towerA' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.zd_chart_gen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.zd_chart_isFractionRing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.zd_chart_isIntegralClosure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.zd_chart_isDedekindDomain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.zd_chart0_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.zd_chart0_gen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.zd_chart1_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.zd_chart1_coe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.zd_chart1_gen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.zd_chart0_isDedekindDomain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.zd_chart1_isDedekindDomain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.zd_chart0_places' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.zd_chart1_places' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.zdOrd_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.zdOrd_zpow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.zdOrd_algebraMap_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.zd_mem_of_ord_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.zdOrd_algebraMap_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.zd_exists_ord_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.zd_ord_nonneg_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.zd_ord_eq_of_dvr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZ_mem_ratOn_iff_ord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZConstUnitR' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZConstMonoidR' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZRatOnR' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZ_mem_span_ratOn_iff_ord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZ_stalk_range_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZ_mem_span_germ_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZ_chart_isIntegrallyClosed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.zd_subalgebra_isFractionRing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.zdFracOf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.zdFracOf_coe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.zdFracOf_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit_code: 0
+
+## source scan: grep -nwE sorry|admit|axiom|unsafe|implemented_by|native_decide (lines containing #print axioms removed)
+(no matches)
+
+## axiom check: every '#print axioms' line is within [propext, Classical.choice, Quot.sound]
+(all within)
+count: 43 of 43
+overall: PASS

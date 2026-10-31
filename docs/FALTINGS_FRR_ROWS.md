@@ -1096,6 +1096,36 @@ Done (pushed): Z15S ((R4) algebra), Z15T ((R3) step 6). `hdual` NOT yet discharg
   (G4) `∀ q horizontal, q ∈ U₀ ∨ q ∈ U₁` (the generic point of a horizontal prime lies on `X_K = ι⁻¹(U₀ ∪ U₁)`, `frrZKChart`), and
      finiteness of `κ₀`, `κ₁` (`zd_support_count_finite`; `ord x²` is a Finsupp in FRR).
 
+## wF1 · Z15 session 16 (2026-10-31): (R4) geometric inputs G0, G1, G3, G4 and (R3) step 2
+
+- Compiled (milestone Z15U, receipt `verification/universal_weierstrass/RECEIPT_2026-10-31_Z15U_chart_places.txt`, audit
+  `Verification/DeligneZ15ChartPlacesAudit.lean`, standard axioms), Mathlib + A06 + our tree only:
+  - `ZKChartCover.lean`: `frrZKW0/W1` (`Wᵢ = complexFibreToGeneric⁻¹ Uᵢ`), `frrZKW0_affine`/`frrZKW1_affine`,
+    `frrZ_complexLine_isQuasicoherent`, **`frrZK_complexH1Equiv`** ((R3) step 2: `HR(baseHom (complexFibreMap C σ), complexLine C σ L, 1)
+    ≃ₗ[ℂ] M₀₁ ⧸ range (cech2 r₀ r₁)` for every `ChartSections` model `S` on `W₀`, `W₁`; only `LocallyRankOne L` is assumed),
+    `frrZK_complexH1_finrank`; **`frrZK_horizontal_mem_chart`** ((G4): `(C.f q).asIdeal = ⊥ ⇒ q ∈ V₀ ∨ q ∈ V₁`).
+  - `ZKChartDedekind.lean` ((G0)): `zdChartAlgE w`, `zdChartAlgF w` (`K[X]` acting through `w = x` resp. `x⁻¹`), `zd_chart_towerE`,
+    `zd_chart_towerA`, **`zd_chart_isFractionRing`** (`E = K⟮x⟯ = Frac K[w]` for both `w`), `zd_chart_isIntegralClosure`,
+    **`zd_chart_isDedekindDomain`**, `zd_chart0_isDedekindDomain`/`zd_chart1_isDedekindDomain` (inputs: `A`, generator `a = x` resp. `b = x⁻¹`,
+    `Module.Finite`, `IsFractionRing A F`, `IsIntegrallyClosed A`, `[K(X):K(x)]` finite separable); **`zd_chart0_places`**,
+    **`zd_chart1_places`**: given `π : U ≃ HeightOneSpectrum A` with `ord = zdOrd ∘ π`, `I` nonzero with `(M : Set F) = I` and
+    `z ∈ I ↔ ∀ u, −δ u ≤ ord_u z`, there is a finitely supported `κᵢ` with `z ∈ zdTrDual0 xE M ↔ ∀ u, δ u − κ₀ u ≤ ord_u z`
+    (resp. `zdTrDual1`, `κ₁` including `−ord_u x²`), exactly the `e₀`, `e₁` of `zd_dual_places_iff`. The two charts' algebra
+    structures never meet (all `letI` inside the proofs).
+  - `ZKPlaceDVR.lean` ((G2) algebra): `zdOrd_mul`, `zdOrd_zpow`, `zdOrd_algebraMap_eq_zero`, `zd_exists_ord_one`,
+    **`zd_ord_nonneg_iff`** (`z ≠ 0`: `ord_v z ≥ 0 ↔ ∃ b s, s ∉ v, z s = b`), **`zd_ord_eq_of_dvr`** (a DVR `O ⊆ F` with
+    `O ∖ 0 = {ord_v ≥ 0}`: every `z = u ϖᵏ` has `zdOrd v z = k`; FRR's `frrCanonicalOrdAt` is `frrCanonicalOrdFun_spec`'s `k`).
+  - `ZKChartOrders.lean` ((G1)): **`frrZ_mem_ratOn_iff_ord`** (`f ∈ L_W(φ) ↔ ∀ y ∈ W, 0 ≤ D y + ord_y f`), `frrZConstUnitR`,
+    `frrZConstMonoidR`, `frrZRatOnR`, **`frrZ_mem_span_ratOn_iff_ord`** (`f ∈ K·L_W(φ) ↔ ∀ y horizontal in W, 0 ≤ D y + div f y`),
+    for any open `W ∋ η`, in particular `W = Vᵢ`. FRR inputs (hypotheses here; each is an existing lemma of our uncompiled FRR-surface adapters):
+    `hdmem` = `frrZ_ordAt_mem_stalk` + `frrZ_ordAt_nonneg_of_stalk`, `hdnormal` = `frrZ_mem_stalk_of_ord_nonneg`, `hDφ` =
+    `frrZ_ordAt_phi`, `hc0`/`hch`/`hcv` = `frrZConst_effective`/`actualRRFiniteOrdDivisor_const_horizontal`/`frrZConst_vertical_zero`,
+    `hR` = `frrZ_const_eq_germ`.
+  - `ZKChartNormal.lean`: `frrZ_stalk_range_integral`, **`frrZ_mem_span_germ_iff`** (`K·germ Γ(W) = ⋂_{y horizontal in W} O_{X,y}`),
+    **`frrZ_chart_isIntegrallyClosed`** ((G1) at `d = 0`: `Aᵢ` normal, with `frrZKA0_span`, `frrCanonical_stalk_dvr`);
+    `zd_subalgebra_isFractionRing`, **`zdFracOf`** ((G3): `Aᵢ`-stable `K`-subspace with `c·M ⊆ Aᵢ`, `c ≠ 0`, as a fractional
+    ideal; `zdFracOf_coe`, `zdFracOf_ne_zero`; `Aᵢ·Iᵢ ⊆ Iᵢ` is `frrZK_span_ratOn_germ_mul`, `c` from `frrZK_span_ratOn_bound`).
+
 ## M5b-CPU · `ArakelovComplexPointUniformizer C` (rr/FaltingsArakelovAlgebraicMeromorphicLocalFormPoints.lean:312 at gifted-allen f77213dcd) — PROVED (worker wF3)
 
 FRR statement: for every complex point `y` of `X_σ`, open `U ∋ x = arakelovComplexPointCenter C σ y` and `π ∈ Γ(U, O)` with

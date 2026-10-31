@@ -20,6 +20,19 @@ Updated 2026-10-28 for `codex/mumford-branch` (newest entry first; the 2026-10-1
 This page is the branch's current navigation and proof-boundary summary;
 dated reports remain historical evidence.
 
+## Claude worker wF1, 2026-10-31: Z15U, chart places and the geometric inputs G0, G1, G3, G4 and (R3) step 2 (row Z15 `hdual`)
+
+Proved (standard axioms; receipt `verification/universal_weierstrass/RECEIPT_2026-10-31_Z15U_chart_places.txt`, audit
+`Verification/DeligneZ15ChartPlacesAudit.lean`), `Deligne/FRR/{ZKChartCover,ZKChartDedekind,ZKPlaceDVR,ZKChartOrders,ZKChartNormal}.lean`
+(Mathlib + A06 + our tree, no FRR closure): **`frrZK_complexH1Equiv`** ((R3) step 2: `HR(X_σ, complexLine L, 1) ≃ₗ[ℂ] coker(cech2 r₀ r₁)` for
+any `ChartSections` model on `Wᵢ = complexFibreToGeneric⁻¹ Uᵢ`, affine; `complexLine L` quasicoherent), **`frrZK_horizontal_mem_chart`**
+((G4)), **`zd_chart_isDedekindDomain`**, `zd_chart0/1_isDedekindDomain`, **`zd_chart0_places`/`zd_chart1_places`** ((G0): the per-chart
+`K[X]`-algebra structures are local; output `∃ κᵢ` finitely supported with the `e₀`/`e₁` of `zd_dual_places_iff`), **`zd_ord_nonneg_iff`**
+(`B_v = {ord_v ≥ 0}`), **`zd_ord_eq_of_dvr`** ((G2) algebra: a DVR `O ⊆ F` with `O ∖ 0 = {ord_v ≥ 0}` has order `zdOrd v`),
+**`frrZ_mem_ratOn_iff_ord`**, **`frrZ_mem_span_ratOn_iff_ord`** ((G1): `f ∈ K·L_W(φ) ↔ D + div f ≥ 0` at the horizontal points of `W`, from
+FRR's stalk/normality/local-equation facts as hypotheses), **`frrZ_chart_isIntegrallyClosed`** (`K·germ Γ(W)` normal), **`zdFracOf`** ((G3)).
+`hdual` still open: (G2) geometric (`Uᵢ ≃ HeightOneSpectrum Aᵢ`, `O_{X,q} = (Aᵢ)_{π q}`), the FRR-surface adapter, (R3) steps 1, 3–5;
+docs/FALTINGS_FRR_ROWS.md § wF1 handoff (session 16).
 ## Claude worker wF3, 2026-10-31: § Lambda, `λ(RΓ(ω̂)) = det H⁰` and `H¹(X, ω^{⊗2}) = 0` (rows N11 / X02)
 
 Proved (standard axioms; receipt `verification/universal_weierstrass/RECEIPT_2026-10-31_LAM_lambda_detH0.txt`, audit
