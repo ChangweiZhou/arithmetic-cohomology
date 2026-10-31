@@ -6,7 +6,65 @@ branch, including `Degeneration/` (D1b, D2, D4, D5, D6 and the spin part of D3).
 Mumford collaborators keep their branches.
 
 This file is a scoping report produced from the paper (read in full) and spot checks of the Lean
-source. ## Joint decisions (2026-10-30)
+source. ## Progress log (2026-10-31)
+
+All items below are committed, with receipts. Every audit shows only `propext`, `Classical.choice`
+and `Quot.sound`.
+
+**Phase 0 and normalization**
+- Curve-dependent genus law (`ForwardJorgensonGenusLawCurves`). It includes the B3 counterexample
+  and the R-a closure.
+- `paperJ` with the explicit factor 4 (`Surface/PaperJ*`).
+- J(flat torus) = 0 and J(P¹) = a(0), both unconditional (`PaperJTorusSpectrum*`,
+  `PaperJP1Spectrum*`).
+- Cited inputs C3/C4 stated as concrete Props (`ForwardJorgensonCitedInputs`).
+- Misprints recorded.
+
+**Analytic tools on `LineAtlas`**
+- Atlas, partition and biholomorphism independence of the ζ-invariants (`Surface/AtlasIndependence*`).
+- Spin Polyakov (`Surface/SpinPolyakov*`) with the Hodge-star step proved (`Surface/HodgeStar*`).
+- Metric independence of J.
+- Zero-mode invariance: zero modes = holomorphic sections (`Surface/ZeroModeInvariance*`).
+- ζ(0) normalization bridge by locality, plus the Laplacian chain rule (`Surface/ZetaZeroGenus*`).
+
+**C1′ (genus-1 vanishing) is DONE for the Tate fibres** (`tate_plumbingPaperJ_eq_zero_uncond`).
+It is built from:
+- the Tate biholomorphism (`Degeneration/TatePlumbing*`);
+- the spin identification (`TateSpin*`);
+- `TateGenusOne*`.
+
+**D6 anti-vacuity skeleton**
+- `GeometricOneNodePair` / `toOneNodePair` (`Degeneration/GeometricPairOneNode`).
+- `toThetaOneNodePair` (`ForwardJorgensonThetaBridge`).
+
+**C2 (genus-2 constancy), iterated plumbing.** Fibres can serve as bases, and the closure clause
+`hclose` is proved (`Degeneration/IteratedPlumbingBase`).
+
+**C5 (theta package)** vendored from the Faltings session (`RequestProject/Theta/**`), with bridge
+lemmas.
+
+**Gluing route for C3/C4**
+- G0 complete:
+  - NS-cylinder DtN blocks;
+  - double-difference ζ identity;
+  - flat necks and capped bases;
+  - pair-Polyakov gates.
+- A convex replacement cap (the original cap is not convex), with new gates (`Gluing/GateCleanup*`).
+- Krein formula and nuclear-operator library (`Gluing/KreinForm`, `NuclearOperators`).
+- Krein on the AtlasPort form, the circle trace space, and Tr(G − G_D) = Laplace transform of
+  θ − θ_D (`Gluing/KreinAtlas*`, `KreinHeat`).
+- In progress:
+  - the AtlasPort neck trace map γ;
+  - the cap Lichnerowicz bound b_ν ≥ 0;
+  - h⁰(S) = 0 on fibres via θ (Thm 2.4 + SpinThetaVanishing).
+
+**Remaining on the critical path to M0 / C4:**
+- the trace map γ, then the Dirichlet operator and its spectrum on ker γ;
+- the DtN analysis giving the double-difference limit `hdd` (B6);
+- the fibre and base Fay data (hpos/htheta, marking/characteristic identification);
+- the Faltings T2+ proofs (`SpinThetaVanishing`, `GenusEqMarkingCard`).
+
+## Joint decisions (2026-10-30)
 
 Agreed with the Deligne–Mumford session (`codex/mumford-branch`) and the Faltings/FRR session
 (`claude/gifted-allen-66nogn`), at the user's direction. They supersede the parts of the plan below
