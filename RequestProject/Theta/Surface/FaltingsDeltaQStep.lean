@@ -419,6 +419,289 @@ theorem thetaPic_zeros (h : RiemannClassical m p₀) (hV : RiemannVanishingMult 
     simp only [hc] at this
     rw [this]
 
+/-- **The `Q`-step at a bad point `P_j`**: on a punctured neighbourhood of `P_j` (in the chart
+`atlasChartIdx S (P j)`), `qStepFun` agrees with a function harmonic at `P_j` (the simple zero of
+`θ` cancels the simple pole of `log G(P_j, ·)`). -/
+theorem qStep_bad (h : RiemannClassical m p₀) (hV : RiemannVanishingMult h)
+    {G : M → M → ℝ} (hG : ThetaGreenKernel m G) (hg : 0 < genus S)
+    (P : Fin (genus S) → M) (hP : Function.Injective P) {e : κ → ℂ}
+    (he : Jac.mk _ e = m.ajSum p₀ P + riemannConstant h)
+    (hθ : ∃ Q₀, thetaNormPic h P Q₀ ≠ 0) (j : Fin (genus S)) :
+    ∃ v : ℂ → ℝ, HarmonicAt v (S.chart (atlasChartIdx S (P j)) (P j)) ∧
+      ∀ᶠ w in 𝓝[≠] (S.chart (atlasChartIdx S (P j)) (P j)),
+        qStepFun h G P ((S.chart (atlasChartIdx S (P j))).symm w) = v w := by
+  letI : Fact (IsSiegel m.periodMatrix) := ⟨m.isSiegel⟩
+  obtain ⟨hzeros, hlift⟩ := thetaPic_zeros h hV hg P hP he hθ
+  set i := atlasChartIdx S (P j)
+  set φ := S.chart i
+  set w₀ := φ (P j)
+  have hsrc : P j ∈ φ.source := mem_atlasChartIdx S (P j)
+  have hw₀t : w₀ ∈ φ.target := φ.map_source hsrc
+  have hφw₀ : φ.symm w₀ = P j := φ.left_inv hsrc
+  obtain ⟨U, L, hL, hw₀U, hord⟩ := hlift j
+  have hLa := hL.analyticAt_theta e hw₀U
+  obtain ⟨k, hka, hk0, hfac⟩ := (hLa.analyticOrderAt_eq_natCast (n := 1)).1 (by simpa using hord)
+  obtain ⟨s, hs, hspole⟩ := hG.pole (P j) i hsrc
+  -- the regular function
+  set c₀ := Real.log ((imMat m.periodMatrix).det ^ (1 / 4 : ℝ))
+  let Wf : ℂ → ℝ := fun w => -Real.pi * thetaWeight m.periodMatrix (L w - e)
+  let rest : ℂ → ℝ := fun w => ∑ l ∈ Finset.univ.erase j, Real.log (G (P l) (φ.symm w))
+  let v : ℂ → ℝ := fun w => c₀ + Wf w + Real.log ‖k w‖ - s w - rest w
+  have hLc : ContDiffAt ℝ ∞ (fun w => L w - e) w₀ :=
+    (((hL.2.2.1.analyticAt (hL.1.mem_nhds hw₀U)).sub analyticAt_const).contDiffAt
+      (n := ∞)).restrict_scalars ℝ
+  have hWc : ContDiffAt ℝ ∞ Wf w₀ :=
+    contDiffAt_const.mul ((contDiff_thetaWeight m.periodMatrix).contDiffAt.comp w₀ hLc)
+  have hrestc : ContDiffAt ℝ ∞ rest w₀ := by
+    refine ContDiffAt.sum fun l hl => hG.smooth (P l) i w₀ hw₀t ?_
+    rw [hφw₀]
+    exact fun hlj => (Finset.ne_of_mem_erase hl) (hP hlj).symm
+  have hvc : ContDiffAt ℝ ∞ v w₀ :=
+    (((contDiffAt_const.add hWc).add (contDiffAt_log_norm_of_analyticAt hka hk0)).sub hs).sub
+      hrestc
+  -- `qStepFun = v` on a punctured neighbourhood
+  have hkne : ∀ᶠ w in 𝓝 w₀, k w ≠ 0 := hka.continuousAt.eventually_ne hk0
+  have hφc : Tendsto φ.symm (𝓝 w₀) (𝓝 (P j)) := by
+    have := φ.continuousAt_symm hw₀t
+    rw [ContinuousAt, hφw₀] at this
+    exact this
+  have hothers : ∀ᶠ w in 𝓝 w₀, ∀ l, l ≠ j → φ.symm w ≠ P l := by
+    have : ∀ l, l ≠ j → ∀ᶠ w in 𝓝 w₀, φ.symm w ≠ P l := fun l hl =>
+      hφc.eventually (isOpen_compl_singleton.mem_nhds fun hh => hl (hP hh).symm)
+    filter_upwards [Filter.eventually_all.2 fun l => (Filter.eventually_imp_distrib_left.2
+      (this l))] with w hw l hl
+    exact hw l hl
+  have hgood : ∀ᶠ w in 𝓝[≠] w₀, w ∈ φ.target ∧ ∀ l, φ.symm w ≠ P l := by
+    filter_upwards [nhdsWithin_le_nhds (φ.open_target.mem_nhds hw₀t),
+      nhdsWithin_le_nhds hothers, self_mem_nhdsWithin] with w hwt hwo hww₀
+    refine ⟨hwt, fun l => ?_⟩
+    by_cases hl : l = j
+    · subst hl
+      intro hh
+      apply hww₀
+      change w = w₀
+      rw [← φ.right_inv hwt, hh]
+    · exact hwo l hl
+  have heq : ∀ᶠ w in 𝓝[≠] w₀, qStepFun h G P (φ.symm w) = v w := by
+    filter_upwards [nhdsWithin_le_nhds (hL.1.mem_nhds hw₀U), nhdsWithin_le_nhds hfac,
+      nhdsWithin_le_nhds hkne, hspole, self_mem_nhdsWithin] with w hwU hwf hwk hws hww₀
+    change w ≠ w₀ at hww₀
+    have hlw := hL.2.2.2 w hwU
+    have hθw : thetaNormPic h P (φ.symm w) = thetaNorm m.periodMatrix (L w - e) := by
+      rw [thetaNormPic_eq_sub h P he, ← hlw, ← map_sub, thetaNormJac_mk]
+    have hsub : w - w₀ ≠ 0 := sub_ne_zero.2 hww₀
+    have hθf : riemannTheta m.periodMatrix (L w - e) = (w - w₀) * k w := by
+      simpa using hwf
+    have hθ0 : riemannTheta m.periodMatrix (L w - e) ≠ 0 := by
+      rw [hθf]; exact mul_ne_zero hsub hwk
+    unfold qStepFun
+    rw [hθw, log_thetaNorm_eq m.isSiegel hθ0, hθf, norm_mul,
+      Real.log_mul (norm_ne_zero_iff.2 hsub) (norm_ne_zero_iff.2 hwk),
+      ← Finset.add_sum_erase _ _ (Finset.mem_univ j), hws]
+    simp only [v, Wf, rest]
+    ring
+  refine ⟨v, harmonicAt_of_punctured (hvc.of_le (by norm_cast)) ?_, heq⟩
+  -- `Δ v = 0` on the punctured neighbourhood
+  have hev2 : ∀ᶠ w in 𝓝 w₀, w ≠ w₀ →
+      (w ∈ φ.target ∧ ∀ l, φ.symm w ≠ P l) ∧ qStepFun h G P (φ.symm w) = v w :=
+    eventually_nhdsWithin_iff.1 (hgood.and heq)
+  obtain ⟨r, hr, hball⟩ := Metric.eventually_nhds_iff_ball.1 hev2
+  filter_upwards [self_mem_nhdsWithin, nhdsWithin_le_nhds (Metric.ball_mem_nhds w₀ hr)]
+    with w hww₀ hwb
+  change w ≠ w₀ at hww₀
+  obtain ⟨⟨hwt, hwP⟩, -⟩ := hball w hwb hww₀
+  have hθw : thetaNormPic h P (φ.symm w) ≠ 0 := by
+    intro h0
+    obtain ⟨l, hl⟩ := (hzeros _).1 h0
+    exact hwP l hl
+  have hloc : (fun w' => qStepFun h G P (φ.symm w')) =ᶠ[𝓝 w] v := by
+    have hopen : IsOpen (Metric.ball w₀ r \ {w₀}) := Metric.isOpen_ball.sdiff isClosed_singleton
+    filter_upwards [hopen.mem_nhds ⟨hwb, hww₀⟩] with w' hw'
+    exact (hball w' hw'.1 hw'.2).2
+  rw [← (laplacian_congr_nhds hloc).self_of_nhds]
+  exact (qStep_good h hG hg P he i hwt hwP hθw).2
+
+end NondegChainMarking
+
+/-! ### Constancy -/
+
+/-- **A function harmonic in the chosen chart at every point of a compact connected surface is
+constant.** -/
+theorem const_of_locallyHarmonic [Nonempty M] {u : M → ℝ}
+    (hu : ∀ p, HarmonicAt (u ∘ (S.chart (atlasChartIdx S p)).symm)
+      (S.chart (atlasChartIdx S p) p)) : ∃ c, ∀ p, u p = c := by
+  have hcont : Continuous u := by
+    refine continuous_iff_continuousAt.2 fun p => ?_
+    have hp := mem_atlasChartIdx S p
+    have hev : (u ∘ (S.chart (atlasChartIdx S p)).symm) ∘ (S.chart (atlasChartIdx S p)) =ᶠ[𝓝 p]
+        u := by
+      filter_upwards [(S.chart (atlasChartIdx S p)).open_source.mem_nhds hp] with q hq
+      simp [(S.chart (atlasChartIdx S p)).left_inv hq]
+    refine ContinuousAt.congr ?_ hev
+    exact (hu p).1.continuousAt.comp ((S.chart (atlasChartIdx S p)).continuousAt hp)
+  obtain ⟨q, -, hq⟩ := isCompact_univ.exists_isMaxOn univ_nonempty hcont.continuousOn
+  refine ⟨u q, fun p => ?_⟩
+  set Z := {p | u p = u q}
+  have hZc : IsClosed Z := isClosed_eq hcont continuous_const
+  have hZo : IsOpen Z := by
+    refine isOpen_iff_mem_nhds.2 fun x hx => ?_
+    set i := atlasChartIdx S x
+    have hxi : x ∈ (S.chart i).source := mem_atlasChartIdx S x
+    have hev : ∀ᶠ w in 𝓝 (S.chart i x), w ∈ (S.chart i).target ∧
+        HarmonicAt (u ∘ (S.chart i).symm) w :=
+      ((S.chart i).open_target.mem_nhds ((S.chart i).map_source hxi)).and (hu x).eventually
+    obtain ⟨r, hr, hball⟩ := Metric.eventually_nhds_iff_ball.1 hev
+    obtain ⟨F, hFa, hFeq⟩ := harmonic_is_realOfHolomorphic (f := u ∘ (S.chart i).symm)
+      (z := S.chart i x) (R := r) fun w hw => (hball w hw).2
+    have hcx : (S.chart i).symm (S.chart i x) = x := (S.chart i).left_inv hxi
+    have hmax : ∀ z ∈ Metric.ball (S.chart i x) r, (F z).re ≤ (F (S.chart i x)).re := by
+      intro z hz
+      have e1 : (F z).re = (u ∘ (S.chart i).symm) z := hFeq hz
+      have e2 : (F (S.chart i x)).re = (u ∘ (S.chart i).symm) (S.chart i x) :=
+        hFeq (Metric.mem_ball_self hr)
+      rw [e1, e2]
+      simp only [Function.comp_apply, hcx]
+      have : u x = u q := hx
+      rw [this]
+      exact hq (mem_univ _)
+    have hev' := re_eventually_eq_of_isLocalMax hr
+      (fun z hz => (hFa z hz).differentiableAt) hmax
+    have hev'' : ∀ᶠ z in 𝓝 (S.chart i x), z ∈ Metric.ball (S.chart i x) r ∧
+        cexp (F z) = cexp (F (S.chart i x)) :=
+      (Metric.isOpen_ball.eventually_mem (Metric.mem_ball_self hr)).and hev'
+    have h1 : (S.chart i) ⁻¹' {z | z ∈ Metric.ball (S.chart i x) r ∧
+        cexp (F z) = cexp (F (S.chart i x))} ∈ 𝓝 x := (S.chart i).continuousAt hxi hev''
+    filter_upwards [h1, (S.chart i).open_source.mem_nhds hxi] with y hy hys
+    obtain ⟨hyb, hye⟩ := hy
+    have hre : (F (S.chart i y)).re = (F (S.chart i x)).re := by
+      have := congrArg (fun w => Real.log ‖w‖) hye
+      simpa only [Complex.norm_exp, Real.log_exp] using this
+    have e1 : (F (S.chart i y)).re = (u ∘ (S.chart i).symm) (S.chart i y) := hFeq hyb
+    have e2 : (F (S.chart i x)).re = (u ∘ (S.chart i).symm) (S.chart i x) :=
+      hFeq (Metric.mem_ball_self hr)
+    rw [e1, e2] at hre
+    simp only [Function.comp_apply, (S.chart i).left_inv hys, hcx] at hre
+    change u y = u q
+    rw [hre]
+    exact hx
+  have hZ : Z = univ := IsClopen.eq_univ ⟨hZc, hZo⟩ ⟨q, rfl⟩
+  have : p ∈ Z := hZ ▸ mem_univ p
+  exact this
+
+/-- **Constancy with removable singularities**: if `u` is harmonic (in the chosen charts) off a
+finite set `F` and near each point of `F` agrees on a punctured neighbourhood with a function
+harmonic at that point, then `u` is constant off `F`. -/
+theorem const_of_harmonic_off_finite [Nonempty M] {u : M → ℝ} (F : Finset M)
+    (hgood : ∀ p ∉ F, HarmonicAt (u ∘ (S.chart (atlasChartIdx S p)).symm)
+      (S.chart (atlasChartIdx S p) p))
+    (hbad : ∀ p ∈ F, ∃ v : ℂ → ℝ, HarmonicAt v (S.chart (atlasChartIdx S p) p) ∧
+      ∀ᶠ w in 𝓝[≠] (S.chart (atlasChartIdx S p) p),
+        u ((S.chart (atlasChartIdx S p)).symm w) = v w) :
+    ∃ c, ∀ p ∉ F, u p = c := by
+  classical
+  choose! v hvh hveq using hbad
+  let ũ : M → ℝ := fun p => if p ∈ F then v p (S.chart (atlasChartIdx S p) p) else u p
+  have hFc : ∀ p, IsClosed ((F.erase p : Set M)) := fun p => (F.erase p).finite_toSet.isClosed
+  have key : ∀ p, HarmonicAt (ũ ∘ (S.chart (atlasChartIdx S p)).symm)
+      (S.chart (atlasChartIdx S p) p) := by
+    intro p
+    set i := atlasChartIdx S p
+    have hsrc : p ∈ (S.chart i).source := mem_atlasChartIdx S p
+    have ht : S.chart i p ∈ (S.chart i).target := (S.chart i).map_source hsrc
+    have hcp : (S.chart i).symm (S.chart i p) = p := (S.chart i).left_inv hsrc
+    have hφc : Tendsto (S.chart i).symm (𝓝 (S.chart i p)) (𝓝 p) := by
+      have := (S.chart i).continuousAt_symm ht
+      rw [ContinuousAt, hcp] at this
+      exact this
+    have hoff : ∀ᶠ w in 𝓝 (S.chart i p), (S.chart i).symm w ∉ (F.erase p : Set M) :=
+      hφc.eventually ((hFc p).isOpen_compl.mem_nhds (by simp))
+    by_cases hp : p ∈ F
+    · refine (harmonicAt_congr_nhds ?_).2 (hvh p hp)
+      have h2 := eventually_nhdsWithin_iff.1 (hveq p hp)
+      filter_upwards [hoff, h2, (S.chart i).open_target.mem_nhds ht] with w hw hw2 hwt
+      by_cases hwp : w = S.chart i p
+      · subst hwp
+        simp only [Function.comp_apply, hcp, ũ, if_pos hp]
+      · have hne : (S.chart i).symm w ≠ p := by
+          intro hh; apply hwp; rw [← hh, (S.chart i).right_inv hwt]
+        have hnF : (S.chart i).symm w ∉ F := fun hF => hw (by simp [hne, hF])
+        simp only [Function.comp_apply, ũ, if_neg hnF]
+        exact hw2 hwp
+    · refine (harmonicAt_congr_nhds ?_).2 (hgood p hp)
+      filter_upwards [hoff] with w hw
+      have hnF : (S.chart i).symm w ∉ F := by
+        intro hF
+        by_cases hwp : (S.chart i).symm w = p
+        · exact hp (hwp ▸ hF)
+        · exact hw (by simp [hwp, hF])
+      simp only [Function.comp_apply, ũ, if_neg hnF]
+  obtain ⟨c, hc⟩ := const_of_locallyHarmonic (S := S) key
+  refine ⟨c, fun p hp => ?_⟩
+  have := hc p
+  simp only [ũ, if_neg hp] at this
+  exact this
+
+namespace NondegChainMarking
+
+/-- **The `Q`-step** (Faltings p.402): for distinct `P₁, …, P_g` with `θ(ΣP − ·) ≢ 0`,
+`‖θ‖(ΣP − Q) = c · Π_j G(P_j, Q)` for all `Q ∉ {P_j}`, with a constant `c > 0`. -/
+theorem thetaGreen_Q_const [Nonempty M] (h : RiemannClassical m p₀) (hV : RiemannVanishingMult h)
+    {G : M → M → ℝ} (hG : ThetaGreenKernel m G) (hg : 0 < genus S)
+    (P : Fin (genus S) → M) (hP : Function.Injective P)
+    (hθ : ∃ Q₀, thetaNormPic h P Q₀ ≠ 0) :
+    ∃ c, 0 < c ∧ ∀ Q, (∀ j, Q ≠ P j) → thetaNormPic h P Q = c * ∏ j, G (P j) Q := by
+  classical
+  letI : Fact (IsSiegel m.periodMatrix) := ⟨m.isSiegel⟩
+  obtain ⟨e, he⟩ := Jac.mk_surjective m.periodMatrix (m.ajSum p₀ P + riemannConstant h)
+  have hzeros := (thetaPic_zeros h hV hg P hP he hθ).1
+  obtain ⟨c₀, hc₀⟩ := const_of_harmonic_off_finite (S := S) (u := qStepFun h G P)
+    (Finset.univ.image P) (fun p hp => ?_) (fun p hp => ?_)
+  · refine ⟨Real.exp c₀, Real.exp_pos _, fun Q hQ => ?_⟩
+    have hQF : Q ∉ Finset.univ.image P := by
+      simp only [Finset.mem_image, Finset.mem_univ, true_and, not_exists]
+      exact fun j hj => hQ j hj.symm
+    have hu := hc₀ Q hQF
+    have hθpos : 0 < thetaNormPic h P Q := lt_of_le_of_ne (thetaNormPic_nonneg h P Q)
+      fun h0 => by obtain ⟨j, hj⟩ := (hzeros Q).1 h0.symm; exact hQ j hj
+    have hGpos : ∀ j, 0 < G (P j) Q := fun j => hG.pos _ _ (hQ j)
+    unfold qStepFun at hu
+    rw [← Real.exp_log hθpos, show Real.log (thetaNormPic h P Q) =
+      c₀ + ∑ j, Real.log (G (P j) Q) by linarith, Real.exp_add, Real.exp_sum]
+    congr 1
+    exact Finset.prod_congr rfl fun j _ => Real.exp_log (hGpos j)
+  · -- good points
+    have hpP : ∀ j, p ≠ P j := by
+      intro j hj; apply hp; rw [hj]; exact Finset.mem_image_of_mem _ (Finset.mem_univ j)
+    set i := atlasChartIdx S p
+    have hsrc : p ∈ (S.chart i).source := mem_atlasChartIdx S p
+    have ht : S.chart i p ∈ (S.chart i).target := (S.chart i).map_source hsrc
+    have hcp : (S.chart i).symm (S.chart i p) = p := (S.chart i).left_inv hsrc
+    have hφc : Tendsto (S.chart i).symm (𝓝 (S.chart i p)) (𝓝 p) := by
+      have := (S.chart i).continuousAt_symm ht
+      rw [ContinuousAt, hcp] at this
+      exact this
+    have hFc : IsClosed ((Finset.univ.image P : Finset M) : Set M) :=
+      (Finset.univ.image P).finite_toSet.isClosed
+    have hoff : ∀ᶠ w in 𝓝 (S.chart i p), w ∈ (S.chart i).target ∧
+        ∀ j, (S.chart i).symm w ≠ P j := by
+      filter_upwards [(S.chart i).open_target.mem_nhds ht,
+        hφc.eventually (hFc.isOpen_compl.mem_nhds (by simpa using hp))] with w hwt hw
+      refine ⟨hwt, fun j hj => hw ?_⟩
+      simp [hj]
+    have hgoodw : ∀ᶠ w in 𝓝 (S.chart i p),
+        ContDiffAt ℝ ∞ (fun w => qStepFun h G P ((S.chart i).symm w)) w ∧
+        Δ (fun w => qStepFun h G P ((S.chart i).symm w)) w = 0 := by
+      filter_upwards [hoff] with w ⟨hwt, hwP⟩
+      refine qStep_good h hG hg P he i hwt hwP fun h0 => ?_
+      obtain ⟨j, hj⟩ := (hzeros _).1 h0
+      exact hwP j hj
+    refine ⟨(hgoodw.self_of_nhds.1).of_le (by norm_cast), ?_⟩
+    filter_upwards [hgoodw] with w hw
+    exact hw.2
+  · simp only [Finset.mem_image, Finset.mem_univ, true_and] at hp
+    obtain ⟨j, rfl⟩ := hp
+    exact qStep_bad h hV hG hg P hP he hθ j
+
 end NondegChainMarking
 
 end ArithCoh.Theta
