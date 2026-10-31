@@ -43,7 +43,7 @@ theorem faltingsElliptic_norm_exp_neg_two_pi_I (s : ℝ) : ‖cexp (-(2 * π * I
 theorem faltingsElliptic_integral_log_norm_exp_sub (a : ℂ) :
     ∫ s in (0 : ℝ)..1, Real.log ‖cexp (2 * π * I * s) - a‖ = Real.posLog ‖a‖ := by
   have h := circleAverage_log_norm_sub_const_eq_posLog (a := a)
-  rw [circleAverage_def] at h
+  rw [Real.circleAverage_def] at h
   have h2 := intervalIntegral.integral_comp_mul_left
     (f := fun θ : ℝ => Real.log ‖circleMap 0 1 θ - a‖) (a := 0) (b := 1)
     (c := 2 * π) (by positivity)
@@ -136,14 +136,19 @@ theorem faltingsElliptic_continuousOn_tprod_circle {a : ℕ → ℂ} (hs : Summa
 theorem faltingsElliptic_log_norm_tprod {a : ℕ → ℂ} (hs : Summable fun m => ‖a m‖)
     (ha : ∀ m, ‖a m‖ < 1) {w : ℂ} (hw : ‖w‖ = 1) :
     Real.log ‖∏' m : ℕ, (1 - a m * w)‖ = ∑' m : ℕ, Real.log ‖1 - a m * w‖ := by
-  have hu : Summable fun m => ‖-(a m * w)‖ := by
-    simpa [norm_mul, hw] using hs
-  have hne : ∀ m, 0 < ‖1 + -(a m * w)‖ := fun m => by
-    have := norm_sub_norm_le (1 : ℂ) (a m * w)
-    rw [norm_one, norm_mul, hw, mul_one] at this
-    rw [← sub_eq_add_neg]; linarith [ha m]
-  simp_rw [sub_eq_add_neg]
-  rw [Multipliable.norm_tprod (multipliable_one_add_of_summable hu),
+  set f : ℕ → ℂ := fun m => -(a m * w) with hf
+  have hu : Summable fun m => ‖f m‖ :=
+    hs.congr fun m => by rw [hf, norm_neg, norm_mul, hw, mul_one]
+  have hne : ∀ m, 0 < ‖1 + f m‖ := fun m => by
+    have h1 := norm_sub_norm_le (1 : ℂ) (a m * w)
+    rw [norm_one, norm_mul, hw, mul_one] at h1
+    have h2 : 1 + f m = 1 - a m * w := by rw [hf, ← sub_eq_add_neg]
+    rw [h2]; linarith [ha m]
+  have hP : (∏' m : ℕ, (1 - a m * w)) = ∏' m : ℕ, (1 + f m) := by
+    congr 1; funext m; rw [hf, ← sub_eq_add_neg]
+  have hS : (∑' m : ℕ, Real.log ‖1 - a m * w‖) = ∑' m : ℕ, Real.log ‖1 + f m‖ := by
+    congr 1; funext m; rw [hf, ← sub_eq_add_neg]
+  rw [hP, hS, Multipliable.norm_tprod (multipliable_one_add_of_summable hu),
     ← Real.rexp_tsum_eq_tprod hne hu.summable_log_norm_one_add, Real.log_exp]
 
 /-- **Jensen for the products**: `∫₀¹ log|∏(1 - a_m e^{2πis})| ds = 0` if `|a_m| ≤ ρ < 1`. -/
@@ -157,13 +162,13 @@ theorem faltingsElliptic_integral_log_norm_tprod {a : ℕ → ℂ} {ρ : ℝ} (h
   have hFc : ∀ m, Continuous (F m) := by
     intro m
     refine Continuous.log (by fun_prop) fun s => ?_
-    have := norm_sub_norm_le (1 : ℂ) (a m * cexp (2 * π * I * s))
-    rw [norm_one, norm_mul, faltingsElliptic_norm_exp_two_pi_I, mul_one] at this
-    have := ha1 m
-    intro h; rw [h] at this; linarith
+    have h1 := norm_sub_norm_le (1 : ℂ) (a m * cexp (2 * π * I * s))
+    rw [norm_one, norm_mul, faltingsElliptic_norm_exp_two_pi_I, mul_one] at h1
+    have h2 := ha1 m
+    intro h; rw [h] at h1; linarith
   have hFb : ∀ m s, ‖F m s‖ ≤ ‖a m‖ / (1 - ρ) := by
     intro m s
-    rw [Real.norm_eq_abs]
+    rw [Real.norm_eq_abs, hF]
     refine faltingsElliptic_abs_log_norm_one_sub_le hρ ?_
     rw [norm_mul, faltingsElliptic_norm_exp_two_pi_I, mul_one]; exact ha m
   have hint : ∀ m, Integrable (F m) (volume.restrict (Set.Ioc (0 : ℝ) 1)) := fun m =>
