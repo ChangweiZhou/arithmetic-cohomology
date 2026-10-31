@@ -1,0 +1,424 @@
+import FaltingsRRM5ceGreenSupport
+import FaltingsRRHorizontalTraceFrameCartierFactorInstance
+
+/-! # M5ce-close, Green dictionary, step (N): the negative horizontal factor at a support point
+
+`y = x_j` a point of `p_σ` (`p` horizontal), `(a, r, t)` the stored Green frame/pole datum
+`RR.horizontalGreenData` at `j`, `W = D(a)`.
+
+* `m5ce_supportGreen_factor` (analytic): near `y`, `G(y, q) = |t(q)| · c(q)` with `c` continuous
+  at `y` and `c(y) = RR.horizontalGreenCoefficient j` (the pole coefficient of the datum).
+  From `complexFibreCartierGreen_section_eventuallyEq`; its kernel hypothesis is recovered from the
+  stored `ker.ideal (D a) = (t)` because the principal chart inverse at `0` is the lift of `y`
+  whatever the stored anchor `r` is.
+* `m5ceDatumNorm`: the Green norm `‖coord_q(pv_q s)‖ / coef_q` of the point values of a section
+  `s` of an `𝒪_X`-module on `U` (`0` off `U`).
+* **`m5ce_negativeNorm_continuousAt_support`**: for every section `s` of `I_p` near the centre of
+  `y`, the Green norm of its point values is continuous at `y`.
+
+Private names of other modules are used only through the macros below.
+-/
+noncomputable section
+set_option autoImplicit false
+set_option quotPrecheck false
+open AlgebraicGeometry CategoryTheory NumberField Set Filter TopologicalSpace
+open ArithCoh.Curves ArithCoh.RelativeCanonical ArithCoh.Archimedean ArithCoh.Faltings
+open ArithCoh.Archimedean.AffineSchemePoint
+open scoped Classical BigOperators Topology
+
+local macro "snLines%" n:ident : term =>
+  return Lean.mkIdent (Lean.mkPrivateNameCore `FaltingsRRActualSignedDivisorLines
+    (`ArithCoh.Faltings.RiemannRochConstruction ++ n.getId.eraseMacroScopes))
+local macro "snNodup%" : term =>
+  return Lean.mkIdent (Lean.mkPrivateNameCore `FaltingsPrimeHorizontalOrderedKernelIso
+    `ArithCoh.Faltings.RiemannRochConstruction.primeHorizontalOrderedPoints_nodup)
+
+namespace ArithCoh.Faltings.RiemannRochConstruction
+
+/-- Continuity transported along an open embedding. -/
+theorem m5ce_continuousAt_of_isOpenEmbedding {α β γ : Type*} [TopologicalSpace α]
+    [TopologicalSpace β] [TopologicalSpace γ] {j : α → β} (hj : Topology.IsOpenEmbedding j)
+    (g : β → γ) (a : α) (h : ContinuousAt (g ∘ j) a) : ContinuousAt g (j a) := by
+  unfold ContinuousAt at *
+  rw [← hj.map_nhds_eq, tendsto_map'_iff]
+  exact h
+
+theorem m5ce_eventually_of_isOpenEmbedding {α β : Type*} [TopologicalSpace α]
+    [TopologicalSpace β] {j : α → β} (hj : Topology.IsOpenEmbedding j) (a : α)
+    {Q : β → Prop} (h : ∀ᶠ r in 𝓝 a, Q (j r)) : ∀ᶠ q in 𝓝 (j a), Q q := by
+  rw [← hj.map_nhds_eq]
+  exact h
+
+section Analytic
+variable {K : Type} [Field K] [NumberField K]
+  (C : ProjectiveFlatRelativeCurve K) [IsIntegral C.X]
+  (hregular : ∀ y : C.X,
+    ((IsLocalRing.maximalIdeal (C.X.presheaf.stalk y)).spanFinrank : WithBot ℕ∞) =
+      ringKrullDim (C.X.presheaf.stalk y))
+  (hdim : ∀ y : C.X, ringKrullDim (C.X.presheaf.stalk y) ≤ 2)
+  (σ : K →+* ℂ) (hSmooth : SmoothOfRelativeDimension 1 (genericFibreMap C))
+
+local instance m5ceSNTopology : TopologicalSpace (ComplexRationalPoint C σ) :=
+  complexRationalPointTopology C σ
+local instance m5ceSNSectionAlgebra (W : (complexFibre C σ).Opens) :
+    Algebra ℂ (ComplexFibreOpenSectionRing C σ W) :=
+  affineSectionAlgebra (complexFibreMap C σ) W
+
+variable (P : ComplexFibreFiniteFramePartition C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf))
+  (A : ComplexFibreSmoothAreaDensity C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf))
+  (hConnected : PreconnectedSpace (ComplexRationalPoint C σ))
+  (p : RR.Prime C) (hp : (C.f p.1).asIdeal = ⊥)
+
+set_option maxHeartbeats 1000000 in
+/-- Generic form of `m5ce_supportGreen_factor` (all data as variables). -/
+theorem m5ce_supportGreen_factor_generic (y : ComplexRationalPoint C σ)
+    (a : ComplexFibreChartSectionRing C σ hSmooth y)
+    (r : ComplexFibreAffinePoint C σ ((complexFibre C σ).basicOpen a))
+    (t : ComplexFibreOpenSectionRing C σ ((complexFibre C σ).basicOpen a))
+    (hker0 : y.val.ker.ideal ⟨(complexFibre C σ).basicOpen a,
+      (complexFibreChosenChart C σ hSmooth y).isAffineOpen.basicOpen a⟩ = Ideal.span {t})
+    (hyW : Set.range y.val ⊆ ((complexFibre C σ).basicOpen a : Set (complexFibre C σ))) :
+    ∃ c : ComplexRationalPoint C σ → ℝ, ContinuousAt c y ∧
+      c y = complexFibreCartierGreenNormCoefficient C σ hSmooth P A hConnected y
+        ((complexFibre C σ).basicOpen a) ((complexFibre C σ).basicOpen_le a) a rfl r t 0 ∧
+      ∀ᶠ q in 𝓝 y, complexFibreMultiplicativeGreen C σ hSmooth P A hConnected y q =
+        ‖RR.m5cePointEval ((complexFibre C σ).basicOpen a) t q‖ * c q := by
+  have hWaff : IsAffineOpen ((complexFibre C σ).basicOpen a) :=
+    (complexFibreChosenChart C σ hSmooth y).isAffineOpen.basicOpen a
+  have hyW' : y.val default ∈ (complexFibre C σ).basicOpen a := hyW ⟨default, rfl⟩
+  obtain ⟨r0, hjr0⟩ : ∃ r0 : ComplexFibreAffinePoint C σ ((complexFibre C σ).basicOpen a),
+      ComplexFibreAffinePoint.toComplexRationalPoint C σ _ r0 = y :=
+    ⟨_, complexRationalPointLift_inclusion C σ _ y hyW'⟩
+  have hr0c : mapOfLE (complexFibreMap C σ) ((complexFibre C σ).basicOpen_le a) r0 =
+      (complexFibreChosenChart C σ hSmooth y).center := by
+    apply ComplexFibreAffinePoint.toComplexRationalPoint_injective C σ
+      (complexFibreChosenChart C σ hSmooth y).affineOpen
+    rw [ComplexFibreAffinePoint.toComplexRationalPoint_mapOfLE, hjr0,
+      (complexFibreChosenChart C σ hSmooth y).anchor]
+  have hs : r0 ∈ (complexFibrePrincipalChart C σ hSmooth y ((complexFibre C σ).basicOpen a)
+      ((complexFibre C σ).basicOpen_le a) a rfl r).source := by
+    change r0 ∈ Set.univ ∧ mapOfLE (complexFibreMap C σ) ((complexFibre C σ).basicOpen_le a) r0 ∈
+      (complexFibreChosenChart C σ hSmooth y).chart.source
+    exact ⟨Set.mem_univ _, hr0c ▸ (complexFibreChosenChart C σ hSmooth y).mem_source⟩
+  have hz : (complexFibrePrincipalChart C σ hSmooth y ((complexFibre C σ).basicOpen a)
+      ((complexFibre C σ).basicOpen_le a) a rfl r) r0 = 0 := by
+    change (complexFibreChosenChart C σ hSmooth y).chart
+      (mapOfLE (complexFibreMap C σ) ((complexFibre C σ).basicOpen_le a) r0) = 0
+    rw [hr0c]
+    exact (complexFibreChosenChart C σ hSmooth y).map_center
+  generalize hψ : complexFibrePrincipalChart C σ hSmooth y ((complexFibre C σ).basicOpen a)
+      ((complexFibre C σ).basicOpen_le a) a rfl r = ψ at hs hz
+  have hinv : ψ.symm 0 = r0 := by
+    rw [← hz]
+    exact ψ.left_inv hs
+  have hξ : complexFibreCutoffLogChartPole C σ hSmooth y ∈
+      (complexFibrePrincipalChart C σ hSmooth y ((complexFibre C σ).basicOpen a)
+        ((complexFibre C σ).basicOpen_le a) a rfl r).target := by
+    rw [complexFibreCartierGreen_chartPole_eq_zero, hψ, ← hz]
+    exact ψ.map_source hs
+  letI : IsProper (complexFibreMap C σ) := complexFibreMap_isProper C σ
+  letI : IsClosedImmersion (y.val ≫ complexFibreMap C σ) := by
+    rw [y.property]
+    infer_instance
+  letI : IsClosedImmersion y.val := IsClosedImmersion.of_comp y.val (complexFibreMap C σ)
+  let U : (complexFibre C σ).affineOpens := ⟨(complexFibre C σ).basicOpen a, hWaff⟩
+  have hfac : r0.val ≫ ((complexFibre C σ).basicOpen a).ι = y.val := congrArg Subtype.val hjr0
+  have hactual := affinePointEvaluation_ker_eq_sectionIdeal (complexFibreMap C σ) y.val U r0 hfac
+  have hker : RingHom.ker
+      (complexFibrePrincipalChartEvaluationAlgHom C σ hSmooth y ((complexFibre C σ).basicOpen a)
+        ((complexFibre C σ).basicOpen_le a) a rfl r
+        (complexFibreCutoffLogChartPole C σ hSmooth y)).toRingHom = Ideal.span {t} := by
+    rw [complexFibreCartierGreen_chartPole_eq_zero]
+    change RingHom.ker (AffineSchemePoint.toAffineComplexPoint
+      (complexFibreMap C σ) U.2
+        ((complexFibrePrincipalChart C σ hSmooth y ((complexFibre C σ).basicOpen a)
+        ((complexFibre C σ).basicOpen_le a) a rfl r).symm 0)).toAlgHom.toRingHom = Ideal.span {t}
+    rw [hψ, hinv]
+    exact hactual.trans hker0
+  have hev := complexFibreCartierGreen_section_eventuallyEq C σ hSmooth P A hConnected y
+    ((complexFibre C σ).basicOpen a) ((complexFibre C σ).basicOpen_le a) a rfl r t hξ hker
+  obtain ⟨S, hSo, hξS, -, hSc, -, -, -⟩ :=
+    complexFibreCartierGreen_positive_smooth_near_pole C σ hSmooth P A hConnected y
+      ((complexFibre C σ).basicOpen a) ((complexFibre C σ).basicOpen_le a) a rfl r t hξ hker
+  rw [complexFibreCartierGreen_chartPole_eq_zero] at hev hξS
+  generalize complexFibreCartierGreenNormCoefficient C σ hSmooth P A hConnected y
+    ((complexFibre C σ).basicOpen a) ((complexFibre C σ).basicOpen_le a) a rfl r t = coef at hev hSc ⊢
+  let lift : ComplexRationalPoint C σ → ComplexFibreAffinePoint C σ ((complexFibre C σ).basicOpen a) :=
+    fun q => if h : q.val default ∈ (complexFibre C σ).basicOpen a then
+      complexRationalPointLift C σ _ q h else r0
+  have hlift : ∀ r' : ComplexFibreAffinePoint C σ ((complexFibre C σ).basicOpen a),
+      lift (ComplexFibreAffinePoint.toComplexRationalPoint C σ _ r') = r' := by
+    intro r'
+    have hm : (ComplexFibreAffinePoint.toComplexRationalPoint C σ _ r').val default ∈
+        (complexFibre C σ).basicOpen a :=
+      (ComplexFibreAffinePoint.mem_range_toComplexRationalPoint_iff C σ _ _).mp ⟨r', rfl⟩
+    simp only [lift, dif_pos hm]
+    exact complexRationalPointLift_eq C σ _ _ hm r' rfl
+  have hj := ComplexFibreAffinePoint.isOpenEmbedding_toComplexRationalPoint C σ _ hWaff
+  have hcont : ContinuousAt ψ r0 := ψ.continuousAt hs
+  have hcomp : ((fun q => coef (ψ (lift q))) ∘
+      ComplexFibreAffinePoint.toComplexRationalPoint C σ _) = fun r' => coef (ψ r') := by
+    funext r'
+    simp only [Function.comp_apply, hlift]
+  have hc0 : ContinuousAt coef (ψ r0) := by
+    rw [hz]
+    exact (hSc.continuousOn).continuousAt (hSo.mem_nhds hξS)
+  refine ⟨fun q => coef (ψ (lift q)), ?_, ?_, ?_⟩
+  · have key : ContinuousAt (fun q => coef (ψ (lift q)))
+        (ComplexFibreAffinePoint.toComplexRationalPoint C σ _ r0) := by
+      refine m5ce_continuousAt_of_isOpenEmbedding hj _ r0 ?_
+      exact hcomp ▸ hc0.comp hcont
+    rwa [hjr0] at key
+  · change coef (ψ (lift y)) = _
+    have h2 := hlift r0
+    rw [hjr0] at h2
+    rw [h2, hz]
+  · have key : ∀ᶠ q in 𝓝 (ComplexFibreAffinePoint.toComplexRationalPoint C σ _ r0),
+        complexFibreMultiplicativeGreen C σ hSmooth P A hConnected y q =
+          ‖RR.m5cePointEval ((complexFibre C σ).basicOpen a) t q‖ * coef (ψ (lift q)) := by
+      refine m5ce_eventually_of_isOpenEmbedding hj r0 ?_
+      rw [ContinuousAt, hz] at hcont
+      filter_upwards [ψ.open_source.mem_nhds hs, hcont.eventually hev] with r' hr's hr'e
+      rw [hlift]
+      have hm : (ComplexFibreAffinePoint.toComplexRationalPoint C σ _ r').val default ∈
+          (complexFibre C σ).basicOpen a :=
+        (ComplexFibreAffinePoint.mem_range_toComplexRationalPoint_iff C σ _ _).mp ⟨r', rfl⟩
+      rw [RR.m5cePointEval_eq_sectionEvaluation _ t _ hm,
+        complexRationalPointLift_eq C σ _ _ hm r' rfl]
+      have h1 := hr'e
+      simp only [complexFibreCartierGreenInPrincipalChart,
+        complexFibrePrincipalChartEvaluationAlgHom_apply, hψ] at h1
+      rw [ψ.left_inv hr's] at h1
+      exact h1
+    rwa [hjr0] at key
+
+set_option maxHeartbeats 1000000 in
+/-- **The Green function at a support point factors through the stored equation**:
+`G(y, q) = |t(q)| · c(q)` near `y`, `c` continuous at `y` with value the pole coefficient. -/
+theorem m5ce_supportGreen_factor (j : RR.HorizontalSupportIndex C hregular hdim σ p hp) :
+    ∃ c : ComplexRationalPoint C σ → ℝ,
+      ContinuousAt c (RR.horizontalOrderedPoint C hregular hdim σ p hp j) ∧
+      c (RR.horizontalOrderedPoint C hregular hdim σ p hp j) =
+        RR.horizontalGreenCoefficient C hregular hdim σ hSmooth P A hConnected p hp j ∧
+      ∀ᶠ q in 𝓝 (RR.horizontalOrderedPoint C hregular hdim σ p hp j),
+        complexFibreMultiplicativeGreen C σ hSmooth P A hConnected
+            (RR.horizontalOrderedPoint C hregular hdim σ p hp j) q =
+          ‖RR.m5cePointEval ((complexFibre C σ).basicOpen
+              (RR.horizontalGreenData C hregular hdim σ hSmooth P A hConnected p hp j).1)
+            (RR.horizontalGreenData C hregular hdim σ hSmooth P A hConnected p hp j).2.2.1 q‖ *
+            c q :=
+  m5ce_supportGreen_factor_generic C σ hSmooth P A hConnected _
+    (RR.horizontalGreenData C hregular hdim σ hSmooth P A hConnected p hp j).1
+    (RR.horizontalGreenData C hregular hdim σ hSmooth P A hConnected p hp j).2.1
+    (RR.horizontalGreenData C hregular hdim σ hSmooth P A hConnected p hp j).2.2.1
+    (RR.horizontalGreenData C hregular hdim σ hSmooth P A hConnected p hp j).2.2.2.2.1
+    (RR.horizontalGreenData C hregular hdim σ hSmooth P A hConnected p hp j).2.2.2.2.2.1
+
+end Analytic
+
+/-! ### Generic pieces -/
+
+section Generic
+variable {K : Type} [Field K] [NumberField K] (C : ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : SmoothOfRelativeDimension 1 (genericFibreMap C))
+
+local instance m5ceSNTopologyG : TopologicalSpace (ComplexRationalPoint C σ) :=
+  complexRationalPointTopology C σ
+
+/-- Chart-holomorphic functions are continuous. -/
+theorem m5ce_chartAnalyticAt_continuousAt {y : ComplexRationalPoint C σ}
+    {F : ComplexRationalPoint C σ → ℂ} (hF : RR.M5ceChartAnalyticAt C σ hSmooth y F) :
+    ContinuousAt F y := by
+  obtain ⟨g, hg, hFg⟩ := hF
+  have hys : y ∈ (arakelovGreenPoleChart C σ hSmooth y).source :=
+    complexFibreLineFrameChart_mem_source C σ hSmooth _ _
+  have h := hg.continuousAt.comp ((arakelovGreenPoleChart C σ hSmooth y).continuousAt hys)
+  refine h.congr ?_
+  filter_upwards [hFg] with q hq
+  exact hq.symm
+
+include hSmooth in
+/-- Point evaluations of regular functions are continuous at points of their domain. -/
+theorem m5ce_pointEval_continuousAt (V : (complexFibre C σ).Opens) (T : Γ(complexFibre C σ, V))
+    (y : ComplexRationalPoint C σ) (hy : y.val default ∈ V) :
+    ContinuousAt (RR.m5cePointEval V T) y :=
+  m5ce_chartAnalyticAt_continuousAt C σ hSmooth (RR.m5ce_chartAnalyticAt_pointEval V T y hy)
+
+/-- A point centred in `U` lies over `ι⁻¹ U`. -/
+theorem m5ce_range_of_center (U : C.X.Opens) (q : ComplexRationalPoint C σ)
+    (h : RR.arakelovComplexPointCenter C σ q ∈ U) :
+    Set.range q.val ⊆ ((complexFibreι C σ ⁻¹ᵁ U : (complexFibre C σ).Opens) :
+      Set (complexFibre C σ)) := by
+  rintro _ ⟨u, rfl⟩
+  rw [Subsingleton.elim u default]
+  exact (RR.arakelovCenter_mem_iff C σ q _).mpr h
+
+/-- Restriction does not change point evaluations. -/
+theorem m5ce_pointEval_res {V V' : (complexFibre C σ).Opens} (hVV : V' ≤ V)
+    (T : Γ(complexFibre C σ, V)) (q : ComplexRationalPoint C σ) (hq : q.val default ∈ V') :
+    RR.m5cePointEval V' ((complexFibre C σ).presheaf.map (homOfLE hVV).op T) q =
+      RR.m5cePointEval V T q := by
+  have hr' : Set.range q.val ⊆ (V' : Set (complexFibre C σ)) := by
+    rintro _ ⟨u, rfl⟩; rw [Subsingleton.elim u default]; exact hq
+  rw [RR.m5cePointEval_of_mem V' _ q hq hr', RR.m5cePointEval_of_mem V T q (hVV hq)
+    (hr'.trans hVV)]
+  exact TraceFrameCartierFrame.ptEval_res q.val hVV (hr'.trans hVV) hr' T
+
+theorem m5ce_pointEval_mul (V : (complexFibre C σ).Opens) (T T' : Γ(complexFibre C σ, V))
+    (q : ComplexRationalPoint C σ) :
+    RR.m5cePointEval V (T * T') q = RR.m5cePointEval V T q * RR.m5cePointEval V T' q := by
+  unfold RR.m5cePointEval
+  split_ifs
+  · exact map_mul _ _ _
+  · rw [zero_mul]
+
+end Generic
+
+/-! ### The Green norm of point values of a section -/
+
+section DatumNorm
+variable {K : Type} [Field K] [NumberField K] (C : ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+
+/-- **The Green norm of the point values of `s ∈ Γ(M, U)`** for a family of point data
+(`0` at points not centred in `U`). -/
+def m5ceDatumNorm (M : C.X.Modules) (d : ∀ q : ComplexRationalPoint C σ, RR.PointGreenDatum C σ M q)
+    (U : C.X.Opens) (s : Γ(M, U)) (q : ComplexRationalPoint C σ) : ℝ :=
+  if h : RR.arakelovComplexPointCenter C σ q ∈ U then
+    ‖RR.PointGreenDatum.coordinate C σ (d q)
+        (m5cePv (complexFibreι C σ) q.val M U (m5ce_range_of_center C σ U q h) s)‖ /
+      RR.PointGreenDatum.coefficient C σ (d q)
+  else 0
+
+theorem m5ceDatumNorm_of_mem (M : C.X.Modules)
+    (d : ∀ q : ComplexRationalPoint C σ, RR.PointGreenDatum C σ M q)
+    (U : C.X.Opens) (s : Γ(M, U)) (q : ComplexRationalPoint C σ)
+    (h : RR.arakelovComplexPointCenter C σ q ∈ U)
+    (hU : Set.range q.val ⊆ ((complexFibreι C σ ⁻¹ᵁ U : (complexFibre C σ).Opens) :
+      Set (complexFibre C σ))) :
+    m5ceDatumNorm C σ M d U s q =
+      ‖RR.PointGreenDatum.coordinate C σ (d q) (m5cePv (complexFibreι C σ) q.val M U hU s)‖ /
+        RR.PointGreenDatum.coefficient C σ (d q) := by
+  unfold m5ceDatumNorm
+  rw [dif_pos h]
+
+end DatumNorm
+
+/-! ### The negative horizontal datum at a support point -/
+
+section Support
+variable {K : Type} [Field K] [NumberField K]
+  (C : LCIProjectiveFlatRelativeCurve K) [IsIntegral C.X]
+  (hregular : ∀ y : C.X,
+    ((IsLocalRing.maximalIdeal (C.X.presheaf.stalk y)).spanFinrank : WithBot ℕ∞) =
+      ringKrullDim (C.X.presheaf.stalk y))
+  (hdim : ∀ y : C.X, ringKrullDim (C.X.presheaf.stalk y) ≤ 2)
+  (hSmooth : SmoothOfRelativeDimension 1 (genericFibreMap C.toProjectiveFlatRelativeCurve))
+  (w : InfinitePlace K)
+local notation "C₀" => C.toProjectiveFlatRelativeCurve
+local instance m5ceSNTopologyS : TopologicalSpace (ComplexRationalPoint C₀ w.embedding) :=
+  complexRationalPointTopology C₀ w.embedding
+variable
+  (P : ComplexFibreFiniteFramePartition C₀ w.embedding hSmooth
+    (SheafOfModules.unit C.X.ringCatSheaf))
+  (A : ComplexFibreSmoothAreaDensity C₀ w.embedding hSmooth
+    (SheafOfModules.unit C.X.ringCatSheaf))
+  (hConnected : PreconnectedSpace (ComplexRationalPoint C₀ w.embedding))
+  (p : RR.Prime C₀) (hp : (C.f p.1).asIdeal = ⊥)
+
+theorem m5ce_datumCoefficient_cast {σ : K →+* ℂ} {M : C.X.Modules}
+    {a b : ComplexRationalPoint C₀ σ} (h : a = b) (d : RR.PointGreenDatum C₀ σ M a) :
+    RR.PointGreenDatum.coefficient C₀ σ (h ▸ d : RR.PointGreenDatum C₀ σ M b) =
+      RR.PointGreenDatum.coefficient C₀ σ d := by
+  subst h
+  rfl
+
+/-- The negative coefficient at a support point. -/
+theorem m5ce_negativeCoefficient_at_support
+    (j : RR.HorizontalSupportIndex C₀ hregular hdim w.embedding p hp) :
+    RR.PointGreenDatum.coefficient C₀ w.embedding
+        (RR.primeNegativePointGreenDatum C₀ hregular hdim w.embedding hSmooth P A hConnected p
+          (RR.horizontalOrderedPoint C₀ hregular hdim w.embedding p hp j)) =
+      RR.horizontalGreenCoefficient C₀ hregular hdim w.embedding hSmooth P A hConnected p hp j *
+        RR.horizontalOtherGreenProduct C₀ hregular hdim w.embedding hSmooth P A hConnected p hp j := by
+  have hex : ∃ k : RR.HorizontalSupportIndex C₀ hregular hdim w.embedding p hp,
+      RR.horizontalOrderedPoint C₀ hregular hdim w.embedding p hp k =
+        RR.horizontalOrderedPoint C₀ hregular hdim w.embedding p hp j := ⟨j, rfl⟩
+  have hj : Classical.choose hex = j :=
+    ((snNodup%) C₀ (RR.horizontalCartier C₀ hregular hdim p hp) w.embedding).get_inj_iff.mp
+      (Classical.choose_spec hex)
+  dsimp only [RR.PointGreenDatum.coefficient, RR.primeNegativePointGreenDatum]
+  rw [RR.primeNegativePointGreenDatum_eq_1, dif_pos hp, RR.horizontalNegativePointGreenDatum_eq_1,
+    dif_pos hex]
+  dsimp only
+  rw [m5ce_datumCoefficient_cast C, hj]
+  rfl
+
+/-- Near `y = x_j`, `∏_k G(x_k, ·) = G(y, ·) · ∏_k (x_k = y ? 1 : G(x_k, ·))`. -/
+theorem m5ce_allGreen_split (j : RR.HorizontalSupportIndex C₀ hregular hdim w.embedding p hp)
+    (q : ComplexRationalPoint C₀ w.embedding) :
+    (∏ k, complexFibreMultiplicativeGreen C₀ w.embedding hSmooth P A hConnected
+        (RR.horizontalOrderedPoint C₀ hregular hdim w.embedding p hp k) q) =
+      complexFibreMultiplicativeGreen C₀ w.embedding hSmooth P A hConnected
+          (RR.horizontalOrderedPoint C₀ hregular hdim w.embedding p hp j) q *
+        ∏ k, (if RR.horizontalOrderedPoint C₀ hregular hdim w.embedding p hp k =
+            RR.horizontalOrderedPoint C₀ hregular hdim w.embedding p hp j then 1
+          else complexFibreMultiplicativeGreen C₀ w.embedding hSmooth P A hConnected
+            (RR.horizontalOrderedPoint C₀ hregular hdim w.embedding p hp k) q) := by
+  have hinj : ∀ k, RR.horizontalOrderedPoint C₀ hregular hdim w.embedding p hp k =
+      RR.horizontalOrderedPoint C₀ hregular hdim w.embedding p hp j ↔ k = j := fun k =>
+    ((snNodup%) C₀ (RR.horizontalCartier C₀ hregular hdim p hp) w.embedding).get_inj_iff
+  have h1 : ∀ k, complexFibreMultiplicativeGreen C₀ w.embedding hSmooth P A hConnected
+      (RR.horizontalOrderedPoint C₀ hregular hdim w.embedding p hp k) q =
+      (if k = j then complexFibreMultiplicativeGreen C₀ w.embedding hSmooth P A hConnected
+          (RR.horizontalOrderedPoint C₀ hregular hdim w.embedding p hp j) q else 1) *
+        (if RR.horizontalOrderedPoint C₀ hregular hdim w.embedding p hp k =
+            RR.horizontalOrderedPoint C₀ hregular hdim w.embedding p hp j then 1
+          else complexFibreMultiplicativeGreen C₀ w.embedding hSmooth P A hConnected
+            (RR.horizontalOrderedPoint C₀ hregular hdim w.embedding p hp k) q) := by
+    intro k
+    by_cases hk : k = j
+    · subst hk; simp
+    · rw [if_neg hk, if_neg (fun h => hk ((hinj k).mp h)), one_mul]
+  rw [Finset.prod_congr rfl fun k _ => h1 k, Finset.prod_mul_distrib, Finset.prod_ite_eq']
+  simp
+
+set_option maxHeartbeats 2000000 in
+/-- **(N) The negative factor at a support point**: for every section `s` of `I_p` near the
+centre of `y = x_j`, the Green norm of its point values is continuous at `y`. -/
+theorem m5ce_negativeNorm_continuousAt_support
+    (j : RR.HorizontalSupportIndex C₀ hregular hdim w.embedding p hp)
+    (U : C.X.Opens)
+    (hyU : RR.arakelovComplexPointCenter C₀ w.embedding
+      (RR.horizontalOrderedPoint C₀ hregular hdim w.embedding p hp j) ∈ U)
+    (s : Γ(RR.primeNegative C₀ p, U)) :
+    ContinuousAt (m5ceDatumNorm C₀ w.embedding (RR.primeNegative C₀ p)
+      (fun q => RR.primeNegativePointGreenDatum C₀ hregular hdim w.embedding hSmooth P A
+        hConnected p q) U s) (RR.horizontalOrderedPoint C₀ hregular hdim w.embedding p hp j) := by
+  letI : Algebra K ℂ := w.embedding.toAlgebra
+  have hx := m5ce_range_of_center C₀ w.embedding U _ hyU
+  have hV : Set.range ((RR.horizontalOrderedPoint C₀ hregular hdim w.embedding p hp j).val ≫
+      complexFibreι C₀ w.embedding) ⊆ (U : Set C.X) := by
+    rintro _ ⟨u, rfl⟩
+    exact hx ⟨u, rfl⟩
+  obtain ⟨Uc, hUc, e, W, hAway, hWG, hqW, hsel⟩ := actualRRCanonicalSelected_exists_chart
+    C hregular hdim hSmooth w P A hConnected p hp j
+  obtain ⟨W₁, h₁G, h₁V, -, hq₁, l, h1, h2⟩ := actualRRCartierFactor_frameRatio_atChart
+    C hregular hdim hSmooth w P A hConnected p hp Uc hUc e j W hAway hWG hqW U s hV hx ⊤
+    (fun _ _ => trivial)
+  have hneg := actualRRNegativeCoordinate_at_support C hregular hdim hSmooth w P A hConnected p hp j
+    (m5cePv (complexFibreι C₀ w.embedding) _ (RR.primeNegative C₀ p) U hx s)
+  rw [hsel] at hneg
+  have hy₁ : (RR.horizontalOrderedPoint C₀ hregular hdim w.embedding p hp j).val default ∈ W₁ :=
+    hq₁ ⟨default, rfl⟩
+  have hcy : RR.PointGreenDatum.coordinate C₀ w.embedding
+      (RR.primeNegativePointGreenDatum C₀ hregular hdim w.embedding hSmooth P A hConnected p
+        (RR.horizontalOrderedPoint C₀ hregular hdim w.embedding p hp j))
+      (m5cePv (complexFibreι C₀ w.embedding) _ (RR.primeNegative C₀ p) U hx s) =
+        RR.m5cePointEval W₁ l (RR.horizontalOrderedPoint C₀ hregular hdim w.embedding p hp j) := by
+    rw [RR.m5cePointEval_of_mem W₁ l _ hy₁ hq₁]
+    exact hneg.trans h2
+  sorry
+
+end Support
+
+end ArithCoh.Faltings.RiemannRochConstruction
