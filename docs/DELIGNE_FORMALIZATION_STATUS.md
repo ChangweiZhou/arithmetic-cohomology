@@ -104,8 +104,18 @@ No unconditional `arakelovAlgebraicSerreDualityRank_proof` exists.
 **Target 3 (relative `H¹(X, omegaAdj) ≅ H⁰(X, 𝒪)^∨` over `𝓞_K`, torsion-freeness)**: not
 started. It needs the same item 3 over `𝓞_K` charts.
 
-**Next step.** Item 2(i)–(iii) for `X_σ`, following the UniversalWeierstrass template, then item 3
-on a `P1Cover` built from a projection `X_σ → ℙ¹`.
+**Next step (after M3).** Build the two inputs of `arakelovAlgebraicSerreDualityRank_of_omegaChart`.
+The final theorem may assume `hSmooth` and GI.
+(a) `SchemeP1Chart` of `X_σ`. Take `U`, `V` to be the preimages of `D₊(ℓ₀)`, `D₊(ℓ₁)` under the
+embedding, and `x = ℓ₁/ℓ₀`. The section rings are quotients of polynomial rings: compare
+`Archimedean/Affine*` and `ComplexFibreChartTensor` for the affine base change of the charts.
+Finiteness over `ℂ[x]` follows from properness of `X_σ` plus quasi-finiteness. Torsion-freeness
+follows from reducedness, given that no component is contracted.
+(b) `ComplexFibreOmegaChart`. Use `OmegaData.ofPrincipal` (`Deligne/OmegaPrincipal.lean`) from
+`PrincipalTraceDual`, and identify `η₀` with the trace image of a local generator of `omegaAdj`.
+That needs the residue/Jacobian lemma (FRR's `traceDual_eq_jacobian_inv_of_completeIntersection`,
+to be ported under a new name) and the adjunction frames of `omegaAdj`.
+Then target 3.
 
 ## Deligne paper formalization — ACTIVE (full paper)
 
