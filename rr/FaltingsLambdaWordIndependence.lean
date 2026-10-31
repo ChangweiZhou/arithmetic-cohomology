@@ -127,8 +127,8 @@ def FaltingsLambdaHorizontalSwap : Prop :=
       (x : pointLambda C w.embedding (CL (Tail[d, a :: b :: t]))),
       (faltingsLambdaSignedPowerNorm C hregular hdim hSmooth w Pw Aw hCw b hb d (a :: t)
           (faltingsLambdaSignedPowerNorm C hregular hdim hSmooth w Pw Aw hCw a ha d t η)).val
-          (faltingsLambdaWordDet C w
-            ((PB).mapIso (faltingsLambdaWordSwapX C hregular hdim d a b t)) x) =
+          (faltingsLambdaWordDet C w ((faltingsLambdaWordSystem C hregular hdim w d).swap a b t)
+            x) =
         (faltingsLambdaSignedPowerNorm C hregular hdim hSmooth w Pw Aw hCw a ha d (b :: t)
           (faltingsLambdaSignedPowerNorm C hregular hdim hSmooth w Pw Aw hCw b hb d t η)).val x
 
@@ -167,7 +167,7 @@ theorem move_isometry {ν0 : PK (CL (SheafOfModules.unit C.X.ringCatSheaf))}
     have ha1 : (C.f a.1).asIdeal = ⊥ := not_not.mp ha
     have hb1 : (C.f b.1).asIdeal = ⊥ := not_not.mp hb
     change (S.word d (b :: a :: t)).val (faltingsLambdaWordDet C w
-      ((PB).mapIso (faltingsLambdaWordSwapX C hregular hdim d a b t)) y) =
+      ((faltingsLambdaWordSystem C hregular hdim w d).swap a b t) y) =
         (S.word d (a :: b :: t)).val y
     rw [S.insertH d b (a :: t) hb1, S.insertH d a t ha1, S.insertH d a (b :: t) ha1,
       S.insertH d b t hb1]

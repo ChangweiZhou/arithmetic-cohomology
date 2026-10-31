@@ -92,7 +92,7 @@ theorem complexFibreRR_order_transfer {i j : I} {Fi Fj A : ℂ → ℂ} {z : ℂ
   refine ⟨?_, ?_⟩
   · rw [meromorphicOrderAt_congr (heq.filter_mono nhdsWithin_le_nhds),
       meromorphicOrderAt_mul_of_ne_zero hA hA0, meromorphicOrderAt_comp_of_deriv_ne_zero hT hT']
-  · rw [meromorphicAt_congr' heq, ← meromorphicAt_comp_iff_of_deriv_ne_zero hT hT']
+  · rw [meromorphicAt_congr (heq.filter_mono nhdsWithin_le_nhds), ← meromorphicAt_comp_iff_of_deriv_ne_zero hT hT']
     constructor
     · intro h
       have := (hA.inv hA0).meromorphicAt.mul h
@@ -149,6 +149,7 @@ theorem complexFibreRR_eventually_ne_not_mem {S : Finset (ComplexRationalPoint C
   filter_upwards [nhdsWithin_le_nhds h, self_mem_nhdsWithin] with w hw hwne
   refine ⟨hw.1, fun hS => hw.2 (Finset.mem_erase.mpr ⟨fun heq => hwne ?_, hS⟩)⟩
   rw [← (φ j).right_inv hw.1, heq, (φ j).right_inv hz]
+  exact Set.mem_singleton z
 
 /-! ### Effective divisors with point charts -/
 
@@ -230,7 +231,7 @@ def complexFibreRRPrincipalMap :
         (fun w hw hwz => (by fun_prop : AnalyticAt ℂ (fun w : ℂ =>
           (w - dat.centre x.1.val) ^ (x.2 : ℕ)) w).mul
           (dat.L_analytic_ball h x.1.property (dat.ball_half_sub _ hw) hwz))
-    change _ = (∫ w, _) + ∫ w, _
+    simp only [Pi.add_apply]
     rw [← integral_add (hint f) (hint g)]
     congr 1
     funext w
@@ -238,7 +239,7 @@ def complexFibreRRPrincipalMap :
     ring
   map_smul' a f := by
     funext x
-    change _ = a * ∫ w, _
+    simp only [Pi.smul_apply, smul_eq_mul, RingHom.id_apply]
     rw [← integral_const_mul]
     congr 1
     funext w
@@ -258,7 +259,7 @@ def complexFibreRRTailMap : (ComplexFibreRRIndex D → ℂ) →ₗ[ℂ] (Complex
         (fun w _ hwz => (by fun_prop : AnalyticAt ℂ (fun w : ℂ =>
           (w - dat.centre x.1.val) ^ (x.2 : ℕ)) w).mul
           (complexFibreRRTailAt_analyticAt dat c x.1 hwz))
-    change _ = (∫ w, _) + ∫ w, _
+    simp only [Pi.add_apply]
     rw [← integral_add (hint c) (hint c')]
     congr 1
     funext w
@@ -268,14 +269,13 @@ def complexFibreRRTailMap : (ComplexFibreRRIndex D → ℂ) →ₗ[ℂ] (Complex
     ring
   map_smul' a c := by
     funext x
-    change _ = a * ∫ w, _
+    simp only [Pi.smul_apply, smul_eq_mul, RingHom.id_apply]
     rw [← integral_const_mul]
     congr 1
     funext w
     simp only [complexFibreRRTailAt]
     rw [show (fun k => (a • c) ⟨x.1, k⟩) = a • fun k => c ⟨x.1, k⟩ from rfl,
       complexFibreRRTail_smul]
-    simp only [RingHom.id_apply]
     ring
 
 theorem complexFibreRRObstruction_integrable (c : ComplexFibreRRIndex D → ℂ) (a : D.support)

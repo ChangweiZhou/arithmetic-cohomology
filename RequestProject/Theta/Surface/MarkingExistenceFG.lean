@@ -275,7 +275,7 @@ theorem segIntegral_short (B₀ : ChartBall S) {a b : ℝ} (ha : a ∈ Icc (0 : 
     have hT : HasDerivAt T (deriv T (γ s)) (γ s) :=
       ((analyticOnNhd_of_mem_complexGroupoid (S.holo i B₀.i)) _ hTs).differentiableAt.hasDerivAt
     have h := ((B₀.segPsi_hasDerivAt f hball).comp (γ s) hT).comp s
-      ((hγ.differentiable le_rfl s).hasDerivAt)
+      ((hγ.differentiable one_ne_zero s).hasDerivAt)
     have hco : f.1 i (γ s) = (canonicalCocycle S).coeff i B₀.i (γ s) * f.1 B₀.i (T (γ s)) :=
       f.2.2.2 i B₀.i (γ s) hTs
     rw [canonicalCocycle_coeff_of_mem S hTs] at hco
@@ -383,7 +383,8 @@ theorem chainIntegral_mem_transitionGroup [CompactSpace M] {t : Finset (ChartBal
             ((S.chart (C.index k)).symm (C.curve k 1)) -
           (Bs ((S.chart (C.index k)).symm (C.curve k 0))).ptPsi
             ((S.chart (C.index k)).symm (C.curve k 0)) + g) f := fun k =>
-    segClaim_unit (C.index k) (C.curve k) (C.smooth k) (C.mem k) t ⟨Bs, hBs, hxBs⟩ _
+    segClaim_unit (C.index k) (C.curve k) (C.smooth k) (C.mem k) t
+      (fun x => ⟨Bs x, hBs x, hxBs x⟩) _
       (hBs _) _ (hBs _) (hxBs _) (hxBs _)
   choose g hg hgeq using hseg
   set A : M → (holForms S →ₗ[ℂ] ℂ) := fun x => (Bs x).ptPsi x
@@ -398,7 +399,7 @@ theorem chainIntegral_mem_transitionGroup [CompactSpace M] {t : Finset (ChartBal
       have := hgeq k f
       simp only [segIntegral, LinearMap.add_apply, LinearMap.sub_apply] at this
       exact this
-    simp only [h1, Finset.sum_add_distrib, Finset.sum_sub_distrib, LinearMap.coe_fn_sum,
+    simp only [h1, Finset.sum_add_distrib, Finset.sum_sub_distrib, LinearMap.coe_sum,
       Finset.sum_apply]
     rw [Fin.sum_univ_castSucc, Fin.sum_univ_succ (f := fun k =>
       A ((S.chart (C.index k)).symm (C.curve k 0)) f)]
