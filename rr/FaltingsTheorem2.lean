@@ -65,10 +65,15 @@ theorem faltingsT2_final_estimate (ε c Cε m : ℝ) (hε : 0 < ε) (hc : 0 < c)
   have hrhs : c * Real.pi ^ r / (Real.exp (ε / 2 * (r : ℝ) ^ 2 + Cε * r) * m ^ r) =
       Real.exp (Real.log c + r * Real.log Real.pi - (ε / 2 * (r : ℝ) ^ 2 + Cε * r) -
         r * Real.log m) := by
-    rw [Real.exp_sub, Real.exp_sub, Real.exp_add, Real.exp_log hc, ← Real.rpow_natCast,
-      ← Real.rpow_natCast, Real.rpow_def_of_pos Real.pi_pos, Real.rpow_def_of_pos hm]
-    field_simp
-    ring_nf
+    have e1 : Real.exp (r * Real.log Real.pi) = Real.pi ^ r := by
+      rw [Real.exp_nat_mul, Real.exp_log Real.pi_pos]
+    have e2 : Real.exp (r * Real.log m) = m ^ r := by
+      rw [Real.exp_nat_mul, Real.exp_log hm]
+    have e3 : Real.exp (Real.log c + r * Real.log Real.pi - (ε / 2 * (r : ℝ) ^ 2 + Cε * r) -
+        r * Real.log m) = Real.exp (Real.log c) * Real.exp (r * Real.log Real.pi) /
+          Real.exp (ε / 2 * (r : ℝ) ^ 2 + Cε * r) / Real.exp (r * Real.log m) := by
+      rw [Real.exp_sub, Real.exp_sub, Real.exp_add]
+    rw [e3, Real.exp_log hc, e1, e2, div_div]
   rw [hrhs, Real.exp_le_exp]
   have hlogpi : 0 ≤ Real.log Real.pi := Real.log_nonneg (by linarith [Real.pi_gt_three])
   have h1 : 0 ≤ (r : ℝ) * Real.log Real.pi := mul_nonneg hr0 hlogpi
@@ -109,11 +114,11 @@ local instance faltingsT2AreaFinite : IsFiniteMeasure μA :=
   complexFibreGlobalAreaMeasure_isFiniteMeasure C σ hSmooth _ P A
 
 theorem faltingsT2_green_pos (x y : ComplexRationalPoint C σ) (hxy : x ≠ y) : 0 < Gr x y :=
-  complexFibreMultiplicativeGreen_pos C σ hSmooth P A hConnected y x hxy.symm
+  complexFibreMultiplicativeGreen_pos C σ hSmooth P A hConnected x y hxy.symm
 
 /-- `μ_A(X_σ) > 0`: forced by any orthonormal family of positive length. -/
 theorem faltingsT2_area_pos {r : ℕ} (hr : 0 < r) (S : FaltingsT2VolumeData μA Gr r) :
-    0 < μA.real univ := by
+    0 < (μA).real univ := by
   rcases (measureReal_nonneg (μ := μA) (s := univ)).lt_or_eq with h | h
   · exact h
   · exfalso
@@ -122,7 +127,9 @@ theorem faltingsT2_area_pos {r : ℕ} (hr : 0 < r) (S : FaltingsT2VolumeData μA
       have := (measureReal_eq_zero_iff (μ := μA) (s := univ)).mp h.symm
       exact this
     have h1 := S.orthonormal ⟨0, hr⟩ ⟨0, hr⟩
-    rw [hz, integral_zero_measure, if_pos rfl] at h1
+    obtain ⟨f, hf⟩ : ∃ f, f = S.φ ⟨0, hr⟩ := ⟨_, rfl⟩
+    rw [← hf, if_pos rfl] at h1
+    rw [hz, integral_zero_measure] at h1
     exact zero_ne_one h1
 
 /-- **Faltings' Theorem 2** (p. 398). For every `ε > 0` and every lower bound `c > 0` of the
@@ -135,8 +142,8 @@ theorem faltingsTheorem2 (ε : ℝ) (hε : 0 < ε) (c : ℝ) (hc : 0 < c) :
         Real.exp (-(ε * (d : ℝ) ^ 2)) ≤ faltingsT2Volume μA Gr S := by
   obtain ⟨Cε, hCε⟩ := faltingsT2_greenProduct_le C σ hSmooth P A hConnected (ε / 2) (by linarith)
   -- the area is positive (it is the same for every `S`)
-  by_cases hm : 0 < μA.real univ
-  · obtain ⟨d₀, hd₀⟩ := faltingsT2_final_estimate ε c Cε (μA.real univ) hε hc hm
+  by_cases hm : 0 < (μA).real univ
+  · obtain ⟨d₀, hd₀⟩ := faltingsT2_final_estimate ε c Cε ((μA).real univ) hε hc hm
     refine ⟨d₀, fun d hd r hr hrd S hv => ?_⟩
     refine (hd₀ d hd r hrd).trans ?_
     have hlow := faltingsT2_volume_lower (faltingsT2_green_pos C σ hSmooth P A hConnected) hr S hc hv

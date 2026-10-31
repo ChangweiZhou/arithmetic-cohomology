@@ -375,4 +375,50 @@ theorem faltingsNoether_theorem6_printed {g : ℕ}
   rw [hdef, hsum] at h6
   exact h6
 
+set_option maxHeartbeats 1000000 in
+/-- **Theorem 6 as printed, with the D04 spec.** The same as `faltingsNoether_theorem6_printed`,
+with `δ(X_w)` read as the `delta` of any p.402 spec `S w` (D04, `FaltingsDeltaSpec`, owned by the
+δ-instance worker): `‖θ‖(P₁+…+P_g−Q) = exp(−δ/8)·‖det ω_j(P_k)‖·Π_j G(P_j,Q)/Π_{j<k} G(P_j,P_k)`
+at every general configuration. -/
+theorem faltingsNoether_theorem6_printed_spec {g : ℕ}
+    (detNorm : ∀ (K : Type) [Field K] [NumberField K] (X : FaltingsModuliSurface K)
+      (w : InfinitePlace K), (Fin g → ComplexRationalPoint X.C₀ w.embedding) → ℝ)
+    (lamΩ lamΩ2 : ∀ (K : Type) [Field K] [NumberField K] (_X : FaltingsModuliSurface K),
+      ArithCoh.Parshin.MetrizedFractionalLine K)
+    (hmod : FaltingsModuliInput g (faltingsCanonicalNormalization g detNorm lamΩ lamΩ2)) :
+    ∃ c : ℝ, ∀ (K : Type) [Field K] [NumberField K] (X : FaltingsModuliSurface K)
+      (S : ∀ w : InfinitePlace K, FaltingsDeltaSpec X.C₀ w.embedding X.smooth
+        (faltingsCanonicalP X w) (faltingsCanonicalA X w) (X.connected w) g
+        (faltingsCanonicalThetaNorm X g w) (detNorm K X w)),
+      FaltingsModuliMinimal (faltingsCanonicalNormalization g detNorm lamΩ lamΩ2) X →
+      ArakelovOmegaMetric.genus X.C = g →
+      (∀ w : InfinitePlace K, ArakelovGagaH1Unit X.C w.embedding X.smooth) →
+      ArakelovOmegaRelGreenAdmissible X.C X.regular X.dim X.smooth (faltingsCanonicalP X)
+        (faltingsCanonicalA X) X.connected (faltingsCanonicalOmegaRel X)
+        (frrCanonicalEOmega X.C X.regular X.dim) →
+      ArakelovOmegaRelGreenContinuous X.C X.regular X.dim X.smooth (faltingsCanonicalP X)
+        (faltingsCanonicalA X) X.connected (faltingsCanonicalOmegaRel X)
+        (frrCanonicalEOmega X.C X.regular X.dim) →
+      ∀ (lam1 lam2 : ArithCoh.Parshin.MetrizedFractionalLine K) (mumfordScalar : K)
+        (_M : FaltingsMumfordInput X.C₀ lam1 lam2 mumfordScalar),
+        lam1.degree = faltingsModuliChi (faltingsCanonicalNormalization g detNorm lamΩ lamΩ2) X
+          (faltingsCanonicalOmegaHat X) →
+        lam2.degree = faltingsModuliChi (faltingsCanonicalNormalization g detNorm lamΩ lamΩ2) X
+          (faltingsCanonicalOmegaHat X + faltingsCanonicalOmegaHat X) →
+        faltingsModuliChi (faltingsCanonicalNormalization g detNorm lamΩ lamΩ2) X
+            (faltingsCanonicalOmegaHat X) =
+          (1 / 12 : ℝ) *
+            ((faltingsModuliPairing (faltingsCanonicalNormalization g detNorm lamΩ lamΩ2) X).pair
+                (faltingsCanonicalOmegaHat X) (faltingsCanonicalOmegaHat X) +
+              ((∑ᶠ v : HeightOneSpectrum (𝓞 K), faltingsNoetherFiniteDelta X.C₀ v) +
+                ∑ w : InfinitePlace K, (w.mult : ℝ) * ((S w).delta + c))) := by
+  obtain ⟨c, hc⟩ := faltingsNoether_theorem6_printed detNorm lamΩ lamΩ2 hmod
+  refine ⟨c, ?_⟩
+  intro K _ _ X S hmin hgen hGaga hG hGc lam1 lam2 mumfordScalar M hlam1 hlam2
+  rw [hc K X hmin hgen hGaga hG hGc lam1 lam2 mumfordScalar M hlam1 hlam2]
+  congr 3
+  refine Finset.sum_congr rfl fun w _ => ?_
+  rw [(S w).unique]
+  rfl
+
 end ArithCoh.Faltings.Noether

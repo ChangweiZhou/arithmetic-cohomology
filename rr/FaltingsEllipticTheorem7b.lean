@@ -2,6 +2,7 @@ import FaltingsNoetherTheorem6
 import FaltingsEllipticDelta
 import FaltingsEllipticDiscriminantIdentity
 import FaltingsEllipticL2Discriminant
+import FaltingsTheorem7a
 
 /-! # E09. Faltings' Theorem 7(b) at genus one, inputs as hypotheses (M20d)
 
@@ -32,7 +33,7 @@ Our side, proved here: the algebraic identity `g₂³ − 27g₃² = (2π)¹² �
   Lemma (c) (`faltingsElliptic_faltingsDelta_eq_of_data`): no uniformization parameter `τ_w`
   occurs in this conclusion;
 * `faltingsElliptic_theorem7b_of_theorem6`: the Noether route, Theorem 6 (`faltingsNoether_theorem6`)
-  plus Theorem 7(a) `(ω̂, ω̂) = 0` (E08, Deligne session) gives `χ(ω̂) = (1/12)(Σᶠ δ_v + Σ_w δ_w^{Mum})`;
+  at `ω̂ = K_X` plus Theorem 7(a) (`faltingsTheorem7a`, E08, with its named inputs) gives `χ(ω̂) = (1/12)(Σᶠ δ_v + Σ_w δ_w^{Mum})`;
 * `faltingsElliptic_mumfordDelta_sum_eq`: both routes together force
   `Σ_w δ_w^{Mum} = Σ_w ε_w (-log((2π)¹² ‖Δ‖(τ_w)))`.
 
@@ -53,7 +54,7 @@ open ArithCoh.Archimedean.ComplexPointInsertion ArithCoh.Faltings.Calculus
 open ArithCoh.Jorgenson.OmegaAdjKaehler ArithCoh.Jorgenson.DeligneDualLine
 open ArithCoh.Jorgenson.Degeneration.FaltingsOriginalPointOmegaAdjKaehler
 open ArithCoh.Projective ArithCoh.Mumford.ExternalTensorSections
-open ArithCoh.Faltings.RiemannRochConstruction
+open ArithCoh.Faltings.RiemannRochConstruction ArithCoh.Faltings.CanonicalCartier
 open ArithCoh.Parshin ArithCoh.Faltings.Noether
 open scoped Classical BigOperators TensorProduct Real
 
@@ -308,10 +309,10 @@ theorem faltingsElliptic_theorem7b_faltingsDelta
     faltingsElliptic_faltingsDelta_eq_of_data (P := P w)
       (hConnected := complexRationalPoint_preconnected C₀ w.embedding hSmooth hGI) (D w)]
 
-/-- **The Noether route at `g = 1`**: Theorem 6 (`faltingsNoether_theorem6`, all its hypotheses)
-together with Theorem 7(a), `(ω̂, ω̂) = 0` (`h7a`, E08: Deligne session, `frrE08_self_pair_zero`),
-gives `χ(ω̂) = (1/12)(Σᶠ_v δ_v + Σ_w δ_w^{Mum})`. -/
-theorem faltingsElliptic_theorem7b_of_theorem6
+/-- Theorem 6 (`faltingsNoether_theorem6`, all its hypotheses) with a vanishing self-pairing
+`h7a : (ω̂, ω̂) = 0` gives `χ(ω̂) = (1/12)(Σᶠ_v δ_v + Σ_w δ_w^{Mum})`. Used by
+`faltingsElliptic_theorem7b_of_theorem6`, where `h7a` is Theorem 7(a). -/
+theorem faltingsElliptic_theorem7b_of_theorem6_of_pair
     (hregular : ∀ y : C.X,
       ((IsLocalRing.maximalIdeal (C.X.presheaf.stalk y)).spanFinrank : WithBot ℕ∞) =
         ringKrullDim (C.X.presheaf.stalk y))
@@ -358,57 +359,72 @@ theorem faltingsElliptic_theorem7b_of_theorem6
   rw [faltingsNoether_theorem6 C hregular hdim hSmooth P A ν0 hν0Hom hν0Pos hGI omegaHat
     eOmegaHat hκ lam1 lam2 mumfordScalar M hlam1 hlam2, h7a, zero_add]
 
+/-- **The Noether route at `g = 1`**: Theorem 6 (`faltingsNoether_theorem6`) at `ω̂ = K_X` together
+with Theorem 7(a) (`faltingsTheorem7a`, E08) gives
+`χ(K_X) = (1/12)(Σᶠ_v δ_v + Σ_w δ_w^{Mum})` on a genus-one moduli surface `X`.
+Hypotheses: Theorem 6's `eK`, `hκ` (M5ce), `M` (d4), `hlam1`, `hlam2` (X02, T1-N); Theorem 7(a)'s
+`hmin` (`FaltingsModuliMinimal`), `hgen` (genus one), `hA02` (`FaltingsTheorem7aCanonicalPrincipal`)
+and `hconst` (`FaltingsTheorem7aConstantPrincipal`). -/
+theorem faltingsElliptic_theorem7b_of_theorem6
+    (N : FaltingsModuliNormalization 1)
+    (X : FaltingsModuliSurface K)
+    (eK : RR.divisorSheaf X.C₀ X.regular X.dim (frrCanonicalOmegaRel X.C X.regular X.dim) ≅
+      omegaAdj X.C)
+    (hκ : ∀ D : RR.Divisor X.C₀,
+      actualRRLineBundleCanonicalPairing X.C X.regular X.dim X.smooth (N.P K X) (N.A K X)
+          X.connected (frrCanonicalOmegaRel X.C X.regular X.dim) eK D =
+        (faltingsModuliPairing N X).pair D (frrCanonicalOmegaRel X.C X.regular X.dim))
+    (lam1 lam2 : ArithCoh.Parshin.MetrizedFractionalLine K) (mumfordScalar : K)
+    (M : FaltingsMumfordInput X.C₀ lam1 lam2 mumfordScalar)
+    (hlam1 : lam1.degree = faltingsModuliChi N X (frrCanonicalOmegaRel X.C X.regular X.dim))
+    (hlam2 : lam2.degree = faltingsModuliChi N X
+      (frrCanonicalOmegaRel X.C X.regular X.dim + frrCanonicalOmegaRel X.C X.regular X.dim))
+    (hmin : FaltingsModuliMinimal N X) (hgen : FaltingsModuliHasGenus N X 1)
+    (hA02 : FaltingsTheorem7aCanonicalPrincipal N X)
+    (hconst : FaltingsTheorem7aConstantPrincipal N X) :
+    faltingsModuliChi N X (frrCanonicalOmegaRel X.C X.regular X.dim) =
+      (1 / 12 : ℝ) *
+        ((∑ᶠ v : HeightOneSpectrum (𝓞 K), faltingsNoetherFiniteDelta X.C₀ v) +
+          ∑ w : InfinitePlace K, faltingsNoetherInfiniteDelta M w) :=
+  faltingsElliptic_theorem7b_of_theorem6_of_pair X.C X.regular X.dim X.smooth (N.P K X)
+    (N.A K X) (N.ν0 K X) (N.ν0_hom K X) (N.ν0_pos K X) X.geomIrred
+    (frrCanonicalOmegaRel X.C X.regular X.dim) eK hκ lam1 lam2 mumfordScalar M hlam1 hlam2
+    (faltingsTheorem7a N X hmin hgen hA02 hconst)
+
 /-- **Both routes agree** (summed N14 at `g = 1`): under the hypotheses of the two routes, the
 Mumford norm defects sum to the printed archimedean terms,
 `Σ_w δ_w^{Mum} = Σ_w ε_w (-log((2π)¹² ‖Δ‖(τ_w)))`. -/
 theorem faltingsElliptic_mumfordDelta_sum_eq
-    (hregular : ∀ y : C.X,
-      ((IsLocalRing.maximalIdeal (C.X.presheaf.stalk y)).spanFinrank : WithBot ℕ∞) =
-        ringKrullDim (C.X.presheaf.stalk y))
-    (hdim : ∀ y : C.X, ringKrullDim (C.X.presheaf.stalk y) ≤ 2)
-    (hSmooth : SmoothOfRelativeDimension 1 (genericFibreMap C.toProjectiveFlatRelativeCurve))
-    (P : ∀ w : InfinitePlace K, ComplexFibreFiniteFramePartition C₀ w.embedding hSmooth
-      (SheafOfModules.unit C.X.ringCatSheaf))
-    (A : ∀ w : InfinitePlace K, ComplexFibreSmoothAreaDensity C₀ w.embedding hSmooth
-      (SheafOfModules.unit C.X.ringCatSheaf))
-    (ν0 : ∀ w : InfinitePlace K,
-      pointLambda C₀ w.embedding (complexLine C₀ w.embedding
-        (SheafOfModules.unit C.X.ringCatSheaf)) → ℝ)
-    (hν0Hom : ∀ w (c : ℂ) x, ν0 w (c • x) = ‖c‖ * ν0 w x)
-    (hν0Pos : ∀ w x, x ≠ 0 → 0 < ν0 w x)
-    (hGI : GeometricallyIrreducible (genericFibreMap C.toProjectiveFlatRelativeCurve))
-    (omegaHat : RR.Divisor C₀)
-    (eOmegaHat : RR.divisorSheaf C₀ hregular hdim omegaHat ≅ omegaAdj C)
-    (hκ : ∀ D : RR.Divisor C₀,
-      actualRRLineBundleCanonicalPairing C hregular hdim hSmooth P A
-          (fun w => complexRationalPoint_preconnected C₀ w.embedding hSmooth hGI)
-          omegaHat eOmegaHat D =
-        (actualRRIntersection C₀ hregular hdim hSmooth P A
-          (fun w => complexRationalPoint_preconnected C₀ w.embedding hSmooth hGI)).pair
-          D omegaHat)
+    (N : FaltingsModuliNormalization 1)
+    (X : FaltingsModuliSurface K)
+    (eK : RR.divisorSheaf X.C₀ X.regular X.dim (frrCanonicalOmegaRel X.C X.regular X.dim) ≅
+      omegaAdj X.C)
+    (hκ : ∀ D : RR.Divisor X.C₀,
+      actualRRLineBundleCanonicalPairing X.C X.regular X.dim X.smooth (N.P K X) (N.A K X)
+          X.connected (frrCanonicalOmegaRel X.C X.regular X.dim) eK D =
+        (faltingsModuliPairing N X).pair D (frrCanonicalOmegaRel X.C X.regular X.dim))
     (lam1 lam2 : ArithCoh.Parshin.MetrizedFractionalLine K) (mumfordScalar : K)
-    (M : FaltingsMumfordInput C₀ lam1 lam2 mumfordScalar)
-    (hlam1 : lam1.degree =
-      actualRRGreenHaarChi C₀ hregular hdim hSmooth P A
-        (fun w => complexRationalPoint_preconnected C₀ w.embedding hSmooth hGI)
-        ν0 hν0Hom hν0Pos omegaHat)
-    (hlam2 : lam2.degree =
-      actualRRGreenHaarChi C₀ hregular hdim hSmooth P A
-        (fun w => complexRationalPoint_preconnected C₀ w.embedding hSmooth hGI)
-        ν0 hν0Hom hν0Pos (omegaHat + omegaHat))
-    (h7a : (actualRRIntersection C₀ hregular hdim hSmooth P A
-        (fun w => complexRationalPoint_preconnected C₀ w.embedding hSmooth hGI)).pair
-        omegaHat omegaHat = 0)
-    (M1 : FaltingsEllipticMumfordInput C₀ lam1)
-    (U : ∀ w : InfinitePlace K, FaltingsEllipticFibreUniformization C₀ w.embedding hSmooth (A w))
-    (Ar : ∀ w : InfinitePlace K, FaltingsEllipticArchimedeanInput lam1 M1.s w (P w) (U w)) :
+    (M : FaltingsMumfordInput X.C₀ lam1 lam2 mumfordScalar)
+    (hlam1 : lam1.degree = faltingsModuliChi N X (frrCanonicalOmegaRel X.C X.regular X.dim))
+    (hlam2 : lam2.degree = faltingsModuliChi N X
+      (frrCanonicalOmegaRel X.C X.regular X.dim + frrCanonicalOmegaRel X.C X.regular X.dim))
+    (hmin : FaltingsModuliMinimal N X) (hgen : FaltingsModuliHasGenus N X 1)
+    (hA02 : FaltingsTheorem7aCanonicalPrincipal N X)
+    (hconst : FaltingsTheorem7aConstantPrincipal N X)
+    (M1 : FaltingsEllipticMumfordInput X.C₀ lam1)
+    (U : ∀ w : InfinitePlace K, FaltingsEllipticFibreUniformization X.C₀ w.embedding X.smooth
+      (N.A K X w))
+    (Ar : ∀ w : InfinitePlace K,
+      FaltingsEllipticArchimedeanInput lam1 M1.s w (N.P K X w) (U w)) :
     ∑ w : InfinitePlace K, faltingsNoetherInfiniteDelta M w =
       ∑ w : InfinitePlace K,
         (w.mult : ℝ) * -Real.log ((2 * π) ^ 12 * faltingsEllipticDeltaNorm (U w).τ) := by
-  have h1 := faltingsElliptic_theorem7b_of_theorem6 C hregular hdim hSmooth P A ν0 hν0Hom hν0Pos
-    hGI omegaHat eOmegaHat hκ lam1 lam2 mumfordScalar M hlam1 hlam2 h7a
-  have h2 := faltingsElliptic_theorem7b C hregular hdim hSmooth P A ν0 hν0Hom hν0Pos hGI omegaHat
-    lam1 M1 U Ar hlam1
+  have h1 := faltingsElliptic_theorem7b_of_theorem6 N X eK hκ lam1 lam2 mumfordScalar M hlam1
+    hlam2 hmin hgen hA02 hconst
+  have h2 := faltingsElliptic_theorem7b X.C X.regular X.dim X.smooth (N.P K X) (N.A K X)
+    (N.ν0 K X) (N.ν0_hom K X) (N.ν0_pos K X) X.geomIrred
+    (frrCanonicalOmegaRel X.C X.regular X.dim) lam1 M1 U Ar hlam1
+  change faltingsModuliChi N X (frrCanonicalOmegaRel X.C X.regular X.dim) = _ at h2
   rw [h1] at h2
   linarith
 

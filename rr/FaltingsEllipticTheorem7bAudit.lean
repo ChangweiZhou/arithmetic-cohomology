@@ -17,5 +17,6 @@ open ArithCoh.Faltings.Elliptic
 #print axioms faltingsElliptic_twelve_degree
 #print axioms faltingsElliptic_theorem7b
 #print axioms faltingsElliptic_theorem7b_faltingsDelta
+#print axioms faltingsElliptic_theorem7b_of_theorem6_of_pair
 #print axioms faltingsElliptic_theorem7b_of_theorem6
 #print axioms faltingsElliptic_mumfordDelta_sum_eq
