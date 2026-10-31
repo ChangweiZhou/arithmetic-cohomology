@@ -1,0 +1,29 @@
+import RequestProject.Jorgenson.Degeneration.FayBaseTateInputs
+
+#print axioms ArithCoh.Jorgenson.Degeneration.FayBaseTate.zeta_add_lattice
+#print axioms ArithCoh.Jorgenson.Degeneration.FayBaseTate.deriv_zeta
+#print axioms ArithCoh.Jorgenson.Degeneration.FayBaseTate.zeta_eq_inv_add
+#print axioms ArithCoh.Jorgenson.Degeneration.FayBaseTate.rect_boundary_inv_sub
+#print axioms ArithCoh.Jorgenson.Degeneration.FayBaseTate.torusBaseAtlas
+#print axioms ArithCoh.Jorgenson.Degeneration.FayBaseTate.torusBase
+#print axioms ArithCoh.Jorgenson.Degeneration.FayBaseTate.flatDifferential
+#print axioms ArithCoh.Jorgenson.Degeneration.FayBaseTate.aChain_closed
+#print axioms ArithCoh.Jorgenson.Degeneration.FayBaseTate.bChain_closed
+#print axioms ArithCoh.Jorgenson.Degeneration.FayBaseTate.crossingArc
+#print axioms ArithCoh.Jorgenson.Degeneration.FayBaseTate.scalarData
+#print axioms ArithCoh.Jorgenson.Degeneration.FayBaseTate.firstKindData
+#print axioms ArithCoh.Jorgenson.Degeneration.FayBaseTate.thirdKindData
+#print axioms ArithCoh.Jorgenson.Degeneration.FayBaseTate.torusSeeds
+#print axioms ArithCoh.Jorgenson.Degeneration.FayBaseTate.bilinear_identity
+#print axioms ArithCoh.Jorgenson.Degeneration.FayBaseTate.torusBPeriods
+#print axioms ArithCoh.Jorgenson.Degeneration.FayBaseTate.oldPeriodMatrix_eq
+#print axioms ArithCoh.Jorgenson.Degeneration.FayBaseTate.torusBaseAtlas_mem
+#print axioms ArithCoh.Jorgenson.Degeneration.FayBaseTate.torusIsManifold
+#print axioms ArithCoh.Jorgenson.Degeneration.FayBaseTate.torus_hpos
+#print axioms ArithCoh.Jorgenson.Degeneration.FayBaseTate.torus_htheta
+#print axioms ArithCoh.Jorgenson.Degeneration.FayBaseTate.torus_htheta_char_beta_zero
+#print axioms ArithCoh.Jorgenson.Degeneration.FayBaseTate.torus_htheta_char_half
+#print axioms ArithCoh.Jorgenson.Degeneration.FayBaseTate.tateBase_thm24_inputs
+#print axioms ArithCoh.Jorgenson.Degeneration.FayBaseTate.tateBase_actual_theta_norm_limit
+#print axioms ArithCoh.Jorgenson.Degeneration.FayBaseTate.tateBase_actual_thetaChar_norm_limit
+#print axioms ArithCoh.Jorgenson.Degeneration.FayBaseTate.tateA_eq_zero

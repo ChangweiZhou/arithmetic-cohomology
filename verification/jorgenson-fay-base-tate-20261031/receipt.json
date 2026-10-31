@@ -1,0 +1,30 @@
+{
+ "slug": "fay-base-tate",
+ "date": "20261031",
+ "base": "4edb756d3a13d8915ef1d85089b56d2a77d650d9",
+ "scope": "Fixed-base Fay data on a genus-1 flat-torus base (lattice Z + ibZ, two marked charts): Weierstrass zeta (series, derivative, quasi-periodicity), rectangle winding integral, finite holomorphic atlas and BaseCharts, A/B chains and crossing arc, fixed scalar kernel data, NormalizedSeedCollection and FixedBPeriodData with all fields including the bilinear coupling, old period matrix (ib), hpos and htheta for all even characteristics; Codex's Theorem 2.4 holds unconditionally on the plumbing fibres over this base.",
+ "hypotheses": "Transport to the Tate fibre atlas; non-real tau (parallelogram lattices); the rest of a GeometricOneNodePair (metric, spin, matched disks, parameter matching).",
+ "audit_command": "lake env lean Verification/JorgensonFayBaseTateAudit.lean",
+ "sources": {
+  "RequestProject/Jorgenson/Degeneration/FayBaseTateAtlas.lean": "5a9397b1b021514b4327c58fba315d3639b4e3322a73baba42443fbb72abb364",
+  "RequestProject/Jorgenson/Degeneration/FayBaseTateChains.lean": "43b2c52ccc49e5eb6bbde5d2eefb8e6b80461261fb8a5265e7906c52760005b0",
+  "RequestProject/Jorgenson/Degeneration/FayBaseTateData.lean": "65053be0bf1d1ae4722460a81f33a86895afed915a9f9124eba9fcf9dc79e4dd",
+  "RequestProject/Jorgenson/Degeneration/FayBaseTateInputs.lean": "62e7dadccdaa23b1216826827337ff1220910b992924f8ccad5794d7f80fc820",
+  "RequestProject/Jorgenson/Degeneration/FayBaseTateKernels.lean": "e57f2a56fc275356a7933d113a6ece50f0230301dcfdb582636b3e5a78b089a7",
+  "RequestProject/Jorgenson/Degeneration/FayBaseTateRect.lean": "f1104b2b4c638a70af94563ac0638b9ce855d80c8069eb9afbff63abeada9c45",
+  "RequestProject/Jorgenson/Degeneration/FayBaseTateZeta.lean": "53699bd7bbbbd4b5dee7e0e61362784abe97fdb930edc6f17092648590134630",
+  "Verification/JorgensonFayBaseTateAudit.lean": "8db1acceae2ff6d27995c8eeb00b8f83b7c64b01c634a64a11e93edb7383abd1"
+ },
+ "axiom_gate": {
+  "gate": "listed_axiom_receipts",
+  "expected_count": 27,
+  "observed_count": 27,
+  "missing": {},
+  "unexpected": {},
+  "violations": [],
+  "lean_errors": false,
+  "passed": true,
+  "scope": "Only declarations explicitly listed in the audit source."
+ },
+ "passed": true
+}
