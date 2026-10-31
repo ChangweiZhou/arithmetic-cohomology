@@ -362,6 +362,7 @@ theorem finrank_Ω_step {X AL AΩ : Type*} [AddCommGroup AL] [Module ℂ AL] [Ad
     if_neg h] at hrn
   omega
 
+set_option maxHeartbeats 1000000 in
 /-- **The Theorem-1 norm along the chain `−Q ⊂ P₀ − Q ⊂ … ⊂ ΣP − Q`.** For a system normalized by
 `‖1 ⊗ b₁ ∧ … ∧ b_g‖ = 1` on `λ(RΓ(O))` and a configuration with `det b_a(P_l) ≠ 0`, distinct `P_l`
 and `Q ∉ {P_l}`: `ν(ΣP − Q) · R(P, Q) = 1`. -/
@@ -549,7 +550,9 @@ theorem xSigma_chain_norm {ν : ComplexFibreAnalyticDivisor C σ → ℝ} (hν :
     have hi := complexFibreRRChartAt_mem (hSmooth := hSmooth) (Qs m)
     have hj : Qs m ∈ (φ (atlasChartIdx (SP) (Qs m)).val).source := mem_atlasChartIdx (SP) _
     refine complexFibreFrameTransition_deriv_ne_zero C σ hSmooth O _ _ ⟨(φ _).map_source hi, ?_⟩
-    change (φ _).symm (φ _ (Qs m)) ∈ _
+    show (φ (complexFibreRRChartAt (hSmooth := hSmooth) (Qs m))).symm
+      ((φ (complexFibreRRChartAt (hSmooth := hSmooth) (Qs m))) (Qs m)) ∈
+        (φ (atlasChartIdx (SP) (Qs m)).val).source
     rw [(φ _).left_inv hi]; exact hj
   have hresv : ∀ m (hm : m < gS), (dG).res (chainDiv D' Qs m) (Qs m) (ωC m) = τ m := by
     intro m hm
@@ -616,7 +619,9 @@ theorem xSigma_chain_norm {ν : ComplexFibreAnalyticDivisor C σ → ℝ} (hν :
       Finset.mem_erase.2 ⟨fun h => hcp.ne m hm h.symm, by simp [T0]⟩
     rw [if_neg h1, if_pos h2, one_mul, div_eq_mul_inv]
     congr 1
-    refine Finset.prod_congr rfl fun l hl => if_pos (Finset.mem_erase.2 ⟨fun h => ?_, ?_⟩)
+    refine Finset.prod_congr rfl fun l hl => ?_
+    rw [wProd_single]
+    refine if_pos (Finset.mem_erase.2 ⟨fun h => ?_, ?_⟩)
     · have := hcp.inj l (Finset.mem_Ico.1 hl).2 m hm h
       have := (Finset.mem_Ico.1 hl).1
       omega
@@ -625,10 +630,61 @@ theorem xSigma_chain_norm {ν : ComplexFibreAnalyticDivisor C σ → ℝ} (hν :
   -- the chain
   have hch := hν.chain D' Qs ωC hΩD gS (fun m hm => hLall (gS - m) m (by omega))
     (fun m hm => hresne m hm)
-  rw [hvol, show ν (chainDiv D' Qs gS) = ν (subPt 0 Q) by rw [hEg], hX,
-    Finset.prod_congr rfl (fun m hm => hκv m (Finset.mem_range.1 hm)),
-    Finset.prod_congr rfl (fun m hm => by rw [hresv m (Finset.mem_range.1 hm)])] at hch
-  sorry
+  have hp1 : ∏ m ∈ Finset.range gS, (dG).κ (chainDiv D' Qs m) (Qs m) =
+      ∏ m ∈ Finset.range gS, (xSigmaResNorm (hSmooth := hSmooth) (GA) (Qs m) ^ (-1 : ℤ) *
+        ((∏ l ∈ Finset.Ico (m + 1) gS, GA (Qs l) (Qs m)) * (GA Q (Qs m))⁻¹)) :=
+    Finset.prod_congr rfl fun m hm => hκv m (Finset.mem_range.1 hm)
+  have hp2 : ∏ m ∈ Finset.range gS, ‖(dG).res (chainDiv D' Qs m) (Qs m) (ωC m)‖ =
+      ∏ m ∈ Finset.range gS, ‖τ m‖ :=
+    Finset.prod_congr rfl fun m hm => congrArg norm (hresv m (Finset.mem_range.1 hm))
+  rw [hvol, show ν (chainDiv D' Qs gS) = ν (subPt 0 Q) by rw [hEg], hX, hp1, hp2] at hch
+  -- the final algebra
+  rw [Finset.prod_range, Finset.prod_range] at hch
+  have hA : ∀ j : Fin gS, ∏ l ∈ Finset.Ico (j.val + 1) gS, GA (Qs l) (Qs j) =
+      ∏ l ∈ Finset.Ioi j, GA (Pt j) (Pt l) := by
+    intro j
+    have hI : Finset.Ico (j.val + 1) gS = (Finset.Ioi j).map Fin.valEmbedding := by
+      rw [Fin.map_valEmbedding_Ioi]; ext x; simp only [Finset.mem_Ico, Finset.mem_Ioo]; omega
+    rw [hI, Finset.prod_map]
+    refine Finset.prod_congr rfl fun l _ => ?_
+    simp only [Fin.valEmbedding_apply, hQs]
+    exact xSigmaGreen_symm C σ hSmooth P A hConnected _ _
+  simp only [hA, zpow_neg_one] at hch
+  rw [Finset.prod_mul_distrib, Finset.prod_mul_distrib, Finset.prod_inv_distrib,
+    Finset.prod_inv_distrib] at hch
+  have hrp : ∀ l : Fin gS, resNorm (S := SP) (GA) (Pt l) =
+      ‖τ l‖ * xSigmaResNorm (hSmooth := hSmooth) (GA) (Pt l) := by
+    intro l
+    have h := resNorm_eq_deriv_mul C σ hSmooth P A hConnected (Pt l)
+    rw [← hQs l] at h ⊢
+    exact h
+  have hGQ : ∀ l : Fin gS, GA Q (Pt l) = GA (Pt l) Q := fun l =>
+    xSigmaGreen_symm C σ hSmooth P A hConnected _ _
+  have hdn : detNormG b (GA) Pt = ‖M.det‖ * ((∏ l : Fin gS, ‖τ l‖) *
+      ∏ l, xSigmaResNorm (hSmooth := hSmooth) (GA) (Pt l)) := by
+    unfold detNormG
+    rw [show (Matrix.of fun a l => evalForm (S := SP) (Pt l) (b a)) = M from rfl,
+      Finset.prod_congr rfl (fun l _ => hrp l), Finset.prod_mul_distrib]
+  have hpp : pairProd (GA) Pt = ∏ j, ∏ l ∈ Finset.Ioi j, GA (Pt j) (Pt l) := rfl
+  rw [hD, hdn, hpp]
+  have hd0 : 0 < ‖M.det‖ := norm_pos_iff.2 hdet
+  have hrc : 0 < ∏ l, xSigmaResNorm (hSmooth := hSmooth) (GA) (Pt l) :=
+    Finset.prod_pos fun l _ => xSigmaGreen_resNorm_pos C σ hSmooth P A hConnected _
+  have ht : 0 < ∏ l : Fin gS, ‖τ l‖ := Finset.prod_pos fun l _ => norm_pos_iff.2 (hτ l)
+  have hpp0 : 0 < ∏ j, ∏ l ∈ Finset.Ioi j, GA (Pt j) (Pt l) :=
+    Finset.prod_pos fun j _ => Finset.prod_pos fun l hl =>
+      xSigmaGreen_pos' C σ hSmooth P A hConnected _ _ fun h =>
+        (ne_of_gt (Finset.mem_Ioi.1 hl)) (hinj h)
+  have hgq : 0 < ∏ j, GA (Pt j) Q := Finset.prod_pos fun j _ =>
+    xSigmaGreen_pos' C σ hSmooth P A hConnected _ _ (hQ j)
+  have hν' : ν D' = ‖M.det‖⁻¹ * ((∏ l, xSigmaResNorm (hSmooth := hSmooth) (GA) (Pt l))⁻¹ *
+      (∏ j, ∏ l ∈ Finset.Ioi j, GA (Pt j) (Pt l)) * (∏ j, GA (Pt j) Q)⁻¹) /
+        ∏ l : Fin gS, ‖τ l‖ := by
+    rw [eq_div_iff ht.ne']
+    simp only [hGQ] at hch
+    linarith [hch]
+  rw [hν']
+  field_simp
 
 end ChainNorm
 

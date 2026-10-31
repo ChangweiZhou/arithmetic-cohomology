@@ -57,6 +57,22 @@ needed to PROVE that Prop is being built in
   `ι(e) = 1`), `m5cePositiveSection` (`1_p` on `U`) with `m5ce_positiveSection_contraction`, and
   **`m5ce_negativeCoordinate_one`, `m5ce_positiveCoordinate_one`**: both factor coordinates are `1`.
 
+* `rr/FaltingsRRM5ceGreenUnitFrame.lean` (done, built, 17 s): **2a' is DONE**.
+  `m5ce_orderedPoint_center` (centre of `horizontalOrderedPoint p j` is `p.1`, any `σ`),
+  `m5ce_away_of_disjoint`, the sections `m5ceNegUnit`, `m5cePowerSection`, `m5ceIntSection`,
+  `m5ceListSection C hregular hdim U d ps : Γ(finiteSheafList d ps, U)`, and
+  **`m5ce_listCoordinate_one`**: if `U` misses `range (primeImmersion p)` for all `p ∈ ps` and
+  `centre q ∈ U`, the datum coordinate of `m5cePv ι q.val _ U hU (m5ceListSection … d ps)` is `1`.
+  (Generic helper `m5ce_tensorCoord_pv`; to pass through the private `if positive` sheaf types,
+  use `exact (m5ce_tensorCoord_pv …).trans …` rather than `rw`.)
+  NEXT: 2b' below (for `O(omega_rel)`: `d = omega_rel.1`, `ps = omega_rel.1.support.toList`,
+  `U = (⋃_{p ∈ supp} range (primeImmersion p))ᶜ`, closed since each range is `closure {p}`),
+  then the sum rewrite `∏_p (m5ceNegCoef p q)^(-d_p)` ↦ `Σ_x D_w(x) log G(x,q)` (use
+  `RR.arakelovPrimePoints` = `primeHorizontalOrderedPoints` for `σ = w.embedding`,
+  `arakelovPrimePoints_center`, `arakelovPrimePoints_nodup`), then step 3 with
+  `RR.arakelovComplexPointUniformizer_holds C` (rr/FaltingsArakelovComplexPointUniformizer.lean,
+  built), then the final file.
+
 SIMPLIFIED PLAN for 2a/2b (replaces the old one below for the off-support case):
 2a'. Let `U ∋ centre(y)` be the complement of `⋃_{p ∈ supp} range(primeImmersion p)`. Build
     `T_D ∈ Γ(O(D), U)` by the list recursion: `primePower true n`: `1_p ⊗ (… ⊗ 1)`,
