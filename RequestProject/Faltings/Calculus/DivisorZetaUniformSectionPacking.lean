@@ -70,7 +70,7 @@ theorem class_minimum_L2_norm_of_gaussian_height
     Real.exp ((alpha * size^2 - beta) / k) ≤ euclidNorm := by
   have hLog : (alpha * size^2 - beta) / k ≤
       Real.log euclidNorm :=
-    (div_le_iff₀ hk).2 (hLower.trans hJensen)
+    (div_le_iff₀ hk).2 (by linarith [hLower.trans hJensen])
   calc
     Real.exp ((alpha * size^2 - beta) / k) ≤
         Real.exp (Real.log euclidNorm) :=
@@ -138,7 +138,11 @@ theorem class_dyadic_shell_bound_of_count_and_norm
         (A*B) * Real.exp
           ((n : ℝ)*N*Real.log 2 -
             (N+rk*t)*(alpha*size^2-beta+(n : ℝ)*Real.log 2)) := by
-              rw [Real.exp_add]
+              rw [show (n : ℝ)*N*Real.log 2 -
+                  (N+rk*t)*(alpha*size^2-beta+(n : ℝ)*Real.log 2) =
+                  (n : ℝ)*N*Real.log 2 +
+                  (-(N+rk*t)*(alpha*size^2-beta+(n : ℝ)*Real.log 2)) by ring,
+                Real.exp_add]
               ring
       _ = (A*B) * (Real.exp (-(N+rk*t)*(alpha*size^2-beta)) *
             Real.exp (-(n : ℝ)*rk*t*Real.log 2)) := by
@@ -219,7 +223,6 @@ theorem class_series_uniform_gaussian_of_shell_bounds
     have hIdentity : (t/(1-q))*(rk*Real.log 2) = u/(1-q) := by
       dsimp [u]
       field_simp [ne_of_gt hden]
-      ring
     rw [hIdentity]
     exact hPole'
   have hexp :

@@ -61,13 +61,13 @@ theorem contMDiffAt_jacMk_comp {U : Set ℂ} (hU : IsOpen U) {F : ℂ → ι →
 
 /-- **The Abel–Jacobi map on a chart disc.** For holomorphic `ωⱼ` on a disc there is a primitive
 `F` (`F' = (ωⱼ)ⱼ`), and `z ↦ [a + F z] ∈ Jac Ω` is holomorphic on the disc. -/
-theorem exists_local_abelJacobi {c : ℂ} {r : ℝ} {ω : ι → ℂ → ℂ}
-    (hω : ∀ j, DifferentiableOn ℂ (ω j) (ball c r)) (a : ι → ℂ) :
-    ∃ F : ℂ → ι → ℂ, (∀ z ∈ ball c r, HasDerivAt F (fun j => ω j z) z) ∧
+theorem exists_local_abelJacobi {c : ℂ} {r : ℝ} {w : ι → ℂ → ℂ}
+    (hw : ∀ j, DifferentiableOn ℂ (w j) (ball c r)) (a : ι → ℂ) :
+    ∃ F : ℂ → ι → ℂ, (∀ z ∈ ball c r, HasDerivAt F (fun j => w j z) z) ∧
       ∀ z ∈ ball c r,
         ContMDiffAt 𝓘(ℂ, ℂ) 𝓘(ℂ, ι → ℂ) ω (fun w => Jac.mk Ω (a + F w)) z := by
-  have hd : DifferentiableOn ℂ (fun z => fun j => ω j z) (ball c r) :=
-    differentiableOn_pi.2 hω
+  have hd : DifferentiableOn ℂ (fun z => fun j => w j z) (ball c r) :=
+    differentiableOn_pi.2 hw
   obtain ⟨F, hF⟩ := hd.isExactOn_ball
   refine ⟨F, hF, fun z hz => ?_⟩
   have hFd : DifferentiableOn ℂ F (ball c r) := fun w hw =>

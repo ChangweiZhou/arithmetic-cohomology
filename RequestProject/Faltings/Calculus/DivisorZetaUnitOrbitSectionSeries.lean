@@ -48,7 +48,7 @@ namespace ArithCoh.Faltings.Calculus
 variable {K : Type*} [Field K] [NumberField K]
 variable {M : Type*} [AddCommGroup M] [Module (𝓞 K) M]
 
-private theorem arithmetic_unit_smul_nonzero
+theorem arithmetic_unit_smul_nonzero
     (u : (𝓞 K)ˣ) {f : M} (hf : f ≠ 0) :
     u • f ≠ 0 := by
   intro hZero

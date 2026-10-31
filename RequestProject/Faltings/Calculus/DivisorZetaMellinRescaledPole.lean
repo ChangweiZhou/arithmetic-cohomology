@@ -45,7 +45,6 @@ theorem arithmetic_class_critical_abscissa
     (n r k : ℝ) (hr : 0 < r) (hk : 0 < k) :
     (n*k)/(r*k) = n/r := by
   field_simp [ne_of_gt hr, ne_of_gt hk]
-  ring
 
 /-- A true positive Epstein simple right-hand pole gives its
 exact reparametrized pole, including the factor 1/(r*k).
@@ -83,7 +82,6 @@ theorem epstein_pole_rescaled_to_arithmetic_parameter
       (s-N/(r*k))*Z ((r*k)*s) =
         ((r*k)*s-N)*Z ((r*k)*s)/(r*k) := by
     field_simp [ne_of_gt hRk]
-    ring
   exact ⟨by simpa only [hEq] using hDiv,
     div_pos hrho hRk⟩
 

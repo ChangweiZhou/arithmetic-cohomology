@@ -149,7 +149,7 @@ theorem arakelovOmegaChart_symm_tendsto_nhdsNE (x : Pt) {η : ℂ}
   filter_upwards [nhdsWithin_le_nhds (φ.open_target.mem_nhds hη), self_mem_nhdsWithin]
     with w hw hwη
   intro heq
-  exact hwη (φ.injOn_symm hw hη heq)
+  exact hwη (φ.symm.injOn hw hη heq)
 
 /-- **Diagonal value of the regular part.** In the chart at `x`, at `η = z_x(q)`,
 `e^{Re R_q(q)} = |(z_q ∘ z_x⁻¹)'(η)| · e^{-H(η,η)}`. -/
@@ -197,7 +197,7 @@ theorem arakelovOmegaRegularPart_exp_eq (x : Pt) (N : Set ℂ) (H : ℂ × ℂ �
       ((fun q' => ‖ψ q' - ψ q‖ / GA q q') ∘ φ.symm) := by
     filter_upwards [nhdsWithin_le_nhds (hNo.mem_nhds hη), self_mem_nhdsWithin] with w hw hwη
     have hwη' : η ≠ w := fun h => hwη h.symm
-    have hne : φ.symm w ≠ q := fun h => hwη (φ.injOn_symm (hNt hw) hηt h)
+    have hne : φ.symm w ≠ q := fun h => hwη (φ.symm.injOn (hNt hw) hηt h)
     have hpos : 0 < GA q (φ.symm w) := by
       rw [complexFibreMultiplicativeGreen_apply_of_ne C₀ σ hSmooth P A hConnected q _ hne]
       exact Real.exp_pos _

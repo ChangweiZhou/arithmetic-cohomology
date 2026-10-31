@@ -2,6 +2,7 @@ module
 
 public import RequestProject.Faltings.Calculus.DivisorZetaDyadicPoleFactor
 public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 
 @[expose] public section
 

@@ -36,7 +36,7 @@ has no spectral zeta or theta inputs. Compiler/kernel checking pending.
 
 set_option autoImplicit false
 noncomputable section
-open NumberField NumberField.Units
+open NumberField NumberField.Units NumberField.Units.dirichletUnitTheorem
 open scoped BigOperators
 
 namespace ArithCoh.Faltings.Calculus
@@ -83,12 +83,14 @@ theorem weightedInfiniteLogMean_centered_sum_zero
   field_simp [ne_of_gt hk]
   ring
 
+open scoped Classical in
 /-- A **genuine** Dirichlet covering radius, computed from the
 already-constructed basis of the ACTUAL unit log lattice. -/
 noncomputable def numberFieldUnitLogRadius : ℝ :=
   ∑ i : Fin (Units.rank K),
-    ‖((basisUnitLattice K).ofZLatticeBasis ℝ) i‖
+    ‖((basisUnitLattice K).ofZLatticeBasis ℝ (unitLattice K)) i‖
 
+open scoped Classical in
 theorem numberFieldUnitLogRadius_nonneg :
     0 ≤ numberFieldUnitLogRadius K := by
   unfold numberFieldUnitLogRadius
@@ -124,7 +126,7 @@ theorem numberField_exists_weighted_all_place_balancing_unit
   obtain ⟨u, hu⟩ := numberField_unitLog_exists_balanced K x
   have huR : ‖x - logEmbedding K (Additive.ofMul u)‖ ≤ R := by
     simpa only [R, numberFieldUnitLogRadius] using hu
-  have hcoord (v : {w : InfinitePlace K // w ≠ Units.w₀}) :
+  have hcoord (v : {w : InfinitePlace K // w ≠ w₀}) :
       |(x - logEmbedding K (Additive.ofMul u)) v| ≤ R := by
     have h := norm_le_pi_norm
       (x - logEmbedding K (Additive.ofMul u)) v
@@ -132,47 +134,47 @@ theorem numberField_exists_weighted_all_place_balancing_unit
     exact h.trans huR
   let C : ℝ := ((Fintype.card (InfinitePlace K) + 1 : ℕ) : ℝ) * R
   have hC : 0 ≤ C := mul_nonneg (by positivity) hR
-  have hb0 : b Units.w₀ =
-      -(∑ v : {w : InfinitePlace K // w ≠ Units.w₀}, b v.val) := by
+  have hb0 : b w₀ =
+      -(∑ v : {w : InfinitePlace K // w ≠ w₀}, b v.val) := by
     have h := hb
-    rw [Fintype.sum_eq_add_sum_subtype_ne _ Units.w₀] at h
+    rw [Fintype.sum_eq_add_sum_subtype_ne _ w₀] at h
     linarith
   have hUnit0 :
-      (Units.w₀ : InfinitePlace K).mult *
-        Real.log ((Units.w₀ : InfinitePlace K) (u : K)) =
-      -(∑ v : {w : InfinitePlace K // w ≠ Units.w₀},
+      (w₀ : InfinitePlace K).mult *
+        Real.log ((w₀ : InfinitePlace K) (u : K)) =
+      -(∑ v : {w : InfinitePlace K // w ≠ w₀},
         logEmbedding K (Additive.ofMul u) v) := by
-    have h := NumberField.Units.sum_logEmbedding_component u
+    have h := NumberField.Units.dirichletUnitTheorem.sum_logEmbedding_component u
     linarith
   have hSpecial :
-      b Units.w₀ +
-        (Units.w₀ : InfinitePlace K).mult *
-          Real.log ((Units.w₀ : InfinitePlace K) (u : K)) =
-        ∑ v : {w : InfinitePlace K // w ≠ Units.w₀},
+      b w₀ +
+        (w₀ : InfinitePlace K).mult *
+          Real.log ((w₀ : InfinitePlace K) (u : K)) =
+        ∑ v : {w : InfinitePlace K // w ≠ w₀},
           (x - logEmbedding K (Additive.ofMul u)) v := by
-    rw [hb0, hUnit0, Finset.sum_sub_distrib]
-    simp only [Pi.sub_apply]
+    rw [hb0, hUnit0]
+    simp only [Pi.sub_apply, Finset.sum_sub_distrib]
     dsimp [x]
     rw [Finset.sum_neg_distrib]
     ring
   have hspecialBound :
-      b Units.w₀ +
-        (Units.w₀ : InfinitePlace K).mult *
-          Real.log ((Units.w₀ : InfinitePlace K) (u : K)) ≤ C := by
+      b w₀ +
+        (w₀ : InfinitePlace K).mult *
+          Real.log ((w₀ : InfinitePlace K) (u : K)) ≤ C := by
     rw [hSpecial]
     have hsum :
-      (∑ v : {w : InfinitePlace K // w ≠ Units.w₀},
+      (∑ v : {w : InfinitePlace K // w ≠ w₀},
         (x - logEmbedding K (Additive.ofMul u)) v) ≤
-      (Fintype.card {w : InfinitePlace K // w ≠ Units.w₀} : ℝ)*R := by
+      (Fintype.card {w : InfinitePlace K // w ≠ w₀} : ℝ)*R := by
       calc
-        _ ≤ ∑ _v : {w : InfinitePlace K // w ≠ Units.w₀}, R := by
+        _ ≤ ∑ _v : {w : InfinitePlace K // w ≠ w₀}, R := by
           apply Finset.sum_le_sum
           intro v _
           exact le_trans (le_abs_self _)
             (hcoord v)
         _ = _ := by simp [Finset.sum_const, nsmul_eq_mul]
     have hcard : (Fintype.card
-      {w : InfinitePlace K // w ≠ Units.w₀} : ℝ) ≤
+      {w : InfinitePlace K // w ≠ w₀} : ℝ) ≤
       (Fintype.card (InfinitePlace K) + 1 : ℕ) := by
       exact_mod_cast
         (Nat.le_trans (Fintype.card_subtype_le _) (Nat.le_add_right _ 1))
@@ -180,10 +182,10 @@ theorem numberField_exists_weighted_all_place_balancing_unit
       mul_le_mul_of_nonneg_right hcard hR
   have hAllWeighted (w : InfinitePlace K) :
       b w + (w.mult : ℝ) * Real.log (w (u : K)) ≤ C := by
-    by_cases hw : w = Units.w₀
+    by_cases hw : w = w₀
     · subst w
       exact hspecialBound
-    · let v : {w : InfinitePlace K // w ≠ Units.w₀} := ⟨w, hw⟩
+    · let v : {w : InfinitePlace K // w ≠ w₀} := ⟨w, hw⟩
       have h := hcoord v
       have hExpression :
           (x - logEmbedding K (Additive.ofMul u)) v =

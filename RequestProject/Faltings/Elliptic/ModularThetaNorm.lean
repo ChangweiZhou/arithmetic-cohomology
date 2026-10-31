@@ -121,11 +121,11 @@ theorem faltingsEllipticThetaNorm_add_one_half (τ z : ℂ) :
 `Im(z/τ)² |τ|²/b + Im(z²/τ) = y²/b`. -/
 theorem faltingsElliptic_inversion_exponent {τ : ℂ} (hτ : 0 < τ.im) (z : ℂ) :
     -π * (z / τ).im ^ 2 / (-1 / τ).im + (π * I * z ^ 2 / τ).re = -π * z.im ^ 2 / τ.im := by
-  have hn : Complex.normSq τ ≠ 0 := by
-    rw [Complex.normSq_ne_zero]; rintro rfl; simp at hτ
+  have hτ0 : τ ≠ 0 := by rintro rfl; simp at hτ
+  have hn : Complex.normSq τ ≠ 0 := (Complex.normSq_pos.2 hτ0).ne'
   have hb : τ.im ≠ 0 := hτ.ne'
   have h1 : (-1 / τ).im = τ.im / Complex.normSq τ := by
-    simp [Complex.div_im]
+    simp [neg_div]
   have h2 : (z / τ).im = (z.im * τ.re - z.re * τ.im) / Complex.normSq τ := by
     simp [Complex.div_im]
     ring
@@ -148,20 +148,20 @@ theorem faltingsEllipticThetaNorm_inversion {τ : ℂ} (hτ : 0 < τ.im) (z : �
   -- `θ(z/τ, -1/τ) = (-iτ)^{1/2} e^{πiz²/τ} θ(z, τ)`
   have hθ : jacobiTheta₂ (z / τ) (-1 / τ) =
       (-I * τ) ^ (1 / 2 : ℂ) * cexp (π * I * z ^ 2 / τ) * jacobiTheta₂ z τ := by
-    rw [hfe]
     have he : cexp (π * I * z ^ 2 / τ) * cexp (-π * I * z ^ 2 / τ) = 1 := by
       rw [← Complex.exp_add, ← Complex.exp_zero]; congr 1; ring
-    field_simp
+    rw [hfe]
     calc jacobiTheta₂ (z / τ) (-1 / τ)
-        = (cexp (π * I * z ^ 2 / τ) * cexp (-π * I * z ^ 2 / τ)) *
-            jacobiTheta₂ (z / τ) (-1 / τ) := by rw [he, one_mul]
+        = ((-I * τ) ^ (1 / 2 : ℂ) * (1 / (-I * τ) ^ (1 / 2 : ℂ))) *
+            (cexp (π * I * z ^ 2 / τ) * cexp (-π * I * z ^ 2 / τ)) *
+            jacobiTheta₂ (z / τ) (-1 / τ) := by rw [he, mul_one_div_cancel hs]; ring
       _ = _ := by ring
   have hnorm_s : ‖(-I * τ) ^ (1 / 2 : ℂ)‖ = ‖τ‖ ^ (1 / 2 : ℝ) := by
     have := Complex.norm_cpow_real (-I * τ) (1 / 2 : ℝ)
     push_cast at this
     rw [this, norm_mul, norm_neg, Complex.norm_I, one_mul]
   have him : (-1 / τ).im = τ.im / ‖τ‖ ^ 2 := by
-    rw [← Complex.normSq_eq_norm_sq]; simp [Complex.div_im]
+    rw [← Complex.normSq_eq_norm_sq]; simp [neg_div]
   have hnτ : 0 < ‖τ‖ := norm_pos_iff.2 hτ0
   have hpow : (-1 / τ).im ^ (1 / 4 : ℝ) * ‖τ‖ ^ (1 / 2 : ℝ) = τ.im ^ (1 / 4 : ℝ) := by
     rw [him, Real.div_rpow hτ.le (by positivity), ← Real.rpow_natCast,

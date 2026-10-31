@@ -55,7 +55,7 @@ theorem greenLogZeroDivisor_upper
     Finset.sum_le_sum (fun z _ => hUpper x z)
   calc
     c + (∑ z : Z, logG x z) ≤ c + ∑ _z : Z, B :=
-      add_le_add_left hSum c
+      by gcongr
     _ = c + (Fintype.card Z : ℝ) * B := by
       simp [nsmul_eq_mul]
 

@@ -101,9 +101,6 @@ theorem faltingsElliptic_logDeriv_sqrt {z : ℂ} (hz : 0 < z.im) :
     Complex.cpow_sub _ _ hb, Complex.cpow_one]
   have hs := faltingsElliptic_sqrt_ne_zero hz0
   field_simp
-  ring_nf
-  rw [Complex.I_sq]
-  ring
 
 /-- `E₂(-1/z) = z² E₂(z) - 6iz/π`, in the form used below (from Mathlib's `G2_S_transform`). -/
 theorem faltingsElliptic_logDeriv_eta_neg_one_div {z : ℂ} (hz : 0 < z.im) :
@@ -120,10 +117,8 @@ theorem faltingsElliptic_logDeriv_eta_neg_one_div {z : ℂ} (hz : 0 < z.im) :
     ext
     simp [neg_div, inv_neg, one_div]
   have hE := ModularForm.logDeriv_eta_eq_E2 ⟨-1 / z, hm⟩
-  simp only [UpperHalfPlane.coe_mk_subtype] at hE
   rw [hE, hS]
   have hG := EisensteinSeries.G2_S_transform ⟨z, hz⟩
-  simp only [UpperHalfPlane.coe_mk_subtype] at hG
   have hE2 : ∀ w, EisensteinSeries.E2 w = (1 / (2 * riemannZeta 2)) * EisensteinSeries.G2 w :=
     fun w => rfl
   rw [hE2, hE2]
@@ -169,7 +164,6 @@ theorem faltingsEllipticEta_neg_inv {τ : ℂ} (hτ : 0 < τ.im) :
       logDeriv_mul z (faltingsElliptic_sqrt_ne_zero (hne z hz)) (ModularForm.eta_ne_zero hz)
         (hsda z hz) (ModularForm.differentiableAt_eta_of_mem_upperHalfPlaneSet hz),
       faltingsElliptic_logDeriv_sqrt hz', ModularForm.logDeriv_eta_eq_E2 ⟨z, hz'⟩]
-    simp only [UpperHalfPlane.coe_mk_subtype]
     ring
   obtain ⟨c, -, hc⟩ := (logDeriv_eqOn_iff (fun z hz => (hfda z hz).differentiableWithinAt)
     (fun z hz => (hgda z hz).differentiableWithinAt) hU hUc hgn hfn).1 hlog
@@ -201,8 +195,8 @@ theorem faltingsEllipticEta_neg_inv_pow24 {τ : ℂ} (hτ : 0 < τ.im) :
   have : ((24 : ℕ) : ℂ) * (1 / 2 : ℂ) = ((12 : ℕ) : ℂ) := by push_cast; ring
   rw [this, Complex.cpow_natCast, mul_pow]
   have hI : (-I) ^ 12 = (1 : ℂ) := by
-    rw [show (12 : ℕ) = 4 * 3 by norm_num, pow_mul]
-    simp
+    have h4 : (-I) ^ 4 = (1 : ℂ) := by rw [neg_pow, Complex.I_pow_four]; norm_num
+    rw [show (12 : ℕ) = 4 * 3 by norm_num, pow_mul, h4, one_pow]
   rw [hI, one_mul]
 
 end ArithCoh.Faltings.Elliptic

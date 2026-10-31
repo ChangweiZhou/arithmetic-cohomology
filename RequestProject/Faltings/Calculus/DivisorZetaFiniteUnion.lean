@@ -2,6 +2,7 @@ module
 
 public import RequestProject.Faltings.Calculus.DivisorZetaCoverDensity
 public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+public import Mathlib.Algebra.Order.BigOperators.Group.Finset
 
 @[expose] public section
 

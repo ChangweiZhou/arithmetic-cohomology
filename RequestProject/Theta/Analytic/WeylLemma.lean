@@ -22,7 +22,7 @@ public import Mathlib.MeasureTheory.Measure.Lebesgue.Complex
 
 @[expose] public noncomputable section
 
-open MeasureTheory Metric Set
+open MeasureTheory Metric Set InnerProductSpace
 open scoped InnerProductSpace ContDiff
 
 namespace ArithCoh.Theta
@@ -30,7 +30,7 @@ namespace ArithCoh.Theta
 /-- `u` is weakly harmonic on `U`: `∫ u Δφ = 0` for all smooth `φ` compactly supported in `U`. -/
 def WeaklyHarmonicOn (u : ℂ → ℝ) (U : Set ℂ) : Prop :=
   ∀ φ : ℂ → ℝ, ContDiff ℝ ∞ φ → HasCompactSupport φ → tsupport φ ⊆ U →
-    ∫ z, u z * Δ φ z = 0
+    ∫ z, u z * Laplacian.laplacian φ z = 0
 
 /-- **Weyl's lemma in the plane** (isolated step H3 of the Hodge–Weyl sub-plan). -/
 def WeylLemmaPlane : Prop :=

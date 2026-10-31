@@ -31,6 +31,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Filter Topology
+open scoped NumberField
 open scoped Topology
 
 namespace ArithCoh.Faltings.Calculus
@@ -70,7 +71,8 @@ theorem idealClassZeta_arithmetic_degree_positive_residue
         idealClassDirichletZeta K C (((r*s:ℝ):ℂ)))/(r:ℂ))
       (𝓝[>] (1/r))
       (𝓝 ((idealClassResidue K:ℂ)/(r:ℂ))) := by
-    simpa only [Function.comp_def] using hComposed.div_const (r:ℂ)
+    simpa only [Function.comp_def, Complex.ofReal_sub, Complex.ofReal_one] using
+      hComposed.div_const (r:ℂ)
   have hIdentity (s : ℝ) :
       (((s-1/r:ℝ):ℂ) *
         idealClassDirichletZeta K C (((r*s:ℝ):ℂ))) =
@@ -78,7 +80,6 @@ theorem idealClassZeta_arithmetic_degree_positive_residue
         idealClassDirichletZeta K C (((r*s:ℝ):ℂ)))/(r:ℂ)) := by
     push_cast
     field_simp [ne_of_gt hr]
-    ring
   exact ⟨by simpa only [hIdentity] using hDiv,
     div_pos (idealClassResidue_pos K) hr⟩
 

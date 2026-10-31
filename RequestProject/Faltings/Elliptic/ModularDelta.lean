@@ -24,8 +24,9 @@ Main results:
 
 @[expose] public noncomputable section
 
-open Complex Filter Topology UpperHalfPlane ModularForm CongruenceSubgroup Matrix
-open scoped Real MatrixGroups
+open Complex Filter Topology ModularForm CongruenceSubgroup Matrix
+open UpperHalfPlane hiding I
+open scoped Real MatrixGroups Manifold
 
 namespace ArithCoh.Faltings.Elliptic
 
@@ -55,10 +56,10 @@ theorem faltingsElliptic_continuousOn_eulerE :
     rw [norm_neg, norm_pow]
     have : ‖x‖ ≤ 1 / 2 := by simpa using hx
     exact pow_le_pow_left₀ (norm_nonneg _) this _
-  have hP := hasProdUniformlyOn_nat_one_add (f := fun n (x : ℂ) => -(x ^ (n + 1)))
+  have hP := Summable.hasProdUniformlyOn_nat_one_add (f := fun n (x : ℂ) => -(x ^ (n + 1)))
     (isCompact_closedBall 0 (1 / 2)) hu hb (fun n => by fun_prop)
   rw [hasProdUniformlyOn_iff_tendstoUniformlyOn] at hP
-  have hc := hP.continuousOn (Eventually.of_forall fun s => by fun_prop)
+  have hc := hP.continuousOn (Eventually.of_forall fun s => by fun_prop).frequently
   refine hc.congr fun x _ => ?_
   simp [eulerE, sub_eq_add_neg]
 
@@ -139,7 +140,7 @@ theorem faltingsEllipticDelta_slash_T :
       fun τ : ℍ => faltingsEllipticDelta τ := by
   ext τ
   rw [SL_slash_apply, modular_T_smul]
-  have hd : denom ModularGroup.T τ = 1 := by simp [ModularGroup.T, denom_apply]
+  have hd : denom ModularGroup.T τ = 1 := by simp [ModularGroup.T, ModularGroup.denom_apply]
   rw [hd, one_zpow, mul_one]
   have : (((1 : ℝ) +ᵥ τ : ℍ) : ℂ) = (τ : ℂ) + 1 := by
     rw [coe_vadd]; push_cast; ring
@@ -288,7 +289,7 @@ theorem faltingsEllipticCuspForm_eq_smul_delta :
   ext τ
   have h := congrFun hc τ
   change f τ / faltingsEllipticDelta τ = c at h
-  rw [CuspForm.smul_apply, faltingsEllipticDeltaCusp_apply, smul_eq_mul, ← h,
+  rw [CuspForm.IsGLPos.smul_apply, faltingsEllipticDeltaCusp_apply, smul_eq_mul, ← h,
     div_mul_cancel₀ _ (faltingsEllipticDelta_ne_zero τ.im_pos)]
 
 end Uniqueness
@@ -322,7 +323,6 @@ theorem faltingsEllipticDeltaNorm_smul (γ : SL(2, ℤ)) (τ : ℍ) :
   rw [him, Complex.normSq_eq_norm_sq]
   have hd : ‖denom γ τ‖ ≠ 0 := norm_ne_zero_iff.2 (denom_ne_zero _ _)
   field_simp
-  ring
 
 theorem faltingsEllipticEtaNorm_nonneg (τ : ℂ) (hτ : 0 ≤ τ.im) :
     0 ≤ faltingsEllipticEtaNorm τ :=
