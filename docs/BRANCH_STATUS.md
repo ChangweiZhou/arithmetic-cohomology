@@ -20,6 +20,21 @@ Updated 2026-10-28 for `codex/mumford-branch` (newest entry first; the 2026-10-1
 This page is the branch's current navigation and proof-boundary summary;
 dated reports remain historical evidence.
 
+## Claude worker wF3, 2026-10-31: M5b-CPU, FRR's `ArakelovComplexPointUniformizer C` proved (unramifiedness of X_σ → X at complex points)
+
+Proved (standard axioms; receipt `verification/universal_weierstrass/RECEIPT_2026-10-31_CPU_uniformizer.txt`, audit
+`Verification/DeligneCPUAudit.lean`), `Deligne/FRR/{CPUKernel,CPUCore,CPUAlgebraic,CPUChain,CPUStalk,CPUPointEval,CPUPointSetup,CPUPoint}.lean`,
+Mathlib only: **`frrCPU_point_uniformizer`**: for `f : X ⟶ Spec R` locally of finite type, `X` integral, `R` a domain with
+`K = Frac R` of characteristic 0, `dim f⁻¹(⊥) ≤ 1`, an affine `ι : X' ⟶ X` and `p : X' ⟶ Spec Ω` with `ι ≫ f = p ≫ Spec σ` and
+`Γ(X', ι⁻¹V)` generated over `Ω` by `ι^♯Γ(X, V)`, and `y : Spec Ω ⟶ X'` over `Spec Ω`: if `𝔪_x = (germ π)` at the centre `x`
+with `germ π ≠ 0`, some affine `W ∋ y`, `W ≤ ι⁻¹U`, has `(ker y)(W) = (ι^♯π)`. Core: `ker φ₀` is maximal over `0 ⊆ R`
+(fibre dimension), so values are separable algebraic (Zariski, char 0), simple roots of integral `P`;
+`(ι^♯a − φ₀a)·R(ι^♯a) = ι^♯P(a) ∈ (π)` with `R(φ₀a) ≠ 0`; one `D(g)` for a finite generating set.
+FRR patches `docs/consumer_patches/FaltingsArakelovComplexPointUniformizerScheme.lean` (compiled against byte-identical copies of
+FRR's `AffineSections` closure) and `FaltingsArakelovComplexPointUniformizer.lean`:
+**`RR.arakelovComplexPointUniformizer_holds C : RR.ArakelovComplexPointUniformizer C`** (checked against a mock with FRR's two
+definitions verbatim; FRR's full closure not rebuilt).
+
 ## Claude worker wF1, 2026-10-31: Z15L, Serre duality for every lattice bundle O(D) on a two-chart curve over ℙ¹_k (row Z15 `hdual`)
 
 Proved (standard axioms; receipt `verification/universal_weierstrass/RECEIPT_2026-10-31_Z15L_dual_lattice.txt`, audit

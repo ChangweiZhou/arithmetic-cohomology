@@ -861,3 +861,36 @@ Done: Z15L (compiled, see § session 12). `hdual` is NOT yet discharged on FRR's
   Dedekind domain ↔ its orders, `FractionalIdeal` + `IsDedekindDomain.HeightOneSpectrum.intValuation`).
 `hmul`, `h0_unit` and (ii)/(iii) are done (sessions 8–11); with (R1)–(R4), `frrZetaFacts_of_latticeModel` closes
 `FaltingsZetaGenericCurveFacts`.
+
+## M5b-CPU · `ArakelovComplexPointUniformizer C` (rr/FaltingsArakelovAlgebraicMeromorphicLocalFormPoints.lean:312 at gifted-allen f77213dcd) — PROVED (worker wF3)
+
+FRR statement: for every complex point `y` of `X_σ`, open `U ∋ x = arakelovComplexPointCenter C σ y` and `π ∈ Γ(U, O)` with
+`𝔪_x = (germ π)`, `germ π ≠ 0`, some affine `W ∋ y` of `X_σ`, `W ≤ ι⁻¹U`, has `(y.val).ker.ideal ⟨W, hW⟩ = (ι.appLE U W hWU π)`.
+No hypothesis beyond FRR's (`C`, `[IsIntegral C.X]`).
+
+- Ours, compiled (receipt `RECEIPT_2026-10-31_CPU_uniformizer.txt`, audit `Verification/DeligneCPUAudit.lean`, namespace
+  `ArithCoh.Deligne.FRR`, axioms [propext, Classical.choice, Quot.sound]):
+  - `CPUKernel.lean`: `frrCPU_ker_eq_span` (`ker Φ = (t − Φ t)` over Ω-generators), `frrCPU_ker_localization`,
+    `frrCPU_simpleRoot_factor` (`P = (X − t)Q`, `Q(t) = P'(t) ≠ 0`), **`frrCPU_generator_mem`** (`g·(j a − φ₀ a) ∈ (j π)`, `Φ g ≠ 0`).
+  - `CPUCore.lean`: `frrCPU_adjoin_image_eq_top`, `frrCPU_exists_common_denominator`, **`frrCPU_ker_away_eq_span`** (on any
+    localization `B_g` and any `Ψ` detecting `ker Φ`, `ker Ψ = (j π)`).
+  - `CPUAlgebraic.lean`: `frrCPU_adjoin_range_denominators`, **`frrCPU_isIntegral_of_maximal`** (Zariski: `ker φ₀` maximal among
+    primes over `0 ⊆ R` ⇒ every `φ₀ a` algebraic over `K`), **`frrCPU_exists_simpleRoot_poly`** (char 0: minpoly separable, clear
+    denominators into `R[X]`).
+  - `CPUChain.lean`: `frrCPU_two_le_topologicalKrullDim`, **`frrCPU_fibre_prime_eq`** (`p₀ < p ≤ q` over `⊥` in an affine open and
+    `dim f⁻¹(⊥) ≤ 1` ⇒ `q = p`).
+  - `CPUStalk.lean`: `frrCPU_local_generation`, `frrCPU_mem_maximalIdeal_iff`, **`frrCPU_primeIdealOf_eq_ker`**.
+  - `CPUPointEval.lean`, `CPUPointSetup.lean`: evaluation at `Spec Ω`-points (`frrCPU_stalkClosedPointTo_germ`), structure maps
+    `frrCPUBaseMap` (`Spec` of it is `V → X → Spec R`, finite type) and `frrCPUScalarMap` (= FRR's `affineSectionScalarMap`),
+    `frrCPU_square_sections`, `frrCPU_point_scalar`, `frrCPU_quasiCompact_of_field`.
+  - `CPUPoint.lean`: **`frrCPU_point_uniformizer`** (general scheme form; see § BRANCH_STATUS entry).
+- FRR patches:
+  - `docs/consumer_patches/FaltingsArakelovComplexPointUniformizerScheme.lean` (COMPILED against byte-identical copies of the
+    23-file closure of `RequestProject.Jorgenson.OmegaAdjKaehler.AffineSections` at f77213dcd): `frrCPU_complexFibre_isAffineHom`,
+    `frrCPU_complexFibre_adjoin` (from `complexFibreAffine_isPushout`), **`frrCPU_complexPointUniformizer`** (inputs `C.proper`,
+    `C.relDimOne`, `complexFibre_arithmetic_condition`, `complexArithmeticBaseMap_eq_spec`).
+  - `docs/consumer_patches/FaltingsArakelovComplexPointUniformizer.lean`: **`RR.arakelovComplexPointUniformizer_holds C`**,
+    a one-line term (`arakelovComplexPointCenter` unfolds by definition). Checked against a mock that carries FRR's definitions of
+    `arakelovComplexPointCenter` and `ArakelovComplexPointUniformizer` verbatim; FRR's real import (~2100 modules) not rebuilt.
+- Consequence for FRR: `arakelovPrincipal_pair_eq_zero_of_uniformizer` loses its `hP` input
+  (`hP := RR.arakelovComplexPointUniformizer_holds C`); M5b there is then conditional only on the in-support balance `hS`.

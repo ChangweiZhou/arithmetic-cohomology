@@ -1,0 +1,121 @@
+# Receipt (targeted: the listed modules' oleans were deleted and rebuilt)
+date_utc: 2026-10-31T19:59:17Z
+git_head_before_commit: c3d69cbbaf9725dee17beb1fb3001f0044116e28
+lean: Lean (version 4.28.0, x86_64-unknown-linux-gnu, commit 7e01a1bf5c70fc6167d49c345d3bf80596e9a79b, Release)
+mathlib checkout HEAD: 8f9d9cff6bd728b17a24e163c9402775d9e6a365
+
+## sha256 of checked sources
+36e9efd1c0aad16b77cec3f7617f96fdad668fe1729da3ae10e0df588fbf88b7  RequestProject/Deligne/FRR/CPUKernel.lean
+2e0bd02172fcb21b6b5952eba3d9718124971892bb69f6e3c9877294bc9eb4cd  RequestProject/Deligne/FRR/CPUCore.lean
+1f72515b8916573189e5ef1e991348741c2064ec270b51a09e0974988e644932  RequestProject/Deligne/FRR/CPUAlgebraic.lean
+981fc7e4cb2df5e60b651e560dea3bb8be4f77e975c8f27426dbfed9678f4f87  RequestProject/Deligne/FRR/CPUChain.lean
+a4b49a823a49696fe5b24fdd2034b1429a435eeb4d26b5e5494f3b2d0c07c05a  RequestProject/Deligne/FRR/CPUStalk.lean
+0d26e51e2632c581095ba91bfd34e9eb4a7b71ffec4cee3d327c7197c943383b  RequestProject/Deligne/FRR/CPUPointEval.lean
+b52b0b5e16cf2f50ddc46b971abcda2541068698fe70773de97b7a4bb79f7869  RequestProject/Deligne/FRR/CPUPointSetup.lean
+70431ce6990fad8a622dfdce0ce36b370322e4217fb6a6fcddc23881039ce50d  RequestProject/Deligne/FRR/CPUPoint.lean
+9511c16c3058fb02f5e37da1c622a832e75de96a9e93196294d466db2defd557  Verification/DeligneCPUAudit.lean
+
+## command 1: lake build RequestProject.Deligne.FRR.CPUKernel RequestProject.Deligne.FRR.CPUCore RequestProject.Deligne.FRR.CPUAlgebraic RequestProject.Deligne.FRR.CPUChain RequestProject.Deligne.FRR.CPUStalk RequestProject.Deligne.FRR.CPUPointEval RequestProject.Deligne.FRR.CPUPointSetup RequestProject.Deligne.FRR.CPUPoint
+✔ [2506/2513] Built RequestProject.Deligne.FRR.CPUKernel (3.2s)
+✔ [2507/2513] Built RequestProject.Deligne.FRR.CPUPointEval (3.3s)
+✔ [2509/2515] Built RequestProject.Deligne.FRR.CPUStalk (4.2s)
+✔ [2510/2515] Built RequestProject.Deligne.FRR.CPUAlgebraic (5.2s)
+✔ [2512/2515] Built RequestProject.Deligne.FRR.CPUChain (3.3s)
+✔ [2513/2515] Built RequestProject.Deligne.FRR.CPUCore (2.6s)
+✔ [2514/2515] Built RequestProject.Deligne.FRR.CPUPointSetup (3.3s)
+✔ [2515/2515] Built RequestProject.Deligne.FRR.CPUPoint (5.0s)
+Build completed successfully (2515 jobs).
+exit_code: 0
+
+## command 2: lake env lean Verification/DeligneCPUAudit.lean
+'ArithCoh.Deligne.FRR.frrCPU_ker_eq_span' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrCPU_ker_localization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrCPU_simpleRoot_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrCPU_generator_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrCPU_adjoin_image_eq_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrCPU_exists_common_denominator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrCPU_ker_away_eq_span' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrCPU_adjoin_range_denominators' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrCPU_isIntegral_of_maximal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrCPU_exists_simpleRoot_poly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrCPU_two_le_topologicalKrullDim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrCPU_fibre_prime_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrCPU_local_generation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrCPU_mem_maximalIdeal_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrCPU_primeIdealOf_eq_ker' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrCPU_stalkClosedPointTo_germ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrCPU_map_injective_of_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrCPU_quasiCompact_of_field' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrCPUBaseMap_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrCPUBaseMap_finiteType' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrCPU_square_sections' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrCPU_point_scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrCPU_point_uniformizer' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit_code: 0
+
+## source scan: grep -nwE sorry|admit|axiom|unsafe|implemented_by|native_decide (lines containing #print axioms removed)
+(no matches)
+
+## command 3 (wrapper + adapter check, scratch Lake project /home/user/wt-frr3-scratch/adapt, same toolchain/packages)
+# FRR files: closure of RequestProject.Jorgenson.OmegaAdjKaehler.AffineSections copied byte-identically from origin/claude/gifted-allen-66nogn at f77213dcd (unchanged at a68839cb9); verified below with git show | sha256sum
+7396f69d6993377ed3b964a941d1a15aa628f0140d05ab221be120eefc7881df  RequestProject/Jorgenson/OmegaAdjKaehler/AffineSections.lean  (identical)
+55761c211b9cf85842e5057d3e99978906df77ab3d9dc08fc08d1563ffcdd055  RequestProject/Jorgenson/OmegaAdjKaehler/AffineTensor.lean  (identical)
+d65f53046cd18299c051797146d50861af6c7f017932d2819e440c2134132eb1  RequestProject/Archimedean/ComplexFibreChartSections.lean  (identical)
+9734491d8fcb4629704c1a0c3c526de535972b561648dc6ce16e99606b640791  RequestProject/Archimedean/ComplexFibreChartTensor.lean  (identical)
+5f16dd865c0697dc0f2f1abfb1af33c30d9d9b49bb8fe46345bf7ed10cc5f642  RequestProject/Archimedean/AffineSchemePoint.lean  (identical)
+39bf004c604b7667dad278d4140d149954119c4051be5cf567e67caf1cad7cb8  RequestProject/Archimedean/OriginalCurveSectionGeneration.lean  (identical)
+afd428cbcc3efc4580de325bbcc76b8d49dcd2c5e25f01a8b709f4885a4b30c4  RequestProject/Archimedean/AlgebraicFibres.lean  (identical)
+b134b17a4f500bf033364035907535ef806a8b21fc63793cb27536c3179cc04a  RequestProject/Archimedean/AffineComplexPoint.lean  (identical)
+4b779b4c538095658b8906477982e03e00cd51f3d4398713cf68d519e5a02c88  RequestProject/Archimedean/ProjectiveSectionGeneration.lean  (identical)
+b363a18337d63996eb386c64923957e70ee45228d14ab2d732739deb95a6cd2e  RequestProject/Round4E/ProjectiveCurve.lean  (identical)
+6b0a6f8725cc811732dac6f9ab3bb86066192a33267dda19afc8309e1228ea57  RequestProject/RelativeCanonical/PullbackLocalFramesCore.lean  (identical)
+9815badf92df1c18e05911f4dc490e817281e140c5578ecf4575d992081517fb  RequestProject/Archimedean/ProjectiveCoordinateGeneration.lean  (identical)
+1ff8a432f6ebf81b6e71a328fa33cad5f32bbecbec73319bf69009d16349d1e5  RequestProject/ProjectiveTwists/BasicSectionLocalization.lean  (identical)
+ee1d14fb6a785bd70b2531f6d76efc6097ad935bb1a3c843330856ee44e76b8b  RequestProject/Round4E/ProjectiveSpaceCover.lean  (identical)
+aac9124343908699d995e1ad471fae727e576d5e7703697c1833c08f34d54c8a  RequestProject/RelativeCanonical/PullbackUnit.lean  (identical)
+bbb5f7abaa9ac61b4a32869824d6d77d0225a98cd5e3aa5752da52502c31a650  RequestProject/ProjectiveTwists/CoordinateRatios.lean  (identical)
+bb4d02283efa914ddc6eb18c7252544e401c8d23d0857f5ada3cecab195e8076  RequestProject/ProjectiveTwists/LocalizationRestriction.lean  (identical)
+ea3b9ea1bc6b26c97f46b3e41fe022e29c58e28a3fe42d80cde364864df3aea8  RequestProject/Round4E/GradedPieces.lean  (identical)
+97e44e5f44ce34abbfdd7d0c67429a33d937c4b96cfeed36938078e8ff34bd68  RequestProject/ProjectiveTwists/FiniteChartGluing.lean  (identical)
+53573405aa1b577bd4be5167bdd525bd6c56fdcdfcaf3b9bef45871f3824ea6b  RequestProject/ProjectiveTwists/LocalizedDegree.lean  (identical)
+beb8909e7682e85f3193868a8c1958c21ebe70e08055b90b5c0576e16b7afd81  RequestProject/Geometry/TwoChartCharts.lean  (identical)
+13cc7b1e862862de44b5d6528975e6e0ca4852ec85c80b67efd1425b68740c6c  RequestProject/Geometry/TwoChartMorphisms.lean  (identical)
+62e7bdadd4b3d4736d4228beaea9b8ee0dafbfdf6251f28ace71fc11349c5fa9  RequestProject/Geometry/TwoChartGluing.lean  (identical)
+# our modules, copied from this commit:
+36e9efd1c0aad16b77cec3f7617f96fdad668fe1729da3ae10e0df588fbf88b7  RequestProject/Deligne/FRR/CPUKernel.lean  (identical)
+2e0bd02172fcb21b6b5952eba3d9718124971892bb69f6e3c9877294bc9eb4cd  RequestProject/Deligne/FRR/CPUCore.lean  (identical)
+1f72515b8916573189e5ef1e991348741c2064ec270b51a09e0974988e644932  RequestProject/Deligne/FRR/CPUAlgebraic.lean  (identical)
+981fc7e4cb2df5e60b651e560dea3bb8be4f77e975c8f27426dbfed9678f4f87  RequestProject/Deligne/FRR/CPUChain.lean  (identical)
+a4b49a823a49696fe5b24fdd2034b1429a435eeb4d26b5e5494f3b2d0c07c05a  RequestProject/Deligne/FRR/CPUStalk.lean  (identical)
+0d26e51e2632c581095ba91bfd34e9eb4a7b71ffec4cee3d327c7197c943383b  RequestProject/Deligne/FRR/CPUPointEval.lean  (identical)
+b52b0b5e16cf2f50ddc46b971abcda2541068698fe70773de97b7a4bb79f7869  RequestProject/Deligne/FRR/CPUPointSetup.lean  (identical)
+70431ce6990fad8a622dfdce0ce36b370322e4217fb6a6fcddc23881039ce50d  RequestProject/Deligne/FRR/CPUPoint.lean  (identical)
+# MOCK (not an FRR file; FRR's two definitions verbatim, see its header):
+851f3aa249735fca865f8ddfc6a7b5841b700c0db015a0ca633d346d84715b83  FaltingsArakelovAlgebraicMeromorphicLocalFormPoints.lean
+# verbatim check of the mock's FRR excerpts:
+lines 56,57 of P: contained verbatim
+lines 61,62 of P: contained verbatim
+lines 64,66 of P: contained verbatim
+lines 224,230 of L: contained verbatim
+lines 307,320 of L: contained verbatim
+ee409bf676fcdaedaeb50852a8f5e81bd640ff5419c2a9eff0f5025d600bd762  Patch/FaltingsArakelovComplexPointUniformizerScheme.lean
+cb199da4e146154917441cce613edfeb3809810783a7749060fa3b16c9de0344  Patch/FaltingsArakelovComplexPointUniformizer.lean
+cfa5c085452f46f715e69c5942afa9fe722e52473c65e654eb29bf5ce37c9dfa  Patch/AuditCPU.lean
+# root copy FaltingsArakelovComplexPointUniformizerScheme.lean identical to Patch/ version
+$ lake build FaltingsArakelovAlgebraicMeromorphicLocalFormPoints FaltingsArakelovComplexPointUniformizerScheme Patch.FaltingsArakelovComplexPointUniformizer
+Build completed successfully (3124 jobs).
+exit_code: 0
+$ lake env lean Patch/AuditCPU.lean
+'ArithCoh.Deligne.FRR.frrCPU_complexFibre_isAffineHom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrCPU_complexFibre_adjoin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrCPU_complexPointUniformizer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Faltings.RR.arakelovComplexPointUniformizer_holds' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit_code: 0
+# docs/consumer_patches/FaltingsArakelovComplexPointUniformizerScheme.lean is byte-identical to Patch/FaltingsArakelovComplexPointUniformizerScheme.lean
+# docs/consumer_patches/FaltingsArakelovComplexPointUniformizer.lean is byte-identical to Patch/FaltingsArakelovComplexPointUniformizer.lean
+
+## source scan of the patches
+(no matches)
+
+## axiom check: every 'depends on axioms' line is within [propext, Classical.choice, Quot.sound]
+(all within)
