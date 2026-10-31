@@ -194,10 +194,13 @@ The chain `H⁰(X,O_X) = O_K` ⇒ `X_v` connected ⇒ chain form, step by step:
 3. Components: the closures of the vertical primes over `v` cover `f⁻¹(v)` and are nonempty closed
    subsets of it (finitely many: `F.components`). Then `chain_of_isPreconnected`. **Proved**
    (the topological step); the covering statement is **open** (consumer-branch API).
-4. Meeting ⇒ positive term: `x ∈ Y ∩ Z` ⇒ `ℓ(O_x/(I_Y+I_Z))` finite and `≥ 1` (it is `1` at a
-   node by N13-L; in general `I_Y + I_Z` is `𝔪_x`-primary in a 2-dim regular local ring) and
-   `log #κ(x) > 0`. **Open** (consumer-branch API; the private `actualRRPrimeIdealAt` must be
-   identified with the height-one prime `I_Y A_x`).
+4. Meeting ⇒ positive term: `x ∈ Y ∩ Z` ⇒ `ℓ(O_x/(I_Y+I_Z))` finite and `≥ 1`.
+   *Algebra proved*: `length_quot_sup_finite_pos` (RequestProject/Deligne/Noether/NodeMeetLength.lean;
+   Noetherian local, `dim ≤ 2`, distinct height-one primes ⇒ `ℓ < ∞`, `toNat ≥ 1`; receipt
+   `verification/universal_weierstrass/RECEIPT_2026-10-31_N13ML_meet_length.txt`, audit
+   `Verification/DeligneN13MLAudit.lean`, 1 declaration, [propext, Classical.choice, Quot.sound]).
+   *Open*: `log #κ(x) > 0`, and identifying the private `actualRRPrimeIdealAt C p x` with a
+   height-one prime of `O_{X,x}` (consumer-branch API).
 
 ### N13-node — what remains open
 
@@ -301,7 +304,7 @@ Next steps, in order of feasibility:
 
 ## Handoff (worker wN, second session, 2026-10-31)
 
-New local commits on `wN` (not pushed): N13L (`252f1d48d`), N13FC + docs (this commit).
+New local commits on `wN` (not pushed): N13L (`252f1d48d`), N13FC + docs (`bc120d835`), N13ML.
 Order-of-work status: (1) local algebra **done** (N13-L). (2) connectedness: end steps done
 (N13-FC); Zariski connectedness itself is open and large (formal functions). (3) the hyperelliptic
 `PicCT[2] ≅ 𝔽₂^{2g}` is **false** as stated (see the N07 correction) — not attempted further;

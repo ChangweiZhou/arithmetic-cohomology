@@ -1,0 +1,22 @@
+# Receipt (targeted: the listed modules' oleans were deleted and rebuilt; imports are covered by earlier receipts)
+date_utc: 2026-10-31T02:49:17Z
+git_head_before_commit: bc120d835102e496db258da382c853b92df7490f
+lean: Lean (version 4.28.0, x86_64-unknown-linux-gnu, commit 7e01a1bf5c70fc6167d49c345d3bf80596e9a79b, Release)
+lake: Lake version 5.0.0-src+7e01a1b (Lean version 4.28.0)
+mathlib checkout HEAD: 8f9d9cff6bd728b17a24e163c9402775d9e6a365
+
+## sha256 of checked sources
+b4caa2409e94092dae10bcf61f0a821b4c569674a64b68fa17078c11520f01a2  RequestProject/Deligne/Noether/NodeMeetLength.lean
+4d94a13a5d34260c61e5b8de0d40b0b6eb03b16a1f5140293968a82fe7957b1f  Verification/DeligneN13MLAudit.lean
+
+## command 1: lake build RequestProject.Deligne.Noether.NodeMeetLength
+✔ [2017/2017] Built RequestProject.Deligne.Noether.NodeMeetLength (2.6s)
+Build completed successfully (2017 jobs).
+exit_code: 0
+
+## command 2: lake env lean Verification/DeligneN13MLAudit.lean
+'ArithCoh.Deligne.Noether.length_quot_sup_finite_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit_code: 0
+
+## source scan: grep -nwE sorry|admit|axiom|unsafe|implemented_by|native_decide (lines containing #print axioms removed)
+(no matches)
