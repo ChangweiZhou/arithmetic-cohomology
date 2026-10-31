@@ -464,3 +464,20 @@ New local commits on `wN` (not pushed): N13NG (this commit).
   `Y ∩ Z = {x}` from `nodeCount = 1`, `(Y,Z) = log q_v`, multiplicity one from reducedness;
   `(Y,Y) = (Z,Z) = −log q_v` in the adapter from the consumer's A01 row zero (consumed as given).
   Adapter `docs/consumer_patches/FaltingsModuliNodeGeometryDischarge.lean` uncompiled (disk).
+* Order-of-work (2) N12 order formula `ord_{Δ_j} = c_j + Y²`: **not proved; analysed, still
+  open.** What the tree has: `drr_curve_ii` / `drr_curve_theta` (DRRCurve.lean) are `R`-linear
+  isomorphisms for a `P1Cover R` with `PrincipalTraceDual P` (and Mumford `μ`) over an arbitrary
+  base ring `R`. Over a DVR `R` they are isomorphisms over all of `Spec R`, so their order at the
+  closed point is `0`. The `Y²` term cannot come from them. It is the order of the canonical
+  rational section of `⟨O(Y), O(Y)⟩` on the **regular** model, and the `P1Cover` charts of a
+  degenerating `y² = f(x)` (MonogenicHyperelliptic) are not regular at a separating node whose
+  thickness is `> 1`. The minimal framework the formula needs:
+  1. orders of generic isomorphisms of invertible modules over a DVR, additive under `⊗`/`∘`
+     (algebra, small);
+  2. a regular semistable model over the DVR with fibre `Y ∪ Z` (blow-up of the node of the
+     hyperelliptic chart model to thickness one, or a model given abstractly), with `ω_{X/S}`
+     and DRR for it (our `drr_curve` is only for the chart model);
+  3. Deligne pairings of vertical divisors: `ord⟨O(Y), M⟩ = deg(M|_Y)`, hence
+     `ord⟨O(Y),O(Y)⟩ = Y² = −1` (N13-NG gives `Y² = −1` on the actual arithmetic surface);
+  4. Faltings' extension with coefficients `c_i`, which needs `M̄_g` (N12 global, research-scale).
+  Items 2–4 are each a separate large development; none was started.
