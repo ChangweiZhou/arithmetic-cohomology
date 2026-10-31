@@ -162,7 +162,46 @@ conclusion. Its inputs are `hSmooth` and FRR's `e = omegaAdjKaehlerIso C σ hSmo
 `c = (1, n, …, nᴺ)`, so that `ℓ₀/Xᵢ` avoids the minimal primes of every `Γ(Wᵢ)`, and `ℓ₁` avoids `V(ℓ₀/Xᵢ)`.
 `V(ℓ₀/Xᵢ)` is finite by `D1.finite_primes` (`Deligne/DimOne.lean`; `LocCyc` makes `Q/Q²` cyclic, and Krull's
 principal ideal theorem then gives `ht Q ≤ 1`). Finiteness and torsion-freeness of the chart rings are from M12.
-**Handoff after M13 (open items, exact).**
+**Proved (T3, receipt `verification/universal_weierstrass/RECEIPT_2026-10-31_A06T3_h0_rank_reduction.txt`).**
+Target 3, version (3a), is **stated** and **reduced**, not proved. Namespace `ArithCoh.Deligne.A06.T3`.
+FRR had no Lean Prop for target 3. **`H1OmegaDualTarget C`** (`Deligne/A06T3Reduction.lean`) is the exact (3a) shape:
+`Module.IsTorsionFree (𝓞 K) (HR (baseHom C.f) 𝒪 1) → Nonempty (HR (baseHom C.f) (omegaAdj C) 1 ≃ₗ[𝓞 K]
+Module.Dual (𝓞 K) (HR (baseHom C.f) 𝒪 0)) ∧ Module.IsTorsionFree (𝓞 K) (HR (baseHom C.f) (omegaAdj C) 1)`.
+Proved pieces:
+* `h0UnitEquiv C hGI : H⁰(X, 𝒪) ≃ₗ[𝓞_K] 𝓞_K`, `h0UnitDualEquiv : H⁰(X, 𝒪)^∨ ≃ₗ 𝓞_K` (`Deligne/A06T3H0.lean`;
+  `X` integral and `GeometricallyIrreducible (genericFibreMap C)`, FRR's `X.integral`, `X.geomIrred`). The route is
+  N13's `Noether.exists_injective_global_toFrac` (`Γ(X, 𝒪) ↪ K`) plus integral closedness of `𝓞_K`.
+* `h1Omega_finite`; `h1Omega_isTorsionFree_of_equiv` (the torsion-free half follows from the iso);
+  **`h1OmegaDual_iff_trace`**: the target conclusion holds iff `finrank_{𝓞_K} H¹(X, ω) = 1`, `H¹(X, ω)` is
+  torsion-free, and some `t : H¹(X, ω) →ₗ[𝓞_K] 𝓞_K` is surjective (`bijective_of_surjective_of_finrank_eq_one`,
+  `Deligne/A06T3Lattice.lean`). `surjective_iff_forall_maximal`: surjectivity of `t` is `t ≢ 0 mod v` for every `v`.
+* `finrank_h0_unit_eq_h1_omega_proof C σ hSmooth e` (`Deligne/A06T3XSigma.lean`): `h⁰(X_σ, 𝒪) = h¹(X_σ, ω)`, the
+  other degree of M13. On the M13 chart, `hr0Equiv` handles `𝒪`. For `ω`, `hr1Equiv` uses `omega_affine_H1`
+  (quasicoherent, so `H¹` vanishes on affines) and then `SerreData.finrank_h1_dual_eq_h0`.
+* **`h1Omega_finrank_eq_one C σ hGI hSmooth e b0 b1`** (`Deligne/A06T3Rank.lean`): `finrank_{𝓞_K} H¹(X, ω) = 1`.
+  Here `b0`, `b1` are FRR's `arithmeticPointH0/H1 C₀ σ L hL` (exact types match, with
+  `Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra`), and `e = omegaAdjKaehlerIso C σ hSmooth`.
+  **`h1OmegaDualTarget_of_surjectiveTrace C σ hGI hSmooth e b0 b1 htr : H1OmegaDualTarget C`**.
+**Handoff after T3 (open items, exact).**
+7. The **one missing theorem** is the argument `htr` of `h1OmegaDualTarget_of_surjectiveTrace`:
+   `Module.IsTorsionFree (𝓞 K) (HR (baseHom C.f) 𝒪 1) → Module.IsTorsionFree (𝓞 K) (HR (baseHom C.f) (omegaAdj C) 1) ∧
+   ∃ t : HR (baseHom C.f) (omegaAdj C) 1 →ₗ[𝓞 K] 𝓞 K, Function.Surjective t`.
+   This is relative duality over `𝓞_K` in degree one, and it is research-scale. It is the only content left: rank,
+   finiteness, `H⁰ = 𝓞_K` and the lattice algebra are done. Route, per prime `v` of `𝓞_K` with residue field `k(v)`:
+   (a) `H¹(X, ω) ⊗ k(v) ≅ H¹(X_v, ω_v)`. This holds because `H²` vanishes on the fibres, so top cohomology commutes
+   with base change. Not in the repo.
+   (b) Duality on the Gorenstein fibre `X_v` over the finite field `k(v)`: `h¹(X_v, ω_v) = h⁰(X_v, 𝒪)`. The M3–M13
+   chart route needs `k` algebraically closed of char 0 (`TF`, `D1`, `res_const`), so a new route is needed. Base
+   change to `k(v)‾` may work.
+   (c) `H¹(X, 𝒪)` torsion-free ⇔ `H⁰(X, 𝒪) ⊗ k(v) ≅ H⁰(X_v, 𝒪)` for all `v`, by cohomology and base change; with
+   `h0UnitEquiv` this gives `h⁰(X_v, 𝒪) = 1`. With (a) and (b), `dim H¹(X, ω) ⊗ k(v) = 1 =` generic rank, so
+   `H¹(X, ω)` is projective of rank one, hence torsion-free.
+   (d) A trace `t` that is nonzero mod every `v`. One option: the generic trace `H¹(X_K, ω_K) → K` (from the X_K
+   duality in `FRR/ZDual*`, worker wt-frr1), shown integral and compatible with the fibre traces of (b). Without
+   `t`, (a)–(c) only give an invertible module, whose class in `Pic 𝓞_K` need not be trivial.
+   FRR consumption is unchanged: X02/N11/`hlam1` and E09 step 4 need `H¹(X, ω) ≅ 𝓞_K`. By `h1OmegaDual_iff_trace` and
+   `h0UnitDualEquiv`, that is equivalent to the target.
+**Handoff after M13 (superseded by T3 for target 3: (3a) chosen, statement fixed, all but `htr` done).**
 6. Target 3 over `𝓞_K`: `H¹(X, omegaAdj) ≅ H⁰(X, 𝒪)^∨` together with torsion-freeness. Not started.
    **Warning: the statement is false in general and needs a hypothesis.** `𝓞_K` is a Dedekind domain, so
    `Rf_*𝒪 ≅ H⁰ ⊕ H¹[−1]`. Duality `Rf_*ω[1] ≅ RHom(Rf_*𝒪, 𝓞_K)` then gives

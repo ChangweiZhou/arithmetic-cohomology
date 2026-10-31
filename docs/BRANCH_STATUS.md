@@ -361,6 +361,26 @@ Consumer adapter `docs/consumer_patches/FaltingsModuliBoundaryCoefficientsOneCon
 cannot be stated at the canonical `N` until FRR defines `lambdaOmega`, `lambdaOmega2`,
 `thetaNorm`, `detNorm`.** See `docs/FALTINGS_NOETHER_MODULI_ROWS.md` § N12-C.
 
+## Claude worker A06 T3, 2026-10-31: target 3 (3a) stated; `H⁰(X, 𝒪) = 𝓞_K`, `rank H¹(X, ω) = 1`, reduction to a surjective trace
+
+Proved (axioms [propext, Classical.choice, Quot.sound]; receipt
+`verification/universal_weierstrass/RECEIPT_2026-10-31_A06T3_h0_rank_reduction.txt`, audit
+`Verification/DeligneA06T3Audit.lean`; namespace `ArithCoh.Deligne.A06.T3`):
+* Lattice algebra (`Deligne/A06T3Lattice.lean`): `dual_isTorsionFree`, `isTorsionFree_of_equiv_dual`,
+  `dualEquivOfEquivSelf`, **`bijective_of_surjective_of_finrank_eq_one`** (finite torsion-free rank one, `t : M ↠ R`
+  ⇒ `t` bijective), `surjective_iff_forall_maximal`, `finrank_tensor_eq`.
+* `Deligne/A06T3H0.lean` (`X` integral, generic fibre geometrically irreducible): `global_finite`,
+  `algebraMap_global_bijective`, **`h0UnitEquiv : H⁰(X, 𝒪) ≃ₗ[𝓞_K] 𝓞_K`**, **`h0UnitDualEquiv : H⁰(X, 𝒪)^∨ ≃ₗ 𝓞_K`**.
+* `Deligne/A06T3Reduction.lean`: **`H1OmegaDualTarget C`** (the exact (3a) statement: `H¹(X,𝒪)` torsion-free ⇒
+  `H¹(X, omegaAdj) ≃ₗ[𝓞_K] Dual H⁰(X, 𝒪)` ∧ `H¹(X, omegaAdj)` torsion-free); `h1Omega_finite`;
+  **`h1OmegaDual_iff_trace`** (target conclusion ⇔ rank 1 ∧ torsion-free ∧ ∃ surjective `t : H¹(X, ω) → 𝓞_K`).
+* `Deligne/A06T3XSigma.lean`: **`finrank_h0_unit_eq_h1_omega_proof C σ hSmooth e`**: `h⁰(X_σ, 𝒪) = h¹(X_σ, ω)` (the
+  other degree of M13), same inputs as `arakelovAlgebraicSerreDualityRank_proof`.
+* `Deligne/A06T3Rank.lean`: **`h1Omega_finrank_eq_one`** (`finrank_{𝓞_K} H¹(X, ω) = 1`, from `hSmooth`, `e` and FRR's
+  base-change maps `arithmeticPointH0/H1` passed as `b0`, `b1`), **`h1OmegaDualTarget_of_surjectiveTrace`**.
+**Target 3 is NOT proved.** Open (exact): `htr : H¹(X,𝒪) torsion-free → H¹(X,ω) torsion-free ∧ ∃ t : H¹(X,ω) →ₗ[𝓞_K] 𝓞_K
+surjective` (relative duality over `𝓞_K` in degree one). See the A06 handoff in `docs/DELIGNE_FORMALIZATION_STATUS.md`.
+
 ## Claude worker A06 M13, 2026-10-31: `arakelovAlgebraicSerreDualityRank_proof` (chart of `X_σ` constructed)
 
 Proved (axioms [propext, Classical.choice, Quot.sound]; receipt

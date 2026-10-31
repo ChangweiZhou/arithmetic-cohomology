@@ -1,0 +1,52 @@
+# Receipt (A06, targeted: listed modules' oleans deleted and rebuilt; imports covered by lake)
+date_utc: 2026-10-31T20:28:17Z
+git_head_before_commit: d49e7e8bf34d9cad1e785d983cc31866ddb59723
+lean: Lean (version 4.28.0, x86_64-unknown-linux-gnu, commit 7e01a1bf5c70fc6167d49c345d3bf80596e9a79b, Release)
+lake: Lake version 5.0.0-src+7e01a1b (Lean version 4.28.0)
+mathlib checkout HEAD: 8f9d9cff6bd728b17a24e163c9402775d9e6a365
+
+## sha256 of checked sources
+832990675059b849eec653565e6ba012ac764767091c8cc400def7ed5c016583  RequestProject/Deligne/A06T3Lattice.lean
+fbb7ca15b6a53d983dda83bf9a9d9e2dd244ef625f3642ef216acd9f9280484c  RequestProject/Deligne/A06T3H0.lean
+1095baf42160b8ed5a46eb3140d84169d1eb79fbcec2f52d9553c590e62a62a3  RequestProject/Deligne/A06T3Reduction.lean
+0d394e8e50e84aeeff7c770f32659c7822592a0c81125c64d78cf7c25a21a8bf  RequestProject/Deligne/A06T3XSigma.lean
+e5aa88a7deda3af936c40f80425ddb94af2826175517106709a717026f9d499a  RequestProject/Deligne/A06T3Rank.lean
+767ada10508686a93ffe7d06c98d8d65543bdd8156d3d4f32ad97a54ad3b7dd1  Verification/DeligneA06T3Audit.lean
+
+## command 1: lake build RequestProject.Deligne.A06T3Lattice RequestProject.Deligne.A06T3H0 RequestProject.Deligne.A06T3Reduction RequestProject.Deligne.A06T3XSigma RequestProject.Deligne.A06T3Rank
+Build completed successfully (8415 jobs).
+exit_code: 0
+
+## command 2: lake env lean Verification/DeligneA06T3Audit.lean
+'ArithCoh.Deligne.A06.T3.dual_isTorsionFree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.A06.T3.isTorsionFree_of_equiv_dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.A06.T3.dualEquivOfEquivSelf' depends on axioms: [propext, Quot.sound]
+'ArithCoh.Deligne.A06.T3.bijective_of_surjective_of_finrank_eq_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Deligne.A06.T3.surjective_iff_forall_maximal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.A06.T3.finrank_tensor_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.A06.T3.global_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.A06.T3.algebraMap_global_bijective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.A06.T3.unitSectionsEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.A06.T3.h0UnitEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.A06.T3.h0UnitDualEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.A06.T3.H1OmegaDualTarget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.A06.T3.h1Omega_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.A06.T3.h1Omega_isTorsionFree_of_equiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.A06.T3.h1OmegaDual_iff_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.A06.T3.h1OmegaDualTarget_of_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.A06.T3.h1OmegaDualTarget_of_complexRank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.A06.T3.omega_affine_H1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.A06.T3.finrank_h0_unit_eq_h1_omega_of_dualChart' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Deligne.A06.T3.finrank_h0_unit_eq_h1_omega_proof' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.A06.T3.h1Omega_finrank_eq_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.A06.T3.h1OmegaDualTarget_of_surjectiveTrace' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+exit_code: 0
+
+## source scan: grep -nwE sorry|admit|axiom|unsafe|implemented_by|native_decide (lines containing #print axioms removed)
+(no matches)
