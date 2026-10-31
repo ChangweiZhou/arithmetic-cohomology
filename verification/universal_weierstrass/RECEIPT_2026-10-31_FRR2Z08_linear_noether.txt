@@ -1,0 +1,58 @@
+# Receipt (targeted: the listed modules' oleans were deleted and rebuilt; imports are covered by earlier receipts)
+date_utc: 2026-10-31T15:50:50Z
+git_head_before_commit: 5447989f4084e866661b18f3e4fca47af9554ea2
+lean: Lean (version 4.28.0, x86_64-unknown-linux-gnu, commit 7e01a1bf5c70fc6167d49c345d3bf80596e9a79b, Release)
+lake: Lake version 5.0.0-src+7e01a1b (Lean version 4.28.0)
+mathlib checkout HEAD: 8f9d9cff6bd728b17a24e163c9402775d9e6a365
+
+## sha256 of checked sources
+30812d59f4c215bccc755de0b78beb2bdefe14c66a2e35ed52d5a51540a32b46  RequestProject/Deligne/FRR/AffineRootIntegral.lean
+63081d1d4331193ee552355aa9c59a876c2963dcadee3c031ca58974c7e9f222  RequestProject/Deligne/FRR/LinearNoether.lean
+51857b0719eee1628e42ed71eccc9a8eee581b672e78c86a9726a1b2518b9fa3  RequestProject/Deligne/FRR/IntegralKrullDim.lean
+12ff6431eae40c43f872b925d6b64c5ea13795232e6d57a081704576762781b6  RequestProject/Deligne/FRR/CharacterCount.lean
+41a5789de4d5e5a08f22d1fe8cf2460399794e2a3a3882abf6721421ffea119a  RequestProject/Deligne/FRR/ZetaFiniteProjection.lean
+a65fee68550ee1e2431d2b9ca10e37b78b745a3b0d3ba66bc66c121b26228e5e  Verification/DeligneFRR2Z08Audit.lean
+
+## command 1: lake build RequestProject.Deligne.FRR.AffineRootIntegral
+✔ [8026/8026] Built RequestProject.Deligne.FRR.AffineRootIntegral (10s)
+Build completed successfully (8026 jobs).
+exit_code: 0
+
+## command 2: lake build RequestProject.Deligne.FRR.LinearNoether
+✔ [8027/8027] Built RequestProject.Deligne.FRR.LinearNoether (14s)
+Build completed successfully (8027 jobs).
+exit_code: 0
+
+## command 3: lake build RequestProject.Deligne.FRR.IntegralKrullDim
+✔ [8026/8026] Built RequestProject.Deligne.FRR.IntegralKrullDim (7.2s)
+Build completed successfully (8026 jobs).
+exit_code: 0
+
+## command 4: lake build RequestProject.Deligne.FRR.CharacterCount
+✔ [8026/8026] Built RequestProject.Deligne.FRR.CharacterCount (8.3s)
+Build completed successfully (8026 jobs).
+exit_code: 0
+
+## command 5: lake build RequestProject.Deligne.FRR.ZetaFiniteProjection
+✔ [8030/8030] Built RequestProject.Deligne.FRR.ZetaFiniteProjection (12s)
+Build completed successfully (8030 jobs).
+exit_code: 0
+
+## command 6: lake env lean Verification/DeligneFRR2Z08Audit.lean
+'ArithCoh.Deligne.FRR.isIntegral_of_affine_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.linearNoether_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.ringKrullDim_le_of_isIntegral_of_injective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Deligne.FRR.card_le_of_agree_on_subalgebra' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.finiteProjection_of_infinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.faltingsZetaSubvarietyFiniteProjection_proof' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+exit_code: 0
+
+## source scan: grep -nwE sorry|admit|axiom|unsafe|implemented_by|native_decide (lines containing #print axioms removed)
+(no matches)
+
+## axiom check: every line 'depends on axioms' must be a subset of [propext, Classical.choice, Quot.sound]
+axioms_ok: yes (6 declarations checked)
