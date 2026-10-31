@@ -158,6 +158,7 @@ theorem faltingsTheorem7a (hmin : FaltingsModuliMinimal N X)
   · intro 𝔭 p hp
     have := actualRRFibreDivisor_mult_pos X.C₀ X.regular 𝔭 p
       ((actualRRFibreDivisor_mem_support_iff X.C₀ X.regular 𝔭 p).mp hp)
+    dsimp only
     omega
   · intro 𝔭 p hp
     exact actualRRFibreDivisor_vertical X.C₀ X.regular 𝔭 p hp
@@ -169,12 +170,12 @@ theorem faltingsTheorem7a (hmin : FaltingsModuliMinimal N X)
         ((((actualRRFibreDivisor X.C₀ X.regular 𝔭).1 p).toNat : ℕ) : ℤ) •
           finitePrime (RR.Prime X.C₀) (InfinitePlace K) p =
         actualRRFibreDivisor X.C₀ X.regular 𝔭 := by
-      rw [← actualRRFibre_hodgeDivisor_eq X.C₀ X.regular 𝔭]
+      conv_rhs => rw [← actualRRFibre_hodgeDivisor_eq X.C₀ X.regular 𝔭]
       apply Prod.ext
       · simp only [Prod.fst_sum, Prod.smul_fst, finitePrime, includeFinite,
-          faltingsHodgeFibreDivisor, Finsupp.smul_single, smul_eq_mul, mul_one]
+          Hodge.faltingsHodgeFibreDivisor, Finsupp.smul_single, smul_eq_mul, mul_one]
       · simp only [Prod.snd_sum, Prod.smul_snd, finitePrime, includeFinite,
-          faltingsHodgeFibreDivisor, smul_zero, Finset.sum_const_zero]
+          Hodge.faltingsHodgeFibreDivisor, smul_zero, Finset.sum_const_zero]
     rw [hsum, faltingsTheorem7a_fibre_pair_zero N X hgen hconst 𝔭]
     norm_num
 
@@ -198,3 +199,10 @@ theorem faltingsTheorem7a_of_balance (hmin : FaltingsModuliMinimal N X)
   exact faltingsTheorem7a N X hmin hgen ⟨f, hf, hz f⟩ (fun x hx => hz _)
 
 end ArithCoh.Faltings.Noether
+
+#print axioms ArithCoh.Faltings.Noether.faltingsTheorem7a
+#print axioms ArithCoh.Faltings.Noether.faltingsTheorem7a_of_balance
+#print axioms ArithCoh.Faltings.Noether.faltingsTheorem7a_fibre_pair_zero
+#print axioms ArithCoh.Deligne.FRR.frrE08_self_pair_zero
+#print axioms ArithCoh.Deligne.FRR.frrE08_formal_self_pair_zero
+#print axioms ArithCoh.Deligne.FRR.frrE08_pair_infiniteFibre_zero
