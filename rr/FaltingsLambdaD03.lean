@@ -537,6 +537,97 @@ theorem xSigma_chain_norm {ν : ComplexFibreAnalyticDivisor C σ → ℝ} (hν :
     rw [htm, Matrix.det_transpose, Matrix.det_nonsing_inv, Ring.inverse_eq_inv', norm_inv]
   have hX : ν (subPt 0 Q) * volAbs ((dG).incΩ 0 Q ∘ ηΩ) = ‖M.det‖⁻¹ := by
     rw [← hbot, hvη, ← mul_assoc, hnorm, one_mul]
+  -- residue values along the chain
+  have hEm1 : ∀ m < gS, chainDiv D' Qs m (Qs m) = 1 := fun m hm =>
+    (chainDiv_apply_cases hcp (k := m) hm.le (Qs m)).2.2.2.1 m
+      (Finset.mem_Ico.2 ⟨le_rfl, hm⟩) rfl
+  have hQsm : ∀ m (hm : m < gS), Qs m = Pt ⟨m, hm⟩ := fun m hm => by simp [Qs, hm]
+  set τ : ℕ → ℂ := fun m => deriv ((φ (complexFibreRRChartAt (hSmooth := hSmooth) (Qs m))).symm.trans
+    (φ (atlasChartIdx (SP) (Qs m)).val)) (φ (complexFibreRRChartAt (hSmooth := hSmooth) (Qs m)) (Qs m))
+  have hτ : ∀ m, τ m ≠ 0 := by
+    intro m
+    have hi := complexFibreRRChartAt_mem (hSmooth := hSmooth) (Qs m)
+    have hj : Qs m ∈ (φ (atlasChartIdx (SP) (Qs m)).val).source := mem_atlasChartIdx (SP) _
+    refine complexFibreFrameTransition_deriv_ne_zero C σ hSmooth O _ _ ⟨(φ _).map_source hi, ?_⟩
+    change (φ _).symm (φ _ (Qs m)) ∈ _
+    rw [(φ _).left_inv hi]; exact hj
+  have hresv : ∀ m (hm : m < gS), (dG).res (chainDiv D' Qs m) (Qs m) (ωC m) = τ m := by
+    intro m hm
+    change xSigmaRes (chainDiv D' Qs m) (Qs m) (ωC m) = _
+    rw [xSigmaRes_eq_value C σ hSmooth (by rw [subPt_apply_self, hEm1 m hm]; ring) (ωC m)
+      (ηΩ ⟨m, hm⟩) ?_]
+    · rw [omega0_value_chart C σ hSmooth _ (Qs m) _ _
+        (complexFibreRRChartAt_mem (hSmooth := hSmooth) _) (mem_atlasChartIdx (SP) _)]
+      have h1 := hηval ⟨m, hm⟩ ⟨m, hm⟩
+      rw [if_pos rfl, ← hQsm m hm] at h1
+      rw [h1, one_mul]
+    · filter_upwards [complexFibreRR_eventually_ne_not_mem (S := T0)
+        (xSigma_centre_mem (hSmooth := hSmooth) (Qs m))] with w hw
+      exact hωC m hm _ w hw.1 hw.2
+  have hresne : ∀ m (hm : m < gS), (dG).res (chainDiv D' Qs m) (Qs m) ≠ 0 := by
+    intro m hm h
+    apply hτ m
+    rw [← hresv m hm, h]; rfl
+  -- dimensions
+  have hLall : ∀ n m, m + n = gS → finrank ℂ ((dG).L (chainDiv D' Qs m)) = 0 := by
+    intro n
+    induction n with
+    | zero => intro m hm; simp only [add_zero] at hm; subst hm; rw [hEg]; exact hLQ
+    | succ n ih =>
+      intro m hm
+      have hl : (dG).lead (chainDiv D' Qs m) (Qs m) = 0 := by
+        rcases (dG).jump (chainDiv D' Qs m) (Qs m) with ⟨_, h⟩ | ⟨h, _⟩
+        · exact absurd h (hresne m (by omega))
+        · exact h
+      rw [← ih (m + 1) (by omega)]
+      exact (LinearEquiv.ofBijective _ ((dG).incL_bijective_of_omegaJump hl)).finrank_eq.symm
+  have hΩQ : finrank ℂ ((dG).Ω (subPt 0 Q)) = gS := by
+    have hr : (dG).res 0 Q = 0 := (dG).res_eq_zero_of_lead hl0
+    rw [← (LinearEquiv.ofBijective _ ((dG).incΩ_bijective_of_lJump hr)).finrank_eq]
+    exact hgfin.symm
+  have hΩall : ∀ k ≤ gS, finrank ℂ ((dG).Ω (chainDiv D' Qs k)) = finrank ℂ ((dG).Ω D') + k := by
+    intro k
+    induction k with
+    | zero => intro _; rfl
+    | succ k ih =>
+      intro hk
+      rw [show chainDiv D' Qs (k + 1) = subPt (chainDiv D' Qs k) (Qs k) from rfl,
+        finrank_Ω_step _ _ _ (hresne k (by omega)), ih (by omega)]
+      ring
+  have hΩD : finrank ℂ ((dG).Ω D') = 0 := by
+    have := hΩall gS le_rfl
+    rw [hEg, hΩQ] at this
+    omega
+  -- fibre weights
+  have hne : ∀ R y, y ≠ R → GA y R ≠ 0 := fun R y hy =>
+    (xSigmaGreen_pos' C σ hSmooth P A hConnected y R (Ne.symm hy)).ne'
+  have hκv : ∀ m (hm : m < gS), (dG).κ (chainDiv D' Qs m) (Qs m) =
+      xSigmaResNorm (hSmooth := hSmooth) (GA) (Qs m) ^ (-1 : ℤ) *
+        ((∏ l ∈ Finset.Ico (m + 1) gS, GA (Qs l) (Qs m)) * (GA Q (Qs m))⁻¹) := by
+    intro m hm
+    change xSigmaFibreWeight (hSmooth := hSmooth) (GA) _ _ = _
+    rw [xSigmaFibreWeight_eq_of_subset (GA) (hsupp m hm.le) (Qs m), hEm1 m hm]
+    congr 1
+    change wProd (GA) T0 (Qs m) (chainDiv D' Qs m) = _
+    rw [chainDiv_eq_Ico Qs Q hm.le, wProd_sub (hne _), wProd_sum (hne _), wProd_single,
+      Finset.prod_eq_prod_Ico_succ_bot hm, wProd_single]
+    have h1 : Qs m ∉ T0.erase (Qs m) := Finset.notMem_erase _ _
+    have h2 : Q ∈ T0.erase (Qs m) :=
+      Finset.mem_erase.2 ⟨fun h => hcp.ne m hm h.symm, by simp [T0]⟩
+    rw [if_neg h1, if_pos h2, one_mul, div_eq_mul_inv]
+    congr 1
+    refine Finset.prod_congr rfl fun l hl => if_pos (Finset.mem_erase.2 ⟨fun h => ?_, ?_⟩)
+    · have := hcp.inj l (Finset.mem_Ico.1 hl).2 m hm h
+      have := (Finset.mem_Ico.1 hl).1
+      omega
+    · simp only [T0, Finset.mem_union, Finset.mem_image, Finset.mem_range]
+      exact Or.inl ⟨l, (Finset.mem_Ico.1 hl).2, rfl⟩
+  -- the chain
+  have hch := hν.chain D' Qs ωC hΩD gS (fun m hm => hLall (gS - m) m (by omega))
+    (fun m hm => hresne m hm)
+  rw [hvol, show ν (chainDiv D' Qs gS) = ν (subPt 0 Q) by rw [hEg], hX,
+    Finset.prod_congr rfl (fun m hm => hκv m (Finset.mem_range.1 hm)),
+    Finset.prod_congr rfl (fun m hm => by rw [hresv m (Finset.mem_range.1 hm)])] at hch
   sorry
 
 end ChainNorm
