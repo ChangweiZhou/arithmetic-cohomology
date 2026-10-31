@@ -1,7 +1,7 @@
 module
 
 public import RequestProject.Faltings.Elliptic.ModularEta
-public import RequestProject.Faltings.Elliptic.PortJacobiThetaNullEta
+public import RequestProject.Jorgenson.ForwardJacobiThetaNullEta
 public import Mathlib.NumberTheory.ModularForms.LevelOne
 
 /-!
@@ -30,7 +30,7 @@ open scoped Real MatrixGroups Manifold
 
 namespace ArithCoh.Faltings.Elliptic
 
-open JacobiPort
+open ArithCoh.Jorgenson.ForwardJacobi
 
 /-- `Δ(τ) = η(τ)^24`. -/
 def faltingsEllipticDelta (τ : ℂ) : ℂ := ModularForm.eta τ ^ 24

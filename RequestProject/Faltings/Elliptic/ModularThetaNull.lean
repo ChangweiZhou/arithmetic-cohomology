@@ -16,7 +16,7 @@ With `θ(τ, z) = jacobiTheta₂ z τ` and `Δ = η²⁴`, for `Im τ > 0`:
 
 Faltings proves these by noting that both sides are cusp forms of weight 12. We prove the
 unpowered Jacobi identities directly from the Jacobi triple product (ported in
-`PortJacobiTripleProduct`) and Euler's identity `∏(1 + x^n) ∏(1 - x^{2n-1}) = 1`; the derivative
+`RequestProject.Jorgenson.ForwardJacobiTripleProduct`, vendored byte-identically) and Euler's identity `∏(1 + x^n) ∏(1 - x^{2n-1}) = 1`; the derivative
 at the odd half-period comes from the factorisation
 `θ(τ, (1+τ)/2 + u) = (1 - e^{-2πiu}) · F(u)` with `F` continuous.
 -/
@@ -28,7 +28,7 @@ open scoped Real
 
 namespace ArithCoh.Faltings.Elliptic
 
-open JacobiPort
+open ArithCoh.Jorgenson.ForwardJacobi
 
 theorem faltingsElliptic_eulerE_ne_zero {r : ℂ} (hr : ‖r‖ < 1) : eulerE r ≠ 0 := by
   unfold eulerE
