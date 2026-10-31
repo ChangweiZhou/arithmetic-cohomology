@@ -1,0 +1,28 @@
+{
+ "slug": "faltings-green",
+ "date": "20261031",
+ "base": "5b63167a12e59b16f21159c7b91ed645e6212219",
+ "scope": "For the Faltings session (E07/6c): FaltingsEllipticPrintedGreenExpansion tau for Im tau > 0 (printed Fourier expansion of the genus-1 Green function, all z off the lattice including real z): Poisson rows, boundary log series via Dirichlet/Abel, product decomposition, row sums.",
+ "hypotheses": "None for 6c. 6a (analytic RR at g=0) not done: needs the meromorphic residue theorem.",
+ "audit_command": "lake env lean Verification/FaltingsSupportGreenAudit.lean",
+ "sources": {
+  "RequestProject/Faltings/Support/GreenExpansion.lean": "835047617a6bcb4d8b5441d52c3fbccf23a526d096b0f4583ab3c9488b6e0e39",
+  "RequestProject/Faltings/Support/GreenExpansionLog.lean": "25a2d01d6005bf24fb1656f92ca7ba507b723bd511d54f6380626f06b875212a",
+  "RequestProject/Faltings/Support/GreenExpansionPoisson.lean": "6635c1b7fa2b3e23217c1d077333a5798aa145b18f8254b4d2b4e34c7dafa0b1",
+  "RequestProject/Faltings/Support/GreenExpansionProduct.lean": "6ce30ab2462c461d5c248679cead00a419add2ef75c450b3fcb93f767cf58256",
+  "RequestProject/Faltings/Support/GreenExpansionRows.lean": "73b60ea5fa6c5bbe1880ee72ebfdb91c9a2c2eb327266b9447f90fd7eb2cb1e8",
+  "Verification/FaltingsSupportGreenAudit.lean": "9b2c90c76f85a02ba657cfc38baa7eb46c046b72ef5c507901544774b576ffdc"
+ },
+ "axiom_gate": {
+  "gate": "listed_axiom_receipts",
+  "expected_count": 28,
+  "observed_count": 28,
+  "missing": {},
+  "unexpected": {},
+  "violations": [],
+  "lean_errors": false,
+  "passed": true,
+  "scope": "Only declarations explicitly listed in the audit source."
+ },
+ "passed": true
+}
