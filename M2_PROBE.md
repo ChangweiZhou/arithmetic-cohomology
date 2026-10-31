@@ -63,3 +63,22 @@ private carriers and sheafTensor/sheafification coherence.
 
 Build times (lake, one slot): Local 10 s, Gauge 8 s, Divisor 23 s; the Divisor+Audit rebuild took 72 s
 (including the import load of FaltingsRRPublicNames). Every declaration takes under 5 s.
+
+## Status 2026-10-31: M2 proved (G1–G5 done)
+`frrCanonical_everyLineIsDivisorial : FrrCanonicalEveryLineIsDivisorial C hregular hdim` is proved, and
+`frrCanonical_riemannRoch` (rr/FaltingsCanonicalCartierRiemannRoch.lean) is unconditional. `#print axioms`
+shows only propext, Classical.choice, Quot.sound. The conditional versions in FaltingsCanonicalCartierDivisor
+were renamed `…_of_divisorial` / `…Of`.
+
+| file | lines | content | tl.sh |
+|---|---|---|---|
+| FaltingsCanonicalCartierKrull | 228 | DVR order hom `frrCanonicalOrd`; Krull unit criterion in a UFD | 5 s |
+| FaltingsCanonicalCartierPoints | 220 | germs to K(X); height-one primes of stalks ↔ codim-1 points; finite non-unit locus | 5 s |
+| FaltingsCanonicalCartierIdeal | 157 | frame generators of immersion ideals: uniformizer at p, unit off Z, transitions | 5 s |
+| FaltingsCanonicalCartierCocycle | 125 | `FrrCanonicalRep` (chart line bundles with rational cocycles): unit, tensor, inverse, gauge | 9 s |
+| FaltingsRRPublicNamesUnfold | 125 | the single bridge: public names and `rfl` unfoldings of `RR.divisorSheaf`, O(±p), prime ideals | 10 s |
+| FaltingsCanonicalCartierDivisorChart | 147 | O(-p), O(p), O(n p), O(D) as represented chart modules | 9 s |
+| FaltingsCanonicalCartierOrder | 154 | orders at codim-1 points; unit spreading; line-frame rational functions | 10 s |
+| FaltingsCanonicalCartierKrullStep | 115 | local step: f/∏τ^n is a unit of O_x | 9 s |
+| FaltingsCanonicalCartierProof | 179 | the assembly (G1–G5) | 10 s |
+| FaltingsCanonicalCartierRiemannRoch | 92 | unconditional M2 and RR | 8 s |
