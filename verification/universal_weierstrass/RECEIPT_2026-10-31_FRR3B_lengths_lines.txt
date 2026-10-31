@@ -1,0 +1,37 @@
+# Receipt (targeted: the listed modules' oleans were deleted and rebuilt)
+date_utc: 2026-10-31T15:55:47Z
+git_head_before_commit: 5e9a5b337fee6db5e441dddbec2e4ccacac968f7
+lean: Lean (version 4.28.0, x86_64-unknown-linux-gnu, commit 7e01a1bf5c70fc6167d49c345d3bf80596e9a79b, Release)
+mathlib checkout HEAD: 8f9d9cff6bd728b17a24e163c9402775d9e6a365
+
+## sha256 of checked sources
+cd57308983fbdd70ca48d1ae816031f724f11cdae2fc4271d068dbb88a1a5ca2  RequestProject/Deligne/FRR/LocalLengthCard.lean
+7f0839f8e995a7e80f3a447edba8837760d399dc1a84ac81c49ee56e18f3781e  RequestProject/Deligne/FRR/LocalLengthBaseChange.lean
+b9e39c718119c808e02a130363a1a24be56d87eef88fc0c5c956970b7edc5761  RequestProject/Deligne/FRR/LocalLengthStalk.lean
+d7c77b28c36a269cf1d546d51b70836b710a12097d7c53bb0db850f64a40d10e  RequestProject/Deligne/FRR/FractionalLinePullback.lean
+d92803f36726cd4eb476dbf47842e9d1498403473cafcfde2dcc58c1e7468607  Verification/DeligneFRR3BAudit.lean
+
+## command 1: lake build RequestProject.Deligne.FRR.LocalLengthCard RequestProject.Deligne.FRR.LocalLengthBaseChange RequestProject.Deligne.FRR.LocalLengthStalk RequestProject.Deligne.FRR.FractionalLinePullback
+✔ [3149/3152] Built RequestProject.Deligne.FRR.LocalLengthCard (5.1s)
+✔ [3150/3152] Built RequestProject.Deligne.FRR.FractionalLinePullback (5.0s)
+✔ [3151/3152] Built RequestProject.Deligne.FRR.LocalLengthBaseChange (3.9s)
+✔ [3152/3152] Built RequestProject.Deligne.FRR.LocalLengthStalk (4.5s)
+Build completed successfully (3152 jobs).
+exit_code: 0
+
+## command 2: lake env lean Verification/DeligneFRR3BAudit.lean
+'ArithCoh.Deligne.FRR.localLength_eq_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.localLength_simple_of_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.localLength_simple_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.localLength_ne_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.log_card_eq_sum_localLength' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.sum_localLength_baseChange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.length_quotient_map_eq_localLength' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.absNorm_map_ringOfIntegers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.absNorm_extendedHomₐ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.fractionalLine_pullback_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.cover_hProjection_fractional' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit_code: 0
+
+## source scan: grep -nwE sorry|admit|axiom|unsafe|implemented_by|native_decide (lines containing #print axioms removed)
+(no matches)

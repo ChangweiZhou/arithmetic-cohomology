@@ -20,6 +20,19 @@ Updated 2026-10-28 for `codex/mumford-branch` (newest entry first; the 2026-10-1
 This page is the branch's current navigation and proof-boundary summary;
 dated reports remain historical evidence.
 
+## Claude worker wF3 FRR3B, 2026-10-31: local intersection lengths as `log #` and their base change (A05); metrized-line pullback (Z17)
+
+Proved (axioms [propext, Classical.choice, Quot.sound]; receipt
+`verification/universal_weierstrass/RECEIPT_2026-10-31_FRR3B_lengths_lines.txt`, audit
+`Verification/DeligneFRR3BAudit.lean`), files `Deligne/FRR/LocalLength{Card,Stalk,BaseChange}.lean` and
+`Deligne/FRR/FractionalLinePullback.lean`:
+* `log_card_eq_sum_localLength`: `log #N = Σ_m ℓ_{R_m}(N_m) log #(R/m)`;
+* `length_quotient_map_eq_localLength`: stalk lengths `ℓ_A(A/KA)` equal `ℓ_{R_m}((R/K)_m)`;
+* `sum_localLength_baseChange`: local intersection sums scale by `[K':K]`;
+* `absNorm_extendedHomₐ`, `fractionalLine_pullback_degree`, `cover_hProjection_fractional` (FRR's `hProjection` on
+  `MetrizedFractionalLine`s; adapter `docs/consumer_patches/FaltingsMetrizedLinePullback.lean`, mock-checked).
+OPEN: the chart/residue-card identifications on FRR's private objects; `L|_E` and `(φ^*L)|_{E'} = π^*(L|_E)` from the
+surface; the higher-rank `H⁰` covolume (needs a Steinitz decomposition). See `docs/FALTINGS_FRR_ROWS.md`.
 ## Claude worker wF1, 2026-10-31: E09T, the Tate curve at the cusp (FRR row E09, step 2, local part)
 
 Proved (standard axioms; receipt `verification/universal_weierstrass/RECEIPT_2026-10-31_E09T_tate.txt`,

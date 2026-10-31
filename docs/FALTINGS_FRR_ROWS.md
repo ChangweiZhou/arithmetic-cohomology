@@ -7,8 +7,8 @@ come from FRR_ROADMAP_NOETHER.md on `claude/gifted-allen-66nogn`.
 
 ## A05 / X03: base change `O_K → O_{K'}` multiplies `(·,·)` and `χ` by `[K' : K]` (worker wF3)
 
-Status: **partial**. The arithmetic-curve (rank-one) and finite-module cores are proved. The surface
-level is open.
+Status: **partial**. The arithmetic-curve (rank-one), finite-module and local-length cores are proved.
+The surface level is open.
 
 Receipt `verification/universal_weierstrass/RECEIPT_2026-10-31_FRR3A_basechange_cover.txt`, audit
 `Verification/DeligneFRR3AAudit.lean`. Axioms: [propext, Classical.choice, Quot.sound].
@@ -47,6 +47,33 @@ OPEN:
 * base change of `μ_Ar`/Green data at infinity (M3);
 * flat base change of the `H⁰` lattice and of its Haar covolume in higher rank.
 
+FRR3B (receipt `verification/universal_weierstrass/RECEIPT_2026-10-31_FRR3B_lengths_lines.txt`, audit
+`Verification/DeligneFRR3BAudit.lean`; axioms [propext, Classical.choice, Quot.sound]), finite part of the pairing:
+* `RequestProject/Deligne/FRR/LocalLengthCard.lean`
+  * `localLength m N := ℓ_{R_m}(N_m)`, `localLength_eq_add`, `localLength_simple_self`/`_of_ne`, `localLength_ne_top`
+  * **`log_card_eq_sum_localLength`**: `log #N = Σ_{m ∈ s} ℓ_{R_m}(N_m) · log #(R/m)` for a finite `N` of finite
+    length, with `s ⊇ supp N`.
+* `RequestProject/Deligne/FRR/LocalLengthStalk.lean`
+  * **`length_quotient_map_eq_localLength`**: `ℓ_A(A/K A) = ℓ_{R_m}((R/K)_m)` for any `IsLocalization.AtPrime A m`.
+    The stalk is such an `A` (`IsAffineOpen.isLocalization_stalk`), and `I_x ⊔ J_x = (I ⊔ J)A`.
+* `RequestProject/Deligne/FRR/LocalLengthBaseChange.lean`
+  * **`sum_localLength_baseChange`**: for `N' ≃ O_K' ⊗ N`, the local length sum over `R'` equals
+    `[K':K]` times the one over `R`.
+* `RequestProject/Deligne/FRR/FractionalLinePullback.lean`
+  * `absNorm_extendedHomₐ : N(I O_K') = N(I)^{[K':K]}` (fractional ideals); `fractionalLine_pullback_degree`
+  * Adapter `docs/consumer_patches/FaltingsMetrizedLinePullback.lean` (uncompiled; mock-checked) gives
+    `ArithCoh.Faltings.Calculus.MetrizedFractionalLine.pullback` and `.pullback_arakelovDegree`
+    (`deg π^*T = [K':K] deg T`). This is X03 / A05 in rank one, stated on FRR's own line type.
+
+Remaining for the finite part of surface-level A05 (FRR side, uses private `actualRRPrimeIdealAt`):
+* a single affine chart containing the meeting support, or a sum over charts;
+* `surfacePointResidueCard C.X x = #(R/m_x)`;
+* `R'/(I+J)R' ≃ O_K' ⊗ R/(I+J)` on the base-changed chart (`Algebra.TensorProduct.quotIdealMapEquivTensorQuot`).
+Higher-rank `H⁰` covolume (item 3): NOT done. FRR's `actualRRHaarChi` takes an arbitrary realization `j`/`μ`.
+The route is FRR's χ additivity applied to `⊕ J_i`, plus the rank-one case, plus `card_tensor_ringOfIntegers_eq_pow`
+on torsion. It needs a decomposition `M ≅ ⊕ J_i ⊕ M_tors` (Steinitz), which Mathlib lacks, and torsion
+commuting with flat base change.
+
 ## Z17: the covering setup of Theorem 9 (worker wF3)
 
 Status: **partial**. The projection formula on horizontal divisors is proved in FRR's `hProjection` shape.
@@ -66,6 +93,14 @@ Scaffolding that `cover_hProjection` takes as inputs (OPEN):
   an `ArakelovDivisor`.
 * `hpull`: `(φ^*L)|_{E'} = π^*(L|_E)`, functoriality of restriction along `φ`.
 * `hμ`: the residue degree, with `d' = μ d` already from `closed_point_residue_degree_tower`.
+
+FRR3B, on FRR's own line type (same receipt as above):
+* **`cover_hProjection_fractional`** (`FractionalLinePullback.lean`): `hProjection`, where `hbase`/`hcover` are FRR's
+  `MetrizedFractionalLine.arakelovDegree` formula verbatim (they close by `rfl`), and `hpull` is split into
+  `hpullL : latt' (lift E) = extendedHomₐ (latt E)` and `hpullS : scale' (lift E) w = scale E (w.comap)`. Both are
+  `rfl` when `restr' (lift E) = (restr E).pullback` (adapter `FaltingsMetrizedLinePullback.lean`).
+Still OPEN (FRR / Del): producing `L|_E` as a `MetrizedFractionalLine` from the surface, and
+`(φ^*L)|_{E'} = (L|_E).pullback` for a covering φ. Both need φ on models.
 
 Not ours: d9 `FaltingsCoverSetup` (FRR Z lane), and φ on regular semistable models (Del).
 
