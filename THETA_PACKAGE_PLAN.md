@@ -1296,3 +1296,44 @@ Built (tl.sh clean, lb.sh OK, standard axioms only):
   `residueMetric`; proved directly from the residue field, `arakelovOmegaRegularPart_exp_eq` not needed).
 - D03 (degree g−1 part of Theorem 1) is NOT cheap: it needs λ(RΓ(O(D))) with the Theorem-1 insertion metric for
   complex-point divisors (item (1) of follow-up 23, est. 6–15k lines); the D04 cut does not provide it.
+
+### Status (follow-up 29, theta lane): Theorem 1 metric systems; insertion data of λ(RΓ(X_σ, O(D)))
+
+Built (tl.sh clean, lb.sh OK, no sorry/axiom; `Theta/AuditTheta8.lean` 17 decls, 45 s, axioms
+`[propext, Classical.choice, Quot.sound]` only):
+- `Surface/FaltingsLambdaLine.lean` (7 s): a metric on `Λ^{top}V ⊗ Λ^{top}W` is `a·|det v|·|det w|`
+  (`volAbs`, fixed `finBasis`; no exterior powers). `volAbs_eq_basis`, `volAbs_map`, **`volAbs_cons`**
+  (`|det(f, v')| = K|det v'||ℓ f|` for `V' = ker ℓ`), **`lJump_iff`**, **`omegaJump_iff`**: in both jump
+  cases the insertion isomorphism `λ(D) ≅ λ(D−P) ⊗ O(D)[P]` is an isometry for `a`, `b` iff `a = c·b`.
+- `Surface/FaltingsTheorem1System.lean` (7 s): `InsertionData` (spaces `L D`, `Ω D`, `incL`, `incΩ`,
+  `lead`, `res`, kernels, exactly-one-jump, fibre weight `κ`), `IsoAt` (Theorem 1 (iii) at `(D,P)`),
+  **`isoAt_iff`** / `insFactor`, `IsSystem`; **`IsSystem.unique`** (T1-U: two systems differ by one
+  common scalar), `eq_of_base`, `smul`, **`isSystem_square`** (the square identity every system
+  satisfies: the content of T1-W), **`IsSystem.chain`** (metric along a chain of Ω-jumps with
+  `L = 0`: `ν(E_k)|det F_k| Π κ = ν(D) Π |res_m ω_m|`, the p.402 computation), `lJump_one`,
+  **`IsSystem.swap`** (one-point move `D ↦ D − P + P'` in degree g−1: the λ-metric changes by the
+  ratio of `‖s‖_{O(E)}` at `P`, `P'`, `s` the section of `L(D+P')`).
+- `Surface/FaltingsLambdaXSigma.lean` (14 s): the concrete data on `X_σ` with MDol's `L(D)`, `Ω(D)`:
+  `germCoeff` (+ lemmas), `xSigmaOmega_order_chart`, `xSigmaOmegaRestrict`, `xSigmaOmegaMono`,
+  `xSigmaIncL`, `xSigmaIncΩ`, `xSigmaLead` (coeff. of `z^{−D(P)}`), `xSigmaRes` (coeff. of
+  `z^{D(P)−1}`, residue pairing with the fibre), **`xSigmaLead_ker`**, **`xSigmaRes_ker`**,
+  **`xSigma_jump`** (exactly one jump, from `complexFibreAnalyticRiemannRoch_all`; no residue theorem
+  needed), `xSigmaResNorm`, `xSigmaFibreWeight` (`‖dz‖_G(P)^{−D(P)} Π_{y≠P} G(y,P)^{D(y)}`, all in
+  `complexFibreRRChartAt P`), **`xSigmaInsertionData`** (G a parameter, positive off the diagonal,
+  positive residue metric), **`xSigma_system_unique`** (Theorem 1 uniqueness on `X_σ`).
+Not done (in order of use):
+1. **Existence (T1-W)**: a system exists iff the square identity holds for `insFactor` (discrete
+   Poincaré lemma on `ℤ^{(X)}`, combinatorial, ~0.3k) **and** the analytic square identity on `X_σ`
+   (the four jump-type combinations; mixed cases use the residue theorem; Faltings' "G(P,Q)=G(Q,P)").
+   Without it, statements "for every system ν" are conditional on T1-W.
+2. **D03 on the chain** (bridge only, ~0.6–1k): on `X_σ`, for a good configuration identify
+   `Ω(Σ_{j≥m}P_j − Q)` with forms vanishing at the remaining `P_j` (via `xSigmaIncΩ` into
+   `Ω(−Q) ≅ Ω(0)`: `L(−Q) = 0` and RR give the iso, no residue theorem), `xSigmaRes` with the value in
+   `complexFibreRRChartAt`, the chart change to the partition chart (`τ'` for forms, `|τ'|⁻¹` for
+   `‖dz‖`, cf. `resNorm_mul_deriv_eq_residue`), then `IsSystem.chain` + the L-jump at `(0,Q)` (κ = 1)
+   + `faltingsRatio_constant` give `ν(ΣP−Q) = ν(0)·c_δ/‖θ‖(ΣP−Q)` (normalisation `ν(0)` from
+   `‖1 ⊗ ω_ON∧‖ = 1`).
+3. **T1-i in degree g−1** via `IsSystem.swap` + the θ/section identity `‖θ‖(E − x) = c(E)·‖s‖_{O(E)}(x)`
+   (as `thetaGreen_Q_const`, generalised from `E = ΣP_j` to `E` with `h⁰(E) = 1`); this replaces the
+   X^r curvature argument of p.396–397 by one-point moves. Then (iii) reduces T1-i to degree g−1.
+4. T1-ii for general admissible `L` (needs T1-i to identify `L ≅ O(D)`).

@@ -151,9 +151,13 @@ theorem arakelovPrincipalLogAbs_localForm_off (f : C.X.functionFieldˣ) (w : Inf
         (complexRationalPointLift_inclusion C w.embedding V q _)]
     have h0 := (hWT q hq).1
     rw [hgT0 _ h0]
-    congr 3
-    apply complexRationalPointLift_eq
-    rw [complexRationalPointLift_inclusion, Φ.left_inv (hWs hq)]
+    have hpq : Φ.symm (Φ q) = q := Φ.left_inv (hWs hq)
+    have hl : ∀ (p p' : ComplexRationalPoint C w.embedding) (e : p = p') (hp : p.val default ∈ V)
+        (hp' : p'.val default ∈ V),
+        complexRationalPointLift C w.embedding V p hp =
+          complexRationalPointLift C w.embedding V p' hp' := by
+      intro p p' e _ _; subst e; rfl
+    rw [hl _ _ hpq]
 
 /-- **Named analytic Prop (local form at the points of `div f`).** -/
 def ArakelovPrincipalLogAbsLocalFormAtPoints (f : C.X.functionFieldˣ) : Prop :=
