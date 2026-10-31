@@ -101,6 +101,7 @@ theorem frrZConst_vertical_zero (q : RR.Prime C) (hq : ¬ (C.f q.1).asIdeal = �
   exact ⟨_, ⟨b, hb, rfl⟩, by
     rw [RR.actualRRFiniteOrdDivisor_apply]; exact RR.actualRRConstOrd_pos C hregular q b hb hbq⟩
 
+include hdim in
 /-- **(iii) on `X_K`**: `f ∈ K·L(φ_D) ↔ D + div f ≥ 0 at every horizontal prime` (`f ≠ 0`). -/
 theorem frrZ_mem_generic_iff (d : RR.Prime C →₀ ℤ) {V : C.X → C.X.Opens} (hxV : ∀ x, x ∈ V x)
     (B : ∀ p ∈ d.support, ∀ x, ModuleTrivialOn (immersionIdealSheaf (RR.primeImmersion C p)) (V x))
