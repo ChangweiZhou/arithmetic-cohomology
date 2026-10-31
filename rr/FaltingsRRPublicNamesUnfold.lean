@@ -284,3 +284,359 @@ theorem primeGenericDegree_eq_unitRank (p : RR.Prime C) (hp : (C.f p.1).asIdeal 
   (unfoldPrincipalDegree% actualRRPrimeGenericDegree_eq_original_unitRank) C hregular hdim p hp
 
 end ArithCoh.Faltings.RR
+
+/-! ## Appended for roadmap M5(g) (arch lane, rr/FaltingsRRPartitionIndependenceFull.lean)
+
+Public names for the private point-fibre Green datum of `FaltingsRRActualFiniteSignedPointGreenNorm`
+and for the pieces through which the frame partition `P` enters it:
+* `RR.horizontalGreenData` (the chosen Green frame/pole datum, a `Classical.choice` over
+  `RR.horizontalGreenDataType`, whose only `P`-dependence is the Cartier Green norm coefficient),
+  its coordinates and coefficient;
+* `RR.horizontalSupportCoordinates` (the selected support chart) with its rfl factorization
+  `RR.horizontalSupportCoordinates_eq` through `RR.horizontalSupportCoordinatesOf`, which only
+  sees the chart section `(RR.horizontalGreenData …).1` and a family of chart coordinates;
+* the datum carriers (`RR.PointGreenDatum` …) and the defining equations of the private
+  definitions (their `eq_n` lemmas, republished verbatim).
+-/
+local macro "pimPriv%" m:ident n:ident : term =>
+  return Lean.mkIdent (Lean.mkPrivateNameCore m.getId
+    (`ArithCoh.Faltings.RiemannRochConstruction ++ n.getId.eraseMacroScopes))
+local macro "pimEq%" m:ident n:ident : term => do
+  let i := Lean.mkIdent (Lean.mkPrivateNameCore m.getId
+    (`ArithCoh.Faltings.RiemannRochConstruction ++ n.getId.eraseMacroScopes))
+  `(@$i)
+
+namespace ArithCoh.Faltings.RR
+open AlgebraicGeometry CategoryTheory NumberField
+open ArithCoh.Curves ArithCoh.RelativeCanonical ArithCoh.Archimedean
+open scoped TensorProduct Classical
+
+section PartitionGreenDatum
+variable {K : Type} [Field K] [NumberField K]
+  (C : ProjectiveFlatRelativeCurve K) [IsIntegral C.X]
+  (hregular : ∀ y : C.X,
+    ((IsLocalRing.maximalIdeal (C.X.presheaf.stalk y)).spanFinrank : WithBot ℕ∞) =
+      ringKrullDim (C.X.presheaf.stalk y))
+  (hdim : ∀ y : C.X, ringKrullDim (C.X.presheaf.stalk y) ≤ 2)
+  (σ : K →+* ℂ)
+  (hSmooth : SmoothOfRelativeDimension 1 (genericFibreMap C))
+local instance pimPointTopology : TopologicalSpace (ComplexRationalPoint C σ) :=
+  complexRationalPointTopology C σ
+local instance pimSectionAlgebra (W : (complexFibre C σ).Opens) :
+    Algebra ℂ (ComplexFibreOpenSectionRing C σ W) :=
+  affineSectionAlgebra (complexFibreMap C σ) W
+
+/-- The carrier of the private point-fibre Green datum. -/
+abbrev PointGreenDatum (M : C.X.Modules) (q : ComplexRationalPoint C σ) : Type :=
+  (pimPriv% FaltingsRRActualFiniteSignedPointGreenNorm ActualRRPointGreenDatum) C σ M q
+
+abbrev PointGreenDatum.coordinate {M : C.X.Modules} {q : ComplexRationalPoint C σ}
+    (d : PointGreenDatum C σ M q) :
+    GeometricComplexPointFibre ((Scheme.Modules.pullback (complexFibreι C σ)).obj M) q.val ≃ₗ[ℂ]
+      ℂ :=
+  (pimPriv% FaltingsRRActualFiniteSignedPointGreenNorm ActualRRPointGreenDatum.coordinate) d
+
+abbrev PointGreenDatum.coefficient {M : C.X.Modules} {q : ComplexRationalPoint C σ}
+    (d : PointGreenDatum C σ M q) : ℝ :=
+  (pimPriv% FaltingsRRActualFiniteSignedPointGreenNorm ActualRRPointGreenDatum.coefficient) d
+
+variable (P : ComplexFibreFiniteFramePartition C σ hSmooth
+    (SheafOfModules.unit C.X.ringCatSheaf))
+  (A : ComplexFibreSmoothAreaDensity C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf))
+  (hConnected : PreconnectedSpace (ComplexRationalPoint C σ))
+
+/-- The private finite-list point-fibre Green datum (its Hermitian core is the public
+`actualRRFiniteSheafListPointCore`). -/
+abbrev finiteSheafListPointGreenDatum (d : RR.Prime C →₀ ℤ) (ps : List (RR.Prime C))
+    (q : ComplexRationalPoint C σ) :
+    PointGreenDatum C σ (finiteSheafList C hregular hdim d ps) q :=
+  (pimPriv% FaltingsRRActualFiniteSignedPointGreenNorm actualRRFiniteSheafListPointGreenDatum)
+    C hregular hdim σ hSmooth P A hConnected d ps q
+
+abbrev integerPrimePointGreenDatum (p : RR.Prime C) (z : ℤ) (q : ComplexRationalPoint C σ) :
+    PointGreenDatum C σ (integerPrimeSheaf C hregular hdim p z) q :=
+  (pimPriv% FaltingsRRActualFiniteSignedPointGreenNorm actualRRIntegerPrimePointGreenDatum)
+    C hregular hdim σ hSmooth P A hConnected p z q
+
+abbrev primePowerPointGreenDatum (p : RR.Prime C) (positive : Bool) (n : ℕ)
+    (q : ComplexRationalPoint C σ) :
+    PointGreenDatum C σ (primePower C hregular hdim p positive n) q :=
+  (pimPriv% FaltingsRRActualFiniteSignedPointGreenNorm actualRRPrimePowerPointGreenDatum)
+    C hregular hdim σ hSmooth P A hConnected p positive n q
+
+abbrev primeNegativePointGreenDatum (p : RR.Prime C) (q : ComplexRationalPoint C σ) :
+    PointGreenDatum C σ (primeNegative C p) q :=
+  (pimPriv% FaltingsRRActualFiniteSignedPointGreenNorm actualRRPrimeNegativePointGreenDatum)
+    C hregular hdim σ hSmooth P A hConnected p q
+
+abbrev primePositivePointGreenDatum (p : RR.Prime C) (q : ComplexRationalPoint C σ) :
+    PointGreenDatum C σ (primePositive C hregular hdim p) q :=
+  (pimPriv% FaltingsRRActualFiniteSignedPointGreenNorm actualRRPrimePositivePointGreenDatum)
+    C hregular hdim σ hSmooth P A hConnected p q
+
+abbrev horizontalNegativePointGreenDatum (p : RR.Prime C) (hp : (C.f p.1).asIdeal = ⊥)
+    (q : ComplexRationalPoint C σ) :
+    PointGreenDatum C σ (primeNegative C p) q :=
+  (pimPriv% FaltingsRRActualFiniteSignedPointGreenNorm actualRRHorizontalNegativePointGreenDatum)
+    C hregular hdim σ hSmooth P A hConnected p hp q
+
+/-! Defining equations of the private datum recursion, republished verbatim. -/
+theorem finiteSheafListPointGreenDatum_eq_1 : type_of%
+    (pimEq% FaltingsRRActualFiniteSignedPointGreenNorm actualRRFiniteSheafListPointGreenDatum.eq_1) :=
+  pimEq% FaltingsRRActualFiniteSignedPointGreenNorm actualRRFiniteSheafListPointGreenDatum.eq_1
+theorem finiteSheafListPointGreenDatum_eq_2 : type_of%
+    (pimEq% FaltingsRRActualFiniteSignedPointGreenNorm actualRRFiniteSheafListPointGreenDatum.eq_2) :=
+  pimEq% FaltingsRRActualFiniteSignedPointGreenNorm actualRRFiniteSheafListPointGreenDatum.eq_2
+theorem integerPrimePointGreenDatum_eq_1 : type_of%
+    (pimEq% FaltingsRRActualFiniteSignedPointGreenNorm actualRRIntegerPrimePointGreenDatum.eq_1) :=
+  pimEq% FaltingsRRActualFiniteSignedPointGreenNorm actualRRIntegerPrimePointGreenDatum.eq_1
+theorem integerPrimePointGreenDatum_eq_2 : type_of%
+    (pimEq% FaltingsRRActualFiniteSignedPointGreenNorm actualRRIntegerPrimePointGreenDatum.eq_2) :=
+  pimEq% FaltingsRRActualFiniteSignedPointGreenNorm actualRRIntegerPrimePointGreenDatum.eq_2
+theorem primePowerPointGreenDatum_eq_1 : type_of%
+    (pimEq% FaltingsRRActualFiniteSignedPointGreenNorm actualRRPrimePowerPointGreenDatum.eq_1) :=
+  pimEq% FaltingsRRActualFiniteSignedPointGreenNorm actualRRPrimePowerPointGreenDatum.eq_1
+theorem primePowerPointGreenDatum_eq_2 : type_of%
+    (pimEq% FaltingsRRActualFiniteSignedPointGreenNorm actualRRPrimePowerPointGreenDatum.eq_2) :=
+  pimEq% FaltingsRRActualFiniteSignedPointGreenNorm actualRRPrimePowerPointGreenDatum.eq_2
+theorem primeNegativePointGreenDatum_eq_1 : type_of%
+    (pimEq% FaltingsRRActualFiniteSignedPointGreenNorm actualRRPrimeNegativePointGreenDatum.eq_1) :=
+  pimEq% FaltingsRRActualFiniteSignedPointGreenNorm actualRRPrimeNegativePointGreenDatum.eq_1
+theorem primePositivePointGreenDatum_eq_1 : type_of%
+    (pimEq% FaltingsRRActualFiniteSignedPointGreenNorm actualRRPrimePositivePointGreenDatum.eq_1) :=
+  pimEq% FaltingsRRActualFiniteSignedPointGreenNorm actualRRPrimePositivePointGreenDatum.eq_1
+theorem horizontalNegativePointGreenDatum_eq_1 : type_of%
+    (pimEq% FaltingsRRActualFiniteSignedPointGreenNorm
+      actualRRHorizontalNegativePointGreenDatum.eq_1) :=
+  pimEq% FaltingsRRActualFiniteSignedPointGreenNorm actualRRHorizontalNegativePointGreenDatum.eq_1
+
+/-! The horizontal pieces. -/
+variable (p : RR.Prime C) (hp : (C.f p.1).asIdeal = ⊥)
+local instance pimHorizontalIntegral : IsIntegral (horizontalCartier C hregular hdim p hp).D :=
+  horizontalCartier_isIntegral C hregular hdim p hp
+attribute [local instance] RiemannRochConstruction.coordinateAlgebra
+local instance pimGenericField :
+    Field (RiemannRochConstruction.primeHorizontalGenericField C
+      (horizontalCartier C hregular hdim p hp)) :=
+  RiemannRochConstruction.primeHorizontalGenericField_field C _
+local instance pimGenericFinite :
+    FiniteDimensional K (RiemannRochConstruction.primeHorizontalGenericField C
+      (horizontalCartier C hregular hdim p hp)) :=
+  RiemannRochConstruction.primeHorizontalGenericField_finite C _
+local instance pimGenericSeparable :
+    Algebra.IsSeparable K (RiemannRochConstruction.primeHorizontalGenericField C
+      (horizontalCartier C hregular hdim p hp)) :=
+  RiemannRochConstruction.primeHorizontalGenericField_separable C _
+
+/-- Index type of the ordered complex support points of a horizontal prime. -/
+abbrev HorizontalSupportIndex : Type :=
+  Fin (RiemannRochConstruction.primeHorizontalOrderedPoints C
+    (horizontalCartier C hregular hdim p hp) σ).length
+
+/-- The `j`-th ordered complex support point. -/
+abbrev horizontalOrderedPoint (j : HorizontalSupportIndex C hregular hdim σ p hp) :
+    ComplexRationalPoint C σ :=
+  (pimPriv% FaltingsRRActualHorizontalPointGreenFrame actualRRHorizontalOrderedPoint)
+    C hregular hdim p hp σ j
+
+/-- The type of the chosen Green frame/pole datum at `j`, as a function of the Cartier Green
+norm coefficient `c` (the only place where the partition enters it). -/
+def horizontalGreenDataType (j : HorizontalSupportIndex C hregular hdim σ p hp)
+    (c : ∀ (W : (complexFibre C σ).Opens),
+      W ≤ (complexFibreChosenChart C σ hSmooth (horizontalOrderedPoint C hregular hdim σ p hp j)).affineOpen →
+      ∀ (a : ComplexFibreChartSectionRing C σ hSmooth
+        (horizontalOrderedPoint C hregular hdim σ p hp j)),
+      W = (complexFibre C σ).basicOpen a → ComplexFibreAffinePoint C σ W →
+      ComplexFibreOpenSectionRing C σ W → ℂ → ℝ) : Type :=
+  Σ (a : ComplexFibreChartSectionRing C σ hSmooth (horizontalOrderedPoint C hregular hdim σ p hp j)),
+    Σ (r : ComplexFibreAffinePoint C σ ((complexFibre C σ).basicOpen a)),
+      { t : ComplexFibreOpenSectionRing C σ ((complexFibre C σ).basicOpen a) //
+        let W := (complexFibre C σ).basicOpen a
+        let U : (complexFibre C σ).affineOpens :=
+          ⟨W, (complexFibreChosenChart C σ hSmooth
+            (horizontalOrderedPoint C hregular hdim σ p hp j)).isAffineOpen.basicOpen a⟩
+        t ∈ nonZeroDivisors (ComplexFibreOpenSectionRing C σ W) ∧
+        (horizontalOrderedPoint C hregular hdim σ p hp j).val.ker.ideal U = Ideal.span {t} ∧
+        Set.range (horizontalOrderedPoint C hregular hdim σ p hp j).val ⊆
+          (W : Set (complexFibre C σ)) ∧
+        0 < c W ((complexFibre C σ).basicOpen_le a) a rfl r t 0 }
+
+/-- The private chosen Green frame/pole datum. -/
+abbrev horizontalGreenData (j : HorizontalSupportIndex C hregular hdim σ p hp) :
+    horizontalGreenDataType C hregular hdim σ hSmooth p hp j
+      (complexFibreCartierGreenNormCoefficient C σ hSmooth P A hConnected
+        (horizontalOrderedPoint C hregular hdim σ p hp j)) :=
+  (pimPriv% FaltingsRRActualHorizontalPointGreenNorm actualRRHorizontalPointOriginalGreenData)
+    C hregular hdim p hp σ hSmooth P A hConnected j
+
+abbrev horizontalGreenCoordinates (j : HorizontalSupportIndex C hregular hdim σ p hp) :
+    GeometricComplexPointFibre (horizontalOrderedPoint C hregular hdim σ p hp j).val.ker.toModules
+      (horizontalOrderedPoint C hregular hdim σ p hp j).val ≃ₗ[ℂ] ℂ :=
+  (pimPriv% FaltingsRRActualHorizontalPointGreenNorm actualRRHorizontalPointOriginalGreenCoordinates)
+    C hregular hdim p hp σ hSmooth P A hConnected j
+
+abbrev horizontalGreenCoefficient (j : HorizontalSupportIndex C hregular hdim σ p hp) : ℝ :=
+  (pimPriv% FaltingsRRActualHorizontalPointGreenNorm actualRRHorizontalPointOriginalGreenCoefficient)
+    C hregular hdim p hp σ hSmooth P A hConnected j
+
+abbrev horizontalOtherGreenProduct (j : HorizontalSupportIndex C hregular hdim σ p hp) : ℝ :=
+  (pimPriv% FaltingsRRActualHorizontalArithmeticGreenFibre
+    actualRRHorizontalAffine_otherOriginalGreenProduct)
+    C p hdim hp σ hregular hSmooth P A hConnected j
+
+abbrev horizontalAllGreenProduct (q : ComplexRationalPoint C σ) : ℝ :=
+  (pimPriv% FaltingsRRActualHorizontalArithmeticAwayGreen
+    actualRRHorizontalAffine_allOriginalGreenProduct)
+    C p hdim hp σ hregular hSmooth P A hConnected q
+
+theorem horizontalOtherGreenProduct_eq (j : HorizontalSupportIndex C hregular hdim σ p hp) :
+    horizontalOtherGreenProduct C hregular hdim σ hSmooth P A hConnected p hp j =
+      ∏ k : HorizontalSupportIndex C hregular hdim σ p hp,
+        if horizontalOrderedPoint C hregular hdim σ p hp k =
+            horizontalOrderedPoint C hregular hdim σ p hp j then 1
+        else complexFibreMultiplicativeGreen C σ hSmooth P A hConnected
+          (horizontalOrderedPoint C hregular hdim σ p hp k)
+          (horizontalOrderedPoint C hregular hdim σ p hp j) := rfl
+
+theorem horizontalAllGreenProduct_eq (q : ComplexRationalPoint C σ) :
+    horizontalAllGreenProduct C hregular hdim σ hSmooth P A hConnected p hp q =
+      ∏ k : HorizontalSupportIndex C hregular hdim σ p hp,
+        complexFibreMultiplicativeGreen C σ hSmooth P A hConnected
+          (horizontalOrderedPoint C hregular hdim σ p hp k) q := rfl
+
+abbrev horizontalSupportPointGreenDatum (j : HorizontalSupportIndex C hregular hdim σ p hp) :
+    PointGreenDatum C σ (primeNegative C p) (horizontalOrderedPoint C hregular hdim σ p hp j) :=
+  (pimPriv% FaltingsRRActualFiniteSignedPointGreenNorm actualRRHorizontalSupportPointGreenDatum)
+    C hregular hdim σ hSmooth P A hConnected p hp j
+
+abbrev horizontalSupportCoordinates (j : HorizontalSupportIndex C hregular hdim σ p hp) :
+    GeometricComplexPointFibre ((Scheme.Modules.pullback (complexFibreι C σ)).obj
+      (primeNegative C p)) (horizontalOrderedPoint C hregular hdim σ p hp j).val ≃ₗ[ℂ] ℂ :=
+  (pimPriv% FaltingsRRActualHorizontalSelectedSupportCoordinate
+    actualRRHorizontalOriginalPrimeSupportCoordinates)
+    C hregular hdim p hp σ hSmooth P A hConnected j
+
+theorem horizontalSupportPointGreenDatum_coordinate
+    (j : HorizontalSupportIndex C hregular hdim σ p hp) :
+    (horizontalSupportPointGreenDatum C hregular hdim σ hSmooth P A hConnected p hp j).coordinate =
+      horizontalSupportCoordinates C hregular hdim σ hSmooth P A hConnected p hp j := rfl
+
+theorem horizontalSupportPointGreenDatum_coefficient
+    (j : HorizontalSupportIndex C hregular hdim σ p hp) :
+    (horizontalSupportPointGreenDatum C hregular hdim σ hSmooth P A hConnected p hp j).coefficient =
+      horizontalGreenCoefficient C hregular hdim σ hSmooth P A hConnected p hp j *
+        horizontalOtherGreenProduct C hregular hdim σ hSmooth P A hConnected p hp j := rfl
+
+/-- The original arithmetic tensor chart of an affine open `U` (private
+`actualRRHorizontalAffine_originalTensorChart`). -/
+abbrev horizontalTensorChart (U : C.X.Opens) (hU : IsAffineOpen U) :
+    letI : IsAffine U.toScheme := hU
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : Algebra (𝓞 K) (U.toScheme.presheaf.obj (Opposite.op ⊤)) :=
+      (U.ι ≫ C.f).sectionsAlgebra ⊤
+    Spec (CommRingCat.of (ℂ ⊗[𝓞 K] (U.toScheme.presheaf.obj (Opposite.op ⊤)))) ⟶
+      complexFibre C σ :=
+  (pimPriv% FaltingsRRActualHorizontalTensorChart actualRRHorizontalAffine_originalTensorChart)
+    C U hU σ
+
+/-- Chart coordinate families over the support chart section `X`: the data the selected
+support coordinate is read from, after the chart-availability choice. -/
+def horizontalSupportChartFamily (j : HorizontalSupportIndex C hregular hdim σ p hp)
+    (X : ComplexFibreChartSectionRing C σ hSmooth (horizontalOrderedPoint C hregular hdim σ p hp j)) :
+    Type :=
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : Algebra K ℂ := σ.toAlgebra
+  ∀ (U : C.X.Opens) (hU : IsAffineOpen U)
+    (_e : (immersionIdealSheaf (primeImmersion C p)).restrict U.ι ≅
+      SheafOfModules.unit U.toScheme.ringCatSheaf),
+    letI : IsAffine U.toScheme := hU
+    letI : Algebra (𝓞 K) (U.toScheme.presheaf.obj (Opposite.op ⊤)) :=
+      (U.ι ≫ C.f).sectionsAlgebra ⊤
+    letI : IsOpenImmersion (horizontalTensorChart C σ U hU) :=
+      (pimPriv% FaltingsRRActualHorizontalTensorChart
+        actualRRHorizontalAffine_originalTensorChart_open) C U hU σ
+    ∀ (W : (Spec (CommRingCat.of
+        (ℂ ⊗[𝓞 K] (U.toScheme.presheaf.obj (Opposite.op ⊤))))).affineOpens),
+      (∀ b : RiemannRochConstruction.primeHorizontalPointIndex K
+          (RiemannRochConstruction.primeHorizontalGenericField C
+            (horizontalCartier C hregular hdim p hp)),
+        RiemannRochConstruction.primeHorizontalOriginalPoint C
+            (horizontalCartier C hregular hdim p hp) σ b ≠
+          horizontalOrderedPoint C hregular hdim σ p hp j →
+          (RiemannRochConstruction.primeHorizontalOriginalPoint C
+            (horizontalCartier C hregular hdim p hp) σ b).val default ∉
+            ((show (complexFibre C σ).affineOpens from
+              ⟨(horizontalTensorChart C σ U hU) ''ᵁ W.1,
+                W.2.image_of_isOpenImmersion (horizontalTensorChart C σ U hU)⟩).1)) →
+      (show (complexFibre C σ).affineOpens from
+          ⟨(horizontalTensorChart C σ U hU) ''ᵁ W.1,
+            W.2.image_of_isOpenImmersion (horizontalTensorChart C σ U hU)⟩).1 ≤
+        (complexFibre C σ).basicOpen X →
+      Set.range (horizontalOrderedPoint C hregular hdim σ p hp j).val ⊆
+        (((show (complexFibre C σ).affineOpens from
+          ⟨(horizontalTensorChart C σ U hU) ''ᵁ W.1,
+            W.2.image_of_isOpenImmersion (horizontalTensorChart C σ U hU)⟩).1 :
+              (complexFibre C σ).Opens) : Set (complexFibre C σ)) →
+      GeometricComplexPointFibre ((Scheme.Modules.pullback (complexFibreι C σ)).obj
+        (primeNegative C p)) (horizontalOrderedPoint C hregular hdim σ p hp j).val ≃ₗ[ℂ] ℂ
+
+/-- The selected support coordinate as a function of the chart section `X` and of the chart
+coordinate family: the chart-availability choice depends on `X` only. -/
+def horizontalSupportCoordinatesOf (j : HorizontalSupportIndex C hregular hdim σ p hp)
+    (X : ComplexFibreChartSectionRing C σ hSmooth (horizontalOrderedPoint C hregular hdim σ p hp j))
+    (hX : Set.range (horizontalOrderedPoint C hregular hdim σ p hp j).val ⊆
+      ((complexFibre C σ).basicOpen X : Set (complexFibre C σ)))
+    (F : horizontalSupportChartFamily C hregular hdim σ hSmooth p hp j X) :
+    GeometricComplexPointFibre ((Scheme.Modules.pullback (complexFibreι C σ)).obj
+      (primeNegative C p)) (horizontalOrderedPoint C hregular hdim σ p hp j).val ≃ₗ[ℂ] ℂ := by
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : Algebra K ℂ := σ.toAlgebra
+  let UG : (complexFibre C σ).affineOpens :=
+    ⟨(complexFibre C σ).basicOpen X, (complexFibreChosenChart C σ hSmooth
+      (horizontalOrderedPoint C hregular hdim σ p hp j)).isAffineOpen.basicOpen X⟩
+  have av := RiemannRochConstruction.actualRRHorizontal_originalChart_available
+    C hregular hdim p hp σ (horizontalOrderedPoint C hregular hdim σ p hp j) UG.1 hX
+  choose U hU e W hqW hWG hAway using av
+  letI : IsAffine U.toScheme := hU
+  letI : Algebra (𝓞 K) (U.toScheme.presheaf.obj (Opposite.op ⊤)) :=
+    (U.ι ≫ C.f).sectionsAlgebra ⊤
+  exact F U hU e W hAway hWG hqW
+
+/-- The chart coordinate family of the selected support coordinate at the partition `P`. -/
+def horizontalSupportChartCoordinates (j : HorizontalSupportIndex C hregular hdim σ p hp) :
+    horizontalSupportChartFamily C hregular hdim σ hSmooth p hp j
+      (horizontalGreenData C hregular hdim σ hSmooth P A hConnected p hp j).1 :=
+  fun U hU e W hAway hWG hqW =>
+    (pimPriv% FaltingsRRActualHorizontalSelectedSupportCoordinate
+      actualRRHorizontalOriginalPrimeSupportCoordinatesAtChart)
+      C hregular hdim p hp σ hSmooth P A hConnected U hU e j W hAway hWG hqW
+
+/-- The selected support coordinate at `P`, read through `horizontalSupportCoordinatesOf`. -/
+def horizontalSupportCoordinatesAt (j : HorizontalSupportIndex C hregular hdim σ p hp) :
+    GeometricComplexPointFibre ((Scheme.Modules.pullback (complexFibreι C σ)).obj
+      (primeNegative C p)) (horizontalOrderedPoint C hregular hdim σ p hp j).val ≃ₗ[ℂ] ℂ :=
+  horizontalSupportCoordinatesOf C hregular hdim σ hSmooth p hp j
+    (horizontalGreenData C hregular hdim σ hSmooth P A hConnected p hp j).1
+    (horizontalGreenData C hregular hdim σ hSmooth P A hConnected p hp j).2.2.2.2.2.1
+    (horizontalSupportChartCoordinates C hregular hdim σ hSmooth P A hConnected p hp j)
+
+/-- **Factorization of the selected support coordinate** (rfl). -/
+theorem horizontalSupportCoordinates_eq (j : HorizontalSupportIndex C hregular hdim σ p hp) :
+    horizontalSupportCoordinates C hregular hdim σ hSmooth P A hConnected p hp j =
+      horizontalSupportCoordinatesAt C hregular hdim σ hSmooth P A hConnected p hp j :=
+  rfl
+
+theorem horizontalGreenCoordinates_eq_1 : type_of%
+    (pimEq% FaltingsRRActualHorizontalPointGreenNorm
+      actualRRHorizontalPointOriginalGreenCoordinates.eq_1) :=
+  pimEq% FaltingsRRActualHorizontalPointGreenNorm
+    actualRRHorizontalPointOriginalGreenCoordinates.eq_1
+
+theorem horizontalSupportAtChart_eq_1 : type_of%
+    (pimEq% FaltingsRRActualHorizontalSelectedSupportCoordinate
+      actualRRHorizontalOriginalPrimeSupportCoordinatesAtChart.eq_1) :=
+  pimEq% FaltingsRRActualHorizontalSelectedSupportCoordinate
+    actualRRHorizontalOriginalPrimeSupportCoordinatesAtChart.eq_1
+
+end PartitionGreenDatum
+end ArithCoh.Faltings.RR
