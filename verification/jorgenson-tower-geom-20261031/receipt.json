@@ -1,0 +1,32 @@
+{
+ "slug": "tower-geom",
+ "date": "20261031",
+ "base": "d3668812ed08e1b3b3d95eea5d00a0d6ecbb5f7d",
+ "scope": "Geometric step residuals proved: neck closing (embedded closure loops), closure periods, restriction of markings and arcs to lifted pairs, next-level arc avoidance and spin evenness; StepResiduals iff LevelAnalytic2 and LiftBilinearMarked; FayBaseDataEv for a supply from TorusArcResidual (proved) plus those two.",
+ "hypotheses": "LevelAnalytic2, LiftBilinearMarked (route D).",
+ "audit_command": "lake env lean Verification/JorgensonTowerGeomAudit.lean",
+ "sources": {
+  "RequestProject/Jorgenson/Degeneration/TowerFay2GeomArcProps.lean": "75343ed534bd88648cd52d3bd57b6f86ef13de573de5e4d331acb661705f19e3",
+  "RequestProject/Jorgenson/Degeneration/TowerFay2GeomAssembly.lean": "b6e8d520dbfde7f229774e2c89639f732f6d031b437628d05c7d640fde4cd2c2",
+  "RequestProject/Jorgenson/Degeneration/TowerFay2GeomClose.lean": "c7dd1236d30367d8cbdedff87d7f70d76a354afca871551f1c59d8badfeecff0",
+  "RequestProject/Jorgenson/Degeneration/TowerFay2GeomLift.lean": "d2977eb975d7d2bfb8b52853a66d6bba77f74eec9dc352ce74d69cf4475fbc8f",
+  "RequestProject/Jorgenson/Degeneration/TowerFay2GeomNeck.lean": "95f4e79e4d6b0c5d593bd46b78969a2abfbc4b96110111ac9a658ac677ae9971",
+  "RequestProject/Jorgenson/Degeneration/TowerFay2GeomPeriods.lean": "4c5c3641ec178f5cc422952bfb43c3aa295f907895255fa5bcceb185942a4b2a",
+  "RequestProject/Jorgenson/Degeneration/TowerFay2GeomRestrict.lean": "18b5d11c8873d2dbbbe79d64615ba9edf5ae065eadf4669cbd6c4728da07cc73",
+  "RequestProject/Jorgenson/Degeneration/TowerFay2GeomSpin.lean": "8a7f7a694fa7548bc5b24d2ae51197164fcc072305c12dbeae58a4d952493e46",
+  "RequestProject/Jorgenson/Degeneration/TowerFay2GeomStep.lean": "c13b21163c58bf67b718ed3f7b4b5e4cab3d377bf142933ed27e4571e265201f",
+  "Verification/JorgensonTowerGeomAudit.lean": "3d4a496df662b1bcaa9cdc3a52ea6c33952e08d9ed00311dc3c26d7f28c55f22"
+ },
+ "axiom_gate": {
+  "gate": "listed_axiom_receipts",
+  "expected_count": 30,
+  "observed_count": 30,
+  "missing": {},
+  "unexpected": {},
+  "violations": [],
+  "lean_errors": false,
+  "passed": true,
+  "scope": "Only declarations explicitly listed in the audit source."
+ },
+ "passed": true
+}
