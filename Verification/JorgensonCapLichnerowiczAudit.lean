@@ -1,0 +1,24 @@
+import RequestProject.Jorgenson.Gluing.CapLichnerowiczMode
+#print axioms ArithCoh.Jorgenson.Gluing.capPhi_hasDerivAt
+#print axioms ArithCoh.Jorgenson.Gluing.capPhiD_hasDerivAt
+#print axioms ArithCoh.Jorgenson.Gluing.capPhiDD_nonpos
+#print axioms ArithCoh.Jorgenson.Gluing.exp_two_capPhi
+#print axioms ArithCoh.Jorgenson.Gluing.capPhiDD_eq_laplacian
+#print axioms ArithCoh.Jorgenson.Gluing.capProfile'_curvature_eq
+#print axioms ArithCoh.Jorgenson.Gluing.capPhi_cyl
+#print axioms ArithCoh.Jorgenson.Gluing.capPhiD_cyl
+#print axioms ArithCoh.Jorgenson.Gluing.capPhiD_cap
+#print axioms ArithCoh.Jorgenson.Gluing.exp_sub_capPhi_le
+#print axioms ArithCoh.Jorgenson.Gluing.localDbar_capModeFn
+#print axioms ArithCoh.Jorgenson.Gluing.localDz_capModeFn
+#print axioms ArithCoh.Jorgenson.Gluing.capMode_separation
+#print axioms ArithCoh.Jorgenson.Gluing.capMode_equation_iff
+#print axioms ArithCoh.Jorgenson.Gluing.capModePotential_eq_riccati
+#print axioms ArithCoh.Jorgenson.Gluing.capModePotential_nonneg
+#print axioms ArithCoh.Jorgenson.Gluing.capConj_hasDerivAt
+#print axioms ArithCoh.Jorgenson.Gluing.capConjD_hasDerivAt
+#print axioms ArithCoh.Jorgenson.Gluing.capMode_energy_density
+#print axioms ArithCoh.Jorgenson.Gluing.capLichnerowicz_robin_nonneg
+#print axioms ArithCoh.Jorgenson.Gluing.capTip_of_regular
+#print axioms ArithCoh.Jorgenson.Gluing.capLichnerowicz_abs_capDtN_sub_le
+#print axioms ArithCoh.Jorgenson.Gluing.capLichnerowicz_nsCap_sum_le
