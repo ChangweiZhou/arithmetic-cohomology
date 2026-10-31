@@ -1,0 +1,28 @@
+{
+ "slug": "conv-bounds",
+ "date": "20261031",
+ "base": "ccf8bc75e824f053c16587469fc4994d2efa8f52",
+ "scope": "DtN inverse and R' trace-norm bounds from coercivity and a spectral gap, uniform in lambda; gap from h0 = 0 for each surface; hlead/hconst proved from the Laplace identity and domination (T7); gate without hlead/hconst; integrable decay profile; b reduced to inner-piece derivatives.",
+ "hypotheses": "Uniformity in m of gap, closedness constant, trace norm and HS norm on degenerating fibres and capped bases; concrete b (mu-derivatives of inner pieces, hX near lambda).",
+ "audit_command": "lake env lean Verification/JorgensonConvBoundsAudit.lean",
+ "sources": {
+  "RequestProject/Jorgenson/Gluing/ConvergenceBoundsDomination.lean": "afeb1b9600167520af980d5a276e46f4deaea65efbfef6b81672d82703aa1470",
+  "RequestProject/Jorgenson/Gluing/ConvergenceBoundsDtN.lean": "68abe205e5f23d1d2e0bc0370b3c0eb1dc2882542f517bddd42d5103d7ce76c2",
+  "RequestProject/Jorgenson/Gluing/ConvergenceBoundsGap.lean": "23e02337151a83f57b88c3c1cbf7099726318c1aa6171c97447f3f72b91b06d7",
+  "RequestProject/Jorgenson/Gluing/ConvergenceBoundsGate.lean": "998ce205a9ebaa2b551e283ff35f49ff6f6991e7a3a501f036b9d1e7bdb976b6",
+  "RequestProject/Jorgenson/Gluing/ConvergenceBoundsHeat.lean": "ad12bf846ad20d31902e1433382fe03c99bde92511fcd3a031d1f1c6ed4dd4a6",
+  "Verification/JorgensonConvBoundsAudit.lean": "b95e565cffe6ef506e20eaad549b454a5e3528fb31f56e64a356c734a04271c2"
+ },
+ "axiom_gate": {
+  "gate": "listed_axiom_receipts",
+  "expected_count": 30,
+  "observed_count": 30,
+  "missing": {},
+  "unexpected": {},
+  "violations": [],
+  "lean_errors": false,
+  "passed": true,
+  "scope": "Only declarations explicitly listed in the audit source."
+ },
+ "passed": true
+}
