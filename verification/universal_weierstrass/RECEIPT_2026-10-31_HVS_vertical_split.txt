@@ -1,0 +1,31 @@
+# Receipt (targeted: the listed module was built with lake build; audit run with lake env lean)
+date_utc: 2026-10-31T20:28:09Z
+git_head_before_commit: 6cf2620a03ccfa4bd764428c3bfbeec62ad5f843
+lean: Lean (version 4.28.0, x86_64-unknown-linux-gnu, commit 7e01a1bf5c70fc6167d49c345d3bf80596e9a79b, Release)
+mathlib checkout HEAD: 8f9d9cff6bd728b17a24e163c9402775d9e6a365
+
+## sha256 of checked sources
+a655344354b12a575cbddb842b1c64f94dc242dd476b25759c364ad12e68ac4d  RequestProject/Deligne/FRR/HodgeVerticalSolve.lean
+91a1d2f24f7cf5f270d1a02cec8981116a9bb5157cd06faf0501de56005927e9  Verification/DeligneHVSAudit.lean
+82c2a43384dd3f953309daca6078a266d57758d4ee488d6dfe931cca83e11331  docs/consumer_patches/FaltingsHodgeVerticalSplit.lean
+80b3b5621f63a69648123693d3ceba3c35d2605b688f94bc0e7ffea9224c8647  docs/consumer_patches/FaltingsHodgeAlmostAllIrreducible.lean
+
+## command 1: lake build RequestProject.Deligne.FRR.HodgeVerticalSolve
+✔ [1535/1535] Built RequestProject.Deligne.FRR.HodgeVerticalSolve (2.0s)
+Build completed successfully (1535 jobs).
+exit_code: 0
+
+## command 2: lake env lean Verification/DeligneHVSAudit.lean
+'ArithCoh.Deligne.FRR.frrHVS_ker_le_span' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrHVS_mem_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrHVS_clear_denominators' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrHVS_solve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrHVS_solve_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit_code: 0
+
+## source scan: grep -nwE sorry|admit|axiom|unsafe|implemented_by|native_decide (lines containing #print axioms removed)
+(no matches)
+
+## consumer patch docs/consumer_patches/FaltingsHodgeVerticalSplit.lean: SOURCE ONLY / UNCOMPILED (FRR closure not built here); FRR names read at origin/claude/gifted-allen-66nogn 152785fc7
+
+## consumer patch docs/consumer_patches/FaltingsHodgeAlmostAllIrreducible.lean: SOURCE ONLY / UNCOMPILED (FRR closure not built here); FRR names read at origin/claude/gifted-allen-66nogn 152785fc7

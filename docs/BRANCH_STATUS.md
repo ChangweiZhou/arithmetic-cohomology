@@ -20,6 +20,20 @@ Updated 2026-10-28 for `codex/mumford-branch` (newest entry first; the 2026-10-1
 This page is the branch's current navigation and proof-boundary summary;
 dated reports remain historical evidence.
 
+## Claude worker wF2, 2026-10-31: HFD/HVS, FRR's Hodge-index inputs `FaltingsHodgeFibreDegree`, `FaltingsHodgeVerticalSplit`, `FaltingsHodgeAlmostAllIrreducible`
+
+Proved (standard axioms; receipts `verification/universal_weierstrass/RECEIPT_2026-10-31_HFD_fibre_degree.txt`,
+`RECEIPT_2026-10-31_HVS_vertical_split.txt`, audits `Verification/DeligneHFDAudit.lean`, `Verification/DeligneHVSAudit.lean`),
+Mathlib only: `Deligne/FRR/HodgeFibreDegree.lean` (`frrHFD_of_primes`, `frrHFD_not_both`, `frrHFD_nonempty_place`),
+`Deligne/FRR/HodgeVerticalSolve.lean` (**`frrHVS_solve`**, `frrHVS_solve_real`: `M` symmetric integral, `M a = 0`, form
+vanishing only on `ℝ·a`, `a·b = 0` ⇒ `M z = m b`, `m > 0`, `z ∈ ℤⁿ`). Uncompiled FRR adapters (names at gifted-allen 152785fc7):
+`docs/consumer_patches/FaltingsHodgeFibreDegree.lean` (`faltingsHodgeFibreDegree_iff_horizontal`: the row ⇔ its horizontal-prime
+case, for every `F`; **`faltingsHodgeFibreDegree_not_double`: the row is FALSE for an arbitrary fibre input** (`F` or `2F` fails
+when `g ≠ 1`)), `FaltingsHodgeVerticalSplit.lean` (**`faltingsHodgeVerticalSplit_of_fibreDegree`**: `hfd` + almost-all
+irreducible ⇒ `hsplit`), `FaltingsHodgeAlmostAllIrreducible.lean` (**`faltingsHodgeAlmostAllIrreducible_of_singular_finite`**).
+OPEN: the horizontal identity `(F_v, q) = log N(v)·deg q` for the actual fibre (conservation of number = constant case of M5b's
+finite norm formula), and finiteness of the singular places (= N12-F). See `docs/FALTINGS_FRR_ROWS.md` § Hodge.
+
 ## Claude worker wF1, 2026-10-31: Z15N, a P1-chart of the generic fibre X_K with finite chart rings (row Z15 `hdual`, input (R1))
 
 Proved (standard axioms; receipt `verification/universal_weierstrass/RECEIPT_2026-10-31_Z15N_K_chart.txt`, audit
@@ -30,6 +44,7 @@ surjection X_σ → X_K), **`frrZKChart C σ hSmooth : SchemeP1Chart (baseHom (g
 X ∩ D+(l_i) on the arithmetic surface, U_i = ι⁻¹V_i), `frrZKChart_complex_sup` (σ-preimages cover X_σ). Finding: A06's `DimOne`
 (residue fields = k) does not transfer to K, and is not needed. Route evaluation and the exact remaining (R1)-(R4) items:
 docs/FALTINGS_FRR_ROWS.md § Z15 session 13.
+
 
 ## Claude worker wF1, 2026-10-31: Z15M, the lattice model of O(D) from its chart sections (row Z15 `hdual`, input (R2))
 

@@ -969,3 +969,60 @@ No hypothesis beyond FRR's (`C`, `[IsIntegral C.X]`).
     `arakelovComplexPointCenter` and `ArakelovComplexPointUniformizer` verbatim; FRR's real import (~2100 modules) not rebuilt.
 - Consequence for FRR: `arakelovPrincipal_pair_eq_zero_of_uniformizer` loses its `hP` input
   (`hP := RR.arakelovComplexPointUniformizer_holds C`); M5b there is then conditional only on the in-support balance `hS`.
+
+## Hodge · FRR's Hodge-index inputs (rr/FaltingsHodgeIndexInput.lean at gifted-allen 152785fc7, worker wF2)
+
+Consumers: `faltingsHodge_theorem4d` and siblings (rr/FaltingsHodgeIndexSignature.lean) take `hsplit`, `hfd`, `S`/`hS`.
+Compiled cores (Mathlib only, standard axioms): `RequestProject/Deligne/FRR/HodgeFibreDegree.lean`
+(receipt `RECEIPT_2026-10-31_HFD_fibre_degree.txt`, audit `Verification/DeligneHFDAudit.lean`),
+`RequestProject/Deligne/FRR/HodgeVerticalSolve.lean` (receipt `RECEIPT_2026-10-31_HVS_vertical_split.txt`,
+audit `Verification/DeligneHVSAudit.lean`). FRR-name adapters (uncompiled, FRR closure ~2100 modules) in `docs/consumer_patches/`.
+
+### H-FD `FaltingsHodgeFibreDegree N X F` — FALSE for arbitrary `F`; reduced to horizontal primes for every `F`
+
+* **Falsity as stated (F is a free parameter).** `FaltingsHodgeFullFibreInput` pins the components (all vertical primes over `v`)
+  but not the multiplicities: `faltingsHodgeFullFibreInput_double F` (multiplicities `2a_C`) is again a valid input
+  (`O(2F_v)|_C` has native degree `2·0`). `faltingsHodgeFibreDegree_not_double N X hgen hg F`: if `FaltingsModuliHasGenus N X g`,
+  `g ≠ 1`, the row fails for `F` or for its double (core `frrHFD_not_both`; witness `D = frrCanonicalOmegaRel`, `deg D = 2g − 2`
+  by `ArakelovPairingSpec.actual_fibre_right`; `log N(v) > 0`; a finite place exists, `frrHFD_nonempty_place`). By H03 every valid
+  `F` has multiplicities `λ_v·a_v` (radical of the fibre form), so the row holds at most for `λ_v = 1`, i.e. for the actual
+  `RR.actualRRFibreHodgeInput` (`div ϖ = h·F_v`). FRR should instantiate `F := fun v => RR.actualRRFibreHodgeInput X.C₀ X.regular X.dim v`.
+* **Proved reduction** `faltingsHodgeFibreDegree_iff_horizontal N X F` (every `F`): the row ⇔ `∀ v, ∀ q horizontal,
+  (F_v, q) = log N(v)·deg q`. Vertical `q` over `v`: `(F_v, q) = Σ_j (q, C_j) a_j = 0` (`faltingsHodge_fibreMatrix_row_zero`);
+  over `v' ≠ v`: `faltingsHodge_pair_vertical_distinct_places`; `deg q = 0`; archimedean part:
+  `faltingsHodge_pair_vertical_includeInfinite`; linear extension: core `frrHFD_of_primes`.
+* **OPEN (exactly):** for `F = RR.actualRRFibreHodgeInput` and horizontal `q`: `(F_v, q) = log N(v)·deg q`, i.e.
+  `Σ_C a_C·actualRRNativePrimeRestrictionDegree C q = rank_{𝓞_K} H⁰(q̄, O)` (conservation of number). Routes: (a) it is
+  `h⁻¹×` the constant case `f = ϖ`, `𝔭^h = (ϖ)`, of M5b's `ArakelovPrincipalFiniteNormFormula` (`(c, q) = log #Γ(c ∩ q)` is FRR's
+  `actualRRPrimeMeeting_log_card_eq_finiteIntersection`; needs R1 `Γ(q̄)` finite over `𝓞_K` and R4 local–global, R3 is proved;
+  `#(A/ϖA) = N(ϖ)^{rank A}` is FRR2N1); (b) from `hM5b` at `f = ϖ` (already a premise of `faltingsHodge_theorem4d`), given
+  `c_w(ϖ) = −log |ϖ|_w`: `arakelovLogAbs` of a constant at a complex point plus `ComplexRationalPoint X.C₀ σ` nonempty
+  (for `complexFibreGlobalAreaMeasure_real_univ_ne_zero`). Neither is in the tree.
+
+### H-VS `FaltingsHodgeVerticalSplit N X F` — PROVED from `hfd` and almost-all irreducibility
+
+`faltingsHodgeVerticalSplit_of_fibreDegree N X F hfd hirr` (`docs/consumer_patches/FaltingsHodgeVerticalSplit.lean`). At each
+reducible `v`: integral matrix `n_ij = deg(O(C_j)|_{C_i})` (`(C_i,C_j) = n_ij log N(v)`), `β_i = Σ_q D_q deg(O(q)|_{C_i})`,
+`M a = 0`, radical `ℝ·a` (H03 + connectedness from `X.geomIrred`), `a·β = (F_v, D)/log N(v) = 0` (`hfd`); core
+**`frrHVS_solve_real`** (`range_ℚ M = a^⊥` by symmetry and rank–nullity, then clear denominators) gives `m_v`, `z_v`; then
+`m = Π m_v`. At irreducible `v` the single component `p` has `a_p (p, D) = (F_v, D) = 0`. Since `theorem4d` already takes `hfd`
+and `S`/`hS` (= `FaltingsHodgeAlmostAllIrreducible`), its `hsplit` premise is redundant. No content beyond H-FD and H-AI remains.
+
+### H-AI `FaltingsHodgeAlmostAllIrreducible X` — reduced to finiteness of the singular places
+
+`faltingsHodgeAlmostAllIrreducible_of_singular_finite X hfin`
+(`docs/consumer_patches/FaltingsHodgeAlmostAllIrreducible.lean`), `hfin : {v | (faltingsNoetherFibreSingularSet X.C₀ v).Nonempty}.Finite`:
+two components over `v` meet (first step of FRR's connectedness chain, positive finite intersection ⇒ nonempty meeting support),
+and a meeting point is singular on `X_v` (Deligne `meet_mem_fibreSingularSet`). What `FaltingsModuliSurface` provides and is used:
+`integral`, `dim`, `geomIrred`. **OPEN:** `hfin` (= N12-F, docs/FALTINGS_NOETHER_MODULI_ROWS.md): `smooth` (generic fibre)
+spreads out — Mathlib has `Scheme.Hom.isOpen_smoothLocus` and `Algebra.IsSmoothAt.of_formallySmooth_fiber`; still needed:
+flatness/finite presentation instances for `X.C₀.f`, properness ⇒ the image of the non-smooth locus is closed and misses the
+generic point, and smooth ⇒ regular fibre stalk (N12F1's test algebra). `semistable` does not help (it allows nodes everywhere).
+
+### H-T5 `FaltingsTheorem5BaseChange g N` — not attempted
+
+Analysis only: it constrains the free slot `N.omegaHat` across fields (`(ω̂', ω̂') = e·(ω̂, ω̂)`); at a non-canonical `N` the
+archimedean coefficients of `ω̂` at `K'` are unconstrained by `eOmegaHat` and change `(ω̂', ω̂')` by `2 Σ_w r_w ε_w (2g − 2)`, so the
+row is meaningful only at the canonical `N` (M5ce, undefined). At that `N` it needs the minimal regular model of `X ⊗ 𝓞_{K'}`
+(E09 resolution of the `A_n` points), `ω_{X'} = π^*ω_X` (crepant for semistable), and the splitting of `D_{K'}` into sections.
+H05, H12: skipped (as instructed).

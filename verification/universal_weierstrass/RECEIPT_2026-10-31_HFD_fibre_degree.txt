@@ -1,0 +1,28 @@
+# Receipt (targeted: the listed module was built with lake build; audit run with lake env lean)
+date_utc: 2026-10-31T20:28:09Z
+git_head_before_commit: 6cf2620a03ccfa4bd764428c3bfbeec62ad5f843
+lean: Lean (version 4.28.0, x86_64-unknown-linux-gnu, commit 7e01a1bf5c70fc6167d49c345d3bf80596e9a79b, Release)
+mathlib checkout HEAD: 8f9d9cff6bd728b17a24e163c9402775d9e6a365
+
+## sha256 of checked sources
+d228713e5c68ca9fe1d5c95c5c41a5193ae4d28ae44972d87211134a66ab9918  RequestProject/Deligne/FRR/HodgeFibreDegree.lean
+bd1b9977f623ad81e114a566234fbd94e03d7eaee522772f376e0e26aa396a80  Verification/DeligneHFDAudit.lean
+82fd8d451b22e83571b090182ebd6185aa48a068d868da30755dbed6eb30da41  docs/consumer_patches/FaltingsHodgeFibreDegree.lean
+
+## command 1: lake build RequestProject.Deligne.FRR.HodgeFibreDegree
+✔ [2002/2002] Built RequestProject.Deligne.FRR.HodgeFibreDegree (2.8s)
+Build completed successfully (2002 jobs).
+exit_code: 0
+
+## command 2: lake env lean Verification/DeligneHFDAudit.lean
+'ArithCoh.Deligne.FRR.frrHFD_finite_of_primes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrHFD_of_primes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrHFD_prime_of_row_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrHFD_not_both' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrHFD_nonempty_place' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit_code: 0
+
+## source scan: grep -nwE sorry|admit|axiom|unsafe|implemented_by|native_decide (lines containing #print axioms removed)
+(no matches)
+
+## consumer patch docs/consumer_patches/FaltingsHodgeFibreDegree.lean: SOURCE ONLY / UNCOMPILED (FRR closure not built here); FRR names read at origin/claude/gifted-allen-66nogn 152785fc7
