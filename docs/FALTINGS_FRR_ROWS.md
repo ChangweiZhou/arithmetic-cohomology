@@ -1043,6 +1043,59 @@ Then `frrZetaFacts_of_comparisons` closes `FaltingsZetaGenericCurveFacts`.
 - Shape check (FRR `frrZetaFacts_of_dual`, rr/FaltingsZetaProductOfClosedPoint.lean): `κ` is arbitrary; `deg κ = 2g − 2` is not an
   input (it follows inside FRR from `hdual` + Euler). So (R4) needs no degree computation.
 
+- Compiled (milestone Z15T, receipt `verification/universal_weierstrass/RECEIPT_2026-10-31_Z15T_coker_base_change.txt`, audit
+  `Verification/DeligneZ15CokerBaseChangeAudit.lean`): `ZKCokerBaseChange.lean` ((R3) step 6): `zd_exact_baseChange_mkQ`,
+  `zd_surjective_baseChange_mkQ`, `zdCokerBaseChangeEquiv` (`(L⊗N)/im(L⊗f) ≃ₗ[L] L⊗(N/im f)`), **`zd_finrank_coker_baseChange`**,
+  **`zd_finrank_coker_congr`**, **`zd_finrank_coker_cech2`** (`dim_L coker(cech2 (L⊗r₀) (L⊗r₁)) = dim_K coker(cech2 r₀ r₁)`, via A06
+  `cech2_baseChange`), **`zd_range_cech2_incl`** (`im(cech2 incl incl) = (I₀ ⊔ I₁).comap I₀₁.subtype`). Adapter
+  (`FaltingsZetaDualLatticeK.lean`, uncompiled): `frrZI0_le_I01`, `frrZI1_le_I01`, **`frrZ_h1_lattice_baseChange`**.
+
+## wF1 · handoff (session 15, 2026-10-31)
+
+Done (pushed): Z15S ((R4) algebra), Z15T ((R3) step 6). `hdual` NOT yet discharged; `hcmp` of
+`frrZ_hdual_of_lattice_comparisons` is still open in both halves. Exact remaining steps (`L = RR.divisorSheaf … (includeFinite … d)`,
+`F = K(X)`, `Vᵢ = frrZKChartV0/V1`, `Aᵢ = frrZKA0/A1`, `E = frrZE = K⟮x⟯`, `xE = frrZxE`):
+(R3) `faltingsZetaH1 d = finrank_K (I₀₁ ⧸ (I₀ ⊔ I₁).comap I₀₁.subtype)`. By `frrZ_h1_lattice_baseChange` it suffices to give
+  `HR(X_σ, complexLine C σ L, 1) ≃ₗ[ℂ] (ℂ ⊗_K I₀₁) ⧸ range (cech2 (ℂ ⊗ incl₀) (ℂ ⊗ incl₁))` plus step 1:
+  1. `faltingsZetaH1 d = finrank_ℂ HR(baseHom (complexFibreMap C σ), complexLine C σ L, 1)`: the `calc` of
+     docs/consumer_patches/FaltingsA02GenusOneSection.lean (`frrA02G_finrank_tower (𝓞 K) K ℂ _`, then
+     `(arithmeticPointH1 C σ L (RR.divisorSheaf_locallyRankOne …)).finrank_eq`), FRR names only;
+  2. `A06.hr1Equiv (baseHom (complexFibreMap C σ)) (complexLine C σ L) (frrZKChart_complex_sup …) hU hV S`, `Wᵢ =
+     complexFibreToGeneric⁻¹ Uᵢ` affine, `hU`/`hV` from `ArithCoh.ProjectiveFiniteness.affine_Hq_subsingleton_of_isQuasicoherent`
+     (`complexLine L` quasicoherent: pullback of the locally rank-one `L`, `complexLine_locallyRankOne`);
+  3. the `ChartSections S` with `M₀ = ℂ ⊗_K I₀`, `M₁ = ℂ ⊗_K I₁`, `M₀₁ = ℂ ⊗_K I₀₁`, `rᵢ = (inclusion …).baseChange ℂ`:
+     `aᵢ : Γ(Wᵢ, L_σ) ≃ₗ[ℂ] ℂ ⊗_K Iᵢ` is the composite of (i) FRR `RelativeCech.intersectionTensorEquiv C.f
+     (complexArithmeticBaseMap K σ) L O hO hE ⊤ (isAffineOpen_top _) {i} _` (rectangle `pullback C.f g` over `Vᵢ`) and
+     `complexFibreDirectIso` (rectangle → `Wᵢ`, as in `arithmeticComplexH1`), (ii) `ℂ ⊗_{𝓞K} (frrZChartRatOnEquiv …)`
+     (`𝓞K`-linear by `frrZChartRatOnEquiv_smul` and `frrZ_constK_hK`), (iii) `TensorProduct.AlgebraTensorModule.cancelBaseChange`
+     (`ℂ ⊗_K (K ⊗_{𝓞K} M) ≃ ℂ ⊗_{𝓞K} M`), (iv) `ℂ ⊗_K frrZTensorSpanEquiv` (`K ⊗_{𝓞K} L_{Vᵢ}(φ) ≃ Iᵢ`); `h0`, `h1`: FRR's
+     restriction lemma for `intersectionTensorEquiv` (rr/FaltingsOrderedRelativeCechComparison.lean, the `I ⊆ J` lemma after
+     `intersectionTensorEquiv`), `frrZChartRatOnEquiv_res`, naturality of (iii), (iv) on pure tensors. Needs FRR's
+     `FaltingsRiemannRochBaseChange` closure (101 modules on gifted-allen 014fa3d37, 9 in `rr/`) compiled for a check.
+(R4) `faltingsZetaH0 (κ − d) = finrank_K (zdTrDual0 xE I₀ ⊓ zdTrDual1 xE I₁)`, `κ := zdKappa U₀ U₁ κ₀ κ₁ …`,
+  `Uᵢ = {q : RR.Prime C | (C.f q.1).asIdeal = ⊥ ∧ q.1 ∈ Vᵢ}`, `κ₀ u = −count_{π₀ u}(dual K[X] E 1)`,
+  `κ₁ u = −(count_{π₁ u}(dual K[X] E 1) − ord_u x²)`. Composition: `faltingsZetaH0_eq_finrank_generic` for `κ − d`, then
+  `Submodule.ext`: `z = 0` trivial; `z ≠ 0`: `frrZ_mem_generic_iff` on the left, `zd_dual_places_iff` (with `e₀` from
+  `zd_trDual0_places`, `e₁` from `zd_trDual1_places`, `ord u z = frrCanonicalOrdAt C hregular u.1 _ (Units.mk0 z hz)`) on the right.
+  Geometric inputs still to prove:
+  (G0) instances on chart `i` (local, one chart at a time — the two `Algebra K[X] E` differ): `Algebra K[X] E := (zdφ0 K xE).toAlgebra`
+     (chart 1: `zdφ1`), `IsFractionRing K[X] E` (`IsFractionRing.of_field` + `frrZKUnit_hfrac`; chart 1 via `y = x⁻¹`,
+     `frrZKy_eq_inv`), `Algebra K[X] Aᵢ := frrZKPolyAlg Aᵢ xᵢ`, `IsScalarTower K[X] Aᵢ F` and `K[X] E F`, `Module.Finite`
+     (`frrZKA0_finite`/`frrZKA1_finite`), `IsFractionRing Aᵢ F` (`frrZKA0_frac`/`frrZKA1_frac` + `IsFractionRing.of_field`), finite
+     separable (`frrZKx_finiteDimensional`, `frrZKx_isSeparable`); then `zd_isDedekindDomain` once (G1) gives normality;
+  (G1) chart order description: for `f ≠ 0`, `f ∈ K·L_{Vᵢ}(φ_D) ↔ ∀ q ∈ Uᵢ, 0 ≤ d q + ord_q f` (the `Vᵢ`-analogue of FRR
+     `frrZ_mem_generic_iff`: `frrZK_mem_span_ratOn_iff`, sections over `W ⊓ V_j` as intersections of stalks, FRR
+     `frrZ_mem_stalk_of_ord_nonneg`, vertical clearing `frrZ_clear_vertical` applied to `(d + div f)` filtered to `q ∈ Vᵢ`).
+     At `d = 0` with `frrZRatOn_one_iff` this is `Aᵢ = ⋂_{q ∈ Uᵢ} O_{X,q}`, hence normality via `zd_isIntegrallyClosed_of_iInf`
+     (`O_{X,q}` a DVR, FRR `frrCanonical_stalk_dvr`);
+  (G2) `πᵢ : Uᵢ ≃ HeightOneSpectrum Aᵢ`, `πᵢ q = (𝔪_q ∩ Aᵢ)` (prime of `Γ(Vᵢ)` of the point `q`, `K`-spanned), injective by
+     affineness of `Vᵢ`, surjective (a height-one prime of `Aᵢ` is a point of `Vᵢ` over `⊥` whose stalk has dimension one), and
+     `ord_q z = zdOrd (πᵢ q) z` (`(Aᵢ)_{πᵢ q} = O_{X,q}` inside `F`; both orders are the normalized valuation of that DVR);
+  (G3) `Iᵢ(d)` as a nonzero fractional ideal of `Aᵢ` (`Aᵢ·Iᵢ ⊆ Iᵢ` by `frrZRatOn_germ_mul`, finitely generated `frrZK_lattice_fg`,
+     nonzero `frrZRatOn_exists_ne_zero`) with `(Iᵢ : Set F) = ↑(frrZIᵢ …)`;
+  (G4) `∀ q horizontal, q ∈ U₀ ∨ q ∈ U₁` (the generic point of a horizontal prime lies on `X_K = ι⁻¹(U₀ ∪ U₁)`, `frrZKChart`), and
+     finiteness of `κ₀`, `κ₁` (`zd_support_count_finite`; `ord x²` is a Finsupp in FRR).
+
 ## M5b-CPU · `ArakelovComplexPointUniformizer C` (rr/FaltingsArakelovAlgebraicMeromorphicLocalFormPoints.lean:312 at gifted-allen f77213dcd) — PROVED (worker wF3)
 
 FRR statement: for every complex point `y` of `X_σ`, open `U ∋ x = arakelovComplexPointCenter C σ y` and `π ∈ Γ(U, O)` with

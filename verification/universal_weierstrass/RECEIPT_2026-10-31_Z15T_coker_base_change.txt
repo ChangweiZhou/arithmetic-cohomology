@@ -1,0 +1,49 @@
+# Receipt (targeted: the listed modules' oleans were deleted and rebuilt)
+date_utc: 2026-10-31T21:43:52Z
+git_head_before_commit: 3c671f0c42946482c7e729313c99e401a58669aa
+lean: Lean (version 4.28.0, x86_64-unknown-linux-gnu, commit 7e01a1bf5c70fc6167d49c345d3bf80596e9a79b, Release)
+lake: Lake version 5.0.0-src+7e01a1b (Lean version 4.28.0)
+mathlib checkout HEAD: 8f9d9cff6bd728b17a24e163c9402775d9e6a365
+
+## sha256 of checked sources
+601b4717443b7a081fda29abab25c5b71f7de96e5686a2f9dd65c2d6b88baf81  RequestProject/Deligne/FRR/ZKCokerBaseChange.lean
+4b8b724d900f58a042041daf674eab6412b31f8a2d441e267d55fb483d421f4e  Verification/DeligneZ15CokerBaseChangeAudit.lean
+
+## command 1: lake build RequestProject.Deligne.FRR.ZKCokerBaseChange
+Hint: Omit it from the simp argument list.
+  simp [fpP0,̵ ̵c̵.̵2̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: RequestProject/Deligne/TwoChart.lean:239:0: automatically included section variable(s) unused in theorem `ArithCoh.Deligne.fp_ses`:
+  [Module.Finite R ↥(fpP0 (cechTw D r0 r1) f)]
+  [Projective R ↥(fpP0 (cechTw D r0 r1) f)]
+  [Module.Finite R ((A0 ⧸ Ideal.span {D.f}) ⊗[A0] M0)]
+  [Projective R ((A0 ⧸ Ideal.span {D.f}) ⊗[A0] M0)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Module.Finite R
+  ↥(fpP0 (cechTw D r0 r1)
+      f)] [Projective R
+  ↥(fpP0 (cechTw D r0 r1)
+      f)] [Module.Finite R
+  ((A0 ⧸ Ideal.span {D.f}) ⊗[A0] M0)] [Projective R ((A0 ⧸ Ideal.span {D.f}) ⊗[A0] M0)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+✔ [2789/2789] Built RequestProject.Deligne.FRR.ZKCokerBaseChange (8.1s)
+Build completed successfully (2789 jobs).
+exit_code: 0
+
+## command 2: lake env lean Verification/DeligneZ15CokerBaseChangeAudit.lean
+'ArithCoh.Deligne.FRR.zd_exact_baseChange_mkQ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.zd_surjective_baseChange_mkQ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.zdCokerBaseChangeEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.zd_finrank_coker_baseChange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.zd_finrank_coker_congr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.zd_finrank_coker_cech2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.zd_range_cech2_incl' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit_code: 0
+
+## source scan: grep -nwE sorry|admit|axiom|unsafe|implemented_by|native_decide (lines containing #print axioms removed)
+(no matches)
+
+## axiom check: every '#print axioms' line is within [propext, Classical.choice, Quot.sound]
+(all within)

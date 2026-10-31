@@ -5,6 +5,8 @@ import RequestProject.Deligne.FRR.ZKLatticeGlue    -- compiled core, milestones 
 import RequestProject.Deligne.FRR.ZKTranscendental -- compiled core, milestone Z15Q
 import RequestProject.Deligne.FRR.ZKLatticeH1      -- compiled core, milestone Z15R
 import RequestProject.Deligne.FRR.ZKLatticeH0      -- compiled core, milestone Z15R
+import RequestProject.Deligne.FRR.ZKDualOrders     -- compiled core, milestone Z15S
+import RequestProject.Deligne.FRR.ZKCokerBaseChange -- compiled core, milestone Z15T
 
 /-! # Row Z15 `hdual`: (R1') and (R2) discharged on FRR's surface (worker wF1, session 14)
 
@@ -28,6 +30,12 @@ Z15P (`RECEIPT_2026-10-31_Z15P_K_pushout.txt`) and Z15Q (`RECEIPT_2026-10-31_Z15
 * **`frrZ_hdual_of_lattice_comparisons`** (Z15R, `frrZK_h1_finrank_eq`, `zd_h0_dual_finrank`): the comparisons in basis-free
   form, `faltingsZetaH1 d = dim_K I₀₁(d) / (I₀(d) + I₁(d))` (`I₀₁ = K·Γ(V₀ ⊓ V₁, O(D))`) and
   `faltingsZetaH0 (κ − d) = dim_K (I₀(d)ᵛ ∩ x⁻² I₁(d)ᵛ)` (trace duals over `K(x)`); `frrZetaFacts_of_lattice_comparisons`.
+* (session 15) `frrZI0_le_I01`, `frrZI1_le_I01`, **`frrZ_h1_lattice_baseChange`** ((R3) step 6, Z15T
+  `zd_finrank_coker_cech2` + `zd_range_cech2_incl`): `dim_ℂ coker(cech2 (ℂ ⊗ incl₀) (ℂ ⊗ incl₁)) = dim_K I₀₁ ⧸ (I₀ + I₁)`,
+  the right-hand side of the (R3) hypothesis of `frrZ_hdual_of_lattice_comparisons`. (R4): Z15S `zd_trDual0_places`,
+  `zd_trDual1_places`, `zdKappa`, `zd_dual_places_iff` give the `hD0` hypothesis once the chart places
+  `Uᵢ = {q horizontal, q ∈ Vᵢ} ≃ HeightOneSpectrum Aᵢ` (with `ord_q = zdOrd`) and the chart order description of `Iᵢ(d)`
+  are supplied; exact list in docs/FALTINGS_FRR_ROWS.md § wF1 handoff (session 15).
 -/
 noncomputable section
 set_option autoImplicit false
@@ -35,7 +43,7 @@ open AlgebraicGeometry CategoryTheory NumberField Module IntermediateField
 open ArithCoh.Curves ArithCoh.Archimedean ArithCoh.Faltings.Calculus
 open ArithCoh.Faltings.RiemannRochConstruction ArithCoh.Faltings.CanonicalCartier
 open ArithCoh.Deligne ArithCoh.Deligne.FRR
-open scoped Classical
+open scoped Classical TensorProduct
 
 namespace ArithCoh.Faltings.Zeta
 variable {K : Type} [Field K] [NumberField K] (C : ProjectiveFlatRelativeCurve K) [IsIntegral C.X]
@@ -214,5 +222,30 @@ theorem frrZetaFacts_of_lattice_comparisons (κ : RR.Prime C →₀ ℤ)
     FaltingsZetaGenericCurveFacts C hregular hdim :=
   frrZetaFacts_of_dual C hregular hdim σ hSmooth hGI κ
     (frrZ_hdual_of_lattice_comparisons C hregular hdim σ hSmooth hGI κ hcmp)
+
+/-- `I₀(d) ≤ I₀₁(d)` (restriction from `V₀` to `V₀ ⊓ V₁`). -/
+theorem frrZI0_le_I01 (d : RR.Prime C →₀ ℤ) {V : C.X → C.X.Opens} (hxV : ∀ x, x ∈ V x)
+    (B : ∀ p ∈ d.support, ∀ x, ModuleTrivialOn (immersionIdealSheaf (RR.primeImmersion C p)) (V x)) :
+    frrZI0 C hregular hdim σ hSmooth hGI d hxV B ≤ frrZI01 C hregular hdim σ hSmooth hGI d hxV B :=
+  Submodule.span_mono fun _ hf => frrZRatOn_mono V (frrZ_cover_generic hxV) inf_le_left _ _ hf
+
+/-- `I₁(d) ≤ I₀₁(d)` (restriction from `V₁` to `V₀ ⊓ V₁`). -/
+theorem frrZI1_le_I01 (d : RR.Prime C →₀ ℤ) {V : C.X → C.X.Opens} (hxV : ∀ x, x ∈ V x)
+    (B : ∀ p ∈ d.support, ∀ x, ModuleTrivialOn (immersionIdealSheaf (RR.primeImmersion C p)) (V x)) :
+    frrZI1 C hregular hdim σ hSmooth hGI d hxV B ≤ frrZI01 C hregular hdim σ hSmooth hGI d hxV B :=
+  Submodule.span_mono fun _ hf => frrZRatOn_mono V (frrZ_cover_generic hxV) inf_le_right _ _ hf
+
+/-- **(R3) step 6**: the two-chart cokernel of `ℂ ⊗_K Iᵢ` has `dim_ℂ = dim_K I₀₁ ⧸ (I₀ + I₁)`. -/
+theorem frrZ_h1_lattice_baseChange (d : RR.Prime C →₀ ℤ) {V : C.X → C.X.Opens} (hxV : ∀ x, x ∈ V x)
+    (B : ∀ p ∈ d.support, ∀ x, ModuleTrivialOn (immersionIdealSheaf (RR.primeImmersion C p)) (V x)) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    Module.finrank ℂ ((ℂ ⊗[K] frrZI01 C hregular hdim σ hSmooth hGI d hxV B) ⧸ LinearMap.range
+        (cech2 ((Submodule.inclusion (frrZI0_le_I01 C hregular hdim σ hSmooth hGI d hxV B)).baseChange ℂ)
+          ((Submodule.inclusion (frrZI1_le_I01 C hregular hdim σ hSmooth hGI d hxV B)).baseChange ℂ))) =
+      finrank K (frrZI01 C hregular hdim σ hSmooth hGI d hxV B ⧸
+        (frrZI0 C hregular hdim σ hSmooth hGI d hxV B ⊔ frrZI1 C hregular hdim σ hSmooth hGI d hxV B).comap
+          (frrZI01 C hregular hdim σ hSmooth hGI d hxV B).subtype) := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  rw [zd_finrank_coker_cech2, zd_range_cech2_incl]
 
 end ArithCoh.Faltings.Zeta

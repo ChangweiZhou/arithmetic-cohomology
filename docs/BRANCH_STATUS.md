@@ -20,6 +20,14 @@ Updated 2026-10-28 for `codex/mumford-branch` (newest entry first; the 2026-10-1
 This page is the branch's current navigation and proof-boundary summary;
 dated reports remain historical evidence.
 
+## Claude worker wF1, 2026-10-31: Z15T, base change of the two-chart cokernel (row Z15 `hdual`, (R3) step 6)
+
+Proved (standard axioms; receipt `verification/universal_weierstrass/RECEIPT_2026-10-31_Z15T_coker_base_change.txt`, audit
+`Verification/DeligneZ15CokerBaseChangeAudit.lean`), `Deligne/FRR/ZKCokerBaseChange.lean`: **`zd_finrank_coker_baseChange`**
+(dim_L (L⊗N)/im(L⊗f) = dim_K N/im f), `zdCokerBaseChangeEquiv`, **`zd_finrank_coker_congr`**, **`zd_finrank_coker_cech2`**,
+**`zd_range_cech2_incl`**. Adapter `FaltingsZetaDualLatticeK.lean` (uncompiled): `frrZI0_le_I01`, `frrZI1_le_I01`,
+**`frrZ_h1_lattice_baseChange`**. `hdual` still open: exact list in docs/FALTINGS_FRR_ROWS.md § wF1 handoff (session 15).
+
 ## Claude worker wF1, 2026-10-31: Z15S, the dual lattice by orders and the divisor κ (row Z15 `hdual`, (R4) algebra)
 
 Proved (standard axioms; receipt `verification/universal_weierstrass/RECEIPT_2026-10-31_Z15S_dual_orders.txt`, audit
@@ -31,7 +39,7 @@ K[x], resp. x⁻²·traceDual over K[y]), **`zd_trDual0_mem_iff`/`zd_trDual1_mem
 `zd_count_of_places`, **`zd_trDual0_places`/`zd_trDual1_places`** (along a bijection U ≃ HeightOneSpectrum B), **`zdKappa`**
 (κ : Q →₀ ℤ, chart exponents of B₀ᵛ and x⁻²B₁ᵛ, min on the overlap, 0 off the charts), **`zd_dual_places_iff`**
 (z ∈ I₀ᵛ ∩ x⁻²I₁ᵛ ↔ 0 ≤ (κ − d) + ord z at every horizontal place). FRR shape check: `frrZetaFacts_of_dual` takes any κ;
-deg κ = 2g − 2 is NOT needed. Remaining geometric inputs: docs/FALTINGS_FRR_ROWS.md § wF1 handoff (session 15).
+deg κ = 2g − 2 is NOT needed. Remaining geometric inputs (G0)–(G4): docs/FALTINGS_FRR_ROWS.md § wF1 handoff (session 15).
 
 ## Claude worker wF1, 2026-10-31: Z15R, basis-free forms of the comparisons hD1, hD0 (row Z15 `hdual`, (R3)(a), (R4)(a))
 
