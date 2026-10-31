@@ -24,7 +24,7 @@ rr/FaltingsRRActualRestrictionDegree.lean:105 (`attribute [local instance]` line
 noncomputable section
 set_option autoImplicit false
 open AlgebraicGeometry NumberField
-open ArithCoh.Faltings.RiemannRochConstruction
+open ArithCoh.Curves ArithCoh.Faltings.RiemannRochConstruction
 
 namespace ArithCoh.Faltings.Zeta
 variable {K : Type} [Field K] [NumberField K] (C : ProjectiveFlatRelativeCurve K) [IsIntegral C.X]

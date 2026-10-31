@@ -102,6 +102,8 @@ def faltingsZetaH1 (d : RR.Prime C →₀ ℤ) : ℕ :=
 /-- **Classical facts on the generic fibre** (named inputs): `h⁰(O) = 1`; Serre vanishing
 `h¹(O(D)) = 0` for `deg D > 2g − 2` (row R08); Clifford `2h⁰(D) ≤ deg D + 2` for
 `0 ≤ deg D ≤ 2g − 2`. -/
+-- Note (Deligne session, 2026-10-31): `h0_unit` fails without geometric irreducibility of the
+-- generic fibre (ℙ¹ over 𝓞_L, L ≠ K, has rank [L:K]); a discharge must take `hGI`.
 structure FaltingsZetaGenericCurveFacts : Prop where
   h0_unit : originalHRRank C (SheafOfModules.unit C.X.ringCatSheaf) 0 = 1
   serre : ∀ d : RR.Prime C →₀ ℤ,
