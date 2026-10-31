@@ -20,6 +20,14 @@ Updated 2026-10-28 for `codex/mumford-branch` (newest entry first; the 2026-10-1
 This page is the branch's current navigation and proof-boundary summary;
 dated reports remain historical evidence.
 
+## Claude worker wF1, 2026-10-31: A02P, A02 `hpos` = FRR's `FaltingsZetaHorizontalDegreePos`
+
+Proved (standard axioms; receipt `verification/universal_weierstrass/RECEIPT_2026-10-31_A02P_degree_pos.txt`, audit
+`Verification/DeligneA02PAudit.lean`), `Deligne/FRR/A02DegreePos.lean`: `ℂ ⊗[K] L` has a maximal ideal, so any rank `r` with
+`Fin r ≃ MaximalSpectrum (ℂ ⊗[K] L)` (FRR's `primeHorizontalPointIndex`) is positive (`frrA02_rank_pos_of_pointEquiv`; checked
+against a byte-identical copy of FRR's `FaltingsPrimeHorizontalSplit.lean`). Consumer patch
+`docs/consumer_patches/FaltingsZetaHorizontalDegreePos.lean` (`faltingsZetaHorizontalDegreePos_proof`, uncompiled: closure too large).
+
 ## Claude worker wF2, 2026-10-31: FRR M5b R3, local length additivity on the regular surface
 
 Proved (standard axioms; receipt `RECEIPT_2026-10-31_FRR2R3_local_length_additivity.txt`, audit

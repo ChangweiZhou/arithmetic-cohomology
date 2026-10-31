@@ -302,8 +302,16 @@ Still OPEN, inputs of `frrA02_exists_principal` (temporary scaffolding):
   On a `P1Cover` model this is `frrA02_exists_omega_section`. On FRR's actual `X_K` it needs (i) algebraic Serre duality on
   `X_K` in both degrees (FRR's own `ArakelovAlgebraicSerreDualityRank` is the complex-fibre analogue and is unproved), or a
   comparison of FRR's generic `HR` with a `P1Cover` Čech model, and (ii) H⁰(O(D)) = {g : D + div g ≥ 0} for FRR's `divisorSheaf`.
-- `hpos : ∀ p horizontal, 0 < RR.primeGenericDegree X.C₀ X.regular X.dim p` (not found on gifted-allen; it is the rank of
-  `originalSupportedUnitDetData` of the horizontal Cartier divisor, `primeGenericDegree_eq_unitRank`).
+- `hpos`: **PROVED** (milestone A02P, receipt `verification/universal_weierstrass/RECEIPT_2026-10-31_A02P_degree_pos.txt`, audit
+  `Verification/DeligneA02PAudit.lean`, standard axioms), `RequestProject/Deligne/FRR/A02DegreePos.lean`:
+  `frrA02_maximalSpectrum_nonempty K L` (ℂ ⊗[K] L ≠ 0, flat over the field K, has a maximal ideal) and
+  `frrA02_rank_pos_of_pointEquiv K L (e : Fin r ≃ MaximalSpectrum (ℂ ⊗[K] L)) : (0 : ℝ) < r`; receipt command 3 applies it to
+  FRR's `primeHorizontalPointIndex K L` (byte-identical `FaltingsPrimeHorizontalSplit.lean` at gifted-allen `d7331a3bd`).
+  Consumer patch `docs/consumer_patches/FaltingsZetaHorizontalDegreePos.lean`: `faltingsZetaHorizontalDegreePos_proof C hregular hdim :
+  FaltingsZetaHorizontalDegreePos C hregular hdim` (rr/FaltingsZetaIrreducible.lean:134, exactly
+  `∀ p, (C.f p.1).asIdeal = ⊥ → 0 < RR.primeGenericDegree C hregular hdim p`), by `RR.primeGenericDegree_eq_unitRank` and
+  `actualRRRestrictionUnitPointIndexEquiv C E σ` at σ = (arbitrary w).embedding. Uncompiled (closure ~2100 modules). This closes
+  both A02's `hpos` and FRR's zeta hypothesis.
 
 ## wF1 · C01 (§5, p.410): genus(D) − 1 = ((D,D) + (D,ω))/(2 log q_v); no (−1)-curves — intersection part **PROVED** (C01C); adjunction OPEN
 

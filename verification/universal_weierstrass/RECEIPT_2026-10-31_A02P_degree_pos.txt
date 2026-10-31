@@ -1,0 +1,47 @@
+# Receipt (targeted: the listed modules' oleans were deleted and rebuilt)
+date_utc: 2026-10-31T17:01:56Z
+git_head_before_commit: 12f853554eac9fa194f6e4850d7d96f1b0ca2684
+lean: Lean (version 4.28.0, x86_64-unknown-linux-gnu, commit 7e01a1bf5c70fc6167d49c345d3bf80596e9a79b, Release)
+mathlib checkout HEAD: 8f9d9cff6bd728b17a24e163c9402775d9e6a365
+
+## sha256 of checked sources
+29ddb4e8ef46aa4bb277a5dd6b0cceeb5d28f37dec3dc3b11e72e2fabfbf8485  RequestProject/Deligne/FRR/A02DegreePos.lean
+04578ee4aff7ee3f4c7de0704faaeddced76b78df43a42c141c84cea8acb74ab  Verification/DeligneA02PAudit.lean
+
+## command 1: lake build RequestProject.Deligne.FRR.A02DegreePos
+✔ [1972/1972] Built RequestProject.Deligne.FRR.A02DegreePos (3.6s)
+Build completed successfully (1972 jobs).
+exit_code: 0
+
+## command 2: lake env lean Verification/DeligneA02PAudit.lean
+'ArithCoh.Deligne.FRR.frrA02_tensor_nontrivial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrA02_maximalSpectrum_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrA02_card_maximalSpectrum_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrA02_rank_pos_of_pointEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit_code: 0
+
+## source scan: grep -nwE sorry|admit|axiom|unsafe|implemented_by|native_decide (lines containing #print axioms removed)
+(no matches)
+
+## command 3 (adapter check, /home/user/wt-frr1-scratch/split): LEAN_PATH=<lake env LEAN_PATH of the worktree>:/home/user/wt-frr1-scratch/split/olean lean Check.lean
+# FaltingsPrimeHorizontalSplit.lean copied byte-identically from origin/claude/gifted-allen-66nogn at d7331a3bd3c69bfce0ea26a3d9a1ea3537f4a146, compiled with lean -o
+c01e7377d70672ab221005bc91ea195af3e1ce7f9d4757a944cd7c8bb3300d69  FaltingsPrimeHorizontalSplit.lean
+839c76533ec4e194697063eeb0793ed13443e149fb21bfa7ac8d07c9f7bfc22d  Check.lean
+'ArithCoh.Deligne.FRR.frrA02_rank_pos_of_pointEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit_code: 0
+# Check.lean:
+import FaltingsPrimeHorizontalSplit
+import RequestProject.Deligne.FRR.A02DegreePos
+
+open ArithCoh.Faltings.RiemannRochConstruction
+
+/-- FRR's exact point-index shape: any rank indexed by `primeHorizontalPointIndex K L` is positive. -/
+example (K L : Type) [Field K] [Field L] [Algebra K L] [Algebra K ℂ]
+    [FiniteDimensional K L] [Algebra.IsSeparable K L] (r : ℕ)
+    (e : Fin r ≃ primeHorizontalPointIndex K L) : (0 : ℝ) < r :=
+  ArithCoh.Deligne.FRR.frrA02_rank_pos_of_pointEquiv K L e
+
+#print axioms ArithCoh.Deligne.FRR.frrA02_rank_pos_of_pointEquiv
+
+## axiom check: every '#print axioms' line is within [propext, Classical.choice, Quot.sound]
+(all within)
