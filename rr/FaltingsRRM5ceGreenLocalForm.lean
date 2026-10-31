@@ -28,7 +28,7 @@ noncomputable section
 set_option autoImplicit false
 open AlgebraicGeometry CategoryTheory NumberField MeasureTheory Set Filter TopologicalSpace
 open ArithCoh.Curves ArithCoh.RelativeCanonical ArithCoh.Archimedean ArithCoh.Faltings
-open ArithCoh.Jorgenson.OmegaAdjKaehler
+open ArithCoh.Jorgenson.OmegaAdjKaehler ArithCoh.Jorgenson.DeligneDualLine
 open scoped Classical BigOperators Topology ContDiff Manifold
 namespace ArithCoh.Faltings.RiemannRochConstruction
 
@@ -201,7 +201,7 @@ theorem m5ceComplexDivisor_degree (w : InfinitePlace K) :
     simp only [Function.comp_def, hsingle, List.map_const', List.sum_replicate, nsmul_eq_mul,
       mul_one]
   rw [hl]
-  by_cases hqh : (C₀.f q.1).asIdeal = ⊥
+  by_cases hqh : ((C.toProjectiveFlatRelativeCurve).f q.1).asIdeal = ⊥
   · exact RR.arakelovPrimePoints_length C₀ hregular hdim q hqh w
   · rw [RR.primeGenericDegree_vertical C₀ hregular hdim q hqh]
     simp [RR.arakelovPrimePoints, dif_neg hqh]
@@ -263,9 +263,9 @@ theorem m5ce_greenFrame_admissibleOn
   intro φ hφ
   set D := m5ceComplexDivisor C hregular hdim omega_rel w
   set ℓ := m5ceGreenFrameLogNorm C hregular hdim hSmooth P A hConnected omega_rel eOmega w c
-  set GL := arakelovGreenLogNorm C₀ w.embedding hSmooth (P w) (A w) (hConnected w) D
+  set gL := arakelovGreenLogNorm C₀ w.embedding hSmooth (P w) (A w) (hConnected w) D
   set LF := complexFibreSmoothScalarFaltingsLaplacian C₀ w.embedding hSmooth (A w)
-  let u : ComplexRationalPoint C₀ w.embedding → ℝ := fun q => ℓ q - GL q
+  let u : ComplexRationalPoint C₀ w.embedding → ℝ := fun q => ℓ q - gL q
   have hloc : ∀ y ∈ {q : ComplexRationalPoint C₀ w.embedding |
       q.val default ∈ cotangentFrameDom C₀ w.embedding hSmooth c},
       ∃ W : Set (ComplexRationalPoint C₀ w.embedding), IsOpen W ∧ y ∈ W ∧
@@ -280,7 +280,7 @@ theorem m5ce_greenFrame_admissibleOn
     obtain ⟨W, hWo, hyW, -, hWs, hWD, H, R, hH, hHW, -, hR, hℓ⟩ := hL w c y hy
     refine ⟨W, hWo, hyW, hWs, fun x hx => hWD x (by simpa using hx), H, hH, hHW, ?_⟩
     intro q hq hqy
-    change ℓ q - GL q = _
+    change ℓ q - gL q = _
     rw [hℓ q hq, m5ce_greenLogNorm_split, hR q hq hqy, Finsupp.neg_apply, Int.cast_neg]
     ring
   obtain ⟨hiu, heu⟩ := m5ce_log_current_of_localFormOn C₀ w.embedding hSmooth (P w) (A w) u (-D) _
@@ -288,9 +288,9 @@ theorem m5ce_greenFrame_admissibleOn
   obtain ⟨hiG, heG⟩ := arakelovGreenLogNorm_current C₀ w.embedding hSmooth (P w) (A w)
     (hConnected w) D φ
   have hfun : (fun q => ((ℓ q : ℝ) : ℂ) * (LF φ).val q) =
-      fun q => ((u q : ℝ) : ℂ) * (LF φ).val q + ((GL q : ℝ) : ℂ) * (LF φ).val q := by
+      fun q => ((u q : ℝ) : ℂ) * (LF φ).val q + ((gL q : ℝ) : ℂ) * (LF φ).val q := by
     funext q
-    change ((ℓ q : ℝ) : ℂ) * _ = (((ℓ q - GL q : ℝ)) : ℂ) * _ + _
+    change ((ℓ q : ℝ) : ℂ) * _ = (((ℓ q - gL q : ℝ)) : ℂ) * _ + _
     push_cast
     ring
   rw [hfun]
