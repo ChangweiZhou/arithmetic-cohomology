@@ -108,11 +108,13 @@ theorem normStalk_point_eq_of_comap_eq [IsIntegral X] {x y y' : X} (h : y ⤳ x)
   rwa [hU.fromSpec_primeIdealOf, hU.fromSpec_primeIdealOf] at this
 
 /-- `(O_{X,x})_{ψ⁻¹(m_y)} ≅ O_{X,y}`, compatibly with the specialization map. -/
-theorem normStalk_localization_equiv {x y : X} (h : y ⤳ x) :
-    ∃ e : Localization.AtPrime ((maximalIdeal (X.presheaf.stalk y)).comap
-        (X.presheaf.stalkSpecializes h).hom) ≃+* X.presheaf.stalk y,
+theorem normStalk_localization_equiv {x y : X} (h : y ⤳ x) (J : Ideal (X.presheaf.stalk x))
+    [J.IsPrime] (hJ : J = (maximalIdeal (X.presheaf.stalk y)).comap
+        (X.presheaf.stalkSpecializes h).hom) :
+    ∃ e : Localization.AtPrime J ≃+* X.presheaf.stalk y,
       ∀ s : X.presheaf.stalk x,
         e (algebraMap _ _ s) = (X.presheaf.stalkSpecializes h).hom s := by
+  subst hJ
   obtain ⟨U, hU, hxU, -⟩ :=
     exists_isAffineOpen_mem_and_subset (show x ∈ (⊤ : X.Opens) from trivial)
   have hyU : y ∈ U := h.mem_open U.isOpen hxU
