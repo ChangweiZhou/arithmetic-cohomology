@@ -810,3 +810,29 @@ Pushed to `codex/mumford-branch`: N12C (868993919), N12S (57735298f), N12F1 (51f
 * Not started: λ₁ = det H⁰(X, ω) with the L² metric (FRR's request (a)); the archimedean summed
   comparison with N's fields as parameters; handoff items 2a–2e, 3a–3c (the ord part).
 Status of `FaltingsModuliBoundaryCoefficientsOne` and `…Summed`: **open (not closed)**.
+
+## Handoff (worker wN12, eighth session, 2026-10-31) — paused by the user
+
+Stopped on request. **No new milestone was receipted or pushed; N12 stays open.** This note is
+the only thing pushed. The work in progress sits in one local commit on `wN12` ("WIP N12F2"),
+**not pushed**. Its three modules each compiled once as scratch files (`lake env lean`, no
+errors) but have **no receipt**: they were never built under `lake build`, and there is no
+audit file. Treat them as unverified until receipted.
+* `N12FinTest.lean`: `n12_testAlgebra` (§ N12-F1 item 1; local base with `𝔪₀ = (ϖ)`, finite
+  residue field of `S`), `n12_not_mem_sq_of_formallySmooth_local`.
+* `N12FinResidue.lean`: `n12_finite_baseResidueField`, `n12_finite_fibreResidueField`
+  (closed points of `X_v` have finite residue fields; Jacobson + `IsFinite`).
+* `N12FinGeneric.lean` (item 2): `n12_stalkMap_bijective_of_flat_preimmersion`,
+  `n12_genericBaseMap_isPreimmersion`, `n12_genericBaseMap_flat`,
+  `n12_locallyOfFinitePresentation`, `n12_formallySmooth_stalkMap_of_generic` (points over the
+  generic point lie in `C.f.smoothLocus`, given `Smooth (genericFibreMap C)`).
+Not written (items 3–4), planned in `N12FinPlaces.lean`:
+* `n12_baseStalk_maximal`: `𝔪_{R₀} = (ϖ₀)` and `ϖ₀ ∉ (ϖ₀²)` at a closed point. Route: the stalk
+  is `IsLocalization.AtPrime` via `Spec.algebraMap_stalkIso_inv`, then `map_maximal_eq_span_of_isUnit`.
+* `n12_not_mem_fibreSingularSet_of_formallySmooth`: `fiber_stalk_bridge` +
+  `n12_regular_of_quotient` + the test algebra.
+* `n12_finite_nodalPlaces`: the image of the closed complement of the smooth locus is closed
+  (proper), misses `⊥`, so it equals `zeroLocus I` with `I ≠ 0`; then `Ideal.finite_factors`.
+  Gives `{v | fibreNodeCount C v ≠ 0}.Finite`.
+To resume: receipt the three modules, then write `N12FinPlaces`. Order-of-work items 2–4 (λ₁ with
+the L² metric, the ord part, uniformity of `c`) were not started.
