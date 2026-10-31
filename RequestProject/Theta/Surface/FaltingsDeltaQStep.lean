@@ -109,8 +109,8 @@ theorem continuousAt_laplacian {f : ℂ → ℝ} {x : ℂ} (hf : ContDiffAt ℝ 
     ContinuousAt (Δ f) x := by
   rw [laplacian_eq_iteratedFDeriv_complexPlane]
   have h := hf.continuousAt_iteratedFDeriv (k := 2) le_rfl
-  exact ((ContinuousMultilinearMap.continuous_eval_const _).continuousAt.comp h).add
-    ((ContinuousMultilinearMap.continuous_eval_const _).continuousAt.comp h)
+  exact ((continuous_eval_const _).continuousAt.comp h).add
+    ((continuous_eval_const _).continuousAt.comp h)
 
 /-- If `f` is `C²` at `x` and `Δ f = 0` on a punctured neighbourhood of `x`, then `f` is
 harmonic at `x`. -/
