@@ -7,6 +7,8 @@ import RequestProject.Theta.Surface.AtlasIndependence
 import RequestProject.Theta.Surface.PartitionIndependence
 import RequestProject.Theta.Analytic.InversionGeneral
 import RequestProject.Theta.Surface.ChartedSpace
+import RequestProject.Theta.Analytic.WeylLemma
+import RequestProject.Theta.Surface.AbelJacobi
 
 /-! Axiom audit for milestone M8a (theta T2–T5, D01 analytic half, D02).
 Not a `module`: `#print axioms` is not allowed in module files. -/
@@ -74,3 +76,12 @@ Not a `module`: `#print axioms` is not allowed in module files. -/
 #print axioms ArithCoh.Theta.realPeriods_injective
 #print axioms ArithCoh.Theta.harmonicPeriodsExist_iff_card_le_genus
 #print axioms ArithCoh.Theta.atlasIsManifold
+-- Follow-up 2: H3 interface, T7
+#print axioms ArithCoh.Theta.exists_realOfHolomorphic_of_weaklyHarmonic
+#print axioms ArithCoh.Theta.Jac.contMDiff_mk
+#print axioms ArithCoh.Theta.exists_local_abelJacobi
+#print axioms ArithCoh.Theta.exists_chartChain
+#print axioms ArithCoh.Theta.exists_chain_sub
+#print axioms ArithCoh.Theta.abelJacobiVec_sub_mem
+#print axioms ArithCoh.Theta.abelJacobi_eq
+#print axioms ArithCoh.Theta.abelJacobi_chart_contMDiffAt

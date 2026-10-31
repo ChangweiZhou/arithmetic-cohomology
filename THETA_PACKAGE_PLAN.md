@@ -319,7 +319,7 @@ Research-scale items are marked **[R]**. Estimated total 10–20k lines.
 | H0 | `ChartedSpace ℂ M` and `IsManifold 𝓘(ℂ) ω M` from a `FiniteHolAtlas` (charts cover, transitions holomorphic). This gives Mathlib's smooth partitions of unity and bump functions on `M`. | — | **done**: `atlasChartedSpace`, `atlasIsManifold` (`Theta/Surface/ChartedSpace.lean`) |
 | H1 | The real Hilbert space `L²Ω¹(M)` of measurable 1-forms `aᵢ dz + bᵢ dz̄` transforming by the cocycle, with the norm `Σᵢ ∫ ρᵢ(|aᵢ|²+|bᵢ|²)`. Partition independence is the `formInner_indep` argument (`PartitionIndependence.lean`). Completeness via `Lp`. | 1–2k | within reach |
 | H2 | The subspaces `E = closure{df}` and `E* = closure{⋆df}` for smooth `f`, and Stokes on `M` for smooth forms: `⟨df, ⋆dg⟩ = 0`, reduced to the plane through a smooth partition of unity. | 1–2k | within reach (Green/Stokes in ℂ for compactly supported smooth functions is integration by parts on ℝ²) |
-| H3 **[R]** | Weyl's lemma: a locally L² form orthogonal to `E ⊕ E*` is smooth and harmonic, so locally `α = Re(f dz)` with `f` holomorphic. In the plane: mollification by a radial `ContDiffBump`, plus the mean-value characterisation of weakly harmonic functions. Mathlib has convolution and bumps but no weak-harmonic regularity. | 2–4k | the analytic core |
+| H3 **[R]** | (Interface done: `WeylLemmaPlane`, `WeaklyHarmonicOn` and `exists_realOfHolomorphic_of_weaklyHarmonic` in `Theta/Analytic/WeylLemma.lean`; the lemma itself is open.) Weyl's lemma: a locally L² form orthogonal to `E ⊕ E*` is smooth and harmonic, so locally `α = Re(f dz)` with `f` holomorphic. In the plane: mollification by a radial `ContDiffBump`, plus the mean-value characterisation of weakly harmonic functions. Mathlib has convolution and bumps but no weak-harmonic regularity. | 2–4k | the analytic core |
 | H4 | `L²Ω¹ = E ⊕ E* ⊕ H`, and `H ≅_ℝ holForms S` via `α ↦ α + i⋆α`. Uses H3 and the existing `holForms` cocycle. | 1k | after H3 |
 | H5 **[R]** | Poincaré duals of the marking loops: for an `EmbeddedLoop` γ, a smooth closed 1-form `σ_γ` supported in a collar of γ with `∫_δ σ_γ = δ·γ` for closed chains δ. Build the collar along a chart chain of the embedded C¹ loop (tubular neighbourhood in each chart, glued at the joins). Then (α), (β) and (γ) give the period matrix of the projections `π_H σ_{aᵢ}, π_H σ_{bᵢ}` as `J`, which is non-degenerate, and hence `realPeriods` is surjective. | 3–6k | the topological core |
 | H6 | Assembly: `HarmonicPeriodsExist S m` for every symplectic marking of a compact Hausdorff `M`. | 0.3k | — |
@@ -343,3 +343,15 @@ until then.
   (c) `abelJacobi m p₀ : M → Jac (periodMatrix S m)` is well defined (by (a) and (γ)), and holomorphic: in a chart
       disc it is a local primitive of the normalised forms.
   `thetaPullback_degree = g` remains research-scale (θ-metric curvature and Poincaré–Lelong).
+
+### T7 progress (2026-10-31, after vendoring Jorgenson's `appendSegment` files at `607420402`)
+
+Done in `Theta/Surface/AbelJacobi.lean` and `Theta/Analytic/JacobianMaps.lean`:
+- `exists_chartChain`: chart chains join any two points of a preconnected surface;
+- `exists_chain_sub`: closing chains into loops, with integral `C₁ − C₂`;
+- `abelJacobiVec_sub_mem`, `abelJacobi`, `abelJacobi_eq`: the Abel–Jacobi map, well defined;
+- `Jac.contMDiff_mk`, `exists_local_abelJacobi`, and `abelJacobi_chart_contMDiffAt`: the map is holomorphic in every
+  chart disc.
+
+Remaining for T7: restating holomorphy as `ContMDiff` for `atlasChartedSpace` (bookkeeping), and
+`thetaPullback_degree = g` (research-scale).

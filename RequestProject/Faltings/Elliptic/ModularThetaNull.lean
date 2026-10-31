@@ -73,7 +73,7 @@ theorem faltingsElliptic_euler_identity {q : ℂ} (hq : ‖q‖ < 1) :
   rw [hsplit] at hsq
   have : ((∏' n : ℕ, (1 - (q ^ 2) ^ (2 * n + 1))) * (∏' n : ℕ, (1 + q ^ (2 * n + 2))) - 1) *
       eulerE (q ^ 4) = 0 := by
-    rw [sub_mul, one_mul, ← hsq]; ring
+    linear_combination hsq
   rcases mul_eq_zero.1 this with h | h
   · exact sub_eq_zero.1 h
   · exact absurd h hne
@@ -146,15 +146,16 @@ theorem faltingsElliptic_theta_odd_factor {τ : ℂ} (hτ : 0 < τ.im) (u : ℂ)
   have ha := multipliable_one_add_geom (-cexp (2 * π * I * u)) (jq τ ^ 2) hq2 1
   have hb1 := multipliable_one_add_geom (-cexp (-(2 * π * I * u))) (jq τ ^ 2) hq2 1
   have hb : Multipliable fun m : ℕ => 1 - jq τ ^ (2 * m) * cexp (-(2 * π * I * u)) := by
-    rw [← multipliable_nat_add_iff 1]
-    refine hb1.congr fun n => ?_
-    rw [← pow_mul]; ring_nf
+    refine (multipliable_one_add_geom (-cexp (-(2 * π * I * u))) (jq τ ^ 2) hq2 0).congr
+      fun n => ?_
+    rw [add_zero, ← pow_mul]; ring
   have hb1' : Multipliable fun m : ℕ => 1 - jq τ ^ (2 * (m + 1)) * cexp (-(2 * π * I * u)) := by
     refine hb1.congr fun n => ?_
     rw [← pow_mul]; ring_nf
   rw [jacobi_triple_product _ hτ, jtpEuler_eq]
   simp_rw [faltingsElliptic_jtpFactor_odd]
-  rw [ha.tprod_mul hb, tprod_eq_zero_mul' hb1']
+  rw [ha.tprod_mul hb,
+    tprod_eq_zero_mul' (f := fun m : ℕ => 1 - jq τ ^ (2 * m) * cexp (-(2 * π * I * u))) hb1']
   unfold faltingsEllipticOddCofactor
   have hB : (∏' m : ℕ, (1 - jq τ ^ (2 * (m + 1)) * cexp (-(2 * π * I * u)))) =
       ∏' m : ℕ, (1 + (-cexp (-(2 * π * I * u))) * (jq τ ^ 2) ^ (m + 1)) := by
