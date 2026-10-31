@@ -5,6 +5,7 @@ public import RequestProject.Archimedean.ComplexFibreMultiplicativeGreen
 public import RequestProject.Archimedean.ComplexFibreArakelovAreaDensityFinite
 public import RequestProject.Archimedean.ComplexFibreSmoothScalarDolbeault
 public import RequestProject.Archimedean.ChartCutoffLogClassicalLaplacian
+public import RequestProject.Archimedean.ComplexFibreGreenReciprocity
 
 /-!
 # D04 cut, step (2), Green factor: the chart Laplacian of `log G(·, q)` on the partition atlas
@@ -87,5 +88,18 @@ theorem laplacian_log_multiplicativeGreen_partition (q : ComplexRationalPoint C 
       ((2 * Real.pi * A.weight k.val z /
         ArithCoh.Faltings.Elliptic.faltingsEllipticFibreArea C σ hSmooth P A : ℝ) : ℂ) by
     push_cast; ring, Complex.ofReal_re]
+
+/-- **The Green factor in the pole variable** (by reciprocity `G(p, q) = G(q, p)`):
+`Δ_w log G_{φ_k⁻¹ w}(q) = −2π A_k(w) / V` off `q`. -/
+theorem laplacian_log_multiplicativeGreen_partition_pole (q : ComplexRationalPoint C σ)
+    (k : P.frames) {z : ℂ}
+    (hz : z ∈ ((complexFibrePartitionHolAtlas C σ hSmooth P).chart k).target)
+    (hzq : ((complexFibrePartitionHolAtlas C σ hSmooth P).chart k).symm z ≠ q) :
+    Δ (fun w => Real.log (complexFibreMultiplicativeGreen C σ hSmooth P A hConnected
+        (((complexFibrePartitionHolAtlas C σ hSmooth P).chart k).symm w) q)) z =
+      -(2 * Real.pi * A.weight k.val z /
+        ArithCoh.Faltings.Elliptic.faltingsEllipticFibreArea C σ hSmooth P A) := by
+  simp_rw [complexFibreMultiplicativeGreen_reciprocity C σ hSmooth P A hConnected _ q]
+  exact laplacian_log_multiplicativeGreen_partition C σ hSmooth P A hConnected q k hz hzq
 
 end ArithCoh.Archimedean
