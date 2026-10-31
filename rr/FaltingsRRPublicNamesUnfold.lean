@@ -709,3 +709,81 @@ macro "faltingsLambdaIntegerPrimeSheaf%" : term =>
 macro "faltingsLambdaVerticalConsIso%" : term =>
   return Lean.mkIdent (Lean.mkPrivateNameCore `FaltingsRRActualVerticalFoldHead
     `ArithCoh.Faltings.RiemannRochConstruction.actualRRFiniteSheafList_vertical_consPullbackIso)
+
+/-! ## Appended for M5b, the finite norm formula (rr/FaltingsArakelovPrincipalNormFormula*.lean)
+
+Public names for the two private ingredients of `actualRRDistinctPrimeFiniteIntersection`
+(module `FaltingsRRActualIntersection`):
+* `RR.primeIdealAt C p x` (the private `actualRRPrimeIdealAt`): the localization at `x` of the
+  ideal of the closure of `p` in a fixed affine chart; `RR.primeIdealAt_spec` exhibits it as
+  `(ker (primeImmersion p).app U).map germ_U` for an affine `U ∋ x`;
+* `RR.distinctPrimeMeetingSupport C hdim p q hpq` (the private
+  `actualRRDistinctPrimeMeeting_support`), with `RR.distinctPrimeMeetingSupport_mem_iff`
+  (`x ∈ support ↔ x ∈ closure {p} ∩ closure {q}`);
+* `RR.distinctPrimeFiniteIntersection_eq`: the unfolding of the finite intersection.
+-/
+local macro "unfoldNormMeeting%" n:ident : term =>
+  return Lean.mkIdent (Lean.mkPrivateNameCore `FaltingsRRActualDistinctPrimeMeeting
+    (`ArithCoh.Faltings.RiemannRochConstruction ++ n.getId.eraseMacroScopes))
+local macro "unfoldNormIntersection%" n:ident : term =>
+  return Lean.mkIdent (Lean.mkPrivateNameCore `FaltingsRRActualIntersection
+    (`ArithCoh.Faltings.RiemannRochConstruction ++ n.getId.eraseMacroScopes))
+local macro "unfoldNormLines%" n:ident : term =>
+  return Lean.mkIdent (Lean.mkPrivateNameCore `FaltingsRRActualSignedDivisorLines
+    (`ArithCoh.Faltings.RiemannRochConstruction ++ n.getId.eraseMacroScopes))
+
+namespace ArithCoh.Faltings.RR
+open AlgebraicGeometry CategoryTheory NumberField ArithCoh.Curves
+variable {K : Type} [Field K] [NumberField K] (C : ProjectiveFlatRelativeCurve K)
+
+/-- The localized prime-closure ideal at a point (the private `actualRRPrimeIdealAt`). -/
+abbrev primeIdealAt (p : RR.Prime C) (x : C.X) : Ideal (C.X.presheaf.stalk x) :=
+  (unfoldNormIntersection% actualRRPrimeIdealAt) C p x
+
+/-- `primeIdealAt p x` is the localization of the kernel of `(primeImmersion p).app U` for an
+affine open `U ∋ x` (the fixed chart). -/
+theorem primeIdealAt_spec (p : RR.Prime C) (x : C.X) :
+    ∃ (U : C.X.Opens) (_ : IsAffineOpen U) (hx : x ∈ U),
+      primeIdealAt C p x =
+        (RingHom.ker ((primeImmersion C p).app U).hom).map (C.X.presheaf.germ U x hx).hom := by
+  refine ⟨_, ((unfoldNormIntersection% actualRRStalkChart) C x).1.2,
+    ((unfoldNormIntersection% actualRRStalkChart) C x).2, ?_⟩
+  have h := Scheme.Hom.ker_apply (primeImmersion C p) ((unfoldNormIntersection% actualRRStalkChart) C x).1
+  rw [(unfoldNormLines% actualRRPrimeImmersion_kernel) C p] at h
+  change ((((unfoldNormLines% actualRRPrimeClosureIdeal) C p).ideal
+    ((unfoldNormIntersection% actualRRStalkChart) C x).1)).map _ = _
+  rw [h]
+
+/-- The finite meeting support of two distinct primes (the private
+`actualRRDistinctPrimeMeeting_support`). -/
+abbrev distinctPrimeMeetingSupport (hdim : ∀ y : C.X, ringKrullDim (C.X.presheaf.stalk y) ≤ 2)
+    (p q : RR.Prime C) (hpq : p ≠ q) : Finset C.X :=
+  (unfoldNormMeeting% actualRRDistinctPrimeMeeting_support) C hdim p q hpq
+
+theorem distinctPrimeMeetingSupport_mem_iff
+    (hdim : ∀ y : C.X, ringKrullDim (C.X.presheaf.stalk y) ≤ 2)
+    (p q : RR.Prime C) (hpq : p ≠ q) (x : C.X) :
+    x ∈ distinctPrimeMeetingSupport C hdim p q hpq ↔
+      x ∈ closure ({p.1} : Set C.X) ∧ x ∈ closure ({q.1} : Set C.X) := by
+  have e : x ∈ distinctPrimeMeetingSupport C hdim p q hpq ↔
+      x ∈ ((distinctPrimeMeetingSupport C hdim p q hpq : Finset C.X) : Set C.X) := Iff.rfl
+  rw [e, (unfoldNormMeeting% actualRRDistinctPrimeMeeting_support_coe) C hdim p q hpq]
+  change x ∈ Set.range (CategoryTheory.Limits.pullback.fst
+    ((unfoldNormMeeting% actualRRPrimeImmersion) C p)
+    ((unfoldNormMeeting% actualRRPrimeImmersion) C q) ≫
+      (unfoldNormMeeting% actualRRPrimeImmersion) C p) ↔ _
+  rw [Scheme.Pullback.range_fst_comp, (unfoldNormMeeting% actualRRPrimeImmersion_range) C p,
+    (unfoldNormMeeting% actualRRPrimeImmersion_range) C q]
+  rfl
+
+/-- **Unfolding of the actual finite intersection** in the public names. -/
+theorem distinctPrimeFiniteIntersection_eq
+    (hdim : ∀ y : C.X, ringKrullDim (C.X.presheaf.stalk y) ≤ 2)
+    (p q : RR.Prime C) (hpq : p ≠ q) :
+    RiemannRochConstruction.actualRRDistinctPrimeFiniteIntersection C hdim p q hpq =
+      ∑ x ∈ distinctPrimeMeetingSupport C hdim p q hpq,
+        ((Module.length (C.X.presheaf.stalk x)
+          ((C.X.presheaf.stalk x) ⧸ (primeIdealAt C p x ⊔ primeIdealAt C q x))).toNat : ℝ) *
+          Real.log (ArithCoh.Faltings.Calculus.surfacePointResidueCard C.X x : ℝ) := rfl
+
+end ArithCoh.Faltings.RR
