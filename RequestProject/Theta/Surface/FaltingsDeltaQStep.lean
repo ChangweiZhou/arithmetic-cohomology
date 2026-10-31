@@ -293,7 +293,7 @@ theorem exists_ajSum_sub (m : NondegChainMarking S κ) (p₀ : M) (hg : 0 < genu
   abel
 
 /-- The lift used in the definition of `thetaPullbackOrderChain` is analytic at the point. -/
-theorem IsAJLiftChain.analyticAt_theta {m : NondegChainMarking S κ} {p₀ : M} {i : S.ι}
+theorem IsAJLiftChain.analyticAt_theta_dq {m : NondegChainMarking S κ} {p₀ : M} {i : S.ι}
     {U : Set ℂ} {L : ℂ → κ → ℂ} (hL : m.IsAJLiftChain p₀ i U L) (e : κ → ℂ) {z : ℂ}
     (hz : z ∈ U) : AnalyticAt ℂ (fun w => riemannTheta m.periodMatrix (L w - e)) z :=
   analyticAt_riemannTheta_comp m.isSiegel
@@ -346,7 +346,7 @@ theorem thetaPic_zeros (h : RiemannClassical m p₀) (hV : RiemannVanishingMult 
   have hord0 : ∀ p, m.thetaPullbackOrderChain p₀ e p = 0 → thetaNormPic h P p ≠ 0 := by
     intro p hp
     obtain ⟨U, L, hL, hpU, hL0⟩ := hmemS p 0 (by simpa using hp)
-    have hLa := hL.analyticAt_theta e hpU
+    have hLa := hL.analyticAt_theta_dq e hpU
     have h0 : riemannTheta m.periodMatrix (L (S.chart (atlasChartIdx S p) p) - e) ≠ 0 := by
       have := analyticOrderAt_eq_zero.1 (by simpa using hL0)
       tauto
@@ -439,7 +439,7 @@ theorem qStep_bad (h : RiemannClassical m p₀) (hV : RiemannVanishingMult h)
   have hw₀t : w₀ ∈ φ.target := φ.map_source hsrc
   have hφw₀ : φ.symm w₀ = P j := φ.left_inv hsrc
   obtain ⟨U, L, hL, hw₀U, hord⟩ := hlift j
-  have hLa := hL.analyticAt_theta e hw₀U
+  have hLa := hL.analyticAt_theta_dq e hw₀U
   obtain ⟨k, hka, hk0, hfac⟩ := (hLa.analyticOrderAt_eq_natCast (n := 1)).1 (by simpa using hord)
   obtain ⟨s, hs, hspole⟩ := hG.pole (P j) i hsrc
   -- the regular function

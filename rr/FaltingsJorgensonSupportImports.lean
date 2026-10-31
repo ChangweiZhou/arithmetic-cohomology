@@ -12,7 +12,7 @@ Riemann–Roch, and prints the axioms of their main theorems.
 
 Note: `RequestProject.Theta.Support.RiemannLift` (imported via `RiemannDegreeChart`) and our
 `RequestProject.Theta.Surface.FaltingsDeltaQStep` both declare
-`ArithCoh.Theta.NondegChainMarking.IsAJLiftChain.analyticAt_theta`; do not import both.
+`ArithCoh.Theta.NondegChainMarking.IsAJLiftChain.analyticAt_theta` (ours renamed to `_dq` to avoid the clash).
 -/
 
 -- theta norm: independence of the marking (fba130c5f)
