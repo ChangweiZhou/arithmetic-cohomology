@@ -469,6 +469,11 @@ Rules carried over from rev 2:
 - H2-global Stokes: RP/Theta/Surface/Stokes.lean.
 - M20b: RP/Faltings/Elliptic/TorusDelta.lean.
 - The planar elliptic lane: RP/Analysis/PlanarElliptic/**.
+- `ArakelovOmegaGenusComparison`: rr/FaltingsArakelovAdmissibleOmegaGenus.lean (seen while writing rev 5). It is
+  reduced to GAGA in degree one for O, and that is its only open step. This is MGAGA's content, so MGAGA stays with
+  that worker.
+- THETA H1: RP/Theta/Surface/L2Forms.lean (seen while writing rev 5). The rev 5 route does not need H1, so this work
+  is now optional. It can serve D4 (collar forms in L²).
 
 **Removed or demoted in rev 5.**
 - **Weyl's lemma** (THETA H3, `WeylLemmaPlane`) is no longer a milestone. It is not needed: the rev 5 routes use the
@@ -497,7 +502,7 @@ in-progress files above.
 | 6 | **M8b-T6** existence of markings (research-scale) | Θ | T6 on X_σ | — | RP/Theta/Surface/MarkingExistence*.lean | 10–30k+ |
 | 7 | **M5b-close** | Λ | `ArakelovPrincipalLocalStructure`, so A02 becomes built | — | rr/FaltingsArakelovPrincipalLocal*.lean | 2–6k |
 | 8 | **M5f** per-place word independence | Λ | T1-W, T1-iii | — | rr/FaltingsLambda*.lean | 5–20k |
-| 9 (if capacity) | **MGAGA** | K | `ArakelovOmegaGenusComparison`; H⁰ GAGA for ω (input of M5d) | — | rr/FaltingsCanonicalGAGA*.lean | 5–15k |
+| — | **MGAGA** (already in progress elsewhere; not one of the 8) | K | `ArakelovOmegaGenusComparison` (GAGA in degree one); H⁰ GAGA for ω (input of M5d) | — | rr/FaltingsArakelovAdmissibleOmegaGenus.lean (existing) | 5–15k |
 
 **After these.**
 - M4-close assembles G05 once MDR, MBerg, MDol, MGAGA and FrameChart land (≤ 0.3k, in

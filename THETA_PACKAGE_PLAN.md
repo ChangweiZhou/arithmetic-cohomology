@@ -234,6 +234,8 @@ Statement: `h0 c - h0 (K ⊗ c⁻¹) = deg c - genus S + 1`. Turn `CurveRRData`'
 duality (X_σ pairing, then ported) and the skyscraper step.
 
 Size 8–20k. Risk: high. Interface first: `RiemannRochStatement S : Prop` in T0′.
+Rev 5: on X_σ, T9 comes from roadmap MDol (Mittag-Leffler on the built Dolbeault theory, by induction on the
+divisor), at 4–12k with medium risk. The Serre-pairing build is no longer a prerequisite.
 
 ### T10: Riemann vanishing and the spin form
 - `riemannConstant m p₀`;
@@ -394,9 +396,9 @@ Remaining for T7: restating holomorphy as `ContMDiff` for `atlasChartedSpace` (b
 - **H2, planar core: done.** `integral_dx_dy_sub_dy_dx_eq_zero` (`Theta/Analytic/PlanarStokes.lean`): `∫ df ∧ dg = 0`
   for `C²` functions on ℂ with `g` compactly supported. The global form on `M` (summing over a smooth partition of unity
   from H0) is not yet written.
-- **H1 and H4: not started.** These are plain infrastructure, no research content: the `L²` space of cocycle 1-forms
-  and its completeness, and the decomposition `E ⊕ E* ⊕ H`.
-- **H3:** owned by the foundation worker. We consume `WeylLemmaPlane` (`Theta/Analytic/WeylLemma.lean`).
+- **H1 and H4: superseded (rev 5).** Dolbeault steps D1 (built) and D2 replace them; see "T5 sub-plan, rev 5".
+- **H3: closed (rev 5).** `weylLemmaPlane` (RP/Analysis/PlanarElliptic/Weyl.lean, built) proves `WeylLemmaPlane`. The rev 5
+  route does not use it.
 - **H5 [R]:** stated in the sub-plan above. Not formalised as a Lean Prop yet.
 - **Degree of the theta pullback [R].** Precise statement, not yet formalised in Lean. Let `M` be compact and connected,
   `m` a marking with normalised basis, `Ω = periodMatrix S m`, and `e ∈ ℂ^κ` such that `p ↦ θ(AJ(p) − e)` is not
@@ -421,4 +423,4 @@ Remaining for T7: restating holomorphy as `ContMDiff` for `atlasChartedSpace` (b
       cut-off `χ = 1` near `supp ρᵢ` (Mathlib's `exists_smooth_zero_one_nhds_of_isClosed`).
   (iv) The second term sums to 0 because `Σᵢ ρᵢ = 1`. To compare charts this needs the 2-form change of variables
       `J(F∘τ, G∘τ) = |τ'|² J(F, G)∘τ`, with the Jacobian argument of `PartitionIndependence.lean`.
-- **H1, H4:** not started (infrastructure).
+- **H1, H4:** superseded by D1–D2 (rev 5).
