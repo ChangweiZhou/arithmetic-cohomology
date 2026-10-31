@@ -286,6 +286,22 @@ Consumer adapter `docs/consumer_patches/FaltingsModuliBoundaryCoefficientsOneCon
 cannot be stated at the canonical `N` until FRR defines `lambdaOmega`, `lambdaOmega2`,
 `thetaNorm`, `detNorm`.** See `docs/FALTINGS_NOETHER_MODULI_ROWS.md` § N12-C.
 
+## Claude worker A06 M13, 2026-10-31: `arakelovAlgebraicSerreDualityRank_proof` (chart of `X_σ` constructed)
+
+Proved (axioms [propext, Classical.choice, Quot.sound]; receipt
+`verification/universal_weierstrass/RECEIPT_2026-10-31_A06M13_chart_xsigma_serre_rank_proof.txt`, audit
+`Verification/DeligneA06M13Audit.lean`):
+* `A06.PC.ratio`, **`basicOpen_ratio`** (`D(g/f) = D₊(f) ⊓ D₊(g)`), `res_ratio`, `awayMap_mul_eq_one`,
+  **`ratio_mul_ratio`**, `isLocalizationElem_sum/self`, **`chartOfForms`** (`Deligne/ProjChart.lean`).
+* `A06.D1.exists_gen`, `mem_minimalPrimes`, **`height_le_one`** (Krull), `minimal_of_lt`, **`finite_primes`**
+  (`Deligne/DimOne.lean`): dimension one from `LocCyc`.
+* `A06.AV.exists_avoid`, **`exists_cover`** (`Deligne/FormAvoid.lean`): integer forms `(1, n, …, nᴺ)` avoid finitely
+  many primes; two forms with no common zero.
+* `A06.XC.embσ`, `W`, `u`, `basicOpen_form`, **`exists_forms`**, **`chart`** (`Deligne/ChartXSigma.lean`).
+* **`A06.arakelovAlgebraicSerreDualityRank_proof C σ hSmooth e`**: FRR's exact conclusion
+  `finrank H¹(X_σ, 𝒪) = finrank H⁰(X_σ, omegaAdj)`; inputs only `hSmooth` and FRR's `e = omegaAdjKaehlerIso C σ hSmooth`.
+Still open for A06: target 3 over `𝓞_K`.
+
 ## Claude worker A06 M12, 2026-10-31: chart rings finite and torsion-free (handoff item 5 (c), (d))
 
 Proved (axioms [propext, Classical.choice, Quot.sound]; receipt

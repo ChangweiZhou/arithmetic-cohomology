@@ -151,7 +151,21 @@ which gives `D` and `t ∈ 𝔪` with `D t` a unit (`exists_der_unit`); `TF.eq_z
 (`Deligne/DerivNonZeroDivisor.lean`; `J = t J` for the `t`-power torsion, Nakayama) gives `b = 0` in `A_P`.
 Consequently **`A06.arakelovAlgebraicSerreDualityRank_of_schemeChart C σ hSmooth Ch e`** gives FRR's exact
 conclusion from `e`, `hSmooth` and **any** `Ch : SchemeP1Chart (baseHom (complexFibreMap C₀ σ))` (no instances).
-**Handoff after M12 (open items, exact, in order).**
+**Proved (M13, receipt `verification/universal_weierstrass/RECEIPT_2026-10-31_A06M13_chart_xsigma_serre_rank_proof.txt`).**
+Item 5' is done, so **target 2 is proved**:
+**`A06.arakelovAlgebraicSerreDualityRank_proof C σ hSmooth e`** (`Deligne/ChartXSigma.lean`) has exactly FRR's
+conclusion. Its inputs are `hSmooth` and FRR's `e = omegaAdjKaehlerIso C σ hSmooth`; FRR closes its Prop with
+`arakelovAlgebraicSerreDualityRank_proof C σ hSmooth (omegaAdjKaehlerIso C σ hSmooth)`. The chart is
+`A06.XC.chart = PC.chartOfForms … (embσ C σ) …` (`Deligne/ProjChart.lean`). There `U = X_σ ∩ D₊(ℓ₀)`,
+`V = X_σ ∩ D₊(ℓ₁)` and `x = ℓ₁/ℓ₀`, where `ℓ₀ = Σ cⱼXⱼ` and `ℓ₁ = Σ dⱼXⱼ` have integer coefficients
+(`XC.exists_forms`). The coefficients come from `AV.exists_cover` (`Deligne/FormAvoid.lean`): use
+`c = (1, n, …, nᴺ)`, so that `ℓ₀/Xᵢ` avoids the minimal primes of every `Γ(Wᵢ)`, and `ℓ₁` avoids `V(ℓ₀/Xᵢ)`.
+`V(ℓ₀/Xᵢ)` is finite by `D1.finite_primes` (`Deligne/DimOne.lean`; `LocCyc` makes `Q/Q²` cyclic, and Krull's
+principal ideal theorem then gives `ht Q ≤ 1`). Finiteness and torsion-freeness of the chart rings are from M12.
+**Handoff after M13 (open items, exact).**
+6. Target 3 over `𝓞_K`: `H¹(X, omegaAdj) ≅ H⁰(X, 𝒪)^∨` together with torsion-freeness. Not started; see the
+   route note under "Target 3" below.
+**Handoff after M12 (superseded by M13: item 5' done).**
 5'. **Construct a `SchemeP1Chart` of `X_σ`** (items 5 (a), (b); (c), (d) are done). Let
    `g := complexFibreι C₀ σ ≫ C₀.embedding : X_σ → ℙᴺ_{𝓞K} = Proj (grading (𝓞 K) N)`. `g` is affine (closed immersion
    after two base changes of `Spec` maps), so `g⁻¹ D₊(ℓ)` is affine (`IsAffineOpen.preimage`).

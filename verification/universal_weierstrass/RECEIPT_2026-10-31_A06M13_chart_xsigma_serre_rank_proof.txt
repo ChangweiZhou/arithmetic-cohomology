@@ -1,0 +1,54 @@
+# Receipt (A06, targeted: listed modules' oleans deleted and rebuilt; imports covered by lake)
+date_utc: 2026-10-31T19:20:50Z
+git_head_before_commit: 3d1f86bad4e150381ecc64fbd92d3a83a899335f
+lean: Lean (version 4.28.0, x86_64-unknown-linux-gnu, commit 7e01a1bf5c70fc6167d49c345d3bf80596e9a79b, Release)
+lake: Lake version 5.0.0-src+7e01a1b (Lean version 4.28.0)
+mathlib checkout HEAD: 8f9d9cff6bd728b17a24e163c9402775d9e6a365
+
+## sha256 of checked sources
+e24d67544adf16d91a4c9d9f04b816f7fb4e0b41aec801e5263c1076f5f6fb88  RequestProject/Deligne/ProjChart.lean
+bbec19e0fbd2b39085fef7601e87b2b56007dce24c05f831567a8f71477ef847  RequestProject/Deligne/DimOne.lean
+fae33d9bee81c53b294a585c2266dbbba92f304094db95eddbefeec9037ef758  RequestProject/Deligne/FormAvoid.lean
+9ea8b0eb250a1c2a8dfc17138ea2536a34651e5be29e11f7b7a274e100c8c47d  RequestProject/Deligne/ChartXSigma.lean
+91acdf4363b08f1538f893ecea5845ad6440fb040a75f489de101a7c1adcfbae  Verification/DeligneA06M13Audit.lean
+
+## command 1: lake build RequestProject.Deligne.ProjChart RequestProject.Deligne.DimOne RequestProject.Deligne.FormAvoid RequestProject.Deligne.ChartXSigma
+Build completed successfully (8330 jobs).
+exit_code: 0
+
+## command 2: lake env lean Verification/DeligneA06M13Audit.lean
+'ArithCoh.Deligne.A06.PC.ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.A06.PC.fromSpec_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.A06.PC.basicOpen_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.A06.PC.res_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.A06.PC.awayMap_mul_eq_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.A06.PC.val_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.A06.PC.isLocalizationElem_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.A06.PC.isLocalizationElem_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.A06.PC.ratio_mul_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.A06.PC.app_resO' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.A06.PC.chartOfForms' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.A06.D1.exists_gen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.A06.D1.mem_minimalPrimes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.A06.D1.height_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.A06.D1.minimal_of_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.A06.D1.finite_primes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.A06.AV.form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.A06.AV.exists_avoid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.A06.AV.exists_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.A06.XC.finiteType_sec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.A06.XC.res_surj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.A06.XC.embσ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.A06.XC.iSup_W' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.A06.XC.u_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.A06.XC.form_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.A06.XC.basicOpen_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.A06.XC.exists_forms' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.A06.XC.chart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.A06.arakelovAlgebraicSerreDualityRank_proof' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+exit_code: 0
+
+## source scan: grep -nwE sorry|admit|axiom|unsafe|implemented_by|native_decide (lines containing #print axioms removed)
+(no matches)
