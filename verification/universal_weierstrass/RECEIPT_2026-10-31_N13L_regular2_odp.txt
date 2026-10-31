@@ -1,0 +1,57 @@
+# Receipt (targeted: the listed modules' oleans were deleted and rebuilt; imports are covered by earlier receipts)
+date_utc: 2026-10-31T02:43:49Z
+git_head_before_commit: 495c1a571923f069d78a94fd2f16b7be7961a29c
+lean: Lean (version 4.28.0, x86_64-unknown-linux-gnu, commit 7e01a1bf5c70fc6167d49c345d3bf80596e9a79b, Release)
+lake: Lake version 5.0.0-src+7e01a1b (Lean version 4.28.0)
+mathlib checkout HEAD: 8f9d9cff6bd728b17a24e163c9402775d9e6a365
+
+## sha256 of checked sources
+148b2577d0f8880a17ba50907ea9645b464aab376f3abb273119f1bfdb03c58b  RequestProject/Deligne/Noether/LocalLengthTransfer.lean
+f9f5bb98433381727be2bacc6c062da3823b4ba0b5b6375b3e462d8d24b02771  RequestProject/Deligne/Noether/Regular2Gr.lean
+560fc15e80b079c0d6066fbedfaf174b518db22129953f607ef8376aa3096747  RequestProject/Deligne/Noether/Regular2Length.lean
+acae0c883e9a80a7e047afaf66c8b13d871c46be83e4aa1b93f265fbeef55082  RequestProject/Deligne/Noether/NodeODP.lean
+5bd720a37de65216692f0a7da91683311ebf231a1b294e05c18ea3b1c5eec2a4  RequestProject/Deligne/Noether/NodeODPBranches.lean
+7cb818adb0cb65304de356ad700ce01dbef555b4f0552f68a8a0e846c2d0a94f  Verification/DeligneN13LAudit.lean
+
+## command 1: lake build RequestProject.Deligne.Noether.LocalLengthTransfer RequestProject.Deligne.Noether.Regular2Gr RequestProject.Deligne.Noether.Regular2Length RequestProject.Deligne.Noether.NodeODP RequestProject.Deligne.Noether.NodeODPBranches
+✔ [2012/2016] Built RequestProject.Deligne.Noether.LocalLengthTransfer (3.1s)
+✔ [2013/2016] Built RequestProject.Deligne.Noether.Regular2Gr (3.3s)
+✔ [2014/2016] Built RequestProject.Deligne.Noether.Regular2Length (3.3s)
+✔ [2015/2016] Built RequestProject.Deligne.Noether.NodeODP (3.3s)
+✔ [2016/2016] Built RequestProject.Deligne.Noether.NodeODPBranches (2.2s)
+Build completed successfully (2016 jobs).
+exit_code: 0
+
+## command 2: lake env lean Verification/DeligneN13LAudit.lean
+'ArithCoh.Deligne.Noether.submoduleOrderIsoOfSurjective' depends on axioms: [propext, Quot.sound]
+'ArithCoh.Deligne.Noether.length_compHom_of_surjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.Noether.map_maximalIdeal_of_surjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.Noether.comap_maximalIdeal_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.Noether.length_quot_maximalIdeal_pow_of_surjective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Deligne.Noether.isDomain_of_maximalIdeal_span_singleton' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Deligne.Noether.pow_succ_le_span_mul_sup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.Noether.exists_form_of_mem_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.Noether.mem_pow_of_mul_mem_pow_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.Noether.coeff_mem_of_form_mem_pow_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.Noether.one_le_of_two_le_add_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.Noether.quot_cancel_of_regular2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.Noether.exists_regular2_params' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.Noether.monomial_mem_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.Noether.formMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.Noether.formMap_mk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.Noether.length_pow_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.Noether.length_quot_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.Noether.OrdinaryDoublePointLocal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.Noether.exists_pair_of_notMem_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.Noether.node_presentation_of_odp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.Noether.eq_of_le_of_height_eq_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.Noether.exists_mul_of_mem_two_primes' depends on axioms: [propext, Quot.sound]
+'ArithCoh.Deligne.Noether.node_localLength_of_odp' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit_code: 0
+
+## source scan: grep -nwE sorry|admit|axiom|unsafe|implemented_by|native_decide (lines containing #print axioms removed)
+(no matches)
