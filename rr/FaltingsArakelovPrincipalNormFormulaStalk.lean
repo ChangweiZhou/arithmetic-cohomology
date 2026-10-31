@@ -133,7 +133,10 @@ theorem normStalk_localization_equiv {x y : X} (h : y ⤳ x) :
     (hU.primeIdealOf ⟨x, hxU⟩).asIdeal.primeCompl T Q
   haveI hT' : IsLocalization (hU.primeIdealOf ⟨y, hyU⟩).asIdeal.primeCompl T := by
     unfold IsLocalization.AtPrime at hT
-    rwa [hQc] at hT
+    have hM : (Q.comap (algebraMap Γ(X, U) (X.presheaf.stalk x))).primeCompl =
+        (hU.primeIdealOf ⟨y, hyU⟩).asIdeal.primeCompl :=
+      Submonoid.ext fun r => by simp only [Ideal.mem_primeCompl_iff, hQc]
+    rwa [hM] at hT
   let e := IsLocalization.algEquiv (hU.primeIdealOf ⟨y, hyU⟩).asIdeal.primeCompl T
     (X.presheaf.stalk y)
   refine ⟨e.toRingEquiv, fun s => ?_⟩
