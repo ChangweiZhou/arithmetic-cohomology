@@ -291,7 +291,6 @@ theorem pig_localEq_val (p : RR.Prime C) (hp : p ∈ S) :
       frrCanonicalGermK C.X W hW (frrCanonicalIdealGen (RR.primeImmersion C p) (B p hp)) := by
   simp only [frrCanonicalLocalEq, dif_pos hp, Units.val_mk0]
 
-omit [NumberField K] in
 include hregular hdim in
 /-- **Negative factor**: the unit section of `I_p` has coordinate `π_p⁻¹`. -/
 theorem pig_coord_neg (p : RR.Prime C) (hp : p ∈ S)
