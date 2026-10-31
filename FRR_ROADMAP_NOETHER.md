@@ -353,6 +353,175 @@ file. Every `[src]` file proves an abstract or conditional form; none is attache
 | Z20 | 424 [p✓] | the exponent comparison: positive density would need d(1 − μ²/m) ≤ (g − 1) − (μ/m)(g′ − 1), whose right side is ≤ (1 − μ)(g − 1) ≤ 0 | partial (rev 5: the abstract or conditional form is built and is not yet attached to X) | built: FC/DivisorZetaCoverDensity.lean:`arithmeticDivisorCoverPole_separated`; FC/DivisorZetaAllResidueDegrees.lean:`smallResidueDegrees_strict_pole_separation` | build; the inequality from g′ − 1 ≥ m(g − 1) and 1 ≤ μ < √m (non-strict hypothesis suffices) | Z17 (statement only) · <1k · Z |
 | Z21 | 424 [p✓] | Remark: the behaviour in (b) differs from the corresponding results for curves over a finite field or for number fields | partial (rev 5: the abstract or conditional form is built and is not yet attached to X) | built: FC/FiniteFieldSquareCoverContrast.lean:`finite_field_square_cover_positive_point_fraction` | first pin the exact claim, as for D05. Proposed: finite-field case from the `[src]` point count; number-field case: primes splitting completely in ℚ(ζ_n) have positive density (Mathlib `Nat.infinite_setOf_prime_and_modEq` gives infinitude; density needs the L-series step). General Chebotarev is out of reach and not claimed | — · 3–8k · Z |
 
+## Rev 7 recount and priorities (2026-10-31)
+
+Read-only recount on HEAD `386f4d49b` (57 commits after `372b41891`). Nothing was compiled and git was not touched.
+The status words and checks are those of rev 6:
+- every cited file is under `RequestProject/**` or is a `FaltingsRR` root;
+- its `.olean` is newer than the source;
+- grep finds no `sorry`/`admit`/`axiom`.
+
+All 196 `.lean` files added or changed since rev 6 pass these checks (59 rr roots, 137 under RP). Several rr headers still say
+"SOURCE ONLY / UNCOMPILED" (FaltingsC01VerticalAdjunction, FaltingsZetaHorizontalDegreePos, FaltingsZetaGenericSections,
+FaltingsZetaH0NegativeDegree, FaltingsZetaDivisorSectionsReverse, FaltingsZetaProductInequality,
+FaltingsZetaGenericCurveFactsReduction). All of them are roots with fresh `.olean`s, so the headers are stale. Still
+without `.olean`: rr/FaltingsLambdaWordIndependence.lean (T1-W) and rr/FaltingsArakelovAlgebraicMeromorphicLocalForm.lean
+(the `…LocalFormAtPoints` reduction of A02). rr/FaltingsRRM5ceGreenSections.lean is not a root and has no `.olean`.
+
+Rules applied, as in rev 6:
+- Standing setting hypotheses are not open Props: `hGI`, g ≥ 1, d10 `FaltingsZetaSetup`, and the new
+  `FaltingsModuliMinimal` (numerical minimality, (D, K) ≥ 0 for vertical D).
+- A theorem whose inputs are named Props, or data structures that do not occur in its conclusion, is **conditional**.
+- A row stays **partial** if the theorem's conclusion is about hypothesis data (for example the Theorem-1 volume field of
+  `FaltingsT2VolumeData`, or τ of `FaltingsEllipticTorusModel`), or if a free predicate replaces the paper's object (the
+  `bad`/`exceptional` sets of Theorem 9, where φ does not occur).
+
+**Counts, rev 7 (108 in-scope rows; HEAD `386f4d49b`).**
+
+| status | §2 | §3 | §4 | §5 | §6 | §7 | §8 | total |
+|---|---|---|---|---|---|---|---|---|
+| built | 3 | 6 | 8 | 5 | 0 | 5 | 4 | **31** |
+| conditional | 2 | 2 | 1 | 0 | 2 | 2 | 3 | **12** |
+| hypothesis | 0 | 0 | 0 | 0 | 1 | 0 | 0 | **1** |
+| Del-proved | 0 | 0 | 0 | 0 | 3 | 0 | 0 | **3** |
+| partial | 2 | 9 | 7 | 1 | 3 | 2 | 13 | **37** |
+| missing | 0 | 3 | 2 | 13 | 5 | 0 | 1 | **24** |
+
+**Rows whose status changed since rev 6 (22).**
+
+| row | rev 6 → rev 7 | evidence |
+|---|---|---|
+| D02 | partial → **built** | RP/Theta/Analytic/ThetaCurvature.lean:`laplacian_log_thetaNorm_line` (curvature of ‖θ‖ is translation-invariant); the norm and the integral were already built |
+| D04 | partial → **conditional** | rr/FaltingsDeltaXSigmaSpec.lean:`faltingsDeltaSpecXSigma` (d5 instance at μ_Ar, via RP/Theta/Surface/FaltingsDelta{QStep,PStep,Generic}.lean:`faltingsRatio_constant`), given `RiemannClassical` and `RiemannVanishingMult`. `detNormXSigma_indep` and `resNorm_mul_deriv_eq_residue` are in rr/FaltingsDeltaXSigmaBasis.lean |
+| T1-Θ | missing → partial | RP/Theta/Analytic/ThetaCurvaturePullback.lean:`laplacian_log_thetaNorm_comp` and RP/Theta/Surface/AbelJacobiCurvature.lean:`laplacian_log_thetaNormJac_abelJacobi` (p.397 for one factor); RP/Theta/Analytic/DiagonalLaplacian.lean. No isometry on X^r |
+| T2 | missing → partial | rr/FaltingsTheorem2.lean:`faltingsTheorem2`. It holds for any `S : FaltingsT2VolumeData`, whose field `theorem1` (★) and the bound `c ≤ v` are Theorem-1 outputs. The volume in the conclusion is S's |
+| T2-a | missing → partial | rr/FaltingsTheorem2Volume.lean:`faltingsT2_volume_formula`, from (★); the Andreief identity is unconditional (rr/FaltingsTheorem2Andreief.lean:`faltingsT2_andreief`) |
+| T1-N | missing → partial | rr/FaltingsLambdaNormalization.lean:`faltingsLambdaNu0`, `faltingsLambdaNu0_eq_of_orthonormal` (Hodge metric on λ(O), given `ArakelovGagaH1Unit`). The identification with the L² metric on Λ^g Γ(Ω¹) is in prose only |
+| R05 | missing → partial | rr/FaltingsRRCorollary.lean:`faltingsRRCorollary`, from the data `FaltingsRRCorollaryInput` ((★), the lattice, covolume, R08). The docstring says it is effectively for totally complex K only |
+| R06 | missing → **built** | rr/FaltingsRRCorollaryJensen.lean:`faltingsRRCor_jensen`, `faltingsRRCor_logNorm_nonpos` |
+| R09 | missing → partial | rr/FaltingsRRCorollaryChi.lean:`faltingsRRCor_chi_nsmul`, `faltingsRRCor_chi_lower` (the χ half, from `RR.riemannRoch`). The covolume half is an input field |
+| R10 | missing → partial | rr/FaltingsRRCorollaryMinkowski.lean:`faltingsRRCor_pi_closedBall` together with `faltingsTheorem2` (inherits T2's (★)) |
+| C01 | missing → **built** | rr/FaltingsDeligneA02C01Imports.lean:`faltingsC01_vertical`: the adjunction identity, p_a(D) − 1 = ((D,D)+(D,K))/(2 log q_v), and, under minimality, no exceptional or (−1)-curve. It uses rr/FaltingsC01VerticalAdjunction.lean and Deligne's RP/Deligne/FRR/C01{Core,Pairing}.lean |
+| N09 | missing → partial | RP/Theta/Support/ThetaModularMain.lean:`thetaNormLatticeIsometry` (Sp(2g,ℤ) law of ‖θ‖ up to a characteristic shift, at the level of norms) and `thetaNormPic_change_marking` (Jorgenson import). No line-bundle μ₄ statement |
+| E01 | partial → **built** | RP/Faltings/Support/EllipticUniformization.lean:`nonempty_faltingsEllipticFibreUniformization` (X_σ ≅ ℂ/⟨1,τ⟩ at μ_Ar, μ_Ar flat). Caveat: uniqueness of τ up to SL(2,ℤ) is not stated, only the SL(2,ℤ)-invariance of ‖Δ‖ |
+| E03 | partial → **built** | RP/Faltings/Elliptic/FibreTorusGreen.lean (Green = exp g_τ given U), with U now constructed (E01) and `FaltingsEllipticFibreUniformization.green_eq` |
+| E07 | partial → **built** | rr/FaltingsEllipticGreenExpansionClose.lean:`faltingsEllipticPrintedGreenExpansion_holds` (Jorgenson RP/Faltings/Support/GreenExpansion*.lean) |
+| E08 | missing → **conditional** | rr/FaltingsDeligneA02C01Imports.lean:`faltingsTheorem7a_of_section` (rr/FaltingsTheorem7a.lean), given M5b (`ArakelovPrincipalHorizontalBalance` for all f) and a rational section of ω on X_K (`heff`) |
+| E09 | missing → **conditional** | rr/FaltingsEllipticTheorem7bGenusOne.lean:`faltingsElliptic_theorem7b_genusOne` (τ_w definite), given `M : FaltingsEllipticMumfordInput`, `Ar` (T1-N metric and Deligne `section_eq`) and `hlam1`. `faltingsEllipticDiscriminantIdentity_proof` is in |
+| Z13 | partial → **conditional** | rr/FaltingsZetaTheorem8.lean:`faltingsZeta_theorem8`, given `FaltingsZetaTheorem8Inputs` (decomposition Z03–Z05, fundamental region Z07, envelope Z10) |
+| Z14 | partial → **built** | rr/FaltingsZetaCorollary.lean:`faltingsZeta_reducible_le_convolution`, on the actual effective monoid |
+| Z15 | partial → **conditional** | rr/FaltingsZetaCorollary.lean:`faltingsZeta_corollary`, given `FaltingsZetaGenericCurveFacts` and the Theorem 8 inputs. The curve facts reduce to `hdual` and `hmul` (rr/FaltingsZetaZ15Imports.lean:`faltingsZetaZ15_genericCurveFacts`) |
+| Z16 | partial → **conditional** | rr/FaltingsDeligneA02C01Imports.lean:`faltingsZeta_irreducible_pole_closed`, `…_infinitely_many_irreducible_closed` (`hpos` discharged by rr/FaltingsZetaHorizontalDegreePos.lean), given Z15's inputs and `FaltingsZetaVerticalConvergence` |
+| Z20 | partial → **built** | rr/FaltingsZetaTheorem9.lean:`faltingsZeta_cover_abscissa_lt` (with the Clifford branch), used on the actual surfaces in `faltingsZeta_theorem9b` |
+
+Rows that progressed but keep their rev 6 status:
+- **G05, conditional.** The Bergman identity is proved
+  (rr/FaltingsArakelovAdmissibleOmegaFinal2.lean:`arakelovGreenBergmanIdentity_holds`), so
+  `arakelovOmegaResidueMetric_omegaAdmissible_of_gagaOnly` needs only `ArakelovGagaH1UnitFinrank`. Its surjectivity half
+  reduces to Mittag-Leffler connecting data (rr/FaltingsArakelovGagaConnecting.lean).
+- **A02, conditional.** `arakelovPrincipalFiniteNormFormula_holds` (rr/FaltingsArakelovPrincipalNormFormula.lean) is
+  proved. `arakelovPrincipal_pair_eq_zero_of_logAbsCurrent` leaves only `ArakelovPrincipalLogAbsCurrent` and `hS`. The A02
+  horizontal half `faltingsA02_exists_principal` holds given a section `heff`.
+- **N03 and N14, conditional.** rr/FaltingsNoetherTheorem6Delta.lean:`faltingsNoether_theorem6_delta` is Theorem 6 as
+  printed, with the concrete δ and detNorm (no δ or detNorm hypothesis). Its hypotheses are listed below.
+- **D01, partial.** Marking independence and the Riemann degree theorem (layer R6) are imported (RP/Theta/Support/*).
+  `RiemannClassical` is still an interface, and T6 still assumes `PrimitiveEmbeddable`.
+- **E04 and E05, partial.** E04 still lacks the identification with `residueMetric`. For E05, `FaltingsEllipticTorusData`
+  still needs its `theta` and `det` fields for the concrete norms.
+- **Z08, partial.** The algebraic half is closed (rr/FaltingsDeligneFRR3Imports.lean:`faltingsZetaSubvarietyFiniteProjection_holds`).
+  The step from a subvariety of Γ(X_K, O(D)) to the real projection data (`FaltingsZetaBadLocusProjection`) is not made.
+- **Z18 and Z19, partial.** `faltingsZeta_theorem9a` and `faltingsZeta_theorem9b` (rr/FaltingsZetaTheorem9.lean) are
+  assembled on the actual surfaces. But `bad` and `exceptional` are free predicates and no covering φ occurs (Z17).
+- **A05 and X03, partial.** The Props are restated at the actual pairing and χ, and the old free versions are refuted
+  (rr/FaltingsRRBaseChange.lean). They are not proved.
+- **R08, missing.** `serre` is reduced to all-D duality, and h⁰(D) = 0 for deg D < 0 is proved
+  (`faltingsZetaZ15_h0_eq_zero_of_degree_neg`). The torsion of the arithmetic H¹ is untouched.
+- **N12, missing.** The summed shape (rr/FaltingsIfaceModuliSummed.lean) is unchanged and unproved.
+- **T1-W, partial.** rr/FaltingsLambdaWordIndependence.lean still has no `.olean`.
+- **§5 Hodge index.** No rr/FaltingsHodgeIndex* or rr/FaltingsTheorem5* file exists, so H05–H12 and C03–C07 stay missing.
+
+**Remaining work, grouped by what blocks it.** Hypotheses are read from the signatures of:
+- `faltingsNoether_theorem6_delta` (T6δ);
+- `faltingsTheorem7a_of_section` (T7a);
+- `faltingsElliptic_theorem7b_genusOne` (T7b);
+- `faltingsZeta_theorem8` (T8), `faltingsZeta_corollary` (Cor), `faltingsZeta_irreducible_pole_closed` (Z16);
+- `faltingsZeta_theorem9a` and `faltingsZeta_theorem9b` (T9a, T9b).
+
+Sizes are rough.
+
+*(a) Ours, lane stopped or not started.*
+
+| hypothesis | headline results blocked | size |
+|---|---|---|
+| `ArakelovOmegaRelGreenAdmissible`, `ArakelovOmegaRelGreenContinuous` (M5ce-close; Poincaré–Lelong and continuity for the Green metric of O(ω_rel)) | T6δ (2 hypotheses); R00 (κ_ω = (·, ω̂)) | 3–10k. Same engine as the next row |
+| `ArakelovPrincipalLogAbsCurrent` (via `ArakelovPrincipalLogAbsLocalForm`; the `…AtPoints` file has no `.olean`) and the in-support row `hS` (M5b) | T7a (`hM5b`); makes A02 built; prerequisite of Z04/Z05, hence of T8, Cor, Z16, T9 | 3–10k + 2–5k |
+| `ArakelovGagaH1Unit` (bijective H¹ comparison; the finrank form also needs `ArakelovAlgebraicSerreDualityRank`) | T6δ (at every w); G05 (finrank form); the T1-N normalization | 5–15k (injectivity, plus Mittag-Leffler surjectivity via rr/FaltingsArakelovGagaConnecting.lean) |
+| `hlam1`, `hlam2`: λ-line degrees = χ(ω̂), χ(2ω̂) (N11: X02 with the Theorem-1 metric, T1-N; needs the A06 trace from Deligne) | T6δ; T7b (`hlam1`) | 3–8k |
+| `Ar.metric` (λ₁ ⊗_w ℂ ≅ Γ(Ω¹) carries the L² metric; T1-N at g = 1) | T7b | 1–3k |
+| `FaltingsZetaVerticalConvergence` (Euler product of the vertical classes at s₀) | Z16 | 1–2k |
+| `FaltingsZetaBadLocusProjection` (Z08 bridge: algebraic bad locus to real projection data), plus a real covering φ | T9a | 3–8k |
+| Z17 data (`exceptional`, `lift`, `recover`, `restr`, `restr'`, `hbase`, `hcover`, `hpull`, `hμdeg`, `hImage`), `hHurwitz`, `hdegL'` | T9b | 5–15k (Deligne FRR3 pullback pieces are in) |
+| `FaltingsZetaTheorem8Inputs`: `IsDecomposition` (Z03–Z05), `FaltingsZetaH0FundamentalRegion` (Z07), `UniformEnvelope` (Z10, which needs H08/H09 and Z03 Mordell–Weil) | T8, Cor, Z16, T9a, T9b | Z04/Z05 3–8k after A02; Z07 15–40k; Z10 3–8k on top of Hodge index; Z03 ≥40k (research) |
+| (★) Theorem-1 volume identity and `c ≤ v` (T1-iii, T1-Θ, D02); M5f `FaltingsLambdaMetric.word_independent` (T1-W) and T1-i | Theorem 2, R05 (and so C06 / Theorem 5(a)); R00 for admissible L̂ (and so H08) | 15–40k |
+| §5 Hodge index (H05–H12) and Theorem 5 (C02–C06). Nothing is built; C02 needs `FrrCanonicalUnitFrameDiscriminant` (A07, 2–5k) | Hodge index 4(c,d), Theorem 5(a,b); Z10, and so T8 | 55–170k (H05 relative Pic, H07 theta height, H12 torsion) + 6–16k |
+
+*(b) Deligne session (running).*
+
+| hypothesis | headline results blocked | size |
+|---|---|---|
+| A06 all-D duality `hdual`, h¹(D) = h⁰(κ − D) (and the trace H¹(X, ω) ≅ O_K) | Cor, Z16, T9b (via `FaltingsZetaGenericCurveFacts`); T7a (`heff`, a section of ω_K at g = 1: a 1–2k adapter on our side once A06 lands); T6δ and T7b (`hlam*`, through N11) | Del |
+| (iv-b)/(v) rational-place data for `hmul` (Clifford product inequality); `hfin` and the closed point (iv-a) are proved | Cor, Z16, T9b | Del |
+| E09: `FaltingsEllipticMumfordInput` (a Tate section of λ₁^{⊗12} with ord_v = #nodes) and `Ar.section_eq` | T7b | Del (fallback: Ogg/Tate, classical-by-decision) |
+| summed N12 `FaltingsModuliBoundaryCoefficientsOneSummed` + `hdeg1`, `hdeg2` | would discharge d8 (`hmod`) of T6δ | Del (d8 itself is classical-by-decision) |
+
+*(c) Jorgenson session (running).*
+
+| hypothesis | headline results blocked | size |
+|---|---|---|
+| `RiemannClassical` (`hRC`), `RiemannVanishingMult` (`hRV`) at every place | T6δ (the δ(X_w) formula and `faltingsCanonicalThetaNorm`); D04 | Jorgenson |
+| D05 (separating-node degeneration of δ) | no headline result | Jorgenson |
+
+*(d) Classical by decision.*
+
+| hypothesis | headline results blocked |
+|---|---|
+| d4 `FaltingsMumfordInput` (Mumford, g ≥ 2) | T6δ |
+| d8 `FaltingsModuliInput` (`hmod`, the archimedean defect δ(X_w) + c) | T6δ, N14 |
+| Ogg/Tate at g = 1, if the Deligne E09 import does not land | T7b |
+
+So T6δ's open inputs are:
+- ours: M5ce-close (2), GAGA H¹, λ-degrees;
+- Jorgenson: `hRC`, `hRV`;
+- classical: d4, d8.
+
+T7a's open inputs are M5b (ours) and `heff` (Deligne A06). T7b's are M and `section_eq` (Deligne E09), `Ar.metric` and
+`hlam1` (ours, with the A06 trace). Theorems 8 and 9 rest on `FaltingsZetaTheorem8Inputs` (ours, research-scale through
+Z03/Z07/Z10), on the curve facts (Deligne) and on the Z17 and Z08 data (ours). Theorem 5 and Hodge 4(c,d) have nothing
+built.
+
+**Recommended priority order for our side** (headline hypotheses removed per unit of work):
+1. **One Poincaré–Lelong engine for algebraic local frames, then M5ce-close and M5b (≈ 6–15k).**
+   M5ce-close's docstring says its two Props are the O(D) analogue of M5b's `ArakelovPrincipalLogAbsCurrent`, and
+   `…LogAbsContinuous` is already proved. Restart the log|f| local form first (`…LocalFormAtPoints` needs only its
+   `.olean`), then do the O(ω_rel) frames, then `hS`. This removes 2 hypotheses of T6δ and `hM5b` of T7a, makes A02
+   built, and unblocks Z04/Z05.
+2. **GAGA H¹ (≈ 5–15k).** Prove `ArakelovGagaH1Unit`: injectivity, plus surjectivity through
+   `ComplexFibreGagaConnectingData`. This removes a T6δ hypothesis, makes G05 built and grounds T1-N. Ask Deligne for
+   `ArakelovAlgebraicSerreDualityRank` alongside A06.
+3. **N11 and T1-N metric identification (≈ 4–10k).** Switch X02 to the Theorem-1 metric with ν0 = `faltingsLambdaNu0`,
+   and prove `Ar.metric`. Then `hlam1`/`hlam2` reduce to Deligne's A06 trace. This feeds both T6δ and T7b.
+   After 1–3, T6δ depends only on Jorgenson (`hRC`, `hRV`), Deligne (A06 trace) and d4/d8.
+4. **Small closers (≈ 3–6k).**
+   - The `heff` adapter for T7a, as soon as Deligne's A06 lands; T7a is then unconditional.
+   - `FaltingsZetaVerticalConvergence` (Z16).
+5. **Theorem 9 data (≈ 8–23k).** Build a real covering φ on the models (Z17 data, `hHurwitz`, `hdegL'`) and the Z08 bridge
+   `FaltingsZetaBadLocusProjection`. This makes T9a/T9b faithful, conditional on T8 inputs and the curve facts.
+6. **Theorem 8 inputs (research-scale).** Z04/Z05 after step 1, then the Z07 fundamental region, then Z10. Z03
+   (Mordell–Weil) and Z10's Hodge-index input tie this to §5.
+7. **M5f, T1-i, T1-Θ, (★) and the §5 Hodge index / Theorem 5 (≥ 70k).** This is the only route to Theorem 2, R05,
+   Hodge 4(c,d) and Theorem 5. It has the lowest return per unit of work and should restart after 1–4. A07
+   (`FrrCanonicalUnitFrameDiscriminant`, 2–5k) is a cheap first step toward C02.
+
 ## Rev 6 recount (2026-10-31)
 
 Read-only recount on HEAD `372b41891` (66 commits after `abf06906a`). Nothing was compiled and git was not touched.
