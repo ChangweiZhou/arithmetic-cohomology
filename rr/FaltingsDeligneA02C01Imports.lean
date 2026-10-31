@@ -106,6 +106,8 @@ end ArithCoh.Faltings.Zeta
 
 /-! ## C01 and A02 on the moduli surface -/
 
+open ArithCoh.Faltings.RR
+
 namespace ArithCoh.Faltings.Noether
 
 variable {g : ℕ} (N : FaltingsModuliNormalization g)

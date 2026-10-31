@@ -76,7 +76,7 @@ theorem faltingsC01VerticalAdjunction_proof (p : RR.Prime X.C₀) (hp : (X.C₀.
     (frrCanonicalOmegaRel X.C X.regular X.dim) (frrCanonicalEOmega X.C X.regular X.dim)
   have hself : actualRRPrimeIntersectionKernel X.C₀ X.regular X.dim X.smooth (N.P K X) (N.A K X)
       X.connected p p = actualRRVerticalSelfRestrictionDegree X.C₀ X.regular X.dim p hp := by
-    simp only [actualRRPrimeIntersectionKernel, dif_pos rfl, dif_neg hp]
+    rw [actualRRPrimeIntersectionKernel, dif_pos rfl, dif_neg hp]
   rw [← hself] at hadj
   unfold faltingsModuliPairing actualRRIntersection
   exact ArithCoh.Deligne.FRR.frrC01_extension_self_add_canonical (K := K)
