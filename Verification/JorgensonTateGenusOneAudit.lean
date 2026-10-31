@@ -1,0 +1,13 @@
+import RequestProject.Jorgenson.Degeneration.TateGenusOneVanishing
+
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.TatePlumbing.tate_plumbingPaperJ_eq_zero
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.TatePlumbing.tate_plumbingPaperJ_eq_zero'
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.TatePlumbing.tateFlat_surfacePaperJ_eq_zero
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.TatePlumbing.tateFlat_spin_zeroModes
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.TatePlumbing.tateFlat_spinSpectrumMatch
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.TatePlumbing.tateFlat_scalarSpectrumMatch
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.TatePlumbing.torus_zeroModes_card_eq_zero
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.TatePlumbing.surfacePaperJ_congr
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.TatePlumbing.conformal_logRatio_weight
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.TatePlumbing.tateFiber_connected
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.TatePlumbing.positiveSpectrumMatch_of_finrankMatch

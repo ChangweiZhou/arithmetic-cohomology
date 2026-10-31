@@ -1,0 +1,25 @@
+{
+ "slug": "tate-genus-one",
+ "date": "20261031",
+ "base": "44947e1e2eb585590bda2382f85cb188f3fda0c5",
+ "scope": "C1' for the Tate fibres: the paper's J of P1 plumbed at 0 and infinity, with Codex's grafted metric and spin line, Omega = (tau') and the even characteristic, is 0 for every plumbing parameter and base metric; via flat-metric spectrum transfer from the torus (common atlas data, pullback), h0(S) = 0 at the flat metric, Theorem 8.2, conformal log-ratio weights, connectedness, and metric independence of J.",
+ "hypotheses": "h0(S) = 0 at the grafted metric (needs zero-mode invariance under a change of the spin line metric with area fixed).",
+ "audit_command": "lake env lean Verification/JorgensonTateGenusOneAudit.lean",
+ "sources": {
+  "RequestProject/Jorgenson/Degeneration/TateGenusOneFlat.lean": "d353f3b72c47048c55eaaa0453356702fb916a3577e80f6908066ed4d6f94628",
+  "RequestProject/Jorgenson/Degeneration/TateGenusOneVanishing.lean": "b7a3155f5f418233e5a58e919e232be7df90ab48844999b9ab8d89317802b7e8",
+  "Verification/JorgensonTateGenusOneAudit.lean": "fa302b10eeb89c10e12f4486705da788beaaf743936894104e72e20b2a2fff86"
+ },
+ "axiom_gate": {
+  "gate": "listed_axiom_receipts",
+  "expected_count": 11,
+  "observed_count": 11,
+  "missing": {},
+  "unexpected": {},
+  "violations": [],
+  "lean_errors": false,
+  "passed": true,
+  "scope": "Only declarations explicitly listed in the audit source."
+ },
+ "passed": true
+}
