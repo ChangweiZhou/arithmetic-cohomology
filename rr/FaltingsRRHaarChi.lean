@@ -23,9 +23,11 @@ Main statements:
   realizations compatible with `E' → E'' × E' → E''`, `χ(M) = χ(M') + χ(M'')`.
 * **Rank one** `actualRRHaarChi_fractionalIdeal`: for an invertible fractional ideal `I` with the
   Haar measure scaled by `c = ∏_w λ_w^{ε_w}` (metrics `‖x‖_w = λ_w·|x|_w`),
-  `χ(I) = −log N(I) − Σ_w ε_w log λ_w = deg(I, λ)` (`actualRRRankOneDegree`), and this degree is
-  the paper's `log #(I/s O_K) − Σ_w ε_w log ‖s‖_w` for every `0 ≠ s ∈ O_K`... in its normalized
-  form `actualRRRankOneDegree_mul_span` (moving `I` by a principal ideal changes nothing).
+  `χ(I) = −log N(I) − Σ_w ε_w log λ_w = deg(I, λ)` (`actualRRRankOneDegree`); `actualRRHaarChi_one`
+  for `O_K`. Supporting facts: `actualRRIdeal_finrank` (rank one), `actualRRIdeal_torsion_eq_bot`.
+
+Scope: this is the module-level χ. Identifying the surface's `H⁰/H¹` Haar χ (the private
+`originalPointNormHaarChi`) with `actualRRHaarChi` of its cohomology is not done here.
 -/
 noncomputable section
 set_option autoImplicit false
@@ -286,5 +288,187 @@ theorem actualRRHaarChi_smul [Finite (Submodule.torsion (𝓞 K) M)] (a : ℝ) (
   ring
 
 end Chi
+
+/-! ### Additivity on volume-exact sequences -/
+
+section Additive
+variable {M' M M'' : Type*} [AddCommGroup M'] [Module (𝓞 K) M'] [AddCommGroup M] [Module (𝓞 K) M]
+  [AddCommGroup M''] [Module (𝓞 K) M''] [Module.Finite (𝓞 K) M]
+  {E F : Type*}
+  [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+  [MeasurableSpace E] [BorelSpace E]
+  [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
+  [MeasurableSpace F] [BorelSpace F]
+  (f : M' →ₗ[𝓞 K] M) (g : M →ₗ[𝓞 K] M'')
+  (j' : M' →ₗ[ℤ] E) (j : M →ₗ[ℤ] F × E) (j'' : M'' →ₗ[ℤ] F)
+  [DiscreteTopology (LinearMap.range j')] [IsZLattice ℝ (LinearMap.range j')]
+  [DiscreteTopology (LinearMap.range j'')] [IsZLattice ℝ (LinearMap.range j'')]
+  (ν : Measure F) (μ : Measure E) [Measure.IsAddHaarMeasure ν] [Measure.IsAddHaarMeasure μ]
+
+omit [NumberField K] in
+/-- Ranks are additive in a short exact sequence of `O_K`-modules. -/
+theorem actualRRFinrank_additive (hf : Function.Injective f) (hg : Function.Surjective g)
+    (hexact : LinearMap.range f = LinearMap.ker g) :
+    Module.finrank (𝓞 K) M = Module.finrank (𝓞 K) M' + Module.finrank (𝓞 K) M'' := by
+  have h := Submodule.finrank_quotient_add_finrank (LinearMap.ker g)
+  rw [(g.quotKerEquivOfSurjective hg).finrank_eq, ← hexact,
+    (LinearEquiv.ofInjective f hf).finrank_eq.symm] at h
+  omega
+
+/-- **Additivity of `χ` on volume-exact sequences** (Faltings p. 404). For an exact sequence
+`0 → M' → M → M'' → 0` of torsion-free `O_K`-modules whose realizations are compatible with
+`E → F × E → F` (`j (f x) = (0, j' x)`, `(j m).1 = j'' (g m)`, `j''` injective), and the
+product Haar measure `ν × μ`: `χ(M) = χ(M') + χ(M'')`. -/
+theorem actualRRHaarChi_additive (hf : Function.Injective f) (hg : Function.Surjective g)
+    (hexact : LinearMap.range f = LinearMap.ker g) (hj'' : Function.Injective j'')
+    (hjf : ∀ x, j (f x) = (0, j' x)) (hjg : ∀ m, (j m).1 = j'' (g m))
+    (ht' : Submodule.torsion (𝓞 K) M' = ⊥) (ht : Submodule.torsion (𝓞 K) M = ⊥)
+    (ht'' : Submodule.torsion (𝓞 K) M'' = ⊥) :
+    actualRRHaarChi K j (ν.prod μ) = actualRRHaarChi K j' μ + actualRRHaarChi K j'' ν := by
+  have hB : (LinearMap.range j).map (LinearMap.fst ℤ F E) = LinearMap.range j'' := by
+    ext y
+    simp only [Submodule.mem_map, LinearMap.mem_range, LinearMap.fst_apply]
+    constructor
+    · rintro ⟨_, ⟨m, rfl⟩, rfl⟩; exact ⟨g m, (hjg m).symm⟩
+    · rintro ⟨m'', rfl⟩
+      obtain ⟨m, rfl⟩ := hg m''
+      exact ⟨j m, ⟨m, rfl⟩, hjg m⟩
+  have hA : (LinearMap.range j).comap (LinearMap.inr ℤ F E) = LinearMap.range j' := by
+    ext x
+    simp only [Submodule.mem_comap, LinearMap.mem_range, LinearMap.inr_apply]
+    constructor
+    · rintro ⟨m, hm⟩
+      have hgm : g m = 0 := by
+        apply hj''
+        rw [map_zero, ← hjg, hm]
+      have hmk : m ∈ LinearMap.ker g := hgm
+      rw [← hexact] at hmk
+      obtain ⟨m', rfl⟩ := hmk
+      refine ⟨m', ?_⟩
+      have := congrArg Prod.snd ((hjf m').symm.trans hm)
+      exact this
+    · rintro ⟨m', rfl⟩
+      exact ⟨f m', hjf m'⟩
+  have hc' := ZLattice.covolume_ne_zero (LinearMap.range j') μ
+  have hc'' := ZLattice.covolume_ne_zero (LinearMap.range j'') ν
+  rw [actualRRHaarChi, actualRRHaarChi, actualRRHaarChi,
+    actualRRCovolume_shear (LinearMap.range j) (LinearMap.range j'') (LinearMap.range j') hB hA ν μ,
+    ht, ht', ht'', actualRRFinrank_additive f g hf hg hexact]
+  simp only [Nat.card_unique, Nat.cast_one, div_one, Nat.cast_add]
+  rw [Real.log_mul hc'' hc']
+  ring
+
+end Additive
+
+/-! ### Rank one: `χ` is the degree -/
+
+section RankOne
+variable (I : (FractionalIdeal (𝓞 K)⁰ K)ˣ)
+
+/-- The realization of a fractional ideal in the mixed space (`I ⊂ K ⊂ K ⊗ ℝ`). -/
+def actualRRIdealRealization : (I : Submodule (𝓞 K) K) →ₗ[ℤ] mixedEmbedding.mixedSpace K :=
+  (mixedEmbedding K).toIntAlgHom.toLinearMap ∘ₗ ((I : Submodule (𝓞 K) K).subtype.restrictScalars ℤ)
+
+theorem actualRRIdealRealization_range :
+    LinearMap.range (actualRRIdealRealization I) = mixedEmbedding.idealLattice K I := rfl
+
+instance actualRRIdealRealization_discrete :
+    DiscreteTopology (LinearMap.range (actualRRIdealRealization I)) :=
+  (inferInstance : DiscreteTopology (mixedEmbedding.idealLattice K I))
+
+instance actualRRIdealRealization_isZLattice :
+    IsZLattice ℝ (LinearMap.range (actualRRIdealRealization I)) :=
+  (inferInstance : IsZLattice ℝ (mixedEmbedding.idealLattice K I))
+
+/-- A fractional ideal is torsion-free. -/
+theorem actualRRIdeal_torsion_eq_bot :
+    Submodule.torsion (𝓞 K) (I : Submodule (𝓞 K) K) = ⊥ := by
+  rw [eq_bot_iff]
+  intro x hx
+  obtain ⟨a, ha⟩ := (Submodule.mem_torsion_iff x).mp hx
+  have ha' : ((a : 𝓞 K) • (x : K)) = 0 := by
+    have := congrArg (fun z : (I : Submodule (𝓞 K) K) => (z : K)) ha
+    exact this
+  rw [Algebra.smul_def] at ha'
+  have ha0 : algebraMap (𝓞 K) K (a : 𝓞 K) ≠ 0 :=
+    (map_ne_zero_iff _ (IsFractionRing.injective (𝓞 K) K)).mpr (nonZeroDivisors.ne_zero a.2)
+  rw [Submodule.mem_bot]
+  exact Subtype.ext ((mul_eq_zero.mp ha').resolve_left ha0)
+
+instance actualRRIdeal_isLocalizedModule :
+    IsLocalizedModule (𝓞 K)⁰ ((I : Submodule (𝓞 K) K).subtype) where
+  map_units x := by
+    have hx : algebraMap (𝓞 K) K (x : 𝓞 K) ≠ 0 :=
+      (map_ne_zero_iff _ (IsFractionRing.injective (𝓞 K) K)).mpr (nonZeroDivisors.ne_zero x.2)
+    rw [Module.End.isUnit_iff]
+    constructor
+    · intro a b h
+      simp only [Module.algebraMap_end_apply, Algebra.smul_def] at h
+      exact mul_left_cancel₀ hx h
+    · intro a
+      refine ⟨(algebraMap (𝓞 K) K (x : 𝓞 K))⁻¹ * a, ?_⟩
+      simp only [Module.algebraMap_end_apply, Algebra.smul_def]
+      field_simp
+  surj y := by
+    have hI : (I : Submodule (𝓞 K) K) ≠ ⊥ := by
+      rw [Ne, FractionalIdeal.coeToSubmodule_eq_bot]; exact I.ne_zero
+    obtain ⟨a, ha, ha0⟩ := Submodule.exists_mem_ne_zero_of_ne_bot hI
+    obtain ⟨n, d, hd, hnd⟩ := IsFractionRing.div_surjective (A := 𝓞 K) (y / a)
+    refine ⟨(⟨n • a, (I : Submodule (𝓞 K) K).smul_mem n ha⟩, ⟨d, hd⟩), ?_⟩
+    have hd0 : algebraMap (𝓞 K) K d ≠ 0 :=
+      (map_ne_zero_iff _ (IsFractionRing.injective (𝓞 K) K)).mpr (nonZeroDivisors.ne_zero hd)
+    simp only [Submodule.subtype_apply, Submonoid.smul_def, Algebra.smul_def]
+    rw [div_eq_div_iff hd0 ha0] at hnd
+    linear_combination -hnd
+  exists_of_eq {x₁ x₂} h := ⟨1, by rw [one_smul, one_smul]; exact Subtype.ext h⟩
+
+/-- A fractional ideal has rank one. -/
+theorem actualRRIdeal_finrank : Module.finrank (𝓞 K) (I : Submodule (𝓞 K) K) = 1 := by
+  have h1 := IsLocalizedModule.rank_eq (𝓞 K)⁰ le_rfl ((I : Submodule (𝓞 K) K).subtype)
+  have h2 := IsLocalization.rank_eq (S := K) (R := 𝓞 K) (N := K) (𝓞 K)⁰ le_rfl
+  rw [rank_self] at h2
+  apply Module.finrank_eq_of_rank_eq
+  rw [← h1, ← h2]
+  simp
+
+/-- The metric scale `c = ∏_w λ_w^{ε_w}` of the metrics `‖x‖_w = λ_w·|x|_w`. -/
+def actualRRMetricScale (lam : InfinitePlace K → ℝ) : ℝ := ∏ w, lam w ^ w.mult
+
+/-- The degree of `I` with the metrics `‖x‖_w = λ_w·|x|_w`: `−log N(I) − Σ_w ε_w log λ_w`. -/
+def actualRRRankOneDegree (lam : InfinitePlace K → ℝ) : ℝ :=
+  -Real.log (FractionalIdeal.absNorm (I : FractionalIdeal (𝓞 K)⁰ K)) -
+    ∑ w, (w.mult : ℝ) * Real.log (lam w)
+
+/-- **Rank one: `χ = deg`** (Faltings p. 406). -/
+theorem actualRRHaarChi_fractionalIdeal (lam : InfinitePlace K → ℝ) (hlam : ∀ w, 0 < lam w) :
+    actualRRHaarChi K (actualRRIdealRealization I)
+        (ENNReal.ofReal (actualRRMetricScale lam) • actualRRMixedHaar K) =
+      actualRRRankOneDegree I lam := by
+  have hc : 0 < actualRRMetricScale lam :=
+    Finset.prod_pos (fun w _ => pow_pos (hlam w) _)
+  have hN : (FractionalIdeal.absNorm (I : FractionalIdeal (𝓞 K)⁰ K) : ℝ) ≠ 0 := by
+    rw [Rat.cast_ne_zero, Ne, FractionalIdeal.absNorm_eq_zero_iff]; exact I.ne_zero
+  have hd : √|(discr K : ℝ)| ≠ 0 := by
+    rw [Real.sqrt_ne_zero', abs_pos]; exact_mod_cast discr_ne_zero K
+  have hlog : Real.log (actualRRMetricScale lam) = ∑ w, (w.mult : ℝ) * Real.log (lam w) := by
+    rw [actualRRMetricScale, Real.log_prod]
+    · simp only [Real.log_pow]
+    · intro w _; exact pow_ne_zero _ (hlam w).ne'
+  rw [actualRRHaarChi, actualRRCovolume_mixedHaar_smul _ _ _ hc, actualRRIdealRealization_range,
+    actualRRIdealCovolume, actualRRIdeal_torsion_eq_bot, actualRRIdeal_finrank,
+    actualRRBaseCovolume_eq]
+  simp only [Nat.card_unique, Nat.cast_one, div_one]
+  rw [Real.log_mul hc.ne' (mul_ne_zero hN hd), Real.log_mul hN hd, hlog, actualRRRankOneDegree]
+  ring
+
+/-- For `O_K` itself (`I = 1`, `N(I) = 1`): `χ(O_K, λ) = −Σ_w ε_w log λ_w`. -/
+theorem actualRRHaarChi_one (lam : InfinitePlace K → ℝ) (hlam : ∀ w, 0 < lam w) :
+    actualRRHaarChi K (actualRRIdealRealization (1 : (FractionalIdeal (𝓞 K)⁰ K)ˣ))
+        (ENNReal.ofReal (actualRRMetricScale lam) • actualRRMixedHaar K) =
+      -∑ w, (w.mult : ℝ) * Real.log (lam w) := by
+  rw [actualRRHaarChi_fractionalIdeal _ lam hlam, actualRRRankOneDegree]
+  simp
+
+end RankOne
 
 end ArithCoh.Faltings.RR
