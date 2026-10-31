@@ -5,6 +5,16 @@ import RequestProject.Theta.Surface.JunkFree
 import RequestProject.Theta.Surface.FiniteDimensional
 import RequestProject.Theta.Surface.AtlasIndependence
 import RequestProject.Theta.Surface.PartitionIndependence
+import RequestProject.Theta.Analytic.InversionGeneral
+import RequestProject.Theta.Surface.ChartedSpace
+import RequestProject.Theta.Analytic.WeylLemma
+import RequestProject.Theta.Surface.AbelJacobi
+import RequestProject.Theta.Surface.AbelJacobiSmooth
+import RequestProject.Theta.Analytic.PlanarStokes
+import RequestProject.Theta.Surface.ResearchProps
+import RequestProject.Theta.Surface.Stokes
+import RequestProject.Theta.Surface.L2Forms
+import RequestProject.Theta.Surface.HodgeDecomposition
 
 /-! Axiom audit for milestone M8a (theta T2–T5, D01 analytic half, D02).
 Not a `module`: `#print axioms` is not allowed in module files. -/
@@ -59,3 +69,51 @@ Not a `module`: `#print axioms` is not allowed in module files. -/
 #print axioms ArithCoh.Theta.genusEqMarkingCard_of_harmonicPeriodsExist
 #print axioms ArithCoh.Theta.riemannBilinear_of_harmonicPeriodsExist
 #print axioms ArithCoh.Theta.genusEqMarkingCard_iff_harmonicPeriodsExist
+-- Follow-up: D01 inversion in g variables
+#print axioms ArithCoh.Theta.tsum_eq_tsum_fourierTransform
+#print axioms ArithCoh.Theta.integral_gaussChar
+#print axioms ArithCoh.Theta.riemannTheta_inversion_real
+#print axioms ArithCoh.Theta.differentiableAt_riemannTheta_family
+#print axioms ArithCoh.Theta.IsSiegel.neg_inv
+#print axioms ArithCoh.Theta.gaussInt_sq_mul_det
+#print axioms ArithCoh.Theta.inversion_gaussInt
+#print axioms ArithCoh.Theta.thetaInversionFormula
+-- Follow-up: T5 reduction, H0
+#print axioms ArithCoh.Theta.realPeriods_injective
+#print axioms ArithCoh.Theta.harmonicPeriodsExist_iff_card_le_genus
+#print axioms ArithCoh.Theta.atlasIsManifold
+-- Follow-up 2: H3 interface, T7
+#print axioms ArithCoh.Theta.exists_realOfHolomorphic_of_weaklyHarmonic
+#print axioms ArithCoh.Theta.Jac.contMDiff_mk
+#print axioms ArithCoh.Theta.exists_local_abelJacobi
+#print axioms ArithCoh.Theta.exists_chartChain
+#print axioms ArithCoh.Theta.exists_chain_sub
+#print axioms ArithCoh.Theta.abelJacobiVec_sub_mem
+#print axioms ArithCoh.Theta.abelJacobi_eq
+#print axioms ArithCoh.Theta.abelJacobi_chart_contMDiffAt
+-- Follow-up 3
+#print axioms ArithCoh.Theta.abelJacobi_contMDiff
+#print axioms ArithCoh.Theta.integral_dx_dy_sub_dy_dx_eq_zero
+-- Follow-up 4: research-scale Props (definitions only)
+#print axioms ArithCoh.Theta.DeRhamPeriodsExist
+#print axioms ArithCoh.Theta.ThetaPullbackDegree
+-- Follow-up 5: H2 global (Stokes on M), H1 (L² forms), H4 (Hilbert part)
+#print axioms ArithCoh.Theta.jac_comp
+#print axioms ArithCoh.Theta.integral_jac_eq_zero_of_contDiffOn
+#print axioms ArithCoh.Theta.atlasIsManifoldReal
+#print axioms ArithCoh.Theta.chartSmooth_of_contMDiff
+#print axioms ArithCoh.Theta.exists_smoothChartPartition
+#print axioms ArithCoh.Theta.setIntegral_density_change
+#print axioms ArithCoh.Theta.sum_integral_cutoff_jac_eq_zero
+#print axioms ArithCoh.Theta.wedgeIntegral_eq_zero
+#print axioms ArithCoh.Theta.ae_comp_transition
+#print axioms ArithCoh.Theta.isClosed_L2Forms
+#print axioms ArithCoh.Theta.L2Forms.completeSpace
+#print axioms ArithCoh.Theta.memLp_chart_of_cocycle
+#print axioms ArithCoh.Theta.holToL2
+#print axioms ArithCoh.Theta.dCoeff_chart_change
+#print axioms ArithCoh.Theta.exactForm
+#print axioms ArithCoh.Theta.exactL2
+#print axioms ArithCoh.Theta.coexactL2
+#print axioms ArithCoh.Theta.re_l2Inner_exactForm_star
+#print axioms ArithCoh.Theta.exists_unique_orthogonal_decomposition

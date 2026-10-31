@@ -1,0 +1,35 @@
+import RequestProject.Archimedean.ComplexFibreAnalyticRRGeneral
+
+/-! Axiom audit for MDol (3): analytic Riemann–Roch on `X_σ`, the residue theorem, and
+higher-order Mittag-Leffler. -/
+
+#print axioms ArithCoh.Archimedean.complexFibreAnalyticL_zero_finrank
+#print axioms ArithCoh.Archimedean.complexFibreAnalyticRiemannRochAt_zero
+#print axioms ArithCoh.Archimedean.complexFibreRR_cauchyPompeiu
+#print axioms ArithCoh.Archimedean.complexFibreRR_integral_ne_zero_of_order_eq_neg_one
+#print axioms ArithCoh.Archimedean.complexFibreRR_order_nonneg_of_integrals
+#print axioms ArithCoh.Archimedean.complexFibreRRTail_eq_zero_of_order_nonneg
+#print axioms ArithCoh.Archimedean.complexFibreRR_exists_principalPart
+#print axioms ArithCoh.Archimedean.complexFibreRR_exists_dbar_primitive_sum
+#print axioms ArithCoh.Archimedean.complexFibreRR_residue_sum_eq_zero
+#print axioms ArithCoh.Archimedean.complexFibreRRCutoffSection_dbar
+#print axioms ArithCoh.Archimedean.complexFibreRR_residue_theorem
+#print axioms ArithCoh.Archimedean.complexFibreRRPrincipalMap_ker
+#print axioms ArithCoh.Archimedean.complexFibreRRTailMap_injective
+#print axioms ArithCoh.Archimedean.complexFibreRRPrincipalMap_mem
+#print axioms ArithCoh.Archimedean.complexFibreRRObstruction_eq_zero_iff
+#print axioms ArithCoh.Archimedean.complexFibreRRObstructionCoannihilatorEquiv
+#print axioms ArithCoh.Archimedean.complexFibreRRMLCoeff_mem
+#print axioms ArithCoh.Archimedean.complexFibreRRPrincipalMap_mlFunction
+#print axioms ArithCoh.Archimedean.complexFibreAnalyticRiemannRochAt_of_nonneg
+#print axioms ArithCoh.Archimedean.complexFibreAnalyticRiemannRochAt_of_nonneg_theta
+#print axioms ArithCoh.Archimedean.complexFibreAnalyticRiemannRoch_of_descent
+#print axioms ArithCoh.Archimedean.complexFibreRRCanonicalDivisor
+#print axioms ArithCoh.Archimedean.complexFibreAnalyticOmega_finrank_eq
+#print axioms ArithCoh.Archimedean.complexFibreAnalyticL_finiteDimensional
+#print axioms ArithCoh.Archimedean.complexFibreAnalyticL_jump_le
+#print axioms ArithCoh.Archimedean.complexFibreAnalyticL_jump_exists
+#print axioms ArithCoh.Archimedean.complexFibreRR_no_double_jump
+#print axioms ArithCoh.Archimedean.complexFibreAnalyticRiemannRoch_of_genus_pos
+#print axioms ArithCoh.Archimedean.complexFibreAnalyticRRDescent_of_genus_pos
+#print axioms ArithCoh.Archimedean.complexFibreAnalyticRiemannRoch_theta_of_genus_pos
