@@ -20,6 +20,17 @@ Updated 2026-10-28 for `codex/mumford-branch` (newest entry first; the 2026-10-1
 This page is the branch's current navigation and proof-boundary summary;
 dated reports remain historical evidence.
 
+## Claude worker wF1, 2026-10-31: Z15L, Serre duality for every lattice bundle O(D) on a two-chart curve over ℙ¹_k (row Z15 `hdual`)
+
+Proved (standard axioms; receipt `verification/universal_weierstrass/RECEIPT_2026-10-31_Z15L_dual_lattice.txt`, audit
+`Verification/DeligneZ15DualLatticeAudit.lean`), `Deligne/FRR/{ZDualP1Mod,ZDualTrace,ZDualLattice,ZDualLatticeSerre,ZDualLatticeTrace}.lean`,
+over ANY field k (no algebraic closure, no Kähler differentials): `zd_finrank_h1_eq_h0_dual` (h¹(E) = h⁰(Hom(E, ω_{ℙ¹})) for a bundle on
+ℙ¹_k given by chart modules, intrinsic `Hom` dual side with `zdS0_unique`/`zdS1_unique`); `zd_traceDual_mul` ((I·M)ᵛ = I⁻¹·Mᵛ for invertible
+I); `zdTrEquiv` (Mᵛ ≃ Hom_A(M, A) through Tr); **`zd_lattice_h1_eq_h0_dual`** / `zd_lattice_h0_eq_h1_dual`: for k ⊆ E ⊆ F, x ∈ Eˣ
+transcendental, E-bases b₀, b₁ of F with b₁ = b₀·g, g ∈ GL_r(k[x^±]): h¹(Σ k[x]b₀, Σ k[y]b₁) = h⁰(Σ k[x]b₀^∨, Σ k[y]x⁻²b₁^∨), the dual
+being the trace dual chartwise (`zd_mem_lat_traceDual_iff`, `zd_mem_lat_dual1_iff`). Uncompiled FRR adapter
+`docs/consumer_patches/FaltingsZetaDualLattice.lean`: `frrZ_hdual_of_latticeModel` (FRR's `hdual` from a per-divisor two-chart lattice
+model of X_K with the two Čech comparisons, which remain open; see docs/FALTINGS_FRR_ROWS.md § Z15 session 12).
 ## Claude worker wF2, 2026-10-31: A02G, A02 at genus one: the section `s`/`heff` of `faltingsTheorem7a_of_section`
 
 Proved (standard axioms; receipt `verification/universal_weierstrass/RECEIPT_2026-10-31_A02G_genus_one_section.txt`, audit

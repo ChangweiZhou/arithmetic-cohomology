@@ -808,3 +808,56 @@ Done: A02G (this section). Open, exact: FRR to compile `docs/consumer_patches/Fa
 `FaltingsOriginalGenericGenus03`, `FaltingsRiemannRochBaseChange`, `FaltingsCanonicalCartierRiemannRoch`, `FaltingsRRActualGlobalIso`,
 our `RequestProject.Deligne.ChartXSigma` (A06, byte-identical on gifted-allen) and compiled `RequestProject.Deligne.FRR.A02GenusOne`).
 M5b (`hM5b`) is FRR's.
+## wF1 · Z15 session 12 (2026-10-31): `hdual`, the algebraic core (duality for every lattice bundle `O(D)`)
+
+Field check: `hdual` (`faltingsZetaH1 d = faltingsZetaH0 (κ − d)`) is `dim_K` of `K ⊗_{O_K} HR(X, O(D), q)`, i.e. it lives on the
+generic fibre `X_K` over the number field `K`, not on `X_σ`. A06's route (Kähler differentials, `chartKaehlerDual`) needs `k`
+algebraically closed of characteristic 0, so it does not apply on `X_K` directly. The route taken here needs neither: `κ` only has
+to be SOME divisor, and the dual lattice of `O(D)` is described by the trace `Tr_{K(X)/K(x)}`, so no differentials are used at all
+(`O(κ)|U₀` = inverse different of `Γ(U₀)` over `K[x]`, `O(κ)|U₁ = x⁻²·` inverse different over `K[y]`, i.e. `κ = div(dx)`).
+- Compiled (milestone Z15L, receipt `verification/universal_weierstrass/RECEIPT_2026-10-31_Z15L_dual_lattice.txt`, audit
+  `Verification/DeligneZ15DualLatticeAudit.lean`, standard axioms), namespace `ArithCoh.Deligne.FRR`, over ANY field `k`:
+  - `ZDualP1Mod.lean`: `zdEv` (`Hom_S(M, S) ≃ S^r`), `zdS0`/`zdS1` (restrictions of `Hom(E, ω_{ℙ¹})`: extension of scalars, and
+    `dy ↦ x⁻² dx`), `zdS0_apply`, `zdS1_apply`, `zdS0_unique`, `zdS1_unique`, `zd_span_r1`, `zd_cech_iso`, `zd_dual_cech_iso`,
+    **`zd_finrank_h1_eq_h0_dual`**, `zd_finrank_h0_eq_h1_dual`: `h¹(E) = h⁰(Hom(E, ω_{ℙ¹}))` for a rank-`r` bundle on `ℙ¹_k` given by
+    chart modules over `k[x]`, `k[y]`, `k[x^±]` (D4d-1's `p1BundleData`).
+  - `ZDualTrace.lean` (Mathlib only): **`zd_traceDual_mul`** (`(I·M)ᵛ = J·Mᵛ` if `I·J = 1`), `zdTrHom`, **`zdTrHom_bijective`**,
+    `zdTrEquiv` (`Mᵛ ≃ₗ[A] Hom_A(M, A)`, `y ↦ (m ↦ Tr(y m))`, for `M` the `A`-span of a `K`-basis, `L/K` finite separable).
+  - `ZDualLattice.lean`: `zdφ0 = aeval x`, `zdφ1 = aeval x⁻¹`, `zdφ01` (`T ↦ x`), injective for `x` transcendental; `zdLat φ a = Σ S·aᵢ`,
+    `zdLatEquiv`, `zdLatCech` (Čech complex with inclusions in `F`), **`zd_lat_isQIso`** (it is `cech2 iA (rB g)`).
+  - `ZDualLatticeSerre.lean`: `zdDual1 = x⁻²·b₁^∨`, `zd_b0_eq`, **`zd_dual_transition`** (the dual bundle is glued by `dualM g′`),
+    **`zd_lattice_h1_eq_h0_dual`**, `zd_lattice_h0_eq_h1_dual`.
+  - `ZDualLatticeTrace.lean`: **`zd_mem_lat_traceDual_iff`** (`Σ S·b^∨ = {z : Tr(z·Σ S·b) ⊆ S}`), **`zd_mem_lat_dual1_iff`**
+    (`Σ k[y]·x⁻²b₁^∨ = {z : Tr(x² z·Σ k[y]b₁) ⊆ k[y]}`).
+- Adapter (uncompiled) `docs/consumer_patches/FaltingsZetaDualLattice.lean`: **`frrZ_hdual_of_latticeModel`** (FRR's exact `hdual` from
+  `hx : Transcendental K x` and, per divisor `d`, a lattice model with the comparisons `hD1`, `hD0`), `frrZetaFacts_of_latticeModel`.
+- A06's `P1CoverSerreRank` was checked as an alternative: it covers only chart-trivial `L_t` and needs `OmegaData` (`ω` chart-trivial),
+  which A06 itself records as false in general; `zd_lattice_h1_eq_h0_dual` replaces it for arbitrary `O(D)`.
+
+## wF1 · handoff (session 12, 2026-10-31)
+
+Done: Z15L (compiled, see § session 12). `hdual` is NOT yet discharged on FRR's surface. Exact remaining inputs of
+`frrZ_hdual_of_latticeModel`, in order (all on `X_K`, `k = K`, `F = K(X)` with `frrZConstAlgebraK`):
+(R1) Two affine charts. `x ∈ K(X)` non-constant (transcendental over `K`), `U₀ := X_K ∖ (poles of x)`, `U₁ := X_K ∖ (zeros of x)`
+  affine with `Γ(U₀) ⊇ K[x]`, `Γ(U₁) ⊇ K[x⁻¹]` FINITE, and `U₀ ∩ U₁ = D(x) = D(x⁻¹)`. A06's `ChartFinite` (`A06.CF.finite_of_cover`,
+  any field, valuative criterion) gives finiteness from a `SchemeP1Chart`; a chart of `X_K` itself is needed (A06 M13's `XC.chart` is on
+  `X_σ`; its ProjChart/FormAvoid/DimOne construction is over ℂ: check whether `FormAvoid` uses only an infinite field — `K` is infinite).
+  Take `E := K(x) ⊆ F`; `F/E` is finite (`[F : K(x)] = [Γ(U₀) : K[x]]`) and separable (char 0).
+(R2) Lattices. For each `d`, `I₀ := Γ(U₀, O(D))`, `I₁ := Γ(U₁, O(D))` inside `F` (session 8/9: `frrZ_mem_L_iff`,
+  `frrZ_mem_generic_iff`, valuations at closed points of `U₀`, `U₁`). Need: `I₀` finite torsion-free over the PID `K[x]` hence free
+  (`Module.free_of_finite_type_torsion_free'`), a `K[x]`-basis `b₀` which is an `E`-basis of `F` (clear denominators; `E·I₀ = F`);
+  same for `b₁` over `K[y]`; `I₀[1/x] = I₁[1/y]` (both are `Γ(U₀ ∩ U₁, O(D))`) gives `g, g′ ∈ GL_r(K[x^±])` with `b₁ = b₀·g`.
+(R3) `hD1`: `faltingsZetaH1 d = dim_K (I₀₁ / (I₀ + I₁))`. Needs (a) flat base change `K ⊗_{O_K} HR(X, O(D), 1) ≅ H¹(X_K, O(D)_K)`
+  (FRR's `FaltingsRRBaseChangeFinrank.lean` consumer patch is the place) and (b) `H¹ = Čech` on the affine cover `{U₀, U₁}` of `X_K`
+  (A06's `TwoChartHR.hr1Equiv`, which takes affine vanishing `affine_vanishing_H1` and `ChartSections`); or directly on `X` with a cover
+  of `X` whose generic fibres are `U₀`, `U₁` and the localization `K ⊗ −`.
+(R4) `hD0` and the choice of `κ`: `κ := div(dx)`, i.e. the divisor with `O(κ)|_{U₀} = Γ(U₀)ᵛ` (trace dual over `K[x]`, an invertible
+  fractional ideal of the Dedekind ring `Γ(U₀)`: Mathlib `FractionalIdeal.dual`, `dual_eq_mul_inv`) and `O(κ)|_{U₁} = x⁻²·Γ(U₁)ᵛ`;
+  these agree on `U₀ ∩ U₁` by `zd_dual_transition` at `D = 0`. Then chartwise `I₀ᵛ = I₀⁻¹·Γ(U₀)ᵛ = Γ(U₀, O(κ − D))`
+  (`zd_traceDual_mul`, `zd_mem_lat_traceDual_iff`), so `H⁰(dual lattice) = Γ(U₀, O(κ−D)) ∩ Γ(U₁, O(κ−D)) = {f : (κ − D + div f)_hor ≥ 0}`,
+  which is `faltingsZetaH0 (κ − d)` by session 9's `faltingsZetaH0_eq_finrank_generic`. To be proved: `κ` is an FRR divisor
+  (`RR.Prime C →₀ ℤ`, horizontal part = closed points of `X_K` with the orders of `Γ(Uᵢ)ᵛ`; vertical part arbitrary, e.g. 0, since
+  `faltingsZetaH0` only sees the horizontal part), and the valuation description of `Iᵛ` at each closed point (fractional ideal of a
+  Dedekind domain ↔ its orders, `FractionalIdeal` + `IsDedekindDomain.HeightOneSpectrum.intValuation`).
+`hmul`, `h0_unit` and (ii)/(iii) are done (sessions 8–11); with (R1)–(R4), `frrZetaFacts_of_latticeModel` closes
+`FaltingsZetaGenericCurveFacts`.

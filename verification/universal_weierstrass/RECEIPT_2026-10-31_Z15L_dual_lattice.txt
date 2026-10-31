@@ -1,0 +1,80 @@
+# Receipt (targeted: the listed modules' oleans were deleted and rebuilt)
+date_utc: 2026-10-31T19:49:00Z
+git_head_before_commit: c3d69cbbaf9725dee17beb1fb3001f0044116e28
+lean: Lean (version 4.28.0, x86_64-unknown-linux-gnu, commit 7e01a1bf5c70fc6167d49c345d3bf80596e9a79b, Release)
+lake: Lake version 5.0.0-src+7e01a1b (Lean version 4.28.0)
+mathlib checkout HEAD: 8f9d9cff6bd728b17a24e163c9402775d9e6a365
+
+## sha256 of checked sources
+5bb881da9c51739c00fef2afce6dd11d2d6e50eb64e3ea8dc68c853d70b09e99  RequestProject/Deligne/FRR/ZDualP1Mod.lean
+262f5c2aa15d25e7a3987730afacbe1d3470eac9341ffab6924ba0848338cf67  RequestProject/Deligne/FRR/ZDualTrace.lean
+d04ff8af6545363253ee7c809f89608577e4f694ba73b60a629ea2fc2fe2abcf  RequestProject/Deligne/FRR/ZDualLattice.lean
+d33bacbdb1c23cb58393f7389ae28203f35fd73bfaec8f311971d524ad76d503  RequestProject/Deligne/FRR/ZDualLatticeSerre.lean
+501884bde4a8ff7c6f226d9b27e79dbc63ed80706b6efeb3afff7763dba89369  RequestProject/Deligne/FRR/ZDualLatticeTrace.lean
+b61fbae7bd32779d182155266146be52fe7c42cdf0722895c850958c032748fa  Verification/DeligneZ15DualLatticeAudit.lean
+
+## command: lake build RequestProject.Deligne.FRR.ZDualP1Mod
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Build completed successfully (8066 jobs).
+exit_code: 0
+
+## command: lake build RequestProject.Deligne.FRR.ZDualTrace
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Build completed successfully (2495 jobs).
+exit_code: 0
+
+## command: lake build RequestProject.Deligne.FRR.ZDualLattice
+✔ [8066/8066] Built RequestProject.Deligne.FRR.ZDualLattice (15s)
+Build completed successfully (8066 jobs).
+exit_code: 0
+
+## command: lake build RequestProject.Deligne.FRR.ZDualLatticeSerre
+✔ [8067/8067] Built RequestProject.Deligne.FRR.ZDualLatticeSerre (11s)
+Build completed successfully (8067 jobs).
+exit_code: 0
+
+## command: lake build RequestProject.Deligne.FRR.ZDualLatticeTrace
+✔ [8068/8068] Built RequestProject.Deligne.FRR.ZDualLatticeTrace (8.8s)
+Build completed successfully (8068 jobs).
+exit_code: 0
+
+## command: lake env lean Verification/DeligneZ15DualLatticeAudit.lean
+'ArithCoh.Deligne.FRR.zdEv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.zdEv_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.zdS0_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.zdS1_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.zdS0_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.zdS1_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.zd_span_r1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.zd_cech_iso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.zd_dual_cech_iso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.zd_finrank_h1_eq_h0_dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.zd_finrank_h0_eq_h1_dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.zd_traceDual_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.zdTrHom_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.zdTrHom_bijective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.zdTrEquiv_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.zdφ01_toLaurent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.zdφ01_invert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.zdφ0_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.zdφ1_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.zdφ01_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.zdC_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.zdLatEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.zdC1_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.zd_lat_isQIso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.zd_b0_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.zd_dual_transition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.zd_lattice_h1_eq_h0_dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.zd_lattice_h0_eq_h1_dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.zd_mem_lat_traceDual_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.zd_mem_lat_dual1_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit_code: 0
+
+## source scan: grep -nwE sorry|admit|axiom|unsafe|implemented_by|native_decide (lines containing #print axioms removed)
+(no matches)
+
+## axiom check: every '#print axioms' line is within [propext, Classical.choice, Quot.sound]
+(all within)
+count: 30 of 30
+overall: PASS
