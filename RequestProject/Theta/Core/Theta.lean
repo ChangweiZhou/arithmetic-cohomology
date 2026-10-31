@@ -15,7 +15,11 @@ together with the theta function with real characteristics `θ[α, β]` and half
 characteristics `HalfChar ι = (ι → ZMod 2) × (ι → ZMod 2)`.
 
 At `z = 0`, `thetaTerm Ω 0 n` is (up to the vanishing `z`-term) Jorgenson's
-`ArithCoh.Jorgenson.Theta.thetaTerm Ω n`; see `Theta/Analytic/JorgensonBridge.lean`.
+`ArithCoh.Jorgenson.Theta.thetaTerm Ω n` (origin/jorgenson/branch,
+`RequestProject/Jorgenson/ForwardRiemannThetaDegeneration.lean`, not vendored here). The bridge
+`riemannTheta Ω 0 = ArithCoh.Jorgenson.Theta.riemannTheta Ω` is
+`by unfold riemannTheta Jorgenson.Theta.riemannTheta; congr 1; funext n;
+simp [thetaTerm, Jorgenson.Theta.thetaTerm]`, and `Ω.map Complex.im = imMat Ω` is `rfl`.
 
 The analytic theory (summability, holomorphy, quasi-periodicity, characteristics, parity,
 non-vanishing, comparison with `jacobiTheta₂`) lives in `RequestProject/Theta/Analytic/`.
