@@ -336,7 +336,6 @@ variable (C : ProjectiveFlatRelativeCurve K) [IsIntegral C.X]
 /-- **The cover series converges at `s₀/μ`** (Theorem 8 on `X′` in degree `μd`, the curve facts on
 `X′`, and the abscissa comparison). -/
 theorem faltingsZeta_cover_summable
-    (h' : FaltingsZetaSetup C' hregular' hdim' hSmooth' P' A' hConnected' L')
     (hF' : FaltingsZetaGenericCurveFacts C' hregular' hdim')
     (m μ d : ℕ) (hm : 0 < m) (hμ : 1 ≤ μ) (hμsq : μ * μ < m)
     (hd : 2 * faltingsZetaGenus C ≤ d) (hg : 1 ≤ faltingsZetaGenus C)
@@ -420,7 +419,7 @@ theorem faltingsZeta_theorem9b_fixedResidueDegree
     · exact faltingsZetaConvergence_of_inputs C' hregular' hdim' hSmooth' P' A' hConnected' L' h' _ hI
     · exact faltingsZetaConvergence_of_isEmpty C' hregular' hdim' hSmooth' P' A' hConnected' L' _ hE
   have hsum := faltingsZeta_cover_summable C hregular hdim L C' hregular' hdim' hSmooth' P' A'
-    hConnected' L' h' hF' m μ d hm hμ hμsq hd hg hHurwitz hdegL' hr hconv'
+    hConnected' L' hF' m μ d hm hμ hμsq hd hg hHurwitz hdegL' hr hconv'
   have hdR : (0 : ℝ) < d := by
     have : 0 < d := by omega
     exact_mod_cast this
@@ -433,6 +432,126 @@ theorem faltingsZeta_theorem9b_fixedResidueDegree
     (by exact_mod_cast hg) hHurwitz hr hρ hδ
     (faltingsZetaWeight_nonneg C' hregular' hdim' hSmooth' P' A' hConnected' L' h' (μ * d))
     hImage hsum hpole
+  rw [hs₀]
+  exact key
+
+/-- **Theorem 9(b)** (p.423–424, row Z19): the irreducible divisors `E` of degree `d ≥ 2g` on `X`
+having a lift `E′` with `[E′ : E] = μ < √m` for some `μ` have Dirichlet density zero. One family of
+Z17 data for each residue degree `μ ∈ smallResidueDegrees m` (`1 ≤ μ`, `μ² < m`); the exceptional
+predicate is `∃ μ ∈ smallResidueDegrees m, exceptional μ E`. -/
+theorem faltingsZeta_theorem9b
+    (h : FaltingsZetaSetup C hregular hdim hSmooth P A hConnected L)
+    (hF : FaltingsZetaGenericCurveFacts C hregular hdim)
+    (h' : FaltingsZetaSetup C' hregular' hdim' hSmooth' P' A' hConnected' L')
+    (hF' : FaltingsZetaGenericCurveFacts C' hregular' hdim')
+    (m d : ℕ) (hm : 0 < m)
+    (hd : 2 * faltingsZetaGenus C ≤ d)
+    (hHurwitz : (m : ℝ) * ((faltingsZetaGenus C : ℝ) - 1) ≤ (faltingsZetaGenus C' : ℝ) - 1)
+    (hdegL' : faltingsZetaDegree C' hregular' hdim' L'.1 =
+      (m : ℝ) * faltingsZetaDegree C hregular hdim L.1)
+    (h8 : FaltingsZetaTheorem8Inputs C hregular hdim hSmooth P A hConnected L d)
+    (h8' : ∀ μ ∈ smallResidueDegrees m,
+      FaltingsZetaTheorem8Inputs C' hregular' hdim' hSmooth' P' A' hConnected' L' (μ * d) ∨
+      IsEmpty (faltingsZetaEffectiveClasses C' hregular' hdim' hSmooth' P' A' hConnected' L' (μ * d)))
+    -- Z17 lane inputs (existing names), one family for each `μ`
+    (exceptional : ℕ → faltingsZetaEffectiveClasses C hregular hdim hSmooth P A hConnected L d → Prop)
+    (recover : ∀ μ : ℕ,
+      faltingsZetaEffectiveClasses C' hregular' hdim' hSmooth' P' A' hConnected' L' (μ * d) →
+      Option (faltingsZetaEffectiveClasses C hregular hdim hSmooth P A hConnected L d))
+    (lift : ∀ μ : ℕ, {E // exceptional μ E} →
+      faltingsZetaEffectiveClasses C' hregular' hdim' hSmooth' P' A' hConnected' L' (μ * d))
+    (kE : faltingsZetaEffectiveClasses C hregular hdim hSmooth P A hConnected L d → Type)
+    [∀ E, Field (kE E)] [∀ E, NumberField (kE E)]
+    (kE' : ∀ μ : ℕ,
+      faltingsZetaEffectiveClasses C' hregular' hdim' hSmooth' P' A' hConnected' L' (μ * d) → Type)
+    [∀ μ E', Field (kE' μ E')] [∀ μ E', NumberField (kE' μ E')]
+    [∀ μ (E : {E // exceptional μ E}), Algebra (kE E.1) (kE' μ (lift μ E))]
+    (restr : ∀ E, MetrizedFractionalLine (kE E))
+    (restr' : ∀ μ E', MetrizedFractionalLine (kE' μ E'))
+    (hbase : ∀ E, faltingsZetaWeight C hregular hdim hSmooth P A hConnected L d E =
+      (restr E).arakelovDegree)
+    (hcover : ∀ μ E', faltingsZetaWeight C' hregular' hdim' hSmooth' P' A' hConnected' L' (μ * d) E' =
+      (restr' μ E').arakelovDegree)
+    (hpull : ∀ μ (E : {E // exceptional μ E}),
+      restr' μ (lift μ E) = (restr E.1).pullback (K' := kE' μ (lift μ E)))
+    (hμdeg : ∀ μ (E : {E // exceptional μ E}), Module.finrank (kE E.1) (kE' μ (lift μ E)) = μ)
+    (hImage : ∀ μ E, recover μ (lift μ E) = some E.val) :
+    faltingsZetaAbscissa C hregular hdim L d =
+      arithmeticDivisorBasePole (d : ℝ) (faltingsZetaGenus C : ℝ)
+        (faltingsZetaDegree C hregular hdim L.1) ∧
+    ∀ ε : ℝ, 0 < ε → ∃ η : ℝ, 0 < η ∧ ∀ s : ℝ,
+      faltingsZetaAbscissa C hregular hdim L d < s →
+      s < faltingsZetaAbscissa C hregular hdim L d + η →
+      0 ≤ arithmeticDivisorExceptionalSeries (fun E => ∃ μ ∈ smallResidueDegrees m, exceptional μ E)
+          (faltingsZetaWeight C hregular hdim hSmooth P A hConnected L d) s /
+        faltingsZetaReal C hregular hdim hSmooth P A hConnected L d s ∧
+      arithmeticDivisorExceptionalSeries (fun E => ∃ μ ∈ smallResidueDegrees m, exceptional μ E)
+          (faltingsZetaWeight C hregular hdim hSmooth P A hConnected L d) s /
+        faltingsZetaReal C hregular hdim hSmooth P A hConnected L d s < ε := by
+  have hr : 0 < faltingsZetaDegree C hregular hdim L.1 := h.deg_pos
+  have hg := h.one_le_genus
+  have hex : ∃ e : RR.Prime C →₀ ℤ, faltingsZetaDegree C hregular hdim e = d := by
+    obtain ⟨Q, hQ, -, -⟩ := h8
+    obtain ⟨c, -⟩ := hQ.sup_attained
+    exact ⟨Q.rep c, hQ.rep_degree c⟩
+  have hs₀ := faltingsZetaAbscissa_eq_basePole C hregular hdim L hF d hd hex
+  refine ⟨hs₀, ?_⟩
+  set σ := arithmeticDivisorBasePole (d : ℝ) (faltingsZetaGenus C : ℝ)
+    (faltingsZetaDegree C hregular hdim L.1) with hσ
+  obtain ⟨ρ, δ, hρ, hδ, hpole⟩ := (faltingsZeta_theorem8_real C hregular hdim hSmooth P A
+    hConnected L h d h8).pole_lower C hregular hdim hSmooth P A hConnected L
+  rw [hs₀] at hpole
+  have hdR : (0 : ℝ) < d := by
+    have : 0 < d := by omega
+    exact_mod_cast this
+  have hw' := faltingsZetaWeight_nonneg C' hregular' hdim' hSmooth' P' A' hConnected' L' h'
+  -- convergence of each cover series at `σ/μ`
+  have hsum : ∀ μ ∈ smallResidueDegrees m, Summable (fun E' => Real.exp (-(σ / (μ : ℝ)) *
+      faltingsZetaWeight C' hregular' hdim' hSmooth' P' A' hConnected' L' (μ * d) E')) := by
+    intro μ hμ
+    obtain ⟨hμ1, hμsq⟩ := (mem_smallResidueDegrees_iff m μ).mp hμ
+    have hconv' : FaltingsZetaConvergence C' hregular' hdim' hSmooth' P' A' hConnected' L' (μ * d) := by
+      rcases h8' μ hμ with hI | hE
+      · exact faltingsZetaConvergence_of_inputs C' hregular' hdim' hSmooth' P' A' hConnected' L' h' _ hI
+      · exact faltingsZetaConvergence_of_isEmpty C' hregular' hdim' hSmooth' P' A' hConnected' L' _ hE
+    exact faltingsZeta_cover_summable C hregular hdim L C' hregular' hdim' hSmooth' P' A'
+      hConnected' L' hF' m μ d hm hμ1 hμsq hd hg hHurwitz hdegL' hr hconv'
+  -- each part is dominated by its cover series at `s/μ`
+  have hpart : ∀ μ ∈ smallResidueDegrees m, ∀ s, σ < s →
+      Summable (fun E : {D // exceptional μ D} => Real.exp (-s *
+        faltingsZetaWeight C hregular hdim hSmooth P A hConnected L d E.val)) ∧
+      arithmeticDivisorExceptionalSeries (exceptional μ)
+          (faltingsZetaWeight C hregular hdim hSmooth P A hConnected L d) s ≤
+        arithmeticDivisorWeightedSeries
+          (faltingsZetaWeight C' hregular' hdim' hSmooth' P' A' hConnected' L' (μ * d)) (s / μ) := by
+    intro μ hμ s hs
+    obtain ⟨hμ1, -⟩ := (mem_smallResidueDegrees_iff m μ).mp hμ
+    have hμR : (0 : ℝ) < μ := by exact_mod_cast hμ1
+    have hle : σ / (μ : ℝ) ≤ s / μ := div_le_div_of_nonneg_right hs.le hμR.le
+    exact arithmeticDivisorExceptionalSeries_le_cover_of_metrizedRestrictions (exceptional μ)
+      (faltingsZetaWeight C hregular hdim hSmooth P A hConnected L d)
+      (faltingsZetaWeight C' hregular' hdim' hSmooth' P' A' hConnected' L' (μ * d))
+      (recover μ) (lift μ) μ s hμ1 kE (kE' μ) restr (restr' μ) hbase (hcover μ) (hpull μ)
+      (hμdeg μ) (hImage μ)
+      (arithmeticDivisorWeightedSeries_summable_of_ge _ (hw' (μ * d)) hle (hsum μ hμ))
+  have key := theorem9b_all_small_residue_degrees_conditional m (d : ℝ)
+    (faltingsZetaGenus C : ℝ) (faltingsZetaGenus C' : ℝ) (faltingsZetaDegree C hregular hdim L.1)
+    ρ δ (faltingsZetaReal C hregular hdim hSmooth P A hConnected L d)
+    (arithmeticDivisorExceptionalSeries (fun E => ∃ μ ∈ smallResidueDegrees m, exceptional μ E)
+      (faltingsZetaWeight C hregular hdim hSmooth P A hConnected L d))
+    (fun μ t => arithmeticDivisorWeightedSeries
+      (faltingsZetaWeight C' hregular' hdim' hSmooth' P' A' hConnected' L' (μ * d)) t)
+    (fun μ s => arithmeticDivisorExceptionalSeries (exceptional μ)
+      (faltingsZetaWeight C hregular hdim hSmooth P A hConnected L d) s)
+    (fun μ => arithmeticDivisorWeightedSeries
+      (faltingsZetaWeight C' hregular' hdim' hSmooth' P' A' hConnected' L' (μ * d)) (σ / μ))
+    hm hdR (by exact_mod_cast hg) hHurwitz hr hρ hδ
+    (fun μ _ => arithmeticDivisorWeightedSeries_nonneg _ _) hpole
+    (fun μ hμ t _ ht => arithmeticDivisorWeightedSeries_antitone _ (hw' (μ * d)) ht (hsum μ hμ))
+    (fun μ hμ s hs _ => ⟨tsum_nonneg (fun _ => (Real.exp_pos _).le), (hpart μ hμ s hs).2⟩)
+    (fun s hs _ => faltingsZeta_exceptionalSeries_union_le (smallResidueDegrees m) exceptional
+      (faltingsZetaWeight C hregular hdim hSmooth P A hConnected L d) s
+      (fun μ hμ => (hpart μ hμ s hs).1))
   rw [hs₀]
   exact key
 

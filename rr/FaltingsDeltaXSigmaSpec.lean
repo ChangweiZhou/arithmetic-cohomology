@@ -380,6 +380,7 @@ def faltingsDeltaSpecXSigma [Nonempty (ComplexRationalPoint C₀ σ)] {p₀ : Co
         NondegChainMarking.thetaNormPic h Pt Q := rfl
     have hdn : 0 < detNormG (xSigmaFormBasis C σ hSmooth P) (GAr) Pt := hdetpos Pt hdet0
     rw [e]
+    simp only [detNormXSigma, pairProd] at hpair hdn ⊢
     field_simp
 
 end MuAr
