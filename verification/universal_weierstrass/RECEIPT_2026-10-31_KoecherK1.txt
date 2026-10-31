@@ -1,0 +1,51 @@
+# Receipt (targeted: the listed modules' oleans were deleted and rebuilt; imports are covered by earlier receipts)
+date_utc: 2026-10-31T02:32:39Z
+git_head_before_commit: f37d4a427c60a6ae3616e49b28b356e81c12b5ae
+lean: Lean (version 4.28.0, x86_64-unknown-linux-gnu, commit 7e01a1bf5c70fc6167d49c345d3bf80596e9a79b, Release)
+lake: Lake version 5.0.0-src+7e01a1b (Lean version 4.28.0)
+mathlib checkout HEAD: 8f9d9cff6bd728b17a24e163c9402775d9e6a365
+
+## sha256 of checked sources
+116f2adb71973371ea954d29891b834f0cb8d6937a5a7e07649c0e5c8e681867  RequestProject/Siegel/SiegelSpace.lean
+e3d34ce263709e21c2ba6452eb53f683aec7d82deeccae07145c8303b91021a0  RequestProject/Siegel/SiegelAction.lean
+9270473137a0bf27adfab51911f652e0a430115ed6c9f92ffa964f1977c55f17  RequestProject/Siegel/SiegelGamma.lean
+274faba62ef48db222a0e42f1c17a7bc2e609044389cc6fdf8889e345317e8c1  RequestProject/Siegel/KoecherFourier.lean
+a0dbcc64a35411f5443acce4452d015eceb5332a714591b24ba4388e4bab63c6  RequestProject/Siegel/KoecherFourierBound.lean
+d3c20d72face9e3b4ba973f69a1b20cfd431ffae53d72e63835f5c9a11f2f08d  RequestProject/Siegel/Koecher2VarCoeff.lean
+65c20bc7437ab3bae67ce34129f15d686f85cd60b3319291622ec8b6a9fedb6a  RequestProject/Siegel/Koecher2VarVanish.lean
+4edefc909f0d269af11b804beaf46a9262f47de144449bd7dd45db676beba441  RequestProject/Siegel/KoecherTwoVar.lean
+d9f55599889b2cce5607a3cff127c1acfa37584e93fe7179d70b178e084b111e  RequestProject/Siegel/KoecherGenusOne.lean
+ed259460db98e3e82745373bef4bad1bf8106aa692cda3c864cd18c90f974df8  RequestProject/Siegel/KoecherLevelOne.lean
+3c8dbd697668317ddb10277f590e117bd7f8481d3324161ca49faef472a3008d  Verification/DeligneKoecherK1Audit.lean
+
+## command 1: lake build RequestProject.Siegel.SiegelSpace RequestProject.Siegel.SiegelAction RequestProject.Siegel.SiegelGamma RequestProject.Siegel.KoecherFourier RequestProject.Siegel.KoecherFourierBound RequestProject.Siegel.Koecher2VarCoeff RequestProject.Siegel.Koecher2VarVanish RequestProject.Siegel.KoecherTwoVar RequestProject.Siegel.KoecherGenusOne RequestProject.Siegel.KoecherLevelOne
+✔ [8026/8035] Built RequestProject.Siegel.KoecherLevelOne (22s)
+✔ [8027/8035] Built RequestProject.Siegel.KoecherFourier (26s)
+✔ [8028/8035] Built RequestProject.Siegel.SiegelSpace (26s)
+✔ [8029/8035] Built RequestProject.Siegel.KoecherGenusOne (30s)
+✔ [8030/8035] Built RequestProject.Siegel.SiegelAction (12s)
+✔ [8031/8035] Built RequestProject.Siegel.KoecherFourierBound (13s)
+✔ [8032/8035] Built RequestProject.Siegel.SiegelGamma (10s)
+✔ [8033/8035] Built RequestProject.Siegel.Koecher2VarCoeff (9.8s)
+✔ [8034/8035] Built RequestProject.Siegel.Koecher2VarVanish (9.8s)
+✔ [8035/8035] Built RequestProject.Siegel.KoecherTwoVar (6.6s)
+Build completed successfully (8035 jobs).
+exit_code: 0
+
+## command 2: lake env lean Verification/DeligneKoecherK1Audit.lean
+'ArithCoh.Siegel.siegelAct_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Siegel.siegelAct_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Siegel.isSiegelInvariant_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Siegel.koecherCoeff_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Siegel.koecher_periodic_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Siegel.koecher_bdd_of_coeff_neg_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Siegel.KoecherHyp.coeff2_shift_v' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Siegel.KoecherHyp.coeff2_neg_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Siegel.KoecherHyp.bdd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Siegel.koecher_genusOne_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Siegel.siegelG1_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Siegel.siegelG1_levelOne_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit_code: 0
+
+## source scan: grep -nwE sorry|admit|axiom|unsafe|implemented_by|native_decide (lines containing #print axioms removed)
+(no matches)

@@ -11,9 +11,100 @@ analysis in `M9M_PROBE.md` there.
 
 ---
 
-## N05, N06 (Koecher principle, boundary codimension) — other worker's section
+## N05, N06 (Koecher principle, boundary codimension) — worker wK
 
-(Reserved for the N05/N06 worker.)
+All files: `RequestProject/Siegel/*.lean` (24 modules, namespace `ArithCoh.Siegel`; the two
+consumer theorems are in `ArithCoh.Faltings.Noether`). Receipts:
+`verification/universal_weierstrass/RECEIPT_2026-10-31_KoecherK1.txt` (infrastructure, analytic
+core, genus one) and `…/RECEIPT_2026-10-31_KoecherK2.txt` (all 24 modules, rows complete).
+Audits: `Verification/DeligneKoecherK1Audit.lean`, `Verification/DeligneKoecherK2Audit.lean`.
+
+### K0. Target (pinned from the consumer)
+
+Consumer: `rr/FaltingsIfaceModuli.lean` on `claude/gifted-allen-66nogn`, commit `2bd4baeb4`.
+`H_g = faltingsModuliSiegelSpace g = {Z | IsSiegel (Matrix.of Z)}` (symmetric, `Im Z > 0`, in the
+coordinates `Fin g → Fin g → ℂ`); `Γ(2) = faltingsModuliGammaTwo g = {γ ∈ Sp_{2g}(ℤ) | γ ≡ 1 mod 2}`;
+action `(AZ+B)(CZ+D)⁻¹`; holomorphy is `DifferentiableOn ℂ f H_g` (within-derivative, `H_g` not open).
+* **N05** `FaltingsModuliKoecherBounded g`: `2 ≤ g`, `f` holomorphic on `H_g`, `f(γZ) = f(Z)` for
+  `γ ∈ Γ(2)` ⇒ `‖f‖` bounded on `{Z ∈ H_g | Im Z - 1 ⪰ 0}`.
+* **N06** `FaltingsModuliUnitConstant g`: `2 ≤ g`, `f` holomorphic and zero-free on `H_g`,
+  `‖f(γZ)‖ = ‖f(Z)‖` for `γ ∈ Γ(2)` ⇒ `f` constant on `H_g`.
+
+Consumed once, at N09 (p. 414): the θ/Ω isometry is a constant times an algebraic one, i.e. a
+zero-free holomorphic function on the theta cover with unitary multipliers is constant.
+
+### K1. Status: **proved** (both rows, in the consumer's exact form)
+
+| row | Lean name | file | statement |
+|---|---|---|---|
+| N05 | `ArithCoh.Faltings.Noether.faltingsModuliKoecherBounded_proof` | `KoecherFaltingsModuli.lean` | `FaltingsModuliKoecherBounded g` verbatim, with the three consumer definitions replaced by verbatim copies `koecherFMSiegelSpace`, `koecherFMGammaTwo`, `koecherFMSiegelAct` |
+| N06 | `ArithCoh.Faltings.Noether.faltingsModuliUnitConstant_proof` | same | `FaltingsModuliUnitConstant g` verbatim, same substitution |
+
+Axioms: `[propext, Classical.choice, Quot.sound]`; source scan clean (receipt K2).
+**Import check**: `Verification/DeligneKoecherK2Audit.lean` re-declares the consumer's
+`IsSiegel`, `faltingsModuliSiegelSpace`, `faltingsModuliGammaTwo`, `faltingsModuliSiegelAct`,
+`FaltingsModuliKoecherBounded`, `FaltingsModuliUnitConstant` verbatim (audit-only namespace) and
+proves `FaltingsModuliKoecherBounded g` / `FaltingsModuliUnitConstant g` by the bare terms
+`faltingsModuliKoecherBounded_proof g` / `faltingsModuliUnitConstant_proof g` (definitional match,
+exit 0). The consumer can therefore close its rows with `exact`.
+
+Core theorem: `ArithCoh.Siegel.siegel_koecher_const` (`KoecherMain.lean`): for `g ≥ 2`, `N > 0`,
+`f` holomorphic on `𝔥_g` (`SiegelHolo`) and invariant under `Γ_g(N)` up to unimodular constants
+(`IsSiegelMultInv N f`: `∀ M ∈ Γ_g(N), ∃ c, ‖c‖ = 1 ∧ f(M·Z) = c f(Z)`), `f` is constant on `𝔥_g`.
+N05 follows (constant ⇒ bounded; multipliers 1). N06 follows via `siegel_ratio_const`
+(`‖f∘M‖ = ‖f‖`, `f` zero-free ⇒ `f∘M = c f`, `‖c‖ = 1`; maximum modulus on complex lines).
+
+### K2. Proof route (all steps proved)
+
+1. **Siegel action** (`SiegelSpace`, `SiegelAction`, `SiegelGamma`): for `M ∈ Sp_{2g}(ℝ)`,
+   `det(CZ+D) ≠ 0` and `M·Z ∈ 𝔥_g` (`siegelAct_mem`), composition law (`siegelAct_mul`),
+   conjugation `P Γ_g(ND²) P⁻¹ ⊆ Γ_g(N)` for `D`-integral `P` (`siegel_conj_gamma`).
+2. **Holomorphy** (`SiegelHolo`): action holomorphic via adjugate; compositions stay holomorphic.
+3. **One-variable Fourier** (`KoecherFourier*`): height-independence of coefficients (Cauchy on
+   rectangles), Fourier uniqueness on `AddCircle`, boundedness at `i∞` when negative coefficients
+   vanish.
+4. **Koecher's vanishing** (`Koecher2Var*`, `KoecherTwoVar`): on the genus-2 slice
+   `(z,w) ↦ f(koecherZ i j z w)` the unipotent `1 + nN E_{ij}` maps the `(k,l)` coefficient to
+   `(k, l-2knN)` with factor `exp(2π(k m² - l m)/N)`; with height independence in both variables
+   (Fubini) this forces coefficients with `k < 0` to vanish, so `τ ↦ f(base τ)` is bounded on
+   `Im τ ≥ 1` (`koecher_base`). This is the analytic content of N05 ("boundary of codim g ≥ 2"):
+   no growth condition at the cusp is assumed.
+5. **Multipliers on translations are roots of unity** (`SiegelPeriodic`): commutator relations of
+   unipotents force them; `2N³` is a true period. (Multipliers on other elements are arbitrary
+   unimodular constants; only their modulus is used.)
+6. **Genus one, modulus-invariant** (`KoecherGenusOne.koecher_genusOne_const`): `h` holomorphic on
+   `ℍ`, `‖h∘γ‖ = ‖h‖` for `γ ∈ Γ(M)`, each `h∘σ` periodic and bounded at `i∞` ⇒ `h` constant
+   (cusp functions, `exists_one_half_le_im_smul`, finitely many cosets, maximum modulus).
+7. **Rational curves** (`KoecherCurve.siegel_curve_const`): `τ ↦ f(P·base τ)` is constant for
+   `D`-integral symplectic `P` (step 6 with `H σ = f ∘ (Pι(σ)) ∘ base`, step 4 for each cusp).
+8. **Density** (`SiegelRational`, `KoecherDensity`): rational `(A, X)` dense in `det A ≠ 0`, `f`
+   continuous ⇒ `f(A base(t) Aᵀ + X + Xᵀ) = f(A (i·1) Aᵀ + X + Xᵀ)` for all real data.
+9. **Global** (`KoecherGlobalMoves`, `KoecherMain`): spectral theorem twice (for `Im Z` and for
+   `A⁻¹ (Re Z) A⁻ᵀ`) reduces every `Z` to `i·1`.
+
+### K3. Genus one (the analogue of N06), **proved**
+
+* `ArithCoh.Siegel.siegelG1_levelOne_const` (`KoecherLevelOne.lean`): from Mathlib's
+  `ModularFormClass.levelOne_weight_zero_const` — an `SL(2,ℤ)`-invariant holomorphic `h` on `ℍ`
+  bounded at `i∞` is constant.
+* `ArithCoh.Siegel.siegelG1_const`: the same for any finite-index `Γ ⊆ SL(2,ℤ)`, bounded at all
+  cusps (`ModularForm.eq_const_of_weight_zero`).
+* `koecher_genusOne_const` (step 6) is the modulus-invariant version.
+In genus one boundedness at the cusps is a genuine hypothesis: `exp ∘ j` is holomorphic,
+zero-free, `SL(2,ℤ)`-invariant and not constant, and Siegel units give zero-free modulus-invariant
+non-constant functions at level `Γ(N)`. Hence `g ≥ 2` in N05/N06.
+
+### K4. What remains open
+
+* Nothing for the consumed forms of N05 and N06.
+* Not proved, and **not consumed** by the interface: the literal geometric statements
+  "the Satake compactification of `A_g(ℂ)` adds an analytic set of codimension `g`" (N05 as
+  printed) and "an analytic isomorphism of algebraic line bundles on `A_g` is a constant times an
+  algebraic one" via GAGA/Hartogs (N06 as printed). The tree has no `A_g`, no Satake
+  compactification and no GAGA; the interface replaced them by the Siegel-space statements above,
+  which are what the consumer uses (S3–S4 of M9M_PROBE.md).
+* Merge note: this file was created on branch `wK` from `wN` commit `677658fd4`; on rebase take
+  `wN`'s version and replace only this section.
 
 ---
 

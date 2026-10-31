@@ -1,0 +1,83 @@
+# Receipt (targeted: the listed modules' oleans were deleted and rebuilt; imports are covered by earlier receipts)
+date_utc: 2026-10-31T03:12:56Z
+git_head_before_commit: f37d4a427c60a6ae3616e49b28b356e81c12b5ae
+lean: Lean (version 4.28.0, x86_64-unknown-linux-gnu, commit 7e01a1bf5c70fc6167d49c345d3bf80596e9a79b, Release)
+lake: Lake version 5.0.0-src+7e01a1b (Lean version 4.28.0)
+mathlib checkout HEAD: 8f9d9cff6bd728b17a24e163c9402775d9e6a365
+
+## sha256 of checked sources
+116f2adb71973371ea954d29891b834f0cb8d6937a5a7e07649c0e5c8e681867  RequestProject/Siegel/SiegelSpace.lean
+e3d34ce263709e21c2ba6452eb53f683aec7d82deeccae07145c8303b91021a0  RequestProject/Siegel/SiegelAction.lean
+3a882ad88f90be771c883acaaa1b22d22db4682054f81216465c1df4a5e5763f  RequestProject/Siegel/SiegelGamma.lean
+a1bc5cbfcbc1ad3adb534ef8e2ed17f902652d414c71e7d142ff34e2d36ad1be  RequestProject/Siegel/SiegelHolo.lean
+0c332276c4cad870d62ffdb7c62c2d18a07c39d50050cc70a8ff596bb257739b  RequestProject/Siegel/SiegelRatio.lean
+0f05924e726d58a5d42aa40cf82c96b1f1be03c216b1a2e1e1a0b1cd7c90ed6d  RequestProject/Siegel/SiegelElements.lean
+12ff8a92a9b3b5e7e06097efb6bf63ff6d3a509f7afb450285c6f0e9e49e7df0  RequestProject/Siegel/SiegelIota.lean
+5828315c94335c8ddeb965e3f3e5cec884012b7846ff3cba1d0aadcaec44ab8e  RequestProject/Siegel/SiegelSlice.lean
+544aab7293513dcbbb6ea41ffc987d56ddae35921f083e3a8d1de4c7dbee7f33  RequestProject/Siegel/SiegelMultInv.lean
+a869645dc7a8878697e530d2d61daaa397d03f6858e80fb3aa9c5623042ea2d9  RequestProject/Siegel/SiegelPeriodic.lean
+274faba62ef48db222a0e42f1c17a7bc2e609044389cc6fdf8889e345317e8c1  RequestProject/Siegel/KoecherFourier.lean
+a0dbcc64a35411f5443acce4452d015eceb5332a714591b24ba4388e4bab63c6  RequestProject/Siegel/KoecherFourierBound.lean
+d3c20d72face9e3b4ba973f69a1b20cfd431ffae53d72e63835f5c9a11f2f08d  RequestProject/Siegel/Koecher2VarCoeff.lean
+65c20bc7437ab3bae67ce34129f15d686f85cd60b3319291622ec8b6a9fedb6a  RequestProject/Siegel/Koecher2VarVanish.lean
+4edefc909f0d269af11b804beaf46a9262f47de144449bd7dd45db676beba441  RequestProject/Siegel/KoecherTwoVar.lean
+d9f55599889b2cce5607a3cff127c1acfa37584e93fe7179d70b178e084b111e  RequestProject/Siegel/KoecherGenusOne.lean
+ed259460db98e3e82745373bef4bad1bf8106aa692cda3c864cd18c90f974df8  RequestProject/Siegel/KoecherLevelOne.lean
+b1ac2314994a5d2454f1ed90ffe6bfe2ddd3f5feb531b3d7e5275026ab1c7a06  RequestProject/Siegel/KoecherSlice.lean
+52cd7265aefb63e8ac111664fc20e833b527b0a1350f6df8874f49bea2ac647a  RequestProject/Siegel/KoecherCurve.lean
+75885d901c16b4a53efe50e50f8907cc5232e7ae79f52fb794ba0609c8313fe4  RequestProject/Siegel/SiegelRational.lean
+8d5735c5241be5a46747e84841e5fda0d7f4e8de26a3f4792ca15d63815bf598  RequestProject/Siegel/KoecherDensity.lean
+34cf31904a1dab5257e32f126afa57e7a56f40713b13dc0e4563a24df0c243ad  RequestProject/Siegel/KoecherGlobalMoves.lean
+9ce53c3bb86e8d315fe46306402eceb61b24ee91407bbc2590500414dcfb6275  RequestProject/Siegel/KoecherMain.lean
+4be213863258b17f8f5627d1b57bf4442edf92c3f518afa54c39cff068bab21c  RequestProject/Siegel/KoecherFaltingsModuli.lean
+082ce676dd0f4b37c46ae0b74c7df0a21fb370e0f8159177b6bb540242c0d2a3  Verification/DeligneKoecherK2Audit.lean
+
+## command 1: lake build  RequestProject.Siegel.SiegelSpace RequestProject.Siegel.SiegelAction RequestProject.Siegel.SiegelGamma RequestProject.Siegel.SiegelHolo RequestProject.Siegel.SiegelRatio RequestProject.Siegel.SiegelElements RequestProject.Siegel.SiegelIota RequestProject.Siegel.SiegelSlice RequestProject.Siegel.SiegelMultInv RequestProject.Siegel.SiegelPeriodic RequestProject.Siegel.KoecherFourier RequestProject.Siegel.KoecherFourierBound RequestProject.Siegel.Koecher2VarCoeff RequestProject.Siegel.Koecher2VarVanish RequestProject.Siegel.KoecherTwoVar RequestProject.Siegel.KoecherGenusOne RequestProject.Siegel.KoecherLevelOne RequestProject.Siegel.KoecherSlice RequestProject.Siegel.KoecherCurve RequestProject.Siegel.SiegelRational RequestProject.Siegel.KoecherDensity RequestProject.Siegel.KoecherGlobalMoves RequestProject.Siegel.KoecherMain RequestProject.Siegel.KoecherFaltingsModuli
+✔ [8026/8049] Built RequestProject.Siegel.KoecherLevelOne (9.5s)
+✔ [8027/8049] Built RequestProject.Siegel.KoecherFourier (13s)
+✔ [8028/8049] Built RequestProject.Siegel.SiegelSpace (14s)
+✔ [8029/8049] Built RequestProject.Siegel.KoecherGenusOne (19s)
+✔ [8030/8049] Built RequestProject.Siegel.SiegelAction (9.7s)
+✔ [8031/8049] Built RequestProject.Siegel.KoecherFourierBound (11s)
+✔ [8032/8049] Built RequestProject.Siegel.SiegelGamma (10s)
+✔ [8033/8049] Built RequestProject.Siegel.Koecher2VarCoeff (9.4s)
+✔ [8034/8049] Built RequestProject.Siegel.SiegelHolo (8.4s)
+✔ [8035/8049] Built RequestProject.Siegel.Koecher2VarVanish (11s)
+✔ [8036/8049] Built RequestProject.Siegel.SiegelRatio (10s)
+✔ [8037/8049] Built RequestProject.Siegel.KoecherTwoVar (7.7s)
+✔ [8038/8049] Built RequestProject.Siegel.SiegelElements (6.6s)
+✔ [8039/8049] Built RequestProject.Siegel.SiegelIota (14s)
+⚠ [8040/8049] Built RequestProject.Siegel.SiegelSlice (7.8s)
+⚠ [8041/8049] Built RequestProject.Siegel.SiegelMultInv (6.8s)
+⚠ [8042/8049] Built RequestProject.Siegel.SiegelPeriodic (10s)
+✔ [8043/8049] Built RequestProject.Siegel.KoecherSlice (6.2s)
+✔ [8044/8049] Built RequestProject.Siegel.KoecherCurve (6.1s)
+✔ [8045/8049] Built RequestProject.Siegel.SiegelRational (7.2s)
+✔ [8046/8049] Built RequestProject.Siegel.KoecherDensity (7.0s)
+⚠ [8047/8049] Built RequestProject.Siegel.KoecherGlobalMoves (7.8s)
+✔ [8048/8049] Built RequestProject.Siegel.KoecherMain (6.0s)
+✔ [8049/8049] Built RequestProject.Siegel.KoecherFaltingsModuli (7.0s)
+Build completed successfully (8049 jobs).
+exit_code: 0
+
+## command 2: lake env lean Verification/DeligneKoecherK2Audit.lean
+'ArithCoh.Faltings.Noether.faltingsModuliKoecherBounded_proof' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Faltings.Noether.faltingsModuliUnitConstant_proof' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Siegel.siegel_koecher_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Siegel.siegel_curve_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Siegel.siegel_curve_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Siegel.koecher_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Siegel.koecherHyp_of_multInv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Siegel.IsSiegelMultInv.periodic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Siegel.IsSiegelMultInv.of_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Siegel.siegel_ratio_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Siegel.koecher_genusOne_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Siegel.siegelG1_levelOne_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Siegel.koecherFMSiegelAct_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Siegel.koecherFMGammaTwo_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit_code: 0
+
+## source scan: grep -nwE sorry|admit|axiom|unsafe|implemented_by|native_decide (lines containing #print axioms removed)
+(no matches)
