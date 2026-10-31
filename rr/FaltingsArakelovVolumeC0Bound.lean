@@ -145,11 +145,11 @@ theorem arakelovScalarGreenOperator_coeff (f : E) (b : ArakelovScalarIndex C σ 
     ⟪Bs b, 𝒢 f⟫_ℂ =
       -((arakelovFaltingsEigenvalue C σ hSmooth P A b : ℝ) : ℂ)⁻¹ * ⟪Bs b, f⟫_ℂ := by
   have h := (arakelovScalarGreenOperator_hasSum C σ hSmooth P A f).mapL (innerSL ℂ (Bs b))
-  simp only [innerSL_apply_apply, inner_smul_right] at h
-  have ho := orthonormal_iff_ite.mp (Bs).orthonormal b
-  simp only [ho, mul_ite, mul_one, mul_zero] at h
-  simp_rw [@eq_comm _ b] at h
-  exact h.unique (hasSum_ite_eq b _)
+  have h1 := h.unique (hasSum_single b fun b' hb' => by
+    rw [innerSL_apply_apply, inner_smul_right, (Bs).orthonormal.2 (Ne.symm hb'), mul_zero])
+  rw [innerSL_apply_apply, innerSL_apply_apply, inner_smul_right,
+    inner_self_eq_one_of_norm_eq_one ((Bs).orthonormal.1 b), mul_one] at h1
+  exact h1
 
 /-- **`‖𝒢 f‖ ≤ γ⁻¹ ‖f‖`** for a spectral gap `γ`. -/
 theorem arakelovScalarGreenOperator_norm_le {γ : ℝ} (hγ : 0 < γ)
@@ -309,7 +309,10 @@ theorem arakelovC0_chart_integral_le (i : P.frames)
   -- upper bound by `∫ ‖t‖ dμ`
   have hup : (∫ p, complexFibreBorelChartExtension C σ hSmooth O i.val g p ∂μA).re ≤
       ∫ p, ‖t.val p‖ ∂μA := by
-    rw [← integral_re hint]
+    have hre : (∫ p, complexFibreBorelChartExtension C σ hSmooth O i.val g p ∂μA).re =
+        ∫ p, (complexFibreBorelChartExtension C σ hSmooth O i.val g p).re ∂μA :=
+      (integral_re hint).symm
+    rw [hre]
     refine integral_mono hint.re
       (complexFibreGlobalAreaMeasure_integrable C σ hSmooth O P A _ htc).norm fun p => ?_
     by_cases hp : p ∈ (Φ i).source
@@ -323,6 +326,104 @@ theorem arakelovC0_chart_integral_le (i : P.frames)
   rw [hval, Complex.ofReal_re] at hup
   rw [le_inv_mul_iff₀ hm]
   exact hlow.trans hup
+
+/-- The chart Laplacian of a smooth scalar is `-2πA` times the chart value of `Δ_F t`. -/
+theorem arakelovC0_chart_laplacian_norm_le (i : P.frames)
+    (t : complexFibreSmoothScalarSubmodule C σ hSmooth) (B : ℝ)
+    (hB : ∀ q, ‖(LF t).val q‖ ≤ B) (z : ℂ) (hz : z ∈ (Φ i).target) :
+    ‖localEuclideanLaplacian (complexFibreScalarInChart C σ hSmooth t.val i.val.center) z‖ ≤
+      2 * Real.pi * A.weight i.val z * B := by
+  have h := complexFibreSmoothScalarFaltingsLaplacian_in_chart C σ hSmooth A t i.val z hz
+  have hA := A.positive i.val z hz
+  have hc : (2 * (Real.pi : ℂ) * (A.weight i.val z : ℂ)) ≠ 0 := by
+    have : (2 * Real.pi * A.weight i.val z : ℝ) ≠ 0 := by positivity
+    exact_mod_cast this
+  have heq : localEuclideanLaplacian (complexFibreScalarInChart C σ hSmooth t.val i.val.center) z =
+      -(((2 * Real.pi * A.weight i.val z : ℝ)) : ℂ) *
+        complexFibreScalarInChart C σ hSmooth (LF t).val i.val.center z := by
+    have hA' : (A.weight i.val z : ℂ) ≠ 0 := by exact_mod_cast hA.ne'
+    rw [h]; push_cast; field_simp
+  rw [heq, norm_mul, norm_neg, Complex.norm_real, Real.norm_of_nonneg (by positivity)]
+  exact mul_le_mul_of_nonneg_left (hB _) (by positivity)
+
+/-- **MJR (1): the uniform `C⁰` estimate** `ArakelovScalarC0Estimate`, on a preconnected
+`X_σ`, for every smooth area density. -/
+theorem arakelovScalarC0Estimate_of_connected (hConnected : PreconnectedSpace Pt) :
+    ArakelovScalarC0Estimate C σ hSmooth P A := by
+  obtain ⟨γ, hγ, hgap⟩ := arakelovFaltingsSpectralGap C σ hSmooth P A
+  obtain ⟨K₂, hK₂, hL1⟩ := arakelovSmoothScalar_L1_le_L2 C σ hSmooth P A
+  obtain ⟨K₁, hK₁, hL2⟩ := arakelovSmoothScalar_L2_le_sup C σ hSmooth P A
+  have hup : ∀ i : P.frames, ∃ M : ℝ, 0 ≤ M ∧ ∀ z ∈ Th[i], A.weight i.val z ≤ M := by
+    intro i
+    obtain ⟨M, hM⟩ := ((arakelovSmoothingCore_isCompact C σ hSmooth P i).cthickening
+      (r := δ[i])).exists_bound_of_continuousOn
+      ((A.smooth i.val).continuousOn.mono (arakelovSmoothingDelta_subset C σ hSmooth P i))
+    refine ⟨max M 0, le_max_right _ _, fun z hz => ?_⟩
+    exact (le_abs_self _).trans ((Real.norm_eq_abs _ ▸ hM z hz).trans (le_max_left _ _))
+  choose Amax hAmax0 hAmax using hup
+  set Λ : ℝ := K₂ * (γ⁻¹ * K₁) with hΛ
+  have hΛ0 : 0 ≤ Λ := by positivity
+  let Kc : P.frames → ℝ := fun i =>
+    2 * (4 / (Real.pi * (δ[i] / 2) ^ 2) *
+      ((arakelovSmoothingLower C σ hSmooth P A i)⁻¹ * Λ) +
+        2 * Real.pi * Amax i * (δ[i] / 2) ^ 2 / 8)
+  have hKc0 : ∀ i, 0 ≤ Kc i := fun i => by
+    have := arakelovSmoothingDelta_pos C σ hSmooth P i
+    have := arakelovSmoothingLower_pos C σ hSmooth P A i
+    have := hAmax0 i
+    positivity
+  refine ⟨∑ i, Kc i, fun t B hmean hB q => ?_⟩
+  have hB0 : 0 ≤ B := (norm_nonneg _).trans (hB q)
+  -- the global `L¹` bound
+  have hL1t : (∫ p, ‖t.val p‖ ∂μA) ≤ Λ * B := by
+    calc (∫ p, ‖t.val p‖ ∂μA) ≤ K₂ * ‖J t‖ := hL1 t
+      _ ≤ K₂ * (γ⁻¹ * ‖J (LF t)‖) := mul_le_mul_of_nonneg_left
+          (arakelovSmoothScalar_L2_le C σ hSmooth P A hConnected hγ hgap t hmean) hK₂
+      _ ≤ K₂ * (γ⁻¹ * (K₁ * B)) := by
+          gcongr; exact hL2 (LF t) B hB0 hB
+      _ = Λ * B := by rw [hΛ]; ring
+  -- the chart disc at `q`
+  set i := Fr[q]
+  set a := (Φ i) q
+  have hδ := arakelovSmoothingDelta_pos C σ hSmooth P i
+  have hqs : q ∈ (Φ i).source := P.support i (arakelovSmoothingFrame_mem C σ hSmooth P q)
+  have hTh : closedBall a δ[i] ⊆ Th[i] :=
+    arakelovSmoothing_closedBall_subset C σ hSmooth P q le_rfl
+  have hsub : closedBall a δ[i] ⊆ (Φ i).target :=
+    hTh.trans (arakelovSmoothingDelta_subset C σ hSmooth P i)
+  set f := complexFibreScalarInChart C σ hSmooth t.val i.val.center
+  have hf : ∀ z ∈ (Φ i).target, ContDiffAt ℝ 2 f z := fun z hz =>
+    (complexFibreScalarInChart_contDiffAt C σ hSmooth t.val i.val.center z t.property hz.1).of_le
+      (by decide)
+  have hM : ∀ z ∈ closedBall a δ[i], ‖localEuclideanLaplacian f z‖ ≤
+      2 * Real.pi * Amax i * B := by
+    intro z hz
+    refine (arakelovC0_chart_laplacian_norm_le C σ hSmooth P A i t B hB z (hsub hz)).trans ?_
+    have := hAmax i z (hTh hz)
+    gcongr
+  have hdisc := arakelovC0_chart_integral_le C σ hSmooth P A i t a (δ[i] / 2)
+    ((closedBall_subset_closedBall (by linarith)).trans hTh)
+  have hint : IntegrableOn (fun z => ‖f z‖) (ball a (δ[i] / 2)) := by
+    have hc : ContinuousOn (fun z => ‖f z‖) (closedBall a (δ[i] / 2)) := fun z hz =>
+      (hf z (hsub (closedBall_subset_closedBall (by linarith) hz))).continuousAt.norm.continuousWithinAt
+    exact (hc.integrableOn_compact (isCompact_closedBall _ _)).mono_set ball_subset_closedBall
+  have hloc := arakelovC0_chart_local hf hδ hsub hM hint
+  have hfa : f a = t.val q := by
+    change t.val ((Φ i).symm ((Φ i) q)) = t.val q
+    rw [(Φ i).left_inv hqs]
+  rw [hfa] at hloc
+  have hm := arakelovSmoothingLower_pos C σ hSmooth P A i
+  have hdisc' : (∫ z in ball a (δ[i] / 2), ‖f z‖) ≤
+      (arakelovSmoothingLower C σ hSmooth P A i)⁻¹ * (Λ * B) :=
+    hdisc.trans (mul_le_mul_of_nonneg_left hL1t (inv_pos.mpr hm).le)
+  have hq : ‖t.val q‖ ≤ Kc i * B := by
+    refine hloc.trans ?_
+    have h4 : 0 ≤ 4 / (Real.pi * (δ[i] / 2) ^ 2) := by positivity
+    have := mul_le_mul_of_nonneg_left hdisc' h4
+    simp only [Kc]
+    nlinarith
+  exact hq.trans (mul_le_mul_of_nonneg_right
+    (Finset.single_le_sum (fun j _ => hKc0 j) (Finset.mem_univ i)) hB0)
 
 end Surface
 end ArithCoh.Faltings.RiemannRochConstruction

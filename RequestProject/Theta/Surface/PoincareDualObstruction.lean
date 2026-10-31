@@ -120,7 +120,7 @@ def circleLoop (i : S.ι) (c : ℂ) (r : ℝ) (hr : 0 < r) (hball : closedBall c
       deriv_circleCurve_one]
   injective := by
     intro k l s t hs ht h
-    refine ⟨Subsingleton.elim _ _, ?_⟩
+    refine ⟨Fin.ext (by have := k.2; have := l.2; omega), ?_⟩
     have hsT : circleCurve c r s ∈ (S.chart i).symm.source :=
       hball (circleCurve_mem_closedBall c hr.le s)
     have htT : circleCurve c r t ∈ (S.chart i).symm.source :=
@@ -165,20 +165,23 @@ def SymplecticMarking.extendNull (m : SymplecticMarking S κ) (ℓ : EmbeddedLoo
   a := Sum.elim m.a fun _ => ℓ
   b := Sum.elim m.b fun _ => ℓ
   holo_alt f g := by
+    have hℓ' : ∀ f, chainIntegral S ℓ.toChartLoop f = 0 := hℓ
     rw [Fintype.sum_sum_type]
-    simp only [Sum.elim_inl, Sum.elim_inr, hℓ, mul_zero, zero_mul, sub_zero,
+    simp only [Sum.elim_inl, Sum.elim_inr, hℓ', mul_zero, sub_zero,
       Finset.sum_const_zero, add_zero]
     exact m.holo_alt f g
   inner_eq P f g := by
+    have hℓ' : ∀ f, chainIntegral S ℓ.toChartLoop f = 0 := hℓ
     rw [Fintype.sum_sum_type]
-    simp only [Sum.elim_inl, Sum.elim_inr, hℓ, map_zero, mul_zero, zero_mul, sub_zero,
+    simp only [Sum.elim_inl, Sum.elim_inr, hℓ', map_zero, mul_zero, sub_zero,
       Finset.sum_const_zero, add_zero]
     exact m.inner_eq P f g
   generates γ := by
+    have hℓ' : ∀ f, chainIntegral S ℓ.toChartLoop f = 0 := hℓ
     obtain ⟨u, v, h⟩ := m.generates γ
     refine ⟨Sum.elim u 0, Sum.elim v 0, fun f => ?_⟩
     rw [Fintype.sum_sum_type, h f]
-    simp [hℓ]
+    simp [hℓ']
 
 /-- **The MT5D target fails for general markings**: on a nonempty surface with one marking there
 is a marking (with `genus S + 1` null pairs appended) whose rank exceeds the genus. -/
@@ -190,13 +193,25 @@ theorem exists_marking_genus_lt_card [Nonempty M] (m : SymplecticMarking S κ) :
   rw [Fintype.card_sum, Fintype.card_fin]
   omega
 
-/-- Consequently `card κ ≤ genus S` is not a theorem about all markings. -/
-theorem not_forall_card_le_genus [Nonempty M] (m : SymplecticMarking S κ) :
-    ¬ ∀ m' : SymplecticMarking S (κ ⊕ Fin (genus S + 1)),
-      Fintype.card (κ ⊕ Fin (genus S + 1)) ≤ genus S := by
+/-- Directly: an extended marking (with at least one null pair) never has `HarmonicPeriodsExist`,
+since every holomorphic period on the new loop is `0`, not the prescribed `1`. -/
+theorem not_harmonicPeriodsExist_extendNull [DecidableEq κ] (m : SymplecticMarking S κ)
+    (ℓ : EmbeddedLoop S) (hℓ : IsNullLoop ℓ) (n : ℕ) :
+    ¬ HarmonicPeriodsExist S (m.extendNull ℓ hℓ (n + 1)) := by
   intro h
-  obtain ⟨m', hm'⟩ := exists_marking_genus_lt_card m
-  exact absurd (h m') (not_le.2 hm')
+  obtain ⟨f, hf⟩ := h (Sum.elim 0 fun _ => 1) 0
+  have h1 := (hf (Sum.inr 0)).1
+  change (chainIntegral S ℓ.toChartLoop f).re = 1 at h1
+  rw [hℓ f, Complex.zero_re] at h1
+  exact zero_ne_one h1
+
+/-- The extended marking with `genus S + 1` null pairs: `GenusEqMarkingCard` fails. -/
+theorem not_genusEqMarkingCard_extendNull (m : SymplecticMarking S κ)
+    (ℓ : EmbeddedLoop S) (hℓ : IsNullLoop ℓ) :
+    ¬ GenusEqMarkingCard S (m.extendNull ℓ hℓ (genus S + 1)) := by
+  intro h
+  rw [GenusEqMarkingCard, Fintype.card_sum, Fintype.card_fin] at h
+  omega
 
 /-- The extended marking (with at least one null pair) violates `DeRhamPeriodsExist`: the forced
 periods `1` on `a` and `0` on `b = a` contradict each other. So D4's output is a genuine

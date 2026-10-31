@@ -640,3 +640,48 @@ theorem horizontalSupportAtChart_eq_1 : type_of%
 
 end PartitionGreenDatum
 end ArithCoh.Faltings.RR
+
+/-! ## Appended for roadmap M5f (lane Λ, rr/FaltingsLambda*.lean)
+
+Public names used by the word-independence files `FaltingsLambdaWordMoves` and
+`FaltingsLambdaMetricWord`:
+* `RR.verticalConsPullbackIso`: the actual vertical cons isomorphism
+  O(d_p·p)_w ⊗ Tail ≅ Tail on the complex fibre (`FaltingsRRActualVerticalFoldHead`). The
+  d3 transport `faltingsLambdaVerticalTransport` is its determinant transport (by `rfl`);
+* `RR.integerPrimeSheaf_locallyRankOne`, `RR.finiteSheafList_locallyRankOne`.
+-/
+local macro "unfoldLambdaWord%" m:ident n:ident : term =>
+  return Lean.mkIdent (Lean.mkPrivateNameCore m.getId
+    (`ArithCoh.Faltings.RiemannRochConstruction ++ n.getId.eraseMacroScopes))
+
+namespace ArithCoh.Faltings.RR
+open AlgebraicGeometry CategoryTheory NumberField
+open ArithCoh.Curves ArithCoh.RelativeCanonical ArithCoh.Archimedean
+variable {K : Type} [Field K] [NumberField K] (C : ProjectiveFlatRelativeCurve K) [IsIntegral C.X]
+  (hregular : ∀ y : C.X,
+    ((IsLocalRing.maximalIdeal (C.X.presheaf.stalk y)).spanFinrank : WithBot ℕ∞) =
+      ringKrullDim (C.X.presheaf.stalk y))
+  (hdim : ∀ y : C.X, ringKrullDim (C.X.presheaf.stalk y) ≤ 2)
+
+theorem integerPrimeSheaf_locallyRankOne (p : RR.Prime C) (z : ℤ) :
+    LocallyRankOne (integerPrimeSheaf C hregular hdim p z) :=
+  (unfoldLambdaWord% FaltingsRRActualSignedDivisorLines
+    actualRRIntegerPrimeSheaf_locallyRankOne) C hregular hdim p z
+
+theorem finiteSheafList_locallyRankOne (d : RR.Prime C →₀ ℤ) (ps : List (RR.Prime C)) :
+    LocallyRankOne (finiteSheafList C hregular hdim d ps) :=
+  (unfoldLambdaWord% FaltingsRRActualSignedDivisorLines
+    actualRRFiniteSheafList_locallyRankOne) C hregular hdim d ps
+
+/-- The actual vertical cons isomorphism on the complex fibre: for a vertical prime `p`,
+`(O(d_p·p) ⊗ Tail[d, ps])_w ≅ Tail[d, ps]_w`. -/
+abbrev verticalConsPullbackIso (σ : K →+* ℂ) (d : RR.Prime C →₀ ℤ) (p : RR.Prime C)
+    (hp : (C.f p.1).asIdeal ≠ ⊥) (ps : List (RR.Prime C)) :
+    (Scheme.Modules.pullback (complexFibreι C σ)).obj
+        (finiteSheafList C hregular hdim d (p :: ps)) ≅
+      (Scheme.Modules.pullback (complexFibreι C σ)).obj
+        (finiteSheafList C hregular hdim d ps) :=
+  (unfoldLambdaWord% FaltingsRRActualVerticalFoldHead
+    actualRRFiniteSheafList_vertical_consPullbackIso) C hregular hdim σ d p hp ps
+
+end ArithCoh.Faltings.RR

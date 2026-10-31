@@ -76,9 +76,10 @@ theorem arakelovHarmonicAt_sub_sub {f₁ f₂ : ℂ → ℝ} {U : Set ℂ} (hU :
     funext y
     simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul]
     ring
-  have hc : ContDiffAt ℝ 2 (f₁ + (-1 : ℝ) • f₂) y := (h₁ y hy).add ((h₂ y hy).const_smul _)
+  have hc2 : ContDiffAt ℝ 2 ((-1 : ℝ) • f₂) y := (h₂ y hy).const_smul (-1 : ℝ)
+  have hc : ContDiffAt ℝ 2 (f₁ + (-1 : ℝ) • f₂) y := (h₁ y hy).add hc2
   rw [hfun, hc.laplacian_add contDiffAt_const, arakelovLaplacian_const, add_zero,
-    (h₁ y hy).laplacian_add ((h₂ y hy).const_smul _), laplacian_smul _ (h₂ y hy), hΔ y hy]
+    (h₁ y hy).laplacian_add hc2, laplacian_smul _ (h₂ y hy), hΔ y hy]
   simp
 
 /-! ### The mean value property in the form used below -/
@@ -115,6 +116,10 @@ theorem arakelovSeparatelyHarmonic_contDiffOn {h : ℂ × ℂ → ℝ} (hc : Con
     rcases hq with hq | hq
     · simp [κ, mollifier_eq_zero hδ hq.le]
     · simp [κ, mollifier_eq_zero hδ hq.le]
+  haveI : (volume : Measure (ℂ × ℂ)).IsAddLeftInvariant :=
+    inferInstanceAs ((volume : Measure ℂ).prod (volume : Measure ℂ)).IsAddLeftInvariant
+  haveI : (volume : Measure (ℂ × ℂ)).IsNegInvariant :=
+    inferInstanceAs ((volume : Measure ℂ).prod (volume : Measure ℂ)).IsNegInvariant
   have hF : ContDiff ℝ ∞ (κ ⋆[lsmul ℝ ℝ, volume] h) :=
     hκc.contDiff_convolution_left (lsmul ℝ ℝ) hκ hc.locallyIntegrable
   refine hF.contDiffOn.congr ?_
@@ -150,7 +155,8 @@ theorem arakelovSeparatelyHarmonic_contDiffOn {h : ℂ × ℂ → ℝ} (hc : Con
   have hint : Integrable (fun q : ℂ × ℂ => κ q * h ((z, w) - q)) (volume.prod volume) :=
     (hκ.continuous.mul (hc.comp (continuous_const.sub continuous_id))).integrable_of_hasCompactSupport
       hκc.mul_right
-  show (κ ⋆[lsmul ℝ ℝ, volume] h) (z, w) = h (z, w)
+  show h (z, w) = (κ ⋆[lsmul ℝ ℝ, volume] h) (z, w)
+  symm
   rw [convolution_def]
   simp only [lsmul_apply, smul_eq_mul]
   rw [show (volume : Measure (ℂ × ℂ)) = volume.prod volume from rfl, integral_prod _ hint]
@@ -243,14 +249,14 @@ theorem arakelovSymmetricSlices_contDiffOn {N : Set ℂ} (hN : IsOpen N) {K : �
     exact (hk'eq p ⟨ball_subset_closedBall (ball_subset_ball (by linarith) hp.1),
       ball_subset_closedBall (ball_subset_ball (by linarith) hp.2)⟩).symm
   -- reassemble `K`
-  have hA : ContDiffAt ℝ ∞ (fun p : ℂ × ℂ => K (z₁, p.2)) (z₁, w₁) :=
-    (hslice z₁ hz₁ w₁ hw₁).comp (z₁, w₁) contDiffAt_snd
+  have hA : ContDiffAt ℝ ∞ ((fun η => K (z₁, η)) ∘ Prod.snd) (z₁, w₁) :=
+    ContDiffAt.comp (z₁, w₁) (hslice z₁ hz₁ w₁ hw₁) contDiffAt_snd
   have hB0 : ContDiffAt ℝ ∞ (fun y => K (y, z₁)) z₁ := by
     refine (hslice z₁ hz₁ z₁ hz₁).congr_of_eventuallyEq ?_
     filter_upwards [hN.mem_nhds hz₁] with y hy
     exact hsymm y hy z₁ hz₁
-  have hB : ContDiffAt ℝ ∞ (fun p : ℂ × ℂ => K (p.1, z₁)) (z₁, w₁) :=
-    hB0.comp (z₁, w₁) contDiffAt_fst
+  have hB : ContDiffAt ℝ ∞ ((fun y => K (y, z₁)) ∘ Prod.fst) (z₁, w₁) :=
+    ContDiffAt.comp (z₁, w₁) hB0 contDiffAt_fst
   have hK : K = fun p => k p + K (z₁, p.2) + K (p.1, z₁) := by
     funext p
     simp only [k]

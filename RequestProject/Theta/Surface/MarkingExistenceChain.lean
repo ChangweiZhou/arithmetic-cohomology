@@ -52,8 +52,8 @@ def symplPair (u v : κ ⊕ κ → ℂ) : ℂ :=
 theorem symplPair_eq_neg_dotProduct_J (u v : κ ⊕ κ → ℂ) :
     symplPair u v = -(u ⬝ᵥ (J κ ℂ *ᵥ v)) := by
   rw [J, fromBlocks_mulVec]
-  simp only [dotProduct, Fintype.sum_sum_type, Sum.elim_inl, Sum.elim_inr, Pi.add_apply,
-    zero_mulVec, neg_mulVec, one_mulVec, Pi.zero_apply, Pi.neg_apply, Function.comp_apply,
+  simp only [dotProduct, Fintype.sum_sum_type, Sum.elim_inl, Sum.elim_inr,
+    zero_mulVec, neg_mulVec, one_mulVec, Pi.neg_apply, Function.comp_apply,
     zero_add, add_zero, symplPair, Finset.sum_sub_distrib, Finset.sum_neg_distrib, mul_neg]
   ring
 
@@ -62,8 +62,8 @@ def castMat (T : Matrix (κ ⊕ κ) (κ ⊕ κ) ℤ) : Matrix (κ ⊕ κ) (κ �
   T.map (Int.castRingHom ℂ)
 
 theorem castMat_J : castMat (J κ ℤ) = J κ ℂ := by
-  rw [castMat, J, J, fromBlocks_map]
-  simp
+  rw [castMat]
+  ext (i | i) (j | j) <;> by_cases h : i = j <;> simp [J, h]
 
 theorem castMat_mul (T T' : Matrix (κ ⊕ κ) (κ ⊕ κ) ℤ) :
     castMat (T * T') = castMat T * castMat T' :=
@@ -78,7 +78,7 @@ theorem castMat_transpose (T : Matrix (κ ⊕ κ) (κ ⊕ κ) ℤ) : castMat T�
 
 theorem castMat_symplectic {T : Matrix (κ ⊕ κ) (κ ⊕ κ) ℤ} (hT : T ∈ symplecticGroup κ ℤ) :
     (castMat T)ᵀ * (J κ ℂ * castMat T) = J κ ℂ := by
-  have h := (symplecticGroup.mem_iff' (A := T)).1 hT
+  have h := (SymplecticGroup.mem_iff' (A := T)).1 hT
   have h' := congrArg castMat h
   rw [castMat_mul, castMat_mul, castMat_transpose, castMat_J] at h'
   rw [← Matrix.mul_assoc, h']
@@ -263,7 +263,7 @@ def transform (p : PeriodMarking S κ) (T : Matrix (κ ⊕ κ) (κ ⊕ κ) ℤ)
     obtain ⟨c, hc⟩ := p.generates γ
     refine ⟨c ᵥ* T⁻¹, fun f => ?_⟩
     have hinv : castMat T⁻¹ * castMat T = 1 := by
-      rw [← castMat_mul, nonsing_inv_mul T (symplecticGroup.symplectic_det hT), castMat_one]
+      rw [← castMat_mul, nonsing_inv_mul T (SymplecticGroup.symplectic_det hT), castMat_one]
     change chainIntegral S γ f =
       (fun x => ((c ᵥ* T⁻¹) x : ℂ)) ⬝ᵥ (fun x => p.transformP T x f)
     rw [hc, transformP_vec, cast_vecMul, dotProduct_mulVec, vecMul_vecMul, hinv, vecMul_one]
