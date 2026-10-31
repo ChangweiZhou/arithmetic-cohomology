@@ -161,6 +161,112 @@ theorem arakelovGreenKernel_memLp (q : Pt) : MemLp (g q) 2 μA := by
   have := (h1.add h2).neg
   convert this using 1
 
+local notation "Nperp" => complexFibreScalarPositiveKernelComplement C σ hSmooth P A
+local notation "LF" => complexFibreSmoothScalarFaltingsLaplacian C σ hSmooth A
+
+/-- `𝒢` vanishes on the kernel (the constants). -/
+theorem arakelovScalarGreenOperator_kernel_zero (x : E)
+    (hx : x ∈ complexFibreScalarPositiveKernel C σ hSmooth P A) : 𝒢 x = 0 := by
+  haveI : CompleteSpace Nperp :=
+    (show IsClosed ((complexFibreScalarPositiveKernel C σ hSmooth P A)ᗮ : Set E) from
+      Submodule.isClosed_orthogonal _).completeSpace_coe
+  have h0 : (Nperp).orthogonalProjection x = 0 :=
+    Submodule.orthogonalProjection_mem_subspace_orthogonalComplement_eq_zero
+      (Submodule.le_orthogonal_orthogonal _ hx)
+  rw [arakelovScalarGreenOperator_apply]
+  convert smul_zero _
+  convert congrArg Subtype.val (map_zero (complexFibreScalarReducedInverse C σ hSmooth P A))
+  convert congrArg (complexFibreScalarReducedInverse C σ hSmooth P A) h0
+
+/-- **Kernel identity on smooth functions**: `𝒢 (J s) = ∫ g(·,p) s(p) dμ_A(p)` a.e. -/
+theorem arakelovScalarGreenOperator_smooth (s : complexFibreSmoothScalarSubmodule C σ hSmooth) :
+    𝒢 (J s) =ᵐ[μA] fun q => ∫ p, g q p * s.val p ∂μA := by
+  rcases isEmpty_or_nonempty Pt with he | ⟨⟨q0⟩⟩
+  · exact Filter.Eventually.of_forall fun q => isEmptyElim q
+  haveI := complexFibreGlobalAreaMeasure_isFiniteMeasure C σ hSmooth O P A
+  set V : ℝ := Measure.real μA univ with hVdef
+  have hV : V ≠ 0 := complexFibreGlobalAreaMeasure_real_univ_ne_zero C σ hSmooth O P A q0
+  set c : ℂ := ((V⁻¹ : ℝ) : ℂ) * ∫ p, s.val p ∂μA with hcdef
+  set s0 := s - complexFibreSmoothScalarConstant C σ hSmooth c with hs0
+  have hNperp : Nperp = complexFibreScalarAreaMeanZero C σ hSmooth P A :=
+    complexFibreScalarPositiveKernel_orthogonal_eq_meanZero C σ hSmooth P A hConnected
+  have hint_s : Integrable s.val μA := complexFibreGlobalAreaMeasure_integrable C σ hSmooth O P A _
+    (complexFibreSmoothScalar_continuous C σ hSmooth s)
+  have hs0mean : (∫ p, s0.val p ∂μA) = 0 := by
+    change (∫ p, (s.val p - c) ∂μA) = 0
+    rw [integral_sub hint_s (integrable_const c), integral_const, Complex.real_smul, hcdef]
+    change (∫ p, s.val p ∂μA) - (V : ℂ) * (((V⁻¹ : ℝ) : ℂ) * ∫ p, s.val p ∂μA) = 0
+    rw [← mul_assoc, ← Complex.ofReal_mul, mul_inv_cancel₀ hV, Complex.ofReal_one, one_mul,
+      sub_self]
+  have hJs0 : (∫ p, (J s0) p ∂μA) = 0 :=
+    (integral_congr_ae (complexFibreSmoothScalarToAreaL2_ae C σ hSmooth P A s0)).trans hs0mean
+  obtain ⟨u, hu, -⟩ := complexFibreScalarMeanZeroInverse_existsUnique C σ hSmooth P A hConnected
+    (J s0) hJs0
+  obtain ⟨t, ht⟩ := complexFibreScalarPositiveDbar_graph_exists_smooth_input C σ hSmooth P A u s0
+    hu.1
+  have hgraph : (J t, J s0) ∈ (complexFibreScalarPositiveDbar C σ hSmooth P A).graph := by
+    rw [ht]; exact hu.1
+  have htmean : (∫ p, t.val p ∂μA) = 0 := by
+    rw [← integral_congr_ae (complexFibreSmoothScalarToAreaL2_ae C σ hSmooth P A t), ht]
+    exact hu.2
+  have hLap : complexFibreSmoothScalarLaplacian C σ hSmooth A t = s0 :=
+    complexFibreSmoothScalarLaplacian_eq_of_positiveGraph C σ hSmooth P A t s0 hgraph
+  set k : ℂ := ((Real.pi / 2 : ℝ) : ℂ) with hk
+  -- the operator side
+  have hs0N : J s0 ∈ Nperp := by rw [hNperp, complexFibreScalarAreaMeanZero_mem]; exact hJs0
+  have htN : k • J t ∈ Nperp := by
+    refine Submodule.smul_mem _ _ ?_
+    rw [hNperp, complexFibreScalarAreaMeanZero_mem, ht]; exact hu.2
+  have hg2 : (k • J t, k • J s0) ∈ (complexFibreScalarPositiveDbar C σ hSmooth P A).graph :=
+    Submodule.smul_mem _ k hgraph
+  have hG0 : 𝒢 (J s0) = -(k • J t) :=
+    arakelovScalarGreenOperator_of_graph C σ hSmooth P A (J s0) hs0N (k • J t) htN hg2
+  have hconst : J (complexFibreSmoothScalarConstant C σ hSmooth c) ∈
+      complexFibreScalarPositiveKernel C σ hSmooth P A := by
+    rw [complexFibreScalarPositiveKernel_eq_constants C σ hSmooth P A hConnected]
+    exact ⟨c, rfl⟩
+  have hsplit : J s = J s0 + J (complexFibreSmoothScalarConstant C σ hSmooth c) := by
+    rw [← map_add, hs0, sub_add_cancel]
+  have hG : 𝒢 (J s) = -(k • J t) := by
+    rw [hsplit, map_add, hG0,
+      arakelovScalarGreenOperator_kernel_zero C σ hSmooth P A hConnected _ hconst, add_zero]
+  -- the integral side
+  have hw := complexFibreNormalizedLogPotential_faltings_weak_identity C σ hSmooth P A hConnected
+  have hpt : ∀ q, (∫ p, g q p * s.val p ∂μA) = -(k * t.val q) := by
+    intro q
+    have hsv : ∀ p, s.val p = k * (LF t).val p + c := by
+      intro p
+      have h1 : s0.val p = s.val p - c := rfl
+      have h2 : (LF t).val p = (2 / (Real.pi : ℂ)) *
+          (complexFibreSmoothScalarLaplacian C σ hSmooth A t).val p := rfl
+      rw [h2, hLap, h1, hk]
+      have hpi : (Real.pi : ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr Real.pi_ne_zero
+      push_cast
+      field_simp
+      ring
+    have hi1 : Integrable (fun p => g q p * (LF t).val p) μA := by
+      have := (hw q t).1.neg
+      convert this using 1
+      funext p
+      simp [arakelovGreenKernel]
+    have hi2 : Integrable (g q) μA :=
+      (complexFibreNormalizedLogPotential_integrable C σ hSmooth P A hConnected q).neg
+    have hfun : (fun p => g q p * s.val p) =
+        fun p => k * (g q p * (LF t).val p) + c * g q p := by
+      funext p; rw [hsv]; ring
+    rw [hfun, integral_add (hi1.const_mul k) (hi2.const_mul c), integral_const_mul,
+      integral_const_mul, arakelovGreenKernel_convolution C σ hSmooth P A hConnected t q,
+      htmean]
+    have h0 : (∫ p, g q p ∂μA) = 0 := by
+      simp only [arakelovGreenKernel]
+      rw [integral_neg, complexFibreNormalizedLogPotential_integral, neg_zero]
+    rw [h0]
+    ring
+  rw [hG]
+  filter_upwards [Lp.coeFn_neg (k • J t), Lp.coeFn_smul k (J t),
+    complexFibreSmoothScalarToAreaL2_ae C σ hSmooth P A t] with q h1 h2 h3
+  rw [h1, Pi.neg_apply, h2, Pi.smul_apply, h3, hpt, smul_eq_mul]
+
 end Surface
 
 end ArithCoh.Faltings.RiemannRochConstruction
