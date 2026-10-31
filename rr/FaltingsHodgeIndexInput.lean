@@ -3,6 +3,7 @@ import FaltingsModuliMinimal
 import FaltingsHodgeVertical
 import FaltingsArakelovPrincipal
 import FaltingsCanonicalSectionAdjunction
+import FaltingsRRFibreDivisorHodge
 
 /-! # Faltings 1984, §5, Theorem 4(c,d) and Theorem 5: the input interface (rows H05–H07, H12)
 
@@ -55,9 +56,14 @@ Theorem 4(c) proves `neronTate (cls D) = −(D,D)/(2[K:ℚ])`.
   entries lying in ℤ·log q_v) plus the finiteness of the set of reducible fibres.
 * `FaltingsHodgeAlmostAllIrreducible X`: all but finitely many closed fibres are irreducible
   (the generic fibre is smooth and geometrically irreducible). Theorem 4(d) sums over them.
-* `FaltingsHodgeFibreDegree N X F`: (F_v, D) = log N(v) · deg D_K for the A01 fibre F_v
-  (O(F_v) = O(div ϖ_v) near F_v, conservation of number). Theorem 4(d) uses it to identify all
-  fibres numerically.
+* `FaltingsHodgeFibreDegreeActual N X`: (F_v, D) = log N(v) · deg D_K for the ACTUAL fibre
+  F_v = `RR.actualRRFibreHodgeInput X.C₀ X.regular X.dim v` (O(F_v) = O(div ϖ_v) near F_v,
+  conservation of number). Theorem 4(d) uses it to identify all fibres numerically. It is a
+  theorem (`faltingsHodgeFibreDegreeActual_holds`, rr/FaltingsHodgeFibreDegreeHorizontal.lean).
+  SUPERSEDED: the free-`F` form `FaltingsHodgeFibreDegree N X F` is FALSE for an arbitrary fibre
+  input when g ≠ 1 (doubling the multiplicities of `F` gives another valid input;
+  `faltingsHodgeFibreDegree_not_double`, rr/FaltingsHodgeFibreDegree.lean). It is kept only as
+  the body of `FaltingsHodgeFibreDegreeActual` and must not be used as a hypothesis with free `F`.
 * `FaltingsTheorem5BaseChange g N` (p.410, "by extending basefields we are thus reduced to the
   case that D = s(B)"): for a horizontal prime D of X there is a finite extension K'/K and a
   semi-stable minimal X' of genus g over O_{K'} on which D becomes deg D_K sections S_i, with
@@ -221,13 +227,29 @@ def FaltingsHodgeAlmostAllIrreducible : Prop :=
     ∀ p q : RR.Prime X.C₀, (X.C₀.f p.1).asIdeal = v.asIdeal → (X.C₀.f q.1).asIdeal = v.asIdeal →
       p = q
 
-/-- (F_v, D) = log N(v) · deg D_K for the A01 fibre divisors F_v. -/
+/-- (F_v, D) = log N(v) · deg D_K for the fibre divisors of a fibre input `F`.
+
+**SUPERSEDED as a named input**: for a FREE fibre input `F` this is false when g ≠ 1 (it fails
+for `F` or for `F` with doubled multiplicities: `faltingsHodgeFibreDegree_not_double`). Use
+`FaltingsHodgeFibreDegreeActual` (the actual fibre `RR.actualRRFibreHodgeInput`), which is
+proved (`faltingsHodgeFibreDegreeActual_holds`). -/
 def FaltingsHodgeFibreDegree
     (F : ∀ v : HeightOneSpectrum (𝓞 K), FaltingsHodgeFullFibreInput X.C₀ X.regular X.dim v) :
     Prop :=
   ∀ (v : HeightOneSpectrum (𝓞 K)) (D : RR.Divisor X.C₀),
     (faltingsModuliPairing N X).pair (F v).fibre D =
       Real.log (Ideal.absNorm v.asIdeal : ℝ) * faltingsHodgeDeg X D
+
+/-- The actual fibre input `F_v = RR.actualRRFibreHodgeInput X.C₀ X.regular X.dim v` (components:
+all vertical primes over `v`; multiplicities: the orders of a uniformizer, from `div ϖ`). -/
+abbrev faltingsHodgeActualFibre (v : HeightOneSpectrum (𝓞 K)) :
+    FaltingsHodgeFullFibreInput X.C₀ X.regular X.dim v :=
+  RR.actualRRFibreHodgeInput X.C₀ X.regular X.dim v
+
+/-- **Fibre degree, corrected statement**: (F_v, D) = log N(v) · deg D_K for the ACTUAL fibre
+F_v of every finite place v and every Arakelov divisor D. -/
+def FaltingsHodgeFibreDegreeActual : Prop :=
+  FaltingsHodgeFibreDegree N X (faltingsHodgeActualFibre X)
 
 end Theta
 
