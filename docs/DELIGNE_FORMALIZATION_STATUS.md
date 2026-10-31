@@ -33,6 +33,18 @@ general `SerreData.finrank_h0_dual_eq_h1` / `_h1_dual_eq_h0` (`Deligne/SerreRank
 `IsQIso.cohH0Equiv` / `cohH1Equiv` (`Deligne/QIsoCohomology.lean`). The proof uses
 `p1Bundle_isSerreDuality` (via `(sD C t).duality`) transported along `traceDualOf`.
 
+**Proved (M2, receipt `verification/universal_weierstrass/RECEIPT_2026-10-31_A06M2_two_chart_hr.txt`).**
+Item 2(ii) and the `𝒪` half of 2(i) are done. `A06.twoChartHR1` / `twoChartHR0` / `hr1Equiv` /
+`hr0Equiv` (`Deligne/TwoChartHR.lean`) give the `R`-linear `HR = Čech` comparison for two opens
+with vanishing `H¹`, through restriction-compatible section identifications (`ChartSections`).
+`A06.complexUnitFrame` (`Deligne/ComplexFibreChartModel.lean`) is a local frame of `𝒪` on every
+open of `X_σ`. `A06.arakelovAlgebraicSerreDualityRank_of_chartModel` proves FRR's statement from
+`ComplexFibreChartModel C σ`. That structure holds only section-level data: a `P1Cover ℂ`,
+`OmegaData`, affine `U ⊔ V = ⊤`, and `ChartSections` for `𝒪` and `omegaAdj C`.
+**Scope (coordinator, 2026-10-31).** FRR's consumers have `hSmooth`, so the final theorem may
+assume `hSmooth` (and geometric irreducibility). It still has to be *algebraic* Serre duality.
+FRR uses it to prove GAGA in degree 1, so the analytic duality route is circular.
+
 **Target 2 (FRR `ArakelovAlgebraicSerreDualityRank`): conditional only.**
 `A06.arakelovAlgebraicSerreDualityRank_of_serreModel` and `_of_p1CoverModel`
 (`Deligne/ArakelovSerreRankBridge.lean`) have exactly FRR's conclusion

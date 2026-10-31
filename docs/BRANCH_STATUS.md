@@ -20,6 +20,25 @@ Updated 2026-10-28 for `codex/mumford-branch` (newest entry first; the 2026-10-1
 This page is the branch's current navigation and proof-boundary summary;
 dated reports remain historical evidence.
 
+## Claude worker A06 M2, 2026-10-31: `HR = Čech` on two charts, ℂ-linearly; chart model for FRR
+
+Proved (axioms [propext, Classical.choice, Quot.sound]; receipt
+`verification/universal_weierstrass/RECEIPT_2026-10-31_A06M2_two_chart_hr.txt`, audit
+`Verification/DeligneA06M2Audit.lean`):
+* `A06.twoChartHR1`, `A06.twoChartHR0` (`Deligne/TwoChartHR.lean`): for any scheme over `R`, any
+  `𝒪_X`-module `L` and opens `U ⊔ V = ⊤` with `H¹(U, L) = H¹(V, L) = 0`,
+  `HR φ L 1 ≃ₗ[R] coker(twoOpenDR)` and `HR φ L 0 ≃ₗ[R] ker(twoOpenDR)`.
+* `A06.ChartSections`, `.cokerEquiv`, `.kerEquiv`, `A06.hr1Equiv`, `A06.hr0Equiv`: with
+  restriction-compatible linear section identifications, `HR = coker/ker (cech2 r0 r1)`.
+* `A06.moduleTrivialOn_ofIso`, `A06.complexUnitFrame` (`Deligne/ComplexFibreChartModel.lean`):
+  `𝒪` pulled back to `X_σ` has a local frame on every open.
+* `A06.ComplexFibreChartModel.toP1CoverModel`, `A06.arakelovAlgebraicSerreDualityRank_of_chartModel`:
+  FRR's statement, verbatim, from a section-level `ComplexFibreChartModel C σ` (P1Cover, OmegaData,
+  two affine opens, `ChartSections` for `𝒪` and `omegaAdj C`). The `HR = Čech` part is no longer an input.
+
+OPEN: constructing `ComplexFibreChartModel C σ` (finite projection, section rings, `OmegaData` for
+`omegaAdj C`). `arakelovAlgebraicSerreDualityRank_proof` (unconditional) is NOT provided.
+
 ## Claude worker A06 M1, 2026-10-31: rank Serre duality on `P1Cover`; conditional bridge to FRR
 
 Proved (axioms [propext, Classical.choice, Quot.sound]; receipt

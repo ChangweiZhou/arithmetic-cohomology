@@ -1,0 +1,33 @@
+# Receipt (A06, targeted: listed modules' oleans deleted and rebuilt; imports covered by lake)
+date_utc: 2026-10-31T14:17:19Z
+git_head_before_commit: b7ed691d22b27e2a63b85f8e542e9c9cfd5d9403
+lean: Lean (version 4.28.0, x86_64-unknown-linux-gnu, commit 7e01a1bf5c70fc6167d49c345d3bf80596e9a79b, Release)
+lake: Lake version 5.0.0-src+7e01a1b (Lean version 4.28.0)
+mathlib checkout HEAD: 8f9d9cff6bd728b17a24e163c9402775d9e6a365
+
+## sha256 of checked sources
+3fffdb0afede2ccdb580886de910c128579c63c63be82c00d34b9657e5df8b3c  RequestProject/Deligne/TwoChartHR.lean
+811c33d8ff8ebea92a0ad8ed6e2e58ce5a81afce714e6c286fe4c59b7b8688fb  RequestProject/Deligne/ComplexFibreChartModel.lean
+b6dcb82bd94bf4b1cc54d4d8a78f07eff5d187f1d56d4af001a1ceff70fe2ff3  Verification/DeligneA06M2Audit.lean
+
+## command 1: lake build RequestProject.Deligne.TwoChartHR RequestProject.Deligne.ComplexFibreChartModel
+Build completed successfully (8279 jobs).
+exit_code: 0
+
+## command 2: lake env lean Verification/DeligneA06M2Audit.lean
+'ArithCoh.Deligne.A06.twoChartHR1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.A06.twoChartHR0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.A06.ChartSections.cokerEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.A06.ChartSections.kerEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.A06.hr1Equiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.A06.hr0Equiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.A06.moduleTrivialOn_ofIso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.A06.complexUnitFrame' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.A06.ComplexFibreChartModel.toP1CoverModel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.A06.arakelovAlgebraicSerreDualityRank_of_chartModel' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+exit_code: 0
+
+## source scan: grep -nwE sorry|admit|axiom|unsafe|implemented_by|native_decide (lines containing #print axioms removed)
+(no matches)
