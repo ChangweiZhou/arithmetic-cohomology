@@ -1,0 +1,51 @@
+# Receipt (targeted: the listed modules' oleans were deleted and rebuilt)
+date_utc: 2026-10-31T18:47:09Z
+git_head_before_commit: 069dd6f2534959f39a060dfc6c934a985f7b7e57
+lean: Lean (version 4.28.0, x86_64-unknown-linux-gnu, commit 7e01a1bf5c70fc6167d49c345d3bf80596e9a79b, Release)
+lake: Lake version 5.0.0-src+7e01a1b (Lean version 4.28.0)
+mathlib checkout HEAD: 8f9d9cff6bd728b17a24e163c9402775d9e6a365
+
+## sha256 of checked sources
+82342c6a6f907d90329f1d6488f15b9195cdf35baa47f6c79c084f53df93deb7  RequestProject/Deligne/FRR/ZResidueTensor.lean
+f74ce3eed39e55fdbc33ea5eafe86fc63175e77cc0aa8d04c885297c2a09a48f  RequestProject/Deligne/FRR/ZDVRPlace.lean
+987e09574e0147871994d70cbee6571475e82bf574f4aeb0740bbc4b88710617  RequestProject/Deligne/FRR/ZResidueLocal.lean
+09725b80abdfb4184736e805e74cec03a87185698541cd9089867acc3d72e94c  RequestProject/Deligne/FRR/ZRationalPlace.lean
+f6b38e6942363a58d409da0782fbf56ffedae1f96e7325d7a492bf91e03fcbf1  Verification/DeligneZ15RationalPlaceAudit.lean
+
+## command 1: lake build RequestProject.Deligne.FRR.ZResidueTensor RequestProject.Deligne.FRR.ZDVRPlace RequestProject.Deligne.FRR.ZResidueLocal RequestProject.Deligne.FRR.ZRationalPlace
+✔ [2207/2210] Built RequestProject.Deligne.FRR.ZResidueTensor (4.6s)
+✔ [2208/2210] Built RequestProject.Deligne.FRR.ZDVRPlace (4.9s)
+✔ [2209/2210] Built RequestProject.Deligne.FRR.ZResidueLocal (9.6s)
+✔ [2210/2210] Built RequestProject.Deligne.FRR.ZRationalPlace (15s)
+Build completed successfully (2210 jobs).
+exit_code: 0
+
+## command 2: lake env lean Verification/DeligneZ15RationalPlaceAudit.lean
+'ArithCoh.Deligne.FRR.frrZResφ' depends on axioms: [propext, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZResφ_tmul' depends on axioms: [propext, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZ_tensor_eq_aeval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZ_taylor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZ_eval_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZNeg_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZAddOf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZMaxl_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZ_mem_range_of_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZDVRVal_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZDVRVal_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZDVRVal_rational' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZ_ker_eq_maximal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZ_y_sub_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZ_ker_mem_span' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZResLoc_maximalIdeal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZResLoc_noetherian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZResLoc_isDVR' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZResLoc_residue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZResLift_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZ_rationalPlace' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit_code: 0
+
+## source scan: grep -nwE sorry|admit|axiom|unsafe|implemented_by|native_decide (lines containing #print axioms removed)
+(no matches)
+
+## axiom check: every '#print axioms' line is within [propext, Classical.choice, Quot.sound]
+(all within)

@@ -675,3 +675,22 @@ Open, exact, to remove `hmul` from `frrZetaFacts_of` on FRR's surface — the in
 (vi) `hfin`: K ⊗_{O_K} H⁰(X, O(D)) finite-dimensional (only D = κ is used). Not proved on either tree (FRR carries
   `Module.Finite (𝓞 K) (HR …)` as hypotheses in BaseLinear/OKModel, OKDuality). Route: coherence of O(D) + properness of C.f.
 `hdual` (A06) untouched. h0_unit, (ii), (iii) (integral and on X_K) are done.
+
+## wF1 · Z15 session 10 (2026-10-31): (v) the K'-rational place
+
+- FRR's compiled fixes (gifted-allen 386f4d49b) mirrored: `include hdim in` (GenericSections), `change … at h` and
+  `unfold frrZLK at key hle` (ProductInequality); our copies are byte-identical to FRR's (069dd6f25).
+- (iv-a) and (vi) are FRR's own (rr/FaltingsZetaProductInputs.lean: `genericFibre_exists_closedPoint_finite`, `frrZ_hfin`,
+  `frrZ_hmul_of_rationalPlace_fin`); our duplicate was dropped before pushing.
+- Compiled (milestone Z15D, receipt `RECEIPT_2026-10-31_Z15D_rational_place.txt`, audit `Verification/DeligneZ15RationalPlaceAudit.lean`),
+  namespace `ArithCoh.Deligne.FRR`:
+  - `ZResidueTensor.lean`: `frrZResφ π : O ⊗_K K' → K'` (o ⊗ c ↦ π(o)c), `frrZ_tensor_eq_aeval` (K' = K[α] ⇒ every element is
+    p(1 ⊗ α), p ∈ O[X]), `frrZ_taylor`, `frrZ_eval_sub`.
+  - `ZDVRPlace.lean`: `frrZNeg`/`frrZAddOf` (ℤᵐ⁰-valuation → `AddValuation _ (WithTop ℤ)`), `frrZDVRVal O F` (order of a DVR on
+    F = Frac O), `frrZDVRVal_const` (`hK`), **`frrZDVRVal_rational`** (`hres` from O = j(K') + 𝔪).
+  - `ZResidueLocal.lean`: O'' = `frrZResLoc π` = (O ⊗_K K')_{ker φ}; **`frrZResLoc_maximalIdeal`** (𝔪 = t·O''),
+    **`frrZResLoc_isDVR`** (given `IsDomain (O ⊗_K K')`), **`frrZResLoc_residue`** (residue field K').
+  - `ZRationalPlace.lean`: **`frrZ_rationalPlace`**: ι : O ⊗_K K' ↪ F' (field, every z = ι r / ι o, o ∈ O∖0) ⇒ ∃ v with
+    v(ι(1 ⊗ c)) = 0 (c ≠ 0) and v f = v g ⇒ ∃ c, v f < v(f − ι(1 ⊗ c) g). This is (v) with O = O_{X_K,x} (a DVR: x closed on the
+    regular curve X_K, i.e. the stalk of C.X at a horizontal height-one point), K' = κ(x), F' = K(X) ⊗_K K'.
+  Smoothness is not needed for (v): the regularity of O'' comes from O being a DVR and K'/K separable (char 0).
