@@ -199,6 +199,7 @@ theorem comp_symm_eventually_zero {ψ : M → ℝ} {i : S.ι} {z : ℂ} (hz : z 
   have h := ((S.chart i).continuousAt_symm hz).preimage_mem_nhds
     ((isClosed_tsupport ψ).isOpen_compl.mem_nhds hψ)
   filter_upwards [h] with w hw
+  change ψ ((S.chart i).symm w) = 0
   exact image_eq_zero_of_notMem_tsupport hw
 
 theorem comp_symm_eventuallyEq_transition (f : M → ℝ) (i j : S.ι) {z : ℂ}
@@ -206,7 +207,7 @@ theorem comp_symm_eventuallyEq_transition (f : M → ℝ) (i j : S.ι) {z : ℂ}
     (f ∘ (S.chart i).symm) =ᶠ[𝓝 z] (f ∘ (S.chart j).symm) ∘ transition S.chart i j := by
   filter_upwards [(transition S.chart i j).open_source.mem_nhds hz] with w hw
   change f ((S.chart i).symm w) = f ((S.chart j).symm ((S.chart j) ((S.chart i).symm w)))
-  rw [(S.chart j).left_inv hw.2]
+  rw [(S.chart j).left_inv (hw.2 : (S.chart i).symm w ∈ (S.chart j).source)]
 
 /-- The chart representatives of `df ∧ dg` transform by `|τ'|²`. -/
 theorem jac_chart_change {f g : M → ℝ} (hf : ChartSmooth S f) (hg : ChartSmooth S g)
@@ -281,6 +282,7 @@ theorem chartExt_spec [CompactSpace M] {i : S.ι} {h : M → ℝ}
     intro z hz
     by_cases hzt : z ∈ (S.chart i).target
     · rw [chartExt, indicator_of_mem hzt]
+      change h ((S.chart i).symm z) = 0
       exact image_eq_zero_of_notMem_tsupport fun hm =>
         hz ⟨_, hm, (S.chart i).right_inv hzt⟩
     · rw [chartExt, indicator_of_notMem hzt]
