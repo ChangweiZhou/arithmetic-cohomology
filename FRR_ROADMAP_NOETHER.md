@@ -1,330 +1,368 @@
-# Roadmap: from Faltings–Riemann–Roch to Noether's formula (Faltings 1984, §§1–7, zeta part excluded)
+# Roadmap: Faltings 1984, §2–§6, up to and including Noether's formula
 
-Revision 2, 2026-10-30. Branch `claude/gifted-allen-66nogn`, HEAD `ba59021cd`. This revision answers
-FRR_CRITIC_REVIEW.md (disposition in §(g)) and applies the user's ownership decision. It is a read-only survey;
-nothing was compiled.
+Revision 3, 2026-10-31. Branch `claude/gifted-allen-66nogn`, HEAD `971789ac7`. Rewritten from scratch. This is a
+read-only survey: nothing was compiled and git was not touched.
 
-Evidence tags:
-- **[built]**: the `.olean` is newer than the source and grep finds no `sorry`.
-- **[V]**: verified in this revision, by reading code, by grep, or by my own import-closure script.
-- **[src]**: source read, no local olean.
-- **[hyp]**: exists only as a hypothesis or a structure field.
-- **[conj]**: unverified guess.
-- **[paper?]**: a detail of the paper not checked against the PDF (it is not in the repo).
+**Scope (user decision).** Every statement of §2–§6 of Faltings, *Calculus on arithmetic surfaces*, Ann. Math. 119
+(1984):
+- §2, the review of Arakelov's work;
+- §3, Theorems 1 and 2 and the definition of δ(X);
+- §4, Theorem 3 and its corollary;
+- §5, Theorems 4(a–d) and 5(a–b);
+- §6, Theorem 6 and N01–N14.
 
-Section and page numbers follow `origin/codex/mumford-branch:docs/FALTINGS_1984_SOURCE_AUDIT_PIVOT_2026-10-10.md`.
+§7 and §8 are out of scope and are only listed (§6 below). **No in-scope row is optional.**
+
+**Sources.** Statements are copied or condensed from the repo. None is re-derived.
+- docs/FALTINGS_1984_POST_RR_ALL_ASSERTIONS_2026-10-11.md gives the IDs R00–R10, H01–H12, C01–C07, N01–N14,
+  E01–E09 and Z01–Z21. They are kept.
+- docs/FALTINGS_1984_FULL_PAPER_ROADMAP_2026-10-10.md, deliverables S2.1–S2.5, S3-A–S3-F and S4-A–S4-C, gives the
+  new IDs A0x, Gx, T1-x, T2-x, Dx, Xx and T3-x.
+- The Theorem 3 increments come from …_RR_FIRST_CRITICAL_PATH_… and …_REVERSE_NOETHER_TO_RR_…. The Theorem 1 proof
+  steps come from …_THEOREM1_III_PROOF_….
+- I checked these against the PDF in this revision; they are marked [p✓]: Theorem 1 (p.395) and its proof
+  (pp.396–397), Theorem 2 (pp.398–400), θ, the metric on O(Θ) and the normalization (pp.400–401), δ(X) (p.402), and
+  Theorem 6 (pp.411–412).
+
+**Status words.** Each status was checked on the branch, not guessed. "Checked" means the `.olean` exists, grep
+finds no `sorry` and no `axiom` in code, and the file was read.
+- **built**: the `.olean` in `.lake/build/lib/lean` is newer than the source, there is no `sorry` or `axiom`, and
+  the Lean statement is the row's statement in the scope noted.
+- **partial**: built Lean proves only a restricted form, for example divisor level, any area density A, or one
+  fixed insertion word.
+- **hypothesis**: the content enters only as a hypothesis or structure field of built Lean. No row is in this
+  state today. N02 will be, by design.
+- **missing**: nothing built. `[src]` marks a source file that exists but has no `.olean` on this branch (it was
+  never built here). It is reused by building and importing it, never by copying.
+- *in progress*: M3, M5b and M5g are being worked on now. They are recorded as such, not as new work.
+
+**Paths and units.** `RP/` = `RequestProject/`, `Arch/` = `RequestProject/Archimedean/`,
+`FC/` = `RequestProject/Faltings/Calculus/`. Sizes are new Lean lines (k = 1000). Lanes are defined in §3.
 
 ## 0. Decisions
 
-1. **The scope of the current theorem must be stated honestly (critic B1, verified).**
-   - What it is: `faltingsRiemannRoch` (rr/FaltingsRRFinalTheorem.lean) [built]. It is divisor-level RR for the
-     λ-norm *defined by insertion* (axioms (ii) and (iii) along `d.support.toList`, starting from a free ν0), for
-     every smooth area density A.
-   - What the rr/ layer actually uses about G_A: only symmetry, positivity and the local log form. [V] The Green
-     equation and normalization lemmas occur only in `FaltingsRRActualGreenWeakUniqueness.lean`, which is outside
-     the closure.
-   - What is not formalized: Faltings' Theorem 1 (well-definedness, word independence, isometry invariance,
-     normalization) and the admissibility of the residue metric.
-   - For A ≠ μ_Ar this χ is not invariant under D ↦ D + div̂f. The argument:
-     - Assume (div̂f, ·) = 0. RR then gives χ(D + div̂f) − χ(D) = −½ κ_ω(div̂f).
-     - κ_ω(div̂f) = Σ_x n_x h(x) = ∫ log|f|² dd^c h, where h = log(‖·‖_{Green,O(K)}/‖·‖_res).
-     - dd^c h = (2g−2)μ_A − c₁(ω̂_res).
-     - This vanishes when A = μ_Ar (Arakelov). The converse is [conj] (§(g)).
-   - **"Faltings' RR as in the paper" is milestone M5, on the critical path.**
-2. **Noether does not need §5.** Thms 4–5 form a separate, optional lane.
-3. **Noether is split into two theorems, so that neither is vacuous (critic S4).**
-   - **M7 (reduction):** Mumford ⇒ Noether *with the Mumford defect* δ^Mum_w, a concrete number computed from the
-     Mumford section and the fold metric. The statement contains no free δ.
-   - **M9 (identification):** δ^Mum_w = δ(X_w), where δ(X_w) is Faltings' theta-defined δ (M8). This is the analytic
-     identity AN.
-   - Only M7 + M9 together are called "Noether's formula". δ := Mumford defect is never used as the definition of
-     Faltings' δ.
-4. **Mumford for genus ≥ 2 is a permanent named hypothesis of M7 (user decision 2026-10-30).** It is owned by the
-   Deligne session, is assumed rather than proved, and has no proof milestone.
-5. **Use the Faltings form of Mumford, with λ = det RΓ:** λ(ω)^{⊗13} ⊗ λ(ω^{⊗2})^{−1} ≅ O(Δ).
-   - This is Mumford's λ₂ = 13λ₁ − δ, i.e. λ_n = λ₁ + C(n,2)κ₁ with κ₁ = 12λ₁ − δ.
-   - Our RR then turns λ(ω²) into λ(ω) plus ω̂², so no Deligne-pairing metric is needed.
-6. **omega_rel: instantiate it, don't rewrite.** The endpoint is ∀ (omega_rel, eOmega).
-   - M2 constructs K with O(K) ≅ ω.
-   - After admissibility (M4), K̂ := K + Σ_w c_w F_w makes the residue metric equal to the Green metric of Ô(K̂).
-     Then δ(E) ≡ 0 and κ_ω(D) = (D, K̂).
+1. **The current RR must be described honestly (critic B1; unchanged).**
+   - `faltingsRiemannRoch`, `RR.riemannRoch` and `frrCanonical_riemannRoch` are divisor-level RR.
+   - Their λ-norm is *defined by insertion* along `d.support.toList`, starting from a free ν0.
+   - They hold for every smooth area density A, and they use κ_ω in place of (L, ω̂).
+   - Theorem 1, a well-defined metric on λ(L), is NOT formalized (FRR_CRITIC_REVIEW.md B1).
+   - For A ≠ μ_Ar this χ is not invariant under D ↦ D + div̂f.
+   - R00 therefore stays **partial** until M5ce.
+2. **§5 is in scope.** Rev 2 decision 0.2 ("Noether does not need §5; optional lane") is withdrawn. All of H01–H12
+   and C01–C07 have milestones.
+3. **Theorem 6 is stated as printed [p✓ 412].** It is N03:
+   - χ(ω_X) = (1/12)((ω,ω) + δ), with δ = Σ_v δ_v;
+   - for finite v, δ_v = log q_v · #(singular points of F_v);
+   - for infinite v, δ_v = ε_v · (an invariant of X_v).
 
-## (a) Dependency chain (X → B = Spec O_K regular, X_K smooth and geometrically irreducible, of genus g)
+   N14 identifies that invariant with §3's δ(X), up to a universal constant (p.416). This is the paper's own split,
+   and it matches rev 2's M7/M9 split. Rev 2's form with h(X) and −4g[K:ℚ] log 2π is Moret-Bailly's later
+   normalization. It is not a register row.
+4. **Theorem 1 has three properties plus uniqueness [p✓ 395].** The normalization by the L² product on Γ(X,Ω¹) is
+   a separate statement on p.401 (row T1-N). Rev 2 wrongly called it property (iv) of Theorem 1.
+5. **Ownership (user decisions, kept).**
+   - Mumford's isomorphism for g ≥ 2 (the isomorphism inside N02 and N11) is a **permanent named hypothesis**,
+     `FaltingsMumfordInput` (d4). It is owned by the Deligne session and has no proof milestone.
+   - The Deligne session also owns semistability (node charts, δ_p, connected reduced fibres: N04, C01) and LCI
+     relative duality for `omegaAdj` (A06, H¹(X,ω) ≅ O_K). We import these. Until then they are typed hypotheses
+     with *their* field names.
+   - The theta package (period matrix, Riemann vanishing, δ via θ) is **ours** (Θ lane). It is built on Jorgenson's
+     `FiniteHolAtlas` (RP/Jorgenson/Surface/HolAtlasCore.lean), following THETA_PACKAGE_PLAN.md.
+   - One owner per concept. Interfaces first. Import, don't copy.
+6. **The moduli rows N05–N07 and N12 are ours (N lane, prefix `faltingsModuli…`).** No session owns A_g, its
+   compactification or the theta-characteristic covers. The node geometry for N12 and N13 is imported from the
+   Deligne session.
+7. **Only the user can turn a row into a hypothesis.** If a budget is exceeded (§5, rule (f)5), we write an obstacle
+   note and escalate to the user. We do not drop the row.
 
-**Conventions, fixed here once:**
-- Places w ∈ InfinitePlace K, with ε_w = `w.mult` (1 if real, 2 if complex). A sum Σ_σ over embeddings equals
-  Σ_w ε_w, because all metrics are conjugation-invariant.
-- deg L̂ = Σ_p ord_p(s) log Np − Σ_w ε_w log‖s‖_w, for any rational section s ≠ 0.
-- O(Δ) := O(Σ_p δ_p·[p]). Its canonical section 1_Δ has ord_p = δ_p ≥ 0 and norm 1 at every w.
-- δ_p is the number of singular points of the geometric fibre X_{p̄}. On a regular semistable X every node has
-  thickness 1.
-- h(X) := deg(det π_*ω, L²) is *unnormalized*: no 1/[K:ℚ].
+**Conventions (from rev 2, kept).**
+- Infinite places w have ε_w = `w.mult`. A sum over embeddings Σ_σ equals Σ_w ε_w.
+- deg L̂ = Σ_p ord_p(s) log Np − Σ_w ε_w log‖s‖_w.
+- δ_p is the number of singular points of the geometric fibre. O(Δ) = O(Σ_p δ_p·[p]). Its canonical section has
+  ord_p = δ_p and norm 1 at every w.
 
-| node | § / pp. | statement |
+## 1. What is on the branch now (newer than the registers)
+
+| item | declarations (file) | status |
 |---|---|---|
-| N1 | §1 | **Green function** g_μ on X_w: ∂∂̄/πi log g(·,Q) = μ − δ_Q, ∫ log g μ = 0, g(P,Q) = g(Q,P). ‖1‖_{O(P)}(Q) = g(P,Q). A metric is admissible iff c₁ = deg·μ. |
-| N2 | §1 | μ_Ar = (i/2g) Σ_j ω_j∧ω̄_j (L²-orthonormal ω_j). It is positive for g ≥ 1. |
-| N3 | §1 | **Residue metric** ‖dz‖(P) = lim_{Q→P} \|z(Q)−z(P)\|/g(P,Q). It is admissible for μ = μ_Ar (Arakelov). For general μ: c₁(ω̂_res) − (2g−2)μ = 2g(μ_Ar − μ) [conj; sign to check]. |
-| N4 | §2, 389–392 | D = D_fin + Σ_w r_w F_w. (D,E) = Σ_p (D,E)_p log Np + Σ_w ε_w(−log g_w(D_w,E_w)). (D,F_w) = ε_w·deg D_K, (F_w,F_v) = 0, (div̂f, D) = 0, where div̂f includes its F_w parts. |
-| N5 | §2/§4 | Adjunction: (E, E+ω̂) = log N(𝔇_{O_E/O_K}) (the different of the *order* O_E). For a section: (P,P) = −(P,ω̂). |
-| N6 | §3, 392–400 | **Thm 1.** For admissible L on X_w there is a metric on λ(L) = det RΓ(X_w,L) satisfying (i) isometry invariance, (ii) scaling a ↦ a^{χ(L)}, (iii) the point-insertion isometry, and (iv) L² on λ(Ω) with H¹(Ω) ≅ ℂ by trace. It is unique. |
-| N7 | §3, ~p.402 | δ(X_w): the Thm 1 metric on λ(L)^{−1} ≅ O(Θ)\|_{[L]} (deg L = g−1) equals exp(−δ/8)·‖θ‖ [paper?: sign and normalization]. |
-| N8 | §4, 404–406 | **Thm 3.** χ(L̂) = ½(L̂, L̂ − ω̂) + χ(Ô), for admissible L̂ and A = μ_Ar. Hence χ(ω̂) = χ(Ô). |
-| N9–N10 | §5 | Thm 4 (Hodge index), Thm 5 (ω̂ nef, ω̂² ≥ 0). Off path. |
-| N11 | §6 | Faltings height h(X) as above [paper?: placement]. |
-| N12 | §6, 411–416 | **Thm 6**, X semistable: 12 h(X) = (ω̂,ω̂) + Σ_p δ_p log Np + Σ_w ε_w δ(X_w) − 4g[K:ℚ] log 2π. [paper?: Faltings has an unspecified a(g); −4g log 2π is Moret-Bailly 1989.] |
-| N13 | §7 | Elliptic curves. Used as the g = 1 regression in M10. |
+| RR, divisor level | `faltingsRiemannRoch` (rr/FaltingsRRFinalTheorem.lean); public `RR.riemannRoch`, `RR.Prime`, `RR.Divisor`, `RR.divisorSheaf` (rr/FaltingsRRPublicNames.lean) | built |
+| every line bundle is O(D); a divisor K with O(K) ≅ ω | `frrCanonical_everyLineIsDivisorial` (rr/FaltingsCanonicalCartierProof.lean); `frrCanonical_omegaCartier`, `frrCanonicalOmegaRel`, `frrCanonicalEOmega`, `frrCanonical_riemannRoch` (rr/FaltingsCanonicalCartierRiemannRoch.lean) | built |
+| ℙ¹ instance, with no hypotheses | `faltingsRiemannRoch_P1` (rr/FaltingsRRSmokeP1.lean) | built |
+| corollaries | κ_ω is forced by RR and independent of (omega_rel, eOmega); `actualRRFixedWordChi_perm`; `RR.riemannRoch_forall_areaDensity` (rr/FaltingsRRCorollaries.lean) | built |
+| interfaces d1–d3, with instances | `ArakelovPairingSpec.actual`, `pair_unique` (rr/FaltingsIfacePairing.lean); `ArakelovOmegaMetric.residueMetric`, `arakelovOmegaResidue_tendsto`, Prop `OmegaAdmissible` (rr/FaltingsIfaceOmegaMetric.lean); `FaltingsLambdaMetric`, `faltingsLambdaFoldMetric`, `unique`, `scale_fibre` (rr/FaltingsIfaceLambdaMetric.lean) | built |
+| G_A does not depend on the partition P | `arakelovMultiplicativeGreen_partition_independent` (Arch/ComplexFibreGreenPartitionIndependence.lean); consumers in rr/FaltingsRRPartitionIndependence.lean | built. For the pairing, κ_ω and χ(D), P-independence is conditional on `hcore` and `hlog` (M5g, in progress) |
+| X_w is connected | `complexRationalPoint_preconnected` (rr/FaltingsRRComplexFibreConnectedPole.lean) | built |
+| theta T0 and T1 | RP/Theta/Core/{Sections,Marking,Theta,Statements}.lean; RP/Theta/Analytic/{Summable,Holomorphic,QuasiPeriodic,Characteristic,Nonvanishing,GenusOne}.lean | built |
+| reverse and conditional files cited by the registers | FC/NoetherReverse, RP/Faltings/RRToHodgeReverse, FC/WeightedFibreHodge, RP/Faltings/IntersectionMatrixRadical, FC/CanonicalSquareNonnegativeReverse, RP/Faltings/NoetherToRRReverse, FC/P1NaiveVolumeRemark, FC/DeterminantFrame{,Uniqueness}Reverse, FC/Section3VolumeReverse, FC/Theorem1ThetaCurvatureAlgebra | `[src]`: no `.olean`, no `sorry` |
+| in progress | M3 (μ_Ar area density); M5b (principal divisors pair to zero); M5g (discharge `hcore` and `hlog`) | in progress |
 
-**Chain to N12, with consistent signs (corrects critic S3; re-derived independently):**
-1. **Mumford.** s ∈ λ(ω)^{13} ⊗ λ(ω²)^{−1} is the Mumford section, with div s = Δ (ord_p s = δ_p). Using fold or
-   Faltings metrics on both λ's: 13χ(ω̂) − χ(ω̂²) = Σ_p δ_p log Np − Σ_w ε_w log‖s‖_w.
-   - Rev 1 used μ = s⁻¹ with ord_p μ = +δ_p. Under λ(ω²) ≅ λ(ω)^{13}⊗O(−Δ) this is wrong: ord_p μ = −δ_p.
-2. **RR at K̂ and 2K̂.** These need M4, so that δ(E) ≡ 0. χ(K̂) = χ(Ô) and χ(2K̂) = (4ω̂² − 2ω̂²)/2 + χ(Ô). Hence
-   χ(ω̂²) − χ(ω̂) = (ω̂,ω̂).
-3. **Normalization.** (iv) + H¹(X,ω) ≅ O_K (trace) + H¹(X,O_X) torsion-free together give χ(ω̂) = h(X).
-   - Without torsion-freeness, duality gives H¹(ω) ≅ O_K ⊕ Ext¹(H¹(O)_tors, O_K) and step 3 fails.
-   - Torsion-freeness holds when the fibres are reduced and connected, in particular when they are semistable.
-4. **Combine.** From 1–3: 12 h(X) = (ω̂,ω̂) + Σ_p δ_p log Np − Σ_w ε_w log‖s‖_w.
-   - Define **δ^Mum_w := −log‖s‖_w + 4g log 2π**. Then
-     12 h(X) = ω̂² + Σ δ_p log Np + Σ_w ε_w δ^Mum_w − 4g[K:ℚ] log 2π. **This is M7.**
-   - Changing s by a unit u ∈ O_K^× changes Σ_w ε_w log‖s‖_w by Σ_w ε_w log|u|_w = 0, so M7 is independent of the
-     choice of s. The individual δ^Mum_w need the canonical s, which M9 requires.
-5. **AN.** δ^Mum_w = δ(X_w), i.e. log‖s⁻¹‖_w = δ(X_w) − 4g log 2π. **This is M9**, and M7 + M9 give N12.
+## 2. Register (paper order)
 
-**g = 1 paper check of the signs** [paper?, from memory of Faltings §7 and Silverman]:
-- δ(E) = −log(|Δ(τ)|·(Im τ)^6) − 8 log 2π, δ_p = v_p(Δ_min), ω̂² = 0.
-- Then 12 h = log|NΔ| − Σ_w ε_w log(|Δ(τ_w)|(Im τ_w)^6) − 12[K:ℚ] log 2π. This is the classical formula, so the
-  "+Σδ" sign is consistent.
+Columns: ID · printed page · statement · status · the Lean that carries it now · remaining work · deps · size · lane.
 
-## (b) What exists (updated)
+### §2 Review of Arakelov's work (pp. 389–392), from S2.1–S2.5
 
-| node | existing objects | status |
-|---|---|---|
-| N8 now | `rr/FaltingsRRFinalTheorem.lean` `faltingsRiemannRoch` (D : private `actualRRDivisor`). Hypotheses: hregular, hdim, hSmooth, P, A, ν0, omega_rel, eOmega, σ (unused), hGI. R3 is discharged by `actualRRTraceFrameCartierFactor_holds` (…CartierFactorInstance.lean:225) | [built][V] |
-| N8 now | κ_ω = `actualRRLineBundleCanonicalPairing` (LineBundleFinalAssembly.lean:80) = (D, omega_rel) + Σ d_p δ(E_p), with δ = log(Green/residue) | [built] |
-| N8 now | no Lean inhabitant of the hypothesis bundle: omega_rel/eOmega are never constructed (S1) | [V] |
-| N8 word | `lbRRFixedWord_riemannRoch` (LineBundleFinalAssembly.lean:94) holds for *every* list `ps`. Its RHS (`actualRRFixedWordDivisor`, TerminalFold.lean:71, plus the δ-sum) is permutation-invariant, so numeric word independence is about 20 lines. Per-place norm equality is open | [V] |
-| names | `actualRRPrime` is declared `private` in 4 files (SignedDivisorLines:28, DistinctPrimeMeeting:25, NativeCycleAffine:25, VerticalGeometricDegree:24); `actualRRDivisor` (:542). Reached through `mkPrivateNameCore` (S7) | [V] |
-| ω | `omegaAdj` (RelativeCanonical/OriginalRelativeAdjunctionLineCore.lean:64) = det N ⊗ i*omegaPN, with omegaPN := O(−N−1). Docstring: "adjunction candidate … intrinsic comparison still required". It is not proved to be dualizing (S2) | [V] |
-| ℙ¹ | `p1SerreLCICurve` (SerreLambda/P1SerreGeometricSetup.lean:60); `p1SerreOmegaAdjIso : omegaAdj ≅ P1Twist (−2)` (:102) | [src] |
-| N1 | `complexFibreMultiplicativeGreen` (Archimedean/ComplexFibreMultiplicativeGreen.lean:46), `_reciprocity` | [built] |
-| N1 | depends on the partition P (area measure is a sum over P; correction chosen by `Classical.choose`). P-independence is *unproven* | |
-| N2 | `complexFibreCanonicalBergmanDensity` (…CanonicalBergmanDensity.lean:39): `_integral_one`, `_pos_iff`. Built from *analytic* forms; no base-point-freeness | [src] |
-| N3 | `actualOriginalOmegaPointCore` (rr/FaltingsRRActualOriginalOmegaPointMetric.lean:71) = ‖coord‖·e^{Re R} = lim \|z\|/G_A, via `complexFibreMultiplicativeGreen_chart_eventuallyEq` (critic M2). The limit is not stated as a lemma. Admissibility absent | [built]/[src] |
-| N4 | `actualRRIntersection` (rr/FaltingsRRActualIntersection.lean:188) : `AdditiveIntersection`; (D,rF) = deg·Σ ε_w r_w via `archFibreMass`. (div̂f,·) = 0 absent (only the number-field product formula, `Calculus/ArakelovPrincipalProductFormula.lean`) | [built] |
-| N5 | `actualRRHorizontalConstant_trace_intersection` (TraceRestrictionIntersection.lean:243): 2b_E + (E,E) + κ_ω(E) = 0. b_E = −½ log N(𝔇_{O_E}) unproven | [built]/[conj] |
-| N6 | the fold: `actualRRGreenLambdaNorm` (NumericalInfinity.lean:63), `actualRRFiniteSignedNorm` (FiniteSignedNorm.lean:257); (ii) = `_infinite_action`. Legacy abstract `Calculus/DetCohomologyDefs.DetSystem` | [built]/[hyp] |
-| N7 | none on Faltings' definition. `m5DeltaF` (Archimedean/M5DeltaDefect.lean:66, Deligne form, shared; name must stay stable); Wentworth field `faltingsDelta` | [src]/[hyp] |
-| N7 | `Archimedean/ThetaFamily/` (310 files, 28.7k lines): Abel periods and characters; no Riemann theta function, no Θ = W_{g−1} | [V] |
-| N11 | `ComplexFibreIntrinsicHolomorphicFormPairing.lean:107` (+ `_partition_independent`); (i/2) normalization [conj] | [src] |
-| N12 | numeric ledgers only (`MumfordNoetherLedger`, `DRR/Noether/{Boundary,Comparison}`, `Calculus/NoetherReverse`). Deligne session: genus 0 and 1 Mumford proved (up to sign), hyperelliptic conditional, g ≥ 2 none (their reply, entry point `ArithCoh.Deligne.drr_curve`, RequestProject/Deligne/DRRCurve.lean on codex/mumford-branch) | [src] |
-| semistable | no `Semistable…` structure anywhere | [V] |
+| ID | p. | statement | status | Lean now | remaining | deps · size · lane |
+|---|---|---|---|---|---|---|
+| A01 | 389–392 | Arakelov divisors D = Σ n_C·C + Σ_w r_w·F_w on the regular X: C runs over codim-1 primes (horizontal or vertical), n_C ∈ ℤ, r_w ∈ ℝ; full fibres F_p with multiplicities; generic degree | partial | rr/FaltingsRRPublicNames.lean:`RR.Prime`, `RR.Divisor`, `RR.divisorSheaf`; rr/FaltingsActualNativeSignedEuler.lean:`actualRRPrimeGenericDegree` | define the full fibre divisor F_p = div(ϖ_p), using `frrCanonicalOrdAt`, with its components C_i and multiplicities a_i | — · 1–2k · F |
+| A02 | 389–392 | principal Arakelov divisor div̂(f) for f ∈ K(X)^×: finite part from valuations, F_w parts from the Green norm; (div̂f, D) = 0 | partial, *in progress (M5b)* | rr/FaltingsCanonicalCartierOrder.lean:`frrCanonicalOrdAt` (ord_p on K(X)^×); FC/ArakelovPrincipalProductFormula.lean:`principalLogDegree_eq_zero`; FC/ArakelovPairingReverse.lean:`arakelovPairingReverse_base_principal_zero` (constants only) | M5b: define `arakelovPrincipal f` with its F_w parts; prove pair = 0 from the Green equation and the product formula on K(E) | A01, A04, G03 · 3–10k · Λ |
+| A03 | 389–392 | admissible hermitian metrics on line bundles over X_w (curvature = deg·μ); closed under tensor, inverse and pullback; metrized O(D) | missing | — (only the ω case exists, as Prop `ArakelovOmegaMetric.OmegaAdmissible`) | interface d6 `ArakelovAdmissible`: weak c₁ = deg·μ_A as in d2, closed under ⊗, ⁻¹ and pullback | G03 · 1–2k · arch |
+| A04 | 389–392 | (D,E) = Σ_p (D,E)_p log Np + Σ_w ε_w(−log G_w(D_w,E_w)); bilinear and symmetric; (D,F_w) = ε_w deg D_K; (F_v,F_w) = 0; self-pairing by pullback to the prime | built (any A) | rr/FaltingsRRActualIntersection.lean:`actualRRIntersection`; rr/FaltingsIfacePairing.lean:`ArakelovPairingSpec.actual` (`fibre_right`, `fibre_fibre`, `horiz_kernel`, `self_kernel`), `pair_unique`; RP/Faltings/RRVariation.lean:`AdditiveIntersection` | — (P-independence waits for `hcore`, M5g) | — · — · F (d1 file: N) |
+| A05 | 389–392 | pullback to a prime: (D,E) = deg Ô(D) restricted to E; projection formula; base change O_K → O_K′ multiplies (·,·) by [K′:K] | partial | rr/FaltingsRRHorizontalFixedWordRestrictionDegree.lean:`actualRRFiniteWordRestrictionDegree_eq_intersection` | base change of X, of the divisors and of `actualRRIntersection` to K′; regular model after extension (Del) | A04, X03 · 3–8k · F |
+| A06 | 389–392 | relative dualizing sheaf ω_X (LCI); restricted to X_w it is Ω¹ | partial | RP/RelativeCanonical/OriginalRelativeAdjunctionLineCore.lean:`omegaAdj` (an adjunction candidate, not proved dualizing); rr/FaltingsRRActualGlobalIso.lean:`omegaAdjKaehlerIso` | relative duality for `omegaAdj`; trace isomorphism H¹(X,ω) ≅ O_K | — · Del · Del |
+| A07 | 389–392 | adjunction: the residue isomorphism ω(E) restricted to E ≅ ω_{E/B} (isometric at ∞); (E, E+ω̂) = log N(𝔇_{O_E/O_K}) for horizontal E | partial | rr/FaltingsRRHorizontalTraceRestrictionIntersection.lean:`actualRRHorizontalConstant_trace_intersection` (2b_E + (E,E) + κ_ω(E) = 0); rr/FaltingsRRHorizontalAdjunctionProductFormulaTrace.lean:`actualRRHorizontalConstant_trace_restriction`; rr/FaltingsRRResidueDualityTate.lean:`traceDual_eq_jacobian_inv` (conditional on `hF`) | b_E = −½ log N(𝔇_{O_E}): discharge `hF` via (B⊗B)/ϖ ≅ B̄[X]/(f̄), then identify DW·DB⁻¹ with 𝔇⁻¹. Rev 2 marked this optional | A06, G05 · 2–5k · K |
 
-**Size calibration** [V, my own import-closure count from the import lines]:
+### §3 Analytical part (pp. 392–403), from S3-A–S3-F
 
-| scope | files | lines |
-|---|---|---|
-| `faltingsRiemannRoch` closure | 2072 | 280k (rr 90k, Archimedean 72k, SerreLambda 37k) |
-| Green function + reciprocity closure | 333 | 46.7k (39.7k Archimedean) |
-| Bergman density closure | 302 | 43.3k (mostly shared) |
+| ID | p. | statement | status | Lean now | remaining | deps · size · lane |
+|---|---|---|---|---|---|---|
+| G01 | 392–393 | μ_Ar = (i/2g) Σ_j ω_j∧ω̄_j, with ω_j L²-orthonormal in Γ(X,Ω¹): a smooth positive probability measure for g ≥ 1 | partial, *in progress (M3)* | Arch/ComplexFibreNonnegativeBergmanDensity.lean (normalized and nonnegative; finite-dimensionality is an explicit input); Arch/ComplexFibreBergmanPartitionIndependence.lean; `[src]` Arch/ComplexFibreCanonicalBergmanDensity.lean:`complexFibreCanonicalBergmanDensity` | M3: the forms have no common zero, dim = g, and the density is smooth; together these give a `ComplexFibreSmoothAreaDensity` | — · 5–20k · arch |
+| G02 | 393–394, 399 | the Laplacian of μ: kernel = constants, discrete spectrum λ_m, and the expansion g(P,Q) = −Σ_m λ_m⁻¹ φ_m(P) φ̄_m(Q) (sign as on p.399) | partial | Arch/ComplexFibreSmoothScalarLaplacian.lean:`complexFibreSmoothScalarFaltingsLaplacian`; Arch/ComplexFibreGreenPartitionIndependence.lean:`arakelovSmoothScalar_eq_zero_of_faltingsLaplacian` | compact resolvent, an orthonormal eigenbasis, and the L² expansion of G_A | G03 · 5–15k · arch |
+| G03 | 393–394 | Green function: the Green equation with source μ − δ_Q; ∫ log G·μ = 0; G(P,Q) = G(Q,P); log G = log abs(z) + smooth near the diagonal | built (any smooth A; the μ_Ar instance comes with G01) | Arch/ComplexFibreMultiplicativeGreen.lean:`complexFibreMultiplicativeGreen` (`_pole`, `_chart_eventuallyEq`); Arch/ComplexFibreNormalizedLogPotential.lean:`complexFibreChosenLogSmoothCorrection_laplacian`, `complexFibreNormalizedLogPotential_integral`; Arch/ComplexFibreGreenReciprocity.lean:`complexFibreMultiplicativeGreen_reciprocity`; `arakelovMultiplicativeGreen_partition_independent`; `complexRationalPoint_preconnected` | — | — · — · arch |
+| G04 | 393–394 | admissible metrics from G: ‖1‖ on O(P) at Q is G(P,Q); tensor law for O(D₁+D₂); O(P)[P] via the regular part; chart independence; curvature = deg·μ | partial | Arch/ComplexFibreCartierGreenWeight.lean (Cartier Green weights); `complexFibreLogRegularPart_continuous`; the point metric inside the fold (rr/FaltingsRRActualFiniteSignedNorm.lean) | curvature and admissibility of these metrics, stated through d6 | A03, G03 · 1–3k · arch |
+| G05 | 393–394 | residue metric on Ω¹: ‖dz‖(P) = lim_{Q→P} abs(z(Q)−z(P))/G(P,Q); it is admissible for μ_Ar, i.e. c₁ = (2g−2)μ_Ar (Arakelov) | partial | rr/FaltingsIfaceOmegaMetric.lean:`ArakelovOmegaMetric.residueMetric`, `arakelovOmegaResidue_tendsto`, Prop `OmegaAdmissible` (not proved); rr/FaltingsRRActualOriginalOmegaPointMetric.lean:`actualOriginalOmegaPointCore` | M4: prove `OmegaAdmissible` at A = μ_Ar, via the Bergman-kernel identity for ∂_z∂̄_w log G and diagonal regularization | G01, G02, G03 · 30–80k · arch |
+| T1-i | 395 [p✓] (proof 396–397) | an isometric isomorphism of admissible bundles induces an isometry of the λ(RΓ)'s | missing | — | descent: on X^r, log(insertion metric / φ*θ-metric) is pluriharmonic, hence constant | T1-Θ, T1-W · 3–10k · Λ |
+| T1-ii | 395 [p✓] | scaling the metric on L by α > 0 scales the metric on λ(RΓ) by α^{χ(L)}, where χ(L) = deg L + 1 − g | partial | rr/FaltingsIfaceLambdaMetric.lean:`FaltingsLambdaMetric.scale_fibre`; rr/FaltingsRRActualNumericalInfinity.lean:`actualRRGreenLambdaNorm_infinite_action` (only for D + t·F_w) | general admissible L, once T1-i identifies L with Ô(D) up to a constant | T1-i, A02 · <1k · Λ |
+| T1-iii | 395 [p✓] | for a divisor D and a point P, λ(RΓ(O(D))) ≅ λ(RΓ(O(D−P))) ⊗ O(D)[P] is an isometry | partial | rr/FaltingsIfaceLambdaMetric.lean:`faltingsLambdaFold_insertH`, `faltingsLambdaFold_insertV`, `faltingsLambdaFoldMetric` (along `d.support.toList` only); RP/DRR/Divisor/CurveInsertionMaps.lean:`arithmeticInsertion` | for all D and P, at each place: this follows from T1-W | T1-W · (in T1-W) · Λ |
+| T1-U | 395 [p✓] | the metrics are unique up to one common scalar | partial | rr/FaltingsIfaceLambdaMetric.lean:`FaltingsLambdaMetric.unique` (fixed word, given ν0); `[src]` FC/DeterminantFrameUniquenessReverse.lean | extend to every admissible L, via T1-i | T1-i · <1k · Λ |
+| T1-W | 396 | the insertion-defined metric does not depend on the order of the points (this uses G(P,Q) = G(Q,P)); repeated points use the regular part | partial | rr/FaltingsRRCorollaries.lean:`actualRRFixedWordChi_perm` (numeric χ only); `[src]` FC/DeterminantFrameReverse.lean | M5f: equality of the per-place norms for two words, from two-step determinant coherence plus `complexFibreMultiplicativeGreen_reciprocity` | G03, G04 · 5–20k · Λ |
+| T1-Θ | 396–397 [p✓] | on X^r, λ(RΓ(O(E − ΣP_k))) ≅ φ*O(−Θ), isometric up to Π_{k<l} G(P_k,P_l); the curvature is Σ_j (Σ_k p_k*ω_j)∧conj(Σ_k p_k*ω_j) | missing | `[src]` FC/Theorem1ThetaCurvatureAlgebra.lean (finite algebra only) | the two-point Green ∂∂̄ identity [A2] on X×X, the θ-metric curvature (D02), and the cancellation | G01, G03, D01, D02 · 10–30k · Θ |
+| T2 | 398 [p✓] | for every ε > 0 there is d(ε) such that deg L ≥ d(ε) implies Vol{f ∈ Γ(X,L) : ∫‖f‖²dμ ≤ 1} ≥ exp(−εd²) | missing | `[src]` FC/Section3VolumeReverse.lean:`sectionUnitBallVolume_lower_of_smoothing` (reduction to a two-scale estimate) | build the reduction; feed it T2-a and T2-b | T2-a, T2-b · 1–2k · arch |
+| T2-a | 398–399 [p✓] | 1/V(L) = π^{−r}∫_{X^r} v(P)⁻¹ Π_{j≠k} G(P_j,P_k) dμ^r. This follows from Γ(L) ≅ ⊕_j L[P_j], from ∫‖det f_j(P_k)‖² = r!, and from v being bounded below via O(−Θ) | missing | — | the evaluation-determinant volume, with the Theorem-1 metric | T1-iii, T1-U, T1-Θ, D02 · 5–15k · arch |
+| T2-b | 399–400 [p✓] | smoothing kernels K_n with properties (a)–(d); the Claim g ≤ (1−ε)g̃_n + ε + ε·sup g; Σ_{k≠l} g̃_n(P_k,P_l) = O(r) | missing | — | the spectral bound from G02, and the local log-convolution inequality | G02 · 3–10k · arch |
+| D01 | 400–401 [p✓] | Jac(X) = ℂ^g/(ℤ^g + Zℤ^g) ≅ Pic_{g−1}(X) via a Θ-characteristic. θ(Z,z) = Σ_n e^{πi ᵗnZn + 2πi ᵗnz}, with θ(z+m) = θ(z), θ(z+Zm) = e^{−πi ᵗmZm − 2πi ᵗmz}θ(z), and θ(−Z⁻¹,−Z⁻¹z) = √det(−iZ)·e^{πi ᵗzZ⁻¹z}θ(Z,z) | partial | RP/Theta/Analytic/*:`riemannTheta`, `riemannTheta_add_int`, `riemannTheta_add_period`, `thetaChar`, `HalfChar.theta_neg`, `riemannTheta_ne_zero_somewhere`; RP/Theta/Core/*:`genus`, `SymplecticMarking`, `periodMatrix`, Props `RiemannBilinear`, `GenusEqMarkingCard` | the inversion formula; theta T2–T11: Jac Ω, forms and periods, bilinear relations, markings (T6), Abel–Jacobi, Abel and Jacobi inversion, RR on X_w, Θ = W_{g−1} + κ | Jorgenson `FiniteHolAtlas` · 50–130k · Θ |
+| D02 | 401 [p✓] | metric on O(Θ): ‖1‖(x+iy) = det(Y)^{1/4}·exp(−π ᵗyY⁻¹y)·abs(θ(Z,x+iy)); its curvature is translation-invariant; ∫_{Jac}‖1‖² = 2^{−g/2} | missing | — | define it on `Jac Ω` (theta T2); compute the integral following the `integral_riemannTheta_cube` pattern | D01 · 3–8k · Θ |
+| T1-N | 401 [p✓], 411 | normalization: the metric on λ(RΓ(X,Ω¹)) ≅ Λ^g Γ(X,Ω¹) is the one given by the scalar product on Γ(X,Ω¹) | missing (ν0 is free) | inputs built: Arch/ComplexFibreIntrinsicHolomorphicFormPairing.lean; Arch/ComplexFibreUnitCorrectedHolomorphicForms.lean; `frrCanonicalOmegaRel` | M5d: fix ν0 so that λ(O(K̂)) carries the L² volume. This needs H⁰ GAGA for ω and the trace H¹(X_w,Ω) ≅ ℂ | A06, G05, T1-W · 1–3k · Λ |
+| D03 | 401–402 [p✓] | for deg L = g−1 with no sections, the norm on λ(RΓ(L)) = ℂ does not depend on the admissible metric, and it is an X-invariant multiple of ‖1‖_{O(Θ)}⁻¹ | missing | — | follows from T1-Θ, T1-ii and the normalization | T1-Θ, T1-ii, T1-N · 1–3k · Θ |
+| D04 | 402 [p✓] | δ(X): ‖θ‖(P₁+…+P_g−Q) = exp(−δ(X)/8) · ‖det ω_j(P_k)‖ · Π_{j<k}G(P_j,P_k)⁻¹ · Π_j G(Q,P_j) | missing | `[src]` Arch/M5DeltaDefect.lean:`m5DeltaF` (Deligne form); field `faltingsDelta` in `[src]` Arch/WentworthConstants_Bosonization.lean (a hypothesis field, not this definition) | write d5 `faltingsDelta` (name reserved) and `FaltingsDeltaSpec.unique`; prove independence of Q and of the P_j | D03, G05, T1-N · 3–8k · Θ |
+| D05 | 402–403 | behaviour of δ(X) under a separating-node degeneration (the paper only sketches it) | missing | — | first pin the exact claim from p.403 (not re-checked in this revision); then use the local smoothing xy = t with the normalized Green correction | D04, N13 · 10–30k · Θ |
 
-## (c) Owners (user decision 2026-10-30 applied; the Deligne addendum is merged here)
+### §4 Riemann–Roch (pp. 403–407), from S4-A–S4-C
 
-| concept | competing objects | owner | others become |
+| ID | p. | statement | status | Lean now | remaining | deps · size · lane |
+|---|---|---|---|---|---|---|
+| X01 | 403–405 | χ(M) = −log(covol(M_free)/#M_tors) + rank(M)·log covol(O_K), for finitely generated O_K-modules with volumes at ∞; additive on volume-exact sequences; in rank one, χ = degree | partial | RP/Faltings/OriginalPointNormHaarDensityContinuation.lean:`originalPointNormHaarChi` (private); additivity and the rank-one case are used inside `actualRRHorizontalHeadHaar_full_insertion` | a public name; additivity and rank-one lemmas stated on their own | — · 1–2k · F |
+| X02 | 404–405 | χ(L) = χ(H⁰(X,L)) − χ(H¹(X,L)), with the Theorem-1 volume on λ(RΓ(X_w,L)) | partial | rr/FaltingsRRActualNumericalInfinity.lean:`actualRRGreenHaarChi` (fold norm on O(D)) | switch to the Theorem-1 metric | T1-i, T1-N · <1k · Λ |
+| X03 | 404–405 | base change: χ over O_K′ equals [K′:K]·χ over O_K | missing | — | flat base change of H⁰, of H¹ and of the Haar volumes | X01, A05 · 2–5k · F |
+| R00 | 405–406 | Theorem 3: χ(L) = ½(L, L−ω) + χ(O) for admissible L | partial | rr/FaltingsRRFinalTheorem.lean:`faltingsRiemannRoch`; rr/FaltingsRRPublicNames.lean:`RR.riemannRoch`; rr/FaltingsCanonicalCartierRiemannRoch.lean:`frrCanonical_riemannRoch`; rr/FaltingsRRSmokeP1.lean:`faltingsRiemannRoch_P1`; rr/FaltingsRRCorollaries.lean:`RR.riemannRoch_forall_areaDensity` | M5ce: at A = μ_Ar, prove κ_ω(D) = (D, ω̂) with ω̂ = Ô(K̂), and χ(D + div̂f) = χ(D); then restate for admissible L̂ ≅ Ô(D). M5g (in progress) discharges `hcore` and `hlog` | G01, G05, A02, T1-N, T1-i · 0.5–2k · Λ |
+| T3-D | 405–406 | reduction: every L is O(D) for some Arakelov divisor D. The paper also extends the base so that horizontal components become sections | built | rr/FaltingsCanonicalCartierProof.lean:`frrCanonical_everyLineIsDivisorial` | — (our horizontal step works with the residue field K(E), so no base extension is needed) | — · — · K |
+| T3-∞ | 405 | D ↦ D + t·F_w changes both sides equally (scaling (ii) plus curve RR) | built | `actualRRGreenLambdaNorm_infinite_action`; `FaltingsLambdaMetric.scale_fibre` | — | — · — · F |
+| T3-V | 405–406 | vertical component C: χ(D+C) − χ(D) = ½(C, 2D+C−ω), from finite-field curve RR and adjunction | built (κ_ω form) | rr/FaltingsRRVerticalQuadraticHead.lean:`actualRRFixedVerticalWholeHead_quadratic_increment` | — | — · — · F |
+| T3-H | 406 | horizontal section: T1-iii makes the insertion sequence volume-exact, the quotient norm is the residue metric, and rank-one χ = deg; the increment is the same | built (fold metric, κ_ω form) | rr/FaltingsRRHorizontalHeadInsertionDirect.lean:`actualRRHorizontalHeadHaar_full_insertion` | — | — · — · F |
+| R01 | 406 | the naive Arakelov volume, defined by the log-norm unit convex body | missing | — | define it on H⁰(X,L) ⊗ ℝ | X01 · 1–2k · F |
+| R02 | 406 | on ℙ¹ with O(n∞), K totally complex: the naive covolume is ((n!)^n(n+1)/((2π)^{n+1} Π_{i<n}(i!)²))^{[K:ℚ]/2} | missing | — | compute it on `p1SerreLCICurve` with the monomial basis | R01 · 3–8k · F |
+| R03 | 406 | the logarithm of that expression is not quadratic in n (third multiplicative difference 80/81) | missing | `[src]` FC/P1NaiveVolumeRemark.lean:`p1_naive_four_sample_log_nonquadratic` | build and import | — · <0.3k · F |
+| R04 | 406 | hence the naive normalization gives no quadratic RR | missing | — | combine R02 and R03 | R02, R03 · <0.5k · F |
+| R05 | 406–407 | Corollary: if deg L_K > 0 and (L,L) > 0, then high powers of L have effective positive representatives | missing | — | assemble R06–R10 | R06–R10 · 1–2k · F |
+| R06 | 407 | Jensen reduces log-norm negativity to an L¹ bound | missing | — | Jensen's inequality on (X_w, μ_Ar) | G01 · 1–3k · arch |
+| R07 | 407 | Minkowski: the 2^rank convex-volume threshold gives a nonzero integral section | missing | Mathlib `MeasureTheory.exists_ne_zero_mem_lattice_of_measure_mul_two_pow_lt_measure` | apply it to H⁰(X,L^n), with the volumes of X01 | X01 · 1–3k · F |
+| R08 | 407 | eventually H¹(X_K, L^n) = 0, and the arithmetic H¹ becomes torsion | missing | `[src]` RP/DRR/Divisor/CurvePositiveInsertionAgreement.lean | Serre vanishing on X_K; torsion of H¹(X, L^n) | X01 · 3–8k · F |
+| R09 | 407 | RR gives the determinant-covolume bound exp(−n²(L,L)/2 + O(n)) | missing | — | from R00, R08 and X01 | R00, R08 · 2–4k · F |
+| R10 | 407 | Theorem 2 gives the exp(−εn²) lower bound for the L² unit ball | missing | — | apply T2 to L_w^n | T2 · 1–2k · arch |
+
+### §5 Hodge index and positivity (pp. 407–411)
+
+| ID | p. | statement | status | Lean now | remaining | deps · size · lane |
+|---|---|---|---|---|---|---|
+| H01 | 407–408 | a positive-square direction D + tF exists when the generic degree is positive | missing | — | (D + tF_w)² = D² + 2tε_w deg D_K, from `fibre_right` and `fibre_fibre` | A04 · <0.3k · H |
+| H02 | 408–409 | Thm 4(a): the pairing is negative semidefinite on the component space of F_v = Σ a_i C_i | missing | `[src]` FC/WeightedFibreHodge.lean:`fibreIntersection_nonpos` | build it; produce the fibre matrix from `actualRRIntersection`: a_i > 0, off-diagonal ≥ 0, (C_i,F_v) = 0, connected incidence | A01, A04, Del (connected fibres) · 2–5k · H |
+| H03 | 408–409 | Thm 4(a): the square-zero radical is exactly ℝ·F_v | missing | `[src]` RP/Faltings/IntersectionMatrixRadical.lean:`componentIntersection_zero_iff_fibre`; FC/WeightedFibreHodge.lean:`fibreIntersection_zero_iff_multiple_of_full_fibre` | build them; uses connected fibres (Del) | H02 · 1–2k · H |
+| H04 | 408–409 | Thm 4(b): fibre spaces at distinct places are orthogonal, and the vertical sum is ≤ 0 | missing | input: `ArakelovPairingSpec.fibre_fibre` | components over p ≠ q do not meet; sum H02 over the places | H02 · 1–3k · H |
+| H05 | 409 | the relative Pic^{g−1} has a finite-type open part that contains every E + nD | missing | — | the relative Picard functor of X/B and its finite-type part | A01, Del · 20–60k · H |
+| H06 | 409 | the metrized determinant/theta isometry λ(Rp_*ℒ) ≅ O(−Θ) | missing | — | the family version of T1-Θ and D03, over Pic^{g−1} | H05, T1-Θ, D03 · 5–15k · Θ |
+| H07 | 409 | theta height: h(E+nD) = n²·ĥ_NT(D) + O(n) | missing | — | the Néron–Tate height on Jac(X_K), normalized by θ; quadraticity | H06, D02 · 10–30k · H |
+| H08 | 408–409 | Thm 4(c): if D is orthogonal to every fibre component, then (D,D) = −2[K:ℚ]·ĥ(O(D)) | missing | `[src]` RP/Faltings/RRToHodgeReverse.lean:`hodge_height_identity_of_rr_theta` | build it; instantiate it with R00 and H07 | R00, H07 · 2–5k · H |
+| H09 | 408–410 | Thm 4(d): one positive sign and the stated negative index | missing | — | the signature, from H01, H04, H08 and the rank of Jac(K) | H08, H12 · 2–5k · H |
+| H10 | 408–410 | negative semidefinite on every fibre-perpendicular hyperplane | missing | `[src]` RRToHodgeReverse:`hodge_index_nonpos_of_vertical_orthogonal_decomposition` | build it; the orthogonal decomposition comes from H02–H04 | H04, H08 · 1–2k · H |
+| H11 | 407–410 | the numerical-triviality quotient is torsion in Jac(K) | missing | — | height zero ⇔ torsion | H08, H12 · 5–15k · H |
+| H12 | 408–410 | that quotient is finite, by finiteness of the Mordell–Weil torsion | missing | — | Jac(K)_tors is finite (reduction mod p) | H05 · 10–30k · H |
+| C01 | 410 | vertical components: genus and adjunction; no exceptional (−1)-curves on the semistable model | missing | `[src]` RP/Mumford/SemistableBookkeeping.lean (node lengths) | import from the semistability owner | Del · Del · Del |
+| C02 | 410 | section adjunction (S,S) + (ω,S) = 0, including the metric at ∞ | partial | `actualRRHorizontalConstant_trace_intersection` | b_S = 0 for a section (O_E = O_K), from A07; κ_ω = (·,ω̂), from R00 | A07, R00 · <1k · K |
+| C03 | 410 | ((2g−2)S − ω)² ≤ 0 for the degree-zero divisor of the source | missing | — | apply H10 | H10, C02 · 1–2k · H |
+| C04 | 410 | Thm 5(b) for horizontal sections: (ω,S) ≥ (ω,ω)/(4g(g−1)) | missing | `[src]` RRToHodgeReverse:`canonical_section_bound_of_rr_theta` | build it; derive from C02 and C03 | C03 · 1–2k · H |
+| C05 | 410 | Thm 5(b) for vertical and arbitrary effective D: (ω,D) ≥ (ω,ω)·deg D/(4g(g−1)) | missing | — | vertical D via C01; horizontal D by base change to sections | C04, C01, A05, X03 · 3–8k · H |
+| C06 | 410 | Thm 5(a): (ω,ω) ≥ 0 | missing | `[src]` FC/CanonicalSquareNonnegativeReverse.lean:`canonical_square_nonneg_of_rational_effective_bounds` | build it; its inputs are R05 and C05 | R05, C05 · 1–3k · H |
+| C07 | 411 | Remark: an upper bound for (ω,ω) in terms of K, g and the bad places would imply Mordell | missing | — | the conditional Parshin–Szpiro implication | C06, N03 · ≥50k (research) · H |
+
+### §6 Noether's formula (pp. 411–416)
+
+| ID | p. | statement | status | Lean now | remaining | deps · size · lane |
+|---|---|---|---|---|---|---|
+| N01 | 411 | classical family Noether: 12·deg p_*ω = (ω,ω) + δ | missing | `[src]` RP/DRR/Noether/{Boundary,Comparison,PoweredComparison}.lean; Deligne `drr_curve` (codex/mumford-branch) | import from the Deligne session | — · 0.5k adapter · Del |
+| N02 | 411 | λ(p_*ω)^{⊗13} ≅ λ(p_*ω^{⊗2}) ⊗ O(Δ) on the stack of stable curves, with Δ = Δ₀ ∪ … ∪ Δ_{[g/2]} | missing (planned as the permanent hypothesis) | `[src]` RP/Mumford/GlobalMumford.lean | g ≥ 2: d4 `FaltingsMumfordInput`, a permanent hypothesis. g = 0, 1: import the Deligne session's proofs | — · 0.3–1k · Del (the d4 file is N's) |
+| N03 | 412 [p✓] | Thm 6: χ(ω_X) = (1/12)((ω,ω) + δ), δ = Σ_v δ_v; δ_v = log q_v·#(singular points of F_v) for finite v; δ_v = ε_v·(an invariant of X_v) at ∞ | missing | `[src]` FC/NoetherReverse.lean:`noether_chiOmega_of_node_comparison` (conditional) | M7: 13χ(ω̂) − χ(ω̂²) = δ, from N02 and N11; χ(ω̂) = χ(Ô) and χ(ω̂²) = (ω,ω) + χ(Ô), from R00. The invariant is the Mumford norm defect −log‖s‖_w | N02, N04, N11, R00 · 1–2k · N |
+| N04 | 412 | finite δ_v = log q_v · (number of nodes) | missing | `[src]` RP/DRR/Noether/Boundary.lean, RP/Mumford/SemistableBookkeeping.lean | global node gluing (semistability owner); then import | — · Del · Del |
+| N05 | 412 | for g > 1, compactifying A_g(ℂ) adds an analytic subset of codimension g | missing | — | the boundary of A_g; nothing in the tree | — · ≥30k (research) · N |
+| N06 | 412 | an analytic isomorphism of line bundles on A_g, or on its finite covers, is a constant times an algebraic one | missing | — | GAGA on the compactification, plus Hartogs extension across the boundary from N05 | N05 · 10–30k · N |
+| N07 | 412–413 | the degree-2^{2g} covers Q → A_g (symmetric theta divisor) and P → M_g (theta characteristic), and the cartesian square over ℤ[1/2] | missing | — | the moduli functors and the Jacobian map | N05, D01 · 10–30k · N |
+| N08 | 413 | Siegel θ, the translated norm, and the det(Im τ) metric identities | partial | RP/Theta/Analytic/*:`riemannTheta`, `thetaChar`, `riemannTheta_add_period` | ‖θ‖ = det(Y)^{1/4}e^{−π ᵗyY⁻¹y}abs(θ) on Siegel space, and its identities in τ | D02 · 3–8k · Θ |
+| N09 | 414 | the theta isometry transforms under the symplectic group up to μ₄ | missing | — | the theta multiplier and the modular transformation (D01's inversion formula) | N08, D01 · 5–15k · Θ |
+| N10 | 414 | the determinant–theta norm anomaly exp(δ(X)/8) | missing | — | the family form of D04 | D04, N08 · 2–5k · Θ |
+| N11 | 414–415 | family RR and the metrized relation between λ(ω)^{13} and λ(ω²) | missing | — | the Theorem-1 metrics on λ(p_*ω) and λ(p_*ω²), normalized by T1-N, make N02 an isometry for some metric on O(Δ); this uses H¹(X,ω) ≅ O_K (A06) | N02, T1-i, T1-N, A06 · 3–8k · N |
+| N12 | 415–416 | the boundary coefficients c_i equal 1, by nodal degeneration | missing | — | one-node degenerations (N13) along each Δ_i | N13, N07, N04 · 10–30k · N |
+| N13 | 415–416 | one-node geometry Y² = Z² = −1, Y·Z = 1; generic spin cohomology vanishes | missing | Prop `SpinThetaVanishing` (RP/Theta/Core/Statements.lean; a statement only) | the node geometry is imported (Del); the spin part comes from theta T10–T11 | D01, Del · 5–15k · Θ |
+| N14 | 416 | the archimedean Noether defect equals §3's δ(X) up to a universal constant | missing | — | compare N03's Mumford defect with D04 through N05–N13 (rev 2's M9) | N03, N06, N07, N09, N10, N12, D04 · 5–15k · N |
+
+**Counts (78 in-scope rows).**
+
+| status | §2 | §3 | §4 | §5 | §6 | total |
+|---|---|---|---|---|---|---|
+| built | 1 | 1 | 4 | 0 | 0 | **6** |
+| partial | 5 | 9 | 3 | 1 | 1 | **19** |
+| hypothesis | 0 | 0 | 0 | 0 | 0 | **0** |
+| missing | 1 | 10 | 11 | 18 | 13 | **53** |
+
+- Rows in progress: G01 (M3) and A02 (M5b). M5g also affects A04 and R00.
+- 15 of the missing rows have a `[src]` file to build and import: T1-Θ, T2, R03, R08, H02, H03, H08, H10, C01,
+  C04, C06, N01, N02, N03 and N04.
+
+## 3. Owners and lanes (one owner per concept; file sets are disjoint)
+
+| lane | concepts owned | files owned | name prefix |
 |---|---|---|---|
-| Arakelov pairing | `AdditiveIntersection`+`actualRRIntersection`; `CalcPairing`; `ArakelovData`; muse `ArakelovPairing` | **this branch** (built; FRR stated in it) | adapters only when a consumer is ported. The Deligne session advises building the degree bridge natively on our surface: P1Cover fails when Cl(K) ≠ 1 |
-| Green function | HEAD `complexFibreMultiplicativeGreen`; Jorgenson `arakelovGreen`; `M5ArakelovGreenData` | **HEAD** | a bridge only if a consumer needs it |
-| ω metric | `actualOriginalOmegaPointCore`; `FaltingsRRResidueMetric`; M5; Jorgenson h_A (area-dual, a *different* metric) | **`actualOriginalOmegaPointCore`** | `FaltingsRRResidueMetric` **retired** from roots in M0 (no consumer; a bridge would cost 1–3k, per FRR_ARCH_HALF_PLAN §2) |
-| λ metric | fold; `DetSystem`/`FaltingsTheorem1` (abstract MetrizedBundle classes); Quillen | **fold, via d3** | `DetSystem` legacy (no new consumers; it is over abstract classes, so no instance without a new adapter) |
-| Faltings δ | `m5DeltaF`; Wentworth field; Quillen definitions | **this branch: `faltingsDelta` (theta, M8)** | `mumfordNormDefect` (M7) is our concrete defect; `m5DeltaF` (name stable) and the Wentworth field become theorems relating them |
-| Mumford iso, g ≥ 2 | mumford/drr/HEAD Moduli files | **Deligne session**; **permanent named hypothesis** `FaltingsMumfordInput` in M7, no proof milestone | stale mirrors (zhang, muse, Aristotle, parshin) are never imported |
-| Mumford, g = 0, 1 | Deligne session (proved, up to sign) | **Deligne session** | imported for the M10 regression |
-| semistability, δ_p | none | **Deligne session** (node charts are theirs) | we import `Semistable`/`nodeCount` |
-| LCI relative duality for `omegaAdj`; H¹(X,ω) ≅ O_K; H¹(X,O) torsion-free | none (theirs is Čech/P1Cover only) | **Deligne session** | hypotheses of M6/M7 until imported |
-| canonical divisor K | mumford `MumfordCanonicalDivisor*` (divisor given as data) | **this branch (M2)** | they import ours |
-| OmegaAdjKaehler | Jorgenson originals; ported Codex copies | **HEAD's ported copies** | never import both |
+| F | divisors and fibre divisors, values of the pairing, base change, Haar χ, the RR increments, the naive volume, the finite side of the RR corollary | rr/FaltingsRR*.lean except `*PartitionIndependence*` and `*ResidueDuality*`. New files: rr/FaltingsRR{FibreDivisor,HaarChi,BaseChange,NaiveVolume,Effective}*.lean | `actualRR…`, `ArithCoh.Faltings.RR.*` |
+| K | the canonical divisor K, adjunction, the different b_E | rr/FaltingsCanonicalCartier*.lean, rr/FaltingsRRResidueDuality*.lean | `frrCanonical…` |
+| arch | μ_Ar, the Laplacian, G, admissible metrics, the residue metric, the analysis for Theorem 2, Jensen | Arch/ComplexFibre{Arakelov,Bergman,Green}*.lean; rr/FaltingsRRPartitionIndependence*.lean; rr/FaltingsIface{OmegaMetric,Admissible}.lean; rr/FaltingsArakelov{Admissible,Volume}*.lean | `arakelov…` |
+| Λ | the λ metric (Theorem 1 (i)–(iii), uniqueness, word independence, normalization), principal divisors (M5b), RR as in the paper | rr/FaltingsLambda*.lean, rr/FaltingsIfaceLambdaMetric.lean, rr/FaltingsArakelovPrincipal*.lean | `faltingsLambda…`; `arakelovPrincipal…` is reserved to M5b |
+| Θ | periods, θ, the Jacobian, Θ = W_{g−1}, spin, the θ-metric, δ(X), Siegel θ | RP/Theta/** | `ArithCoh.Theta.*` |
+| H | Hodge index, heights, positivity (§5) | rr/FaltingsHodge*.lean; the `[src]` §5 files are built where they are | `faltingsHodge…` |
+| N | Noether (N03, N11, N14), moduli (N05–N07, N12), interfaces d1, d4 and d5 | rr/FaltingsNoether*.lean, rr/FaltingsModuli*.lean, rr/FaltingsIface{Pairing,Mumford,Delta}.lean | `faltingsNoether…`, `faltingsModuli…`, `faltingsDelta…`, `mumfordNormDefect` |
+| Del (external) | the Mumford isomorphism (all g; a permanent hypothesis for g ≥ 2), semistability, node charts, δ_p, connected fibres, LCI relative duality | their branch; we import | their names, kept stable (`drr_curve`) |
+| Jorgenson (external) | `FiniteHolAtlas`, chart chains, `differentialSpace` | RP/Jorgenson/** | theirs |
 
-**Where relative duality for `omegaAdj` is needed (S2):**
-- Step 3: integral H¹(X,ω) ≅ O_K by trace.
-- (iv): H¹(X_w,Ω) ≅ ℂ, on the complex side via `omegaAdjKaehlerIso`.
-- Identifying λ(ω) ≅ λ(O) inside the Mumford hypothesis: the producer must use `omegaAdj`, or supply an iso to its
-  own ω.
+Rules carried over from rev 2:
+- **Plug-in rule.** The Deligne session's objects arrive by `import` once they are in HEAD. If their closure is too
+  heavy, they are moved once into a `…Core` module. Until then they are typed hypotheses with *their* field names.
+- **Retired.** `FaltingsRRResidueMetric` (no consumer) and the abstract `DetSystem` are retired. Copies of
+  OmegaAdjKaehler are never imported twice.
 
-**RR itself does not need it.** κ_ω is numerically forced by RR, since κ_ω(D) = D·D − 2(χ(D) − χ(0)).
+## 4. Interfaces (each compiled together with its instance; rule (f)3)
 
-**Plug-in rule:** the Deligne session's objects arrive by `import` once they are in HEAD, moved once into a `…Core`
-module if their closure is too heavy. Until then they are typed hypotheses with *their* field names.
+- **d1** `ArakelovPairingSpec`: built. Still to add (M5b) is a separate Prop:
+  `∀ f D, pair (arakelovPrincipal f) D = 0`.
+- **d2** `ArakelovOmegaMetric`: built. Its Prop `OmegaAdmissible` is proved at A = μ_Ar by M4.
+- **d3** `FaltingsLambdaMetric`: built, in fixed-word form. Still to add:
+  - the per-place, any-word form (M5f);
+  - isometry invariance (M8c);
+  - the normalization (M5d).
+- **d4** `FaltingsMumfordInput` (rr/FaltingsIfaceMumford.lean, N lane, written in M16). Its producer is the Deligne
+  session, and it is permanent for g ≥ 2. Fields:
+  - `s`, a generic section of λ(ω)^{⊗13} ⊗ λ(ω^{⊗2})^{⊗−1};
+  - `isMumford`;
+  - `ord : ordAt p s = nodeCount C p`.
 
-## (d) Interfaces (compiled together with their instances in M0; rev 1's "freeze before compile" is withdrawn)
+  Also defined: `mumfordNormDefect := −log‖s‖_w`. `isMumford` stops the hypothesis from being "any section with
+  divisor Δ".
+- **d5** `faltingsDelta` and `FaltingsDeltaSpec.unique` (rr/FaltingsIfaceDelta.lean, N lane, written in M16). The
+  instance is D04 (M8c). Until that instance exists, no theorem may take a `FaltingsDeltaSpec` as a free hypothesis.
+- **d6** `ArakelovAdmissible` (rr/FaltingsIfaceAdmissible.lean, arch, M14). It is the line-bundle version of d2's
+  Prop.
+- **d7** the height and Pic^{g−1} interface for H05–H08 (rr/FaltingsHodgeIface.lean, H lane). It is written at the
+  start of M18, before any H05–H08 code.
 
-**d1. Pairing** (`rr/FaltingsIfacePairing.lean`, Noether lane)
-```
-structure ArakelovPairingSpec (C) extends AdditiveIntersection (RR.Divisor C) where
-  fibre_right  : ∀ D w, pair D (F w) = (w.mult : ℝ) * genericDegree D
-  fibre_fibre  : ∀ v w, pair (F v) (F w) = 0
-  horiz_kernel : ∀ p q, p ≠ q → pair p q = finiteLength p q + Σ_w w.mult * (−log G_w(p,q))
--- separate Prop (M5b): ∀ f D, pair (arakelovPrincipal f) D = 0, with arakelovPrincipal f containing its F_w parts
-```
-Instance: `actualRRIntersection`.
+## 5. Milestones (ordered; each covers the rows listed)
 
-**d2. ω metric** (`rr/FaltingsIfaceOmegaMetric.lean`, arch lane)
-```
-structure ArakelovOmegaMetric (C w hSmooth P A) where
-  norm    : ∀ p, pointFibre (omegaAdj C) p → ℝ        -- homogeneous, positive
-  residue : ∀ p z, Tendsto (fun q => ‖z q − z p‖ / G_A(p,q)) (𝓝[≠] p) (𝓝 (norm p (dz p)))
-def OmegaAdmissible : Prop := c₁(ω̂) = (2g−2)·μ_Ar      -- M4, with A = μ_Ar
-```
-Instance: `actualOriginalOmegaPointCore`. The residue limit is about 30 lines, in M0.
+Old milestone names keep their old meaning. M6 (height), M10 (g = 1 regression) and M11 (optional §5) are retired.
 
-**d3. λ metric** (`rr/FaltingsIfaceLambdaMetric.lean`, Λ lane)
-```
-structure FaltingsLambdaMetric (C w …) where
-  N        : ∀ D, pointLambda (complexLine (O D)) → ℝ
-  scale    : N (D + t•F v) = exp(−[v=w]·t·χgeom D) · N D                 -- (ii)
-  insertH  : ∀ horizontal prime E, N (D+E) = transport (insertion iso) (N D ⊗ ‖·‖_{O(D+E)|E})   -- (iii)
-  insertV  : ∀ vertical prime V, N (D+V) = transport (O(V)_w ≅ O) (N D)   -- missing in rev 1 (critic M7)
-theorem unique : N 0 = N' 0 → N = N'        -- from scale + insertH + insertV, with every word
--- separate Props: isometry (M5f, per place, requires A = μ_Ar); normalized (iv) at K̂ (M5d)
-```
-Instance: the fold, for the fixed word. `insertH`/`insertV` for an arbitrary word need M5(f) per place. Numeric
-consequences need only M0.
+**Done.**
+- **M0** advanced A04, T1-iii (fixed word), T1-U (fixed word) and T3-∞: public names, d1–d3 and the corollaries.
+- **M1**: the ℙ¹ instance of R00.
+- **M2**: T3-D. It also supplied omega_rel and eOmega for R00.
+- Before rev 2: G03, T3-V and T3-H.
 
-**d4. Mumford hypothesis** (`rr/FaltingsIfaceMumford.lean`, Noether lane; producer: Deligne session; permanent
-for g ≥ 2)
-```
-structure FaltingsMumfordInput (C) [Semistable C] where       -- Semistable, nodeCount: Deligne session
-  s       : λ(ω)^{⊗13} ⊗ λ(ω^{⊗2})^{⊗−1}  (generic section; λ = det RΓ on the original lines)
-  isMumford : s restricts on X_K to the canonical Mumford iso (up to sign)
-  ord     : ∀ p, ordAt p s = nodeCount C p                    -- div s = Δ, δ_p ≥ 0
-def mumfordNormDefect (I) (M : FaltingsLambdaMetric) (w) : ℝ := −log ‖I.s‖_{w,M} + 4g·log(2π)
-```
-`isMumford` keeps the hypothesis from being "any section with divisor Δ". M7's Σ_w is unit-invariant anyway; the
-per-place values need it.
+**In progress (do not restart).**
+- **M3** (arch): G01.
+- **M5b** (Λ): A02.
+- **M5g** (arch): discharge `hcore` and `hlog`.
 
-**d5. δ and height** (`rr/FaltingsIfaceDelta.lean`, Noether lane)
-```
-def faltingsHeight (C) : ℝ := arakelovDegree (det H⁰(X,ω), L² (i/2)∫ω∧η̄)    -- unnormalized
-structure FaltingsDeltaSpec (M) where δ : InfinitePlace K → ℝ; theta : …   -- M8 only
-theorem FaltingsDeltaSpec.unique : S.δ = S'.δ        -- theta at one L with θ(L) ≠ 0 determines δ
-```
-No theorem may take a `FaltingsDeltaSpec` as a free hypothesis until M8 provides an instance.
+| milestone | lane | rows | after | size |
+|---|---|---|---|---|
+| **Wave 1: start now. All parallel, with disjoint files** | | | | |
+| M12 §2/§4 bookkeeping | F | A01, X01, A05, X03, R01, R02, R03, R04, R07 | — | 13–31k |
+| M13 adjunction and the different | K | A07, C02 (finite part) | — | 2–6k |
+| M14 admissibility, spectrum, smoothing | arch | A03 (d6), G04, G02, T2-b | — | 10–30k |
+| M5f per-place word independence | Λ | T1-W, T1-iii | — | 5–20k |
+| M8a theta T2–T5, inversion, O(Θ) metric | Θ | D01 (analytic half), D02 | Jorgenson hash | 13–33k |
+| M15 fibre algebra | H | H01, H02, H03, H04 | A01 (M12), with a typed hypothesis until then | 4–10k |
+| M16 Noether interfaces | N | N02 (d4), d5, and the statement of N03 with its inputs as hypotheses | — | 1–3k |
+| M9m-probe moduli feasibility (1 week, then commit) | N | N05, N06 | — | ≥40k |
+| MDel imports, as Del delivers | Del → us | A06, C01, N01, N04, N02 (g = 0, 1), node geometry for N13 | Del | 1–3k adapters |
+| **Wave 2: after M3** | | | | |
+| M4 residue admissibility | arch | G05 | M3, M14 | 30–80k |
+| **Wave 3** | | | | |
+| M8b theta T6–T11 | Θ | D01 (complete), N13 (spin part) | M8a | 45–115k |
+| M8c Theorem 1 and δ | Θ + Λ | T1-Θ (Θ), T1-i, T1-ii, T1-U (Λ), D03, D04, D05 (Θ) | M8b, M5f, M3 | 28–83k |
+| M5d normalization | Λ | T1-N | M5f, MDel (A06) | 1–3k |
+| M5ce RR as in the paper | Λ | R00 and X02. The numeric part needs M4, M5b and M5g. The restatement for admissible L̂ needs M8c and M5d | see left | 1–3k |
+| **Wave 4** | | | | |
+| M7 Noether as printed | N | N11, N03 (discharging the M16 hypotheses; Mumford stays a hypothesis) | M5ce, M5d, M8c, MDel | 4–10k |
+| M17 Theorem 2 and the RR corollary | arch + F | T2-a, T2, R06, R10 (arch); R08, R09, R05 (F) | M8c, M5ce, M14 | 14–36k |
+| M9θ Siegel θ | Θ | N08, N09, N10 | M8c | 10–28k |
+| M9m moduli | N | N05, N06, N07, N12 | probe, M8b, MDel | 60–120k |
+| M18 heights and Theorem 5 | H + Θ | H05, H06 (Θ), H07, H08, H09, H10, H11, H12, C03, C04, C05, C06 | M5ce, M8c, M15, M17, d7 | 61–177k |
+| **Wave 5** | | | | |
+| M9 archimedean identification | N | N14 | M7, M9θ, M9m | 5–15k |
+| M19 Mordell remark | H | C07 | M18, M7 | ≥50k |
 
-## (e) Work plan
+**Coverage.** Every one of the 78 rows appears above, either as done or in exactly one milestone. C02 has its
+finite part in M13 and closes with R00 (M5ce). N13 is split between the theta spin part (M8b) and the node geometry
+(MDel).
 
-**FRR leftovers in our tree** (rev 1 list, updated):
-1. R3 is done.
-2. omega_rel/eOmega are uninstantiated: M1 (ℙ¹) and M2.
-3. ν0 is free: M5(d).
-4. P-independence of G_A is unproven: M5(g).
-5. The ∀A corollary and the μ_Ar instance: M0 and M3.
-6. The private names: M0.
-7. b_E = −½ log N(𝔇_{O_E}): optional.
-8. Retire `FaltingsRRActualFinalAssembly03` and `FaltingsRRResidueMetric`, and the root-level copies that differ
-   from rr/ (critic N4).
-9. Speed debt: `VerticalFixedPowerChi`, 565 s.
-10. Re-word claims and docstrings as in decision 0.1 (FRR_STATUS was already corrected in `ba59021cd`).
+**Critical path.**
+- **Overall:** M8a → M8b → M8c → M7 → M9, i.e. theta, then Theorem 1(i) and δ(X), then the printed Theorem 6, then
+  N14.
+- **N14 also waits on the moduli chain** M9m (N05 → N06 → N07 → N12). This chain has no foundation in the tree, so
+  its probe runs in wave 1.
+- **The analytic chain** M3 → M4 → M5ce is near-critical. It merges at M7.
+- **Printed Theorem 6 (N03) also needs T1-i.** Theorem 6 says δ_v is an invariant of X_v, and the per-place norm is
+  canonical only after T1-i. So theta lies on N03's path as well.
+- **§5** (M15 → M18 → M19) does not feed N03. It is in scope, gated by M5ce and M8c.
 
-**M0. Hygiene, cheap corollaries, compiled interfaces** (1–2k; ~3 days).
-- (a) Lane F, `rr/FaltingsRRPublicNames.lean`: public abbrevs `ArithCoh.Faltings.RR.{Prime, Divisor, divisorSheaf}`.
-  The four private `actualRRPrime` copies are rewritten to it, and `faltingsRiemannRoch` is restated with them.
-- (b) Lane F, `rr/FaltingsRRCorollaries.lean`:
-  - κ_ω independent of (omega_rel, eOmega), from RR (≈10 lines);
-  - numeric word independence, from `lbRRFixedWord_riemannRoch` (≈20 lines);
-  - the ∀A corollary.
-- (c) d1–d3 with their instances, and the d2 residue limit (≈30 lines).
-- (d) Retirements: leftover item 8.
-- Risk: low. The public-name restatement may disturb elaboration; budget 1 day.
+**Totals.** About 0.35–0.85M new lines. The research-scale items are T6 (markings), N05–N07 and N12, H05, H12 and
+C07. For comparison, the closure of the current RR is 280k lines.
 
-**M1. Smoke test on ℙ¹_{O_K}** (1–4k; Lane F).
-- File: `rr/FaltingsRRSmokeP1.lean`.
-- Prove hregular, hdim, `IsIntegral`, hSmooth and hGI for `p1SerreLCICurve`.
-- omega_rel := −2·[∞], where ∞ is the horizontal prime of the ∞-section.
-- eOmega := O(−[∞])^{⊗2} ≅ P1Twist(−2) ≅ omegaAdj, via `p1SerreOmegaAdjIso` and a new O(−[∞]) ≅ O(−1).
-- Instantiate `faltingsRiemannRoch`.
-- Risks:
-  - hregular (spanFinrank = Krull dimension at the closed points of ℙ¹ over a Dedekind ring) has no donor [conj].
-  - It is genus 0, so it checks only that the hypotheses are consistent.
+## 6. Out of scope (listed only)
 
-**M2. Cartier divisor for ω** (3–8k; Lane K).
-- Files: `rr/FaltingsCanonicalCartier{Section,Divisor,Iso}.lean`.
-- Content: a rational section s of `omegaAdj`; div s with finite support; O(div s) ≅ omegaAdj (S2/normality).
-- Reuse `actualRRPrimeIdeal_locallyRankOne`, `Calculus/{RegularLocalHeightOneGenerator, ForwardReverseS2Glue}.lean`.
-- Risk: high. Mathlib has no Hartogs/UFD result [conj]; probe for 1 day first.
+- **§7 Elliptic curves (pp. 416–419).**
+  - E01: complex torus, η and θ.
+  - E02: Δ = η²⁴.
+  - E03: Green formula.
+  - E04: the norm of dz.
+  - E05: δ = −log‖Δ‖ − 8 log 2π.
+  - E06: theta special values and the Fourier eigenbasis.
+  - E07: the Green Fourier series, with summation limit log 2.
+  - E08: Theorem 7(a), ω² = 0.
+  - E09: Theorem 7(b), the η/Δ Noether formula.
+- **§8 Zeta functions (pp. 419–424).**
+  - Z01–Z07: the setup, the divisor series and the fixed-class pole.
+  - Z08–Z13: proper loci, class sums and Theorem 8.
+  - Z14–Z16: the density corollary and irreducibles.
+  - Z17–Z21: Theorem 9(a,b) and the closing remark.
 
-**M3. μ_Ar as an area density** (5–20k, was 2–6k; arch lane).
-- File: `Archimedean/ComplexFibreArakelovAreaDensity.lean`.
-- Content: no common zeros of holomorphic forms for g ≥ 1, plus smoothness.
-- The existing density uses *analytic* forms, so this needs analytic RR on X_w, h⁰(Ω(−P)) = g−1, or a GAGA
-  comparison. Look first at `Calculus/Theorem1ActualAnalyticSerreGaga.lean`.
+## 7. In-scope items that rev 2 dropped or marked optional
 
-**M4. Admissibility of ω̂_res for μ_Ar** (30–80k, was 5–15k; arch lane). The main analytic risk.
-- Content: Hodge decomposition of L² one-forms; the identity relating ∂_z∂̄_w log G to the Bergman kernel;
-  diagonal regularization; c₁(ω̂_res) = (2g−2)μ_Ar.
-- Calibration: the Green function alone is ≈40k lines of Archimedean closure.
-- Prerequisite of M5(c,e,f) (critic S5.3).
+- **§2.**
+  - A01: full fibre divisors.
+  - A03: admissibility of O(D) metrics.
+  - A05: projection formula and base change.
+  - A07: b_E = −½ log N(𝔇). Rev 2's leftover item 7 marked it "optional".
+- **§3.**
+  - G02: the spectral expansion.
+  - Theorem 2 entirely: T2, T2-a, T2-b.
+  - D03: the θ-multiple statement.
+  - D05: separating-node degeneration.
+- **§4.**
+  - The additivity and rank-one lemmas of X01.
+  - X03: base change of χ.
+  - The naive-volume remark R01–R04.
+  - The corollary R05–R10.
+- **§5, all of H01–H12 and C01–C07.** Rev 2 decision 0.2 called §5 an optional lane. Its M11 mapped only 4(a).
+- **§6, N05–N10, N12 and N13.** Rev 2 did not itemize them. It folded them into M8/M9, gave M9 "no credible
+  estimate", and proposed turning N14 into a permanent hypothesis. N05–N07 and N12 had no owner.
+- **Statements rev 2 restated instead of copying.** Theorem 6 was given in the h(X)/Moret-Bailly form, and a
+  property "(iv)" was attached to Theorem 1. Both are corrected here from the PDF.
 
-**M5. "Faltings' RR as in the paper"** (critical path; Λ lane; pieces).
-- (a) Numeric word independence: done in M0.
-- (b) `rr/FaltingsArakelovPrincipal.lean`: (div̂f, D) = 0, from the Green equation, the finite product formula on
-  K(E) and `ArakelovPrincipalProductFormula`. 3–10k.
-- (c) `rr/FaltingsLambdaNumericInvariance.lean`: χ(D + div̂f) = χ(D) for A = μ_Ar, from RR + (b) + M4.
-  Under 0.5k.
-- (d) `rr/FaltingsLambdaNormalization.lean`: fix ν0 by (iv) at K̂, using the L² pairing and M2. 1–3k.
-- (e) `rr/FaltingsRRPaper.lean`: `faltingsRR_paper` (A = μ_Ar, ω̂ := Ô(K̂), κ_ω(D) = (D, ω̂), χ well defined on
-  admissible L̂ ≅ Ô(D)). 0.5–1k.
-- (f) `rr/FaltingsLambdaPerPlace.lean`: per-place word and isometry invariance of the fold norm. This is Theorem 1
-  (i)–(iii) for arithmetic bundles. 5–20k. Needed only for M9.
-- (g) `Archimedean/ComplexFibreGreenPartitionIndependence.lean`: P-independence of G_A. 1–5k.
-- Prerequisites: (c) and (e) need M2, M3, M4.
-
-**M6. Height and normalization** (ours 1–3k; duality is the Deligne session's).
-- File: `rr/FaltingsHeight.lean`: `faltingsHeight`, and χ(ω̂) = h(X).
-- Hypotheses: trace iso H¹(X,ω) ≅ O_K and H¹(X,O) torsion-free (Deligne session, imported when ready).
-- Pin all conventions here: (i/2) vs 1/2π, and χ's deg Ô_K = 0 normalization (critic M6; it affects the
-  ½ log|d_K| term).
-
-**M7. Noether with the Mumford defect (reduction)** (1–2k; Noether lane).
-- File: `rr/FaltingsNoether.lean`: `faltingsNoether_mumfordDefect`.
-- Hypotheses:
-  - **permanent**: `[Semistable C]` and `I : FaltingsMumfordInput C` (g ≥ 2);
-  - **to be discharged**: the outputs of M5(e) and M6.
-- Conclusion: 12·faltingsHeight C = pair ω̂ ω̂ + Σ_p nodeCount p · log Np + Σ_w w.mult · mumfordNormDefect I M w
-  − 4g[K:ℚ] log 2π. (Rev 1's spurious [K:ℚ] on the left side and the missing `w.mult` are fixed.)
-- It can be written right after M0 with the M5 and M6 outputs as hypotheses; these are discharged as they land.
-- Risk: low.
-
-**M8. Faltings δ via theta** (80–200k, was 10–30k; Λ + arch lanes).
-- Content:
-  - Theorem 1 on X_w for every admissible L, not just O(D_arith);
-  - Riemann's θ on the period torus (Abel periods exist in ThetaFamily);
-  - Θ = W_{g−1};
-  - θ-metric curvature;
-  - `faltingsDelta` and `FaltingsDeltaSpec.unique`.
-- Research-scale in Lean.
-
-**M9. AN: mumfordNormDefect = faltingsDelta** (no credible estimate, ≥100k).
-- Faltings' proof uses moduli (pluriharmonicity on M_g, boundary growth) plus Moret-Bailly for the constant.
-  Nothing on any branch builds M̄_g for our X.
-- Needs M5(f), M8 and the canonical s.
-- Recommendation: ask the user whether AN, like Mumford, should become a permanent named hypothesis.
-
-**M10. g = 1 regression** (2–5k; Noether lane, using the Deligne session's genus-1 Mumford).
-- Instantiate d4 for semistable elliptic X.
-- Check M7's sign convention against δ(E) = −log(|Δ|(Im τ)^6) − 8 log 2π.
-- Do this before any further change to d4.
-
-**M11. §5** (off path, optional): Thm 4(a) geometric fibre matrix to `WeightedFibreHodge` (2–5k); 4(c) and Thm 5
-later.
-
-**Order:**
-- M0 → M1 → {M2, M3, M5(b), M5(g), M6, M7 statement} in parallel → M4 → M5(c–e) → M7 discharged.
-- Then M10.
-- M8, M5(f) and M9 are long-term, and M11 is optional.
-
-**Honest endpoint.** Within reach: M7 with permanent hypotheses (Mumford g ≥ 2, semistability, duality) and with
-δ^Mum in place of δ. Faltings' δ in the formula needs M8 + M9.
-
-## (f) Coordination rules
+## (f) Coordination rules (kept verbatim from rev 2)
 
 1. **One owner per file and full name.** Prefixes:
 
@@ -361,37 +399,8 @@ later.
 7. **Status words:** built / checked (receipt re-run) / src / hyp / conj. A conditional theorem must list its
    hypotheses in its docstring.
 
-## (g) Disposition of FRR_CRITIC_REVIEW.md
-
-**Accepted after my own check:**
-
-| item | how I checked it | what changed in the roadmap |
-|---|---|---|
-| B1 | grep of Green lemmas in rr/ plus my closure script | decision 0.1; M5 |
-| S1 | read FinalTheorem.lean and `p1SerreOmegaAdjIso` | M1 |
-| S2 | read the omegaAdj and omegaPN sources | §(c) note |
-| S3 | re-derived from Mumford's κ₁ = 12λ₁ − δ, λ₂ = λ₁ + κ₁, and the deg convention; consistent with the g = 1 formula | chain in §(a) |
-| S4 | — | M7/M9 split |
-| S5.1 | duality for proper curves over a Dedekind base | H¹(ω) torsion-free added to step 3 |
-| S5.2, S5.3 | AN is a statement about Faltings' metric; fold isometry invariance would force κ_ω(div̂f) = 0 | M5 before M9; M4 before M5 |
-| S6 | — | M7 weights and [K:ℚ] |
-| S7 | grep of the private `actualRRPrime` copies | M0(a) |
-| M3 | read `lbRRFixedWord_riemannRoch` | M0(b) |
-| M7, M8 | M8 recalibrated with my closure counts | d1/d3; sizes |
-| N7 | — | roadmap made current |
-
-**Rejected or qualified:**
-- **B1, "κ_ω(div̂f) = 0 for all f iff A = μ_Ar".** I accept the "if" direction. The "only if" direction needs two
-  things that are not shown: the curvature identity N3 (whose sign I could not check), and a separation argument
-  showing that log|f|_w for f ∈ K(X)^× (all places at once) detects a nonzero exact (1,1)-form. I keep it
-  [conj]. The plan does not depend on it.
-- **S4 fix "MumfordNormFormula takes S explicitly".** Not adopted. Threading a free δ through a hypothesis is exactly
-  what S4 objects to. Instead δ^Mum is computed from s, and the theta δ enters only in M9.
-- **S5 "assign owners / UNOWNED".** Superseded by the user's decision: semistability, LCI duality and Mumford
-  g ≥ 2 belong to the Deligne session, and Mumford g ≥ 2 is a permanent hypothesis with no proof milestone.
-- **M9 "plan conflicts with `DetSystem`".** Qualified. `DetSystem` is stated over abstract `MetrizedBundle` classes,
-  so instantiating it would need a new adapter with no consumer. It is marked legacy instead.
-- **S3's "add the g = 1 check before freezing d4".** Accepted, but it is not blocking: the paper check above
-  already confirms the sign, and the Lean regression is M10.
-- **M8 "M3 plausible only with algebraic forms".** Agreed, and I re-estimated M3 upward: the existing density uses
-  analytic forms.
+**Rev 3 additions to rule 1** (the rules above are unchanged):
+- New prefixes: Θ lane `ArithCoh.Theta.*`; H lane `faltingsHodge…`; N lane `faltingsModuli…`.
+- `FaltingsIface*` files belong to the lane named for each interface in §4.
+- The register's status words (built / partial / hypothesis / missing) are defined in the header. Rule 7's words
+  still apply to receipts.
