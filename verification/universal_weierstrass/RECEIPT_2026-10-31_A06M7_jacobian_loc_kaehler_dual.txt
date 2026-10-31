@@ -1,0 +1,31 @@
+# Receipt (A06, targeted: listed modules' oleans deleted and rebuilt; imports covered by lake)
+date_utc: 2026-10-31T15:58:30Z
+git_head_before_commit: 99656972fba8f1dd6fd083765914d5cfd0fe3a97
+lean: Lean (version 4.28.0, x86_64-unknown-linux-gnu, commit 7e01a1bf5c70fc6167d49c345d3bf80596e9a79b, Release)
+lake: Lake version 5.0.0-src+7e01a1b (Lean version 4.28.0)
+mathlib checkout HEAD: 8f9d9cff6bd728b17a24e163c9402775d9e6a365
+
+## sha256 of checked sources
+30281c0d9af94e3f7f40d95ee3be2eb2a9f4253ad0bda2acd06c2bb9c48ccd62  RequestProject/Deligne/MonogenicJacobian.lean
+817fccae3b498594b504b102e852705028b5a9501d590e4fcee8e884e35502c6  RequestProject/Deligne/LocKaehlerDual.lean
+7aac1780749d4e6f7236a4a6dbe9cceee15596dd9d40d90c4be7332119c1af13  Verification/DeligneA06M7Audit.lean
+
+## command 1: lake build RequestProject.Deligne.MonogenicJacobian RequestProject.Deligne.LocKaehlerDual
+Build completed successfully (8095 jobs).
+exit_code: 0
+
+## command 2: lake env lean Verification/DeligneA06M7Audit.lean
+'ArithCoh.Deligne.A06.MK.descendDer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.A06.MK.descendDer_mk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.A06.MK.not_cyclic_of_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.A06.MK.jacobian_of_cyclic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.A06.MK.D_eq_of_equiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.A06.MK.locKaehlerEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.A06.MK.locKaehlerEquiv_D_X' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.A06.MK.locD_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.A06.MK.kaehlerDualLoc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.A06.MK.trace_eq_kaehlerDualLoc' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit_code: 0
+
+## source scan: grep -nwE sorry|admit|axiom|unsafe|implemented_by|native_decide (lines containing #print axioms removed)
+(no matches)

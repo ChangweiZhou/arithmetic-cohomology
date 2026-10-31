@@ -119,6 +119,26 @@ Consumer adapter `docs/consumer_patches/FaltingsModuliBoundaryCoefficientsOneCon
 cannot be stated at the canonical `N` until FRR defines `lambdaOmega`, `lambdaOmega2`,
 `thetaNorm`, `detNorm`.** See `docs/FALTINGS_NOETHER_MODULI_ROWS.md` § N12-C.
 
+## Claude worker A06 M7, 2026-10-31: Jacobian condition from smoothness data; local isomorphism over localizations of `k[X]`
+
+Proved (axioms [propext, Classical.choice, Quot.sound]; receipt
+`verification/universal_weierstrass/RECEIPT_2026-10-31_A06M7_jacobian_loc_kaehler_dual.txt`, audit
+`Verification/DeligneA06M7Audit.lean`):
+* `A06.MK.descendDer`, `descendDer_mk` (`Deligne/MonogenicJacobian.lean`): derivations of `A[X]/(f)`
+  into any module, from Leibniz operators on `A[X]` that kill `(f)`.
+* `A06.MK.not_cyclic_of_mem`, `jacobian_of_cyclic`: suppose `Ω_{B/k}/PΩ` is cyclic for every maximal `P`
+  of `B = A[X]/(f)`, as it is when `Ω` is locally free of rank one. Then `α f'(θ) + β f^d(θ) = 1`
+  (the Jacobian hypothesis of M6). The proof uses the two derivations `g(θ) ↦ g^d(θ), g'(θ) mod P`.
+* `A06.MK.locKaehlerEquiv`, `locKaehlerEquiv_D_X`, `locDer`, `locD_eq` (`Deligne/LocKaehlerDual.lean`): `Ω_{T/k} ≅ T`, `dX ↦ 1`,
+  for any localization `T` of `k[X]` (via `tensorKaehlerEquivOfFormallyEtale`). This covers `k[X]_𝔪` and `k[X^±]`.
+* `A06.MK.kaehlerDualLoc`, `trace_eq_kaehlerDualLoc`: for `B = T[X]/(f)`, `f` monic, with every
+  `Ω_{B/k}/PΩ` cyclic, `Ω_{B/k} ≃ₗ[k] Hom_T(B, T)`, `ω ↦ Tr(· ω/dX)`. No Jacobian hypothesis remains.
+
+OPEN for (b'): local monogenicity of `B_𝔪` over `ℂ[x]_𝔪` for a chart ring `B`; cyclicity of
+`Ω/PΩ` from FRR's `hSmooth`; gluing over the maximal ideals (intrinsic `Tr(c ω/dx)` on `L = B ⊗ ℂ(x)`);
+the overlap and sign compatibilities `h0`/`h1`. (a) the `SchemeP1Chart` of `X_σ`.
+`arakelovAlgebraicSerreDualityRank_proof` (unconditional) is NOT provided.
+
 ## Claude worker A06 M6, 2026-10-31: the fundamental local isomorphism `Ω_{B/k} ≅ Hom_A(B, A)` for monogenic `B` (Euler + Jacobian)
 
 Proved (axioms [propext, Classical.choice, Quot.sound]; receipt
