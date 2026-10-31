@@ -1,0 +1,26 @@
+{
+ "slug": "lattice2",
+ "date": "20261031",
+ "base": "a90bee904c6b802b6e3494816ca8b449f21bbd20",
+ "scope": "Lattice periods on the plumbed genus-2 fibre (PZ1LatticePeriods, all m) via an Abel-Jacobi map to C^2 modulo the period lattice: primitives modulo a lattice, neck and exterior primitives, descent to the fibre, closed chains have periods in the lattice; I1 now depends only on PZ1AreaBasis.",
+ "hypotheses": "PZ1AreaBasis (area identity) remains.",
+ "audit_command": "lake env lean Verification/JorgensonLattice2Audit.lean",
+ "sources": {
+  "RequestProject/Jorgenson/Degeneration/PairZeroFibreMarking1LatticeFibre.lean": "d410d1ed94ac16d2c9b059699f432ed343a9cc4bcf04cc8ac7edc5881f8fbe82",
+  "RequestProject/Jorgenson/Degeneration/PairZeroFibreMarking1LatticePlanar.lean": "6026f461ec26e000e2dc62905a1765dadaca80cc4c61dd0c0f9147e28eee532b",
+  "RequestProject/Jorgenson/Degeneration/PairZeroFibreMarking1LatticeQPrim.lean": "ba09bc50fac44b3f0478821d0965aae3c7eb2c6f0f6806b9a61bd99a23dcdb19",
+  "Verification/JorgensonLattice2Audit.lean": "a711163fd7a2725eb97b700d12f183fb38a6f68fa93283a4425eccdb6a2de616"
+ },
+ "axiom_gate": {
+  "gate": "listed_axiom_receipts",
+  "expected_count": 8,
+  "observed_count": 8,
+  "missing": {},
+  "unexpected": {},
+  "violations": [],
+  "lean_errors": false,
+  "passed": true,
+  "scope": "Only declarations explicitly listed in the audit source."
+ },
+ "passed": true
+}
