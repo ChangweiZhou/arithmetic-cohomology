@@ -78,8 +78,7 @@ theorem complexFibreAnalyticRiemannRochAt_of_nonneg [ConnectedSpace (ComplexRati
   -- finite-dimensionality of `L(D)`
   haveI hLfin : FiniteDimensional ℂ (complexFibreAnalyticLSubmodule C σ hSmooth D) := by
     have hfg := Submodule.fg_of_fg_map_of_fg_inf_ker Φ (s := ⊤)
-      (by rw [Submodule.map_top]; exact Submodule.fg_of_fg_map_injective _ (Submodule.injective_subtype _)
-        (IsNoetherian.noetherian _))
+      (IsNoetherian.noetherian _)
       (by rw [top_inf_eq, hker]; exact Submodule.fg_span_singleton one)
     exact Module.finite_def.mpr hfg
   -- the obstruction side
@@ -93,7 +92,7 @@ theorem complexFibreAnalyticRiemannRochAt_of_nonneg [ConnectedSpace (ComplexRati
   have hT : (finrank ℂ (ComplexFibreRRIndex D → ℂ) : ℤ) = complexFibreAnalyticDivisorDeg D := by
     rw [Module.finrank_fintype_fun_eq_card]
     exact complexFibreRRIndex_card C σ hD
-  refine ⟨hLfin, LinearEquiv.finiteDimensional (complexFibreRRObstructionCoannihilatorEquiv hD dat), ?_⟩
+  refine ⟨hLfin, Module.Finite.equiv (complexFibreRRObstructionCoannihilatorEquiv hD dat), ?_⟩
   rw [hrange, hmapdim, hkerdim] at hrn
   rw [← hOmega, ← hT]
   change _ = _ - (finrank ℂ Forms : ℤ) + 1

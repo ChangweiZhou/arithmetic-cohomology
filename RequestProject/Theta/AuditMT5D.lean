@@ -6,6 +6,7 @@ import RequestProject.Theta.Surface.MarkingExistenceRank
 import RequestProject.Theta.Surface.MarkingExistenceFG
 import RequestProject.Theta.Surface.MarkingExistenceCharacters
 import RequestProject.Theta.Surface.WedgeIntegral
+import RequestProject.Theta.Surface.LoopAreaAnalytic
 
 /-! Axiom audit for MT5D (theta lane, follow-up 6). -/
 
@@ -100,3 +101,11 @@ example : (⊤ : WithTop ℕ∞) = ω := rfl
 #print axioms ArithCoh.Theta.formWedge_antisymm
 #print axioms ArithCoh.Theta.formWedge_add_exact
 #print axioms ArithCoh.Theta.formWedge_realPartForm
+-- L2(A) assembly (follow-up 12)
+#print axioms ArithCoh.Theta.exact_of_zero_periods
+#print axioms ArithCoh.Theta.realPartForm_comb_exact
+#print axioms ArithCoh.Theta.im_formInner_eq_cup
+#print axioms ArithCoh.Theta.isRealAreaMatrix_of_im
+#print axioms ArithCoh.Theta.isRealAreaMatrix_cupMatrix
+#print axioms ArithCoh.Theta.loopAreaIntegral_of_integral
+#print axioms ArithCoh.Theta.isRealAreaMatrix_cupMatrix_xSigma
