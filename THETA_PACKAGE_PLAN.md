@@ -1192,3 +1192,24 @@ Arakelov metric on Ω¹ from `arakelovGreenDiagonalRegularization_holds` and its
 the coefficient bookkeeping with `arakelovMuAr`; (b) order matching at the finitely many bad points (θ via `RiemannVanishingMult`,
 det via its zeros at the P_l, Green via the diagonal regularization) ⇒ log F is C² and harmonic in each variable; (c) done;
 then constancy in all variables ⇒ `FaltingsDeltaSpec` instance.
+
+### Status (follow-up 25, theta lane): D04 cut — bridge and Green factor
+
+- Bridge (step 1): no new code needed for charts. The partition-atlas charts are the frame charts (`S.chart k = φ k.val`, definitional),
+  `complexFibreScalarInChart f k.center = f ∘ (φ k).symm` (rfl), and `z ∈ (φ k).target` gives the global-chart target by `.1`;
+  forms: `complexFibreFormsEquivPartitionHolForms` (ComplexFibreArakelovGenusTheta).
+- `Surface/FaltingsDeltaGreen.lean` (8 s): **`laplacian_log_multiplicativeGreen_partition`**: off the pole,
+  Δ_w log G_q(φ_k⁻¹ w) = −2π A_k(w)/V (Mathlib Δ), from `faltingsElliptic_fibrePotential_chart_laplacian`.
+  AuditTheta7: 25 decls, 78 s, standard axioms.
+Remaining for the constancy theorem, in order:
+(2b) Laplacian in the pole variable: G_{P_k}(Q) as a function of P_k (`complexFibreMultiplicativeGreen_reciprocity` gives symmetry, then
+     reuse the lemma above).
+(2c) det-norm: define `detNorm` concretely as |det(ω_j(P_l))|·Π_l ‖dz‖_Ar(P_l) with ω an L²-ON basis and log‖dz‖_Ar = −H(z,z) for the
+     diagonal regularization H (`arakelovGreenDiagonalRegularization_holds`); its Laplacian in P_k is
+     4(H_{zz̄}+H_{zw̄}+H_{wz̄}+H_{ww̄}) on the diagonal: H_{zz̄}, H_{ww̄} from the Green Laplacian, the mixed terms from
+     `arakelovGreenBergmanIdentity_holds`; note these live in `arakelovOmegaChart`, a third chart family, so a chart-change step for
+     log‖dz‖ (|τ′| factor, harmonic) is needed.
+(2d) Coefficient check at A = arakelovMuAr: θ: −2π·Bergman (built: `laplacian_log_thetaNormJac_abelJacobi` + `formInner_normalizedBasis`),
+     Green and det terms must cancel it.
+(3) order matching at the finitely many bad points (`RiemannVanishingMult`, zeros of det at the P_l, log|z−w| singularities).
+(4) constancy (`chartHarmonic_const`, built) in each variable ⇒ `FaltingsDeltaSpec` instance.
