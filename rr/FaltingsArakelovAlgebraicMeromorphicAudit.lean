@@ -1,7 +1,7 @@
-import FaltingsArakelovAlgebraicMeromorphicDim
+import FaltingsArakelovAlgebraicMeromorphicCurrent
 
 /-! Axiom audit for `FaltingsArakelovAlgebraicMeromorphic{Points,Continuity,Centres,Dim}`
-(M5b-close). -/
+(M5b-close), and `FaltingsArakelovAlgebraicMeromorphicCurrent`. -/
 open ArithCoh.Faltings.RR ArithCoh.Faltings.RiemannRochConstruction
 
 #print axioms arakelovStalk_algebraMap_germ_eq
@@ -52,3 +52,10 @@ open ArithCoh.Faltings.RR ArithCoh.Faltings.RiemannRochConstruction
 #print axioms arakelovPrincipalLogAbsContinuous_holds
 #print axioms arakelovPrincipalFiniteProduct_of_normFormula
 #print axioms arakelovPrincipal_pair_eq_zero_of_current_normFormula
+#print axioms arakelovChartLog_mul_smooth_integrable
+#print axioms arakelovHarmonic_test_integral_zero
+#print axioms arakelovDivisor_sum_eq_single
+#print axioms arakelovCur_ae_ne
+#print axioms arakelovLog_localCurrent
+#print axioms arakelovLog_current_of_localForm
+#print axioms arakelovPrincipalLogAbsCurrent_of_localForm

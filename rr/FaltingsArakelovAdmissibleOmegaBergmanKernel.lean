@@ -201,6 +201,155 @@ theorem arakelovBergEta_dpartial_near_pole {x : Pt} {N : Set ℂ} {H : ℂ × �
   · exact (hd.comp z hTd.complexToReal_fderiv.differentiableAt).congr_of_eventuallyEq hev
   · rw [arakelovDpartial_eq_of_eventuallyEq hev, arakelovDpartial_comp_of_hasDerivAt hd hTd, hval]
 
+/-- The pole of `θ_w` lies in the source of the transition to the chart `x`. -/
+theorem arakelovBerg_pole_mem {x : Pt} {N : Set ℂ} {H : ℂ × ℂ → ℝ}
+    (hR : ArakelovGreenRegularPartOn C σ hSmooth P A hConnected x N H) {w : ℂ} (hw : w ∈ N)
+    (j : Ix) {z : ℂ} (hz : z ∈ (Φ j).target) (hp : (Φ j).symm z = (Φ (ix x)).symm w) :
+    z ∈ ((Φ j).symm.trans (Φ (ix x))).source ∧ ((Φ j).symm.trans (Φ (ix x))) z = w := by
+  have hwt : w ∈ (Φ (ix x)).target := hR.2.1 hw
+  refine ⟨⟨hz, ?_⟩, ?_⟩
+  · change (Φ j).symm z ∈ (Φ (ix x)).source
+    rw [hp]
+    exact (Φ (ix x)).map_target hwt
+  · change (Φ (ix x)) ((Φ j).symm z) = w
+    rw [hp]
+    exact (Φ (ix x)).right_inv hwt
+
+/-- **The kernel coefficients are holomorphic** on every chart target. -/
+theorem arakelovBergCoeff_differentiableAt (hJ1 : ArakelovGreenOffDiagonalContinuity C σ hSmooth P A hConnected) {x : Pt} {N : Set ℂ}
+    {H : ℂ × ℂ → ℝ} (hR : ArakelovGreenRegularPartOn C σ hSmooth P A hConnected x N H) {w : ℂ}
+    (hw : w ∈ N)
+    (j : Ix) {z : ℂ} (hz : z ∈ (Φ j).target) :
+    DifferentiableAt ℂ (arakelovBergCoeff C σ hSmooth P A hConnected x H w j) z := by
+  have hwt : w ∈ (Φ (ix x)).target := hR.2.1 hw
+  by_cases hp : (Φ j).symm z = (Φ (ix x)).symm w
+  · obtain ⟨hzT, hTz⟩ := arakelovBerg_pole_mem hR hw j hz hp
+    let T := (Φ j).symm.trans (Φ (ix x))
+    have hTa : AnalyticAt ℂ T z :=
+      (complexFibreLineFrameChart_transition_analyticOnNhd_both C₀ σ hSmooth _ j (ix x)).1 z hzT
+    have hTN : T z ∈ N := by rw [hTz]; exact hw
+    have hTc : ContinuousAt T z := hTa.continuousAt
+    have hev : arakelovBergCoeff C σ hSmooth P A hConnected x H w j =ᶠ[𝓝 z]
+        fun z' => arakelovMixedWirtinger (fun p => (H p : ℂ)) (T z', w) * deriv T z' := by
+      filter_upwards [T.open_source.mem_nhds hzT, hTc.preimage_mem_nhds (hR.1.mem_nhds hTN)]
+        with z' h1 h2
+      unfold arakelovBergCoeff
+      rw [if_pos (show z' ∈ (Φ j).target from h1.1)]
+      by_cases hp' : (Φ j).symm z' = (Φ (ix x)).symm w
+      · rw [if_pos hp']
+      · rw [if_neg hp']
+        exact (arakelovBergEta_dpartial_near_pole hR hw j h1 h2 hp').2
+    refine DifferentiableAt.congr_of_eventuallyEq ?_ hev
+    have hk := arakelovGreenMixedKernel_differentiableAt_fst C σ hSmooth P A hConnected hR hTN hw
+    exact (hk.comp z hTa.differentiableAt).mul hTa.deriv.differentiableAt
+  · have hct : ContinuousAt (Φ j).symm z := (Φ j).continuousAt_symm hz
+    have hev : arakelovBergCoeff C σ hSmooth P A hConnected x H w j =ᶠ[𝓝 z]
+        fun z' => arakelovMixedWirtinger
+          (fun p => ((arakelovBergL C σ hSmooth P A hConnected x j p : ℝ) : ℂ)) (z', w) := by
+      filter_upwards [(Φ j).open_target.mem_nhds hz, hct.eventually_ne hp] with z' h1 h2
+      unfold arakelovBergCoeff
+      rw [if_pos h1, if_neg h2]
+      exact arakelovBergEta_dpartial_eq j ((arakelovBergL_contDiffAt hJ1 hR hw j h1 h2).of_le
+        (by decide : (2 : WithTop ℕ∞) ≤ ∞))
+    exact (arakelovBergL_mixed_differentiableAt hJ1 hR hw j hz hp).congr_of_eventuallyEq hev
+
+/-- **The kernel coefficients transform as a one-form.** -/
+theorem arakelovBergCoeff_transition (hJ1 : ArakelovGreenOffDiagonalContinuity C σ hSmooth P A hConnected) {x : Pt} {N : Set ℂ}
+    {H : ℂ × ℂ → ℝ} (hR : ArakelovGreenRegularPartOn C σ hSmooth P A hConnected x N H) {w : ℂ}
+    (hw : w ∈ N) (i j : Ix) {z : ℂ}
+    (hz : z ∈ ((Φ i).symm.trans (Φ j)).source) :
+    arakelovBergCoeff C σ hSmooth P A hConnected x H w i z =
+      arakelovBergCoeff C σ hSmooth P A hConnected x H w j (((Φ i).symm.trans (Φ j)) z) *
+        deriv ((Φ i).symm.trans (Φ j)) z := by
+  let Tij := (Φ i).symm.trans (Φ j)
+  have hzi : z ∈ (Φ i).target := hz.1
+  have hzj : (Φ i).symm z ∈ (Φ j).source := hz.2
+  have hTt : Tij z ∈ (Φ j).target := (Φ j).map_source hzj
+  have hsy : (Φ j).symm (Tij z) = (Φ i).symm z := (Φ j).left_inv hzj
+  have hTa : AnalyticAt ℂ Tij z :=
+    (complexFibreLineFrameChart_transition_analyticOnNhd_both C₀ σ hSmooth _ i j).1 z hz
+  have hTd : HasDerivAt Tij (deriv Tij z) z := hTa.differentiableAt.hasDerivAt
+  have hcomp : ∀ᶠ z' in 𝓝 z, (Φ j).symm (Tij z') = (Φ i).symm z' := by
+    filter_upwards [Tij.open_source.mem_nhds hz] with z' hz'
+    exact (Φ j).left_inv hz'.2
+  unfold arakelovBergCoeff
+  rw [if_pos hzi, if_pos hTt, hsy]
+  by_cases hp : (Φ i).symm z = (Φ (ix x)).symm w
+  · rw [if_pos hp, if_pos hp]
+    let Tix := (Φ i).symm.trans (Φ (ix x))
+    let Tjx := (Φ j).symm.trans (Φ (ix x))
+    obtain ⟨hzT, -⟩ := arakelovBerg_pole_mem hR hw i hzi hp
+    have hTjs : Tij z ∈ Tjx.source := ⟨hTt, by
+      change (Φ j).symm (Tij z) ∈ (Φ (ix x)).source
+      rw [hsy]; exact hzT.2⟩
+    have hval : Tix z = Tjx (Tij z) := by
+      change (Φ (ix x)) ((Φ i).symm z) = (Φ (ix x)) ((Φ j).symm (Tij z))
+      rw [hsy]
+    have hev : Tix =ᶠ[𝓝 z] Tjx ∘ Tij := by
+      filter_upwards [hcomp] with z' hz'
+      change (Φ (ix x)) ((Φ i).symm z') = (Φ (ix x)) ((Φ j).symm (Tij z'))
+      rw [hz']
+    have hJa : AnalyticAt ℂ Tjx (Tij z) :=
+      (complexFibreLineFrameChart_transition_analyticOnNhd_both C₀ σ hSmooth _ j (ix x)).1 _ hTjs
+    have hder : deriv Tix z = deriv Tjx (Tij z) * deriv Tij z := by
+      rw [hev.deriv_eq, deriv_comp z hJa.differentiableAt hTa.differentiableAt]
+    change arakelovMixedWirtinger (fun p => (H p : ℂ)) (Tix z, w) * deriv Tix z =
+      arakelovMixedWirtinger (fun p => (H p : ℂ)) (Tjx (Tij z), w) * deriv Tjx (Tij z) *
+        deriv Tij z
+    rw [hval, hder, mul_assoc]
+  · rw [if_neg hp, if_neg hp]
+    have hne : (Φ j).symm (Tij z) ≠ (Φ (ix x)).symm w := by rw [hsy]; exact hp
+    have hLj := arakelovBergL_contDiffAt hJ1 hR hw j hTt hne
+    have hd : DifferentiableAt ℝ
+        (fun z' => arakelovBergEta C σ hSmooth P A hConnected x w ((Φ j).symm z')) (Tij z) :=
+      (arakelovDbarSlice_contDiffAt hLj).differentiableAt (by simp)
+    have hev : (fun z' => arakelovBergEta C σ hSmooth P A hConnected x w ((Φ i).symm z')) =ᶠ[𝓝 z]
+        (fun z' => arakelovBergEta C σ hSmooth P A hConnected x w ((Φ j).symm z')) ∘ Tij := by
+      filter_upwards [hcomp] with z' hz'
+      change _ = arakelovBergEta C σ hSmooth P A hConnected x w ((Φ j).symm (Tij z'))
+      rw [hz']
+    rw [arakelovDpartial_eq_of_eventuallyEq hev, arakelovDpartial_comp_of_hasDerivAt hd hTd]
+
+/-- **`θ_w` as an actual holomorphic one-form.** -/
+def arakelovBergmanKernelForm (hJ1 : ArakelovGreenOffDiagonalContinuity C σ hSmooth P A hConnected) {x : Pt} {N : Set ℂ}
+    {H : ℂ × ℂ → ℝ} (hR : ArakelovGreenRegularPartOn C σ hSmooth P A hConnected x N H) {w : ℂ}
+    (hw : w ∈ N) :
+    ComplexFibreHolomorphicOneFormEnergySection C₀ σ hSmooth P :=
+  (⟨fun j z => arakelovBergCoeff C σ hSmooth P A hConnected x H w j z,
+    ⟨fun j => DifferentiableOn.analyticOnNhd
+        (fun z hz => (arakelovBergCoeff_differentiableAt hJ1 hR hw j hz).differentiableWithinAt)
+        (Φ j).open_target,
+      fun i j z hz => arakelovBergCoeff_transition hJ1 hR hw i j hz,
+      fun j z hz => by
+        change arakelovBergCoeff C σ hSmooth P A hConnected x H w j z = 0
+        unfold arakelovBergCoeff
+        rw [if_neg hz]⟩⟩ : ComplexFibreUnitCorrectedHolomorphicOneForms C₀ σ hSmooth)
+
+/-- **Its chart-`x` coefficient on `N` is `∂_z ∂̄_w H(·, w)`.** -/
+theorem arakelovBergmanKernelForm_val_chart (hJ1 : ArakelovGreenOffDiagonalContinuity C σ hSmooth P A hConnected) {x : Pt} {N : Set ℂ}
+    {H : ℂ × ℂ → ℝ} (hR : ArakelovGreenRegularPartOn C σ hSmooth P A hConnected x N H) {w : ℂ}
+    (hw : w ∈ N) {z : ℂ} (hz : z ∈ N) :
+    (arakelovBergmanKernelForm hJ1 hR hw).val (ix x) z =
+      arakelovMixedWirtinger (fun p => (H p : ℂ)) (z, w) := by
+  have hzt : z ∈ (Φ (ix x)).target := hR.2.1 hz
+  change arakelovBergCoeff C σ hSmooth P A hConnected x H w (ix x) z = _
+  unfold arakelovBergCoeff
+  rw [if_pos hzt]
+  by_cases hp : (Φ (ix x)).symm z = (Φ (ix x)).symm w
+  · rw [if_pos hp]
+    have hzw : z = w := (Φ (ix x)).symm.injOn hzt (hR.2.1 hw) hp
+    let T := (Φ (ix x)).symm.trans (Φ (ix x))
+    have hzT : z ∈ T.source := ⟨hzt, (Φ (ix x)).map_target hzt⟩
+    have hTz : T z = z := (Φ (ix x)).right_inv hzt
+    have hev : T =ᶠ[𝓝 z] id := by
+      filter_upwards [(Φ (ix x)).open_target.mem_nhds hzt] with z' hz'
+      exact (Φ (ix x)).right_inv hz'
+    change arakelovMixedWirtinger (fun p => (H p : ℂ)) (T z, w) * deriv T z = _
+    rw [hTz, hev.deriv_eq, deriv_id, mul_one]
+  · rw [if_neg hp]
+    have hzw : z ≠ w := fun h => hp (by rw [h])
+    exact (arakelovBergEta_chart_dpartial hR hw hz hzw).2
+
 end Kernel
 
 end ArithCoh.Faltings.RiemannRochConstruction

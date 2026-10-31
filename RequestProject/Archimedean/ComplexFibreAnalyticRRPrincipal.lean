@@ -92,12 +92,12 @@ theorem complexFibreRR_order_transfer {i j : I} {Fi Fj A : ℂ → ℂ} {z : ℂ
   refine ⟨?_, ?_⟩
   · rw [meromorphicOrderAt_congr (heq.filter_mono nhdsWithin_le_nhds),
       meromorphicOrderAt_mul_of_ne_zero hA hA0, meromorphicOrderAt_comp_of_deriv_ne_zero hT hT']
-  · rw [meromorphicAt_congr (heq.filter_mono nhdsWithin_le_nhds), ← meromorphicAt_comp_iff_of_deriv_ne_zero hT hT']
+  · rw [MeromorphicAt.meromorphicAt_congr (heq.filter_mono nhdsWithin_le_nhds), ← meromorphicAt_comp_iff_of_deriv_ne_zero hT hT']
     constructor
     · intro h
       have := (hA.inv hA0).meromorphicAt.mul h
       refine this.congr ?_
-      filter_upwards [hA.continuousAt.eventually_ne hA0] with w hw
+      filter_upwards [nhdsWithin_le_nhds (hA.continuousAt.eventually_ne hA0)] with w hw
       change (A w)⁻¹ * (A w * _) = _
       rw [← mul_assoc, inv_mul_cancel₀ hw, one_mul]
     · intro h

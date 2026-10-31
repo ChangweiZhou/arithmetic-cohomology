@@ -116,7 +116,7 @@ theorem faltingsLambdaWord_drop_isometry
   rw [faltingsLambdaWordDrop_det]
   exact (S.insertV d a t h x).symm
 
-set_option maxHeartbeats 4000000 in
+set_option maxHeartbeats 1000000 in
 /-- **Two-step coherence for horizontal primes (research-scale input of T1-W).** For two
 distinct horizontal primes a ≠ b, inserting b after a equals inserting a after b,
 transported along the actual head swap. -/
@@ -132,7 +132,7 @@ def FaltingsLambdaHorizontalSwap : Prop :=
         (faltingsLambdaSignedPowerNorm C hregular hdim hSmooth w Pw Aw hCw a ha d (b :: t)
           (faltingsLambdaSignedPowerNorm C hregular hdim hSmooth w Pw Aw hCw b hb d t η)).val x
 
-set_option maxHeartbeats 4000000 in
+set_option maxHeartbeats 1000000 in
 /-- **Naturality of the horizontal head insertion (input of T1-W).** For a horizontal prime
 a and a move E : Tail[d, l]_w ≅ Tail[d, m]_w, inserting a commutes with E:
 `ins_a (E^* η) = (lift a E)^* (ins_a η)`. -/
@@ -150,7 +150,49 @@ def FaltingsLambdaHorizontalLiftNatural : Prop :=
 namespace FaltingsLambdaMetric
 variable {C hregular hdim hSmooth w Pw Aw hCw}
 
-set_option maxHeartbeats 4000000 in
+/-- The swap hypothesis of the generic theorem, for the words of S. -/
+theorem move_swap {ν0 : PK (CL (SheafOfModules.unit C.X.ringCatSheaf))}
+    (S : FaltingsLambdaMetric C hregular hdim hSmooth w Pw Aw hCw ν0)
+    (hSW : FaltingsLambdaHorizontalSwap C hregular hdim hSmooth w Pw Aw hCw)
+    (d : (faltingsLambdaPrime%) C →₀ ℤ) (a b : Prime) (t : List Prime)
+    (ha : (C.f a.1).asIdeal = ⊥) (hb : (C.f b.1).asIdeal = ⊥) (hab : a ≠ b)
+    (y : pointLambda C w.embedding (CL (Tail[d, a :: b :: t]))) :
+    (S.word d (b :: a :: t)).val (faltingsLambdaWordDet C w
+      ((faltingsLambdaWordSystem C hregular hdim w d).swap a b t) y) =
+        (S.word d (a :: b :: t)).val y := by
+  have L := (S.insertH d b (a :: t) hb).trans (congrArg
+    (faltingsLambdaSignedPowerNorm C hregular hdim hSmooth w Pw Aw hCw b hb d (a :: t))
+    (S.insertH d a t ha))
+  have R := (S.insertH d a (b :: t) ha).trans (congrArg
+    (faltingsLambdaSignedPowerNorm C hregular hdim hSmooth w Pw Aw hCw a ha d (b :: t))
+    (S.insertH d b t hb))
+  exact (congrArg (fun P : PK (CL (Tail[d, b :: a :: t])) => P.val (faltingsLambdaWordDet C w
+      ((faltingsLambdaWordSystem C hregular hdim w d).swap a b t) y)) L).trans
+    ((hSW d a b ha hb hab t (S.word d t) y).trans
+      (congrArg (fun P : PK (CL (Tail[d, a :: b :: t])) => P.val y) R).symm)
+
+/-- The lift hypothesis of the generic theorem, for the words of S. -/
+theorem move_lift {ν0 : PK (CL (SheafOfModules.unit C.X.ringCatSheaf))}
+    (S : FaltingsLambdaMetric C hregular hdim hSmooth w Pw Aw hCw ν0)
+    (hNAT : FaltingsLambdaHorizontalLiftNatural C hregular hdim hSmooth w Pw Aw hCw)
+    (d : (faltingsLambdaPrime%) C →₀ ℤ) (a : Prime) (ha : (C.f a.1).asIdeal = ⊥)
+    {l m : List Prime} (e : CL (Tail[d, l]) ≅ CL (Tail[d, m]))
+    (he : FaltingsLambdaWordIsMove C hregular hdim w d e)
+    (ih : ∀ x, (S.word d m).val (faltingsLambdaWordDet C w e x) = (S.word d l).val x)
+    (y : pointLambda C w.embedding (CL (Tail[d, a :: l]))) :
+    (S.word d (a :: m)).val (faltingsLambdaWordDet C w
+      (faltingsLambdaWordLift C hregular hdim w d a e) y) = (S.word d (a :: l)).val y := by
+  have hl : S.word d l = FiniteSignedNormCore.actualRRPullNorm C w.embedding
+      (faltingsLambdaWordDet C w e) (S.word d m) :=
+    Subtype.ext (funext fun x => (ih x).symm)
+  have L := S.insertH d a m ha
+  have R := (S.insertH d a l ha).trans (congrArg
+    (faltingsLambdaSignedPowerNorm C hregular hdim hSmooth w Pw Aw hCw a ha d l) hl)
+  exact (congrArg (fun P : PK (CL (Tail[d, a :: m])) => P.val (faltingsLambdaWordDet C w
+      (faltingsLambdaWordLift C hregular hdim w d a e) y)) L).trans
+    ((hNAT d a ha e he (S.word d m) y).symm.trans
+      (congrArg (fun P : PK (CL (Tail[d, a :: l])) => P.val y) R).symm)
+
 /-- Under the two isolated inputs, every move is an isometry for the words of a d3
 metric. -/
 theorem move_isometry {ν0 : PK (CL (SheafOfModules.unit C.X.ringCatSheaf))}
@@ -160,31 +202,14 @@ theorem move_isometry {ν0 : PK (CL (SheafOfModules.unit C.X.ringCatSheaf))}
     (d : (faltingsLambdaPrime%) C →₀ ℤ) {l m : List Prime}
     {E : CL (Tail[d, l]) ≅ CL (Tail[d, m])} (hE : FaltingsLambdaWordIsMove C hregular hdim w d E)
     (x : pointLambda C w.embedding (CL (Tail[d, l]))) :
-    (S.word d m).val (faltingsLambdaWordDet C w E x) = (S.word d l).val x := by
-  refine WordMoveSystem.IsMove.preserves (faltingsLambdaWordSystem C hregular hdim w d)
-    (fun l => (S.word d l).val) ?_ ?_ ?_ hE x
-  · intro a b t ha hb hab y
-    have ha1 : (C.f a.1).asIdeal = ⊥ := not_not.mp ha
-    have hb1 : (C.f b.1).asIdeal = ⊥ := not_not.mp hb
-    change (S.word d (b :: a :: t)).val (faltingsLambdaWordDet C w
-      ((faltingsLambdaWordSystem C hregular hdim w d).swap a b t) y) =
-        (S.word d (a :: b :: t)).val y
-    rw [S.insertH d b (a :: t) hb1, S.insertH d a t ha1, S.insertH d a (b :: t) ha1,
-      S.insertH d b t hb1]
-    exact hSW d a b ha1 hb1 hab t (S.word d t) y
-  · intro a t h y
-    exact faltingsLambdaWord_drop_isometry C hregular hdim hSmooth w Pw Aw hCw S d a t h y
-  · intro a l m e ha he ih y
-    have ha1 : (C.f a.1).asIdeal = ⊥ := not_not.mp ha
-    change (S.word d (a :: m)).val (faltingsLambdaWordDet C w
-      (faltingsLambdaWordLift C hregular hdim w d a e) y) = (S.word d (a :: l)).val y
-    have hl : S.word d l = FiniteSignedNormCore.actualRRPullNorm C w.embedding
-        (faltingsLambdaWordDet C w e) (S.word d m) :=
-      Subtype.ext (funext fun x => (ih x).symm)
-    rw [S.insertH d a m ha1, S.insertH d a l ha1, hl]
-    exact (hNAT d a ha1 e he (S.word d m) y).symm
+    (S.word d m).val (faltingsLambdaWordDet C w E x) = (S.word d l).val x :=
+  WordMoveSystem.IsMove.preserves (faltingsLambdaWordSystem C hregular hdim w d)
+    (fun l => (S.word d l).val)
+    (fun a b t ha hb hab y => S.move_swap hSW d a b t (not_not.mp ha) (not_not.mp hb) hab y)
+    (fun a t h y => faltingsLambdaWord_drop_isometry C hregular hdim hSmooth w Pw Aw hCw S d a t h y)
+    (fun a _ _ e ha he ih y => S.move_lift hNAT d a (not_not.mp ha) e he ih y) hE x
 
-set_option maxHeartbeats 4000000 in
+set_option maxHeartbeats 1000000 in
 /-- **Word independence of the per-place norms (T1-W), under the two isolated inputs.**
 For two duplicate-free words l, m covering the support of d, whose horizontal letters have
 nonzero coefficients, there are moves e : Tail[d, l]_w → Tail[d, n]_w and
@@ -213,7 +238,7 @@ theorem word_independent {ν0 : PK (CL (SheafOfModules.unit C.X.ringCatSheaf))}
   rw [← S.move_isometry hSW hNAT d hf, LinearEquiv.apply_symm_apply,
     S.move_isometry hSW hNAT d he]
 
-set_option maxHeartbeats 4000000 in
+set_option maxHeartbeats 1000000 in
 /-- **Word independence against λ(O(D)) (T1-W).** The norm `N (d, 0)` on λ(O(D)) (fixed
 word `d.support.toList`) is the norm of any duplicate-free word l covering the support with
 nonzero horizontal coefficients, transported by moves. -/

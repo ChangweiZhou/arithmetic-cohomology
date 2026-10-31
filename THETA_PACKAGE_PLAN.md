@@ -821,3 +821,38 @@ Built: `Theta/Surface/MarkingExistenceRank.lean` (9 s, lb.sh OK; audit 55 decls,
 **`loopLatticeRank_of_fg_of_characters : LoopPeriodsFG S → LoopCharactersRealizable S → HodgeDecompositionExistsSmooth S →
 LoopLatticeRank S`** (compact T2 preconnected nonempty), and `loopLatticeRank_xSigma_of_fg_of_characters` (Hodge built on X_σ).
 Next: `MarkingExistenceFG.lean` (step 1, design above), then `MarkingExistenceCharacters.lean` (step 2).
+
+### Status (follow-up 9b): step 1 DONE; refined design for step 2
+
+Built: `Theta/Surface/MarkingExistenceFG.lean` (6 s, lb.sh OK; audit 60 decls, standard axioms): `ChartBall` (V ⊆ Kb ⊆ V'),
+`segPsi`/`ptPsi` (segment period functionals, primitives: `segPsi_hasDerivAt`), `transitionFun` + `transitionFun_eventually_eq`
+(locally constant), `finite_image_of_eventually_const`, `exists_finite_cover`, `transitionGroup`, `segClaim_short/trans/unit`
+(Lebesgue subdivision), `chainIntegral_mem_transitionGroup`, **`loopPeriodsFG : LoopPeriodsFG S`** (compact T2, any atlas), and
+**`loopLatticeRank_of_characters : LoopCharactersRealizable S → HodgeDecompositionExistsSmooth S → LoopLatticeRank S`**.
+
+**Step 2 design (next worker start here; no spanning tree / edge loops needed).**
+1. Extend `χ : Λ →+ ℝ` to `χ̃ : (holForms S →ₗ[ℂ] ℂ) →+ ℝ` (ℝ is divisible, hence an injective ℤ-module; Mathlib Baer /
+   `Module.Baer.injective` or `AddCommGroup` divisible ⇒ injective). Set `c B B' x = χ̃ (transitionFun B B' x)`: locally constant on
+   `V' B ∩ V' B'` (from `transitionFun_eventually_eq`) and an *exact* cocycle `c B B' + c B' B'' = c B B''` (telescoping of `ptPsi`).
+2. Smooth partition `ρ` on `M` subordinate to `{V' B}_{B ∈ t}` (Mathlib `SmoothPartitionOfUnity.exists_isSubordinate` with
+   `atlasIsManifoldReal`; chart smoothness via `chartSmooth_of_contMDiff` in Stokes.lean). `f_B := −Σ_{B''} ρ_{B''} · c B'' B` is
+   C^∞ on `V' B` and `f_B − f_{B'} = c B B'` there (cocycle; `Σρ = 1`).
+3. `α_i(w) := fderiv ℝ (f_{B} ∘ (chart i).symm) w` for any `B ∈ t` with `symm w ∈ V' B` (independent: differences locally constant);
+   `SmoothRealForm` (smooth, cocycle by the chain rule as in `hodgeCoef_transition`, closed by symmetry of second derivatives).
+4. Periods: generalise `segClaim_*` to an additive group `A` with subgroup `Γ`, potentials `H_B : M → A`, segment values additive
+   in intervals and equal to `H_{B₀}(P b) − H_{B₀}(P a)` on short pieces, transitions in `Γ`. Apply with `A = V* × ℝ`,
+   `H_B = (ptPsi B, f_B)`, `Γ = graph(χ̃)` (since `f_B − f_{B'} = χ̃ (ptPsi B − ptPsi B')`): the loop value
+   `(chainIntegral γ, α-period γ) ∈ Γ`, i.e. `α.chainPeriod γ.chain = χ(γ)`. Est. 0.6–0.9k lines.
+
+### Status (follow-up 9c): step 2 DONE — L1 proved on X_σ
+
+Built: `Theta/Surface/MarkingExistenceCharacters.lean` (10 s, lb.sh OK; audit 67 decls, standard axioms only). Route as in 9b, no edge loops:
+`exists_extend_character` (Baer, ℝ divisible), `fB`/`fGlob`/`fB_eq` (`fB B = F + χ' ∘ ptPsi B`), `fB_contDiffAt`, `fderiv_fB_eq`,
+`charCoeff`/`charForm` (a `SmoothRealForm`), `charForm_isClosedForm`, `charClaim_short/trans/unit` (Lebesgue subdivision),
+`charForm_chainPeriod : α.chainPeriod γ.chain = χ' (chainIntegral S γ)`, **`loopCharactersRealizable : LoopCharactersRealizable S`**
+(compact T2, any atlas), `loopLatticeRank_of_hodge : HodgeDecompositionExistsSmooth S → LoopLatticeRank S`, and
+**`loopLatticeRank_xSigma [Nonempty X_σ] (hConnected) : LoopLatticeRank (complexFibrePartitionHolAtlas C σ hSmooth P)`**.
+`LoopPeriodsDiscrete` itself was not needed (L1 is proved as `rank Λ = 2g` directly; discreteness follows since a ℤ-basis of
+size 2g spanning the 2g-dim real space is an ℝ-basis — not formalised).
+Remaining for T6 on X_σ: L2 (`LoopAreaIntegral`), L3 (`LoopAreaUnimodular`), L6 (`PrimitiveEmbeddable`). Abstract atlas: only
+`HodgeDecompositionExistsSmooth S` is missing for L1.

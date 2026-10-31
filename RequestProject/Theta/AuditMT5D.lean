@@ -3,6 +3,8 @@ import RequestProject.Theta.Surface.DolbeaultReduction
 import RequestProject.Theta.Surface.DolbeaultXSigma
 import RequestProject.Theta.Surface.MarkingExistenceLattice
 import RequestProject.Theta.Surface.MarkingExistenceRank
+import RequestProject.Theta.Surface.MarkingExistenceFG
+import RequestProject.Theta.Surface.MarkingExistenceCharacters
 
 /-! Axiom audit for MT5D (theta lane, follow-up 6). -/
 
@@ -73,3 +75,18 @@ example : (⊤ : WithTop ℕ∞) = ω := rfl
 #print axioms ArithCoh.Theta.exists_holForm_of_closed
 #print axioms ArithCoh.Theta.loopLatticeRank_of_fg_of_characters
 #print axioms ArithCoh.Theta.loopLatticeRank_xSigma_of_fg_of_characters
+-- Step 1: finite generation (follow-up 9)
+#print axioms ArithCoh.Theta.transitionFun_eventually_eq
+#print axioms ArithCoh.Theta.segClaim_unit
+#print axioms ArithCoh.Theta.chainIntegral_mem_transitionGroup
+#print axioms ArithCoh.Theta.loopPeriodsFG
+#print axioms ArithCoh.Theta.loopLatticeRank_of_characters
+-- Step 2: characters are periods; L1 (follow-up 9)
+#print axioms ArithCoh.Theta.exists_extend_character
+#print axioms ArithCoh.Theta.charForm
+#print axioms ArithCoh.Theta.charForm_isClosedForm
+#print axioms ArithCoh.Theta.charForm_chainPeriod
+#print axioms ArithCoh.Theta.loopCharactersRealizable
+#print axioms ArithCoh.Theta.loopLatticeRank_of_hodge
+#print axioms ArithCoh.Theta.loopLatticeRank_xSigma
+#check @ArithCoh.Theta.loopLatticeRank_xSigma
