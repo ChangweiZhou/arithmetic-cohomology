@@ -362,16 +362,16 @@ theorem isRealAreaMatrix_cupMatrix [CompactSpace M] [T2Space M] [PreconnectedSpa
   ⟨cupMatrix_antisymm b _, isRealAreaMatrix_of_im _ _ P.toChartPartition
     (im_formInner_eq_cup b hH P)⟩
 
-/-- **L2 from integrality**: if every cup matrix of a ℤ-basis has integer entries, L2 holds. -/
+/-- **L2 from integrality**: if for every ℤ-basis the cup matrix, computed with *some* smooth chart
+partition, has integer entries, L2 holds. -/
 theorem loopAreaIntegral_of_integral [CompactSpace M] [T2Space M] [PreconnectedSpace M]
     [Nonempty M] (hH : HodgeDecompositionExistsSmooth S)
-    (hint : ∀ (b : Module.Basis (Fin (2 * genus S)) ℤ (loopPeriods S)) (P : SmoothChartPartition S),
-      ∃ K : Matrix (Fin (2 * genus S)) (Fin (2 * genus S)) ℤ,
+    (hint : ∀ b : Module.Basis (Fin (2 * genus S)) ℤ (loopPeriods S),
+      ∃ (P : SmoothChartPartition S) (K : Matrix (Fin (2 * genus S)) (Fin (2 * genus S)) ℤ),
         K.map ((↑) : ℤ → ℝ) = cupMatrix b P.toChartPartition) :
     LoopAreaIntegral S := by
   intro b
-  obtain ⟨P⟩ := exists_smoothChartPartition S
-  obtain ⟨K, hK⟩ := hint b P
+  obtain ⟨P, K, hK⟩ := hint b
   obtain ⟨hanti, hβ, hα⟩ := isRealAreaMatrix_cupMatrix hH b P
   have hcast : ∀ r s, ((K r s : ℝ) : ℂ) = ((K r s : ℤ) : ℂ) := fun r s => by push_cast; rfl
   have hmap : (cupMatrix b P.toChartPartition).map ((↑) : ℝ → ℂ) = K.map (Int.castRingHom ℂ) := by
