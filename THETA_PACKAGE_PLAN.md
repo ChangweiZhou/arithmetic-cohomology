@@ -554,3 +554,73 @@ remain the research-scale core.
    `LoopIntersectionUnimodular`), so that `T6a` becomes `L1 ∧ L2 ∧ L3 → Nonempty (PeriodMarking S κ)` with
    `card κ = genus`.
 4. Coordinate the `ChainMarking` refactor of T4–T10 with Jorgenson.
+
+## T6 follow-up (2026-10-31): are embedded loops or a dissection needed on T6→T8→T10→M8c?
+
+**Answer: no** [M, the route below; every Lean input it names is checked [C] in the tree]. On the critical path,
+`ChainMarking`/`PeriodMarking` (α, β, γ) suffices once three tools are added: the residue theorem on `M`,
+period-free primitives, and the θ-metric corrections. Embedded loops are needed only for T6b, the spin
+characteristic `spinQuadratic`, IsSpinCharacteristic and T11. With the spin characteristic in Abel form, none of
+these is on the M8c path. A canonical dissection is needed **nowhere**. The one topological input that remains
+is T6a itself (L1–L3: lattice rank, integrality, unimodularity). The theta function needs it, because a
+principal polarisation is exactly unimodularity.
+
+### The tools that replace the polygon
+
+- **(R) The residue theorem on M, for smooth (1,0)-forms.** Let `η` be a (1,0)-form, smooth on `M ∖ P` with `P`
+  finite, and of the form (meromorphic)·(smooth) near `P`. Then `Σ_{p∈P} res_p η = (1/2πi) ∫_M ∂̄η`. Proof:
+  apply the global Stokes theorem (H2-global, in progress in Stokes.lean) to `η` minus cut-offs of its principal
+  parts; the planar residue at one point is a polar-coordinate computation. Size 2–4k, medium risk.
+- **(P) Primitives of period-free forms.** If a closed smooth 1-form `α` has `chainPeriod = 0` on every
+  `ChartLoop`, then `F_α(p) = ∫_{p₀}^p α`, along any chart chain, is a well-defined smooth function on `M`. This
+  is the `abelJacobi` pattern, with `exists_chain_sub` and `exists_chartChain` [C]. Size 0.5–1k, low risk.
+- **(θ) Single-valued corrections.** By (γ), every chart loop `γ` has coefficients `(m, n)` with `∫_γ ω = m + Ωn`
+  on the normalised basis, and by `riemannTheta_add_period` [C] the local lift of `θ(AJ − e)` changes by
+  `exp(−πi nᵀΩn − 2πi nᵀ(AJ − e))`. Put `Y = Im Ω`. The smooth multivalued function `y(p) = Y⁻¹ Im AJ(p)`
+  changes by exactly `n`. Hence:
+  - `‖θ‖²(AJ − e) = |θ|² exp(−2π (Im)ᵀ Y⁻¹ (Im))` is a genuine function on `M`;
+  - `∂_{e_k} log θ(AJ − e) − 2πi·y_k`-type expressions are single-valued.
+  Only (γ) and `periodLattice_eq_span_loopPeriods` [C] are used, never an intersection number of two loops.
+
+### The steps, from a chain marking
+
+| Step | Polygon-free argument | Uses | Size, risk |
+|---|---|---|---|
+| T7-deg `ThetaPullbackDegree` | `u = log‖θ‖²(AJ − e)` is a function on `M`, with `u = ord·log|z − p|² + smooth` at the zeros. By (R), `Σ ord = (i/2π) ∫_M ∂̄∂u_smooth`. The chart calculus gives `∂̄∂u = (π/2)·Σ_{jk} (Y⁻¹)_{jk} ω_j ∧ ω̄_k`, up to the normalisation to be fixed. By (β), `(i/2)∫ ω_j ∧ ω̄_k = ⟨ω_j, ω_k⟩ = Y_jk` (this check was done by hand in §(b)1). So the count is `tr(Y⁻¹Y) = g`. Zeros are finite by the identity theorem on a compact connected `M` | (R), (θ), (β), `abelJacobi_contMDiff` [C] | 2–4k, medium |
+| T10a: sum of zeros | Let `U = {e : θ(AJ(·) − e) ≢ 0}` and, for `e ∈ U`, let `D_e` be the zero divisor. Then `∂_{e_k} Σ_{p∈D_e} AJ_j(p) = Σ res(ω_j ∂_{e_k} log θ(AJ − e))`. After the (θ)-correction this is single-valued, and (R) turns it into `∫_M ω_j ∧ ∂̄ y_k`, which (β) evaluates to `δ_jk`. So `e ↦ AJ(D_e) − e` is locally constant. `U` is connected: join `e, e' ∈ U` along the complex line through them, where only the discrete zeros of `t ↦ θ(AJ(p_e) − e(t))` are removed. Hence `AJ(D_e) = e + κ` | (R), (θ), (β), Jacobian maps [C] | 3–5k, medium |
+| T8a: Jacobi inversion | By T10a, `AJ(M^g) ⊇ U + κ`, and `U` is dense: a nonzero holomorphic θ cannot vanish on an open set, by the one-variable identity theorem on lines. `AJ(M^g)` is compact, hence closed. So AJ is onto. No `Sym^g` manifold and no proper mapping theorem are needed | T10a, `riemannTheta_ne_zero_somewhere` [C] | 0.5–1k, low |
+| T8b: Abel (⇒) | For `f` with `div f = D − D'` and `D_t = f⁻¹(t)`: `t ↦ AJ(D_t)` is locally constant on `P¹ ∖ (branch values)`, because its derivative `Σ_{f(p)=t} ω_j(p)/f′(p)` is the sum of the residues of the single-valued `ω_j/(f − t)`, which is 0 by (R). It is continuous at the branch values (local normal form `f = zⁿ·unit`, using `analyticOrderAt` [C]). So `AJ(D_0) = AJ(D_∞)` | (R), (γ) for well-definedness | 2–4k, medium |
+| T8c: Abel (⇐) | `O(D − D')` has degree 0 and carries the flat metric `h = Σ ord log G(p, ·)` (the Arakelov Green function, built on X_σ). Reciprocity: its holonomy along a chart loop `γ` is `exp(2πi E(AJ(D − D'), λ_γ))`. Proof: differentiate in the moving point. `ArakelovGreenBergmanIdentity` (MBerg, roadmap §1b) gives `∂_p ∂_x log G` in terms of `ω_a(p) conj ω_b(x)`, and (β) identifies the coefficients with `E`. The value at `p = q` is trivial, and `E` is ℤ-valued on `Λ` (L2), so the right side is single-valued. Trivial holonomy gives a flat, hence holomorphic, nowhere-zero section, so `D ~ D'` | MBerg (shared with M4), Green [C built], L2 | 4–8k, high (mostly MBerg) |
+| T10b: `Θ = W_{g−1} + κ` | The standard deduction (Mumford, Tata I, II §3) from T7-deg, T10a, T8 and RR (T9 via MDol). It uses no contour | T9 | 2–4k, medium |
+| M8c (T1-Θ, D03, D04) | These need the canonical Θ on `Pic_{g−1}`, i.e. T10b, plus the θ-metric. No spin characteristic is needed (`κ` is the Riemann constant and `2κ = AJ(K)`). D05 (the separating node) needs the marking loops of each component to stay away from the neck. That is a support condition on chart loops, not embeddedness [?, to confirm with Jorgenson's plumbing marking] | T10b | as in the roadmap |
+
+Total for T7-deg + T8 + T10 on chain markings is about 14–30k (rev-5 plan: 18–45k), of which (R) and MBerg are
+the shared foundations. The dissection-based alternative would additionally need the canonical polygon, i.e.
+T6b plus surface classification (≥ 10k, research-scale), so the polygon-free route is strictly cheaper.
+
+**Where the embedded loops are still needed.** Only in `spinQuadratic`, which is well defined on homology only
+for simple loops (Johnson), so in SpinThetaVanishing and T11. If the spin characteristic is taken in Abel form
+(`IsSpinCharacteristicAbel : ε ↔ AJ(D) + κ = (Ωε + ε′)/2` with `2D ~ K`), then N13's spin part also runs on
+chain markings, and T6b leaves the critical path.
+
+### Draft restatement of T4–T10 for chain markings (NOT applied; to be coordinated with Jorgenson)
+
+Design B (least breaking):
+- move `ChainMarking` (now in `Surface/MarkingExistenceChain.lean`) into `Core/Marking.lean`;
+- keep `SymplecticMarking` exactly as it is, so Jorgenson's constructors are unchanged;
+- add `instance : Coe (SymplecticMarking S κ) (ChainMarking S κ) := ⟨SymplecticMarking.toChainMarking⟩`.
+
+Every call site written for a `SymplecticMarking` then still elaborates, through the coercion.
+
+| File | Declarations retyped `(m : SymplecticMarking S κ)` → `(m : ChainMarking S κ)` | Proof change |
+|---|---|---|
+| Core/Marking.lean | `SymplecticMarking.A/B/A_apply/B_apply/holo_alt'` → `ChainMarking.*` (the old names kept as `rfl` aliases); `IsNormalizedPeriodMatrix`, `periodMatrix`, `periodMatrix_spec` | drop `.toChartLoop` |
+| Core/Statements.lean | `NormalizedBasisExists`, `RiemannBilinear`, `GenusEqMarkingCard`, `periodMatrix_spec_of_normalizedBasisExists`, `RiemannBilinear.isSiegel`. **Kept on `SymplecticMarking`**: `IsSpinCharacteristic` and `SpinThetaVanishing` (they use `.toImmersedLoop`); inside them write `periodMatrix S ↑m` | none |
+| Surface/Bilinear.lean | all 17 `SymplecticMarking` declarations (`aPeriods`, …, `periodLattice_eq_span_loopPeriods`) | drop `.toChartLoop` (2 places in `periodLattice_eq_span_loopPeriods`) |
+| Surface/HodgeRank.lean | `HarmonicPeriodsExist`, `realPeriods`, and the 7 theorems | none expected |
+| Surface/AbelJacobi.lean, AbelJacobiSmooth.lean | `abelJacobiVec_sub_mem`, `normalizedBasis*`, `abelJacobi*` | none expected |
+| Surface/ResearchProps.lean | `DeRhamPeriodsExist` (`.chain` stays), `IsAJLift`, `thetaPullbackOrder`, `ThetaPullbackDegree` | none |
+| Audit files | names unchanged | — |
+
+About 150–300 changed lines, low risk. The only risk is coercion elaboration in the spin statements. The order is
+Marking, then Statements, then Bilinear, then everything else, one compile each.

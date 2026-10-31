@@ -48,7 +48,7 @@ def reMulCLM : ℂ →L[ℝ] (ℂ →L[ℝ] ℝ) :=
 def realPartForm (f : holForms S) : RealForm S where
   coeff i z := reMulCLM (f.1 i z)
   smooth i := reMulCLM.contDiff.comp_contDiffOn
-    (((f.2.1 i).analyticOnNhd (S.chart i).open_target).restrictScalars (𝕜 := ℝ)).contDiffOn (S.chart i).open_target.uniqueDiffOn
+    (((f.2.1 i).analyticOnNhd (S.chart i).open_target).restrictScalars (𝕜 := ℝ)).contDiffOn_of_completeSpace
   cocycle i j z hz := by
     have hf : f.1 i z = (canonicalCocycle S).coeff i j z * f.1 j (transition S.chart i j z) :=
       f.2.2.2 i j z hz

@@ -64,9 +64,6 @@ theorem arakelovBaseAct_eq_scalar (a : ℂ) :
   change baseSec (baseHom (complexFibreMap C σ)) U.unop a • s =
     (affineSectionScalarMap (complexFibreMap C σ) U.unop) a • s
   congr 1
-  unfold baseSec baseHom affineSectionScalarMap
-  rw [Scheme.Hom.appLE]
-  rfl
 
 /-- `HR` with its base `ℂ`-structure is `H'` with the intrinsic structure. -/
 def arakelovHRLinearEquiv (q : ℕ) :

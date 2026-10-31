@@ -1,6 +1,6 @@
 module
 
-public import RequestProject.Faltings.Elliptic.TorusGreen
+public import RequestProject.Faltings.Elliptic.TorusGreenNormalization
 public import Mathlib.Analysis.Complex.Harmonic.Analytic
 public import Mathlib.Analysis.Complex.Liouville
 public import Mathlib.Analysis.Complex.RemovableSingularity
@@ -20,6 +20,9 @@ the `C²` regular part vanishes on a punctured neighbourhood, hence at the centr
 Its complex partial `∂U/∂x - i ∂U/∂y` is entire and doubly periodic, hence bounded, hence
 constant (Liouville); so `U` is affine, and periodicity forces the linear part to vanish
 (`faltingsElliptic_harmonic_periodic_eq_const`).
+
+With the normalization `∫ h dμ = 0` the constant is `0` (`faltingsEllipticTorusGreen_eq_of_isGreen`):
+`g_τ` is *the* normalized Green function of `C/⟨1, τ⟩`.
 -/
 
 @[expose] public noncomputable section
@@ -47,10 +50,7 @@ theorem faltingsElliptic_exists_fundamental {τ : ℂ} (hτ : 0 < τ.im) (z : �
     ⟨Int.fract_nonneg _, (Int.fract_lt_one _).le⟩, ⌊s₀⌋, ⌊t₀⌋, ?_⟩
   have hz : z = (s₀ : ℂ) + t₀ * τ := by
     apply Complex.ext <;> simp [s₀, t₀] <;> field_simp <;> ring
-  rw [hz, ← Int.fract_add_floor s₀, ← Int.fract_add_floor t₀]
-  simp only [Int.fract_add_floor]
-  push_cast
-  rw [show (s₀ : ℂ) = (Int.fract s₀ : ℝ) + (⌊s₀⌋ : ℤ) by
+  rw [hz, show (s₀ : ℂ) = (Int.fract s₀ : ℝ) + (⌊s₀⌋ : ℤ) by
       rw [← Complex.ofReal_intCast, ← Complex.ofReal_add, Int.fract_add_floor],
     show (t₀ : ℂ) = (Int.fract t₀ : ℝ) + (⌊t₀⌋ : ℤ) by
       rw [← Complex.ofReal_intCast, ← Complex.ofReal_add, Int.fract_add_floor]]
@@ -68,7 +68,7 @@ theorem faltingsElliptic_harmonic_periodic_eq_const {τ : ℂ} (hτ : 0 < τ.im)
     (hu : ∀ z, HarmonicAt u z) (h1 : Function.Periodic u 1) (h2 : Function.Periodic u τ)
     (z : ℂ) : u z = u 0 := by
   set F : ℂ → ℂ := fun z => (fderiv ℝ u z 1 : ℂ) - I * fderiv ℝ u z I with hF
-  have hFd : Differentiable ℂ F := fun z => (hu z).differentiableAt_complex_partial
+  have hFd : Differentiable ℂ F := fun z => HarmonicAt.differentiableAt_complex_partial (hu z)
   have hdper : ∀ c : ℂ, Function.Periodic u c → Function.Periodic (fderiv ℝ u) c := by
     intro c hc w
     have : (fun x => u (x + c)) = u := funext hc
@@ -102,12 +102,16 @@ theorem faltingsElliptic_harmonic_periodic_eq_const {τ : ℂ} (hτ : 0 < τ.im)
     intro w
     refine is_const_of_fderiv_eq_zero (𝕜 := ℝ) (f := fun x => u x - L x)
       (fun x => (hdiff x).sub L.differentiableAt) (fun x => ?_) w 0
-    rw [fderiv_sub (hdiff x) L.differentiableAt, ContinuousLinearMap.fderiv, hD, sub_self]
+    exact ((hdiff x).hasFDerivAt.sub L.hasFDerivAt).fderiv.trans (by rw [hD, sub_self])
   have hL0 : L 0 = 0 := map_zero L
   have hL1 : L 1 = 0 := by
-    have := hv 1; rw [show (1 : ℂ) = 0 + 1 by ring, h1 0, hL0] at this; linarith
+    have := hv 1
+    have e : u 1 = u 0 := by simpa using h1 0
+    rw [e, hL0] at this; linarith
   have hLτ : L τ = 0 := by
-    have := hv τ; rw [show τ = 0 + τ by ring, h2 0, hL0] at this; linarith
+    have := hv τ
+    have e : u τ = u 0 := by simpa using h2 0
+    rw [e, hL0] at this; linarith
   have hLI : L I = 0 := by
     have hτv : τ = (τ.re : ℝ) • (1 : ℂ) + (τ.im : ℝ) • I := by apply Complex.ext <;> simp
     rw [hτv, map_add, map_smul, map_smul, hL1, smul_zero, zero_add, smul_eq_mul] at hLτ
@@ -186,7 +190,9 @@ theorem faltingsElliptic_dslope_theta_zero {τ : ℂ} (hτ : 0 < τ.im) :
   rw [dslope_same]
   have h : deriv (fun w : ℂ => jacobiTheta₂ ((1 + τ) / 2 + w) τ) 0 =
       deriv (fun z => jacobiTheta₂ z τ) ((1 + τ) / 2) := by
-    rw [deriv_comp_const_add, add_zero]
+    have hd := hasDerivAt_jacobiTheta₂_fst ((1 + τ) / 2) hτ
+    have hd' := HasDerivAt.comp_const_add ((1 + τ) / 2) 0 (by rwa [add_zero])
+    rw [hd'.deriv, hd.deriv]
   rw [h]
   intro h0
   have := faltingsElliptic_norm_thetaPrime hτ
@@ -234,8 +240,10 @@ theorem faltingsEllipticTorusGreen_eq_log_add_reg {τ : ℂ} (hτ : 0 < τ.im) :
 
 theorem faltingsElliptic_laplacian_sub {f g : ℂ → ℝ} {x : ℂ} (hf : ContDiffAt ℝ 2 f x)
     (hg : ContDiffAt ℝ 2 g x) : Δ (f - g) x = Δ f x - Δ g x := by
-  have h1 : f - g = f + (-1 : ℝ) • g := by funext w; simp [sub_eq_add_neg]
-  rw [h1, hf.laplacian_add (hg.const_smul _), laplacian_smul _ hg]
+  have h1 : f - g = f + (fun y => (-1 : ℝ) • g y) := by funext w; simp [sub_eq_add_neg]
+  rw [h1, hf.laplacian_add (hg.const_smul (-1 : ℝ))]
+  have h3 : Δ (fun y => (-1 : ℝ) • g y) x = (-1 : ℝ) • Δ g x := laplacian_smul (-1 : ℝ) hg
+  rw [h3]
   simp [sub_eq_add_neg]
 
 /-- **Uniqueness of the Green function** (E03, torus form): a doubly periodic `h`, `C²` with
@@ -288,10 +296,12 @@ theorem faltingsEllipticTorusGreen_unique {τ : ℂ} (hτ : 0 < τ.im) {h k : �
     obtain ⟨j, kk, hωjk⟩ := hω'
     set K : ℂ → ℝ := fun w => k (w - ω) - kg (w - ω) with hKdef
     have htr : ContDiffAt ℝ 2 (fun w : ℂ => w - ω) ω := contDiffAt_id.sub contDiffAt_const
-    have hk' : ContDiffAt ℝ 2 k ((fun w : ℂ => w - ω) ω) := by simpa using hk
-    have hkg' : ContDiffAt ℝ 2 kg ((fun w : ℂ => w - ω) ω) := by
-      simpa using faltingsEllipticTorusGreenReg_contDiffAt hτ
-    have hKc : ContDiffAt ℝ 2 K ω := (hk'.comp ω htr).sub (hkg'.comp ω htr)
+    have hk' : ContDiffAt ℝ 2 k (ω - ω) := by rw [sub_self]; exact hk
+    have hkg' : ContDiffAt ℝ 2 kg (ω - ω) := by
+      rw [sub_self]; exact faltingsEllipticTorusGreenReg_contDiffAt hτ
+    have hKc : ContDiffAt ℝ 2 K ω :=
+      (ContDiffAt.comp (g := k) (f := fun w : ℂ => w - ω) ω hk' htr).sub
+        (ContDiffAt.comp (g := kg) (f := fun w : ℂ => w - ω) ω hkg' htr)
     -- `w ↦ w - ω` sends punctured neighbourhoods of `ω` to those of `0`
     have hpunct : ∀ {P : ℂ → Prop}, (∀ᶠ z in 𝓝[≠] (0 : ℂ), P z) →
         ∀ᶠ w in 𝓝 ω, w ≠ ω → P (w - ω) := by
@@ -315,8 +325,10 @@ theorem faltingsEllipticTorusGreen_unique {τ : ℂ} (hτ : 0 < τ.im) {h k : �
         exact faltingsElliptic_periodic_lattice h1 h2 _ j kk
       · conv_lhs => rw [e]
         exact faltingsElliptic_periodic_lattice hg1 hg2 _ j kk
+    have hgs : ∀ᶠ z in 𝓝[≠] (0 : ℂ), g z = Real.log ‖z‖ + kg z :=
+      faltingsEllipticTorusGreen_eq_log_add_reg hτ
     have hUK : U =ᶠ[𝓝 ω] K := by
-      filter_upwards [hsmall, hpunct hsing, hpunct (faltingsEllipticTorusGreen_eq_log_add_reg hτ)]
+      filter_upwards [hsmall, hpunct hsing, hpunct hgs]
         with w hwO hwh hwg
       by_cases hne : w = ω
       · subst hne; simp [hU, hω, hKdef]
@@ -335,8 +347,8 @@ theorem faltingsEllipticTorusGreen_unique {τ : ℂ} (hτ : 0 < τ.im) {h k : �
     have hcont : ContinuousAt (Δ K) ω := by
       have hit := hKc.continuousAt_iteratedFDeriv (k := 2) le_rfl
       rw [laplacian_eq_iteratedFDeriv_complexPlane]
-      exact ((ContinuousMultilinearMap.continuous_eval_const _).continuousAt.comp hit).add
-        ((ContinuousMultilinearMap.continuous_eval_const _).continuousAt.comp hit)
+      exact ((continuous_eval_const _).continuousAt.comp hit).add
+        ((continuous_eval_const _).continuousAt.comp hit)
     have hω0 : Δ K ω = 0 := by
       have h1' : Tendsto (Δ K) (𝓝[≠] ω) (𝓝 (Δ K ω)) := hcont.tendsto.mono_left nhdsWithin_le_nhds
       have h2' : Tendsto (Δ K) (𝓝[≠] ω) (𝓝 0) := by
@@ -357,5 +369,56 @@ theorem faltingsEllipticTorusGreen_unique {τ : ℂ} (hτ : 0 < τ.im) {h k : �
   have hz' : z ∈ O := hz
   simp only [hU, hz', if_true] at this
   linarith
+
+/-! ### The normalized Green function -/
+
+theorem faltingsElliptic_cube_ae_offLattice {τ : ℂ} (hτ : 0 < τ.im) :
+    ∀ᵐ x ∂(ArithCoh.Theta.cubeMeasure (Fin 2)),
+      ∀ j k : ℤ, ((x 0 : ℂ) + (x 1 : ℂ) * τ) ≠ j + k * τ := by
+  have hne : ∀ᵐ x ∂(ArithCoh.Theta.cubeMeasure (Fin 2)), x 1 ≠ 1 := by
+    unfold ArithCoh.Theta.cubeMeasure
+    exact Measure.ae_eval_ne (μ := fun _ : Fin 2 => volume.restrict (Set.Ioc (0 : ℝ) 1)) 1 1
+  have hmem : ∀ᵐ x ∂(ArithCoh.Theta.cubeMeasure (Fin 2)), x 1 ∈ Set.Ioc (0 : ℝ) 1 := by
+    unfold ArithCoh.Theta.cubeMeasure
+    rw [← Measure.restrict_pi_pi]
+    filter_upwards [ae_restrict_mem (MeasurableSet.univ_pi fun _ => measurableSet_Ioc)] with x hx
+    exact hx 1 (Set.mem_univ _)
+  filter_upwards [hne, hmem] with x hx1 hx2 j k h
+  have him := congrArg Complex.im h
+  simp only [Complex.add_im, Complex.ofReal_im, Complex.mul_im, Complex.ofReal_re, zero_add,
+    Complex.intCast_im, Complex.intCast_re, zero_mul, add_zero] at him
+  have htk : x 1 = k := mul_right_cancel₀ hτ.ne' him
+  have h0 : (0 : ℤ) < k := by exact_mod_cast htk ▸ hx2.1
+  have h1 : k ≤ (1 : ℤ) := by exact_mod_cast htk ▸ hx2.2
+  have : k = 1 := by omega
+  exact hx1 (by rw [htk, this]; simp)
+
+theorem faltingsEllipticTorusGreen_integrable_cube {τ : ℂ} (hτ : 0 < τ.im) :
+    Integrable (fun x : Fin 2 → ℝ => faltingsEllipticTorusGreen τ ((x 0 : ℂ) + (x 1 : ℂ) * τ))
+      (ArithCoh.Theta.cubeMeasure (Fin 2)) := by
+  have hmp := MeasureTheory.measurePreserving_finTwoArrow faltingsEllipticUnitMeasure
+  exact (hmp.integrable_comp_emb MeasurableEquiv.finTwoArrow.measurableEmbedding).2
+    (faltingsEllipticTorusGreen_integrable_prod hτ)
+
+/-- **The normalized Green function is `g_τ`**: a doubly periodic `h` with the curvature and
+logarithmic singularity of `g_τ` and with `∫ h dμ = 0` (in the coordinates `s + tτ`) equals `g_τ`
+off the lattice. -/
+theorem faltingsEllipticTorusGreen_eq_of_isGreen {τ : ℂ} (hτ : 0 < τ.im) {h k : ℂ → ℝ}
+    (h1 : Function.Periodic h 1) (h2 : Function.Periodic h τ)
+    (hreg : ∀ z, (∀ j k : ℤ, z ≠ j + k * τ) → ContDiffAt ℝ 2 h z ∧ Δ h z = -2 * π / τ.im)
+    (hk : ContDiffAt ℝ 2 k 0) (hsing : ∀ᶠ z in 𝓝[≠] (0 : ℂ), h z = Real.log ‖z‖ + k z)
+    (hmean : ∫ x, h ((x 0 : ℂ) + (x 1 : ℂ) * τ) ∂(ArithCoh.Theta.cubeMeasure (Fin 2)) = 0) :
+    ∀ z, (∀ j k : ℤ, z ≠ j + k * τ) → h z = faltingsEllipticTorusGreen τ z := by
+  obtain ⟨c, hc⟩ := faltingsEllipticTorusGreen_unique hτ h1 h2 hreg hk hsing
+  haveI := ArithCoh.Theta.isProbabilityMeasure_cubeMeasure (ι := Fin 2)
+  have hae : (fun x : Fin 2 → ℝ => h ((x 0 : ℂ) + (x 1 : ℂ) * τ)) =ᵐ[ArithCoh.Theta.cubeMeasure (Fin 2)]
+      fun x => faltingsEllipticTorusGreen τ ((x 0 : ℂ) + (x 1 : ℂ) * τ) + c := by
+    filter_upwards [faltingsElliptic_cube_ae_offLattice hτ] with x hx
+    exact hc _ hx
+  rw [integral_congr_ae hae, integral_add (faltingsEllipticTorusGreen_integrable_cube hτ)
+    (integrable_const c), faltingsEllipticTorusGreen_integral_cube hτ, integral_const] at hmean
+  simp at hmean
+  intro z hz
+  rw [hc z hz, hmean, add_zero]
 
 end ArithCoh.Faltings.Elliptic

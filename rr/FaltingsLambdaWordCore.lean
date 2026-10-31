@@ -150,6 +150,24 @@ theorem exists_move_perm {l m : List α} (hp : l.Perm m) (hnd : l.Nodup)
       obtain ⟨f, hf⟩ := ih2 (h1.nodup_iff.mp hnd) (fun a ha => hk a (h1.mem_iff.mpr ha))
       exact ⟨S.comp e f, IsMove.comp he hf⟩
 
+/-- Two duplicate-free words with the same non-droppable letters are joined by a zigzag of
+moves `l → n ← m` (n is the non-droppable subword of m). -/
+theorem exists_zigzag {l m : List α} (hl : l.Nodup) (hm : m.Nodup)
+    (hlm : ∀ a, ¬ S.droppable a → (a ∈ l ↔ a ∈ m)) :
+    ∃ (n : List α) (e : S.Mor l n) (f : S.Mor m n), S.IsMove e ∧ S.IsMove f := by
+  obtain ⟨e1, he1⟩ := S.exists_move_keepWord l
+  obtain ⟨f, hf⟩ := S.exists_move_keepWord m
+  have hperm : (S.keepWord l).Perm (S.keepWord m) := by
+    rw [List.perm_ext_iff_of_nodup (S.keepWord_nodup hl) (S.keepWord_nodup hm)]
+    intro a
+    rw [S.mem_keepWord, S.mem_keepWord]
+    constructor
+    · rintro ⟨h1, h2⟩; exact ⟨(hlm a h2).mp h1, h2⟩
+    · rintro ⟨h1, h2⟩; exact ⟨(hlm a h2).mpr h1, h2⟩
+  obtain ⟨p, hp⟩ := S.exists_move_perm hperm (S.keepWord_nodup hl)
+    (fun a ha => ((S.mem_keepWord l a).mp ha).2)
+  exact ⟨S.keepWord m, S.comp e1 p, f, IsMove.comp he1 hp, hf⟩
+
 /-- **Word independence (generic).** Two duplicate-free words with the same non-droppable
 letters are related by moves `e : l → n` and `f : m → n`, and, for norms satisfying the
 hypotheses of `IsMove.preserves`, the zigzag `f⁻¹ ∘ e` carries the norm of `l` to that of
@@ -167,21 +185,10 @@ theorem word_independent {β : Type*} (fold : ∀ l, Car l → β)
     ∃ (n : List α) (e : S.Mor l n) (f : S.Mor m n), S.IsMove e ∧ S.IsMove f ∧
       (∀ x, fold n (S.ev e x) = fold l x) ∧ (∀ y, fold n (S.ev f y) = fold m y) ∧
       ∀ x, fold m ((S.ev f).symm (S.ev e x)) = fold l x := by
-  obtain ⟨e1, he1⟩ := S.exists_move_keepWord l
-  obtain ⟨f, hf⟩ := S.exists_move_keepWord m
-  have hperm : (S.keepWord l).Perm (S.keepWord m) := by
-    rw [List.perm_ext_iff_of_nodup (S.keepWord_nodup hl) (S.keepWord_nodup hm)]
-    intro a
-    rw [S.mem_keepWord, S.mem_keepWord]
-    constructor
-    · rintro ⟨h1, h2⟩; exact ⟨(hlm a h2).mp h1, h2⟩
-    · rintro ⟨h1, h2⟩; exact ⟨(hlm a h2).mpr h1, h2⟩
-  obtain ⟨p, hp⟩ := S.exists_move_perm hperm (S.keepWord_nodup hl)
-    (fun a ha => ((S.mem_keepWord l a).mp ha).2)
-  have he : S.IsMove (S.comp e1 p) := IsMove.comp he1 hp
+  obtain ⟨n, e, f, he, hf⟩ := S.exists_zigzag hl hm hlm
   have pe := IsMove.preserves S fold hswap hdrop hlift he
   have pf := IsMove.preserves S fold hswap hdrop hlift hf
-  refine ⟨S.keepWord m, S.comp e1 p, f, he, hf, pe, pf, fun x => ?_⟩
+  refine ⟨n, e, f, he, hf, pe, pf, fun x => ?_⟩
   rw [← pf, LinearEquiv.apply_symm_apply, pe]
 
 end WordMoveSystem

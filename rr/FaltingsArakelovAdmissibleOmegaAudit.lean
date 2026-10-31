@@ -1,5 +1,6 @@
 import FaltingsArakelovAdmissibleOmega
 import FaltingsArakelovAdmissibleOmegaClosed
+import FaltingsArakelovAdmissibleOmegaGaga
 
 /-! Axiom audit for M4 (G05): the residue metric on ω is admissible for μ_Ar. -/
 
@@ -44,3 +45,9 @@ open ArithCoh.Archimedean ArithCoh.Faltings.RiemannRochConstruction
 #print axioms arakelovDolbeaultH1_finrank_eq_genus
 #print axioms arakelovOmegaGenusComparison_of_gagaH1
 #print axioms arakelovOmegaResidueMetric_omegaAdmissible_of_gaga
+-- GAGA in degree one: reductions
+#print axioms arakelovBaseAct_eq_scalar
+#print axioms arakelovHR_finrank_eq
+#print axioms arakelovGagaH1UnitFinrank_of_bijective
+#print axioms arakelovOmegaH0_finrank_le
+#print axioms arakelovGagaH1UnitFinrank_of_serre

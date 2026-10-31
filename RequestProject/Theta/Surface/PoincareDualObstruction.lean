@@ -18,6 +18,8 @@ circle inside one chart disc is an embedded C¹ loop all of whose holomorphic pe
 * `exists_marking_genus_lt_card`: **on every nonempty surface carrying one marking there is a
   marking with `genus S < card κ`**. So the MT5D target `card κ ≤ genus S` is *not* provable for
   arbitrary markings; it needs an extra hypothesis on the marking.
+  `not_harmonicPeriodsExist_extendNull`, `not_genusEqMarkingCard_extendNull`: the same failure for
+  `HarmonicPeriodsExist` and `GenusEqMarkingCard` of the extended markings.
 * `not_deRhamPeriodsExist_extendNull`: the extended marking violates `DeRhamPeriodsExist`
   (D4's output), which is therefore exactly such a hypothesis: it is not implied by (α)–(γ).
   `DolbeaultReduction.lean` shows it is also necessary and, given the Hodge input, sufficient.
