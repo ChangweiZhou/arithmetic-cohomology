@@ -302,17 +302,26 @@ theorem m5ce_greenFrame_admissibleOn
   rw [Finsupp.sum, Finsupp.sum, Finset.sum_neg_distrib]
   ring
 
-/-- **`ArakelovOmegaRelGreenAdmissible` from the local form**, when every `μ_A(X_w) = 1`. -/
+/-- **`ArakelovOmegaRelGreenAdmissible` from the local form**, when every (nonempty) `X_w`
+has `μ_A(X_w) = 1`. -/
 theorem arakelovOmegaRelGreenAdmissible_of_localForm
     (hL : ArakelovOmegaRelGreenFrameLocalForm C hregular hdim hSmooth P A hConnected omega_rel eOmega)
-    (hV : ∀ w : InfinitePlace K, Measure.real (complexFibreGlobalAreaMeasure C₀ w.embedding hSmooth
-      (SheafOfModules.unit C.X.ringCatSheaf) (P w) (A w)) univ = 1) :
+    (hV : ∀ w : InfinitePlace K, Nonempty (ComplexRationalPoint C₀ w.embedding) →
+      Measure.real (complexFibreGlobalAreaMeasure C₀ w.embedding hSmooth
+        (SheafOfModules.unit C.X.ringCatSheaf) (P w) (A w)) univ = 1) :
     ArakelovOmegaRelGreenAdmissible C hregular hdim hSmooth P A hConnected omega_rel eOmega := by
   intro w c
-  have h := m5ce_greenFrame_admissibleOn hL w c
-  rw [m5ceComplexDivisor_degree] at h
-  rw [hV w, mul_one]
-  exact h
+  by_cases hne : Nonempty (ComplexRationalPoint C₀ w.embedding)
+  · have h := m5ce_greenFrame_admissibleOn hL w c
+    rw [m5ceComplexDivisor_degree] at h
+    rw [hV w hne, mul_one]
+    exact h
+  · haveI : IsEmpty (ComplexRationalPoint C₀ w.embedding) := not_nonempty_iff.mp hne
+    intro φ _
+    have hμ : complexFibreGlobalAreaMeasure C₀ w.embedding hSmooth
+        (SheafOfModules.unit C.X.ringCatSheaf) (P w) (A w) = 0 := Measure.eq_zero_of_isEmpty _
+    rw [hμ]
+    simp
 
 /-- **`ArakelovOmegaRelGreenContinuous` from the local form.** -/
 theorem arakelovOmegaRelGreenContinuous_of_localForm
@@ -337,5 +346,26 @@ theorem arakelovOmegaRelGreenContinuous_of_localForm
   refine hF.congr ?_
   filter_upwards [hWo.mem_nhds hyW] with q hq
   exact (hℓ q hq).symm
+
+/-- **M5ce-close at `μ_Ar` from the local form** of the Green frame log-norms (the conditions of
+`arakelovOmegaLogRatioConstant_muAr` other than the two Green Props). -/
+theorem arakelovOmegaLogRatioConstant_muAr_of_localForm
+    (hGI : GeometricallyIrreducible (genericFibreMap C.toProjectiveFlatRelativeCurve))
+    (hg : ∀ w : InfinitePlace K, 0 < complexFibreAnalyticGenus C₀ w.embedding hSmooth)
+    (hBerg : ∀ w : InfinitePlace K, ArakelovGreenBergmanIdentity C w.embedding hSmooth (P w)
+      (arakelovMuAr C w.embedding hSmooth hGI (hg w))
+      (complexRationalPoint_preconnected C₀ w.embedding hSmooth hGI))
+    (hGaga : ∀ w : InfinitePlace K, ArakelovGagaH1UnitFinrank C w.embedding hSmooth)
+    (hL : ArakelovOmegaRelGreenFrameLocalForm C hregular hdim hSmooth P (m5ceMuAr C hSmooth hGI hg)
+      (m5ceConnected C hSmooth hGI) omega_rel eOmega) :
+    ArakelovOmegaLogRatioConstant C hregular hdim hSmooth P (m5ceMuAr C hSmooth hGI hg)
+      (m5ceConnected C hSmooth hGI) omega_rel eOmega
+      (m5ceLogRatioMean C hregular hdim hSmooth P (m5ceMuAr C hSmooth hGI hg)
+        (m5ceConnected C hSmooth hGI) omega_rel eOmega) :=
+  arakelovOmegaLogRatioConstant_muAr C hregular hdim hSmooth P omega_rel eOmega hGI hg hBerg hGaga
+    (arakelovOmegaRelGreenAdmissible_of_localForm hL fun w hne =>
+      arakelovArakelovArea_real_univ C w.embedding hSmooth (P w)
+        (complexFibreHolomorphicOneFormsBasePointFree_of_geomIrred C₀ w.embedding hSmooth hGI (hg w)))
+    (arakelovOmegaRelGreenContinuous_of_localForm hL)
 
 end ArithCoh.Faltings.RiemannRochConstruction

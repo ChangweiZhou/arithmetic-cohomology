@@ -262,13 +262,11 @@ theorem square_ΩΩ {D : X →₀ ℤ} {P P' : X} (hc : d.SquareCompat D P P')
   rw [volAbs_finBasis, mul_one] at e1 e3
   set M := volAbs (d.incL D P ∘ (d.incL (subPt D P) P' ∘ v''))
   have hM0 : 0 < M := by
-    rcases (volAbs_nonneg (d.incL D P ∘ (d.incL (subPt D P) P' ∘ v''))).eq_or_lt with h | h
-    · exfalso
-      rw [← h] at e1
-      have := mul_pos (mul_pos hK (d.κ_pos (subPt D P) P')) (d.κ_pos D P)
-      linarith [show (1 : ℝ) * K * d.κ (subPt D P) P' * d.κ D P = K * d.κ (subPt D P) P' *
-        d.κ D P by ring]
-    · exact h
+    by_contra hneg
+    have hM : M = 0 := le_antisymm (not_lt.1 hneg) (volAbs_nonneg _)
+    rw [hM] at e1
+    have := mul_pos (mul_pos hK (d.κ_pos (subPt D P) P')) (d.κ_pos D P)
+    nlinarith
   refine cancel_K hM0 (Y := K) (k := d.κ D P * d.κ (subPt D P) P')
     (k' := d.κ D P' * d.κ (subPt D P') P) ?_ ?_ hc.hκ
   · rw [mul_one] at e1; rw [← e1]; ring
@@ -325,8 +323,8 @@ theorem square_LΩ_ΩL {D : X →₀ ℤ} {P P' : X} (hc : d.SquareCompat D P P'
     congr 2; funext k; exact (hc.cΩ (w k)).symm
   rw [hX] at e3
   rw [hZ] at e3
-  obtain ⟨K, hK, hcons⟩ := volAbs_cons ((d.incL_inj D P).comp (d.incL_inj _ P'))
-    (d.range_incL_comp_of h2) h1
+  obtain ⟨K, hK, hcons⟩ := volAbs_cons (i := (d.incL D P).comp (d.incL (subPt D P) P'))
+    ((d.incL_inj D P).comp (d.incL_inj (subPt D P) P')) (d.range_incL_comp_of h2) h1
   have hX' : volAbs (Fin.cons g (d.incL D P ∘ (d.incL (subPt D P) P' ∘ v'')) :
       Fin (finrank ℂ (d.L (subPt (subPt D P) P')) + 1) → d.L D) = K := by
     have := hcons _ v'' g
@@ -391,8 +389,8 @@ theorem square_LΩ_LΩ {D : X →₀ ℤ} {P P' : X} (hc : d.SquareCompat D P P'
     congr 2; funext k; exact (hc.cΩ (w k)).symm
   rw [hX] at e3
   rw [hZ, d.volAbs_eqL hE] at e4
-  obtain ⟨K, hK, hcons⟩ := volAbs_cons ((d.incL_inj D P).comp (d.incL_inj _ P'))
-    (d.range_incL_comp_of h2) h1
+  obtain ⟨K, hK, hcons⟩ := volAbs_cons (i := (d.incL D P).comp (d.incL (subPt D P) P'))
+    ((d.incL_inj D P).comp (d.incL_inj (subPt D P) P')) (d.range_incL_comp_of h2) h1
   have hX' : volAbs (Fin.cons g (d.incL D P ∘ (d.incL (subPt D P) P' ∘ v'')) :
       Fin (finrank ℂ (d.L (subPt (subPt D P) P')) + 1) → d.L D) = K := by
     have := hcons _ v'' g
@@ -466,8 +464,7 @@ theorem square_of_compat {D : X →₀ ℤ} {P P' : X} (hc : d.SquareCompat D P 
     | exact square_LΩ_ΩL hc h1 h2 h3 h4
     | exact (square_LΩ_ΩL hc' h3 h4 h1 h2).symm
     | exact square_LΩ_LΩ hc h1 h2 h3 h4
-    | skip
-  all_goals sorry
+    | (trace_state; sorry)
 
 end InsertionData
 
