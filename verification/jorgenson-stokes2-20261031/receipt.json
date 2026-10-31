@@ -1,0 +1,28 @@
+{
+ "slug": "stokes2",
+ "date": "20261031",
+ "base": "0c53088ebeba9d3e349f6eedf0fd0fc92da93e2d",
+ "scope": "Period symmetry of the Fay period matrix on the plumbed genus-2 fibre (PZ1PeriodSymm, all m) by an explicit cut cover of the planar fundamental region, global primitives and a planar Riemann bilinear identity; planar Cauchy/rectangle/annulus tools.",
+ "hypotheses": "PZ1AreaBasis (area identity) and PZ1LatticePeriods (lattice generation) remain hypotheses.",
+ "audit_command": "lake env lean Verification/JorgensonStokes2Audit.lean",
+ "sources": {
+  "RequestProject/Jorgenson/Degeneration/PairZeroFibreMarking1StokesCover.lean": "1c1a762c55e3edcd5b1232af48b9f98be7384695588ade0942b6cc2869f351de",
+  "RequestProject/Jorgenson/Degeneration/PairZeroFibreMarking1StokesPlanar.lean": "a1659dfb3f5301d9e55a1ece7acb58808300239c852b35f7e3759d1c4d0dd304",
+  "RequestProject/Jorgenson/Degeneration/PairZeroFibreMarking1StokesRealize.lean": "4b12b1210708537c41754cfe4e0b11c06a222cfea64ff565aff92473e9f726f1",
+  "RequestProject/Jorgenson/Degeneration/PairZeroFibreMarking1StokesReciprocity.lean": "d3f2fd68836dd7dcbcd5c23ca9af7769a4fc2d487f9decebf13b01c3dfe8f77a",
+  "RequestProject/Jorgenson/Degeneration/PairZeroFibreMarking1StokesSymm.lean": "3af742782ba4fae60bfdd3137c76eda9054e955015b0fc90b5c3b0fe7a65b50f",
+  "Verification/JorgensonStokes2Audit.lean": "7c1ebd3a24adc12cc5602aa652c5aea1da3b1e5fd50e674dbebeda4c24bc39ae"
+ },
+ "axiom_gate": {
+  "gate": "listed_axiom_receipts",
+  "expected_count": 177,
+  "observed_count": 177,
+  "missing": {},
+  "unexpected": {},
+  "violations": [],
+  "lean_errors": false,
+  "passed": true,
+  "scope": "Only declarations explicitly listed in the audit source."
+ },
+ "passed": true
+}
