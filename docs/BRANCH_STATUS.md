@@ -20,6 +20,14 @@ Updated 2026-10-28 for `codex/mumford-branch` (newest entry first; the 2026-10-1
 This page is the branch's current navigation and proof-boundary summary;
 dated reports remain historical evidence.
 
+## Claude worker wF1, 2026-10-31: Z15C, Clifford's product inequality on a function field
+
+Proved (standard axioms; receipt `verification/universal_weierstrass/RECEIPT_2026-10-31_Z15C_clifford_product.txt`, audit
+`Verification/DeligneZ15CliffordAudit.lean`), `Deligne/FRR/ZCliffordProduct.lean`: for F/K and a valuation of a K-rational place,
+dim V = #values of V, and dim V + dim W ≤ dim(V·W) + 1 (`frrVal_finrank_add_le_mul`); Clifford's numerical step
+(`frrClifford_of_product`). Uncompiled reduction of FRR's `FaltingsZetaGenericCurveFacts` (h0_unit false without hGI; serre and
+clifford reduced to duality for all O(D) etc.): `docs/consumer_patches/FaltingsZetaGenericCurveFactsReduction.lean`.
+
 ## Claude worker wF1, 2026-10-31: E09X, transition isomorphisms of the resolution charts
 
 Proved (standard axioms; receipt `verification/universal_weierstrass/RECEIPT_2026-10-31_E09X_transition.txt`, audit

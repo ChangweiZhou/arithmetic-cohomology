@@ -553,3 +553,33 @@ Open, in order (nothing started beyond the analysis below):
    j(q) = 1/q + 744 + … in ℤ((q)) (q as a power series in 1/j), and the isomorphism of Weierstrass curves with equal j over a
    complete field after a twist.
 5. π_*ω free; 6. the gluing into `FaltingsMumfordInput` (see § E09 "Why (a'), the n-gon and (c) stay open"): not started.
+
+## wF1 · Z15 `FaltingsZetaGenericCurveFacts` (rr/FaltingsZetaCorollary.lean:105 at gifted-allen 1b7722d70)
+
+Coordinator redirect (session 7): FRR keeps the Tate model / Ogg input as a named classical hypothesis; E09 items (b) gluing
+and (c) Tate-parameter inversion are dropped, and (a) (node count on k[u,v]/(uv)) was not started, so it is dropped too.
+- Compiled core (milestone Z15C, receipt `verification/universal_weierstrass/RECEIPT_2026-10-31_Z15C_clifford_product.txt`, audit
+  `Verification/DeligneZ15CliffordAudit.lean`, standard axioms), `RequestProject/Deligne/FRR/ZCliffordProduct.lean`, namespace
+  `ArithCoh.Deligne.FRR`. Setting: F/K fields, `v : AddValuation F (WithTop ℤ)`, `hK` (v = 0 on K×), `hres` (residue field K:
+  v f = v g ⇒ ∃ c ∈ K, v(f − c•g) > v f), i.e. a K-rational place. Proved: `frrVal_linearIndependent`, `frrValSet_card_eq`
+  (#{v f : 0 ≠ f ∈ V} = dim V for V finite-dimensional), **`frrVal_finrank_add_le_mul`** (dim V + dim W ≤ dim(V·W) + 1 for nonzero
+  finite-dimensional V, W; Cauchy–Davenport on the value sets), `frrClifford_of_product` (Clifford's numerical step).
+- Adapter (uncompiled) `docs/consumer_patches/FaltingsZetaGenericCurveFactsReduction.lean`, FRR's exact names:
+  - `h0_unit`: as stated it is FALSE in general (X = ℙ¹ over 𝓞_L, L ≠ K: rank [L:K]). With FRR's `σ`, `hSmooth`, `hGI` it is
+    FRR's own `originalNativeUnitH0_rank` (rr/FaltingsOriginalNativeUnitRankSeed.lean, SOURCE ONLY there): `frrZetaFacts_h0_unit`.
+    FRR must add `hSmooth`/`hGI` where `hF` is produced (rr/FaltingsDeligneA02C01Imports.lean:71, 92 take `hF` as input).
+  - `serre`: `frrZetaFacts_serre_of` reduces it to (i) duality `h¹(D) = h⁰(κ − D)` for all finite D, one κ with deg κ = 2g − 2, and
+    (ii) `h⁰(D) = 0` for deg D < 0. FRR's named `ArakelovAlgebraicSerreDualityRank` is only the D = 0 case (h¹(O) = h⁰(ω), on the
+    complex fibre), so it does not supply (i); (i) is A06's algebraic Serre duality, generalized to O(D). Not duplicated here.
+  - `clifford`: `frrZetaFacts_clifford_of` reduces it to h0_unit, (i), `h⁰(κ) = g`, and the product inequality
+    h⁰(D) + h⁰(κ − D) ≤ h⁰(κ) + 1 (both positive). The product inequality is `frrVal_finrank_add_le_mul` once FRR supplies:
+    (iii) H⁰(X_K, O(D)) ≅ {f ∈ K(X) : D + div f ≥ 0} for `RR.divisorSheaf`, with multiplication H⁰(D)·H⁰(E) ⊆ H⁰(D + E);
+    (iv) a finite K'/K with X(K') ≠ ∅ and flat base change of `originalHRRank` to K' (consumer patch FaltingsRRBaseChangeFinrank.lean);
+    (v) the valuation of a K'-rational point on K'(X) satisfies `hK`, `hres` (residue field K' at a rational point).
+  Optional item 3 of the redirect (étale-local thickness-1 at a node): skipped (no Henselization API used on our side beyond E09N).
+
+## wF1 · handoff (session 7, 2026-10-31)
+
+Done: Z15C (`frrVal_finrank_add_le_mul`, `frrClifford_of_product`, compiled) + the uncompiled reduction adapter above.
+Open, exact: (i)–(v) above for `serre`/`clifford`; `h0_unit` needs FRR to thread `hSmooth`, `hGI` (statement change on FRR's side).
+E09 (a)/(b)/(c): dropped by redirect; the session-6 plan for (b) above remains valid if revived.

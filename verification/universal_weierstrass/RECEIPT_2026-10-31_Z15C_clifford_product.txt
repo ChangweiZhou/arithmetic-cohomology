@@ -1,0 +1,35 @@
+# Receipt (targeted: the listed modules' oleans were deleted and rebuilt)
+date_utc: 2026-10-31T17:44:21Z
+git_head_before_commit: 34029699ac5151fa30c3e28cbe04148d9fc81aad
+lean: Lean (version 4.28.0, x86_64-unknown-linux-gnu, commit 7e01a1bf5c70fc6167d49c345d3bf80596e9a79b, Release)
+lake: Lake version 5.0.0-src+7e01a1b (Lean version 4.28.0)
+mathlib checkout HEAD: 8f9d9cff6bd728b17a24e163c9402775d9e6a365
+
+## sha256 of checked sources
+844aeb074c5a06600c39a69f2f50f32a3df3b1aaac458edd6f0d60d769b1786e  RequestProject/Deligne/FRR/ZCliffordProduct.lean
+8f6fe30523f3566753d4343182d9a547171ada000cb37c47e4afb369692392bb  Verification/DeligneZ15CliffordAudit.lean
+
+## command 1: lake build RequestProject.Deligne.FRR.ZCliffordProduct
+✔ [1579/1579] Built RequestProject.Deligne.FRR.ZCliffordProduct (4.6s)
+Build completed successfully (1579 jobs).
+exit_code: 0
+
+## command 2: lake env lean Verification/DeligneZ15CliffordAudit.lean
+'ArithCoh.Deligne.FRR.frrValSet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrVal_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrVal_linearIndependent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrValSet_card_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrValSet_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrValSet_finrank_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrValSet_card_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrValSet_add_subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrValSet_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrVal_finrank_add_le_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrClifford_of_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit_code: 0
+
+## source scan: grep -nwE sorry|admit|axiom|unsafe|implemented_by|native_decide (lines containing #print axioms removed)
+(no matches)
+
+## axiom check: every '#print axioms' line is within [propext, Classical.choice, Quot.sound]
+(all within)
