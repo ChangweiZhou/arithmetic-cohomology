@@ -1,0 +1,40 @@
+# Receipt (targeted: the listed modules' oleans were deleted and rebuilt)
+date_utc: 2026-10-31T17:22:55Z
+git_head_before_commit: 07252a55945c4cb4b649f490e9f8fdcaf999bf64
+lean: Lean (version 4.28.0, x86_64-unknown-linux-gnu, commit 7e01a1bf5c70fc6167d49c345d3bf80596e9a79b, Release)
+mathlib checkout HEAD: 8f9d9cff6bd728b17a24e163c9402775d9e6a365
+
+## sha256 of checked sources
+0eafacf9d4ad22ad84598fa9d07d3165a7d4ebafca6dbb7c7cdb5c1424841195  RequestProject/Deligne/FRR/E09ChartNode.lean
+5b1ee24b5831429d6cc236acf73ae9baf6e7b9bcc48a2d0a71acac6f9f519846  RequestProject/Deligne/FRR/E09ChartDim.lean
+16072f7683006a7a5c608dc156c23f8b5aed21dd715281d5b9b8170cc09d78f8  Verification/DeligneE09KAudit.lean
+
+## command 1: lake build RequestProject.Deligne.FRR.E09ChartNode
+✔ [1518/1518] Built RequestProject.Deligne.FRR.E09ChartNode (4.4s)
+Build completed successfully (1518 jobs).
+exit_code: 0
+
+## command 2: lake build RequestProject.Deligne.FRR.E09ChartDim
+✔ [2013/2013] Built RequestProject.Deligne.FRR.E09ChartDim (6.9s)
+Build completed successfully (2013 jobs).
+exit_code: 0
+
+## command 3: lake env lean Verification/DeligneE09KAudit.lean
+'ArithCoh.Deligne.FRR.frrChart_x_mem_nonZeroDivisors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frr_sub_C_constantCoeff_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrChartLine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrChartPt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrChartNode_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrChartNode_isPrime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrChartNode_two_le_height' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrChartNode_primeHeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrChartLoc_ringKrullDim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrChartLoc_spanFinrank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrChartLoc_regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit_code: 0
+
+## source scan: grep -nwE sorry|admit|axiom|unsafe|implemented_by|native_decide (lines containing #print axioms removed)
+(no matches)
+
+## axiom check: every '#print axioms' line is within [propext, Classical.choice, Quot.sound]
+(all within; 11 of 11)

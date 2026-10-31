@@ -195,8 +195,17 @@ Still OPEN (no hypothesis is used in place of these; nothing above assumes them)
   `Verification/DeligneE09CAudit.lean`, standard axioms), `RequestProject/Deligne/FRR/E09Chart.lean`: `frrChartRel ϖ n = xy − ϖⁿ`,
   `frrChart ϖ n = R[x,y]/(xy − ϖⁿ)`; `frrChart_origin_eq_xy` ((ϖ, x, y) = (x, y) in R[x,y]/(xy − ϖ): two-generated origin ideal);
   `frrChartRel_mem_sq` (n ≥ 2 ⇒ xy − ϖⁿ ∈ (ϖ, x, y)², the node of thickness n is not regular); `frrChartBlowup ϖ n i hi hin`, the i-th
-  resolution chart `R[x,y]/(xy − ϖⁿ) → R[u,v]/(uv − ϖ)`, x ↦ uⁱvⁱ⁻¹, y ↦ uⁿ⁻ⁱvⁿ⁻ⁱ⁺¹ (`frrChartBlowup_x/_y`). Still OPEN on the
-  E09 local side: Krull dimension 2 of the localized chart (so spanFinrank 2 = dim gives FRR's regularity), the transition isomorphisms
+  resolution chart `R[x,y]/(xy − ϖⁿ) → R[u,v]/(uv − ϖ)`, x ↦ uⁱvⁱ⁻¹, y ↦ uⁿ⁻ⁱvⁿ⁻ⁱ⁺¹ (`frrChartBlowup_x/_y`).
+- E09 node regularity (milestone E09K, receipt `verification/universal_weierstrass/RECEIPT_2026-10-31_E09K_chart_regular.txt`, audit
+  `Verification/DeligneE09KAudit.lean`, standard axioms), `RequestProject/Deligne/FRR/E09ChartNode.lean`, `E09ChartDim.lean`. For
+  `R` a Noetherian domain and `ϖ` prime (a DVR uniformizer is one), no further hypotheses:
+  `frrChart_x_mem_nonZeroDivisors` (x is a non-zero-divisor); `frrChartLine ϖ : R[x,y]/(xy − ϖ) → (R/ϖ)[Y]` (x ↦ 0, y ↦ Y),
+  `frrChartPt`, `frrChartNode ϖ := ker frrChartPt` (the node (ϖ, x, y)), `frrChartNode_eq` (= (x, y)), `frrChartNode_isPrime`;
+  `frrChartNode_two_le_height` (chain 𝔭₀ ⊊ ker frrChartLine ⊊ node, 𝔭₀ minimal, missing x); `frrChartNode_primeHeight` (= 2, Krull's
+  height theorem); with `frrChartLoc ϖ hϖ := Localization.AtPrime (frrChartNode ϖ)`: `frrChartLoc_ringKrullDim` (= 2),
+  `frrChartLoc_spanFinrank` (= 2), `frrChartLoc_regular : ((maximalIdeal _).spanFinrank : WithBot ℕ∞) = ringKrullDim _` (FRR's
+  regularity shape, as in rr/FaltingsActualNativeDivisorEuler.lean `hreg` at gifted-allen a7cbd6f5c, but on the affine local ring;
+  the transfer to a scheme stalk needs the glued scheme). Still OPEN on the E09 local side: the transition isomorphisms
   B_i[1/v] ≅ B_{i+1}[1/u], and the scheme gluing of the n charts with the Weierstrass chart (the n-gon, n nodes).
 - (c) gluing over B to an instance of FRR's `ArithCoh.Faltings.Noether.FaltingsMumfordInput C lam1 lam2 μ` at g = 1
   (field `ord : ∀ v, faltingsNoetherSectionOrd (faltingsMumfordLine lam1 lam2) s v = faltingsNoetherNodeCount C v`,

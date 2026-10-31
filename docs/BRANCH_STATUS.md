@@ -20,6 +20,13 @@ Updated 2026-10-28 for `codex/mumford-branch` (newest entry first; the 2026-10-1
 This page is the branch's current navigation and proof-boundary summary;
 dated reports remain historical evidence.
 
+## Claude worker wF1, 2026-10-31: E09K, the chart R[x,y]/(xy − ϖ) is regular of dimension 2 at the node
+
+Proved (standard axioms; receipt `verification/universal_weierstrass/RECEIPT_2026-10-31_E09K_chart_regular.txt`, audit
+`Verification/DeligneE09KAudit.lean`), `Deligne/FRR/E09ChartNode.lean`, `E09ChartDim.lean`: for R a Noetherian domain and ϖ prime,
+the localization of R[x,y]/(xy − ϖ) at the node (ϖ, x, y) has `ringKrullDim = 2` and `spanFinrank 𝔪 = 2`
+(`frrChartLoc_regular`, FRR's regularity shape).
+
 ## Claude worker wF1, 2026-10-31: E09C, chart rings R[x,y]/(xy − ϖⁿ)
 
 Proved (standard axioms; receipt `verification/universal_weierstrass/RECEIPT_2026-10-31_E09C_chart.txt`, audit
