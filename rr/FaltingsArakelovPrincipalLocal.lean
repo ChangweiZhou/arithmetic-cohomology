@@ -59,8 +59,8 @@ local notation "LF" => complexFibreSmoothScalarFaltingsLaplacian C σ hSmooth A
 def arakelovSmoothScalarSq (χ : complexFibreSmoothScalarSubmodule C σ hSmooth) :
     complexFibreSmoothScalarSubmodule C σ hSmooth := by
   letI := complexFibreChartedSpace C σ hSmooth
-  exact ⟨fun x => χ.val x * χ.val x,
-    (contDiff_mul (𝕜 := ℝ)).comp_contMDiff (χ.property.prodMk χ.property)⟩
+  refine ⟨fun x => χ.val x * χ.val x, ?_⟩
+  exact (contDiff_mul (𝕜 := ℝ)).comp_contMDiff (χ.property.prodMk_space χ.property)
 
 include hConnected in
 /-- Orthogonality to Laplacians gives orthogonality to every mean-zero real smooth scalar. -/
