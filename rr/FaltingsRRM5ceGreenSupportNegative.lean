@@ -274,6 +274,27 @@ theorem m5ce_pointEval_mul (V : (complexFibre C σ).Opens) (T T' : Γ(complexFib
 
 end Generic
 
+/-- Generic closing step: `N = L·T/(G·Pr)` off `y`, `G = T·c` near `y`, `N(y) = L/(c·Pr)` at `y`. -/
+theorem m5ce_norm_continuousAt_of_factor {X : Type*} [TopologicalSpace X] (y : X)
+    (N L T G c Pr : X → ℝ) (hNy : N y = L y / (c y * Pr y))
+    (hoff : ∀ᶠ q in 𝓝 y, q ≠ y → N q = L q * T q / (G q * Pr q))
+    (hG : ∀ᶠ q in 𝓝 y, G q = T q * c q) (hGpos : ∀ q, q ≠ y → 0 < G q)
+    (hL : ContinuousAt L y) (hc : ContinuousAt c y) (hPr : ContinuousAt Pr y)
+    (hc0 : c y ≠ 0) (hPr0 : Pr y ≠ 0) : ContinuousAt N y := by
+  have hF : ContinuousAt (fun q => L q / (c q * Pr q)) y :=
+    hL.div (hc.mul hPr) (mul_ne_zero hc0 hPr0)
+  refine hF.congr ?_
+  filter_upwards [hoff, hG] with q hq hGq
+  by_cases hqy : q = y
+  · subst hqy; exact hNy.symm
+  · rw [hq hqy, hGq]
+    have hT : T q ≠ 0 := by
+      intro h0
+      have := hGpos q hqy
+      rw [hGq, h0, zero_mul] at this
+      exact lt_irrefl _ this
+    rw [mul_assoc, mul_comm (L q) (T q), mul_div_mul_left _ _ hT]
+
 /-! ### The Green norm of point values of a section -/
 
 section DatumNorm
@@ -315,15 +336,16 @@ variable {K : Type} [Field K] [NumberField K]
   (hSmooth : SmoothOfRelativeDimension 1 (genericFibreMap C.toProjectiveFlatRelativeCurve))
   (w : InfinitePlace K)
 local notation "C₀" => C.toProjectiveFlatRelativeCurve
-local instance m5ceSNTopologyS : TopologicalSpace (ComplexRationalPoint C₀ w.embedding) :=
-  complexRationalPointTopology C₀ w.embedding
+local instance m5ceSNTopologyS :
+    TopologicalSpace (ComplexRationalPoint C.toProjectiveFlatRelativeCurve w.embedding) :=
+  complexRationalPointTopology C.toProjectiveFlatRelativeCurve w.embedding
 variable
-  (P : ComplexFibreFiniteFramePartition C₀ w.embedding hSmooth
+  (P : ComplexFibreFiniteFramePartition C.toProjectiveFlatRelativeCurve w.embedding hSmooth
     (SheafOfModules.unit C.X.ringCatSheaf))
-  (A : ComplexFibreSmoothAreaDensity C₀ w.embedding hSmooth
+  (A : ComplexFibreSmoothAreaDensity C.toProjectiveFlatRelativeCurve w.embedding hSmooth
     (SheafOfModules.unit C.X.ringCatSheaf))
-  (hConnected : PreconnectedSpace (ComplexRationalPoint C₀ w.embedding))
-  (p : RR.Prime C₀) (hp : (C.f p.1).asIdeal = ⊥)
+  (hConnected : PreconnectedSpace (ComplexRationalPoint C.toProjectiveFlatRelativeCurve w.embedding))
+  (p : RR.Prime C.toProjectiveFlatRelativeCurve) (hp : (C.f p.1).asIdeal = ⊥)
 
 theorem m5ce_datumCoefficient_cast {σ : K →+* ℂ} {M : C.X.Modules}
     {a b : ComplexRationalPoint C₀ σ} (h : a = b) (d : RR.PointGreenDatum C₀ σ M a) :
@@ -343,6 +365,7 @@ theorem m5ce_negativeCoefficient_at_support
   have hex : ∃ k : RR.HorizontalSupportIndex C₀ hregular hdim w.embedding p hp,
       RR.horizontalOrderedPoint C₀ hregular hdim w.embedding p hp k =
         RR.horizontalOrderedPoint C₀ hregular hdim w.embedding p hp j := ⟨j, rfl⟩
+  letI := RR.horizontalCartier_isIntegral C₀ hregular hdim p hp
   have hj : Classical.choose hex = j :=
     ((snNodup%) C₀ (RR.horizontalCartier C₀ hregular hdim p hp) w.embedding).get_inj_iff.mp
       (Classical.choose_spec hex)
@@ -350,7 +373,8 @@ theorem m5ce_negativeCoefficient_at_support
   rw [RR.primeNegativePointGreenDatum_eq_1, dif_pos hp, RR.horizontalNegativePointGreenDatum_eq_1,
     dif_pos hex]
   dsimp only
-  rw [m5ce_datumCoefficient_cast C, hj]
+  refine (m5ce_datumCoefficient_cast C (Classical.choose_spec hex) _).trans ?_
+  rw [hj]
   rfl
 
 /-- Near `y = x_j`, `∏_k G(x_k, ·) = G(y, ·) · ∏_k (x_k = y ? 1 : G(x_k, ·))`. -/
@@ -366,6 +390,7 @@ theorem m5ce_allGreen_split (j : RR.HorizontalSupportIndex C₀ hregular hdim w.
             (RR.horizontalOrderedPoint C₀ hregular hdim w.embedding p hp k) q) := by
   have hinj : ∀ k, RR.horizontalOrderedPoint C₀ hregular hdim w.embedding p hp k =
       RR.horizontalOrderedPoint C₀ hregular hdim w.embedding p hp j ↔ k = j := fun k =>
+    letI := RR.horizontalCartier_isIntegral C₀ hregular hdim p hp
     ((snNodup%) C₀ (RR.horizontalCartier C₀ hregular hdim p hp) w.embedding).get_inj_iff
   have h1 : ∀ k, complexFibreMultiplicativeGreen C₀ w.embedding hSmooth P A hConnected
       (RR.horizontalOrderedPoint C₀ hregular hdim w.embedding p hp k) q =
@@ -417,7 +442,88 @@ theorem m5ce_negativeNorm_continuousAt_support
         RR.m5cePointEval W₁ l (RR.horizontalOrderedPoint C₀ hregular hdim w.embedding p hp j) := by
     rw [RR.m5cePointEval_of_mem W₁ l _ hy₁ hq₁]
     exact hneg.trans h2
-  sorry
+  -- the other Green factors
+  let Pr : ComplexRationalPoint C₀ w.embedding → ℝ := fun q =>
+    ∏ k, (if RR.horizontalOrderedPoint C₀ hregular hdim w.embedding p hp k =
+        RR.horizontalOrderedPoint C₀ hregular hdim w.embedding p hp j then 1
+      else complexFibreMultiplicativeGreen C₀ w.embedding hSmooth P A hConnected
+        (RR.horizontalOrderedPoint C₀ hregular hdim w.embedding p hp k) q)
+  have hPrc : ContinuousAt Pr (RR.horizontalOrderedPoint C₀ hregular hdim w.embedding p hp j) := by
+    refine tendsto_finset_prod _ fun k _ => ?_
+    by_cases hk : RR.horizontalOrderedPoint C₀ hregular hdim w.embedding p hp k =
+        RR.horizontalOrderedPoint C₀ hregular hdim w.embedding p hp j
+    · simp only [hk, if_true]
+      exact tendsto_const_nhds
+    · simp only [hk, if_false]
+      exact (complexFibreMultiplicativeGreen_continuous C₀ w.embedding hSmooth P A hConnected
+        _).continuousAt
+  have hPr0 : Pr (RR.horizontalOrderedPoint C₀ hregular hdim w.embedding p hp j) ≠ 0 := by
+    refine (Finset.prod_pos fun k _ => ?_).ne'
+    by_cases hk : RR.horizontalOrderedPoint C₀ hregular hdim w.embedding p hp k =
+        RR.horizontalOrderedPoint C₀ hregular hdim w.embedding p hp j
+    · simp only [hk, if_true]; exact one_pos
+    · simp only [hk, if_false]
+      exact complexFibreMultiplicativeGreen_pos C₀ w.embedding hSmooth P A hConnected _ _
+        (fun h => hk h.symm)
+  -- the Green factor at `y`
+  obtain ⟨c, hcc, hcy0, hGev⟩ := m5ce_supportGreen_factor C₀ hregular hdim w.embedding hSmooth P A
+    hConnected p hp j
+  have hc0 : c (RR.horizontalOrderedPoint C₀ hregular hdim w.embedding p hp j) ≠ 0 := by
+    rw [hcy0]
+    exact (RR.horizontalGreenData C₀ hregular hdim w.embedding hSmooth P A hConnected p hp j
+      ).2.2.2.2.2.2.ne'
+  -- isolation of `y` among the points of `p_σ`
+  haveI : T2Space (ComplexRationalPoint C₀ w.embedding) :=
+    complexRationalPoint_t2Space C₀ w.embedding
+  let Z : Finset (ComplexRationalPoint C₀ w.embedding) :=
+    (Finset.univ.image (RR.horizontalOrderedPoint C₀ hregular hdim w.embedding p hp)).erase
+      (RR.horizontalOrderedPoint C₀ hregular hdim w.embedding p hp j)
+  have hZ : IsOpen ((Z : Set (ComplexRationalPoint C₀ w.embedding))ᶜ) :=
+    Z.finite_toSet.isClosed.isOpen_compl
+  have hyZ : RR.horizontalOrderedPoint C₀ hregular hdim w.embedding p hp j ∈
+      ((Z : Set (ComplexRationalPoint C₀ w.embedding))ᶜ) := fun h =>
+    (Finset.mem_erase.mp (Finset.mem_coe.mp h)).1 rfl
+  have hUo : IsOpen {q : ComplexRationalPoint C₀ w.embedding |
+      q.val default ∈ complexFibreι C₀ w.embedding ⁻¹ᵁ U} :=
+    complexRationalPoint_isOpen_preimage_open C₀ w.embedding _
+  have hW₁o : IsOpen {q : ComplexRationalPoint C₀ w.embedding | q.val default ∈ W₁} :=
+    complexRationalPoint_isOpen_preimage_open C₀ w.embedding _
+  refine m5ce_norm_continuousAt_of_factor _ _
+    (fun q => ‖RR.m5cePointEval W₁ l q‖)
+    (fun q => ‖RR.m5cePointEval ((complexFibre C₀ w.embedding).basicOpen
+      (RR.horizontalGreenData C₀ hregular hdim w.embedding hSmooth P A hConnected p hp j).1)
+      (RR.horizontalGreenData C₀ hregular hdim w.embedding hSmooth P A hConnected p hp j).2.2.1 q‖)
+    (fun q => complexFibreMultiplicativeGreen C₀ w.embedding hSmooth P A hConnected
+      (RR.horizontalOrderedPoint C₀ hregular hdim w.embedding p hp j) q)
+    c Pr ?_ ?_ hGev ?_ (m5ce_pointEval_continuousAt C₀ w.embedding hSmooth W₁ l _ hy₁).norm hcc hPrc
+    hc0 hPr0
+  · rw [m5ceDatumNorm_of_mem C₀ w.embedding _ _ U s _ hyU hx, hcy,
+      m5ce_negativeCoefficient_at_support C hregular hdim hSmooth w P A hConnected p hp j, hcy0]
+    rfl
+  · filter_upwards [hZ.mem_nhds hyZ, hUo.mem_nhds ((RR.arakelovCenter_mem_iff C₀ w.embedding _ U).mpr
+      hyU), hW₁o.mem_nhds hy₁] with q hqZ hqU hqW₁ hqy
+    have hqU' := (RR.arakelovCenter_mem_iff C₀ w.embedding q U).mp hqU
+    have hU := m5ce_range_of_center C₀ w.embedding U q hqU'
+    have hr₁ : Set.range q.val ⊆ (W₁ : Set (complexFibre C₀ w.embedding)) := by
+      rintro _ ⟨u, rfl⟩; rw [Subsingleton.elim u default]; exact hqW₁
+    have haway : m5ceAway C₀ hregular hdim w.embedding p q := by
+      intro hp' k hk
+      apply hqZ
+      refine Finset.mem_coe.mpr (Finset.mem_erase.mpr ?_)
+      refine ⟨fun h => hqy h, ?_⟩
+      exact Finset.mem_image.mpr ⟨k, Finset.mem_univ _, hk⟩
+    rw [m5ceDatumNorm_of_mem C₀ w.embedding _ _ U s q hqU' hU,
+      m5ce_negativeCoordinate_pointSection C₀ hregular hdim w.embedding hSmooth P A hConnected p q U
+        hU haway s,
+      m5ce_negativeCoef_away C₀ hregular hdim w.embedding hSmooth P A hConnected p q haway]
+    unfold m5ceNegCoef
+    rw [dif_pos hp, m5ce_allGreen_split C hregular hdim hSmooth w P A hConnected p hp j q,
+      ← RR.m5cePointEval_of_mem _ _ q ((RR.arakelovCenter_mem_iff C₀ w.embedding q U).mpr hqU') hU,
+      ← m5ce_pointEval_res C₀ w.embedding h₁V _ q hqW₁]
+    erw [h1]
+    rw [m5ce_pointEval_mul, m5ce_pointEval_res C₀ w.embedding h₁G _ q hqW₁, norm_mul]
+  · intro q hqy
+    exact complexFibreMultiplicativeGreen_pos C₀ w.embedding hSmooth P A hConnected _ _ hqy
 
 end Support
 

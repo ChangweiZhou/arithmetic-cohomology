@@ -288,7 +288,8 @@ def FaltingsR08CorollaryInput.toInput {D : RR.Divisor C.toProjectiveFlatRelative
   deg := In.deg
   deg_pos := In.deg_pos
   start := max In.start (frrR08Start C.toProjectiveFlatRelativeCurve hregular hdim hF D hD)
-  level n hn := (In.level n (le_of_max_le_left hn)).toLevel
+  level n hn := FaltingsR08LevelCore.toLevel C hregular hdim hSmooth P A ν0 hν0Hom hν0Pos hGI
+    (In.level n (le_of_max_le_left hn))
     ((frrR08Start_spec C.toProjectiveFlatRelativeCurve hregular hdim hF D hD n
       (le_of_max_le_right hn)).2.2)
   rank_pos n hn := In.rank_pos n (le_of_max_le_left hn)
