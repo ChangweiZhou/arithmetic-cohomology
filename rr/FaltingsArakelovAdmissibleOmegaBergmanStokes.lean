@@ -50,12 +50,11 @@ local instance arakelovBStokesBorelSpace : BorelSpace (ComplexRationalPoint C σ
 
 section OfCharts
 
-variable (G : ComplexRationalPoint C σ → ℂ)
-  (hG : ∀ i : ComplexFibreLineFrameChartIndex C σ O,
-    ContDiffOn ℝ ∞ (fun z => G ((Φ i).symm z)) (Φ i).target)
 
 /-- Chartwise smoothness on the frame charts gives manifold smoothness. -/
-theorem arakelovContMDiff_of_charts :
+theorem arakelovContMDiff_of_charts (G : ComplexRationalPoint C σ → ℂ)
+    (hG : ∀ i : ComplexFibreLineFrameChartIndex C σ (SheafOfModules.unit C.X.ringCatSheaf),
+      ContDiffOn ℝ ∞ (fun z => G ((Φ i).symm z)) (Φ i).target) :
     letI := complexFibreChartedSpace C σ hSmooth
     ContMDiff (modelWithCornersSelf ℝ ℂ) (modelWithCornersSelf ℝ ℂ) ∞ G := by
   letI := complexFibreChartedSpace C σ hSmooth
@@ -76,10 +75,14 @@ theorem arakelovContMDiff_of_charts :
   exact hFpoint.contDiffWithinAt
 
 /-- The global smooth scalar with chart representatives `G ∘ φ_i⁻¹`. -/
-def arakelovSmoothScalarOfCharts : complexFibreSmoothScalarSubmodule C σ hSmooth :=
+def arakelovSmoothScalarOfCharts (G : ComplexRationalPoint C σ → ℂ)
+    (hG : ∀ i : ComplexFibreLineFrameChartIndex C σ (SheafOfModules.unit C.X.ringCatSheaf),
+      ContDiffOn ℝ ∞ (fun z => G ((Φ i).symm z)) (Φ i).target) : complexFibreSmoothScalarSubmodule C σ hSmooth :=
   ⟨G, arakelovContMDiff_of_charts C σ hSmooth G hG⟩
 
-theorem arakelovSmoothScalarOfCharts_val (p : ComplexRationalPoint C σ) :
+theorem arakelovSmoothScalarOfCharts_val (G : ComplexRationalPoint C σ → ℂ)
+    (hG : ∀ i : ComplexFibreLineFrameChartIndex C σ (SheafOfModules.unit C.X.ringCatSheaf),
+      ContDiffOn ℝ ∞ (fun z => G ((Φ i).symm z)) (Φ i).target) (p : ComplexRationalPoint C σ) :
     (arakelovSmoothScalarOfCharts C σ hSmooth G hG).val p = G p := rfl
 
 end OfCharts
@@ -119,12 +122,13 @@ theorem arakelovFormalAdjoint_conj_eq_zero (om : ComplexFibreUnitCorrectedHolomo
   rw [localDbar_of_hasDerivAt homa.differentiableAt.hasDerivAt, star_zero, mul_zero]
   rfl
 
+include A in
 /-- **Global Stokes against holomorphic forms:** `⟪∂̄ s, conj ω⟫ = 0`. -/
 theorem arakelovScalarPairing_dbar_conj_eq_zero (s : complexFibreSmoothScalarSubmodule C σ hSmooth)
     (om : ComplexFibreUnitCorrectedHolomorphicOneForms C σ hSmooth) :
     complexFibreIntegratedScalarFormPairing C σ hSmooth P (complexFibreGlobalScalarDbar C σ hSmooth s)
       (complexFibreHolomorphicOneFormConjugate C σ hSmooth om) = 0 := by
-  set η := complexFibreHolomorphicOneFormConjugate C σ hSmooth ω
+  set η := complexFibreHolomorphicOneFormConjugate C σ hSmooth om
   have hg := complexFibreScalarDbarAdjoint_graph_ofSmooth C σ hSmooth P A η
   change (complexFibreSmoothScalarFormToL2 C σ hSmooth P η,
     complexFibreSmoothScalarToAreaL2 C σ hSmooth P A
@@ -141,6 +145,6 @@ theorem arakelovScalarPairing_dbar_conj_eq_zero (s : complexFibreSmoothScalarSub
   have h := (sub_eq_zero.mp (hg _ _ hf)).symm
   rw [complexFibreSmoothScalarFormToL2_inner, arakelovFormalAdjoint_conj_eq_zero C σ hSmooth A om,
     map_zero, inner_zero_right] at h
-  exact h
+  exact h.symm
 
 end ArithCoh.Faltings.RiemannRochConstruction

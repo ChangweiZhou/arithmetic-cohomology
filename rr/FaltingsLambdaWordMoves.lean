@@ -142,11 +142,11 @@ def faltingsLambdaWordLift (a : Prime) {l m : List Prime}
 /-- **The word move system at the place w**: carriers λ(Tail[d, l]_w), morphisms the
 isomorphisms of the complex lines, evaluated by the actual determinant transport. -/
 def faltingsLambdaWordSystem :
-    WordMoveSystem Prime ℂ (fun l => pointLambda C w.embedding (CL (Tail[d, l]))) where
+    WordMoveSystem Prime (fun l => pointLambda C w.embedding (CL (Tail[d, l]))) where
   Mor l m := CL (Tail[d, l]) ≅ CL (Tail[d, m])
   idm _ := Iso.refl _
   comp e f := e ≪≫ f
-  ev E := faltingsLambdaWordDet C w E
+  ev E := (faltingsLambdaWordDet C w E).toEquiv
   ev_idm _ x := faltingsLambdaWordDet_refl_apply C w _ x
   ev_comp e f x := faltingsLambdaWordDet_trans_apply C w e f x
   droppable := faltingsLambdaWordDroppable C
