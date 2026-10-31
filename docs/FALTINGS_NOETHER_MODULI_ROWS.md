@@ -187,10 +187,29 @@ The chain `H⁰(X,O_X) = O_K` ⇒ `X_v` connected ⇒ chain form, step by step:
    `O_X`), it is torsion-free and embeds in `H⁰(X_K, O) ` (flat base change of `H⁰` to the
    generic point) and `H⁰(X_K,O) = K` (proper, geometrically integral). **Open** (the last two).
    Then `subalgebra_eq_bot_of_finite` gives `H⁰ = O_K`. **Proved.**
-2. **Zariski connectedness**: `f_*O_X = O_{Spec O_K}` ⇒ every fibre `f⁻¹(v)` connected. Needs the
-   theorem on formal functions (`(f_*O_X)^_v = lim H⁰(X_n, O)`, idempotents of `H⁰(X_v,O)` lift
-   to `Ô_v`, which has none). Nothing in Mathlib or either branch (no completion/cohomology
-   comparison for schemes). **Open, large.**
+2. **Zariski connectedness**: `f_*O_X = O_{Spec O_K}` ⇒ every fibre `f⁻¹(v)` connected.
+   Route (a) closes without completions or the theorem on formal functions. Base change of the
+   perfect model to fibres is **not** needed (and is not available: CurveCoherence.lean lists
+   "`C ⊗_R S` = Čech complex of `X ×_R S`" as open). Only finiteness of `H¹(X,O_X)` is used.
+   *Algebraic core proved*: `cech_fibre_not_split` (RequestProject/Deligne/Noether/ZariskiCore.lean;
+   receipt `verification/universal_weierstrass/RECEIPT_2026-10-31_N13ZC_zariski_core.txt`, audit
+   `Verification/DeligneN13ZCAudit.lean`, 5 declarations, ⊆ [propext, Classical.choice, Quot.sound]).
+   The argument: let `X_v = S ⊔ S'` be a nontrivial clopen decomposition. Pick `π ∈ 𝔭_v` and put
+   the other fibres in `V(π)` into `S'`. On each chart `Spec Bᵢ`, `S` gives an idempotent
+   `εᵢ ∈ Bᵢ/π^{1+c}`, and these agree on overlaps. Their lifts satisfy `d e ∈ π^{1+c}Z¹`. Artin–Rees
+   (`exists_artinRees_twoTerm`, from Noetherian `H¹`) and `H⁰ = O_K` give `e ≡ a (mod π)` with
+   `a ∈ O_K`, and then `a` is both a unit and zero in `κ(v)`. No reducedness of the fibres or
+   geometric connectedness of `X_K` enters beyond `H⁰ = O_K`.
+   *Open: the scheme-level application* to a finite affine cover `𝔘` of `X ⊂ ℙᴺ_{O_K}`, which
+   needs (G1)–(G5):
+   (G1) `Bᵢ = Γ(Uᵢ)`, `Bᵢⱼ = Γ(Uᵢ∩Uⱼ)` as `O_K`-algebras with the restriction maps;
+   (G2) `ker d = Γ(X,O_X)` (sheaf axiom), then `= O_K` (item 1);
+   (G3) `Z` = Čech cocycles, `π`-saturated because `Γ(Uᵢ∩Uⱼ∩U_k)` is torsion-free (flatness);
+   (G4) `Z/d(C⁰)` Noetherian: `cech_H1_finite` (CurveCoherence.lean) for `L = O_X` with its
+   trivial `LineBundleAtlas`, matched with `cechRingD0` (the repo's `cechComplexR` has target
+   `RZ1`);
+   (G5) transport of the clopen decomposition of `f⁻¹(v)` along `Uᵢ ≅ Spec Bᵢ` (`IsAffineOpen`
+   homeomorphisms), compatibly with `Uᵢⱼ ⊆ Uᵢ`, plus a point of each piece over `𝔭_v`.
 3. Components: the closures of the vertical primes over `v` cover `f⁻¹(v)` and are nonempty closed
    subsets of it (finitely many: `F.components`). Then `chain_of_isPreconnected`. **Proved**
    (the topological step); the covering statement is **open** (consumer-branch API).
@@ -304,7 +323,7 @@ Next steps, in order of feasibility:
 
 ## Handoff (worker wN, second session, 2026-10-31)
 
-New local commits on `wN` (not pushed): N13L (`252f1d48d`), N13FC + docs (`bc120d835`), N13ML.
+New local commits on `wN` (not pushed): N13L (`252f1d48d`), N13FC + docs (`bc120d835`), N13ML (`f218b8e2e`), N13ZC.
 Order-of-work status: (1) local algebra **done** (N13-L). (2) connectedness: end steps done
 (N13-FC); Zariski connectedness itself is open and large (formal functions). (3) the hyperelliptic
 `PicCT[2] ≅ 𝔽₂^{2g}` is **false** as stated (see the N07 correction) — not attempted further;

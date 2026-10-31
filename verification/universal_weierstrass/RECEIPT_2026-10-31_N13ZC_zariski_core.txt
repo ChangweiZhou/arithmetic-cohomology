@@ -1,0 +1,26 @@
+# Receipt (targeted: the listed modules' oleans were deleted and rebuilt; imports are covered by earlier receipts)
+date_utc: 2026-10-31T02:57:39Z
+git_head_before_commit: f218b8e2e662674ad5074e11fbc73b23c0168485
+lean: Lean (version 4.28.0, x86_64-unknown-linux-gnu, commit 7e01a1bf5c70fc6167d49c345d3bf80596e9a79b, Release)
+lake: Lake version 5.0.0-src+7e01a1b (Lean version 4.28.0)
+mathlib checkout HEAD: 8f9d9cff6bd728b17a24e163c9402775d9e6a365
+
+## sha256 of checked sources
+ae2c3b66dd6a5106aef1a34e9c35055aaaf58b0576fa86defb1aeeb893677a33  RequestProject/Deligne/Noether/ZariskiCore.lean
+a09c0d860f1036d3a8b61235eb8b44d64200342cc93464475a8207ba549cf72b  Verification/DeligneN13ZCAudit.lean
+
+## command 1: lake build RequestProject.Deligne.Noether.ZariskiCore
+✔ [1920/1920] Built RequestProject.Deligne.Noether.ZariskiCore (5.0s)
+Build completed successfully (1920 jobs).
+exit_code: 0
+
+## command 2: lake env lean Verification/DeligneN13ZCAudit.lean
+'ArithCoh.Deligne.Noether.exists_artinRees_twoTerm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.Noether.cechRingD0' depends on axioms: [propext, Quot.sound]
+'ArithCoh.Deligne.Noether.cechRingD0_apply' depends on axioms: [propext, Quot.sound]
+'ArithCoh.Deligne.Noether.isClopen_preimage_quot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.Noether.cech_fibre_not_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit_code: 0
+
+## source scan: grep -nwE sorry|admit|axiom|unsafe|implemented_by|native_decide (lines containing #print axioms removed)
+(no matches)
