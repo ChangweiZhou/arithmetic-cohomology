@@ -738,3 +738,13 @@ T1 outside HS on the NS fibre via flat collars (0.6–1k); T2 the same on capped
 T3 trace-norm library (0.5–0.8k); T4 spectral inputs on the four surfaces (2–4k); T5 Dirichlet
 cancellation `hδ` (2–3k); T6 convergence of the double difference (2–3k); T7 assembly (0.3k).
 Critical path T1 → T2 → T3 → T6, with T4, T5 in parallel.
+
+### C5 after Riemann's theorem (2026-10-31)
+`jorgenson_theorem_3_13_M0v3` uses `CitedThetaEvV3`: the four Riemann-vanishing fields are replaced
+by `BaseSpinPointOffW` (bases) and `SpinPicNoSection` (fibres). Both follow from (i) the spin bundle
+↔ theta-characteristic point of Pic_{g−1}, and (ii) Abel for line cocycles: h⁰(L) ≥ 1 ⇔ L ≅ O(D),
+D ≥ 0. Available pieces (Faltings branch, per their session): analytic L(D)/Ω(D) and RR for all
+genera on X_σ (`Faltings/Support/RRAllGenera.lean`, `ComplexFibreAnalyticRR*`), the algebraic
+"every line bundle is O(D)" on the arithmetic surface, and jacobian-claude's
+`exists_meromorphic_of_oneChain` as a blueprint for Abel ⇐. Neither (i) nor (ii) exists for
+analytic line cocycles, and the plumbed fibres are not X_σ.
