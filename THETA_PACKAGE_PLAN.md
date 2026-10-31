@@ -1062,3 +1062,24 @@ number per segment, min over the finitely many segments), points `x m = φ_{i_k}
 `ε = (r − |p − c|)/3`); chords `x m → y m → x (m+1)` in chart `B m`, cutoff `ContDiffBump` (rIn = r, rOut = 2r) shared by the ball
 (`U = ball(c, r)`); `2L` chords indexed by `Fin (L*2)` (`divNat`/`modNat`); chord period = `segPsi B b − segPsi B a` (both primitive
 differences, `integral_segCurve_primitive`), so `chordPeriodL = Σ_m (ptPsi(B m)(x(m+1)) − ptPsi(B m)(x m)) = chainIntegral γ`.
+
+### Status (follow-up 19, theta lane): **L2′ DONE** (abstract atlas under Hodge; unconditional on X_σ)
+
+Built: `Theta/Surface/ChordRealize.lean` (8 s, lb.sh OK; AuditTheta6 64 decls, 181 s, standard axioms only):
+`ChartBall.bump` (ContDiffBump r/2r), `ChartBall.segCutoff`, `ChartBall.chord`, `ChartBall.chord_period` (chord period =
+`segPsi` difference), `succP`/`succP_injective`/`succPEquiv` (cyclic successor on `Fin (len+1) × Fin (N+1)`), **`chordRealizable :
+ChordRealizable S`** (compact T2: Lebesgue subdivision with a uniform N, chords between consecutive subdivision points; degenerate
+chords allowed), **`loopIntersectionIntegral_of_hodge : HodgeDecompositionExistsSmooth S → LoopIntersectionIntegral S`**, and
+**`loopIntersectionIntegral_xSigma`** (L2′ on X_σ, hypotheses: nonempty, preconnected).
+Refactors this round: `ChartSeg` no longer requires `a ≠ b` (degenerate chords have `E ≡ 1`: `E_eq_one_of_eq`; `E_local_form` split
+into `E_local_form_of_ne`); `ChordLoop` is indexed by any `Fintype ι` with a permutation `next` (was `Fin (n+1)` with `k+1`).
+Remaining for the principal polarisation: **L3′ `LoopIntersectionUnimodular`** (det E = ±1). With L1 (`loopLatticeRank_xSigma`), L2′ and
+L3′, `exists_symplecticMarking_of_intersection` needs only L6 (embedded representatives). The multiplicative chord machinery
+(`ChartSeg.E`, `ChordLoop.Fs`, `Jform`, `formWedge_Jform`) is the reusable Poincaré-dual device for L3′: `J_Γ/2π` is an integral
+closed form with `∫ (J_Γ/2π) ∧ Re(g dz) = Re ∫_Γ g dz`, i.e. an integral Poincaré dual of every chord loop.
+**Strategic note for L3′ (det E = ±1).** Now `K = cupMatrix = −E⁻¹` (`areaMatrix_mul_intersection`) with `E` integral (L2′). Hence
+**L3′ ⇔ the cup matrix `Q_rs = ∫ α_r ∧ α_s` of the dual character forms is integral** (L2(B), the degree statement): `det E · det Q = ±1`
+with both integral forces `det E = ±1`. So the only remaining input for the principal polarisation is the cup-product integrality of
+integral classes (`∫ α_χ ∧ α_ψ ∈ ℤ` for ℤ-valued characters), e.g. by the degree route of follow-up 10 (B). The chord duals `J_Γ/2π`
+are integral Poincaré duals (`∫ (J_Γ/2π) ∧ β = ∫_Γ β` for closed β via Hodge + Stokes), but they only show that PD lands in
+`Hom(Λ, ℤ)`; surjectivity of PD is exactly L3′.
