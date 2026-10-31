@@ -7,6 +7,7 @@ import RequestProject.Theta.Surface.MarkingExistenceFG
 import RequestProject.Theta.Surface.MarkingExistenceCharacters
 import RequestProject.Theta.Surface.WedgeIntegral
 import RequestProject.Theta.Surface.LoopAreaAnalytic
+import RequestProject.Theta.Surface.LoopIntersection
 
 /-! Axiom audit for MT5D (theta lane, follow-up 6). -/
 
@@ -109,3 +110,10 @@ example : (⊤ : WithTop ℕ∞) = ω := rfl
 #print axioms ArithCoh.Theta.isRealAreaMatrix_cupMatrix
 #print axioms ArithCoh.Theta.loopAreaIntegral_of_integral
 #print axioms ArithCoh.Theta.isRealAreaMatrix_cupMatrix_xSigma
+-- Intersection form E, K = −E⁻¹, restated T6 (follow-up 14)
+#print axioms ArithCoh.Theta.formInner_rieszForm
+#print axioms ArithCoh.Theta.im_formInner_of_isRealAreaMatrix
+#print axioms ArithCoh.Theta.areaMatrix_mul_intersection
+#print axioms ArithCoh.Theta.intersectionMatrix_det_ne_zero
+#print axioms ArithCoh.Theta.loopArea_of_intersection
+#print axioms ArithCoh.Theta.exists_symplecticMarking_of_intersection

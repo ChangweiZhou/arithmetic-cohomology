@@ -947,3 +947,30 @@ Done: `loopAreaIntegral_of_integral` now only needs, for each ℤ-basis, *some* 
   `θ = ∂̄u + ν̄` (on X_σ: from the built formal adjoint + mean-zero solver, as in DolbeaultXSigma), and PeriodDiscrete 437–700.
   Est. 1.5–2.5k lines on our ChartChain/holForms/formInner. Note the `F Γ` construction is exactly an integral Poincaré-dual device; it is the
   natural starting point for L3 as well.
+
+### Status (follow-up 14, theta lane): T6 restated on E; K = −E⁻¹ proved; L2′ port not started
+
+Built: `Theta/Surface/LoopIntersection.lean` (11 s, lb.sh OK; audit 88 decls, standard axioms). Credits jacobian-variety (MIT).
+`integrableOn_formInner_density`, `formInner_add_left/right`; `innerDual` (ν ↦ ⟨·,ν⟩, ℝ-linear, bijective), `stdPartition`,
+**`rieszForm φ`** with `formInner_rieszForm : ⟨ω, rieszForm φ⟩ = φ ω` (any partition); `intersectionMatrix b`
+(`E_ts = Im b_s(rieszForm b_t)`; `π·E` = jacobian-variety's `Bf`); `im_formInner_of_isRealAreaMatrix`;
+`realPeriods_basis_surjective`; **`areaMatrix_mul_intersection : K * Eᵀ = 1`** for every real area matrix (so `K = −E⁻¹`);
+**`intersectionMatrix_det_ne_zero`** (non-degeneracy, = `eq_zero_of_Bf`); Props **L2′ `LoopIntersectionIntegral`**,
+**L3′ `LoopIntersectionUnimodular`**; **`loopArea_of_intersection : Hodge → L2′ → L3′ → L2 ∧ L3`**;
+**`exists_symplecticMarking_of_intersection`** (T6 = card κ = g, L1, Hodge, L2′, L3′, L6).
+
+**Continuation note — L2′ (`Bf_mem` port), design (est. 2–3k lines):**
+1. *Straight-segment chains.* Formal chains `FChain` of straight chart segments in convex chart balls with orientations. Every loop period
+   is the period of a closed `FChain` (Lebesgue subdivision as in `segClaim_unit`; a C¹ piece inside a convex disc has the same holomorphic
+   period as the straight segment, both = primitive difference — `segPsi_hasDerivAt`).
+2. *Multiplicative per-segment function (reusable for L3).* `E_s = exp(χ · Log((z−b)/(z−a)))` in the chart of the segment's ball (χ a cutoff ≡ 1
+   near the segment, compactly supported in the ball), extended by 1: smooth and non-vanishing off the endpoints, `∂̄E_s = E_s θ_s` with
+   `θ_s = Log((z−b)/(z−a)) ∂̄χ` a compactly supported smooth (0,1)-form; vertex behaviour `(w−w₀)^{±1}·K`. `F Γ = Π E_s^{±1}`, `θ Γ = Σ ±θ_s`,
+   `ord Γ` = boundary; for closed Γ the vertex factors cancel and `F Γ` extends to a smooth non-vanishing `Fs`.
+3. *Key pairing* `∫ θ_s ∧ ω = π ∫_s ω` for holomorphic ω (Cauchy–Pompeiu for the segment: jacobian-variety `Analysis/SegmentCP`).
+4. *(0,1)-Hodge on X_σ*: `θ = ∂̄u + conj(ν)`-form with `ν` holomorphic: via `coherentOfReal`-style transfer to `complexFibreCoherentSmooth01Submodule`,
+   mean-zero solver for `Δu = ∂̄*θ` after removing the harmonic part (the harmonic (0,1)-forms are `conj(holForms)` by D2-type argument, or project via
+   `rieszForm`: subtract `conj(ν)` with `⟨ω, ν⟩ = ∫ θ∧ω`, then `∂̄*`-forcing is mean zero and orthogonal …).
+5. *Closed-chain data* (PeriodDiscrete 213–486): `F' = Fs·e^{−u}`, `d log F' = ν̄ − ν + β` with β holomorphic; following `F'` along chains
+   (`Fp_segment`, `Fp_chain`) gives `exp(∫_{l₁}−∫_{l₂})(β − ν + ν̄) = 1`; real parts force β = 0 (`eq_zero_of_re_loopPeriods`-type), imaginary parts
+   give `Im ∫_δ ν ∈ π ℤ`; with `ν = rieszForm(π·γ)` (key pairing + Hodge) this is `π E(γ, δ) ∈ π ℤ`.
