@@ -271,7 +271,10 @@ theorem faltingsTheorem5a (hg : 2 ≤ g) (hmin : FaltingsModuliMinimal N X)
     change (faltingsModuliPairing N X).pair _ _ = (faltingsModuliPairing N X).pair _ _ +
       2 * (q : ℝ) * (w₀.mult : ℝ) * faltingsHodgeDeg X (N.omegaHat K X) at h
     rw [h, hdegω]; ring
-  have hpos := hsq ▸ hq
+  have hpos : 0 < (faltingsModuliPairing N X).pair
+      (N.omegaHat K X + infiniteFibre (RR.Prime X.C₀) (InfinitePlace K) w₀ (q : ℝ))
+      (N.omegaHat K X + infiniteFibre (RR.Prime X.C₀) (InfinitePlace K) w₀ (q : ℝ)) := by
+    rw [hsq]; exact hq
   obtain ⟨In⟩ := hIn (q : ℝ) hpos
   obtain ⟨n₀, hn₀⟩ := faltingsRRCorollary X.C X.regular X.dim X.smooth (N.P K X) (N.A K X)
     (N.ν0 K X) (N.ν0_hom K X) (N.ν0_pos K X) (frrCanonicalOmegaRel X.C X.regular X.dim)
