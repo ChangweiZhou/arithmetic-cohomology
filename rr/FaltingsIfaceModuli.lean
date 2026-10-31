@@ -367,6 +367,7 @@ theorem faltingsModuliInput_of_boundaryCoefficientsOne {g : ℕ}
   rw [hdef, hM]
   linarith
 
+set_option maxHeartbeats 1000000 in
 /-- **N14 as printed (p.416), from d8 and N03.** There is one constant `c` such that for
 every semi-stable regular `X/O_K` of genus `g` (with the M7 inputs: `hκ` = M5ce and a
 Mumford input `M` whose lines have degrees `χ(ω̂)`, `χ(ω̂ + ω̂)`):
