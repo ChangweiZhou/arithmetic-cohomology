@@ -1,0 +1,27 @@
+{
+ "slug": "spin-polyakov",
+ "date": "20261031",
+ "base": "3f8a06959c7420699de2a95b266fe04270842bc2",
+ "scope": "Spin (j=1/2) Polyakov on LineAtlas via conformal step, Hodge-star step and conformal step; zeta(0) invariance; paper normalization log det(4 Delta_S); metric independence of the paper's J on a surface (local terms cancel), with h0(S) = 0.",
+ "hypotheses": "SpinHodgeStep (Hodge star alpha -> H conj alpha on AtlasPort (0,1)-forms, S^2 = K); h0(S) = 0 at both metrics; ConnectedSpace; metrics related by a smooth conformal weight.",
+ "audit_command": "lake env lean Verification/JorgensonSpinPolyakovAudit.lean",
+ "sources": {
+  "RequestProject/Jorgenson/Surface/SpinPolyakovSpectral.lean": "5407b8ed724b16e6f29cea55b02fde9a64dd91958d43d548811a8ebdf3c62628",
+  "RequestProject/Jorgenson/Surface/SpinPolyakovLineMetric.lean": "91f330ec80d8891fe5d9dfdbaf3dc03296573684fa9ba95612dd3d196f3bfcc3",
+  "RequestProject/Jorgenson/Surface/SpinPolyakov.lean": "a4eda1e64b541acad19a7da0b933695f5973c58b45492419c2f207197adc5966",
+  "RequestProject/Jorgenson/Surface/SpinPolyakovPaperJ.lean": "bc10db8af3fc779e9ff31596d2b9b69a2b587744de34297f8f33b007143c29e4",
+  "Verification/JorgensonSpinPolyakovAudit.lean": "e11a13e0e185b7d1244238af2d8c2fc194e702e96cc5ea348bcc644c3209787b"
+ },
+ "axiom_gate": {
+  "gate": "listed_axiom_receipts",
+  "expected_count": 21,
+  "observed_count": 21,
+  "missing": {},
+  "unexpected": {},
+  "violations": [],
+  "lean_errors": false,
+  "passed": true,
+  "scope": "Only declarations explicitly listed in the audit source."
+ },
+ "passed": true
+}
