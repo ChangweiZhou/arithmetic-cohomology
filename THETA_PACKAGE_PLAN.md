@@ -927,3 +927,23 @@ Degree route as in follow-up 10/11: `u = exp(2πi Φ_χ)`, `Φ_χ` the chain pot
 `rePotential`-style construction from `MarkingExistenceLattice`), `(u, v) : M → T²`, `∫ α_χ∧α_ψ = ∫ (u,v)^*(dθ₁∧dθ₂)`, Sard (Euclidean, chartwise),
 regular-value preimage count (inverse function theorem), local change of variables by sign (`integral_image_eq_integral_abs_det_fderiv_smul`),
 primitive on T² for zero-integral top forms, Stokes for pullback of exact forms (`formWedge_dForm_eq_zero`). Est. 4–7k lines; not started.
+
+### Follow-up 13 (theta lane): one-partition hypothesis done; evaluation of the `Bf_mem` blueprint
+
+Done: `loopAreaIntegral_of_integral` now only needs, for each ℤ-basis, *some* smooth chart partition with an integer cup matrix
+(LoopAreaAnalytic.lean rebuilt; audit 82 decls, standard axioms).
+
+**Evaluation of jacobian-variety `Bf_mem` / `eq_zero_of_Bf` (Surface/PeriodDiscrete.lean 437–700, MIT) — read, not yet ported.**
+- What it proves: `B(x, y) = Im ⟨y, ν_x⟩ ∈ π ℤ` on `Λ × Λ`, where `ν_x` is the L²-dual (`⟨ν_x, ω⟩ = π x(ω)`). Up to the factor π this is the
+  **intersection form `E` on Λ** (the Riemann form of the polarisation), integral; `eq_zero_of_Bf`: `E` non-degenerate.
+- **Mismatch with our L2 as stated.** `IsAreaMatrix`'s `K` (= our `cupMatrix`, the cup form on the *dual* characters) is `±E⁻¹`
+  (K computes ⟨·,·⟩ from periods; E computes it from L²-duals). So `Bf_mem` gives `E` integral, while `LoopAreaIntegral` asks for `E⁻¹` integral;
+  `E⁻¹` integral ⇔ `det E = ±1` given `E` integral — that is L3. Hence `Bf_mem` does **not** imply `loopAreaIntegral_of_integral`'s hypothesis
+  without L3; together, `E` integral ∧ `det E = ±1` ⇔ L2 ∧ L3.
+- Recommendation: restate the T6 reduction on `E`: L2' := `E` integral (from a `Bf_mem` port), L3 := `det E = ±1`; Frobenius applies to `E`
+  verbatim, and a theta function with characteristics needs only L2'. Then `K = ±E⁻¹` (a short algebraic lemma from (β) and the definition of ν_x).
+- Port cost: their proof needs `FChain`/`F`/`θ` (FormalChain.lean 331, SegmentFn.lean 398 — per-segment multiplicative functions with 2πi
+  log-jumps, i.e. smoothed Poincaré-dual currents of chart chains), part of Abel.lean (vertex smoothing `Fs`, 327), the (0,1)-Hodge decomposition
+  `θ = ∂̄u + ν̄` (on X_σ: from the built formal adjoint + mean-zero solver, as in DolbeaultXSigma), and PeriodDiscrete 437–700.
+  Est. 1.5–2.5k lines on our ChartChain/holForms/formInner. Note the `F Γ` construction is exactly an integral Poincaré-dual device; it is the
+  natural starting point for L3 as well.
