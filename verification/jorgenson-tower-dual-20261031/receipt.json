@@ -1,0 +1,27 @@
+{
+ "slug": "tower-dual",
+ "date": "20261031",
+ "base": "0d585d668732be397bb5c0b8e7831814be8a14ff",
+ "scope": "Route D dual-basis endgame: period marking from (S1) and a dual basis with standard cup matrix (any surface); fibre dual data from old, neck and chord forms giving identity periods and standard cup; level period symmetry, area and lattice periods from (S1) and dual data; LevelAnalytic3 and eventual fibre markings from NeckClosing, ClosurePeriods, StepExactLoops and FibreDualResidual'.",
+ "hypotheses": "StepExactLoops, FibreDualResidual' (old dual transfer, neck Poincare-dual identity, near chord realizability), sign conventions of eta/J, threading LevelAnalytic3 through StepResiduals.",
+ "audit_command": "lake env lean Verification/JorgensonTowerDualAudit.lean",
+ "sources": {
+  "RequestProject/Jorgenson/Degeneration/TowerDualAssembly.lean": "4fa83923e8bab8207b7f044a82fa73528e778d4faf52bc6df31524b0f0e877c5",
+  "RequestProject/Jorgenson/Degeneration/TowerDualChord.lean": "ac412f5947e9d72a3dfef5ae84a9eb075a151700112ce5ab7d560233153b448e",
+  "RequestProject/Jorgenson/Degeneration/TowerDualEndgame.lean": "5d335a6acc784076707a6b6ceb6fa0307523d5f845c072ea07736a784bde17a8",
+  "RequestProject/Jorgenson/Degeneration/TowerDualLevel.lean": "1f420bd95aad51f355aaffa74e3c5a396062f7857f22eae2465781cd0f8b2fe7",
+  "Verification/JorgensonTowerDualAudit.lean": "7bb5d2cc0044d6007a7a86c52619311afc2a60a02698dd497cb66f7b3758b81c"
+ },
+ "axiom_gate": {
+  "gate": "listed_axiom_receipts",
+  "expected_count": 27,
+  "observed_count": 27,
+  "missing": {},
+  "unexpected": {},
+  "violations": [],
+  "lean_errors": false,
+  "passed": true,
+  "scope": "Only declarations explicitly listed in the audit source."
+ },
+ "passed": true
+}
