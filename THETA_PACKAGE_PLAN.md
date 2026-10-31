@@ -1420,3 +1420,30 @@ Prop is still open); (b) Abel's theorem (`div f = N` ⇒ equal `picToJac`; then 
 (c) existence of a general reference pair `(ΣP − Q, ΣP' − Q')` for a given `N` (genericity); (d) T1-ii (needs a model of
 admissible `L` and `L ≅ O(D)`; with (a) it is the statement that the transported metric is independent of the presentation,
 which is `xSigma_T1i`).
+
+### Status (follow-up 33, theta lane): **Theorem 2 connected to Theorem 1** — (★) derived; T1-ii (a) not started
+`rr/FaltingsTheorem2Closed.lean` (tl.sh 24 s, roots entry added, lb.sh OK, axioms `[propext, Classical.choice, Quot.sound]`).
+- Abstract (any `InsertionData`): `lChainEnd`, `lChainWeight`, `evalMap`, `evalMat`, `evalAlt`, `LeadCompat`, `lChain_step`,
+  **`IsSystem.lChain`** (metric along a chain of L-jumps: `ν(E)|det u| = ν(E − ΣP)·|det lead_{P_k} u_j|·Π_k κ(E − Σ_{l<k}P_l, P_k)`
+  when `dim L(E) = n`, `Ω(E) = 0`, evaluation injective), `lChainEnd_finrank` (`L = Ω = 0` at the end), `lChainEnd_eq`.
+- X_σ: `xSigmaEval`, `xSigmaLead_eq_eval` (lead = value off supp D), `xSigmaEval_eq_zero`, `xSigmaAdmWeight` (`‖1‖_{O(D)}(x) =
+  Π G(y,x)^{D y}`), `xSigma_leadCompat`, **`xSigma_lChainWeight_eq`** (`Π κ = Π‖1‖(P_k)/Π_{l<k}G`), `triGreen`,
+  `greenProduct_eq_triGreen_sq`.
+- **`xSigmaT2Data`** (`FaltingsT2VolumeData` of O(D) from a system `ν` at `G_A`: φ_j = ‖1‖_{O(D)}·b_j, vol = (ν(D)|det b|)²·Leb,
+  v(Q) = ν(D − ΣQ)²), field (★) **proved** (`xSigma_star_real`); `xSigma_star_v_lower`; **`faltingsTheorem2_closed`**,
+  `faltingsTheorem2_closed_deg` (d = deg D, `r ≤ d` from RR, g ≥ 1).
+- **`xSigma_nu_lower_general`** (μ_Ar): `ν(ΣP − Q) ≥ c > 0` at every general ΣP − Q (D03 + `xSigma_thetaNormPic_bdd`).
+Remaining hypothesis of Theorem 2: `hlow : ∀ E, L(E) = 0 → Ω(E) = 0 → c ≤ ν E` (all E = D − ΣQ, Q general for O(D)). D03 gives it
+only for general ΣP' − Q; the extension needs T1-i for arbitrary E of degree g−1 (class invariance via a ShiftIso from f, item (a)
+below) + Abel/Jacobi inversion (every E with h⁰ = 0 is ~ a general ΣP' − Q). `MemLp`/orthonormality of b are hypotheses (the
+definition of an ON basis; existence of an ON basis needs boundedness of ‖1‖_{O(D)}·b_j near supp D, not built).
+CONTINUATION (T1-ii (a), ShiftIso from a meromorphic f, NOT started; design): input `f : I → ℂ → ℂ` chart-compatible, meromorphic,
+`meromorphicOrderAt (f i) z = N(y)` at every z in target (y = (φ i).symm z). `mL D D' h g i z := if z ∈ target ∧ D'(y) = 0 then
+germCoeff 0 z (f i * g i) else 0` (renormalization at supp D ∪ supp D' ∪ supp N; off that set it is `f i z * g i z` by
+`germCoeff_zero_of_continuousAt`; ext via `complexFibreRRL_ext`); key analytic lemma: a function equal on a punctured nbhd to a
+meromorphic F with order ≥ 0 and equal to `germCoeff 0 z F` at z is analytic at z (Mathlib `MeromorphicNFAt`/`toMeromorphicNFAt`);
+order bound at supp D' from the punctured germ; chart compatibility of `germCoeff 0` under a holomorphic chart change; `mΩ` the
+same with f⁻¹ (forms: the chart rule carries `deriv T`); inverses by ext. `a P := germCoeff (N P) (centre P) (f (chartAt P))`;
+`lead_comm`/`res_comm` from `germCoeff_mul`; `incL_comm`/`incΩ_comm` by ext off a finite set. `κ_comm` is the isometry condition
+`‖a P‖ = ResNorm(P)^{N P}·Π_{y≠P} G(y,P)^{N y}` (|f| = Π G(y,·)^{N y}); take it as a hypothesis ("f an isometry"), its discharge
+needs `log|f| = Σ N_y log G(y,·) + c` (`arakelovLogExpansion_of_local`, local Prop open). Estimated 0.8–1.2k lines.
