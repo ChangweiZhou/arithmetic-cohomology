@@ -47,6 +47,20 @@ Link to the Θ lane: `F2Char g` is definitionally the carrier of `ArithCoh.Theta
 `HalfChar.theta_neg`. (The adapter lemma is not written, because the two branches do not yet
 share a build; it is a one-line cast lemma once they do.)
 
+### N07-HP: half periods (proved)
+
+Statement: for `Ω` with `Im Ω` positive definite (`(Ω.map Complex.im).PosDef`):
+`r + Ωs = 0` (r, s real) ⇒ `r = s = 0`; for every `z` with `2z ∈ Λ_Ω = ℤ^g + Ωℤ^g` there is a
+unique `[a;b] ∈ F2Char g` with `z − ½(b + Ωa) ∈ Λ_Ω`; and
+`½(b+Ωa) + ½(b'+Ωa') − ½((b+b') + Ω(a+a')) ∈ Λ_Ω`.
+
+| Lean name | file |
+|---|---|
+| `realC_add_mulVec_eq_zero`, `halfPeriod_two_smul`, `halfPeriod_injective`, `halfPeriod_exists`, `halfPeriod_existsUnique`, `halfPeriod_add` | RequestProject/Deligne/Noether/HalfPeriods.lean |
+
+Receipt `verification/universal_weierstrass/RECEIPT_2026-10-31_N07HP_half_periods.txt`, audit
+`Verification/DeligneN07HalfPeriodsAudit.lean` (6 declarations, all [propext, Classical.choice, Quot.sound]).
+
 ### N07 — what remains open
 
 1. **N07-pt (curve side).** For a compact Riemann surface X: theta characteristics
@@ -54,9 +68,12 @@ share a build; it is a one-line cast lemma once they do.)
    is a bijection onto the quadratic refinements of the Weil pairing (Atiyah, Mumford,
    Johnson), with parity `h⁰(L) mod 2`. Needs: Jacobian, Weil pairing on J[2], Mumford's
    parity-invariance theorem. Nothing in the tree. **Open.**
-2. **N07-pt (ppav side).** Symmetric translates of Θ on `ℂ^g/(ℤ^g+Ωℤ^g)` are exactly
-   `Θ + ½(a + Ωb)`, `[a;b] ∈ F2Char g`, i.e. the zero divisors of `θ[a;b]`. Needs: trivial
-   stabilizer of Θ (irreducibility/ampleness) — not in the tree. **Open.**
+2. **N07-pt (ppav side).** *Proved part* (below, N07-HP): half periods of `ℂ^g/Λ_Ω` mod `Λ_Ω`
+   ↔ `F2Char g`, additively; `2^{2g}` classes. *Open part:* "a translate `Θ + c` is symmetric
+   iff `2c ∈ Λ_Ω`" (needs that Θ has trivial translation stabilizer, i.e. ampleness /
+   irreducibility of Θ), and "`div θ[a;b] = Θ + ½(b + Ωa)`" (the Θ lane has
+   `thetaChar_eq_shift` on `claude/gifted-allen-66nogn`; adapter not yet written because the
+   branches do not share a build).
 3. **Riemann's theorem** `Θ = W_{g−1} + κ` identifying (1) and (2) fibrewise — Θ lane T10/T11.
    **Open.**
 4. **The covers and the cartesian square over ℤ[1/2].** Algebraic stacks `Q → A_g`,

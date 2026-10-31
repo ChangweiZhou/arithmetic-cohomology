@@ -1,0 +1,27 @@
+# Receipt (targeted: the listed modules' oleans were deleted and rebuilt; imports are covered by earlier receipts)
+date_utc: 2026-10-31T02:04:09Z
+git_head_before_commit: 34c658ba44ef6615758f01a9d5686f185195eb26
+lean: Lean (version 4.28.0, x86_64-unknown-linux-gnu, commit 7e01a1bf5c70fc6167d49c345d3bf80596e9a79b, Release)
+lake: Lake version 5.0.0-src+7e01a1b (Lean version 4.28.0)
+mathlib checkout HEAD: 8f9d9cff6bd728b17a24e163c9402775d9e6a365
+
+## sha256 of checked sources
+8e2a60b58a7b3540a1953266c06175b4b311e3353df06a518ab6617c85055fd7  RequestProject/Deligne/Noether/HalfPeriods.lean
+8c878d205f7ddd54dcb34bdb16ae1b81e823596a2856e7079f67bf4fe420b8a8  Verification/DeligneN07HalfPeriodsAudit.lean
+
+## command 1: lake build RequestProject.Deligne.Noether.HalfPeriods
+✔ [3115/3115] Built RequestProject.Deligne.Noether.HalfPeriods (4.7s)
+Build completed successfully (3115 jobs).
+exit_code: 0
+
+## command 2: lake env lean Verification/DeligneN07HalfPeriodsAudit.lean
+'ArithCoh.Deligne.Noether.realC_add_mulVec_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.Noether.halfPeriod_two_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.Noether.halfPeriod_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.Noether.halfPeriod_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.Noether.halfPeriod_existsUnique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.Noether.halfPeriod_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit_code: 0
+
+## source scan: grep -nwE sorry|admit|axiom|unsafe|implemented_by|native_decide (lines containing #print axioms removed)
+(no matches)
