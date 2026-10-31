@@ -1,6 +1,7 @@
 import FaltingsHodgeIndex
 import FaltingsHodgeIndexSignatureCore
 import FaltingsHodgeFibreConnectedDischarge
+import FaltingsHodgeVerticalSplit
 
 /-! # Faltings 1984, Theorem 4(d): the count of minus signs (row H09)
 
@@ -22,9 +23,14 @@ m = Σ_{v ∈ S} (#components(F_v) − 1) + rank Pic⁰(X_K) + 1:
   trivial (M5b), and one plus sign.
 * `faltingsHodge_theorem4d`: both together with the plus sign.
 
-Inputs (all from `FaltingsHodgeIndexInput` or existing named Props): the A01 fibres `F`, the
-vertical split, H05, H06, H07, H12, `FaltingsHodgeFibreDegree`, the irreducibility of the fibres
-outside S, M5b (`ArakelovPrincipalHorizontalBalance`), the genus g ≥ 2.
+Inputs of `faltingsHodge_theorem4d` (all from `FaltingsHodgeIndexInput` or existing named
+Props): H05, H06, H07, H12, the irreducibility of the fibres outside S, M5b
+(`ArakelovPrincipalHorizontalBalance`), the genus g ≥ 2. It is stated for the ACTUAL fibres
+`faltingsHodgeActualFibre X` (= `RR.actualRRFibreHodgeInput`); the fibre degree is proved
+(`faltingsHodgeFibreDegreeActual_holds`) and the vertical split follows from it and the
+irreducibility outside S (`faltingsHodgeVerticalSplit_of_fibreDegree`), so neither is a premise.
+The lemmas `…_minus_lower`/`…_minus_upper` stay generic in the fibre input `F` (with the vertical
+split and the numerical proportionality of each `F_v` to a fibre as premises).
 -/
 
 noncomputable section
@@ -346,7 +352,9 @@ theorem faltingsHodge_theorem4d_minus_upper (hg : 2 ≤ g) (hgen : FaltingsModul
     (hsplit : FaltingsHodgeVerticalSplit N X F)
     (T : FaltingsHodgeThetaData N X) (h05 : FaltingsHodgeH05 T)
     (h06 : FaltingsHodgeThetaIsometry T) (h07 : FaltingsHodgeNeronTate T)
-    (h12 : FaltingsHodgeMordellWeil N X) (hfd : FaltingsHodgeFibreDegree N X F)
+    (h12 : FaltingsHodgeMordellWeil N X)
+    (hfd : ∀ v : HeightOneSpectrum (𝓞 K), ∃ c : ℝ, ∀ y : RR.Divisor X.C₀,
+      (faltingsModuliPairing N X).pair (F v).fibre y = c * faltingsHodgeDeg X y)
     (hM5b : ∀ f : X.C₀.X.functionFieldˣ, RR.ArakelovPrincipalHorizontalBalance X.C₀ X.regular
       X.dim X.smooth (N.P K X) (N.A K X) X.connected f)
     (S : Finset (HeightOneSpectrum (𝓞 K)))
@@ -394,7 +402,7 @@ theorem faltingsHodge_theorem4d_minus_upper (hg : 2 ≤ g) (hgen : FaltingsModul
     change (faltingsModuliPairing N X).pair _ _ = faltingsHodgeDeg X y * _ at h
     rw [h, mul_comm]
   have hfib : ∀ v, (F v).fibre ∈ faltingsHodgeNumSpan (faltingsModuliPairing N X) b :=
-    fun v => hprop _ _ (hfd v)
+    fun v => (hfd v).elim fun c hc => hprop _ c hc
   have hprime : ∀ p : RR.Prime X.C₀, (X.C₀.f p.1).asIdeal ≠ ⊥ →
       finitePrime (RR.Prime X.C₀) (InfinitePlace K) p ∈
         faltingsHodgeNumSpan (faltingsModuliPairing N X) b := by
@@ -537,12 +545,13 @@ theorem faltingsHodge_theorem4d_minus_upper (hg : 2 ≤ g) (hgen : FaltingsModul
 
 /-- **H09 — Faltings 1984, Theorem 4(d).** The intersection form has one plus sign, and the
 maximal dimension of a negative definite family is
-m = Σ_{v ∈ S} (#components(F_v) − 1) + rank Jac(X_K)(K) + 1. -/
+m = Σ_{v ∈ S} (#components(F_v) − 1) + rank Jac(X_K)(K) + 1, for the actual fibres F_v and any
+finite set S of places containing every reducible fibre. The fibre degree (conservation of
+number) is proved, and the vertical split follows from it and `hS`. -/
 theorem faltingsHodge_theorem4d (hg : 2 ≤ g) (hgen : FaltingsModuliHasGenus N X g)
-    (hsplit : FaltingsHodgeVerticalSplit N X F)
     (T : FaltingsHodgeThetaData N X) (h05 : FaltingsHodgeH05 T)
     (h06 : FaltingsHodgeThetaIsometry T) (h07 : FaltingsHodgeNeronTate T)
-    (h12 : FaltingsHodgeMordellWeil N X) (hfd : FaltingsHodgeFibreDegree N X F)
+    (h12 : FaltingsHodgeMordellWeil N X)
     (hM5b : ∀ f : X.C₀.X.functionFieldˣ, RR.ArakelovPrincipalHorizontalBalance X.C₀ X.regular
       X.dim X.smooth (N.P K X) (N.A K X) X.connected f)
     (S : Finset (HeightOneSpectrum (𝓞 K)))
@@ -552,13 +561,17 @@ theorem faltingsHodge_theorem4d (hg : 2 ≤ g) (hgen : FaltingsModuliHasGenus N 
       ∀ x y : RR.Divisor X.C₀, 0 < (faltingsModuliPairing N X).pair x x →
         (faltingsModuliPairing N X).pair x x * (faltingsModuliPairing N X).pair y y ≤
           (faltingsModuliPairing N X).pair x y ^ 2) ∧
-    (∃ e : Fin (faltingsHodgeMinusCount N X F S) → RR.Divisor X.C₀,
+    (∃ e : Fin (faltingsHodgeMinusCount N X (faltingsHodgeActualFibre X) S) → RR.Divisor X.C₀,
       FaltingsHodgeNegDef (faltingsModuliPairing N X) e) ∧
-    ∀ e : Fin (faltingsHodgeMinusCount N X F S + 1) → RR.Divisor X.C₀,
+    ∀ e : Fin (faltingsHodgeMinusCount N X (faltingsHodgeActualFibre X) S + 1) → RR.Divisor X.C₀,
       ¬ FaltingsHodgeNegDef (faltingsModuliPairing N X) e :=
-  ⟨faltingsHodge_theorem4d_one_plus N X (faltingsHodge_index_nonpos N X F hsplit T h05 h06 h07)
-      hg hgen,
-    faltingsHodge_theorem4d_minus_lower N X F hg hgen hsplit T h05 h06 h07 S,
-    faltingsHodge_theorem4d_minus_upper N X F hg hgen hsplit T h05 h06 h07 h12 hfd hM5b S hS⟩
+  have hfd := faltingsHodgeFibreDegreeActual_holds N X
+  have hsplit : FaltingsHodgeVerticalSplit N X (faltingsHodgeActualFibre X) :=
+    faltingsHodgeVerticalSplit_of_fibreDegree N X _ hfd ⟨S, hS⟩
+  ⟨faltingsHodge_theorem4d_one_plus N X
+      (faltingsHodge_index_nonpos N X _ hsplit T h05 h06 h07) hg hgen,
+    faltingsHodge_theorem4d_minus_lower N X _ hg hgen hsplit T h05 h06 h07 S,
+    faltingsHodge_theorem4d_minus_upper N X _ hg hgen hsplit T h05 h06 h07 h12
+      (fun v => ⟨_, hfd v⟩) hM5b S hS⟩
 
 end ArithCoh.Faltings.HodgeIndex

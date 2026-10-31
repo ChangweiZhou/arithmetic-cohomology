@@ -24,7 +24,16 @@ Proof (Faltings p.408). Fix `D`, `deg D = 0`, and the finite set `S` of places w
   are orthogonal: `faltingsHodge_pair_vertical_distinct_places`).
 * At `p` over `v ∉ S`: `F_v = a_p p`, so `a_p (p, D) = (F_v, D) = 0`; and `(p, x) = 0` for every `x` over `S`.
 
-UNCOMPILED (FRR closure ~2100 modules); core compiled (`RECEIPT_2026-10-31_HVS_vertical_split.txt`).
+For the actual fibres `faltingsHodgeVerticalSplit_actual` needs only `hirr` (the fibre degree is
+proved, rr/FaltingsHodgeFibreDegreeHorizontal.lean); `faltingsHodge_theorem4d` uses it.
+
+Ported from origin/codex/mumford-branch abac2dc6a (docs/consumer_patches/); proof-level fixes:
+`open ArithCoh.Archimedean` added; `faltingsHodgeVS_solve_place` restructured (the one-shot
+`refine frrHVS_solve_real` with lambda arguments hit a whnf heartbeat timeout; now the matrix,
+vector and the hypotheses are named `let`/`have`s, `rw [hv i] at h` instead of `rw [.., hv i]`
+in the goal); in `faltingsHodgeVerticalSplit_of_fibreDegree` `push_cast; ring` →
+`simp only [zz, Int.cast_mul, Int.cast_natCast]; ring` (push_cast turned `((M / m : ℕ) : ℝ)` into
+a real division), and `hS vp hvS c p (… .mp hc) rfl` parenthesised.
 -/
 noncomputable section
 set_option autoImplicit false

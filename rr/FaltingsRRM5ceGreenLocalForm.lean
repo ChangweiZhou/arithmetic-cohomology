@@ -24,7 +24,47 @@ import FaltingsArakelovAlgebraicMeromorphicCurrent
 Note: for `μ_A(X_w) ≠ 1` the literal `ArakelovOmegaRelGreenAdmissible` is not the Green
 curvature (that is `deg/V`, `m5ce_greenFrame_admissibleOn`); it is only used at `μ_Ar`.
 -/
-/-! # CONTINUATION NOTE — UPDATE (latest; supersedes the "NEXT" items below)
+/-! # CONTINUATION NOTE — UPDATE 2 (latest; supersedes everything below)
+
+Step 3 is REDUCED to continuity in `rr/FaltingsRRM5ceGreenSupport.lean` (built, 38 s, root added):
+`m5ce_mem_primePoints_of_range` (centre on `closure p` ⇒ point of `p_w`, `p` horizontal),
+`m5ce_mem_primePoints_of_not_off`, `m5ce_offOpen_punctured` (isolation of support points),
+**`m5ce_greenFrameLocalForm_of_continuousAt`** (if `ℓ_c` is continuous at `y`, the body of the Prop
+holds at `y`; any `y`, by Riemann's removable singularity for
+`k(z) = e^{−ω} b(Φ⁻¹z)⁻¹ (z − z₀)^{n_y}`), **`arakelovOmegaRelGreenFrameLocalForm_of_continuous`**
+(`ArakelovOmegaRelGreenContinuous ⇒ ArakelovOmegaRelGreenFrameLocalForm`),
+`arakelovOmegaRelGreenAdmissible_of_continuous`, **`arakelovOmegaLogRatioConstant_muAr_of_continuous`**
+(M5ce-close at `μ_Ar` from `ArakelovOmegaRelGreenContinuous` ALONE).
+
+REMAINING (the single analytic-algebraic input): `ArakelovOmegaRelGreenContinuous`, i.e. continuity of
+`ℓ_c` at the support points (off the support it follows from `m5ce_greenFrameLocalForm_off`). Plan,
+stated for a GENERAL divisor `(d, ps)` so that it also gives `ArakelovPrincipalGreenIsometry f`
+(both sides of the isometry are continuous in `t`, and they agree off the support):
+(N)  Negative factor at a support point. `p` horizontal, `y = q[j]`, `sx : Γ(I_p, Vc)`, centre
+     `y ∈ Vc`; `N(q) = ‖χ_q(pv_q sx)‖ / coef_q` is continuous at `y`. Ingredients (all built):
+     at `y`: `actualRRCanonicalSelected_exists_chart` + `actualRRCartierFactor_frameRatio_atChart`
+     + `actualRRNegativeCoordinate_at_support` (rr/FaltingsRRHorizontalTraceFrameCartierFactor{Frame,
+     Instance}.lean; copy the pattern of `actualRRTraceFrameCartierFactor_holds`): coordinate
+     `= l(y)` where `ι(sx) = l · t` on `W₁` (`t` = equation of `horizontalGreenData`);
+     coefficient `horizontalGreenCoefficient · horizontalOtherGreenProduct`
+     (`complexFibreCartierGreenNormCoefficient … t 0`). Off `y`: `m5ce_negativeCoordinate_pointSection`
+     (coordinate `= ev_q(ι sx) = l(q) t(q)`), `m5ce_negativeCoef_away` (`∏_k G(x_k, q)`).
+     Limit: `complexFibreCartierGreen_section_eventuallyEq` (ComplexFibreCartierGreenWeight.lean):
+     `G(y, ψ⁻¹ z) = ‖E z t‖ · coef(z)` near `0` INCLUDING `0`, `coef` smooth
+     (`complexFibreCartierGreen_positive_smooth_near_pole`). Its `hker` follows from the stored
+     `ker.ideal U = (t)` because `ψ.symm 0` does not depend on the stored `r`
+     (`mapOfLE_restrictChart_symm`, `mapOfLE` injective; cf. the end of
+     `actualRRHorizontalPoint_exists_originalGreenFrame`). `arakelovPrimePoints_nodup` turns
+     `horizontalOtherGreenProduct_eq` into `∏_{k ≠ j}`.
+(P)  Positive factor: dual (`m5ce_positiveCoordinate_pointSection`, `actualRRCartierFactor_positive_dual`).
+(T)  Pure tensors: norms multiply (`m5ce_tensorCoord_pv`, `m5ce_tau_pointSection`); build a frame
+     `T` of `O(D)` near `centre y` from a local generator of `I_p` (chart availability gives
+     `e : I_p|U ≅ O_U`) and the unit sections `m5ceNegUnit`/`m5cePositiveSection` of the other primes.
+(F)  `v = (a(v)/a(T)) · T` (`RR.m5ce_coord_ratio`) with `a(T_y) ≠ 0` (coordinate `l(y) ≠ 0` by
+     `RR.arakelovComplexPointUniformizer_holds`, `arakelovUniformizer_chartCoefficient_simpleZero`).
+Not written (would need a sorry): rr/FaltingsRRM5ceClosed.lean, rr/FaltingsPrincipalFinal.lean.
+-/
+/-! # CONTINUATION NOTE — UPDATE (supersedes the "NEXT" items below)
 
 Steps 1 (2b assembly with `D_w(y) = 0`) and 2 (sum rewrite) are DONE in
 `rr/FaltingsRRM5ceGreenOffSupport.lean` (built, 16 s, root added):

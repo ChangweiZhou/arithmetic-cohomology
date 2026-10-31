@@ -54,7 +54,7 @@ theorem m5ce_mem_primePoints_of_range (w : InfinitePlace K) (p : RR.Prime C)
   have hcl : RR.arakelovComplexPointCenter C w.embedding q ∈ closure ({p.1} : Set C.X) := by
     rw [← RR.primeImmersion_range]; exact hq
   have hsp := (specializes_iff_mem_closure.mpr hcl).map C.f.continuous
-  have hle := PrimeSpectrum.le_iff_specializes.mpr hsp
+  have hle := (PrimeSpectrum.le_iff_specializes _ _).mpr hsp
   have hp : (C.f p.1).asIdeal = ⊥ := by
     refine le_bot_iff.mp ?_
     have h2 : (C.f p.1).asIdeal ≤ (C.f (RR.arakelovComplexPointCenter C w.embedding q)).asIdeal :=
@@ -68,9 +68,10 @@ theorem m5ce_mem_primePoints_of_range (w : InfinitePlace K) (p : RR.Prime C)
         C.f.base (RR.arakelovComplexPointCenter C w.embedding q) := by
       rw [← hu]; rfl
     rw [h]; exact hbot
-  have hgen := RR.arakelovDivisor_isGenericPoint_of_over_bot C _ u hu'
+  have hgen := RR.arakelovDivisor_isGenericPoint_of_over_bot C (RR.horizontalCartier C hregular hdim p hp) u hu'
   have hc : (RR.horizontalCartier C hregular hdim p hp).ι.base u = p.1 :=
-    RR.arakelovDivisor_image_generic C _ u hgen p.1 (RR.primeImmersion_range C p)
+    RR.arakelovDivisor_image_generic C (RR.horizontalCartier C hregular hdim p hp) u hgen p.1
+      (RR.primeImmersion_range C p)
   refine RR.arakelovHorizontalPrimePointsComplete C hregular hdim p w q hp ?_
   rw [← hu]
   exact hc
@@ -115,6 +116,7 @@ theorem m5ce_mem_primePoints_of_not_off (w : InfinitePlace K)
   obtain ⟨p, hp, hpq⟩ := Set.mem_iUnion₂.mp h
   exact ⟨p, hp, m5ce_mem_primePoints_of_range C₀ hregular hdim w p q hpq⟩
 
+include hregular hdim in
 /-- **Isolation**: near `y`, every other point is centred in `U_off`. -/
 theorem m5ce_offOpen_punctured (w : InfinitePlace K) (y : ComplexRationalPoint C₀ w.embedding) :
     ∃ O : Set (ComplexRationalPoint C₀ w.embedding), IsOpen O ∧ y ∈ O ∧
@@ -184,7 +186,7 @@ theorem m5ce_greenFrameLocalForm_of_continuousAt (y : ComplexRationalPoint C₀ 
     right_ne_zero_of_mul_eq_one (m5ce_coord_frame_mul_eval C hregular hdim hSmooth P A hConnected
       omega_rel eOmega w c q hq.1 ((RR.arakelovCenter_mem_iff C₀ w.embedding q _).mp hq.2))
   have hV_of : ∀ q ∈ W1, q ≠ y → q.val default ∈ V := fun q hq hqy =>
-    ⟨hq.1.1.1.1, (RR.arakelovCenter_mem_iff C₀ w.embedding q _).mpr (hO q hq.1.2 hqy)⟩
+    ⟨hq.1.1.1, (RR.arakelovCenter_mem_iff C₀ w.embedding q _).mpr (hO q hq.1.2 hqy)⟩
   -- the regularised function `u`
   let u : ComplexRationalPoint C₀ w.embedding → ℝ := fun q =>
     ℓ q - (∑ x ∈ D.support.erase y, (D x : ℝ) * Real.log (G x q)) - (n : ℝ) * R q
@@ -207,7 +209,7 @@ theorem m5ce_greenFrameLocalForm_of_continuousAt (y : ComplexRationalPoint C₀ 
   have hk : ∀ q ∈ W1, q ≠ y → Real.log ‖k (Φ q)‖ = u q := by
     intro q hq hqy
     have hqU := hO q hq.1.2 hqy
-    have hqD : q.val default ∈ cotangentFrameDom C₀ w.embedding hSmooth c := hq.1.1.1.1
+    have hqD : q.val default ∈ cotangentFrameDom C₀ w.embedding hSmooth c := hq.1.1.1
     have hne : Φ q - z₀ ≠ 0 := sub_ne_zero.mpr fun h => hqy (Φ.injOn hq.2 hys h)
     have hp0 := hpe q (hV_of q hq hqy)
     have hoff := m5ce_greenFrameLogNorm_off C hregular hdim hSmooth P A hConnected omega_rel eOmega
@@ -243,7 +245,7 @@ theorem m5ce_greenFrameLocalForm_of_continuousAt (y : ComplexRationalPoint C₀ 
     have hzV : (Φ.symm z).val default ∈ V := by
       rw [hT0eq] at hz; exact hz.2
     rw [RR.m5cePointEval_eq_sectionEvaluation V b _ hzV,
-      RR.arakelovStructureSection_chartCoefficient_apply C₀ w.embedding hSmooth y V b z hz
+      ← RR.arakelovStructureSection_chartCoefficient_apply C₀ w.embedding hSmooth y V b z hz
         (complexRationalPointLift C₀ w.embedding V (Φ.symm z) hzV)
         (complexRationalPointLift_inclusion C₀ w.embedding V (Φ.symm z) hzV)]
   have hdiff : ∀ z ∈ S, z ≠ z₀ → DifferentiableAt ℂ k z := by
@@ -284,7 +286,7 @@ theorem m5ce_greenFrameLocalForm_of_continuousAt (y : ComplexRationalPoint C₀ 
     filter_upwards [nhdsWithin_le_nhds (hSo.mem_nhds hz₀S), self_mem_nhdsWithin] with z hz hzz
     exact hdiff z hz hzz
   have hbdd : IsBoundedUnder (· ≤ ·) (𝓝[≠] z₀) fun z => ‖k z - k z₀‖ := by
-    refine ⟨Real.exp (u y) + 1 + ‖k z₀‖, ?_⟩
+    refine Filter.isBoundedUnder_of_eventually_le (a := Real.exp (u y) + 1 + ‖k z₀‖) ?_
     filter_upwards [(tendsto_order.1 hlim).2 _ (lt_add_one (Real.exp (u y)))] with z hz
     exact (norm_sub_le _ _).trans (by linarith)
   have hlimk := Complex.tendsto_limUnder_of_differentiable_on_punctured_nhds_of_bounded_under hev

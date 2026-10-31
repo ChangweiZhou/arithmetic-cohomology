@@ -21,14 +21,12 @@ FRR names at gifted-allen 152785fc7 (rr/FaltingsHodgeIndexInput.lean:226).
   So `F` in `faltingsHodge_theorem4d` must be the actual fibre (`RR.actualRRFibreHodgeInput`), and
   the row is a statement about the actual multiplicities.
 
-OPEN (exactly): the horizontal identity for `F = RR.actualRRFibreHodgeInput`:
-`(F_v, q) = log N(v)·deg q` for horizontal `q` ("conservation of number"; equivalently
-`Σ_C a_C·deg(O(q)|_C) = rank_{𝓞_K} H⁰(q̄, O)`). It is the constant case `f = ϖ` (`𝔭^h = (ϖ)`) of
-M5b's `ArakelovPrincipalFiniteNormFormula` (items R1, R4 of that row; R3 is proved), or, given
-`hM5b` at `f = ϖ`, the evaluation `c_w(ϖ) = −log |ϖ|_w` (needs `ComplexRationalPoint` nonempty).
+The horizontal identity for `F = RR.actualRRFibreHodgeInput` ("conservation of number") is
+PROVED in rr/FaltingsHodgeFibreDegreeHorizontal.lean (`faltingsHodgeActualFibre_pair_horizontal`,
+`faltingsHodgeFibreDegreeActual_holds`), from M5b's finite norm formula at the constant `ϖ`.
 
-UNCOMPILED (FRR closure ~2100 modules); the math core is compiled
-(`RECEIPT_2026-10-31_HFD_fibre_degree.txt`).
+Ported from origin/codex/mumford-branch abac2dc6a (docs/consumer_patches/); compiled here
+unchanged except: `open ArithCoh.Archimedean` added (for `ComplexRationalPoint`).
 -/
 noncomputable section
 set_option autoImplicit false

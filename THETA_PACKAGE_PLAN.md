@@ -1398,3 +1398,25 @@ r_j = |τ'| r_i (compose with T = φ_i⁻¹ ≫ φ_j, slope → τ'); (2) dual b
 - **`xSigma_T1i_degree`**: two general divisors of degree g−1 with the same `picToJac` class have equal λ-norms (T1-i at χ = 0).
 Not done: T1-i for divisors not of the form ΣP − Q in general position, and for χ ≠ 0 (reduction via (iii) and `IsSystem.swap`);
 the bridge `div f` ⇒ equal `picToJac` (Abel's theorem, classical, not available as a Prop field).
+
+### Status (follow-up 32, theta lane): D03 / T1-i unconditional; **T1-i for all divisors** (reduction via (iii))
+`rr/FaltingsLambdaTheorem1.lean` (tl.sh 39 s, roots entry added, lb.sh OK, axioms `[propext, Classical.choice, Quot.sound]`).
+- **Riemann inputs discharged** (via `xSigmaMarkingD_riemannClassical`, `NondegChainMarking.riemannVanishingMult`,
+  `faltingsDeltaSpecXSigma_riemann`): **`xSigma_D03_riemann`**, `xSigma_D03_inv_riemann`, `xSigma_D03_invariant_riemann`,
+  **`xSigma_T1i_degree_riemann`**, `xSigma_T1i_degree_system` (any system, not only the normalized one). Hypotheses: `hGI`,
+  `0 < g`, connectedness, a base point `p₀` (δ is `(faltingsDeltaSpecXSigma_riemann … p₀).delta`).
+- Abstract (any `InsertionData`): `volFactor`, `volAbs_equiv_comp`, `ShiftIso d N` (isometry `O(D) ≅ O(D − N)` for all `D`:
+  `mL`, `mΩ` commuting with `incL`/`incΩ`, `lead ↦ a P · lead`, `a P · res(mΩ ·) = res`, `|a P| κ(D−N,P) = κ(D,P)`),
+  `IsIsometryAt`, `ratio`, **`ShiftIso.ratio_step`** (both jump types), **`ShiftIso.ratio_eq`**, **`ShiftIso.isIsometryAt_of`**
+  (isometry at one divisor ⇒ at all), `isIsometryAt_of_finrank_zero`.
+- `xSigma_general_finrank`: `L(ΣP − Q) = Ω(ΣP − Q) = 0` in general position (prefix of the `xSigma_chain_norm` chain).
+- **`xSigma_T1i`**: for every system at `G_{μ_Ar}` and every `e : ShiftIso dAr N` with `N = (ΣP − Q) − (ΣP' − Q')`, both
+  general, equal `picToJac`: `e` induces isometries `λ(D) ≅ λ(D − N)` for **every** `D`. (`IsSystem.swap` not needed:
+  the degree-g−1 terminal step is D03 + `‖θ‖` depending only on the class.)
+Not done: (a) constructing `ShiftIso` from a meromorphic `f` on `X_σ` (multiplication maps on MDol's normalized `L(D)`, `Ω(D)` —
+values at `supp D` are normalized to 0, so products need re-normalization at finitely many points; `germCoeff_mul` for
+`lead`/`res`; `log|f| = Σ ord_y f log G(y,·) + c` on `X_σ` for `κ_comm`, cf. `arakelovLogExpansion_of_local`, whose local
+Prop is still open); (b) Abel's theorem (`div f = N` ⇒ equal `picToJac`; then the class hypothesis of `xSigma_T1i` is automatic);
+(c) existence of a general reference pair `(ΣP − Q, ΣP' − Q')` for a given `N` (genericity); (d) T1-ii (needs a model of
+admissible `L` and `L ≅ O(D)`; with (a) it is the statement that the transported metric is independent of the presentation,
+which is `xSigma_T1i`).

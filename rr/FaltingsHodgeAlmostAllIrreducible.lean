@@ -28,7 +28,7 @@ over a dense open of `Spec 𝓞_K`). This is the same item as N12-F "finiteness 
 non-smooth locus is closed and misses the generic point, hence finite), and smooth ⇒ regular fibre
 stalk (N12F1 `n12_regular_fibre_of_formallySmooth`, needs its test algebra).
 
-UNCOMPILED (FRR closure ~2100 modules).
+Ported from origin/codex/mumford-branch abac2dc6a (docs/consumer_patches/); compiles unchanged.
 -/
 noncomputable section
 set_option autoImplicit false
