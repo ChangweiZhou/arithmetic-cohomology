@@ -50,19 +50,19 @@ unit-rank calculation; no custom 'infinite unit' axiom. -/
 theorem numberField_units_infinite_of_positive_rank
     (K : Type*) [Field K] [NumberField K]
     (hrank : 0 < Units.rank K) : Infinite ((𝓞 K)ˣ) := by
-  let Q := (𝓞 K)ˣ ⧸ Units.torsion K
-  have hQrank : 0 < Module.finrank ℤ (Additive Q) := by
+  have hQrank : 0 < Module.finrank ℤ
+      (Additive ((𝓞 K)ˣ ⧸ Units.torsion K)) := by
     rw [NumberField.Units.rank_modTorsion]
     exact hrank
-  haveI : Nontrivial (Additive Q) :=
+  haveI : Nontrivial (Additive ((𝓞 K)ˣ ⧸ Units.torsion K)) :=
     Module.nontrivial_of_finrank_pos hQrank
-  haveI : Infinite (Additive Q) :=
-    Module.Free.infinite ℤ (Additive Q)
-  haveI : Infinite Q := Infinite.of_surjective
-    (fun q : Q => Additive.ofMul q)
-    (fun q : Additive Q => ⟨Additive.toMul q, rfl⟩)
+  haveI : Infinite (Additive ((𝓞 K)ˣ ⧸ Units.torsion K)) :=
+    Module.Free.infinite ℤ (Additive ((𝓞 K)ˣ ⧸ Units.torsion K))
+  haveI : Infinite ((𝓞 K)ˣ ⧸ Units.torsion K) := Infinite.of_surjective
+    (fun q : Additive ((𝓞 K)ˣ ⧸ Units.torsion K) => Additive.toMul q)
+    (fun q : (𝓞 K)ˣ ⧸ Units.torsion K => ⟨Additive.ofMul q, rfl⟩)
   exact Infinite.of_surjective
-    (fun u : (𝓞 K)ˣ => (QuotientGroup.mk u : Q))
+    (fun u : (𝓞 K)ˣ => (QuotientGroup.mk u : (𝓞 K)ˣ ⧸ Units.torsion K))
     QuotientGroup.mk_surjective
 
 /-- If the original H^0 lattice is torsion-free at a nonzero section,

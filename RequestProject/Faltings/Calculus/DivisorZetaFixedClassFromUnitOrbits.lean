@@ -140,7 +140,7 @@ theorem fixedClass_unitOrbitSeries_summable_of_Green
       wOrbit q ≤ wLattice (balanced q) := by
     have hEpstein :=
       arithmeticUnitOrbit_Epstein_term_of_Green
-        localL2Log logGreenMean d B s r hsNonneg hr
+        localL2Log logGreenMean d B s r hsNonneg hr.le
         hGreen hLocalScale q
     let f := balanced q
     have hSq : arithmeticWeightedL2Square localL2Log f/k =
@@ -151,7 +151,7 @@ theorem fixedClass_unitOrbitSeries_summable_of_Green
       calc
         (‖f.val‖^2)^(-(s*r*k/2)) =
           (‖f.val‖^(2:ℝ))^(-(s*r*k/2)) := by
-            rw [Real.rpow_natCast]
+            rw [Real.rpow_two]
         _ = ‖f.val‖^((2:ℝ)*(-(s*r*k/2))) :=
           (Real.rpow_mul (norm_nonneg _) _ _).symm
         _ = ‖f.val‖^exponent := by
@@ -189,6 +189,5 @@ theorem fixedClass_unitOrbitSeries_summable_of_Green
         rw [tsum_mul_left]
       _ = _ := by
         dsimp [scalar,k,C,exponent]
-        rfl
 
 end ArithCoh.Faltings.Calculus

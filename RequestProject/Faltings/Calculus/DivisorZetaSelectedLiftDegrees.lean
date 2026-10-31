@@ -110,11 +110,10 @@ theorem selectedLowResidue_tsum_partition
           selectedLowResidueDegree exceptional recover
             coverRelativeDegree m hExists E = μ.val}),
         weight (e.symm p).val := by
-        simpa using
-          (e.symm.tsum_eq
-            (fun E : {D : BaseDiv // exceptional D} => weight E.val))
+        exact (e.symm.tsum_eq
+            (fun E : {D : BaseDiv // exceptional D} => weight E.val)).symm
     _ = _ := by
-      rw [ENNReal.tsum_sigma]
+      rw [ENNReal.tsum_sigma']
       rfl
 
 end ArithCoh.Faltings.Calculus

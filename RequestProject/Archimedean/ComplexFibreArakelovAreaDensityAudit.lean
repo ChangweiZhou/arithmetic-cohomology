@@ -1,7 +1,8 @@
 import RequestProject.Archimedean.ComplexFibreArakelovAreaDensity
+import RequestProject.Archimedean.ComplexFibreArakelovGenusTheta
 
 /-! Axiom audit for `ComplexFibreArakelovAreaDensityFinite` and
-`ComplexFibreArakelovAreaDensity` (roadmap M3, row G01). -/
+`ComplexFibreArakelovAreaDensity`, `ComplexFibreArakelovGenusTheta` (roadmap M3, row G01). -/
 
 #print axioms ArithCoh.Archimedean.complexFibreLineFrameChart_transition_mem_complexGroupoid
 #print axioms ArithCoh.Archimedean.complexFibrePartitionHolAtlas
@@ -26,3 +27,9 @@ import RequestProject.Archimedean.ComplexFibreArakelovAreaDensity
 #print axioms ArithCoh.Archimedean.complexFibreArakelovAreaDensity_weight
 #print axioms ArithCoh.Archimedean.complexFibreArakelovAreaDensityOfGenusPos
 #print axioms ArithCoh.Archimedean.complexFibreArakelovAreaDensityOfGenusPos_integral_one
+#print axioms ArithCoh.Archimedean.complexFibrePartitionExtVal_indep
+#print axioms ArithCoh.Archimedean.complexFibrePartitionExtFun_mem
+#print axioms ArithCoh.Archimedean.complexFibreFormsToPartitionHolForms_surjective
+#print axioms ArithCoh.Archimedean.complexFibreFormsEquivPartitionHolForms
+#print axioms ArithCoh.Archimedean.complexFibreAnalyticGenus_eq_theta_genus
+#print axioms ArithCoh.Archimedean.complexFibreAnalyticGenus_eq_theta_genus_of_compatible
