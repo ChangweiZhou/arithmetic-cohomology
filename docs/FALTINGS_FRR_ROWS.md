@@ -694,3 +694,29 @@ Open, exact, to remove `hmul` from `frrZetaFacts_of` on FRR's surface — the in
     v(ι(1 ⊗ c)) = 0 (c ≠ 0) and v f = v g ⇒ ∃ c, v f < v(f − ι(1 ⊗ c) g). This is (v) with O = O_{X_K,x} (a DVR: x closed on the
     regular curve X_K, i.e. the stalk of C.X at a horizontal height-one point), K' = κ(x), F' = K(X) ⊗_K K'.
   Smoothness is not needed for (v): the regularity of O'' comes from O being a DVR and K'/K separable (char 0).
+- Compiled (milestone Z15E, receipt `RECEIPT_2026-10-31_Z15E_product_of_dvr.txt`, audit `Verification/DeligneZ15ProductOfDVRAudit.lean`)
+  `ZProductOfDVR.lean`: `frrZι : O ⊗_K K' → F ⊗_K K'` (injective, generating), **`frrZ_finrank_add_le_mul_of_dvr`** (the product
+  inequality over K from a DVR O of F = Frac O with residue map onto K', given `IsDomain (F ⊗_K K')`).
+- Adapter (uncompiled) `docs/consumer_patches/FaltingsZetaProductOfDVR.lean`: **`frrZ_hmul_of_dvr`**: FRR's `hmul` from a DVR
+  `O` with `K ⊆ O ⊆ K(X) = Frac O` (`IsScalarTower K O K(X)` for `frrZConstAlgebraK`), `π : O ↠ K'` (K' finite over K; separability
+  is inferred from char 0) and `IsDomain (K(X) ⊗_K K')`; `hfin` is FRR's `frrZ_hfin`.
+
+## wF1 · handoff (session 10, 2026-10-31)
+
+Done (pushed): mirror of FRR's adapter fixes (069dd6f25), Z15D (v) `frrZ_rationalPlace`, Z15E `frrZ_finrank_add_le_mul_of_dvr` +
+adapter `frrZ_hmul_of_dvr`. Open, exact, to instantiate `frrZ_hmul_of_dvr` on FRR's surface:
+(a) the DVR. x := the closed point of `genericFibre_exists_closedPoint_finite`, P := `genericFibreι C x` ∈ C.X. Needed:
+  O := `C.X.presheaf.stalk P` is a DVR (dimension 1: P lies over the generic point of Spec O_K and x is closed in X_K, so the
+  closure of P is a horizontal curve; with `hregular` spanFinrank 𝔪 = 1, so 𝔪 is principal: Mathlib TFAE item 4);
+  `Algebra O C.X.functionField` = `germToFunctionField`, `IsFractionRing` (Mathlib `functionField_isFractionRing_of_affine` on an
+  affine chart, or FRR's `frrCanonical*` stalk lemmas); `Algebra K O` with `IsScalarTower K O K(X)` (O_K ∖ 0 are units in O since P
+  is horizontal; the same `IsFractionRing.lift` as `actualRRConst`); π : O ↠ K' := κ(x): the residue field of C.X at P is κ(x)
+  (the stalk map of `genericFibreι` at x is an iso: X_K → X is a localization; Mathlib has no direct lemma), as a K-algebra map
+  compatible with the φ of `genericFibre_exists_closedPoint_finite`.
+(b) (iv-b) `IsDomain (K(X) ⊗_K K')`. Route: K(X) = κ(η) for the generic point η of X_K (same localization identification as in
+  (a), at the generic point); X_{K'} := genericFibre ×_K Spec K' is irreducible by `hGI` (Mathlib `GeometricallyIrreducible`
+  definition applied to `Spec K' → Spec K`); the points of X_{K'} over η are the primes of κ(η) ⊗_K K' (Mathlib
+  `Scheme.Pullback.carrierEquiv`), they are pairwise incomparable (zero-dimensional fibre) and each is a specialization of the
+  generic point of X_{K'}, so κ(η) ⊗_K K' has exactly one prime; it is reduced (K'/K separable, `Algebra.IsSeparable` ⇒
+  `IsReduced (F ⊗_K K')`), hence a field. `hSmooth` is not needed for (v) (regularity of O'' comes from O being a DVR).
+`hdual` (A06) untouched.

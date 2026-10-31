@@ -1,0 +1,28 @@
+# Receipt (targeted: the listed modules' oleans were deleted and rebuilt)
+date_utc: 2026-10-31T18:50:29Z
+git_head_before_commit: dbff09aae33c559677eb9c89139a40da95edbfd3
+lean: Lean (version 4.28.0, x86_64-unknown-linux-gnu, commit 7e01a1bf5c70fc6167d49c345d3bf80596e9a79b, Release)
+lake: Lake version 5.0.0-src+7e01a1b (Lean version 4.28.0)
+mathlib checkout HEAD: 8f9d9cff6bd728b17a24e163c9402775d9e6a365
+
+## sha256 of checked sources
+711d91b43a17a41c5c6e7a0bdef8dc10bda1e64c97a4ba92244df3480fc098f8  RequestProject/Deligne/FRR/ZProductOfDVR.lean
+b28bd739f3fdbe1b419e9fee6f308470dceaf1583c3149f3613e7b997aaeb5ab  Verification/DeligneZ15ProductOfDVRAudit.lean
+
+## command 1: lake build RequestProject.Deligne.FRR.ZProductOfDVR
+✔ [2224/2224] Built RequestProject.Deligne.FRR.ZProductOfDVR (6.7s)
+Build completed successfully (2224 jobs).
+exit_code: 0
+
+## command 2: lake env lean Verification/DeligneZ15ProductOfDVRAudit.lean
+'ArithCoh.Deligne.FRR.frrZι' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZι_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZι_gen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZ_finrank_add_le_mul_of_dvr' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit_code: 0
+
+## source scan: grep -nwE sorry|admit|axiom|unsafe|implemented_by|native_decide (lines containing #print axioms removed)
+(no matches)
+
+## axiom check: every '#print axioms' line is within [propext, Classical.choice, Quot.sound]
+(all within)

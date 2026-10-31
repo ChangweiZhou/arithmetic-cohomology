@@ -20,6 +20,15 @@ Updated 2026-10-28 for `codex/mumford-branch` (newest entry first; the 2026-10-1
 This page is the branch's current navigation and proof-boundary summary;
 dated reports remain historical evidence.
 
+## Claude worker wF1, 2026-10-31: Z15E, the product inequality from a DVR with residue field K' (row Z15 `hmul`)
+
+Proved (standard axioms; receipt `verification/universal_weierstrass/RECEIPT_2026-10-31_Z15E_product_of_dvr.txt`, audit
+`Verification/DeligneZ15ProductOfDVRAudit.lean`), `Deligne/FRR/ZProductOfDVR.lean`: **`frrZ_finrank_add_le_mul_of_dvr`**: for a DVR
+O ⊆ F = Frac O over K with residue map onto a finite separable K'/K and F ⊗_K K' a domain, dim V + dim W ≤ dim VW + 1 for nonzero
+finite-dimensional K-subspaces of F (F' = F ⊗_K K' is a field, `hdisj` is `comm`, v/`hK`/`hres` from `frrZ_rationalPlace`).
+Uncompiled FRR adapter `docs/consumer_patches/FaltingsZetaProductOfDVR.lean`: `frrZ_hmul_of_dvr` (FRR's `hmul` from the DVR O,
+π : O ↠ K', and `IsDomain (K(X) ⊗_K K')`).
+
 ## Claude worker wF1, 2026-10-31: Z15D, the K'-rational place after base change (row Z15 (v))
 
 Proved (standard axioms; receipt `verification/universal_weierstrass/RECEIPT_2026-10-31_Z15D_rational_place.txt`, audit
