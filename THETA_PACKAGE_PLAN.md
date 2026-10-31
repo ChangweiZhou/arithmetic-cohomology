@@ -1483,3 +1483,21 @@ Remaining (exact):
    argument; Green norm of f = item 4.
 4. Green's expansion for MDol chart functions: `log‖f‖ − Σ N_y log G_A(y,·)` harmonic off supp N with removable singularities ⇒ constant
    (`arakelovWeakHarmonic_eq_mean`-type lemma on X_σ), giving `IsGreenNorm` after scaling f.
+
+### Status (follow-up 35, theta lane): **Green norm (A) proved**; T1-ii general reduced to one classical generation Prop
+`rr/FaltingsLambdaT1iiFinal.lean` (tl.sh 83 s, no warnings, roots entry added, lb.sh OK, axioms `[propext, Classical.choice, Quot.sound]`).
+- (A), any area density `A`, `G = G_A`: `XSigmaUnit.order_f_eq` (order of f = N exactly in every chart), `ptVal`/`ptVal_eq` (chart-independent
+  value), `logNorm_continuousAt`, `xSigmaUnit_logLocalForm` (`RR.ArakelovLogLocalForm` for `log|f|`, via `meromorphicOrderAt_eq_int_iff` +
+  `RR.m5ce_logNorm_harmonic_of_chartAnalyticAt`), `xSigmaUnit_current` (Poincaré–Lelong, `RR.arakelovLog_current_of_localForm`),
+  **`xSigmaUnit_degree_eq_zero`** (deg div f = 0, test φ = 1), `xSigmaUnit_greenWeak` (with `arakelovGreenLogNorm_current`),
+  **`xSigmaUnit_greenNorm_up_to_const`** (`|f| = e^k Π G_A(y,·)^{N y}` off supp N, `RR.arakelovWeakHarmonic_eq_mean`), `XSigmaUnit.smul`,
+  **`xSigmaUnit_exists_greenNorm`**, `xSigmaUnit_exists_greenIsometry`. No new analysis was needed: all pieces existed (M5b/M5ce lanes).
+- (B) at μ_Ar: the named classical inputs (Abel + Jacobi representation) do NOT give `XSigmaT1iiGeneral`: E and E − div f cannot both be
+  `ΣP − Q` as divisors unless div f is pair-shaped, and the representation only produces a further f' with unknown constant c(div f')
+  (one gets c(N)·c(N') = 1, not c(N) = 1). Minimal extra named Prop: **`XSigmaPrincipalPairGenerated p₀`** (every principal divisor is
+  in `AddSubmonoid.closure` of `XSigmaPairPrincipal` = principal divisors `(ΣP−Q) − (ΣP'−Q')`, both general; classically by moving a general
+  degree-g effective divisor along N = Σ(x_k − y_k)). `xSigma_T1ii_pair`, **`xSigmaT1iiGeneral_of_pairGenerated`** (Abel + pair generation).
+- `XSigmaJacobiRepresentationDiv` (representation without Green norm), `xSigmaJacobiRepresentation_of_div` (via (A)),
+  **`faltingsTheorem2_T1iiFinal`**: Theorem 2 at μ_Ar from `XSigmaJacobiRepresentationDiv`, `XSigmaAbelPrincipal`, `XSigmaPrincipalPairGenerated`.
+Remaining named classical inputs: Abel (`XSigmaAbelPrincipal`), divisor-level Jacobi inversion (`XSigmaJacobiRepresentationDiv`),
+pair generation of principal divisors (`XSigmaPrincipalPairGenerated`).

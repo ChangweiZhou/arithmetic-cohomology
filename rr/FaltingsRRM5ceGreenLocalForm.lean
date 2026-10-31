@@ -24,7 +24,43 @@ import FaltingsArakelovAlgebraicMeromorphicCurrent
 Note: for `μ_A(X_w) ≠ 1` the literal `ArakelovOmegaRelGreenAdmissible` is not the Green
 curvature (that is `deg/V`, `m5ce_greenFrame_admissibleOn`); it is only used at `μ_Ar`.
 -/
-/-! # CONTINUATION NOTE — UPDATE 4 (latest)
+/-! # CONTINUATION NOTE — UPDATE 5 (latest; supersedes UPDATE 4 (b)–(d))
+
+The ANALYTIC side of `ArakelovPrincipalGreenIsometry` is CLOSED in `rr/FaltingsPrincipalFinal.lean`
+(built, root added, axioms `propext, Classical.choice, Quot.sound`), for an LCI curve `C`:
+* `arakelovPFOpen C hregular f = m5ceOffOpen C (div f, 0)` (`U_f`), `arakelovPFSection` (`T_f`,
+  the `m5ceListSection` of `O(div f)` on `U_f`).
+* **`ArakelovPrincipalIsoGerm C hregular hdim f`** (named ALGEBRAIC Prop, the only remaining input):
+  `∃ e : O(div f) ≅ O_X, ∀ x ∈ U_f, algebraMap (germ_x (e.hom.app U_f T_f)) = f`.
+* `arakelovPrincipal_isoRatio_off`: for such `e`, `ρ_e(q) = e^{-c_w(f)}` when the centre of `q` is
+  in `U_f` (Green expansion via `arakelovPrincipal_greenExpansion_pointwise_of_current` +
+  `arakelovPrincipalLogAbsCurrent_holds` + `arakelovPrincipalLogAbsContinuous_holds`).
+* `arakelovPrincipal_isoRatio_eq`: `ρ_e ≡ e^{-c_w(f)}` everywhere (continuity + isolated support
+  points + no isolated points of `X_w`). NO harmonic/mean-value argument is needed once `e(T) = f`.
+* `arakelovPrincipalGreenIsometry_of_isoGerm`, `arakelovPrincipal_pair_eq_zero_isoGerm` (M5b
+  without `hS`), `Noether.faltingsTheorem7a_genusOne_isoGerm` (Theorem 7(a), genus one, without `hS`).
+Why the algebraic Prop cannot be avoided: `ArakelovPrincipalGreenIsometry` is `∃ e`; for an
+arbitrary iso `e₀` one only gets `ρ_{e₀} ≡ |a|_w e^{-c_w}` with `a = e₀(T)/f`, and the A05 degree
+then equals `−deg p · Σ_w ε_w log|a|_w`, which vanishes only if `a ∈ Γ(X,O_X)^×` (product formula on
+`𝓞_K^×`); proving that needs the orders of `e₀(T)` at the VERTICAL primes too, i.e. the same
+algebra as below. So no weaker per-place statement suffices for M5b.
+REMAINING (pure sheaf algebra) to prove `ArakelovPrincipalIsoGerm f`:
+(A) Local frame form of `T`: for every `x ∈ X` there are `W ∋ x` and `b ∈ Γ(O(div f), W)` a frame
+    (`a ↦ a·b` bijective on every `W' ≤ W`) with `T|_{W∩U_f} = φ_x · b|_{W∩U_f}`,
+    `φ_x = ∏_{p} π_{p,x}^{d_p}` (`π_{p,x}` = `frrCanonicalLocalEq`, i.e. `ι(b_p)` for a frame
+    `b_p` of `I_p` from `localFrames_of_locallyRankOne`). Pieces: negative `1 = π⁻¹ b_p`
+    (`m5ceNegUnit_spec`, `ι` injective); positive `1_p = π κ⁻¹ c` for any frame `c` of `O(p)`,
+    `κ = contraction(b_p ⊗ c)` a unit (`m5ce_positiveSection_contraction`); tensors of frames are
+    frames (`sheafTensorSection`, `sheafTensorSection_map`); induct as in `m5ce_listCoordinate_one`.
+(B) An iso `e₀ : O(div f) ≅ O_X` (`actualRRDivisorSheaf_principal`, `divisorSheaf (d,0)` is
+    `finiteSheafList d d.support.toList`) maps a frame on `W` to a unit of `Γ(W)`; so
+    `germ(e₀ T) = φ_x · unit` and `germ(e₀ T)/f` is a unit of every stalk
+    (`frrCanonical_krull_step` gives `f/φ_x` a stalk unit).
+(C) Stalk units everywhere ⇒ `a ∈ Γ(X, ⊤)ˣ` (`frrCanonical_spread_unit` + gluing, germs injective by
+    `frrCanonicalGermK_injective`); `e := e₀ ≪≫ (mult. by a⁻¹)` (e.g. `frrCanonicalGaugeIso` on the
+    one-element cover with `chartOneIso`), then `germ(e T) = f`.
+-/
+/-! # CONTINUATION NOTE — UPDATE 4
 
 M5ce-close is CLOSED in `rr/FaltingsRRM5ceClosed.lean` (built, ~100 s, root added, axioms
 `propext, Classical.choice, Quot.sound`):

@@ -22,6 +22,13 @@ section of `O(div f)` on `U_f`.
 * **`arakelovPrincipalGreenIsometry_of_isoGerm`**: `ArakelovPrincipalIsoGerm f ⇒
   ArakelovPrincipalGreenIsometry f`, and M5b / Theorem 7(a) at genus one with `hS` replaced by
   the algebraic Prop.
+
+## What remains
+`ArakelovPrincipalIsoGerm f` itself (pure sheaf algebra, see UPDATE 5 in
+rr/FaltingsRRM5ceGreenLocalForm.lean): compare an iso `e₀ : O(div f) ≅ O_X` with the local frames
+of `O(div f)` (`T = φ_x · frame` near every `x`), conclude `e₀(T)/f ∈ Γ(X, O_X)ˣ` and rescale `e₀`.
+It is NOT replaceable by a per-place-constant isometry: for M5b the constants must come from a
+global unit (product formula), which needs the same algebra at the vertical primes.
 -/
 noncomputable section
 set_option autoImplicit false

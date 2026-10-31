@@ -84,6 +84,8 @@ theorem RR.faltingsCanonicalLambdaOmega_lattice
   haveI := (chiCoord% originalHRFinite) X.C₀ Ω̂ hL 0
   haveI := (chiCoord% originalHRFinite) X.C₀ Ω̂ hL 1
   haveI := originalArithmeticH0_isTorsionFree_direct X.C₀ Ω̂ hL
+  haveI := hqTorsion_finite X.C₀ Ω̂ hL 0
+  haveI := hqTorsion_finite X.C₀ Ω̂ hL 1
   change lambdaLattice X.C₀ Ω̂ hL = _
   unfold lambdaLattice hqDetIdeal torsionFractional
   exact frrLambda_omega_lattice X.C w.embedding X.geomIrred X.smooth _ _ _ _ _
@@ -115,7 +117,8 @@ theorem RR.faltingsCanonicalLambdaOmega_degree_detH0
     (hCF : Module.IsTorsionFree (𝓞 K)
       (HR (baseHom X.C.f) (SheafOfModules.unit X.C.X.ringCatSheaf) 1)) :
     (faltingsCanonicalLambdaOmega X).degree = (RR.faltingsCanonicalDetH0OmegaLine X w hRD hCF).degree :=
-  frrLambda_degree_eq_rescaled _ _ _ _ (RR.faltingsCanonicalLambdaOmega_lattice X w hRD hCF)
+  frrLambda_degree_eq_rescaled _ _ _ (RR.lambdaOmegaGenCoord_ne_zero X w hRD hCF)
+    (RR.faltingsCanonicalLambdaOmega_lattice X w hRD hCF)
 
 /-! ### Item 2: `H¹(X, ω^{⊗2}) = 0`, `λ(RΓ(2ω̂)) = det H⁰(ω^{⊗2})` -/
 
@@ -138,9 +141,17 @@ theorem RR.faltingsCanonicalLambdaOmega2_lattice (H : RR.FaltingsOmegaSqVanishin
   haveI := (chiCoord% originalHRFinite) X.C₀ Ω̂2 hL 0
   haveI := (chiCoord% originalHRFinite) X.C₀ Ω̂2 hL 1
   haveI := originalArithmeticH0_isTorsionFree_direct X.C₀ Ω̂2 hL
+  haveI := hqTorsion_finite X.C₀ Ω̂2 hL 0
+  haveI := hqTorsion_finite X.C₀ Ω̂2 hL 1
   change lambdaLattice X.C₀ Ω̂2 hL = _
   unfold lambdaLattice hqDetIdeal torsionFractional
   exact frrLambda_omegaSq_lattice X.C₀ _ hL H.1 H.2 _ _ _ _ (torsionIdeal_absNorm _)
     (torsionIdeal_absNorm _)
 
 end ArithCoh.Faltings
+
+#print axioms ArithCoh.Faltings.RR.faltingsCanonicalLambdaOmega_lattice
+#print axioms ArithCoh.Faltings.RR.faltingsCanonicalLambdaOmega_eq_detH0
+#print axioms ArithCoh.Faltings.RR.faltingsCanonicalLambdaOmega_degree_detH0
+#print axioms ArithCoh.Faltings.RR.faltingsCanonicalOmegaSq_h1_subsingleton
+#print axioms ArithCoh.Faltings.RR.faltingsCanonicalLambdaOmega2_lattice
