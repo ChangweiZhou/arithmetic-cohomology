@@ -40,6 +40,7 @@ open ArithCoh.Jorgenson.ThetaBridge
 open ArithCoh.Archimedean.AtlasPort.PaperJ.P1
 
 set_option linter.unusedSectionVars false
+set_option autoImplicit false
 
 namespace ArithCoh.Jorgenson.Degeneration.PairZero
 
@@ -139,25 +140,29 @@ attribute [local instance] pzCS pzMan
 
 /-- The synchronized cutoff `max c₀ c₁`. -/
 def syncCutoff
-    (N₀ : NormalizedSeedCollection (ι := Empty) tateBase Plumbing.TatePlumbing.tateP1Atlas
+    (N₀ : NormalizedSeedCollection (ι := Empty) Plumbing.TatePlumbing.tateBase
+      Plumbing.TatePlumbing.tateP1Atlas
       Plumbing.TatePlumbing.tateE1 Plumbing.TatePlumbing.tateE2) : ℕ :=
   max (commonCutoff (nseedRegions N₀)) (commonCutoff (nseedRegions pairZero_N₁))
 
 /-- The synchronized common parameters: a tail of the torus parameters. -/
 def syncTau
-    (N₀ : NormalizedSeedCollection (ι := Empty) tateBase Plumbing.TatePlumbing.tateP1Atlas
+    (N₀ : NormalizedSeedCollection (ι := Empty) Plumbing.TatePlumbing.tateBase
+      Plumbing.TatePlumbing.tateP1Atlas
       Plumbing.TatePlumbing.tateE1 Plumbing.TatePlumbing.tateE2) (n : ℕ) : Parameter :=
   pairZero_N₁.parameter (n + (syncCutoff N₀ - commonCutoff (nseedRegions pairZero_N₁)))
 
 theorem syncTau_tendsto
-    (N₀ : NormalizedSeedCollection (ι := Empty) tateBase Plumbing.TatePlumbing.tateP1Atlas
+    (N₀ : NormalizedSeedCollection (ι := Empty) Plumbing.TatePlumbing.tateBase
+      Plumbing.TatePlumbing.tateP1Atlas
       Plumbing.TatePlumbing.tateE1 Plumbing.TatePlumbing.tateE2) :
     Tendsto (fun n => (syncTau N₀ n).value) atTop (𝓝 0) :=
   (sequenceParameter_tendsto pairZero_N₁.fixed).comp (tendsto_add_atTop_nat _)
 
 /-- **The synchronized (2,1) pair**: as `pairZero`, with common parameters `syncTau N₀`. -/
 def pairZeroSync
-    (N₀ : NormalizedSeedCollection (ι := Empty) tateBase Plumbing.TatePlumbing.tateP1Atlas
+    (N₀ : NormalizedSeedCollection (ι := Empty) Plumbing.TatePlumbing.tateBase
+      Plumbing.TatePlumbing.tateP1Atlas
       Plumbing.TatePlumbing.tateE1 Plumbing.TatePlumbing.tateE2) :
     ArithCoh.Jorgenson.ForwardJorgensonM0.GeometricPairData 0 where
   X₁ := FlatTorus
@@ -170,13 +175,15 @@ def pairZeroSync
   card₀ := rfl
 
 theorem pairZeroSync_hτ₁
-    (N₀ : NormalizedSeedCollection (ι := Empty) tateBase Plumbing.TatePlumbing.tateP1Atlas
+    (N₀ : NormalizedSeedCollection (ι := Empty) Plumbing.TatePlumbing.tateBase
+      Plumbing.TatePlumbing.tateP1Atlas
       Plumbing.TatePlumbing.tateE1 Plumbing.TatePlumbing.tateE2) :
     ∀ m, pairZero_N₁.parameter (m + (syncCutoff N₀ - commonCutoff (nseedRegions pairZero_N₁))) =
       (pairZeroSync N₀).pair.τ m := fun _ => rfl
 
 theorem pairZeroSync_hτ₀
-    (N₀ : NormalizedSeedCollection (ι := Empty) tateBase Plumbing.TatePlumbing.tateP1Atlas
+    (N₀ : NormalizedSeedCollection (ι := Empty) Plumbing.TatePlumbing.tateBase
+      Plumbing.TatePlumbing.tateP1Atlas
       Plumbing.TatePlumbing.tateE1 Plumbing.TatePlumbing.tateE2) :
     ∀ m, N₀.parameter (m + (syncCutoff N₀ - commonCutoff (nseedRegions N₀))) =
       (pairZeroSync N₀).pair.τ m := by
