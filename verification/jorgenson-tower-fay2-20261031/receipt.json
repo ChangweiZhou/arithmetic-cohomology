@@ -1,0 +1,27 @@
+{
+ "slug": "tower-fay2",
+ "date": "20261031",
+ "base": "b680ea365df67a2b3a04a71a5aa1454a9364e05f",
+ "scope": "TowerFay2: tower data with compatible old loops and embedded crossing-arc package; compatible torus marking (new loops on the Fay chains); step with marking from mkInput and lifted seeds using the marking's own chains; FayBaseDataEv for the synchronized supply from TorusArcResidual and StepResiduals; pair 0 unconditional.",
+ "hypotheses": "TorusArcResidual (torus arcs), StepResiduals: NeckClosing, ClosurePeriods, LevelAnalytic2 (period symmetry, area, Abel-Jacobi mod lattice), StepRestrict, LiftBilinearMarked, StepArcProps.",
+ "audit_command": "lake env lean Verification/JorgensonTowerFay2Audit.lean",
+ "sources": {
+  "RequestProject/Jorgenson/Degeneration/TowerFay2Assembly.lean": "365445016adc1f35670cad5fd07ba12fef9c9ce155ad4666f43cedcfc13439b8",
+  "RequestProject/Jorgenson/Degeneration/TowerFay2Data.lean": "3d97db2df06c3daed9f209f01eed34d2e59073c8e459a452148b3864a42098c2",
+  "RequestProject/Jorgenson/Degeneration/TowerFay2Step.lean": "60fc6c1d4ea79caf6ce3743199a6cd5c9103d00dd5977e04ad12bd91c982335e",
+  "RequestProject/Jorgenson/Degeneration/TowerFay2Torus.lean": "e4129e029baa6dd1a73437ed9678a41e7502ef5887033ec225ebbedad6df0c8b",
+  "Verification/JorgensonTowerFay2Audit.lean": "8c140491bbee97894368b3ba9693f26053f9a697c6a63ad3317cf1fa95d70636"
+ },
+ "axiom_gate": {
+  "gate": "listed_axiom_receipts",
+  "expected_count": 26,
+  "observed_count": 26,
+  "missing": {},
+  "unexpected": {},
+  "violations": [],
+  "lean_errors": false,
+  "passed": true,
+  "scope": "Only declarations explicitly listed in the audit source."
+ },
+ "passed": true
+}
