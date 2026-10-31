@@ -20,6 +20,18 @@ Updated 2026-10-28 for `codex/mumford-branch` (newest entry first; the 2026-10-1
 This page is the branch's current navigation and proof-boundary summary;
 dated reports remain historical evidence.
 
+## Deligne workers wN and wK pushed onto the drr merge, 2026-10-31
+
+* wN (N07/N12/N13, `RequestProject/Deligne/Noether/*`): 17 commits rebased onto 42ae5d1ba and
+  pushed as 2e4d68ad6. All 40 modules rebuilt (exit 0); 15 audits exit 0; 196/196 axiom reports
+  within [propext, Classical.choice, Quot.sound]; no sorry/admit/axiom/unsafe/implemented_by/
+  native_decide. No fixes needed.
+* wK (N05/N06 Koecher, `RequestProject/Siegel/*`): rebased onto 2e4d68ad6 and pushed as
+  76d94cbba. All 24 modules rebuilt (exit 0); 2 audits exit 0; 26/26 axiom reports within the same
+  set; scan clean. Conflict in `docs/FALTINGS_NOETHER_MODULI_ROWS.md` resolved as wN's version
+  with only the N05/N06 section taken from wK.
+* `docs/consumer_patches/*.lean` stay uncompiled by design.
+
 ## Merge of `codex/drr-branch` (d8bde1b3f), 2026-10-31
 
 `origin/codex/drr-branch` is merged into this branch (one `--no-ff` merge commit, first parent
