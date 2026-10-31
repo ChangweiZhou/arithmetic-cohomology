@@ -729,3 +729,12 @@ Codex's loops being a symplectic ℤ-basis. The theta package does not derive th
 for prescribed loops, and porting the X_σ Hodge theory to an abstract atlas is ~100k+ lines of
 elliptic theory. Preferred route: a direct Stokes computation on the plumbed surface (torus
 exterior + neck), using `formWedge_dForm_eq_zero` and a Hodge-free `formWedge_Jform`.
+
+### Path to `hdd` (B6), 2026-10-31
+Done: NS two-circle splitting with no hypotheses (`nsTwoCircle_R_eq_add_annulus''`); annulus Poisson
+operator Hilbert–Schmidt (`annulus_massSq_ne_top`); P(t) HS on the NS fibre reduced to the outside
+diagonal sum (`nsTwoCircle_isHilbertSchmidt_P_of_outside`). Remaining, with rough sizes:
+T1 outside HS on the NS fibre via flat collars (0.6–1k); T2 the same on capped bases (0.4–0.8k);
+T3 trace-norm library (0.5–0.8k); T4 spectral inputs on the four surfaces (2–4k); T5 Dirichlet
+cancellation `hδ` (2–3k); T6 convergence of the double difference (2–3k); T7 assembly (0.3k).
+Critical path T1 → T2 → T3 → T6, with T4, T5 in parallel.
