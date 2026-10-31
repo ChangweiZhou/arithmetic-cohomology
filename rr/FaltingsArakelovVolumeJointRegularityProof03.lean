@@ -2,7 +2,7 @@ import FaltingsArakelovVolumeJointRegularityProof02
 
 /-! # MJR (2), part 3: joint regularity of the Green function
 
-For `q` near `q₀`, `u_q = ψ_{φ₀ q} + D_q` with `D_q` the smooth regular part of part 2. The
+For `q` near `B`, `u_q = ψ_{φ₀ q} + D_q` with `D_q` the smooth regular part of part 2. The
 uniform `C⁰` estimate (`arakelovScalarC0Estimate_of_connected`), applied to
 `D_q - D_{q₁} - (mean)`, whose Faltings Laplacian is `r_{q₁} - r_q`, gives
 `sup |D_q - D_{q₁}| → 0` as `q → q₁` (`arakelovJRRegular_uniform`): the residuals are jointly
@@ -57,19 +57,19 @@ local notation "φ[" q "]" => complexFibreLineFrameChart C σ hSmooth
   (SheafOfModules.unit C.X.ringCatSheaf) (complexFibreCanonicalUnitFrameChart C σ q)
 local notation "ρ[" q "]" => arakelovJRRadius C σ hSmooth q
 local notation "a[" q "]" => (complexFibreLineFrameChart C σ hSmooth
-  (SheafOfModules.unit C.X.ringCatSheaf) (complexFibreCanonicalUnitFrameChart C σ q)) q
+  (SheafOfModules.unit C.X.ringCatSheaf) (complexFibreCanonicalUnitFrameChart C σ (ArakelovJRBase.c q))) (ArakelovJRBase.p q)
 local notation "χ[" q "]" => arakelovJRCutoff C σ hSmooth q
 local notation "Sm" => complexFibreSmoothScalarSubmodule C σ hSmooth
 
-/-- The frozen neighbourhood of `q₀`. -/
-def arakelovJRNbhd (q₀ : Pt) : Set Pt :=
-  (φ[q₀]).source ∩ (φ[q₀]) ⁻¹' ball a[q₀] (ρ[q₀])
+/-- The frozen neighbourhood of `B`. -/
+def arakelovJRNbhd (B : ArakelovJRBase C σ hSmooth) : Set Pt :=
+  (φ[B.c]).source ∩ (φ[B.c]) ⁻¹' ball a[B] (ρ[B])
 
-theorem arakelovJRNbhd_isOpen (q₀ : Pt) : IsOpen (arakelovJRNbhd C σ hSmooth q₀) :=
-  (φ[q₀]).continuousOn.isOpen_inter_preimage (φ[q₀]).open_source isOpen_ball
+theorem arakelovJRNbhd_isOpen (B : ArakelovJRBase C σ hSmooth) : IsOpen (arakelovJRNbhd C σ hSmooth B) :=
+  (φ[B.c]).continuousOn.isOpen_inter_preimage (φ[B.c]).open_source isOpen_ball
 
-theorem arakelovJRNbhd_self (q₀ : Pt) : q₀ ∈ arakelovJRNbhd C σ hSmooth q₀ :=
-  ⟨arakelovJR_mem_source C σ hSmooth q₀, mem_ball_self (arakelovJRRadius_pos C σ hSmooth q₀)⟩
+theorem arakelovJRNbhd_self (B : ArakelovJRBase C σ hSmooth) : B.p ∈ arakelovJRNbhd C σ hSmooth B :=
+  ⟨B.mem, mem_ball_self (arakelovJRRadius_pos C σ hSmooth B)⟩
 
 variable (P : ComplexFibreFiniteFramePartition C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf))
   (A : ComplexFibreSmoothAreaDensity C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf))
@@ -97,49 +97,49 @@ theorem arakelovJR_measure_singleton (q : Pt) : μA {q} = 0 := by
 /-! ### The mean of the frozen parametrix -/
 
 /-- The compactly supported continuous mass `A χ₀`. -/
-def arakelovJRMass (q₀ : Pt) (z : ℂ) : ℂ := (A.weight ι[q₀] z : ℂ) * χ[q₀] z
+def arakelovJRMass (B : ArakelovJRBase C σ hSmooth) (z : ℂ) : ℂ := (A.weight ι[B.c] z : ℂ) * χ[B] z
 
-theorem arakelovJRMass_continuous (q₀ : Pt) : Continuous (arakelovJRMass C σ hSmooth A q₀) := by
+theorem arakelovJRMass_continuous (B : ArakelovJRBase C σ hSmooth) : Continuous (arakelovJRMass C σ hSmooth A B) := by
   refine continuous_iff_continuousAt.mpr fun z => ?_
-  by_cases hz : z ∈ (φ[q₀]).target
+  by_cases hz : z ∈ (φ[B.c]).target
   · exact (Complex.continuous_ofReal.continuousAt.comp
-      ((A.smooth ι[q₀]).continuousOn.continuousAt ((φ[q₀]).open_target.mem_nhds hz))).mul
-      (χ[q₀]).contDiff.continuous.continuousAt
-  · have hzt : z ∉ tsupport (χ[q₀] : ℂ → ℂ) := fun h => hz ((χ[q₀]).tsupport_subset h)
-    have h0 : (χ[q₀] : ℂ → ℂ) =ᶠ[𝓝 z] 0 := notMem_tsupport_iff_eventuallyEq.mp hzt
+      ((A.smooth ι[B.c]).continuousOn.continuousAt ((φ[B.c]).open_target.mem_nhds hz))).mul
+      (χ[B]).contDiff.continuous.continuousAt
+  · have hzt : z ∉ tsupport (χ[B] : ℂ → ℂ) := fun h => hz ((χ[B]).tsupport_subset h)
+    have h0 : (χ[B] : ℂ → ℂ) =ᶠ[𝓝 z] 0 := notMem_tsupport_iff_eventuallyEq.mp hzt
     refine (continuousAt_const (y := (0 : ℂ))).congr ?_
     filter_upwards [h0] with w hw
     simp only [arakelovJRMass, hw, Pi.zero_apply, mul_zero]
 
-theorem arakelovJRMass_hasCompactSupport (q₀ : Pt) :
-    HasCompactSupport (arakelovJRMass C σ hSmooth A q₀) :=
-  (χ[q₀]).hasCompactSupport.mul_left
+theorem arakelovJRMass_hasCompactSupport (B : ArakelovJRBase C σ hSmooth) :
+    HasCompactSupport (arakelovJRMass C σ hSmooth A B) :=
+  (χ[B]).hasCompactSupport.mul_left
 
 /-- `∫ ψ_b dμ_A = -(A χ₀ ⋆ log|·|)(b)`. -/
-theorem arakelovJRPotential_integral (q₀ : Pt) (b : ℂ) :
-    (∫ p, arakelovJRPotential C σ hSmooth q₀ b p ∂μA) =
-      -((arakelovJRMass C σ hSmooth A q₀ ⋆[ContinuousLinearMap.mul ℂ ℂ, volume] chartLogNorm) b) := by
-  have hgm : Measurable (arakelovJRChartPotential C σ hSmooth q₀ b) :=
-    ((χ[q₀]).contDiff.continuous.measurable.mul
+theorem arakelovJRPotential_integral (B : ArakelovJRBase C σ hSmooth) (b : ℂ) :
+    (∫ p, arakelovJRPotential C σ hSmooth B b p ∂μA) =
+      -((arakelovJRMass C σ hSmooth A B ⋆[ContinuousLinearMap.mul ℂ ℂ, volume] chartLogNorm) b) := by
+  have hgm : Measurable (arakelovJRChartPotential C σ hSmooth B b) :=
+    ((χ[B]).contDiff.continuous.measurable.mul
       (chartLogNorm_measurable.comp (measurable_id.sub measurable_const))).neg
-  have hgi : Integrable (arakelovJRChartPotential C σ hSmooth q₀ b) :=
+  have hgi : Integrable (arakelovJRChartPotential C σ hSmooth B b) :=
     ((chartLogNormAt_locallyIntegrable b).integrable_smul_left_of_hasCompactSupport
-      (χ[q₀]).contDiff.continuous (χ[q₀]).hasCompactSupport).neg
-  have hgz : ∀ z, z ∉ tsupport (χ[q₀] : ℂ → ℂ) → arakelovJRChartPotential C σ hSmooth q₀ b z = 0 :=
+      (χ[B]).contDiff.continuous (χ[B]).hasCompactSupport).neg
+  have hgz : ∀ z, z ∉ tsupport (χ[B] : ℂ → ℂ) → arakelovJRChartPotential C σ hSmooth B b z = 0 :=
     fun z hz => by
       rw [arakelovJRChartPotential, image_eq_zero_of_notMem_tsupport hz, zero_mul, neg_zero]
   rw [arakelovJRPotential, complexFibreBorelChartExtension_integral C σ hSmooth O P A _ _ hgm hgi
-    _ (χ[q₀]).hasCompactSupport (χ[q₀]).tsupport_subset hgz, convolution_def, ← integral_neg]
+    _ (χ[B]).hasCompactSupport (χ[B]).tsupport_subset hgz, convolution_def, ← integral_neg]
   refine integral_congr_ae (Eventually.of_forall fun z => ?_)
   simp only [arakelovJRChartPotential, arakelovJRMass, ContinuousLinearMap.mul_apply',
     chartLogNormAt, chartLogNorm, norm_sub_rev z b]
   ring
 
-theorem arakelovJRPotential_integral_continuous (q₀ : Pt) :
-    Continuous fun b => ∫ p, arakelovJRPotential C σ hSmooth q₀ b p ∂μA := by
-  simp_rw [arakelovJRPotential_integral C σ hSmooth P A q₀]
-  exact ((arakelovJRMass_hasCompactSupport C σ hSmooth A q₀).continuous_convolution_left
-    (ContinuousLinearMap.mul ℂ ℂ) (arakelovJRMass_continuous C σ hSmooth A q₀)
+theorem arakelovJRPotential_integral_continuous (B : ArakelovJRBase C σ hSmooth) :
+    Continuous fun b => ∫ p, arakelovJRPotential C σ hSmooth B b p ∂μA := by
+  simp_rw [arakelovJRPotential_integral C σ hSmooth P A B]
+  exact ((arakelovJRMass_hasCompactSupport C σ hSmooth A B).continuous_convolution_left
+    (ContinuousLinearMap.mul ℂ ℂ) (arakelovJRMass_continuous C σ hSmooth A B)
     chartLogNorm_locallyIntegrable).neg
 
 /-! ### The regular parts and their uniform continuity in the pole -/
@@ -148,47 +148,48 @@ variable (hConnected : PreconnectedSpace (ComplexRationalPoint C σ))
 
 local notation "u[" q "]" => complexFibreNormalizedLogPotential C σ hSmooth P A hConnected q
 
+open scoped Classical in
 /-- The chosen regular part `D_q` for `q` in the frozen neighbourhood (`0` elsewhere). -/
-def arakelovJRRegular (q₀ q : Pt) : Sm :=
-  if h : q ∈ arakelovJRNbhd C σ hSmooth q₀ then
-    Classical.choose (arakelovJR_exists_regular C σ hSmooth A P hConnected q₀ q h.1 h.2)
+def arakelovJRRegular (B : ArakelovJRBase C σ hSmooth) (q : Pt) : Sm :=
+  if h : q ∈ arakelovJRNbhd C σ hSmooth B then
+    Classical.choose (arakelovJR_exists_regular C σ hSmooth A P hConnected B q h.1 h.2)
   else 0
 
-theorem arakelovJRRegular_spec (q₀ q : Pt) (h : q ∈ arakelovJRNbhd C σ hSmooth q₀) (p : Pt)
+theorem arakelovJRRegular_spec (B : ArakelovJRBase C σ hSmooth) (q : Pt) (h : q ∈ arakelovJRNbhd C σ hSmooth B) (p : Pt)
     (hpq : p ≠ q) :
-    (arakelovJRRegular C σ hSmooth P A hConnected q₀ q).val p =
-      u[q] p - arakelovJRPotential C σ hSmooth q₀ ((φ[q₀]) q) p := by
+    (arakelovJRRegular C σ hSmooth P A hConnected B q).val p =
+      u[q] p - arakelovJRPotential C σ hSmooth B ((φ[B.c]) q) p := by
   rw [arakelovJRRegular, dif_pos h]
   exact Classical.choose_spec
-    (arakelovJR_exists_regular C σ hSmooth A P hConnected q₀ q h.1 h.2) p hpq
+    (arakelovJR_exists_regular C σ hSmooth A P hConnected B q h.1 h.2) p hpq
 
-theorem arakelovJRRegular_integral (q₀ q : Pt) (h : q ∈ arakelovJRNbhd C σ hSmooth q₀) :
-    (∫ p, (arakelovJRRegular C σ hSmooth P A hConnected q₀ q).val p ∂μA) =
-      -∫ p, arakelovJRPotential C σ hSmooth q₀ ((φ[q₀]) q) p ∂μA := by
-  have hae : (arakelovJRRegular C σ hSmooth P A hConnected q₀ q).val =ᵐ[μA]
-      fun p => u[q] p - arakelovJRPotential C σ hSmooth q₀ ((φ[q₀]) q) p := by
+theorem arakelovJRRegular_integral (B : ArakelovJRBase C σ hSmooth) (q : Pt) (h : q ∈ arakelovJRNbhd C σ hSmooth B) :
+    (∫ p, (arakelovJRRegular C σ hSmooth P A hConnected B q).val p ∂μA) =
+      -∫ p, arakelovJRPotential C σ hSmooth B ((φ[B.c]) q) p ∂μA := by
+  have hae : (arakelovJRRegular C σ hSmooth P A hConnected B q).val =ᵐ[μA]
+      fun p => u[q] p - arakelovJRPotential C σ hSmooth B ((φ[B.c]) q) p := by
     refine measure_mono_null (fun p hp => ?_) (arakelovJR_measure_singleton C σ hSmooth P A q)
     by_contra hpq
-    exact hp (arakelovJRRegular_spec C σ hSmooth P A hConnected q₀ q h p hpq)
-  have hψi : Integrable (arakelovJRPotential C σ hSmooth q₀ ((φ[q₀]) q)) μA := by
-    have hgm : Measurable (arakelovJRChartPotential C σ hSmooth q₀ ((φ[q₀]) q)) :=
-      ((χ[q₀]).contDiff.continuous.measurable.mul
+    exact hp (arakelovJRRegular_spec C σ hSmooth P A hConnected B q h p hpq)
+  have hψi : Integrable (arakelovJRPotential C σ hSmooth B ((φ[B.c]) q)) μA := by
+    have hgm : Measurable (arakelovJRChartPotential C σ hSmooth B ((φ[B.c]) q)) :=
+      ((χ[B]).contDiff.continuous.measurable.mul
         (chartLogNorm_measurable.comp (measurable_id.sub measurable_const))).neg
-    have hgi : Integrable (arakelovJRChartPotential C σ hSmooth q₀ ((φ[q₀]) q)) :=
+    have hgi : Integrable (arakelovJRChartPotential C σ hSmooth B ((φ[B.c]) q)) :=
       ((chartLogNormAt_locallyIntegrable _).integrable_smul_left_of_hasCompactSupport
-        (χ[q₀]).contDiff.continuous (χ[q₀]).hasCompactSupport).neg
+        (χ[B]).contDiff.continuous (χ[B]).hasCompactSupport).neg
     exact complexFibreBorelChartExtension_integrable C σ hSmooth O P A _ _ hgm hgi
-      _ (χ[q₀]).hasCompactSupport (χ[q₀]).tsupport_subset fun z hz => by
+      _ (χ[B]).hasCompactSupport (χ[B]).tsupport_subset fun z hz => by
         rw [arakelovJRChartPotential, image_eq_zero_of_notMem_tsupport hz, zero_mul, neg_zero]
   rw [integral_congr_ae hae, integral_sub
     (complexFibreNormalizedLogPotential_integrable C σ hSmooth P A hConnected q) hψi,
     complexFibreNormalizedLogPotential_integral, zero_sub]
 
 /-- **Uniform continuity of the regular part in the pole.** -/
-theorem arakelovJRRegular_uniform (q₀ q₁ : Pt) (h₁ : q₁ ∈ arakelovJRNbhd C σ hSmooth q₀)
+theorem arakelovJRRegular_uniform (B : ArakelovJRBase C σ hSmooth) (q₁ : Pt) (h₁ : q₁ ∈ arakelovJRNbhd C σ hSmooth B)
     {ε : ℝ} (hε : 0 < ε) :
-    ∀ᶠ q in 𝓝 q₁, ∀ p, ‖(arakelovJRRegular C σ hSmooth P A hConnected q₀ q).val p -
-      (arakelovJRRegular C σ hSmooth P A hConnected q₀ q₁).val p‖ < ε := by
+    ∀ᶠ q in 𝓝 q₁, ∀ p, ‖(arakelovJRRegular C σ hSmooth P A hConnected B q).val p -
+      (arakelovJRRegular C σ hSmooth P A hConnected B q₁).val p‖ < ε := by
   haveI := complexFibreGlobalAreaMeasure_isFiniteMeasure C σ hSmooth O P A
   obtain ⟨c, hc⟩ := arakelovScalarC0Estimate_of_connected C σ hSmooth P A hConnected
   set V : ℝ := Measure.real μA univ with hV
@@ -198,24 +199,24 @@ theorem arakelovJRRegular_uniform (q₀ q₁ : Pt) (h₁ : q₁ ∈ arakelovJRNb
   have hc'0 : 0 < c' := by positivity
   -- residual closeness
   have hres := arakelovJR_uniform_of_continuousAt
-    (fun x : Pt × Pt => arakelovJRResidual C σ hSmooth A q₀ ((φ[q₀]) x.1) x.2) q₁
-    (fun p => arakelovJRResidual_continuousAt C σ hSmooth A q₀ h₁.1 h₁.2)
+    (fun x : Pt × Pt => arakelovJRResidual C σ hSmooth A B ((φ[B.c]) x.1) x.2) q₁
+    (fun p => arakelovJRResidual_continuousAt C σ hSmooth A B h₁.1 h₁.2)
     (ε := ε / (2 * c')) (by positivity)
   -- mean closeness
-  have hm : ContinuousAt (fun q => ∫ p, arakelovJRPotential C σ hSmooth q₀ ((φ[q₀]) q) p ∂μA) q₁ :=
-    (arakelovJRPotential_integral_continuous C σ hSmooth P A q₀).continuousAt.comp
-      ((φ[q₀]).continuousAt h₁.1)
-  have hmean : ∀ᶠ q in 𝓝 q₁, ‖(∫ p, arakelovJRPotential C σ hSmooth q₀ ((φ[q₀]) q) p ∂μA) -
-      ∫ p, arakelovJRPotential C σ hSmooth q₀ ((φ[q₀]) q₁) p ∂μA‖ < V * (ε / 2) := by
-    have := (hm.sub (continuousAt_const (y := ∫ p, arakelovJRPotential C σ hSmooth q₀
-      ((φ[q₀]) q₁) p ∂μA))).norm.eventually (gt_mem_nhds (show ‖(∫ p, arakelovJRPotential C σ
-        hSmooth q₀ ((φ[q₀]) q₁) p ∂μA) - ∫ p, arakelovJRPotential C σ hSmooth q₀ ((φ[q₀]) q₁) p
+  have hm : ContinuousAt (fun q => ∫ p, arakelovJRPotential C σ hSmooth B ((φ[B.c]) q) p ∂μA) q₁ :=
+    (arakelovJRPotential_integral_continuous C σ hSmooth P A B).continuousAt.comp
+      ((φ[B.c]).continuousAt h₁.1)
+  have hmean : ∀ᶠ q in 𝓝 q₁, ‖(∫ p, arakelovJRPotential C σ hSmooth B ((φ[B.c]) q) p ∂μA) -
+      ∫ p, arakelovJRPotential C σ hSmooth B ((φ[B.c]) q₁) p ∂μA‖ < V * (ε / 2) := by
+    have := (hm.sub (continuousAt_const (y := ∫ p, arakelovJRPotential C σ hSmooth B
+      ((φ[B.c]) q₁) p ∂μA))).norm.eventually (gt_mem_nhds (show ‖(∫ p, arakelovJRPotential C σ
+        hSmooth B ((φ[B.c]) q₁) p ∂μA) - ∫ p, arakelovJRPotential C σ hSmooth B ((φ[B.c]) q₁) p
           ∂μA‖ < V * (ε / 2) by rw [sub_self, norm_zero]; positivity))
     exact this
-  filter_upwards [hres, hmean, (arakelovJRNbhd_isOpen C σ hSmooth q₀).mem_nhds h₁]
+  filter_upwards [hres, hmean, (arakelovJRNbhd_isOpen C σ hSmooth B).mem_nhds h₁]
     with q hqr hqm hq p
-  set D := arakelovJRRegular C σ hSmooth P A hConnected q₀ q
-  set D₁ := arakelovJRRegular C σ hSmooth P A hConnected q₀ q₁
+  set D := arakelovJRRegular C σ hSmooth P A hConnected B q
+  set D₁ := arakelovJRRegular C σ hSmooth P A hConnected B q₁
   set k : ℂ := ((V⁻¹ : ℝ) : ℂ) * ((∫ x, D.val x ∂μA) - ∫ x, D₁.val x ∂μA) with hk
   set t : Sm := D - D₁ - complexFibreSmoothScalarConstant C σ hSmooth k with ht
   have htv : ∀ x, t.val x = D.val x - D₁.val x - k := fun x => rfl
@@ -225,20 +226,22 @@ theorem arakelovJRRegular_uniform (q₀ q₁ : Pt) (h₁ : q₁ ∈ arakelovJRNb
     (complexFibreSmoothScalar_continuous C σ hSmooth D₁)
   have hmean0 : (∫ x, t.val x ∂μA) = 0 := by
     simp_rw [htv]
-    rw [integral_sub (hDi.sub hD₁i) (integrable_const k), integral_sub hDi hD₁i, integral_const,
+    have hsubi : Integrable (fun x => D.val x - D₁.val x) μA := hDi.sub hD₁i
+    rw [integral_sub hsubi (integrable_const k), integral_sub hDi hD₁i, integral_const,
       Complex.real_smul, hk]
     change _ - (V : ℂ) * _ = _
     rw [← mul_assoc, ← Complex.ofReal_mul, mul_inv_cancel₀ hV0.ne', Complex.ofReal_one, one_mul,
       sub_self]
-  have hLt : ∀ x, (LF t).val x = arakelovJRResidual C σ hSmooth A q₀ ((φ[q₀]) q₁) x -
-      arakelovJRResidual C σ hSmooth A q₀ ((φ[q₀]) q) x := by
+  have hLt : ∀ x, (LF t).val x = arakelovJRResidual C σ hSmooth A B ((φ[B.c]) q₁) x -
+      arakelovJRResidual C σ hSmooth A B ((φ[B.c]) q) x := by
     intro x
-    rw [ht, complexFibreSmoothScalarFaltingsLaplacian_sub_constant, map_sub, Submodule.coe_sub,
+    rw [ht, complexFibreSmoothScalarFaltingsLaplacian_sub_constant, arakelovJR_LF_sub C σ hSmooth A,
+      Submodule.coe_sub,
       Pi.sub_apply,
-      arakelovJR_regular_laplacian C σ hSmooth A P hConnected q₀ q hq.1 hq.2 D
-        (arakelovJRRegular_spec C σ hSmooth P A hConnected q₀ q hq) x,
-      arakelovJR_regular_laplacian C σ hSmooth A P hConnected q₀ q₁ h₁.1 h₁.2 D₁
-        (arakelovJRRegular_spec C σ hSmooth P A hConnected q₀ q₁ h₁) x]
+      arakelovJR_regular_laplacian C σ hSmooth A P hConnected B q hq.1 hq.2 D
+        (arakelovJRRegular_spec C σ hSmooth P A hConnected B q hq) x,
+      arakelovJR_regular_laplacian C σ hSmooth A P hConnected B q₁ h₁.1 h₁.2 D₁
+        (arakelovJRRegular_spec C σ hSmooth P A hConnected B q₁ h₁) x]
     ring
   have hB : ∀ x, ‖(LF t).val x‖ ≤ ε / (2 * c') := by
     intro x
@@ -253,8 +256,8 @@ theorem arakelovJRRegular_uniform (q₀ q₁ : Pt) (h₁ : q₁ ∈ arakelovJRNb
     have h3 : c' * (ε / (2 * c')) = ε / 2 := by field_simp
     linarith
   have hkb : ‖k‖ < ε / 2 := by
-    rw [hk, arakelovJRRegular_integral C σ hSmooth P A hConnected q₀ q hq,
-      arakelovJRRegular_integral C σ hSmooth P A hConnected q₀ q₁ h₁, norm_mul, Complex.norm_real,
+    rw [hk, arakelovJRRegular_integral C σ hSmooth P A hConnected B q hq,
+      arakelovJRRegular_integral C σ hSmooth P A hConnected B q₁ h₁, norm_mul, Complex.norm_real,
       Real.norm_of_nonneg (inv_nonneg.mpr hV0.le), neg_sub_neg, norm_sub_rev]
     rw [inv_mul_lt_iff₀ hV0]
     exact hqm
@@ -264,24 +267,24 @@ theorem arakelovJRRegular_uniform (q₀ q₁ : Pt) (h₁ : q₁ ∈ arakelovJRNb
     _ = ε := by ring
 
 /-- **Joint continuity of the regular part** on the frozen neighbourhood times `X_σ`. -/
-theorem arakelovJRRegular_continuousAt (q₀ q₁ p₁ : Pt) (h₁ : q₁ ∈ arakelovJRNbhd C σ hSmooth q₀) :
-    ContinuousAt (fun x : Pt × Pt => (arakelovJRRegular C σ hSmooth P A hConnected q₀ x.1).val x.2)
+theorem arakelovJRRegular_continuousAt (B : ArakelovJRBase C σ hSmooth) (q₁ p₁ : Pt) (h₁ : q₁ ∈ arakelovJRNbhd C σ hSmooth B) :
+    ContinuousAt (fun x : Pt × Pt => (arakelovJRRegular C σ hSmooth P A hConnected B x.1).val x.2)
       (q₁, p₁) := by
   rw [Metric.continuousAt_iff']
   intro ε hε
-  have hq := arakelovJRRegular_uniform C σ hSmooth P A hConnected q₀ q₁ h₁ (half_pos hε)
-  have hp : ∀ᶠ p in 𝓝 p₁, dist ((arakelovJRRegular C σ hSmooth P A hConnected q₀ q₁).val p)
-      ((arakelovJRRegular C σ hSmooth P A hConnected q₀ q₁).val p₁) < ε / 2 :=
+  have hq := arakelovJRRegular_uniform C σ hSmooth P A hConnected B q₁ h₁ (half_pos hε)
+  have hp : ∀ᶠ p in 𝓝 p₁, dist ((arakelovJRRegular C σ hSmooth P A hConnected B q₁).val p)
+      ((arakelovJRRegular C σ hSmooth P A hConnected B q₁).val p₁) < ε / 2 :=
     Metric.continuousAt_iff'.mp
       (complexFibreSmoothScalar_continuous C σ hSmooth _).continuousAt _ (half_pos hε)
   filter_upwards [hq.prod_nhds hp] with x hx
   obtain ⟨h1, h2⟩ := hx
-  calc dist ((arakelovJRRegular C σ hSmooth P A hConnected q₀ x.1).val x.2)
-        ((arakelovJRRegular C σ hSmooth P A hConnected q₀ q₁).val p₁)
-      ≤ dist ((arakelovJRRegular C σ hSmooth P A hConnected q₀ x.1).val x.2)
-          ((arakelovJRRegular C σ hSmooth P A hConnected q₀ q₁).val x.2) +
-        dist ((arakelovJRRegular C σ hSmooth P A hConnected q₀ q₁).val x.2)
-          ((arakelovJRRegular C σ hSmooth P A hConnected q₀ q₁).val p₁) := dist_triangle _ _ _
+  calc dist ((arakelovJRRegular C σ hSmooth P A hConnected B x.1).val x.2)
+        ((arakelovJRRegular C σ hSmooth P A hConnected B q₁).val p₁)
+      ≤ dist ((arakelovJRRegular C σ hSmooth P A hConnected B x.1).val x.2)
+          ((arakelovJRRegular C σ hSmooth P A hConnected B q₁).val x.2) +
+        dist ((arakelovJRRegular C σ hSmooth P A hConnected B q₁).val x.2)
+          ((arakelovJRRegular C σ hSmooth P A hConnected B q₁).val p₁) := dist_triangle _ _ _
     _ < ε / 2 + ε / 2 := by rw [dist_eq_norm]; exact add_lt_add (h1 x.2) h2
     _ = ε := by ring
 
@@ -291,57 +294,67 @@ theorem arakelovJR_log_green (q p : Pt) (hpq : p ≠ q) :
   rw [complexFibreMultiplicativeGreen_apply_of_ne C σ hSmooth P A hConnected q p hpq, Real.log_exp]
 
 /-- The local decomposition `log G(q, p) = -re ψ_{φ₀ q}(p) - re D_q(p)`. -/
-theorem arakelovJR_log_green_decomp (q₀ q p : Pt) (hq : q ∈ arakelovJRNbhd C σ hSmooth q₀)
+theorem arakelovJR_log_green_decomp (B : ArakelovJRBase C σ hSmooth) (q p : Pt) (hq : q ∈ arakelovJRNbhd C σ hSmooth B)
     (hpq : p ≠ q) :
     Real.log (complexFibreMultiplicativeGreen C σ hSmooth P A hConnected q p) =
-      -((arakelovJRPotential C σ hSmooth q₀ ((φ[q₀]) q) p).re +
-        ((arakelovJRRegular C σ hSmooth P A hConnected q₀ q).val p).re) := by
+      -((arakelovJRPotential C σ hSmooth B ((φ[B.c]) q) p).re +
+        ((arakelovJRRegular C σ hSmooth P A hConnected B q).val p).re) := by
   rw [arakelovJR_log_green C σ hSmooth P A hConnected q p hpq,
-    arakelovJRRegular_spec C σ hSmooth P A hConnected q₀ q hq p hpq, Complex.sub_re]
+    arakelovJRRegular_spec C σ hSmooth P A hConnected B q hq p hpq, Complex.sub_re]
   ring
+
+/-- **The local logarithmic split in an arbitrary canonical chart**: near `B.p`,
+`log G(x, y) = log |φ_c x - φ_c y| + h(x, y)` with `h` jointly continuous. -/
+theorem arakelovJR_local_split (B : ArakelovJRBase C σ hSmooth) :
+    ∃ U ∈ 𝓝 B.p, U ⊆ (φ[B.c]).source ∧ ∃ h : Pt × Pt → ℝ, ContinuousOn h (U ×ˢ U) ∧
+      ∀ x ∈ U, ∀ y ∈ U, x ≠ y →
+        Real.log (complexFibreMultiplicativeGreen C σ hSmooth P A hConnected x y) =
+          Real.log ‖(φ[B.c]) x - (φ[B.c]) y‖ + h (x, y) := by
+  refine ⟨arakelovJRNbhd C σ hSmooth B, (arakelovJRNbhd_isOpen C σ hSmooth B).mem_nhds
+    (arakelovJRNbhd_self C σ hSmooth B), fun x hx => hx.1,
+    fun x => -((arakelovJRRegular C σ hSmooth P A hConnected B x.1).val x.2).re, ?_, ?_⟩
+  · intro x hx
+    exact (Complex.continuous_re.continuousAt.comp
+      (arakelovJRRegular_continuousAt C σ hSmooth P A hConnected B x.1 x.2 hx.1)).neg
+        |>.continuousWithinAt
+  · intro x hx y hy hxy
+    have hyx : y ≠ x := fun h => hxy h.symm
+    rw [arakelovJR_log_green_decomp C σ hSmooth P A hConnected B x y hx hyx,
+      arakelovJRPotential_apply_near C σ hSmooth B _ hy.1
+        (ball_subset_closedBall.trans (closedBall_subset_closedBall (by
+          linarith [arakelovJRRadius_pos C σ hSmooth B])) hy.2)]
+    simp only [chartLogNormAt, chartLogNorm, Complex.neg_re, Complex.ofReal_re]
+    rw [norm_sub_rev]
+    ring
 
 /-- **MJR (2): joint regularity of the Green function** (`ArakelovGreenJointRegularity`), for
 every smooth area density on a preconnected `X_σ`. -/
 theorem arakelovGreenJointRegularity :
     ArakelovGreenJointRegularity C σ hSmooth P A hConnected := by
-  refine ⟨?_, fun p => ?_⟩
-  · rintro ⟨q₁, p₁⟩ hx
-    have hx' : p₁ ≠ q₁ := fun h => hx h.symm
-    have h₁ := arakelovJRNbhd_self C σ hSmooth q₁
-    have hcont : ContinuousAt (fun x : Pt × Pt =>
-        -((arakelovJRPotential C σ hSmooth q₁ ((φ[q₁]) x.1) x.2).re +
-          ((arakelovJRRegular C σ hSmooth P A hConnected q₁ x.1).val x.2).re)) (q₁, p₁) :=
-      ((Complex.continuous_re.continuousAt.comp
-        (arakelovJRPotential_continuousAt C σ hSmooth q₁ h₁.1 hx')).add
-        (Complex.continuous_re.continuousAt.comp
-          (arakelovJRRegular_continuousAt C σ hSmooth P A hConnected q₁ q₁ p₁ h₁))).neg
-    have hev : (fun x : Pt × Pt =>
-        Real.log (complexFibreMultiplicativeGreen C σ hSmooth P A hConnected x.1 x.2)) =ᶠ[𝓝 (q₁, p₁)]
-        fun x => -((arakelovJRPotential C σ hSmooth q₁ ((φ[q₁]) x.1) x.2).re +
-          ((arakelovJRRegular C σ hSmooth P A hConnected q₁ x.1).val x.2).re) := by
-      have hne : ∀ᶠ x : Pt × Pt in 𝓝 (q₁, p₁), x.2 ≠ x.1 :=
-        (isOpen_ne_fun continuous_snd continuous_fst).mem_nhds hx'
-      have hU : ∀ᶠ x : Pt × Pt in 𝓝 (q₁, p₁), x.1 ∈ arakelovJRNbhd C σ hSmooth q₁ :=
-        continuousAt_fst.preimage_mem_nhds ((arakelovJRNbhd_isOpen C σ hSmooth q₁).mem_nhds h₁)
-      filter_upwards [hne, hU] with x h1 h2
-      exact arakelovJR_log_green_decomp C σ hSmooth P A hConnected q₁ x.1 x.2 h2 h1
-    exact (hcont.congr hev.symm).continuousWithinAt
-  · refine ⟨arakelovJRNbhd C σ hSmooth p, (arakelovJRNbhd_isOpen C σ hSmooth p).mem_nhds
-      (arakelovJRNbhd_self C σ hSmooth p), fun x hx => hx.1,
-      fun x => -((arakelovJRRegular C σ hSmooth P A hConnected p x.1).val x.2).re, ?_, ?_⟩
-    · intro x hx
-      exact (Complex.continuous_re.continuousAt.comp
-        (arakelovJRRegular_continuousAt C σ hSmooth P A hConnected p x.1 x.2 hx.1)).neg
-          |>.continuousWithinAt
-    · intro x hx y hy hxy
-      have hyx : y ≠ x := fun h => hxy h.symm
-      rw [arakelovJR_log_green_decomp C σ hSmooth P A hConnected p x y hx hyx,
-        arakelovJRPotential_apply_near C σ hSmooth p _ hy.1
-          (ball_subset_closedBall.trans (closedBall_subset_closedBall (by
-            linarith [arakelovJRRadius_pos C σ hSmooth p])) hy.2)]
-      simp only [chartLogNormAt, chartLogNorm, Complex.neg_re, Complex.ofReal_re]
-      rw [norm_sub_rev]
-      ring
+  refine ⟨?_, fun p => arakelovJR_local_split C σ hSmooth P A hConnected
+    (ArakelovJRBase.self C σ hSmooth p)⟩
+  rintro ⟨q₁, p₁⟩ hx
+  have hx' : p₁ ≠ q₁ := fun h => hx h.symm
+  set B := ArakelovJRBase.self C σ hSmooth q₁ with hBdef
+  have h₁ : q₁ ∈ arakelovJRNbhd C σ hSmooth B := arakelovJRNbhd_self C σ hSmooth B
+  have hcont : ContinuousAt (fun x : Pt × Pt =>
+      -((arakelovJRPotential C σ hSmooth B ((φ[B.c]) x.1) x.2).re +
+        ((arakelovJRRegular C σ hSmooth P A hConnected B x.1).val x.2).re)) (q₁, p₁) :=
+    ((Complex.continuous_re.continuousAt.comp
+      (arakelovJRPotential_continuousAt C σ hSmooth B h₁.1 hx')).add
+      (Complex.continuous_re.continuousAt.comp
+        (arakelovJRRegular_continuousAt C σ hSmooth P A hConnected B q₁ p₁ h₁))).neg
+  have hev : (fun x : Pt × Pt =>
+      Real.log (complexFibreMultiplicativeGreen C σ hSmooth P A hConnected x.1 x.2)) =ᶠ[𝓝 (q₁, p₁)]
+      fun x => -((arakelovJRPotential C σ hSmooth B ((φ[B.c]) x.1) x.2).re +
+        ((arakelovJRRegular C σ hSmooth P A hConnected B x.1).val x.2).re) := by
+    have hne : ∀ᶠ x : Pt × Pt in 𝓝 (q₁, p₁), x.2 ≠ x.1 :=
+      (isOpen_ne_fun continuous_snd continuous_fst).mem_nhds hx'
+    have hU : ∀ᶠ x : Pt × Pt in 𝓝 (q₁, p₁), x.1 ∈ arakelovJRNbhd C σ hSmooth B :=
+      continuousAt_fst.preimage_mem_nhds ((arakelovJRNbhd_isOpen C σ hSmooth B).mem_nhds h₁)
+    filter_upwards [hne, hU] with x h1 h2
+    exact arakelovJR_log_green_decomp C σ hSmooth P A hConnected B x.1 x.2 h2 h1
+  exact (hcont.congr hev.symm).continuousWithinAt
 
 end Surface
 end ArithCoh.Faltings.RiemannRochConstruction

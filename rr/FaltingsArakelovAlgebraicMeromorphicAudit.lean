@@ -1,0 +1,37 @@
+import FaltingsArakelovAlgebraicMeromorphicContinuity
+
+/-! Axiom audit for `FaltingsArakelovAlgebraicMeromorphicPoints` and
+`FaltingsArakelovAlgebraicMeromorphicContinuity` (M5b-close). -/
+open ArithCoh.Faltings.RR ArithCoh.Faltings.RiemannRochConstruction
+
+#print axioms arakelovStalk_algebraMap_germ_eq
+#print axioms arakelovStalk_eq_of_algebraMap_eq
+#print axioms arakelovStalk_exists_iff_of_eq
+#print axioms arakelovStalk_exists_unit_iff_of_eq
+#print axioms arakelovStalk_generic_isUnit
+#print axioms arakelovStalkClosedPointTo_germ_of_eq
+#print axioms arakelovSectionEvaluation_appLE
+#print axioms arakelovStalkClosedPointTo_germ_eq_sectionEvaluation
+#print axioms arakelovComplexPointValue_germ_eq_sectionEvaluation
+#print axioms arakelovComplexPointCenter_eq
+#print axioms arakelovLogAbs_eq_of_germ
+#print axioms arakelovLogAbs_continuousAt_of_isUnit
+#print axioms arakelovOriginalPoint_toArithmetic
+#print axioms arakelovOriginalPoint_center_eq_generic
+#print axioms arakelovComplexPointValue_originalPoint_germ
+#print axioms arakelovComplexPointValue_originalPoint
+#print axioms arakelovOriginalPoint_exists_transfer
+#print axioms arakelovLogAbs_originalPoint
+#print axioms arakelovPrimeRestriction_ne_zero_of_isUnit
+#print axioms arakelovOrderedPoints_logSum
+#print axioms arakelovPrimePointIndex_nonempty
+#print axioms arakelovPrimeGenericCenter_eq
+#print axioms arakelovPrimeGenericCenter_horizontal
+#print axioms arakelovPrimeRestriction_ne_zero
+#print axioms arakelovPrincipalPointLogSum_eq_embeddings
+#print axioms arakelovPrincipal_placePointLogSum_eq
+#print axioms arakelovComplexPointCentres_of_parts
+#print axioms arakelovPrincipal_isUnit_of_not_mem
+#print axioms arakelovPrincipal_isUnit_at_center
+#print axioms arakelovPrincipalLogAbsContinuous_of_centres
+#print axioms arakelovPrincipalLogAbsContinuous_of_parts

@@ -5,6 +5,9 @@ public import Mathlib.LinearAlgebra.Dimension.Constructions
 public import Mathlib.LinearAlgebra.Matrix.SesquilinearForm
 public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 public import Mathlib.LinearAlgebra.SymplecticGroup
+public import Mathlib.Algebra.EuclideanDomain.Int
+public import Mathlib.RingTheory.PrincipalIdealDomain
+public import Mathlib.LinearAlgebra.FreeModule.StrongRankCondition
 
 /-!
 # T6 step L4: the Frobenius normal form of unimodular alternating ℤ-forms
@@ -30,11 +33,11 @@ set_option linter.unusedSectionVars false
 
 namespace ArithCoh.Theta.Frobenius
 
-universe u
+universe u v
 
 section Module
 
-variable {N : Type u} [AddCommGroup N] [Module ℤ N]
+variable {N : Type u} [AddCommGroup N]
 
 /-- A symplectic family for `B`. -/
 def IsSymplecticFamily (B : N →ₗ[ℤ] N →ₗ[ℤ] ℤ) {m : ℕ} (e f : Fin m → N) : Prop :=
@@ -73,14 +76,14 @@ theorem IsSymplecticFamily.linearIndependent {B : N →ₗ[ℤ] N →ₗ[ℤ] �
     exact this
 
 /-- The induction behind `exists_symplecticFamily`. -/
-theorem exists_symplecticFamily_aux (n : ℕ) : ∀ (N : Type u) [AddCommGroup N] [Module ℤ N]
+theorem exists_symplecticFamily_aux (n : ℕ) : ∀ (N : Type u) [AddCommGroup N]
     [Module.Free ℤ N] [Module.Finite ℤ N], finrank ℤ N = n →
     ∀ B : N →ₗ[ℤ] N →ₗ[ℤ] ℤ, (∀ x, B x x = 0) → Function.Surjective B →
     ∃ m, ∃ e f : Fin m → N, IsSymplecticFamily B e f ∧
       Submodule.span ℤ (Set.range (Sum.elim e f)) = ⊤ := by
   induction n using Nat.strong_induction_on with
   | _ n ih =>
-  intro N _ _ _ _ hn B halt hsurj
+  intro N _ _ _ hn B halt hsurj
   by_cases hN : Subsingleton N
   · refine ⟨0, Fin.elim0, Fin.elim0, ⟨fun i => i.elim0, fun i => i.elim0, fun i => i.elim0⟩, ?_⟩
     exact eq_top_iff.2 fun x _ => by rw [Subsingleton.elim x 0]; exact Submodule.zero_mem _
@@ -131,12 +134,8 @@ theorem exists_symplecticFamily_aux (n : ℕ) : ∀ (N : Type u) [AddCommGroup N
     change F (G ((a, c), w)) = ((a, c), w)
     rw [hG]
     refine Prod.ext (Prod.ext ?_ ?_) (Subtype.ext ?_)
-    · simp only [F, LinearMap.prod_apply, Pi.prod, map_add, map_sub, map_zsmul, hw.1, huv,
-        halt, smul_eq_mul]
-      ring
-    · simp only [F, LinearMap.prod_apply, Pi.prod, map_add, map_sub, map_zsmul, hw.2, hvu,
-        halt, smul_eq_mul]
-      ring
+    · simp [F, hw.1, hw.2, huv, hvu, halt]
+    · simp [F, hw.1, hw.2, huv, hvu, halt]
     · change π ((w : N) + a • v - c • u) = w
       rw [map_sub, map_add, map_zsmul, map_zsmul, hw', hπu, hπv, smul_zero, smul_zero,
         add_zero, sub_zero]
@@ -220,7 +219,7 @@ end Module
 
 section Matrix
 
-variable {ι κ : Type u} [Fintype ι] [DecidableEq ι] [Fintype κ] [DecidableEq κ]
+variable {ι : Type u} {κ : Type v} [Fintype ι] [DecidableEq ι] [Fintype κ] [DecidableEq κ]
 
 theorem dotProduct_mulVec_self_of_antisymm {K : Matrix ι ι ℤ} (hK : Kᵀ = -K) (x : ι → ℤ) :
     x ⬝ᵥ (K *ᵥ x) = 0 := by
@@ -230,24 +229,30 @@ theorem dotProduct_mulVec_self_of_antisymm {K : Matrix ι ι ℤ} (hK : Kᵀ = -
       _ = -(x ⬝ᵥ (K *ᵥ x)) := by rw [hK, neg_mulVec, neg_dotProduct, dotProduct_comm]
   linarith
 
-theorem toLinearMap₂'_surjective {K : Matrix ι ι ℤ} (hdet : IsUnit K.det) :
-    Function.Surjective (Matrix.toLinearMap₂' ℤ K) := by
+/-- The bilinear form `(u, v) ↦ uᵀ K v` on `ι → ℤ`. -/
+def matForm (K : Matrix ι ι ℤ) : (ι → ℤ) →ₗ[ℤ] (ι → ℤ) →ₗ[ℤ] ℤ := Matrix.toLinearMap₂' ℤ K
+
+theorem matForm_apply (K : Matrix ι ι ℤ) (u v : ι → ℤ) : matForm K u v = u ⬝ᵥ (K *ᵥ v) :=
+  Matrix.toLinearMap₂'_apply' K u v
+
+theorem matForm_surjective {K : Matrix ι ι ℤ} (hdet : IsUnit K.det) :
+    Function.Surjective (matForm K) := by
   intro φ
   let w : ι → ℤ := fun r => φ (Pi.single r 1)
   have hdetT : IsUnit Kᵀ.det := by rwa [det_transpose]
   refine ⟨(Kᵀ)⁻¹ *ᵥ w, (Pi.basisFun ℤ ι).ext fun r => ?_⟩
-  rw [Pi.basisFun_apply, Matrix.toLinearMap₂'_apply', dotProduct_mulVec, ← mulVec_transpose,
+  rw [Pi.basisFun_apply, matForm_apply, dotProduct_mulVec, ← mulVec_transpose,
     mulVec_mulVec, mul_nonsing_inv _ hdetT, one_mulVec, dotProduct_single, mul_one]
 
 /-- **Frobenius normal form (matrix form).** An alternating integral matrix with unit
 determinant is congruent over `ℤ` to the standard symplectic matrix `-J`. -/
 theorem exists_symplectic_congr (K : Matrix ι ι ℤ) (hK : Kᵀ = -K) (hdet : IsUnit K.det)
     (eι : ι ≃ κ ⊕ κ) : ∃ T : Matrix ι (κ ⊕ κ) ℤ, Tᵀ * K * T = -J κ ℤ := by
-  set B := Matrix.toLinearMap₂' ℤ K
+  set B := matForm K
   have halt : ∀ x, B x x = 0 := fun x => by
-    rw [Matrix.toLinearMap₂'_apply']; exact dotProduct_mulVec_self_of_antisymm hK x
+    rw [matForm_apply]; exact dotProduct_mulVec_self_of_antisymm hK x
   obtain ⟨m, e, f, hfam, hspan⟩ :=
-    exists_symplecticFamily B halt (toLinearMap₂'_surjective hdet)
+    exists_symplecticFamily B halt (matForm_surjective hdet)
   have hli := hfam.linearIndependent halt
   let bas : Basis (Fin m ⊕ Fin m) ℤ (ι → ℤ) := Basis.mk hli (by rw [hspan])
   have hcard : Fintype.card (Fin m ⊕ Fin m) = Fintype.card ι := by
@@ -261,7 +266,7 @@ theorem exists_symplectic_congr (K : Matrix ι ι ℤ) (hK : Kᵀ = -K) (hdet : 
   have hG : ∀ x y, ((Matrix.of fun r x => col x r)ᵀ * K * Matrix.of fun r x => col x r) x y =
       B (col x) (col y) := by
     intro x y
-    rw [Matrix.toLinearMap₂'_apply']
+    rw [matForm_apply]
     simp only [Matrix.mul_apply, Matrix.transpose_apply, Matrix.of_apply, dotProduct, mulVec,
       Finset.sum_mul, Finset.mul_sum, mul_assoc]
     exact Finset.sum_comm
@@ -272,8 +277,8 @@ theorem exists_symplectic_congr (K : Matrix ι ι ℤ) (hK : Kᵀ = -K) (hdet : 
       Matrix.neg_apply, Matrix.fromBlocks_apply₁₁, Matrix.fromBlocks_apply₁₂,
       Matrix.fromBlocks_apply₂₁, Matrix.fromBlocks_apply₂₂, Matrix.zero_apply, neg_zero,
       neg_neg, Matrix.one_apply, σ.symm.injective.eq_iff]
-  rw [antisymm_of_alt halt, hef, σ.symm.injective.eq_iff]
-  split_ifs with h1 h2 h2 <;> first | rfl | (exact absurd h1.symm h2) | (exact absurd h2.symm h1)
+  rw [antisymm_of_alt halt, hef]
+  simp only [σ.symm.injective.eq_iff, @eq_comm _ j i]
 
 end Matrix
 

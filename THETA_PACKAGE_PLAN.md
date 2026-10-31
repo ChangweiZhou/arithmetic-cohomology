@@ -664,3 +664,64 @@ Built (lb.sh "Build completed successfully"; axioms only propext/Classical.choic
 2. `DeRhamPeriodsExistSmooth S m` (D4) — a hypothesis on the marking (see the obstruction above). It should be proved
    for T6's markings, not for all markings; the collar construction must produce `SmoothRealForm`s.
 Then `card_le_genus_of_deRhamPeriodsExistSmooth` gives `card κ ≤ genus S`, `GenusEqMarkingCard`, `RiemannBilinear`.
+
+## Chain-marking compatibility layer and the non-degeneracy decision (2026-10-31)
+
+**Built** [C: clean compiles, built into the library]:
+- `RequestProject/Theta/Surface/MarkingChainCompat.lean` imports only `Core/Statements`. It holds `ChainMarking`
+  and `SymplecticMarking.toChainMarking`; both were moved here from MarkingExistenceChain, with the same names.
+  Nothing in T0 changed. Primary chain versions, with their compatibility lemmas:
+  - `ChainMarking.{A, B}` (`A_toChainMarking`, `B_toChainMarking`, by rfl);
+  - `ChainMarking.IsNormalizedPeriodMatrix` (`isNormalizedPeriodMatrix_toChainMarking`, Iff.rfl);
+  - `ChainMarking.periodMatrix` (`periodMatrix_toChainMarking`, rfl);
+  - `ChainMarking.NormalizedBasisExists` (`normalizedBasisExists_toChainMarking`);
+  - `ChainMarking.RiemannBilinear` (`riemannBilinear_toChainMarking`);
+  - `ChainMarking.GenusEqMarkingCard` (`genusEqMarkingCard_toChainMarking`);
+  - `ChainMarking.IsSpinCharacteristic` (`isSpinCharacteristic_toChainMarking`);
+  - `ChainMarking.SpinThetaVanishing` (`spinThetaVanishing_toChainMarking`).
+
+  Spin: `SpinLiftPeriodicChart` and `chartSpinQuadratic` restate the lift condition on `ChartLoop`
+  (`spinQuadratic_eq_chartSpinQuadratic` is rfl). The chain spin characteristic requires
+  `ChartLoop.IsEmbedded` for every marking loop, since `q` is a homology invariant only on simple loops.
+  For non-embedded chain markings the spin Props are therefore vacuous; the Abel form (T11) is meant for
+  them.
+- `NondegChainMarking S κ extends ChainMarking S κ` adds `card_eq_genus : card κ = genus S`. The conversion is
+  `SymplecticMarking.toNondegChainMarking m (h : GenusEqMarkingCard S m)`. Accessor:
+  `NondegChainMarking.genusEqMarkingCard`.
+- `RequestProject/Theta/Surface/MarkingChainNondeg.lean` provides:
+  - `ChainMarking.aPeriods_injective` and `ChainMarking.genus_le_card`;
+  - `NondegChainMarking.aPeriods_surjective`;
+  - **`NondegChainMarking.A_ne_zero` and `B_ne_zero`**: no marking loop is null. So MT5D's
+    `SymplecticMarking.extendNull` (PoincareDualObstruction.lean) is never non-degenerate.
+
+**Decision: the non-degeneracy condition is `card κ = genus S`** (a field). Why this one and not the other two
+candidates:
+1. **It is exactly what the consumers need.** Each of these takes `genus S = card κ` and nothing else:
+   `riemannBilinear_of_card`, `normalizedBasisExists_of_card` (Bilinear), and HodgeRank's
+   `HarmonicPeriodsExist ↔ card κ ≤ genus S` together with `genus_le_card`. So DeRham/Harmonic, Riemann
+   bilinear and Siegel all follow for the non-degenerate marking (via the chain restatement of
+   Bilinear/HodgeRank drafted above).
+2. **It excludes null loops** [C]: `A_ne_zero` and `B_ne_zero`. More generally, given (α) and (β), it is
+   equivalent [M, the `X ⊕ X̄ = ℂ^{2κ}` argument] to the ℝ-linear independence of the `2·card κ` functionals.
+   With (γ) that makes them a ℤ-basis of the lattice Λ.
+3. **The alternatives are worse.**
+   - "The loop periods generate Λ" is already (γ), and it does not exclude null pairs: they add zero
+     generators.
+   - "ℤ-basis of Λ" is a correct condition, but proving `card κ = genus` from it needs L1 (Λ is discrete of
+     rank 2g), which is not available on the abstract atlas.
+   - "Topological intersection matrix = J" needs an intersection theory we deliberately do not build.
+4. **T6 constructs it.** The reduction L1 ∧ L2 ∧ L3 ⇒ `PeriodMarking` takes a ℤ-basis of Λ indexed by
+   `Fin (2·genus S)` (L1) and `κ` with `card κ = genus S`. Its output, through `PeriodMarking.toChainMarking`,
+   is therefore a `NondegChainMarking`. The T6 target statement is `Nonempty (NondegChainMarking S κ)` for
+   `card κ = genus S`, and with T6b (L6) `Nonempty (SymplecticMarking S κ)` together with
+   `GenusEqMarkingCard`.
+
+The old `SymplecticMarking` Props are unchanged, so Jorgenson's `ForwardJorgensonThetaBridge`,
+`GeometricPairCharOneNode` and `FibreSpinNoHarmonicTheta` keep compiling as they are. Their hypotheses
+`RiemannBilinear S m` and `GenusEqMarkingCard S m` are now known to be genuinely needed, because they fail for
+the extended markings.
+
+**Note on `RealForm.smooth`.** In this Mathlib `ContDiffOn ℝ ⊤` with `⊤ : WithTop ℕ∞` means analytic, not
+`C^∞`. So `DeRhamPeriodsExist` (ResearchProps) asks for real-analytic forms, which is much stronger than
+de Rham's theorem gives with cut-offs. MT5D's `SmoothRealForm` (DolbeaultReduction.lean, with `∞`) is the
+right carrier, and the L2/L3 Props of T6 do not use `RealForm` at all.

@@ -23,6 +23,9 @@ T0 Props or in their signatures is changed. This file adds, for chain markings:
 
 All compatibility statements are about `m.toChainMarking` for `m : SymplecticMarking S κ`.
 
+`NondegChainMarking S κ` (extends `ChainMarking`, adds `card_eq_genus`) is the non-degenerate
+marking; `SymplecticMarking.toNondegChainMarking m h` for `h : GenusEqMarkingCard S m`.
+
 **Spin.** The square-root lift condition `SpinLiftPeriodic` only reads the chart data of a
 loop, so it is restated on `ChartLoop`s (`SpinLiftPeriodicChart`, `chartSpinQuadratic`;
 `spinQuadratic_eq_chartSpinQuadratic` is `rfl`). The spin quadratic form is a homology
@@ -150,6 +153,32 @@ theorem genusEqMarkingCard_toChainMarking (m : SymplecticMarking S κ) :
   Iff.rfl
 
 end ChainMarking
+
+/-! ### Non-degenerate chain markings
+
+MT5D (`PoincareDualObstruction.lean`, `SymplecticMarking.extendNull`) shows that (α), (β), (γ)
+admit null loops, so `card κ` is not controlled. The non-degenerate marking adds
+`card κ = genus S`. This is the hypothesis every T4/T5 consequence consumes
+(`riemannBilinear_of_card`, the HodgeRank equivalences), and it excludes null loops
+(`NondegChainMarking.A_ne_zero`, `B_ne_zero` in `MarkingChainNondeg.lean`). -/
+
+variable (S) in
+/-- A chain marking whose rank is the genus. -/
+structure NondegChainMarking (κ : Type w) [Fintype κ] extends ChainMarking S κ where
+  card_eq_genus : Fintype.card κ = genus S
+
+/-- A symplectic marking with `GenusEqMarkingCard` is a non-degenerate chain marking. -/
+def SymplecticMarking.toNondegChainMarking [DecidableEq κ] (m : SymplecticMarking S κ)
+    (h : GenusEqMarkingCard S m) : NondegChainMarking S κ :=
+  ⟨m.toChainMarking, h.symm⟩
+
+@[simp] theorem SymplecticMarking.toNondegChainMarking_toChainMarking [DecidableEq κ]
+    (m : SymplecticMarking S κ) (h : GenusEqMarkingCard S m) :
+    (m.toNondegChainMarking h).toChainMarking = m.toChainMarking := rfl
+
+theorem NondegChainMarking.genusEqMarkingCard [DecidableEq κ] (m : NondegChainMarking S κ) :
+    ChainMarking.GenusEqMarkingCard S m.toChainMarking :=
+  m.card_eq_genus.symm
 
 end General
 

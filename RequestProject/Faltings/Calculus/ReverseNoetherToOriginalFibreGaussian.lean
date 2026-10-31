@@ -184,7 +184,7 @@ theorem reverse_node_rr_theta_to_arithmetic_class_gaussian
     ((kappa / 2) * size^2 -
       (B^2 / (2 * kappa) + C)) /
       (2 * g * (Fintype.card ι : ℝ)) ≤ lambdaHeight := by
-  let I := arakelovInfinityExtension finiteI degree
+  let I := arakelovInfinityExtension (K := K) finiteI degree
   let finiteDelta : ℝ :=
     ∑ z : Z,
       (e z * Module.finrank (𝓞 K ⧸ nodes z)
@@ -267,3 +267,11 @@ theorem reverse_node_rr_theta_to_arithmetic_class_gaussian
     hClassCoercive hClassLinear hClassConstant hEffective
 
 end ArithCoh.Faltings.Calculus
+
+/-! ## Port note (Z lane, M21a follow-up, 2026-10-31)
+
+This file had never been built. Minimal compile fix:
+The same stuck-`K` fix as in ReverseFibreWeightedMatrixBridge: the untyped
+`let I := arakelovInfinityExtension finiteI degree` became
+`arakelovInfinityExtension (K := K) finiteI degree`. Proof-only; no statement changed.
+-/

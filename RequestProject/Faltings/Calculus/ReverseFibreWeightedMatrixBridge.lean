@@ -115,3 +115,13 @@ theorem p422_expansion_from_infinite_fibres_and_weighted_matrix
     hOmegaFibre hVerticalBase hVerticalFibre hVerticalOmega hVNonpos
 
 end ArithCoh.Faltings.Calculus
+
+/-! ## Port note (Z lane, M21a follow-up, 2026-10-31)
+
+This file had never been built. Minimal compile fix:
+`p422_expansion_from_infinite_fibres_and_weighted_matrix`: the untyped
+`let I := arakelovInfinityExtension finiteI degree` left the implicit field `K` undetermined
+("typeclass instance problem is stuck: NumberField ?m"). Changed to
+`arakelovInfinityExtension (K := K) finiteI degree`; the same `(K := K)` was added to the
+`arakelovInfinityExtension_fibre_fibre` call in `hFibreSq`. Proof-only; no statement changed.
+-/

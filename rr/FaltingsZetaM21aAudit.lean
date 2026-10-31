@@ -1,6 +1,8 @@
 import FaltingsZetaFixedClassLattice
 import FaltingsZetaFixedClassSubvariety
 import FaltingsZetaTheorem9Remark
+import RequestProject.Faltings.Calculus.ReverseNoetherRRHodgeZetaGlue
+import RequestProject.Faltings.Calculus.ReverseNoetherToOriginalFibreGaussian
 
 /-! Axiom audit for milestone M21a (Z lane; FRR_ROADMAP_NOETHER.md rev 4, rows Z07 lattice half,
 Z08, Z21), paired with rr/FaltingsZetaFixedClassLattice.lean,
@@ -31,3 +33,9 @@ and FaltingsReverseWaveP424Audit.lean. -/
 #print axioms ArithCoh.Faltings.Zeta.faltingsZeta_primesOneModDensity
 #print axioms ArithCoh.Faltings.Zeta.faltingsZeta_numberField_contrast
 #print axioms ArithCoh.Faltings.Zeta.faltingsZeta_finiteField_contrast
+-- Z12 inputs: Reverse-Noether glue (built in the M21a follow-up)
+#print axioms ArithCoh.Faltings.Calculus.divisor_class_expansion_le_of_actual_components
+#print axioms ArithCoh.Faltings.Calculus.divisor_zeta_gaussian_of_actual_vertical_components
+#print axioms ArithCoh.Faltings.Calculus.p422_expansion_from_infinite_fibres_and_weighted_matrix
+#print axioms ArithCoh.Faltings.Calculus.reverse_noether_rr_theta_to_zeta_gaussian
+#print axioms ArithCoh.Faltings.Calculus.reverse_node_rr_theta_to_arithmetic_class_gaussian

@@ -151,8 +151,9 @@ theorem arakelovGreenRegularPartOn_weight_analyticAt {x : Pt} {N : Set ℂ} {H :
   have hev1 : ∀ v : ℂ, AnalyticAt ℝ (fun η => fderiv ℝ (fderiv ℝ f) η v v) z := fun v => by
     let ev₁ : (ℂ →L[ℝ] ℂ →L[ℝ] ℂ) →L[ℝ] (ℂ →L[ℝ] ℂ) := ContinuousLinearMap.apply ℝ (ℂ →L[ℝ] ℂ) v
     let ev₂ : (ℂ →L[ℝ] ℂ) →L[ℝ] ℂ := ContinuousLinearMap.apply ℝ ℂ v
-    have h3 : AnalyticAt ℝ (fun η => ev₁ (fderiv ℝ (fderiv ℝ f) η)) z := (ev₁.analyticAt _).comp h2
-    exact (ev₂.analyticAt _).comp h3
+    have h3 := (ev₁.analyticAt (fderiv ℝ (fderiv ℝ f) z)).comp h2
+    have h4 := (ev₂.analyticAt _).comp h3
+    exact h4
   have hL : AnalyticAt ℝ (localEuclideanLaplacian f) z := (hev1 1).add (hev1 Complex.I)
   let V := Measure.real (complexFibreGlobalAreaMeasure C₀ σ hSmooth
     (SheafOfModules.unit C.X.ringCatSheaf) P A) univ

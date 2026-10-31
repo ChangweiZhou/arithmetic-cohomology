@@ -1,4 +1,5 @@
-import RequestProject.Theta.Surface.MarkingExistenceChain
+import RequestProject.Theta.Surface.MarkingExistenceReduction
+import RequestProject.Theta.Surface.MarkingChainNondeg
 
 /-! Axiom audit for the T6 groundwork files `Theta/Surface/MarkingExistence{Loops,Chain}`.
 Not a `module`: `#print axioms` is not allowed in module files. -/
@@ -38,3 +39,46 @@ Not a `module`: `#print axioms` is not allowed in module files. -/
 #check @ArithCoh.Theta.mem_loopPeriods_iff
 #check @ArithCoh.Theta.PeriodMarking.transform
 #check @ArithCoh.Theta.nonempty_symplecticMarking_of_transform
+
+-- MarkingChainCompat.lean
+#print axioms ArithCoh.Theta.ChainMarking.A_toChainMarking
+#print axioms ArithCoh.Theta.ChainMarking.periodMatrix
+#print axioms ArithCoh.Theta.ChainMarking.periodMatrix_spec
+#print axioms ArithCoh.Theta.ChainMarking.isNormalizedPeriodMatrix_toChainMarking
+#print axioms ArithCoh.Theta.ChainMarking.periodMatrix_toChainMarking
+#print axioms ArithCoh.Theta.ChainMarking.normalizedBasisExists_toChainMarking
+#print axioms ArithCoh.Theta.ChainMarking.riemannBilinear_toChainMarking
+#print axioms ArithCoh.Theta.ChainMarking.genusEqMarkingCard_toChainMarking
+#print axioms ArithCoh.Theta.spinQuadratic_eq_chartSpinQuadratic
+#print axioms ArithCoh.Theta.ChainMarking.isSpinCharacteristic_toChainMarking
+#print axioms ArithCoh.Theta.ChainMarking.spinThetaVanishing_toChainMarking
+#print axioms ArithCoh.Theta.NondegChainMarking
+#print axioms ArithCoh.Theta.SymplecticMarking.toNondegChainMarking
+
+-- MarkingChainNondeg.lean
+#print axioms ArithCoh.Theta.ChainMarking.aPeriods_injective
+#print axioms ArithCoh.Theta.ChainMarking.genus_le_card
+#print axioms ArithCoh.Theta.NondegChainMarking.aPeriods_surjective
+#print axioms ArithCoh.Theta.NondegChainMarking.A_ne_zero
+#print axioms ArithCoh.Theta.NondegChainMarking.B_ne_zero
+
+-- MarkingExistenceFrobenius.lean
+#print axioms ArithCoh.Theta.Frobenius.exists_symplecticFamily
+#print axioms ArithCoh.Theta.Frobenius.IsSymplecticFamily.linearIndependent
+#print axioms ArithCoh.Theta.Frobenius.exists_symplectic_congr
+
+-- MarkingExistenceReduction.lean
+#print axioms ArithCoh.Theta.IsAreaMatrix
+#print axioms ArithCoh.Theta.LoopLatticeRank
+#print axioms ArithCoh.Theta.LoopAreaIntegral
+#print axioms ArithCoh.Theta.LoopAreaUnimodular
+#print axioms ArithCoh.Theta.PrimitiveEmbeddable
+#print axioms ArithCoh.Theta.periodMarkingOfBasis
+#print axioms ArithCoh.Theta.periodMarkingOfBasis_isPrimitive
+#print axioms ArithCoh.Theta.nonempty_periodMarking
+#print axioms ArithCoh.Theta.nonempty_nondegChainMarking
+#print axioms ArithCoh.Theta.exists_symplecticMarking
+
+#check @ArithCoh.Theta.Frobenius.exists_symplectic_congr
+#check @ArithCoh.Theta.nonempty_nondegChainMarking
+#check @ArithCoh.Theta.exists_symplecticMarking

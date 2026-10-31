@@ -354,3 +354,11 @@ theorem canonical_section_bound_of_rr_theta
     I omega s m hm hAdjunction hHodge
 
 end ArithCoh.Faltings
+
+/-! ## Port note (Z lane, M21a follow-up, 2026-10-31)
+
+This file had never been built. Minimal compile fix:
+`canonical_section_bound_of_hodge`, step `hHodge`: `simpa only [hExpanded] using
+hDegreeZeroHodge` failed, because simp does not see through `let q := 2 * m`. Replaced by
+`rw [← hExpanded]; exact hDegreeZeroHodge`. Proof-only; no statement changed.
+-/
