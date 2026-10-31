@@ -1177,3 +1177,18 @@ on Ω¹; needs G05 `detNorm`) + Green (∂∂̄ log G = μ − δ_P, [A2]/MBerg)
 (classical; would be a new `RiemannClassical` field); (c) a bounded function harmonic off a finite set on compact connected X is
 constant. Estimate 3–6k given MBerg; it yields a `FaltingsDeltaSpec` instance (D04) and the degree g−1 part of D03 without λ-lines.
 The general λ-metric (T1-i, T1-U, all L) stays with item (1).
+
+### Status (follow-up 24, theta lane): D04 cut, first steps
+
+Built (lb.sh OK, no sorry/axiom; AuditTheta7 23 decls, 67 s, standard axioms):
+- `Surface/HarmonicConstant.lean` (5 s): `ChartHarmonic`, `ChartHarmonic.continuous`, **`chartHarmonic_const`** (step (c): chart-harmonic
+  ⇒ constant on compact connected M), **`NondegChainMarking.formInner_normalizedBasis`** (`⟨ω_j, ω_k⟩ = (Im Ω)_{jk}`: Gram = Y, so the
+  Y⁻¹-form of the θ-pullback curvature is the Bergman density Σ|ω_ON|²).
+- `Surface/FaltingsThetaVanishing.lean` (6 s): `IsAJLiftChain`, `thetaPullbackOrderChain`, and the classical Prop
+  **`NondegChainMarking.RiemannVanishingMult h`** (separate from `RiemannClassical`, which is unchanged).
+Remaining for the cut: (a) the det-norm and Green Laplacians on the partition atlas (bridge `holForms S` ↔ the frame-atlas forms of
+M14/G05, `complexFibreSmoothScalarFaltingsLaplacian_in_chart`, `complexFibreNormalizedLogPotential_smooth_germ_laplacian`), the
+Arakelov metric on Ω¹ from `arakelovGreenDiagonalRegularization_holds` and its curvature (G05, `ArakelovGreenBergmanIdentity`), and
+the coefficient bookkeeping with `arakelovMuAr`; (b) order matching at the finitely many bad points (θ via `RiemannVanishingMult`,
+det via its zeros at the P_l, Green via the diagonal regularization) ⇒ log F is C² and harmonic in each variable; (c) done;
+then constancy in all variables ⇒ `FaltingsDeltaSpec` instance.
