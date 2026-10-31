@@ -17,7 +17,8 @@ For a closed immersion `i : Z ⟶ X` and a frame `B` of its ideal sheaf `I` on `
 noncomputable section
 set_option autoImplicit false
 open AlgebraicGeometry CategoryTheory Opposite TopologicalSpace IsLocalRing
-open ArithCoh.Geom ArithCoh.RelativeCanonical ArithCoh.Faltings.Calculus ArithCoh.TwistGeneration
+open ArithCoh.Geom ArithCoh.Curves ArithCoh.RelativeCanonical ArithCoh.Faltings.Calculus
+open ArithCoh.TwistGeneration
 
 namespace ArithCoh.Faltings.CanonicalCartier
 variable {X Z : Scheme.{0}} (i : Z ⟶ X) {W : X.Opens}
@@ -29,7 +30,7 @@ def frrCanonicalIdealGen (B : ModuleTrivialOn (immersionIdealSheaf i) W) : Γ(X,
 theorem frrCanonicalIdeal_symm_one (B : ModuleTrivialOn (immersionIdealSheaf i) W)
     {W' : X.Opens} (h : W' ≤ W) :
     (B.e W' h).symm 1 = moduleRes (immersionIdealSheaf i) h ((B.e W le_rfl).symm 1) := by
-  rw [moduleRes, ModuleTrivialOn.symm_res B W W' le_rfl h, map_one]
+  rw [moduleRes, ModuleTrivialOn.symm_res B W W' le_rfl h, RingHom.map_one]
 
 theorem frrCanonicalIdeal_inc_res {W' : X.Opens} (h : W' ≤ W)
     (s : Γ(immersionIdealSheaf i, W)) :
@@ -92,7 +93,7 @@ theorem frrCanonicalIdealGen_isUnit_off [IsClosedImmersion i]
   have hTW : T ≤ W := inf_le_left
   have hpre : i ⁻¹ᵁ T = ⊥ := by
     ext z
-    simp only [Scheme.Hom.mem_preimage, Opens.coe_bot, Set.mem_empty_iff_false, iff_false]
+    simp only [Opens.coe_bot, Set.mem_empty_iff_false, iff_false]
     intro hz
     exact hz.2 ⟨z, rfl⟩
   have hsub : Subsingleton Γ(Z, i ⁻¹ᵁ T) := by rw [hpre]; infer_instance
@@ -100,15 +101,10 @@ theorem frrCanonicalIdealGen_isUnit_off [IsClosedImmersion i]
     rw [RingHom.mem_ker]
     exact Subsingleton.elim _ _
   let s1 := (immersionIdealSectionsIso i T).inv ⟨1, h1⟩
-  have hs1 : (immersionIdealInclusion i).app T s1 = 1 := by
-    rw [immersionIdealInclusion_app_eq]
-    change (((immersionIdealSectionsIso i T).inv ≫ (immersionIdealSectionsIso i T).hom)
-      ⟨1, h1⟩ : Γ(X, T)) = 1
-    rw [Iso.inv_hom_id]
-    rfl
   have hmul := frrCanonicalIdealGen_mul i B hTW s1
-  rw [hs1] at hmul
-  have hu : IsUnit (resO hTW (frrCanonicalIdealGen i B)) := isUnit_of_mul_eq_one_right _ _ hmul.symm
+  rw [immersionIdealInclusion_app_eq] at hmul
+  simp only [s1, Iso.inv_hom_id_apply] at hmul
+  have hu : IsUnit (resO hTW (frrCanonicalIdealGen i B)) := isUnit_iff_exists_inv'.mpr ⟨_, hmul.symm⟩
   have := hu.map (X.presheaf.germ T y hyT).hom
   rwa [resO, ← CommRingCat.comp_apply, X.presheaf.germ_res] at this
 
@@ -123,41 +119,39 @@ theorem frrCanonicalIdealGen_span_maximal (B : ModuleTrivialOn (immersionIdealSh
   have hTW : T ≤ W := hTW'
   letI := X.presheaf.algebra_section_stalk ⟨p, hpT⟩
   letI loc := hT.isLocalization_stalk ⟨p, hpT⟩
-  let P := (hT.primeIdealOf ⟨p, hpT⟩).asIdeal
   have hgerm : X.presheaf.germ W p hpW (frrCanonicalIdealGen i B) =
       algebraMap Γ(X, T) (X.presheaf.stalk p) (resO hTW (frrCanonicalIdealGen i B)) := by
     change _ = (X.presheaf.germ T p hpT).hom ((X.presheaf.map (homOfLE hTW).op).hom _)
     rw [← CommRingCat.comp_apply, X.presheaf.germ_res]
-    rfl
   have hmemker : ∀ s : Γ(immersionIdealSheaf i, T),
-      (immersionIdealInclusion i).app T s ∈ P := by
+      (immersionIdealInclusion i).app T s ∈ (hT.primeIdealOf ⟨p, hpT⟩).asIdeal := by
     intro s
     rw [← hker T hT hpT, immersionIdealInclusion_app_eq]
     exact ((immersionIdealSectionsIso i T).hom s).2
-  have hresmem : resO hTW (frrCanonicalIdealGen i B) ∈ P := by
+  have hresmem : resO hTW (frrCanonicalIdealGen i B) ∈ (hT.primeIdealOf ⟨p, hpT⟩).asIdeal := by
     have := hmemker ((B.e T hTW).symm 1)
     rwa [frrCanonicalIdeal_symm_one i B hTW, frrCanonicalIdeal_inc_res] at this
   rw [hgerm]
   apply le_antisymm
   · intro m hm
-    obtain ⟨⟨r, t⟩, rfl⟩ := IsLocalization.mk'_surjective P.primeCompl m
-    have hr : r ∈ P := (IsLocalization.AtPrime.mk'_mem_maximal_iff (X.presheaf.stalk p) P r t).mp hm
+    obtain ⟨⟨r, t⟩, hrt⟩ :=
+      IsLocalization.mk'_surjective (hT.primeIdealOf ⟨p, hpT⟩).asIdeal.primeCompl m
+    simp only at hrt
+    subst hrt
+    have hr : r ∈ (hT.primeIdealOf ⟨p, hpT⟩).asIdeal :=
+      (IsLocalization.AtPrime.mk'_mem_maximal_iff (X.presheaf.stalk p) _ r t).mp hm
     rw [← hker T hT hpT] at hr
     let s := (immersionIdealSectionsIso i T).inv ⟨r, hr⟩
-    have hs : (immersionIdealInclusion i).app T s = r := by
-      rw [immersionIdealInclusion_app_eq]
-      change (((immersionIdealSectionsIso i T).inv ≫ (immersionIdealSectionsIso i T).hom)
-        ⟨r, hr⟩ : Γ(X, T)) = r
-      rw [Iso.inv_hom_id]
-      rfl
     have hmul := frrCanonicalIdealGen_mul i B hTW s
-    rw [hs] at hmul
+    rw [immersionIdealInclusion_app_eq] at hmul
+    simp only [s, Iso.inv_hom_id_apply] at hmul
     rw [Ideal.mem_span_singleton']
     refine ⟨algebraMap Γ(X, T) (X.presheaf.stalk p) (B.e T hTW s) *
       IsLocalization.mk' (X.presheaf.stalk p) (1 : Γ(X, T)) t, ?_⟩
-    rw [IsLocalization.mk'_eq_mul_mk'_one, hmul, map_mul]
+    rw [IsLocalization.mk'_eq_mul_mk'_one (S := X.presheaf.stalk p) r t]
+    rw [hmul, map_mul]
     ring
   · rw [Ideal.span_le, Set.singleton_subset_iff]
-    exact (IsLocalization.AtPrime.to_map_mem_maximal_iff (X.presheaf.stalk p) P _).mpr hresmem
+    exact (IsLocalization.AtPrime.to_map_mem_maximal_iff (X.presheaf.stalk p) _ _).mpr hresmem
 
 end ArithCoh.Faltings.CanonicalCartier
