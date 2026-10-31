@@ -1,0 +1,42 @@
+# Receipt (targeted: the listed modules' oleans were deleted and rebuilt)
+date_utc: 2026-10-31T15:42:06Z
+git_head_before_commit: 5447989f4084e866661b18f3e4fca47af9554ea2
+lean: Lean (version 4.28.0, x86_64-unknown-linux-gnu, commit 7e01a1bf5c70fc6167d49c345d3bf80596e9a79b, Release)
+mathlib checkout HEAD: 8f9d9cff6bd728b17a24e163c9402775d9e6a365
+
+## sha256 of checked sources
+e7ea1aeb1c2af4d3ab318b74401d12965ccf430215a945b6dd36bace928a6386  RequestProject/Deligne/FRR/PlaceDegreeSums.lean
+3c57b9ec2ee48f44c6f1925f6a6aa23ad94ef020ec4eb845b958d8b48aef6348  RequestProject/Deligne/FRR/ArakelovDivisorPullback.lean
+3ddccd5aa70bfba238618daf1c8d3b9cba15586c73fa3927af5b9dc5d2c40f71  RequestProject/Deligne/FRR/ArakelovDivisorPushforward.lean
+4ea65bcde5ebac117d8b3466a38082ce3fe81708ab450694fd547e678db089aa  RequestProject/Deligne/FRR/CoverProjection.lean
+bbd1394c6748b76791cce825ba49072961eb68df8212ed2ed8eda29e6bfeaeb3  RequestProject/Deligne/FRR/FiniteModuleBaseChange.lean
+48e4d8f9d4f08d97003cb008c9de5d51dac6ef5b4a672225b35b826c791f888b  Verification/DeligneFRR3AAudit.lean
+
+## command 1: lake build RequestProject.Deligne.FRR.PlaceDegreeSums RequestProject.Deligne.FRR.ArakelovDivisorPullback RequestProject.Deligne.FRR.ArakelovDivisorPushforward RequestProject.Deligne.FRR.CoverProjection RequestProject.Deligne.FRR.FiniteModuleBaseChange
+✔ [3137/3141] Built RequestProject.Deligne.FRR.PlaceDegreeSums (5.1s)
+✔ [3138/3141] Built RequestProject.Deligne.FRR.ArakelovDivisorPullback (10s)
+✔ [3139/3141] Built RequestProject.Deligne.FRR.FiniteModuleBaseChange (12s)
+✔ [3140/3141] Built RequestProject.Deligne.FRR.ArakelovDivisorPushforward (8.1s)
+✔ [3141/3141] Built RequestProject.Deligne.FRR.CoverProjection (3.6s)
+Build completed successfully (3141 jobs).
+exit_code: 0
+
+## command 2: lake env lean Verification/DeligneFRR3AAudit.lean
+'ArithCoh.Deligne.FRR.card_embeddings_extending' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.sum_mult_comap_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.sum_ramificationIdx_mul_log_absNorm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.finrank_fractionRing_ringOfIntegers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.arakelovDegree_pullback' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.arakelovDegree_pushforward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.arakelovPushforward_pullback' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.cover_restriction_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.cover_restriction_pushforward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.cover_hProjection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.card_quotient_map_eq_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.card_tensor_span_singleton' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.card_tensor_ringOfIntegers_eq_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.log_card_tensor_ringOfIntegers' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit_code: 0
+
+## source scan: grep -nwE sorry|admit|axiom|unsafe|implemented_by|native_decide (lines containing #print axioms removed)
+(no matches)

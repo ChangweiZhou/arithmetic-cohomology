@@ -20,6 +20,22 @@ Updated 2026-10-28 for `codex/mumford-branch` (newest entry first; the 2026-10-1
 This page is the branch's current navigation and proof-boundary summary;
 dated reports remain historical evidence.
 
+## Claude worker wF3 FRR3A, 2026-10-31: base change `O_K → O_{K'}` (A05, X03) and the cover projection formula (Z17)
+
+Proved (axioms [propext, Classical.choice, Quot.sound]; receipt
+`verification/universal_weierstrass/RECEIPT_2026-10-31_FRR3A_basechange_cover.txt`, audit
+`Verification/DeligneFRR3AAudit.lean`), files `Deligne/FRR/*.lean`:
+* `sum_mult_comap_eq` (`Σ_{w|v} mult w = [K':K] mult v`), `sum_ramificationIdx_mul_log_absNorm`,
+  and `finrank_fractionRing_ringOfIntegers` (FRR's `actualRRBaseChangeDegree = finrank K K'`);
+* Arakelov divisors on `Spec O_F`: `arakelovDegree_pullback` (`deg π^*D = [K':K] deg D`),
+  `arakelovDegree_pushforward`, `arakelovPushforward_pullback`;
+* `card_tensor_ringOfIntegers_eq_pow` (`#(O_{K'} ⊗ M) = #M^{[K':K]}`, `M` finite);
+* `cover_hProjection`: FRR's Theorem 9(b) premise `hProjection` from restrictions to horizontal divisors.
+Adapter `docs/consumer_patches/FaltingsRRBaseChangeFinrank.lean` (uncompiled; mock-checked).
+FRR's `ActualRRIntersectionBaseChange`/`ActualRRHaarChiBaseChange` are false as stated (arbitrary
+pairing); they must be restated. OPEN: the surface-level A05/X03 and the restriction inputs of
+`cover_hProjection`. See `docs/FALTINGS_FRR_ROWS.md`.
+
 ## Claude worker wN12, 2026-10-31: N12F1, local algebra for finiteness of nodal places
 
 Proved (standard axioms; receipt `verification/universal_weierstrass/RECEIPT_2026-10-31_N12F1_smooth_regular.txt`,
