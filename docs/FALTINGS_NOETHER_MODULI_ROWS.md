@@ -525,6 +525,38 @@ consumer's bodies, `Verification/DeligneN12CConsumerMock.lean`, same receipt).
    smooth locus plus properness of `X → Spec 𝓞_K`; the consumer's singular set is defined through
    non-regular local rings of the fibre, so also needs regular ⇔ smooth over the perfect `κ(v)`).
 
+### N12-S: logical content of the SUMMED row (proved)
+
+FRR (gifted-allen 4f2c6391a) made the summed form `FaltingsModuliBoundaryCoefficientsOneSummed g N`
+(rr/FaltingsIfaceModuliSummed.lean) the target: N14 consumes only d8, and summed N12 ⇒ d8 there.
+Receipt `verification/universal_weierstrass/RECEIPT_2026-10-31_N12S_summed_content.txt`, audit
+`Verification/DeligneN12SAudit.lean` (13 declarations, standard axioms). Files
+`RequestProject/Deligne/Noether/N12Summed.lean`, `N12SummedDegree.lean`; adapter
+`docs/consumer_patches/FaltingsModuliBoundaryCoefficientsOneSummedContent.lean` (uncompiled,
+mock-checked in `Verification/DeligneN12SConsumerMock.lean`).
+
+| statement | Lean name |
+|---|---|
+| same orders ⇒ sections differ by a unit of `𝓞_K` | `n12_unit_of_sameOrd` |
+| `Σ_w ε_w log w(u) = 0` for units | `n12_sum_log_unit` |
+| the summed infinite term depends only on the divisor of `s` | `n12_sum_logNorm_indep`, `n12Summed_iff_of_section` |
+| `log N(J) = Σᶠ count_v(J) log q_v`; `deg L = Σᶠ n_v log q_v + Σ_w ε_w(−log‖s‖_w)` for `div s = Σ n_v v` | `n12_log_absNorm_eq_finsum`, `n12_degree_eq_of_ord` |
+| **summed ⇔ (∃ s, div s = Σ n_v v) ∧ deg L = Σᶠ n_v log q_v + Σ_w ε_w (δ_w + c)** | `n12Summed_iff_degree` |
+| then `c·[K:ℚ] = deg L − Σᶠ n_v log q_v − Σ_w ε_w δ_w` | `n12Summed_const_eq` |
+| per-place ⇒ summed; summed forces finitely many nodal places; free λ-fields ⇒ only finiteness | `n12Summed_of_perCurve`, `n12Summed_support_finite`, `n12Summed_freeLambda_iff` |
+
+**Reading (checked, as the coordinator asked).** Summing over places does *not* open per-curve
+room. Per place, rigidity left exactly the units `u` (and one constant); the sum kills the units
+by the product formula, so `s` matters only through its divisor, and `c` is fixed by each curve
+via the degree. The summed row is therefore: (i) the class condition `[Mumford line] =
+[O(Σ nodes)]` with a section realising it (the ord part, = d4's `ord` at the canonical lines),
+and (ii) `(deg(λ₁^{13}⊗λ₂^∨) − Σ_v δ_v − Σ_w ε_w δ(X_w)) / [K:ℚ]` is one constant for all `K`, `X`.
+With FRR's `hdeg1`, `hdeg2` (deg λ₁ = χ(ω̂), deg λ₂ = χ(ω̂+ω̂)), (ii) is the arithmetic Noether
+formula `12χ(ω̂) = (ω̂,ω̂) + Σ δ_v + Σ ε_w(δ(X_w) + c)` (via Theorem 3 RR). It is not provable
+per curve: its content is the universality of `c`, i.e. Faltings' p.416 comparison (or
+Moret-Bailly's proof of the Noether formula). The product formula is exactly what removes the
+freedom, not what supplies a proof.
+
 ### N12 — what remains open
 
 1. **The order formula** `ord_{Δ_j}(comparison) = c_j + Y²` near a generic point of Δ_j:
@@ -730,3 +762,13 @@ analytic family argument on M_g plus a defined δ). Recommended order:
 3. Items 2, 3a–3c for the ord part, as in the sixth-session handoff.
 
 Status of `FaltingsModuliBoundaryCoefficientsOne`: **open (not closed)**.
+
+Update (same session, after FRR's 4f2c6391a): target switched to the summed row; N12-S proves
+its content (class condition + one degree equation; `c` pinned per curve; no per-curve room).
+Next N-independent items, as directed: (1) finiteness of nodal places (route: `f.smoothLocus`
+is open (Mathlib `Scheme.Hom.isOpen_smoothLocus`); generic fibre ⊆ smooth locus; image of the
+closed complement is closed (proper) and misses the generic point, hence finite; smooth at `x`
+over the DVR ⇒ `ϖ ∉ 𝔪_x²` ⇒ the fibre stalk `𝒪_{X,x}/ϖ` is regular. The last step needs
+"formally smooth over a DVR ⇒ ϖ ∉ 𝔪²" (the conormal sequence; Mathlib has
+`retractionKerCotangentToTensorEquivSection` but no regular-local-ring theory), plus the
+transfer from `genericFibreMap` smoothness to stalks of `X`. Not started. (2) Items 2a–2e, 3a–3c.

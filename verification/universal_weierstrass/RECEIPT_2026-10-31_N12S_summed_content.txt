@@ -1,0 +1,51 @@
+# Receipt (N12S): listed modules' oleans deleted and rebuilt
+date_utc: 2026-10-31T14:38:42Z
+git_head_before_commit: 8689939196b0244fa1ddb2c08c9babf4698663a4
+lean: Lean (version 4.28.0, x86_64-unknown-linux-gnu, commit 7e01a1bf5c70fc6167d49c345d3bf80596e9a79b, Release)
+lake: Lake version 5.0.0-src+7e01a1b (Lean version 4.28.0)
+mathlib checkout HEAD: 8f9d9cff6bd728b17a24e163c9402775d9e6a365
+
+## sha256 of checked sources
+cad1180fc6c07de4dc18d06d80e497e3fbd19162610a9db509ce3a8bc1f7c7f3  RequestProject/Deligne/Noether/N12Summed.lean
+53e1f96e5b047c1c5aefc62e4d0544af253aeb570c4eb29a2f769ba32a94d403  RequestProject/Deligne/Noether/N12SummedDegree.lean
+2b044d9014cd176c176c6db7c57e228c45998c004ba93212b43fa182130addd9  Verification/DeligneN12SAudit.lean
+105cbe3c1b89f91b3bd9d11e4114502400b28473ee65f97d8690c2d36ff7cff9  Verification/DeligneN12SConsumerMock.lean
+a2ae191efe191173d506eb6aa08bac032fbc027b5f52ed8a7ebaa0efe2f21432  docs/consumer_patches/FaltingsModuliBoundaryCoefficientsOneSummedContent.lean
+
+## command 1: lake build RequestProject.Deligne.Noether.N12Summed
+✔ [3277/3277] Built RequestProject.Deligne.Noether.N12Summed (4.9s)
+Build completed successfully (3277 jobs).
+exit_code: 0
+
+## command 2: lake build RequestProject.Deligne.Noether.N12SummedDegree
+✔ [3278/3278] Built RequestProject.Deligne.Noether.N12SummedDegree (4.9s)
+Build completed successfully (3278 jobs).
+exit_code: 0
+
+## command 3: lake env lean Verification/DeligneN12SAudit.lean
+'ArithCoh.Deligne.Noether.N12Summed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.Noether.n12_unit_of_sameOrd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.Noether.n12_sum_log_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.Noether.n12_sum_logNorm_indep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.Noether.n12Summed_iff_of_section' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.Noether.n12Summed_of_perCurve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.Noether.n12Summed_support_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.Noether.n12Summed_freeLambda_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.Noether.n12ResidueCard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.Noether.n12_log_absNorm_eq_finsum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.Noether.n12_degree_eq_of_ord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.Noether.n12Summed_iff_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.Noether.n12Summed_const_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit_code: 0
+
+## command 4: lake env lean Verification/DeligneN12SConsumerMock.lean
+Verification/DeligneN12SConsumerMock.lean:17:46: warning: unused variable `X`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+exit_code: 0
+
+## source scan: grep -nwE sorry|admit|axiom|unsafe|implemented_by|native_decide (lines containing #print axioms removed)
+(no matches)
+
+## axiom check: every reported axiom set is a subset of [propext, Classical.choice, Quot.sound]
+declarations with axioms: 13; axiom-free: 0; violations: none

@@ -20,6 +20,16 @@ Updated 2026-10-28 for `codex/mumford-branch` (newest entry first; the 2026-10-1
 This page is the branch's current navigation and proof-boundary summary;
 dated reports remain historical evidence.
 
+## Claude worker wN12, 2026-10-31: N12S, logical content of the SUMMED N12 row
+
+Proved (standard axioms; receipt `verification/universal_weierstrass/RECEIPT_2026-10-31_N12S_summed_content.txt`,
+audit `Verification/DeligneN12SAudit.lean`), `Deligne/Noether/N12Summed.lean`, `N12SummedDegree.lean`:
+`n12Summed_iff_degree` (summed row per curve ⇔ class condition ∧ `deg L = Σᶠ n_v log q_v + Σ ε_w(δ_w + c)`),
+`n12_sum_logNorm_indep` (no dependence on the section beyond its divisor: product formula on units),
+`n12Summed_const_eq` (`c` pinned per curve). Adapter `docs/consumer_patches/FaltingsModuliBoundaryCoefficientsOneSummedContent.lean`
+(uncompiled, mock-checked). Summed N12 itself is NOT proved: its content is the universality of `c`
+(the arithmetic Noether formula), see rows doc § N12-S.
+
 ## Claude worker wN12, 2026-10-31: N12C, the logical content of `FaltingsModuliBoundaryCoefficientsOne`
 
 Proved (axioms [propext, Classical.choice, Quot.sound]; receipt
