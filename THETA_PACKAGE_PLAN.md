@@ -974,3 +974,34 @@ Built: `Theta/Surface/LoopIntersection.lean` (11 s, lb.sh OK; audit 88 decls, st
 5. *Closed-chain data* (PeriodDiscrete 213–486): `F' = Fs·e^{−u}`, `d log F' = ν̄ − ν + β` with β holomorphic; following `F'` along chains
    (`Fp_segment`, `Fp_chain`) gives `exp(∫_{l₁}−∫_{l₂})(β − ν + ν̄) = 1`; real parts force β = 0 (`eq_zero_of_re_loopPeriods`-type), imaginary parts
    give `Im ∫_δ ν ∈ π ℤ`; with `ν = rieszForm(π·γ)` (key pairing + Hodge) this is `π E(γ, δ) ∈ π ℤ`.
+
+### Status (follow-up 15, theta lane): audit split; L2′ port steps 2 (planar) and 3 done
+
+- Audit split: `Theta/AuditMT5D.lean` (MT5D, 44 decls, 126 s) and `Theta/AuditTheta6.lean` (T6, 129 s before this round).
+- `Theta/Analytic/SegmentFunction.lean` (6 s): the **reusable planar multiplicative segment function** (credit jacobian-variety
+  `Seg.E`): `segRatio`, `segRatio_mem_slitPlane`, `segLog` (holomorphic off the segment), `SegCutoff` (χ ≡ 1 on open `U ⊇ [a,b]`),
+  `segExp = exp(χ·segLog)` (`segExp_ne_zero`, `segExp_eq_ratio` on U∖{a,b}, `segExp_eq_one` off supp χ, `segExp_mul_sub` vertex identity,
+  `segExp_contDiffAt` off {a,b}), `segTheta = segLog·∂̄χ` (`segTheta_contDiff`, `segTheta_eq_zero` on U), **`localDbar_segExp`**
+  (∂̄E = E·θ off {a,b}); `localDbar_eq_zero_of_differentiableAt`, `localDbar_contDiff`.
+- `Theta/Analytic/SegmentPompeiu.lean` (7 s): port of jacobian-variety SegmentCP on our `complexFibreRR_cauchyPompeiu`:
+  `log_div_eq_integral`, `volume_segment`, `locallyIntegrable_inv_norm`, **`integral_dbar_mul_log`**, and the key pairing
+  **`integral_segTheta_mul : ∫ segTheta·f = π(b−a)∫₀¹ f(b_t)dt`** for f holomorphic near supp χ.
+**Remaining for L2′:** step 1 (loops → closed formal chains of straight chart segments), step 2 on M (transport `segExp`/`segTheta` from a chart
+disc to M; product `F Γ`, `θ Γ`; vertex cancellation for closed Γ ⇒ smooth non-vanishing `Fs`), step 4 ((0,1)-Hodge `θ = ∂̄u + conj ν`
+on X_σ), step 5 (closed-chain data ⇒ E integral). See follow-up 14 design.
+**Refined design for the rest of L2′ (next worker; est. ~1.6k lines), reusing what is built:**
+(a) *M-version*: a straight chart segment `s = (i, a, b)` with `[a,b]` in a convex disc `B ⊂⊂ target_i`, cutoff `χ` supported in `B`:
+    `E_s(x) = segExp(chart_i x)` on the source, `1` elsewhere; `θ_s` the (0,1)-coefficient family (coherent form via the chart transition law
+    `b_k = b_i(T)·conj T'`, cf. `coherentOfReal`); `F Γ = Π E_s^{±1}`; for closed Γ the vertex identity `segExp_mul_sub` makes the exponents
+    cancel, so `F Γ` is smooth and non-vanishing on M (`Fs`), with `∂̄ Fs = Fs·θ Γ`.
+(b) *(0,1)-Hodge on X_σ*: for a coherent smooth (0,1)-form θ: `g = ∂̄*θ` has mean zero (`formalAdjoint_integral_zero`); solve `Δv = g` for real and
+    imaginary parts separately (the solver is real; Δ has real coefficients); then `∂̄*(θ − ∂̄v) = 0` ⇒ coefficient `b` has `∂b = 0` ⇒ `ν = conj b`
+    glues to a holomorphic form (as `hodgeCoef_differentiableAt`/`hodgeForm`).
+(c) *Pairing*: `∫_M θ_s ∧ ω` is a single chart integral, = `π ∫_s ω` by `integral_segTheta_mul`; `∫ ∂̄u ∧ ω = 0` by `formWedge_dForm_eq_zero`
+    applied to `Re u, Im u` against the closed real forms `Re(ω dz)`, `Re(−iω dz)`; `∫ conj ν ∧ ω` = `formInner` (cw_reMulCLM-type identity), so
+    `ν = π·rieszForm(γ)` up to a fixed constant.
+(d) *Closed chains*: `F' = Fs·e^{−u}`, `∂̄F' = F'·conj ν`, `β := ∂ log F' + ν` holomorphic; along a chart loop δ, FTC for `t ↦ F'(δ t)` gives
+    `exp ∫_δ (β − ν + conj ν) = 1`; real parts ⇒ `Re ∫_δ β = 0` for all loops ⇒ `β = 0` (**`eq_zero_of_re_loopPeriods`**, built);
+    imaginary parts ⇒ `Im ∫_δ ν ∈ π ℤ`, i.e. `E(γ, δ) ∈ ℤ`.
+(e) *Step 1*: for γ a chart loop, Lebesgue-subdivide (as `segClaim_unit`) into pieces in convex discs and replace each by the chord in that disc's
+    chart (same holomorphic period: `segPsi_hasDerivAt` primitive difference); consecutive chords share endpoints in M, giving a closed Γ.
