@@ -557,6 +557,33 @@ per curve: its content is the universality of `c`, i.e. Faltings' p.416 comparis
 Moret-Bailly's proof of the Noether formula). The product formula is exactly what removes the
 freedom, not what supplies a proof.
 
+### N12-F1: finiteness of nodal places — local algebra (proved)
+
+Receipt `verification/universal_weierstrass/RECEIPT_2026-10-31_N12F1_smooth_regular.txt`, audit
+`Verification/DeligneN12F1Audit.lean` (6 declarations, standard axioms). Files
+`RequestProject/Deligne/Noether/N12FinSmooth.lean`, `N12FinRegular.lean`.
+
+| statement | Lean name |
+|---|---|
+| `S` formally smooth over `R₀`, test algebra `C` (`ϖ² = 0 ≠ ϖ`, `R₀`-map `S → C/(ϖ)` killing `I`) ⇒ `ϖ ∉ I²` | `n12_not_mem_sq_of_formallySmooth` |
+| Noetherian local: `dim_κ 𝔪/𝔪² ≤ spanFinrank 𝔪` | `n12_finrank_cotangent_le` |
+| `ϖ ∉ 𝔪²` ⇒ `𝔪 = (ϖ, x₁..x_{d−1})` | `n12_exists_gens_insert` |
+| `R` regular (consumer's sense), `ϖ ∈ 𝔪` nonzerodivisor, `ϖ ∉ 𝔪²`, `R ↠ A` local with kernel `(ϖ)` ⇒ `A` regular | `n12_regular_of_quotient` |
+| combined: formally smooth point ⇒ regular fibre stalk (given the test algebra) | `n12_regular_fibre_of_formallySmooth` |
+
+**Remaining for finiteness of nodal places** (in order):
+1. Test algebra: for `R₀` a DVR with uniformizer `ϖ` and `k/κ₀` finite simple (finite fields:
+   primitive element), `C = (R₀/ϖ²)[T]/(f̃)`, `f̃` a monic lift of the minimal polynomial; `ϖ ≠ 0`
+   in `C` (`Monic.not_dvd_of_natDegree_lt`), and an `R₀`-map `k → C/(ϖ)`. Small–medium.
+2. Generic fibre ⊆ `f.smoothLocus` (Mathlib `Scheme.Hom.smoothLocus`, open): transfer
+   `SmoothOfRelativeDimension 1 (genericFibreMap C)` to stalk maps of `X → Spec 𝓞_K` at points
+   over the generic point (stalks of `X ×_B Spec K` there equal those of `X`). Medium–large.
+3. Closed points `x` over `v` in the smooth locus: `𝒪_{B,v} → 𝒪_{X,x}` formally smooth; with
+   N13's `fiber_stalk_bridge` (`𝒪_{X_v,x} ≅ 𝒪_{X,x}/ϖ`), `X.regular`, `ϖ` a nonzerodivisor (X integral,
+   flat), N12-F1 gives: `x ∉ faltingsNoetherFibreSingularSet`. Medium.
+4. Image of the closed non-smooth locus is closed (X proper over B), misses the generic point,
+   hence a finite set of closed points of `Spec 𝓞_K`; outside it `nodeCount v = 0`. Medium.
+
 ### N12 — what remains open
 
 1. **The order formula** `ord_{Δ_j}(comparison) = c_j + Y²` near a generic point of Δ_j:

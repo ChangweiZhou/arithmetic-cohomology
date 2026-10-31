@@ -1,0 +1,38 @@
+# Receipt (N12F1): listed modules' oleans deleted and rebuilt
+date_utc: 2026-10-31T14:49:32Z
+git_head_before_commit: 57735298fabe385251ae46be2557227590a775cd
+lean: Lean (version 4.28.0, x86_64-unknown-linux-gnu, commit 7e01a1bf5c70fc6167d49c345d3bf80596e9a79b, Release)
+lake: Lake version 5.0.0-src+7e01a1b (Lean version 4.28.0)
+mathlib checkout HEAD: 8f9d9cff6bd728b17a24e163c9402775d9e6a365
+
+## sha256 of checked sources
+9a7063c6f7bd0f59cb9a3c27c7255d89f3cdecf611d91bd1d731f585e704938f  RequestProject/Deligne/Noether/N12FinSmooth.lean
+79f5127a6b1e680310a6fc80336873a7c2271740f5af3ba71a4fb1198093e885  RequestProject/Deligne/Noether/N12FinRegular.lean
+60f0d3718fcb3dcd52fde253a57df0376d59a46357a6af8276a2304bf6c2114e  Verification/DeligneN12F1Audit.lean
+
+## command 1: lake build RequestProject.Deligne.Noether.N12FinSmooth
+✔ [1888/1888] Built RequestProject.Deligne.Noether.N12FinSmooth (3.5s)
+Build completed successfully (1888 jobs).
+exit_code: 0
+
+## command 2: lake build RequestProject.Deligne.Noether.N12FinRegular
+✔ [2348/2348] Built RequestProject.Deligne.Noether.N12FinRegular (4.0s)
+Build completed successfully (2348 jobs).
+exit_code: 0
+
+## command 3: lake env lean Verification/DeligneN12F1Audit.lean
+'ArithCoh.Deligne.Noether.n12_not_mem_sq_of_formallySmooth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.Noether.n12_span_top_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.Noether.n12_finrank_cotangent_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.Noether.n12_exists_gens_insert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.Noether.n12_regular_of_quotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.Noether.n12_regular_fibre_of_formallySmooth' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+exit_code: 0
+
+## source scan: grep -nwE sorry|admit|axiom|unsafe|implemented_by|native_decide (lines containing #print axioms removed)
+(no matches)
+
+## axiom check: every reported axiom set is a subset of [propext, Classical.choice, Quot.sound]
+declarations with axioms: 6; axiom-free: 0; violations: none

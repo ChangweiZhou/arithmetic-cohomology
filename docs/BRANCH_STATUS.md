@@ -20,6 +20,14 @@ Updated 2026-10-28 for `codex/mumford-branch` (newest entry first; the 2026-10-1
 This page is the branch's current navigation and proof-boundary summary;
 dated reports remain historical evidence.
 
+## Claude worker wN12, 2026-10-31: N12F1, local algebra for finiteness of nodal places
+
+Proved (standard axioms; receipt `verification/universal_weierstrass/RECEIPT_2026-10-31_N12F1_smooth_regular.txt`,
+audit `Verification/DeligneN12F1Audit.lean`), `Deligne/Noether/N12FinSmooth.lean`, `N12FinRegular.lean`:
+formal smoothness over `R₀` forbids `ϖ ∈ 𝔪²` (given a test algebra), and `ϖ ∉ 𝔪²` in a regular
+local ring makes `R/(ϖ)` regular (`n12_regular_of_quotient`). Finiteness itself still open
+(test algebra, generic fibre ⊆ smooth locus, properness; rows doc § N12-F1).
+
 ## Claude worker wN12, 2026-10-31: N12S, logical content of the SUMMED N12 row
 
 Proved (standard axioms; receipt `verification/universal_weierstrass/RECEIPT_2026-10-31_N12S_summed_content.txt`,
