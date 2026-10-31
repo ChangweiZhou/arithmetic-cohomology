@@ -129,10 +129,12 @@ theorem arakelovGreenRegularPart_symm {x : Pt} {N : Set ℂ} {H : ℂ × ℂ →
     rw [complexFibreMultiplicativeGreen_reciprocity, norm_sub_rev] at h1
     linarith
 
+theorem arakelovLeInfty (n : ℕ) : (n : WithTop ℕ∞) ≤ ∞ := WithTop.coe_le_coe.2 le_top
+
 theorem arakelovGreenRegularPart_contDiffAt {x : Pt} {N : Set ℂ} {H : ℂ × ℂ → ℝ}
     (hR : ArakelovGreenRegularPartOn C σ hSmooth P A hConnected x N H)
     {z w : ℂ} (hz : z ∈ N) (hw : w ∈ N) :
-    ContDiffAt ℝ ⊤ (fun p => (H p : ℂ)) (z, w) :=
+    ContDiffAt ℝ ∞ (fun p => (H p : ℂ)) (z, w) :=
   (Complex.ofRealCLM.contDiff.contDiffAt).comp _
     (hR.2.2.1.contDiffAt (prod_mem_nhds (hR.1.mem_nhds hz) (hR.1.mem_nhds hw)))
 
@@ -144,7 +146,7 @@ theorem arakelovGreenRegularPart_slot₂_continuousAt {x : Pt} {N : Set ℂ} {H 
       fderiv ℝ (fderiv ℝ (fun p => (H p : ℂ))) (z, η) (0, Complex.I) (0, Complex.I)) w := by
   have hC := arakelovGreenRegularPart_contDiffAt hR hz hw
   have h2 : ContDiffAt ℝ 0 (fderiv ℝ (fderiv ℝ (fun p => (H p : ℂ)))) (z, w) :=
-    (hC.fderiv_right (m := 1) (by simp)).fderiv_right (m := 0) (by simp)
+    (hC.fderiv_right (m := 1) (by exact_mod_cast arakelovLeInfty 2)).fderiv_right (m := 0) (by simp)
   have hc : ContinuousAt (fun η : ℂ => fderiv ℝ (fderiv ℝ (fun p => (H p : ℂ))) (z, η)) w :=
     h2.continuousAt.comp ((continuous_const.prodMk continuous_id).continuousAt (x := w))
   exact ((hc.clm_apply continuousAt_const).clm_apply continuousAt_const).add
@@ -169,7 +171,7 @@ theorem arakelovGreenRegularPart_laplacian₂ {x : Pt} {N : Set ℂ} {H : ℂ ×
       (hNt hw') hne
     have hHC : ContDiffAt ℝ 2 (fun η => (H (z, η) : ℂ)) w' :=
       ((arakelovGreenRegularPart_contDiffAt ⟨hNo, hNt, hH, hrel⟩ hz hw').comp w'
-        ((contDiff_const.prodMk contDiff_id).contDiffAt)).of_le (by simp)
+        ((contDiff_const.prodMk contDiff_id).contDiffAt)).of_le (by exact_mod_cast arakelovLeInfty 2)
     have hb : AnalyticAt ℂ (fun η : ℂ => η - z) w' := analyticAt_id.sub analyticAt_const
     have hbz : w' - z ≠ 0 := sub_ne_zero.mpr hw'z
     have hLC : ContDiffAt ℝ 2 (fun η => ((Real.log ‖η - z‖ : ℝ) : ℂ)) w' :=
@@ -193,7 +195,7 @@ theorem arakelovGreenRegularPart_laplacian₂ {x : Pt} {N : Set ℂ} {H : ℂ ×
         fderiv ℝ (fderiv ℝ (fun p => (H p : ℂ))) (w, η) (0, 1) (0, 1) +
           fderiv ℝ (fderiv ℝ (fun p => (H p : ℂ))) (w, η) (0, Complex.I) (0, Complex.I) :=
       fun η hη => arakelovLaplacian_slot₂ _ w η
-        ((arakelovGreenRegularPart_contDiffAt ⟨hNo, hNt, hH, hrel⟩ hz hη).of_le (by simp))
+        ((arakelovGreenRegularPart_contDiffAt ⟨hNo, hNt, hH, hrel⟩ hz hη).of_le (by exact_mod_cast arakelovLeInfty 2))
     have hcL := arakelovGreenRegularPart_slot₂_continuousAt ⟨hNo, hNt, hH, hrel⟩ hz hz
     have hAc : ContinuousAt (fun η => ((-(2 * Real.pi * A.weight i η / VA) : ℝ) : ℂ)) w := by
       have hw' : ContinuousAt (A.weight i) w :=
@@ -242,8 +244,8 @@ theorem arakelovGreenRegularPart_laplacian_diagonal
           ((b a).val (complexFibreCanonicalUnitFrameChart C₀ σ x) z) : ℝ) : ℂ) := by
   have hC := arakelovGreenRegularPart_contDiffAt hR hz hz
   have hHr : ContDiffAt ℝ 2 H (z, z) :=
-    (hR.2.2.1.contDiffAt (prod_mem_nhds (hR.1.mem_nhds hz) (hR.1.mem_nhds hz))).of_le (by simp)
-  rw [arakelovLaplacian_diagonal _ z (hC.of_le (by simp)),
+    (hR.2.2.1.contDiffAt (prod_mem_nhds (hR.1.mem_nhds hz) (hR.1.mem_nhds hz))).of_le (by exact_mod_cast arakelovLeInfty 2)
+  rw [arakelovLaplacian_diagonal _ z (hC.of_le (by exact_mod_cast arakelovLeInfty 2)),
     arakelovGreenRegularPart_laplacian₁ C σ hSmooth P A hConnected hR hz,
     arakelovGreenRegularPart_laplacian₂ C σ hSmooth P A hConnected hR hz hz,
     arakelovMixedWirtinger_ofReal_re hHr, hBerg x N H hR b z hz z hz]

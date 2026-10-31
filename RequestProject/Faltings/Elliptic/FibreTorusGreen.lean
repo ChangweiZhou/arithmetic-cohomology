@@ -187,7 +187,7 @@ theorem greenSing (z : ℂ) :
   have hq0 : U.coord (z + 0) ∈ φ.source := by rw [add_zero]; exact hq
   set T := U.chartMap i z
   have hT : AnalyticAt ℂ T 0 := U.chartMap_analyticAt i z 0 hq0
-  have hT0 : T 0 = φ q := by simp [T, chartMap, q]
+  have hT0 : T 0 = φ q := by show φ (U.coord (z + 0)) = φ q; rw [add_zero]
   have hTt : T 0 ∈ φ.target := by rw [hT0]; exact φ.map_source hq
   -- `T'(0) ≠ 0` from flatness
   have hd0 : deriv T 0 ≠ 0 := by
@@ -233,15 +233,16 @@ theorem greenSing (z : ℂ) :
       refine faltingsElliptic_small_not_mem_lattice U.im_pos hv0' (by simpa using hvb) j k ?_
       rw [← hjk]; ring
     have hslope : T v - φ q = v * dslope T 0 v := by
-      rw [dslope_of_ne _ hv0', slope_def_field, hT0]
+      rw [dslope_of_ne _ hv0', slope_def_field, hT0, sub_zero]
       field_simp
     have hDv : dslope T 0 v ≠ 0 := by
       intro h; apply hTne; rw [← sub_eq_zero, hslope, h, mul_zero]
+    have hvf' : complexFibreMultiplicativeGreen C σ hSmooth P A hConnected q (φ.symm (T v)) =
+        ‖T v - φ q‖ * Real.exp (-(reg.val (φ.symm (T v))).re) := hvf
     unfold logGreen
-    rw [← hleft, hvf, Real.log_mul (norm_ne_zero_iff.2 (sub_ne_zero.2 hTne))
+    rw [← hleft, hvf', Real.log_mul (norm_ne_zero_iff.2 (sub_ne_zero.2 hTne))
       (Real.exp_pos _).ne', Real.log_exp, hslope, norm_mul,
       Real.log_mul (norm_ne_zero_iff.2 hv0') (norm_ne_zero_iff.2 hDv)]
-    simp only [complexFibreCutoffLogChartPole]
     ring
 
 /-! ### `greenMean` -/
@@ -251,32 +252,33 @@ theorem greenMean (z : ℂ) :
     ∫ x, U.logGreen P hConnected z ((x 0 : ℂ) + (x 1 : ℂ) * U.τ)
       ∂(ArithCoh.Theta.cubeMeasure (Fin 2)) = 0 := by
   set q := U.coord z
-  set Π := complexFibreNormalizedLogPotential C σ hSmooth P A hConnected q
+  set Pot := complexFibreNormalizedLogPotential C σ hSmooth P A hConnected q
   have h0 := complexFibreNormalizedLogPotential_integral C σ hSmooth P A hConnected q
-  rw [U.integral_areaMeasure P z Π
+  rw [U.integral_areaMeasure P z Pot
     (complexFibreNormalizedLogPotential_integrable C σ hSmooth P A hConnected q).aestronglyMeasurable,
     faltingsEllipticFundDomain_setIntegral_translate, faltingsEllipticFundDomain_zero
     U.im_pos.ne'] at h0
-  have h1 : ∫ v in faltingsEllipticParallelogram U.τ, Π (U.coord (z + v)) = 0 :=
+  have h1 : ∫ v in faltingsEllipticParallelogram U.τ, Pot (U.coord (z + v)) = 0 :=
     (smul_eq_zero.1 h0).resolve_left U.density_pos.ne'
-  have h2 := faltingsElliptic_integral_parallelogram U.im_pos (fun v => Π (U.coord (z + v)))
+  have h2 := faltingsElliptic_integral_parallelogram U.im_pos (fun v => Pot (U.coord (z + v)))
   rw [h1, smul_zero] at h2
-  -- `Π` is real
-  have hreal : ∀ p, Π p = ((Π p).re : ℂ) := fun p =>
-    Complex.ext rfl (by simp [complexFibreNormalizedLogPotential_im C σ hSmooth P A hConnected q p])
-  have h3 : ∫ x, (Π (U.coord (z + ((x 0 : ℂ) + (x 1 : ℂ) * U.τ)))).re
+  -- `Pot` is real
+  have hreal : ∀ p, Pot p = ((Pot p).re : ℂ) := fun p =>
+    Complex.ext rfl (by
+      rw [Complex.ofReal_im]; exact complexFibreNormalizedLogPotential_im C σ hSmooth P A hConnected q p)
+  have h3 : ∫ x, (Pot (U.coord (z + ((x 0 : ℂ) + (x 1 : ℂ) * U.τ)))).re
       ∂(ArithCoh.Theta.cubeMeasure (Fin 2)) = 0 := by
-    have : (∫ x, ((Π (U.coord (z + ((x 0 : ℂ) + (x 1 : ℂ) * U.τ)))).re : ℂ)
+    have : (∫ x, ((Pot (U.coord (z + ((x 0 : ℂ) + (x 1 : ℂ) * U.τ)))).re : ℂ)
         ∂(ArithCoh.Theta.cubeMeasure (Fin 2))) = 0 := by
-      rw [← h2]
-      congr 1
-      funext x
-      exact (hreal _).symm
+      calc _ = ∫ x, Pot (U.coord (z + ((x 0 : ℂ) + (x 1 : ℂ) * U.τ)))
+            ∂(ArithCoh.Theta.cubeMeasure (Fin 2)) := by
+            congr 1; funext x; exact (hreal _).symm
+        _ = 0 := h2.symm
     rw [integral_complex_ofReal] at this
     exact_mod_cast this
   have hae : (fun x : Fin 2 → ℝ => U.logGreen P hConnected z ((x 0 : ℂ) + (x 1 : ℂ) * U.τ)) =ᵐ[
       ArithCoh.Theta.cubeMeasure (Fin 2)]
-      fun x => -(Π (U.coord (z + ((x 0 : ℂ) + (x 1 : ℂ) * U.τ)))).re := by
+      fun x => -(Pot (U.coord (z + ((x 0 : ℂ) + (x 1 : ℂ) * U.τ)))).re := by
     filter_upwards [faltingsElliptic_cube_ae_offLattice U.im_pos] with x hx
     unfold logGreen
     rw [complexFibreMultiplicativeGreen_apply_of_ne C σ hSmooth P A hConnected q _

@@ -1,6 +1,7 @@
 import FaltingsIfaceDelta
 import RequestProject.Faltings.Elliptic.TorusDelta
 import RequestProject.Faltings.Elliptic.TorusGreenUnique
+import RequestProject.Faltings.Elliptic.FibreTorusGreen
 
 /-! # d5 at `g = 1`: Faltings' Lemma (c) on an elliptic fibre (row E05, milestone M20b)
 
@@ -143,80 +144,41 @@ theorem faltingsElliptic_faltingsDelta_eq
   rw [← (faltingsEllipticDeltaSpec M).unique]
   exact faltingsEllipticTorusDelta_eq M.im_pos
 
-/-! ### Deriving the Green field from intrinsic properties (E03 uniqueness) -/
+/-! ### The model from uniformization data (E03 identification derived) -/
 
-variable (C σ hSmooth P A hConnected thetaNorm detNorm) in
-/-- The model with the field `green` replaced by intrinsic properties of the fibre's Green
-function read in the torus coordinate: for each pole `coord z`, the pullback
-`H_z(u) = log G(coord z, coord(z + u))` has the curvature `-2π/b`, a logarithmic singularity at
-`0`, and mean zero. By `faltingsEllipticTorusGreen_eq_of_isGreen` this forces
-`G = exp g_τ` (`FaltingsEllipticTorusData.toModel`). -/
+variable (C σ hSmooth A thetaNorm detNorm) in
+/-- The data of an elliptic fibre needed for d5 at `g = 1`: uniformization data
+(`coord`, its holomorphic chart compatibility, and `A` flat — `A = μ_Ar` — in torus coordinates),
+plus the identifications of the d5 parameters `thetaNorm` (Θ lane, D02) and `detNorm` (G05). The
+Green-function field of `FaltingsEllipticTorusModel` is *derived*
+(`FaltingsEllipticFibreUniformization.green_eq`). -/
 structure FaltingsEllipticTorusData where
-  τ : ℂ
-  im_pos : 0 < τ.im
-  coord : ℂ → ComplexRationalPoint C σ
-  coord_surjective : Function.Surjective coord
-  coord_eq_iff : ∀ z w, coord z = coord w ↔ ∃ j k : ℤ, z - w = j + k * τ
-  greenReg : ∀ z u, (∀ j k : ℤ, u ≠ j + k * τ) →
-    ContDiffAt ℝ 2 (fun u => Real.log
-      (complexFibreMultiplicativeGreen C σ hSmooth P A hConnected (coord z) (coord (z + u)))) u ∧
-    Δ (fun u => Real.log
-      (complexFibreMultiplicativeGreen C σ hSmooth P A hConnected (coord z) (coord (z + u)))) u =
-      -2 * π / τ.im
-  greenSing : ∀ z, ∃ k : ℂ → ℝ, ContDiffAt ℝ 2 k 0 ∧ ∀ᶠ u in 𝓝[≠] (0 : ℂ),
-    Real.log (complexFibreMultiplicativeGreen C σ hSmooth P A hConnected (coord z) (coord (z + u)))
-      = Real.log ‖u‖ + k u
-  greenMean : ∀ z, ∫ x, Real.log (complexFibreMultiplicativeGreen C σ hSmooth P A hConnected
-    (coord z) (coord (z + ((x 0 : ℂ) + (x 1 : ℂ) * τ)))) ∂(ArithCoh.Theta.cubeMeasure (Fin 2)) = 0
-  theta : ∀ z w, thetaNorm (fun _ => coord z) (coord w) =
-    faltingsEllipticThetaNorm τ (z - w + (1 + τ) / 2)
-  det : ∀ z, detNorm (fun _ => coord z) = faltingsEllipticDzNorm τ / Real.sqrt τ.im
+  unif : FaltingsEllipticFibreUniformization C σ hSmooth A
+  theta : ∀ z w, thetaNorm (fun _ => unif.coord z) (unif.coord w) =
+    faltingsEllipticThetaNorm unif.τ (z - w + (1 + unif.τ) / 2)
+  det : ∀ z, detNorm (fun _ => unif.coord z) =
+    faltingsEllipticDzNorm unif.τ / Real.sqrt unif.τ.im
 
-/-- **E03 identification**: the Green function of the elliptic fibre is `exp g_τ`. -/
-theorem FaltingsEllipticTorusData.green
-    (D : FaltingsEllipticTorusData C σ hSmooth P A hConnected thetaNorm detNorm) (z w : ℂ)
-    (hne : D.coord z ≠ D.coord w) :
-    complexFibreMultiplicativeGreen C σ hSmooth P A hConnected (D.coord z) (D.coord w) =
-      Real.exp (faltingsEllipticTorusGreen D.τ (z - w)) := by
-  set H : ℂ → ℝ := fun u => Real.log
-    (complexFibreMultiplicativeGreen C σ hSmooth P A hConnected (D.coord z) (D.coord (z + u)))
-  have hper : ∀ c : ℂ, (∃ j k : ℤ, c = j + k * D.τ) → Function.Periodic H c := by
-    rintro c ⟨j, k, hc⟩ u
-    simp only [H]
-    congr 2
-    exact (D.coord_eq_iff _ _).2 ⟨j, k, by rw [hc]; ring⟩
-  have h1 := hper 1 ⟨1, 0, by simp⟩
-  have h2 := hper D.τ ⟨0, 1, by simp⟩
-  obtain ⟨k, hk, hsing⟩ := D.greenSing z
-  have hid := faltingsEllipticTorusGreen_eq_of_isGreen D.im_pos h1 h2 (D.greenReg z) hk hsing
-    (D.greenMean z)
-  have hoff : ∀ j k : ℤ, w - z ≠ j + k * D.τ := fun j k h =>
-    hne ((D.coord_eq_iff _ _).2 ⟨-j, -k, by push_cast; linear_combination -h⟩)
-  have hpos := complexFibreMultiplicativeGreen_pos C σ hSmooth P A hConnected (D.coord z)
-    (D.coord w) (Ne.symm hne)
-  have hH : H (w - z) = Real.log
-      (complexFibreMultiplicativeGreen C σ hSmooth P A hConnected (D.coord z) (D.coord w)) := by
-    simp only [H, add_sub_cancel]
-  rw [← Real.exp_log hpos, ← hH, hid _ hoff, ← faltingsEllipticTorusGreen_neg D.im_pos, neg_sub]
-
+variable (P hConnected) in
 /-- The data determine the model of the d5 instance (the field `green` is derived). -/
 def FaltingsEllipticTorusData.toModel
-    (D : FaltingsEllipticTorusData C σ hSmooth P A hConnected thetaNorm detNorm) :
+    (D : FaltingsEllipticTorusData C σ hSmooth A thetaNorm detNorm) :
     FaltingsEllipticTorusModel C σ hSmooth P A hConnected thetaNorm detNorm where
-  τ := D.τ
-  im_pos := D.im_pos
-  coord := D.coord
-  coord_surjective := D.coord_surjective
-  coord_eq_iff := D.coord_eq_iff
-  green := D.green
+  τ := D.unif.τ
+  im_pos := D.unif.im_pos
+  coord := D.unif.coord
+  coord_surjective := D.unif.coord_surjective
+  coord_eq_iff := D.unif.coord_eq_iff
+  green := D.unif.green_eq P hConnected
   theta := D.theta
   det := D.det
 
-/-- Lemma (c) from the intrinsic data. -/
+/-- **Lemma (c)** (p. 417) from uniformization data:
+`faltingsDelta = -log‖Δ‖(τ) - 8 log(2π)`. -/
 theorem faltingsElliptic_faltingsDelta_eq_of_data
-    (D : FaltingsEllipticTorusData C σ hSmooth P A hConnected thetaNorm detNorm) :
+    (D : FaltingsEllipticTorusData C σ hSmooth A thetaNorm detNorm) :
     faltingsDelta C σ hSmooth P A hConnected 1 thetaNorm detNorm =
-      -Real.log (faltingsEllipticDeltaNorm D.τ) - 8 * Real.log (2 * π) :=
-  faltingsElliptic_faltingsDelta_eq D.toModel
+      -Real.log (faltingsEllipticDeltaNorm D.unif.τ) - 8 * Real.log (2 * π) :=
+  faltingsElliptic_faltingsDelta_eq (D.toModel P hConnected)
 
 end ArithCoh.Faltings.Elliptic

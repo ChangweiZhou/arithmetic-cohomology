@@ -114,7 +114,7 @@ theorem arakelovGreenMixedKernel_differentiableAt_fst {x : Pt} {N : Set ℂ} {H 
     (hw : w ∈ N) :
     DifferentiableAt ℂ (fun η => arakelovMixedWirtinger (fun p => (H p : ℂ)) (η, w)) z := by
   have hG : ContDiffAt ℝ 4 (fun p => (H p : ℂ)) (z, w) :=
-    (arakelovGreenRegularPart_contDiffAt hR hz hw).of_le le_top
+    (arakelovGreenRegularPart_contDiffAt hR hz hw).of_le (by exact_mod_cast arakelovLeInfty 4)
   refine arakelovMixedWirtinger_differentiableAt_fst hG
     (c := fun z' => ((-(2 * Real.pi * A.weight (complexFibreCanonicalUnitFrameChart C₀ σ x) z' / VA) :
       ℝ) : ℂ)) ?_

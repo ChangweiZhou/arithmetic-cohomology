@@ -152,6 +152,45 @@ def faltingsLambdaWordLift (a : RR.Prime C) {l m : List (RR.Prime C)}
         (RR.integerPrimeSheaf_locallyRankOne C hregular hdim a (d a))
         (RR.finiteSheafList_locallyRankOne C hregular hdim d m)).iSup_eq_top).symm
 
+/-! ### Determinant transport on `pointLambda`
+
+`faltingsLambdaWordDet E` is the actual determinant transport `determinantEquiv` of a
+sheaf isomorphism, typed on `pointLambda` (the carrier of the d3 norms). Its function is
+literally `x ↦ determinantEquiv φ E x`, so it unfolds to the same terms as the d3 transport
+`faltingsLambdaVerticalTransport`. All type-changing facts about it are proved here for
+variable sheaves (cheap), and only instantiated afterwards. -/
+
+/-- Determinant transport, typed on `pointLambda`. -/
+def faltingsLambdaWordDet {A B : (complexFibre C w.embedding).Modules} (E : A ≅ B) :
+    pointLambda C w.embedding A ≃ₗ[ℂ] pointLambda C w.embedding B where
+  toFun x := determinantEquiv (φw) E x
+  invFun y := (determinantEquiv (φw) E).symm y
+  map_add' x y := map_add (determinantEquiv (φw) E) x y
+  map_smul' c x := map_smul (determinantEquiv (φw) E) c x
+  left_inv x := (determinantEquiv (φw) E).symm_apply_apply x
+  right_inv y := (determinantEquiv (φw) E).apply_symm_apply y
+
+theorem faltingsLambdaWordDet_apply {A B : (complexFibre C w.embedding).Modules} (E : A ≅ B)
+    (x : pointLambda C w.embedding A) :
+    faltingsLambdaWordDet C w E x = determinantEquiv (φw) E x := rfl
+
+theorem faltingsLambdaWordDet_trans_apply {A B D : (complexFibre C w.embedding).Modules}
+    (s : A ≅ B) (t : B ≅ D) (x : pointLambda C w.embedding A) :
+    faltingsLambdaWordDet C w (s ≪≫ t) x =
+      faltingsLambdaWordDet C w t (faltingsLambdaWordDet C w s x) :=
+  faltingsLambdaDet_trans_apply (φw) s t x
+
+theorem faltingsLambdaWordDet_refl_apply (A : (complexFibre C w.embedding).Modules)
+    (x : pointLambda C w.embedding A) :
+    faltingsLambdaWordDet C w (Iso.refl A) x = x :=
+  faltingsLambdaDet_refl_apply (φw) A x
+
+/-- The pull-back packet along a determinant transport. -/
+theorem faltingsLambdaWordDet_pull {A B : (complexFibre C w.embedding).Modules} (E : A ≅ B)
+    (η : PK B) (x : pointLambda C w.embedding A) :
+    (FiniteSignedNormCore.actualRRPullNorm C w.embedding (determinantEquiv (φw) E) η).val x =
+      η.val (faltingsLambdaWordDet C w E x) := rfl
+
 /-- **The word move system at the place w**: carriers λ(Tail[d, l]_w), morphisms the
 isomorphisms of the complex lines, evaluated by the actual determinant transport. -/
 def faltingsLambdaWordSystem :
@@ -160,9 +199,9 @@ def faltingsLambdaWordSystem :
   Mor l m := CL (Tail[d, l]) ≅ CL (Tail[d, m])
   idm _ := Iso.refl _
   comp e f := e ≪≫ f
-  ev E := determinantEquiv (φw) E
-  ev_idm _ x := faltingsLambdaDet_refl_apply (φw) _ x
-  ev_comp e f x := faltingsLambdaDet_trans_apply (φw) e f x
+  ev E := faltingsLambdaWordDet C w E
+  ev_idm _ x := faltingsLambdaWordDet_refl_apply C w _ x
+  ev_comp e f x := faltingsLambdaWordDet_trans_apply C w e f x
   droppable := faltingsLambdaWordDroppable C d
   lift a _ _ E := faltingsLambdaWordLift C hregular hdim w d a E
   swap a b t := (PB).mapIso (faltingsLambdaWordSwapX C hregular hdim d a b t)
@@ -188,21 +227,58 @@ variable (Pw : ComplexFibreFiniteFramePartition C w.embedding hSmooth
     (SheafOfModules.unit C.X.ringCatSheaf))
   (hCw : PreconnectedSpace (ComplexRationalPoint C w.embedding))
 
+/-- The zero-coefficient drop on the surface at the literal coefficient 0 is the left
+unitor (an equation of isomorphisms of module sheaves; cheap). -/
+theorem faltingsLambdaWordZeroDropX_zero (a : RR.Prime C) (t : List (RR.Prime C)) :
+    faltingsLambdaWordZeroDropX C hregular hdim d a t 0 rfl =
+      (sheafTensorLeftUnitIso (Tail[d, t]) : sheafTensor (IPS a 0) (Tail[d, t]) ≅ Tail[d, t]) := by
+  apply Iso.ext
+  simp only [faltingsLambdaWordZeroDropX, eqToIso_refl, Iso.trans_hom, sheafTensorIso,
+    Iso.refl_hom, sheafTensorMap_id, Category.id_comp]
+
 /-- The 0-th power insertion is the transport along the left unitor. -/
 theorem faltingsLambdaPowerTailNorm_zero (a : RR.Prime C) (ha : (C.f a.1).asIdeal = ⊥)
     (t : List (RR.Prime C)) (η : PK (CL (Tail[d, t]))) (z : ℤ) (hz : z = 0)
     (x : pointLambda C w.embedding (CL (sheafTensor (IPS a z) (Tail[d, t])))) :
     (faltingsLambdaPowerTailNorm C hregular hdim hSmooth w Pw Aw hCw a ha d t η z).val x =
-      η.val (determinantEquiv (φw)
+      η.val (faltingsLambdaWordDet C w
         ((PB).mapIso (faltingsLambdaWordZeroDropX C hregular hdim d a t z hz)) x) := by
   subst hz
-  have hI : faltingsLambdaWordZeroDropX C hregular hdim d a t 0 rfl =
-      sheafTensorLeftUnitIso (Tail[d, t]) := by
-    apply Iso.ext
-    simp only [faltingsLambdaWordZeroDropX, eqToIso_refl, Iso.trans_hom, sheafTensorIso,
-      Iso.refl_hom, sheafTensorMap_id, Category.id_comp]
-  rw [hI]
+  have h1 : faltingsLambdaPowerTailNorm C hregular hdim hSmooth w Pw Aw hCw a ha d t η 0 =
+      FiniteSignedHorizontalNorm.actualRRHorizontalPowerTailNorm C w.embedding
+        hSmooth Pw Aw hCw hregular hdim a ha true d t η 0 :=
+    eq_of_heq (faltingsLambdaPowerTailNorm_ofNat_heq C hregular hdim hSmooth w Pw Aw hCw
+      a ha d t η 0)
+  rw [h1, faltingsLambdaWordZeroDropX_zero]
+  exact faltingsLambdaWordDet_pull C w
+    (A := CL (sheafTensor (IPS a 0) (Tail[d, t]))) (B := CL (Tail[d, t]))
+    ((PB).mapIso (sheafTensorLeftUnitIso (Tail[d, t]))) η x
+
+/-- Vertical drops: the d3 field `insertV`. -/
+theorem faltingsLambdaWord_vertical_drop_isometry
+    {ν0 : PK (CL (SheafOfModules.unit C.X.ringCatSheaf))}
+    (S : FaltingsLambdaMetric C hregular hdim hSmooth w Pw Aw hCw ν0)
+    (a : RR.Prime C) (t : List (RR.Prime C)) (hv : (C.f a.1).asIdeal ≠ ⊥)
+    (x : pointLambda C w.embedding (CL (Tail[d, a :: t]))) :
+    (S.word d t).val (faltingsLambdaWordDet C w
+        (RR.verticalConsPullbackIso C hregular hdim w.embedding d a hv t) x) =
+      (S.word d (a :: t)).val x := by
+  rw [S.insertV d a t hv x, faltingsLambdaWordDet_apply]
   rfl
+
+/-- Horizontal zero-coefficient drops: the 0-th power insertion. -/
+theorem faltingsLambdaWord_zero_drop_isometry
+    {ν0 : PK (CL (SheafOfModules.unit C.X.ringCatSheaf))}
+    (S : FaltingsLambdaMetric C hregular hdim hSmooth w Pw Aw hCw ν0)
+    (a : RR.Prime C) (t : List (RR.Prime C)) (ha : (C.f a.1).asIdeal = ⊥) (hz : d a = 0)
+    (x : pointLambda C w.embedding (CL (Tail[d, a :: t]))) :
+    (S.word d t).val (faltingsLambdaWordDet C w
+        ((PB).mapIso (faltingsLambdaWordZeroDropX C hregular hdim d a t (d a) hz)) x) =
+      (S.word d (a :: t)).val x := by
+  rw [S.insertH d a t ha, eq_of_heq (faltingsLambdaSignedPowerNorm_heq C hregular hdim hSmooth
+    w Pw Aw hCw a ha d t (S.word d t))]
+  exact (faltingsLambdaPowerTailNorm_zero C hregular hdim hSmooth w d Pw Aw hCw a ha t
+    (S.word d t) (d a) hz x).symm
 
 /-- **Drops are isometries** for the words of any d3 metric. -/
 theorem faltingsLambdaWord_drop_isometry
@@ -210,19 +286,16 @@ theorem faltingsLambdaWord_drop_isometry
     (S : FaltingsLambdaMetric C hregular hdim hSmooth w Pw Aw hCw ν0)
     (a : RR.Prime C) (t : List (RR.Prime C)) (h : faltingsLambdaWordDroppable C d a)
     (x : pointLambda C w.embedding (CL (Tail[d, a :: t]))) :
-    (S.word d t).val (determinantEquiv (φw)
+    (S.word d t).val (faltingsLambdaWordDet C w
         (faltingsLambdaWordDrop C hregular hdim w d a t h) x) = (S.word d (a :: t)).val x := by
+  unfold faltingsLambdaWordDrop
   by_cases hv : (C.f a.1).asIdeal ≠ ⊥
-  · rw [S.insertV d a t hv x]
-    unfold faltingsLambdaWordDrop
-    rw [dif_pos hv]
-    rfl
-  · have ha : (C.f a.1).asIdeal = ⊥ := not_not.mp hv
-    rw [S.insertH d a t ha]
-    unfold faltingsLambdaWordDrop
-    rw [dif_neg hv]
-    exact (faltingsLambdaPowerTailNorm_zero C hregular hdim hSmooth w d Pw Aw hCw a ha t
-      (S.word d t) (d a) (h.resolve_left hv) x).symm
+  · rw [dif_pos hv]
+    exact faltingsLambdaWord_vertical_drop_isometry C hregular hdim hSmooth w d Pw Aw hCw
+      S a t hv x
+  · rw [dif_neg hv]
+    exact faltingsLambdaWord_zero_drop_isometry C hregular hdim hSmooth w d Pw Aw hCw
+      S a t (not_not.mp hv) (h.resolve_left hv) x
 
 /-! ### The isolated inputs -/
 
@@ -236,7 +309,8 @@ def FaltingsLambdaHorizontalSwap : Prop :=
       (x : pointLambda C w.embedding (CL (Tail[d, a :: b :: t]))),
       (faltingsLambdaSignedPowerNorm C hregular hdim hSmooth w Pw Aw hCw b hb d (a :: t)
           (faltingsLambdaSignedPowerNorm C hregular hdim hSmooth w Pw Aw hCw a ha d t η)).val
-          (determinantEquiv (φw) ((PB).mapIso (faltingsLambdaWordSwapX C hregular hdim d a b t)) x) =
+          (faltingsLambdaWordDet C w
+            ((PB).mapIso (faltingsLambdaWordSwapX C hregular hdim d a b t)) x) =
         (faltingsLambdaSignedPowerNorm C hregular hdim hSmooth w Pw Aw hCw a ha d (b :: t)
           (faltingsLambdaSignedPowerNorm C hregular hdim hSmooth w Pw Aw hCw b hb d t η)).val x
 
@@ -249,9 +323,10 @@ def FaltingsLambdaHorizontalLiftNatural : Prop :=
       FaltingsLambdaWordIsMove C hregular hdim w d E →
       ∀ (η : PK (CL (Tail[d, m]))) (y : pointLambda C w.embedding (CL (Tail[d, a :: l]))),
         (faltingsLambdaSignedPowerNorm C hregular hdim hSmooth w Pw Aw hCw a ha d l
-            (FiniteSignedNormCore.actualRRPullNorm C w.embedding (determinantEquiv (φw) E) η)).val y =
+            (FiniteSignedNormCore.actualRRPullNorm C w.embedding
+              (faltingsLambdaWordDet C w E) η)).val y =
           (faltingsLambdaSignedPowerNorm C hregular hdim hSmooth w Pw Aw hCw a ha d m η).val
-            (determinantEquiv (φw) (faltingsLambdaWordLift C hregular hdim w d a E) y)
+            (faltingsLambdaWordDet C w (faltingsLambdaWordLift C hregular hdim w d a E) y)
 
 /-! ### Word independence -/
 
@@ -267,13 +342,13 @@ theorem move_isometry {ν0 : PK (CL (SheafOfModules.unit C.X.ringCatSheaf))}
     (d : RR.Prime C →₀ ℤ) {l m : List (RR.Prime C)}
     {E : CL (Tail[d, l]) ≅ CL (Tail[d, m])} (hE : FaltingsLambdaWordIsMove C hregular hdim w d E)
     (x : pointLambda C w.embedding (CL (Tail[d, l]))) :
-    (S.word d m).val (determinantEquiv (φw) E x) = (S.word d l).val x := by
+    (S.word d m).val (faltingsLambdaWordDet C w E x) = (S.word d l).val x := by
   refine WordMoveSystem.IsMove.preserves (faltingsLambdaWordSystem C hregular hdim w d)
     (fun l => (S.word d l).val) ?_ ?_ ?_ hE x
   · intro a b t ha hb hab y
     obtain ⟨ha1, ha2⟩ := faltingsLambdaWord_not_droppable C d ha
     obtain ⟨hb1, hb2⟩ := faltingsLambdaWord_not_droppable C d hb
-    change (S.word d (b :: a :: t)).val (determinantEquiv (φw)
+    change (S.word d (b :: a :: t)).val (faltingsLambdaWordDet C w
       ((PB).mapIso (faltingsLambdaWordSwapX C hregular hdim d a b t)) y) =
         (S.word d (a :: b :: t)).val y
     rw [S.insertH d b (a :: t) hb1, S.insertH d a t ha1, S.insertH d a (b :: t) ha1,
@@ -283,10 +358,10 @@ theorem move_isometry {ν0 : PK (CL (SheafOfModules.unit C.X.ringCatSheaf))}
     exact faltingsLambdaWord_drop_isometry C hregular hdim hSmooth w d Pw Aw hCw S a t h y
   · intro a l m e ha he ih y
     obtain ⟨ha1, ha2⟩ := faltingsLambdaWord_not_droppable C d ha
-    change (S.word d (a :: m)).val (determinantEquiv (φw)
+    change (S.word d (a :: m)).val (faltingsLambdaWordDet C w
       (faltingsLambdaWordLift C hregular hdim w d a e) y) = (S.word d (a :: l)).val y
     have hl : S.word d l = FiniteSignedNormCore.actualRRPullNorm C w.embedding
-        (determinantEquiv (φw) e) (S.word d m) :=
+        (faltingsLambdaWordDet C w e) (S.word d m) :=
       Subtype.ext (funext fun x => (ih x).symm)
     rw [S.insertH d a m ha1, S.insertH d a l ha1, hl]
     exact (hNAT d a ha1 ha2 e he (S.word d m) y).symm
@@ -305,7 +380,7 @@ theorem word_independent {ν0 : PK (CL (SheafOfModules.unit C.X.ringCatSheaf))}
       (f : CL (Tail[d, m]) ≅ CL (Tail[d, n])),
       FaltingsLambdaWordIsMove C hregular hdim w d e ∧
       FaltingsLambdaWordIsMove C hregular hdim w d f ∧
-      ∀ x, (S.word d m).val ((determinantEquiv (φw) f).symm (determinantEquiv (φw) e x)) =
+      ∀ x, (S.word d m).val ((faltingsLambdaWordDet C w f).symm (faltingsLambdaWordDet C w e x)) =
         (S.word d l).val x := by
   have hlm : ∀ a, ¬ (faltingsLambdaWordSystem C hregular hdim w d).droppable a →
       (a ∈ l ↔ a ∈ m) := fun a ha =>
@@ -330,7 +405,7 @@ theorem N_word_independent {ν0 : PK (CL (SheafOfModules.unit C.X.ringCatSheaf))
       (f : CL (Tail[d, d.support.toList]) ≅ CL (Tail[d, n])),
       FaltingsLambdaWordIsMove C hregular hdim w d e ∧
       FaltingsLambdaWordIsMove C hregular hdim w d f ∧
-      ∀ x, S.N (d, 0) ((determinantEquiv (φw) f).symm (determinantEquiv (φw) e x)) =
+      ∀ x, S.N (d, 0) ((faltingsLambdaWordDet C w f).symm (faltingsLambdaWordDet C w e x)) =
         (S.word d l).val x := by
   obtain ⟨n, e, f, he, hf, h⟩ := S.word_independent hSW hNAT d hl d.support.nodup_toList hcl
     (fun p hp => Finset.mem_toList.mpr (Finsupp.mem_support_iff.mpr hp))

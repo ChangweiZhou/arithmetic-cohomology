@@ -10,9 +10,8 @@ frame chart `φ_i` with `p = φ_i⁻¹ z ≠ q`,
 
 `Δ_eucl (Π_q ∘ φ_i⁻¹)(z) = 2π · A_i(z) / V`, `V = μ_A(X)`
 
-(`faltingsElliptic_fibrePotential_chart_laplacian`), and for the Green function
-`log G_q = -Re Π_q` the chart Laplacian is `-2π A_i(z)/V`
-(`faltingsElliptic_fibreLogGreen_chart_laplacian`).
+(`faltingsElliptic_fibrePotential_chart_laplacian`); for `log G_q = -Re Π_q` this gives
+chart Laplacian `-2π A_i(z)/V` (used in `FibreTorusGreen.lean`).
 
 Weak-to-strong is already done in the repository: off the pole `Π_q` has a smooth global germ
 (`complexFibreNormalizedLogPotential_exists_smooth_germ`), and every such germ has Faltings action

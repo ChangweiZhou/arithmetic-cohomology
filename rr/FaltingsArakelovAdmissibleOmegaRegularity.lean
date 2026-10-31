@@ -77,7 +77,7 @@ def ArakelovGreenDiagonalRegularizationSmooth : Prop :=
 theorem arakelovGreenRegularPartSmoothOn_of_regularPartOn {x : Pt} {N : Set ℂ}
     {H : ℂ × ℂ → ℝ} (hR : ArakelovGreenRegularPartOn C σ hSmooth P A hConnected x N H) :
     ArakelovGreenRegularPartSmoothOn C σ hSmooth P A hConnected x N H :=
-  ⟨hR.1, hR.2.1, hR.2.2.1.of_le le_top, hR.2.2.2⟩
+  ⟨hR.1, hR.2.1, hR.2.2.1, hR.2.2.2⟩
 
 /-- **MDR, at one point** (conditional on the named Prop `ArakelovGreenJointRegularity`, MJR). -/
 theorem arakelovGreenRegularPartSmooth_of_jointRegularity
@@ -134,15 +134,16 @@ theorem arakelovGreenDiagonalRegularizationSmooth_of_jointRegularity
 
 /-! ### The literal (`ω`) Prop forces a real-analytic area density -/
 
-/-- **Obstruction.** If `H` satisfies the literal `ArakelovGreenRegularPartOn` (real analytic on
-`N × N`), then the area coefficient `A` of the chart at `x` is real analytic on `N`: the slice
+/-- **Obstruction** (why `ArakelovGreenRegularPartOn` was corrected from `⊤ = ω` to `∞`). If `H`
+satisfies `ArakelovGreenRegularPartOn` and is moreover real analytic on `N × N`, then the area coefficient `A` of the chart at `x` is real analytic on `N`: the slice
 `H(z, ·)` is analytic and its Laplacian is `-2π A / V`. -/
 theorem arakelovGreenRegularPartOn_weight_analyticAt {x : Pt} {N : Set ℂ} {H : ℂ × ℂ → ℝ}
-    (hR : ArakelovGreenRegularPartOn C σ hSmooth P A hConnected x N H) {z : ℂ} (hz : z ∈ N) :
+    (hR : ArakelovGreenRegularPartOn C σ hSmooth P A hConnected x N H)
+    (hω : ContDiffOn ℝ ω H (N ×ˢ N)) {z : ℂ} (hz : z ∈ N) :
     AnalyticAt ℝ (A.weight (complexFibreCanonicalUnitFrameChart C₀ σ x)) z := by
   have hNN : IsOpen (N ×ˢ N) := hR.1.prod hR.1
   have hHa : AnalyticOnNhd ℝ H (N ×ˢ N) :=
-    (hNN.analyticOn_iff_analyticOnNhd).mp hR.2.2.1.analyticOn
+    (hNN.analyticOn_iff_analyticOnNhd).mp hω.analyticOn
   let f : ℂ → ℂ := fun η => (H (z, η) : ℂ)
   have hfa : AnalyticAt ℝ f z :=
     Complex.ofRealCLM.analyticAt _ |>.comp
@@ -165,5 +166,12 @@ theorem arakelovGreenRegularPartOn_weight_analyticAt {x : Pt} {N : Set ℂ} {H :
   rw [arakelovGreenRegularPart_laplacian₂ C σ hSmooth P A hConnected hR hz hw, Complex.ofReal_re]
   field_simp
   exact mul_div_cancel_left₀ _ hV
+
+/-- **MDR closes the named Prop** (after the `⊤ → ∞` correction of `ArakelovGreenRegularPartOn`):
+conditional only on `ArakelovGreenJointRegularity` (MJR). -/
+theorem arakelovGreenDiagonalRegularization_of_jointRegularity
+    (hJ : ArakelovGreenJointRegularity C₀ σ hSmooth P A hConnected) :
+    ArakelovGreenDiagonalRegularization C σ hSmooth P A hConnected :=
+  arakelovGreenDiagonalRegularizationSmooth_of_jointRegularity C σ hSmooth P A hConnected hJ
 
 end ArithCoh.Faltings.RiemannRochConstruction

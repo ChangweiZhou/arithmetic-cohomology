@@ -54,7 +54,7 @@ set_option autoImplicit false
 open AlgebraicGeometry CategoryTheory NumberField TopologicalSpace Filter MeasureTheory Set
 open ArithCoh.Curves ArithCoh.RelativeCanonical ArithCoh.Archimedean
 open ArithCoh.Jorgenson.DeligneDualLine ArithCoh.Jorgenson.OmegaAdjKaehler
-open scoped Topology Classical
+open scoped Topology Classical ContDiff
 namespace ArithCoh.Faltings.RiemannRochConstruction
 
 variable {K : Type} [Field K] [NumberField K]
@@ -109,7 +109,7 @@ local notation "GA" => complexFibreMultiplicativeGreen C.toProjectiveFlatRelativ
 `log G(z_x⁻¹ z, z_x⁻¹ w) = log |w - z| + H(z, w)` for `z ≠ w` in `N`. -/
 def ArakelovGreenRegularPartOn (x : Pt) (N : Set ℂ) (H : ℂ × ℂ → ℝ) : Prop :=
   IsOpen N ∧ N ⊆ (arakelovOmegaChart C σ hSmooth x).target ∧
-    ContDiffOn ℝ ⊤ H (N ×ˢ N) ∧
+    ContDiffOn ℝ ∞ H (N ×ˢ N) ∧
     ∀ z ∈ N, ∀ w ∈ N, z ≠ w →
       Real.log (GA ((arakelovOmegaChart C σ hSmooth x).symm z)
         ((arakelovOmegaChart C σ hSmooth x).symm w)) = Real.log ‖w - z‖ + H (z, w)

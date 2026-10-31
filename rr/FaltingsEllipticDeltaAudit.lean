@@ -6,6 +6,6 @@ open ArithCoh.Faltings.Elliptic
 
 #print axioms faltingsEllipticDeltaSpec
 #print axioms faltingsElliptic_faltingsDelta_eq
-#print axioms FaltingsEllipticTorusData.green
+
 #print axioms FaltingsEllipticTorusData.toModel
 #print axioms faltingsElliptic_faltingsDelta_eq_of_data

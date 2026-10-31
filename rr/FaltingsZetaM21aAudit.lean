@@ -1,6 +1,7 @@
 import FaltingsZetaFixedClassLattice
 import FaltingsZetaFixedClassSubvariety
 import FaltingsZetaTheorem9Remark
+import FaltingsZetaFixedClassLatticeCount
 import RequestProject.Faltings.Calculus.ReverseNoetherRRHodgeZetaGlue
 import RequestProject.Faltings.Calculus.ReverseNoetherToOriginalFibreGaussian
 
@@ -39,3 +40,12 @@ and FaltingsReverseWaveP424Audit.lean. -/
 #print axioms ArithCoh.Faltings.Calculus.p422_expansion_from_infinite_fibres_and_weighted_matrix
 #print axioms ArithCoh.Faltings.Calculus.reverse_noether_rr_theta_to_zeta_gaussian
 #print axioms ArithCoh.Faltings.Calculus.reverse_node_rr_theta_to_arithmetic_class_gaussian
+-- M21c: lattice count with error, the fundamental-region reduction, Z08 discharges
+#print axioms ArithCoh.Faltings.Zeta.faltingsZeta_card_sub_volume_le
+#print axioms ArithCoh.Faltings.Zeta.faltingsZeta_lattice_count_error
+#print axioms ArithCoh.Faltings.Zeta.FaltingsZetaUnitFundamentalRegion.powerSavingCount
+#print axioms ArithCoh.Faltings.Zeta.faltingsZetaUnitOrbitCount_of_fundamentalRegion
+#print axioms ArithCoh.Faltings.Zeta.faltingsZeta_fixedClass_meromorphic_of_fundamentalRegion
+#print axioms ArithCoh.Faltings.Zeta.faltingsZeta_sep_of_discrete
+#print axioms ArithCoh.Faltings.Zeta.faltingsZeta_balanced_norm_pow_le
+#print axioms ArithCoh.Faltings.Zeta.faltingsZeta_subvariety_summable_of_Green
