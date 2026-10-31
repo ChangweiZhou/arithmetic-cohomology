@@ -63,14 +63,18 @@ theorem integrable_gaussChar {Y : Matrix ι ι ℝ} (hY : Y.PosDef) (w : ι → 
   have hq := hb x
   rw [realQuad_eq_dotProduct] at hq
   simp only [star_trivial] at hq
-  have hlin : -(2 * π * ∑ i, x i * (w i).im) ≤ π * lam / 2 * ∑ i, x i ^ 2 + K := by
-    rw [Finset.mul_sum, ← Finset.sum_add_distrib, ← Finset.sum_neg_distrib, Finset.mul_sum]
-    refine Finset.sum_le_sum fun i _ => ?_
+  have hterm : ∀ i, -(2 * π * (x i * (w i).im)) ≤
+      π * lam / 2 * x i ^ 2 + 2 * π / lam * (w i).im ^ 2 := by
+    intro i
     have h := sq_nonneg (lam * x i + 2 * (w i).im)
-    have : -(2 * π * (x i * (w i).im)) ≤ π * lam / 2 * x i ^ 2 + 2 * π / lam * (w i).im ^ 2 := by
-      rw [div_add_div _ _ (by norm_num : (2 : ℝ) ≠ 0) hlam.ne', le_div_iff₀ (by positivity)]
-      nlinarith [Real.pi_pos]
-    linarith
+    rw [div_add_div _ _ (by norm_num : (2 : ℝ) ≠ 0) hlam.ne', le_div_iff₀ (by positivity)]
+    nlinarith [Real.pi_pos]
+  have hlin : -(2 * π * ∑ i, x i * (w i).im) ≤ π * lam / 2 * ∑ i, x i ^ 2 + K := by
+    calc -(2 * π * ∑ i, x i * (w i).im) = ∑ i, -(2 * π * (x i * (w i).im)) := by
+          rw [Finset.mul_sum, Finset.sum_neg_distrib]
+      _ ≤ ∑ i, (π * lam / 2 * x i ^ 2 + 2 * π / lam * (w i).im ^ 2) :=
+          Finset.sum_le_sum fun i _ => hterm i
+      _ = π * lam / 2 * ∑ i, x i ^ 2 + K := by rw [Finset.sum_add_distrib, Finset.mul_sum]
   nlinarith [Real.pi_pos]
 
 theorem quad_mulVec_sum_sq (B : Matrix ι ι ℝ) (x : ι → ℝ) :
@@ -83,25 +87,28 @@ theorem sum_lin_change {B : Matrix ι ι ℝ} (hB : IsUnit B.det) (w : ι → �
     ∑ i, (2 * π * I * ∑ j, ((B⁻¹ j i : ℝ) : ℂ) * w j) * (((B *ᵥ x) i : ℝ) : ℂ) =
       2 * π * I * ∑ i, (x i : ℂ) * w i := by
   have hinv : B⁻¹ * B = 1 := nonsing_inv_mul B hB
-  simp only [mulVec, dotProduct, Complex.ofReal_sum, Complex.ofReal_mul]
-  simp_rw [← Finset.mul_sum, Finset.sum_mul]
-  congr 1
-  rw [Finset.sum_comm]
-  refine Finset.sum_congr rfl fun j _ => ?_
-  have hj : ∀ l, ∑ i, ((B⁻¹ j i : ℝ) : ℂ) * ((B i l : ℝ) : ℂ) = if j = l then 1 else 0 := by
-    intro l
+  have hj : ∀ j l, ∑ i, ((B⁻¹ j i : ℝ) : ℂ) * ((B i l : ℝ) : ℂ) = if j = l then 1 else 0 := by
+    intro j l
     have := congrFun (congrFun hinv j) l
     rw [mul_apply, one_apply] at this
-    rw [← Complex.ofReal_one, ← Complex.ofReal_zero, ← apply_ite Complex.ofReal]
-    rw [← this]; push_cast; rfl
-  calc ∑ i, ((B⁻¹ j i : ℝ) : ℂ) * w j * ∑ l, ((B i l : ℝ) : ℂ) * (x l : ℂ)
-      = w j * ∑ l, (∑ i, ((B⁻¹ j i : ℝ) : ℂ) * ((B i l : ℝ) : ℂ)) * (x l : ℂ) := by
-        simp_rw [Finset.mul_sum, Finset.sum_mul]
+    have h2 : ((∑ i, B⁻¹ j i * B i l : ℝ) : ℂ) = ((if j = l then 1 else 0 : ℝ) : ℂ) := by
+      rw [this]
+    push_cast at h2
+    rw [h2]
+  simp only [mulVec, dotProduct, Complex.ofReal_sum, Complex.ofReal_mul]
+  simp_rw [mul_assoc (2 * (π : ℂ) * I)]
+  rw [← Finset.mul_sum]
+  congr 1
+  calc ∑ i, (∑ j, ((B⁻¹ j i : ℝ) : ℂ) * w j) * ∑ l, ((B i l : ℝ) : ℂ) * (x l : ℂ)
+      = ∑ j, ∑ l, w j * (x l : ℂ) * ∑ i, ((B⁻¹ j i : ℝ) : ℂ) * ((B i l : ℝ) : ℂ) := by
+        simp only [Finset.sum_mul, Finset.mul_sum]
         rw [Finset.sum_comm]
-        refine Finset.sum_congr rfl fun l _ => Finset.sum_congr rfl fun i _ => by ring
-    _ = (x j : ℂ) * w j := by
-        simp_rw [hj, ite_mul, one_mul, zero_mul, Finset.sum_ite_eq, Finset.mem_univ, if_true]
-        ring
+        refine Finset.sum_congr rfl fun j _ => ?_
+        rw [Finset.sum_comm]
+        exact Finset.sum_congr rfl fun l _ => Finset.sum_congr rfl fun i _ => by ring
+    _ = ∑ i, (x i : ℂ) * w i := by
+        simp_rw [hj, mul_ite, mul_one, mul_zero, Finset.sum_ite_eq, Finset.mem_univ, if_true]
+        exact Finset.sum_congr rfl fun j _ => by ring
 
 theorem sum_sq_lin (B : Matrix ι ι ℝ) (w : ι → ℂ) :
     ∑ i, (∑ j, ((B⁻¹ j i : ℝ) : ℂ) * w j) ^ 2 = cQuad (B⁻¹ * (B⁻¹)ᵀ) w := by
@@ -188,8 +195,9 @@ theorem inv_imagMat {Y : Matrix ι ι ℝ} (hY : Y.PosDef) :
     (imagMat Y)⁻¹ = (-I) • (Y⁻¹).map (↑) := by
   have hu : IsUnit Y.det := hY.det_pos.ne'.isUnit
   refine Matrix.inv_eq_left_inv ?_
-  rw [Matrix.smul_mul, Matrix.mul_smul, smul_smul, ← Matrix.map_mul (f := Complex.ofRealHom),
-    nonsing_inv_mul _ hu]
+  rw [Matrix.smul_mul, Matrix.mul_smul, smul_smul,
+    show (Y⁻¹).map ((↑) : ℝ → ℂ) * Y.map (↑) = (Y⁻¹ * Y).map Complex.ofRealHom from
+      (Matrix.map_mul (f := Complex.ofRealHom)).symm, nonsing_inv_mul _ hu]
   ext i j
   simp [Matrix.one_apply, Complex.I_mul_I]
   split_ifs <;> simp
