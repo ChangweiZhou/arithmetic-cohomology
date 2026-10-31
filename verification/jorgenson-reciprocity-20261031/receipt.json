@@ -1,0 +1,27 @@
+{
+ "slug": "reciprocity",
+ "date": "20261031",
+ "base": "a9f125444fc686e4ed2c4f9f8a59b47216611236",
+ "scope": "Polygon-free Stokes for forms holomorphic near the support, planar calculus for poles of order <= 2, residue pairing and the residue theorem for meromorphic differentials on any compact atlas; statements of third- and second-kind reciprocity.",
+ "hypotheses": "ThirdKindReciprocity, SecondKindReciprocity (stated only).",
+ "audit_command": "lake env lean Verification/JorgensonReciprocityAudit.lean",
+ "sources": {
+  "RequestProject/Theta/Support/ReciprocityPlanar.lean": "bbe4c565a338de206302f26bdcbe1dc330506278faca820585ccb3344388d86d",
+  "RequestProject/Theta/Support/ReciprocityResidue.lean": "347c696d5346b459f0f903bfafb096da03c6cd0a064d361b6b7315c5c2c5f760",
+  "RequestProject/Theta/Support/ReciprocityStatements.lean": "82334211c80949ecce03e394103ba6a63669dc2b5ab85f071826c7f0a00e4294",
+  "RequestProject/Theta/Support/ReciprocityStokes.lean": "b93663c7da9e6a266456023a826136b7d3198ca15a1dae02bcee1f0f45eadb4a",
+  "Verification/JorgensonReciprocityAudit.lean": "a7a73d75bdf40d76df6176a1e4abbe02c7c7c2571788e7168cb516a2ad79d27c"
+ },
+ "axiom_gate": {
+  "gate": "listed_axiom_receipts",
+  "expected_count": 15,
+  "observed_count": 15,
+  "missing": {},
+  "unexpected": {},
+  "violations": [],
+  "lean_errors": false,
+  "passed": true,
+  "scope": "Only declarations explicitly listed in the audit source."
+ },
+ "passed": true
+}
