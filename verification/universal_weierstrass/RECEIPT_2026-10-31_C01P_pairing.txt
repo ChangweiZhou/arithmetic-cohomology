@@ -1,0 +1,63 @@
+# Receipt (targeted: the listed modules' oleans were deleted and rebuilt)
+date_utc: 2026-10-31T17:09:21Z
+git_head_before_commit: 560bb19ba17a35c2f73974b8bd2e0f88733da970
+lean: Lean (version 4.28.0, x86_64-unknown-linux-gnu, commit 7e01a1bf5c70fc6167d49c345d3bf80596e9a79b, Release)
+mathlib checkout HEAD: 8f9d9cff6bd728b17a24e163c9402775d9e6a365
+
+## sha256 of checked sources
+58643faea6d8759965c65e8fffd96f6cd586803c91bc81a1323c45428a6c701f  RequestProject/Deligne/FRR/C01Pairing.lean
+160afaea26ac4ad2af1276cc4d2d06dc07cca2ce648e67702695b2444946c505  Verification/DeligneC01PAudit.lean
+
+## command 1: lake build RequestProject.Deligne.FRR.C01Pairing
+✔ [930/930] Built RequestProject.Deligne.FRR.C01Pairing (2.6s)
+Build completed successfully (930 jobs).
+exit_code: 0
+
+## command 2: lake env lean Verification/DeligneC01PAudit.lean
+'ArithCoh.Deligne.FRR.frrC01_sum_eq_toList_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrC01_single_kernelPair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrC01_single_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrC01_single_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrC01_self_add_canonical' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit_code: 0
+
+## source scan: grep -nwE sorry|admit|axiom|unsafe|implemented_by|native_decide (lines containing #print axioms removed)
+(no matches)
+
+## command 3 (adapter check, scratch Lake project /home/user/wt-frr1-scratch/adapt2): lake env lean Patch/FaltingsC01PairingBridge.lean (+ #print axioms)
+# closure of RequestProject.Faltings.Calculus.ArakelovFiniteKernelInfinityGluing copied byte-identically from origin/claude/gifted-allen-66nogn at 0e6d5f1c2b6b8824af973eac365febba15ff4b98 (the 21 files below); RequestProject/Deligne/FRR/C01Pairing.lean copied from this commit
+f0b5c12bc4a33efbda04cd1a1f9f373f51a5fb940de0cbef61f2cb1e6e7ab823  FaltingsRRActualIntersectionDonorPrefix.lean
+200e6bdf5db0fafa86148eb89002167b63837625d81258704b4182102e0c045b  RequestProject/ClosedImmersion/AffineLocalization.lean
+be3d253753308c8252b874a3a2f65fe666b3e139c96c6eb786223b993cec9efb  RequestProject/ClosedImmersion/AffineLocalizing.lean
+9d1a996ebc6609e9bed8926ae6a45bf7b22875ccc2d13f6ca731fe3a35b54f80  RequestProject/ClosedImmersion/AffinePresentation.lean
+2950bdfcdab7d5f64935f9f0124999d58087f83cf2559962e5ad4ffc79b9a9d2  RequestProject/ClosedImmersion/AffineQuasicoherent.lean
+098723721be3162e6ff8e087d1318f29bad0e65ff8916c1e78a2a9a82b123359  RequestProject/ClosedImmersion/FinitePresentation.lean
+68ad18be2a1d1511062ca6bb041fbba6f07e9ce002613784e4ed47947a82ff8f  RequestProject/ClosedImmersion/OpenRestriction.lean
+58643faea6d8759965c65e8fffd96f6cd586803c91bc81a1323c45428a6c701f  RequestProject/Deligne/FRR/C01Pairing.lean
+57818a568adc46d3cf0c3b859224d948933b8b00d348170eb7875ee3b58dc249  RequestProject/Faltings/Calculus/ArakelovFiniteKernelInfinityGluing.lean
+f8f6557ef10867cd6d645cbdc111c6443960a83b3d9904c426d6329bf3ce9b9b  RequestProject/Faltings/Calculus/ArakelovInfiniteFibreExtension.lean
+8998e543308bdd189bc16aa92755055bd9d1a54698b812eaded6821074b3112c  RequestProject/Faltings/Calculus/ArakelovLocalKernelReverse.lean
+011ce50470016038fe6a977d5ee25cc7373f439cc9b83daf6617fa9ae2c284d4  RequestProject/Faltings/Calculus/ArakelovPairingReverse.lean
+3ab6f5a623d5e0cfb09c6a713deac69f37db2ed1e2c250824bed44eb02e36b59  RequestProject/Faltings/Calculus/ArakelovPrincipalProductFormula.lean
+c72a51d369481e9e09a2b4509347db1b6c6510b31a05fe92d80762199539dc41  RequestProject/Faltings/Calculus/FiniteCartierIntersection.lean
+60f97d40b8113108abaf242b2fa7a5339e877339519d2df3ce0566f7ff79f454  RequestProject/Faltings/Calculus/FormalArakelovDivisor.lean
+d4600f679707211b73fb9cc85a3023627a0f46d5142c0170bb147b7ff0c02165  RequestProject/Faltings/RRVariation.lean
+40ffefaa22bc37ea92e906c096ba11f1c35f01b29ac0d1a10207c7402d880a5e  RequestProject/Faltings/SharedGraph.lean
+362960426821a07ec28807a57011da626b1b915257a9284e1cb0ca73982373b2  RequestProject/Mumford/SurfaceCartierIntersection.lean
+a73b740545ee09016fe6ecf1d29c2872de15ea2a079173b3b06d719cf1784a5d  RequestProject/Parshin/Envelope/GraphEnergy.lean
+cbce0408dffd8e18279027fcd86a5262e60dfe057f40c83d887d6376595d8b59  RequestProject/Parshin/Multipoint.lean
+e35e9e17dce0770b09d3eac69b2c837533ffc0468b623b61632cc5b9983b629f  RequestProject/Parshin/Skeleton.lean
+e1994859a312d64931b202130790df296f6a7774e23b356038529d203acd8a37  RequestProject/TwistGeneration/AffineKernels.lean
+195820523a38a656020585761f1d0ae6cf9d42be1ae6339115d3baf9a87aebaf  Patch/FaltingsC01PairingBridge.lean
+'ArithCoh.Deligne.FRR.frrC01_extension_pair_finitePrime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrC01_extension_pair_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrC01_extension_self_add_canonical' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit_code: 0
+# docs/consumer_patches/FaltingsC01PairingBridge.lean is byte-identical to Patch/FaltingsC01PairingBridge.lean:
+identical
+
+## source scan of the patch
+(no matches)
+
+## axiom check: every '#print axioms' line is within [propext, Classical.choice, Quot.sound]
+(all within)

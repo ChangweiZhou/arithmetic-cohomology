@@ -20,6 +20,13 @@ Updated 2026-10-28 for `codex/mumford-branch` (newest entry first; the 2026-10-1
 This page is the branch's current navigation and proof-boundary summary;
 dated reports remain historical evidence.
 
+## Claude worker wF1, 2026-10-31: C01P, C01 adjunction identity on FRR's pairing
+
+Proved (standard axioms; receipt `verification/universal_weierstrass/RECEIPT_2026-10-31_C01P_pairing.txt`, audit
+`Verification/DeligneC01PAudit.lean`), `Deligne/FRR/C01Pairing.lean`; compiled bridge `docs/consumer_patches/FaltingsC01PairingBridge.lean`
+(against byte-identical FRR calculus files); uncompiled `docs/consumer_patches/FaltingsC01VerticalAdjunction.lean`:
+(D,D) + (D,K) = −2χ_{κ(v)}(O_D)·log q_v from FRR's native vertical restriction/adjunction theorems. Rows doc § C01.
+
 ## Claude worker wF1, 2026-10-31: A02P, A02 `hpos` = FRR's `FaltingsZetaHorizontalDegreePos`
 
 Proved (standard axioms; receipt `verification/universal_weierstrass/RECEIPT_2026-10-31_A02P_degree_pos.txt`, audit

@@ -308,12 +308,12 @@ Still OPEN, inputs of `frrA02_exists_principal` (temporary scaffolding):
   `frrA02_rank_pos_of_pointEquiv K L (e : Fin r ≃ MaximalSpectrum (ℂ ⊗[K] L)) : (0 : ℝ) < r`; receipt command 3 applies it to
   FRR's `primeHorizontalPointIndex K L` (byte-identical `FaltingsPrimeHorizontalSplit.lean` at gifted-allen `d7331a3bd`).
   Consumer patch `docs/consumer_patches/FaltingsZetaHorizontalDegreePos.lean`: `faltingsZetaHorizontalDegreePos_proof C hregular hdim :
-  FaltingsZetaHorizontalDegreePos C hregular hdim` (rr/FaltingsZetaIrreducible.lean:134, exactly
+  FaltingsZetaHorizontalDegreePos C hregular hdim` (rr/FaltingsZetaIrreducible.lean:129 at 0e6d5f1c2, exactly
   `∀ p, (C.f p.1).asIdeal = ⊥ → 0 < RR.primeGenericDegree C hregular hdim p`), by `RR.primeGenericDegree_eq_unitRank` and
   `actualRRRestrictionUnitPointIndexEquiv C E σ` at σ = (arbitrary w).embedding. Uncompiled (closure ~2100 modules). This closes
   both A02's `hpos` and FRR's zeta hypothesis.
 
-## wF1 · C01 (§5, p.410): genus(D) − 1 = ((D,D) + (D,ω))/(2 log q_v); no (−1)-curves — intersection part **PROVED** (C01C); adjunction OPEN
+## wF1 · C01 (§5, p.410): genus(D) − 1 = ((D,D) + (D,ω))/(2 log q_v); no (−1)-curves — intersection part **PROVED** (C01C); on FRR's surface via FRR's native adjunction (C01P, adapter uncompiled)
 
 **Proved (milestone C01C):** `RequestProject/Deligne/FRR/C01Core.lean`, over any `AdditiveIntersection`. Receipt
 `verification/universal_weierstrass/RECEIPT_2026-10-31_C01C_core.txt`, audit `Verification/DeligneC01CAudit.lean`,
@@ -349,6 +349,26 @@ Still OPEN (temporary scaffolding `hdeg`): (D,K) = deg(ω|_D)·log q_v and (D,D)
 over a field is finite flat over ℙ¹, not formalized), identifying FRR's degree on D with `C.degL`. FRR closed the
 no-exceptional half on their side (52af967f4).
 Consumer shape (proposed): `(faltingsModuliPairing N X).pair D D + (faltingsModuliPairing N X).pair D K = −2·χ_{κ(v)}(O_D)·log q_v`.
+
+**C01 on FRR's actual surface (milestone C01P, 2026-10-31):** FRR's tree already contains the geometry that `hdeg` stood for,
+natively on the vertical component scheme (no `P1Cover` presentation needed):
+`actualRRVerticalDivisorRestrictionDegree_intersection` ((D, E) = deg(O(E)|_D)·log q_v, rr/FaltingsRRVerticalRestrictionIntersection.lean),
+`nativeCanonicalSerreWordPositiveIso` (adjunction ω_D ≅ (O(K) ⊗ O(D))|_D) and `nativeCanonicalRestriction_geometricDegree`
+(deg ω_D = −2χ(O_D)), assembled in `actualRRCanonicalNativeWeightedDegree_add_self` (rr/FaltingsRRVerticalCanonicalPresentationDegree.lean).
+What was missing is the evaluation of FRR's pairing on `finitePrime p`. Proved:
+- ours, compiled: `RequestProject/Deligne/FRR/C01Pairing.lean` (`frrC01_single_kernelPair`, `frrC01_single_degree`, `frrC01_single_self`,
+  `frrC01_self_add_canonical`); receipt `verification/universal_weierstrass/RECEIPT_2026-10-31_C01P_pairing.txt`, audit
+  `Verification/DeligneC01PAudit.lean`, standard axioms;
+- `docs/consumer_patches/FaltingsC01PairingBridge.lean`, **compiled** (receipt command 3) against byte-identical copies of the 21-file closure
+  of FRR's `ArakelovFiniteKernelInfinityGluing` at gifted-allen `0e6d5f1c2`: on `arakelovInfinityExtension (finiteKernelAdditiveIntersection κ hκ)
+  (finiteGenericDegreeHom deg)` (= `actualRRIntersection`), with `deg p = 0`: `frrC01_extension_pair_finitePrime` ((p, E) = Σ_q E_q κ(p,q)),
+  `frrC01_extension_pair_self` ((p, p) = κ(p, p)), `frrC01_extension_self_add_canonical`;
+- `docs/consumer_patches/FaltingsC01VerticalAdjunction.lean` (UNCOMPILED, closure ~2100 modules): `faltingsC01VerticalAdjunction_proof N X p hp :
+  (faltingsModuliPairing N X).pair D D + (faltingsModuliPairing N X).pair D K = −2 * (faltingsC01VerticalEuler X p hp : ℝ) * faltingsC01VerticalLogNorm X p hp`
+  (FRR's confirmed shape), with the defining structure in the adapter: `faltingsC01VerticalPlace` (v under p), `faltingsC01VerticalEuler`
+  (`originalVerticalComponent_anyLine_eulerDimension` of O_D on `originalVerticalComponentScheme X.C₀ p v hx` = h⁰(O_D) − h¹(O_D) over κ(v)),
+  `faltingsC01VerticalLogNorm` (log N(v)). No hypothesis beyond FRR's theorems. Caveat: FRR's two vertical files are headed
+  "SOURCE ONLY / UNCOMPILED" at `0e6d5f1c2`; the adapter compiles exactly when they do. The `P1Cover` route (C01S) is superseded for FRR.
 
 ## wF1 · handoff (end of session 3, 2026-10-31)
 

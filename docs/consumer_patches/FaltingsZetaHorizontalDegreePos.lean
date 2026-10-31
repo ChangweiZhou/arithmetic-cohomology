@@ -1,4 +1,4 @@
-import FaltingsZetaIrreducible            -- `FaltingsZetaHorizontalDegreePos` (rr/FaltingsZetaIrreducible.lean:134)
+import FaltingsZetaIrreducible            -- `FaltingsZetaHorizontalDegreePos` (rr/FaltingsZetaIrreducible.lean:129 at 0e6d5f1c2)
 import FaltingsArakelovPrincipalPoints    -- imports FaltingsRRActualRestrictionDegree (`…PointIndexEquiv`)
 import RequestProject.Deligne.FRR.A02DegreePos
 
