@@ -1,0 +1,27 @@
+{
+ "slug": "zeta-zero-genus",
+ "date": "20261031",
+ "base": "b22db543f001c072cc1f02745319febb3f00d95f",
+ "scope": "Normalization bridge of D6 by locality: Laplacian chain rule under holomorphic maps, harmonicity of log|g|^2, partition independence of the heat-constant coefficients, localized plumbing curvature identity (fibre = base + neck - disk terms), zeta_O(0) and zeta_S(0) in terms of coefficients and zero modes; ScalarZetaZeroShift proved for connected bases; SpinZetaZeroShift from the spin zero-mode shift.",
+ "hypotheses": "Spin zero-mode shift (h0 jump) for SpinZetaZeroShift; ConnectedSpace of bases; Gauss-Bonnet/absolute genus formulas.",
+ "audit_command": "lake env lean Verification/JorgensonZetaZeroGenusAudit.lean",
+ "sources": {
+  "RequestProject/Jorgenson/Surface/ZetaZeroGenusCurvatureLaw.lean": "791c321f0c7b3107c5a5c56ccf36ba3df468c9d43948e2b68edde0487e311c89",
+  "RequestProject/Jorgenson/Surface/ZetaZeroGenusPlumbingLocality.lean": "eb29d71031bfb96ed46510c5a40ec0a057c3ec0f33d218b2bdc6da55e98ac20b",
+  "RequestProject/Jorgenson/Surface/ZetaZeroGenusScalarShift.lean": "e6b8f02f7d64758e6a31a4654e7661be766ba681ca03f5018dc094b5786b756d",
+  "RequestProject/Jorgenson/Surface/ZetaZeroGenusSpinShift.lean": "ba74fa98d471e6b485cf7668a3398ecf1846c6aceb52eb510e81035c15def9c6",
+  "Verification/JorgensonZetaZeroGenusAudit.lean": "bed0bcba7ddaec481e0d01db62130e37e576526680d20aa604c277320684c05e"
+ },
+ "axiom_gate": {
+  "gate": "listed_axiom_receipts",
+  "expected_count": 17,
+  "observed_count": 17,
+  "missing": {},
+  "unexpected": {},
+  "violations": [],
+  "lean_errors": false,
+  "passed": true,
+  "scope": "Only declarations explicitly listed in the audit source."
+ },
+ "passed": true
+}
