@@ -312,7 +312,6 @@ theorem arakelovBergE_transport (hJ1 : ArakelovGreenOffDiagonalContinuity C σ h
     (Complex.normSq (deriv T z) : ℂ) * (conj (om.val (ix x) (T z)) *
       (θ.val (ix x) (T z) - localDpartial (fun z' => Fp ((Φ (ix x)).symm z')) (T z)))
   rw [hdF]
-  change conj (om.val i z) * (θ.val i z - _) = _
   rw [hθt, homt, Complex.normSq_eq_conj_mul_self, map_mul]
   ring
 
@@ -440,7 +439,7 @@ theorem arakelovBergE_chart_eq (hJ1 : ArakelovGreenOffDiagonalContinuity C σ hS
       have hz't : z' ∈ (Φ (ix x)).target := hR.2.1 hz'
       unfold arakelovBergF
       rw [(Φ (ix x)).right_inv hz't, if_pos ⟨(Φ (ix x)).map_target hz't, by
-        rw [(Φ (ix x)).right_inv hz't]; exact hz'⟩]
+        first | exact hz' | (rw [(Φ (ix x)).right_inv hz't]; exact hz')⟩]
     have hHc := arakelovGreenRegularPart_contDiffAt hR hzN hw
     have hsl : DifferentiableAt ℝ (fun y => localDbar (fun w' => ((H (y, w') : ℝ) : ℂ)) w) z :=
       (arakelovDbarSlice_contDiffAt hHc).differentiableAt (by simp)
@@ -459,7 +458,7 @@ theorem arakelovBergE_chart_eq (hJ1 : ArakelovGreenOffDiagonalContinuity C σ hS
     have hψ : localDbar (arakelovBergPsi c om x) z =
         localDbar (fun y => ((c.χ y : ℝ) : ℂ)) z * om.val (ix x) z := by
       unfold arakelovBergPsi
-      rw [localDbar_mul hχd hωa.differentiableAt.restrictScalars ℝ,
+      rw [localDbar_mul hχd (hωa.differentiableAt.restrictScalars ℝ),
         localDbar_of_hasDerivAt hωa.differentiableAt.hasDerivAt, mul_zero, add_zero]
     unfold arakelovBergE
     rw [if_pos hzt, hθ, arakelovDpartial_eq_of_eventuallyEq hFev, hFl, hψ,
