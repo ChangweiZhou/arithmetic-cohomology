@@ -51,9 +51,8 @@ theorem iteratedFDeriv_two_eq_dirDeriv {F : ℂ → ℝ} (hF : ContDiff ℝ 2 F)
 theorem laplacian_eq_dirDeriv {F : ℂ → ℝ} (hF : ContDiff ℝ 2 F) (z : ℂ) :
     Laplacian.laplacian F z =
       dirDeriv 1 (dirDeriv 1 F) z + dirDeriv Complex.I (dirDeriv Complex.I F) z := by
-  rw [congrFun (laplacian_eq_iteratedFDeriv_complexPlane F) z]
-  simp only
-  rw [iteratedFDeriv_two_eq_dirDeriv hF, iteratedFDeriv_two_eq_dirDeriv hF]
+  rw [congrFun (laplacian_eq_iteratedFDeriv_complexPlane F) z,
+    iteratedFDeriv_two_eq_dirDeriv hF, iteratedFDeriv_two_eq_dirDeriv hF]
 
 theorem laplacian_eq_zero_of_notMem_tsupport {F : ℂ → ℝ} {z : ℂ} (hz : z ∉ tsupport F) :
     Laplacian.laplacian F z = 0 := by

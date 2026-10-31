@@ -374,3 +374,20 @@ Remaining for T7: restating holomorphy as `ContMDiff` for `atlasChartedSpace` (b
   `riemannTheta_add_periodLattice`. Then the zero set is finite and the sum of the orders is `genus S`.
   Proof route: the residue theorem for `d log θ(AJ − e)` around a canonical dissection (needs T6), or the curvature of the
   θ-metric (`thetaWeight`) integrated against `AJ*` (needs Poincaré–Lelong on `M`).
+
+### Status (follow-up 4)
+
+- **H5 and the degree-g step are now named Lean Props** in `Theta/Surface/ResearchProps.lean`:
+  `DeRhamPeriodsExist S m` (the output of H5: closed smooth real 1-forms with prescribed `a`/`b` periods; uses `RealForm S`,
+  `RealForm.IsClosedForm`, `RealForm.chainPeriod`) and `ThetaPullbackDegree m hN p₀` (zero orders read on holomorphic
+  local lifts `IsAJLift`, via `thetaPullbackOrder`).
+- **H2 global, design (not yet built).**
+  (i) Give `M` the real structure `IsManifold 𝓘(ℝ, ℂ) ⊤ M` from the same charts (holomorphic transitions are real
+      smooth), so that Mathlib's `SmoothPartitionOfUnity.exists_isSubordinate` applies.
+  (ii) For smooth `f, g` and a smooth chart partition `ρ`, use `ρᵢ J(F, G) = J(F, ρᵢG) − G J(F, ρᵢ)`, where
+      `J(F, G) = ∂ₓF ∂ᵧG − ∂ᵧF ∂ₓG`.
+  (iii) The first term integrates to 0 by `integral_dx_dy_sub_dy_dx_eq_zero`, after replacing `F` by `χF` with a smooth
+      cut-off `χ = 1` near `supp ρᵢ` (Mathlib's `exists_smooth_zero_one_nhds_of_isClosed`).
+  (iv) The second term sums to 0 because `Σᵢ ρᵢ = 1`. To compare charts this needs the 2-form change of variables
+      `J(F∘τ, G∘τ) = |τ'|² J(F, G)∘τ`, with the Jacobian argument of `PartitionIndependence.lean`.
+- **H1, H4:** not started (infrastructure).

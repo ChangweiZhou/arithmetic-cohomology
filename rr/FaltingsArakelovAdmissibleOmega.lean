@@ -220,8 +220,8 @@ theorem arakelovOmegaResidueMetric_framed_admissibleOfDegree
   haveI : Nonempty Pt := ⟨c⟩
   letI := complexFibreChartedSpace C₀ σ hSmooth
   haveI : CompactSpace Pt := complexRationalPoint_compactSpace C₀ σ
-  set M := ArakelovOmegaMetric.residueMetric C σ hSmooth P Aar hConnected
-  set U : Set Pt := {q : Pt | q.val default ∈ cotangentFrameDom C₀ σ hSmooth c} with hUdef
+  let M := ArakelovOmegaMetric.residueMetric C σ hSmooth P Aar hConnected
+  let U : Set Pt := {q : Pt | q.val default ∈ cotangentFrameDom C₀ σ hSmooth c}
   have hUo : IsOpen U :=
     complexRationalPoint_isOpen_preimage_open C₀ σ (cotangentFrameDom C₀ σ hSmooth c)
   change Integrable (fun q => ((M.frameLogNorm C σ hSmooth P Aar hConnected c q : ℝ) : ℂ) *

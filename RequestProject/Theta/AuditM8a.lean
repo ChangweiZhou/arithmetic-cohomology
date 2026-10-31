@@ -11,6 +11,7 @@ import RequestProject.Theta.Analytic.WeylLemma
 import RequestProject.Theta.Surface.AbelJacobi
 import RequestProject.Theta.Surface.AbelJacobiSmooth
 import RequestProject.Theta.Analytic.PlanarStokes
+import RequestProject.Theta.Surface.ResearchProps
 
 /-! Axiom audit for milestone M8a (theta T2–T5, D01 analytic half, D02).
 Not a `module`: `#print axioms` is not allowed in module files. -/
@@ -90,3 +91,6 @@ Not a `module`: `#print axioms` is not allowed in module files. -/
 -- Follow-up 3
 #print axioms ArithCoh.Theta.abelJacobi_contMDiff
 #print axioms ArithCoh.Theta.integral_dx_dy_sub_dy_dx_eq_zero
+-- Follow-up 4: research-scale Props (definitions only)
+#print axioms ArithCoh.Theta.DeRhamPeriodsExist
+#print axioms ArithCoh.Theta.ThetaPullbackDegree

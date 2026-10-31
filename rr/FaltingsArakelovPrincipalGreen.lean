@@ -379,6 +379,13 @@ theorem arakelovPrimeGreenIntersection_eq_points (p q : RR.Prime C) (hp : (C.f p
     simp
 
 omit [IsIntegral C.X] in
+theorem arakelovList_neg_sum {α : Type*} (l : List α) (g : α → ℝ) :
+    -(l.map g).sum = (l.map fun x => -g x).sum := by
+  induction l with
+  | nil => simp
+  | cons y l ih => simp only [List.map_cons, List.sum_cons, neg_add, ih]
+
+omit [IsIntegral C.X] in
 theorem arakelovList_sum_sub {α ι : Type*} (S : Finset ι) (a : ι → ℝ) (g : ι → α → ℝ) (c : ℝ)
     (l : List α) :
     (l.map fun y => (∑ q ∈ S, a q * g q y) - c).sum =
@@ -429,7 +436,7 @@ theorem arakelovPrincipal_greenExpansion_of_local (f : C.X.functionFieldˣ)
     refine Finset.sum_congr rfl fun q hq => ?_
     rw [neg_mul, ← mul_neg]
     congr 1
-    rw [← List.sum_map_neg]
+    rw [arakelovList_neg_sum]
     refine congrArg List.sum (List.map_congr_left fun x hx => ?_)
     have hxy : y ≠ x := by
       rintro rfl
