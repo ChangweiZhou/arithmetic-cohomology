@@ -4,6 +4,8 @@ public import Mathlib.Algebra.Module.ZLattice.Summable
 public import Mathlib.Topology.Algebra.InfiniteSum.Group
 public import Mathlib.Tactic.Linarith
 
+@[expose] public section
+
 /-!
 Faltings (1984), Calculus on arithmetic surfaces, p.421:
 fixed-linear-system LATTICE convergence, in the original normalization.

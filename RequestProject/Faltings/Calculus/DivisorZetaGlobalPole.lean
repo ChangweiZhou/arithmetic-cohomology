@@ -4,6 +4,8 @@ public import Mathlib.Analysis.Normed.Group.Tannery
 public import Mathlib.Topology.Algebra.InfiniteSum.Ring
 public import Mathlib.Topology.Algebra.InfiniteSum.Order
 
+@[expose] public section
+
 /-!
 Faltings (1984), Calculus on arithmetic surfaces, pp.421-422:
 the GLOBAL leading pole of the arithmetic divisor Dirichlet series.

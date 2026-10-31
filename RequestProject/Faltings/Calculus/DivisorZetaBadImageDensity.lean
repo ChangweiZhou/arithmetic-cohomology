@@ -2,6 +2,8 @@ module
 
 public import RequestProject.Faltings.Calculus.DivisorZetaCoverPushforward
 
+@[expose] public section
+
 /-!
 Faltings 1984, pp. 423-424, Theorem 9(a):
 conditional density-zero theorem for bad-image divisors in ONE linear class.

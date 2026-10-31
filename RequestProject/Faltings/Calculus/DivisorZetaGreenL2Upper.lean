@@ -4,6 +4,8 @@ public import Mathlib.MeasureTheory.Integral.Bochner.Basic
 public import Mathlib.Analysis.SpecialFunctions.Exp
 public import Mathlib.Tactic
 
+@[expose] public section
+
 /-!
 # Faltings (1984), pp. 393 and 420–421: Green-product upper L² bound
 

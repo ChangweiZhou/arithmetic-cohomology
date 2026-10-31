@@ -3,6 +3,8 @@ module
 public import Mathlib.Analysis.SpecialFunctions.Exp
 public import Mathlib.Tactic.Linarith
 
+@[expose] public section
+
 /-!
 # Faltings (1984), §8, pp.421–422: normalized dyadic pole factor
 

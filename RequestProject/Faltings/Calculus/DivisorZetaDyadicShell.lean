@@ -3,6 +3,8 @@ module
 public import RequestProject.Faltings.Calculus.DivisorZetaDyadicPoleFactor
 public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 
+@[expose] public section
+
 /-!
 Faltings 1984, §8, pp.421–422: the dyadic SHELL exponent gap.
 

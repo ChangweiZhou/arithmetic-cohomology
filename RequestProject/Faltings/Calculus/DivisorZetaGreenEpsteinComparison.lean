@@ -3,6 +3,8 @@ module
 public import RequestProject.Faltings.Calculus.DivisorZetaUnitBalancedL2
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 
+@[expose] public section
+
 /-!
 # Faltings 1984 p.421: the RIGHT-direction arithmetic-zeta term comparison
 
