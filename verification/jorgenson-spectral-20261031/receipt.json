@@ -1,0 +1,27 @@
+{
+ "slug": "spectral",
+ "date": "20261031",
+ "base": "280a79f99c83ac0e18fbce420170e13b3e7e2eba",
+ "scope": "B6-T4 spectral inputs: sorted eigenbases and heat-trace summability on every AtlasPort surface (closed and Dirichlet, via min-max counting), realification with doubled traces, compactness and eigen bounds of the Dirichlet resolvent, KreinSpectralInputs and the Laplace double-difference bridge; NS-fibre version.",
+ "hypotheses": "DirichletDense (ker gamma dense in L2), positivity of the partition area integral, Hilbert-Schmidt of the Poisson operator on the capped bases (T2); IStable for capped-base traces.",
+ "audit_command": "lake env lean Verification/JorgensonSpectralAudit.lean",
+ "sources": {
+  "RequestProject/Jorgenson/Gluing/SpectralInputsAtlas.lean": "ca3b1b8e89b39f25a2c5a0a9b8f9809f45713df8f7d78fd0d80b580ac60d78eb",
+  "RequestProject/Jorgenson/Gluing/SpectralInputsFibre.lean": "dc1034100ffb05951c46a215bab6a212e829eef0a3402b1e3e7c37693b02eca0",
+  "RequestProject/Jorgenson/Gluing/SpectralInputsRealify.lean": "e35c553d3fe3bbf88f924586722597dde5cbbf4403ed02bdc95dae34d25a23ba",
+  "RequestProject/Jorgenson/Gluing/SpectralInputsSort.lean": "80b31df0f02877ff871b61a0e9c35e9d838c8f72d54bf7b382e091c6f6a7c557",
+  "Verification/JorgensonSpectralAudit.lean": "38fb1fcc884fdad049bb226bb64cf0abfa363638d87953f57b7f645eba424f11"
+ },
+ "axiom_gate": {
+  "gate": "listed_axiom_receipts",
+  "expected_count": 84,
+  "observed_count": 84,
+  "missing": {},
+  "unexpected": {},
+  "violations": [],
+  "lean_errors": false,
+  "passed": true,
+  "scope": "Only declarations explicitly listed in the audit source."
+ },
+ "passed": true
+}
