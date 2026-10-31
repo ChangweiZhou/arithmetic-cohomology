@@ -5,6 +5,7 @@ import RequestProject.Theta.Surface.MarkingExistenceCharacters
 import RequestProject.Theta.Surface.WedgeIntegral
 import RequestProject.Theta.Surface.LoopAreaAnalytic
 import RequestProject.Theta.Surface.LoopIntersection
+import RequestProject.Theta.Analytic.SegmentPompeiu
 
 /-! Axiom audit for T6 (loop lattice, area and intersection forms), theta lane follow-ups 8–14. -/
 
@@ -60,3 +61,12 @@ import RequestProject.Theta.Surface.LoopIntersection
 #print axioms ArithCoh.Theta.intersectionMatrix_det_ne_zero
 #print axioms ArithCoh.Theta.loopArea_of_intersection
 #print axioms ArithCoh.Theta.exists_symplecticMarking_of_intersection
+-- L2′ port: planar segment function and segment Cauchy–Pompeiu (follow-up 15)
+#print axioms ArithCoh.Theta.segRatio_mem_slitPlane
+#print axioms ArithCoh.Theta.segExp_contDiffAt
+#print axioms ArithCoh.Theta.segTheta_contDiff
+#print axioms ArithCoh.Theta.localDbar_segExp
+#print axioms ArithCoh.Theta.segExp_mul_sub
+#print axioms ArithCoh.Theta.log_div_eq_integral
+#print axioms ArithCoh.Theta.integral_dbar_mul_log
+#print axioms ArithCoh.Theta.integral_segTheta_mul
