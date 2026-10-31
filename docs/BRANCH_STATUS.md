@@ -164,6 +164,24 @@ Consumer adapter `docs/consumer_patches/FaltingsModuliBoundaryCoefficientsOneCon
 cannot be stated at the canonical `N` until FRR defines `lambdaOmega`, `lambdaOmega2`,
 `thetaNorm`, `detNorm`.** See `docs/FALTINGS_NOETHER_MODULI_ROWS.md` § N12-C.
 
+## Claude worker A06 M9, 2026-10-31: local monogenicity of the chart rings (handoff item 2)
+
+Proved (axioms [propext, Classical.choice, Quot.sound]; receipt
+`verification/universal_weierstrass/RECEIPT_2026-10-31_A06M9_local_monogenic.txt`, audit
+`Verification/DeligneA06M9Audit.lean`):
+* `A06.LC.exists_adjoin_eq_top_local` (`Deligne/ArtinMonogenicLocal.lean`): local artinian `R` with residue field `k`
+  and `Ω_{R/k}` cyclic is `k[π]` (derivation `cotDer : R → Q/Q²`, Nakayama, `π` nilpotent).
+* `A06.LC.adjoin_pi_eq_top`, `exists_adjoin_eq_top` (`Deligne/ArtinMonogenic.lean`): a finite `k`-algebra
+  (`k` algebraically closed) with `LocCyc` is `k[θ]` (`R ≅ ∏ R_𝔭`, `θ = (cᵢ + πᵢ)`, CRT idempotents).
+* `A06.LC.adjoin_eq_top_of_mod`, `monoEquiv`, `finite_quot`, `exists_gen_loc` (`Deligne/MonogenicNakayama.lean`):
+  over a local `T` with residue field `k`, `B` finite free with `LocCyc k B` gives `B = T[θ]` and
+  `T[X]/(charpoly θ) ≃ₐ[T] B`.
+* `A06.LC.exists_gen_bloc`, `blocEquiv`, `locCyc_adjoinRoot` (`Deligne/ChartLocalMonogenic.lean`): for `A` finite
+  free over `k[X]` with `LocCyc k A` (e.g. a chart ring of `X_σ`, M8), at every `a : k`,
+  `A_{(X−a)} ≅ k[X]_{(X−a)}[X]/(f)` with `f` monic, and `hcyc` for that model.
+Still open for A06: gluing (item 3), `h0`/`h1` (item 4), the chart (a), target 3. No
+`arakelovAlgebraicSerreDualityRank_proof` yet.
+
 ## Claude worker A06 M8, 2026-10-31: `hcyc` from `hSmooth` (local cyclicity of `Ω` on the chart rings of `X_σ`)
 
 Proved (axioms [propext, Classical.choice, Quot.sound]; receipt

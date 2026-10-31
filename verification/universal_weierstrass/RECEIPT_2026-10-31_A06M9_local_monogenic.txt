@@ -1,0 +1,39 @@
+# Receipt (A06, targeted: listed modules' oleans deleted and rebuilt; imports covered by lake)
+date_utc: 2026-10-31T16:29:11Z
+git_head_before_commit: 44d9043d9fb7ac5726d0c34f1a234a7d1e682d1c
+lean: Lean (version 4.28.0, x86_64-unknown-linux-gnu, commit 7e01a1bf5c70fc6167d49c345d3bf80596e9a79b, Release)
+lake: Lake version 5.0.0-src+7e01a1b (Lean version 4.28.0)
+mathlib checkout HEAD: 8f9d9cff6bd728b17a24e163c9402775d9e6a365
+
+## sha256 of checked sources
+c7d8c2760b2da4b226b57559fa3f5dd38e981b64d2acbbe281c46f9c8059971e  RequestProject/Deligne/ArtinMonogenicLocal.lean
+618a191566194f56f3e4e815233c547a0ef0dfa91df0d79a902b3863b9fb1ab6  RequestProject/Deligne/ArtinMonogenic.lean
+bab85b806f722eac921272ce19e9f6ca8a2f3ca0433f90c1feb1565ac5a807e8  RequestProject/Deligne/MonogenicNakayama.lean
+af7f4d7bf00b9b1acb5a986e229b98dc7e5f9c3b6fc08fe28d3e80f3919251e4  RequestProject/Deligne/ChartLocalMonogenic.lean
+0d766af811e3b000419789282eb2b10a353ecf7e3639df0899d6b87a8bdd7193  Verification/DeligneA06M9Audit.lean
+
+## command 1: lake build RequestProject.Deligne.ArtinMonogenicLocal RequestProject.Deligne.ArtinMonogenic RequestProject.Deligne.MonogenicNakayama RequestProject.Deligne.ChartLocalMonogenic
+Build completed successfully (2404 jobs).
+exit_code: 0
+
+## command 2: lake env lean Verification/DeligneA06M9Audit.lean
+'ArithCoh.Deligne.A06.LC.cotDer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.A06.LC.exists_adjoin_eq_top_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.A06.LC.adjoin_pi_eq_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.A06.LC.exists_adjoin_eq_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.A06.LC.adjoin_eq_top_of_mod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.A06.LC.aeval_cp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.A06.LC.monoEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.A06.LC.finite_quot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.A06.LC.exists_gen_loc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.A06.LC.LocCyc.of_algEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.A06.LC.isMaximal_X_sub_C' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.A06.LC.res_surj_X_sub_C' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.A06.LC.locCyc_bloc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.A06.LC.exists_gen_bloc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.A06.LC.blocEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.A06.LC.locCyc_adjoinRoot' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit_code: 0
+
+## source scan: grep -nwE sorry|admit|axiom|unsafe|implemented_by|native_decide (lines containing #print axioms removed)
+(no matches)
