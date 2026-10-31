@@ -1,0 +1,26 @@
+{
+ "slug": "krein-atlas",
+ "date": "20261031",
+ "base": "345bd8669c4eecf51c1c6b355a8f5e82146c7113",
+ "scope": "Gluing B4c/B4d: the AtlasPort energy form as a ClosedForm whose form resolvent is (lambda + Delta)^-1 of the actual AtlasPort Laplacian (Laplace transform of the heat semigroup); H^{1/2}-normalized circle trace space and the flat-cylinder trace inequality (sharp); Ky Fan and min-max eigenvalue lemmas, eigenvalue sums of nuclear differences, and Tr(G - G_D) = Laplace transform of theta - theta_D, with the Krein-side Dirichlet comparison and the double-difference link.",
+ "hypotheses": "The AtlasPort trace map gamma onto the circle trace space; the Dirichlet operator on ker gamma and its spectrum; sorted N-indexed eigenbases for AtlasPort; nuclearity of G - G_D.",
+ "audit_command": "lake env lean Verification/JorgensonKreinAtlasAudit.lean",
+ "sources": {
+  "RequestProject/Jorgenson/Gluing/KreinAtlasForm.lean": "9154e12b1d22579888b5fb319ef739a06f7026809d4ab188fea08c220fad1260",
+  "RequestProject/Jorgenson/Gluing/KreinAtlasCircle.lean": "f4a0c8388748da88bbd3696ea2eb356a6a6b83f3eaa198510d637618411248ce",
+  "RequestProject/Jorgenson/Gluing/KreinHeat.lean": "ed05ff272371c613be72cdae79c5fb7edad381379ad99097b947c0e4da7b90c9",
+  "Verification/JorgensonKreinAtlasAudit.lean": "6a80b0b019bc7870f9d922e5f996987b7134cb9363d3d81fccc9ffe17cd79bd8"
+ },
+ "axiom_gate": {
+  "gate": "listed_axiom_receipts",
+  "expected_count": 32,
+  "observed_count": 32,
+  "missing": {},
+  "unexpected": {},
+  "violations": [],
+  "lean_errors": false,
+  "passed": true,
+  "scope": "Only declarations explicitly listed in the audit source."
+ },
+ "passed": true
+}
