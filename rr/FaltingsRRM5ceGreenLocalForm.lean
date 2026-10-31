@@ -39,12 +39,13 @@ curvature (that is `deg/V`, `m5ce_greenFrame_admissibleOn`); it is only used at 
   **`m5ce_negativeNorm_continuousAt`**: for EVERY prime `p`, point `y`, section `s ∈ Γ(I_p, U)` with
   centre `y ∈ U`, `m5ceDatumNorm … (RR.primeNegative p) (RR.primeNegativePointGreenDatum …) U s` is
   continuous at `y`.
+* (RY) DONE (same file): `m5ceFibreNorm C σ F coord coef V S` (Green norm of `S ∈ Γ(F, V)` on
+  `X_σ`), **`m5ce_fibreNorm_continuousAt_of_frame`** (one section `S₀`, `S₀(y) ≠ 0`, Green norm
+  continuous at `y` ⇒ every section's Green norm continuous at `y`), `m5ceDatumNorm_eq_fibreNorm`,
+  predicate **`M5ceGreenContinuousAt C σ M d y`** (all Y-sections of `ι^*M` near `y`) and
+  **`m5ce_greenContinuousAt_of_frame`** (an X-section `s` with `pv_y s ≠ 0` and continuous
+  `m5ceDatumNorm` suffices).
 REMAINING (no further analysis needed; all sheaf bookkeeping):
-(RY) ratio lemma on `Y = X_σ`: for a Y-section `S'` of `ι^*M` and a section `S₀` with `S₀(y) ≠ 0` and
-     continuous Green norm at `y`, the Green norm of `S'` is continuous at `y`. Trivialize `ι^*M` near
-     `y` by `localFrames_of_locallyRankOne _ (pullback_locallyRankOne ι M hM)` (ModuleTrivialOn), read
-     both sections in `actualPointCoordinates` (`arakelovPointCoordinates_section`, as in
-     `m5ce_coord_frame_mul_eval`), `RR.m5ce_coord_ratio`, continuity by `m5ce_pointEval_continuousAt`.
 (Fr) X-frames: `LocallyRankOne M` (def: `∀ x, ∃ U ∋ x, Nonempty (M.restrict U.ι ≅ 𝒪)`) gives
      `T ∈ Γ(M, U)` with `pv_q T ≠ 0` for all `q` over `U` (`actualPointCoordinates_generator` after
      `TraceFramePointNorms.pointSection_comp`); restriction: `geometricComplexPointSection_restrict`.

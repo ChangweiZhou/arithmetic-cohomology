@@ -20,16 +20,18 @@ at every general `P`. Here (★) is **derived from the Theorem-1 metric system**
   `P ≠ P'`", `LeadCompat`);
 * on `X_σ`: `xSigmaLead_eq_eval` (off `supp D` the leading coefficient is the value),
   **`xSigma_lChainWeight_eq`** (`Π_k κ(E_k, P_k) = Π_k ‖1‖_{O(D)}(P_k) / Π_{l<k} G(P_l, P_k)`),
-  `xSigma_greenProduct_eq_tri_sq` (`Π_{j≠k} G = (Π_{l<k} G)²`, `G` symmetric);
+  `greenProduct_eq_triGreen_sq` (`Π_{j≠k} G = (Π_{l<k} G)²`, `G` symmetric), `xSigma_general_facts`;
 * **`xSigmaT2Data`**: the Theorem-2 data of `O(D)` built from `ν`, with
   `φ_j(x) = ‖1‖_{O(D)}(x) · f_j(x)` (`‖1‖_{O(D)}(x) = Π_y G(y, x)^{D(y)}`, the canonical admissible
   metric), `vol = (ν(D) |det f|)² · Leb` (the Theorem-1 volume of `Γ(X_σ, O(D)) = λ(RΓ(O(D)))`) and
-  `v(P) = ν(D − ΣP)²`; the field `theorem1` (★) is **proved** (`xSigma_star`);
+  `v(P) = ν(D − ΣP)²`; the field `theorem1` (★) is **proved** (`xSigma_star_real`);
 * `xSigma_star_v_lower`: `v(P) ≥ c²` at every general `P` as soon as `ν ≥ c` on divisors
-  `E` with `L(E) = Ω(E) = 0` (`D − ΣP` is such a divisor, `xSigma_chainEnd_finrank`);
+  `E` with `L(E) = Ω(E) = 0` (`D − ΣP` is such a divisor, `InsertionData.lChainEnd_finrank`);
 * **`xSigma_nu_lower_general`**: on `X_σ` at `μ_Ar` (normalized or not) `ν(ΣP' − Q) ≥ c > 0` for every
-  general `ΣP' − Q` (D03: `ν = exp(−δ/8)/‖θ‖`, and `‖θ‖` is bounded on the compact Jacobian);
-* **`faltingsTheorem2_closed`**: Theorem 2 for `O(D)` with the Theorem-1 volume; (★) is discharged.
+  general `ΣP' − Q` (D03: `ν = exp(−δ/8)/‖θ‖`, and `‖θ‖` is bounded on the compact Jacobian,
+  `xSigma_thetaNormPic_bdd`);
+* **`faltingsTheorem2_closed`**, `faltingsTheorem2_closed_deg` (`d = deg D`, `r ≤ d` by Riemann–Roch):
+  Theorem 2 for `O(D)` with the Theorem-1 volume; (★) is discharged.
 
 **What remains of the hypotheses of Theorem 2.** The lower bound `c ≤ v(P)` needs `ν(E) ≥ c` for
 **all** `E` of degree `g − 1` with `L(E) = 0` (`E = D − ΣP`, `P` general for `O(D)`). D03 gives

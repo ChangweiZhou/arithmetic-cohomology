@@ -14,7 +14,13 @@ import FaltingsRRHorizontalTraceFrameCartierFactorInstance
 * `m5ceDatumNorm`: the Green norm `‖coord_q(pv_q s)‖ / coef_q` of the point values of a section
   `s` of an `𝒪_X`-module on `U` (`0` off `U`).
 * **`m5ce_negativeNorm_continuousAt_support`**: for every section `s` of `I_p` near the centre of
-  `y`, the Green norm of its point values is continuous at `y`.
+  `y`, the Green norm of its point values is continuous at `y`; with the away case,
+  **`m5ce_negativeNorm_continuousAt`** (every prime, every point).
+* (RY) `m5ceFibreNorm` (Green norm of a section of a module on `X_σ`) and
+  **`m5ce_fibreNorm_continuousAt_of_frame`**: one section nonvanishing at `y` with Green norm
+  continuous at `y` makes the Green norm of every section continuous at `y`;
+  `m5ceDatumNorm_eq_fibreNorm`, the predicate `M5ceGreenContinuousAt M d y` and
+  `m5ce_greenContinuousAt_of_frame`.
 
 Private names of other modules are used only through the macros below.
 -/
