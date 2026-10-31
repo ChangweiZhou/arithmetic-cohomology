@@ -1,0 +1,25 @@
+{
+ "slug": "zero-mode-invariance",
+ "date": "20261031",
+ "base": "0fc006019109552296589a96f418d26b620c02ee",
+ "scope": "Zero modes of the AtlasPort Laplacian = smooth holomorphic sections (metric- and partition-free), so the zero-mode count is independent of partition, area density and line metric; metric independence of J needs h0 at one metric only; genus-1 vanishing C1' on the Tate fibres unconditional (tate_plumbingPaperJ_eq_zero_uncond).",
+ "hypotheses": "None for this goal.",
+ "audit_command": "lake env lean Verification/JorgensonZeroModeInvarianceAudit.lean",
+ "sources": {
+  "RequestProject/Jorgenson/Surface/ZeroModeInvariance.lean": "7dcd48a5a9861305764356b5e777baae8d04425f05278052d424581580291e99",
+  "RequestProject/Jorgenson/Surface/ZeroModeInvarianceTate.lean": "9f3e50ad331ea8bee3cff24d9f1211ae86cdd5c225427cd7eb83ca20a81a40ab",
+  "Verification/JorgensonZeroModeInvarianceAudit.lean": "6b16aa00ca72f111ca936761e97d04e51cf350e9a2e70220c30a674434a36477"
+ },
+ "axiom_gate": {
+  "gate": "listed_axiom_receipts",
+  "expected_count": 10,
+  "observed_count": 10,
+  "missing": {},
+  "unexpected": {},
+  "violations": [],
+  "lean_errors": false,
+  "passed": true,
+  "scope": "Only declarations explicitly listed in the audit source."
+ },
+ "passed": true
+}

@@ -1,0 +1,12 @@
+import RequestProject.Jorgenson.Surface.ZeroModeInvarianceTate
+
+#print axioms ArithCoh.Archimedean.AtlasPort.complexFibreHarmonicKernelEquivHolomorphic
+#print axioms ArithCoh.Archimedean.AtlasPort.complexFibreHolomorphicSections_finiteDimensional
+#print axioms ArithCoh.Archimedean.AtlasPort.zeroModeCard_eq_finrank_holomorphic
+#print axioms ArithCoh.Archimedean.AtlasPort.ZeroModeInvariance.zeroModeCard_metric_indep
+#print axioms ArithCoh.Archimedean.AtlasPort.ZeroModeInvariance.zeroModeCard_eq_zero_of
+#print axioms ArithCoh.Archimedean.AtlasPort.PaperJ.surfacePaperJ_metric_independent''
+#print axioms ArithCoh.Archimedean.AtlasPort.PaperJ.surfacePaperJ_metric_independent_of_zeroModes
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.TatePlumbing.tate_grafted_spin_zeroModes
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.TatePlumbing.tate_plumbingPaperJ_eq_zero_uncond
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.TatePlumbing.tate_plumbingPaperJ_eq_zero_uncond'
