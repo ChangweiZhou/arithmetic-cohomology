@@ -1,0 +1,75 @@
+# Receipt (targeted: the listed modules' oleans were deleted and rebuilt; imports are covered by earlier receipts)
+date_utc: 2026-10-31T03:56:28Z
+git_head_before_commit: 677658fd4de9b6b0d81cc765dccfebc97f8a3d4f
+lean: Lean (version 4.28.0, x86_64-unknown-linux-gnu, commit 7e01a1bf5c70fc6167d49c345d3bf80596e9a79b, Release)
+lake: Lake version 5.0.0-src+7e01a1b (Lean version 4.28.0)
+mathlib checkout HEAD: 8f9d9cff6bd728b17a24e163c9402775d9e6a365
+
+## sha256 of checked sources
+7b918cfc067b63e0587e815d2499e8bce44370c37194c22f5b7cf4eed5435f30  RequestProject/Deligne/Noether/CechCoverRings.lean
+97ffaa996807f7c01d53e11b320302bea7305a9c7c46f7b5ec3702e761aa434b  RequestProject/Deligne/Noether/CechCoverH1.lean
+8459ceb9f7ef82a5aaf587d766cfe0e9ec1bdd7340f49a34f309da44c5dd4651  RequestProject/Deligne/Noether/ZariskiFibre.lean
+7451b494446694ca61c63b79823a7745dd3d04aedfad7415ddc0210ec5c7ff8b  RequestProject/Deligne/Noether/GlobalSections.lean
+dd3f9891d1f0802b49b1d8736d23c671eb5efed2ef24afc0df75d7fe5177131b  Verification/DeligneN13ZFAudit.lean
+
+## command 1: lake build RequestProject.Deligne.Noether.CechCoverRings RequestProject.Deligne.Noether.CechCoverH1 RequestProject.Deligne.Noether.ZariskiFibre RequestProject.Deligne.Noether.GlobalSections
+⚠ [8042/8220] Replayed RequestProject.Deligne.DetExact
+⚠ [8043/8220] Replayed RequestProject.Deligne.DetCompat
+⚠ [8044/8220] Replayed RequestProject.Deligne.LineInvertible
+⚠ [8046/8220] Replayed RequestProject.Deligne.TwoTermComp
+⚠ [8047/8220] Replayed RequestProject.Deligne.TwoTermModel
+⚠ [8048/8220] Replayed RequestProject.Deligne.TwoTermBaseChange
+⚠ [8051/8220] Replayed RequestProject.Deligne.CohModel
+⚠ [8052/8220] Replayed RequestProject.Deligne.UniversalModel
+⚠ [8053/8220] Replayed RequestProject.Deligne.LocSign
+⚠ [8061/8220] Replayed RequestProject.ClosedImmersion.CoherenceDescent
+⚠ [8068/8220] Replayed RequestProject.ProjectiveTwists.CoordinateRatios
+⚠ [8077/8220] Replayed RequestProject.TwistGeneration.FiniteDenominatorGluing
+⚠ [8079/8220] Replayed RequestProject.TwistGeneration.ProjectiveDenominators
+⚠ [8111/8220] Replayed RequestProject.ClosedImmersion.RestrictionPushforward
+⚠ [8116/8226] Replayed RequestProject.ClosedImmersion.DerivedAdjunction
+⚠ [8191/8226] Replayed RequestProject.TwistGeneration.ProjectiveKernels
+⚠ [8222/8226] Replayed RequestProject.Deligne.CurveCoherence
+✔ [8223/8226] Built RequestProject.Deligne.Noether.CechCoverRings (8.6s)
+✔ [8224/8226] Built RequestProject.Deligne.Noether.CechCoverH1 (19s)
+⚠ [8225/8226] Built RequestProject.Deligne.Noether.ZariskiFibre (8.3s)
+✔ [8226/8226] Built RequestProject.Deligne.Noether.GlobalSections (9.8s)
+Build completed successfully (8226 jobs).
+exit_code: 0
+
+## command 2: lake env lean Verification/DeligneN13ZFAudit.lean
+'ArithCoh.Deligne.Noether.resAlg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.Noether.cech_H0_of_global' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.Noether.eq_toSpecΓ_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.Noether.fromSpec_comp_structure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.Noether.fromSpec_over' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.Noether.comap_res_fromSpec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.Noether.unitFrame' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.Noether.cechRingD0_eq_neg_coordD0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.Noether.cechRingD0_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.Noether.cechO1Z_saturated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.Noether.cechO1Z_saturated_of_flat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.Noether.mem_RZ1_iff_frame' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.Noether.cechO1Z_equiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.Noether.cechO1Z_equiv_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.Noether.cechO1Z_quot_equiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.Noether.cechO1Z_quot_noetherian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.Noether.isClosed_zeroLocus_diff_singleton' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.Noether.fromSpec_mem_preimage_zeroLocus_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Deligne.Noether.fibre_isPreconnected_of_cech' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.Noether.fibre_isPreconnected_of_projective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.Noether.globalToC0_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.Noether.globalToCech_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.Noether.global_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.Noether.eq_algebraMap_of_finite_of_embedding' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Deligne.Noether.algebraMap_ΓR_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.Noether.fibre_isPreconnected_of_generic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.Noether.exists_finiteAffineCover' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit_code: 0
+
+## source scan: grep -nwE sorry|admit|axiom|unsafe|implemented_by|native_decide (lines containing #print axioms removed)
+(no matches)

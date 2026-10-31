@@ -179,37 +179,48 @@ This closes open premise 3 below (the local presentation), modulo the scheme-sid
 Receipt `verification/universal_weierstrass/RECEIPT_2026-10-31_N13FC_fibre_chain.txt`, audit
 `Verification/DeligneN13FCAudit.lean` (2 declarations, [propext, Classical.choice, Quot.sound]).
 
+### N13-ZF: connected closed fibres, scheme level (proved, relative to `Γ(X,𝒪_X) ↪ K`)
+
+Steps G1–G5 are done. `cech_fibre_not_split` is applied to the actual Čech complex of `𝒪_X` on a
+finite affine cover.
+
+| statement | Lean name | file |
+|---|---|---|
+| (G1) restriction `Γ(W) → Γ(W')` as an `R`-algebra map; the two maps to `Uᵢ ∩ Uⱼ` | `resAlg`, `coverRestrL`, `coverRestrR` | RequestProject/Deligne/Noether/CechCoverRings.lean |
+| (G2) `ker cechRingD0 = R` if the cover covers `X` and `Γ(X,⊤)` comes from `R` (gluing) | `cech_H0_of_global` | same |
+| (G5) `fromSpec ≫ f = Spec(R → Γ(U))`; `f(fromSpec P) = P ∩ R`; `fromSpec` commutes with restriction | `eq_toSpecΓ_comp`, `fromSpec_comp_structure`, `fromSpec_over`, `comap_res_fromSpec` | same |
+| `cechRingD0 = −coordD0` for the tautological frames `unitFrame` of `𝒪_X` (transition functions 1) | `cechRingD0_eq_neg_coordD0`, `cechRingD0_mem` | RequestProject/Deligne/Noether/CechCoverH1.lean |
+| (G3) the cocycles `cechO1Z` are `π`-saturated (no `π`-torsion on triple overlaps; from flatness over a domain + separatedness) | `cechO1Z_saturated`, `cechO1Z_saturated_of_flat` | same |
+| (G4) the frames identify the actual cocycles `RZ1` with `cechO1Z` and `TwoTermH1 (cechComplexR)` with `cechO1Z / d(C⁰)`; Noetherian for `X ⊂ ℙᴺ_R` | `mem_RZ1_iff_frame`, `cechO1Z_equiv`, `cechO1Z_equiv_comp`, `cechO1Z_quot_equiv`, `cechO1Z_quot_noetherian` | same |
+| `R` Noetherian domain of dim ≤ 1, `π ≠ 0`: `V(π) ∖ {𝔭}` is closed (`R/π` is Artinian) | `isClosed_zeroLocus_diff_singleton` | RequestProject/Deligne/Noether/ZariskiFibre.lean |
+| **`X` separated and flat over `R`, Noetherian `H¹(𝔘, 𝒪)`, `Γ(X,𝒪_X) = R` ⇒ `f⁻¹(𝔭)` is preconnected for every `𝔭 ≠ 0`** | `fibre_isPreconnected_of_cech` | same |
+| the same for `X ⊂ ℙᴺ_R` closed and flat | `fibre_isPreconnected_of_projective` | same |
+| `Γ(X,𝒪_X) ↪ ker(cechComplexR)`; **`Γ(X,𝒪_X)` is a finite `R`-module** for `X ⊂ ℙᴺ_R` | `globalToC0_mem`, `globalToCech_injective`, `global_finite` | RequestProject/Deligne/Noether/GlobalSections.lean |
+| a finite `R`-algebra with an injective `R`-algebra map to `Frac R` (`R` integrally closed) is `R` | `eq_algebraMap_of_finite_of_embedding` | same |
+| **`X ⊂ ℙᴺ_R` closed and flat, `R` Noetherian, integrally closed, dim ≤ 1 (e.g. `𝓞_K`), and an injective `R`-algebra map `Γ(X,𝒪_X) → K`: every closed fibre is preconnected** | `fibre_isPreconnected_of_generic` | same |
+| a quasi-compact scheme has a `FiniteAffineCover` | `exists_finiteAffineCover` | same |
+
+Receipt `verification/universal_weierstrass/RECEIPT_2026-10-31_N13ZF_zariski_fibres.txt`, audit
+`Verification/DeligneN13ZFAudit.lean` (27 declarations, all [propext, Classical.choice, Quot.sound],
+source scan clean).
+
 ### Fibre connectedness (`FaltingsHodgeFibreConnected`) — what remains open
 
-The chain `H⁰(X,O_X) = O_K` ⇒ `X_v` connected ⇒ chain form, step by step:
-1. `H⁰(X,O_X)` is a finite `O_K`-module (properness; the consumer branch has
-   `originalCurveIntegralH0_finite` for invertible sheaves on projective flat curves — applies to
-   `O_X`), it is torsion-free and embeds in `H⁰(X_K, O) ` (flat base change of `H⁰` to the
-   generic point) and `H⁰(X_K,O) = K` (proper, geometrically integral). **Open** (the last two).
-   Then `subalgebra_eq_bot_of_finite` gives `H⁰ = O_K`. **Proved.**
-2. **Zariski connectedness**: `f_*O_X = O_{Spec O_K}` ⇒ every fibre `f⁻¹(v)` connected.
-   Route (a) closes without completions or the theorem on formal functions. Base change of the
-   perfect model to fibres is **not** needed (and is not available: CurveCoherence.lean lists
-   "`C ⊗_R S` = Čech complex of `X ×_R S`" as open). Only finiteness of `H¹(X,O_X)` is used.
-   *Algebraic core proved*: `cech_fibre_not_split` (RequestProject/Deligne/Noether/ZariskiCore.lean;
-   receipt `verification/universal_weierstrass/RECEIPT_2026-10-31_N13ZC_zariski_core.txt`, audit
-   `Verification/DeligneN13ZCAudit.lean`, 5 declarations, ⊆ [propext, Classical.choice, Quot.sound]).
-   The argument: let `X_v = S ⊔ S'` be a nontrivial clopen decomposition. Pick `π ∈ 𝔭_v` and put
-   the other fibres in `V(π)` into `S'`. On each chart `Spec Bᵢ`, `S` gives an idempotent
-   `εᵢ ∈ Bᵢ/π^{1+c}`, and these agree on overlaps. Their lifts satisfy `d e ∈ π^{1+c}Z¹`. Artin–Rees
-   (`exists_artinRees_twoTerm`, from Noetherian `H¹`) and `H⁰ = O_K` give `e ≡ a (mod π)` with
-   `a ∈ O_K`, and then `a` is both a unit and zero in `κ(v)`. No reducedness of the fibres or
-   geometric connectedness of `X_K` enters beyond `H⁰ = O_K`.
-   *Open: the scheme-level application* to a finite affine cover `𝔘` of `X ⊂ ℙᴺ_{O_K}`, which
-   needs (G1)–(G5):
-   (G1) `Bᵢ = Γ(Uᵢ)`, `Bᵢⱼ = Γ(Uᵢ∩Uⱼ)` as `O_K`-algebras with the restriction maps;
-   (G2) `ker d = Γ(X,O_X)` (sheaf axiom), then `= O_K` (item 1);
-   (G3) `Z` = Čech cocycles, `π`-saturated because `Γ(Uᵢ∩Uⱼ∩U_k)` is torsion-free (flatness);
-   (G4) `Z/d(C⁰)` Noetherian: `cech_H1_finite` (CurveCoherence.lean) for `L = O_X` with its
-   trivial `LineBundleAtlas`, matched with `cechRingD0` (the repo's `cechComplexR` has target
-   `RZ1`);
-   (G5) transport of the clopen decomposition of `f⁻¹(v)` along `Uᵢ ≅ Spec Bᵢ` (`IsAffineOpen`
-   homeomorphisms), compatibly with `Uᵢⱼ ⊆ Uᵢ`, plus a point of each piece over `𝔭_v`.
+1. **The generic-fibre input `Γ(X,𝒪_X) ↪ K` (i.e. `H⁰(X_K, 𝒪) = K`). Open.** This is the only
+   premise of `fibre_isPreconnected_of_generic`. **Caution: it does not follow from the hypotheses
+   of `FaltingsHodgeFibreConnected`** (`ProjectiveFlatRelativeCurve` + `IsIntegral C.X` + regular,
+   dim ≤ 2). Counterexample: a smooth projective curve over `𝓞_L`, `L ⊋ K`, seen over `𝓞_K`. It is
+   integral, regular and flat, and `Γ = 𝓞_L`. Over a place `v` that splits in `L`, the fibre is a
+   disjoint union of the fibres over the places `w | v`, so the chain condition fails. So the
+   consumer's `FaltingsHodgeFibreConnected` needs a geometric-connectedness hypothesis.
+   `FaltingsModuliSurface` has one (`geomIrred : GeometricallyIrreducible (genericFibreMap …)`,
+   plus `smooth`); `FaltingsHodgeFullFibreInput`'s context does not. The proof still to be written:
+   (a) `Γ(X,𝒪) → Γ(X_K,𝒪)` is injective (flat ⇒ torsion-free, and `Γ(X_K) = Γ(X) ⊗ K` on the
+   affine charts); (b) `Γ(X_K,𝒪)` is a finite field extension `L` of `K` (finite: `global_finite`
+   ⊗ K; field: `X_K` integral); (c) `X_K → Spec L` gives a surjection from `X_{K̄}` onto
+   `Spec(L ⊗_K K̄)`, which has `[L:K]` points, so geometric irreducibility forces `L = K`.
+   `X.IsSeparated` and `CompactSpace X` for `C.X` (closed in `ℙᴺ`) are routine instance work.
+2. **Zariski connectedness: proved** (N13-ZF above) given item 1.
 3. Components: the closures of the vertical primes over `v` cover `f⁻¹(v)` and are nonempty closed
    subsets of it (finitely many: `F.components`). Then `chain_of_isPreconnected`. **Proved**
    (the topological step); the covering statement is **open** (consumer-branch API).
@@ -331,3 +342,13 @@ Order-of-work status: (1) local algebra **done** (N13-L). (2) connectedness: end
 was not started (the vertical Green term vanishing is already on their branch:
 `faltingsHodge_greenIntersection_vertical`). (5) N12 order formula: not started (needs family
 DRR over a degenerating base).
+
+## Handoff (worker wN, third session, 2026-10-31)
+
+New local commit on `wN` (not pushed): N13ZF (G1–G5 + global sections), see N13-ZF above.
+Built: the 178 dependency modules of `RequestProject.Deligne.CurveCoherence` are now built in this
+worktree (about 1.1 GB; disk is down to about 4.6 GB free).
+Next, in order: (1) item 1 of the open connectedness list (`H⁰(X_K) = K` from `geomIrred`). The
+consumer's `FaltingsHodgeFibreConnected` must take that hypothesis (see the caution there).
+(2) The chain translation (`chain_of_isPreconnected` + N13ML) on the consumer branch. (3) Then the
+N13 consumer patch. (4) N12 order formula: not started.
