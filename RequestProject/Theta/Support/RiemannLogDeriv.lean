@@ -11,7 +11,7 @@ logarithmic derivative `∂_u log θ` jumps by `−2πi ⟨b, u⟩` under the pe
 real-analytic correction `2πi ⟨Y⁻¹ Im z, u⟩` (`Y = Im Ω`) jumps by exactly `+2πi ⟨b, u⟩`
 (`imMat_inv_mulVec_imVec_lattice`), so the sum `thetaLogDerivCorr` is periodic.
 
-* `hasFDerivAt_intLin`, `hasFDerivAt_thetaFactor`: the automorphy factor
+* `hasFDerivAt_intLin`, `hasFDerivAt_thetaAutFactor`: the automorphy factor
   `c(z) = exp(−πi bᵀΩb − 2πi bᵀz)` and its derivative `−2πi c(z) ⟨b, ·⟩`;
 * **`fderiv_riemannTheta_add_lattice`**:
   `Dθ(z + a + Ωb) = c(z) (Dθ(z) − 2πi θ(z) ⟨b, ·⟩)`;
@@ -42,25 +42,25 @@ theorem hasFDerivAt_intLin (n : κ → ℤ) (z : κ → ℂ) :
   exact (intForm n).hasFDerivAt
 
 /-- The automorphy factor of the period `a + Ωb`. -/
-def thetaFactor (Ω : Matrix κ κ ℂ) (b : κ → ℤ) (z : κ → ℂ) : ℂ :=
+def thetaAutFactor (Ω : Matrix κ κ ℂ) (b : κ → ℤ) (z : κ → ℂ) : ℂ :=
   cexp (-π * I * thetaQuad Ω (intVec b) - 2 * π * I * thetaPair (intVec b) z)
 
-theorem thetaFactor_ne_zero (Ω : Matrix κ κ ℂ) (b : κ → ℤ) (z : κ → ℂ) :
-    thetaFactor Ω b z ≠ 0 :=
+theorem thetaAutFactor_ne_zero (Ω : Matrix κ κ ℂ) (b : κ → ℤ) (z : κ → ℂ) :
+    thetaAutFactor Ω b z ≠ 0 :=
   Complex.exp_ne_zero _
 
-theorem hasFDerivAt_thetaFactor (Ω : Matrix κ κ ℂ) (b : κ → ℤ) (z : κ → ℂ) :
-    HasFDerivAt (thetaFactor Ω b)
-      (thetaFactor Ω b z • ((-(2 * π * I)) • intForm b)) z := by
+theorem hasFDerivAt_thetaAutFactor (Ω : Matrix κ κ ℂ) (b : κ → ℤ) (z : κ → ℂ) :
+    HasFDerivAt (thetaAutFactor Ω b)
+      (thetaAutFactor Ω b z • ((-(2 * π * I)) • intForm b)) z := by
   have h := (((hasFDerivAt_intLin b z).const_mul (2 * π * I)).const_sub
     (-π * I * thetaQuad Ω (intVec b))).cexp
   convert h using 1
   ext v
-  simp [thetaFactor]
+  simp [thetaAutFactor]
 
 theorem riemannTheta_add_lattice' {Ω : Matrix κ κ ℂ} (hΩ : Ω.IsSymm) (a b : κ → ℤ)
     (z : κ → ℂ) :
-    riemannTheta Ω (z + (intVec a + Ω *ᵥ intVec b)) = thetaFactor Ω b z * riemannTheta Ω z := by
+    riemannTheta Ω (z + (intVec a + Ω *ᵥ intVec b)) = thetaAutFactor Ω b z * riemannTheta Ω z := by
   rw [← add_assoc, riemannTheta_add_lattice hΩ z a b]
   rfl
 
@@ -68,17 +68,17 @@ theorem riemannTheta_add_lattice' {Ω : Matrix κ κ ℂ} (hΩ : Ω.IsSymm) (a b
 theorem fderiv_riemannTheta_add_lattice {Ω : Matrix κ κ ℂ} (hΩ : IsSiegel Ω) (a b : κ → ℤ)
     (z u : κ → ℂ) :
     fderiv ℂ (riemannTheta Ω) (z + (intVec a + Ω *ᵥ intVec b)) u =
-      thetaFactor Ω b z *
+      thetaAutFactor Ω b z *
         (fderiv ℂ (riemannTheta Ω) z u - 2 * π * I * riemannTheta Ω z * thetaPair (intVec b) u) := by
   set v := intVec a + Ω *ᵥ intVec b
   have hθ := fun x => (riemannTheta_differentiable hΩ.2 x).hasFDerivAt
   have hL : HasFDerivAt (fun w => riemannTheta Ω (w + v)) (fderiv ℂ (riemannTheta Ω) (z + v)) z :=
     by simpa using (hθ (z + v)).comp z ((hasFDerivAt_id z).add_const v)
-  have hR : HasFDerivAt (fun w => thetaFactor Ω b w * riemannTheta Ω w)
-      (thetaFactor Ω b z • fderiv ℂ (riemannTheta Ω) z +
-        riemannTheta Ω z • (thetaFactor Ω b z • ((-(2 * π * I)) • intForm b))) z :=
-    (hasFDerivAt_thetaFactor Ω b z).mul (hθ z)
-  have heq : (fun w => riemannTheta Ω (w + v)) = fun w => thetaFactor Ω b w * riemannTheta Ω w :=
+  have hR : HasFDerivAt (fun w => thetaAutFactor Ω b w * riemannTheta Ω w)
+      (thetaAutFactor Ω b z • fderiv ℂ (riemannTheta Ω) z +
+        riemannTheta Ω z • (thetaAutFactor Ω b z • ((-(2 * π * I)) • intForm b))) z :=
+    (hasFDerivAt_thetaAutFactor Ω b z).mul (hθ z)
+  have heq : (fun w => riemannTheta Ω (w + v)) = fun w => thetaAutFactor Ω b w * riemannTheta Ω w :=
     funext fun w => riemannTheta_add_lattice' hΩ.1 a b w
   rw [heq] at hL
   rw [hL.unique hR]
@@ -98,7 +98,7 @@ theorem thetaLogDeriv_add_lattice {Ω : Matrix κ κ ℂ} (hΩ : IsSiegel Ω) (a
       thetaLogDeriv Ω z u - 2 * π * I * thetaPair (intVec b) u := by
   unfold thetaLogDeriv
   rw [fderiv_riemannTheta_add_lattice hΩ, riemannTheta_add_lattice' hΩ.1]
-  have hc := thetaFactor_ne_zero Ω b z
+  have hc := thetaAutFactor_ne_zero Ω b z
   field_simp
 
 /-- `Y⁻¹ Im(a + Ωb) = b`. -/

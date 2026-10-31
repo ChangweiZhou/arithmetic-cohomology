@@ -331,11 +331,11 @@ On X_σ the instances come from the local ones of `FaltingsThetaPic.lean` (`comp
 | layer | lines | risk | status |
 |---|---|---|---|
 | R1, R1′ | 0.6k | — | **done** |
-| R2 | 0.2k + 0.5–1k | low | Jac-level part done |
-| R3 | 1–2k | medium | |
+| R2 | 0.2k + 0.5–1k | low | **done** |
+| R3 | 1–2k | medium | **done** (0.35k) |
 | R4 | 1.5–3k | medium–high | |
-| R5 | 1.5–3k | medium | |
-| R6 | 1–2k | medium | |
+| R5 | 1.5–3k | medium | **done** (0.45k) |
+| R6 | 1–2k | medium | **done** (1.3k) |
 | R7 | 1.5–3k | high | |
 | R8 | 0.3k | low | |
 | R9a, R9 | 2–4k | medium | |
@@ -366,3 +366,46 @@ On X_σ the instances come from the local ones of `FaltingsThetaPic.lean` (`comp
 2. R5 (complex Stokes) and R6 (degree g). R6 is the first milestone the Faltings side can use (`ThetaPullbackDegree`).
 3. R4 and R7 (sum of zeros), then R8 (Jacobi inversion: field 3).
 4. R9a, R9, R10 (field 1), R11 (field 2), R12 (assembly and the X_σ corollaries).
+
+## 5. Progress (phase 2, 2026-10-31)
+
+**R2, R3 and R5 are done. R6 is done: `Σ ord = g` is proved, and `zeroDivisor` is built.**
+All of it holds on the abstract atlas. There is no `sorry` and no `axiom`. The audit
+`AxRiemann2.lean` covers 124 new declarations and shows the standard three axioms only.
+`AxRiemann1.lean` (58 declarations) was re-run after the rename below and is still clean.
+
+| layer | file(s) | main results |
+|---|---|---|
+| R2 (regularity) | `RiemannThetaDeriv.lean` | weighted theta series `thetaW` and `hasFDerivAt_thetaW`; `fderiv_riemannTheta_apply`; `differentiable_fderiv_riemannTheta_apply` (z ↦ Dθ(z)u is holomorphic; this avoids Hartogs); `localDbar_ofReal_im`; **`localDbar_thetaImCorr`** |
+| R3 | `RiemannPlanarResidue.lean`, `RiemannPlanarParts.lean` | `exists_analyticOnNhd_update` (removable singularities at finitely many points); `integral_localDbar_mul_inv_sub`; **`integral_localDbar_mul_logDeriv`** (argument principle with weight, cutoff form); `localDbar_mul`; **`integral_localDbar_mul_smooth`** (integration by parts) |
+| R5 | `RiemannStokes.lean`, `RiemannLocalize.lean`, `RiemannBump.lean` | **`sum_integral_dbar_mul_holForm_eq_zero`** (complex Stokes ∫_M ∂̄F∧ω = 0, from `formWedge_dForm_eq_zero`); `localDbar_comp_holo`; **`sum_partition_integral_eq_chart`** (localisation of 2-forms); `chartPull`, `chartSmooth_chartPull` |
+| R6 | `RiemannDegreeAux.lean` | `corrDensity` (∂̄G_k∧ω_k), its cocycle and continuity; **`sum_corrDensity_eq`** (= −πg, via `formInner_normalizedBasis`); `contDiffAt_thetaLogDerivCorr_comp` |
+| R6 | `RiemannZeroDisc.lean` | `ZeroDisc`, **`exists_zeroDiscs`** (pairwise disjoint chart discs with lifts and isolated zeros); bumps `bumpM` |
+| R6 | `RiemannDegreeLocal.lean`, `RiemannDegree.lean` | ∂̄ calculus; `contDiffAt_G_comp`, `localDbar_G_comp`; `psi`, `Fk`, `chartSmooth_re_F`/`_im_F`; **`localDbar_F_mul`** (pointwise ∂̄F_k ω_k = ∂̄G_k∧ω_k − Σ_q cutDensity_q); `cutDensity_cocycle`, `continuousOn_cutDensity`, `sum_integral_cutDensity` |
+| R6 | `RiemannDegreeChart.lean` | **`sum_integral_cutDensity_chart`** (= −π ord_q); **`sum_thetaPullbackOrderChain_eq_genus`**: `e ∈ goodSet → Σ_{q ∈ Z} thetaPullbackOrderChain p₀ e q = genus S`; `zeroMultiset`, **`zeroDivisor e he : Fin (genus S) → M`**, **`card_zeroDivisor_eq`** (each point occurs with its order: the multiplicity clause of `RiemannVanishingMult`) |
+
+**Rename.** In `RiemannLogDeriv.lean`, `thetaFactor` became `thetaAutFactor`, with `_ne_zero` and
+`hasFDerivAt_` renamed to match. The reason: another worker's untracked `Theta/Support/ThetaModularCharacterization.lean`
+declares `ArithCoh.Theta.thetaFactor`. Also `setIntegral_density_change_complex` became
+`setIntegral_density_change_cplx`, because the vendored `Surface/ChordPairing.lean` already declares that name.
+
+**Deliverable form (from the Faltings session).** R12 must state, on X_σ with `0 < genus`:
+
+* for **every** `NondegChainMarking m` and **every** base point `p₀`: `m.RiemannClassical p₀`;
+* for **every** proof `h : m.RiemannClassical p₀`: `RiemannVanishingMult h`.
+
+This is how the R12 signatures above are written. `riemannConstant h` is then identified with `κ₀` by
+`riemannConstant_unique`, so the vanishing statement does not depend on which `h` is given.
+
+**Next (R4/R7).** The R6 machinery carries over directly.
+
+* The derivative `∂_{e_k} AJ(D_e)` is the same cutoff/Stokes computation with `ω_j` in place of
+  `ω_k`. That is, `cutDensity` and `corrDensity` with mixed indices; `sum_corrDensity_eq` becomes
+  `Σ_l (Y⁻¹)_{kl} Y_{jl} = δ_{jk}`.
+* It also needs the parameter-dependent local sums `−π⁻¹ ∫ ∂̄χ_q h f_e′/f_e`. These require three things:
+  * that they are holomorphic in `e`, by differentiation under the integral, since the integrand is
+    supported on the fixed annulus where `f_e ≠ 0`;
+  * the tube-lemma statement that, for `e` near `e₀`, the zeros stay in the discs where `χ_q = 1`;
+  * integration by parts for `∫ ∂̄χ · H′`.
+* Then `isPreconnected_goodSet` gives `AJ(D_e) = [e] − κ₀`, and R8 (Jacobi inversion) follows from
+  `dense_goodSet` and compactness.

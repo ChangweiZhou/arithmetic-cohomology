@@ -5,9 +5,9 @@ import RequestProject.Theta.Support.RiemannCorr
 #print axioms ArithCoh.Theta.eventually_eq_zero_of_tendsto_periodLattice
 #print axioms ArithCoh.Theta.riemannTheta_add_periodLattice_fun
 #print axioms ArithCoh.Theta.hasFDerivAt_intLin
-#print axioms ArithCoh.Theta.thetaFactor
-#print axioms ArithCoh.Theta.thetaFactor_ne_zero
-#print axioms ArithCoh.Theta.hasFDerivAt_thetaFactor
+#print axioms ArithCoh.Theta.thetaAutFactor
+#print axioms ArithCoh.Theta.thetaAutFactor_ne_zero
+#print axioms ArithCoh.Theta.hasFDerivAt_thetaAutFactor
 #print axioms ArithCoh.Theta.riemannTheta_add_lattice'
 #print axioms ArithCoh.Theta.fderiv_riemannTheta_add_lattice
 #print axioms ArithCoh.Theta.thetaLogDeriv

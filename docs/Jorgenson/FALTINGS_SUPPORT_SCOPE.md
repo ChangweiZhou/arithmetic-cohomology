@@ -163,6 +163,16 @@ Layer R1/R2 is built. The files are `RequestProject/Theta/Support/{RiemannLift,R
 
 The audit is `AxRiemann1.lean`: 58 declarations, standard axioms only.
 
+**Update (phase 2).** Layers R2, R3, R5 and R6 are built: 124 more declarations, standard axioms only
+(`AxRiemann2.lean`). The new results are:
+
+* complex Stokes on the atlas;
+* the planar argument principle in cutoff form;
+* **`sum_thetaPullbackOrderChain_eq_genus`**: θ(AJ(·) − e) ≢ 0 has exactly g zeros counted with order;
+* `zeroDivisor` together with `card_zeroDivisor_eq`, which gives the multiplicity clause of `RiemannVanishingMult`.
+
+Still open: R4/R7 (AJ(D_e) = e − κ₀), and then R8–R12. See RIEMANN_THEOREM_PLAN.md §5.
+
 **Scope flag:** `RiemannClassical` is false in genus 0 (`not_riemannClassical_of_genus_eq_zero`). The
 deliverable is therefore `riemannClassical (hg : 0 < genus S)`.
 
