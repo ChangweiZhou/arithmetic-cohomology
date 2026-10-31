@@ -773,3 +773,28 @@ Built (lb.sh "Build completed successfully"; 44 declarations in `Theta/AuditMT5D
   abstract atlas (a smooth mean-zero Laplace solver, a global `∂̄*` scalar, `∫ ∂̄* ω = 0`); only Stokes/L² pieces exist there, so it does not
   fall out cheaply. Other compatible atlases of X_σ: transport via `genus_eq_of_compatible` would need a `SmoothRealForm` transfer (not written).
 - Remaining for MT5D on X_σ: only D4 (`DeRhamPeriodsExistSmooth`), now owned by the T6 marking worker.
+
+### Status (follow-up 8, theta lane): L1 real half, L1 ⇐ discreteness, D4 for non-degenerate markings
+
+Built: `Theta/Surface/MarkingExistenceLattice.lean` (7 s; lb.sh OK; audited in `Theta/AuditMT5D.lean`, 52 decls, standard axioms only).
+- **D4 for T6a's marking: done, and cheap without L1.** `ChainMarking.realPeriods_injective` (from (β)),
+  `NondegChainMarking.realPeriods_surjective` (dimension count with `card_eq_genus`),
+  `NondegChainMarking.deRhamPeriodsExistSmooth` (`ChainMarking.DeRhamPeriodsExistSmooth`: closed C^∞ — in fact `Re (f dz)` —
+  forms with any prescribed a/b periods), `deRhamPeriodsExistSmooth_of_genusEqMarkingCard` (symplectic version).
+  So for markings with `card κ = genus`, D4 holds; it was only ever open for degenerate markings.
+- **L1, real half (rank ≥ 2g): done on any compact, preconnected, nonempty atlas.** `eq_zero_of_re_loopPeriods`: a holomorphic form
+  whose loop periods all have zero real part is 0. Proof: `rePotential f p₀` (Re of ∫ along a chain from p₀) is well defined
+  (`rePotential_eq`, closing chains with `exists_chain_sub`), locally `const + Re F` with `F` a holomorphic primitive
+  (`rePotential_local`), continuous, attains its max; maximum principle for `|exp F|` makes it constant (`rePotential_const`);
+  then `exp F` is locally constant so `f = F' = 0`. No Hodge input needed.
+- **L1 ⇐ discreteness: done.** Prop `LoopPeriodsDiscrete S` (∃ ε > 0, a loop period with all `‖φ (finBasis j)‖ < ε` is 0) and
+  `loopLatticeRank_of_discrete : LoopPeriodsDiscrete S → LoopLatticeRank S` (span from the real half, rank from `ZLattice.rank`).
+
+**Continuation note (L1).** The only missing input of L1 is `LoopPeriodsDiscrete S` (rank ≤ 2g; equivalently finite generation of
+Λ plus injectivity of `Λ ⊗ ℝ → V*`). It is topological, not analytic. Built nowhere: Jorgenson's SurfacePeriodBounds only bound single
+segment periods. The X_σ route is ThetaFamily's `abelNormedIntegralPeriods` lattice (`AbelPeriodLattice.lean`: discrete, full rank, via
+`AbelPeriodFiniteGeneration` + `AbelCharacterRankBound`), but all 74 `ThetaFamily/Abel*` files are unbuilt, and a bridge is needed:
+`loopPeriods (complexFibrePartitionHolAtlas P) = (abelIntegralPeriods p).map (dual of complexFibreFormsEquivPartitionHolForms)`.
+Bridge outline: (⊆) a `ChartLoop` gives a based loop by `ChartChain.pathTo` plus a connecting path, and the chart-chain integral equals
+`abelPathIntegral` (subdivide each C¹ segment into chart discs; use local primitives as in `rePotential_local`); (⊇) every based
+loop is homotopic to a chart chain (Lebesgue-number subdivision) and `abelPathIntegral` is homotopy invariant (built in the Abel stack).

@@ -162,7 +162,7 @@ theorem arakelovSpecIncludeRight_surjective :
   obtain ⟨b, hb⟩ := hau.exists_right_inv
   refine ⟨a1 * b, ?_⟩
   dsimp only
-  rw [IsLocalization.mk'_eq_iff_eq_mul, ← ha1, ← ha2, ← map_mul, mul_assoc, mul_comm b a2, hb,
+  rw [IsLocalization.eq_mk'_iff_mul_eq, ← ha1, ← ha2, ← map_mul, mul_assoc, mul_comm b a2, hb,
     mul_one]
 
 /-- **`ρ_E` is surjective.** -/

@@ -1,6 +1,7 @@
 import RequestProject.Theta.Surface.PoincareDualObstruction
 import RequestProject.Theta.Surface.DolbeaultReduction
 import RequestProject.Theta.Surface.DolbeaultXSigma
+import RequestProject.Theta.Surface.MarkingExistenceLattice
 
 /-! Axiom audit for MT5D (theta lane, follow-up 6). -/
 
@@ -58,3 +59,12 @@ example : (⊤ : WithTop ℕ∞) = ω := rfl
 #print axioms ArithCoh.Theta.riemannBilinear_xSigma_of_deRhamPeriodsExistSmooth
 #print axioms ArithCoh.Theta.card_le_genus_xSigma_iff_deRhamPeriodsExistSmooth
 #check @ArithCoh.Theta.hodgeDecompositionExistsSmooth_xSigma
+-- T6 / L1 and D4 for non-degenerate chain markings (follow-up 8)
+#print axioms ArithCoh.Theta.ChainMarking.realPeriods_injective
+#print axioms ArithCoh.Theta.NondegChainMarking.realPeriods_surjective
+#print axioms ArithCoh.Theta.NondegChainMarking.deRhamPeriodsExistSmooth
+#print axioms ArithCoh.Theta.deRhamPeriodsExistSmooth_of_genusEqMarkingCard
+#print axioms ArithCoh.Theta.rePotential_local
+#print axioms ArithCoh.Theta.rePotential_const
+#print axioms ArithCoh.Theta.eq_zero_of_re_loopPeriods
+#print axioms ArithCoh.Theta.loopLatticeRank_of_discrete

@@ -269,4 +269,109 @@ theorem eq_zero_of_re_loopPeriods [CompactSpace M] [Nonempty M] (f : holForms S)
 
 end RealSpan
 
+/-! ### L1 from discreteness -/
+
+section Lattice
+
+variable [CompactSpace M] [T2Space M]
+
+variable (S) in
+/-- **Discreteness of the loop periods** (the remaining input of L1): a loop period that is
+uniformly small on the standard basis of `holForms S` is zero. -/
+def LoopPeriodsDiscrete : Prop :=
+  letI := holForms_finiteDimensional (S := S)
+  ∃ ε > 0, ∀ φ ∈ loopPeriods S,
+    (∀ j, ‖φ (Module.finBasis ℂ (holForms S) j)‖ < ε) → φ = 0
+
+/-- A real functional on `ℂⁿ` is `x ↦ Re (Σ cⱼ xⱼ)`. -/
+theorem realFunctional_eq {n : ℕ} (ℓ : (Fin n → ℂ) →ₗ[ℝ] ℝ) (x : Fin n → ℂ) :
+    ℓ x = (∑ j, (((ℓ (Pi.single j 1) : ℝ) : ℂ) - I * ((ℓ (Pi.single j I) : ℝ) : ℂ)) * x j).re := by
+  have hx : x = ∑ j, ((x j).re • (Pi.single j (1 : ℂ) : Fin n → ℂ) +
+      (x j).im • (Pi.single j I : Fin n → ℂ)) := by
+    funext k
+    simp only [Finset.sum_apply, Pi.add_apply, Pi.smul_apply, Pi.single_apply]
+    rw [Finset.sum_eq_single k (fun j _ hj => by simp [Ne.symm hj]) (by simp)]
+    simp only [if_true, Complex.real_smul, mul_one]
+    exact (Complex.re_add_im _).symm
+  conv_lhs => rw [hx]
+  simp only [map_sum, map_add, map_smul, smul_eq_mul, Complex.re_sum]
+  refine Finset.sum_congr rfl fun j _ => ?_
+  simp only [mul_re, sub_re, ofReal_re, mul_im, I_re, I_im, ofReal_im, sub_im]
+  ring
+
+variable [PreconnectedSpace M] [Nonempty M]
+
+/-- **L1 from discreteness**: a discrete loop-period group is free of rank `2 · genus S`. -/
+theorem loopLatticeRank_of_discrete (hD : LoopPeriodsDiscrete S) : LoopLatticeRank S := by
+  haveI := holForms_finiteDimensional (S := S)
+  set n := Module.finrank ℂ (holForms S)
+  set b := Module.finBasis ℂ (holForms S)
+  obtain ⟨ε, hε, hdisc⟩ := hD
+  let evH : (holForms S →ₗ[ℂ] ℂ) →+ (Fin n → ℂ) :=
+    { toFun := fun φ j => φ (b j), map_zero' := rfl, map_add' := fun _ _ => rfl }
+  have hinj : Function.Injective evH := by
+    intro φ ψ h
+    exact b.ext fun j => congrFun h j
+  let L : Submodule ℤ (Fin n → ℂ) := (loopPeriods S).toIntSubmodule.map evH.toIntLinearMap
+  have hmemL : ∀ φ ∈ loopPeriods S, evH φ ∈ L := fun φ hφ => Submodule.mem_map_of_mem hφ
+  haveI hLd : DiscreteTopology L := by
+    refine discreteTopology_iff_isOpen_singleton_zero.mpr ⟨ball 0 ε, isOpen_ball, ?_⟩
+    ext ⟨x, hx⟩
+    simp only [mem_preimage, mem_ball_zero_iff, mem_singleton_iff]
+    constructor
+    · intro hxε
+      obtain ⟨φ, hφ, rfl⟩ := Submodule.mem_map.1 hx
+      have h0 : φ = 0 := hdisc φ hφ fun j => lt_of_le_of_lt (norm_le_pi_norm (evH φ) j) hxε
+      apply Subtype.ext
+      change evH φ = 0
+      rw [h0, map_zero]
+    · intro h
+      have hx0 : x = 0 := congrArg Subtype.val h
+      rw [hx0]
+      simpa using hε
+  haveI hLz : IsZLattice ℝ L := by
+    refine ⟨?_⟩
+    by_contra hne
+    obtain ⟨ℓ, hℓ, hker⟩ := Submodule.exists_le_ker_of_lt_top _ (lt_top_iff_ne_top.2 hne)
+    set c : Fin n → ℂ := fun j => ((ℓ (Pi.single j 1) : ℝ) : ℂ) - I * ((ℓ (Pi.single j I) : ℝ) : ℂ)
+    set f : holForms S := ∑ j, c j • b j
+    have hf : ∀ γ : ChartLoop S, (chainIntegral S γ f).re = 0 := by
+      intro γ
+      have hγ : evH (chainIntegral S γ) ∈ Submodule.span ℝ (L : Set (Fin n → ℂ)) :=
+        Submodule.subset_span (hmemL _ (chainIntegral_mem_loopPeriods γ))
+      have h0 := hker hγ
+      rw [LinearMap.mem_ker, realFunctional_eq] at h0
+      rw [← h0, map_sum]
+      simp only [map_smul, smul_eq_mul]
+      rfl
+    have hf0 := eq_zero_of_re_loopPeriods f hf
+    have hc : ∀ j, c j = 0 := by
+      have := (Fintype.linearIndependent_iff.1 b.linearIndependent) c hf0
+      exact this
+    apply hℓ
+    refine LinearMap.ext fun x => ?_
+    rw [realFunctional_eq]
+    simp only [LinearMap.zero_apply]
+    change (∑ j, c j * x j).re = 0
+    simp [hc]
+  -- the rank
+  have hrank : Module.finrank ℤ L = 2 * genus S := by
+    rw [ZLattice.rank ℝ L, Module.finrank_pi_fintype, Finset.sum_const, Finset.card_univ,
+      Fintype.card_fin, Complex.finrank_real_complex, smul_eq_mul, genus]
+    ring
+  haveI := ZLattice.module_finite ℝ L
+  haveI := ZLattice.module_free ℝ L
+  let bL := Module.finBasisOfFinrankEq ℤ L hrank
+  let e₀ : loopPeriods S →+ L :=
+    { toFun := fun φ => ⟨evH (φ : holForms S →ₗ[ℂ] ℂ), hmemL _ φ.2⟩
+      map_zero' := Subtype.ext (map_zero evH)
+      map_add' := fun φ ψ => Subtype.ext (map_add evH (φ : holForms S →ₗ[ℂ] ℂ) ψ) }
+  have he : Function.Bijective e₀ := by
+    refine ⟨fun φ ψ h => Subtype.ext (hinj (congrArg Subtype.val h)), fun ⟨x, hx⟩ => ?_⟩
+    obtain ⟨φ, hφ, rfl⟩ := Submodule.mem_map.1 hx
+    exact ⟨⟨φ, hφ⟩, rfl⟩
+  exact ⟨bL.map (AddEquiv.ofBijective e₀ he).toIntLinearEquiv.symm⟩
+
+end Lattice
+
 end ArithCoh.Theta

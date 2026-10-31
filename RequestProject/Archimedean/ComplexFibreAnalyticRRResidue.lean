@@ -289,4 +289,261 @@ theorem complexFibreRRTr_localDbar {i : I} {h : ℂ → ℂ} (hh : ContDiff ℝ 
     exact complexFibreRR_localDbar_eventually_zero_of_eventuallyEq
       (complexFibreRRTr_eventually_zero hc hsub hz hK)
 
+/-! ### The cutoff section `(1 - Σ χ_q) f u` -/
+
+section CutoffSection
+
+variable {S : Finset (ComplexRationalPoint C σ)} (dat : ComplexFibreRRPointCharts C σ hSmooth S)
+
+/-- `Σ_q χ_q`, transported to the chart `j`. -/
+def complexFibreRRCutoffSum (j : I) (z : ℂ) : ℂ :=
+  ∑ a : S, complexFibreRRTr C σ hSmooth (dat.chart a.val) (dat.cutoff a.val) j z
+
+theorem complexFibreRRCutoff_contDiff (q : ComplexRationalPoint C σ) :
+    ContDiff ℝ ∞ (⇑(dat.cutoff q)) := (dat.cutoff q).contDiff
+
+theorem complexFibreRRCutoff_tsupport_target (q : ComplexRationalPoint C σ) :
+    tsupport (⇑(dat.cutoff q)) ⊆ (φ (dat.chart q)).target :=
+  (dat.cutoff_tsupport q).trans (dat.ball_sub_target q)
+
+theorem complexFibreRRCutoffSum_transition {j k : I} {z : ℂ}
+    (hz : z ∈ ((φ j).symm.trans (φ k)).source) :
+    complexFibreRRCutoffSum dat j z = complexFibreRRCutoffSum dat k (((φ j).symm.trans (φ k)) z) :=
+  Finset.sum_congr rfl fun a _ => complexFibreRRTr_transition _ _ hz
+
+theorem complexFibreRRCutoffSum_contDiffAt {j : I} {z : ℂ} (hz : z ∈ (φ j).target) :
+    ContDiffAt ℝ ∞ (complexFibreRRCutoffSum dat j) z := by
+  unfold complexFibreRRCutoffSum
+  exact ContDiffAt.sum fun a _ => complexFibreRRTr_contDiffAt
+    (complexFibreRRCutoff_contDiff dat a.val) (dat.cutoff a.val).hasCompactSupport
+    (complexFibreRRCutoff_tsupport_target dat a.val) hz
+
+/-- The physical image of the cutoff support of `q` avoids every other point of `S`. -/
+theorem complexFibreRR_not_mem_cutoffImage {q p : ComplexRationalPoint C σ} (hq : q ∈ S)
+    (hp : p ∈ S) (hne : p ≠ q) :
+    p ∉ (φ (dat.chart q)).symm '' tsupport (⇑(dat.cutoff q)) := by
+  rintro ⟨y, hy, hyp⟩
+  exact dat.symm_ne_of_mem_ball hq hp
+    (Metric.ball_subset_closedBall (dat.cutoff_tsupport q hy)) hne hyp
+
+/-- Near a point of `S`, `Σ_q χ_q = 1`. -/
+theorem complexFibreRRCutoffSum_eventually_one {j : I} {z : ℂ} (hz : z ∈ (φ j).target)
+    (hp : (φ j).symm z ∈ S) :
+    ∀ᶠ w in 𝓝 z, complexFibreRRCutoffSum dat j w = 1 := by
+  classical
+  set p := (φ j).symm z
+  have hzT : z ∈ ((φ j).symm.trans (φ (dat.chart p))).source := ⟨hz, dat.mem p⟩
+  have hTz : ((φ j).symm.trans (φ (dat.chart p))) z = dat.centre p := rfl
+  have hcT : Tendsto ((φ j).symm.trans (φ (dat.chart p))) (𝓝 z) (𝓝 (dat.centre p)) := by
+    have := ((φ j).symm.trans (φ (dat.chart p))).continuousAt hzT
+    rwa [ContinuousAt, hTz] at this
+  have hone : ∀ᶠ w in 𝓝 z, complexFibreRRTr C σ hSmooth (dat.chart p) (dat.cutoff p) j w = 1 := by
+    filter_upwards [complexFibreRRTr_eventually_comp hzT,
+      hcT.eventually (dat.cutoff_eq_one_centre p)] with w hw hw1
+    rw [hw, hw1]
+  have hzero : ∀ a : S, a.val ≠ p → ∀ᶠ w in 𝓝 z,
+      complexFibreRRTr C σ hSmooth (dat.chart a.val) (dat.cutoff a.val) j w = 0 := fun a ha =>
+    complexFibreRRTr_eventually_zero (dat.cutoff a.val).hasCompactSupport
+      (complexFibreRRCutoff_tsupport_target dat a.val) hz
+      (complexFibreRR_not_mem_cutoffImage dat a.property hp (Ne.symm ha))
+  have hall : ∀ᶠ w in 𝓝 z, ∀ a ∈ (Finset.univ : Finset S),
+      complexFibreRRTr C σ hSmooth (dat.chart a.val) (dat.cutoff a.val) j w =
+        if a = ⟨p, hp⟩ then 1 else 0 := by
+    rw [Finset.eventually_all]
+    intro a _
+    by_cases ha : a = ⟨p, hp⟩
+    · subst ha
+      filter_upwards [hone] with w hw
+      rw [if_pos rfl]
+      exact hw
+    · have ha' : a.val ≠ p := fun h => ha (Subtype.ext h)
+      filter_upwards [hzero a ha'] with w hw
+      rw [if_neg ha]
+      exact hw
+  filter_upwards [hall] with w hw
+  rw [complexFibreRRCutoffSum, Finset.sum_congr rfl hw, Finset.sum_ite_eq']
+  simp
+
+variable {D : ComplexFibreAnalyticDivisor C σ} (hS : ∀ q, D q ≠ 0 → q ∈ S)
+  (f : complexFibreAnalyticLSubmodule C σ hSmooth D)
+include hS
+
+theorem complexFibreRR_L_analyticAt {j : I} {z : ℂ} (hz : z ∈ (φ j).target)
+    (hzS : (φ j).symm z ∉ S) : AnalyticAt ℂ (f.val j) z :=
+  f.property.1 j z hz (by
+    by_contra h
+    exact hzS (hS _ h))
+
+/-- The coefficient of the cutoff section. -/
+def complexFibreRRCutoffCoeff (j : I) (z : ℂ) : ℂ :=
+  (1 - complexFibreRRCutoffSum dat j z) * (f.val j z * u j z)
+
+omit hS in
+theorem complexFibreRRCutoffCoeff_eventually_zero {j : I} {z : ℂ} (hz : z ∈ (φ j).target)
+    (hp : (φ j).symm z ∈ S) :
+    complexFibreRRCutoffCoeff dat f j =ᶠ[𝓝 z] fun _ => (0 : ℂ) := by
+  filter_upwards [complexFibreRRCutoffSum_eventually_one dat hz hp] with w hw
+  rw [complexFibreRRCutoffCoeff, hw, sub_self, zero_mul]
+
+theorem complexFibreRRCutoffCoeff_contDiffOn (j : I) :
+    ContDiffOn ℝ ∞ (complexFibreRRCutoffCoeff dat f j) (φ j).target := by
+  intro z hz
+  apply ContDiffAt.contDiffWithinAt
+  by_cases hp : (φ j).symm z ∈ S
+  · exact contDiffAt_const.congr_of_eventuallyEq
+      (complexFibreRRCutoffCoeff_eventually_zero dat f hz hp)
+  · have hf := (complexFibreRR_L_analyticAt hS f hz hp).restrictScalars (𝕜 := ℝ)
+    have hu := ((complexFibreCanonicalUnitCoefficient_analyticOnNhd C σ hSmooth j z
+      hz).restrictScalars (𝕜 := ℝ))
+    exact (contDiffAt_const.sub (complexFibreRRCutoffSum_contDiffAt dat hz)).mul
+      (hf.contDiffAt.mul hu.contDiffAt)
+
+/-- **The cutoff section** `(1 - Σ χ_q) f u`, an actual global smooth section. -/
+def complexFibreRRCutoffSection : complexFibreOpenSmoothLineZeroSubmodule C σ hSmooth O ⊤ := by
+  refine ⟨fun j z => complexFibreRRCutoffCoeff dat f j z.val, fun j => ?_, ?_⟩
+  · exact ⟨complexFibreRRCutoffCoeff dat f j,
+      (complexFibreRRCutoffCoeff_contDiffOn dat hS f j).mono (fun _ hz => hz.1), fun _ => rfl⟩
+  · intro j k z hz
+    have hjk : z ∈ ((φ j).symm.trans (φ k)).source := ⟨hz.1.1, hz.2.1⟩
+    change complexFibreRRCutoffCoeff dat f j z =
+      complexFibreLineFrameCoefficient C σ hSmooth O j k z *
+        complexFibreRRCutoffCoeff dat f k (((φ j).symm.trans (φ k)) z)
+    rw [complexFibreRRCutoffCoeff, complexFibreRRCutoffCoeff,
+      complexFibreRRCutoffSum_transition dat hjk, f.property.2.2.1 j k z hjk,
+      complexFibreCanonicalUnitCoefficient_overlap C σ hSmooth j k z hjk]
+    ring
+
+/-- The chart coefficient `-∂̄χ_q · f u` of the boundary form. -/
+def complexFibreRRResidueCoeff (a : S) : ℂ → ℂ :=
+  fun w => localDbar (dat.cutoff a.val) w *
+    (-(f.val (dat.chart a.val) w * u (dat.chart a.val) w))
+
+theorem complexFibreRR_ball_analytic (a : S) {w : ℂ}
+    (hw : w ∈ Metric.ball (dat.centre a.val) (dat.rad a.val)) (hwz : w ≠ dat.centre a.val) :
+    AnalyticAt ℂ (fun x => -(f.val (dat.chart a.val) x * u (dat.chart a.val) x)) w := by
+  have hwt := dat.ball_sub_target a.val hw
+  have hnS : (φ (dat.chart a.val)).symm w ∉ S := by
+    intro hS'
+    by_cases heq : (φ (dat.chart a.val)).symm w = a.val
+    · apply hwz
+      rw [← (φ (dat.chart a.val)).right_inv hwt, heq]
+    · exact dat.symm_ne_of_mem_ball a.property hS' (Metric.ball_subset_closedBall hw) heq rfl
+  exact ((complexFibreRR_L_analyticAt hS f hwt hnS).mul
+    (complexFibreCanonicalUnitCoefficient_analyticOnNhd C σ hSmooth _ w hwt)).neg
+
+/-- The boundary chart forms. -/
+def complexFibreRRResidueForms : ComplexFibreRRChartForms C σ hSmooth S where
+  chart a := dat.chart a.val
+  coeff := complexFibreRRResidueCoeff dat f
+  smooth a := complexFibreRR_cutoffProduct_contDiff (dat.cutoff a.val)
+    (dat.cutoff_eq_one_centre a.val) (fun w hw hwz => complexFibreRR_ball_analytic dat hS f a hw hwz)
+  compact a := complexFibreRR_cutoffProduct_hasCompactSupport (dat.cutoff a.val) _
+  supp a := (complexFibreRR_cutoffProduct_tsupport (dat.cutoff a.val) _).trans
+    (dat.ball_sub_target a.val)
+
+/-- **`∂̄` of the cutoff section.** -/
+theorem complexFibreRRCutoffCoeff_localDbar {j : I} {z : ℂ} (hz : z ∈ (φ j).target) :
+    localDbar (complexFibreRRCutoffCoeff dat f j) z =
+      ∑ a : S, complexFibreMLFormCoeff C σ hSmooth (dat.chart a.val)
+        (complexFibreRRResidueCoeff dat f a) j z := by
+  classical
+  by_cases hp : (φ j).symm z ∈ S
+  · rw [complexFibreRR_localDbar_eventually_zero_of_eventuallyEq
+      (complexFibreRRCutoffCoeff_eventually_zero dat f hz hp)]
+    symm
+    refine Finset.sum_eq_zero fun a _ => ?_
+    by_cases hs : (φ j).symm z ∈ (φ (dat.chart a.val)).source
+    · rw [complexFibreMLFormCoeff, if_pos hs]
+      have hzero : localDbar (dat.cutoff a.val) ((φ (dat.chart a.val)) ((φ j).symm z)) = 0 := by
+        by_cases ha : (φ j).symm z = a.val
+        · rw [ha]
+          exact (complexFibreRR_localDbar_eventually_zero (dat.cutoff a.val)
+            (dat.cutoff_eq_one_centre a.val)).self_of_nhds
+        · have hns : (φ (dat.chart a.val)) ((φ j).symm z) ∉ tsupport (⇑(dat.cutoff a.val)) := by
+            intro hm
+            exact complexFibreRR_not_mem_cutoffImage dat a.property hp ha
+              ⟨_, hm, (φ (dat.chart a.val)).left_inv hs⟩
+          change chartDbar _ (dat.cutoff a.val) _ = 0
+          exact image_eq_zero_of_notMem_tsupport (fun hm =>
+            hns ((chartDbar _ (dat.cutoff a.val)).tsupport_subset hm))
+      simp only [complexFibreRRResidueCoeff, hzero, zero_mul, mul_zero]
+    · rw [complexFibreMLFormCoeff, if_neg hs]
+  · have hf := complexFibreRR_L_analyticAt hS f hz hp
+    have hu := complexFibreCanonicalUnitCoefficient_analyticOnNhd C σ hSmooth j z hz
+    have hB : HasDerivAt (fun w => f.val j w * u j w) (deriv (fun w => f.val j w * u j w) z) z :=
+      (hf.mul hu).differentiableAt.hasDerivAt
+    have hA : DifferentiableAt ℝ (fun w => 1 - complexFibreRRCutoffSum dat j w) z :=
+      (contDiffAt_const.sub (complexFibreRRCutoffSum_contDiffAt dat hz)).differentiableAt
+        (by simp)
+    have hmul := localDbar_mul_of_hasDerivAt hA hB
+    change localDbar (fun w => (1 - complexFibreRRCutoffSum dat j w) *
+      (f.val j w * u j w)) z = _
+    rw [hmul]
+    have hdiff : ∀ a ∈ (Finset.univ : Finset S), DifferentiableAt ℝ
+        (complexFibreRRTr C σ hSmooth (dat.chart a.val) (dat.cutoff a.val) j) z :=
+      fun a _ => (complexFibreRRTr_contDiffAt (complexFibreRRCutoff_contDiff dat a.val)
+        (dat.cutoff a.val).hasCompactSupport (complexFibreRRCutoff_tsupport_target dat a.val)
+        hz).differentiableAt (by simp)
+    have hA' : localDbar (fun w => 1 - complexFibreRRCutoffSum dat j w) z =
+        -∑ a : S, localDbar
+          (complexFibreRRTr C σ hSmooth (dat.chart a.val) (dat.cutoff a.val) j) z := by
+      unfold localDbar complexFibreRRCutoffSum
+      rw [fderiv_const_sub, fderiv_fun_sum hdiff, map_neg, map_sum]
+    rw [hA', neg_mul, Finset.sum_mul, ← Finset.sum_neg_distrib]
+    refine Finset.sum_congr rfl fun a _ => ?_
+    rw [complexFibreRRTr_localDbar (complexFibreRRCutoff_contDiff dat a.val)
+      (dat.cutoff a.val).hasCompactSupport (complexFibreRRCutoff_tsupport_target dat a.val) hz,
+      complexFibreMLFormCoeff]
+    by_cases hs : (φ j).symm z ∈ (φ (dat.chart a.val)).source
+    · have hzT : z ∈ ((φ j).symm.trans (φ (dat.chart a.val))).source := ⟨hz, hs⟩
+      rw [if_pos hs, if_pos hs, f.property.2.2.1 j _ z hzT,
+        complexFibreCanonicalUnitCoefficient_overlap C σ hSmooth j _ z hzT]
+      simp only [complexFibreRRResidueCoeff, complexFibreFormFrameCoefficient]
+      rfl
+    · rw [if_neg hs, if_neg hs, zero_mul, neg_zero]
+
+theorem complexFibreRRCutoffSection_dbar :
+    complexFibreOpenLineDbar C σ hSmooth O ⊤ (complexFibreRRCutoffSection dat hS f) =
+      (complexFibreRRResidueForms dat hS f).form := by
+  apply Subtype.ext
+  funext j z
+  have hz : z.val ∈ (φ j).target := z.property.1
+  rw [complexFibreOpenLineDbar_apply_of_representative C σ hSmooth O ⊤ _ j
+    (complexFibreRRCutoffCoeff dat f j) z.val (fun _ => rfl) z.property]
+  rw [ComplexFibreRRChartForms.form, Submodule.coe_sum, Finset.sum_apply, Finset.sum_apply]
+  change form01 (localDbar (complexFibreRRCutoffCoeff dat f j) z.val) = _
+  rw [complexFibreRRCutoffCoeff_localDbar dat hS f hz]
+  simp only [form01, Finset.sum_smul]
+  rfl
+
+/-- **The residue theorem on `X_σ`.** For `f ∈ L(D)` with `supp D ⊆ S` and every holomorphic
+one-form `θ`, `Σ_{q ∈ S} ∫ ∂̄χ_q · f · θ = 0` in the charts `i_q`. -/
+theorem complexFibreRR_residue_theorem (θ : Forms) :
+    ∑ a : S, ∫ w, localDbar (dat.cutoff a.val) w *
+      (f.val (dat.chart a.val) w * θ.val (dat.chart a.val) w) = 0 := by
+  set t := (complexFibreComplementaryUnitCorrectionEquiv C σ hSmooth).symm θ
+  have ht : ∀ i w, θ.val i w = u i w * t.val i w := by
+    intro i w
+    have := congrArg (fun η : Forms => η.val i w)
+      ((complexFibreComplementaryUnitCorrectionEquiv C σ hSmooth).apply_symm_apply θ)
+    exact this.symm
+  have h := complexFibreRR_residue_sum_eq_zero (complexFibreRRResidueForms dat hS f)
+    (complexFibreRRCutoffSection dat hS f) (complexFibreRRCutoffSection_dbar dat hS f) t
+  rw [ComplexFibreRRChartForms.pairing] at h
+  have hpt : ∀ a : S, (∫ w, t.val (dat.chart a.val) w *
+      complexFibreRRResidueCoeff dat f a w) =
+      -∫ w, localDbar (dat.cutoff a.val) w *
+        (f.val (dat.chart a.val) w * θ.val (dat.chart a.val) w) := by
+    intro a
+    rw [← integral_neg]
+    congr 1
+    funext w
+    rw [ht]
+    simp only [complexFibreRRResidueCoeff]
+    ring
+  simp only [complexFibreRRResidueForms, hpt, Finset.sum_neg_distrib, neg_eq_zero] at h
+  exact h
+
+end CutoffSection
+
 end ArithCoh.Archimedean
