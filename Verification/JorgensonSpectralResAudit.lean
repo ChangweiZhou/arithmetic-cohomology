@@ -1,0 +1,9 @@
+import RequestProject.Jorgenson.Gluing.SpectralResidualFibre
+
+#print axioms ArithCoh.Jorgenson.Gluing.SpectralInputs.complexFibrePartitionHeatAreaIntegral_re_pos
+#print axioms ArithCoh.Jorgenson.Gluing.SpectralInputs.atlas_infinite_index
+#print axioms ArithCoh.Jorgenson.Gluing.SpectralInputs.exists_sameTrace_small
+#print axioms ArithCoh.Jorgenson.Gluing.SpectralInputs.twoCircle_dirichletDense
+#print axioms ArithCoh.Jorgenson.Gluing.SpectralInputs.twoCircle_kreinSpectralInputs
+#print axioms ArithCoh.Jorgenson.Gluing.SpectralInputs.nsFibre_kreinSpectralInputs
+#print axioms ArithCoh.Jorgenson.Gluing.SpectralInputs.nsFibre_kreinSpectralInputs_uncond
