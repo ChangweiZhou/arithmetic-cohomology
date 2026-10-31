@@ -20,6 +20,12 @@ Updated 2026-10-28 for `codex/mumford-branch` (newest entry first; the 2026-10-1
 This page is the branch's current navigation and proof-boundary summary;
 dated reports remain historical evidence.
 
+## Claude worker wF1, 2026-10-31: E09C, chart rings R[x,y]/(xy − ϖⁿ)
+
+Proved (standard axioms; receipt `verification/universal_weierstrass/RECEIPT_2026-10-31_E09C_chart.txt`, audit
+`Verification/DeligneE09CAudit.lean`), `Deligne/FRR/E09Chart.lean`: (ϖ,x,y) = (x,y) on R[x,y]/(xy − ϖ); xy − ϖⁿ ∈ (ϖ,x,y)² for n ≥ 2;
+the n resolution chart maps R[x,y]/(xy − ϖⁿ) → R[u,v]/(uv − ϖ). Session-5 handoff in `docs/FALTINGS_FRR_ROWS.md`.
+
 ## Claude worker wF1, 2026-10-31: C01P, C01 adjunction identity on FRR's pairing
 
 Proved (standard axioms; receipt `verification/universal_weierstrass/RECEIPT_2026-10-31_C01P_pairing.txt`, audit

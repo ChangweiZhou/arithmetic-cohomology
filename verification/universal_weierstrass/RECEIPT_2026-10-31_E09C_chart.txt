@@ -1,0 +1,28 @@
+# Receipt (targeted: the listed modules' oleans were deleted and rebuilt)
+date_utc: 2026-10-31T17:14:18Z
+git_head_before_commit: 378d1b5809819543c561aa0f5fa52feaa6124a7d
+lean: Lean (version 4.28.0, x86_64-unknown-linux-gnu, commit 7e01a1bf5c70fc6167d49c345d3bf80596e9a79b, Release)
+mathlib checkout HEAD: 8f9d9cff6bd728b17a24e163c9402775d9e6a365
+
+## sha256 of checked sources
+efed5c93c6c7c2ae2e39dc9428add6540872efc1df3f0712575916dd3578bb21  RequestProject/Deligne/FRR/E09Chart.lean
+cbe4727d778216e930133d7c02c2274f7ce6c7942f5fe0d138a9ba76eb630b9e  Verification/DeligneE09CAudit.lean
+
+## command 1: lake build RequestProject.Deligne.FRR.E09Chart
+✔ [1474/1474] Built RequestProject.Deligne.FRR.E09Chart (3.6s)
+Build completed successfully (1474 jobs).
+exit_code: 0
+
+## command 2: lake env lean Verification/DeligneE09CAudit.lean
+'ArithCoh.Deligne.FRR.frrChartRel_mem_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrChart_origin_eq_xy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrChartBlowup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrChartBlowup_x' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrChartBlowup_y' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit_code: 0
+
+## source scan: grep -nwE sorry|admit|axiom|unsafe|implemented_by|native_decide (lines containing #print axioms removed)
+(no matches)
+
+## axiom check: every '#print axioms' line is within [propext, Classical.choice, Quot.sound]
+(all within)

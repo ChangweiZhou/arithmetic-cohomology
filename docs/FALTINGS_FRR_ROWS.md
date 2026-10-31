@@ -191,6 +191,13 @@ Still OPEN (no hypothesis is used in place of these; nothing above assumes them)
   `faltingsNoetherNodeCount C v = v(Δ_min)`. Needs a scheme model glued from charts R[x,y]/(xy − ϖ) (or blow-ups).
   Needs blow-ups (not available) or a direct model; also the existence of the Tate parameter (v(j) < 0 ⇒ the curve
   is a Tate curve over the completion, up to a quadratic twist in the non-split case).
+- E09 chart rings (milestone E09C, receipt `verification/universal_weierstrass/RECEIPT_2026-10-31_E09C_chart.txt`, audit
+  `Verification/DeligneE09CAudit.lean`, standard axioms), `RequestProject/Deligne/FRR/E09Chart.lean`: `frrChartRel ϖ n = xy − ϖⁿ`,
+  `frrChart ϖ n = R[x,y]/(xy − ϖⁿ)`; `frrChart_origin_eq_xy` ((ϖ, x, y) = (x, y) in R[x,y]/(xy − ϖ): two-generated origin ideal);
+  `frrChartRel_mem_sq` (n ≥ 2 ⇒ xy − ϖⁿ ∈ (ϖ, x, y)², the node of thickness n is not regular); `frrChartBlowup ϖ n i hi hin`, the i-th
+  resolution chart `R[x,y]/(xy − ϖⁿ) → R[u,v]/(uv − ϖ)`, x ↦ uⁱvⁱ⁻¹, y ↦ uⁿ⁻ⁱvⁿ⁻ⁱ⁺¹ (`frrChartBlowup_x/_y`). Still OPEN on the
+  E09 local side: Krull dimension 2 of the localized chart (so spanFinrank 2 = dim gives FRR's regularity), the transition isomorphisms
+  B_i[1/v] ≅ B_{i+1}[1/u], and the scheme gluing of the n charts with the Weierstrass chart (the n-gon, n nodes).
 - (c) gluing over B to an instance of FRR's `ArithCoh.Faltings.Noether.FaltingsMumfordInput C lam1 lam2 μ` at g = 1
   (field `ord : ∀ v, faltingsNoetherSectionOrd (faltingsMumfordLine lam1 lam2) s v = faltingsNoetherNodeCount C v`,
   rr/FaltingsIfaceMumford.lean); at g = 1, λ₂ = λ₁ so the Mumford line is λ₁^{⊗12}. No FRR Prop is closed by `exact`
@@ -479,3 +486,26 @@ byte-identical to `codex/mumford-branch`), with no prebuilt oleans anywhere on t
 byte-identical scratch build of that closure does not fit the available disk (~5.5 GB) and the one-process limit, so the
 adapter needs a machine with an FRR build (or FRR building it in-tree).
 
+
+## wF1 · handoff (session 5, 2026-10-31)
+
+Done (all pushed to `codex/mumford-branch`):
+- A02P (`hpos`): `RequestProject/Deligne/FRR/A02DegreePos.lean`; consumer patch `docs/consumer_patches/FaltingsZetaHorizontalDegreePos.lean`
+  closes FRR's `FaltingsZetaHorizontalDegreePos` (rr/FaltingsZetaIrreducible.lean:129 at `0e6d5f1c2`, shape matched) and A02's `hpos`.
+- C01P: `RequestProject/Deligne/FRR/C01Pairing.lean`; compiled bridge `docs/consumer_patches/FaltingsC01PairingBridge.lean`; uncompiled
+  `docs/consumer_patches/FaltingsC01VerticalAdjunction.lean` (FRR's confirmed C01 shape, χ via FRR's `originalVerticalComponent_anyLine_eulerDimension`).
+- E09C: chart rings `R[x,y]/(xy − ϖⁿ)` and the n resolution chart maps (§ E09).
+Open (exact):
+- A02 `g`/`heff`: a nonzero section of O(K)|_{X_K} on FRR's X_K (needs `ArakelovAlgebraicSerreDualityRank`, A06's worker).
+- C01: nothing on our side; FRR must compile rr/FaltingsRRVerticalRestrictionIntersection.lean and
+  rr/FaltingsRRVerticalCanonicalCorrection.lean (headed SOURCE ONLY / UNCOMPILED), then the adapter.
+- E09: dim 2 of the localized chart, transition isomorphisms, the scheme gluing (n-gon), π_*ω free (a'), the gluing (c) into
+  `FaltingsMumfordInput`; Tate-parameter existence (v(j) < 0 ⇒ Tate curve up to quadratic twist).
+- Item 4, `FaltingsZetaGenericCurveFacts` (rr/FaltingsZetaCorollary.lean:105; fields `h0_unit`, `serre`, `clifford`, all on FRR's actual
+  `originalHRRank` of X_K): NOT started. None of the three is provable on our side without a comparison of FRR's `HR` on X_K with a model
+  we control: `h0_unit` needs Γ(X_K, O) = K (proper + geometrically integral X_K: Γ is a finite field extension of K, geometrically a
+  field ⇒ K); `serre` needs Serre duality on X_K (the same input as A02 `g`/`heff`, i.e. `ArakelovAlgebraicSerreDualityRank`) plus
+  h⁰ = 0 in negative degree (H⁰(O(D)) = {f : D + div f ≥ 0} for FRR's `divisorSheaf`); `clifford` additionally needs, for effective D, E
+  with h⁰ > 0, h⁰(D) + h⁰(E) ≤ h⁰(D + E) + 1 (multiplication of sections; over a non-algebraically-closed K one first base-changes to K̄,
+  which needs flat base change of `originalHRRank` — the A05/X03 rows give this for O_K'), then h⁰(D) + h⁰(K − D) ≤ h⁰(K) + 1 = g + 1 and
+  RR. On a `P1Cover` model, `serre` follows from `frrC01_riemannRoch` with h⁰ = 0 in negative degree (not yet proved for `P1Cover`).
