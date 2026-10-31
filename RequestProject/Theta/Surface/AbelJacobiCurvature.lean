@@ -102,10 +102,8 @@ theorem laplacian_log_thetaNormJac_abelJacobi (m : NondegChainMarking S κ) (p�
     exact ((hF _ ht).differentiableAt.comp t (differentiableAt_id.const_add z)).add_const e
   have hLa : AnalyticAt ℂ L 0 := Complex.analyticAt_iff_eventually_differentiableAt.2 hLd
   have hderiv : deriv L 0 = fun j => (m.normalizedBasis j).1 i z := by
-    have h1 := (hF (z + 0) (by simpa using Metric.mem_ball_self hr)).comp_add_const 0 z
-    simp only [add_zero] at h1
     have h2 : HasDerivAt (fun t => F (z + t)) (fun j => (m.normalizedBasis j).1 i z) 0 := by
-      have := (hF z (Metric.mem_ball_self hr)).comp (0 : ℂ) ((hasDerivAt_id (0 : ℂ)).const_add z)
+      have := (hF (z + 0) (by simpa using Metric.mem_ball_self hr)).comp_const_add z 0
       simpa using this
     exact (h2.add_const e).deriv
   have hθL : riemannTheta m.periodMatrix (L 0) ≠ 0 := by
@@ -122,7 +120,7 @@ theorem laplacian_log_thetaNormJac_abelJacobi (m : NondegChainMarking S κ) (p�
       have hc : Continuous fun t : ℂ => z + t := continuous_const.add continuous_id
       exact hc.continuousAt.preimage_mem_nhds (by simpa using Metric.ball_mem_nhds z hr)
     filter_upwards [this] with t ht
-    rw [hAJ _ ht, ← map_add]
+    rw [hAJ _ ht, ← map_add (Jac.mk m.periodMatrix)]
     rfl
   rw [(laplacian_congr_nhds hev).self_of_nhds, laplacian_log_thetaNorm_comp m.isSiegel hLa hθL,
     hderiv]
