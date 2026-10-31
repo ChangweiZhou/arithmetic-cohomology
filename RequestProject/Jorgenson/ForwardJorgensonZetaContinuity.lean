@@ -28,7 +28,10 @@ then ζ_ℓ'(0) → ζ'(0).
 `derivValue_sub`: the value is additive, so relative determinants of compact
 pairs are differences of determinants (the compact case of Proposition 3.10).
 
-`theorem_3_12`: the conclusion of Theorem 3.12 from these heat-kernel inputs.
+`theorem_3_12`: the ℓ → 0 step of Theorem 3.12 from these heat-kernel inputs. Its endpoint
+is the **cusped** limit pair (Theorem 4.1), not the compact normalizations. The compact
+metrics enter only through cusp erasing (Theorem 4.2 plus r-independence; see
+`ForwardJorgensonCitedInputs.lean`).
 -/
 
 @[expose] public noncomputable section
@@ -136,13 +139,30 @@ theorem derivValue_sub {F₁ F₀ : ℝ → ℝ} {b₁ c₁ b₀ c₀ : ℝ}
   rw [this, integral_sub h₁ h₀]
   ring
 
-/-- **Theorem 3.12** from the §4 heat-kernel inputs. Along the degeneration, the
-relative S-heat trace (Definition 4.4; with h⁰ = 0 no zero modes are subtracted)
-F_ℓ = Tr(K_{µ₁,ℓ}; K_{µ₀,ℓ})[S] satisfies uniform control (Theorems 4.1, 4.3, 4.5)
-and converges pointwise, with converging coefficients, to the difference of the
-compact S-heat traces of the normalizations (Theorem 4.2 and Proposition 3.10's
-analogue for S). Then the relative log-determinants
-log det*Δ_rel,ℓ = -ζ_ℓ'(0) converge to log det Δ_{S,µ₁'} - log det Δ_{S,µ₀'}. -/
+/-- **Theorem 3.12, ℓ → 0 step (cusped endpoint)**, from the §4 heat-kernel inputs. Along
+the degeneration, the relative S-heat trace (with h⁰ = 0 no zero modes are subtracted)
+F_ℓ = Tr(K_{µ₁,ℓ}; K_{µ₀,ℓ})[S] satisfies uniform control (Theorems 4.1, 4.3, 4.5) and
+converges pointwise, with converging coefficients, to the S-heat trace of the **cusped**
+limit pair (X₁, µ₁; X₀, µ₀): the punctured normalizations with the limit metrics, which are
+hyperbolic in the cusps (Theorem 4.1, p. 25; Definition 4.4, Theorem 4.5). So `F₁`, `F₀`
+are cusped S-traces, not compact ones. Then the relative log-determinants
+log det*Δ_rel,ℓ = -ζ_ℓ'(0) converge to the cusped relative S-log-determinant
+(Definition 4.6), here `-derivValue F₁ b₁ c₁ - -derivValue F₀ b₀ c₀`.
+
+The `F₁ - F₀` shape asks for *individual* cusped S-traces with integrable remainders
+(`h₁`, `h₀`). These exist only if the cusped S-Laplacian has discrete spectrum and
+trace-class heat kernel (the NS-twist simplification of `ROADMAP_REVIEW.md` M2, which is
+unverified). Otherwise apply `derivValue_tendsto` directly, with `F₀ :=` the cusped relative
+trace of Definition 4.4.
+
+**Do not instantiate `F₁`, `F₀` with the compact S-heat traces of the normalizations
+(X′ᵢ, µ′ᵢ).** The cusped and compact heat traces differ pointwise in t; only the
+determinants are expected to agree. So `hF` is unsatisfiable for them in general.
+The compact metrics µ′ᵢ enter only through cusp erasing: Theorem 4.2 (p. 27) is an r → 0
+limit for the different family µ^{(r)}, and joining it to this ℓ → 0 limit (p. 31) needs the
+unproved S-analogue of Proposition 3.10's "for every r". Both are stated as named Props in
+`ForwardJorgensonCitedInputs.lean`: `SCuspErasing`, `SCuspErasingRIndependence` and
+`Theorem312Cusped`, and the compact-endpoint form actually used is `Theorem312Compact`. -/
 theorem theorem_3_12 {α : Type*} {l : Filter α} [l.IsCountablyGenerated]
     {F : α → ℝ → ℝ} {b c : α → ℝ} (U : UniformControl l F b c)
     {F₁ F₀ : ℝ → ℝ} {b₁ c₁ b₀ c₀ : ℝ}
@@ -164,7 +184,13 @@ same on the limit surfaces. Polyakov (Prop 1.1, [JoLu2 §7]) writes the
 difference of structure constants for metrics hyperbolic near the nodes as
 cRel plus an anomaly integral `pol ℓ` supported away from the (isometric)
 collars, which converges; on the limit, Prop 3.10 plus Polyakov give the
-compact difference c'₁ - c'₀ = cRelLim + polLim. -/
+compact difference c'₁ - c'₀ = cRelLim + polLim.
+
+`sevLim` is the relative small-eigenvalue term of the **cusped** limit pair, as in Prop 3.8.
+The printed Thm 3.11 (p. 21) writes sev of the compact normalizations (X′ᵢ, µ′ᵢ) instead and
+swaps indices in its second display; both are recorded in `PAPER_STATUS.md`. Thm 3.13 uses the
+form without sev terms. That form needs sev(X_ℓ) → sev(cusped limit), which the paper does not
+derive (review M3), so it is cited directly as `CitedInputs.Theorem311Compact`. -/
 theorem theorem_3_11 {α : Type*} {l : Filter α}
     (c₁ c₀ cRel sev pol : α → ℝ) (c₁' c₀' cRelLim sevLim polLim : ℝ)
     (prop38 : Tendsto (fun n => cRel n - sev n) l (𝓝 (cRelLim - sevLim)))

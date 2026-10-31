@@ -43,8 +43,8 @@ printed-paper hypotheses remain open until their own geometric producers are che
 |---|---|---|
 | Defs 3.1–3.3, Props 3.4–3.5 | Open (cited: [Lu], [JoLu1]) | Relative spectral theory with cusps |
 | Lemma 3.6 (collar length) | Main term proved; input: Wolpert's metric comparison | `ForwardJorgensonCollar`: collar model metric has curvature −1 (`curvature_eq`); circle lengths are minimized at the core (`circleLength_ge`); ℓ/2π = 2π/(−log\|τ\|²) (`core_length`); the ratio form used in Thm 3.13 is `lemma_3_6_ratio` |
-| Props 3.8, 3.10, Thm 3.11 | Thm 3.11 deduction proved (inputs: Props 3.8, 3.10, relative Polyakov) | `ZetaContinuity.theorem_3_11` |
-| Thm 3.12 | Deduction proved (inputs: §4 Thms 4.1–4.3, 4.5) | `ZetaContinuity.theorem_3_12`: ζ′(0) is continuous under uniform heat-trace control (`derivValue_tendsto`, dominated convergence of the finite-part Mellin integral) and additive (`derivValue_sub`) |
+| Props 3.8, 3.10, Thm 3.11 | Thm 3.11 deduction proved (inputs: Props 3.8, 3.10, relative Polyakov); compact-endpoint form stated as cited input C3 | `ZetaContinuity.theorem_3_11`. C3 is `CitedInputs.Theorem311Compact` / `CitedInputC3` (`ForwardJorgensonCitedInputs`): c(X_{ℓ,1}) − c(X_{ℓ,0}) → c(X′₁, µ′₁) − c(X′₀, µ′₀) for same-rate grafted plumbing pairs, with µ′ the background metric of the base. That form also cites the sev continuity the paper does not derive (review M3). Printed misprints: see "Misprints" below |
+| Thm 3.12 | ℓ → 0 deduction proved (inputs: §4 Thms 4.1, 4.3, 4.5), with the **cusped** endpoint; target shape C4 stated | `ZetaContinuity.theorem_3_12`: ζ′(0) is continuous under uniform heat-trace control (`derivValue_tendsto`, dominated convergence of the finite-part Mellin integral) and additive (`derivValue_sub`). Its limit is the cusped pair (Thm 4.1), not the compact normalizations (review M2; docstring fixed). Target C4 is `CitedInputs.Theorem312Compact` / `TargetC4`. It splits as `Theorem312Cusped` + `SCuspErasing` (Thm 4.2 + r-independence, `SCuspErasingLimit`, `SCuspErasingRIndependence`). The cusped S-operator does not exist yet, so that split is vacuous until it does (`theorem312Compact_iff_exists_cusped`) |
 | Thm 3.13, a(g) = (1−g)a(0) | Deduction proved; inputs open | `theorem_3_13`, `adjacent_difference` (`ForwardJorgensonGenusLaw`). The (3.5) theta cancellation is proved from Lemma 3.6. The `OneNodeDegeneration` inputs (Thms 1.2, 2.4, 3.11, 3.12, Lemma 3.6 for actual families) are open |
 
 ## Section 4: relative hyperbolic spectral theory for S
@@ -127,6 +127,38 @@ Spectral input for this section:
 | (9.7) | Proved at g = 0 | `equation_9_7_genus_zero` |
 | Final Additional Remark | Not reproducible | It equates a log 2π expression with the number ζ(0) |
 
+## Misprints in the printed paper
+
+Earlier entries are recorded in the tables above:
+- the (1.13) bracket exponent;
+- the Thm 2.4 constant (log 2 should be ½ log 2);
+- the §6 determinant constant (3, not 1);
+- the Thm 9.2 sign.
+
+The entries below were each checked against the PDF page image (2026-10-30). They are the
+misprints listed in `ROADMAP_REVIEW.md` m4 and M3.
+
+| Place | Printed | Should read | Evidence |
+|---|---|---|---|
+| Def 1.3 (p. 10) | a(g)/4 = log det Δ_{S,ρ^{1/2}} + ½ c_{Δ,ρ}(P¹) | a(0)/4 = … | The text defines a(0) here; (5.1) on p. 31 repeats the definition with a(0)/4 |
+| Prop 3.5 (p. 17) | log vol_{µ₁,µ₀}(X₁; X₀) = vol_{µ₁}(X₁) − vol_{µ₀}(X₀) | … = log vol_{µ₁}(X₁) − log vol_{µ₀}(X₀) | The left side is a logarithm and the right side is not; c is then defined with vol_{µ₁,µ₀} as a ratio |
+| Thm 3.11, second display (p. 21), left side | [c_{Δ,µ_{ℓ,0}}(X_{ℓ,0}) − log sev_{µ_{ℓ,1}}(X_{ℓ,1})] − [c_{Δ,µ_{ℓ,1}}(X_{ℓ,1}) − log sev_{µ_{ℓ,0}}(X_{ℓ,0})] | [c_{Δ,µ_{ℓ,1}}(X_{ℓ,1}) − log sev_{µ_{ℓ,1}}(X_{ℓ,1})] − [c_{Δ,µ_{ℓ,0}}(X_{ℓ,0}) − log sev_{µ_{ℓ,0}}(X_{ℓ,0})] | The c indices are swapped against the sev indices; compare the first display |
+| Thm 3.11, second display (p. 21), right side | … − [c_{Δ,µ′₁}(X′₁) − log sev_{µ′₀}(X′₀)] | … − [c_{Δ,µ′₀}(X′₀) − log sev(…)] | As printed, the two c terms cancel |
+| Thm 3.11, both displays (p. 21), right side | log sev_{µ′ᵢ}(X′ᵢ), sev of the compact normalizations | log sev of the **cusped** limit pair, as in Prop 3.8 | The theorem is derived from Prop 3.8 (whose right side has sev_hyp(X₁; X₀) of the limit surfaces, p. 19) and Prop 3.10 (no sev terms, p. 20). Thm 3.13 uses the form without sev, which needs sev(X_ℓ) → sev(cusped limit); the paper does not derive it (review M3). Cited as C3 in compact-endpoint form |
+| Thm 4.5(c) (p. 29) | λ = min{λ_{1,µ₀}(X₀, S), λ_{1,µ₁}(X₀, S)} | … λ_{1,µ₁}(X₁, S) | X₀ appears twice |
+| Proof of Thm 3.12 (p. 31) | "… which is unlike the case of Laplacians that act on smooth sections of S (see Proposition 3.8)" | … sections of **O** … | Prop 3.8 is about O. Small eigenvalues can appear for O, while for S they are excluded by h⁰ = 0 (4.21) |
+
+Also found while checking the pages above (not in the review):
+
+| Place | Printed | Should read |
+|---|---|---|
+| Prop 3.5 (p. 17) | log det*Δ_{µ₁,X₁;µ₀,X₀}[O] = ζ′(0) | −ζ′(0), the sign of (0.6) and of Def 4.6 (p. 30) |
+| Prop 3.8 (p. 18) | "Let X_{ℓ,1} and X_{ℓ,2} denote …" | X_{ℓ,0}, which the displays use |
+| Prop 3.8, first display (p. 19), right side | det*Δ_{hyp,X₁,X₀}[O] − log[sev_hyp(X₁; X₀)] | log det*Δ_{hyp,X₁,X₀}[O] − … |
+| Thm 3.12 (p. 21), right side | log det*Δ_{S,µ′₁}(X₁) − log det*Δ_{S,µ′₀}(X₀) | log det*Δ_{S,µ′₁}(X′₁) − log det*Δ_{S,µ′₀}(X′₀). µ′ᵢ are metrics on the normalizations X′ᵢ, and the endpoint is reached only via cusp erasing (review M2) |
+| Def 4.4 and Thm 4.5(b) (p. 29) | K_{µ10,X₀} | K_{µ₀,X₀} |
+| Proof of Thm 4.5 (p. 30) | "Part (c) follows from the bounds from part (a) and Theorem 4.5" | The proof cites the theorem it proves; the large-t input is presumably Thm 4.3 |
+
 ## The big picture: Jorgenson finishes Deligne
 
 Deligne, *Le déterminant de la cohomologie* (1987), Theorem 11.4, says the metrized Riemann–Roch
@@ -171,6 +203,11 @@ They are to be proved on this branch from the algebraic isomorphism supplied by 
   - Item (1) is proved.
   - Item (2)(b) and item (3) (complementary sections ≅ H⁰(L′)) are proved from a
     `DerivativeFrameAtlas` for `omegaAdj`.
+  - That atlas is now supplied unconditionally (2026-10-30) by
+    `OmegaAdjKaehler.omegaAdjDerivativeFrameAtlas`. The types match exactly.
+    `ForwardDeligneDualLineActual` restates (2), (3), `serreDualMap` (inner product and norm),
+    `hH1_serre` and the BGS line anomaly without the atlas hypothesis. The anomaly still assumes
+    `SerreDualRemaining`. It is a non-`module` file, because the OmegaAdjKaehler packet is.
   - Any isomorphism complexLine(omegaAdj) ≅ Kähler sheaf of X_σ supplies that atlas
     (`derivativeFrameAtlasOfKaehlerIso`). That isomorphism is algebraic adjunction base-changed to
     X_σ, so it is requested from `codex/mumford-branch`.
@@ -195,7 +232,8 @@ Committed today on this branch. Every item has an audit and a receipt with only
 - **Analytic stack on `LineAtlas`** (`Surface/AtlasPort/**`), instantiated on Codex's plumbing
   fibres: zeta determinant, heat trace, Polyakov, Lemma 6.2.
 - **D3 scalar model heat kernels** (`ModelHeat/`): McKean's kernel, the Γ_ℓ periodization, (4.13)
-  and (4.14).
+  on compact boxes, and the near-diagonal small-time estimate of p. 26 (`conjKernel_sub_le`, both
+  points bounded). This estimate is not (4.14); see `ModelHeat/ConjugateFamily.lean`.
 
 Open, in priority order:
 
@@ -220,8 +258,9 @@ Open, in priority order:
      `LineSerreInput`, `reach`, `additive`, `serre`, `link`.
 5. **Remaining §10 hypotheses**: the algebraic symmetry ⟨ℓ,m⟩ = ±⟨m,ℓ⟩, the integral-plus-point
    split of the pairing, the transition rule of chart δ² forms, and a family base.
-6. **Remaining D3 work**: the heat equation for K_h, and the spinor kernel. Check the shape of
-   (4.14) against the paper.
+6. **Remaining D3 work**: the heat equation for K_h, the spinor kernel, and the actual (4.14).
+   (4.14) is the off-diagonal bound O(e^{−d²_hyp/4t}) as d_hyp → ∞; `conjKernel_sub_le` is the
+   near-diagonal estimate above it on p. 26 (checked 2026-10-30).
 7. **Degeneration**: actual cycle-integral `OneNodePeriods` and the genuine self-adjoint
    radial spin Laplacian are now checked (see `CODEX_STATUS.md`). Still open: canonical
    topological genus/symplectic marking, radial–angular full-cylinder assembly (angular

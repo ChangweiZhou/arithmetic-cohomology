@@ -23,10 +23,17 @@ Main results here.
 * `conjKernel ℓ t z w = Σ_n K_h(t, d(z, γ_ℓ^n w))` and `parKernel t z w = Σ_n K_h(t, d(z, w+n))`
   (`conjKernel_zero : conjKernel 0 = parKernel`), absolutely convergent with the bound
   `conjKernel_le`, uniform in `ℓ ∈ [0, 1/(4R)]`.
-* `conjKernel_sub_le` (**(4.14), off-diagonal decay uniform in ℓ**): for `|z - w| ≤ 1/4`,
+* `conjKernel_sub_le` (**near-diagonal small-time estimate, uniform in ℓ**): for `|z|, |w| ≤ R`
+  (both points bounded) and `|z - w| ≤ 1/4`,
   `0 ≤ K_ℓ(t,z,w) - K_h(t, d(z,w)) ≤ e^{-t/4} e^{2t} e^{-δ_R²/(8t)}/(4πt) · Σ_n w_R(n)`,
   `δ_R = log(1 + 1/(32R²))`; in particular, combined with `heatKernel_le`,
   `K_ℓ(t,z,w) ≤ e^{-t/4} e^{-d(z,w)²/(4t)}/(4πt) + O_R(t^{-1} e^{-δ_R²/(8t)})` for `t ≤ 1`.
+  This is the scalar model of the paper's **unnumbered** estimate on p. 26,
+  `K_{hyp,A_ℓ} - K_{hyp,A_0} = O(e^{-a/t})` uniformly in ℓ: apply it at `ℓ` and at `0` and
+  subtract. It is **not** the paper's (4.14), which is the off-diagonal bound
+  `K_{hyp,A_ℓ}(x,y,t) = O(e^{-d_hyp(x,y)²/4t})` as `d_hyp(x,y) → ∞`. It is also weaker than the
+  printed statement: the paper needs only one point away from the developing cusp, while here
+  both `z` and `w` lie in the ball of radius `R`.
 -/
 
 @[expose] public noncomputable section
@@ -349,7 +356,7 @@ theorem parKernel_le {R t : ℝ} (ht : 0 < t) {z w : ℍ} (hz : ‖(z : ℂ)‖ 
     (hw : ‖(w : ℂ)‖ ≤ R) : parKernel t z w ≤ timeFactor t * ∑' n, latticeWeight R n := by
   rw [← conjKernel_zero]; exact conjKernel_le le_rfl (by simp) ht hz hw
 
-/-! ### (4.14): off-diagonal decay uniform in `ℓ` -/
+/-! ### Near-diagonal small-time estimate, uniform in `ℓ` (paper p. 26, unnumbered; not (4.14)) -/
 
 /-- The separation constant `δ_R = log(1 + 1/(32R²))`. -/
 def sepConst (R : ℝ) : ℝ := Real.log (1 + 1 / (32 * R ^ 2))
@@ -408,8 +415,13 @@ theorem conjTerm_le_off {ℓ R t : ℝ} (hℓ : 0 ≤ ℓ) (hℓR : ℓ * R ≤ 
       = offFactor t R * Real.exp (-|dist z (conjGen ℓ n • w)|) := by unfold offFactor; ring
     _ ≤ offFactor t R * latticeWeight R n := mul_le_mul_of_nonneg_left hw' hf
 
-/-- **(4.14)**: for `|z - w| ≤ 1/4` (Euclidean), uniformly in `ℓ ∈ [0, 1/(4R)]`,
-`0 ≤ K_ℓ(t,z,w) - K_h(t, d(z,w)) ≤ e^{-t/4} e^{2t} e^{-δ_R²/(8t)}/(4πt) · Σ_n w_R(n)`. -/
+/-- **Near-diagonal small-time estimate** (scalar model of the paper's unnumbered
+`K_{hyp,A_ℓ} - K_{hyp,A_0} = O(e^{-a/t})` on p. 26; **not** (4.14), which is the off-diagonal
+bound as `d_hyp(x,y) → ∞`): for `|z|, |w| ≤ R` (**both** points bounded, whereas the paper
+needs only one point away from the developing cusp) and `|z - w| ≤ 1/4` (Euclidean),
+uniformly in `ℓ ∈ [0, 1/(4R)]`,
+`0 ≤ K_ℓ(t,z,w) - K_h(t, d(z,w)) ≤ e^{-t/4} e^{2t} e^{-δ_R²/(8t)}/(4πt) · Σ_n w_R(n)`.
+Applying it at `ℓ` and at `0` and subtracting gives the paper's `O(e^{-a/t})` comparison. -/
 theorem conjKernel_sub_le {ℓ R t : ℝ} (hℓ : 0 ≤ ℓ) (hℓR : ℓ * R ≤ 1 / 4) (ht : 0 < t)
     {z w : ℍ} (hz : ‖(z : ℂ)‖ ≤ R) (hw : ‖(w : ℂ)‖ ≤ R) (hzw : ‖(z : ℂ) - w‖ ≤ 1 / 4) :
     0 ≤ conjKernel ℓ t z w - heatKernel t (dist z w) ∧
@@ -432,7 +444,8 @@ theorem conjKernel_sub_le {ℓ R t : ℝ} (hℓ : 0 ≤ ℓ) (hℓR : ℓ * R �
     · exact conjTerm_nonneg ht z w n
   exact Summable.tsum_le_tsum hle (Summable.of_nonneg_of_le hnn hle hW) hW
 
-/-- **(4.14), Gaussian form**: uniformly in `ℓ ∈ [0, 1/(4R)]` and `|z - w| ≤ 1/4`,
+/-- **Near-diagonal small-time estimate, Gaussian form** (from `conjKernel_sub_le`; not the
+paper's (4.14)): uniformly in `ℓ ∈ [0, 1/(4R)]`, for `|z|, |w| ≤ R` and `|z - w| ≤ 1/4`,
 `K_ℓ(t,z,w) ≤ e^{-t/4} e^{-d(z,w)²/(4t)}/(4πt) + e^{-t/4} e^{2t} e^{-δ_R²/(8t)}/(4πt) · Σ w_R`. -/
 theorem conjKernel_le_gaussian {ℓ R t : ℝ} (hℓ : 0 ≤ ℓ) (hℓR : ℓ * R ≤ 1 / 4) (ht : 0 < t)
     {z w : ℍ} (hz : ‖(z : ℂ)‖ ≤ R) (hw : ‖(w : ℂ)‖ ≤ R) (hzw : ‖(z : ℂ) - w‖ ≤ 1 / 4) :
