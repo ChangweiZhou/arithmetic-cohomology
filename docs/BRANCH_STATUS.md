@@ -20,6 +20,16 @@ Updated 2026-10-28 for `codex/mumford-branch` (newest entry first; the 2026-10-1
 This page is the branch's current navigation and proof-boundary summary;
 dated reports remain historical evidence.
 
+## Claude worker wF3 FRR3C, 2026-10-31: projectivity and weak Steinitz over Dedekind domains; torsion base change (X03, higher rank)
+
+Proved (axioms [propext, Classical.choice, Quot.sound]; receipt
+`verification/universal_weierstrass/RECEIPT_2026-10-31_FRR3C_steinitz_torsion.txt`, audit
+`Verification/DeligneFRR3CAudit.lean`), files `Deligne/FRR/Steinitz.lean`, `Deligne/FRR/TorsionBaseChange.lean`:
+* `projective_of_isTorsionFree` (finitely generated torsion-free over Dedekind ⇒ projective; local criterion plus PID);
+* `exists_equiv_pi_ideals` (`M ≃ Π J_i`, nonzero ideals);
+* `card_torsion_tensor_ringOfIntegers` (`#(O_K' ⊗ M)_tors = #M_tors^{[K':K]}`).
+OPEN, with a handoff in `docs/FALTINGS_FRR_ROWS.md` § A05/X03: assembling higher-rank `χ` base change from FRR's
+`actualRRHaarChi_additive` on product realizations (FRR-side objects).
 ## Claude worker wF2, 2026-10-31: FRR M5b global half (index of an order = finite mass of the norm)
 
 Proved (standard axioms; receipts `RECEIPT_2026-10-31_FRR2N1_order_norm_index.txt`, `RECEIPT_2026-10-31_FRR2N2_order_norm_quotient.txt`),

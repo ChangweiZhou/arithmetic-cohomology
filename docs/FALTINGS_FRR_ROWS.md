@@ -69,10 +69,27 @@ Remaining for the finite part of surface-level A05 (FRR side, uses private `actu
 * a single affine chart containing the meeting support, or a sum over charts;
 * `surfacePointResidueCard C.X x = #(R/m_x)`;
 * `R'/(I+J)R' ≃ O_K' ⊗ R/(I+J)` on the base-changed chart (`Algebra.TensorProduct.quotIdealMapEquivTensorQuot`).
-Higher-rank `H⁰` covolume (item 3): NOT done. FRR's `actualRRHaarChi` takes an arbitrary realization `j`/`μ`.
-The route is FRR's χ additivity applied to `⊕ J_i`, plus the rank-one case, plus `card_tensor_ringOfIntegers_eq_pow`
-on torsion. It needs a decomposition `M ≅ ⊕ J_i ⊕ M_tors` (Steinitz), which Mathlib lacks, and torsion
-commuting with flat base change.
+Higher-rank X03 (FRR3C; receipt `verification/universal_weierstrass/RECEIPT_2026-10-31_FRR3C_steinitz_torsion.txt`,
+audit `Verification/DeligneFRR3CAudit.lean`; axioms [propext, Classical.choice, Quot.sound]):
+* `RequestProject/Deligne/FRR/Steinitz.lean`
+  * `projective_of_isTorsionFree`: finitely generated torsion-free over a Dedekind domain ⇒ projective
+  * `equivKerProdOfProjective`: `M ≃ ker g × J` for a surjection onto a projective `J`
+  * **`exists_equiv_pi_ideals`**: `M ≃ Π_{i : ι} J_i`, with `ι` finite and every `J_i ≠ ⊥` an ideal
+    (weak Steinitz; the class-invariant form `R^{r−1} ⊕ I` is not done)
+* `RequestProject/Deligne/FRR/TorsionBaseChange.lean`
+  * **`card_torsion_tensor_ringOfIntegers`**: `#(O_K' ⊗ M)_tors = #(M_tors)^{[K':K]}` (`M` finitely generated)
+
+OPEN (FRR side; HANDOFF): assembling surface-level higher-rank `χ` base change from FRR's
+`actualRRHaarChi_additive` (rr/FaltingsRRHaarChi.lean). Steps:
+1. For `J : Fin r → (FractionalIdeal)ˣ`, realize `Π J_i` in `Π_i mixedSpace K` by the product of
+   `actualRRIdealRealization`. Prove `χ(Π J_i, ∏ c_i μ_K) = Σ χ(J_i, c_i μ_K)` by induction on `r`, using
+   `actualRRHaarChi_additive` with `F = mixedSpace K`, `E = Π_{i<r} …` (`Fin.cons` / `piFinSuccAbove`).
+2. Do the same over `K'` for `Π (J_i O_K')`, and apply `actualRRHaarChi_baseChange_rankOne_finrank` termwise.
+3. For general `M`, transport along `exists_equiv_pi_ideals`, and add the torsion term with
+   `card_torsion_tensor_ringOfIntegers`. This also needs (a) χ invariant under `M ≃ M₁` with the realization
+   transported, and (b) `actualRRHaarChi` stated for `M` with torsion, i.e. the χ of `M_tors × M_free`.
+   The "extended Haar measure" in a general realization `j` is not defined in FRR's χ. The statement must
+   fix the realization (the product of ideal realizations) to have content.
 
 ## Z17: the covering setup of Theorem 9 (worker wF3)
 

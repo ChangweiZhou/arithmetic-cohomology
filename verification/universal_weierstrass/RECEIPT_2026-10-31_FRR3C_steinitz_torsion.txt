@@ -1,0 +1,30 @@
+# Receipt (targeted: the listed modules' oleans were deleted and rebuilt)
+date_utc: 2026-10-31T16:04:54Z
+git_head_before_commit: 9c742b086c5bddc6afef5c8d4f76d902e3b473c9
+lean: Lean (version 4.28.0, x86_64-unknown-linux-gnu, commit 7e01a1bf5c70fc6167d49c345d3bf80596e9a79b, Release)
+mathlib checkout HEAD: 8f9d9cff6bd728b17a24e163c9402775d9e6a365
+
+## sha256 of checked sources
+cd96f57b2b54cd69463ce6655a9b62b032dadb513cc2c479b86bbf42388f35ef  RequestProject/Deligne/FRR/Steinitz.lean
+61fd92eb7e99e795488b58d646b17d471e4805fb488106779dc231eff99d8df5  RequestProject/Deligne/FRR/TorsionBaseChange.lean
+16558dd1064820eba3833f6d5fefac830ac10f4419ee66e6cdc52f22b11aa577  Verification/DeligneFRR3CAudit.lean
+
+## command 1: lake build RequestProject.Deligne.FRR.Steinitz RequestProject.Deligne.FRR.TorsionBaseChange
+✔ [3142/3143] Built RequestProject.Deligne.FRR.Steinitz (6.1s)
+✔ [3143/3143] Built RequestProject.Deligne.FRR.TorsionBaseChange (5.0s)
+Build completed successfully (3143 jobs).
+exit_code: 0
+
+## command 2: lake env lean Verification/DeligneFRR3CAudit.lean
+'ArithCoh.Deligne.FRR.isPrincipalIdealRing_localization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.projective_of_isTorsionFree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.equivKerProdOfProjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.exists_equiv_pi_ideals' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.mem_torsion_of_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.card_torsion_congr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.card_torsion_prod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.card_torsion_tensor_ringOfIntegers' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit_code: 0
+
+## source scan: grep -nwE sorry|admit|axiom|unsafe|implemented_by|native_decide (lines containing #print axioms removed)
+(no matches)
