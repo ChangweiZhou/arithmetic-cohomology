@@ -1,0 +1,29 @@
+{
+ "slug": "p1-spectrum",
+ "date": "20261031",
+ "base": "db279ad8ab3590b28c3596dd931886cb46c6497f",
+ "scope": "P1 scalar and spin spectrum identifications on the two-chart round P1 atlas: integration by parts on C with decay at infinity, two-chart integration, AtlasPort pairings as classical L2 pairings, eigen-pairing identity, Hilbert bases from spherical harmonics and spinBasis; J(P1) = the paper's a(0) unconditionally, naive J = a(0) + 4 log 2.",
+ "hypotheses": "None for this goal.",
+ "audit_command": "lake env lean Verification/JorgensonP1SpectrumAudit.lean",
+ "sources": {
+  "RequestProject/Jorgenson/Surface/PaperJP1Spectrum.lean": "bc701448b512e2f6af413f2ba2ccb86a69cbdc827e85df919f5636179e9367e6",
+  "RequestProject/Jorgenson/Surface/PaperJP1SpectrumCalculus.lean": "8ab2e1af42f01386c22419207bf815764b69bdf8378031faf0ac45aa2ddb9148",
+  "RequestProject/Jorgenson/Surface/PaperJP1SpectrumIBP.lean": "6c0d052c0057fb786a57335485273d1a25b33d7ae8ae7b10e15e8a5c42101437",
+  "RequestProject/Jorgenson/Surface/PaperJP1SpectrumScalar.lean": "46885b18d4390704fd34be358b74de6720cb6c82878ff881b3d758dfc28ab289",
+  "RequestProject/Jorgenson/Surface/PaperJP1SpectrumSections.lean": "49dea7c427423503e0e543d1d98e4e029b0b4c7e584ec0511af96e2ce3920876",
+  "RequestProject/Jorgenson/Surface/PaperJP1SpectrumSpin.lean": "7d7c02e292e2b61f2c6855da34a03f8dac2d0f074160a4fd480e8b95855e4b15",
+  "Verification/JorgensonP1SpectrumAudit.lean": "c70b57297e3c289a09bd8542d9ec99fafdfeff8dad6b269a41c0a59e48fbfc97"
+ },
+ "axiom_gate": {
+  "gate": "listed_axiom_receipts",
+  "expected_count": 17,
+  "observed_count": 17,
+  "missing": {},
+  "unexpected": {},
+  "violations": [],
+  "lean_errors": false,
+  "passed": true,
+  "scope": "Only declarations explicitly listed in the audit source."
+ },
+ "passed": true
+}
