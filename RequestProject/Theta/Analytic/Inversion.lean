@@ -11,10 +11,9 @@ Faltings p. 401: `θ(-Z⁻¹, -Z⁻¹z) = √det(-iZ) · e^{πi zᵀZ⁻¹z} · 
 
 * `ThetaInversionFormula ι`: the precise statement in `g = card ι` variables, with the branch of
   `√det(-iZ)` fixed as the continuous square root on the (convex, hence simply connected)
-  Siegel space that is positive at `Z = iY`. The proof needs Poisson summation on `ℝ^g`
-  together with the Fourier transform of a Gaussian with a complex symmetric matrix; Mathlib
-  only has the one-dimensional Poisson formula (`Real.tsum_eq_tsum_fourier`). **This is the
-  isolated open step of D01's analytic half.**
+  Siegel space that is positive at `Z = iY`. It is **proved** for every finite `ι` as
+  `thetaInversionFormula` in `InversionGeneral.lean` (Poisson summation on `ℤ^g` from Mathlib's
+  multivariate Fourier series, then analytic continuation from `Z = iY`).
 * `thetaInversionFormula_of_unique`: the formula is proved for `g = 1`, from Mathlib's
   `jacobiTheta₂_functional_equation`, with `√(-iτ)` the principal branch.
 -/

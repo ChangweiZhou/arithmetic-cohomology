@@ -295,3 +295,36 @@ marking. That is genuinely useful: plumbing data, once proved to be a marking, l
 - **Universe 0** for the spin statements is accepted.
 - **Hash for HolAtlasCore plus the rebased files:** pending. T0 starts once it arrives.
 - **Update (2026-10-31):** Jorgenson's first rewire commit does NOT yet add the zero-outside-target condition to `differentialSpace`. That change comes in a later commit. T0 must therefore enforce the condition itself, in our own definitions: a junk-free subspace of `differentialSpace`, or an explicit hypothesis. The bridge to their space is added once their condition lands.
+
+## Status after M8a and the follow-up (2026-10-31, lane Θ)
+
+- **D01 analytic half: done.** `thetaInversionFormula : ThetaInversionFormula ι` for every finite `ι`
+  (`Theta/Analytic/InversionGeneral.lean`), with `s Z = (gaussInt Z)⁻¹ = (∫_{ℝ^g} e^{πi xᵀZx} dx)⁻¹`.
+  Route: Poisson summation on `ℤ^g` (`PoissonMulti.lean`, from Mathlib's `UnitAddTorus` Fourier series),
+  the Gaussian Fourier transform for a real positive definite `Y` with complex frequency
+  (`ThetaInversionReal.lean`), hence the case `Z = iY`; then analytic continuation in one variable along
+  `t ↦ i·Im Z + t·Re Z` on a strip, where `θ` is holomorphic along holomorphic period-matrix families
+  (`ThetaFamilies.lean`, which also proves `IsSiegel.neg_inv` and `IsSiegel.det_ne_zero`).
+- **T5 (abstract):** reduced and sharpened. `HodgeRank.lean` proves
+  `HarmonicPeriodsExist S m ↔ card κ ≤ genus S ↔ GenusEqMarkingCard S m`, and `realPeriods_injective`
+  (the real-period map `holForms S → ℝ^{κ⊕κ}` is injective). What remains is exactly the surjectivity of
+  that map, i.e. the existence of enough holomorphic forms.
+
+### T5 sub-plan: the Hodge–Weyl step (`HarmonicPeriodsExist`)
+
+Research-scale items are marked **[R]**. Estimated total 10–20k lines.
+
+| Step | Content | Size | Notes |
+|---|---|---|---|
+| H0 | `ChartedSpace ℂ M` and `IsManifold 𝓘(ℂ) ω M` from a `FiniteHolAtlas` (charts cover, transitions holomorphic). This gives Mathlib's smooth partitions of unity and bump functions on `M`. | 0.3–0.6k | within reach |
+| H1 | The real Hilbert space `L²Ω¹(M)` of measurable 1-forms `aᵢ dz + bᵢ dz̄` transforming by the cocycle, with the norm `Σᵢ ∫ ρᵢ(|aᵢ|²+|bᵢ|²)`. Partition independence is the `formInner_indep` argument (`PartitionIndependence.lean`). Completeness via `Lp`. | 1–2k | within reach |
+| H2 | The subspaces `E = closure{df}` and `E* = closure{⋆df}` for smooth `f`, and Stokes on `M` for smooth forms: `⟨df, ⋆dg⟩ = 0`, reduced to the plane through a smooth partition of unity. | 1–2k | within reach (Green/Stokes in ℂ for compactly supported smooth functions is integration by parts on ℝ²) |
+| H3 **[R]** | Weyl's lemma: a locally L² form orthogonal to `E ⊕ E*` is smooth and harmonic, so locally `α = Re(f dz)` with `f` holomorphic. In the plane: mollification by a radial `ContDiffBump`, plus the mean-value characterisation of weakly harmonic functions. Mathlib has convolution and bumps but no weak-harmonic regularity. | 2–4k | the analytic core |
+| H4 | `L²Ω¹ = E ⊕ E* ⊕ H`, and `H ≅_ℝ holForms S` via `α ↦ α + i⋆α`. Uses H3 and the existing `holForms` cocycle. | 1k | after H3 |
+| H5 **[R]** | Poincaré duals of the marking loops: for an `EmbeddedLoop` γ, a smooth closed 1-form `σ_γ` supported in a collar of γ with `∫_δ σ_γ = δ·γ` for closed chains δ. Build the collar along a chart chain of the embedded C¹ loop (tubular neighbourhood in each chart, glued at the joins). Then (α), (β) and (γ) give the period matrix of the projections `π_H σ_{aᵢ}, π_H σ_{bᵢ}` as `J`, which is non-degenerate, and hence `realPeriods` is surjective. | 3–6k | the topological core |
+| H6 | Assembly: `HarmonicPeriodsExist S m` for every symplectic marking of a compact Hausdorff `M`. | 0.3k | — |
+
+The **X_σ alternative** still holds: `abelIntegralPeriods_finrank_eq` with
+`abelUnitDolbeaultH1_real_finrank_eq_dualForms` gives `card κ ≤ genus`. That needs ThetaFamily's Abel* closure to be built,
+plus the bridge `holForms (ofComplexFibre …) ≃ₗ ComplexFibreUnitCorrectedHolomorphicOneForms`. This route is blocked
+until then.

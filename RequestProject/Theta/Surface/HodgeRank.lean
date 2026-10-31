@@ -114,4 +114,32 @@ theorem genusEqMarkingCard_iff_harmonicPeriodsExist [CompactSpace M] [T2Space M]
     (m : SymplecticMarking S κ) : GenusEqMarkingCard S m ↔ HarmonicPeriodsExist S m :=
   ⟨harmonicPeriodsExist_of_genusEqMarkingCard, genusEqMarkingCard_of_harmonicPeriodsExist⟩
 
+/-- The real-period map is injective: a form whose A- and B-periods are all purely imaginary is
+zero (by (β), `⟨ω, ω⟩ = Σ (Re Aᵢ Im Bᵢ − Im Aᵢ Re Bᵢ)`). -/
+theorem realPeriods_injective [CompactSpace M] [T2Space M] (m : SymplecticMarking S κ) :
+    Function.Injective (realPeriods m) := by
+  rw [← LinearMap.ker_eq_bot, LinearMap.ker_eq_bot']
+  intro f hf
+  have hA : ∀ i, m.A i f = (((m.A i f).im : ℝ) : ℂ) * I := fun i => by
+    have h0 : (m.A i f).re = 0 := congrFun hf (Sum.inl i)
+    apply Complex.ext <;> simp [h0]
+  have hB : ∀ i, m.B i f = (((m.B i f).im : ℝ) : ℂ) * I := fun i => by
+    have h0 : (m.B i f).re = 0 := congrFun hf (Sum.inr i)
+    apply Complex.ext <;> simp [h0]
+  obtain ⟨P⟩ := exists_chartPartition S
+  refine eq_zero_of_formInner_self_eq_zero S P ?_
+  rw [m.inner_eq_AB P f f]
+  have hterm : ∀ i, m.A i f * (starRingEnd ℂ) (m.B i f) -
+      m.B i f * (starRingEnd ℂ) (m.A i f) = 0 := fun i => by
+    rw [hA i, hB i]
+    simp only [map_mul, Complex.conj_ofReal, Complex.conj_I]
+    ring
+  simp [hterm]
+
+/-- The Hodge–Weyl input is exactly the inequality `card κ ≤ genus S`. -/
+theorem harmonicPeriodsExist_iff_card_le_genus [CompactSpace M] [T2Space M]
+    (m : SymplecticMarking S κ) : HarmonicPeriodsExist S m ↔ Fintype.card κ ≤ genus S :=
+  ⟨card_le_genus_of_harmonicPeriodsExist, fun h =>
+    harmonicPeriodsExist_of_genusEqMarkingCard (le_antisymm m.genus_le_card h)⟩
+
 end ArithCoh.Theta
