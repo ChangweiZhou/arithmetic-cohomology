@@ -225,8 +225,9 @@ theorem faltingsElliptic_laplacian_im_sq (c : ℝ) (z : ℂ) :
     have h := ((Complex.imCLM.hasFDerivAt (x := w)).add_const c).pow 2
     refine h.congr_fderiv ?_
     ext v
-    simp
-    ring
+    simp only [ContinuousLinearMap.smul_apply, smul_eq_mul, Complex.imCLM_apply, nsmul_eq_mul,
+      Nat.cast_ofNat]
+    norm_num
   have hfd : fderiv ℝ (fun w : ℂ => (w.im + c) ^ 2) =
       fun w => (2 * (w.im + c)) • (Complex.imCLM : ℂ →L[ℝ] ℝ) := by
     funext w; exact (hD w).fderiv
@@ -270,7 +271,7 @@ theorem faltingsEllipticTorusGreen_laplacian {τ : ℂ} (hτ : 0 < τ.im) {z : �
   have hharm : HarmonicAt (fun w : ℂ => Real.log ‖jacobiTheta₂ (w + z₀) τ‖) z :=
     (hθd.analyticAt z).harmonicAt_log_norm hθz'
   have hq2 : ContDiffAt ℝ 2 q z := (faltingsElliptic_contDiff_im_sq _).contDiffAt
-  rw [laplacian_congr_nhds hsplit]
+  rw [(laplacian_congr_nhds hsplit).eq_of_nhds]
   have hc : ContDiffAt ℝ 2 (fun _ : ℂ =>
       Real.log (τ.im ^ (1 / 4 : ℝ)) - Real.log (faltingsEllipticEtaNorm τ)) z := contDiffAt_const
   have hqs : ContDiffAt ℝ 2 (fun w => (-(π / τ.im)) • q w) z := hq2.const_smul _
@@ -298,7 +299,8 @@ theorem faltingsElliptic_tendsto_theta_odd_div {τ : ℂ} (hτ : 0 < τ.im) :
   rw [hD.deriv]
   rw [hasDerivAt_iff_tendsto_slope_zero] at hD
   refine hD.congr fun t => ?_
-  rw [faltingsElliptic_theta_odd_zero hτ, sub_zero, smul_eq_mul, div_eq_inv_mul]
+  rw [faltingsElliptic_theta_odd_zero hτ, sub_zero, smul_eq_mul]
+  ring
 
 /-- `|θ'(τ, (1+τ)/2)| = 2π |η(τ)|³ e^{πb/4}`. -/
 theorem faltingsElliptic_norm_thetaPrime {τ : ℂ} (hτ : 0 < τ.im) :
@@ -386,10 +388,16 @@ theorem faltingsEllipticTorusGreen_sub_log_tendsto {τ : ℂ} (hτ : 0 < τ.im) 
       rw [← Real.exp_add, ← Real.exp_zero]; congr 1; field_simp; ring
     have hsq : Real.sqrt τ.im = τ.im ^ (1 / 4 : ℝ) * τ.im ^ (1 / 4 : ℝ) := by
       rw [← Real.rpow_add hτ, Real.sqrt_eq_rpow]; norm_num
-    rw [hsq]
-    field_simp
-    linear_combination (2 * π * ‖ModularForm.eta τ‖ ^ 3 * τ.im ^ (1 / 4 : ℝ) ^ 1 *
-      (τ.im ^ (1 / 4 : ℝ)) ^ 2) * hexp
+    have key : τ.im ^ (1 / 4 : ℝ) * Real.exp (-π * (τ.im / 2) ^ 2 / τ.im) *
+        (2 * π * ‖ModularForm.eta τ‖ ^ 3 * Real.exp (π * τ.im / 4)) =
+        (2 * π * ‖ModularForm.eta τ‖ ^ 2) * (τ.im ^ (1 / 4 : ℝ) * ‖ModularForm.eta τ‖) := by
+      rw [show τ.im ^ (1 / 4 : ℝ) * Real.exp (-π * (τ.im / 2) ^ 2 / τ.im) *
+          (2 * π * ‖ModularForm.eta τ‖ ^ 3 * Real.exp (π * τ.im / 4)) =
+          (Real.exp (-π * (τ.im / 2) ^ 2 / τ.im) * Real.exp (π * τ.im / 4)) *
+            ((2 * π * ‖ModularForm.eta τ‖ ^ 2) * (τ.im ^ (1 / 4 : ℝ) * ‖ModularForm.eta τ‖)) by
+        ring, hexp, one_mul]
+    rw [hsq, key, mul_div_assoc, div_self (by positivity), mul_one, eq_div_iff (by positivity)]
+    ring
   rw [← hconst]
   refine (hlog.sub_const _).congr' ?_
   have hr : 0 < min 1 τ.im := lt_min one_pos hτ
@@ -405,8 +413,8 @@ theorem faltingsEllipticTorusGreen_sub_log_tendsto {τ : ℂ} (hτ : 0 < τ.im) 
   simp only [Function.comp_apply]
   rw [norm_div, ← mul_div_assoc, Real.log_div (by positivity) hU.ne']
   unfold faltingsEllipticTorusGreen faltingsEllipticThetaNorm
-  rw [show u + (1 + τ) / 2 = z₀ + u by ring, show u + z₀ = z₀ + u by ring,
-    show z₀ + u = (1 + τ) / 2 + u from rfl]
+  have e : jacobiTheta₂ (z₀ + u) τ = jacobiTheta₂ ((1 + τ) / 2 + u) τ := rfl
+  rw [e]
   ring
 
 end ArithCoh.Faltings.Elliptic

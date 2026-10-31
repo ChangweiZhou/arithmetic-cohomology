@@ -66,7 +66,7 @@ theorem divisorClass_lambda_coercive
               I.pair D₀ D₀ + d * I.pair ω D₀) := by
       linarith [hHodge, hLinear, hConstant]
     linarith [hComplete, hLower, hCross]
-  exact (div_le_iff₀ (by positivity : 0 < 2 * g * d)).2 hNum
+  exact (div_le_iff₀ (by positivity : 0 < 2 * g * d)).2 (by linarith [hNum])
 
 /-- The actual Dirichlet summand inherits an explicit Gaussian
 majorant after completing the square. This only requires s*r ≥ 0

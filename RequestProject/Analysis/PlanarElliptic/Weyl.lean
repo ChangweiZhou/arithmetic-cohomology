@@ -29,8 +29,8 @@ open scoped Topology ContDiff Convolution
 namespace ArithCoh.PlanarElliptic
 
 theorem lsmul_flip_eq : (lsmul ℝ ℝ : ℝ →L[ℝ] ℝ →L[ℝ] ℝ).flip = lsmul ℝ ℝ := by
-  ext a b
-  simp [mul_comm]
+  ext
+  simp
 
 /-- Convolution of real functions is commutative. -/
 theorem convolution_comm_real (g k : ℂ → ℝ) :
@@ -55,7 +55,7 @@ theorem convolution_assoc_real {f g k : ℂ → ℝ} (hf : LocallyIntegrable f)
     (Eventually.of_forall (hcg.convolutionExists_right (lsmul ℝ ℝ) hf hg))
     (Eventually.of_forall (hck.norm.convolutionExists_right (mul ℝ ℝ)
       hg.norm.locallyIntegrable hk.norm))
-    (hgk_cs.convolutionExists_right (mul ℝ ℝ) hf.norm hgk_c x₀)
+    (hgk_cs.convolutionExists_right (mul ℝ ℝ) (locallyIntegrableOn_univ.mp (locallyIntegrableOn_univ.mpr hf).norm) hgk_c x₀)
 
 theorem tsupport_mollifier_reflect_subset {ε : ℝ} (hε : 0 < ε) (w : ℂ) :
     tsupport (fun t => mollifier ε (w - t)) ⊆ closedBall w ε := by
@@ -149,7 +149,7 @@ theorem weylLemmaPlane_unfolded :
   have hagree : ∀ z ∈ U, ∀ w ∈ U, EqOn (H z) (H w) (ball z (r z) ∩ ball w (r w)) := by
     intro z hz w hw
     have hopen : IsOpen (ball z (r z) ∩ ball w (r w)) := isOpen_ball.inter isOpen_ball
-    refine Measure.eqOn_open_of_ae_eq ?_ hopen (hHc z).continuousOn (hHc w).continuousOn
+    refine Measure.eqOn_open_of_ae_eq (μ := volume) ?_ hopen (hHc z hz).continuousOn (hHc w hw).continuousOn
     rw [EventuallyEq, ae_restrict_iff' hopen.measurableSet]
     filter_upwards [hHae z hz, hHae w hw] with y h1 h2 hy
     rw [← h1 hy.1, h2 hy.2]
@@ -168,14 +168,14 @@ theorem weylLemmaPlane_unfolded :
     apply measure_null_of_locally_null
     intro x hx
     simp only [mem_setOf_eq, Classical.not_imp] at hx
-    refine ⟨ball x (r x), mem_nhdsWithin_of_mem_nhds
+    refine ⟨_ ∩ ball x (r x), inter_mem_nhdsWithin _
       (isOpen_ball.mem_nhds (mem_ball_self (hr x hx.1))), ?_⟩
     refine measure_mono_null ?_ (ae_iff.mp (hHae x hx.1))
-    rintro w ⟨⟨hwU, hne⟩, hwb⟩
-    simp only [mem_setOf_eq, Classical.not_imp]
+    rintro w ⟨hws, hwb⟩
+    simp only [mem_setOf_eq, Classical.not_imp] at hws ⊢
     refine ⟨hwb, ?_⟩
     rw [← hvloc x hx.1 hwb]
-    exact hne
+    exact hws.2
 
 /-- **Weyl's lemma in the plane**: discharges `ArithCoh.Theta.WeylLemmaPlane`. -/
 theorem weylLemmaPlane : ArithCoh.Theta.WeylLemmaPlane :=
