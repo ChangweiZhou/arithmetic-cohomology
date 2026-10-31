@@ -254,6 +254,24 @@ Consumer adapter `docs/consumer_patches/FaltingsModuliBoundaryCoefficientsOneCon
 cannot be stated at the canonical `N` until FRR defines `lambdaOmega`, `lambdaOmega2`,
 `thetaNorm`, `detNorm`.** See `docs/FALTINGS_NOETHER_MODULI_ROWS.md` § N12-C.
 
+## Claude worker A06 M11, 2026-10-31: `KaehlerTraceChart` constructed (handoff item 4)
+
+Proved (axioms [propext, Classical.choice, Quot.sound]; receipt
+`verification/universal_weierstrass/RECEIPT_2026-10-31_A06M11_kaehler_trace_chart.txt`, audit
+`Verification/DeligneA06M11Audit.lean`):
+* `A06.LC.jinv_injective`, `iotaK` (`X ↦ 1/X` on `k(X)`), `lmap`, `lmap_injective`, `lmap_twist` (`Deligne/ChartIota.lean`).
+* `A06.LC.nu_unique`, `tauL`, `nu01`, `nu01_map`, `nu01_smul` (`Deligne/ChartOverlapSide.lean`).
+* `A06.LC.cross_poly`, `crossHom`, `crossHom_K`, `betaL : L₁ ≃+* L₀`, **`trace_betaL`**, **`nu01_map1`**
+  (`ω/dx = −y² ω/dy`) (`Deligne/ChartOverlapCross.lean`).
+* `A06.LC.trD_poly`, **`dualTrD`** (`Hom_{k[X]}(A, k[X]) ≃ trD x`), `kdualX`, `kdualX_apply` (`Deligne/ChartDualTrD.lean`).
+* `A06.KTC.b0`, `Psi01`, **`b01`**, `b01_map`, **`b01_h0`**, `b01_smul`, **`lmap_b01`** (`Deligne/ChartOverlapDual.lean`).
+* `A06.KTC.b1`, **`b01_h1`**, **`A06.kaehlerTraceChart`**, **`A06.arakelovAlgebraicSerreDualityRank_of_chart`**
+  (`Deligne/ChartKaehlerTrace.lean`). This is FRR's statement from three inputs: `e` (FRR's `omegaAdjKaehlerIso`, in
+  FRR's shape), `hSmooth`, and any `SchemeP1Chart` of `X_σ` with finite torsion-free chart rings.
+Still open for A06: the chart `Ch` (item 5) and target 3. Item 5 needs two linear forms with no common zero on
+`X_σ`, plus finiteness and torsion-freeness of the chart rings. `arakelovAlgebraicSerreDualityRank_proof` is not
+proved yet.
+
 ## Claude worker A06 M10, 2026-10-31: the fundamental local isomorphism for a chart ring (handoff item 3, gluing)
 
 Proved (axioms [propext, Classical.choice, Quot.sound]; receipt

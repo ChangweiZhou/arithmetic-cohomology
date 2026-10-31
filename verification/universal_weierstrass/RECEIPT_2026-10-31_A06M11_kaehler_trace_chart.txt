@@ -1,0 +1,63 @@
+# Receipt (A06 M11, targeted: listed modules' oleans deleted and rebuilt; imports covered by lake)
+date_utc: 2026-10-31T18:31:56Z
+git_head_before_commit: 5c3ac7f90fbb67e87a8d05a432656845288f5e65
+lean: Lean (version 4.28.0, x86_64-unknown-linux-gnu, commit 7e01a1bf5c70fc6167d49c345d3bf80596e9a79b, Release)
+lake: Lake version 5.0.0-src+7e01a1b (Lean version 4.28.0)
+mathlib checkout HEAD: 8f9d9cff6bd728b17a24e163c9402775d9e6a365
+
+## sha256 of checked sources
+e2a4572a951e7b2fa8643e29d22c77ea69c5df13d42d5e2fb45b551d5558eb68  RequestProject/Deligne/ChartIota.lean
+3be8d8e79ad459bd230d2fef03450bf48d1896e92d9ca172b685c7cda8485f54  RequestProject/Deligne/ChartOverlapSide.lean
+0ad6d6ff2cd9465f8cc111680cd6dd9ed5f118dcd000616d148ef6801dc9b86d  RequestProject/Deligne/ChartOverlapCross.lean
+1b94b22fb9c8977c71a78003ab2cac2a0ad15a59e9287bd90482a066494a7168  RequestProject/Deligne/ChartDualTrD.lean
+be8410f1546c8b8663ed6f6e64bb2c60896436b9d644f264dee5f396bdf44d23  RequestProject/Deligne/ChartOverlapDual.lean
+2370781cb7fd88e641f1b5383d7ed2ef36f75a6f5eb97b45d9910a2886b99cdb  RequestProject/Deligne/ChartKaehlerTrace.lean
+46c523b3fdb4d7fbf5a405782af72000f9fafec5a0ec662738194326df1a11a5  Verification/DeligneA06M11Audit.lean
+
+## command 1: lake build RequestProject.Deligne.{ChartIota,ChartOverlapSide,ChartOverlapCross,ChartDualTrD,ChartOverlapDual,ChartKaehlerTrace}
+Build completed successfully (8322 jobs).
+exit_code: 0
+
+## command 2: lake env lean Verification/DeligneA06M11Audit.lean
+'ArithCoh.Deligne.A06.LC.jinv_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.A06.LC.iotaK' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.A06.LC.lmap_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.A06.LC.lmap_invert_toLaurent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.A06.LC.lmap_twist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.A06.LC.nu_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.A06.LC.tauL' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.A06.LC.nu01' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.A06.LC.nu01_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.A06.LC.nu01_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.A06.LC.cross_poly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.A06.LC.crossHom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.A06.LC.crossHom_K' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.A06.LC.crossHom_comp_tauL' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.A06.LC.betaL' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.A06.LC.trace_betaL' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.A06.LC.nu01_map1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.A06.LC.trD_poly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.A06.LC.dualTrD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.A06.LC.kdualX' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.A06.LC.kdualX_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.A06.KTC.ev01_symm_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.A06.KTC.hom01_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.A06.KTC.res0_rho0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.A06.KTC.b0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.A06.KTC.G0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.A06.KTC.Psi01' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.A06.KTC.b01' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.A06.KTC.b01_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.A06.KTC.b01_h0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.A06.KTC.b01_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.A06.KTC.lmap_b01' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.A06.KTC.b1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.A06.KTC.b01_h1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.A06.kaehlerTraceChart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.A06.arakelovAlgebraicSerreDualityRank_of_chart' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+exit_code: 0
+
+## source scan: grep -nwE sorry|admit|axiom|unsafe|implemented_by|native_decide (lines containing #print axioms removed)
+(no matches)

@@ -122,7 +122,40 @@ closed of characteristic 0 and `A` finite free over `k[X]` with `LocCyc k A` (an
 (values in `k[X]` via `MaximalSpectrum.iInf_localization_eq_bot`), `Phi_bijective` (`bijective_of_isLocalized_maximal`).
 The local model at any maximal `P` is `AdjoinRoot (fP P hA)` with `algA`, `isLoc_model` (`Deligne/ChartModel`).
 Free from finite + torsion-free: Mathlib's `Module.free_of_finite_type_torsion_free'` (instance).
-**Handoff after M10 (open items, exact, in order).**
+**Proved (M11, receipt `verification/universal_weierstrass/RECEIPT_2026-10-31_A06M11_kaehler_trace_chart.txt`).**
+Handoff item 4 is done: `KT` is constructed, with no hypotheses beyond the chart and `hSmooth`.
+`A06.kaehlerTraceChart C σ hSmooth Ch : KaehlerTraceChart C σ Ch` (`Deligne/ChartKaehlerTrace.lean`) works for every
+`SchemeP1Chart` of `X_σ` with finite torsion-free chart rings. Consequently
+**`A06.arakelovAlgebraicSerreDualityRank_of_chart C σ hSmooth Ch e`** gives FRR's exact conclusion from three inputs:
+`e` (FRR's `omegaAdjKaehlerIso`, in FRR's shape), `hSmooth`, and the chart `Ch`. Route:
+(i) `LC.dualTrD : Module.Dual k[X] A ≃ₗ[k] trD x` and `LC.kdualX` (M10's dual, `k[X]`-linear, including `A = 0`;
+`Deligne/ChartDualTrD`). From these, `KTC.b0` is `Tr(· ω/dx)` and `KTC.b1` is `−Tr(· ω/dy)`.
+(ii) `KTC.b01` is `IsLocalizedModule.linearEquiv` of `f0 : Ω_{A₀} → Ω_{A₀₁}` against `k[x]^d → k[x^±]^d`
+(`Deligne/ChartOverlapDual`), so `b01_h0` holds by construction. `lmap_b01` shows `b01(ω)(z) = Tr_{L₀/k(X)}(z · ν₀₁ ω)` in `k(X)`.
+(iii) `b01_h1` is proved by combining four facts:
+`nu_unique` and `nu01` (`Deligne/ChartOverlapSide`);
+`betaL : L₁ ≃+* L₀`, which is `ι`-semilinear for `ι : X ↦ 1/X` on `k(X)`;
+`trace_betaL` (`Algebra.trace_eq_of_equiv_equiv`);
+`nu01_map1 : ν₀₁(ω) = −β(y)² β(ω/dy)`, from uniqueness of `ω/dy` and `d(xy) = 0` (`Deligne/ChartOverlapCross`).
+These are then put through `lmap_twist` (`lmap (x⁻² q(x⁻¹)) = X⁻² ι q`; `Deligne/ChartIota`).
+**Handoff after M11 (open items, exact, in order).**
+5. **The chart `Ch`.** This needs a `SchemeP1Chart (baseHom (complexFibreMap C₀ σ))` together with the instances
+   `[Module.Finite ℂ[X] Ch.A0] [Module.IsTorsionFree ℂ[X] Ch.A0]` and the same for `A1`. That is the only input left
+   besides FRR's `e`. Steps:
+   (a) Find linear forms `ℓ₀, ℓ₁` on `ℙᴺ_ℂ` with no common zero on `X_σ`. `X_σ ↪ ℙᴺ_ℂ` is the base change of
+   `C.embedding`. Since `dim X_σ = 1`, a general codimension-2 linear subspace misses `X_σ`; this uses that ℂ is
+   infinite and avoids the finitely many points of `X_σ ∩ {ℓ₀ = 0}`.
+   (b) Set `U = X_σ ∩ D₊(ℓ₀)`, `V = X_σ ∩ D₊(ℓ₁)` (affine, being closed in affine space), `x = ℓ₁/ℓ₀` and `y = ℓ₀/ℓ₁`.
+   Then `infx`/`infy`/`xy` hold.
+   (c) Show that `Γ(U)` is finite over `ℂ[x]`. The map `U → 𝔸¹` is proper (it is the restriction of the projection
+   from `ℓ₀ = ℓ₁ = 0`, which is a morphism on `X_σ` by (a)) and quasi-finite (its fibres are `X_σ ∩ {ℓ₁ = t ℓ₀}`,
+   which are finite because no component of `X_σ` lies in a hyperplane through the centre).
+   Mathlib has `IsFinite.of_isProper_of_locallyQuasiFinite` (`AlgebraicGeometry/ZariskisMainTheorem.lean`).
+   (d) Torsion-freeness. `X_σ` is reduced (smooth, from `hSmooth`), and no component of `U` maps to a point, so
+   no nonzero `p(x)` is a zero divisor.
+6. Target 3 over `𝓞_K`: `H¹(ω) ≅ H⁰(𝒪)^∨` together with torsion-freeness. Not started.
+`arakelovAlgebraicSerreDualityRank_proof` (with `Ch` constructed) is **not** proved. What it still needs is item 5.
+**Handoff after M10 (superseded by the M11 handoff above; item 4 done in M11).**
 4. `KT : KaehlerTraceChart C σ Ch`. (i) `Module.Dual ℂ[X] A ≃ₗ[ℂ] trD x` (restrict scalars; `p • a = p(x) a`);
    take `b0`, `b1` = `chartKaehlerDual` for `Ch.A0` (over `ℂ[x]`) and `Ch.A1` (over `ℂ[y]`, with sign: `−Tr(c ω/dy)`).
    (ii) `b01`: localize `b0` at `x` (`Ω_{A01} = Ω_{A0}[1/x]`: `KaehlerDifferential.isLocalizedModule_map` +
