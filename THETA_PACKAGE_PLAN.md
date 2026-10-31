@@ -294,3 +294,4 @@ marking. That is genuinely useful: plumbing data, once proved to be a marking, l
 - **Marking loops:** the T0 marking structure must REQUIRE embedded C¹ representatives. Jorgenson proves their plumbing B_{g+1} satisfies this by smoothing at its two junctions. A_{g+1}, the core circle of the neck, is already embedded and smooth.
 - **Universe 0** for the spin statements is accepted.
 - **Hash for HolAtlasCore plus the rebased files:** pending. T0 starts once it arrives.
+- **Update (2026-10-31):** Jorgenson's first rewire commit does NOT yet add the zero-outside-target condition to `differentialSpace`. That change comes in a later commit. T0 must therefore enforce the condition itself, in our own definitions: a junk-free subspace of `differentialSpace`, or an explicit hypothesis. The bridge to their space is added once their condition lands.
