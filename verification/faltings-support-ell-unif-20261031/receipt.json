@@ -1,0 +1,25 @@
+{
+ "slug": "faltings-ell-unif",
+ "date": "20261031",
+ "base": "6df7d96804fe56e64587c79659eaffabf5c279ad",
+ "scope": "For the Faltings session (M20d): a value of FaltingsEllipticFibreUniformization for every connected X_sigma of genus 1 with the Arakelov density: nonvanishing normalized form, Abel-Jacobi local homeomorphism and covering map, lifted coordinate C -> X_sigma with kernel <1,tau>, chart holomorphy, flatness of the Arakelov density.",
+ "hypotheses": "None.",
+ "audit_command": "lake env lean Verification/FaltingsSupportEllUnifAudit.lean",
+ "sources": {
+  "RequestProject/Faltings/Support/EllipticUniformization.lean": "adda75a2f86c3e6fcdced59dd29b4378b68331087dfeba04055cb4a68a40918c",
+  "RequestProject/Faltings/Support/EllipticUniformizationCover.lean": "15dd5bb0fe2446d3c917c9906ac0ef4e780a2496b94a0d72247e0fda7ef64abb",
+  "Verification/FaltingsSupportEllUnifAudit.lean": "4bb56aaf5f4277dbda5dc4d3582dc6765652d87c1baf42367cec6d8cffb16144"
+ },
+ "axiom_gate": {
+  "gate": "listed_axiom_receipts",
+  "expected_count": 56,
+  "observed_count": 56,
+  "missing": {},
+  "unexpected": {},
+  "violations": [],
+  "lean_errors": false,
+  "passed": true,
+  "scope": "Only declarations explicitly listed in the audit source."
+ },
+ "passed": true
+}
