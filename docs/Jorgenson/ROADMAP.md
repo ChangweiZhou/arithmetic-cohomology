@@ -104,6 +104,45 @@ The route needs a new stack for surfaces with boundary: Dirichlet problems, the 
 - the small-eigenvalue continuity needed for C3;
 - S r-independence.
 
+### C3/C4 route decision (2026-10-31, design spike `DESIGN_SPIKE_C3C4.md`)
+
+**Gluing route (B) is adopted, in its "double-difference" form.**
+
+What it does:
+1. Polyakov makes the fibre necks flat and puts a flat-cylinder-plus-convex-cap metric on the base marked disks. Both conformal changes cancel in the pair difference, because the same-rate pairs have matched disks and a common τ.
+2. C4 is then the statement that [fib₁ − fib₀] − [cap₁ − cap₀] of log det(Δ_S) → 0.
+3. At fixed τ, the two-term heat coefficients cancel and the Krein formula G − G_D = P R⁻¹ P* applies. This leaves T(λ) = Σ ± Tr(R⁻¹ R′) of summed Dirichlet-to-Neumann maps.
+4. The limit uses explicit Fourier formulas on the flat NS cylinder:
+   - annulus blocks are O(κ e^{−κL}) per mode;
+   - the cap reflection is ≤ e^{−2κT}, by a Lichnerowicz positivity bound;
+   - uniform invertibility comes from h⁰(X, S) = 0.
+
+What it avoids: Dirichlet ζ-determinants, the DtN determinant, BFK constants, boundary heat asymptotics and uniform-in-ℓ heat-kernel bounds.
+
+**Size.** C4 is about 6–9 person-months. C3 (scalar) is +1–1.5 person-months, so C3 can also be built. No research-level gaps were found.
+
+**Corrections to the gluing paragraph above:**
+- DtN conformal invariance holds for the scalar Laplacian only. For S, the Polyakov step to a flat neck is essential.
+- For NS spin there is no zero mode, so the neck correction is O(L e^{−L/2}) rather than rank-one 1/log.
+- For S the half-cylinder DtN is not the disk DtN, hence the capped-cylinder comparison.
+
+**Status of earlier work:**
+- The cusp route (A) is frozen.
+- D3-S/D4 and `ModelHeat/Spin*` are kept as fallback H2 (comparison with the separating plumbing of Xᵢ to two spheres).
+- The main risk named in the spike, `SpinHodgeStar`, is now proved for spin lines (`Surface/HodgeStar*.lean`, 4a826ad0c).
+
+**First milestone G0** (new directory `RequestProject/Jorgenson/Gluing/`; exact signatures in the spike, §6):
+- `NSCylinderDtN.lean`: explicit annulus and cap DtN blocks and their bounds, plus the scalar ν = 0 block.
+- `DoubleDifferenceZeta.lean`: the double difference of `twoTermZetaDerivativeValue` equals ∫ D(t)/t when the coefficients cancel.
+- `FlatNeckMetric.lean`: the flat-neck and capped-base metrics and their spin log-dets, with identical neck data under `MatchedMarkedDisks`.
+- `PairPolyakov.lean`: locality of `spinLocal`, and the gate theorem `theorem312Compact_of_flatCapDoubleDifference`.
+
+**After G0:**
+- the abstract Krein lemma;
+- a minimal nuclear-operator library (Mathlib has none);
+- collar Fourier/Dirichlet-operator analysis;
+- transport of AtlasPort objects between `Fiber B τ` and X.
+
 ### Cross-branch interfaces (agreed 2026-10-30, after the external audit)
 
 These were agreed with both other sessions after the external audit.
