@@ -20,6 +20,19 @@ Updated 2026-10-28 for `codex/mumford-branch` (newest entry first; the 2026-10-1
 This page is the branch's current navigation and proof-boundary summary;
 dated reports remain historical evidence.
 
+## Claude worker wF1, 2026-10-31: Z15S, the dual lattice by orders and the divisor κ (row Z15 `hdual`, (R4) algebra)
+
+Proved (standard axioms; receipt `verification/universal_weierstrass/RECEIPT_2026-10-31_Z15S_dual_orders.txt`, audit
+`Verification/DeligneZ15DualOrdersAudit.lean`), `Deligne/FRR/{ZKCountMem,ZKDualCount,ZKDualOrders}.lean` (Mathlib + Z15R only):
+**`zd_mem_iff_count`** (z ∈ J ↔ count_v J ≤ ord_v z for all v, Dedekind), `zdDivIdeal`, **`zd_mem_zdDivIdeal_iff`**,
+**`zd_isIntegrallyClosed_of_iInf`** (B = ⋂ integrally closed O_q), **`zd_isIntegralClosure`**, **`zd_isDedekindDomain`** (chart ring
+finite over K[x] and normal ⇒ integral closure ⇒ Dedekind), `zd_trDual0_coe`/`zd_trDual1_mem` (zdTrDual0/1 = Mathlib traceDual over
+K[x], resp. x⁻²·traceDual over K[y]), **`zd_trDual0_mem_iff`/`zd_trDual1_mem_iff`** (Iᵛ = Bᵛ·I⁻¹ by counts, `dual_eq_mul_inv`),
+`zd_count_of_places`, **`zd_trDual0_places`/`zd_trDual1_places`** (along a bijection U ≃ HeightOneSpectrum B), **`zdKappa`**
+(κ : Q →₀ ℤ, chart exponents of B₀ᵛ and x⁻²B₁ᵛ, min on the overlap, 0 off the charts), **`zd_dual_places_iff`**
+(z ∈ I₀ᵛ ∩ x⁻²I₁ᵛ ↔ 0 ≤ (κ − d) + ord z at every horizontal place). FRR shape check: `frrZetaFacts_of_dual` takes any κ;
+deg κ = 2g − 2 is NOT needed. Remaining geometric inputs: docs/FALTINGS_FRR_ROWS.md § wF1 handoff (session 15).
+
 ## Claude worker wF1, 2026-10-31: Z15R, basis-free forms of the comparisons hD1, hD0 (row Z15 `hdual`, (R3)(a), (R4)(a))
 
 Proved (standard axioms; receipt `verification/universal_weierstrass/RECEIPT_2026-10-31_Z15R_lattice_coh.txt`, audit

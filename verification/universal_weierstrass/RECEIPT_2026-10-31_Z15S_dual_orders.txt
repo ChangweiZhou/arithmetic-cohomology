@@ -1,0 +1,69 @@
+# Receipt (targeted: the listed modules' oleans were deleted and rebuilt)
+date_utc: 2026-10-31T21:39:05Z
+git_head_before_commit: 4777745547f85b2f0ef8608eda45b2877b2c4490
+lean: Lean (version 4.28.0, x86_64-unknown-linux-gnu, commit 7e01a1bf5c70fc6167d49c345d3bf80596e9a79b, Release)
+lake: Lake version 5.0.0-src+7e01a1b (Lean version 4.28.0)
+mathlib checkout HEAD: 8f9d9cff6bd728b17a24e163c9402775d9e6a365
+
+## sha256 of checked sources
+8b8e807ba74543720090962f124034205dbb861e1e5195e8f6dc7dbb17c2df19  RequestProject/Deligne/FRR/ZKCountMem.lean
+8bccd3ce670cd4dc22f99ea803f567b1b7e9635cb088a2c0485b3593e9a065f7  RequestProject/Deligne/FRR/ZKDualCount.lean
+cb2490d7b4b3a52d3fbe260b0044badebfc584b789b4beee5bf87b6f8e5ca510  RequestProject/Deligne/FRR/ZKDualOrders.lean
+844dc9f42699878df29ca766ac4144a375329af298afa5f097bd0773622dbb46  Verification/DeligneZ15DualOrdersAudit.lean
+
+## command 1: lake build RequestProject.Deligne.FRR.ZKCountMem RequestProject.Deligne.FRR.ZKDualCount RequestProject.Deligne.FRR.ZKDualOrders
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: RequestProject/Deligne/P1Bundle.lean:467:32: This simp argument is unused:
+  Pi.single_apply
+
+Hint: Omit it from the simp argument list.
+  simp [Finset.sum_apply, P̵i̵.̵s̵i̵n̵g̵l̵e̵_̵a̵p̵p̵l̵y̵,̵ ̵hi]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: RequestProject/Deligne/P1Bundle.lean:471:55: This simp argument is unused:
+  LinearMap.smul_apply
+
+Hint: Omit it from the simp argument list.
+  simp only [LinearMap.comp_apply, LinearEquiv.coe_coe, Submodule.subtype_apply,
+        LinearMap.flip_apply, boxEquiv_single, map_smul,̵ ̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵s̵m̵u̵l̵_̵a̵p̵p̵l̵y̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+✔ [8071/8072] Built RequestProject.Deligne.FRR.ZKDualCount (9.8s)
+✔ [8072/8072] Built RequestProject.Deligne.FRR.ZKDualOrders (8.2s)
+Build completed successfully (8072 jobs).
+exit_code: 0
+
+## command 2: lake env lean Verification/DeligneZ15DualOrdersAudit.lean
+'ArithCoh.Deligne.FRR.zd_le_one_of_count_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.zd_mem_iff_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.zdDivIdeal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.count_zdDivIdeal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.zd_mem_zdDivIdeal_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.zd_eq_zdDivIdeal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.zd_count_of_mem_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.zd_isIntegrallyClosed_of_iInf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.zd_isIntegralClosure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.zd_isDedekindDomain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.zd_trDual0_coe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.zd_trDual1_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.zd_traceDual_coe_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.zd_traceDual_mem_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.zd_trDual0_mem_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.zd_trDual1_mem_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.zd_count_of_places' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.zd_mem_dual_places' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.zd_support_count_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.zd_trDual0_places' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.zd_trDual1_places' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.zdKappaFun' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.zdKappaFun_support_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.zdKappa' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.zd_dual_places_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit_code: 0
+
+## source scan: grep -nwE sorry|admit|axiom|unsafe|implemented_by|native_decide (lines containing #print axioms removed)
+(no matches)
+
+## axiom check: every '#print axioms' line is within [propext, Classical.choice, Quot.sound]
+(all within)

@@ -1021,6 +1021,28 @@ Done (pushed): Z15P (R1'), Z15Q (R2), Z15R ((R3)(a), (R4)(a)). `hdual` NOT yet d
   `faltingsZetaH0_eq_finrank_generic`.
 Then `frrZetaFacts_of_comparisons` closes `FaltingsZetaGenericCurveFacts`.
 
+## wF1 · Z15 session 15 (2026-10-31): (R4) algebra — Dedekind charts, duals by orders, `κ`
+
+- Compiled (milestone Z15S, receipt `verification/universal_weierstrass/RECEIPT_2026-10-31_Z15S_dual_orders.txt`, audit
+  `Verification/DeligneZ15DualOrdersAudit.lean`, standard axioms), namespace `ArithCoh.Deligne.FRR`, Mathlib + Z15R only:
+  - `ZKCountMem.lean` (`B` Dedekind, `F = Frac B`): `zdOrd v z := count_v (z)`, `zd_le_one_of_count_nonneg`, **`zd_mem_iff_count`**
+    (`z ∈ J ↔ ∀ v, count_v J ≤ ord_v z`), `zdDivIdeal n = ∏ v^{n v}`, `zdDivIdeal_ne_zero`, `count_zdDivIdeal`,
+    **`zd_mem_zdDivIdeal_iff`**, `zd_eq_zdDivIdeal`, **`zd_count_of_mem_iff`** (a fractional ideal cut out by `n ≤ ord` has count `n`).
+  - `ZKDualCount.lean`: **`zd_isIntegrallyClosed_of_iInf`** (`B = ⋂_q O_q`, `O_q ⊆ F` integrally closed ⇒ `B` integrally closed),
+    **`zd_isIntegralClosure`**, **`zd_isDedekindDomain`** (`B` finite over a Dedekind `R`, normal, `F/Frac R` finite separable ⇒ `B`
+    is the integral closure of `R` in `F`, Dedekind); `zd_trDual0_coe` (`zdTrDual0 x M = traceDual K[X] E I` when `K[X] → E` is
+    `zdφ0`), `zd_trDual1_mem` (`z ∈ zdTrDual1 x M ↔ x²z ∈ traceDual K[X] E I` when `K[X] → E` is `zdφ1`), `zd_traceDual_coe_eq`
+    (`Iᵛ = Bᵛ·I⁻¹`, `dual_eq_mul_inv`), `zd_traceDual_mem_iff`, **`zd_trDual0_mem_iff`**, **`zd_trDual1_mem_iff`**
+    (`z ∈ Iᵛ ↔ ∀ v, count_v(Bᵛ) [− ord_v x²] − count_v I ≤ ord_v z`).
+  - `ZKDualOrders.lean`: places `U ≃ HeightOneSpectrum B` with `ord_u = zdOrd (π u)`: **`zd_count_of_places`** (`I = {−δ ≤ ord}` ⇒
+    `count_v I = −δ(π⁻¹v)`), `zd_mem_dual_places`, `zd_support_count_finite`, **`zd_trDual0_places`**, **`zd_trDual1_places`**
+    (`z ∈ Iᵛ ↔ ∀ u, δ u + count_{πu}(Bᵛ) [− ord_u x²] ≤ ord_u z`); `zdKappaFun`, `zdKappaFun_support_finite`, **`zdKappa U₀ U₁ κ₀ κ₁`**
+    (`Q →₀ ℤ`: `κ₀` on `U₀∖U₁`, `κ₁` on `U₁∖U₀`, `min` on `U₀ ∩ U₁`, `0` elsewhere — no overlap compatibility is needed, the
+    intersection of the two dual conditions is the `min` condition), **`zd_dual_places_iff`** (chart descriptions + `hor ⊆ U₀ ∪ U₁` ⇒
+    `P₀ ∧ P₁ ↔ ∀ q horizontal, 0 ≤ (κ − d) q + ord q`).
+- Shape check (FRR `frrZetaFacts_of_dual`, rr/FaltingsZetaProductOfClosedPoint.lean): `κ` is arbitrary; `deg κ = 2g − 2` is not an
+  input (it follows inside FRR from `hdual` + Euler). So (R4) needs no degree computation.
+
 ## M5b-CPU · `ArakelovComplexPointUniformizer C` (rr/FaltingsArakelovAlgebraicMeromorphicLocalFormPoints.lean:312 at gifted-allen f77213dcd) — PROVED (worker wF3)
 
 FRR statement: for every complex point `y` of `X_σ`, open `U ∋ x = arakelovComplexPointCenter C σ y` and `π ∈ Γ(U, O)` with
