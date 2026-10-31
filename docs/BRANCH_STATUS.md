@@ -20,6 +20,19 @@ Updated 2026-10-28 for `codex/mumford-branch` (newest entry first; the 2026-10-1
 This page is the branch's current navigation and proof-boundary summary;
 dated reports remain historical evidence.
 
+## Claude worker wF1, 2026-10-31: Z15F, (a) the DVR at a closed point of X_K and (b) K(X) ⊗_K K' a domain (row Z15 `hmul`)
+
+Proved (standard axioms; receipt `verification/universal_weierstrass/RECEIPT_2026-10-31_Z15F_closed_point_product.txt`, audit
+`Verification/DeligneZ15ClosedPointProductAudit.lean`), `Deligne/FRR/{ZPreimmersionStalk,ZGenericFibre,ZStalkDVR,ZGenericFibreResidue,
+ZGeomIrredPoint,ZGenericPointField,ZClosedPointProduct}.lean`, Mathlib only, for R a domain, K = Frac R, f : X ⟶ Spec R and
+X_K = X ×_R K: stalk and residue-field maps of flat preimmersions (e.g. X_K → X) are isomorphisms; a closed point x of X_K maps to a
+non-generic horizontal point whose stalk is a DVR (`frrZ_genericFibre_closedPoint_isDVR`: properness, dim ≤ 2, regularity, dim of the
+generic fibre 1); `frrZStalkK` (K ⊆ O_{X,ι x}, compatible with K → K(X)), `frrZResidueAlgEquiv : κ(ι x) ≃ₐ[K] κ(x)`;
+(iv-b) **`frrZ_functionField_tensor_isDomain`**: K(X) ≃ₐ[K] κ(η_{X_K}) and κ(η) ⊗_K K' has one prime when X_K ×_K K' is irreducible,
+and is reduced (K'/K separable), so it is a domain; **`frrZ_finrank_add_le_mul_of_closedPoint`**: the product inequality in K(X) from a
+closed point of X_K. Uncompiled FRR adapter `docs/consumer_patches/FaltingsZetaProductOfClosedPoint.lean`: **`frrZ_hmul_of_closedPoint`**
+(FRR's `hmul` from `hGI` alone) and `frrZetaFacts_of_dual` (Z15 curve facts from `hdual` only).
+
 ## Claude worker wF1, 2026-10-31: Z15E, the product inequality from a DVR with residue field K' (row Z15 `hmul`)
 
 Proved (standard axioms; receipt `verification/universal_weierstrass/RECEIPT_2026-10-31_Z15E_product_of_dvr.txt`, audit

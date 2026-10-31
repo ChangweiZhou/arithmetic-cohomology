@@ -720,3 +720,52 @@ adapter `frrZ_hmul_of_dvr`. Open, exact, to instantiate `frrZ_hmul_of_dvr` on FR
   generic point of X_{K'}, so κ(η) ⊗_K K' has exactly one prime; it is reduced (K'/K separable, `Algebra.IsSeparable` ⇒
   `IsReduced (F ⊗_K K')`), hence a field. `hSmooth` is not needed for (v) (regularity of O'' comes from O being a DVR).
 `hdual` (A06) untouched.
+
+## wF1 · Z15 session 11 (2026-10-31): (a) the DVR and (b) (iv-b), `hmul` from `hGI`
+
+- Coordinator relay: FRR confirmed wF1 does both (a) and (b).
+- Compiled (milestone Z15F, receipt `verification/universal_weierstrass/RECEIPT_2026-10-31_Z15F_closed_point_product.txt`, audit
+  `Verification/DeligneZ15ClosedPointProductAudit.lean`), namespace `ArithCoh.Deligne.FRR`, Mathlib only. Setting: `R` a domain,
+  `K = Frac R`, `f : X ⟶ Spec R`, `frrZGenBase K = Spec.map (algebraMap R K)`, `frrZGenFib K f = pullback f (frrZGenBase K)` (FRR's
+  `genericFibre C` for `R = 𝓞 K`, `f = C.f`), `frrZGenFibι K f = pullback.fst` (FRR's `genericFibreι C`).
+  - `ZPreimmersionStalk.lean` (the general fibre-inclusion lemma): `frrZ_residueFieldMap_bijective`/`_isIso` (surjective on stalks,
+    e.g. any preimmersion such as `f.fiberι s` or `X_K → X`, ⇒ `κ(g x) ≅ κ(x)`), `frrZ_stalkMap_bijective`/`_isIso` (+ flat ⇒
+    `O_{Y,g x} ≅ O_{X,x}`: a flat local surjection is faithfully flat, so injective).
+  - `ZGenericFibre.lean`: `frrZGenBase` is a flat preimmersion (localization), so `X_K → X` is one; `frrZ_genericFibre_range`
+    (image `f⁻¹(⊥)`), `frrZ_fiber_two_points`, **`frrZ_genericFibre_closed_ne_generic`** (closed `x` ⇒ `ι x` not generic, using
+    `dim f.fiber ⊥ = 1`).
+  - `ZStalkDVR.lean`: `frrZ_stalk_dim_add_one_le` (FRR's `arakelovStalk_dim_add_one_le` proof, new name), `frrZ_exists_specialization`
+    (universally closed over a non-field), `frrZ_isDVR_of_regular_dim_one` (`spanFinrank 𝔪 = dim = 1` ⇒ 𝔪 principal ⇒ DVR, Mathlib
+    TFAE), **`frrZ_stalk_isDVR`**.
+  - `ZGenericFibreResidue.lean`: `frrZBaseGerm f y` (= FRR's `germ ⊤ y (actualRRBaseConst C ·)`, definitionally),
+    `frrZBaseGerm_isUnit_iff`, `frrZStalkK` (`K → O_{X,y}`, `y` over `⊥`), **`frrZStalkK_isScalarTower`** (with
+    `IsFractionRing.lift c` on the function field: FRR's `frrZConstAlgebraK` for `c = actualRRConst C`), `frrZ_fromSpecStalk_comp`,
+    **`frrZ_residue_compat`**, **`frrZ_residueFieldMap_stalkK`**, **`frrZResidueAlgEquiv : κ(ι x) ≃ₐ[K] κ(x)`** (`K` on `κ(x)` by the
+    `φ` of `genericFibre_exists_closedPoint_finite`), `frrZ_residue_finite`.
+  - `ZGeomIrredPoint.lean`: `frrZ_isDomain_of_unique_prime` (`K'/K` finite separable: `F ⊗_K K'` reduced via
+    `FormallyUnramified.base_change` + `isReduced_of_field`; one prime ⇒ it is the nilradical `0`),
+    **`frrZ_genericResidue_unique_prime`** (`Y ×_K K'` irreducible ⇒ `κ(η_Y) ⊗_K K'` has one prime: `Spec(κ(η) ⊗ K') ≅
+    Spec κ(η) ×_Y (Y ×_K K')` embeds over `η`; the generic point lies over `η` and specialises to every such point; Artinian primes are
+    maximal).
+  - `ZGenericPointField.lean`: `frrZ_genericFibre_generic` (`ι η_{X_K} = η_X`), **`frrZFunctionFieldResidue : K(X) ≃ₐ[K] κ(η_{X_K})`**,
+    **`frrZ_functionField_tensor_isDomain`** ((iv-b)).
+  - `ZClosedPointProduct.lean`: **`frrZ_genericFibre_closedPoint_isDVR`** ((a)), **`frrZ_finrank_add_le_mul_of_closedPoint`** (the
+    product inequality in `K(X)` from a closed point of `X_K`; all DVR/tower/finite/separable/domain instances are built inside).
+- Adapter (uncompiled) `docs/consumer_patches/FaltingsZetaProductOfClosedPoint.lean`: **`frrZ_hmul_of_closedPoint`**: FRR's exact
+  `hmul` from `hGI : GeometricallyIrreducible (genericFibreMap C)` alone (instantiation `R = 𝓞 K`, `f = C.f`,
+  `c = RR.actualRRConst C`, `hcb = RR.actualRRConst_eq_algebraMap`, `x, φ` from `genericFibre_exists_closedPoint_finite`,
+  `originalProjectiveCurve_isLocallyNoetherian`, `C.proper`, `C.relDimOne`, `RingOfIntegers.not_isField`; `hfin` = `frrZ_hfin`);
+  **`frrZetaFacts_of_dual`**: `FaltingsZetaGenericCurveFacts C hregular hdim` from `σ, hSmooth, hGI, κ, hdual`.
+  `FaltingsZetaProductOfDVR.lean` stays valid but is superseded (no DVR/domain inputs left).
+
+## wF1 · handoff (session 11, 2026-10-31)
+
+Done (pushed): Z15F, see § session 11. Z15's `hmul` has no remaining input beyond `hGI` (already an argument of `frrZetaFacts_of`).
+Open, exact:
+- FRR to compile `docs/consumer_patches/FaltingsZetaProductOfClosedPoint.lean` (imports their `FaltingsZetaProductInputs`,
+  `FaltingsZetaGenericCurveFactsReduction` and our compiled `RequestProject.Deligne.FRR.ZClosedPointProduct`). Points to watch, if
+  elaboration differs: the `letI` in the type of `frrZ_finrank_add_le_mul_of_closedPoint` must unify with the local instance
+  `frrZConstAlgebraK` (same term `(IsFractionRing.lift (RR.actualRRConst_injective C)).toAlgebra`); `hcb` relies on
+  `germ ⊤ y trivial (actualRRBaseConst C r)` ≡ `frrZBaseGerm C.f y r` (both `(ΓSpecIso.inv ≫ C.f.appTop ≫ germ).hom r`); the
+  `genericFibre C` / `genericBaseMap K` / `genericFibreMap C` names unfold to `frrZGenFib K C.f` / `frrZGenBase K` / `pullback.snd`.
+- `hdual` (A06, all-D duality) untouched; with it `frrZetaFacts_of_dual` closes `FaltingsZetaGenericCurveFacts`.

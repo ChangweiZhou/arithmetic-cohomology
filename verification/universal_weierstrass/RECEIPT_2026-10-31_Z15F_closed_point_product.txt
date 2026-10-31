@@ -1,0 +1,73 @@
+# Receipt (targeted: the listed modules' oleans were deleted and rebuilt)
+date_utc: 2026-10-31T19:17:35Z
+git_head_before_commit: 93e6bba92030666f234511e2bcdfb26963ffa67b
+lean: Lean (version 4.28.0, x86_64-unknown-linux-gnu, commit 7e01a1bf5c70fc6167d49c345d3bf80596e9a79b, Release)
+lake: Lake version 5.0.0-src+7e01a1b (Lean version 4.28.0)
+mathlib checkout HEAD: 8f9d9cff6bd728b17a24e163c9402775d9e6a365
+
+## sha256 of checked sources
+2df7a8695229d82956c17b0e9a2a7880170d0b59b21148c1900df2d33132000d  RequestProject/Deligne/FRR/ZPreimmersionStalk.lean
+f443f8a08d4d67eec7757c9fa2a868e66244331ef4b4c42003be226b46e57946  RequestProject/Deligne/FRR/ZGenericFibre.lean
+bf37cc094b8cb7cee3dbd0190bfac2b0a3dad23ed65a0500c670dcadc63786f5  RequestProject/Deligne/FRR/ZStalkDVR.lean
+e87a0ff663175f40442074309238fd442376b282f805d32ef8b0262739bb26d8  RequestProject/Deligne/FRR/ZGenericFibreResidue.lean
+ec5d113bac015c38916d0778ea04f21531943098747d26ef718edd77d4450a84  RequestProject/Deligne/FRR/ZGeomIrredPoint.lean
+b40e6b2cf2c4ed9320398d14fa082f8f25f820ad720172c48b631f2d76db6e8e  RequestProject/Deligne/FRR/ZGenericPointField.lean
+c9e125243ba0c10297122c9a20db4ef4c82dc4a59f6642776a73206bc4988d32  RequestProject/Deligne/FRR/ZClosedPointProduct.lean
+ee29729442744f33298f0ba45766bf3dd5c607096c65d47d02f1102f93ef17a8  Verification/DeligneZ15ClosedPointProductAudit.lean
+
+## command 1: lake build RequestProject.Deligne.FRR.ZPreimmersionStalk RequestProject.Deligne.FRR.ZGenericFibre RequestProject.Deligne.FRR.ZStalkDVR RequestProject.Deligne.FRR.ZGenericFibreResidue RequestProject.Deligne.FRR.ZGeomIrredPoint RequestProject.Deligne.FRR.ZGenericPointField RequestProject.Deligne.FRR.ZClosedPointProduct
+✔ [2666/2672] Built RequestProject.Deligne.FRR.ZPreimmersionStalk (5.9s)
+✔ [2794/2799] Built RequestProject.Deligne.FRR.ZGenericFibre (6.2s)
+✔ [2795/2799] Built RequestProject.Deligne.FRR.ZStalkDVR (6.1s)
+✔ [2796/2799] Built RequestProject.Deligne.FRR.ZGeomIrredPoint (7.4s)
+✔ [2797/2799] Built RequestProject.Deligne.FRR.ZGenericFibreResidue (3.4s)
+✔ [2798/2799] Built RequestProject.Deligne.FRR.ZGenericPointField (4.2s)
+✔ [2799/2799] Built RequestProject.Deligne.FRR.ZClosedPointProduct (4.5s)
+Build completed successfully (2799 jobs).
+exit_code: 0
+
+## command 2: lake env lean Verification/DeligneZ15ClosedPointProductAudit.lean
+'ArithCoh.Deligne.FRR.frrZ_residueFieldMap_bijective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZ_stalkMap_bijective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZ_stalkMap_isIso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZ_residueFieldMap_isIso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZGenBase_isPreimmersion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZGenBase_flat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZGenBase_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZ_genericFibre_over' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZ_genericFibre_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZ_fiber_two_points' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZ_genericFibre_closed_ne_generic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZ_stalk_dim_add_one_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZ_exists_specialization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZ_isDVR_of_regular_dim_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZ_stalk_isDVR' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZBaseGerm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZBaseGerm_isUnit_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZ_fromSpecStalk_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZStalkK' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZStalkK_algebraMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZStalkK_isScalarTower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZ_residue_compat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZ_genericFibre_over_bot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZ_residueFieldMap_stalkK' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZResidueEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZResidueAlgEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZ_residue_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZ_isDomain_of_unique_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZ_genericResidue_unique_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZ_genericFibre_generic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZ_stalk_generic_bijective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZ_residue_bijective_of_isField' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZGenResK' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZFunctionFieldResidue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZ_functionField_tensor_isDomain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZ_genericFibre_closedPoint_isDVR' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZ_finrank_add_le_mul_of_closedPoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit_code: 0
+
+## source scan: grep -nwE sorry|admit|axiom|unsafe|implemented_by|native_decide (lines containing #print axioms removed)
+(no matches)
+
+## axiom check: every '#print axioms' line is within [propext, Classical.choice, Quot.sound]
+(all within)
