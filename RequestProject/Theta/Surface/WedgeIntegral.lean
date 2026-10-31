@@ -244,8 +244,8 @@ theorem sum_integral_cutoff_cw_eq_zero (hρ1 : ∀ p, ∑ k ∈ @Finset.univ _ S
       cw (fderiv ℝ (φ ∘ (S.chart i).symm) z) (β.coeff i z) = 0 := by
   letI := S.fintype
   have hC : ∀ k, IsCompact (tsupport (ρ k)) := fun k => (isClosed_tsupport _).isCompact
-  set h : S.ι → S.ι → S.ι → ℂ → ℝ := fun j i k z => ρ j ((S.chart k).symm z) *
-    (φ ((S.chart k).symm z) * cw (fderiv ℝ (ρ i ∘ (S.chart k).symm) z) (β.coeff k z))
+  set h : S.ι → S.ι → S.ι → ℂ → ℝ := (fun j i k z => ρ j ((S.chart k).symm z) *
+    (φ ((S.chart k).symm z) * cw (fderiv ℝ (ρ i ∘ (S.chart k).symm) z) (β.coeff k z))) with hh
   have hcont : ∀ j i k, ContinuousOn (h j i k) (S.chart k).target := fun j i k =>
     ((hρc j k).continuousOn).mul ((hφ k).continuousOn.mul (continuousOn_cw
       ((hρc i k).continuousOn_fderiv_of_isOpen (S.chart k).open_target (by simp))
@@ -257,11 +257,11 @@ theorem sum_integral_cutoff_cw_eq_zero (hρ1 : ∀ p, ∑ k ∈ @Finset.univ _ S
     intro i
     rw [← integral_finset_sum _ fun j _ => integrableOn_target_of_vanish i (hcont j i i) (hC i)
       (hρs i) fun z hz hzC => by
-        simp only [h]
+        simp only [hh]
         rw [fderiv_comp_symm_eq_zero hz hzC, cw_zero_left, mul_zero, mul_zero]]
     congr 1
     funext z
-    simp only [h]
+    simp only [hh]
     rw [← Finset.sum_mul, hρ1, one_mul]
   -- move to chart `j`
   have hchange : ∀ i j, ∫ z in (S.chart i).target, h j i i z =
@@ -271,32 +271,33 @@ theorem sum_integral_cutoff_cw_eq_zero (hρ1 : ∀ p, ∑ k ∈ @Finset.univ _ S
       (fun z _ hz => ?_) (fun w hw hw' => ?_)
     · have hp : (S.chart j).symm (transition S.chart i j z) = (S.chart i).symm z :=
         (S.chart j).left_inv hz.2
-      simp only [h]
+      simp only [hh]
       have := cw_chart_change (dForm (ρ i) (hρc i)) β i j hz
       simp only [dForm_coeff] at this
       rw [this, hp]
       ring
-    · simp only [h]
+    · simp only [hh]
       rw [image_eq_zero_of_notMem_tsupport fun hh => hz (hρs j hh), zero_mul]
-    · simp only [h]
+    · simp only [hh]
       rw [fderiv_comp_symm_eq_zero hw fun hh => hw' (hρs i hh), cw_zero_left, mul_zero, mul_zero]
   -- `Σᵢ dρᵢ = 0`
   have hvanish : ∀ j, ∑ i, ∫ w in (S.chart j).target, h j i j w = 0 := by
     intro j
     rw [← integral_finset_sum _ fun i _ => integrableOn_target_of_vanish j (hcont j i j) (hC j)
       (hρs j) fun z hz hzC => by
-        simp only [h]
+        simp only [hh]
         rw [image_eq_zero_of_notMem_tsupport hzC, zero_mul]]
     refine (setIntegral_congr_fun (S.chart j).open_target.measurableSet fun w hw => ?_).trans
       (integral_zero _ _)
-    simp only [h]
+    simp only [hh]
     rw [← Finset.mul_sum, ← Finset.mul_sum, cw_sum_left]
     have hsum : ∑ i, fderiv ℝ (ρ i ∘ (S.chart j).symm) w =
         fderiv ℝ (fun w => ∑ i, (ρ i ∘ (S.chart j).symm) w) w :=
       (fderiv_fun_sum fun i _ => (hρc i).differentiableAt hw).symm
     have hone : (fun w => ∑ i, (ρ i ∘ (S.chart j).symm) w) = fun _ => (1 : ℝ) :=
       funext fun w => hρ1 _
-    rw [hsum, hone, fderiv_const, Pi.zero_apply, cw_zero_left, mul_zero, mul_zero]
+    rw [hsum, hone]
+    simp [cw]
   rw [Finset.sum_congr rfl fun i _ => integral_cutoff_cw hφ (hρc i) (hρs i) β hβ,
     Finset.sum_neg_distrib, neg_eq_zero, Finset.sum_congr rfl fun i _ => hsplit i,
     Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => hchange i j, Finset.sum_comm]
