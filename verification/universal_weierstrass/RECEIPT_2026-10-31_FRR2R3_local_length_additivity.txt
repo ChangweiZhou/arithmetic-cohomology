@@ -1,0 +1,64 @@
+# Receipt (targeted: the listed modules' oleans were deleted and rebuilt; imports are covered by earlier receipts)
+date_utc: 2026-10-31T16:17:12Z
+git_head_before_commit: 4c1aa28857c8a66793b731df59a88266dde5ee69
+lean: Lean (version 4.28.0, x86_64-unknown-linux-gnu, commit 7e01a1bf5c70fc6167d49c345d3bf80596e9a79b, Release)
+lake: Lake version 5.0.0-src+7e01a1b (Lean version 4.28.0)
+mathlib checkout HEAD: 8f9d9cff6bd728b17a24e163c9402775d9e6a365
+
+## sha256 of checked sources
+5aa4bfce019b9ec4b4240416c4c9db003f2b7869933e90cc3c1e658118941490  RequestProject/Deligne/FRR/HeightOneUFD.lean
+90f9388371092226e32afedf0cb80e3a49cdddea3e080b380713cf87daf96260  RequestProject/Deligne/FRR/PrimeQuotLength.lean
+ddf5691cbf184141be7cefc4d339d64047fc7f5f843de3fc728f72d2378327ce  RequestProject/Deligne/FRR/PrimeFactorLength.lean
+49d40154d3fcb40e02859afb14e13d78ce4d308f5e0ffed59d77dc060965a133  RequestProject/Deligne/FRR/PrimeFactorLengthFinite.lean
+4c1a52d7e2a4c94f48431425ef7f1e7c7cc896d7008e3594caa4b41e4545372d  RequestProject/Deligne/FRR/DVRRingOrd.lean
+5a291b478154577166946290d7810c6a9c015c02adba48bae31ba5dec5f34c2d  Verification/DeligneFRR2R3Audit.lean
+
+## command 1: lake build RequestProject.Deligne.FRR.HeightOneUFD
+✔ [2012/2012] Built RequestProject.Deligne.FRR.HeightOneUFD (2.9s)
+Build completed successfully (2012 jobs).
+exit_code: 0
+
+## command 2: lake build RequestProject.Deligne.FRR.PrimeQuotLength
+✔ [2296/2296] Built RequestProject.Deligne.FRR.PrimeQuotLength (3.0s)
+Build completed successfully (2296 jobs).
+exit_code: 0
+
+## command 3: lake build RequestProject.Deligne.FRR.PrimeFactorLength
+✔ [2299/2299] Built RequestProject.Deligne.FRR.PrimeFactorLength (4.5s)
+Build completed successfully (2299 jobs).
+exit_code: 0
+
+## command 4: lake build RequestProject.Deligne.FRR.PrimeFactorLengthFinite
+✔ [2301/2301] Built RequestProject.Deligne.FRR.PrimeFactorLengthFinite (3.9s)
+Build completed successfully (2301 jobs).
+exit_code: 0
+
+## command 5: lake build RequestProject.Deligne.FRR.DVRRingOrd
+✔ [2308/2308] Built RequestProject.Deligne.FRR.DVRRingOrd (4.1s)
+Build completed successfully (2308 jobs).
+exit_code: 0
+
+## command 6: lake env lean Verification/DeligneFRR2R3Audit.lean
+'ArithCoh.Deligne.FRR.uniqueFactorizationMonoid_of_heightOne_principal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Deligne.FRR.height_span_prime_eq_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.length_quot_sup_span_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.length_quot_sup_span_prod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.ring_ord_atPrime_eq_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.length_quot_sup_span_eq_sum_ord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.length_quot_sup_span_ne_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.length_quot_sup_span_toNat_eq_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.length_quot_sup_span_sub_eq_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.length_quot_sup_span_sub_eq_sum_of_heightOne_principal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Deligne.FRR.ring_ord_ringEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.exists_eq_unit_mul_pow_ring_ord' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit_code: 0
+
+## source scan: grep -nwE sorry|admit|axiom|unsafe|implemented_by|native_decide (lines containing #print axioms removed)
+(no matches)
+
+## axiom check: every line 'depends on axioms' must be a subset of [propext, Classical.choice, Quot.sound]
+axioms_ok: yes (12 declarations checked)

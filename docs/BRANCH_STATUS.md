@@ -20,6 +20,15 @@ Updated 2026-10-28 for `codex/mumford-branch` (newest entry first; the 2026-10-1
 This page is the branch's current navigation and proof-boundary summary;
 dated reports remain historical evidence.
 
+## Claude worker wF2, 2026-10-31: FRR M5b R3, local length additivity on the regular surface
+
+Proved (standard axioms; receipt `RECEIPT_2026-10-31_FRR2R3_local_length_additivity.txt`, audit
+`Verification/DeligneFRR2R3Audit.lean`), `Deligne/FRR/HeightOneUFD.lean`, `PrimeQuotLength.lean`, `PrimeFactorLength.lean`,
+`PrimeFactorLengthFinite.lean`, `DVRRingOrd.lean`: height-one primes principal ⇒ UFD; for a Noetherian local domain of
+dimension ≤ 2, a prime `P ≠ ⊥` and `a, b ≠ 0` outside `P`,
+`ℓ(O/(P+(a))) − ℓ(O/(P+(b))) = Σ_Q (ord_Q a − ord_Q b)·ℓ(O/(P+Q))` (`ord_Q = Ring.ord (O_Q)`); DVR bridge to `Ring.ord`.
+`ArakelovPrincipalFiniteNormFormula` is still open (R1, R2, R4 and the adapter; rows doc § wF2 · M5b).
+
 ## Claude worker wF3 FRR3C, 2026-10-31: projectivity and weak Steinitz over Dedekind domains; torsion base change (X03, higher rank)
 
 Proved (axioms [propext, Classical.choice, Quot.sound]; receipt

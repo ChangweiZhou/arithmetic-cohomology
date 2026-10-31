@@ -328,7 +328,7 @@ Files `RequestProject/Deligne/FRR/{AffineRootIntegral,LinearNoether,IntegralKrul
 Note for A06: `linearNoether_exists` is the affine, linear-forms statement. A06's projective statement
 (two linear forms with no common zero on `X_σ`, finite chart) is not covered yet.
 
-## wF2 · M5b `ArakelovPrincipalFiniteNormFormula` (rr/FaltingsArakelovAlgebraicMeromorphicDim.lean:149) — OPEN (global half proved)
+## wF2 · M5b `ArakelovPrincipalFiniteNormFormula` (rr/FaltingsArakelovAlgebraicMeromorphicDim.lean:149) — OPEN (global half and R3 proved)
 
 Statement: for `f ∈ K(X)ˣ` and a horizontal prime `p ∉ supp div f`,
 `Σ_q ord_q(f)·(p,q)_fin = − log principalFiniteMass(N_{L/K}(f|_p))`, where `L = primeHorizontalGenericField`.
@@ -356,13 +356,25 @@ Together with wF3's `log_card_eq_sum_localLength` and `length_quotient_map_eq_lo
    The domain property follows from `IsIntegral E.D`. Finiteness follows from proper + quasi-finite over `Spec 𝒪_K`.
 2. *(R2)* `arakelovPrimeRestriction f = a/b` with `a, b ∈ A ∖ 0`. Take `b ∈ ℤ ∖ 0` clearing the denominators
    of a regular germ. FRR's definition picks `ρ_E` of a germ, so this is an unfolding.
-3. *(R3, length additivity, FRR's obstacle 1)*. At a closed point `x ∈ D`, `O = 𝒪_{X,x}` is a regular
-   local ring of dimension 2, with `I_p = (π)` and `O/π = A_x`. Needed:
-   `Σ_{q ∋ x} ord_q(f)·ℓ_O(O/(I_p + I_q)) = ℓ_{A_x}(A_x/a) − ℓ_{A_x}(A_x/b)`.
-   Route: height-one primes of `O` are principal (FRR's `local_heightOne_principal_of_regular_dim_le_two`),
-   so `O` is a UFD. Then `ã = u·∏ π_q^{ord_q}`, `ℓ_O(O/(π, g)) = ℓ_{A_x}(A_x/ḡ)`
-   (`Noether.length_restrictScalars_of_surjective`), and `Ring.ord` is multiplicative on the 1-dimensional
-   local domain `A_x`.
+3. *(R3, length additivity, FRR's obstacle 1)* — **PROVED** (receipt
+   `RECEIPT_2026-10-31_FRR2R3_local_length_additivity.txt`, audit `Verification/DeligneFRR2R3Audit.lean`,
+   axioms [propext, Classical.choice, Quot.sound]):
+   * `FRR/HeightOneUFD.lean`: **`uniqueFactorizationMonoid_of_heightOne_principal hprin`** (Noetherian domain,
+     height-one primes principal ⇒ UFD; Mathlib has no regular ⇒ UFD, so this is fed FRR's
+     `local_heightOne_principal_of_regular_dim_le_two hregular hdim`); `height_span_prime_eq_one`.
+   * `FRR/PrimeQuotLength.lean`: `length_quot_sup_span_eq_ord : ℓ_O(O/(P+(g))) = Ring.ord (O/P) ḡ`;
+     `length_quot_sup_span_mul` (`h ∉ P`); `length_quot_sup_span_prod`; `ring_ord_atPrime_of_span_eq/_of_not_mem`.
+   * `FRR/PrimeFactorLength.lean`: `HeightOnePrime O := {Q // Q.IsPrime ∧ Q.height = 1}`;
+     `ring_ord_atPrime_eq_count`; **`length_quot_sup_span_eq_sum_ord`** (UFD, `ℕ∞`).
+   * `FRR/PrimeFactorLengthFinite.lean`: `length_quot_sup_span_ne_top` (local, dim ≤ 2, `P ≠ ⊥`, `g ∉ P`);
+     `length_quot_sup_span_toNat_eq_sum`; **`length_quot_sup_span_sub_eq_sum_of_heightOne_principal hprin hdim P hP
+     ha hb haP hbP S hSa hSb`**:
+     `(ℓ(O/(P⊔(a))).toNat : ℤ) − ℓ(O/(P⊔(b))).toNat = Σ_{Q∈S} ((ord_Q a).toNat − (ord_Q b).toNat)·ℓ(O/(P⊔Q)).toNat`,
+     with `ord_Q = Ring.ord (Localization.AtPrime Q)` and `S` any finset of height-one primes containing those through `a` or `b`.
+   * `FRR/DVRRingOrd.lean`: `exists_eq_unit_mul_pow_ring_ord` (`r = u·ϖ^{(Ring.ord R r).toNat}` in a DVR, so
+     `frrCanonicalOrdFun_eq` turns FRR's `ord_q` into `Ring.ord`), `ring_ord_ringEquiv` (for `𝒪_{X,q} ≅ (𝒪_{X,x})_{I_q}`).
+   Consumer still owes (part of R4): `I_q` at `x` is a height-one prime of `𝒪_{X,x}` with `(𝒪_{X,x})_{I_q} ≅ 𝒪_{X,q}`,
+   and every height-one prime of `𝒪_{X,x}` through `a` or `b` is some `I_q` with `q ∈ supp div f`.
 4. *(R4, bookkeeping)* Swap `Σ_q Σ_{x ∈ D∩Q}` with `Σ_{x ∈ D} Σ_{q ∋ x}`. FRR's `actualRRPrimeIdealAt`
    localizes in a fixed chart; this is wF3's `length_quotient_map_eq_localLength`. Also needed:
    `#κ(x) = #(A/m_x)` and the vanishing of the terms where `f` is a unit.
@@ -370,4 +382,10 @@ Together with wF3's `log_card_eq_sum_localLength` and `length_quotient_map_eq_lo
 Consumer shape when 1–4 are done: `ArithCoh.Faltings.RR.arakelovPrincipalFiniteNormFormula_holds C hregular hdim f`
 in an adapter `docs/consumer_patches/FaltingsArakelovPrincipalFiniteNormFormula.lean`. It is not written yet,
 because items 1, 2 and 4 need FRR's private API (`actualRRPrimeIdealAt`, `actualRRDistinctPrimeMeeting_support`).
+**Compile-check finding (2026-10-31):** the FRR import closure of `FaltingsArakelovAlgebraicMeromorphicDim` on
+`claude/gifted-allen-66nogn` (9aef541d) is 2104 repo files (531 `rr/`, 1573 `RequestProject/`; only 746 of the latter
+byte-identical to `codex/mumford-branch`), with no prebuilt oleans anywhere on this machine. Even the smallest ingredient closure
+(`FaltingsRRActualIntersection`, which defines `actualRRDistinctPrimeFiniteIntersection`) is 1087 files. A
+byte-identical scratch build of that closure does not fit the available disk (~5.5 GB) and the one-process limit, so the
+adapter needs a machine with an FRR build (or FRR building it in-tree).
 
