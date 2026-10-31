@@ -1,0 +1,7 @@
+import RequestProject.Jorgenson.Degeneration.FibreSpinNoHarmonicTheta
+
+#print axioms ArithCoh.Jorgenson.Degeneration.FibreSpinNoHarmonicTheta.eventually_riemannTheta_ne_zero
+#print axioms ArithCoh.Jorgenson.Degeneration.FibreSpinNoHarmonicTheta.eventually_fibreTheta_ne_zero
+#print axioms ArithCoh.Jorgenson.Degeneration.FibreSpinNoHarmonicTheta.eventually_fibreSpinNoHarmonic
+#print axioms ArithCoh.Jorgenson.Degeneration.FibreSpinNoHarmonicTheta.eventually_fibreSpinNoHarmonic_shift
+#print axioms ArithCoh.Jorgenson.Degeneration.FibreSpinNoHarmonicTheta.theorem312Compact_of_flatConvexCapDoubleDifference_theta

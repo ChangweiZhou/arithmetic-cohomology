@@ -1,0 +1,24 @@
+{
+ "slug": "fibre-spin-no-harmonic",
+ "date": "20261031",
+ "base": "de3147e029fd160850c7e3a932d138b2518e29cf",
+ "scope": "h0(S) = 0 on plumbing fibres eventually: theta(0, Omega_n) -> theta(0, Omega_0) along Codex's Fay periods, base h0 = 0 gives theta != 0 via SpinThetaVanishing, hence eventually theta != 0 on fibres and h0 = 0 there; C4 gate without the fibre h0 hypotheses.",
+ "hypotheses": "SpinThetaVanishing on base and fibres; fibre markings matching Codex's cycles; base marking identification; zero spin characteristic on fibres (risk: B-direction sign of the plumbed spin structure).",
+ "audit_command": "lake env lean Verification/JorgensonFibreSpinNoHarmonicAudit.lean",
+ "sources": {
+  "RequestProject/Jorgenson/Degeneration/FibreSpinNoHarmonicTheta.lean": "7ba70cffea633f3d78d8f98f3bc20261257b3fa841794f9bf48008baf886f546",
+  "Verification/JorgensonFibreSpinNoHarmonicAudit.lean": "71dc764b8448ab50c552656d24d80b5f635c1bf0534a51a9b680591c862ad6b8"
+ },
+ "axiom_gate": {
+  "gate": "listed_axiom_receipts",
+  "expected_count": 5,
+  "observed_count": 5,
+  "missing": {},
+  "unexpected": {},
+  "violations": [],
+  "lean_errors": false,
+  "passed": true,
+  "scope": "Only declarations explicitly listed in the audit source."
+ },
+ "passed": true
+}
