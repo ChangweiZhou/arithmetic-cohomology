@@ -205,8 +205,15 @@ Still OPEN (no hypothesis is used in place of these; nothing above assumes them)
   height theorem); with `frrChartLoc ϖ hϖ := Localization.AtPrime (frrChartNode ϖ)`: `frrChartLoc_ringKrullDim` (= 2),
   `frrChartLoc_spanFinrank` (= 2), `frrChartLoc_regular : ((maximalIdeal _).spanFinrank : WithBot ℕ∞) = ringKrullDim _` (FRR's
   regularity shape, as in rr/FaltingsActualNativeDivisorEuler.lean `hreg` at gifted-allen a7cbd6f5c, but on the affine local ring;
-  the transfer to a scheme stalk needs the glued scheme). Still OPEN on the E09 local side: the transition isomorphisms
-  B_i[1/v] ≅ B_{i+1}[1/u], and the scheme gluing of the n charts with the Weierstrass chart (the n-gon, n nodes).
+  the transfer to a scheme stalk needs the glued scheme). 
+- E09 transition isomorphisms (milestone E09X, receipt `verification/universal_weierstrass/RECEIPT_2026-10-31_E09X_transition.txt`,
+  audit `Verification/DeligneE09XAudit.lean`, standard axioms), `RequestProject/Deligne/FRR/E09Trans.lean`, `E09TransBlowup.lean`, any
+  comm ring `R`, `B = frrChart ϖ 1`: `frrChartHom ϖ a b h` (B → S, u ↦ a, v ↦ b), `frrChart_ringHom_ext`, `frrChartAwayU/V ϖ`
+  (= B[1/u], B[1/v]); `frrTrans ϖ : B[1/u] → B[1/v]` (u' ↦ v⁻¹, v' ↦ uv²), `frrTransInv ϖ` (u ↦ u'²v', v ↦ u'⁻¹),
+  `frrTrans_comp_inv`, `frrTransInv_comp`, `frrTransEquiv ϖ : B[1/u] ≃+* B[1/v]`, `frrTransAlgEquiv ϖ : B[1/u] ≃ₐ[R] B[1/v]`
+  (= B_{i+1}[1/u_{i+1}] ≅ B_i[1/v_i], the same for all i); `frrTrans_blowup ϖ n i hi hin` (1 ≤ i < n): the i-th chart map
+  followed by B → B[1/v] equals the (i+1)-st followed by B → B[1/u] and `frrTrans`.
+  Still OPEN on the E09 local side: the scheme gluing of the n charts with the Weierstrass chart (the n-gon, n nodes).
 - (c) gluing over B to an instance of FRR's `ArithCoh.Faltings.Noether.FaltingsMumfordInput C lam1 lam2 μ` at g = 1
   (field `ord : ∀ v, faltingsNoetherSectionOrd (faltingsMumfordLine lam1 lam2) s v = faltingsNoetherNodeCount C v`,
   rr/FaltingsIfaceMumford.lean); at g = 1, λ₂ = λ₁ so the Mumford line is λ₁^{⊗12}. No FRR Prop is closed by `exact`

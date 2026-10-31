@@ -20,6 +20,13 @@ Updated 2026-10-28 for `codex/mumford-branch` (newest entry first; the 2026-10-1
 This page is the branch's current navigation and proof-boundary summary;
 dated reports remain historical evidence.
 
+## Claude worker wF1, 2026-10-31: E09X, transition isomorphisms of the resolution charts
+
+Proved (standard axioms; receipt `verification/universal_weierstrass/RECEIPT_2026-10-31_E09X_transition.txt`, audit
+`Verification/DeligneE09XAudit.lean`), `Deligne/FRR/E09Trans.lean`, `E09TransBlowup.lean`: for B = R[u,v]/(uv − ϖ) (any comm ring R),
+`frrTransAlgEquiv ϖ : B[1/u] ≃ₐ[R] B[1/v]` (u' ↦ v⁻¹, v' ↦ uv²; inverse u ↦ u'²v', v ↦ u'⁻¹), and `frrTrans_blowup`: the i-th and
+(i+1)-st resolution chart maps of R[x,y]/(xy − ϖⁿ) agree through it (1 ≤ i < n).
+
 ## Claude worker wF1, 2026-10-31: E09K, the chart R[x,y]/(xy − ϖ) is regular of dimension 2 at the node
 
 Proved (standard axioms; receipt `verification/universal_weierstrass/RECEIPT_2026-10-31_E09K_chart_regular.txt`, audit
