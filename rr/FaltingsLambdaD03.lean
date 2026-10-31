@@ -34,6 +34,14 @@ local instance faltingsLambdaD03Topology {K : Type} [Field K] [NumberField K]
     (C : ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ) :
     TopologicalSpace (ComplexRationalPoint C σ) :=
   complexRationalPointTopology C σ
+local instance faltingsLambdaD03Compact {K : Type} [Field K] [NumberField K]
+    (C : ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ) :
+    CompactSpace (ComplexRationalPoint C σ) :=
+  complexRationalPoint_compactSpace C σ
+local instance faltingsLambdaD03T2 {K : Type} [Field K] [NumberField K]
+    (C : ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ) :
+    T2Space (ComplexRationalPoint C σ) :=
+  complexRationalPoint_t2Space C σ
 
 /-! ### Divisors along the chain (abstract) -/
 
@@ -681,11 +689,145 @@ theorem xSigma_chain_norm {ν : ComplexFibreAnalyticDivisor C σ → ℝ} (hν :
       (∏ j, ∏ l ∈ Finset.Ioi j, GA (Pt j) (Pt l)) * (∏ j, GA (Pt j) Q)⁻¹) /
         ∏ l : Fin gS, ‖τ l‖ := by
     rw [eq_div_iff ht.ne']
-    simp only [hGQ] at hch
-    linarith [hch]
+    simp only [hQs] at hch
+    rw [Finset.prod_congr rfl (fun l _ => hGQ l)] at hch
+    linear_combination (-1 : ℝ) * hch
   rw [hν']
   field_simp
 
 end ChainNorm
+
+theorem volAbs_pos_of_basis {V : Type*} [AddCommGroup V] [Module ℂ V] [FiniteDimensional ℂ V]
+    {m : ℕ} (hm : m = finrank ℂ V) (B : Module.Basis (Fin m) ℂ V) : 0 < volAbs ⇑B := by
+  subst hm; exact volAbs_basis_pos B
+
+/-! ### D03 at `μ_Ar`, with D04's `δ` -/
+
+section MuAr
+
+open ArithCoh.Faltings.RiemannRochConstruction ArithCoh.RelativeCanonical
+
+variable {K : Type} [Field K] [NumberField K]
+  (C : LCIProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : SmoothOfRelativeDimension 1 (genericFibreMap C.toProjectiveFlatRelativeCurve))
+  (P : ComplexFibreFiniteFramePartition C.toProjectiveFlatRelativeCurve σ hSmooth
+    (SheafOfModules.unit C.X.ringCatSheaf))
+  (hGI : GeometricallyIrreducible (genericFibreMap C.toProjectiveFlatRelativeCurve))
+  (hg : 0 < complexFibreAnalyticGenus C.toProjectiveFlatRelativeCurve σ hSmooth)
+  (hConnected : PreconnectedSpace (ComplexRationalPoint C.toProjectiveFlatRelativeCurve σ))
+  [ConnectedSpace (ComplexRationalPoint C.toProjectiveFlatRelativeCurve σ)]
+
+local notation "C₀" => C.toProjectiveFlatRelativeCurve
+local notation "S₀" => complexFibrePartitionHolAtlas C.toProjectiveFlatRelativeCurve σ hSmooth P
+local notation "dAr" => xSigmaGreenInsertionData C.toProjectiveFlatRelativeCurve σ hSmooth P
+  (arakelovMuAr C σ hSmooth hGI hg) hConnected
+
+/-- Faltings' normalization (p.401) of a system: `‖1 ⊗ ω₁ ∧ … ∧ ω_g‖ = 1` on `λ(RΓ(X_σ, O))`,
+`(ω_j)` the orthonormal basis `xSigmaFormBasis`. -/
+def FaltingsNormalized (ν : ComplexFibreAnalyticDivisor C₀ σ → ℝ) : Prop :=
+  ν 0 * volAbs (fun _ : Fin 1 => complexFibreAnalyticConst C₀ σ hSmooth 1) *
+    volAbs (holToΩ0 C₀ σ hSmooth P ∘ xSigmaFormBasis C σ hSmooth P) = 1
+
+/-- **A normalized Theorem-1 system exists** (and is unique, `xSigmaArakelov_system_unique`). -/
+theorem xSigma_exists_normalized_system :
+    ∃ ν, (dAr).IsSystem ν ∧ FaltingsNormalized C σ hSmooth P ν := by
+  have hL : finrank ℂ (complexFibreAnalyticLSubmodule C₀ σ hSmooth 0) = 1 :=
+    complexFibreAnalyticL_zero_finrank C₀ σ hSmooth
+  have h0 : complexFibreAnalyticConst C₀ σ hSmooth 0 = 0 := by
+    classical
+    apply Subtype.ext; funext i z
+    change (if z ∈ _ then (0 : ℂ) else 0) = 0
+    split_ifs <;> rfl
+  have hone : complexFibreAnalyticConst C₀ σ hSmooth 1 ≠ 0 := by
+    intro h
+    rw [← h0] at h
+    exact one_ne_zero (complexFibreAnalyticConst_injective C₀ σ hSmooth h)
+  have hli : LinearIndependent ℂ (fun _ : Fin 1 => complexFibreAnalyticConst C₀ σ hSmooth 1) :=
+    linearIndependent_unique_iff.2 hone
+  have hcard : Fintype.card (Fin 1) = finrank ℂ (complexFibreAnalyticLSubmodule C₀ σ hSmooth 0) := by
+    rw [hL]; rfl
+  set B1 := basisOfLinearIndependentOfCardEqFinrank hli hcard
+  have hB1 : ⇑B1 = fun _ : Fin 1 => complexFibreAnalyticConst C₀ σ hSmooth 1 :=
+    coe_basisOfLinearIndependentOfCardEqFinrank hli hcard
+  have hv1 : 0 < volAbs (fun _ : Fin 1 => complexFibreAnalyticConst C₀ σ hSmooth 1) := by
+    rw [← hB1]; exact volAbs_pos_of_basis hL.symm B1
+  have hgfin : genus (S₀) = finrank ℂ (complexFibreAnalyticOmegaSubmodule C₀ σ hSmooth 0) :=
+    (holToΩ0 C₀ σ hSmooth P).finrank_eq
+  have hB : ⇑((xSigmaFormBasis C σ hSmooth P).map (holToΩ0 C₀ σ hSmooth P)) =
+      holToΩ0 C₀ σ hSmooth P ∘ xSigmaFormBasis C σ hSmooth P := by funext a; simp
+  have hv2 : 0 < volAbs (holToΩ0 C₀ σ hSmooth P ∘ xSigmaFormBasis C σ hSmooth P) := by
+    rw [← hB]; exact volAbs_pos_of_basis hgfin _
+  obtain ⟨ν, hν, hν0⟩ := xSigmaArakelov_exists_system C σ hSmooth P hGI hg hConnected
+    (c := (volAbs (fun _ : Fin 1 => complexFibreAnalyticConst C₀ σ hSmooth 1) *
+      volAbs (holToΩ0 C₀ σ hSmooth P ∘ xSigmaFormBasis C σ hSmooth P))⁻¹) (by positivity)
+  refine ⟨ν, hν, ?_⟩
+  unfold FaltingsNormalized
+  rw [hν0]
+  field_simp
+
+variable [Nonempty (ComplexRationalPoint C₀ σ)]
+
+/-- **D03 (Faltings p.401–402)**: for `L = O(P₁ + … + P_g − Q)` of degree `g − 1` in general
+position, the Theorem-1 norm of `1 ∈ λ(RΓ(X_σ, L)) = ℂ` (normalized system, `G = G_{μ_Ar}`) is
+`exp(−δ/8) · ‖θ‖(P₁ + … + P_g − Q)⁻¹`, with `δ` the D04 invariant: "a multiple of the inverse of
+the norm of the global section 1 of `O(Θ)`", the multiple being `exp(−δ(X)/8)`. -/
+theorem xSigma_D03 {p₀ : ComplexRationalPoint C₀ σ}
+    (h : haveI := hConnected; (xSigmaMarkingD C₀ σ hSmooth P hConnected).RiemannClassical p₀)
+    (hV : haveI := hConnected; NondegChainMarking.RiemannVanishingMult h)
+    {ν : ComplexFibreAnalyticDivisor C₀ σ → ℝ} (hν : (dAr).IsSystem ν)
+    (hnorm : FaltingsNormalized C σ hSmooth P ν) (Pt : Fin (genus (S₀)) → ComplexRationalPoint C₀ σ)
+    (Q : ComplexRationalPoint C₀ σ)
+    (hgen : FaltingsDeltaGeneral C₀ σ (genus (S₀)) (xSigmaThetaNormPic C₀ σ hSmooth P hConnected h)
+      (detNormXSigma C σ hSmooth P hGI hg hConnected) Pt Q) :
+    ν (∑ j, Finsupp.single (Pt j) 1 - Finsupp.single Q 1) =
+      Real.exp (-(faltingsDeltaSpecXSigma C σ hSmooth P hGI hg hConnected h hV).delta / 8) *
+        (xSigmaThetaNormPic C₀ σ hSmooth P hConnected h Pt Q)⁻¹ := by
+  obtain ⟨hθ, hdn, hinj, hQ⟩ := hgen
+  have hdet : (evalMatrix (xSigmaFormBasis C σ hSmooth P) Pt).det ≠ 0 := by
+    intro h0
+    have : detNormXSigma C σ hSmooth P hGI hg hConnected Pt = 0 := by
+      unfold detNormXSigma detNormG
+      rw [show (Matrix.of fun a l => evalForm (S := S₀) (Pt l)
+        (xSigmaFormBasis C σ hSmooth P a)) = evalMatrix (xSigmaFormBasis C σ hSmooth P) Pt
+        from rfl, h0, norm_zero, zero_mul]
+    linarith
+  have hc := xSigma_chain_norm C₀ σ hSmooth P (arakelovMuAr C σ hSmooth hGI hg) hConnected hν
+    (xSigmaFormBasis C σ hSmooth P) hnorm Pt hinj hdet Q hQ
+  have hf := (faltingsDeltaSpecXSigma C σ hSmooth P hGI hg hConnected h hV).formula Pt Q
+    ⟨hθ, hdn, hinj, hQ⟩
+  have hR : faltingsDeltaRatio C₀ σ hSmooth P (arakelovMuAr C σ hSmooth hGI hg) hConnected
+      (genus (S₀)) (detNormXSigma C σ hSmooth P hGI hg hConnected) Pt Q =
+      detNormG (xSigmaFormBasis C σ hSmooth P)
+        (complexFibreMultiplicativeGreen C₀ σ hSmooth P (arakelovMuAr C σ hSmooth hGI hg)
+          hConnected) Pt * (∏ j, complexFibreMultiplicativeGreen C₀ σ hSmooth P
+            (arakelovMuAr C σ hSmooth hGI hg) hConnected (Pt j) Q) /
+        pairProd (complexFibreMultiplicativeGreen C₀ σ hSmooth P (arakelovMuAr C σ hSmooth hGI hg)
+          hConnected) Pt := rfl
+  rw [← hR] at hc
+  rw [hf, mul_inv, ← mul_assoc, ← Real.exp_neg, ← Real.exp_add]
+  have : -(faltingsDeltaSpecXSigma C σ hSmooth P hGI hg hConnected h hV).delta / 8 +
+      -(-(faltingsDeltaSpecXSigma C σ hSmooth P hGI hg hConnected h hV).delta / 8) = 0 := by ring
+  rw [this, Real.exp_zero, one_mul]
+  exact eq_inv_of_mul_eq_one_left hc
+
+/-- **D03, inverted form** (the norm of the dual line `λ(RΓ(L))^{−1}`):
+`ν(P₁ + … + P_g − Q)⁻¹ = exp(δ/8) · ‖θ‖(P₁ + … + P_g − Q)`. -/
+theorem xSigma_D03_inv {p₀ : ComplexRationalPoint C₀ σ}
+    (h : haveI := hConnected; (xSigmaMarkingD C₀ σ hSmooth P hConnected).RiemannClassical p₀)
+    (hV : haveI := hConnected; NondegChainMarking.RiemannVanishingMult h)
+    {ν : ComplexFibreAnalyticDivisor C₀ σ → ℝ} (hν : (dAr).IsSystem ν)
+    (hnorm : FaltingsNormalized C σ hSmooth P ν) (Pt : Fin (genus (S₀)) → ComplexRationalPoint C₀ σ)
+    (Q : ComplexRationalPoint C₀ σ)
+    (hgen : FaltingsDeltaGeneral C₀ σ (genus (S₀)) (xSigmaThetaNormPic C₀ σ hSmooth P hConnected h)
+      (detNormXSigma C σ hSmooth P hGI hg hConnected) Pt Q) :
+    (ν (∑ j, Finsupp.single (Pt j) 1 - Finsupp.single Q 1))⁻¹ =
+      Real.exp ((faltingsDeltaSpecXSigma C σ hSmooth P hGI hg hConnected h hV).delta / 8) *
+        xSigmaThetaNormPic C₀ σ hSmooth P hConnected h Pt Q := by
+  rw [xSigma_D03 C σ hSmooth P hGI hg hConnected h hV hν hnorm Pt Q hgen, mul_inv, inv_inv,
+    ← Real.exp_neg]
+  congr 2
+  ring
+
+end MuAr
 
 end ArithCoh.Faltings.Noether

@@ -168,6 +168,7 @@ theorem arakelovUnc_datumFrameNorm_congr (σ : K →+* ℂ)
     have hwi' : (w' (idx i) : ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr (ne_of_gt (hw' (idx i)))
     change _ = c' (idx i) ((c (idx i)).symm 1) * (w (idx i) : ℂ) / (w' (idx i) : ℂ) * _
     field_simp
+    exact (mul_div_cancel_left₀ _ hwi).symm
   unfold actualRRDatumRestrictionFrameNorm
   change ‖(actualRRSupportFrameMetricMatrix C E σ N hN c w hw).det‖ =
     ‖(actualRRSupportFrameMetricMatrix C E σ N hN c' w' hw').det‖
