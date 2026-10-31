@@ -69,7 +69,7 @@ finds no `sorry` and no `axiom` in code, and the file was read.
    - The theta package (period matrix, Riemann vanishing, δ via θ) is **ours** (Θ lane). It is built on Jorgenson's
      `FiniteHolAtlas` (RP/Jorgenson/Surface/HolAtlasCore.lean), following THETA_PACKAGE_PLAN.md.
    - One owner per concept. Interfaces first. Import, don't copy.
-6. **The moduli rows N05–N07 and N12 are ours (N lane, prefix `faltingsModuli…`).** No session owns A_g, its
+6. **The moduli rows N05–N07 and N12 are assigned to the Deligne session (user decision, 2026-10-31).** We consume them through the N lane interfaces. Superseded note: No session owns A_g, its
    compactification or the theta-characteristic covers. The node geometry for N12 and N13 is imported from the
    Deligne session.
 7. **Only the user can turn a row into a hypothesis.** If a budget is exceeded (§5, rule (f)5), we write an obstacle
@@ -192,14 +192,14 @@ Columns: ID · printed page · statement · status · the Lean that carries it n
 | N02 | 411 | λ(p_*ω)^{⊗13} ≅ λ(p_*ω^{⊗2}) ⊗ O(Δ) on the stack of stable curves, with Δ = Δ₀ ∪ … ∪ Δ_{[g/2]} | missing (planned as the permanent hypothesis) | `[src]` RP/Mumford/GlobalMumford.lean | g ≥ 2: d4 `FaltingsMumfordInput`, a permanent hypothesis. g = 0, 1: import the Deligne session's proofs | — · 0.3–1k · Del (the d4 file is N's) |
 | N03 | 412 [p✓] | Thm 6: χ(ω_X) = (1/12)((ω,ω) + δ), δ = Σ_v δ_v; δ_v = log q_v·#(singular points of F_v) for finite v; δ_v = ε_v·(an invariant of X_v) at ∞ | missing | `[src]` FC/NoetherReverse.lean:`noether_chiOmega_of_node_comparison` (conditional) | M7: 13χ(ω̂) − χ(ω̂²) = δ, from N02 and N11; χ(ω̂) = χ(Ô) and χ(ω̂²) = (ω,ω) + χ(Ô), from R00. The invariant is the Mumford norm defect −log‖s‖_w | N02, N04, N11, R00 · 1–2k · N |
 | N04 | 412 | finite δ_v = log q_v · (number of nodes) | missing | `[src]` RP/DRR/Noether/Boundary.lean, RP/Mumford/SemistableBookkeeping.lean | global node gluing (semistability owner); then import | — · Del · Del |
-| N05 | 412 | for g > 1, compactifying A_g(ℂ) adds an analytic subset of codimension g | missing | — | the boundary of A_g; nothing in the tree | — · ≥30k (research) · N |
-| N06 | 412 | an analytic isomorphism of line bundles on A_g, or on its finite covers, is a constant times an algebraic one | missing | — | GAGA on the compactification, plus Hartogs extension across the boundary from N05 | N05 · 10–30k · N |
-| N07 | 412–413 | the degree-2^{2g} covers Q → A_g (symmetric theta divisor) and P → M_g (theta characteristic), and the cartesian square over ℤ[1/2] | missing | — | the moduli functors and the Jacobian map | N05, D01 · 10–30k · N |
+| N05 | 412 | for g > 1, compactifying A_g(ℂ) adds an analytic subset of codimension g | missing | — | the boundary of A_g; nothing in the tree | — · ≥30k (research) · **Deligne** |
+| N06 | 412 | an analytic isomorphism of line bundles on A_g, or on its finite covers, is a constant times an algebraic one | missing | — | GAGA on the compactification, plus Hartogs extension across the boundary from N05 | N05 · 10–30k · **Deligne** |
+| N07 | 412–413 | the degree-2^{2g} covers Q → A_g (symmetric theta divisor) and P → M_g (theta characteristic), and the cartesian square over ℤ[1/2] | missing | — | the moduli functors and the Jacobian map | N05, D01 · 10–30k · **Deligne** |
 | N08 | 413 | Siegel θ, the translated norm, and the det(Im τ) metric identities | partial | RP/Theta/Analytic/*:`riemannTheta`, `thetaChar`, `riemannTheta_add_period` | ‖θ‖ = det(Y)^{1/4}e^{−π ᵗyY⁻¹y}abs(θ) on Siegel space, and its identities in τ | D02 · 3–8k · Θ |
 | N09 | 414 | the theta isometry transforms under the symplectic group up to μ₄ | missing | — | the theta multiplier and the modular transformation (D01's inversion formula) | N08, D01 · 5–15k · Θ |
 | N10 | 414 | the determinant–theta norm anomaly exp(δ(X)/8) | missing | — | the family form of D04 | D04, N08 · 2–5k · Θ |
 | N11 | 414–415 | family RR and the metrized relation between λ(ω)^{13} and λ(ω²) | missing | — | the Theorem-1 metrics on λ(p_*ω) and λ(p_*ω²), normalized by T1-N, make N02 an isometry for some metric on O(Δ); this uses H¹(X,ω) ≅ O_K (A06) | N02, T1-i, T1-N, A06 · 3–8k · N |
-| N12 | 415–416 | the boundary coefficients c_i equal 1, by nodal degeneration | missing | — | one-node degenerations (N13) along each Δ_i | N13, N07, N04 · 10–30k · N |
+| N12 | 415–416 | the boundary coefficients c_i equal 1, by nodal degeneration | missing | — | one-node degenerations (N13) along each Δ_i | N13, N07, N04 · 10–30k · **Deligne** |
 | N13 | 415–416 | one-node geometry Y² = Z² = −1, Y·Z = 1; generic spin cohomology vanishes | missing | Prop `SpinThetaVanishing` (RP/Theta/Core/Statements.lean; a statement only) | the node geometry is imported (Del); the spin part comes from theta T10–T11 | D01, Del · 5–15k · Θ |
 | N14 | 416 | the archimedean Noether defect equals §3's δ(X) up to a universal constant | missing | — | compare N03's Mumford defect with D04 through N05–N13 (rev 2's M9) | N03, N06, N07, N09, N10, N12, D04 · 5–15k · N |
 
@@ -298,7 +298,7 @@ Old milestone names keep their old meaning. M6 (height), M10 (g = 1 regression) 
 | M7 Noether as printed | N | N11, N03 (discharging the M16 hypotheses; Mumford stays a hypothesis) | M5ce, M5d, M8c, MDel | 4–10k |
 | M17 Theorem 2 and the RR corollary | arch + F | T2-a, T2, R06, R10 (arch); R08, R09, R05 (F) | M8c, M5ce, M14 | 14–36k |
 | M9θ Siegel θ | Θ | N08, N09, N10 | M8c | 10–28k |
-| M9m moduli | N | N05, N06, N07, N12 | probe, M8b, MDel | 60–120k |
+| M9m moduli | **Deligne session** | N05, N06, N07, N12 | probe, M8b, MDel | 60–120k |
 | M18 heights and Theorem 5 | H + Θ | H05, H06 (Θ), H07, H08, H09, H10, H11, H12, C03, C04, C05, C06 | M5ce, M8c, M15, M17, d7 | 61–177k |
 | **Wave 5** | | | | |
 | M9 archimedean identification | N | N14 | M7, M9θ, M9m | 5–15k |
