@@ -53,7 +53,7 @@ def RR.lambdaH1OmegaHatEquiv (hRD : ArithCoh.Deligne.A06.T3.RelativeDualityTrace
     (hCF : Module.IsTorsionFree (𝓞 K)
       (HR (baseHom X.C.f) (SheafOfModules.unit X.C.X.ringCatSheaf) 1)) :
     HR (baseHom X.C.f) Ω̂ 1 ≃ₗ[𝓞 K] 𝓞 K :=
-  frrLambdaH1Equiv X.C w.embedding X.geomIrred X.smooth (omegaAdjKaehlerIso X.C w.embedding X.smooth)
+  frrLambdaH1Equiv X.C w.embedding X.geomIrred X.smooth (ArithCoh.Jorgenson.OmegaAdjKaehler.omegaAdjKaehlerIso X.C w.embedding X.smooth)
     (arithmeticPointH0 X.C₀ w.embedding _ (RR.unitSheaf_locallyRankOne X))
     (arithmeticPointH1 X.C₀ w.embedding _ (omegaAdj_locallyRankOne X.C)) hRD hCF
     (faltingsCanonicalEOmegaHat X)
