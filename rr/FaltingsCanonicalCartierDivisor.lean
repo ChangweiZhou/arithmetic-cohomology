@@ -13,16 +13,16 @@ chosen route (i) is "every invertible sheaf on the regular integral surface is s
 This file isolates exactly that step as the named statement
 `FrrCanonicalEveryLineIsDivisorial` and proves everything that follows from it:
 
-* `frrCanonical_omegaCartier`: the M2 goal, given the statement;
-* `frrCanonical_omegaCartier_finite`: the same with all infinite coefficients equal to `0`
+* `frrCanonical_omegaCartier_of_divisorial`: the M2 goal, given the statement;
+* `frrCanonical_omegaCartier_finite_of_divisorial`: the same with all infinite coefficients equal to `0`
   (`frrCanonical_divisorSheaf_finitePart`: `O(D)` only sees the finite part);
-* `frrCanonicalOmegaRel`, `frrCanonicalEOmega` and `frrCanonical_riemannRoch`: the instantiated
+* `frrCanonicalOmegaRelOf`, `frrCanonicalEOmegaOf` and `frrCanonical_riemannRoch_of_divisorial`: the instantiated
   line-bundle Riemann–Roch, with `omega_rel` and `eOmega` no longer free.
 
 Conditional theorems; their only extra hypothesis is `H : FrrCanonicalEveryLineIsDivisorial …`.
-The local algebra the proof of `H` needs (factorial stalks, local factorization of rational
-functions) is proved in `FaltingsCanonicalCartierLocal`; the final cocycle comparison step
-(gauge change) in `FaltingsCanonicalCartierGauge`. The remaining plan is in `M2_PROBE.md`.
+`H` is proved in `FaltingsCanonicalCartierProof` (`frrCanonical_everyLineIsDivisorial`), and the
+unconditional statements (`frrCanonical_omegaCartier`, `frrCanonicalOmegaRel`, `frrCanonicalEOmega`,
+`frrCanonical_riemannRoch`) are in `FaltingsCanonicalCartierRiemannRoch`.
 No sorry, no axiom, no private-name lookup.
 -/
 noncomputable section
@@ -73,37 +73,37 @@ variable (C : LCIProjectiveFlatRelativeCurve K) [IsIntegral C.X]
   (hdim : ∀ y : C.X, ringKrullDim (C.X.presheaf.stalk y) ≤ 2)
 
 /-- **M2, conditional on the isolated step.** A Cartier divisor of `ω = omegaAdj C` exists. -/
-theorem frrCanonical_omegaCartier
+theorem frrCanonical_omegaCartier_of_divisorial
     (H : FrrCanonicalEveryLineIsDivisorial C.toProjectiveFlatRelativeCurve hregular hdim) :
     ∃ D : RR.Divisor C.toProjectiveFlatRelativeCurve,
       Nonempty (RR.divisorSheaf C.toProjectiveFlatRelativeCurve hregular hdim D ≅ omegaAdj C) :=
   H (omegaAdj C) (omegaAdj_locallyRankOne C)
 
 /-- **M2 with free infinite components set to `0`.** -/
-theorem frrCanonical_omegaCartier_finite
+theorem frrCanonical_omegaCartier_finite_of_divisorial
     (H : FrrCanonicalEveryLineIsDivisorial C.toProjectiveFlatRelativeCurve hregular hdim) :
     ∃ D : RR.Divisor C.toProjectiveFlatRelativeCurve, D.2 = 0 ∧
       Nonempty (RR.divisorSheaf C.toProjectiveFlatRelativeCurve hregular hdim D ≅ omegaAdj C) := by
-  obtain ⟨D, ⟨e⟩⟩ := frrCanonical_omegaCartier C hregular hdim H
+  obtain ⟨D, ⟨e⟩⟩ := frrCanonical_omegaCartier_of_divisorial C hregular hdim H
   exact ⟨(D.1, 0), rfl, ⟨e⟩⟩
 
 /-- The canonical auxiliary divisor `omega_rel` (finite part only), given the isolated step. -/
-def frrCanonicalOmegaRel
+def frrCanonicalOmegaRelOf
     (H : FrrCanonicalEveryLineIsDivisorial C.toProjectiveFlatRelativeCurve hregular hdim) :
     RR.Divisor C.toProjectiveFlatRelativeCurve :=
-  (frrCanonical_omegaCartier_finite C hregular hdim H).choose
+  (frrCanonical_omegaCartier_finite_of_divisorial C hregular hdim H).choose
 
-theorem frrCanonicalOmegaRel_infinite
+theorem frrCanonicalOmegaRelOf_infinite
     (H : FrrCanonicalEveryLineIsDivisorial C.toProjectiveFlatRelativeCurve hregular hdim) :
-    (frrCanonicalOmegaRel C hregular hdim H).2 = 0 :=
-  (frrCanonical_omegaCartier_finite C hregular hdim H).choose_spec.1
+    (frrCanonicalOmegaRelOf C hregular hdim H).2 = 0 :=
+  (frrCanonical_omegaCartier_finite_of_divisorial C hregular hdim H).choose_spec.1
 
 /-- The comparison `eOmega : O(omega_rel) ≅ omegaAdj C`, given the isolated step. -/
-def frrCanonicalEOmega
+def frrCanonicalEOmegaOf
     (H : FrrCanonicalEveryLineIsDivisorial C.toProjectiveFlatRelativeCurve hregular hdim) :
     RR.divisorSheaf C.toProjectiveFlatRelativeCurve hregular hdim
-        (frrCanonicalOmegaRel C hregular hdim H) ≅ omegaAdj C :=
-  (frrCanonical_omegaCartier_finite C hregular hdim H).choose_spec.2.some
+        (frrCanonicalOmegaRelOf C hregular hdim H) ≅ omegaAdj C :=
+  (frrCanonical_omegaCartier_finite_of_divisorial C hregular hdim H).choose_spec.2.some
 
 local notation "C₀" => C.toProjectiveFlatRelativeCurve
 local instance (w : InfinitePlace K) : TopologicalSpace (ComplexRationalPoint C₀ w.embedding) :=
@@ -111,7 +111,7 @@ local instance (w : InfinitePlace K) : TopologicalSpace (ComplexRationalPoint C�
 
 /-- **Line-bundle Faltings–Riemann–Roch with `omega_rel`, `eOmega` instantiated.**
 Hypotheses: those of `RR.riemannRoch` without `omega_rel`/`eOmega`, plus the isolated step `H`. -/
-theorem frrCanonical_riemannRoch
+theorem frrCanonical_riemannRoch_of_divisorial
     (H : FrrCanonicalEveryLineIsDivisorial C.toProjectiveFlatRelativeCurve hregular hdim)
     (hSmooth : SmoothOfRelativeDimension 1 (genericFibreMap C.toProjectiveFlatRelativeCurve))
     (P : ∀ w : InfinitePlace K, ComplexFibreFiniteFramePartition C₀ w.embedding hSmooth
@@ -132,12 +132,12 @@ theorem frrCanonical_riemannRoch
           (fun w => complexRationalPoint_preconnected C₀ w.embedding hSmooth hGI)).pair D D -
         actualRRLineBundleCanonicalPairing C hregular hdim hSmooth P A
           (fun w => complexRationalPoint_preconnected C₀ w.embedding hSmooth hGI)
-          (frrCanonicalOmegaRel C hregular hdim H) (frrCanonicalEOmega C hregular hdim H) D) / 2 +
+          (frrCanonicalOmegaRelOf C hregular hdim H) (frrCanonicalEOmegaOf C hregular hdim H) D) / 2 +
       actualRRGreenHaarChi C₀ hregular hdim hSmooth P A
         (fun w => complexRationalPoint_preconnected C₀ w.embedding hSmooth hGI)
         ν0 hν0Hom hν0Pos 0 :=
   RR.riemannRoch C hregular hdim hSmooth P A ν0 hν0Hom hν0Pos
-    (frrCanonicalOmegaRel C hregular hdim H) (frrCanonicalEOmega C hregular hdim H) hGI D
+    (frrCanonicalOmegaRelOf C hregular hdim H) (frrCanonicalEOmegaOf C hregular hdim H) hGI D
 
 end Omega
 
