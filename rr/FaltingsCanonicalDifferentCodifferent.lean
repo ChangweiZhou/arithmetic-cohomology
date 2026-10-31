@@ -49,6 +49,7 @@ theorem frrCanonical_trace_smul_R (a : R) (x m : L) :
 
 variable [IsScalarTower R A L]
 
+omit [IsScalarTower R K L] [IsScalarTower R A L] in
 /-- Easy inclusion: the A-span of the R-dual pairs A-integrally with the A-span. -/
 theorem frrCanonicalTraceDual_span_le (M : Submodule R L) (x : L)
     (hx : x ∈ Submodule.span A (frrCanonicalTraceDualSet R K (M : Set L))) :
@@ -79,7 +80,8 @@ theorem frrCanonicalTraceDual_span_le (M : Submodule R L) (x : L)
     rw [frrCanonical_trace_smul_left]
     exact frrCanonical_range_smul_mem a _ (ih m hm)
 
-omit [IsScalarTower R A L] in
+omit [Algebra R L] [Algebra A L] [IsScalarTower R K L] [IsScalarTower A K L]
+  [IsScalarTower R A L] in
 /-- Clearing denominators on a finite set of trace values. -/
 theorem frrCanonical_common_denominator (S : Submonoid R) [IsLocalization S A]
     (x : L) (s : Finset L)
