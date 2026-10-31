@@ -56,7 +56,7 @@ theorem inner_eq_AB (P : ChartPartition S) (f g : holForms S) :
 
 theorem formInner_self_eq_zero_of_A (P : ChartPartition S) {f : holForms S}
     (h : ∀ i, m.A i f = 0) : formInner S P f f = 0 := by
-  rw [inner_eq_AB]
+  rw [m.inner_eq_AB P f f]
   simp [h]
 
 /-- A holomorphic form with vanishing A-periods is zero. -/
@@ -68,12 +68,13 @@ theorem aPeriods_injective [CompactSpace M] [T2Space M] : Function.Injective m.a
     (m.formInner_self_eq_zero_of_A P fun i => congrFun hf i)
 
 /-- A marked compact surface has finite-dimensional holomorphic forms. -/
-theorem holForms_finiteDimensional [CompactSpace M] [T2Space M] :
+theorem holForms_finiteDimensional [CompactSpace M] [T2Space M] (m : SymplecticMarking S κ) :
     FiniteDimensional ℂ (holForms S) :=
   Module.Finite.of_injective m.aPeriods m.aPeriods_injective
 
 /-- `genus S ≤ card κ`. -/
-theorem genus_le_card [CompactSpace M] [T2Space M] : genus S ≤ Fintype.card κ := by
+theorem genus_le_card [CompactSpace M] [T2Space M] (m : SymplecticMarking S κ) :
+    genus S ≤ Fintype.card κ := by
   rw [genus, ← Module.finrank_fintype_fun_eq_card (R := ℂ)]
   exact LinearMap.finrank_le_finrank_of_injective m.aPeriods_injective
 
@@ -160,7 +161,6 @@ theorem IsNormalizedPeriodMatrix.im_posDef [CompactSpace M] [T2Space M]
   simp only [star_trivial, dotProduct, mulVec, Matrix.map_apply, Complex.im_sum, Finset.mul_sum]
   refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => ?_
   simp [Complex.mul_im]
-  ring
 
 theorem IsNormalizedPeriodMatrix.isSiegel [CompactSpace M] [T2Space M]
     {m : SymplecticMarking S κ} {Ω : Matrix κ κ ℂ} (h : IsNormalizedPeriodMatrix S m Ω) :
@@ -230,8 +230,10 @@ theorem periodLattice_eq_span_loopPeriods (m : SymplecticMarking S κ) {Ω : Mat
     rcases x with i | i
     · refine Submodule.subset_span ⟨(m.a i).toChartLoop, funext fun j => ?_⟩
       change m.A i (f j) = _
-      rw [hA, periodGen, Pi.single_apply, eq_comm]
-      rfl
+      rw [hA]
+      by_cases hij : i = j
+      · subst hij; simp [periodGen]
+      · simp [periodGen, Pi.single_apply, hij, Ne.symm hij]
     · refine Submodule.subset_span ⟨(m.b i).toChartLoop, funext fun j => ?_⟩
       change m.B i (f j) = Ω j i
       rw [← hB, hsymm.apply]
