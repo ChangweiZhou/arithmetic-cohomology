@@ -163,8 +163,20 @@ conclusion. Its inputs are `hSmooth` and FRR's `e = omegaAdjKaehlerIso C σ hSmo
 `V(ℓ₀/Xᵢ)` is finite by `D1.finite_primes` (`Deligne/DimOne.lean`; `LocCyc` makes `Q/Q²` cyclic, and Krull's
 principal ideal theorem then gives `ht Q ≤ 1`). Finiteness and torsion-freeness of the chart rings are from M12.
 **Handoff after M13 (open items, exact).**
-6. Target 3 over `𝓞_K`: `H¹(X, omegaAdj) ≅ H⁰(X, 𝒪)^∨` together with torsion-freeness. Not started; see the
-   route note under "Target 3" below.
+6. Target 3 over `𝓞_K`: `H¹(X, omegaAdj) ≅ H⁰(X, 𝒪)^∨` together with torsion-freeness. Not started.
+   **Warning: the statement is false in general and needs a hypothesis.** `𝓞_K` is a Dedekind domain, so
+   `Rf_*𝒪 ≅ H⁰ ⊕ H¹[−1]`. Duality `Rf_*ω[1] ≅ RHom(Rf_*𝒪, 𝓞_K)` then gives
+   `H¹(X, ω) ≅ H⁰(X, 𝒪)^∨ ⊕ Ext¹(H¹(X, 𝒪), 𝓞_K)`, and `Ext¹(H¹(𝒪), 𝓞_K) ≅ Ext¹(H¹(𝒪)_tors, 𝓞_K)`, which is
+   finite and nonzero exactly when `H¹(X, 𝒪)` has torsion. So the following are equivalent: the iso holds;
+   `H¹(X, ω)` is torsion-free; `H¹(X, 𝒪)` is torsion-free. The last is cohomological flatness in degree 0. It can
+   fail for proper flat regular arithmetic surfaces with geometrically integral generic fibre (Raynaud: fibres
+   with multiple components). A correct target is one of:
+   (3a) assume `H¹(X, 𝒪)` torsion-free (equivalently `h⁰(X_s, 𝒪) = h⁰(X_K, 𝒪)` for all `s`) and prove the iso; or
+   (3b) prove `H¹(ω) ≅ H⁰(𝒪)^∨ ⊕ Ext¹(H¹(𝒪), 𝓞_K)` unconditionally.
+   Either way, relative duality over `𝓞_K` is needed. The `ℂ` route of M3–M13 does not transfer as it stands:
+   over the finite residue fields of `𝓞_K`, integer linear forms can all vanish at one closed point, and `ℙ¹`-charts
+   over `𝓞_K` need forms of higher degree; also `TF`/`D1`/`res_const` use `k` algebraically closed. Hence this
+   is research-scale. Choose (3a) or (3b) before starting.
 **Handoff after M12 (superseded by M13: item 5' done).**
 5'. **Construct a `SchemeP1Chart` of `X_σ`** (items 5 (a), (b); (c), (d) are done). Let
    `g := complexFibreι C₀ σ ≫ C₀.embedding : X_σ → ℙᴺ_{𝓞K} = Proj (grading (𝓞 K) N)`. `g` is affine (closed immersion
@@ -304,7 +316,7 @@ No unconditional `arakelovAlgebraicSerreDualityRank_proof` exists (still true af
    (Hartshorne III.7). This is also research-scale here.
 
 **Target 3 (relative `H¹(X, omegaAdj) ≅ H⁰(X, 𝒪)^∨` over `𝓞_K`, torsion-freeness)**: not
-started. It needs the same item 3 over `𝓞_K` charts.
+started; as stated it needs `H¹(X, 𝒪)` torsion-free (see handoff item 6 after M13). It needs the same item 3 over `𝓞_K` charts.
 
 **Next step (after M3).** Build the two inputs of `arakelovAlgebraicSerreDualityRank_of_omegaChart`.
 The final theorem may assume `hSmooth` and GI.
