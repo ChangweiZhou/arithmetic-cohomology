@@ -476,6 +476,55 @@ Use: an order over `𝒪_{K,v}` (N12-ORD), times `log q_v`, equals the consumer'
 `Σ_x ℓ_{𝒪_{X,x}}(·)·log #κ(x)`, once the `R`-module is split over the points `x` (a finite-length
 module over the semi-local ring of the fibre is the direct sum of its localizations; **not proved**).
 
+### N12-C: logical content of the consumer statement (proved)
+
+Receipt `verification/universal_weierstrass/RECEIPT_2026-10-31_N12C_content.txt`, audit
+`Verification/DeligneN12CAudit.lean` (19 declarations, axioms ⊆ [propext, Classical.choice, Quot.sound]).
+Files `RequestProject/Deligne/Noether/N12Content.lean`, `N12FreeLambda.lean`. Consumer adapter
+`docs/consumer_patches/FaltingsModuliBoundaryCoefficientsOneContent.lean` (uncompiled: the
+closure of `FaltingsIfaceModuli` does not fit on disk; its proofs were checked on a mock with the
+consumer's bodies, `Verification/DeligneN12CConsumerMock.lean`, same receipt).
+
+`N12PerCurve L n d c` := `∃ s ≠ 0, (∀ v, count_v(s·L⁻¹) = n v) ∧ ∀ w, −(log w(s) + log‖1‖_w) = d w + c`
+(the consumer's `faltingsNoetherSectionOrd`/`…LogNorm` bodies verbatim). The adapter's
+`faltingsModuliBoundaryCoefficientsOne_iff_perCurve` is `Iff.rfl`: the row is
+`∃ c, ∀ K X, genus g → N12PerCurve (faltingsMumfordLine (N.lambdaOmega K X) (N.lambdaOmega2 K X)) (nodeCount X) (δ_N X) c`.
+
+| statement | Lean name | file |
+|---|---|---|
+| the condition forces `{v : nodeCount v ≠ 0}` finite | `n12PerCurve_support_finite` | N12Content |
+| `count_v(∏ᶠ v^{n v}) = n v` for finitely supported `n` | `count_n12NodeIdeal` | N12Content |
+| **characterization**: condition ⇔ `n` finitely supported ∧ `∃ s ≠ 0`, `L.lattice = s·(∏ v^{n v})⁻¹`, `log‖1‖_w = −log w(s) − d_w − c` | `n12PerCurve_iff` | N12Content |
+| **rigidity**: if it holds for `L`, then for `L` with metric `+φ` and constant `c'` ⇔ `∃ u ∈ 𝓞_K^×, φ_w = −log w(u) + (c − c')` | `n12PerCurve_shift_iff` | N12Content |
+| depends on `L` only through lattice and metric | `n12PerCurve_congr` | N12FreeLambda |
+| node line `O(Σ n_v v)`, metric `exp(d)`: condition with `s = 1`, `c = 0` | `n12PerCurve_nodeLine` | N12FreeLambda |
+| `𝟙^{⊗13} ⊗ T^{∨∨}` behaves as `T` | `n12PerCurve_mumford_unit_dual` | N12FreeLambda |
+| **free λ-fields**: `λ₁ = 𝟙`, `λ₂ = n12FreeLambda2 n d` ⇒ condition ⇔ `n` finitely supported | `n12PerCurve_freeLambda_iff` | N12FreeLambda |
+| (adapter) `{N with lambdaOmega := 𝟙, lambdaOmega2 := dual node line}`: row ⇔ every genus-g `X` has finitely many singular fibres | `faltingsModuliBoundaryCoefficientsOne_freeLambda_iff` | consumer patch |
+
+**What this says about N12 (honest reading).**
+1. The row is a Prop of the normalization `N`, and its truth depends on the λ-fields: at free
+   λ-fields it reduces to "finitely many singular fibres" (no δ, no Mumford isomorphism); for a
+   λ-line whose metric is perturbed by anything other than `log|unit| + const` it fails
+   (`n12PerCurve_shift_iff`). So there is no proof of it independent of the definition of the
+   canonical `N`, and the canonical `N` does not exist in the tree: `lambdaOmega`,
+   `lambdaOmega2` (Theorem-1 metrized `λ(p_*ω)`, `λ(p_*ω^{⊗2})`, rows M8c/M5d, T1-N), `thetaNorm`,
+   `detNorm` (D02, G01/G05) are free fields of `FaltingsModuliNormalization`. **The target
+   "N12 at the canonical N" is not yet a formal statement.** Citing the free-λ instance as N12
+   would be vacuous and must not be done.
+2. At the canonical `N` the row splits as (a) the ord part `div(s) = Σ nodes`, which for the
+   Mumford section is exactly d4's `ord` field (Mumford's isomorphism over the regular
+   semistable model; the handoff's items 2, 3a–3c), and (b) the per-place norm part
+   `−log‖s‖_w = δ(X_w) + c` with `c` independent of `K`, `X`, `w`. By (a) and rigidity, `s` is
+   pinned to `±μ·u` (`u` a unit), so neither `s` nor `c` can absorb per-curve variation: (b) is
+   Faltings' p.416 comparison *per place*, strictly stronger than the summed d8. It is a theorem
+   about the function `X_w ↦ −log‖μ‖_w − δ(X_w)` on `M_g(ℂ)` being constant (Faltings: via
+   `M̄_g`, boundary orders `c_j = 1`, and N05/N06). There is no per-curve shortcut.
+3. New necessary sub-item at ANY `N`: finiteness of the nodal places of a `FaltingsModuliSurface`
+   (smooth generic fibre ⇒ smooth over a dense open of `Spec 𝓞_K`). **Open** (route: openness of the
+   smooth locus plus properness of `X → Spec 𝓞_K`; the consumer's singular set is defined through
+   non-regular local rings of the fibre, so also needs regular ⇔ smooth over the perfect `κ(v)`).
+
 ### N12 — what remains open
 
 1. **The order formula** `ord_{Δ_j}(comparison) = c_j + Y²` near a generic point of Δ_j:
@@ -486,6 +535,9 @@ module over the semi-local ring of the fibre is the direct sum of its localizati
    part) and `θ[κ_Y]·θ[κ_Z] ≠ 0` for the limit period matrix `diag(Ω_Y, Ω_Z)` (Fay/Jorgenson
    block limits; separating plumbing not yet in the tree). **Open.**
 3. The geometric premises of N13-node (above). **Open.**
+0. **Prerequisite (N12-C)**: the canonical normalization (FRR: `lambdaOmega`, `lambdaOmega2`,
+   `thetaNorm`, `detNorm`, `P`, `A`, `ν0`) must be defined before the row can be proved; and the
+   finiteness of nodal places (N12-C item 3). **Open.**
 4. **Global Δ₀ inputs**: Mumford's relation on M̄_g (GRR on M̄_g), Faltings' extension of his
    isomorphism to M̄_g with *some* `c_i ∈ ℚ` (needs N05/N06 and M̄_g), and `Δ₀ ≠ 0` in
    `Pic(M̄_g) ⊗ ℚ` (e.g. a complete test curve with `deg Δ₀ ≠ 0`). **Open, research-scale**
@@ -662,3 +714,19 @@ shorter than the target. **Nothing built for item 4.**
 Status of `FaltingsModuliBoundaryCoefficientsOne`: **open**. Its proof needs items 2–4 and N12
 open items 2–4 above.
 
+## Handoff (worker wN12, seventh session, 2026-10-31)
+
+New commit on `codex/mumford-branch`: N12C (see N12-C). Checked the consumer statement's logical
+content first, as instructed. Result: `FaltingsModuliBoundaryCoefficientsOne g N` is not provable
+in the tree as intended, because its content lies in the canonical λ-lines and θ/det norms, which
+are undefined slots of `FaltingsModuliNormalization` (free-λ instance: trivial modulo finiteness of
+nodal places; perturbed instance: false). Not done: items 2, 3a–3c (the ord part = d4's `ord`
+at the canonical lines) and item 4 (the per-place norm comparison, research-scale; M̄_g or an
+analytic family argument on M_g plus a defined δ). Recommended order:
+1. FRR defines the canonical `N` (or at least `lambdaOmega*` as the Hodge determinant lattices
+   with Theorem-1 metrics); restate N12 there, and ask whether the per-place form is required or
+   the summed d8 form suffices (d8 is all N14 consumes; N12 per place is stronger than needed).
+2. Finiteness of nodal places (N12-C item 3): medium, independent of `N`, needed at every `N`.
+3. Items 2, 3a–3c for the ord part, as in the sixth-session handoff.
+
+Status of `FaltingsModuliBoundaryCoefficientsOne`: **open (not closed)**.

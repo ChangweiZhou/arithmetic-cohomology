@@ -20,6 +20,24 @@ Updated 2026-10-28 for `codex/mumford-branch` (newest entry first; the 2026-10-1
 This page is the branch's current navigation and proof-boundary summary;
 dated reports remain historical evidence.
 
+## Claude worker wN12, 2026-10-31: N12C, the logical content of `FaltingsModuliBoundaryCoefficientsOne`
+
+Proved (axioms [propext, Classical.choice, Quot.sound]; receipt
+`verification/universal_weierstrass/RECEIPT_2026-10-31_N12C_content.txt`, audit
+`Verification/DeligneN12CAudit.lean`), files `Deligne/Noether/N12Content.lean`, `N12FreeLambda.lean`:
+* `n12PerCurve_iff`: the consumer's per-curve N12 condition holds iff the nodal places are finite
+  and the metrized Mumford line is `s·O(Σ n_v v)` with metric `exp(δ + c)`;
+* `n12PerCurve_support_finite`: it forces finitely many singular fibres (any proof must show this);
+* `n12PerCurve_shift_iff`: it pins the λ-metrics up to `log|unit|` and one constant;
+* `n12PerCurve_freeLambda_iff`: at free λ-fields (λ₁ = 𝟙, λ₂ = dual node line) it is equivalent to
+  finiteness of the nodal places, so the row has no content independent of the (still undefined)
+  canonical λ-lines of `FaltingsModuliNormalization`.
+Consumer adapter `docs/consumer_patches/FaltingsModuliBoundaryCoefficientsOneContent.lean`
+(uncompiled; logic checked on a same-body mock, `Verification/DeligneN12CConsumerMock.lean`).
+**N12 itself (`FaltingsModuliBoundaryCoefficientsOne` at the canonical `N`) is NOT proved; it
+cannot be stated at the canonical `N` until FRR defines `lambdaOmega`, `lambdaOmega2`,
+`thetaNorm`, `detNorm`.** See `docs/FALTINGS_NOETHER_MODULI_ROWS.md` § N12-C.
+
 ## Claude worker A06 M2, 2026-10-31: `HR = Čech` on two charts, ℂ-linearly; chart model for FRR
 
 Proved (axioms [propext, Classical.choice, Quot.sound]; receipt

@@ -1,0 +1,57 @@
+# Receipt (N12C): listed modules' oleans deleted and rebuilt
+date_utc: 2026-10-31T14:25:53Z
+git_head_before_commit: ddb9b5edd06b1d42a0f8b2c93ae021251573e09d
+lean: Lean (version 4.28.0, x86_64-unknown-linux-gnu, commit 7e01a1bf5c70fc6167d49c345d3bf80596e9a79b, Release)
+lake: Lake version 5.0.0-src+7e01a1b (Lean version 4.28.0)
+mathlib checkout HEAD: 8f9d9cff6bd728b17a24e163c9402775d9e6a365
+
+## sha256 of checked sources
+1d6cde5417ecdd2d770643a8d31d7231220abdb4da499f1f26b8e23a5dc8d136  RequestProject/Deligne/Noether/N12Content.lean
+d7dac94a8fc186cc3a44c3a6b3730750dfe38ee97c9a199bc0bfd0689918f105  RequestProject/Deligne/Noether/N12FreeLambda.lean
+05cc944824e640838d2d3cc3d369332fc0db3c45984a2ae2b914a60240df4140  Verification/DeligneN12CAudit.lean
+c7fa7ffc795d2140ff93bba0787d0ed4971962119caa68b5150e86e9b4862538  Verification/DeligneN12CConsumerMock.lean
+0c9c6ab588eaaf44f9f48396673ebf5f044be9b6eb8b249c0ed934e9022d5271  docs/consumer_patches/FaltingsModuliBoundaryCoefficientsOneContent.lean
+
+## command 1: lake build RequestProject.Deligne.Noether.N12Content
+✔ [3098/3098] Built RequestProject.Deligne.Noether.N12Content (5.1s)
+Build completed successfully (3098 jobs).
+exit_code: 0
+
+## command 2: lake build RequestProject.Deligne.Noether.N12FreeLambda
+✔ [3275/3275] Built RequestProject.Deligne.Noether.N12FreeLambda (4.7s)
+Build completed successfully (3275 jobs).
+exit_code: 0
+
+## command 3: lake env lean Verification/DeligneN12CAudit.lean
+'ArithCoh.Deligne.Noether.n12SectionOrd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.Noether.n12SectionLogNorm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.Noether.N12PerCurve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.Noether.n12PerCurve_support_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.Noether.n12NodeIdeal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.Noether.n12NodeIdeal_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.Noether.n12_eventually_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.Noether.count_n12NodeIdeal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.Noether.n12PerCurve_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.Noether.n12Shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.Noether.n12PerCurve_shift_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.Noether.n12PerCurve_congr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.Noether.n12NodeLine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.Noether.n12PerCurve_nodeLine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.Noether.n12MumfordLine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.Noether.n12_tensorPower_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.Noether.n12PerCurve_mumford_unit_dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.Noether.n12FreeLambda2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.Noether.n12PerCurve_freeLambda_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit_code: 0
+
+## command 4: lake env lean Verification/DeligneN12CConsumerMock.lean
+Verification/DeligneN12CConsumerMock.lean:17:46: warning: unused variable `X`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+exit_code: 0
+
+## source scan: grep -nwE sorry|admit|axiom|unsafe|implemented_by|native_decide (lines containing #print axioms removed)
+(no matches)
+
+## axiom check: every reported axiom set is a subset of [propext, Classical.choice, Quot.sound]
+declarations with axioms: 19; axiom-free: 0; violations: none
