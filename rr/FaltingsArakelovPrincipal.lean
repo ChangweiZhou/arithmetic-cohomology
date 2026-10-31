@@ -28,7 +28,7 @@ Proved (for every `ArakelovPairingSpec S`, in particular `actualRRIntersection`)
   - `arakelovPrincipal_pair_finitePrime`: `(div̂ f, p)` is the explicit row
     `Σ_q ord_q(f) κ(p,q) + deg p · Σ_w ε_w c_w(f)`; `arakelovPrincipalRow_horizontal_split`
     splits it, off the support of `div f`, into finite Cartier lengths and Green terms;
-* linear extension: `pair_eq_zero_of_generators`;
+* linear extension: `arakelovPrincipal_pair_eq_zero_of_generators`;
 * `arakelovPrincipal_pair_eq_zero`: `(div̂ f, D) = 0` for every `D`, GIVEN the named Prop
   `ArakelovPrincipalHorizontalBalance` (the horizontal-generator equation);
   `arakelovPrincipal_pair_eq_zero_iff` shows that this Prop is also necessary, so it is exactly
@@ -166,7 +166,7 @@ local notation "κ" => actualRRPrimeIntersectionKernel C hregular hdim hSmooth P
 
 /-- **Linear extension.** A divisor orthogonal to every prime and every `t·F_w` is
 orthogonal to everything. -/
-theorem pair_eq_zero_of_generators
+theorem arakelovPrincipal_pair_eq_zero_of_generators
     (S : ArakelovPairingSpec C hregular hdim hSmooth P A hConnected) (X : RR.Divisor C)
     (hp : ∀ p : RR.Prime C, S.pair X (finitePrime (RR.Prime C) (InfinitePlace K) p) = 0)
     (hw : ∀ (w : InfinitePlace K) (t : ℝ),
@@ -353,7 +353,7 @@ theorem arakelovPrincipal_pair_eq_zero
     (hbal : ArakelovPrincipalHorizontalBalance C hregular hdim hSmooth P A hConnected f)
     (D : RR.Divisor C) :
     S.pair (arakelovPrincipal C hregular hSmooth P A f) D = 0 := by
-  refine pair_eq_zero_of_generators S _ (fun p => ?_)
+  refine arakelovPrincipal_pair_eq_zero_of_generators S _ (fun p => ?_)
     (arakelovPrincipal_pair_infiniteFibre S f) D
   by_cases hp : (C.f p.1).asIdeal = ⊥
   · exact arakelovPrincipal_pair_horizontal S f hbal p hp
