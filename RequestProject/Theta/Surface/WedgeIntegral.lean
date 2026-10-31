@@ -147,4 +147,176 @@ theorem integral_cw_closed_eq_zero {U : Set ℂ} (hU : IsOpen U) {E : ℂ → �
         simp_rw [key]
         ring
 
+theorem continuousOn_cw {s : Set ℂ} {A B : ℂ → (ℂ →L[ℝ] ℝ)} (hA : ContinuousOn A s)
+    (hB : ContinuousOn B s) : ContinuousOn (fun z => cw (A z) (B z)) s :=
+  ((hA.clm_apply continuousOn_const).mul (hB.clm_apply continuousOn_const)).sub
+    ((hA.clm_apply continuousOn_const).mul (hB.clm_apply continuousOn_const))
+
+theorem cw_zero_left (b : ℂ →L[ℝ] ℝ) : cw 0 b = 0 := by simp [cw]
+
+theorem cw_sum_left {ι : Type*} (s : Finset ι) (a : ι → ℂ →L[ℝ] ℝ) (b : ℂ →L[ℝ] ℝ) :
+    ∑ i ∈ s, cw (a i) b = cw (∑ i ∈ s, a i) b := by
+  simp only [cw, ContinuousLinearMap.sum_apply, Finset.sum_mul, Finset.sum_sub_distrib]
+
+/-! ### Exact forms and the chart change -/
+
+variable {M : Type u} [TopologicalSpace M] {S : FiniteHolAtlas M}
+
+/-- The exact form `dφ` of a chart-smooth function. -/
+def dForm (φ : M → ℝ) (hφ : ChartSmooth S φ) : SmoothRealForm S where
+  coeff i z := fderiv ℝ (φ ∘ (S.chart i).symm) z
+  smooth i := (hφ i).fderiv_of_isOpen (S.chart i).open_target (m := ∞) (by simp)
+  cocycle i j z hz := by
+    have hτ := transition_hasDerivAt S.chart S.holo i j hz
+    have hτz : transition S.chart i j z ∈ (S.chart j).target :=
+      ((transition S.chart i j).map_source hz).1
+    rw [(comp_symm_eventuallyEq_transition φ i j hz).fderiv_eq,
+      ← fderiv_eq_deriv_smul_one' hτ.differentiableAt]
+    exact fderiv_comp z (hφ.differentiableAt hτz) (hτ.differentiableAt.restrictScalars ℝ)
+
+theorem dForm_coeff (φ : M → ℝ) (hφ : ChartSmooth S φ) (i : S.ι) (z : ℂ) :
+    (dForm φ hφ).coeff i z = fderiv ℝ (φ ∘ (S.chart i).symm) z := rfl
+
+/-- The chart densities of `α ∧ β` transform by `|τ'|²`. -/
+theorem cw_chart_change (α β : SmoothRealForm S) (i j : S.ι) {z : ℂ}
+    (hz : z ∈ (transition S.chart i j).source) :
+    cw (α.coeff i z) (β.coeff i z) = normSq (deriv (transition S.chart i j) z) *
+      cw (α.coeff j (transition S.chart i j z)) (β.coeff j (transition S.chart i j z)) := by
+  rw [α.cocycle i j z hz, β.cocycle i j z hz, cw_comp_smul]
+
+theorem fderiv_comp_symm_eq_zero {ψ : M → ℝ} {i : S.ι} {z : ℂ} (hz : z ∈ (S.chart i).target)
+    (hψ : (S.chart i).symm z ∉ tsupport ψ) : fderiv ℝ (ψ ∘ (S.chart i).symm) z = 0 := by
+  rw [(comp_symm_eventually_zero hz hψ).fderiv_eq]
+  simp
+
+/-- **One chart**: `∫ ρ dφ ∧ β = −∫ φ dρ ∧ β` for `β` closed, `ρ` supported in the chart. -/
+theorem integral_cutoff_cw [CompactSpace M] {φ ρ : M → ℝ} (hφ : ChartSmooth S φ)
+    (hρ : ChartSmooth S ρ) {i : S.ι} (hρs : tsupport ρ ⊆ (S.chart i).source)
+    (β : SmoothRealForm S) (hβ : β.IsClosedForm) :
+    ∫ z in (S.chart i).target, ρ ((S.chart i).symm z) *
+        cw (fderiv ℝ (φ ∘ (S.chart i).symm) z) (β.coeff i z) =
+      -∫ z in (S.chart i).target, φ ((S.chart i).symm z) *
+        cw (fderiv ℝ (ρ ∘ (S.chart i).symm) z) (β.coeff i z) := by
+  set c := S.chart i
+  have hs' : tsupport (fun p => ρ p * φ p) ⊆ c.source := tsupport_mul_subset_left.trans hρs
+  obtain ⟨hE, hEc, hET, hEloc⟩ := chartExt_spec ((hρ.mul hφ) i) hs'
+  set E := chartExt i (fun p => ρ p * φ p)
+  have hC : IsCompact (tsupport ρ) := (isClosed_tsupport ρ).isCompact
+  have hpt : ∀ z ∈ c.target, ρ (c.symm z) * cw (fderiv ℝ (φ ∘ c.symm) z) (β.coeff i z) =
+      cw (fderiv ℝ E z) (β.coeff i z) - φ (c.symm z) * cw (fderiv ℝ (ρ ∘ c.symm) z) (β.coeff i z) := by
+    intro z hz
+    rw [(hEloc z hz).fderiv_eq]
+    have hprod : fderiv ℝ ((fun p => ρ p * φ p) ∘ c.symm) z =
+        (ρ ∘ c.symm) z • fderiv ℝ (φ ∘ c.symm) z + (φ ∘ c.symm) z • fderiv ℝ (ρ ∘ c.symm) z :=
+      fderiv_mul (hρ.differentiableAt hz) (hφ.differentiableAt hz)
+    rw [hprod, cw_add_left, cw_smul_left, cw_smul_left]
+    simp only [Function.comp_apply]
+    ring
+  have hfd : ∀ {ψ : M → ℝ}, ChartSmooth S ψ → ContinuousOn (fun z => fderiv ℝ (ψ ∘ c.symm) z) c.target :=
+    fun hψ => (hψ i).continuousOn_fderiv_of_isOpen c.open_target (by simp)
+  have hβc : ContinuousOn (β.coeff i) c.target := (β.smooth i).continuousOn
+  have ha : IntegrableOn (fun z => cw (fderiv ℝ E z) (β.coeff i z)) c.target := by
+    refine integrableOn_target_of_vanish i (continuousOn_cw
+      ((hE.continuous_fderiv (by simp)).continuousOn) hβc) hC hρs fun z hz hzC => ?_
+    rw [(hEloc z hz).fderiv_eq, fderiv_comp_symm_eq_zero hz
+      (fun h => hzC (tsupport_mul_subset_left h)), cw_zero_left]
+  have hb : IntegrableOn (fun z => φ (c.symm z) * cw (fderiv ℝ (ρ ∘ c.symm) z) (β.coeff i z))
+      c.target := by
+    refine integrableOn_target_of_vanish i ((hφ i).continuousOn.mul
+      (continuousOn_cw (hfd hρ) hβc)) hC hρs fun z hz hzC => ?_
+    rw [fderiv_comp_symm_eq_zero hz hzC, cw_zero_left, mul_zero]
+  have hzero : ∫ z in c.target, cw (fderiv ℝ E z) (β.coeff i z) = 0 := by
+    rw [setIntegral_eq_integral_of_forall_compl_eq_zero fun z hz => by
+      rw [(notMem_tsupport_iff_eventuallyEq.mp fun h => hz (hET h)).fderiv_eq]
+      simp [cw]]
+    exact integral_cw_closed_eq_zero c.open_target (hE.of_le (by simp)) hEc hET
+      ((β.smooth i).of_le (by simp)) (hβ i)
+  rw [setIntegral_congr_fun c.open_target.measurableSet hpt, integral_sub ha hb, hzero, zero_sub]
+
+variable [CompactSpace M] {ρ : S.ι → M → ℝ} (hρc : ∀ k, ChartSmooth S (ρ k))
+  (hρs : ∀ k, tsupport (ρ k) ⊆ (S.chart k).source)
+include hρc hρs
+
+/-- **Stokes for `dφ ∧ β`**, `β` closed: `Σᵢ ∫ ρᵢ (dφ ∧ β)ᵢ = 0`. -/
+theorem sum_integral_cutoff_cw_eq_zero (hρ1 : ∀ p, ∑ k ∈ @Finset.univ _ S.fintype, ρ k p = 1)
+    {φ : M → ℝ} (hφ : ChartSmooth S φ) (β : SmoothRealForm S) (hβ : β.IsClosedForm) :
+    ∑ i ∈ @Finset.univ _ S.fintype, ∫ z in (S.chart i).target, ρ i ((S.chart i).symm z) *
+      cw (fderiv ℝ (φ ∘ (S.chart i).symm) z) (β.coeff i z) = 0 := by
+  letI := S.fintype
+  have hC : ∀ k, IsCompact (tsupport (ρ k)) := fun k => (isClosed_tsupport _).isCompact
+  set h : S.ι → S.ι → S.ι → ℂ → ℝ := fun j i k z => ρ j ((S.chart k).symm z) *
+    (φ ((S.chart k).symm z) * cw (fderiv ℝ (ρ i ∘ (S.chart k).symm) z) (β.coeff k z))
+  have hcont : ∀ j i k, ContinuousOn (h j i k) (S.chart k).target := fun j i k =>
+    ((hρc j k).continuousOn).mul ((hφ k).continuousOn.mul (continuousOn_cw
+      ((hρc i k).continuousOn_fderiv_of_isOpen (S.chart k).open_target (by simp))
+      (β.smooth k).continuousOn))
+  -- insert `Σⱼ ρⱼ = 1`
+  have hsplit : ∀ i, ∫ z in (S.chart i).target, φ ((S.chart i).symm z) *
+      cw (fderiv ℝ (ρ i ∘ (S.chart i).symm) z) (β.coeff i z) =
+      ∑ j, ∫ z in (S.chart i).target, h j i i z := by
+    intro i
+    rw [← integral_finset_sum _ fun j _ => integrableOn_target_of_vanish i (hcont j i i) (hC i)
+      (hρs i) fun z hz hzC => by
+        simp only [h]
+        rw [fderiv_comp_symm_eq_zero hz hzC, cw_zero_left, mul_zero, mul_zero]]
+    congr 1
+    funext z
+    simp only [h]
+    rw [← Finset.sum_mul, hρ1, one_mul]
+  -- move to chart `j`
+  have hchange : ∀ i j, ∫ z in (S.chart i).target, h j i i z =
+      ∫ w in (S.chart j).target, h j i j w := by
+    intro i j
+    refine setIntegral_density_change (fun k z => h j i k z) i j (fun z hz => ?_)
+      (fun z _ hz => ?_) (fun w hw hw' => ?_)
+    · have hp : (S.chart j).symm (transition S.chart i j z) = (S.chart i).symm z :=
+        (S.chart j).left_inv hz.2
+      simp only [h]
+      have := cw_chart_change (dForm (ρ i) (hρc i)) β i j hz
+      simp only [dForm_coeff] at this
+      rw [this, hp]
+      ring
+    · simp only [h]
+      rw [image_eq_zero_of_notMem_tsupport fun hh => hz (hρs j hh), zero_mul]
+    · simp only [h]
+      rw [fderiv_comp_symm_eq_zero hw fun hh => hw' (hρs i hh), cw_zero_left, mul_zero, mul_zero]
+  -- `Σᵢ dρᵢ = 0`
+  have hvanish : ∀ j, ∑ i, ∫ w in (S.chart j).target, h j i j w = 0 := by
+    intro j
+    rw [← integral_finset_sum _ fun i _ => integrableOn_target_of_vanish j (hcont j i j) (hC j)
+      (hρs j) fun z hz hzC => by
+        simp only [h]
+        rw [image_eq_zero_of_notMem_tsupport hzC, zero_mul]]
+    refine (setIntegral_congr_fun (S.chart j).open_target.measurableSet fun w hw => ?_).trans
+      (integral_zero _ _)
+    simp only [h]
+    rw [← Finset.mul_sum, ← Finset.mul_sum, cw_sum_left]
+    have hsum : ∑ i, fderiv ℝ (ρ i ∘ (S.chart j).symm) w =
+        fderiv ℝ (fun w => ∑ i, (ρ i ∘ (S.chart j).symm) w) w :=
+      (fderiv_fun_sum fun i _ => (hρc i).differentiableAt hw).symm
+    have hone : (fun w => ∑ i, (ρ i ∘ (S.chart j).symm) w) = fun _ => (1 : ℝ) :=
+      funext fun w => hρ1 _
+    rw [hsum, hone, fderiv_const, Pi.zero_apply, cw_zero_left, mul_zero, mul_zero]
+  rw [Finset.sum_congr rfl fun i _ => integral_cutoff_cw hφ (hρc i) (hρs i) β hβ,
+    Finset.sum_neg_distrib, neg_eq_zero, Finset.sum_congr rfl fun i _ => hsplit i,
+    Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => hchange i j, Finset.sum_comm]
+  exact Finset.sum_eq_zero fun j _ => hvanish j
+
+omit hρc hρs
+
+variable (S) in
+/-- `∫_M α ∧ β` through a chart partition. -/
+def formWedge (P : ChartPartition S) (α β : SmoothRealForm S) : ℝ :=
+  ∑ i ∈ @Finset.univ _ S.fintype, ∫ z in (S.chart i).target,
+    P.toPartitionOfUnity i ((S.chart i).symm z) * cw (α.coeff i z) (β.coeff i z)
+
+/-- **Stokes**: `∫_M dφ ∧ β = 0` for every closed `C^∞` form `β`. -/
+theorem formWedge_dForm_eq_zero (P : SmoothChartPartition S) {φ : M → ℝ} (hφ : ChartSmooth S φ)
+    (β : SmoothRealForm S) (hβ : β.IsClosedForm) :
+    formWedge S P.toChartPartition (dForm φ hφ) β = 0 := by
+  letI := S.fintype
+  refine sum_integral_cutoff_cw_eq_zero P.smooth (fun k => P.subordinate k) (fun p => ?_) hφ β hβ
+  rw [← finsum_eq_sum_of_fintype]
+  exact P.toPartitionOfUnity.sum_eq_one (mem_univ p)
+
 end ArithCoh.Theta
