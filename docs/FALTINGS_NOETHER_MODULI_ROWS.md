@@ -104,6 +104,12 @@ equations `x, y`, `𝔪_p = (x, y)`, `π = x·y` (`Ô_p ≅ Λ[[x,y]]/(xy − π
 Receipt `verification/universal_weierstrass/RECEIPT_2026-10-31_N13N12_node.txt`, audit
 `Verification/DeligneN13N12NodeAudit.lean` (11 declarations, all [propext, Classical.choice, Quot.sound]).
 
+Model node (non-vacuity of the local premise): in `k[x,y]`, `(x,y) = ker(constantCoeff)` is
+maximal and `ℓ(k[x,y]/(x,y)) = 1` — `span_X01_eq_ker`, `modelNode_localIntersection`,
+RequestProject/Deligne/Noether/NodeModel.lean; receipt
+`verification/universal_weierstrass/RECEIPT_2026-10-31_N13M_model_node.txt`, audit
+`Verification/DeligneN13ModelAudit.lean` (2 declarations, [propext, Classical.choice, Quot.sound]).
+
 ### N13-node — what remains open
 
 The consumer objects (`IntersectionPairing`, component matrices) are abstract: the tree has
@@ -144,3 +150,27 @@ Same receipt/audit as N13-node.
    isomorphism to M̄_g with *some* `c_i ∈ ℚ` (needs N05/N06 and M̄_g), and `Δ₀ ≠ 0` in
    `Pic(M̄_g) ⊗ ℚ` (e.g. a complete test curve with `deg Δ₀ ≠ 0`). **Open, research-scale**
    (M9M_PROBE §2(b), §3: no M̄_g in Mathlib or any branch).
+
+---
+
+## Handoff (worker wN, 2026-10-31)
+
+Local commits on branch `wN` (worktree `scratchpad/drr-i`, base `origin/codex/mumford-branch`
+f37d4a427), not pushed (waiting for the drr merge): N07F2, N13N12, N07HP, N13M.
+
+No consumer shape for these rows exists yet on `claude/gifted-allen-66nogn` (polled `rr/`:
+Iface{Admissible,Audit,Delta,LambdaMetric,Mumford,OmegaMetric,Pairing}; no `FaltingsIfaceModuli`).
+When it appears, the adapters are: `F2Char g` = `HalfChar (Fin g)` (definitional),
+`f2Dot = (HalfChar.dot : ZMod 2)`; node numbers on `IntersectionPairing` /
+component matrices as in `node_geometry_of_local`, `nodeMatrix_unique`.
+
+Next steps, in order of feasibility:
+1. (small) Adapter lemmas to the Θ lane once branches share a build: `f2Dot` vs `HalfChar.dot`;
+   `div θ[a;b] = Θ + halfPeriod Ω [a;b]` from `thetaChar_eq_shift`.
+2. (medium) Weil pairing on `½Λ/Λ` from the Riemann form `E(r+Ωs, r'+Ωs') = r·s' − s·r'`, and
+   `e₂(halfPeriod c, halfPeriod c') = (−1)^{f2Symp c c'}` — ties N07-HP to N07-F2.
+3. (medium) Separating plumbing family (Jorgenson `Degeneration/PlumbingFamily` is non-separating)
+   and the block limit `Ω_t → diag(Ω_Y, Ω_Z)`; then `θ[κ_Y ⊕ κ_Z](diag) = θ[κ_Y]θ[κ_Z]` (product
+   formula for Riemann theta of a block-diagonal period matrix) — the "order = 0" input of N12.
+4. (large) Intersection theory on an actual regular arithmetic surface (removes the N13-node premises).
+5. (research) Stacks `P → M_g`, `Q → A_g`, `M̄_g`, GRR on `M̄_g`, `Δ₀ ≠ 0` — N07 covers/square, N12 global.

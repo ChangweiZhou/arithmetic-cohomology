@@ -1,0 +1,26 @@
+# Receipt (targeted: the listed modules' oleans were deleted and rebuilt; imports are covered by earlier receipts)
+date_utc: 2026-10-31T02:05:35Z
+git_head_before_commit: 26da85c9e30f482933651b8810d5438254e05c20
+lean: Lean (version 4.28.0, x86_64-unknown-linux-gnu, commit 7e01a1bf5c70fc6167d49c345d3bf80596e9a79b, Release)
+lake: Lake version 5.0.0-src+7e01a1b (Lean version 4.28.0)
+mathlib checkout HEAD: 8f9d9cff6bd728b17a24e163c9402775d9e6a365
+
+## sha256 of checked sources
+056dfd1c2e0e8e55a37f6ce9c808d22d4c262a6233f822e5935e2406c7031e87  RequestProject/Deligne/Noether/NodeModel.lean
+eaab0b43cfad391618186c9dbb032aa52fa521173520ee9784dad39771ffaca5  Verification/DeligneN13ModelAudit.lean
+
+## command 1: lake build RequestProject.Deligne.Noether.NodeModel
+⚠ [3103/3131] Replayed RequestProject.Faltings.IntersectionMatrix
+⚠ [3104/3131] Replayed RequestProject.Faltings.IntersectionMatrixRadical
+⚠ [3105/3131] Replayed RequestProject.Faltings.Calculus.WeightedFibreHodge
+✔ [3131/3131] Built RequestProject.Deligne.Noether.NodeModel (3.1s)
+Build completed successfully (3131 jobs).
+exit_code: 0
+
+## command 2: lake env lean Verification/DeligneN13ModelAudit.lean
+'ArithCoh.Deligne.Noether.span_X01_eq_ker' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.Noether.modelNode_localIntersection' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit_code: 0
+
+## source scan: grep -nwE sorry|admit|axiom|unsafe|implemented_by|native_decide (lines containing #print axioms removed)
+(no matches)
