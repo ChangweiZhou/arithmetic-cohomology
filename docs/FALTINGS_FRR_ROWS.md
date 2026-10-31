@@ -174,8 +174,21 @@ Proved (receipt `verification/universal_weierstrass/RECEIPT_2026-10-31_E09T_tate
 Still OPEN (no hypothesis is used in place of these; nothing above assumes them):
 - (a') π_*ω free on the invariant differential ω₀ of a minimal Weierstrass model (the Hodge-line hypothesis
   `hℒ : ℒ = R ∙ ω₀` of `ArithCoh.Mumford.weierstrass_sectionOrd`).
-- (b') the n-gon: for v(q₀) = n the Weierstrass node has thickness n (local ring ≅ R[[x,y]]/(xy − q₀)), and the
-  minimal regular model's fibre has exactly n singular points, i.e. FRR's `faltingsNoetherNodeCount C v = v(Δ_min)`.
+- (b') node thickness: **PROVED** (milestone E09N, receipt
+  `verification/universal_weierstrass/RECEIPT_2026-10-31_E09N_node_thickness.txt`, audit
+  `Verification/DeligneE09NAudit.lean`, standard axioms), `RequestProject/Deligne/FRR/E09Node.lean`, `E09NodeTate.lean`.
+  - `frrNode_jacobian_thickness`: over any `HenselianLocalRing R`, for `f = y² + xy − x³ − q₀A·x − q₀B`
+    (`frrNodeF`, `B` a unit, `q₀ ∈ 𝔪`) and `J = (f, f_x, f_y)` (`frrNodeJac`; `frrNode_pderiv_x/y` identify
+    `f_x, f_y` with `MvPolynomial.pderiv`): ∃ c ∈ (q₀) with `IsUnit (ev_c s)` (s = `frrNodeUnit c` = 1 − 12y − 12c),
+    `∀ p ∈ ker ev_c, s·p ∈ J`, and `J.map ev_c = (q₀)` (ev_c = `frrNodePt c`, (x, y) ↦ (−2c, c)). So the local
+    ring of R[x,y]/J at the node is R/(q₀). Hensel step `frrNode_hensel_root` (root of u² − u + 12a₄ near 1).
+  - `frrNode_ord_eq_addVal`: over a DVR, `Ring.ord R x = ℓ_R(R/(x)) = addVal R x` (x ≠ 0).
+  - `frrNode_tate_jacobian φ hq`: the same for `(frrTateCurve.map φ).a₄, a₆`, with `J.map ev_c = (Δ)`.
+  - `frrNode_tate_thickness φ hq hq0`: over a Henselian DVR (complete DVRs are, by Mathlib's
+    `IsAdicComplete.henselianRing`), `Module.length R (R ⧸ J.map ev_c) = addVal R Δ = addVal R (φ q)`;
+    with `frrTate_baseChange_isMinimal` this is thickness = v(Δ_min) = v(q₀).
+  Still OPEN in (b'): the n-gon. The minimal regular model's fibre has exactly n = v(q₀) singular points, i.e. FRR's
+  `faltingsNoetherNodeCount C v = v(Δ_min)`. Needs a scheme model glued from charts R[x,y]/(xy − ϖ) (or blow-ups).
   Needs blow-ups (not available) or a direct model; also the existence of the Tate parameter (v(j) < 0 ⇒ the curve
   is a Tate curve over the completion, up to a quadratic twist in the non-split case).
 - (c) gluing over B to an instance of FRR's `ArithCoh.Faltings.Noether.FaltingsMumfordInput C lam1 lam2 μ` at g = 1

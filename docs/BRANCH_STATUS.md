@@ -36,6 +36,14 @@ Proved (standard axioms; receipts `RECEIPT_2026-10-31_FRR2N1_order_norm_index.tx
 `Deligne/FRR/OrderNormIndex.lean`, `OrderNormQuotient.lean`: `log #(A/aA) = −log ∏ᶠ_v |N_{L/K} a|_v` for an order
 `A` (a domain, finite free over ℤ, `L = Frac A`; no normality), and the quotient form for `a/b`.
 `ArakelovPrincipalFiniteNormFormula` itself is still open (rows doc § wF2 · M5b, items 1–4).
+## Claude worker wF1, 2026-10-31: E09N, node thickness = v(Δ_min) for the Tate equation (FRR row E09, step 2)
+
+Proved (standard axioms; receipt `verification/universal_weierstrass/RECEIPT_2026-10-31_E09N_node_thickness.txt`,
+audit `Verification/DeligneE09NAudit.lean`), `Deligne/FRR/E09Node.lean`, `E09NodeTate.lean`: over a Henselian
+local ring the Jacobian ideal (f, f_x, f_y) of y² + xy = x³ + q₀A·x + q₀B (B a unit) localises at its node to
+ker(ev) + (q₀) (`frrNode_jacobian_thickness`); for the specialised Tate curve over a Henselian DVR the thickness
+ℓ(R/ev(J)) is v(Δ) = v(q₀) (`frrNode_tate_thickness`; `frrNode_ord_eq_addVal`: ℓ(R/(x)) = v(x)).
+Open: the n-gon count on the regular model, π_*ω free, gluing to FRR's `FaltingsMumfordInput`.
 
 ## Claude worker wF1, 2026-10-31: E08C, the intersection core of Theorem 7(a) (FRR row E08)
 
