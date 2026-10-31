@@ -1,0 +1,6 @@
+import RequestProject.Jorgenson.Degeneration.ChainDeformation
+
+#print axioms ArithCoh.Jorgenson.Degeneration.ChainDeformation.chainDeformation
+#print axioms ArithCoh.Jorgenson.Degeneration.ChainDeformation.exists_exterior_chain
+#print axioms ArithCoh.Jorgenson.Degeneration.ChainDeformation.Piece.exists_fine_subdivision
+#print axioms ArithCoh.Jorgenson.Degeneration.ChainDeformation.Piece.listPer_subList
