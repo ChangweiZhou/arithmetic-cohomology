@@ -1,0 +1,25 @@
+{
+ "slug": "tower-radial",
+ "date": "20261031",
+ "base": "58d77fdbb898092f6ae1d15e9faa2b9146517979",
+ "scope": "StepRadial (propagation of radial avoidance through the plumbing step); genus of the tower torus atlas is 1; Hodge decomposition on the tower torus.",
+ "hypotheses": "None.",
+ "audit_command": "lake env lean Verification/JorgensonTowerRadialAudit.lean",
+ "sources": {
+  "RequestProject/Jorgenson/Degeneration/TowerFay3RadialStep.lean": "98d35848796a3c2e231b58362ab58ce871a6f2e6bff6cdf6dd0f245d3c745437",
+  "RequestProject/Jorgenson/Degeneration/TowerFay3RadialTorus.lean": "8a652460843cf132da3377d97e92a93ba7440ce20ed4f79e0861498fd439595a",
+  "Verification/JorgensonTowerRadialAudit.lean": "dfc766bce8dfde256c1fc7fe63d77127d696051921e2ef32a4f311d4ec4eb792"
+ },
+ "axiom_gate": {
+  "gate": "listed_axiom_receipts",
+  "expected_count": 6,
+  "observed_count": 6,
+  "missing": {},
+  "unexpected": {},
+  "violations": [],
+  "lean_errors": false,
+  "passed": true,
+  "scope": "Only declarations explicitly listed in the audit source."
+ },
+ "passed": true
+}
