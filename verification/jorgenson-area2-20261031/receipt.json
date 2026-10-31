@@ -1,0 +1,30 @@
+{
+ "slug": "area2",
+ "date": "20261031",
+ "base": "ca4ecaccd20e5fb832230034c3d490428a4576fb",
+ "scope": "Area identity on the plumbed genus-2 fibre: formInner as a sum over measurable regions, Green's theorem on rectangles, exterior and neck Green identities, planar area identity for forms with A2 = 0; entries (1,1) and (1,2) of PZ1AreaBasis proved for every m; I1 reduced to the (2,2) planar identity.",
+ "hypotheses": "PZ1PlanarArea22 (planar area identity without A2 = 0; needs a slit cut along b2).",
+ "audit_command": "lake env lean Verification/JorgensonArea2Audit.lean",
+ "sources": {
+  "RequestProject/Jorgenson/Degeneration/PairZeroFibreMarking1AreaBasis.lean": "53e9b22e3b709ff6b0a37f69bf74382538e279202d5f3b856245ba9cd1bdddd3",
+  "RequestProject/Jorgenson/Degeneration/PairZeroFibreMarking1AreaCollapse.lean": "31a56adbdf607de10fef2f543673e7379f45432b91e6cd8e66cb0f231a9bc66c",
+  "RequestProject/Jorgenson/Degeneration/PairZeroFibreMarking1AreaFibre.lean": "7dc5a61f97faa44362febc247422b6de55023a28e6f4427640f9f1ed86ea03c6",
+  "RequestProject/Jorgenson/Degeneration/PairZeroFibreMarking1AreaGreen.lean": "5dc7c639f88c389541f958f03e9a9051a54221615cc51faf69a98ababee5e705",
+  "RequestProject/Jorgenson/Degeneration/PairZeroFibreMarking1AreaNeck.lean": "55f66e36a6a2e309a912745617a150cf1e7db786fdaad5f624ce6fc566d3960d",
+  "RequestProject/Jorgenson/Degeneration/PairZeroFibreMarking1AreaPlanar.lean": "0b4246d6bdda7e1ce71fb7125676e1a5435ccc342adcddc21718e5c9b3757283",
+  "RequestProject/Jorgenson/Degeneration/PairZeroFibreMarking1AreaPlanarMain.lean": "6c39ba7a37134cf4f888c4146d5a98694abe153dddbc05dbcf1177bcabc9adb8",
+  "Verification/JorgensonArea2Audit.lean": "da283033e0587b5d3893713f6fde05bc97ff7bae2c276028abf0db9e4a2d1dd8"
+ },
+ "axiom_gate": {
+  "gate": "listed_axiom_receipts",
+  "expected_count": 187,
+  "observed_count": 187,
+  "missing": {},
+  "unexpected": {},
+  "violations": [],
+  "lean_errors": false,
+  "passed": true,
+  "scope": "Only declarations explicitly listed in the audit source."
+ },
+ "passed": true
+}
