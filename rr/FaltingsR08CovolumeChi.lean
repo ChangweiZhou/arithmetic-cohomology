@@ -100,7 +100,7 @@ theorem frrR08_greenHaarChi_eq_detDegree (D : RR.Divisor C₀) (n : ℕ)
             (RR.divisorSheaf_locallyRankOne C₀ hregular hdim (n • D))
             (frrR08GreenNorm C hregular hdim hSmooth P A ν0 hν0Hom hν0Pos hGI (n • D))) +
         Real.log (Nat.card (Submodule.torsion (𝓞 K)
-          (HR (baseHom C₀.f) (RR.divisorSheaf C₀ hregular hdim (n • D)) 0))) -
+          (HR (baseHom (C₀).f) (RR.divisorSheaf C₀ hregular hdim (n • D)) 0))) -
         Real.log (Nat.card (frrR08H1 C₀ hregular hdim (n • D))) := by
   have hL := RR.divisorSheaf_locallyRankOne C₀ hregular hdim (n • D)
   haveI := (r08Coordinates% originalHRFinite) C₀ (RR.divisorSheaf C₀ hregular hdim (n • D)) hL 0
@@ -123,7 +123,7 @@ theorem frrR08_covolume_eq_exp_greenHaarChi (D : RR.Divisor C₀) (n : ℕ)
           (RR.divisorSheaf_locallyRankOne C₀ hregular hdim (n • D))
           (frrR08GreenNorm C hregular hdim hSmooth P A ν0 hν0Hom hν0Pos hGI (n • D))) =
       (Nat.card (Submodule.torsion (𝓞 K)
-          (HR (baseHom C₀.f) (RR.divisorSheaf C₀ hregular hdim (n • D)) 0)) : ℝ) *
+          (HR (baseHom (C₀).f) (RR.divisorSheaf C₀ hregular hdim (n • D)) 0)) : ℝ) *
         Real.exp (-actualRRGreenHaarChi C₀ hregular hdim hSmooth P A
             (fun w => complexRationalPoint_preconnected C₀ w.embedding hSmooth hGI) ν0 hν0Hom
             hν0Pos (n • D) -
