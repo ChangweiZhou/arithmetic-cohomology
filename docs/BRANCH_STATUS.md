@@ -20,6 +20,15 @@ Updated 2026-10-28 for `codex/mumford-branch` (newest entry first; the 2026-10-1
 This page is the branch's current navigation and proof-boundary summary;
 dated reports remain historical evidence.
 
+## Claude worker wF1, 2026-10-31: Z15R, basis-free forms of the comparisons hD1, hD0 (row Z15 `hdual`, (R3)(a), (R4)(a))
+
+Proved (standard axioms; receipt `verification/universal_weierstrass/RECEIPT_2026-10-31_Z15R_lattice_coh.txt`, audit
+`Verification/DeligneZ15LatticeCohAudit.lean`), `Deligne/FRR/{ZKLatticeH1,ZKLatticeH0}.lean`: **`frrZK_lat01_eq`** (Σ K[x^±]b0 =
+K·Γ(V0 ⊓ V1, O(D))), **`frrZK_h1_finrank_eq`** (lattice H¹ = dim I01/(I0 + I1)), `zd_ker_cech_equiv`, `zdTrDual0/1`,
+**`zd_h0_dual_finrank`** (dual lattice H⁰ = dim I0ᵛ ∩ x⁻²I1ᵛ, trace duals). Adapter `FaltingsZetaDualLatticeK.lean`:
+**`frrZ_hdual_of_lattice_comparisons`** (hypotheses now basis-free: (R3) faltingsZetaH1 d = dim_K I01/(I0+I1), (R4)
+faltingsZetaH0 (κ − d) = dim_K I0ᵛ ∩ x⁻²I1ᵛ). Exact remaining steps: docs/FALTINGS_FRR_ROWS.md § Z15 session 14 handoff.
+
 ## Claude worker wF1, 2026-10-31: Z15Q, the chart lattices I0, I1 of O(D) and hglue (row Z15 `hdual`, input (R2))
 
 Proved (standard axioms; receipt `verification/universal_weierstrass/RECEIPT_2026-10-31_Z15Q_lattice_chart.txt`, audit

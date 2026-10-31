@@ -3,6 +3,8 @@ import FaltingsZetaGenericSections                 -- this worker (uncompiled): 
 import FaltingsZetaProductOfClosedPoint            -- this worker (uncompiled): frrZetaFacts_of_dual; FRR genericFibre_exists_closedPoint_finite
 import RequestProject.Deligne.FRR.ZKLatticeGlue    -- compiled core, milestones Z15P + Z15Q
 import RequestProject.Deligne.FRR.ZKTranscendental -- compiled core, milestone Z15Q
+import RequestProject.Deligne.FRR.ZKLatticeH1      -- compiled core, milestone Z15R
+import RequestProject.Deligne.FRR.ZKLatticeH0      -- compiled core, milestone Z15R
 
 /-! # Row Z15 `hdual`: (R1') and (R2) discharged on FRR's surface (worker wF1, session 14)
 
@@ -23,6 +25,9 @@ Z15P (`RECEIPT_2026-10-31_Z15P_K_pushout.txt`) and Z15Q (`RECEIPT_2026-10-31_Z15
   remaining inputs are the two comparisons (R3) `hD1` and (R4) `hD0`, for the lattices `I₀(d)`, `I₁(d)` and
   `κ` (exact statement of `hcmp` below; open, see docs/FALTINGS_FRR_ROWS.md § Z15 session 14 handoff).
 * `frrZetaFacts_of_comparisons`: `FaltingsZetaGenericCurveFacts` from the same comparisons.
+* **`frrZ_hdual_of_lattice_comparisons`** (Z15R, `frrZK_h1_finrank_eq`, `zd_h0_dual_finrank`): the comparisons in basis-free
+  form, `faltingsZetaH1 d = dim_K I₀₁(d) / (I₀(d) + I₁(d))` (`I₀₁ = K·Γ(V₀ ⊓ V₁, O(D))`) and
+  `faltingsZetaH0 (κ − d) = dim_K (I₀(d)ᵛ ∩ x⁻² I₁(d)ᵛ)` (trace duals over `K(x)`); `frrZetaFacts_of_lattice_comparisons`.
 -/
 noncomputable section
 set_option autoImplicit false
@@ -158,5 +163,56 @@ theorem frrZetaFacts_of_comparisons (κ : RR.Prime C →₀ ℤ)
     FaltingsZetaGenericCurveFacts C hregular hdim :=
   frrZetaFacts_of_dual C hregular hdim σ hSmooth hGI κ
     (frrZ_hdual_of_comparisons C hregular hdim σ hSmooth hGI κ hcmp)
+
+/-- `I₀₁(d) = K·Γ(V₀ ⊓ V₁, O(D))`. -/
+abbrev frrZI01 (d : RR.Prime C →₀ ℤ) {V : C.X → C.X.Opens} (hxV : ∀ x, x ∈ V x)
+    (B : ∀ p ∈ d.support, ∀ x, ModuleTrivialOn (immersionIdealSheaf (RR.primeImmersion C p)) (V x)) :
+    Submodule K C.X.functionField :=
+  Submodule.span K (frrZRatOn V (frrZ_cover_generic hxV) (frrZKChartV0 C σ hSmooth ⊓ frrZKChartV1 C σ hSmooth)
+    ⟨(frrZ_hη C hregular hdim σ hSmooth hGI).1, (frrZ_hη C hregular hdim σ hSmooth hGI).2⟩ (frrZφD C d hxV B) :
+      Set C.X.functionField)
+
+/-- **`hdual` from the basis-free comparisons** (R3) `dim H¹ = dim I₀₁/(I₀ + I₁)`, (R4) `dim H⁰(κ − D) = dim I₀ᵛ ∩ x⁻²I₁ᵛ`. -/
+theorem frrZ_hdual_of_lattice_comparisons (κ : RR.Prime C →₀ ℤ)
+    (hcmp : ∀ (d : RR.Prime C →₀ ℤ) (V : C.X → C.X.Opens) (hxV : ∀ x, x ∈ V x)
+      (B : ∀ p ∈ d.support, ∀ x, ModuleTrivialOn (immersionIdealSheaf (RR.primeImmersion C p)) (V x)),
+      faltingsZetaH1 C hregular hdim d =
+          finrank K (frrZI01 C hregular hdim σ hSmooth hGI d hxV B ⧸
+            (frrZI0 C hregular hdim σ hSmooth hGI d hxV B ⊔ frrZI1 C hregular hdim σ hSmooth hGI d hxV B).comap
+              (frrZI01 C hregular hdim σ hSmooth hGI d hxV B).subtype) ∧
+        faltingsZetaH0 C hregular hdim (κ - d) =
+          finrank K (zdTrDual0 (E := frrZE C hregular hdim σ hSmooth hGI) (frrZxE C hregular hdim σ hSmooth hGI)
+              (frrZI0 C hregular hdim σ hSmooth hGI d hxV B) ⊓
+            zdTrDual1 (frrZxE C hregular hdim σ hSmooth hGI) (frrZI1 C hregular hdim σ hSmooth hGI d hxV B) :
+              Submodule K C.X.functionField)) :
+    ∀ d, faltingsZetaH1 C hregular hdim d = faltingsZetaH0 C hregular hdim (κ - d) := by
+  have hη := frrZ_hη C hregular hdim σ hSmooth hGI
+  haveI := frrZKx_finiteDimensional C σ hSmooth hη.1 (frrZ_constK_hK C)
+  haveI := frrZKx_isSeparable C σ hSmooth hη.1 (frrZ_constK_hK C)
+  refine frrZ_hdual_of_comparisons C hregular hdim σ hSmooth hGI κ
+    fun d V hxV B r b0 b1 g g' hgg hg'g hg hb0 hb1 => ?_
+  obtain ⟨h1, h0⟩ := hcmp d V hxV B
+  have hcov : ∀ x : C.X, ∃ i, x ∈ V i := fun x => ⟨x, hxV x⟩
+  refine ⟨h1.trans (frrZK_h1_finrank_eq C (frrZ_constK_hK C) V (frrZ_cover_generic hxV) σ hSmooth hη.1 hη.2
+    hcov (frrZ_hgtD C hregular hdim d hxV B) (frrZ_hx C hregular hdim σ hSmooth hGI) hg hb0 hb1).symm,
+    h0.trans ?_⟩
+  rw [zd_h0_dual_finrank _ hgg hg, hb0, hb1]
+
+/-- `FaltingsZetaGenericCurveFacts` from the basis-free comparisons. -/
+theorem frrZetaFacts_of_lattice_comparisons (κ : RR.Prime C →₀ ℤ)
+    (hcmp : ∀ (d : RR.Prime C →₀ ℤ) (V : C.X → C.X.Opens) (hxV : ∀ x, x ∈ V x)
+      (B : ∀ p ∈ d.support, ∀ x, ModuleTrivialOn (immersionIdealSheaf (RR.primeImmersion C p)) (V x)),
+      faltingsZetaH1 C hregular hdim d =
+          finrank K (frrZI01 C hregular hdim σ hSmooth hGI d hxV B ⧸
+            (frrZI0 C hregular hdim σ hSmooth hGI d hxV B ⊔ frrZI1 C hregular hdim σ hSmooth hGI d hxV B).comap
+              (frrZI01 C hregular hdim σ hSmooth hGI d hxV B).subtype) ∧
+        faltingsZetaH0 C hregular hdim (κ - d) =
+          finrank K (zdTrDual0 (E := frrZE C hregular hdim σ hSmooth hGI) (frrZxE C hregular hdim σ hSmooth hGI)
+              (frrZI0 C hregular hdim σ hSmooth hGI d hxV B) ⊓
+            zdTrDual1 (frrZxE C hregular hdim σ hSmooth hGI) (frrZI1 C hregular hdim σ hSmooth hGI d hxV B) :
+              Submodule K C.X.functionField)) :
+    FaltingsZetaGenericCurveFacts C hregular hdim :=
+  frrZetaFacts_of_dual C hregular hdim σ hSmooth hGI κ
+    (frrZ_hdual_of_lattice_comparisons C hregular hdim σ hSmooth hGI κ hcmp)
 
 end ArithCoh.Faltings.Zeta

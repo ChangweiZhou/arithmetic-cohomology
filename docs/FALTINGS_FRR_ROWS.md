@@ -986,14 +986,21 @@ this worktree; its artifacts were copied from the byte-identical `/home/user/wt-
   (FRR's `hdual` with everything but the comparisons discharged), `frrZetaFacts_of_comparisons`. Not type-checked (no FRR build here);
   argument orders were checked against the compiled cores' signatures.
 
+- Compiled (milestone Z15R, receipt `verification/universal_weierstrass/RECEIPT_2026-10-31_Z15R_lattice_coh.txt`, audit
+  `Verification/DeligneZ15LatticeCohAudit.lean`): `ZKLatticeH1.lean`: `zd_range_cech_map` (image of `zdLatCech` is `zdLat b₀ ⊔ zdLat b₁`),
+  `zd_cech_quot_equiv`, **`frrZK_lat01_eq`** (`Σ K[x^±]b₀ = I₀₁ := K·L_{V₀⊓V₁}(φ)`), **`frrZK_h1_finrank_eq`** ((R3)(a));
+  `ZKLatticeH0.lean`: `zd_ker_cech_equiv` (`ker zdLatCech ≃ zdLat a ⊓ zdLat a'`), `zdTrDual0`/`zdTrDual1` (trace duals of a
+  subspace, basis-free), **`zd_h0_dual_finrank`** ((R4)(a)). Adapter: **`frrZ_hdual_of_lattice_comparisons`**,
+  `frrZetaFacts_of_lattice_comparisons`, `frrZI01`.
+
 ## wF1 · handoff (session 14, 2026-10-31)
 
-Done (pushed): Z15P (R1'), Z15Q (R2). `hdual` NOT yet discharged. The only remaining inputs are the two comparisons in `hcmp` of
+Done (pushed): Z15P (R1'), Z15Q (R2), Z15R ((R3)(a), (R4)(a)). `hdual` NOT yet discharged. The only remaining inputs are the two comparisons in `hcmp` of
 `frrZ_hdual_of_comparisons`, for each `d`, FRR cover `(V, hxV, B)` of `d.support`, and lattice model `(b₀, b₁, g)` with
 `zdLat (zdφ0 K x) b₀ = I₀(d)`, `zdLat (zdφ1 K x) b₁ = I₁(d)` (`Iᵢ(d) = K·L_{Vᵢ}(φ_D)`, `E = K⟮x⟯`):
 (R3) `hD1`: `faltingsZetaH1 d = finrank_K (zdLat (zdφ01 K x) b₀ ⧸ range (zdLatCech x hg))`. Steps:
-  (a) `zdLat (zdφ01) b₀ = K·L_{V₀ ⊓ V₁}(φ_D)` (`zd_mem_lat01_iff` + `frrZK_glue_side`), `range zdLatCech = I₀ + I₁` inside it
-      (definition of `zdLatCech`, `zdLat0_le`, `zdLat1_le`);
+  (a) DONE (Z15R `frrZK_h1_finrank_eq`): the right side is `finrank_K (I₀₁ ⧸ (I₀ ⊔ I₁))`, `I₀₁ = frrZI01`; the remaining
+      target is the hypothesis of `frrZ_hdual_of_lattice_comparisons`, `faltingsZetaH1 d = finrank_K (I₀₁ ⧸ (I₀ ⊔ I₁))`;
   (b) `faltingsZetaH1 d = finrank_ℂ HR(X_σ, complexLine L, 1)` (FRR `arithmeticPointH1 C σ L (RR.divisorSheaf_locallyRankOne …)` +
       `frrA02G_finrank_tower`, as in docs/consumer_patches/FaltingsA02GenusOneSection.lean);
   (c) `HR(X_σ, L_σ, 1) ≃ coker(Γ(W₀) × Γ(W₁) → Γ(W₀ ⊓ W₁))`, `Wᵢ = complexFibreToGeneric⁻¹ Uᵢ` (`frrZKChart_complex_sup`,
@@ -1003,8 +1010,9 @@ Done (pushed): Z15P (R1'), Z15Q (R2). `hdual` NOT yet discharged. The only remai
       `(frrZRepD …).choose_spec.2.some`, restriction: `frrZChartRatOnEquiv_res`, base action: `frrZChartRatOnEquiv_smul`);
   (e) `ℂ ⊗_{𝓞 K} M = ℂ ⊗_K (K ⊗_{𝓞 K} M)`, `K ⊗_{𝓞 K} L_{Vᵢ} ≃ Iᵢ` (`frrZTensorSpanEquiv`), right exactness of `ℂ ⊗_K −`,
       `finrank_ℂ (ℂ ⊗_K N) = finrank_K N`.
-(R4) `κ` and `hD0`: `faltingsZetaH0 (κ − d) = finrank_K (ker zdLatCech(dual))`, `ker = (Σ K[x] b₀ᵛ) ∩ (Σ K[y] x⁻² b₁ᵛ) = I₀ᵛ ∩ x⁻² I₁ᵛ`
-  (`zd_mem_lat_traceDual_iff`, `zd_mem_lat_dual1_iff`, trace of `K(X)/K(x)`). Steps: (a) `Aᵢ = frrZKA0/A1` are Dedekind (finite over
+(R4) `κ` and `hD0`: `faltingsZetaH0 (κ − d) = finrank_K (ker zdLatCech(dual))`; DONE (Z15R `zd_h0_dual_finrank`): the right side
+  is `finrank_K (zdTrDual0 x I₀ ⊓ zdTrDual1 x I₁)` (`I₀ᵛ ∩ x⁻² I₁ᵛ`, trace of `K(X)/K(x)`), the hypothesis of
+  `frrZ_hdual_of_lattice_comparisons`. Remaining steps: (a) `Aᵢ = frrZKA0/A1` are Dedekind (finite over
   `K[x]` ⇒ Noetherian, dim 1; normal since their localizations are the stalks `O_{X,y}`, `y` horizontal, DVRs by Z15F
   `frrZ_stalk_isDVR`); (b) `Iᵢᵛ = Iᵢ⁻¹ · Aᵢᵛ` (`zd_traceDual_mul`; Mathlib `FractionalIdeal.dual_eq_mul_inv`); (c) define
   `κ : RR.Prime C →₀ ℤ` by the orders of `A₀ᵛ` at the horizontal primes meeting `V₀` and of `x⁻²A₁ᵛ` at those meeting `V₁` (agreeing

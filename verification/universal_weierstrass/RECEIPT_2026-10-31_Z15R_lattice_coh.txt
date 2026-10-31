@@ -1,0 +1,37 @@
+# Receipt (targeted: the listed modules' oleans were deleted and rebuilt)
+date_utc: 2026-10-31T21:20:13Z
+git_head_before_commit: ec3c18d3675d71e0914967eaa71bb9f5d01b7e18
+lean: Lean (version 4.28.0, x86_64-unknown-linux-gnu, commit 7e01a1bf5c70fc6167d49c345d3bf80596e9a79b, Release)
+mathlib checkout HEAD: 8f9d9cff6bd728b17a24e163c9402775d9e6a365
+
+## sha256 of checked sources
+7bd4aa1dc62446deb514c9912ac402e0c8030aab750778ae4e4dc28d0da74126  RequestProject/Deligne/FRR/ZKLatticeH1.lean
+24f94d3526966ecdd26f246f3fbd2e526676cb1d4803740914e277a111f9189e  RequestProject/Deligne/FRR/ZKLatticeH0.lean
+cc5147e7dd571c1947e80d8aa98fda4be853585ce1fc5a03379eed5926cd7d5a  Verification/DeligneZ15LatticeCohAudit.lean
+
+## command 1: lake build RequestProject.Deligne.FRR.ZKLatticeH1
+✔ [8351/8351] Built RequestProject.Deligne.FRR.ZKLatticeH1 (14s)
+Build completed successfully (8351 jobs).
+exit_code: 0
+
+## command 2: lake build RequestProject.Deligne.FRR.ZKLatticeH0
+✔ [8069/8069] Built RequestProject.Deligne.FRR.ZKLatticeH0 (10s)
+Build completed successfully (8069 jobs).
+exit_code: 0
+
+## command 3: lake env lean Verification/DeligneZ15LatticeCohAudit.lean
+'ArithCoh.Deligne.FRR.zd_range_cech_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.zd_cech_quot_equiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZK_lat01_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZK_h1_finrank_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.zd_ker_cech_equiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.zdTrDual0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.zdTrDual1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.zd_h0_dual_finrank' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit_code: 0
+
+## source scan: grep -nwE sorry|admit|axiom|unsafe|implemented_by|native_decide (lines containing #print axioms removed)
+(no matches)
+
+## axiom check: every '#print axioms' line is within [propext, Classical.choice, Quot.sound]
+(all within; 8 of 8)
