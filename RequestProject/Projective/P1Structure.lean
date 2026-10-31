@@ -1,6 +1,11 @@
 module
 
 public import RequestProject.Geometry.P1Charts
+public import Mathlib.RingTheory.RingHom.Flat
+public import Mathlib.RingTheory.RingHom.FiniteType
+public import Mathlib.AlgebraicGeometry.Morphisms.Flat
+public import Mathlib.AlgebraicGeometry.Morphisms.Proper
+public import Mathlib.AlgebraicGeometry.ProjectiveSpectrum.Proper
 
 /-!
 # Round 4E: `ℙ¹_R → Spec R` is proper and flat
