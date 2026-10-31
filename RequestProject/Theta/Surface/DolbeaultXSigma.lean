@@ -186,9 +186,13 @@ theorem hodgeCoef_differentiableAt (α : SmoothRealForm SX)
     rw [h2, show antiCoef (α.coeff i u - fderiv ℝ (φ ∘ (Φ i.val).symm) u) =
         antiCoef (α.coeff i u) - antiCoef (fderiv ℝ (φ ∘ (Φ i.val).symm) u) from
       map_sub antiCoefCLM _ _]
-    rw [coherentOfReal_coefficient α i hu,
-      complexFibreOriginalScalarFormCoefficient_dbar C σ hSmooth v i.val u hu,
-      inChart_eq_ofReal v hvr i, localDbar_ofReal ((hc u hu).differentiableAt (by simp))]
+    have hau : a u = antiCoef (α.coeff i u) := coherentOfReal_coefficient α i hu
+    have hbu : b u = antiCoef (fderiv ℝ (φ ∘ (Φ i.val).symm) u) := by
+      change complexFibreOriginalScalarFormCoefficient C σ hSmooth
+        (complexFibreGlobalScalarDbar C σ hSmooth v) i.val u = _
+      rw [complexFibreOriginalScalarFormCoefficient_dbar C σ hSmooth v i.val u hu,
+        inChart_eq_ofReal v hvr i, localDbar_ofReal ((hc u hu).differentiableAt (by simp))]
+    rw [hau, hbu]
   have hab : localDpartial a w = localDpartial b w := by
     have h1 := complexFibreSmoothScalarFormalAdjoint_in_chart C σ hSmooth A (coherentOfReal α)
       i.val w hw
@@ -207,7 +211,7 @@ theorem hodgeCoef_differentiableAt (α : SmoothRealForm SX)
       rw [heq.fderiv_eq]
     rw [this, localDpartial_two_mul_sub ha hb, hab, sub_self, mul_zero]
   have hd2 : DifferentiableAt ℝ (fderiv ℝ (φ ∘ (Φ i.val).symm)) w :=
-    ((hc w hw).fderiv_right (m := 1) (by simp)).differentiableAt (by simp)
+    ((hc w hw).fderiv_right (m := 1) (by decide)).differentiableAt (by simp)
   have hG : DifferentiableAt ℝ (hodgeCoef α φ i) w :=
     holoCoefCLM.differentiableAt.comp w ((realForm_differentiableAt α i hw).sub hd2)
   exact differentiableAt_of_localDpartial_conj hG hzero

@@ -725,3 +725,51 @@ the extended markings.
 `C^∞`. So `DeRhamPeriodsExist` (ResearchProps) asks for real-analytic forms, which is much stronger than
 de Rham's theorem gives with cut-offs. MT5D's `SmoothRealForm` (DolbeaultReduction.lean, with `∞`) is the
 right carrier, and the L2/L3 Props of T6 do not use `RealForm` at all.
+
+## T6 status after L4, L5 and the Props (2026-10-31)
+
+Built [C, clean compiles, in the library; the audit `Theta/Surface/MarkingExistenceAudit.lean` shows only the
+standard axioms for all 59 audited declarations]:
+- **L4**, `Theta/Surface/MarkingExistenceFrobenius.lean` (Mathlib-only, about 8 s):
+  - `Frobenius.exists_symplecticFamily`, the module form. A finite free ℤ-module with an alternating form
+    `B` such that `B : N → N^*` is surjective has a spanning symplectic family. The proof is strong induction
+    on the rank, splitting `N ≅ ℤ² × (ker B u ⊓ ker B v)`.
+  - `IsSymplecticFamily.linearIndependent`.
+  - `Frobenius.exists_symplectic_congr`, the matrix form: `Kᵀ = −K`, `IsUnit K.det` and `ι ≃ κ ⊕ κ` give a
+    `T` with `Tᵀ K T = −J`.
+- **L5 and the Props**, `Theta/Surface/MarkingExistenceReduction.lean` (about 11 s):
+  - `IsAreaMatrix S b K`: (β) and (α) with an integer bivector `K`;
+  - **L1** `LoopLatticeRank S`: `Λ` has a basis indexed by `Fin (2·genus)`;
+  - **L2** `LoopAreaIntegral S`: for every such basis, an integral alternating `K` with `IsAreaMatrix`;
+  - **L3** `LoopAreaUnimodular S`: every such `K` has unit determinant;
+  - **L6** `PrimitiveEmbeddable S`, using `IsPrimitiveLoopPeriod`;
+  - the reduction: `periodMarkingOfBasis`, `periodMarkingOfBasis_isPrimitive`, `nonempty_periodMarking`,
+    **`nonempty_nondegChainMarking`** (T6a: `card κ = genus → L1 → L2 → L3 → Nonempty (NondegChainMarking S κ)`)
+    and **`exists_symplecticMarking`** (T6: `… → L6 → ∃ m : SymplecticMarking S κ, GenusEqMarkingCard S m`).
+
+What remains of T6 is exactly the four named Props. L1 is on X_σ, via the Abel lattice and bridge B1. L2 and
+L3 are [R], via Poincaré-dual forms and level sets. L6 is [R], and by the follow-up section above it is off the
+M8c path. In the L2/L3 Props the area bivector `K` is, up to sign, the inverse of the intersection matrix, so
+the topological content is stated purely with periods and `formInner`.
+
+### Status (follow-up 7, theta lane): D1–D3 done on X_σ
+
+Built (lb.sh "Build completed successfully"; 44 declarations in `Theta/AuditMT5D.lean`, axioms only propext/Classical.choice/Quot.sound):
+- `Theta/Surface/DolbeaultChartAlgebra.lean` (6 s): `holoCoef`/`antiCoef` of a real covector (`reMulCLM_holoCoef`, `reMulCLM_injective`,
+  `holoCoef_comp_smul`, `antiCoef_comp_smul`, `form01_comp_smul`), `localDbar_ofReal`, `localDpartial_antiCoef_im` (closed ⇒ `∂(α^{0,1})` real),
+  `differentiableAt_of_localDpartial_conj` (Cauchy–Riemann).
+- `Theta/Surface/DolbeaultXSigmaForm.lean` (10 s): generic chart-transition chain rule; `pullCov`, `pullCov_indep`;
+  `coherentOfReal α : complexFibreCoherentSmooth01Submodule` (the `(0,1)`-part of `α : SmoothRealForm S`, `S = complexFibrePartitionHolAtlas P`);
+  `coherentOfReal_coefficient`.
+- `Theta/Surface/DolbeaultXSigma.lean` (11 s): `formalAdjoint_integral_zero` (`∫ ∂̄*ω = 0`, adjoint graph tested against `1`),
+  `formalAdjoint_coherentOfReal_im`, `hodgeCoef_differentiableAt`, `hodgeCoef_transition`, `hodgeForm`, and
+  **`hodgeDecompositionExistsSmooth_xSigma (hConnected : PreconnectedSpace (ComplexRationalPoint C σ)) :
+  HodgeDecompositionExistsSmooth (complexFibrePartitionHolAtlas C σ hSmooth P)`**. Route as instructed: `g = ∂̄*(α^{0,1})` real mean-zero,
+  `complexFibreScalar_exists_real_smooth_meanZero_solution` gives `Δv = g`, `F = holoCoef(α − d Re v)` is holomorphic by CR and glues.
+  No Weyl lemma needed (everything is smooth). Area density: `complexFibreSmoothAreaDensityOfPartition P` (no extra hypothesis).
+  Corollaries: `card_le_genus_xSigma_of_deRhamPeriodsExistSmooth`, `genusEqMarkingCard_xSigma_…`, `riemannBilinear_xSigma_…`,
+  `card_le_genus_xSigma_iff_deRhamPeriodsExistSmooth`.
+- **Abstract atlas: not done.** `HodgeDecompositionExistsSmooth S` for a general compact `FiniteHolAtlas` needs the same three inputs on the
+  abstract atlas (a smooth mean-zero Laplace solver, a global `∂̄*` scalar, `∫ ∂̄* ω = 0`); only Stokes/L² pieces exist there, so it does not
+  fall out cheaply. Other compatible atlases of X_σ: transport via `genus_eq_of_compatible` would need a `SmoothRealForm` transfer (not written).
+- Remaining for MT5D on X_σ: only D4 (`DeRhamPeriodsExistSmooth`), now owned by the T6 marking worker.

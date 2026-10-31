@@ -1,5 +1,6 @@
 import RequestProject.Theta.Surface.PoincareDualObstruction
 import RequestProject.Theta.Surface.DolbeaultReduction
+import RequestProject.Theta.Surface.DolbeaultXSigma
 
 /-! Axiom audit for MT5D (theta lane, follow-up 6). -/
 
@@ -42,3 +43,18 @@ example : (⊤ : WithTop ℕ∞) = ω := rfl
 #print axioms ArithCoh.Theta.genusEqMarkingCard_of_deRhamPeriodsExistSmooth
 #print axioms ArithCoh.Theta.riemannBilinear_of_deRhamPeriodsExistSmooth
 #print axioms ArithCoh.Theta.card_le_genus_iff_deRhamPeriodsExistSmooth
+-- D1–D3 on X_σ (follow-up 7)
+#print axioms ArithCoh.Theta.differentiableAt_of_localDpartial_conj
+#print axioms ArithCoh.Theta.localDpartial_antiCoef_im
+#print axioms ArithCoh.Theta.coherentOfReal
+#print axioms ArithCoh.Theta.coherentOfReal_coefficient
+#print axioms ArithCoh.Theta.formalAdjoint_integral_zero
+#print axioms ArithCoh.Theta.formalAdjoint_coherentOfReal_im
+#print axioms ArithCoh.Theta.hodgeCoef_differentiableAt
+#print axioms ArithCoh.Theta.hodgeCoef_transition
+#print axioms ArithCoh.Theta.hodgeDecompositionExistsSmooth_xSigma
+#print axioms ArithCoh.Theta.card_le_genus_xSigma_of_deRhamPeriodsExistSmooth
+#print axioms ArithCoh.Theta.genusEqMarkingCard_xSigma_of_deRhamPeriodsExistSmooth
+#print axioms ArithCoh.Theta.riemannBilinear_xSigma_of_deRhamPeriodsExistSmooth
+#print axioms ArithCoh.Theta.card_le_genus_xSigma_iff_deRhamPeriodsExistSmooth
+#check @ArithCoh.Theta.hodgeDecompositionExistsSmooth_xSigma

@@ -96,9 +96,11 @@ theorem faltingsZetaFdRadius_pos : 0 < faltingsZetaFdRadius b := by
 
 theorem faltingsZeta_fd_norm_le {f : E} (hf : f ∈ ZSpan.fundamentalDomain b) :
     ‖f‖ ≤ faltingsZetaFdRadius b := by
-  rw [← (ZSpan.fract_eq_self b).mpr hf]
+  have h := (ZSpan.fract_eq_self (b := b) (x := f)).mpr hf
+  have h2 := ZSpan.norm_fract_le b f
+  rw [h] at h2
   unfold faltingsZetaFdRadius
-  linarith [ZSpan.norm_fract_le b f]
+  linarith
 
 theorem faltingsZeta_zero_mem_fd : (0 : E) ∈ ZSpan.fundamentalDomain b := by
   rw [ZSpan.mem_fundamentalDomain]
@@ -202,9 +204,8 @@ theorem faltingsZeta_card_sub_volume_le (A : Set E) (hA : Bornology.IsBounded A)
   set D := faltingsZetaFdRadius b with hD
   have hD0 : 0 < D := faltingsZetaFdRadius_pos b
   set Lb : Set E := (Submodule.span ℤ (Set.range b) : Set E) with hLb
-  set Fd := ZSpan.fundamentalDomain b with hFd
   set P : Set E := {x | x ∈ Submodule.span ℤ (Set.range b) ∧ x ∈ A} with hPdef
-  set P' : Set E := {x | x ∈ Submodule.span ℤ (Set.range b) ∧ ((x +ᵥ Fd) ∩ A).Nonempty}
+  set P' : Set E := {x | x ∈ Submodule.span ℤ (Set.range b) ∧ ((x +ᵥ ZSpan.fundamentalDomain b) ∩ A).Nonempty}
     with hP'def
   set Lay := faltingsZetaBoundaryLayer A (2 * D) with hLay
   -- the neighbourhood of `A` of radius `2D` is bounded
@@ -221,7 +222,7 @@ theorem faltingsZeta_card_sub_volume_le (A : Set E) (hA : Bornology.IsBounded A)
   have hLayFin : μ Lay ≠ ∞ := ne_top_of_le_ne_top hNbFin (measure_mono hLaySub)
   have hAFin : μ A ≠ ∞ := hA.measure_lt_top.ne
   -- P' : translates lie in `Nb`
-  have hP'sub : ∀ x ∈ P', x +ᵥ Fd ⊆ Nb := by
+  have hP'sub : ∀ x ∈ P', x +ᵥ ZSpan.fundamentalDomain b ⊆ Nb := by
     rintro x ⟨_, y, hyx, hyA⟩ p hp
     refine ⟨y, hyA, ?_⟩
     calc dist p y ≤ dist p x + dist x y := dist_triangle _ _ _
@@ -233,13 +234,13 @@ theorem faltingsZeta_card_sub_volume_le (A : Set E) (hA : Bornology.IsBounded A)
   have hPfin : P.Finite := hP'fin.subset hPP'
   refine ⟨hPfin, ?_⟩
   -- upper bound
-  have hPsub : ∀ x ∈ P, x +ᵥ Fd ⊆ A ∪ Lay := by
+  have hPsub : ∀ x ∈ P, x +ᵥ ZSpan.fundamentalDomain b ⊆ A ∪ Lay := by
     rintro x ⟨_, hxA⟩ p hp
     by_cases hpA : p ∈ A
     · exact Or.inl hpA
     · right
       have hd := faltingsZeta_translate_dist b hp
-      exact ⟨⟨x, hxA, by linarith⟩, ⟨p, hpA, by simp; linarith⟩⟩
+      exact ⟨⟨x, hxA, by linarith⟩, ⟨p, hpA, by rw [dist_self]; linarith⟩⟩
   have hUnionFin : μ (A ∪ Lay) ≠ ∞ :=
     ne_top_of_le_ne_top (ENNReal.add_ne_top.mpr ⟨hAFin, hLayFin⟩) (measure_union_le _ _)
   have hUpper := (faltingsZeta_packing_set μ b P (fun x hx => hx.1) (A ∪ Lay) hUnionFin
@@ -247,16 +248,16 @@ theorem faltingsZeta_card_sub_volume_le (A : Set E) (hA : Bornology.IsBounded A)
   have hUnionLe : μ.real (A ∪ Lay) ≤ μ.real A + μ.real Lay :=
     measureReal_union_le _ _
   -- lower bound: cover `A`
-  have hcover : A ⊆ ⋃ x ∈ hP'fin.toFinset, x +ᵥ Fd := by
+  have hcover : A ⊆ ⋃ x ∈ hP'fin.toFinset, x +ᵥ ZSpan.fundamentalDomain b := by
     intro y hy
     obtain ⟨v, hv, -⟩ := ZSpan.exist_unique_vadd_mem_fundamentalDomain b y
-    have hmem : y ∈ (-(v : E)) +ᵥ Fd := by
+    have hmem : y ∈ (-(v : E)) +ᵥ ZSpan.fundamentalDomain b := by
       rw [faltingsZeta_mem_translate, neg_neg]
       exact hv
     simp only [Set.mem_iUnion, Set.Finite.mem_toFinset, exists_prop]
     exact ⟨-(v : E), ⟨Submodule.neg_mem _ v.2, y, hmem, hy⟩, hmem⟩
-  have hAle : μ.real A ≤ (P'.ncard : ℝ) * μ.real Fd := by
-    have hU : μ (⋃ x ∈ hP'fin.toFinset, x +ᵥ Fd) = ∑ x ∈ hP'fin.toFinset, μ (x +ᵥ Fd) :=
+  have hAle : μ.real A ≤ (P'.ncard : ℝ) * μ.real (ZSpan.fundamentalDomain b) := by
+    have hU : μ (⋃ x ∈ hP'fin.toFinset, x +ᵥ ZSpan.fundamentalDomain b) = ∑ x ∈ hP'fin.toFinset, μ (x +ᵥ ZSpan.fundamentalDomain b) :=
       measure_biUnion_finset
         (fun x hx y hy hxy => faltingsZeta_translates_disjoint b
           ((hP'fin.mem_toFinset.mp hx).1) ((hP'fin.mem_toFinset.mp hy).1) hxy)
@@ -264,13 +265,13 @@ theorem faltingsZeta_card_sub_volume_le (A : Set E) (hA : Bornology.IsBounded A)
     simp_rw [faltingsZeta_measure_translate μ b, Finset.sum_const, nsmul_eq_mul] at hU
     have hle := measure_mono (μ := μ) hcover
     rw [hU] at hle
-    have hfin : (hP'fin.toFinset.card : ℝ≥0∞) * μ Fd ≠ ∞ :=
+    have hfin : (hP'fin.toFinset.card : ℝ≥0∞) * μ (ZSpan.fundamentalDomain b) ≠ ∞ :=
       ENNReal.mul_ne_top (ENNReal.natCast_ne_top _) (faltingsZeta_fd_measure_lt_top μ b).ne
     have h := ENNReal.toReal_mono hfin hle
     rw [ENNReal.toReal_mul, ENNReal.toReal_natCast, ← Set.ncard_eq_toFinset_card _ hP'fin] at h
     exact h
   -- the extra points `P' \ P` have translates inside the layer
-  have hExtra : ∀ x ∈ P' \ P, x +ᵥ Fd ⊆ Lay := by
+  have hExtra : ∀ x ∈ P' \ P, x +ᵥ ZSpan.fundamentalDomain b ⊆ Lay := by
     rintro x ⟨⟨hxL, y, hyx, hyA⟩, hxP⟩ p hp
     have hxA : x ∉ A := fun h => hxP ⟨hxL, h⟩
     have h1 := faltingsZeta_translate_dist b hp
@@ -282,7 +283,7 @@ theorem faltingsZeta_card_sub_volume_le (A : Set E) (hA : Bornology.IsBounded A)
     have h := Set.ncard_le_ncard_diff_add_ncard P' P hPfin
     have : ((P' \ P).ncard + P.ncard : ℕ) = P.ncard + (P' \ P).ncard := by ring
     exact_mod_cast (h.trans this.le)
-  have hFnn : 0 ≤ μ.real Fd := measureReal_nonneg
+  have hFnn : 0 ≤ μ.real (ZSpan.fundamentalDomain b) := measureReal_nonneg
   rw [abs_le]
   constructor
   · nlinarith [mul_le_mul_of_nonneg_right hcard hFnn]
@@ -403,8 +404,9 @@ theorem FaltingsZetaUnitFundamentalRegion.powerSavingCount {Q : Type*} {wq : Q �
   have hFpos := faltingsZeta_fd_measureReal_pos μ b
   have hwR : (0 : ℝ) < w := by exact_mod_cast hw
   have hdR : (0 : ℝ) < d := by exact_mod_cast hd
-  have hN : 1 ≤ Module.finrank ℝ E := by rw [hdim]; exact Nat.one_le_iff_ne_zero.mpr
-    (Nat.mul_ne_zero (by omega) (by omega))
+  have hN : 1 ≤ Module.finrank ℝ E := by
+    rw [hdim]
+    exact Nat.one_le_iff_ne_zero.mpr (Nat.mul_ne_zero (by omega) (by omega))
   obtain ⟨Kb, hKb⟩ := h.layer
   obtain ⟨C, hC⟩ := faltingsZeta_lattice_count_error μ b S h.bounded h.measurable hN Kb hKb
   refine ⟨⟨h.pos, h.finite⟩, div_pos h.volume_pos (mul_pos hwR hFpos),
@@ -465,8 +467,7 @@ theorem faltingsZetaUnitOrbitCount_of_fundamentalRegion
     (hw : 0 < w) (hn : 0 < n) (hdim : Module.finrank ℝ E = n * Module.finrank ℚ K) :
     FaltingsZetaUnitOrbitCount localLog n := by
   have hd : 0 < Module.finrank ℚ K := Module.finrank_pos
-  refine ⟨_, ((Module.finrank ℚ K : ℕ) : ℝ)⁻¹, inv_pos.mpr (by exact_mod_cast hd), ?_⟩
-  exact h.powerSavingCount μ b hd hw hn hdim
+  exact ⟨_, _, inv_pos.mpr (by exact_mod_cast hd), h.powerSavingCount μ b hd hw hn hdim⟩
 
 /-- **Z07 from the fundamental region:** continuation to `Re s > (n − δ)/r` with a simple pole
 at `s₀ = n/r` and positive residue. -/
@@ -544,34 +545,37 @@ theorem faltingsZeta_balanced_norm_pow_le
           numberFieldUnitLogRadius K))) *
       ‖(((arithBalancedUnitOrbitRep localL2Log q).val : L) : V)‖ ^ Module.finrank ℚ K ≤
     Real.exp (faltingsZetaOrbitHeight logGreenMean q) := by
-  set k : ℝ := (Module.finrank ℚ K : ℝ) with hk
-  have hkpos : 0 < k := by rw [hk]; exact_mod_cast (Module.finrank_pos (R := ℚ) (M := K))
-  set R0 : ℝ := ((Fintype.card (NumberField.InfinitePlace K) + 1 : ℕ) : ℝ) *
-    numberFieldUnitLogRadius K
-  set lam := faltingsZetaOrbitHeight logGreenMean q with hlam
-  set f := arithBalancedUnitOrbitRep localL2Log q
+  have hkpos : (0 : ℝ) < (Module.finrank ℚ K : ℝ) := by
+    exact_mod_cast (Module.finrank_pos (R := ℚ) (M := K))
   have hUp := arithmeticBalancedOrbit_L2sq_upper_of_Green localL2Log logGreenMean d B hGreen
     hLocalScale q
+  have h1 := hNorm (arithBalancedUnitOrbitRep localL2Log q)
+  have hlam : faltingsZetaOrbitHeight logGreenMean q =
+      weightedInfiniteLogMass K (logGreenMean (arithmeticSectionOrbitRep q)) := rfl
+  rw [hlam]
+  generalize arithBalancedUnitOrbitRep localL2Log q = f at hUp h1 ⊢
+  generalize weightedInfiniteLogMass K (logGreenMean (arithmeticSectionOrbitRep q)) = lam
+    at hUp ⊢
+  generalize ((Fintype.card (NumberField.InfinitePlace K) + 1 : ℕ) : ℝ) *
+    numberFieldUnitLogRadius K = R0 at hUp ⊢
+  have hnormEq : ‖(((f.val : L) : V))‖ = ‖f.val‖ := rfl
+  rw [hnormEq]
+  set k : ℝ := (Module.finrank ℚ K : ℝ) with hk
   set X : ℝ := lam / k + d * B + R0 with hX
-  have hsq : ‖(f.val : V)‖ ^ 2 ≤ Real.exp (2 * X) := by
-    have h1 := hNorm f
-    have h2 : arithmeticWeightedL2Square localL2Log f / k ≤ Real.exp (2 * X) := by
-      rw [div_le_iff₀ hkpos, mul_comm]
-      exact hUp
-    have : ‖((f.val : L) : V)‖ = ‖f.val‖ := rfl
-    rw [this, ← h1]
-    exact h2
-  have hnorm : ‖(f.val : V)‖ ≤ Real.exp X := by
+  have hsq : ‖f.val‖ ^ 2 ≤ Real.exp (2 * X) := by
+    rw [← h1, div_le_iff₀ hkpos, mul_comm]
+    exact hUp
+  have hnorm : ‖f.val‖ ≤ Real.exp X := by
     have h := Real.sqrt_le_sqrt hsq
     rwa [Real.sqrt_sq (norm_nonneg _), show 2 * X = X + X by ring, Real.exp_add,
       Real.sqrt_mul_self (Real.exp_pos X).le] at h
-  have hpow : ‖(f.val : V)‖ ^ Module.finrank ℚ K ≤ Real.exp (k * X) := by
-    calc ‖(f.val : V)‖ ^ Module.finrank ℚ K ≤ (Real.exp X) ^ Module.finrank ℚ K :=
+  have hpow : ‖f.val‖ ^ Module.finrank ℚ K ≤ Real.exp (k * X) := by
+    calc ‖f.val‖ ^ Module.finrank ℚ K ≤ (Real.exp X) ^ Module.finrank ℚ K :=
           pow_le_pow_left₀ (norm_nonneg _) hnorm _
       _ = Real.exp (k * X) := by rw [← Real.exp_nat_mul]
   have hkX : k * X = lam + k * (d * B + R0) := by
     rw [hX]; field_simp; ring
-  calc Real.exp (-(k * (d * B + R0))) * ‖(f.val : V)‖ ^ Module.finrank ℚ K
+  calc Real.exp (-(k * (d * B + R0))) * ‖f.val‖ ^ Module.finrank ℚ K
       ≤ Real.exp (-(k * (d * B + R0))) * Real.exp (k * X) :=
         mul_le_mul_of_nonneg_left hpow (Real.exp_pos _).le
     _ = Real.exp lam := by rw [← Real.exp_add, hkX]; ring_nf
@@ -601,16 +605,24 @@ theorem faltingsZeta_subvariety_summable_of_Green {W : Type*} [NormedAddCommGrou
         (((arithBalancedUnitOrbitRep localL2Log q).val : L) : V) ∈ Ssub} =>
       ‖Complex.exp (-(s * r) * faltingsZetaOrbitHeight logGreenMean q.val)‖) := by
   have hd : 0 < Module.finrank ℚ K := Module.finrank_pos
-  refine faltingsZeta_subvariety_summable (fun q => faltingsZetaOrbitHeight logGreenMean q.val)
-    (fun q => (((arithBalancedUnitOrbitRep localL2Log q.val).val : L) : V)) ?_ Ssub
-    (fun q => q.2) _ (Real.exp_pos _) (Module.finrank ℚ K) m hd hm
-    (fun q => faltingsZeta_balanced_norm_pow_le L localL2Log logGreenMean d B hGreen hLocalScale
-      hNorm q.val) π Lπ hLπ hπ μsep hμsep hsep δ hfib hdim hr hs
-  intro q₁ q₂ h
-  apply Subtype.ext
-  apply arithBalancedUnitOrbitRep_injective localL2Log
-  apply Subtype.ext
-  exact Subtype.ext h
+  let Qs := {q : arithmeticSectionUnitOrbits (K := K) (M := L) //
+    (((arithBalancedUnitOrbitRep localL2Log q).val : L) : V) ∈ Ssub}
+  let repV : Qs → V := fun q => (((arithBalancedUnitOrbitRep localL2Log q.val).val : L) : V)
+  have hinj : Function.Injective repV := by
+    intro q₁ q₂ h
+    have h1 : (arithBalancedUnitOrbitRep localL2Log q₁.val).val =
+        (arithBalancedUnitOrbitRep localL2Log q₂.val).val := Subtype.ext h
+    have h2 := arithBalancedUnitOrbitRep_injective localL2Log (Subtype.ext h1)
+    exact Subtype.ext h2
+  have hcomp : ∀ q : Qs, Real.exp (-((Module.finrank ℚ K : ℝ) * (d * B +
+        ((Fintype.card (NumberField.InfinitePlace K) + 1 : ℕ) : ℝ) *
+          numberFieldUnitLogRadius K))) * ‖repV q‖ ^ Module.finrank ℚ K ≤
+      Real.exp (faltingsZetaOrbitHeight logGreenMean q.val) := fun q =>
+    faltingsZeta_balanced_norm_pow_le L localL2Log logGreenMean d B hGreen hLocalScale hNorm q.val
+  exact faltingsZeta_subvariety_summable (V := V) (W := W) (Q := Qs)
+    (fun q => faltingsZetaOrbitHeight logGreenMean q.val) repV hinj Ssub (fun q => q.2)
+    _ (Real.exp_pos _) (Module.finrank ℚ K) m hd hm hcomp π Lπ hLπ hπ μsep hμsep hsep δ hfib
+    hdim hr hs
 
 end Discharge
 
