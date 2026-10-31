@@ -62,6 +62,14 @@ local instance faltingsTheorem6PrintedTopology {K : Type} [Field K] [NumberField
     (C : ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ) :
     TopologicalSpace (ComplexRationalPoint C σ) :=
   complexRationalPointTopology C σ
+local instance faltingsTheorem6PrintedCompact {K : Type} [Field K] [NumberField K]
+    (C : ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ) :
+    CompactSpace (ComplexRationalPoint C σ) :=
+  complexRationalPoint_compactSpace C σ
+local instance faltingsTheorem6PrintedT2 {K : Type} [Field K] [NumberField K]
+    (C : ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ) :
+    T2Space (ComplexRationalPoint C σ) :=
+  complexRationalPoint_t2Space C σ
 
 /-! ### The core: Theorem 6 from RR, M5ce and d4 (any `P`, `A`, `ν0`) -/
 
@@ -243,14 +251,14 @@ def faltingsCanonicalNormalization (g : ℕ)
     (lamΩ lamΩ2 : ∀ (K : Type) [Field K] [NumberField K] (_X : FaltingsModuliSurface K),
       ArithCoh.Parshin.MetrizedFractionalLine K) :
     FaltingsModuliNormalization g where
-  P K _ _ X := faltingsCanonicalP X
-  A K _ _ X := faltingsCanonicalA X
-  ν0 K _ _ X := faltingsCanonicalNu0 X
-  ν0_hom K _ _ X w c x := faltingsLambdaNu0_smul _ _ _ _ _ _ _ c x
-  ν0_pos K _ _ X w x hx := faltingsLambdaNu0_pos _ _ _ _ _ _ _ x hx
-  omegaHat K _ _ X := faltingsCanonicalOmegaHat X
-  eOmegaHat K _ _ X := faltingsCanonicalEOmegaHat X
-  thetaNorm K _ _ X w := faltingsCanonicalThetaNorm X g w
+  P _ _ _ X := faltingsCanonicalP X
+  A _ _ _ X := faltingsCanonicalA X
+  ν0 _ _ _ X := faltingsCanonicalNu0 X
+  ν0_hom _ _ _ _ _ c x := faltingsLambdaNu0_smul _ _ _ _ _ _ _ c x
+  ν0_pos _ _ _ _ _ x hx := faltingsLambdaNu0_pos _ _ _ _ _ _ _ x hx
+  omegaHat _ _ _ X := faltingsCanonicalOmegaHat X
+  eOmegaHat _ _ _ X := faltingsCanonicalEOmegaHat X
+  thetaNorm _ _ _ X w := faltingsCanonicalThetaNorm X g w
   detNorm := detNorm
   lambdaOmega := lamΩ
   lambdaOmega2 := lamΩ2
@@ -274,7 +282,6 @@ theorem faltingsModuliHasGenus_of_genus {g : ℕ} (N : FaltingsModuliNormalizati
   rw [hgen] at hdeg
   rw [one_mul]
   congr 1
-  exact hdeg
 
 /-- GAGA in degree one at one place and `g ≥ 1` give `g(X_w) > 0`. -/
 theorem faltingsCanonical_analyticGenus_pos {g : ℕ} (hg : 1 ≤ g)
