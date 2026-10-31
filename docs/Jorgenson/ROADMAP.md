@@ -44,6 +44,66 @@ that conflict with them.
    exactly 4. `paperJ` carries the explicit `4 •`. The numeric tests J(flat torus) =
    `jorgensonGenusOneA` and J(P¹) = Def 1.3 come before any D4 work.
 
+### Adopted plan for the cited inputs (2026-10-31)
+
+Adopted by the user from `FEASIBILITY_CITED_INPUTS.md`. It refines decision 2 above.
+
+| Input | Decision | Route | Est. size |
+|---|---|---|---|
+| C1 (Deligne 11.3) | **Cite permanently** | None cheaper exists. It needs pluriharmonicity of J, H¹(M_g,ℝ) = 0 and a compactification of M_g | — |
+| C3 (Jorgenson–Lundelius, Thm 3.11) | **Cite for M0** (`CitedInputs.Theorem311Compact`) | Build only via the compact gluing route (see below), and only if that stack is also chosen for C4 | 6–12 person-months |
+| C2 (genus-2 constancy) | **Flagged hypothesis now; build second** | Iterated-plumbing closure. The Lean side is proved (`genusTwo_of_closure`, `c2_of_closure`, `genus_law_of_closure`); the producer side is missing | 2–3 person-months |
+| C1′ (genus-1 vanishing on fibres) | **Build first** | Tate presentation plus the existing `theorem_8_2` | 1–2 person-months |
+
+**Order:**
+
+1. M0 with C1 and C3 cited and C2 flagged.
+2. Build C1′.
+3. Build C2 via the closure.
+4. Continue C4 (the S side).
+5. Build C3 only via the gluing route, and only if C4 uses the same stack.
+
+**C1′ work items.** These are reused by C2, by S r-independence and by the P¹ test.
+
+- An explicit biholomorphism from the P¹-plumbing fibre to ℂ/(ℤ+τ′ℤ), with τ′ = log τ/2πi.
+- **Atlas independence** of the AtlasPort ζ-determinant under biholomorphism and change of atlas. This is the hidden cost; no lemma exists yet.
+- Spin (j = ½) Polyakov on `LineAtlas`. The scalar version, `polyakov_scalar_atlas`, exists.
+- The AtlasPort flat-torus determinant equals the explicit Fourier/Kronecker one (the normalization test).
+- Matching the period τ′ and the spin characteristic with the `theorem_8_2` kinds.
+
+**C2 prerequisites.**
+
+- A `GeometricOneNodePair` producer.
+- C5 on fibres (the Faltings theta package).
+- Spin data on fibres.
+- Spin Polyakov.
+- Plumbing an arbitrary genus-2 surface into genus 3 at the same rate as a fixed (2,1) pair.
+- Fibres usable as bases (review M6).
+
+Before building C2, check whether the later literature (Gillet–Soulé, Wentworth) proves genus-2 constancy on its own. If it does, cite it instead.
+
+**The C3/C4 gluing route** (no cusps, no continuous spectrum):
+
+1. Use Polyakov to replace the hyperbolic collar by a flat cylinder. The change cancels between the two members of a pair.
+2. Cut along the neck with the Burghelea–Friedlander–Kappeler gluing formula.
+3. The Dirichlet-to-Neumann map is conformally invariant in 2D, so the long neck contributes only a rank-one term of order 1/log(1/|τ|).
+4. Its divergence is identical for both members and cancels.
+
+The route needs a new stack for surfaces with boundary: Dirichlet problems, the gluing formula, and heat asymptotics with boundary terms. That stack also proves C4 for S.
+
+**Action before D4 work proper:** a 1–2 day design spike comparing this gluing stack with the cusped-S route (D3-S, D4, Thm 4.3, a minimal cusped S-operator, Thm 4.2, r-independence). The spin S-spectrum on cusps is discrete (Track A spike), which removes Def 4.4, Thm 4.5(a) and the continuous spectrum for S.
+
+**Additional statements.**
+
+- State the C1-free *pair-relation theorem*, lim[J(X_{ℓ,1}) − J(X_{ℓ,0})] = J(X′₁) − J(X′₀). It is the paper's actual analytic contribution, and is a natural intermediate milestone.
+- Consider citing the bosonization statement directly (Fay [F1], Alvarez-Gaumé–Bost–Moore–Nelson–Vafa, Bost) in C1, which would remove the hidden dependence on Thm 1.2 and on Riemann existence. Which source proves it rigorously is unverified.
+
+**Unverified.** These need arxiv.org and math.umd.edu, which the environment's network policy currently blocks:
+
+- the exact content of JoLu1/JoLu2, Lundelius, Fay [F1] and Wentworth's gluing papers;
+- the small-eigenvalue continuity needed for C3;
+- S r-independence.
+
 ### Cross-branch interfaces (agreed 2026-10-30, after the external audit)
 
 These were agreed with both other sessions after the external audit.
