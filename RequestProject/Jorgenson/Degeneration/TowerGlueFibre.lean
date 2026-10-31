@@ -901,7 +901,7 @@ def fibreLoops {κ : Type} (C : κ → ChartLoop (openAtlas S R.exterior R.exter
     (b : ChartLoop (plumbingDifferentialAtlas R τ S hcharts hfirst hsecond)) :
     κ ⊕ Fin 2 → ChartLoop (plumbingDifferentialAtlas R τ S hcharts hfirst hsecond) :=
   Sum.elim (fun x => pushChartLoop τ hcharts hfirst hsecond (C x))
-    ![coreChartLoop R τ S hcharts hfirst hsecond, b]
+    ![coreChartLoop S R τ hcharts hfirst hsecond, b]
 
 /-- **`s1_fibre_of_s1_base`: (S1) on the plumbed fibre from (S1) on the base.** If every closed
 `C^∞` real form on the base whose periods vanish on the exterior loops `C x` is exact, then every
