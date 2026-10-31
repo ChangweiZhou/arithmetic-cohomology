@@ -1,17 +1,11 @@
 module
 
-public import RequestProject.Faltings.Elliptic.PortJacobiQBinomial
+public import RequestProject.Jorgenson.ForwardJacobiQBinomial
 public import Mathlib.NumberTheory.ModularForms.JacobiTheta.TwoVariable
 public import Mathlib.NumberTheory.ModularForms.DedekindEta
 public import Mathlib.Analysis.Normed.Group.Tannery
 public import Mathlib.Analysis.SpecialFunctions.Log.Summable
 public import Mathlib.Analysis.SpecificLimits.Normed
-
-/-! **Port log (E lane, M20a).** Ported from `origin/jorgenson/branch` commit
-`8d3760cf7fdd46379347272ee126de1cbab99e35`, file `RequestProject/Jorgenson/ForwardJacobiTripleProduct.lean`.
-Changes: namespace `ArithCoh.Jorgenson.ForwardJacobi` ↦ `ArithCoh.Faltings.Elliptic.JacobiPort`,
-import paths renamed accordingly.
-Proofs are otherwise byte-identical. -/
 
 /-!
 # The Jacobi triple product
@@ -33,7 +27,7 @@ where θ is Mathlib's `jacobiTheta₂ z τ`. The proof is the classical one:
 
 open Complex Finset Filter Topology Real
 
-namespace ArithCoh.Faltings.Elliptic.JacobiPort
+namespace ArithCoh.Jorgenson.ForwardJacobi
 
 /-- x = e^{2πiτ}. -/
 def jtpX (τ : ℂ) : ℂ := cexp (2 * π * I * τ)
@@ -367,4 +361,4 @@ theorem jacobi_triple_product (z : ℂ) {τ : ℂ} (hτ : 0 < τ.im) :
   rw [tsum_mul_left] at hlim
   rw [hlim, jacobiTheta₂, ← mul_assoc, mul_inv_cancel₀ (jtpEuler_ne_zero hτ), one_mul]
 
-end ArithCoh.Faltings.Elliptic.JacobiPort
+end ArithCoh.Jorgenson.ForwardJacobi

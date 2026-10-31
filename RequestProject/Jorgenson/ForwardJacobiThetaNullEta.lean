@@ -1,12 +1,7 @@
 module
 
-public import RequestProject.Faltings.Elliptic.PortJacobiTripleProduct
-
-/-! **Port log (E lane, M20a).** Ported from `origin/jorgenson/branch` commit
-`8d3760cf7fdd46379347272ee126de1cbab99e35`, file `RequestProject/Jorgenson/ForwardJacobiThetaNullEta.lean`.
-Changes: namespace `ArithCoh.Jorgenson.ForwardJacobi` ↦ `ArithCoh.Faltings.Elliptic.JacobiPort`,
-import paths renamed accordingly, and the unused import `ForwardEllipticPeriodCore` dropped.
-Proofs are otherwise byte-identical. -/
+public import RequestProject.Jorgenson.ForwardJacobiTripleProduct
+public import RequestProject.Jorgenson.ForwardEllipticPeriodCore
 
 /-!
 # Theta constants as eta quotients
@@ -28,7 +23,7 @@ E(-r) = ∏(1 + r^{2n+1}) · E(r²), and E(r²) ∏(1 + r^{2n+2}) = E(r⁴).
 
 open Complex Finset Filter Topology Real
 
-namespace ArithCoh.Faltings.Elliptic.JacobiPort
+namespace ArithCoh.Jorgenson.ForwardJacobi
 
 /-- E(r) = ∏ (1 - r^{n+1}). -/
 def eulerE (r : ℂ) : ℂ := ∏' n : ℕ, (1 - r ^ (n + 1))
@@ -289,4 +284,4 @@ theorem norm_theta00 {τ : ℂ} (hτ : 0 < τ.im) :
   rw [hu, one_mul] at h
   exact h
 
-end ArithCoh.Faltings.Elliptic.JacobiPort
+end ArithCoh.Jorgenson.ForwardJacobi

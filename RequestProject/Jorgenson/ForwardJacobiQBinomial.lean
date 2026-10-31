@@ -8,12 +8,6 @@ public import Mathlib.Tactic.Positivity
 public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.FieldSimp
 
-/-! **Port log (E lane, M20a).** Ported from `origin/jorgenson/branch` commit
-`8d3760cf7fdd46379347272ee126de1cbab99e35`, file `RequestProject/Jorgenson/ForwardJacobiQBinomial.lean`.
-Changes: namespace `ArithCoh.Jorgenson.ForwardJacobi` ↦ `ArithCoh.Faltings.Elliptic.JacobiPort`,
-import paths renamed accordingly.
-Proofs are otherwise byte-identical. -/
-
 /-!
 # Gaussian binomial coefficients and Rothe's q-binomial identity
 
@@ -36,7 +30,7 @@ while ‖[n,k]_x‖ ≤ [n,k]_{‖x‖} over a normed ring.
 
 open Finset
 
-namespace ArithCoh.Faltings.Elliptic.JacobiPort
+namespace ArithCoh.Jorgenson.ForwardJacobi
 
 variable {R : Type*} [CommSemiring R]
 
@@ -277,4 +271,4 @@ theorem qBinom_le_bound {y : ℝ} (hy0 : 0 ≤ y) (hy1 : y < 1) (a b : ℕ) :
     _ ≤ 1 * Real.exp (2 * (y / (1 - y) ^ 2)) := by gcongr
     _ = Real.exp (2 * (y / (1 - y) ^ 2)) := one_mul _
 
-end ArithCoh.Faltings.Elliptic.JacobiPort
+end ArithCoh.Jorgenson.ForwardJacobi
