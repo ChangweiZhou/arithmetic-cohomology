@@ -83,12 +83,13 @@ theorem integral_exp_neg_two_pi_quad {Y : Matrix ι ι ℝ} (hY : Y.PosDef) :
       |(LinearMap.det (Matrix.toLin' B))⁻¹| *
         ∫ v : ι → ℝ, Real.exp (-(2 * π) * ∑ i, v i ^ 2) := by
     rw [← integral_map (f := fun v : ι → ℝ => Real.exp (-(2 * π) * ∑ i, v i ^ 2))
-      hL.aemeasurable (by fun_prop), hmap, integral_smul_measure,
+      hL.aemeasurable (Continuous.aestronglyMeasurable (by fun_prop)), hmap, integral_smul_measure,
       ENNReal.toReal_ofReal (abs_nonneg _), smul_eq_mul]
   simp only [Matrix.toLin'_apply] at key
   simp_rw [quad_eq_sum_sq]
   rw [key, integral_exp_neg_two_pi_sum_sq, LinearMap.det_toLin', det_mul, det_transpose,
-    Real.sqrt_mul_self_eq_abs, abs_inv, div_eq_mul_inv, mul_comm]
+    Real.sqrt_mul_self_eq_abs, abs_inv]
+  ring
 
 theorem sqrt_half_pow (n : ℕ) : Real.sqrt (1 / 2) ^ n = (2 : ℝ) ^ (-(n : ℝ) / 2) := by
   rw [Real.sqrt_eq_rpow, ← Real.rpow_natCast, ← Real.rpow_mul (by norm_num), one_div,
