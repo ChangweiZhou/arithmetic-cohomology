@@ -21,8 +21,8 @@ noncomputable section
 set_option autoImplicit false
 open AlgebraicGeometry CategoryTheory NumberField Set Filter TopologicalSpace
 open ArithCoh.Curves ArithCoh.Archimedean ArithCoh.Faltings ArithCoh.RelativeCanonical
-open ArithCoh.Faltings.RiemannRochConstruction
-open scoped Topology
+open ArithCoh.Faltings.RiemannRochConstruction ArithCoh.Faltings.RootCoordinateRefinement
+open scoped Topology Classical
 
 namespace ArithCoh.Faltings.RR
 
@@ -35,7 +35,8 @@ theorem m5ce_coord_ratio {V : Type*} [AddCommGroup V] [Module ℂ V] (e a : V �
     apply a.injective; rw [map_smul, LinearEquiv.apply_symm_apply, smul_eq_mul, mul_one]
   conv_lhs => rw [hx]
   conv_rhs => rw [hT]
-  rw [map_smul, map_smul, smul_eq_mul, smul_eq_mul]
+  rw [map_smul, map_smul, smul_eq_mul, smul_eq_mul, map_smul, LinearEquiv.apply_symm_apply,
+    smul_eq_mul, mul_one]
   field_simp
 
 section ChartAnalytic
@@ -74,7 +75,7 @@ theorem M5ceChartAnalyticAt.mul {y : ComplexRationalPoint C σ}
     M5ceChartAnalyticAt C σ hSmooth y (fun q => F q * G q) := by
   obtain ⟨f, hf, hFf⟩ := hF
   obtain ⟨g, hg, hGg⟩ := hG
-  exact ⟨fun z => f z * g z, hf.mul hg, (hFf.and hGg).mono fun q hq => by rw [hq.1, hq.2]⟩
+  exact ⟨fun z => f z * g z, hf.mul hg, (hFf.and hGg).mono fun q hq => by simp only [hq.1, hq.2]⟩
 
 theorem M5ceChartAnalyticAt.inv {y : ComplexRationalPoint C σ}
     {F : ComplexRationalPoint C σ → ℂ} (hF : M5ceChartAnalyticAt C σ hSmooth y F)
@@ -82,7 +83,7 @@ theorem M5ceChartAnalyticAt.inv {y : ComplexRationalPoint C σ}
   obtain ⟨f, hf, hFf⟩ := hF
   have hf0 : f (arakelovGreenPoleChart C σ hSmooth y y) ≠ 0 := by
     rwa [← M5ceChartAnalyticAt.apply_self hFf]
-  exact ⟨fun z => (f z)⁻¹, hf.inv hf0, hFf.mono fun q hq => by rw [hq]⟩
+  exact ⟨fun z => (f z)⁻¹, hf.inv hf0, hFf.mono fun q hq => by simp only [hq]⟩
 
 theorem M5ceChartAnalyticAt.div {y : ComplexRationalPoint C σ}
     {F G : ComplexRationalPoint C σ → ℂ} (hF : M5ceChartAnalyticAt C σ hSmooth y F)
