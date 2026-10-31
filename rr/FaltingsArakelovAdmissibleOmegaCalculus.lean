@@ -91,7 +91,7 @@ theorem arakelovLaplacian_add {f g : ℂ → ℂ} {z : ℂ} (hf : ContDiffAt ℝ
   have hdg : DifferentiableAt ℝ (fderiv ℝ g) z :=
     (hg.fderiv_right (m := 1) (by norm_num)).differentiableAt one_ne_zero
   unfold localEuclideanLaplacian
-  rw [heq.fderiv_eq, fderiv_add hdf hdg]
+  rw [heq.fderiv_eq, (hdf.hasFDerivAt.add hdg.hasFDerivAt).fderiv]
   simp only [ContinuousLinearMap.add_apply]
   ring
 
@@ -195,9 +195,10 @@ theorem arakelovMixedWirtinger_ofReal_re {H : ℂ × ℂ → ℝ} {p : ℂ × �
 Laplacian. -/
 theorem arakelovLaplacian_ofReal {f : ℂ → ℝ} {z : ℂ} (hf : ContDiffAt ℝ 2 f z) :
     localEuclideanLaplacian (fun w => (f w : ℂ)) z = ((Laplacian.laplacian f z : ℝ) : ℂ) := by
+  have h := arakelovSecondFDeriv_comp_clm Complex.ofRealCLM hf
+  simp only [Complex.ofRealCLM_apply] at h
   unfold localEuclideanLaplacian
-  rw [arakelovSecondFDeriv_comp_clm Complex.ofRealCLM hf,
-    arakelovSecondFDeriv_comp_clm Complex.ofRealCLM hf, laplacian_eq_iteratedFDeriv_complexPlane]
+  rw [h, h, laplacian_eq_iteratedFDeriv_complexPlane]
   simp only [iteratedFDeriv_two_apply, Complex.ofRealCLM_apply, Complex.ofReal_add]
   rfl
 
