@@ -1,0 +1,30 @@
+import RequestProject.Jorgenson.Gluing.DirichletConcreteNS
+
+#print axioms ArithCoh.Jorgenson.Gluing.DirichletConcrete.unitaryOfNorm
+#print axioms ArithCoh.Jorgenson.Gluing.DirichletConcrete.unitaryOfNorm_apply
+#print axioms ArithCoh.Jorgenson.Gluing.DirichletConcrete.orthoSplitOfSub
+#print axioms ArithCoh.Jorgenson.Gluing.DirichletConcrete.CoerciveForm.Iso.ofDense
+#print axioms ArithCoh.Jorgenson.Gluing.DirichletCancel.CoerciveForm.piece
+#print axioms ArithCoh.Jorgenson.Gluing.DirichletCancel.CoerciveForm.piece_denseRange
+#print axioms ArithCoh.Jorgenson.Gluing.KerForm.KerClosedSplitting.swap
+#print axioms ArithCoh.Jorgenson.Gluing.KerForm.KerClosedSplitting.annPiece
+#print axioms ArithCoh.Jorgenson.Gluing.KerForm.KerClosedSplitting.outPiece
+#print axioms ArithCoh.Jorgenson.Gluing.KerForm.KerClosedSplitting.cross
+#print axioms ArithCoh.Jorgenson.Gluing.KerForm.KerClosedSplitting.span_pieces
+#print axioms ArithCoh.Jorgenson.Gluing.KerForm.KerClosedSplitting.dirichletSplit
+#print axioms ArithCoh.Jorgenson.Gluing.DirichletCancel.EigenFamily.compress_total
+#print axioms ArithCoh.Jorgenson.Gluing.DirichletCancel.EigenFamily.compress
+#print axioms ArithCoh.Jorgenson.Gluing.DirichletCancel.CoerciveForm.Split.eigenFamily₁
+#print axioms ArithCoh.Jorgenson.Gluing.DirichletCancel.CoerciveForm.Split.eigenFamily₂
+#print axioms ArithCoh.Jorgenson.Gluing.DirichletCancel.CoerciveForm.Split.eigenFamily₁_ev
+#print axioms ArithCoh.Jorgenson.Gluing.KerForm.KerIso.refl
+#print axioms ArithCoh.Jorgenson.Gluing.KerForm.KerClosedSplitting.annEquivK
+#print axioms ArithCoh.Jorgenson.Gluing.KerForm.KerClosedSplitting.annPieceIso
+#print axioms ArithCoh.Jorgenson.Gluing.KerForm.KerClosedSplitting.outPieceIso
+#print axioms ArithCoh.Jorgenson.Gluing.KerForm.KerClosedSplitting.cutData
+#print axioms ArithCoh.Jorgenson.Gluing.KerForm.hδ_of_kerSplittings
+#print axioms ArithCoh.Jorgenson.Gluing.DirichletConcrete.nsKerSplitting
+#print axioms ArithCoh.Jorgenson.Gluing.DirichletConcrete.nsDirichletDense
+#print axioms ArithCoh.Jorgenson.Gluing.DirichletConcrete.nsDirichletSplit
+#print axioms ArithCoh.Jorgenson.Gluing.DirichletConcrete.nsAnnIso
+#print axioms ArithCoh.Jorgenson.Gluing.DirichletConcrete.hδ_nsFibres
