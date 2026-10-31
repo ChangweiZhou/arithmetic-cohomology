@@ -195,3 +195,31 @@ Next steps, in order of feasibility:
    formula for Riemann theta of a block-diagonal period matrix) — the "order = 0" input of N12.
 4. (large) Intersection theory on an actual regular arithmetic surface (removes the N13-node premises).
 5. (research) Stacks `P → M_g`, `Q → A_g`, `M̄_g`, GRR on `M̄_g`, `Δ₀ ≠ 0` — N07 covers/square, N12 global.
+
+## Consumer shapes (rr/FaltingsIfaceModuli.lean, gifted-allen 2bd4baeb4): status and plan (wN)
+
+* `FaltingsModuliThetaCharacteristics g` — **proved** (`faltingsModuliThetaCharacteristics_proof`).
+* `FaltingsModuliNodeGeometry N X` — **open**. It is about `actualRRIntersection` (their branch):
+  `(Y,Z) = Σ_{x∈Y∩Z} ℓ(O_x/(I_Y+I_Z))·log #κ(x) + Σ_w ε_w·Green(Y,Z)` and
+  `(Y,Y) = actualRRVerticalSelfRestrictionDegree`. A proof needs, on their objects:
+  1. vertical Green terms vanish (their H02 says this is shown in FaltingsHodgeFibre);
+  2. `Y ∩ Z = {x}`: two components meet only at singular points of the fibre, and **connectedness
+     of the fibre** (Zariski/Stein; not in the tree, and needed: without it Y could carry the
+     node and miss Z, giving `(Y,Z) = 0`);
+  3. `ℓ(O_x/(I_Y+I_Z)) = 1` at a rational node of a *regular* surface whose fibre has an ordinary
+     double point in their sense (Hilbert–Samuel multiplicity 2, reduced tangent cone). This is
+     the commutative algebra "regular 2-dim local ring, `π = u·f·h`, `e(O/π) = 2`, distinct
+     tangents ⇒ `(f,h) = 𝔪`"; it needs `gr_𝔪 O ≅ κ[X,Y]` for regular local rings (not in Mathlib).
+     Our `node_localIntersection_eq_one` is the last step of it;
+  4. `(Y,F_v) = 0` for `F_v = Y + Z`: their `FaltingsHodgeFullFibreInput.restrictionDegree_zero`
+     is itself a typed hypothesis (row A01, not built), plus additivity of the native restriction
+     degree, so `(Y,Y) = −(Y,Z)` follows as in our `node_selfIntersection`.
+  Delivery: a worktree on `origin/claude/gifted-allen-66nogn` (their definitions are private
+  macros there), once 2 and 3 exist; on our branch only the numeric/local parts can be proved.
+* `FaltingsModuliBoundaryCoefficientsOne g N` — **open, research-scale**. It is Faltings's
+  isomorphism on M̄_g evaluated at every X with all `c_j = 1` (needs N05/N06, the stacks, GRR on
+  M̄_g, and the analytic θ/δ comparison at the canonical `N`, whose fields `thetaNorm`, `detNorm`,
+  `lambdaOmega*` are not yet defined on their side). Our N12 lemmas are the local and Δ₀
+  algebraic steps of its proof.
+* `FaltingsModuliSemistable` — nothing proved against it yet; our N13 node lemmas assume the
+  presentation `𝔪 = (x,y)`, which item 3 above would derive from it.
