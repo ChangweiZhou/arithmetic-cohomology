@@ -252,6 +252,50 @@ modules (`FaltingsRRActualIntersection` alone 1087) against ~4 GB free, and 77 o
 in our `GenericSections` closure differ on gifted-allen (23 absent), so the adapter can only be
 checked there after the drr merge. Open (verification only) until then.
 
+### N13-NG: `FaltingsModuliNodeGeometry` — node geometry on the actual surface (proved; consumer adapter uncompiled)
+
+All on `C : ProjectiveFlatRelativeCurve K` (our tree), with the consumer's definitions restated
+verbatim (`fibreBasePoint`, `fibreSingularSet`, `fibreNodeCount` = their
+`faltingsNoetherBasePoint`, `faltingsNoetherFibreSingularSet`, `faltingsNoetherNodeCount`).
+
+| statement | Lean name | file |
+|---|---|---|
+| kernel of a ring pushout of a surjection; kernel of a localized surjection | `pushout_ker_of_surjective`, `ker_localized_of_surjective` | RequestProject/Deligne/Noether/FibreStalkKernel.lean |
+| closed immersion `j`, affine charts: `ker(𝒪_{X,jx} → 𝒪_{F,x})` = germ-image of the chart kernel | `stalkMap_ker_of_appLE`, `appLE_surjective_of_eq` | same |
+| `ker(Γ(X,U) → Γ(X_y,U_y)) = I_y(W)·Γ(X,U)` (affine pushout of sections); `U_y = j⁻¹U` | `fiberι_appLE_ker`, `fiber_chart_eq` | same |
+| `ker(𝒪_{X,x} → 𝒪_{X_y,x}) = I_y(W)·𝒪_{X,x}` | `fiberι_stalkMap_ker` | same |
+| `R` Dedekind, `ψ` inverting `R ∖ m`: `m·A = (ψ ϖ)` for every `ϖ ∈ m ∖ m²`; `ker(Γ(Spec R) → κ(s)) = s` | `map_maximal_eq_span_of_isUnit`, `mem_ker_fromSpecResidueField_app` | RequestProject/Deligne/Noether/FibreStalkBridge.lean |
+| **stalk bridge** `𝒪_{X,x} ↠ 𝒪_{X_v,x}` with kernel `(ϖ)`, `ϖ ∈ v ∖ v²` (the `φ`, `hker` of `node_localLength_of_odp`) | `fiber_stalk_bridge` | same |
+| regular local, dim `≤ 1` ⇒ domain; two distinct height-one primes through `π` ⇒ `A/(π)` not regular | `isDomain_of_regular_dim_le_one`, `not_regular_of_two_primes` | RequestProject/Deligne/Noether/NodeBranchSingular.lean |
+| a meeting point has `dim 𝒪_x = 2` and is closed; `π_x ≠ 0` (flatness), `π_x ∈ I_Y`; `#κ` preserved by surjective local maps; `#κ(x) = q_v^d`, `d ≥ 1` | `meet_dim_two_isClosed`, `nodePi`, `nodePi_ne_zero`, `nodePi_mem`, `natCard_residue_eq_of_surjective`, `residue_card_eq_pow` | RequestProject/Deligne/Noether/NodeMeetPoint.lean |
+| **a point of `Y ∩ Z` is a singular closed point of `X_v`** | `meet_mem_fibreSingularSet` (+ `fibreBasePoint`, `fibreSingularSet`, `fibreNodeCount`) | RequestProject/Deligne/Noether/NodeFibreSingular.lean |
+| `Y, Z` all components over `v` ⇒ `Y ∩ Z ≠ ∅` (connected fibre); summand of the node count at a meeting point is `d ≥ 1` | `meet_fibre_point`, `meet_nonempty`, `meet_residue_log` | RequestProject/Deligne/Noether/NodeMeetUnique.lean |
+| **`nodeCount v = 1` ⇒ `Y ∩ Z = {x}`, `#κ(x) = q_v`** | `meet_unique_of_nodeCount` | RequestProject/Deligne/Noether/NodeMeetSum.lean |
+| **`Σ_{x ∈ Y∩Z} ℓ(𝒪_x/(I_Y+I_Z)) · log #κ(x) = log q_v`** (finite part of `(Y,Z)`) | `node_meet_sum_eq_log` | same |
+| `A` local dim `≤ 1`, `A ↠ R` reduced with kernel `(π)` ⇒ `(π) = 𝔪_A`; **`X_v` reduced ⇒ `𝔪_{X,Y} = (ϖ)`** (multiplicity one) | `span_eq_maximalIdeal_of_reduced`, `component_maximalIdeal_eq_span` | RequestProject/Deligne/Noether/NodeMultiplicity.lean |
+
+Hypotheses of `node_meet_sum_eq_log`: `IsIntegral C.X`, regular, stalk dims `≤ 2`, generic fibre
+geometrically irreducible, height-one primes of stalks principal (`hprinc`), ODP at the singular
+points of `X_v`, `nodeCount v = 1`, `Y ≠ Z` all the codimension-one points over `v`. Every one is
+a field of `FaltingsModuliSurface` or a hypothesis of `FaltingsModuliNodeGeometry`, except
+`hprinc`, which is the consumer's proved `local_heightOne_principal_of_regular_dim_le_two`.
+
+Receipt `verification/universal_weierstrass/RECEIPT_2026-10-31_N13NG_node_geometry.txt`, audit
+`Verification/DeligneN13NGAudit.lean` (29 declarations, all [propext, Classical.choice,
+Quot.sound], source scan clean).
+
+**Consumer adapter (uncompiled):** `docs/consumer_patches/FaltingsModuliNodeGeometryDischarge.lean`:
+`faltingsModuliNodeGeometry_proof N X : FaltingsModuliNodeGeometry N X` (no extra hypotheses).
+`(Y,Z)`: `faltingsHodge_pair_vertical_ne` (vertical Green terms vanish) + `node_meet_sum_eq_log`.
+`(Y,Y) = (Z,Z) = −log q_v`: row zero `faltingsHodge_fibreMatrix_row_zero` for the consumer's built
+A01 instance `actualRRFibreHodgeInput` (**consumer-side input, consumed as given**: its field
+`restrictionDegree_zero` is their `actualRRFibre_restrictionDegree_zero`; `(Y,F_v) = 0` is not
+ours to prove), with components `{Y, Z}` and multiplicities `1`
+(`faltingsModuli_fibreMult_eq_one`, from `component_maximalIdeal_eq_span`,
+`IsDiscreteValuationRing.irreducible_iff_uniformizer`, their `frrCanonicalOrd_irreducible`,
+`actualRRConst_eq_algebraMap`). Uses the sibling patch's `faltingsHodge_meetingSupport_coe`.
+Open (verification only) until it is compiled on `claude/gifted-allen-66nogn` after the merge.
+
 ### Fibre connectedness (`FaltingsHodgeFibreConnected`) — what remains open
 
 1. **The generic-fibre input `Γ(X,𝒪_X) ↪ K` (i.e. `H⁰(X_K, 𝒪) = K`): proved (N13-GI below)** from
@@ -275,19 +319,18 @@ checked there after the drr merge. Open (verification only) until then.
 
 ### N13-node — what remains open
 
-The consumer objects (`IntersectionPairing`, component matrices) are abstract: the tree has
-no intersection theory on an actual regular arithmetic surface. Hence these premises are open:
-1. `C·F = 0` for a vertical component `C` (`O(F) = π^*O` restricts trivially) — needs Cartier
-   divisors/degree on the special fibre of an actual model.
-2. `Y·Z = Σ_{p∈Y∩Z} ℓ(O_p/(x_p,y_p))` (local-length definition of the intersection number).
-3. Existence of the local presentation `𝔪_p = (x,y)`, `π = xy` at a node of a regular model
-   (structure of the complete local ring at an ordinary double point of thickness one).
-4. Valuations `ord_Y`, `ord_Z` with the stated values (DVR at the generic points of Y, Z).
-5. (from N13-L) the bridge `O_{X_v,x} ≅ O_{X,x}/(π_v)` (stalk of the fibre as a quotient of the
-   surface stalk, with `π_v` a local generator of `𝔭_v O_{X,x}`) feeding
-   `node_localLength_of_odp`'s `φ`, `hker`.
+The abstract premises of N13-node (`IntersectionPairing`, component matrices) are superseded by
+N13-NG, which works on the actual pairing `actualRRIntersection` of the consumer:
+1. `C·F = 0`: consumer-side A01, built there (`actualRRFibreHodgeInput`); consumed.
+2. `Y·Z` as the local length at the meeting points: this is the consumer's definition of
+   `actualRRDistinctPrimeFiniteIntersection`; computed by `node_meet_sum_eq_log`. **Proved.**
+3. Local presentation at the node: **proved** (N13-L, with the stalk bridge `fiber_stalk_bridge`).
+4. Multiplicities (`ord_Y ϖ = 1`): **proved** (`component_maximalIdeal_eq_span`; the
+   `frrCanonicalOrd` translation is in the adapter).
+5. Stalk bridge `𝒪_{X_v,x} ≅ 𝒪_{X,x}/(ϖ)`: **proved** (`fiber_stalk_bridge`).
 
-Premise 3 (local presentation `𝔪 = (x,y)`, `π = u x y`) is **proved** by N13-L given item 5.
+Remaining: compile `docs/consumer_patches/FaltingsModuliNodeGeometryDischarge.lean` (and the
+sibling `FaltingsHodgeFibreConnectedDischarge.lean`) on `claude/gifted-allen-66nogn` after the merge.
 
 ---
 
@@ -346,7 +389,8 @@ Next steps, in order of feasibility:
 ## Consumer shapes (rr/FaltingsIfaceModuli.lean, gifted-allen 2bd4baeb4): status and plan (wN)
 
 * `FaltingsModuliThetaCharacteristics g` — **proved** (`faltingsModuliThetaCharacteristics_proof`).
-* `FaltingsModuliNodeGeometry N X` — **open**. It is about `actualRRIntersection` (their branch):
+* `FaltingsModuliNodeGeometry N X` — **proved on our side, adapter uncompiled** (fifth session,
+  N13-NG: `faltingsModuliNodeGeometry_proof`; the list below is the original plan). It is about `actualRRIntersection` (their branch):
   `(Y,Z) = Σ_{x∈Y∩Z} ℓ(O_x/(I_Y+I_Z))·log #κ(x) + Σ_w ε_w·Green(Y,Z)` and
   `(Y,Y) = actualRRVerticalSelfRestrictionDegree`. A proof needs, on their objects:
   1. vertical Green terms vanish (their H02 says this is shown in FaltingsHodgeFibre);
@@ -412,3 +456,11 @@ New local commits on `wN` (not pushed): N13GI (`b48a2eec4`), N13CF (this commit)
   (their typed A01 `restrictionDegree_zero`, a field of `FaltingsHodgeFullFibreInput`, so it is
   consumed, not proved); assembly with N13L. Not started.
 * (4) N12 order formula: not started (needs family Deligne–RR over a degenerating base).
+
+## Handoff (worker wN, fifth session, 2026-10-31)
+
+New local commits on `wN` (not pushed): N13NG (this commit).
+* Order-of-work (1) `FaltingsModuliNodeGeometry`: **done on our side** (N13-NG): stalk bridge,
+  `Y ∩ Z = {x}` from `nodeCount = 1`, `(Y,Z) = log q_v`, multiplicity one from reducedness;
+  `(Y,Y) = (Z,Z) = −log q_v` in the adapter from the consumer's A01 row zero (consumed as given).
+  Adapter `docs/consumer_patches/FaltingsModuliNodeGeometryDischarge.lean` uncompiled (disk).

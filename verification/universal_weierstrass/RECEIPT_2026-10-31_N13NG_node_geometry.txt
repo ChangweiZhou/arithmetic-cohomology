@@ -1,0 +1,83 @@
+# Receipt (targeted: the listed modules' oleans were deleted and rebuilt; imports are covered by earlier receipts)
+date_utc: 2026-10-31T05:03:32Z
+git_head_before_commit: 91d60f3cd79f6cddce05fe8ae2a7fd7e129fefd8
+lean: Lean (version 4.28.0, x86_64-unknown-linux-gnu, commit 7e01a1bf5c70fc6167d49c345d3bf80596e9a79b, Release)
+lake: Lake version 5.0.0-src+7e01a1b (Lean version 4.28.0)
+mathlib checkout HEAD: 8f9d9cff6bd728b17a24e163c9402775d9e6a365
+
+## sha256 of checked sources
+63e6212cee1a14649b64278c8fb541e758575c3fbe9557dbec3fb9cd484f1468  RequestProject/Deligne/Noether/FibreStalkKernel.lean
+9b266827a259846b3a6d5cb953b44ad06a3cccde021841a4361c78ddbe12958e  RequestProject/Deligne/Noether/FibreStalkBridge.lean
+432c37646b9eb8d9fde6d070e15e3397283e558364d1268b3da8cc97a8212e13  RequestProject/Deligne/Noether/NodeBranchSingular.lean
+df1d5c5f85af2550281101ddcc01434b63071f0c675abe8f84c17a791861799c  RequestProject/Deligne/Noether/NodeMeetPoint.lean
+4dd3ab0f0431f563df81c51714ee230ca986b29aa90fc5a47ed90da9232013e8  RequestProject/Deligne/Noether/NodeFibreSingular.lean
+b81d65686f120fc7aaad4767900cdd1bf99986314f88bc0ad45d7197d462aa60  RequestProject/Deligne/Noether/NodeMeetUnique.lean
+9074e53c69891591728373834b4e30b8629779445c33859c94495139b591c97d  RequestProject/Deligne/Noether/NodeMeetSum.lean
+ea23d6c253fb3fd2312c79d55408f9995a8d3a0d67ae24d8daa710c87a9db837  RequestProject/Deligne/Noether/NodeMultiplicity.lean
+d6229592a13f5c5c4fb0cb78641f60adc6828e7f5b70ad2dd10cd075f45b0a73  Verification/DeligneN13NGAudit.lean
+
+## command 1: lake build RequestProject.Deligne.Noether.FibreStalkKernel RequestProject.Deligne.Noether.FibreStalkBridge RequestProject.Deligne.Noether.NodeBranchSingular RequestProject.Deligne.Noether.NodeMeetPoint RequestProject.Deligne.Noether.NodeFibreSingular RequestProject.Deligne.Noether.NodeMeetUnique RequestProject.Deligne.Noether.NodeMeetSum RequestProject.Deligne.Noether.NodeMultiplicity
+⚠ [2784/2930] Replayed RequestProject.Deligne.DetExact
+⚠ [2785/2930] Replayed RequestProject.Deligne.DetCompat
+⚠ [2800/2930] Replayed RequestProject.Deligne.LineInvertible
+⚠ [2802/2930] Replayed RequestProject.Deligne.TwoTermComp
+⚠ [2803/2930] Replayed RequestProject.Deligne.TwoTermModel
+⚠ [2804/2930] Replayed RequestProject.Deligne.TwoTermBaseChange
+⚠ [2811/2930] Replayed RequestProject.Deligne.CohModel
+⚠ [2812/2930] Replayed RequestProject.Deligne.UniversalModel
+⚠ [2814/2930] Replayed RequestProject.Deligne.LocSign
+⚠ [8066/8144] Replayed RequestProject.ClosedImmersion.CoherenceDescent
+⚠ [8074/8247] Replayed RequestProject.ProjectiveTwists.CoordinateRatios
+⚠ [8083/8247] Replayed RequestProject.TwistGeneration.FiniteDenominatorGluing
+⚠ [8085/8247] Replayed RequestProject.TwistGeneration.ProjectiveDenominators
+⚠ [8117/8247] Replayed RequestProject.ClosedImmersion.RestrictionPushforward
+⚠ [8121/8247] Replayed RequestProject.ClosedImmersion.DerivedAdjunction
+⚠ [8199/8247] Replayed RequestProject.TwistGeneration.ProjectiveKernels
+⚠ [8231/8247] Replayed RequestProject.Deligne.CurveCoherence
+⚠ [8233/8247] Replayed RequestProject.Deligne.Noether.ZariskiFibre
+⚠ [8235/8247] Replayed RequestProject.Deligne.Noether.GenericSections
+✔ [8240/8247] Built RequestProject.Deligne.Noether.NodeBranchSingular (5.8s)
+✔ [8241/8247] Built RequestProject.Deligne.Noether.FibreStalkKernel (6.0s)
+✔ [8242/8247] Built RequestProject.Deligne.Noether.FibreStalkBridge (3.7s)
+✔ [8243/8247] Built RequestProject.Deligne.Noether.NodeMeetPoint (11s)
+✔ [8244/8247] Built RequestProject.Deligne.Noether.NodeFibreSingular (5.8s)
+✔ [8245/8247] Built RequestProject.Deligne.Noether.NodeMeetUnique (6.6s)
+✔ [8246/8247] Built RequestProject.Deligne.Noether.NodeMeetSum (7.6s)
+✔ [8247/8247] Built RequestProject.Deligne.Noether.NodeMultiplicity (7.1s)
+Build completed successfully (8247 jobs).
+exit_code: 0
+
+## command 2: lake env lean Verification/DeligneN13NGAudit.lean
+'ArithCoh.Deligne.Noether.pushout_ker_of_surjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.Noether.ker_localized_of_surjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.Noether.stalkMap_ker_of_appLE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.Noether.appLE_surjective_of_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.Noether.fiberι_appLE_ker' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.Noether.fiber_chart_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.Noether.fiberι_stalkMap_ker' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.Noether.map_maximal_eq_span_of_isUnit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.Noether.mem_ker_fromSpecResidueField_app' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.Noether.fiber_stalk_bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.Noether.isDomain_of_regular_dim_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.Noether.not_regular_of_two_primes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.Noether.meet_dim_two_isClosed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.Noether.nodePi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.Noether.nodePi_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.Noether.nodePi_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.Noether.natCard_residue_eq_of_surjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.Noether.residue_card_eq_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.Noether.fibreBasePoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.Noether.fibreSingularSet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.Noether.fibreNodeCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.Noether.meet_mem_fibreSingularSet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.Noether.meet_fibre_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.Noether.meet_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.Noether.meet_residue_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.Noether.meet_unique_of_nodeCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.Noether.node_meet_sum_eq_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.Noether.span_eq_maximalIdeal_of_reduced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.Noether.component_maximalIdeal_eq_span' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit_code: 0
+
+## source scan: grep -nwE sorry|admit|axiom|unsafe|implemented_by|native_decide (lines containing #print axioms removed)
+(no matches)
