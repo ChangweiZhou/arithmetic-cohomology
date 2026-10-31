@@ -146,6 +146,22 @@ Consumer adapter `docs/consumer_patches/FaltingsModuliBoundaryCoefficientsOneCon
 cannot be stated at the canonical `N` until FRR defines `lambdaOmega`, `lambdaOmega2`,
 `thetaNorm`, `detNorm`.** See `docs/FALTINGS_NOETHER_MODULI_ROWS.md` § N12-C.
 
+## Claude worker A06 M8, 2026-10-31: `hcyc` from `hSmooth` (local cyclicity of `Ω` on the chart rings of `X_σ`)
+
+Proved (axioms [propext, Classical.choice, Quot.sound]; receipt
+`verification/universal_weierstrass/RECEIPT_2026-10-31_A06M8_loccyc_smooth.txt`, audit
+`Verification/DeligneA06M8Audit.lean`):
+* `A06.LC.LocCyc k A` (`Deligne/LocCycKaehler.lean`): every prime `P` has `s ∉ P` and `ω₀` with `sⁿω ∈ Aω₀`.
+  `LocCyc.of_span` / `of_surjective` / `of_isLocalization` transfer it along quotients, isomorphisms and
+  localizations. `LocCyc.cyc` gives M7's `hcyc` (`Ω/PΩ` cyclic at maximal `P`).
+* `A06.LC.locCyc_of_locally`: `LocCyc` from `RingHom.Locally (IsStandardSmoothOfRelativeDimension 1)`
+  (`Ω` free of rank 1 on a basic-open cover, `IsLocalizedModule` for `Ω_A → Ω_{A_t}`).
+* `A06.LC.locally_smooth_sec`, `locCyc_sec`, `complexFibre_locCyc`, `locCyc0/1/01`
+  (`Deligne/ComplexFibreLocCyc.lean`): from FRR's `hSmooth : SmoothOfRelativeDimension 1 (genericFibreMap C)`,
+  `LocCyc ℂ Γ(U)` for every affine `U ⊆ X_σ`, and for the chart rings `A₀`, `A₁`, `A₀₁` of any `SchemeP1Chart`.
+Still open for A06: local monogenicity, gluing, `h0`/`h1`, the chart (a), target 3. No
+`arakelovAlgebraicSerreDualityRank_proof` yet.
+
 ## Claude worker A06 M7, 2026-10-31: Jacobian condition from smoothness data; local isomorphism over localizations of `k[X]`
 
 Proved (axioms [propext, Classical.choice, Quot.sound]; receipt

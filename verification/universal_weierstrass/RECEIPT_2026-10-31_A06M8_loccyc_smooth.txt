@@ -1,0 +1,33 @@
+# Receipt (A06, targeted: listed modules' oleans deleted and rebuilt; imports covered by lake)
+date_utc: 2026-10-31T16:09:41Z
+git_head_before_commit: 6e97ead68e42d539455c607c26e22c4d314df30b
+lean: Lean (version 4.28.0, x86_64-unknown-linux-gnu, commit 7e01a1bf5c70fc6167d49c345d3bf80596e9a79b, Release)
+lake: Lake version 5.0.0-src+7e01a1b (Lean version 4.28.0)
+mathlib checkout HEAD: 8f9d9cff6bd728b17a24e163c9402775d9e6a365
+
+## sha256 of checked sources
+6e8314a051cab44d04ba478f0c0eeab5bd7fee42696b9db0ac0158fd12de10bd  RequestProject/Deligne/LocCycKaehler.lean
+67a32c4909d5ab56603d1d2091852030d1808b837854884a54a620fa78cfcb6f  RequestProject/Deligne/ComplexFibreLocCyc.lean
+67a34aa599f449ec6db7c04ba71e1f8d73bceb49b9eb1c165091da995eae42b6  Verification/DeligneA06M8Audit.lean
+
+## command 1: lake build RequestProject.Deligne.LocCycKaehler RequestProject.Deligne.ComplexFibreLocCyc
+Build completed successfully (8166 jobs).
+exit_code: 0
+
+## command 2: lake env lean Verification/DeligneA06M8Audit.lean
+'ArithCoh.Deligne.A06.LC.LocCyc.of_span' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.A06.LC.LocCyc.of_surjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.A06.LC.LocCyc.of_isLocalization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.A06.LC.LocCyc.cyc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.A06.LC.cyclic_of_free_rank_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.A06.LC.locCyc_of_locally' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.A06.LC.locally_smooth_sec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.A06.LC.locCyc_sec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.A06.LC.complexFibre_locCyc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.A06.LC.locCyc0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.A06.LC.locCyc1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.A06.LC.locCyc01' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit_code: 0
+
+## source scan: grep -nwE sorry|admit|axiom|unsafe|implemented_by|native_decide (lines containing #print axioms removed)
+(no matches)
