@@ -629,3 +629,20 @@ Next, in order: (a) K-linearity of `frrZHR0Equiv` (base action on `HR` vs multip
 K ⊗_{O_K} H⁰(X, O(D)) ≅ {f : (D + div f)_hor ≥ 0} (clear vertical poles by a ∈ O_K; needs ord_q(a) for vertical q);
 (b) (iv) K'/K with X(K') ≠ ∅ + flat base change of `originalHRRank` (FaltingsRRBaseChangeFinrank.lean); (c) (v) `hK`, `hres`
 at a K'-point; then `hmul` = compiled `frrVal_finrank_add_le_mul`.
+
+## wF1 · Z15 session 9 (2026-10-31): (iii) on X_K
+
+- Compiled (milestone Z15G, receipt `verification/universal_weierstrass/RECEIPT_2026-10-31_Z15G_generic_sections.txt`, audit
+  `Verification/DeligneZ15GenericSectionsAudit.lean`), namespace `ArithCoh.Deligne.FRR`:
+  - `ZGenericSections.lean`: **`frrZHR0Equiv_smul`** (O_K-compatibility: `frrZHR0Equiv (r • x) = germ(φb r) · frrZHR0Equiv x`),
+    `frrZRatSubmodule` (L(φ) as an R-submodule of K(X), R acting by `hA : algebraMap r = germ(φb r)`), `frrZHR0LinearEquiv`
+    (`HR φb F 0 ≃ₗ[R] L(φ)`), **`frrZGenericH0Equiv`** (`K ⊗[R] HR φb F 0 ≃ₗ[K] K·L(φ)`), `frrZ_finrank_generic`.
+  - `ZTensorSpan.lean`: `frrZTensorSpanEquiv` (K ⊗_R M ≃ₗ[K] K·M for M ⊆ F), `frrZ_mem_span_iff` (y ∈ K·M ↔ ∃ r ≠ 0, r y ∈ M).
+  - `ZClearVertical.lean`: **`frrZ_clear_vertical`** (δ multiplicative, T effective submonoid, every non-horizontal prime a zero of
+    some t ∈ T ⇒ d ≥ 0 at horizontal primes gives t ∈ T with d + δ t ≥ 0).
+- Adapter (uncompiled, FRR names) `docs/consumer_patches/FaltingsZetaGenericSections.lean`: O_K and K act on K(X) by FRR's
+  `actualRRConst` (`IsFractionRing.lift`), `frrZ_const_eq_germ` (hA, rfl), `frrZ_H0Generic` (`K ⊗_{O_K} H⁰(X, O(D)) ≃ₗ[K] K·L(φ_D)`),
+  **`frrZ_mem_generic_iff`**: f ≠ 0 ⇒ (f ∈ K·L(φ_D) ↔ ∀ q, (C.f q).asIdeal = ⊥ → 0 ≤ D q + ord_q f), using FRR's
+  `actualRRConstOrd_pos` (vertical q: b ∈ (C.f q).asIdeal \ 0 has ord_q b ≥ 1) and `actualRRFiniteOrdDivisor_const_horizontal`;
+  **`faltingsZetaH0_eq_finrank_generic`**: `faltingsZetaH0 D = finrank_K K·L(φ_D)`. So h⁰(D) is the K-dimension of the K-subspace
+  {0} ∪ {f : (D + div f)_hor ≥ 0} of K(X), and (with `frrZRatSpace_mul`) K·L(D)·K·L(E) ⊆ K·L(D + E).

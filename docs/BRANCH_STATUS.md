@@ -20,6 +20,17 @@ Updated 2026-10-28 for `codex/mumford-branch` (newest entry first; the 2026-10-1
 This page is the branch's current navigation and proof-boundary summary;
 dated reports remain historical evidence.
 
+## Claude worker wF1, 2026-10-31: Z15G, row Z15 (iii) on the generic fibre X_K
+
+Proved (standard axioms; receipt `verification/universal_weierstrass/RECEIPT_2026-10-31_Z15G_generic_sections.txt`, audit
+`Verification/DeligneZ15GenericSectionsAudit.lean`): `Deligne/FRR/ZGenericSections.lean` — `frrZHR0Equiv_smul` (the base action on
+the actual H⁰ is multiplication by the germ of φb r; via `H0AddEquiv_comp_mk₀` and O_X-linearity of the chart iso),
+`frrZHR0LinearEquiv : HR φb F 0 ≃ₗ[R] L(φ)`, `frrZGenericH0Equiv : K ⊗[R] HR φb F 0 ≃ₗ[K] K·L(φ)`; `ZTensorSpan.lean` —
+`frrZTensorSpanEquiv` (K ⊗_R M ≅ K·M, M → K·M is the localization at R \ 0), `frrZ_mem_span_iff` (y ∈ K·M ↔ ∃ r ≠ 0, r y ∈ M);
+`ZClearVertical.lean` — `frrZ_clear_vertical` (one constant clears all vertical poles). Uncompiled FRR-name adapter
+`docs/consumer_patches/FaltingsZetaGenericSections.lean`: `frrZ_mem_generic_iff` (f ∈ K·L(φ_D) ↔ D + div f ≥ 0 at every horizontal
+prime) and `faltingsZetaH0_eq_finrank_generic` (h⁰(D) = finrank_K K·L(φ_D)).
+
 ## Claude worker wF1, 2026-10-31: Z15N, normality on an integral scheme (row Z15 (iii), reverse inclusion)
 
 Proved (standard axioms; receipt `verification/universal_weierstrass/RECEIPT_2026-10-31_Z15N_normal_sections.txt`, audit

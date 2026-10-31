@@ -1,0 +1,51 @@
+# Receipt (targeted: the listed modules' oleans were deleted and rebuilt)
+date_utc: 2026-10-31T18:18:40Z
+git_head_before_commit: cc5f7fa102e730033b2f868aef6f4a391d608031
+lean: Lean (version 4.28.0, x86_64-unknown-linux-gnu, commit 7e01a1bf5c70fc6167d49c345d3bf80596e9a79b, Release)
+lake: Lake version 5.0.0-src+7e01a1b (Lean version 4.28.0)
+mathlib checkout HEAD: 8f9d9cff6bd728b17a24e163c9402775d9e6a365
+
+## sha256 of checked sources
+99160b46cbb0e0bd35b6e4181bf48eb23fc8ec979ae88876b2950d40263d456f  RequestProject/Deligne/FRR/ZTensorSpan.lean
+1064f52c7faa65ebf32bbbda91fc399e173e07200d7f3f86b19aa21dd586b15f  RequestProject/Deligne/FRR/ZClearVertical.lean
+5a6d3ad6a058806e3df2e8307f11abf4a7ea57af9a8683181c05690096fb8308  RequestProject/Deligne/FRR/ZGenericSections.lean
+79c03bea3570d655581d94a4889650623bcb2f21e20e40519e6b1fbcb31e1f18  Verification/DeligneZ15GenericSectionsAudit.lean
+
+## command: lake build RequestProject.Deligne.FRR.ZTensorSpan
+✔ [1420/1420] Built RequestProject.Deligne.FRR.ZTensorSpan (4.3s)
+Build completed successfully (1420 jobs).
+exit_code: 0
+
+## command: lake build RequestProject.Deligne.FRR.ZClearVertical
+✔ [994/994] Built RequestProject.Deligne.FRR.ZClearVertical (2.3s)
+Build completed successfully (994 jobs).
+exit_code: 0
+
+## command: lake build RequestProject.Deligne.FRR.ZGenericSections
+✔ [2711/2711] Built RequestProject.Deligne.FRR.ZGenericSections (6.6s)
+Build completed successfully (2711 jobs).
+exit_code: 0
+
+## command: lake env lean Verification/DeligneZ15GenericSectionsAudit.lean
+'ArithCoh.Deligne.FRR.frrZHR0Equiv_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZRatSubmodule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZHR0LinearEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZGenericH0Equiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZ_finrank_generic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZ_span_clear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZ_mem_span_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZSpanIncl_isLocalizedModule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZTensorSpanEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZ_finrank_tensor_eq_span' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZ_divisor_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZ_clear_finset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZ_clear_vertical' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit_code: 0
+
+## source scan: grep -nwE sorry|admit|axiom|unsafe|implemented_by|native_decide (lines containing #print axioms removed)
+(no matches)
+
+## axiom check: every '#print axioms' line is within [propext, Classical.choice, Quot.sound]
+(all within)
+count: 13 of 13
+overall: PASS
