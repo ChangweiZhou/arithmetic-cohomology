@@ -1,4 +1,4 @@
-import RequestProject.Archimedean.ComplexFibreAnalyticRR
+import RequestProject.Archimedean.ComplexFibreAnalyticRRGeneral
 
 /-! Axiom audit for MDol (3): analytic Riemann–Roch on `X_σ`, the residue theorem, and
 higher-order Mittag-Leffler. -/
@@ -24,3 +24,12 @@ higher-order Mittag-Leffler. -/
 #print axioms ArithCoh.Archimedean.complexFibreAnalyticRiemannRochAt_of_nonneg
 #print axioms ArithCoh.Archimedean.complexFibreAnalyticRiemannRochAt_of_nonneg_theta
 #print axioms ArithCoh.Archimedean.complexFibreAnalyticRiemannRoch_of_descent
+#print axioms ArithCoh.Archimedean.complexFibreRRCanonicalDivisor
+#print axioms ArithCoh.Archimedean.complexFibreAnalyticOmega_finrank_eq
+#print axioms ArithCoh.Archimedean.complexFibreAnalyticL_finiteDimensional
+#print axioms ArithCoh.Archimedean.complexFibreAnalyticL_jump_le
+#print axioms ArithCoh.Archimedean.complexFibreAnalyticL_jump_exists
+#print axioms ArithCoh.Archimedean.complexFibreRR_no_double_jump
+#print axioms ArithCoh.Archimedean.complexFibreAnalyticRiemannRoch_of_genus_pos
+#print axioms ArithCoh.Archimedean.complexFibreAnalyticRRDescent_of_genus_pos
+#print axioms ArithCoh.Archimedean.complexFibreAnalyticRiemannRoch_theta_of_genus_pos
