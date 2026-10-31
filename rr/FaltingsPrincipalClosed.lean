@@ -32,7 +32,12 @@ variable {K : Type} [Field K] [NumberField K] (C : ProjectiveFlatRelativeCurve K
     (SheafOfModules.unit C.X.ringCatSheaf))
   (A : ∀ w : InfinitePlace K, ComplexFibreSmoothAreaDensity C w.embedding hSmooth
     (SheafOfModules.unit C.X.ringCatSheaf))
-  (hConnected : ∀ w : InfinitePlace K, PreconnectedSpace (ComplexRationalPoint C w.embedding))
+
+local instance arakelovPCTopologyW (w : InfinitePlace K) :
+    TopologicalSpace (ComplexRationalPoint C w.embedding) :=
+  complexRationalPointTopology C w.embedding
+
+variable (hConnected : ∀ w : InfinitePlace K, PreconnectedSpace (ComplexRationalPoint C w.embedding))
 
 /-- **M5b, closed**: `(div̂ f, D) = 0` from the in-support balance `hS` only. -/
 theorem arakelovPrincipal_pair_eq_zero_closed
