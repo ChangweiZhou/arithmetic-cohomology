@@ -525,3 +525,31 @@ Open (exact):
   with h⁰ > 0, h⁰(D) + h⁰(E) ≤ h⁰(D + E) + 1 (multiplication of sections; over a non-algebraically-closed K one first base-changes to K̄,
   which needs flat base change of `originalHRRank` — the A05/X03 rows give this for O_K'), then h⁰(D) + h⁰(K − D) ≤ h⁰(K) + 1 = g + 1 and
   RR. On a `P1Cover` model, `serre` follows from `frrC01_riemannRoch` with h⁰ = 0 in negative degree (not yet proved for `P1Cover`).
+
+## wF1 · handoff (session 6, 2026-10-31)
+
+Done (pushed to `codex/mumford-branch`): E09K (24c6e8999) node regularity of R[x,y]/(xy − ϖ) (`frrChartLoc_regular`,
+`frrChartLoc_ringKrullDim = 2`, `frrChartLoc_spanFinrank = 2`; R Noetherian domain, ϖ prime); E09X (48f644cf8) transition
+isomorphisms (`frrTransAlgEquiv ϖ : B[1/u] ≃ₐ[R] B[1/v]`, `frrTrans_blowup`). See § E09.
+Open, in order (nothing started beyond the analysis below):
+3. Scheme gluing. Route: Mathlib's locally directed colimit (`Mathlib/AlgebraicGeometry/Gluing.lean`, section
+   IsLocallyDirected; needs `∀ f, IsOpenImmersion (F.map f)` and `(F ⋙ forget).IsLocallyDirected`) rather than a raw
+   `Scheme.GlueData` (whose cocycle on pullbacks is the expensive part). Poset J: charts `C i` (i = 1..n), overlaps `O i`
+   (i = 1..n−1, O i ≤ C i, C (i+1)), one generic torus `T ≤ everything`. Rings: C i ↦ B = R[u,v]/(uv − ϖ); O i ↦ B[1/v_i]
+   (≅ B[1/u_{i+1}] by `frrTransAlgEquiv`); T ↦ R[ϖ⁻¹][s, s⁻¹], with chart i mapping u_i ↦ ϖ^{2−i}s⁻¹, v_i ↦ ϖ^{i−1}s (these satisfy
+   u_{i+1} = v_i⁻¹, v_{i+1} = u_i v_i², so the poset functor is well defined; functoriality is the ring identity that
+   B_i → B_i[1/u] → T and B_i → B_i[1/v] → T agree). Locally directed check at C i: the images of O (i−1), O i are D(u), D(v), whose
+   intersection D(uv) = D(ϖ) is the image of T (prime-ideal correspondence for localizations). The n-chart chain with
+   `frrChartBlowup` then maps to Spec R[x,y]/(xy − ϖⁿ) (glue the morphisms; compatibility is `frrTrans_blowup`).
+   CAVEAT (mathematical): the polynomial charts R[x,y]/(xy − ϖⁿ) do NOT Zariski-glue to the Weierstrass chart
+   R[x,y]/(y² + xy − x³ − a₄x − a₆): the node's equation is ξη = (unit)·ϖⁿ only after Henselization (E09N's `frrNode_hensel_root`),
+   with ξ, η power series. A global regular model needs either the blow-up of the Weierstrass model itself (charts
+   R[x, y, y/x, …]/(…), computed from the actual a₄, a₆) or Raynaud/Mumford's ℤ-quotient of the infinite chain over a complete R
+   (formal, plus Grothendieck existence). Neither exists on either tree. So "the n-gon with n nodes" can be closed for the
+   resolution of the local model Spec R[x,y]/(xy − ϖⁿ), not yet for the Tate curve's global model.
+   Also needed for FRR's node count: the fibre k[u,v]/(uv) at (u,v) is singular in FRR's sense (dim 1, spanFinrank 2), and
+   regular at every other closed point of each chart's special fibre.
+4. Tate parameter existence (v(j) < 0 ⇒ Tate curve over the completion, up to quadratic twist): not started; needs inverting
+   j(q) = 1/q + 744 + … in ℤ((q)) (q as a power series in 1/j), and the isomorphism of Weierstrass curves with equal j over a
+   complete field after a twist.
+5. π_*ω free; 6. the gluing into `FaltingsMumfordInput` (see § E09 "Why (a'), the n-gon and (c) stay open"): not started.
