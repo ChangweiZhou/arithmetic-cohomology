@@ -20,6 +20,13 @@ Updated 2026-10-28 for `codex/mumford-branch` (newest entry first; the 2026-10-1
 This page is the branch's current navigation and proof-boundary summary;
 dated reports remain historical evidence.
 
+## Claude worker wF2, 2026-10-31: FRR Z08 proved (linear Noether normalization with fibre bound)
+
+Proved (standard axioms; receipt `verification/universal_weierstrass/RECEIPT_2026-10-31_FRR2Z08_linear_noether.txt`,
+audit `Verification/DeligneFRR2Z08Audit.lean`), `Deligne/FRR/{AffineRootIntegral,LinearNoether,IntegralKrullDim,CharacterCount,ZetaFiniteProjection}.lean`:
+`faltingsZetaSubvarietyFiniteProjection_proof K` is FRR's `FaltingsZetaSubvarietyFiniteProjection K`
+verbatim, for every field. FRR closes it by `exact`. Rows doc § wF2 · Z08.
+
 ## Claude worker wF1, 2026-10-31: E09D, g₂³ − 27g₃² = (2π)¹²Δ(τ) (FRR row E09, step 1)
 
 Proved (standard axioms; receipt `verification/universal_weierstrass/RECEIPT_2026-10-31_E09D_discriminant.txt`,

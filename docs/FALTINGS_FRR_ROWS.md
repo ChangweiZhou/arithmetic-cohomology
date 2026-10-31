@@ -144,3 +144,41 @@ hypothesis for E08/C01 (flag above) before stating their consumer shapes. (3) C0
 deg(ω|_D) for vertical D on FRR's `actualRRVerticalSelfRestrictionDegree`; no input for it exists on either
 tree yet. Scratch tree for compiling adapters against FRR closures: `/home/user/wt-frr1-scratch/adapt`
 (copy the closure from gifted-allen, symlink `.lake/packages`).
+
+---
+
+## wF2 · Z08 (§8, p.421): `FaltingsZetaSubvarietyFiniteProjection` — PROVED
+
+Status: **proved for every field `K`** (FRR's statement has no `Infinite K` hypothesis; the finite
+case is trivial with `π = 0`, `δ = #Kⁿ`).
+
+Consumer shape: FRR's `ArithCoh.Faltings.Zeta.FaltingsZetaSubvarietyFiniteProjection K` closes by
+`exact ArithCoh.Deligne.FRR.faltingsZetaSubvarietyFiniteProjection_proof K`. The theorem statement is
+the `def` body verbatim and uses only Mathlib objects. The audit file holds a character-for-character
+copy of FRR's `def` and checks the `exact`.
+
+Receipt `verification/universal_weierstrass/RECEIPT_2026-10-31_FRR2Z08_linear_noether.txt`, audit
+`Verification/DeligneFRR2Z08Audit.lean`. Axioms: [propext, Classical.choice, Quot.sound].
+
+Proved (namespace `ArithCoh.Deligne.FRR`):
+* `FRR/AffineRootIntegral.lean`: `isIntegral_of_affine_root`. If `F(a + c·t) = 0` with `a ∈ S` and
+  `F_top(c) ≠ 0`, then `t` is integral over `S`.
+* `FRR/LinearNoether.lean`: `linearNoether_exists`, linear Noether normalization over an infinite field.
+  From `k` elements of the image of `L : Kⁿ →ₗ A` over which `A` is integral, it produces `k' ≤ k`
+  algebraically independent ones over which `A` is still integral.
+* `FRR/IntegralKrullDim.lean`: `ringKrullDim_le_of_isIntegral_of_injective`. Uses going up along
+  `LTSeries`.
+* `FRR/CharacterCount.lean`: `card_le_of_agree_on_subalgebra`. Distinct `K`-points over a `δ`-generated
+  extension number at most `δ` (Dedekind independence).
+* `FRR/ZetaFiniteProjection.lean`: `finiteProjection_of_infinite` and
+  `faltingsZetaSubvarietyFiniteProjection_proof`.
+
+Note for A06 (finite linear projection of a curve to ℙ¹): `linearNoether_exists` is the affine,
+linear-forms Noether normalization (any f.g. `K`-algebra, `K` infinite). It does not yet give the
+projective statement A06 needs: two linear forms with no common zero on `X_σ`, with `Γ(X_σ ∩ D₊(ℓ₀))`
+finite over `ℂ[ℓ₁/ℓ₀]`.
+
+## wF2 · Z-row M5b `ArakelovPrincipalFiniteNormFormula` (rr/FaltingsArakelovAlgebraicMeromorphicDim.lean:149) — OPEN
+
+Status: **open**. Work in progress, see the wF2 handoff below.
+
