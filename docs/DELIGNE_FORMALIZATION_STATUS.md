@@ -182,6 +182,8 @@ Proved pieces:
   Here `b0`, `b1` are FRR's `arithmeticPointH0/H1 C₀ σ L hL` (exact types match, with
   `Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra`), and `e = omegaAdjKaehlerIso C σ hSmooth`.
   **`h1OmegaDualTarget_of_surjectiveTrace C σ hGI hSmooth e b0 b1 htr : H1OmegaDualTarget C`**.
+**T3 closed modulo a named classical input (2026-10-31, FRR decision).** `htr` is now the named `Prop` `A06.T3.RelativeDualityTrace C` (RequestProject/Deligne/A06T3Classical.lean): classical Grothendieck relative duality over `𝓞_K` in degree one, kept as a classical input in the same way as Tate/Ogg. `h1OmegaDualTarget_of_relativeDuality C σ hGI hSmooth e b0 b1 hRD : H1OmegaDualTarget C`. FRR does not want (a)–(d) below funded. Receipt RECEIPT_2026-10-31_A06T3C_relative_duality_input.txt.
+
 **Handoff after T3 (open items, exact).**
 7. The **one missing theorem** is the argument `htr` of `h1OmegaDualTarget_of_surjectiveTrace`:
    `Module.IsTorsionFree (𝓞 K) (HR (baseHom C.f) 𝒪 1) → Module.IsTorsionFree (𝓞 K) (HR (baseHom C.f) (omegaAdj C) 1) ∧

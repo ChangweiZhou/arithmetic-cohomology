@@ -2378,3 +2378,6 @@ attachment, intrinsic pairing/cube/descent, independent constant12 Mumford
 and same-map metric comparison remain required paper gates. Full Deligne
 paper formalization — ACTIVE; standalone DRR expansion beyond the paper
 remains outside the authorized scope.
+
+### 2026-10-31 A06T3C — target 3 (3a) from the named classical input `RelativeDualityTrace`
+- New module RequestProject/Deligne/A06T3Classical.lean: `A06.T3.RelativeDualityTrace C` (Prop, classical, not proved) and `h1OmegaDualTarget_of_relativeDuality`. Axioms [propext, Classical.choice, Quot.sound], exit 0, scan clean. Audit Verification/DeligneA06T3ClassicalAudit.lean; receipt verification/universal_weierstrass/RECEIPT_2026-10-31_A06T3C_relative_duality_input.txt.
