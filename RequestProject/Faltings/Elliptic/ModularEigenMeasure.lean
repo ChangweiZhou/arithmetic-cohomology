@@ -118,4 +118,47 @@ theorem faltingsEllipticEigenfunction_orthonormal {τ : ℂ} (hτ : 0 < τ.im) (
     funext i
     fin_cases i <;> simp
 
+/-! ### Comparison with the Haar measure of `(ℝ/ℤ)²` -/
+
+/-- The Haar probability measure on `(ℝ/ℤ)²` (the measure of `faltingsEllipticEigenBasis`). -/
+abbrev faltingsEllipticTorusMeasure : Measure (UnitAddTorus (Fin 2)) :=
+  Measure.pi fun _ : Fin 2 => (AddCircle.haarAddCircle : Measure UnitAddCircle)
+
+theorem faltingsElliptic_measurePreserving_mk :
+    MeasurePreserving (fun x : ℝ => (x : UnitAddCircle)) (volume.restrict (Set.Ioc 0 1))
+      (AddCircle.haarAddCircle : Measure UnitAddCircle) := by
+  have h := UnitAddCircle.measurePreserving_mk 0
+  rw [zero_add, AddCircle.volume_eq_smul_haarAddCircle, ENNReal.ofReal_one, one_smul] at h
+  exact h
+
+theorem faltingsElliptic_measurePreserving_cube :
+    MeasurePreserving (fun (x : Fin 2 → ℝ) (i : Fin 2) => (x i : UnitAddCircle))
+      (ArithCoh.Theta.cubeMeasure (Fin 2)) faltingsEllipticTorusMeasure :=
+  measurePreserving_pi _ _ fun _ => faltingsElliptic_measurePreserving_mk
+
+/-- `∫_{(0,1]²} f(s, t) ds dt = ∫_{(ℝ/ℤ)²} f` for `f` on the torus. -/
+theorem faltingsElliptic_integral_cube_eq_torus (f : UnitAddTorus (Fin 2) → ℂ)
+    (hf : AEStronglyMeasurable f faltingsEllipticTorusMeasure) :
+    ∫ x, f (fun i => (x i : UnitAddCircle)) ∂(ArithCoh.Theta.cubeMeasure (Fin 2)) =
+      ∫ y, f y ∂faltingsEllipticTorusMeasure := by
+  have hmp := faltingsElliptic_measurePreserving_cube
+  rw [← hmp.map_eq] at hf ⊢
+  rw [integral_map hmp.measurable.aemeasurable hf]
+
+/-- **`dx dy / b` on `X` is the Haar measure in the coordinates `faltingsEllipticTorusCoord`**:
+for `f` on `(ℝ/ℤ)²`, `(1/b) ∫_P f(coord z) dx dy = ∫_{(ℝ/ℤ)²} f`. In particular pulling back
+along the coordinates is an isometry `L²((ℝ/ℤ)²) → L²(P, dx dy/b)`, carrying the Hilbert basis
+`faltingsEllipticEigenBasis` to the `φ_{n,m}`. -/
+theorem faltingsElliptic_integral_parallelogram_eq_torus {τ : ℂ} (hτ : 0 < τ.im)
+    (f : UnitAddTorus (Fin 2) → ℂ) (hf : AEStronglyMeasurable f faltingsEllipticTorusMeasure) :
+    (1 / τ.im) • ∫ z in faltingsEllipticParallelogram τ, f (faltingsEllipticTorusCoord τ z) =
+      ∫ y, f y ∂faltingsEllipticTorusMeasure := by
+  rw [faltingsElliptic_integral_parallelogram hτ, ← faltingsElliptic_integral_cube_eq_torus f hf]
+  congr 1
+  funext x
+  rw [faltingsEllipticTorusCoord_real_add hτ.ne']
+  congr 1
+  funext i
+  fin_cases i <;> rfl
+
 end ArithCoh.Faltings.Elliptic

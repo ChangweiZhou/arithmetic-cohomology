@@ -179,6 +179,11 @@ theorem faltingsEllipticEigenfunction_laplacian {τ : ℂ} (hτ : τ.im ≠ 0) (
 /-- The Haar probability measure on `ℝ/ℤ` (as in Mathlib's `AddCircleMulti`). -/
 local instance : MeasureSpace UnitAddCircle := ⟨AddCircle.haarAddCircle⟩
 
+/-- The measure of the Hilbert basis below is the product of Haar probability measures. -/
+theorem faltingsEllipticTorus_volume_eq :
+    (volume : Measure (UnitAddTorus (Fin 2))) =
+      Measure.pi fun _ : Fin 2 => (AddCircle.haarAddCircle : Measure UnitAddCircle) := rfl
+
 /-- The index change `(n, m) ↦ (m, n)`, matching `φ_{n,m} = e_{(m,n)}`. -/
 def faltingsEllipticEigenIndex : ℤ × ℤ ≃ (Fin 2 → ℤ) where
   toFun p := ![p.2, p.1]
