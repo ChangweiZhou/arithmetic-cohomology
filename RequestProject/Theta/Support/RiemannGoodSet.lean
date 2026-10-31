@@ -1,6 +1,7 @@
 module
 
 public import RequestProject.Theta.Surface.FaltingsThetaVanishing
+public import Mathlib.Analysis.Normed.Module.Connected
 
 /-!
 # Riemann's theorem, layer R1 (continued): the parameter set `U = {e : θ(AJ(·) − e) ≢ 0}`
