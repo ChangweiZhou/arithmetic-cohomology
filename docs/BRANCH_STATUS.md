@@ -56,6 +56,26 @@ Consumer adapter `docs/consumer_patches/FaltingsModuliBoundaryCoefficientsOneCon
 cannot be stated at the canonical `N` until FRR defines `lambdaOmega`, `lambdaOmega2`,
 `thetaNorm`, `detNorm`.** See `docs/FALTINGS_NOETHER_MODULI_ROWS.md` § N12-C.
 
+## Claude worker A06 M5, 2026-10-31: FRR's statement from `omegaAdj ≅ Ω_{X_σ/ℂ}` and Kähler differentials of the chart rings
+
+Proved (axioms [propext, Classical.choice, Quot.sound]; receipt
+`verification/universal_weierstrass/RECEIPT_2026-10-31_A06M5_kaehler_trace_chart.txt`, audit
+`Verification/DeligneA06M5Audit.lean`), all in `Deligne/ComplexFibreKaehlerTraceChart.lean`:
+* `A06.isoRSec`, `isoRSec_sres`: an iso of `𝒪_X`-modules gives `R`-linear `RSec` isos commuting with `sres`.
+* `A06.affineKaehlerRSec`, `affineKaehlerRSec_sres`: `Ω_{Γ(W)/k} ≃ₗ[k] Γ(W, f.kaehler)` on an affine open
+  (from `kaehlerToSections_bijective_of_isAffineOpen`), with `b • da ↦ b|_{W'} • d(a|_{W'})` under restriction.
+* `A06.kaehler_addHom_ext`: additive maps out of `Ω_{A/k}` are determined on `b • da`.
+* `A06.KaehlerTraceChart.toTraceDualChart`, `A06.arakelovAlgebraicSerreDualityRank_of_kaehlerTraceChart`:
+  FRR's statement, verbatim, from `e : complexLine (omegaAdj C) ≅ (complexFibreMap C₀ σ).kaehler`, a
+  `SchemeP1Chart` (finite torsion-free charts), and `KaehlerTraceChart C σ Ch`: ℂ-linear isos
+  `Ω_{A₀/ℂ} ≃ trD x₀`, `Ω_{A₁/ℂ} ≃ trD y₁`, `Ω_{A₀₁/ℂ} ≃ TDH.hom01`, compatible on generators `b • da`.
+  `KaehlerTraceChart` mentions no sheaf: it is commutative algebra on the chart rings. FRR has `e` as
+  `omegaAdjKaehlerIso C σ hSmooth` (`rr/FaltingsRRActualGlobalIso.lean`). The theorem takes `e` as an
+  argument rather than importing it, so no fully-qualified name is duplicated.
+
+OPEN: (a) the `SchemeP1Chart` of `X_σ`; (b') `KaehlerTraceChart` for it, i.e. `Ω_B = 𝔇_{B/ℂ[x]}⁻¹ dx`.
+`arakelovAlgebraicSerreDualityRank_proof` (unconditional) is NOT provided.
+
 ## Claude worker A06 M4, 2026-10-31: FRR's statement from `π_* omegaAdj ≅ Hom(π_* 𝒪, ω_{ℙ¹})`, no chart triviality of `ω`
 
 Proved (axioms [propext, Classical.choice, Quot.sound]; receipt

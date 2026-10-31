@@ -62,7 +62,30 @@ Why this matters: M3's (b) asked for frames of `omegaAdj` on both `D₊(ℓ₀)`
 that is false in general, since `K_X` need not be equivalent to a divisor supported on a hyperplane
 section. Do not pursue chart triviality of `ω`. `PrincipalTraceDual`/`OmegaData.ofPrincipal` remain
 available for the special charts where it holds.
-**Remaining open, precisely.** (a) The choice of two linear forms `ℓ₀`, `ℓ₁` with no common zero
+**Proved (M5, receipt `verification/universal_weierstrass/RECEIPT_2026-10-31_A06M5_kaehler_trace_chart.txt`).**
+`A06.arakelovAlgebraicSerreDualityRank_of_kaehlerTraceChart` (`Deligne/ComplexFibreKaehlerTraceChart.lean`)
+proves FRR's statement from three arguments.
+1. `e : complexLine C₀ σ (omegaAdj C) ≅ (complexFibreMap C₀ σ).kaehler`. FRR already has this as
+   `ArithCoh.Jorgenson.OmegaAdjKaehler.omegaAdjKaehlerIso C σ hSmooth`, a proved theorem in
+   `rr/FaltingsRRActualGlobalIso.lean` (ported from `jorgenson/branch`). It is taken as an argument,
+   not imported. Porting the jorgenson closure into mumford under `RequestProject/Jorgenson/...`
+   would put a second copy of the same fully-qualified names into FRR's import graph.
+2. `Ch` with finite torsion-free charts, as (a) below.
+3. `KT : KaehlerTraceChart C σ Ch`. This is pure algebra on the chart rings: ℂ-linear isomorphisms
+   `Ω_{A₀/ℂ} ≃ trD x₀`, `Ω_{A₁/ℂ} ≃ trD y₁` and `Ω_{A₀₁/ℂ} ≃ TDH.hom01`. They must satisfy
+   `b01(ρ₀b • d(ρ₀a))(ρ₀c) = b0(b • da)(c)` and `b01(ρ₁b • d(ρ₁a))(ρ₁c) = x⁻² b1(b • da)(c)(x⁻¹)`.
+   The intended maps are `ω ↦ (c ↦ Tr(c·ω/dx))`, and `ω ↦ (c ↦ −Tr(c·ω/dy))` on `V` (the sign absorbs `dy = −x⁻²dx`).
+The sheaf plumbing is done here: `isoRSec` and `affineKaehlerRSec` (from
+`kaehlerToSections_bijective_of_isAffineOpen`), with restriction compatibility.
+**Remaining open after M5:** (a) as below, and (b') `KaehlerTraceChart` for that chart, i.e.
+`Ω_B = 𝔇_{B/ℂ[x]}⁻¹ dx` for each chart ring and its localization. (b) below is now reduced to (b').
+Route notes for (b'). Mathlib has `pow_sub_one_dvd_differentIdeal` (`P^{e−1} ∣ 𝔇`) and
+`traceForm_dualSubmodule_adjoin` / `conductor_mul_differentIdeal` (monogenic case) in
+`RingTheory/DedekindDomain/Different.lean`. Its unramified criteria (`not_dvd_differentIdeal_of_isCoprime`)
+assume a finite residue field, so they do not apply over `ℂ`. The exact tame exponent `v_P(𝔇) = e − 1` is not in Mathlib.
+What remains is `v_P(dx/dπ) = e − 1` for a local parameter `π`, together with the fact that `Ω_{B_P}` is free
+on `dπ` (smoothness).
+**Remaining open before M5, precisely.** (a) The choice of two linear forms `ℓ₀`, `ℓ₁` with no common zero
 on `X_σ` makes `U = D₊(ℓ₀)`, `V = D₊(ℓ₁)` and `x = ℓ₁/ℓ₀`. What must still be proved is that
 `Γ(X_σ ∩ D₊(ℓ₀))` is finite over `ℂ[x]`, i.e. that the projection is finite (proper +
 quasi-finite), and that it is torsion-free, which follows from reducedness under `hSmooth` when
@@ -91,7 +114,7 @@ FRR uses it to prove GAGA in degree 1, so the analytic duality route is circular
 Each takes one structure argument, `ComplexFibreSerreModel C σ` or `ComplexFibreP1CoverModel C σ`.
 That argument is the open input (temporary scaffolding, not a proof). FRR can close their Prop
 with `exact arakelovAlgebraicSerreDualityRank_of_p1CoverModel C σ M` once an `M` exists.
-No unconditional `arakelovAlgebraicSerreDualityRank_proof` exists (still true after M4).
+No unconditional `arakelovAlgebraicSerreDualityRank_proof` exists (still true after M5).
 
 **What is missing for an unconditional proof (route analysis).**
 1. FRR's Prop has **no smoothness hypothesis**. So `X_σ` is an arbitrary projective LCI curve over

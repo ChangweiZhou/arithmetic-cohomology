@@ -1,0 +1,30 @@
+# Receipt (A06, targeted: listed modules' oleans deleted and rebuilt; imports covered by lake)
+date_utc: 2026-10-31T15:31:51Z
+git_head_before_commit: 5447989f4084e866661b18f3e4fca47af9554ea2
+lean: Lean (version 4.28.0, x86_64-unknown-linux-gnu, commit 7e01a1bf5c70fc6167d49c345d3bf80596e9a79b, Release)
+lake: Lake version 5.0.0-src+7e01a1b (Lean version 4.28.0)
+mathlib checkout HEAD: 8f9d9cff6bd728b17a24e163c9402775d9e6a365
+
+## sha256 of checked sources
+f798ccd63b45309361c908e43a0ad7fa2b0b7d5ff5582fcb728c8b9caa9818f8  RequestProject/Deligne/ComplexFibreKaehlerTraceChart.lean
+0c1d5c201c0afb08048debf82b49a61e2055fcd05135b5949be765aab856fd34  Verification/DeligneA06M5Audit.lean
+
+## command 1: lake build RequestProject.Deligne.ComplexFibreKaehlerTraceChart
+Build completed successfully (8295 jobs).
+exit_code: 0
+
+## command 2: lake env lean Verification/DeligneA06M5Audit.lean
+'ArithCoh.Deligne.A06.isoRSec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.A06.isoRSec_sres' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.A06.affineKaehlerRSec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.A06.affineKaehlerRSec_sres' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.A06.kaehler_addHom_ext' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.A06.SchemeP1Chart.aff01' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.A06.KaehlerTraceChart.toTraceDualChart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.A06.arakelovAlgebraicSerreDualityRank_of_kaehlerTraceChart' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+exit_code: 0
+
+## source scan: grep -nwE sorry|admit|axiom|unsafe|implemented_by|native_decide (lines containing #print axioms removed)
+(no matches)
