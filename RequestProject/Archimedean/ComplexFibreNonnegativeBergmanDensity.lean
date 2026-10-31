@@ -38,7 +38,7 @@ theorem complexLinearFunctional_orthonormalBasis_energy_independent
   have hf (x : E) : ⟪v, x⟫_ℂ = f x := by
     calc
       _ = ∑ a : ι, f (b a) * ⟪b a, x⟫_ℂ := by
-        simp [v, sum_inner, inner_smul_left]
+        simp [v, sum_inner, inner_smul_left, mul_comm]
       _ = f (∑ a : ι, ⟪b a, x⟫_ℂ • b a) := by
         rw [map_sum]
         apply Finset.sum_congr rfl

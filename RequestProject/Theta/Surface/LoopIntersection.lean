@@ -91,6 +91,7 @@ def innerDual (P : ChartPartition S) : holForms S →ₗ[ℝ] (holForms S →ₗ
     change formInner S P ω ((r : ℂ) • ν) = r • formInner S P ω ν
     rw [formInner_smul_right, conj_ofReal, real_smul]
 
+set_option synthInstance.maxHeartbeats 200000 in
 theorem innerDual_bijective (P : ChartPartition S) : Function.Bijective (innerDual P) := by
   haveI := holForms_finiteDimensional (S := S)
   haveI : FiniteDimensional ℝ (holForms S) := Module.Finite.trans ℂ (holForms S)
