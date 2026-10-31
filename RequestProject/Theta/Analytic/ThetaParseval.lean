@@ -156,7 +156,7 @@ theorem integral_norm_sq_riemannTheta_cube (hΩ : (Ω.map Complex.im).PosDef) (w
   apply Complex.ofReal_injective
   have h : ∀ z : ℂ, ((‖z‖ ^ 2 : ℝ) : ℂ) = z * conj z := fun z => by
     rw [Complex.mul_conj, Complex.normSq_eq_norm_sq]
-  rw [← integral_ofReal, Complex.ofReal_tsum]
+  rw [← integral_complex_ofReal, Complex.ofReal_tsum]
   simp_rw [h]
   exact integral_mul_conj_riemannTheta hΩ w
 

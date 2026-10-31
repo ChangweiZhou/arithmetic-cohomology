@@ -1,0 +1,61 @@
+import RequestProject.Theta.Analytic.ThetaMetricIntegral
+import RequestProject.Theta.Analytic.Inversion
+import RequestProject.Theta.Surface.HodgeRank
+import RequestProject.Theta.Surface.JunkFree
+import RequestProject.Theta.Surface.FiniteDimensional
+import RequestProject.Theta.Surface.AtlasIndependence
+import RequestProject.Theta.Surface.PartitionIndependence
+
+/-! Axiom audit for milestone M8a (theta T2–T5, D01 analytic half, D02).
+Not a `module`: `#print axioms` is not allowed in module files. -/
+
+-- T2: Jacobian and theta divisor
+#print axioms ArithCoh.Theta.mem_periodLattice_iff
+#print axioms ArithCoh.Theta.linearIndependent_periodGen
+#print axioms ArithCoh.Theta.periodLattice_discreteTopology
+#print axioms ArithCoh.Theta.periodLattice_isZLattice
+#print axioms ArithCoh.Theta.Jac.compactSpace
+#print axioms ArithCoh.Theta.Jac.t2Space
+#print axioms ArithCoh.Theta.Jac.complexManifold
+#print axioms ArithCoh.Theta.riemannTheta_add_periodLattice
+#print axioms ArithCoh.Theta.mk_mem_thetaDivisor_iff
+#print axioms ArithCoh.Theta.thetaDivisor_isClosed
+#print axioms ArithCoh.Theta.thetaDivisor_ne_univ
+#print axioms ArithCoh.Theta.thetaDivisor_neg
+-- D01 (analytic half): inversion
+#print axioms ArithCoh.Theta.riemannTheta_inversion_unique
+#print axioms ArithCoh.Theta.thetaInversionFormula_of_unique
+-- D02: the theta metric
+#print axioms ArithCoh.Theta.thetaNorm_add_periodLattice
+#print axioms ArithCoh.Theta.continuous_thetaNormJac
+#print axioms ArithCoh.Theta.thetaNormJac_eq_zero_iff
+#print axioms ArithCoh.Theta.thetaWeight_add
+#print axioms ArithCoh.Theta.integral_norm_sq_riemannTheta_cube
+#print axioms ArithCoh.Theta.integral_exp_neg_two_pi_quad
+#print axioms ArithCoh.Theta.integral_cube_tsum_translate
+#print axioms ArithCoh.Theta.integral_thetaNorm_sq
+#print axioms ArithCoh.Theta.integral_thetaNormJac_sq
+-- T3: forms and periods on the atlas
+#print axioms ArithCoh.Theta.holForms_finiteDimensional
+#print axioms ArithCoh.Theta.genus_eq_of_compatible
+#print axioms ArithCoh.Theta.exists_chartPartition
+#print axioms ArithCoh.Theta.formInner_self
+#print axioms ArithCoh.Theta.formInnerSelfReal_pos
+#print axioms ArithCoh.Theta.eq_zero_of_formInner_self_eq_zero
+#print axioms ArithCoh.Theta.formInner_indep
+#print axioms ArithCoh.Theta.holFormsEquivQuotient
+#print axioms ArithCoh.Theta.period_holForm_chart_invariant
+-- T4: bilinear relations
+#print axioms ArithCoh.Theta.SymplecticMarking.aPeriods_injective
+#print axioms ArithCoh.Theta.SymplecticMarking.genus_le_card
+#print axioms ArithCoh.Theta.periodMatrix_eq_of_isNormalized
+#print axioms ArithCoh.Theta.IsNormalizedPeriodMatrix.isSymm
+#print axioms ArithCoh.Theta.IsNormalizedPeriodMatrix.im_posDef
+#print axioms ArithCoh.Theta.riemannBilinear_of_card
+#print axioms ArithCoh.Theta.genusEqMarkingCard_iff_riemannBilinear
+#print axioms ArithCoh.Theta.periodLattice_eq_span_loopPeriods
+-- T5: genus = rank of the marking, modulo the isolated Hodge–Weyl input
+#print axioms ArithCoh.Theta.card_le_genus_of_harmonicPeriodsExist
+#print axioms ArithCoh.Theta.genusEqMarkingCard_of_harmonicPeriodsExist
+#print axioms ArithCoh.Theta.riemannBilinear_of_harmonicPeriodsExist
+#print axioms ArithCoh.Theta.genusEqMarkingCard_iff_harmonicPeriodsExist
