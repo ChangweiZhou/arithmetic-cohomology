@@ -1,0 +1,24 @@
+{
+ "slug": "bilinear",
+ "date": "20261031",
+ "base": "808ba6e7bac772c05eab9edddc18008641ff359a",
+ "scope": "Genus of the plumbed genus-2 fibre is 2; period symmetry and area identity from a real area matrix; reduction of the genus-2 marking to a Hodge decomposition on the fibre plus Codex's four loops forming a Z-basis of the period lattice with intersection matrix near the standard one.",
+ "hypotheses": "Hodge decomposition on the plumbed fibre, Z-basis property of the loops, and intersection-matrix asymptotics remain hypotheses (PZ1HodgeBasis).",
+ "audit_command": "lake env lean Verification/JorgensonBilinearAudit.lean",
+ "sources": {
+  "RequestProject/Jorgenson/Degeneration/PairZeroFibreMarking1Bilinear.lean": "d5c7160b4c9c41c7d3e8d506b2a9960b9d53f9c841ee79ca46c9137f38e16732",
+  "Verification/JorgensonBilinearAudit.lean": "20a6078be0fcc1dba5d971fc3f66067b6b9959a21c6a7ff4824d476985885def"
+ },
+ "axiom_gate": {
+  "gate": "listed_axiom_receipts",
+  "expected_count": 15,
+  "observed_count": 15,
+  "missing": {},
+  "unexpected": {},
+  "violations": [],
+  "lean_errors": false,
+  "passed": true,
+  "scope": "Only declarations explicitly listed in the audit source."
+ },
+ "passed": true
+}

@@ -720,3 +720,12 @@ Sizes: S ≲ 1 day; M = a few days; L = 1–3 weeks; XL = beyond that.
 (ν/4)·diag(1,−1)). So `annulus_R_eq_smul_annulusDtNOp` and
 `ClosedSplitting.R_eq_add_smul_annulusDtNOp` are vacuous and must not be used. Repair: weaken
 `FormData` coercivity to `ker γ` (preferred), or move the twist term to the outside piece.
+
+### Genus-2 fibre marking of the (2,1) pair (2026-10-31)
+`pairZeroSyncFayCore_I₀Prop` is proved. `I₁Prop` reduces (`pairZeroSyncFayCore_I₁Prop_of_fay`) to
+Fay period symmetry, the area identity on the Fay basis and lattice periods, and further
+(`pairZeroSyncFayCore_I₁Prop_of_hodge_basis`) to a Hodge decomposition on the plumbed fibre plus
+Codex's loops being a symplectic ℤ-basis. The theta package does not derive the bilinear relations
+for prescribed loops, and porting the X_σ Hodge theory to an abstract atlas is ~100k+ lines of
+elliptic theory. Preferred route: a direct Stokes computation on the plumbed surface (torus
+exterior + neck), using `formWedge_dForm_eq_zero` and a Hodge-free `formWedge_Jform`.
