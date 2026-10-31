@@ -101,6 +101,17 @@ principal maximal ideal, because `P/P² ≅ Ω ⊗ κ(P)` has dimension 1. So `B
 (ii) Jacobian condition as above. (iii) Define `Φ` globally as `c ↦ Tr_{L/K}(c ω/dx)`; its values lie in
 `ℂ[x]` and it is bijective after localizing at every `𝔪`, by (i), (ii) and M6. (iv) `h0`, `h1`: trace
 commutes with the localization at `x`, and `dy = −x⁻² dx`. A hypothesis `hΩ` for `ℂ[x]_𝔪` and `ℂ[x^±]` is needed (localization of `polynomial_D_eq`).
+**Handoff after M7 (open items, exact).** Scaffolding hypotheses that are still open:
+`hcyc` (cyclicity of `Ω/PΩ`) in `kaehlerDualLoc`, and the arguments `Ch` and `KT` of
+`arakelovAlgebraicSerreDualityRank_of_kaehlerTraceChart`. `e` is supplied by FRR.
+Next actions, in order:
+1. `hcyc` from `Ω_{B_s}` free of rank 1 for `s ∉ P`. Use Mathlib's
+   `Algebra.IsStandardSmoothOfRelativeDimension` (rank of `Ω`) and `KaehlerDifferential.isLocalizedModule_map`.
+2. Step (i), local monogenicity (`B_𝔪 ≅ T[X]/(f)`, `T = ℂ[x]_𝔪`). The largest piece.
+3. Step (iii), gluing: the intrinsic `D : B → L` with `D x = 1` (unique because `f'(θ)` is a unit in `L`),
+   `Φ(ω)(c) = Tr_{L/K}(c Dω)`, and `Algebra.trace` commuting with localization.
+4. Step (iv), `h0`/`h1` for `KaehlerTraceChart`.
+5. (a) the chart; then (c).
 **Remaining open after M5:** (a) as below, and (b') `KaehlerTraceChart` for that chart, i.e.
 `Ω_B = 𝔇_{B/ℂ[x]}⁻¹ dx` for each chart ring and its localization. (b) below is now reduced to (b').
 Route notes for (b'). Mathlib has `pow_sub_one_dvd_differentIdeal` (`P^{e−1} ∣ 𝔇`) and
