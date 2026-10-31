@@ -1213,3 +1213,36 @@ Remaining for the constancy theorem, in order:
      Green and det terms must cancel it.
 (3) order matching at the finitely many bad points (`RiemannVanishingMult`, zeros of det at the P_l, log|z−w| singularities).
 (4) constancy (`chartHarmonic_const`, built) in each variable ⇒ `FaltingsDeltaSpec` instance.
+
+### Status (follow-up 26, theta lane) and CONTINUATION NOTE for the next worker (D04 constancy)
+
+Built this round (lb.sh OK, no sorry/axiom; AuditTheta7 27 decls, 89 s, standard axioms):
+- (2b) `Surface/FaltingsDeltaGreen.lean`: **`laplacian_log_multiplicativeGreen_partition_pole`** (pole variable, via
+  `complexFibreMultiplicativeGreen_reciprocity`), next to `laplacian_log_multiplicativeGreen_partition` (free variable):
+  both give Δ log G = −2π A_k/V in a partition chart, off the other point.
+- (2c, calculus) `Analytic/DiagonalLaplacian.lean`: **`diagLaplacian_eq`**: Δ(z ↦ H(z,z)) = Δ₁H + Δ₂H + 2(H_{xu} + H_{yv}) for C² H;
+  `H_{xu} + H_{yv}` = Re(4·`arakelovMixedWirtinger` H).
+
+Built inputs to use (all on X_σ):
+- θ: `NondegChainMarking.laplacian_log_thetaNormJac_abelJacobi` (curvature of φ*‖θ‖ = −2π·(Y⁻¹-form on (ω_j(z)))),
+  `formInner_normalizedBasis` (Gram of the A-normalised basis = Im Ω, so Y⁻¹-form = Σ|ω_ON|² for formInner-ON bases).
+- Green: the two partition-chart Laplacians above; `faltingsElliptic_fibrePotential_chart_laplacian` for any frame chart.
+- Arakelov metric on Ω¹: `arakelovGreenDiagonalRegularization_holds` (in the chart `arakelovOmegaChart x`:
+  log G(z,w) = log|w−z| + H(z,w), H jointly C^∞ near the diagonal), `arakelovGreenBergmanIdentity_holds`
+  (`arakelovMixedWirtinger H (z,w) = (π/2) Σ_a b_a(z) conj b_a(w)` for an ON basis b of
+  `ComplexFibreHolomorphicOneFormEnergySection`), `arakelovMuAr` (rr/FaltingsArakelovAdmissibleOmegaFinal.lean,
+  for LCI curves `C.toProjectiveFlatRelativeCurve`, needs `hGI`, `0 < genus`).
+- Constancy: `chartHarmonic_const` (Surface/HarmonicConstant.lean). Classical inputs: `RiemannClassical` (unchanged),
+  `RiemannVanishingMult` (Surface/FaltingsThetaVanishing.lean).
+Next steps (in this order):
+1. Define on X_σ (rr/ file, since arakelovMuAr lives in rr/): `‖dz_x‖_Ar(z) := exp(−H(z,z))` in `arakelovOmegaChart x`, and the
+   concrete `detNorm Pt := |det(ω_j(P_l))| · Π_l ‖dz‖_Ar(P_l)` for a formInner-ON basis ω, with the chart change between
+   `arakelovOmegaChart x` and the partition chart k (factor |τ′|: harmonic, cancels with the chart change of det).
+   Check chart independence of the definition (Jacobian factors cancel).
+2. Laplacian of −log‖dz‖_Ar: by `diagLaplacian_eq`, Δ₁H = Δ₂H = −2πA/V (Green Laplacian minus the harmonic log|w−z|, extended to
+   the diagonal by continuity of D²H) and the mixed term = (π/2)·4·Σ|b_a|² ⇒ Δ(−H(z,z)) = 4πA/V − 4π Σ|b_a(z)|².
+3. Coefficient check at A = arakelovMuAr (expected A/V = Σ|b_a|²/g; relate energy-section ON basis to formInner ON basis, factor
+   conventions!): Δ_{P_k} log F = −2πB + (−4πA/V + 4πB) + 2πA/V − 2π(g−1)A/V ... must vanish; get the exact constants first.
+4. Order matching at bad points: θ (RiemannVanishingMult), det zeros at P_l (antisymmetry), Green log|z−w|; show log F is locally
+   C² and harmonic in each P_k on all of X; then `chartHarmonic_const` per variable ⇒ F constant on the general set ⇒ instance of
+   d5 `FaltingsDeltaSpec` (`exists_general` from `xSigmaThetaNormPic_exists_pos` + open dense general-position set).
