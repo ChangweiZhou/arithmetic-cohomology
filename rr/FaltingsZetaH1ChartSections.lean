@@ -20,7 +20,7 @@ set_option autoImplicit false
 open AlgebraicGeometry CategoryTheory NumberField Module IntermediateField
 open ArithCoh.Curves ArithCoh.Archimedean ArithCoh.Faltings.Calculus ArithCoh.Archimedean.H1BaseChange
 open ArithCoh.Faltings.RiemannRochConstruction ArithCoh.Faltings.CanonicalCartier
-open ArithCoh.Deligne ArithCoh.Deligne.FRR ArithCoh.Deligne.A06
+open ArithCoh.Deligne ArithCoh.Deligne.FRR ArithCoh.Deligne.A06 ArithCoh.RelativeCanonical
 open scoped Classical TensorProduct
 
 namespace ArithCoh.Faltings.Zeta

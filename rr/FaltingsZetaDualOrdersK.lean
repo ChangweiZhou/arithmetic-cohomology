@@ -121,7 +121,7 @@ theorem frrZ_hD0 (d : RR.Prime C →₀ ℤ) {V : C.X → C.X.Opens} (hxV : ∀ 
   haveI := frrZ_A1_dedekind C hregular hdim σ hSmooth hGI
   obtain ⟨V', hxV', ⟨B'⟩⟩ := frrZ_divisorCover C hregular hdim (frrZKappaFRR C hregular hdim σ hSmooth hGI - d).support
   rw [faltingsZetaH0_eq_finrank_generic C hregular hdim _ hxV' B']
-  congr 1
+  refine congrArg (fun S : Submodule K C.X.functionField => finrank K S) ?_
   ext z
   by_cases hz : z = 0
   · subst hz; simp only [Submodule.zero_mem]
