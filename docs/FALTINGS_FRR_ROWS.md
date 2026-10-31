@@ -1126,6 +1126,29 @@ Done (pushed): Z15S ((R4) algebra), Z15T ((R3) step 6). `hdual` NOT yet discharg
     `zd_subalgebra_isFractionRing`, **`zdFracOf`** ((G3): `Aᵢ`-stable `K`-subspace with `c·M ⊆ Aᵢ`, `c ≠ 0`, as a fractional
     ideal; `zdFracOf_coe`, `zdFracOf_ne_zero`; `Aᵢ·Iᵢ ⊆ Iᵢ` is `frrZK_span_ratOn_germ_mul`, `c` from `frrZK_span_ratOn_bound`).
 
+- Compiled (milestone Z15V, receipt `verification/universal_weierstrass/RECEIPT_2026-10-31_Z15V_chart_dual.txt`, audit
+  `Verification/DeligneZ15ChartDualAudit.lean`, standard axioms), Mathlib + our tree only — (R4) composed:
+  - `ZKAffinePlaces.lean` ((G2) local): `frrZPsi : A →+* O_{X,q}`, `frrZPrimeOf = A ∩ 𝔪_q`, `frrZ_mem_primeIdealOf_iff`,
+    **`frrZ_stalk_isLocalization`** (`O_{X,q} = A_{P_q}` from `IsAffineOpen.isLocalization_stalk`), **`frrZ_mem_stalk_iff`**,
+    `frrZPrimeOf_ne_bot`; abstract in `W` affine, `S ⊆ Γ(W)`, `A = {g s/g t : t ∈ S}`.
+  - `ZKAffinePlacesEquiv.lean` ((G2)): `frrZChartPts`, `frrZChartPlace_injective` (`IsAffineOpen.fromSpec_primeIdealOf`),
+    `frrZChartPlace_surjective` (`q = fromSpec (g⁻¹ v)`; codimension one because `O_{X,q} = A_v` is a DVR), **`frrZChartPlaceEquiv`**,
+    `frrZChartPlace_mem_stalk_iff`, `frrZChartPlace_stalk_dvr`, **`frrZChartPlace_ord`**.
+  - `ZKChartPlacesK.lean`: `frrZConstSub`, **`frrZ_horizontal_iff_const`**, **`frrZ_mem_span_germ_iff_const`**, `frrZKA0/A1_mem_iff`,
+    **`frrZKPlaceEquiv0/1`**, **`frrZKPlace0/1_ord`** ((G2) on `V₀`, `V₁` with `U = {q : RR.Prime C | (C.f q.1).asIdeal = ⊥ ∧ q.1 ∈ Vᵢ}`).
+  - `ZKChartKappa.lean` (moved from `ZKChartDedekind`, restated with explicit exponents): **`zdChart0Kappa`**, **`zdChart1Kappa`**,
+    `_support_finite`, `zd_chart0_places`/`zd_chart1_places` (`… ↔ ∀ u, δ u − zdChartᵢKappa u ≤ ord u z`).
+  - `ZKChartLatticeK.lean` ((G3)): **`frrZK_lattice_fractionalIdeal`**.
+  - `ZKChartKappaK.lean`: `frrZKConstUnit`, `frrZPts`, `frrZKA0/A1_isFractionRing` (instances), `frrZKOrd`,
+    `frrZK_chart_integrallyClosed`, **`frrZKA0_isDedekindDomain`**, **`frrZKA1_isDedekindDomain`**, `frrZK_ord0/1`, **`frrZKKappa0/1`**,
+    **`frrZKKappa`** (`zdKappa`; depends on the charts and FRR's `div`, not on `d`).
+  - `ZKChartDualK.lean`: **`frrZK_chart0_dual`**, **`frrZK_chart1_dual`**, **`frrZK_dual_places_iff`** (for `z ≠ 0`:
+    `z ∈ zdTrDual0 xE I₀(d) ⊓ zdTrDual1 xE I₁(d) ↔ ∀ q, (C.f q.1).asIdeal = ⊥ → 0 ≤ (κ − d) q + div z q`).
+  FRR inputs (named hypotheses, instantiated in `docs/consumer_patches/FaltingsZetaDualOrdersK.lean`, uncompiled): `div =
+  RR.actualRRFiniteOrdDivisor C hregular`, `hdmul` (`_mul`), `hdmem` (`frrZ_ordAt_mem_stalk`, `frrZ_ordAt_nonneg_of_stalk`), `hdnormal`
+  (`frrZ_mem_stalk_of_ord_nonneg`), `hc0`/`hch`/`hcv` (constants), `hpres` (`frrCanonicalOrdFun_spec`), `hdvr` (`frrCanonical_stalk_dvr`),
+  `hDφ` (`frrZ_ordAt_phi`), `hgt` (`frrZ_hgtD`).
+
 ## M5b-CPU · `ArakelovComplexPointUniformizer C` (rr/FaltingsArakelovAlgebraicMeromorphicLocalFormPoints.lean:312 at gifted-allen f77213dcd) — PROVED (worker wF3)
 
 FRR statement: for every complex point `y` of `X_σ`, open `U ∋ x = arakelovComplexPointCenter C σ y` and `π ∈ Γ(U, O)` with

@@ -1,0 +1,142 @@
+# Receipt (targeted: the listed modules' oleans were deleted and rebuilt)
+date_utc: 2026-10-31T22:35:28Z
+git_head_before_commit: 2125f9d8a7485ca06dc57e3df00cd8a31d9177b9
+lean: Lean (version 4.28.0, x86_64-unknown-linux-gnu, commit 7e01a1bf5c70fc6167d49c345d3bf80596e9a79b, Release)
+lake: Lake version 5.0.0-src+7e01a1b (Lean version 4.28.0)
+mathlib checkout HEAD: 8f9d9cff6bd728b17a24e163c9402775d9e6a365
+
+## sha256 of checked sources
+4d410288468db4b3bf5f22235dfe7700db5c6fe2ada2233b18a9b18357e35b67  RequestProject/Deligne/FRR/ZKChartDedekind.lean
+11f04616719696ef68f8a64a6f873d7c9aae24a56abc7b4911ddeeea815fdf7e  RequestProject/Deligne/FRR/ZKChartKappa.lean
+6a6fdec7f94da617e57ceb3226c5cb5f4077b39316e5c048bc4c4882bb43e511  RequestProject/Deligne/FRR/ZKAffinePlaces.lean
+873928b8dbe9ddf5b2d588735a33470e0bda403415829c9a328cc4c06ffdf4d4  RequestProject/Deligne/FRR/ZKAffinePlacesEquiv.lean
+19afdcf97ec2816a94bace3a53a5253e964a34a20eda0b901b7bd140e6cb4b32  RequestProject/Deligne/FRR/ZKChartPlacesK.lean
+d16049dfb54457b1d2df934bf4c2a705c2a05f4d1e08909a4f5365ec51269b6c  RequestProject/Deligne/FRR/ZKChartLatticeK.lean
+2e949899c52de917126953f64b4ce126d68e0a55a0b54162461343b469f2535f  RequestProject/Deligne/FRR/ZKChartKappaK.lean
+8f660ad1eaf8ce8f562bfd144f47395bc74f9edb0065eeb227d2e64470d92c66  RequestProject/Deligne/FRR/ZKChartDualK.lean
+44a9a0077cdc746221d2bcdcb6f8e9a45717b775d4532f2ad14746213aee0364  Verification/DeligneZ15ChartDualAudit.lean
+
+## command: lake build RequestProject.Deligne.FRR.ZKChartDedekind
+✔ [8075/8075] Built RequestProject.Deligne.FRR.ZKChartDedekind (11s)
+Build completed successfully (8075 jobs).
+exit_code: 0
+
+## command: lake build RequestProject.Deligne.FRR.ZKChartKappa
+✔ [8076/8076] Built RequestProject.Deligne.FRR.ZKChartKappa (19s)
+Build completed successfully (8076 jobs).
+exit_code: 0
+
+## command: lake build RequestProject.Deligne.FRR.ZKAffinePlaces
+✔ [2764/2764] Built RequestProject.Deligne.FRR.ZKAffinePlaces (6.5s)
+Build completed successfully (2764 jobs).
+exit_code: 0
+
+## command: lake build RequestProject.Deligne.FRR.ZKAffinePlacesEquiv
+✔ [2872/2872] Built RequestProject.Deligne.FRR.ZKAffinePlacesEquiv (6.7s)
+Build completed successfully (2872 jobs).
+exit_code: 0
+
+## command: lake build RequestProject.Deligne.FRR.ZKChartPlacesK
+✔ [8348/8348] Built RequestProject.Deligne.FRR.ZKChartPlacesK (10s)
+Build completed successfully (8348 jobs).
+exit_code: 0
+
+## command: lake build RequestProject.Deligne.FRR.ZKChartLatticeK
+✔ [8355/8355] Built RequestProject.Deligne.FRR.ZKChartLatticeK (9.7s)
+Build completed successfully (8355 jobs).
+exit_code: 0
+
+## command: lake build RequestProject.Deligne.FRR.ZKChartKappaK
+✔ [8377/8377] Built RequestProject.Deligne.FRR.ZKChartKappaK (14s)
+Build completed successfully (8377 jobs).
+exit_code: 0
+
+## command: lake build RequestProject.Deligne.FRR.ZKChartDualK
+✔ [8378/8378] Built RequestProject.Deligne.FRR.ZKChartDualK (12s)
+Build completed successfully (8378 jobs).
+exit_code: 0
+
+## command: lake env lean Verification/DeligneZ15ChartDualAudit.lean
+'ArithCoh.Deligne.FRR.zdChartAlgE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.zdChartAlgF' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.zd_chart_towerE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.zd_chart_towerA' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.zd_chart_gen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.zd_chart_isFractionRing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.zd_chart_isIntegralClosure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.zd_chart_isDedekindDomain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.zd_chart0_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.zd_chart0_gen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.zd_chart1_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.zd_chart1_coe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.zd_chart1_gen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.zd_chart0_isDedekindDomain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.zd_chart1_isDedekindDomain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.zdChart0Kappa' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.zdChart0Kappa_support_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.zd_chart0_places' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.zdChart1Kappa' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.zdChart1Kappa_support_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.zd_chart1_places' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZ_germ_mem_A' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZ_A_le_stalk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZPsiFun' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZPsiFun_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZPsi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZPsi_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZPsi_germ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZPrimeOf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZPrimeOf_isPrime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZ_mem_primeIdealOf_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZ_stalk_isLocalization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZ_mem_stalk_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZPrimeOf_ne_bot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZChartPts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZChartPlace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZChartPlace_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZ_const_isUnit_A' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZChartPlace_surjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZChartPlaceEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZChartPlace_mem_stalk_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZChartPlace_stalk_dvr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZChartPlace_ord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZConstSub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZ_germ_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZ_horizontal_iff_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZ_germ_constSub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZ_constSub_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZ_mem_span_germ_iff_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZKA0_mem_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZKA1_mem_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZKPlaceEquiv0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZKPlaceEquiv1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZKPlace0_ord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZKPlace1_ord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZK_lattice_fractionalIdeal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZKConstUnit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZPts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZKA0_isFractionRing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZKA1_isFractionRing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZKOrd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZK_chart_integrallyClosed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZKA0_isDedekindDomain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZKA1_isDedekindDomain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZKKappa0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZKKappa1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZK_ord0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZK_ord1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZKKappa0_support_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZKKappa1_support_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZKKappa' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZK_chart0_dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZK_chart1_dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZK_dual_places_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit_code: 0
+
+## source scan: grep -nwE sorry|admit|axiom|unsafe|implemented_by|native_decide (lines containing #print axioms removed)
+(no matches)
+
+## axiom check: every '#print axioms' line is within [propext, Classical.choice, Quot.sound]
+(all within)
+count: 74 of 74
+overall: PASS

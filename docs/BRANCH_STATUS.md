@@ -20,6 +20,18 @@ Updated 2026-10-28 for `codex/mumford-branch` (newest entry first; the 2026-10-1
 This page is the branch's current navigation and proof-boundary summary;
 dated reports remain historical evidence.
 
+## Claude worker wF1, 2026-10-31: Z15V, (R4) composed: places of the charts (G2), κ, `I₀ᵛ ∩ x⁻²I₁ᵛ` by orders (row Z15 `hdual`)
+
+Proved (standard axioms; receipt `verification/universal_weierstrass/RECEIPT_2026-10-31_Z15V_chart_dual.txt`, audit
+`Verification/DeligneZ15ChartDualAudit.lean`), `Deligne/FRR/{ZKAffinePlaces,ZKAffinePlacesEquiv,ZKChartPlacesK,ZKChartKappa,ZKChartLatticeK,
+ZKChartKappaK,ZKChartDualK}.lean` (+ `ZKChartDedekind` restated; Mathlib + our tree): **`frrZ_stalk_isLocalization`** (`O_{X,q} = A_{A∩𝔪_q}`
+for `q` horizontal in an affine `W`), **`frrZChartPlaceEquiv`** (`{q ∈ W horizontal, dim O_{X,q} = 1} ≃ HeightOneSpectrum A`),
+**`frrZChartPlace_ord`** (a presentation `z = wϖᵏ` in `O_{X,q}` has `zdOrd (π q) z = k`), `frrZKPlaceEquiv0/1`, **`frrZKA0/A1_isDedekindDomain`**,
+**`frrZKKappa`** (`κ : RR.Prime C →₀ ℤ`, independent of `d`), **`frrZK_lattice_fractionalIdeal`**, **`frrZK_chart0_dual`/`frrZK_chart1_dual`**,
+**`frrZK_dual_places_iff`** (`z ∈ I₀(d)ᵛ ∩ x⁻²I₁(d)ᵛ ↔ (κ − d) + div z ≥ 0` at all horizontal primes). FRR's order facts enter as named
+hypotheses (`hdmem`, `hdnormal`, `hc0/hch/hcv`, `hpres`, `hdvr`, `hDφ`), each an existing FRR/adapter lemma; adapter
+`docs/consumer_patches/FaltingsZetaDualOrdersK.lean` (uncompiled) instantiates them and states `frrZ_hD0`. `hdual` still needs (R3) steps 1, 3–5.
+
 ## Claude worker wF1, 2026-10-31: Z15U, chart places and the geometric inputs G0, G1, G3, G4 and (R3) step 2 (row Z15 `hdual`)
 
 Proved (standard axioms; receipt `verification/universal_weierstrass/RECEIPT_2026-10-31_Z15U_chart_places.txt`, audit
