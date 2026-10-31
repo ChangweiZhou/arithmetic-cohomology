@@ -72,10 +72,10 @@ theorem faltingsRRCor_pi_closedBall {ι : Type*} [Fintype ι] {Y : ι → Type*}
     [∀ i, MeasurableSpace (Y i)] {ν : ∀ i, Measure (Y i)} [∀ i, IsFiniteMeasure (ν i)]
     {H : ∀ i, Y i → Y i → ℝ} (hH : ∀ i, ∀ x y, x ≠ y → 0 < H i x y) {r : ℕ}
     (S : ∀ i, FaltingsT2VolumeData (ν i) (H i) r) :
-    haveI := fun i => (S i).vol_isAddHaar (hH i)
     (Measure.pi fun i => (S i).vol) (closedBall (0 : ι → EuclideanSpace ℂ (Fin r)) 1) =
       ∏ i, ENNReal.ofReal (faltingsT2Volume (ν i) (H i) (S i)) := by
   haveI := fun i => (S i).vol_isAddHaar (hH i)
+  haveI : ∀ i, SigmaFinite (S i).vol := fun i => inferInstance
   rw [closedBall_pi _ zero_le_one, Measure.pi_pi]
   exact Finset.prod_congr rfl fun i _ => faltingsRRCor_vol_closedBall (hH i) (S i)
 

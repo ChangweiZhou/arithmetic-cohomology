@@ -128,4 +128,42 @@ theorem normFormula_maximal_superset_finite {A : Type*} [CommRing A] (I : Ideal 
     exact MaximalSpectrum.ext h'
   exact Set.Finite.of_finite_image (Set.toFinite _) hinj
 
+section Sign
+variable {O : Type*} [CommRing O] [IsDomain O] [UniqueFactorizationMonoid O]
+
+/-- In a UFD, a height-one prime containing `α` misses every `β` coprime to `α`. -/
+theorem normFormula_not_mem_of_relPrime (Q : Ideal O) [Q.IsPrime] (hQ : Q.height = 1)
+    {α β : O} (hα : α ≠ 0) (hrel : IsRelPrime α β) (hαQ : α ∈ Q) : β ∉ Q := by
+  intro hβQ
+  have hQ0 : Q ≠ ⊥ := fun h => hα (by rw [h] at hαQ; exact (Submodule.mem_bot O).mp hαQ)
+  obtain ⟨π, hπQ, hπ⟩ := (inferInstance : Q.IsPrime).exists_mem_prime_of_ne_bot hQ0
+  have hspan := span_eq_of_prime_mem_height_one Q hQ hπ hπQ
+  rw [← hspan] at hαQ hβQ
+  exact hπ.not_unit (hrel (Ideal.mem_span_singleton.mp hαQ) (Ideal.mem_span_singleton.mp hβQ))
+
+/-- **Sign of the order of a reduced fraction** at a height-one prime through the numerator. -/
+theorem normFormula_ord_pos_of_mem (Q : Ideal O) [Q.IsPrime] (hQ : Q.height = 1)
+    {α β : O} (hα : α ≠ 0) (hrel : IsRelPrime α β) (hαQ : α ∈ Q) :
+    0 < ((Ring.ord (Localization.AtPrime Q) (algebraMap O (Localization.AtPrime Q) α)).toNat : ℤ) -
+      (Ring.ord (Localization.AtPrime Q) (algebraMap O (Localization.AtPrime Q) β)).toNat := by
+  rw [ring_ord_atPrime_of_not_mem Q (normFormula_not_mem_of_relPrime Q hQ hα hrel hαQ)]
+  have h1 : 1 ≤ Ring.ord (Localization.AtPrime Q) (algebraMap O (Localization.AtPrime Q) α) :=
+    normFormula_one_le_ord_of_mem
+      ((IsLocalization.AtPrime.to_map_mem_maximal_iff (Localization.AtPrime Q) Q α).mpr hαQ)
+  have htop := ring_ord_atPrime_ne_top Q hQ hα
+  have h2 : 1 ≤ (Ring.ord (Localization.AtPrime Q) (algebraMap O (Localization.AtPrime Q) α)).toNat := by
+    have := ENat.toNat_le_toNat h1 htop
+    simpa using this
+  simp only [ENat.toNat_zero, Nat.cast_zero, sub_zero]
+  exact_mod_cast h2
+
+theorem normFormula_ord_neg_of_mem (Q : Ideal O) [Q.IsPrime] (hQ : Q.height = 1)
+    {α β : O} (hβ : β ≠ 0) (hrel : IsRelPrime α β) (hβQ : β ∈ Q) :
+    ((Ring.ord (Localization.AtPrime Q) (algebraMap O (Localization.AtPrime Q) α)).toNat : ℤ) -
+      (Ring.ord (Localization.AtPrime Q) (algebraMap O (Localization.AtPrime Q) β)).toNat < 0 := by
+  have := normFormula_ord_pos_of_mem Q hQ hβ hrel.symm hβQ
+  linarith
+
+end Sign
+
 end ArithCoh.Faltings.RR
