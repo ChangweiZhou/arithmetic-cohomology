@@ -120,43 +120,48 @@ theorem deRhamPeriodsExist_of_harmonicPeriodsExist [DecidableEq κ] {m : Symplec
 
 /-- One chart segment: the period of `α − Re (f dz) = dφ` is the difference of the endpoint
 values of `φ`. -/
-theorem segPeriod_sub_re_period (α : RealForm S) (f : holForms S) (φ : M → ℝ) (i : S.ι)
+theorem segPeriod_sub_re_period (a : S.ι → ℂ → (ℂ →L[ℝ] ℝ))
+    (ha : ∀ i, ContinuousOn (a i) (S.chart i).target) (f : holForms S) (φ : M → ℝ) (i : S.ι)
     (hφ : ∀ z ∈ (S.chart i).target,
-      HasFDerivAt (φ ∘ (S.chart i).symm) (α.coeff i z - reMulCLM (f.1 i z)) z)
+      HasFDerivAt (φ ∘ (S.chart i).symm) (a i z - reMulCLM (f.1 i z)) z)
     {γ : ℝ → ℂ} (hγ : ContDiff ℝ 1 γ) (hmem : MapsTo γ (uIcc (0 : ℝ) 1) (S.chart i).target) :
-    α.segPeriod i γ - (period (holFormToDifferential S f) i γ).re =
+    (∫ t in (0 : ℝ)..1, a i (γ t) (deriv γ t)) - (period (holFormToDifferential S f) i γ).re =
       φ ((S.chart i).symm (γ 1)) - φ ((S.chart i).symm (γ 0)) := by
   have hγ' : Continuous (deriv γ) := hγ.continuous_deriv le_rfl
   have hγc : ContinuousOn γ (uIcc (0 : ℝ) 1) := hγ.continuous.continuousOn
-  have hαi : IntervalIntegrable (fun t => α.coeff i (γ t) (deriv γ t)) MeasureTheory.volume 0 1 :=
+  have hαi : IntervalIntegrable (fun t => a i (γ t) (deriv γ t)) MeasureTheory.volume 0 1 :=
     ContinuousOn.intervalIntegrable
-      ((((α.smooth i).continuousOn).comp hγc hmem).clm_apply hγ'.continuousOn)
+      ((((ha i)).comp hγc hmem).clm_apply hγ'.continuousOn)
   have hfi : IntervalIntegrable (fun t => reMulCLM (f.1 i (γ t)) (deriv γ t))
       MeasureTheory.volume 0 1 :=
     ContinuousOn.intervalIntegrable
       ((reMulCLM.continuous.comp_continuousOn
         ((f.2.1 i).continuousOn.comp hγc hmem)).clm_apply hγ'.continuousOn)
-  rw [re_period f i hγ hmem, RealForm.segPeriod, ← intervalIntegral.integral_sub hαi hfi]
+  rw [re_period f i hγ hmem, ← intervalIntegral.integral_sub hαi hfi]
   have hder : ∀ t ∈ uIcc (0 : ℝ) 1, HasDerivAt (fun t => (φ ∘ (S.chart i).symm) (γ t))
-      (α.coeff i (γ t) (deriv γ t) - reMulCLM (f.1 i (γ t)) (deriv γ t)) t := by
+      (a i (γ t) (deriv γ t) - reMulCLM (f.1 i (γ t)) (deriv γ t)) t := by
     intro t ht
     have := (hφ (γ t) (hmem ht)).comp_hasDerivAt t
       ((hγ.differentiable one_ne_zero t).hasDerivAt)
     simpa using this
   exact intervalIntegral.integral_eq_sub_of_hasDerivAt hder (hαi.sub hfi)
 
-/-- **Exact forms have zero periods on closed chart loops**: if `α − Re (f dz) = dφ` in every
-chart, the loop periods of `α` are those of `Re f`. -/
-theorem chainPeriod_sub_re_chainIntegral_eq_zero (α : RealForm S) (f : holForms S) (φ : M → ℝ)
+/-- **Exact forms have zero periods on closed chart loops**, for any continuous chart covector
+family `a`: if `a − Re (f dz) = dφ` in every chart, the loop periods of `a` are those of `Re f`. -/
+theorem sum_period_sub_re_chainIntegral_eq_zero (a : S.ι → ℂ → (ℂ →L[ℝ] ℝ))
+    (ha : ∀ i, ContinuousOn (a i) (S.chart i).target) (f : holForms S) (φ : M → ℝ)
     (hφ : ∀ i, ∀ z ∈ (S.chart i).target,
-      HasFDerivAt (φ ∘ (S.chart i).symm) (α.coeff i z - reMulCLM (f.1 i z)) z)
-    (γ : ChartLoop S) : α.chainPeriod γ.chain - (chainIntegral S γ f).re = 0 := by
-  have hseg : ∀ k, α.segPeriod (γ.chain.index k) (γ.chain.curve k) -
+      HasFDerivAt (φ ∘ (S.chart i).symm) (a i z - reMulCLM (f.1 i z)) z)
+    (γ : ChartLoop S) :
+    (∑ k, ∫ t in (0 : ℝ)..1, a (γ.chain.index k) (γ.chain.curve k t) (deriv (γ.chain.curve k) t)) -
+      (chainIntegral S γ f).re = 0 := by
+  have hseg : ∀ k, (∫ t in (0 : ℝ)..1,
+      a (γ.chain.index k) (γ.chain.curve k t) (deriv (γ.chain.curve k) t)) -
       (period (holFormToDifferential S f) (γ.chain.index k) (γ.chain.curve k)).re =
       φ ((S.chart (γ.chain.index k)).symm (γ.chain.curve k 1)) -
         φ ((S.chart (γ.chain.index k)).symm (γ.chain.curve k 0)) := fun k =>
-    segPeriod_sub_re_period α f φ _ (hφ _) (γ.chain.smooth k) (γ.chain.mem k)
-  rw [chainIntegral_apply, ChartChain.integral, Complex.re_sum, RealForm.chainPeriod,
+    segPeriod_sub_re_period a ha f φ _ (hφ _) (γ.chain.smooth k) (γ.chain.mem k)
+  rw [chainIntegral_apply, ChartChain.integral, Complex.re_sum,
     ← Finset.sum_sub_distrib, Finset.sum_congr rfl fun k _ => hseg k, Finset.sum_sub_distrib]
   rw [Fin.sum_univ_castSucc, Fin.sum_univ_succ]
   have hjoin : ∀ k : Fin γ.len,
@@ -171,6 +176,13 @@ theorem chainPeriod_sub_re_chainIntegral_eq_zero (α : RealForm S) (f : holForms
     rw [this]
   simp only [hjoin, hclosed]
   ring
+
+/-- **Exact forms have zero periods on closed chart loops** (for `RealForm`). -/
+theorem chainPeriod_sub_re_chainIntegral_eq_zero (α : RealForm S) (f : holForms S) (φ : M → ℝ)
+    (hφ : ∀ i, ∀ z ∈ (S.chart i).target,
+      HasFDerivAt (φ ∘ (S.chart i).symm) (α.coeff i z - reMulCLM (f.1 i z)) z)
+    (γ : ChartLoop S) : α.chainPeriod γ.chain - (chainIntegral S γ f).re = 0 :=
+  sum_period_sub_re_chainIntegral_eq_zero α.coeff (fun i => (α.smooth i).continuousOn) f φ hφ γ
 
 /-! ### The Hodge input (D1–D3) and the assembly (D5) -/
 
@@ -238,5 +250,107 @@ theorem card_le_genus_of_hodgeDecomposition [DecidableEq κ] [CompactSpace M] [T
     (hH : HodgeDecompositionExists S) {m : SymplecticMarking S κ} (hD : DeRhamPeriodsExist S m) :
     Fintype.card κ ≤ genus S :=
   card_le_genus_of_deRhamPeriodsExist (hodgeRepresentativesExist_of_hodgeDecomposition hH) hD
+
+/-! ### `C^∞` versions
+
+`RealForm.smooth` asks for `ContDiffOn ℝ ⊤`, and `⊤ : WithTop ℕ∞` is `ω`: `RealForm`s are
+**real-analytic**. A Poincaré dual supported in a collar of a loop is never real-analytic, so the
+D4 construction can only produce `C^∞` forms. The `C^∞` statements below are the ones to prove:
+D4 as `DeRhamPeriodsExistSmooth`, D1–D3 as `HodgeDecompositionExistsSmooth`. -/
+
+open scoped ContDiff
+
+variable (S) in
+/-- A `C^∞` real 1-form on the atlas: as `RealForm`, with `C^∞` in place of `C^ω`. -/
+structure SmoothRealForm where
+  coeff : S.ι → ℂ → (ℂ →L[ℝ] ℝ)
+  smooth : ∀ i, ContDiffOn ℝ ∞ (coeff i) (S.chart i).target
+  cocycle : ∀ i j z, z ∈ (transition S.chart i j).source →
+    coeff i z = (coeff j (transition S.chart i j z)).comp
+      ((deriv (transition S.chart i j) z) • (1 : ℂ →L[ℝ] ℂ))
+
+/-- `dα = 0` for a `C^∞` form. -/
+def SmoothRealForm.IsClosedForm (α : SmoothRealForm S) : Prop :=
+  ∀ i, ∀ z ∈ (S.chart i).target, ∀ v w : ℂ,
+    fderiv ℝ (α.coeff i) z v w = fderiv ℝ (α.coeff i) z w v
+
+/-- The integral of a `C^∞` form along a chart chain. -/
+def SmoothRealForm.chainPeriod (α : SmoothRealForm S) {n : ℕ} (C : ChartChain S n) : ℝ :=
+  ∑ k, ∫ t in (0 : ℝ)..1, α.coeff (C.index k) (C.curve k t) (deriv (C.curve k) t)
+
+/-- A real-analytic form is `C^∞`. -/
+def RealForm.toSmooth (α : RealForm S) : SmoothRealForm S :=
+  ⟨α.coeff, fun i => (α.smooth i).of_le le_top, α.cocycle⟩
+
+theorem RealForm.chainPeriod_toSmooth (α : RealForm S) {n : ℕ} (C : ChartChain S n) :
+    α.toSmooth.chainPeriod C = α.chainPeriod C := rfl
+
+theorem RealForm.isClosedForm_toSmooth {α : RealForm S} (h : α.IsClosedForm) :
+    α.toSmooth.IsClosedForm := h
+
+variable (S) in
+/-- **D4 output, `C^∞` form**: closed `C^∞` real forms with arbitrary prescribed marking periods. -/
+def DeRhamPeriodsExistSmooth (m : SymplecticMarking S κ) : Prop :=
+  ∀ u v : κ → ℝ, ∃ α : SmoothRealForm S, α.IsClosedForm ∧
+    ∀ i, α.chainPeriod (m.a i).chain = u i ∧ α.chainPeriod (m.b i).chain = v i
+
+variable (S) in
+/-- **D1–D3 output, `C^∞` form (Hodge theorem)**: every closed `C^∞` real form is
+`Re (f dz) + dφ` with `f` holomorphic and `φ` differentiable in every chart. -/
+def HodgeDecompositionExistsSmooth : Prop :=
+  ∀ α : SmoothRealForm S, α.IsClosedForm → ∃ (f : holForms S) (φ : M → ℝ),
+    ∀ i, ∀ z ∈ (S.chart i).target,
+      HasFDerivAt (φ ∘ (S.chart i).symm) (α.coeff i z - reMulCLM (f.1 i z)) z
+
+theorem deRhamPeriodsExistSmooth_of_deRhamPeriodsExist [DecidableEq κ]
+    {m : SymplecticMarking S κ} (h : DeRhamPeriodsExist S m) : DeRhamPeriodsExistSmooth S m := by
+  intro u v
+  obtain ⟨α, hα, hp⟩ := h u v
+  exact ⟨α.toSmooth, RealForm.isClosedForm_toSmooth hα, hp⟩
+
+theorem hodgeDecompositionExists_of_smooth (h : HodgeDecompositionExistsSmooth S) :
+    HodgeDecompositionExists S := fun α hα => h α.toSmooth (RealForm.isClosedForm_toSmooth hα)
+
+/-- **D5, `C^∞` form.** -/
+theorem harmonicPeriodsExist_of_deRhamPeriodsExistSmooth [DecidableEq κ]
+    (hH : HodgeDecompositionExistsSmooth S) {m : SymplecticMarking S κ}
+    (hD : DeRhamPeriodsExistSmooth S m) : HarmonicPeriodsExist S m := by
+  intro u v
+  obtain ⟨α, hα, hper⟩ := hD u v
+  obtain ⟨f, φ, hφ⟩ := hH α hα
+  have key : ∀ γ : ChartLoop S, α.chainPeriod γ.chain = (chainIntegral S γ f).re := fun γ =>
+    sub_eq_zero.1 (sum_period_sub_re_chainIntegral_eq_zero α.coeff
+      (fun i => (α.smooth i).continuousOn) f φ hφ γ)
+  refine ⟨f, fun i => ⟨?_, ?_⟩⟩
+  · rw [SymplecticMarking.A_apply, ← key]
+    exact (hper i).1
+  · rw [SymplecticMarking.B_apply, ← key]
+    exact (hper i).2
+
+theorem card_le_genus_of_deRhamPeriodsExistSmooth [DecidableEq κ] [CompactSpace M] [T2Space M]
+    (hH : HodgeDecompositionExistsSmooth S) {m : SymplecticMarking S κ}
+    (hD : DeRhamPeriodsExistSmooth S m) : Fintype.card κ ≤ genus S :=
+  card_le_genus_of_harmonicPeriodsExist (harmonicPeriodsExist_of_deRhamPeriodsExistSmooth hH hD)
+
+theorem genusEqMarkingCard_of_deRhamPeriodsExistSmooth [DecidableEq κ] [CompactSpace M]
+    [T2Space M] (hH : HodgeDecompositionExistsSmooth S) {m : SymplecticMarking S κ}
+    (hD : DeRhamPeriodsExistSmooth S m) : GenusEqMarkingCard S m :=
+  genusEqMarkingCard_of_harmonicPeriodsExist
+    (harmonicPeriodsExist_of_deRhamPeriodsExistSmooth hH hD)
+
+theorem riemannBilinear_of_deRhamPeriodsExistSmooth [DecidableEq κ] [CompactSpace M] [T2Space M]
+    (hH : HodgeDecompositionExistsSmooth S) {m : SymplecticMarking S κ}
+    (hD : DeRhamPeriodsExistSmooth S m) : RiemannBilinear S m :=
+  riemannBilinear_of_harmonicPeriodsExist
+    (harmonicPeriodsExist_of_deRhamPeriodsExistSmooth hH hD)
+
+/-- **MT5D, characterisation (`C^∞`)**: under the Hodge input, `card κ ≤ genus S` iff the marking
+admits `C^∞` closed forms with prescribed periods. -/
+theorem card_le_genus_iff_deRhamPeriodsExistSmooth [DecidableEq κ] [CompactSpace M] [T2Space M]
+    (hH : HodgeDecompositionExistsSmooth S) (m : SymplecticMarking S κ) :
+    Fintype.card κ ≤ genus S ↔ DeRhamPeriodsExistSmooth S m :=
+  ⟨fun h => deRhamPeriodsExistSmooth_of_deRhamPeriodsExist
+      (deRhamPeriodsExist_of_harmonicPeriodsExist ((harmonicPeriodsExist_iff_card_le_genus m).2 h)),
+    card_le_genus_of_deRhamPeriodsExistSmooth hH⟩
 
 end ArithCoh.Theta

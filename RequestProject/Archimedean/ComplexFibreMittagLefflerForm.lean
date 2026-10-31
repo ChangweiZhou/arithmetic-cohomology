@@ -163,6 +163,7 @@ def complexFibreMLChartForm : complexFibreOpenSmoothLineOneSubmodule C σ hSmoot
     simp only [complexFibreFormFrameCoefficient, star_mul']
     ring
 
+open Classical in
 theorem complexFibreMLChartForm_coefficient (j : I) (z : ℂ) :
     complexFibreOriginalFormCoefficient C σ hSmooth O
         (complexFibreMLChartForm C σ hSmooth i ξ hξ hξc hξs) j z =
@@ -196,25 +197,25 @@ local notation "H₀" => complexFibreCanonicalUnitMetric C σ hSmooth
 variable (i : ComplexFibreLineFrameChartIndex C σ (SheafOfModules.unit C.X.ringCatSheaf)) (ξ : ℂ → ℂ) (hξ : ContDiff ℝ ∞ ξ) (hξc : HasCompactSupport ξ)
   (hξs : tsupport ξ ⊆ (complexFibreLineFrameChart C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf) i).target)
 
-/-- The pairing of a harmonic (0,1)-form with the chart form collapses to one chart
-integral of the holomorphic complementary coefficient against `ξ`. -/
-theorem complexFibreMLChartForm_inner_harmonic
-    (g : ComplexFibreIntegratedHarmonicOne C σ hSmooth O P₀ A₀ H₀) :
-    ⟪complexFibreSmoothFormToL2 C σ hSmooth O P₀ H₀
-        (complexFibreIntegratedHarmonicOne_smoothRepresentative C σ hSmooth O P₀ A₀ H₀ g),
-      complexFibreSmoothFormToL2 C σ hSmooth O P₀ H₀
-        (complexFibreMLChartForm C σ hSmooth i ξ hξ hξc hξs)⟫_ℂ =
-      ∫ z, (complexFibreIntegratedHarmonicOneToComplementaryHolomorphic
-        C σ hSmooth O P₀ A₀ H₀ g).val i z * ξ z := by
-  set rep := complexFibreIntegratedHarmonicOne_smoothRepresentative C σ hSmooth O P₀ A₀ H₀ g
-  set α := complexFibreMLChartForm C σ hSmooth i ξ hξ hξc hξs
-  set t := complexFibreIntegratedHarmonicOneToComplementaryHolomorphic C σ hSmooth O P₀ A₀ H₀ g
-  let E : I → ℂ → ℂ := fun j z =>
-    t.val j z * complexFibreOriginalFormCoefficient C σ hSmooth O α j z
+/-- The integrated pairing of any smooth (0,1)-form `ω` with the chart form collapses to
+one chart integral, when `t` is the metric conjugate of `ω`. -/
+theorem complexFibreMLChartForm_pairing
+    (ω : complexFibreOpenSmoothLineOneSubmodule C σ hSmooth O ⊤)
+    (t : ComplexFibreComplementaryHolomorphicSections C σ hSmooth O)
+    (ht : ∀ j z, t.val j z = (H₀.weight j z : ℂ) *
+      conj (complexFibreOriginalFormCoefficient C σ hSmooth O ω j z)) :
+    complexFibreIntegratedFormPairing C σ hSmooth O P₀ H₀ ω
+        (complexFibreMLChartForm C σ hSmooth i ξ hξ hξc hξs) =
+      ∫ z, t.val i z * ξ z := by
+  let E : I → ℂ → ℂ := fun j z => t.val j z * complexFibreOriginalFormCoefficient C σ hSmooth O
+    (complexFibreMLChartForm C σ hSmooth i ξ hξ hξc hξs) j z
   have hd : ∀ (j : (P₀).frames) (z : ℂ),
-      complexFibreSupportedFormPairingDensity C σ hSmooth O P₀ H₀ rep α j z =
-        (complexFibrePartitionChartWeight C σ hSmooth O P₀ j z : ℂ) * E j.val z :=
-    fun _ _ => rfl
+      complexFibreSupportedFormPairingDensity C σ hSmooth O P₀ H₀ ω
+          (complexFibreMLChartForm C σ hSmooth i ξ hξ hξc hξs) j z =
+        (complexFibrePartitionChartWeight C σ hSmooth O P₀ j z : ℂ) * E j.val z := by
+    intro j z
+    simp only [E, ht]
+    rfl
   have hzero : ∀ j z, z ∉ (φ j).target → E j z = 0 := by
     intro j z hz
     simp only [E, complexFibreMLChartForm_coefficient, if_neg hz, mul_zero]
@@ -226,19 +227,21 @@ theorem complexFibreMLChartForm_inner_harmonic
       E j z = (Complex.normSq (deriv ((φ j).symm.trans (φ i)) z) : ℂ) *
         E i (((φ j).symm.trans (φ i)) z) := by
     intro j z hz
-    have ht := t.property.2.1 j i z hz
-    have hα := complexFibreOriginalFormCoefficient_transition C σ hSmooth O α j i hz
+    have ht' := t.property.2.1 j i z hz
+    have hα := complexFibreOriginalFormCoefficient_transition C σ hSmooth O
+      (complexFibreMLChartForm C σ hSmooth i ξ hξ hξc hξs) j i hz
     have hg := complexFibreLineFrameCoefficient_ne_zero C σ hSmooth O j i z hz
     simp only [E]
-    rw [ht, hα, Complex.normSq_eq_conj_mul_self]
+    rw [ht', hα, Complex.normSq_eq_conj_mul_self]
     simp only [Complex.star_def]
     field_simp
   have hint : ∀ j : (P₀).frames, Integrable (fun z : ℂ =>
       (complexFibrePartitionChartWeight C σ hSmooth O P₀ j z : ℂ) * E j.val z) := by
     intro j
-    have := complexFibreSupportedFormPairingDensity_integrable C σ hSmooth O P₀ H₀ rep α j
+    have := complexFibreSupportedFormPairingDensity_integrable C σ hSmooth O P₀ H₀ ω
+      (complexFibreMLChartForm C σ hSmooth i ξ hξ hξc hξs) j
     simpa only [hd] using this
-  rw [complexFibreSmoothFormToL2_inner, complexFibreIntegratedFormPairing]
+  rw [complexFibreIntegratedFormPairing]
   simp only [hd]
   rw [complexFibreSupportedDensity_partition_integral C σ hSmooth O P₀ i E hzero hrecv
     htransport hint]
@@ -255,23 +258,33 @@ theorem complexFibreMLChartForm_exists_dbar_primitive
     ∃ s : complexFibreOpenSmoothLineZeroSubmodule C σ hSmooth O ⊤,
       complexFibreOpenLineDbar C σ hSmooth O ⊤ s =
         complexFibreMLChartForm C σ hSmooth i ξ hξ hξc hξs := by
-  set D := complexFibreIntegratedGlobalGraphDerivative C σ hSmooth O P₀ A₀ H₀
-  set B := LinearMap.range (ContinuousLinearMap.toLinearMap D)
-  have hclosed : IsClosed (B : Set (ComplexFibreFormL2 C σ hSmooth O P₀ H₀)) :=
+  have hclosed : IsClosed ((LinearMap.range (ContinuousLinearMap.toLinearMap
+      (complexFibreIntegratedGlobalGraphDerivative C σ hSmooth O P₀ A₀ H₀)) :
+        Submodule ℂ (ComplexFibreFormL2 C σ hSmooth O P₀ H₀)) :
+          Set (ComplexFibreFormL2 C σ hSmooth O P₀ H₀)) :=
     complexFibreIntegratedGlobalGraphDerivative_isClosed_range C σ hSmooth O P₀ A₀ H₀
-  haveI : CompleteSpace B := hclosed.completeSpace_coe
+  haveI := hclosed.completeSpace_coe
   have hmem : complexFibreSmoothFormToL2 C σ hSmooth O P₀ H₀
-      (complexFibreMLChartForm C σ hSmooth i ξ hξ hξc hξs) ∈ B := by
-    rw [← Submodule.orthogonal_orthogonal B, Submodule.mem_orthogonal]
+      (complexFibreMLChartForm C σ hSmooth i ξ hξ hξc hξs) ∈
+        LinearMap.range (ContinuousLinearMap.toLinearMap
+          (complexFibreIntegratedGlobalGraphDerivative C σ hSmooth O P₀ A₀ H₀)) := by
+    rw [← Submodule.orthogonal_orthogonal (LinearMap.range (ContinuousLinearMap.toLinearMap
+      (complexFibreIntegratedGlobalGraphDerivative C σ hSmooth O P₀ A₀ H₀))),
+      Submodule.mem_orthogonal]
     intro c hc
-    set g := (complexFibreIntegratedHarmonicOneEquivOrthogonal C σ hSmooth O P₀ A₀ H₀).symm
-      ⟨c, hc⟩
-    have hcg : c = complexFibreSmoothFormToL2 C σ hSmooth O P₀ H₀
-        (complexFibreIntegratedHarmonicOne_smoothRepresentative C σ hSmooth O P₀ A₀ H₀ g) := by
-      rw [complexFibreIntegratedHarmonicOne_smoothRepresentative_toL2]
-      exact (complexFibreIntegratedHarmonicOneEquivOrthogonal_symm_input
-        C σ hSmooth O P₀ A₀ H₀ ⟨c, hc⟩).symm
-    rw [hcg, complexFibreMLChartForm_inner_harmonic]
+    obtain ⟨g, hgc⟩ : ∃ g : ComplexFibreIntegratedHarmonicOne C σ hSmooth O P₀ A₀ H₀,
+        complexFibreSmoothFormToL2 C σ hSmooth O P₀ H₀
+          (complexFibreIntegratedHarmonicOne_smoothRepresentative
+            C σ hSmooth O P₀ A₀ H₀ g) = c :=
+      ⟨(complexFibreIntegratedHarmonicOneEquivOrthogonal C σ hSmooth O P₀ A₀ H₀).symm ⟨c, hc⟩,
+        (complexFibreIntegratedHarmonicOne_smoothRepresentative_toL2 C σ hSmooth O P₀ A₀ H₀ _).trans
+          (complexFibreIntegratedHarmonicOneEquivOrthogonal_symm_input
+            C σ hSmooth O P₀ A₀ H₀ ⟨c, hc⟩)⟩
+    rw [← hgc, complexFibreSmoothFormToL2_inner,
+      complexFibreMLChartForm_pairing C σ hSmooth i ξ hξ hξc hξs _
+        (complexFibreIntegratedHarmonicOneToComplementaryHolomorphic C σ hSmooth O P₀ A₀ H₀ g)
+        (complexFibreIntegratedHarmonicOneToComplementaryHolomorphic_apply
+          C σ hSmooth O P₀ A₀ H₀ g)]
     exact hperp _
   obtain ⟨g, hg⟩ := hmem
   exact complexFibreIntegratedGlobalGraph_smooth_primitive C σ hSmooth O P₀ A₀ H₀ g _ hg

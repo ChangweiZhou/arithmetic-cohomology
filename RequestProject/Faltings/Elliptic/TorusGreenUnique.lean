@@ -27,7 +27,7 @@ With the normalization `∫ h dμ = 0` the constant is `0` (`faltingsEllipticTor
 
 @[expose] public noncomputable section
 
-open Complex Filter Topology InnerProductSpace Laplacian
+open Complex Filter Topology InnerProductSpace Laplacian MeasureTheory
 open scoped Real
 
 namespace ArithCoh.Faltings.Elliptic

@@ -2,6 +2,7 @@ import RequestProject.Faltings.Elliptic.TorusGreen
 import RequestProject.Faltings.Elliptic.TorusDelta
 import RequestProject.Faltings.Elliptic.TorusGreenAverage
 import RequestProject.Faltings.Elliptic.TorusGreenNormalization
+import RequestProject.Faltings.Elliptic.TorusGreenUnique
 
 /-! Axiom audit for milestone M20b (E lane: E07, E03 and E04 in torus form, E05).
 Not a `module`: `#print axioms` is not allowed in module files. -/
@@ -32,3 +33,10 @@ open ArithCoh.Faltings.Elliptic
 -- E05 (torus form)
 #print axioms faltingsEllipticTorusDelta_eq
 #print axioms faltingsEllipticThetaNorm_eq_delta
+-- E03 uniqueness (TorusGreenUnique)
+#print axioms faltingsElliptic_harmonic_periodic_eq_const
+#print axioms faltingsEllipticTorusGreen_contDiffAt
+#print axioms faltingsEllipticTorusGreen_eq_log_add_reg
+#print axioms faltingsEllipticTorusGreenReg_contDiffAt
+#print axioms faltingsEllipticTorusGreen_unique
+#print axioms faltingsEllipticTorusGreen_eq_of_isGreen

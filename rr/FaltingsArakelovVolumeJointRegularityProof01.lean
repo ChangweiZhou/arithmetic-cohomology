@@ -204,15 +204,17 @@ theorem arakelovJRResidual_continuousAt (q₀ : Pt) {q₁ p₁ : Pt} (hq₁ : q�
     have hA : ContinuousAt (fun x : Pt × Pt =>
         (2 * (Real.pi : ℂ))⁻¹ * (A.weight ι[q₀] ((φ[q₀]) x.2) : ℂ)⁻¹) (q₁, p₁) := by
       have h1 : ContinuousAt (fun x : Pt × Pt => A.weight ι[q₀] ((φ[q₀]) x.2)) (q₁, p₁) :=
-        ContinuousAt.comp (f := fun x : Pt × Pt => (φ[q₀]) x.2) (g := A.weight ι[q₀])
+        ContinuousAt.comp (x := (q₁, p₁)) (f := fun x : Pt × Pt => (φ[q₀]) x.2) (g := A.weight ι[q₀])
           ((A.smooth ι[q₀]).continuousOn.continuousAt ((φ[q₀]).open_target.mem_nhds hz)) hψ
       have h2 : ContinuousAt (fun x : Pt × Pt => (A.weight ι[q₀] ((φ[q₀]) x.2) : ℂ)) (q₁, p₁) :=
         Complex.continuous_ofReal.continuousAt.comp h1
       exact continuousAt_const.mul (h2.inv₀ (Complex.ofReal_ne_zero.mpr (A.positive _ _ hz).ne'))
     have hR : ContinuousAt (fun x : Pt × Pt =>
         chartLogResidual χ[q₀] ((φ[q₀]) x.1) ((φ[q₀]) x.2)) (q₁, p₁) :=
-      ContinuousAt.comp (g := fun x : ℂ × ℂ => chartLogResidual χ[q₀] x.1 x.2)
-        (arakelovJRChartLogResidual_continuousAt C σ hSmooth q₀ hb) (hφ.prodMk hψ)
+      ContinuousAt.comp (x := (q₁, p₁)) (g := fun x : ℂ × ℂ => chartLogResidual χ[q₀] x.1 x.2)
+        (f := fun x : Pt × Pt => ((φ[q₀]) x.1, (φ[q₀]) x.2))
+        (arakelovJRChartLogResidual_continuousAt C σ hSmooth q₀ (z₁ := (φ[q₀]) p₁) hb)
+        (hφ.prodMk hψ)
     refine (hA.mul hR).congr ?_
     filter_upwards [hev] with x hx
     simp only [Pi.mul_apply]
@@ -249,7 +251,7 @@ theorem arakelovJRPotential_continuousAt (q₀ : Pt) {q₁ p₁ : Pt} (hq₁ : q
       (χ[q₀]).contDiff.continuous.continuousAt.comp hψ
     refine (hχ.mul hlog).neg.congr ?_
     filter_upwards [hev] with x hx
-    simp only [Pi.neg_apply, Pi.mul_apply]
+    simp only [Pi.mul_apply]
     rw [arakelovJRPotential, complexFibreBorelChartExtension_apply C σ hSmooth O _ _ hx,
       arakelovJRChartPotential]
   · have hK : p₁ ∉ arakelovJRCompact C σ hSmooth q₀ := fun h => hp (by

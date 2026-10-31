@@ -123,7 +123,12 @@ theorem mult_pos (i : F.components) : 0 < F.mult i := by
 end FaltingsHodgeFullFibreInput
 
 /-- **Typed hypothesis for connectedness of F_v** (Deligne session): any two components are
-joined by a chain of distinct components with positive actual finite Cartier intersection. -/
+joined by a chain of distinct components with positive actual finite Cartier intersection.
+
+This is a conclusion shape, not a claim: it is false without geometric irreducibility of the
+generic fibre (a curve over 𝓞_L viewed over 𝓞_K, L ⊋ K, has disconnected split fibres). The
+expected discharge is `GeometricallyIrreducible (genericFibreMap C.toProjectiveFlatRelativeCurve) →
+FaltingsHodgeFibreConnected F`; consumers such as `FaltingsModuliSurface` carry `geomIrred`. -/
 def FaltingsHodgeFibreConnected {v : IsDedekindDomain.HeightOneSpectrum (𝓞 K)}
     (F : FaltingsHodgeFullFibreInput C hregular hdim v) : Prop :=
   ∀ i j : F.components, Relation.ReflTransGen
