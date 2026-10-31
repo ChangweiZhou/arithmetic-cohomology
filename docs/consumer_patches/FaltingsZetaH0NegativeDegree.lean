@@ -18,8 +18,8 @@ core is compiled: `RequestProject/Deligne/FRR/ZChartSections.lean`, `.../ZDiviso
   ⇒ `D + div f ≥ 0`.
 * `frrZ_divisorSheaf_mul`: (iii) multiplication `H⁰(D) × H⁰(E) → H⁰(D + E)` (on one cover; `φ_{D+E} = φ_D φ_E`).
 * **`faltingsZetaH0_eq_zero_of_degree_neg`**: (ii) `deg D < 0 ⇒ h⁰(D) = 0`, FRR's exact `faltingsZetaH0`.
-Open in (iii): the reverse inclusion `D + div f ≥ 0 ⇒ f ∈ L(φ_D)` (normality: `O_{X,x} = ⋂_{ht q = 1} O_{X,q}`
-in the UFD stalk, FRR's `frrCanonical_ufd_unit_of_local` pattern, then gluing the stalk sections).
+The reverse inclusion `D + div f ≥ 0 ⇒ f ∈ L(φ_D)` is `frrZ_mem_L_of_effective` in
+FaltingsZetaDivisorSectionsReverse.lean (normality of the UFD stalks + gluing, compiled core ZNormalSections).
 -/
 noncomputable section
 set_option autoImplicit false
@@ -45,6 +45,7 @@ theorem frrZ_ordAt_nonneg_of_stalk (q : RR.Prime C) (a : C.X.functionFieldˣ)
   obtain ⟨u, hu⟩ := frrCanonicalOrdFun_spec (R := C.X.presheaf.stalk q.1) (K := C.X.functionField) a
   exact frrZ_dvr_exponent_nonneg (frrCanonicalUniformizer_irreducible _) u _ r (h.symm.trans hu)
 
+include hregular hdim in
 /-- The cover of FRR's `actualRRDivisorSheaf_principal`: `V x = ⋂_{p ∈ S} W_p(x)`, frames of every `O(−p)`. -/
 theorem frrZ_divisorCover (S : Finset (RR.Prime C)) :
     ∃ (V : C.X → C.X.Opens) (hxV : ∀ x, x ∈ V x),
@@ -172,7 +173,7 @@ theorem faltingsZetaH0_eq_zero_of_degree_neg (d : RR.Prime C →₀ ℤ)
   have hf0 : (E x : C.X.functionField) ≠ 0 := fun h => hx (E.injective (Subtype.ext (h.trans
     (congrArg Subtype.val (map_zero E)).symm)))
   let f : C.X.functionFieldˣ := Units.mk0 _ hf0
-  have hD := frrZ_mem_L_effective C hregular hdim d hxV B f (E x).2
+  have hD := frrZ_mem_L_effective C hregular d hxV B f (E x).2
   have hdeg : ∀ p, 0 ≤ RR.primeGenericDegree C hregular hdim p := fun p => by
     obtain ⟨k, hk⟩ := faltingsZeta_primeGenericDegree_nat C hregular hdim p
     rw [hk]; exact Nat.cast_nonneg k

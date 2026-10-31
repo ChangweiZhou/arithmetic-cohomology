@@ -20,6 +20,14 @@ Updated 2026-10-28 for `codex/mumford-branch` (newest entry first; the 2026-10-1
 This page is the branch's current navigation and proof-boundary summary;
 dated reports remain historical evidence.
 
+## Claude worker wF1, 2026-10-31: Z15N, normality on an integral scheme (row Z15 (iii), reverse inclusion)
+
+Proved (standard axioms; receipt `verification/universal_weierstrass/RECEIPT_2026-10-31_Z15N_normal_sections.txt`, audit
+`Verification/DeligneZ15NormalSectionsAudit.lean`), `Deligne/FRR/ZNormalSections.lean`: Krull's membership criterion in a UFD
+(`frrZ_ufd_isInteger_of_local`) and, on an integral scheme, f ∈ ⋂_{x∈U} O_{X,x} is the germ of a section over U
+(`frrZ_exists_section_of_stalks`). Uncompiled FRR-name adapter `docs/consumer_patches/FaltingsZetaDivisorSectionsReverse.lean`:
+`frrZ_mem_L_of_effective` and `frrZ_mem_L_iff` (f ∈ L(φ_D) ↔ D + div f ≥ 0), completing (iii) with `frrZ_divisorSheaf_H0Equiv`.
+
 ## Claude worker wF1, 2026-10-31: Z15V, sections of FRR's `divisorSheaf` and h⁰(D) = 0 for deg D < 0
 
 Proved (standard axioms; receipt `verification/universal_weierstrass/RECEIPT_2026-10-31_Z15V_divisor_sections.txt`, audit

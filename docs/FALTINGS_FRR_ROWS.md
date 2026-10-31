@@ -606,8 +606,26 @@ E09 (a)/(b)/(c): dropped by redirect; the session-6 plan for (b) above remains v
 - `FaltingsZetaGenericCurveFactsReduction.lean`: FRR's requested shape `frrZetaFacts_of σ hSmooth hGI κ hdual hmul :
   FaltingsZetaGenericCurveFacts C hregular hdim`; `hneg` is now proved, h⁰(κ) = g and deg κ = 2g − 2 are derived from `hdual`
   (+ `frrZetaDivisorSheaf_zero`, FRR's Euler formula). Remaining inputs: `hdual` (A06, all-D duality) and `hmul`.
-- Open, exact: (iii) reverse inclusion {f : D + div f ≥ 0} ⊆ L(φ_D) (normality of the UFD stalks, FRR's
-  `frrCanonical_ufd_unit_of_local` pattern, then gluing stalk sections into Γ(V_x)); K-linearity of `frrZHR0Equiv` and the
+- Milestone Z15N (receipt `RECEIPT_2026-10-31_Z15N_normal_sections.txt`, audit `Verification/DeligneZ15NormalSectionsAudit.lean`):
+  compiled `RequestProject/Deligne/FRR/ZNormalSections.lean` (`frrZ_ufd_isInteger_of_local`, `frrZ_exists_section_of_stalks`);
+  adapter `docs/consumer_patches/FaltingsZetaDivisorSectionsReverse.lean`: `frrZ_mem_stalk_of_ord_nonneg` (FRR's UFD stalk and
+  `frrCanonical_heightOne_point`), `frrZ_mem_L_of_effective`, **`frrZ_mem_L_iff`**: f ∈ L(φ_D) ↔ D + div f ≥ 0 (f ≠ 0).
+  So (iii) holds integrally: H⁰(X, O(D)) ≃+ L(φ_D) = {0} ∪ {f : D + div f ≥ 0}, with H⁰(D)·H⁰(E) → H⁰(D + E).
+- Open, exact: K-linearity of `frrZHR0Equiv` and the
   passage K ⊗_{O_K} (−) to the generic fibre (clearing vertical poles by a ∈ O_K); (iv) K'/K with X(K') ≠ ∅ + flat base change
   of `originalHRRank`; (v) `hK`, `hres` for the valuation of a K'-point. With (iii)-reverse, (iv), (v), `hmul` is compiled
   `frrVal_finrank_add_le_mul`. (i) not touched (A06).
+
+## wF1 · handoff (session 8, 2026-10-31)
+
+Done: Z15V (compiled ZChartSections, ZDivisorVanishing; adapter FaltingsZetaH0NegativeDegree with (ii)
+`faltingsZetaH0_eq_zero_of_degree_neg` and (iii) forward + multiplication), Z15N (compiled ZNormalSections; adapter
+FaltingsZetaDivisorSectionsReverse with (iii) reverse, `frrZ_mem_L_iff`), FRR's discharge shape `frrZetaFacts_of` in
+FaltingsZetaGenericCurveFactsReduction (inputs left: `hdual` = A06, `hmul`). All three adapters are uncompiled (FRR closure
+too big here); the FRR names they use were read at 1b7722d70 (FaltingsCanonicalCartier{Points,Order,KrullStep,DivisorChart,
+Proof}, FaltingsRRPublicNamesUnfold, FaltingsArakelovPrincipal, FaltingsRRFibreDivisor).
+Next, in order: (a) K-linearity of `frrZHR0Equiv` (base action on `HR` vs multiplication by `germ(φb r)`; through
+`H0AddEquiv` = `Ext.addEquiv₀` this needs naturality of `H0AddEquiv` in the sheaf map `baseAct`), then
+K ⊗_{O_K} H⁰(X, O(D)) ≅ {f : (D + div f)_hor ≥ 0} (clear vertical poles by a ∈ O_K; needs ord_q(a) for vertical q);
+(b) (iv) K'/K with X(K') ≠ ∅ + flat base change of `originalHRRank` (FaltingsRRBaseChangeFinrank.lean); (c) (v) `hK`, `hres`
+at a K'-point; then `hmul` = compiled `frrVal_finrank_add_le_mul`.

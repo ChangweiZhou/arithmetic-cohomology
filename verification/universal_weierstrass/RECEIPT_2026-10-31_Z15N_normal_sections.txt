@@ -1,0 +1,31 @@
+# Receipt (targeted: the listed module's olean was deleted and rebuilt)
+date_utc: 2026-10-31T18:06:09Z
+git_head_before_commit: 0b88b42d88d7269b7428b899fac9248819719d88
+lean: Lean (version 4.28.0, x86_64-unknown-linux-gnu, commit 7e01a1bf5c70fc6167d49c345d3bf80596e9a79b, Release)
+lake: Lake version 5.0.0-src+7e01a1b (Lean version 4.28.0)
+mathlib checkout HEAD: 8f9d9cff6bd728b17a24e163c9402775d9e6a365
+
+## sha256 of checked sources
+2648ae4c163da30f9323538f6dc2918c7c7e3b540eb4f2041e57823eaaa73435  RequestProject/Deligne/FRR/ZNormalSections.lean
+cf5cee806bec0257a7233ed3e0670c2b5703e6051efa4c8e771c880a2231f9ca  Verification/DeligneZ15NormalSectionsAudit.lean
+(imports RequestProject/Deligne/FRR/ZChartSections.lean, receipt RECEIPT_2026-10-31_Z15V_divisor_sections.txt:)
+5ec5ed552ef45855764c5a7217e75b51176b2d6068ce6ae7507ec7d4b91bf423  RequestProject/Deligne/FRR/ZChartSections.lean
+
+## command 1: lake build RequestProject.Deligne.FRR.ZNormalSections
+✔ [2713/2713] Built RequestProject.Deligne.FRR.ZNormalSections (5.1s)
+Build completed successfully (2713 jobs).
+exit_code: 0
+
+## command 2: lake env lean Verification/DeligneZ15NormalSectionsAudit.lean
+'ArithCoh.Deligne.FRR.frrZ_ufd_isInteger_of_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZ_generic_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZ_germ_eq_stalk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZ_exists_section_of_stalks' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit_code: 0
+
+## source scan: grep -nwE sorry|admit|axiom|unsafe|implemented_by|native_decide (lines containing #print axioms removed)
+(no matches)
+
+## axiom check: every '#print axioms' line is within [propext, Classical.choice, Quot.sound]
+(all within)
+count: 4 of 4
