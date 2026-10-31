@@ -103,15 +103,15 @@ theorem sum_lin_change {B : Matrix ι ι ℝ} (hB : IsUnit B.det) (w : ι → �
   rw [← Finset.mul_sum]
   congr 1
   calc ∑ i, (∑ j, ((B⁻¹ j i : ℝ) : ℂ) * w j) * ∑ l, ((B i l : ℝ) : ℂ) * (x l : ℂ)
-      = ∑ j, ∑ l, w j * (x l : ℂ) * ∑ i, ((B⁻¹ j i : ℝ) : ℂ) * ((B i l : ℝ) : ℂ) := by
+      = ∑ j, ∑ l, w l * (x j : ℂ) * ∑ i, ((B⁻¹ l i : ℝ) : ℂ) * ((B i j : ℝ) : ℂ) := by
         simp only [Finset.sum_mul, Finset.mul_sum]
         conv_lhs => rw [Finset.sum_comm]
         refine Finset.sum_congr rfl fun j _ => ?_
         conv_lhs => rw [Finset.sum_comm]
         exact Finset.sum_congr rfl fun l _ => Finset.sum_congr rfl fun i _ => by ring
     _ = ∑ i, (x i : ℂ) * w i := by
-        simp_rw [hj, mul_ite, mul_one, mul_zero, Finset.sum_ite_eq, Finset.mem_univ, if_true]
-        exact Finset.sum_congr rfl fun j _ => by ring
+        simp_rw [hj, mul_ite, mul_one, mul_zero]
+        simp [mul_comm]
 
 theorem sum_sq_lin (B : Matrix ι ι ℝ) (w : ι → ℂ) :
     ∑ i, (∑ j, ((B⁻¹ j i : ℝ) : ℂ) * w j) ^ 2 = cQuad (B⁻¹ * (B⁻¹)ᵀ) w := by
@@ -204,10 +204,94 @@ theorem inv_imagMat {Y : Matrix ι ι ℝ} (hY : Y.PosDef) :
   ext i j
   simp [Matrix.one_apply, Complex.I_mul_I]
 
+theorem intVec_eq_realVec (n : ι → ℤ) : intVec n = realVec (intRVec n) := by
+  funext i; simp [intVec, realVec, intRVec]
+
+theorem gaussChar_eq (Y : Matrix ι ι ℝ) (w : ι → ℂ) (x : ι → ℝ) :
+    gaussChar Y w x = cexp (π * I * thetaQuad (imagMat Y) (realVec x) +
+      2 * π * I * thetaPair (realVec x) w) := by
+  rw [gaussChar, thetaQuad_imagMat]; rfl
+
+theorem thetaTerm_imagMat (Y : Matrix ι ι ℝ) (z : ι → ℂ) (n : ι → ℤ) :
+    thetaTerm (imagMat Y) z n = gaussChar Y z (intRVec n) := by
+  rw [thetaTerm_eq, gaussChar_eq, intVec_eq_realVec]
+
+theorem realVec_add' (a b : ι → ℝ) : realVec (a + b) = realVec a + realVec b := by
+  funext i; simp [realVec]
+
+theorem cQuad_eq (A : Matrix ι ι ℝ) (w : ι → ℂ) : cQuad A w = thetaQuad (A.map (↑)) w := rfl
+
+theorem thetaQuad_imagMat_eq (Y : Matrix ι ι ℝ) (u : ι → ℂ) :
+    thetaQuad (imagMat Y) u = I * thetaQuad (Y.map (↑)) u := by
+  simp only [thetaQuad, Matrix.smul_apply, smul_eq_mul, Finset.mul_sum]
+  exact Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => by ring
+
+theorem isSymm_map_ofReal {Y : Matrix ι ι ℝ} (hY : Y.PosDef) :
+    (Y.map ((↑) : ℝ → ℂ)).IsSymm := by
+  have hs : Yᵀ = Y := by
+    have := hY.isHermitian
+    rwa [IsHermitian, conjTranspose_eq_transpose_of_trivial] at this
+  rw [Matrix.IsSymm, ← transpose_map, hs]
+
+/-- The theta series of the Gaussian character, translated by `x`. -/
+theorem gaussChar_translate {Y : Matrix ι ι ℝ} (hY : Y.PosDef) (z : ι → ℂ) (n : ι → ℤ)
+    (x : ι → ℝ) : gaussChar Y z (intRVec n + x) = gaussChar Y z x *
+      thetaTerm (imagMat Y) (z + imagMat Y *ᵥ realVec x) n := by
+  have hs := (imagMat_isSiegel hY).1
+  rw [gaussChar_eq, gaussChar_eq, thetaTerm_eq, intVec_eq_realVec, realVec_add',
+    thetaQuad_add hs, thetaPair_add_left, thetaPair_add_right, ← Complex.exp_add]
+  congr 1
+  ring
+
+theorem continuous_realVec : Continuous (realVec : (ι → ℝ) → ι → ℂ) :=
+  continuous_pi fun i => Complex.continuous_ofReal.comp (continuous_apply i)
+
+theorem fourierTransform_gaussChar {Y : Matrix ι ι ℝ} (hY : Y.PosDef) (z : ι → ℂ)
+    (k : ι → ℤ) :
+    ∫ x, gaussChar Y z x * fourierChar (-k) x =
+      ((Real.sqrt Y.det)⁻¹ : ℝ) * cexp (-(π : ℂ) * cQuad Y⁻¹ z) *
+        thetaTerm (imagMat Y⁻¹) (-I • ((Y⁻¹).map (↑) *ᵥ z)) k := by
+  have hfun : ∀ x, gaussChar Y z x * fourierChar (-k) x = gaussChar Y (z - intVec k) x := by
+    intro x
+    rw [gaussChar, gaussChar, fourierChar, ← Complex.exp_add]
+    congr 1
+    simp only [Pi.sub_apply, Pi.neg_apply, Int.cast_neg, intVec, mul_sub, Finset.sum_sub_distrib]
+    ring_nf
+    simp only [Finset.sum_neg_distrib, mul_neg]
+    rw [show ∑ i, (k i : ℂ) * (x i : ℂ) = ∑ i, (x i : ℂ) * (k i : ℂ) from
+      Finset.sum_congr rfl fun i _ => mul_comm _ _]
+    ring
+  simp_rw [hfun]
+  rw [integral_gaussChar hY, mul_assoc]
+  congr 1
+  rw [thetaTerm_eq, ← Complex.exp_add]
+  congr 1
+  have hs := isSymm_map_ofReal hY.inv
+  rw [cQuad_eq, cQuad_eq, sub_eq_add_neg, thetaQuad_add hs, thetaQuad_neg,
+    thetaQuad_imagMat_eq, thetaPair_eq_dotProduct, thetaPair_eq_dotProduct, mulVec_neg,
+    dotProduct_neg, dotProduct_smul, smul_eq_mul]
+  have hsym : z ⬝ᵥ ((Y⁻¹).map (↑) *ᵥ intVec k) = intVec k ⬝ᵥ ((Y⁻¹).map (↑) *ᵥ z) := by
+    rw [dotProduct_mulVec, ← mulVec_transpose, hs.eq, dotProduct_comm]
+  rw [hsym]
+  have hI : (I : ℂ) * I = -1 := Complex.I_mul_I
+  linear_combination (2 * π * (intVec k ⬝ᵥ ((Y⁻¹).map (↑) *ᵥ z)) -
+    π * thetaQuad ((Y⁻¹).map (↑)) (intVec k)) * hI
+
 /-- **Theta inversion for `Z = iY`** (Poisson summation on `ℤ^ι`). -/
 theorem riemannTheta_inversion_real {Y : Matrix ι ι ℝ} (hY : Y.PosDef) (z : ι → ℂ) :
     riemannTheta (imagMat Y) z = ((Real.sqrt Y.det)⁻¹ : ℝ) * cexp (-(π : ℂ) * cQuad Y⁻¹ z) *
       riemannTheta (imagMat Y⁻¹) (-I • ((Y⁻¹).map (↑) *ᵥ z)) := by
-  sorry
+  have hSi := imagMat_isSiegel hY.inv
+  have hP : Continuous fun x : ι → ℝ => ∑' n : ι → ℤ, gaussChar Y z (intRVec n + x) := by
+    simp_rw [gaussChar_translate hY, tsum_mul_left]
+    exact (continuous_gaussChar Y z).mul ((riemannTheta_continuous (imagMat_isSiegel hY).2).comp
+      (continuous_const.add (continuous_const.matrix_mulVec continuous_realVec)))
+  have hs : Summable fun k : ι → ℤ => ∫ x, gaussChar Y z x * fourierChar (-k) x := by
+    simp_rw [fourierTransform_gaussChar hY]
+    exact (summable_thetaTerm hSi.2 _).mul_left _
+  have h := tsum_eq_tsum_fourierTransform (continuous_gaussChar Y z) (integrable_gaussChar hY z)
+    hP hs
+  simp_rw [fourierTransform_gaussChar hY, ← thetaTerm_imagMat] at h
+  rw [riemannTheta, h, tsum_mul_left, riemannTheta]
 
 end ArithCoh.Theta

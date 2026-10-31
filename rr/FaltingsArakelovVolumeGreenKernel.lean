@@ -233,7 +233,7 @@ theorem arakelovScalarGreenOperator_smooth (s : complexFibreSmoothScalarSubmodul
     rw [← map_add, hs0, sub_add_cancel]
   have hG : 𝒢 (J s) = -(k • J t) :=
     arakelovCLM_apply_of_split 𝒢 _ _ _ _ hsplit hG0
-      (arakelovScalarGreenOperator_kernel_zero C σ hSmooth P A hConnected _ hconst)
+      (arakelovScalarGreenOperator_kernel_zero C σ hSmooth P A _ hconst)
   -- the integral side
   have hw := complexFibreNormalizedLogPotential_faltings_weak_identity C σ hSmooth P A hConnected
   have hpt : ∀ q, (∫ p, g q p * s.val p ∂μA) = -(k * t.val q) := by
@@ -270,6 +270,59 @@ theorem arakelovScalarGreenOperator_smooth (s : complexFibreSmoothScalarSubmodul
   filter_upwards [Lp.coeFn_neg (k • J t), Lp.coeFn_smul k (J t),
     complexFibreSmoothScalarToAreaL2_ae C σ hSmooth P A t] with q h1 h2 h3
   rw [h1, Pi.neg_apply, h2, Pi.smul_apply, h3, hpt, smul_eq_mul]
+
+/-- `∫ g(q,p) h(p) dμ_A(p) = ⟪g(q,·), h⟫_{L²}` (the kernel is real). -/
+theorem arakelovGreenKernel_integral_eq_inner (q : Pt) (h : E) :
+    (∫ p, g q p * h p ∂μA) = ⟪(arakelovGreenKernel_memLp C σ hSmooth P A hConnected q).toLp, h⟫_ℂ := by
+  rw [MeasureTheory.L2.inner_def]
+  refine integral_congr_ae ?_
+  filter_upwards [(arakelovGreenKernel_memLp C σ hSmooth P A hConnected q).coeFn_toLp] with p hp
+  rw [hp, RCLike.inner_apply']
+  congr 1
+  simp only [arakelovGreenKernel, map_neg]
+  congr 1
+  exact (complexFibreNormalizedLogPotential_star C σ hSmooth P A hConnected q p).symm
+
+/-- **T2-b kernel identification on `L²`.** For every `f ∈ L²(μ_A)` — in particular every
+bounded measurable `K_n(P, ·)` — `𝒢 f = ∫ g(·, p) f(p) dμ_A(p)` almost everywhere. -/
+theorem arakelovScalarGreenOperator_kernel_L2 (f : E) :
+    𝒢 f =ᵐ[μA] fun q => ∫ p, g q p * f p ∂μA := by
+  have hd := complexFibreSmoothScalarToAreaL2_denseRange C σ hSmooth P A
+  obtain ⟨x, hxr, hxf⟩ := mem_closure_iff_seq_limit.mp (hd f)
+  choose s hs using hxr
+  have hG : Tendsto (fun n => 𝒢 (x n)) atTop (𝓝 (𝒢 f)) :=
+    ((𝒢).continuous.tendsto f).comp hxf
+  obtain ⟨ns, hns, hae⟩ := (tendstoInMeasure_of_tendsto_Lp hG).exists_seq_tendsto_ae
+  have hsm : ∀ n, 𝒢 (x n) =ᵐ[μA] fun q => ∫ p, g q p * (x n) p ∂μA := by
+    intro n
+    rw [← hs n]
+    filter_upwards [arakelovScalarGreenOperator_smooth C σ hSmooth P A hConnected (s n)] with q hq
+    rw [hq]
+    refine integral_congr_ae ?_
+    filter_upwards [complexFibreSmoothScalarToAreaL2_ae C σ hSmooth P A (s n)] with p hp
+    rw [hp]
+  have hall := ae_all_iff.mpr hsm
+  filter_upwards [hae, hall] with q hq1 hq2
+  have hlim : Tendsto (fun i => (𝒢 (x (ns i))) q) atTop
+      (𝓝 (⟪(arakelovGreenKernel_memLp C σ hSmooth P A hConnected q).toLp, f⟫_ℂ)) := by
+    have hc : Tendsto (fun n => ⟪(arakelovGreenKernel_memLp C σ hSmooth P A hConnected q).toLp,
+        x n⟫_ℂ) atTop (𝓝 ⟪(arakelovGreenKernel_memLp C σ hSmooth P A hConnected q).toLp, f⟫_ℂ) :=
+      tendsto_const_nhds.inner hxf
+    refine (hc.comp hns.tendsto_atTop).congr fun i => ?_
+    simp only [Function.comp_apply]
+    rw [hq2 (ns i), arakelovGreenKernel_integral_eq_inner]
+  rw [arakelovGreenKernel_integral_eq_inner]
+  exact tendsto_nhds_unique hq1 hlim
+
+/-- Consequently `⟪v, 𝒢 w⟫ = ∫ conj v(q) ∫ g(q,p) w(p) dμ dμ`; for `v = K_n(P_k, ·)`,
+`w = K_n(P_l, ·)` real this is `g̃_n(P_k, P_l) = (K_n * g * K_n)(P_k, P_l)`. -/
+theorem arakelovGreenSmoothing_inner_eq (v w : E) :
+    ⟪v, 𝒢 w⟫_ℂ = ∫ q, star (v q) * ∫ p, g q p * w p ∂μA ∂μA := by
+  rw [MeasureTheory.L2.inner_def]
+  refine integral_congr_ae ?_
+  filter_upwards [arakelovScalarGreenOperator_kernel_L2 C σ hSmooth P A hConnected w] with q hq
+  rw [hq, RCLike.inner_apply']
+  rfl
 
 end Surface
 
