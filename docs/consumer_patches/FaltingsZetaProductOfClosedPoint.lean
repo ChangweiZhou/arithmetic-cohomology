@@ -77,3 +77,6 @@ theorem frrZetaFacts_of_dual (σ : K →+* ℂ)
   frrZetaFacts_of C hregular hdim σ hSmooth hGI κ hdual (frrZ_hmul_of_closedPoint C hregular hdim hGI κ)
 
 end ArithCoh.Faltings.Zeta
+
+#print axioms ArithCoh.Faltings.Zeta.frrZ_hmul_of_closedPoint
+#print axioms ArithCoh.Faltings.Zeta.frrZetaFacts_of_dual

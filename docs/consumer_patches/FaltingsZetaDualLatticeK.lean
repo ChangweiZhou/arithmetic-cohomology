@@ -42,7 +42,7 @@ set_option autoImplicit false
 open AlgebraicGeometry CategoryTheory NumberField Module IntermediateField
 open ArithCoh.Curves ArithCoh.Archimedean ArithCoh.Faltings.Calculus
 open ArithCoh.Faltings.RiemannRochConstruction ArithCoh.Faltings.CanonicalCartier
-open ArithCoh.Deligne ArithCoh.Deligne.FRR
+open ArithCoh.Deligne ArithCoh.Deligne.FRR ArithCoh.RelativeCanonical
 open scoped Classical TensorProduct
 
 namespace ArithCoh.Faltings.Zeta
@@ -59,6 +59,7 @@ theorem frrZ_constK_hK (r : 𝓞 K) :
     algebraMap K C.X.functionField (algebraMap (𝓞 K) K r) = frrZGerm ⊤ trivial (baseHom C.f r) :=
   (IsFractionRing.lift_algebraMap (RR.actualRRConst_injective C) r).trans (frrZ_const_eq_germ C r)
 
+include hregular hdim in
 /-- A closed point of `X_K` and its DVR stalk (FRR + Z15F). -/
 theorem frrZ_closedPoint_dvr (hGI : GeometricallyIrreducible (genericFibreMap C)) :
     ∃ x : genericFibre C, IsClosed ({x} : Set (genericFibre C)) ∧
@@ -70,10 +71,12 @@ theorem frrZ_closedPoint_dvr (hGI : GeometricallyIrreducible (genericFibreMap C)
   exact ⟨x, hx, frrZ_genericFibre_closedPoint_isDVR (R := 𝓞 K) K C.f
     (NumberField.RingOfIntegers.not_isField K) (C.relDimOne _) hdim hregular x hx⟩
 
+include hregular hdim in
 /-- **`htr`**: `K(X)` is not algebraic over `K`. -/
 theorem frrZ_htr (hGI : GeometricallyIrreducible (genericFibreMap C)) :
     ∃ g : C.X.functionField, Transcendental K g := by
   obtain ⟨x, -, hdvr⟩ := frrZ_closedPoint_dvr C hregular hdim hGI
+  haveI : IsDiscreteValuationRing (C.X.presheaf.stalk (frrZGenFibι K C.f x)) := hdvr
   exact frrZK_exists_transcendental_of_stalk K C.f (RR.actualRRConst C) (RR.actualRRConst_injective C)
     (fun y r => RR.actualRRConst_eq_algebraMap C y r) _ (frrZ_genericFibre_over_bot C.f K x)
     (IsDiscreteValuationRing.not_isField _)
@@ -81,6 +84,7 @@ theorem frrZ_htr (hGI : GeometricallyIrreducible (genericFibreMap C)) :
 variable (σ : K →+* ℂ) (hSmooth : SmoothOfRelativeDimension 1 (genericFibreMap C))
   (hGI : GeometricallyIrreducible (genericFibreMap C))
 
+include hregular hdim hGI in
 /-- **The generic point of `X` lies on both arithmetic charts.** -/
 theorem frrZ_hη : genericPoint C.X ∈ frrZKChartV0 C σ hSmooth ∧ genericPoint C.X ∈ frrZKChartV1 C σ hSmooth :=
   frrZK_generic_mem_V C σ hSmooth (frrZ_constK_hK C) (frrZ_htr C hregular hdim hGI)
@@ -116,6 +120,7 @@ abbrev frrZI1 (d : RR.Prime C →₀ ℤ) {V : C.X → C.X.Opens} (hxV : ∀ x, 
   Submodule.span K (frrZRatOn V (frrZ_cover_generic hxV) (frrZKChartV1 C σ hSmooth)
     (frrZ_hη C hregular hdim σ hSmooth hGI).2 (frrZφD C d hxV B) : Set C.X.functionField)
 
+include hregular hdim in
 /-- `hgt` for FRR's `O(D)`: the cocycle of `frrCanonicalRep_divisorSheaf`. -/
 theorem frrZ_hgtD (d : RR.Prime C →₀ ℤ) {V : C.X → C.X.Opens} (hxV : ∀ x, x ∈ V x)
     (B : ∀ p ∈ d.support, ∀ x, ModuleTrivialOn (immersionIdealSheaf (RR.primeImmersion C p)) (V x)) (i j : C.X) :
@@ -132,6 +137,8 @@ theorem frrZ_hdual_of_comparisons (κ : RR.Prime C →₀ ℤ)
       (hg : ∀ j, b1 j = ∑ i, zdφ01 K (frrZxE C hregular hdim σ hSmooth hGI) (g i j) • b0 i),
       zdLat (zdφ0 K (frrZxE C hregular hdim σ hSmooth hGI)) b0 = frrZI0 C hregular hdim σ hSmooth hGI d hxV B →
       zdLat (zdφ1 K (frrZxE C hregular hdim σ hSmooth hGI)) b1 = frrZI1 C hregular hdim σ hSmooth hGI d hxV B →
+      haveI := frrZKx_finiteDimensional C σ hSmooth (frrZ_hη C hregular hdim σ hSmooth hGI).1 (frrZ_constK_hK C)
+      haveI := frrZKx_isSeparable C σ hSmooth (frrZ_hη C hregular hdim σ hSmooth hGI).1 (frrZ_constK_hK C)
       faltingsZetaH1 C hregular hdim d =
           finrank K (zdLat (zdφ01 K (frrZxE C hregular hdim σ hSmooth hGI)) b0 ⧸ LinearMap.range (zdLatCech _ hg)) ∧
         faltingsZetaH0 C hregular hdim (κ - d) =
@@ -164,6 +171,8 @@ theorem frrZetaFacts_of_comparisons (κ : RR.Prime C →₀ ℤ)
       (hg : ∀ j, b1 j = ∑ i, zdφ01 K (frrZxE C hregular hdim σ hSmooth hGI) (g i j) • b0 i),
       zdLat (zdφ0 K (frrZxE C hregular hdim σ hSmooth hGI)) b0 = frrZI0 C hregular hdim σ hSmooth hGI d hxV B →
       zdLat (zdφ1 K (frrZxE C hregular hdim σ hSmooth hGI)) b1 = frrZI1 C hregular hdim σ hSmooth hGI d hxV B →
+      haveI := frrZKx_finiteDimensional C σ hSmooth (frrZ_hη C hregular hdim σ hSmooth hGI).1 (frrZ_constK_hK C)
+      haveI := frrZKx_isSeparable C σ hSmooth (frrZ_hη C hregular hdim σ hSmooth hGI).1 (frrZ_constK_hK C)
       faltingsZetaH1 C hregular hdim d =
           finrank K (zdLat (zdφ01 K (frrZxE C hregular hdim σ hSmooth hGI)) b0 ⧸ LinearMap.range (zdLatCech _ hg)) ∧
         faltingsZetaH0 C hregular hdim (κ - d) =

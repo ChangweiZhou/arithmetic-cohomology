@@ -1355,3 +1355,29 @@ OPEN (exactly):
    With a real place this step is impossible as stated (above); FRR's field should then be restated on `originalHRMixedSpace`.
 2. **`H⁰(X, O(nD))` torsion free** (FRR side; `HR (baseHom C₀.f) L 0`): removes the factor `#H⁰_tors` (FRR's corollary file asserts it).
 3. Instantiating `hfin` for `n ≥ n₀` is FRR's `frrR08_H1_finite` (needs the generic-curve facts / `hdual`, wF1's lane).
+
+## wF1 · handoff (session 17, 2026-10-31): (R3) steps 3–5
+
+- Coordinator: FRR compiled all hdual adapters (gifted-allen ff2042f6a, standard axioms); our `docs/consumer_patches` copies of
+  `FaltingsZetaDualLatticeK`, `-DualOrdersK`, `-H1ChartSections`, `-ProductOfClosedPoint` now mirror theirs byte-for-byte.
+  Closure build (tasks 2, 3) cancelled; `/home/user/frr-closure-r3` build outputs deleted (sources only, 2.8 MB).
+- Compiled (milestone Z15W, receipt `RECEIPT_2026-10-31_Z15W_R3_chart.txt`): `ZR3ChartBase` (step 4–5: `frrR3ChartGen`,
+  `frrR3ChartGen_natural`), `ZR3Fibres`, `ZR3ChartInter` (`frrR3_chartV01_affine`, `frrR3_W0_eq`, `frrR3_W1_eq`).
+- Adapters, mock-checked only (FRR signatures copied verbatim from ff2042f6a, FRR bodies sorried in scratch mock
+  `/home/user/wt-frr1-scratch/r3mock`, never committed): `FaltingsZetaR3Rectangle` (`frrR3Tensor` = FRR `tensorModuleEquiv` with
+  base `S ≃+* Γ(Y,⊤)` and rectangle `= W`; `frrR3Tensor_restrict` from `tensorModuleEquiv_restrict_curve`),
+  `FaltingsZetaR3Fibres` (`frrR3G2 : K ⊗_{𝓞K} Γ(V,L) ≃ₗ[K] Γ(X_K ×_X V, L_K)`, `frrR3G1 : ℂ ⊗_K Γ(U,L_K) ≃ₗ[ℂ] Γ(X_σ ×_{X_K} U, ·)`,
+  `frrR3SecIso`, `_res` lemmas; route via TWO rectangle comparisons, no `complexFibreDirectIso` needed),
+  `FaltingsZetaR3Geom` (**`frrR3Geom`**, **`frrR3Geom_res`**), `FaltingsZetaR3Model` (**`frrR3ChartA`**, `_res`,
+  **`frrR3ChartSections`**: A06 `ChartSections` on any `W₀ = X_σ ×_X V₀`, `W₁` with `Mᵢ = ℂ ⊗_K K·L_{Vᵢ}(φ)`, `rᵢ = ℂ ⊗ inclusion`).
+- EXACT remaining step (not written): in a new adapter importing `FaltingsZetaR3Model`, `FaltingsZetaH1ChartSections`,
+  `RequestProject.Deligne.FRR.ZR3ChartInter`, define for each `d hxV B`
+  `frrZChartModel : FrrZChartModel C hregular hdim σ hSmooth hGI d hxV B :=
+    frrR3ChartSections (RR.divisorSheaf_locallyRankOne C hregular hdim _) (frrZ_cover_generic hxV)
+      (frrZRepD C hregular hdim d hxV B).choose_spec.1 (frrZ_const_eq_germ C) (frrZRepD …).choose_spec.2.some (i₀ := x₀)
+      (frrZKChartV0_affine …) (frrZKChartV1_affine …) (frrR3_chartV01_affine …) hη.1 hη.2
+      (frrZI0_le_I01 …) (frrZI1_le_I01 …) (frrR3_W0_eq …) (frrR3_W1_eq …)`
+  (`hη = frrZ_hη`, `x₀` any point, e.g. `genericPoint C.X`; local instances `frrZConstAlgebra`, `frrZConstAlgebraK`,
+  `frrZConst_tower`; `frrR3I` is `frrZI0/I1/I01` up to `frrZRatOnR`/`frrZRatOn` coercion, defeq). Then
+  `frrZ_hdual := frrZ_hdual_of_chartSections … (fun d V hxV B => frrZChartModel …)` discharges FRR's `hdual`.
+  Then compile all five adapters on FRR's side.

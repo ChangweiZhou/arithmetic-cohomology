@@ -20,6 +20,19 @@ Updated 2026-10-28 for `codex/mumford-branch` (newest entry first; the 2026-10-1
 This page is the branch's current navigation and proof-boundary summary;
 dated reports remain historical evidence.
 
+## Claude worker wF1, 2026-10-31: Z15W, (R3) steps 3–5 cores + chart-model adapter (row Z15 `hdual`)
+
+Proved (standard axioms; receipt `verification/universal_weierstrass/RECEIPT_2026-10-31_Z15W_R3_chart.txt`, audit
+`Verification/DeligneZ15R3ChartAudit.lean`, 13 declarations), Mathlib + our tree only:
+`ZR3ChartBase.lean` (`frrR3ChartAdd/_smul/_res`, `frrR3ChartLin : Γ(F,W) ≃ₗ[R] L_W(φ)`, **`frrR3ChartGen : K ⊗_R Γ(F,W) ≃ₗ[K] K·L_W(φ)`**,
+`_tmul`, **`_natural`**), `ZR3Fibres.lean` (quasicoherence on affine opens, `Spec φ` sections algebra, `baseSec = appLE`),
+`ZR3ChartInter.lean` (**`V₀ ⊓ V₁` affine**, `Wᵢ = X_σ ×_X Vᵢ`). FRR-side adapters (`docs/consumer_patches/FaltingsZetaR3{Rectangle,
+Fibres,Geom,Model}.lean`) type-check against a mock carrying FRR's signatures verbatim (bodies of `tensorModuleEquiv`,
+`_tmul`, `_restrict_curve`, `baseLinearSectionRestriction(_apply)`, `affineSectionRestrictionAlgHom` sorried in the scratch
+mock only); NOT compiled against FRR (coordinator: no closure build). Our copies of FRR's compiled hdual adapters mirrored
+from gifted-allen ff2042f6a. Remaining: the 10-line instantiation `FrrZChartModel` from `frrR3ChartSections` (see
+docs/FALTINGS_FRR_ROWS.md § wF1 handoff session 17).
+
 ## Claude worker wF1, 2026-10-31: Z15V, (R4) composed: places of the charts (G2), κ, `I₀ᵛ ∩ x⁻²I₁ᵛ` by orders (row Z15 `hdual`)
 
 Proved (standard axioms; receipt `verification/universal_weierstrass/RECEIPT_2026-10-31_Z15V_chart_dual.txt`, audit

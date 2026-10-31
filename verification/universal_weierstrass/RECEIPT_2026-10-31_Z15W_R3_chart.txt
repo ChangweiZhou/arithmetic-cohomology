@@ -1,0 +1,48 @@
+# Receipt (targeted: the listed modules' oleans were deleted and rebuilt)
+date_utc: 2026-10-31T23:32:38Z
+git_head_before_commit: b233366e21f5f1e04099663a7609705d522a6221
+lean: Lean (version 4.28.0, x86_64-unknown-linux-gnu, commit 7e01a1bf5c70fc6167d49c345d3bf80596e9a79b, Release)
+mathlib checkout HEAD: 8f9d9cff6bd728b17a24e163c9402775d9e6a365
+
+## sha256 of checked sources
+61fa6bfa8a699a34bb90c6eba0cc890a95a479bdb80fde9efa22444272737525  RequestProject/Deligne/FRR/ZR3ChartBase.lean
+bae19393b312365ec5b570c0cfd03b7edae3d30a413d7cd50ebdefe649b1c1aa  RequestProject/Deligne/FRR/ZR3Fibres.lean
+292c9d5cef0580a348b0ef2ca59b1648ca859f70f4a003b5a3a0ecc7a2bddbdd  RequestProject/Deligne/FRR/ZR3ChartInter.lean
+7f46d4748854474b0f73872921bb8952fdbd60a3ceb4cb03c0694cec085fbad2  Verification/DeligneZ15R3ChartAudit.lean
+
+## command 1: lake build RequestProject.Deligne.FRR.ZR3ChartBase
+✔ [2718/2718] Built RequestProject.Deligne.FRR.ZR3ChartBase (8.8s)
+Build completed successfully (2718 jobs).
+exit_code: 0
+
+## command 2: lake build RequestProject.Deligne.FRR.ZR3Fibres
+✔ [3191/3191] Built RequestProject.Deligne.FRR.ZR3Fibres (7.7s)
+Build completed successfully (3191 jobs).
+exit_code: 0
+
+## command 3: lake build RequestProject.Deligne.FRR.ZR3ChartInter
+✔ [8343/8343] Built RequestProject.Deligne.FRR.ZR3ChartInter (7.6s)
+Build completed successfully (8343 jobs).
+exit_code: 0
+
+## command 4: lake env lean Verification/DeligneZ15R3ChartAudit.lean
+'ArithCoh.Deligne.FRR.frrR3ChartAdd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrR3ChartAdd_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrR3ChartAdd_res' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrR3ChartLin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrR3ChartGen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrR3ChartGen_tmul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrR3ChartGen_natural' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrR3_restrict_isQuasicoherent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrR3_spec_sectionsAlgebra' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrR3_baseSec_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrR3_chartV01_affine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrR3_W0_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrR3_W1_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit_code: 0
+
+## source scan: grep -nwE sorry|admit|axiom|unsafe|implemented_by|native_decide (lines containing #print axioms removed)
+(no matches)
+
+## axiom check: every '#print axioms' line is within [propext, Classical.choice, Quot.sound]
+(all within; 13 of 13)
