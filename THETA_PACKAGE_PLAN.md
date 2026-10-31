@@ -624,3 +624,43 @@ Every call site written for a `SymplecticMarking` then still elaborates, through
 
 About 150–300 changed lines, low risk. The only risk is coercion elaboration in the spin statements. The order is
 Marking, then Statements, then Bilinear, then everything else, one compile each.
+
+### Status (follow-up 6, theta lane, MT5D)
+
+Built (lb.sh "Build completed successfully"; axioms only propext/Classical.choice/Quot.sound, audited in `Theta/AuditMT5D.lean`):
+- **`Theta/Surface/PoincareDualObstruction.lean` (5 s). The MT5D target is false for general markings.** `circleLoop`
+  (a chart circle as an `EmbeddedLoop`), `chainIntegral_circleLoop` (all its holomorphic periods vanish, Cauchy),
+  `exists_nullLoop`, `SymplecticMarking.extendNull m ℓ hℓ n : SymplecticMarking S (κ ⊕ Fin n)` (append `n` pairs
+  `(ℓ, ℓ)`; (α), (β), (γ) survive because they only see holomorphic periods), `exists_marking_genus_lt_card`,
+  `not_harmonicPeriodsExist_extendNull`, `not_genusEqMarkingCard_extendNull`, `not_deRhamPeriodsExist_extendNull`.
+  So `card κ ≤ genus S` needs a hypothesis on the marking; `DeRhamPeriodsExist` (D4's output) is one, and it is
+  **not** implied by the marking axioms. D4 can therefore not be proved for an arbitrary `SymplecticMarking`; it must
+  be proved for the markings T6 constructs (or T0's marking must be strengthened, e.g. by intersection data).
+- **`Theta/Surface/DolbeaultReduction.lean` (6 s). D5 and the precise Hodge input.** `reMulCLM`, `realPartForm f`
+  (`Re (f dz)` as a `RealForm`), `realPartForm_isClosedForm`, `chainPeriod_realPartForm`;
+  `deRhamPeriodsExist_of_harmonicPeriodsExist` (D4's output is *necessary*); `sum_period_sub_re_chainIntegral_eq_zero`
+  / `chainPeriod_sub_re_chainIntegral_eq_zero` (exact forms have zero periods on closed chart loops: FTC per segment,
+  telescoped with `join` and `closed`); Props `HodgeDecompositionExists S` (every closed `RealForm` is
+  `Re (f dz) + dφ`), `HodgeRepresentativesExist S`; `harmonicPeriodsExist_of_deRhamPeriodsExist`,
+  `card_le_genus_of_deRhamPeriodsExist`, `genusEqMarkingCard_of_…`, `riemannBilinear_of_…`,
+  `card_le_genus_iff_deRhamPeriodsExist` (under Hodge: `card κ ≤ genus S ↔ DeRhamPeriodsExist S m`).
+- **Regularity defect found.** `RealForm.smooth : ContDiffOn ℝ ⊤`, and `⊤ : WithTop ℕ∞` is `ω`, so `RealForm`s are
+  *real-analytic* (checked: `example : (⊤ : WithTop ℕ∞) = ω := rfl` in the audit). A collar-supported Poincaré dual is
+  never analytic. Hence the `C^∞` layer in the same file: `SmoothRealForm`, `DeRhamPeriodsExistSmooth` (D4 target),
+  `HodgeDecompositionExistsSmooth` (D1–D3 target), `deRhamPeriodsExistSmooth_of_deRhamPeriodsExist`,
+  `hodgeDecompositionExists_of_smooth`, `card_le_genus_of_deRhamPeriodsExistSmooth`,
+  `genusEqMarkingCard_of_…Smooth`, `riemannBilinear_of_…Smooth`, `card_le_genus_iff_deRhamPeriodsExistSmooth`.
+
+**MT5D continuation note (next worker start here).** What remains is exactly two Props:
+1. `HodgeDecompositionExistsSmooth S` for `[CompactSpace M] [T2Space M]` (D1–D3, a property of the surface; true).
+   Route on the abstract atlas: L² projection of a closed smooth α onto `(Ē ⊕ Ē*)ᗮ` (`L2Forms.lean`,
+   `exists_unique_orthogonal_decomposition`); `α ⟂ E*` needs a Stokes variant `∫ dg ∧ α = 0` for closed α
+   (generalise `wedgeIntegral_eq_zero`); the harmonic part is `Re (f dz)` with `f` holomorphic by Weyl
+   (`weylLemmaPlane`, `exists_realOfHolomorphic_of_weaklyHarmonic`, chartwise); `α − Re f ∈ Ē` smooth ⇒ exact needs
+   one more regularity step (the potential is smooth: weak `Δφ = d⋆(α − h)` plus Weyl for Poisson, or local Poincaré
+   lemma + zero periods). Still missing: an `InnerProductSpace` on `L2Forms` with the intrinsic `l2Inner`
+   (follow-up 5 note). The X_σ Arch stack (D1 built) is only usable for the X_σ partition atlas, via
+   `complexFibreFormsEquivPartitionHolForms`, and D2/D3 there are unbuilt too.
+2. `DeRhamPeriodsExistSmooth S m` (D4) — a hypothesis on the marking (see the obstruction above). It should be proved
+   for T6's markings, not for all markings; the collar construction must produce `SmoothRealForm`s.
+Then `card_le_genus_of_deRhamPeriodsExistSmooth` gives `card κ ≤ genus S`, `GenusEqMarkingCard`, `RiemannBilinear`.

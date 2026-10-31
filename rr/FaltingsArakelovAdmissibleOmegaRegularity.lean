@@ -148,9 +148,10 @@ theorem arakelovGreenRegularPartOn_weight_analyticAt {x : Pt} {N : Set ℂ} {H :
     Complex.ofRealCLM.analyticAt _ |>.comp
       ((hHa (z, z) ⟨hz, hz⟩).comp (analyticAt_const.prod analyticAt_id))
   have h2 : AnalyticAt ℝ (fderiv ℝ (fderiv ℝ f)) z := hfa.fderiv.fderiv
-  have hev1 : ∀ v : ℂ, AnalyticAt ℝ (fun η => fderiv ℝ (fderiv ℝ f) η v v) z := fun v =>
-    ((ContinuousLinearMap.apply ℝ ℂ v).analyticAt _).comp
-      (((ContinuousLinearMap.apply ℝ (ℂ →L[ℝ] ℂ) v).analyticAt _).comp h2)
+  have hev1 : ∀ v : ℂ, AnalyticAt ℝ (fun η => fderiv ℝ (fderiv ℝ f) η v v) z := fun v => by
+    have h3 : AnalyticAt ℝ (fun η => fderiv ℝ (fderiv ℝ f) η v) z :=
+      ((ContinuousLinearMap.apply ℝ (ℂ →L[ℝ] ℂ) v).analyticAt _).comp h2
+    exact ((ContinuousLinearMap.apply ℝ ℂ v).analyticAt _).comp h3
   have hL : AnalyticAt ℝ (localEuclideanLaplacian f) z := (hev1 1).add (hev1 Complex.I)
   let V := Measure.real (complexFibreGlobalAreaMeasure C₀ σ hSmooth
     (SheafOfModules.unit C.X.ringCatSheaf) P A) univ
@@ -161,5 +162,6 @@ theorem arakelovGreenRegularPartOn_weight_analyticAt {x : Pt} {N : Set ℂ} {H :
   filter_upwards [hR.1.mem_nhds hz] with w hw
   rw [arakelovGreenRegularPart_laplacian₂ C σ hSmooth P A hConnected hR hz hw, Complex.ofReal_re]
   field_simp
+  exact mul_div_cancel_left₀ _ hV
 
 end ArithCoh.Faltings.RiemannRochConstruction

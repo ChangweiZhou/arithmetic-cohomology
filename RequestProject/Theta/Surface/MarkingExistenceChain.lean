@@ -1,6 +1,7 @@
 module
 
 public import RequestProject.Theta.Surface.MarkingExistenceLoops
+public import RequestProject.Theta.Surface.MarkingChainCompat
 public import Mathlib.LinearAlgebra.SymplecticGroup
 
 /-!
@@ -13,9 +14,8 @@ algebraic steps between them.
 * `symplPair u v = Σᵢ (u (inl i) v (inr i) − u (inr i) v (inl i))`, the standard symplectic
   pairing on `κ ⊕ κ → ℂ`; `symplPair_eq_neg_dotProduct_J` identifies it with Mathlib's `J`, and
   `symplPair_mulVec`: it is invariant under every `T ∈ Matrix.symplecticGroup κ ℤ`.
-* `ChainMarking S κ`: the weakened marking. Same fields (α), (β), (γ) as `SymplecticMarking`, but
-  the loops are arbitrary closed chart loops (piecewise C¹, corners allowed), not embedded C¹
-  loops. `SymplecticMarking.toChainMarking` forgets embeddedness.
+* `ChainMarking S κ` and `SymplecticMarking.toChainMarking` now live in
+  `MarkingChainCompat.lean` (same names).
 * `PeriodMarking S κ`: a marking by period functionals `P : κ ⊕ κ → (holForms S →ₗ[ℂ] ℂ)`
   lying in the group of loop periods `loopPeriods S`. `ChainMarking.toPeriodMarking`;
   `PeriodMarking.toChainMarking` (on a nonempty preconnected `M`, via `mem_loopPeriods_iff`).
@@ -107,22 +107,6 @@ variable {M : Type u} [TopologicalSpace M] (S : FiniteHolAtlas M)
 
 /-! ### Chain markings and period markings -/
 
-/-- A marking by **closed chart loops** (piecewise C¹; no embeddedness): the fields (α), (β),
-(γ) of `SymplecticMarking` verbatim. -/
-structure ChainMarking (κ : Type w) [Fintype κ] where
-  a : κ → ChartLoop S
-  b : κ → ChartLoop S
-  holo_alt : ∀ f g : holForms S,
-    ∑ i, (chainIntegral S (a i) f * chainIntegral S (b i) g -
-      chainIntegral S (b i) f * chainIntegral S (a i) g) = 0
-  inner_eq : ∀ (P : ChartPartition S) (f g : holForms S),
-    formInner S P f g = (I / 2) *
-      ∑ i, (chainIntegral S (a i) f * conj (chainIntegral S (b i) g) -
-        chainIntegral S (b i) f * conj (chainIntegral S (a i) g))
-  generates : ∀ γ : ChartLoop S, ∃ m n : κ → ℤ, ∀ f : holForms S,
-    chainIntegral S γ f = ∑ i, ((m i : ℂ) * chainIntegral S (a i) f +
-      (n i : ℂ) * chainIntegral S (b i) f)
-
 /-- A marking by **period functionals** in the group of loop periods: `P (inl i) = Aᵢ`,
 `P (inr i) = Bᵢ`. -/
 structure PeriodMarking (κ : Type w) [Fintype κ] where
@@ -140,14 +124,6 @@ def EmbeddedRealisable (φ : holForms S →ₗ[ℂ] ℂ) : Prop :=
 
 variable {S}
 variable {κ : Type w} [Fintype κ]
-
-/-- Forget embeddedness. -/
-def SymplecticMarking.toChainMarking (m : SymplecticMarking S κ) : ChainMarking S κ where
-  a i := (m.a i).toChartLoop
-  b i := (m.b i).toChartLoop
-  holo_alt := m.holo_alt
-  inner_eq := m.inner_eq
-  generates := m.generates
 
 /-- The period marking of a chain marking. -/
 def ChainMarking.toPeriodMarking (m : ChainMarking S κ) : PeriodMarking S κ where

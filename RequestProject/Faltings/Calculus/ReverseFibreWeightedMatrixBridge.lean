@@ -85,7 +85,7 @@ theorem p422_expansion_from_infinite_fibres_and_weighted_matrix
         (Fintype.card ι : ℝ) *
           (arakelovInfinityExtension finiteI degree).pair
             omega (D₀ + E) := by
-  let I := arakelovInfinityExtension finiteI degree
+  let I := arakelovInfinityExtension (K := K) finiteI degree
   have hVNonpos : I.pair vertical vertical ≤ 0 := by
     change (arakelovInfinityExtension finiteI degree).pair
       vertical vertical ≤ 0
