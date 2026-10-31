@@ -19,14 +19,15 @@ we write explicitly in the torus chart `k` (lift `(x, y)`, `ζ_k = x + τ′y`):
   (`m`, the core circle of the neck) always gives `−1`: **NS along A**, forced by `√u`.
 * `frameCore_mul_q`: `frameCore(q u) = frameCore(u) · exp(πi(τ′ − δ))` (the B-direction).
 
-**The B-cycle sign (review G7).** Codex's neck root `ρ = neckSpinRoot τ` is an unspecified
-square root of `−τ` (`IsAlgClosed.exists_pow_nat_eq … |>.choose`). The two roots are
+**The B-cycle sign (review G7).** Codex's neck root `ρ = neckSpinRoot τ` is the explicit
+square root `−i · exp(Log τ / 2)` of `−τ`. The two roots are
 `± neckRootRef τ`, `neckRootRef τ = 2i · exp(πiτ′) = i · exp(Log τ / 2)`. We set
 
   `tateDelta τ = false` if `ρ = neckRootRef τ`, `true` otherwise,
 
 and `neckSpinRoot_eq`: `ρ = 2i · exp(πi(τ′ − δ))` in both cases. This is the parameter that
-selects `torusSpin true (tateDelta τ)`.
+selects `torusSpin true (tateDelta τ)`. Since `ρ = −neckRootRef τ`, `tateDelta τ = true` for every
+`τ` (`tateDelta_eq_true`).
 -/
 
 @[expose] public noncomputable section
@@ -278,5 +279,14 @@ theorem neckSpinRoot_eq (τ : Parameter) :
     simp only [bit, if_true, Complex.ofReal_one]
     rw [mul_sub, Complex.exp_sub, mul_one, Complex.exp_pi_mul_I]
     ring
+
+/-- The neck root is the negative of the reference root. -/
+theorem neckSpinRoot_eq_neg_neckRootRef (τ : Parameter) : neckSpinRoot τ = -neckRootRef τ := by
+  rw [neckRootRef_eq, neckSpinRoot]
+
+/-- **The B-cycle sign is `true` for every parameter** (the neck root is pinned to
+`−i · exp(Log τ / 2) = −neckRootRef τ`). -/
+theorem tateDelta_eq_true (τ : Parameter) : tateDelta τ = true :=
+  (tateDelta_true_iff τ).mpr (neckSpinRoot_eq_neg_neckRootRef τ)
 
 end ArithCoh.Jorgenson.Degeneration.Plumbing.TatePlumbing

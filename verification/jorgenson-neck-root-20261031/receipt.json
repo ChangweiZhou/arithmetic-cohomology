@@ -1,0 +1,32 @@
+{
+ "slug": "neck-root",
+ "date": "20261031",
+ "base": "9d439511b670a25c75b90ac49d7bc882036726a7",
+ "scope": "Neck spin root pinned explicitly (-i exp(log tau/2) = -neckRootRef), tateDelta = true for all tau; on the Tate fibre: Liouville (every holomorphic form is c dzeta), periods of dzeta in the lattice, core A-period 1, B-period of the new loop, area identity; the three analytic marking fields; pairZeroSyncFayCore.I0Prop proved unconditionally.",
+ "hypotheses": "Member-1 fibre marking I1 (genus-2 fibres over the torus) open.",
+ "audit_command": "lake env lean Verification/JorgensonNeckRootAudit.lean",
+ "sources": {
+  "RequestProject/Jorgenson/Degeneration/PairZeroFibreMarking0Analytic.lean": "aa6fdb8670644b96bebb7483e694c5f94c9c82659a1df6f2eb8f32169dbdb2f7",
+  "RequestProject/Jorgenson/Degeneration/PairZeroFibreMarking0AnalyticArea.lean": "8c8808647d3d1f3b06d1fe94108e5452f6fb5136d8ecddda9c2006cf7b00f10f",
+  "RequestProject/Jorgenson/Degeneration/PairZeroFibreMarking0AnalyticForms.lean": "a2239eb04ef731b241cfd3f5f92a68331fcfc3b7cbf8376b38ed601b5e6b3b7e",
+  "RequestProject/Jorgenson/Degeneration/PairZeroFibreMarking0AnalyticPeriods.lean": "23a57a868f9983cf375781781ec1a52dbb41b47f46c473e66728b1569c9bd4d5",
+  "RequestProject/Jorgenson/Degeneration/PairZeroFibreMarking0Assembly.lean": "dbd4720fe0464a9bce4088aa2eb412a3131cd525efe7d96aa47f655970aa1f85",
+  "RequestProject/Jorgenson/Degeneration/PairZeroFibreMarking0Spin.lean": "3bdd99978e46f354acfbfc86ed25635c9aa04d0f5814f679b9103a336f14f20f",
+  "RequestProject/Jorgenson/Degeneration/PlumbingSpinNeckTransition.lean": "bfade15ad1e6a3383d4feae2d8975d50a8218ae86c157419d96716a97029e8b0",
+  "RequestProject/Jorgenson/Degeneration/TateSpinFrame.lean": "8442a515529865a87264b4ab4cb4d383d3038972781ff6e51506875dacd98bbc",
+  "RequestProject/Jorgenson/Degeneration/TateSpinIdentification.lean": "7f2904826046ded9deb048751b42ff54a1a0a6aeb8ef84bc936aceaf19821ff6",
+  "Verification/JorgensonNeckRootAudit.lean": "3170a4feaf092401a6fc3ea6fd859f67df7831c8f12264c9777073c38ccc95cf"
+ },
+ "axiom_gate": {
+  "gate": "listed_axiom_receipts",
+  "expected_count": 35,
+  "observed_count": 35,
+  "missing": {},
+  "unexpected": {},
+  "violations": [],
+  "lean_errors": false,
+  "passed": true,
+  "scope": "Only declarations explicitly listed in the audit source."
+ },
+ "passed": true
+}

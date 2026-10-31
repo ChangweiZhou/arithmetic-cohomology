@@ -22,15 +22,10 @@ Member 0 of `pairZeroSync pairZeroN₀` (`P¹`, `ι₀ = Empty`, crossing radius
 from the three analytic single-pair conditions on `pzBNew` (`HoloAlt₁`, `InnerEq₁`,
 `Generates₁`, eventually) together with `∀ᶠ m, tateDelta (pairZeroN₀.parameter m) = true`.
 
-**Remaining obligations.**
-1. `HoloAlt₁`, `InnerEq₁`, `Generates₁` for `(coreLoop, pzBNew m)` on Codex's fibre atlas
-   (Riemann bilinear relations / area identity / generation for the Tate torus in Codex's
-   charts — not on the branch).
-2. `tateDelta (pairZeroN₀.parameter m) = true` eventually: `tateDelta τ` is `false` iff Codex's
-   `neckSpinRoot τ := (IsAlgClosed.exists_pow_nat_eq (-τ) _).choose` equals the reference root
-   `i·e^{log τ/2}`. This is a statement about an unspecified `Classical.choose` and is neither
-   provable nor refutable from the definitions; for the loop `pzBNew` it is *equivalent* to the
-   characteristic identity (`pzBNew_char_iff`).
+**Discharged** (`PairZeroFibreMarking0Analytic`). The three analytic conditions are
+`pzBNew_holoAlt₁`, `pzBNew_innerEq₁`, `pzBNew_generates₁`, and `tateDelta τ = true` holds for every
+`τ` (`tateDelta_eq_true`: the neck root `neckSpinRoot τ` is the explicit root
+`−i·e^{Log τ/2} = −neckRootRef τ`); hence `pairZeroSyncFayCore_I₀Prop` unconditionally.
 -/
 
 @[expose] public noncomputable section

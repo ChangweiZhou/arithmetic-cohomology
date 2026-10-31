@@ -4,16 +4,22 @@ public import Mathlib.Analysis.Complex.Polynomial.Basic
 
 /-! Produced holomorphic spin transition functions for the SAME plumbing swap.
 Their reverse transition has the necessary opposite sign; composition is exactly one.
-A root is chosen for each fixed parameter; no global parameter-holomorphic root is claimed. -/
+The root is the explicit `−i · exp(Log τ / 2)` (principal branch); no global
+parameter-holomorphic root is claimed. -/
 @[expose] public noncomputable section
 open Set
 namespace ArithCoh.Jorgenson.Degeneration.Plumbing
 
+/-- The neck spin root: the explicit square root `−i · exp(Log τ / 2)` of `−τ`. -/
 def neckSpinRoot (τ : Parameter) : ℂ :=
-  (IsAlgClosed.exists_pow_nat_eq (-τ.value) (by norm_num : 0 < (2 : ℕ))).choose
+  -(Complex.I * Complex.exp (Complex.log τ.value / 2))
 
-theorem neckSpinRoot_square (τ : Parameter) : neckSpinRoot τ ^ 2 = -τ.value :=
-  (IsAlgClosed.exists_pow_nat_eq (-τ.value) (by norm_num : 0 < (2 : ℕ))).choose_spec
+theorem neckSpinRoot_square (τ : Parameter) : neckSpinRoot τ ^ 2 = -τ.value := by
+  rw [neckSpinRoot, neg_sq, mul_pow, Complex.I_sq, ← Complex.exp_nat_mul]
+  push_cast
+  rw [show (2 : ℂ) * (Complex.log τ.value / 2) = Complex.log τ.value by ring,
+    Complex.exp_log τ.nonzero]
+  ring
 
 theorem neckSpinRoot_ne_zero (τ : Parameter) : neckSpinRoot τ ≠ 0 := by
   intro h

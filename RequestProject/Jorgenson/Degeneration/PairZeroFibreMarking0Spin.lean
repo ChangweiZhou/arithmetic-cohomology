@@ -19,8 +19,8 @@ it is periodic iff `2i/(√2 ρ) > 0`, i.e. iff `ρ = neckRootRef τ = i·e^{log
 * **`bNewLoop_spinLiftPeriodic_iff`**: `SpinLiftPeriodic … bNewLoop ↔ tateDelta τ = false`;
 * **`bNewLoop_spinQuadratic`**: `q(bNewLoop) = if tateDelta τ then 0 else 1`.
 
-`tateDelta τ` records which square root of `−τ` Codex's `neckSpinRoot τ` (an unspecified
-`Classical.choose`) is. So the B-part of the characteristic identity of `I₀` for this loop is
+`tateDelta τ` records which square root of `−τ` Codex's `neckSpinRoot τ` (pinned to
+`−i·exp(Log τ/2)`, so `tateDelta τ = true`, `tateDelta_eq_true`) is. So the B-part of the characteristic identity of `I₀` for this loop is
 exactly `tateDelta τ = true` (`bNewLoop_spinQuadratic_eq_zero_iff`).
 -/
 

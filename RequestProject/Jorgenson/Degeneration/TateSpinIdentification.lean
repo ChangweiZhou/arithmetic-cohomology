@@ -15,9 +15,10 @@ public import RequestProject.Jorgenson.ForwardJorgensonGenusOne
 * `ε = true`: antiperiodic around the A-cycle (the neck core circle ↦ first generator). This is
   forced, because `(dζ)^{1/2} = (du)^{1/2}/√(2πiu)`;
 * `δ = tateDelta τ`: the B-cycle sign. It is `false` iff Codex's neck root `neckSpinRoot τ`
-  (an unspecified `Classical.choose` square root of `−τ`) equals `neckRootRef τ = i·exp(Log τ/2)`.
-  Codex's construction does not pin this sign down (review G7), so it is carried as the explicit
-  datum `tateDelta τ`; both values are handled.
+  equals `neckRootRef τ = i·exp(Log τ/2)`. The neck root is now pinned to the explicit root
+  `−i·exp(Log τ/2) = −neckRootRef τ`, so `tateDelta τ = true` for every `τ`
+  (`tateDelta_eq_true`); the results below are stated for the datum `tateDelta τ` and hold for
+  both values.
 
 **Statement (line-cocycle level).** `tateSpinCommon τ : SpinAtlas (tateSpinCombinedAtlas τ)` on
 the combined atlas (Codex's charts `inl a` ⊕ pulled-back torus charts `inr k`). It restricts
