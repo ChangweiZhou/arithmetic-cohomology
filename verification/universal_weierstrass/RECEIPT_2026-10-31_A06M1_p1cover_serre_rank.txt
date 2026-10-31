@@ -1,0 +1,40 @@
+# Receipt (A06, targeted: listed modules' oleans deleted and rebuilt; imports covered by lake)
+date_utc: 2026-10-31T13:53:08Z
+git_head_before_commit: 42ae5d1bad92b2857727b987bc5f293915e8dc73
+lean: Lean (version 4.28.0, x86_64-unknown-linux-gnu, commit 7e01a1bf5c70fc6167d49c345d3bf80596e9a79b, Release)
+lake: Lake version 5.0.0-src+7e01a1b (Lean version 4.28.0)
+mathlib checkout HEAD: 8f9d9cff6bd728b17a24e163c9402775d9e6a365
+
+## sha256 of checked sources
+e8d3de83b45ff5c2ef5ee5bd75b2c4a8a9df3b947518c9541674cee807aa30b6  RequestProject/Deligne/QIsoCohomology.lean
+dc49093e24e58283275b612ad59aadb9cc4d8797dfbc93d96058046c9d0375de  RequestProject/Deligne/SerreRank.lean
+ed919983d8296105bce1acd793134a51d00b74d3f4fad9e3cd9f73f985c094b4  RequestProject/Deligne/P1CoverSerreRank.lean
+55e282db1a8c124eca7a73fe8d293cdf12914344750686529a72e2c88c7ad4ef  RequestProject/Deligne/ArakelovSerreRankBridge.lean
+59f69f0faee749600204506dcebc707b6416e8b4034640c71a0fa490a34f9bfd  Verification/DeligneA06M1Audit.lean
+
+## command 1: lake build RequestProject.Deligne.QIsoCohomology RequestProject.Deligne.SerreRank RequestProject.Deligne.P1CoverSerreRank RequestProject.Deligne.ArakelovSerreRankBridge
+Build completed successfully (8161 jobs).
+exit_code: 0
+
+## command 2: lake env lean Verification/DeligneA06M1Audit.lean
+'ArithCoh.Deligne.IsQIso.cohH0Equiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.IsQIso.cohH1Equiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.finrank_ker_dualD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.finrank_coker_dualD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.SerreData.finrank_h0_dual_eq_h1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.SerreData.finrank_h1_dual_eq_h0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.RR.P1C.sD_cech_iso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.RR.P1C.p1Cover_finrank_h1_eq_h0_omega' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.RR.P1C.p1Cover_finrank_h0_eq_h1_omega' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.RR.P1C.p1Cover_finrank_h1_unit_eq_h0_omega' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.RR.P1C.p1Cover_finrank_h0_unit_eq_h1_omega' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.A06.arakelovAlgebraicSerreDualityRank_of_serreModel' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Deligne.A06.arakelovAlgebraicSerreDualityRank_of_p1CoverModel' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+exit_code: 0
+
+## source scan: grep -nwE sorry|admit|axiom|unsafe|implemented_by|native_decide (lines containing #print axioms removed)
+(no matches)

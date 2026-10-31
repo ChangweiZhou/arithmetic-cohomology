@@ -20,6 +20,28 @@ Updated 2026-10-28 for `codex/mumford-branch` (newest entry first; the 2026-10-1
 This page is the branch's current navigation and proof-boundary summary;
 dated reports remain historical evidence.
 
+## Claude worker A06 M1, 2026-10-31: rank Serre duality on `P1Cover`; conditional bridge to FRR
+
+Proved (axioms [propext, Classical.choice, Quot.sound]; receipt
+`verification/universal_weierstrass/RECEIPT_2026-10-31_A06M1_p1cover_serre_rank.txt`, audit
+`Verification/DeligneA06M1Audit.lean`):
+* `IsQIso.cohH0Equiv`, `IsQIso.cohH1Equiv` (`Deligne/QIsoCohomology.lean`): `H⁰`, `H¹` of a
+  two-term quasi-isomorphism, any ring.
+* `SerreData.finrank_h0_dual_eq_h1`, `SerreData.finrank_h1_dual_eq_h0` (`Deligne/SerreRank.lean`):
+  over a field, `h⁰(L') = h¹(L)` and `h¹(L') = h⁰(L)` from `D.duality`.
+* `RR.P1C.p1Cover_finrank_h1_eq_h0_omega`, `..._h0_eq_h1_omega`, `..._h1_unit_eq_h0_omega`,
+  `..._h0_unit_eq_h1_omega` (`Deligne/P1CoverSerreRank.lean`): on `C : P1Cover k`, `k` a field,
+  `ω = L_w` from `OmegaData`, `dim H¹(L_t) = dim H⁰(ω ⊗ L_t⁻¹)`, `dim H⁰(L_t) = dim H¹(ω ⊗ L_t⁻¹)`,
+  and the `𝒪`/`ω` cases (Čech `H⁰ = ker`, `H¹ = coker` of `cech2 (C.L t).r0 (C.L t).r1`).
+* `A06.arakelovAlgebraicSerreDualityRank_of_serreModel`, `..._of_p1CoverModel`
+  (`Deligne/ArakelovSerreRankBridge.lean`): FRR's `ArakelovAlgebraicSerreDualityRank` statement,
+  verbatim, **conditional** on a model structure (`ComplexFibreSerreModel`,
+  `ComplexFibreP1CoverModel`) of the actual `HR(X_σ, 𝒪, 1)`, `HR(X_σ, omegaAdj C, 0)`.
+
+OPEN: constructing either model for the actual `X_σ` (two-affine cover with the `ℂ`-linear
+`HR = Čech` comparison; identification of `omegaAdj C|_{X_σ}` with the trace dual of `π_*𝒪` for a
+finite `X_σ → ℙ¹`). `arakelovAlgebraicSerreDualityRank_proof` (unconditional) is NOT provided. The
+relative statement (target 3) is not started. See `docs/DELIGNE_FORMALIZATION_STATUS.md`, section A06.
 ## Deligne workers wN and wK pushed onto the drr merge, 2026-10-31
 
 * wN (N07/N12/N13, `RequestProject/Deligne/Noether/*`): 17 commits rebased onto 42ae5d1ba and
@@ -31,6 +53,7 @@ dated reports remain historical evidence.
   set; scan clean. Conflict in `docs/FALTINGS_NOETHER_MODULI_ROWS.md` resolved as wN's version
   with only the N05/N06 section taken from wK.
 * `docs/consumer_patches/*.lean` stay uncompiled by design.
+
 
 ## Merge of `codex/drr-branch` (d8bde1b3f), 2026-10-31
 

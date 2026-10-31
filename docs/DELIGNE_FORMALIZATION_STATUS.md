@@ -24,6 +24,57 @@ Reference: `docs/references/deligne_determinant_cohomology_en.tex`.
 - **Receipt:** `verification/merge-drr-2026-10-30/RECEIPT.txt`. It lists the waves, exit codes,
   axiom reports, the source scan (0 hits) and the 25 pre-existing failures.
 
+## A06 (Claude worker A06): relative duality / rank Serre duality for FRR — handoff 2026-10-31
+
+**Proved (M1, receipt `verification/universal_weierstrass/RECEIPT_2026-10-31_A06M1_p1cover_serre_rank.txt`).**
+Target 1 is done: `RR.P1C.p1Cover_finrank_h1_eq_h0_omega` / `_h0_eq_h1_omega` and the `𝒪`/`ω`
+forms `_h1_unit_eq_h0_omega` / `_h0_unit_eq_h1_omega` (`Deligne/P1CoverSerreRank.lean`), via the
+general `SerreData.finrank_h0_dual_eq_h1` / `_h1_dual_eq_h0` (`Deligne/SerreRank.lean`) and
+`IsQIso.cohH0Equiv` / `cohH1Equiv` (`Deligne/QIsoCohomology.lean`). The proof uses
+`p1Bundle_isSerreDuality` (via `(sD C t).duality`) transported along `traceDualOf`.
+
+**Target 2 (FRR `ArakelovAlgebraicSerreDualityRank`): conditional only.**
+`A06.arakelovAlgebraicSerreDualityRank_of_serreModel` and `_of_p1CoverModel`
+(`Deligne/ArakelovSerreRankBridge.lean`) have exactly FRR's conclusion
+`finrank ℂ (HR (baseHom (complexFibreMap C₀ σ)) (complexLine C₀ σ O) 1) =
+ finrank ℂ (HR (baseHom (complexFibreMap C₀ σ)) (complexLine C₀ σ (omegaAdj C)) 0)`.
+Each takes one structure argument, `ComplexFibreSerreModel C σ` or `ComplexFibreP1CoverModel C σ`.
+That argument is the open input (temporary scaffolding, not a proof). FRR can close their Prop
+with `exact arakelovAlgebraicSerreDualityRank_of_p1CoverModel C σ M` once an `M` exists.
+No unconditional `arakelovAlgebraicSerreDualityRank_proof` exists.
+
+**What is missing for an unconditional proof (route analysis).**
+1. FRR's Prop has **no smoothness hypothesis**. So `X_σ` is an arbitrary projective LCI curve over
+   `ℂ`: flat, fibres of dimension 1, possibly singular, non-reduced or disconnected.
+   `omegaAdj C = det(conormal)^∨ ⊗ ω_{ℙᴺ}` is the adjunction line. The needed theorem is duality for
+   a Gorenstein (LCI) curve, with `ω` the adjunction dualizing line. The analytic and Kähler routes
+   (`omegaAdjKaehlerIso`, `ComplexFibreAnalyticSerre*`) need `hSmooth`, so they cannot prove FRR's
+   Prop as stated.
+2. Čech side, partly available. `SheafCoh.H1_union_equiv` / `H0_union_equiv`
+   (MayerVietorisSections) and `H1_subsingleton_of_trivialOn_affine` (SchemeCech) give
+   `H' j ⊤ ≃+` two-open Čech for two affine opens on which the sheaf is trivial. Three pieces are
+   missing: (i) the existence of two such affine opens on `X_σ` trivializing both `𝒪` and
+   `omegaAdj C` (hyperplane sections avoiding a finite set in `ℙᴺ_ℂ`); (ii) upgrading `≃+` to
+   `≃ₗ[ℂ]` for the `baseAction` structure (naturality of MV in the sheaf, cf.
+   `MayerVietorisNaturality`); (iii) section identifications `Γ(U_i)` with explicit rings.
+   `Mumford/UniversalWeierstrass/SchemeCohomology.lean` does (ii)–(iii) for the glued Weierstrass
+   curve and is the template.
+3. Duality side, the research-scale core. Choose a finite flat `π : X_σ → ℙ¹` compatible with the
+   cover (for a `P1Cover`, `π_*𝒪` free on both charts is automatic over the PID `ℂ[x]`). Then prove
+   `omegaAdj C|_{X_σ} ≅ Hom(π_*𝒪, ω_{ℙ¹})` chart-wise, i.e. produce `OmegaData`. This is the
+   fundamental local isomorphism for an LCI finite cover (Euler/Tate trace `Tr(·/Jacobian)`).
+   `Deligne/MonogenicOmega`, `MonogenicEta` treat monogenic charts only, against the trace-dual
+   `ω`, not `omegaAdj`.
+4. Alternative to 3: Serre duality on `ℙᴺ_ℂ` (`PNSerreDuality`, Laurent/Čech models) plus
+   `Ext^{N-1}_{ℙᴺ}(𝒪_X, ω_ℙᴺ) ≅ omegaAdj` via the Koszul resolution of the regular immersion atlas
+   (Hartshorne III.7). This is also research-scale here.
+
+**Target 3 (relative `H¹(X, omegaAdj) ≅ H⁰(X, 𝒪)^∨` over `𝓞_K`, torsion-freeness)**: not
+started. It needs the same item 3 over `𝓞_K` charts.
+
+**Next step.** Item 2(i)–(iii) for `X_σ`, following the UniversalWeierstrass template, then item 3
+on a `P1Cover` built from a projection `X_σ → ℙ¹`.
+
 ## Deligne paper formalization — ACTIVE (full paper)
 
 The authoritative current obligations are in `DELIGNE_NUMBERED_PAPER_LEDGER.md`.
