@@ -89,16 +89,12 @@ theorem faltingsZetaVertPart_flatPart (d : RR.Prime C →₀ ℤ) :
 theorem faltingsZetaFlatPart_nonneg {d : RR.Prime C →₀ ℤ} (hd : 0 ≤ d) :
     0 ≤ faltingsZetaFlatPart C d := fun p => by
   simp only [faltingsZetaFlatPart, Finsupp.filter_apply, Finsupp.coe_zero, Pi.zero_apply]
-  split_ifs
-  · exact hd p
-  · exact le_rfl
+  split_ifs <;> first | exact hd p | exact le_rfl
 
 theorem faltingsZetaVertPart_nonneg {d : RR.Prime C →₀ ℤ} (hd : 0 ≤ d) :
     0 ≤ faltingsZetaVertPart C d := fun p => by
   simp only [faltingsZetaVertPart, Finsupp.filter_apply, Finsupp.coe_zero, Pi.zero_apply]
-  split_ifs
-  · exact hd p
-  · exact le_rfl
+  split_ifs <;> first | exact hd p | exact le_rfl
 
 theorem faltingsZetaFlatPart_idem (d : RR.Prime C →₀ ℤ) :
     faltingsZetaFlatPart C (faltingsZetaFlatPart C d) = faltingsZetaFlatPart C d := by
@@ -331,7 +327,7 @@ theorem faltingsZetaFlatVerticalEquiv_height (n : ℕ)
 
 /-- The zero vertical class. -/
 def faltingsZetaVerticalZero : faltingsZetaVerticalClasses C hregular hdim hSmooth P A hConnected L :=
-  ⟨0, 0, le_rfl, by ext p; simp [faltingsZetaVertPart], by simp⟩
+  ⟨0, 0, le_rfl, Finsupp.filter_zero _, by simp⟩
 
 theorem faltingsZetaVerticalZero_height :
     faltingsZetaClassHeight C hregular hdim hSmooth P A hConnected L
@@ -360,23 +356,32 @@ theorem faltingsZeta_flat_vertical_factorization (n : ℕ) (s : ℝ)
     intro p
     rw [faltingsZetaFlatVerticalEquiv_height, ← Real.exp_add]
     congr 1; ring
-  have hprod : Summable (fun p => f p.1 * g p.2) :=
+  have hprod : Summable (fun p : faltingsZetaFlatDivisors C hregular hdim n ×
+      faltingsZetaVerticalClasses C hregular hdim hSmooth P A hConnected L => f p.1 * g p.2) :=
     ((Φ.symm.summable_iff).mpr hsum).congr hterm
-  set v0 := faltingsZetaVerticalZero C hregular hdim hSmooth P A hConnected L
+  obtain ⟨v0, hv0⟩ : ∃ v0, v0 = faltingsZetaVerticalZero C hregular hdim hSmooth P A hConnected L :=
+    ⟨_, rfl⟩
   have hg0 : g v0 = 1 := by
-    simp only [g, faltingsZetaVerticalZero_height, mul_zero, Real.exp_zero]
+    rw [hv0]
+    show Real.exp (-s * faltingsZetaClassHeight C hregular hdim hSmooth P A hConnected L
+      (faltingsZetaVerticalZero C hregular hdim hSmooth P A hConnected L).1) = 1
+    rw [faltingsZetaVerticalZero_height, mul_zero, Real.exp_zero]
+  have hinj1 : Function.Injective
+      (fun H : faltingsZetaFlatDivisors C hregular hdim n => (H, v0)) :=
+    fun a b h => congrArg Prod.fst h
   have hf : Summable f := by
-    have := hprod.comp_injective (i := fun H => (H, v0)) (fun a b h => (Prod.ext_iff.mp h).1)
-    refine this.congr (fun H => ?_)
-    simp only [Function.comp_apply, hg0, mul_one]
+    refine (hprod.comp_injective hinj1).congr (fun H => ?_)
+    show f H * g v0 = f H
+    rw [hg0, mul_one]
   obtain ⟨x₀⟩ := hne
   set H₀ := (Φ x₀).1
+  have hinj2 : Function.Injective
+      (fun v : faltingsZetaVerticalClasses C hregular hdim hSmooth P A hConnected L => (H₀, v)) :=
+    fun a b h => congrArg Prod.snd h
   have hgsum : Summable g := by
-    have := (hprod.comp_injective (i := fun v => (H₀, v)) (fun a b h => (Prod.ext_iff.mp h).2)).div_const
-      (f H₀)
-    refine this.congr (fun v => ?_)
-    simp only [Function.comp_apply]
-    field_simp [(Real.exp_pos _).ne']
+    refine ((hprod.comp_injective hinj2).div_const (f H₀)).congr (fun v => ?_)
+    show f H₀ * g v / f H₀ = g v
+    exact mul_div_cancel_left₀ _ (Real.exp_pos _).ne'
   refine ⟨hf, hgsum, ?_⟩
   have hnf : Summable (fun H => ‖f H‖) := hf.congr (fun H => by
     rw [Real.norm_eq_abs, abs_of_pos (Real.exp_pos _)])
@@ -519,12 +524,18 @@ theorem faltingsZeta_irreducible_pole
     have hbflat : faltingsZetaFlatPart C b = b := by
       have h1 : faltingsZetaFlatPart C (Finsupp.single p 1) = Finsupp.single p 1 := by
         ext q
-        simp only [faltingsZetaFlatPart, Finsupp.filter_apply, Finsupp.single_apply]
-        split_ifs with h1 h2 <;> first | rfl | (subst h2; exact absurd hphor h1)
-      have h2 : faltingsZetaFlatPart C (b + Finsupp.single p 1) =
-          faltingsZetaFlatPart C b + Finsupp.single p 1 := by rw [faltingsZetaFlatPart_add, h1]
-      rw [hb, sub_add_cancel, hHH] at h2
-      rw [hb]; exact (eq_sub_of_add_eq h2.symm).symm
+        simp only [faltingsZetaFlatPart, Finsupp.filter_apply]
+        by_cases hq : (C.f q.1).asIdeal = ⊥
+        · rw [if_pos hq]
+        · rw [if_neg hq, Finsupp.single_apply, if_neg]
+          rintro rfl
+          exact hq hphor
+      have h2 : faltingsZetaFlatPart C b + Finsupp.single p 1 = b + Finsupp.single p 1 := by
+        have h3 := faltingsZetaFlatPart_add C b (Finsupp.single p 1)
+        rw [h1, hb, sub_add_cancel, hHH] at h3
+        rw [hb, sub_add_cancel]
+        exact h3.symm
+      exact add_right_cancel h2
     have hdeg_add : faltingsZetaDegree C hregular hdim H =
         faltingsZetaDegree C hregular hdim b + RR.primeGenericDegree C hregular hdim p := by
       rw [← faltingsZetaDegree_single, ← faltingsZetaDegreeHom_apply, ← faltingsZetaDegreeHom_apply,
@@ -576,16 +587,17 @@ theorem faltingsZeta_irreducible_pole
     have hfsum : Summable (fun H : {H : faltingsZetaFlatDivisors C hregular hdim d // ¬ irr H} =>
         Real.exp (-s * wflat H.1)) :=
       (hgsum.comp_injective hι).congr (fun H => (hval H).symm)
-    exact hgsum.tsum_le_tsum_of_inj ι hι (fun _ _ => (Real.exp_pos _).le)
-      (fun H => (hval H).le) hfsum
+    exact Summable.tsum_le_tsum_of_inj ι hι (fun _ _ => (Real.exp_pos _).le)
+      (fun H => (hval H).le) hfsum hgsum
   have hredflat_nn : ∀ s, 0 ≤ arithmeticDivisorExceptionalSeries (fun H => ¬ irr H) wflat s :=
     fun s => tsum_nonneg (fun _ => (Real.exp_pos _).le)
   have hReducible : Tendsto (fun s => (s - σ) * arithmeticDivisorExceptionalSeries
       (fun H => ¬ irr H) wflat s) (𝓝[>] σ) (𝓝 0) := by
     have hupper : Tendsto (fun s : ℝ => (s - σ) * max B 0) (𝓝[>] σ) (𝓝 0) := by
-      have := ((tendsto_id.sub tendsto_const_nhds).mul_const (max B 0)).mono_left
-        (nhdsWithin_le_nhds (a := σ) (s := Set.Ioi σ))
-      simpa using this
+      have h1 : Tendsto (fun s : ℝ => (s - σ) * max B 0) (𝓝 σ) (𝓝 ((σ - σ) * max B 0)) :=
+        ((continuous_id.sub continuous_const).mul continuous_const).tendsto σ
+      rw [sub_self, zero_mul] at h1
+      exact h1.mono_left nhdsWithin_le_nhds
     refine squeeze_zero' ?_ ?_ hupper
     · filter_upwards [self_mem_nhdsWithin] with s hs
       exact mul_nonneg (sub_nonneg.mpr (le_of_lt hs)) (hredflat_nn s)
@@ -641,6 +653,7 @@ theorem faltingsZeta_infinitely_many_irreducible
       {p : RR.Prime C // (C.f p.1).asIdeal = ⊥ ∧ RR.primeGenericDegree C hregular hdim p = d} :=
     fun H => ⟨Classical.choose H.2, by
       have hs := Classical.choose_spec H.2
+      generalize Classical.choose H.2 = p at hs ⊢
       obtain ⟨_, hHH, hHdeg⟩ := H.1.2
       refine ⟨faltingsZeta_horizontal_of_mem_support_flat C hHH (by
         rw [hs, Finsupp.mem_support_iff, Finsupp.single_eq_same]; exact one_ne_zero), ?_⟩

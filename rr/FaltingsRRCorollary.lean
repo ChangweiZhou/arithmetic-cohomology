@@ -196,23 +196,24 @@ theorem faltingsRRCorollary (D : RR.Divisor C.toProjectiveFlatRelativeCurve)
     (hD : 0 < (I').pair D D)
     (In : FaltingsRRCorollaryInput C hregular hdim hSmooth P A ν0 hν0Hom hν0Pos hGI D) :
     FaltingsRRCorollaryConclusion C hregular hSmooth P A D := by
-  set N := Fintype.card (InfinitePlace K) with hNdef
-  have hN : 0 < N := Fintype.card_pos
+  obtain ⟨N, hNdef⟩ : ∃ N, N = Fintype.card (InfinitePlace K) := ⟨_, rfl⟩
+  have hN : 0 < N := hNdef ▸ Fintype.card_pos
   have hNR : (0 : ℝ) < N := by exact_mod_cast hN
-  set q := (I').pair D D / 2 with hq_def
+  obtain ⟨q, hq_def⟩ : ∃ q, q = (I').pair D D / 2 := ⟨_, rfl⟩
   have hq : 0 < q := by rw [hq_def]; positivity
-  set dg : ℝ := (In.deg : ℝ) with hdg
+  obtain ⟨dg, hdg⟩ : ∃ dg : ℝ, dg = (In.deg : ℝ) := ⟨_, rfl⟩
   have hdg1 : (1 : ℝ) ≤ dg := by rw [hdg]; exact_mod_cast In.deg_pos
-  set ε := q / (2 * N * dg ^ 2) with hε_def
+  obtain ⟨ε, hε_def⟩ : ∃ ε : ℝ, ε = q / (2 * N * dg ^ 2) := ⟨_, rfl⟩
   have hε : 0 < ε := by rw [hε_def]; positivity
   have hT2 := fun w : InfinitePlace K => faltingsTheorem2 C₀ w.embedding hSmooth (P w) (A w)
     (complexRationalPoint_preconnected C₀ w.embedding hSmooth hGI) ε hε In.vLower In.vLower_pos
   choose d₀ hd₀ using hT2
-  set D₀ := Finset.univ.sup d₀
-  set κD := actualRRLineBundleCanonicalPairing C hregular hdim hSmooth P A hCon omega_rel eOmega D
-  set B₁ := |κD| / 2 + |χ' 0|
-  set lb := |Real.log (ArithCoh.Faltings.RR.actualRRBaseCovolume K)|
-  have hlb : 0 ≤ lb := abs_nonneg _
+  obtain ⟨D₀, hD₀⟩ : ∃ D₀, D₀ = Finset.univ.sup d₀ := ⟨_, rfl⟩
+  obtain ⟨B₁, hB₁⟩ : ∃ B₁ : ℝ, B₁ = |actualRRLineBundleCanonicalPairing C hregular hdim hSmooth P A hCon
+      omega_rel eOmega D| / 2 + |χ' 0| := ⟨_, rfl⟩
+  obtain ⟨lb, hlb_def⟩ : ∃ lb : ℝ, lb = |Real.log (ArithCoh.Faltings.RR.actualRRBaseCovolume K)| :=
+    ⟨_, rfl⟩
+  have hlb : 0 ≤ lb := hlb_def ▸ abs_nonneg _
   obtain ⟨n₂, hn₂⟩ := faltingsRRCor_eventually_lt q B₁ (dg * lb + 2 * N * dg * Real.log 2) hq
   refine ⟨max In.start (max n₂ (max D₀ 1)), fun n hn => ?_⟩
   have hns : In.start ≤ n := le_trans (le_max_left _ _) hn
@@ -221,47 +222,34 @@ theorem faltingsRRCorollary (D : RR.Divisor C.toProjectiveFlatRelativeCurve)
     le_trans (le_trans (le_max_left _ _) (le_trans (le_max_right _ _) (le_max_right _ _))) hn
   have hn1 : 1 ≤ n :=
     le_trans (le_trans (le_max_right _ _) (le_trans (le_max_right _ _) (le_max_right _ _))) hn
-  set L := In.level n hns
+  obtain ⟨L, hL⟩ : ∃ L, L = In.level n hns := ⟨_, rfl⟩
+  have hLrk_pos : 0 < L.rk := hL ▸ In.rank_pos n hns
+  have hLrk_le : L.rk ≤ n * In.deg := hL ▸ In.rank_le n hns
+  have hLv : ∀ w Q, (faltingsT2EvalMatrix (L.data w).φ Q).det ≠ 0 → In.vLower ≤ (L.data w).v Q :=
+    hL ▸ In.v_ge n hns
   haveI := L.discrete
   haveI := L.isZLattice
   haveI : ∀ w, (L.data w).vol.IsAddHaarMeasure := fun w =>
     (L.data w).vol_isAddHaar (faltingsRRCorGreen_pos C hSmooth P A hGI w)
   haveI : ∀ w, SigmaFinite (L.data w).vol := fun w => inferInstance
-  obtain ⟨x, hxΛ, hx0, hxs⟩ := faltingsRRCor_minkowski L.lattice
-    (Measure.pi fun w => (L.data w).vol) (closedBall 0 1)
-    (fun y hy => by simpa using hy) (convex_closedBall 0 1) ?_
-  · -- R06: the lattice point satisfies the log-norm inequalities
-    refine L.section_divisor x hxΛ hx0 fun w => ?_
-    haveI : IsProbabilityMeasure (faltingsRRCorMeasure C hSmooth P A w) := ⟨hμ1 w⟩
-    have hxw : ‖x w‖ ≤ 1 := (norm_le_pi_norm x w).trans (by simpa using hxs)
-    have hL2 : (∫ y, ‖∑ j, x w j * (L.data w).φ j y‖ ^ 2
-        ∂(faltingsRRCorMeasure C hSmooth P A w)) ≤ 1 := by
-      rw [faltingsT2_l2_combination _ _ (L.data w).memLp (L.data w).orthonormal]
-      have h := EuclideanSpace.norm_sq_eq (x w)
-      have : ‖x w‖ ^ 2 ≤ 1 := by nlinarith [norm_nonneg (x w)]
-      linarith
-    by_cases hxw0 : x w = 0
-    · simp [hxw0]
-    · refine faltingsRRCor_logNorm_nonpos _ _ ?_ (L.ae_ne_zero w (x w) hxw0) hL2
-      exact memLp_finset_sum _ fun j _ => ((L.data w).memLp j).const_mul (x w j)
-  · -- R09 + R10: the Minkowski threshold
+  -- R09 + R10: the Minkowski threshold
+  have hmink : ENNReal.ofReal (ZLattice.covolume L.lattice (Measure.pi fun w => (L.data w).vol)) *
+      2 ^ finrank ℝ (InfinitePlace K → EuclideanSpace ℂ (Fin L.rk)) <
+      (Measure.pi fun w => (L.data w).vol) (closedBall 0 1) := by
     have hpi := faltingsRRCor_pi_closedBall (fun w => faltingsRRCorGreen_pos C hSmooth P A hGI w)
       L.data
-    rw [hpi, L.covolume_eq, faltingsRRCor_finrank]
-    set rk := L.rk
-    have hrk : (rk : ℝ) ≤ n * dg := by
-      rw [hdg]; exact_mod_cast In.rank_le n hns
-    have hrk0 : (0 : ℝ) ≤ rk := Nat.cast_nonneg _
+    rw [hpi, L.covolume_eq, faltingsRRCor_finrank, ← hNdef]
+    have hrk : (L.rk : ℝ) ≤ n * dg := by
+      rw [hdg]; exact_mod_cast hLrk_le
+    have hrk0 : (0 : ℝ) ≤ L.rk := Nat.cast_nonneg _
     -- the volume side
-    set e := Real.exp (-(ε * ((n * In.deg : ℕ) : ℝ) ^ 2))
-    have hV : ∀ w, ENNReal.ofReal e ≤ ENNReal.ofReal (faltingsT2Volume
+    have hV : ∀ w, ENNReal.ofReal (Real.exp (-(ε * ((n * In.deg : ℕ) : ℝ) ^ 2))) ≤ ENNReal.ofReal (faltingsT2Volume
         (faltingsRRCorMeasure C hSmooth P A w) (faltingsRRCorGreen C hSmooth P A hGI w) (L.data w)) := by
       intro w
       refine ENNReal.ofReal_le_ofReal ?_
       have hdw : d₀ w ≤ n * In.deg :=
-        le_trans (Finset.le_sup (Finset.mem_univ w)) (le_trans hnD (Nat.le_mul_of_pos_right n In.deg_pos))
-      exact hd₀ w (n * In.deg) hdw rk (In.rank_pos n hns) (In.rank_le n hns) (L.data w)
-        (In.v_ge n hns w)
+        le_trans (hD₀ ▸ Finset.le_sup (f := d₀) (Finset.mem_univ w)) (le_trans hnD (Nat.le_mul_of_pos_right n In.deg_pos))
+      exact hd₀ w (n * In.deg) hdw L.rk hLrk_pos hLrk_le (L.data w) (hLv w)
     have hprod : ENNReal.ofReal (Real.exp (-(q / 2 * (n : ℝ) ^ 2))) ≤
         ∏ w, ENNReal.ofReal (faltingsT2Volume (faltingsRRCorMeasure C hSmooth P A w)
           (faltingsRRCorGreen C hSmooth P A hGI w) (L.data w)) := by
@@ -270,29 +258,51 @@ theorem faltingsRRCorollary (D : RR.Divisor C.toProjectiveFlatRelativeCurve)
         ← Real.exp_nat_mul]
       congr 2
       push_cast
-      rw [hε_def]
+      rw [hε_def, hdg]
+      have hd0 : (In.deg : ℝ) ≠ 0 := by exact_mod_cast In.deg_pos.ne'
       field_simp
     refine lt_of_lt_of_le ?_ hprod
     -- the covolume side
     have hh1 : 0 ≤ Real.log (L.h1Card : ℝ) := Real.log_nonneg (by exact_mod_cast L.h1Card_pos)
     have hchi := faltingsRRCor_chi_lower C hregular hdim hSmooth P A ν0 hν0Hom hν0Pos omega_rel
       eOmega hGI D n
-    have hlogb : (rk : ℝ) * Real.log (ArithCoh.Faltings.RR.actualRRBaseCovolume K) ≤ n * dg * lb :=
-      (mul_le_mul_of_nonneg_left (le_abs_self _) hrk0).trans
-        (mul_le_mul_of_nonneg_right hrk hlb)
-    have h2pow : ((2 : ℝ) ^ (N * (2 * rk))) = Real.exp ((N * (2 * rk) : ℕ) * Real.log 2) := by
+    have hlogb : (L.rk : ℝ) * Real.log (ArithCoh.Faltings.RR.actualRRBaseCovolume K) ≤ n * dg * lb := by
+      rw [hlb_def]
+      exact (mul_le_mul_of_nonneg_left (le_abs_self _) hrk0).trans
+        (mul_le_mul_of_nonneg_right hrk (abs_nonneg _))
+    have h2pow : ((2 : ℝ) ^ (N * (2 * L.rk))) = Real.exp ((N * (2 * L.rk) : ℕ) * Real.log 2) := by
       rw [Real.exp_nat_mul, Real.exp_log two_pos]
-    have h2le : ((N * (2 * rk) : ℕ) : ℝ) * Real.log 2 ≤ 2 * N * dg * Real.log 2 * n := by
+    have h2le : ((N * (2 * L.rk) : ℕ) : ℝ) * Real.log 2 ≤ 2 * N * dg * Real.log 2 * n := by
       push_cast
       have hl2 : 0 ≤ Real.log 2 := Real.log_nonneg one_le_two
-      nlinarith
-    rw [show (2 : ENNReal) ^ (N * (2 * rk)) = ENNReal.ofReal ((2 : ℝ) ^ (N * (2 * rk))) by
+      have h' : (N : ℝ) * L.rk ≤ N * (n * dg) := mul_le_mul_of_nonneg_left hrk hNR.le
+      calc (N : ℝ) * (2 * L.rk) * Real.log 2 = 2 * Real.log 2 * (N * L.rk) := by ring
+        _ ≤ 2 * Real.log 2 * (N * (n * dg)) := mul_le_mul_of_nonneg_left h' (by positivity)
+        _ = 2 * N * dg * Real.log 2 * n := by ring
+    rw [show (2 : ENNReal) ^ (N * (2 * L.rk)) = ENNReal.ofReal ((2 : ℝ) ^ (N * (2 * L.rk))) by
       rw [ENNReal.ofReal_pow (by norm_num)]; norm_num,
       ← ENNReal.ofReal_mul (Real.exp_pos _).le, h2pow, ← Real.exp_add]
     rw [ENNReal.ofReal_lt_ofReal_iff (Real.exp_pos _), Real.exp_lt_exp]
     have hmain := hn₂ n hn2
     have hqn : (n : ℝ) ^ 2 * (I').pair D D / 2 = q * (n : ℝ) ^ 2 := by rw [hq_def]; ring
-    rw [hqn] at hchi
+    rw [hqn, ← hB₁] at hchi
     nlinarith
+  obtain ⟨x, hxΛ, hx0, hxs⟩ := faltingsRRCor_minkowski L.lattice
+    (Measure.pi fun w => (L.data w).vol) (closedBall 0 1)
+    (fun y hy => by simpa using hy) (convex_closedBall 0 1) hmink
+  -- R06: the lattice point satisfies the log-norm inequalities
+  refine L.section_divisor x hxΛ hx0 fun w => ?_
+  haveI : IsProbabilityMeasure (faltingsRRCorMeasure C hSmooth P A w) := ⟨hμ1 w⟩
+  have hxw : ‖x w‖ ≤ 1 := (norm_le_pi_norm x w).trans (by simpa using hxs)
+  have hL2 : (∫ y, ‖∑ j, x w j * (L.data w).φ j y‖ ^ 2
+      ∂(faltingsRRCorMeasure C hSmooth P A w)) ≤ 1 := by
+    rw [faltingsT2_l2_combination _ _ (L.data w).memLp (L.data w).orthonormal]
+    have h := EuclideanSpace.norm_sq_eq (x w)
+    have : ‖x w‖ ^ 2 ≤ 1 := by nlinarith [norm_nonneg (x w)]
+    linarith
+  by_cases hxw0 : x w = 0
+  · simp [hxw0]
+  · refine faltingsRRCor_logNorm_nonpos _ _ ?_ (L.ae_ne_zero w (x w) hxw0) hL2
+    exact memLp_finset_sum _ fun j _ => ((L.data w).memLp j).const_mul (x w j)
 
 end ArithCoh.Faltings.RRCorollary
