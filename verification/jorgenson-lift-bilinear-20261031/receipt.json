@@ -1,0 +1,24 @@
+{
+ "slug": "lift-bilinear",
+ "date": "20261031",
+ "base": "948e98639eb67edffc2369499e791f153bce3338",
+ "scope": "LiftBilinearChosen: weaker existential form of the third-kind bilinear relation (B-chains chosen), implied by LiftBilinear; LiftCompletion and SeedLift from ChainDeformation + LiftBilinearChosen (with proved kernelSewing).",
+ "hypotheses": "LiftBilinearChosen itself: needs reciprocity laws (second/first, second/third, third/third kind) on the level surface or directly on the fibre.",
+ "audit_command": "lake env lean Verification/JorgensonLiftBilinearAudit.lean",
+ "sources": {
+  "RequestProject/Jorgenson/Degeneration/LiftBilinearChosen.lean": "5e65a5e23b9b1cb4256dfacdb5c6786e2cfd536080e516ff129cc50a16b98c85",
+  "Verification/JorgensonLiftBilinearAudit.lean": "c7f5ec612cd0ee2a746e9d51d34e82295a6c5f23d847df4ed5996fb79d2b7a3c"
+ },
+ "axiom_gate": {
+  "gate": "listed_axiom_receipts",
+  "expected_count": 4,
+  "observed_count": 4,
+  "missing": {},
+  "unexpected": {},
+  "violations": [],
+  "lean_errors": false,
+  "passed": true,
+  "scope": "Only declarations explicitly listed in the audit source."
+ },
+ "passed": true
+}

@@ -1,0 +1,6 @@
+import RequestProject.Jorgenson.Degeneration.LiftBilinearChosen
+
+#print axioms ArithCoh.Jorgenson.Degeneration.LiftCompletion.liftBilinearChosen_of_liftBilinear
+#print axioms ArithCoh.Jorgenson.Degeneration.LiftCompletion.liftCompletion_of_chosen
+#print axioms ArithCoh.Jorgenson.Degeneration.LiftCompletion.seedLift_of_chosen
+#print axioms ArithCoh.Jorgenson.Degeneration.PairTower.kernelSewing

@@ -755,3 +755,12 @@ analytic line cocycles, and the plumbed fibres are not X_σ.
 so X° in the fibre is not isometric to X° in the capped base and the Dirichlet terms would not
 cancel. Fix: rebuild `cappedBaseWeight'` from `matchedCappedDensity` (proved to match the fibre
 density and to be the convex cap on |z| ≤ 1/4) and re-prove the convex-cap gate for it.
+
+### Fay data at every genus: remaining analytic core (2026-10-31)
+`kernelSewing` is proved. `SeedLift` now follows from `ChainDeformation` (local, in progress) and
+`LiftBilinearChosen`; the latter needs the classical reciprocity laws (second/first, second/third,
+third/third kind) for normalized differentials, either on each level surface (induction) or on
+the fibre directly. `MarkingLift` needs the genus-(g+1) bilinear relations and H₁ generation.
+Common tool to build: Stokes with cutoffs around poles and local Abel–Jacobi lifts on an abstract
+compact atlas with a chain marking (the technique of `Theta/Support/RiemannStokes.lean` and
+`RiemannDegree*`, which avoids cutting along a polygon), giving all reciprocity laws at once.
