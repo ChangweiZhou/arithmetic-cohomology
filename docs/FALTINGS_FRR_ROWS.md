@@ -1185,3 +1185,49 @@ archimedean coefficients of `ω̂` at `K'` are unconstrained by `eOmegaHat` and 
 row is meaningful only at the canonical `N` (M5ce, undefined). At that `N` it needs the minimal regular model of `X ⊗ 𝓞_{K'}`
 (E09 resolution of the `A_n` points), `ω_{X'} = π^*ω_X` (crepant for semistable), and the splitting of `D_{K'}` into sections.
 H05, H12: skipped (as instructed).
+
+## Lambda · N11 / X02: `λ(RΓ(ω̂)) = λ(p_*ω)` and `λ(RΓ(2ω̂)) = λ(p_*ω^{⊗2})` (worker wF3, 2026-10-31)
+
+Consumers: rr/FaltingsLambdaRGammaLine.lean (`lambdaLattice` = `𝔡(H⁰)·𝔡(H¹)⁻¹·𝔱(H¹)·𝔱(H⁰)⁻¹`, `lambdaLine`) and
+rr/FaltingsNoetherTheorem6Lambda.lean (`faltingsCanonicalLambdaOmega(2)`, fed to `FaltingsMumfordInput` whose docstring
+reads `lam1 = λ(p_*ω)`, `lam2 = λ(p_*ω^{⊗2})`). Neither file has an explicit Prop for the identification; the shape
+needed is an equality of FRR's built line with the `det H⁰` line. Cores (compiled, standard axioms):
+`RequestProject/Deligne/FRR/{LambdaDetAlgebra,LambdaLine,LambdaH1Omega,LambdaH1OmegaSq}.lean`, receipt
+`verification/universal_weierstrass/RECEIPT_2026-10-31_LAM_lambda_detH0.txt`, audit `Verification/DeligneLambdaAudit.lean`.
+Adapter (uncompiled, FRR names): `docs/consumer_patches/FaltingsLambdaOmegaDetH0.lean`.
+
+**Item 1, PROVED from the named input `RelativeDualityTrace X.C`** (plus its own premise `hCF`, below).
+`frrLambdaH1OmegaEquiv`: `H¹(X, ω) ≅ 𝓞_K` via the trace (it is bijective by A06's rank one). The adapter proves
+`RR.faltingsCanonicalLambdaOmega_lattice`, which says `λ₁.lattice = 𝔡(H⁰(O(ω̂)))·(u)⁻¹` with `u = det_{b₁}(1 ⊗ g)` and
+`g` the class of trace 1. It also proves `RR.faltingsCanonicalLambdaOmega_eq_detH0`, which says
+`λ₁ = (RR.faltingsCanonicalDetH0OmegaLine).reframe u` as metrized lines. Here the det-H⁰ line has lattice `𝔡(H⁰)`
+in the coordinate `det b₀ ⊗ g^∨` and log-metric `log ν_w(vol) − log|u|_w`. Finally `…_degree_detH0` says the
+degrees are equal. Torsion terms: `𝔱(H¹) = 𝔱(H⁰) = 1` (`frrLambda_torsionIdeal_eq_top`; `H⁰` by FRR's
+`originalArithmeticH0_isTorsionFree_direct`).
+
+**Premise `hCF : Module.IsTorsionFree (𝓞 K) H¹(X, 𝒪)` — OPEN, flagged.** It is the hypothesis of
+`RelativeDualityTrace` as stated in A06, so no new input is introduced. It is necessary: `H¹(X, ω)_tors` is dual to
+`H¹(X, 𝒪)_tors`. This is cohomological flatness, `h⁰(X_v, 𝒪) = 1`. For FRR's `FaltingsModuliSurface` it holds
+classically, because the fibres are reduced (field `semistable`) and geometrically connected. That proof needs
+fibre base change for `H⁰`, which this repo does not have. For Theorem 7(b) (`C` not semistable) it is a genuine
+hypothesis (Raynaud: it can fail for wild multiple fibres). Options are to name it as a classical input
+(cohomological flatness for reduced fibres), or to restate `RelativeDualityTrace` without the premise; the second
+would be false in general.
+
+**Item 2: `RelativeDualityTrace` does NOT imply `H¹(X, ω^{⊗2}) = 0`.** It concerns only `H¹(𝒪)` and `H¹(ω)`.
+Twisted duality with `M = ω^{-1}` gives an exact sequence
+`0 → Ext¹(H¹(X, ω^{-1})_tors, 𝓞_K) → H¹(X, ω^{⊗2}) → Hom(H⁰(X, ω^{-1}), 𝓞_K) → 0`.
+The quotient term vanishes from `deg ω_K^{-1} < 0` on the generic fibre. The sub term is fibre content: it is the
+jumps of `h⁰(X_v, ω_v^{-1})`. **Chosen named classical inputs** (`Prop`s, in `LambdaH1OmegaSq.lean`):
+`FrrLambdaTopBaseChange C F` and `FrrLambdaFibreH1Vanishing C F`.
+- `FrrLambdaTopBaseChange C F` is `H¹(X,F)/𝔭H¹(X,F) ≅ H¹(X_s,F_s)` at closed `s` (EGA III 7.7.10).
+- `FrrLambdaFibreH1Vanishing C F` is `H¹(X_s, F_s) = 0`. For `F ≅ ω^{⊗2}` with `X` relatively minimal and
+  `g ≥ 2`, this is fibre Serre duality together with `H⁰(X_v, ω_v^{-1}) = 0`; the latter uses ω nef and the
+  fibres being numerically connected.
+
+PROVED from these two inputs: Nakayama over `𝓞_K` (`frrLambda_subsingleton_of_forall_maximal`) and
+`frrLambda_h1_subsingleton` (`H¹(X, F) = 0`). In the adapter: `RR.faltingsCanonicalLambdaOmega2_lattice`
+(`λ₂.lattice = 𝔡(H⁰(O(2ω̂)))`; with the same metric, `λ₂` is the det-H⁰ line, with no reframe).
+
+Remaining: `hCF`; the two Item-2 inputs at `F = O(ω̂+ω̂)`; and compiling the adapter against FRR's closure (it was
+not built here).

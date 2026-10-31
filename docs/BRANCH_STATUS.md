@@ -20,6 +20,23 @@ Updated 2026-10-28 for `codex/mumford-branch` (newest entry first; the 2026-10-1
 This page is the branch's current navigation and proof-boundary summary;
 dated reports remain historical evidence.
 
+## Claude worker wF3, 2026-10-31: § Lambda, `λ(RΓ(ω̂)) = det H⁰` and `H¹(X, ω^{⊗2}) = 0` (rows N11 / X02)
+
+Proved (standard axioms; receipt `verification/universal_weierstrass/RECEIPT_2026-10-31_LAM_lambda_detH0.txt`, audit
+`Verification/DeligneLambdaAudit.lean`), in `Deligne/FRR/{LambdaDetAlgebra,LambdaLine,LambdaH1Omega,LambdaH1OmegaSq}.lean`
+(these import A06 and do not edit it):
+- **`frrLambdaH1OmegaEquiv`**: `H¹(X, ω) ≅ 𝓞_K` via the trace, from the named input `RelativeDualityTrace` and
+  A06's rank one.
+- **`frrLambda_omega_lattice`**: FRR's λ-lattice of `L ≅ ω` is `𝔡(H⁰)·(det_{b₁}(1⊗g))⁻¹`.
+- **`frrLambda_line_eq_reframe`**: the line is the det-H⁰ line, reframed.
+- **`frrLambda_h1_subsingleton`** and **`frrLambda_omegaSq_lattice`**: `H¹(X, F) = 0` and λ-lattice = `𝔡(H⁰)`.
+  These come from the new named classical inputs `FrrLambdaTopBaseChange` and `FrrLambdaFibreH1Vanishing`, since
+  `RelativeDualityTrace` does not imply `H¹(ω^{⊗2}) = 0`.
+
+Item 1 also needs the premise `hCF` (`H¹(X,𝒪)` torsion-free). That premise belongs to `RelativeDualityTrace` itself
+and is OPEN. FRR-name adapter (uncompiled): `docs/consumer_patches/FaltingsLambdaOmegaDetH0.lean`. Details are in
+docs/FALTINGS_FRR_ROWS.md § Lambda.
+
 ## Claude worker wF1, 2026-10-31: Z15T, base change of the two-chart cokernel (row Z15 `hdual`, (R3) step 6)
 
 Proved (standard axioms; receipt `verification/universal_weierstrass/RECEIPT_2026-10-31_Z15T_coker_base_change.txt`, audit

@@ -1,0 +1,57 @@
+# Receipt (targeted: the listed modules' oleans were deleted and rebuilt)
+date_utc: 2026-10-31T22:08:33Z
+git_head_before_commit: 3c671f0c42946482c7e729313c99e401a58669aa
+lean: Lean (version 4.28.0, x86_64-unknown-linux-gnu, commit 7e01a1bf5c70fc6167d49c345d3bf80596e9a79b, Release)
+mathlib checkout HEAD: 8f9d9cff6bd728b17a24e163c9402775d9e6a365
+
+## sha256 of checked sources
+1073e995552d611f9c66236a3e4bfa2d79082d57534254e6a49364a14e20275a  RequestProject/Deligne/FRR/LambdaDetAlgebra.lean
+327f0e3374d6957790410e2763ed62e6d6e639748588092676ec5207560dbb53  RequestProject/Deligne/FRR/LambdaLine.lean
+0bc52833e18d02738ecc7e06b47030b361922a42378da2f5aaec01dda7094b87  RequestProject/Deligne/FRR/LambdaH1Omega.lean
+dc31608f59cceb4771aeccdd743025446cc293ba954d77cebaefb1b815d714c9  RequestProject/Deligne/FRR/LambdaH1OmegaSq.lean
+d56df864075c964ca23e1b41cbc42f358393e416b2536da8bf130a2110eee9f7  Verification/DeligneLambdaAudit.lean
+
+## command 1: lake build (sequential, one module per invocation) RequestProject.Deligne.FRR.LambdaDetAlgebra RequestProject.Deligne.FRR.LambdaLine RequestProject.Deligne.FRR.LambdaH1Omega RequestProject.Deligne.FRR.LambdaH1OmegaSq
+✔ [2458/2458] Built RequestProject.Deligne.FRR.LambdaDetAlgebra (5.6s)
+Build completed successfully (2458 jobs).
+exit_code (RequestProject.Deligne.FRR.LambdaDetAlgebra): 0
+✔ [3098/3098] Built RequestProject.Deligne.FRR.LambdaLine (4.3s)
+Build completed successfully (3098 jobs).
+exit_code (RequestProject.Deligne.FRR.LambdaLine): 0
+✔ [8425/8425] Built RequestProject.Deligne.FRR.LambdaH1Omega (30s)
+Build completed successfully (8425 jobs).
+exit_code (RequestProject.Deligne.FRR.LambdaH1Omega): 0
+✔ [8319/8319] Built RequestProject.Deligne.FRR.LambdaH1OmegaSq (15s)
+Build completed successfully (8319 jobs).
+exit_code (RequestProject.Deligne.FRR.LambdaH1OmegaSq): 0
+exit_code: 0
+
+## command 2: lake env lean Verification/DeligneLambdaAudit.lean
+'ArithCoh.Deligne.FRR.frrLambda_torsionIdeal_eq_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrLambda_torsionFractional_eq_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrLambda_rank_eq_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrLambda_genCoord_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrLambda_detIdeal_of_equiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrLambda_rank_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrLambda_detIdeal_of_subsingleton' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrLambdaFrac_ofBasis_of_equiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrLambdaFrac_ofBasis_of_subsingleton' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrLambda_lattice_of_h1Equiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrLambda_lattice_of_h1Subsingleton' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrLambdaTrace_bijective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrLambdaH1OmegaEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrLambdaH1Equiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrLambdaH1Equiv_symm_one_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrLambda_omega_lattice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrLambda_subsingleton_of_forall_maximal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Deligne.FRR.frrLambda_h1_subsingleton' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrLambda_h1_subsingleton_of_rankOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrLambda_omegaSq_lattice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrLambda_line_eq_reframe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrLambda_degree_eq_rescaled' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit_code: 0
+
+## source scan: grep -nwE sorry|admit|axiom|unsafe|implemented_by|native_decide (lines containing #print axioms removed)
+(no matches)
