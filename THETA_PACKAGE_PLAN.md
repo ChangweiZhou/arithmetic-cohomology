@@ -1246,3 +1246,36 @@ Next steps (in this order):
 4. Order matching at bad points: θ (RiemannVanishingMult), det zeros at P_l (antisymmetry), Green log|z−w|; show log F is locally
    C² and harmonic in each P_k on all of X; then `chartHarmonic_const` per variable ⇒ F constant on the general set ⇒ instance of
    d5 `FaltingsDeltaSpec` (`exists_general` from `xSigmaThetaNormPic_exists_pos` + open dense general-position set).
+
+### Status (follow-up 27, theta lane): **D04 DONE** — `FaltingsDeltaSpec` instance on `X_σ` at `A = μ_Ar`
+
+Built (tl.sh clean, no sorry/axiom; `lb.sh FaltingsDeltaXSigmaSpecAudit` OK, 102 s incl. deps; audit
+`rr/FaltingsDeltaXSigmaSpecAudit.lean` 11 decls, 69 s, axioms `[propext, Classical.choice, Quot.sound]` only):
+- `Surface/FaltingsDeltaQStep.lean` (10 s): abstract interface **`NondegChainMarking.ThetaGreenKernel m G`** (pos, symm,
+  smooth off pole, `Δ log G(p,·) = −(2π/g)·bergmanForm` in every chart, pole expansion `log|w−w(p)| + smooth`);
+  `bergmanForm` (= `ᵗReω Y⁻¹ Reω + ᵗImω Y⁻¹ Imω`, the θ curvature); `thetaPic_zeros` (by `RiemannVanishingMult` +
+  Riemann's theorem: zeros of `Q ↦ θ(ΣP − Q)` are exactly the `P_j`, each simple); `qStep_good`, `qStep_bad`;
+  `const_of_locallyHarmonic`, `const_of_harmonic_off_finite`; **`thetaGreen_Q_const`**: `‖θ‖(ΣP−Q) = c(P)·Π_j G(P_j,Q)`.
+- `Surface/FaltingsDeltaPStep.lean` (10 s): `evalForm`, **`resNorm`** (`‖dz‖_G(p) = lim |w−z(p)|/G(p,z⁻¹w)` in the chosen
+  chart), **`detNormG ω' G P = |det ω'_a(P_l)| Π_l ‖dz‖_G(P_l)`**, `pairProd`, `faltingsRatio`, `GoodConfig`;
+  `limit_at_point` (Q → P_k: `t Π_{j≠k}G(P_j,P_k) = det Y^{1/4} e^{−πW(e′)} |ζ(P_k)| ‖dz‖(P_k)`, `ζ = Σ ∂_jθ(e′) ω_j`),
+  `zetaForm_vanish` (Riemann's theorem), `zeta_eq_smul_det` (Cramer), `pairProd_split`;
+  **`faltingsRatio_update`**: moving one `P_k` between good configurations keeps the ratio.
+  **No Laplacian in the `P_k` and no order matching in the `P_k` is needed** (this replaces steps 1–4 of follow-up 26;
+  `diagLaplacian_eq`, the diagonal regularization `H` and `arakelovGreenBergmanIdentity_holds` are not used).
+- `Surface/FaltingsDeltaGeneric.lean` (9 s): identity theorem for `holForms` (`holForm_eq_zero_of_eventually`,
+  `holForm_exists_ne_zero`), `continuous_abelJacobi`, `goodConfig_nhds` (open), `goodConfig_update` (slice), `detForm`,
+  `faltingsRatio_box`, `faltingsRatio_eq_of_good`, `exists_goodConfig`; **`faltingsRatio_constant`**.
+- `Surface/FaltingsDeltaBergman.lean` (7 s): **`thetaBil_eq_sum_normSq`** (Y⁻¹-form on a Gram-`Y` basis = Σ|ON basis|²).
+- `rr/FaltingsDeltaXSigmaSpec.lean` (17 s, **roots entry added**): `xSigmaGreen_smooth`, `xSigmaGreen_pole` (partition
+  chart, from the canonical-chart factorisation `complexFibreMultiplicativeGreen_chart_eventuallyEq` + `dslope`),
+  `xSigmaChartPartition`, `xSigmaPairing_eq_formInner` (energy inner product = `formInner`), `xSigma_bergmanForm_eq`,
+  `xSigmaGreenKernel`, `xSigmaONBasis`, `xSigmaFormBasis`, **`detNormXSigma`** (ON basis of the energy section, Arakelov
+  residue metric of `G_{μ_Ar}`), `arakelovMuAr_bergman` (`μ_Ar = bergmanForm/g`, `V = 1`), and
+  **`faltingsDeltaSpecXSigma`** : `FaltingsDeltaSpec C₀ σ hSmooth P (arakelovMuAr C σ hSmooth hGI hg) hConnected (genus S)
+  (xSigmaThetaNormPic … h) (detNormXSigma …)`, hypotheses: `[Nonempty X_σ]`, `hGI`, `hg : 0 < g`, `h : RiemannClassical`,
+  `hV : RiemannVanishingMult h` (no GAGA, no claim of Faltings).
+Remaining / optional: (i) identify `resNorm` (chosen partition chart) with d2's `ArakelovOmegaMetric.residueMetric`
+(canonical chart; chart change factor `|τ′|`, cf. `arakelovOmegaRegularPart_exp_eq`) — not needed for the instance;
+(ii) `|det|` independence of the ON basis (unitary change) and of the marking — not needed (the spec only fixes δ via
+`FaltingsDeltaSpec.unique`); (iii) D03 (general `L`, Theorem-1 metric), D05.
