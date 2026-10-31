@@ -76,7 +76,7 @@ local notation "gAn" => complexFibreAnalyticGenus C.toProjectiveFlatRelativeCurv
 theorem arakelovArakelovArea_real_univ [Nonempty Pt] : Measure.real μAr univ = 1 := by
   have h := complexFibreGlobalAreaMeasure_integral C₀ σ hSmooth O P Aar (fun _ => (1 : ℂ))
     continuous_const
-  rw [integral_const, smul_eq_mul, mul_one] at h
+  rw [integral_const, Complex.real_smul, mul_one] at h
   have hr : (∑ i : P.frames, ∫ z : ℂ,
       (complexFibrePartitionChartWeight C₀ σ hSmooth O P i z * (Aar).weight i.val z) • (1 : ℂ)) =
       ((∑ i : P.frames, ∫ z : ℂ,
@@ -115,7 +115,8 @@ theorem arakelovOmegaResidue_chart_laplacian [Nonempty Pt]
       (by exact_mod_cast le_top)
   have hdiag : ContDiffAt ℝ ∞ (fun η : ℂ => ((η, η) : ℂ × ℂ)) z₀ :=
     (contDiff_id.prodMk contDiff_id).contDiffAt
-  have hHd : ContDiffAt ℝ ∞ (fun η => H (η, η)) z₀ := hHr.comp z₀ hdiag
+  have hHd : ContDiffAt ℝ ∞ (fun η => H (η, η)) z₀ :=
+    ContDiffAt.comp (g := H) (f := fun η : ℂ => ((η, η) : ℂ × ℂ)) z₀ hHr hdiag
   have hLb := arakelovContDiffAt_log_norm hba hb0
   refine ⟨fun η => Real.log ‖b η‖ - H (η, η), hLb.sub hHd, hev, ?_⟩
   -- the Laplacian
@@ -126,9 +127,9 @@ theorem arakelovOmegaResidue_chart_laplacian [Nonempty Pt]
     push_cast
     ring
   have hHc : ContDiffAt ℝ 2 (fun η => ((H (η, η) : ℝ) : ℂ)) z₀ :=
-    ((Complex.ofRealCLM.contDiff.contDiffAt).comp z₀ hHd).of_le (by exact_mod_cast le_top)
+    ((Complex.ofRealCLM.contDiff.contDiffAt).comp z₀ hHd).of_le (by decide : (2 : WithTop ℕ∞) ≤ ∞)
   have hLc : ContDiffAt ℝ 2 (fun η => ((Real.log ‖b η‖ : ℝ) : ℂ)) z₀ :=
-    ((Complex.ofRealCLM.contDiff.contDiffAt).comp z₀ hLb).of_le (by exact_mod_cast le_top)
+    ((Complex.ofRealCLM.contDiff.contDiffAt).comp z₀ hLb).of_le (by decide : (2 : WithTop ℕ∞) ≤ ∞)
   have hneg := localEuclideanLaplacian_comp_clm (-(ContinuousLinearMap.id ℝ ℂ)) hHc
   simp only [Function.comp_def] at hneg
   have hnegC : ContDiffAt ℝ 2
@@ -214,7 +215,8 @@ theorem arakelovOmegaResidueMetric_framed_admissibleOfDegree
     ((ArakelovOmegaMetric.residueMetric C σ hSmooth P Aar hConnected).framed
         C σ hSmooth P Aar hConnected).AdmissibleOfDegree P Aar
       ((2 * (gAn : ℝ) - 2) * Measure.real μAr univ) := by
-  intro c φ hφ
+  intro c φ hφ0
+  have hφ : tsupport φ.val ⊆ {q : Pt | q.val default ∈ cotangentFrameDom C₀ σ hSmooth c} := hφ0
   haveI : Nonempty Pt := ⟨c⟩
   letI := complexFibreChartedSpace C₀ σ hSmooth
   haveI : CompactSpace Pt := complexRationalPoint_compactSpace C₀ σ
@@ -222,7 +224,6 @@ theorem arakelovOmegaResidueMetric_framed_admissibleOfDegree
   set U : Set Pt := {q : Pt | q.val default ∈ cotangentFrameDom C₀ σ hSmooth c} with hUdef
   have hUo : IsOpen U :=
     complexRationalPoint_isOpen_preimage_open C₀ σ (cotangentFrameDom C₀ σ hSmooth c)
-  change tsupport φ.val ⊆ U at hφ
   change Integrable (fun q => ((M.frameLogNorm C σ hSmooth P Aar hConnected c q : ℝ) : ℂ) *
       (complexFibreSmoothScalarFaltingsLaplacian C₀ σ hSmooth Aar φ).val q) μAr ∧
     (∫ q, ((M.frameLogNorm C σ hSmooth P Aar hConnected c q : ℝ) : ℂ) *
