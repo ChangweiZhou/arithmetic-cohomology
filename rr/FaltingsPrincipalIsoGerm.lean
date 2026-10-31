@@ -347,8 +347,8 @@ theorem pig_coord_pos (p : RR.Prime C) (hp : p ∈ S) :
 /-- The exponent of a signed power. -/
 def pigSign (b : Bool) (n : ℕ) : ℤ := if b then (n : ℤ) else -(n : ℤ)
 
-/-- **Signed powers.** -/
 include B' in
+/-- **Signed powers.** -/
 theorem pig_coord_power (p : RR.Prime C) (hp : p ∈ S)
     (hVp : Disjoint (V : Set C.X) (Set.range (RR.primeImmersion C p))) (b : Bool) :
     ∀ n : ℕ, ∃ A : ModuleTrivialOn (RR.primePower C hregular hdim p b n) W,
@@ -398,8 +398,8 @@ theorem pig_coord_power (p : RR.Prime C) (hp : p ∈ S)
       rw [he] at h
       exact h
 
-/-- **Integer powers.** -/
 include B' in
+/-- **Integer powers.** -/
 theorem pig_coord_int (p : RR.Prime C) (hp : p ∈ S)
     (hVp : Disjoint (V : Set C.X) (Set.range (RR.primeImmersion C p))) (z : ℤ) :
     ∃ A : ModuleTrivialOn (RR.integerPrimeSheaf C hregular hdim p z) W,
@@ -423,8 +423,8 @@ theorem pig_coord_int (p : RR.Prime C) (hp : p ∈ S)
     rw [he] at hA
     exact hA
 
-/-- **The list section** `T_D` has coordinate `∏_p π_p^{d_p} · unit` in the tensor frame. -/
 include B' in
+/-- **The list section** `T_D` has coordinate `∏_p π_p^{d_p} · unit` in the tensor frame. -/
 theorem pig_coord_list (d : RR.Prime C →₀ ℤ) :
     ∀ ps : List (RR.Prime C), (∀ p ∈ ps, p ∈ S) →
       (∀ p ∈ ps, Disjoint (V : Set C.X) (Set.range (RR.primeImmersion C p))) →
@@ -467,7 +467,11 @@ theorem pig_iso_section (d : RR.Prime C →₀ ℤ) (ps : List (RR.Prime C)) (hp
       e₀.hom.app V (m5ceListSection C hregular hdim V d ps) :=
     (moduleHom_res e₀.hom hVU _).trans
       (congrArg _ (pig_listSection_res C hregular hdim hVU d ps hUd))
-  rw [← frrCanonicalGermK_res hVU hV, h1, pig_hom_coord A e₀.hom hVW, map_mul, hu,
+  have h2 : frrCanonicalGermK C.X V hV (e₀.hom.app V (m5ceListSection C hregular hdim V d ps)) =
+      frrCanonicalGermK C.X V hV (A.e V hVW (m5ceListSection C hregular hdim V d ps) *
+        resO hVW (e₀.hom.app W ((A.e W le_rfl).symm 1))) :=
+    congrArg _ (pig_hom_coord A e₀.hom hVW _)
+  rw [← frrCanonicalGermK_res hVU hV, h1, h2, map_mul, hu,
     frrCanonicalGermK_res, Units.val_mul, map_mul, IsUnit.unit_spec]
   ring
 
@@ -537,8 +541,9 @@ theorem arakelovPrincipalIsoGerm_holds (f : C.X.functionFieldˣ) :
         (frrCanonicalLocalEq C₀ hW S B p : C.X.functionField) ^ d p).prod =
         ((∏ p ∈ S, frrCanonicalLocalEq C₀ hW S B p ^ d p : C.X.functionFieldˣ) :
           C.X.functionField) := by
-      rw [Finset.prod_toList, Units.coe_prod]
+      rw [Finset.prod_map_toList, Units.coe_prod]
       simp only [Units.val_zpow_eq_zpow_val]
+      rfl
     have hwx := frrCanonicalGermK_eq_stalk hW hxW (w : Γ(C.X, W))
     have hwu : IsUnit (C.X.presheaf.germ W x hxW (w : Γ(C.X, W))) := w.isUnit.map _
     refine ⟨hwu.unit * c⁻¹, ?_⟩
