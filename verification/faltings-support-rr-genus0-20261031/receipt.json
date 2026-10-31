@@ -1,0 +1,27 @@
+{
+ "slug": "faltings-rr-genus0",
+ "date": "20261031",
+ "base": "fba130c5fbc8f4741992ebe199e175465da9c659",
+ "scope": "For the Faltings session (6a): analytic Riemann-Roch at genus 0 on connected X_sigma: Stokes for smooth (1,0)-forms, meromorphic residue theorem, meromorphic canonical isomorphism and no-double-jump, omega_0 = df from a simple-pole function.",
+ "hypotheses": "None.",
+ "audit_command": "lake env lean Verification/FaltingsSupportRRGenus0Audit.lean",
+ "sources": {
+  "RequestProject/Faltings/Support/RRGenusZero.lean": "fc2043eb9fc40854ced6e738e97f4e6c9a8c0a2c2228402cccbf8fc18e3e68cd",
+  "RequestProject/Faltings/Support/RRGenusZeroCanonical.lean": "b1a547fde82f5c40b8b1f83ef3a25ac89f2ff5da176d1d0499f37216a99c03f0",
+  "RequestProject/Faltings/Support/RRGenusZeroResidue.lean": "aaea9db5e8c50dcd0ce4ec7b3857a70687bac68ccc8358004fccfc82a4c15fd5",
+  "RequestProject/Faltings/Support/RRGenusZeroStokes.lean": "ad9a9ba3f4ad3e784edc239c4f5fa524ae128c5ae4396daded7f7abe4c8f7da2",
+  "Verification/FaltingsSupportRRGenus0Audit.lean": "ff1d4e3803553fbd965b4e21bdde6f6843b0d998601234e97b9d8f7a5266a599"
+ },
+ "axiom_gate": {
+  "gate": "listed_axiom_receipts",
+  "expected_count": 82,
+  "observed_count": 82,
+  "missing": {},
+  "unexpected": {},
+  "violations": [],
+  "lean_errors": false,
+  "passed": true,
+  "scope": "Only declarations explicitly listed in the audit source."
+ },
+ "passed": true
+}
