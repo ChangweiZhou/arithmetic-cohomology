@@ -353,6 +353,106 @@ file. Every `[src]` file proves an abstract or conditional form; none is attache
 | Z20 | 424 [p✓] | the exponent comparison: positive density would need d(1 − μ²/m) ≤ (g − 1) − (μ/m)(g′ − 1), whose right side is ≤ (1 − μ)(g − 1) ≤ 0 | partial (rev 5: the abstract or conditional form is built and is not yet attached to X) | built: FC/DivisorZetaCoverDensity.lean:`arithmeticDivisorCoverPole_separated`; FC/DivisorZetaAllResidueDegrees.lean:`smallResidueDegrees_strict_pole_separation` | build; the inequality from g′ − 1 ≥ m(g − 1) and 1 ≤ μ < √m (non-strict hypothesis suffices) | Z17 (statement only) · <1k · Z |
 | Z21 | 424 [p✓] | Remark: the behaviour in (b) differs from the corresponding results for curves over a finite field or for number fields | partial (rev 5: the abstract or conditional form is built and is not yet attached to X) | built: FC/FiniteFieldSquareCoverContrast.lean:`finite_field_square_cover_positive_point_fraction` | first pin the exact claim, as for D05. Proposed: finite-field case from the `[src]` point count; number-field case: primes splitting completely in ℚ(ζ_n) have positive density (Mathlib `Nat.infinite_setOf_prime_and_modEq` gives infinitude; density needs the L-series step). General Chebotarev is out of reach and not claimed | — · 3–8k · Z |
 
+## Rev 6 recount (2026-10-31)
+
+Read-only recount on HEAD `372b41891` (66 commits after `abf06906a`). Nothing was compiled and git was not touched.
+Every status uses the rev 5 status words. For each cited file I checked four things:
+- it is under `RequestProject/**`, or it is in the `FaltingsRR` `roots` of lakefile.toml;
+- its `.olean` in `.lake/build/lib/lean` is newer than the source;
+- grep finds no `sorry` in code (the only hit, in Arch/ComplexFibreMittagLefflerCore.lean, is in a docstring);
+- grep finds no `axiom` declaration.
+
+The audit files (`*Audit.lean`) contain `#print axioms` but no `#guard_msgs`, and their outputs are not saved. So
+"standard axioms only" rests on the absence of `axiom` declarations, not on an audit transcript. Geometric
+irreducibility of X_K (`hGI`) and g ≥ 1 are treated as standing hypotheses of the paper's setting, not as open
+Props. No rr/FaltingsHodgeIndex* or rr/FaltingsTheorem5* file exists in this worktree, so the §5 Hodge-index work
+(in progress elsewhere) is not counted.
+
+**Counts, rev 6 (108 in-scope rows; HEAD `372b41891`).**
+
+| status | §2 | §3 | §4 | §5 | §6 | §7 | §8 | total |
+|---|---|---|---|---|---|---|---|---|
+| built | 3 | 5 | 7 | 4 | 0 | 2 | 2 | **23** |
+| conditional | 2 | 1 | 1 | 0 | 2 | 0 | 0 | **6** |
+| hypothesis | 0 | 0 | 0 | 0 | 1 | 0 | 0 | **1** |
+| Del-proved | 0 | 0 | 0 | 0 | 3 | 0 | 0 | **3** |
+| partial | 2 | 7 | 4 | 1 | 2 | 5 | 18 | **39** |
+| missing | 0 | 7 | 6 | 14 | 6 | 2 | 1 | **36** |
+
+**Rows whose status changed since rev 5 (9).**
+
+| row | rev 5 → rev 6 | evidence |
+|---|---|---|
+| G01 | conditional → **built** | rr/FaltingsArakelovBasePointFree.lean:`complexFibreHolomorphicOneFormsBasePointFree_of_geomIrred` discharges `hbpf` from `hGI` and g ≥ 1, via `complexFibreCanonicalBasePointFreeness_holds` (Arch/ComplexFibreMittagLeffler.lean, MDol). Both files have fresh `.olean`s, and rr/FaltingsArakelovAdmissibleOmegaFinal.lean:`arakelovMuAr` uses it |
+| T2-b | partial → **built** | rr/FaltingsArakelovVolumeClaimProof.lean:`arakelovMJR` proves the C⁰ estimate, `ArakelovGreenJointRegularity` and `ArakelovSmoothingClaim` for `arakelovSmoothingKernels` (MJR). The spectral step `arakelovGreenSmoothing_offDiagonal_le` was already built; it is stated in operator form ⟪v_k, 𝒢 v_l⟫ |
+| H03 | conditional → **built** | rr/FaltingsHodgeFibreConnectedDischarge.lean:`faltingsHodgeFibreConnected_of_geometricallyIrreducible` (Deligne fibre-chain adapter, root, fresh) discharges the `hconn` of `faltingsHodge_fibre_square_zero_iff`. The composition is one term application and is not stated as its own theorem |
+| N07 | missing → **Del-proved** | rr/FaltingsNoetherDeligneImports.lean:`faltingsModuliThetaCharacteristics` closes d8's N07 shape by `exact` from RP/Deligne/Noether/ThetaCharIface.lean, which was imported byte-identically and has a fresh `.olean`. Caveat: the consumed shape is the *pointwise* count (2^{2g} characteristics, 2^{g−1}(2^g+1) even). It does not give the covers or the cartesian square |
+| N13 | missing → partial | rr/FaltingsModuliNodeGeometryDischarge.lean:`faltingsModuliNodeGeometry_proof` proves Y² = Z² = −log q_v and Y·Z = log q_v for the actual pairing (root, fresh). The spin half (`SpinThetaVanishing`, theta T10–T11) is still open |
+| E04 | missing → partial | RP/Faltings/Elliptic/TorusDelta.lean:`faltingsEllipticDzNorm_div_sqrt` (torus form, fresh). The identification with G05's `residueMetric` (M20d) is open |
+| E05 | missing → partial | TorusDelta.lean:`faltingsEllipticTorusDelta_eq` (torus form). rr/FaltingsEllipticDelta.lean:`faltingsEllipticDeltaSpec` and `faltingsElliptic_faltingsDelta_eq` hold given the data structure `FaltingsEllipticTorusModel`. That structure is a data hypothesis, not a Prop, and its existence is M20d, so the row is kept at partial |
+| E07 | missing → partial | TorusDelta.lean:`faltingsEllipticTorusGreen_halfPeriods` (= log 2); TorusGreenNormalization.lean:`faltingsEllipticTorusGreen_integral_eq_zero` (c = −log‖η‖, by a non-printed route). The printed expansion is only the named statement `FaltingsEllipticPrintedGreenExpansion` |
+| Z08 | missing → partial | rr/FaltingsZetaFixedClassSubvariety.lean:`faltingsZeta_subvariety_summable` (lattice half). It assumes `FaltingsZetaSubvarietyFiniteProjection` (Noether normalization) and representative bounds, and it is not attached to X |
+
+Rows that progressed but keep their rev 5 status (the weaker status was kept where there was doubt):
+- **G05, conditional.** Diagonal regularization is now unconditional
+  (rr/FaltingsArakelovAdmissibleOmegaFinal.lean:`arakelovGreenDiagonalRegularization_holds`), and `hbpf` and frame-chart
+  compatibility are discharged. Two Props remain. rr/FaltingsArakelovAdmissibleOmegaBergmanProof.lean, the proof
+  of the Bergman identity, has **no `.olean`** yet.
+- **A02, conditional.** `ArakelovPrincipalLogAbsContinuous` is proved (`arakelovPrincipalLogAbsContinuous_holds`), and
+  the archimedean product formula is built (rr/FaltingsArakelovPrincipalArch.lean).
+- **R00, partial.** M5ce now proves κ_ω(D) = (D, K̂) and χ(D + div̂ f) = χ(D), conditionally:
+  rr/FaltingsRRM5ceCanonical.lean, and rr/FaltingsRRM5ceClose.lean:`actualRRLineBundleCanonicalPairing_eq_pair_muAr`.
+  M5g is built and unconditional (rr/FaltingsRRPartitionIndependenceFull.lean). No statement of Theorem 3 for
+  admissible L̂ with the Theorem-1 metric exists yet (T1-i and T1-N are missing).
+- **A04, built.** Its rev 5 caveat (P-independence waiting for M5g) is resolved.
+- **D01, partial.** The following are built on X_σ:
+  - Hodge decomposition (`hodgeDecompositionExistsSmooth_xSigma`);
+  - L1, L2′ and L3 (`loopArea_xSigma`, `loopIntersectionUnimodular_xSigma`);
+  - T6a (`nonempty_nondegChainMarking_xSigma`, RP/Theta/Surface/CupUnimodular.lean);
+  - analytic RR for g ≥ 1 (RP/Archimedean/ComplexFibreAnalyticRRGeneral.lean:`complexFibreAnalyticRiemannRoch_of_genus_pos`).
+
+  T6 itself (`exists_symplecticMarking_xSigma`) still assumes L6 `PrimitiveEmbeddable`. T8 and T10 are open.
+- **E03, partial.** RP/Faltings/Elliptic/FibreTorusGreen.lean identifies `complexFibreMultiplicativeGreen` with
+  exp g_τ, given the data structure `FaltingsEllipticFibreUniformization` (M20d). E01's uniformization half is
+  open for the same reason.
+- **T1-W, partial.** rr/FaltingsLambdaWordCore.lean and rr/FaltingsLambdaWordMoves.lean are built.
+  rr/FaltingsLambdaWordIndependence.lean (`FaltingsLambdaMetric.word_independent`) has **no `.olean`**.
+- **N12, missing.** rr/FaltingsIfaceModuliSummed.lean (`FaltingsModuliBoundaryCoefficientsOneSummed`, summed N12 ⇒ d8)
+  and rr/FaltingsModuliBoundaryCoefficientsOneContent.lean are built. They restate N12 and do not prove it. The
+  content file shows that N12 has no content until the canonical λ-lines are defined.
+- **N01 and N04, missing.** RP/DRR/Noether/{Boundary,Comparison,PoweredComparison}.lean and
+  RP/Mumford/SemistableBookkeeping.lean now have `.olean`s. Their docstrings exclude global node gluing and the
+  Mumford section, so they cover the local model only.
+- **H08, H10 and C04, missing.** RP/Faltings/RRToHodgeReverse.lean is now built. Its theorems are on the abstract
+  `RRVariation` interface, and its docstring says it is "NOT yet a proof about the actual Arakelov divisor group".
+  The §8 convention of rev 5 would call this partial; the weaker status is kept.
+- **Z07 and Z21, partial.** The Z07 lattice half and the count with error term are built
+  (rr/FaltingsZetaFixedClassLattice.lean, …LatticeCount.lean), under `FaltingsZetaUnitOrbitCount` and
+  `FaltingsZetaUnitFundamentalRegion`. For Z21, rr/FaltingsZetaTheorem9Remark.lean proves the number-field
+  contrast. The finite-field contrast is a point count only.
+
+**Open Props of the conditional rows.**
+- **A02:**
+  - `ArakelovPrincipalLogAbsCurrent`. Built reduction: `ArakelovPrincipalLogAbsLocalForm`. The further reduction to
+    `ArakelovPrincipalLogAbsLocalFormAtPoints` is in a file without an `.olean`.
+  - `ArakelovPrincipalFiniteNormFormula`.
+  - The in-support row hypothesis `hS` of `arakelovPrincipal_pair_eq_zero_of_current_normFormula`: `arakelovPrincipalRow … = 0`.
+- **A07:** `FrrCanonicalUnitFrameDiscriminant`.
+- **G05:**
+  - `ArakelovGreenBergmanIdentity` (MBerg).
+  - `ArakelovGagaH1UnitFinrank` (GAGA H¹). It reduces to `ArakelovOmegaH0AlgebraicRank`, or alternatively to
+    `ArakelovGagaH1UnitSurjective`.
+- **R04:** `ActualRRP1NaiveFormula` (R02).
+- **N03 (`faltingsNoether_theorem6`):**
+  - `hκ`, i.e. κ_ω = (·, ω̂). This is M5ce-close, open via `ArakelovOmegaRelGreenAdmissible`,
+    `ArakelovOmegaRelGreenContinuous` and G05's two Props.
+  - `M : FaltingsMumfordInput`. This is d4, a hypothesis by decision 5.
+  - `hlam1` and `hlam2`, the λ-line degrees (N11, X02, T1-N).
+- **N14:**
+  - d8 `FaltingsModuliInput`. It reduces to `FaltingsModuliBoundaryCoefficientsOneSummed` (N12) plus the
+    λ-degree hypotheses `hdeg1` and `hdeg2`.
+  - The N03 inputs above.
+
 **Counts, rev 5 (108 in-scope rows; checked by `ls`/`grep` on HEAD `abf06906a`).**
 
 | status | §2 | §3 | §4 | §5 | §6 | §7 | §8 | total |
