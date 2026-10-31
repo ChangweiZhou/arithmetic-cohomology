@@ -659,22 +659,9 @@ theorem thetaGreen_Q_const [Nonempty M] (h : RiemannClassical m p₀) (hV : Riem
   letI : Fact (IsSiegel m.periodMatrix) := ⟨m.isSiegel⟩
   obtain ⟨e, he⟩ := Jac.mk_surjective m.periodMatrix (m.ajSum p₀ P + riemannConstant h)
   have hzeros := (thetaPic_zeros h hV hg P hP he hθ).1
-  obtain ⟨c₀, hc₀⟩ := const_of_harmonic_off_finite (S := S) (u := qStepFun h G P)
-    (Finset.univ.image P) (fun p hp => ?_) (fun p hp => ?_)
-  · refine ⟨Real.exp c₀, Real.exp_pos _, fun Q hQ => ?_⟩
-    have hQF : Q ∉ Finset.univ.image P := by
-      simp only [Finset.mem_image, Finset.mem_univ, true_and, not_exists]
-      exact fun j hj => hQ j hj.symm
-    have hu := hc₀ Q hQF
-    have hθpos : 0 < thetaNormPic h P Q := lt_of_le_of_ne (thetaNormPic_nonneg h P Q)
-      fun h0 => by obtain ⟨j, hj⟩ := (hzeros Q).1 h0.symm; exact hQ j hj
-    have hGpos : ∀ j, 0 < G (P j) Q := fun j => hG.pos _ _ (hQ j)
-    unfold qStepFun at hu
-    rw [← Real.exp_log hθpos, show Real.log (thetaNormPic h P Q) =
-      c₀ + ∑ j, Real.log (G (P j) Q) by linarith, Real.exp_add, Real.exp_sum]
-    congr 1
-    exact Finset.prod_congr rfl fun j _ => Real.exp_log (hGpos j)
-  · -- good points
+  have hgood : ∀ p ∉ Finset.univ.image P, HarmonicAt (qStepFun h G P ∘ (S.chart (atlasChartIdx S p)).symm)
+      (S.chart (atlasChartIdx S p) p) := by
+    intro p hp
     have hpP : ∀ j, p ≠ P j := by
       intro j hj; apply hp; rw [hj]; exact Finset.mem_image_of_mem _ (Finset.mem_univ j)
     set i := atlasChartIdx S p
@@ -703,9 +690,28 @@ theorem thetaGreen_Q_const [Nonempty M] (h : RiemannClassical m p₀) (hV : Riem
     refine ⟨(hgoodw.self_of_nhds.1).of_le (by norm_cast), ?_⟩
     filter_upwards [hgoodw] with w hw
     exact hw.2
-  · simp only [Finset.mem_image, Finset.mem_univ, true_and] at hp
+  have hbad : ∀ p ∈ Finset.univ.image P, ∃ v : ℂ → ℝ, HarmonicAt v (S.chart (atlasChartIdx S p) p) ∧
+      ∀ᶠ w in 𝓝[≠] (S.chart (atlasChartIdx S p) p),
+      qStepFun h G P ((S.chart (atlasChartIdx S p)).symm w) = v w := by
+    intro p hp
+    simp only [Finset.mem_image, Finset.mem_univ, true_and] at hp
     obtain ⟨j, rfl⟩ := hp
     exact qStep_bad h hV hG hg P hP he hθ j
+  obtain ⟨c₀, hc₀⟩ := const_of_harmonic_off_finite (S := S) (u := qStepFun h G P)
+    (Finset.univ.image P) hgood hbad
+  refine ⟨Real.exp c₀, Real.exp_pos _, fun Q hQ => ?_⟩
+  have hQF : Q ∉ Finset.univ.image P := by
+    simp only [Finset.mem_image, Finset.mem_univ, true_and, not_exists]
+    exact fun j hj => hQ j hj.symm
+  have hu := hc₀ Q hQF
+  have hθpos : 0 < thetaNormPic h P Q := lt_of_le_of_ne (thetaNormPic_nonneg h P Q)
+    fun h0 => by obtain ⟨j, hj⟩ := (hzeros Q).1 h0.symm; exact hQ j hj
+  have hGpos : ∀ j, 0 < G (P j) Q := fun j => hG.pos _ _ (hQ j)
+  unfold qStepFun at hu
+  rw [← Real.exp_log hθpos, show Real.log (thetaNormPic h P Q) =
+    c₀ + ∑ j, Real.log (G (P j) Q) by linarith, Real.exp_add, Real.exp_sum]
+  congr 1
+  exact Finset.prod_congr rfl fun j _ => Real.exp_log (hGpos j)
 
 end NondegChainMarking
 
