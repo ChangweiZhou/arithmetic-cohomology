@@ -59,7 +59,7 @@ include hdim in
 /-- **(iii), reverse inclusion**: `D + div f ≥ 0 ⇒ f ∈ L(φ_D)`. -/
 theorem frrZ_mem_L_of_effective (d : RR.Prime C →₀ ℤ) {V : C.X → C.X.Opens} (hxV : ∀ x, x ∈ V x)
     (B : ∀ p ∈ d.support, ∀ x, ModuleTrivialOn (immersionIdealSheaf (RR.primeImmersion C p)) (V x))
-    (f : C.X.functionFieldˣ) (hD : 0 ≤ d + actualRRFiniteOrdDivisor C hregular f) :
+    (f : C.X.functionFieldˣ) (hD : 0 ≤ d + RR.actualRRFiniteOrdDivisor C hregular f) :
     (f : C.X.functionField) ∈ frrZRatSpace V (frrZ_cover_generic hxV)
       (fun x => ∏ p ∈ d.support, frrCanonicalPrimeGenOn C (frrZ_cover_generic hxV) d.support B p x ^ d p) := by
   intro x
@@ -70,7 +70,7 @@ theorem frrZ_mem_L_of_effective (d : RR.Prime C →₀ ℤ) {V : C.X → C.X.Ope
       have hyV : y ∈ V x := hyz.mem_open (V x).isOpen hz
       have hq := hD ⟨y, hy⟩
       simp only [Finsupp.coe_zero, Pi.zero_apply, Finsupp.coe_add, Pi.add_apply,
-        actualRRFiniteOrdDivisor_apply] at hq
+        RR.actualRRFiniteOrdDivisor_apply] at hq
       show 0 ≤ frrCanonicalOrdAt C hregular y hy (f * _)
       rw [frrCanonicalOrdAt_mul, frrZ_ordAt_phi hregular hxV d B ⟨y, hy⟩ x hyV]
       linarith))
@@ -84,7 +84,7 @@ theorem frrZ_mem_L_iff (d : RR.Prime C →₀ ℤ) {V : C.X → C.X.Opens} (hxV 
     (f : C.X.functionFieldˣ) :
     (f : C.X.functionField) ∈ frrZRatSpace V (frrZ_cover_generic hxV)
         (fun x => ∏ p ∈ d.support, frrCanonicalPrimeGenOn C (frrZ_cover_generic hxV) d.support B p x ^ d p) ↔
-      0 ≤ d + actualRRFiniteOrdDivisor C hregular f :=
+      0 ≤ d + RR.actualRRFiniteOrdDivisor C hregular f :=
   ⟨frrZ_mem_L_effective C hregular d hxV B f, frrZ_mem_L_of_effective C hregular hdim d hxV B f⟩
 
 end ArithCoh.Faltings.Zeta

@@ -26,7 +26,7 @@ set_option autoImplicit false
 open AlgebraicGeometry CategoryTheory TopologicalSpace NumberField
 open ArithCoh.Curves ArithCoh.Faltings.Calculus ArithCoh.Faltings.RiemannRochConstruction
 open ArithCoh.Faltings.CanonicalCartier ArithCoh.RelativeCanonical ArithCoh.DRR.Divisor
-open ArithCoh.Faltings.RR ArithCoh.Deligne.FRR
+open ArithCoh.Deligne.FRR
 open scoped Classical TensorProduct
 
 namespace ArithCoh.Faltings.Zeta
@@ -37,19 +37,19 @@ variable {K : Type} [Field K] [NumberField K] (C : ProjectiveFlatRelativeCurve K
   (hdim : ∀ y : C.X, ringKrullDim (C.X.presheaf.stalk y) ≤ 2)
 
 /-- `O_K` acting on `K(X)` by FRR's constants. -/
-abbrev frrZConstAlgebra : Algebra (𝓞 K) C.X.functionField := (actualRRConst C).toAlgebra
+abbrev frrZConstAlgebra : Algebra (𝓞 K) C.X.functionField := (RR.actualRRConst C).toAlgebra
 
 attribute [local instance] frrZConstAlgebra
 
 /-- `K = Frac O_K` acting on `K(X)` (the constants are injective). -/
 abbrev frrZConstAlgebraK : Algebra K C.X.functionField :=
-  (IsFractionRing.lift (actualRRConst_injective C) : K →+* C.X.functionField).toAlgebra
+  (IsFractionRing.lift (RR.actualRRConst_injective C) : K →+* C.X.functionField).toAlgebra
 
 attribute [local instance] frrZConstAlgebraK
 
 instance frrZConst_tower : IsScalarTower (𝓞 K) K C.X.functionField :=
   IsScalarTower.of_algebraMap_eq fun r =>
-    (IsFractionRing.lift_algebraMap (actualRRConst_injective C) r).symm
+    (IsFractionRing.lift_algebraMap (RR.actualRRConst_injective C) r).symm
 
 /-- `hA`: the constant `r` is the generic germ of `baseHom C.f r` (both are `germ ∘ C.f.appTop ∘ ΓSpecIso⁻¹`). -/
 theorem frrZ_const_eq_germ (r : 𝓞 K) :
@@ -82,24 +82,24 @@ theorem faltingsZetaH0_eq_finrank_generic (d : RR.Prime C →₀ ℤ) {V : C.X �
 
 /-- The nonzero constants, a submonoid of `K(X)ˣ`. -/
 def frrZConstMonoid : Submonoid C.X.functionFieldˣ where
-  carrier := {u | ∃ (b : 𝓞 K) (hb : b ≠ 0), u = actualRRConstUnit C b hb}
+  carrier := {u | ∃ (b : 𝓞 K) (hb : b ≠ 0), u = RR.actualRRConstUnit C b hb}
   mul_mem' := by
     rintro _ _ ⟨a, ha, rfl⟩ ⟨b, hb, rfl⟩
-    exact ⟨a * b, mul_ne_zero ha hb, (actualRRConstUnit_mul C a b ha hb).symm⟩
-  one_mem' := ⟨1, one_ne_zero, Units.ext (by simp [actualRRConstUnit])⟩
+    exact ⟨a * b, mul_ne_zero ha hb, (RR.actualRRConstUnit_mul C a b ha hb).symm⟩
+  one_mem' := ⟨1, one_ne_zero, Units.ext (by simp [RR.actualRRConstUnit])⟩
 
 theorem frrZConst_effective (t : C.X.functionFieldˣ) (ht : t ∈ frrZConstMonoid C) :
-    0 ≤ actualRRFiniteOrdDivisor C hregular t := by
+    0 ≤ RR.actualRRFiniteOrdDivisor C hregular t := by
   obtain ⟨b, hb, rfl⟩ := ht
   intro q
-  simp only [Finsupp.coe_zero, Pi.zero_apply, actualRRFiniteOrdDivisor_apply]
-  exact frrZ_ordAt_nonneg_of_stalk C hregular q _ _ (actualRRConst_eq_algebraMap C q.1 b)
+  simp only [Finsupp.coe_zero, Pi.zero_apply, RR.actualRRFiniteOrdDivisor_apply]
+  exact frrZ_ordAt_nonneg_of_stalk C hregular q _ _ (RR.actualRRConst_eq_algebraMap C q.1 b)
 
 theorem frrZConst_vertical_zero (q : RR.Prime C) (hq : ¬ (C.f q.1).asIdeal = ⊥) :
-    ∃ t ∈ frrZConstMonoid C, 1 ≤ actualRRFiniteOrdDivisor C hregular t q := by
+    ∃ t ∈ frrZConstMonoid C, 1 ≤ RR.actualRRFiniteOrdDivisor C hregular t q := by
   obtain ⟨b, hbq, hb⟩ := Submodule.exists_mem_ne_zero_of_ne_bot hq
   exact ⟨_, ⟨b, hb, rfl⟩, by
-    rw [actualRRFiniteOrdDivisor_apply]; exact actualRRConstOrd_pos C hregular q b hb hbq⟩
+    rw [RR.actualRRFiniteOrdDivisor_apply]; exact RR.actualRRConstOrd_pos C hregular q b hb hbq⟩
 
 /-- **(iii) on `X_K`**: `f ∈ K·L(φ_D) ↔ D + div f ≥ 0 at every horizontal prime` (`f ≠ 0`). -/
 theorem frrZ_mem_generic_iff (d : RR.Prime C →₀ ℤ) {V : C.X → C.X.Opens} (hxV : ∀ x, x ∈ V x)
@@ -109,9 +109,9 @@ theorem frrZ_mem_generic_iff (d : RR.Prime C →₀ ℤ) {V : C.X → C.X.Opens}
         (frrZ_const_eq_germ C)
         (fun x => ∏ p ∈ d.support, frrCanonicalPrimeGenOn C (frrZ_cover_generic hxV) d.support B p x ^ d p) :
           Set C.X.functionField) ↔
-      ∀ q : RR.Prime C, (C.f q.1).asIdeal = ⊥ → 0 ≤ d q + actualRRFiniteOrdDivisor C hregular f q := by
+      ∀ q : RR.Prime C, (C.f q.1).asIdeal = ⊥ → 0 ≤ d q + RR.actualRRFiniteOrdDivisor C hregular f q := by
   have hsmul : ∀ (b : 𝓞 K) (hb : b ≠ 0),
-      b • (f : C.X.functionField) = ((actualRRConstUnit C b hb * f : C.X.functionFieldˣ) : C.X.functionField) :=
+      b • (f : C.X.functionField) = ((RR.actualRRConstUnit C b hb * f : C.X.functionFieldˣ) : C.X.functionField) :=
     fun b hb => by rw [Algebra.smul_def, Units.val_mul]; rfl
   rw [frrZ_mem_span_iff]
   constructor
@@ -119,18 +119,18 @@ theorem frrZ_mem_generic_iff (d : RR.Prime C →₀ ℤ) {V : C.X → C.X.Opens}
     rw [hsmul b hb, mem_frrZRatSubmodule, frrZ_mem_L_iff C hregular hdim d hxV B] at hbf
     have h := hbf q
     simp only [Finsupp.coe_zero, Pi.zero_apply, Finsupp.coe_add, Pi.add_apply,
-      actualRRFiniteOrdDivisor_mul] at h
-    rw [actualRRFiniteOrdDivisor_const_horizontal C hregular b hb q hq, zero_add] at h
+      RR.actualRRFiniteOrdDivisor_mul] at h
+    rw [RR.actualRRFiniteOrdDivisor_const_horizontal C hregular b hb q hq, zero_add] at h
     exact h
   · intro hhor
-    obtain ⟨t, ⟨b, hb, rfl⟩, ht⟩ := frrZ_clear_vertical (actualRRFiniteOrdDivisor C hregular)
-      (actualRRFiniteOrdDivisor_mul C hregular) (actualRRFiniteOrdDivisor_one C hregular)
+    obtain ⟨t, ⟨b, hb, rfl⟩, ht⟩ := frrZ_clear_vertical (RR.actualRRFiniteOrdDivisor C hregular)
+      (RR.actualRRFiniteOrdDivisor_mul C hregular) (RR.actualRRFiniteOrdDivisor_one C hregular)
       (frrZConstMonoid C) (frrZConst_effective C hregular) (fun q => (C.f q.1).asIdeal = ⊥)
-      (frrZConst_vertical_zero C hregular) (d + actualRRFiniteOrdDivisor C hregular f)
+      (frrZConst_vertical_zero C hregular) (d + RR.actualRRFiniteOrdDivisor C hregular f)
       (fun q hq => by simpa only [Finsupp.coe_add, Pi.add_apply] using hhor q hq)
     refine ⟨b, hb, ?_⟩
     rw [hsmul b hb, mem_frrZRatSubmodule, frrZ_mem_L_iff C hregular hdim d hxV B,
-      actualRRFiniteOrdDivisor_mul, add_comm (actualRRFiniteOrdDivisor C hregular _), ← add_assoc]
+      RR.actualRRFiniteOrdDivisor_mul, add_comm (RR.actualRRFiniteOrdDivisor C hregular _), ← add_assoc]
     exact ht
 
 end ArithCoh.Faltings.Zeta

@@ -64,8 +64,6 @@ variable {C} {V : C.X → C.X.Opens} (hxV : ∀ x, x ∈ V x)
 include hxV
 theorem frrZ_cover_generic (x : C.X) : genericPoint C.X ∈ V x := frrCanonical_generic_mem (hxV x)
 theorem frrZ_cover_top : (⨆ x, V x) = ⊤ := eq_top_iff.mpr (fun x _ => Opens.mem_iSup.mpr ⟨x, hxV x⟩)
-omit hxV
-
 /-- `ord_q τ_{p,x} = δ_{pq}` for `q ∈ V x` (FRR's `frrCanonicalOrdAt_localEq`). -/
 theorem frrZ_ordAt_primeGenOn (S : Finset (RR.Prime C))
     (B : ∀ p ∈ S, ∀ x, ModuleTrivialOn (immersionIdealSheaf (RR.primeImmersion C p)) (V x))
@@ -109,7 +107,7 @@ theorem frrZ_mem_L_effective (d : RR.Prime C →₀ ℤ) {V : C.X → C.X.Opens}
     (f : C.X.functionFieldˣ)
     (hf : (f : C.X.functionField) ∈ frrZRatSpace V (frrZ_cover_generic hxV)
       (fun x => ∏ p ∈ d.support, frrCanonicalPrimeGenOn C (frrZ_cover_generic hxV) d.support B p x ^ d p)) :
-    0 ≤ d + actualRRFiniteOrdDivisor C hregular f := by
+    0 ≤ d + RR.actualRRFiniteOrdDivisor C hregular f := by
   intro q
   obtain ⟨t, ht⟩ := hf q.1
   -- `frrZGerm` is `frrCanonicalGermK` by definition
@@ -119,7 +117,7 @@ theorem frrZ_mem_L_effective (d : RR.Prime C →₀ ℤ) {V : C.X → C.X.Opens}
     (by rw [Units.val_mul]; exact ht'.symm)
   rw [frrCanonicalOrdAt_mul, frrZ_ordAt_phi hregular hxV d B q q.1 (hxV q.1)] at h0
   simp only [Finsupp.coe_zero, Pi.zero_apply, Finsupp.coe_add, Pi.add_apply,
-    actualRRFiniteOrdDivisor_apply]
+    RR.actualRRFiniteOrdDivisor_apply]
   linarith
 
 /-- **(iii), multiplication** `H⁰(D) × H⁰(E) → H⁰(D + E)` on a common cover. -/
@@ -147,7 +145,8 @@ theorem frrZ_divisorSheaf_mul (d e : RR.Prime C →₀ ℤ) :
         (fun p hp => B p (hT hp)) p x ^ D p = ∏ p ∈ D.support, τ p x ^ D p :=
     fun D hT x => Finset.prod_congr rfl fun p hp => by rw [hτ D.support hT p hp x]
   have hmem := frrZRatSpace_mul V (frrZ_cover_generic hxV)
-    (frrZ_divisorSheaf_H0Equiv C hregular hdim d hxV _ s).2 (frrZ_divisorSheaf_H0Equiv C hregular hdim e hxV _ t).2
+    (frrZ_divisorSheaf_H0Equiv C hregular hdim d hxV (fun p hp => B p (hDS hp)) s).2
+    (frrZ_divisorSheaf_H0Equiv C hregular hdim e hxV (fun p hp => B p (hES hp)) t).2
   have heq : (fun x => ∏ p ∈ d.support, frrCanonicalPrimeGenOn C (frrZ_cover_generic hxV) d.support
         (fun p hp => B p (hDS hp)) p x ^ d p) * (fun x => ∏ p ∈ e.support,
         frrCanonicalPrimeGenOn C (frrZ_cover_generic hxV) e.support (fun p hp => B p (hES hp)) p x ^ e p) =
