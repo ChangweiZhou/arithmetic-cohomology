@@ -1,0 +1,72 @@
+import RequestProject.Deligne.ChartKaehlerDual
+
+/-! Axiom audit for A06 M10: the fundamental local isomorphism for a chart ring (handoff item 3),
+`Ω_{A/k} ≃ Hom_{k[X]}(A, k[X])`, `ω ↦ Tr_{L/k(X)}(· ω/dx)`. -/
+
+open ArithCoh.Deligne.A06.LC ArithCoh.Deligne.A06.MK
+
+#print axioms map_mc
+#print axioms squarefree_of_jacobian
+#print axioms exists_mul_derivative_eq
+#print axioms locDer_compat
+#print axioms exists_eq_X_sub_C
+#print axioms res_surj_max
+#print axioms BP
+#print axioms bP
+#print axioms finrank_BP
+#print axioms genP
+#print axioms genP_spec
+#print axioms fP
+#print axioms eP
+#print axioms algA
+#print axioms algebraMap_A
+#print axioms isLoc_model
+#print axioms natDegree_fP
+#print axioms locCyc_model
+#print axioms jacP
+#print axioms sepP
+#print axioms natDegree_fP'
+#print axioms PsiP
+#print axioms psiP
+#print axioms psiP_dx
+#print axioms psiP_rel
+#print axioms PsiP_trace
+#print axioms Lf
+#print axioms map_units_ML
+#print axioms algML
+#print axioms isUnit_algebraMap_kX
+#print axioms algebraMap_kX_ML
+#print axioms isUnit_fP'
+#print axioms nuP
+#print axioms nuP_apply
+#print axioms map_dX
+#print axioms nuP_dx
+#print axioms fP'_mul_eq
+#print axioms P0
+#print axioms nu
+#print axioms nu_dx
+#print axioms Phi0
+#print axioms trace_algebraMap_mul
+#print axioms cancel_K
+#print axioms algTK
+#print axioms algTL
+#print axioms isST_KL
+#print axioms algebraMap_PsiP
+#print axioms mem_ofField
+#print axioms Phi0_smul
+#print axioms Phi0_smul_left
+#print axioms Phi0_add
+#print axioms Phi0_add_left
+#print axioms Phi0_mem
+#print axioms Phi
+#print axioms algebraMap_Phi
+#print axioms IsLocalizedModule.restrictScalars_of_algebraMapSubmonoid
+#print axioms isLocalizedModule_kaehler
+#print axioms fA
+#print axioms gD
+#print axioms dual_ext
+#print axioms map_Phi_eq
+#print axioms Phi_bijective
+#print axioms chartKaehlerDual
+#print axioms chartKaehlerDual_apply
+#print axioms exists_chartKaehlerDual

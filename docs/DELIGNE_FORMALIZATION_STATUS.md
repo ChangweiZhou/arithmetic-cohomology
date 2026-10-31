@@ -110,7 +110,29 @@ characteristic polynomial". For `A` finite free over `k[X]` (`k` algebraically c
 `exists_adjoin_eq_top` (`ArtinMonogenic`), `adjoin_eq_top_of_mod` / `monoEquiv` / `exists_gen_loc` (`MonogenicNakayama`).
 So `kaehlerDualLoc` applies at every point: `Ω_{AdjoinRoot (cp θ)/k} ≃ₗ[k] Hom_{Tloc a}(AdjoinRoot (cp θ), Tloc a)`
 (needs `natDegree (cp θ) = n+1`, i.e. `finrank > 0`; `cp_natDegree` = `LinearMap.charpoly_natDegree`).
-**Handoff after M9 (open items, exact, in order).**
+**Proved (M10, receipt `verification/universal_weierstrass/RECEIPT_2026-10-31_A06M10_chart_kaehler_dual.txt`).**
+Handoff item 3 (gluing) is done. `A06.LC.chartKaehlerDual` (`Deligne/ChartKaehlerDual.lean`): for `k` algebraically
+closed of characteristic 0 and `A` finite free over `k[X]` with `LocCyc k A` (and `Nontrivial A`;
+`exists_chartKaehlerDual` covers `A = 0`), there is `Ω_{A/k} ≃ₗ[k] Module.Dual k[X] A` with
+`chartKaehlerDual_apply : algebraMap k[X] k(X) (e ω c) = Tr_{L/k(X)}(c · nu hA ω)`, where `L = Lf k A = A ⊗ k(X)` and
+`nu hA : Ω_{A/k} →ₗ[A] L` has `nu_dx : nu (dx) = 1`. Route:
+`sepP` (generic étaleness: the Jacobian condition forces `f` squarefree over `k(X)`, so `v f'(θ) = s ≠ 0`; `Deligne/LocSep`),
+`isUnit_fP'` (`f'(θ)` a unit in `L`), `fP'_mul_eq` (uniqueness of `ω/dx`: any `A`-linear `ν` with `ν(dx) = 1` has
+`f'(θ) ν = ψ` on every local model), `algebraMap_PsiP` (local duality `PsiP` at `P` equals `Tr(c · ω/dx)`), `Phi0_mem`
+(values in `k[X]` via `MaximalSpectrum.iInf_localization_eq_bot`), `Phi_bijective` (`bijective_of_isLocalized_maximal`).
+The local model at any maximal `P` is `AdjoinRoot (fP P hA)` with `algA`, `isLoc_model` (`Deligne/ChartModel`).
+Free from finite + torsion-free: Mathlib's `Module.free_of_finite_type_torsion_free'` (instance).
+**Handoff after M10 (open items, exact, in order).**
+4. `KT : KaehlerTraceChart C σ Ch`. (i) `Module.Dual ℂ[X] A ≃ₗ[ℂ] trD x` (restrict scalars; `p • a = p(x) a`);
+   take `b0`, `b1` = `chartKaehlerDual` for `Ch.A0` (over `ℂ[x]`) and `Ch.A1` (over `ℂ[y]`, with sign: `−Tr(c ω/dy)`).
+   (ii) `b01`: localize `b0` at `x` (`Ω_{A01} = Ω_{A0}[1/x]`: `KaehlerDifferential.isLocalizedModule_map` +
+   `Ch.hloc0`; `hom01 = Hom(A0, ℂ[x])[1/x]`, `Module.FinitePresentation.isLocalizedModule_map`), so `h0` holds by
+   construction. (iii) `h1`: `L0 = A0 ⊗ ℂ(x)` and `L1 = A1 ⊗ ℂ(y)` are both the localization of `A01` at the nonzero
+   elements of `ℂ[x^±]`, with `ℂ(x) = ℂ(y)` (`y = x⁻¹`); by uniqueness (`fP'_mul_eq`-style, or `nu` characterised by
+   `nu(dx) = 1`), `ω/dy = −x² · ω/dx` in `L01`; `Algebra.trace_localization` for both, and `invert` on Laurent
+   polynomials for `T(−2) * invert(...)`.
+5. The chart `Ch` (finite torsion-free chart rings over `ℂ[x]`, `ℂ[y]`), then target 3 over `𝓞_K`.
+**Handoff after M9 (superseded by the M10 handoff above).**
 3. Gluing. Chart ring `A` (`k[X]`-finite free; free from finite + torsion-free over the PID `k[X]`). Let `L = A ⊗ k(X)`.
    Define `D : A → L`, the unique `k`-derivation with `D(x) = 1` (`L/k(X)` étale in char 0, so `Ω_{L/k} = L dx`).
    Set `Φ(ω)(c) = Tr_{L/k(X)}(c·ω/dx)`. Show that its values lie in `k[X]`, and that it is bijective onto `Hom_{k[X]}(A, k[X])`.
@@ -175,7 +197,7 @@ FRR uses it to prove GAGA in degree 1, so the analytic duality route is circular
 Each takes one structure argument, `ComplexFibreSerreModel C σ` or `ComplexFibreP1CoverModel C σ`.
 That argument is the open input (temporary scaffolding, not a proof). FRR can close their Prop
 with `exact arakelovAlgebraicSerreDualityRank_of_p1CoverModel C σ M` once an `M` exists.
-No unconditional `arakelovAlgebraicSerreDualityRank_proof` exists (still true after M9).
+No unconditional `arakelovAlgebraicSerreDualityRank_proof` exists (still true after M10).
 
 **What is missing for an unconditional proof (route analysis).**
 1. FRR's Prop has **no smoothness hypothesis**. So `X_σ` is an arbitrary projective LCI curve over

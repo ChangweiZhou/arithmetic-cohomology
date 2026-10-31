@@ -1,0 +1,91 @@
+# Receipt (A06 M10, targeted: listed modules' oleans deleted and rebuilt; imports covered by lake)
+date_utc: 2026-10-31T17:56:36Z
+git_head_before_commit: deae133667188f2c7cf0e684c68ad48701fe3598
+lean: Lean (version 4.28.0, x86_64-unknown-linux-gnu, commit 7e01a1bf5c70fc6167d49c345d3bf80596e9a79b, Release)
+lake: Lake version 5.0.0-src+7e01a1b (Lean version 4.28.0)
+mathlib checkout HEAD: 8f9d9cff6bd728b17a24e163c9402775d9e6a365
+
+## sha256 of checked sources
+7b23642f495445382f5cbc4a10a55bb3a1eb0539894430b75e4a88b0f86d34f1  RequestProject/Deligne/LocSep.lean
+b58afdc477d988578b473413dc370317fa9d99d99f3005e6df841c60db2326d1  RequestProject/Deligne/ChartModel.lean
+cd8a8f8de3f861af47f3a86199c7b97f08fb60a6e6170c49f369fdbf8659813c  RequestProject/Deligne/ChartLocalDual.lean
+98829c7d673aed79e0991714807246182b1f6377c0bb71de98c69258690ed47e  RequestProject/Deligne/ChartNu.lean
+431ff2a3dabc541531acf3db5715f2ea7f132907c1eb069a30f8ae442a808c50  RequestProject/Deligne/ChartTraceCompare.lean
+1f9f958d0ccd8a7826d2ba509322792d1a7bfaf795f9daf75af52915efcee420  RequestProject/Deligne/ChartPhi.lean
+7eb3d248ae253946363dbf762a97c4f2154d57147a630432be1933af970ce0d3  RequestProject/Deligne/ChartKaehlerDual.lean
+c03c1c22725481a703f743b50bd7947bac1571e0948c7ccb06353370730accf8  Verification/DeligneA06M10Audit.lean
+
+## command 1: lake build RequestProject.Deligne.{LocSep,ChartModel,ChartLocalDual,ChartNu,ChartTraceCompare,ChartPhi,ChartKaehlerDual}
+Build completed successfully (8107 jobs).
+exit_code: 0
+
+## command 2: lake env lean Verification/DeligneA06M10Audit.lean
+'ArithCoh.Deligne.A06.MK.map_mc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.A06.MK.squarefree_of_jacobian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.A06.MK.exists_mul_derivative_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.A06.MK.locDer_compat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.A06.LC.exists_eq_X_sub_C' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.A06.LC.res_surj_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.A06.LC.BP' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.A06.LC.bP' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.A06.LC.finrank_BP' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.A06.LC.genP' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.A06.LC.genP_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.A06.LC.fP' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.A06.LC.eP' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.A06.LC.algA' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.A06.LC.algebraMap_A' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.A06.LC.isLoc_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.A06.LC.natDegree_fP' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.A06.LC.locCyc_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.A06.LC.jacP' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.A06.LC.sepP' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.A06.LC.natDegree_fP'' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.A06.LC.PsiP' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.A06.LC.psiP' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.A06.LC.psiP_dx' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.A06.LC.psiP_rel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.A06.LC.PsiP_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.A06.LC.Lf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.A06.LC.map_units_ML' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.A06.LC.algML' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.A06.LC.isUnit_algebraMap_kX' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.A06.LC.algebraMap_kX_ML' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.A06.LC.isUnit_fP'' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.A06.LC.nuP' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.A06.LC.nuP_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.A06.LC.map_dX' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.A06.LC.nuP_dx' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.A06.LC.fP'_mul_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.A06.LC.P0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.A06.LC.nu' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.A06.LC.nu_dx' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.A06.LC.Phi0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.A06.LC.trace_algebraMap_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.A06.LC.cancel_K' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.A06.LC.algTK' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.A06.LC.algTL' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.A06.LC.isST_KL' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.A06.LC.algebraMap_PsiP' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.A06.LC.mem_ofField' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.A06.LC.Phi0_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.A06.LC.Phi0_smul_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.A06.LC.Phi0_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.A06.LC.Phi0_add_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.A06.LC.Phi0_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.A06.LC.Phi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.A06.LC.algebraMap_Phi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IsLocalizedModule.restrictScalars_of_algebraMapSubmonoid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.A06.LC.isLocalizedModule_kaehler' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.A06.LC.fA' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.A06.LC.gD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.A06.LC.dual_ext' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.A06.LC.map_Phi_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.A06.LC.Phi_bijective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.A06.LC.chartKaehlerDual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.A06.LC.chartKaehlerDual_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.A06.LC.exists_chartKaehlerDual' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit_code: 0
+
+## source scan: grep -nwE sorry|admit|axiom|unsafe|implemented_by|native_decide (lines containing #print axioms removed)
+(no matches)

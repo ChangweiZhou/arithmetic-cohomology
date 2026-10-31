@@ -216,6 +216,24 @@ Consumer adapter `docs/consumer_patches/FaltingsModuliBoundaryCoefficientsOneCon
 cannot be stated at the canonical `N` until FRR defines `lambdaOmega`, `lambdaOmega2`,
 `thetaNorm`, `detNorm`.** See `docs/FALTINGS_NOETHER_MODULI_ROWS.md` § N12-C.
 
+## Claude worker A06 M10, 2026-10-31: the fundamental local isomorphism for a chart ring (handoff item 3, gluing)
+
+Proved (axioms [propext, Classical.choice, Quot.sound]; receipt
+`verification/universal_weierstrass/RECEIPT_2026-10-31_A06M10_chart_kaehler_dual.txt`, audit
+`Verification/DeligneA06M10Audit.lean`):
+* `A06.MK.squarefree_of_jacobian`, `exists_mul_derivative_eq`, `locDer_compat` (`Deligne/LocSep.lean`): the Jacobian
+  condition gives generic étaleness, `v f'(θ) = s ≠ 0`.
+* `A06.LC.exists_eq_X_sub_C`, `res_surj_max`, `genP`, `fP`, `eP`, `algA`, `isLoc_model` (`Deligne/ChartModel.lean`):
+  the local monogenic model of `A` at any maximal `P` of `k[X]`, as a localization of `A`.
+* `A06.LC.jacP`, `sepP`, `PsiP`, `PsiP_trace`, `psiP_rel` (`Deligne/ChartLocalDual.lean`).
+* `A06.LC.isUnit_fP'`, `nuP`, `nuP_dx`, `fP'_mul_eq` (`Deligne/ChartNu.lean`): `ω/dx ∈ L = A ⊗ k(X)` and its uniqueness.
+* `A06.LC.nu`, `Phi0`, `algebraMap_PsiP` (`Deligne/ChartTraceCompare.lean`); `Phi0_mem`, `Phi` (`Deligne/ChartPhi.lean`).
+* **`A06.LC.chartKaehlerDual`**, `chartKaehlerDual_apply`, `Phi_bijective`, `exists_chartKaehlerDual`
+  (`Deligne/ChartKaehlerDual.lean`): `Ω_{A/k} ≃ₗ[k] Hom_{k[X]}(A, k[X])`, `ω ↦ Tr_{L/k(X)}(· ω/dx)`, for `A` finite
+  free over `k[X]` with `LocCyc k A`, `k` algebraically closed of characteristic 0.
+Still open for A06: `KaehlerTraceChart` (item 4: trD conversion, overlap `b01`, `h0`/`h1`), the chart (a), target 3.
+No `arakelovAlgebraicSerreDualityRank_proof` yet.
+
 ## Claude worker A06 M9, 2026-10-31: local monogenicity of the chart rings (handoff item 2)
 
 Proved (axioms [propext, Classical.choice, Quot.sound]; receipt
