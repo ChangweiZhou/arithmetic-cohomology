@@ -385,14 +385,24 @@ theorem inversion_gaussInt {Z : Matrix ι ι ℂ} (hZ : IsSiegel Z) (z : ι → 
     simp only [mulVec, dotProduct]
     exact DifferentiableOn.fun_sum fun i _ => (differentiableOn_const _).mul
       (DifferentiableOn.fun_sum fun j _ => (hinv i j).mul (differentiableOn_const _))
+  have hθ1 : ∀ t : ℂ, |t.im| < ε → DifferentiableAt ℂ
+      (fun t => riemannTheta (-(lineW Z t)⁻¹) (-((lineW Z t)⁻¹ *ᵥ z))) t := fun t ht =>
+    differentiableAt_riemannTheta_family (M := fun t => -(lineW Z t)⁻¹)
+      (v := fun t => -((lineW Z t)⁻¹ *ᵥ z)) hD hM hv ht (hSieg t ht).neg_inv.2
+  have hθ2 : ∀ t : ℂ, |t.im| < ε → DifferentiableAt ℂ
+      (fun t => riemannTheta (lineW Z t) z) t := fun t ht =>
+    differentiableAt_riemannTheta_family (M := fun t => lineW Z t) (v := fun _ => z) hD hW
+      (fun _ => differentiableOn_const _) ht (hSieg t ht).2
+  have hG : ∀ t : ℂ, |t.im| < ε → DifferentiableAt ℂ (fun t => gaussInt (lineW Z t)) t :=
+    fun t ht => differentiableAt_gaussInt_lineW hlam hstrip ht
+  have hE : ∀ t : ℂ, |t.im| < ε → DifferentiableAt ℂ
+      (fun t => cexp (π * I * (z ⬝ᵥ ((lineW Z t)⁻¹ *ᵥ z)))) t := fun t ht =>
+    ((differentiableOn_const _).mul hq).cexp.differentiableAt (hD.mem_nhds ht)
   have key := eq_one_of_strip hε
     (f := fun t => riemannTheta (-(lineW Z t)⁻¹) (-((lineW Z t)⁻¹ *ᵥ z)) * gaussInt (lineW Z t))
     (g := fun t => cexp (π * I * (z ⬝ᵥ ((lineW Z t)⁻¹ *ᵥ z))) * riemannTheta (lineW Z t) z)
-    (fun t ht => (differentiableAt_riemannTheta_family hD hM hv ht
-      (hSieg t ht).neg_inv.2).mul (differentiableAt_gaussInt_lineW hlam hstrip ht))
-    (fun t ht => (((differentiableOn_const _).mul hq).cexp.differentiableAt
-      (hD.mem_nhds ht)).mul (differentiableAt_riemannTheta_family hD hW
-        (fun _ => differentiableOn_const _) ht (hSieg t ht).2))
+    (fun t ht => (hθ1 t ht).mul (hG t ht))
+    (fun t ht => (hE t ht).mul (hθ2 t ht))
     (fun s hs => by
       have hY := lineW_imag_posDef hZ hlam (hstrip _ (by rw [abs_im_I_mul]; exact hs))
       beta_reduce
