@@ -1,5 +1,6 @@
 import FaltingsArakelovAdmissibleOmega
 import FaltingsArakelovAdmissibleOmegaFrameChart
+import FaltingsArakelovAdmissibleOmegaGenus
 
 /-! # M4 (G05): the residue-metric admissibility without the frame–chart Prop
 
@@ -64,5 +65,20 @@ theorem arakelovOmegaResidueMetric_omegaAdmissible'
       hConnected).OmegaAdmissible :=
   arakelovOmegaResidueMetric_omegaAdmissible C σ hSmooth P hConnected hbpf hReg hBerg
     (arakelovOmegaFrameChartCompatible_holds C σ hSmooth) hgenus
+
+/-- **M4, d2 form**, with the genus comparison reduced to GAGA in degree one: conditional on
+`hbpf`, `ArakelovGreenDiagonalRegularization`, `ArakelovGreenBergmanIdentity` and
+`ArakelovGagaH1UnitFinrank`. -/
+theorem arakelovOmegaResidueMetric_omegaAdmissible_of_gaga
+    (hReg : ArakelovGreenDiagonalRegularization C σ hSmooth P
+      (complexFibreArakelovAreaDensity C.toProjectiveFlatRelativeCurve σ hSmooth hbpf) hConnected)
+    (hBerg : ArakelovGreenBergmanIdentity C σ hSmooth P
+      (complexFibreArakelovAreaDensity C.toProjectiveFlatRelativeCurve σ hSmooth hbpf) hConnected)
+    (hG : ArakelovGagaH1UnitFinrank C σ hSmooth) :
+    (ArakelovOmegaMetric.residueMetric C σ hSmooth P
+      (complexFibreArakelovAreaDensity C.toProjectiveFlatRelativeCurve σ hSmooth hbpf)
+      hConnected).OmegaAdmissible :=
+  arakelovOmegaResidueMetric_omegaAdmissible' C σ hSmooth P hConnected hbpf hReg hBerg
+    (arakelovOmegaGenusComparison_of_gagaH1 C σ hSmooth hG)
 
 end ArithCoh.Faltings.RiemannRochConstruction

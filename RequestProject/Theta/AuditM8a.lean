@@ -12,6 +12,9 @@ import RequestProject.Theta.Surface.AbelJacobi
 import RequestProject.Theta.Surface.AbelJacobiSmooth
 import RequestProject.Theta.Analytic.PlanarStokes
 import RequestProject.Theta.Surface.ResearchProps
+import RequestProject.Theta.Surface.Stokes
+import RequestProject.Theta.Surface.L2Forms
+import RequestProject.Theta.Surface.HodgeDecomposition
 
 /-! Axiom audit for milestone M8a (theta T2–T5, D01 analytic half, D02).
 Not a `module`: `#print axioms` is not allowed in module files. -/
@@ -94,3 +97,23 @@ Not a `module`: `#print axioms` is not allowed in module files. -/
 -- Follow-up 4: research-scale Props (definitions only)
 #print axioms ArithCoh.Theta.DeRhamPeriodsExist
 #print axioms ArithCoh.Theta.ThetaPullbackDegree
+-- Follow-up 5: H2 global (Stokes on M), H1 (L² forms), H4 (Hilbert part)
+#print axioms ArithCoh.Theta.jac_comp
+#print axioms ArithCoh.Theta.integral_jac_eq_zero_of_contDiffOn
+#print axioms ArithCoh.Theta.atlasIsManifoldReal
+#print axioms ArithCoh.Theta.chartSmooth_of_contMDiff
+#print axioms ArithCoh.Theta.exists_smoothChartPartition
+#print axioms ArithCoh.Theta.setIntegral_density_change
+#print axioms ArithCoh.Theta.sum_integral_cutoff_jac_eq_zero
+#print axioms ArithCoh.Theta.wedgeIntegral_eq_zero
+#print axioms ArithCoh.Theta.ae_comp_transition
+#print axioms ArithCoh.Theta.isClosed_L2Forms
+#print axioms ArithCoh.Theta.L2Forms.completeSpace
+#print axioms ArithCoh.Theta.memLp_chart_of_cocycle
+#print axioms ArithCoh.Theta.holToL2
+#print axioms ArithCoh.Theta.dCoeff_chart_change
+#print axioms ArithCoh.Theta.exactForm
+#print axioms ArithCoh.Theta.exactL2
+#print axioms ArithCoh.Theta.coexactL2
+#print axioms ArithCoh.Theta.re_l2Inner_exactForm_star
+#print axioms ArithCoh.Theta.exists_unique_orthogonal_decomposition

@@ -39,3 +39,8 @@ open ArithCoh.Archimedean ArithCoh.Faltings.RiemannRochConstruction
 #print axioms arakelovOmegaFrameChartCompatible_holds
 #print axioms arakelovOmegaResidueMetric_framed_admissibleOfDegree'
 #print axioms arakelovOmegaResidueMetric_omegaAdmissible'
+-- genus comparison reduced to GAGA H¹ (rank form)
+#print axioms originalArithmeticUnitComplexH1_finrank
+#print axioms arakelovDolbeaultH1_finrank_eq_genus
+#print axioms arakelovOmegaGenusComparison_of_gagaH1
+#print axioms arakelovOmegaResidueMetric_omegaAdmissible_of_gaga

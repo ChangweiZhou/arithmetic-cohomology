@@ -278,8 +278,8 @@ theorem continuousOn_dCoeff {U : Set ℂ} (hU : IsOpen U) {F : ℂ → ℝ} (hF 
 def exactForm [CompactSpace M] [T2Space M] {f : M → ℝ} (hf : ChartSmooth S f) : L2Forms S :=
   L2Forms.mk' (a := fun i => dCoeff (f ∘ (S.chart i).symm))
     (memLp_chart_of_cocycle (fun i => continuousOn_dCoeff (S.chart i).open_target (hf i))
-      (fun i j z hz => dCoeff_chart_change hf i j hz))
-    (fun i j z hz => dCoeff_chart_change hf i j hz)
+      (fun i j _ hz => dCoeff_chart_change hf i j hz))
+    (fun i j _ hz => dCoeff_chart_change hf i j hz)
 
 theorem exactForm_apply_ae [CompactSpace M] [T2Space M] {f : M → ℝ} (hf : ChartSmooth S f)
     (i : S.ι) : (((exactForm hf : L2Forms S) : L2Ambient S) i : ℂ → ℂ)
@@ -358,7 +358,6 @@ theorem re_l2Inner_exactForm_star [CompactSpace M] [T2Space M] (P : SmoothChartP
     simp only [RCLike.re_to_complex] at hre
     rw [integral_congr_ae hae, ← hre, ← integral_neg]
     refine setIntegral_congr_fun (S.chart i).open_target.measurableSet fun z _ => ?_
-    simp only
     rw [re_ofReal_mul, re_dCoeff_mul_conj_star]
     ring
   have hw := wedgeIntegral_eq_zero S P hf hg
