@@ -196,7 +196,7 @@ theorem arakelovPrincipalChart_mem_target (x : Pt) (a : ComplexFibreChartSection
   have hmem : Φ q ∈ (arakelovPrincipalChart C σ hSmooth x a r).target := by
     refine ⟨hzt, ?_⟩
     change e.symm (Φ q) ∈ (hi.toOpenPartialHomeomorph (mapOfLE (complexFibreMap C₀ σ) i)).target
-    rw [IsOpenEmbedding.toOpenPartialHomeomorph_target, heq]
+    rw [hi.toOpenPartialHomeomorph_target, heq]
     exact ⟨Q, rfl⟩
   refine ⟨hmem, ?_⟩
   have h := complexFibreGlobalChartAt_restrictChart_symm C₀ σ hSmooth x i hi r hmem
