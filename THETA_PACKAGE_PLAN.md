@@ -1279,3 +1279,20 @@ Remaining / optional: (i) identify `resNorm` (chosen partition chart) with d2's 
 (canonical chart; chart change factor `|τ′|`, cf. `arakelovOmegaRegularPart_exp_eq`) — not needed for the instance;
 (ii) `|det|` independence of the ON basis (unitary change) and of the marking — not needed (the spec only fixes δ via
 `FaltingsDeltaSpec.unique`); (iii) D03 (general `L`, Theorem-1 metric), D05.
+
+### Status (follow-up 28, theta lane): Theorem 6 with the concrete δ; basis independence; d2 metric
+
+Built (tl.sh clean, lb.sh OK, standard axioms only):
+- `rr/FaltingsNoetherTheorem6Delta.lean` (9 s; audit `…DeltaAudit`, 34 s): `FaltingsDeltaSpec.castGenus`,
+  `faltingsCanonicalDetNorm` (D04 `detNormXSigma` at every place, read at genus `g`),
+  `FaltingsCanonicalThetaVanishing` (`RiemannVanishingMult` at the base point chosen by
+  `FaltingsCanonicalThetaClassical`), `faltingsCanonicalDeltaSpec`, **`faltingsNoether_theorem6_delta`**: Theorem 6 as
+  printed at `faltingsCanonicalNormalization g faltingsCanonicalDetNorm`; δ(X_w) = d5's `faltingsDelta` and it satisfies
+  p.402 at every general configuration. No δ / detNorm hypothesis; new hypotheses `hRC` (RiemannClassical) and `hRV`
+  (RiemannVanishingMult) at every place.
+- `rr/FaltingsDeltaXSigmaBasis.lean` (13 s; audit 26 s): `evalMatrix_basis_change`, `detNormG_basis_change`,
+  **`detNormXSigma_indep`** (any orthonormal basis gives the same `detNorm`; unitary change, `|det| = 1`),
+  **`resNorm_mul_deriv_eq_residue`** (`‖dφ‖_G(p)·|(z_p∘φ⁻¹)′| = ‖dz_p‖_M(p)` for every d2 `ArakelovOmegaMetric M`, e.g.
+  `residueMetric`; proved directly from the residue field, `arakelovOmegaRegularPart_exp_eq` not needed).
+- D03 (degree g−1 part of Theorem 1) is NOT cheap: it needs λ(RΓ(O(D))) with the Theorem-1 insertion metric for
+  complex-point divisors (item (1) of follow-up 23, est. 6–15k lines); the D04 cut does not provide it.
