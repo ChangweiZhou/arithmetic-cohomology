@@ -1,0 +1,27 @@
+{
+ "slug": "gate-matched",
+ "date": "20261031",
+ "base": "274bb80663df0a6e6dba8d6f2aaf54c1a8b6c012",
+ "scope": "Matched capped base: weight and metric from matchedCappedDensity (convex cap inside |z|<=1/4, equal to the background outside 1/2), curvature and Lichnerowicz carried over, log-det, zero modes, Polyakov, C3/C4 gates; X\u00b0 agreement with the fibre metric; GluingGateMatched and M0v4 genus law.",
+ "hypotheses": "hdd (the double-difference limit) for the matched gate.",
+ "audit_command": "lake env lean Verification/JorgensonGateMatchedAudit.lean",
+ "sources": {
+  "RequestProject/Jorgenson/Gluing/GateMatchedBase.lean": "7491266e79c4275f6724b61b5c42232293c1d326cf4d57bca095ab88f1e14e1f",
+  "RequestProject/Jorgenson/Gluing/GateMatchedCap.lean": "c55d7473ffbb61f534a4e9f4f3450c7d0f28add36e805810f8f0e12a3274e140",
+  "RequestProject/Jorgenson/Gluing/GateMatchedFibre.lean": "ecfd664e06bed200bf430f3d44c7280ed65bfdfef2e4f7f1ed4a05e028a64fdd",
+  "RequestProject/Jorgenson/ForwardJorgensonM0v4.lean": "7dc8f41483a1b9a5f5aa39962b4c1360e0ff09ed96ecd1785c0e97a13c85fba4",
+  "Verification/JorgensonGateMatchedAudit.lean": "8bda83c40f861cc1c1547ce448711b15008d2513174c7e387956c3f016865b91"
+ },
+ "axiom_gate": {
+  "gate": "listed_axiom_receipts",
+  "expected_count": 37,
+  "observed_count": 37,
+  "missing": {},
+  "unexpected": {},
+  "violations": [],
+  "lean_errors": false,
+  "passed": true,
+  "scope": "Only declarations explicitly listed in the audit source."
+ },
+ "passed": true
+}
