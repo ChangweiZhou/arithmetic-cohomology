@@ -390,6 +390,8 @@ Rev 4 counts were built 6, partial 20, hypothesis 0, missing 82.
 | N | Noether (N03, N11, N14), moduli (N05–N07, N12), interfaces d1, d4 and d5 | rr/FaltingsNoether*.lean, rr/FaltingsModuli*.lean, rr/FaltingsIface{Pairing,Mumford,Delta}.lean | `faltingsNoether…`, `faltingsModuli…`, `faltingsDelta…`, `mumfordNormDefect` |
 | Del (external) | the Mumford isomorphism (all g; a permanent hypothesis for g ≥ 2), semistability, node charts, δ_p, connected fibres, LCI relative duality. Rev 4: N02 at g = 1 and RP/Mumford/WeierstrassDiscriminant.lean feed E09 | their branch; we import | their names, kept stable (`drr_curve`) |
 | Jorgenson (external) | `FiniteHolAtlas`, chart chains, `differentialSpace` | RP/Jorgenson/** | theirs |
+| Dol (rev 5) | Mittag-Leffler on X_σ, base-point-freeness of the canonical system, analytic RR on X_σ (theta T9 for X_σ) | Arch/ComplexFibreMittagLeffler*.lean, Arch/ComplexFibreAnalyticRR*.lean | `complexFibre…` (arch prefix) |
+| PE (external, rev 5) | planar elliptic regularity: `weylLemmaPlane`, `abs_le_of_laplacian_bound`, mollifiers | RP/Analysis/PlanarElliptic/** (foundation worker) | `ArithCoh.PlanarElliptic.*` |
 
 Rules carried over from rev 2:
 - **Plug-in rule.** The Deligne session's objects arrive by `import` once they are in HEAD. If their closure is too
