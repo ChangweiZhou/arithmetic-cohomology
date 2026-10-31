@@ -279,6 +279,15 @@ These were agreed with both other sessions after the external audit.
     - instantiate `GenusLawCurves.genus` with `ArithCoh.Theta.genus`;
     - restate C5 with these exact Props;
     - smooth Codex's B_{g+1} crossing cycle into an `EmbeddedLoop`.
+- **ChainMarking layer (Faltings session, `claude/gifted-allen-66nogn`, b569b3363).**
+  - File: `Theta/Surface/MarkingChainCompat.lean`. It adds `ChainMarking`, `toChainMarking`, and
+    equivalence lemmas for periodMatrix, RiemannBilinear, GenusEqMarkingCard, IsSpinCharacteristic
+    and SpinThetaVanishing.
+  - Caveat 1: the chain spin Props need an embedded representative of each loop
+    (`ChartLoop.IsEmbedded`). So the fibre spin characteristic still needs B_{g+1} embedded.
+  - Caveat 2: card = genus needs `NondegChainMarking` or `GenusEqMarkingCard`, because bare
+    marking axioms admit null loops.
+  - To do: re-vendor this file.
 - `codex/faltings-branch` is frozen. The Faltings/FRR session is the single Faltings owner.
 
 **Read `ROADMAP_REVIEW.md` first.** An independent critic review (2026-10-30) confirmed 21 of 23 factual
