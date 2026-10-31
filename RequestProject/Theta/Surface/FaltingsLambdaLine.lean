@@ -298,7 +298,7 @@ theorem volAbs_shear {k : ℕ} (x y : V) (c : ℂ) (w : Fin k → V) :
         Function.update (Fin.cons x (Fin.cons y w)) 1 z := by
       intro z
       rw [show (1 : Fin (k + 2)) = Fin.succ 0 from rfl, ← Fin.cons_update, Fin.update_cons_zero]
-    have h01 : (0 : Fin (k + 2)) ≠ 1 := fun h => by simp [Fin.ext_iff] at h
+    have h01 : (0 : Fin (k + 2)) ≠ 1 := fun h => by simp at h
     rw [hu (y + c • x), A.map_update_add, A.map_update_smul, ← hu y, ← hu x,
       A.map_eq_zero_of_eq (Fin.cons x (Fin.cons x w)) (i := 0) (j := 1) rfl h01, smul_zero,
       add_zero]
@@ -321,7 +321,7 @@ theorem volAbs_swap {k : ℕ} (x y : V) (w : Fin k → V) :
         have h1 : (j.succ.succ : Fin (k + 2)) ≠ 1 := by
           intro h; exact Fin.succ_ne_zero j (Fin.succ_injective _ h)
         simp [Equiv.swap_apply_of_ne_of_ne h0 h1]
-    have h01 : (0 : Fin (k + 2)) ≠ 1 := fun h => by simp [Fin.ext_iff] at h
+    have h01 : (0 : Fin (k + 2)) ≠ 1 := fun h => by simp at h
     rw [hsw, A.map_swap _ h01, norm_neg]
   · rw [volAbs_of_ne _ hm, volAbs_of_ne _ hm]
 
@@ -393,7 +393,6 @@ theorem volAbs_cons₂ {i : V'' →ₗ[ℂ] V} {ℓ₁ ℓ₂ : V →ₗ[ℂ] �
       congr 1
       simp only [t]
       field_simp
-      ring
     rw [← this]
     ring
   refine ⟨K₁ * K₂, mul_pos hK₁ hK₂, fun n v x y => ?_⟩
