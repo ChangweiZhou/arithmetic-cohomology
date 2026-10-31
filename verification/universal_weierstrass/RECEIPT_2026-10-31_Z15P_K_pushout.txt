@@ -1,0 +1,129 @@
+# Receipt (targeted: the listed modules' oleans were deleted and rebuilt)
+date_utc: 2026-10-31T20:40:32Z
+git_head_before_commit: 5695d1d992fbccdd5522207639886b1b55c2623c
+lean: Lean (version 4.28.0, x86_64-unknown-linux-gnu, commit 7e01a1bf5c70fc6167d49c345d3bf80596e9a79b, Release)
+mathlib checkout HEAD: 8f9d9cff6bd728b17a24e163c9402775d9e6a365
+
+## sha256 of checked sources
+cd1e2ba4adaa744d7ebc36501b870b0ef7134d642c0dbb81ad54579d07d7abe4  RequestProject/Deligne/FRR/ZKTensor.lean
+2b9dd247f80d2b7c690c85f50188d26800b600a744a2511a2836ea4bc951dcff  RequestProject/Deligne/FRR/ZKPushout.lean
+7ff534cb9b34622798fdd41d1cd46f90b0e0aa77fb9426892135d274c36664ea  RequestProject/Deligne/FRR/ZKSecField.lean
+f6612444f932566d132bd2cd14c865c9a1c35fedd710b1e9128b33a94a1fbe6c  RequestProject/Deligne/FRR/ZKFieldTower.lean
+35905a3905e2928568d03920b4aaee442ff634e83eb54399d354996b048282af  RequestProject/Deligne/FRR/ZKChartField.lean
+507403ce17cd62c8bc68017373b0892eb878209f441321db95bad1ef26eb4476  RequestProject/Deligne/FRR/ZKChartGeneric.lean
+460c4c0c862db449a024e89b529b3ec7c4d87339b4ec4655c1b930a6c7b97dde  Verification/DeligneZ15KPushoutAudit.lean
+
+## command 1: lake build RequestProject.Deligne.FRR.ZKTensor
+✔ [3155/3155] Built RequestProject.Deligne.FRR.ZKTensor (7.4s)
+Build completed successfully (3155 jobs).
+exit_code: 0
+
+## command 2: lake build RequestProject.Deligne.FRR.ZKPushout
+✔ [3156/3156] Built RequestProject.Deligne.FRR.ZKPushout (5.4s)
+Build completed successfully (3156 jobs).
+exit_code: 0
+
+## command 3: lake build RequestProject.Deligne.FRR.ZKSecField
+✔ [3160/3160] Built RequestProject.Deligne.FRR.ZKSecField (5.6s)
+Build completed successfully (3160 jobs).
+exit_code: 0
+
+## command 4: lake build RequestProject.Deligne.FRR.ZKFieldTower
+✔ [8067/8067] Built RequestProject.Deligne.FRR.ZKFieldTower (11s)
+Build completed successfully (8067 jobs).
+exit_code: 0
+
+## command 5: lake build RequestProject.Deligne.FRR.ZKChartField
+✔ [8338/8338] Built RequestProject.Deligne.FRR.ZKChartField (13s)
+Build completed successfully (8338 jobs).
+exit_code: 0
+
+## command 6: lake build RequestProject.Deligne.FRR.ZKChartGeneric
+✔ [8339/8339] Built RequestProject.Deligne.FRR.ZKChartGeneric (8.3s)
+Build completed successfully (8339 jobs).
+exit_code: 0
+
+## command 7: lake env lean Verification/DeligneZ15KPushoutAudit.lean
+'ArithCoh.Deligne.FRR.frrZK_gammaSpec_inv_pullback' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZK_open_ι_appTop_topIso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZK_restrict_appTop_topIso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZKScalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZKScalarAlgebra' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZKTensor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZKScalar_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZK_isPullback' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZK_tensor_isPullback' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZKTensorIso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZKSectionRingEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZKSectionRingEquiv_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZKBase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZKSectionRingEquiv_includeLeft' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZKSectionRingEquiv_includeRight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZKSectionAlgEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZKSectionAlgEquiv_tmul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZKFibreAlgebra' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZKArithAlgebra' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZK_isScalarTower_arith' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZK_scalar_compat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZK_isScalarTower_field' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZK_isPushout' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZKFAlgebra' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZKF_isScalarTower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZKGermAlg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZKTensorToF' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZKTensorToF_tmul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZKTensorToF_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZKTensorToF_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZKSecToF' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZKSecToF_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZKSecToF_app' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZKSecToF_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZKPolyAlg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZK_coe_aeval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZK_coe_aeval_adjoin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZK_isIntegral_adjoin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZK_finiteDimensional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZK_transcendental' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZK_isSeparable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZKUnit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZKUnit_coe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZKUnit_transcendental' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZKUnit_hfrac' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZK_exists_transcendental_of_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZKRatio0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZKRatio1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZKChart_x_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZKChart_y_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZKx' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZKy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZKx_mul_y' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZKJ0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZKJ1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZKA0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZKA1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZKJ0_x' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZKJ1_y' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZKx_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZKy_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZKA0_span' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZKA1_span' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZK_finite_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZKA0_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZKA1_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZK_frac_of_germ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZKA0_frac' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZKA1_frac' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZKx_transcendental' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZKx_finiteDimensional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZKx_isSeparable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZKChartV_inf_eq0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZKChartV_inf_eq1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZK_germ_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZK_generic_mem_V' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit_code: 0
+
+## source scan: grep -nwE sorry|admit|axiom|unsafe|implemented_by|native_decide (lines containing #print axioms removed)
+(no matches)
+
+## axiom check: every '#print axioms' line is within [propext, Classical.choice, Quot.sound]
+(all within; 76 of 76)

@@ -937,6 +937,33 @@ Then `frrZ_hdual_of_sections` (docs/consumer_patches/FaltingsZetaDualLattice.lea
 `RelativeCech.cechComplexIso` is already base-map-general). Build note: A06's 231-module `ChartXSigma` closure was not built in
 this worktree; its artifacts were copied from the byte-identical `/home/user/wt-a06` build (sources compared file by file).
 
+## wF1 · Z15 session 14 (2026-10-31): (R1') the pushout `Γ(X_K, ι⁻¹V) = K ⊗ Γ(X, V)` and the chart field
+
+- Compiled (milestone Z15P, receipt `verification/universal_weierstrass/RECEIPT_2026-10-31_Z15P_K_pushout.txt`, audit
+  `Verification/DeligneZ15KPushoutAudit.lean`, standard axioms), namespace `ArithCoh.Deligne.FRR`:
+  - `ZKTensor.lean` (FRR's `AffineTensor`/`AffineSections` for `X_K`, new names): `frrZKScalar` (`𝓞 K → Γ(X, V)`, FRR's
+    `affineScalar`), `frrZKScalar_spec`, `frrZK_isPullback`, `frrZK_tensor_isPullback`, **`frrZKTensorIso`**
+    (`ι⁻¹V ≅ Spec (K ⊗[𝓞 K] Γ(X, V))`), **`frrZKSectionRingEquiv`** with `_includeLeft` (`c ⊗ 1 ↦` A06's `baseSecHom
+    (baseHom (genericFibreMap C))`, abbreviation `frrZKBase`) and `_includeRight` (`1 ⊗ b ↦ ι^♯ b`).
+  - `ZKPushout.lean`: **`frrZKSectionAlgEquiv : K ⊗[𝓞 K] Γ(X, V) ≃ₐ[K] Γ(X_K, ι⁻¹V)`**, `_tmul`, `frrZK_scalar_compat`,
+    **`frrZK_isPushout`** (`Algebra.IsPushout (𝓞 K) K Γ(X, V) Γ(X_K, ι⁻¹V)`).
+  - `ZKSecField.lean` (`X` integral; `K` on `K(X)` by any algebra with `hK : algebraMap K (r) = germ (baseHom C.f r)`, which FRR's
+    `frrZConstAlgebraK` satisfies by `IsFractionRing.lift_algebraMap` + `frrZ_const_eq_germ`): `frrZKTensorToF` (`c ⊗ b ↦ c·germ b`),
+    **`frrZKTensorToF_injective`** (localization at `𝓞 K ∖ 0`), **`frrZKSecToF : Γ(X_K, ι⁻¹V) →ₐ[K] K(X)`**, `_injective`, `_app`,
+    **`frrZKSecToF_range`** (image `= K·germ Γ(X, V)`).
+  - `ZKFieldTower.lean` (Mathlib + `zdφ0`): `A ⊆ F` finite over `K[x]`, `F = Frac A` ⇒ **`frrZK_finiteDimensional`**
+    (`[F : K⟮x⟯] < ∞`), **`frrZK_transcendental`** (given any transcendental element), `frrZK_isSeparable` (char 0), `frrZKUnit`,
+    **`frrZKUnit_hfrac`** (`hfrac` of `zd_lattice_model_exists` for `E = K⟮x⟯`), **`frrZK_exists_transcendental_of_local`** (a
+    local non-field `K`-subalgebra of `F` has a transcendental element).
+  - `ZKChartField.lean`: `frrZKRatio0/1` (`ℓ₁/ℓ₀` on `V₀`, `ℓ₀/ℓ₁` on `V₁`), `frrZKChart_x_eq`/`_y_eq` (rfl), `frrZKx`, `frrZKy`,
+    **`frrZKx_mul_y`**, `frrZKJ0/J1`, **`frrZKA0`/`frrZKA1`** (`= K·germ Γ(Vᵢ)`, `frrZKA0_span`), **`frrZKA0_finite`/`frrZKA1_finite`**,
+    `frrZKA0_frac`/`frrZKA1_frac`, **`frrZKx_transcendental`**, **`frrZKx_finiteDimensional`**, **`frrZKx_isSeparable`**.
+  - `ZKChartGeneric.lean`: `frrZKChartV_inf_eq0/1` (`V₀ ⊓ V₁ = D(ℓ₁/ℓ₀) = D(ℓ₀/ℓ₁)` on `X`), `frrZK_germ_eq_zero`,
+    **`frrZK_generic_mem_V`** (`η ∈ V₀ ∧ η ∈ V₁` from `Nonempty X_K` and a transcendental element of `K(X)`).
+- Inputs these leave to the adapter (all FRR theorems, none new content): `Nonempty (genericFibre C)` and the DVR (FRR's
+  `genericFibre_exists_closedPoint_finite` + Z15F `frrZ_genericFibre_closedPoint_isDVR`; the stalk `O_{X,ι p}` is a local
+  `K`-subalgebra of `K(X)` that is not a field, so `frrZK_exists_transcendental_of_local` gives `htr`).
+
 ## M5b-CPU · `ArakelovComplexPointUniformizer C` (rr/FaltingsArakelovAlgebraicMeromorphicLocalFormPoints.lean:312 at gifted-allen f77213dcd) — PROVED (worker wF3)
 
 FRR statement: for every complex point `y` of `X_σ`, open `U ∋ x = arakelovComplexPointCenter C σ y` and `π ∈ Γ(U, O)` with

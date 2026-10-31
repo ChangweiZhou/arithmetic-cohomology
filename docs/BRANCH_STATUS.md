@@ -20,6 +20,16 @@ Updated 2026-10-28 for `codex/mumford-branch` (newest entry first; the 2026-10-1
 This page is the branch's current navigation and proof-boundary summary;
 dated reports remain historical evidence.
 
+## Claude worker wF1, 2026-10-31: Z15P, Γ(X_K, ι⁻¹V) = K ⊗ Γ(X, V) and the chart field K(X)/K(x) (row Z15 `hdual`, input (R1'))
+
+Proved (standard axioms; receipt `verification/universal_weierstrass/RECEIPT_2026-10-31_Z15P_K_pushout.txt`, audit
+`Verification/DeligneZ15KPushoutAudit.lean`), `Deligne/FRR/{ZKTensor,ZKPushout,ZKSecField,ZKFieldTower,ZKChartField,ZKChartGeneric}.lean`
+(FRR's `complexFibreAffine_isPushout` redone for X_K under new names; no A06 file edited): **`frrZKSectionAlgEquiv`**
+(K ⊗[𝓞K] Γ(X, V) ≃ₐ[K] Γ(X_K, ι⁻¹V), V affine), **`frrZK_isPushout`**; **`frrZKSecToF`** (Γ(X_K, ι⁻¹V) ↪ K(X), image K·germ Γ(X, V));
+for A06's chart of X_K: **`frrZKA0_finite`/`frrZKA1_finite`** (A_i = K·Γ(V_i) ⊆ K(X) finite over K[x], K[y]), `frrZKx_mul_y`,
+**`frrZKx_transcendental`**, **`frrZKx_finiteDimensional`** ([K(X) : K(x)] < ∞), **`frrZKx_isSeparable`**, **`frrZKUnit_hfrac`**
+(E = K(x) is Frac K[x]), **`frrZK_exists_transcendental_of_local`** (from a DVR), **`frrZK_generic_mem_V`** (η ∈ V0 ∩ V1).
+Details and remaining (R2)-(R4): docs/FALTINGS_FRR_ROWS.md § Z15 session 14.
 ## Claude worker wF2, 2026-10-31: HFD/HVS, FRR's Hodge-index inputs `FaltingsHodgeFibreDegree`, `FaltingsHodgeVerticalSplit`, `FaltingsHodgeAlmostAllIrreducible`
 
 Proved (standard axioms; receipts `verification/universal_weierstrass/RECEIPT_2026-10-31_HFD_fibre_degree.txt`,
