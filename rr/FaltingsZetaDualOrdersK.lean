@@ -23,7 +23,7 @@ set_option autoImplicit false
 open AlgebraicGeometry CategoryTheory NumberField Module IntermediateField
 open ArithCoh.Curves ArithCoh.Archimedean ArithCoh.Faltings.Calculus
 open ArithCoh.Faltings.RiemannRochConstruction ArithCoh.Faltings.CanonicalCartier
-open ArithCoh.Deligne ArithCoh.Deligne.FRR
+open ArithCoh.Deligne ArithCoh.Deligne.FRR ArithCoh.RelativeCanonical
 open scoped Classical TensorProduct
 
 namespace ArithCoh.Faltings.Zeta
@@ -52,9 +52,15 @@ theorem frrZ_hdnormal (x : C.X) (a : C.X.functionFieldˣ) (h : ∀ y : frrZPts C
     ∃ r : C.X.presheaf.stalk x, algebraMap _ C.X.functionField r = a :=
   frrZ_mem_stalk_of_ord_nonneg C hregular hdim x a fun y hy hyx => h ⟨y, hy⟩ hyx
 
+theorem frrZKConstUnit_val {r : 𝓞 K} (hr : r ≠ 0) :
+    (frrZKConstUnit C hr : C.X.functionField) = algebraMap K C.X.functionField (algebraMap (𝓞 K) K r) :=
+  rfl
+
 /-- Our constant units (through `K`) are FRR's `actualRRConstUnit`. -/
-theorem frrZKConstUnit_eq {r : 𝓞 K} (hr : r ≠ 0) : frrZKConstUnit C hr = RR.actualRRConstUnit C r hr :=
-  Units.ext (IsFractionRing.lift_algebraMap (RR.actualRRConst_injective C) r)
+theorem frrZKConstUnit_eq {r : 𝓞 K} (hr : r ≠ 0) : frrZKConstUnit C hr = RR.actualRRConstUnit C r hr := by
+  refine Units.ext ?_
+  rw [frrZKConstUnit_val]
+  exact IsFractionRing.lift_algebraMap (RR.actualRRConst_injective C) r
 
 theorem frrZ_hc0 (r : 𝓞 K) (hr : r ≠ 0) : 0 ≤ frrZDiv C hregular (frrZKConstUnit C hr) := by
   rw [frrZKConstUnit_eq]; exact frrZConst_effective C hregular _ ⟨r, hr, rfl⟩
@@ -76,6 +82,7 @@ theorem frrZ_hpres (y : frrZPts C) (a : C.X.functionFieldˣ) :
   obtain ⟨u, hu⟩ := frrCanonicalOrdFun_spec (R := C.X.presheaf.stalk y.1) (K := C.X.functionField) a
   exact ⟨u, _, frrCanonicalUniformizer_irreducible _, hu⟩
 
+include hregular in
 theorem frrZ_hdvr (y : frrZPts C) : IsDiscreteValuationRing (C.X.presheaf.stalk y.1) :=
   frrCanonical_stalk_dvr C hregular y.1 y.2
 
@@ -96,6 +103,8 @@ instance frrZ_A1_dedekind :
 
 /-- **`κ`** for FRR's `hdual` (independent of `d`). -/
 abbrev frrZKappaFRR : RR.Prime C →₀ ℤ :=
+  haveI := frrZ_A0_dedekind C hregular hdim σ hSmooth hGI
+  haveI := frrZ_A1_dedekind C hregular hdim σ hSmooth hGI
   frrZKKappa C (frrZ_constK_hK C) (frrZDiv C hregular) (frrZ_hpres C hregular) σ hSmooth
     (frrZ_hη C hregular hdim σ hSmooth hGI).1 (frrZ_hη C hregular hdim σ hSmooth hGI).2
     (frrZ_hx C hregular hdim σ hSmooth hGI)
@@ -108,6 +117,8 @@ theorem frrZ_hD0 (d : RR.Prime C →₀ ℤ) {V : C.X → C.X.Opens} (hxV : ∀ 
           (frrZI0 C hregular hdim σ hSmooth hGI d hxV B) ⊓
         zdTrDual1 (frrZxE C hregular hdim σ hSmooth hGI) (frrZI1 C hregular hdim σ hSmooth hGI d hxV B) :
           Submodule K C.X.functionField) := by
+  haveI := frrZ_A0_dedekind C hregular hdim σ hSmooth hGI
+  haveI := frrZ_A1_dedekind C hregular hdim σ hSmooth hGI
   obtain ⟨V', hxV', ⟨B'⟩⟩ := frrZ_divisorCover C hregular hdim (frrZKappaFRR C hregular hdim σ hSmooth hGI - d).support
   rw [faltingsZetaH0_eq_finrank_generic C hregular hdim _ hxV' B']
   congr 1

@@ -1501,3 +1501,21 @@ Remaining (exact):
   **`faltingsTheorem2_T1iiFinal`**: Theorem 2 at μ_Ar from `XSigmaJacobiRepresentationDiv`, `XSigmaAbelPrincipal`, `XSigmaPrincipalPairGenerated`.
 Remaining named classical inputs: Abel (`XSigmaAbelPrincipal`), divisor-level Jacobi inversion (`XSigmaJacobiRepresentationDiv`),
 pair generation of principal divisors (`XSigmaPrincipalPairGenerated`).
+
+### Status (follow-up 36, theta lane): **fold ↔ Theorem-1 bridge: mechanism proved, comparison open** (not a clean restriction)
+`rr/FaltingsLambdaFoldSystem.lean` (tl.sh 33 s, no warnings, roots entry added, lb.sh OK, axioms `[propext, Classical.choice, Quot.sound]`).
+- Mismatch: the fold `actualRRGreenLambdaNorm` lives on `pointLambda C w (complexLine O(D)) = Λ H⁰ ⊗ (Λ H¹)^∨` of ALGEBRAIC (Ext)
+  cohomology; `IsSystem` for `xSigmaGreenInsertionData` is one real `ν E` per analytic divisor against `volAbs` in MDol's chart-function
+  spaces `L(E)`, `Ω(E)`. Algebraic (ii) holds by construction (`pointUpNormWithCoordinate_isometry`); vertical primes are transport
+  isometries; the same `G_A` (`complexFibreMultiplicativeGreen … P A`) enters both sides.
+- Proved: `InsertionData.FoldReach` (chain of single-point (iii)-steps from 0), **`FoldReach.eq_mul`/`eq`** (restricted uniqueness: no global
+  `IsSystem.unique` needed, the fold's intermediate divisors are partial Galois orbits), `ChainIso`, **`FoldReach.up_list`/`down_list`**
+  (the fold's `iteratedKernel` steps along `primeHorizontalOrderedPoints`, ±), `FoldReach.isSystem_of_forall`,
+  **`xSigmaArakelov_foldReach_eq_system`** (μ_Ar: ∃ system ν, ν 0 = μ 0, μ = ν on reachable divisors), `actualRRPrimeComplexPoints`,
+  `actualRRDivisorAtPlace` (`D ↦ D ⊗_w ℂ`, independent of `D.2`).
+- OPEN (needed to turn each fold step into `IsoAt` for the transported scalar): (1) GAGA H⁰ for O(E) into MDol's `L(E)` (only injectivity
+  into holomorphic sheaf H⁰ is proved; sheaf sections ↔ chart functions not built); (2) H¹(O(E)) ≅ Ω(E)^∨ (even E = 0 is the named Prop
+  `ArakelovGagaH1Unit`); (3) naturality for 0 → O(E−P) → O(E) → O(E)[P] → 0 vs `xSigmaLead`/`xSigmaRes`; (4) Green fibre core ↔
+  `xSigmaFibreWeight`. Consumers NOT discharged: `FaltingsT1NNormIdentity` (also needs ν(K) from the λ(Ω¹) normalization, which
+  `IsSystem` lacks since ν 0 is free, and the genus-one Green/discriminant computation) and `hmap` of `frrR08_volume_ge_of_map` (also the
+  frame Jacobian of the λ-density and H¹ = 0).
