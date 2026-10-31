@@ -2,6 +2,7 @@ import FaltingsZetaCorollary                -- `FaltingsZetaGenericCurveFacts` (
 import FaltingsOriginalNativeUnitRankSeed   -- `originalNativeUnitH0_rank` (FRR, SOURCE ONLY / UNCOMPILED at 1b7722d70)
 import RequestProject.Faltings.Calculus.ArakelovFiniteKernelInfinityGluing  -- `finiteGenericDegreeHom`
 import RequestProject.Deligne.FRR.ZCliffordProduct
+import FaltingsZetaH0NegativeDegree         -- (ii) `faltingsZetaH0_eq_zero_of_degree_neg` (this worker, consumer patch)
 
 /-! # `FaltingsZetaGenericCurveFacts`: what is discharged and what each field reduces to (worker wF1)
 
@@ -20,8 +21,15 @@ core is `RequestProject/Deligne/FRR/ZCliffordProduct.lean` (receipt `RECEIPT_202
   inequality `h⁰(D) + h⁰(κ − D) ≤ h⁰(κ) + 1` (both positive), via our compiled `frrClifford_of_product`.
   The product inequality itself is our compiled `frrVal_finrank_add_le_mul` applied to `V = H⁰(D)`,
   `W = H⁰(κ − D)` inside the function field of `X_{K'}`, `K'/K` finite with `X(K') ≠ ∅`, after flat base change
-  of `originalHRRank` (consumer patch FaltingsRRBaseChangeFinrank.lean); the identification of FRR's
-  `divisorSheaf` sections with `{f : D + div f ≥ 0}` and `V·W ⊆ H⁰(D + E)` are FRR-side and not yet written.
+  of `originalHRRank` (consumer patch FaltingsRRBaseChangeFinrank.lean). The identification
+  `H⁰(X, O(D)) ≃+ L(φ_D)`, `L(φ_D) ⊆ {f : D + div f ≥ 0}` and `H⁰(D)·H⁰(E) ⊆ H⁰(D + E)` are in
+  FaltingsZetaH0NegativeDegree.lean (session 8).
+* **Final discharge shape** (FRR's request, session 8): `frrZetaFacts_of σ hSmooth hGI κ hdual hmul :
+  FaltingsZetaGenericCurveFacts C hregular hdim`. `h0_unit` is FRR's `originalNativeUnitH0_rank`; the
+  vanishing `h⁰(D) = 0` for `deg D < 0` is PROVED (`faltingsZetaH0_eq_zero_of_degree_neg`); `h⁰(κ) = g`
+  and `deg κ = 2g − 2` are DERIVED from `hdual` and FRR's Euler formula. The two remaining inputs are
+  exactly A06's all-`D` duality `hdual` and the product inequality `hmul` (= compiled
+  `frrVal_finrank_add_le_mul` once (iv)/(v) land).
 -/
 noncomputable section
 set_option autoImplicit false
@@ -74,5 +82,44 @@ theorem frrZetaFacts_clifford_of (κ : RR.Prime C →₀ ℤ)
   refine ArithCoh.Deligne.FRR.frrClifford_of_product _ _ (faltingsZetaGenus C) _ ?_
     (fun a b => hκ0 ▸ hmul d a b) hd0 hd
   push_cast at he; linarith
+
+/-- `O(0) = O_X` for FRR's `divisorSheaf` (FRR's `RR.divisorSheaf_eq`, `RR.finiteSheafList_nil`). -/
+theorem frrZetaDivisorSheaf_zero :
+    RR.divisorSheaf C hregular hdim (includeFinite (RR.Prime C) (InfinitePlace K) 0) =
+      SheafOfModules.unit C.X.ringCatSheaf := by
+  rw [RR.divisorSheaf_eq]
+  change RR.finiteSheafList C hregular hdim 0 (0 : RR.Prime C →₀ ℤ).support.toList = _
+  rw [Finsupp.support_zero, Finset.toList_empty, RR.finiteSheafList_nil]
+
+/-- **Final discharge shape**: `hSmooth → hGI → FaltingsZetaGenericCurveFacts`, with A06's all-`D` duality
+for one `κ` and the product inequality as the only remaining inputs. -/
+theorem frrZetaFacts_of (σ : K →+* ℂ)
+    (hSmooth : SmoothOfRelativeDimension 1 (genericFibreMap C))
+    (hGI : GeometricallyIrreducible (genericFibreMap C)) (κ : RR.Prime C →₀ ℤ)
+    (hdual : ∀ d, faltingsZetaH1 C hregular hdim d = faltingsZetaH0 C hregular hdim (κ - d))
+    (hmul : ∀ d, 0 < faltingsZetaH0 C hregular hdim d → 0 < faltingsZetaH0 C hregular hdim (κ - d) →
+      faltingsZetaH0 C hregular hdim d + faltingsZetaH0 C hregular hdim (κ - d) ≤
+        faltingsZetaH0 C hregular hdim κ + 1) :
+    FaltingsZetaGenericCurveFacts C hregular hdim := by
+  have h0 := frrZetaFacts_h0_unit C σ hSmooth hGI
+  have hκ0 : faltingsZetaH0 C hregular hdim κ = faltingsZetaGenus C := by
+    have h := hdual 0
+    rw [sub_zero] at h
+    rw [← h]
+    show originalHRRank C (RR.divisorSheaf C hregular hdim (includeFinite _ _ 0)) 1 = _
+    rw [frrZetaDivisorSheaf_zero]
+    rfl
+  have hκ1 : faltingsZetaH1 C hregular hdim κ = 1 := by
+    rw [hdual κ, sub_self]
+    show originalHRRank C (RR.divisorSheaf C hregular hdim (includeFinite _ _ 0)) 0 = 1
+    rw [frrZetaDivisorSheaf_zero, h0]
+  have hκ : faltingsZetaDegree C hregular hdim κ = 2 * (faltingsZetaGenus C : ℝ) - 2 := by
+    have e := faltingsZeta_euler C hregular hdim κ
+    rw [hκ0, hκ1, h0] at e
+    push_cast at e
+    linarith
+  exact ⟨h0, frrZetaFacts_serre_of C hregular hdim κ hκ hdual
+      (faltingsZetaH0_eq_zero_of_degree_neg C hregular hdim),
+    frrZetaFacts_clifford_of C hregular hdim κ h0 hdual hκ0 hmul⟩
 
 end ArithCoh.Faltings.Zeta

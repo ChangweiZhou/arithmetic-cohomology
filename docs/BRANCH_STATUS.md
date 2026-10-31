@@ -20,6 +20,16 @@ Updated 2026-10-28 for `codex/mumford-branch` (newest entry first; the 2026-10-1
 This page is the branch's current navigation and proof-boundary summary;
 dated reports remain historical evidence.
 
+## Claude worker wF1, 2026-10-31: Z15V, sections of FRR's `divisorSheaf` and h⁰(D) = 0 for deg D < 0
+
+Proved (standard axioms; receipt `verification/universal_weierstrass/RECEIPT_2026-10-31_Z15V_divisor_sections.txt`, audit
+`Verification/DeligneZ15DivisorSectionsAudit.lean`), `Deligne/FRR/ZChartSections.lean`, `ZDivisorVanishing.lean`: for a chart line
+bundle with transition germs φ_i/φ_j (FRR's `FrrCanonicalRep`), the actual H⁰ (`HR φb F 0`) is additively
+L(φ) = {f ∈ K(X) : f φ_i ∈ Γ(V_i)} (`frrZHR0Equiv`), with L(φ)·L(ψ) ⊆ L(φψ); DVR exponent sign, degree of D + div f, and the
+product identity φ_{D+E} = φ_D φ_E. Uncompiled FRR-name adapter `docs/consumer_patches/FaltingsZetaH0NegativeDegree.lean`:
+(iii) H⁰(X, O(D)) ≃+ L(φ_D) ⊆ {f : D + div f ≥ 0} and H⁰(D)·H⁰(E) → H⁰(D+E); (ii) `faltingsZetaH0_eq_zero_of_degree_neg`.
+`FaltingsZetaGenericCurveFactsReduction.lean` now has FRR's requested discharge shape `frrZetaFacts_of σ hSmooth hGI κ hdual hmul`.
+
 ## Claude worker wF1, 2026-10-31: Z15C, Clifford's product inequality on a function field
 
 Proved (standard axioms; receipt `verification/universal_weierstrass/RECEIPT_2026-10-31_Z15C_clifford_product.txt`, audit

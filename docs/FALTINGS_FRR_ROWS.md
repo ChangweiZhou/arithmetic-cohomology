@@ -583,3 +583,31 @@ and (c) Tate-parameter inversion are dropped, and (a) (node count on k[u,v]/(uv)
 Done: Z15C (`frrVal_finrank_add_le_mul`, `frrClifford_of_product`, compiled) + the uncompiled reduction adapter above.
 Open, exact: (i)–(v) above for `serre`/`clifford`; `h0_unit` needs FRR to thread `hSmooth`, `hGI` (statement change on FRR's side).
 E09 (a)/(b)/(c): dropped by redirect; the session-6 plan for (b) above remains valid if revived.
+
+## wF1 · Z15 session 8 (2026-10-31): (ii), (iii), final discharge shape
+
+- Compiled (milestone Z15V, receipt `verification/universal_weierstrass/RECEIPT_2026-10-31_Z15V_divisor_sections.txt`, audit
+  `Verification/DeligneZ15DivisorSectionsAudit.lean`, standard axioms), namespace `ArithCoh.Deligne.FRR`:
+  - `RequestProject/Deligne/FRR/ZChartSections.lean` (closure byte-identical to FRR's FiniteChartGluing, SchemeActionCore,
+    H0SectionsCore, TwoChartGluing): `frrZRatSpace V hV φ` = {f : ∀ i, f φ_i ∈ Γ(V_i)}; `frrZRatSpace_mul`;
+    `frrZChartRatEquiv : Γ(X, chartModule V g) ≃+ L(φ)` under FRR's germ condition `germ(g_ij) φ_j = φ_i`;
+    `frrZHR0Equiv : HR φb F 0 ≃+ L(φ)` for `F ≅ chartModule V g` (Mathlib's derived-functor H⁰); `frrZHR0_nontrivial`.
+    `frrZGerm` is FRR's `frrCanonicalGermK` by definition.
+  - `RequestProject/Deligne/FRR/ZDivisorVanishing.lean`: `frrZ_dvr_exponent_nonneg` (f = uϖ^k ∈ R ⇒ k ≥ 0) and converse;
+    `frrZ_nontrivial_of_finrank_ne_zero`; `frrZ_finsuppDegree_nonneg` (deg ≥ 0 on primes, deg E = 0, D + E ≥ 0 ⇒ deg D ≥ 0);
+    `frrZ_prod_zpow_support`, `frrZ_prod_zpow_add`.
+- Adapter (uncompiled, FRR names) `docs/consumer_patches/FaltingsZetaH0NegativeDegree.lean`:
+  - (iii) `frrZ_divisorSheaf_H0Equiv : FaltingsZetaH0Lattice d ≃+ L(φ_D)` on FRR's own cover/frames (`frrZ_divisorCover`, as in
+    `actualRRDivisorSheaf_principal`) via FRR's `frrCanonicalRep_divisorSheaf`; `frrZ_mem_L_effective`: f ∈ L(φ_D), f ≠ 0 ⇒
+    D + div f ≥ 0 (`frrZ_ordAt_phi`: ord_q φ_{D,x} = D q from FRR's `frrCanonicalOrdAt_localEq`); `frrZ_divisorSheaf_mul`:
+    H⁰(D) × H⁰(E) → H⁰(D + E) on a common cover.
+  - (ii) **`faltingsZetaH0_eq_zero_of_degree_neg`** (FRR's exact `faltingsZetaH0`): nonzero class ⇒ f with D + div f ≥ 0, and
+    `RR.arakelovPrincipal_genericDegree` (deg div f = 0) ⇒ deg D ≥ 0.
+- `FaltingsZetaGenericCurveFactsReduction.lean`: FRR's requested shape `frrZetaFacts_of σ hSmooth hGI κ hdual hmul :
+  FaltingsZetaGenericCurveFacts C hregular hdim`; `hneg` is now proved, h⁰(κ) = g and deg κ = 2g − 2 are derived from `hdual`
+  (+ `frrZetaDivisorSheaf_zero`, FRR's Euler formula). Remaining inputs: `hdual` (A06, all-D duality) and `hmul`.
+- Open, exact: (iii) reverse inclusion {f : D + div f ≥ 0} ⊆ L(φ_D) (normality of the UFD stalks, FRR's
+  `frrCanonical_ufd_unit_of_local` pattern, then gluing stalk sections into Γ(V_x)); K-linearity of `frrZHR0Equiv` and the
+  passage K ⊗_{O_K} (−) to the generic fibre (clearing vertical poles by a ∈ O_K); (iv) K'/K with X(K') ≠ ∅ + flat base change
+  of `originalHRRank`; (v) `hK`, `hres` for the valuation of a K'-point. With (iii)-reverse, (iv), (v), `hmul` is compiled
+  `frrVal_finrank_add_le_mul`. (i) not touched (A06).

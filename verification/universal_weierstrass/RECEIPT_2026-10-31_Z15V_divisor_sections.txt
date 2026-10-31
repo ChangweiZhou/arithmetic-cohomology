@@ -1,0 +1,52 @@
+# Receipt (targeted: the listed modules' oleans were deleted and rebuilt)
+date_utc: 2026-10-31T18:01:22Z
+git_head_before_commit: 37472ab376ff793902bb1b7a9247a1e20d734587
+lean: Lean (version 4.28.0, x86_64-unknown-linux-gnu, commit 7e01a1bf5c70fc6167d49c345d3bf80596e9a79b, Release)
+lake: Lake version 5.0.0-src+7e01a1b (Lean version 4.28.0)
+mathlib checkout HEAD: 8f9d9cff6bd728b17a24e163c9402775d9e6a365
+
+## sha256 of checked sources
+5ec5ed552ef45855764c5a7217e75b51176b2d6068ce6ae7507ec7d4b91bf423  RequestProject/Deligne/FRR/ZChartSections.lean
+065c5916705f3fb659d522cc9772ff6e6b5fc22e653292073e77d0ddae3ea023  RequestProject/Deligne/FRR/ZDivisorVanishing.lean
+3436f62d2a0424b9554f4afdc4f31ec4eb3146cec6f44b63641bc408628115b1  Verification/DeligneZ15DivisorSectionsAudit.lean
+(reused project files in the import closure, unmodified and byte-identical to FRR's tree origin/claude/gifted-allen-66nogn 1b7722d70:)
+97e44e5f44ce34abbfdd7d0c67429a33d937c4b96cfeed36938078e8ff34bd68  RequestProject/ProjectiveTwists/FiniteChartGluing.lean
+28fa9c6f50ceb43793a9153b909357eebf76e88e83318b9f61d65d00041358a8  RequestProject/BaseLinear/SchemeActionCore.lean
+071f386df379deb08af96843305815f1b2915a935fcfcd45b71ebffe0d2cd6bc  RequestProject/SheafCohomology/H0SectionsCore.lean
+62e7bdadd4b3d4736d4228beaea9b8ee0dafbfdf6251f28ace71fc11349c5fa9  RequestProject/Geometry/TwoChartGluing.lean
+
+## command 1: lake build RequestProject.Deligne.FRR.ZChartSections RequestProject.Deligne.FRR.ZDivisorVanishing
+✔ [2724/2725] Built RequestProject.Deligne.FRR.ZDivisorVanishing (3.3s)
+✔ [2725/2725] Built RequestProject.Deligne.FRR.ZChartSections (7.6s)
+Build completed successfully (2725 jobs).
+exit_code: 0
+
+## command 2: lake env lean Verification/DeligneZ15DivisorSectionsAudit.lean
+'ArithCoh.Deligne.FRR.frrZGerm_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZGerm_res' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZRatSpace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZRatSpace_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZChart_germ_cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZChartRat_mul_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZChartRat_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZChartRatHom_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZChartRatHom_surjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZChartRatEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZChartRatEquiv_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZTopSectionsEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZHR0Equiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZHR0_nontrivial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZ_dvr_exponent_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZ_dvr_mem_of_exponent_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZ_nontrivial_of_finrank_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZ_finsuppDegree_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZ_prod_zpow_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZ_prod_zpow_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit_code: 0
+
+## source scan: grep -nwE sorry|admit|axiom|unsafe|implemented_by|native_decide (lines containing #print axioms removed)
+(no matches)
+
+## axiom check: every '#print axioms' line is within [propext, Classical.choice, Quot.sound]
+(all within)
+count: 20 of 20
