@@ -32,7 +32,7 @@ Left as explicit hypotheses of `faltingsRiemannRoch_P1_of_GI_of_infinityIdeal`:
 noncomputable section
 set_option quotPrecheck false
 set_option autoImplicit false
-open AlgebraicGeometry CategoryTheory NumberField MvPolynomial HomogeneousLocalization Topology
+open AlgebraicGeometry CategoryTheory NumberField HomogeneousLocalization Topology
 open ArithCoh.P1Geom ArithCoh.RelativeCanonical ArithCoh.Projective ArithCoh.Geom
 open ArithCoh.Curves ArithCoh.Archimedean ArithCoh.Archimedean.ComplexPointInsertion
 open ArithCoh.Faltings.RiemannRochConstruction
@@ -44,13 +44,14 @@ local macro "frLines%" n:ident : term =>
 namespace ArithCoh.Faltings.RR.P1
 
 section Ring
+open MvPolynomial
 universe u
 variable (R : Type u) [CommRing R]
 
 /-- `R ≃+* (R[X₀,X₁])₀`. -/
 def constZeroEquiv : R ≃+* P1Grading R 0 :=
   RingEquiv.ofBijective (constZero (R := R))
-    ⟨fun r s h => C_injective _ _ (congrArg Subtype.val h), fun b =>
+    ⟨fun _ _ h => C_injective _ _ (congrArg Subtype.val h), fun b =>
       ⟨coeff 0 b.1, Subtype.ext ((mem_grading_zero_iff b.1).1 b.2).symm⟩⟩
 
 /-- The structure morphism `ℙ¹_R ⟶ Spec R`. -/
@@ -369,6 +370,7 @@ end Norm
 
 
 section Integral
+open MvPolynomial
 universe u
 variable (R : Type u) [CommRing R] [IsDomain R]
 
@@ -736,7 +738,7 @@ def stalkRingEquiv (i j : Fin 2) (hij : i ≠ j) (z : PrimeSpectrum (Away (P1Gra
       change (chartEquiv (R := R) i j hij) ((chartEquiv (R := R) i j hij).symm x) = x
       exact RingEquiv.apply_symm_apply _ x
   (asIso ((Proj.awayι (P1Grading R) (Xc i) (Xc_mem i) one_pos).stalkMap z)).commRingCatIsoToRingEquiv.trans
-    ((Spec.stalkIso _ z).commRingCatIsoToRingEquiv.trans
+    ((Spec.stalkIso (CommRingCat.of (Away (P1Grading R) (Xc i))) z).commRingCatIsoToRingEquiv.trans
       (IsLocalization.ringEquivOfRingEquiv _ _ (chartEquiv (R := R) i j hij) H))
 
 /-- Every stalk of `ℙ¹_R` is a localization of `R[X]` at a prime (through a standard chart). -/
@@ -802,18 +804,185 @@ theorem height_spanX : (Ideal.span {(X : R[X])}).height = 1 := by
 
 /-- The stalk at `∞` has Krull dimension one: `∞` is a prime divisor. -/
 theorem infinityPt_stalk_dim : ringKrullDim ((P1Proj R).presheaf.stalk (infinityPt R)) = 1 := by
+  change ringKrullDim ((P1Proj R).presheaf.stalk
+    (Proj.awayι (P1Grading R) (Xc 1) (Xc_mem 1) one_pos (infinityChartPrime R))) = 1
   rw [ringKrullDim_eq_of_ringEquiv (stalkRingEquiv 1 0 one_ne_zero_fin2 (infinityChartPrime R)),
-    IsLocalization.AtPrime.ringKrullDim_eq_height]
+    IsLocalization.AtPrime.ringKrullDim_eq_height ((infinityChartPrime R).asIdeal.comap
+      (chartEquiv (R := R) 1 0 one_ne_zero_fin2).symm.toRingHom) (Localization.AtPrime _)]
   have hQ : ((infinityChartPrime R).asIdeal.comap
       (chartEquiv (R := R) 1 0 one_ne_zero_fin2).symm.toRingHom) = Ideal.span {(X : R[X])} := by
     ext x
-    simp [infinityChartPrime, Ideal.mem_comap]
+    change (chartEquiv (R := R) 1 0 one_ne_zero_fin2)
+      ((chartEquiv (R := R) 1 0 one_ne_zero_fin2).symm x) ∈ Ideal.span {(X : R[X])} ↔ _
+    rw [RingEquiv.apply_symm_apply]
   rw [hQ, height_spanX]
   rfl
 
 end Infinity
 
 end RegularAlgebra
+
+section GeomIrred
+open CategoryTheory.Limits TensorProduct
+
+/-- Two open irreducible sets that cover and meet give an irreducible space. -/
+theorem irreducibleSpace_of_open_pair {Z : Type*} [TopologicalSpace Z] (O₀ O₁ : Set Z)
+    (h₀ : IsIrreducible O₀) (h₁ : IsIrreducible O₁) (ho₀ : IsOpen O₀)
+    (hcov : O₀ ∪ O₁ = Set.univ) (hint : (O₀ ∩ O₁).Nonempty) : IrreducibleSpace Z := by
+  rw [irreducibleSpace_def]
+  have hsub : O₁ ⊆ closure O₀ := by
+    have h := subset_closure_inter_of_isPreirreducible_of_isOpen h₁.2 ho₀
+      (by rw [Set.inter_comm]; exact hint)
+    exact h.trans (closure_mono Set.inter_subset_right)
+  have huniv : closure O₀ = Set.univ := by
+    refine Set.eq_univ_of_univ_subset ?_
+    rw [← hcov]
+    exact Set.union_subset subset_closure hsub
+  have := h₀.closure
+  rwa [huniv] at this
+
+variable {R : Type} [CommRing R]
+
+/-- Each standard chart of `ℙ¹_R`, base changed to a field, is irreducible (it is `𝔸¹_K`). -/
+theorem chart_pullback_irreducible {K : Type} [Field K] (i j : Fin 2) (hij : i ≠ j)
+    (y : Spec (CommRingCat.of K) ⟶ Spec (CommRingCat.of R)) :
+    IrreducibleSpace (Limits.pullback (C := Scheme)
+      (Spec.map (CommRingCat.ofHom (cst (R := R) (Xc i)))) y) := by
+  obtain ⟨ψ, rfl⟩ : ∃ ψ, Spec.map ψ = y := ⟨Spec.preimage y, Spec.map_preimage y⟩
+  letI : Algebra R (Away (P1Grading R) (Xc i)) := (cst (R := R) (Xc i)).toAlgebra
+  letI : Algebra R K := ψ.hom.toAlgebra
+  let e1 : Away (P1Grading R) (Xc i) ≃ₐ[R] Polynomial R :=
+    AlgEquiv.ofRingEquiv (f := chartEquiv (R := R) i j hij) (fun r => by
+      change chartEquiv (R := R) i j hij (cst (R := R) (Xc i) r) = Polynomial.C r
+      rw [cst_eq_comp hij]
+      exact RingEquiv.apply_symm_apply _ _)
+  let e2 : Away (P1Grading R) (Xc i) ⊗[R] K ≃ₐ[R] Polynomial R ⊗[R] K :=
+    Algebra.TensorProduct.congr e1 AlgEquiv.refl
+  let e3 : Polynomial R ⊗[R] K ≃ₐ[R] K ⊗[R] Polynomial R := Algebra.TensorProduct.comm R _ K
+  let e4 : K ⊗[R] Polynomial R ≃+* Polynomial K := (polyEquivTensor R K).symm.toRingEquiv
+  let e : Away (P1Grading R) (Xc i) ⊗[R] K ≃+* Polynomial K :=
+    (e2.toRingEquiv.trans e3.toRingEquiv).trans e4
+  haveI : IsDomain (Away (P1Grading R) (Xc i) ⊗[R] K) := e.toMulEquiv.isDomain _
+  haveI : IrreducibleSpace (Spec (CommRingCat.of (Away (P1Grading R) (Xc i) ⊗[R] K))) :=
+    inferInstanceAs (IrreducibleSpace (PrimeSpectrum (Away (P1Grading R) (Xc i) ⊗[R] K)))
+  exact (pullbackSpecIso R (Away (P1Grading R) (Xc i)) K).hom.homeomorph.irreducibleSpace_iff.mpr
+    inferInstance
+
+theorem awayι_struct (i : Fin 2) :
+    Proj.awayι (P1Grading R) (Xc i) (Xc_mem i) one_pos ≫ struct R =
+      Spec.map (CommRingCat.ofHom (cst (R := R) (Xc i))) := by
+  rw [struct, ← Category.assoc, Proj.awayι_toSpecZero, ← Spec.map_comp]
+  rfl
+
+theorem comap_C_map_C (p : Ideal R) :
+    (p.map (Polynomial.C : R →+* Polynomial R)).comap Polynomial.C = p := by
+  ext r
+  rw [Ideal.mem_comap, Ideal.mem_map_C_iff]
+  constructor
+  · intro h
+    simpa using h 0
+  · intro h n
+    rw [Polynomial.coeff_C]
+    split_ifs
+    · exact h
+    · exact p.zero_mem
+
+theorem X_not_mem_map_C (p : Ideal R) (hp : p ≠ ⊤) :
+    (Polynomial.X : Polynomial R) ∉ p.map (Polynomial.C : R →+* Polynomial R) := by
+  intro h
+  rw [Ideal.mem_map_C_iff] at h
+  have := h 1
+  rw [Polynomial.coeff_X_one] at this
+  exact hp ((Ideal.eq_top_iff_one p).mpr this)
+
+/-- The base change of `ℙ¹_R → Spec R` to any field is irreducible. -/
+theorem struct_pullback_irreducible {K : Type} [Field K]
+    (y : Spec (CommRingCat.of K) ⟶ Spec (CommRingCat.of R)) :
+    IrreducibleSpace (Limits.pullback (C := Scheme) (struct R) y) := by
+  let F := Limits.pullback.fst (C := Scheme) (struct R) y
+  -- the two chart pieces
+  have hirr : ∀ (i j : Fin 2) (_ : i ≠ j),
+      IsIrreducible (Set.range (Limits.pullback.snd (C := Scheme)
+        (Proj.awayι (P1Grading R) (Xc i) (Xc_mem i) one_pos) F)) := by
+    intro i j hij
+    haveI : IrreducibleSpace (Limits.pullback (C := Scheme)
+        (Proj.awayι (P1Grading R) (Xc i) (Xc_mem i) one_pos) F) := by
+      have e := pullbackRightPullbackFstIso (struct R) y
+        (Proj.awayι (P1Grading R) (Xc i) (Xc_mem i) one_pos) ≪≫
+          pullback.congrHom (awayι_struct i) rfl
+      haveI := chart_pullback_irreducible (R := R) i j hij y
+      exact e.hom.homeomorph.irreducibleSpace_iff.mpr inferInstance
+    rw [← Set.image_univ]
+    exact (IrreducibleSpace.isIrreducible_univ _).image _
+      (Limits.pullback.snd (C := Scheme) _ F).continuous.continuousOn
+  have hrange : ∀ i : Fin 2, Set.range (Limits.pullback.snd (C := Scheme)
+      (Proj.awayι (P1Grading R) (Xc i) (Xc_mem i) one_pos) F) =
+        F ⁻¹' (Proj.basicOpen (P1Grading R) (Xc i) : Set (P1Proj R)) := by
+    intro i
+    rw [IsOpenImmersion.range_pullbackSnd, Proj.opensRange_awayι]
+    rfl
+  refine irreducibleSpace_of_open_pair _ _ (hirr 0 1 zero_ne_one_fin2)
+    (hirr 1 0 one_ne_zero_fin2)
+    (Limits.pullback.snd (C := Scheme) _ F).isOpenEmbedding.isOpen_range ?_ ?_
+  · rw [hrange, hrange, ← Set.preimage_union, Set.eq_univ_iff_forall]
+    intro z
+    have hz : F z ∈ (⊤ : (P1Proj R).Opens) := trivial
+    rw [← iSup_U_eq_top R] at hz
+    obtain ⟨i, hi⟩ := TopologicalSpace.Opens.mem_iSup.1 hz
+    fin_cases i
+    · exact Or.inl hi
+    · exact Or.inr hi
+  · obtain ⟨t⟩ : Nonempty (Spec (CommRingCat.of K)) := inferInstance
+    let s : PrimeSpectrum R := y t
+    haveI : (s.asIdeal.map (Polynomial.C : R →+* Polynomial R)).IsPrime :=
+      Ideal.isPrime_map_C_of_isPrime
+    let q : PrimeSpectrum (Polynomial R) := ⟨s.asIdeal.map Polynomial.C, inferInstance⟩
+    let x : P1Proj R := Proj.awayι (P1Grading R) (Xc 0) (Xc_mem 0) one_pos
+      (chartPt zero_ne_one_fin2 q)
+    have hx : struct R x = y t := by
+      change struct R (Proj.awayι (P1Grading R) (Xc 0) (Xc_mem 0) one_pos
+        (chartPt zero_ne_one_fin2 q)) = s
+      rw [struct_awayι, comap_cst_chartPt]
+      apply PrimeSpectrum.ext
+      exact comap_C_map_C s.asIdeal
+    obtain ⟨z, hz, -⟩ := Scheme.Pullback.exists_preimage_pullback x t hx
+    refine ⟨z, ?_, ?_⟩
+    · rw [hrange]
+      change F z ∈ Proj.basicOpen (P1Grading R) (Xc 0)
+      rw [hz, ← Proj.opensRange_awayι (P1Grading R) (Xc 0) (Xc_mem 0) one_pos]
+      exact ⟨_, rfl⟩
+    · rw [hrange]
+      change F z ∈ Proj.basicOpen (P1Grading R) (Xc 1)
+      rw [hz]
+      change chartPt zero_ne_one_fin2 q ∈ Proj.awayι (P1Grading R) (Xc 0) (Xc_mem 0) one_pos ⁻¹ᵁ
+        Proj.basicOpen (P1Grading R) (Xc 1)
+      rw [Proj.awayι_preimage_basicOpen (P1Grading R) (Xc_mem 0) one_pos (Xc_mem 1) one_pos]
+      change Away.isLocalizationElem (Xc_mem (R := R) 0) (Xc_mem 1) ∉
+        (q.asIdeal.comap (chartEquiv (R := R) 0 1 zero_ne_one_fin2).toRingHom)
+      rw [Ideal.mem_comap]
+      change chartEquiv (R := R) 0 1 zero_ne_one_fin2
+        (Away.isLocalizationElem (Xc_mem (R := R) 0) (Xc_mem 1)) ∉ q.asIdeal
+      rw [chartEquiv_isLocalizationElem]
+      exact X_not_mem_map_C s.asIdeal s.isPrime.ne_top
+
+/-- **`ℙ¹_R → Spec R` is geometrically irreducible.** -/
+instance struct_geometricallyIrreducible : GeometricallyIrreducible (struct R) :=
+  ⟨(geometrically_iff_of_isClosedUnderIsomorphisms).mpr fun _ _ y =>
+    struct_pullback_irreducible y⟩
+
+end GeomIrred
+
+section CurveGeomIrred
+variable (K : Type) [Field K] [NumberField K]
+
+/-- `hGI` for the ℙ¹ curve: base change of `struct_geometricallyIrreducible`. -/
+theorem curve_geometricallyIrreducible :
+    GeometricallyIrreducible (genericFibreMap (curve K).toProjectiveFlatRelativeCurve) := by
+  haveI : GeometricallyIrreducible (curve K).f := struct_geometricallyIrreducible (R := 𝓞 K)
+  exact MorphismProperty.pullback_snd (P := @GeometricallyIrreducible) _ _ ‹_›
+
+end CurveGeomIrred
+
 
 section Final
 variable (K : Type) [Field K] [NumberField K]

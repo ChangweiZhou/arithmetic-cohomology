@@ -45,6 +45,8 @@ The concrete fold is unfolded only in this file.
 noncomputable section
 set_option autoImplicit false
 set_option quotPrecheck false
+set_option profiler true
+set_option profiler.threshold 500
 open AlgebraicGeometry CategoryTheory NumberField Module
 open ArithCoh.Curves ArithCoh.RelativeCanonical ArithCoh.Faltings.Calculus
 open ArithCoh.Archimedean ArithCoh.Archimedean.ComplexPointInsertion
@@ -106,18 +108,46 @@ variable (w : InfinitePlace K)
   (hCw : PreconnectedSpace (ComplexRationalPoint C w.embedding))
 local notation "PK" => FiniteSignedNormCore.actualRRNormPacket C w.embedding
 
-/-- (iii) for a horizontal prime p with coefficient z, inserted in front of the word
-ps: the |z|-fold point insertion of p (`actualRRHorizontalPowerTailNorm`, whose every
-step transports the previous norm through the actual twist-down / ordered
-point-insertion iso, with the Green point metric on the restriction). -/
-def faltingsLambdaSignedPowerNorm (p : Prime) (hp : (C.f p.1).asIdeal = ⊥)
+/-- The two literal sheaf equations of the fold (cheap, by `rfl`). -/
+theorem faltingsLambdaTail_cons (d : Prime →₀ ℤ) (p : Prime) (ps : List Prime) :
+    Tail[d,p :: ps] = sheafTensor ((lambdaLines% actualRRIntegerPrimeSheaf) C hregular hdim p (d p))
+      (Tail[d,ps]) := rfl
+
+theorem faltingsLambdaIntegerPrime_ofNat (p : Prime) (n : ℕ) :
+    (lambdaLines% actualRRIntegerPrimeSheaf) C hregular hdim p (Int.ofNat n) =
+      (lambdaLines% actualRRPrimePower) C hregular hdim p true n := rfl
+
+theorem faltingsLambdaIntegerPrime_negSucc (p : Prime) (n : ℕ) :
+    (lambdaLines% actualRRIntegerPrimeSheaf) C hregular hdim p (Int.negSucc n) =
+      (lambdaLines% actualRRPrimePower) C hregular hdim p false (n + 1) := rfl
+
+/-- The signed power insertion of a horizontal prime p with integer coefficient z
+in front of the word ps: the |z|-fold point insertion `actualRRHorizontalPowerTailNorm`.
+Each step transports the previous norm through the actual twist-down / ordered
+point-insertion iso, with the Green point metric on the restriction. The carrier is
+moved along the literal `rfl` sheaf equation (an explicit cast keeps the elaborator
+from unfolding determinant-line instances). -/
+def faltingsLambdaPowerTailNorm (p : Prime) (hp : (C.f p.1).asIdeal = ⊥)
     (d : Prime →₀ ℤ) (ps : List Prime) (η : PK (complexLine C w.embedding (Tail[d,ps]))) :
     (z : ℤ) → PK (complexLine C w.embedding
       (sheafTensor ((lambdaLines% actualRRIntegerPrimeSheaf) C hregular hdim p z) (Tail[d,ps])))
-  | .ofNat n => FiniteSignedHorizontalNorm.actualRRHorizontalPowerTailNorm C w.embedding
-      hSmooth Pw Aw hCw hregular hdim p hp true d ps η n
-  | .negSucc n => FiniteSignedHorizontalNorm.actualRRHorizontalPowerTailNorm C w.embedding
-      hSmooth Pw Aw hCw hregular hdim p hp false d ps η (n + 1)
+  | .ofNat n => (congrArg (fun M => PK (complexLine C w.embedding (sheafTensor M (Tail[d,ps]))))
+      (faltingsLambdaIntegerPrime_ofNat C hregular hdim p n)).mpr
+      (FiniteSignedHorizontalNorm.actualRRHorizontalPowerTailNorm C w.embedding
+        hSmooth Pw Aw hCw hregular hdim p hp true d ps η n)
+  | .negSucc n => (congrArg (fun M => PK (complexLine C w.embedding (sheafTensor M (Tail[d,ps]))))
+      (faltingsLambdaIntegerPrime_negSucc C hregular hdim p n)).mpr
+      (FiniteSignedHorizontalNorm.actualRRHorizontalPowerTailNorm C w.embedding
+        hSmooth Pw Aw hCw hregular hdim p hp false d ps η (n + 1))
+
+/-- (iii) for a horizontal prime p in front of the word ps, with its coefficient d_p:
+`faltingsLambdaPowerTailNorm` at z = d_p, on the cons carrier Tail[d, p :: ps]. -/
+def faltingsLambdaSignedPowerNorm (p : Prime) (hp : (C.f p.1).asIdeal = ⊥)
+    (d : Prime →₀ ℤ) (ps : List Prime) (η : PK (complexLine C w.embedding (Tail[d,ps]))) :
+    PK (complexLine C w.embedding (Tail[d,p :: ps])) :=
+  (congrArg (fun M => PK (complexLine C w.embedding M))
+    (faltingsLambdaTail_cons C hregular hdim d p ps)).mpr
+    (faltingsLambdaPowerTailNorm C hregular hdim hSmooth w Pw Aw hCw p hp d ps η (d p))
 
 /-- (iii) for a vertical prime p in front of the word ps: transport along the actual
 vertical cons iso O(V)_w ≅ O. -/
@@ -139,14 +169,13 @@ deviation note at the top of the file):
 The insertion axioms are NOT asserted for an arbitrary decomposition D + E at the
 level of `N` (word independence, M5(f)). Isometry invariance (M5(f)) and
 normalization (iv) (M5(d)) are not part of the structure. -/
-set_option profiler true in
 structure FaltingsLambdaMetric (ν0 : PK (complexLine C w.embedding
     (SheafOfModules.unit C.X.ringCatSheaf))) where
   word : ∀ (d : Prime →₀ ℤ) (ps : List Prime), PK (complexLine C w.embedding (Tail[d,ps]))
-  nil : ∀ d : Prime →₀ ℤ, word d [] = ν0
+  nil : ∀ d : Prime →₀ ℤ, (word d []).val = ν0.val
   insertH : ∀ (d : Prime →₀ ℤ) (p : Prime) (ps : List Prime) (hp : (C.f p.1).asIdeal = ⊥),
-    word d (p :: ps) = (faltingsLambdaSignedPowerNorm C hregular hdim hSmooth w Pw Aw hCw
-      p hp d ps (word d ps) (d p) : PK (complexLine C w.embedding (Tail[d,p :: ps])))
+    word d (p :: ps) = faltingsLambdaSignedPowerNorm C hregular hdim hSmooth w Pw Aw hCw
+      p hp d ps (word d ps)
   insertV : ∀ (d : Prime →₀ ℤ) (p : Prime) (ps : List Prime) (hp : (C.f p.1).asIdeal ≠ ⊥),
     word d (p :: ps) = faltingsLambdaVerticalStep C hregular hdim w d p hp ps (word d ps)
   N : ∀ D : Divisor, pointLambda C w.embedding (complexLine C w.embedding (ODiv D)) → ℝ
@@ -163,7 +192,7 @@ theorem word_eq {ν0 : PK (complexLine C w.embedding (SheafOfModules.unit C.X.ri
     S.word = S'.word := by
   funext d ps
   induction ps with
-  | nil => rw [S.nil, S'.nil]
+  | nil => exact Subtype.ext ((S.nil d).trans (S'.nil d).symm)
   | cons p ps ih =>
       by_cases hp : (C.f p.1).asIdeal = ⊥
       · rw [S.insertH d p ps hp, S'.insertH d p ps hp, ih]
@@ -188,20 +217,6 @@ theorem scale_fibre {ν0 : PK (complexLine C w.embedding (SheafOfModules.unit C.
   rw [hχ, ← mul_assoc, ← Real.exp_add]
   congr 2
   ring
-
-theorem N_smul {ν0 : PK (complexLine C w.embedding (SheafOfModules.unit C.X.ringCatSheaf))}
-    (S : FaltingsLambdaMetric C hregular hdim hSmooth w Pw Aw hCw ν0)
-    (D : Divisor) (c : ℂ) (x) : S.N D (c • x) = ‖c‖ * S.N D x := by
-  obtain ⟨d, r⟩ := D
-  rw [S.N_eq_word, S.N_eq_word, (S.word d d.support.toList).property.1]
-  ring
-
-theorem N_pos {ν0 : PK (complexLine C w.embedding (SheafOfModules.unit C.X.ringCatSheaf))}
-    (S : FaltingsLambdaMetric C hregular hdim hSmooth w Pw Aw hCw ν0)
-    (D : Divisor) (x) (hx : x ≠ 0) : 0 < S.N D x := by
-  obtain ⟨d, r⟩ := D
-  rw [S.N_eq_word]
-  exact mul_pos (Real.exp_pos _) ((S.word d d.support.toList).property.2 x hx)
 
 /-- `N 0` recovers the base norm. -/
 theorem base_eq {ν0 ν0' : PK (complexLine C w.embedding (SheafOfModules.unit C.X.ringCatSheaf))}
@@ -257,23 +272,26 @@ abbrev faltingsLambdaBasePacket (w : InfinitePlace K) :
   ⟨ν0 w, hν0Hom w, hν0Pos w⟩
 
 theorem faltingsLambdaFold_nil (w : InfinitePlace K) (d : Prime →₀ ℤ) :
-    (fold w) d [] = faltingsLambdaBasePacket C ν0 hν0Hom hν0Pos w := by
-  rw [(lambdaFold% actualRRFiniteSignedNormList.eq_1)]
+    ((fold w) d []).val = (faltingsLambdaBasePacket C ν0 hν0Hom hν0Pos w).val := rfl
 
 theorem faltingsLambdaFold_insertH (w : InfinitePlace K) (d : Prime →₀ ℤ) (p : Prime)
     (ps : List Prime) (hp : (C.f p.1).asIdeal = ⊥) :
     (fold w) d (p :: ps) = faltingsLambdaSignedPowerNorm C hregular hdim hSmooth w (P w) (A w)
-      (hConnected w) p hp d ps ((fold w) d ps) (d p) := by
+      (hConnected w) p hp d ps ((fold w) d ps) := by
   simp only [(lambdaFold% actualRRFiniteSignedNormList.eq_2), dif_pos hp]
   split
   · rename_i m heq
     refine eq_of_heq ((faltingsLambda_mpr_heq _ _).trans ?_)
-    exact (faltingsLambda_congr_heq (fun z => faltingsLambdaSignedPowerNorm C hregular hdim
-      hSmooth w (P w) (A w) (hConnected w) p hp d ps ((fold w) d ps) z) heq).symm
+    refine HEq.symm ((faltingsLambda_mpr_heq _ _).trans ?_)
+    refine (faltingsLambda_congr_heq (fun z => faltingsLambdaPowerTailNorm C hregular hdim
+      hSmooth w (P w) (A w) (hConnected w) p hp d ps ((fold w) d ps) z) heq).trans ?_
+    exact faltingsLambda_mpr_heq _ _
   · rename_i m heq
     refine eq_of_heq ((faltingsLambda_mpr_heq _ _).trans ?_)
-    exact (faltingsLambda_congr_heq (fun z => faltingsLambdaSignedPowerNorm C hregular hdim
-      hSmooth w (P w) (A w) (hConnected w) p hp d ps ((fold w) d ps) z) heq).symm
+    refine HEq.symm ((faltingsLambda_mpr_heq _ _).trans ?_)
+    refine (faltingsLambda_congr_heq (fun z => faltingsLambdaPowerTailNorm C hregular hdim
+      hSmooth w (P w) (A w) (hConnected w) p hp d ps ((fold w) d ps) z) heq).trans ?_
+    exact faltingsLambda_mpr_heq _ _
 
 theorem faltingsLambdaFold_insertV (w : InfinitePlace K) (d : Prime →₀ ℤ) (p : Prime)
     (ps : List Prime) (hp : (C.f p.1).asIdeal ≠ ⊥) :

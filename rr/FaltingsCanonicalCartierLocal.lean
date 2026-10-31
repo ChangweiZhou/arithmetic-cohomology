@@ -1,4 +1,6 @@
 import RequestProject.Faltings.Calculus.OriginalRegularModelComponentGenerator
+import RequestProject.Faltings.Calculus.LocalPrincipalMaximalIdeal
+import Mathlib.RingTheory.DiscreteValuationRing.Basic
 import Mathlib.RingTheory.UniqueFactorizationDomain.Kaplansky
 import Mathlib.RingTheory.Ideal.KrullsHeightTheorem
 
@@ -14,6 +16,8 @@ The local algebra behind "Weil = Cartier" on the regular arithmetic surface.
 * `frrCanonical_span_prime_height`: in a Noetherian domain a prime element spans a height-one
   prime. With the previous item: height-one primes of a stalk are exactly the `(t)`, `t` prime.
 * `frrCanonical_stalk_uniqueFactorization`: every stalk of `C.X` is a UFD (regular, dim ≤ 2).
+* `frrCanonical_regularLocal_dvr`, `frrCanonical_stalk_dvr`: at a codimension-one point the
+  stalk is a DVR (the order `ord_p` of the plan in `M2_PROBE.md` is its valuation).
 * `frrCanonical_functionField_factorization`: every nonzero rational function is, in the stalk
   at any point `x`, a unit times a quotient of products of prime elements of `O_{X,x}`.
 
@@ -100,6 +104,23 @@ theorem frrCanonical_regularLocal_heightOne_iff
   · rintro ⟨t, ht, rfl⟩
     exact ⟨(Ideal.span_singleton_prime ht.ne_zero).mpr ht, frrCanonical_span_prime_height ht⟩
 
+/-- A regular local domain of dimension one is a discrete valuation ring. -/
+theorem frrCanonical_regularLocal_dvr
+    (hregular : ((maximalIdeal A).spanFinrank : WithBot ℕ∞) = ringKrullDim A)
+    (hdim1 : ringKrullDim A = 1) : IsDiscreteValuationRing A := by
+  have hh := IsLocalRing.maximalIdeal_height_eq_ringKrullDim (R := A)
+  rw [hdim1] at hh
+  have hheight : (maximalIdeal A).height = 1 := by exact_mod_cast hh
+  have hdim : ringKrullDim A ≤ 2 := by rw [hdim1]; exact_mod_cast (by norm_num : (1 : ℕ) ≤ 2)
+  have hm : (maximalIdeal A).IsPrincipal :=
+    local_heightOne_principal_of_regular_dim_le_two hregular hdim (maximalIdeal A) hheight
+  letI : IsPrincipalIdealRing A := local_principalIdealRing_of_maximalIdeal_principal hm
+  have hne : maximalIdeal A ≠ ⊥ := by
+    intro hbot
+    rw [hbot, Ideal.height_bot] at hheight
+    exact zero_ne_one hheight
+  exact { not_a_field' := hne }
+
 end Algebra
 
 section Surface
@@ -115,6 +136,17 @@ theorem frrCanonical_stalk_uniqueFactorization
     UniqueFactorizationMonoid (C.X.presheaf.stalk x) := by
   haveI : IsLocallyNoetherian C.X := originalProjectiveCurve_isLocallyNoetherian C
   exact frrCanonical_regularLocal_uniqueFactorization (hregular x) (hdim x)
+
+/-- **The stalk at a codimension-one point is a DVR.** -/
+theorem frrCanonical_stalk_dvr
+    (C : ProjectiveFlatRelativeCurve K) [IsIntegral C.X]
+    (hregular : ∀ y : C.X,
+      ((maximalIdeal (C.X.presheaf.stalk y)).spanFinrank : WithBot ℕ∞) =
+        ringKrullDim (C.X.presheaf.stalk y))
+    (x : C.X) (hx : ringKrullDim (C.X.presheaf.stalk x) = 1) :
+    IsDiscreteValuationRing (C.X.presheaf.stalk x) := by
+  haveI : IsLocallyNoetherian C.X := originalProjectiveCurve_isLocallyNoetherian C
+  exact frrCanonical_regularLocal_dvr (hregular x) hx
 
 /-- **Local factorization of a rational function.** At every point `x`, a nonzero element `f`
 of the function field satisfies `f · ∏ b = u · ∏ a` with `u` a unit of `O_{X,x}` and `a`, `b`
