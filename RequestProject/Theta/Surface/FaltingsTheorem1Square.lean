@@ -335,8 +335,8 @@ theorem square_LΩ_ΩL {D : X →₀ ℤ} {P P' : X} (hc : d.SquareCompat D P P'
   refine cancel_K hK (Y := volAbs (Fin.cons ω (d.incΩ (subPt D P) P' ∘ (d.incΩ D P ∘ w)) :
         Fin (finrank ℂ (d.Ω D) + 1) → d.Ω (subPt (subPt D P) P')))
     (k := d.κ D P * d.κ (subPt D P) P') (k' := d.κ D P' * d.κ (subPt D P') P) ?_ ?_ hc.hκ
-  · rw [mul_one] at e1; rw [e1]; ring
-  · rw [mul_one] at e3; linarith [e3]
+  · rw [e1, volAbs_finBasis]; ring
+  · linarith [e3]
 
 /-- Case `(L, Ω | L, Ω)`: here the residue relation is used. -/
 theorem square_LΩ_LΩ {D : X →₀ ℤ} {P P' : X} (hc : d.SquareCompat D P P')
@@ -405,14 +405,14 @@ theorem square_LΩ_LΩ {D : X →₀ ℤ} {P P' : X} (hc : d.SquareCompat D P P'
   -- e3 : c₃ c₄ K = A κ₃ ‖l‖ ; e4 : Z κ₄ = A ‖l‖
   have e3' : d.insFactor D P' * d.insFactor (subPt D P') P * K * ‖d.lead D P' g‖ =
       Z * (d.κ D P' * d.κ (subPt D P') P) * ‖d.lead D P' g‖ := by
-    have : 1 * Z * d.κ (subPt D P') P = A * ‖d.lead D P' g‖ := e4
+    have : 1 * 1 * Z * d.κ (subPt D P') P = A * ‖d.lead D P' g‖ := e4
     calc _ = (A * d.κ D P' * ‖d.lead D P' g‖) * ‖d.lead D P' g‖ := by rw [← e3]
       _ = (A * ‖d.lead D P' g‖) * d.κ D P' * ‖d.lead D P' g‖ := by ring
       _ = _ := by rw [← this]; ring
   have e3'' := mul_right_cancel₀ hlpos.ne' e3'
   refine cancel_K hK (Y := Z)
     (k := d.κ D P * d.κ (subPt D P) P') (k' := d.κ D P' * d.κ (subPt D P') P) ?_ e3'' hc.hκ
-  · rw [mul_one] at e1; rw [e1]; ring
+  · rw [e1, volAbs_finBasis]; ring
 
 /-- An `Ω`-jump at `(D, P)` forces an `Ω`-jump at `(D − P', P)`. -/
 theorem lead_sub_eq_zero {D : X →₀ ℤ} {P P' : X} (hc : d.SquareCompat D P P')
@@ -457,14 +457,29 @@ theorem square_of_compat {D : X →₀ ℤ} {P P' : X} (hc : d.SquareCompat D P 
     simp only [h1, h2, h3, h4, if_true, if_false] at d1 d2 d3 d4
   all_goals first
     | omega
-    | exact absurd (hc.lead_sub_eq_zero h1) h4
-    | exact absurd (hc.lead_sub_eq_zero' h3) h2
+    | exact absurd (lead_sub_eq_zero hc h1) h4
+    | exact absurd (lead_sub_eq_zero' hc h3) h2
     | exact square_ΩΩ hc h1 h2 h3 h4
     | exact square_LL hc h1 h2 h3 h4
     | exact square_LΩ_ΩL hc h1 h2 h3 h4
     | exact (square_LΩ_ΩL hc' h3 h4 h1 h2).symm
     | exact square_LΩ_LΩ hc h1 h2 h3 h4
-    | (trace_state; sorry)
+
+variable (d) in
+/-- **The square identity everywhere** from the local compatibilities at all `P ≠ P'`. -/
+theorem squareIdentity_of_compat (h : ∀ D P P', P ≠ P' → d.SquareCompat D P P') :
+    d.SquareIdentity := by
+  intro D P P'
+  by_cases hP : P = P'
+  · subst hP; rfl
+  · exact square_of_compat (h D P P' hP) (h D P' P (Ne.symm hP))
+
+variable (d) in
+/-- **Existence in Theorem 1 from the local compatibilities**: a system with any prescribed
+positive metric on `λ(O)`. -/
+theorem exists_system_of_compat (h : ∀ D P P', P ≠ P' → d.SquareCompat D P P') {c : ℝ}
+    (hc : 0 < c) : ∃ ν : (X →₀ ℤ) → ℝ, d.IsSystem ν ∧ ν 0 = c :=
+  d.exists_system (d.squareIdentity_of_compat h) hc
 
 end InsertionData
 
