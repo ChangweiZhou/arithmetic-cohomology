@@ -1,0 +1,46 @@
+# Receipt (targeted: the listed modules' oleans were deleted and rebuilt; imports are covered by earlier receipts)
+date_utc: 2026-10-31T01:55:16Z
+git_head_before_commit: f37d4a427c60a6ae3616e49b28b356e81c12b5ae
+lean: Lean (version 4.28.0, x86_64-unknown-linux-gnu, commit 7e01a1bf5c70fc6167d49c345d3bf80596e9a79b, Release)
+lake: Lake version 5.0.0-src+7e01a1b (Lean version 4.28.0)
+mathlib checkout HEAD: 8f9d9cff6bd728b17a24e163c9402775d9e6a365
+
+## sha256 of checked sources
+74f95ec76807105d4ccc8e41f421452e37567e29a0b9e23e1c35989c3f6bc739  RequestProject/Deligne/Noether/ThetaRefinementF2.lean
+026d8865c4bf486afc38a19e06266a8480bf1081c2c1d20f6152c53932c4e3b2  RequestProject/Deligne/Noether/ThetaParityF2.lean
+9823249c94ef710d4ac8734c79b2814d92081d69514bc74f313d70f03d9922a9  RequestProject/Deligne/Noether/ThetaCountF2.lean
+4848a7bb32954a4d2aa75167c329781d03ea40e8d595b999e9da0ecee93559a0  RequestProject/Deligne/Noether/ThetaSymplecticF2.lean
+398ad32ee83ef87a0307af755fb2f46374baaf2d854ab4b7e5226a273f434b00  Verification/DeligneN07F2Audit.lean
+
+## command 1: lake build RequestProject.Deligne.Noether.ThetaRefinementF2 RequestProject.Deligne.Noether.ThetaParityF2 RequestProject.Deligne.Noether.ThetaCountF2 RequestProject.Deligne.Noether.ThetaSymplecticF2
+✔ [3107/3110] Built RequestProject.Deligne.Noether.ThetaRefinementF2 (5.6s)
+✔ [3108/3110] Built RequestProject.Deligne.Noether.ThetaParityF2 (5.0s)
+✔ [3109/3110] Built RequestProject.Deligne.Noether.ThetaCountF2 (2.0s)
+✔ [3110/3110] Built RequestProject.Deligne.Noether.ThetaSymplecticF2 (3.2s)
+Build completed successfully (3110 jobs).
+exit_code: 0
+
+## command 2: lake env lean Verification/DeligneN07F2Audit.lean
+'ArithCoh.Deligne.Noether.charForm_isThetaRefinement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.Noether.charForm_charOfForm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.Noether.thetaRefinementEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.Noether.card_thetaRefinement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.Noether.gaussSum_charForm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.Noether.gaussSum_refinement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.Noether.thetaParity_charForm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.Noether.thetaParity_eq_dot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.Noether.two_mul_card_zeros' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.Noether.two_mul_card_even_char' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.Noether.two_mul_card_odd_char' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.Noether.card_even_thetaRefinement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.Noether.card_odd_thetaRefinement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.Noether.isThetaRefinement_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.Noether.thetaParity_comp_equiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.Noether.f2Symp_eq_J' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.Noether.f2Symp_matAct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.Noether.f2SpEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.Noether.thetaRefinement_sp' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit_code: 0
+
+## source scan: grep -nwE sorry|admit|axiom|unsafe|implemented_by|native_decide (lines containing #print axioms removed)
+(no matches)
