@@ -122,7 +122,7 @@ curve and line-bundle hypotheses in GeometricH0UnitOrbit; it is no
 longer a hypothesis of this endpoint or a hidden class-zeta input. -/
 noncomputable def originalCurveH0UnitOrbitsEquivCyclicSubmodules
     (C : ProjectiveFlatRelativeCurve K) (L : C.X.Modules)
-    (hL : LocallyRankOne L) :
+    (hL : ArithCoh.RelativeCanonical.LocallyRankOne L) :
     originalCurveH0UnitOrbits C L ≃
       nonzeroCyclicSectionSubmodules
         (K := K) (M := originalCurveIntegralH0 C L) := by

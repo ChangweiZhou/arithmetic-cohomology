@@ -28,6 +28,16 @@ admissible for `μ_Ar`, i.e. `c₁(ω̂_res) = (2g-2) μ_Ar`. The classical rout
   the point coordinate at `q` is the chart derivative. The tree proves this only on principal
   affine overlaps in affine Kähler form (`complexFibreGlobalTransition_exists_cotangentSheafFrames`),
   not for the point coordinates `actualPointCoordinates` used by d2.
+  Obstacle note (what a proof needs): (i) `a_c(q)` is the point value at `q` of the line
+  transition `λ_{c,q}` between `cotangentFrame q` and `cotangentFrame c` (via
+  `geometricComplexPointSection_smul`, `_restrict`, `actualPointCoordinates_generator`);
+  (ii) `λ` on an affine principal overlap is the basis coefficient
+  (`coordinateDifferentialBasis_transition`); (iii) its point value is `sectionEvaluation r` of the
+  affine Kähler coordinate, `= (z_c ∘ z_q⁻¹)'` when `q` lies in the source of `z_c`
+  (`complexFibreGlobalTransition_exists_cotangentSheafFrames`, `principalChart_point_eq`);
+  (iv) since the frame domain of `c` need not lie in the source of `z_c`, factor through the frame
+  at `x` and prove that `q ↦ λ_{c,x}(q)` is holomorphic in `z_x`
+  (`complexFibrePrincipalChartEvaluationAlgHom_analytic` on principal charts).
 * `ArakelovOmegaGenusComparison`: `dim_K H¹(X_K, O) = dim_ℂ H⁰(X_σ, Ω¹)` (GAGA + Serre duality +
   flat base change). d2's `OmegaAdmissible` uses the algebraic genus, μ_Ar the analytic one.
 

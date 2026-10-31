@@ -258,3 +258,29 @@ theorem divisorSheaf_nativeEuler (D : RR.Divisor C) :
   (unfoldPrincipalEuler% actualRRNativeEuler_divisor_finiteSum) C hregular hdim D
 
 end ArithCoh.Faltings.RR
+
+/-! ## Appended for roadmap M5b, part (a) (point count)
+
+`RR.primeGenericDegree_eq_unitRank`: for a horizontal prime, the generic degree is the rank of
+the original unit `H⁰(E, O_E)` determinant datum of its horizontal Cartier divisor (the private
+`actualRRPrimeGenericDegree_eq_original_unitRank`). -/
+local macro "unfoldPrincipalDegree%" n:ident : term =>
+  return Lean.mkIdent (Lean.mkPrivateNameCore `FaltingsActualNativeSignedEuler
+    (`ArithCoh.Faltings.RiemannRochConstruction ++ n.getId.eraseMacroScopes))
+
+namespace ArithCoh.Faltings.RR
+variable {K : Type} [Field K] [NumberField K] (C : ProjectiveFlatRelativeCurve K) [IsIntegral C.X]
+  (hregular : ∀ y : C.X,
+    ((IsLocalRing.maximalIdeal (C.X.presheaf.stalk y)).spanFinrank : WithBot ℕ∞) =
+      ringKrullDim (C.X.presheaf.stalk y))
+  (hdim : ∀ y : C.X, ringKrullDim (C.X.presheaf.stalk y) ≤ 2)
+
+theorem primeGenericDegree_eq_unitRank (p : RR.Prime C) (hp : (C.f p.1).asIdeal = ⊥) :
+    letI : IsIntegral (horizontalCartier C hregular hdim p hp).D :=
+      horizontalCartier_isIntegral C hregular hdim p hp
+    primeGenericDegree C hregular hdim p =
+      ((RiemannRochConstruction.originalSupportedUnitDetData C
+        (horizontalCartier C hregular hdim p hp)).rank : ℝ) :=
+  (unfoldPrincipalDegree% actualRRPrimeGenericDegree_eq_original_unitRank) C hregular hdim p hp
+
+end ArithCoh.Faltings.RR

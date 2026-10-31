@@ -50,20 +50,20 @@ unit-rank calculation; no custom 'infinite unit' axiom. -/
 theorem numberField_units_infinite_of_positive_rank
     (K : Type*) [Field K] [NumberField K]
     (hrank : 0 < Units.rank K) : Infinite ((𝓞 K)ˣ) := by
-  have hQrank : 0 < Module.finrank ℤ
-      (Additive ((𝓞 K)ˣ ⧸ Units.torsion K)) := by
-    rw [NumberField.Units.rank_modTorsion]
-    exact hrank
-  haveI : Nontrivial (Additive ((𝓞 K)ˣ ⧸ Units.torsion K)) :=
-    Module.nontrivial_of_finrank_pos hQrank
-  haveI : Infinite (Additive ((𝓞 K)ˣ ⧸ Units.torsion K)) :=
-    Module.Free.infinite ℤ (Additive ((𝓞 K)ˣ ⧸ Units.torsion K))
-  haveI : Infinite ((𝓞 K)ˣ ⧸ Units.torsion K) := Infinite.of_surjective
-    (fun q : Additive ((𝓞 K)ˣ ⧸ Units.torsion K) => Additive.toMul q)
-    (fun q : (𝓞 K)ˣ ⧸ Units.torsion K => ⟨Additive.ofMul q, rfl⟩)
-  exact Infinite.of_surjective
-    (fun u : (𝓞 K)ˣ => (QuotientGroup.mk u : (𝓞 K)ˣ ⧸ Units.torsion K))
-    QuotientGroup.mk_surjective
+  haveI : Nonempty (Fin (Units.rank K)) := ⟨⟨0, hrank⟩⟩
+  haveI : Infinite (unitLattice K) :=
+    Infinite.of_injective (basisUnitLattice K).repr.symm
+      (basisUnitLattice K).repr.symm.injective
+  let F : Additive ((𝓞 K)ˣ) → unitLattice K := fun a =>
+    ⟨logEmbedding K a, ⟨a, trivial, rfl⟩⟩
+  have hF : Function.Surjective F := by
+    intro y
+    have hmem : (y : dirichletUnitTheorem.logSpace K) ∈
+        Submodule.map (logEmbedding K).toIntLinearMap ⊤ := y.property
+    obtain ⟨a, _, ha⟩ := hmem
+    exact ⟨a, Subtype.ext ha⟩
+  haveI : Infinite (Additive ((𝓞 K)ˣ)) := Infinite.of_surjective F hF
+  exact this
 
 /-- If the original H^0 lattice is torsion-free at a nonzero section,
 then its actual number-field integral-unit orbit is infinite and

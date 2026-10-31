@@ -45,8 +45,8 @@ theorem integral_mul_radial_eq_zero {F : ℂ → ℝ} (hF : Continuous F) {G : �
       G ‖Complex.polarCoord.symm p‖)) H polarCoord.target := by
     intro p hp
     have hp1 : 0 < p.1 := hp.1
-    simp only [hHdef, smul_eq_mul, Complex.norm_polarCoord_symm, abs_of_pos hp1,
-      polarCoord_symm_eq_circleMap]
+    simp only [hHdef, smul_eq_mul, polarCoord_symm_eq_circleMap, norm_circleMap_zero,
+      abs_of_pos hp1]
   rw [setIntegral_congr_fun polarCoord.open_target.measurableSet hEq, polarCoord_target]
   have hHc : Continuous H := by
     simp only [hHdef]
@@ -109,19 +109,24 @@ theorem convolution_mollifier_eq_of_harmonic {H : ℂ → ℝ} (hHc : Continuous
       continuous_const) mollifierProfile_continuous (fun r hr => mollifierProfile_eq_zero hδ hr) ?_
     intro r hr hrδ
     have hcm : ∀ θ, x + circleMap 0 r θ = circleMap x r θ := fun θ => by simp [circleMap]
+    show ∫ θ in (-π)..π, (H (x + circleMap 0 r θ) - H x) = 0
     simp only [hcm]
     rw [intervalIntegral.integral_sub, integral_circleMap_neg_pi_pi,
-      (hH.mono (closedBall_subset_closedBall (by rw [abs_of_pos hr]; exact hrδ.le))).circleAverage_eq,
+      HarmonicOnNhd.circleAverage_eq (HarmonicOnNhd.mono hH (closedBall_subset_closedBall
+        (show |r| ≤ δ by rw [abs_of_pos hr]; exact hrδ.le))),
       intervalIntegral.integral_const, smul_eq_mul]
     · ring
     · exact (hHc.comp (continuous_circleMap x r)).intervalIntegrable _ _
     · exact intervalIntegrable_const
   have h3 : ∫ t, (H (x + t) - H x) * mollifier δ t =
-      ∫ t, H (x + t) * mollifier δ t - ∫ t, H x * mollifier δ t := by
-    rw [← integral_sub hI1 hI2]
-    congr 1; funext t; ring
+      (∫ t, H (x + t) * mollifier δ t) - ∫ t, H x * mollifier δ t := by
+    calc ∫ t, (H (x + t) - H x) * mollifier δ t
+        = ∫ t, (H (x + t) * mollifier δ t - H x * mollifier δ t) := by
+          congr 1; funext t; ring
+      _ = _ := integral_sub hI1 hI2
   have h4 := h3.symm.trans h2
-  rw [integral_const_mul, integral_mollifier hδ, mul_one, sub_eq_zero] at h4
-  rw [h1, h4]
+  rw [integral_const_mul, integral_mollifier hδ, mul_one] at h4
+  rw [h1]
+  exact sub_eq_zero.mp h4
 
 end ArithCoh.PlanarElliptic
