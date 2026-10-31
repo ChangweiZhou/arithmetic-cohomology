@@ -1149,6 +1149,31 @@ Done (pushed): Z15S ((R4) algebra), Z15T ((R3) step 6). `hdual` NOT yet discharg
   (`frrZ_mem_stalk_of_ord_nonneg`), `hc0`/`hch`/`hcv` (constants), `hpres` (`frrCanonicalOrdFun_spec`), `hdvr` (`frrCanonical_stalk_dvr`),
   `hDφ` (`frrZ_ordAt_phi`), `hgt` (`frrZ_hgtD`).
 
+## wF1 · handoff (session 16, 2026-10-31)
+
+Done (pushed): Z15U, Z15V (compiled, standard axioms). Adapters (uncompiled): `docs/consumer_patches/FaltingsZetaDualOrdersK.lean`
+((R4) on FRR's surface: `frrZDiv`, `frrZ_hdmem`, `frrZ_hdnormal`, `frrZKConstUnit_eq`, `frrZ_hc0/hch/hcv/hpres/hdvr`, instances
+`frrZ_A0_dedekind`/`frrZ_A1_dedekind`, **`frrZKappaFRR`**, **`frrZ_hD0`**, **`frrZ_hdual_of_h1`**) and
+`docs/consumer_patches/FaltingsZetaH1ChartSections.lean` ((R3) steps 1, 2, 6: `FrrZChartModel`, **`frrZ_h1_of_chartSections`**,
+**`frrZ_hdual_of_chartSections`**, `frrZetaFacts_of_chartSections`). `hdual` NOT yet discharged. Status of `hcmp`:
+- (R4) half: discharged in source by `frrZ_hD0` (every step compiled in our tree except the FRR-name instantiation in the adapter).
+- (R3) half: reduced to ONE object, for each `d` and FRR cover `(V, hxV, B)`: `S : FrrZChartModel C hregular hdim σ hSmooth hGI d hxV B`,
+  i.e. an `A06.ChartSections (baseHom (complexFibreMap C σ)) (complexLine C σ L) W₀ W₁ r₀ r₁` with `M₀ = ℂ ⊗_K I₀(d)`,
+  `M₁ = ℂ ⊗_K I₁(d)`, `M₀₁ = ℂ ⊗_K I₀₁(d)`, `rᵢ = (Submodule.inclusion (frrZIᵢ_le_I01 …)).baseChange ℂ` (`Algebra K ℂ := σ.toAlgebra`),
+  `Wᵢ = frrZKW0/W1` (`complexFibreToGeneric⁻¹ Uᵢ`). Remaining steps (3)–(5): `aᵢ : Γ(Wᵢ, L_σ) ≃ₗ[ℂ] ℂ ⊗_K Iᵢ` as the composite of
+  (i) FRR `RelativeRectangle.tensorModuleEquiv C.f (complexArithmeticBaseMap K σ) L Vᵢ hVᵢ ⊤ (isAffineOpen_top _)`
+  (rr/FaltingsOrderedRelativeRectangleComparison.lean:283; `Γ(Spec ℂ, ⊤) ⊗_{𝓞K} Γ(Vᵢ, L) ≃ Γ(first⁻¹ Vᵢ ⊓ ⊤, coefficient L)`),
+  transported along `complexFibreDirectIso` / `complexLineDirectBaseChangeIso` (`first⁻¹ Vᵢ` ↔ `Wᵢ`) and `ΓSpecIso` (`Γ(Spec ℂ) ≅ ℂ`);
+  (ii) `ℂ ⊗_{𝓞K} (Γ(Vᵢ, L) ≃ Γ(Vᵢ, chartModule) ≃ L_{Vᵢ}(φ_D))` (`(frrZRepD …).choose_spec.2.some`, `frrZChartRatOnEquiv`, `𝓞K`-linear
+  by `frrZChartRatOnEquiv_smul` + `frrZ_const_eq_germ`); (iii) `TensorProduct.AlgebraTensorModule.cancelBaseChange`; (iv)
+  `ℂ ⊗_K frrZTensorSpanEquiv`. `h0`/`h1` from `tensorModuleEquiv_restrict_curve` (:381), `frrZChartRatOnEquiv_res`, and naturality of
+  (iii), (iv) on pure tensors. `Wᵢ ⊓ W₀₁`: the same with `V₀ ⊓ V₁` (affine: `frrZKChart`'s `infx`, or separatedness).
+- FRR closure cost (measured at 8cafd3ac5 with `git show`-based import walk): `FaltingsRiemannRochBaseChange` closure = 225 modules
+  (14 in `rr/`, 155 not built here, 120 of FRR's `RequestProject` files differ from ours, so a separate byte-identical scratch project is
+  needed); the existing 21-module scratch project `/home/user/wt-frr1-scratch/adapt2` costs 50 MB (≈ 2.4 MB/module), so ≈ 0.55 GB:
+  affordable (disk 5.1 GB free). The (R4) adapter's closure (`FaltingsRRFibreDivisor`, 2081 modules) is NOT affordable; check its
+  lemmas against minimal sub-closures (`frrZ_hpres`/`frrZ_hdvr`: `FaltingsCanonicalCartierOrder`, 372 modules). Neither was built.
+
 ## M5b-CPU · `ArakelovComplexPointUniformizer C` (rr/FaltingsArakelovAlgebraicMeromorphicLocalFormPoints.lean:312 at gifted-allen f77213dcd) — PROVED (worker wF3)
 
 FRR statement: for every complex point `y` of `X_σ`, open `U ∋ x = arakelovComplexPointCenter C σ y` and `π ∈ Γ(U, O)` with
