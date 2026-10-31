@@ -1,0 +1,29 @@
+{
+ "slug": "faltings-theta-modular",
+ "date": "20261031",
+ "base": "ab5033702254022fbe8e62e79c4b1af60b84afb3",
+ "scope": "For the Faltings session (item 2): marking independence of thetaNormPic and of RiemannClassical (any two NondegChainMarkings with the same index type), on any compact connected atlas and on X_sigma; analytic core ThetaNormLatticeIsometry (lattice-isometry invariance of the normalized theta norm up to shift) via Fourier characterization and L2 normalization, no Sp(2g,Z) generators.",
+ "hypotheses": "None beyond RiemannClassical itself, taken as hypothesis as in thetaNormPic.",
+ "audit_command": "lake env lean Verification/FaltingsSupportThetaModularAudit.lean",
+ "sources": {
+  "RequestProject/Theta/Support/ThetaModularAssembly.lean": "5864768fc65c6c097180fae029abd6837590e752d16c92cc3cc4700acd205b46",
+  "RequestProject/Theta/Support/ThetaModularCharacterization.lean": "0ef5fe4f3ede76443f311f88dd6c4c481952591a9af6248c1ad2c7220439f224",
+  "RequestProject/Theta/Support/ThetaModularFourier.lean": "a9d3400402ef455bc464f42d8f42bf90c00de12f7fb76ca6c73f5573205c1b80",
+  "RequestProject/Theta/Support/ThetaModularL2.lean": "b6e4da9bcf2f4944818a538236858b9e0057a2ebac002d8ec6293e5dbd65e968",
+  "RequestProject/Theta/Support/ThetaModularMain.lean": "2dc32dab167e69322d3424b7b9a742515d9d5dd1886daed8b43e3a0d06ffcc4d",
+  "RequestProject/Theta/Support/ThetaModularMarking.lean": "80a3fa00ec487ee9eaf361c2162c4a2b3cfc0167af5551add8ea20c42035f1ec",
+  "Verification/FaltingsSupportThetaModularAudit.lean": "7af768f970a4612c08c9b18b4dc554613ca1660bb7787b870376809f543c008a"
+ },
+ "axiom_gate": {
+  "gate": "listed_axiom_receipts",
+  "expected_count": 95,
+  "observed_count": 95,
+  "missing": {},
+  "unexpected": {},
+  "violations": [],
+  "lean_errors": false,
+  "passed": true,
+  "scope": "Only declarations explicitly listed in the audit source."
+ },
+ "passed": true
+}
