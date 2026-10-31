@@ -765,7 +765,7 @@ theorem xSigma_exists_normalized_system :
   rw [hν0]
   field_simp
 
-variable [Nonempty (ComplexRationalPoint C₀ σ)]
+variable [Nonempty (ComplexRationalPoint C.toProjectiveFlatRelativeCurve σ)]
 
 /-- **D03 (Faltings p.401–402)**: for `L = O(P₁ + … + P_g − Q)` of degree `g − 1` in general
 position, the Theorem-1 norm of `1 ∈ λ(RΓ(X_σ, L)) = ℂ` (normalized system, `G = G_{μ_Ar}`) is
