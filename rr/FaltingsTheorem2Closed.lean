@@ -509,7 +509,6 @@ theorem xSigma_general_facts (D : ComplexFibreAnalyticDivisor C σ) {r : ℕ}
       (xSigmaAdmWeight (Gr) D (Q k) : ℂ) * xSigmaLead D (Q k) (b j)
     unfold xSigmaUnitary
     rw [xSigmaLead_eq_eval D (Q k) (hD k) (b j)]
-    rfl
   have hdet : (faltingsT2EvalMatrix (fun j => xSigmaUnitary C σ hSmooth P A hConnected D (b j).val)
       Q).det = (∏ k, (xSigmaAdmWeight (Gr) D (Q k) : ℂ)) * ((dG).evalMat D Q ⇑b).det := by
     rw [hM, Matrix.det_mul_row]
@@ -518,7 +517,7 @@ theorem xSigma_general_facts (D : ComplexFibreAnalyticDivisor C σ) {r : ℕ}
   refine ⟨hD, faltingsT2_injective_of_det_ne_zero _ _ hQ, ?_, hdet⟩
   rw [← LinearMap.ker_eq_bot, LinearMap.ker_eq_bot']
   intro x hx
-  have hv : (b.repr x : Fin r → ℂ) ᵥ* (dG).evalMat D Q ⇑b = 0 := by
+  have hv : Matrix.vecMul (b.repr x : Fin r → ℂ) ((dG).evalMat D Q ⇑b) = 0 := by
     funext k
     have h1 := congrFun hx k
     change (dG).lead D (Q k) x = 0 at h1
@@ -546,7 +545,8 @@ theorem xSigma_star_real (ν : ComplexFibreAnalyticDivisor C σ → ℝ) (hν : 
   have hr : finrank ℂ ((dG).L D) = r := by rw [finrank_eq_card_basis b, Fintype.card_fin]
   have hc := hν.lChain (xSigma_leadCompat (hSmooth := hSmooth) (Gr) hG hR) r D Q hinj hr hΩ hev ⇑b
   set T := D.support ∪ Finset.univ.image Q
-  have hw := xSigma_lChainWeight_eq (hSmooth := hSmooth) (Gr) hG hR T r D Q
+  have hw : (dG).lChainWeight r D Q = (∏ k, ∏ y ∈ T, Gr y (Q k) ^ (D y)) / triGreen (Gr) Q :=
+    xSigma_lChainWeight_eq (hSmooth := hSmooth) (Gr) hG hR T r D Q
     Finset.subset_union_left
     (fun k => Finset.mem_union_right _ (Finset.mem_image_of_mem _ (Finset.mem_univ _))) hinj hD
   rw [Finset.prod_congr rfl
@@ -578,7 +578,7 @@ def xSigmaT2Data (ν : ComplexFibreAnalyticDivisor C σ → ℝ) (hν : (dG).IsS
   orthonormal := hON
   vol := ENNReal.ofReal ((ν D * volAbs ⇑b) ^ 2) • volume
   v := fun Q => ν (D - ∑ k, Finsupp.single (Q k) 1) ^ 2
-  v_pos := fun Q _ => pow_pos (hν.pos _) 2
+  v_pos := fun _ _ => pow_pos (hν.pos _) 2
   theorem1 := fun Q hQ => congrArg (fun t => ENNReal.ofReal t • volume)
     (xSigma_star_real C σ hSmooth P A hConnected ν hν D hΩ b Q hQ)
 
@@ -623,6 +623,117 @@ theorem faltingsTheorem2_closed (ε : ℝ) (hε : 0 < ε) (c : ℝ) (hc : 0 < c)
   exact ⟨d₀, fun d hd r hr hrd ν hν hlow D hΩ b hmem hON => h d hd r hr hrd _
     (xSigma_star_v_lower C σ hSmooth P A hConnected ν hν D hΩ b hmem hON hc.le hlow)⟩
 
+/-- **Theorem 2 in the degree of `D`** (`d = deg D`, `g ≥ 1`): `r = h⁰(O(D)) = d + 1 − g` by
+Riemann–Roch (`Ω(D) = 0`), so `0 < r ≤ d` for `d ≥ max(d₀, g)`. -/
+theorem faltingsTheorem2_closed_deg (hg : 0 < complexFibreAnalyticGenus C σ hSmooth)
+    (ε : ℝ) (hε : 0 < ε) (c : ℝ) (hc : 0 < c) :
+    ∃ d₀ : ℕ, ∀ (D : ComplexFibreAnalyticDivisor C σ),
+      (d₀ : ℤ) ≤ complexFibreAnalyticDivisorDeg D →
+      ∀ (ν : ComplexFibreAnalyticDivisor C σ → ℝ) (hν : (dG).IsSystem ν),
+        (∀ E, finrank ℂ ((dG).L E) = 0 → finrank ℂ ((dG).Ω E) = 0 → c ≤ ν E) →
+        ∀ (hΩ : finrank ℂ ((dG).Ω D) = 0) {r : ℕ} (b : Basis (Fin r) ℂ ((dG).L D))
+          (hmem : ∀ j, MemLp (xSigmaUnitary C σ hSmooth P A hConnected D (b j).val) 2 μA)
+          (hON : FaltingsT2Orthonormal μA
+            fun j => xSigmaUnitary C σ hSmooth P A hConnected D (b j).val),
+          Real.exp (-(ε * (complexFibreAnalyticDivisorDeg D : ℝ) ^ 2)) ≤
+            faltingsT2Volume μA (Gr) (xSigmaT2Data C σ hSmooth P A hConnected ν hν D hΩ b hmem hON) := by
+  obtain ⟨d₀, h⟩ := faltingsTheorem2_closed C σ hSmooth P A hConnected ε hε c hc
+  refine ⟨max d₀ (complexFibreAnalyticGenus C σ hSmooth), fun D hD ν hν hlow hΩ r b hmem hON => ?_⟩
+  have hRR := (complexFibreAnalyticRiemannRoch_all C σ hSmooth D).2.2
+  change (finrank ℂ ((dG).L D) : ℤ) - finrank ℂ ((dG).Ω D) = _ at hRR
+  have hr : finrank ℂ ((dG).L D) = r := by rw [finrank_eq_card_basis b, Fintype.card_fin]
+  rw [hr, hΩ] at hRR
+  have hd0 : (0 : ℤ) ≤ complexFibreAnalyticDivisorDeg D := by
+    have : (0 : ℤ) ≤ (max d₀ (complexFibreAnalyticGenus C σ hSmooth) : ℕ) := Int.natCast_nonneg _
+    omega
+  obtain ⟨d, hd⟩ := Int.eq_ofNat_of_zero_le hd0
+  have hmax : (max d₀ (complexFibreAnalyticGenus C σ hSmooth) : ℤ) ≤ d := by rw [← hd]; exact_mod_cast hD
+  have h1 : d₀ ≤ d := by omega
+  have h2 : complexFibreAnalyticGenus C σ hSmooth ≤ d := by omega
+  have hcast : (complexFibreAnalyticDivisorDeg D : ℝ) = (d : ℝ) := by rw [hd]; rfl
+  rw [hcast]
+  exact h d h1 r (by omega) (by omega) ν hν hlow D hΩ b hmem hON
+
 end Closed
 
 end ArithCoh.Faltings.Theorem2
+
+/-! ### The lower bound of `ν` at general divisors `ΣP − Q` (D03 and compactness of `Jac`) -/
+
+namespace ArithCoh.Faltings.Noether
+
+open AlgebraicGeometry NumberField Module
+open ArithCoh.Curves ArithCoh.Archimedean ArithCoh.Theta ArithCoh.Theta.LambdaLine
+open ArithCoh.Faltings.RiemannRochConstruction ArithCoh.RelativeCanonical
+
+section MuArLower
+
+local instance faltingsT2ClosedMuArTopology {K : Type} [Field K] [NumberField K]
+    (C : ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ) :
+    TopologicalSpace (ComplexRationalPoint C σ) :=
+  complexRationalPointTopology C σ
+local instance faltingsT2ClosedMuArCompact {K : Type} [Field K] [NumberField K]
+    (C : ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ) :
+    CompactSpace (ComplexRationalPoint C σ) :=
+  complexRationalPoint_compactSpace C σ
+local instance faltingsT2ClosedMuArT2 {K : Type} [Field K] [NumberField K]
+    (C : ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ) :
+    T2Space (ComplexRationalPoint C σ) :=
+  complexRationalPoint_t2Space C σ
+
+variable {K : Type} [Field K] [NumberField K]
+  (C : LCIProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : SmoothOfRelativeDimension 1 (genericFibreMap C.toProjectiveFlatRelativeCurve))
+  (P : ComplexFibreFiniteFramePartition C.toProjectiveFlatRelativeCurve σ hSmooth
+    (SheafOfModules.unit C.X.ringCatSheaf))
+  (hGI : GeometricallyIrreducible (genericFibreMap C.toProjectiveFlatRelativeCurve))
+  (hg : 0 < complexFibreAnalyticGenus C.toProjectiveFlatRelativeCurve σ hSmooth)
+  (hConnected : PreconnectedSpace (ComplexRationalPoint C.toProjectiveFlatRelativeCurve σ))
+  [ConnectedSpace (ComplexRationalPoint C.toProjectiveFlatRelativeCurve σ)]
+  [Nonempty (ComplexRationalPoint C.toProjectiveFlatRelativeCurve σ)]
+
+local notation "C₀" => C.toProjectiveFlatRelativeCurve
+local notation "S₀" => complexFibrePartitionHolAtlas C.toProjectiveFlatRelativeCurve σ hSmooth P
+local notation "dAr" => xSigmaGreenInsertionData C.toProjectiveFlatRelativeCurve σ hSmooth P
+  (arakelovMuAr C σ hSmooth hGI hg) hConnected
+local notation "θN" p₀ => xSigmaThetaNormPic C.toProjectiveFlatRelativeCurve σ hSmooth P hConnected
+  (xSigmaMarkingD_riemannClassical C σ hSmooth P hg hConnected p₀)
+
+omit [ConnectedSpace (ComplexRationalPoint C.toProjectiveFlatRelativeCurve σ)] in
+/-- **`‖θ‖` is bounded on `Pic_{g−1}(X_σ)`**: it is continuous on the compact Jacobian. -/
+theorem xSigma_thetaNormPic_bdd (p₀ : ComplexRationalPoint C₀ σ) :
+    ∃ B : ℝ, 0 < B ∧ ∀ (Pt : Fin (genus (S₀)) → ComplexRationalPoint C₀ σ)
+      (Q : ComplexRationalPoint C₀ σ), (θN p₀) Pt Q ≤ B := by
+  haveI := hConnected
+  letI : Fact (IsSiegel (xSigmaMarkingD C₀ σ hSmooth P hConnected).periodMatrix) :=
+    ⟨(xSigmaMarkingD C₀ σ hSmooth P hConnected).isSiegel⟩
+  obtain ⟨B, hB⟩ := (isCompact_range
+    (continuous_thetaNormJac (xSigmaMarkingD C₀ σ hSmooth P hConnected).periodMatrix)).bddAbove
+  exact ⟨max B 1, lt_max_of_lt_right one_pos, fun Pt Q => le_max_of_le_left (hB ⟨_, rfl⟩)⟩
+
+/-- **`v` is bounded below at general divisors** (Faltings p.399: "as `v` comes from a metric on
+`O(−Θ)` it is bounded below by a positive constant"): for every Theorem-1 system `ν` at `G_{μ_Ar}`
+there is `c > 0` with `c ≤ ν(ΣP − Q)` for every `ΣP − Q` in general position. (D03:
+`ν₀(ΣP − Q) = exp(−δ/8)/‖θ‖(ΣP − Q)` for the normalized system, and `‖θ‖ ≤ B`.) -/
+theorem xSigma_nu_lower_general (p₀ : ComplexRationalPoint C₀ σ)
+    {ν : ComplexFibreAnalyticDivisor C₀ σ → ℝ} (hν : (dAr).IsSystem ν) :
+    ∃ c : ℝ, 0 < c ∧ ∀ (Pt : Fin (genus (S₀)) → ComplexRationalPoint C₀ σ)
+      (Q : ComplexRationalPoint C₀ σ),
+      FaltingsDeltaGeneral C₀ σ (genus (S₀)) (θN p₀)
+        (detNormXSigma C σ hSmooth P hGI hg hConnected) Pt Q →
+      c ≤ ν (∑ j, Finsupp.single (Pt j) 1 - Finsupp.single Q 1) := by
+  obtain ⟨ν₀, hν₀, hn₀⟩ := xSigma_exists_normalized_system C σ hSmooth P hGI hg hConnected
+  obtain ⟨c₁, hc₁, hc⟩ := hν₀.unique hν
+  obtain ⟨B, hB, hθ⟩ := xSigma_thetaNormPic_bdd C σ hSmooth P hg hConnected p₀
+  set e := Real.exp (-(FaltingsDeltaSpec.delta
+    (faltingsDeltaSpecXSigma_riemann C σ hSmooth P hGI hg hConnected p₀)) / 8)
+  refine ⟨c₁ * (e * B⁻¹), by positivity, fun Pt Q hgen => ?_⟩
+  rw [hc, xSigma_D03_riemann C σ hSmooth P hGI hg hConnected p₀ hν₀ hn₀ Pt Q hgen]
+  have hpos : 0 < (θN p₀) Pt Q := hgen.1
+  have : B⁻¹ ≤ ((θN p₀) Pt Q)⁻¹ := inv_anti₀ hpos (hθ Pt Q)
+  have he : 0 < e := Real.exp_pos _
+  exact mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left this he.le) hc₁.le
+
+end MuArLower
+
+end ArithCoh.Faltings.Noether

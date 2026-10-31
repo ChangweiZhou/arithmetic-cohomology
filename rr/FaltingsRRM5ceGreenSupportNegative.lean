@@ -23,7 +23,7 @@ set_option autoImplicit false
 set_option quotPrecheck false
 open AlgebraicGeometry CategoryTheory NumberField Set Filter TopologicalSpace
 open ArithCoh.Curves ArithCoh.RelativeCanonical ArithCoh.Archimedean ArithCoh.Faltings
-open ArithCoh.Archimedean.AffineSchemePoint
+open ArithCoh.Archimedean.AffineSchemePoint ArithCoh.Faltings.RootCoordinateRefinement
 open scoped Classical BigOperators Topology
 
 local macro "snLines%" n:ident : term =>
@@ -295,6 +295,92 @@ theorem m5ce_norm_continuousAt_of_factor {X : Type*} [TopologicalSpace X] (y : X
       exact lt_irrefl _ this
     rw [mul_assoc, mul_comm (L q) (T q), mul_div_mul_left _ _ hT]
 
+
+/-! ### (RY) the ratio lemma on `X_σ` -/
+
+section Ratio
+variable {K : Type} [Field K] [NumberField K] (C : ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : SmoothOfRelativeDimension 1 (genericFibreMap C))
+
+local instance m5ceSNTopologyR : TopologicalSpace (ComplexRationalPoint C σ) :=
+  complexRationalPointTopology C σ
+
+variable (F : (complexFibre C σ).Modules)
+  (coord : ∀ q : ComplexRationalPoint C σ, GeometricComplexPointFibre F q.val ≃ₗ[ℂ] ℂ)
+  (coef : ComplexRationalPoint C σ → ℝ)
+
+theorem m5ce_range_of_mem (V : (complexFibre C σ).Opens) (q : ComplexRationalPoint C σ)
+    (h : q.val default ∈ V) : Set.range q.val ⊆ (V : Set (complexFibre C σ)) := by
+  rintro _ ⟨u, rfl⟩
+  rw [Subsingleton.elim u default]
+  exact h
+
+/-- The Green norm of the point values of a section `S ∈ Γ(F, V)` on `X_σ` (`0` off `V`). -/
+def m5ceFibreNorm (V : (complexFibre C σ).Opens) (S : Γ(F, V)) (q : ComplexRationalPoint C σ) : ℝ :=
+  if h : q.val default ∈ V then
+    ‖coord q (geometricComplexPointSection F q.val V (m5ce_range_of_mem C σ V q h) S)‖ / coef q
+  else 0
+
+include hSmooth in
+/-- **(RY) Ratio lemma.** If one section `S₀` with `S₀(y) ≠ 0` has a Green norm continuous at
+`y`, so has every section near `y`. -/
+theorem m5ce_fibreNorm_continuousAt_of_frame (hF : LocallyRankOne F)
+    (y : ComplexRationalPoint C σ) (V₀ : (complexFibre C σ).Opens) (S₀ : Γ(F, V₀))
+    (hy₀ : y.val default ∈ V₀)
+    (hS₀ : geometricComplexPointSection F y.val V₀ (m5ce_range_of_mem C σ V₀ y hy₀) S₀ ≠ 0)
+    (hc₀ : ContinuousAt (m5ceFibreNorm C σ F coord coef V₀ S₀) y)
+    (V : (complexFibre C σ).Opens) (S : Γ(F, V)) (hy : y.val default ∈ V) :
+    ContinuousAt (m5ceFibreNorm C σ F coord coef V S) y := by
+  obtain ⟨V₁, hyV₁, ⟨B⟩⟩ := ArithCoh.SerreLambda.localFrames_of_locallyRankOne F hF (y.val default)
+  let W := V₀ ⊓ V ⊓ V₁
+  have hW0 : W ≤ V₀ := inf_le_left.trans inf_le_left
+  have hWV : W ≤ V := inf_le_left.trans inf_le_right
+  have hW1 : W ≤ V₁ := inf_le_right
+  have hyW : y.val default ∈ W := ⟨⟨hy₀, hy⟩, hyV₁⟩
+  let g : Γ(complexFibre C σ, W) := B.e W hW1 (F.presheaf.map (homOfLE hWV).op S)
+  let g₀ : Γ(complexFibre C σ, W) := B.e W hW1 (F.presheaf.map (homOfLE hW0).op S₀)
+  -- coordinates read in the frame `B`
+  have hread : ∀ q : ComplexRationalPoint C σ, ∀ hq : q.val default ∈ W,
+      actualPointCoordinates F q.val V₁ (m5cePointLift q.val V₁
+          ((m5ce_range_of_mem C σ W q hq).trans hW1))
+          (m5cePointLift_fac q.val V₁ ((m5ce_range_of_mem C σ W q hq).trans hW1)) B
+          (geometricComplexPointSection F q.val V
+            ((m5ce_range_of_mem C σ W q hq).trans hWV) S) = RR.m5cePointEval W g q ∧
+      actualPointCoordinates F q.val V₁ (m5cePointLift q.val V₁
+          ((m5ce_range_of_mem C σ W q hq).trans hW1))
+          (m5cePointLift_fac q.val V₁ ((m5ce_range_of_mem C σ W q hq).trans hW1)) B
+          (geometricComplexPointSection F q.val V₀
+            ((m5ce_range_of_mem C σ W q hq).trans hW0) S₀) = RR.m5cePointEval W g₀ q := by
+    intro q hq
+    rw [RR.m5cePointEval_of_mem W g q hq (m5ce_range_of_mem C σ W q hq),
+      RR.m5cePointEval_of_mem W g₀ q hq (m5ce_range_of_mem C σ W q hq)]
+    exact ⟨arakelovPointCoordinates_section F q.val V₁ V W hW1 hWV _ _
+        (m5ce_range_of_mem C σ W q hq) B S,
+      arakelovPointCoordinates_section F q.val V₁ V₀ W hW1 hW0 _ _
+        (m5ce_range_of_mem C σ W q hq) B S₀⟩
+  have hg₀y : RR.m5cePointEval W g₀ y ≠ 0 := by
+    rw [← (hread y hyW).2]
+    exact (LinearEquiv.map_ne_zero_iff _).mpr hS₀
+  have hWo : IsOpen {q : ComplexRationalPoint C σ | q.val default ∈ W} :=
+    complexRationalPoint_isOpen_preimage_open C σ W
+  have hgc := m5ce_pointEval_continuousAt C σ hSmooth W g y hyW
+  have hg₀c := m5ce_pointEval_continuousAt C σ hSmooth W g₀ y hyW
+  have hH : ContinuousAt (fun q => m5ceFibreNorm C σ F coord coef V₀ S₀ q *
+      (‖RR.m5cePointEval W g q‖ / ‖RR.m5cePointEval W g₀ q‖)) y :=
+    hc₀.mul (hgc.norm.div hg₀c.norm (norm_ne_zero_iff.mpr hg₀y))
+  refine hH.congr ?_
+  filter_upwards [hWo.mem_nhds hyW, hg₀c.eventually_ne hg₀y] with q hq hq0
+  obtain ⟨h1, h2⟩ := hread q hq
+  unfold m5ceFibreNorm
+  rw [dif_pos (hW0 hq), dif_pos (hWV hq)]
+  have hr := RR.m5ce_coord_ratio (coord q) _ (geometricComplexPointSection F q.val V
+    ((m5ce_range_of_mem C σ W q hq).trans hWV) S) _ (h2.trans_ne hq0)
+  rw [h1, h2] at hr
+  rw [hr, norm_mul, norm_div]
+  ring
+
+end Ratio
+
 /-! ### The Green norm of point values of a section -/
 
 section DatumNorm
@@ -321,6 +407,50 @@ theorem m5ceDatumNorm_of_mem (M : C.X.Modules)
         RR.PointGreenDatum.coefficient C σ (d q) := by
   unfold m5ceDatumNorm
   rw [dif_pos h]
+
+/-- The X-level Green norm is the fibre Green norm of the pulled-back section. -/
+theorem m5ceDatumNorm_eq_fibreNorm (M : C.X.Modules)
+    (d : ∀ q : ComplexRationalPoint C σ, RR.PointGreenDatum C σ M q)
+    (U : C.X.Opens) (s : Γ(M, U)) :
+    m5ceDatumNorm C σ M d U s = m5ceFibreNorm C σ ((Scheme.Modules.pullback (complexFibreι C σ)).obj M)
+      (fun q => RR.PointGreenDatum.coordinate C σ (d q))
+      (fun q => RR.PointGreenDatum.coefficient C σ (d q)) (complexFibreι C σ ⁻¹ᵁ U)
+      (((Scheme.Modules.pullbackPushforwardAdjunction (complexFibreι C σ)).unit.app M).app U s) := by
+  funext q
+  unfold m5ceDatumNorm m5ceFibreNorm
+  by_cases h : RR.arakelovComplexPointCenter C σ q ∈ U
+  · rw [dif_pos h, dif_pos ((RR.arakelovCenter_mem_iff C σ q U).mpr h)]
+  · rw [dif_neg h, dif_neg (fun h' => h ((RR.arakelovCenter_mem_iff C σ q U).mp h'))]
+
+/-- **Continuity of the Green metric of `M` at `y`**: the Green norm of every section of
+`ι^* M` near `y` is continuous at `y`. -/
+def M5ceGreenContinuousAt (M : C.X.Modules)
+    (d : ∀ q : ComplexRationalPoint C σ, RR.PointGreenDatum C σ M q)
+    (y : ComplexRationalPoint C σ) : Prop :=
+  letI := complexRationalPointTopology C σ
+  ∀ (V : (complexFibre C σ).Opens)
+    (S : Γ((Scheme.Modules.pullback (complexFibreι C σ)).obj M, V)), y.val default ∈ V →
+    ContinuousAt (m5ceFibreNorm C σ ((Scheme.Modules.pullback (complexFibreι C σ)).obj M)
+      (fun q => RR.PointGreenDatum.coordinate C σ (d q))
+      (fun q => RR.PointGreenDatum.coefficient C σ (d q)) V S) y
+
+/-- **One frame suffices** (from (RY)): a section `s` of `M` near the centre of `y`, with
+`pv_y s ≠ 0` and Green norm continuous at `y`, gives `M5ceGreenContinuousAt M d y`. -/
+theorem m5ce_greenContinuousAt_of_frame (hSmooth : SmoothOfRelativeDimension 1 (genericFibreMap C))
+    (M : C.X.Modules) (hM : LocallyRankOne M)
+    (d : ∀ q : ComplexRationalPoint C σ, RR.PointGreenDatum C σ M q)
+    (y : ComplexRationalPoint C σ) (U : C.X.Opens)
+    (hyU : RR.arakelovComplexPointCenter C σ y ∈ U) (s : Γ(M, U))
+    (hs : m5cePv (complexFibreι C σ) y.val M U (m5ce_range_of_center C σ U y hyU) s ≠ 0)
+    (hc : letI := complexRationalPointTopology C σ
+      ContinuousAt (m5ceDatumNorm C σ M d U s) y) :
+    M5ceGreenContinuousAt C σ M d y := by
+  letI := complexRationalPointTopology C σ
+  intro V S hy
+  rw [m5ceDatumNorm_eq_fibreNorm] at hc
+  exact m5ce_fibreNorm_continuousAt_of_frame C σ hSmooth _ _ _
+    (pullback_locallyRankOne (complexFibreι C σ) M hM) y _ _
+    ((RR.arakelovCenter_mem_iff C σ y U).mpr hyU) hs hc V S hy
 
 end DatumNorm
 
