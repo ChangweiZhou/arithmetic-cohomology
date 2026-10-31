@@ -424,3 +424,31 @@ Remaining for T7: restating holomorphy as `ContMDiff` for `atlasChartedSpace` (b
   (iv) The second term sums to 0 because `Σᵢ ρᵢ = 1`. To compare charts this needs the 2-form change of variables
       `J(F∘τ, G∘τ) = |τ'|² J(F, G)∘τ`, with the Jacobian argument of `PartitionIndependence.lean`.
 - **H1, H4:** superseded by D1–D2 (rev 5).
+
+### Status (follow-up 5, theta lane, 2026-10-31)
+
+Built (lb.sh "Build completed successfully"; axioms only propext/Classical.choice/Quot.sound, audited in `Theta/AuditM8a.lean`):
+- **H2 global: done.** `Theta/Surface/Stokes.lean` (5 s). `jac F G = ∂ₓF∂ᵧG − ∂ᵧF∂ₓG`; `jac_comp` (`J(F∘τ,G∘τ) = |τ'|² J(F,G)∘τ`),
+  `jac_mul_right`, `jac_sum_right`, `jac_congr`; `integral_jac_eq_zero_of_contDiffOn` (planar Stokes with `F` only `C²` on an open
+  `U ⊇ tsupport G`, bump cut-off); `atlasIsManifoldReal : IsManifold 𝓘(ℝ, ℂ) ∞ M`; `ChartSmooth S f`, `chartSmooth_of_contMDiff`;
+  `SmoothChartPartition S`, `exists_smoothChartPartition` (Mathlib smooth partitions); `chartExt`/`chartExt_spec` (extension by 0);
+  `setIntegral_density_change` (2-form densities `hᵢ = |τ'|² hⱼ∘τ`); `integrableOn_target_of_vanish`;
+  `sum_integral_cutoff_jac_eq_zero` (generic family ρ) and **`wedgeIntegral_eq_zero : wedgeIntegral S P f g = 0`** (`∫_M df∧dg = 0`).
+- **H1 (optional after rev 5) and the Hilbert part of H4: built anyway.** `Theta/Surface/L2Forms.lean` (14 s): encoding
+  `α = Re(f dz)` (real 1-forms carry the cocycle `τ'`, `⋆ = −i`); scoped instance `atlasFintype`; `L2Ambient`, `L2Cocycle`, `L2Forms`;
+  `ae_comp_transition`; `isClosed_L2Forms`, instance `L2Forms.completeSpace`; `integrableOn_density_change`,
+  `memLp_chart_of_cocycle` (continuous cocycle forms are L², conformal invariance); `L2Forms.mk'`, `holToL2`; `dCoeff`,
+  `dCoeff_chart_change`, `exactForm`, `exactL2`, `coexactL2`, `l2Inner`; `re_l2Inner_exactForm_star` (`⟨df, ⋆dg⟩ = 0`).
+  `Theta/Surface/HodgeDecomposition.lean` (4 s): `exists_unique_orthogonal_decomposition` (`V = E ⊕ F ⊕ (E⊔F)ᗮ` for `E ⟂ F`).
+  Not done (superseded by rev 5, so left): an InnerProductSpace on L2Forms with the intrinsic `l2Inner` (needs the coercivity
+  `‖aᵢ‖² ≤ Σⱼ ∫ρⱼ|aⱼ|²`, via an a.e.-cocycle version of `setIntegral_density_change` with density `ρⱼ·1_{Uᵢ}·|a|²`), and `H ≅ holForms`.
+
+**MT5D continuation note (not started; next worker start here).**
+- D4 is the core. It needs the global Stokes in the form `∫_δ dφ = 0` for closed chains and `∫_M dφ ∧ σ`-type pairings;
+  `Stokes.lean` gives `wedgeIntegral_eq_zero` for globally smooth `f, g` and the chart tools (`chartExt_spec`,
+  `setIntegral_density_change`, `jac_chart_change`, `comp_symm_eventually_zero`) reusable for a collar construction.
+  Suggested first file `Theta/Surface/PoincareDual.lean`: for an `EmbeddedLoop` γ, a smooth real `RealForm` σ_γ = d(χ) on the collar
+  minus its jump (χ a smooth step across γ), closedness `RealForm.IsClosedForm`, and `chainPeriod δ σ_γ` = intersection number.
+  The cleanest Lean route for the intersection count is probably to *define* the dual forms only for the marking loops and prove
+  `RealForm.chainPeriod (m.a j).chain σ_{b i} = δᵢⱼ` etc. directly from the local collar model, not general δ·γ.
+- D2/D3/D5 consume Arch/ComplexFibre* files (X_σ). Build them with lb.sh if needed (do not edit them).
