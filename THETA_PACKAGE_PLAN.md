@@ -1083,3 +1083,20 @@ with both integral forces `det E = ±1`. So the only remaining input for the pri
 integral classes (`∫ α_χ ∧ α_ψ ∈ ℤ` for ℤ-valued characters), e.g. by the degree route of follow-up 10 (B). The chord duals `J_Γ/2π`
 are integral Poincaré duals (`∫ (J_Γ/2π) ∧ β = ∫_Γ β` for closed β via Hodge + Stokes), but they only show that PD lands in
 `Hom(Λ, ℤ)`; surjectivity of PD is exactly L3′.
+
+### Design (follow-up 20, theta lane): L3′ via cup integrality — simplified degree route (not yet built)
+
+Goal: `∫_M α_χ ∧ α_ψ ∈ ℤ` for the character forms of ℤ-valued characters (then `det E · det Q = ±1`, so L3′).
+1. *Potentials.* By Hodge `α_χ = Re(f dz) + dφ`; on a chart disc `Re G + φ` (G a holomorphic primitive, `isExactOn_ball`) is a local
+   primitive. The chain potential `Φ_χ(p) = ∫_{p₀}^{p} α_χ` (any chart chain, as `rePotential`) is well defined mod ℤ (integral periods).
+   For a ℤ²-periodic smooth `h : ℝ² → ℝ`, `hF := h(Φ_χ, Φ_ψ)` is a well-defined smooth function on M.
+2. *No Stokes on T² needed.* If `∫_{[0,1]²} h = 0` then `h = ∂₁A + ∂₂B` with periodic smooth `A, B` (explicit:
+   `A(x,y) = ∫₀ˣ h̄`, `h̄(x) = ∫₀¹ h(x,s) ds`, `B(x,y) = ∫₀ʸ (h(x,s) − h̄(x)) ds`), and pointwise
+   `(∂₁A + ∂₂B)∘F · cw(α_χ, α_ψ) = cw(d(A∘F), α_ψ) − cw(d(B∘F), α_χ)`, whose integral vanishes by `formWedge_dForm_eq_zero`.
+   Hence `Q(χ,ψ) = ∫_M (h∘F) · α_χ∧α_ψ` for every periodic `h` with `∫ h = 1` (weighted `formWedge`).
+3. *Degree.* Take `h` a bump of mass 1 near a regular value `y` of `F = (Φ_χ, Φ_ψ) mod ℤ²` (chart-wise Sard:
+   `MeasureTheory.addHaar_image_eq_zero_of_det_fderivWithin_eq_zero` on local lifts, countably many ℤ²-translates); `F⁻¹(y)` finite
+   (compact, inverse function theorem `HasStrictFDerivAt.toOpenPartialHomeomorph`), disjoint sheets `U_x`; on each sheet
+   `∫ h(F) det DF = sign_x ∫ h` (`integral_image_eq_integral_abs_det_fderiv_smul`, constant sign on the sheet), after moving the partition
+   contributions of `U_x` into one chart (`setIntegral_density_change`). So `Q(χ,ψ) = Σ_x sign_x ∈ ℤ`.
+Estimated 1.5–2.5k lines (step 2 ≈ 0.4k, step 1 ≈ 0.4k, step 3 ≈ 1–1.5k).
