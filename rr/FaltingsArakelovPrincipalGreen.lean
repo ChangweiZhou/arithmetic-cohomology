@@ -258,4 +258,189 @@ theorem arakelovLogExpansion_of_local (F : Pt → ℝ) (D : Pt →₀ ℤ) (Z : 
 
 end OnePlace
 
+/-! ### All places: Green's expansion of `log |f|_w` -/
+
+section MultiPlace
+variable (C : ProjectiveFlatRelativeCurve K) [IsIntegral C.X]
+  (hregular : ∀ y : C.X,
+    ((IsLocalRing.maximalIdeal (C.X.presheaf.stalk y)).spanFinrank : WithBot ℕ∞) =
+      ringKrullDim (C.X.presheaf.stalk y))
+  (hdim : ∀ y : C.X, ringKrullDim (C.X.presheaf.stalk y) ≤ 2)
+  (hSmooth : SmoothOfRelativeDimension 1 (genericFibreMap C))
+
+local instance arakelovPrincipalGreenTopologyW (w : InfinitePlace K) :
+    TopologicalSpace (ComplexRationalPoint C w.embedding) :=
+  complexRationalPointTopology C w.embedding
+local instance arakelovPrincipalGreenMeasurableSpaceW (w : InfinitePlace K) :
+    MeasurableSpace (ComplexRationalPoint C w.embedding) :=
+  borel (ComplexRationalPoint C w.embedding)
+
+variable
+  (P : ∀ w : InfinitePlace K, ComplexFibreFiniteFramePartition C w.embedding hSmooth
+    (SheafOfModules.unit C.X.ringCatSheaf))
+  (A : ∀ w : InfinitePlace K, ComplexFibreSmoothAreaDensity C w.embedding hSmooth
+    (SheafOfModules.unit C.X.ringCatSheaf))
+  (hConnected : ∀ w : InfinitePlace K, PreconnectedSpace (ComplexRationalPoint C w.embedding))
+
+/-- The ordered complex points `q_w` of a prime (empty for a vertical prime). -/
+def arakelovPrimePoints (q : RR.Prime C) (w : InfinitePlace K) :
+    List (ComplexRationalPoint C w.embedding) :=
+  if hq : (C.f q.1).asIdeal = ⊥ then
+    letI : IsIntegral (RR.horizontalCartier C hregular hdim q hq).D :=
+      RR.horizontalCartier_isIntegral C hregular hdim q hq
+    primeHorizontalOrderedPoints C (RR.horizontalCartier C hregular hdim q hq) w.embedding
+  else []
+
+/-- `div f` on `X_w`: `Σ_q ord_q(f) · Σ_{x ∈ q_w} x`. -/
+def arakelovPrincipalComplexDivisor (f : C.X.functionFieldˣ) (w : InfinitePlace K) :
+    ComplexRationalPoint C w.embedding →₀ ℤ :=
+  ∑ q ∈ (actualRRFiniteOrdDivisor C hregular f).support,
+    actualRRFiniteOrdDivisor C hregular f q •
+      ((arakelovPrimePoints C hregular hdim q w).map fun x => Finsupp.single x (1 : ℤ)).sum
+
+/-- All complex points of the primes in the support of `div f`. -/
+def arakelovPrincipalPointSet (f : C.X.functionFieldˣ) (w : InfinitePlace K) :
+    Finset (ComplexRationalPoint C w.embedding) :=
+  (actualRRFiniteOrdDivisor C hregular f).support.biUnion fun q =>
+    (arakelovPrimePoints C hregular hdim q w).toFinset
+
+/-- **The local Prop.** At every `w`, `log |f|_w − Σ_q ord_q(f) Σ_{x∈q_w} log G_w(x,·)` agrees,
+off the points of `div f`, with a real smooth scalar `s` with `Δ_F s = 0`. (Locally
+`f = z^n u` in a chart with `n` the stalk order, `log G_w(x,·) = log |z − z(x)| + smooth`, and
+both sides are harmonic off the points since `deg (div f)_w = 0`.) -/
+def ArakelovPrincipalLocalStructure (f : C.X.functionFieldˣ) : Prop :=
+  ∀ w : InfinitePlace K, ∃ s : complexFibreSmoothScalarSubmodule C w.embedding hSmooth,
+    (∀ y, (s.val y).im = 0) ∧
+    complexFibreSmoothScalarFaltingsLaplacian C w.embedding hSmooth (A w) s = 0 ∧
+    ∀ y ∉ arakelovPrincipalPointSet C hregular hdim f w,
+      arakelovLogAbs C w.embedding (f : C.X.functionField) y =
+        arakelovGreenLogNorm C w.embedding hSmooth (P w) (A w) (hConnected w)
+          (arakelovPrincipalComplexDivisor C hregular hdim f w) y + (s.val y).re
+
+/-- **Green's expansion, pointwise**: off the points of `div f`,
+`log |f|_w = Σ_q ord_q(f) Σ_{x ∈ q_w} log G_w(x, ·) − c_w(f)`. -/
+theorem arakelovPrincipal_greenExpansion_pointwise (f : C.X.functionFieldˣ)
+    (hL : ArakelovPrincipalLocalStructure C hregular hdim hSmooth P A hConnected f)
+    (w : InfinitePlace K) (y : ComplexRationalPoint C w.embedding)
+    (hy : y ∉ arakelovPrincipalPointSet C hregular hdim f w) :
+    arakelovLogAbs C w.embedding (f : C.X.functionField) y =
+      arakelovGreenLogNorm C w.embedding hSmooth (P w) (A w) (hConnected w)
+          (arakelovPrincipalComplexDivisor C hregular hdim f w) y -
+        arakelovPrincipalFibreCoeff C hSmooth P A f w := by
+  obtain ⟨s, hs, hΔ, hF⟩ := hL w
+  rw [arakelovLogExpansion_of_local C w.embedding hSmooth (P w) (A w) (hConnected w) _ _ _ s hs
+    hΔ hF y hy]
+  unfold arakelovPrincipalFibreCoeff
+  ring
+
+/-- `Σ_P n_P log G(P, y)` for `div f` on `X_w`. -/
+theorem arakelovGreenLogNorm_principalComplexDivisor (f : C.X.functionFieldˣ)
+    (w : InfinitePlace K) (y : ComplexRationalPoint C w.embedding) :
+    arakelovGreenLogNorm C w.embedding hSmooth (P w) (A w) (hConnected w)
+        (arakelovPrincipalComplexDivisor C hregular hdim f w) y =
+      ∑ q ∈ (actualRRFiniteOrdDivisor C hregular f).support,
+        ((actualRRFiniteOrdDivisor C hregular f q : ℤ) : ℝ) *
+          ((arakelovPrimePoints C hregular hdim q w).map fun x =>
+            Real.log (complexFibreMultiplicativeGreen C w.embedding hSmooth (P w) (A w)
+              (hConnected w) x y)).sum := by
+  let φ : (ComplexRationalPoint C w.embedding →₀ ℤ) →+ ℝ := AddMonoidHom.mk'
+    (fun D => arakelovGreenLogNorm C w.embedding hSmooth (P w) (A w) (hConnected w) D y)
+    (fun a b => arakelovGreenLogNorm_add C w.embedding hSmooth (P w) (A w) (hConnected w) a b y)
+  change φ _ = _
+  unfold arakelovPrincipalComplexDivisor
+  rw [map_sum]
+  refine Finset.sum_congr rfl fun q _ => ?_
+  rw [map_zsmul, zsmul_eq_mul, map_list_sum, List.map_map]
+  congr 2
+  refine List.map_congr_left fun x _ => ?_
+  exact arakelovGreenLogNorm_single C w.embedding hSmooth (P w) (A w) (hConnected w) x y
+
+/-- The Green intersection as a sum over `y ∈ p_w`, `x ∈ q_w` of `g_w(x, y)` (reciprocity). -/
+theorem arakelovPrimeGreenIntersection_eq_points (p q : RR.Prime C) (hp : (C.f p.1).asIdeal = ⊥)
+    (w : InfinitePlace K) :
+    actualRRPrimeGreenIntersection C hregular hdim hSmooth P A hConnected p q w =
+      ((arakelovPrimePoints C hregular hdim p w).map fun y =>
+        ((arakelovPrimePoints C hregular hdim q w).map fun x =>
+          (complexFibreNormalizedLogPotential C w.embedding hSmooth (P w) (A w) (hConnected w)
+            x y).re).sum).sum := by
+  unfold actualRRPrimeGreenIntersection
+  rw [dif_pos hp]
+  by_cases hq : (C.f q.1).asIdeal = ⊥
+  · rw [dif_pos hq]
+    simp only [arakelovPrimePoints, dif_pos hp, dif_pos hq]
+    refine congrArg List.sum (List.map_congr_left fun y _ => ?_)
+    refine congrArg List.sum (List.map_congr_left fun x _ => ?_)
+    by_cases hxy : y = x
+    · subst hxy; rfl
+    · exact congrArg Complex.re (complexFibreNormalizedLogPotential_reciprocity C w.embedding
+        hSmooth (P w) (A w) (hConnected w) y x hxy)
+  · rw [dif_neg hq]
+    simp only [arakelovPrimePoints, dif_neg hq, List.map_nil, List.sum_nil]
+    simp
+
+omit [IsIntegral C.X] in
+theorem arakelovList_sum_sub {α ι : Type*} (S : Finset ι) (a : ι → ℝ) (g : ι → α → ℝ) (c : ℝ)
+    (l : List α) :
+    (l.map fun y => (∑ q ∈ S, a q * g q y) - c).sum =
+      ∑ q ∈ S, a q * (l.map (g q)).sum - l.length * c := by
+  induction l with
+  | nil => simp
+  | cons y l ih =>
+      simp only [List.map_cons, List.sum_cons, ih, List.length_cons, Nat.cast_add, Nat.cast_one,
+        mul_add, Finset.sum_add_distrib]
+      ring
+
+/-- **`ArakelovPrincipalGreenExpansion` from the local Prop**, given that `#p_w = deg p` and
+that the points of a horizontal prime off the support of `div f` are not among the points of
+`div f` on `X_w`. -/
+theorem arakelovPrincipal_greenExpansion_of_local (f : C.X.functionFieldˣ)
+    (hL : ArakelovPrincipalLocalStructure C hregular hdim hSmooth P A hConnected f)
+    (hcount : ∀ (p : RR.Prime C), (C.f p.1).asIdeal = ⊥ → ∀ w : InfinitePlace K,
+      ((arakelovPrimePoints C hregular hdim p w).length : ℝ) =
+        RR.primeGenericDegree C hregular hdim p)
+    (hdisj : ∀ (p : RR.Prime C), (C.f p.1).asIdeal = ⊥ →
+      p ∉ (actualRRFiniteOrdDivisor C hregular f).support → ∀ (w : InfinitePlace K),
+        ∀ y ∈ arakelovPrimePoints C hregular hdim p w,
+          y ∉ arakelovPrincipalPointSet C hregular hdim f w) :
+    ArakelovPrincipalGreenExpansion C hregular hdim hSmooth P A hConnected f := by
+  intro p hp hpf w
+  have hLp : arakelovPrimePoints C hregular hdim p w =
+      (letI : IsIntegral (RR.horizontalCartier C hregular hdim p hp).D :=
+        RR.horizontalCartier_isIntegral C hregular hdim p hp
+      primeHorizontalOrderedPoints C (RR.horizontalCartier C hregular hdim p hp) w.embedding) :=
+    dif_pos hp
+  have hsum : arakelovPrincipalPointLogSum C hregular hdim f p hp w =
+      ((arakelovPrimePoints C hregular hdim p w).map fun y =>
+        arakelovLogAbs C w.embedding (f : C.X.functionField) y).sum := by
+    rw [hLp]; rfl
+  have hpt : ∀ y ∈ arakelovPrimePoints C hregular hdim p w,
+      arakelovLogAbs C w.embedding (f : C.X.functionField) y =
+        (∑ q ∈ (actualRRFiniteOrdDivisor C hregular f).support,
+          (-((actualRRFiniteOrdDivisor C hregular f q : ℤ) : ℝ)) *
+            ((arakelovPrimePoints C hregular hdim q w).map fun x =>
+              (complexFibreNormalizedLogPotential C w.embedding hSmooth (P w) (A w)
+                (hConnected w) x y).re).sum) -
+          arakelovPrincipalFibreCoeff C hSmooth P A f w := by
+    intro y hy
+    have hyZ := hdisj p hp hpf w y hy
+    rw [arakelovPrincipal_greenExpansion_pointwise C hregular hdim hSmooth P A hConnected f hL w y
+      hyZ, arakelovGreenLogNorm_principalComplexDivisor]
+    congr 1
+    refine Finset.sum_congr rfl fun q hq => ?_
+    rw [neg_mul, ← mul_neg]
+    congr 1
+    rw [← List.sum_map_neg]
+    refine congrArg List.sum (List.map_congr_left fun x hx => ?_)
+    have hxy : y ≠ x := by
+      rintro rfl
+      exact hyZ (Finset.mem_biUnion.mpr ⟨q, hq, List.mem_toFinset.mpr hx⟩)
+    rw [complexFibreMultiplicativeGreen_apply_of_ne C w.embedding hSmooth (P w) (A w)
+      (hConnected w) x y hxy, Real.log_exp]
+  rw [hsum, List.map_congr_left hpt, arakelovList_sum_sub, hcount p hp w]
+  simp only [arakelovPrimeGreenIntersection_eq_points C hregular hdim hSmooth P A hConnected p _ hp w]
+  simp only [neg_mul, Finset.sum_neg_distrib]
+  ring
+
+end MultiPlace
+
 end ArithCoh.Faltings.RR
