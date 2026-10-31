@@ -130,4 +130,51 @@ theorem integral_jac_eq_zero_of_contDiffOn {U : Set ℂ} (hU : IsOpen U) {F G : 
   simp_rw [heq]
   exact integral_dx_dy_sub_dy_dx_eq_zero hF' hG hGc
 
+/-! ### The real smooth structure and smooth chart partitions -/
+
+variable {M : Type u} [TopologicalSpace M] (S : FiniteHolAtlas M)
+
+/-- The charts of a finite holomorphic atlas also make `M` a real smooth manifold. -/
+theorem atlasIsManifoldReal :
+    letI := atlasChartedSpace S
+    IsManifold 𝓘(ℝ, ℂ) ∞ M := by
+  letI := atlasChartedSpace S
+  apply isManifold_of_contDiffOn 𝓘(ℝ, ℂ) ∞ M
+  rintro _ _ ⟨i, rfl⟩ ⟨j, rfl⟩
+  have h := (groupoid_contDiff (S.holo i j)).restrict_scalars ℝ
+  simpa only [modelWithCornersSelf_coe, modelWithCornersSelf_coe_symm,
+    Function.comp_id, Function.id_comp, preimage_id, Set.range_id, inter_univ] using h
+
+/-- `f : M → ℝ` is smooth in every chart of the atlas. -/
+def ChartSmooth (f : M → ℝ) : Prop :=
+  ∀ i, ContDiffOn ℝ ∞ (f ∘ (S.chart i).symm) (S.chart i).target
+
+/-- Smooth functions for the real manifold structure are smooth in every chart. -/
+theorem chartSmooth_of_contMDiff {f : M → ℝ}
+    (hf : letI := atlasChartedSpace S; ContMDiff 𝓘(ℝ, ℂ) 𝓘(ℝ) ∞ f) : ChartSmooth S f := by
+  letI := atlasChartedSpace S
+  haveI := atlasIsManifoldReal S
+  intro i
+  have he : S.chart i ∈ IsManifold.maximalAtlas 𝓘(ℝ, ℂ) ∞ M :=
+    IsManifold.subset_maximalAtlas ⟨i, rfl⟩
+  have h := (contMDiffOn_iff_of_mem_maximalAtlas' he
+    (IsManifold.chart_mem_maximalAtlas (I := 𝓘(ℝ)) (n := ∞) (0 : ℝ)) subset_rfl
+    (mapsTo_univ _ _)).1 hf.contMDiffOn
+  simpa [OpenPartialHomeomorph.extend_coe, OpenPartialHomeomorph.extend_coe_symm,
+    (S.chart i).image_source_eq_target] using h
+
+/-- A partition of unity subordinate to the charts whose functions are smooth. -/
+structure SmoothChartPartition extends ChartPartition S where
+  smooth : ∀ i, ChartSmooth S (toPartitionOfUnity i)
+
+/-- Smooth chart partitions exist (Mathlib's smooth partitions of unity). -/
+theorem exists_smoothChartPartition [CompactSpace M] [T2Space M] :
+    Nonempty (SmoothChartPartition S) := by
+  letI := atlasChartedSpace S
+  haveI := atlasIsManifoldReal S
+  obtain ⟨f, hf⟩ := SmoothPartitionOfUnity.exists_isSubordinate 𝓘(ℝ, ℂ) isClosed_univ
+    (fun i => (S.chart i).source) (fun i => (S.chart i).open_source)
+    (fun p _ => mem_iUnion.2 (S.cover p))
+  exact ⟨⟨⟨f.toPartitionOfUnity, hf⟩, fun i => chartSmooth_of_contMDiff S (f.contMDiff i)⟩⟩
+
 end ArithCoh.Theta

@@ -260,13 +260,13 @@ theorem faltingsEllipticTorusGreen_laplacian {τ : ℂ} (hτ : 0 < τ.im) {z : �
   set q : ℂ → ℝ := fun w => (w.im + τ.im / 2) ^ 2
   have hsplit : faltingsEllipticTorusGreen τ =ᶠ[𝓝 z] fun w =>
       (Real.log (τ.im ^ (1 / 4 : ℝ)) - Real.log (faltingsEllipticEtaNorm τ)) +
-        ((-(π / τ.im)) • q w + Real.log ‖jacobiTheta₂ (w + z₀) τ‖) := by
+        (((-(π / τ.im)) • q) w + Real.log ‖jacobiTheta₂ (w + z₀) τ‖) := by
     filter_upwards [hev] with w hw
     unfold faltingsEllipticTorusGreen
     rw [faltingsElliptic_log_thetaNorm_eq hτ hw]
     have hz0im : (w + z₀).im = w.im + τ.im / 2 := by simp [z₀]
     rw [hz0im]
-    simp only [q, smul_eq_mul]
+    simp only [Pi.smul_apply, q, smul_eq_mul]
     ring
   have hharm : HarmonicAt (fun w : ℂ => Real.log ‖jacobiTheta₂ (w + z₀) τ‖) z :=
     (hθd.analyticAt z).harmonicAt_log_norm hθz'
@@ -274,13 +274,13 @@ theorem faltingsEllipticTorusGreen_laplacian {τ : ℂ} (hτ : 0 < τ.im) {z : �
   rw [(laplacian_congr_nhds hsplit).eq_of_nhds]
   have hc : ContDiffAt ℝ 2 (fun _ : ℂ =>
       Real.log (τ.im ^ (1 / 4 : ℝ)) - Real.log (faltingsEllipticEtaNorm τ)) z := contDiffAt_const
-  have hqs : ContDiffAt ℝ 2 (fun w => (-(π / τ.im)) • q w) z := hq2.const_smul _
+  have hqs : ContDiffAt ℝ 2 ((-(π / τ.im)) • q) z := hq2.const_smul _
   have h1 := hc.laplacian_add (hqs.add hharm.1)
   have h2 := hqs.laplacian_add hharm.1
   simp only [Pi.add_def] at h1 h2
   rw [h1, h2]
-  have h3 : Δ (fun w => (-(π / τ.im)) • q w) z =
-      (-(π / τ.im)) • Δ q z := laplacian_smul _ hq2
+  have h3 : Δ ((-(π / τ.im)) • q) z = (-(π / τ.im)) • Δ q z :=
+    laplacian_smul (-(π / τ.im) : ℝ) hq2
   rw [h3, faltingsElliptic_laplacian_im_sq, hharm.2.self_of_nhds]
   have hc0 : Δ (fun _ : ℂ =>
       Real.log (τ.im ^ (1 / 4 : ℝ)) - Real.log (faltingsEllipticEtaNorm τ)) z = 0 := by

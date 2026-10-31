@@ -2,6 +2,8 @@ module
 
 public import RequestProject.Analysis.PlanarElliptic.ConvolutionLaplacian
 public import RequestProject.Analysis.PlanarElliptic.RadialMeanValue
+public import Mathlib.Analysis.Calculus.ParametricIntervalIntegral
+public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 
 /-!
 # A local `C⁰` estimate for the planar Laplacian
@@ -144,7 +146,8 @@ theorem fderiv2_continuous_of_C2 : Continuous (fderiv ℝ (fderiv ℝ t)) :=
 
 theorem hasDerivAt_circleInt (r : ℝ) :
     HasDerivAt (circleInt t x) (circleRadialInt t x r) r := by
-  apply hasDerivAt_intervalIntegral_param
+  refine hasDerivAt_intervalIntegral_param (Φ := fun r θ => t (x + r * unitVec θ))
+    (Φ' := fun r θ => fderiv ℝ t (x + r * unitVec θ) (unitVec θ)) ?_ ?_ ?_ 0 (2 * π) r
   · exact ht.continuous.comp (continuous_circlePoint x)
   · exact ((fderiv_continuous_of_C2 ht).comp (continuous_circlePoint x)).clm_apply
       (continuous_unitVec.comp continuous_snd)
@@ -154,7 +157,10 @@ theorem hasDerivAt_circleInt (r : ℝ) :
 
 theorem hasDerivAt_circleRadialInt (r : ℝ) :
     HasDerivAt (circleRadialInt t x) (circleRadialInt2 t x r) r := by
-  apply hasDerivAt_intervalIntegral_param
+  refine hasDerivAt_intervalIntegral_param
+    (Φ := fun r θ => fderiv ℝ t (x + r * unitVec θ) (unitVec θ))
+    (Φ' := fun r θ => fderiv ℝ (fderiv ℝ t) (x + r * unitVec θ) (unitVec θ) (unitVec θ))
+    ?_ ?_ ?_ 0 (2 * π) r
   · exact ((fderiv_continuous_of_C2 ht).comp (continuous_circlePoint x)).clm_apply
       (continuous_unitVec.comp continuous_snd)
   · exact (((fderiv2_continuous_of_C2 ht).comp (continuous_circlePoint x)).clm_apply
@@ -178,7 +184,7 @@ theorem circleAngular_identity (r : ℝ) :
     refine (hc.clm_apply ((hasDerivAt_unitVec θ).const_mul Complex.I)).congr_deriv ?_
     have hII : Complex.I * (Complex.I * unitVec θ) = -unitVec θ := by
       rw [← mul_assoc, Complex.I_mul_I, neg_one_mul]
-    simp only [Φ', D2, map_smul, smul_apply, smul_eq_mul, hII, map_neg]
+    simp only [Φ', D2, map_smul, smul_apply, smul_eq_mul, hII, map_neg, Function.comp_apply]
     ring
   have hΦ'c : Continuous Φ' := by
     have hp : Continuous fun θ : ℝ => x + (r : ℂ) * unitVec θ :=
@@ -211,7 +217,8 @@ theorem circleLaplacian_split (r : ℝ) :
     (((fderiv2_continuous_of_C2 ht).comp hp).clm_apply hv).clm_apply hv
   rw [circleRadialInt2, circleAngularInt2, ← intervalIntegral.integral_add
     ((hc _ continuous_unitVec).intervalIntegrable _ _)
-    ((hc _ (continuous_const.mul continuous_unitVec)).intervalIntegrable _ _)]
+    ((hc (fun θ => Complex.I * unitVec θ)
+      (continuous_const.mul continuous_unitVec)).intervalIntegrable _ _)]
   unfold circleLaplacianInt
   congr 1
   funext θ
@@ -232,13 +239,14 @@ theorem circleRadialInt_zero : circleRadialInt t x 0 = 0 := by
 
 variable {ρ M : ℝ}
 
+omit ht in
 theorem abs_circleLaplacianInt_le (hM : ∀ z ∈ closedBall x ρ, |Laplacian.laplacian t z| ≤ M)
     {r : ℝ} (hr0 : 0 ≤ r) (hrρ : r ≤ ρ) :
     |circleLaplacianInt t x r| ≤ M * (2 * π) := by
   have h := intervalIntegral.norm_integral_le_of_norm_le_const
     (a := 0) (b := 2 * π) (C := M)
     (f := fun θ => Laplacian.laplacian t (x + r * unitVec θ)) ?_
-  · rw [abs_of_nonneg (by positivity : (0 : ℝ) ≤ 2 * π - 0), sub_zero] at h
+  · rw [abs_of_nonneg (by linarith [pi_pos] : (0 : ℝ) ≤ 2 * π - 0), sub_zero] at h
     exact h
   · intro θ _
     rw [Real.norm_eq_abs]
@@ -256,19 +264,20 @@ theorem abs_circleRadialInt_le (hM : ∀ z ∈ closedBall x ρ, |Laplacian.lapla
     ⟨hs0, le_rfl⟩
   · simp only [zero_mul, sub_zero, Real.norm_eq_abs, abs_mul, abs_of_nonneg hs0] at hg
     rcases hs0.lt_or_eq with hs | hs
-    · have := (mul_le_mul_iff_of_pos_left hs).mp (by nlinarith [hg])
-      linarith [this]
+    · have h' : s * |circleRadialInt t x s| ≤ s * (M * (2 * π) * s) := by linarith [hg]
+      exact le_of_mul_le_mul_left h' hs
     · subst hs
       rw [circleRadialInt_zero ht, abs_zero, mul_zero]
   · intro r hr
     rw [Real.norm_eq_abs, abs_mul, abs_of_nonneg hr.1]
-    have h1 := abs_circleLaplacianInt_le ht x hM hr.1 (hr.2.le.trans hsρ)
+    have h1 := abs_circleLaplacianInt_le x hM hr.1 (hr.2.le.trans hsρ)
     have hM0 : 0 ≤ M * (2 * π) := (abs_nonneg _).trans h1
     calc r * |circleLaplacianInt t x r| ≤ r * (M * (2 * π)) :=
           mul_le_mul_of_nonneg_left h1 hr.1
       _ ≤ s * (M * (2 * π)) := mul_le_mul_of_nonneg_right hr.2.le hM0
       _ = M * (2 * π) * s := by ring
 
+omit ht in
 theorem circleInt_zero : circleInt t x 0 = 2 * π * t x := by
   simp [circleInt]
 
@@ -278,17 +287,14 @@ theorem abs_circleInt_sub_le (hM : ∀ z ∈ closedBall x ρ, |Laplacian.laplaci
   have hg := norm_image_sub_le_of_norm_deriv_le_segment'
     (f := circleInt t x) (a := 0) (b := s) (C := M * (2 * π) * s)
     (fun r _ => (hasDerivAt_circleInt ht x r).hasDerivWithinAt) ?_ s ⟨hs0, le_rfl⟩
-  · rw [circleInt_zero ht, Real.norm_eq_abs, sub_zero] at hg
+  · rw [circleInt_zero, Real.norm_eq_abs, sub_zero] at hg
     calc _ ≤ M * (2 * π) * s * s := hg
       _ = _ := by ring
   · intro r hr
     rw [Real.norm_eq_abs]
     have h1 := abs_circleRadialInt_le ht x hM hr.1 (hr.2.le.trans hsρ)
-    have hM0 : 0 ≤ M * (2 * π) := by
-      have := abs_circleLaplacianInt_le ht x hM le_rfl
-        ((abs_nonneg _).trans (show |0| ≤ ρ from ?_) |>.trans_eq' (abs_zero).symm)
-      · exact (abs_nonneg _).trans this
-      · rw [abs_zero]; exact hr.1.trans (hr.2.le.trans hsρ)
+    have hM0 : 0 ≤ M * (2 * π) := (abs_nonneg _).trans
+      (abs_circleLaplacianInt_le x hM le_rfl (hr.1.trans (hr.2.le.trans hsρ)))
     calc |circleRadialInt t x r| ≤ M * (2 * π) * r := h1
       _ ≤ M * (2 * π) * s := mul_le_mul_of_nonneg_left hr.2.le hM0
 
@@ -321,6 +327,7 @@ theorem setIntegral_ball_polar {F : ℂ → ℝ} (hF : Continuous F) {ρ : ℝ} 
   have hEq : EqOn (fun p : ℝ × ℝ => p.1 • (ball (0 : ℂ) ρ).indicator F
       (Complex.polarCoord.symm p)) ((Ioo 0 ρ ×ˢ univ).indicator H) polarCoord.target := by
     intro p hp
+    beta_reduce
     have hp1 : 0 < p.1 := hp.1
     by_cases h : p.1 < ρ
     · have hm : Complex.polarCoord.symm p ∈ ball (0 : ℂ) ρ := by
@@ -371,7 +378,9 @@ theorem integral_circle_sub (x : ℂ) (r : ℝ) :
       2 * π * (circleAverage t x r - t x) := by
   have hcm : ∀ θ, x + circleMap 0 r θ = circleMap x r θ := fun θ => by simp [circleMap]
   simp only [hcm]
-  rw [intervalIntegral.integral_sub ((ht.continuous.comp (continuous_circleMap x r)).intervalIntegrable _ _)
+  have h1 : IntervalIntegrable (fun θ => t (circleMap x r θ)) volume (-π) π :=
+    (ht.continuous.comp (continuous_circleMap x r)).intervalIntegrable _ _
+  rw [intervalIntegral.integral_sub (f := fun θ => t (circleMap x r θ)) (g := fun _ => t x) h1
     intervalIntegrable_const, integral_circleMap_neg_pi_pi, intervalIntegral.integral_const,
     smul_eq_mul]
   ring
@@ -389,7 +398,8 @@ theorem abs_le_ball_average_add {x : ℂ} {ρ M : ℝ} (hρ : 0 < ρ)
       π * M * ρ ^ 4 / 2 := by
     have h := intervalIntegral.norm_integral_le_of_norm_le (a := 0) (b := ρ)
       (f := fun r => r * (2 * π * (circleAverage t x r - t x)))
-      (g := fun r => 2 * π * M * r ^ 3) hρ.le ?_ (by fun_prop)
+      (g := fun r => 2 * π * M * r ^ 3) (μ := volume) hρ.le ?_
+      ((by fun_prop : Continuous fun r : ℝ => 2 * π * M * r ^ 3).intervalIntegrable _ _)
     · rw [Real.norm_eq_abs] at h
       refine h.trans (le_of_eq ?_)
       rw [intervalIntegral.integral_const_mul, integral_pow]
@@ -430,7 +440,6 @@ theorem abs_le_ball_average_add {x : ℂ} {ρ M : ℝ} (hρ : 0 < ρ)
   have key : (π * ρ ^ 2)⁻¹ * (∫ z in ball x ρ, |t z|) + M * ρ ^ 2 / 2 - |t x| =
       (π * ρ ^ 2)⁻¹ * ((∫ y in ball x ρ, |t y|) + π * M * ρ ^ 4 / 2 - π * ρ ^ 2 * |t x|) := by
     field_simp
-    ring
   rw [key]
   exact mul_nonneg (inv_pos.mpr hρ2).le (by linarith)
 
