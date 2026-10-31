@@ -152,7 +152,7 @@ Not started. Waiting on the consumed Prop shape from FRR (rr/FaltingsHodgeIndex*
 - Receipt `verification/universal_weierstrass/RECEIPT_2026-10-31_E09D_discriminant.txt`; audit
   `Verification/DeligneE09DAudit.lean`; axioms [propext, Classical.choice, Quot.sound].
 
-### E09 step (2) (N02 at g = 1 via Tate curves; ord_v of the section = #nodes, N04) — local cusp part **PROVED** (milestone E09T); global part OPEN
+### E09 step (2) (N02 at g = 1 via Tate curves; ord_v of the section = #nodes, N04) — local cusp part **PROVED** (E09T), node thickness **PROVED** (E09N); n-gon, π_*ω, gluing OPEN
 
 Proved (receipt `verification/universal_weierstrass/RECEIPT_2026-10-31_E09T_tate.txt`, audit
 `Verification/DeligneE09TAudit.lean`, axioms [propext, Classical.choice, Quot.sound]), files
@@ -195,9 +195,16 @@ Still OPEN (no hypothesis is used in place of these; nothing above assumes them)
   (field `ord : ∀ v, faltingsNoetherSectionOrd (faltingsMumfordLine lam1 lam2) s v = faltingsNoetherNodeCount C v`,
   rr/FaltingsIfaceMumford.lean); at g = 1, λ₂ = λ₁ so the Mumford line is λ₁^{⊗12}. No FRR Prop is closed by `exact`
   yet. FRR has no separate N04 Prop; N04 is that `ord` field.
+Why (a'), the n-gon and (c) stay open: `FaltingsMumfordInput C lam1 lam2 μ` quantifies over an arbitrary
+`ProjectiveFlatRelativeCurve K`. Its `ord` field counts FRR's `faltingsNoetherFibreSingularSet` (closed points of the
+fibre scheme with spanFinrank 𝔪 ≠ ringKrullDim), weighted by [κ(x):κ(v)]. To close it at g = 1 one needs, as Mathlib
+schemes: the minimal regular model glued from the Weierstrass chart and the n − 1 blow-up charts R[x,y]/(xy − ϖ);
+the stalk computation at each node (regular: spanFinrank 2 = dim 2); the identification of `lam1.lattice` with
+H⁰(X, ω) = R·ω₀ (a'); and the comparison with an arbitrary C (uniqueness of minimal models). None of these exist on
+either tree.
 Step (3) (archimedean norm comparison) stays with FRR.
 
-## wF1 · E08 (Theorem 7(a), p.419): ⟨ω_X, ω_X⟩ = 0, genus 1 — intersection core **PROVED** (E08C); geometric inputs OPEN
+## wF1 · E08 (Theorem 7(a), p.419): ⟨ω_X, ω_X⟩ = 0, genus 1 — intersection core **PROVED** (E08C), on FRR's divisor type with genus/fibre_right discharged (E08F); A01, A02, M5b OPEN
 
 **FLAG (statement needs minimality).** With FRR's `FaltingsModuliSemistable` (reduced closed fibres whose
 singular points are ODPs) and no minimality, the claim is false: blow up a regular semistable genus-1 X at
@@ -230,48 +237,72 @@ axioms [propext, Classical.choice, Quot.sound].
   `hF : I.pair (∑ i ∈ s, (a i : ℤ) • e i) K = 0`.
 - `frrE08_self_pair_zero I e K P W t z hK hP hW hfib : I.pair K K = 0`, from `hK : K = P + ∑ j ∈ t, z j • e j + W`,
   `hP : I.pair K P = 0`, `hW : I.pair K W = 0`, and `hfib` (each e j lies in a fibre as in step (i)).
-Still OPEN, used above only as hypotheses: (F_v, K) = (2g − 2)·log q_v for the full fibre (needs A01, FRR's
-`FaltingsHodgeFullFibreInput`); the decomposition hK (A02); hP (M5b); hW (`fibre_right` with deg K_K = 0). The
-instantiation on FRR's `faltingsModuliPairing N X`, `frrCanonicalOmegaRel` has not been compiled. FRR has no E08 Prop yet.
-Proposed shape: `∀ X, FaltingsModuliSemistable X.C → FaltingsModuliMinimal N X → genus 1 →
-(faltingsModuliPairing N X).pair K K = 0`.
+**FRR update (6d6915995):** the namespace bug is fixed (`ArithCoh.Faltings.Noether.FaltingsModuliMinimal`). Confirmed
+shape: K = `frrCanonicalOmegaRel X.C X.regular X.dim`, pairing `faltingsModuliPairing N X`, genus one
+`FaltingsModuliHasGenus N X 1`.
 
-## wF1 · C01 (§5, p.410): genus(D) − 1 = ((D,D) + (D,ω))/(2 log q_v); no (−1)-curves — OPEN
+**Proved (milestone E08F):** `RequestProject/Deligne/FRR/E08Formal.lean`, on FRR's divisor type itself
+(`RR.Divisor C = FormalArakelovDivisor (RR.Prime C) (InfinitePlace K)`;
+`RequestProject/Faltings/Calculus/FormalArakelovDivisor.lean` differs from gifted-allen's copy only by the
+`module`/`public import`/`@[expose]` header). Receipt `verification/universal_weierstrass/RECEIPT_2026-10-31_E08F_formal.txt`,
+audit `Verification/DeligneE08FAudit.lean`, axioms [propext, Classical.choice, Quot.sound].
+- `frrE08_pair_infiniteFibre_zero I K ε hfr hgen c : I.pair K (∑ w, infiniteFibre Pr IP w (c w)) = 0`, from
+  `hfr : ∀ w t, I.pair K (infiniteFibre w t) = t * I.pair K (infiniteFibre w 1)` (FRR: `actual_fibre_right` twice,
+  rr/FaltingsIfacePairing.lean, plus `symm`) and `hgen : ∀ w, I.pair K (infiniteFibre w 1) = ε w * (2 * ((1:ℕ):ℝ) − 2)`
+  (exactly `FaltingsModuliHasGenus N X 1` with ε = `w.mult`). So `hW` is no longer a hypothesis.
+- `frrE08_formal_self_pair_zero I K ε vertical F a logq hpos hFvert hcover hmin hfr hgen hA01 P t z c ht hK hP :
+  I.pair K K = 0`. `hmin : ∀ p, vertical p → 0 ≤ I.pair (finitePrime p) K` is `FaltingsModuliMinimal` with
+  vertical p := `(X.C₀.f p.1).asIdeal ≠ ⊥`.
+Still OPEN, hypotheses of `frrE08_formal_self_pair_zero` (temporary scaffolding):
+- `hA01 : ∀ v, I.pair (∑ p ∈ F v, (a v p : ℤ) • finitePrime p) K = (2·1 − 2)·log q_v`. FRR's
+  rr/FaltingsRRFibreDivisor*.lean builds F_v (`actualRRFibreDivisor`, `actualRRFibreHodgeInput`,
+  `actualRRFibre_hodgeDivisor_eq`) and `actualRRFibre_restrictionDegree_zero` (deg O(F_v)|_c = 0). That is
+  (c, F_v) = 0, not (F_v, K) = (2g − 2) log q_v. The latter needs deg(ω|_{F_v}) = deg ω_{X_K}, i.e. constancy of
+  the Euler characteristic in the flat family. Not found on either tree. `hcover`, `hpos`, `hFvert` are FRR's
+  `actualRRFibreDivisor_mem_support_iff`, `actualRRFibreDivisor_mult_pos` (with F v = support, a = toNat).
+- `hK` with `ht` (A02): K = P + Σ_{p∈t} z_p·p + Σ_w c_w F_w with t vertical and P = div̂(f). The canonical-Cartier
+  files give `frrCanonicalOmegaRel_infinite` (K.2 = 0) and O(K) ≅ ω. The missing step is: ω_{X_K} ≅ O_{X_K} at genus 1,
+  i.e. a rational f whose horizontal divisor is K's (h⁰(ω_K) = 1 and deg K_K = 0). Not on either tree.
+- `hP : I.pair K P = 0` is M5b, which is conditional on FRR's side (see § M5b).
+Not compiled against FRR's closure: `FaltingsModuliMinimal`'s import closure on gifted-allen is 2094 local files,
+too large for this container. FRR closes E08 with
+`frrE08_formal_self_pair_zero (faltingsModuliPairing N X) (frrCanonicalOmegaRel X.C X.regular X.dim) (fun w => w.mult)
+(fun p => (X.C₀.f p.1).asIdeal ≠ ⊥) (fun 𝔭 => (actualRRFibreDivisor X.C₀ X.regular 𝔭).1.support) …`.
+`infiniteFibre` needs `[DecidableEq IP]`: use FRR's classical instance; `convert` may be needed if instances differ.
+Consumer shape: `∀ X, FaltingsModuliMinimal N X → FaltingsModuliHasGenus N X 1 → (faltingsModuliPairing N X).pair K K = 0`.
+FRR has no E08 Prop yet.
 
-Nothing is proved in Lean. "No exceptional curves" is now FRR's `FaltingsModuliMinimal` (see the E08 FRR reply). As an
-explicit hypothesis it settles that half of C01 by definition: an exceptional curve has (D, K) < 0.
-FRR has no C01 shape and asked us to define it in the adapter. Proposed shape, not yet compiled against their closure:
-for a vertical prime D over v,
-`(faltingsModuliPairing N X).pair D D + (faltingsModuliPairing N X).pair D K = −2·χ_{κ(v)}(O_D)·log q_v`,
-with χ_{κ(v)}(O_D) = dim_{κ(v)} H⁰(D, O_D) − dim_{κ(v)} H¹(D, O_D). For a component with H⁰(O_D) = κ' ⊋ κ(v), the
-formula needs χ over κ(v). Still owed: deg(ω|_D) for vertical D (FRR's `actualRRVerticalSelfRestrictionDegree`),
-coherent H⁰/H¹ of a vertical curve over κ(v), and the adjunction ω_D = (ω ⊗ O(D))|_D. No input for these exists on
-either tree.
+## wF1 · C01 (§5, p.410): genus(D) − 1 = ((D,D) + (D,ω))/(2 log q_v); no (−1)-curves — intersection part **PROVED** (C01C); adjunction OPEN
 
-## wF1 · handoff (end of session 2, 2026-10-31)
+**Proved (milestone C01C):** `RequestProject/Deligne/FRR/C01Core.lean`, over any `AdditiveIntersection`. Receipt
+`verification/universal_weierstrass/RECEIPT_2026-10-31_C01C_core.txt`, audit `Verification/DeligneC01CAudit.lean`,
+axioms [propext, Classical.choice, Quot.sound].
+- `frrC01_genus_of_adjunction I D K χ logq hq hadj : (1 − χ) − 1 = (I.pair D D + I.pair D K) / (2 * logq)`, from
+  `hadj : I.pair D D + I.pair D K = −2 * χ * logq` (C01's formula with p_a(D) = 1 − χ_{κ(v)}(O_D)).
+- `frrC01_no_exceptional I D K d logq hd hq hmin hexc : False`: there is no D with (D, K) = −d·log q_v, d > 0, q_v > 1
+  under `hmin : 0 ≤ I.pair D K` (FRR's `FaltingsModuliMinimal`).
+- `frrC01_exceptional_of_adjunction`: (D,D) = (D,K) and χ = d give (D,K) = −d·log q_v (adjunction (−1)-curves are
+  exceptional in the numerical sense).
+Proposed consumer shape (not compiled; FRR's closure is too large here): for a vertical prime D over v,
+`(faltingsModuliPairing N X).pair D D + (faltingsModuliPairing N X).pair D K = −2·χ_{κ(v)}(O_D)·log q_v`, where D is
+`finitePrime (RR.Prime X.C₀) (InfinitePlace K) p` and χ_{κ(v)}(O_D) = dim_{κ(v)} H⁰(D, O_D) − dim_{κ(v)} H¹(D, O_D).
+(D, D) is FRR's `actualRRVerticalSelfRestrictionDegree` (via `self_kernel`). Still OPEN, with no input on either tree:
+(D, K) = deg(ω|_D)·log q_v for vertical D; coherent H⁰/H¹ of a vertical curve over κ(v); the adjunction
+ω_D ≅ (ω ⊗ O(D))|_D; and deg ω_D = −2χ(O_D) (duality on D).
 
-Done: E09D (`ebb36326b`), E09T (`ac3394e51`, the Tate curve at the cusp), E08C (the intersection core of E08).
-Next, in order (coordinator-confirmed after E09T/E08C verification):
-1. E09 (b'), node thickness. Proof plan for the specialised Tate equation f = y² + xy − x³ − a₄x − a₆ over a
-   complete DVR (a₄ = q₀·A, a₆ = −q₀·unit, by `frrTate_Δ_eq`'s factorisation of a₄, a₆ through X):
-   - Thickness is the Jacobian quotient R[x,y]_𝔪/(f, f_x, f_y). Here f_y = 2y + x, so x = −2y, and
-     f_x = y − 3x² − a₄ becomes h(y) = y − 12y² − a₄.
-   - h′ = 1 − 24y is a unit on 𝔪, so Hensel gives a unique root y₀ ∈ (q₀). Note that 𝔪 = (y, ϖ).
-   - The quotient is R/(g(y₀)) with g(y) = −y² + 8y³ + 2a₄y − a₆. Then g(y₀) = q₀·unit, so the thickness is
-     v(q₀) = v(Δ_min).
-   - Model check, easy: for xy − c the Jacobian ideal is (x, y, c), so the quotient is R/(c).
-   - Then the n-gon: charts R[x,y]/(xy − ϖ), with n singular points, against FRR's `faltingsNoetherNodeCount`.
-     This needs a scheme model, which is the hard part.
-2. Instantiate `frrE08_self_pair_zero` on FRR's `faltingsModuliPairing N X` with K = `frrCanonicalOmegaRel`, in
-   `/home/user/wt-frr1-scratch/adapt` against byte-identical copies of rr/FaltingsModuliMinimal.lean's closure. A01
-   ((F_v, K) = 0, via `FaltingsHodgeFullFibreInput`) and A02 enter as hypotheses, listed as open. `hmin` is
-   `FaltingsModuliMinimal` (mind FRR's double-namespace name until they fix it).
-3. C01: compile the proposed shape, then the adjunction itself. This needs deg ω|_D (FRR's
-   `actualRRVerticalSelfRestrictionDegree`) and χ_{κ(v)}(O_D) for vertical D.
+## wF1 · handoff (end of session 3, 2026-10-31)
 
-
----
-
+Done in this session: E09N (node thickness), E08F (E08 on FRR's divisor type; hW discharged by FaltingsModuliHasGenus at
+g = 1 with fibre_right), C01C (genus formula from adjunction; no exceptional curves under minimality).
+Open scaffolding hypotheses (all listed in the row sections): E08 `hA01`, `hK`/`ht` (A02), `hP` (M5b); C01 `hadj`.
+Next, in order:
+1. FRR: compile `frrE08_formal_self_pair_zero` in their tree (recipe in § E08). Our container cannot hold the
+   2094-file closure.
+2. A01 at the full fibre: deg(ω|_{F_v}) = 2g − 2. Route: O(F_v) ≅ O_X ⊗ (ϖ_v) up to class-group power
+   (`actualRRFibre_exists_classPower`), so χ(O_{F_v}) = χ(O_{X_K}) by flatness. Then deg ω_{F_v} = −2χ(O_{F_v}) =
+   2g − 2, and adjunction on F_v (with F_v² = 0) gives deg(ω|_{F_v}) = 2g − 2. This needs the same duality input as C01.
+3. A02 at g = 1: a nonzero section of ω_{X_K} (h⁰ = g = 1) has divisor of degree 0, hence zero. So K_hor = div(f)_hor.
+4. E09: the scheme-level n-gon (see § E09 "Why (a'), the n-gon and (c) stay open").
 ## wF2 · Z08 (§8, p.421): `FaltingsZetaSubvarietyFiniteProjection` — PROVED
 
 (Section restored. It was dropped by commit 1376dfeef.)

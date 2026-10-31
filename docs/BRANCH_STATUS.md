@@ -38,6 +38,15 @@ Proved (standard axioms; receipts `RECEIPT_2026-10-31_FRR2N1_order_norm_index.tx
 `A` (a domain, finite free over ℤ, `L = Frac A`; no normality), and the quotient form for `a/b`.
 `ArakelovPrincipalFiniteNormFormula` itself is still open (rows doc § wF2 · M5b, items 1–4).
 
+## Claude worker wF1, 2026-10-31: E08F and C01C (FRR rows E08, C01)
+
+Proved (standard axioms; receipts `verification/universal_weierstrass/RECEIPT_2026-10-31_E08F_formal.txt`,
+`RECEIPT_2026-10-31_C01C_core.txt`; audits `Verification/DeligneE08FAudit.lean`, `DeligneC01CAudit.lean`).
+`Deligne/FRR/E08Formal.lean`: `frrE08_formal_self_pair_zero`, ⟨K, K⟩ = 0 on FRR's `FormalArakelovDivisor`, from
+minimality, `FaltingsModuliHasGenus · 1` + `fibre_right`, and the open A01 (full fibre), A02 and M5b.
+`Deligne/FRR/C01Core.lean`: genus formula from adjunction (`frrC01_genus_of_adjunction`); no exceptional curves under
+minimality (`frrC01_no_exceptional`). Adjunction itself is open. Rows doc § E08, § C01, handoff.
+
 ## Claude worker wF1, 2026-10-31: E09N, node thickness = v(Δ_min) for the Tate equation (FRR row E09, step 2)
 
 Proved (standard axioms; receipt `verification/universal_weierstrass/RECEIPT_2026-10-31_E09N_node_thickness.txt`,

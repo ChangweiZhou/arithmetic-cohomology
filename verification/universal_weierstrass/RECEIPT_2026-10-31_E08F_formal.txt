@@ -1,0 +1,47 @@
+# Receipt (targeted: the listed modules' oleans were deleted and rebuilt)
+date_utc: 2026-10-31T16:12:35Z
+git_head_before_commit: 492ccbbb842835f8e16db5fe7ef7cb652d53ce6d
+lean: Lean (version 4.28.0, x86_64-unknown-linux-gnu, commit 7e01a1bf5c70fc6167d49c345d3bf80596e9a79b, Release)
+lake: Lake version 5.0.0-src+7e01a1b (Lean version 4.28.0)
+mathlib checkout HEAD: 8f9d9cff6bd728b17a24e163c9402775d9e6a365
+
+## sha256 of checked sources
+065eff7ffc10c07555edaaffdd7abc51b4bb054718b0bddf9fba13fd0fb8a91e  RequestProject/Deligne/FRR/E08Formal.lean
+5fccc2caa1af4e27099ae454d07337bce1d5c51dc108446e81332b6843c65079  Verification/DeligneE08FAudit.lean
+58ca6346f25042e11390bd604f7b857945d4f91967d5731e7ca4e4635aa707dd  RequestProject/Faltings/Calculus/FormalArakelovDivisor.lean
+d4600f679707211b73fb9cc85a3023627a0f46d5142c0170bb147b7ff0c02165  RequestProject/Faltings/RRVariation.lean
+
+## command 1: lake build RequestProject.Deligne.FRR.E08Formal
+  omit [Fintype V] [DecidableEq V] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: RequestProject/Faltings/SharedGraph.lean:132:0: automatically included section variable(s) unused in theorem `ArithCoh.Faltings.verticalIntersection_const_right`:
+  [Fintype V]
+  [DecidableEq V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype V] [DecidableEq V] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: RequestProject/Faltings/SharedGraph.lean:166:0: automatically included section variable(s) unused in theorem `ArithCoh.Faltings.eq_of_edgeReachable`:
+  [Fintype V]
+  [Fintype E]
+  [DecidableEq V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype V] [Fintype E] [DecidableEq V] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+✔ [3109/3109] Built RequestProject.Deligne.FRR.E08Formal (3.5s)
+Build completed successfully (3109 jobs).
+exit_code: 0
+
+## command 2: lake env lean Verification/DeligneE08FAudit.lean
+'ArithCoh.Deligne.FRR.frrE08PairRight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrE08_pair_infiniteFibre_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrE08_formal_self_pair_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit_code: 0
+
+## source scan: grep -nwE sorry|admit|axiom|unsafe|implemented_by|native_decide (lines containing #print axioms removed)
+(no matches)
+
+## axiom check: every '#print axioms' line is within [propext, Classical.choice, Quot.sound]
+(all within)
