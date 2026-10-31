@@ -1,0 +1,31 @@
+# Receipt (targeted: the listed modules' oleans were deleted and rebuilt; imports are covered by earlier receipts)
+date_utc: 2026-10-31T05:25:24Z
+git_head_before_commit: 2c122a376d98c17e045cfdad42327e83a07bc1d8
+lean: Lean (version 4.28.0, x86_64-unknown-linux-gnu, commit 7e01a1bf5c70fc6167d49c345d3bf80596e9a79b, Release)
+lake: Lake version 5.0.0-src+7e01a1b (Lean version 4.28.0)
+mathlib checkout HEAD: 8f9d9cff6bd728b17a24e163c9402775d9e6a365
+
+## sha256 of checked sources
+e059f1e6673a8104292b146616f492d50d95b49bb855f7c9e87cd2814165ffb5  RequestProject/Deligne/Noether/LengthResidue.lean
+ddd430ae2315e65efbf5c7970cb4d2a303e5a0f36df2c3e7a9810a22d38612d0  Verification/DeligneN12LRAudit.lean
+
+## command 1: lake build RequestProject.Deligne.Noether.LengthResidue
+✔ [2001/2001] Built RequestProject.Deligne.Noether.LengthResidue (4.3s)
+Build completed successfully (2001 jobs).
+exit_code: 0
+
+## command 2: lake env lean Verification/DeligneN12LRAudit.lean
+'ArithCoh.Deligne.Noether.submoduleOrderIsoOfSurjectiveAlg' depends on axioms: [propext, Quot.sound]
+'ArithCoh.Deligne.Noether.length_restrictScalars_of_surjective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Deligne.Noether.length_quot_sup_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.Noether.length_residueField_eq_finrank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.Noether.length_simple_eq_finrank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.Noether.length_eq_finrank_mul_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.Noether.card_residueField_eq_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.Noether.length_mul_log_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit_code: 0
+
+## source scan: grep -nwE sorry|admit|axiom|unsafe|implemented_by|native_decide (lines containing #print axioms removed)
+(no matches)

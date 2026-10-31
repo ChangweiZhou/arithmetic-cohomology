@@ -368,6 +368,23 @@ section `1 = t·t⁻¹` of `𝒪(Y)` gives a section of `⟨𝒪(D), 𝒪(Y)⟩`
 **Not proved here**: that the identification `e` and the frame exist for a vertical `Y` on an
 actual regular model, and `(Y·D) = deg(𝒪(D)|_Y)` (surface intersection theory, item 2).
 
+### N12-LR: lengths over the DVR vs. over surface stalks (proved)
+
+Receipt `verification/universal_weierstrass/RECEIPT_2026-10-31_N12LR_length_residue.txt`, audit
+`Verification/DeligneN12LRAudit.lean` (8 declarations, axioms ⊆ [propext, Classical.choice, Quot.sound]).
+File `RequestProject/Deligne/Noether/LengthResidue.lean`.
+
+| statement | Lean name |
+|---|---|
+| `ℓ_R = ℓ_S` along a surjective algebra map `R ↠ S` | `length_restrictScalars_of_surjective` |
+| `ℓ_B(B/(I+J)) = ℓ_{B/I}((B/I)/J̄)` (local intersection number read on either branch) | `length_quot_sup_eq` |
+| local hom `R → B`, finite residue extension, `N` of finite `B`-length: `ℓ_R(N) = [κ_B:κ_R]·ℓ_B(N)` | `length_eq_finrank_mul_length` |
+| `ℓ_R(N)·log #κ_R = ℓ_B(N)·log #κ_B` | `length_mul_log_card` |
+
+Use: an order over `𝒪_{K,v}` (N12-ORD), times `log q_v`, equals the consumer's local pairing term
+`Σ_x ℓ_{𝒪_{X,x}}(·)·log #κ(x)`, once the `R`-module is split over the points `x` (a finite-length
+module over the semi-local ring of the fibre is the direct sum of its localizations; **not proved**).
+
 ### N12 — what remains open
 
 1. **The order formula** `ord_{Δ_j}(comparison) = c_j + Y²` near a generic point of Δ_j:
@@ -502,3 +519,55 @@ New local commits on `wN` (not pushed): N13NG (this commit).
      `ord⟨O(Y),O(Y)⟩ = Y² = −1` (N13-NG gives `Y² = −1` on the actual arithmetic surface);
   4. Faltings' extension with coefficients `c_i`, which needs `M̄_g` (N12 global, research-scale).
   Items 2–4 are each a separate large development; none was started.
+
+## Handoff (worker wN, sixth session, 2026-10-31)
+
+New local commits on `wN` (not pushed): N12ORD (`2c122a376`), N12LR (this commit).
+
+**Item 1 (orders of generic isomorphisms over a DVR): done** (N12-ORD, `OrdLine.lean`):
+`lineOrd`, `homOrd`, `genOrd` with frame formulas, `ord = v` on a DVR, additivity under `∘`
+and `⊗`, independence of the representative `ϖ^{-n}f`, isomorphisms have order 0.
+
+**Item 3 (`ord⟨O(Y),M⟩ = deg(M|_Y)`): algebraic core done, geometric part open.**
+Done: `ord_R(N_{A/R} a) = ℓ_R(A/aA)` (`ord_norm_eq_length`, via `ord det = colength`,
+`length_quotient_range_eq_ord_det`); on the tree's norm lines `lineOrd N(a·τ1) = ℓ_R(A/aA)`
+(`lineOrd_normOf_smul`); through `pairDetGDiv` for a section of `⟨𝒪(D), M⟩`
+(`lineOrd_pairDetGDiv`); `ℓ_R = f·ℓ_B` and the log form (N12-LR); the local intersection number
+on either branch (`length_quot_sup_eq`). Open, in order:
+  3a. splitting a finite-length module over the semi-local ring of `D` (or of the fibre) into
+      its localizations at the points `x ∈ Y ∩ D` (so `ℓ_R(𝒪_D/t) = Σ_x f_x ℓ(𝒪_{X,x}/(t,f))`);
+  3b. the frame data of `lineOrd_pairDetGDiv` on an actual model: `V_𝒪 ≅ 𝒪_D`, `V_{𝒪(Y)} ≅ 𝒪(Y)|_D`
+      framed by `t⁻¹` — needs the model as a `CBun`/`GDiv` (item 2);
+  3c. `M` general: `M = 𝒪(D − E)` by the moving lemma (`MovingLemma.lean`) plus biadditivity
+      (`pairDetBiadd`), giving `ord⟨𝒪(Y), M⟩ = deg(M|_Y)`; then `M = 𝒪(Y)`:
+      `deg(𝒪(Y)|_Y) = Y² = −1` (N13-NG gives `(Y,Y) = −log q_v`; divide by `log q_v`).
+
+**Item 2 (regular semistable model with DRR for ω): not started; precise route.**
+The consumer's `FaltingsModuliSurface` is already regular and semistable, and N13 proved its
+node structure (`node_presentation_of_odp`: `π = u·f·h`, `𝔪 = (f,h)`, so thickness 1). What is
+missing is that the tree's DRR (`drr_curve`, only for `P1Cover R` + `PrincipalTraceDual` + Mumford `μ`)
+applies to it over `R = 𝒪_{K,v}`. Direct route: show the model over `R` **is** a `P1Cover R`:
+  2a. a finite morphism `X_R → ℙ¹_R` (a rational function nonconstant on every fibre component);
+  2b. flatness: finite morphism of 2-dimensional regular schemes (miracle flatness; not in Mathlib);
+  2c. `π_*𝒪_X` free on `R[x]`, `R[y]`, `R[x^±]`: projectives over `R[x]`, `R[x^±]` for a PID `R`
+      are free (Seshadri / Quillen–Suslin–Swan; not in Mathlib);
+  2d. `PrincipalTraceDual`: `ω_{X/R}` trivial on both charts (choose `π` so a rational section of
+      `ω` has divisor supported over `0, ∞`; needs a moving argument on the surface);
+  2e. Mumford `μ` for it (a hypothesis of `drr_curve` for genus ≥ 2 everywhere in the tree).
+The alternative (resolve the hyperelliptic chart model `xy = ϖ^k` by blow-ups) needs blow-ups of
+schemes, crepancy of `A_{k−1}` resolutions and `R f_* 𝒪 = 𝒪`; not shorter. Each of 2a–2e is a
+separate large development.
+
+**Item 4 (Faltings' extension with coefficients `c_i`, via `M̄_g`): research-scale; plan only.**
+Needed: (i) `M̄_g` as a proper Deligne–Mumford stack over `ℤ` with boundary divisors `Δ_i`
+(normal crossings); (ii) `λ`-lines on `M̄_g` and Mumford's `λ₂ ≅ λ₁^{13}(−δ)` (GRR on `M̄_g`);
+(iii) N05/N06 (Koecher, boundary codimension) to extend Faltings' metric isomorphism with *some*
+`c_i ∈ ℚ`; (iv) `Δ₀ ≠ 0` in `Pic(M̄_g)⊗ℚ`. None of (i)–(iv) exists in Mathlib or any branch
+(M9M_PROBE §2(b), §3). A route avoiding `M̄_g` would prove the consumed per-curve form directly
+(`ord_v s = nodeCount v` for the Mumford section on a regular semistable model over `𝒪_{K,v}`):
+that is Saito's discriminant theorem, i.e. the arithmetic Noether formula's local term — not
+shorter than the target. **Nothing built for item 4.**
+
+Status of `FaltingsModuliBoundaryCoefficientsOne`: **open**. Its proof needs items 2–4 and N12
+open items 2–4 above.
+
