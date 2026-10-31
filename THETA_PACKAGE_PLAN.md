@@ -1127,3 +1127,29 @@ Built (lb.sh OK, no sorry, no axiom; `Theta/AuditTheta6b.lean` 26 decls, 85 s, s
   **`nonempty_nondegChainMarking_xSigma`** (T6a on X_σ; hypotheses: nonempty, preconnected, `card κ = genus`), and
   `exists_symplecticMarking_xSigma` (still takes `PrimitiveEmbeddable`, L6).
 Remaining for T6 proper (a `SymplecticMarking` by embedded loops): only L6 `PrimitiveEmbeddable`. The NondegChainMarking route needs nothing more.
+
+### Status (follow-up 22, theta lane): M8c start — Jacobian of X_σ, `‖θ‖` on Pic_{g−1}, D02 curvature
+
+Built (no sorry, no axiom; `Theta/AuditTheta7.lean` 16 decls, 51 s, standard axioms only):
+- `Surface/ChainJacobian.lean` (6 s): Riemann's bilinear relations for **chain** markings
+  (`ChainMarking.IsNormalizedPeriodMatrix.isSymm/.im_posDef/.isSiegel`, `loopPeriodVec_mem_periodLattice`),
+  `NondegChainMarking.normalizedBasisExists`, **`NondegChainMarking.isSiegel`**, `normalizedBasis`, the Abel–Jacobi map
+  `NondegChainMarking.abelJacobi` (`abelJacobi_eq` along any chain, `abelJacobi_change_base`, `abelJacobi_self`).
+- `Surface/FaltingsThetaPic.lean` (8 s): the classical interface **`NondegChainMarking.RiemannClassical m p₀`** (Prop fields only:
+  `riemann_theorem` Θ = W_{g−1} + κ, `theta_stabilizer` (trivial stabiliser of Θ), `jacobi_inversion`); derived: `riemannConstant`,
+  `riemannConstant_unique`, `RiemannClassical.change_base`, `riemannConstant_change_base` (κ_{p₁} = κ_{p₀} + (g−1)AJ_{p₀}(p₁)),
+  `picToJac` (Pic_{g−1} → Jac, D ↦ AJ(D) + κ), **`picToJac_change_base`**, **`thetaNormPic`** (= ‖θ‖(P₁+…+P_g−Q), p.402),
+  `thetaNormPic_change_base`, **`thetaNormPic_eq_zero_iff`** (‖θ‖(D) = 0 ⇔ D ∈ W_{g−1}), **`exists_thetaNormPic_pos`**;
+  on X_σ: `xSigmaMarking` (chosen non-degenerate chain marking of rank g), **`xSigmaMarking_isSiegel`**.
+- `Analytic/ThetaCurvature.lean` (6 s), **D02 curvature**: `laplacian_mul_affine`, `laplacian_thetaWeight_line`,
+  **`laplacian_log_thetaNorm_line`**: off Θ, Δ_t log‖1‖(z + t u)|₀ = −2π(ᵗRe u Y⁻¹ Re u + ᵗIm u Y⁻¹ Im u), independent of z
+  (translation-invariant curvature; log|θ| harmonic on lines via Mathlib `AnalyticAt.harmonicAt_log_norm`).
+- `rr/FaltingsThetaPicDelta.lean` (8 s with tl.sh; **needs a roots entry in lakefile.toml** to be built by lake): d5 bridge,
+  `xSigmaThetaNormPic` (d5's `thetaNorm` parameter, concrete), `faltingsDeltaXSigma` (d5's `faltingsDelta` at g = genus, `detNorm`
+  still a parameter), `faltingsDeltaXSigma_change_base`, `xSigmaThetaNormPic_exists_pos`.
+Remaining for M8c (Faltings' own claims; not hypothesised anywhere): T1-Θ (the λ-bundle 𝒩 on X^r with its insertion metric, its
+curvature via [A2] — the algebra is `Faltings/Calculus/Theorem1ThetaCurvatureAlgebra.lean` — and descent: pluriharmonic ratio on
+compact X^r is constant); T1-i/T1-U (isometry invariance); D03 (deg g−1 norm = X-invariant multiple of ‖θ‖⁻¹); D04 instance of
+`FaltingsDeltaSpec` (needs D03 + T1-iii + `detNorm` from the Arakelov metric on Ω¹, G01/G05); D05. Also: independence of the marking
+(Sp(2g,ℤ) change of Ω with the θ-characteristic) is not done. Prerequisite infrastructure missing: λ(RΓ(X_σ, O(D))) for divisors with
+complex points (the d3 interface is arithmetic, place-wise, fixed-word), X^r as a complex manifold with line bundles.
