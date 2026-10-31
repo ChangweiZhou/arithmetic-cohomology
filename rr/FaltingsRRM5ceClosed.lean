@@ -530,10 +530,11 @@ theorem m5ce_greenFrameLogNorm_continuousAt (y : ComplexRationalPoint C₀ w.emb
         Real.log (Real.exp (-(omega_rel.2 w)) * (N q / ‖ev q‖)) := by
     intro q hq hq0
     have hqU := (RR.arakelovCenter_mem_iff C₀ w.embedding q U).mp hq.2
+    have hqD : q.val default ∈ cotangentFrameDom C₀ w.embedding hSmooth c := hq.1
     unfold m5ceGreenFrameLogNorm
-    rw [dif_pos hq.1]
+    rw [dif_pos hqD]
     unfold m5ceGreenNorm
-    rw [m5ce_greenListNorm_eq, hNq q hq.1 hqU]
+    rw [m5ce_greenListNorm_eq, hNq q hqD hqU]
     have hn : ‖ev q‖ ≠ 0 := norm_ne_zero_iff.mpr hq0
     congr 2
     field_simp
@@ -542,14 +543,43 @@ theorem m5ce_greenFrameLogNorm_continuousAt (y : ComplexRationalPoint C₀ w.emb
     (continuousAt_const.mul (hcs.div hevc.norm (norm_ne_zero_iff.mpr hev0))).log
       (mul_ne_zero (Real.exp_pos _).ne' (div_ne_zero hNy (norm_ne_zero_iff.mpr hev0)))
   refine hF.congr ?_
-  filter_upwards [(complexRationalPoint_isOpen_preimage_open C₀ w.embedding _).mem_nhds hyDom,
+  filter_upwards [(complexRationalPoint_isOpen_preimage_open C₀ w.embedding
+      (cotangentFrameDom C₀ w.embedding hSmooth c ⊓ complexFibreι C₀ w.embedding ⁻¹ᵁ U)).mem_nhds
+      hyDom,
     hevc.eventually_ne hev0] with q hq hq0
   exact (hℓ q hq hq0).symm
 
-variable {C hregular hdim hSmooth P A hConnected omega_rel eOmega}
+/-- **`ArakelovOmegaRelGreenContinuous` holds** (for every partition `P`, area density `A`,
+`omega_rel` and `eOmega`). -/
+theorem arakelovOmegaRelGreenContinuous_holds :
+    ArakelovOmegaRelGreenContinuous C hregular hdim hSmooth P A hConnected omega_rel eOmega :=
+  fun w c y hy => (m5ce_greenFrameLogNorm_continuousAt C hregular hdim hSmooth P A hConnected
+    omega_rel eOmega w c y hy).continuousWithinAt
 
-omit [IsIntegral C.X] in
-theorem m5ce_dummy_omit : True := trivial
+/-- **`ArakelovOmegaRelGreenAdmissible` holds** whenever every nonempty `X_w` has `μ_A(X_w) = 1`. -/
+theorem arakelovOmegaRelGreenAdmissible_holds
+    (hV : ∀ w : InfinitePlace K, Nonempty (ComplexRationalPoint C₀ w.embedding) →
+      Measure.real (complexFibreGlobalAreaMeasure C₀ w.embedding hSmooth
+        (SheafOfModules.unit C.X.ringCatSheaf) (P w) (A w)) univ = 1) :
+    ArakelovOmegaRelGreenAdmissible C hregular hdim hSmooth P A hConnected omega_rel eOmega :=
+  arakelovOmegaRelGreenAdmissible_of_continuous
+    (arakelovOmegaRelGreenContinuous_holds C hregular hdim hSmooth P A hConnected omega_rel eOmega)
+    hV
+
+/-- **M5ce-close at `μ_Ar`, closed**: `ArakelovOmegaLogRatioConstant` without either Green Prop. -/
+theorem arakelovOmegaLogRatioConstant_muAr_closed
+    (hGI : GeometricallyIrreducible (genericFibreMap C.toProjectiveFlatRelativeCurve))
+    (hg : ∀ w : InfinitePlace K, 0 < complexFibreAnalyticGenus C₀ w.embedding hSmooth)
+    (hBerg : ∀ w : InfinitePlace K, ArakelovGreenBergmanIdentity C w.embedding hSmooth (P w)
+      (arakelovMuAr C w.embedding hSmooth hGI (hg w))
+      (complexRationalPoint_preconnected C₀ w.embedding hSmooth hGI))
+    (hGaga : ∀ w : InfinitePlace K, ArakelovGagaH1UnitFinrank C w.embedding hSmooth) :
+    ArakelovOmegaLogRatioConstant C hregular hdim hSmooth P (m5ceMuAr C hSmooth hGI hg)
+      (m5ceConnected C hSmooth hGI) omega_rel eOmega
+      (m5ceLogRatioMean C hregular hdim hSmooth P (m5ceMuAr C hSmooth hGI hg)
+        (m5ceConnected C hSmooth hGI) omega_rel eOmega) :=
+  arakelovOmegaLogRatioConstant_muAr_of_continuous hGI hg hBerg hGaga
+    (arakelovOmegaRelGreenContinuous_holds C hregular hdim hSmooth P _ _ omega_rel eOmega)
 
 end Omega
 
