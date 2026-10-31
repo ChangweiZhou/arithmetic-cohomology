@@ -774,3 +774,12 @@ Candidate routes: (i) an inductive cut-surface Stokes computation generalizing p
 cut cover (`PairZeroFibreMarking1Stokes*`, `…Area*`, `…Lattice*`); (ii) Hodge on the fibre plus
 asymptotics (as `pz1_intersection_eq_of_near`). `LiftBilinearMarked` additionally needs the exact
 (not mod-lattice) third-kind identity.
+
+### Decision: route D for the tower intersection matrix (2026-10-31)
+Adopted `docs/Jorgenson/TOWER_INTERSECTION_DESIGN.md` route D: carry the smooth exactness relation
+(S1) / `HodgeDecompositionExistsSmooth` up the tower by gluing (annulus Poincaré lemma, cut-off,
+transfer to the base), compute the intersection pairing with a Poincaré-dual basis (base dual
+forms, neck form dλ(|z|), chord-loop Jform for the core), and get `LiftBilinearMarked` exactly via
+chord paths. Prerequisite: add radial-segment avoidance for loops and arcs (otherwise
+`LevelAnalytic2`/`LiftBilinearMarked` can fail). `TowerIntersectionSpike1` proves (S1) ⇒ Hodge.
+Estimate ~7.6k lines.
