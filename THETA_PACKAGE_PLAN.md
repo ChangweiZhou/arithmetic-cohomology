@@ -1381,3 +1381,20 @@ r_j = |τ'| r_i (compose with T = φ_i⁻¹ ≫ φ_j, slope → τ'); (2) dual b
 (3) IsSystem.chain with Qs m = P_m, F_g = eqΩ ∘ incΩ_{0,Q} ∘ η ∘ rev (ext off T = image ∪ {Q}), volAbs perm-invariant;
 (4) IsoAt at (0,Q) (L-jump, lead(const 1) = 1, κ(0,Q) = 1, L(−Q) = 0 from finrank L(0) = 1); finrank Ω(D) = 0 by the
 Ω-step count; (5) algebra: Πκ_k/Π|res_k| = pairProd/(Π r_part(P_k) Π G(Q,P_k)), Ioi↔Ico via Fin.map_valEmbedding_Ioi.
+
+### Status (follow-up 31, theta lane): **D03 DONE** on X_σ at μ_Ar; T1-i in degree g−1 for general divisors ΣP − Q
+`rr/FaltingsLambdaD03.lean` (51 s, roots entry added, lb.sh OK, standard axioms only). Supersedes the continuation note above.
+- **Convention**: λ(D) = ΛL(D) ⊗ ΛΩ(D) = Faltings' λ(H⁰) ⊗ λ(H¹)^{−1} via Serre duality; ν(D) = ‖1‖ when L(D) = Ω(D) = 0;
+  normalization `FaltingsNormalized`: ‖1 ⊗ ω₁∧…∧ω_g‖ = 1 on λ(O), ω = `xSigmaFormBasis` (ON).
+- Pieces: `chainDiv_eq_Ico`, `chainDiv_apply_cases`, `wProd` (+ add/sub/sum/single), `green_ratio_tendsto`,
+  **`green_ratio_chart_change`** (r_j = |τ'| r_i), `holToΩ0`, `omega0_value_chart`, `xSigmaRes_eq_value`, `volAbs_comp_perm`,
+  `resNorm_eq_deriv_mul`, `finrank_Ω_step`.
+- **`xSigma_chain_norm`** (any A, any basis b): ν(ΣP − Q) · ‖det b(P)‖ΠG(P_j,Q)/Π_{j<k}G(P_j,P_k) = 1 for every system
+  normalized by b, if det ≠ 0, P_j distinct, Q ∉ {P_j}. (Proof: dual basis η_m, chain of Ω-jumps via `IsSystem.chain`,
+  insertion at (0,Q), chart change τ' of form values and residue metric.)
+- `xSigma_exists_normalized_system`; **`xSigma_D03`**: ν(ΣP − Q) = exp(−δ/8)·‖θ‖(ΣP − Q)⁻¹ (Faltings' printed form,
+  δ = D04's `faltingsDeltaSpecXSigma … .delta`, at every `FaltingsDeltaGeneral` configuration); **`xSigma_D03_inv`**
+  (ν⁻¹ = exp(δ/8)‖θ‖); `xSigma_D03_invariant` (ν·‖θ‖ = exp(−δ/8)).
+- **`xSigma_T1i_degree`**: two general divisors of degree g−1 with the same `picToJac` class have equal λ-norms (T1-i at χ = 0).
+Not done: T1-i for divisors not of the form ΣP − Q in general position, and for χ ≠ 0 (reduction via (iii) and `IsSystem.swap`);
+the bridge `div f` ⇒ equal `picToJac` (Abel's theorem, classical, not available as a Prop field).
