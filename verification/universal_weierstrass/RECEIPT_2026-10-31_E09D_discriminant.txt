@@ -1,0 +1,69 @@
+# Receipt (targeted: the listed modules' oleans were deleted and rebuilt)
+date_utc: 2026-10-31T15:41:58Z
+git_head_before_commit: 5447989f4084e866661b18f3e4fca47af9554ea2
+lean: Lean (version 4.28.0, x86_64-unknown-linux-gnu, commit 7e01a1bf5c70fc6167d49c345d3bf80596e9a79b, Release)
+lake: Lake version 5.0.0-src+7e01a1b (Lean version 4.28.0)
+mathlib checkout HEAD: 8f9d9cff6bd728b17a24e163c9402775d9e6a365
+
+## sha256 of checked sources
+5c2e4095b2df76cd4b0b365d86101cdc07c321b35d0fa3b625ee6c7679c3ae96  RequestProject/Deligne/FRR/E09Lattice.lean
+fa8f1bf98c7a3ae41c7125447843595cbf29bdba75c452e14572f3fad1ccf309  RequestProject/Deligne/FRR/E09QLimit.lean
+2af923af8b3aa369e7bef1dc0606fe5ad3ef71d7f18dc56b1f6eb22eb4f49e7c  RequestProject/Deligne/FRR/E09Cusp.lean
+0e3079c810eb7f2c21ad175b25c491a374bdeefd78673317644aab24d07bc938  Verification/DeligneE09DAudit.lean
+9e2f9c085922817592251f0c970fe5193e876a01340066b3b1e16ea7ecb4fae4  docs/consumer_patches/FaltingsEllipticDiscriminantIdentity.lean
+f8ea363b88c7e8fe02e5953cc27223890f021a3556dde01d7206d9136d715b4e  scripts/wf1_receipt.sh
+
+## command 1: lake build RequestProject.Deligne.FRR.E09Lattice RequestProject.Deligne.FRR.E09QLimit RequestProject.Deligne.FRR.E09Cusp
+✔ [3114/3116] Built RequestProject.Deligne.FRR.E09Lattice (8.3s)
+✔ [3115/3116] Built RequestProject.Deligne.FRR.E09QLimit (8.7s)
+✔ [3116/3116] Built RequestProject.Deligne.FRR.E09Cusp (3.4s)
+Build completed successfully (3116 jobs).
+exit_code: 0
+
+## command 2: lake env lean Verification/DeligneE09DAudit.lean
+'ArithCoh.Deligne.FRR.frrTau_indep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrTau_G_eq_tsum_eisSummand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frr_bernoulli_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frr_riemannZeta_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frr_E_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrTau_G_eq_E' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrTau_g₂_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrTau_g₃_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrTau_disc_eq_E' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frr_sigma_le_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frr_norm_q_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frr_sigmaSeries_div_q_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frr_E4_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frr_E6_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frr_E4cube_sub_E6sq_div_q_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrTauDisc_div_q_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrTauDisc_isZeroAtImInfty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrDiscModularForm_coe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrDiscCusp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrDiscCusp_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrTauDisc_eq_of_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit_code: 0
+
+## source scan: grep -nwE sorry|admit|axiom|unsafe|implemented_by|native_decide (lines containing #print axioms removed)
+(no matches)
+
+## axiom check: every '#print axioms' line is within [propext, Classical.choice, Quot.sound]
+(all within)
+
+## command 3 (adapter check, scratch Lake project /home/user/wt-frr1-scratch/adapt): lake env lean Patch/Check.lean
+# Check.lean = docs/consumer_patches/FaltingsEllipticDiscriminantIdentity.lean + '#print axioms ...proof'
+# closure copied byte-identically from origin/claude/gifted-allen-66nogn at cbeddebc8909811a2cbe5c07c712429457a7ea00:
+c607d9ebbb178e0fe5553caa3d8af4729e90d48f4a5b732e75d869bb33819fed  RequestProject/Faltings/Elliptic/ModularDelta.lean
+0e81c00af76a3d620f882304045b69330855367c0c4929a95bdda29b233d500b  RequestProject/Faltings/Elliptic/ModularEta.lean
+ab62ac078114c2fa8d4406ce7bf0068fe663a71ee771c6498a87bb905970ec63  RequestProject/Jorgenson/ForwardEllipticPeriodCore.lean
+3c8fddab0fe07a0d899e8dbf97222225abcd52d1a45f6ae498017b836a8c8475  RequestProject/Jorgenson/ForwardJacobiQBinomial.lean
+62bf530be314ea8860040b4cd63925493d62490b86fa9ee4d9bcbb1f12277350  RequestProject/Jorgenson/ForwardJacobiThetaNullEta.lean
+7f7b6419188e9fd424eb22bd1b6bd732660aef35cd145a2d834ade82e9b4878e  RequestProject/Jorgenson/ForwardJacobiTripleProduct.lean
+9e2f9c085922817592251f0c970fe5193e876a01340066b3b1e16ea7ecb4fae4  Patch/FaltingsEllipticDiscriminantIdentity.lean
+2af923af8b3aa369e7bef1dc0606fe5ad3ef71d7f18dc56b1f6eb22eb4f49e7c  RequestProject/Deligne/FRR/E09Cusp.lean
+5c2e4095b2df76cd4b0b365d86101cdc07c321b35d0fa3b625ee6c7679c3ae96  RequestProject/Deligne/FRR/E09Lattice.lean
+fa8f1bf98c7a3ae41c7125447843595cbf29bdba75c452e14572f3fad1ccf309  RequestProject/Deligne/FRR/E09QLimit.lean
+'ArithCoh.Faltings.Elliptic.faltingsEllipticDiscriminantIdentity_proof' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+exit_code: 0

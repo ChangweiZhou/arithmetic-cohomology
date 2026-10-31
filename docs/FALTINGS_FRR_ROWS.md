@@ -76,3 +76,61 @@ Not started. Waiting on the consumed Prop shape from FRR (rr/FaltingsHodgeIndex*
 ## H12: Jac(K)_tors finite (worker wF3)
 
 Not started. Waiting on the consumed Prop shape from FRR (rr/FaltingsHodgeIndex*.lean, not yet pushed).
+
+---
+
+## wF1 · E09 (Theorem 7(b), p.419), algebraic half
+
+### E09 step (1): g₂³ − 27g₃² = (2π)¹²·Δ(τ) on ⟨1, τ⟩ — **PROVED** (milestone E09D, 2026-10-31)
+
+- Consumer shape: `ArithCoh.Faltings.Elliptic.FaltingsEllipticDiscriminantIdentity`
+  (`∀ τ : ℍ, (frrTauPeriodPair τ).g₂ ^ 3 - 27 * (frrTauPeriodPair τ).g₃ ^ 2 =
+  (2 * π : ℂ) ^ 12 * faltingsEllipticDelta τ`), closed by `faltingsEllipticDiscriminantIdentity_proof`
+  in `docs/consumer_patches/FaltingsEllipticDiscriminantIdentity.lean`. The adapter was compiled (exit 0,
+  standard axioms) against byte-identical copies of ModularDelta's 6-file closure at gifted-allen
+  `cbeddebc8909` (receipt, command 3).
+- Our side (compiled): `RequestProject/Deligne/FRR/E09Lattice.lean`, `E09QLimit.lean`, `E09Cusp.lean`.
+  - `frrTauPeriodPair τ : PeriodPair` (periods 1, τ); `frrTau_G_eq_E`: G_k = 2ζ(k)E_k;
+    `frr_riemannZeta_six`; `frrTau_disc_eq_E`: g₂³ − 27g₃² = (64π¹²/27)(E₄³ − E₆²).
+  - `frr_E4cube_sub_E6sq_div_q_tendsto`: (E₄³ − E₆²)/q → 1728; `frrTauDisc_div_q_tendsto`: → (2π)¹².
+  - `frrDiscCusp : CuspForm Γ(1) 12`, `frrDiscCusp_apply`.
+  - `frrTauDisc_eq_of_unique Δ' hΔ huniq τ`: for any weight-12 level-one cusp form Δ' with Δ'/q → 1 and
+    `frrDiscCusp ∈ ℂ·Δ'`, frrTauDisc τ = (2π)¹²·Δ' τ. FRR feeds `faltingsEllipticDeltaCusp`,
+    `faltingsEllipticDelta_tendsto_div_q`, `faltingsEllipticCuspForm_eq_smul_delta`.
+- Receipt `verification/universal_weierstrass/RECEIPT_2026-10-31_E09D_discriminant.txt`; audit
+  `Verification/DeligneE09DAudit.lean`; axioms [propext, Classical.choice, Quot.sound].
+
+### E09 steps (2) (N02 at g = 1 via Tate curves; ord_v of the section = #nodes, N04) — OPEN
+
+Not started. Available inputs: `ArithCoh.Mumford.weierstrass_sectionOrd`,
+`weierstrass_mumford_trivialization` (ord_v(Δ·ω₀^{⊗12}) = v(Δ) for a free Hodge lattice ℒ = R·ω₀ — these
+take ℒ = R·ω₀ and Δ as hypotheses). Still owed: (a) on a regular semistable genus-1 X (minimal, see the
+E08 flag), a local Weierstrass model at v with π_*ω free on ω₀ and minimal discriminant; (b) v(Δ_min) =
+#singular points of F_v (Tate / Ogg for multiplicative reduction of the minimal regular model:
+an I_n fibre has n nodes and v(Δ) = n; good reduction gives 0); (c) gluing to π_*(ω)^{⊗12} ≅ O(Δ) over B.
+Step (3) (archimedean norm comparison) stays with FRR.
+
+## wF1 · E08 (Theorem 7(a), p.419): ⟨ω_X, ω_X⟩ = 0, genus 1 — OPEN, with a **FLAG**
+
+**FLAG (statement needs minimality).** With FRR's `FaltingsModuliSemistable` (reduced closed fibres whose
+singular points are ODPs) and no minimality, the claim is false: blow up a regular semistable genus-1 X at
+a κ(v)-rational point x of F_v where F_v is smooth. X' is regular; F'_v = F̃_v + E is reduced (F_v has
+multiplicity 1 at x) and F̃_v meets E transversally in one point, an ODP; so X' is semistable in FRR's sense,
+of genus 1. But ω_{X'} = β^*ω_X + E, (β^*ω_X, E) = 0, E² = −log q_v, so ⟨ω_{X'}, ω_{X'}⟩ = ⟨ω_X, ω_X⟩ − log q_v
+≠ 0 (the archimedean data are unchanged). Faltings' X is the minimal model ("no exceptional curves",
+C01). The consumer statement must therefore carry a hypothesis "no vertical component E ≅ ℙ¹ with
+E² = (E, ω) = −[κ_E : κ_v]·log q_v", or the FRR definition of semistable must include it. Not
+formalized in Lean (blow-ups are not available); recorded as a mathematical flag.
+
+Reduction (for the record; nothing of it is built on our side yet): (i) every fibre component D has
+(ω, D) = 0 (from C01 adjunction + no (−1)-curves + Σ_D a_D(ω, D) = (ω, F_v) = deg ω_K = 0 in genus 1);
+(ii) ω_K ≅ O_K, so K = div(f) + V + Σ_w c_w F_w with V vertical (A02); (iii) principal divisors are
+orthogonal (M5b, FRR); (iv) H03 (`faltingsHodge_fibre_square_zero_iff`, FRR) makes V a real combination
+of fibres, hence V² = 0; fibres at infinity pair to ε_w·deg = 0.
+
+## wF1 · C01 (§5, p.410): genus(D) − 1 = ((D,D) + (D,ω))/(2 log q_v); no (−1)-curves — OPEN
+
+Not started. Remarks: (1) for a component D with H⁰(D, O_D) = κ' ⊋ κ(v) the formula must read with
+χ_{κ(v)}(O_D) (arithmetic genus over κ(v)): (D,D) + (D,ω) = −2χ_{κ(v)}(O_D)·log q_v; (2) "no exceptional
+curves" is not a consequence of FRR's `FaltingsModuliSemistable` (blow-up example above): it is a
+minimality hypothesis.

@@ -20,6 +20,15 @@ Updated 2026-10-28 for `codex/mumford-branch` (newest entry first; the 2026-10-1
 This page is the branch's current navigation and proof-boundary summary;
 dated reports remain historical evidence.
 
+## Claude worker wF1, 2026-10-31: E09D, g₂³ − 27g₃² = (2π)¹²Δ(τ) (FRR row E09, step 1)
+
+Proved (standard axioms; receipt `verification/universal_weierstrass/RECEIPT_2026-10-31_E09D_discriminant.txt`,
+audit `Verification/DeligneE09DAudit.lean`), `Deligne/FRR/E09Lattice.lean`, `E09QLimit.lean`, `E09Cusp.lean`:
+g₂³ − 27g₃² of Mathlib's `PeriodPair` (1, τ) is the cusp form (64π¹²/27)(E₄³ − E₆²) with q-coefficient (2π)¹²
+(`frrDiscCusp`, `frrTauDisc_eq_of_unique`). FRR adapter (compiled against their ModularDelta closure):
+`docs/consumer_patches/FaltingsEllipticDiscriminantIdentity.lean`. E09 steps (2), E08 and C01 open; E08 FLAG
+(needs minimality): `docs/FALTINGS_FRR_ROWS.md`.
+
 ## Claude worker wF3 FRR3A, 2026-10-31: base change `O_K → O_{K'}` (A05, X03) and the cover projection formula (Z17)
 
 Proved (axioms [propext, Classical.choice, Quot.sound]; receipt
