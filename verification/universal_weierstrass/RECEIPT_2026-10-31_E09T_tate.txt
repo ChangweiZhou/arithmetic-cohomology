@@ -1,0 +1,48 @@
+# Receipt (targeted: the listed modules' oleans were deleted and rebuilt)
+date_utc: 2026-10-31T15:54:14Z
+git_head_before_commit: 192a6bdb5e10ecab81b6b4901ea42a3e659a523b
+lean: Lean (version 4.28.0, x86_64-unknown-linux-gnu, commit 7e01a1bf5c70fc6167d49c345d3bf80596e9a79b, Release)
+lake: Lake version 5.0.0-src+7e01a1b (Lean version 4.28.0)
+mathlib checkout HEAD: 8f9d9cff6bd728b17a24e163c9402775d9e6a365
+
+## sha256 of checked sources
+2083aa18b3641ffcdf1e8eafb4b85c9986de8c97f0f739d03fd19daa9dd93239  RequestProject/Deligne/FRR/E09Tate.lean
+e429503054d9721f4bf6ad7374fd31c855410f7c68bb580837b0ec7cea53dba0  RequestProject/Deligne/FRR/E09Minimal.lean
+c851baac7040d0ec9ab9f1ed5dcd6ac82d0894e99d35804280c762de543f7e18  Verification/DeligneE09TAudit.lean
+
+## command 1: lake build RequestProject.Deligne.FRR.E09Tate RequestProject.Deligne.FRR.E09Minimal
+✔ [2213/2214] Built RequestProject.Deligne.FRR.E09Tate (3.3s)
+✔ [2214/2214] Built RequestProject.Deligne.FRR.E09Minimal (3.7s)
+Build completed successfully (2214 jobs).
+exit_code: 0
+
+## command 2: lake env lean Verification/DeligneE09TAudit.lean
+'ArithCoh.Deligne.FRR.frrTate_twelve_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrTateA6Coeff_mul_twelve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrTateA6_coeff_mul_twelve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrTate_Δ_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrTate_Δ_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrTate_c₄_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrTate_c₄_isUnit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrTate_c₆_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrTate_map_Δ_associated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrTate_map_constantCoeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrNodalCubic_Δ' depends on axioms: [propext]
+'ArithCoh.Deligne.FRR.frrNodalCubic_c₄' depends on axioms: [propext]
+'ArithCoh.Deligne.FRR.frrNodalCubic_singular_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frr_valuation_c₄_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frr_valuation_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frr_isMinimal_of_c₄' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrTate_baseChange_isMinimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrTate_baseChange_valuation_Δ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrTate_integralModel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrTate_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrTate_reduction_singular_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrTate_not_isGoodReduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit_code: 0
+
+## source scan: grep -nwE sorry|admit|axiom|unsafe|implemented_by|native_decide (lines containing #print axioms removed)
+(no matches)
+
+## axiom check: every '#print axioms' line is within [propext, Classical.choice, Quot.sound]
+(all within)

@@ -100,14 +100,36 @@ Not started. Waiting on the consumed Prop shape from FRR (rr/FaltingsHodgeIndex*
 - Receipt `verification/universal_weierstrass/RECEIPT_2026-10-31_E09D_discriminant.txt`; audit
   `Verification/DeligneE09DAudit.lean`; axioms [propext, Classical.choice, Quot.sound].
 
-### E09 steps (2) (N02 at g = 1 via Tate curves; ord_v of the section = #nodes, N04) — OPEN
+### E09 step (2) (N02 at g = 1 via Tate curves; ord_v of the section = #nodes, N04) — local cusp part **PROVED** (milestone E09T); global part OPEN
 
-Not started. Available inputs: `ArithCoh.Mumford.weierstrass_sectionOrd`,
-`weierstrass_mumford_trivialization` (ord_v(Δ·ω₀^{⊗12}) = v(Δ) for a free Hodge lattice ℒ = R·ω₀ — these
-take ℒ = R·ω₀ and Δ as hypotheses). Still owed: (a) on a regular semistable genus-1 X (minimal, see the
-E08 flag), a local Weierstrass model at v with π_*ω free on ω₀ and minimal discriminant; (b) v(Δ_min) =
-#singular points of F_v (Tate / Ogg for multiplicative reduction of the minimal regular model:
-an I_n fibre has n nodes and v(Δ) = n; good reduction gives 0); (c) gluing to π_*(ω)^{⊗12} ≅ O(Δ) over B.
+Proved (receipt `verification/universal_weierstrass/RECEIPT_2026-10-31_E09T_tate.txt`, audit
+`Verification/DeligneE09TAudit.lean`, axioms [propext, Classical.choice, Quot.sound]), files
+`RequestProject/Deligne/FRR/E09Tate.lean`, `E09Minimal.lean`, namespace `ArithCoh.Deligne.FRR`:
+- `frrTateCurve : WeierstrassCurve ℤ⟦q⟧`, y² + xy = x³ + a₄x + a₆, with a₄ = −5Σσ₃(n)qⁿ (`frrTateA4`) and
+  a₆ = −Σ_n Σ_{d∣n}(5d³+7d⁵)/12 qⁿ (`frrTateA6`; integrality `frrTate_twelve_dvd`, `frrTateA6_coeff_mul_twelve`).
+- `frrTate_Δ_eq : ∃ u, constantCoeff u = 1 ∧ IsUnit u ∧ frrTateCurve.Δ = X * u`: the discriminant vanishes to
+  order exactly 1 along the cusp. `frrTate_c₄_eq` (c₄ = 1 − 48a₄ = E₄(q)), `frrTate_c₄_isUnit`, `frrTate_c₆_eq`
+  (c₆ = −E₆(q)).
+- `frrTate_map_Δ_associated φ : Associated (frrTateCurve.map φ).Δ (φ X) ∧ IsUnit (frrTateCurve.map φ).c₄` for every
+  ring map φ : ℤ⟦q⟧ →+* R (a Tate parameter q₀ = φ q).
+- Over a DVR R with fraction field K, `frrTateSpecial R φ := (frrTateCurve.map φ).baseChange K`:
+  `frr_isMinimal_of_c₄` (an integral equation with v-unit c₄ is Mathlib-`IsMinimal`), instance
+  `frrTate_baseChange_isMinimal`, `frrTate_baseChange_valuation_Δ` (val Δ_min = val q₀),
+  `frrTate_reduction` (q₀ ∈ 𝔪 ⇒ the reduction is `frrNodalCubic` y² + xy = x³),
+  `frrTate_reduction_singular_iff` (its only singular point is (0,0); `frrNodalCubic_singular_iff` over any field),
+  `frrTate_not_isGoodReduction`.
+
+Still OPEN (no hypothesis is used in place of these; nothing above assumes them):
+- (a') π_*ω free on the invariant differential ω₀ of a minimal Weierstrass model (the Hodge-line hypothesis
+  `hℒ : ℒ = R ∙ ω₀` of `ArithCoh.Mumford.weierstrass_sectionOrd`).
+- (b') the n-gon: for v(q₀) = n the Weierstrass node has thickness n (local ring ≅ R[[x,y]]/(xy − q₀)), and the
+  minimal regular model's fibre has exactly n singular points, i.e. FRR's `faltingsNoetherNodeCount C v = v(Δ_min)`.
+  Needs blow-ups (not available) or a direct model; also the existence of the Tate parameter (v(j) < 0 ⇒ the curve
+  is a Tate curve over the completion, up to a quadratic twist in the non-split case).
+- (c) gluing over B to an instance of FRR's `ArithCoh.Faltings.Noether.FaltingsMumfordInput C lam1 lam2 μ` at g = 1
+  (field `ord : ∀ v, faltingsNoetherSectionOrd (faltingsMumfordLine lam1 lam2) s v = faltingsNoetherNodeCount C v`,
+  rr/FaltingsIfaceMumford.lean); at g = 1, λ₂ = λ₁ so the Mumford line is λ₁^{⊗12}. No FRR Prop is closed by `exact`
+  yet. FRR has no separate N04 Prop; N04 is that `ord` field.
 Step (3) (archimedean norm comparison) stays with FRR.
 
 ## wF1 · E08 (Theorem 7(a), p.419): ⟨ω_X, ω_X⟩ = 0, genus 1 — OPEN, with a **FLAG**
@@ -121,6 +143,12 @@ of genus 1. But ω_{X'} = β^*ω_X + E, (β^*ω_X, E) = 0, E² = −log q_v, so 
 C01). The consumer statement must therefore carry a hypothesis "no vertical component E ≅ ℙ¹ with
 E² = (E, ω) = −[κ_E : κ_v]·log q_v", or the FRR definition of semistable must include it. Not
 formalized in Lean (blow-ups are not available); recorded as a mathematical flag.
+
+**FRR reply (cf85260ee, 2026-10-31):** `FaltingsModuliMinimal N X` (rr/FaltingsModuliMinimal.lean), numerically
+(D, K) ≥ 0 for every vertical prime D. This suffices for E08 step (i) (with Σ_D (D, K) = (F_v, K) = 0 it forces
+(D, K) = 0) and for C01's "no exceptional curves" (an exceptional curve has (D, K) = −log q_v·[κ_D:κ_v] < 0); the
+stronger geometric form is not needed. Note: that file opens `namespace ArithCoh.Faltings.Noether` twice, so the
+declaration is `ArithCoh.Faltings.Noether.ArithCoh.Faltings.Noether.FaltingsModuliMinimal` as of cf85260ee.
 
 Reduction (for the record; nothing of it is built on our side yet): (i) every fibre component D has
 (ω, D) = 0 (from C01 adjunction + no (−1)-curves + Σ_D a_D(ω, D) = (ω, F_v) = deg ω_K = 0 in genus 1);

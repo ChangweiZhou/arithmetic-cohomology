@@ -20,6 +20,15 @@ Updated 2026-10-28 for `codex/mumford-branch` (newest entry first; the 2026-10-1
 This page is the branch's current navigation and proof-boundary summary;
 dated reports remain historical evidence.
 
+## Claude worker wF1, 2026-10-31: E09T, the Tate curve at the cusp (FRR row E09, step 2, local part)
+
+Proved (standard axioms; receipt `verification/universal_weierstrass/RECEIPT_2026-10-31_E09T_tate.txt`,
+audit `Verification/DeligneE09TAudit.lean`), `Deligne/FRR/E09Tate.lean`, `E09Minimal.lean`: over ℤ⟦q⟧ the Tate
+curve has Δ = q·unit and c₄ = E₄ a unit (`frrTate_Δ_eq`, `frrTate_c₄_isUnit`); over a DVR every specialisation
+q ↦ q₀ is a minimal equation (`frr_isMinimal_of_c₄`) with val Δ_min = val q₀ (`frrTate_baseChange_valuation_Δ`),
+and for v(q₀) > 0 its reduction is the nodal cubic with unique singular point (0,0) (`frrTate_reduction_singular_iff`).
+Open: π_*ω free, the n-gon count on the regular model, gluing to FRR's `FaltingsMumfordInput` (`docs/FALTINGS_FRR_ROWS.md`).
+
 ## Claude worker wF2, 2026-10-31: FRR Z08 proved (linear Noether normalization with fibre bound)
 
 Proved (standard axioms; receipt `verification/universal_weierstrass/RECEIPT_2026-10-31_FRR2Z08_linear_noether.txt`,
