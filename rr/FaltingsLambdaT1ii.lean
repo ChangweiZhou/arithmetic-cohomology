@@ -245,4 +245,243 @@ theorem xSigmaMulΩ_comp {E E' D D' : ComplexFibreAnalyticDivisor C σ}
   rw [xSigmaMulΩ_val hle' f' _ hz hS.2, xSigmaMulΩ_val hle f ω hz hS.1, ← mul_assoc,
     hinv i z hz (not_mem_mulSupp_iff.1 hS.1).1, one_mul]
 
+/-! ### The fibre weights are multiplicative -/
+
+section Weight
+
+variable (G : ComplexRationalPoint C σ → ComplexRationalPoint C σ → ℝ)
+  (hG : ∀ p q, q ≠ p → 0 < G p q) (hR : ∀ p, 0 < xSigmaResNorm (hSmooth := hSmooth) G p)
+
+include hG hR in
+/-- **`κ(A + B, P) = κ(A, P) · κ(B, P)`**: the canonical admissible metric of `O(A + B)` is the
+tensor product of those of `O(A)` and `O(B)`. -/
+theorem xSigmaFibreWeight_add (A B : ComplexFibreAnalyticDivisor C σ)
+    (P : ComplexRationalPoint C σ) :
+    xSigmaFibreWeight (hSmooth := hSmooth) G (A + B) P =
+      xSigmaFibreWeight (hSmooth := hSmooth) G A P *
+        xSigmaFibreWeight (hSmooth := hSmooth) G B P := by
+  classical
+  have hAB : (A + B).support ⊆ A.support ∪ B.support := Finsupp.support_add
+  rw [xSigmaFibreWeight_eq_of_subset G hAB P,
+    xSigmaFibreWeight_eq_of_subset G (Finset.subset_union_left (s₂ := B.support)) P,
+    xSigmaFibreWeight_eq_of_subset G (Finset.subset_union_right (s₁ := A.support)) P]
+  have hprod : ∏ y ∈ (A.support ∪ B.support).erase P, G y P ^ ((A + B) y) =
+      (∏ y ∈ (A.support ∪ B.support).erase P, G y P ^ (A y)) *
+        ∏ y ∈ (A.support ∪ B.support).erase P, G y P ^ (B y) := by
+    rw [← Finset.prod_mul_distrib]
+    refine Finset.prod_congr rfl fun y hy => ?_
+    rw [Finsupp.add_apply, zpow_add₀ (hG y P (Finset.mem_erase.1 hy).1.symm).ne']
+  rw [hprod, Finsupp.add_apply, neg_add, zpow_add₀ (hR P).ne']
+  ring
+
+end Weight
+
+/-! ### Meromorphic functions with prescribed divisor -/
+
+variable (C σ hSmooth) in
+/-- **A meromorphic function `f` on `X_σ` with `div f = N`**, in MDol's chart coefficients:
+`f ∈ L(−N)` (`div f ≥ N`), `f⁻¹ ∈ L(N)` (`div f⁻¹ ≥ −N`) and `f · f⁻¹ = 1` off `supp N`. -/
+structure XSigmaUnit (N : ComplexFibreAnalyticDivisor C σ) where
+  f : complexFibreAnalyticLSubmodule C σ hSmooth (-N)
+  finv : complexFibreAnalyticLSubmodule C σ hSmooth N
+  mul_inv : ∀ (i : I) (z : ℂ), z ∈ (φ i).target → N ((φ i).symm z) = 0 →
+    f.val i z * finv.val i z = 1
+
+namespace XSigmaUnit
+
+variable {N : ComplexFibreAnalyticDivisor C σ} (u : XSigmaUnit C σ hSmooth N)
+
+omit [NumberField K] in
+theorem sub_apply_eq {D D' : ComplexFibreAnalyticDivisor C σ} (h : D - D' = N)
+    (q : ComplexRationalPoint C σ) : D q - D' q = N q := by
+  rw [← h, Finsupp.sub_apply]
+
+theorem hL1 {D D' : ComplexFibreAnalyticDivisor C σ} (h : D - D' = N) :
+    ∀ q, D q + (-N) q ≤ D' q := fun q => by
+  have := sub_apply_eq h q; rw [Finsupp.neg_apply]; omega
+
+theorem hL2 {D D' : ComplexFibreAnalyticDivisor C σ} (h : D - D' = N) :
+    ∀ q, D' q + N q ≤ D q := fun q => by
+  have := sub_apply_eq h q; omega
+
+theorem hΩ1 {D D' : ComplexFibreAnalyticDivisor C σ} (h : D - D' = N) :
+    ∀ q, D' q ≤ D q - N q := fun q => by
+  have := sub_apply_eq h q; omega
+
+theorem hΩ2 {D D' : ComplexFibreAnalyticDivisor C σ} (h : D - D' = N) :
+    ∀ q, D q ≤ D' q - (-N) q := fun q => by
+  have := sub_apply_eq h q; rw [Finsupp.neg_apply]; omega
+
+theorem inv_mul (i : I) (z : ℂ) (hz : z ∈ (φ i).target) (h0 : (-N) ((φ i).symm z) = 0) :
+    u.finv.val i z * u.f.val i z = 1 := by
+  rw [mul_comm]
+  exact u.mul_inv i z hz (by simpa using h0)
+
+/-- **Multiplication by `f`**: `L(D) ≅ L(D')` for `D − D' = N` (inverse: multiplication by
+`f⁻¹`). -/
+def mL (D D' : ComplexFibreAnalyticDivisor C σ) (h : D - D' = N) :
+    complexFibreAnalyticLSubmodule C σ hSmooth D ≃ₗ[ℂ]
+      complexFibreAnalyticLSubmodule C σ hSmooth D' :=
+  LinearEquiv.ofLinear (xSigmaMulL (-N) D D' (hL1 h) u.f) (xSigmaMulL N D' D (hL2 h) u.finv)
+    (LinearMap.ext fun g => xSigmaMulL_comp (hL2 h) (hL1 h) u.finv u.f u.mul_inv g)
+    (LinearMap.ext fun g => xSigmaMulL_comp (hL1 h) (hL2 h) u.f u.finv u.inv_mul g)
+
+/-- **Multiplication by `f⁻¹`**: `Ω(D) ≅ Ω(D')` for `D − D' = N`. -/
+def mΩ (D D' : ComplexFibreAnalyticDivisor C σ) (h : D - D' = N) :
+    complexFibreAnalyticOmegaSubmodule C σ hSmooth D ≃ₗ[ℂ]
+      complexFibreAnalyticOmegaSubmodule C σ hSmooth D' :=
+  LinearEquiv.ofLinear (xSigmaMulΩ N D D' (hΩ1 h) u.finv) (xSigmaMulΩ (-N) D' D (hΩ2 h) u.f)
+    (LinearMap.ext fun ω => xSigmaMulΩ_comp (hΩ2 h) (hΩ1 h) u.f u.finv u.inv_mul ω)
+    (LinearMap.ext fun ω => xSigmaMulΩ_comp (hΩ1 h) (hΩ2 h) u.finv u.f u.mul_inv ω)
+
+theorem mL_val {D D' : ComplexFibreAnalyticDivisor C σ} (h : D - D' = N)
+    (g : complexFibreAnalyticLSubmodule C σ hSmooth D) {i : I} {z : ℂ} (hz : z ∈ (φ i).target)
+    (hS : (φ i).symm z ∉ mulSupp (-N) D D') :
+    (u.mL D D' h g).val i z = u.f.val i z * g.val i z :=
+  xSigmaMulL_val (hL1 h) u.f g hz hS
+
+theorem mΩ_val {D D' : ComplexFibreAnalyticDivisor C σ} (h : D - D' = N)
+    (ω : complexFibreAnalyticOmegaSubmodule C σ hSmooth D) {i : I} {z : ℂ}
+    (hz : z ∈ (φ i).target) (hS : (φ i).symm z ∉ mulSupp N D D') :
+    (u.mΩ D D' h ω).val i z = u.finv.val i z * ω.val i z :=
+  xSigmaMulΩ_val (hΩ1 h) u.finv ω hz hS
+
+/-- The leading coefficient of `f` at `P`: the coefficient of `z^{N(P)}` in MDol's chart at `P`. -/
+def a (P : ComplexRationalPoint C σ) : ℂ :=
+  germCoeff (N P) (complexFibreRRCentreAt (hSmooth := hSmooth) P)
+    (u.f.val (complexFibreRRChartAt (hSmooth := hSmooth) P))
+
+/-- The leading coefficient of `f⁻¹` at `P`. -/
+def b (P : ComplexRationalPoint C σ) : ℂ :=
+  germCoeff (-N P) (complexFibreRRCentreAt (hSmooth := hSmooth) P)
+    (u.finv.val (complexFibreRRChartAt (hSmooth := hSmooth) P))
+
+theorem ord_f (P : ComplexRationalPoint C σ) :
+    ((N P : ℤ) : WithTop ℤ) ≤
+      meromorphicOrderAt (u.f.val (complexFibreRRChartAt (hSmooth := hSmooth) P))
+        (complexFibreRRCentreAt (hSmooth := hSmooth) P) := by
+  have := complexFibreRRL_order_ge u.f (xSigma_centre_mem (hSmooth := hSmooth) P)
+  rw [xSigma_centre_symm] at this
+  simpa using this
+
+theorem ord_finv (P : ComplexRationalPoint C σ) :
+    ((-N P : ℤ) : WithTop ℤ) ≤
+      meromorphicOrderAt (u.finv.val (complexFibreRRChartAt (hSmooth := hSmooth) P))
+        (complexFibreRRCentreAt (hSmooth := hSmooth) P) := by
+  have := complexFibreRRL_order_ge u.finv (xSigma_centre_mem (hSmooth := hSmooth) P)
+  rwa [xSigma_centre_symm] at this
+
+/-- `a(P) · b(P) = 1`: the leading coefficients of `f` and `f⁻¹` are inverse. -/
+theorem a_mul_b (P : ComplexRationalPoint C σ) : u.a P * u.b P = 1 := by
+  have hz := xSigma_centre_mem (hSmooth := hSmooth) P
+  unfold a b
+  rw [← germCoeff_mul (complexFibreRRL_meromorphicAt u.f hz)
+    (complexFibreRRL_meromorphicAt u.finv hz) (u.ord_f P) (u.ord_finv P), add_neg_cancel]
+  apply germCoeff_eq_of_eventually_const
+  filter_upwards [complexFibreRR_eventually_ne_not_mem (S := N.support) hz] with w hw
+  rw [neg_zero, zpow_zero, one_mul]
+  exact u.mul_inv _ w hw.1 (Finsupp.notMem_support_iff.1 hw.2)
+
+theorem incL_comm' (D D' : ComplexFibreAnalyticDivisor C σ) (P : ComplexRationalPoint C σ)
+    (h : D - D' = N) (x : complexFibreAnalyticLSubmodule C σ hSmooth (subPt D P)) :
+    xSigmaIncL D' P (u.mL _ _ (sub_subPt P h) x) = u.mL D D' h (xSigmaIncL D P x) := by
+  classical
+  apply complexFibreRRL_ext (D.support ∪ D'.support ∪ (subPt D P).support ∪
+    (subPt D' P).support ∪ N.support)
+  intro i z hz hS
+  simp only [Finset.mem_union, Finsupp.mem_support_iff, not_or, not_not] at hS
+  obtain ⟨⟨⟨⟨h1, h2⟩, h3⟩, h4⟩, h5⟩ := hS
+  have hN' : (-N) ((φ i).symm z) = 0 := by simp [h5]
+  rw [xSigmaIncL, complexFibreRRLMono_apply_eq _ _ _ _ hz (by simp [h2, h4]),
+    u.mL_val _ _ hz (not_mem_mulSupp_iff.2 ⟨hN', h3, h4⟩),
+    u.mL_val _ _ hz (not_mem_mulSupp_iff.2 ⟨hN', h1, h2⟩), xSigmaIncL,
+    complexFibreRRLMono_apply_eq _ _ _ _ hz (by simp [h1, h3])]
+
+theorem incΩ_comm' (D D' : ComplexFibreAnalyticDivisor C σ) (P : ComplexRationalPoint C σ)
+    (h : D - D' = N) (x : complexFibreAnalyticOmegaSubmodule C σ hSmooth D) :
+    xSigmaIncΩ D' P (u.mΩ D D' h x) = u.mΩ _ _ (sub_subPt P h) (xSigmaIncΩ D P x) := by
+  classical
+  apply complexFibreRROmega_ext (D.support ∪ D'.support ∪ (subPt D P).support ∪
+    (subPt D' P).support ∪ N.support)
+  intro i z hz hS
+  simp only [Finset.mem_union, Finsupp.mem_support_iff, not_or, not_not] at hS
+  obtain ⟨⟨⟨⟨h1, h2⟩, h3⟩, h4⟩, h5⟩ := hS
+  rw [xSigmaIncΩ, xSigmaOmegaMono_apply_eq _ _ _ _ hz (by simp [h2, h4]),
+    u.mΩ_val _ _ hz (not_mem_mulSupp_iff.2 ⟨h5, h1, h2⟩),
+    u.mΩ_val _ _ hz (not_mem_mulSupp_iff.2 ⟨h5, h3, h4⟩), xSigmaIncΩ,
+    xSigmaOmegaMono_apply_eq _ _ _ _ hz (by simp [h1, h3])]
+
+theorem lead_comm' (D D' : ComplexFibreAnalyticDivisor C σ) (P : ComplexRationalPoint C σ)
+    (h : D - D' = N) (x : complexFibreAnalyticLSubmodule C σ hSmooth D) :
+    xSigmaLead D' P (u.mL D D' h x) = u.a P * xSigmaLead D P x := by
+  have hz := xSigma_centre_mem (hSmooth := hSmooth) P
+  have hev : (u.mL D D' h x).val (complexFibreRRChartAt (hSmooth := hSmooth) P) =ᶠ[𝓝[≠]
+      complexFibreRRCentreAt (hSmooth := hSmooth) P]
+      fun w => u.f.val (complexFibreRRChartAt (hSmooth := hSmooth) P) w *
+        x.val (complexFibreRRChartAt (hSmooth := hSmooth) P) w :=
+    xSigmaMulLFun_eventually (hL1 h) u.f x hz
+  have hx := complexFibreRRL_order_ge x hz
+  rw [xSigma_centre_symm] at hx
+  have hm : -D' P = N P + -D P := by have := sub_apply_eq h P; omega
+  rw [xSigmaLead_eq_germ, xSigmaLead_eq_germ, germCoeff_congr hev, hm,
+    germCoeff_mul (complexFibreRRL_meromorphicAt u.f hz) (complexFibreRRL_meromorphicAt x hz)
+      (u.ord_f P) hx]
+  rfl
+
+theorem res_comm' (D D' : ComplexFibreAnalyticDivisor C σ) (P : ComplexRationalPoint C σ)
+    (h : D - D' = N) (ω : complexFibreAnalyticOmegaSubmodule C σ hSmooth (subPt D P)) :
+    u.a P * xSigmaRes D' P (u.mΩ _ _ (sub_subPt P h) ω) = xSigmaRes D P ω := by
+  have hz := xSigma_centre_mem (hSmooth := hSmooth) P
+  have hev : (u.mΩ _ _ (sub_subPt P h) ω).val (complexFibreRRChartAt (hSmooth := hSmooth) P)
+      =ᶠ[𝓝[≠] complexFibreRRCentreAt (hSmooth := hSmooth) P]
+      fun w => u.finv.val (complexFibreRRChartAt (hSmooth := hSmooth) P) w *
+        ω.val (complexFibreRRChartAt (hSmooth := hSmooth) P) w :=
+    xSigmaMulΩFun_eventually (hΩ1 (sub_subPt P h)) u.finv ω hz
+  have hω := complexFibreRROmega_order_ge ω hz
+  rw [xSigma_centre_symm] at hω
+  have hm : (subPt D' P) P = -N P + (subPt D P) P := by
+    rw [subPt_apply_self, subPt_apply_self]; have := sub_apply_eq h P; omega
+  rw [xSigmaRes_eq, xSigmaRes_eq, germCoeff_congr hev, hm,
+    germCoeff_mul (complexFibreRRL_meromorphicAt u.finv hz)
+      (complexFibreRROmega_meromorphicAt ω hz) (u.ord_finv P) hω, ← mul_assoc]
+  change u.a P * u.b P * _ = _
+  rw [u.a_mul_b, one_mul]
+
+variable (G : ComplexRationalPoint C σ → ComplexRationalPoint C σ → ℝ)
+  (hG : ∀ p q, q ≠ p → 0 < G p q) (hR : ∀ p, 0 < xSigmaResNorm (hSmooth := hSmooth) G p)
+
+/-- **`f` is a Green isometry**: on every fibre, `f : O(N) → O` is an isometry for the canonical
+admissible metric `‖1‖_{O(N)}(x) = Π_y G(y, x)^{N(y)}`, i.e. the leading coefficient of `f` at
+every `P` has norm `κ_G(N, P) = ‖dz‖_G(P)^{−N(P)} · Π_{y ≠ P} G(y, P)^{N(y)}`. This is the
+leading-term form of `|f| = Π_y G(y, ·)^{N(y)}` (Green's expansion of `log |f|`, the constant
+normalized to `0`). -/
+def IsGreenIsometry : Prop :=
+  ∀ P : ComplexRationalPoint C σ, ‖u.a P‖ = xSigmaFibreWeight (hSmooth := hSmooth) G N P
+
+include hG hR in
+theorem κ_comm' (hiso : u.IsGreenIsometry G) (D D' : ComplexFibreAnalyticDivisor C σ)
+    (P : ComplexRationalPoint C σ) (h : D - D' = N) :
+    ‖u.a P‖ * xSigmaFibreWeight (hSmooth := hSmooth) G D' P =
+      xSigmaFibreWeight (hSmooth := hSmooth) G D P := by
+  have hD : D = N + D' := by rw [← h, sub_add_cancel]
+  rw [hiso P, hD, xSigmaFibreWeight_add G hG hR]
+
+variable [ConnectedSpace (ComplexRationalPoint C σ)]
+
+/-- **The isometric shift of an actual meromorphic function** (T1-ii (a)): multiplication by `f`
+on `L` and by `f⁻¹` on `Ω` is a `ShiftIso` of the insertion data of `X_σ` for `G`, provided `f`
+is a Green isometry. -/
+def shiftIso (hiso : u.IsGreenIsometry G) :
+    ShiftIso (xSigmaInsertionData C σ hSmooth G hG hR) N where
+  mL := u.mL
+  mΩ := u.mΩ
+  a := u.a
+  incL_comm := u.incL_comm'
+  incΩ_comm := u.incΩ_comm'
+  lead_comm := u.lead_comm'
+  res_comm := u.res_comm'
+  κ_comm := u.κ_comm' G hG hR hiso
+
+end XSigmaUnit
+
 end ArithCoh.Theta.LambdaLine
