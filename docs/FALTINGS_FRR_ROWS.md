@@ -646,3 +646,32 @@ at a K'-point; then `hmul` = compiled `frrVal_finrank_add_le_mul`.
   `actualRRConstOrd_pos` (vertical q: b ∈ (C.f q).asIdeal \ 0 has ord_q b ≥ 1) and `actualRRFiniteOrdDivisor_const_horizontal`;
   **`faltingsZetaH0_eq_finrank_generic`**: `faltingsZetaH0 D = finrank_K K·L(φ_D)`. So h⁰(D) is the K-dimension of the K-subspace
   {0} ∪ {f : (D + div f)_hor ≥ 0} of K(X), and (with `frrZRatSpace_mul`) K·L(D)·K·L(E) ⊆ K·L(D + E).
+- Compiled (milestone Z15B, receipt `RECEIPT_2026-10-31_Z15B_basechange_product.txt`, audit
+  `Verification/DeligneZ15BaseChangeProductAudit.lean`) `ZBaseChangeProduct.lean`: `frrZBC V = K'·V ⊆ F'`, `frrZBC_finrank`
+  (= dim_K V when `K' ⊗_K F ↪ F'`, i.e. `hdisj : Injective (ι.liftBaseChange K')`), `frrZBC_mul`, **`frrZ_finrank_add_le_mul_of_baseChange`**
+  (the product inequality over K from a K'-rational place of F', via compiled `frrVal_finrank_add_le_mul` over K').
+- Adapter (uncompiled) `docs/consumer_patches/FaltingsZetaProductInequality.lean`: `frrZLK d = K·L(φ_D)`, `frrZLK_mul_le`
+  (K·L(D)·K·L(E) ≤ K·L(D+E), common cover of `frrZ_divisorSheaf_mul`), **`frrZ_hmul_of_rationalPlace`**: FRR's exact `hmul` from
+  (K', F', `hdisj`, v, `hK`, `hres`) and `hfin : ∀ d, Module.Finite K (K ⊗[𝓞 K] FaltingsZetaH0Lattice d)`.
+  Route note: base change of H⁰ itself (`originalHRRank` of X_{K'}) is NOT needed: h⁰ is computed on X_K inside K(X) by (iii),
+  and only the function field is base-changed (dimension of K-subspaces is preserved by `frrZBC_finrank`).
+- FRR's compiled Z15 adapters (gifted-allen 66c7f01f3) mirrored into our consumer_patches (f7aaebbad); new adapters use the
+  same conventions (`RR.`-qualified `actualRR*` names, explicit frame arguments).
+
+## wF1 · handoff (session 9, 2026-10-31)
+
+Done (pushed to `codex/mumford-branch`): Z15G (b23a4bfab), adapter mirror (f7aaebbad), Z15B (this commit). See § session 9 above.
+Open, exact, to remove `hmul` from `frrZetaFacts_of` on FRR's surface — the inputs of `frrZ_hmul_of_rationalPlace`:
+(iv-a) a closed point x of X_K (X_K = `genericFibre C` nonempty: flat + surjective onto Spec O_K, or the generic point of X
+  specializes in the fibre) with K' := κ(x) finite over K (X_K locally of finite type over K — pullback of the projective C.f —
+  then Mathlib's Jacobson/Nullstellensatz `finite_of_finite_type_of_isJacobsonRing` on an affine chart); X(K') ∋ `fromSpecResidueField`.
+(iv-b) `hdisj`: K' ⊗_K K(X) ↪ F' for a field F': take F' := K(X) ⊗_K K' itself, which is a field iff X_K is geometrically
+  integral at the generic point (from `hGI` + `hSmooth` ⇒ geometrically reduced); then `hdisj` is `liftBaseChange` of the identity
+  (injective by definition). Needs: (K(X) ⊗_K K' is a domain, finite over K(X) ⇒ field) from `hGI`, `hSmooth`.
+(v) v on F' = K'(X_{K'}): the order at the K'-rational point x' of X_{K'} lying over x (the diagonal point of x ⊗ κ(x)); O_{X_{K'},x'}
+  is a DVR (smooth of relative dimension 1 at a rational point ⇒ regular local of dimension 1) with residue field K', so `hK`
+  (constants are units) and `hres` (residue field K': f/g is a unit u, u ≡ c mod m) hold. The `hres` step is the compiled
+  pattern of `frrVal`; what is missing is the identification of F' with Frac O_{X_{K'},x'}.
+(vi) `hfin`: K ⊗_{O_K} H⁰(X, O(D)) finite-dimensional (only D = κ is used). Not proved on either tree (FRR carries
+  `Module.Finite (𝓞 K) (HR …)` as hypotheses in BaseLinear/OKModel, OKDuality). Route: coherence of O(D) + properness of C.f.
+`hdual` (A06) untouched. h0_unit, (ii), (iii) (integral and on X_K) are done.

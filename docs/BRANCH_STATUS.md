@@ -20,6 +20,15 @@ Updated 2026-10-28 for `codex/mumford-branch` (newest entry first; the 2026-10-1
 This page is the branch's current navigation and proof-boundary summary;
 dated reports remain historical evidence.
 
+## Claude worker wF1, 2026-10-31: Z15B, product inequality after base change (row Z15 `hmul`)
+
+Proved (standard axioms; receipt `verification/universal_weierstrass/RECEIPT_2026-10-31_Z15B_basechange_product.txt`, audit
+`Verification/DeligneZ15BaseChangeProductAudit.lean`), `Deligne/FRR/ZBaseChangeProduct.lean`: for K-subspaces V, W of F and a field
+F' over F and K' with K' ⊗_K F ↪ F', dim_{K'} K'·V = dim_K V (`frrZBC_finrank`), K'·(VW) = (K'·V)(K'·W) (`frrZBC_mul`), and
+**`frrZ_finrank_add_le_mul_of_baseChange`**: a valuation of F' trivial on K' with residue field K' gives dim V + dim W ≤ dim VW + 1
+over K (from `frrVal_finrank_add_le_mul`). Uncompiled FRR adapter `docs/consumer_patches/FaltingsZetaProductInequality.lean`:
+`frrZ_hmul_of_rationalPlace` (FRR's `hmul`) from the (iv)/(v) data (K', F', `hdisj`, v, `hK`, `hres`) and `hfin` (H⁰ finite).
+
 ## Claude worker wF1, 2026-10-31: Z15G, row Z15 (iii) on the generic fibre X_K
 
 Proved (standard axioms; receipt `verification/universal_weierstrass/RECEIPT_2026-10-31_Z15G_generic_sections.txt`, audit

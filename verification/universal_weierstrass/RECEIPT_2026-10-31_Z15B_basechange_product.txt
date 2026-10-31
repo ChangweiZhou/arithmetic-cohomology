@@ -1,0 +1,33 @@
+# Receipt (targeted: the listed modules' oleans were deleted and rebuilt)
+date_utc: 2026-10-31T18:23:46Z
+git_head_before_commit: f7aaebbad6ddd805c45d0c000954d9396ac25db4
+lean: Lean (version 4.28.0, x86_64-unknown-linux-gnu, commit 7e01a1bf5c70fc6167d49c345d3bf80596e9a79b, Release)
+lake: Lake version 5.0.0-src+7e01a1b (Lean version 4.28.0)
+mathlib checkout HEAD: 8f9d9cff6bd728b17a24e163c9402775d9e6a365
+
+## sha256 of checked sources
+cbe6a3b051715a43d1fd5071f969d4295efc76d50cd56881ba456bf99aab5cfa  RequestProject/Deligne/FRR/ZBaseChangeProduct.lean
+6d0e3ed64818097e7f67933ee915e7342d442025c7c98a84a91d751ce1831e25  Verification/DeligneZ15BaseChangeProductAudit.lean
+
+## command: lake build RequestProject.Deligne.FRR.ZBaseChangeProduct
+✔ [1693/1693] Built RequestProject.Deligne.FRR.ZBaseChangeProduct (4.2s)
+Build completed successfully (1693 jobs).
+exit_code: 0
+
+## command: lake env lean Verification/DeligneZ15BaseChangeProductAudit.lean
+'ArithCoh.Deligne.FRR.frrZBC' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZBC_eq_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZBC_finrank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZBC_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZBC_fg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZBC_ne_bot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZ_finrank_add_le_mul_of_baseChange' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit_code: 0
+
+## source scan: grep -nwE sorry|admit|axiom|unsafe|implemented_by|native_decide (lines containing #print axioms removed)
+(no matches)
+
+## axiom check: every '#print axioms' line is within [propext, Classical.choice, Quot.sound]
+(all within)
+count: 7 of 7
+overall: PASS
