@@ -1153,3 +1153,27 @@ compact X^r is constant); T1-i/T1-U (isometry invariance); D03 (deg g−1 norm =
 `FaltingsDeltaSpec` (needs D03 + T1-iii + `detNorm` from the Arakelov metric on Ω¹, G01/G05); D05. Also: independence of the marking
 (Sp(2g,ℤ) change of Ω with the θ-characteristic) is not done. Prerequisite infrastructure missing: λ(RΓ(X_σ, O(D))) for divisors with
 complex points (the d3 interface is arithmetic, place-wise, fixed-word), X^r as a complex manifold with line bundles.
+
+### Status (follow-up 23, theta lane): T1-Θ curvature pullback built; M8c item (1) is large — proposed cut
+
+Built (lb.sh OK, no sorry/axiom; AuditTheta7 now 21 decls, 66 s, standard axioms):
+- `Analytic/ThetaCurvaturePullback.lean` (11 s): `laplacian_mul_at` (product rule for Δ), `laplacian_im_mul_im`,
+  **`laplacian_log_thetaNorm_comp`**: for holomorphic `L` with θ(L 0) ≠ 0,
+  Δ_t log‖1‖(L t)|₀ = −2π(ᵗRe L′ Y⁻¹ Re L′ + ᵗIm L′ Y⁻¹ Im L′).
+- `Surface/AbelJacobiCurvature.lean` (5 s): `NondegChainMarking.abelJacobi_chart_lift` (AJ∘φᵢ⁻¹ = [F], F′ = (ω_j)),
+  **`laplacian_log_thetaNormJac_abelJacobi`**: the curvature of φ*‖θ‖, φ(P) = AJ(P) + e, in a chart is the Y⁻¹-form on (ω_j(z))_j
+  (p.397, one factor).
+**Item (1) (λ(RΓ(X_σ,O(D))) for complex-point divisors with the insertion metric) is large: est. 6–15k lines.** Pieces:
+λ(D) = det L(D) ⊗ det Ω(D) on the analytic objects (~0.5k); the insertion isos λ(D) ≅ λ(D−P) ⊗ O(D)[P] in the two jump cases
+(leading coefficient `complexFibreRRLeading` exists; the Ω-side residue coefficient map and the determinant isos of the 5-term
+sequence do not) (~1.5–3k); the fibre metric on O(D)[P] (Green function + Arakelov residue normalization) (~1–2k); word
+independence of the metric (T1-W, Faltings' "consequence of G(P,Q) = G(Q,P)") (~3–8k).
+**Proposed cut.** D03/D04 only use D = P₁+…+P_g − Q in general position; along O(−Q) ⊂ O(P₁−Q) ⊂ … every step is an Ω-jump and
+L(·) = 0, so the Theorem-1 norm along this chain is exactly d5's ratio R(P,Q) = ‖det ω_j(P_k)‖·ΠG(P_j,Q)/Π_{j<k}G(P_j,P_k).
+D03+D04 then reduce to: **‖θ‖(ΣP−Q)/R(P,Q) is constant** (= exp(−δ/8)), which can be proved directly, one variable at a time:
+(a) log of the ratio is harmonic in P_k off a finite set — curvature cancellation: θ-pullback (built now) + det-norm (Arakelov metric
+on Ω¹; needs G05 `detNorm`) + Green (∂∂̄ log G = μ − δ_P, [A2]/MBerg) + μ_Ar = Bergman density (Y⁻¹-form = Σ|ω_ON|², cheap from
+`formInner`); (b) the singularities cancel — zero divisors in P_k match by **Riemann's vanishing theorem with multiplicities**
+(classical; would be a new `RiemannClassical` field); (c) a bounded function harmonic off a finite set on compact connected X is
+constant. Estimate 3–6k given MBerg; it yields a `FaltingsDeltaSpec` instance (D04) and the degree g−1 part of D03 without λ-lines.
+The general λ-metric (T1-i, T1-U, all L) stays with item (1).
