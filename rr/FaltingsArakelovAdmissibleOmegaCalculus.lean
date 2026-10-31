@@ -91,7 +91,10 @@ theorem arakelovLaplacian_add {f g : ℂ → ℂ} {z : ℂ} (hf : ContDiffAt ℝ
   have hdg : DifferentiableAt ℝ (fderiv ℝ g) z :=
     (hg.fderiv_right (m := 1) (by norm_num)).differentiableAt one_ne_zero
   unfold localEuclideanLaplacian
-  rw [heq.fderiv_eq, (hdf.hasFDerivAt.add hdg.hasFDerivAt).fderiv]
+  have hadd : HasFDerivAt (fun w => fderiv ℝ f w + fderiv ℝ g w)
+      (fderiv ℝ (fderiv ℝ f) z + fderiv ℝ (fderiv ℝ g) z) z :=
+    hdf.hasFDerivAt.add hdg.hasFDerivAt
+  rw [heq.fderiv_eq, hadd.fderiv]
   simp only [ContinuousLinearMap.add_apply]
   ring
 
@@ -199,7 +202,7 @@ theorem arakelovLaplacian_ofReal {f : ℂ → ℝ} {z : ℂ} (hf : ContDiffAt �
   simp only [Complex.ofRealCLM_apply] at h
   unfold localEuclideanLaplacian
   rw [h, h, laplacian_eq_iteratedFDeriv_complexPlane]
-  simp only [iteratedFDeriv_two_apply, Complex.ofRealCLM_apply, Complex.ofReal_add]
+  simp only [iteratedFDeriv_two_apply, Complex.ofReal_add]
   rfl
 
 /-- `Δ_E log ‖b‖ = 0` for `b` holomorphic and nonzero at `z`. -/
