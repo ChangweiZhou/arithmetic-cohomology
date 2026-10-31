@@ -828,6 +828,50 @@ theorem xSigma_D03_inv {p₀ : ComplexRationalPoint C₀ σ}
   congr 2
   ring
 
+/-- **T1-i in degree `g − 1`** (Faltings p.396, the case `χ = 0`): for two general divisors
+`D = ΣP − Q`, `D' = ΣP' − Q'` of degree `g − 1` with the same class in `Pic_{g−1}` (the same image under
+`picToJac`, i.e. `O(D) ≅ O(D')` by Abel's theorem), the Theorem-1 norms on
+`λ(RΓ(O(D))) = ℂ = λ(RΓ(O(D')))` agree. (On these lines the induced isomorphism is the identity of `ℂ`
+and `χ = 0`, so the scalar normalizing `O(D) ≅ O(D')` to an isometry plays no rôle.) -/
+theorem xSigma_T1i_degree {p₀ : ComplexRationalPoint C₀ σ}
+    (h : haveI := hConnected; (xSigmaMarkingD C₀ σ hSmooth P hConnected).RiemannClassical p₀)
+    (hV : haveI := hConnected; NondegChainMarking.RiemannVanishingMult h)
+    {ν : ComplexFibreAnalyticDivisor C₀ σ → ℝ} (hν : (dAr).IsSystem ν)
+    (hnorm : FaltingsNormalized C σ hSmooth P ν)
+    (Pt Pt' : Fin (genus (S₀)) → ComplexRationalPoint C₀ σ) (Q Q' : ComplexRationalPoint C₀ σ)
+    (hgen : FaltingsDeltaGeneral C₀ σ (genus (S₀)) (xSigmaThetaNormPic C₀ σ hSmooth P hConnected h)
+      (detNormXSigma C σ hSmooth P hGI hg hConnected) Pt Q)
+    (hgen' : FaltingsDeltaGeneral C₀ σ (genus (S₀)) (xSigmaThetaNormPic C₀ σ hSmooth P hConnected h)
+      (detNormXSigma C σ hSmooth P hGI hg hConnected) Pt' Q')
+    (hcls : haveI := hConnected; NondegChainMarking.picToJac h Pt Q =
+      NondegChainMarking.picToJac h Pt' Q') :
+    ν (∑ j, Finsupp.single (Pt j) 1 - Finsupp.single Q 1) =
+      ν (∑ j, Finsupp.single (Pt' j) 1 - Finsupp.single Q' 1) := by
+  rw [xSigma_D03 C σ hSmooth P hGI hg hConnected h hV hν hnorm Pt Q hgen,
+    xSigma_D03 C σ hSmooth P hGI hg hConnected h hV hν hnorm Pt' Q' hgen']
+  have : xSigmaThetaNormPic C₀ σ hSmooth P hConnected h Pt Q =
+      xSigmaThetaNormPic C₀ σ hSmooth P hConnected h Pt' Q' := by
+    haveI := hConnected
+    unfold xSigmaThetaNormPic NondegChainMarking.thetaNormPic
+    rw [hcls]
+  rw [this]
+
+/-- **D03, the X-invariant multiple**: `ν(ΣP − Q) · ‖θ‖(ΣP − Q) = exp(−δ/8)` at every general
+configuration. -/
+theorem xSigma_D03_invariant {p₀ : ComplexRationalPoint C₀ σ}
+    (h : haveI := hConnected; (xSigmaMarkingD C₀ σ hSmooth P hConnected).RiemannClassical p₀)
+    (hV : haveI := hConnected; NondegChainMarking.RiemannVanishingMult h)
+    {ν : ComplexFibreAnalyticDivisor C₀ σ → ℝ} (hν : (dAr).IsSystem ν)
+    (hnorm : FaltingsNormalized C σ hSmooth P ν) (Pt : Fin (genus (S₀)) → ComplexRationalPoint C₀ σ)
+    (Q : ComplexRationalPoint C₀ σ)
+    (hgen : FaltingsDeltaGeneral C₀ σ (genus (S₀)) (xSigmaThetaNormPic C₀ σ hSmooth P hConnected h)
+      (detNormXSigma C σ hSmooth P hGI hg hConnected) Pt Q) :
+    ν (∑ j, Finsupp.single (Pt j) 1 - Finsupp.single Q 1) *
+        xSigmaThetaNormPic C₀ σ hSmooth P hConnected h Pt Q =
+      Real.exp (-(faltingsDeltaSpecXSigma C σ hSmooth P hGI hg hConnected h hV).delta / 8) := by
+  rw [xSigma_D03 C σ hSmooth P hGI hg hConnected h hV hν hnorm Pt Q hgen, mul_assoc,
+    inv_mul_cancel₀ hgen.1.ne', mul_one]
+
 end MuAr
 
 end ArithCoh.Faltings.Noether

@@ -202,14 +202,13 @@ theorem m5ce_log_listCoef (w : InfinitePlace K) (q : ComplexRationalPoint C₀ w
 
 /-! ### 2b': the coordinate of the frame off the support -/
 
-variable (w : InfinitePlace K) (c : ComplexRationalPoint C₀ w.embedding)
+variable (w : InfinitePlace K) (c : ComplexRationalPoint C.toProjectiveFlatRelativeCurve w.embedding)
 
 /-- `U_c ∩ ι⁻¹ U_off`. -/
 abbrev m5ceKaehlerDom : (complexFibre C₀ w.embedding).Opens :=
   cotangentFrameDom C₀ w.embedding hSmooth c ⊓
     complexFibreι C₀ w.embedding ⁻¹ᵁ m5ceOffOpen C omega_rel
 
-#check @m5ceKaehlerDom
 /-- The Kähler image of the unit frame `T_D` of `O(omega_rel)` on `ι⁻¹ U_off`. -/
 def m5ceKaehlerUnitSection : Γ((complexFibreMap C₀ w.embedding).kaehler,
     complexFibreι C₀ w.embedding ⁻¹ᵁ m5ceOffOpen C omega_rel) :=
@@ -286,11 +285,102 @@ theorem m5ce_coord_frame_mul_eval (q : ComplexRationalPoint C₀ w.embedding)
     simp only [a, LinearEquiv.trans_apply]
     rw [h2, arakelovPointCoordinates_section _ q.val _ _ (m5ceKaehlerDom C hSmooth omega_rel w c)
       inf_le_left inf_le_right _ _ hrW, RR.m5cePointEval_of_mem _ _ q (hrW ⟨default, rfl⟩) hrW]
+    rfl
   have hat0 : a t ≠ 0 := fun h0 => by
     have h00 : t = 0 := a.injective (h0.trans (map_zero a).symm)
     rw [h00, map_zero] at ht
     exact zero_ne_one ht
   rw [RR.m5ce_coord_ratio _ a _ t hat0, ht, hav, ← hat, one_mul, one_div,
     inv_mul_cancel₀ hat0]
+
+/-- **`ℓ_c` off the support**: `ℓ_c = log ‖e^{−ω_w} / b‖ + log ‖1_{D_w}‖_G`. -/
+theorem m5ce_greenFrameLogNorm_off (q : ComplexRationalPoint C₀ w.embedding)
+    (hqD : q.val default ∈ cotangentFrameDom C₀ w.embedding hSmooth c)
+    (hqU : RR.arakelovComplexPointCenter C₀ w.embedding q ∈ m5ceOffOpen C omega_rel) :
+    m5ceGreenFrameLogNorm C hregular hdim hSmooth P A hConnected omega_rel eOmega w c q =
+      Real.log ‖((Real.exp (-(omega_rel.2 w)) : ℝ) : ℂ) *
+        (RR.m5cePointEval (m5ceKaehlerDom C hSmooth omega_rel w c)
+          (m5ceKaehlerCoef C hregular hdim hSmooth omega_rel eOmega w c) q)⁻¹‖ +
+      arakelovGreenLogNorm C₀ w.embedding hSmooth (P w) (A w) (hConnected w)
+        (m5ceComplexDivisor C hregular hdim omega_rel w) q := by
+  have hmul := m5ce_coord_frame_mul_eval C hregular hdim hSmooth P A hConnected omega_rel eOmega
+    w c q hqD hqU
+  have hne := right_ne_zero_of_mul_eq_one hmul
+  have hcoord := eq_inv_of_mul_eq_one_left hmul
+  have hq : ∀ p ∈ omega_rel.1.support, m5ceAway C₀ hregular hdim w.embedding p q := fun p hp =>
+    m5ce_away_of_disjoint C₀ hregular hdim w.embedding p _ (m5ceOffOpen_disjoint C omega_rel p hp)
+      q hqU
+  have hcoef := m5ce_listCoef_away C₀ hregular hdim w.embedding hSmooth (P w) (A w) (hConnected w)
+    omega_rel.1 omega_rel.1.support.toList q (fun p hp => hq p (Finset.mem_toList.mp hp))
+  have hpos := m5ce_greenCoefficient_pos C hregular hdim hSmooth P A hConnected omega_rel w q
+  have hlog := m5ce_log_listCoef C hregular hdim hSmooth P A hConnected omega_rel w q hq
+  unfold m5ceGreenFrameLogNorm
+  rw [dif_pos hqD]
+  unfold m5ceGreenNorm
+  rw [m5ce_greenListNorm_eq, hcoord, norm_mul, Complex.norm_real,
+    Real.norm_of_nonneg (Real.exp_pos _).le, ← mul_div_assoc,
+    Real.log_div (mul_ne_zero (Real.exp_pos _).ne' (norm_ne_zero_iff.mpr (inv_ne_zero hne)))
+      hpos.ne']
+  change _ - Real.log (RR.PointGreenDatum.coefficient C₀ w.embedding _) = _
+  rw [hcoef, hlog]
+  ring
+
+/-- **The local form of `ArakelovOmegaRelGreenFrameLocalForm` at every `y` over `U_off`.** -/
+theorem m5ce_greenFrameLocalForm_off (y : ComplexRationalPoint C₀ w.embedding)
+    (hyc : y.val default ∈ cotangentFrameDom C₀ w.embedding hSmooth c)
+    (hyU : RR.arakelovComplexPointCenter C₀ w.embedding y ∈ m5ceOffOpen C omega_rel) :
+    ∃ W : Set (ComplexRationalPoint C₀ w.embedding), IsOpen W ∧ y ∈ W ∧
+      W ⊆ {q | q.val default ∈ cotangentFrameDom C₀ w.embedding hSmooth c} ∧
+      W ⊆ (arakelovGreenPoleChart C₀ w.embedding hSmooth y).source ∧
+      (∀ x ∈ (m5ceComplexDivisor C hregular hdim omega_rel w).support, x ∈ W → x = y) ∧
+      ∃ (H : complexFibreSmoothScalarSubmodule C₀ w.embedding hSmooth)
+        (R : ComplexRationalPoint C₀ w.embedding → ℝ),
+        (∀ q, (H.val q).im = 0) ∧
+        (∀ q ∈ W, (complexFibreSmoothScalarFaltingsLaplacian C₀ w.embedding hSmooth (A w) H).val q
+          = 0) ∧
+        ContinuousAt R y ∧
+        (∀ q ∈ W, q ≠ y → R q = Real.log (complexFibreMultiplicativeGreen C₀ w.embedding hSmooth
+            (P w) (A w) (hConnected w) y q) -
+          Real.log ‖arakelovGreenPoleChart C₀ w.embedding hSmooth y q -
+            arakelovGreenPoleChart C₀ w.embedding hSmooth y y‖) ∧
+        ∀ q ∈ W, m5ceGreenFrameLogNorm C hregular hdim hSmooth P A hConnected omega_rel eOmega w c q =
+          (∑ x ∈ (m5ceComplexDivisor C hregular hdim omega_rel w).support.erase y,
+            (m5ceComplexDivisor C hregular hdim omega_rel w x : ℝ) *
+              Real.log (complexFibreMultiplicativeGreen C₀ w.embedding hSmooth (P w) (A w)
+                (hConnected w) x q)) +
+          (m5ceComplexDivisor C hregular hdim omega_rel w y : ℝ) * R q + (H.val q).re := by
+  set D := m5ceComplexDivisor C hregular hdim omega_rel w with hD
+  set V := m5ceKaehlerDom C hSmooth omega_rel w c with hV
+  set b := m5ceKaehlerCoef C hregular hdim hSmooth omega_rel eOmega w c with hb
+  obtain ⟨WR, hWRo, hyWR, -, R, hRc, hR⟩ :=
+    m5ce_greenRegularPart C w.embedding hSmooth (P w) (A w) (hConnected w) y
+  have hy0 : RR.m5cePointEval V b y ≠ 0 := right_ne_zero_of_mul_eq_one
+    (m5ce_coord_frame_mul_eval C hregular hdim hSmooth P A hConnected omega_rel eOmega w c y hyc hyU)
+  let F : ComplexRationalPoint C₀ w.embedding → ℂ := fun q =>
+    ((Real.exp (-(omega_rel.2 w)) : ℝ) : ℂ) * (RR.m5cePointEval V b q)⁻¹
+  have hyV : y.val default ∈ V := ⟨hyc, (RR.arakelovCenter_mem_iff C₀ w.embedding y _).mpr hyU⟩
+  have hF : RR.M5ceChartAnalyticAt C₀ w.embedding hSmooth y F :=
+    (RR.m5ce_chartAnalyticAt_const (hSmooth := hSmooth) y _).mul
+      ((RR.m5ce_chartAnalyticAt_pointEval V b y hyV).inv hy0)
+  have hFy : F y ≠ 0 :=
+    mul_ne_zero (Complex.ofReal_ne_zero.mpr (Real.exp_pos _).ne') (inv_ne_zero hy0)
+  have hSo : IsOpen ({q : ComplexRationalPoint C₀ w.embedding | q.val default ∈ V} ∩ WR) :=
+    (complexRationalPoint_isOpen_preimage_open C₀ w.embedding V).inter hWRo
+  obtain ⟨H, W, hWo, hyW, hWS, hWs, hHim, hHre, hLF⟩ :=
+    RR.m5ce_logNorm_harmonic_of_chartAnalyticAt (A w) hF hFy _ hSo ⟨hyV, hyWR⟩
+  have hqV : ∀ q ∈ W, q.val default ∈ cotangentFrameDom C₀ w.embedding hSmooth c ∧
+      RR.arakelovComplexPointCenter C₀ w.embedding q ∈ m5ceOffOpen C omega_rel := fun q hq =>
+    ⟨(hWS hq).1.1, (RR.arakelovCenter_mem_iff C₀ w.embedding q _).mp (hWS hq).1.2⟩
+  have hyD : y ∉ D.support := m5ceComplexDivisor_eq_zero_of_off C hregular hdim omega_rel w y hyU
+  refine ⟨W, hWo, hyW, fun q hq => (hqV q hq).1, hWs, fun x hx hxW => absurd hx
+    (m5ceComplexDivisor_eq_zero_of_off C hregular hdim omega_rel w x (hqV x hxW).2), H, R, hHim,
+    hLF, hRc, fun q hq hqy => hR q (hWS hq).2 hqy, fun q hq => ?_⟩
+  rw [m5ce_greenFrameLogNorm_off C hregular hdim hSmooth P A hConnected omega_rel eOmega w c q
+    (hqV q hq).1 (hqV q hq).2, hHre q hq, Finsupp.notMem_support_iff.mp hyD,
+    Finset.erase_eq_of_notMem hyD]
+  simp only [F, Int.cast_zero, zero_mul, add_zero]
+  unfold arakelovGreenLogNorm
+  rw [Finsupp.sum]
+  ring
 
 end ArithCoh.Faltings.RiemannRochConstruction
