@@ -95,7 +95,7 @@ theorem p422_expansion_from_infinite_fibres_and_weighted_matrix
       I.pair
         (includeInfinite Prime (NumberField.InfinitePlace K) r)
         (includeInfinite Prime (NumberField.InfinitePlace K) r) = 0 :=
-    arakelovInfinityExtension_fibre_fibre finiteI degree r r
+    arakelovInfinityExtension_fibre_fibre (K := K) finiteI degree r r
   have hBaseFibre :
       I.pair (D₀ + E)
         (includeInfinite Prime (NumberField.InfinitePlace K) r) =

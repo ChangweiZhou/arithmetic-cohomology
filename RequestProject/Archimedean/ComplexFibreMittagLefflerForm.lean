@@ -197,20 +197,20 @@ local notation "H₀" => complexFibreCanonicalUnitMetric C σ hSmooth
 variable (i : ComplexFibreLineFrameChartIndex C σ (SheafOfModules.unit C.X.ringCatSheaf)) (ξ : ℂ → ℂ) (hξ : ContDiff ℝ ∞ ξ) (hξc : HasCompactSupport ξ)
   (hξs : tsupport ξ ⊆ (complexFibreLineFrameChart C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf) i).target)
 
-/-- The integrated pairing of any smooth (0,1)-form `ω` with the chart form collapses to
-one chart integral, when `t` is the metric conjugate of `ω`. -/
+/-- The integrated pairing of any smooth (0,1)-form `β` with the chart form collapses to
+one chart integral, when `t` is the metric conjugate of `β`. -/
 theorem complexFibreMLChartForm_pairing
-    (ω : complexFibreOpenSmoothLineOneSubmodule C σ hSmooth O ⊤)
+    (β : complexFibreOpenSmoothLineOneSubmodule C σ hSmooth O ⊤)
     (t : ComplexFibreComplementaryHolomorphicSections C σ hSmooth O)
     (ht : ∀ j z, t.val j z = (H₀.weight j z : ℂ) *
-      conj (complexFibreOriginalFormCoefficient C σ hSmooth O ω j z)) :
-    complexFibreIntegratedFormPairing C σ hSmooth O P₀ H₀ ω
+      conj (complexFibreOriginalFormCoefficient C σ hSmooth O β j z)) :
+    complexFibreIntegratedFormPairing C σ hSmooth O P₀ H₀ β
         (complexFibreMLChartForm C σ hSmooth i ξ hξ hξc hξs) =
       ∫ z, t.val i z * ξ z := by
   let E : I → ℂ → ℂ := fun j z => t.val j z * complexFibreOriginalFormCoefficient C σ hSmooth O
     (complexFibreMLChartForm C σ hSmooth i ξ hξ hξc hξs) j z
   have hd : ∀ (j : (P₀).frames) (z : ℂ),
-      complexFibreSupportedFormPairingDensity C σ hSmooth O P₀ H₀ ω
+      complexFibreSupportedFormPairingDensity C σ hSmooth O P₀ H₀ β
           (complexFibreMLChartForm C σ hSmooth i ξ hξ hξc hξs) j z =
         (complexFibrePartitionChartWeight C σ hSmooth O P₀ j z : ℂ) * E j.val z := by
     intro j z
@@ -238,7 +238,7 @@ theorem complexFibreMLChartForm_pairing
   have hint : ∀ j : (P₀).frames, Integrable (fun z : ℂ =>
       (complexFibrePartitionChartWeight C σ hSmooth O P₀ j z : ℂ) * E j.val z) := by
     intro j
-    have := complexFibreSupportedFormPairingDensity_integrable C σ hSmooth O P₀ H₀ ω
+    have := complexFibreSupportedFormPairingDensity_integrable C σ hSmooth O P₀ H₀ β
       (complexFibreMLChartForm C σ hSmooth i ξ hξ hξc hξs) j
     simpa only [hd] using this
   rw [complexFibreIntegratedFormPairing]

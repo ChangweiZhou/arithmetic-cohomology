@@ -315,7 +315,8 @@ theorem canonical_section_bound_of_hodge
       (q : ℝ)^2 * I.pair s s -
         2 * (q : ℝ) * I.pair s omega +
         I.pair omega omega ≤ 0 := by
-    simpa only [hExpanded] using hDegreeZeroHodge
+    rw [← hExpanded]
+    exact hDegreeZeroHodge
   rw [hAdjSquare] at hHodge
   have hq : (q : ℝ) = 2 * (m : ℝ) := by
     simp [q]

@@ -132,4 +132,34 @@ theorem arakelovGreenDiagonalRegularizationSmooth_of_jointRegularity
     ArakelovGreenDiagonalRegularizationSmooth C σ hSmooth P A hConnected :=
   arakelovGreenRegularPartSmooth_of_jointRegularity C σ hSmooth P A hConnected hJ
 
+/-! ### The literal (`ω`) Prop forces a real-analytic area density -/
+
+/-- **Obstruction.** If `H` satisfies the literal `ArakelovGreenRegularPartOn` (real analytic on
+`N × N`), then the area coefficient `A` of the chart at `x` is real analytic on `N`: the slice
+`H(z, ·)` is analytic and its Laplacian is `-2π A / V`. -/
+theorem arakelovGreenRegularPartOn_weight_analyticAt {x : Pt} {N : Set ℂ} {H : ℂ × ℂ → ℝ}
+    (hR : ArakelovGreenRegularPartOn C σ hSmooth P A hConnected x N H) {z : ℂ} (hz : z ∈ N) :
+    AnalyticAt ℝ (A.weight (complexFibreCanonicalUnitFrameChart C₀ σ x)) z := by
+  have hNN : IsOpen (N ×ˢ N) := hR.1.prod hR.1
+  have hHa : AnalyticOnNhd ℝ H (N ×ˢ N) :=
+    (hNN.analyticOn_iff_analyticOnNhd).mp hR.2.2.1.analyticOn
+  let f : ℂ → ℂ := fun η => (H (z, η) : ℂ)
+  have hfa : AnalyticAt ℝ f z :=
+    Complex.ofRealCLM.analyticAt _ |>.comp
+      ((hHa (z, z) ⟨hz, hz⟩).comp (analyticAt_const.prod analyticAt_id))
+  have h2 : AnalyticAt ℝ (fderiv ℝ (fderiv ℝ f)) z := hfa.fderiv.fderiv
+  have hev1 : ∀ v : ℂ, AnalyticAt ℝ (fun η => fderiv ℝ (fderiv ℝ f) η v v) z := fun v =>
+    ((ContinuousLinearMap.apply ℝ ℂ v).analyticAt _).comp
+      (((ContinuousLinearMap.apply ℝ (ℂ →L[ℝ] ℂ) v).analyticAt _).comp h2)
+  have hL : AnalyticAt ℝ (localEuclideanLaplacian f) z := (hev1 1).add (hev1 Complex.I)
+  let V := Measure.real (complexFibreGlobalAreaMeasure C₀ σ hSmooth
+    (SheafOfModules.unit C.X.ringCatSheaf) P A) univ
+  have hV : V ≠ 0 := complexFibreGlobalAreaMeasure_real_univ_ne_zero C₀ σ hSmooth _ P A x
+  have hre : AnalyticAt ℝ (fun η => -(V / (2 * Real.pi)) * (localEuclideanLaplacian f η).re) z :=
+    analyticAt_const.mul ((Complex.reCLM.analyticAt _).comp hL)
+  refine hre.congr ?_
+  filter_upwards [hR.1.mem_nhds hz] with w hw
+  rw [arakelovGreenRegularPart_laplacian₂ C σ hSmooth P A hConnected hR hz hw, Complex.ofReal_re]
+  field_simp
+
 end ArithCoh.Faltings.RiemannRochConstruction

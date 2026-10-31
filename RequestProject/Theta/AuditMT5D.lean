@@ -32,3 +32,13 @@ example : (⊤ : WithTop ℕ∞) = ω := rfl
 #print axioms ArithCoh.Theta.riemannBilinear_of_deRhamPeriodsExist
 #print axioms ArithCoh.Theta.card_le_genus_iff_deRhamPeriodsExist
 #print axioms ArithCoh.Theta.card_le_genus_of_hodgeDecomposition
+#print axioms ArithCoh.Theta.sum_period_sub_re_chainIntegral_eq_zero
+-- C^∞ versions
+#print axioms ArithCoh.Theta.RealForm.toSmooth
+#print axioms ArithCoh.Theta.deRhamPeriodsExistSmooth_of_deRhamPeriodsExist
+#print axioms ArithCoh.Theta.hodgeDecompositionExists_of_smooth
+#print axioms ArithCoh.Theta.harmonicPeriodsExist_of_deRhamPeriodsExistSmooth
+#print axioms ArithCoh.Theta.card_le_genus_of_deRhamPeriodsExistSmooth
+#print axioms ArithCoh.Theta.genusEqMarkingCard_of_deRhamPeriodsExistSmooth
+#print axioms ArithCoh.Theta.riemannBilinear_of_deRhamPeriodsExistSmooth
+#print axioms ArithCoh.Theta.card_le_genus_iff_deRhamPeriodsExistSmooth
