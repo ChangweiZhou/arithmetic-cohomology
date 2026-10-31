@@ -247,18 +247,69 @@ Columns: ID · printed page · statement · status · the Lean that carries it n
 | N13 | 415–416 | one-node geometry Y² = Z² = −1, Y·Z = 1; generic spin cohomology vanishes | missing | Prop `SpinThetaVanishing` (RP/Theta/Core/Statements.lean; a statement only) | the node geometry is imported (Del); the spin part comes from theta T10–T11 | D01, Del · 5–15k · Θ |
 | N14 | 416 | the archimedean Noether defect equals §3's δ(X) up to a universal constant | missing | — | compare N03's Mumford defect with D04 through N05–N13 (rev 2's M9) | N03, N06, N07, N09, N10, N12, D04 · 5–15k · N |
 
-**Counts (78 in-scope rows).**
+### §7 Elliptic curves (pp. 416–419), from S7-A–S7-C (rev 4)
 
-| status | §2 | §3 | §4 | §5 | §6 | total |
+Notation (p.416): X ≅ C/⟨1,τ⟩, τ = a + ib ∈ H, and z is the coordinate on C. The rows are copied from the
+assertions register (E01–E09) and checked against the PDF.
+
+| ID | p. | statement | status | Lean now | remaining | deps · size · lane |
 |---|---|---|---|---|---|---|
-| built | 1 | 1 | 4 | 0 | 0 | **6** |
-| partial | 5 | 9 | 3 | 1 | 1 | **19** |
-| hypothesis | 0 | 0 | 0 | 0 | 0 | **0** |
-| missing | 1 | 10 | 11 | 18 | 13 | **53** |
+| E01 | 416–417 [p✓] | uniformization X ≅ C/⟨1,τ⟩, with τ determined up to SL(2,ℤ). η(τ) = e^{πiτ/12}Π_{n≥1}(1 − e^{2πinτ}), ‖η‖(a+ib) = b^{1/4}·abs(η), ‖Δ‖ = ‖η‖^24, and both norms are SL(2,ℤ)-invariant. θ(τ,z) = Σ_n e^{πin²τ}e^{2πinz}, ‖θ‖(a+ib, x+iy) = b^{1/4}e^{−πy²/b}·abs(θ) | partial | RP/Theta/Analytic/GenusOne.lean:`riemannTheta_jacobiTheta₂`; ThetaMetric.lean:`thetaNorm` (equals ‖θ‖ at g = 1); Inversion.lean:`riemannTheta_inversion_unique`; Mathlib `ModularForm.eta`, `ModularForm.eta_ne_zero`, `jacobiTheta₂` | **modular half (M20a):** define ‖η‖ and ‖Δ‖. Prove η(τ+1) = e^{πi/12}η(τ) and η(−1/τ) = √(−iτ)·η(τ), from `logDeriv_eta_eq_E2` and `G2_S_transform` (absent from Mathlib), hence SL(2,ℤ)-invariance of ‖η‖. Prove ‖θ‖ is invariant under the theta transformation. **Uniformization half (M20d):** an elliptic X_w is biholomorphic to C/⟨1,τ⟩ via the period map of the unit form (Abel–Jacobi at g = 1, from D01), and μ_Ar becomes dx dy/b | D01 (g = 1 Abel–Jacobi), G01 · 6–16k · E |
+| E02 | 416–417 [p✓] | Δ(τ) = η(τ)^24 is the unique (normalized) cusp form of weight 12 for SL(2,ℤ) | missing | — (Mathlib has `CuspForm` and `ModularFormClass.levelOne_weight_zero_const`; no Δ and no dim S₁₂ = 1) | build Δ := η^24 as a `CuspForm Γ(1) 12` (from E01's η transformations and its q-expansion). Uniqueness: for f ∈ S₁₂, f/Δ is weight-0 level-one holomorphic and bounded at the cusp (η ≠ 0, and Δ has q-order exactly 1), hence constant by `levelOne_weight_zero_const` | E01 (modular half) · 3–8k · E |
+| E03 | 417 [p✓] | Lemma (a): for z₁, z₂ ∈ C, g(z₁,z₂) = g(z₁−z₂, 0) = log‖θ‖(τ, z₁−z₂+(1+τ)/2) − log‖η‖(τ) | missing | — | **torus form (M20b):** the explicit g_τ has curvature equal to the flat measure dx dy/b, a log singularity at 0 (θ has a simple zero at (1+τ)/2), and is symmetric. It is the Green function up to a constant c (kernel of the Laplacian = constants), and E07 gives c = −log‖η‖. **Identification (M20d):** g_τ equals G03's `complexFibreMultiplicativeGreen` (log) on an elliptic X_w (decision 11) | E06, E07, E01; closes with G03 · 4–10k · E |
+| E04 | 417–419 [p✓] | Lemma (b): ‖dz/√b‖ = (2π)^{−1}·‖η‖(τ)^{−2}. The proof is log‖dz‖ = lim_{z→0}(log abs(z) − g(0,z)), using E06(b) | missing | — (definition built: rr/FaltingsIfaceOmegaMetric.lean:`ArakelovOmegaMetric.residueMetric`, `arakelovOmegaResidue_tendsto`) | the limit, from E03 and ∂θ/∂z(τ,(1+τ)/2) (E06(b)). Identify the result with `residueMetric` at an elliptic X_w (M20d). Admissibility (M4) is not needed | E03, E06; closes with G05's definition · 2–5k · E |
+| E05 | 417–419 [p✓] | Lemma (c): δ(X) = −log‖Δ‖(τ) − 8·log(2π), via δ(X) = 8(c + log‖dz/√b‖) | missing | — | at g = 1, p.417's ‖θ‖(τ, z+(1+τ)/2) = exp(−δ/8)·‖dz/√b‖·G(0,z) is D04's defining formula. E supplies the g = 1 instance of d5 `FaltingsDeltaSpec`. Independence of P and Q is translation invariance. The equality with D04's construction lands in M8c (rule (f)3) | E03, E04, D04 (g = 1 case, via d5), G01 · 1–3k · E |
+| E06 | 417–418 [p✓] | proof identities: (a) [exp(πiτ/4)·θ(τ,0)θ(τ,1/2)θ(τ,τ/2)]^8 = 2^8·Δ(τ); (b) (exp(πiτ/4)·∂θ/∂z(τ,(1+τ)/2))^8 = (2π)^8·Δ(τ), both because the left-hand sides are cusp forms of weight 12. φ_{n,m}(x+iy) = exp(2πim(x − ya/b) + 2πiny/b) is an orthonormal basis of L²(X) of eigenfunctions of Δ = −(b/2π)(∂_x² + ∂_y²), with λ_{n,m} = (2π/b)·abs(n − mτ)². AUDIT: p.417 prints 2πiny | missing | inputs built: RP/Theta/Analytic/ThetaParseval.lean:`fourierChar`, `integral_fourierChar`, `integral_tsum_fourier_mul`; Mathlib `jacobiTheta₂_functional_equation`, `jacobiTheta_S_smul` | (a), (b): SL(2,ℤ) transformation of the three theta-nulls and of θ′ at the odd characteristic; holomorphy and vanishing at the cusp; then E02 and comparison of the leading q-coefficients. Eigenbasis: pull `fourierChar` back along x + iy ↦ (x − ya/b, y/b); completeness on the torus; compute the eigenvalue | E01, E02 · 6–15k · E |
+| E07 | 418 [p✓] | g(0,z) = −Σ_m Σ′_n b·exp(−2πim(x − ya/b) − 2πiny/b) / (2π·abs(n − mτ)²). The series converges, not absolutely, for z off the lattice, and Σ′ omits n = 0 when m = 0. With the summation limit M → ∞ over abs(m) ≤ 2M: g(0,1/2) + g(0,τ/2) + g(0,(1+τ)/2) = log 2, hence c = −(1/24)·log‖Δ‖(τ) = −log‖η‖(τ) | missing | — | L² expansion of g_τ in the explicit basis (Parseval; G02 is not needed); the printed order of summation and its conditional convergence; the computation Σ_{n} → ∫dx/(π(x²+b²)) and Σ_{M<m≤2M} 1/m → log 2; then combine with E06(a) | E06, E01 · 5–12k · E |
+| E08 | 419 [p✓] | Theorem 7(a): ⟨ω_X, ω_X⟩ = 0 for a semistable genus-1 X over B = Spec R. Proof: each F_v is non-singular or an n-gon of (−2)-lines, so ω_X ⊥ every fibre component; ω_X is trivial on the generic fibre, hence equivalent to fibre components | missing | inputs built: `frrCanonical_everyLineIsDivisorial`, `frrCanonical_omegaCartier` (a divisor K with O(K) ≅ ω); `ArakelovPairingSpec.actual` (`fibre_right`) | K is vertical plus Σ c_w F_w (the generic fibre of ω is trivial; A02). (ω, C) = 0 by adjunction on the (−2)-curves (C01); (ω, F_w) = ε_w·deg ω_K = 0 | A01, A02, A04, A06, C01 · 2–5k · E |
+| E09 | 419 [p✓] | Theorem 7(b): χ(ω_X) = (1/12)·Σ_{v∈S} δ_v, with δ_v = log(q_v)·(number of singular points of F_v) for v ∈ S_f, and δ_v = −ε_v·log((2π)^12·‖Δ‖(τ_v)) for v ∈ S_∞ when X_v = C/⟨1,τ_v⟩ (ε_v = 1, 2). Proof: on M̄₁ the differential (2π)^12·Δ(τ)·dz^{⊗12} gives O(Δ) ≅ π_*(ω_X)^{⊗12} (Tate curves); the L² norm of ω gives the volumes | missing | `[src]` RP/Mumford/WeierstrassDiscriminant.lean:`weierstrass_sectionOrd`, `weierstrass_mumford_trivialization` (inputs only); Mathlib `PeriodPair.g₂`, `PeriodPair.g₃`, `WeierstrassCurve.exists_isMinimal` | decision 12. Steps: (1) g₂³ − 27g₃² = (2π)^12·Δ(τ) on ⟨1,τ⟩, by E02. (2) Pull N02 at g = 1 back along the classifying map, with ord_v of the section = number of nodes (N04). (3) ‖(2π)^12 Δ dz^{12}‖ = (2π)^12·‖Δ‖(τ) for the L² metric on Γ(Ω¹) (T1-N), with ‖dz‖²_{L²} = b. (4) χ(ω) = deg of λ(RΓ(ω)) with H¹(X,ω) ≅ O_K (A06) and X02 | E01, E02, X02, T1-N, A06, N02 (g = 1, Del), N04 · 6–15k · E |
+
+### §8 Zeta functions (pp. 419–424), from S8-A–S8-D (rev 4)
+
+Setting (pp. 419–420): X is a semistable regular curve of genus g over B = Spec R. L is an Arakelov divisor with
+⟨L,D⟩ ≥ 0 for every effective D. The fibre components perpendicular to L are (−2)-lines, and r = deg L > 0. This
+is the divisor Dirichlet series (decision 9). The "Lean now" column cites the main declaration of each `[src]`
+file. Every `[src]` file proves an abstract or conditional form; none is attached to the original X.
+
+| ID | p. | statement | status | Lean now | remaining | deps · size · lane |
+|---|---|---|---|---|---|---|
+| Z01 | 419–420 [p✓] | setup: ⟨L,D⟩ ≥ 0 for effective D; the fibre components ⊥ L are projective lines with self-intersection −2; r = deg L > 0. Printed: "(This implies g > 1, and we may then choose ω_X for L.)" **FLAG** | missing | — | d8 `FaltingsZetaSetup` as Prop fields over A01/A04 objects. The printed implication: escalate (decision 10); keep `1 ≤ g` as a separately named field; optionally a Lean counterexample on P¹_ℤ (`faltingsRiemannRoch_P1` setting) | A01, A04, C01 · 1–5k · Z |
+| Z02 | 420 [p✓] | ζ(L,d,s) = Σ exp(−s⟨L,D⟩) over positive finite Arakelov divisors D = D_f ≥ 0 of degree d, modulo the −2-curves | missing | — | define the effective-divisor monoid modulo (−2)-curves; local finiteness of {D : ⟨L,D⟩ ≤ T} in each class; well-definedness of the weight on the quotient | Z01, A01 · 2–5k · Z |
+| Z03 | 420 [p✓] | degree-0 E modulo rational equivalence (Arakelov), the infinite fibres F_v and the −2-curves: the quotient group is finitely generated | missing | — | the quotient contains Jac(X_K)(K) up to finite vertical groups, so this is **Mordell–Weil** (absent from Mathlib and from the tree): weak MW plus descent with the Néron–Tate height of H07/H08 | H05, H07, H08, H11, H12 · ≥40k (research) · H |
+| Z04 | 420 [p✓] | in one class: D = D₀ + E + (f) − Σ_{v∈S∞} λ_v F_v + C, with f a nonzero section of O(D₀+E) regular off the −2-curves and C a sum of fibre components ⊥ L. The f's form a lattice in Π_{v∈S∞} Γ(X, O(D₀+E)) ⊗_R K_v, and D ↔ f up to K-units | missing | `[src]` FC/DivisorZetaGeometricH0UnitOrbit.lean:`originalCurveIntegralH0_torsionFree`, `originalCurveH0UnitOrbitCechEquiv`; FC/DivisorZetaCyclicSectionUnitCriterion.lean:`originalCurveH0UnitOrbitsEquivCyclicSubmodules`; FC/DivisorZetaUnitOrbitSectionSeries.lean | build and port; effective Cartier zero divisor of a section ↔ unit orbit; the (−2)-correction C | Z02, A02, T3-D · 3–8k · Z |
+| Z05 | 420–421 [p✓] | for finite D₀, E: λ_v = −∫_{X_v} log‖f‖_v dμ_v, and ⟨L,D⟩ = ⟨L,D₀+E⟩ + r·Σ_v ε_v ∫ log‖f‖_v dμ_v | missing | `[src]` FC/DivisorZetaActualUnitEpstein.lean:`arithmetic_fixed_class_log_height_well_defined`, `arithmeticUnitOrbit_Epstein_term_of_Green`; FC/DivisorZetaWeightedUnitBalance.lean:`numberField_exists_weighted_all_place_balancing_unit`; FC/DivisorZetaUnitBalancedL2.lean | build; derive λ_v from the F_w part of div̂ f (A02) and ∫log G·μ = 0 (G03); ⟨L,F_v⟩ = ε_v·r (`fibre_right`) | Z04, A02, A04, G01, G03 · 2–5k · Z |
+| Z06 | 421 [p✓] | Σ_{0≠f mod K-units} exp(−sr Σ ε_v ∫ log‖f‖_v dμ_v) is related to Σ_{f≠0}(Σ ε_v ∫‖f‖²dμ_v)^{−sr[K:ℚ]/2}, which converges for Re(s) > s₀ = (1/r)·dim_K Γ(X ⊗_B K, O(D₀+E)) | missing | `[src]` FC/DivisorZetaFixedClassFromUnitOrbits.lean:`fixedClass_unitOrbitSeries_summable_of_Green`; FC/DivisorZetaComplexHalfPlaneFromUnitOrbits.lean; FC/DivisorZetaFixedClassLattice.lean; FC/DivisorZetaGreenEpsteinComparison.lean; FC/DivisorZetaGreenL2Upper.lean; FC/DivisorZetaBalancedUnitOrbits.lean; FC/DivisorZetaDirichletUnitRadius.lean | build; discharge their Green and L² hypotheses with G01, G03 and Z05 on the actual H⁰ lattice of Z04 | Z05, G01, G03 · 2–6k · Z |
+| Z07 | 421 [p✓] | the fixed-class series continues meromorphically to Re(s) > s₀ − ε, with a simple pole at s₀ (positive residue) | missing | `[src]` FC/DivisorZetaIdealClassResidue.lean:`idealClassDirichletZeta_positive_residue`; …IdealClassArithmeticScaling, …RankOnePoleTest (rank one only); …ActualLatticeMellin, …LatticeThetaTail, …ThetaMellinEntireTail, …ThetaTailContinuity, …ActualEpsteinRegularTail, …MellinPoleCoefficient, …MellinRescaledPole, …MellinToGreenReverse, …ResidueFromSummableGreenError, …DiagonalThetaPoisson, …RankTwoThetaFubini, …FiniteUnitOrbitFactor, …NumberFieldUnitDivergence, …FullLatticeUnitDivergence; built: RP/Theta/Analytic/PoissonMulti.lean:`tsum_eq_tsum_fourierTransform`; `[src]` RP/Lattice/Poisson.lean | **lattice half (M21a):** for a lattice Λ ⊂ Π_v Γ_v with the unit action and the homogeneous weight f ↦ exp(Σ ε_v ∫log‖f‖_v), count orbits {weight ≤ T} with a power-saving error. Use the fundamental cone (`fundamentalCone`, `volume_normLeOne`), the pattern of `tendsto_norm_le_and_mk_eq_div_atTop` and a Lipschitz-boundary count, then `LSeries` analysis for the pole. The unquotiented sum diverges (`originalUnitInvariantGreen_fullSectionSeries_diverges`), so units must be quotiented. **Closing (M21c):** instantiate with Z04–Z06 | Z06 (closing) · 15–40k (research-scale) · Z |
+| Z08 | 421 [p✓] | summing only over f in a K*-stable algebraic subvariety of Γ(X⊗K, O(D₀+E)) of dimension m converges for Re(s) > m/r | missing | — | count lattice points of bounded weight on the cone over a projective K-subvariety of dimension m − 1 (a finite projection to m coordinates; degree bound) | Z07 (lattice half) · 5–15k · Z |
+| Z09 | 421 [p✓] | representatives: the E's may be taken as a group and ⊥ the −2-curves up to a finite subgroup, giving only "harmless" bounded terms (left to the reader) | missing | `[src]` FC/DivisorZetaFiniteIndexCosetGaussian.lean:`class_gaussian_summable_on_finitely_many_cosets` | build; produce the finite-index subgroup and representatives from Z03; bound the coset terms | Z03 · 1–3k · Z |
+| Z10 | 421–422 [p✓] | the whole sum converges exactly where the subsums do, with the same singular behaviour, because the minimum λ = Σ ε_v ∫log‖f‖_v dμ_v ≥ (1/2gd)(−⟨E,E⟩ + terms linear in E), ⟨E,E⟩ is negative definite and Σexp(−‖x‖²) converges fast | missing | `[src]` FC/DivisorZetaClassGaussianSummable.lean:`class_gaussian_summable_on_discrete_ZLattice`; …ClassGaussianLower, …CoerciveGaussian, …HaarBallPacking, …GeometricShellCount, …JensenLatticeSeparation, …UniformSectionPacking:`class_series_uniform_gaussian_of_shell_bounds`, …DyadicShell, …DyadicPoleFactor, …DyadicSectionPartition, …GlobalPole, …GlobalPoleFromPacking | build; identify the class lattice (Z03) with −⟨E,E⟩ positive definite (H08, H09); uniform constants over classes | Z03, Z09, Z12, H08, H09 · 3–8k · Z |
+| Z11 | 422 [p✓] | for effective D of degree d containing no −2-curves: ⟨D,D⟩ + d⟨D,ω_X⟩ ≥ 0, by reduction to D = E₁ + … + E_d sections, with ⟨E_j,E_j⟩ = −⟨E_j,ω⟩ and ⟨E_j − E_k, E_j − E_k⟩ ≤ 0 | missing | `[src]` FC/EffectiveDivisorQuadraticBound.lean:`effective_section_sum_quadratic_nonneg` | build; base change to make the components sections (A05, X03); section adjunction (C02); Hodge index for E_j − E_k (C03) | C02, C03, A05, X03 · 1–3k · Z |
+| Z12 | 422 [p✓] | applied to D = D₀ + E + Σλ_v F_v + C + (f): ⟨D₀+E, D₀+E⟩ + 2gd·λ + d⟨ω_X, D₀+E⟩ ≥ 0, since C ⊥ everything and ⟨C,C⟩ ≤ 0 | missing | `[src]` FC/ReverseDivisorClassExpansion.lean:`divisor_class_expansion_le_of_actual_components`, `divisor_zeta_gaussian_of_actual_vertical_components`; FC/ReverseNoetherToOriginalFibreGaussian.lean; FC/ReverseNoetherRRHodgeZetaGlue.lean | build; feed the actual pairing (A04), ⟨F_v, ω⟩ = ε_v(2g−2), and C² ≤ 0 (H02) | Z11, Z05, H02 · 1–3k · Z |
+| Z13 | 422 [p✓] | **Theorem 8:** ζ(L,d,s) converges absolutely for Re(s) > s₀ = (1/r)·sup{dim_K Γ(X ⊗_B K, O(D)) : deg D = d}, and lim_{s→s₀}(s − s₀)ζ(L,d,s) exists and is positive | missing | `[src]` FC/DivisorZetaGlobalPoleFromPacking.lean:`global_positive_divisor_pole_of_uniform_section_packing`; FC/DivisorZetaGlobalPole.lean:`divisorZeta_global_positive_residue_of_classwise` | assemble Z06, Z07, Z10 and Z12; the sup is attained and classes below it have a smaller abscissa (Z08); positivity of the limit | Z06, Z07, Z08, Z10, Z12 · 2–5k · Z |
+| Z14 | 422–423 [p✓] | Dirichlet densities of sets of divisors (defined from Theorem 8). The sum over divisors that are sums of two positive-degree divisors is majorized by Σ_{j=1}^{d−1} ζ(L,j,s)·ζ(L,d−j,s) | missing | `[src]` FC/DivisorZetaReducibleConvolution.lean:`reducible_tsum_le_degree_convolution` | build; instantiate on the effective monoid modulo −2-curves with ⟨L, A+B⟩ = ⟨L,A⟩ + ⟨L,B⟩ | Z02, Z13 · 1–3k · Z |
+| Z15 | 422–423 [p✓] | **Corollary:** if divisors of degree d exist and d ≥ 2g, the degree-d divisors that are sums of two divisors of positive degree have density zero. The majorant converges for Re(s) > (1/r)(d − g), and ζ(L,d,s) has its pole at (1/r)(d + 1 − g) | missing | `[src]` FC/ReducibleDivisorPoleGap.lean:`h0max_proper_summand_bound`, `reducible_subseries_density_zero_of_convolution` | build; h⁰ on X_K: RR and Serre vanishing for deg ≥ 2g − 1 (R08), Clifford for 0 < j < d (absent; new) | Z13, Z14, R08 · 3–8k · Z |
+| Z16 | 423 [p✓] | there are infinitely many irreducible divisors of degree d ≥ 2g (if any exist). ζ(L,d,s) = ζ(L,0,s)·Σ_{deg D = d, D flat over B} exp(−s⟨L,D⟩), and the irreducible flat series ζ̃(L,d,s) has a singularity at s = (d + 1 − g)/r | missing | `[src]` FC/IrreducibleDivisorPoleReverse.lean:`irreducible_series_positive_pole_of_factorization`, `infinitely_many_irreducibles_of_positive_pole` | build; vertical/flat factorization of effective divisors; ζ(L,0,s) finite and nonzero at the pole | Z15 · 1–3k · Z |
+| Z17 | 423 [p✓] | setting for Theorem 9: a covering φ: X′ → X over K of degree m, with g′ − 1 ≥ m(g − 1); L′ = φ*L of degree r·m, both satisfying Z01; d′ ≥ 2g′, d ≥ 2g; for E = φ(E′), [E′:E] = d′/d | missing | `[src]` FC/ClosedPointResidueDegree.lean:`closed_point_residue_degree_tower` | d9 `FaltingsCoverSetup`; φ on regular semistable models; pullback and pushforward of Arakelov divisors with the projection formula (A05); residue-field degree d′ = μd | Z01, A05 · 5–15k · Z |
+| Z18 | 423 [p✓] | **Theorem 9(a):** for a fixed divisor D of degree d′ ≥ 2g′ on X′, the irreducible E′ of degree d′ linearly equivalent to D with [E′:φ(E′)] > 1 have density zero among all such E′. Proof: their sections f lie on a proper algebraic subset; then Z08 | missing | `[src]` FC/QuadraticBadImageLocus.lean:`quadratic_bad_image_locus_proper` (t ↦ t², degree 2 only); FC/DivisorZetaBadImageDensity.lean:`theorem9a_fixedClass_of_bad_locus_summable` | build; properness and K*-stability of the bad locus in Γ(X′_K, O(D)) in general (dimension count); then Z08 and Z13 on X′ | Z08, Z13, Z17 · 5–15k · Z |
+| Z19 | 423–424 [p✓] | **Theorem 9(b):** the irreducible E of degree d ≥ 2g on X for which some E′ has φ(E′) = E and [E′:E] < √m have Dirichlet density zero. ⟨L′,E′⟩ − μ⟨L,E⟩ is bounded for μ = [E′:E], so these terms are dominated by ζ(L′, μd, s/μ), which converges for Re(s) > μ(μd + 1 − g′)/(rm) | missing | `[src]` FC/DivisorZetaCoverDensity.lean:`theorem9b_fixedResidueDegree_conditional`; …AllResidueDegrees:`theorem9b_all_small_residue_degrees_conditional`; …InfiniteResiduePartition, …SelectedLiftDegrees, …CoverPushforward, …Monotonic, …FiniteUnion | build; boundedness from φ_*E′ = μE and the projection formula; one lift per E (`selectedLowResidueDegree`); finitely many μ < √m | Z13, Z16, Z17, Z20 · 3–8k · Z |
+| Z20 | 424 [p✓] | the exponent comparison: positive density would need d(1 − μ²/m) ≤ (g − 1) − (μ/m)(g′ − 1), whose right side is ≤ (1 − μ)(g − 1) ≤ 0 | missing | `[src]` FC/DivisorZetaCoverDensity.lean:`arithmeticDivisorCoverPole_separated`; FC/DivisorZetaAllResidueDegrees.lean:`smallResidueDegrees_strict_pole_separation` | build; the inequality from g′ − 1 ≥ m(g − 1) and 1 ≤ μ < √m (non-strict hypothesis suffices) | Z17 (statement only) · <1k · Z |
+| Z21 | 424 [p✓] | Remark: the behaviour in (b) differs from the corresponding results for curves over a finite field or for number fields | missing | `[src]` FC/FiniteFieldSquareCoverContrast.lean:`finite_field_square_cover_positive_point_fraction` | first pin the exact claim, as for D05. Proposed: finite-field case from the `[src]` point count; number-field case: primes splitting completely in ℚ(ζ_n) have positive density (Mathlib `Nat.infinite_setOf_prime_and_modEq` gives infinitude; density needs the L-series step). General Chebotarev is out of reach and not claimed | — · 3–8k · Z |
+
+**Counts (108 in-scope rows: 78 from rev 3, plus 9 in §7 and 21 in §8).**
+
+| status | §2 | §3 | §4 | §5 | §6 | §7 | §8 | total |
+|---|---|---|---|---|---|---|---|---|
+| built | 1 | 1 | 4 | 0 | 0 | 0 | 0 | **6** |
+| partial | 5 | 9 | 3 | 1 | 1 | 1 | 0 | **20** |
+| hypothesis | 0 | 0 | 0 | 0 | 0 | 0 | 0 | **0** |
+| missing | 1 | 10 | 11 | 18 | 13 | 8 | 21 | **82** |
 
 - Rows in progress: G01 (M3) and A02 (M5b). M5g also affects A04 and R00.
-- 15 of the missing rows have a `[src]` file to build and import: T1-Θ, T2, R03, R08, H02, H03, H08, H10, C01,
-  C04, C06, N01, N02, N03 and N04.
+- 33 of the missing rows have a `[src]` file to build and import:
+  - rev 3 (15): T1-Θ, T2, R03, R08, H02, H03, H08, H10, C01, C04, C06, N01, N02, N03 and N04;
+  - rev 4 (18): E09 (an input only), Z04, Z05, Z06, Z07, Z09, Z10, Z11, Z12, Z13, Z14, Z15, Z16, Z17, Z18, Z19,
+    Z20 and Z21.
+- Z01 is FLAG (decision 10). Z03 is owned by H (Mordell–Weil is a heights concept).
 
 ## 3. Owners and lanes (one owner per concept; file sets are disjoint)
 
@@ -269,9 +320,11 @@ Columns: ID · printed page · statement · status · the Lean that carries it n
 | arch | μ_Ar, the Laplacian, G, admissible metrics, the residue metric, the analysis for Theorem 2, Jensen | Arch/ComplexFibre{Arakelov,Bergman,Green}*.lean; rr/FaltingsRRPartitionIndependence*.lean; rr/FaltingsIface{OmegaMetric,Admissible}.lean; rr/FaltingsArakelov{Admissible,Volume}*.lean | `arakelov…` |
 | Λ | the λ metric (Theorem 1 (i)–(iii), uniqueness, word independence, normalization), principal divisors (M5b), RR as in the paper | rr/FaltingsLambda*.lean, rr/FaltingsIfaceLambdaMetric.lean, rr/FaltingsArakelovPrincipal*.lean | `faltingsLambda…`; `arakelovPrincipal…` is reserved to M5b |
 | Θ | periods, θ, the Jacobian, Θ = W_{g−1}, spin, the θ-metric, δ(X), Siegel θ | RP/Theta/** | `ArithCoh.Theta.*` |
-| H | Hodge index, heights, positivity (§5) | rr/FaltingsHodge*.lean; the `[src]` §5 files are built where they are | `faltingsHodge…` |
+| H | Hodge index, heights, positivity (§5); rev 4: Mordell–Weil finite generation (Z03) | rr/FaltingsHodge*.lean (Z03 in rr/FaltingsHodgeMordellWeil*.lean); the `[src]` §5 files are built where they are | `faltingsHodge…` |
+| E (rev 4) | genus-one modular forms (‖η‖, η transformations, Δ as the weight-12 cusp form, theta-null identities), the explicit torus Green function, ‖dz‖ and δ at g = 1 (including the g = 1 instance of d5), Theorem 7 | RP/Faltings/Elliptic/** (new directory: Modular*.lean in M20a, Torus*.lean in M20b); rr/FaltingsElliptic*.lean (Omega* in M20c; Uniformization*, Noether* in M20d) | `faltingsElliptic…`, `ArithCoh.Faltings.Elliptic.*` |
+| Z (rev 4) | the §8 divisor zeta ζ(L,d,s) (never the spectral heat zeta), unit-orbit lattice series, the fixed-class pole, class sums, Theorem 8, densities, Theorem 9, interfaces d8–d9 | the §8 `[src]` files listed in §1 (FC/DivisorZeta*.lean and nine others), built where they are (M21a); RP/Lattice/Poisson.lean (built only if PoissonMulti is insufficient); new rr/FaltingsIfaceZeta.lean and rr/FaltingsZeta{Setup,FixedClass,Cover,Theorem8,Density,Theorem9}*.lean | `faltingsZeta…`; existing `divisorZeta…`, `arithmetic…`, `theorem9…` names in the `[src]` files are kept (re-export rule) |
 | N | Noether (N03, N11, N14), moduli (N05–N07, N12), interfaces d1, d4 and d5 | rr/FaltingsNoether*.lean, rr/FaltingsModuli*.lean, rr/FaltingsIface{Pairing,Mumford,Delta}.lean | `faltingsNoether…`, `faltingsModuli…`, `faltingsDelta…`, `mumfordNormDefect` |
-| Del (external) | the Mumford isomorphism (all g; a permanent hypothesis for g ≥ 2), semistability, node charts, δ_p, connected fibres, LCI relative duality | their branch; we import | their names, kept stable (`drr_curve`) |
+| Del (external) | the Mumford isomorphism (all g; a permanent hypothesis for g ≥ 2), semistability, node charts, δ_p, connected fibres, LCI relative duality. Rev 4: N02 at g = 1 and RP/Mumford/WeierstrassDiscriminant.lean feed E09 | their branch; we import | their names, kept stable (`drr_curve`) |
 | Jorgenson (external) | `FiniteHolAtlas`, chart chains, `differentialSpace` | RP/Jorgenson/** | theirs |
 
 Rules carried over from rev 2:
@@ -303,6 +356,15 @@ Rules carried over from rev 2:
   Prop.
 - **d7** the height and Pic^{g−1} interface for H05–H08 (rr/FaltingsHodgeIface.lean, H lane). It is written at the
   start of M18, before any H05–H08 code.
+- **d5 at g = 1** (rev 4): E writes the g = 1 instance of `FaltingsDeltaSpec` in rr/FaltingsEllipticDelta.lean
+  (M20b, after M16). It carries E05. When M8c lands, the equality with D04's instance at g = 1 is proved
+  (rule (f)3).
+- **d8** `FaltingsZetaSetup` (rr/FaltingsIfaceZeta.lean, Z lane, M21b). It is Z01 as Prop fields over the A01/A04
+  objects: `pos : ∀ D effective, 0 ≤ pair L D`; `minus2` (each fibre component C with pair L C = 0 is a ℙ¹ with
+  C² = −2); `deg_pos : 0 < deg L`; and `one_le_genus`, a separately named field pending decision 10. No field may
+  mention ζ, its abscissa or its pole (rule (f)3).
+- **d9** `FaltingsCoverSetup` (same file, Z lane, M21f). It is Z17: φ, m = deg φ, the genus inequality
+  g′ − 1 ≥ m(g − 1), and d8 for both L and L′ = φ*L.
 
 ## 5. Milestones (ordered; each covers the rows listed)
 
@@ -331,26 +393,46 @@ Old milestone names keep their old meaning. M6 (height), M10 (g = 1 regression) 
 | M16 Noether interfaces | N | N02 (d4), d5, and the statement of N03 with its inputs as hypotheses | — | 1–3k |
 | M9m-probe moduli feasibility (1 week, then commit) | N | N05, N06 | — | ≥40k |
 | MDel imports, as Del delivers | Del → us | A06, C01, N01, N04, N02 (g = 0, 1), node geometry for N13 | Del | 1–3k adapters |
+| *Rev 4, wave 1: also start now, with files disjoint from the above and from each other* | | | | |
+| M20a genus-one modular package | E | E02, E06, E01 (modular half) | — (imports built RP/Theta/Analytic/{GenusOne,ThetaMetric,Inversion,ThetaParseval}) | 12–31k |
+| M21a zeta lattice analysis and `[src]` build | Z | Z07 (lattice half), Z08, Z21; build and port the §8 `[src]` files and their Verification audits | — | 20–60k |
+| M21b zeta setup | Z | Z01 (d8; FLAG escalated, decision 10), Z02 | A01 (M12), held as a typed hypothesis until then | 3–10k |
 | **Wave 2: after M3** | | | | |
 | M4 residue admissibility | arch | G05 | M3, M14 | 30–80k |
+| *Rev 4, wave 2: each after the milestones named* | | | | |
+| M20b torus Green, ‖dz‖ and δ at g = 1 | E | E07, E03 (torus form), E04 (torus form), E05 (d5 at g = 1) | M20a, M16 | 11–27k |
+| M20c Theorem 7(a) | E | E08 | M12, M5b, MDel (A06, C01) | 2–5k |
+| M21f finite covers | Z | Z17 (d9), Z20 | M12 (A05), M21b | 5–16k |
 | **Wave 3** | | | | |
 | M8b theta T6–T11 | Θ | D01 (complete), N13 (spin part) | M8a | 45–115k |
 | M8c Theorem 1 and δ | Θ + Λ | T1-Θ (Θ), T1-i, T1-ii, T1-U (Λ), D03, D04, D05 (Θ) | M8b, M5f, M3 | 28–83k |
 | M5d normalization | Λ | T1-N | M5f, MDel (A06) | 1–3k |
 | M5ce RR as in the paper | Λ | R00 and X02. The numeric part needs M4, M5b and M5g. The restatement for admissible L̂ needs M8c and M5d | see left | 1–3k |
+| M21c fixed-class zeta on X (rev 4) | Z | Z04, Z05, Z06, and Z07 closing | M21a, M21b, M5b, M3 | 10–27k |
 | **Wave 4** | | | | |
 | M7 Noether as printed | N | N11, N03 (discharging the M16 hypotheses; Mumford stays a hypothesis) | M5ce, M5d, M8c, MDel | 4–10k |
 | M17 Theorem 2 and the RR corollary | arch + F | T2-a, T2, R06, R10 (arch); R08, R09, R05 (F) | M8c, M5ce, M14 | 14–36k |
 | M9θ Siegel θ | Θ | N08, N09, N10 | M8c | 10–28k |
 | M9m moduli | **Deligne session** | N05, N06, N07, N12 | probe, M8b, MDel | 60–120k |
 | M18 heights and Theorem 5 | H + Θ | H05, H06 (Θ), H07, H08, H09, H10, H11, H12, C03, C04, C05, C06 | M5ce, M8c, M15, M17, d7 | 61–177k |
+| M20d Theorem 7(b) and the elliptic identifications (rev 4) | E | E01 (uniformization half), E09; closes E03, E04 and E05 (decision 11) | M20b, M8b (D01 at g = 1), M3, M5ce (X02), M5d (T1-N), MDel (N02 at g = 1, N04, A06, and a build of RP/Mumford/WeierstrassDiscriminant.lean) | 10–26k |
 | **Wave 5** | | | | |
 | M9 archimedean identification | N | N14 | M7, M9θ, M9m | 5–15k |
 | M19 Mordell remark | H | C07 | M18, M7 | ≥50k |
+| M22 Mordell–Weil (rev 4) | H | Z03 | M18 (H05, H07, H08, H11, H12) | ≥40k |
+| **Wave 6 (rev 4)** | | | | |
+| M21d class sum and Theorem 8 | Z | Z09, Z10, Z11, Z12, Z13 | M21c, M22, M18 (H08, H09, C02, C03), M15 (H02), M12 (A05, X03) | 8–22k |
+| **Wave 7 (rev 4)** | | | | |
+| M21e densities and Theorem 9 | Z | Z14, Z15, Z16, Z18, Z19 | M21d, M21f, M17 (R08) | 13–37k |
 
-**Coverage.** Every one of the 78 rows appears above, either as done or in exactly one milestone. C02 has its
+**Coverage.** Every one of the 108 rows appears above, either as done or in exactly one milestone. C02 has its
 finite part in M13 and closes with R00 (M5ce). N13 is split between the theta spin part (M8b) and the node geometry
-(MDel).
+(MDel). Rev 4 splits:
+- E01: modular half in M20a, uniformization half in M20d.
+- E03, E04 and E05: proved in torus form in M20b, closed by their identification theorems in M20d (decision 11).
+- Z07: lattice half in M21a, closed in M21c.
+
+All other E and Z rows sit in exactly one of M20a–M20d, M21a–M21f or M22.
 
 **Critical path.**
 - **Overall:** M8a → M8b → M8c → M7 → M9, i.e. theta, then Theorem 1(i) and δ(X), then the printed Theorem 6, then
@@ -361,27 +443,25 @@ finite part in M13 and closes with R00 (M5ce). N13 is split between the theta sp
 - **Printed Theorem 6 (N03) also needs T1-i.** Theorem 6 says δ_v is an invariant of X_v, and the per-place norm is
   canonical only after T1-i. So theta lies on N03's path as well.
 - **§5** (M15 → M18 → M19) does not feed N03. It is in scope, gated by M5ce and M8c.
+- **§7 (rev 4)** does not feed N03 and is not fed by it.
+  - The analytic part M20a → M20b can run from today. It needs only the built theta files, Mathlib and d5.
+  - Theorem 7 waits on the shared trunk: M20d needs M8b (Abel–Jacobi at g = 1), M5ce, M5d and Del's N02 at g = 1.
+    So its critical path is the theta path M8a → M8b → M20d.
+  - E08 (M20c) needs only M12, M5b and MDel.
+- **§8 (rev 4)** has its longest chain through §5: M18 → M22 (Mordell–Weil) → M21d (Theorem 8) → M21e (Theorem 9).
+  - Z03 (Mordell–Weil) and Z07 (the unit-reduced higher-rank pole) are the two research-scale items. Z07's lattice
+    half starts now (M21a).
+  - Nothing in §8 feeds §2–§7.
 
-**Totals.** About 0.35–0.85M new lines. The research-scale items are T6 (markings), N05–N07 and N12, H05, H12 and
-C07. For comparison, the closure of the current RR is 280k lines.
+**Totals.** About 0.49–1.15M new lines: rev 3's 0.35–0.85M, plus §7 at 35–89k and §8 at about 100–212k (Z03
+alone is ≥40k). The research-scale items are T6 (markings), N05–N07 and N12, H05, H12, C07, and in rev 4 Z03 and
+Z07. For comparison, the closure of the current RR is 280k lines.
 
-## 6. Out of scope (listed only)
+## 6. Out of scope
 
-- **§7 Elliptic curves (pp. 416–419).**
-  - E01: complex torus, η and θ.
-  - E02: Δ = η²⁴.
-  - E03: Green formula.
-  - E04: the norm of dz.
-  - E05: δ = −log‖Δ‖ − 8 log 2π.
-  - E06: theta special values and the Fourier eigenbasis.
-  - E07: the Green Fourier series, with summation limit log 2.
-  - E08: Theorem 7(a), ω² = 0.
-  - E09: Theorem 7(b), the η/Δ Noether formula.
-- **§8 Zeta functions (pp. 419–424).**
-  - Z01–Z07: the setup, the divisor series and the fixed-class pole.
-  - Z08–Z13: proper loci, class sums and Theorem 8.
-  - Z14–Z16: the density corollary and irreducibles.
-  - Z17–Z21: Theorem 9(a,b) and the closing remark.
+Nothing since rev 4. Rev 3 listed §7 (E01–E09) and §8 (Z01–Z21) here as out of scope. They are now register rows
+in §2 (subsections §7 and §8) with milestones M20a–M20d, M21a–M21f and M22. Faltings' separate paper *Arakelov
+geometry on degenerating curves* is not in scope.
 
 ## 7. In-scope items that rev 2 dropped or marked optional
 
@@ -405,6 +485,9 @@ C07. For comparison, the closure of the current RR is 280k lines.
   estimate", and proposed turning N14 into a permanent hypothesis. N05–N07 and N12 had no owner.
 - **Statements rev 2 restated instead of copying.** Theorem 6 was given in the h(X)/Moret-Bailly form, and a
   property "(iv)" was attached to Theorem 1. Both are corrected here from the PDF.
+- **§7 and §8 (rev 4).** Rev 2 and rev 3 only listed them; all 30 rows are now in scope. Rev 4 also corrects
+  S8-D's genus hypothesis to p.423's g′ − 1 ≥ m(g − 1), and flags p.417's φ_{n,m} exponent (E06) and p.420's
+  "r > 0 ⇒ g > 1" (Z01).
 
 ## (f) Coordination rules (kept verbatim from rev 2)
 
@@ -448,3 +531,8 @@ C07. For comparison, the closure of the current RR is 280k lines.
 - `FaltingsIface*` files belong to the lane named for each interface in §4.
 - The register's status words (built / partial / hypothesis / missing) are defined in the header. Rule 7's words
   still apply to receipts.
+- Rev 4 prefixes:
+  - E lane: `faltingsElliptic…` and `ArithCoh.Faltings.Elliptic.*`.
+  - Z lane: `faltingsZeta…`. The names already in the §8 `[src]` files are kept unchanged when they are built.
+  - A grep on 2026-10-31 found neither prefix in use.
+- No Z declaration may reuse a name, or a name stem, from the spectral-zeta files Arch/*Zeta*.lean (decision 9).
