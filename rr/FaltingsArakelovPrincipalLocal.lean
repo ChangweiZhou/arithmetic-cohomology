@@ -64,7 +64,7 @@ def arakelovSmoothScalarSq (χ : complexFibreSmoothScalarSubmodule C σ hSmooth)
 
 include hConnected in
 /-- Orthogonality to Laplacians gives orthogonality to every mean-zero real smooth scalar. -/
-theorem arakelovWeak_orth_meanZero (u : Pt → ℝ) (hu : Integrable u μ)
+theorem arakelovWeak_orth_meanZero (u : Pt → ℝ)
     (hweak : ∀ φ : complexFibreSmoothScalarSubmodule C σ hSmooth,
       ∫ q, ((u q : ℝ) : ℂ) * (LF φ).val q ∂μ = 0)
     (g : complexFibreSmoothScalarSubmodule C σ hSmooth) (hg : ∀ p, (g.val p).im = 0)
@@ -137,7 +137,7 @@ theorem arakelovWeakHarmonic_eq_mean (u : Pt → ℝ) (Z : Finset Pt) (hu : Inte
       rw [integral_sub hhi (integrable_const m), integral_const, Complex.real_smul, hm,
         ← mul_assoc, ← Complex.ofReal_mul, mul_inv_cancel₀ hV, Complex.ofReal_one, one_mul,
         sub_self]
-    have h0 := arakelovWeak_orth_meanZero C σ hSmooth P A hConnected u hu hweak g hgr hg0
+    have h0 := arakelovWeak_orth_meanZero C σ hSmooth P A hConnected u hweak g hgr hg0
     simp only [hgval, Complex.sub_re] at h0
     have hre : ∫ q, (h.val q).re ∂μ = (∫ q, h.val q ∂μ).re := by
       have := integral_re hhi
@@ -216,5 +216,242 @@ theorem arakelovWeakHarmonic_eq_mean (u : Pt → ℝ) (Z : Finset Pt) (hu : Inte
   exact hpos.ne' hnull
 
 end OnePlace
+
+/-! ### All places -/
+
+section MultiPlace
+variable (C : ProjectiveFlatRelativeCurve K) [IsIntegral C.X]
+  (hregular : ∀ y : C.X,
+    ((IsLocalRing.maximalIdeal (C.X.presheaf.stalk y)).spanFinrank : WithBot ℕ∞) =
+      ringKrullDim (C.X.presheaf.stalk y))
+  (hdim : ∀ y : C.X, ringKrullDim (C.X.presheaf.stalk y) ≤ 2)
+  (hSmooth : SmoothOfRelativeDimension 1 (genericFibreMap C))
+
+local instance arakelovLocalTopologyW (w : InfinitePlace K) :
+    TopologicalSpace (ComplexRationalPoint C w.embedding) :=
+  complexRationalPointTopology C w.embedding
+local instance arakelovLocalMeasurableSpaceW (w : InfinitePlace K) :
+    MeasurableSpace (ComplexRationalPoint C w.embedding) :=
+  borel (ComplexRationalPoint C w.embedding)
+
+variable
+  (P : ∀ w : InfinitePlace K, ComplexFibreFiniteFramePartition C w.embedding hSmooth
+    (SheafOfModules.unit C.X.ringCatSheaf))
+  (A : ∀ w : InfinitePlace K, ComplexFibreSmoothAreaDensity C w.embedding hSmooth
+    (SheafOfModules.unit C.X.ringCatSheaf))
+  (hConnected : ∀ w : InfinitePlace K, PreconnectedSpace (ComplexRationalPoint C w.embedding))
+
+omit [IsIntegral C.X] in
+theorem arakelovList_single_apply_eq_zero {α : Type*} (l : List α) (x : α)
+    (hx : ∀ y ∈ l, y ≠ x) : (l.map fun y => Finsupp.single y (1 : ℤ)).sum x = 0 := by
+  induction l with
+  | nil => simp
+  | cons y l ih =>
+      simp only [List.map_cons, List.sum_cons, Finsupp.add_apply]
+      rw [Finsupp.single_apply, if_neg (hx y List.mem_cons_self), ih fun z hz => hx z
+        (List.mem_cons_of_mem _ hz), add_zero]
+
+/-- The support of `div f` on `X_w` lies in the points of `div f`. -/
+theorem arakelovPrincipalComplexDivisor_support (f : C.X.functionFieldˣ) (w : InfinitePlace K) :
+    (arakelovPrincipalComplexDivisor C hregular hdim f w).support ⊆
+      arakelovPrincipalPointSet C hregular hdim f w := by
+  intro x hx
+  by_contra hxZ
+  apply Finsupp.mem_support_iff.mp hx
+  unfold arakelovPrincipalComplexDivisor
+  rw [Finsupp.finset_sum_apply]
+  refine Finset.sum_eq_zero fun q hq => ?_
+  rw [Finsupp.smul_apply, arakelovList_single_apply_eq_zero, smul_zero]
+  rintro y hy rfl
+  exact hxZ (Finset.mem_biUnion.mpr ⟨q, hq, List.mem_toFinset.mpr hy⟩)
+
+/-- **`deg (div f)_w = 0`.** -/
+theorem arakelovPrincipalComplexDivisor_degree (f : C.X.functionFieldˣ) (w : InfinitePlace K) :
+    arakelovDivisorDegree (arakelovPrincipalComplexDivisor C hregular hdim f w) = 0 := by
+  let φ : (ComplexRationalPoint C w.embedding →₀ ℤ) →+ ℝ := AddMonoidHom.mk'
+    (fun D => arakelovDivisorDegree D) (fun a b => by
+      change Finsupp.sum (a + b) (fun _ n => (n : ℝ)) =
+        Finsupp.sum a (fun _ n => (n : ℝ)) + Finsupp.sum b (fun _ n => (n : ℝ))
+      rw [Finsupp.sum_add_index'] <;> intros <;> push_cast <;> ring)
+  have hsingle : ∀ x, φ (Finsupp.single x 1) = 1 := fun x => by
+    change arakelovDivisorDegree (Finsupp.single x (1 : ℤ)) = 1
+    unfold arakelovDivisorDegree
+    rw [Finsupp.sum_single_index] <;> simp
+  change φ _ = 0
+  unfold arakelovPrincipalComplexDivisor
+  rw [map_sum]
+  have hq : ∀ q ∈ (actualRRFiniteOrdDivisor C hregular f).support,
+      φ (actualRRFiniteOrdDivisor C hregular f q •
+        ((arakelovPrimePoints C hregular hdim q w).map fun x => Finsupp.single x (1 : ℤ)).sum) =
+      ((actualRRFiniteOrdDivisor C hregular f q : ℤ) : ℝ) *
+        RR.primeGenericDegree C hregular hdim q := by
+    intro q _
+    rw [map_zsmul, zsmul_eq_mul, map_list_sum, List.map_map]
+    congr 1
+    have hl : ((arakelovPrimePoints C hregular hdim q w).map (φ ∘ fun x =>
+        Finsupp.single x (1 : ℤ))).sum = ((arakelovPrimePoints C hregular hdim q w).length : ℝ) := by
+      simp only [Function.comp_def, hsingle, List.map_const', List.sum_replicate, nsmul_eq_mul,
+        mul_one]
+    rw [hl]
+    by_cases hqh : (C.f q.1).asIdeal = ⊥
+    · exact arakelovPrimePoints_length C hregular hdim q hqh w
+    · rw [RR.primeGenericDegree_vertical C hregular hdim q hqh]
+      simp [arakelovPrimePoints, dif_neg hqh]
+  rw [Finset.sum_congr rfl hq]
+  have h := arakelovPrincipal_genericDegree C hregular hdim f
+  unfold finiteGenericDegree Finsupp.sum at h
+  exact h
+
+omit [IsIntegral C.X] in
+/-- `Σ_x n_x log G(x, ·)` is continuous off the support of `n`. -/
+theorem arakelovGreenLogNorm_continuousOn (w : InfinitePlace K)
+    (D : ComplexRationalPoint C w.embedding →₀ ℤ) :
+    ContinuousOn (arakelovGreenLogNorm C w.embedding hSmooth (P w) (A w) (hConnected w) D)
+      ((D.support : Set (ComplexRationalPoint C w.embedding))ᶜ) := by
+  have hfun : arakelovGreenLogNorm C w.embedding hSmooth (P w) (A w) (hConnected w) D =
+      fun q => ∑ x ∈ D.support, (D x : ℝ) * Real.log (complexFibreMultiplicativeGreen C
+        w.embedding hSmooth (P w) (A w) (hConnected w) x q) := by
+    funext q; rfl
+  rw [hfun]
+  refine continuousOn_finset_sum _ fun x hx q hq => ?_
+  have hxq : q ≠ x := fun h => hq (h ▸ hx)
+  refine ContinuousAt.continuousWithinAt ?_
+  exact continuousAt_const.mul ((complexFibreMultiplicativeGreen_continuous C w.embedding hSmooth
+    (P w) (A w) (hConnected w) x).continuousAt.log (complexFibreMultiplicativeGreen_pos C
+      w.embedding hSmooth (P w) (A w) (hConnected w) x q hxq).ne')
+
+/-- **Poincaré–Lelong for `f` (named analytic Prop).** At every `w`, `log |f|_w` is integrable and
+`∫ log |f|_w · Δ_F φ dμ_A = −Σ_x (div f)_{w,x} φ(x)` for every smooth `φ`. -/
+def ArakelovPrincipalLogAbsCurrent (f : C.X.functionFieldˣ) : Prop :=
+  ∀ w : InfinitePlace K,
+    Integrable (arakelovLogAbs C w.embedding (f : C.X.functionField))
+      (complexFibreGlobalAreaMeasure C w.embedding hSmooth (SheafOfModules.unit C.X.ringCatSheaf)
+        (P w) (A w)) ∧
+    ∀ φ : complexFibreSmoothScalarSubmodule C w.embedding hSmooth,
+      Integrable (fun q => ((arakelovLogAbs C w.embedding (f : C.X.functionField) q : ℝ) : ℂ) *
+          (complexFibreSmoothScalarFaltingsLaplacian C w.embedding hSmooth (A w) φ).val q)
+        (complexFibreGlobalAreaMeasure C w.embedding hSmooth
+          (SheafOfModules.unit C.X.ringCatSheaf) (P w) (A w)) ∧
+      (∫ q, ((arakelovLogAbs C w.embedding (f : C.X.functionField) q : ℝ) : ℂ) *
+          (complexFibreSmoothScalarFaltingsLaplacian C w.embedding hSmooth (A w) φ).val q
+          ∂complexFibreGlobalAreaMeasure C w.embedding hSmooth
+            (SheafOfModules.unit C.X.ringCatSheaf) (P w) (A w)) =
+        -((arakelovPrincipalComplexDivisor C hregular hdim f w).sum fun p n =>
+          (n : ℂ) * φ.val p)
+
+/-- **Continuity of `log |f|_w` off the points of `div f` (named analytic Prop).** -/
+def ArakelovPrincipalLogAbsContinuous (f : C.X.functionFieldˣ) : Prop :=
+  ∀ w : InfinitePlace K,
+    ContinuousOn (arakelovLogAbs C w.embedding (f : C.X.functionField))
+      ((arakelovPrincipalPointSet C hregular hdim f w : Set (ComplexRationalPoint C w.embedding))ᶜ)
+
+/-- **Green's expansion, pointwise, from the current of `log |f|`.** -/
+theorem arakelovPrincipal_greenExpansion_pointwise_of_current (f : C.X.functionFieldˣ)
+    (hC : ArakelovPrincipalLogAbsCurrent C hregular hdim hSmooth P A f)
+    (hK : ArakelovPrincipalLogAbsContinuous C hregular hdim f)
+    (w : InfinitePlace K) (y : ComplexRationalPoint C w.embedding)
+    (hy : y ∉ arakelovPrincipalPointSet C hregular hdim f w) :
+    arakelovLogAbs C w.embedding (f : C.X.functionField) y =
+      arakelovGreenLogNorm C w.embedding hSmooth (P w) (A w) (hConnected w)
+          (arakelovPrincipalComplexDivisor C hregular hdim f w) y -
+        arakelovPrincipalFibreCoeff C hSmooth P A f w := by
+  set D := arakelovPrincipalComplexDivisor C hregular hdim f w
+  set F := arakelovLogAbs C w.embedding (f : C.X.functionField)
+  set G := arakelovGreenLogNorm C w.embedding hSmooth (P w) (A w) (hConnected w) D
+  obtain ⟨hFi, hFc⟩ := hC w
+  have hGi := (arakelovGreenLogNorm_integrable_and_integral C w.embedding hSmooth (P w) (A w)
+    (hConnected w) D)
+  have hcont : ContinuousOn (fun q => F q - G q)
+      ((arakelovPrincipalPointSet C hregular hdim f w : Set (ComplexRationalPoint C w.embedding))ᶜ) :=
+    (hK w).sub ((arakelovGreenLogNorm_continuousOn C hSmooth P A hConnected w D).mono
+      (Set.compl_subset_compl.mpr (by
+        exact_mod_cast arakelovPrincipalComplexDivisor_support C hregular hdim f w)))
+  have hweak : ∀ φ : complexFibreSmoothScalarSubmodule C w.embedding hSmooth,
+      ∫ q, (((F q - G q : ℝ)) : ℂ) *
+          (complexFibreSmoothScalarFaltingsLaplacian C w.embedding hSmooth (A w) φ).val q
+        ∂complexFibreGlobalAreaMeasure C w.embedding hSmooth
+          (SheafOfModules.unit C.X.ringCatSheaf) (P w) (A w) = 0 := by
+    intro φ
+    obtain ⟨hi1, he1⟩ := hFc φ
+    obtain ⟨hi2, he2⟩ := arakelovGreenLogNorm_current C w.embedding hSmooth (P w) (A w)
+      (hConnected w) D φ
+    have hfun : (fun q => (((F q - G q : ℝ)) : ℂ) *
+        (complexFibreSmoothScalarFaltingsLaplacian C w.embedding hSmooth (A w) φ).val q) =
+        fun q => ((F q : ℝ) : ℂ) *
+            (complexFibreSmoothScalarFaltingsLaplacian C w.embedding hSmooth (A w) φ).val q -
+          ((G q : ℝ) : ℂ) *
+            (complexFibreSmoothScalarFaltingsLaplacian C w.embedding hSmooth (A w) φ).val q := by
+      funext q; push_cast; ring
+    rw [hfun, integral_sub hi1 hi2, he1, he2, arakelovPrincipalComplexDivisor_degree, zero_div,
+      Complex.ofReal_zero, zero_mul, add_zero, sub_self]
+  have h := arakelovWeakHarmonic_eq_mean C w.embedding hSmooth (P w) (A w) (hConnected w)
+    (fun q => F q - G q) (arakelovPrincipalPointSet C hregular hdim f w) (hFi.sub hGi.1) hcont
+    hweak y hy
+  rw [integral_sub hFi hGi.1, hGi.2, sub_zero] at h
+  unfold arakelovPrincipalFibreCoeff
+  linarith
+
+/-- **`ArakelovPrincipalGreenExpansion` from the current of `log |f|`.** -/
+theorem arakelovPrincipal_greenExpansion_of_current (f : C.X.functionFieldˣ)
+    (hC : ArakelovPrincipalLogAbsCurrent C hregular hdim hSmooth P A f)
+    (hK : ArakelovPrincipalLogAbsContinuous C hregular hdim f) :
+    ArakelovPrincipalGreenExpansion C hregular hdim hSmooth P A hConnected f := by
+  intro p hp hpf w
+  have hLp : arakelovPrimePoints C hregular hdim p w =
+      (letI : IsIntegral (RR.horizontalCartier C hregular hdim p hp).D :=
+        RR.horizontalCartier_isIntegral C hregular hdim p hp
+      primeHorizontalOrderedPoints C (RR.horizontalCartier C hregular hdim p hp) w.embedding) :=
+    dif_pos hp
+  have hsum : arakelovPrincipalPointLogSum C hregular hdim f p hp w =
+      ((arakelovPrimePoints C hregular hdim p w).map fun y =>
+        arakelovLogAbs C w.embedding (f : C.X.functionField) y).sum := by
+    rw [hLp]; rfl
+  have hpt : ∀ y ∈ arakelovPrimePoints C hregular hdim p w,
+      arakelovLogAbs C w.embedding (f : C.X.functionField) y =
+        (∑ q ∈ (actualRRFiniteOrdDivisor C hregular f).support,
+          (-((actualRRFiniteOrdDivisor C hregular f q : ℤ) : ℝ)) *
+            ((arakelovPrimePoints C hregular hdim q w).map fun x =>
+              (complexFibreNormalizedLogPotential C w.embedding hSmooth (P w) (A w)
+                (hConnected w) x y).re).sum) -
+          arakelovPrincipalFibreCoeff C hSmooth P A f w := by
+    intro y hy
+    have hyZ := arakelovPrincipal_points_disjoint C hregular hdim f p hp hpf w y hy
+    rw [arakelovPrincipal_greenExpansion_pointwise_of_current C hregular hdim hSmooth P A
+      hConnected f hC hK w y hyZ, arakelovGreenLogNorm_principalComplexDivisor]
+    congr 1
+    refine Finset.sum_congr rfl fun q hq => ?_
+    rw [neg_mul, ← mul_neg]
+    congr 1
+    rw [arakelovList_neg_sum]
+    refine congrArg List.sum (List.map_congr_left fun x hx => ?_)
+    have hxy : y ≠ x := by
+      rintro rfl
+      exact hyZ (Finset.mem_biUnion.mpr ⟨q, hq, List.mem_toFinset.mpr hx⟩)
+    rw [complexFibreMultiplicativeGreen_apply_of_ne C w.embedding hSmooth (P w) (A w)
+      (hConnected w) x y hxy, Real.log_exp]
+  rw [hsum, List.map_congr_left hpt, arakelovList_sum_sub,
+    arakelovPrimePoints_length C hregular hdim p hp w]
+  simp only [arakelovPrimeGreenIntersection_eq_points C hregular hdim hSmooth P A hConnected p _ hp w]
+  simp only [neg_mul, Finset.sum_neg_distrib]
+  ring
+
+/-- **M5b** from Poincaré–Lelong for `f`, continuity of `log |f|` off its points, the finite
+product formula and the in-support balance. -/
+theorem arakelovPrincipal_pair_eq_zero_of_current
+    (S : ArakelovPairingSpec C hregular hdim hSmooth P A hConnected)
+    (f : C.X.functionFieldˣ)
+    (hC : ArakelovPrincipalLogAbsCurrent C hregular hdim hSmooth P A f)
+    (hK : ArakelovPrincipalLogAbsContinuous C hregular hdim f)
+    (hF : ArakelovPrincipalFiniteProduct C hregular hdim f)
+    (hS : ∀ p : RR.Prime C, (C.f p.1).asIdeal = ⊥ →
+      p ∈ (actualRRFiniteOrdDivisor C hregular f).support →
+        arakelovPrincipalRow C hregular hdim hSmooth P A hConnected f p = 0)
+    (D : RR.Divisor C) :
+    S.pair (arakelovPrincipal C hregular hSmooth P A f) D = 0 :=
+  arakelovPrincipal_pair_eq_zero_of_parts S f
+    (arakelovPrincipal_greenExpansion_of_current C hregular hdim hSmooth P A hConnected f hC hK)
+    hF hS D
+
+end MultiPlace
 
 end ArithCoh.Faltings.RR

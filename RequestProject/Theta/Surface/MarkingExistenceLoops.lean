@@ -50,10 +50,15 @@ theorem period_const (ω : Differential S ℂ) (i : S.ι) (c : ℂ) :
   unfold period
   simp
 
+theorem pointChain_integral (i : S.ι) (p : M) (hp : p ∈ (S.chart i).source)
+    (ω : Differential S ℂ) : (pointChain i p hp).integral ω = 0 := by
+  unfold ChartChain.integral
+  exact Finset.sum_eq_zero fun k _ => period_const ω i _
+
 theorem chainIntegral_pointLoop (p : M) : chainIntegral S (pointLoop (S := S) p) = 0 := by
   ext f
-  change ∑ k, period (holFormToDifferential S f) _ (fun _ => _) = 0
-  simp only [period_const, Finset.sum_const_zero]
+  rw [LinearMap.zero_apply]
+  exact pointChain_integral _ p (S.cover p).choose_spec _
 
 /-- On a preconnected surface, the difference of the period functionals of two closed chart
 loops is the period functional of one closed chart loop. -/
@@ -78,10 +83,7 @@ theorem exists_loop_sub [PreconnectedSpace M] (γ₁ γ₂ : ChartLoop S) :
   ext f
   rw [chainIntegral_loopOfChain, hLi, h2i, h1i, hXi, LinearMap.sub_apply,
     chainIntegral_apply, chainIntegral_apply]
-  have h0 : (pointChain i p hi).integral (holFormToDifferential S f) = 0 := by
-    change ∑ k, period (holFormToDifferential S f) _ (fun _ => _) = 0
-    simp only [period_const, Finset.sum_const_zero]
-  rw [h0]
+  rw [pointChain_integral]
   ring
 
 variable (S) in
