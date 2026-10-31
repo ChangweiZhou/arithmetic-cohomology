@@ -1,0 +1,25 @@
+{
+ "slug": "tower-analytic",
+ "date": "20261031",
+ "base": "75ecc5132c0e7734e8c2196fa5b677eca16a18e9",
+ "scope": "Genus of every plumbed fibre equals card(iota + Unit); reciprocity for any fibre SymplecticMarking; tower analytic residual equivalent to existence of a PeriodMarking with Codex's periods, and implied by a symplectic transform of any chain marking.",
+ "hypotheses": "Intersection matrix of Codex's loops standard (topology or Hodge + asymptotics); LiftBilinearMarked: seed as MeroDiff, crossing identities, exact (not mod-lattice) equality.",
+ "audit_command": "lake env lean Verification/JorgensonTowerAnalyticAudit.lean",
+ "sources": {
+  "RequestProject/Theta/Support/BilinearAbstract.lean": "ae9d176f9226e7687a2d0e8fceee02d064167d5ee4ae9897a4a8222b435185df",
+  "RequestProject/Jorgenson/Degeneration/TowerFay2Analytic.lean": "18b3e068056a28c0634f410378c483671f4fc246a01323abc6371c86562b241b",
+  "Verification/JorgensonTowerAnalyticAudit.lean": "dc95d72f61580a545aa28ad1e42c2da6e46ee12b2e815f40e19065905c2d87f3"
+ },
+ "axiom_gate": {
+  "gate": "listed_axiom_receipts",
+  "expected_count": 20,
+  "observed_count": 20,
+  "missing": {},
+  "unexpected": {},
+  "violations": [],
+  "lean_errors": false,
+  "passed": true,
+  "scope": "Only declarations explicitly listed in the audit source."
+ },
+ "passed": true
+}

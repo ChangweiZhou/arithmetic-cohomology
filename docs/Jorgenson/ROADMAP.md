@@ -764,3 +764,13 @@ the fibre directly. `MarkingLift` needs the genus-(g+1) bilinear relations and H
 Common tool to build: Stokes with cutoffs around poles and local Abel–Jacobi lifts on an abstract
 compact atlas with a chain marking (the technique of `Theta/Support/RiemannStokes.lean` and
 `RiemannDegree*`, which avoids cutting along a polygon), giving all reciprocity laws at once.
+
+### Tower analytic core after reciprocity (2026-10-31)
+Third/second-kind reciprocity are proved for every NondegChainMarking, but the tower's analytic
+residual `LevelAnalytic2` is equivalent (`levelAnalytic_iff`) to the existence of a PeriodMarking on
+the fibre with Codex's period functionals, i.e. to the intersection matrix of Codex's loops being
+standard. This is topological: reciprocity presupposes a marking, so it cannot supply one.
+Candidate routes: (i) an inductive cut-surface Stokes computation generalizing pair 0's explicit
+cut cover (`PairZeroFibreMarking1Stokes*`, `…Area*`, `…Lattice*`); (ii) Hodge on the fibre plus
+asymptotics (as `pz1_intersection_eq_of_near`). `LiftBilinearMarked` additionally needs the exact
+(not mod-lattice) third-kind identity.
