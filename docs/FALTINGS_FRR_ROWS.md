@@ -134,3 +134,13 @@ Not started. Remarks: (1) for a component D with H⁰(D, O_D) = κ' ⊋ κ(v) th
 χ_{κ(v)}(O_D) (arithmetic genus over κ(v)): (D,D) + (D,ω) = −2χ_{κ(v)}(O_D)·log q_v; (2) "no exceptional
 curves" is not a consequence of FRR's `FaltingsModuliSemistable` (blow-up example above): it is a
 minimality hypothesis.
+
+## wF1 · handoff (end of session 1, 2026-10-31)
+
+Done: E09D (commit `ebb36326b`). Next, in order: (1) E09 step (2) local part — on a DVR, minimal Weierstrass
+model with multiplicative reduction: v(Δ) = n and the closed fibre (after resolution) is an n-gon, i.e.
+`faltingsNoetherNodeCount = v(Δ)`; reuse `weierstrass_sectionOrd`. (2) Agree with FRR on the minimality
+hypothesis for E08/C01 (flag above) before stating their consumer shapes. (3) C01 adjunction needs
+deg(ω|_D) for vertical D on FRR's `actualRRVerticalSelfRestrictionDegree`; no input for it exists on either
+tree yet. Scratch tree for compiling adapters against FRR closures: `/home/user/wt-frr1-scratch/adapt`
+(copy the closure from gifted-allen, symlink `.lake/packages`).
