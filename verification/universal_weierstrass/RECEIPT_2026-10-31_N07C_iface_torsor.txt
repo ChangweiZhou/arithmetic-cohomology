@@ -1,0 +1,58 @@
+# Receipt (targeted: the listed modules' oleans were deleted and rebuilt; imports are covered by earlier receipts)
+date_utc: 2026-10-31T02:22:20Z
+git_head_before_commit: 8647d7bc4cafeec2e2c7caa7d9396b7b676db1ef
+lean: Lean (version 4.28.0, x86_64-unknown-linux-gnu, commit 7e01a1bf5c70fc6167d49c345d3bf80596e9a79b, Release)
+lake: Lake version 5.0.0-src+7e01a1b (Lean version 4.28.0)
+mathlib checkout HEAD: 8f9d9cff6bd728b17a24e163c9402775d9e6a365
+
+## sha256 of checked sources
+78f3dd6453656305133f8b0bac6d4dbb3105d71d233fa2e5f9f0dbb8585af19f  RequestProject/Deligne/Noether/ThetaCharIface.lean
+70b9c9538efd0bfeb4b9bd69964510d2ae9e770106cdd678afcf55488576a1ba  RequestProject/Deligne/Noether/ThetaTorsorP1.lean
+fe553c112ba8e38ab417bf0b075a9a663bc187b9d76eb559708889e18966a779  Verification/DeligneN07CurveAudit.lean
+
+## command 1: lake build RequestProject.Deligne.Noether.ThetaCharIface RequestProject.Deligne.Noether.ThetaTorsorP1
+⚠ [3333/3401] Replayed RequestProject.Deligne.DetExact
+⚠ [3334/3401] Replayed RequestProject.Deligne.DetCompat
+⚠ [3354/3401] Replayed RequestProject.Deligne.LineInvertible
+⚠ [3356/3401] Replayed RequestProject.Deligne.TwoTermComp
+⚠ [3361/3401] Replayed RequestProject.Deligne.HermitianCompare
+⚠ [3362/3401] Replayed RequestProject.Deligne.TwoTermModel
+⚠ [3363/3401] Replayed RequestProject.Deligne.TwoTermBaseChange
+⚠ [3364/3401] Replayed RequestProject.Deligne.Norm
+⚠ [3368/3401] Replayed RequestProject.Deligne.LocSign
+⚠ [3369/3401] Replayed RequestProject.Deligne.GradedLine
+⚠ [3370/3401] Replayed RequestProject.Deligne.DetFunctor
+⚠ [3371/3401] Replayed RequestProject.Deligne.ComplexSES
+⚠ [3378/3401] Replayed RequestProject.Deligne.CohModel
+⚠ [3381/3401] Replayed RequestProject.Deligne.UniversalModel
+⚠ [3382/3401] Replayed RequestProject.Deligne.TwoChart
+⚠ [3383/3401] Replayed RequestProject.Deligne.DualComplex
+⚠ [3384/3401] Replayed RequestProject.Deligne.TwoChartDuality
+⚠ [3385/3401] Replayed RequestProject.Deligne.NormVirtual
+✔ [7297/7356] Built RequestProject.Deligne.Noether.ThetaCharIface (5.1s)
+⚠ [8058/8075] Replayed RequestProject.Deligne.ProjectiveLine
+⚠ [8060/8075] Replayed RequestProject.Deligne.LatticeDuality
+⚠ [8067/8075] Replayed RequestProject.Deligne.P1Duality
+⚠ [8070/8075] Replayed RequestProject.Deligne.DetPairing
+⚠ [8072/8075] Replayed RequestProject.Deligne.SerreData
+⚠ [8073/8075] Replayed RequestProject.Deligne.P1Bundle
+⚠ [8074/8075] Replayed RequestProject.Deligne.P1Cover
+✔ [8075/8075] Built RequestProject.Deligne.Noether.ThetaTorsorP1 (10s)
+Build completed successfully (8075 jobs).
+exit_code: 0
+
+## command 2: lake env lean Verification/DeligneN07CurveAudit.lean
+'ArithCoh.Deligne.Noether.f2Dot_eq_zero_iff_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.Noether.faltingsModuliThetaCharacteristics_proof' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Deligne.Noether.sqRootsEquiv' depends on axioms: [propext]
+'ArithCoh.Deligne.Noether.sqRoots_div_mem' depends on axioms: [propext]
+'ArithCoh.Deligne.Noether.secEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.Noether.secMul_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.Noether.thetaTorsor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.Noether.thetaChar_of_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit_code: 0
+
+## source scan: grep -nwE sorry|admit|axiom|unsafe|implemented_by|native_decide (lines containing #print axioms removed)
+(no matches)
