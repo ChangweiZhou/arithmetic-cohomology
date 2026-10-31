@@ -1,0 +1,75 @@
+# Receipt (targeted: the listed modules' oleans were deleted and rebuilt; imports are covered by earlier receipts)
+date_utc: 2026-10-31T05:20:35Z
+git_head_before_commit: e14cb05cc5deaffcc459dc13c77f584eab726532
+lean: Lean (version 4.28.0, x86_64-unknown-linux-gnu, commit 7e01a1bf5c70fc6167d49c345d3bf80596e9a79b, Release)
+lake: Lake version 5.0.0-src+7e01a1b (Lean version 4.28.0)
+mathlib checkout HEAD: 8f9d9cff6bd728b17a24e163c9402775d9e6a365
+
+## sha256 of checked sources
+2de91a70d2d9c914713deb7e3392c37dd2619e72f74a96e61a1b38d926d476c6  RequestProject/Deligne/Noether/OrdDet.lean
+d95d9b512d251b3418d313bdca14f11c24bb3465a51ed33dd23e427324ba042c  RequestProject/Deligne/Noether/OrdLine.lean
+4c7145214eaaa72711528c6533eac87bc4d49f5143f252f80a740c83ee49bbd8  RequestProject/Deligne/Noether/OrdPairing.lean
+0fbe68889ab89964aafe7bb20a8f6ffb97056930da0e1e437826166adb78f263  Verification/DeligneN12ORDAudit.lean
+
+## command 1: lake build RequestProject.Deligne.Noether.OrdDet RequestProject.Deligne.Noether.OrdLine RequestProject.Deligne.Noether.OrdPairing
+⚠ [2379/2476] Replayed RequestProject.Deligne.DetExact
+⚠ [2380/2476] Replayed RequestProject.Deligne.DetCompat
+⚠ [2425/2476] Replayed RequestProject.Deligne.LineInvertible
+⚠ [2427/2476] Replayed RequestProject.Deligne.TwoTermComp
+⚠ [2811/2872] Replayed RequestProject.Deligne.HermitianCompare
+⚠ [2812/2872] Replayed RequestProject.Deligne.TwoTermModel
+⚠ [2813/2872] Replayed RequestProject.Deligne.TwoTermBaseChange
+⚠ [2814/2872] Replayed RequestProject.Deligne.Norm
+⚠ [2818/2872] Replayed RequestProject.Deligne.LocSign
+⚠ [2819/2872] Replayed RequestProject.Deligne.GradedLine
+⚠ [2820/2872] Replayed RequestProject.Deligne.DetFunctor
+⚠ [2821/2872] Replayed RequestProject.Deligne.ComplexSES
+⚠ [2828/2872] Replayed RequestProject.Deligne.CohModel
+⚠ [2831/2872] Replayed RequestProject.Deligne.UniversalModel
+⚠ [2832/2872] Replayed RequestProject.Deligne.TwoChart
+⚠ [2833/2872] Replayed RequestProject.Deligne.DualComplex
+⚠ [2834/2872] Replayed RequestProject.Deligne.TwoChartDuality
+⚠ [2869/2872] Replayed RequestProject.Deligne.NormVirtual
+⚠ [8054/8068] Replayed RequestProject.Deligne.ProjectiveLine
+⚠ [8061/8068] Replayed RequestProject.Deligne.P1Duality
+⚠ [8064/8068] Replayed RequestProject.Deligne.DetPairing
+✔ [8066/8068] Built RequestProject.Deligne.Noether.OrdDet (4.8s)
+✔ [8067/8068] Built RequestProject.Deligne.Noether.OrdLine (4.1s)
+✔ [8068/8068] Built RequestProject.Deligne.Noether.OrdPairing (10s)
+Build completed successfully (8068 jobs).
+exit_code: 0
+
+## command 2: lake env lean Verification/DeligneN12ORDAudit.lean
+'ArithCoh.Deligne.Noether.ord_isUnit_noether' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.Noether.ord_prod_noether' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.Noether.length_quotient_range_eq_ord_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.Noether.range_lmul_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.Noether.ord_norm_eq_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.Noether.length_coker_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.Noether.lineOrd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.Noether.homOrd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.Noether.lineOrd_equiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.Noether.lineOrd_frame' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.Noether.homOrd_eq_lineOrd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.Noether.homOrd_frame' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.Noether.homOrd_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.Noether.homOrd_equiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.Noether.ord_mul_of_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.Noether.ord_uniformizer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.Noether.ord_pow_uniformizer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.Noether.ord_eq_addVal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.Noether.ord_ne_top_of_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.Noether.genOrd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.Noether.genOrd_frame' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.Noether.genOrd_smul_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.Noether.genOrd_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.Noether.genOrd_equiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.Noether.tensorFrame' depends on axioms: [propext, Quot.sound]
+'ArithCoh.Deligne.Noether.tensorFrame_apply' depends on axioms: [propext, Quot.sound]
+'ArithCoh.Deligne.Noether.genOrd_tensor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.Noether.lineOrd_normOf_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.Noether.lineOrd_pairDetGDiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit_code: 0
+
+## source scan: grep -nwE sorry|admit|axiom|unsafe|implemented_by|native_decide (lines containing #print axioms removed)
+(no matches)

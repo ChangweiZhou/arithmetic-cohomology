@@ -347,6 +347,27 @@ sibling `FaltingsHodgeFibreConnectedDischarge.lean`) on `claude/gifted-allen-66n
 
 Same receipt/audit as N13-node.
 
+### N12-ORD: framework item 1 and the algebraic core of item 3 (proved)
+
+Receipt `verification/universal_weierstrass/RECEIPT_2026-10-31_N12ORD_orders.txt`, audit
+`Verification/DeligneN12ORDAudit.lean` (29 declarations, axioms ⊆ [propext, Classical.choice, Quot.sound]).
+
+| statement | Lean name | file |
+|---|---|---|
+| PID `R`, `f` injective endo of finite free `M`: `ℓ_R(M/fM) = ord_R(det f)` (Smith normal form) | `length_quotient_range_eq_ord_det` | Noether/OrdDet.lean |
+| finite free `R`-algebra `A`, `a` non-zero-divisor: `ord_R(N_{A/R} a) = ℓ_R(A/aA)` | `ord_norm_eq_length` | same |
+| colengths add under composition (`g` injective) | `length_coker_comp` | same |
+| order of a section `lineOrd s = ℓ(L/Rs)`, of a morphism `homOrd f = ℓ(L'/fL)`; frame formulas, iso-invariance, `homOrd (g∘f) = homOrd f + homOrd g`, `homOrd e = 0` | `lineOrd_frame`, `lineOrd_equiv`, `homOrd_frame`, `homOrd_comp`, `homOrd_equiv` | Noether/OrdLine.lean |
+| DVR: `ord ϖ = 1`, `ord ϖⁿ = n`, `ord = v` on `R∖0`, finite | `ord_uniformizer`, `ord_pow_uniformizer`, `ord_eq_addVal`, `ord_ne_top_of_ne_zero` | same |
+| generic isomorphisms `ϖ^{-n}f` of lines over a DVR: `genOrd f n = ℓ(L'/fL) − n`; independent of the representative, additive under `∘` and `⊗`, `0` on isomorphisms | `genOrd_smul_pow`, `genOrd_comp`, `genOrd_tensor`, `genOrd_equiv` | same |
+| norm line `N_{A/R}(M)` (Deligne §6.1) of a framed `M`: `lineOrd N(a·τ1) = ℓ_R(A/aA)` | `lineOrd_normOf_smul` | Noether/OrdPairing.lean |
+| a section `φ` of `⟨𝒪(D), M⟩` (`pairDet`) sent by `pairDetGDiv` (and an identification with `N_{A/R}(V)`) to `N(a·τ1)` has `lineOrd φ = ℓ_R(A/aA)` | `lineOrd_pairDetGDiv` | same |
+
+Reading of the last row: `A = 𝒪_D` (`D` horizontal), `V = 𝒪(Y)|_D` framed by `t⁻¹`; the canonical
+section `1 = t·t⁻¹` of `𝒪(Y)` gives a section of `⟨𝒪(D), 𝒪(Y)⟩` of order `ℓ(𝒪_D/t) = (Y·D)`.
+**Not proved here**: that the identification `e` and the frame exist for a vertical `Y` on an
+actual regular model, and `(Y·D) = deg(𝒪(D)|_Y)` (surface intersection theory, item 2).
+
 ### N12 — what remains open
 
 1. **The order formula** `ord_{Δ_j}(comparison) = c_j + Y²` near a generic point of Δ_j:
