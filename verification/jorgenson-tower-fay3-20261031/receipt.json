@@ -1,0 +1,27 @@
+{
+ "slug": "tower-fay3",
+ "date": "20261031",
+ "base": "c7a1ef4ad7e52e397f8be7b5f643bf4112c44d73",
+ "scope": "Route D data layer: TowerFay3 with radial avoidance and the smooth exactness relation (S1) relative to the marking; planar Poincare lemma; (S1) on the tower torus; torus base case with explicit arcs; step and synchronized tower given StepExact and StepRadial.",
+ "hypotheses": "StepExact (gluing lemma), StepRadial (propagation of radial avoidance), genus of torusAtlasR.",
+ "audit_command": "lake env lean Verification/JorgensonTowerFay3Audit.lean",
+ "sources": {
+  "RequestProject/Jorgenson/Degeneration/TowerFay3Data.lean": "a478ee21f4be098fe1c2c7902589f28176b87481fc1fe6547672014193173a5d",
+  "RequestProject/Jorgenson/Degeneration/TowerFay3Poincare.lean": "144c6351a663946a6c4906a9b5c3c2d6569dce66c60b0eb1607c035d2a36492d",
+  "RequestProject/Jorgenson/Degeneration/TowerFay3Torus.lean": "ceafcc41c94040af73af8047e237d8db3e57368e0c85e6a066c04fa291bf45ed",
+  "RequestProject/Jorgenson/Degeneration/TowerFay3TorusExact.lean": "a2774a99edd7972528be96c7b3dce2963b1a15553c0b923e6029e7cdfa865f3e",
+  "Verification/JorgensonTowerFay3Audit.lean": "f7881f1e69d3edcf3ea789e27e8e0e3f5540b5ca9a5bb851341043cf8e8c559e"
+ },
+ "axiom_gate": {
+  "gate": "listed_axiom_receipts",
+  "expected_count": 23,
+  "observed_count": 23,
+  "missing": {},
+  "unexpected": {},
+  "violations": [],
+  "lean_errors": false,
+  "passed": true,
+  "scope": "Only declarations explicitly listed in the audit source."
+ },
+ "passed": true
+}
