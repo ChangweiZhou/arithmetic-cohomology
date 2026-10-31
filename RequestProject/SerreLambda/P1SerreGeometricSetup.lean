@@ -4,6 +4,7 @@ public import RequestProject.SerreLambda.P1SerreLambdaNormalization
 public import RequestProject.SerreLambda.ArithmeticSerreTarget
 public import RequestProject.Projective.P1Fiber
 public import RequestProject.Projective.CanonicalGeometryComparison
+public import RequestProject.PNSerreDuality.Canonical
 
 /-!
 # Concrete P¹ geometry and the residue finite-model coordinates
