@@ -173,6 +173,30 @@ The audit is `AxRiemann1.lean`: 58 declarations, standard axioms only.
 
 Still open: R4/R7 (AJ(D_e) = e − κ₀), and then R8–R12. See RIEMANN_THEOREM_PLAN.md §5.
 
+**Update (phase 3): item 1 is DONE.** Layers R4, R7, R8, R9a, R9, R10, R11 and R12 are built, in eight
+new files `RequestProject/Theta/Support/Riemann{ZeroSumConst,ZeroSumMix,ParamInt,ZeroSumLift,Reduced,ThetaSubW,WSubTheta,Assembly}.lean`.
+There is no `sorry` and no `axiom`; the audit `AxRiemann3.lean` shows the standard three axioms only.
+The deliverables, in `RiemannAssembly.lean`, are stated verbatim on the frozen targets:
+
+```lean
+theorem NondegChainMarking.riemannClassical (m : NondegChainMarking S κ) (p₀ : M)
+    (hg : 0 < genus S) : m.RiemannClassical p₀
+theorem NondegChainMarking.riemannVanishingMult {m : NondegChainMarking S κ} {p₀ : M}
+    (h : m.RiemannClassical p₀) : RiemannVanishingMult h
+theorem NondegChainMarking.riemannConstant_eq_riemannConst₀ {m} {p₀} (h : m.RiemannClassical p₀) :
+    riemannConstant h = m.riemannConst₀ p₀
+theorem xSigma_riemannClassical [hConnected : PreconnectedSpace (ComplexRationalPoint C σ)]
+    {κ : Type w} [Fintype κ] [DecidableEq κ]
+    (m : NondegChainMarking (complexFibrePartitionHolAtlas C σ hSmooth P) κ)
+    (p₀ : ComplexRationalPoint C σ) (hg : 0 < genus (complexFibrePartitionHolAtlas C σ hSmooth P)) :
+    m.RiemannClassical p₀
+theorem xSigma_riemannVanishingMult [hConnected : PreconnectedSpace (ComplexRationalPoint C σ)] … 
+    (h : m.RiemannClassical p₀) : NondegChainMarking.RiemannVanishingMult h
+```
+
+The general theorems hold on any compact, Hausdorff, preconnected `M` with a finite holomorphic atlas.
+The `RiemannVanishingMult` statement needs no genus hypothesis, because `h` forces `0 < genus S`.
+
 **Scope flag:** `RiemannClassical` is false in genus 0 (`not_riemannClassical_of_genus_eq_zero`). The
 deliverable is therefore `riemannClassical (hg : 0 < genus S)`.
 
@@ -499,6 +523,5 @@ Not vendored: target 3 (dropped). `MetricDefectBridge_*` (D05 context) is Mathli
 1. **6c** `FaltingsEllipticPrintedGreenExpansion`: closest to our existing Kronecker-row work; self-contained.
 2. **6a** analytic RR at g = 0: small, and their genus-free jump lemmas do most of the work. Their RR files are already vendored and built.
 3. **2** uniformization data at g = 1: medium. It uses (6a)-style RR at g = 1 and our torus Liouville pattern.
-4. **5** L6 and **1** Riemann's theorem / vanishing: large. Item 1 also blocks our own `hVF`, so it is shared work.
-   Coordinate before starting.
+4. **5** L6: large. (**1**, Riemann's theorem / vanishing, is done; see the phase 3 update in §1.)
 5. **4** D05: needs a pinned statement from Faltings first.

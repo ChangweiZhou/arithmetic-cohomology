@@ -333,14 +333,14 @@ On X_σ the instances come from the local ones of `FaltingsThetaPic.lean` (`comp
 | R1, R1′ | 0.6k | — | **done** |
 | R2 | 0.2k + 0.5–1k | low | **done** |
 | R3 | 1–2k | medium | **done** (0.35k) |
-| R4 | 1.5–3k | medium–high | |
+| R4 | 1.5–3k | medium–high | **done** (0.4k, `RiemannParamInt`, plus the tube lemma) |
 | R5 | 1.5–3k | medium | **done** (0.45k) |
 | R6 | 1–2k | medium | **done** (1.3k) |
-| R7 | 1.5–3k | high | |
-| R8 | 0.3k | low | |
-| R9a, R9 | 2–4k | medium | |
-| R10 | 2–4k | high | |
-| R11, R12 | 0.6–1k | low | |
+| R7 | 1.5–3k | high | **done** (1.3k) |
+| R8 | 0.3k | low | **done** (0.03k) |
+| R9a, R9 | 2–4k | medium | **done** (0.3k) |
+| R10 | 2–4k | high | **done** (0.7k, with R10a) |
+| R11, R12 | 0.6–1k | low | **done** (0.2k) |
 | **total** | **13–27k** | | |
 
 **Hardest analytic steps:**
@@ -409,3 +409,63 @@ This is how the R12 signatures above are written. `riemannConstant h` is then id
   * integration by parts for `∫ ∂̄χ · H′`.
 * Then `isPreconnected_goodSet` gives `AJ(D_e) = [e] − κ₀`, and R8 (Jacobi inversion) follows from
   `dense_goodSet` and compactness.
+
+## 6. Progress (phase 3, 2026-10-31): **Riemann's theorem is proved**
+
+**All layers R4–R12 are done**, in 2.85k lines across eight new files. The targets are proved verbatim, on the abstract atlas and on X_σ, in
+the final form required by the Faltings session. There is no `sorry` and no `axiom`. The audit
+`AxRiemann3.lean` covers every declaration of the eight new modules (fully qualified `#print axioms`)
+and shows `[propext, Classical.choice, Quot.sound]` only.
+
+### Final statements (`RiemannAssembly.lean`)
+
+```lean
+-- any compact, Hausdorff, preconnected M with S : FiniteHolAtlas M
+theorem NondegChainMarking.riemannClassical (m : NondegChainMarking S κ) (p₀ : M)
+    (hg : 0 < genus S) : m.RiemannClassical p₀
+theorem NondegChainMarking.genus_pos_of_riemannClassical (h : m.RiemannClassical p₀) : 0 < genus S
+theorem NondegChainMarking.riemannConstant_eq_riemannConst₀ (h : m.RiemannClassical p₀) :
+    riemannConstant h = m.riemannConst₀ p₀
+theorem NondegChainMarking.riemannVanishingMult (h : m.RiemannClassical p₀) : RiemannVanishingMult h
+-- X_σ (local instances as in FaltingsThetaPic.lean)
+theorem xSigma_riemannClassical [hConnected : PreconnectedSpace (ComplexRationalPoint C σ)]
+    {κ : Type w} [Fintype κ] [DecidableEq κ]
+    (m : NondegChainMarking (complexFibrePartitionHolAtlas C σ hSmooth P) κ)
+    (p₀ : ComplexRationalPoint C σ)
+    (hg : 0 < genus (complexFibrePartitionHolAtlas C σ hSmooth P)) : m.RiemannClassical p₀
+theorem xSigma_riemannVanishingMult [hConnected : PreconnectedSpace (ComplexRationalPoint C σ)]
+    {κ : Type w} [Fintype κ] [DecidableEq κ] {m} {p₀} (h : m.RiemannClassical p₀) :
+    NondegChainMarking.RiemannVanishingMult h
+```
+
+### Files and main results
+
+| layer | file | main results |
+|---|---|---|
+| R7 (abstract), R8 | `RiemannZeroSumConst.lean` | `zeroSumDefect`, `HasZeroSumLift` (holomorphic local lift of `e ↦ AJ(D_e)` with `DT(e₀) = id`), `HasZeroSumLift.hasFDerivAt_of_mem` (two lifts differ by a locally constant lattice vector), **`exists_ajSum_zeroDivisor_eq`** (lifts everywhere ⇒ `AJ(D_e) = [e] − κ₀`, via `isPreconnected_goodSet`), `continuous_ajSum`, **`jacobi_inversion_of_ajSum_zeroDivisor`** (dense `U` + compact image) |
+| R7 (Stokes) | `RiemannZeroSumMix.lean` | `corrDensityMix`, **`sum_corrDensityMix_eq`** (`∫_M ∂̄G_k∧ω_j = −π δ_{jk}`), `cutDensityMix`, `localDbar_F_mul_mix`, `sum_integral_cutDensityMix`, `integral_cutDensityMix_chart`, **`sum_integral_localDbar_logDeriv_mix`** (`Σ_q ∫ ∂̄χ_q ω_j ∂_k log θ(L_q − e) = −π δ_{jk}`) |
+| R4 (planar) | `RiemannParamInt.lean` | `continuous_smul_of_continuousAt_tsupport`, **`hasFDerivAt_integral_mul_comp_sub`** (differentiation under a cutoff integral), `localDel`, **`integral_localDbar_mul_deriv_eq_zero`** (`∫ ∂̄χ F′ = 0`, via `∂̄χ∂F = ∂(F∂̄χ) − ∂̄(F∂χ)`), `fderiv_thetaW_apply`, **`contDiff_thetaW`**/`contDiff_riemannTheta` (θ is `C^∞`, no Hartogs), **`fderiv_fderiv_riemannTheta_symm`**, **`fderiv_thetaLogDeriv_symm`** |
+| R4, R7 | `RiemannZeroSumLift.lean` | `ZeroDisc.inner`, **`eventually_thetaZeros_subset`** (tube lemma), `mem_ball_half_of_theta_eq_zero`, `tubeSet`, `zerosIn`, `integral_localDbar_L_logDeriv` (argument principle per disc), `ajSum_zeroDivisor_eq_sum`, `zeroSumFin`, **`mk_zeroSumFin`** (bookkeeping), `zeroSumT` (integral form), `zeroSumT_eq`, `mk_zeroSumT`, `hasFDerivAt_integral_gW`, `differentiableAt_zeroSumT`, `ZeroDisc.sum_integral_gW_fderiv`, **`hasFDerivAt_zeroSumT`** (`DT(e₀) = id`), **`hasZeroSumLift`**, `riemannConst₀`, **`ajSum_zeroDivisor`** (`AJ(D_e) = [e] − κ₀`), **`jacobi_inversion`** |
+| R10a, R11 | `RiemannReduced.lean` | `locSum` (weighted local sums), `locSum_eq`, `hasFDerivAt_locSum`, `card_thetaZeros_eq_sum`, `cntIn`, **`eventually_cntIn_eq`** (Hurwitz), `nZeros`, **`exists_reduced`** (max-distinct-zeros + rank argument `id = Σ_q n_q ω(c_q) ⊗ Da_q`), **`theta_stabilizer`** |
+| R9a, R9 | `RiemannThetaSubW.lean` | `infinite_of_isOpen_nonempty`, `forall_abelJacobi_add_mem_of_isOpen`, `sgnJ`, `sgnSum`, **`forall_sgnSum_mem_of_box`** (identity theorem on `M^ι`), `dense_sgnSum_not_mem`, `exists_ajSum_eq_add`, **`theta_subset_W`** (Mumford's minimal-`s` argument) |
+| R10 | `RiemannWSubTheta.lean` | `zerosIn_eq_singleton`, **`exists_box`** (local inverse of `Ψ(z) = Σ_q L_q(z_q)` near a reduced `e`, via `ContDiffAt.toOpenPartialHomeomorph`), **`W_subset_theta`**, **`riemann_theorem_const`** (`Θ = W_{g−1} + κ₀`) |
+| R12 | `RiemannAssembly.lean` | the final statements above |
+
+### Deviations from the plan (simplifications)
+
+* **R7.** The derivative `DT = id` is computed only at the *centre* `e₀` of the discs, where the R6 discs
+  apply verbatim. At other points of the tube, `DT = id` follows because two local lifts differ by a
+  locally constant lattice vector (`HasZeroSumLift.hasFDerivAt_of_mem`). So no off-centre Stokes is needed.
+* **R4.** `∂_e (f′/f) = −∂_z (∂_k θ/θ)(L − e)` uses `second_derivative_symmetric`. That only needs `Dθ` to be
+  differentiable, which follows from `θ ∈ C^∞` (`contDiff_thetaW`, by induction through weighted theta series).
+* **R10/R11.** `exists_reduced` reuses the R7 machinery with general weights (`locSum`). The trivial
+  stabiliser then needs only a reduced divisor, together with R6 and R7.
+* **R9a** is proved for an arbitrary finite index type with signs. R9 uses `ι = Fin s ⊕ Fin s`; R10 uses
+  `ι = {q : Z // q ≠ q₀}`.
+
+### Next steps
+
+* None for the frozen targets. Optional cleanups: deduplicate `card_thetaZeros_eq_sum` against the
+  bookkeeping in `mk_zeroSumFin`, and express `zeroSumT` through `locSum`.
+* The Faltings side can now discharge every `RiemannClassical`/`RiemannVanishingMult` hypothesis on X_σ
+  with `xSigma_riemannClassical` and `xSigma_riemannVanishingMult` (needs `0 < genus`).
