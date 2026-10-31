@@ -268,7 +268,8 @@ theorem faltingsTheorem5a (hg : 2 ≤ g) (hmin : FaltingsModuliMinimal N X)
     have h := faltingsHodge_fibreShift_square
       (ArakelovPairingSpec.actual X.C₀ X.regular X.dim X.smooth (N.P K X) (N.A K X) X.connected)
       (N.omegaHat K X) w₀ (q : ℝ)
-    change _ = _ + 2 * (q : ℝ) * (w₀.mult : ℝ) * faltingsHodgeDeg X (N.omegaHat K X) at h
+    change (faltingsModuliPairing N X).pair _ _ = (faltingsModuliPairing N X).pair _ _ +
+      2 * (q : ℝ) * (w₀.mult : ℝ) * faltingsHodgeDeg X (N.omegaHat K X) at h
     rw [h, hdegω]; ring
   have hpos := hsq ▸ hq
   obtain ⟨In⟩ := hIn (q : ℝ) hpos

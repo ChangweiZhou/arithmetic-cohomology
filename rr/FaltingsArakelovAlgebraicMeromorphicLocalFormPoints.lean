@@ -50,6 +50,9 @@ variable {K : Type} [Field K] [NumberField K] (C : ProjectiveFlatRelativeCurve K
 
 local instance arakelovLFPTopology : TopologicalSpace (ComplexRationalPoint C σ) :=
   complexRationalPointTopology C σ
+local instance arakelovLFPSectionAlgebra (W : (complexFibre C σ).Opens) :
+    Algebra ℂ (ComplexFibreOpenSectionRing C σ W) :=
+  affineSectionAlgebra (complexFibreMap C σ) W
 
 /-- The chart coefficient at `Φ_y` of the pull-back of `b ∈ Γ(U, O)`. -/
 abbrev arakelovPullbackChartCoefficient (y : ComplexRationalPoint C σ) (U : C.X.Opens)
@@ -127,6 +130,92 @@ theorem arakelovPullbackChartCoefficient_unit (y : ComplexRationalPoint C σ) (U
   unfold AffineSchemePoint.sectionEvaluation
   exact ((hb.map ((complexFibreι C σ).appLE U (complexFibreι C σ ⁻¹ᵁ U) le_rfl).hom).map
     _).ne_zero
+
+/-- The chosen chart at `y` contains `y`. -/
+theorem arakelovChosenChart_mem (y : ComplexRationalPoint C σ) :
+    y.val default ∈ (complexFibreChosenChart C σ hSmooth y).affineOpen := by
+  have h := congrArg (fun q : ComplexRationalPoint C σ => q.val default)
+    (complexFibreChosenChart C σ hSmooth y).anchor
+  change ((complexFibreChosenChart C σ hSmooth y).center.val default).val = y.val default at h
+  exact h ▸ ((complexFibreChosenChart C σ hSmooth y).center.val default).property
+
+/-- Restricting a pulled-back section is pulling back to the smaller open. -/
+theorem arakelovAppLE_restrict {U : C.X.Opens} {V V' : (complexFibre C σ).Opens}
+    (hV : V ≤ complexFibreι C σ ⁻¹ᵁ U) (h : V' ≤ V) (π : Γ(C.X, U)) :
+    (complexFibre C σ).presheaf.map (homOfLE h).op ((complexFibreι C σ).appLE U V hV π) =
+      (complexFibreι C σ).appLE U V' (h.trans hV) π := by
+  have e := congrArg (fun φ => φ.hom π) (Scheme.Hom.appLE_map (complexFibreι C σ) hV (homOfLE h).op)
+  simpa only [CommRingCat.hom_comp, RingHom.comp_apply] using e
+
+/-- **Simple zero of a pulled-back uniformizer.** -/
+theorem arakelovUniformizer_chartCoefficient_simpleZero (y : ComplexRationalPoint C σ)
+    (U : C.X.Opens) (π : Γ(C.X, U)) (W : (complexFibre C σ).Opens) (hW : IsAffineOpen W)
+    (hWU : W ≤ complexFibreι C σ ⁻¹ᵁ U) (hyW : y.val default ∈ W)
+    (hI : (y.val).ker.ideal ⟨W, hW⟩ = Ideal.span {(complexFibreι C σ).appLE U W hWU π}) :
+    AnalyticAt ℂ (arakelovPullbackChartCoefficient C σ hSmooth y U π)
+        (arakelovGreenPoleChart C σ hSmooth y y) ∧
+      arakelovPullbackChartCoefficient C σ hSmooth y U π (arakelovGreenPoleChart C σ hSmooth y y) = 0 ∧
+      deriv (arakelovPullbackChartCoefficient C σ hSmooth y U π)
+        (arakelovGreenPoleChart C σ hSmooth y y) ≠ 0 := by
+  set g := arakelovPullbackChartCoefficient C σ hSmooth y U π
+  set z₀ := arakelovGreenPoleChart C σ hSmooth y y
+  set d := complexFibreChosenChart C σ hSmooth y
+  obtain ⟨a, b, hab, hya⟩ := exists_basicOpen_le_affine_inter d.isAffineOpen hW (y.val default)
+    ⟨arakelovChosenChart_mem C σ hSmooth y, hyW⟩
+  have hW'W : (complexFibre C σ).basicOpen a ≤ W := by
+    rw [hab]; exact (complexFibre C σ).basicOpen_le b
+  set W' := (complexFibre C σ).basicOpen a with hW'def
+  have i : W' ≤ d.affineOpen := (complexFibre C σ).basicOpen_le a
+  have hW'a : IsAffineOpen W' := d.isAffineOpen.basicOpen a
+  have hW'U : W' ≤ complexFibreι C σ ⁻¹ᵁ U := hW'W.trans hWU
+  set r := complexRationalPointLift C σ W' y hya
+  set ψ := complexFibrePrincipalChart C σ hSmooth y W' i a rfl r
+  have hz : z₀ ∈ ψ.target :=
+    complexFibrePrincipalChart_green_pole_mem_target C σ hSmooth y W' i a rfl r hya
+  set t := (complexFibreι C σ).appLE U W' hW'U π
+  letI : QuasiCompact y.val := ⟨fun V _ _ => (Set.toFinite (y.val ⁻¹' V)).isCompact⟩
+  have hI' : (y.val).ker.ideal ⟨W', hW'a⟩ = Ideal.span {t} := by
+    rw [← (y.val).ker.map_ideal (U := ⟨W', hW'a⟩) (V := ⟨W, hW⟩) hW'W, hI, Ideal.map_span,
+      Set.image_singleton]
+    exact congrArg (fun x => Ideal.span {x}) (arakelovAppLE_restrict C σ hWU hW'W π)
+  have hψy : ψ.symm z₀ = r :=
+    (complexRationalPointLift_eq C σ W' y hya (ψ.symm z₀)
+      (complexFibrePrincipalChart_symm_toGlobal_pole C σ hSmooth y W' i a rfl r hz)).symm
+  have hker : RingHom.ker (complexFibrePrincipalChartEvaluationAlgHom C σ hSmooth y W' i a rfl r
+      z₀).toRingHom = Ideal.span {t} := by
+    unfold complexFibrePrincipalChartEvaluationAlgHom
+    rw [hψy, affinePointEvaluation_ker_eq_sectionIdeal (complexFibreMap C σ) y.val ⟨W', hW'a⟩ r
+      (congrArg Subtype.val (complexRationalPointLift_inclusion C σ W' y hya))]
+    exact hI'
+  have hd := complexFibrePrincipalChart_deriv_ne_zero_of_point_ideal C σ hSmooth y W' i a rfl r z₀
+    hz t hker
+  set e := fun w => complexFibrePrincipalChartEvaluationAlgHom C σ hSmooth y W' i a rfl r w t
+  have heq : g =ᶠ[𝓝 z₀] e := by
+    filter_upwards [ψ.open_target.mem_nhds hz] with w hw
+    have hglob := complexFibrePrincipalChart_symm_toGlobal_eq_green C σ hSmooth y W' i a rfl r w hw
+    set p' := AffineSchemePoint.mapOfLE (complexFibreMap C σ) hW'U (ψ.symm w)
+    have hp' : ComplexFibreAffinePoint.toComplexRationalPoint C σ _ p' =
+        (arakelovGreenPoleChart C σ hSmooth y).symm w := by
+      rw [complexFibreAffinePoint_toGlobal_mapOfLE C σ hW'U (ψ.symm w)]; exact hglob
+    have hwT : w ∈ arakelovPullbackChartDomain C σ hSmooth y U := by
+      rw [arakelovPullbackChartDomain_eq]
+      refine ⟨complexFibrePrincipalChart_target_subset_green C σ hSmooth y W' i a rfl r hw, ?_⟩
+      show ((arakelovGreenPoleChart C σ hSmooth y).symm w).val default ∈ complexFibreι C σ ⁻¹ᵁ U
+      rw [← hp']
+      exact (p'.val default).property
+    change arakelovStructureSectionChartCoefficient C σ hSmooth y _ _ w = e w
+    rw [arakelovStructureSection_chartCoefficient_apply C σ hSmooth y _ _ w hwT p' hp']
+    change _ = complexFibrePrincipalChartEvaluationAlgHom C σ hSmooth y W' i a rfl r w t
+    rw [complexFibrePrincipalChartEvaluationAlgHom_apply, AffineSchemePoint.sectionEvaluation_mapOfLE]
+    exact congrArg _ (arakelovAppLE_restrict C σ le_rfl hW'U π)
+  have hea : AnalyticAt ℂ e z₀ :=
+    complexFibrePrincipalChartEvaluationAlgHom_analytic C σ hSmooth y W' i a rfl r t z₀ hz
+  have he0 : e z₀ = 0 := by
+    change t ∈ RingHom.ker
+      (complexFibrePrincipalChartEvaluationAlgHom C σ hSmooth y W' i a rfl r z₀).toRingHom
+    rw [hker]; exact Ideal.mem_span_singleton_self t
+  refine ⟨hea.congr heq.symm, heq.eq_of_nhds.trans he0, ?_⟩
+  rw [heq.deriv_eq]; exact hd
 
 end Chart
 
