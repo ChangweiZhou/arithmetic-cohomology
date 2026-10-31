@@ -1,0 +1,25 @@
+{
+ "slug": "collar-piece",
+ "date": "20261031",
+ "base": "684cf3aa2a360e15d658b42d047c0688f1dd6101",
+ "scope": "Combined collar lemma: AtlasPort form qt of a smooth collar-supported section = cylEnergy of the shifted cylinder frame (16|tau| <= 1). No-go: no closed form on any space has R = c * annulusDtNOp, because closed-form DtNs are coercive and annulusModeQuad is not (twist term); hence annulus_R_eq_smul_annulusDtNOp and ClosedSplitting.R_eq_add_smul_annulusDtNOp are vacuous.",
+ "hypotheses": "Repair needed: move the boundary twist to the outside piece, or weaken FormData coercivity to ker gamma; concrete Va, restriction and gluing not built.",
+ "audit_command": "lake env lean Verification/JorgensonCollarPieceAudit.lean",
+ "sources": {
+  "RequestProject/Jorgenson/Gluing/CollarDtNAnnulusPiece.lean": "24d5e47f59b18cefaafec5ab9d1e007fa3870e393ad0a4da7d049100c1be4f32",
+  "RequestProject/Jorgenson/Gluing/CollarDtNAnnulusPieceObstruction.lean": "1d682153472c9fe046c227894889f5e27eb6b6d76cb4c35f12e00a5f5c374fc0",
+  "Verification/JorgensonCollarPieceAudit.lean": "1cf1e7545d5cf6bcf9b8595adad2ad816e8bcf1beb96dc04b19b9f830fd7bf48"
+ },
+ "axiom_gate": {
+  "gate": "listed_axiom_receipts",
+  "expected_count": 26,
+  "observed_count": 26,
+  "missing": {},
+  "unexpected": {},
+  "violations": [],
+  "lean_errors": false,
+  "passed": true,
+  "scope": "Only declarations explicitly listed in the audit source."
+ },
+ "passed": true
+}

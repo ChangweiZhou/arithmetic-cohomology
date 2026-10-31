@@ -713,3 +713,10 @@ Sizes: S ≲ 1 day; M = a few days; L = 1–3 weeks; XL = beyond that.
 - **Intermediate target:** a version of Thm 3.13 that keeps only {Thm 1.2, Deligne 11.3, fixed-base classical data} as
   named inputs and discharges every analytic field of `OneNodeDegeneration`. Its critical path is
   7 → 8 → 12 → 13 → 14 → 15 → 16 → 17 (D4/D5 dominate).
+
+### Collar DtN: vacuity finding (2026-10-31)
+`Gluing/CollarDtNAnnulusPieceObstruction.lean` proves no closed form has `R = c • annulusDtNOp`
+(closed-form DtNs are coercive; `annulusModeQuad` is not, because of the boundary twist term
+(ν/4)·diag(1,−1)). So `annulus_R_eq_smul_annulusDtNOp` and
+`ClosedSplitting.R_eq_add_smul_annulusDtNOp` are vacuous and must not be used. Repair: weaken
+`FormData` coercivity to `ker γ` (preferred), or move the twist term to the outside piece.
