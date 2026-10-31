@@ -17,21 +17,25 @@ and the moves of rr/FaltingsLambdaWordMoves.lean:
 * `FaltingsLambdaMetric.N_word_independent`: the same against the norm `N (d, 0)` of
   λ(O(D)) (whose fixed word is `d.support.toList`).
 
-## Isolated inputs (Props; the research-scale step is the first one)
-* `FaltingsLambdaHorizontalSwap` (two-step coherence and reciprocity): for two distinct
-  horizontal primes a ≠ b, inserting b after a equals inserting a after b, transported
-  along the head swap. This is Faltings' "G(P, Q) = G(Q, P)" (p. 396). The point-level
+## Isolated inputs (Prop structures; the research-scale step is the first one)
+* `FaltingsLambdaWordSwapIsometry S` (two-step coherence and reciprocity): for two distinct
+  horizontal primes a ≠ b, the norm of b :: a :: t transported along the head swap is the
+  norm of a :: b :: t. By `insertH`, this is `ins_b ∘ ins_a = swap^* ∘ ins_a ∘ ins_b` for
+  the signed power insertions: Faltings' "G(P, Q) = G(Q, P)" (p. 396). The point-level
   two-order statement for two distinct complex points is built
   (`ActualAnalyticGreenNormInterchange.pointDownNorm_two_order`, from
-  `complexFibreMultiplicativeGreen_reciprocity`); what is open is its lift to signed powers
+  `complexFibreMultiplicativeGreen_reciprocity`). What is open is its lift to signed powers
   of horizontal primes with several complex points each, through the positive
   cancellation, the ordered point-insertion isomorphisms and the tail Green cores (roadmap
   estimate 5–20k lines).
-* `FaltingsLambdaHorizontalLiftNatural` (naturality of the horizontal head insertion in the
-  tail): for a horizontal prime a and a move E : Tail[d, l]_w ≅ Tail[d, m]_w,
-  `ins_a (E^* η) = (lift a E)^* (ins_a η)`. It needs that moves are isometries of the
-  point-fibre Green cores at the points of a, and the naturality of the twist-down /
-  positive-cancellation isomorphisms and of `originalTensorPullbackIso` in the tail.
+* `FaltingsLambdaWordLiftNatural S` (naturality of the horizontal head insertion in the
+  tail): a move E below a horizontal head a that is an isometry for the words stays one
+  after inserting a (by `insertH`: `ins_a (E^* η) = (lift a E)^* (ins_a η)` at η = word).
+  It needs the moves to be isometries of the point-fibre Green cores at the points of a,
+  and the naturality in the tail of the twist-down / positive-cancellation isomorphisms
+  and of `originalTensorPullbackIso`.
+Both are stated for one d3 metric S; the words, hence both statements, depend only on the
+base norm ν0 (`FaltingsLambdaMetric.word_eq`).
 
 ## Scope
 * Horizontal letters with coefficient 0 are excluded from the words (they would be
@@ -118,23 +122,15 @@ theorem faltingsLambdaWord_drop_isometry
 
 local notation "Sys" => faltingsLambdaWordSystem C hregular hdim w
 
-/-- The drop hypothesis of the generic theorem (proved). -/
-theorem faltingsLambdaWord_drop_isometry'
-    {ν0 : PK (CL (SheafOfModules.unit C.X.ringCatSheaf))}
-    (S : FaltingsLambdaMetric C hregular hdim hSmooth w Pw Aw hCw ν0)
-    (d : (faltingsLambdaPrime%) C →₀ ℤ) (a : Prime) (t : List Prime)
-    (h : (Sys d).droppable a) (x : pointLambda C w.embedding (CL (Tail[d, a :: t]))) :
-    (S.word d t).val ((Sys d).ev ((Sys d).drop a t h) x) = (S.word d (a :: t)).val x :=
-  faltingsLambdaWord_drop_isometry C hregular hdim hSmooth w Pw Aw hCw S d a t h x
-
 /-- **Head swaps of horizontal primes are isometries (research-scale input of T1-W).**
 For two distinct horizontal primes a ≠ b, the norm of the word b :: a :: t, transported
 along the actual head swap, is the norm of a :: b :: t. By the d3 field `insertH` this is the
 two-step coherence `ins_b ∘ ins_a = swap^* ∘ ins_a ∘ ins_b` of the signed power insertions,
 Faltings' "G(P, Q) = G(Q, P)" (p. 396). -/
-def FaltingsLambdaWordSwapIsometry {ν0 : PK (CL (SheafOfModules.unit C.X.ringCatSheaf))}
-    (S : FaltingsLambdaMetric C hregular hdim hSmooth w Pw Aw hCw ν0) : Prop :=
-  ∀ (d : (faltingsLambdaPrime%) C →₀ ℤ) (a b : Prime) (t : List Prime),
+structure FaltingsLambdaWordSwapIsometry
+    {ν0 : PK (CL (SheafOfModules.unit C.X.ringCatSheaf))}
+    (S : FaltingsLambdaMetric C hregular hdim hSmooth w Pw Aw hCw ν0) : Prop where
+  swap : ∀ (d : (faltingsLambdaPrime%) C →₀ ℤ) (a b : Prime) (t : List Prime),
     ¬ (Sys d).droppable a → ¬ (Sys d).droppable b → a ≠ b →
     ∀ x, (S.word d (b :: a :: t)).val ((Sys d).ev ((Sys d).swap a b t) x) =
       (S.word d (a :: b :: t)).val x
@@ -143,9 +139,10 @@ def FaltingsLambdaWordSwapIsometry {ν0 : PK (CL (SheafOfModules.unit C.X.ringCa
 a and a move E : Tail[d, l]_w ≅ Tail[d, m]_w that is an isometry for the words, its lift
 below a is an isometry for the words a :: l, a :: m. By `insertH` this is
 `ins_a (E^* η) = (lift a E)^* (ins_a η)` at η = word d m. -/
-def FaltingsLambdaWordLiftNatural {ν0 : PK (CL (SheafOfModules.unit C.X.ringCatSheaf))}
-    (S : FaltingsLambdaMetric C hregular hdim hSmooth w Pw Aw hCw ν0) : Prop :=
-  ∀ (d : (faltingsLambdaPrime%) C →₀ ℤ) (a : Prime) {l m : List Prime}
+structure FaltingsLambdaWordLiftNatural
+    {ν0 : PK (CL (SheafOfModules.unit C.X.ringCatSheaf))}
+    (S : FaltingsLambdaMetric C hregular hdim hSmooth w Pw Aw hCw ν0) : Prop where
+  lift : ∀ (d : (faltingsLambdaPrime%) C →₀ ℤ) (a : Prime) {l m : List Prime}
     (E : (Sys d).Mor l m), ¬ (Sys d).droppable a → (Sys d).IsMove E →
     (∀ x, (S.word d m).val ((Sys d).ev E x) = (S.word d l).val x) →
     ∀ y, (S.word d (a :: m)).val ((Sys d).ev ((Sys d).lift a E) y) =
@@ -163,9 +160,9 @@ theorem move_isometry {ν0 : PK (CL (SheafOfModules.unit C.X.ringCatSheaf))}
     (d : (faltingsLambdaPrime%) C →₀ ℤ) {l m : List Prime} {E : (Sys d).Mor l m}
     (hE : (Sys d).IsMove E) (x : pointLambda C w.embedding (CL (Tail[d, l]))) :
     (S.word d m).val ((Sys d).ev E x) = (S.word d l).val x :=
-  WordMoveSystem.IsMove.preserves (Sys d) (fun l => (S.word d l).val) (hSW d)
-    (faltingsLambdaWord_drop_isometry' C hregular hdim hSmooth w Pw Aw hCw S d)
-    (fun a _ _ e ha he ih => hNAT d a e ha he ih) hE x
+  WordMoveSystem.IsMove.preserves (Sys d) (fun l => (S.word d l).val) (hSW.swap d)
+    (faltingsLambdaWord_drop_isometry C hregular hdim hSmooth w Pw Aw hCw S d)
+    (fun a _ _ e ha he ih => hNAT.lift d a e ha he ih) hE x
 
 /-- **Word independence of the per-place norms (T1-W), under the two isolated inputs.**
 For two duplicate-free words l, m covering the support of d, whose horizontal letters have
@@ -185,8 +182,8 @@ theorem word_independent {ν0 : PK (CL (SheafOfModules.unit C.X.ringCatSheaf))}
   have hlm : ∀ a, ¬ (Sys d).droppable a → (a ∈ l ↔ a ∈ m) := fun a ha =>
     ⟨fun h => hcm a (hhl a h (not_not.mp ha)), fun h => hcl a (hhm a h (not_not.mp ha))⟩
   obtain ⟨n, e, f, he, hf, -, -, h⟩ := (Sys d).word_independent (fun l => (S.word d l).val)
-    (hSW d) (faltingsLambdaWord_drop_isometry' C hregular hdim hSmooth w Pw Aw hCw S d)
-    (fun a _ _ e ha he ih => hNAT d a e ha he ih) hl hm hlm
+    (hSW.swap d) (faltingsLambdaWord_drop_isometry C hregular hdim hSmooth w Pw Aw hCw S d)
+    (fun a _ _ e ha he ih => hNAT.lift d a e ha he ih) hl hm hlm
   exact ⟨n, e, f, he, hf, h⟩
 
 /-- **Word independence against λ(O(D)) (T1-W).** The norm `N (d, 0)` on λ(O(D)) (fixed

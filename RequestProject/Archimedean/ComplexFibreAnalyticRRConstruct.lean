@@ -94,7 +94,10 @@ theorem complexFibreRRTailForms_pairing
   refine Finset.sum_congr rfl fun a _ => ?_
   congr 1
   funext w
-  change t.val _ w * (localDbar _ w * (u _ w * _)) = localDbar _ w * (_ * (u _ w * t.val _ w))
+  change t.val (dat.chart a.val) w * (localDbar (dat.cutoff a.val) w *
+      (u (dat.chart a.val) w * complexFibreRRTailAt dat c a w)) =
+    localDbar (dat.cutoff a.val) w * (complexFibreRRTailAt dat c a w *
+      (u (dat.chart a.val) w * t.val (dat.chart a.val) w))
   ring
 
 variable (hc : c ∈ LinearMap.ker (complexFibreRRObstruction dat))
@@ -127,9 +130,15 @@ theorem complexFibreRRsc_localDbar {j : I} {z : ℂ} (hz : z ∈ (φ j).target) 
     exact complexFibreOriginalLineCoefficient_eq_representative C σ hSmooth O s j hw
   have h1 := complexFibreOriginalLineDbarCoefficient_eq_representative C σ hSmooth O s j hz
   have h2 : complexFibreOriginalFormCoefficient C σ hSmooth O
-      (complexFibreOpenLineDbar C σ hSmooth O ⊤ s) j z = _ := rfl
-  rw [complexFibreOriginalFormCoefficient_dbar, h1, hs, ComplexFibreRRChartForms.form,
-    complexFibreRR_originalFormCoefficient_sum] at h2
+      (complexFibreOpenLineDbar C σ hSmooth O ⊤ s) j z =
+      ∑ a : D.support, complexFibreOriginalFormCoefficient C σ hSmooth O
+        (complexFibreMLChartForm C σ hSmooth (dat.chart a.val)
+          ((complexFibreRRTailForms dat c).coeff a) ((complexFibreRRTailForms dat c).smooth a)
+          ((complexFibreRRTailForms dat c).compact a) ((complexFibreRRTailForms dat c).supp a))
+        j z := by
+    rw [hs, ComplexFibreRRChartForms.form, complexFibreRR_originalFormCoefficient_sum]
+    rfl
+  rw [complexFibreOriginalFormCoefficient_dbar, h1] at h2
   rw [complexFibreRR_localDbar_congr he, h2]
   refine Finset.sum_congr rfl fun a _ => ?_
   rw [complexFibreMLChartForm_coefficient, if_pos hz]

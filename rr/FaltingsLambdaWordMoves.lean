@@ -58,13 +58,12 @@ local notation "CL" => complexLine C w.embedding
 
 /-! ### Determinant transport on `pointLambda` -/
 
-/-- Determinant transport, typed on `pointLambda`. -/
+/-- Determinant transport, typed on `pointLambda` (as an equivalence of the determinant
+lines; it is ℂ-linear, being `determinantEquiv`). -/
 def faltingsLambdaWordDet {A B : (complexFibre C w.embedding).Modules} (E : A ≅ B) :
-    pointLambda C w.embedding A ≃ₗ[ℂ] pointLambda C w.embedding B where
+    pointLambda C w.embedding A ≃ pointLambda C w.embedding B where
   toFun x := determinantEquiv (φw) E x
   invFun y := (determinantEquiv (φw) E).symm y
-  map_add' x y := map_add (determinantEquiv (φw) E) x y
-  map_smul' c x := map_smul (determinantEquiv (φw) E) c x
   left_inv x := (determinantEquiv (φw) E).symm_apply_apply x
   right_inv y := (determinantEquiv (φw) E).apply_symm_apply y
 
@@ -146,7 +145,7 @@ def faltingsLambdaWordSystem :
   Mor l m := CL (Tail[d, l]) ≅ CL (Tail[d, m])
   idm _ := Iso.refl _
   comp e f := e ≪≫ f
-  ev E := (faltingsLambdaWordDet C w E).toEquiv
+  ev E := faltingsLambdaWordDet C w E
   ev_idm _ x := faltingsLambdaWordDet_refl_apply C w _ x
   ev_comp e f x := faltingsLambdaWordDet_trans_apply C w e f x
   droppable := faltingsLambdaWordDroppable C

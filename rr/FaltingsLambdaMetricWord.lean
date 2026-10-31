@@ -6,12 +6,13 @@ import FaltingsLambdaWordIndependence
 (rr/FaltingsIfaceLambdaMetric.lean, not edited) by one field, `anyWord`: the norm `N (d, 0)`
 on λ(O(D)) at the place w is the insertion norm of ANY duplicate-free word l covering the
 support of d (horizontal letters with nonzero coefficient; vertical letters arbitrary),
-transported by canonical moves (`FaltingsLambdaWordIsMove`, rr/FaltingsLambdaWordMoves.lean).
+transported by canonical moves (`IsMove` of `faltingsLambdaWordSystem`,
+rr/FaltingsLambdaWordMoves.lean).
 In d3 this held only for the fixed word `d.support.toList` (field `fixedWord`).
 
 ## Results
 * `FaltingsLambdaMetric.toWord`: every d3 metric is word independent, under the two
-  isolated inputs `FaltingsLambdaHorizontalSwap` and `FaltingsLambdaHorizontalLiftNatural`
+  isolated inputs `FaltingsLambdaWordSwapIsometry` and `FaltingsLambdaWordLiftNatural`
   (rr/FaltingsLambdaWordIndependence.lean);
 * `faltingsLambdaFoldMetricWord`: the instance (the signed insertion fold), under the same
   two inputs;
@@ -62,6 +63,7 @@ variable (w : InfinitePlace K)
   (hCw : PreconnectedSpace (ComplexRationalPoint C w.embedding))
 local notation "CL" => complexLine C w.embedding
 local notation "PK" => FiniteSignedNormCore.actualRRNormPacket C w.embedding
+local notation "Sys" => faltingsLambdaWordSystem C hregular hdim w
 
 /-- **d3 in any-word form.** A d3 metric whose norm on λ(O(D)) is the insertion norm of
 every admissible word, through canonical moves. -/
@@ -69,20 +71,17 @@ structure FaltingsLambdaMetricWord (ν0 : PK (CL (SheafOfModules.unit C.X.ringCa
     extends FaltingsLambdaMetric C hregular hdim hSmooth w Pw Aw hCw ν0 where
   anyWord : ∀ (d : (faltingsLambdaPrime%) C →₀ ℤ) (l : List Prime), l.Nodup →
     (∀ p, d p ≠ 0 → p ∈ l) → (∀ p ∈ l, (C.f p.1).asIdeal = ⊥ → d p ≠ 0) →
-    ∃ (n : List Prime) (e : CL (Tail[d, l]) ≅ CL (Tail[d, n]))
-      (f : CL (Tail[d, d.support.toList]) ≅ CL (Tail[d, n])),
-      FaltingsLambdaWordIsMove C hregular hdim w d e ∧
-      FaltingsLambdaWordIsMove C hregular hdim w d f ∧
-      ∀ x, N (d, 0) ((faltingsLambdaWordDet C w f).symm (faltingsLambdaWordDet C w e x)) =
-        (word d l).val x
+    ∃ (n : List Prime) (e : (Sys d).Mor l n) (f : (Sys d).Mor d.support.toList n),
+      (Sys d).IsMove e ∧ (Sys d).IsMove f ∧
+      ∀ x, N (d, 0) (((Sys d).ev f).symm ((Sys d).ev e x)) = (word d l).val x
 
 variable {C hregular hdim hSmooth w Pw Aw hCw}
 
 /-- Every d3 metric is word independent, under the two isolated inputs of T1-W. -/
 def FaltingsLambdaMetric.toWord {ν0 : PK (CL (SheafOfModules.unit C.X.ringCatSheaf))}
     (S : FaltingsLambdaMetric C hregular hdim hSmooth w Pw Aw hCw ν0)
-    (hSW : FaltingsLambdaHorizontalSwap C hregular hdim hSmooth w Pw Aw hCw)
-    (hNAT : FaltingsLambdaHorizontalLiftNatural C hregular hdim hSmooth w Pw Aw hCw) :
+    (hSW : FaltingsLambdaWordSwapIsometry C hregular hdim hSmooth w Pw Aw hCw S)
+    (hNAT : FaltingsLambdaWordLiftNatural C hregular hdim hSmooth w Pw Aw hCw S) :
     FaltingsLambdaMetricWord C hregular hdim hSmooth w Pw Aw hCw ν0 :=
   { S with anyWord := fun d _ hl hcl hhl => S.N_word_independent hSW hNAT d hl hcl hhl }
 
@@ -97,11 +96,9 @@ theorem insert_horizontal {ν0 : PK (CL (SheafOfModules.unit C.X.ringCatSheaf))}
     (d : (faltingsLambdaPrime%) C →₀ ℤ) (P : Prime) (hP : (C.f P.1).asIdeal = ⊥)
     (rest : List Prime) (hnd : (P :: rest).Nodup) (hcov : ∀ p, d p ≠ 0 → p ∈ P :: rest)
     (hh : ∀ p ∈ P :: rest, (C.f p.1).asIdeal = ⊥ → d p ≠ 0) :
-    ∃ (n : List Prime) (e : CL (Tail[d, P :: rest]) ≅ CL (Tail[d, n]))
-      (f : CL (Tail[d, d.support.toList]) ≅ CL (Tail[d, n])),
-      FaltingsLambdaWordIsMove C hregular hdim w d e ∧
-      FaltingsLambdaWordIsMove C hregular hdim w d f ∧
-      ∀ x, M.N (d, 0) ((faltingsLambdaWordDet C w f).symm (faltingsLambdaWordDet C w e x)) =
+    ∃ (n : List Prime) (e : (Sys d).Mor (P :: rest) n) (f : (Sys d).Mor d.support.toList n),
+      (Sys d).IsMove e ∧ (Sys d).IsMove f ∧
+      ∀ x, M.N (d, 0) (((Sys d).ev f).symm ((Sys d).ev e x)) =
         (faltingsLambdaSignedPowerNorm C hregular hdim hSmooth w Pw Aw hCw P hP d rest
           (M.word d rest)).val x := by
   obtain ⟨n, e, f, he, hf, h⟩ := M.anyWord d (P :: rest) hnd hcov hh
@@ -116,11 +113,9 @@ theorem insert_vertical {ν0 : PK (CL (SheafOfModules.unit C.X.ringCatSheaf))}
     (d : (faltingsLambdaPrime%) C →₀ ℤ) (V : Prime) (hV : (C.f V.1).asIdeal ≠ ⊥)
     (rest : List Prime) (hnd : (V :: rest).Nodup) (hcov : ∀ p, d p ≠ 0 → p ∈ V :: rest)
     (hh : ∀ p ∈ V :: rest, (C.f p.1).asIdeal = ⊥ → d p ≠ 0) :
-    ∃ (n : List Prime) (e : CL (Tail[d, V :: rest]) ≅ CL (Tail[d, n]))
-      (f : CL (Tail[d, d.support.toList]) ≅ CL (Tail[d, n])),
-      FaltingsLambdaWordIsMove C hregular hdim w d e ∧
-      FaltingsLambdaWordIsMove C hregular hdim w d f ∧
-      ∀ x, M.N (d, 0) ((faltingsLambdaWordDet C w f).symm (faltingsLambdaWordDet C w e x)) =
+    ∃ (n : List Prime) (e : (Sys d).Mor (V :: rest) n) (f : (Sys d).Mor d.support.toList n),
+      (Sys d).IsMove e ∧ (Sys d).IsMove f ∧
+      ∀ x, M.N (d, 0) (((Sys d).ev f).symm ((Sys d).ev e x)) =
         (M.word d rest).val (faltingsLambdaVerticalTransport C hregular hdim w d V hV rest x) := by
   obtain ⟨n, e, f, he, hf, h⟩ := M.anyWord d (V :: rest) hnd hcov hh
   exact ⟨n, e, f, he, hf, fun x => (h x).trans (M.insertV d V rest hV x)⟩
@@ -145,9 +140,10 @@ variable
 /-- **Instance of the any-word d3**: the signed insertion fold, under the two isolated
 inputs of T1-W at the place w. -/
 def faltingsLambdaFoldMetricWord (w : InfinitePlace K)
-    (hSW : FaltingsLambdaHorizontalSwap C hregular hdim hSmooth w (P w) (A w) (hConnected w))
-    (hNAT : FaltingsLambdaHorizontalLiftNatural C hregular hdim hSmooth w (P w) (A w)
-      (hConnected w)) :
+    (hSW : FaltingsLambdaWordSwapIsometry C hregular hdim hSmooth w (P w) (A w) (hConnected w)
+      (faltingsLambdaFoldMetric C hregular hdim hSmooth P A hConnected ν0 hν0Hom hν0Pos w))
+    (hNAT : FaltingsLambdaWordLiftNatural C hregular hdim hSmooth w (P w) (A w) (hConnected w)
+      (faltingsLambdaFoldMetric C hregular hdim hSmooth P A hConnected ν0 hν0Hom hν0Pos w)) :
     FaltingsLambdaMetricWord C hregular hdim hSmooth w (P w) (A w) (hConnected w)
       (faltingsLambdaBasePacket C ν0 hν0Hom hν0Pos w) :=
   (faltingsLambdaFoldMetric C hregular hdim hSmooth P A hConnected ν0 hν0Hom hν0Pos w).toWord

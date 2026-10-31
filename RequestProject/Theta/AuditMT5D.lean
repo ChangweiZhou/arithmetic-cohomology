@@ -5,6 +5,7 @@ import RequestProject.Theta.Surface.MarkingExistenceLattice
 import RequestProject.Theta.Surface.MarkingExistenceRank
 import RequestProject.Theta.Surface.MarkingExistenceFG
 import RequestProject.Theta.Surface.MarkingExistenceCharacters
+import RequestProject.Theta.Surface.WedgeIntegral
 
 /-! Axiom audit for MT5D (theta lane, follow-up 6). -/
 
@@ -90,3 +91,12 @@ example : (⊤ : WithTop ℕ∞) = ω := rfl
 #print axioms ArithCoh.Theta.loopLatticeRank_of_hodge
 #print axioms ArithCoh.Theta.loopLatticeRank_xSigma
 #check @ArithCoh.Theta.loopLatticeRank_xSigma
+-- L2(A): wedge integral, Stokes for dφ ∧ β, formInner link (follow-up 11)
+#print axioms ArithCoh.Theta.integral_cw_closed_eq_zero
+#print axioms ArithCoh.Theta.dForm
+#print axioms ArithCoh.Theta.integral_cutoff_cw
+#print axioms ArithCoh.Theta.sum_integral_cutoff_cw_eq_zero
+#print axioms ArithCoh.Theta.formWedge_dForm_eq_zero
+#print axioms ArithCoh.Theta.formWedge_antisymm
+#print axioms ArithCoh.Theta.formWedge_add_exact
+#print axioms ArithCoh.Theta.formWedge_realPartForm

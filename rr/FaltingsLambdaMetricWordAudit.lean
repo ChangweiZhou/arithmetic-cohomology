@@ -6,8 +6,8 @@ Axiom check of every public result of rr/FaltingsLambdaWordCore.lean,
 rr/FaltingsLambdaDetFunctor.lean, rr/FaltingsLambdaWordMoves.lean,
 rr/FaltingsLambdaWordIndependence.lean and rr/FaltingsLambdaMetricWord.lean. Expected:
 `[propext, Classical.choice, Quot.sound]` only (no `sorryAx`, no new axiom). The two isolated
-inputs `FaltingsLambdaHorizontalSwap` and `FaltingsLambdaHorizontalLiftNatural` are Props
-(definitions), and appear only as hypotheses.
+inputs `FaltingsLambdaWordSwapIsometry` and `FaltingsLambdaWordLiftNatural` are Prop
+structures and appear only as hypotheses.
 -/
 
 -- generic word combinatorics

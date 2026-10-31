@@ -229,8 +229,8 @@ theorem integral_cutoff_cw [CompactSpace M] {φ ρ : M → ℝ} (hφ : ChartSmoo
     rw [setIntegral_eq_integral_of_forall_compl_eq_zero fun z hz => by
       rw [(notMem_tsupport_iff_eventuallyEq.mp fun h => hz (hET h)).fderiv_eq]
       simp [cw]]
-    exact integral_cw_closed_eq_zero c.open_target (hE.of_le (by simp)) hEc hET
-      ((β.smooth i).of_le (by simp)) (hβ i)
+    exact integral_cw_closed_eq_zero c.open_target (hE.of_le (by decide)) hEc hET
+      ((β.smooth i).of_le (by decide)) (hβ i)
   rw [setIntegral_congr_fun c.open_target.measurableSet hpt, integral_sub ha hb, hzero, zero_sub]
 
 variable [CompactSpace M] {ρ : S.ι → M → ℝ} (hρc : ∀ k, ChartSmooth S (ρ k))
@@ -319,5 +319,85 @@ theorem formWedge_dForm_eq_zero (P : SmoothChartPartition S) {φ : M → ℝ} (h
   refine sum_integral_cutoff_cw_eq_zero P.smooth (fun k => P.subordinate k) (fun p => ?_) hφ β hβ
   rw [← finsum_eq_sum_of_fintype]
   exact P.toPartitionOfUnity.sum_eq_one (mem_univ p)
+
+theorem formWedge_antisymm (P : ChartPartition S) (α β : SmoothRealForm S) :
+    formWedge S P α β = -formWedge S P β α := by
+  unfold formWedge
+  rw [← Finset.sum_neg_distrib]
+  refine Finset.sum_congr rfl fun i _ => ?_
+  rw [← integral_neg]
+  refine setIntegral_congr_fun (S.chart i).open_target.measurableSet fun z _ => ?_
+  simp only [cw_antisymm (α.coeff i z)]
+  ring
+
+/-- Integrability of the chart densities of `α ∧ β`. -/
+theorem integrableOn_wedge_density (P : ChartPartition S) (α β : SmoothRealForm S) (i : S.ι) :
+    IntegrableOn (fun z => P.toPartitionOfUnity i ((S.chart i).symm z) *
+      cw (α.coeff i z) (β.coeff i z)) (S.chart i).target := by
+  have hρc : ContinuousOn (fun z => P.toPartitionOfUnity i ((S.chart i).symm z))
+      (S.chart i).target :=
+    (P.toPartitionOfUnity i).continuous.comp_continuousOn (S.chart i).continuousOn_symm
+  refine integrableOn_target_of_vanish i (hρc.mul (continuousOn_cw (α.smooth i).continuousOn
+    (β.smooth i).continuousOn)) (isClosed_tsupport _).isCompact (P.subordinate i)
+    fun z _ hz => ?_
+  rw [image_eq_zero_of_notMem_tsupport hz, zero_mul]
+
+/-- **Cohomological invariance**: changing `α` by an exact form does not change `∫ α ∧ β`
+for closed `β`. -/
+theorem formWedge_add_exact (P : SmoothChartPartition S) (α α' β : SmoothRealForm S)
+    (hβ : β.IsClosedForm) {φ : M → ℝ} (hφ : ChartSmooth S φ)
+    (h : ∀ i, ∀ z ∈ (S.chart i).target,
+      α'.coeff i z = α.coeff i z + fderiv ℝ (φ ∘ (S.chart i).symm) z) :
+    formWedge S P.toChartPartition α' β = formWedge S P.toChartPartition α β := by
+  have hsplit : formWedge S P.toChartPartition α' β = formWedge S P.toChartPartition α β +
+      formWedge S P.toChartPartition (dForm φ hφ) β := by
+    unfold formWedge
+    rw [← Finset.sum_add_distrib]
+    refine Finset.sum_congr rfl fun i _ => ?_
+    rw [← integral_add (integrableOn_wedge_density _ α β i)
+      (integrableOn_wedge_density _ (dForm φ hφ) β i)]
+    refine setIntegral_congr_fun (S.chart i).open_target.measurableSet fun z hz => ?_
+    simp only [h i z hz, cw_add_left, dForm_coeff]
+    ring
+  rw [hsplit, formWedge_dForm_eq_zero P hφ β hβ, add_zero]
+
+theorem integrableOn_target_of_vanishC (i : S.ι) {u : ℂ → ℂ}
+    (hu : ContinuousOn u (S.chart i).target) {C : Set M} (hC : IsCompact C)
+    (hCs : C ⊆ (S.chart i).source)
+    (hz : ∀ z ∈ (S.chart i).target, (S.chart i).symm z ∉ C → u z = 0) :
+    IntegrableOn u (S.chart i).target := by
+  set K := (S.chart i) '' C
+  have hK : IsCompact K := hC.image_of_continuousOn ((S.chart i).continuousOn.mono hCs)
+  have hKT : K ⊆ (S.chart i).target := by
+    rintro _ ⟨p, hp, rfl⟩
+    exact (S.chart i).map_source (hCs hp)
+  refine ((hu.mono hKT).integrableOn_compact hK).of_forall_diff_eq_zero
+    (S.chart i).open_target.measurableSet fun z hz' => hz z hz'.1 fun h => hz'.2 ?_
+  exact ⟨_, h, (S.chart i).right_inv hz'.1⟩
+
+/-- **The link to the area pairing**: `Im ⟨f, g⟩ = ∫_M Re (f dz) ∧ Re (g dz)`. -/
+theorem formWedge_realPartForm (P : ChartPartition S) (f g : holForms S) :
+    formWedge S P (realPartForm f).toSmooth (realPartForm g).toSmooth = (formInner S P f g).im := by
+  letI := S.fintype
+  unfold formWedge formInner
+  rw [finsum_eq_sum_of_fintype, Complex.im_sum]
+  refine Finset.sum_congr rfl fun i _ => ?_
+  have hρc : ContinuousOn (fun z => P.toPartitionOfUnity i ((S.chart i).symm z))
+      (S.chart i).target :=
+    (P.toPartitionOfUnity i).continuous.comp_continuousOn (S.chart i).continuousOn_symm
+  have hint : IntegrableOn (fun z => ((P.toPartitionOfUnity i ((S.chart i).symm z) : ℝ) : ℂ) *
+      f.1 i z * (starRingEnd ℂ) (g.1 i z)) (S.chart i).target := by
+    refine integrableOn_target_of_vanishC i
+      (((continuous_ofReal.comp_continuousOn hρc).mul (f.2.1 i).continuousOn).mul
+        (continuous_conj.comp_continuousOn (g.2.1 i).continuousOn))
+      (isClosed_tsupport _).isCompact (P.subordinate i) fun z _ hz => ?_
+    simp [image_eq_zero_of_notMem_tsupport hz]
+  have := integral_im hint
+  simp only [RCLike.im_to_complex] at this
+  rw [← this]
+  refine setIntegral_congr_fun (S.chart i).open_target.measurableSet fun z _ => ?_
+  change _ * cw (reMulCLM (f.1 i z)) (reMulCLM (g.1 i z)) = _
+  rw [cw_reMulCLM, mul_assoc]
+  simp [Complex.mul_im]
 
 end ArithCoh.Theta
