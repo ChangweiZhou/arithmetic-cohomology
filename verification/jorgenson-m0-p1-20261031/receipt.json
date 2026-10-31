@@ -1,0 +1,24 @@
+{
+ "slug": "m0-p1",
+ "date": "20261031",
+ "base": "375f3364903a384e95d63d5f1c23be9eb6f4ae3e",
+ "scope": "P1Normalization of M0 is contradictory (not_P1Normalization: whole-structure metric equality is false off chart targets), so jorgenson_theorem_3_13_M0 is vacuous in hN; corrected P1NormalizationOnTargets inhabited (round metric on the four-chart P1 atlas, J equals the two-chart P1 J via restriction and partition independence, log-ratio conformal weights); jorgenson_theorem_3_13_M0_noP1 and M0'_noP1 with the P1 step proved.",
+ "hypotheses": "Other M0 hypotheses; M0_closure without hN.",
+ "audit_command": "lake env lean Verification/JorgensonM0P1Audit.lean",
+ "sources": {
+  "RequestProject/Jorgenson/ForwardJorgensonM0P1.lean": "59d0ae1ebbec21328cc2f5db45b340002975241994837e36d7c4a2cd3ee09603",
+  "Verification/JorgensonM0P1Audit.lean": "efac74b12f6826869e26232cef40efc2168712c0a914ca785f12ff845af0bde0"
+ },
+ "axiom_gate": {
+  "gate": "listed_axiom_receipts",
+  "expected_count": 13,
+  "observed_count": 13,
+  "missing": {},
+  "unexpected": {},
+  "violations": [],
+  "lean_errors": false,
+  "passed": true,
+  "scope": "Only declarations explicitly listed in the audit source."
+ },
+ "passed": true
+}

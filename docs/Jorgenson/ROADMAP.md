@@ -6,7 +6,20 @@ branch, including `Degeneration/` (D1b, D2, D4, D5, D6 and the spin part of D3).
 Mumford collaborators keep their branches.
 
 This file is a scoping report produced from the paper (read in full) and spot checks of the Lean
-source. ## Progress log (2026-10-31)
+source. ## M0 status (2026-10-31)
+
+**Use `jorgenson_theorem_3_13_M0_noP1` / `jorgenson_theorem_3_13_M0'_noP1`**, in
+`ForwardJorgensonM0P1.lean`. The original `jorgenson_theorem_3_13_M0`, in
+`ForwardJorgensonM0.lean`, takes a `P1Normalization` hypothesis that is contradictory
+(`not_P1Normalization`). Its `conformal` field equates whole metric structures, which fails off the
+chart targets. So that theorem is vacuous.
+
+The `_noP1` versions prove the P¹ step outright, through `P1NormalizationOnTargets`. Their
+remaining hypotheses are: `SupplyOfPairs`, `FayBaseData`, `LowGenusModels`, `CitedDeligne`,
+`CitedJoLu`, `CitedTheta`, and `GluingC4` or `GluingGate`. A consistency critic of these remaining
+hypotheses is running.
+
+## Progress log (2026-10-31)
 
 All items below are committed, with receipts. Every audit shows only `propext`, `Classical.choice`
 and `Quot.sound`.
