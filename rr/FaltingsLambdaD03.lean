@@ -228,4 +228,111 @@ theorem green_ratio_chart_change (p : ComplexRationalPoint C σ)
 
 end Generic
 
+section Main
+
+variable {K : Type} [Field K] [NumberField K]
+  (C : ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : SmoothOfRelativeDimension 1 (genericFibreMap C))
+  (P : ComplexFibreFiniteFramePartition C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf))
+  (A : ComplexFibreSmoothAreaDensity C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf))
+  (hConnected : PreconnectedSpace (ComplexRationalPoint C σ))
+
+local notation "O" => SheafOfModules.unit C.X.ringCatSheaf
+local notation "GA" => complexFibreMultiplicativeGreen C σ hSmooth P A hConnected
+local notation "φ" => complexFibreLineFrameChart C σ hSmooth O
+local notation "S" => complexFibrePartitionHolAtlas C σ hSmooth P
+local notation "Ω₀" => complexFibreAnalyticOmegaSubmodule C σ hSmooth 0
+
+theorem one_le_order_of_zero {f : ℂ → ℂ} {z : ℂ} (hf : AnalyticAt ℂ f z) (h0 : f z = 0) :
+    ((1 : ℤ) : WithTop ℤ) ≤ meromorphicOrderAt f z := by
+  rw [hf.meromorphicOrderAt_eq]
+  have h := hf.analyticOrderAt_ne_zero.2 h0
+  cases hn : analyticOrderAt f z with
+  | top => simp
+  | coe n =>
+    rw [hn] at h
+    have : 1 ≤ n := Nat.one_le_iff_ne_zero.2 (by exact_mod_cast h)
+    simp only [ENat.map_coe]
+    exact_mod_cast this
+
+/-- The theta forms of the partition atlas, as `Ω(0)`. -/
+def holToΩ0 : holForms (S) ≃ₗ[ℂ] Ω₀ :=
+  (complexFibreFormsEquivPartitionHolForms C σ hSmooth P).symm.trans
+    (LinearEquiv.ofEq _ _ (complexFibreAnalyticOmegaSubmodule_zero C σ hSmooth).symm)
+
+theorem holToΩ0_val (η : holForms (S)) (k : P.frames) (z : ℂ) :
+    (holToΩ0 C σ hSmooth P η).val k.val z = η.1 k z :=
+  congrArg (fun t : holForms (S) => t.1 k z)
+    ((complexFibreFormsEquivPartitionHolForms C σ hSmooth P).apply_symm_apply η)
+
+theorem evalForm_eq_val (η : holForms (S)) (p : ComplexRationalPoint C σ) :
+    evalForm (S := S) p η = (holToΩ0 C σ hSmooth P η).val (atlasChartIdx (S) p).val
+      (φ (atlasChartIdx (S) p).val p) :=
+  (holToΩ0_val C σ hSmooth P η _ _).symm
+
+/-- Values of an element of `Ω(0)` in two charts at `p`. -/
+theorem omega0_value_chart (ω : Ω₀) (p : ComplexRationalPoint C σ)
+    (i j : ComplexFibreLineFrameChartIndex C σ O) (hi : p ∈ (φ i).source)
+    (hj : p ∈ (φ j).source) :
+    ω.val i (φ i p) = ω.val j (φ j p) * deriv ((φ i).symm.trans (φ j)) (φ i p) := by
+  have hz : φ i p ∈ ((φ i).symm.trans (φ j)).source := ⟨(φ i).map_source hi, by
+    change (φ i).symm (φ i p) ∈ (φ j).source; rw [(φ i).left_inv hi]; exact hj⟩
+  have h := ω.property.2.2.1 i j (φ i p) hz
+  have hT : ((φ i).symm.trans (φ j)) (φ i p) = φ j p := by
+    change (φ j) ((φ i).symm (φ i p)) = _; rw [(φ i).left_inv hi]
+  rw [h, hT]
+
+/-- The residue coefficient at a point where the divisor drops to `0`, of an element agreeing
+near `P` with a holomorphic form `η`, is the value of `η`. -/
+theorem xSigmaRes_eq_value {D : ComplexFibreAnalyticDivisor C σ} {p : ComplexRationalPoint C σ}
+    (h0 : (subPt D p) p = 0) (ω : complexFibreAnalyticOmegaSubmodule C σ hSmooth (subPt D p))
+    (η : Ω₀)
+    (heq : ω.val (complexFibreRRChartAt (hSmooth := hSmooth) p) =ᶠ[𝓝[≠] complexFibreRRCentreAt
+      (hSmooth := hSmooth) p] η.val (complexFibreRRChartAt (hSmooth := hSmooth) p)) :
+    xSigmaRes D p ω = η.val (complexFibreRRChartAt (hSmooth := hSmooth) p)
+      (complexFibreRRCentreAt (hSmooth := hSmooth) p) := by
+  rw [xSigmaRes_eq, h0, germCoeff_congr heq]
+  have han : AnalyticAt ℂ (η.val (complexFibreRRChartAt (hSmooth := hSmooth) p))
+      (complexFibreRRCentreAt (hSmooth := hSmooth) p) :=
+    η.property.1 _ _ (xSigma_centre_mem (hSmooth := hSmooth) p) rfl
+  refine ((han.continuousAt.tendsto.mono_left nhdsWithin_le_nhds).congr ?_).limUnder_eq
+  intro w; simp
+
+theorem volAbs_comp_perm {V : Type*} [AddCommGroup V] [Module ℂ V] [FiniteDimensional ℂ V]
+    {n : ℕ} (v : Fin n → V) (e : Equiv.Perm (Fin n)) : volAbs (v ∘ e) = volAbs v := by
+  by_cases hm : n = finrank ℂ V
+  · obtain ⟨c', A', hA⟩ := volAbs_eq_alt hm
+    rw [hA, hA, A'.map_perm, norm_smul]
+    simp
+  · rw [volAbs_of_ne _ hm, volAbs_of_ne _ hm]
+
+theorem resNorm_eq_of_tendsto (p : ComplexRationalPoint C σ) {r : ℝ}
+    (h : Tendsto (fun w => ‖w - φ (atlasChartIdx (S) p).val p‖ /
+      GA p ((φ (atlasChartIdx (S) p).val).symm w)) (𝓝[≠] (φ (atlasChartIdx (S) p).val p)) (𝓝 r)) :
+    resNorm (S := S) (GA) p = r :=
+  h.limUnder_eq
+
+theorem xSigmaResNorm_eq_of_tendsto (p : ComplexRationalPoint C σ) {r : ℝ}
+    (h : Tendsto (fun w => ‖w - φ (complexFibreRRChartAt (hSmooth := hSmooth) p) p‖ /
+      GA p ((φ (complexFibreRRChartAt (hSmooth := hSmooth) p)).symm w))
+      (𝓝[≠] (φ (complexFibreRRChartAt (hSmooth := hSmooth) p) p)) (𝓝 r)) :
+    xSigmaResNorm (hSmooth := hSmooth) (GA) p = r :=
+  h.limUnder_eq
+
+/-- `r_part(p) = |τ'_p| · r_MDol(p)`. -/
+theorem resNorm_eq_deriv_mul (p : ComplexRationalPoint C σ) :
+    resNorm (S := S) (GA) p =
+      ‖deriv ((φ (complexFibreRRChartAt (hSmooth := hSmooth) p)).symm.trans
+        (φ (atlasChartIdx (S) p).val)) (φ (complexFibreRRChartAt (hSmooth := hSmooth) p) p)‖ *
+        xSigmaResNorm (hSmooth := hSmooth) (GA) p := by
+  have hi := complexFibreRRChartAt_mem (hSmooth := hSmooth) p
+  have hj : p ∈ (φ (atlasChartIdx (S) p).val).source := mem_atlasChartIdx (S) p
+  obtain ⟨ri, -, hri⟩ := green_ratio_tendsto C σ hSmooth P A hConnected p _ hi
+  obtain ⟨rj, -, hrj⟩ := green_ratio_tendsto C σ hSmooth P A hConnected p _ hj
+  rw [resNorm_eq_of_tendsto C σ hSmooth P A hConnected p hrj,
+    xSigmaResNorm_eq_of_tendsto C σ hSmooth P A hConnected p hri]
+  exact green_ratio_chart_change C σ hSmooth P A hConnected p _ _ hi hj hri hrj
+
+end Main
+
 end ArithCoh.Faltings.Noether
