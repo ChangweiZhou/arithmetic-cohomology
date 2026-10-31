@@ -184,5 +184,226 @@ theorem arakelovAdmissibleOn_const (U : Set Pt) (a : ℝ) :
   rw [integral_const_mul, arakelovFaltingsLaplacian_integral_zero, zero_div, Complex.ofReal_zero,
     zero_mul, mul_zero]
 
+/-! ### Metrized line bundles in local frames, and the interface d6 -/
+
+variable (C σ) in
+/-- A hermitian metric on a line bundle over `X_σ`, presented by a covering family of
+frames `e_i` on open sets `dom i`, recorded through `logNorm i = log ‖e_i‖` on `dom i`. -/
+structure ArakelovFramedMetric where
+  ι : Type
+  dom : ι → Set Pt
+  isOpen_dom : ∀ i, IsOpen (dom i)
+  cover : ∀ p : Pt, ∃ i, p ∈ dom i
+  logNorm : ι → Pt → ℝ
+
+variable (P A) in
+/-- **d6** at a given degree: every frame log-norm has `c₁ = c · μ_A / V` on its domain. -/
+def ArakelovFramedMetric.AdmissibleOfDegree (M : ArakelovFramedMetric C σ) (c : ℝ) : Prop :=
+  ∀ i, ArakelovAdmissibleOn C σ hSmooth P A (M.dom i) (M.logNorm i) c
+
+variable (P A) in
+/-- **d6 `ArakelovAdmissible`** (Faltings p. 394): the curvature is a multiple of `μ`. -/
+def ArakelovFramedMetric.Admissible (M : ArakelovFramedMetric C σ) : Prop :=
+  ∃ c : ℝ, M.AdmissibleOfDegree P A c
+
+namespace ArakelovFramedMetric
+
+/-- Tensor product: frames `e_i ⊗ e'_j` on `dom i ∩ dom' j`. -/
+def tensor (M N : ArakelovFramedMetric C σ) : ArakelovFramedMetric C σ where
+  ι := M.ι × N.ι
+  dom ij := M.dom ij.1 ∩ N.dom ij.2
+  isOpen_dom ij := (M.isOpen_dom ij.1).inter (N.isOpen_dom ij.2)
+  cover p := by
+    obtain ⟨i, hi⟩ := M.cover p
+    obtain ⟨j, hj⟩ := N.cover p
+    exact ⟨(i, j), hi, hj⟩
+  logNorm ij := M.logNorm ij.1 + N.logNorm ij.2
+
+/-- Dual bundle: frames `e_i^∨`, `‖e_i^∨‖ = ‖e_i‖⁻¹`. -/
+def inv (M : ArakelovFramedMetric C σ) : ArakelovFramedMetric C σ where
+  ι := M.ι
+  dom := M.dom
+  isOpen_dom := M.isOpen_dom
+  cover := M.cover
+  logNorm i := -M.logNorm i
+
+/-- The metric multiplied by the constant `e^a`. -/
+def scale (M : ArakelovFramedMetric C σ) (a : ℝ) : ArakelovFramedMetric C σ where
+  ι := M.ι
+  dom := M.dom
+  isOpen_dom := M.isOpen_dom
+  cover := M.cover
+  logNorm i q := M.logNorm i q + a
+
+/-- Pullback along a refinement: new frames on `W k ⊆ dom (e k)` are restrictions of old
+frames (restriction to open subsets; transport along isometric isomorphisms of framed
+bundles). -/
+def pullback (M : ArakelovFramedMetric C σ) {κ : Type} (W : κ → Set Pt)
+    (hW : ∀ k, IsOpen (W k)) (hcov : ∀ p : Pt, ∃ k, p ∈ W k) (e : κ → M.ι) :
+    ArakelovFramedMetric C σ where
+  ι := κ
+  dom := W
+  isOpen_dom := hW
+  cover := hcov
+  logNorm k := M.logNorm (e k)
+
+variable {M N : ArakelovFramedMetric C σ}
+
+theorem tensor_admissibleOfDegree {c c' : ℝ} (hM : M.AdmissibleOfDegree P A c)
+    (hN : N.AdmissibleOfDegree P A c') :
+    (M.tensor N).AdmissibleOfDegree P A (c + c') := fun ij =>
+  ((hM ij.1).mono Set.inter_subset_left).add ((hN ij.2).mono Set.inter_subset_right)
+
+theorem inv_admissibleOfDegree {c : ℝ} (hM : M.AdmissibleOfDegree P A c) :
+    M.inv.AdmissibleOfDegree P A (-c) := fun i => (hM i).neg
+
+theorem scale_admissibleOfDegree {c : ℝ} (hM : M.AdmissibleOfDegree P A c) (a : ℝ) :
+    (M.scale a).AdmissibleOfDegree P A c := fun i => (hM i).add_const a
+
+theorem pullback_admissibleOfDegree {c : ℝ} (hM : M.AdmissibleOfDegree P A c)
+    {κ : Type} (W : κ → Set Pt) (hW : ∀ k, IsOpen (W k)) (hcov : ∀ p : Pt, ∃ k, p ∈ W k)
+    (e : κ → M.ι) (hWe : ∀ k, W k ⊆ M.dom (e k)) :
+    (M.pullback W hW hcov e).AdmissibleOfDegree P A c := fun k => (hM (e k)).mono (hWe k)
+
+theorem Admissible.tensor (hM : M.Admissible P A) (hN : N.Admissible P A) :
+    (M.tensor N).Admissible P A := by
+  obtain ⟨c, hc⟩ := hM
+  obtain ⟨c', hc'⟩ := hN
+  exact ⟨c + c', tensor_admissibleOfDegree hc hc'⟩
+
+theorem Admissible.inv (hM : M.Admissible P A) : M.inv.Admissible P A := by
+  obtain ⟨c, hc⟩ := hM
+  exact ⟨-c, inv_admissibleOfDegree hc⟩
+
+theorem Admissible.scale (hM : M.Admissible P A) (a : ℝ) :
+    (M.scale a).Admissible P A := by
+  obtain ⟨c, hc⟩ := hM
+  exact ⟨c, scale_admissibleOfDegree hc a⟩
+
+theorem Admissible.pullback (hM : M.Admissible P A)
+    {κ : Type} (W : κ → Set Pt) (hW : ∀ k, IsOpen (W k)) (hcov : ∀ p : Pt, ∃ k, p ∈ W k)
+    (e : κ → M.ι) (hWe : ∀ k, W k ⊆ M.dom (e k)) :
+    (M.pullback W hW hcov e).Admissible P A := by
+  obtain ⟨c, hc⟩ := hM
+  exact ⟨c, pullback_admissibleOfDegree hc W hW hcov e hWe⟩
+
+end ArakelovFramedMetric
+
+variable (C σ) in
+/-- **Instance**: the trivial bundle `O` with the constant metric `‖1‖ = e^a`. -/
+def arakelovConstantFramedMetric (a : ℝ) : ArakelovFramedMetric C σ where
+  ι := Unit
+  dom _ := Set.univ
+  isOpen_dom _ := isOpen_univ
+  cover _ := ⟨(), Set.mem_univ _⟩
+  logNorm _ _ := a
+
+theorem arakelovConstantFramedMetric_admissibleOfDegree (a : ℝ) :
+    (arakelovConstantFramedMetric C σ a).AdmissibleOfDegree P A 0 := fun _ =>
+  arakelovAdmissibleOn_const Set.univ a
+
+theorem arakelovConstantFramedMetric_admissible (a : ℝ) :
+    (arakelovConstantFramedMetric C σ a).Admissible P A :=
+  ⟨0, arakelovConstantFramedMetric_admissibleOfDegree a⟩
+
 end Local
+
+/-! ### The d2 instance: the residue metric on ω -/
+
+section Omega
+open ArithCoh.Jorgenson.DeligneDualLine ArithCoh.Jorgenson.OmegaAdjKaehler
+open scoped Classical
+variable {K : Type} [Field K] [NumberField K]
+  (C : LCIProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : SmoothOfRelativeDimension 1 (genericFibreMap C.toProjectiveFlatRelativeCurve))
+
+local instance arakelovAdmissibleOmegaTopology :
+    TopologicalSpace (ComplexRationalPoint C.toProjectiveFlatRelativeCurve σ) :=
+  complexRationalPointTopology C.toProjectiveFlatRelativeCurve σ
+local instance arakelovAdmissibleOmegaMeasurableSpace :
+    MeasurableSpace (ComplexRationalPoint C.toProjectiveFlatRelativeCurve σ) :=
+  borel (ComplexRationalPoint C.toProjectiveFlatRelativeCurve σ)
+
+variable
+  (P : ComplexFibreFiniteFramePartition C.toProjectiveFlatRelativeCurve σ hSmooth
+    (SheafOfModules.unit C.X.ringCatSheaf))
+  (A : ComplexFibreSmoothAreaDensity C.toProjectiveFlatRelativeCurve σ hSmooth
+    (SheafOfModules.unit C.X.ringCatSheaf))
+  (hConnected : PreconnectedSpace (ComplexRationalPoint C.toProjectiveFlatRelativeCurve σ))
+
+local notation "C₀" => C.toProjectiveFlatRelativeCurve
+local notation "Pt" => ComplexRationalPoint C.toProjectiveFlatRelativeCurve σ
+
+/-- The log-norm of `dz_c` (frame of ω on the cotangent frame domain of `c`). -/
+def ArakelovOmegaMetric.frameLogNorm (M : ArakelovOmegaMetric C σ hSmooth P A hConnected)
+    (c q : Pt) : ℝ :=
+  if h : q.val default ∈ cotangentFrameDom C₀ σ hSmooth c then
+    Real.log (M.norm q (arakelovOmegaFrameDifferential C σ hSmooth c q h))
+  else 0
+
+/-- **d2 as a framed metric**: frames `dz_c` on the cotangent frame domains. -/
+def ArakelovOmegaMetric.framed (M : ArakelovOmegaMetric C σ hSmooth P A hConnected) :
+    ArakelovFramedMetric C₀ σ where
+  ι := Pt
+  dom c := {q : Pt | q.val default ∈ cotangentFrameDom C₀ σ hSmooth c}
+  isOpen_dom c := complexRationalPoint_isOpen_preimage_open C₀ σ (cotangentFrameDom C₀ σ hSmooth c)
+  cover p := ⟨p, cotangentFrameDom_mem C₀ σ hSmooth p⟩
+  logNorm c := M.frameLogNorm C σ hSmooth P A hConnected c
+
+/-- **d6 ⇒ d2.** If the framed ω metric is admissible of degree `(2g-2)·V`, then d2's
+`OmegaAdmissible` holds. -/
+theorem ArakelovOmegaMetric.omegaAdmissible_of_framed
+    (M : ArakelovOmegaMetric C σ hSmooth P A hConnected)
+    (h : (M.framed C σ hSmooth P A hConnected).AdmissibleOfDegree P A
+      ((2 * (ArakelovOmegaMetric.genus C : ℝ) - 2) *
+        Measure.real (complexFibreGlobalAreaMeasure C₀ σ hSmooth
+          (SheafOfModules.unit C.X.ringCatSheaf) P A) univ)) :
+    M.OmegaAdmissible := by
+  intro c φ hφ
+  have h1 := (h c φ (by exact hφ)).2
+  change (∫ q, ((M.frameLogNorm C σ hSmooth P A hConnected c q : ℝ) : ℂ) *
+      (complexFibreSmoothScalarFaltingsLaplacian C₀ σ hSmooth A φ).val q ∂_) = _ at h1
+  unfold ArakelovOmegaMetric.frameLogNorm at h1
+  rw [h1]
+  rcases isEmpty_or_nonempty Pt with he | ⟨⟨q0⟩⟩
+  · have hz : complexFibreGlobalAreaMeasure C₀ σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf) P A = 0 :=
+      Measure.eq_zero_of_isEmpty _
+    simp [hz]
+  · have hV := complexFibreGlobalAreaMeasure_real_univ_ne_zero C₀ σ hSmooth
+      (SheafOfModules.unit C.X.ringCatSheaf) P A q0
+    rw [mul_div_assoc, div_self hV, mul_one]
+    push_cast
+    rfl
+
+/-- **d2 ⇒ d6** (given the integrability of the log-norms against Laplacians of tests, which
+is part of d6 but not of d2). -/
+theorem ArakelovOmegaMetric.framed_admissibleOfDegree_of_omegaAdmissible
+    (M : ArakelovOmegaMetric C σ hSmooth P A hConnected) (hM : M.OmegaAdmissible)
+    (hint : ∀ (c : Pt) (φ : complexFibreSmoothScalarSubmodule C₀ σ hSmooth),
+      tsupport φ.val ⊆ {q : Pt | q.val default ∈ cotangentFrameDom C₀ σ hSmooth c} →
+      Integrable (fun q => ((M.frameLogNorm C σ hSmooth P A hConnected c q : ℝ) : ℂ) *
+        (complexFibreSmoothScalarFaltingsLaplacian C₀ σ hSmooth A φ).val q)
+        (complexFibreGlobalAreaMeasure C₀ σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf) P A)) :
+    (M.framed C σ hSmooth P A hConnected).AdmissibleOfDegree P A
+      ((2 * (ArakelovOmegaMetric.genus C : ℝ) - 2) *
+        Measure.real (complexFibreGlobalAreaMeasure C₀ σ hSmooth
+          (SheafOfModules.unit C.X.ringCatSheaf) P A) univ) := by
+  intro c φ hφ
+  refine ⟨hint c φ hφ, ?_⟩
+  have h1 := hM c φ hφ
+  change (∫ q, ((M.frameLogNorm C σ hSmooth P A hConnected c q : ℝ) : ℂ) *
+      (complexFibreSmoothScalarFaltingsLaplacian C₀ σ hSmooth A φ).val q ∂_) = _
+  unfold ArakelovOmegaMetric.frameLogNorm
+  rw [h1]
+  rcases isEmpty_or_nonempty Pt with he | ⟨⟨q0⟩⟩
+  · have hz : complexFibreGlobalAreaMeasure C₀ σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf) P A = 0 :=
+      Measure.eq_zero_of_isEmpty _
+    simp [hz]
+  · have hV := complexFibreGlobalAreaMeasure_real_univ_ne_zero C₀ σ hSmooth
+      (SheafOfModules.unit C.X.ringCatSheaf) P A q0
+    rw [mul_div_assoc, div_self hV, mul_one]
+    push_cast
+    rfl
+
+end Omega
 end ArithCoh.Faltings.RiemannRochConstruction

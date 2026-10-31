@@ -118,25 +118,22 @@ variable {E F : Type*}
   [MeasurableSpace E] [BorelSpace E]
   [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
   [MeasurableSpace F] [BorelSpace F]
-  (Λ : Submodule ℤ (F × E))
-  [DiscreteTopology (Λ.map (LinearMap.fst ℤ F E))] [IsZLattice ℝ (Λ.map (LinearMap.fst ℤ F E))]
-  [DiscreteTopology (Λ.comap (LinearMap.inr ℤ F E))] [IsZLattice ℝ (Λ.comap (LinearMap.inr ℤ F E))]
+  (Λ : Submodule ℤ (F × E)) (B : Submodule ℤ F) (A : Submodule ℤ E)
+  [DiscreteTopology B] [IsZLattice ℝ B] [DiscreteTopology A] [IsZLattice ℝ A]
 
-/-- **Volume-exactness, lattice form.** For a lattice `Λ ⊂ F × E` with image `B = fst Λ` and
-kernel part `A = Λ ∩ E` both full lattices: `covol(Λ, ν × μ) = covol(B, ν) · covol(A, μ)`. -/
-theorem actualRRCovolume_shear (ν : Measure F) (μ : Measure E)
+/-- **Volume-exactness, lattice form.** For a lattice `Λ ⊂ F × E` whose image `B = fst Λ` and
+kernel part `A = Λ ∩ E` are full lattices: `covol(Λ, ν × μ) = covol(B, ν) · covol(A, μ)`. -/
+theorem actualRRCovolume_shear (hB : Λ.map (LinearMap.fst ℤ F E) = B)
+    (hA : Λ.comap (LinearMap.inr ℤ F E) = A) (ν : Measure F) (μ : Measure E)
     [Measure.IsAddHaarMeasure ν] [Measure.IsAddHaarMeasure μ] :
-    ZLattice.covolume Λ (ν.prod μ) =
-      ZLattice.covolume (Λ.map (LinearMap.fst ℤ F E)) ν *
-        ZLattice.covolume (Λ.comap (LinearMap.inr ℤ F E)) μ := by
-  set B := Λ.map (LinearMap.fst ℤ F E) with hBdef
-  set A := Λ.comap (LinearMap.inr ℤ F E) with hAdef
+    ZLattice.covolume Λ (ν.prod μ) = ZLattice.covolume B ν * ZLattice.covolume A μ := by
   let c := Module.Free.chooseBasis ℤ B
   let c' := c.ofZLatticeBasis ℝ
   -- lifts of the basis of `B`
   have hlift : ∀ j, ∃ y ∈ Λ, y.1 = (c j : F) := by
     intro j
-    obtain ⟨y, hy, hy1⟩ := Submodule.mem_map.mp (c j).2
+    have hcj : (c j : F) ∈ Λ.map (LinearMap.fst ℤ F E) := by rw [hB]; exact (c j).2
+    obtain ⟨y, hy, hy1⟩ := Submodule.mem_map.mp hcj
     exact ⟨y, hy, hy1⟩
   choose y hyΛ hy1 using hlift
   let S : F →ₗ[ℝ] E := c'.constr ℝ (fun j => (y j).2)
@@ -172,16 +169,18 @@ theorem actualRRCovolume_shear (ν : Measure F) (μ : Measure E)
     constructor
     · rintro ⟨hp1, hp2⟩
       obtain ⟨w, hwΛ, hw1, hw2⟩ := hw ⟨p.1, hp1⟩
-      have hA' : (0, p.2 - S p.1) ∈ Λ := hp2
+      have hA' : (0, p.2 - S p.1) ∈ Λ := by
+        rw [← hA] at hp2; exact hp2
       have : p = w + (0, p.2 - S p.1) := by
         apply Prod.ext
         · simp [hw1]
         · simp [hw2]
       rw [this]; exact Λ.add_mem hwΛ hA'
     · intro hp
-      have hp1 : p.1 ∈ B := Submodule.mem_map.mpr ⟨p, hp, rfl⟩
+      have hp1 : p.1 ∈ B := by rw [← hB]; exact Submodule.mem_map.mpr ⟨p, hp, rfl⟩
       refine ⟨hp1, ?_⟩
       obtain ⟨w, hwΛ, hw1, hw2⟩ := hw ⟨p.1, hp1⟩
+      rw [← hA]
       change (0, p.2 - S p.1) ∈ Λ
       have : ((0 : F), p.2 - S p.1) = p - w := by
         apply Prod.ext
