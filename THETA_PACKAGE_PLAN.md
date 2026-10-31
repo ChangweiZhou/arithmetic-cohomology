@@ -1100,3 +1100,30 @@ Goal: `∫_M α_χ ∧ α_ψ ∈ ℤ` for the character forms of ℤ-valued char
    `∫ h(F) det DF = sign_x ∫ h` (`integral_image_eq_integral_abs_det_fderiv_smul`, constant sign on the sheet), after moving the partition
    contributions of `U_x` into one chart (`setIntegral_density_change`). So `Q(χ,ψ) = Σ_x sign_x ∈ ℤ`.
 Estimated 1.5–2.5k lines (step 2 ≈ 0.4k, step 1 ≈ 0.4k, step 3 ≈ 1–1.5k).
+
+### Status (follow-up 21, theta lane): **L3′ DONE** — cup integrality by the degree route; T6a unconditional on X_σ
+
+Built (lb.sh OK, no sorry, no axiom; `Theta/AuditTheta6b.lean` 26 decls, 85 s, standard axioms only
+`[propext, Classical.choice, Quot.sound]`), ≈1.26k lines in total, implementing the follow-up 20 design:
+- `Surface/CupTorusPrimitive.lean` (214 lines, 6 s), **step 2**: `ModPotential β` (a potential mod ℤ: near every chart point it equals,
+  up to integers, a local primitive of β); `ModPotential.hasFDerivAt_comp` / `chartSmooth_comp` (`u ∘ Φ` is smooth with
+  `d(u∘Φ) = u'(Φ)·β` for 1-periodic smooth `u`); `perPrim` (`x ↦ ∫₀ˣ (a−1)`, periodic when ∫₀¹ a = 1); `wedgeW` (weighted cup integral);
+  **`wedgeW_eq_formWedge`**: `∫ a(Φ) b(Ψ) α∧β = ∫ α∧β` for 1-periodic smooth a, b of mass 1. Product bumps suffice, so no 2D torus
+  primitive is needed: `ab − 1 = ∂₁(A·b) + ∂₂B`, with A and B the 1D periodic primitives; then `formWedge_dForm_eq_zero` twice.
+- `Surface/CupPotential.lean` (144 lines, 7 s), **step 1**: `rePotential_eq_mod`, `rePotential_local_mod` (the `rePotential` lemmas
+  mod ℤ); **`exists_modPotential`** (Hodge: `Φ = rePotential f p₀ + φ`); `dualForm_modPotential`.
+- `Surface/CupDegree.lean` (710 lines, 14 s), **step 3**: `lin`/`lin_det` (Jacobian determinant = `cw`); `cdist t = 1 − cos 2πt`
+  (with `le_cdist: 8t² ≤ cdist t` on |t| ≤ 1/2); `exists_bump` (periodic, mass 1, `smoothTransition ∘ cdist`); `integral_bump_prod`
+  (Fubini on ℂ ≅ ℝ²); **`sheet_integral`** (`integral_image_eq_integral_abs_det_fderiv_smul`); `exists_lift`;
+  **`exists_regular_value`** (Sard, chart by chart, on a finite cover by lift discs, with countably many ℤ²-translates);
+  **`exists_sheet`** (IFT `HasStrictFDerivAt.toOpenPartialHomeomorph`; constant sign, image in ball(y,1/2) containing a ball, compact
+  closure in the chart, fibre point unique); `integrableOn_loc_own`, **`sum_integral_loc`** (partition bookkeeping with
+  `setIntegral_density_change`); **`formWedge_eq_int`**: `∫_M α∧β ∈ ℤ` for closed α, β with mod-ℤ potentials (fibre finite by
+  compactness, sheets disjoint by `Set.Finite.t2_separation`, a positive lower bound for the distance to the fibre off the sheets,
+  then `Q = Σ_p sign_p`).
+- `Surface/CupUnimodular.lean` (150 lines, 6 s): **`cupMatrix_integral`**; **`loopIntersectionUnimodular_of_hodge`** (L3′:
+  `Q Eᵀ = 1` with Q and E integral); `loopArea_of_hodge` (L2 ∧ L3); **`nonempty_nondegChainMarking_of_hodge`**;
+  `exists_symplecticMarking_of_hodge` (needs L6); X_σ versions **`loopIntersectionUnimodular_xSigma`**, `loopArea_xSigma`,
+  **`nonempty_nondegChainMarking_xSigma`** (T6a on X_σ; hypotheses: nonempty, preconnected, `card κ = genus`), and
+  `exists_symplecticMarking_xSigma` (still takes `PrimitiveEmbeddable`, L6).
+Remaining for T6 proper (a `SymplecticMarking` by embedded loops): only L6 `PrimitiveEmbeddable`. The NondegChainMarking route needs nothing more.
