@@ -291,7 +291,6 @@ namespace XSigmaUnit
 
 variable {N : ComplexFibreAnalyticDivisor C σ} (u : XSigmaUnit C σ hSmooth N)
 
-omit [NumberField K] in
 theorem sub_apply_eq {D D' : ComplexFibreAnalyticDivisor C σ} (h : D - D' = N)
     (q : ComplexRationalPoint C σ) : D q - D' q = N q := by
   rw [← h, Finsupp.sub_apply]
