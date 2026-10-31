@@ -1,0 +1,25 @@
+{
+ "slug": "trace-norm",
+ "date": "20261031",
+ "base": "59eb693960103b3908dcf1498bb9fd22083d0968",
+ "scope": "B6-T3 trace-norm library: traceNorm as infimum over nuclear representations; |trace| and operator norm bounds, triangle, scaling, composition, HS product bound, continuity of trace, resolvent-difference identities and bounds for DtN operators.",
+ "hypotheses": "None (real Hilbert spaces only).",
+ "audit_command": "lake env lean Verification/JorgensonTraceNormAudit.lean",
+ "sources": {
+  "RequestProject/Jorgenson/Gluing/TraceNorm.lean": "906d2f75a65a3b092bb0b91ce02a6dca17c22cfc936367b540dd4138691bce75",
+  "RequestProject/Jorgenson/Gluing/TraceNormResolvent.lean": "4e4eb5b9c9f3a1738b6a62c3e899392cc6eff8f64b836259fc700588eaed10c3",
+  "Verification/JorgensonTraceNormAudit.lean": "f8a2886b9453a8c99250aa1a0538999465dec8220b1637c381a6046b3a707794"
+ },
+ "axiom_gate": {
+  "gate": "listed_axiom_receipts",
+  "expected_count": 56,
+  "observed_count": 56,
+  "missing": {},
+  "unexpected": {},
+  "violations": [],
+  "lean_errors": false,
+  "passed": true,
+  "scope": "Only declarations explicitly listed in the audit source."
+ },
+ "passed": true
+}
