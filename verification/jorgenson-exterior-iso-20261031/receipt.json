@@ -1,0 +1,26 @@
+{
+ "slug": "exterior-iso",
+ "date": "20261031",
+ "base": "ee360b765c6b254afb3609ad5686931cee82d514",
+ "scope": "Exterior isometry reduced: dense isometric extension, TraceIso with R = conjL U R, OutsideTransfer giving KerIso and R identities, specialization to NS fibre / matched capped base, outside energies of smooth sections as integrals, T6 normalization with capFibreIso; IX and the R identity from ExteriorSmoothTransfer.",
+ "hypotheses": "ExteriorSmoothTransfer: the section transfer E through exteriorInclusion, energy and mass equality (partition independence, metric agreement on exterior charts, z = tau/w), trace matching with explicit phases, density; matchedCapPair.R = capDiskOp.",
+ "audit_command": "lake env lean Verification/JorgensonExteriorIsoAudit.lean",
+ "sources": {
+  "RequestProject/Jorgenson/Gluing/ExteriorIsoAbstract.lean": "43bdb5e22d45e942906502e4128e324ba4f713f2877ec95ae52853c19f951c34",
+  "RequestProject/Jorgenson/Gluing/ExteriorIsoReduce.lean": "4361134129f5f3c3a07166690684e75cbac12d8091668e998986270d27353e24",
+  "RequestProject/Jorgenson/Gluing/ExteriorIsoSmooth.lean": "6292bf8c1ae9e9c404b584c072879d275d317eb1626df90e9a409328545c497b",
+  "Verification/JorgensonExteriorIsoAudit.lean": "3524f0d1ff19fc5eac19ba4a0a1c06cb3de31d2c5aa5e2f9c0b2c41870307014"
+ },
+ "axiom_gate": {
+  "gate": "listed_axiom_receipts",
+  "expected_count": 18,
+  "observed_count": 18,
+  "missing": {},
+  "unexpected": {},
+  "violations": [],
+  "lean_errors": false,
+  "passed": true,
+  "scope": "Only declarations explicitly listed in the audit source."
+ },
+ "passed": true
+}
