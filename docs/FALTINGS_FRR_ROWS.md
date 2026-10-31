@@ -1261,3 +1261,49 @@ PROVED from these two inputs: Nakayama over `𝓞_K` (`frrLambda_subsingleton_of
 
 Remaining: `hCF`; the two Item-2 inputs at `F = O(ω̂+ω̂)`; and compiling the adapter against FRR's closure (it was
 not built here).
+## § R08 · Corollary to Theorem 3, `covolume_eq` of `FaltingsR08LevelCore` (rr/FaltingsR08.lean:237 at gifted-allen da5b4c3e0, worker wF2)
+
+Receipt `verification/universal_weierstrass/RECEIPT_2026-10-31_R08_covolume_chi.txt`, audit `Verification/DeligneR08Audit.lean`
+(27 declarations, axioms [propext, Classical.choice, Quot.sound]); adapter `docs/consumer_patches/FaltingsR08CovolumeChi.lean`
+(uncompiled; FRR's private texts and the adapter proof terms mock-checked in `Verification/DeligneR08AdapterMock.lean`, all `rfl`).
+
+**Status of the field.** `FaltingsR08LevelCore` takes `rk`, `data : FaltingsT2VolumeData …`, `lattice ⊂ InfinitePlace K → ℂ^rk` freely, and
+`covolume_eq` is stated for `pi (data w).vol`. `data.vol` is a free measure (only constrained by `theorem1` through the free `v`), so
+the field is a construction obligation, not a theorem; it cannot be proved for free `data`/`lattice`. It is also not satisfiable by the
+actual H⁰ when `K` has a real place: **`frrR08_not_isZLattice_euclidean_of_isReal`** (a full lattice in `Π_w ℂ^rk` has `ℤ`-rank
+`2 rk (r₁ + r₂)`, an injective image of a full `M ⊂ K^rk` has rank `rk (r₁ + 2r₂)`; e.g. `K = ℚ`, `rk = 1`: rank `1 ≠ 2`).
+What is proved instead is the same identity for FRR's actual H⁰ lattice and actual metric:
+
+Core (Mathlib + FRR3C only, namespace `ArithCoh.Deligne.FRR`):
+* `R08Jacobian`: `frrR08_covolume_smul`, `frrR08_covolume_comap_symm` (`covol(T L) = |det T|·covol L`), **`frrR08MatrixMap_det`**
+  (`|det_ℝ (F on (K⊗ℝ)^r)| = |N_{K/ℚ}(det F)|`).
+* `R08PiCovolume`: **`frrR08_covolume_pi`** (`covol(Π L_i, Π μ_i) = Π covol(L_i, μ_i)`), discreteness/fullness of `Π L_i`.
+* `R08SteinitzFrame`: **`frrR08_exists_steinitzFrame`** (`M = F·Π J_i`, `J_i ≠ 0`, `det F ≠ 0`, for `M ⊂ K^r` f.g. spanning).
+* `R08DetIdeal`: `frrR08DetSpan M = span{det(v₁…v_r) : v_j ∈ M}` (`det M ⊂ Λ^r K^r = K`), `frrR08DetIdeal`;
+  `frrR08DetSpan_eq_of_frame` (`det M = det F · Π J_i`), **`frrR08DetIdeal_absNorm_of_frame`**.
+* `R08Covolume`: **`frrR08_covolume_eq_absNorm_detIdeal`**: `covol(frrR08Lattice M, 2^{r₂ r}vol) = N(det M)·√|d_K|^r`, i.e.
+  `−log covol(M ⊂ M_ℝ) + (r/2) log|d_K| = −log N(det M)`; plus `frrR08Lattice_discrete`, `frrR08Lattice_isZLattice`.
+* `R08Coordinates`: `frrR08CoordMap b` (= FRR's `originalHRMixedMap` with `originalHRBasis := b`), `frrR08CoordMap_range`,
+  `frrR08CoordImage_span`; torsion `H`: `K ⊗ H = 0`, rank `0`, `#H_tors = #H`, rank-0 covolume `1`.
+* `R08HaarChi`: `frrR08HaarChiExpr b0 b1 c` (= FRR's `originalPointNormHaarChi`), `frrR08BaseCovolume_eq` (`= √|d_K|`),
+  `frrR08_isTorsion_of_finite`, `frrR08_torsion_finite`, `frrR08DetDegree b0 c = −log N(det H⁰_free) − log c` (= `deĝ(det H⁰)` for the metric
+  with `‖ε‖ = c`, `ε = det b0`), **`frrR08HaarChiExpr_eq_detDegree`** (`H¹` torsion: `χ' = deĝ(det H⁰) + log #H⁰_tors − log #H¹`),
+  **`frrR08_covolume_eq_exp_haarChiExpr`** (`covol(H⁰, c·ref) = #H⁰_tors·exp(−χ' − log #H¹ + rk·log covol O_K)`).
+
+FRR names (adapter, namespace `ArithCoh.Faltings.R08`, R08's section variables `C hregular hdim hSmooth P A ν0 hν0Hom hν0Pos hGI`):
+* `frrR08GreenNorm D` (abbrev for `actualRRGreenLambdaNorm … (complexRationalPoint_preconnected …) … D`);
+* **`frrR08_greenHaarChi_eq_detDegree D n hfin`**, `hfin : Finite (frrR08H1 C₀ hregular hdim (n • D))` (the `hfin` of
+  `FaltingsR08LevelCore.toLevel`): `actualRRGreenHaarChi … (n • D) = frrR08DetDegree (originalHRBasis … 0) (originalPointHaarDensity …) +
+  log #H⁰(X, O(nD))_tors − log #H¹(X, O(nD))`;
+* **`frrR08_covolume_eq_exp_greenHaarChi D n hfin`**: `ZLattice.covolume (originalHRMixedLattice … 0) (originalHRZeroHaar … ν) =
+  #H⁰_tors · exp(−actualRRGreenHaarChi … (n • D) − log #frrR08H1 … + originalHRRank … 0 · log (RR.actualRRBaseCovolume K))`
+  — FRR's `covolume_eq` for the actual lattice/measure, with `rk = originalHRRank … 0 = h⁰(X_K, O(nD))` and the extra `#H⁰_tors`.
+
+OPEN (exactly):
+1. **Transport to `FaltingsT2VolumeData` coordinates** (FRR side): for totally complex `K`, a frame
+   `Fin rk → K ⊗ ℝ ≅ Π_w ℂ^rk` (orthonormal `φ` of `data w`) and `pi (data w).vol` = the transport of `originalHRZeroHaar`.
+   This is X02/T1-N: Theorem 1's metric on `λ(RΓ(X_w, O(nD))) = det Γ(X_w, O(nD))` must equal `actualRRGreenLambdaNorm`
+   (FRR's own roadmap: "switch to the Theorem-1 metric"). The Jacobian of the frame change is `frrR08_covolume_comap_symm`.
+   With a real place this step is impossible as stated (above); FRR's field should then be restated on `originalHRMixedSpace`.
+2. **`H⁰(X, O(nD))` torsion free** (FRR side; `HR (baseHom C₀.f) L 0`): removes the factor `#H⁰_tors` (FRR's corollary file asserts it).
+3. Instantiating `hfin` for `n ≥ n₀` is FRR's `frrR08_H1_finite` (needs the generic-curve facts / `hdual`, wF1's lane).

@@ -1,0 +1,92 @@
+# Receipt (targeted: the listed modules were built with lake build; audit and mock run with lake env lean)
+date_utc: 2026-10-31T22:12:14Z
+git_head_before_commit: 4777745547f85b2f0ef8608eda45b2877b2c4490
+lean: Lean (version 4.28.0, x86_64-unknown-linux-gnu, commit 7e01a1bf5c70fc6167d49c345d3bf80596e9a79b, Release)
+mathlib checkout HEAD: 8f9d9cff6bd728b17a24e163c9402775d9e6a365
+
+## sha256 of checked sources
+8112e08a4268d7897de8aa3b1b9acacc838db890da14ab3194059370ac2a807b  RequestProject/Deligne/FRR/R08Jacobian.lean
+9509d14477633dc94f8c8581663604c85a2c5dfd908e991ae3ccd7f160fe9287  RequestProject/Deligne/FRR/R08PiCovolume.lean
+5bd3277dbb4daf9c08b8497bd0b7f17eea637874dbffbf30f220cd3458135fc4  RequestProject/Deligne/FRR/R08SteinitzFrame.lean
+3b38596f705065b7cfbd253fbb303aa439d24dd1241020a459f46583293c6de2  RequestProject/Deligne/FRR/R08DetIdeal.lean
+5bdd629c0f8324bfc0c2d8c6b46f0ace47c1a74fac3adeb5193c5a6d94ee14e1  RequestProject/Deligne/FRR/R08Covolume.lean
+a6d5bf4bd201ec60247efb9aa353cfd0553bd67a5c662b7eaa251e1aadf297e2  RequestProject/Deligne/FRR/R08Coordinates.lean
+6768f274473fecd357595395dd1507b2e33895f0e111ca8fdf4e5bcf2a674e90  RequestProject/Deligne/FRR/R08HaarChi.lean
+a2a4d0d22d1d53f6a2e4f6fe3c28e39f0c1f56b369fbea6e0c42804783f6dadc  RequestProject/Deligne/FRR/R08RealPlace.lean
+28ef2eb72634c63f73431aaa2f34a08f9e7b85b3c978535edeeea77a8970aded  Verification/DeligneR08Audit.lean
+8ca31035e9b89d17adaa76e055f3bfbacc0ce6832a0cf534ea4c0efb012865f1  Verification/DeligneR08AdapterMock.lean
+927275aab4460f93fa6126f6579da403667e64eaa1b79e4f81dfaca4f2f58c81  docs/consumer_patches/FaltingsR08CovolumeChi.lean
+
+## command 1: lake build RequestProject.Deligne.FRR.R08Jacobian
+Build completed successfully (3174 jobs).
+exit_code: 0
+
+## command 2: lake build RequestProject.Deligne.FRR.R08PiCovolume
+Build completed successfully (2593 jobs).
+exit_code: 0
+
+## command 3: lake build RequestProject.Deligne.FRR.R08SteinitzFrame
+Build completed successfully (2197 jobs).
+exit_code: 0
+
+## command 4: lake build RequestProject.Deligne.FRR.R08DetIdeal
+Build completed successfully (2225 jobs).
+exit_code: 0
+
+## command 5: lake build RequestProject.Deligne.FRR.R08Covolume
+Build completed successfully (3182 jobs).
+exit_code: 0
+
+## command 6: lake build RequestProject.Deligne.FRR.R08Coordinates
+Build completed successfully (3183 jobs).
+exit_code: 0
+
+## command 7: lake build RequestProject.Deligne.FRR.R08HaarChi
+Build completed successfully (3185 jobs).
+exit_code: 0
+
+## command 8: lake build RequestProject.Deligne.FRR.R08RealPlace
+Build completed successfully (3183 jobs).
+exit_code: 0
+
+## command 9: lake env lean Verification/DeligneR08Audit.lean
+'ArithCoh.Deligne.FRR.frrR08_covolume_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrR08_covolume_comap_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrR08MatrixMap_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrR08_covolume_pi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrR08_exists_steinitzFrame' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrR08DetSpan_eq_of_frame' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrR08DetIdeal_absNorm_of_frame' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrR08Lattice_eq_comap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrR08Lattice_discrete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrR08Lattice_isZLattice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrR08_covolume_eq_absNorm_detIdeal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrR08CoordMap_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrR08CoordImage_span' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrR08_tensor_subsingleton_of_isTorsion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Deligne.FRR.frrR08_rank_eq_zero_of_isTorsion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrR08_card_torsion_of_isTorsion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrR08_covolume_rank_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrR08BaseCovolume_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrR08_isTorsion_of_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrR08_torsion_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrR08_covolume_coordMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrR08_absNorm_detIdeal_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrR08HaarChiExpr_eq_detDegree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrR08_covolume_eq_exp_haarChiExpr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrR08_finrank_euclidean_lattice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrR08_finrank_lattice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrR08_not_isZLattice_euclidean_of_isReal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+exit_code: 0
+
+## command 10: lake env lean Verification/DeligneR08AdapterMock.lean
+exit_code: 0
+
+## source scan: grep -nwE sorry|admit|axiom|unsafe|implemented_by|native_decide (lines containing #print axioms removed)
+(no matches)
+
+## consumer patch docs/consumer_patches/FaltingsR08CovolumeChi.lean: SOURCE ONLY / UNCOMPILED (FRR closure not built here); FRR names read at origin/claude/gifted-allen-66nogn da5b4c3e0; definitional matching and proof terms mock-checked in Verification/DeligneR08AdapterMock.lean (command above)

@@ -70,6 +70,18 @@ K[x], resp. x⁻²·traceDual over K[y]), **`zd_trDual0_mem_iff`/`zd_trDual1_mem
 (κ : Q →₀ ℤ, chart exponents of B₀ᵛ and x⁻²B₁ᵛ, min on the overlap, 0 off the charts), **`zd_dual_places_iff`**
 (z ∈ I₀ᵛ ∩ x⁻²I₁ᵛ ↔ 0 ≤ (κ − d) + ord z at every horizontal place). FRR shape check: `frrZetaFacts_of_dual` takes any κ;
 deg κ = 2g − 2 is NOT needed. Remaining geometric inputs (G0)–(G4): docs/FALTINGS_FRR_ROWS.md § wF1 handoff (session 15).
+## Claude worker wF2, 2026-10-31: R08 / X01, the covolume of the H⁰ lattice (`FaltingsR08LevelCore.covolume_eq`)
+
+Proved (standard axioms; receipt `verification/universal_weierstrass/RECEIPT_2026-10-31_R08_covolume_chi.txt`, audit
+`Verification/DeligneR08Audit.lean`), `Deligne/FRR/R08{Jacobian,PiCovolume,SteinitzFrame,DetIdeal,Covolume,Coordinates,HaarChi,RealPlace}.lean`:
+**`frrR08_covolume_eq_absNorm_detIdeal`** (`covol(M ⊂ (K⊗ℝ)^r, 2^{r₂r}vol) = N(det M)·√|d_K|^r` for every finitely generated
+full `M ⊂ K^r`; Steinitz frame from FRR3C, `|det_ℝ F| = |N(det F)|`), **`frrR08HaarChiExpr_eq_detDegree`** (FRR's
+`originalPointNormHaarChi`, `H¹` torsion: `χ' = deĝ(det H⁰) + log #H⁰_tors − log #H¹`), **`frrR08_covolume_eq_exp_haarChiExpr`**
+(`covol(H⁰) = #H⁰_tors·exp(−χ' − log #H¹ + rk·log covol O_K)`), **`frrR08_not_isZLattice_euclidean_of_isReal`** (real place, `rk > 0`:
+H⁰ is never a full lattice in FRR's `InfinitePlace K → ℂ^rk`). Adapter `docs/consumer_patches/FaltingsR08CovolumeChi.lean` (uncompiled,
+mock-checked `Verification/DeligneR08AdapterMock.lean`): `R08.frrR08_greenHaarChi_eq_detDegree`, `R08.frrR08_covolume_eq_exp_greenHaarChi`
+on FRR's actual `actualRRGreenHaarChi (n • D)`. OPEN (rows doc § R08): `covolume_eq` in the `FaltingsT2VolumeData` coordinates
+(totally complex `K`, X02/T1-N metric identification, frame change), and `H⁰` torsion free.
 
 ## Claude worker wF1, 2026-10-31: Z15R, basis-free forms of the comparisons hD1, hD0 (row Z15 `hdual`, (R3)(a), (R4)(a))
 
