@@ -549,7 +549,8 @@ theorem const_of_locallyHarmonic [Nonempty M] {u : M → ℝ}
     have hxi : x ∈ (S.chart i).source := mem_atlasChartIdx S x
     have hev : ∀ᶠ w in 𝓝 (S.chart i x), w ∈ (S.chart i).target ∧
         HarmonicAt (u ∘ (S.chart i).symm) w :=
-      ((S.chart i).open_target.mem_nhds ((S.chart i).map_source hxi)).and (hu x).eventually
+      Filter.Eventually.and ((S.chart i).open_target.mem_nhds ((S.chart i).map_source hxi))
+        (hu x).eventually
     obtain ⟨r, hr, hball⟩ := Metric.eventually_nhds_iff_ball.1 hev
     obtain ⟨F, hFa, hFeq⟩ := harmonic_is_realOfHolomorphic (f := u ∘ (S.chart i).symm)
       (z := S.chart i x) (R := r) fun w hw => (hball w hw).2
@@ -622,6 +623,7 @@ theorem const_of_harmonic_off_finite [Nonempty M] {u : M → ℝ} (F : Finset M)
       by_cases hwp : w = S.chart i p
       · subst hwp
         simp only [Function.comp_apply, hcp, ũ, if_pos hp]
+        rfl
       · have hne : (S.chart i).symm w ≠ p := by
           intro hh; apply hwp; rw [← hh, (S.chart i).right_inv hwt]
         have hnF : (S.chart i).symm w ∉ F := fun hF => hw (by simp [hne, hF])
@@ -635,6 +637,7 @@ theorem const_of_harmonic_off_finite [Nonempty M] {u : M → ℝ} (F : Finset M)
         · exact hp (hwp ▸ hF)
         · exact hw (by simp [hwp, hF])
       simp only [Function.comp_apply, ũ, if_neg hnF]
+      rfl
   obtain ⟨c, hc⟩ := const_of_locallyHarmonic (S := S) key
   refine ⟨c, fun p hp => ?_⟩
   have := hc p
@@ -642,6 +645,8 @@ theorem const_of_harmonic_off_finite [Nonempty M] {u : M → ℝ} (F : Finset M)
   exact this
 
 namespace NondegChainMarking
+
+variable {m : NondegChainMarking S κ} {p₀ : M}
 
 /-- **The `Q`-step** (Faltings p.402): for distinct `P₁, …, P_g` with `θ(ΣP − ·) ≢ 0`,
 `‖θ‖(ΣP − Q) = c · Π_j G(P_j, Q)` for all `Q ∉ {P_j}`, with a constant `c > 0`. -/
