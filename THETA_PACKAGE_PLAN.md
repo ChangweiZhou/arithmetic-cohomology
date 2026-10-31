@@ -888,3 +888,23 @@ Remaining for T6 on X_σ: L2 (`LoopAreaIntegral`), L3 (`LoopAreaUnimodular`), L6
 - Fallback for theta: L1 + L2 alone give a (possibly non-principal) polarisation `Q` on Λ. The Frobenius normal form (built,
   `MarkingExistenceFrobenius`) gives elementary divisors `d_1 | … | d_g`, and theta functions with characteristics on `V*/Λ` exist for
   any polarisation type. So a theta function needs only L2.
+
+### Status (follow-up 11, theta lane): L2(A) reusable lemmas built
+
+Built: `Theta/Surface/WedgeIntegral.lean` (8 s, lb.sh OK; audit 75 decls, standard axioms):
+`cw` (dx∧dy-coefficient of a wedge of covectors) with `cw_comp_smul` (|τ'|² law), `cw_antisymm`, `cw_add_left`, `cw_smul_left`, `cw_sum_left`,
+`cw_reMulCLM : cw (Re a, Re b) = Im (a·conj b)`; `fderiv_apply_const`; **`integral_cw_closed_eq_zero`** (planar Stokes for dE∧β, β closed
+on an open U, E compactly supported in U, two IBPs with a bump cut-off); `dForm φ hφ : SmoothRealForm S` (exact forms), `cw_chart_change`,
+`integral_cutoff_cw`, `sum_integral_cutoff_cw_eq_zero`; `formWedge P α β = Σᵢ ∫ ρᵢ cw(αᵢ, βᵢ)`; **`formWedge_dForm_eq_zero`**
+(Stokes: ∫ dφ∧β = 0 for closed β); `formWedge_antisymm`; `integrableOn_wedge_density`; **`formWedge_add_exact`** (cohomological
+invariance in the first slot, for closed β); `integrableOn_target_of_vanishC`; **`formWedge_realPartForm : ∫ Re(f dz)∧Re(g dz) = Im ⟨f,g⟩`**.
+
+**Next (L2(A) assembly, est. 0.4–0.7k):** (1) de Rham injectivity on X_σ: a closed form with zero loop periods is exact
+(Hodge `hodgeDecompositionExistsSmooth_xSigma` + `eq_zero_of_re_loopPeriods`); (2) `Re(f dz) ≡ Σ_r Re b_r(f)·α_r` and
+`Re(−i f dz) ≡ Σ_r Im b_r(f)·α_r` mod exact, for `α_r = charForm(e*_r)`; (3) `Im⟨f,g⟩`, `Re⟨f,g⟩ = Im⟨f, i g⟩` expanded with
+`formWedge_add_exact` + bilinearity into `Q_rs = formWedge α_r α_s`; (4) package as `IsAreaMatrix` with the real matrix `c·Q`.
+(Needs `SmoothRealForm` linear combinations: add `SmoothRealForm.add/smul` or work coefficientwise as in `formWedge_add_exact`.)
+**L2(B) check:** Mathlib's `integral_image_eq_integral_abs_det_fderiv_smul` (already used in `setIntegral_density_change`) covers the
+sign-aware change of variables once each regular-value preimage neighbourhood is split by the sign of `det`: on each injective piece
+(inverse function theorem: `HasStrictFDerivAt.toOpenPartialHomeomorph`) the sign is constant, so `∫ f*φ = Σ sign·∫ φ` follows with
+`abs_det`. Euclidean Sard: `MeasureTheory.addHaar_image_eq_zero_of_det_fderivWithin_eq_zero`. Remaining L2(B) pieces as in follow-up 10.
