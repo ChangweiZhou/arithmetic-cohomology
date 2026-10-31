@@ -68,6 +68,7 @@ theorem frrZLK_fg_ne_bot (d : RR.Prime C →₀ ℤ) {V : C.X → C.X.Opens} (hx
     (h : 0 < faltingsZetaH0 C hregular hdim d) :
     (frrZLK C d hxV B).FG ∧ frrZLK C d hxV B ≠ ⊥ := by
   rw [faltingsZetaH0_eq_finrank_generic C hregular hdim d hxV B] at h
+  change 0 < Module.finrank K (frrZLK C d hxV B) at h
   refine ⟨Module.Finite.iff_fg.mp (Module.finite_of_finrank_pos h), fun hb => ?_⟩
   rw [hb, finrank_bot] at h
   exact lt_irrefl 0 h
@@ -94,6 +95,7 @@ theorem frrZ_hmul_of_rationalPlace (κ : RR.Prime C →₀ ℤ)
   have hle := Submodule.finrank_mono (frrZLK_mul_le C hregular hdim d (κ - d) hxV BD BE BDE hm)
   have hκ : faltingsZetaH0 C hregular hdim κ = faltingsZetaH0 C hregular hdim (d + (κ - d)) := by
     rw [add_sub_cancel]
+  unfold frrZLK at key hle
   rw [hκ, faltingsZetaH0_eq_finrank_generic C hregular hdim d hxV BD,
     faltingsZetaH0_eq_finrank_generic C hregular hdim (κ - d) hxV BE,
     faltingsZetaH0_eq_finrank_generic C hregular hdim (d + (κ - d)) hxV BDE]
