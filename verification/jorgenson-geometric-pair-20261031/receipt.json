@@ -1,0 +1,24 @@
+{
+ "slug": "geometric-pair",
+ "date": "20261031",
+ "base": "a4eeea414315faa1379a06ce698baf84bee10654",
+ "scope": "D6 anti-vacuity skeleton: GeometricOneNodePair with geometric fields only; toOneNodePair produces GenusLawCurves.OneNodePair with J the concrete plumbingPaperJ on actual fibres and surfacePaperJ on bases (rfl lemmas), limit via limit_of_analytic from Codex's Thm 2.4, Lemma 3.6, C3 and C4 on these surfaces; common parameter always exists.",
+ "hypotheses": "C3, C4, ScalarZetaZeroShift/SpinZetaZeroShift (zeta(0) genus formulas), fixed-base Fay data with hpos/htheta, characteristic matching and zero base characteristic, GenusData.",
+ "audit_command": "lake env lean Verification/JorgensonGeometricPairAudit.lean",
+ "sources": {
+  "RequestProject/Jorgenson/Degeneration/GeometricPairOneNode.lean": "d40f2016b6871ca46ad2e6b00df0794450a7b4a720c3ac50a4a6b680a09d2f65",
+  "Verification/JorgensonGeometricPairAudit.lean": "764e3f66913b6e412f2929416d1471f27cfb6ded7243e0a3e8874f3a05f8d1e5"
+ },
+ "axiom_gate": {
+  "gate": "listed_axiom_receipts",
+  "expected_count": 55,
+  "observed_count": 55,
+  "missing": {},
+  "unexpected": {},
+  "violations": [],
+  "lean_errors": false,
+  "passed": true,
+  "scope": "Only declarations explicitly listed in the audit source."
+ },
+ "passed": true
+}
