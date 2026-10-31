@@ -34,6 +34,7 @@ variable [IsIntegral C.X]
   (A : ComplexFibreSmoothAreaDensity C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf))
   (hConnected : PreconnectedSpace (ComplexRationalPoint C σ))
 
+omit [IsIntegral C.X] in
 /-- The ordered Green factor of at most one point is 1. -/
 theorem frrCanonicalGreenFactor_of_length_le_one
     (l : List (ComplexRationalPoint C σ)) (hl : l.length ≤ 1) :
@@ -87,7 +88,9 @@ theorem frrCanonicalSection_order_mem (hsec : Module.finrank K L = 1) (y : L)
       actualHorizontalTraceOrder C.toProjectiveFlatRelativeCurve E) :=
     Algebra.IsIntegral.isIntegral _
   have hint' : IsIntegral (𝓞 K) (algebraMap K L k) := by
-    simpa using hint.map (actualHorizontalTraceOrder C.toProjectiveFlatRelativeCurve E).val
+    have h0 : IsIntegral (𝓞 K) (k • (1 : L)) :=
+      hint.map (actualHorizontalTraceOrder C.toProjectiveFlatRelativeCurve E).val
+    rwa [Algebra.smul_def, mul_one] at h0
   have hk : IsIntegral (𝓞 K) k :=
     (isIntegral_algHom_iff ((Algebra.ofId K L).restrictScalars (𝓞 K))
       (algebraMap K L).injective).mp hint'

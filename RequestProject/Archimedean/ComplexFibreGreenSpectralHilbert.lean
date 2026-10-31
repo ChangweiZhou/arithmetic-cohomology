@@ -276,4 +276,21 @@ theorem arakelovOffDiagonal_sum_le (T : E →L[ℂ] E) {c : ℝ}
     linarith [hle (v k)]
   linarith
 
+omit [CompleteSpace E] in
+/-- Bookkeeping for a reduced inverse `G` on a closed subspace `N`: if `u = G (k • f)` with
+`f, u ∈ N`, then `(-k) • G (Π_N f) = -u`. -/
+theorem arakelovReducedInverse_neg_smul (N : Submodule ℂ E) [N.HasOrthogonalProjection]
+    (G : N →L[ℂ] N) (k : ℂ) (f u : E) (hf : f ∈ N) (hu : u ∈ N)
+    (huniq : (⟨u, hu⟩ : N) = G (k • (⟨f, hf⟩ : N))) :
+    (-k) • ((G (N.orthogonalProjection f) : N) : E) = -u := by
+  have hproj : N.orthogonalProjection f = ⟨f, hf⟩ :=
+    Submodule.orthogonalProjection_mem_subspace_eq_self (⟨f, hf⟩ : N)
+  rw [hproj]
+  have h1 : (⟨u, hu⟩ : N) = k • G ⟨f, hf⟩ := by rw [huniq, map_smul]
+  have h2 : u = k • ((G ⟨f, hf⟩ : N) : E) := by
+    have := congrArg Subtype.val h1
+    rw [Submodule.coe_smul] at this
+    exact this
+  rw [h2, neg_smul]
+
 end ArithCoh.Archimedean

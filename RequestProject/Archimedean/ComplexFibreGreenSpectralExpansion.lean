@@ -350,20 +350,10 @@ theorem arakelovGreenKernel_convolution (hConnected : PreconnectedSpace (Complex
 theorem arakelovScalarGreenOperator_of_graph (f : E) (hf : f ∈ Nperp) (u : E) (hu : u ∈ Nperp)
     (hg : (u, ((Real.pi / 2 : ℝ) : ℂ) • f) ∈ (L).graph) :
     arakelovScalarGreenOperator C σ hSmooth P A f = -u := by
-  set k : ℂ := ((Real.pi / 2 : ℝ) : ℂ) with hk
-  have hk0 : k ≠ 0 := Complex.ofReal_ne_zero.mpr (by positivity)
-  let fN : Nperp := ⟨f, hf⟩
-  let uN : Nperp := ⟨u, hu⟩
-  have huniq : uN = G (k • fN) :=
-    complexFibreScalarReducedInverse_unique C σ hSmooth P A (k • fN) uN hg
-  have hproj : (Nperp).orthogonalProjection f = fN :=
-    Submodule.orthogonalProjection_mem_subspace_eq_self fN
-  have h1 : uN = k • G fN := by rw [huniq, map_smul]
-  have h2 : u = k • ((G fN : Nperp) : E) := congrArg Subtype.val h1
-  have hGf : ((G fN : Nperp) : E) = k⁻¹ • u := by
-    rw [h2, smul_smul, inv_mul_cancel₀ hk0, one_smul]
-  rw [arakelovScalarGreenOperator_apply, hproj, hGf, smul_smul, neg_mul, mul_inv_cancel₀ hk0,
-    neg_smul, one_smul]
+  have huniq := complexFibreScalarReducedInverse_unique C σ hSmooth P A
+    (((Real.pi / 2 : ℝ) : ℂ) • (⟨f, hf⟩ : Nperp)) ⟨u, hu⟩ hg
+  rw [arakelovScalarGreenOperator_apply]
+  exact arakelovReducedInverse_neg_smul Nperp G _ f u hf hu huniq
 
 local notation "J" => complexFibreSmoothScalarToAreaL2 C σ hSmooth P A
 local notation "LF" => complexFibreSmoothScalarFaltingsLaplacian C σ hSmooth A
