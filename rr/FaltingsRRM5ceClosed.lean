@@ -24,12 +24,15 @@ set_option quotPrecheck false
 open AlgebraicGeometry CategoryTheory NumberField MeasureTheory Set Filter TopologicalSpace
 open ArithCoh.Curves ArithCoh.RelativeCanonical ArithCoh.Archimedean ArithCoh.Faltings
 open ArithCoh.Jorgenson.OmegaAdjKaehler ArithCoh.Jorgenson.DeligneDualLine
-open ArithCoh.Faltings.RootCoordinateRefinement
+open ArithCoh.Faltings.RootCoordinateRefinement ArithCoh.SerreLambda
 open ArithCoh.Faltings.RiemannRochConstruction.TraceFramePointNorms
 open scoped Classical BigOperators Topology TensorProduct
 
 local macro "nfm%" n:ident : term =>
   return Lean.mkIdent (Lean.mkPrivateNameCore `FaltingsRRActualFiniteSignedPointGreenNorm
+    (`ArithCoh.Faltings.RiemannRochConstruction ++ n.getId.eraseMacroScopes))
+local macro "nln%" n:ident : term =>
+  return Lean.mkIdent (Lean.mkPrivateNameCore `FaltingsRRActualSignedDivisorLines
     (`ArithCoh.Faltings.RiemannRochConstruction ++ n.getId.eraseMacroScopes))
 local macro "nst%" n:ident : term =>
   return Lean.mkIdent (Lean.mkPrivateNameCore `FaltingsRRActualSignedFibreTensorMaps
@@ -195,5 +198,180 @@ theorem m5ce_unitFrameAt (y : ComplexRationalPoint C σ) :
     exact (div_one 1).symm
 
 end Frame
+
+/-! ### The frames of `O(D)` -/
+
+section Divisor
+variable {K : Type} [Field K] [NumberField K]
+  (C : LCIProjectiveFlatRelativeCurve K) [IsIntegral C.X]
+  (hregular : ∀ y : C.X,
+    ((IsLocalRing.maximalIdeal (C.X.presheaf.stalk y)).spanFinrank : WithBot ℕ∞) =
+      ringKrullDim (C.X.presheaf.stalk y))
+  (hdim : ∀ y : C.X, ringKrullDim (C.X.presheaf.stalk y) ≤ 2)
+  (hSmooth : SmoothOfRelativeDimension 1 (genericFibreMap C.toProjectiveFlatRelativeCurve))
+  (w : InfinitePlace K)
+local notation "C₀" => C.toProjectiveFlatRelativeCurve
+local instance m5ceCDTopologyW :
+    TopologicalSpace (ComplexRationalPoint C.toProjectiveFlatRelativeCurve w.embedding) :=
+  complexRationalPointTopology C.toProjectiveFlatRelativeCurve w.embedding
+variable
+  (P : ComplexFibreFiniteFramePartition C.toProjectiveFlatRelativeCurve w.embedding hSmooth
+    (SheafOfModules.unit C.X.ringCatSheaf))
+  (A : ComplexFibreSmoothAreaDensity C.toProjectiveFlatRelativeCurve w.embedding hSmooth
+    (SheafOfModules.unit C.X.ringCatSheaf))
+  (hConnected : PreconnectedSpace (ComplexRationalPoint C.toProjectiveFlatRelativeCurve w.embedding))
+
+/-- **(Fr)+(N) The negative frame.** -/
+theorem m5ce_negativeFrameAt (p : RR.Prime C₀) (y : ComplexRationalPoint C₀ w.embedding) :
+    M5ceFrameAt C₀ w.embedding (RR.primeNegative C₀ p)
+      (fun q => RR.primeNegativePointGreenDatum C₀ hregular hdim w.embedding hSmooth P A
+        hConnected p q) y := by
+  obtain ⟨U, hyU, ⟨B⟩⟩ := ArithCoh.SerreLambda.localFrames_of_locallyRankOne _
+    (RR.primeNegative_locallyRankOne C₀ hregular hdim p)
+    (RR.arakelovComplexPointCenter C₀ w.embedding y)
+  exact ⟨U, hyU, (B.e U le_rfl).symm 1, m5ce_pv_frame_ne_zero _ _ _ U B _,
+    m5ce_negativeNorm_continuousAt C hregular hdim hSmooth w P A hConnected p y U hyU _⟩
+
+theorem m5ce_positiveCoef_eq (p : RR.Prime C₀) (q : ComplexRationalPoint C₀ w.embedding) :
+    RR.PointGreenDatum.coefficient C₀ w.embedding
+        (RR.primePositivePointGreenDatum C₀ hregular hdim w.embedding hSmooth P A hConnected p q) =
+      (RR.PointGreenDatum.coefficient C₀ w.embedding
+        (RR.primeNegativePointGreenDatum C₀ hregular hdim w.embedding hSmooth P A hConnected p
+          q))⁻¹ := by
+  dsimp only [RR.PointGreenDatum.coefficient, RR.primePositivePointGreenDatum,
+    RR.primeNegativePointGreenDatum]
+  rw [RR.primePositivePointGreenDatum_eq_1]
+
+/-- **(P) The positive frame**, through the dual relation with a negative frame. -/
+theorem m5ce_positiveFrameAt (p : RR.Prime C₀) (y : ComplexRationalPoint C₀ w.embedding) :
+    M5ceFrameAt C₀ w.embedding (RR.primePositive C₀ hregular hdim p)
+      (fun q => RR.primePositivePointGreenDatum C₀ hregular hdim w.embedding hSmooth P A
+        hConnected p q) y := by
+  obtain ⟨U₁, hy₁, e₁, he₁, hce₁⟩ :=
+    m5ce_negativeFrameAt C hregular hdim hSmooth w P A hConnected p y
+  obtain ⟨U₂, hy₂, ⟨B⟩⟩ := ArithCoh.SerreLambda.localFrames_of_locallyRankOne _
+    (RR.primePositive_locallyRankOne C₀ hregular hdim p)
+    (RR.arakelovComplexPointCenter C₀ w.embedding y)
+  have hyU : RR.arakelovComplexPointCenter C₀ w.embedding y ∈ U₁ ⊓ U₂ := ⟨hy₁, hy₂⟩
+  obtain ⟨he, hce⟩ := m5ce_frame_res C₀ w.embedding _ _ y (inf_le_left : U₁ ⊓ U₂ ≤ U₁) hyU e₁ he₁
+    hce₁
+  set e := (RR.primeNegative C₀ p).presheaf.map (homOfLE (inf_le_left : U₁ ⊓ U₂ ≤ U₁)).op e₁
+  set s := (RR.primePositive C₀ hregular hdim p).presheaf.map
+    (homOfLE (inf_le_right : U₁ ⊓ U₂ ≤ U₂)).op ((B.e U₂ le_rfl).symm 1)
+  have hs : m5cePv (complexFibreι C₀ w.embedding) y.val _ (U₁ ⊓ U₂)
+      (m5ce_range_of_center C₀ w.embedding _ y hyU) s ≠ 0 := by
+    rw [m5ce_pv_res (complexFibreι C₀ w.embedding) y.val _ _ _
+      (m5ce_range_of_center C₀ w.embedding U₂ y hy₂)]
+    exact m5ce_pv_frame_ne_zero _ _ _ U₂ B _
+  have hNe : m5ceDatumNorm C₀ w.embedding _ (fun q => RR.primeNegativePointGreenDatum C₀ hregular
+      hdim w.embedding hSmooth P A hConnected p q) (U₁ ⊓ U₂) e y ≠ 0 := by
+    rw [m5ceDatumNorm_of_mem C₀ w.embedding _ _ _ e y hyU
+      (m5ce_range_of_center C₀ w.embedding _ y hyU)]
+    exact div_ne_zero (norm_ne_zero_iff.mpr ((LinearEquiv.map_ne_zero_iff _).mpr he))
+      (m5ce_datumCoef_pos _ _ _).ne'
+  have hyV : y.val default ∈ complexFibreι C₀ w.embedding ⁻¹ᵁ (U₁ ⊓ U₂) :=
+    (RR.arakelovCenter_mem_iff C₀ w.embedding y _).mpr hyU
+  refine ⟨U₁ ⊓ U₂, hyU, s, hs, ?_⟩
+  have hF : ContinuousAt (fun q => ‖RR.m5cePointEval (complexFibreι C₀ w.embedding ⁻¹ᵁ (U₁ ⊓ U₂))
+      ((complexFibreι C₀ w.embedding).app (U₁ ⊓ U₂)
+        (((nln% actualRRPrimeNegativePositiveIso) C₀ hregular hdim p).hom.app (U₁ ⊓ U₂)
+          (sheafTensorSection _ _ (U₁ ⊓ U₂) (e ⊗ₜ[Γ(C.X, U₁ ⊓ U₂)] s)))) q‖ /
+      m5ceDatumNorm C₀ w.embedding _ (fun q => RR.primeNegativePointGreenDatum C₀ hregular
+        hdim w.embedding hSmooth P A hConnected p q) (U₁ ⊓ U₂) e q) y :=
+    (m5ce_pointEval_continuousAt C₀ w.embedding hSmooth _ _ y hyV).norm.div hce hNe
+  refine hF.congr ?_
+  filter_upwards [(m5ce_isOpen_center C₀ w.embedding (U₁ ⊓ U₂)).mem_nhds hyU,
+    hce.eventually_ne hNe] with q hq hq0
+  have hU := m5ce_range_of_center C₀ w.embedding _ q hq
+  have hqV := (RR.arakelovCenter_mem_iff C₀ w.embedding q _).mpr hq
+  have h1 := m5ce_positiveCoordinate_pointSection C₀ hregular hdim w.embedding hSmooth P A
+    hConnected p q (U₁ ⊓ U₂) hU e s
+  rw [m5ceDatumNorm_of_mem C₀ w.embedding _ _ _ e q hq hU] at hq0 ⊢
+  rw [m5ceDatumNorm_of_mem C₀ w.embedding _ _ _ s q hq hU, RR.m5cePointEval_of_mem _ _ q hqV hU,
+    ← h1, m5ce_positiveCoef_eq C hregular hdim hSmooth w P A hConnected p q, norm_mul]
+  have hχ : ‖RR.PointGreenDatum.coordinate C₀ w.embedding
+      (RR.primeNegativePointGreenDatum C₀ hregular hdim w.embedding hSmooth P A hConnected p q)
+      (m5cePv (complexFibreι C₀ w.embedding) q.val _ (U₁ ⊓ U₂) hU e)‖ ≠ 0 := fun h0 =>
+    hq0 (by rw [h0, zero_div])
+  have hc := (m5ce_datumCoef_pos C₀ w.embedding
+    (RR.primeNegativePointGreenDatum C₀ hregular hdim w.embedding hSmooth P A hConnected p q)).ne'
+  field_simp
+
+/-- **(T) Signed powers.** -/
+theorem m5ce_powerFrameAt (p : RR.Prime C₀) (positive : Bool) (n : ℕ)
+    (y : ComplexRationalPoint C₀ w.embedding) :
+    M5ceFrameAt C₀ w.embedding (RR.primePower C₀ hregular hdim p positive n)
+      (fun q => RR.primePowerPointGreenDatum C₀ hregular hdim w.embedding hSmooth P A
+        hConnected p positive n q) y := by
+  induction n with
+  | zero => exact m5ce_unitFrameAt C₀ w.embedding y
+  | succ n ih =>
+    cases positive
+    · refine m5ce_frameAt_tensor C₀ w.embedding (RR.primeNegative C₀ p)
+        (RR.primePower C₀ hregular hdim p false n) _ _ _ _ y
+        (m5ce_negativeFrameAt C hregular hdim hSmooth w P A hConnected p y) ih
+        (fun U a b => sheafTensorSection _ _ U (a ⊗ₜ[Γ(C.X, U)] b)) ?_ ?_
+      · intro U a b q hq
+        dsimp only [RR.PointGreenDatum.coordinate, RR.primePowerPointGreenDatum,
+          RR.primeNegativePointGreenDatum]
+        rw [RR.primePowerPointGreenDatum_eq_2, (nfm% actualRRTensorPointGreenDatum.eq_1)]
+        dsimp only
+        rw [(nst% actualRRArithmeticTensorPointCoordinates.eq_1)]
+        exact m5ce_tensorCoord_pv (complexFibreι C₀ w.embedding) q.val _ _ _ _ _ _ U _ a b
+      · intro q
+        dsimp only [RR.PointGreenDatum.coefficient, RR.primePowerPointGreenDatum,
+          RR.primeNegativePointGreenDatum]
+        rw [RR.primePowerPointGreenDatum_eq_2, (nfm% actualRRTensorPointGreenDatum.eq_1)]
+    · refine m5ce_frameAt_tensor C₀ w.embedding (RR.primePositive C₀ hregular hdim p)
+        (RR.primePower C₀ hregular hdim p true n) _ _ _ _ y
+        (m5ce_positiveFrameAt C hregular hdim hSmooth w P A hConnected p y) ih
+        (fun U a b => sheafTensorSection _ _ U (a ⊗ₜ[Γ(C.X, U)] b)) ?_ ?_
+      · intro U a b q hq
+        dsimp only [RR.PointGreenDatum.coordinate, RR.primePowerPointGreenDatum,
+          RR.primePositivePointGreenDatum]
+        rw [RR.primePowerPointGreenDatum_eq_2, (nfm% actualRRTensorPointGreenDatum.eq_1)]
+        dsimp only
+        rw [(nst% actualRRArithmeticTensorPointCoordinates.eq_1)]
+        exact m5ce_tensorCoord_pv (complexFibreι C₀ w.embedding) q.val _ _ _ _ _ _ U _ a b
+      · intro q
+        dsimp only [RR.PointGreenDatum.coefficient, RR.primePowerPointGreenDatum,
+          RR.primePositivePointGreenDatum]
+        rw [RR.primePowerPointGreenDatum_eq_2, (nfm% actualRRTensorPointGreenDatum.eq_1)]
+
+/-- **(T) Integer multiples.** -/
+theorem m5ce_intFrameAt (p : RR.Prime C₀) (z : ℤ) (y : ComplexRationalPoint C₀ w.embedding) :
+    M5ceFrameAt C₀ w.embedding (RR.integerPrimeSheaf C₀ hregular hdim p z)
+      (fun q => RR.integerPrimePointGreenDatum C₀ hregular hdim w.embedding hSmooth P A
+        hConnected p z q) y := by
+  cases z with
+  | ofNat n => exact m5ce_powerFrameAt C hregular hdim hSmooth w P A hConnected p true n y
+  | negSucc n => exact m5ce_powerFrameAt C hregular hdim hSmooth w P A hConnected p false (n + 1) y
+
+/-- **(T) Every `O(D) = finiteSheafList d ps` has a Green frame at every point.** -/
+theorem m5ce_listFrameAt (d : RR.Prime C₀ →₀ ℤ) (ps : List (RR.Prime C₀))
+    (y : ComplexRationalPoint C₀ w.embedding) :
+    M5ceFrameAt C₀ w.embedding (RR.finiteSheafList C₀ hregular hdim d ps)
+      (fun q => RR.finiteSheafListPointGreenDatum C₀ hregular hdim w.embedding hSmooth P A
+        hConnected d ps q) y := by
+  induction ps with
+  | nil => exact m5ce_unitFrameAt C₀ w.embedding y
+  | cons p ps ih =>
+    refine m5ce_frameAt_tensor C₀ w.embedding (RR.integerPrimeSheaf C₀ hregular hdim p (d p))
+      (RR.finiteSheafList C₀ hregular hdim d ps) _ _ _ _ y
+      (m5ce_intFrameAt C hregular hdim hSmooth w P A hConnected p (d p) y) ih
+      (fun U a b => sheafTensorSection _ _ U (a ⊗ₜ[Γ(C.X, U)] b)) ?_ ?_
+    · intro U a b q hq
+      dsimp only [RR.PointGreenDatum.coordinate, RR.finiteSheafListPointGreenDatum,
+        RR.integerPrimePointGreenDatum]
+      rw [RR.finiteSheafListPointGreenDatum_eq_2, (nfm% actualRRTensorPointGreenDatum.eq_1)]
+      dsimp only
+      rw [(nst% actualRRArithmeticTensorPointCoordinates.eq_1)]
+      exact m5ce_tensorCoord_pv (complexFibreι C₀ w.embedding) q.val _ _ _ _ _ _ U _ a b
+    · intro q
+      dsimp only [RR.PointGreenDatum.coefficient, RR.finiteSheafListPointGreenDatum,
+        RR.integerPrimePointGreenDatum]
+      rw [RR.finiteSheafListPointGreenDatum_eq_2, (nfm% actualRRTensorPointGreenDatum.eq_1)]
+
+end Divisor
 
 end ArithCoh.Faltings.RiemannRochConstruction
