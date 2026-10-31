@@ -71,7 +71,7 @@ theorem faltingsEllipticTorusGreen_bddAbove {τ : ℂ} (hτ : 0 < τ.im) :
   refine ⟨max (Real.log (max C 1)) 0 - Real.log (faltingsEllipticEtaNorm τ) +
     |Real.log (faltingsEllipticEtaNorm τ)|, by
       have := le_max_right (Real.log (max C 1)) 0
-      have := neg_abs_le (Real.log (faltingsEllipticEtaNorm τ))
+      have := le_abs_self (Real.log (faltingsEllipticEtaNorm τ))
       linarith, fun s t hs ht => ?_⟩
   have hmem : (s : ℂ) + t * τ + (1 + τ) / 2 ∈ K := ⟨(s, t), ⟨hs, ht⟩, rfl⟩
   have hb := hC _ hmem
@@ -151,8 +151,9 @@ theorem faltingsEllipticTorusGreen_integrable_prod {τ : ℂ} (hτ : 0 < τ.im) 
       simp only [integral_const, measureReal_restrict_apply_univ, Real.volume_real_Ioc, sub_zero,
         max_eq_left zero_le_one, smul_eq_mul, one_mul] at h1
       rw [Real.norm_eq_abs, abs_of_nonneg (integral_nonneg fun s => norm_nonneg _)]
-      have ht2 : t ^ 2 - t + 1 / 6 ≥ -1 := by nlinarith [ht.1, ht.2]
+      have ht2 : t ^ 2 - t + 1 / 6 ≤ 1 := by nlinarith [ht.1, ht.2]
       have hpb : 0 < π * τ.im := mul_pos Real.pi_pos hτ
+      have := mul_le_mul_of_nonneg_left ht2 hpb.le
       nlinarith
 
 /-- `∫∫_{(0,1]²} g_τ(s + tτ) ds dt = 0`. -/
@@ -167,10 +168,11 @@ theorem faltingsEllipticTorusGreen_integral_prod {τ : ℂ} (hτ : 0 < τ.im) :
     exact faltingsEllipticTorusGreenST_line_integral hτ ht
   rw [integral_congr_ae h, ← intervalIntegral.integral_of_le zero_le_one]
   simp only [intervalIntegral.integral_const_mul]
-  rw [intervalIntegral.integral_add (by fun_prop) (by fun_prop),
-    intervalIntegral.integral_sub (by fun_prop) (by fun_prop)]
-  simp [integral_pow]
-  ring
+  rw [intervalIntegral.integral_add (by apply Continuous.intervalIntegrable; fun_prop)
+      (by apply Continuous.intervalIntegrable; fun_prop),
+    intervalIntegral.integral_sub (by apply Continuous.intervalIntegrable; fun_prop)
+      (by apply Continuous.intervalIntegrable; fun_prop)]
+  norm_num [integral_pow]
 
 /-- `∫_{(0,1]²} g_τ(x₀ + x₁τ) dx = 0` (cube form). -/
 theorem faltingsEllipticTorusGreen_integral_cube {τ : ℂ} (hτ : 0 < τ.im) :
@@ -188,8 +190,9 @@ theorem faltingsEllipticTorusGreen_integral_eq_zero {τ : ℂ} (hτ : 0 < τ.im)
     (fun z => (faltingsEllipticTorusGreen τ z : ℂ))
   rw [show (∫ x, (faltingsEllipticTorusGreen τ ((x 0 : ℂ) + (x 1 : ℂ) * τ) : ℂ)
       ∂(ArithCoh.Theta.cubeMeasure (Fin 2))) = 0 by
-    rw [integral_ofReal, faltingsEllipticTorusGreen_integral_cube hτ, Complex.ofReal_zero]] at h
-  rw [integral_ofReal] at h
+    rw [integral_complex_ofReal, faltingsEllipticTorusGreen_integral_cube hτ,
+      Complex.ofReal_zero]] at h
+  rw [integral_complex_ofReal] at h
   have hb : (1 / τ.im) ≠ 0 := by positivity
   have := (smul_eq_zero.1 h).resolve_left hb
   exact_mod_cast this
