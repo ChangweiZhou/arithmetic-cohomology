@@ -685,3 +685,27 @@ abbrev verticalConsPullbackIso (σ : K →+* ℂ) (d : RR.Prime C →₀ ℤ) (p
     actualRRFiniteSheafList_vertical_consPullbackIso) C hregular hdim σ d p hp ps
 
 end ArithCoh.Faltings.RR
+
+/-! ### Appended for roadmap M5f (lane Λ): literal carrier constants
+
+Term macros that elaborate to the private carrier constants THEMSELVES (not to abbrev
+aliases). Terms built with them are syntactically identical to the terms of the d3 interface
+rr/FaltingsIfaceLambdaMetric.lean; with the `RR.*` abbrev aliases the kernel instead unfolds
+the complex pullback functor when it compares the two (≈ 30–60 s per comparison).
+* `faltingsLambdaPrime%`: the type of prime divisors (`actualRRPrime`);
+* `faltingsLambdaTail%`: the literal tensor fold `actualRRFiniteSheafList`;
+* `faltingsLambdaIntegerPrimeSheaf%`: `actualRRIntegerPrimeSheaf`;
+* `faltingsLambdaVerticalConsIso%`: `actualRRFiniteSheafList_vertical_consPullbackIso`.
+-/
+macro "faltingsLambdaPrime%" : term =>
+  return Lean.mkIdent (Lean.mkPrivateNameCore `FaltingsRRActualSignedDivisorLines
+    `ArithCoh.Faltings.RiemannRochConstruction.actualRRPrime)
+macro "faltingsLambdaTail%" : term =>
+  return Lean.mkIdent (Lean.mkPrivateNameCore `FaltingsRRActualSignedDivisorLines
+    `ArithCoh.Faltings.RiemannRochConstruction.actualRRFiniteSheafList)
+macro "faltingsLambdaIntegerPrimeSheaf%" : term =>
+  return Lean.mkIdent (Lean.mkPrivateNameCore `FaltingsRRActualSignedDivisorLines
+    `ArithCoh.Faltings.RiemannRochConstruction.actualRRIntegerPrimeSheaf)
+macro "faltingsLambdaVerticalConsIso%" : term =>
+  return Lean.mkIdent (Lean.mkPrivateNameCore `FaltingsRRActualVerticalFoldHead
+    `ArithCoh.Faltings.RiemannRochConstruction.actualRRFiniteSheafList_vertical_consPullbackIso)

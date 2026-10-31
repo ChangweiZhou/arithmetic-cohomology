@@ -1,0 +1,4 @@
+import FaltingsArakelovAdmissibleOmegaFinal
+open ArithCoh.Faltings.RiemannRochConstruction
+#print axioms arakelovGreenDiagonalRegularization_holds
+#print axioms arakelovOmegaResidueMetric_omegaAdmissible_final
