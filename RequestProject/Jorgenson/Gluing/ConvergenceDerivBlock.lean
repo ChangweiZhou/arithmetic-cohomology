@@ -345,6 +345,14 @@ theorem differentiableAt (hΦ : ModeBlockLinear Φ) {c c' : ℝ → Fin 2 → Fi
     DifferentiableAt ℝ (fun μ => Φ (c μ)) x :=
   (hΦ.hasDerivAt hs hsc hx hcx hd hg hg').differentiableAt
 
+theorem hasDerivAt_smul (hΦ : ModeBlockLinear Φ) (a : ℝ) {c c' : ℝ → Fin 2 → Fin 2 → ℤ → ℝ}
+    {s : Set ℝ} (hs : IsOpen s) (hsc : Convex ℝ s) {x : ℝ} (hx : x ∈ s) {C : ℝ}
+    (hcx : ∀ i j n, |c x i j n| ≤ C)
+    (hd : ∀ i j n, ∀ y ∈ s, HasDerivAt (fun z => c z i j n) (c' y i j n) y)
+    {g : ℤ → ℝ} (hg : Summable g) (hg' : ∀ y ∈ s, ∀ i j n, |c' y i j n| ≤ g n) :
+    HasDerivAt (fun μ => a • Φ (c μ)) (a • Φ (c' x)) x :=
+  (hΦ.hasDerivAt hs hsc hx hcx hd hg hg').const_smul a
+
 end ModeBlockLinear
 
 theorem norm_add4_le {E : Type*} [SeminormedAddCommGroup E] (a b c d : E) :
@@ -388,6 +396,15 @@ theorem deriv_modeBlockOp {c c' : ℝ → Fin 2 → Fin 2 → ℤ → ℝ} {s : 
     {g : ℤ → ℝ} (hg : Summable g) (hg' : ∀ y ∈ s, ∀ i j n, |c' y i j n| ≤ g n) :
     deriv (fun μ => modeBlockOp (c μ)) x = modeBlockOp (c' x) :=
   modeBlockLinear_modeBlockOp.deriv_eq hs hsc hx hcx hd hg hg'
+
+/-- **Differentiation of `a • modeBlockOp` families in operator norm.** -/
+theorem hasDerivAt_smul_modeBlockOp (a : ℝ) {c c' : ℝ → Fin 2 → Fin 2 → ℤ → ℝ} {s : Set ℝ}
+    (hs : IsOpen s) (hsc : Convex ℝ s) {x : ℝ} (hx : x ∈ s) {C : ℝ}
+    (hcx : ∀ i j n, |c x i j n| ≤ C)
+    (hd : ∀ i j n, ∀ y ∈ s, HasDerivAt (fun z => c z i j n) (c' y i j n) y)
+    {g : ℤ → ℝ} (hg : Summable g) (hg' : ∀ y ∈ s, ∀ i j n, |c' y i j n| ≤ g n) :
+    HasDerivAt (fun μ => a • modeBlockOp (c μ)) (a • modeBlockOp (c' x)) x :=
+  modeBlockLinear_modeBlockOp.hasDerivAt_smul a hs hsc hx hcx hd hg hg'
 
 /-- Nuclearity with `‖modeBlockOp c‖₁ ≤ 8 Σₙ g n` for entries dominated by a summable `g`. -/
 theorem traceNorm_modeBlockOp_le_of_bound {c : Fin 2 → Fin 2 → ℤ → ℝ} {g : ℤ → ℝ}

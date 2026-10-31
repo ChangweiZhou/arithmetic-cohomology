@@ -162,7 +162,7 @@ theorem hasDerivAt_annulusDtN_entry {κ L : ℝ} (hκL : 0 < κ * L) (i j : Fin 
 
 /-! ### Bounds on the `κ`-derivatives -/
 
-theorem exp_neg_mul_one_add_two_mul_le {x : ℝ} (hx : 0 ≤ x) :
+theorem exp_neg_mul_one_add_two_mul_le {x : ℝ} (_hx : 0 ≤ x) :
     Real.exp (-x) * (1 + 2 * x) ≤ 4 * Real.exp (-(x / 2)) := by
   have h1 : 1 + 2 * x ≤ 4 * Real.exp (x / 2) := by
     have := Real.add_one_le_exp (x / 2); linarith
@@ -172,7 +172,7 @@ theorem exp_neg_mul_one_add_two_mul_le {x : ℝ} (hx : 0 ≤ x) :
         mul_le_mul_of_nonneg_left h1 (Real.exp_pos _).le
     _ = 4 * Real.exp (-(x / 2)) := by rw [← h2]; ring
 
-theorem exp_neg_mul_one_add_two_mul_le_two {x : ℝ} (hx : 0 ≤ x) :
+theorem exp_neg_mul_one_add_two_mul_le_two {x : ℝ} (_hx : 0 ≤ x) :
     Real.exp (-x) * (1 + 2 * x) ≤ 2 := by
   have h1 : 1 + 2 * x ≤ 2 * Real.exp x := by
     have := Real.add_one_le_exp x; linarith
@@ -182,7 +182,7 @@ theorem exp_neg_mul_one_add_two_mul_le_two {x : ℝ} (hx : 0 ≤ x) :
     _ = 2 := by rw [show Real.exp (-x) * (2 * Real.exp x) = 2 * (Real.exp (-x) * Real.exp x) by
           ring, h2, mul_one]
 
-theorem abs_adiagDeriv_sub_one_le {κ L : ℝ} (hκ : 0 < κ) (hx : 1 ≤ κ * L) :
+theorem abs_adiagDeriv_sub_one_le {κ L : ℝ} (_hκ : 0 < κ) (hx : 1 ≤ κ * L) :
     |adiagDeriv κ L - 1| ≤ 4 * (Real.exp (-(κ * L)) * (1 + 2 * (κ * L))) := by
   set E := Real.exp (-(κ * L)) with hEdef
   have hQ : Real.exp (-2 * κ * L) = E ^ 2 := by
@@ -205,7 +205,7 @@ theorem abs_adiagDeriv_sub_one_le {κ L : ℝ} (hκ : 0 < κ) (hx : 1 ≤ κ * L
     _ ≤ 4 * (E * (1 + 2 * x)) * (1 - E ^ 2) ^ 2 :=
         mul_le_mul_of_nonneg_left h2 (by positivity)
 
-theorem abs_aoffDeriv_le {κ L : ℝ} (hκ : 0 < κ) (hx : 1 ≤ κ * L) :
+theorem abs_aoffDeriv_le {κ L : ℝ} (_hκ : 0 < κ) (hx : 1 ≤ κ * L) :
     |aoffDeriv κ L| ≤ 4 * (Real.exp (-(κ * L)) * (1 + 2 * (κ * L))) := by
   set E := Real.exp (-(κ * L)) with hEdef
   have hQ : Real.exp (-2 * κ * L) = E ^ 2 := by
@@ -419,7 +419,7 @@ theorem hasDerivAt_capDtN_curve {k β : ℝ → ℝ} {k' β' μ T : ℝ} (hk : H
   have h := (hk.mul (hr.const_sub 1)).div (hr.const_add 1) h1r
   unfold capDtN capDtNDeriv
   convert h using 1
-  simp only [Pi.mul_apply, Pi.sub_apply, Pi.add_apply]
+  simp only [Pi.mul_apply]
   field_simp
   ring
 
@@ -429,6 +429,7 @@ theorem mul_exp_neg_le_one {x : ℝ} : x * Real.exp (-x) ≤ 1 := by
   have h3 := Real.exp_pos (-x)
   nlinarith
 
+set_option maxHeartbeats 1600000 in
 /-- **The cap derivative against the half-cylinder** (`κ′ = 2/κ`, `b ≥ 0`, `|b′| ≤ D κ`,
 `κ ≥ ½`, `T ≥ 1`): `|∂μ capDtN − 2/κ| ≤ (192 + 16 D) κ e^{−κT}`. -/
 theorem abs_capDtNDeriv_sub_le {κ b b' T D : ℝ} (hκ : 1 / 2 ≤ κ) (hb : 0 ≤ b)
@@ -531,17 +532,22 @@ theorem abs_capDtNDeriv_sub_le {κ b b' T D : ℝ} (hκ : 1 / 2 ≤ κ) (hb : 0 
   rw [abs_neg]
   -- collect
   have hTX : κ * T * X ≤ Y := by
-    rw [hXY]; nlinarith
-  have hXY' : X ≤ Y := by rw [hXY]; nlinarith
-  have hYk : Y ≤ 2 * (κ * Y) := by nlinarith
+    calc κ * T * X = (κ * T * Y) * Y := by rw [hXY]; ring
+      _ ≤ 1 * Y := mul_le_mul_of_nonneg_right hκTY hY0.le
+      _ = Y := one_mul _
+  have hXY' : X ≤ Y := by rw [hXY]; exact mul_le_of_le_one_left hY0.le hY1
+  have hYk : Y ≤ 2 * (κ * Y) := by
+    have := mul_le_mul_of_nonneg_right (show (1 : ℝ) ≤ 2 * κ by linarith) hY0.le
+    linarith
+  have hkXY : κ * X ≤ κ * Y := mul_le_mul_of_nonneg_left hXY' hκ0.le
   have hfin : 16 * X + 8 * κ * (X * (8 * T + 4 + 2 * D)) ≤ (192 + 16 * D) * (κ * Y) := by
-    have a1 : 16 * X ≤ 32 * (κ * Y) := by linarith
-    have a2 : 64 * (κ * T * X) ≤ 128 * (κ * Y) := by linarith
-    have a3 : 32 * (κ * X) ≤ 32 * (κ * Y) := by nlinarith
-    have a4 : 16 * D * (κ * X) ≤ 16 * D * (κ * Y) := by
-      have : κ * X ≤ κ * Y := mul_le_mul_of_nonneg_left hXY' hκ0.le
-      nlinarith
-    nlinarith
+    have a4 : 16 * D * (κ * X) ≤ 16 * D * (κ * Y) :=
+      mul_le_mul_of_nonneg_left hkXY (by linarith)
+    have e2 : 8 * κ * (X * (8 * T + 4 + 2 * D)) =
+        64 * (κ * T * X) + 32 * (κ * X) + 16 * D * (κ * X) := by ring
+    have e3 : (192 + 16 * D) * (κ * Y) = 192 * (κ * Y) + 16 * D * (κ * Y) := by ring
+    rw [e2, e3]
+    linarith
   linarith
 
 /-! ### The cap entries in `μ` -/
