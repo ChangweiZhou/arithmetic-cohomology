@@ -1,0 +1,3 @@
+import RequestProject.DRR.Divisor.OriginalTotalSupportedH0ProjectiveCore
+#print axioms ArithCoh.DRR.Divisor.originalDoubleSupportedH0_finite
+#print axioms ArithCoh.DRR.Divisor.originalDoubleSupportedH0_projective

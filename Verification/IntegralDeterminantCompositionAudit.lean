@@ -1,0 +1,11 @@
+import RequestProject.SerreLambda.IntegralDeterminantCompositionCore
+
+#print axioms ArithCoh.SerreLambda.compositeConeSection
+#print axioms ArithCoh.SerreLambda.sequentialConeSplit_stabilized
+#print axioms ArithCoh.SerreLambda.integralConeScalar_comp_signed
+#print axioms ArithCoh.SerreLambda.integralConeScalar_normalized_comp
+#print axioms ArithCoh.SerreLambda.integralTwoTermDeterminantTransport_coordinate
+#print axioms ArithCoh.SerreLambda.integralTwoTermDeterminantTransport_comp
+#print axioms ArithCoh.SerreLambda.twoTermDetTransport_comp
+#print axioms ArithCoh.SerreLambda.twoTermDetTransport_id
+#print axioms ArithCoh.SerreLambda.twoTermDetTransport_homotopy

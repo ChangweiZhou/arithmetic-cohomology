@@ -1,0 +1,6 @@
+import RequestProject.ClosedImmersion.FiniteLineBundleAtlasCore
+
+#print axioms ArithCoh.Curves.isAffineOpen_inf_of_isSeparated
+#print axioms ArithCoh.Curves.FiniteAffineCover.isAffine_inf
+#print axioms ArithCoh.Curves.FiniteAffineCover.isAffine_inf₃
+#print axioms ArithCoh.ClosedImmersion.exists_finiteAffineAtlas

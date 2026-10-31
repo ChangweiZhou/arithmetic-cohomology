@@ -1,0 +1,6 @@
+import RequestProject.ProjectiveFiniteness.AffineQuasicoherentLocalization
+
+#print axioms ArithCoh.TwistGeneration.affine_exists_pow_smul_lift
+#print axioms ArithCoh.TwistGeneration.affine_exists_pow_smul_eq_zero
+#print axioms ArithCoh.ProjectiveFiniteness.localizesOn_of_isQuasicoherent
+#print axioms ArithCoh.Projective.H1_subsingleton_of_localizesOn

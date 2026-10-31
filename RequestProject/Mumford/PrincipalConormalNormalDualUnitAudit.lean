@@ -9,3 +9,10 @@ import RequestProject.Mumford.PrincipalConormalNormalDualUnit
 #print axioms ArithCoh.Mumford.PrincipalConormalNormalDualUnit.normalReframe_cancellation
 #print axioms ArithCoh.Mumford.PrincipalConormalNormalDualUnit.normalReframe_unique
 #print axioms ArithCoh.Mumford.PrincipalConormalNormalDualUnit.normalReframe_cocycle
+#print axioms ArithCoh.Mumford.PrincipalConormalNormalDualUnit.residueUnitAsUnit
+#print axioms ArithCoh.Mumford.PrincipalConormalNormalDualUnit.residueUnitAsUnit_coe
+#print axioms ArithCoh.Mumford.PrincipalConormalNormalDualUnit.residueUnitAsUnit_inv_coe
+#print axioms ArithCoh.Mumford.PrincipalConormalNormalDualUnit.normalReframeEquiv
+#print axioms ArithCoh.Mumford.PrincipalConormalNormalDualUnit.normalReframeEquiv_apply
+#print axioms ArithCoh.Mumford.PrincipalConormalNormalDualUnit.normalReframeEquiv_inverse
+#print axioms ArithCoh.Mumford.PrincipalConormalNormalDualUnit.normalReframeEquiv_cocycle

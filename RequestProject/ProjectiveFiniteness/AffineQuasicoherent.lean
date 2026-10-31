@@ -1,7 +1,6 @@
 module
 
 public import RequestProject.ProjectiveFiniteness.AffineQuasicoherentLocalization
-
 public import RequestProject.TwistGeneration.AffineDenominators
 public import RequestProject.PNCohomology.AffineAcyclic
 public import RequestProject.SheafCohomology.P1SheafCohomology

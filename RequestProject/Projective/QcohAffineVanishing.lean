@@ -1,7 +1,6 @@
 module
 
 public import RequestProject.Projective.QcohAffineH1
-
 public import RequestProject.SheafCohomology.SchemeCech
 public import RequestProject.Curves.FiniteAffineCover
 
@@ -31,7 +30,13 @@ noncomputable section
 
 universe u
 
+namespace ArithCoh.Projective
 
+open AlgebraicGeometry CategoryTheory Opposite TopologicalSpace ArithCoh.Geom ArithCoh.SheafCoh
+  ArithCoh.Curves
+
+
+end ArithCoh.Projective
 
 namespace ArithCoh.Projective
 

@@ -2,6 +2,7 @@ module
 
 public import RequestProject.ClosedImmersion.FinitePresentation
 public import RequestProject.ClosedImmersion.OpenRestriction
+public import RequestProject.Curves.FiniteAffineCoverCore
 public import RequestProject.Curves.FiniteAffineCover
 
 /-! Finite-presentation and quasicoherence from actual local frames.

@@ -1,5 +1,7 @@
 module
 
+public import RequestProject.BaseLinear.FrameZeroCoordinatesCore
+
 public import RequestProject.Curves.FiniteAffineCover
 public import RequestProject.Curves.CochainAlgebra
 
@@ -114,9 +116,6 @@ def transitionCocycle {L : X.Modules} (A : ∀ i, ModuleTrivialOn L (W i)) : Tra
     rw [transFn_res, transFn_res, transFn_res, transFn_cocycle]
 
 variable (W) in
-/-- Coordinate `0`-cochains `∏ Γ(Wᵢ, 𝒪)`. -/
-abbrev CoordC0 : Type u := ∀ i, Γ(X, W i)
-variable (W) in
 /-- Coordinate `1`-cochains `∏ Γ(Wᵢ ∩ Wⱼ, 𝒪)`. -/
 abbrev CoordC1 : Type u := ∀ i j, Γ(X, W i ⊓ W j)
 variable (W) in
@@ -193,10 +192,6 @@ section Agreement
 
 variable {L : X.Modules} (A : ∀ i, ModuleTrivialOn L (W i))
 
-/-- `0`-cochains of `L` written in the local frames. -/
-def frameC0 : CechC0 (X := X.toTopCat) (modAb L) W ≃+ CoordC0 W :=
-  AddEquiv.piCongrRight fun i => ((A i).e (W i) le_rfl).toAddEquiv
-
 /-- `1`-cochains of `L` written in the frame of the first index. -/
 def frameC1 : CechC1 (X := X.toTopCat) (modAb L) W ≃+ CoordC1 W :=
   AddEquiv.piCongrRight fun i => AddEquiv.piCongrRight fun j =>
@@ -207,8 +202,6 @@ def frameC2 : CechC2 (X := X.toTopCat) (modAb L) W ≃+ CoordC2 W :=
   AddEquiv.piCongrRight fun i => AddEquiv.piCongrRight fun j => AddEquiv.piCongrRight fun k =>
     ((A i).e (W i ⊓ W j ⊓ W k) (inf_le_left.trans inf_le_left)).toAddEquiv
 
-@[simp] lemma frameC0_apply (b : CechC0 (X := X.toTopCat) (modAb L) W) (i : κ) :
-    frameC0 A b i = (A i).e (W i) le_rfl (b i) := rfl
 @[simp] lemma frameC1_apply (c : CechC1 (X := X.toTopCat) (modAb L) W) (i j : κ) :
     frameC1 A c i j = (A i).e (W i ⊓ W j) inf_le_left (c i j) := rfl
 @[simp] lemma frameC2_apply (c : CechC2 (X := X.toTopCat) (modAb L) W) (i j k : κ) :

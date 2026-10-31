@@ -1,6 +1,7 @@
 module
 
 public import RequestProject.TwistGeneration.ProjectiveDenominators
+public import RequestProject.TwistGeneration.ProjectiveTwistMapCore
 public import RequestProject.TwistGeneration.ChartMapGluing
 
 /-! TP2: constructive extension of an actual coordinate-chart section to an

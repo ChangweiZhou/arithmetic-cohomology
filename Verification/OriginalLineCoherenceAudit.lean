@@ -1,0 +1,8 @@
+import RequestProject.ClosedImmersion.ChartModules
+
+#print axioms ArithCoh.ClosedImmersion.lineBundle_isFinitePresentation
+#print axioms ArithCoh.ClosedImmersion.lineBundle_isQuasicoherent
+#print axioms ArithCoh.ClosedImmersion.finite_sections_of_lineBundleAtlas
+#print axioms ArithCoh.ClosedImmersion.finitePresentation_sections_of_lineBundleAtlas
+#print axioms ArithCoh.ClosedImmersion.affineChartModule_finite
+#print axioms ArithCoh.ClosedImmersion.affineChartModule_finitePresentation

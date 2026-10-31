@@ -1,4 +1,6 @@
 -- Generated from the 133 imported SerreLambda modules. No module header: this is an audit.
+-- drr-branch merge (2026-10-30): six imported facades now re-export Core modules and hold no
+-- declarations, so the Core modules that received their declarations are selected instead.
 -- Run only after the owner has cold-built the exact recursive source closure.
 import Lean.Util.CollectAxioms
 import Lean.Elab.Command
@@ -78,6 +80,19 @@ import RequestProject.SerreLambda.GeometricTraceNaturalityAssembly
 import RequestProject.SerreLambda.IntegralCoverDeterminant
 import RequestProject.SerreLambda.IntegralDeterminantComposition
 import RequestProject.SerreLambda.IntegralDeterminantLineMaps
+import RequestProject.SerreLambda.IntegralActualDualCore
+import RequestProject.SerreLambda.IntegralConeTransportCore
+import RequestProject.SerreLambda.IntegralDeterminantCompositionCore
+import RequestProject.SerreLambda.IntegralDeterminantCoordinatesCore
+import RequestProject.SerreLambda.IntegralDualConeNaturalityCore
+import RequestProject.SerreLambda.IntegralDualDeterminantCoherenceCore
+import RequestProject.SerreLambda.IntegralDualDeterminantNaturalityCore
+import RequestProject.SerreLambda.IntegralDualLatticeCoordinatesCore
+import RequestProject.SerreLambda.IntegralReversalDualCore
+import RequestProject.SerreLambda.IntegralSerreDeterminantNaturalityCore
+import RequestProject.SerreLambda.TwoTermCochainHomotopyCore
+import RequestProject.SerreLambda.TwoTermCochainMapsCore
+import RequestProject.SerreLambda.TwoTermComparisonCore
 import RequestProject.SerreLambda.IntegralDualDeterminant
 import RequestProject.SerreLambda.IntegralDualDeterminantCoherence
 import RequestProject.SerreLambda.IntegralDualDeterminantNaturality
@@ -220,17 +235,24 @@ run_cmd do
     `RequestProject.SerreLambda.GeometricTraceHomotopyAssembly,
     `RequestProject.SerreLambda.GeometricTraceNaturalityAssembly,
     `RequestProject.SerreLambda.IntegralCoverDeterminant,
-    `RequestProject.SerreLambda.IntegralDeterminantComposition,
     `RequestProject.SerreLambda.IntegralDeterminantLineMaps,
+    `RequestProject.SerreLambda.IntegralActualDualCore,
+    `RequestProject.SerreLambda.IntegralConeTransportCore,
+    `RequestProject.SerreLambda.IntegralDeterminantCompositionCore,
+    `RequestProject.SerreLambda.IntegralDeterminantCoordinatesCore,
+    `RequestProject.SerreLambda.IntegralDualConeNaturalityCore,
+    `RequestProject.SerreLambda.IntegralDualDeterminantCoherenceCore,
+    `RequestProject.SerreLambda.IntegralDualDeterminantNaturalityCore,
+    `RequestProject.SerreLambda.IntegralDualLatticeCoordinatesCore,
+    `RequestProject.SerreLambda.IntegralReversalDualCore,
+    `RequestProject.SerreLambda.IntegralSerreDeterminantNaturalityCore,
+    `RequestProject.SerreLambda.TwoTermCochainHomotopyCore,
+    `RequestProject.SerreLambda.TwoTermCochainMapsCore,
+    `RequestProject.SerreLambda.TwoTermComparisonCore,
     `RequestProject.SerreLambda.IntegralDualDeterminant,
-    `RequestProject.SerreLambda.IntegralDualDeterminantCoherence,
-    `RequestProject.SerreLambda.IntegralDualDeterminantNaturality,
-    `RequestProject.SerreLambda.IntegralDualLatticeCoordinates,
-    `RequestProject.SerreLambda.IntegralDualNaturality,
     `RequestProject.SerreLambda.IntegralModelDeterminant,
     `RequestProject.SerreLambda.IntegralModelMapFamily,
     `RequestProject.SerreLambda.IntegralSerreDeterminantHomotopy,
-    `RequestProject.SerreLambda.IntegralSerreDeterminantNaturality,
     `RequestProject.SerreLambda.IntegralTwoTermDeterminantTransport,
     `RequestProject.SerreLambda.LineInverseCoherence,
     `RequestProject.SerreLambda.LineInverseEvaluationNaturality,

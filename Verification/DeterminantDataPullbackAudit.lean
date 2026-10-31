@@ -1,0 +1,5 @@
+import RequestProject.DRR.InsertionMaps.DeterminantDataPullbackCore
+
+#print axioms ArithCoh.SerreLambda.IntegralDeterminantData.pullback
+#print axioms ArithCoh.SerreLambda.IntegralDeterminantData.pullback_lattice
+#print axioms ArithCoh.SerreLambda.IntegralDeterminantData.pullback_rank

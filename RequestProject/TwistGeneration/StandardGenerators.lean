@@ -1,8 +1,9 @@
 module
 public import RequestProject.TwistGeneration.AffineFiniteSections
 public import RequestProject.TwistGeneration.CoherentRestriction
-public import RequestProject.ClosedImmersion.SectionModuleComparison
+public import RequestProject.ClosedImmersion.AffineOpenSectionsCore
 public import RequestProject.ProjectiveTwists.PNTwist
+public import RequestProject.ClosedImmersion.SectionModuleComparison
 
 /-! Genuine finite generators on the canonical standard projective charts. -/
 @[expose] public section

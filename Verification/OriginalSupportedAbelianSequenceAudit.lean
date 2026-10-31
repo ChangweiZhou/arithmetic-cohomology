@@ -1,0 +1,8 @@
+import RequestProject.DRR.Divisor.OriginalSupportedAbelianSequenceCore
+
+#print axioms ArithCoh.TwistGeneration.module_baseAct_naturality
+#print axioms ArithCoh.TwistGeneration.cohomologyLinearMapOn
+#print axioms ArithCoh.TwistGeneration.cohomologyLinearMap_apply
+#print axioms ArithCoh.DRR.Divisor.originalDoubleSupportedAbelianShortExact
+#print axioms ArithCoh.DRR.Divisor.originalDoubleSupportedAbelian_first_baseComm
+#print axioms ArithCoh.DRR.Divisor.originalDoubleSupportedAbelian_last_baseComm

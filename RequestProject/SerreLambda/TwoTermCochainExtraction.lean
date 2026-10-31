@@ -1,5 +1,6 @@
 module
 
+public import RequestProject.SerreLambda.TwoTermCochainMapsCore
 public import RequestProject.SerreLambda.TwoTermCochainMaps
 
 /-! Recover the existing kernel/cokernel interface from an actual map of the
@@ -64,3 +65,4 @@ theorem twoTermHomOfCochainMap_isQuasiIso
   simpa only [twoTermCochainMap_extract] using hf
 
 end ArithCoh.SerreLambda
+

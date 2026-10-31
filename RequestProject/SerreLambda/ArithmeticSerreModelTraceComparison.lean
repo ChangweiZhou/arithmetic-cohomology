@@ -67,6 +67,9 @@ theorem arithmeticSerreGeometricModelTranslatedTrace_comparison :
   simpa only [arithmeticSerreGeometricModelTranslatedTrace,
     arithmeticS3BSerreTranslatedTwoTermMap_factorization, Category.assoc] using H
 
+-- After the drr-branch merge (shared infra split into Core modules) this definitional
+-- conversion needs more fuel than the default; the bound is local to this theorem.
+set_option maxHeartbeats 400000 in
 /-- The exact two-term geometric map, including its original differential and
 full cokernel, agrees up to homotopy with the transported chosen trace. -/
 theorem arithmeticSerreGeometricModelTrace_comparison :

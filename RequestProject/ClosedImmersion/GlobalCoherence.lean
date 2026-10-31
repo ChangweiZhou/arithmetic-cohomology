@@ -139,7 +139,7 @@ def finiteAffineOverPresentation [IsLocallyNoetherian Y] (A : LineBundleAtlas L 
 /-- CI6: finite presentation follows from the actual finite affine chart modules. -/
 theorem closedImmersion_pushforward_isFinitePresentation [IsLocallyNoetherian Y]
     (A : LineBundleAtlas L 𝔘) :
-    SheafOfModules.IsFinitePresentation ((Scheme.Modules.pushforward i).obj L) := by
+    SheafOfModules.IsFinitePresentation.{u} ((Scheme.Modules.pushforward i).obj L) := by
   let D : SheafOfModules.QuasicoherentData.{u, u, u, u} ((Scheme.Modules.pushforward i).obj L) := {
     I := Y.affineOpens
     X := fun U ↦ U.1

@@ -1,0 +1,3 @@
+import RequestProject.DRR.Divisor.OriginalTotalSupportedH0DeterminantCore
+#print axioms ArithCoh.SerreLambda.integralDeterminantData
+#print axioms ArithCoh.DRR.Divisor.originalDoubleSupportedH0DetData

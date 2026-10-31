@@ -1,5 +1,6 @@
 module
 
+public import RequestProject.SerreLambda.TwoTermCochainHomotopyCore
 public import RequestProject.SerreLambda.S3BSerreTwoTermHomotopy
 
 /-! Literal two-term maps and homotopies commute with passage to the actual
@@ -99,3 +100,4 @@ theorem twoTermMapOfExtension_extend (c : ℤ) (f : TwoTermHom dP dQ) :
   rw [h, twoTermHomOfCochainMap_map]
 
 end ArithCoh.SerreLambda
+

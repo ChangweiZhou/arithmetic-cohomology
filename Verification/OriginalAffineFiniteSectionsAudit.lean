@@ -1,0 +1,8 @@
+import RequestProject.ClosedImmersion.AffineOpenSectionsCore
+import RequestProject.TwistGeneration.AffineFiniteSections
+import RequestProject.TwistGeneration.FiniteAffineKernelPresentationCore
+#print axioms ArithCoh.ClosedImmersion.affineOpenSectionsLinearIso
+#print axioms ArithCoh.TwistGeneration.finite_sections_of_affineOpenPresentation
+#print axioms ArithCoh.TwistGeneration.finite_sections_of_isFinitePresentation
+#print axioms ArithCoh.TwistGeneration.finitePresentation_sections_of_isFinitePresentation
+#print axioms ArithCoh.TwistGeneration.finiteAffineKernelPresentation

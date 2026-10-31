@@ -1,0 +1,7 @@
+# Actual global closed-immersion finite presentation
+
+The existing ChartCompatibility and GlobalCoherence now pass. The original direct image is compared with its genuine affine tilde models, their overlap maps satisfy the cocycle law, and the actual finite affine presentations descend to global finite presentation over a locally Noetherian target. Quasicoherence is also derived. The inputs are a closed immersion, a separated source and genuine local line frames on a finite affine cover; finite presentation of the direct image is a conclusion.
+
+The chart-overlap producer passed in session 91720. The global consumer and ordinary five-report audit passed in session 86070, in 18.499 and 14.188 seconds, with only propext, Classical.choice and Quot.sound. The one repair explicitly supplies the existing universe parameter to the final finite-presentation class application; the original proof and mathematical hypotheses are unchanged. The 22-source closure retains 20 qualified families with no copies or prerequisite checks. Limits remain 180 seconds per source, 6500 MiB and one thread.
+
+This closes the global geometric input for specializing the already checked finite-twist presentation and partial resolution to the original arithmetic curve. That specialization, the canonical projective twist cohomology and dimension-bound joins, and the resulting arithmetic H0/H1 finiteness are separate pending consumers. No full DRR or metric comparison is claimed.

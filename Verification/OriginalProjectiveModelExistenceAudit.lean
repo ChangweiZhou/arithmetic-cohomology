@@ -1,0 +1,11 @@
+import RequestProject.BaseLinear.FiniteProjectiveModelExistenceCore
+import RequestProject.BaseLinear.FiniteProjectiveModelComparisonCore
+
+#print axioms ArithCoh.projective_of_finite_torsionFree_dedekind
+#print axioms ArithCoh.exists_finiteProjectiveModel
+#print axioms ArithCoh.FiniteProjectiveModel.exists_comparison
+#print axioms ArithCoh.projectiveModel_comparison_spec
+#print axioms ArithCoh.projectiveModel_comparison_isQuasiIso
+#print axioms ArithCoh.projectiveModel_comparison_unique
+#print axioms ArithCoh.projectiveModel_cmp_refl
+#print axioms ArithCoh.projectiveModel_cmp_trans

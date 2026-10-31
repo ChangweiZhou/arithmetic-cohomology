@@ -1,5 +1,6 @@
 module
 
+public import RequestProject.DRR.Divisor.TwistUnitIdealCore
 public import RequestProject.DRR.Divisor.Insertion
 public import RequestProject.PNCohomology.TwistResolution
 public import RequestProject.ClosedImmersion.OpenRestriction
@@ -38,20 +39,6 @@ theorem locallyRankOne_unit (X : Scheme.{0}) :
     LocallyRankOne (SheafOfModules.unit X.ringCatSheaf) :=
   fun _ => ⟨⊤, trivial, ⟨Scheme.Modules.restrictUnitIso (⊤ : X.Opens).ι⟩⟩
 
-/-- `ι^* 𝒪_X ≅ 𝒪_D`, the canonical comparison of the actual pullback of the structure module. -/
-def pullbackUnitIso' {X D : Scheme.{0}} (ι : D ⟶ X) :
-    (Scheme.Modules.pullback ι).obj (SheafOfModules.unit X.ringCatSheaf) ≅
-      SheafOfModules.unit D.ringCatSheaf :=
-  asIso (C := D.Modules) (SheafOfModules.pullbackObjUnitToUnit ι.toRingCatSheafHom)
-
-/-- **`𝒪(-D)` is the ideal sheaf of `D`.** The kernel of `𝒪_X ⟶ ι_* ι^* 𝒪_X` is the kernel of
-`𝒪_X ⟶ ι_* 𝒪_D`. -/
-def twistDownUnitIso {X D : Scheme.{0}} (ι : D ⟶ X) :
-    twistDown ι (SheafOfModules.unit X.ringCatSheaf) ≅ immersionIdealSheaf ι :=
-  (kernelCompMono ((Scheme.Modules.pullbackPushforwardAdjunction ι).unit.app
-      (SheafOfModules.unit X.ringCatSheaf))
-    ((Scheme.Modules.pushforward ι).map (pullbackUnitIso' ι).hom)).symm ≪≫
-    kernelIsoOfEq (unit_app_unit_comp ι)
 
 section ClassLevel
 

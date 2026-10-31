@@ -1,0 +1,49 @@
+import RequestProject.Archimedean.AffineOpenKaehlerTilde
+import RequestProject.Archimedean.ComplexFibreLocalAdjunctionChartOver
+
+/-! The intrinsic differentials on the actual twice-localized adjunction
+chart give the restriction of the original Kähler sheaf. The scalar map
+is induced by the original structure morphism. -/
+
+noncomputable section
+open AlgebraicGeometry CategoryTheory NumberField
+open ArithCoh.Curves
+
+namespace ArithCoh.Archimedean
+
+variable {K : Type} [Field K] [NumberField K]
+  (C : ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+
+theorem complexFibreLocalAdjunctionChart_structure
+    (i : Fin (C.dimension + 1))
+    (a : Γ(complexFibre C σ, complexFibreCurveChartOpen C σ i))
+    (r : Γ(complexFibre C σ, (complexFibre C σ).basicOpen a)) :
+    let S := Γ(complexFibre C σ, (complexFibre C σ).basicOpen a)
+    letI : Algebra ℂ S := affineSectionAlgebra (complexFibreMap C σ) _
+    let T := Localization (Submonoid.powers r)
+    letI : Algebra ℂ T := ((algebraMap S T).comp (algebraMap ℂ S)).toAlgebra
+    complexFibreLocalAdjunctionChartMap C σ i a r ≫ complexFibreMap C σ =
+      Spec.map (CommRingCat.ofHom (algebraMap ℂ T)) :=
+  complexFibreLocalAdjunctionChartMap_over C σ i a r
+
+def complexFibreIntrinsicKaehlerTildeIso
+    (i : Fin (C.dimension + 1))
+    (a : Γ(complexFibre C σ, complexFibreCurveChartOpen C σ i))
+    (r : Γ(complexFibre C σ, (complexFibre C σ).basicOpen a)) :
+    let S := Γ(complexFibre C σ, (complexFibre C σ).basicOpen a)
+    letI : Algebra ℂ S := affineSectionAlgebra (complexFibreMap C σ) _
+    let T := Localization (Submonoid.powers r)
+    letI : Algebra ℂ T := ((algebraMap S T).comp (algebraMap ℂ S)).toAlgebra
+    tilde (ModuleCat.of T (KaehlerDifferential ℂ T)) ≅
+      (complexFibreMap C σ).kaehler.restrict
+        (complexFibreLocalAdjunctionChartMap C σ i a r) := by
+  let S := Γ(complexFibre C σ, (complexFibre C σ).basicOpen a)
+  letI : Algebra ℂ S := affineSectionAlgebra (complexFibreMap C σ) _
+  let T := Localization (Submonoid.powers r)
+  letI : Algebra ℂ T := ((algebraMap S T).comp (algebraMap ℂ S)).toAlgebra
+  dsimp only
+  exact affineOpenKaehlerTildeIso (complexFibreMap C σ)
+    (complexFibreLocalAdjunctionChartMap C σ i a r)
+    (complexFibreLocalAdjunctionChart_structure C σ i a r)
+
+end ArithCoh.Archimedean

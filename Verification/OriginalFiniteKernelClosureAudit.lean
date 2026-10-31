@@ -1,0 +1,4 @@
+import RequestProject.TwistGeneration.KernelFinitePresentationCore
+#print axioms ArithCoh.TwistGeneration.finiteKernelAffineOverPresentation
+#print axioms ArithCoh.TwistGeneration.kernel_isFinitePresentation
+#print axioms ArithCoh.TwistGeneration.restrict_isFinitePresentation

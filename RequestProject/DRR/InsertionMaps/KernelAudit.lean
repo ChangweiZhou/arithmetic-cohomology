@@ -1,4 +1,15 @@
 import RequestProject.DRR.InsertionMaps
+import RequestProject.DRR.InsertionMaps.ExactRowSplitCore
+import RequestProject.DRR.InsertionMaps.ExactRowQuotientCore
+import RequestProject.DRR.InsertionMaps.ExactRowDeterminantCore
+import RequestProject.DRR.InsertionMaps.TensorCore
+import RequestProject.DRR.InsertionMaps.TwoTermCore
+import RequestProject.DRR.InsertionMaps.RowFiltrationCore
+import RequestProject.DRR.InsertionMaps.RowFiltrationDeterminantCore
+import RequestProject.DRR.InsertionMaps.TwoTermFiltrationCore
+
+-- drr-branch merge: five implementation facades now re-export Core modules and hold no
+-- declarations, so the Core modules that received their declarations are audited instead.
 
 open Lean Elab Command
 set_option maxHeartbeats 0
@@ -12,14 +23,17 @@ run_cmd do
   if env.header.isModule then
     throwError "DRR_INSERTION_REQUIRES_PRIVATE_IMPORT_MODE"
   let modules : Array Name := #[
-    `RequestProject.DRR.InsertionMaps.ExactRow,
-    `RequestProject.DRR.InsertionMaps.Tensor,
-    `RequestProject.DRR.InsertionMaps.TwoTerm,
+    `RequestProject.DRR.InsertionMaps.ExactRowSplitCore,
+    `RequestProject.DRR.InsertionMaps.ExactRowQuotientCore,
+    `RequestProject.DRR.InsertionMaps.ExactRowDeterminantCore,
+    `RequestProject.DRR.InsertionMaps.TensorCore,
+    `RequestProject.DRR.InsertionMaps.TwoTermCore,
     `RequestProject.DRR.InsertionMaps.Naturality,
     `RequestProject.DRR.InsertionMaps.BaseChange,
     `RequestProject.DRR.InsertionMaps.Connecting,
-    `RequestProject.DRR.InsertionMaps.Filtration,
-    `RequestProject.DRR.InsertionMaps.FiltrationTwoTerm,
+    `RequestProject.DRR.InsertionMaps.RowFiltrationCore,
+    `RequestProject.DRR.InsertionMaps.RowFiltrationDeterminantCore,
+    `RequestProject.DRR.InsertionMaps.TwoTermFiltrationCore,
     `RequestProject.DRR.InsertionMaps.SubmoduleFiltration,
     `RequestProject.DRR.InsertionMaps.SubcomplexFiltration
   ]

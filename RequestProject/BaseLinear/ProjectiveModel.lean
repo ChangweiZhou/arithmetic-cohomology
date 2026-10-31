@@ -1,5 +1,10 @@
 module
 
+public import RequestProject.BaseLinear.FiniteProjectiveModelExistenceCore
+public import RequestProject.BaseLinear.FiniteProjectiveModelComparisonCore
+
+public import RequestProject.BaseLinear.FiniteProjectiveModelCore
+
 public import RequestProject.Curves.FiniteFreeModel
 
 /-!
@@ -39,117 +44,6 @@ namespace ArithCoh
 variable {R : Type u} [CommRing R] {C0 C1 : Type u} [AddCommGroup C0] [AddCommGroup C1]
   [Module R C0] [Module R C1]
 
-variable (R) in
-/-- A **finite projective model** of the `R`-linear two-term complex `δ : C⁰ → C¹`: a two-term
-complex `d : P⁰ → P¹` of finitely generated projective `R`-modules with an `R`-linear
-quasi-isomorphism `P → C`. -/
-structure FiniteProjectiveModel (δ : C0 →ₗ[R] C1) where
-  /-- Degree-zero term. -/
-  P0 : Type u
-  /-- Degree-one term. -/
-  P1 : Type u
-  [acg0 : AddCommGroup P0]
-  [acg1 : AddCommGroup P1]
-  [mod0 : Module R P0]
-  [mod1 : Module R P1]
-  [proj0 : Module.Projective R P0]
-  [fin0 : Module.Finite R P0]
-  [proj1 : Module.Projective R P1]
-  [fin1 : Module.Finite R P1]
-  /-- The differential. -/
-  d : P0 →ₗ[R] P1
-  /-- The comparison chain map to `C`. -/
-  toC : TwoTermHom d δ
-  /-- The comparison is a quasi-isomorphism. -/
-  quasiIso : IsQuasiIso toC
-
-attribute [instance] FiniteProjectiveModel.acg0 FiniteProjectiveModel.acg1
-  FiniteProjectiveModel.mod0 FiniteProjectiveModel.mod1 FiniteProjectiveModel.proj0
-  FiniteProjectiveModel.fin0 FiniteProjectiveModel.proj1 FiniteProjectiveModel.fin1
-
-namespace FiniteProjectiveModel
-
-variable {δ : C0 →ₗ[R] C1} (M : FiniteProjectiveModel R δ)
-
-/-- `ker(P⁰ → P¹) ≃ₗ[R] H⁰(C)`. -/
-def H0_equiv : TwoTermH0 M.d ≃ₗ[R] TwoTermH0 δ := LinearEquiv.ofBijective M.toC.H0map M.quasiIso.1
-
-/-- `coker(P⁰ → P¹) ≃ₗ[R] H¹(C)`, torsion included. -/
-def H1_equiv : TwoTermH1 M.d ≃ₗ[R] TwoTermH1 δ := LinearEquiv.ofBijective M.toC.H1map M.quasiIso.2
-
-end FiniteProjectiveModel
-
-/-! ### (B7) Existence over a Dedekind domain -/
-
-/-- A finite torsion-free module over a Dedekind domain is projective. -/
-theorem projective_of_finite_torsionFree_dedekind [IsDedekindDomain R] (M : Type*)
-    [AddCommGroup M] [Module R M] [Module.Finite R M] [Module.IsTorsionFree R M] :
-    Module.Projective R M := by
-  haveI : Module.FinitePresentation R M := Module.finitePresentation_of_finite R M
-  exact Module.Flat.projective_of_finitePresentation
-
-section Existence
-
-variable [IsDedekindDomain R] {δ : C0 →ₗ[R] C1}
-
-/-- **(B7) Existence of a finite projective model over a Dedekind domain.**  If `H⁰ = ker δ` is
-finite and torsion-free and `H¹ = coker δ` is finite, then `δ` admits a finite projective model.
-`H¹` is not assumed projective or torsion-free. -/
-theorem exists_finiteProjectiveModel (h0fin : Module.Finite R (LinearMap.ker δ))
-    (h0tf : Module.IsTorsionFree R (LinearMap.ker δ))
-    (h1fin : Module.Finite R (C1 ⧸ LinearMap.range δ)) :
-    Nonempty (FiniteProjectiveModel R δ) := by
-  haveI := projective_of_finite_torsionFree_dedekind (R := R) (LinearMap.ker δ)
-  obtain ⟨m, π, hπ⟩ := Module.Finite.exists_fin' R (C1 ⧸ LinearMap.range δ)
-  obtain ⟨p1, hp1⟩ := Module.projective_lifting_property (LinearMap.range δ).mkQ π
-    (Submodule.mkQ_surjective _)
-  have hp1' : ∀ x, (Submodule.Quotient.mk (p1 x) : C1 ⧸ LinearMap.range δ) = π x :=
-    fun x => congrArg (fun k => k x) hp1
-  set K := LinearMap.ker π with hK
-  haveI := projective_of_finite_torsionFree_dedekind (R := R) K
-  obtain ⟨σ, hσ⟩ := exists_lift_range δ (p1 ∘ₗ K.subtype) (fun k => by
-    apply mem_range_of_mk_eq_zero
-    simp only [LinearMap.coe_comp, Function.comp_apply, Submodule.coe_subtype, hp1']
-    exact k.2)
-  have hσ' : ∀ k, δ (σ k) = p1 k := fun k => congrArg (fun f => f k) hσ
-  let d : (LinearMap.ker δ × K) →ₗ[R] (Fin m → R) := K.subtype ∘ₗ LinearMap.snd R _ _
-  let f0 : (LinearMap.ker δ × K) →ₗ[R] C0 :=
-    (LinearMap.ker δ).subtype ∘ₗ LinearMap.fst R _ _ + σ ∘ₗ LinearMap.snd R _ _
-  have hcomm : δ ∘ₗ f0 = p1 ∘ₗ d := by
-    ext x
-    · simp [f0, d]
-    · simp [f0, d, hσ']
-  let t : TwoTermHom d δ := { f0 := f0, f1 := p1, comm := hcomm }
-  refine ⟨{ P0 := _, P1 := _, d := d, toC := t, quasiIso := ⟨⟨?_, ?_⟩, ⟨?_, ?_⟩⟩ }⟩
-  · rintro ⟨⟨a, k⟩, hak⟩ ⟨⟨a', k'⟩, hak'⟩ h
-    have hk : k = 0 := Subtype.ext hak
-    have hk' : k' = 0 := Subtype.ext hak'
-    subst hk hk'
-    have h' : (a : C0) = a' := by
-      have := congrArg Subtype.val h
-      simpa [t, f0] using this
-    have : a = a' := Subtype.ext h'
-    subst this; rfl
-  · rintro ⟨y, hy⟩
-    refine ⟨⟨(⟨y, hy⟩, 0), by simp [d]⟩, Subtype.ext ?_⟩
-    simp [t, f0]
-  · rw [injective_iff_map_eq_zero]
-    intro x hx
-    induction x using Submodule.Quotient.induction_on with | _ x =>
-    rw [TwoTermHom.H1map_mk, Submodule.Quotient.mk_eq_zero] at hx
-    have hπx : π x = 0 := by
-      rw [← hp1']; exact (Submodule.Quotient.mk_eq_zero _).2 hx
-    rw [Submodule.Quotient.mk_eq_zero]
-    exact ⟨(0, ⟨x, hπx⟩), by simp [d]⟩
-  · intro y
-    induction y using Submodule.Quotient.induction_on with | _ y =>
-    obtain ⟨x, hx⟩ := hπ (Submodule.Quotient.mk y)
-    refine ⟨Submodule.Quotient.mk x, ?_⟩
-    rw [TwoTermHom.H1map_mk]
-    change Submodule.Quotient.mk (p1 x) = _
-    rw [hp1', hx]
-
-end Existence
 
 /-- A two-term complex with **zero differential** and projective degree-one term whose terms are
 identified `R`-linearly with `H⁰` and `H¹` of `δ` admits an `R`-linear quasi-isomorphism to `δ`
@@ -185,55 +79,7 @@ theorem exists_quasiIso_of_zero_differentialR {δ : C0 →ₗ[R] C1} {P0 P1 : Ty
       change Submodule.Quotient.mk (f1 _) = y
       rw [hf1', LinearEquiv.apply_symm_apply]
 
-/-! ### (B8) Model comparison over `R` -/
-
-namespace FiniteProjectiveModel
-
-variable {δ : C0 →ₗ[R] C1} (M M' M'' : FiniteProjectiveModel R δ)
-
-lemma exists_comparison : ∃ u : TwoTermHom M.d M'.d, Nonempty (TwoTermHomotopy (M'.toC.comp u) M.toC) :=
-  exists_lift_of_quasiIso M.toC M'.toC M'.quasiIso
-
-end FiniteProjectiveModel
-
 variable {δ : C0 →ₗ[R] C1}
-
-/-- **(B8) The comparison chain map** between two finite projective models of the same complex:
-an `R`-linear chain map `u : M → M'` with `toC' ∘ u ≃ toC` (`R`-linear chain homotopy). -/
-def projectiveModel_comparison (M M' : FiniteProjectiveModel R δ) : TwoTermHom M.d M'.d :=
-  (FiniteProjectiveModel.exists_comparison M M').choose
-
-/-- The comparison lies over `C` up to `R`-linear homotopy. -/
-theorem projectiveModel_comparison_spec (M M' : FiniteProjectiveModel R δ) :
-    Nonempty (TwoTermHomotopy (M'.toC.comp (projectiveModel_comparison M M')) M.toC) :=
-  (FiniteProjectiveModel.exists_comparison M M').choose_spec
-
-/-- **(B8)** The comparison is a quasi-isomorphism. -/
-theorem projectiveModel_comparison_isQuasiIso (M M' : FiniteProjectiveModel R δ) :
-    IsQuasiIso (projectiveModel_comparison M M') :=
-  isQuasiIso_of_comp_homotopy M.quasiIso M'.quasiIso _ (projectiveModel_comparison_spec M M').some
-
-/-- **(B8) Uniqueness up to `R`-linear chain homotopy.** Any `R`-linear chain map over `C` is
-homotopic to the comparison. -/
-theorem projectiveModel_comparison_unique (M M' : FiniteProjectiveModel R δ)
-    (u : TwoTermHom M.d M'.d) (H : TwoTermHomotopy (M'.toC.comp u) M.toC) :
-    Nonempty (TwoTermHomotopy u (projectiveModel_comparison M M')) :=
-  homotopy_of_comp_homotopy M'.quasiIso u (projectiveModel_comparison M M')
-    (H.trans (projectiveModel_comparison_spec M M').some.symm)
-
-/-- **(B8) Coherence: identity.** The self-comparison of a model is homotopic to the identity. -/
-theorem projectiveModel_cmp_refl (M : FiniteProjectiveModel R δ) :
-    Nonempty (TwoTermHomotopy (TwoTermHom.id M.d) (projectiveModel_comparison M M)) :=
-  projectiveModel_comparison_unique M M _ (TwoTermHomotopy.refl _)
-
-/-- **(B8) Coherence: composition.** `cmp(M', M'') ∘ cmp(M, M') ≃ cmp(M, M'')`. -/
-theorem projectiveModel_cmp_trans (M M' M'' : FiniteProjectiveModel R δ) :
-    Nonempty (TwoTermHomotopy
-      ((projectiveModel_comparison M' M'').comp (projectiveModel_comparison M M'))
-      (projectiveModel_comparison M M'')) := by
-  refine projectiveModel_comparison_unique M M'' _ ?_
-  exact ((projectiveModel_comparison_spec M' M'').some.compRight).trans
-    (projectiveModel_comparison_spec M M').some
 
 /-! ### Compact cohomology of finite projective models and its independence -/
 
@@ -289,3 +135,4 @@ theorem cmpEquiv_trans :
 end FiniteProjectiveModel
 
 end ArithCoh
+

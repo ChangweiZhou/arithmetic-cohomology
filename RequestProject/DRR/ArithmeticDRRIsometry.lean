@@ -7,6 +7,7 @@ public import RequestProject.DRR.ArithmeticDRRIsometry_Lemma4
 public import RequestProject.DRR.ArithmeticDRRIsometry_Lemma5
 public import RequestProject.DRR.ArithmeticDRRIsometry_Lemma6
 public import RequestProject.DRR.ArithmeticDRRIsometry_Lemma7
+public import RequestProject.DRR.IsometryDegreeBridgeCounterexample
 
 /-!
 # The correctly normalized arithmetic DRR isometry (assembly)
@@ -31,10 +32,11 @@ and states the dependency ledger.
   supplied `logT`, not the geometric Quillen/Bott–Chern theorem.
   The formerly impossible `anomaly_ag` field was removed.
   `arithmeticDRR_isometry_quillen` proves only the model cocycle;
-* WENTWORTH: LANDED (Lemmas 6–7) — `WentworthConstants` with proved sum
+* WENTWORTH: scalar algebra only (Lemmas 6–7) — `WentworthConstants` with proved sum
   relation (`ofWentworth`, `totalDefect_wentworth_sum`); the 4·log(2π) shift
-  reconciled with the Bose2008–Jorgenson sign ledger (`shift_reconciliation`,
-  `shift_reconciliation_genus`);
+  identified with a historical raw-expression difference only
+  (`shift_reconciliation`, `shift_reconciliation_genus`). The retracted
+  comparison is not a production metric convention or isometry proof;
 * DELIGNE-CONSTANT: PARTIAL — `ag_factor` proved from defs; the `a(0)`
   evaluation stays conditional on named `A0SpectralData`. The universal
   comparison is now `DeligneUniversalComparison`, an explicit missing
@@ -62,6 +64,15 @@ and states the dependency ledger.
 
 namespace ArithCoh.DRR.Isometry
 
+/-- Explicitly quarantine the legacy degree bridge: it is impossible to
+instantiate because a fixed degree cannot vary with the scalar of an
+isomorphism of two identical metrized lines. This does not rule out the
+genuine fixed-scalar number-field theorem in Noether.Comparison. -/
+theorem no_legacy_universal_degree_bridge : ¬ Nonempty LegacyUniversalDegreeBridge := by
+  rintro ⟨B⟩
+  exact no_universal_isometryDegreeBridge B
+
+
 /-! ## The dependency ledger (auditor's accounting)
 
 Machine-readable proved-vs-hypothesized accounting: `true` = proved in this
@@ -79,7 +90,10 @@ def drrIsometryLedger : List (String × Bool) :=
   , ("Constant pinning algebra after explicit DeligneUniversalComparison hypothesis", true)
   , ("Conditional Deligne factorization after composite geometric comparison", true)
   , ("Algebraic exactness after adjusting target by its observed defect (tautology)", true)
-  , ("Conditional (N)-shape rearrangement for a specified degree input", true)
+  , ("Conditional (N)-shape algebra for the specified DRR input", true)
+  , ("Legacy (N) shape via impossible universal IsometryDegreeBridge", false)
+  , ("Fixed-scalar arithmetic Noether with both original defects (Noether.Comparison)", true)
+  , ("Node-weighted fixed-scalar assembly (source candidate; unchecked)", false)
   , ("δF as norm defect, decision A (m5DeltaF, defined)", true)
   , ("Modeled generator norm and algebraic anomaly = −logT", true)
   , ("Wentworth c_g/a(g)/a(0) defs + sum relation (WentworthConstants)", true)
@@ -100,11 +114,20 @@ def drrIsometryLedger : List (String × Bool) :=
       Faltings-δ formula proved, metric-defect bridge analytic)", false)
   , ("a(0) analytic evaluation (DELIGNE-CONSTANT; conditional on named \
       A0SpectralData; torsion = a(g) needs Bott–Chern)", false)
-  , ("4log(2π) shift = Bose2008−Jorgenson difference, (1−g)-propagated \
+  , ("Historical raw-expression difference only, (1−g)-propagated \
       (shift_reconciliation, shift_reconciliation_genus)", true)
-  , ("Arithmetic realization and signed degree relation for the specified DRR map", false)
+  , ("Actual arithmetic realization of scoped IsometryDegreeBridge I", false)
   ]
 
+
+/-- The old universal generator-scalar degree bridge is contradictory, as
+proved by `IsometryDegreeBridgeCounterexample.no_universal_isometryDegreeBridge`.
+Its conditional consequence must NOT be counted as a proved Noether theorem.
+The actual replacement is the fixed original scalar and integral lattice of
+`Noether.Comparison`; node specialization is recorded as uncompiled source. -/
+theorem drrIsometryLedger_noUniversalDegreeBridge :
+    ("Legacy (N) shape via impossible universal IsometryDegreeBridge", false) ∈
+      drrIsometryLedger := by decide
 
 /-- A source-level regression: the geometric Quillen metric is NOT
 constructed by the one-generator norm model. This verifies the ledger

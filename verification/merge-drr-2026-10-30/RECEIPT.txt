@@ -1,0 +1,149 @@
+RECEIPT: merge of origin/codex/drr-branch into codex/mumford-branch (2026-10-30/31)
+====================================================================================
+
+Parents: codex/mumford-branch f37d4a427c60a6ae3616e49b28b356e81c12b5ae (first parent)
+         origin/codex/drr-branch d8bde1b3ff9d9e8f21e64f4dc48ab30ae62f4ad8
+Merge base: 24a9d656a5bac6573a5e697f3e3a08dc83112405
+Toolchain: Lean 4.28.0 (leanprover/lean4:v4.28.0); Mathlib 8f9d9cff6bd728b17a24e163c9402775d9e6a365
+lake-manifest.json and lakefile.toml unchanged by the merge.
+Scope: 623 paths changed vs the mumford tip (incl. 15 deleted handoff files and this receipt directory);
+412 added/modified .lean files.
+
+Build waves (lake build <targets>, merge worktree; target lists are targets_w*.txt here)
+--------------------------------------------------------------------------------------
+wave  targets  final run                     exit  notes
+w1    112      w1c                           0     green (earlier: w1 EXIT=1, w1b EXIT=0)
+w2    1047     w2e                           1     only recorded pre-existing failures + their dependents
+w3    337      w3c                           1     only recorded pre-existing failures + their dependents
+w4    249      w4b                           1     only recorded pre-existing failures + their dependents
+Earlier runs: w2 EXIT=1, w2c EXIT=1, w2d EXIT=1, w3 EXIT=1, w4 EXIT=1 (before fixes below).
+An accidental run w2b (empty target list -> default full-library build) was killed (EXIT=143);
+it is not counted.
+
+All 319 wave targets without an .olean are listed in unbuilt_targets_and_blockers.txt;
+each is either a recorded pre-existing failure or transitively imports one (checked by import
+closure; none is unexplained).
+
+Classification method
+---------------------
+* Failing module present on the mumford tip: built on the mumford tip worktree (f37d4a427).
+  Same failure there => pre-existing (mumford).
+* Failing module present only on drr: the drr tip cannot build them at all, because
+  Arith/TwoTermQuasiIso.lean and DRR/InsertionMaps/{ExactRow,Filtration,FiltrationTwoTerm,Tensor,TwoTerm}.lean
+  have a `public import` after the module docstring on the drr tip (parse error), and every failing
+  drr-only module imports one of them. In addition each error was checked to be intrinsic to the drr
+  source (parse error, unknown Mathlib constant, proof gap, or an affected declaration whose text is
+  identical on both sides). Many of these files say "source-only candidate / no compilation" in their
+  own docstrings.
+
+Merge-caused failures found and fixed
+-------------------------------------
+1. SerreLambda/P1CanonicalAugmentationNormalization (p1CanonicalSerreLambda_augmentation_normalization)
+   and SerreLambda/ArithmeticSerreModelTraceComparison (arithmeticSerreGeometricModelTrace_comparison):
+   deterministic heartbeat timeouts (whnf / simp) after the infra Core split; both build on the tip.
+   Fix: local `set_option maxHeartbeats 400000 in` on each theorem. Statements unchanged.
+2. Parshin/PrymProducerBridge/S6Audit: S6_AUDIT_EMPTY_MODULE, because six selected SerreLambda modules
+   are now facades. Fix: select the 13 Core modules that received the declarations instead of the
+   6 empty facades (140 modules, 2951 declarations, S6_AUDIT_PASSED, aggregate axioms
+   [propext, Quot.sound, Classical.choice]).
+3. DRR/ArithmeticDRRIsometry: `module` importing non-module DRR/IsometryDegreeBridgeCounterexample
+   (drr's hand-unioned import). Fix: made IsometryDegreeBridgeCounterexample a `module`
+   (public imports + @[expose] public section). No declaration changed.
+4. DRR/InsertionMaps/KernelAudit: DRR_INSERTION_EMPTY_MODULE (ExactRow, Tensor, TwoTerm, Filtration,
+   FiltrationTwoTerm are now facades). Fix: audit the 8 Core modules instead. KERNEL_PASSED, 246 decls.
+5. DRR/Divisor/CurveInsertionMapsAudit: empty module DeterminantDataPullback (now a facade).
+   Fix: audit DeterminantDataPullbackCore. KERNEL_PASSED, 197 decls.
+Already present from earlier agents (checked): DRR/Divisor/OriginalForcedQuotientConnectingNaturality
+imports DRR.Divisor.OriginalTwoOrderFiniteKernelComparison.
+
+Pre-existing failures (recorded, not fixed) -- 25 modules, see preexisting_failures.txt
+--------------------------------------------------------------------------------
+Fail identically on the mumford tip f37d4a427:
+  Archimedean.ComplexFibreActualCotangentSerreComparison  (module imports non-module)
+  Archimedean.ComplexFibreSerrePartitionOverlap            (rewrite fails, line 85)
+  RelativeCanonical.ArithmeticAdjunctionCommonCharts       (Function expected, l.96/110)
+  RelativeCanonical.ArithmeticConormalIntrinsicExterior    (unknown Mathlib constant presheafExteriorPower)
+  SerreLambda.CommonCechH1Naturality                       (placeholder/unsolved goals)
+  SerreLambda.P1HarmonicDeterminantReduction               (application type mismatch, l.112)
+  DRR.Divisor.CurveAcyclicInsertionComparison              (application type mismatch, l.119)
+  DRR.MumfordCanonicalDivisorCrossEffect                   (parse error, l.89)
+  DRR.MumfordS4FractionBridge                              (isDefEq timeout)
+  DRR.Noether.MumfordSectionBridge                         (unknown identifier)
+  DRR.Noether.TorsionQuotientDeterminant                   (stuck instance)
+  DRR.PairingMaps.ExactModels                              (type mismatch)
+  Mumford.FiniteNormGeometricMultiplication                (Function expected)
+  Mumford.OriginalS6ChartRefinementMultiplication          (unknown identifier / parse error)
+  Mumford.OriginalS6DeterminantScalarExtension             (instance synthesis)
+  Mumford.PrincipalConormalNormalDualUnit                  (tip: unsolved goals l.90; merged drr text: ext/simpa mismatch l.169)
+  Also seen in an accidental full build: Mumford.WeierstrassFullCoordinateNormalization (R⁰ notation
+  not opened; closure untouched by the merge; not in any wave).
+drr-only sources (cannot build on the drr tip; errors intrinsic):
+  DRR.Divisor.AffineIdealProductFiltration   (whnf timeout; closure differs from drr only by import-placement fixes)
+  DRR.Divisor.CanonicalTensorSymmetry        (PresheafOfModules.symmetricCategory absent from pinned Mathlib)
+  DRR.Divisor.CurveInsertionScalarExtension  (whnf timeout even at 2,000,000 heartbeats)
+  DRR.Divisor.DoubleInsertionCechNaturality  (rw leaves LocallyRankOne side goal)
+  DRR.Divisor.OrderedArithmeticInsertion     (theorem without type: parse error)
+  DRR.Divisor.OriginalDoubleIdealMultiplication, DRR.Divisor.OriginalKernelTensorMultiplication (`kernel.ι` not in scope)
+  DRR.HorizontalCube.TwoDivisorPresentation  (left unitor used for right unitor)
+  DRR.Noether.NodeArithmeticDegree           (module imports non-module Noether.Comparison; same on both sides)
+
+Axiom audit (scratch file outside RequestProject: MergeAxioms.lean.txt, log MergeAxioms.log)
+-------------------------------------------------------------------------------------------
+scripts/check_axioms.py: expected 43, observed 43, violations 0, lean errors none, passed=true.
+  ArithCoh.Deligne.drr_curve: [propext, Classical.choice, Quot.sound]
+  ArithCoh.Deligne.drr_curve_rk: [propext, Classical.choice, Quot.sound]
+  ArithCoh.Deligne.drr_curve_ii: [propext, Classical.choice, Quot.sound]
+  ArithCoh.Deligne.drr_curve_i: [propext, Classical.choice, Quot.sound]
+  ArithCoh.Deligne.drr_curve_theta: [propext, Classical.choice, Quot.sound]
+  ArithCoh.Deligne.drr_curve_P1: [propext, Classical.choice, Quot.sound]
+  ArithCoh.Deligne.drr_curve_hyp: [propext, Classical.choice, Quot.sound]
+  ArithCoh.Deligne.drr_curve_weierstrass: [propext, Classical.choice, Quot.sound]
+  ArithCoh.DRR.ActualLine.scalar_comp: [propext, Classical.choice, Quot.sound]
+  ArithCoh.DRR.ActualLine.defect_eq: [propext, Classical.choice, Quot.sound]
+  ArithCoh.DRR.ActualLine.defect_frame_independent: [propext, Classical.choice, Quot.sound]
+  ArithCoh.DRR.ActualLine.defect_eq_iff: [propext, Classical.choice, Quot.sound]
+  ArithCoh.DRR.Isometry.no_legacy_universal_degree_bridge: [propext, Classical.choice, Quot.sound]
+  ArithCoh.DRR.Isometry.drrIsometryLedger_noUniversalDegreeBridge: [propext]
+  ArithCoh.SerreLambda.p1CanonicalSerreLambda_augmentation_normalization: [propext, Classical.choice, Quot.sound]
+  ArithCoh.SerreLambda.arithmeticSerreGeometricModelTrace_comparison: [propext, Classical.choice, Quot.sound]
+  ArithCoh.DRR.detIdeal_dual_mul: [propext, Classical.choice, Quot.sound]
+  ArithCoh.DRR.exists_dual_family: [propext, Classical.choice, Quot.sound]
+  ArithCoh.DRR.Divisor.H0_projective: [propext, Classical.choice, Quot.sound]
+  ArithCoh.DRR.Divisor.chartSecEquiv: [propext, Classical.choice, Quot.sound]
+  ArithCoh.DRR.Divisor.rs_chartSec_invertible: [propext, Classical.choice, Quot.sound]
+  ArithCoh.DRR.Divisor.acyclicDeterminantData: [propext, Classical.choice, Quot.sound]
+  ArithCoh.DRR.Divisor.curveAcyclicQuotientData: [propext, Classical.choice, Quot.sound]
+  ArithCoh.DRR.Divisor.affineCommonFrames: [propext, Classical.choice, Quot.sound]
+  ArithCoh.DRR.Divisor.curveNormLine_eq_normClass: [propext, Classical.choice, Quot.sound]
+  ArithCoh.DRR.Divisor.RelEffCartierDivisor: [propext, Classical.choice, Quot.sound]
+  ArithCoh.SerreLambda.serreChartCoordinates: [propext, Classical.choice, Quot.sound]
+  ArithCoh.SerreLambda.serreChartCoordinates_transition: [propext, Classical.choice, Quot.sound]
+  ArithCoh.SerreLambda.serreTargetAmbientFrame: [propext, Classical.choice, Quot.sound]
+  ArithCoh.SerreLambda.serrePullbackSection: [propext, Classical.choice, Quot.sound]
+  ArithCoh.SerreLambda.serrePullbackLineCoordinates_generator_typed: [propext, Classical.choice, Quot.sound]
+  ArithCoh.SerreLambda.arithmeticSerreTarget: [propext, Classical.choice, Quot.sound]
+  ArithCoh.SerreLambda.arithmetic_quasicoherent_HR_subsingleton: [propext, Classical.choice, Quot.sound]
+  ArithCoh.Mumford.ExternalTensorOpenIso.pullbackCoordinates: [propext, Classical.choice, Quot.sound]
+  ArithCoh.Mumford.ExternalTensorOpenIso.frameIsoOfTop: [propext, Classical.choice, Quot.sound]
+  ArithCoh.Mumford.ExternalTensorSections.pulledSection: [propext, Classical.choice, Quot.sound]
+  ArithCoh.Mumford.ExternalTensorSections.sheafTensorSection_res: [propext, Classical.choice, Quot.sound]
+  ArithCoh.RelativeCanonical.omegaAdj: [propext, Classical.choice, Quot.sound]
+  ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve: [propext, Classical.choice, Quot.sound]
+  ArithCoh.Curves.ProjectiveFlatRelativeCurve: [propext, Classical.choice, Quot.sound]
+  ArithCoh.Archimedean.complexFibre: [propext, Classical.choice, Quot.sound]
+  ArithCoh.Deligne.detEnd: [propext, Classical.choice, Quot.sound]
+  ArithCoh.Deligne.detEnd_comp: [propext, Classical.choice, Quot.sound]
+Not audited (module blocked by pre-existing drr-only failures): the drr OriginalTwoOrder*
+determinant theorems (OriginalTwoOrderStrictForcedDeterminantScalar, OriginalForcedQuotientConnectingNaturality,
+OriginalTwoOrderSquareZeroDeterminantLattice, OriginalTwoOrderIndependentTargetDeterminant).
+
+Source scan (412 added/modified .lean files; comments and strings stripped with scripts/check_source.py)
+------------------------------------------------------------------------------------------------------
+sorry / admit / axiom / unsafe / implemented_by / native_decide: 0 hits.
+Static gates: no conflict markers; every `import RequestProject.*` resolves; no changed file has an
+import after its header.
+
+FRR stability: all listed FRR-consumed module paths and full names that exist on the mumford tip are
+unchanged (DRR/Duality is now a facade publicly importing DRR/LatticeDualityCore; names unchanged).
+DRR.Divisor.NormLineProjectiveGeometricCore and ClosedImmersion.LineBundleCoherenceCore do not exist
+on the mumford tip either (FRR-branch files); the merge neither adds nor removes them.

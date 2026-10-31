@@ -1,0 +1,5 @@
+import RequestProject.Projective.QcohAffineH1
+
+#print axioms ArithCoh.SheafCoh.H1_subsingleton_of_surjective
+#print axioms ArithCoh.SheafCoh.H1_subsingleton_of_cechRefinable
+#print axioms ArithCoh.Projective.H1_subsingleton_of_localizesOn

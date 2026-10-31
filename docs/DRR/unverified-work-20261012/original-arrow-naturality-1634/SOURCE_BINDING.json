@@ -1,0 +1,668 @@
+{
+  "status": "UNCOMPILED source-only original arrow equations; no new premises and no compiler calls",
+  "candidate_sha256": {
+    "RequestProject/Archimedean/ComplexFibreOriginalArrowNaturality.lean": "a6eb56e083cb97433948b9483b78c4f34c09d6849efaa6f7e6094820a0045df5",
+    "RequestProject/Archimedean/ComplexFibreOriginalExtensionCoordinate.lean": "ae7d53be1336c17cb7ec868d52dbf5509f482215bd8e68e84ac1ab28ab18dfb9",
+    "RequestProject/Archimedean/ComplexFibreOriginalSectionCoordinateSquare.lean": "51fb9c54ad37ff4279ddd79cdfba98f43e1333adf690b6cda2a347a8131dcadf",
+    "Verification/OriginalArrowNaturality1634.lean": "022e7596c5fe0d540b6e1a79b2e114d027c0c4f6b28ab34397a1f72347ae4f61"
+  },
+  "source_sha256": {
+    "RequestProject/Archimedean/ComplexFibreOriginalArrowNaturality.lean": "a6eb56e083cb97433948b9483b78c4f34c09d6849efaa6f7e6094820a0045df5",
+    "RequestProject/Archimedean/ComplexFibreOriginalExtensionCoordinate.lean": "ae7d53be1336c17cb7ec868d52dbf5509f482215bd8e68e84ac1ab28ab18dfb9",
+    "RequestProject/Archimedean/ComplexFibreOriginalSectionCoordinateSquare.lean": "51fb9c54ad37ff4279ddd79cdfba98f43e1333adf690b6cda2a347a8131dcadf",
+    "RequestProject/Archimedean/OriginalClosedImmersionAffineExtension.lean": "cff8b3792fe8b08d558b035cace7a703c72e622f97e51b6962602386d606c6a3",
+    "RequestProject/Reuse/AnthropicKaehlerPullback.lean": "69f24ab2ee3122a00ff18adfbce9b8d36bd6905a783400d5bc95fd7af293e3d5",
+    "RequestProject/Reuse/AnthropicKaehlerModule.lean": "eecd08aae0c3b4b76a5131cd7f8901da20dfc4316a52891550c84b8768b33d50",
+    "RequestProject/Reuse/AnthropicModuleExteriorPower.lean": "16aa59b039d485691dfc138467729e17ca0627699221cdd23319272348bdf5bc",
+    "RequestProject/Reuse/AnthropicPresheafExteriorPower.lean": "6232c4d9135da1e3db18caa6ebd1d50185e0a58c42a45c504b69fbabc48f82ba",
+    "RequestProject/Archimedean/ComplexFibreEmbeddingCoordinates.lean": "9bd1364113c49f4d3b5216c234f27aa0371437a57bb234263c26fee114ee771c",
+    "RequestProject/Archimedean/ComplexProjectiveAmbientPolynomial.lean": "61623f2ce1ddc676db8b8a7704af1c5c7cef0b88d7411a22a23b241428d64820",
+    "RequestProject/Archimedean/ComplexProjectiveAmbientSections.lean": "375d535355b9557d3428c898e88545a7a47f0e5832b6f3bccf873d1dbb6002c8",
+    "RequestProject/Archimedean/ComplexProjectiveAmbientProjections.lean": "350be83f3f728da8420c93edd4a7047dc3fe5daa05561d6364811445c0f67ba6",
+    "RequestProject/Archimedean/ComplexProjectiveAmbientChart.lean": "476992fe26b340126b58c47366b132ac032cfdab8553cfa37ef3ed6eae932238",
+    "RequestProject/Archimedean/ComplexFibreProjectiveEmbedding.lean": "9cff07722f37478e34e5cb805ad4c3148ed116c23225418009c1c4b4c3085efa",
+    "RequestProject/Archimedean/ComplexFibreChartTensor.lean": "9734491d8fcb4629704c1a0c3c526de535972b561648dc6ce16e99606b640791",
+    "RequestProject/Archimedean/OriginalCurveSectionGeneration.lean": "39bf004c604b7667dad278d4140d149954119c4051be5cf567e67caf1cad7cb8",
+    "RequestProject/Archimedean/ProjectiveSectionGeneration.lean": "4b779b4c538095658b8906477982e03e00cd51f3d4398713cf68d519e5a02c88",
+    "RequestProject/Archimedean/ProjectiveCoordinateGeneration.lean": "9815badf92df1c18e05911f4dc490e817281e140c5578ecf4575d992081517fb",
+    "RequestProject/ProjectiveTwists/CoordinateRatios.lean": "bbb5f7abaa9ac61b4a32869824d6d77d0225a98cd5e3aa5752da52502c31a650",
+    "RequestProject/Round4E/ProjectiveSpaceCover.lean": "ee1d14fb6a785bd70b2531f6d76efc6097ad935bb1a3c843330856ee44e76b8b",
+    "RequestProject/Round4E/GradedPieces.lean": "ea3b9ea1bc6b26c97f46b3e41fe022e29c58e28a3fe42d80cde364864df3aea8",
+    "RequestProject/ProjectiveTwists/FiniteChartGluing.lean": "97e44e5f44ce34abbfdd7d0c67429a33d937c4b96cfeed36938078e8ff34bd68",
+    "RequestProject/Geometry/TwoChartCharts.lean": "beb8909e7682e85f3193868a8c1958c21ebe70e08055b90b5c0576e16b7afd81",
+    "RequestProject/Geometry/TwoChartMorphisms.lean": "13cc7b1e862862de44b5d6528975e6e0ca4852ec85c80b67efd1425b68740c6c",
+    "RequestProject/Geometry/TwoChartGluing.lean": "62e7bdadd4b3d4736d4228beaea9b8ee0dafbfdf6251f28ace71fc11349c5fa9",
+    "RequestProject/ProjectiveTwists/BasicSectionLocalization.lean": "1ff8a432f6ebf81b6e71a328fa33cad5f32bbecbec73319bf69009d16349d1e5",
+    "RequestProject/ProjectiveTwists/LocalizationRestriction.lean": "bb4d02283efa914ddc6eb18c7252544e401c8d23d0857f5ada3cecab195e8076",
+    "RequestProject/ProjectiveTwists/LocalizedDegree.lean": "53573405aa1b577bd4be5167bdd525bd6c56fdcdfcaf3b9bef45871f3824ea6b",
+    "RequestProject/Round4E/ProjectiveCurve.lean": "b363a18337d63996eb386c64923957e70ee45228d14ab2d732739deb95a6cd2e",
+    "RequestProject/Archimedean/AlgebraicFibres.lean": "a3601bd8d99487b21b4b3758501fc0ff972badf4248404a1cfceb87125d7582a",
+    "RequestProject/RelativeCanonical/PullbackLocalFrames.lean": "b71d05cc59d20fec0036b59805fa9f0f68540671ca493787f25d2de31a80c599",
+    "RequestProject/RelativeCanonical/PullbackUnit.lean": "aac9124343908699d995e1ad471fae727e576d5e7703697c1833c08f34d54c8a",
+    "RequestProject/ProjectiveTwists/PNTwist.lean": "1dca2630ec3483dae564720a04dfa65d0638a1a9149efdaf20151cf0815d3540",
+    "RequestProject/ProjectiveTwists/CoordinateOverlap.lean": "ce8bd2c3e44b095b1bda96f8113a04a74b1e5afa86aeb79f114c86b459ca3747",
+    "RequestProject/ProjectiveTwists/IntersectionFrame.lean": "50691c6e4caa9de85a3904610fcf8979746023481f507368b5aa989dc831340b",
+    "RequestProject/ProjectiveTwists/CoordinateFrame.lean": "9a3f46662810f82ec48f6e40bb332dcd8a762ee82b070360339053cf7bc54d85",
+    "RequestProject/ProjectiveTwists/FiniteChartTrivial.lean": "377e6c28c439c785e7172389ad4bdbe8a8e48e6c266fb5b753c3e03a77075be6",
+    "RequestProject/Archimedean/AffineSchemePoint.lean": "5f16dd865c0697dc0f2f1abfb1af33c30d9d9b49bb8fe46345bf7ed10cc5f642",
+    "RequestProject/Archimedean/AffineComplexPoint.lean": "b134b17a4f500bf033364035907535ef806a8b21fc63793cb27536c3179cc04a",
+    "RequestProject/Archimedean/AffineBaseChangeChartTensor.lean": "a5f437f8fb6517ef7c85bc7594c971ec029a6f357f4a2c92c4e8ffd9add2dc33",
+    "RequestProject/Archimedean/ProjectivePolynomialScalarExtension.lean": "f89d6d3f973871b146fc1e70e69698993d2cf9ad34cc90adff1571dcb728e411",
+    "RequestProject/Archimedean/ProjectiveOriginalScalarPolynomialEquiv.lean": "df0e1eef5b3348c0dbe175766e63fd0d0bd1cd55497b00975f516a6a3ad3bd07",
+    "RequestProject/Archimedean/ProjectiveChartSectionKaehlerBasis.lean": "ca21ecfa6ec927dbeebe885cc699e92bdfef836cf2086234a2020993f8061fb0",
+    "RequestProject/Archimedean/ProjectiveCoordinateBaseKaehlerBasis.lean": "e1926d60b72b1a7373c4ad9e45b007fe68c2a412ceed2ca71884d8c6f2c9db83",
+    "RequestProject/Archimedean/ProjectiveCoordinateKaehlerBasis.lean": "53a7ec70a73011d264251124b83e232e8980c26d8962fd1bf0876a36b00fbd70",
+    "RequestProject/Archimedean/ProjectiveCoordinatePolynomialEquiv.lean": "6db61b6a29aaa507025709b378edf13ce3d65f13b55927028e137f1c77f9037c",
+    "RequestProject/Archimedean/ProjectiveCoordinateComplementGeneration.lean": "a5e579044272b306ec1c0b4cf0df2e98fed98df34cae151d293226c2b5370710",
+    "RequestProject/Archimedean/ProjectiveDehomogenization.lean": "bc42e1d587f71291367f8dfaaa85fa06cbf692b8d849e832168de67a3dc28886",
+    "RequestProject/Archimedean/KaehlerBasisAlgEquiv.lean": "3d0d611c165772ba876df1f788d8865f49e2d40ee1a2dad8288a647ff440db7f",
+    "RequestProject/Vasiu/KaehlerCoefficientChange.lean": "ddccef5a258e38de83fef6da0898c1c4734171a4bcce263a58319003b99ea3c0",
+    "RequestProject/Archimedean/AffineOpenSpecSections.lean": "5554ae90b9c9f5ba8fda03a3c2d4067761a7b004dc68498da527400bfb1e0e50",
+    "RequestProject/Archimedean/AffineSectionPullback.lean": "ea9358ea54dce5d44a0c86a581467245ca41fdcfc08d20f6643a73e6fa9ea87f",
+    "RequestProject/Archimedean/ComplexFibreCoordinatePolynomialExtension.lean": "94842bdf795dda652f50fe6be93295bbabb126abe73430e18c1b03047c28865d",
+    "RequestProject/Archimedean/ComplexFibreChartSections.lean": "d65f53046cd18299c051797146d50861af6c7f017932d2819e440c2134132eb1",
+    "RequestProject/Archimedean/ExtensionCotangentCoordinateChange.lean": "4f7c66b92094f4d5aefe1009e271eccc8fcf1ea6d9cca310a7e963030ab2d195",
+    "RequestProject/Archimedean/OriginalAffineConormalDifferentialFormula.lean": "2f75833c583225361989505e5c01ed7bb0fbe3ee2eaeb2c120dc6c1ba5a40159",
+    "RequestProject/Archimedean/OriginalAffineConormalUnitValues.lean": "a0143689c8a4f2888fdf7291871660bfb4282f04e33f64f2e694bf327ffa0a00",
+    "RequestProject/Archimedean/OriginalAffineChartUnitSection.lean": "98e580c4529bebde761e2ecf8c130ef01c45205390da943331bab896099462f4",
+    "RequestProject/Archimedean/OriginalAffineChartCoordinateUnit.lean": "abe3e6e32043b068e5f79be95f9b509969a7cff65bd60d5e97ed4f064a4f3dcc",
+    "RequestProject/Archimedean/OriginalAffineChartPullbackUnit.lean": "7bc8d2286ea80c245cfe0f47aabaeefb59d4f35de519a0e15a688e19ca400bfc",
+    "RequestProject/Archimedean/OriginalLocalPullbackSquareUnit.lean": "ded2dfc3c3cd673c4356f4ed04c44d23a8bfb383f95bfb8fbd94af0d3e720639",
+    "RequestProject/Archimedean/OriginalLocalPullbackUnit.lean": "b05bb7cbcc1921109086d34a1d1522fb5af51293762b27cc59670db37f648939",
+    "RequestProject/Archimedean/OriginalPullbackUnitNaturality.lean": "748700212abc17ca3c0841e94a4802fcd844c6df3a9addb8f63a881a662d0e98",
+    "RequestProject/Archimedean/OriginalPullbackSquareUnit.lean": "be5f5ae8b7ee150fa126b1aaa742bf1bfddbd10f87d3bb6d37441c0b1142ae70",
+    "RequestProject/RelativeCanonical/AffinePullback.lean": "2065f80c725f3f23e64fc16b6b98e6bb014f2abd930fb5c70d7b5be76ea4cc52",
+    "RequestProject/ClosedImmersion/AffinePushforward.lean": "868a366bd6aed182a8ccb6e9adfe093fe2711d02b0cc3b52af88122e3c94f663",
+    "RequestProject/ClosedImmersion/AffineQuasicoherent.lean": "2950bdfcdab7d5f64935f9f0124999d58087f83cf2559962e5ad4ffc79b9a9d2",
+    "RequestProject/ClosedImmersion/AffinePresentation.lean": "9d1a996ebc6609e9bed8926ae6a45bf7b22875ccc2d13f6ca731fe3a35b54f80",
+    "RequestProject/ClosedImmersion/FinitePresentation.lean": "098723721be3162e6ff8e087d1318f29bad0e65ff8916c1e78a2a9a82b123359",
+    "RequestProject/ClosedImmersion/AffineLocalizing.lean": "be3d253753308c8252b874a3a2f65fe666b3e139c96c6eb786223b993cec9efb",
+    "RequestProject/ClosedImmersion/AffineLocalization.lean": "200e6bdf5db0fafa86148eb89002167b63837625d81258704b4182102e0c045b",
+    "RequestProject/ClosedImmersion/OpenRestriction.lean": "68ad18be2a1d1511062ca6bb041fbba6f07e9ce002613784e4ed47947a82ff8f",
+    "RequestProject/Archimedean/OriginalLocalCoordinateSquareUnit.lean": "81f89dab7264afe663126afccc3606affe32f9d77fb41dd06a3027834fb70966",
+    "RequestProject/Archimedean/OriginalRestrictAfterPullbackUnit.lean": "54aae4bd73af75a03c3cdf629c4f6054f6d8d7d91f24d87f37e69eebac03e6bf",
+    "RequestProject/Archimedean/LocalCoordinateSectionTop.lean": "a058a7211ae9eab67acbbc9ba7a8d81f0f034d03c18f6bc00711101f85b48a3d",
+    "RequestProject/Archimedean/OriginalLocalCoordinateSection.lean": "0cf2e69cd0aad16c0f359fb4481bb97a1bad354d5377cc54f94f8dfe91953c3c",
+    "RequestProject/Archimedean/OriginalAffinePullbackUnitSections.lean": "374a273b774e50e1c9ec3c44958cfe0368e1f33d65656ab3068dd2289304da8f",
+    "RequestProject/Archimedean/OriginalConormalKernelNormalization.lean": "0926462db8dbaf7066f2af71e1cb7964b74b09bc9082dc908b62714d45acd552",
+    "RequestProject/Archimedean/OriginalConormalDifferential.lean": "712b9b4f9b69a2bf41b7dc30a6215cf4b991909f749736d8db36a17b500aca3a",
+    "RequestProject/Archimedean/OriginalConormalDifferentialSections.lean": "cda88322d33bb7816e868614c1cd90aca9cf26328b6b46c229b54013ec3f4ca5",
+    "RequestProject/Archimedean/OriginalImmersionIdealSectionValues.lean": "7b99c013a78e226633b7b64d281c05ee711a629098b678d4ef97f371febcebf1",
+    "RequestProject/RelativeCanonical/ConormalSheaf.lean": "8a66fd7a23c5580e1b25c69c21e38f9d44f2204741db1becb83f79acb19e2bec",
+    "RequestProject/Archimedean/OriginalIdealSectionsNormalization.lean": "1d0f542488e17aa914fe67893ca712ccd2eaadcd45be90e4b95e04bf0eb99bfc",
+    "RequestProject/Archimedean/ActualAffineConormalSheaf.lean": "5671fbfc0eaad287bf5f9d9c97e9796f529cff05d0f05a50c839edf68aefb898",
+    "RequestProject/Archimedean/AffineModuleSectionComparison.lean": "d49699518914f5fbcb8c2b4aed2a3ec4337a2b52d2ad23a7c1a8546ff150ca74",
+    "RequestProject/Archimedean/AffineQuasicoherentRestriction.lean": "faff2724ecc81a4b67c071168261209173fae50c6b23ae0b4ad26422f4ac3249",
+    "RequestProject/ClosedImmersion/CoherenceDescent.lean": "7302c4295090e3049fb3b16fc4f840ad8cd0828780ca4e1c1f02d69ad8961e41",
+    "RequestProject/Archimedean/AffineTildePullbackSectionUnit.lean": "a8e6fe81eac9afac62b4363745c4f8dacbbb60b4e3bc3cf751591207611b4f23",
+    "RequestProject/Archimedean/AffinePushforwardSectionValues.lean": "704b2f41a88f93f0d47cc24cf458b88e409638655ef9c7410a671b7251ac1fd2",
+    "RequestProject/Archimedean/AffineTildePullbackUnit.lean": "3b438bb9d38ec3a513639218675810b00de17067379e5aab26b881254f82be15",
+    "RequestProject/Archimedean/AlgebraExtendScalarsUnit.lean": "011c8c094fb9e199d250ed6b3f7c1621251be58ff6bac10a30f347d92d5edf94",
+    "RequestProject/Archimedean/ExtensionAffineConormalUnit.lean": "b609a8decb9169da6d799a74eaf786693d6f28cf86d0f0ad8a16458e80e42d72",
+    "RequestProject/Archimedean/ExtensionAffineConormal.lean": "3c613b4633a2bffd39ec7f03a3f2a8813e8afec1fe651f391c124e399a969c06",
+    "RequestProject/Archimedean/OriginalAffineGeneratorCoordinates.lean": "65294915ff255ad90f529b54709d61a90e8dd6e38e01d63fb03d6d6c2880f7eb",
+    "RequestProject/Archimedean/OriginalIdealAffineCoordinateValues.lean": "cb8da780ca5d80da8f7bd5c66ba53f06bedd6b4ea353bdd8df747cfb22efa49c",
+    "RequestProject/Archimedean/OriginalIdealAffineUnit.lean": "5413d0380628305a1f56c1f653146714b05c54b324dfcb8c770e5ebcb8c18ad2",
+    "RequestProject/Archimedean/OriginalAffineSectionCoordinates.lean": "963e4fc2be19858bb33ac1ca08d6d1c6c260a25cc5984afd9158e5b0cb9d3624",
+    "RequestProject/Archimedean/OriginalAffineRingCoordinateValues.lean": "5bc0b14315f9f2e9111f885d65d444e5a44fbd94c1d3248d843d157833e53d86",
+    "RequestProject/Archimedean/AffineOpenSectionAlgebraIso.lean": "4465d5d09830ff6c47e7fa4db76fde3afcaf9f8d7a78598a13f0c1ecb98b1b74",
+    "RequestProject/Reuse/AnthropicKaehlerAffineSections.lean": "b81609d49b81597d6b8ef13ba3e0c755ebb68ab4f59501b30a3cf994974c8aea",
+    "RequestProject/Reuse/AnthropicModuleLocalizationGlue.lean": "452fb65300923e1c65416e62a04d2564544b7e374308da56907414997e7761c7",
+    "RequestProject/Archimedean/OriginalAffineKaehlerCoordinateValues.lean": "ef17163781f8cc8b01137d16a5887efca66b694c761a1d985de516e93ccba23a",
+    "RequestProject/Archimedean/OriginalAffineKaehlerUnit.lean": "8a0caf016da0e5363f143b43637f3a8570acdf7509359c43e5a33f791b8a91c7",
+    "RequestProject/Archimedean/AffineOpenKaehlerTilde.lean": "5514a94dbf54b3bcd56304b191658bb27ca30d46982b7b4e87459a88c8f69cd3",
+    "RequestProject/Archimedean/AffineOpenKaehlerSections.lean": "3c8b6396d78a7ad5af3a3cf6dcb962e07394307fb558b607ae5a3d5a6e0fbb0e",
+    "RequestProject/Archimedean/KaehlerRingIsoTransport.lean": "6fb614b6883563e0f7a9a3c9ebae462858d1887c402f3ba2797484e601875d8b",
+    "RequestProject/Archimedean/KaehlerBijectiveScalarMap.lean": "bfe6c5e3b966add79ba9ac1b43e7c6125797da89da770112ab01501fcaa85060",
+    "RequestProject/Archimedean/KaehlerAffineTildeComparison.lean": "05bef3206abe3200425006aa591aa5f49c308189ccd069628d61b55b2a6f0005",
+    "RequestProject/Archimedean/KaehlerAffineSectionClearing.lean": "301983909b342bd756fd350b54527ca34883b00ae655aba17675aec190a2cc28",
+    "RequestProject/Vasiu/ModuleOpenImmersionBasicOpenClearing.lean": "0f86d2e800eea5979686ad72f4e6db2cc5b2492a674700ffd773be2553e207a9",
+    "RequestProject/Vasiu/ModuleSectionBasicOpenLocalization.lean": "04e9540d98b74c0777a8c441141a92b8403e6bf6ad6895e5241bd0fa01e78eff",
+    "RequestProject/Vasiu/ModuleFrameBasicOpenClearing.lean": "deb27702643dff765110715ab8da2a5d56436c94f80224143ba867f9e82351d0",
+    "RequestProject/Reuse/AnthropicModuleFrames.lean": "b9b748b60bfe0684057a3d26d12781fb5967283d0c8428a47f537fbda04670af",
+    "RequestProject/Reuse/AnthropicAffineSectionBases.lean": "b2c87311843db9d056ed5a6b6c21d979ea16183e6427e342a65421ec10a74b72",
+    "RequestProject/Vasiu/ModuleAffineClearingLocalization.lean": "5ce87ce2d15805dca62c112e54654848c1a1af94b03c1f6709edc2b5a8dcbc87",
+    "RequestProject/Vasiu/ModuleTildeFromLocalizedSections.lean": "cac922230751dd933bfd065c6a70eca35ef4f0ecb60acca141162fcfe4accc19",
+    "RequestProject/Vasiu/SheafIsoOfBasis.lean": "8312f6243358dbbabc7eafd3b1bd3395a589dd7f2f3efd900463083afde08f3a",
+    "RequestProject/Archimedean/AffineOpenKaehlerSectionsD.lean": "6665ac81dd286bd4789865425498916d4aaf3b5cab52dab75452aa577a5093bf",
+    "RequestProject/Archimedean/OriginalAffineChartOverBase.lean": "02aeae09331e6d0e4d3336b33f6ef495e5c10a3690c965901c53ef8e967f35fa",
+    "RequestProject/Archimedean/ClosedImmersionIdealQuasicoherent.lean": "e20632e3f2660573399c13addf20ae840074ae1b55b44877e73f81fce314de0d",
+    "RequestProject/Archimedean/ClosedImmersionPushforwardQuasicoherent.lean": "7321e34f1b43ec8f545bb4a06436d84eaf318003229a178444ce905dcbeb0a10",
+    "RequestProject/Archimedean/OpenModulePushforwardComparison.lean": "f7f64706308b80b6c08af5753f2dda0c8d43a1fde002ad25a8d75b89bfe49676",
+    "RequestProject/Archimedean/AffineModulePresentation.lean": "d1cfd9882fff78e894b11aaa83065f239331c2ebde84bcd6a1ced2258badd0db",
+    "RequestProject/Archimedean/OpenModuleKernelComparison.lean": "193336186d3eeff20fb91daa946c0786c814bfcf336903088fe78bf12c63124b",
+    "RequestProject/TwistGeneration/AffineKernels.lean": "e1994859a312d64931b202130790df296f6a7774e23b356038529d203acd8a37",
+    "RequestProject/Archimedean/OriginalAffineCoordinateCarrierComparison.lean": "7c94735daaae7f9dedb577fabb52bbff6fd397ceea0f843a8d673d97ee18529b",
+    "RequestProject/Archimedean/OriginalClosedConormalAffineCotangent.lean": "2690f28e57fe1b045e2a363a6d78f9f6577e71f1be09f516b776e38b2f22164f",
+    "RequestProject/Archimedean/OriginalClosedAffineCotangentSpace.lean": "79b4f343d6f1cdcb2ca58c63b6191465553379f23541c435e70d9e581a1c2253",
+    "RequestProject/Archimedean/OriginalAffineDifferentialUnitValues.lean": "237b9befe290bb0a274ef81f3bb53ba0c8dccf0c02772a87d06b1a3a496ec07e",
+    "RequestProject/Archimedean/AlgebraExtendScalarsSectionUnit.lean": "bfb533769370d4f3888321ad10accd214c34ec30dfa4a4be3232c531b6c091f9",
+    "RequestProject/Archimedean/OriginalAffineConormalDifferentialModule.lean": "f04730127eba88fab01cc21fa6020934ccf392e4726cd993193aec947236eec1",
+    "RequestProject/Archimedean/OriginalAffineKaehlerProjectionFormula.lean": "3edd8320d74dc14dcc230191c46f7ce1d44e01be61023a5a0e15066d9ddda8ba",
+    "RequestProject/Archimedean/OriginalAffineKaehlerProjectionModule.lean": "e67509649631cdf502709658f7b5839f2edd4c655f4da368f22d3c2125ddc8ed",
+    "RequestProject/Archimedean/OriginalAffineProjectionUnitSections.lean": "7fe92d222dd1f526a05c6aa3aae02dff2fade8f34cb26b0d3499da987a27874e",
+    "RequestProject/Archimedean/ClosedImmersionKaehlerProjection.lean": "d8d3a4808ca73ebbc2ab726cad6f55a404c2dc39b2b20430bb3859edc227299f",
+    "RequestProject/Archimedean/CommRingKaehlerMapSurjective.lean": "a8d276a391466d41f0c2e333cfc894ce4dbb58ba314278247baa410962bf5031",
+    "RequestProject/Archimedean/ExtensionCotangentSpaceHomExt.lean": "05fc44d86939451a62ebe7505f76c112f93bb958f6c07247f21edf26dcc4923e",
+    "Verification/OriginalArrowNaturality1634.lean": "022e7596c5fe0d540b6e1a79b2e114d027c0c4f6b28ab34397a1f72347ae4f61"
+  },
+  "project_imports": {
+    "RequestProject/Archimedean/ComplexFibreOriginalArrowNaturality.lean": [
+      "RequestProject.Archimedean.ComplexFibreOriginalExtensionCoordinate",
+      "RequestProject.Archimedean.OriginalAffineConormalDifferentialFormula",
+      "RequestProject.Archimedean.OriginalAffineKaehlerProjectionFormula"
+    ],
+    "RequestProject/Archimedean/ComplexFibreOriginalExtensionCoordinate.lean": [
+      "RequestProject.Archimedean.ComplexFibreOriginalSectionCoordinateSquare",
+      "RequestProject.Archimedean.ExtensionCotangentCoordinateChange"
+    ],
+    "RequestProject/Archimedean/ComplexFibreOriginalSectionCoordinateSquare.lean": [
+      "RequestProject.Archimedean.OriginalClosedImmersionAffineExtension",
+      "RequestProject.Archimedean.ComplexFibreEmbeddingCoordinates"
+    ],
+    "RequestProject/Archimedean/OriginalClosedImmersionAffineExtension.lean": [
+      "RequestProject.Reuse.AnthropicKaehlerPullback"
+    ],
+    "RequestProject/Reuse/AnthropicKaehlerPullback.lean": [
+      "RequestProject.Reuse.AnthropicKaehlerModule"
+    ],
+    "RequestProject/Reuse/AnthropicKaehlerModule.lean": [
+      "RequestProject.Reuse.AnthropicModuleExteriorPower"
+    ],
+    "RequestProject/Reuse/AnthropicModuleExteriorPower.lean": [
+      "RequestProject.Reuse.AnthropicPresheafExteriorPower"
+    ],
+    "RequestProject/Reuse/AnthropicPresheafExteriorPower.lean": [],
+    "RequestProject/Archimedean/ComplexFibreEmbeddingCoordinates.lean": [
+      "RequestProject.Archimedean.ComplexProjectiveAmbientPolynomial",
+      "RequestProject.Archimedean.AffineSectionPullback",
+      "RequestProject.Archimedean.ComplexFibreCoordinatePolynomialExtension"
+    ],
+    "RequestProject/Archimedean/ComplexProjectiveAmbientPolynomial.lean": [
+      "RequestProject.Archimedean.ComplexProjectiveAmbientSections"
+    ],
+    "RequestProject/Archimedean/ComplexProjectiveAmbientSections.lean": [
+      "RequestProject.Archimedean.ComplexProjectiveAmbientProjections",
+      "RequestProject.Archimedean.AffineOpenSpecSections"
+    ],
+    "RequestProject/Archimedean/ComplexProjectiveAmbientProjections.lean": [
+      "RequestProject.Archimedean.ComplexProjectiveAmbientChart"
+    ],
+    "RequestProject/Archimedean/ComplexProjectiveAmbientChart.lean": [
+      "RequestProject.Archimedean.ComplexFibreProjectiveEmbedding",
+      "RequestProject.Archimedean.AffineBaseChangeChartTensor",
+      "RequestProject.Archimedean.ProjectivePolynomialScalarExtension"
+    ],
+    "RequestProject/Archimedean/ComplexFibreProjectiveEmbedding.lean": [
+      "RequestProject.Archimedean.ComplexFibreChartTensor"
+    ],
+    "RequestProject/Archimedean/ComplexFibreChartTensor.lean": [
+      "RequestProject.Archimedean.OriginalCurveSectionGeneration",
+      "RequestProject.Archimedean.AlgebraicFibres",
+      "RequestProject.Archimedean.AffineSchemePoint"
+    ],
+    "RequestProject/Archimedean/OriginalCurveSectionGeneration.lean": [
+      "RequestProject.Archimedean.ProjectiveSectionGeneration"
+    ],
+    "RequestProject/Archimedean/ProjectiveSectionGeneration.lean": [
+      "RequestProject.Archimedean.ProjectiveCoordinateGeneration",
+      "RequestProject.ProjectiveTwists.BasicSectionLocalization",
+      "RequestProject.Round4E.ProjectiveCurve"
+    ],
+    "RequestProject/Archimedean/ProjectiveCoordinateGeneration.lean": [
+      "RequestProject.ProjectiveTwists.CoordinateRatios"
+    ],
+    "RequestProject/ProjectiveTwists/CoordinateRatios.lean": [
+      "RequestProject.Round4E.ProjectiveSpaceCover",
+      "RequestProject.ProjectiveTwists.FiniteChartGluing"
+    ],
+    "RequestProject/Round4E/ProjectiveSpaceCover.lean": [
+      "RequestProject.Round4E.GradedPieces"
+    ],
+    "RequestProject/Round4E/GradedPieces.lean": [],
+    "RequestProject/ProjectiveTwists/FiniteChartGluing.lean": [
+      "RequestProject.Geometry.TwoChartCharts"
+    ],
+    "RequestProject/Geometry/TwoChartCharts.lean": [
+      "RequestProject.Geometry.TwoChartMorphisms"
+    ],
+    "RequestProject/Geometry/TwoChartMorphisms.lean": [
+      "RequestProject.Geometry.TwoChartGluing"
+    ],
+    "RequestProject/Geometry/TwoChartGluing.lean": [],
+    "RequestProject/ProjectiveTwists/BasicSectionLocalization.lean": [
+      "RequestProject.ProjectiveTwists.CoordinateRatios",
+      "RequestProject.ProjectiveTwists.LocalizationRestriction"
+    ],
+    "RequestProject/ProjectiveTwists/LocalizationRestriction.lean": [
+      "RequestProject.ProjectiveTwists.LocalizedDegree"
+    ],
+    "RequestProject/ProjectiveTwists/LocalizedDegree.lean": [],
+    "RequestProject/Round4E/ProjectiveCurve.lean": [
+      "RequestProject.Round4E.ProjectiveSpaceCover"
+    ],
+    "RequestProject/Archimedean/AlgebraicFibres.lean": [
+      "RequestProject.Round4E.ProjectiveCurve",
+      "RequestProject.RelativeCanonical.PullbackLocalFrames"
+    ],
+    "RequestProject/RelativeCanonical/PullbackLocalFrames.lean": [
+      "RequestProject.RelativeCanonical.PullbackUnit",
+      "RequestProject.ProjectiveTwists.PNTwist"
+    ],
+    "RequestProject/RelativeCanonical/PullbackUnit.lean": [],
+    "RequestProject/ProjectiveTwists/PNTwist.lean": [
+      "RequestProject.ProjectiveTwists.CoordinateOverlap",
+      "RequestProject.ProjectiveTwists.FiniteChartTrivial"
+    ],
+    "RequestProject/ProjectiveTwists/CoordinateOverlap.lean": [
+      "RequestProject.ProjectiveTwists.BasicSectionLocalization",
+      "RequestProject.ProjectiveTwists.IntersectionFrame"
+    ],
+    "RequestProject/ProjectiveTwists/IntersectionFrame.lean": [
+      "RequestProject.ProjectiveTwists.CoordinateFrame",
+      "RequestProject.ProjectiveTwists.LocalizationRestriction"
+    ],
+    "RequestProject/ProjectiveTwists/CoordinateFrame.lean": [
+      "RequestProject.ProjectiveTwists.LocalizedDegree"
+    ],
+    "RequestProject/ProjectiveTwists/FiniteChartTrivial.lean": [
+      "RequestProject.ProjectiveTwists.FiniteChartGluing"
+    ],
+    "RequestProject/Archimedean/AffineSchemePoint.lean": [
+      "RequestProject.Archimedean.AffineComplexPoint"
+    ],
+    "RequestProject/Archimedean/AffineComplexPoint.lean": [],
+    "RequestProject/Archimedean/AffineBaseChangeChartTensor.lean": [
+      "RequestProject.Reuse.AnthropicKaehlerModule"
+    ],
+    "RequestProject/Archimedean/ProjectivePolynomialScalarExtension.lean": [
+      "RequestProject.Archimedean.ProjectiveOriginalScalarPolynomialEquiv"
+    ],
+    "RequestProject/Archimedean/ProjectiveOriginalScalarPolynomialEquiv.lean": [
+      "RequestProject.Archimedean.ProjectiveChartSectionKaehlerBasis",
+      "RequestProject.Archimedean.ProjectiveCoordinatePolynomialEquiv"
+    ],
+    "RequestProject/Archimedean/ProjectiveChartSectionKaehlerBasis.lean": [
+      "RequestProject.Archimedean.ProjectiveSectionGeneration",
+      "RequestProject.Archimedean.ProjectiveCoordinateBaseKaehlerBasis",
+      "RequestProject.Reuse.AnthropicKaehlerModule"
+    ],
+    "RequestProject/Archimedean/ProjectiveCoordinateBaseKaehlerBasis.lean": [
+      "RequestProject.Archimedean.ProjectiveCoordinateKaehlerBasis",
+      "RequestProject.Vasiu.KaehlerCoefficientChange"
+    ],
+    "RequestProject/Archimedean/ProjectiveCoordinateKaehlerBasis.lean": [
+      "RequestProject.Archimedean.ProjectiveCoordinatePolynomialEquiv",
+      "RequestProject.Archimedean.KaehlerBasisAlgEquiv"
+    ],
+    "RequestProject/Archimedean/ProjectiveCoordinatePolynomialEquiv.lean": [
+      "RequestProject.Archimedean.ProjectiveCoordinateComplementGeneration",
+      "RequestProject.Archimedean.ProjectiveDehomogenization"
+    ],
+    "RequestProject/Archimedean/ProjectiveCoordinateComplementGeneration.lean": [
+      "RequestProject.Archimedean.ProjectiveCoordinateGeneration"
+    ],
+    "RequestProject/Archimedean/ProjectiveDehomogenization.lean": [
+      "RequestProject.ProjectiveTwists.CoordinateRatios",
+      "RequestProject.Round4E.ProjectiveCurve"
+    ],
+    "RequestProject/Archimedean/KaehlerBasisAlgEquiv.lean": [],
+    "RequestProject/Vasiu/KaehlerCoefficientChange.lean": [],
+    "RequestProject/Archimedean/AffineOpenSpecSections.lean": [
+      "RequestProject.Archimedean.AffineSchemePoint"
+    ],
+    "RequestProject/Archimedean/AffineSectionPullback.lean": [
+      "RequestProject.Archimedean.AffineSchemePoint"
+    ],
+    "RequestProject/Archimedean/ComplexFibreCoordinatePolynomialExtension.lean": [
+      "RequestProject.Archimedean.ComplexFibreChartSections",
+      "RequestProject.Archimedean.ProjectiveCoordinateComplementGeneration",
+      "RequestProject.Archimedean.ProjectiveSectionGeneration"
+    ],
+    "RequestProject/Archimedean/ComplexFibreChartSections.lean": [
+      "RequestProject.Archimedean.ComplexFibreChartTensor",
+      "RequestProject.Archimedean.AffineSchemePoint"
+    ],
+    "RequestProject/Archimedean/ExtensionCotangentCoordinateChange.lean": [],
+    "RequestProject/Archimedean/OriginalAffineConormalDifferentialFormula.lean": [
+      "RequestProject.Archimedean.OriginalAffineConormalUnitValues",
+      "RequestProject.Archimedean.OriginalAffineDifferentialUnitValues",
+      "RequestProject.Archimedean.OriginalAffineConormalDifferentialModule"
+    ],
+    "RequestProject/Archimedean/OriginalAffineConormalUnitValues.lean": [
+      "RequestProject.Archimedean.OriginalAffineChartUnitSection",
+      "RequestProject.Archimedean.AffineTildePullbackSectionUnit",
+      "RequestProject.Archimedean.AlgebraExtendScalarsUnit",
+      "RequestProject.Archimedean.OriginalAffineGeneratorCoordinates",
+      "RequestProject.Archimedean.OriginalAffineCoordinateCarrierComparison"
+    ],
+    "RequestProject/Archimedean/OriginalAffineChartUnitSection.lean": [
+      "RequestProject.Archimedean.OriginalAffineChartCoordinateUnit",
+      "RequestProject.Archimedean.LocalCoordinateSectionTop",
+      "RequestProject.Archimedean.OriginalAffinePullbackUnitSections"
+    ],
+    "RequestProject/Archimedean/OriginalAffineChartCoordinateUnit.lean": [
+      "RequestProject.Archimedean.OriginalAffineChartPullbackUnit",
+      "RequestProject.Archimedean.OriginalLocalCoordinateSquareUnit"
+    ],
+    "RequestProject/Archimedean/OriginalAffineChartPullbackUnit.lean": [
+      "RequestProject.Archimedean.OriginalLocalPullbackSquareUnit",
+      "RequestProject.RelativeCanonical.AffinePullback"
+    ],
+    "RequestProject/Archimedean/OriginalLocalPullbackSquareUnit.lean": [
+      "RequestProject.Archimedean.OriginalLocalPullbackUnit",
+      "RequestProject.Archimedean.OriginalPullbackSquareUnit"
+    ],
+    "RequestProject/Archimedean/OriginalLocalPullbackUnit.lean": [
+      "RequestProject.Archimedean.OriginalPullbackUnitNaturality"
+    ],
+    "RequestProject/Archimedean/OriginalPullbackUnitNaturality.lean": [],
+    "RequestProject/Archimedean/OriginalPullbackSquareUnit.lean": [
+      "RequestProject.Archimedean.OriginalPullbackUnitNaturality"
+    ],
+    "RequestProject/RelativeCanonical/AffinePullback.lean": [
+      "RequestProject.ClosedImmersion.AffinePushforward"
+    ],
+    "RequestProject/ClosedImmersion/AffinePushforward.lean": [
+      "RequestProject.ClosedImmersion.AffineQuasicoherent"
+    ],
+    "RequestProject/ClosedImmersion/AffineQuasicoherent.lean": [
+      "RequestProject.ClosedImmersion.AffinePresentation",
+      "RequestProject.ClosedImmersion.AffineLocalizing",
+      "RequestProject.ClosedImmersion.OpenRestriction"
+    ],
+    "RequestProject/ClosedImmersion/AffinePresentation.lean": [
+      "RequestProject.ClosedImmersion.FinitePresentation"
+    ],
+    "RequestProject/ClosedImmersion/FinitePresentation.lean": [],
+    "RequestProject/ClosedImmersion/AffineLocalizing.lean": [
+      "RequestProject.ClosedImmersion.AffineLocalization"
+    ],
+    "RequestProject/ClosedImmersion/AffineLocalization.lean": [],
+    "RequestProject/ClosedImmersion/OpenRestriction.lean": [],
+    "RequestProject/Archimedean/OriginalLocalCoordinateSquareUnit.lean": [
+      "RequestProject.Archimedean.OriginalLocalPullbackSquareUnit",
+      "RequestProject.Archimedean.OriginalRestrictAfterPullbackUnit"
+    ],
+    "RequestProject/Archimedean/OriginalRestrictAfterPullbackUnit.lean": [
+      "RequestProject.Archimedean.OriginalPullbackUnitNaturality"
+    ],
+    "RequestProject/Archimedean/LocalCoordinateSectionTop.lean": [
+      "RequestProject.Archimedean.OriginalLocalCoordinateSection"
+    ],
+    "RequestProject/Archimedean/OriginalLocalCoordinateSection.lean": [
+      "RequestProject.Archimedean.OriginalLocalCoordinateSquareUnit"
+    ],
+    "RequestProject/Archimedean/OriginalAffinePullbackUnitSections.lean": [
+      "RequestProject.Archimedean.OriginalConormalKernelNormalization"
+    ],
+    "RequestProject/Archimedean/OriginalConormalKernelNormalization.lean": [
+      "RequestProject.Archimedean.OriginalConormalDifferential",
+      "RequestProject.Archimedean.OriginalIdealSectionsNormalization"
+    ],
+    "RequestProject/Archimedean/OriginalConormalDifferential.lean": [
+      "RequestProject.Archimedean.OriginalConormalDifferentialSections"
+    ],
+    "RequestProject/Archimedean/OriginalConormalDifferentialSections.lean": [
+      "RequestProject.Archimedean.OriginalImmersionIdealSectionValues",
+      "RequestProject.Reuse.AnthropicKaehlerPullback"
+    ],
+    "RequestProject/Archimedean/OriginalImmersionIdealSectionValues.lean": [
+      "RequestProject.RelativeCanonical.ConormalSheaf"
+    ],
+    "RequestProject/RelativeCanonical/ConormalSheaf.lean": [],
+    "RequestProject/Archimedean/OriginalIdealSectionsNormalization.lean": [
+      "RequestProject.Archimedean.OriginalImmersionIdealSectionValues",
+      "RequestProject.Archimedean.ActualAffineConormalSheaf"
+    ],
+    "RequestProject/Archimedean/ActualAffineConormalSheaf.lean": [
+      "RequestProject.Archimedean.AffineModuleSectionComparison",
+      "RequestProject.Archimedean.AffineQuasicoherentRestriction",
+      "RequestProject.RelativeCanonical.ConormalSheaf",
+      "RequestProject.RelativeCanonical.AffinePullback"
+    ],
+    "RequestProject/Archimedean/AffineModuleSectionComparison.lean": [
+      "RequestProject.ClosedImmersion.AffineQuasicoherent"
+    ],
+    "RequestProject/Archimedean/AffineQuasicoherentRestriction.lean": [
+      "RequestProject.ClosedImmersion.AffineQuasicoherent",
+      "RequestProject.ClosedImmersion.CoherenceDescent"
+    ],
+    "RequestProject/ClosedImmersion/CoherenceDescent.lean": [
+      "RequestProject.ClosedImmersion.FinitePresentation",
+      "RequestProject.ClosedImmersion.OpenRestriction"
+    ],
+    "RequestProject/Archimedean/AffineTildePullbackSectionUnit.lean": [
+      "RequestProject.Archimedean.AffinePushforwardSectionValues"
+    ],
+    "RequestProject/Archimedean/AffinePushforwardSectionValues.lean": [
+      "RequestProject.Archimedean.AffineTildePullbackUnit"
+    ],
+    "RequestProject/Archimedean/AffineTildePullbackUnit.lean": [
+      "RequestProject.RelativeCanonical.AffinePullback"
+    ],
+    "RequestProject/Archimedean/AlgebraExtendScalarsUnit.lean": [
+      "RequestProject.Archimedean.ExtensionAffineConormalUnit"
+    ],
+    "RequestProject/Archimedean/ExtensionAffineConormalUnit.lean": [
+      "RequestProject.Archimedean.ExtensionAffineConormal"
+    ],
+    "RequestProject/Archimedean/ExtensionAffineConormal.lean": [
+      "RequestProject.RelativeCanonical.AffinePullback"
+    ],
+    "RequestProject/Archimedean/OriginalAffineGeneratorCoordinates.lean": [
+      "RequestProject.Archimedean.OriginalIdealAffineCoordinateValues",
+      "RequestProject.Archimedean.OriginalAffineRingCoordinateValues",
+      "RequestProject.Archimedean.OriginalAffineKaehlerCoordinateValues",
+      "RequestProject.Archimedean.OriginalAffineChartOverBase",
+      "RequestProject.Archimedean.ClosedImmersionIdealQuasicoherent",
+      "RequestProject.Reuse.AnthropicKaehlerPullback"
+    ],
+    "RequestProject/Archimedean/OriginalIdealAffineCoordinateValues.lean": [
+      "RequestProject.Archimedean.OriginalIdealAffineUnit",
+      "RequestProject.Archimedean.OriginalAffineSectionCoordinates"
+    ],
+    "RequestProject/Archimedean/OriginalIdealAffineUnit.lean": [
+      "RequestProject.Archimedean.ActualAffineConormalSheaf"
+    ],
+    "RequestProject/Archimedean/OriginalAffineSectionCoordinates.lean": [
+      "RequestProject.Archimedean.AffineModuleSectionComparison"
+    ],
+    "RequestProject/Archimedean/OriginalAffineRingCoordinateValues.lean": [
+      "RequestProject.Archimedean.AffineOpenSectionAlgebraIso"
+    ],
+    "RequestProject/Archimedean/AffineOpenSectionAlgebraIso.lean": [
+      "RequestProject.Reuse.AnthropicKaehlerAffineSections"
+    ],
+    "RequestProject/Reuse/AnthropicKaehlerAffineSections.lean": [
+      "RequestProject.Reuse.AnthropicKaehlerModule",
+      "RequestProject.Reuse.AnthropicModuleLocalizationGlue"
+    ],
+    "RequestProject/Reuse/AnthropicModuleLocalizationGlue.lean": [],
+    "RequestProject/Archimedean/OriginalAffineKaehlerCoordinateValues.lean": [
+      "RequestProject.Archimedean.OriginalAffineKaehlerUnit"
+    ],
+    "RequestProject/Archimedean/OriginalAffineKaehlerUnit.lean": [
+      "RequestProject.Archimedean.AffineOpenKaehlerTilde",
+      "RequestProject.Archimedean.AffineOpenKaehlerSectionsD"
+    ],
+    "RequestProject/Archimedean/AffineOpenKaehlerTilde.lean": [
+      "RequestProject.Archimedean.AffineOpenKaehlerSections",
+      "RequestProject.Archimedean.KaehlerAffineTildeComparison"
+    ],
+    "RequestProject/Archimedean/AffineOpenKaehlerSections.lean": [
+      "RequestProject.Archimedean.AffineOpenSectionAlgebraIso",
+      "RequestProject.Archimedean.KaehlerRingIsoTransport"
+    ],
+    "RequestProject/Archimedean/KaehlerRingIsoTransport.lean": [
+      "RequestProject.Archimedean.KaehlerBijectiveScalarMap"
+    ],
+    "RequestProject/Archimedean/KaehlerBijectiveScalarMap.lean": [],
+    "RequestProject/Archimedean/KaehlerAffineTildeComparison.lean": [
+      "RequestProject.Archimedean.KaehlerAffineSectionClearing",
+      "RequestProject.Vasiu.ModuleAffineClearingLocalization",
+      "RequestProject.Vasiu.ModuleTildeFromLocalizedSections"
+    ],
+    "RequestProject/Archimedean/KaehlerAffineSectionClearing.lean": [
+      "RequestProject.Reuse.AnthropicKaehlerAffineSections",
+      "RequestProject.Vasiu.ModuleOpenImmersionBasicOpenClearing"
+    ],
+    "RequestProject/Vasiu/ModuleOpenImmersionBasicOpenClearing.lean": [
+      "RequestProject.Vasiu.ModuleSectionBasicOpenLocalization"
+    ],
+    "RequestProject/Vasiu/ModuleSectionBasicOpenLocalization.lean": [
+      "RequestProject.Vasiu.ModuleFrameBasicOpenClearing"
+    ],
+    "RequestProject/Vasiu/ModuleFrameBasicOpenClearing.lean": [
+      "RequestProject.Reuse.AnthropicModuleFrames"
+    ],
+    "RequestProject/Reuse/AnthropicModuleFrames.lean": [
+      "RequestProject.Reuse.AnthropicAffineSectionBases"
+    ],
+    "RequestProject/Reuse/AnthropicAffineSectionBases.lean": [],
+    "RequestProject/Vasiu/ModuleAffineClearingLocalization.lean": [
+      "RequestProject.Vasiu.ModuleOpenImmersionBasicOpenClearing"
+    ],
+    "RequestProject/Vasiu/ModuleTildeFromLocalizedSections.lean": [
+      "RequestProject.Vasiu.SheafIsoOfBasis"
+    ],
+    "RequestProject/Vasiu/SheafIsoOfBasis.lean": [],
+    "RequestProject/Archimedean/AffineOpenKaehlerSectionsD.lean": [
+      "RequestProject.Archimedean.AffineOpenKaehlerSections"
+    ],
+    "RequestProject/Archimedean/OriginalAffineChartOverBase.lean": [
+      "RequestProject.Reuse.AnthropicKaehlerModule"
+    ],
+    "RequestProject/Archimedean/ClosedImmersionIdealQuasicoherent.lean": [
+      "RequestProject.Archimedean.ClosedImmersionPushforwardQuasicoherent",
+      "RequestProject.Archimedean.OpenModuleKernelComparison",
+      "RequestProject.Archimedean.ActualAffineConormalSheaf",
+      "RequestProject.TwistGeneration.AffineKernels"
+    ],
+    "RequestProject/Archimedean/ClosedImmersionPushforwardQuasicoherent.lean": [
+      "RequestProject.Archimedean.OpenModulePushforwardComparison",
+      "RequestProject.Archimedean.AffineModulePresentation"
+    ],
+    "RequestProject/Archimedean/OpenModulePushforwardComparison.lean": [
+      "RequestProject.ClosedImmersion.OpenRestriction"
+    ],
+    "RequestProject/Archimedean/AffineModulePresentation.lean": [
+      "RequestProject.Archimedean.AffineQuasicoherentRestriction"
+    ],
+    "RequestProject/Archimedean/OpenModuleKernelComparison.lean": [
+      "RequestProject.Archimedean.AffineQuasicoherentRestriction"
+    ],
+    "RequestProject/TwistGeneration/AffineKernels.lean": [
+      "RequestProject.ClosedImmersion.AffineQuasicoherent"
+    ],
+    "RequestProject/Archimedean/OriginalAffineCoordinateCarrierComparison.lean": [
+      "RequestProject.Archimedean.OriginalAffineChartCoordinateUnit",
+      "RequestProject.Archimedean.OriginalClosedConormalAffineCotangent",
+      "RequestProject.Archimedean.OriginalClosedAffineCotangentSpace"
+    ],
+    "RequestProject/Archimedean/OriginalClosedConormalAffineCotangent.lean": [
+      "RequestProject.Archimedean.OriginalClosedImmersionAffineExtension",
+      "RequestProject.Archimedean.ClosedImmersionIdealQuasicoherent",
+      "RequestProject.Archimedean.ExtensionAffineConormal"
+    ],
+    "RequestProject/Archimedean/OriginalClosedAffineCotangentSpace.lean": [
+      "RequestProject.Archimedean.OriginalAffineChartOverBase",
+      "RequestProject.Archimedean.OriginalClosedImmersionAffineExtension",
+      "RequestProject.Archimedean.AffineOpenKaehlerTilde",
+      "RequestProject.Archimedean.ExtensionAffineConormal"
+    ],
+    "RequestProject/Archimedean/OriginalAffineDifferentialUnitValues.lean": [
+      "RequestProject.Archimedean.OriginalAffineChartUnitSection",
+      "RequestProject.Archimedean.AffineTildePullbackSectionUnit",
+      "RequestProject.Archimedean.AlgebraExtendScalarsSectionUnit",
+      "RequestProject.Archimedean.OriginalAffineGeneratorCoordinates",
+      "RequestProject.Archimedean.OriginalAffineCoordinateCarrierComparison"
+    ],
+    "RequestProject/Archimedean/AlgebraExtendScalarsSectionUnit.lean": [
+      "RequestProject.Archimedean.AlgebraExtendScalarsUnit"
+    ],
+    "RequestProject/Archimedean/OriginalAffineConormalDifferentialModule.lean": [
+      "RequestProject.Archimedean.OriginalClosedConormalAffineCotangent",
+      "RequestProject.Archimedean.OriginalClosedAffineCotangentSpace",
+      "RequestProject.Archimedean.OriginalConormalDifferential"
+    ],
+    "RequestProject/Archimedean/OriginalAffineKaehlerProjectionFormula.lean": [
+      "RequestProject.Archimedean.OriginalAffineKaehlerProjectionModule",
+      "RequestProject.Archimedean.OriginalAffineDifferentialUnitValues",
+      "RequestProject.Archimedean.ExtensionCotangentSpaceHomExt"
+    ],
+    "RequestProject/Archimedean/OriginalAffineKaehlerProjectionModule.lean": [
+      "RequestProject.Archimedean.OriginalClosedAffineCotangentSpace",
+      "RequestProject.Archimedean.OriginalAffineProjectionUnitSections"
+    ],
+    "RequestProject/Archimedean/OriginalAffineProjectionUnitSections.lean": [
+      "RequestProject.Archimedean.OriginalAffinePullbackUnitSections",
+      "RequestProject.Archimedean.ClosedImmersionKaehlerProjection"
+    ],
+    "RequestProject/Archimedean/ClosedImmersionKaehlerProjection.lean": [
+      "RequestProject.Archimedean.CommRingKaehlerMapSurjective",
+      "RequestProject.Reuse.AnthropicKaehlerPullback",
+      "RequestProject.Reuse.AnthropicKaehlerAffineSections"
+    ],
+    "RequestProject/Archimedean/CommRingKaehlerMapSurjective.lean": [],
+    "RequestProject/Archimedean/ExtensionCotangentSpaceHomExt.lean": [],
+    "Verification/OriginalArrowNaturality1634.lean": [
+      "RequestProject.Archimedean.ComplexFibreOriginalArrowNaturality"
+    ]
+  },
+  "configuration_sha256": {
+    "lean-toolchain": "db7bb24b756d745bbde83fe92718b51bd3625dae3701ba0f598d0eedcd3f3028",
+    "lakefile.toml": "b1481968ce2912f2b85288fc18aa05fb22750e4083f9e03f49f59a8814ba268a",
+    "lake-manifest.json": "116c6ef00aa899fb38c08c5e4c92c0e434d0e7f9d574fcb5d4d42cc90ffb07cb"
+  },
+  "project_source_count": 138,
+  "missing_predecessor_artifacts_in_retained_slice": [
+    "RequestProject/Archimedean/AffineOpenSpecSections.lean",
+    "RequestProject/Archimedean/AffineSectionPullback.lean",
+    "RequestProject/Archimedean/ComplexFibreChartSections.lean",
+    "RequestProject/Archimedean/ComplexFibreCoordinatePolynomialExtension.lean",
+    "RequestProject/Archimedean/ComplexFibreEmbeddingCoordinates.lean",
+    "RequestProject/Archimedean/ComplexProjectiveAmbientChart.lean",
+    "RequestProject/Archimedean/ComplexProjectiveAmbientPolynomial.lean",
+    "RequestProject/Archimedean/ComplexProjectiveAmbientProjections.lean",
+    "RequestProject/Archimedean/ComplexProjectiveAmbientSections.lean",
+    "RequestProject/Archimedean/ExtensionCotangentCoordinateChange.lean",
+    "RequestProject/Archimedean/KaehlerBasisAlgEquiv.lean",
+    "RequestProject/Archimedean/ProjectiveChartSectionKaehlerBasis.lean",
+    "RequestProject/Archimedean/ProjectiveCoordinateBaseKaehlerBasis.lean",
+    "RequestProject/Archimedean/ProjectiveCoordinateComplementGeneration.lean",
+    "RequestProject/Archimedean/ProjectiveCoordinateKaehlerBasis.lean",
+    "RequestProject/Archimedean/ProjectiveCoordinatePolynomialEquiv.lean",
+    "RequestProject/Archimedean/ProjectiveDehomogenization.lean",
+    "RequestProject/Archimedean/ProjectiveOriginalScalarPolynomialEquiv.lean",
+    "RequestProject/Archimedean/ProjectivePolynomialScalarExtension.lean"
+  ],
+  "official_api": {
+    "RingTheory/Extension/Cotangent/Basic.lean": {
+      "used": [
+        "Algebra.Extension.CotangentSpace.map_cotangentComplex:189",
+        "Algebra.Extension.CotangentSpace.map_tmul:157"
+      ],
+      "sha256": "442f27b12a66103e92b030e3a6bf9e59938b5b3be2ee08ad21ea5772690ccdf6"
+    },
+    "RingTheory/Kaehler/Basic.lean": {
+      "used": [
+        "KaehlerDifferential.map_D:663",
+        "KaehlerDifferential.mapBaseChange_tmul:718"
+      ],
+      "sha256": "ce36ca6c22b42dec9a6b75f0eb5eb16e5ec105222e19272cd65790872c349a89"
+    },
+    "Algebra/Algebra/Tower.lean": {
+      "used": [
+        "IsScalarTower.of_algebraMap_eq:110"
+      ],
+      "sha256": "e0739c88981df9b01860622bb11acd6ea2fdbac95889dcfb11e572f79dc00c68"
+    }
+  },
+  "inputs_pins": {
+    "mumford_checked": "a3c642940172b25486b5531a4c5532549dcf63ed",
+    "prior_extension_binding": "786a3059976d9168a478dce91a7a28a91f31e0847ade290447f903d86ff33982",
+    "inactive_predecessor_checkpoint": "1a02fcf9e8404070283073c88aa8421a060fa735"
+  },
+  "remaining_producer": "Check the constructed target reindexing and these original-arrow equations in a qualified geometry runtime; then transport through actual coordinate inverses and geometric smooth splitting, and establish original sheaf localization/gluing. No global left injectivity, adjunction, trace compatibility or canonical DRR isometry claimed."
+}

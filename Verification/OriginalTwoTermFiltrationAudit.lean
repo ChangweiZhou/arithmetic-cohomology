@@ -1,0 +1,12 @@
+import RequestProject.DRR.InsertionMaps.TwoTermCore
+import RequestProject.DRR.InsertionMaps.TwoTermFiltrationCore
+
+#print axioms ArithCoh.DRR.InsertionMaps.ExactTwoTerm.splitDifferential_apply
+#print axioms ArithCoh.DRR.InsertionMaps.ExactTwoTerm.splitToMiddle_isQuasiIso
+#print axioms ArithCoh.DRR.InsertionMaps.insertionScalar_lattices
+#print axioms ArithCoh.DRR.InsertionMaps.twoTermInsertionMap_coordinate
+#print axioms ArithCoh.DRR.InsertionMaps.twoTermInsertionMap_section_independent
+#print axioms ArithCoh.DRR.InsertionMaps.insertionScalar_filtration
+#print axioms ArithCoh.DRR.InsertionMaps.filtrationSign
+#print axioms ArithCoh.DRR.InsertionMaps.twoTermInsertionMap_filtration
+#print axioms ArithCoh.DRR.InsertionMaps.canonicalInsertionMap_filtration

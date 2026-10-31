@@ -1,0 +1,89 @@
+import RequestProject.Archimedean.ComplexFibreConormalPolynomial
+import RequestProject.Archimedean.ComplexFibreLocalAdjunctionChart
+
+/-! The restriction of the original global conormal to the actual produced
+adjunction chart is the literal twice-extended cotangent module. Both scalar
+extensions use the original structure-sheaf restriction and localization maps. -/
+
+noncomputable section
+open AlgebraicGeometry CategoryTheory NumberField
+open scoped TensorProduct
+open ArithCoh.Curves ArithCoh.RelativeCanonical
+namespace ArithCoh.Archimedean
+
+private def restrictAffineModel {X : Scheme} {R S : CommRingCat}
+    (F : X.Modules) (j : Spec R ⟶ X) [IsOpenImmersion j]
+    (M : ModuleCat R) (J : F.restrict j ≅ tilde M)
+    (φ : R ⟶ S) (k : Spec S ⟶ X) [IsOpenImmersion k]
+    (hk : k = Spec.map φ ≫ j) :
+    F.restrict k ≅ tilde ((ModuleCat.extendScalars φ.hom).obj M) :=
+  (Scheme.Modules.restrictFunctorIsoPullback k).app F ≪≫
+    (Scheme.Modules.pullbackCongr hk).app F ≪≫
+    (Scheme.Modules.pullbackComp (Spec.map φ) j).symm.app F ≪≫
+    (Scheme.Modules.pullback (Spec.map φ)).mapIso
+      ((Scheme.Modules.restrictFunctorIsoPullback j).symm.app F ≪≫ J) ≪≫
+    (affineTildePullbackIso φ).app M
+
+variable {K : Type} [Field K] [NumberField K]
+  (C : ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+
+local instance localConormalSectionAlgebra (i : Fin (C.dimension + 1)) :
+    Algebra ℂ Γ(complexFibre C σ, complexFibreCurveChartOpen C σ i) :=
+  affineSectionAlgebra (complexFibreMap C σ) (complexFibreCurveChartOpen C σ i)
+
+def complexFibreOriginalConormalBasicOpenIso
+    (i : Fin (C.dimension + 1))
+    (a : Γ(complexFibre C σ, complexFibreCurveChartOpen C σ i)) :
+    let A := Γ(complexFibre C σ, complexFibreCurveChartOpen C σ i)
+    let S := Γ(complexFibre C σ, (complexFibre C σ).basicOpen a)
+    letI : Algebra A S :=
+      (affineSectionRestriction ((complexFibre C σ).basicOpen_le a)).hom.toAlgebra
+    (immersionConormalSheaf (complexFibreProjectiveEmbedding C σ)).restrict
+        ((complexFibreCurveChart_isAffineOpen C σ i).basicOpen a).fromSpec ≅
+      tilde (ModuleCat.of S
+        (S ⊗[A] (complexFibreCoordinatePolynomialExtension C σ i).Cotangent)) := by
+  let A := Γ(complexFibre C σ, complexFibreCurveChartOpen C σ i)
+  let S := Γ(complexFibre C σ, (complexFibre C σ).basicOpen a)
+  let ρ := affineSectionRestriction ((complexFibre C σ).basicOpen_le a)
+  letI : Algebra A S := ρ.hom.toAlgebra
+  let P := complexFibreCoordinatePolynomialExtension C σ i
+  let hU := complexFibreCurveChart_isAffineOpen C σ i
+  let hW := hU.basicOpen a
+  have hsquare : hW.fromSpec = Spec.map ρ ≫ hU.fromSpec :=
+    (hU.map_fromSpec hW (homOfLE ((complexFibre C σ).basicOpen_le a)).op).symm
+  dsimp only
+  exact restrictAffineModel _ hU.fromSpec (ModuleCat.of A P.Cotangent)
+      (complexFibreOriginalConormalPolynomialIso C σ i) ρ hW.fromSpec hsquare ≪≫
+    (tilde.functor (CommRingCat.of S)).mapIso
+      (algebraExtendScalarsTensorIso (A := S) (ModuleCat.of A P.Cotangent))
+
+def complexFibreOriginalConormalLocalAdjunctionIso
+    (i : Fin (C.dimension + 1))
+    (a : Γ(complexFibre C σ, complexFibreCurveChartOpen C σ i))
+    (r : Γ(complexFibre C σ, (complexFibre C σ).basicOpen a)) :
+    let A := Γ(complexFibre C σ, complexFibreCurveChartOpen C σ i)
+    let S := Γ(complexFibre C σ, (complexFibre C σ).basicOpen a)
+    letI : Algebra A S :=
+      (affineSectionRestriction ((complexFibre C σ).basicOpen_le a)).hom.toAlgebra
+    let T := Localization (Submonoid.powers r)
+    (immersionConormalSheaf (complexFibreProjectiveEmbedding C σ)).restrict
+        (complexFibreLocalAdjunctionChartMap C σ i a r) ≅
+      tilde (ModuleCat.of T
+        (T ⊗[S] (S ⊗[A] (complexFibreCoordinatePolynomialExtension C σ i).Cotangent))) := by
+  let A := Γ(complexFibre C σ, complexFibreCurveChartOpen C σ i)
+  let S := Γ(complexFibre C σ, (complexFibre C σ).basicOpen a)
+  letI : Algebra A S :=
+    (affineSectionRestriction ((complexFibre C σ).basicOpen_le a)).hom.toAlgebra
+  let T := Localization (Submonoid.powers r)
+  let P := complexFibreCoordinatePolynomialExtension C σ i
+  dsimp only
+  exact restrictAffineModel _
+      ((complexFibreCurveChart_isAffineOpen C σ i).basicOpen a).fromSpec
+      (ModuleCat.of S (S ⊗[A] P.Cotangent))
+      (complexFibreOriginalConormalBasicOpenIso C σ i a)
+      (CommRingCat.ofHom (algebraMap S T))
+      (complexFibreLocalAdjunctionChartMap C σ i a r) rfl ≪≫
+    (tilde.functor (CommRingCat.of T)).mapIso
+      (algebraExtendScalarsTensorIso (A := T) (ModuleCat.of S (S ⊗[A] P.Cotangent)))
+
+end ArithCoh.Archimedean

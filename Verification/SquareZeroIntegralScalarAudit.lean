@@ -1,0 +1,5 @@
+import RequestProject.SerreLambda.SquareZeroIntegralDeterminantScalar
+
+#print axioms ArithCoh.SerreLambda.baseChange_squareZero
+#print axioms ArithCoh.SerreLambda.baseChangeEquiv_one_add_shear
+#print axioms ArithCoh.SerreLambda.determinantScalar_one_add_squareZero

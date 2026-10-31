@@ -1,6 +1,7 @@
 import RequestProject.DRR.InsertionMaps.ExtensionDeterminant
 import RequestProject.DRR.InsertionMaps.SmartTruncationExact
 import RequestProject.DRR.InsertionMaps.DeterminantDataPullback
+import RequestProject.DRR.InsertionMaps.DeterminantDataPullbackCore
 import RequestProject.DRR.Divisor.CurveInsertionPairing
 
 open Lean Elab Command
@@ -21,7 +22,8 @@ run_cmd do
     `RequestProject.DRR.InsertionMaps.ExtensionDeterminant,
     `RequestProject.DRR.InsertionMaps.SmartTruncationExact,
     `RequestProject.DRR.InsertionMaps.ProjectiveCechExact,
-    `RequestProject.DRR.InsertionMaps.DeterminantDataPullback,
+    -- drr-branch merge: the facade re-exports its Core, which now holds the declarations.
+    `RequestProject.DRR.InsertionMaps.DeterminantDataPullbackCore,
     `RequestProject.DRR.Divisor.CurveInsertionSequence,
     `RequestProject.DRR.Divisor.CurveInsertionMaps,
     `RequestProject.DRR.Divisor.CurveInsertionPairing

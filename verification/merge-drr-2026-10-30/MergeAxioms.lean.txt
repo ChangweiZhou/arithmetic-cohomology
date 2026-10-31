@@ -1,0 +1,76 @@
+import RequestProject.Deligne.DRRCurve
+import RequestProject.Deligne.Norm
+import RequestProject.DRR.ActualLineNormDefect
+import RequestProject.DRR.ArithmeticDRRIsometry
+import RequestProject.DRR.Duality
+import RequestProject.DRR.Lattice
+import RequestProject.DRR.Divisor.NormLineTensor
+import RequestProject.DRR.Divisor.NormLineProjective
+import RequestProject.DRR.Divisor.AffineCommonFramesCore
+import RequestProject.DRR.Divisor.CurveAcyclicInsertionMaps
+import RequestProject.DRR.Divisor.AcyclicInsertionMaps
+import RequestProject.DRR.Divisor.RelativeCartierCore
+import RequestProject.SerreLambda.SerreTargetFrames
+import RequestProject.SerreLambda.SerreTargetFramesOmega
+import RequestProject.SerreLambda.SerreTargetFramesNormalization
+import RequestProject.SerreLambda.ArithmeticSerreTarget
+import RequestProject.SerreLambda.ArithmeticQuasicoherentAmplitude
+import RequestProject.SerreLambda.P1CanonicalAugmentationNormalization
+import RequestProject.SerreLambda.ArithmeticSerreModelTraceComparison
+import RequestProject.Mumford.ExternalTensorSections
+import RequestProject.Mumford.ExternalTensorBalanced
+import RequestProject.Mumford.ExternalTensorAffineIso
+import RequestProject.Mumford.ExternalTensorOpenIso
+import RequestProject.RelativeCanonical.OriginalRelativeAdjunctionLineCore
+import RequestProject.RelativeCanonical.LCIAtlasCore
+import RequestProject.Round4E.ProjectiveCurve
+import RequestProject.Archimedean.AlgebraicFibres
+import RequestProject.Archimedean.ComplexFibreChosenChart
+
+-- Deligne DRR for curves and corollaries
+#print axioms ArithCoh.Deligne.drr_curve
+#print axioms ArithCoh.Deligne.drr_curve_rk
+#print axioms ArithCoh.Deligne.drr_curve_ii
+#print axioms ArithCoh.Deligne.drr_curve_i
+#print axioms ArithCoh.Deligne.drr_curve_theta
+#print axioms ArithCoh.Deligne.drr_curve_P1
+#print axioms ArithCoh.Deligne.drr_curve_hyp
+#print axioms ArithCoh.Deligne.drr_curve_weierstrass
+-- DRR headline theorems
+#print axioms ArithCoh.DRR.ActualLine.scalar_comp
+#print axioms ArithCoh.DRR.ActualLine.defect_eq
+#print axioms ArithCoh.DRR.ActualLine.defect_frame_independent
+#print axioms ArithCoh.DRR.ActualLine.defect_eq_iff
+#print axioms ArithCoh.DRR.Isometry.no_legacy_universal_degree_bridge
+#print axioms ArithCoh.DRR.Isometry.drrIsometryLedger_noUniversalDegreeBridge
+-- merge-touched SerreLambda theorems (heartbeat fixes)
+#print axioms ArithCoh.SerreLambda.p1CanonicalSerreLambda_augmentation_normalization
+#print axioms ArithCoh.SerreLambda.arithmeticSerreGeometricModelTrace_comparison
+-- FRR-consumed declarations
+#print axioms ArithCoh.DRR.detIdeal_dual_mul
+#print axioms ArithCoh.DRR.exists_dual_family
+#print axioms ArithCoh.DRR.Divisor.H0_projective
+#print axioms ArithCoh.DRR.Divisor.chartSecEquiv
+#print axioms ArithCoh.DRR.Divisor.rs_chartSec_invertible
+#print axioms ArithCoh.DRR.Divisor.acyclicDeterminantData
+#print axioms ArithCoh.DRR.Divisor.curveAcyclicQuotientData
+#print axioms ArithCoh.DRR.Divisor.affineCommonFrames
+#print axioms ArithCoh.DRR.Divisor.curveNormLine_eq_normClass
+#print axioms ArithCoh.DRR.Divisor.RelEffCartierDivisor
+#print axioms ArithCoh.SerreLambda.serreChartCoordinates
+#print axioms ArithCoh.SerreLambda.serreChartCoordinates_transition
+#print axioms ArithCoh.SerreLambda.serreTargetAmbientFrame
+#print axioms ArithCoh.SerreLambda.serrePullbackSection
+#print axioms ArithCoh.SerreLambda.serrePullbackLineCoordinates_generator_typed
+#print axioms ArithCoh.SerreLambda.arithmeticSerreTarget
+#print axioms ArithCoh.SerreLambda.arithmetic_quasicoherent_HR_subsingleton
+#print axioms ArithCoh.Mumford.ExternalTensorOpenIso.pullbackCoordinates
+#print axioms ArithCoh.Mumford.ExternalTensorOpenIso.frameIsoOfTop
+#print axioms ArithCoh.Mumford.ExternalTensorSections.pulledSection
+#print axioms ArithCoh.Mumford.ExternalTensorSections.sheafTensorSection_res
+#print axioms ArithCoh.RelativeCanonical.omegaAdj
+#print axioms ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve
+#print axioms ArithCoh.Curves.ProjectiveFlatRelativeCurve
+#print axioms ArithCoh.Archimedean.complexFibre
+#print axioms ArithCoh.Deligne.detEnd
+#print axioms ArithCoh.Deligne.detEnd_comp

@@ -1,0 +1,8 @@
+import RequestProject.SerreLambda.TwoTermCochainExtraction
+
+#print axioms ArithCoh.SerreLambda.twoTermCochain_d_zero
+#print axioms ArithCoh.SerreLambda.twoTermCochainMap_quasiIso
+#print axioms ArithCoh.SerreLambda.twoTermHomOfCochainMap_map
+#print axioms ArithCoh.SerreLambda.twoTermCochainMap_extract
+#print axioms ArithCoh.SerreLambda.twoTermCochainMap_quasiIso_iff
+#print axioms ArithCoh.SerreLambda.twoTermHomOfCochainMap_isQuasiIso

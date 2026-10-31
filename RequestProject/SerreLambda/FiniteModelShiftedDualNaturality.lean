@@ -1,6 +1,7 @@
 module
 
 public import RequestProject.SerreLambda.TwoTermGeometricHomotopy
+public import RequestProject.SerreLambda.IntegralDualConeNaturalityCore
 public import RequestProject.SerreLambda.IntegralDualNaturality
 
 /-! Naturality of the literal shifted-dual two-term coordinates. Every
@@ -155,3 +156,4 @@ theorem finiteModelShiftedDualTwoTermIsoAt_naturality (c : ℤ) (hc : s - 1 = c)
   exact finiteModelShiftedDualTwoTermIso_naturality M N f s
 
 end ArithCoh.SerreLambda
+

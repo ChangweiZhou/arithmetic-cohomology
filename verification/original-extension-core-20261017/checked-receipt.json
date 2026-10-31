@@ -1,0 +1,232 @@
+{
+  "schema": "arithmetic-cohomology.focused-original-extension-core-check.v1",
+  "status": "FOCUSED_NARROW_IMPORT_ROUTE_CHECKED",
+  "verified_utc": "2026-10-17T16:39:57.336380+00:00",
+  "repository": "ChangweiZhou/arithmetic-cohomology",
+  "publication_branch": "codex/drr-branch",
+  "publication_base_commit": "8509f4418c1c4582b5e2f8158117aaa369c2d24d",
+  "toolchain": {
+    "lean": "leanprover/lean4:v4.28.0",
+    "lean_binary_sha256": "3e0d0d3d801675359f2d4cf9815bfdb417b20b92fdd9d48b3b14c95bbae28bbf",
+    "mathlib_revision": "8f9d9cff6bd728b17a24e163c9402775d9e6a365",
+    "remote_toolchain_and_mathlib_match": true
+  },
+  "scope": "Actual finite extension differential, augmentation and quasi-isomorphism; original snake connecting class and strict injection/projection squares for a supplied exact two-term row, finite projective kernel model, and stated quotient hypotheses.",
+  "limitations": [
+    "Focused narrow import route only; no full-branch build.",
+    "No assertion that recovered broad owners and the narrow Core owners can be imported together; they may define the same declarations.",
+    "No geometric instantiation, ambient two-stage determinant coherence, Faltings metric identification, or completed Riemann-Roch theorem."
+  ],
+  "source_bytes_policy": "Exact compiled bytes preserved. The source-only/uncompiled recovery comments in the four new Core files describe their earlier preparation stage; the present source-hash-bound checked receipt supersedes those preparation labels without editing their bytes.",
+  "new_compiled_sources": [
+    {
+      "path": "RequestProject/DRR/InsertionMaps/ExtensionModelCore.lean",
+      "sha256": "adf1f8c07c96e4a1286ff87de62c441580bf6354c7be88120128fd23f11ddc30",
+      "git_blob_sha": "2e2f36bc988da12dde94709989e721ad2cc0bd6a",
+      "module": "RequestProject.DRR.InsertionMaps.ExtensionModelCore",
+      "source_recovery_manifest_sha256": "57fbaa5de7ac46d2d6a654e041c2a9909a3006dd5d062f8330fe1ec058a06612"
+    },
+    {
+      "path": "RequestProject/DRR/InsertionMaps/ExtensionModelQuasiIsoCore.lean",
+      "sha256": "f0984a6ad97207db2ea7baf296696e79fbf485db9c81cb57344ad9bdc1da9847",
+      "git_blob_sha": "7ccebe51e79d26c31683f9c3e01cae6c26f66e6c",
+      "module": "RequestProject.DRR.InsertionMaps.ExtensionModelQuasiIsoCore",
+      "source_recovery_manifest_sha256": "57fbaa5de7ac46d2d6a654e041c2a9909a3006dd5d062f8330fe1ec058a06612"
+    },
+    {
+      "path": "RequestProject/DRR/InsertionMaps/ExactTwoTermConnectingCore.lean",
+      "sha256": "478cf595fe4f568384c06574802c1a035f68b0f87c1581177133bc0566839230",
+      "git_blob_sha": "594e501c35a939d277ba53d68a43355614021a51",
+      "module": "RequestProject.DRR.InsertionMaps.ExactTwoTermConnectingCore",
+      "source_recovery_manifest_sha256": "57fbaa5de7ac46d2d6a654e041c2a9909a3006dd5d062f8330fe1ec058a06612"
+    },
+    {
+      "path": "RequestProject/DRR/InsertionMaps/ExtensionSequenceCore.lean",
+      "sha256": "4fc9baa8a577cd7f6453164d08eb1f48501f7523cac2aae862702a87ccf432f1",
+      "git_blob_sha": "7a7432564ff11f5ac0b404033537b94f0d2763d2",
+      "module": "RequestProject.DRR.InsertionMaps.ExtensionSequenceCore",
+      "source_recovery_manifest_sha256": "57fbaa5de7ac46d2d6a654e041c2a9909a3006dd5d062f8330fe1ec058a06612"
+    }
+  ],
+  "donor_sources": [
+    {
+      "path": "RequestProject/Arith/ProjectiveRangeLiftingCore.lean",
+      "sha256": "9e07ab3b45350d86bb04f8ee8519df6f2cf9c5313fa41a8882d670a305a702bc",
+      "git_blob_sha": "3b3542bd706e078db972c93db6f6492890c70e3c",
+      "publication_action": "add_missing_exact_checked_dependency",
+      "accepted_receipt_sha256": "1b8712684cb380096ab0b10a415c0f9b9e8304635bfa7b163099f99ae9c59928",
+      "accepted_receipt_passed": true,
+      "compiler_setup_log_sha256": "ed6add2a492574a2498258074b539ceece2a82c517e0334c69f367ed1dc7b321",
+      "actual_compiler_execution_sha256": "1453a995945b4ac7d95bdcb40194a8e9ed3bdb84da29334256b5f0037137c7d4",
+      "actual_import_artifacts_sha256": "24acb8d9217048764bcab4edc053bef7875da7aa344b26dbf2b6aed811120006"
+    },
+    {
+      "path": "RequestProject/Arith/TwoTermQuasiIsoCore.lean",
+      "sha256": "ff6558e65c90edd5f25a48d926d7e628233cd2c084aa9cea44c8fde5f634838d",
+      "git_blob_sha": "5741d46775c83655bf7535c228cc34b9266d20de",
+      "publication_action": "preserve_existing_exact_match",
+      "accepted_receipt_sha256": "d28c424cb7a6294628a9d246422893983c83c6b9dd0c5dd4aeb618d93610bb28",
+      "accepted_receipt_passed": true,
+      "compiler_setup_log_sha256": "e39789b0b521d5de71bcc98a34f9f4aff6f561c5e0ef7656f7605f9759824596",
+      "actual_compiler_execution_sha256": "b7b13aa5462ef40f47c7476ebc6fdb263c01481adc977eedd16c58cce2633f93",
+      "actual_import_artifacts_sha256": "503432deb83bec497ef3e151cfaa7a11af722d395b6a7f57c92ed6c8e7e3d7c6"
+    },
+    {
+      "path": "RequestProject/BaseLinear/FiniteProjectiveModelCore.lean",
+      "sha256": "81286e209912b38315aebf2c7306c4e66507d34fd1202486870dacfb1a01bf98",
+      "git_blob_sha": "b0e661c0755f4e9c2b588ecf87abc227959b17ad",
+      "publication_action": "preserve_existing_exact_match",
+      "accepted_receipt_sha256": "85231d94992d75c783b6eee20f4dda9dd49e6e18224a3b6f03ce7ca001530b7b",
+      "accepted_receipt_passed": true,
+      "compiler_setup_log_sha256": "7eb709630fec88ed4b1852e7f2e3b78998ff8294a5d889e25288d9f01bff0bc0",
+      "actual_compiler_execution_sha256": "06ed1b6db03e998662921515e353a466cb7f658c65d4345bb797be7ce86a1fe0",
+      "actual_import_artifacts_sha256": "f971db00747f2be2518df3392c02ecf9436d95527b717700ec22fee4bb551b2e"
+    },
+    {
+      "path": "RequestProject/DRR/AcyclicCokernelSurjectivityCore.lean",
+      "sha256": "34b40daddc1ccf43e3dc921ad31b22f600ff88b4169f06c6af79b6f7bf094bee",
+      "git_blob_sha": "26ad8eb92540db5024e0fed36b42aa5a30db9d06",
+      "publication_action": "add_missing_exact_checked_dependency",
+      "accepted_receipt_sha256": "06c52c8ca312f5f92aa4012392eaebcad543932dc57b4e657e5cb0c6aff159d9",
+      "accepted_receipt_passed": true,
+      "compiler_setup_log_sha256": "2ee762df88324fcd5e6d5b4742f82763bbad8e34f8b10b3efbd6fbe36f89b74c",
+      "actual_compiler_execution_sha256": "1dac41dd69d51b3a97227a995c6ee73db4194705663a74aa89a3806c80c4db71",
+      "actual_import_artifacts_sha256": "7b985983c5987e5c7501db2f5dc0b09784299aef0e1e27c3f786cb371603fd48"
+    },
+    {
+      "path": "RequestProject/DRR/InsertionMaps/AmbientExactTwoTermMapsCore.lean",
+      "sha256": "348c675ce82e0be155af287fa5cc28ea6f4a3242cf1af0284094e2a785579c47",
+      "git_blob_sha": "4deabd1b52cc8f7b0438da520ea2465c4bfc7fbd",
+      "publication_action": "add_missing_exact_checked_dependency",
+      "accepted_receipt_sha256": "73039533315925fe85a8ee7191b1ce35968e17ee9ab1e9f80ba141a27f8c7b3d",
+      "accepted_receipt_passed": true,
+      "compiler_setup_log_sha256": "5fb1ba2964d82295e907cc10f2743be3dcae6196f4abd82319c481c6fbf8f72c",
+      "actual_compiler_execution_sha256": "79e87c75555d5d344d1c8a2ed4d7530100beee01bb4dae829e2e41f710e2e0bb",
+      "actual_import_artifacts_sha256": "64c218bb8ed8027b99a47b555a83e5e52fb065e76b282983da55a8ba13421858"
+    },
+    {
+      "path": "RequestProject/DRR/InsertionMaps/ExactRowQuotientCore.lean",
+      "sha256": "d7b48efb35ebe2b49a06400c94a54dd7cedb21c5b578c2ce5a72a536aba0b258",
+      "git_blob_sha": "4ecae9ee52f02bbb2c78fdd97d8855089b0c8142",
+      "publication_action": "preserve_existing_exact_match",
+      "accepted_receipt_sha256": "793dbb7e49910349806eccb2177bd374cc9e4bcb48f8935199bdd78b90d8f7d5",
+      "accepted_receipt_passed": true,
+      "compiler_setup_log_sha256": "eb9a8e576cb560b78d5f58f6edbc64458e78487ecce9429eec3a83ef4c440ac1",
+      "actual_compiler_execution_sha256": "2ac956ec10ed7790d6c3f69a64693b91ce416ce5416c4b0365da348e60a569e4",
+      "actual_import_artifacts_sha256": "49567ecb6a70fb354d1a3b06d08163ea5fc514b878ba35c75d67f7afc296c737"
+    },
+    {
+      "path": "RequestProject/DRR/InsertionMaps/ExactTwoTermCore.lean",
+      "sha256": "7bb3b74fe4c651e5b661e9c8caef0b3fb3cda10f90d6af5a61c8f9ab8457fabd",
+      "git_blob_sha": "06ba91d808e60209584e2ce9a73f3b3305886914",
+      "publication_action": "add_missing_exact_checked_dependency",
+      "accepted_receipt_sha256": "78dacb1866ab2953cd0fdfea06c869f874e25c4a96eab06ab11a7bba7b07b257",
+      "accepted_receipt_passed": true,
+      "compiler_setup_log_sha256": "5ba825d4988809e9324920afae44313d371a116d942e260f6b81edb300b05749",
+      "actual_compiler_execution_sha256": "f37f778609928d4f04f2a69958d050d65ee3fb269c1b829613087081eb3bf255",
+      "actual_import_artifacts_sha256": "eb7e131fc8001a9caaeb58730333d2046e1205049c69b07c8bb875e5971fa0e2"
+    }
+  ],
+  "dependency_closure": {
+    "project_source_count": 11,
+    "qualified_donors": 7,
+    "project_imports": "Only the four new sources and seven hash-matched donor sources; other imports are official Mathlib.",
+    "donors_recompiled_in_this_gate": false
+  },
+  "checks": {
+    "new_module_compilations_passed": 4,
+    "audit_compilation_passed": true,
+    "setup_and_build_calls": 10,
+    "all_exit_codes_zero": true,
+    "all_owned_processes_reaped": true,
+    "independent_postverification": {
+      "new_source_hashes": 4,
+      "output_hashes": 56,
+      "distinct_actual_import_facets": 5208,
+      "clean_calls": 10
+    },
+    "full_branch_build_performed": false,
+    "ci_claim": false
+  },
+  "producer_receipts": [
+    {
+      "module": "RequestProject.DRR.InsertionMaps.ExactTwoTermConnectingCore",
+      "source_sha256": "478cf595fe4f568384c06574802c1a035f68b0f87c1581177133bc0566839230",
+      "passed": true,
+      "completed": "2026-10-17T16:35:26.515908+00:00",
+      "receipt_sha256": "30f27fbf24408774db5eb595132cae20addfed5bea8781ec7ea0f69c53e97a06",
+      "actual_compiler_execution_sha256": "f7608a2d5c1e1b0b6bab0625fee2ab3089859ba3d9e7e73e1dafe7886e46f509",
+      "actual_import_artifacts_sha256": "b72c24c6b42e94972952319dabbd1ac336b9ed6e67ef5a32c7f13aabc68ad716",
+      "setup_stdout_sha256": "3aac5dfb685f132cf8f52b6e412a796f0b346a53c8afe158961da6dc5fa491cf",
+      "output_hash_count": 14
+    },
+    {
+      "module": "RequestProject.DRR.InsertionMaps.ExtensionModelCore",
+      "source_sha256": "adf1f8c07c96e4a1286ff87de62c441580bf6354c7be88120128fd23f11ddc30",
+      "passed": true,
+      "completed": "2026-10-17T16:31:52.558072+00:00",
+      "receipt_sha256": "59e31a66dd4278d1b421bbb46b187edf2d41e2030dad89af22ce8c8f9bf0246e",
+      "actual_compiler_execution_sha256": "a7bde18181edcac28d00a59cd976c5d8fcdc4199aee29939a08a6ab1cdb7647e",
+      "actual_import_artifacts_sha256": "825abd4fecfbcda0b179e125d20aeec6f429d8058645f4e2e64444d12c40243e",
+      "setup_stdout_sha256": "1b2b43f4a29c3fca23f4ad20f65095a7c28f9954bd414dac50ec647fa0f067f1",
+      "output_hash_count": 14
+    },
+    {
+      "module": "RequestProject.DRR.InsertionMaps.ExtensionModelQuasiIsoCore",
+      "source_sha256": "f0984a6ad97207db2ea7baf296696e79fbf485db9c81cb57344ad9bdc1da9847",
+      "passed": true,
+      "completed": "2026-10-17T16:33:42.488854+00:00",
+      "receipt_sha256": "e05eac1f5d5d2832185d05880b056071e817664d8c04d97eeff3c390f84ef287",
+      "actual_compiler_execution_sha256": "c6a9eab42a6ee24343de3d4e7f7222f88434f607c330add6122025195be55bd3",
+      "actual_import_artifacts_sha256": "ced3cd18c54e0a9d71d9524c19ec926b495fdb5669f91bda4886d9c74f3c434a",
+      "setup_stdout_sha256": "4c8a87216042930ac0f8309a3951f9730360406589232e17131b901ac0931248",
+      "output_hash_count": 14
+    },
+    {
+      "module": "RequestProject.DRR.InsertionMaps.ExtensionSequenceCore",
+      "source_sha256": "4fc9baa8a577cd7f6453164d08eb1f48501f7523cac2aae862702a87ccf432f1",
+      "passed": true,
+      "completed": "2026-10-17T16:37:15.344834+00:00",
+      "receipt_sha256": "d11e428553ae28de3988b3dd37ddf9a4fd3454dcdf5a5ca30540322ada10fd87",
+      "actual_compiler_execution_sha256": "375db3a14b40c83f03459b40083c16cb95672469b80c8b23f267544a8232ac5c",
+      "actual_import_artifacts_sha256": "db39019f6d90918c35775998a5da68c09c2c43c93b46672bf3218d5bed880099",
+      "setup_stdout_sha256": "1ffa9d1725bab4aee4d1298b4985558492c58a9cbdefe94fd8745a37b7349b71",
+      "output_hash_count": 14
+    }
+  ],
+  "audit": {
+    "source": "Verification/OriginalExtensionCoreAudit.lean",
+    "source_sha256": "731ef62e25d0ee62e225d7c827a5375c3c220a140e227a0f7c0d13a554f3239b",
+    "source_git_blob_sha": "1f6be579f5a332e3a6c4d393aae3eef7c5bd515e",
+    "log": "verification/original-extension-core-20261017/axiom-audit.log",
+    "log_sha256": "ad7e816f1d07bfbbef43eda7a96b9904254b074ef02738ff4828e4c3dcafee2a",
+    "report_count": 13,
+    "each_report_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "named_endpoints": [
+      "ArithCoh.DRR.InsertionMaps.ExactTwoTerm.connecting",
+      "ArithCoh.DRR.InsertionMaps.ExtensionModel.differential",
+      "ArithCoh.DRR.InsertionMaps.ExtensionModel.toMiddle",
+      "ArithCoh.DRR.InsertionMaps.ExtensionModel.toMiddle_isQuasiIso",
+      "ArithCoh.DRR.InsertionMaps.ExtensionModel.middleModel",
+      "ArithCoh.DRR.InsertionMaps.ExtensionModel.finiteSequence",
+      "ArithCoh.DRR.InsertionMaps.ExtensionModel.finiteInjection",
+      "ArithCoh.DRR.InsertionMaps.ExtensionModel.finiteProjection",
+      "ArithCoh.DRR.InsertionMaps.ExtensionModel.augmentation_injection",
+      "ArithCoh.DRR.InsertionMaps.ExtensionModel.augmentation_projection",
+      "ArithCoh.DRR.InsertionMaps.ExtensionModel.finiteExtension_connecting",
+      "ArithCoh.DRR.InsertionMaps.ExtensionModel.finiteSequence_connecting",
+      "ArithCoh.DRR.InsertionMaps.ExtensionModel.connecting_square"
+    ],
+    "audit_result_sha256": "09c360646bfab2f36a0e7612a6f8b54b5935028247de0156126cda878cf8e966",
+    "actual_compiler_execution_sha256": "364fd0c13ce07708f3ccb52e333d0c96132ee86df759fcaa9e5f28a9fbb4162b"
+  },
+  "evidence_digests": {
+    "terminal_sha256": "515bdaa5c3f637952fa82776cfe2a4cad28c2b53ee9f1425880cf2fa64ed2bfa",
+    "final_postcheck_sha256": "f36db516b23ee84db53da19c11ff960911ace02910df3f07c54d0ef85dd8454b"
+  },
+  "published_artifacts": "Lean source, audit source, textual audit log, this compact receipt and scope note only; no compiled artifacts or private execution controls."
+}

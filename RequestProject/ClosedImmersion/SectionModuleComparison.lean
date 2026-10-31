@@ -3,9 +3,7 @@ module
 public import RequestProject.ClosedImmersion.ChartModules
 public import RequestProject.ClosedImmersion.AffineOpenSectionsCore
 
-/-! UNCOMPILED import-preserving facade; the affine comparison is checked in its core.
-
-Linear comparison of the canonical affine chart modules with actual sections.
+/-! Linear comparison of the canonical affine chart modules with actual sections.
 The coefficient action is the one induced by the structure-sheaf maps. -/
 
 @[expose] public section
@@ -16,6 +14,8 @@ open CategoryTheory AlgebraicGeometry Opposite TopologicalSpace
 
 namespace ArithCoh.ClosedImmersion
 variable {X : Scheme.{u}} (L : X.Modules) (V : X.Opens) (hV : IsAffineOpen V)
+
+/-! The original affine section comparison is re-exported from the narrow core. -/
 
 variable {Y : Scheme.{u}} (i : X ⟶ Y) [IsClosedImmersion i] (U : Y.Opens) (hU : IsAffineOpen U)
 

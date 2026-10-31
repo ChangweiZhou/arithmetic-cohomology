@@ -2,6 +2,28 @@
 
 Reference: `docs/references/deligne_determinant_cohomology_en.tex`.
 
+## Merge of drr-branch (2026-10-31)
+
+`origin/codex/drr-branch` at d8bde1b3f was merged into `codex/mumford-branch` at f37d4a427
+(merge base 24a9d656a). What this means for the Deligne formalization:
+
+- **Headline results unchanged.** `ArithCoh.Deligne.drr_curve` and its corollaries
+  (`drr_curve_rk`, `_i`, `_ii`, `_theta`, `_P1`, `_hyp`, `_weierstrass`) rebuild in the merged tree,
+  and `#print axioms` reports only `[propext, Classical.choice, Quot.sound]`.
+- **Infra layout.** Shared infra (BaseLinear, ClosedImmersion, Curves, PNCohomology,
+  SerreLambda, SheafCohomology, TwistGeneration) now uses drr's Core/facade split. Every facade
+  `public import`s its Core, so full names and import paths are unchanged. That includes the
+  names FRR consumes (DRR/Duality, DRR/Lattice, Deligne/Norm, ArithmeticQuasicoherentAmplitude,
+  SerreTargetFrames*, ExternalTensor*, omegaAdj, arithmeticSerreTarget, complexFibre).
+- **New drr material.** drr's DRR sources (OriginalTwoOrder* determinant chain, HorizontalCube,
+  Noether, InsertionMaps, PairingMaps Cores) are in the tree. Some drr sources were never compiled on
+  drr; they are recorded as pre-existing failures in the receipt, and their dependents (including
+  the OriginalTwoOrder* determinant theorems) are not yet verified.
+- **Post-merge fixes.** Two local `maxHeartbeats 400000` bounds in SerreLambda;
+  `IsometryDegreeBridgeCounterexample` is now a `module`; three kernel audits now select Core modules.
+- **Receipt:** `verification/merge-drr-2026-10-30/RECEIPT.txt`. It lists the waves, exit codes,
+  axiom reports, the source scan (0 hits) and the 25 pre-existing failures.
+
 ## Deligne paper formalization — ACTIVE (full paper)
 
 The authoritative current obligations are in `DELIGNE_NUMBERED_PAPER_LEDGER.md`.

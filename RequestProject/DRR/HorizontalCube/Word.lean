@@ -100,6 +100,25 @@ structure HorizontalPresentation (L : CurveLine C) where
   word : List (HorizontalStep C)
   iso : (wordLine C word).sheaf ≅ L.sheaf
 
+/-! The horizontal-presentation class is closed under genuine line-sheaf
+isomorphism and tensor product. Both producers are defined from the original
+signed divisor words, not an assumed presentation-existence theorem. -/
+
+/-- Transport a geometric horizontal presentation across a sheaf isomorphism. -/
+def horizontalPresentationTransport {L M : CurveLine C}
+    (hL : HorizontalPresentation C L) (e : L.sheaf ≅ M.sheaf) :
+    HorizontalPresentation C M where
+  word := hL.word
+  iso := hL.iso ≪≫ e
+
+/-- Tensor two geometric horizontal presentations by concatenating their
+actual signed divisor words and composing their sheaf tensor isomorphisms. -/
+def horizontalPresentationTensor {L M : CurveLine C}
+    (hL : HorizontalPresentation C L) (hM : HorizontalPresentation C M) :
+    HorizontalPresentation C (L.tensor C M) where
+  word := hL.word ++ hM.word
+  iso := wordAppendIso C hL.word hM.word ≪≫ sheafTensorIso hL.iso hM.iso
+
 /-- CUBE for a presented line follows from insertion and norms. -/
 theorem cube_of_horizontalPresentation (L : CurveLine C)
     (hL : HorizontalPresentation C L) (M N : CurveLine C) :

@@ -1,0 +1,3 @@
+import RequestProject.SerreLambda.SquareZeroFieldDeterminantCore
+
+#print axioms ArithCoh.SerreLambda.squareZero_det_one_add

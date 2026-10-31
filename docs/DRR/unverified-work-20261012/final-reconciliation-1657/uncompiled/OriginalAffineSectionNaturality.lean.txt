@@ -1,0 +1,30 @@
+import RequestProject.Archimedean.OriginalAffineSectionCoordinates
+
+/-! The canonical original affine section coordinates are natural for
+actual sheaf morphisms; no coordinate compatibility is supplied. -/
+
+noncomputable section
+open AlgebraicGeometry CategoryTheory Opposite
+namespace ArithCoh.Archimedean
+universe u
+variable {X : Scheme.{u}} {M N : X.Modules} (f : M ⟶ N)
+  (U : X.Opens) (hU : IsAffineOpen U)
+
+theorem originalAffineSectionsLinearIso_naturality :
+    (moduleSpecΓFunctor (R := Γ(X, U))).map
+        ((Scheme.Modules.restrictFunctor hU.isoSpec.inv).map
+          ((Scheme.Modules.restrictFunctor U.ι).map f)) ≫
+      (originalAffineSectionsLinearIso N U hU).hom =
+    (originalAffineSectionsLinearIso M U hU).hom ≫ f.val.app (op U) := by
+  apply ModuleCat.hom_ext
+  apply LinearMap.ext
+  intro s
+  change (originalAffineSectionsLinearIso N U hU).hom
+      (f.app (U.ι ''ᵁ (hU.isoSpec.inv ''ᵁ ⊤)) s) =
+    f.app U ((originalAffineSectionsLinearIso M U hU).hom s)
+  rw [originalAffineSectionsLinearIso_hom_value, originalAffineSectionsLinearIso_hom_value]
+  exact ConcreteCategory.congr_hom
+    ((Scheme.Modules.Hom.mapPresheaf f).naturality
+      (eqToHom (show U = U.ι ''ᵁ (hU.isoSpec.inv ''ᵁ ⊤) by simp)).op).symm s
+
+end ArithCoh.Archimedean

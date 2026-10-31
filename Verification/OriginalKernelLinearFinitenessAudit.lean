@@ -1,0 +1,7 @@
+import RequestProject.ProjectiveFiniteness.DimensionShiftCore
+#print axioms ArithCoh.TwistGeneration.module_baseAct_naturality
+#print axioms ArithCoh.TwistGeneration.kernelConnectingLinearMapOn
+#print axioms ArithCoh.TwistGeneration.kernelCohomologyLinearSequence_forget
+#print axioms ArithCoh.TwistGeneration.kernelCohomologyLinearSequence_exact
+#print axioms ArithCoh.SheafCoh.module_finite_of_exact
+#print axioms ArithCoh.ProjectiveFiniteness.cohomology_finite_of_kernel_step

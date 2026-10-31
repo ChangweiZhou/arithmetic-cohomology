@@ -55,12 +55,53 @@ def normalReframe (f : A) (u : Aˣ)
     Module.Dual (DivisorRing f) (EquationIdeal f).Cotangent :=
   residueUnitInv f u • φ
 
+/-- The ORIGINAL quotient residue unit, retained as a genuine element of
+the unit group rather than as a bare coefficient in the quotient. -/
+def residueUnitAsUnit (f : A) (u : Aˣ) : (DivisorRing f)ˣ :=
+  Units.map (algebraMap A (DivisorRing f)) u
+
+@[simp] theorem residueUnitAsUnit_coe (f : A) (u : Aˣ) :
+    (residueUnitAsUnit f u : DivisorRing f) = residueUnit f u := by
+  change algebraMap A (DivisorRing f) (u : A) =
+    Ideal.Quotient.mk (EquationIdeal f) (u : A)
+  rw [Ideal.Quotient.algebraMap_eq]
+
+@[simp] theorem residueUnitAsUnit_inv_coe (f : A) (u : Aˣ) :
+    (((residueUnitAsUnit f u)⁻¹ : (DivisorRing f)ˣ) : DivisorRing f) =
+      residueUnitInv f u := by
+  change algebraMap A (DivisorRing f) ((u⁻¹ : Aˣ) : A) =
+    Ideal.Quotient.mk (EquationIdeal f) ((u⁻¹ : Aˣ) : A)
+  rw [Ideal.Quotient.algebraMap_eq]
+
+/-- The ORIGINAL normal dual is transported by an actual linear equivalence:
+the inverse residue unit acts on every functional. This uses the Mathlib
+unit-action equivalence already used by checked PlaneResidueNaturality. -/
+def normalReframeEquiv (f : A) (u : Aˣ) :
+    Module.Dual (DivisorRing f) (EquationIdeal f).Cotangent ≃ₗ[DivisorRing f]
+      Module.Dual (DivisorRing f) (EquationIdeal f).Cotangent :=
+  LinearEquiv.smulOfUnit ((residueUnitAsUnit f u)⁻¹)
+
+@[simp] theorem normalReframeEquiv_apply (f : A) (u : Aˣ)
+    (φ : Module.Dual (DivisorRing f) (EquationIdeal f).Cotangent) :
+    normalReframeEquiv f u φ = normalReframe f u φ := by
+  change (((residueUnitAsUnit f u)⁻¹ : (DivisorRing f)ˣ) : DivisorRing f) • φ =
+    residueUnitInv f u • φ
+  rw [residueUnitAsUnit_inv_coe]
+
+/-- This is a genuine inverse on the entire original normal-dual module,
+not merely cancellation after evaluation on a selected equation class. -/
+theorem normalReframeEquiv_inverse (f : A) (u : Aˣ)
+    (φ : Module.Dual (DivisorRing f) (EquationIdeal f).Cotangent) :
+    (normalReframeEquiv f u).symm (normalReframe f u φ) = φ := by
+  rw [← normalReframeEquiv_apply]
+  exact (normalReframeEquiv f u).symm_apply_apply φ
+
 theorem normalUnitEvaluation_eq (f : A)
     (hf : f ∈ nonZeroDivisors A) (u : Aˣ)
     (φ : Module.Dual (DivisorRing f) (EquationIdeal f).Cotangent) :
     normalUnitEvaluation f u φ = residueUnit f u * normalFrame f hf φ := by
   unfold normalUnitEvaluation
-  rw [unitEquationClass_quotient, map_smul, normalFrame_apply]
+  rw [unitEquationClass_quotient f u, map_smul, normalFrame_apply f hf φ]
   exact smul_eq_mul _ _
 
 theorem normalReframe_coordinate (f : A)
@@ -78,7 +119,8 @@ theorem normalReframe_cancellation (f : A)
     (hf : f ∈ nonZeroDivisors A) (u : Aˣ)
     (φ : Module.Dual (DivisorRing f) (EquationIdeal f).Cotangent) :
     normalUnitEvaluation f u (normalReframe f u φ) = normalFrame f hf φ := by
-  rw [normalUnitEvaluation_eq, normalReframe_coordinate]
+  rw [normalUnitEvaluation_eq f hf u (normalReframe f u φ),
+      normalReframe_coordinate f hf u φ]
   rw [← mul_assoc, residueUnit_mul_inv, one_mul]
 
 /-- The new equation-frame evaluation uniquely specifies the inverse
@@ -89,8 +131,8 @@ theorem normalReframe_unique (f : A)
     (h : normalUnitEvaluation f u ψ = normalFrame f hf φ) :
     ψ = normalReframe f u φ := by
   apply (normalFrame f hf).injective
-  rw [normalReframe_coordinate]
-  rw [normalUnitEvaluation_eq] at h
+  rw [normalReframe_coordinate f hf u φ]
+  rw [normalUnitEvaluation_eq f hf u ψ] at h
   calc
     normalFrame f hf ψ = (residueUnitInv f u * residueUnit f u) *
         normalFrame f hf ψ := by rw [residueUnit_inv_mul, one_mul]
@@ -104,8 +146,9 @@ theorem normalReframe_cocycle (f : A)
     (φ : Module.Dual (DivisorRing f) (EquationIdeal f).Cotangent) :
     normalReframe f (u * v) φ = normalReframe f u (normalReframe f v φ) := by
   apply (normalFrame f hf).injective
-  rw [normalReframe_coordinate, normalReframe_coordinate,
-    normalReframe_coordinate]
+  rw [normalReframe_coordinate f hf (u * v) φ,
+      normalReframe_coordinate f hf u (normalReframe f v φ),
+      normalReframe_coordinate f hf v φ]
   change (Ideal.Quotient.mk (EquationIdeal f) (((u * v)⁻¹ : Aˣ) : A)) *
       normalFrame f hf φ =
       (Ideal.Quotient.mk (EquationIdeal f) ((u⁻¹ : Aˣ) : A)) *
@@ -114,5 +157,16 @@ theorem normalReframe_cocycle (f : A)
   rw [← mul_assoc, ← map_mul]
   congr 1
   simp [mul_comm]
+
+/-- The two-unit cocycle holds as an equality of ACTUAL linear
+equivalences on the entire original normal dual, not only pointwise
+after applying one chosen normal-coordinate functional. -/
+theorem normalReframeEquiv_cocycle (f : A)
+    (hf : f ∈ nonZeroDivisors A) (u v : Aˣ) :
+    normalReframeEquiv f (u * v) =
+      (normalReframeEquiv f v).trans (normalReframeEquiv f u) := by
+  ext φ
+  simpa only [LinearEquiv.trans_apply, normalReframeEquiv_apply] using
+    (normalReframe_cocycle f hf u v φ)
 
 end ArithCoh.Mumford.PrincipalConormalNormalDualUnit

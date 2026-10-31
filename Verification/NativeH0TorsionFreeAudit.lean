@@ -1,0 +1,6 @@
+import RequestProject.BaseLinear.NativeH0TorsionFreeCore
+
+#print axioms ArithCoh.Curves.nativeH0FrameCoordinates
+#print axioms ArithCoh.Curves.nativeH0FrameCoordinates_injective
+#print axioms ArithCoh.Curves.nativeH0_isTorsionFree_of_flat
+#print axioms ArithCoh.Curves.nativeH0_isTorsionFree_of_locallyRankOne

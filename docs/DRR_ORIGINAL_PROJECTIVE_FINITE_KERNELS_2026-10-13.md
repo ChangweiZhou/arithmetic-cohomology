@@ -1,0 +1,9 @@
+# Actual finite kernels on canonical projective space
+
+The original proof that the canonical projective space is locally Noetherian over a Noetherian base now passes in ProjectiveSpaceNoetherianCore. The original ProjectiveKernels body then derives quasicoherence and finite presentation for the actual categorical kernel of every map from a finite sum of canonical twists to a quasicoherent sheaf. No finite-kernel or resolution premise is supplied.
+
+Session 80829 executed exactly the frozen two producers and ordinary three-report audit; all three compiler calls exited zero and all reports use only propext, Classical.choice and Quot.sound. The wrapper subsequently exited one because its inherited final count expected four calls rather than the three in the binding. The original receipt and runner were preserved, and a separate independent acceptance verifies the exact three successful ledger rows, unchanged sources and artifacts. No compiler retry occurred.
+
+The 38-source closure retained 35 exact families with full source/configuration/setup/project/nonproject artifact checks. All current ProjectiveCurve artifacts are explicitly qualified against their actual successful F donor row; no J trace provenance is inferred. No artifact was copied. The original mathematical bodies are unchanged, with only narrow imports and an exact theorem extraction. The original ProjectiveChartModules imports and remaining body are retained in the atomic compatibility facade, which remains explicitly uncompiled.
+
+Together with the checked actual local finite generators and projective section-extension maps, these kernels provide the genuine input for iterated finite-twist resolutions. Constructive global finite presentations and arithmetic cohomology finiteness remain the next separate steps. Limits remain 180 seconds per source, 6500 MiB and one thread; no full-branch build is claimed.

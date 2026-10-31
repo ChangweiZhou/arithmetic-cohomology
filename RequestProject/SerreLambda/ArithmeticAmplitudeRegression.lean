@@ -36,8 +36,6 @@ theorem arithmetic_dimensionOne_Hq_subsingleton (C : ProjectiveFlatRelativeCurve
     ((Scheme.Modules.pushforward C.embedding).obj F) (show C.dimension < q by omega)
   exact (arithmeticCurve_sheafH_linearEquiv C F q).toEquiv.subsingleton_congr.mp hvan
 
-/-! The original local-frame producer is re-exported from `LocalLineFramesCore`. -/
-
 /-- The chosen adjunction line passes this scoped regression on the same
 actual arithmetic surface and the same canonical base-ring action. -/
 theorem omegaAdj_dimensionOne_Hq_subsingleton (C : LCIProjectiveFlatRelativeCurve K)

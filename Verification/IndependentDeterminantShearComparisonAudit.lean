@@ -1,0 +1,6 @@
+import RequestProject.SerreLambda.IndependentDeterminantShearComparison
+
+#print axioms ArithCoh.SerreLambda.integralDeterminantData_rank_eq_of_equiv
+#print axioms ArithCoh.SerreLambda.integralDeterminantDataEquiv_apply
+#print axioms ArithCoh.SerreLambda.integralDeterminantDataEquiv_precompose_squareZero
+#print axioms ArithCoh.SerreLambda.integralDeterminantDataEquiv_eq_of_squareZero_discrepancy

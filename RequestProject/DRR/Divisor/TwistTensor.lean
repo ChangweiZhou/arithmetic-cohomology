@@ -1,5 +1,6 @@
 module
 
+public import RequestProject.DRR.Divisor.TwistLocalFramesCore
 public import RequestProject.DRR.Divisor.NormLine
 public import RequestProject.RelativeCanonical.TensorLocalFrames
 public import RequestProject.RelativeCanonical.IdealSections
@@ -366,11 +367,6 @@ def twistDownIdealTensorIso (hN : LocallyRankOne N) :
     sheafTensor (immersionIdealSheaf ι) N ≅ twistDown ι N :=
   sheafTensorIso (twistDownUnitIso ι).symm (Iso.refl N) ≪≫ twistDownTensorIso ι N hN
 
-/-- **`N(-D)` is a line bundle** when `N` is and `D` is an effective Cartier divisor. -/
-theorem locallyRankOne_twistDown (hI : LocallyRankOne (immersionIdealSheaf ι))
-    (hN : LocallyRankOne N) : LocallyRankOne (twistDown ι N) :=
-  locallyRankOne_of_iso (twistDownIdealTensorIso ι N hN).symm
-    (sheafTensor_locallyRankOne _ _ hI hN)
 
 end TensorIso
 

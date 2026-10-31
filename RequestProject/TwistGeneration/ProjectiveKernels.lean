@@ -1,8 +1,10 @@
 module
 
-public import RequestProject.TwistGeneration.KernelClosure
+public import RequestProject.TwistGeneration.KernelFinitePresentationCore
 public import RequestProject.TwistGeneration.FiniteTwistSums
+public import RequestProject.ClosedImmersion.ProjectiveSpaceNoetherianCore
 public import RequestProject.ClosedImmersion.ProjectiveChartModules
+public import RequestProject.TwistGeneration.KernelClosure
 
 /-! TP5 for the actual finite sums of canonical twists on the canonical projective space. -/
 @[expose] public section

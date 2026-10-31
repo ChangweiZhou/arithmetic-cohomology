@@ -1,0 +1,10 @@
+import RequestProject.SerreLambda.IntegralDualConeNaturalityCore
+
+#print axioms ArithCoh.exists_lift_of_quasiIso
+#print axioms ArithCoh.homotopy_of_comp_homotopy
+#print axioms ArithCoh.isQuasiIso_of_comp_homotopy
+#print axioms ArithCoh.SerreLambda.dualHomotopyEquiv
+#print axioms ArithCoh.SerreLambda.projectiveQuasiIsoHomotopyEquiv
+#print axioms ArithCoh.SerreLambda.dualHom_isQuasiIso
+#print axioms ArithCoh.SerreLambda.dualConeSection
+#print axioms ArithCoh.SerreLambda.orderedIntegralConeSplit_dual

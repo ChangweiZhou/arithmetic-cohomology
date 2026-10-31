@@ -1,0 +1,70 @@
+{
+  "created_utc": "2026-10-12T17:31:45.847339+00:00",
+  "status": "Frozen uncompiled, not admitted",
+  "scope": "deligne-consumer-transport exact-body narrow cores and ordinary audit; compatibility facades excluded",
+  "checks": [
+    {
+      "kind": "producer",
+      "source": "RequestProject/Archimedean/QuillenM5ConventionCore.lean"
+    },
+    {
+      "kind": "producer",
+      "source": "RequestProject/DRR/ArithmeticDRRIsometryInput.lean"
+    },
+    {
+      "kind": "producer",
+      "source": "RequestProject/DRR/DeligneIsomInputDRRTransport.lean"
+    },
+    {
+      "kind": "audit",
+      "source": "Verification/DeligneIsomInputDRRTransportAudit.lean"
+    }
+  ],
+  "max_compiler_calls": 4,
+  "source_sha256": {
+    "RequestProject/Archimedean/QuillenM5ConventionCore.lean": "50d71ca0c5e1ba47c0366b12ebe2192d139c73754aa70355c903bf346823ceb6",
+    "RequestProject/Archimedean/M5NormDefectCore.lean": "e7b21815bd4dfe055016637e448ae8961a6d1902729cc2e332c55a471ae4d005",
+    "RequestProject/DRR/ArithmeticDRRIsometryInput.lean": "b99d1bf5d35055f37cb2e3befcfddfa795b07216afea2885c3d3fb1434929862",
+    "RequestProject/DRR/DeligneIsomInputDRRTransport.lean": "e0072ab3f853c3cd7a85d7a6f20d79e0722159de6f72b9ef142b0fe5d62a663d",
+    "RequestProject/DRR/M5NormDefectAlgebra.lean": "54ca5aaec18043093c42e83910fb60da2b7cbd1f7587b763b6fb8dd63a5da694",
+    "Verification/DeligneIsomInputDRRTransportAudit.lean": "de987f7488801f293c9aa543f90e2e82176b2c0888fc8d935b7b76e3ff524ede"
+  },
+  "configs": {
+    "lakefile.toml": "b1481968ce2912f2b85288fc18aa05fb22750e4083f9e03f49f59a8814ba268a",
+    "lake-manifest.json": "116c6ef00aa899fb38c08c5e4c92c0e434d0e7f9d574fcb5d4d42cc90ffb07cb",
+    "lean-toolchain": "db7bb24b756d745bbde83fe92718b51bd3625dae3701ba0f598d0eedcd3f3028"
+  },
+  "unchanged_atomic_package_sha256": {
+    "RequestProject/Archimedean/M5DeltaDefect.lean": "7e0212ecb05b137b2ab5a0024c7409eb28df4ba1387970c3117ca96301932687",
+    "RequestProject/Archimedean/QuillenHeatZeta_Lemma7.lean": "4fbd9fcd4cdaa1f8b41d12e844433ee34426fab90fd53c0aeb1fdcde55b18c18",
+    "RequestProject/DRR/ArithmeticDRRIsometry_Lemma1.lean": "7c6a30c920c9d405af117c5331e4f8fbffe9f164b801942bd8f7eb272cb283fd",
+    "RequestProject/DRR/ArithmeticDRRIsometry_Lemma2.lean": "363b9eba9ec1d06d135fdbce02a6dd809cbc212fb9639bf3ae6c20d97c79d15c",
+    "RequestProject/Archimedean/M5NormDefectCore.lean": "e7b21815bd4dfe055016637e448ae8961a6d1902729cc2e332c55a471ae4d005",
+    "RequestProject/Archimedean/QuillenM5ConventionCore.lean": "50d71ca0c5e1ba47c0366b12ebe2192d139c73754aa70355c903bf346823ceb6",
+    "RequestProject/DRR/M5NormDefectAlgebra.lean": "54ca5aaec18043093c42e83910fb60da2b7cbd1f7587b763b6fb8dd63a5da694",
+    "RequestProject/DRR/ArithmeticDRRIsometryInput.lean": "b99d1bf5d35055f37cb2e3befcfddfa795b07216afea2885c3d3fb1434929862",
+    "RequestProject/DRR/DeligneIsomInputDRRTransport.lean": "e0072ab3f853c3cd7a85d7a6f20d79e0722159de6f72b9ef142b0fe5d62a663d",
+    "Verification/DeligneIsomInputDRRTransportAudit.lean": "de987f7488801f293c9aa543f90e2e82176b2c0888fc8d935b7b76e3ff524ede",
+    "Verification/M5NormDefectCoreAlgebraAudit.lean": "16b39552895ddc5bc496c211b179e02da3c94b1b12f80bea94e9e94948617e2a"
+  },
+  "runner": "local-tools/run_drr_convention_gate.py",
+  "runner_sha256": "744a630667dcb398b6c94b96950fdad568581dc2b1b1d03870fca06d8567193b",
+  "capture": "local-tools/capture_drr_convention_gate.py",
+  "capture_sha256": "29f4260c4ec6693a9ea16a16d67f62fd82fb7e357d352d1ebb0327498eb5818f",
+  "extraction_binding_sha256": "12ba675f5f124f87d04aad3f09e2b09c672a2555ca9c1de8c4ca9d375982fce9",
+  "project_import_closure": 5,
+  "runtime_caps": {
+    "memory_mib": 6500,
+    "timeout_seconds": 180,
+    "threads": 1
+  },
+  "producer_gate": "genuine own-header Lake no-build setup before explicit one-target build",
+  "audit_gate": "genuine own ordinary-import header setup and bounded check-file",
+  "supersedes_unlaunched": "verification/deligne-consumer-transport-20261012/attempt01/SOURCE_BINDING.json",
+  "extraction_binding": "verification/drr-convention-extraction-20261012/attempt02/EXTRACTION_BINDING.json",
+  "audit_reports": 5,
+  "accepted_predecessor": {
+    "path": "verification/m5-core-algebra-20261012/attempt01/TERMINAL.json",
+    "sha256": "311bfd8e8bd135ffed5dfefdd77ea44d4d41bf15bae74073ab4b8b515673f5d5"
+  }
+}
