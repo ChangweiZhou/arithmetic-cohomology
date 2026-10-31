@@ -83,6 +83,11 @@ finite multiplicities and all its fibre coefficients at infinity are `≥ 0`. -/
 def FaltingsZetaEffective (D : RR.Divisor C) : Prop :=
   0 ≤ D.1 ∧ 0 ≤ D.2
 
+/-- A prime divisor is effective. -/
+theorem faltingsZetaEffective_finitePrime (c : RR.Prime C) :
+    FaltingsZetaEffective C (finitePrime (RR.Prime C) (InfinitePlace K) c) :=
+  ⟨Finsupp.single_nonneg.mpr zero_le_one, le_refl _⟩
+
 /-- The genus `g = dim_K H¹(X_K, O_{X_K})` of the generic fibre (via flat base change,
 `K ⊗ H¹(X, O_X)`). -/
 def faltingsZetaGenus : ℕ :=
@@ -175,17 +180,12 @@ namespace FaltingsZetaSetup
 
 variable {C hregular hdim hSmooth P A hConnected} {L : RR.Divisor C}
 
-/-- A prime divisor is effective. -/
-theorem effective_finitePrime (c : RR.Prime C) :
-    FaltingsZetaEffective C (finitePrime (RR.Prime C) (InfinitePlace K) c) :=
-  ⟨Finsupp.single_nonneg.mpr zero_le_one, le_refl _⟩
-
 /-- `0 ≤ ⟨L, c⟩` for every prime divisor `c` (horizontal or vertical). -/
 theorem pair_prime_nonneg (h : FaltingsZetaSetup C hregular hdim hSmooth P A hConnected L)
     (c : RR.Prime C) :
     0 ≤ (ArakelovPairingSpec.actual C hregular hdim hSmooth P A hConnected).pair L
       (finitePrime (RR.Prime C) (InfinitePlace K) c) :=
-  h.pos _ (effective_finitePrime c)
+  h.pos _ (faltingsZetaEffective_finitePrime C c)
 
 /-- `⟨L, F_w⟩ = ε_w · r` (d1 `fibre_right`). -/
 theorem pair_infiniteFibre (_h : FaltingsZetaSetup C hregular hdim hSmooth P A hConnected L)

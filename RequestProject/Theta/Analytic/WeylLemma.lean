@@ -47,6 +47,6 @@ theorem exists_realOfHolomorphic_of_weaklyHarmonic (hW : WeylLemmaPlane) {c : �
   obtain ⟨F, hF, heq⟩ := harmonic_is_realOfHolomorphic hv
   refine ⟨F, hF, ?_⟩
   filter_upwards [hae, ae_restrict_mem measurableSet_ball] with z hz hzb
-  rw [hz, heq hzb]
+  rw [hz]; exact (heq hzb).symm
 
 end ArithCoh.Theta
