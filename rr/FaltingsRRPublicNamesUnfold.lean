@@ -123,3 +123,80 @@ theorem divisorSheaf_eq (D : RR.Divisor C) :
 end Signed
 
 end ArithCoh.Faltings.RR
+
+/-! ## Appended for roadmap M15 (lane H, rr/FaltingsHodgeFibre*.lean)
+
+Public names for three private carriers used by the Theorem 4(a)/(b) fibre algebra:
+* `RR.primeGenericDegree` (the private `actualRRPrimeGenericDegree`, the `deg` of the d1
+  interface) and its vanishing on vertical primes;
+* `RR.divisorSheaf_locallyRankOne`;
+* `RR.distinctPrimeFiniteIntersection_eq_zero_of_disjoint`: the actual finite Cartier
+  intersection of two distinct primes vanishes when their closures are disjoint
+  (its support lies in both closures, `RR.distinctPrimeMeeting_support_mem`).
+-/
+local macro "unfoldHodgeEuler%" n:ident : term =>
+  return Lean.mkIdent (Lean.mkPrivateNameCore `FaltingsActualNativeSignedEuler
+    (`ArithCoh.Faltings.RiemannRochConstruction ++ n.getId.eraseMacroScopes))
+local macro "unfoldHodgeMeeting%" n:ident : term =>
+  return Lean.mkIdent (Lean.mkPrivateNameCore `FaltingsRRActualDistinctPrimeMeeting
+    (`ArithCoh.Faltings.RiemannRochConstruction ++ n.getId.eraseMacroScopes))
+
+namespace ArithCoh.Faltings.RR
+variable {K : Type} [Field K] [NumberField K] (C : ProjectiveFlatRelativeCurve K)
+
+/-- Every point of the actual finite meeting support of two distinct primes lies in both
+prime closures. -/
+theorem distinctPrimeMeeting_support_mem
+    (hdim : ∀ y : C.X, ringKrullDim (C.X.presheaf.stalk y) ≤ 2)
+    (p q : RR.Prime C) (hpq : p ≠ q) (x : C.X)
+    (hx : x ∈ (unfoldHodgeMeeting% actualRRDistinctPrimeMeeting_support) C hdim p q hpq) :
+    x ∈ closure ({p.1} : Set C.X) ∧ x ∈ closure ({q.1} : Set C.X) := by
+  have hx' : x ∈ ((unfoldHodgeMeeting% actualRRDistinctPrimeMeeting_support)
+      C hdim p q hpq : Set C.X) := hx
+  rw [(unfoldHodgeMeeting% actualRRDistinctPrimeMeeting_support_coe) C hdim p q hpq] at hx'
+  obtain ⟨z, rfl⟩ := hx'
+  have hcond := CategoryTheory.Limits.pullback.condition
+    (f := (unfoldHodgeMeeting% actualRRPrimeImmersion) C p)
+    (g := (unfoldHodgeMeeting% actualRRPrimeImmersion) C q)
+  constructor
+  · rw [← (unfoldHodgeMeeting% actualRRPrimeImmersion_range) C p]
+    exact ⟨_, rfl⟩
+  · rw [← (unfoldHodgeMeeting% actualRRPrimeImmersion_range) C q]
+    exact ⟨_, (congrArg (fun f => f z) hcond).symm⟩
+
+/-- The actual finite Cartier intersection of two distinct primes with disjoint closures
+is zero. -/
+theorem distinctPrimeFiniteIntersection_eq_zero_of_disjoint
+    (hdim : ∀ y : C.X, ringKrullDim (C.X.presheaf.stalk y) ≤ 2)
+    (p q : RR.Prime C) (hpq : p ≠ q)
+    (hdisj : Disjoint (closure ({p.1} : Set C.X)) (closure ({q.1} : Set C.X))) :
+    RiemannRochConstruction.actualRRDistinctPrimeFiniteIntersection C hdim p q hpq = 0 := by
+  unfold RiemannRochConstruction.actualRRDistinctPrimeFiniteIntersection
+  apply Finset.sum_eq_zero
+  intro x hx
+  obtain ⟨h1, h2⟩ := distinctPrimeMeeting_support_mem C hdim p q hpq x hx
+  exact absurd h2 (Set.disjoint_left.mp hdisj h1)
+
+section Hodge
+variable [IsIntegral C.X]
+  (hregular : ∀ y : C.X,
+    ((IsLocalRing.maximalIdeal (C.X.presheaf.stalk y)).spanFinrank : WithBot ℕ∞) =
+      ringKrullDim (C.X.presheaf.stalk y))
+  (hdim : ∀ y : C.X, ringKrullDim (C.X.presheaf.stalk y) ≤ 2)
+
+/-- The generic degree of a prime (the `deg` of the d1 interface): the private
+`actualRRPrimeGenericDegree`. -/
+abbrev primeGenericDegree (p : RR.Prime C) : ℝ :=
+  (unfoldHodgeEuler% actualRRPrimeGenericDegree) C hregular hdim p
+
+theorem primeGenericDegree_vertical (p : RR.Prime C) (hp : (C.f p.1).asIdeal ≠ ⊥) :
+    primeGenericDegree C hregular hdim p = 0 :=
+  (unfoldHodgeEuler% actualRRPrimeGenericDegree_vertical) C hregular hdim p hp
+
+/-- `O(D)` is locally of rank one. -/
+theorem divisorSheaf_locallyRankOne (D : RR.Divisor C) :
+    LocallyRankOne (RR.divisorSheaf C hregular hdim D) :=
+  (unfoldSignedLines% actualRRDivisorSheaf_locallyRankOne) C hregular hdim D
+
+end Hodge
+end ArithCoh.Faltings.RR
