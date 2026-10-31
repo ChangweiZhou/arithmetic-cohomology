@@ -1,14 +1,10 @@
-module
-
-public import RequestProject.Faltings.Calculus.DivisorZetaWeightedUnitBalance
-public import RequestProject.Faltings.Calculus.DivisorZetaUnitOrbitSectionSeries
-public import RequestProject.Faltings.Calculus.DivisorZetaBalancedUnitOrbits
-public import RequestProject.Faltings.Calculus.DivisorZetaActualUnitEpstein
-public import RequestProject.Faltings.Calculus.DivisorZetaFixedClassFromUnitOrbits
-public import RequestProject.Faltings.Calculus.DivisorZetaComplexHalfPlaneFromUnitOrbits
-public import RequestProject.Faltings.Calculus.DivisorZetaRankOnePoleTest
-
-@[expose] public section
+import RequestProject.Faltings.Calculus.DivisorZetaWeightedUnitBalance
+import RequestProject.Faltings.Calculus.DivisorZetaUnitOrbitSectionSeries
+import RequestProject.Faltings.Calculus.DivisorZetaBalancedUnitOrbits
+import RequestProject.Faltings.Calculus.DivisorZetaActualUnitEpstein
+import RequestProject.Faltings.Calculus.DivisorZetaFixedClassFromUnitOrbits
+import RequestProject.Faltings.Calculus.DivisorZetaComplexHalfPlaneFromUnitOrbits
+import RequestProject.Faltings.Calculus.DivisorZetaRankOnePoleTest
 
 /-!
 Faltings 1984 p.420–421, focused reverse-sweep Z04/Z05 audit.
@@ -39,8 +35,8 @@ Do not import these drafts into RequestProject.Faltings.lean.
 
 #check NumberField.Units.sum_mult_mul_log
 #check NumberField.InfinitePlace.sum_mult_eq
-#check NumberField.Units.sum_logEmbedding_component
-#check NumberField.Units.w₀
+#check NumberField.Units.dirichletUnitTheorem.sum_logEmbedding_component
+#check NumberField.Units.dirichletUnitTheorem.w₀
 
 #print axioms ArithCoh.Faltings.Calculus.weightedInfiniteLogMass_unit_invariant
 #print axioms ArithCoh.Faltings.Calculus.weightedInfiniteLogMean_centered_sum_zero

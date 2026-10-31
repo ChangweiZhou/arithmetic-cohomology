@@ -207,7 +207,8 @@ theorem comp_symm_eventuallyEq_transition (f : M → ℝ) (i j : S.ι) {z : ℂ}
     (f ∘ (S.chart i).symm) =ᶠ[𝓝 z] (f ∘ (S.chart j).symm) ∘ transition S.chart i j := by
   filter_upwards [(transition S.chart i j).open_source.mem_nhds hz] with w hw
   change f ((S.chart i).symm w) = f ((S.chart j).symm ((S.chart j) ((S.chart i).symm w)))
-  rw [(S.chart j).left_inv (hw.2 : (S.chart i).symm w ∈ (S.chart j).source)]
+  have hw2 : (S.chart i).symm w ∈ (S.chart j).source := hw.2
+  rw [(S.chart j).left_inv hw2]
 
 /-- The chart representatives of `df ∧ dg` transform by `|τ'|²`. -/
 theorem jac_chart_change {f g : M → ℝ} (hf : ChartSmooth S f) (hg : ChartSmooth S g)
@@ -302,5 +303,142 @@ theorem chartExt_spec [CompactSpace M] {i : S.ι} {h : M → ℝ}
       filter_upwards [hK.isClosed.isOpen_compl.mem_nhds fun h' => hz (hKT h')] with w hw
       exact hzero w hw
     exact contDiffAt_const.congr_of_eventuallyEq hev
+
+/-! ### Stokes on `M` -/
+
+/-- Step 1 (planar Stokes in one chart): `∫ ρ J(F, G) = −∫ G J(F, ρ)`, from
+`ρ J(F, G) = J(F, ρG) − G J(F, ρ)` and `∫ J(F, ρG) = 0`. -/
+theorem integral_cutoff_jac [CompactSpace M] {f g ρ : M → ℝ} (hf : ChartSmooth S f)
+    (hg : ChartSmooth S g) (hρ : ChartSmooth S ρ) {i : S.ι}
+    (hρs : tsupport ρ ⊆ (S.chart i).source) :
+    ∫ z in (S.chart i).target, ρ ((S.chart i).symm z) *
+        jac (f ∘ (S.chart i).symm) (g ∘ (S.chart i).symm) z =
+      -∫ z in (S.chart i).target, g ((S.chart i).symm z) *
+        jac (f ∘ (S.chart i).symm) (ρ ∘ (S.chart i).symm) z := by
+  set φ := S.chart i
+  have hs' : tsupport (fun p => ρ p * g p) ⊆ φ.source := tsupport_mul_subset_left.trans hρs
+  obtain ⟨hE, hEc, hET, hEloc⟩ := chartExt_spec ((hρ.mul hg) i) hs'
+  set E := chartExt i (fun p => ρ p * g p)
+  have hC : IsCompact (tsupport ρ) := (isClosed_tsupport ρ).isCompact
+  have hpt : ∀ z ∈ φ.target, ρ (φ.symm z) * jac (f ∘ φ.symm) (g ∘ φ.symm) z =
+      jac (f ∘ φ.symm) E z - g (φ.symm z) * jac (f ∘ φ.symm) (ρ ∘ φ.symm) z := by
+    intro z hz
+    rw [jac_congr EventuallyEq.rfl (hEloc z hz)]
+    have h := jac_mul_right (F := f ∘ φ.symm) (hρ.differentiableAt hz) (hg.differentiableAt hz)
+    rw [show ((fun p => ρ p * g p) ∘ φ.symm) = fun w => (ρ ∘ φ.symm) w * (g ∘ φ.symm) w from rfl,
+      h]
+    simp only [Function.comp_apply]
+    ring
+  have ha : IntegrableOn (jac (f ∘ φ.symm) E) φ.target := by
+    refine integrableOn_target_of_vanish i (continuousOn_jac φ.open_target (hf i)
+      hE.contDiffOn) hC hρs fun z hz hzC => ?_
+    refine jac_eq_zero_of_right_const (c := 0) ((hEloc z hz).trans ?_)
+    exact comp_symm_eventually_zero hz fun h => hzC (tsupport_mul_subset_left h)
+  have hb : IntegrableOn (fun z => g (φ.symm z) * jac (f ∘ φ.symm) (ρ ∘ φ.symm) z) φ.target := by
+    refine integrableOn_target_of_vanish i ((hg i).continuousOn.mul
+      (continuousOn_jac φ.open_target (hf i) (hρ i))) hC hρs fun z hz hzC => ?_
+    rw [jac_eq_zero_of_right_const (comp_symm_eventually_zero hz hzC), mul_zero]
+  have hzero : ∫ z in φ.target, jac (f ∘ φ.symm) E z = 0 := by
+    rw [setIntegral_eq_integral_of_forall_compl_eq_zero fun z hz =>
+      jac_eq_zero_of_right_const (notMem_tsupport_iff_eventuallyEq.mp fun h => hz (hET h))]
+    exact integral_jac_eq_zero_of_contDiffOn φ.open_target ((hf i).of_le ENat.LEInfty.out)
+      (hE.of_le ENat.LEInfty.out) hEc hET
+  rw [setIntegral_congr_fun φ.open_target.measurableSet hpt, integral_sub ha hb, hzero, zero_sub]
+
+variable [CompactSpace M] {ρ : S.ι → M → ℝ} (hρc : ∀ k, ChartSmooth S (ρ k))
+  (hρs : ∀ k, tsupport (ρ k) ⊆ (S.chart k).source)
+include hρc hρs
+
+/-- Step 2a: moving `∫ ρⱼ G J(F, ρᵢ)` from chart `i` to chart `j`. -/
+theorem integral_cutoff_change {f g : M → ℝ} (hf : ChartSmooth S f) (i j : S.ι) :
+    ∫ z in (S.chart i).target, ρ j ((S.chart i).symm z) *
+        (g ((S.chart i).symm z) * jac (f ∘ (S.chart i).symm) (ρ i ∘ (S.chart i).symm) z) =
+      ∫ w in (S.chart j).target, ρ j ((S.chart j).symm w) *
+        (g ((S.chart j).symm w) * jac (f ∘ (S.chart j).symm) (ρ i ∘ (S.chart j).symm) w) := by
+  refine setIntegral_density_change (fun k z => ρ j ((S.chart k).symm z) *
+    (g ((S.chart k).symm z) * jac (f ∘ (S.chart k).symm) (ρ i ∘ (S.chart k).symm) z)) i j
+    (fun z hz => ?_) (fun z _ hz => ?_) (fun w hw hw' => ?_)
+  · have hp : (S.chart j).symm (transition S.chart i j z) = (S.chart i).symm z :=
+      (S.chart j).left_inv hz.2
+    simp only
+    rw [jac_chart_change hf (hρc i) i j hz, hp]
+    ring
+  · simp only
+    rw [image_eq_zero_of_notMem_tsupport fun h => hz (hρs j h), zero_mul]
+  · simp only
+    rw [jac_eq_zero_of_right_const (comp_symm_eventually_zero hw fun h => hw' (hρs i h)),
+      mul_zero, mul_zero]
+
+/-- **Stokes on a compact surface** for a smooth chart partition `ρ`:
+`Σᵢ ∫_{targetᵢ} ρᵢ J(fᵢ, gᵢ) = 0`, i.e. `∫_M df ∧ dg = 0`. -/
+theorem sum_integral_cutoff_jac_eq_zero (hρ1 : ∀ p, ∑ k ∈ @Finset.univ _ S.fintype, ρ k p = 1)
+    {f g : M → ℝ} (hf : ChartSmooth S f) (hg : ChartSmooth S g) :
+    ∑ i ∈ @Finset.univ _ S.fintype, ∫ z in (S.chart i).target, ρ i ((S.chart i).symm z) *
+      jac (f ∘ (S.chart i).symm) (g ∘ (S.chart i).symm) z = 0 := by
+  letI := S.fintype
+  have hC : ∀ k, IsCompact (tsupport (ρ k)) := fun k => (isClosed_tsupport _).isCompact
+  have hcont : ∀ i k, ContinuousOn (fun z => ρ k ((S.chart i).symm z) *
+      (g ((S.chart i).symm z) * jac (f ∘ (S.chart i).symm) (ρ i ∘ (S.chart i).symm) z))
+      (S.chart i).target := fun i k =>
+    ((hρc k i).continuousOn).mul ((hg i).continuousOn.mul
+      (continuousOn_jac (S.chart i).open_target (hf i) (hρc i i)))
+  have hcont' : ∀ j k, ContinuousOn (fun w => ρ j ((S.chart j).symm w) *
+      (g ((S.chart j).symm w) * jac (f ∘ (S.chart j).symm) (ρ k ∘ (S.chart j).symm) w))
+      (S.chart j).target := fun j k =>
+    ((hρc j j).continuousOn).mul ((hg j).continuousOn.mul
+      (continuousOn_jac (S.chart j).open_target (hf j) (hρc k j)))
+  -- Step 2b: insert `Σⱼ ρⱼ = 1`
+  have hsplit : ∀ i, ∫ z in (S.chart i).target, g ((S.chart i).symm z) *
+      jac (f ∘ (S.chart i).symm) (ρ i ∘ (S.chart i).symm) z =
+      ∑ j, ∫ z in (S.chart i).target, ρ j ((S.chart i).symm z) *
+        (g ((S.chart i).symm z) * jac (f ∘ (S.chart i).symm) (ρ i ∘ (S.chart i).symm) z) := by
+    intro i
+    rw [← integral_finset_sum _ fun j _ => integrableOn_target_of_vanish i (hcont i j) (hC i)
+      (hρs i) fun z hz hzC => by
+        rw [jac_eq_zero_of_right_const (comp_symm_eventually_zero hz hzC), mul_zero, mul_zero]]
+    congr 1
+    funext z
+    rw [← Finset.sum_mul, hρ1, one_mul]
+  -- Step 2c: `Σᵢ J(F, ρᵢ) = J(F, 1) = 0`
+  have hvanish : ∀ j, ∑ i, ∫ w in (S.chart j).target, ρ j ((S.chart j).symm w) *
+      (g ((S.chart j).symm w) * jac (f ∘ (S.chart j).symm) (ρ i ∘ (S.chart j).symm) w) = 0 := by
+    intro j
+    rw [← integral_finset_sum _ fun i _ => integrableOn_target_of_vanish j (hcont' j i) (hC j)
+      (hρs j) fun z hz hzC => by
+        rw [image_eq_zero_of_notMem_tsupport hzC, zero_mul]]
+    refine (setIntegral_congr_fun (S.chart j).open_target.measurableSet fun w hw => ?_).trans
+      (integral_zero _ _)
+    rw [← Finset.mul_sum, ← Finset.mul_sum]
+    have hsum := jac_sum_right Finset.univ (F := f ∘ (S.chart j).symm)
+      (R := fun i => ρ i ∘ (S.chart j).symm) fun i _ => (hρc i).differentiableAt hw
+    have hone : (fun w => ∑ i, (ρ i ∘ (S.chart j).symm) w) = fun _ => (1 : ℝ) :=
+      funext fun w => hρ1 _
+    rw [← hsum, hone, jac_eq_zero_of_right_const (c := 1) EventuallyEq.rfl, mul_zero, mul_zero]
+  rw [Finset.sum_congr rfl fun i _ => integral_cutoff_jac hf hg (hρc i) (hρs i),
+    Finset.sum_neg_distrib, neg_eq_zero, Finset.sum_congr rfl fun i _ => hsplit i,
+    Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ =>
+      integral_cutoff_change hρc hρs hf i j, Finset.sum_comm]
+  exact Finset.sum_eq_zero fun j _ => hvanish j
+
+omit hρc hρs
+
+variable (S)
+
+/-- `∫_M df ∧ dg`, computed through a chart partition `P`:
+`Σᵢ ∫_{targetᵢ} ρᵢ J(f∘φᵢ⁻¹, g∘φᵢ⁻¹)`. -/
+def wedgeIntegral (P : ChartPartition S) (f g : M → ℝ) : ℝ :=
+  ∑ i ∈ @Finset.univ _ S.fintype, ∫ z in (S.chart i).target,
+    P.toPartitionOfUnity i ((S.chart i).symm z) *
+      jac (f ∘ (S.chart i).symm) (g ∘ (S.chart i).symm) z
+
+/-- **Stokes on a compact surface (H2)**: `∫_M df ∧ dg = 0` for smooth `f, g`. -/
+theorem wedgeIntegral_eq_zero (P : SmoothChartPartition S) {f g : M → ℝ}
+    (hf : ChartSmooth S f) (hg : ChartSmooth S g) :
+    wedgeIntegral S P.toChartPartition f g = 0 := by
+  letI := S.fintype
+  refine sum_integral_cutoff_jac_eq_zero P.smooth
+    (fun k => P.subordinate k) (fun p => ?_) hf hg
+  rw [← finsum_eq_sum_of_fintype]
+  exact P.toPartitionOfUnity.sum_eq_one (mem_univ p)
 
 end ArithCoh.Theta

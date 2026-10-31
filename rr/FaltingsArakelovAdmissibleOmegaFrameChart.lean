@@ -103,13 +103,12 @@ local instance arakelovFrameChartSectionAlgebra
 
 local notation "C₀" => C.toProjectiveFlatRelativeCurve
 local notation "Pt" => ComplexRationalPoint C.toProjectiveFlatRelativeCurve σ
-local notation "Fk" => (complexFibreMap C.toProjectiveFlatRelativeCurve σ).kaehler
 local notation "Ux" => cotangentFrameDom C.toProjectiveFlatRelativeCurve σ hSmooth
 
 /-- The point coordinate at `q` in the frame `dz_x` (for `q` in the frame domain of `x`). -/
 def arakelovFrameCoordAt (x q : Pt) (hq : q.val default ∈ cotangentFrameDom C₀ σ hSmooth x) :
-    GeometricComplexPointFibre Fk q.val ≃ₗ[ℂ] ℂ :=
-  actualPointCoordinates Fk q.val (cotangentFrameDom C₀ σ hSmooth x)
+    GeometricComplexPointFibre (complexFibreMap C₀ σ).kaehler q.val ≃ₗ[ℂ] ℂ :=
+  actualPointCoordinates (complexFibreMap C₀ σ).kaehler q.val (cotangentFrameDom C₀ σ hSmooth x)
     (complexRationalPointLift C₀ σ (cotangentFrameDom C₀ σ hSmooth x) q hq).val
     (congrArg Subtype.val (complexRationalPointLift_inclusion C₀ σ
       (cotangentFrameDom C₀ σ hSmooth x) q hq))
@@ -117,8 +116,8 @@ def arakelovFrameCoordAt (x q : Pt) (hq : q.val default ∈ cotangentFrameDom C�
 
 /-- The point value `dz_c(q)` in the Kähler fibre. -/
 def arakelovFramePoint (c q : Pt) (h : q.val default ∈ cotangentFrameDom C₀ σ hSmooth c) :
-    GeometricComplexPointFibre Fk q.val :=
-  geometricComplexPointSection Fk q.val (cotangentFrameDom C₀ σ hSmooth c)
+    GeometricComplexPointFibre (complexFibreMap C₀ σ).kaehler q.val :=
+  geometricComplexPointSection (complexFibreMap C₀ σ).kaehler q.val (cotangentFrameDom C₀ σ hSmooth c)
     (arakelovOmegaFrame_range C σ hSmooth c q h)
     (((cotangentFrame C₀ σ hSmooth c).e (cotangentFrameDom C₀ σ hSmooth c) le_rfl).symm 1)
 
@@ -154,7 +153,7 @@ theorem arakelovFrameCoordAt_change (x c q : Pt) (hx : q.val default ∈ cotange
 /-- Step 2: the restricted frame generator of `c` is the section of `D(coord_c)`. -/
 theorem arakelovFrameGenerator_eq_D (c : Pt) (W : (complexFibre C₀ σ).Opens) (hWa : IsAffineOpen W)
     (hWc : W ≤ cotangentFrameDom C₀ σ hSmooth c) :
-    Fk.presheaf.map (homOfLE hWc).op
+    (complexFibreMap C₀ σ).kaehler.presheaf.map (homOfLE hWc).op
         (((cotangentFrame C₀ σ hSmooth c).e (cotangentFrameDom C₀ σ hSmooth c) le_rfl).symm 1) =
       coordinateDifferentialSectionsEquiv C₀ σ W hWa
         (KaehlerDifferential.D ℂ Γ(complexFibre C₀ σ, W)
@@ -185,6 +184,7 @@ theorem arakelovPrincipalChart_mem_target (x : Pt) (a : ComplexFibreChartSection
   let i := (complexFibre C₀ σ).basicOpen_le a
   let hi := isOpenEmbedding_mapOfLE_of_eq_basicOpen (complexFibreMap C₀ σ)
     (complexFibreChosenChart C₀ σ hSmooth x).isAffineOpen a i rfl
+  haveI : Nonempty (ComplexFibreAffinePoint C₀ σ ((complexFibre C₀ σ).basicOpen a)) := ⟨r⟩
   have hzt : Φ q ∈ e.target := (Φ.map_source hqs).1
   let Q := complexRationalPointLift C₀ σ ((complexFibre C₀ σ).basicOpen a) q hqW
   have hQ : ComplexFibreAffinePoint.toComplexRationalPoint C₀ σ _ Q = q :=
@@ -200,8 +200,7 @@ theorem arakelovPrincipalChart_mem_target (x : Pt) (a : ComplexFibreChartSection
     exact ⟨Q, rfl⟩
   refine ⟨hmem, ?_⟩
   have h := complexFibreGlobalChartAt_restrictChart_symm C₀ σ hSmooth x i hi r hmem
-  rw [← h]
-  exact Φ.left_inv hqs
+  exact h.symm.trans (Φ.left_inv hqs)
 
 /-- Step 3: the coordinate of `dz_c(q)` in the frame `dz_x` is the derivative of `coord_c`
 along the principal chart. -/
@@ -231,7 +230,7 @@ theorem arakelovFrameCoord_eq_deriv (x c : Pt) (a : ComplexFibreChartSectionRing
     rw [Subsingleton.elim t default]
     exact hqW
   unfold arakelovFrameCoordAt arakelovFramePoint
-  rw [arakelovPointCoordinates_section Fk q.val _ _ W hWx hWc _ _ hrW,
+  rw [arakelovPointCoordinates_section (complexFibreMap C₀ σ).kaehler q.val _ _ W hWx hWc _ _ hrW,
     arakelovActualPointEvaluation_eq (complexFibreMap C₀ σ) W Q q.val hQv hrW,
     ← complexFibrePrincipalChartEvaluationAlgHom_apply, arakelovFrameGenerator_eq_D C σ hSmooth c W hWa hWc]
   exact actualPrincipalCotangentCoordinate_D C₀ σ hSmooth x W _ a rfl r hWx z hz _
@@ -256,8 +255,10 @@ theorem arakelovPrincipalEval_coordinate (x q₀ : Pt) (a : ComplexFibreChartSec
     ← sectionEvaluation_mapOfLE (complexFibreMap C₀ σ) e']
   have h1 := complexFibreGlobalChartAt_regularCoordinate C₀ σ hSmooth q₀
     (mapOfLE (complexFibreMap C₀ σ) e' ((arakelovPrincipalChart C σ hSmooth x a r).symm w))
-  rw [ComplexFibreAffinePoint.toComplexRationalPoint_mapOfLE,
-    ← complexFibreGlobalChartAt_restrictChart_symm C₀ σ hSmooth x i hi r hw] at h1
+  have h2 : ComplexFibreAffinePoint.toComplexRationalPoint C₀ σ _
+      ((arakelovPrincipalChart C σ hSmooth x a r).symm w) = (arakelovOmegaChart C σ hSmooth x).symm w :=
+    (complexFibreGlobalChartAt_restrictChart_symm C₀ σ hSmooth x i hi r hw).symm
+  rw [ComplexFibreAffinePoint.toComplexRationalPoint_mapOfLE, h2] at h1
   change arakelovOmegaChart C σ hSmooth q₀ ((arakelovOmegaChart C σ hSmooth x).symm w) = _ at h1
   rw [h1]
   ring

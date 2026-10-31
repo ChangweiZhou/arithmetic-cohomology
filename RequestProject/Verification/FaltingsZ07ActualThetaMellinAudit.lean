@@ -1,12 +1,8 @@
-module
-
-public import RequestProject.Faltings.Calculus.DivisorZetaActualLatticeMellin
-public import RequestProject.Faltings.Calculus.DivisorZetaLatticeThetaTail
-public import RequestProject.Faltings.Calculus.DivisorZetaThetaMellinEntireTail
-public import RequestProject.Faltings.Calculus.DivisorZetaThetaTailContinuity
-public import RequestProject.Faltings.Calculus.DivisorZetaActualEpsteinRegularTail
-
-@[expose] public section
+import RequestProject.Faltings.Calculus.DivisorZetaActualLatticeMellin
+import RequestProject.Faltings.Calculus.DivisorZetaLatticeThetaTail
+import RequestProject.Faltings.Calculus.DivisorZetaThetaMellinEntireTail
+import RequestProject.Faltings.Calculus.DivisorZetaThetaTailContinuity
+import RequestProject.Faltings.Calculus.DivisorZetaActualEpsteinRegularTail
 
 /-!
 Faltings (1984) §8 p.421, new reverse producer focused kernel audit.

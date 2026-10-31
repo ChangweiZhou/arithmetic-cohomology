@@ -285,7 +285,8 @@ theorem faltingsEllipticTorusGreen_laplacian {τ : ℂ} (hτ : 0 < τ.im) {z : �
   rw [h3, faltingsElliptic_laplacian_im_sq, hharm.2.self_of_nhds]
   have hc0 : Δ (fun _ : ℂ =>
       Real.log (τ.im ^ (1 / 4 : ℝ)) - Real.log (faltingsEllipticEtaNorm τ)) z = 0 := by
-    rw [laplacian_eq_iteratedFDeriv_complexPlane]; simp
+    rw [laplacian_eq_iteratedFDeriv_complexPlane]
+    simp [iteratedFDeriv_const_of_ne (two_ne_zero : (2 : ℕ) ≠ 0)]
   rw [hc0]
   simp only [Pi.zero_apply, smul_eq_mul]
   ring
@@ -310,10 +311,10 @@ theorem faltingsElliptic_norm_thetaPrime {τ : ℂ} (hτ : 0 < τ.im) :
   have h := congrArg norm (faltingsElliptic_jacobi_thetaPrime hτ)
   rw [norm_mul, Complex.norm_exp] at h
   have hre : (π * I * τ / 4).re = -(π * τ.im / 4) := by
-    simp [Complex.mul_re, Complex.div_re]; ring
+    simp [Complex.mul_re]; ring
   rw [hre] at h
   have h2 : ‖(2 * π * I : ℂ) * ModularForm.eta τ ^ 3‖ = 2 * π * ‖ModularForm.eta τ‖ ^ 3 := by
-    rw [norm_mul, norm_pow]; simp [Real.pi_pos.le, abs_of_pos Real.pi_pos]
+    rw [norm_mul, norm_pow]; simp [abs_of_pos Real.pi_pos]
   rw [h2] at h
   have he : Real.exp (-(π * τ.im / 4)) * Real.exp (π * τ.im / 4) = 1 := by
     rw [← Real.exp_add]; simp
@@ -378,7 +379,7 @@ theorem faltingsEllipticTorusGreen_sub_log_tendsto {τ : ℂ} (hτ : 0 < τ.im) 
   have hlog := (Real.continuousAt_log hpos.ne').tendsto.comp hprod
   have hconst : Real.log (τ.im ^ (1 / 4 : ℝ) * Real.exp (-π * z₀.im ^ 2 / τ.im) * ‖D‖) -
       Real.log (faltingsEllipticEtaNorm τ) = faltingsEllipticGreenSingConst τ := by
-    have hz₀ : z₀.im = τ.im / 2 := by simp [z₀, Complex.div_im]
+    have hz₀ : z₀.im = τ.im / 2 := by simp [z₀]
     have hη := norm_pos_iff.2 (ModularForm.eta_ne_zero hτ)
     have hb4 := Real.rpow_pos_of_pos hτ (1 / 4 : ℝ)
     rw [← Real.log_div hpos.ne' (faltingsEllipticEtaNorm_pos hτ).ne', faltingsEllipticGreenSingConst]
