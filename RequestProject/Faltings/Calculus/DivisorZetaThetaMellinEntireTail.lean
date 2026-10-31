@@ -2,7 +2,7 @@ module
 
 public import RequestProject.Faltings.Calculus.DivisorZetaLatticeThetaTail
 public import Mathlib.Analysis.MellinTransform
-public import Mathlib.Analysis.Asymptotics.Basic
+public import Mathlib.Analysis.Asymptotics.Lemmas
 public import Mathlib.Tactic
 
 @[expose] public section

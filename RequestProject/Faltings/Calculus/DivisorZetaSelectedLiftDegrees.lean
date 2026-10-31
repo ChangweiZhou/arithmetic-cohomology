@@ -29,6 +29,7 @@ recovery map, residue extension and height projection remains open.
 
 set_option autoImplicit false
 noncomputable section
+open scoped ENNReal
 
 namespace ArithCoh.Faltings.Calculus
 

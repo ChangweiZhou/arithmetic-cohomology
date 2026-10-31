@@ -207,7 +207,6 @@ theorem originalCurveH0UnitOrbit_series_transport
     (∑' q : originalCurveH0UnitOrbits C L, weight q) =
       ∑' q : originalCurveCechUnitOrbits C L,
         weight (originalCurveH0UnitOrbitCechEquiv C L q) := by
-  simpa using
-    ((originalCurveH0UnitOrbitCechEquiv C L).tsum_eq weight).symm
+  exact ((originalCurveH0UnitOrbitCechEquiv C L).tsum_eq weight).symm
 
 end ArithCoh.Faltings.Calculus

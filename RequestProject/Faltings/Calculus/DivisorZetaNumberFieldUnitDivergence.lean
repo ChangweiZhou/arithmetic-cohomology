@@ -40,7 +40,7 @@ set_option autoImplicit false
 noncomputable section
 
 open NumberField NumberField.Units
-open scoped BigOperators
+open scoped BigOperators ENNReal
 
 namespace ArithCoh.Faltings.Calculus
 
