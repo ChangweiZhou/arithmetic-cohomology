@@ -15,9 +15,10 @@ With `θ(τ, z) = jacobiTheta₂ z τ` and `Δ = η²⁴`, for `Im τ > 0`:
   `exp(πiτ/4) · ∂θ/∂z(τ, (1+τ)/2) = 2πi · η(τ)^3` (`faltingsElliptic_jacobi_thetaPrime`).
 
 Faltings proves these by noting that both sides are cusp forms of weight 12. We prove the
-unpowered Jacobi identities directly from the Jacobi triple product (ported in
-`RequestProject.Jorgenson.ForwardJacobiTripleProduct`, vendored byte-identically) and Euler's identity `∏(1 + x^n) ∏(1 - x^{2n-1}) = 1`; the derivative
-at the odd half-period comes from the factorisation
+unpowered Jacobi identities directly from the Jacobi triple product
+(`RequestProject.Jorgenson.ForwardJacobiTripleProduct`, vendored byte-identically from
+`origin/jorgenson/branch`) and Euler's identity `∏(1 + x^n) ∏(1 - x^{2n-1}) = 1`; the
+derivative at the odd half-period comes from the factorisation
 `θ(τ, (1+τ)/2 + u) = (1 - e^{-2πiu}) · F(u)` with `F` continuous.
 -/
 
