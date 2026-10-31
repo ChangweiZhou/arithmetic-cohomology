@@ -1,0 +1,50 @@
+# Receipt (targeted: the listed modules' oleans were deleted and rebuilt)
+date_utc: 2026-10-31T16:53:49Z
+git_head_before_commit: deae133667188f2c7cf0e684c68ad48701fe3598
+lean: Lean (version 4.28.0, x86_64-unknown-linux-gnu, commit 7e01a1bf5c70fc6167d49c345d3bf80596e9a79b, Release)
+lake: Lake version 5.0.0-src+7e01a1b (Lean version 4.28.0)
+mathlib checkout HEAD: 8f9d9cff6bd728b17a24e163c9402775d9e6a365
+
+## sha256 of checked sources
+de0bb3acbb08a34ac823dfa69a69e48a9855081182a24d379dbf7bacf7da591b  RequestProject/Deligne/FRR/C01Serre.lean
+c2df89c498777167da9b6e35807caa375219a48a9423ba61ac64651df3439d26  Verification/DeligneC01SAudit.lean
+
+## command 1: lake build RequestProject.Deligne.FRR.C01Serre
+  simp only [Fin.isValue, F̵i̵n̵.̵v̵a̵l̵_̵t̵w̵o̵,̵ ̵Nat.cast_ofNat,
+      show ((i : ℕ) : ℤ) - 2 - a - m = -(m - (i : ℕ)) - 2 - a by ring]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: RequestProject/Deligne/WeierstrassTrace.lean:416:39: This simp argument is unused:
+  Nat.cast_ofNat
+
+Hint: Omit it from the simp argument list.
+  simp only [Fin.isValue, Fin.val_two, ̵N̵a̵t̵.̵c̵a̵s̵t̵_̵o̵f̵N̵a̵t̵,̵
+      show ((i : ℕ) : ℤ) - 2 - a - m = -(m - (i : ℕ)) - 2 - a by ring]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: RequestProject/Deligne/WeierstrassVar2.lean:51:0: automatically included section variable(s) unused in theorem `ArithCoh.Deligne.zPow_mul`:
+  [Nontrivial k]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Nontrivial k] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+✔ [8098/8098] Built RequestProject.Deligne.FRR.C01Serre (11s)
+Build completed successfully (8098 jobs).
+exit_code: 0
+
+## command 2: lake env lean Verification/DeligneC01SAudit.lean
+'ArithCoh.Deligne.FRR.frrC01_finrank_of_hasRank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrC01_h0_finiteDimensional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrC01_h1_finiteDimensional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrC01_eulerChar_eq_finrank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrC01_degL_omega' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrC01_riemannRoch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrC01_adjunction_of_p1Cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrC01_genus_of_p1Cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit_code: 0
+
+## source scan: grep -nwE sorry|admit|axiom|unsafe|implemented_by|native_decide (lines containing #print axioms removed)
+(no matches)
+
+## axiom check: every '#print axioms' line is within [propext, Classical.choice, Quot.sound]
+(all within)

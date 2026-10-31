@@ -272,6 +272,39 @@ too large for this container. FRR closes E08 with
 Consumer shape: `∀ X, FaltingsModuliMinimal N X → FaltingsModuliHasGenus N X 1 → (faltingsModuliPairing N X).pair K K = 0`.
 FRR has no E08 Prop yet.
 
+**FRR update (52af967f4, rr/FaltingsTheorem7a.lean on gifted-allen):** FRR instantiated `frrE08_formal_self_pair_zero`
+(`faltingsTheorem7a`, `faltingsTheorem7a_of_balance`) and discharged `hA01` on their side (`faltingsTheorem7a_fibre_pair_zero`,
+via `𝔭^h = (π)` and M5b for constants). Remaining named inputs: A02 horizontal half (ours) and M5b balance (theirs).
+A02 consumer shape (hypothesis `hA02` of `faltingsTheorem7a_of_balance`):
+`∃ f : X.C₀.X.functionFieldˣ, ∀ p : RR.Prime X.C₀, (X.C₀.f p.1).asIdeal = ⊥ →
+  (frrCanonicalOmegaRel X.C X.regular X.dim).1 p = actualRRFiniteOrdDivisor X.C₀ X.regular f p`.
+
+**Proved (milestone A02H, A02 horizontal half):** `RequestProject/Deligne/FRR/A02Horizontal.lean` (imports `C01Serre.lean`).
+Receipt `verification/universal_weierstrass/RECEIPT_2026-10-31_A02H_horizontal.txt`, audit `Verification/DeligneA02HAudit.lean`,
+axioms [propext, Classical.choice, Quot.sound].
+- On a curve over a field `k` as a `P1Cover k` with `Ω : RR.P1C.OmegaData C` (`ω = L_{Ω.w}`):
+  `frrA02_h0_unit_pos [Nontrivial C.A0] : 0 < finrank k (ker (cech2 (C.L 1).r0 (C.L 1).r1))`;
+  `frrA02_genus_eq Ω (hdeg : C.degL Ω.w = 0) : h⁰(ω) = h⁰(O) ∧ h¹(O) = h⁰(O)`;
+  `frrA02_exists_omega_section [Nontrivial C.A0] Ω hdeg : ∃ s, cech2 (C.L Ω.w).r0 (C.L Ω.w).r1 s = 0 ∧ s ≠ 0`
+  (a nonzero section of ω when deg ω = 0; uses `frrC01_degL_omega` below).
+- On FRR's divisor shapes, degree `D.sum (fun p a => (a : ℝ) * deg p)` (definitionally FRR's `finiteGenericDegree deg D`):
+  `frrA02_eq_zero_of_effective`, `frrA02_horizontal_eq`, and
+  `frrA02_exists_principal ordDiv hinv horiz deg Kf hpos hvert hK g heff hord : ∃ f, ∀ p, horiz p → Kf p = ordDiv f p`.
+  `frrA02_degree_zero_of_genus_one pairKF m S hm hfr hgen : S = 0` (deg K_K = 0 from `actual_fibre_right` at t = 1 and
+  `FaltingsModuliHasGenus · 1` at one `w`, `m = w.mult ≠ 0`).
+- FRR instantiation recipe for `hA02`: `frrA02_exists_principal (actualRRFiniteOrdDivisor X.C₀ X.regular)
+  (actualRRFiniteOrdDivisor_inv X.C₀ X.regular) (fun p => (X.C₀.f p.1).asIdeal = ⊥) (RR.primeGenericDegree X.C₀ X.regular X.dim)
+  (frrCanonicalOmegaRel X.C X.regular X.dim).1 hpos (fun p hp => RR.primeGenericDegree_vertical _ _ _ p hp) hK g heff
+  (arakelovPrincipal_genericDegree X.C₀ X.regular X.dim g)`, with `hK` from `frrA02_degree_zero_of_genus_one` applied to
+  `actual_fibre_right … K w 1` and `hgen w` (any `w : InfinitePlace K`; `w.mult ≠ 0`). Not compiled here (closure too large).
+Still OPEN, inputs of `frrA02_exists_principal` (temporary scaffolding):
+- `g`, `heff`: a rational `g` with `K.1 p + ord_p g ≥ 0` at every horizontal `p`, i.e. a nonzero section of `O(K)|_{X_K}`.
+  On a `P1Cover` model this is `frrA02_exists_omega_section`. On FRR's actual `X_K` it needs (i) algebraic Serre duality on
+  `X_K` in both degrees (FRR's own `ArakelovAlgebraicSerreDualityRank` is the complex-fibre analogue and is unproved), or a
+  comparison of FRR's generic `HR` with a `P1Cover` Čech model, and (ii) H⁰(O(D)) = {g : D + div g ≥ 0} for FRR's `divisorSheaf`.
+- `hpos : ∀ p horizontal, 0 < RR.primeGenericDegree X.C₀ X.regular X.dim p` (not found on gifted-allen; it is the rank of
+  `originalSupportedUnitDetData` of the horizontal Cartier divisor, `primeGenericDegree_eq_unitRank`).
+
 ## wF1 · C01 (§5, p.410): genus(D) − 1 = ((D,D) + (D,ω))/(2 log q_v); no (−1)-curves — intersection part **PROVED** (C01C); adjunction OPEN
 
 **Proved (milestone C01C):** `RequestProject/Deligne/FRR/C01Core.lean`, over any `AdditiveIntersection`. Receipt
@@ -290,6 +323,25 @@ Proposed consumer shape (not compiled; FRR's closure is too large here): for a v
 (D, K) = deg(ω|_D)·log q_v for vertical D; coherent H⁰/H¹ of a vertical curve over κ(v); the adjunction
 ω_D ≅ (ω ⊗ O(D))|_D; and deg ω_D = −2χ(O_D) (duality on D).
 
+**Proved (milestone C01S, deg ω_D = −2χ(O_D) and H⁰/H¹ of a curve over κ(v)):** `RequestProject/Deligne/FRR/C01Serre.lean`.
+Receipt `verification/universal_weierstrass/RECEIPT_2026-10-31_C01S_degree_omega.txt`, audit `Verification/DeligneC01SAudit.lean`,
+axioms [propext, Classical.choice, Quot.sound]. The curve is a `P1Cover k` over a field (finite locally free over ℙ¹_k, two
+charts), ω_D the trace dual `L_{Ω.w}` (`RR.P1C.OmegaData C`), H⁰/H¹ the Čech `ker`/`coker` of `cech2`:
+- instances `frrC01_h0_finiteDimensional B`, `frrC01_h1_finiteDimensional B` (any `CBun k A0 A1`);
+- `frrC01_eulerChar_eq_finrank B : B.eulerChar = h⁰(B) − h¹(B)`;
+- `frrC01_degL_omega Ω : C.degL Ω.w = -2 * (C.L 1).eulerChar` (deg ω_D = −2χ(O_D), from `p1Cover_finrank_h1_unit_eq_h0_omega`
+  and `p1Cover_finrank_h0_unit_eq_h1_omega`);
+- `frrC01_riemannRoch Ω t : h⁰(L_t) − h⁰(L_{w t⁻¹}) = C.degL t + χ(O)`;
+- `frrC01_adjunction_of_p1Cover I Ω D K logq hdeg : I.pair D D + I.pair D K = -2 * χ(O_D) * logq` and
+  `frrC01_genus_of_p1Cover I Ω D K logq hq hdeg : h¹(O_D) − h⁰(O_D) = (I.pair D D + I.pair D K) / (2 * logq)`, from
+  `hdeg : I.pair D D + I.pair D K = (C.degL Ω.w : ℝ) * logq`.
+Still OPEN (temporary scaffolding `hdeg`): (D,K) = deg(ω|_D)·log q_v and (D,D) = deg(O(D)|_D)·log q_v for FRR's pairing
+(FRR's (D,D) is `actualRRVerticalSelfRestrictionDegree`, a native restriction degree on the actual scheme D); the adjunction
+ω_D ≅ (ω ⊗ O(D))|_D; and a `P1Cover` presentation of FRR's vertical prime D over κ(v) with `OmegaData` (every proper CM curve
+over a field is finite flat over ℙ¹, not formalized), identifying FRR's degree on D with `C.degL`. FRR closed the
+no-exceptional half on their side (52af967f4).
+Consumer shape (proposed): `(faltingsModuliPairing N X).pair D D + (faltingsModuliPairing N X).pair D K = −2·χ_{κ(v)}(O_D)·log q_v`.
+
 ## wF1 · handoff (end of session 3, 2026-10-31)
 
 Done in this session: E09N (node thickness), E08F (E08 on FRR's divisor type; hW discharged by FaltingsModuliHasGenus at
@@ -303,6 +355,16 @@ Next, in order:
    2g − 2, and adjunction on F_v (with F_v² = 0) gives deg(ω|_{F_v}) = 2g − 2. This needs the same duality input as C01.
 3. A02 at g = 1: a nonzero section of ω_{X_K} (h⁰ = g = 1) has divisor of degree 0, hence zero. So K_hor = div(f)_hor.
 4. E09: the scheme-level n-gon (see § E09 "Why (a'), the n-gon and (c) stay open").
+## wF1 · handoff (session 4, 2026-10-31)
+
+Done: C01S (deg ω_D = −2χ(O_D), finite-dimensional H⁰/H¹, Riemann–Roch on a `P1Cover` over a field; C01 `hadj` and genus
+formula reduced to `hdeg`), A02H (h⁰(ω) = h⁰(O) ≥ 1 at deg ω = 0 on a `P1Cover`; FRR-shaped `frrA02_exists_principal`).
+FRR (52af967f4) instantiated E08 and discharged `hA01`; C01's no-exceptional half is closed there.
+Open scaffolding: A02 `g`/`heff` (a section of O(K)|_{X_K} on FRR's actual generic fibre: needs algebraic Serre duality or a
+`P1Cover` comparison for FRR's `HR`) and `hpos` (0 < deg of a horizontal prime); C01 `hdeg` (adjunction on FRR's scheme D);
+M5b (FRR). Next: E09 (n-gon on the regular model from charts R[x,y]/(xy − ϖ), π_*ω free, gluing into
+`FaltingsMumfordInput`); nothing started.
+
 ## wF2 · Z08 (§8, p.421): `FaltingsZetaSubvarietyFiniteProjection` — PROVED
 
 (Section restored. It was dropped by commit 1376dfeef.)

@@ -29,6 +29,15 @@ dimension ≤ 2, a prime `P ≠ ⊥` and `a, b ≠ 0` outside `P`,
 `ℓ(O/(P+(a))) − ℓ(O/(P+(b))) = Σ_Q (ord_Q a − ord_Q b)·ℓ(O/(P+Q))` (`ord_Q = Ring.ord (O_Q)`); DVR bridge to `Ring.ord`.
 `ArakelovPrincipalFiniteNormFormula` is still open (R1, R2, R4 and the adapter; rows doc § wF2 · M5b).
 
+## Claude worker wF1, 2026-10-31: C01S and A02H (FRR rows C01, E08/A02)
+
+Proved (standard axioms; receipts `verification/universal_weierstrass/RECEIPT_2026-10-31_C01S_degree_omega.txt`,
+`RECEIPT_2026-10-31_A02H_horizontal.txt`; audits `Verification/DeligneC01SAudit.lean`, `DeligneA02HAudit.lean`).
+`Deligne/FRR/C01Serre.lean`: on a `P1Cover` over a field, `χ = h⁰ − h¹`, **deg ω = −2χ(O)** (`frrC01_degL_omega`), Riemann–Roch
+`h⁰(L) − h⁰(ω⊗L⁻¹) = deg L + χ(O)`; C01's adjunction identity and genus formula from `(D,D)+(D,K) = deg ω_D·log q_v` (open).
+`Deligne/FRR/A02Horizontal.lean`: deg ω = 0 ⇒ h⁰(ω) = h⁰(O) ≥ 1 (`frrA02_exists_omega_section`); `frrA02_exists_principal`
+in FRR's A02 shape from a rational section of O(K)|_{X_K} (open on FRR's actual X_K). Rows doc § E08, § C01, handoff session 4.
+
 ## Claude worker wF3 FRR3C, 2026-10-31: projectivity and weak Steinitz over Dedekind domains; torsion base change (X03, higher rank)
 
 Proved (axioms [propext, Classical.choice, Quot.sound]; receipt
