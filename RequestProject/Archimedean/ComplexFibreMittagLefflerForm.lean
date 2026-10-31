@@ -202,7 +202,7 @@ one chart integral, when `t` is the metric conjugate of `β`. -/
 theorem complexFibreMLChartForm_pairing
     (β : complexFibreOpenSmoothLineOneSubmodule C σ hSmooth O ⊤)
     (t : ComplexFibreComplementaryHolomorphicSections C σ hSmooth O)
-    (ht : ∀ j z, t.val j z = (H₀.weight j z : ℂ) *
+    (ht : ∀ j z, t.val j z = ((H₀).weight j z : ℂ) *
       conj (complexFibreOriginalFormCoefficient C σ hSmooth O β j z)) :
     complexFibreIntegratedFormPairing C σ hSmooth O P₀ H₀ β
         (complexFibreMLChartForm C σ hSmooth i ξ hξ hξc hξs) =
@@ -240,7 +240,13 @@ theorem complexFibreMLChartForm_pairing
     intro j
     have := complexFibreSupportedFormPairingDensity_integrable C σ hSmooth O P₀ H₀ β
       (complexFibreMLChartForm C σ hSmooth i ξ hξ hξc hξs) j
-    simpa only [hd] using this
+    have heq : (fun z : ℂ =>
+        (complexFibrePartitionChartWeight C σ hSmooth O P₀ j z : ℂ) * E j.val z) =
+        complexFibreSupportedFormPairingDensity C σ hSmooth O P₀ H₀ β
+          (complexFibreMLChartForm C σ hSmooth i ξ hξ hξc hξs) j :=
+      funext fun z => (hd j z).symm
+    rw [heq]
+    exact this
   rw [complexFibreIntegratedFormPairing]
   simp only [hd]
   rw [complexFibreSupportedDensity_partition_integral C σ hSmooth O P₀ i E hzero hrecv
