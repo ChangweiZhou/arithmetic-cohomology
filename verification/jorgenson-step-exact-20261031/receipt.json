@@ -1,0 +1,24 @@
+{
+ "slug": "step-exact",
+ "date": "20261031",
+ "base": "f9047f45a50e8307055760411c678653c43b5382",
+ "scope": "StepExactLoops and StepExact from the gluing lemma; syncTower3' needing only StepResiduals.",
+ "hypotheses": "None.",
+ "audit_command": "lake env lean Verification/JorgensonStepExactAudit.lean",
+ "sources": {
+  "RequestProject/Jorgenson/Degeneration/TowerFay3Exact.lean": "0a0be857c4c92f45599686d65e630cf90f55e42161b70941bba90dacfa3d8e27",
+  "Verification/JorgensonStepExactAudit.lean": "bc2911c729881c2e352c98870f0a71e6f16d3c8d6668a1efbec0ca517071425e"
+ },
+ "axiom_gate": {
+  "gate": "listed_axiom_receipts",
+  "expected_count": 5,
+  "observed_count": 5,
+  "missing": {},
+  "unexpected": {},
+  "violations": [],
+  "lean_errors": false,
+  "passed": true,
+  "scope": "Only declarations explicitly listed in the audit source."
+ },
+ "passed": true
+}
