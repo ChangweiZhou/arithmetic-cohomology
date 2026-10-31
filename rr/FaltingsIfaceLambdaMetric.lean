@@ -1,4 +1,5 @@
 import FaltingsRRActualNumericalInfinity
+import FaltingsRRVerticalFixedHeadIncrement
 
 /-! # d3. The λ metric interface, with its instance (Λ lane, M0(c))
 
@@ -108,6 +109,8 @@ variable (w : InfinitePlace K)
   (hCw : PreconnectedSpace (ComplexRationalPoint C w.embedding))
 local notation "PK" => FiniteSignedNormCore.actualRRNormPacket C w.embedding
 
+run_cmd Lean.logInfo "MARK faltingsLambdaTail_cons"
+
 /-- The two literal sheaf equations of the fold (cheap, by `rfl`). -/
 theorem faltingsLambdaTail_cons (d : Prime →₀ ℤ) (p : Prime) (ps : List Prime) :
     Tail[d,p :: ps] = sheafTensor ((lambdaLines% actualRRIntegerPrimeSheaf) C hregular hdim p (d p))
@@ -120,6 +123,8 @@ theorem faltingsLambdaIntegerPrime_ofNat (p : Prime) (n : ℕ) :
 theorem faltingsLambdaIntegerPrime_negSucc (p : Prime) (n : ℕ) :
     (lambdaLines% actualRRIntegerPrimeSheaf) C hregular hdim p (Int.negSucc n) =
       (lambdaLines% actualRRPrimePower) C hregular hdim p false (n + 1) := rfl
+
+run_cmd Lean.logInfo "MARK faltingsLambdaPowerTailNorm"
 
 /-- The signed power insertion of a horizontal prime p with integer coefficient z
 in front of the word ps: the |z|-fold point insertion `actualRRHorizontalPowerTailNorm`.
@@ -140,6 +145,8 @@ def faltingsLambdaPowerTailNorm (p : Prime) (hp : (C.f p.1).asIdeal = ⊥)
       (FiniteSignedHorizontalNorm.actualRRHorizontalPowerTailNorm C w.embedding
         hSmooth Pw Aw hCw hregular hdim p hp false d ps η (n + 1))
 
+run_cmd Lean.logInfo "MARK faltingsLambdaSignedPowerNorm"
+
 /-- (iii) for a horizontal prime p in front of the word ps, with its coefficient d_p:
 `faltingsLambdaPowerTailNorm` at z = d_p, on the cons carrier Tail[d, p :: ps]. -/
 def faltingsLambdaSignedPowerNorm (p : Prime) (hp : (C.f p.1).asIdeal = ⊥)
@@ -149,15 +156,8 @@ def faltingsLambdaSignedPowerNorm (p : Prime) (hp : (C.f p.1).asIdeal = ⊥)
     (faltingsLambdaTail_cons C hregular hdim d p ps)).mpr
     (faltingsLambdaPowerTailNorm C hregular hdim hSmooth w Pw Aw hCw p hp d ps η (d p))
 
-/-- (iii) for a vertical prime p in front of the word ps: transport along the actual
-vertical cons iso O(V)_w ≅ O. -/
-def faltingsLambdaVerticalStep (d : Prime →₀ ℤ) (p : Prime) (hp : (C.f p.1).asIdeal ≠ ⊥)
-    (ps : List Prime) (η : PK (complexLine C w.embedding (Tail[d,ps]))) :
-    PK (complexLine C w.embedding (Tail[d,p :: ps])) :=
-  FiniteSignedNormCore.actualRRPullNorm C w.embedding
-    (determinantEquiv (baseHom (complexFibreMap C w.embedding))
-      ((lambdaHead% actualRRFiniteSheafList_vertical_consPullbackIso)
-        C hregular hdim w.embedding d p hp ps)) η
+
+run_cmd Lean.logInfo "MARK FaltingsLambdaMetric"
 
 /-- **d3.** A metric on λ(O(D)) = det RΓ(X_w, O(D)) at the place w, built by
 insertion from the base norm `ν0` on λ(O_X), in the FIXED-WORD form (see the
@@ -176,8 +176,12 @@ structure FaltingsLambdaMetric (ν0 : PK (complexLine C w.embedding
   insertH : ∀ (d : Prime →₀ ℤ) (p : Prime) (ps : List Prime) (hp : (C.f p.1).asIdeal = ⊥),
     word d (p :: ps) = faltingsLambdaSignedPowerNorm C hregular hdim hSmooth w Pw Aw hCw
       p hp d ps (word d ps)
-  insertV : ∀ (d : Prime →₀ ℤ) (p : Prime) (ps : List Prime) (hp : (C.f p.1).asIdeal ≠ ⊥),
-    word d (p :: ps) = faltingsLambdaVerticalStep C hregular hdim w d p hp ps (word d ps)
+  insertV : ∀ (d : Prime →₀ ℤ) (p : Prime) (ps : List Prime) (hp : (C.f p.1).asIdeal ≠ ⊥)
+      (t : pointLambda C w.embedding (complexLine C w.embedding (Tail[d,p :: ps]))),
+    (word d (p :: ps)).val t = (word d ps).val
+      (determinantEquiv (baseHom (complexFibreMap C w.embedding))
+        ((lambdaHead% actualRRFiniteSheafList_vertical_consPullbackIso)
+          C hregular hdim w.embedding d p hp ps) t)
   N : ∀ D : Divisor, pointLambda C w.embedding (complexLine C w.embedding (ODiv D)) → ℝ
   fixedWord : ∀ (d : Prime →₀ ℤ) x, N (d, 0) x = (word d d.support.toList).val x
   scale : ∀ (d : Prime →₀ ℤ) (r : InfinitePlace K → ℝ) x,
@@ -185,6 +189,8 @@ structure FaltingsLambdaMetric (ν0 : PK (complexLine C w.embedding
 
 namespace FaltingsLambdaMetric
 variable {C hregular hdim hSmooth w Pw Aw hCw}
+
+run_cmd Lean.logInfo "MARK word_eq"
 
 /-- The words are determined by the base norm. -/
 theorem word_eq {ν0 : PK (complexLine C w.embedding (SheafOfModules.unit C.X.ringCatSheaf))}
@@ -196,7 +202,9 @@ theorem word_eq {ν0 : PK (complexLine C w.embedding (SheafOfModules.unit C.X.ri
   | cons p ps ih =>
       by_cases hp : (C.f p.1).asIdeal = ⊥
       · rw [S.insertH d p ps hp, S'.insertH d p ps hp, ih]
-      · rw [S.insertV d p ps hp, S'.insertV d p ps hp, ih]
+      · exact Subtype.ext (funext fun t => by rw [S.insertV d p ps hp t, S'.insertV d p ps hp t, ih])
+
+run_cmd Lean.logInfo "MARK N_eq_word"
 
 /-- `N` is the fixed-word fold, scaled at w. -/
 theorem N_eq_word {ν0 : PK (complexLine C w.embedding (SheafOfModules.unit C.X.ringCatSheaf))}
@@ -204,6 +212,8 @@ theorem N_eq_word {ν0 : PK (complexLine C w.embedding (SheafOfModules.unit C.X.
     (d : Prime →₀ ℤ) (r : InfinitePlace K → ℝ) (x) :
     S.N (d, r) x = Real.exp (-r w * χgeom (d, r)) * (S.word d d.support.toList).val x := by
   rw [S.scale, S.fixedWord]
+
+run_cmd Lean.logInfo "MARK scale_fibre"
 
 /-- The roadmap form of (ii): adding t·F_v multiplies the norm at w by
 exp(−[v = w]·t·χgeom). -/
@@ -217,6 +227,8 @@ theorem scale_fibre {ν0 : PK (complexLine C w.embedding (SheafOfModules.unit C.
   rw [hχ, ← mul_assoc, ← Real.exp_add]
   congr 2
   ring
+
+run_cmd Lean.logInfo "MARK base_eq"
 
 /-- `N 0` recovers the base norm. -/
 theorem base_eq {ν0 ν0' : PK (complexLine C w.embedding (SheafOfModules.unit C.X.ringCatSheaf))}
@@ -234,6 +246,8 @@ theorem base_eq {ν0 ν0' : PK (complexLine C w.embedding (SheafOfModules.unit C
     rw [S.nil, S'.nil] at hl
     exact Subtype.ext (funext hl)
   exact key _ (by rw [Finsupp.support_zero, Finset.toList_empty]) h1
+
+run_cmd Lean.logInfo "MARK unique"
 
 /-- **Uniqueness** (roadmap `unique`): two metrics with the same norm on λ(O) at
 D = 0 coincide on every λ(O(D)). -/
@@ -265,40 +279,79 @@ variable
 local notation "fold" w:arg => (lambdaFold% actualRRFiniteSignedNormList) C (NumberField.InfinitePlace.embedding w) hSmooth
   (P w) (A w) (hConnected w) hregular hdim (ν0 w) (hν0Hom w) (hν0Pos w)
 
+run_cmd Lean.logInfo "MARK faltingsLambdaBasePacket"
+
 /-- The base packet of the fold at w. -/
 abbrev faltingsLambdaBasePacket (w : InfinitePlace K) :
     FiniteSignedNormCore.actualRRNormPacket C w.embedding
       (complexLine C w.embedding (SheafOfModules.unit C.X.ringCatSheaf)) :=
   ⟨ν0 w, hν0Hom w, hν0Pos w⟩
 
+run_cmd Lean.logInfo "MARK faltingsLambdaFold_nil"
+
 theorem faltingsLambdaFold_nil (w : InfinitePlace K) (d : Prime →₀ ℤ) :
     ((fold w) d []).val = (faltingsLambdaBasePacket C ν0 hν0Hom hν0Pos w).val := rfl
+
+run_cmd Lean.logInfo "MARK faltingsLambdaFold_insertH"
 
 theorem faltingsLambdaFold_insertH (w : InfinitePlace K) (d : Prime →₀ ℤ) (p : Prime)
     (ps : List Prime) (hp : (C.f p.1).asIdeal = ⊥) :
     (fold w) d (p :: ps) = faltingsLambdaSignedPowerNorm C hregular hdim hSmooth w (P w) (A w)
       (hConnected w) p hp d ps ((fold w) d ps) := by
-  simp only [(lambdaFold% actualRRFiniteSignedNormList.eq_2), dif_pos hp]
+  rw [(lambdaFold% actualRRFiniteSignedNormList.eq_2)]
+  dsimp only
+  rw [dif_pos hp]
   split
   · rename_i m heq
     refine eq_of_heq ((faltingsLambda_mpr_heq _ _).trans ?_)
     refine HEq.symm ((faltingsLambda_mpr_heq _ _).trans ?_)
     refine (faltingsLambda_congr_heq (fun z => faltingsLambdaPowerTailNorm C hregular hdim
       hSmooth w (P w) (A w) (hConnected w) p hp d ps ((fold w) d ps) z) heq).trans ?_
-    exact faltingsLambda_mpr_heq _ _
+    exact faltingsLambda_mpr_heq (congrArg (fun M => FiniteSignedNormCore.actualRRNormPacket C
+      w.embedding (complexLine C w.embedding (sheafTensor M (Tail[d,ps]))))
+      (faltingsLambdaIntegerPrime_ofNat C hregular hdim p m)) _
   · rename_i m heq
     refine eq_of_heq ((faltingsLambda_mpr_heq _ _).trans ?_)
     refine HEq.symm ((faltingsLambda_mpr_heq _ _).trans ?_)
     refine (faltingsLambda_congr_heq (fun z => faltingsLambdaPowerTailNorm C hregular hdim
       hSmooth w (P w) (A w) (hConnected w) p hp d ps ((fold w) d ps) z) heq).trans ?_
-    exact faltingsLambda_mpr_heq _ _
+    exact faltingsLambda_mpr_heq (congrArg (fun M => FiniteSignedNormCore.actualRRNormPacket C
+      w.embedding (complexLine C w.embedding (sheafTensor M (Tail[d,ps]))))
+      (faltingsLambdaIntegerPrime_negSucc C hregular hdim p m)) _
+
+run_cmd Lean.logInfo "MARK faltingsLambdaFold_insertV"
 
 theorem faltingsLambdaFold_insertV (w : InfinitePlace K) (d : Prime →₀ ℤ) (p : Prime)
-    (ps : List Prime) (hp : (C.f p.1).asIdeal ≠ ⊥) :
-    (fold w) d (p :: ps) =
-      faltingsLambdaVerticalStep C hregular hdim w d p hp ps ((fold w) d ps) := by
-  simp only [(lambdaFold% actualRRFiniteSignedNormList.eq_2), dif_neg hp]
+    (ps : List Prime) (hp : (C.f p.1).asIdeal ≠ ⊥)
+    (t : pointLambda C w.embedding (complexLine C w.embedding (Tail[d,p :: ps]))) :
+    ((fold w) d (p :: ps)).val t = ((fold w) d ps).val
+      (determinantEquiv (baseHom (complexFibreMap C w.embedding))
+        ((lambdaHead% actualRRFiniteSheafList_vertical_consPullbackIso)
+          C hregular hdim w.embedding d p hp ps) t) :=
+  actualRRFixedVerticalHeadNorm_readback C hregular hdim hSmooth P A hConnected
+    ν0 hν0Hom hν0Pos d ps p hp w t
+
+run_cmd Lean.logInfo "MARK faltingsLambdaFold_fixedWord"
+
+theorem faltingsLambdaFold_fixedWord (w : InfinitePlace K) (d : Prime →₀ ℤ) (x) :
+    actualRRGreenLambdaNorm C hregular hdim hSmooth P A hConnected ν0 hν0Hom hν0Pos (d, 0) w x =
+      ((fold w) d d.support.toList).val x := by
+  show Real.exp (-(0 : InfinitePlace K → ℝ) w * _) * _ = _
+  rw [Pi.zero_apply, neg_zero, zero_mul, Real.exp_zero, one_mul]
   rfl
+
+run_cmd Lean.logInfo "MARK faltingsLambdaFold_scale"
+
+theorem faltingsLambdaFold_scale (w : InfinitePlace K) (d : Prime →₀ ℤ)
+    (r : InfinitePlace K → ℝ) (x) :
+    actualRRGreenLambdaNorm C hregular hdim hSmooth P A hConnected ν0 hν0Hom hν0Pos (d, r) w x =
+      Real.exp (-r w * χgeom (d, r)) *
+        actualRRGreenLambdaNorm C hregular hdim hSmooth P A hConnected ν0 hν0Hom hν0Pos (d, 0) w x := by
+  show _ = _ * (Real.exp (-(0 : InfinitePlace K → ℝ) w * _) * _)
+  rw [Pi.zero_apply, neg_zero, zero_mul, Real.exp_zero, one_mul]
+  rfl
+
+run_cmd Lean.logInfo "MARK faltingsLambdaFoldMetric"
 
 /-- **Instance of d3**: the signed insertion fold for the fixed word, scaled at
 infinity: `N = actualRRGreenLambdaNorm`. -/
@@ -310,12 +363,11 @@ def faltingsLambdaFoldMetric (w : InfinitePlace K) :
   insertH := faltingsLambdaFold_insertH C hregular hdim hSmooth P A hConnected ν0 hν0Hom hν0Pos w
   insertV := faltingsLambdaFold_insertV C hregular hdim hSmooth P A hConnected ν0 hν0Hom hν0Pos w
   N D := actualRRGreenLambdaNorm C hregular hdim hSmooth P A hConnected ν0 hν0Hom hν0Pos D w
-  fixedWord d x := by
-    unfold actualRRGreenLambdaNorm actualRRFiniteSignedNorm
-    simp only [Pi.zero_apply, neg_zero, zero_mul, Real.exp_zero, one_mul]
-  scale d r x := by
-    unfold actualRRGreenLambdaNorm
-    simp only [Pi.zero_apply, neg_zero, zero_mul, Real.exp_zero, one_mul]
+  fixedWord := faltingsLambdaFold_fixedWord C hregular hdim hSmooth P A hConnected
+    ν0 hν0Hom hν0Pos w
+  scale := faltingsLambdaFold_scale C hregular hdim hSmooth P A hConnected ν0 hν0Hom hν0Pos w
+
+run_cmd Lean.logInfo "MARK faltingsLambdaFoldMetric_haarChi"
 
 /-- The χ of `faltingsRiemannRoch` is the Haar χ of the d3 instance. -/
 theorem faltingsLambdaFoldMetric_haarChi (D : Divisor) :

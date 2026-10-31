@@ -21,12 +21,13 @@ Instantiated here (no `sorry`, no new axiom):
 * `ν0`: the ℓ¹ norm in a chosen basis (`basisL1Norm`), positive and homogeneous.
 * `omega_rel := -2·[∞]`, with `∞ = [0:1]` the generic point of the ∞-section `X₀ = 0`.
 * `σ`: an arbitrary complex embedding.
+* `hGI` (`curve_geometricallyIrreducible`): both charts base change to `𝔸¹_L`, and they meet.
+* `O(-1) ⊗ O(-1) ≅ O(-2)` (`p1TwistTensorIso`), from the existing `chartTensorIso`.
 
-Left as explicit hypotheses of `faltingsRiemannRoch_P1_of_GI_of_infinityIdeal`:
-* `hGI`: geometric irreducibility of the generic fibre;
-* `hIdeal : O(-[∞]) ≅ O(-1)` (the ideal sheaf of the closure of `∞`);
-* `hTensor : O(-1) ⊗ O(-1) ≅ O(-2)` for the sheaf tensor product.
-`eOmega` is built from `hIdeal`, `hTensor` and `omegaAdjIso : omegaAdj ≅ O(-2)`.
+Left open, as the single explicit hypothesis of `faltingsRiemannRoch_P1_of_infinityIdeal`:
+* `InfinityIdealObstruction K := O(-[∞]) ≅ O(-1)` (ideal sheaf of the closure of `∞` vs. the
+  glued twist). `eOmega` is built from it, `p1TwistTensorIso` and `omegaAdjIso`.
+`faltingsRiemannRoch_P1_of_eOmega` takes `eOmega` itself as its only hypothesis.
 -/
 
 noncomputable section
@@ -984,6 +985,27 @@ theorem curve_geometricallyIrreducible :
 end CurveGeomIrred
 
 
+section Tensor
+
+/-- `O(a) ⊗ O(b) ≅ O(c)`, `c = a + b`, on `ℙᴺ` for the sheaf tensor product (existing
+`chartTensorIso`). -/
+def pnTwistTensorIso (R : Type) [CommRing R] (N : ℕ) (a b c : ℤ) (hc : a + b = c) :
+    sheafTensor (PNTwist R N a) (PNTwist R N b) ≅ PNTwist R N c :=
+  chartTensorIso (g := coordinatePowerCocycle R N a) (g' := coordinatePowerCocycle R N b)
+    (g'' := coordinatePowerCocycle R N c)
+    (fun i j => by
+      simp only [coordinatePowerCocycle]
+      rw [← hc, zpow_add, Units.val_mul])
+    (standardOpen_covers R N)
+
+/-- `hTensor`: `O(-1) ⊗ O(-1) ≅ O(-2)` on ℙ¹ for the sheaf tensor product. -/
+def p1TwistTensorIso (R : Type) [CommRing R] :
+    sheafTensor (P1Twist R (-1)) (P1Twist R (-1)) ≅ P1Twist R (-2) :=
+  (sheafTensorIso (X := space R 1) (PNTwist_p1_iso R (-1)).symm (PNTwist_p1_iso R (-1)).symm ≪≫
+    pnTwistTensorIso R 1 (-1) (-1) (-2) (by norm_num)) ≪≫ PNTwist_p1_iso R (-2)
+
+end Tensor
+
 section Final
 variable (K : Type) [Field K] [NumberField K]
 
@@ -1071,46 +1093,71 @@ theorem omegaRel_sheaf_eq :
   rw [show (omegaRel K).1 (infinityPrime K) = -2 from Finsupp.single_eq_same]
   rfl
 
-/-- `eOmega`, built from `O(-[∞]) ≅ O(-1)`, `O(-1) ⊗ O(-1) ≅ O(-2)` and
-`omegaAdj ≅ O(-2)`. -/
-def eOmega
-    (hIdeal : infinityIdeal K ≅ P1Twist (𝓞 K) (-1))
-    (hTensor : sheafTensor (P1Twist (𝓞 K) (-1)) (P1Twist (𝓞 K) (-1)) ≅ P1Twist (𝓞 K) (-2)) :
+/-- **The open M1 obstruction**, as a named statement: an isomorphism between `O(-[∞])`,
+the ideal sheaf of the closure of `∞` (the kernel of `O → i_* O_{closure ∞}`), and the glued
+twist `O(-1)`. Inhabiting this type completes the ℙ¹ instance of `faltingsRiemannRoch`
+(`faltingsRiemannRoch_P1_of_infinityIdeal`). -/
+abbrev InfinityIdealObstruction : Type :=
+  infinityIdeal K ≅ P1Twist (𝓞 K) (-1)
+
+/-- `eOmega`, built from `O(-[∞]) ≅ O(-1)`, the proved `O(-1) ⊗ O(-1) ≅ O(-2)`
+(`p1TwistTensorIso`) and the proved `omegaAdj ≅ O(-2)` (`omegaAdjIso`). -/
+def eOmega (hIdeal : InfinityIdealObstruction K) :
     (frLines% actualRRDivisorSheaf) C₀ (curve_regular K) (curve_dim K) (omegaRel K) ≅
       omegaAdj (curve K) :=
   eqToIso (omegaRel_sheaf_eq K) ≪≫ sheafTensorRightUnitIso _ ≪≫
-    sheafTensorIso hIdeal (sheafTensorRightUnitIso _ ≪≫ hIdeal) ≪≫ hTensor ≪≫
+    sheafTensorIso hIdeal (sheafTensorRightUnitIso _ ≪≫ hIdeal) ≪≫ p1TwistTensorIso (𝓞 K) ≪≫
       (omegaAdjIso K).symm
 
-/-- **Partial instantiation of `faltingsRiemannRoch` on ℙ¹ over `𝓞 K`.** Every hypothesis
-of `faltingsRiemannRoch` is instantiated except the three explicit hypotheses:
-`hGI` (geometrically irreducible generic fibre), `hIdeal : O(-[∞]) ≅ O(-1)` and
-`hTensor : O(-1) ⊗ O(-1) ≅ O(-2)`; `eOmega` is built from the last two. -/
-theorem faltingsRiemannRoch_P1_of_GI_of_infinityIdeal
-    (hGI : GeometricallyIrreducible (genericFibreMap C₀))
-    (hIdeal : infinityIdeal K ≅ P1Twist (𝓞 K) (-1))
-    (hTensor : sheafTensor (P1Twist (𝓞 K) (-1)) (P1Twist (𝓞 K) (-1)) ≅ P1Twist (𝓞 K) (-2))
+/-- The connectedness input of `faltingsRiemannRoch`, from `hSmooth` and `hGI`. -/
+theorem curve_connected (w : InfinitePlace K) :
+    PreconnectedSpace (ComplexRationalPoint C₀ w.embedding) :=
+  complexRationalPoint_preconnected C₀ w.embedding (curve_genericSmooth K)
+    (curve_geometricallyIrreducible K)
+
+/-- **Partial instantiation of `faltingsRiemannRoch` on ℙ¹ over `𝓞 K`.** Every hypothesis of
+`faltingsRiemannRoch` is instantiated (`IsIntegral`, `hregular`, `hdim`, `hSmooth`, `P`, `A`,
+`ν0`, `hν0Hom`, `hν0Pos`, `omega_rel := -2·[∞]`, `σ`, `hGI`); `eOmega` is built from the single
+explicit hypothesis `hIdeal : InfinityIdealObstruction K`, i.e. `O(-[∞]) ≅ O(-1)`, together
+with the proved `O(-1) ⊗ O(-1) ≅ O(-2)` and `omegaAdj ≅ O(-2)`. -/
+theorem faltingsRiemannRoch_P1_of_infinityIdeal (hIdeal : InfinityIdealObstruction K)
     (D : (frLines% actualRRDivisor) C₀) :
     actualRRGreenHaarChi C₀ (curve_regular K) (curve_dim K) (curve_genericSmooth K)
-        (partition K) (areaDensity K)
-        (fun w => complexRationalPoint_preconnected C₀ w.embedding (curve_genericSmooth K) hGI)
+        (partition K) (areaDensity K) (curve_connected K)
         (nu0 K) (nu0_hom K) (nu0_pos K) D =
       ((actualRRIntersection C₀ (curve_regular K) (curve_dim K) (curve_genericSmooth K)
-          (partition K) (areaDensity K)
-          (fun w => complexRationalPoint_preconnected C₀ w.embedding (curve_genericSmooth K)
-            hGI)).pair D D -
+          (partition K) (areaDensity K) (curve_connected K)).pair D D -
         actualRRLineBundleCanonicalPairing (curve K) (curve_regular K) (curve_dim K)
-          (curve_genericSmooth K) (partition K) (areaDensity K)
-          (fun w => complexRationalPoint_preconnected C₀ w.embedding (curve_genericSmooth K)
-            hGI)
-          (omegaRel K) (eOmega K hIdeal hTensor) D) / 2 +
+          (curve_genericSmooth K) (partition K) (areaDensity K) (curve_connected K)
+          (omegaRel K) (eOmega K hIdeal) D) / 2 +
       actualRRGreenHaarChi C₀ (curve_regular K) (curve_dim K) (curve_genericSmooth K)
-        (partition K) (areaDensity K)
-        (fun w => complexRationalPoint_preconnected C₀ w.embedding (curve_genericSmooth K) hGI)
+        (partition K) (areaDensity K) (curve_connected K)
         (nu0 K) (nu0_hom K) (nu0_pos K) 0 :=
   faltingsRiemannRoch (curve K) (curve_regular K) (curve_dim K) (curve_genericSmooth K)
     (partition K) (areaDensity K) (nu0 K) (nu0_hom K) (nu0_pos K) (omegaRel K)
-    (eOmega K hIdeal hTensor) (sigma K) hGI D
+    (eOmega K hIdeal) (sigma K) (curve_geometricallyIrreducible K) D
+
+/-- **Joint satisfiability of the hypotheses of `faltingsRiemannRoch`, up to `eOmega`**:
+for ℙ¹ over `𝓞 K` every hypothesis except `eOmega` has an inhabitant, and any
+`eOmega : O(-2·[∞]) ≅ omegaAdj` (e.g. `eOmega K hIdeal`) completes the instance. -/
+theorem faltingsRiemannRoch_P1_of_eOmega
+    (eOm : (frLines% actualRRDivisorSheaf) C₀ (curve_regular K) (curve_dim K) (omegaRel K) ≅
+      omegaAdj (curve K))
+    (D : (frLines% actualRRDivisor) C₀) :
+    actualRRGreenHaarChi C₀ (curve_regular K) (curve_dim K) (curve_genericSmooth K)
+        (partition K) (areaDensity K) (curve_connected K)
+        (nu0 K) (nu0_hom K) (nu0_pos K) D =
+      ((actualRRIntersection C₀ (curve_regular K) (curve_dim K) (curve_genericSmooth K)
+          (partition K) (areaDensity K) (curve_connected K)).pair D D -
+        actualRRLineBundleCanonicalPairing (curve K) (curve_regular K) (curve_dim K)
+          (curve_genericSmooth K) (partition K) (areaDensity K) (curve_connected K)
+          (omegaRel K) eOm D) / 2 +
+      actualRRGreenHaarChi C₀ (curve_regular K) (curve_dim K) (curve_genericSmooth K)
+        (partition K) (areaDensity K) (curve_connected K)
+        (nu0 K) (nu0_hom K) (nu0_pos K) 0 :=
+  faltingsRiemannRoch (curve K) (curve_regular K) (curve_dim K) (curve_genericSmooth K)
+    (partition K) (areaDensity K) (nu0 K) (nu0_hom K) (nu0_pos K) (omegaRel K)
+    eOm (sigma K) (curve_geometricallyIrreducible K) D
 
 end Final
 
