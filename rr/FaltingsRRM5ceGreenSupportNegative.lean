@@ -525,6 +525,80 @@ theorem m5ce_negativeNorm_continuousAt_support
   · intro q hqy
     exact complexFibreMultiplicativeGreen_pos C₀ w.embedding hSmooth P A hConnected _ _ hqy
 
+/-- **The negative factor away from `p_σ`** (horizontal or vertical `p`). -/
+theorem m5ce_negativeNorm_continuousAt_away (p : RR.Prime C.toProjectiveFlatRelativeCurve)
+    (y : ComplexRationalPoint C₀ w.embedding)
+    (hy : m5ceAway C₀ hregular hdim w.embedding p y)
+    (U : C.X.Opens) (hyU : RR.arakelovComplexPointCenter C₀ w.embedding y ∈ U)
+    (s : Γ(RR.primeNegative C₀ p, U)) :
+    ContinuousAt (m5ceDatumNorm C₀ w.embedding (RR.primeNegative C₀ p)
+      (fun q => RR.primeNegativePointGreenDatum C₀ hregular hdim w.embedding hSmooth P A
+        hConnected p q) U s) y := by
+  haveI : T2Space (ComplexRationalPoint C₀ w.embedding) :=
+    complexRationalPoint_t2Space C₀ w.embedding
+  -- nearby points are away
+  have hev : ∀ᶠ q in 𝓝 y, m5ceAway C₀ hregular hdim w.embedding p q := by
+    by_cases hp : (C.f p.1).asIdeal = ⊥
+    · let Z : Finset (ComplexRationalPoint C₀ w.embedding) :=
+        Finset.univ.image (RR.horizontalOrderedPoint C₀ hregular hdim w.embedding p hp)
+      have hyZ : y ∈ ((Z : Set (ComplexRationalPoint C₀ w.embedding))ᶜ) := fun h => by
+        obtain ⟨k, -, hk⟩ := Finset.mem_image.mp (Finset.mem_coe.mp h)
+        exact hy hp k hk
+      filter_upwards [Z.finite_toSet.isClosed.isOpen_compl.mem_nhds hyZ] with q hq
+      intro hp' k hk
+      exact hq (Finset.mem_coe.mpr (Finset.mem_image.mpr ⟨k, Finset.mem_univ _, hk⟩))
+    · exact Eventually.of_forall fun q hp' => absurd hp' hp
+  set f := (complexFibreι C₀ w.embedding).app U
+    ((immersionIdealInclusion (RR.primeImmersion C₀ p)).app U s) with hf
+  have hyV : y.val default ∈ complexFibreι C₀ w.embedding ⁻¹ᵁ U :=
+    (RR.arakelovCenter_mem_iff C₀ w.embedding y U).mpr hyU
+  have hUo : IsOpen {q : ComplexRationalPoint C₀ w.embedding |
+      q.val default ∈ complexFibreι C₀ w.embedding ⁻¹ᵁ U} :=
+    complexRationalPoint_isOpen_preimage_open C₀ w.embedding _
+  have hcoefc : ContinuousAt (m5ceNegCoef C₀ hregular hdim w.embedding hSmooth P A hConnected p) y ∧
+      m5ceNegCoef C₀ hregular hdim w.embedding hSmooth P A hConnected p y ≠ 0 := by
+    unfold m5ceNegCoef
+    by_cases hp : (C.f p.1).asIdeal = ⊥
+    · simp only [dif_pos hp]
+      refine ⟨tendsto_finset_prod _ fun k _ => (complexFibreMultiplicativeGreen_continuous C₀
+        w.embedding hSmooth P A hConnected _).continuousAt, (Finset.prod_pos fun k _ => ?_).ne'⟩
+      exact complexFibreMultiplicativeGreen_pos C₀ w.embedding hSmooth P A hConnected _ _
+        (fun h => hy hp k h.symm)
+    · simp only [dif_neg hp]
+      exact ⟨continuousAt_const, one_ne_zero⟩
+  have hF : ContinuousAt (fun q => ‖RR.m5cePointEval (complexFibreι C₀ w.embedding ⁻¹ᵁ U) f q‖ /
+      m5ceNegCoef C₀ hregular hdim w.embedding hSmooth P A hConnected p q) y :=
+    (m5ce_pointEval_continuousAt C₀ w.embedding hSmooth _ f y hyV).norm.div hcoefc.1 hcoefc.2
+  refine hF.congr ?_
+  filter_upwards [hev, hUo.mem_nhds hyV] with q hq hqV
+  have hqU' := (RR.arakelovCenter_mem_iff C₀ w.embedding q U).mp hqV
+  have hU := m5ce_range_of_center C₀ w.embedding U q hqU'
+  rw [m5ceDatumNorm_of_mem C₀ w.embedding _ _ U s q hqU' hU,
+    m5ce_negativeCoordinate_pointSection C₀ hregular hdim w.embedding hSmooth P A hConnected p q U
+      hU hq s,
+    m5ce_negativeCoef_away C₀ hregular hdim w.embedding hSmooth P A hConnected p q hq,
+    RR.m5cePointEval_of_mem _ _ q hqV hU]
+
+/-- **The Green norm of `I_p` is continuous**: for every prime `p`, every point `y` and every
+section `s` of `I_p` near the centre of `y`, the Green norm of its point values is continuous
+at `y`. -/
+theorem m5ce_negativeNorm_continuousAt (p : RR.Prime C.toProjectiveFlatRelativeCurve)
+    (y : ComplexRationalPoint C₀ w.embedding)
+    (U : C.X.Opens) (hyU : RR.arakelovComplexPointCenter C₀ w.embedding y ∈ U)
+    (s : Γ(RR.primeNegative C₀ p, U)) :
+    ContinuousAt (m5ceDatumNorm C₀ w.embedding (RR.primeNegative C₀ p)
+      (fun q => RR.primeNegativePointGreenDatum C₀ hregular hdim w.embedding hSmooth P A
+        hConnected p q) U s) y := by
+  by_cases h : ∃ (hp : (C.f p.1).asIdeal = ⊥) (j : RR.HorizontalSupportIndex C₀ hregular hdim
+      w.embedding p hp), RR.horizontalOrderedPoint C₀ hregular hdim w.embedding p hp j = y
+  · obtain ⟨hp, j, rfl⟩ := h
+    exact m5ce_negativeNorm_continuousAt_support C hregular hdim hSmooth w P A hConnected p hp j
+      U hyU s
+  · exact m5ce_negativeNorm_continuousAt_away C hregular hdim hSmooth w P A hConnected p y
+      (fun hp j hj => h ⟨hp, j, hj⟩) U hyU s
+
 end Support
 
 end ArithCoh.Faltings.RiemannRochConstruction
+
+#print axioms ArithCoh.Faltings.RiemannRochConstruction.m5ce_negativeNorm_continuousAt

@@ -24,7 +24,51 @@ import FaltingsArakelovAlgebraicMeromorphicCurrent
 Note: for `μ_A(X_w) ≠ 1` the literal `ArakelovOmegaRelGreenAdmissible` is not the Green
 curvature (that is `deg/V`, `m5ce_greenFrame_admissibleOn`); it is only used at `μ_Ar`.
 -/
-/-! # CONTINUATION NOTE — UPDATE 2 (latest; supersedes everything below)
+/-! # CONTINUATION NOTE — UPDATE 3 (latest; supersedes UPDATE 2's item (N))
+
+(N) is DONE in `rr/FaltingsRRM5ceGreenSupportNegative.lean` (built, 33 s, root added, axioms standard):
+* `m5ce_supportGreen_factor` (+ `_generic`): near `y = x_j`, `G(y,q) = ‖t(q)‖ · c(q)`, `c` continuous at
+  `y`, `c y = RR.horizontalGreenCoefficient j` (hker recovered from the stored `ker.ideal (D a) = (t)`).
+* generic: `m5ce_chartAnalyticAt_continuousAt`, `m5ce_pointEval_continuousAt`, `m5ce_range_of_center`,
+  `m5ce_pointEval_res`, `m5ce_pointEval_mul`, `m5ce_norm_continuousAt_of_factor`,
+  `m5ce_continuousAt_of_isOpenEmbedding`.
+* `m5ceDatumNorm C σ M d U s q` := `‖(d q).coordinate (m5cePv ι q M U _ s)‖ / (d q).coefficient` if the
+  centre of `q` is in `U` (else 0); `m5ceDatumNorm_of_mem`.
+* `m5ce_negativeCoefficient_at_support`, `m5ce_allGreen_split`,
+  `m5ce_negativeNorm_continuousAt_support`, `m5ce_negativeNorm_continuousAt_away`, and
+  **`m5ce_negativeNorm_continuousAt`**: for EVERY prime `p`, point `y`, section `s ∈ Γ(I_p, U)` with
+  centre `y ∈ U`, `m5ceDatumNorm … (RR.primeNegative p) (RR.primeNegativePointGreenDatum …) U s` is
+  continuous at `y`.
+REMAINING (no further analysis needed; all sheaf bookkeeping):
+(RY) ratio lemma on `Y = X_σ`: for a Y-section `S'` of `ι^*M` and a section `S₀` with `S₀(y) ≠ 0` and
+     continuous Green norm at `y`, the Green norm of `S'` is continuous at `y`. Trivialize `ι^*M` near
+     `y` by `localFrames_of_locallyRankOne _ (pullback_locallyRankOne ι M hM)` (ModuleTrivialOn), read
+     both sections in `actualPointCoordinates` (`arakelovPointCoordinates_section`, as in
+     `m5ce_coord_frame_mul_eval`), `RR.m5ce_coord_ratio`, continuity by `m5ce_pointEval_continuousAt`.
+(Fr) X-frames: `LocallyRankOne M` (def: `∀ x, ∃ U ∋ x, Nonempty (M.restrict U.ι ≅ 𝒪)`) gives
+     `T ∈ Γ(M, U)` with `pv_q T ≠ 0` for all `q` over `U` (`actualPointCoordinates_generator` after
+     `TraceFramePointNorms.pointSection_comp`); restriction: `geometricComplexPointSection_restrict`.
+(P)  `O(p)`: `m5ce_positiveCoordinate_pointSection` (valid at EVERY q) gives
+     `N₊(s) = ‖ev(contraction(e ⊗ s))‖ / N₋(e)` for a negative frame `e` (coefficient of the positive
+     datum is the inverse: `RR.primePositivePointGreenDatum_eq_1`); then (RY).
+(T)  tensor: `m5ce_tensorCoord_pv` (coordinates multiply on pure tensors), coefficients multiply
+     (`nfm% actualRRTensorPointGreenDatum.eq_1`); frames `T_M ⊗ T_N`; then (RY). Induct over
+     `RR.primePowerPointGreenDatum_eq_1/2`, `RR.integerPrimePointGreenDatum_eq_1/2`,
+     `RR.finiteSheafListPointGreenDatum_eq_1/2` (general `d, ps`).
+(F)  `ℓ_c q = log (e^{-ω_w} · NY(S'))` with `S'` the Y-section `(ι^* eOmega.inv)(omegaAdjKaehlerIso⁻¹ dz_c)`
+     on `cotangentFrameDom c`, then `ArakelovOmegaRelGreenContinuous`, then
+     `arakelovOmegaLogRatioConstant_muAr_of_continuous`. For the principal isometry, (T) for
+     `(dv f, (dv f).support.toList)` gives continuity of the left side; the off-support agreement
+     still has to be assembled: the Green expansion `log|f| = Σ n_x log G(x,·) − c_w(f)` off the
+     support is `arakelovPrincipal_greenExpansion_pointwise` (rr/FaltingsArakelovPrincipalGreen.lean,
+     under `ArakelovPrincipalLocalStructure`; its replacement by `ArakelovPrincipalLogAbs*` is in
+     rr/FaltingsArakelovPrincipalLocal.lean and rr/FaltingsArakelovAlgebraicMeromorphicContinuity.lean),
+     the datum off the support is `m5ce_listCoef_away` + `m5ce_listCoordinate_one`; what is missing
+     is the comparison of `e : O(div f) ≅ O_X` with the unit frame `m5ceListSection` (a regular unit
+     times `f`).
+Still not written: rr/FaltingsRRM5ceClosed.lean, rr/FaltingsPrincipalFinal.lean.
+-/
+/-! # CONTINUATION NOTE — UPDATE 2 (supersedes everything below)
 
 Step 3 is REDUCED to continuity in `rr/FaltingsRRM5ceGreenSupport.lean` (built, 38 s, root added):
 `m5ce_mem_primePoints_of_range` (centre on `closure p` ⇒ point of `p_w`, `p` horizontal),

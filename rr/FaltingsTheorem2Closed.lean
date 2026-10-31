@@ -87,7 +87,7 @@ theorem lChainEnd_eq : ∀ (n : ℕ) (E : X →₀ ℤ) (P : Fin n → X),
 
 theorem lChainWeight_pos : ∀ (n : ℕ) (E : X →₀ ℤ) (P : Fin n → X), 0 < d.lChainWeight n E P
   | 0, _, _ => one_pos
-  | n + 1, E, P => mul_pos (d.κ_pos _ _) (lChainWeight_pos n _ _)
+  | n + 1, _, _ => mul_pos (d.κ_pos _ _) (lChainWeight_pos n _ _)
 
 /-- The alternating map `u ↦ det (lead_{P_k} u_j)`. -/
 def evalAlt {n : ℕ} (E : X →₀ ℤ) (P : Fin n → X) : d.L E [⋀^Fin n]→ₗ[ℂ] ℂ :=
@@ -108,6 +108,59 @@ theorem finrank_Ω_of_lJump {E : X →₀ ℤ} {P : X} (hres : d.res E P = 0)
 theorem volAbs_pos_of_basis' {V : Type*} [AddCommGroup V] [Module ℂ V] [FiniteDimensional ℂ V]
     {m : ℕ} (hm : m = finrank ℂ V) (B : Basis (Fin m) ℂ V) : 0 < volAbs ⇑B := by
   subst hm; exact volAbs_basis_pos B
+
+theorem lead_incL_self {E : X →₀ ℤ} {P : X} (x : d.L (subPt E P)) :
+    d.lead E P (d.incL E P x) = 0 := by
+  have : d.incL E P x ∈ LinearMap.ker (d.lead E P) := by
+    rw [← d.lead_ker]; exact ⟨x, rfl⟩
+  exact this
+
+/-- One step of a chain of `L`-jumps: the insertion at `P₀` is an `L`-jump, `Ω` stays `0`, `dim L`
+drops by one and the evaluation at the remaining points stays injective. -/
+theorem lChain_step (hc : d.LeadCompat) {n : ℕ} {E : X →₀ ℤ} {P : Fin (n + 1) → X}
+    (hP : Function.Injective P) (hL : finrank ℂ (d.L E) = n + 1) (hΩ : finrank ℂ (d.Ω E) = 0)
+    (hev : Function.Injective (d.evalMap E P)) :
+    d.lead E (P 0) ≠ 0 ∧ finrank ℂ (d.Ω (subPt E (P 0))) = 0 ∧
+      finrank ℂ (d.L (subPt E (P 0))) = n ∧ Function.Injective (Fin.tail P) ∧
+      Function.Injective (d.evalMap (subPt E (P 0)) (Fin.tail P)) := by
+  have hsurj : Function.Surjective (d.evalMap E P) :=
+    (LinearMap.injective_iff_surjective_of_finrank_eq_finrank
+      (by rw [hL, Module.finrank_fin_fun])).1 hev
+  have hℓ : d.lead E (P 0) ≠ 0 := by
+    intro h0
+    obtain ⟨x, hx⟩ := hsurj (Pi.single 0 1)
+    have := congrFun hx 0
+    change d.lead E (P 0) x = _ at this
+    rw [h0] at this
+    simp at this
+  have hres : d.res E (P 0) = 0 := by
+    rcases d.jump E (P 0) with ⟨_, h⟩ | ⟨h, _⟩
+    · exact h
+    · exact absurd h hℓ
+  refine ⟨hℓ, finrank_Ω_of_lJump hres hΩ, ?_, hP.comp (Fin.succ_injective _), ?_⟩
+  · have := finrank_eq_succ_of_ker (d.incL_inj E (P 0)) (d.lead_ker E (P 0)) hℓ
+    omega
+  · rw [← LinearMap.ker_eq_bot, LinearMap.ker_eq_bot']
+    intro x hx
+    have h1 : d.evalMap E P (d.incL E (P 0) x) = 0 := by
+      funext k
+      refine Fin.cases ?_ (fun k => ?_) k
+      · exact lead_incL_self x
+      · change d.lead E (P k.succ) (d.incL E (P 0) x) = 0
+        rw [hc E (P 0) (P k.succ) (fun h => Fin.succ_ne_zero k (hP h).symm) x]
+        exact congrFun hx k
+    have h2 : d.incL E (P 0) x = 0 := hev (h1.trans (map_zero _).symm)
+    exact d.incL_inj E (P 0) (h2.trans (map_zero _).symm)
+
+/-- At the end of a chain of `L`-jumps there are no sections and no forms. -/
+theorem lChainEnd_finrank (hc : d.LeadCompat) :
+    ∀ (n : ℕ) (E : X →₀ ℤ) (P : Fin n → X), Function.Injective P →
+      finrank ℂ (d.L E) = n → finrank ℂ (d.Ω E) = 0 → Function.Injective (d.evalMap E P) →
+      finrank ℂ (d.L (lChainEnd n E P)) = 0 ∧ finrank ℂ (d.Ω (lChainEnd n E P)) = 0
+  | 0, _, _, _, hL, hΩ, _ => ⟨hL, hΩ⟩
+  | n + 1, E, P, hP, hL, hΩ, hev => by
+    obtain ⟨-, hΩ', hL', hP', hev'⟩ := lChain_step hc hP hL hΩ hev
+    exact lChainEnd_finrank hc n _ _ hP' hL' hΩ' hev'
 
 /-- Two functions that are multiples of one function `t` and agree where `t ≠ 0` agree. -/
 theorem eq_of_mul_eq {α : Type*} {F₁ F₂ : α → ℝ} {t : α → ℝ} {K₁ K₂ : ℝ}
@@ -139,47 +192,12 @@ theorem IsSystem.lChain {ν : (X →₀ ℤ) → ℝ} (hν : d.IsSystem ν) (hc 
     intro E P hP hL hΩ hev u
     set P0 := P 0
     set ℓ := d.lead E P0
-    -- the evaluation is bijective
-    have hsurj : Function.Surjective (d.evalMap E P) :=
-      (LinearMap.injective_iff_surjective_of_finrank_eq_finrank
-        (by rw [hL, Module.finrank_fin_fun])).1 hev
-    have hℓ : ℓ ≠ 0 := by
-      intro h0
-      obtain ⟨x, hx⟩ := hsurj (Pi.single 0 1)
-      have := congrFun hx 0
-      change ℓ x = _ at this
-      rw [h0] at this
-      simp at this
-    have hres : d.res E P0 = 0 := by
-      rcases d.jump E P0 with ⟨_, h⟩ | ⟨h, _⟩
-      · exact h
-      · exact absurd h hℓ
-    have hΩ' := finrank_Ω_of_lJump hres hΩ
-    have hL' : finrank ℂ (d.L (subPt E P0)) = n := by
-      have := finrank_eq_succ_of_ker (d.incL_inj E P0) (d.lead_ker E P0) hℓ
-      omega
-    have hlead_inc : ∀ x, ℓ (d.incL E P0 x) = 0 := by
-      intro x
-      have : d.incL E P0 x ∈ LinearMap.ker ℓ := by
-        rw [← d.lead_ker]; exact ⟨x, rfl⟩
-      exact this
+    obtain ⟨hℓ, hΩ', hL', hP', hev'⟩ := lChain_step hc hP hL hΩ hev
+    have hlead_inc : ∀ x, ℓ (d.incL E P0 x) = 0 := fun x => lead_incL_self x
     have hcomp : ∀ (k : Fin n) (x : d.L (subPt E P0)),
         d.lead E (P k.succ) (d.incL E P0 x) = d.lead (subPt E P0) (Fin.tail P k) x := by
       intro k x
       exact hc E P0 (P k.succ) (fun h => Fin.succ_ne_zero k (hP h).symm) x
-    have hP' : Function.Injective (Fin.tail P) := hP.comp (Fin.succ_injective _)
-    have hev' : Function.Injective (d.evalMap (subPt E P0) (Fin.tail P)) := by
-      rw [← LinearMap.ker_eq_bot, LinearMap.ker_eq_bot']
-      intro x hx
-      have h1 : d.evalMap E P (d.incL E P0 x) = 0 := by
-        funext k
-        refine Fin.cases ?_ (fun k => ?_) k
-        · exact hlead_inc x
-        · change d.lead E (P k.succ) (d.incL E P0 x) = 0
-          rw [hcomp]
-          exact congrFun hx k
-      have h2 : d.incL E P0 x = 0 := hev (h1.trans (map_zero _).symm)
-      exact d.incL_inj E P0 (h2.trans (map_zero _).symm)
     have IH := ih (subPt E P0) (Fin.tail P) hP' hL' hΩ' hev'
     -- the identity on families `(f, incL ∘ v')`
     have hcons : ∀ (f : d.L E) (v' : Fin n → d.L (subPt E P0)),
@@ -250,3 +268,361 @@ theorem IsSystem.lChain {ν : (X →₀ ℤ) → ℝ} (hν : d.IsSystem ν) (hc 
     ring
 
 end ArithCoh.Theta.LambdaLine.InsertionData
+
+/-! ### On `X_σ`: values, admissible weights, the chain weight -/
+
+namespace ArithCoh.Theta.LambdaLine
+
+open AlgebraicGeometry NumberField Filter Set
+open ArithCoh.Curves ArithCoh.Archimedean
+open scoped Topology
+
+theorem germCoeff_zero_of_continuousAt {z : ℂ} {F : ℂ → ℂ} (hF : ContinuousAt F z) :
+    germCoeff 0 z F = F z := by
+  unfold germCoeff
+  simp only [neg_zero, zpow_zero, one_mul]
+  exact (hF.tendsto.mono_left nhdsWithin_le_nhds).limUnder_eq
+
+/-- The triangular product `Π_{l<k} G(P_l, P_k)`. -/
+def triGreen {X : Type*} (G : X → X → ℝ) {n : ℕ} (P : Fin n → X) : ℝ :=
+  ∏ k, ∏ l, if l < k then G (P l) (P k) else 1
+
+theorem triGreen_succ {X : Type*} (G : X → X → ℝ) {n : ℕ} (P : Fin (n + 1) → X) :
+    triGreen G P = (∏ k : Fin n, G (P 0) (P k.succ)) * triGreen G (Fin.tail P) := by
+  unfold triGreen
+  rw [Fin.prod_univ_succ]
+  simp only [Fin.not_lt_zero, if_false, Finset.prod_const_one, one_mul]
+  rw [← Finset.prod_mul_distrib]
+  refine Finset.prod_congr rfl fun k _ => ?_
+  rw [Fin.prod_univ_succ]
+  simp only [Fin.succ_pos, if_true, Fin.succ_lt_succ_iff, Fin.tail]
+
+theorem triGreen_pos {X : Type*} {G : X → X → ℝ} (hG : ∀ p q, q ≠ p → 0 < G p q) {n : ℕ}
+    {P : Fin n → X} (hP : Function.Injective P) : 0 < triGreen G P := by
+  unfold triGreen
+  refine Finset.prod_pos fun k _ => Finset.prod_pos fun l _ => ?_
+  split_ifs with h
+  · exact hG _ _ fun e => (ne_of_lt h) (hP e).symm
+  · exact one_pos
+
+/-- `Π_{j≠k} G(P_j, P_k) = (Π_{l<k} G(P_l, P_k))²` for a symmetric `G`. -/
+theorem greenProduct_eq_triGreen_sq {X : Type*} {G : X → X → ℝ} (hGs : ∀ p q, G p q = G q p)
+    {n : ℕ} (P : Fin n → X) :
+    (∏ j, ∏ k ∈ Finset.univ.erase j, G (P j) (P k)) = triGreen G P ^ 2 := by
+  have h1 : ∀ j, (∏ k ∈ Finset.univ.erase j, G (P j) (P k)) =
+      (∏ k, if j < k then G (P j) (P k) else 1) * ∏ k, if k < j then G (P j) (P k) else 1 := by
+    intro j
+    rw [← Finset.filter_ne', Finset.prod_filter, ← Finset.prod_mul_distrib]
+    refine Finset.prod_congr rfl fun k _ => ?_
+    rcases lt_trichotomy j k with h | h | h
+    · rw [if_pos (ne_of_gt h), if_pos h, if_neg (not_lt.2 h.le), mul_one]
+    · subst h; simp
+    · rw [if_pos (ne_of_lt h), if_neg (not_lt.2 h.le), if_pos h, one_mul]
+  rw [Finset.prod_congr rfl fun j _ => h1 j, Finset.prod_mul_distrib, sq]
+  congr 1
+  · unfold triGreen
+    rw [Finset.prod_comm]
+  · unfold triGreen
+    refine Finset.prod_congr rfl fun j _ => Finset.prod_congr rfl fun k _ => ?_
+    split_ifs <;> simp [hGs]
+
+variable {K : Type} [Field K] [NumberField K]
+  {C : ProjectiveFlatRelativeCurve K} {σ : K →+* ℂ}
+  {hSmooth : SmoothOfRelativeDimension 1 (genericFibreMap C)}
+
+local notation "O" => SheafOfModules.unit C.X.ringCatSheaf
+local notation "I" => ComplexFibreLineFrameChartIndex C σ O
+local notation "φ" => complexFibreLineFrameChart C σ hSmooth O
+
+local instance faltingsT2ClosedTopology :
+    TopologicalSpace (ComplexRationalPoint C σ) := complexRationalPointTopology C σ
+
+variable (hSmooth) in
+/-- The value of a chart family `f` at `x`, read in MDol's chart at `x`. -/
+def xSigmaEval (f : I → ℂ → ℂ) (x : ComplexRationalPoint C σ) : ℂ :=
+  f (complexFibreRRChartAt (hSmooth := hSmooth) x) (complexFibreRRCentreAt (hSmooth := hSmooth) x)
+
+/-- **Off `supp D` the leading coefficient is the value.** -/
+theorem xSigmaLead_eq_eval (D : ComplexFibreAnalyticDivisor C σ) (x : ComplexRationalPoint C σ)
+    (hx : D x = 0) (f : complexFibreAnalyticLSubmodule C σ hSmooth D) :
+    xSigmaLead D x f = xSigmaEval hSmooth f.val x := by
+  rw [xSigmaLead_eq_germ, hx, neg_zero]
+  apply germCoeff_zero_of_continuousAt
+  have hz := xSigma_centre_mem (hSmooth := hSmooth) x
+  obtain ⟨h1, -, -, -⟩ := f.2
+  refine (h1 _ _ hz ?_).continuousAt
+  rw [xSigma_centre_symm]; exact hx
+
+/-- On `supp D` the values are normalized to `0`. -/
+theorem xSigmaEval_eq_zero (D : ComplexFibreAnalyticDivisor C σ) (x : ComplexRationalPoint C σ)
+    (hx : D x ≠ 0) (f : complexFibreAnalyticLSubmodule C σ hSmooth D) :
+    xSigmaEval hSmooth f.val x = 0 := by
+  have hz := xSigma_centre_mem (hSmooth := hSmooth) x
+  obtain ⟨-, h2, -, -⟩ := f.2
+  exact (h2 _ _ hz (by rw [xSigma_centre_symm]; exact hx)).1
+
+/-- **The canonical admissible metric of `O(D)`**: `‖1‖_{O(D)}(x) = Π_y G(y, x)^{D(y)}`. -/
+def xSigmaAdmWeight (G : ComplexRationalPoint C σ → ComplexRationalPoint C σ → ℝ)
+    (D : ComplexFibreAnalyticDivisor C σ) (x : ComplexRationalPoint C σ) : ℝ :=
+  ∏ y ∈ D.support, G y x ^ (D y)
+
+theorem xSigmaAdmWeight_eq_of_subset (G : ComplexRationalPoint C σ → ComplexRationalPoint C σ → ℝ)
+    {D : ComplexFibreAnalyticDivisor C σ} {T : Finset (ComplexRationalPoint C σ)}
+    (hT : D.support ⊆ T) (x : ComplexRationalPoint C σ) :
+    xSigmaAdmWeight G D x = ∏ y ∈ T, G y x ^ (D y) := by
+  unfold xSigmaAdmWeight
+  refine Finset.prod_subset hT fun y _ hy => ?_
+  rw [Finsupp.notMem_support_iff.1 hy, zpow_zero]
+
+theorem xSigmaAdmWeight_pos {G : ComplexRationalPoint C σ → ComplexRationalPoint C σ → ℝ}
+    (hG : ∀ p q, q ≠ p → 0 < G p q) {D : ComplexFibreAnalyticDivisor C σ}
+    {x : ComplexRationalPoint C σ} (hx : D x = 0) : 0 < xSigmaAdmWeight G D x := by
+  unfold xSigmaAdmWeight
+  refine Finset.prod_pos fun y hy => zpow_pos (hG y x fun e => ?_) _
+  subst e
+  exact Finsupp.mem_support_iff.1 hy hx
+
+/-- `Π_{y∈T} G(y, x)^{(D − p)(y)} = Π_{y∈T} G(y, x)^{D(y)} · G(p, x)⁻¹` for `x ≠ p ∈ T`. -/
+theorem prod_zpow_subPt {G : ComplexRationalPoint C σ → ComplexRationalPoint C σ → ℝ}
+    (hG : ∀ p q, q ≠ p → 0 < G p q) (D : ComplexFibreAnalyticDivisor C σ)
+    {T : Finset (ComplexRationalPoint C σ)} {p x : ComplexRationalPoint C σ} (hp : p ∈ T)
+    (hx : x ≠ p) :
+    ∏ y ∈ T, G y x ^ ((subPt D p) y) = (∏ y ∈ T, G y x ^ (D y)) * (G p x)⁻¹ := by
+  classical
+  have h : ∀ y ∈ T, G y x ^ ((subPt D p) y) =
+      G y x ^ (D y) * (if y = p then (G p x)⁻¹ else 1) := by
+    intro y _
+    by_cases hy : y = p
+    · subst hy
+      rw [subPt_apply_self, if_pos rfl, zpow_sub₀ (hG y x hx).ne', zpow_one, div_eq_mul_inv]
+    · rw [subPt_apply_ne D hy, if_neg hy, mul_one]
+  rw [Finset.prod_congr rfl h, Finset.prod_mul_distrib, Finset.prod_ite_eq' T p, if_pos hp]
+
+variable (G : ComplexRationalPoint C σ → ComplexRationalPoint C σ → ℝ)
+  (hG : ∀ p q, q ≠ p → 0 < G p q) (hR : ∀ p, 0 < xSigmaResNorm (hSmooth := hSmooth) G p)
+
+variable [ConnectedSpace (ComplexRationalPoint C σ)]
+
+local notation "dX" => xSigmaInsertionData C σ hSmooth G hG hR
+
+theorem xSigma_leadCompat : (dX).LeadCompat :=
+  fun _ _ _ h x => xSigma_lL1 G hG hR h x
+
+/-- **The chain weight on `X_σ`**: for distinct `P_k ∉ supp D`,
+`Π_k κ(D − Σ_{l<k} P_l, P_k) = Π_k ‖1‖_{O(D)}(P_k) / Π_{l<k} G(P_l, P_k)`. -/
+theorem xSigma_lChainWeight_eq (T : Finset (ComplexRationalPoint C σ)) :
+    ∀ (n : ℕ) (D : ComplexFibreAnalyticDivisor C σ) (P : Fin n → ComplexRationalPoint C σ),
+      D.support ⊆ T → (∀ k, P k ∈ T) → Function.Injective P → (∀ k, D (P k) = 0) →
+      (dX).lChainWeight n D P = (∏ k, ∏ y ∈ T, G y (P k) ^ (D y)) / triGreen G P
+  | 0, _, _, _, _, _, _ => by simp [InsertionData.lChainWeight, triGreen]
+  | n + 1, D, P, hT, hPT, hP, hD => by
+    classical
+    have hT' : (subPt D (P 0)).support ⊆ T := by
+      intro y hy
+      by_cases h : y = P 0
+      · rw [h]; exact hPT 0
+      · rw [Finsupp.mem_support_iff, subPt_apply_ne D h] at hy
+        exact hT (Finsupp.mem_support_iff.2 hy)
+    have hne : ∀ k : Fin n, P k.succ ≠ P 0 := fun k h => Fin.succ_ne_zero k (hP h)
+    have hD' : ∀ k : Fin n, (subPt D (P 0)) (Fin.tail P k) = 0 := fun k => by
+      rw [Fin.tail, subPt_apply_ne D (hne k)]; exact hD _
+    have ih := xSigma_lChainWeight_eq T n (subPt D (P 0)) (Fin.tail P) hT'
+      (fun k => hPT _) (hP.comp (Fin.succ_injective _)) hD'
+    have hκ : (dX).κ D (P 0) = ∏ y ∈ T, G y (P 0) ^ (D y) := by
+      change xSigmaFibreWeight (hSmooth := hSmooth) G D (P 0) = _
+      rw [xSigmaFibreWeight_eq_of_subset G hT, hD 0, neg_zero, zpow_zero, one_mul]
+      exact Finset.prod_erase _ (by rw [hD 0, zpow_zero])
+    change (dX).κ D (P 0) * (dX).lChainWeight n (subPt D (P 0)) (Fin.tail P) = _
+    rw [ih, hκ, triGreen_succ, Fin.prod_univ_succ]
+    simp only [Fin.tail]
+    rw [Finset.prod_congr rfl fun k _ => prod_zpow_subPt hG D (hPT 0) (hne k),
+      Finset.prod_mul_distrib, Finset.prod_inv_distrib]
+    ring
+
+end ArithCoh.Theta.LambdaLine
+
+/-! ### The Theorem-2 data of `O(D)` from the Theorem-1 system, and Theorem 2 -/
+
+namespace ArithCoh.Faltings.Theorem2
+
+open AlgebraicGeometry NumberField MeasureTheory Module
+open ArithCoh.Curves ArithCoh.Archimedean ArithCoh.Theta.LambdaLine ArithCoh.Faltings.Noether
+
+section Closed
+
+variable {K : Type} [Field K] [NumberField K]
+  (C : ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : SmoothOfRelativeDimension 1 (genericFibreMap C))
+
+local instance faltingsT2ClosedPointTopology :
+    TopologicalSpace (ComplexRationalPoint C σ) := complexRationalPointTopology C σ
+local instance faltingsT2ClosedPointMeasurableSpace :
+    MeasurableSpace (ComplexRationalPoint C σ) := borel (ComplexRationalPoint C σ)
+
+variable
+  (P : ComplexFibreFiniteFramePartition C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf))
+  (A : ComplexFibreSmoothAreaDensity C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf))
+  (hConnected : PreconnectedSpace (ComplexRationalPoint C σ))
+  [ConnectedSpace (ComplexRationalPoint C σ)]
+
+local notation "μA" => complexFibreGlobalAreaMeasure C σ hSmooth
+  (SheafOfModules.unit C.X.ringCatSheaf) P A
+local notation "Gr" => complexFibreMultiplicativeGreen C σ hSmooth P A hConnected
+local notation "dG" => xSigmaGreenInsertionData C σ hSmooth P A hConnected
+
+local instance faltingsT2ClosedAreaFinite : IsFiniteMeasure μA :=
+  complexFibreGlobalAreaMeasure_isFiniteMeasure C σ hSmooth _ P A
+
+/-- The unitary-frame value `‖1‖_{O(D)}(x) · f(x)` of `f ∈ L(D) = Γ(X_σ, O(D))` (its absolute value
+is the pointwise norm of the section for the canonical admissible metric of `G`). -/
+def xSigmaUnitary (D : ComplexFibreAnalyticDivisor C σ)
+    (f : ComplexFibreLineFrameChartIndex C σ (SheafOfModules.unit C.X.ringCatSheaf) → ℂ → ℂ)
+    (x : ComplexRationalPoint C σ) : ℂ :=
+  (xSigmaAdmWeight (Gr) D x : ℂ) * xSigmaEval hSmooth f x
+
+omit [ConnectedSpace (ComplexRationalPoint C σ)] in
+theorem xSigmaGr_pos : ∀ p q : ComplexRationalPoint C σ, q ≠ p → 0 < Gr p q :=
+  xSigmaGreen_pos' C σ hSmooth P A hConnected
+
+/-- **The facts at a general point** `Q` (`det φ_j(Q_k) ≠ 0`): `Q_k ∉ supp D`, the `Q_k` are distinct,
+the evaluation `L(D) → ℂʳ` is injective, and `det φ_j(Q_k) = Π_k ‖1‖_{O(D)}(Q_k) · det(lead_{Q_k} b_j)`. -/
+theorem xSigma_general_facts (D : ComplexFibreAnalyticDivisor C σ) {r : ℕ}
+    (b : Basis (Fin r) ℂ ((dG).L D)) (Q : Fin r → ComplexRationalPoint C σ)
+    (hQ : (faltingsT2EvalMatrix (fun j => xSigmaUnitary C σ hSmooth P A hConnected D (b j).val)
+      Q).det ≠ 0) :
+    (∀ k, D (Q k) = 0) ∧ Function.Injective Q ∧ Function.Injective ((dG).evalMap D Q) ∧
+      (faltingsT2EvalMatrix (fun j => xSigmaUnitary C σ hSmooth P A hConnected D (b j).val) Q).det =
+        (∏ k, (xSigmaAdmWeight (Gr) D (Q k) : ℂ)) * ((dG).evalMat D Q ⇑b).det := by
+  classical
+  have hD : ∀ k, D (Q k) = 0 := by
+    by_contra h
+    push_neg at h
+    obtain ⟨k, hk⟩ := h
+    refine hQ (Matrix.det_eq_zero_of_column_eq_zero k fun j => ?_)
+    change xSigmaUnitary C σ hSmooth P A hConnected D (b j).val (Q k) = 0
+    unfold xSigmaUnitary
+    rw [xSigmaEval_eq_zero D (Q k) hk (b j), mul_zero]
+  have hM : faltingsT2EvalMatrix (fun j => xSigmaUnitary C σ hSmooth P A hConnected D (b j).val) Q =
+      Matrix.of fun j k => (xSigmaAdmWeight (Gr) D (Q k) : ℂ) * (dG).evalMat D Q ⇑b j k := by
+    ext j k
+    change xSigmaUnitary C σ hSmooth P A hConnected D (b j).val (Q k) =
+      (xSigmaAdmWeight (Gr) D (Q k) : ℂ) * xSigmaLead D (Q k) (b j)
+    unfold xSigmaUnitary
+    rw [xSigmaLead_eq_eval D (Q k) (hD k) (b j)]
+    rfl
+  have hdet : (faltingsT2EvalMatrix (fun j => xSigmaUnitary C σ hSmooth P A hConnected D (b j).val)
+      Q).det = (∏ k, (xSigmaAdmWeight (Gr) D (Q k) : ℂ)) * ((dG).evalMat D Q ⇑b).det := by
+    rw [hM, Matrix.det_mul_row]
+  have hM0 : ((dG).evalMat D Q ⇑b).det ≠ 0 := by
+    intro h0; rw [h0, mul_zero] at hdet; exact hQ hdet
+  refine ⟨hD, faltingsT2_injective_of_det_ne_zero _ _ hQ, ?_, hdet⟩
+  rw [← LinearMap.ker_eq_bot, LinearMap.ker_eq_bot']
+  intro x hx
+  have hv : (b.repr x : Fin r → ℂ) ᵥ* (dG).evalMat D Q ⇑b = 0 := by
+    funext k
+    have h1 := congrFun hx k
+    change (dG).lead D (Q k) x = 0 at h1
+    rw [← b.sum_repr x, map_sum] at h1
+    simp only [map_smul, smul_eq_mul] at h1
+    simpa [Matrix.vecMul, dotProduct, InsertionData.evalMat] using h1
+  have h0 := Matrix.eq_zero_of_vecMul_eq_zero hM0 hv
+  rw [← b.sum_repr x]
+  simp [show ∀ i, b.repr x i = 0 from fun i => congrFun h0 i]
+
+/-- **(★) on `X_σ`, real form**: at a general point `Q`,
+`(ν(D) |det b|)² = ‖det φ_j(Q_k)‖² · ν(D − ΣQ)² / Π_{j≠k} G(Q_j, Q_k)`. -/
+theorem xSigma_star_real (ν : ComplexFibreAnalyticDivisor C σ → ℝ) (hν : (dG).IsSystem ν)
+    (D : ComplexFibreAnalyticDivisor C σ) (hΩ : finrank ℂ ((dG).Ω D) = 0) {r : ℕ}
+    (b : Basis (Fin r) ℂ ((dG).L D)) (Q : Fin r → ComplexRationalPoint C σ)
+    (hQ : (faltingsT2EvalMatrix (fun j => xSigmaUnitary C σ hSmooth P A hConnected D (b j).val)
+      Q).det ≠ 0) :
+    (ν D * volAbs ⇑b) ^ 2 =
+      ‖(faltingsT2EvalMatrix (fun j => xSigmaUnitary C σ hSmooth P A hConnected D (b j).val)
+        Q).det‖ ^ 2 * ν (D - ∑ k, Finsupp.single (Q k) 1) ^ 2 / faltingsT2GreenProduct (Gr) Q := by
+  classical
+  obtain ⟨hD, hinj, hev, hdet⟩ := xSigma_general_facts C σ hSmooth P A hConnected D b Q hQ
+  have hG := xSigmaGr_pos C σ hSmooth P A hConnected
+  have hR := xSigmaGreen_resNorm_pos C σ hSmooth P A hConnected
+  have hr : finrank ℂ ((dG).L D) = r := by rw [finrank_eq_card_basis b, Fintype.card_fin]
+  have hc := hν.lChain (xSigma_leadCompat (hSmooth := hSmooth) (Gr) hG hR) r D Q hinj hr hΩ hev ⇑b
+  set T := D.support ∪ Finset.univ.image Q
+  have hw := xSigma_lChainWeight_eq (hSmooth := hSmooth) (Gr) hG hR T r D Q
+    Finset.subset_union_left
+    (fun k => Finset.mem_union_right _ (Finset.mem_image_of_mem _ (Finset.mem_univ _))) hinj hD
+  rw [Finset.prod_congr rfl
+    (fun k _ => (xSigmaAdmWeight_eq_of_subset (Gr) Finset.subset_union_left (Q k)).symm)] at hw
+  change ν D * volAbs ⇑b = ν (InsertionData.lChainEnd r D Q) * ‖((dG).evalMat D Q ⇑b).det‖ *
+    (dG).lChainWeight r D Q at hc
+  rw [InsertionData.lChainEnd_eq] at hc
+  have hWn : ‖∏ k, (xSigmaAdmWeight (Gr) D (Q k) : ℂ)‖ = ∏ k, xSigmaAdmWeight (Gr) D (Q k) := by
+    rw [norm_prod]
+    exact Finset.prod_congr rfl fun k _ => by
+      rw [Complex.norm_real, Real.norm_of_nonneg (xSigmaAdmWeight_pos hG (hD k)).le]
+  have ht := triGreen_pos hG hinj
+  rw [hc, hw, hdet, norm_mul, hWn, faltingsT2GreenProduct,
+    greenProduct_eq_triGreen_sq (xSigmaGreen_symm C σ hSmooth P A hConnected)]
+  field_simp
+
+/-- **The Theorem-2 data of `L = O(D)` from the Theorem-1 metric system `ν`**: `b` an
+`L²(μ)`-orthonormal basis of `Γ(X_σ, O(D))` (in the unitary values `xSigmaUnitary`), `vol` the
+Theorem-1 volume `(ν(D) |det b|)² · Leb` of `Γ = λ(RΓ(O(D)))` (`H¹ = Ω(D) = 0`), `v(Q) = ν(D − ΣQ)²`;
+the field (★) is `xSigma_star_real`. -/
+def xSigmaT2Data (ν : ComplexFibreAnalyticDivisor C σ → ℝ) (hν : (dG).IsSystem ν)
+    (D : ComplexFibreAnalyticDivisor C σ) (hΩ : finrank ℂ ((dG).Ω D) = 0) {r : ℕ}
+    (b : Basis (Fin r) ℂ ((dG).L D))
+    (hmem : ∀ j, MemLp (xSigmaUnitary C σ hSmooth P A hConnected D (b j).val) 2 μA)
+    (hON : FaltingsT2Orthonormal μA fun j => xSigmaUnitary C σ hSmooth P A hConnected D (b j).val) :
+    FaltingsT2VolumeData μA (Gr) r where
+  φ := fun j => xSigmaUnitary C σ hSmooth P A hConnected D (b j).val
+  memLp := hmem
+  orthonormal := hON
+  vol := ENNReal.ofReal ((ν D * volAbs ⇑b) ^ 2) • volume
+  v := fun Q => ν (D - ∑ k, Finsupp.single (Q k) 1) ^ 2
+  v_pos := fun Q _ => pow_pos (hν.pos _) 2
+  theorem1 := fun Q hQ => congrArg (fun t => ENNReal.ofReal t • volume)
+    (xSigma_star_real C σ hSmooth P A hConnected ν hν D hΩ b Q hQ)
+
+/-- `v(Q) = ν(D − ΣQ)² ≥ c²` at every general `Q`, as soon as `ν ≥ c ≥ 0` on divisors without
+sections and forms (`D − ΣQ` is one, `lChainEnd_finrank`). -/
+theorem xSigma_star_v_lower (ν : ComplexFibreAnalyticDivisor C σ → ℝ) (hν : (dG).IsSystem ν)
+    (D : ComplexFibreAnalyticDivisor C σ) (hΩ : finrank ℂ ((dG).Ω D) = 0) {r : ℕ}
+    (b : Basis (Fin r) ℂ ((dG).L D))
+    (hmem : ∀ j, MemLp (xSigmaUnitary C σ hSmooth P A hConnected D (b j).val) 2 μA)
+    (hON : FaltingsT2Orthonormal μA fun j => xSigmaUnitary C σ hSmooth P A hConnected D (b j).val)
+    {c : ℝ} (hc : 0 ≤ c)
+    (hlow : ∀ E, finrank ℂ ((dG).L E) = 0 → finrank ℂ ((dG).Ω E) = 0 → c ≤ ν E)
+    (Q : Fin r → ComplexRationalPoint C σ)
+    (hQ : (faltingsT2EvalMatrix (xSigmaT2Data C σ hSmooth P A hConnected ν hν D hΩ b hmem hON).φ
+      Q).det ≠ 0) :
+    c ^ 2 ≤ (xSigmaT2Data C σ hSmooth P A hConnected ν hν D hΩ b hmem hON).v Q := by
+  obtain ⟨-, hinj, hev, -⟩ := xSigma_general_facts C σ hSmooth P A hConnected D b Q hQ
+  have hr : finrank ℂ ((dG).L D) = r := by rw [finrank_eq_card_basis b, Fintype.card_fin]
+  obtain ⟨hL0, hΩ0⟩ := InsertionData.lChainEnd_finrank
+    (xSigma_leadCompat (hSmooth := hSmooth) (Gr) (xSigmaGr_pos C σ hSmooth P A hConnected)
+      (xSigmaGreen_resNorm_pos C σ hSmooth P A hConnected)) r D Q hinj hr hΩ hev
+  rw [InsertionData.lChainEnd_eq] at hL0 hΩ0
+  exact pow_le_pow_left₀ hc (hlow _ hL0 hΩ0) 2
+
+/-- **Faltings' Theorem 2 for `O(D)` with the Theorem-1 volume** (p. 398): (★) is derived from the
+Theorem-1 system `ν` (`xSigmaT2Data`). For `ε > 0` and `c > 0` there is `d₀` such that for every
+`d ≥ d₀`, `0 < r ≤ d`, every Theorem-1 system `ν` with `ν ≥ c` on divisors without sections and
+forms, every `D` with `H¹(O(D)) = Ω(D) = 0` and every `L²(μ)`-orthonormal basis `b` of `Γ(X_σ, O(D))`
+(`r = h⁰`): `Vol{f : ∫ ‖f‖² dμ ≤ 1} ≥ exp(−ε d²)`. -/
+theorem faltingsTheorem2_closed (ε : ℝ) (hε : 0 < ε) (c : ℝ) (hc : 0 < c) :
+    ∃ d₀ : ℕ, ∀ d : ℕ, d₀ ≤ d → ∀ r : ℕ, 0 < r → r ≤ d →
+      ∀ (ν : ComplexFibreAnalyticDivisor C σ → ℝ) (hν : (dG).IsSystem ν),
+        (∀ E, finrank ℂ ((dG).L E) = 0 → finrank ℂ ((dG).Ω E) = 0 → c ≤ ν E) →
+        ∀ (D : ComplexFibreAnalyticDivisor C σ) (hΩ : finrank ℂ ((dG).Ω D) = 0)
+          (b : Basis (Fin r) ℂ ((dG).L D))
+          (hmem : ∀ j, MemLp (xSigmaUnitary C σ hSmooth P A hConnected D (b j).val) 2 μA)
+          (hON : FaltingsT2Orthonormal μA
+            fun j => xSigmaUnitary C σ hSmooth P A hConnected D (b j).val),
+          Real.exp (-(ε * (d : ℝ) ^ 2)) ≤
+            faltingsT2Volume μA (Gr) (xSigmaT2Data C σ hSmooth P A hConnected ν hν D hΩ b hmem hON) := by
+  obtain ⟨d₀, h⟩ := faltingsTheorem2 C σ hSmooth P A hConnected ε hε (c ^ 2) (pow_pos hc 2)
+  exact ⟨d₀, fun d hd r hr hrd ν hν hlow D hΩ b hmem hON => h d hd r hr hrd _
+    (xSigma_star_v_lower C σ hSmooth P A hConnected ν hν D hΩ b hmem hON hc.le hlow)⟩
+
+end Closed
+
+end ArithCoh.Faltings.Theorem2

@@ -40,6 +40,32 @@ open ArithCoh.Archimedean.ComplexPointInsertion
 open scoped TensorProduct BigOperators nonZeroDivisors Classical
 open ArithCoh.Faltings.RiemannRochConstruction
 
+local macro "boundaryFlag%" n:ident : term =>
+  return Lean.mkIdent (Lean.mkPrivateNameCore `FaltingsRRActualBoundaryFlagHaar
+    (`ArithCoh.Faltings.RiemannRochConstruction.ActualBoundaryFlag ++ n.getId.eraseMacroScopes))
+
+local macro "chiCoord%" n:ident : term =>
+  return Lean.mkIdent (Lean.mkPrivateNameCore
+    `RequestProject.Faltings.OriginalPointNormHaarCoordinates
+    (`ArithCoh.Faltings.RiemannRochConstruction ++ n.getId.eraseMacroScopes))
+local macro "chiDens%" n:ident : term =>
+  return Lean.mkIdent (Lean.mkPrivateNameCore
+    `RequestProject.Faltings.OriginalPointNormHaarDensityContinuation
+    (`ArithCoh.Faltings.RiemannRochConstruction ++ n.getId.eraseMacroScopes))
+local macro "chiRead%" n:ident : term =>
+  return Lean.mkIdent (Lean.mkPrivateNameCore
+    `RequestProject.Faltings.OriginalInsertionHaarChiReadback
+    (`ArithCoh.Faltings.RiemannRochConstruction ++ n.getId.eraseMacroScopes))
+local macro "chiBase%" k:term:max : term => do
+  let id := Lean.mkIdent (Lean.mkPrivateNameCore
+    `RequestProject.Faltings.OriginalPointNormHaarDensityContinuation
+    `ArithCoh.Faltings.RiemannRochConstruction.originalBaseHaarCovolume)
+  `(@$id $k _ _)
+
+local macro "signedLines%" n:ident : term =>
+  return Lean.mkIdent (Lean.mkPrivateNameCore `FaltingsRRActualSignedDivisorLines
+    (`ArithCoh.Faltings.RiemannRochConstruction ++ n.getId.eraseMacroScopes))
+
 namespace ArithCoh.Faltings.Lambda.RGamma
 
 /-! ### Finite torsion modules: an ideal of norm the cardinality -/
@@ -256,31 +282,206 @@ theorem quotientDetData_lattice :
 
 theorem covolume_congr {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [MeasurableSpace E]
     {L L' : Submodule ℤ E} (h : L = L') [DiscreteTopology L] [IsZLattice ℝ L]
-    [DiscreteTopology L'] [IsZLattice ℝ L'] (μ : Measure E) :
+    [d' : DiscreteTopology L'] [z' : IsZLattice ℝ L'] (μ : Measure E) :
     ZLattice.covolume L μ = ZLattice.covolume L' μ := by
   subst h
   rfl
 
 /-- **Covolume of the mixed image of any finite `O_K`-module**: with plain Lebesgue measure,
 `covol(M) = N(𝔡_b(M)) · covol(O_K)^n`, `𝔡_b(M)` the determinant ideal of the image of `M` in
-`K ⊗ M` in the coordinates `b`. -/
-theorem genMixed_covolume [DiscreteTopology (LinearMap.range (genMixedMap M b))]
-    [IsZLattice ℝ (LinearMap.range (genMixedMap M b))] :
-    ZLattice.covolume (LinearMap.range (genMixedMap M b)) volume =
-      ArithCoh.Faltings.RiemannRochConstruction.ActualBoundaryFlag.latticeNorm (IntegralDeterminantData.ofBasis (𝓞 K) K M b).lattice *
+`K ⊗ M` in the coordinates `b`. Stated for any lattice `Λ` equal to the image. -/
+theorem genMixed_covolume (Λ : Submodule ℤ (Fin n → mixedEmbedding.mixedSpace K))
+    (hΛ : Λ = LinearMap.range (genMixedMap M b)) [DiscreteTopology Λ] [IsZLattice ℝ Λ] :
+    ZLattice.covolume Λ volume =
+      ArithCoh.Faltings.RiemannRochConstruction.ActualBoundaryFlag.latticeNorm
+          (IntegralDeterminantData.ofBasis (𝓞 K) K M b).lattice *
         ZLattice.covolume (E := mixedEmbedding.mixedSpace K)
           (mixedEmbedding.integerLattice K) volume ^ n := by
-  haveI : DiscreteTopology (ArithCoh.Faltings.RiemannRochConstruction.ActualBoundaryFlag.carrierMixedLattice (TorsionQuotient K M)
-      (quotientDetData b)) := by
-    rw [← genMixedMap_range b]; infer_instance
-  haveI : IsZLattice ℝ (ArithCoh.Faltings.RiemannRochConstruction.ActualBoundaryFlag.carrierMixedLattice (TorsionQuotient K M)
-      (quotientDetData b)) := by
-    rw [← genMixedMap_range b]; infer_instance
-  rw [covolume_congr (genMixedMap_range b) volume]
-  have h := ArithCoh.Faltings.RiemannRochConstruction.ActualBoundaryFlag.carrierHaar_det (TorsionQuotient K M) (quotientDetData b)
+  rw [covolume_congr (hΛ.trans (genMixedMap_range b))
+    (d' := (boundaryFlag% carrierMixedLattice_isDiscrete) (TorsionQuotient K M) (quotientDetData b))
+    (z' := (boundaryFlag% carrierMixedLattice_isZLattice) (TorsionQuotient K M) (quotientDetData b))
+    volume]
+  have h := ArithCoh.Faltings.RiemannRochConstruction.ActualBoundaryFlag.carrierHaar_det
+    (TorsionQuotient K M) (quotientDetData b)
   rw [quotientDetData_lattice b] at h
   exact h
 
 end Covolume
 
+/-! ### λ(RΓ(X, L)) -/
+
+section Surface
+
+variable {K : Type} [Field K] [NumberField K]
+  (C : ProjectiveFlatRelativeCurve K) (L : C.X.Modules) (hL : LocallyRankOne L)
+
+/-- The determinant ideal `𝔡(H^q) ⊂ K` of `H^q(X, L)` in the generic coordinates of the
+original χ. -/
+def hqDetIdeal (q : ℕ) : (Submodule (𝓞 K) K)ˣ :=
+  haveI := (chiCoord% originalHRFinite) C L hL q
+  (IntegralDeterminantData.ofBasis (𝓞 K) K (HR (baseHom C.f) L q)
+    ((chiCoord% originalHRBasis) C L hL q)).lattice
+
+/-- `#H^q(X, L)_tors` is finite (registered locally). -/
+instance hqTorsion_finite (q : ℕ) : Finite (Submodule.torsion (𝓞 K) (HR (baseHom C.f) L q)) :=
+  originalArithmeticHqTorsion_finite C L hL q
+
+/-- The `O_K`-lattice of `λ(RΓ(X, L)) = det H⁰ ⊗ (det H¹)⁻¹` in the coordinate of the generic
+volume element: `𝔡(H⁰)·𝔡(H¹)⁻¹·𝔱(H¹)·𝔱(H⁰)⁻¹`. -/
+def lambdaLattice : FractionalIdeal (𝓞 K)⁰ K :=
+  haveI := hqTorsion_finite C L hL 0
+  haveI := hqTorsion_finite C L hL 1
+  ((ActualRR.fractionalCoordinates (hqDetIdeal C L hL 0) : FractionalIdeal (𝓞 K)⁰ K) *
+      ((ActualRR.fractionalCoordinates (hqDetIdeal C L hL 1))⁻¹ : (FractionalIdeal (𝓞 K)⁰ K)ˣ)) *
+    torsionFractional (K := K) (HR (baseHom C.f) L 1) *
+    (torsionFractional (K := K) (HR (baseHom C.f) L 0))⁻¹
+
+theorem lambdaLattice_ne_zero : lambdaLattice C L hL ≠ 0 := by
+  haveI := hqTorsion_finite C L hL 0
+  haveI := hqTorsion_finite C L hL 1
+  unfold lambdaLattice
+  refine mul_ne_zero (mul_ne_zero (mul_ne_zero (Units.ne_zero _) (Units.ne_zero _))
+    (torsionFractional_ne_zero _)) (inv_ne_zero (torsionFractional_ne_zero _))
+
+theorem lambdaLattice_absNorm :
+    (FractionalIdeal.absNorm (lambdaLattice C L hL) : ℝ) =
+      ArithCoh.Faltings.RiemannRochConstruction.ActualBoundaryFlag.latticeNorm
+          (hqDetIdeal C L hL 0) *
+        (ArithCoh.Faltings.RiemannRochConstruction.ActualBoundaryFlag.latticeNorm
+          (hqDetIdeal C L hL 1))⁻¹ *
+        (Nat.card (Submodule.torsion (𝓞 K) (HR (baseHom C.f) L 1)) : ℝ) *
+        (Nat.card (Submodule.torsion (𝓞 K) (HR (baseHom C.f) L 0)) : ℝ)⁻¹ := by
+  haveI := hqTorsion_finite C L hL 0
+  haveI := hqTorsion_finite C L hL 1
+  unfold lambdaLattice
+  rw [map_mul, map_mul, map_mul, map_inv₀, Units.val_inv_eq_inv_val, map_inv₀]
+  push_cast
+  rw [torsionFractional_absNorm, torsionFractional_absNorm]
+  rfl
+
+/-- **`λ(RΓ(X, L))` as a metrized fractional line**, for a positive norm family `ν_w` on
+`λ(RΓ(X_w, L))`: the lattice `lambdaLattice` (in the coordinate of the generic volume element
+`vol = det b₀ ⊗ (det b₁)^∨`) and the metric `log ν_w(vol)`. -/
+def lambdaLine
+    (ν : ∀ w : InfinitePlace K, pointLambda C w.embedding (complexLine C w.embedding L) → ℝ) :
+    ArithCoh.Parshin.MetrizedFractionalLine K where
+  lattice := lambdaLattice C L hL
+  lattice_ne_zero := lambdaLattice_ne_zero C L hL
+  logMetric w := Real.log (ν w ((chiDens% originalPointVolumeElement) C L hL w.embedding))
+
+/-- The H^q covolume through the determinant ideal. -/
+theorem hq_covolume (q : ℕ) :
+    (chiRead% originalChiPlainVolume) C L hL q =
+      ArithCoh.Faltings.RiemannRochConstruction.ActualBoundaryFlag.latticeNorm
+          (hqDetIdeal C L hL q) *
+        ZLattice.covolume (E := mixedEmbedding.mixedSpace K)
+          (mixedEmbedding.integerLattice K) volume ^ originalHRRank C L q := by
+  haveI := (chiCoord% originalHRFinite) C L hL q
+  haveI := (chiDens% originalHRMixedLattice_isDiscrete) C L hL q
+  haveI := (chiDens% originalHRMixedLattice_isZLattice) C L hL q
+  exact genMixed_covolume ((chiCoord% originalHRBasis) C L hL q)
+    ((chiCoord% originalHRMixedLattice) C L hL q) rfl
+
+theorem integerLattice_covolume_pos :
+    0 < ZLattice.covolume (E := mixedEmbedding.mixedSpace K)
+      (mixedEmbedding.integerLattice K) volume := ZLattice.covolume_pos _ _
+
+/-- The base covolume `vol(O_K ⊗ ℝ / O_K)` for `2^{r₂}·vol` is `2^{r₂}·covol(O_K)`. -/
+theorem baseCovolume_log :
+    Real.log (chiBase% K) - (InfinitePlace.nrComplexPlaces K : ℝ) * Real.log 2 =
+      Real.log (ZLattice.covolume (E := mixedEmbedding.mixedSpace K)
+        (mixedEmbedding.integerLattice K) volume) := by
+  have h1 : (chiBase% K) = (2 : ℝ) ^ InfinitePlace.nrComplexPlaces K *
+      ZLattice.covolume (E := mixedEmbedding.mixedSpace K)
+        (mixedEmbedding.integerLattice K) volume := by
+    change ZLattice.covolume (E := mixedEmbedding.mixedSpace K) (mixedEmbedding.idealLattice K
+      (1 : (FractionalIdeal (𝓞 K)⁰ K)ˣ))
+      (ENNReal.ofReal ((2 : ℝ) ^ InfinitePlace.nrComplexPlaces K) • volume) = _
+    rw [ActualRR.actualHaarCovolume_smul _ _ _ (pow_pos (by norm_num) _),
+      mixedEmbedding.covolume_idealLattice, mixedEmbedding.covolume_integerLattice]
+    simp
+  rw [h1, Real.log_mul (pow_ne_zero _ (by norm_num)) (integerLattice_covolume_pos (K := K)).ne',
+    Real.log_pow]
+  ring
+
+/-- The reference χ (before the λ-density) is `−log N(lambdaLattice)`. -/
+theorem referenceHaarChi_eq :
+    (chiDens% originalReferenceHaarChi) C L hL =
+      -Real.log (FractionalIdeal.absNorm (lambdaLattice C L hL) : ℝ) := by
+  have hB := integerLattice_covolume_pos (K := K)
+  have hN0 := ArithCoh.Faltings.RiemannRochConstruction.ActualBoundaryFlag.latticeNorm_ne_zero
+    (hqDetIdeal C L hL 0)
+  have hN1 := ArithCoh.Faltings.RiemannRochConstruction.ActualBoundaryFlag.latticeNorm_ne_zero
+    (hqDetIdeal C L hL 1)
+  have ht0 := (chiRead% originalChiTorsionOrder_ne_zero) C L hL 0
+  have ht1 := (chiRead% originalChiTorsionOrder_ne_zero) C L hL 1
+  rw [(chiRead% originalReferenceHaarChi_unscaled) C L hL, hq_covolume C L hL 0,
+    hq_covolume C L hL 1, baseCovolume_log, lambdaLattice_absNorm]
+  have hN1' : (ArithCoh.Faltings.RiemannRochConstruction.ActualBoundaryFlag.latticeNorm
+      (hqDetIdeal C L hL 1))⁻¹ ≠ 0 := inv_ne_zero hN1
+  have ht0' : ((Nat.card (Submodule.torsion (𝓞 K) (HR (baseHom C.f) L 0)) : ℝ))⁻¹ ≠ 0 :=
+    inv_ne_zero ht0
+  rw [Real.log_mul hN0 (pow_ne_zero _ hB.ne'), Real.log_mul hN1 (pow_ne_zero _ hB.ne'),
+    Real.log_pow, Real.log_pow,
+    Real.log_mul (mul_ne_zero (mul_ne_zero hN0 hN1') ht1) ht0',
+    Real.log_mul (mul_ne_zero hN0 hN1') ht1, Real.log_mul hN0 hN1', Real.log_inv, Real.log_inv]
+  ring
+
+/-- **X02 at the line level: `deg λ(RΓ(X, L)) = χ(L)`**, the original Haar Euler characteristic
+of `H⁰(X, L)`, `H¹(X, L)` with the λ-density of `ν`. -/
+theorem lambdaLine_degree
+    (ν : ∀ w : InfinitePlace K, pointLambda C w.embedding (complexLine C w.embedding L) → ℝ)
+    (hν : ∀ w t, t ≠ 0 → 0 < ν w t) :
+    (lambdaLine C L hL ν).degree = (chiDens% originalPointNormHaarChi) C L hL ν := by
+  rw [(chiDens% originalPointNormHaarChi_density) C L hL ν hν, referenceHaarChi_eq]
+  rfl
+
+end Surface
+
+/-! ### Arakelov divisors: `λ(RΓ(O(D)))` with the Green/Theorem-1 metric -/
+
+section Divisor
+
+variable {K : Type} [Field K] [NumberField K]
+  (C : ProjectiveFlatRelativeCurve K) [IsIntegral C.X]
+  (hregular : ∀ y : C.X,
+    ((IsLocalRing.maximalIdeal (C.X.presheaf.stalk y)).spanFinrank : WithBot ℕ∞) =
+      ringKrullDim (C.X.presheaf.stalk y))
+  (hdim : ∀ y : C.X, ringKrullDim (C.X.presheaf.stalk y) ≤ 2)
+  (hSmooth : SmoothOfRelativeDimension 1 (genericFibreMap C))
+local instance (w : InfinitePlace K) :
+    TopologicalSpace (ComplexRationalPoint C w.embedding) :=
+  complexRationalPointTopology C w.embedding
+variable
+  (P : ∀ w : InfinitePlace K, ComplexFibreFiniteFramePartition C w.embedding hSmooth
+    (SheafOfModules.unit C.X.ringCatSheaf))
+  (A : ∀ w : InfinitePlace K, ComplexFibreSmoothAreaDensity C w.embedding hSmooth
+    (SheafOfModules.unit C.X.ringCatSheaf))
+  (hConnected : ∀ w : InfinitePlace K, PreconnectedSpace (ComplexRationalPoint C w.embedding))
+  (ν0 : ∀ w : InfinitePlace K,
+    pointLambda C w.embedding (complexLine C w.embedding
+      (SheafOfModules.unit C.X.ringCatSheaf)) → ℝ)
+  (hν0Hom : ∀ w (c : ℂ) x, ν0 w (c • x) = ‖c‖ * ν0 w x)
+  (hν0Pos : ∀ w x, x ≠ 0 → 0 < ν0 w x)
+
+/-- **`λ(RΓ(X, O(D)))` with the Green (Theorem-1) metric** of `actualRRGreenHaarChi`. -/
+def actualRRGreenLambdaLine (D : (signedLines% actualRRDivisor) C) :
+    ArithCoh.Parshin.MetrizedFractionalLine K :=
+  lambdaLine C ((signedLines% actualRRDivisorSheaf) C hregular hdim D)
+    ((signedLines% actualRRDivisorSheaf_locallyRankOne) C hregular hdim D)
+    (actualRRGreenLambdaNorm C hregular hdim hSmooth P A hConnected ν0 hν0Hom hν0Pos D)
+
+/-- **X02 with the Theorem-1 metric**: `deg λ(RΓ(O(D))) = χ(D)`. -/
+theorem actualRRGreenLambdaLine_degree (D : (signedLines% actualRRDivisor) C) :
+    (actualRRGreenLambdaLine C hregular hdim hSmooth P A hConnected ν0 hν0Hom hν0Pos D).degree =
+      actualRRGreenHaarChi C hregular hdim hSmooth P A hConnected ν0 hν0Hom hν0Pos D :=
+  lambdaLine_degree C _ _ _
+    (actualRRGreenLambdaNorm_pos C hregular hdim hSmooth P A hConnected ν0 hν0Hom hν0Pos D)
+
+end Divisor
+
 end ArithCoh.Faltings.Lambda.RGamma
+
+#print axioms ArithCoh.Faltings.Lambda.RGamma.genMixed_covolume
+#print axioms ArithCoh.Faltings.Lambda.RGamma.lambdaLine_degree
+#print axioms ArithCoh.Faltings.Lambda.RGamma.actualRRGreenLambdaLine_degree
