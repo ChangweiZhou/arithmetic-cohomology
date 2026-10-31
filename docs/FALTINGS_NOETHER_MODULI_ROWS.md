@@ -799,3 +799,14 @@ over the DVR ⇒ `ϖ ∉ 𝔪_x²` ⇒ the fibre stalk `𝒪_{X,x}/ϖ` is regula
 "formally smooth over a DVR ⇒ ϖ ∉ 𝔪²" (the conormal sequence; Mathlib has
 `retractionKerCotangentToTensorEquivSection` but no regular-local-ring theory), plus the
 transfer from `genericFibreMap` smoothness to stalks of `X`. Not started. (2) Items 2a–2e, 3a–3c.
+
+## Handoff (worker wN12, end of seventh session, 2026-10-31)
+
+Pushed to `codex/mumford-branch`: N12C (868993919), N12S (57735298f), N12F1 (51f8f88d3).
+* Summed row (FRR's new target): content analysed and proved (N12-S). It is NOT per-curve
+  provable: the product formula removes the unit freedom, and `c` is fixed per curve by the degree,
+  so the row is the class condition (ord part) plus universality of `c` (the Noether formula).
+* Finiteness of nodal places: local algebra done (N12-F1); steps 1–4 of § N12-F1 remain.
+* Not started: λ₁ = det H⁰(X, ω) with the L² metric (FRR's request (a)); the archimedean summed
+  comparison with N's fields as parameters; handoff items 2a–2e, 3a–3c (the ord part).
+Status of `FaltingsModuliBoundaryCoefficientsOne` and `…Summed`: **open (not closed)**.
