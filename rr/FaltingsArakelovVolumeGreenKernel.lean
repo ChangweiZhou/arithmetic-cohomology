@@ -150,7 +150,7 @@ theorem arakelovGlobalCutoffNegLog_memLp (q : Pt) :
   refine (memLp_two_iff_integrable_sq_norm
     (complexFibreGlobalCutoffNegLog_measurable C σ hSmooth q).aestronglyMeasurable).mpr ?_
   have := hI.re
-  simp only [← Complex.ofReal_pow, Complex.ofReal_re] at this
+  simp only [← Complex.ofReal_pow] at this
   exact this
 
 /-- **`g(q, ·) ∈ L²(μ_A)`** for every `q`. -/
@@ -164,6 +164,11 @@ theorem arakelovGreenKernel_memLp (q : Pt) : MemLp (g q) 2 μA := by
 local notation "Nperp" => complexFibreScalarPositiveKernelComplement C σ hSmooth P A
 local notation "LF" => complexFibreSmoothScalarFaltingsLaplacian C σ hSmooth A
 
+omit [NumberField K] in
+theorem arakelovCLM_apply_of_split {F : Type*} [NormedAddCommGroup F] [NormedSpace ℂ F]
+    (T : F →L[ℂ] F) (x a b y : F) (hx : x = a + b) (ha : T a = y) (hb : T b = 0) : T x = y := by
+  rw [hx, map_add, ha, hb, add_zero]
+
 /-- `𝒢` vanishes on the kernel (the constants). -/
 theorem arakelovScalarGreenOperator_kernel_zero (x : E)
     (hx : x ∈ complexFibreScalarPositiveKernel C σ hSmooth P A) : 𝒢 x = 0 := by
@@ -176,7 +181,6 @@ theorem arakelovScalarGreenOperator_kernel_zero (x : E)
   rw [arakelovScalarGreenOperator_apply]
   convert smul_zero _
   convert congrArg Subtype.val (map_zero (complexFibreScalarReducedInverse C σ hSmooth P A))
-  convert congrArg (complexFibreScalarReducedInverse C σ hSmooth P A) h0
 
 /-- **Kernel identity on smooth functions**: `𝒢 (J s) = ∫ g(·,p) s(p) dμ_A(p)` a.e. -/
 theorem arakelovScalarGreenOperator_smooth (s : complexFibreSmoothScalarSubmodule C σ hSmooth) :
@@ -227,9 +231,9 @@ theorem arakelovScalarGreenOperator_smooth (s : complexFibreSmoothScalarSubmodul
     exact ⟨c, rfl⟩
   have hsplit : J s = J s0 + J (complexFibreSmoothScalarConstant C σ hSmooth c) := by
     rw [← map_add, hs0, sub_add_cancel]
-  have hG : 𝒢 (J s) = -(k • J t) := by
-    rw [hsplit, map_add, hG0,
-      arakelovScalarGreenOperator_kernel_zero C σ hSmooth P A hConnected _ hconst, add_zero]
+  have hG : 𝒢 (J s) = -(k • J t) :=
+    arakelovCLM_apply_of_split 𝒢 _ _ _ _ hsplit hG0
+      (arakelovScalarGreenOperator_kernel_zero C σ hSmooth P A hConnected _ hconst)
   -- the integral side
   have hw := complexFibreNormalizedLogPotential_faltings_weak_identity C σ hSmooth P A hConnected
   have hpt : ∀ q, (∫ p, g q p * s.val p ∂μA) = -(k * t.val q) := by

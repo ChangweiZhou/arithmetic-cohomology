@@ -66,9 +66,11 @@ theorem integrable_gaussChar {Y : Matrix ι ι ℝ} (hY : Y.PosDef) (w : ι → 
   have hterm : ∀ i, -(2 * π * (x i * (w i).im)) ≤
       π * lam / 2 * x i ^ 2 + 2 * π / lam * (w i).im ^ 2 := by
     intro i
-    have h := sq_nonneg (lam * x i + 2 * (w i).im)
-    rw [div_add_div _ _ (by norm_num : (2 : ℝ) ≠ 0) hlam.ne', le_div_iff₀ (by positivity)]
-    nlinarith [Real.pi_pos]
+    have key : π * lam / 2 * x i ^ 2 + 2 * π / lam * (w i).im ^ 2 + 2 * π * (x i * (w i).im) =
+        π / (2 * lam) * (lam * x i + 2 * (w i).im) ^ 2 := by
+      field_simp; ring
+    have : 0 ≤ π / (2 * lam) * (lam * x i + 2 * (w i).im) ^ 2 := by positivity
+    linarith
   have hlin : -(2 * π * ∑ i, x i * (w i).im) ≤ π * lam / 2 * ∑ i, x i ^ 2 + K := by
     calc -(2 * π * ∑ i, x i * (w i).im) = ∑ i, -(2 * π * (x i * (w i).im)) := by
           rw [Finset.mul_sum, Finset.sum_neg_distrib]
@@ -95,6 +97,7 @@ theorem sum_lin_change {B : Matrix ι ι ℝ} (hB : IsUnit B.det) (w : ι → �
       rw [this]
     push_cast at h2
     rw [h2]
+    split_ifs <;> simp
   simp only [mulVec, dotProduct, Complex.ofReal_sum, Complex.ofReal_mul]
   simp_rw [mul_assoc (2 * (π : ℂ) * I)]
   rw [← Finset.mul_sum]
@@ -102,9 +105,9 @@ theorem sum_lin_change {B : Matrix ι ι ℝ} (hB : IsUnit B.det) (w : ι → �
   calc ∑ i, (∑ j, ((B⁻¹ j i : ℝ) : ℂ) * w j) * ∑ l, ((B i l : ℝ) : ℂ) * (x l : ℂ)
       = ∑ j, ∑ l, w j * (x l : ℂ) * ∑ i, ((B⁻¹ j i : ℝ) : ℂ) * ((B i l : ℝ) : ℂ) := by
         simp only [Finset.sum_mul, Finset.mul_sum]
-        rw [Finset.sum_comm]
+        conv_lhs => rw [Finset.sum_comm]
         refine Finset.sum_congr rfl fun j _ => ?_
-        rw [Finset.sum_comm]
+        conv_lhs => rw [Finset.sum_comm]
         exact Finset.sum_congr rfl fun l _ => Finset.sum_congr rfl fun i _ => by ring
     _ = ∑ i, (x i : ℂ) * w i := by
         simp_rw [hj, mul_ite, mul_one, mul_zero, Finset.sum_ite_eq, Finset.mem_univ, if_true]
@@ -200,7 +203,6 @@ theorem inv_imagMat {Y : Matrix ι ι ℝ} (hY : Y.PosDef) :
       (Matrix.map_mul (f := Complex.ofRealHom)).symm, nonsing_inv_mul _ hu]
   ext i j
   simp [Matrix.one_apply, Complex.I_mul_I]
-  split_ifs <;> simp
 
 /-- **Theta inversion for `Z = iY`** (Poisson summation on `ℤ^ι`). -/
 theorem riemannTheta_inversion_real {Y : Matrix ι ι ℝ} (hY : Y.PosDef) (z : ι → ℂ) :
