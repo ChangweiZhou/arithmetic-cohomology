@@ -1,0 +1,29 @@
+{
+ "slug": "paper-j",
+ "date": "20261031",
+ "base": "8d3760cf7fdd46379347272ee126de1cbab99e35",
+ "scope": "The paper's J on line atlases with the explicit factor 4 (det(cD) = c^zeta(0) det D proved from the rescaled Dirichlet series), naiveJ and the 4 log 2 shift, spectrum transfer (determinant, zeta(0), volume from explicit spectra), J from one area density, plumbing spin zeta determinant and plumbingPaperJ; concrete two-chart P1 with O(-1) and flat torus with even spin lines: J(P1) = a(0) of the paper, J(torus) = jorgensonGenusOneA = 0.",
+ "hypotheses": "Four spectrum identifications (P1 scalar/spin, torus scalar/spin) as named Props; general zeta(0) values on a LineAtlas; atlas independence of the plumbing scalar determinant.",
+ "audit_command": "lake env lean Verification/JorgensonPaperJAudit.lean",
+ "sources": {
+  "RequestProject/Jorgenson/Surface/PaperJ.lean": "5d736d782386f728f3cc9bf9aacca079f61675c6bcf20c1d9a996eb88a326379",
+  "RequestProject/Jorgenson/Surface/PaperJTransfer.lean": "9918b5e38c7dee3d8d3ba537ae29d72d7ce5d92049dda3133a26e475ea35d6f8",
+  "RequestProject/Jorgenson/Surface/PaperJNormalization.lean": "da4679708eab2eb977b4169d2c38a3d418bd9685eb163de110dd738f2bc516ca",
+  "RequestProject/Jorgenson/Surface/SurfacePaperJ.lean": "e6ad0c71f8b4076ecae2d730723315d623e6e10219fcae8a53cd737cf685b9d2",
+  "RequestProject/Jorgenson/Surface/PaperJP1.lean": "8608074ef2fc0ffa968ac5096b541ef8935d649e06b04cdae708663fe3476475",
+  "RequestProject/Jorgenson/Surface/PaperJTorus.lean": "200f39e7e093b16d9bfce8292a29aee3f375c06b8f95a5f5a780b647bdf07ccc",
+  "Verification/JorgensonPaperJAudit.lean": "260944fa1438da1e79f5a9d7bc6b3870c02b4124a278d780f8f186c7c1c1588a"
+ },
+ "axiom_gate": {
+  "gate": "listed_axiom_receipts",
+  "expected_count": 48,
+  "observed_count": 48,
+  "missing": {},
+  "unexpected": {},
+  "violations": [],
+  "lean_errors": false,
+  "passed": true,
+  "scope": "Only declarations explicitly listed in the audit source."
+ },
+ "passed": true
+}
