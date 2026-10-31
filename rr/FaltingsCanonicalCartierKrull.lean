@@ -117,7 +117,7 @@ theorem frrCanonicalOrdFun_eq (f : Kˣ) {ϖ' : R} (hϖ' : Irreducible ϖ') (u : 
     · subst hn; simp
     · subst hn
       rw [zpow_neg, zpow_natCast, map_units_inv (algebraMap R K),
-        Units.val_pow_eq_pow_val, map_pow]
+        Units.val_pow_eq_pow_val, map_pow, zpow_neg, zpow_natCast]
   rw [hwz]
   ring
 
