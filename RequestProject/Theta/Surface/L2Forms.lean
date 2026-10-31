@@ -345,7 +345,7 @@ theorem re_l2Inner_exactForm_star [CompactSpace M] [T2Space M] (P : SmoothChartP
           (S.chart i).continuousOn_symm)).mul
           ((continuousOn_dCoeff (S.chart i).open_target (hf i)).mul (continuous_conj.comp_continuousOn
             (continuousOn_const.mul (continuousOn_dCoeff (S.chart i).open_target (hg i)))))
-      refine ((hc.mono ?_).integrableOn_compact ?_).of_forall_diff_eq_zero
+      refine ((hc.mono (t := (S.chart i) '' tsupport (ρ i)) ?_).integrableOn_compact ?_).of_forall_diff_eq_zero
         (S.chart i).open_target.measurableSet ?_
       · exact image_subset_iff.2 fun p hp => (S.chart i).map_source (P.subordinate i hp)
       · exact (isClosed_tsupport _).isCompact.image_of_continuousOn

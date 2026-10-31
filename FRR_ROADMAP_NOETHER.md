@@ -554,7 +554,7 @@ Old milestone names keep their old meaning. M6 (height), M10 (g = 1 regression) 
 | M21a zeta lattice analysis and `[src]` build | Z | Z07 (lattice half), Z08, Z21; build and port the §8 `[src]` files and their Verification audits | — | 20–60k |
 | M21b zeta setup | Z | Z01 (d8; FLAG escalated, decision 10), Z02 | A01 (M12), held as a typed hypothesis until then | 3–10k |
 | **Wave 2: after M3** | | | | |
-| M4 residue admissibility | arch | G05 | M3, M14 | 30–80k |
+| M4 residue admissibility | arch | G05. **Rev 5: conditional and built; it closes through MJR, MDR, MBerg, MDol, MGAGA and FrameChart, then M4-close** | M3, M14 | 30–80k (rev 5: 15–40k remain) |
 | *Rev 4, wave 2: each after the milestones named* | | | | |
 | M20b torus Green, ‖dz‖ and δ at g = 1 | E | E07, E03 (torus form), E04 (torus form), E05 (d5 at g = 1) | M20a, M16 | 11–27k |
 | M20c Theorem 7(a) | E | E08 | M12, M5b, MDel (A06, C01) | 2–5k |
@@ -569,7 +569,7 @@ Old milestone names keep their old meaning. M6 (height), M10 (g = 1 regression) 
 | M7 Noether as printed | N | N11, N03 (discharging the M16 hypotheses; Mumford stays a hypothesis) | M5ce, M5d, M8c, MDel | 4–10k |
 | M17 Theorem 2 and the RR corollary | arch + F | T2-a, T2, R06, R10 (arch); R08, R09, R05 (F) | M8c, M5ce, M14 | 14–36k |
 | M9θ Siegel θ | Θ | N08, N09, N10 | M8c | 10–28k |
-| M9m moduli | **Deligne session** | N05, N06, N07, N12 | probe, M8b, MDel | 60–120k |
+| M9m moduli | **Deligne session** | N05, N06, N07, N12. **Rev 5: N05 and N06 are Del-proved (reported); N07 and N12 remain** | probe, M8b, MDel | 60–120k |
 | M18 heights and Theorem 5 | H + Θ | H05, H06 (Θ), H07, H08, H09, H10, H11, H12, C03, C04, C05, C06 | M5ce, M8c, M15, M17, d7 | 61–177k |
 | M20d Theorem 7(b) and the elliptic identifications (rev 4) | E | E01 (uniformization half), E09; closes E03, E04 and E05 (decision 11) | M20b, M8b (D01 at g = 1), M3, M5ce (X02), M5d (T1-N), MDel (N02 at g = 1, N04, A06, and a build of RP/Mumford/WeierstrassDiscriminant.lean) | 10–26k |
 | **Wave 5** | | | | |
