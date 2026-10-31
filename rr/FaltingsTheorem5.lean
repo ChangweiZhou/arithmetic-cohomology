@@ -233,6 +233,7 @@ theorem faltingsTheorem5b (hg : 2 ≤ g) (hmin : FaltingsModuliMinimal N X)
       mul_le_mul_of_nonneg_left (hprime p) (by exact_mod_cast hD.1 p)
   linarith
 
+set_option maxHeartbeats 4000000 in
 /-- **C06 — Theorem 5(a)** (p.410): (ω̂, ω̂) ≥ 0 for g ≥ 2. Inputs: those of 5(b), M5b
 (`ArakelovPrincipalHorizontalBalance`, so (ω̂, div̂ f) = 0 and deg div̂ f = 0), and the inputs of
 the Corollary to Theorem 3 (`FaltingsRRCorollaryInput`, `hμ1`) for every ω̂ + rF_w of positive
