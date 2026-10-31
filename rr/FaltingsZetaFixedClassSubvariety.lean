@@ -1,7 +1,7 @@
 module
 
 public import FaltingsZetaFixedClassLattice
-public import RequestProject.Faltings.Calculus.DivisorZetaHaarBallPacking
+public import RequestProject.Faltings.Calculus.DivisorZetaGeometricShellCount
 public import Mathlib.RingTheory.Nullstellensatz
 public import Mathlib.RingTheory.KrullDimension.Basic
 public import Mathlib.Algebra.Order.BigOperators.Group.Finset
@@ -158,7 +158,7 @@ theorem faltingsZeta_card_le_of_finite_projection
       exact ⟨π x, ⟨x, hx, rfl⟩, hx.1, rfl⟩
     exact (hImg.1.biUnion (fun y _ => (hfib y).1)).subset hsub
   refine ⟨hB, ?_⟩
-  have hcard := Finset.card_le_mul_card_image hB.toFinset π δ (by
+  have hcard := Finset.card_le_mul_card_image (f := π) hB.toFinset δ (by
     intro y _
     have hsub : ({a ∈ hB.toFinset | π a = y} : Finset V) ⊆ (hfib y).1.toFinset := by
       intro a ha
@@ -275,15 +275,13 @@ theorem faltingsZeta_subvariety_summable {Q : Type*}
         (1 + 2 * (L * c1 + 1) / μ) * T ^ ((d : ℝ)⁻¹) := by
       rw [hradT]
       have hx : 0 ≤ T ^ ((d : ℝ)⁻¹) - 1 := by linarith
-      have hμ' : 0 < μ := hμ
-      rw [div_add_div_same, add_div, add_div] at *
-      have e1 : 1 + 2 * (L * (c1 * T ^ (d:ℝ)⁻¹)) / μ + 2 * 1 / μ ≤
-          (1 + 2 * (L * c1) / μ + 2 * 1 / μ) * T ^ (d:ℝ)⁻¹ := by
-        have : 2 * (L * (c1 * T ^ (d:ℝ)⁻¹)) / μ = (2 * (L * c1) / μ) * T ^ (d:ℝ)⁻¹ := by ring
-        rw [this]
-        have h2 : 0 ≤ 2 * 1 / μ := by positivity
-        nlinarith
-      simpa [mul_add, add_mul] using e1
+      have key : (1 + 2 * (L * c1 + 1) / μ) * T ^ ((d : ℝ)⁻¹) -
+          (1 + 2 * (L * (c1 * T ^ ((d : ℝ)⁻¹)) + 1) / μ) =
+          (T ^ ((d : ℝ)⁻¹) - 1) * (1 + 2 / μ) := by
+        field_simp
+        ring
+      have hnn : 0 ≤ (T ^ ((d : ℝ)⁻¹) - 1) * (1 + 2 / μ) := mul_nonneg hx (by positivity)
+      linarith
     have hpow := pow_le_pow_left₀ (by positivity) hbase (m * d)
     have hTm : (T ^ ((d : ℝ)⁻¹)) ^ (m * d) = T ^ (m : ℝ) := by
       rw [← Real.rpow_natCast, ← Real.rpow_mul hT0.le]
