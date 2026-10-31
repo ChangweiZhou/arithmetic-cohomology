@@ -20,6 +20,17 @@ Updated 2026-10-28 for `codex/mumford-branch` (newest entry first; the 2026-10-1
 This page is the branch's current navigation and proof-boundary summary;
 dated reports remain historical evidence.
 
+## Claude worker wF1, 2026-10-31: Z15N, a P1-chart of the generic fibre X_K with finite chart rings (row Z15 `hdual`, input (R1))
+
+Proved (standard axioms; receipt `verification/universal_weierstrass/RECEIPT_2026-10-31_Z15N_K_chart.txt`, audit
+`Verification/DeligneZ15KChartAudit.lean`), `Deligne/FRR/ZKChart.lean` (imports A06's `ChartXSigma`; no A06 file edited):
+**`frrZ_exists_formsK`** (integer forms l0, l1 with no common zero on X_K: A06's `XC.exists_forms` for X_σ pushed down along the
+surjection X_σ → X_K), **`frrZKChart C σ hSmooth : SchemeP1Chart (baseHom (genericFibreMap C))`** (U_i = X_K ∩ D+(l_i), x = l1/l0),
+**`frrZKChart_finite0/1`** (Γ(U0) finite over K[x], Γ(U1) over K[y], A06's `CF.finite_of_cover`), `frrZKChartV0/V1` (affine
+X ∩ D+(l_i) on the arithmetic surface, U_i = ι⁻¹V_i), `frrZKChart_complex_sup` (σ-preimages cover X_σ). Finding: A06's `DimOne`
+(residue fields = k) does not transfer to K, and is not needed. Route evaluation and the exact remaining (R1)-(R4) items:
+docs/FALTINGS_FRR_ROWS.md § Z15 session 13.
+
 ## Claude worker wF1, 2026-10-31: Z15M, the lattice model of O(D) from its chart sections (row Z15 `hdual`, input (R2))
 
 Proved (standard axioms; receipt `verification/universal_weierstrass/RECEIPT_2026-10-31_Z15M_lattice_model.txt`, audit

@@ -1,0 +1,43 @@
+# Receipt (targeted: the listed module was built; A06 dependency oleans copied from a byte-identical worktree build)
+date_utc: 2026-10-31T20:14:01Z
+git_head_before_commit: 6cf2620a03ccfa4bd764428c3bfbeec62ad5f843
+lean: Lean (version 4.28.0, x86_64-unknown-linux-gnu, commit 7e01a1bf5c70fc6167d49c345d3bf80596e9a79b, Release)
+lake: Lake version 5.0.0-src+7e01a1b (Lean version 4.28.0)
+mathlib checkout HEAD: 8f9d9cff6bd728b17a24e163c9402775d9e6a365
+
+## sha256 of checked sources
+bafe65df510729c38966b7be2d2bd296ec81cb06b2f120801dadada0304b2efd  RequestProject/Deligne/FRR/ZKChart.lean
+5928a760ea6b379b2d96748cefa4630314aa054e3215fefc1f6fd9e518c10391  Verification/DeligneZ15KChartAudit.lean
+
+## command: lake build RequestProject.Deligne.FRR.ZKChart
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Build completed successfully (8331 jobs).
+exit_code: 0
+
+## command: lake env lean Verification/DeligneZ15KChartAudit.lean
+'ArithCoh.Deligne.FRR.frrZKEmb' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZ_embσ_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZ_complexEmbeddingMap_surjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZ_complexFibreToGeneric_surjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZ_sup_eq_top_of_surjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZ_exists_formsK' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZKChart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZ_genericFibreMap_isProper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZKChart_finite0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZKChart_finite1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZKChartV0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZKChartV1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZKChartV0_affine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZKChartV1_affine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZKChart_U' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZKChart_V' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZKChart_complex_sup' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit_code: 0
+
+## source scan: grep -nwE sorry|admit|axiom|unsafe|implemented_by|native_decide (lines containing #print axioms removed)
+(no matches)
+
+## axiom check: every '#print axioms' line is within [propext, Classical.choice, Quot.sound]
+(all within)
+count: 17 of 17
+overall: PASS

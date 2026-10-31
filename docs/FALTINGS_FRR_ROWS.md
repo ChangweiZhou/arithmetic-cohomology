@@ -875,6 +875,68 @@ Done: Z15L, Z15M (compiled, see § session 12). `hdual` is NOT yet discharged on
 Čech `H¹` on `X_K`); (R1) and (R4) are geometry of the curve `X_K` over a field; nothing in (R1)–(R4) needs `ℂ`, Kähler differentials
 or A06's `X_σ`.
 
+## wF1 · Z15 session 13 (2026-10-31): route evaluation for `hdual`; (R1) the chart of `X_K`
+
+**Route evaluation (coordinator/FRR suggestion: check `hdual` on `X_σ` via `arithmeticPointH0/H1`).** Decision: hybrid.
+- H⁰ side and all lattices stay on `K(X)` over `K`. Reason: `faltingsZetaH0` is already a `K(X)`-space (session 9
+  `faltingsZetaH0_eq_finrank_generic`, `frrZRatSpace`, `frrZGenericH0Equiv`); FRR divisors are horizontal primes of `X` = closed
+  points of `X_K`, while on `X_σ` a horizontal prime `P` splits into `[κ(P):K]` points, so items (b)/(c) on `X_σ` would need a
+  pullback-divisor theory for `complexLine (RR.divisorSheaf …)` (orders at the points of `X_σ` over `P`) that exists nowhere, and
+  `ℂ(X_σ)` would need `X_σ` integral. `zd_lattice_*` (Z15L/M) work over any field, so `k = K`.
+- H¹ side through `ℂ` (cheaper than a `K` version): `finrank_K (K ⊗ HR¹) = finrank_ℂ HR(X_σ, L_σ, 1)` is FRR's
+  `arithmeticPointH1 C σ L hL` + `frrA02G_finrank_tower` (as in A02G). A `K` analogue of `arithmeticPointH1` would have to rebuild
+  FRR's private `arithmeticCechH1`/`complexFibreSheafCechIso`/`directToOriginalComplexH` chain (rr/FaltingsRiemannRochBaseChange.lean);
+  the general piece, `RelativeCech.cechComplexIso` (rr/FaltingsOrderedRelativeCechComparison.lean:198), is already general in the
+  base map `g : Y ⟶ Spec R` (any affine `V ⊆ Y`), so no new general flat-base-change lemma was built this session.
+- A06's Kähler route (c) is not used: it identifies `ω_σ` only, needs `ℂ`, and `κ` is free in `hdual` (any divisor); `κ := div(dx)`
+  on `X_K` via the trace dual needs no differentials (session 12).
+
+**A06 M13 over `K` (checked).** `ProjChart` (`PC.chartOfForms`), `ChartFinite` (`CF.finite_of_cover`) and `FormAvoid`
+(`CharZero k`) are field-general. `DimOne.finite_primes` is NOT: it needs `res_surj` (residue fields = `k`, Nullstellensatz over
+`ℂ`), false on `X_K`. Not needed: the forms of `XC.exists_forms` have no common zero on `X_K` since `X_σ → X_K` is surjective.
+
+- Compiled (milestone Z15N, receipt `verification/universal_weierstrass/RECEIPT_2026-10-31_Z15N_K_chart.txt`, audit
+  `Verification/DeligneZ15KChartAudit.lean`), `ZKChart.lean` (imports A06 `ChartXSigma`, no A06 file edited), namespace
+  `ArithCoh.Deligne.FRR`: `frrZKEmb` (`X_K → ℙᴺ_{𝓞 K}`, affine), `frrZ_embσ_eq`, `frrZ_complexFibreToGeneric_surjective`,
+  `frrZ_sup_eq_top_of_surjective`, **`frrZ_exists_formsK`**, **`frrZKChart C σ hSmooth : SchemeP1Chart (baseHom (genericFibreMap C))`**
+  (`U₀ ⊓ U₁ = D(x) = D(y)`, `xy = 1` are fields of the structure), **`frrZKChart_finite0/1`**, `frrZKChartV0/V1` + `_affine`
+  (`Vᵢ = X ∩ D₊(ℓᵢ)` on the arithmetic surface), `frrZKChart_U/V` (`Uᵢ = ι⁻¹Vᵢ`), `frrZKChart_complex_sup`.
+
+## wF1 · handoff (session 13, 2026-10-31)
+
+Done: Z15N (R1, the chart of `X_K` and finiteness). `hdual` NOT yet discharged. Exact remaining items, in order (`L = RR.divisorSheaf
+C hregular hdim (includeFinite … d)`, `F = K(X)` with `frrZConstAlgebraK`, `Vᵢ = frrZKChartV0/V1`):
+(R1') Sections of `X_K` vs `X`: `Γ(X_K, ι⁻¹V) ≅ K ⊗_{𝓞 K} Γ(X, V)` as `K`-algebras for affine `V` (an `Algebra.IsPushout`; FRR's
+  pattern is `complexFibreAffine_isPushout`, RequestProject/Jorgenson/OmegaAdjKaehler/{AffineTensor,AffineSections}.lean on
+  gifted-allen, for `X_σ`; the `X_K` copy replaces `complexArithmeticBaseMap` by `genericBaseMap`). With it: `A₀ := K·germ(Γ(V₀, O))
+  ⊆ F` is finite over `K[x]` (`frrZKChart_finite0`), `x := germ(ℓ₁/ℓ₀) ∈ F` (the chart's `x`), `F = Frac A₀`, `E := K(x)`,
+  `[F : E] < ∞`, separable (char 0); `x` transcendental over `K` (else `A₀` finite over `K`, so `F` algebraic over `K`; contradicts
+  `trdeg_K F = 1`, e.g. from a DVR `O ⊆ F` with residue field finite over `K` (Z15F `frrZ_genericFibre_closedPoint_isDVR`) whose
+  uniformiser is transcendental). `hfrac` (`E = K(x)`) is then by definition of `E` as `IsFractionRing (K[x]) E`.
+(R2) For each `d`: `I₀ := K·{f ∈ F : f·φ_D ∈ Γ(V₀, O)}` (the `V₀`-analogue of session 8's `frrZRatSpace`/`frrZChartRatEquiv`, which are stated for `Γ(X, ·)`),
+  `I₁` likewise on `V₁`. Finite generation over `K[x]` (resp. `K[y]`): `s·I₀ ⊆ A₀` for a nonzero `s ∈ A₀` (clear the finitely many
+  poles of `φ_D` on `V₀`), `A₀` Noetherian over `K[x]`; `span_E I₀ = F` (`I₀ ≠ 0`, `E·A₀ = F`); `hglue`: both sides are `K·Γ(V₀ ∩ V₁, L)`
+  inside `F` (`V₀ ∩ V₁ = D(ℓ₁/ℓ₀)` on `V₀`, = `D(ℓ₀/ℓ₁)` on `V₁`; inverting `x` on `Γ(V₀, ·)` is restriction to the basic open).
+(R3) `hD1`: `faltingsZetaH1 d = finrank_K (I₀₁ / (I₀ + I₁))`. Chain: `faltingsZetaH1 d = finrank_ℂ HR(X_σ, L_σ, 1)` (FRR
+  `arithmeticPointH1 C σ L (RR.divisorSheaf_locallyRankOne …)` + `frrA02G_finrank_tower`, exactly as in
+  docs/consumer_patches/FaltingsA02GenusOneSection.lean); `HR(X_σ, L_σ, 1) ≃ coker(Γ(W₀) × Γ(W₁) → Γ(W₀ ⊓ W₁))` for
+  `Wᵢ = complexFibreToGeneric⁻¹ Uᵢ` (`frrZKChart_complex_sup`; `TwoChartHR.hr1Equiv` with
+  `ArithCoh.ProjectiveFiniteness.affine_Hq_subsingleton_of_isQuasicoherent` for `hU` — `complexLine L` is quasicoherent as a pullback
+  of a locally rank-one module — and `ChartSections` built from the next step); `Γ(Wᵢ, L_σ) ≅ ℂ ⊗_{𝓞 K} Γ(Vᵢ, L)` compatibly with
+  restriction (FRR `RelativeCech.intersectionTensorEquiv` for `g = complexArithmeticBaseMap`, plus `complexFibreDirectIso` to pass from
+  the rectangle `pullback C.f g` to `complexFibre`); finally `ℂ ⊗_{𝓞 K} M = ℂ ⊗_K (K ⊗_{𝓞 K} M)` and `K ⊗_{𝓞 K} Γ(Vᵢ, L) = Iᵢ`
+  (localization at `𝓞 K ∖ 0`, sections inside `F`), and `finrank_ℂ (ℂ ⊗_K coker) = finrank_K coker` (flatness of `ℂ/K`).
+(R4) `κ := div(dx)` as `RR.Prime C →₀ ℤ`: horizontal part from the orders of the invertible fractional ideals `A₀ᵛ` (trace dual over
+  `K[x]`, Mathlib `FractionalIdeal.dual`, `A₀` Dedekind: Noetherian, dim 1, integrally closed by `hregular` at horizontal points via
+  Z15F `frrZ_stalk_isDVR`) and `x⁻²·A₁ᵛ` at the closed points of `U₀`, `U₁`; vertical part 0. Then `hD0`:
+  `faltingsZetaH0 (κ − d) = finrank_K (I₀ᵛ ∩ x⁻²I₁ᵛ)` via `faltingsZetaH0_eq_finrank_generic` and the chartwise identity
+  `Iᵢᵛ = Iᵢ⁻¹·Aᵢᵛ` (`zd_traceDual_mul`, `zd_mem_lat_traceDual_iff`, `zd_mem_lat_dual1_iff`), with membership in `Iᵢ⁻¹Aᵢᵛ` read off
+  from orders at the height-one primes of `Aᵢ` (`IsDedekindDomain.HeightOneSpectrum`), which are the horizontal primes meeting `Vᵢ`.
+Then `frrZ_hdual_of_sections` (docs/consumer_patches/FaltingsZetaDualLattice.lean) gives `hdual`, and `frrZetaFacts_of_dual` closes
+`FaltingsZetaGenericCurveFacts`. No general `𝓞_K → K` flat-base-change lemma was built (A06T3 worker: FRR's
+`RelativeCech.cechComplexIso` is already base-map-general). Build note: A06's 231-module `ChartXSigma` closure was not built in
+this worktree; its artifacts were copied from the byte-identical `/home/user/wt-a06` build (sources compared file by file).
+
 ## M5b-CPU · `ArakelovComplexPointUniformizer C` (rr/FaltingsArakelovAlgebraicMeromorphicLocalFormPoints.lean:312 at gifted-allen f77213dcd) — PROVED (worker wF3)
 
 FRR statement: for every complex point `y` of `X_σ`, open `U ∋ x = arakelovComplexPointCenter C σ y` and `π ∈ Γ(U, O)` with
