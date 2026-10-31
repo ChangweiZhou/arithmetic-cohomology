@@ -21,12 +21,14 @@ import FaltingsRRLineBundleFinalAssembly
   hypotheses under their exact names.
 -/
 noncomputable section
+set_option quotPrecheck false
 set_option autoImplicit false
 open AlgebraicGeometry CategoryTheory NumberField Module
 open ArithCoh.Curves ArithCoh.RelativeCanonical ArithCoh.SerreLambda
 open ArithCoh.DRR ArithCoh.DRR.Divisor ArithCoh.SheafCoh ArithCoh.Archimedean
 open ArithCoh.Jorgenson.OmegaAdjKaehler ArithCoh.Jorgenson.DeligneDualLine
 open ArithCoh.Faltings ArithCoh.Faltings.Calculus
+open ArithCoh.Archimedean.ComplexPointInsertion
 open scoped Classical BigOperators TensorProduct
 namespace ArithCoh.Faltings.RiemannRochConstruction
 
@@ -42,15 +44,24 @@ local instance m5ceTopology (w : InfinitePlace K) :
     TopologicalSpace (ComplexRationalPoint C₀ w.embedding) :=
   complexRationalPointTopology C₀ w.embedding
 variable
-  (P : ∀ w : InfinitePlace K, ComplexFibreFiniteFramePartition C₀ w.embedding hSmooth
+  (P : ∀ w : InfinitePlace K, ComplexFibreFiniteFramePartition C.toProjectiveFlatRelativeCurve w.embedding hSmooth
     (SheafOfModules.unit C.X.ringCatSheaf))
-  (A : ∀ w : InfinitePlace K, ComplexFibreSmoothAreaDensity C₀ w.embedding hSmooth
+  (A : ∀ w : InfinitePlace K, ComplexFibreSmoothAreaDensity C.toProjectiveFlatRelativeCurve w.embedding hSmooth
     (SheafOfModules.unit C.X.ringCatSheaf))
-  (hConnected : ∀ w : InfinitePlace K, PreconnectedSpace (ComplexRationalPoint C₀ w.embedding))
-  (omega_rel : RR.Divisor C₀)
-  (eOmega : RR.divisorSheaf C₀ hregular hdim omega_rel ≅ omegaAdj C)
+  (hConnected : ∀ w : InfinitePlace K, PreconnectedSpace (ComplexRationalPoint C.toProjectiveFlatRelativeCurve w.embedding))
+  (omega_rel : RR.Divisor C.toProjectiveFlatRelativeCurve)
+  (eOmega : RR.divisorSheaf C.toProjectiveFlatRelativeCurve hregular hdim omega_rel ≅ omegaAdj C)
 
-local notation "I" => actualRRIntersection C₀ hregular hdim hSmooth P A hConnected
+attribute [local instance] coordinateAlgebra
+local instance m5ceGenericField (E : RelEffCartierDivisor C.f) [IsIntegral E.D] :
+    Field (primeHorizontalGenericField C₀ E) :=
+  primeHorizontalGenericField_field C₀ E
+local instance m5ceGenericFinite (E : RelEffCartierDivisor C.f) [IsIntegral E.D] :
+    FiniteDimensional K (primeHorizontalGenericField C₀ E) :=
+  primeHorizontalGenericField_finite C₀ E
+local instance m5ceGenericSeparable (E : RelEffCartierDivisor C.f) [IsIntegral E.D] :
+    Algebra.IsSeparable K (primeHorizontalGenericField C₀ E) :=
+  primeHorizontalGenericField_separable C₀ E
 
 /-- **Named Prop (the analytic step of M5ce (a))**: the Green-vs-residue log ratio is the
 constant `c w` at every complex point of every horizontal prime over `w`. -/
@@ -65,6 +76,8 @@ def arakelovCanonicalDivisor (c : InfinitePlace K → ℝ) : RR.Divisor C₀ :=
 
 /-- `#E_w(ℂ) = deg p` for the support index of the horizontal correction. -/
 theorem m5ce_supportIndex_card (p : RR.Prime C₀) (hp : (C.f p.1).asIdeal = ⊥) (σ : K →+* ℂ) :
+    letI : IsIntegral (RR.horizontalCartier C₀ hregular hdim p hp).D :=
+      RR.horizontalCartier_isIntegral C₀ hregular hdim p hp
     letI : Fintype (actualHorizontalResidueSupportIndex C
         (RR.horizontalCartier C₀ hregular hdim p hp) σ) := Fintype.ofFinite _
     (Fintype.card (actualHorizontalResidueSupportIndex C
@@ -90,6 +103,8 @@ theorem m5ce_primeTraceDefect (c : InfinitePlace K → ℝ)
   split_ifs with hp
   · unfold actualRRTraceAdjunctionDefect
     refine Finset.sum_congr rfl fun w _ => ?_
+    haveI : IsIntegral (RR.horizontalCartier C₀ hregular hdim p hp).D :=
+      RR.horizontalCartier_isIntegral C₀ hregular hdim p hp
     letI : Fintype (actualHorizontalResidueSupportIndex C
         (RR.horizontalCartier C₀ hregular hdim p hp) w.embedding) := Fintype.ofFinite _
     have hcard := m5ce_supportIndex_card C hregular hdim p hp w.embedding
@@ -101,16 +116,16 @@ theorem m5ce_primeTraceDefect (c : InfinitePlace K → ℝ)
 
 /-- `(D, Σ_w c_w F_w) = Σ_w c_w mult_w deg D_K`. -/
 theorem m5ce_pair_fibres (c : InfinitePlace K → ℝ) (D : RR.Divisor C₀) :
-    (I).pair D (∑ w : InfinitePlace K, infiniteFibre (RR.Prime C₀) (InfinitePlace K) w (c w)) =
+    (actualRRIntersection C₀ hregular hdim hSmooth P A hConnected).pair D (∑ w : InfinitePlace K, infiniteFibre (RR.Prime C₀) (InfinitePlace K) w (c w)) =
       ∑ w : InfinitePlace K, c w * (w.mult : ℝ) *
         D.1.sum (fun p n => (n : ℝ) * RR.primeGenericDegree C₀ hregular hdim p) := by
   have hsum : ∀ s : Finset (InfinitePlace K),
-      (I).pair D (∑ w ∈ s, infiniteFibre (RR.Prime C₀) (InfinitePlace K) w (c w)) =
-        ∑ w ∈ s, (I).pair D (infiniteFibre (RR.Prime C₀) (InfinitePlace K) w (c w)) := by
+      (actualRRIntersection C₀ hregular hdim hSmooth P A hConnected).pair D (∑ w ∈ s, infiniteFibre (RR.Prime C₀) (InfinitePlace K) w (c w)) =
+        ∑ w ∈ s, (actualRRIntersection C₀ hregular hdim hSmooth P A hConnected).pair D (infiniteFibre (RR.Prime C₀) (InfinitePlace K) w (c w)) := by
     intro s
     induction s using Finset.induction_on with
     | empty => simp only [Finset.sum_empty, AdditiveIntersection.zero_right]
-    | insert a s ha ih => rw [Finset.sum_insert ha, Finset.sum_insert ha, (I).add_right, ih]
+    | insert a s ha ih => rw [Finset.sum_insert ha, Finset.sum_insert ha, (actualRRIntersection C₀ hregular hdim hSmooth P A hConnected).add_right, ih]
   rw [hsum]
   refine Finset.sum_congr rfl fun w _ => ?_
   rw [ArakelovPairingSpec.actual_fibre_right C₀ hregular hdim hSmooth P A hConnected D w (c w)]
@@ -122,9 +137,9 @@ theorem actualRRLineBundleCanonicalPairing_eq_pair (c : InfinitePlace K → ℝ)
     (hc : ArakelovOmegaLogRatioConstant C hregular hdim hSmooth P A hConnected omega_rel eOmega c)
     (D : RR.Divisor C₀) :
     actualRRLineBundleCanonicalPairing C hregular hdim hSmooth P A hConnected omega_rel eOmega D =
-      (I).pair D (arakelovCanonicalDivisor C hregular hdim omega_rel c) := by
+      (actualRRIntersection C₀ hregular hdim hSmooth P A hConnected).pair D (arakelovCanonicalDivisor C omega_rel c) := by
   unfold actualRRLineBundleCanonicalPairing arakelovCanonicalDivisor
-  rw [(I).add_right, m5ce_pair_fibres]
+  rw [(actualRRIntersection C₀ hregular hdim hSmooth P A hConnected).add_right, m5ce_pair_fibres]
   congr 1
   simp_rw [m5ce_primeTraceDefect C hregular hdim hSmooth P A hConnected omega_rel eOmega c hc]
   unfold Finsupp.sum
@@ -135,9 +150,9 @@ theorem actualRRLineBundleCanonicalPairing_eq_pair (c : InfinitePlace K → ℝ)
 
 /-! ### (b): invariance of χ under principal divisors -/
 
-variable (hGI : GeometricallyIrreducible (genericFibreMap C₀))
+variable (hGI : GeometricallyIrreducible (genericFibreMap C.toProjectiveFlatRelativeCurve))
   (ν0 : ∀ w : InfinitePlace K,
-    pointLambda C₀ w.embedding (complexLine C₀ w.embedding
+    pointLambda C.toProjectiveFlatRelativeCurve w.embedding (complexLine C.toProjectiveFlatRelativeCurve w.embedding
       (SheafOfModules.unit C.X.ringCatSheaf)) → ℝ)
   (hν0Hom : ∀ w (c : ℂ) x, ν0 w (c • x) = ‖c‖ * ν0 w x)
   (hν0Pos : ∀ w x, x ≠ 0 → 0 < ν0 w x)
@@ -166,8 +181,8 @@ theorem actualRRGreenHaarChi_add_principal (c : InfinitePlace K → ℝ)
     rw [J.add_right, AdditiveIntersection.add_left, AdditiveIntersection.add_left, hF, hF,
       J.symm D F, hF]
     ring
-  have h2 : J.pair (D + F) (arakelovCanonicalDivisor C hregular hdim omega_rel c) =
-      J.pair D (arakelovCanonicalDivisor C hregular hdim omega_rel c) := by
+  have h2 : J.pair (D + F) (arakelovCanonicalDivisor C omega_rel c) =
+      J.pair D (arakelovCanonicalDivisor C omega_rel c) := by
     rw [AdditiveIntersection.add_left, hF, add_zero]
   rw [h1, h2]
 
@@ -177,17 +192,17 @@ of `arakelovPrincipal_pair_eq_zero_of_localStructure`). -/
 theorem actualRRGreenHaarChi_add_principal_of_localStructure (c : InfinitePlace K → ℝ)
     (hc : ArakelovOmegaLogRatioConstant C hregular hdim hSmooth P A hCon omega_rel eOmega c)
     (f : C.X.functionFieldˣ)
-    (hL : ArakelovPrincipalLocalStructure C₀ hregular hdim hSmooth P A hCon f)
-    (hFp : ArakelovPrincipalFiniteProduct C₀ hregular hdim f)
+    (hL : RR.ArakelovPrincipalLocalStructure C₀ hregular hdim hSmooth P A hCon f)
+    (hFp : RR.ArakelovPrincipalFiniteProduct C₀ hregular hdim f)
     (hS : ∀ p : RR.Prime C₀, (C.f p.1).asIdeal = ⊥ →
-      p ∈ (actualRRFiniteOrdDivisor C₀ hregular f).support →
-        arakelovPrincipalRow C₀ hregular hdim hSmooth P A hCon f p = 0)
+      p ∈ (RR.actualRRFiniteOrdDivisor C₀ hregular f).support →
+        RR.arakelovPrincipalRow C₀ hregular hdim hSmooth P A hCon f p = 0)
     (D : RR.Divisor C₀) :
     actualRRGreenHaarChi C₀ hregular hdim hSmooth P A hCon ν0 hν0Hom hν0Pos
-        (D + arakelovPrincipal C₀ hregular hSmooth P A f) =
+        (D + RR.arakelovPrincipal C₀ hregular hSmooth P A f) =
       actualRRGreenHaarChi C₀ hregular hdim hSmooth P A hCon ν0 hν0Hom hν0Pos D :=
   actualRRGreenHaarChi_add_principal C hregular hdim hSmooth P A omega_rel eOmega hGI ν0 hν0Hom
-    hν0Pos c hc _ (fun E => arakelovPrincipal_pair_eq_zero_of_localStructure C₀ hregular hdim
+    hν0Pos c hc _ (fun E => RR.arakelovPrincipal_pair_eq_zero_of_localStructure C₀ hregular hdim
       hSmooth P A hCon (ArakelovPairingSpec.actual C₀ hregular hdim hSmooth P A hCon) f hL hFp hS E)
     D
 

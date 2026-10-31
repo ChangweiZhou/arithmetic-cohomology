@@ -78,6 +78,32 @@ local notation "PB" => Scheme.Modules.pullback (complexFibreι C w.embedding)
 local notation "CL" => complexLine C w.embedding
 local notation "PK" => FiniteSignedNormCore.actualRRNormPacket C w.embedding
 
+/-- Determinant transport along isomorphic sheaves (generic; by equality induction). -/
+theorem faltingsLambdaWordDet_heq {A A' B B' : (complexFibre C w.embedding).Modules}
+    (hA : A = A') (hB : B = B') (E : A ≅ B) (E' : A' ≅ B') (hE : HEq E E')
+    (x : pointLambda C w.embedding A) :
+    HEq (ActualSwapCohomology.determinantEquiv (baseHom (complexFibreMap C w.embedding)) E x)
+      (ActualSwapCohomology.determinantEquiv (baseHom (complexFibreMap C w.embedding)) E'
+        (cast (congrArg (fun M => pointLambda C w.embedding M) hA) x)) := by
+  subst hA hB
+  cases hE
+  rfl
+
+omit [IsIntegral C.X] in
+theorem faltingsLambdaWord_complexLine_eq (L : C.X.Modules) : CL L = (PB).obj L := rfl
+
+/-- The transport of the drop move is the d3 vertical transport. -/
+theorem faltingsLambdaWordDrop_det (d : (faltingsLambdaPrime%) C →₀ ℤ) (a : Prime)
+    (t : List Prime) (h : faltingsLambdaWordDroppable C a)
+    (x : pointLambda C w.embedding (CL (Tail[d, a :: t]))) :
+    faltingsLambdaWordDet C w (faltingsLambdaWordDrop C hregular hdim w d a t h) x =
+      faltingsLambdaVerticalTransport C hregular hdim w d a h t x := by
+  rw [faltingsLambdaWordDet_apply]
+  exact eq_of_heq (faltingsLambdaWordDet_heq C w
+    (faltingsLambdaWord_complexLine_eq C w _) (faltingsLambdaWord_complexLine_eq C w _)
+    (faltingsLambdaWordDrop C hregular hdim w d a t h)
+    ((faltingsLambdaVerticalConsIso%) C hregular hdim w.embedding d a h t) HEq.rfl x)
+
 /-- **Vertical drops are isometries** for the words of any d3 metric (field `insertV`). -/
 theorem faltingsLambdaWord_drop_isometry
     {ν0 : PK (CL (SheafOfModules.unit C.X.ringCatSheaf))}
@@ -87,9 +113,10 @@ theorem faltingsLambdaWord_drop_isometry
     (x : pointLambda C w.embedding (CL (Tail[d, a :: t]))) :
     (S.word d t).val (faltingsLambdaWordDet C w
         (faltingsLambdaWordDrop C hregular hdim w d a t h) x) = (S.word d (a :: t)).val x := by
-  rw [S.insertV d a t h x]
-  rfl
+  rw [faltingsLambdaWordDrop_det]
+  exact (S.insertV d a t h x).symm
 
+set_option maxHeartbeats 4000000 in
 /-- **Two-step coherence for horizontal primes (research-scale input of T1-W).** For two
 distinct horizontal primes a ≠ b, inserting b after a equals inserting a after b,
 transported along the actual head swap. -/
@@ -105,6 +132,7 @@ def FaltingsLambdaHorizontalSwap : Prop :=
         (faltingsLambdaSignedPowerNorm C hregular hdim hSmooth w Pw Aw hCw a ha d (b :: t)
           (faltingsLambdaSignedPowerNorm C hregular hdim hSmooth w Pw Aw hCw b hb d t η)).val x
 
+set_option maxHeartbeats 4000000 in
 /-- **Naturality of the horizontal head insertion (input of T1-W).** For a horizontal prime
 a and a move E : Tail[d, l]_w ≅ Tail[d, m]_w, inserting a commutes with E:
 `ins_a (E^* η) = (lift a E)^* (ins_a η)`. -/
@@ -122,6 +150,7 @@ def FaltingsLambdaHorizontalLiftNatural : Prop :=
 namespace FaltingsLambdaMetric
 variable {C hregular hdim hSmooth w Pw Aw hCw}
 
+set_option maxHeartbeats 4000000 in
 /-- Under the two isolated inputs, every move is an isometry for the words of a d3
 metric. -/
 theorem move_isometry {ν0 : PK (CL (SheafOfModules.unit C.X.ringCatSheaf))}
@@ -155,6 +184,7 @@ theorem move_isometry {ν0 : PK (CL (SheafOfModules.unit C.X.ringCatSheaf))}
     rw [S.insertH d a m ha1, S.insertH d a l ha1, hl]
     exact (hNAT d a ha1 e he (S.word d m) y).symm
 
+set_option maxHeartbeats 4000000 in
 /-- **Word independence of the per-place norms (T1-W), under the two isolated inputs.**
 For two duplicate-free words l, m covering the support of d, whose horizontal letters have
 nonzero coefficients, there are moves e : Tail[d, l]_w → Tail[d, n]_w and
@@ -183,6 +213,7 @@ theorem word_independent {ν0 : PK (CL (SheafOfModules.unit C.X.ringCatSheaf))}
   rw [← S.move_isometry hSW hNAT d hf, LinearEquiv.apply_symm_apply,
     S.move_isometry hSW hNAT d he]
 
+set_option maxHeartbeats 4000000 in
 /-- **Word independence against λ(O(D)) (T1-W).** The norm `N (d, 0)` on λ(O(D)) (fixed
 word `d.support.toList`) is the norm of any duplicate-free word l covering the support with
 nonzero horizontal coefficients, transported by moves. -/

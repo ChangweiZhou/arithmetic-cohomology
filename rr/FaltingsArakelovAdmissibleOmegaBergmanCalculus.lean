@@ -17,7 +17,7 @@ Pure one- and two-variable Wirtinger calculus on `ℂ`, `ℂ × ℂ`.
 noncomputable section
 set_option autoImplicit false
 open Filter
-open scoped Topology ComplexConjugate
+open scoped Topology ComplexConjugate ContDiff
 namespace ArithCoh.Faltings.RiemannRochConstruction
 open ArithCoh.Archimedean
 
@@ -135,5 +135,52 @@ theorem arakelovDpartial_inv_conj_sub {z w : ℂ} (hz : z ≠ w) :
   rw [localDpartial_eq_star_localDbar_star hsd]
   simp only [star_star]
   rw [localDbar_of_hasDerivAt hg, star_zero]
+
+theorem arakelovLocalDbar_add {f g : ℂ → ℂ} {z : ℂ} (hf : DifferentiableAt ℝ f z)
+    (hg : DifferentiableAt ℝ g z) :
+    localDbar (fun w => f w + g w) z = localDbar f z + localDbar g z := by
+  unfold localDbar
+  rw [fderiv_fun_add hf hg, map_add]
+
+theorem arakelovLocalDpartial_add {f g : ℂ → ℂ} {z : ℂ} (hf : DifferentiableAt ℝ f z)
+    (hg : DifferentiableAt ℝ g z) :
+    localDpartial (fun w => f w + g w) z = localDpartial f z + localDpartial g z := by
+  unfold localDpartial
+  rw [fderiv_fun_add hf hg]
+  simp only [ContinuousLinearMap.add_apply]
+  ring
+
+/-- The `w`-slice `∂̄` of a smooth function on `ℂ × ℂ` is smooth in `z`. -/
+theorem arakelovDbarSlice_contDiffAt {F : ℂ × ℂ → ℂ} {z w : ℂ} (hF : ContDiffAt ℝ ∞ F (z, w)) :
+    ContDiffAt ℝ ∞ (fun z' => localDbar (fun w' => F (z', w')) w) z := by
+  have hpair : Tendsto (fun z' : ℂ => ((z', w) : ℂ × ℂ)) (𝓝 z) (𝓝 (z, w)) :=
+    (continuous_id.prodMk continuous_const).tendsto z
+  have hev : ∀ᶠ z' in 𝓝 z, DifferentiableAt ℝ F (z', w) :=
+    hpair.eventually (((hF.of_le (by decide : (2 : WithTop ℕ∞) ≤ ∞)).eventually (by simp)).mono
+      fun q hq => hq.differentiableAt (by simp))
+  have hslice : (fun z' => localDbar (fun w' => F (z', w')) w) =ᶠ[𝓝 z]
+      fun z' => (2 : ℂ)⁻¹ * (fderiv ℝ F (z', w) (0, 1) +
+        Complex.I * fderiv ℝ F (z', w) (0, Complex.I)) := by
+    filter_upwards [hev] with z' hz'
+    have h := (hz'.hasFDerivAt.comp w (hasFDerivAt_prodMk_right (𝕜 := ℝ) z' w)).fderiv
+    unfold localDbar
+    change dbarCoefficient (fderiv ℝ (F ∘ fun w' => (z', w')) w) = _
+    rw [h, dbarCoefficient_apply]
+    simp
+  have hD : ContDiffAt ℝ ∞ (fderiv ℝ F) (z, w) := hF.fderiv_right (m := ∞) (by simp)
+  have hDc : ContDiffAt ℝ ∞ (fun z' : ℂ => fderiv ℝ F (z', w)) z :=
+    hD.comp z ((contDiff_id.prodMk contDiff_const).contDiffAt)
+  have hv : ∀ v : ℂ × ℂ, ContDiffAt ℝ ∞ (fun z' : ℂ => fderiv ℝ F (z', w) v) z := fun v =>
+    hDc.clm_apply contDiffAt_const
+  refine ContDiffAt.congr_of_eventuallyEq ?_ hslice
+  exact contDiffAt_const.mul ((hv _).add (contDiffAt_const.mul (hv _)))
+
+theorem arakelovInvConjSub_contDiffAt {z w : ℂ} (hz : z ≠ w) :
+    ContDiffAt ℝ ∞ (fun z' => (2 * conj (w - z'))⁻¹) z := by
+  have h0 : (2 * conj (w - z)) ≠ 0 :=
+    mul_ne_zero two_ne_zero ((map_ne_zero _).mpr (sub_ne_zero.mpr (Ne.symm hz)))
+  have hc : ContDiff ℝ ∞ (fun z' : ℂ => 2 * conj (w - z')) :=
+    contDiff_const.mul (Complex.conjCLE.contDiff.comp (contDiff_const.sub contDiff_id))
+  exact hc.contDiffAt.inv h0
 
 end ArithCoh.Faltings.RiemannRochConstruction

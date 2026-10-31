@@ -798,3 +798,26 @@ segment periods. The X_σ route is ThetaFamily's `abelNormedIntegralPeriods` lat
 Bridge outline: (⊆) a `ChartLoop` gives a based loop by `ChartChain.pathTo` plus a connecting path, and the chart-chain integral equals
 `abelPathIntegral` (subdivide each C¹ segment into chart discs; use local primitives as in `rePotential_local`); (⊇) every based
 loop is homotopic to a chart chain (Lebesgue-number subdivision) and `abelPathIntegral` is homotopy invariant (built in the Abel stack).
+
+### Status (follow-up 9, theta lane): L1 reduced to two topological Props; route evaluation
+
+**Evaluation of the nerve route (coordinator's steps 1–3): it holds up**, with two corrections.
+- Step 1 needs *shrunk* convex pieces: chart balls `U_q = chart⁻¹ B(c_q, r_q)` with `closedBall(c_q, 2r_q) ⊆ target`. The transition
+  functional `τ(q,q',x) = Ψ_q(x) − Ψ_{q'}(x)` (`Ψ_q(x)` = period functional of the straight chart segment `c_q → x`, linear in the form)
+  is only *locally constant* on `U'_q ∩ U'_{q'}` (2r-balls), which may have infinitely many components; it takes finitely many values on
+  the compact `K = chart⁻¹ closedBall(c_q,r_q) ∩ chart⁻¹ closedBall(c_{q'},r_{q'})`. So `Λ ⊆ ⟨D⟩`, `D = ⋃ τ(K_{qq'})` finite.
+  Per segment, by Lebesgue subdivision: `∫_seg − (Ψ_{q'}(end) − Ψ_q(start)) ∈ ⟨D⟩` for any admissible `q, q'` (prove on short
+  intervals by FTC + holForms cocycle, then additivity over `[a,m] ∪ [m,b]`, induction on the subdivision); choosing one `q` per join
+  point telescopes the loop to `0 mod ⟨D⟩`. No nerve/H₁ combinatorics is needed for FG. Jorgenson's chains do not help with subdivision.
+- Step 2 needs the cocycle `c` on *components* (edge = (q, q', component of `U'_q ∩ U'_{q'}` meeting `K_{qq'}`), finitely many), defined
+  from χ via edge loops `b_q → x → b_{q'} → (spanning-tree path) → b_q`; cocycle identity on triple overlaps because the three edge loops
+  sum to a loop of period 0. Then `f_q = Σ_k ρ_k c_{kq}` (smooth partition subordinate to `U'`), `α = d f_q` as a `SmoothRealForm`
+  (chart independence as in `pullCov_indep`), periods by the same subdivision. Estimated 1–1.5k lines; step 1 0.5–0.7k.
+- Step 3 (algebra): **done**, and simpler than discreteness: FG ⇒ free (torsion-free in a ℂ-space); the real-period map
+  `T f = (Re eₖ f)ₖ` is injective (real half, follow-up 8) and surjective (characters + Hodge), so `rank Λ = 2g` directly.
+
+Built: `Theta/Surface/MarkingExistenceRank.lean` (9 s, lb.sh OK; audit 55 decls, standard axioms):
+`LoopPeriodsFG S`, `LoopCharactersRealizable S`, `exists_holForm_of_closed`, `loopPeriods_isTorsionFree`,
+**`loopLatticeRank_of_fg_of_characters : LoopPeriodsFG S → LoopCharactersRealizable S → HodgeDecompositionExistsSmooth S →
+LoopLatticeRank S`** (compact T2 preconnected nonempty), and `loopLatticeRank_xSigma_of_fg_of_characters` (Hodge built on X_σ).
+Next: `MarkingExistenceFG.lean` (step 1, design above), then `MarkingExistenceCharacters.lean` (step 2).

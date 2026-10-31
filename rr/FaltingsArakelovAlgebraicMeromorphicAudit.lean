@@ -1,7 +1,7 @@
-import FaltingsArakelovAlgebraicMeromorphicContinuity
+import FaltingsArakelovAlgebraicMeromorphicDim
 
-/-! Axiom audit for `FaltingsArakelovAlgebraicMeromorphicPoints` and
-`FaltingsArakelovAlgebraicMeromorphicContinuity` (M5b-close). -/
+/-! Axiom audit for `FaltingsArakelovAlgebraicMeromorphic{Points,Continuity,Centres,Dim}`
+(M5b-close). -/
 open ArithCoh.Faltings.RR ArithCoh.Faltings.RiemannRochConstruction
 
 #print axioms arakelovStalk_algebraMap_germ_eq
@@ -35,3 +35,20 @@ open ArithCoh.Faltings.RR ArithCoh.Faltings.RiemannRochConstruction
 #print axioms arakelovPrincipal_isUnit_at_center
 #print axioms arakelovPrincipalLogAbsContinuous_of_centres
 #print axioms arakelovPrincipalLogAbsContinuous_of_parts
+#print axioms arakelovSpecHom_ext
+#print axioms arakelovStalkClosedPointTo_factor
+#print axioms arakelovStalkClosedPointTo_surjective_comp
+#print axioms ArithCoh.Faltings.RR.ComplexRationalPoint.ext_of_toArithmetic
+#print axioms arakelovPrimeGenericMap_eq_spec
+#print axioms arakelovSpecIncludeRight_surjective
+#print axioms arakelovPrimeStalkToField_surjective
+#print axioms arakelovPrimeGenericMap_over
+#print axioms arakelovComplexPoint_eq_originalPoint
+#print axioms arakelovHorizontalPrimePointsComplete
+#print axioms arakelovStalk_dim_add_one_le
+#print axioms arakelovComplexPointCenter_exists_specialization
+#print axioms arakelovComplexPointCentreDim_holds
+#print axioms arakelovComplexPointCentres_holds
+#print axioms arakelovPrincipalLogAbsContinuous_holds
+#print axioms arakelovPrincipalFiniteProduct_of_normFormula
+#print axioms arakelovPrincipal_pair_eq_zero_of_current_normFormula

@@ -105,8 +105,11 @@ theorem arakelovComplexPointCentreDim_holds : ArakelovComplexPointCentreDim C :=
     (lt_of_lt_of_le (WithBot.bot_lt_coe 1) hlow).ne'
   obtain ⟨n, hn⟩ := WithBot.ne_bot_iff_exists.mp hne
   rw [← hn] at hlow hup ⊢
-  have hn2 : n + 1 ≤ 2 := by exact_mod_cast hup
-  have hn1 : 1 ≤ n := by exact_mod_cast hlow
+  rw [show (2 : WithBot ℕ∞) = ((2 : ℕ∞) : WithBot ℕ∞) from rfl, ← WithBot.coe_one,
+    ← WithBot.coe_add] at hup
+  rw [← WithBot.coe_one] at hlow
+  have hn2 : n + 1 ≤ 2 := WithBot.coe_le_coe.mp hup
+  have hn1 : 1 ≤ n := WithBot.coe_le_coe.mp hlow
   have hntop : n ≠ ⊤ := by
     rintro rfl
     simp at hn2
@@ -128,5 +131,72 @@ theorem arakelovPrincipalLogAbsContinuous_holds (f : C.X.functionFieldˣ) :
     ArakelovPrincipalLogAbsContinuous C hregular hdim f :=
   arakelovPrincipalLogAbsContinuous_of_centres C hregular hdim
     (arakelovComplexPointCentres_holds C hregular hdim) f
+
+end ArithCoh.Faltings.RR
+
+/-! ### The finite product formula reduced to the finite norm formula, and M5b -/
+
+namespace ArithCoh.Faltings.RR
+variable {K : Type} [Field K] [NumberField K] (C : ProjectiveFlatRelativeCurve K) [IsIntegral C.X]
+  (hregular : ∀ y : C.X,
+    ((IsLocalRing.maximalIdeal (C.X.presheaf.stalk y)).spanFinrank : WithBot ℕ∞) =
+      ringKrullDim (C.X.presheaf.stalk y))
+  (hdim : ∀ y : C.X, ringKrullDim (C.X.presheaf.stalk y) ≤ 2)
+
+/-- **Named Prop (finite half of item (c)).** Off the support of `div f`, the finite Cartier
+lengths of `div f` along a horizontal prime `p` give
+`Σ_q ord_q(f) (p,q)_fin = − log ∏_{v finite} ‖N_{K(p)/K}(f|_p)‖_v`. -/
+def ArakelovPrincipalFiniteNormFormula (f : C.X.functionFieldˣ) : Prop :=
+  ∀ (p : RR.Prime C) (hp : (C.f p.1).asIdeal = ⊥)
+    (hpf : p ∉ (actualRRFiniteOrdDivisor C hregular f).support),
+    letI : IsIntegral (RR.horizontalCartier C hregular hdim p hp).D :=
+      RR.horizontalCartier_isIntegral C hregular hdim p hp
+    letI := primeHorizontalGenericField_field C (RR.horizontalCartier C hregular hdim p hp)
+    ∑ q ∈ (actualRRFiniteOrdDivisor C hregular f).support.attach,
+        ((actualRRFiniteOrdDivisor C hregular f q.1 : ℤ) : ℝ) *
+          actualRRDistinctPrimeFiniteIntersection C hdim p q.1 (fun h => hpf (h ▸ q.2)) =
+      -Real.log (ArithCoh.Faltings.Calculus.principalFiniteMass (Algebra.norm K
+        (arakelovPrimeRestriction C (RR.horizontalCartier C hregular hdim p hp)
+          (f : C.X.functionField))))
+
+/-- **`ArakelovPrincipalFiniteProduct` from the finite norm formula** (the archimedean half is
+`arakelovPrincipal_placePointLogSum_eq`). -/
+theorem arakelovPrincipalFiniteProduct_of_normFormula (f : C.X.functionFieldˣ)
+    (hN : ArakelovPrincipalFiniteNormFormula C hregular hdim f) :
+    ArakelovPrincipalFiniteProduct C hregular hdim f := by
+  intro p hp hpf
+  exact (hN p hp hpf).trans (arakelovPrincipal_placePointLogSum_eq C hregular hdim f p hp hpf).symm
+
+variable (hSmooth : SmoothOfRelativeDimension 1 (genericFibreMap C))
+
+local instance arakelovMeroDimTopologyW (w : InfinitePlace K) :
+    TopologicalSpace (ComplexRationalPoint C w.embedding) :=
+  complexRationalPointTopology C w.embedding
+local instance arakelovMeroDimMeasurableSpaceW (w : InfinitePlace K) :
+    MeasurableSpace (ComplexRationalPoint C w.embedding) :=
+  borel (ComplexRationalPoint C w.embedding)
+
+variable
+  (P : ∀ w : InfinitePlace K, ComplexFibreFiniteFramePartition C w.embedding hSmooth
+    (SheafOfModules.unit C.X.ringCatSheaf))
+  (A : ∀ w : InfinitePlace K, ComplexFibreSmoothAreaDensity C w.embedding hSmooth
+    (SheafOfModules.unit C.X.ringCatSheaf))
+  (hConnected : ∀ w : InfinitePlace K, PreconnectedSpace (ComplexRationalPoint C w.embedding))
+
+/-- **M5b** from Poincaré–Lelong for `f`, the finite norm formula and the in-support balance
+(continuity of `log |f|_w` off `div f` is now proved). -/
+theorem arakelovPrincipal_pair_eq_zero_of_current_normFormula
+    (S : ArakelovPairingSpec C hregular hdim hSmooth P A hConnected)
+    (f : C.X.functionFieldˣ)
+    (hC : ArakelovPrincipalLogAbsCurrent C hregular hdim hSmooth P A f)
+    (hN : ArakelovPrincipalFiniteNormFormula C hregular hdim f)
+    (hS : ∀ p : RR.Prime C, (C.f p.1).asIdeal = ⊥ →
+      p ∈ (actualRRFiniteOrdDivisor C hregular f).support →
+        arakelovPrincipalRow C hregular hdim hSmooth P A hConnected f p = 0)
+    (D : RR.Divisor C) :
+    S.pair (arakelovPrincipal C hregular hSmooth P A f) D = 0 :=
+  arakelovPrincipal_pair_eq_zero_of_current C hregular hdim hSmooth P A hConnected S f hC
+    (arakelovPrincipalLogAbsContinuous_holds C hregular hdim f)
+    (arakelovPrincipalFiniteProduct_of_normFormula C hregular hdim f hN) hS D
 
 end ArithCoh.Faltings.RR

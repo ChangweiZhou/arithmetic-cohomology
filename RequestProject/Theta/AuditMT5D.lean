@@ -2,6 +2,7 @@ import RequestProject.Theta.Surface.PoincareDualObstruction
 import RequestProject.Theta.Surface.DolbeaultReduction
 import RequestProject.Theta.Surface.DolbeaultXSigma
 import RequestProject.Theta.Surface.MarkingExistenceLattice
+import RequestProject.Theta.Surface.MarkingExistenceRank
 
 /-! Axiom audit for MT5D (theta lane, follow-up 6). -/
 
@@ -68,3 +69,7 @@ example : (⊤ : WithTop ℕ∞) = ω := rfl
 #print axioms ArithCoh.Theta.rePotential_const
 #print axioms ArithCoh.Theta.eq_zero_of_re_loopPeriods
 #print axioms ArithCoh.Theta.loopLatticeRank_of_discrete
+-- L1 from FG + characters (follow-up 9)
+#print axioms ArithCoh.Theta.exists_holForm_of_closed
+#print axioms ArithCoh.Theta.loopLatticeRank_of_fg_of_characters
+#print axioms ArithCoh.Theta.loopLatticeRank_xSigma_of_fg_of_characters

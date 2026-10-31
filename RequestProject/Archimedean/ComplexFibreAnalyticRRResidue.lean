@@ -465,7 +465,7 @@ theorem complexFibreRRCutoffCoeff_localDbar {j : I} {z : ℂ} (hz : z ∈ (φ j)
               ⟨_, hm, (φ (dat.chart a.val)).left_inv hs⟩
           change chartDbar _ (dat.cutoff a.val) _ = 0
           exact image_eq_zero_of_notMem_tsupport (fun hm =>
-            hns ((chartDbar _ (dat.cutoff a.val)).tsupport_subset hm))
+            hns (chartDbar_support _ (dat.cutoff a.val) hm))
       simp only [complexFibreRRResidueCoeff, hzero, zero_mul, mul_zero]
     · rw [complexFibreMLFormCoeff, if_neg hs]
   · have hf := complexFibreRR_L_analyticAt hS f hz hp
@@ -498,8 +498,11 @@ theorem complexFibreRRCutoffCoeff_localDbar {j : I} {z : ℂ} (hz : z ∈ (φ j)
     · have hzT : z ∈ ((φ j).symm.trans (φ (dat.chart a.val))).source := ⟨hz, hs⟩
       rw [if_pos hs, if_pos hs, f.property.2.2.1 j _ z hzT,
         complexFibreCanonicalUnitCoefficient_overlap C σ hSmooth j _ z hzT]
+      have hT : ((φ j).symm.trans (φ (dat.chart a.val))) z =
+          (φ (dat.chart a.val)) ((φ j).symm z) := rfl
       simp only [complexFibreRRResidueCoeff, complexFibreFormFrameCoefficient]
-      rfl
+      rw [hT]
+      ring
     · rw [if_neg hs, if_neg hs, zero_mul, neg_zero]
 
 theorem complexFibreRRCutoffSection_dbar :
@@ -513,8 +516,13 @@ theorem complexFibreRRCutoffSection_dbar :
   rw [ComplexFibreRRChartForms.form, Submodule.coe_sum, Finset.sum_apply, Finset.sum_apply]
   change form01 (localDbar (complexFibreRRCutoffCoeff dat f j) z.val) = _
   rw [complexFibreRRCutoffCoeff_localDbar dat hS f hz]
-  simp only [form01, Finset.sum_smul]
-  rfl
+  refine ContinuousLinearMap.ext fun v => ?_
+  rw [ContinuousLinearMap.sum_apply]
+  change (∑ a : S, complexFibreMLFormCoeff C σ hSmooth (dat.chart a.val)
+      (complexFibreRRResidueCoeff dat f a) j z.val) * star v =
+    ∑ a : S, complexFibreMLFormCoeff C σ hSmooth (dat.chart a.val)
+      (complexFibreRRResidueCoeff dat f a) j z.val * star v
+  rw [Finset.sum_mul]
 
 /-- **The residue theorem on `X_σ`.** For `f ∈ L(D)` with `supp D ⊆ S` and every holomorphic
 one-form `θ`, `Σ_{q ∈ S} ∫ ∂̄χ_q · f · θ = 0` in the charts `i_q`. -/
