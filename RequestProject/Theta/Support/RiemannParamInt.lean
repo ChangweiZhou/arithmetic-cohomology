@@ -2,6 +2,7 @@ module
 
 public import RequestProject.Theta.Support.RiemannPlanarParts
 public import RequestProject.Theta.Support.RiemannThetaDeriv
+public import Mathlib.Analysis.Calculus.ContDiff.FiniteDimension
 
 /-!
 # Riemann's theorem, layer R4 (planar analysis): parametric cutoff integrals, `∫ ∂̄χ F′ = 0`
