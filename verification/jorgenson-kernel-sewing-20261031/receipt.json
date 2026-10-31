@@ -1,0 +1,28 @@
+{
+ "slug": "kernel-sewing",
+ "date": "20261031",
+ "base": "0eeb522d7d09821cd86ec8db253853ff6727ba67",
+ "scope": "KernelSewing proved for every m: local covector families on open sets, sewing of seeds with poles away from the neck, continuity of sewn kernels in the pole, full FixedScalarKernelData for the lifted reserved pair; SeedLift now depends only on LiftCompletion (ChainDeformation, LiftBilinear).",
+ "hypotheses": "None for KernelSewing.",
+ "audit_command": "lake env lean Verification/JorgensonKernelSewingAudit.lean",
+ "sources": {
+  "RequestProject/Jorgenson/Degeneration/KernelSewing.lean": "dc549059ac6d43c69736d9c3908bf82c0eb0c4ac99df900663b72f1c017d410a",
+  "RequestProject/Jorgenson/Degeneration/KernelSewingAssembly.lean": "76ee398d119d3911f6d8f7b048d929300a64c1b47aa1380708b8cfc36c59bcc4",
+  "RequestProject/Jorgenson/Degeneration/KernelSewingContinuity.lean": "59e885dd11c6204858a09c6458a0be91ff31ed543155335b658dab38c2b6bb57",
+  "RequestProject/Jorgenson/Degeneration/KernelSewingLocal.lean": "5120bd3fa8c18f75a83f3826ab254c7657702dfcc3c5b1cb78e17100b8f51cfe",
+  "RequestProject/Jorgenson/Degeneration/KernelSewingSeed.lean": "7fab65d5da5a31520ba61290e0c046a516a5dab7d24134a6edcf7b2840d5e3c7",
+  "Verification/JorgensonKernelSewingAudit.lean": "7b6da54b984e42284df5fc27f8756d13f123bdf26b248a904afb833c439b70c6"
+ },
+ "axiom_gate": {
+  "gate": "listed_axiom_receipts",
+  "expected_count": 7,
+  "observed_count": 7,
+  "missing": {},
+  "unexpected": {},
+  "violations": [],
+  "lean_errors": false,
+  "passed": true,
+  "scope": "Only declarations explicitly listed in the audit source."
+ },
+ "passed": true
+}
