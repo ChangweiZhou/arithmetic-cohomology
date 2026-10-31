@@ -142,6 +142,15 @@ theorem faltingsZeta_log_residueCard_mem (c : RR.Prime C) (hc : (C.f c.1).asIdea
   rw [hcard]
   exact faltingsZeta_log_card_mem_zmultiples (𝓞 K ⧸ I) _
 
+/-- The effective finite divisors `D_f ≥ 0`. -/
+def faltingsZetaEffectiveCone : AddSubmonoid (RR.Prime C →₀ ℤ) where
+  carrier := {d | 0 ≤ d}
+  add_mem' := fun {a b} (ha : 0 ≤ a) (hb : 0 ≤ b) => show 0 ≤ a + b from add_nonneg ha hb
+  zero_mem' := show (0 : RR.Prime C →₀ ℤ) ≤ 0 from le_refl _
+
+theorem mem_faltingsZetaEffectiveCone (d : RR.Prime C →₀ ℤ) :
+    d ∈ faltingsZetaEffectiveCone C ↔ 0 ≤ d := Iff.rfl
+
 section Integral
 variable [IsIntegral C.X]
 variable
@@ -379,15 +388,6 @@ theorem faltingsZetaDegree_eq_of_mk_eq (d d' : PrimeZ →₀ ℤ)
 
 /-! ### The effective monoid modulo (−2)-curves and `ζ(L, d, s)` -/
 
-/-- The effective finite divisors `D_f ≥ 0`. -/
-def faltingsZetaEffectiveCone : AddSubmonoid (PrimeZ →₀ ℤ) where
-  carrier := {d | 0 ≤ d}
-  add_mem' := fun {a b} (ha : 0 ≤ a) (hb : 0 ≤ b) => show 0 ≤ a + b from add_nonneg ha hb
-  zero_mem' := show (0 : PrimeZ →₀ ℤ) ≤ 0 from le_refl _
-
-theorem mem_faltingsZetaEffectiveCone (d : PrimeZ →₀ ℤ) :
-    d ∈ faltingsZetaEffectiveCone C ↔ 0 ≤ d := Iff.rfl
-
 /-- **The effective-divisor monoid modulo the (−2)-curves.** -/
 def faltingsZetaEffectiveMonoid :
     AddSubmonoid (FaltingsZetaClass C hregular hdim hSmooth P A hConnected L) :=
@@ -453,9 +453,9 @@ theorem faltingsZeta_term_norm_le_one
 def FaltingsZetaVerticalEffective (d : PrimeZ →₀ ℤ) : Prop :=
   0 ≤ d ∧ ∀ c ∈ d.support, (C.f c.1).asIdeal ≠ ⊥
 
+include hregular in
 /-- The vertical primes over places of norm `≤ M` form a finite set (A01: finitely many
 components per fibre). -/
-include hregular in
 theorem faltingsZeta_vertical_normLe_finite (M : ℕ) :
     {c : PrimeZ | ∃ hc : (C.f c.1).asIdeal ≠ ⊥,
       Ideal.absNorm (faltingsZetaPlace C c hc).asIdeal ≤ M}.Finite := by
@@ -500,7 +500,7 @@ theorem faltingsZeta_vertical_locallyFinite
   set Nb : ℕ := ⌊T / Real.log 2⌋₊ with hNb
   let G : Finset (PrimeZ →₀ ℤ) := hB.toFinset.finsupp (fun _ => Finset.Icc 0 (Nb : ℤ))
   apply ((G.finite_toSet).image
-    (fun d => (d : FaltingsZetaClass C hregular hdim hSmooth P A hConnected L))).subset
+    (fun d : PrimeZ →₀ ℤ => (d : FaltingsZetaClass C hregular hdim hSmooth P A hConnected L))).subset
   rintro x ⟨d, ⟨hd0, hdv⟩, rfl, hT⟩
   rw [faltingsZetaClassHeight_mk] at hT
   have hlog2 : 0 < Real.log 2 := Real.log_pos (by norm_num)
@@ -565,9 +565,8 @@ theorem faltingsZeta_vertical_locallyFinite
     rw [QuotientAddGroup.eq]
     have hsplit := Finsupp.filter_pos_add_filter_neg d (fun c => 0 < a c)
     have hrest : -d.filter (fun c => 0 < a c) + d = d.filter (fun c => ¬ 0 < a c) := by
-      rw [← hsplit]
-      abel_nf
-      rw [hsplit]
+      rw [neg_add_eq_sub, sub_eq_iff_eq_add']
+      exact hsplit.symm
     rw [hrest, mem_faltingsZetaMinusTwoLattice_iff]
     intro c hc
     rw [Finset.mem_coe, Finsupp.support_filter, Finset.mem_filter] at hc

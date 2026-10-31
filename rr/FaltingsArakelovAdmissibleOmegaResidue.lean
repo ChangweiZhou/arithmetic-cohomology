@@ -211,4 +211,42 @@ theorem arakelovOmegaRegularPart_exp_eq (x : Pt) (N : Set ℂ) (H : ℂ × ℂ �
   have hu := tendsto_nhds_unique h1 h3
   rw [hu, div_eq_mul_inv, ← Real.exp_neg]
 
+/-- **The residue log-norm in the chart at `x`** (conditional on the named Prop
+`ArakelovOmegaFrameChartCompatible` and on diagonal-regularization data at `x`): near `z_x(x)`,
+`log ‖dz_c‖ ∘ z_x⁻¹ = log |b| - H(η, η)` with `b` holomorphic and nonvanishing. -/
+theorem arakelovOmegaResidueMetric_frameLogNorm_chart
+    (hB : ArakelovOmegaFrameChartCompatible C σ hSmooth) (c x : Pt)
+    (hx : x.val default ∈ cotangentFrameDom C₀ σ hSmooth c) (N : Set ℂ) (H : ℂ × ℂ → ℝ)
+    (hR : ArakelovGreenRegularPartOn C σ hSmooth P A hConnected x N H)
+    (hxN : arakelovOmegaChart C σ hSmooth x x ∈ N) :
+    ∃ b : ℂ → ℂ, AnalyticAt ℂ b (arakelovOmegaChart C σ hSmooth x x) ∧
+      b (arakelovOmegaChart C σ hSmooth x x) ≠ 0 ∧
+      ∀ᶠ η in 𝓝 (arakelovOmegaChart C σ hSmooth x x),
+        (ArakelovOmegaMetric.residueMetric C σ hSmooth P A hConnected).frameLogNorm
+            C σ hSmooth P A hConnected c ((arakelovOmegaChart C σ hSmooth x).symm η) =
+          Real.log ‖b η‖ - H (η, η) := by
+  obtain ⟨b, hba, hb0, hev⟩ := hB c x hx
+  refine ⟨b, hba, hb0, ?_⟩
+  let φ := arakelovOmegaChart C σ hSmooth x
+  have hxs : x ∈ φ.source :=
+    complexFibreLineFrameChart_mem_source C₀ σ hSmooth O (complexFibreCanonicalUnitFrameChart C₀ σ x)
+  have hz0 : φ.symm (φ x) = x := φ.left_inv hxs
+  have hct : Tendsto φ.symm (𝓝 (φ x)) (𝓝 x) := by
+    have h := (φ.continuousAt_symm (φ.map_source hxs)).tendsto
+    rwa [hz0] at h
+  have hU : ∀ᶠ q in 𝓝 x, q.val default ∈ cotangentFrameDom C₀ σ hSmooth c :=
+    (complexRationalPoint_isOpen_preimage_open C₀ σ (cotangentFrameDom C₀ σ hSmooth c)).mem_nhds hx
+  have hbne : ∀ᶠ η in 𝓝 (φ x), b η ≠ 0 := hba.continuousAt.eventually_ne hb0
+  have hN : ∀ᶠ η in 𝓝 (φ x), η ∈ N := hR.1.mem_nhds hxN
+  filter_upwards [hct.eventually hev, hct.eventually hU, hbne, hN] with η h1 h2 h3 h4
+  have hqη : φ (φ.symm η) = η := φ.right_inv (hR.2.1 h4)
+  rw [arakelovOmegaResidueMetric_frameLogNorm C σ hSmooth P A hConnected c _ h2,
+    arakelovOmegaRegularPart_exp_eq C σ hSmooth P A hConnected x N H hR h4]
+  have hb := h1 h2
+  change _ * deriv _ (φ (φ.symm η)) = b (φ (φ.symm η)) at hb
+  rw [hqη] at hb
+  rw [← mul_assoc, ← norm_mul, hb, Real.log_mul (norm_ne_zero_iff.mpr h3) (Real.exp_pos _).ne',
+    Real.log_exp]
+  ring
+
 end ArithCoh.Faltings.RiemannRochConstruction
