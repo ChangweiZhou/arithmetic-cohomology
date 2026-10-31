@@ -1,4 +1,5 @@
 import FaltingsArakelovAdmissibleOmega
+import FaltingsArakelovAdmissibleOmegaClosed
 
 /-! Axiom audit for M4 (G05): the residue metric on ω is admissible for μ_Ar. -/
 
@@ -27,3 +28,14 @@ open ArithCoh.Archimedean ArithCoh.Faltings.RiemannRochConstruction
 #print axioms arakelovExists_smooth_cutoff
 #print axioms arakelovOmegaResidueMetric_framed_admissibleOfDegree
 #print axioms arakelovOmegaResidueMetric_omegaAdmissible
+-- frame–chart compatibility (formerly a named Prop)
+#print axioms arakelovPointCoordinates_section
+#print axioms arakelovActualPointEvaluation_eq
+#print axioms arakelovFrameCoordAt_change
+#print axioms arakelovFrameGenerator_eq_D
+#print axioms arakelovPrincipalChart_mem_target
+#print axioms arakelovFrameCoord_eq_deriv
+#print axioms arakelovPrincipalEval_coordinate
+#print axioms arakelovOmegaFrameChartCompatible_holds
+#print axioms arakelovOmegaResidueMetric_framed_admissibleOfDegree'
+#print axioms arakelovOmegaResidueMetric_omegaAdmissible'

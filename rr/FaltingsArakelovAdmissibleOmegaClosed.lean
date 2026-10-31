@@ -11,7 +11,7 @@ only, `ArakelovOmegaGenusComparison`. -/
 noncomputable section
 set_option autoImplicit false
 open AlgebraicGeometry CategoryTheory NumberField TopologicalSpace Filter MeasureTheory Set
-open ArithCoh.Curves ArithCoh.Archimedean
+open ArithCoh.Curves ArithCoh.RelativeCanonical ArithCoh.Archimedean
 namespace ArithCoh.Faltings.RiemannRochConstruction
 
 variable {K : Type} [Field K] [NumberField K]
