@@ -908,3 +908,22 @@ invariance in the first slot, for closed β); `integrableOn_target_of_vanishC`; 
 sign-aware change of variables once each regular-value preimage neighbourhood is split by the sign of `det`: on each injective piece
 (inverse function theorem: `HasStrictFDerivAt.toOpenPartialHomeomorph`) the sign is constant, so `∫ f*φ = Σ sign·∫ φ` follows with
 `abs_det`. Euclidean Sard: `MeasureTheory.addHaar_image_eq_zero_of_det_fderivWithin_eq_zero`. Remaining L2(B) pieces as in follow-up 10.
+
+### Status (follow-up 12, theta lane): L2(A) assembled; L2 reduced to integrality of the cup matrix
+
+Built: `Theta/Surface/LoopAreaAnalytic.lean` (14 s, lb.sh OK; audit 82 decls, standard axioms):
+`SmoothRealForm.comb` (a − Σ c_r α_r) with `comb_isClosedForm`, `chainPeriod_comb`; `formWedge_comb_left`, `formWedge_congr_left`;
+**`exact_of_zero_periods`** (de Rham injectivity under Hodge); `dualChar`, `dualForm` (closed forms of the dual characters of a ℤ-basis),
+`loopPeriod_expand`, `realPartForm_comb_exact`, `formWedge_realPartForm_expand`; `cupMatrix b P` (`Q_rs = ∫ α_r ∧ α_s`),
+`cupMatrix_antisymm`, **`im_formInner_eq_cup`** (`Im⟨f,g⟩ = Σ Q_rs Re b_r(f) Re b_s(g)`); `IsRealAreaMatrix`, `formInner_smul_left/right`,
+`isRealAreaMatrix_of_im` (algebra: (β) with K = Q, and (α), from the Im formula + sesquilinearity + partition independence),
+**`isRealAreaMatrix_cupMatrix`**, **`loopAreaIntegral_of_integral`** (L2 ⇐ integer cup matrices), `isRealAreaMatrix_cupMatrix_xSigma`.
+Sign: K = Q exactly (c = 1).
+
+**L2(B) target (precise):** for every ℤ-basis `b` of Λ and smooth chart partition `P`, `cupMatrix b P` has integer entries, i.e.
+`∫_M α_χ ∧ α_ψ ∈ ℤ` for the character forms of integral characters χ, ψ (independent of P by `formWedge_add_exact`-type arguments; only one
+P is needed by `loopAreaIntegral_of_integral`'s hypothesis as stated — it quantifies over all P, so prove it for all or weaken the hypothesis).
+Degree route as in follow-up 10/11: `u = exp(2πi Φ_χ)`, `Φ_χ` the chain potential (mod ℤ well defined since χ is ℤ-valued; reuse
+`rePotential`-style construction from `MarkingExistenceLattice`), `(u, v) : M → T²`, `∫ α_χ∧α_ψ = ∫ (u,v)^*(dθ₁∧dθ₂)`, Sard (Euclidean, chartwise),
+regular-value preimage count (inverse function theorem), local change of variables by sign (`integral_image_eq_integral_abs_det_fderiv_smul`),
+primitive on T² for zero-integral top forms, Stokes for pullback of exact forms (`formWedge_dForm_eq_zero`). Est. 4–7k lines; not started.
