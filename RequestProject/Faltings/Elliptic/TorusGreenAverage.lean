@@ -54,7 +54,7 @@ theorem faltingsElliptic_integral_log_norm_exp_sub (a : ℂ) :
   simp only [circleMap, zero_add, Complex.ofReal_one, one_mul]
   congr 3
   push_cast
-  ring
+  ring_nf
 
 /-- Substitution `s ↦ 1 - s`: `∫₀¹ G(e^{-2πis}) ds = ∫₀¹ G(e^{2πis}) ds`. -/
 theorem faltingsElliptic_integral_exp_neg (G : ℂ → ℝ) :
@@ -132,6 +132,15 @@ theorem faltingsElliptic_continuousOn_tprod_circle {a : ℕ → ℂ} (hs : Summa
   refine hc.congr fun x _ => ?_
   simp [sub_eq_add_neg]
 
+/-- `log‖∏(1 + f_m)‖ = Σ log‖1 + f_m‖` (generic normed ring). -/
+theorem faltingsElliptic_log_norm_tprod_one_add {R : Type*} [NormedCommRing R] [NormOneClass R]
+    [NormMulClass R] [CompleteSpace R] {f : ℕ → R} (hu : Summable fun m => ‖f m‖)
+    (hne : ∀ m, 0 < ‖1 + f m‖) :
+    Real.log ‖∏' m : ℕ, (1 + f m)‖ = ∑' m : ℕ, Real.log ‖1 + f m‖ := by
+  have hm : Multipliable fun m => 1 + f m := _root_.multipliable_one_add_of_summable hu
+  have h1 : ‖∏' m : ℕ, (1 + f m)‖ = ∏' m : ℕ, ‖1 + f m‖ := hm.norm_tprod
+  rw [h1, ← Real.rexp_tsum_eq_tprod hne hu.summable_log_norm_one_add, Real.log_exp]
+
 /-- `log|∏(1 - a_m w)| = Σ log|1 - a_m w|` for `|w| = 1`, `|a_m| < 1` summable. -/
 theorem faltingsElliptic_log_norm_tprod {a : ℕ → ℂ} (hs : Summable fun m => ‖a m‖)
     (ha : ∀ m, ‖a m‖ < 1) {w : ℂ} (hw : ‖w‖ = 1) :
@@ -144,12 +153,12 @@ theorem faltingsElliptic_log_norm_tprod {a : ℕ → ℂ} (hs : Summable fun m =
     rw [norm_one, norm_mul, hw, mul_one] at h1
     have h2 : 1 + f m = 1 - a m * w := by rw [hf, ← sub_eq_add_neg]
     rw [h2]; linarith [ha m]
-  have hP : (∏' m : ℕ, (1 - a m * w)) = ∏' m : ℕ, (1 + f m) := by
-    congr 1; funext m; rw [hf, ← sub_eq_add_neg]
-  have hS : (∑' m : ℕ, Real.log ‖1 - a m * w‖) = ∑' m : ℕ, Real.log ‖1 + f m‖ := by
-    congr 1; funext m; rw [hf, ← sub_eq_add_neg]
-  rw [hP, hS, Multipliable.norm_tprod (multipliable_one_add_of_summable hu),
-    ← Real.rexp_tsum_eq_tprod hne hu.summable_log_norm_one_add, Real.log_exp]
+  have hP : (∏' m : ℕ, (1 - a m * w)) = ∏' m : ℕ, (1 + f m) :=
+    tprod_congr fun m => sub_eq_add_neg _ _
+  have hS : (∑' m : ℕ, Real.log ‖1 - a m * w‖) = ∑' m : ℕ, Real.log ‖1 + f m‖ :=
+    tsum_congr fun m => by rw [sub_eq_add_neg]
+  rw [hP, hS]
+  exact faltingsElliptic_log_norm_tprod_one_add hu hne
 
 /-- **Jensen for the products**: `∫₀¹ log|∏(1 - a_m e^{2πis})| ds = 0` if `|a_m| ≤ ρ < 1`. -/
 theorem faltingsElliptic_integral_log_norm_tprod {a : ℕ → ℂ} {ρ : ℝ} (hρ : ρ < 1)
@@ -168,9 +177,13 @@ theorem faltingsElliptic_integral_log_norm_tprod {a : ℕ → ℂ} {ρ : ℝ} (h
     intro h; rw [h] at h1; linarith
   have hFb : ∀ m s, ‖F m s‖ ≤ ‖a m‖ / (1 - ρ) := by
     intro m s
-    rw [Real.norm_eq_abs, hF]
-    refine faltingsElliptic_abs_log_norm_one_sub_le hρ ?_
-    rw [norm_mul, faltingsElliptic_norm_exp_two_pi_I, mul_one]; exact ha m
+    rw [Real.norm_eq_abs]
+    show |Real.log ‖1 - a m * cexp (2 * π * I * s)‖| ≤ _
+    have hn : ‖a m * cexp (2 * π * I * s)‖ = ‖a m‖ := by
+      rw [norm_mul, faltingsElliptic_norm_exp_two_pi_I, mul_one]
+    have := faltingsElliptic_abs_log_norm_one_sub_le hρ (w := a m * cexp (2 * π * I * s))
+      (by rw [hn]; exact ha m)
+    rwa [hn] at this
   have hint : ∀ m, Integrable (F m) (volume.restrict (Set.Ioc (0 : ℝ) 1)) := fun m =>
     ((hFc m).continuousOn.integrableOn_Icc).mono_set Set.Ioc_subset_Icc_self
   have hsum : Summable fun m => ∫ s, ‖F m s‖ ∂(volume.restrict (Set.Ioc (0 : ℝ) 1)) := by
@@ -187,5 +200,182 @@ theorem faltingsElliptic_integral_log_norm_tprod {a : ℕ → ℂ} {ρ : ℝ} (h
       faltingsElliptic_integral_log_norm_one_sub, Real.posLog_eq_zero_iff, abs_norm]
     exact (ha1 m).le
   simp [h0]
+
+theorem faltingsElliptic_tprod_circle_ne_zero {a : ℕ → ℂ} (hs : Summable fun m => ‖a m‖)
+    (ha : ∀ m, ‖a m‖ < 1) {w : ℂ} (hw : ‖w‖ = 1) : ∏' m : ℕ, (1 - a m * w) ≠ 0 := by
+  have hu : Summable fun m => ‖-(a m * w)‖ :=
+    hs.congr fun m => by rw [norm_neg, norm_mul, hw, mul_one]
+  have h := _root_.tprod_one_add_ne_zero_of_summable (f := fun m => -(a m * w)) (fun m => by
+    have h1 := norm_sub_norm_le (1 : ℂ) (a m * w)
+    rw [norm_one, norm_mul, hw, mul_one] at h1
+    intro h0
+    rw [← sub_eq_add_neg, h0, norm_zero] at h1
+    linarith [ha m]) hu
+  have hP : (∏' m : ℕ, (1 - a m * w)) = ∏' m : ℕ, (1 + -(a m * w)) :=
+    tprod_congr fun m => sub_eq_add_neg _ _
+  rw [hP]; exact h
+
+/-! ### The horizontal average -/
+
+theorem faltingsElliptic_norm_exp_two_pi_I_mul (z : ℂ) :
+    ‖cexp (2 * π * I * z)‖ = Real.exp (-2 * π * z.im) := by
+  rw [Complex.norm_exp]; congr 1; simp [Complex.mul_re]
+
+theorem faltingsElliptic_norm_jq_sq (τ : ℂ) : ‖jq τ ^ 2‖ = Real.exp (-2 * π * τ.im) := by
+  rw [norm_pow, norm_jq, ← Real.exp_nat_mul]; congr 1; push_cast; ring
+
+/-- `log‖η‖(τ) = (1/4) log b - πb/12 + log|E(q²)|`. -/
+theorem faltingsElliptic_log_etaNorm {τ : ℂ} (hτ : 0 < τ.im) :
+    Real.log (faltingsEllipticEtaNorm τ) =
+      Real.log (τ.im ^ (1 / 4 : ℝ)) - π * τ.im / 12 + Real.log ‖eulerE (jq τ ^ 2)‖ := by
+  have hE : eulerE (jq τ ^ 2) ≠ 0 := by
+    have := ModularForm.eta_ne_zero hτ
+    rw [eta_tau] at this
+    exact right_ne_zero_of_mul this
+  unfold faltingsEllipticEtaNorm
+  rw [eta_tau, norm_mul, Complex.norm_exp,
+    Real.log_mul (Real.rpow_pos_of_pos hτ _).ne' (mul_ne_zero (Real.exp_pos _).ne'
+      (norm_ne_zero_iff.2 hE)), Real.log_mul (Real.exp_pos _).ne' (norm_ne_zero_iff.2 hE),
+    Real.log_exp]
+  have : (2 * π * I * τ / 24).re = -(π * τ.im / 12) := by
+    simp [Complex.mul_re, Complex.div_re]; ring
+  rw [this]
+  ring
+
+/-- **Horizontal average** (E07, torus form): for `0 < t < 1`,
+`∫₀¹ g_τ(s + tτ) ds = -π b (t² - t + 1/6)`. -/
+theorem faltingsEllipticTorusGreen_horizontal_average {τ : ℂ} (hτ : 0 < τ.im) {t : ℝ}
+    (ht0 : 0 < t) (ht1 : t < 1) :
+    ∫ s in (0 : ℝ)..1, faltingsEllipticTorusGreen τ ((s : ℂ) + t * τ) =
+      -π * τ.im * (t ^ 2 - t + 1 / 6) := by
+  set b := τ.im with hb
+  set q2 := jq τ ^ 2 with hq2
+  set E := eulerE q2 with hE
+  set L := Real.log (faltingsEllipticEtaNorm τ) with hL
+  set v := cexp (2 * π * I * (t * τ)) with hv
+  set c := cexp (-(2 * π * I * (t * τ))) with hc
+  have hvn : ‖v‖ = Real.exp (-2 * π * t * b) := by
+    rw [hv, faltingsElliptic_norm_exp_two_pi_I_mul]; congr 1; simp [hb]; ring
+  have hcn : ‖c‖ = Real.exp (2 * π * t * b) := by
+    rw [hc, Complex.norm_exp]; congr 1; simp [Complex.mul_re, hb]; ring
+  have hq2n : ‖q2‖ = Real.exp (-2 * π * b) := faltingsElliptic_norm_jq_sq τ
+  have hq2lt : ‖q2‖ < 1 := by rw [hq2n, Real.exp_lt_one]; nlinarith [Real.pi_pos]
+  set aA : ℕ → ℂ := fun m => v * q2 ^ (m + 1) with haA
+  set aB : ℕ → ℂ := fun m => c * q2 ^ (m + 1) with haB
+  have hgeom : Summable fun m : ℕ => ‖q2‖ ^ (m + 1) :=
+    (summable_nat_add_iff 1).2 (summable_geometric_of_lt_one (norm_nonneg _) hq2lt)
+  have hAs : Summable fun m => ‖aA m‖ :=
+    (hgeom.mul_left ‖v‖).congr fun m => by rw [haA, norm_mul, norm_pow]
+  have hBs : Summable fun m => ‖aB m‖ :=
+    (hgeom.mul_left ‖c‖).congr fun m => by rw [haB, norm_mul, norm_pow]
+  have hpow : ∀ m : ℕ, ‖q2‖ ^ (m + 1) ≤ ‖q2‖ := fun m =>
+    pow_le_of_le_one (norm_nonneg _) hq2lt.le (by omega)
+  have hAle : ∀ m, ‖aA m‖ ≤ ‖q2‖ := by
+    intro m
+    rw [haA, norm_mul, norm_pow, hvn]
+    have : Real.exp (-2 * π * t * b) ≤ 1 := by
+      rw [Real.exp_le_one_iff]; have := Real.pi_pos; nlinarith
+    calc Real.exp (-2 * π * t * b) * ‖q2‖ ^ (m + 1) ≤ 1 * ‖q2‖ := by
+          gcongr; exact hpow m
+      _ = ‖q2‖ := one_mul _
+  set ρB := Real.exp (2 * π * t * b) * ‖q2‖ with hρB
+  have hρB1 : ρB < 1 := by
+    rw [hρB, hq2n, ← Real.exp_add, Real.exp_lt_one]; have := Real.pi_pos; nlinarith
+  have hBle : ∀ m, ‖aB m‖ ≤ ρB := by
+    intro m
+    rw [haB, norm_mul, norm_pow, hcn, hρB]
+    exact mul_le_mul_of_nonneg_left (hpow m) (Real.exp_pos _).le
+  have hc1 : 1 < ‖c‖ := by rw [hcn, Real.one_lt_exp]; have := Real.pi_pos; positivity
+  -- the pointwise decomposition
+  have hdec : ∀ s : ℝ, faltingsEllipticTorusGreen τ ((s : ℂ) + t * τ) =
+      (Real.log (b ^ (1 / 4 : ℝ)) - π * (t * b + b / 2) ^ 2 / b + Real.log ‖E‖ - L) +
+        Real.log ‖1 - c * cexp (-(2 * π * I * s))‖ +
+        Real.log ‖∏' m : ℕ, (1 - aA m * cexp (2 * π * I * s))‖ +
+        Real.log ‖∏' m : ℕ, (1 - aB m * cexp (-(2 * π * I * s)))‖ := by
+    intro s
+    set u : ℂ := (s : ℂ) + t * τ with hu
+    have hlat : ∀ j k : ℤ, u ≠ j + k * τ := by
+      intro j k h
+      have him := congrArg Complex.im h
+      simp only [hu, Complex.add_im, Complex.ofReal_im, Complex.mul_im, Complex.ofReal_re,
+        zero_add, Complex.intCast_im, Complex.intCast_re, zero_mul, add_zero] at him
+      have htk : t = k := mul_right_cancel₀ hτ.ne' (by rw [← hb] at him ⊢; linarith)
+      have h0 : (0 : ℝ) < k := htk ▸ ht0
+      have h1 : (k : ℝ) < 1 := htk ▸ ht1
+      have : (0 : ℤ) < k := by exact_mod_cast h0
+      have : k < (1 : ℤ) := by exact_mod_cast h1
+      omega
+    have hθ : jacobiTheta₂ (u + (1 + τ) / 2) τ ≠ 0 := by
+      rw [add_comm]; exact faltingsElliptic_theta_odd_ne_zero hτ hlat
+    have hfac := faltingsElliptic_theta_odd_factor hτ u
+    have h1 : 1 - cexp (-(2 * π * I * u)) = 1 - c * cexp (-(2 * π * I * s)) := by
+      rw [hc, ← Complex.exp_add, hu]; congr 2; ring
+    have h2 : (∏' m : ℕ, (1 + (-cexp (2 * π * I * u)) * (jq τ ^ 2) ^ (m + 1))) =
+        ∏' m : ℕ, (1 - aA m * cexp (2 * π * I * s)) := by
+      refine tprod_congr fun m => ?_
+      rw [haA, hv, hq2, hu, mul_add, Complex.exp_add]; ring
+    have h3 : (∏' m : ℕ, (1 + (-cexp (-(2 * π * I * u))) * (jq τ ^ 2) ^ (m + 1))) =
+        ∏' m : ℕ, (1 - aB m * cexp (-(2 * π * I * s))) := by
+      refine tprod_congr fun m => ?_
+      rw [haB, hc, hq2, hu, show -(2 * π * I * ((s : ℂ) + t * τ)) =
+        -(2 * π * I * s) + -(2 * π * I * (t * τ)) by ring, Complex.exp_add]; ring
+    unfold faltingsEllipticOddCofactor at hfac
+    rw [h1, h2, h3] at hfac
+    rw [add_comm (1 + τ) _ |>.symm ▸ rfl] at hθ
+    have hθ' : jacobiTheta₂ ((1 + τ) / 2 + u) τ ≠ 0 := by rwa [add_comm]
+    rw [hfac] at hθ'
+    have hx1 : 1 - c * cexp (-(2 * π * I * s)) ≠ 0 := left_ne_zero_of_mul hθ'
+    have hrest := right_ne_zero_of_mul hθ'
+    have hx4 : (∏' m : ℕ, (1 - aB m * cexp (-(2 * π * I * s)))) ≠ 0 := right_ne_zero_of_mul hrest
+    have hrest2 := left_ne_zero_of_mul hrest
+    have hx3 : (∏' m : ℕ, (1 - aA m * cexp (2 * π * I * s))) ≠ 0 := right_ne_zero_of_mul hrest2
+    have hx2 : E ≠ 0 := left_ne_zero_of_mul hrest2
+    unfold faltingsEllipticTorusGreen
+    rw [faltingsElliptic_log_thetaNorm_eq hτ hθ, add_comm u, hfac]
+    have him : ((1 + τ) / 2 + u).im = t * b + b / 2 := by
+      simp only [hu, hb, Complex.add_im, Complex.div_ofNat_im, Complex.one_im, Complex.ofReal_im,
+        Complex.mul_im, Complex.ofReal_re, zero_add, zero_mul]
+      ring
+    rw [show (1 + τ) / 2 + u = u + (1 + τ) / 2 by ring] at him
+    rw [show (1 + τ) / 2 + u = u + (1 + τ) / 2 by ring, him, norm_mul, norm_mul, norm_mul,
+      Real.log_mul (norm_ne_zero_iff.2 hx1) (mul_ne_zero (mul_ne_zero (norm_ne_zero_iff.2 hx2)
+        (norm_ne_zero_iff.2 hx3)) (norm_ne_zero_iff.2 hx4)),
+      Real.log_mul (mul_ne_zero (norm_ne_zero_iff.2 hx2) (norm_ne_zero_iff.2 hx3))
+        (norm_ne_zero_iff.2 hx4),
+      Real.log_mul (norm_ne_zero_iff.2 hx2) (norm_ne_zero_iff.2 hx3)]
+    ring
+  simp_rw [hdec]
+  -- integrability of the pieces
+  have hf1c : Continuous fun s : ℝ => Real.log ‖1 - c * cexp (-(2 * π * I * s))‖ := by
+    refine Continuous.log (by fun_prop) fun s h => ?_
+    have h1 := norm_sub_norm_le (c * cexp (-(2 * π * I * s))) 1
+    rw [norm_one, norm_mul, faltingsElliptic_norm_exp_neg_two_pi_I, mul_one, norm_sub_rev, h]
+      at h1
+    linarith
+  have hprodc : ∀ {a : ℕ → ℂ} {ρ : ℝ}, ρ < 1 → (∀ m, ‖a m‖ ≤ ρ) → Summable (fun m => ‖a m‖) →
+      ∀ {w : ℝ → ℂ}, Continuous w → (∀ s, ‖w s‖ = 1) →
+      IntervalIntegrable (fun s : ℝ => Real.log ‖∏' m : ℕ, (1 - a m * w s)‖) volume 0 1 := by
+    intro a ρ hρ ha hs w hw hw1
+    refine ContinuousOn.intervalIntegrable ?_
+    refine ContinuousOn.log ((faltingsElliptic_continuousOn_tprod_circle hs hw hw1
+      isCompact_uIcc).norm) fun s _ => norm_ne_zero_iff.2
+        (faltingsElliptic_tprod_circle_ne_zero hs (fun m => (ha m).trans_lt hρ) (hw1 s))
+  have hf2 := hprodc hq2lt hAle hAs (w := fun s : ℝ => cexp (2 * π * I * s)) (by fun_prop)
+    faltingsElliptic_norm_exp_two_pi_I
+  have hf3 := hprodc hρB1 hBle hBs (w := fun s : ℝ => cexp (-(2 * π * I * s))) (by fun_prop)
+    faltingsElliptic_norm_exp_neg_two_pi_I
+  rw [intervalIntegral.integral_add ((intervalIntegrable_const.add
+      (hf1c.intervalIntegrable 0 1)).add hf2) hf3,
+    intervalIntegral.integral_add (intervalIntegrable_const.add (hf1c.intervalIntegrable 0 1)) hf2,
+    intervalIntegral.integral_add intervalIntegrable_const (hf1c.intervalIntegrable 0 1),
+    intervalIntegral.integral_const, faltingsElliptic_integral_log_norm_one_sub_neg,
+    faltingsElliptic_integral_log_norm_tprod hq2lt hAle hAs,
+    faltingsElliptic_integral_exp_neg (fun w => Real.log ‖∏' m : ℕ, (1 - aB m * w)‖),
+    faltingsElliptic_integral_log_norm_tprod hρB1 hBle hBs,
+    Real.posLog_eq_log (by rw [abs_norm]; exact hc1.le), hcn, Real.log_exp, hL,
+    faltingsElliptic_log_etaNorm hτ]
+  simp only [sub_zero, smul_eq_mul, one_mul, hE, hq2]
+  field_simp
+  ring
 
 end ArithCoh.Faltings.Elliptic
