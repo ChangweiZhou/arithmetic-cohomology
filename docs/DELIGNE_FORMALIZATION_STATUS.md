@@ -138,7 +138,38 @@ Handoff item 4 is done: `KT` is constructed, with no hypotheses beyond the chart
 `trace_betaL` (`Algebra.trace_eq_of_equiv_equiv`);
 `nu01_map1 : ν₀₁(ω) = −β(y)² β(ω/dy)`, from uniqueness of `ω/dy` and `d(xy) = 0` (`Deligne/ChartOverlapCross`).
 These are then put through `lmap_twist` (`lmap (x⁻² q(x⁻¹)) = X⁻² ι q`; `Deligne/ChartIota`).
-**Handoff after M11 (open items, exact, in order).**
+**Proved (M12, receipt `verification/universal_weierstrass/RECEIPT_2026-10-31_A06M12_chart_finite_torsionfree.txt`).**
+Handoff item 5 (c) and (d) are done, for every `SchemeP1Chart`. `A06.SchemeP1Chart.finite0/1`
+(`Deligne/ChartFiniteTorsionFree.lean`): if `f : X → Spec k` is universally closed and locally of finite type, the
+chart rings are finite over `k[x]`, `k[y]`. Route: `A06.CF.finite_of_cover` (`Deligne/ChartFinite.lean`), valuative
+criterion for `Spec Γ(U) → 𝔸¹` (`CF.existence`; core `CF.preimage_eq_top`: the lift `Spec R → X` from properness of
+`X` lands in `U`, since otherwise `y · x = 1` with `x` integral makes `y` a unit), then integral + finite type.
+`A06.SchemeP1Chart.torsionFree0/1`: if moreover `f` is smooth of relative dimension one (`k` algebraically closed,
+char 0), they are torsion-free. Route: `A06.TF.isTorsionFree_of_locally` (`Deligne/ChartTorsionFree.lean`): an
+associated prime `P = Ann(b)` containing `p(x) ≠ 0` has residue field `k` (`res_const`); `Ω_{A_P}` is free of rank one,
+which gives `D` and `t ∈ 𝔪` with `D t` a unit (`exists_der_unit`); `TF.eq_zero_of_mul_eq_zero`
+(`Deligne/DerivNonZeroDivisor.lean`; `J = t J` for the `t`-power torsion, Nakayama) gives `b = 0` in `A_P`.
+Consequently **`A06.arakelovAlgebraicSerreDualityRank_of_schemeChart C σ hSmooth Ch e`** gives FRR's exact
+conclusion from `e`, `hSmooth` and **any** `Ch : SchemeP1Chart (baseHom (complexFibreMap C₀ σ))` (no instances).
+**Handoff after M12 (open items, exact, in order).**
+5'. **Construct a `SchemeP1Chart` of `X_σ`** (items 5 (a), (b); (c), (d) are done). Let
+   `g := complexFibreι C₀ σ ≫ C₀.embedding : X_σ → ℙᴺ_{𝓞K} = Proj (grading (𝓞 K) N)`. `g` is affine (closed immersion
+   after two base changes of `Spec` maps), so `g⁻¹ D₊(ℓ)` is affine (`IsAffineOpen.preimage`).
+   (b1) Proj lemma: for `f, ℓ ∈ grading 1`, `(Proj).basicOpen (awayToSection f (ℓ/f)) = D₊(f) ⊓ D₊(ℓ)`
+   (from `Proj.awayι_preimage_basicOpen`), and the restrictions of `ℓ₁/ℓ₀` and `ℓ₀/ℓ₁` to `D₊(ℓ₀ℓ₁)` multiply to `1`
+   (`Proj.awayMap_awayToSection`). Pull back along `g` (`Scheme.preimage_basicOpen`) for `infx`, `infy`, `xy`.
+   (a1) Dimension: on an affine open `W ⊆ X_σ` with ring `R`, every prime containing an `a` that avoids all minimal
+   primes is maximal, so `V(a)` is finite. Route: at a maximal `𝔪`, `𝔪/𝔪²` is cyclic (M9's `cotDer` + `LocCyc.cyc`),
+   so `spanFinrank 𝔪R_𝔪 ≤ 1`, and `Ideal.height_le_spanFinrank` (Krull) gives `ht 𝔪 ≤ 1`.
+   (a2) Avoidance: for finitely many nonzero additive maps `ℤ^{N+1} → Dᵢ` (domains of char 0), some
+   `c = (1, n, …, nᴺ)` avoids all kernels (`Σ nʲ uⱼ` is a nonzero polynomial in `n`).
+   (a3) Use the charts `Wᵢ = g⁻¹D₊(Xᵢ)` (they cover). Choose `ℓ₀ = Σ cⱼXⱼ` with `ℓ₀/Xᵢ` outside every minimal prime of
+   every `Γ(Wᵢ)` (`uᵢᵢ = 1`, so the maps are nonzero). Then choose `ℓ₁` nonvanishing at the finitely many primes of
+   `V(ℓ₀/Xᵢ)` (a1). This gives `U ⊔ V = ⊤`.
+   Then `arakelovAlgebraicSerreDualityRank_proof := arakelovAlgebraicSerreDualityRank_of_schemeChart C σ hSmooth Ch e`.
+6. Target 3 over `𝓞_K`: `H¹(ω) ≅ H⁰(𝒪)^∨` together with torsion-freeness. Not started.
+`arakelovAlgebraicSerreDualityRank_proof` is **not** proved. What it still needs is item 5'.
+**Handoff after M11 (superseded by the M12 handoff above; items 5 (c), (d) done in M12).**
 5. **The chart `Ch`.** This needs a `SchemeP1Chart (baseHom (complexFibreMap C₀ σ))` together with the instances
    `[Module.Finite ℂ[X] Ch.A0] [Module.IsTorsionFree ℂ[X] Ch.A0]` and the same for `A1`. That is the only input left
    besides FRR's `e`. Steps:

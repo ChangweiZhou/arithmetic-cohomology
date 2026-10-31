@@ -1,0 +1,46 @@
+# Receipt (A06, targeted: listed modules' oleans deleted and rebuilt; imports covered by lake)
+date_utc: 2026-10-31T19:03:15Z
+git_head_before_commit: 7a49cd84a8ef5d6fb0b4165f075629d690314cf6
+lean: Lean (version 4.28.0, x86_64-unknown-linux-gnu, commit 7e01a1bf5c70fc6167d49c345d3bf80596e9a79b, Release)
+lake: Lake version 5.0.0-src+7e01a1b (Lean version 4.28.0)
+mathlib checkout HEAD: 8f9d9cff6bd728b17a24e163c9402775d9e6a365
+
+## sha256 of checked sources
+a62ab5f94542f925a9bda3b2d7295f50e09c05f011f7b63b96390743b7444fd4  RequestProject/Deligne/DerivNonZeroDivisor.lean
+f65d4d802eb9ce44712ad2fe8b98c452b35094119d783f6dc010cbfcb4609f93  RequestProject/Deligne/ChartTorsionFree.lean
+c98f2a7888da7fb5b81c60a8534260c573a97847ea483014f071308369b86ba9  RequestProject/Deligne/ChartFinite.lean
+0a05d18e1e8600d712d3fddc9b7c8c6978e0562c14ed3408641b689126996ffa  RequestProject/Deligne/ChartFiniteTorsionFree.lean
+e6984318004aa9ea154865beb47929762c900cfb06a266dcd24df36f85f26d3a  Verification/DeligneA06M12Audit.lean
+
+## command 1: lake build RequestProject.Deligne.DerivNonZeroDivisor RequestProject.Deligne.ChartTorsionFree RequestProject.Deligne.ChartFinite RequestProject.Deligne.ChartFiniteTorsionFree
+Build completed successfully (8326 jobs).
+exit_code: 0
+
+## command 2: lake env lean Verification/DeligneA06M12Audit.lean
+'ArithCoh.Deligne.A06.TF.tors' depends on axioms: [propext]
+'ArithCoh.Deligne.A06.TF.mem_smul_tors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.A06.TF.eq_zero_of_mul_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.A06.TF.exists_der_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.A06.TF.exists_eq_algebraMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.A06.TF.res_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.A06.TF.isTorsionFree_of_locally' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.A06.CF.ev' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.A06.CF.ev_res' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.A06.CF.ev_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.A06.CF.ev_SpecMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.A06.CF.cancel_SpecMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.A06.CF.fromSpec_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.A06.CF.preimage_eq_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.A06.CF.existence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.A06.CF.finite_of_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.A06.SchemeP1Chart.finite0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.A06.SchemeP1Chart.finite1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.A06.SchemeP1Chart.torsionFree0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.A06.SchemeP1Chart.torsionFree1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.A06.arakelovAlgebraicSerreDualityRank_of_schemeChart' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+exit_code: 0
+
+## source scan: grep -nwE sorry|admit|axiom|unsafe|implemented_by|native_decide (lines containing #print axioms removed)
+(no matches)

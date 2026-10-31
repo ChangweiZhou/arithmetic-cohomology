@@ -273,6 +273,24 @@ Consumer adapter `docs/consumer_patches/FaltingsModuliBoundaryCoefficientsOneCon
 cannot be stated at the canonical `N` until FRR defines `lambdaOmega`, `lambdaOmega2`,
 `thetaNorm`, `detNorm`.** See `docs/FALTINGS_NOETHER_MODULI_ROWS.md` § N12-C.
 
+## Claude worker A06 M12, 2026-10-31: chart rings finite and torsion-free (handoff item 5 (c), (d))
+
+Proved (axioms [propext, Classical.choice, Quot.sound]; receipt
+`verification/universal_weierstrass/RECEIPT_2026-10-31_A06M12_chart_finite_torsionfree.txt`, audit
+`Verification/DeligneA06M12Audit.lean`):
+* `A06.TF.mem_smul_tors`, **`eq_zero_of_mul_eq_zero`** (Noetherian local `k`-algebra, `char k = 0`: a derivation
+  with `D t` a unit makes `t ∈ 𝔪` a non-zero-divisor), `exists_der_unit` (`Deligne/DerivNonZeroDivisor.lean`).
+* `A06.TF.exists_eq_algebraMap`, `res_const`, **`isTorsionFree_of_locally`** (finite `k[x]`-algebra, locally standard
+  smooth of relative dimension one over `k` algebraically closed of char 0, is `k[x]`-torsion-free)
+  (`Deligne/ChartTorsionFree.lean`).
+* `A06.CF.ev`, `ev_res`, `ev_comp`, `ev_SpecMap`, `cancel_SpecMap`, `fromSpec_comp`, **`preimage_eq_top`**,
+  **`existence`** (valuative criterion for `Spec Γ(U) → 𝔸¹`), **`finite_of_cover`** (`Deligne/ChartFinite.lean`).
+* `A06.SchemeP1Chart.finite0/1`, `torsionFree0/1`, **`A06.arakelovAlgebraicSerreDualityRank_of_schemeChart`**
+  (`Deligne/ChartFiniteTorsionFree.lean`): FRR's statement from `e`, `hSmooth` and any `SchemeP1Chart` of `X_σ`
+  (no finiteness/torsion-freeness inputs).
+Still open for A06: constructing a `SchemeP1Chart` of `X_σ` (item 5 (a), (b)), then target 3.
+`arakelovAlgebraicSerreDualityRank_proof` is not proved yet.
+
 ## Claude worker A06 M11, 2026-10-31: `KaehlerTraceChart` constructed (handoff item 4)
 
 Proved (axioms [propext, Classical.choice, Quot.sound]; receipt
