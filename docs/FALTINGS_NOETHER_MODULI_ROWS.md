@@ -68,10 +68,62 @@ share a build; it is a one-line cast lemma once they do.)
 
 ## N13 — one-node geometry (node part; worker wN)
 
-(in progress)
+The theta/spin part of N13 (generic vanishing of spin cohomology) belongs to the Θ session.
+
+### N13-node (proved, relative to the listed intersection-theory premises)
+
+Setting: regular model, special fibre `F = Y + Z`, `Y ∩ Z = {p}` a node with local branch
+equations `x, y`, `𝔪_p = (x, y)`, `π = x·y` (`Ô_p ≅ Λ[[x,y]]/(xy − π)`, thickness one).
+
+| statement | Lean name | file |
+|---|---|---|
+| `(Y·Z)_p = ℓ_{O_p}(O_p/(x,y)) = 1` when `(x,y)` is maximal | `node_localIntersection_eq_one` | RequestProject/Deligne/Noether/NodeGeometry.lean |
+| `ord_Y(π) = ord_Z(π) = 1` (for `ord_Y x = 1`, `ord_Y y = 0`, sym.), i.e. `div π = Y + Z` | `node_fibreMultiplicity` | same |
+| `Y·F = Z·F = 0`, `Y·Z = 1` ⇒ `Y² = Z² = −1` on `IntersectionPairing` | `node_selfIntersection` | same |
+| the same with `Y·Z` given as the local length at the single node | `node_geometry_of_local` | same |
+| the component matrix with multiplicities `(1,1)` and `M₀₁ = 1` is `!![-1,1;1,-1]` | `nodeMatrix_unique` | same |
+| Theorem 4(a) (`fibreIntersection_zero_iff_multiple_of_full_fibre`) applies: radical = `ℝ·F` | `nodeMatrix_radical`, `nodeMatrix_reachable` | same |
+
+Receipt `verification/universal_weierstrass/RECEIPT_2026-10-31_N13N12_node.txt`, audit
+`Verification/DeligneN13N12NodeAudit.lean` (11 declarations, all [propext, Classical.choice, Quot.sound]).
+
+### N13-node — what remains open
+
+The consumer objects (`IntersectionPairing`, component matrices) are abstract: the tree has
+no intersection theory on an actual regular arithmetic surface. Hence these premises are open:
+1. `C·F = 0` for a vertical component `C` (`O(F) = π^*O` restricts trivially) — needs Cartier
+   divisors/degree on the special fibre of an actual model.
+2. `Y·Z = Σ_{p∈Y∩Z} ℓ(O_p/(x_p,y_p))` (local-length definition of the intersection number).
+3. Existence of the local presentation `𝔪_p = (x,y)`, `π = xy` at a node of a regular model
+   (structure of the complete local ring at an ordinary double point of thickness one).
+4. Valuations `ord_Y`, `ord_Z` with the stated values (DVR at the generic points of Y, Z).
 
 ---
 
 ## N12 — boundary coefficients c_j = 1 (worker wN)
 
-(in progress)
+### N12 — proved (relative to the listed premises)
+
+| statement | Lean name | file |
+|---|---|---|
+| separating node, `p_a(Y)=j`, `p_a(Z)=g−j`, adjunction, `2𝓛 = ω+Y`: `ω·Y = 2j−1`, `ω·Z = 2(g−j)−1`, bidegree of 𝓛 is `(j−1, g−j)`, `deg 𝓛 = g−1` | `node_spin_bidegree` | RequestProject/Deligne/Noether/N12NodeLocal.lean |
+| Deligne-RR quadratic term `4⟨𝓛, 𝓛−ω⟩ = Y² − ω²` | `node_spin_quadratic` | same |
+| `ord_{Δ_j} = c_j + Y²`, `ord_{Δ_j} = 0` ⇒ `c_j = 1` (j ≥ 1) | `boundaryCoeff_sep_eq_one` | same |
+| Δ₀: `λ₁₃ = λ₂ + ΣΔ_i`, `λ₁₃ = λ₂ + Σc_iΔ_i` in a ℚ-space, `c_i = 1` (i ≥ 1), `Δ₀ ≠ 0` ⇒ `c₀ = 1` | `boundaryCoeff_zero_eq_one` | same |
+
+Same receipt/audit as N13-node.
+
+### N12 — what remains open
+
+1. **The order formula** `ord_{Δ_j}(comparison) = c_j + Y²` near a generic point of Δ_j:
+   family Deligne–Riemann–Roch `λ(𝓛)^2 = λ(O)^2 ⊗ ⟨𝓛, 𝓛⊗ω^{-1}⟩` over a disc/DVR through Δ_j,
+   with `ord⟨O(Y),O(Y)⟩ = Y²`; Faltings' extended isomorphism with coefficients `c_i`. **Open**
+   (needs DRR in families over a degenerating base and Deligne pairings of vertical divisors).
+2. **The order is 0**: spin cohomology of `𝓛|_{Y∪Z}` vanishes generically (Θ session, N13 spin
+   part) and `θ[κ_Y]·θ[κ_Z] ≠ 0` for the limit period matrix `diag(Ω_Y, Ω_Z)` (Fay/Jorgenson
+   block limits; separating plumbing not yet in the tree). **Open.**
+3. The geometric premises of N13-node (above). **Open.**
+4. **Global Δ₀ inputs**: Mumford's relation on M̄_g (GRR on M̄_g), Faltings' extension of his
+   isomorphism to M̄_g with *some* `c_i ∈ ℚ` (needs N05/N06 and M̄_g), and `Δ₀ ≠ 0` in
+   `Pic(M̄_g) ⊗ ℚ` (e.g. a complete test curve with `deg Δ₀ ≠ 0`). **Open, research-scale**
+   (M9M_PROBE §2(b), §3: no M̄_g in Mathlib or any branch).

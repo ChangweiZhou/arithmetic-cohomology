@@ -1,0 +1,37 @@
+# Receipt (targeted: the listed modules' oleans were deleted and rebuilt; imports are covered by earlier receipts)
+date_utc: 2026-10-31T01:59:47Z
+git_head_before_commit: 61e88ab378fafeecca156dfc818d7175c09d01ef
+lean: Lean (version 4.28.0, x86_64-unknown-linux-gnu, commit 7e01a1bf5c70fc6167d49c345d3bf80596e9a79b, Release)
+lake: Lake version 5.0.0-src+7e01a1b (Lean version 4.28.0)
+mathlib checkout HEAD: 8f9d9cff6bd728b17a24e163c9402775d9e6a365
+
+## sha256 of checked sources
+788a0cfcb2744b4f2400cb0b0c902e24e5146f2de2fc7f494b3b9d2ee2c3d221  RequestProject/Deligne/Noether/NodeGeometry.lean
+14d587f5e64adbf4083abdcbb543f1f848195e194991e8e08e0a356144d641e8  RequestProject/Deligne/Noether/N12NodeLocal.lean
+c72f4831baa10e5aa14de8754d67e1333f69f916e561c46c002cf72b3529747e  Verification/DeligneN13N12NodeAudit.lean
+
+## command 1: lake build RequestProject.Deligne.Noether.NodeGeometry RequestProject.Deligne.Noether.N12NodeLocal
+⚠ [3103/3113] Replayed RequestProject.Faltings.IntersectionMatrix
+⚠ [3104/3113] Replayed RequestProject.Faltings.IntersectionMatrixRadical
+⚠ [3105/3113] Replayed RequestProject.Faltings.Calculus.WeightedFibreHodge
+✔ [3112/3113] Built RequestProject.Deligne.Noether.NodeGeometry (4.4s)
+✔ [3113/3113] Built RequestProject.Deligne.Noether.N12NodeLocal (3.6s)
+Build completed successfully (3113 jobs).
+exit_code: 0
+
+## command 2: lake env lean Verification/DeligneN13N12NodeAudit.lean
+'ArithCoh.Deligne.Noether.node_localIntersection_eq_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.Noether.node_fibreMultiplicity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.Noether.node_selfIntersection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.Noether.node_geometry_of_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.Noether.nodeMatrix_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.Noether.nodeMatrix_reachable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.Noether.nodeMatrix_radical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.Noether.node_spin_bidegree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.Noether.node_spin_quadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.Noether.boundaryCoeff_sep_eq_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.Noether.boundaryCoeff_zero_eq_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit_code: 0
+
+## source scan: grep -nwE sorry|admit|axiom|unsafe|implemented_by|native_decide (lines containing #print axioms removed)
+(no matches)
