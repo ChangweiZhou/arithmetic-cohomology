@@ -856,3 +856,35 @@ Built: `Theta/Surface/MarkingExistenceCharacters.lean` (10 s, lb.sh OK; audit 67
 size 2g spanning the 2g-dim real space is an ℝ-basis — not formalised).
 Remaining for T6 on X_σ: L2 (`LoopAreaIntegral`), L3 (`LoopAreaUnimodular`), L6 (`PrimitiveEmbeddable`). Abstract atlas: only
 `HodgeDecompositionExistsSmooth S` is missing for L1.
+
+### Evaluation (follow-up 10, theta lane): L2 and L3 on X_σ — no code written
+
+**L2 = (A) + (B).** For a ℤ-basis `b` of Λ let `e*_r` be the dual integral characters and `α_r = charForm(e*_r)`. Then
+`f dz ≡ Σ_r b_r(f) α_r` modulo exact forms (periods agree, `loopCharactersRealizable` + `exists_holForm_of_closed`), so with
+`Q_rs = ∫_X α_r ∧ α_s` one gets `⟨f,g⟩ = (i/2)·b(f)ᵀ (c·Q) conj b(g)` and `b(f)ᵀ Q b(g) = 0` (c a fixed sign from the
+`formInner` / orientation convention). So `K = c·Q`, which is alternating.
+- (A) analytic, moderate (est. 1.5–2.5k lines): a global wedge integral `∫_X α ∧ β` of closed C^∞ real forms (partition of unity, as
+  `wedgeIntegral` in Stokes.lean); Stokes `∫ dφ ∧ β = 0` for β closed but not exact (chartwise `∫ (∂ₓb − ∂ᵧa) = 0` for compactly supported
+  1-forms; generalises `wedgeIntegral_eq_zero`); and `∫ Re(f dz) ∧ Re(g dz)`-type identities against `formInner`.
+- (B) integrality of `Q` on integral characters (est. 4–7k lines): `u = exp(2πi Φ_χ)`, with `Φ_χ` the chain potential of `α_χ`
+  (well defined mod ℤ, as `rePotential`), so `u: X → S¹` is smooth; then `Q = deg(u, v)` via the coordinator's (i)–(iii). Mathlib has
+  Sard only in Euclidean form (`addHaar_image_eq_zero_of_*`). The pieces needed are: an inverse-function-theorem neighbourhood count;
+  local change of variables with sign (`setIntegral_density_change` is for conformal maps only, so a general Jacobian version is
+  needed); a primitive on T² for top forms of zero integral (Fourier or explicit); and Stokes on X for pullbacks of exact forms
+  (part of A). Standard but long, not research-scale.
+
+**L3 (`det K = ±1`) is research-scale: Poincaré duality over ℤ.**
+- (b) is not viable. `K` is already uniquely determined by (β) once `b` is fixed, so the bilinear relations carry no information about
+  `det K` beyond what defines it. A volume identity such as `vol(J) ↔ det K` has no independent analytic evaluation.
+- Reduction that works: if every `γ` in a ℤ-basis of Λ has an integral Poincaré dual, i.e. a closed form `η_γ` with integral periods and
+  `∫_X η_γ ∧ β = ∫_γ β` for all closed β, then for the cup form `Q^♭ : H → H*` on `H = Hom(Λ, ℤ)` we get `PD* ∘ Q^♭ = id`, so
+  `det Q = ±1`.
+- Integral PDs need embedded C¹ representatives of a basis (the collar construction, D4/H5 for embedded loops) plus the L6-type statement
+  that primitive classes are simple closed curves; or, by route (a), level sets `u⁻¹(θ)` of a regular value as unions of closed
+  Hamiltonian orbits (implicit function theorem, ODE flow on a compact level set, a periodicity argument replacing the classification
+  of 1-manifolds, and coarea/Fubini near the level set).
+- Estimate 8–15k lines either way, so research-scale. Since `K = c·Q` with `Q` integral (after L2), principal polarisation is exactly
+  this Poincaré duality.
+- Fallback for theta: L1 + L2 alone give a (possibly non-principal) polarisation `Q` on Λ. The Frobenius normal form (built,
+  `MarkingExistenceFrobenius`) gives elementary divisors `d_1 | … | d_g`, and theta functions with characteristics on `V*/Λ` exist for
+  any polarisation type. So a theta function needs only L2.

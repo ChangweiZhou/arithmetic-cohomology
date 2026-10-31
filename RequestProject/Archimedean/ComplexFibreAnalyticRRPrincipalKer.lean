@@ -319,6 +319,7 @@ theorem complexFibreRRPrincipalMap_mem (hD : ∀ q, 0 ≤ D q)
         (hG x.1 w (dat.ball_half_sub _ hw))
     rw [hsplit, integral_add
       (complexFibreRR_cutoffProduct_integrable _ (dat.smallCutoff_eq_one_centre _)
+        (h := fun w => (w - dat.centre x.1.val) ^ (x.2 : ℕ) * complexFibreRRTailAt dat c x.1 w)
         (fun w _ hwz => (by fun_prop : AnalyticAt ℂ (fun w : ℂ =>
           (w - dat.centre x.1.val) ^ (x.2 : ℕ)) w).mul
           (complexFibreRRTailAt_analyticAt dat c x.1 hwz)))
