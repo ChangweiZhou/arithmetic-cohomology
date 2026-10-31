@@ -20,6 +20,16 @@ Updated 2026-10-28 for `codex/mumford-branch` (newest entry first; the 2026-10-1
 This page is the branch's current navigation and proof-boundary summary;
 dated reports remain historical evidence.
 
+## Claude worker wF1, 2026-10-31: Z15Q, the chart lattices I0, I1 of O(D) and hglue (row Z15 `hdual`, input (R2))
+
+Proved (standard axioms; receipt `verification/universal_weierstrass/RECEIPT_2026-10-31_Z15Q_lattice_chart.txt`, audit
+`Verification/DeligneZ15LatticeChartAudit.lean`), `Deligne/FRR/{ZChartSectionsOn,ZRatOnBasicOpen,ZKLatticeFG,ZKLatticeChart,ZKLatticeGlue,
+ZKTranscendental}.lean`: **`frrZChartRatOnEquiv`** (Γ(W, chartModule V g) ≃+ L_W(φ) for any open W ∋ η), **`frrZRatOn_basicOpen_iff`**
+(L_{D(x0)}(φ) = ⋃ x0⁻ⁿ L_W(φ), W affine), **`frrZRatOn_exists_ne_zero`**, **`frrZK_lattice_fg`**, **`frrZK_lattice_span_top`**,
+**`frrZK_lattice0`/`frrZK_lattice1`** (I_i = K·Γ(V_i, O(D)) = zdLat a_i over K[x], K[y], spanning K(X) over K(x)), **`frrZK_hglue`**,
+**`frrZK_exists_transcendental_of_stalk`**. Uncompiled FRR-name adapter `docs/consumer_patches/FaltingsZetaDualLatticeK.lean`:
+**`frrZ_hdual_of_comparisons`** (FRR's `hdual` with (R1'), (R2) discharged; remaining inputs: the comparisons (R3) hD1, (R4) hD0).
+
 ## Claude worker wF1, 2026-10-31: Z15P, Γ(X_K, ι⁻¹V) = K ⊗ Γ(X, V) and the chart field K(X)/K(x) (row Z15 `hdual`, input (R1'))
 
 Proved (standard axioms; receipt `verification/universal_weierstrass/RECEIPT_2026-10-31_Z15P_K_pushout.txt`, audit

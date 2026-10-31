@@ -964,6 +964,55 @@ this worktree; its artifacts were copied from the byte-identical `/home/user/wt-
   `genericFibre_exists_closedPoint_finite` + Z15F `frrZ_genericFibre_closedPoint_isDVR`; the stalk `O_{X,ι p}` is a local
   `K`-subalgebra of `K(X)` that is not a field, so `frrZK_exists_transcendental_of_local` gives `htr`).
 
+- Compiled (milestone Z15Q, receipt `verification/universal_weierstrass/RECEIPT_2026-10-31_Z15Q_lattice_chart.txt`, audit
+  `Verification/DeligneZ15LatticeChartAudit.lean`, standard axioms), (R2):
+  - `ZChartSectionsOn.lean` (generic `X` integral, cover `Vᵢ ∋ η`): `frrZ_germ_mem_of_cover` (gluing germs),
+    **`frrZRatOn V hV W hW φ`** (`L_W(φ) = {f : ∀ i, f φᵢ ∈ germ Γ(W ⊓ Vᵢ)}`), `frrZRatOn_mono`, `frrZRatOn_germ_mul`,
+    `frrZRatOn_mul`, **`frrZRatOn_one_iff`** (`L_W(1) = germ Γ(W)`), **`frrZChartRatOnEquiv`** (`Γ(W, chartModule V g) ≃+ L_W(φ)`),
+    `_apply`, `_smul` (`Γ(W)`-linear), `_res` (restriction is the identity on `K(X)`).
+  - `ZRatOnBasicOpen.lean`: `frrZ_germ_basicOpen_clear`, `frrZ_exists_refinement`, **`frrZRatOn_of_refinement`**,
+    **`frrZRatOn_basicOpen_iff`** (`L_{D(x₀)}(φ) = ⋃ₙ x₀⁻ⁿ L_W(φ)`, `W` affine), **`frrZRatOn_exists_ne_zero`** (`L_W(φ) ≠ 0`).
+  - `ZKLatticeFG.lean` (algebra): **`frrZK_span_eq_top`** (`K(x)·A = F`), `frrZKAlgF`, **`frrZK_lattice_fg`**, `frrZK_lat_le_span`,
+    **`frrZK_lattice_span_top`**.
+  - `ZKLatticeChart.lean`: `frrZ_hgt_inv`, `frrZRatOn_congr`, **`frrZK_mem_span_ratOn_iff`** (`K·L_W = {m : ∃ r ∈ 𝓞 K ∖ 0, r m ∈ L_W}`),
+    `frrZK_span_ratOn_germ_mul`, **`frrZK_span_ratOn_bound`**, `frrZK_germ_span_le`, `frrZK_span_mono_field`, **`frrZK_lattice0`**
+    (`I₀ = K·L_{V₀}(φ) = zdLat (zdφ0 K x) a₀`, `span_{K(x)} a₀ = ⊤`).
+  - `ZKLatticeGlue.lean`: `frrZKy_eq_inv`, `frrZKUnit_inv_coe`, `frrZK_unit_zpow_smul`, **`frrZK_lattice1`** (`I₁ = zdLat (zdφ1 K x) a₁`),
+    `frrZK_glue_side`, **`frrZK_hglue`** (exactly `hglue` of `zd_lattice_model_exists`).
+  - `ZKTranscendental.lean`: `frrZK_transcendental_of_local_hom`, **`frrZK_exists_transcendental_of_stalk`** (`htr` from a non-field
+    stalk over `⊥`, FRR's constants interface `c`, `hc`, `hcb` as in Z15F).
+- Adapter (uncompiled) **`docs/consumer_patches/FaltingsZetaDualLatticeK.lean`**: `frrZ_constK_hK`, `frrZ_closedPoint_dvr`, **`frrZ_htr`**,
+  **`frrZ_hη`**, `frrZ_hx`, `frrZE` (`= K⟮x⟯`), `frrZxE`, `frrZφD`, **`frrZI0`/`frrZI1`**, `frrZ_hgtD`, **`frrZ_hdual_of_comparisons`**
+  (FRR's `hdual` with everything but the comparisons discharged), `frrZetaFacts_of_comparisons`. Not type-checked (no FRR build here);
+  argument orders were checked against the compiled cores' signatures.
+
+## wF1 · handoff (session 14, 2026-10-31)
+
+Done (pushed): Z15P (R1'), Z15Q (R2). `hdual` NOT yet discharged. The only remaining inputs are the two comparisons in `hcmp` of
+`frrZ_hdual_of_comparisons`, for each `d`, FRR cover `(V, hxV, B)` of `d.support`, and lattice model `(b₀, b₁, g)` with
+`zdLat (zdφ0 K x) b₀ = I₀(d)`, `zdLat (zdφ1 K x) b₁ = I₁(d)` (`Iᵢ(d) = K·L_{Vᵢ}(φ_D)`, `E = K⟮x⟯`):
+(R3) `hD1`: `faltingsZetaH1 d = finrank_K (zdLat (zdφ01 K x) b₀ ⧸ range (zdLatCech x hg))`. Steps:
+  (a) `zdLat (zdφ01) b₀ = K·L_{V₀ ⊓ V₁}(φ_D)` (`zd_mem_lat01_iff` + `frrZK_glue_side`), `range zdLatCech = I₀ + I₁` inside it
+      (definition of `zdLatCech`, `zdLat0_le`, `zdLat1_le`);
+  (b) `faltingsZetaH1 d = finrank_ℂ HR(X_σ, complexLine L, 1)` (FRR `arithmeticPointH1 C σ L (RR.divisorSheaf_locallyRankOne …)` +
+      `frrA02G_finrank_tower`, as in docs/consumer_patches/FaltingsA02GenusOneSection.lean);
+  (c) `HR(X_σ, L_σ, 1) ≃ coker(Γ(W₀) × Γ(W₁) → Γ(W₀ ⊓ W₁))`, `Wᵢ = complexFibreToGeneric⁻¹ Uᵢ` (`frrZKChart_complex_sup`,
+      A06 `TwoChartHR.hr1Equiv`, `ArithCoh.ProjectiveFiniteness.affine_Hq_subsingleton_of_isQuasicoherent`);
+  (d) `Γ(Wᵢ, L_σ) ≅ ℂ ⊗_{𝓞 K} Γ(Vᵢ, L)` compatibly with restriction (FRR `RelativeCech.intersectionTensorEquiv` for
+      `complexArithmeticBaseMap`, `complexFibreDirectIso`); `Γ(Vᵢ, L) ≃ L_{Vᵢ}(φ_D)` (`frrZChartRatOnEquiv` with
+      `(frrZRepD …).choose_spec.2.some`, restriction: `frrZChartRatOnEquiv_res`, base action: `frrZChartRatOnEquiv_smul`);
+  (e) `ℂ ⊗_{𝓞 K} M = ℂ ⊗_K (K ⊗_{𝓞 K} M)`, `K ⊗_{𝓞 K} L_{Vᵢ} ≃ Iᵢ` (`frrZTensorSpanEquiv`), right exactness of `ℂ ⊗_K −`,
+      `finrank_ℂ (ℂ ⊗_K N) = finrank_K N`.
+(R4) `κ` and `hD0`: `faltingsZetaH0 (κ − d) = finrank_K (ker zdLatCech(dual))`, `ker = (Σ K[x] b₀ᵛ) ∩ (Σ K[y] x⁻² b₁ᵛ) = I₀ᵛ ∩ x⁻² I₁ᵛ`
+  (`zd_mem_lat_traceDual_iff`, `zd_mem_lat_dual1_iff`, trace of `K(X)/K(x)`). Steps: (a) `Aᵢ = frrZKA0/A1` are Dedekind (finite over
+  `K[x]` ⇒ Noetherian, dim 1; normal since their localizations are the stalks `O_{X,y}`, `y` horizontal, DVRs by Z15F
+  `frrZ_stalk_isDVR`); (b) `Iᵢᵛ = Iᵢ⁻¹ · Aᵢᵛ` (`zd_traceDual_mul`; Mathlib `FractionalIdeal.dual_eq_mul_inv`); (c) define
+  `κ : RR.Prime C →₀ ℤ` by the orders of `A₀ᵛ` at the horizontal primes meeting `V₀` and of `x⁻²A₁ᵛ` at those meeting `V₁` (agreeing
+  on `V₀ ⊓ V₁` by `zd_dual_transition` at `D = 0`), vertical part `0`; (d) `K·L(φ_{κ−d}) = I₀ᵛ ∩ x⁻² I₁ᵛ` by orders at the height-one
+  primes of `Aᵢ` (= horizontal primes meeting `Vᵢ`; session 8 `frrZ_mem_L_iff` gives `L(φ_D) = {f : D + div f ≥ 0}`), then
+  `faltingsZetaH0_eq_finrank_generic`.
+Then `frrZetaFacts_of_comparisons` closes `FaltingsZetaGenericCurveFacts`.
+
 ## M5b-CPU · `ArakelovComplexPointUniformizer C` (rr/FaltingsArakelovAlgebraicMeromorphicLocalFormPoints.lean:312 at gifted-allen f77213dcd) — PROVED (worker wF3)
 
 FRR statement: for every complex point `y` of `X_σ`, open `U ∋ x = arakelovComplexPointCenter C σ y` and `π ∈ Γ(U, O)` with

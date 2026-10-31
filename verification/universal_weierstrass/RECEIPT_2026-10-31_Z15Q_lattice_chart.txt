@@ -1,0 +1,96 @@
+# Receipt (targeted: the listed modules' oleans were deleted and rebuilt)
+date_utc: 2026-10-31T21:11:56Z
+git_head_before_commit: 13bbcf7f1b89a0744bbe35224fbf71835e606ee5
+lean: Lean (version 4.28.0, x86_64-unknown-linux-gnu, commit 7e01a1bf5c70fc6167d49c345d3bf80596e9a79b, Release)
+mathlib checkout HEAD: 8f9d9cff6bd728b17a24e163c9402775d9e6a365
+
+## sha256 of checked sources
+cf5978eb998bd6649df9ea641a5ec4ab65867a8b88c0536c357c3d5a77cbccd7  RequestProject/Deligne/FRR/ZChartSectionsOn.lean
+29fe99621bd9546234bc85597620586516220977b5865fab8ea91c6e11752bd0  RequestProject/Deligne/FRR/ZRatOnBasicOpen.lean
+9d4a9808a378e18ed78a6b8bc0d58f9a2dfcb375321cb0f348ce870bba1c760d  RequestProject/Deligne/FRR/ZKLatticeFG.lean
+8e2740151ad3f457d09b40e3563dd77ab88227a9f75fe254748261b2010ec5d8  RequestProject/Deligne/FRR/ZKLatticeChart.lean
+5609c0cf6bf35d513dfa346277301002b6fdf2e944f261a90dd101332673c923  RequestProject/Deligne/FRR/ZKLatticeGlue.lean
+7fee54e43e86915742d52d94f76b829a57b3897a1fc72f1812549f949438a06b  RequestProject/Deligne/FRR/ZKTranscendental.lean
+35143449442ec1ef41c9bc0b5616b11cc98ba121d0146164b9c843d18574af77  Verification/DeligneZ15LatticeChartAudit.lean
+
+## command 1: lake build RequestProject.Deligne.FRR.ZChartSectionsOn
+✔ [2714/2714] Built RequestProject.Deligne.FRR.ZChartSectionsOn (6.3s)
+Build completed successfully (2714 jobs).
+exit_code: 0
+
+## command 2: lake build RequestProject.Deligne.FRR.ZRatOnBasicOpen
+✔ [2715/2715] Built RequestProject.Deligne.FRR.ZRatOnBasicOpen (4.7s)
+Build completed successfully (2715 jobs).
+exit_code: 0
+
+## command 3: lake build RequestProject.Deligne.FRR.ZKLatticeFG
+✔ [8071/8071] Built RequestProject.Deligne.FRR.ZKLatticeFG (12s)
+Build completed successfully (8071 jobs).
+exit_code: 0
+
+## command 4: lake build RequestProject.Deligne.FRR.ZKLatticeChart
+✔ [8348/8348] Built RequestProject.Deligne.FRR.ZKLatticeChart (11s)
+Build completed successfully (8348 jobs).
+exit_code: 0
+
+## command 5: lake build RequestProject.Deligne.FRR.ZKLatticeGlue
+✔ [8349/8349] Built RequestProject.Deligne.FRR.ZKLatticeGlue (11s)
+Build completed successfully (8349 jobs).
+exit_code: 0
+
+## command 6: lake build RequestProject.Deligne.FRR.ZKTranscendental
+✔ [2465/2465] Built RequestProject.Deligne.FRR.ZKTranscendental (2.0s)
+Build completed successfully (2465 jobs).
+exit_code: 0
+
+## command 7: lake env lean Verification/DeligneZ15LatticeChartAudit.lean
+'ArithCoh.Deligne.FRR.frrZ_germ_mem_of_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZRatOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.mem_frrZRatOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZRatOn_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZRatOn_germ_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZRatOn_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZRatOn_one_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZChartOn_germ_cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZChartRatOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZChartRatOn_mul_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZChartRatOnHom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZChartRatOnHom_bijective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZChartRatOnEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZChartRatOnEquiv_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZChartRatOnEquiv_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZChartRatOnEquiv_res' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZ_germ_basicOpen_clear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZ_exists_refinement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZRatOn_of_refinement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZRatOn_basicOpen_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZRatOn_exists_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZK_span_eq_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZKAlgF' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZKAlgF_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZK_lattice_fg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZK_lat_le_span' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZK_lattice_span_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZ_hgt_inv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZRatOn_congr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZK_mem_span_ratOn_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZK_span_ratOn_germ_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZK_span_ratOn_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZK_germ_span_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZK_span_mono_field' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZK_lattice0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZKy_eq_inv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZKUnit_inv_coe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZK_unit_zpow_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZK_lattice1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZK_glue_side' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZK_hglue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZK_transcendental_of_local_hom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.frrZK_exists_transcendental_of_stalk' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit_code: 0
+
+## source scan: grep -nwE sorry|admit|axiom|unsafe|implemented_by|native_decide (lines containing #print axioms removed)
+(no matches)
+
+## axiom check: every '#print axioms' line is within [propext, Classical.choice, Quot.sound]
+(all within; 43 of 43)
