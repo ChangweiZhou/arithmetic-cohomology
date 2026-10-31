@@ -1,0 +1,28 @@
+# Receipt (targeted: the listed modules' oleans were deleted and rebuilt; imports are covered by earlier receipts)
+date_utc: 2026-10-31T16:01:00Z
+git_head_before_commit: 3bb2416099714268fe1fc5e95f279fb96ff3a721
+lean: Lean (version 4.28.0, x86_64-unknown-linux-gnu, commit 7e01a1bf5c70fc6167d49c345d3bf80596e9a79b, Release)
+lake: Lake version 5.0.0-src+7e01a1b (Lean version 4.28.0)
+mathlib checkout HEAD: 8f9d9cff6bd728b17a24e163c9402775d9e6a365
+
+## sha256 of checked sources
+c97c2f0db322c136f4889ca7ce3f7b35930cea878d365e475f85e449a3ce996f  RequestProject/Deligne/FRR/OrderNormQuotient.lean
+1ecd7ec00404cb8e40219fda03970c8c31e13274a05a9647d9ad69dded91e29e  Verification/DeligneFRR2N2Audit.lean
+
+## command 1: lake build RequestProject.Deligne.FRR.OrderNormQuotient
+✔ [8027/8027] Built RequestProject.Deligne.FRR.OrderNormQuotient (9.4s)
+Build completed successfully (8027 jobs).
+exit_code: 0
+
+## command 2: lake env lean Verification/DeligneFRR2N2Audit.lean
+'ArithCoh.Deligne.FRR.neg_log_finiteMass_eq_log_abs_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Deligne.FRR.log_card_quot_sub_eq_neg_log_finiteMass_norm_div' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+exit_code: 0
+
+## source scan: grep -nwE sorry|admit|axiom|unsafe|implemented_by|native_decide (lines containing #print axioms removed)
+(no matches)
+
+## axiom check: every line 'depends on axioms' must be a subset of [propext, Classical.choice, Quot.sound]
+axioms_ok: yes (2 declarations checked)

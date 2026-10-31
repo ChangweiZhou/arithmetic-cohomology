@@ -20,6 +20,13 @@ Updated 2026-10-28 for `codex/mumford-branch` (newest entry first; the 2026-10-1
 This page is the branch's current navigation and proof-boundary summary;
 dated reports remain historical evidence.
 
+## Claude worker wF2, 2026-10-31: FRR M5b global half (index of an order = finite mass of the norm)
+
+Proved (standard axioms; receipts `RECEIPT_2026-10-31_FRR2N1_order_norm_index.txt`, `RECEIPT_2026-10-31_FRR2N2_order_norm_quotient.txt`),
+`Deligne/FRR/OrderNormIndex.lean`, `OrderNormQuotient.lean`: `log #(A/aA) = −log ∏ᶠ_v |N_{L/K} a|_v` for an order
+`A` (a domain, finite free over ℤ, `L = Frac A`; no normality), and the quotient form for `a/b`.
+`ArakelovPrincipalFiniteNormFormula` itself is still open (rows doc § wF2 · M5b, items 1–4).
+
 ## Claude worker wF1, 2026-10-31: E08C, the intersection core of Theorem 7(a) (FRR row E08)
 
 Proved (standard axioms; receipt `verification/universal_weierstrass/RECEIPT_2026-10-31_E08C_core.txt`, audit

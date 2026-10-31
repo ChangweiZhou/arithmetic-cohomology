@@ -238,3 +238,75 @@ Next, in order (coordinator-confirmed after E09T/E08C verification):
    `FaltingsModuliMinimal` (mind FRR's double-namespace name until they fix it).
 3. C01: compile the proposed shape, then the adjunction itself. This needs deg ω|_D (FRR's
    `actualRRVerticalSelfRestrictionDegree`) and χ_{κ(v)}(O_D) for vertical D.
+
+
+---
+
+## wF2 · Z08 (§8, p.421): `FaltingsZetaSubvarietyFiniteProjection` — PROVED
+
+(Section restored. It was dropped by commit 1376dfeef.)
+
+Status: **proved for every field `K`** (FRR's statement has no `Infinite K` hypothesis; the finite
+case is trivial with `π = 0`, `δ = #Kⁿ`).
+
+Consumer shape: FRR's `ArithCoh.Faltings.Zeta.FaltingsZetaSubvarietyFiniteProjection K` closes by
+`exact ArithCoh.Deligne.FRR.faltingsZetaSubvarietyFiniteProjection_proof K`. The theorem statement is
+the `def` body verbatim and uses only Mathlib objects. The audit holds a character-for-character copy
+of FRR's `def` and checks the `exact`.
+
+Receipt `verification/universal_weierstrass/RECEIPT_2026-10-31_FRR2Z08_linear_noether.txt`, audit
+`Verification/DeligneFRR2Z08Audit.lean`. Axioms: [propext, Classical.choice, Quot.sound].
+Files `RequestProject/Deligne/FRR/{AffineRootIntegral,LinearNoether,IntegralKrullDim,CharacterCount,ZetaFiniteProjection}.lean`:
+* `isIntegral_of_affine_root`: if `F(a + c·t) = 0` and `F_top(c) ≠ 0`, then `t` is integral over `S ∋ a`.
+* `linearNoether_exists`: linear Noether normalization over an infinite field. It yields algebraically
+  independent elements of `im L` over which `A` is integral.
+* `ringKrullDim_le_of_isIntegral_of_injective` (going up along `LTSeries`).
+* `card_le_of_agree_on_subalgebra`: at most `δ` distinct characters over a `δ`-generated extension.
+* `finiteProjection_of_infinite`, `faltingsZetaSubvarietyFiniteProjection_proof`.
+
+Note for A06: `linearNoether_exists` is the affine, linear-forms statement. A06's projective statement
+(two linear forms with no common zero on `X_σ`, finite chart) is not covered yet.
+
+## wF2 · M5b `ArakelovPrincipalFiniteNormFormula` (rr/FaltingsArakelovAlgebraicMeromorphicDim.lean:149) — OPEN (global half proved)
+
+Statement: for `f ∈ K(X)ˣ` and a horizontal prime `p ∉ supp div f`,
+`Σ_q ord_q(f)·(p,q)_fin = − log principalFiniteMass(N_{L/K}(f|_p))`, where `L = primeHorizontalGenericField`.
+
+**Proved: the global half** (namespace `ArithCoh.Deligne.FRR`, axioms [propext, Classical.choice, Quot.sound]).
+Hypotheses: `A` is a domain, finite free over `ℤ`, with `[IsFractionRing A L]`, and `K ⊆ L` is a number field.
+No normality is assumed and no projective `𝒪_K`-modules are used. This disposes of two of FRR's three listed obstacles.
+* `FRR/OrderNormIndex.lean` (receipt `RECEIPT_2026-10-31_FRR2N1_order_norm_index.txt`, audit `Verification/DeligneFRR2NormAudit.lean`):
+  * `natCard_quot_span_singleton_eq_natAbs_norm : #(A/aA) = |N_{A/ℤ} a|`
+  * `isLocalization_int_of_isFractionRing : Frac A` is the localization of `A` at `ℤ ∖ 0`
+  * **`log_card_quot_eq_neg_log_finiteMass_norm L K a ha : log #(A/aA) = −log ∏ᶠ w : FinitePlace K, w (N_{L/K} a)`**
+* `FRR/OrderNormQuotient.lean` (receipt `RECEIPT_2026-10-31_FRR2N2_order_norm_quotient.txt`, audit `Verification/DeligneFRR2N2Audit.lean`):
+  * `neg_log_finiteMass_eq_log_abs_norm : −log ∏ᶠ w x = log |N_{K/ℚ} x|`
+  * **`log_card_quot_sub_eq_neg_log_finiteMass_norm_div L K a b : log #(A/aA) − log #(A/bA) = −log ∏ᶠ w (N_{L/K}(a/b))`**
+  `∏ᶠ w : FinitePlace K, w x` is the body of FRR's `principalFiniteMass x`, so these apply by `show`/`exact`.
+
+Together with wF3's `log_card_eq_sum_localLength` and `length_quotient_map_eq_localLength`
+(`FRR/LocalLengthCard.lean`, `FRR/LocalLengthStalk.lean`), the right side of FRR's formula becomes
+`Σ_{x ∈ D closed} (ℓ_{A_x}(A_x/aA_x) − ℓ_{A_x}(A_x/bA_x))·log #κ(x)` for `f|_p = a/b`.
+
+**Open (precise):**
+1. *(R1, scheme input)* `A := Γ(E.D, 𝒪)` for `E = horizontalCartier p`. Needed: `E.D` is affine;
+   `A` is a domain, finite over `𝒪_K`, hence `Module.Free ℤ A` and `Module.Finite ℤ A`;
+   `[IsFractionRing A (primeHorizontalGenericField C E)]`, compatible with FRR's `Algebra K L`.
+   The domain property follows from `IsIntegral E.D`. Finiteness follows from proper + quasi-finite over `Spec 𝒪_K`.
+2. *(R2)* `arakelovPrimeRestriction f = a/b` with `a, b ∈ A ∖ 0`. Take `b ∈ ℤ ∖ 0` clearing the denominators
+   of a regular germ. FRR's definition picks `ρ_E` of a germ, so this is an unfolding.
+3. *(R3, length additivity, FRR's obstacle 1)*. At a closed point `x ∈ D`, `O = 𝒪_{X,x}` is a regular
+   local ring of dimension 2, with `I_p = (π)` and `O/π = A_x`. Needed:
+   `Σ_{q ∋ x} ord_q(f)·ℓ_O(O/(I_p + I_q)) = ℓ_{A_x}(A_x/a) − ℓ_{A_x}(A_x/b)`.
+   Route: height-one primes of `O` are principal (FRR's `local_heightOne_principal_of_regular_dim_le_two`),
+   so `O` is a UFD. Then `ã = u·∏ π_q^{ord_q}`, `ℓ_O(O/(π, g)) = ℓ_{A_x}(A_x/ḡ)`
+   (`Noether.length_restrictScalars_of_surjective`), and `Ring.ord` is multiplicative on the 1-dimensional
+   local domain `A_x`.
+4. *(R4, bookkeeping)* Swap `Σ_q Σ_{x ∈ D∩Q}` with `Σ_{x ∈ D} Σ_{q ∋ x}`. FRR's `actualRRPrimeIdealAt`
+   localizes in a fixed chart; this is wF3's `length_quotient_map_eq_localLength`. Also needed:
+   `#κ(x) = #(A/m_x)` and the vanishing of the terms where `f` is a unit.
+
+Consumer shape when 1–4 are done: `ArithCoh.Faltings.RR.arakelovPrincipalFiniteNormFormula_holds C hregular hdim f`
+in an adapter `docs/consumer_patches/FaltingsArakelovPrincipalFiniteNormFormula.lean`. It is not written yet,
+because items 1, 2 and 4 need FRR's private API (`actualRRPrimeIdealAt`, `actualRRDistinctPrimeMeeting_support`).
+
