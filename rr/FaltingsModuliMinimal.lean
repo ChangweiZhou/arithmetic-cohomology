@@ -23,7 +23,6 @@ open scoped Classical BigOperators TensorProduct
 
 namespace ArithCoh.Faltings.Noether
 
-namespace ArithCoh.Faltings.Noether
 
 /-- **Minimality** of `X` (no exceptional curves), numerical form: `(D, K_X) ≥ 0` for every
 vertical prime `D`. The finite pairing of a vertical prime does not depend on the archimedean
