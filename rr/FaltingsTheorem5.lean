@@ -275,7 +275,8 @@ theorem faltingsTheorem5a (hg : 2 ≤ g) (hmin : FaltingsModuliMinimal N X)
       (N.omegaHat K X + infiniteFibre (RR.Prime X.C₀) (InfinitePlace K) w₀ (q : ℝ))
       (N.omegaHat K X + infiniteFibre (RR.Prime X.C₀) (InfinitePlace K) w₀ (q : ℝ)) := by
     rw [hsq]; exact hq
-  obtain ⟨In⟩ := hIn (q : ℝ) hpos
+  have hIn1 := hIn (q : ℝ) hpos
+  have In := Classical.choice hIn1
   obtain ⟨n₀, hn₀⟩ := faltingsRRCorollary X.C X.regular X.dim X.smooth (N.P K X) (N.A K X)
     (N.ν0 K X) (N.ν0_hom K X) (N.ν0_pos K X) (frrCanonicalOmegaRel X.C X.regular X.dim)
     (frrCanonicalEOmega X.C X.regular X.dim) X.geomIrred _ hμ1 hpos In

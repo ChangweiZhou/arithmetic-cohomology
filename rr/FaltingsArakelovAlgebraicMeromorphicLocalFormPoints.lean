@@ -23,7 +23,7 @@ Canonical chart `Φ_y = arakelovGreenPoleChart y`, `z₀ = Φ_y(y)`.
   ideal of `y` on some affine open of `X_σ` (`X_σ → X` is unramified at `y`: the residue field of
   the centre is separable over `K`).
 * **`arakelovPrincipalLogAbs_localForm_at`**, `arakelovPrincipalLogAbsLocalFormAtPoints_holds`,
-  `arakelovPrincipalLogAbsCurrent_holds` and **`arakelovPrincipal_pair_eq_zero`** (M5b with the
+  `arakelovPrincipalLogAbsCurrent_holds` and **`arakelovPrincipal_pair_eq_zero_of_uniformizer`** (M5b with the
   in-support balance `hS` and `ArakelovComplexPointUniformizer` as the only inputs).
 
 Private names of other modules used: `primeHorizontalOrderedPoints_nodup`
@@ -33,7 +33,7 @@ noncomputable section
 set_option autoImplicit false
 open AlgebraicGeometry CategoryTheory NumberField MeasureTheory Set Filter TopologicalSpace
 open ArithCoh.Curves ArithCoh.Archimedean ArithCoh.Faltings
-open ArithCoh.Faltings.RiemannRochConstruction
+open ArithCoh.Faltings.RiemannRochConstruction ArithCoh.Faltings.CanonicalCartier
 open scoped Classical Topology
 
 local macro "orderedNodup%" : term =>
@@ -250,7 +250,9 @@ theorem arakelovPrimePoints_nodup (q : RR.Prime C) (w : InfinitePlace K) :
     (arakelovPrimePoints C hregular hdim q w).Nodup := by
   unfold arakelovPrimePoints
   split_ifs with hq
-  · exact orderedNodup% C _ w.embedding
+  · letI : IsIntegral (RR.horizontalCartier C hregular hdim q hq).D :=
+      RR.horizontalCartier_isIntegral C hregular hdim q hq
+    exact orderedNodup% C _ w.embedding
   · exact List.nodup_nil
 
 /-- `(div f)_{w,y} = ord_q f` for `y ∈ q_w`. -/
@@ -479,7 +481,7 @@ variable (hConnected : ∀ w : InfinitePlace K, PreconnectedSpace (ComplexRation
 
 /-- **M5b**, `(div f, D) = 0`, from the in-support balance `hS` (and the algebraic
 `ArakelovComplexPointUniformizer`) only. -/
-theorem arakelovPrincipal_pair_eq_zero (hP : ArakelovComplexPointUniformizer C)
+theorem arakelovPrincipal_pair_eq_zero_of_uniformizer (hP : ArakelovComplexPointUniformizer C)
     (S : ArakelovPairingSpec C hregular hdim hSmooth P A hConnected)
     (f : C.X.functionFieldˣ)
     (hS : ∀ p : RR.Prime C, (C.f p.1).asIdeal = ⊥ →
