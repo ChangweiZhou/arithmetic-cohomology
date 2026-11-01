@@ -75,4 +75,3 @@ lemma CommRingCat.finrank_eq_of_isPushout {R S T P : CommRingCat.{u}} {f : R ⟶
   exact Algebra.rankAtStalk_eq_of_isPushout R S T P x
 
 end
-
