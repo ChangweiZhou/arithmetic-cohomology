@@ -38,6 +38,14 @@ theorem rr_of_three_local_insertion_rules
     (steps : List D)
     (hSteps : ∀ c ∈ steps, horizontal c ∨ vertical c ∨ infinite c) :
     chi steps.sum = rrQuadratic I omega chiO steps.sum := by
+  -- Streamlined: combine the three identically-shaped local rules into one.
+  have hStep : ∀ d c, (horizontal c ∨ vertical c ∨ infinite c) →
+      chi (d + c) - chi d = I.pair c (2 • d + c - omega) / 2 := by
+    intro d c hc
+    rcases hc with hh | hv | ha
+    · exact hHorizontal d c hh
+    · exact hVertical d c hv
+    · exact hInfinite d c ha
   suffices aux : ∀ (xs : List D),
       (∀ c ∈ xs, horizontal c ∨ vertical c ∨ infinite c) →
       chi xs.sum = rrQuadratic I omega chiO xs.sum from aux steps hSteps
@@ -57,11 +65,8 @@ theorem rr_of_three_local_insertion_rules
       have hPrev := ih hTail
       have hInc :
           chi (cs.sum + c) - chi cs.sum =
-            I.pair c (2 • cs.sum + c - omega) / 2 := by
-        rcases hc with hh | hv | ha
-        · exact hHorizontal cs.sum c hh
-        · exact hVertical cs.sum c hv
-        · exact hInfinite cs.sum c ha
+            I.pair c (2 • cs.sum + c - omega) / 2 :=
+        hStep cs.sum c hc
       have hQuad := rrQuadratic_vertical_step I omega chiO cs.sum c
       have hNext : chi (cs.sum + c) =
           rrQuadratic I omega chiO (cs.sum + c) := by
