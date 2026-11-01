@@ -1,0 +1,551 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=0.95in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype,booktabs,tabularx,array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!40!black,citecolor=blue!40!black,urlcolor=blue!40!black,pdftitle={Tan--Soule v6: exact Miyaoka kernel and arithmetic transfer}}
+\setlength{\emergencystretch}{2em}
+
+\newcommand{\OK}{\mathcal O_K}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\Proj}{\operatorname{Proj}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\hch}{\widehat{\operatorname{ch}}}
+\newcommand{\hc}{\widehat c}
+\newcommand{\hdeg}{\widehat{\deg}}
+\newcommand{\dbar}{\bar\partial}
+\newcommand{\DQ}{D_Q}
+\newcommand{\DL}{D_{L^2}}
+\newcommand{\AD}{\mathrm{AD}}
+\newcommand{\fr}{\mathrm{fr}}
+\newcommand{\tor}{\mathrm{tor}}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{inputthm}[theorem]{Classical geometric input}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{warning}[theorem]{Non-regression warning}
+
+\title{Tan--Soul\'e arithmetic BMY, iteration v6\\
+\large The exact Miyaoka kernel, reconstructed before further arithmetic work}
+\author{Arithmetic cohomology project --- focused non-drift iteration}
+\date{11 September 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This iteration does only one job.  It reconstructs the exact geometric mechanism which
+produces Miyaoka's coefficient $3$, compares it term by term with the symmetric-power
+calculation already proved in v5, and thereby replaces the overly broad placeholder
+``bound the signed Euler--Quillen expression'' by a concrete sufficient arithmetic
+translation of the two geometric vanishing statements.  No new Kodaira--Spencer
+object is introduced, no Frey degeneration is used, and no sup/John norm appears.
+The cohomology side remains the project's two-dimensional adelic--Dolbeault complex
+with harmonic $L^2$ metrics and Quillen determinant.
+
+The main proved points are these.  For a rank-two bundle $F$ on a geometric surface,
+with $L=\det F$, the projective-bundle cubic is
+\[
+ (H-\beta\pi^*L)^3=(1-3\beta+3\beta^2)L^2-c_2(F).
+\]
+For a symmetric differential with divisor $Y\sim mH-\pi^*D$, one has the exact
+identity
+\[
+ Y\,(H-\pi^*L)^2=L\cdot D-mc_2(F).
+\]
+Using Miyaoka's symmetric-differential section estimate twice, once directly and once
+after Serre duality, we rederive $L^2\le 3c_2(F)$ with every inequality and limiting
+parameter displayed.  The arithmetic v5 cubic is exactly the same polynomial plus
+the already computed tensor-quotient metric term
+\[
+ \frac{[K:\Q]\,\deg_C L}{8}(1-2\beta).
+\]
+Finally we prove that a uniform cubic upper bound for the two \emph{outer} theta rows
+of the actual adelic--Dolbeault coefficient family, together with its Quillen comparison
+term, implies the arithmetic coefficient-$3$ inequality.  This is a sufficient Tan-style
+sublemma, not a newly named global bottleneck.
+\end{abstract}
+
+\tableofcontents
+
+\section{Frozen route and non-regression rules}
+
+The official route is Tan's route:
+\[
+ \text{log/ADE Miyaoka inequality}
+ \longrightarrow \text{Tan's section estimate}
+ \longrightarrow \text{ramified base change}
+ \longrightarrow e\to\infty.
+\]
+Tan applies Miyaoka's inequality to the section and the ADE chains and obtains the
+pre-cover estimate; under the uniform ramified cover the reciprocal ADE terms scale
+as $e^{-2}$, whereas the Hurwitz term has the required $e^{-1}$ contribution
+\cite{Tan}.  Nothing in this note alters that part of the proof.
+
+The arithmetic coefficient category is also frozen.  We use the existing integral
+adelic--Dolbeault cone: finite two-dimensional adelic descent at the finite places,
+the genuine operator $\dbar$ at infinity, codifferent/Poisson duality, and harmonic
+$L^2$ metrics on coherent cohomology.  Its global dual is the absolute dual
+\[
+ E^\star=E^\vee\otimes\omega_{X/\OK}\otimes f^*\mathfrak D_{K/\Q}^{-1}.
+\]
+This is the construction already proved in the project record \cite{AD3}; it is not
+replaced here by a section-dual sup norm.
+
+\begin{warning}
+The local Deligne--Illusie/total-$p$ arithmetic variation class is not declared missing.
+The old Soul\'e-extension norm problem is not imported as an obstruction.  This
+iteration asks only: \emph{what exact geometric statement must the established
+arithmetic package imitate in order to reproduce the coefficient $3$?}
+\end{warning}
+
+\section{The geometric section theorem used by Miyaoka}
+
+Let $S$ be a smooth complex projective surface and $C\subset S$ a normal-crossing
+boundary.  Let
+\[
+ F\subset \Omega_S^1(\log C)
+\]
+be a locally free rank-two subsheaf, and put
+\[
+ L:=\det F,\qquad A:=L^2,\qquad B:=c_2(F).
+\]
+We will use the following classical geometric input in exactly the form needed by
+Miyaoka's proof.
+
+\begin{inputthm}[Miyaoka symmetric-differential estimate]\label{thm:MSD}
+Assume $L$ is nef.  If for a divisor $D$ and an integer $m\ge1$,
+\[
+ H^0\bigl(S,\Sym^mF\otimes\OO_S(-D)\bigr)\ne0,
+\]
+then
+\begin{equation}\label{eq:MSD}
+ L\cdot D\le \max\{0,mB\}.
+\end{equation}
+\end{inputthm}
+
+This is the symmetric-power form of Miyaoka's section estimate.  A standard proof
+uses a finite branched cover on which the symmetric differential splits into a
+product of $m$ rank-one differentials and then sums the rank-one estimate.  The
+point of the next sections is not to cite the resulting coefficient $3$: we now
+rederive it from \eqref{eq:MSD}.
+
+\section{The projective-bundle identities}
+
+We fix the quotient convention
+\[
+ \pi:V=\mathbf P(F)=\Proj\Sym F\longrightarrow S,
+ \qquad \pi_*\OO_V(m)=\Sym^mF\quad(m\ge0),
+\]
+and write
+\[
+ H=c_1\bigl(\OO_V(1)\bigr).
+\]
+The rank-two projective-bundle relation is
+\begin{equation}\label{eq:PBrel}
+ H^2-H\pi^*L+\pi^*B=0.
+\end{equation}
+
+\begin{lemma}[Push-forward table]\label{lem:push}
+With the above convention,
+\begin{equation}\label{eq:push}
+ \pi_*H=1,\qquad
+ \pi_*H^2=L,\qquad
+ \pi_*H^3=L^2-B.
+\end{equation}
+\end{lemma}
+\begin{proof}
+The first identity is integration of the hyperplane class over the fibre
+$\mathbf P^1$.  Push \eqref{eq:PBrel} forward to obtain
+$\pi_*H^2=L$.  Multiply \eqref{eq:PBrel} by $H$ and push forward:
+\[
+ \pi_*H^3=L\,\pi_*H^2-B\,\pi_*H=L^2-B.
+\]
+\end{proof}
+
+\begin{proposition}[The Miyaoka cubic]\label{prop:cubic}
+For every real number $\beta$,
+\begin{equation}\label{eq:cubic}
+ \bigl(H-\beta\pi^*L\bigr)^3
+ =\bigl(1-3\beta+3\beta^2\bigr)A-B.
+\end{equation}
+\end{proposition}
+\begin{proof}
+The base is a surface, so $(\pi^*L)^3=0$.  Expanding and applying
+Lemma \ref{lem:push} gives
+\[
+ H^3-3\beta H^2\pi^*L+3\beta^2H\pi^*L^2
+ =(A-B)-3\beta A+3\beta^2A.
+\]
+\end{proof}
+
+There is a second identity which pinpoints the geometric section theorem itself.
+
+\begin{proposition}[The section divisor identity]\label{prop:YR2}
+Let
+\[
+ 0\ne s\in H^0\bigl(S,\Sym^mF\otimes\OO_S(-D)\bigr).
+\]
+Under the projective-bundle dictionary it determines an effective divisor
+\[
+ Y_s\sim mH-\pi^*D
+\]
+on $V$.  Put
+\[
+ R:=H-\pi^*L.
+\]
+Then
+\begin{equation}\label{eq:YR2}
+ \boxed{\;Y_s\cdot R^2=L\cdot D-mB.\;}
+\end{equation}
+\end{proposition}
+\begin{proof}
+Expand and push to $S$:
+\begin{align*}
+ \pi_*\bigl((mH-\pi^*D)(H-\pi^*L)^2\bigr)
+ &=m\pi_*H^3-2mL\pi_*H^2+mL^2\pi_*H\\
+ &\quad-D\pi_*H^2+2DL\pi_*H-DL^2\pi_*1.
+\end{align*}
+The final term vanishes for relative-dimension reasons.  Using
+\eqref{eq:push}, the first three terms equal $-mB$, while the next two equal
+$DL$.  This is \eqref{eq:YR2}.
+\end{proof}
+
+\begin{corollary}[What the section theorem is numerically]\label{cor:sign}
+If $B\ge0$ and $L\cdot D>0$, then Miyaoka's estimate
+$L\cdot D\le mB$ is exactly the sign condition
+\[
+ Y_s\cdot R^2\le0.
+\]
+\end{corollary}
+
+Thus the coefficient $3$ is not produced by a generic rank-two discriminant
+inequality.  The special input is a sign theorem for divisors arising from
+\emph{symmetric logarithmic differentials}.
+
+\section{Complete reconstruction of the coefficient \texorpdfstring{$3$}{3}}
+
+We now derive the logarithmic Miyaoka--Yau coefficient from
+Theorem \ref{thm:MSD}.  This is the part that must remain frozen in subsequent
+arithmetic iterations.
+
+\begin{theorem}[Miyaoka's coefficient from the section estimate]\label{thm:threegeom}
+Assume $A>0$, $B>0$, $L$ is nef, and Theorem \ref{thm:MSD} applies to $F$.
+Then
+\[
+ A\le 3B.
+\]
+\end{theorem}
+\begin{proof}
+If $A\le2B$ there is nothing to prove.  Assume therefore
+\[
+ A>2B,
+ \qquad
+ \alpha:=\frac BA<\frac12.
+\]
+Fix a rational number
+\[
+ 0<\varepsilon<\frac{1-2\alpha}{2}
+\]
+and choose $m$ sufficiently divisible that $m(\alpha+\varepsilon)$ is an
+integer.  Put
+\[
+ E_m:=\Sym^mF\otimes L^{-m(\alpha+\varepsilon)}.
+\]
+
+\emph{Step 1: $H^0(E_m)=0$.}
+Set $D_m=m(\alpha+\varepsilon)L$.  Then
+\[
+ L\cdot D_m
+ =m(\alpha+\varepsilon)A
+ >m\alpha A=mB.
+\]
+The contrapositive of Theorem \ref{thm:MSD} gives $H^0(S,E_m)=0$.
+
+\emph{Step 2: $H^2(E_m)=0$ for $m\gg1$.}
+For a rank-two bundle there is a canonical isomorphism
+$F^\vee\simeq F\otimes L^{-1}$, hence over characteristic zero
+\[
+ (\Sym^mF)^\vee\simeq\Sym^mF\otimes L^{-m}.
+\]
+Serre duality therefore gives
+\begin{align*}
+ H^2(S,E_m)^\vee
+ &\simeq H^0\bigl(S,E_m^\vee\otimes K_S\bigr)\\
+ &\simeq H^0\Bigl(S,\Sym^mF\otimes
+ L^{-m(1-\alpha-\varepsilon)}\otimes K_S\Bigr).
+\end{align*}
+Write this as $H^0(S,\Sym^mF\otimes\OO_S(-D'_m))$ with
+\[
+ D'_m=m(1-\alpha-\varepsilon)L-K_S.
+\]
+Because $1-\alpha-\varepsilon>\alpha$, one has
+\[
+ L\cdot D'_m
+ =m(1-\alpha-\varepsilon)A-L\cdot K_S
+ >m\alpha A=mB
+\]
+for all sufficiently large $m$.  Theorem \ref{thm:MSD} again gives vanishing.
+
+\emph{Step 3: Euler sign.}
+The two vanishings imply
+\[
+ \chi(S,E_m)=-h^1(S,E_m)\le0.
+\]
+On the projective bundle,
+\[
+ E_m\longleftrightarrow
+ \OO_V\bigl(m(H-(\alpha+\varepsilon)\pi^*L)\bigr),
+\]
+so asymptotic Riemann--Roch on the threefold $V$ gives
+\[
+ \chi(S,E_m)
+ =\frac{m^3}{6}
+ \bigl(H-(\alpha+\varepsilon)\pi^*L\bigr)^3+O(m^2).
+\]
+Divide by $m^3$ and let $m\to\infty$:
+\[
+ \bigl(H-(\alpha+\varepsilon)\pi^*L\bigr)^3\le0.
+\]
+Now let $\varepsilon\downarrow0$.  Proposition \ref{prop:cubic} gives
+\begin{align*}
+ 0&\ge (H-\alpha\pi^*L)^3\\
+ &=A-B-3\alpha A+3\alpha^2A\\
+ &=A(1-4\alpha+3\alpha^2)\\
+ &=A(1-\alpha)(1-3\alpha).
+\end{align*}
+Since $A>0$ and $0<\alpha<1/2$, the factor $1-\alpha$ is positive.
+Therefore $1-3\alpha\le0$, i.e. $\alpha\ge1/3$, which is $A\le3B$.
+\end{proof}
+
+\begin{remark}
+This proof shows exactly where the coefficient $3$ enters.  The cubic is formal;
+the non-formal geometric input is the symmetric-differential exclusion
+\eqref{eq:MSD}, used at the two complementary twists
+$\alpha+\varepsilon$ and $1-\alpha-\varepsilon$.
+\end{remark}
+
+\section{Comparison with the proved arithmetic symmetric-power calculation}
+
+Return to the arithmetic surface
+\[
+ f:X\longrightarrow B=\Spec\OK
+\]
+and to an actual rank-two Hermitian coefficient $\bar F$ in the established
+adelic--Dolbeault category.  Put
+\[
+ \ell=\hc_1(\bar F),\qquad c=\hc_2(\bar F),
+\]
+\[
+ A=\hdeg(\ell^2),\qquad B_2=\hdeg(c),\qquad
+ d=[K:\Q],\qquad \delta=\deg_C(\det F_K).
+\]
+For
+\[
+ E_{m,q}=\Sym^mF\otimes(\det F)^{-q},
+ \qquad q_m=\lfloor\beta m\rfloor,
+\]
+v5 proved, with the fibrewise tensor-quotient metric,
+\begin{equation}\label{eq:arith-ch2}
+ \lim_{m\to\infty}
+ \frac{\hdeg\,\hch_2(E_{m,q_m})}{m^3}
+ =\frac{(1-3\beta+3\beta^2)A-B_2}{6}
+  +\frac{d\delta(1-2\beta)}8.
+\end{equation}
+The last term comes from the exact binomial metric normalization; it is not an
+$o(m^3)$ term.
+
+The first numerator in \eqref{eq:arith-ch2} is \emph{literally} the polynomial of
+Proposition \ref{prop:cubic}.  Thus the v5 calculation did not produce a different
+mechanism.  It produced the arithmetic deformation of Miyaoka's same projective-bundle
+cubic, together with one explicit metric correction.
+
+For the original harmonic $L^2$ rows
+\[
+ t^0(E)=p^0(H^0(X,E)),
+\]
+\[
+ t^1(E)=p^1(H^0(X,E))+p^0(H^1(X,E)),
+\]
+\[
+ t^2(E)=p^1(H^1(X,E)_{\fr}),
+\]
+write
+\[
+ S(E)=t^0(E)-t^1(E)+t^2(E).
+\]
+The exact Euler--Quillen identity in the established theory is
+\begin{equation}\label{eq:EQuillen}
+ D_Q(E)=S(E)+\frac{\chi_K(E)}2\log|D_K|+a_Q(E).
+\end{equation}
+The absolute dual entering $t^2$ is the actual integral divided-power coefficient
+proved in v5; no rational symmetric-power substitution is made.
+
+Using the fixed arithmetic Riemann--Roch comparison from v5, and noting that the
+$\chi_K\log|D_K|$ term is $O(m^2)$ for fixed $X/K$, one obtains
+\begin{equation}\label{eq:arith-signed}
+ \lim_{m\to\infty}
+ \frac{S(E_{m,q_m})+a_Q(E_{m,q_m})}{m^3}
+ =\frac{(1-3\beta+3\beta^2)A-B_2}{6}
+  +\frac{d\delta(1-2\beta)}8.
+\end{equation}
+
+\section{The faithful arithmetic replacement of the two geometric vanishings}
+
+In geometry, the conclusion $\chi(E_m)\le0$ came from the two statements
+$H^0(E_m)=H^2(E_m)=0$.  Over an arithmetic surface, the generic fibre has many
+algebraic sections at the relevant slope, so literal $H^0$-vanishing is impossible.
+The closest statement in the \emph{existing} adelic--Dolbeault theory is therefore a
+uniform cubic control of the two outer harmonic theta rows.  We isolate it only as a
+sufficient sublemma.
+
+\begin{definition}[Two-outer Tan estimate]\label{def:outer}
+Fix $0\le\alpha<1/3$.  We say that the critical coefficient family satisfies the
+\emph{two-outer Tan estimate} if there exist $\varepsilon_0>0$ and a constant $C_g$
+independent of $X,K,\varepsilon$ such that, for every rational
+$0<\varepsilon\le\varepsilon_0$ and
+$q_m=\lfloor(\alpha+\varepsilon)m\rfloor$,
+\begin{equation}\label{eq:outer}
+ \limsup_{m\to\infty}
+ \frac{t^0(E_{m,q_m})+t^2(E_{m,q_m})+a_Q(E_{m,q_m})}{m^3}
+ \le C_g d.
+\end{equation}
+The same actual integral dual coefficient is used in $t^2$.
+\end{definition}
+
+No positivity is hidden here: \eqref{eq:outer} is an explicit quantitative statement
+about the already constructed cohomology groups and their harmonic metrics.
+
+\begin{theorem}[Two-outer estimate implies coefficient $3$]\label{thm:outer-three}
+Assume $A>0$, $\delta\ge0$, and put $\alpha=B_2/A$.  If $\alpha\ge1/3$ then
+$A\le3B_2$ already.  If $0\le\alpha<1/3$ and the two-outer Tan estimate
+\eqref{eq:outer} holds, then
+\begin{equation}\label{eq:arith-three}
+ \boxed{\;A\le3B_2+9C_gd.\;}
+\end{equation}
+\end{theorem}
+\begin{proof}
+Because $t^1\ge0$ by definition,
+\[
+ S(E)+a_Q(E)
+ \le t^0(E)+t^2(E)+a_Q(E).
+\]
+Therefore \eqref{eq:outer}, together with \eqref{eq:arith-signed} at
+$\beta=\alpha+\varepsilon$, gives
+\[
+ \frac{(1-3\beta+3\beta^2)A-B_2}{6}
+ +\frac{d\delta(1-2\beta)}8
+ \le C_gd.
+\]
+Shrink $\varepsilon_0$ if necessary so that $\beta<1/2$; then the displayed metric
+term is nonnegative.  Let $\varepsilon\downarrow0$.  Since $B_2=\alpha A$,
+\[
+ \frac{(1-\alpha)(A-3B_2)}6\le C_gd.
+\]
+For $\alpha<1/3$ one has $1-\alpha>2/3$, hence
+$A-3B_2\le9C_gd$.
+\end{proof}
+
+\begin{remark}[Relation to v5's broad signed bound]
+The v5 condition
+\[
+ \limsup m^{-3}(S+a_Q)\le C_gd
+\]
+is a direct sufficient condition.  Theorem \ref{thm:outer-three} explains a more
+Tan-faithful way to obtain it: control the two outer rows that replace the geometric
+$H^0$ and $H^2$, and use only the already proved sign $t^1\ge0$.  This is a reduction
+inside the same problem, not a declaration of a different global bottleneck.
+\end{remark}
+
+\section{What has actually advanced}
+
+The current proof ledger is now short.
+
+\begin{center}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.31\textwidth}>{\raggedright\arraybackslash}X@{}}
+\toprule
+Item & Audited status\\
+\midrule
+Tan's ADE/Miyaoka and ramified-cover bookkeeping & Frozen from Tan; not reopened.\\
+2D adelic--Dolbeault, codifferent duality, harmonic $L^2$ rows & Already constructed; not replaced.\\
+Integral symmetric-power sequence and divided-power dual & Proved in v5.\\
+Exact arithmetic symmetric-power cubic & Proved in v5; equation \eqref{eq:arith-ch2}.\\
+Geometric source of coefficient $3$ & Reconstructed here in Theorem \ref{thm:threegeom}.\\
+Projective-bundle section identity & Proved here: equation \eqref{eq:YR2}.\\
+Arithmetic implication from the two outer rows & Proved here: Theorem \ref{thm:outer-three}.\\
+Two-outer Tan estimate \eqref{eq:outer} for the actual log/orbifold arithmetic coefficient & Open.\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+The next iteration should therefore attack \eqref{eq:outer} directly in the existing
+adelic--Dolbeault complex.  It should not introduce a new KS object, a new rank-three
+bundle, a Frey degeneration, or a different norm.  A proposed lemma counts as progress
+only if it gives an explicit bound for $t^0$, $t^2$, or $a_Q$ for the critical symmetric
+powers, uniformly enough to pass $\varepsilon\downarrow0$.
+
+\section{Sanity checks}
+
+Two symbolic checks are useful but are not substitutes for the proofs above.
+First,
+\[
+ (1-3\alpha+3\alpha^2)-\alpha
+ =1-4\alpha+3\alpha^2
+ =(1-\alpha)(1-3\alpha).
+\]
+Second, using $R=H-L$ and $Y=mH-D$,
+\[
+ \pi_*(YR^2)
+ =m(A-B)-2mA+mA-DA+2DA
+ =LD-mB,
+\]
+where $DA$ abbreviates $D\cdot L$.  These agree with
+Propositions \ref{prop:cubic} and \ref{prop:YR2}.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{Tan}
+S.-L. Tan,
+\emph{Height inequality of algebraic points on curves over functional fields},
+1995 preprint / published version supplied to the project; especially Lemma 1.7 and Section 2.
+
+\bibitem{AD3}
+Arithmetic cohomology project,
+\emph{Adelic--Dolbeault duality on an arithmetic surface: an explicit two-dimensional construction and its completed duality theorem}, v3, 22 July 2026.
+
+\bibitem{V5}
+Arithmetic cohomology project,
+\emph{Tan--Soul\'e: the adelic--Dolbeault calculation --- audit, exact symmetric-power metrics, integral duality, and the arithmetic small-section implication}, v5, 11 September 2026.
+
+\bibitem{GS}
+H. Gillet and C. Soul\'e,
+\emph{Characteristic classes for algebraic vector bundles with Hermitian metric, I--II},
+Ann. of Math. (2) \textbf{131} (1990), 163--203 and 205--238.
+
+\bibitem{Bauer}
+T. Bauer et al.,
+\emph{Recent developments and open problems in linear series},
+Appendix A.2, a detailed exposition of the logarithmic Miyaoka--Yau proof following Miyaoka and Sakai.
+\url{https://www.math.colostate.edu/~miranda/preprints/RecentDevelopments6_12.pdf}
+\end{thebibliography}
+
+\end{document}

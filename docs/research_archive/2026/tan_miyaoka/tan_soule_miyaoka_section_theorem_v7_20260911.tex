@@ -1,0 +1,596 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=0.92in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype,booktabs,tabularx,array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!40!black,citecolor=blue!40!black,urlcolor=blue!40!black,pdftitle={Tan--Soule v7: dismantling the Miyaoka section theorem}}
+\setlength{\emergencystretch}{2em}
+
+\newcommand{\OO}{\mathcal O}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\Proj}{\operatorname{Proj}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\hch}{\widehat{\operatorname{ch}}}
+\newcommand{\hc}{\widehat c}
+\newcommand{\hdeg}{\widehat{\deg}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\length}{\operatorname{length}}
+\newcommand{\kappaI}{\kappa}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{inputthm}[theorem]{Primitive input}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{warning}[theorem]{Audit warning}
+
+\title{Tan--Soul\'e arithmetic BMY, iteration v7\\
+\large Dismantling the Miyaoka section theorem to one primitive input}
+\author{Arithmetic cohomology project --- focused proof iteration}
+\date{11 September 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The preceding iteration still treated Miyaoka's symmetric-differential estimate as a
+black box.  This note removes almost all of that black box.  Starting from only the
+Bogomolov--Sommese assertion that a line subbundle of
+$\Omega_X^1(\log C)$ is not big, we prove from scratch: (i) the numerical
+self-intersection lemma for such a line; (ii) the rank-one Miyaoka section estimate
+by saturating one section and computing $c_2$; (iii) the symmetric-power estimate by
+an explicit splitting-cover argument; and hence (iv) the coefficient-$3$ Miyaoka
+cubic used by Tan.  In particular, the formerly cited intermediate ``Miyaoka Lemma
+8'' is unnecessary for the rank-one step.
+
+We then prove the exact arithmetic analogue of the rank-one Chern calculation in the
+Gillet--Soul\'e Hermitian category already used by the project's two-dimensional
+adelic--Dolbeault theory.  If a saturated Hermitian line $\bar M\subset\bar F$ has
+rank-one torsion-free quotient $I_Z\bar Q$, then
+\[
+ \widehat c_2(\bar F)
+ =\widehat c_1(\bar M)\widehat c_1(\bar Q)
+  +[Z]+a(\widetilde{\operatorname{ch}}_2),
+\]
+with the last two terms nonnegative in arithmetic degree for the induced/quotient
+metric convention already audited in the project.  Consequently
+\[
+ \widehat L\,\widehat M
+ \le \widehat c_2(\bar F)+\widehat M^2.
+\]
+Thus the arithmetic rank-one algebra is not missing.  No new Kodaira--Spencer object,
+Frey degeneration, sup norm, John metric, or rank-three carrier is introduced.
+\end{abstract}
+
+\tableofcontents
+
+\section{Scope: one theorem is being dismantled}
+
+The official chain remains Tan's:
+\[
+ \text{log/ADE Miyaoka}
+ \longrightarrow \text{section estimate}
+ \longrightarrow \text{ramified base change}
+ \longrightarrow e\to\infty.
+\]
+The two-dimensional adelic--Dolbeault complex, harmonic $L^2$ metrics, Quillen
+factor, codifferent duality, and the already constructed arithmetic
+Kodaira--Spencer/Deligne--Illusie layer are frozen infrastructure.  This note does
+not modify them.
+
+The only question addressed first is the following geometric one.  Let $X$ be a
+smooth projective complex surface, $C$ a normal-crossing divisor, and
+\[
+ F\subset \Omega_X^1(\log C)
+\]
+a locally free rank-two subsheaf with nef determinant
+\[
+ L:=\det F,
+ \qquad A:=L^2,
+ \qquad B:=c_2(F).
+\]
+Why does
+\[
+ H^0\!\left(X,\Sym^mF\otimes\OO_X(-D)\right)\ne0
+\]
+force
+\[
+ L\cdot D\le \max\{0,mB\}?
+\]
+Iteration v6 cited this statement.  Here we prove it from a single primitive input.
+
+\section{The only primitive geometric input retained}
+
+\begin{inputthm}[Bogomolov--Sommese in degree one]\label{thm:BS}
+If $M$ is a line bundle admitting an injection
+\[
+ M\hookrightarrow \Omega_X^1(\log C),
+\]
+then $M$ is not big; equivalently $\kappa(X,M)\le1$.
+\end{inputthm}
+
+This is the only classical positivity theorem not reproved in this iteration.  All
+subsequent numerical and Chern-class steps are derived below.  In particular, we do
+not cite Miyaoka's rank-one or symmetric-power section theorem as an additional
+input.
+
+\section{From no-big-line to the numerical self-intersection sign}
+
+\begin{proposition}[Numerical consequence of Theorem \ref{thm:BS}]\label{prop:nobig-num}
+Let $M=\OO_X(D)$ inject into $\Omega_X^1(\log C)$, and let $P$ be nef.  If
+\[
+ P\cdot D>0,
+\]
+then
+\[
+ D^2\le0.
+\]
+\end{proposition}
+
+\begin{proof}
+Assume for contradiction that $D^2>0$.  Since $P$ is nef and $P\cdot D>0$,
+for all sufficiently large integers $n$ one has
+\[
+ (K_X-nD)\cdot P<0.
+\]
+An effective divisor has nonnegative intersection with a nef divisor.  Hence
+$K_X-nD$ is not effective for $n\gg1$, and by Serre duality
+\[
+ H^2(X,\OO_X(nD))
+ =H^0(X,\OO_X(K_X-nD))=0.
+\]
+Riemann--Roch on the surface gives
+\[
+ \chi(\OO_X(nD))
+ =\frac{D^2}{2}n^2-\frac{K_X\cdot D}{2}n+\chi(\OO_X).
+\]
+Because $h^1\ge0$ and $h^2=0$,
+\[
+ h^0(X,\OO_X(nD))
+ =\chi(\OO_X(nD))+h^1(X,\OO_X(nD))
+ \ge \frac{D^2}{2}n^2+O(n).
+\]
+Thus $h^0(nD)$ has quadratic growth, so $D$ is big.  This contradicts
+Theorem \ref{thm:BS}.
+\end{proof}
+
+\begin{remark}
+No Hodge-index lemma is needed here.  The only ingredients after the no-big-line
+input are nefness, Serre duality, and surface Riemann--Roch.
+\end{remark}
+
+\section{The rank-one Miyaoka section estimate, proved directly}
+
+\begin{proposition}[Rank-one section estimate]\label{prop:rankone}
+Let $F\subset\Omega_X^1(\log C)$ have rank two and nef determinant $L$.  If
+\[
+ 0\ne s\in H^0(X,F\otimes\OO_X(-D)),
+\]
+then
+\[
+ \boxed{\;L\cdot D\le \max\{0,c_2(F)\}.\;}
+\]
+\end{proposition}
+
+\begin{proof}
+The section is a nonzero map
+\[
+ \OO_X(D)\longrightarrow F.
+\]
+Saturate its image.  Since $X$ is smooth, the saturation is a line bundle
+$\OO_X(D')$ for a divisor
+\[
+ D'=D+E,
+ \qquad E\ge0.
+\]
+The quotient is torsion-free of rank one, hence
+\[
+ F/\OO_X(D')\simeq I_Z\otimes\OO_X(L-D')
+\]
+for a zero-dimensional subscheme $Z\subset X$.
+
+We first compute the second Chern class.  Since
+$c_1(I_Z\otimes\OO_X(L-D'))=L-D'$ and
+$c_2(I_Z\otimes\OO_X(L-D'))=\length(Z)$, Whitney's formula gives
+\[
+ c_2(F)
+ =D'\cdot(L-D')+\length(Z).
+\]
+Equivalently,
+\begin{equation}\label{eq:rankone-c2}
+ L\cdot D'
+ =c_2(F)+(D')^2-\length(Z)
+ \le c_2(F)+(D')^2.
+\end{equation}
+
+If $L\cdot D\le0$, the desired inequality is immediate.  Suppose therefore that
+$L\cdot D>0$.  Because $E$ is effective and $L$ is nef,
+\[
+ L\cdot D'\ge L\cdot D>0.
+\]
+The saturated inclusion
+\[
+ \OO_X(D')\hookrightarrow F\hookrightarrow\Omega_X^1(\log C)
+\]
+allows us to apply Proposition \ref{prop:nobig-num} with $P=L$, yielding
+\[
+ (D')^2\le0.
+\]
+Equation \eqref{eq:rankone-c2} then gives
+\[
+ L\cdot D
+ \le L\cdot D'
+ \le c_2(F).
+\]
+In particular $c_2(F)>0$ in this case, so this is exactly the asserted
+$\max\{0,c_2(F)\}$ bound.
+\end{proof}
+
+\begin{remark}[A black box removed]
+The standard exposition invokes an auxiliary projective-bundle/Hodge-index lemma at
+this point.  The saturated-quotient calculation above gives the needed inequality
+immediately and also records the nonnegative zero-dimensional error
+$\length(Z)$ explicitly.
+\end{remark}
+
+\section{The splitting-cover argument for symmetric powers}
+
+We now pass from Proposition \ref{prop:rankone} to symmetric powers.  The only
+purpose of the covering is to factor one binary form into linear factors.  We write the
+argument so that no unmentioned equality of divisors is required.
+
+\begin{lemma}[Splitting a symmetric differential after a generically finite cover]\label{lem:split}
+Let
+\[
+ 0\ne s\in H^0(X,\Sym^mF\otimes\OO_X(-D)).
+\]
+There is a smooth projective surface $Y$, a generically finite surjective morphism
+$f:Y\to X$ of degree $d$, a normal-crossing divisor $C_Y$ containing the reduced
+inverse image of $C$ and the ramification divisor, and rational linear factors
+$\ell_1,\ldots,\ell_m$ of $f^*s$ such that after saturation each $\ell_i$ gives
+\[
+ 0\ne s_i\in H^0\!\left(Y,f^*F\otimes\OO_Y(-D_i)\right)
+\]
+for divisors $D_i$ satisfying
+\begin{equation}\label{eq:sumDi}
+ \sum_{i=1}^m D_i=f^*D+E_s,
+ \qquad E_s\ge0,
+\end{equation}
+and
+\[
+ f^*F\hookrightarrow\Omega_Y^1(\log C_Y)
+\]
+generically, hence after saturation as a rank-two logarithmic subsheaf.
+\end{lemma}
+
+\begin{proof}
+At the generic point of $X$, choose a basis of the two-dimensional vector space
+$F_{K(X)}$.  The section $s$ is a nonzero binary form of degree $m$ over $K(X)$,
+up to the one-dimensional twist coming from $D$.  Over a finite field extension
+$K'/K(X)$ the binary form splits into linear factors.  Let $X'$ be the normalization
+of $X$ in $K'$, and let $Y\to X'$ be a resolution which also resolves the total
+transform of $C$, the branch divisor, and the divisors of all linear factors.  The
+composite $f:Y\to X$ is generically finite.
+
+Each generic linear factor $\ell_i$ is a rational section of $f^*F$.  Saturating the
+rank-one subsheaf it generates gives a line bundle $\OO_Y(D_i)$ inside $f^*F$;
+equivalently a regular nonzero section of $f^*F(-D_i)$.  On every prime divisor
+$\Gamma\subset Y$, choose a local frame of $f^*F$ and let $v_\Gamma(\ell_i)$ be the
+minimum of the valuations of the two coefficients of $\ell_i$.  For a product of
+linear forms over the DVR $\OO_{Y,\eta_\Gamma}$, Gauss' content lemma gives
+\[
+ v_\Gamma\!\left(\prod_i\ell_i\right)
+ =\sum_i v_\Gamma(\ell_i).
+\]
+The pulled-back section $f^*s$ already carries the twist $-f^*D$; any additional
+divisorial zero of the section is effective.  Summing the above equality over prime
+divisors therefore gives \eqref{eq:sumDi}.
+
+Finally, logarithmic differentials pull back under a generically finite morphism to
+logarithmic differentials after the ramification divisor is included in the boundary.
+Thus the generic injection
+$f^*F\hookrightarrow f^*\Omega_X^1(\log C)$ lands in
+$\Omega_Y^1(\log C_Y)$; saturation extends it across codimension one.
+\end{proof}
+
+\begin{theorem}[Symmetric-power Miyaoka estimate]\label{thm:sym}
+Under the hypotheses of Proposition \ref{prop:rankone}, if
+\[
+ H^0(X,\Sym^mF\otimes\OO_X(-D))\ne0,
+\]
+then
+\[
+ \boxed{\;L\cdot D\le\max\{0,m c_2(F)\}.\;}
+\]
+\end{theorem}
+
+\begin{proof}
+Apply Lemma \ref{lem:split}.  The determinant $f^*L$ is nef.  Proposition
+\ref{prop:rankone} applied to each $s_i$ gives
+\[
+ f^*L\cdot D_i\le\max\{0,c_2(f^*F)\}.
+\]
+Summing over $i$ and using \eqref{eq:sumDi}, nefness of $f^*L$, and
+$E_s\ge0$, we obtain
+\[
+ f^*L\cdot f^*D
+ \le f^*L\cdot\sum_iD_i
+ \le m\max\{0,c_2(f^*F)\}.
+\]
+Intersection under a generically finite morphism gives
+\[
+ f^*L\cdot f^*D=d(L\cdot D),
+ \qquad
+ \deg c_2(f^*F)=d\,c_2(F).
+\]
+Dividing by $d$ proves the claim.
+\end{proof}
+
+\begin{warning}
+The covering trick above is purely geometric.  We do \emph{not} infer that an
+arithmetic splitting cover has harmless discriminant.  No number-field covering is used
+later in this note.
+\end{warning}
+
+\section{Coefficient three now follows with no additional Miyaoka black box}
+
+\begin{theorem}[The coefficient-$3$ cubic]\label{thm:three}
+Assume $A=L^2>0$, $B=c_2(F)>0$, $L$ nef, and the primitive input
+Theorem \ref{thm:BS}.  Then
+\[
+ \boxed{\;L^2\le3c_2(F).\;}
+\]
+\end{theorem}
+
+\begin{proof}
+If $A\le2B$, there is nothing to prove.  Assume $A>2B$ and put
+\[
+ \alpha=\frac BA<\frac12.
+\]
+Choose rational
+\[
+ 0<\varepsilon<\frac{1-2\alpha}{2}
+\]
+and sufficiently divisible $m$.  Set
+\[
+ E_m=\Sym^mF\otimes L^{-m(\alpha+\varepsilon)}.
+\]
+Since
+\[
+ L\cdot m(\alpha+\varepsilon)L
+ >mB,
+\]
+Theorem \ref{thm:sym} gives $H^0(X,E_m)=0$.
+
+For rank two, $F^\vee\simeq F\otimes L^{-1}$, so Serre duality gives
+\[
+ H^2(X,E_m)^\vee
+ \simeq
+ H^0\!\left(
+ X,\Sym^mF\otimes
+ L^{-m(1-\alpha-\varepsilon)}\otimes K_X
+ \right).
+\]
+The corresponding divisor is
+\[
+ D'_m=m(1-\alpha-\varepsilon)L-K_X.
+\]
+Because $1-\alpha-\varepsilon>\alpha$, for $m\gg1$
+\[
+ L\cdot D'_m>mB,
+\]
+so Theorem \ref{thm:sym} also gives $H^2(X,E_m)=0$.  Thus
+\[
+ \chi(X,E_m)=-h^1(X,E_m)\le0.
+\]
+
+Let $\pi:\mathbf P(F)\to X$ use the quotient convention and
+$H=c_1(\OO_{\mathbf P(F)}(1))$.  The projective-bundle relation yields
+\[
+ \bigl(H-\beta\pi^*L\bigr)^3
+ =(1-3\beta+3\beta^2)A-B.
+\]
+Asymptotic Riemann--Roch gives
+\[
+ \chi(X,E_m)
+ =\frac{m^3}{6}
+ \bigl(H-(\alpha+\varepsilon)\pi^*L\bigr)^3+O(m^2).
+\]
+First let $m\to\infty$, then $\varepsilon\downarrow0$:
+\[
+ 0\ge A(1-\alpha)(1-3\alpha).
+\]
+Since $A>0$ and $\alpha<1/2$, we obtain $\alpha\ge1/3$, i.e.
+$A\le3B$.
+\end{proof}
+
+\section{Arithmetic rank-one Chern algebra: the exact analogue is already available}
+
+We now make one arithmetic calculation and no more.  It is independent of any
+Frey construction or old Soul\'e converter.
+
+Let $\bar F$ be a rank-two Hermitian bundle on a regular arithmetic surface, and let
+$\bar M\subset\bar F$ be a saturated Hermitian line subbundle with the induced metric.
+The quotient has the form
+\[
+ F/M\simeq I_Z\otimes Q,
+\]
+where $Z$ is a vertical codimension-two subscheme and $Q$ is a line bundle; give
+$Q_\C$ the quotient metric.  Write
+\[
+ \widehat L=\hc_1(\bar F),
+ \qquad
+ \widehat M=\hc_1(\bar M),
+ \qquad
+ \widehat Q=\widehat L-\widehat M.
+\]
+
+\begin{proposition}[Arithmetic saturated-line identity]\label{prop:arith-rankone}
+With the preceding conventions,
+\begin{equation}\label{eq:arith-c2}
+ \boxed{
+ \hc_2(\bar F)
+ =\widehat M\,\widehat Q+[Z]
+  +a\!\left(\widetilde{\ch}_2\right).
+ }
+\end{equation}
+Moreover, for the induced-submetric/quotient-metric convention used in the project's
+Gillet--Soul\'e sign audit,
+\[
+ \hdeg[Z]\ge0,
+ \qquad
+ \hdeg a(\widetilde{\ch}_2)\ge0.
+\]
+Consequently
+\begin{equation}\label{eq:arith-line-ineq}
+ \boxed{
+ \hdeg(\widehat L\,\widehat M)
+ \le
+ \hdeg\hc_2(\bar F)+\hdeg(\widehat M^2).
+ }
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Gillet--Soul\'e additivity for the exact Hermitian sequence, including the localized
+codimension-two term, is
+\[
+ \hch(\bar F)
+ =\hch(\bar M)+\hch(I_Z\bar Q)
+  -a(\widetilde{\ch}).
+\]
+In degree two,
+\[
+ \hch_2(\bar F)=\frac{\widehat L^2-2\hc_2(\bar F)}2,
+\]
+\[
+ \hch_2(\bar M)=\frac{\widehat M^2}{2},
+ \qquad
+ \hch_2(I_Z\bar Q)=\frac{\widehat Q^2}{2}-[Z].
+\]
+Substitution gives
+\[
+ \frac{\widehat L^2-2\hc_2(\bar F)}2
+ =\frac{\widehat M^2+\widehat Q^2}{2}
+  -[Z]-a(\widetilde{\ch}_2).
+\]
+Since $\widehat L=\widehat M+\widehat Q$, cancellation yields
+\eqref{eq:arith-c2}.
+
+The finite cycle $[Z]$ has nonnegative arithmetic degree.  The sign of the secondary
+term is not guessed here: the project's prior Gillet--Soul\'e sign audit computed the
+same convention and obtained the positive extension energy; in the basic line
+extension it is
+\[
+ 2\hdeg\hc_2(\bar E_e)
+ =\sum_\sigma\|e_\sigma\|_{L^2}^2\ge0.
+\]
+Thus both correction terms in \eqref{eq:arith-c2} are nonnegative in degree.  Finally,
+\[
+ \widehat M\,\widehat Q
+ =\widehat L\,\widehat M-\widehat M^2,
+\]
+and rearranging \eqref{eq:arith-c2} proves \eqref{eq:arith-line-ineq}.
+\end{proof}
+
+\begin{corollary}[Exact conditional arithmetic analogue of Proposition \ref{prop:rankone}]\label{cor:arithBS}
+Suppose a class of saturated Hermitian line subobjects $\bar M\subset\bar F$ satisfies
+an arithmetic no-big-line estimate
+\[
+ \hdeg(\widehat M^2)\le C_g[K:\Q].
+\]
+Then every such line satisfies
+\[
+ \hdeg(\widehat L\,\widehat M)
+ \le
+ \hdeg\hc_2(\bar F)+C_g[K:\Q].
+\]
+\end{corollary}
+
+\begin{proof}
+Immediate from \eqref{eq:arith-line-ineq}.
+\end{proof}
+
+\begin{remark}
+Corollary \ref{cor:arithBS} is only a proved implication.  This note does not claim the
+arithmetic no-big-line estimate.  Nor does it replace the project's adelic--Dolbeault
+outer-row formulation by fiat.  It identifies the exact rank-one Chern calculation that
+an arithmetic Miyaoka argument would use if such a line-self-intersection theorem is
+proved inside the existing framework.
+\end{remark}
+
+\section{Audit ledger after this iteration}
+
+\begin{center}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.36\textwidth}>{\raggedright\arraybackslash}X@{}}
+\toprule
+Statement & Status after v7\\
+\midrule
+Bogomolov--Sommese: no big line subbundle of $\Omega_X^1(\log C)$ & Primitive classical input; not reproved here.\\
+Numerical consequence $P\cdot D>0\Rightarrow D^2\le0$ & Proved here from BSV, Serre duality and RR.\\
+Rank-one Miyaoka section estimate & Proved here by saturation and $c_2$; no Miyaoka Lemma 8 used.\\
+Symmetric-power section estimate & Proved here via an explicit generically finite splitting cover.\\
+Coefficient-$3$ Miyaoka cubic & Reproved here from the preceding theorem.\\
+Tan ADE weights and ramified-cover limit & Frozen from the previous audited Tan calculation.\\
+2D adelic--Dolbeault/$L^2$/Quillen framework & Frozen project infrastructure.\\
+Arithmetic saturated-line $c_2$ identity and sign & Proved/formally derived here using the already audited Gillet--Soul\'e convention.\\
+Arithmetic no-big-line/self-intersection estimate & Not proved here.\\
+Arithmetic coefficient-$3$ log/orbifold Miyaoka & Still open.\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+The key mathematical reduction is now literal: apart from the geometric
+Bogomolov--Sommese theorem itself, every step from a line section to Miyaoka's
+coefficient $3$ has been written out.  On the arithmetic side the corresponding
+rank-one Chern algebra is also written out, with the finite and Bott--Chern errors in
+the favorable direction.  No claim beyond these proved statements is made.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{Tan}
+S.-L. Tan,
+\emph{Height inequality of algebraic points on curves over functional fields},
+project copy \texttt{tan\_paper.pdf}.
+
+\bibitem{Bauer}
+T. Bauer et al.,
+\emph{Recent developments and open problems in linear series},
+Appendix A.2 (used only to cross-check the classical statement and covering architecture).
+\url{https://www.math.colostate.edu/~miranda/preprints/RecentDevelopments6_12.pdf}
+
+\bibitem{GS1}
+H. Gillet and C. Soul\'e,
+\emph{Characteristic classes for algebraic vector bundles with Hermitian metric, I},
+Ann. of Math. (2) \textbf{131} (1990), 163--203.
+
+\bibitem{GS2}
+H. Gillet and C. Soul\'e,
+\emph{Characteristic classes for algebraic vector bundles with Hermitian metric, II},
+Ann. of Math. (2) \textbf{131} (1990), 205--238.
+
+\bibitem{V6}
+Arithmetic cohomology project,
+\emph{Tan--Soul\'e arithmetic BMY, iteration v6: the exact Miyaoka kernel},
+11 September 2026.
+
+\bibitem{SignAudit}
+Arithmetic cohomology project,
+\emph{Soul\'e sign, metric, and extension audit}, iteration 98, 1 August 2026.
+\end{thebibliography}
+
+\end{document}

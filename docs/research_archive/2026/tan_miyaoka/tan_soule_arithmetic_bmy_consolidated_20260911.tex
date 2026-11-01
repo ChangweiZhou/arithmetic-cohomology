@@ -1,0 +1,603 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\usepackage{booktabs}
+\usepackage{array}
+
+\newcommand{\OK}{\mathcal O_K}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\degK}{\deg_K}
+\newcommand{\chhat}{\widehat{\operatorname{ch}}}
+\newcommand{\chat}{\widehat c}
+\newcommand{\what}{\widehat\omega}
+\newcommand{\Verified}{\textbf{[Verified]}}
+\newcommand{\Open}{\textbf{[Open]}}
+\newcommand{\Candidate}{\textbf{[Candidate]}}
+\newcommand{\Rejected}{\textbf{[Rejected as main route]}}
+\newcommand{\Audit}{\textbf{[Audit note]}}
+
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}[section]
+\newtheorem{problem}[definition]{Problem}
+\newtheorem{target}[definition]{Target}
+\newtheorem{lemma}[definition]{Lemma}
+\newtheorem{proposition}[definition]{Proposition}
+
+\title{Arithmetic BMY via the Tan--Soul\'e Route\\
+\large Consolidated derivation, hostile audit, and current frontier}
+\author{Project consolidation}
+\date{11 September 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This note consolidates the restarted arithmetic Bogomolov--Miyaoka--Yau (BMY) investigation based on Sheng-Li Tan's finite-cover/Miyaoka method and Gillet--Soul\'e arithmetic characteristic classes.  It deliberately separates this route from the older rank-two Soul\'e-extension $+$ arithmetic Bogomolov--Gieseker $+$ successive-minima program.  The main conclusion of the audit is sharp: Tan's mechanism needs a coefficient-$3$ logarithmic/orbifold Miyaoka inequality with the correct cyclic quotient defects.  Rank-two Bogomolov--Gieseker alone has coefficient $4$ and therefore cannot reproduce the load-bearing step.  The current principal problem is to construct an arithmetic coefficient-$3$ positivity theorem---most plausibly through a rank-three logarithmic/Higgs object or an equivalent orbifold construction---whose finite local terms, archimedean Bott--Chern terms, and base-discriminant normalization are all explicit.
+\end{abstract}
+
+\tableofcontents
+
+\section{Constitution of this report}
+
+This document records only the restarted Tan methodology.  The following separation is mandatory.
+
+\begin{enumerate}[label=\textbf{C\arabic*.}]
+\item The active geometric model is Tan's chain
+\[
+\begin{gathered}
+\text{ramified finite cover}
+\longrightarrow
+\text{ADE/logarithmic Miyaoka inequality}\\
+\longrightarrow
+\text{base-change limit}
+\longrightarrow
+\text{height/canonical-class bound}.
+\end{gathered}
+\]
+\item Gillet--Soul\'e characteristic classes provide the arithmetic bookkeeping at infinity and the exact-sequence anomaly.  They do \emph{not} by themselves provide the missing positivity theorem.
+\item Soul\'e's rank-two extension technology may be used as comparison or auxiliary packaging, but the older program
+\[
+\text{rank-two extension}
+\to \text{arithmetic BG}
+\to \text{successive minima}
+\]
+is \emph{not} the present proof route.  In particular, the old ``$4/3$ feedback'' obstruction is not the blocker of the Tan route and will not be imported into the argument.
+\item Every numerical coefficient used below is re-derived from the displayed formulas.  When a deep theorem (e.g. Miyaoka's geometric inequality) is not reproved from first principles, it is explicitly identified as an external geometric benchmark rather than silently treated as a proved arithmetic input.
+\item No arithmetic BMY theorem is claimed in this report.  The purpose is to identify exactly what has been proved, what is formal, and the smallest remaining theorem that would close the route.
+\end{enumerate}
+
+\section{The target: Parshin's arithmetic BMY shape}
+
+Let $K$ be a number field, $B=\Spec\OK$, and let
+\[
+ f:\mathcal X\longrightarrow B
+\]
+be a regular arithmetic surface with smooth geometrically connected generic fibre of genus $g\ge2$.  Let $\what=\what_{\mathcal X/B}$ denote the relative dualizing sheaf equipped with the Arakelov metric.
+
+Parshin's geometric model for a stable fibration over a curve is
+\begin{equation}\label{eq:geom-parshin}
+ \omega_{V/B}^2
+ \le
+ 3\sum_{v\in B}\delta_v\log q_v
+ +(2g-2)(2g(B)-2)\log q.
+\end{equation}
+The number-field analogue proposed by Parshin has the schematic normalization
+\begin{equation}\label{eq:parshin-sharp}
+ \what^2
+ \le
+ 3\sum_{v\nmid\infty}\delta_v\log Nv
+ +3\sum_{\sigma:K\hookrightarrow\mathbf C}\delta_\sigma
+ +(2g-2)\log|D_K|,
+\end{equation}
+up to the precise convention used for real versus complex archimedean places.  Because the normalization of the archimedean $\delta$-invariant can shift by genus-dependent constants, the robust target is the weaker but invariantly meaningful form
+\begin{equation}\label{eq:parshin-robust}
+ \what^2
+ \le
+ c_1(g)\,\Delta_{\mathrm{st}}
+ +c_2(g)\log|D_K|
+ +c_3(g)[K:\mathbf Q],
+\end{equation}
+where
+\[
+ \Delta_{\mathrm{st}}
+ :=\sum_{v\nmid\infty}\delta_v\log Nv
+   +\sum_{\sigma}\delta_\sigma.
+\]
+
+\Audit{}  Equation \eqref{eq:parshin-sharp} is the motivating ``coefficient $3$'' target, not a theorem of the present project.  The route is successful if it yields a bound of the form \eqref{eq:parshin-robust} with explicit constants strong enough for the intended Diophantine application; exact equality with Parshin's normalization is not required at the first stage.
+
+\section{Tan's geometric mechanism, re-derived}
+
+\subsection{Set-up}
+
+Let
+\[
+ f:S\to C
+\]
+be a relatively minimal semistable fibration of a smooth complex projective surface, with general fibre of genus $g\ge2$, base genus $b=g(C)$, and $s$ singular fibres.  Let $P$ be a rational point of the generic fibre and $E\subset S$ the corresponding section.  Tan defines
+\[
+ h_K(P)=K_{S/C}\cdot E.
+\]
+Adjunction gives
+\begin{equation}\label{eq:adjunction-section}
+ (K_S+E)\cdot E=2b-2.
+\end{equation}
+Since
+\[
+ K_S=K_{S/C}+f^*K_C,
+ \qquad
+ f^*K_C\cdot E=2b-2,
+\]
+we obtain immediately from \eqref{eq:adjunction-section}
+\begin{equation}\label{eq:h-self}
+ h_K(P)=K_{S/C}\cdot E=-E^2.
+\end{equation}
+
+Let $S^\#\to C$ be the stable model.  A singular point $q$ of a stable fibre gives an $A_{\mu_q}$ rational double point on $S^\#$; the exceptional chain on the minimal resolution will be denoted $E_q$.  Tan uses Miyaoka's local weight
+\begin{equation}\label{eq:mA}
+ m(A_r)=3(r+1)-\frac{3}{r+1}.
+\end{equation}
+Thus
+\begin{equation}\label{eq:mEq}
+ m(E_q)=3(\mu_q+1)-\frac{3}{\mu_q+1}.
+\end{equation}
+If the section meets the exceptional chain, deleting the unique component met by the section splits the chain into two subchains $E'_q,E''_q$.  Writing
+\[
+ \mu_q=\mu'_q+\mu''_q+1,
+\]
+Tan's correction is
+\begin{equation}\label{eq:epsq}
+ \varepsilon_q
+ :=m(E_q)-m(E'_q)-m(E''_q)
+ =\frac{3}{\mu'_q+1}+\frac{3}{\mu''_q+1}-\frac{3}{\mu_q+1}.
+\end{equation}
+Let $\varepsilon=\sum_{q\in E^\#}\varepsilon_q$.
+
+\subsection{The Miyaoka inequality and the section estimate}
+
+The geometric input used by Tan is the logarithmic/ADE form of Miyaoka's inequality
+\begin{equation}\label{eq:miyaoka-input}
+ \sum_q m(E_q)+3\chi_{\mathrm{top}}(E)
+ \le
+ 3c_2(S)-(K_S+E)^2+\varepsilon.
+\end{equation}
+We now re-derive the numerical consequence used in the proof.
+
+For a semistable fibration,
+\begin{equation}\label{eq:c2-semistable}
+ c_2(S)=e_f+4(g-1)(b-1),
+\end{equation}
+where $e_f$ is the total number of nodes in the singular fibres, counted on the stable model, so
+\begin{equation}\label{eq:node-sum}
+ e_f=\sum_q(\mu_q+1).
+\end{equation}
+Moreover
+\begin{equation}\label{eq:KSsquare}
+ K_S^2=K_{S/C}^2+8(g-1)(b-1).
+\end{equation}
+Indeed, $(f^*K_C)^2=0$ and
+\[
+ K_{S/C}\cdot f^*K_C=(2g-2)(2b-2)=4(g-1)(b-1),
+\]
+which gives \eqref{eq:KSsquare} after multiplying the cross term by $2$.
+
+From adjunction and \eqref{eq:h-self},
+\begin{align}
+ (K_S+E)^2
+ &=K_S^2+2K_S\cdot E+E^2\\
+ &=K_S^2+2(2b-2-E^2)+E^2\\
+ &=K_S^2+4(b-1)+h_K(P).
+ \label{eq:KSplusE}
+\end{align}
+Also $\chi_{\mathrm{top}}(E)=2-2b$.  Substituting \eqref{eq:mEq}, \eqref{eq:c2-semistable}, \eqref{eq:node-sum}, \eqref{eq:KSsquare}, and \eqref{eq:KSplusE} into \eqref{eq:miyaoka-input}, the $3e_f$ terms cancel and we obtain
+\begin{equation}\label{eq:tan7}
+ \boxed{
+ h_K(P)
+ \le
+ \sum_q\frac{3}{\mu_q+1}
+ +(2g-1)(2b-2)
+ -K_{S/C}^2
+ +\varepsilon.
+ }
+\end{equation}
+This is exactly the numerical inequality that Tan labels as the intermediate estimate before the ramified-cover limit.
+
+\subsection{Ramified base change and the vanishing of the ADE remainder}
+
+Choose a finite cover
+\[
+ \pi:\widetilde C\to C
+\]
+of degree $d$ which is uniformly ramified with index $e$ above the $s$ critical values.  For the induced semistable pullback $\widetilde f:\widetilde S\to\widetilde C$, Tan's bookkeeping gives
+\begin{align}
+ K_{\widetilde S/\widetilde C}^2&=dK_{S/C}^2,\label{eq:bc-K}\\
+ \widetilde s&=\frac de s,\label{eq:bc-s}\\
+ \widetilde\mu_q+1&=e(\mu_q+1),\label{eq:bc-mu}\\
+ \widetilde\varepsilon&=\frac d{e^2}\varepsilon,\label{eq:bc-eps}\\
+ 2g(\widetilde C)-2
+ &=d(2b-2)+d\left(1-\frac1e\right)s,\label{eq:hurwitz}\\
+ h_K(\widetilde P)&=d\,h_K(P).\label{eq:bc-height}
+\end{align}
+Applying \eqref{eq:tan7} on $\widetilde S$ and using \eqref{eq:bc-K}--\eqref{eq:bc-height} gives
+\begin{align}
+ h_K(P)&-(2g-1)(2b-2+s)+K_{S/C}^2\notag\\
+ &\le
+ -\frac{(2g-1)s}{e}
+ +\frac1{e^2}
+ \left(
+   \sum_q\frac{3}{\mu_q+1}+\varepsilon
+ \right).
+ \label{eq:tan-limit}
+\end{align}
+Letting $e\to\infty$ yields
+\begin{equation}\label{eq:tan-theorem-rational}
+ \boxed{
+ h_K(P)
+ \le
+ (2g-1)(2b-2+s)-K_{S/C}^2.
+ }
+\end{equation}
+The strictness for $s>0$ follows because the negative $e^{-1}$ term dominates the $e^{-2}$ remainder for sufficiently large $e$.
+
+For an algebraic point $P$, normalize the horizontal curve $E_P$ and base-change by that normalization.  Projection formula then divides the rational-point estimate by $[k(P):k]$ and gives Tan's semistable theorem
+\begin{equation}\label{eq:tan-theorem}
+ \boxed{
+ h_K(P)\le(2g-1)(d(P)+s)-K_{S/C}^2,
+ }
+\end{equation}
+with strictness when $s>0$.
+
+\Verified{}  Equations \eqref{eq:tan7}--\eqref{eq:tan-theorem} were independently re-derived in the project from Tan's displayed formulas.  The decisive structural facts are not merely the existence of a base change, but the exact scaling
+\[
+ \mu+1\mapsto e(\mu+1),
+ \qquad
+ \varepsilon\mapsto e^{-2}\varepsilon,
+\]
+and the coefficient $3$ in \eqref{eq:mA} and \eqref{eq:miyaoka-input}.
+
+\section{What must survive arithmetically}
+
+The arithmetic transport does \emph{not} require reproducing every geometric object literally.  It does require reproducing the following five numerical mechanisms.
+
+\begin{enumerate}[label=\textbf{T\arabic*.}]
+\item \textbf{Coefficient $3$.}  The global positivity inequality must have the Miyaoka coefficient $3$, not merely a Bogomolov coefficient $4$.
+\item \textbf{Cyclic/ADE defect.}  A local $A_{\nu-1}$ contribution must reproduce
+\begin{equation}\label{eq:ade-target}
+ m(A_{\nu-1})=3\nu-\frac3\nu
+ =3\left(\nu-\frac1\nu\right).
+\end{equation}
+\item \textbf{Ramified-cover functoriality.}  Under ramification index $e$, the cyclic order must scale $\nu\mapsto e\nu$ in the relevant stable model, so that after dividing by the degree of the cover the reciprocal defect is suppressed by $e^{-2}$, exactly as in \eqref{eq:tan-limit}.
+\item \textbf{Archimedean exactness.}  The Hermitian metrics must contribute through explicit Bott--Chern/Quillen terms.  A sign-indefinite ``analytic error'' is not acceptable as a black box.
+\item \textbf{Base arithmetic.}  Ramification of the number field and changes of integral model may cost at most explicit terms of the form
+\[
+ O_g(\log|D_K|+[K:\mathbf Q]),
+\]
+plus the intended reduced bad-prime contribution.  Full multiplicity/thickness terms cannot simply be renamed as reduced support.
+\end{enumerate}
+
+The current route is therefore best stated as the following target theorem.
+
+\begin{target}[Arithmetic logarithmic/orbifold Miyaoka package]\label{target:ALOM}
+Construct, for the arithmetic surfaces and logarithmic divisors produced by Tan's ramified-cover construction, an arithmetic positivity inequality satisfying T1--T5.  Its nonarchimedean local term at a cyclic quotient point of order $\nu$ must be exactly \eqref{eq:ade-target} times $\log Nv$ (up to a normalization explicitly proved to be compatible with the global degree convention).  The archimedean term must be expressed in Gillet--Soul\'e/Bott--Chern language and be either nonnegative or quantitatively absorbed into the permitted $O_g(\log|D_K|+[K:\mathbf Q])$ remainder.
+\end{target}
+
+\Open{}  Target~\ref{target:ALOM} is the principal bottleneck of the restarted Tan route.
+
+\section{Gillet--Soul\'e bookkeeping: what is already safe}
+
+Let
+\[
+ 0\to \bar S\to\bar E\to\bar Q\to0
+\]
+be an exact sequence of algebraic vector bundles on a regular arithmetic variety, each equipped with a smooth conjugation-invariant Hermitian metric.  Gillet--Soul\'e's arithmetic Chern character is not naively additive for an arbitrary choice of metrics.  The exact identity is
+\begin{equation}\label{eq:GS-exact}
+ \chhat(\bar E)
+ =\chhat(\bar S)+\chhat(\bar Q)
+ -a\bigl(\widetilde{\operatorname{ch}}(\bar{\mathcal E})\bigr),
+\end{equation}
+where the Bott--Chern secondary form satisfies
+\begin{equation}\label{eq:BC-ddc}
+ dd^c\widetilde{\operatorname{ch}}(\bar{\mathcal E})
+ =\operatorname{ch}(\bar S)+\operatorname{ch}(\bar Q)-\operatorname{ch}(\bar E).
+\end{equation}
+
+Two consequences matter for the Tan transport.
+
+\begin{enumerate}[label=(\alph*)]
+\item Archimedean metric corrections are \emph{part of the characteristic class}, not an optional error term.  Any arithmetic analogue of \eqref{eq:miyaoka-input} must keep the Bott--Chern contribution with its sign fixed.
+\item Functoriality under pullback is built into the arithmetic Chern character.  Thus the formal Chern bookkeeping needed for ramified covers is available once the correct Hermitian logarithmic/orbifold object has been constructed.
+\end{enumerate}
+
+\Verified{}  The project previously audited the metric convention: for a Hermitian line bundle of generic degree $n$ over $K$, rescaling the squared metric by a constant $t>0$ changes the arithmetic self-intersection by
+\begin{equation}\label{eq:metric-scale}
+ \chat_1(L,th)^2
+ =\chat_1(L,h)^2-n[K:\mathbf Q]\log t,
+\end{equation}
+with the stated convention for the squared norm.  The Bott--Chern sign in \eqref{eq:GS-exact} is compatible with this ledger.
+
+\Audit{}  These identities solve the \emph{normalization} problem, not the \emph{positivity} problem.  Nothing in \eqref{eq:GS-exact} implies an inequality with coefficient $3$.
+
+\section{Why rank-two arithmetic Bogomolov--Gieseker is not the Tan step}
+
+This point was explicitly re-audited because it is an easy place for the two routes to become conflated.
+
+For a rank-$r$ Hermitian bundle $\bar E$, the discriminant is
+\begin{equation}\label{eq:disc-r}
+ \widehat\Delta(\bar E)
+ :=2r\,\chat_2(\bar E)-(r-1)\chat_1(\bar E)^2.
+\end{equation}
+A Bogomolov--Gieseker inequality of the form $\widehat\Delta(\bar E)\ge0$ implies
+\begin{equation}\label{eq:bg-coeff}
+ \chat_1(\bar E)^2
+ \le
+ \frac{2r}{r-1}\,\chat_2(\bar E).
+\end{equation}
+Therefore
+\begin{align}
+ r=2&:\qquad \chat_1^2\le4\chat_2,\label{eq:bg2}\\
+ r=3&:\qquad \chat_1^2\le3\chat_2.\label{eq:bg3}
+\end{align}
+
+\Rejected{}  A bare rank-two BG argument cannot be the arithmetic replacement for Tan's Miyaoka input: it has the wrong sharp coefficient, $4$ instead of $3$.  This is a structural mismatch, not a missing constant in a later estimate.
+
+This also explains why importing the older Soul\'e rank-two extension program does not close the Tan route.  That program may construct or estimate particular rank-two extensions, but the coefficient-$3$ orbifold inequality \eqref{eq:miyaoka-input} is still absent.  The old rank-two ``feedback'' obstruction is therefore irrelevant to the current bottleneck: the Tan route fails earlier, at the missing coefficient-$3$ positivity theorem.
+
+\subsection{Why rank three is numerically natural}
+
+Equation \eqref{eq:bg3} is the first rank at which the bare BG coefficient equals Miyaoka's $3$.  This motivates, but does not prove, the following construction problem.
+
+\begin{problem}[Rank-three logarithmic/Higgs realization]\label{prob:rank3}
+Construct a canonical rank-three Hermitian object $\bar E_{\log}$ attached to the logarithmic/orbifold surface produced by Tan's cover such that:
+\begin{enumerate}[label=(\roman*)]
+\item $\chat_1(\bar E_{\log})^2$ contains the desired arithmetic $(K+D)^2$ term;
+\item $\chat_2(\bar E_{\log})$ decomposes into the global arithmetic Euler term plus the local cyclic defects \eqref{eq:ade-target};
+\item $\bar E_{\log}$ satisfies the precise arithmetic semistability hypothesis needed for a rank-three BG inequality;
+\item the Bott--Chern contribution has a proved sign or an explicit controlled remainder;
+\item all statements are functorial under the ramified covers used in \eqref{eq:bc-K}--\eqref{eq:hurwitz}.
+\end{enumerate}
+\end{problem}
+
+\Candidate{}  An arithmetic Simpson/Higgs-type construction is the most direct way to attack Problem~\ref{prob:rank3}, because Higgs/logarithmic packages are designed to convert a logarithmic canonical class into Chern data while retaining semistability information.  No such arithmetic theorem has yet been established in the project.
+
+\section{Orbifold/root-stack reformulation}
+
+The local factor
+\[
+ 3\left(\nu-\frac1\nu\right)
+\]
+is the signature of cyclic quotient/orbifold geometry.  A second candidate is therefore to move the singularities into a tame stack rather than resolve them and then count exceptional curves.
+
+\begin{problem}[Tame root-stack Chern calculation]\label{prob:rootstack}
+For a local semistable equation whose ramified base change produces a cyclic quotient of order $\nu$, construct the corresponding tame root stack and compute its logarithmic arithmetic Chern classes.  Prove that the difference between the stack Chern number and the coarse-space/resolution Chern number is exactly
+\[
+ 3\left(\nu-\frac1\nu\right)\log Nv
+\]
+with no unrecorded vertical or metric term.
+\end{problem}
+
+\Candidate{}  Total-$p$/logarithmic differentials and root-stack Chern classes may encode the local defect more naturally than a rank-two extension.  The obstacle is again global positivity and archimedean compatibility, not the formal existence of local Chern classes.
+
+\section{Role of the project's two-dimensional arithmetic cohomology}
+
+The project's existing arithmetic-cohomology machinery contributes infrastructure in three places.
+
+\begin{enumerate}[label=(\arabic*)]
+\item \textbf{Finite places.}  Residue/trace and dualizing-sheaf descriptions give explicit local models for differentials and finite defects.  This is useful for verifying that a proposed logarithmic object is integral and for tracking the different under ramified base change.
+\item \textbf{Determinant and Riemann--Roch.}  The Deligne--Quillen/Gillet--Soul\'e determinant line fixes the arithmetic normalization and prevents finite and archimedean contributions from being compared in incompatible metrics.
+\item \textbf{Archimedean place.}  Heat/Quillen and Bott--Chern data provide the correct receptacle for the metric anomaly.  They do not automatically imply its sign.
+\end{enumerate}
+
+\Audit{}  The arithmetic-cohomology formalism should be viewed as the \emph{carrier} of the desired inequality.  The missing theorem is a positivity statement inside this carrier.  Rebuilding more cohomological formalism without attacking positivity is unlikely to advance the Tan route.
+
+\section{The archimedean ledger}
+
+The archimedean part is not currently the conceptual mystery it was in older iterations.  The relevant facts are:
+
+\begin{enumerate}[label=\textbf{A\arabic*.}]
+\item Faltings' $\delta$-invariant is the archimedean analogue of a singularity/discriminant term in the arithmetic Noether formula.
+\item Quillen determinant metrics and Bott--Chern secondary classes provide exact transformation laws under changes of Hermitian metric and exact sequences.
+\item Degeneration results of Faltings, Jorgenson--Wentworth, Bismut--Bost, and related work show that the leading degeneration is genuinely sensitive to edge lengths/thicknesses; reduced support cannot replace these terms without a cancellation theorem.
+\end{enumerate}
+
+Consequently the acceptance condition for Target~\ref{target:ALOM} is not ``show analytic torsion is bounded''.  It is stronger and more precise: the complete archimedean anomaly in the coefficient-$3$ inequality must satisfy
+\begin{equation}\label{eq:arch-accept}
+ \mathcal A_\infty\ge0
+ \qquad\text{or}\qquad
+ \mathcal A_\infty=O_g\!\left(\log|D_K|+[K:\mathbf Q]\right)
+\end{equation}
+with the implied constant and normalization made explicit.
+
+No arbitrary sign change, choice of metric, or asymptotic ``$O(1)$'' may be used to manufacture the required gain.
+
+\section{How the arithmetic Tan limit would close once Target~\ref{target:ALOM} is proved}
+
+This section isolates the formal endgame.  Suppose that an arithmetic version of \eqref{eq:tan7} has been proved on a degree-$d$ ramified cover with index $e$, in the form
+\begin{align}
+ d\,H(\mathcal X)
+ &\le
+ d\,M(\mathcal X)
+ -d\,\what^2
+ -\frac{d}{e}\,A_{\mathrm{red}}
+ +\frac{d}{e^2}\,R_{\mathrm{ADE}}
+ +d\,R_{\mathrm{base}},
+ \label{eq:arith-tan-template}
+\end{align}
+where:
+\begin{itemize}
+\item $A_{\mathrm{red}}$ is a nonnegative reduced-support contribution;
+\item $R_{\mathrm{ADE}}$ is bounded independently of $e$ after the cyclic quotient data are normalized as in T2--T3;
+\item $R_{\mathrm{base}}=O_g(\log|D_K|+[K:\mathbf Q])$ after division by $d$;
+\item $H$ and $M$ are the arithmetic analogues of the height and base/logarithmic terms, normalized functorially under the cover.
+\end{itemize}
+Dividing by $d$ and letting $e\to\infty$ gives
+\begin{equation}\label{eq:arith-limit-template}
+ H(\mathcal X)
+ \le
+ M(\mathcal X)-\what^2+R_{\mathrm{base}}.
+\end{equation}
+The $e^{-2}$ ADE remainder disappears, while the $e^{-1}$ term supplies strictness when the reduced bad locus is nonempty, exactly as in \eqref{eq:tan-limit}.  Thus the limit passage itself is not the current obstacle.  The missing ingredient is the arithmetic inequality that produces the template \eqref{eq:arith-tan-template} with the correct coefficient and signs.
+
+\Audit{}  This is the central simplification of the restarted project: once Target~\ref{target:ALOM} is available, Tan's ramified-cover limit is essentially formal bookkeeping.  The work should therefore concentrate on the coefficient-$3$ arithmetic logarithmic/orbifold inequality, not on inventing new base-change tricks.
+
+\section{Candidate short routes and their status}
+
+\subsection{Rank-three Simpson/Higgs route}
+
+\Candidate{}  Construct a rank-three logarithmic Higgs bundle whose BG discriminant reproduces the desired log Chern expression.  Numerically this is the cleanest route because \eqref{eq:bg3} has coefficient $3$ exactly.
+
+\emph{Required sublemmas:}
+\begin{enumerate}[label=H\arabic*.]
+\item an integral arithmetic model across semistable and tamely ramified fibres;
+\item a local computation giving \eqref{eq:ade-target};
+\item arithmetic semistability after the finite cover;
+\item a Bott--Chern formula whose metric term has controlled sign;
+\item compatibility with contraction of the ADE chains and with the relative dualizing sheaf.
+\end{enumerate}
+
+\subsection{Root-stack/logarithmic cotangent route}
+
+\Candidate{}  Move cyclic quotient singularities to a tame stack and apply an arithmetic orbifold Chern inequality there.  The advantage is local: the reciprocal $1/\nu$ term is expected to be intrinsic rather than reconstructed from an exceptional chain.  The missing global theorem is still a coefficient-$3$ positivity statement.
+
+\subsection{Genus-three modular-form shortcut}
+
+\Candidate{}  In genus three one may test whether the modular form
+\[
+ \chi_{18}/(\det\nu)^2
+\]
+or a closely related determinant section performs the necessary boundary cancellation explicitly.  This can be a valuable laboratory for the archimedean and boundary ledger.  It is not a substitute for Target~\ref{target:ALOM} unless the resulting estimate is shown to be uniform and to transport through Tan's covers.
+
+\section{Pruned routes and non-negotiable warnings}
+
+\begin{enumerate}[label=\textbf{P\arabic*.}]
+\item \Rejected{} \textbf{Rank-two BG as the main Tan inequality.}  Equation \eqref{eq:bg2} has coefficient $4$, so it cannot by itself reproduce \eqref{eq:miyaoka-input}.
+\item \Rejected{} \textbf{Importing the old $4/3$ feedback obstruction.}  That obstruction belongs to the retired rank-two extension/successive-minima branch and is not evidence against the present Tan route.
+\item \Rejected{} \textbf{Reduced-support substitution inside a thickness-sensitive archimedean formula.}  Faltings-type degeneration data are homogeneous in edge lengths; a separate cancellation theorem is required before replacing them by support.
+\item \Rejected{} \textbf{``Gillet--Soul\'e defines $\chat_2$, therefore arithmetic BMY follows.''}  Characteristic classes provide bookkeeping, not positivity.
+\item \Rejected{} \textbf{Hyperelliptic special cases as universal input.}\\
+Kausz, Wilms, and Yamaki are valuable consistency tests, but they do not prove the general arithmetic coefficient-$3$ inequality required here.
+\item \Rejected{} \textbf{An unspecified archimedean $O(1)$.}  Any remainder used in the final inequality must be explicit in genus, $[K:\mathbf Q]$, and $\log|D_K|$ under a fixed metric normalization.
+\end{enumerate}
+
+\section{Theorem ledger after the merge}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.30\textwidth} >{\raggedright\arraybackslash}p{0.14\textwidth} >{\raggedright\arraybackslash}p{0.46\textwidth}}
+\toprule
+Item & Status & Audited content\\
+\midrule
+Tan section identity $h_K(P)=-E^2$ & Verified & Follows directly from adjunction.\\
+Tan Miyaoka-to-height algebra & Verified & Equations \eqref{eq:miyaoka-input}--\eqref{eq:tan7}; all coefficients re-expanded.\\
+Ramified-cover scaling & Verified & Equations \eqref{eq:bc-K}--\eqref{eq:bc-height}; yields the $e^{-1}$ strict term and $e^{-2}$ ADE remainder.\\
+Tan semistable height inequality & Verified conditional on geometric Miyaoka input & Equation \eqref{eq:tan-theorem}; no arithmetic claim.\\
+Gillet--Soul\'e exact-sequence anomaly & Verified foundational formalism & Equations \eqref{eq:GS-exact}--\eqref{eq:BC-ddc}; fixes metric bookkeeping.\\
+Metric-rescaling sign & Verified & Equation \eqref{eq:metric-scale} under the squared-norm convention.\\
+Rank-two BG coefficient & Verified & $\chat_1^2\le4\chat_2$; structurally too weak for Tan.\\
+Rank-three numerical coefficient & Verified algebraically & $\chat_1^2\le3\chat_2$ if the required rank-three arithmetic BG hypotheses can be met.\\
+Arithmetic cyclic defect $3(\nu-1/\nu)$ & Open & Must be obtained from the actual arithmetic/logarithmic object, not inserted by analogy.\\
+Arithmetic coefficient-$3$ positivity & Open, principal blocker & Target~\ref{target:ALOM}.\\
+Archimedean sign/control in that inequality & Open & Must satisfy \eqref{eq:arch-accept}.\\
+Arithmetic Tan limit after positivity & Formal & The template \eqref{eq:arith-tan-template} reduces to \eqref{eq:arith-limit-template}.\\
+Parshin-type arithmetic BMY & Open & No unconditional theorem claimed.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Focused next steps}
+
+The next iteration should not reopen the entire arithmetic-BMY landscape.  It should attack the following sequence in order.
+
+\begin{enumerate}[label=\textbf{N\arabic*.}]
+\item \textbf{Freeze one local cyclic model.}  Work with an explicit semistable node and a tame ramified base change producing an $A_{\nu-1}$ quotient.  Compute the arithmetic/logarithmic Chern defect from the integral model, including the different.
+\item \textbf{Test the rank-three identity.}  Construct the simplest plausible rank-three logarithmic or Higgs object and verify whether its algebraic Chern discriminant gives precisely
+\[
+ 3\left(\nu-\nu^{-1}\right)
+\]
+locally.  If it does not, kill the rank-three route before doing global metric work.
+\item \textbf{Do the archimedean Bott--Chern calculation for the same object.}  No change of object between finite and infinite places is allowed.  Determine the exact sign and metric normalization.
+\item \textbf{Prove semistability or replace it by the exact positivity statement actually needed.}  A qualitative analogy with Simpson theory is insufficient.
+\item \textbf{Only then globalize over the Tan cover.}  Check functoriality under the cover, divide by its degree, and verify the $e^{-1}/e^{-2}$ hierarchy before taking $e\to\infty$.
+\end{enumerate}
+
+The pass/fail criterion for the next substantial iteration is therefore concrete:
+\begin{equation}\label{eq:next-passfail}
+ \boxed{\begin{gathered}
+ \text{produce the coefficient }3\text{ and the exact }3(\nu-1/\nu)\text{ local defect}\\
+ \text{from one arithmetic Hermitian object.}
+ \end{gathered}}
+\end{equation}
+If \eqref{eq:next-passfail} fails, no amount of later determinant or base-change bookkeeping can recover Tan's proof.
+
+\section{Conclusion}
+
+The merged picture is substantially cleaner than the earlier arithmetic-BMY iterations.  Tan's proof does not leave a diffuse collection of unknowns.  Its load-bearing step is a very specific coefficient-$3$ logarithmic/orbifold Miyaoka inequality.  The ramified-cover limit, including the disappearance of the reciprocal ADE terms, is already understood.  Gillet--Soul\'e gives the correct arithmetic characteristic-class and Bott--Chern bookkeeping.  What is missing is the positivity theorem connecting those two pieces.
+
+The most promising immediate test is rank three, because the Bogomolov discriminant coefficient is exactly $3$ at rank three.  The project should therefore attempt to build and audit a single rank-three logarithmic/Higgs object carrying the cyclic quotient defect.  Until that succeeds, neither a Parshin arithmetic BMY inequality nor an ABC consequence should be claimed.
+
+\begin{thebibliography}{99}
+
+\bibitem{Tan1995}
+S.-L. Tan,
+\emph{Height inequality of algebraic points on curves over functional fields},
+arXiv:alg-geom/9502011 (1995).
+
+\bibitem{TanBaseChange}
+S.-L. Tan,
+\emph{On the invariants of base changes of pencils of curves, II},
+MPI preprint 94-44; subsequently published in Math. Z.
+
+\bibitem{GS1}
+H. Gillet and C. Soul\'e,
+\emph{Characteristic classes for algebraic vector bundles with Hermitian metric, I},
+Ann. of Math. (2) \textbf{131} (1990), 163--203.
+
+\bibitem{GS2}
+H. Gillet and C. Soul\'e,
+\emph{Characteristic classes for algebraic vector bundles with Hermitian metric, II},
+Ann. of Math. (2) \textbf{131} (1990), 205--238.
+
+\bibitem{Parshin1990}
+A. N. Parshin,
+\emph{On the application of ramified coverings in the theory of Diophantine equations},
+Math. USSR-Sb. \textbf{66} (1990), 249--264.
+
+\bibitem{MoriwakiBG}
+A. Moriwaki,
+\emph{Inequality of Bogomolov--Gieseker type on arithmetic surfaces},
+Duke Math. J. \textbf{74} (1994), 713--761.
+
+\bibitem{Naumann2005}
+N. Naumann,
+\emph{A quantitative sharpening of Moriwaki's arithmetic Bogomolov inequality},
+Math. Res. Lett. \textbf{12} (2005), 877--884.
+
+\bibitem{Soule1994}
+C. Soul\'e,
+\emph{A vanishing theorem on arithmetic surfaces},
+Invent. Math. \textbf{116} (1994), 577--599.
+
+\bibitem{Soule2006}
+C. Soul\'e,
+\emph{Semi-stable extensions on arithmetic surfaces},
+in \emph{Moduli Spaces and Arithmetic Geometry}, Adv. Stud. Pure Math. \textbf{45} (2006), 283--295.
+
+\bibitem{Faltings2021}
+G. Faltings,
+\emph{Arakelov geometry on degenerating curves},
+J. Reine Angew. Math. \textbf{771} (2021), 65--84.
+
+\bibitem{Morrow2010}
+M. Morrow,
+\emph{An explicit approach to residues on and dualizing sheaves of arithmetic surfaces},
+New York J. Math. \textbf{16} (2010), 575--627.
+
+\end{thebibliography}
+
+\end{document}

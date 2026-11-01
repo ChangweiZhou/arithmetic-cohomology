@@ -1,0 +1,673 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.92in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools,mathrsfs}
+\usepackage{booktabs,tabularx,array,enumitem,longtable}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!50!black]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{audit}[theorem]{Audit}
+\newtheorem{warning}[theorem]{Warning}
+\newcommand{\OK}{\mathcal O_K}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\length}{\operatorname{length}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\fr}{\mathrm{fr}}
+\newcommand{\Nm}{\operatorname{N}}
+\newcommand{\hdeg}{\widehat{\deg}}
+\newcommand{\hc}{\widehat c}
+\newcommand{\hch}{\widehat{\operatorname{ch}}}
+\newcommand{\DQ}{D_Q}
+\newcommand{\DL}{D_{L^2}}
+\newcommand{\ThetaL}{\vartheta}
+\newcommand{\DD}{\mathfrak D_{K/\mathbf Q}}
+\newcommand{\Dinv}{\mathfrak D_{K/\mathbf Q}^{-1}}
+\newcommand{\dK}{d_K}
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\R}{\mathbf R}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+\title{Tan--Soul\'e Arithmetic BMY, v12\\
+\large Master non-regression audit and an exact adelic localization theorem}
+\author{}
+\date{11 September 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This report merges the September Tan--Soul\'e iterations with the earlier
+arithmetic Kodaira--Spencer/Deligne--Illusie and two-dimensional
+adelic--Dolbeault work, and then performs a non-regression audit.  The official
+route is kept fixed: Tan's logarithmic/orbifold Miyaoka inequality, transported
+through the project's two-dimensional adelic--Dolbeault complex with harmonic
+$L^2$ metrics and its Quillen refinement, followed by Tan's ramified-cover
+limit.  The old Soul\'e high-power extension converter, Frey degeneration,
+sup/John metrics, rank-one Hodge detours, and rank-three replacement carriers
+are not load-bearing parts of this route.
+
+The audit corrects two recent regressions.  First, the ``outer-theta bound'' is
+only a sufficient strengthening; the actual direct-Tan target already present
+in v5 is the signed harmonic Euler--Quillen bound
+\[
+ \limsup_{m\to\infty}m^{-3}
+ \bigl(t^0-t^1+t^2+a_Q\bigr)\le C_g[K:\Q]
+\]
+at the Miyaoka critical twist.  Second, the associated-graded packet introduced
+in the last iteration must carry the binomial tensor-quotient metric
+$\|e_j\|^2=\binom mj^{-1}$; omitting it loses an explicit cubic arithmetic
+metric term.
+
+The new theorem is exact and removes one genuine ambiguity.  If
+$0\to E\to G\to Q\to0$ has $Q$ finite vertical, then $E$ and $G$ have the
+same complex fibre and the same Quillen positive spectrum, while their raw
+harmonic rows satisfy
+\[
+ \bigl(t^0-t^1+t^2\bigr)(E)
+ -\bigl(t^0-t^1+t^2\bigr)(G)
+ =-\log\#Q.
+\]
+Applied grade-by-grade to Tan's exact nodal filtration
+$\operatorname{gr}_j\Sym^mF=M^{m-j}N^j\cI_Z^j$, this gives the exact
+cohomological node contribution
+\[
+ -\binom{m+2}{3}\Delta_Z.
+\]
+Thus the finite node cubic is now closed not only in $G_0$/Chern character but
+inside the actual adelic harmonic Euler expression.  Whether a jet condition
+is realized in $H^0$ or obstructed into $H^1$ is irrelevant to the signed
+Euler term: the two possibilities add to the same finite length.
+
+Combining this with the previously proved Cartan calculation yields a sharp
+scale separation: bounded-depth finite-place shears affect the outer theta rows
+by only $O(m^2)$, whereas Tan's growing ideal powers have exact $O(m^3)$ size.
+The first unproved direct-Tan statement after the merge is therefore the same
+filtered/global signed Euler inequality as before, but with the entire vertical
+nodal contribution removed from the uncertainty.  No new carrier or renamed
+bottleneck is introduced.
+\end{abstract}
+
+\tableofcontents
+
+\section{Constitution: the proof graph that is not allowed to drift}
+
+Let
+\[
+ f:X\longrightarrow S=\Spec\OK
+\]
+be the semistable arithmetic surface under discussion, with generic genus
+$g\ge2$.  The official proof graph is
+\[
+ \boxed{
+ \text{Tan log/orbifold Miyaoka}
+ \longrightarrow
+ \text{arithmetic adelic--Dolbeault analogue}
+ \longrightarrow
+ \text{Tan ramified-cover limit}.}
+\]
+The cohomological realization is the project's two-dimensional adelic complex
+with archimedean Dolbeault completion, harmonic $L^2$ metrics, Poisson/Serre
+duality, and Quillen positive-spectrum correction.  The construction is not a
+sup-norm or John-metric theory.
+
+The earlier Deligne--Illusie/total-$p$ work established a prime-local arithmetic
+variation class and an arithmetic Gauss--Manin connecting map.  It must not be
+replaced by the false slogan that an arithmetic Kodaira--Spencer class is
+missing.  On the other hand, the prime-local Frobenius-twisted packets were not
+proved to be the reductions of a single ordinary coherent rank-two bundle at
+all primes.  This known-open assembly issue is background; it is not, merely by
+being open, promoted to the active Tan bottleneck.
+
+\begin{audit}[Status rule]
+A statement may change status only by one of the following operations:
+\[
+ \text{OPEN}\to\text{PROVED},\qquad
+ \text{OPEN}\to\text{DISPROVED},\qquad
+ \text{OPEN}\to\text{REDUCED TO }X.
+\]
+A statement already marked PROVED may not be reopened unless a specific error
+in its proof is exhibited.  A route-specific obstruction from the old
+Soul\'e/Frey branch may not be imported into the direct Tan chain without a
+proved implication.
+\end{audit}
+
+\section{Master ledger after the merge}
+
+\small
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.31\textwidth}>{\raggedright\arraybackslash}p{0.18\textwidth}>{\raggedright\arraybackslash}p{0.43\textwidth}@{}}
+\toprule
+Item & Status & Audited conclusion\\
+\midrule
+\endfirsthead
+\toprule
+Item & Status & Audited conclusion\\
+\midrule
+\endhead
+Tan $A_{\nu-1}$ weight & PROVED/input &
+$m(A_{\nu-1})=3(\nu-\nu^{-1})$ is the local Miyaoka weight used by Tan.\\
+Tan section correction & PROVED/input &
+The reciprocal split term is the same local quotient defect; it is not an
+archimedean norm saving.\\
+Tan ramified scaling & PROVED/input &
+The reciprocal remainder scales as $e^{-2}$ after the uniform ramified cover.\\
+Prime-local DI/total-$p$ KS class & PROVED &
+Exists at finite places, with arithmetic Gauss--Manin connecting map.\\
+Normalized finite radical behaviour & PROVED locally &
+The logarithmic DI boundary component has simple-pole behaviour independent of
+node thickness in the audited unramified local model.\\
+Two-dimensional adelic--Dolbeault framework & FROZEN &
+This is the official global cohomological receptacle; archimedean metrics are
+harmonic $L^2$ and positive modes are Quillen.\\
+Codifferent/base degree & PROVED &
+$\omega_{S/\Z}=\DD^{-1}$ supplies the arithmetic base degree
+$\log|D_K|$.\\
+Noether/Faltings $\delta$ placement & PROVED bookkeeping &
+The archimedean $\delta$ term is a Noether/analytic anomaly, not a nodal
+Bott--Chern correction.\\
+Miyaoka coefficient-$3$ cubic & PROVED &
+The geometric symmetric-power RR polynomial is
+$\frac{m^3}{6}(1-\alpha)(1-3\alpha)L^2$.\\
+Integral Serre dual of $\Sym^m$ & PROVED; corrected &
+The integral dual is a divided power, not an ordinary symmetric power.\\
+Tensor-quotient binomial metric & PROVED &
+The monomial of grade $j$ has squared norm $\binom mj^{-1}$; its aggregate
+arithmetic contribution is cubic and explicit.\\
+Quillen positive-spectrum growth & PROVED at required scale &
+For critical symmetric powers, the one-sided positive contribution is
+$o(m^3)$; for the graded line packet the summed bound is $O(m^2\log m)$.\\
+Bounded-depth local Cartan shear & PROVED &
+Its effect on $t^0+t^2$ is $O(m^2)$ and therefore subcubic.\\
+Tan nodal symmetric filtration & PROVED &
+$\operatorname{gr}_j\Sym^mF=M^{m-j}N^j\cI_Z^j$.\\
+Node Chern cubic & PROVED &
+The ideal powers contribute
+$-\binom{m+2}{3}[Z]$.\\
+Node contribution to harmonic signed Euler & PROVED HERE &
+Exactly $-\binom{m+2}{3}\Delta_Z$; no jet-surjectivity hypothesis is needed.\\
+Outer-theta estimate $t^0+t^2\ll m^3$ & OPEN/sufficient only &
+Useful if available, but it is stronger than the actual signed direct-Tan target.\\
+Signed critical Euler--Quillen bound & OPEN &
+This is the direct cohomological statement which implies the arithmetic
+coefficient-$3$ inequality.\\
+Ordinary cross-prime coherent DI bundle & RULED OUT in naive form &
+Different Frobenius degrees cannot be the reductions of one fixed quotient line.\\
+Different-prime filtered adelic realization & KNOWN OPEN BACKGROUND &
+Do not rediscover or automatically promote it to the unique bottleneck.\\
+Old Soul\'e strict norm saving & ROUTE SPECIFIC &
+Belongs to the older converter, not to the official direct Tan route.\\
+Frey/banana obstruction & QUARANTINED &
+Not an obstruction to the direct Tan route absent a proved implication.\\
+Rank-one Hodge/ABS detour & DEMOTED &
+A possible auxiliary inequality, not requested and not load-bearing.\\
+Rank-three Serre/Higgs carrier & RETIRED &
+Not needed for the direct Tan cotangent route.\\
+\bottomrule
+\end{longtable}
+\normalsize
+
+\section{The actual direct-Tan target: signed Euler, not an unnecessarily strong outer bound}
+
+For a Hermitian coefficient $E$ in the established adelic--Dolbeault theory,
+write
+\[
+ A_E=H^0(X,E),\qquad B_E=H^1(X,E).
+\]
+For a metrized $\OK$-module $M$, let
+\[
+ p^0(M)=\log|M_{\rm tor}|+
+ \log\sum_{x\in M_{\fr}}e^{-\pi\|x\|^2},
+\]
+and let $p^1(M_{\fr})$ be the Gaussian theta value of the inverse-different
+dual lattice.  Set
+\[
+ t^0(E)=p^0(A_E),\qquad
+ t^1(E)=p^1(A_E)+p^0(B_E),\qquad
+ t^2(E)=p^1((B_E)_{\fr}).
+\]
+The restored Poisson identity gives
+\begin{equation}\label{eq:Euler}
+ \DQ(E)=t^0(E)-t^1(E)+t^2(E)
+ +\frac{\chi_K(E)}2\log|D_K|+a_Q(E).
+\end{equation}
+Every $t^i$ is nonnegative, but $t^1-a_Q$ need not be.
+
+For the critical family
+\[
+ E_{m,q}=\Sym^mF\otimes L^{-q},\qquad L=\det F,
+\]
+write
+\[
+ A=\hdeg\hc_1(F)^2,\qquad
+ B=\hdeg\hc_2(F),\qquad
+ \alpha=B/A.
+\]
+The audited arithmetic symmetric-power calculation gives, at
+$q_m=\lfloor\beta m\rfloor$,
+\begin{equation}\label{eq:cubic}
+ \lim_{m\to\infty}\frac{t^0-t^1+t^2+a_Q}{m^3}
+ =\frac{(1-3\beta+3\beta^2)A-B}{6}
+ +\frac{[K:\Q]\,\delta(1-2\beta)}8,
+\end{equation}
+up to the already separated orbifold/Noether terms, with
+$\delta=\deg L_K$.
+At $\beta=\alpha$ the unknown-height part is
+\[
+ \frac{1-\alpha}{6}(A-3B).
+\]
+Hence the direct cohomological theorem required for coefficient three is
+\begin{equation}\label{eq:signed-target}
+ \boxed{
+ \limsup_{m\to\infty}\frac{t^0(E_m)-t^1(E_m)+t^2(E_m)+a_Q(E_m)}{m^3}
+ \le C_g[K:\Q].}
+\end{equation}
+The previously advertised bound on $t^0+t^2$ implies
+\eqref{eq:signed-target}, because $t^1\ge0$ and the positive part of $a_Q$ is
+subcubic, but it is not equivalent to it.  Elevating that sufficient bound to
+``the bottleneck'' was a regression.
+
+\section{Correcting the associated-graded metric}
+
+Let
+\[
+ 0\to M\to F\to \cI_ZN\to0
+\]
+be Tan's nodal cotangent model on a regular surface.  The exact filtration
+already proved is
+\begin{equation}\label{eq:filtration}
+ \operatorname{gr}_j\Sym^mF\simeq M^{m-j}N^j\cI_Z^j,
+ \qquad 0\le j\le m.
+\end{equation}
+At infinity, however, the tensor-quotient metric on $\Sym^mF$ does not give
+unit metrics on these graded lines.  In an orthonormal frame, the normalized
+monomial of grade $j$ satisfies
+\begin{equation}\label{eq:binommetric}
+ \boxed{\|e_0^{m-j}e_1^j\|^2=\binom mj^{-1}.}
+\end{equation}
+Therefore the metrized associated graded must be
+\begin{equation}\label{eq:metricgraded}
+ \overline G_{m,j,q}
+ =\overline M^{\,m-j}\overline N^{\,j}\overline L^{-q}
+ \otimes\overline\varepsilon_{m,j},
+ \qquad
+ \|1\|_{\varepsilon_{m,j}}^2=\binom mj^{-1},
+\end{equation}
+and the nodal term is
+\[
+ \overline E_{m,j,q}=\overline G_{m,j,q}\otimes\cI_Z^j.
+\]
+The omission of $\overline\varepsilon_{m,j}$ in the previous bare definition
+of the graded packet is corrected here.  Its Laplacian is unchanged by the
+constant scalar rescaling, but the harmonic theta lattices and arithmetic
+Chern classes are changed.  The aggregate scalar is
+\[
+ \mathfrak b_m=\sum_{j=0}^m\log\binom mj
+ =\frac12m^2+O(m\log(m+1)),
+\]
+which is exactly the source of the previously audited explicit cubic metric
+term in \eqref{eq:cubic}.
+
+\section{New theorem: vertical localization in the actual harmonic rows}
+
+The next statement is independent of any cross-prime Kodaira--Spencer
+assembly.  It is a theorem inside the already constructed adelic--Dolbeault
+cohomology for ordinary coherent coefficients.
+
+\begin{theorem}[Exact vertical localization of the signed harmonic Euler row]
+\label{thm:vertical-localization}
+Let
+\begin{equation}\label{eq:vertical-seq}
+ 0\longrightarrow E\longrightarrow G\longrightarrow Q\longrightarrow0
+\end{equation}
+be an exact sequence on the arithmetic surface, where $Q$ is finite and
+vertical.  Give $E$ and $G$ the same Hermitian metric on their common complex
+fibre.  Then
+\begin{equation}\label{eq:S-localization}
+ \boxed{
+ [t^0-t^1+t^2](E)-[t^0-t^1+t^2](G)
+ =-\log\#H^0(X,Q).}
+\end{equation}
+Moreover
+\begin{equation}\label{eq:aQequal}
+ a_Q(E)=a_Q(G),
+\end{equation}
+so the same equality holds after adding $a_Q$ to both signed rows.
+\end{theorem}
+
+\begin{proof}
+Because $Q$ is finite vertical, $H^i(X,Q)=0$ for $i>0$, and the cohomology
+sequence is
+\[
+ 0\to A_E\to A_G\to H^0(Q)\to B_E\to B_G\to0.
+\]
+Put
+\[
+ I=\operatorname{im}(A_G\to H^0(Q)),\qquad
+ O=H^0(Q)/I.
+\]
+Then
+\begin{equation}\label{eq:split-coho}
+ 0\to A_E\to A_G\to I\to0,
+ \qquad
+ 0\to O\to B_E\to B_G\to0.
+\end{equation}
+The first sequence has finite quotient $I$.  Since $E$ and $G$ coincide after
+tensoring with $K$, $A_E$ and $A_G$ have the same rank and the same
+archimedean ambient norm.  The Poisson determinant formula therefore gives
+\begin{equation}\label{eq:H0difference}
+ \bigl[p^0(A_E)-p^1((A_E)_{\fr})\bigr]
+ -\bigl[p^0(A_G)-p^1((A_G)_{\fr})\bigr]
+ =-\log\#I.
+\end{equation}
+In the second sequence of \eqref{eq:split-coho}, the free parts of $B_E$ and
+$B_G$ are canonically the same: the kernel $O$ is torsion and the map is
+surjective.  Their complex harmonic spaces are identical because
+$E_\sigma=G_\sigma$.  Hence the free-part isomorphism is an isometry and
+\begin{equation}\label{eq:H1difference}
+ p^0(B_E)-p^0(B_G)=\log\#O,
+ \qquad
+ p^1((B_E)_{\fr})=p^1((B_G)_{\fr}).
+\end{equation}
+Insert \eqref{eq:H0difference}--\eqref{eq:H1difference} into
+$t^0-t^1+t^2$.  This gives
+\[
+ [t^0-t^1+t^2](E)-[t^0-t^1+t^2](G)
+ =-\log\#I-\log\#O
+ =-\log\#H^0(Q),
+\]
+proving \eqref{eq:S-localization}.
+
+Finally $Q_\sigma=0$ at every archimedean embedding.  Thus $E_\sigma$ and
+$G_\sigma$ are the same Hermitian holomorphic bundle and have identical
+Dolbeault Laplacians, zero modes, and positive spectra.  The Quillen-vs-$L^2$
+correction is therefore identical, which proves \eqref{eq:aQequal}.
+\end{proof}
+
+\begin{remark}[Realized jets versus obstructed jets]
+The proof identifies exactly where the finite length goes.  The realized jet
+space $I$ produces the section-lattice index $\log\#I$ in degree zero, while
+the unachieved jet space $O$ is inserted as torsion in $H^1$ and contributes
+$\log\#O$ to the middle row.  Since
+$\log\#I+\log\#O=\log\#H^0(Q)$, no surjectivity assumption on the jet
+evaluation map is needed for the signed Euler expression.
+\end{remark}
+
+\section{Application: the nodal cubic is exact in adelic cohomology}
+
+Apply Theorem~\ref{thm:vertical-localization} to
+\[
+ E_{m,j,q}=G_{m,j,q}\otimes\cI_Z^j,
+ \qquad
+ Q_{m,j,q}=G_{m,j,q}\otimes(\cO_X/\cI_Z^j),
+\]
+with the corrected metric \eqref{eq:metricgraded}.  Assume for this local
+calculation that $Z$ is reduced and each point is regular on the arithmetic
+surface.  At $z\in Z$,
+\[
+ \length_{\cO_{X,z}}(\cO_{X,z}/\mathfrak m_z^j)=\binom{j+1}{2}.
+\]
+A line twist does not change this length, hence
+\[
+ \log\#H^0(Q_{m,j,q})
+ =\binom{j+1}{2}\sum_{z\in Z}\log\Nm z.
+\]
+Put
+\[
+ \Delta_Z=\sum_{z\in Z}\log\Nm z.
+\]
+Summing over $j$ gives the following exact identity.
+
+\begin{corollary}[Cohomological node cubic]\label{cor:node-cubic}
+For every $m,q$,
+\begin{equation}\label{eq:node-signed}
+ \boxed{
+ \sum_{j=0}^m
+ \bigl([t^0-t^1+t^2+a_Q](E_{m,j,q})
+      -[t^0-t^1+t^2+a_Q](G_{m,j,q})\bigr)
+ =-\binom{m+2}{3}\Delta_Z.}
+\end{equation}
+In particular the leading term is
+\[
+ -\frac{m^3}{6}\Delta_Z+O(m^2).
+\]
+\end{corollary}
+
+\begin{proof}
+Theorem~\ref{thm:vertical-localization} gives one summand
+$-\binom{j+1}{2}\Delta_Z$.  Use
+\[
+ \sum_{j=0}^m\binom{j+1}{2}=\binom{m+2}{3}.
+\]
+\end{proof}
+
+\begin{audit}[What this closes]
+The node cubic had previously been proved in $G_0$ and in the codimension-two
+Chern character.  Corollary~\ref{cor:node-cubic} upgrades that result to the
+actual harmonic $L^2$ Euler rows used by the arithmetic-cohomology theory.
+The unresolved distinction between ``realized finite jet conditions'' and
+``$H^1$ obstruction'' is therefore no longer an obstruction for the signed
+Miyaoka expression.  It remains relevant only if one insists on the stronger
+outer-theta estimate $t^0+t^2$.
+\end{audit}
+
+\section{Scale separation: bounded DI shears versus Tan's growing node ideals}
+
+A separate previous calculation considered two rank-two DVR lattices with
+relative determinant-one Cartan depth $s$.  Their $m$-th symmetric powers
+have relative elementary divisors
+\[
+ s(2j-m),\qquad 0\le j\le m,
+\]
+and the colength above the intersection is
+\[
+ s\left\lfloor\frac{(m+1)^2}{4}\right\rfloor.
+\]
+Consequently any fixed finite set of local modifications whose depths remain
+bounded independently of $m$ changes each outer harmonic theta row by only
+$O(m^2)$.
+
+Corollary~\ref{cor:node-cubic} shows that Tan's actual node filtration is of a
+different scale.  The ideal exponent itself grows with the symmetric grade:
+$\cI_Z^j$, $0\le j\le m$, and a two-dimensional regular point has
+\[
+ \length(\cO/\mathfrak m^j)\sim\frac{j^2}{2}.
+\]
+Therefore
+\[
+ \sum_{j\le m}\length(\cO/\mathfrak m^j)\sim\frac{m^3}{6}.
+\]
+We obtain the following non-regression statement.
+
+\begin{proposition}[Finite-place scale separation]\label{prop:scales}
+At the $m^3$ scale relevant to Miyaoka:
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item a bounded-depth local rank-two shear is invisible after division by
+$m^3$;
+\item Tan's growing codimension-two ideal-power filtration has a nonzero,
+exact cubic contribution $-\Delta_Z/6$;
+\item therefore the previous Cartan $O(m^2)$ theorem does not rule out, or
+replace, the nodal cubic mechanism.
+\end{enumerate}
+\end{proposition}
+
+\section{Quillen positive modes for the corrected graded packet are subcubic}
+
+The previous heat-kernel iteration proved a one-sided
+$O(m^2\log m)$ bound for the Quillen correction of a rank-two symmetric-power
+family.  For the corrected associated graded, one can prove the required
+statement directly and slightly more simply.
+
+At an archimedean embedding, $\cI_Z^j$ disappears and the $j$-th coefficient
+is the line bundle
+\[
+ G_{m,j,q,\sigma}\simeq
+ M_\sigma^{m-j}N_\sigma^jL_\sigma^{-q}
+\]
+with the constant binomial metric factor of \eqref{eq:metricgraded}.  The
+constant factor does not change the Dolbeault Laplacian.  For
+$0\le j\le m$ and $|q|=O(m)$ its curvature and every fixed derivative are
+$O(m)$.  The rank is one.  The two-term heat-parametrix argument with cutoff
+$T\asymp m^{-1}$ therefore gives
+\[
+ \log\det{}'\Box_{G_{m,j,q,\sigma}}\le C m\log(m+2).
+\]
+Summing over $m+1$ grades and the finitely many embeddings gives
+\begin{equation}\label{eq:graded-quillen}
+ \boxed{
+ \sum_{j=0}^m a_Q(G_{m,j,q})\le O_X(m^2\log(m+2))=o(m^3).}
+\end{equation}
+By Theorem~\ref{thm:vertical-localization}, the same archimedean positive
+spectrum is present after tensoring by $\cI_Z^j$.
+
+Thus neither bounded local shears nor Quillen positive modes are sources of an
+uncontrolled positive cubic term.
+
+\section{What remains after the audit: one signed filtered inequality}
+
+The merger changes the wording of the frontier but does not manufacture a new
+problem.  The direct Tan implication remains \eqref{eq:signed-target}.  The
+new localization theorem has removed the entire regular vertical node packet
+from the uncertain part of that inequality, and \eqref{eq:graded-quillen}
+removes positive-spectrum growth at cubic scale.
+
+What is still not proved is the special cohomological sign furnished
+geometrically by the logarithmic cotangent structure.  In the arithmetic
+adelic--Dolbeault language it may be written as the middle-dominance estimate
+\begin{equation}\label{eq:middle}
+ \boxed{
+ t^1(E_m)\ge t^0(E_m)+t^2(E_m)-C_g[K:\Q]m^3-o(m^3),}
+\end{equation}
+with the explicit allowed binomial/base metric term and the already closed
+vertical/orbifold terms kept on the correct side.  Since the positive part of
+$a_Q$ is $o(m^3)$, \eqref{eq:middle} is a sufficient form of
+\eqref{eq:signed-target}.
+
+Equation \eqref{eq:middle} is not a new name for a new object.  It is the
+same filtered/transversality gate already present in the older arithmetic
+cohomology discussions, now placed at the correct point of Tan's proof.  In
+particular:
+\begin{itemize}[leftmargin=2em]
+\item it is not the assertion that the DI/KS class is missing;
+\item it does not require an ordinary cross-prime coherent rank-two bundle;
+\item it does not ask for a sup/John norm or a Frey degeneration estimate;
+\item it is stronger than determinant/Chern bookkeeping but weaker than the
+previously frozen separate bound on $t^0+t^2$.
+\end{itemize}
+
+\section{The single next task}
+
+The next iteration should prove a nontrivial lower bound for the middle
+harmonic row of the \emph{existing filtered two-dimensional adelic--Dolbeault
+packet} at the Miyaoka critical symmetric-power slope, after quotienting out
+the now-explicit vertical node complex.  Equivalently, prove a quantitative
+form of \eqref{eq:middle} for the smooth filtered packet.
+
+The admissible starting data are already frozen:
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item the global two-dimensional adelic/compact-support complex and its
+Dolbeault completion;
+\item the prime-local DI/total-$p$ connecting maps where they are defined;
+\item the exact Tan symmetric filtration and its corrected binomial metrics;
+\item compact-support/Serre--Poisson duality;
+\item the exact vertical localization theorem proved above.
+\end{enumerate}
+A proof that merely recomputes a determinant, reconstructs KS existence,
+reopens different-prime assembly as a new discovery, or replaces harmonic
+$L^2$ by another norm does not advance this task.
+
+\section{Hostile audit of the recent oscillations}
+
+\begin{center}
+\begin{tabularx}{0.97\textwidth}{@{}p{0.34\textwidth}p{0.18\textwidth}Y@{}}
+\toprule
+Recent claim & Verdict & Correction\\
+\midrule
+``The principal wall is coefficient-$3$ positivity.'' & Too broad &
+Correct as a headline, but the direct cohomological target is the signed
+critical Euler bound \eqref{eq:signed-target}.\\
+``A global strict DI/Hermitian lift is the unique Tan bottleneck.'' & Wrong &
+That is an old Soul\'e-converter formulation; it is not proved equivalent to
+the direct Tan route.\\
+``The arithmetic KS direction is missing.'' & Wrong &
+Prime-local DI/total-$p$ variation exists.\\
+``Outer theta $t^0+t^2$ is the bottleneck.'' & Too strong &
+It is a sufficient condition obtained by dropping the favorable $-t^1$ term.
+The signed target is weaker and is the correct frozen statement.\\
+``Arithmetic Bogomolov--Sommese/rank-one self-intersection is the bottleneck.'' & Drift &
+It is an auxiliary route, not the requested direct attack.\\
+``The v10 archimedean KS extension is already supplied by DI.'' & Retracted &
+Prime-local Frobenius-twisted DI was never proved to globalize as one ordinary
+holomorphic extension.\\
+``The associated graded alone completes the Tan packet.'' & False &
+It gives exact Chern/vertical bookkeeping, but the special middle-row
+cohomological domination is not automatic.\\
+``The associated graded has the naive product metric.'' & Corrected here &
+The binomial tensor-quotient factor \eqref{eq:binommetric} is compulsory and
+has a cubic but allowable arithmetic effect.\\
+``Finite node length may be lost if jet evaluation is nonsurjective.'' &
+Corrected here & The length splits exactly into realized $H^0$ jets and
+$H^1$ obstruction, and the signed row sees their sum.\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\section{Conclusion}
+
+The merged proof graph is now stable enough to prevent the previous
+back-and-forth.  The principal new theorem of this iteration is not another
+candidate carrier: it is the exact localization identity
+\[
+ [t^0-t^1+t^2+a_Q](G\otimes\cI_Z^j)
+ -[t^0-t^1+t^2+a_Q](G)
+ =-\log\#(G\otimes\cO/\cI_Z^j).
+\]
+Consequently Tan's node filtration contributes exactly
+$-\binom{m+2}{3}\Delta_Z$ inside the actual harmonic adelic Euler expression,
+regardless of the split between realized jets and middle-degree obstruction.
+The Cartan theorem simultaneously shows that bounded-depth local shears are
+only quadratic, so the two finite-place phenomena must not be conflated.
+The corrected binomial metric and Quillen estimates account for the remaining
+known metric bookkeeping.
+
+After these closures, the next direct-Tan task is singular and unchanged in
+substance: prove the critical signed harmonic Euler/middle-dominance estimate
+for the smooth filtered adelic--Dolbeault packet.  Everything before that
+arrow gate in the present ledger is frozen.
+
+\begin{thebibliography}{99}
+\small
+\bibitem{Tan}
+S.-L. Tan, \emph{Height inequality of algebraic points on curves over
+functional fields}, preprint alg-geom/9502011.
+
+\bibitem{GS}
+H. Gillet and C. Soul\'e, \emph{Characteristic classes for algebraic vector
+bundles with Hermitian metric I--II}.
+
+\bibitem{Parshin}
+A. N. Parshin, \emph{On the application of ramified coverings in the theory
+of Diophantine equations}, Math. USSR-Sb. 66 (1990), 249--264.
+
+\bibitem{Morrow}
+M. Morrow, \emph{Trace map for arithmetic surfaces via residues}.
+
+\bibitem{DIpacket}
+T. Dupuy and D. Zureick-Brown, \emph{Deligne--Illusie classes as arithmetic
+Kodaira--Spencer classes}; and T. Dupuy, E. Katz, J. Rabinoff, D.
+Zureick-Brown, \emph{Total $p$-differentials on schemes over $\mathbf Z/p^2$}.
+\end{thebibliography}
+
+\end{document}

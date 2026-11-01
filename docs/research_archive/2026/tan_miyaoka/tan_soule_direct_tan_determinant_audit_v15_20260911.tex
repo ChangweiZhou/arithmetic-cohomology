@@ -1,0 +1,247 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,array,enumitem,xcolor,hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!40!black,urlcolor=blue!40!black,citecolor=blue!40!black,
+  pdftitle={Tan-Soule v15: audited direct Tan determinant defect}}
+\newcommand{\OK}{\mathcal O_K}
+\newcommand{\hdeg}{\widehat{\deg}}
+\newcommand{\lam}{\lambda}
+\newcommand{\Del}{\Delta_Q}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\EST}{\textcolor{green!45!black}{\textbf{[ESTABLISHED]}}}
+\newcommand{\NEW}{\textcolor{blue!55!black}{\textbf{[NEW]}}}
+\newcommand{\OPEN}{\textcolor{red!65!black}{\textbf{[OPEN]}}}
+\newcommand{\CORR}{\textcolor{orange!75!black}{\textbf{[CORRECTION]}}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{remark}[theorem]{Remark}
+\title{Tan--Soul\'e arithmetic BMY, iteration v15\\
+\large Direct-Tan reset with a hostile metric audit}
+\author{}
+\date{11 September 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The route is kept frozen: the load-bearing target is the arithmetic logarithmic
+Miyaoka defect with coefficient $3$, followed by Tan's already-audited ramified-cover
+limit.  The recent split-grade and symmetric-power constructions are not used.
+This note audits the determinant reformulation from v14 and corrects two overstatements.
+First, the ADE/orbifold correction $Q(H)$ is a numerical/local term unless a canonical
+metrized correction line is separately constructed; it should not be disguised as an
+``honest determinant factor.''  Second, arithmetic adjunction for a section carries a
+metric anomaly unless the divisor metric is adjunction-compatible.  After isolating this
+anomaly exactly, the determinant identity itself is rigorous and finite:
+\[
+ \hdeg\cT_H^{\rm det}=3\Delta_Q-K^2+K\!\cdot\!H+2H^2,
+\]
+where
+\[
+ \cT_H^{\rm det}=\lambda(\omega)^{36}\lambda(\omega^2)^{-4}
+ \lambda(\omega(H))^3\lambda(\mathcal O(H)).
+\]
+Thus the locked relative defect is exactly
+$\hdeg\cT_H^{\rm det}-3Q(H)$.  For a section the only extra term is the explicit
+adjunction anomaly $A_H=\hdeg\,H^*(\omega(H))$:
+\[
+ \mathcal M_{\rm rel}=3\Delta_Q-K^2-h+2A_H-3Q(H).
+\]
+Under the project's previously fixed adjunction-compatible normalization $A_H=0$,
+this is precisely the Tan-shaped arithmetic inequality.  No positivity theorem is
+claimed: the coefficient-$3$ lower bound remains the same locked wall.
+\end{abstract}
+
+\section{Non-regression ledger}
+
+The direct chain is and remains
+\[
+\boxed{\text{arithmetic logarithmic/orbifold Miyaoka, coefficient }3}
+\Longrightarrow
+\boxed{\text{Tan ramified-cover limit}}.
+\]
+Tan's geometric proof uses Miyaoka's global surface inequality as its input; it does
+not require a split-grade estimate.  Accordingly, no symmetric-power outer-theta,
+rank-one arithmetic Bogomolov--Sommese, cross-prime assembly, or new rank-two/rank-three
+carrier is promoted here.
+
+The frozen scalar target is
+\begin{equation}\label{eq:target}
+ \cM_{\rm ar}(X,H)
+ \ge -C_g\bigl(\log|D_K|+[K:\mathbf Q]\bigr).
+\end{equation}
+This note only rewrites the left side without changing the theorem to be proved.
+
+\section{Exact determinant difference}
+
+Let $f:X\to B=\operatorname{Spec}\OK$ be a regular semistable arithmetic surface,
+let $K=c_1(\omega_{X/B})$, and let
+\[
+ \lambda(L)=\det Rf_*L,\qquad \ell(L)=\hdeg\lambda(L)
+\]
+with the fixed Quillen normalization.  Deligne--Riemann--Roch in difference form gives
+\begin{equation}\label{eq:RR}
+ 12\bigl(\ell(\mathcal O(D))-\ell(\mathcal O)\bigr)
+ =6D^2-6D\cdot K.
+\end{equation}
+The universal Quillen constant cancels in this difference.  Serre duality identifies
+$\ell(\mathcal O)=\ell(\omega)$ in the same normalization.  Define
+\begin{equation}\label{eq:Delta}
+ \Del:=12\ell(\omega)-K^2.
+\end{equation}
+Applying \eqref{eq:RR} to $D=2K$ gives
+\begin{equation}\label{eq:omega2}
+ \ell(\omega^2)=\ell(\omega)+K^2.
+\end{equation}
+
+\section{The determinant identity and the v14 correction}
+
+Let $H$ be a horizontal Cartier divisor with its fixed Hermitian divisor metric.  Set
+\begin{equation}\label{eq:Tdet}
+ \boxed{
+ \cT_H^{\rm det}:=
+ \lambda(\omega)^{36}\otimes\lambda(\omega^2)^{-4}
+ \otimes\lambda(\omega(H))^3\otimes\lambda(\mathcal O(H)).}
+\end{equation}
+
+\begin{theorem}[Exact direct-Tan determinant identity]\label{thm:main}
+One has
+\begin{equation}\label{eq:main}
+ \boxed{
+ \hdeg\cT_H^{\rm det}
+ =3\Del-K^2+K\cdot H+2H^2.}
+\end{equation}
+Consequently, if $Q(H)$ denotes the already-audited local ADE/orbifold correction,
+the relative locked defect is
+\begin{equation}\label{eq:Mrel}
+ \boxed{
+ \cM_{\rm rel}(X,H)
+ =\hdeg\cT_H^{\rm det}-3Q(H).}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Equation \eqref{eq:RR} gives
+\[
+ \ell(\mathcal O(H))=\ell(\omega)+\frac12(H^2-KH)
+\]
+and
+\[
+ \ell(\omega(H))=\ell(\omega)+\frac12(H^2+KH).
+\]
+Together with \eqref{eq:omega2},
+\begin{align*}
+\hdeg\cT_H^{\rm det}
+&=36\ell(\omega)-4\ell(\omega^2)
+  +3\ell(\omega(H))+\ell(\mathcal O(H))\\
+&=36\ell(\omega)-4K^2+KH+2H^2\\
+&=3(12\ell(\omega)-K^2)-K^2+KH+2H^2,
+\end{align*}
+which is \eqref{eq:main}.  The logarithmic Chern polynomial is
+\[
+3c_2(\Omega^{\log H})-c_1(\Omega^{\log H})^2
+=3c_2-K^2+KH+2H^2,
+\]
+so subtracting the local correction $3Q(H)$ yields \eqref{eq:Mrel}.
+\end{proof}
+
+\begin{remark}[Correction to v14: do not invent a correction line]
+The equality \eqref{eq:Mrel} is the rigorous statement needed here.  Writing a
+symbol $\mathcal Q(H)$ with prescribed degree $Q(H)$ is harmless as bookkeeping,
+but it is not a canonical determinant-of-cohomology object unless such a metrized
+line is separately constructed.  Therefore the honest global determinant object is
+\emph{only} $\cT_H^{\rm det}$; $Q(H)$ remains the already-known local numerical
+orbifold term.
+\end{remark}
+
+\section{Section specialization with the adjunction anomaly exposed}
+
+Assume $H$ is a section.  Define its relative height
+\[
+ h:=K\cdot H
+\]
+and define the metrized adjunction anomaly by
+\begin{equation}\label{eq:A}
+ \boxed{
+ A_H:=\hdeg\,H^*(\omega(H)).}
+\end{equation}
+Algebraic adjunction identifies $H^*(\omega(H))$ with $\omega_{H/B}\simeq\mathcal O_B$,
+but the induced metric need not be the unit metric.  Arithmetic intersection gives
+\begin{equation}\label{eq:adj}
+ A_H=(K+H)\cdot H=h+H^2.
+\end{equation}
+Hence $H^2=A_H-h$, and Theorem~\ref{thm:main} yields the exact formula
+\begin{equation}\label{eq:section}
+ \boxed{
+ \cM_{\rm rel}(X,H)
+ =3\Del-K^2-h+2A_H-3Q(H).}
+\end{equation}
+
+This is the hostile-audit version of the v14 section formula.  The earlier expression
+$3\Del-K^2-h-3Q(H)$ is exact only under an adjunction-compatible metric normalization
+for which $A_H=0$.  In the project's previously fixed Tan normalization, this is the
+intended convention; if another metric is used, the term $2A_H$ must be carried and
+may not be silently discarded.
+
+Let $d_B=\hdeg\kappa_B$.  Passing from the relative to the absolute logarithmic
+cotangent contributes
+\[
+ ((2g-2)+1)d_B=(2g-1)d_B
+\]
+for a section.  Therefore
+\begin{equation}\label{eq:absolute}
+ \boxed{
+ \cM_{\rm ar}(X,H)
+ =3\Del-K^2-h+2A_H+(2g-1)d_B-3Q(H).}
+\end{equation}
+Under $A_H=0$, this is exactly the previously audited arithmetic Tan pre-limit shape.
+
+\section{What has actually advanced}
+
+The determinant calculation does \emph{not} prove arithmetic BMY.  Its value is narrower:
+
+\begin{enumerate}[leftmargin=1.5em]
+\item It returns the load-bearing chain to Tan's one global Miyaoka input rather than a
+      split-grade implementation.
+\item It realizes the entire global part of that scalar defect by four determinant-of-cohomology
+      lines already present in the two-dimensional adelic--Dolbeault/Quillen framework.
+\item It exposes, rather than hides, the only metric normalization issue for a section: $A_H$.
+\item It leaves $Q(H)$ in its correct status as a local orbifold/ADE correction rather than
+      pretending it is already a canonical determinant line.
+\end{enumerate}
+
+Thus the single open statement is still \eqref{eq:target}; in the fixed adjunction normalization it is
+\begin{equation}\label{eq:open}
+ \boxed{
+ 3\Del-K^2-h+(2g-1)d_B-3Q(H)
+ \ge -C_g\bigl(\log|D_K|+[K:\mathbf Q]\bigr).}
+\end{equation}
+No new bottleneck name is introduced.
+
+\section{Next admissible iteration}
+
+The next round must attack the lower bound \eqref{eq:open} itself.  A permissible
+sublemma must improve the lower bound for the left side by a quantified amount.
+Reconstructing KS/DI, replacing the problem by symmetric-power outer theta,
+introducing a new carrier, or proving another determinant identity without a lower
+bound does not count as progress.
+
+\section{Audit ledger}
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.42\textwidth} >{\raggedright\arraybackslash}p{0.14\textwidth} >{\raggedright\arraybackslash}p{0.34\textwidth}}
+\toprule
+Item & Status & Verdict\\
+\midrule
+Tan global Miyaoka input / ramified-cover architecture & \textbf{EST.} & Frozen route.\\
+Determinant identity \eqref{eq:main} & \textbf{NEW} & Exact in fixed Quillen normalization.\\
+Canonical determinant line for $Q(H)$ & \textbf{CORR.} & Not constructed; keep $Q(H)$ numerical/local.\\
+Naive arithmetic adjunction $(K+H)H=0$ for arbitrary metrics & \textbf{CORR.} & False without metric compatibility; use $A_H$.\\
+Adjunction-compatible specialization $A_H=0$ & \textbf{EST.} & Fixed project normalization.\\
+Coefficient-$3$ lower bound \eqref{eq:open} & \textbf{OPEN} & Principal wall unchanged.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\end{document}

@@ -1,0 +1,797 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=0.82in]{geometry}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,longtable,tabularx,array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\hypersetup{colorlinks=true,linkcolor=blue!55!black,citecolor=blue!55!black,urlcolor=blue!55!black,
+  pdftitle={Tan--Soule Arithmetic BMY Route: Full Merger and Hostile Re-Audit},
+  pdfauthor={Internal mathematical synthesis}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.48em}
+\renewcommand{\arraystretch}{1.13}
+\setlist{leftmargin=*,itemsep=.24em,topsep=.3em}
+\allowdisplaybreaks
+\pagestyle{fancy}
+\fancyhf{}
+\setlength{\headheight}{14pt}
+\lhead{Tan--Soul\'e arithmetic BMY route}
+\rhead{Full merger and re-audit}
+\cfoot{\thepage\ of \pageref{LastPage}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{warning}[theorem]{Warning}
+\newtheorem{audit}[theorem]{Audit conclusion}
+
+\newcommand{\OK}{\mathcal O_K}
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\R}{\mathbf R}
+\newcommand{\C}{\mathbf C}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\om}{\omega}
+\newcommand{\wh}{\widehat{}}
+\newcommand{\dK}{d_K}
+\newcommand{\DeltaN}{\Delta_{\mathrm N}}
+\newcommand{\D}{\mathfrak D}
+\newcommand{\degAr}{\widehat{\deg}}
+\newcommand{\EST}{\textcolor{green!35!black}{\textbf{ESTABLISHED}}}
+\newcommand{\DER}{\textcolor{blue!58!black}{\textbf{DERIVED}}}
+\newcommand{\OPEN}{\textcolor{red!65!black}{\textbf{OPEN}}}
+\newcommand{\ROUTE}{\textcolor{orange!80!black}{\textbf{ROUTE-SPECIFIC}}}
+\newcommand{\RET}{\textcolor{gray!75!black}{\textbf{RETIRED}}}
+\newcommand{\RETRACT}{\textcolor{purple!72!black}{\textbf{RETRACTED}}}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+
+\title{\textbf{Tan--Soul\'e Arithmetic BMY Route}\\
+\large Full merger, hostile re-audit, and a locked bottleneck}
+\author{Internal mathematical synthesis}
+\date{11 September 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The recent discussion exhibited a familiar failure mode: after one obstruction was removed, later iterations renamed an older construction problem as the new ``bottleneck'', even when that construction had already been supplied elsewhere in the project.  This report merges the September Tan--Soul\'e calculations with the earlier arithmetic Kodaira--Spencer/Deligne--Illusie, radical-saturation, Gillet--Soul\'e, Noether, and codifferent work, and then re-audits the logical dependencies from scratch.
+
+The result is considerably simpler than the sequence of intermediate reports suggested.  The arithmetic Kodaira--Spencer/Deligne--Illusie variation packet exists prime-locally; the reduced-support finite denominator is explicit; the codifferent supplies the arithmetic base-canonical degree; Gillet--Soul\'e supplies the characteristic-class receptacle and Bott--Chern bookkeeping; the Noether formula supplies the archimedean delta anomaly; and Tan's tame $A_{\nu-1}$ correction, section correction, and $e^{-2}$ ramification scaling have all been reconstructed.  These are not to be reopened as independent blockers.
+
+The direct Tan route therefore has one principal unproved theorem: an arithmetic logarithmic/orbifold Miyaoka inequality with coefficient $3$ for the already assembled arithmetic cotangent/variation package.  Numerically, without a marked section this is
+\[
+ \widehat\omega^2
+ \le 3\Delta_{\mathrm N}+(2g-2)\log|D_K|+C_g[K:\Q],
+\]
+and with a section it is the corresponding logarithmic inequality derived below.  The older Soul\'e rank-two extension/successive-minima program may be used as one possible strategy for proving such positivity, but its global Hermitian lift and strict norm-saving problems are \emph{route-specific}; they are not the bottleneck of the official Tan route.  This distinction is the main correction of the present re-audit.
+\end{abstract}
+
+\tableofcontents
+
+\section{Authority, constitution, and the source of the back-and-forth}
+
+\subsection{Authority of this report}
+This report supersedes the status statements in the five September 11 Tan--Soul\'e notes
+\begin{itemize}
+\item the first consolidated arithmetic-BMY note,
+\item the rank-three focused iteration,
+\item the Todd-bridge iteration,
+\item the logarithmic-cotangent iteration,
+\item the codifferent--Noether iteration,
+\end{itemize}
+whenever those notes disagree with the ledger in Section~\ref{sec:ledger}.  Earlier arithmetic Kodaira--Spencer, Deligne--Illusie, Frobenius--Witt, and Soul\'e-extension reports remain valid as records of their local calculations, but they are imported here only with the status explicitly assigned below.
+
+\subsection{The official Tan route}
+The official route is fixed as
+\[
+\boxed{
+\begin{gathered}
+\text{Tan's geometric log/orbifold Miyaoka calculation}\\
+\Downarrow\\
+\text{arithmetic Chern/Noether/codifferent and KS realization}\\
+\Downarrow\\
+\text{arithmetic coefficient-3 log/orbifold Miyaoka inequality}\\
+\Downarrow\\
+\text{Tan's ramification/root-stack limit and height inequality.}
+\end{gathered}}
+\tag{1.1}
+\]
+The rank-two Soul\'e extension plus arithmetic Bogomolov--Gieseker plus successive-minima program is a \emph{different route}.  It is quarantined in Section~\ref{sec:auxiliary}.  In particular, the old $4/3$ feedback obstruction, the Frey packet grade-assembly obstruction, and phase-adapted theta/transference problems are not blockers of (1.1).
+
+\subsection{Why the discussion oscillated}
+Three logically different layers were repeatedly conflated:
+\begin{enumerate}[label=\textbf{Layer \Alph*.}]
+\item \textbf{Existence/bookkeeping data:} a KS-type variation class, a conductor/radical carrier, arithmetic Chern classes, a base-canonical class, archimedean anomalies, and local quotient corrections.
+\item \textbf{A proof mechanism for positivity:} slope instability, a Hermitian extension, a Miyaoka modification, a jet torsor, a theta estimate, or some other device.
+\item \textbf{The actual target theorem:} a coefficient-$3$ arithmetic log/orbifold BMY inequality.
+\end{enumerate}
+An object in Layer A can be completely constructed while a particular Layer-B proof remains unavailable.  The recent answers repeatedly promoted a Layer-B implementation issue into ``the bottleneck'', and later rediscovered the Layer-A object.  The present audit locks the bottleneck at Layer C and treats Layer-B difficulties only as method-specific until a reduction is proved.
+
+\begin{audit}[Locked headline]
+For the direct Tan route, the principal wall is \emph{not} the construction of an arithmetic Kodaira--Spencer class, a radical line, a codifferent line, a rank-three carrier, or a global Soul\'e extension.  It is the coefficient-$3$ arithmetic logarithmic/orbifold Miyaoka positivity theorem stated in Section~\ref{sec:target}.
+\end{audit}
+
+\section{Tan's geometric kernel: the part that must be transported}
+\label{sec:tan}
+Let $f:S\to C$ be a relatively minimal semistable fibration of genus $g\ge2$, and let $E$ be a section.  Let $S^\#\to C$ be the stable model.  A singular point $q\in S^\#$ of type $A_{\nu-1}$ has a chain of $\nu-1$ exceptional $(-2)$-curves on the minimal resolution; we write $\nu=\mu_q+1$.
+
+\subsection{Miyaoka's local weight}
+In the form used by Tan, the quotient-singularity contribution is
+\[
+ m(A_{\nu-1})=3\nu-\frac3\nu
+ =3\left(\nu-\frac1\nu\right).
+\tag{2.1}
+\]
+For a normal-crossing divisor $D$ disjoint from the chosen ADE configurations, the geometric inequality has the form
+\[
+ \sum_q m(E_q)+3\chi_{\mathrm{top}}(D)
+ \le 3c_2(S)-(K_S+D)^2.
+\tag{2.2}
+\]
+This is the precise source of the coefficient $3$ in Tan's proof.  It is not the discriminant coefficient of an arbitrary rank-two vector bundle.
+
+\subsection{Section correction}
+If the image of $E$ passes through an $A_{\nu-1}$ point, the exceptional chain is cut into two subchains of types $A_{\nu'-1}$ and $A_{\nu''-1}$ with
+\[
+ \nu=\nu'+\nu''.
+\tag{2.3}
+\]
+The correction is therefore
+\begin{align}
+ \varepsilon_q
+ &=m(A_{\nu-1})-m(A_{\nu'-1})-m(A_{\nu''-1})\\
+ &=3\left(\frac1{\nu'}+\frac1{\nu''}-\frac1\nu\right).
+\tag{2.4}
+\end{align}
+No analytic or determinant saving is hidden in (2.4): it is already part of the local orbifold $c_2$ correction.
+
+\subsection{Ramified base change and the $e^{-2}$ term}
+Tan takes a degree-$d$ base change with uniform ramification index $e$ over the bad points.  The quantities scale as
+\[
+ K^2\mapsto dK^2,
+ \qquad
+ s\mapsto \frac de s,
+ \qquad
+ \nu\mapsto e\nu,
+ \qquad
+ \varepsilon\mapsto \frac d{e^2}\varepsilon.
+\tag{2.5}
+\]
+Indeed the reciprocal piece satisfies
+\[
+ \frac de\,\frac3{e\nu}=\frac{3d}{e^2\nu}.
+\tag{2.6}
+\]
+The limiting argument then removes these reciprocal terms and yields the semistable height inequality
+\[
+ h_K(P)\le (2g-1)(d(P)+s)-K_{S/C}^2,
+\tag{2.7}
+\]
+with strictness when singular fibres occur.
+
+\begin{audit}
+The geometric part we must transport is therefore completely specific: a log/orbifold coefficient-$3$ Chern inequality plus the local quotient correction (2.1).  The later ramification algebra is elementary once this input is available.
+\end{audit}
+
+\section{The local quotient correction has already been reconstructed}
+\label{sec:localorb}
+The recent Todd-bridge calculation contained one correct identity and one overclaim.  We retain the identity and discard the overclaim.
+
+\subsection{The cyclic sum}
+Let $\zeta_\nu$ be a primitive $\nu$-th root of unity and put
+\[
+ \tau_\nu
+ =\frac1\nu\sum_{k=1}^{\nu-1}
+   \frac1{(1-\zeta_\nu^k)(1-\zeta_\nu^{-k})}.
+\tag{3.1}
+\]
+Since
+\[
+ (1-e^{2\pi i k/\nu})(1-e^{-2\pi i k/\nu})
+ =4\sin^2\frac{\pi k}{\nu},
+\]
+and
+\[
+ \sum_{k=1}^{\nu-1}\csc^2\frac{\pi k}{\nu}
+ =\frac{\nu^2-1}{3},
+\]
+we obtain
+\[
+ \boxed{\tau_\nu=\frac1{12}\left(\nu-\frac1\nu\right).}
+\tag{3.2}
+\]
+Hence
+\[
+ 36\tau_\nu=3\left(\nu-\frac1\nu\right)=m(A_{\nu-1}).
+\tag{3.3}
+\]
+The equality is useful as a finite character-sum model of the quotient defect.
+
+\begin{warning}
+We have \emph{not} proved that $\tau_\nu$ is itself the localized contribution of a Hodge determinant line.  That interpretation was asserted too early in the Todd-bridge iteration and is retracted.  What is proved and needed here is only the local orbifold defect (3.3).
+\end{warning}
+
+\subsection{Orbifold interpretation}
+The exceptional chain over an $A_{\nu-1}$ quotient has Euler contribution $\nu$, while the quotient point contributes orbifold mass $1/\nu$.  Thus the $c_2$ defect is
+\[
+ q_\nu:=\nu-\frac1\nu=12\tau_\nu,
+\tag{3.4}
+\]
+and Tan's Miyaoka weight is $3q_\nu$.  The section correction (2.4) and ramified scaling (2.6) are immediate consequences.
+
+\begin{audit}
+The reciprocal $-3/\nu$ term is not missing and must never again be assigned to an archimedean norm-saving problem.  It is an intrinsic tame orbifold correction.
+\end{audit}
+
+\section{Arithmetic variation: what is already available}
+\label{sec:KS}
+The statement ``the arithmetic Kodaira--Spencer class is missing'' is obsolete.
+
+\subsection{Prime-local Deligne--Illusie/total-$p$ extension}
+For a smooth $W_2(k)$-model at a finite place $v\mid p$, total $p$-differentials give an exact sequence on the special fibre
+\[
+ 0\longrightarrow \cO_{X_v}
+ \longrightarrow \Omega_X^{1,\mathrm{tot}}
+ \longrightarrow F_v^*\Omega^1_{X_v}
+ \longrightarrow0,
+\tag{4.1}
+\]
+whose extension class is the Deligne--Illusie arithmetic Kodaira--Spencer class
+\[
+ \kappa_v^{\mathrm{DI}}
+ \in H^1(X_v,F_v^*T_{X_v}).
+\tag{4.2}
+\]
+The connecting homomorphism is the corresponding arithmetic Gauss--Manin cup product.  Logarithmic variants give the correct coefficient space near marked/boundary points.
+
+\subsection{Support saturation at a node}
+At an unramified DVR $R=W(k)$ with Frobenius lift $\Phi$, write
+\[
+ \delta(a)=\frac{\Phi(a)-a^p}{p}.
+\]
+For a smoothing parameter $t=p^m u$ with $u\in R^\times$ and $m>0$,
+\[
+ \frac{\delta(t)}t
+ =p^{-1}\left(\frac{\Phi(u)}u-p^{m(p-1)}u^{p-1}\right),
+\tag{4.3}
+\]
+so
+\[
+ \operatorname{ord}_p\frac{\delta(t)}t=-1
+\tag{4.4}
+\]
+independently of $m$.  The fractional saturation line
+\[
+ \mathcal A_\delta(t):=(t,\delta(t))t^{-1}
+\tag{4.5}
+\]
+therefore satisfies
+\[
+ \boxed{
+ \mathcal A_\delta(t)=
+ \begin{cases}
+ R,&v(t)=0,\\
+ p^{-1}R,&v(t)>0.
+ \end{cases}}
+\tag{4.6}
+\]
+For several nodes over the same prime, taking the sum of these fractional modules still gives $p^{-1}R$; one does not tensor one denominator per node.  Thus the finite support is already radical-sensitive.
+
+\subsection{Primitive nodal residue}
+For $xy=t$, the two branchwise Frobenius lifts have first Frobenius-linear transition proportional to
+\[
+ -\frac{\delta(t)}{t^p}\theta_F,
+\]
+where
+\[
+ \theta_F(x)=x^p,\qquad \theta_F(y)=-y^p.
+\]
+After the normalization $pt^{p-1}$, the residue
+\[
+ \rho_t=-\overline{\frac{p\delta(t)}t}\,\theta_F
+\tag{4.7}
+\]
+is regular, nonzero, and independent of the thickness up to a unit.
+
+\begin{remark}[A remaining local refinement is not the main wall]
+Earlier reports correctly note that a full all-orders logarithmic lifted $p$-jet torsor across a semistable node was not constructed there.  This may become necessary in one implementation of an arithmetic Miyaoka proof.  It is not, however, an independent prerequisite for the direct Tan route: the variation direction, the reduced denominator, and the primitive boundary datum needed to formulate the positivity problem are already present.  If a proof of the coefficient-$3$ theorem requires a stronger global object, that construction belongs inside that proof rather than being promoted to a separate project bottleneck.
+\end{remark}
+
+\begin{audit}
+Arithmetic variation and radical truncation are frozen inputs.  They are not to be rediscovered in future iterations.
+\end{audit}
+
+\section{The arithmetic base direction: codifferent rather than ordinary cotangent}
+\label{sec:codifferent}
+Let
+\[
+ B=\operatorname{Spec}\OK,
+ \qquad
+ \kappa_B:=\omega_{B/\mathbf Z}
+ =\operatorname{Hom}_{\mathbf Z}(\OK,\mathbf Z)
+ =\D_{K/\Q}^{-1}.
+\tag{5.1}
+\]
+Equip $\kappa_B$ at an embedding $\sigma:K\hookrightarrow\C$ with the tautological norm $\|x\|_\sigma=|\sigma(x)|$.
+
+\begin{proposition}[Degree of the arithmetic base-canonical line]
+With this metric,
+\[
+ \boxed{\degAr\bar\kappa_B=\log|D_K|.}
+\tag{5.2}
+\]
+\end{proposition}
+
+\begin{proof}
+Choose $0\ne s\in K$ as a rational section of $\D^{-1}$.  Its finite divisor on $\D^{-1}$ has degree
+\[
+ \log N(\D)+\sum_{v<\infty}\operatorname{ord}_v(s)\log Nv,
+\]
+where $N(\D)=|D_K|$.  The archimedean contribution is
+$-\sum_\sigma\log|\sigma(s)|$.  The product formula cancels the two terms involving $s$, leaving $\log|D_K|$.
+\end{proof}
+
+This fixes another previous oscillation.  The ordinary algebraic module $\Omega^1_{K/\Q}$ vanishes because $K/\Q$ is algebraic; nevertheless, the codifferent gives the correct \emph{intersection-theoretic} base-canonical degree, while Section~\ref{sec:KS} supplies the arithmetic variation direction.  These are complementary roles.
+
+\section{Gillet--Soul\'e and the finite arithmetic Chern package}
+\label{sec:GS}
+Let $f:X\to B$ be a regular semistable arithmetic surface of genus $g\ge2$, and let $Z$ denote the zero-dimensional nodal scheme on the regular model.  Put
+\[
+ a:=\wh c_1(\bar\omega_{X/B}),
+ \qquad
+ b:=\wh c_1(f^*\bar\kappa_B).
+\]
+In the arithmetic Hermitian $K$-group consider the virtual rank-two class
+\[
+ \boxed{
+ \mathbb T_{\mathrm{fin}}
+ = [\bar\omega_{X/B}]+[f^*\bar\kappa_B]-[\cO_Z].}
+\tag{6.1}
+\]
+Gillet--Soul\'e's formalism gives a well-defined Chern character for this class, with Bott--Chern correction whenever an exact-sequence presentation with non-orthogonal metrics is used.
+
+\subsection{First and second Chern classes}
+Because $\operatorname{ch}_2(\cO_Z)=[Z]$ and
+\[
+ \operatorname{ch}_2(\mathbb T_{\mathrm{fin}})
+ =\frac{a^2+b^2}{2}-[Z],
+\]
+we have
+\[
+ \wh c_1(\mathbb T_{\mathrm{fin}})=a+b,
+\qquad
+ \wh c_2(\mathbb T_{\mathrm{fin}})=ab+[Z].
+\tag{6.2}
+\]
+Since $b^2=0$ and $\deg_K\omega=2g-2$,
+\[
+ \degAr(ab)=(2g-2)\dK,
+ \qquad \dK:=\log|D_K|.
+\tag{6.3}
+\]
+Writing
+\[
+ \Delta_{\mathrm{fin}}
+ :=\sum_{v<\infty}\delta_v\log Nv
+ =\degAr[Z],
+\tag{6.4}
+\]
+we obtain
+\[
+ \boxed{
+ C_{1,\mathrm{fin}}^2
+ =\widehat\omega^2+2(2g-2)\dK,}
+\tag{6.5}
+\]
+\[
+ \boxed{
+ C_{2,\mathrm{fin}}
+ =\Delta_{\mathrm{fin}}+(2g-2)\dK.}
+\tag{6.6}
+\]
+
+\begin{audit}
+The arithmetic characteristic-class receptacle is already present.  It is not the missing positivity theorem.  In particular, proposing yet another rank-two or rank-three bundle merely to obtain Chern classes is unnecessary.
+\end{audit}
+
+\section{The archimedean completion: Noether anomaly, not nodal Bott--Chern}
+\label{sec:noether}
+The finite class (6.1) cannot manufacture the archimedean Faltings delta invariant: $Z$ has no complex points and $f^*\bar\kappa_B$ has zero curvature on each complex fibre.  The missing contribution comes from the arithmetic Noether formula.
+
+Let
+\[
+ \Delta_\infty^0
+ :=\sum_{\sigma:K\hookrightarrow\C}\delta^0(X_\sigma),
+ \qquad
+ \DeltaN:=\Delta_{\mathrm{fin}}+\Delta_\infty^0.
+\tag{7.1}
+\]
+With the normalization $\delta^0$ for which Noether is exact,
+\[
+ \boxed{
+ 12\degAr\bar\lambda
+ =\widehat\omega^2+\DeltaN.}
+\tag{7.2}
+\]
+Changing to another conventional normalization changes the right-hand side only by a genus-dependent multiple of $[K:\Q]$.
+
+We therefore define the Noether-completed numerical second Chern number by
+\[
+ \boxed{
+ C_2:=\DeltaN+(2g-2)\dK,}
+\tag{7.3}
+\]
+while
+\[
+ \boxed{
+ C_1^2:=\widehat\omega^2+2(2g-2)\dK.}
+\tag{7.4}
+\]
+
+\begin{corollary}[Parshin normalization is forced]
+The coefficient-$3$ inequality
+\[
+ C_1^2\le3C_2+C_g[K:\Q]
+\tag{7.5}
+\]
+is equivalent to
+\[
+ \boxed{
+ \widehat\omega^2
+ \le3\DeltaN+(2g-2)\log|D_K|+C_g[K:\Q].}
+\tag{7.6}
+\]
+\end{corollary}
+
+Thus the discriminant coefficient is not guessed from analogy; it is forced by the codifferent and the coefficient $3$.
+
+\section{Adding a section: the arithmetic Tan master inequality}
+\label{sec:section}
+Let $H\subset X$ be a section with its canonical Arakelov metric and put
+\[
+ h:=\bar\omega\cdot\bar H.
+\tag{8.1}
+\]
+Arithmetic adjunction gives
+\[
+ (\bar\omega+\bar H)\cdot\bar H=0,
+ \qquad
+ \bar H^2=-h.
+\tag{8.2}
+\]
+Also
+\[
+ f^*\bar\kappa_B\cdot\bar H=\dK.
+\tag{8.3}
+\]
+Consequently the logarithmic first Chern square is
+\[
+ \boxed{
+ C_{1,\log}^2(H)
+ =\widehat\omega^2+h+(4g-2)\dK.}
+\tag{8.4}
+\]
+
+At a tame $A_{\nu-1}$ quotient point define
+\[
+ q_\nu=\nu-\frac1\nu.
+\]
+If $H$ avoids the quotient point, its local orbifold subtraction is $q_\nu$; if it passes through and splits the chain as $\nu=\nu'+\nu''$, the subtraction is $q_{\nu'}+q_{\nu''}$.  Set
+\[
+ Q(H)=\sum_{v<\infty}q_v(H)\log Nv.
+\tag{8.5}
+\]
+Then the Noether-completed logarithmic orbifold second Chern number is
+\[
+ \boxed{
+ C_{2,\log}^{\mathrm{orb}}(H)
+ =\DeltaN+(2g-1)\dK-Q(H).}
+\tag{8.6}
+\]
+
+If the arithmetic coefficient-$3$ log-Miyaoka inequality
+\[
+ C_{1,\log}^2(H)
+ \le3C_{2,\log}^{\mathrm{orb}}(H)+C_g[K:\Q]
+\tag{8.7}
+\]
+holds, then direct subtraction yields
+\[
+ \boxed{
+ h
+ \le
+ 3\DeltaN-\widehat\omega^2
+ +(2g-1)\dK
+ -3Q(H)+C_g[K:\Q].}
+\tag{8.8}
+\]
+At a tame $A_{\nu-1}$ place avoided by the section, the regular contribution $3\nu$ becomes
+\[
+ 3\nu-3q_\nu=\frac3\nu.
+\tag{8.9}
+\]
+If the section meets the singular point, it becomes
+\[
+ 3\nu-3q_{\nu'}-3q_{\nu''}
+ =3\left(\frac1{\nu'}+\frac1{\nu''}\right).
+\tag{8.10}
+\]
+These are exactly the reciprocal terms needed before Tan's ramification limit.
+
+\section{The unique principal wall}
+\label{sec:target}
+We can now state the direct Tan problem without referring to any provisional carrier.
+
+\begin{theorem}[Arithmetic logarithmic/orbifold Miyaoka target --- open]
+Let $X/\OK$ be a regular semistable arithmetic surface of genus $g\ge2$.  With the codifferent, Noether completion, arithmetic KS/DI variation packet, and tame orbifold correction normalized as above, there should exist a constant $C_g$ depending only on $g$ such that for every section $H$,
+\[
+ \boxed{
+ C_{1,\log}^2(H)
+ \le3C_{2,\log}^{\mathrm{orb}}(H)+C_g[K:\Q].}
+\tag{9.1}
+\]
+Equivalently,
+\[
+ \boxed{
+ h
+ \le
+ 3\DeltaN-\widehat\omega^2
+ +(2g-1)\log|D_K|
+ -3Q(H)+C_g[K:\Q].}
+\tag{9.2}
+\]
+Without $H$ the corresponding statement is (7.6).
+\end{theorem}
+
+It is useful to package the missing positivity into one scalar defect:
+\[
+ \mathcal M_{\mathrm{ar}}(X,H)
+ :=3C_{2,\log}^{\mathrm{orb}}(H)-C_{1,\log}^2(H).
+\tag{9.3}
+\]
+The theorem asks for
+\[
+ \boxed{
+ \mathcal M_{\mathrm{ar}}(X,H)\ge -C_g[K:\Q].}
+\tag{9.4}
+\]
+This is the locked bottleneck.  Future iterations should not replace (9.4) by the name of whichever proof device is currently being tried.
+
+\subsection{Why this is genuinely stronger than ordinary arithmetic BG}
+For an arbitrary rank-two Hermitian sheaf $E$, the standard arithmetic Bogomolov discriminant has
+\[
+ \Delta(E)=-\widehat c_1(E)^2+4\widehat c_2(E).
+\tag{9.5}
+\]
+Hence ordinary arithmetic BG gives coefficient $4$, not $3$.  Quantitative refinements of the destabilizing subsheaf improve control of the unstable direction but do not replace $4$ by $3$.  The desired theorem is therefore a \emph{cotangent/logarithmic/orbifold-specific positivity statement}, just as in Tan's geometric argument.
+
+\begin{audit}
+This is the only theorem currently allowed to be called ``the principal bottleneck'' of the direct Tan route.
+\end{audit}
+
+\section{Hostile audit of every recently advertised blocker}
+\label{sec:blockeraudit}
+\small
+\begin{longtable}{P{0.28\textwidth}P{0.17\textwidth}P{0.46\textwidth}}
+\toprule
+Advertised issue & Status & Re-audited conclusion\\
+\midrule
+\endhead
+``No arithmetic Kodaira--Spencer class'' & \RET & Prime-local DI/total-$p$ extension and Gauss--Manin map already exist.  Ordinary fixed-coefficient KS is zero, but that is not the same statement.\\
+``No reduced-support/radical carrier'' & \RET & The saturation line $(t,\delta t)t^{-1}$ is $p^{-1}R$ at every bad unramified place, independent of thickness; several nodes over one prime still count once.\\
+``Need a rank-three Serre/Higgs carrier'' & \RET & This was an attempted way of manufacturing coefficient $3$.  It is unnecessary once the problem is recognized as cotangent-specific positivity.\\
+``Need a norm source for $-3/\nu$'' & \RET & The reciprocal term is the intrinsic orbifold defect $3(\nu-1/\nu)$ and its section splitting.\\
+``$\tau_\nu$ is a localized Hodge determinant correction'' & \RETRACT & The character sum identity is correct; the determinant interpretation was not proved and is not needed.\\
+``Codifferent/base direction is missing'' & \RET & $\bar\kappa_B=\overline{\D^{-1}}$ has arithmetic degree $\log|D_K|$ and supplies the base-canonical intersection term.\\
+``Faltings delta must come from nodal Bott--Chern'' & \RET & False division of labor.  The finite node is algebraic; the archimedean delta term comes from arithmetic Noether/analytic torsion.\\
+``Semistability itself is the wall'' & \RET & In the old extension route qualitative semistability can be imposed in a full congruence coset.  Its quantitative cost merges with that route's metric problem.  The direct Tan theorem is not formulated as an arbitrary rank-two semistability problem.\\
+``Global adelic/Hermitian DI lift with strict norm saving is the unique blocker'' & \ROUTE & This is the missing quantitative theorem of the \emph{old Soul\'e extension converter}.  It is one possible route to positivity, not the logically unique missing step of the direct Tan program.\\
+``Full logarithmic all-orders $p$-jet torsor at every node'' & \ROUTE & Not completed in the earlier local notes.  It may be needed by a specific proof of (9.1), but the local variation, radical denominator, and primitive residue are already known.\\
+Coefficient-$3$ arithmetic log/orbifold Miyaoka & \OPEN & Principal theorem.  Everything downstream is conditional on this positivity.\\
+Wild/small-prime normalization & \OPEN & Secondary technical ledger.  It must be controlled by discriminant/stack error terms, but it is not presently the conceptual coefficient-$3$ wall.\\
+\bottomrule
+\end{longtable}
+\normalsize
+
+\section{Where the older Soul\'e extension route fits --- and where it does not}
+\label{sec:auxiliary}
+The older arithmetic-cohomology program studied classes
+\[
+ e_r\in H^1(X,\omega^{-r})
+\]
+and rank-two extensions
+\[
+ 0\to\cO_X\to E_{e_r}\to\omega^r\to0.
+\tag{11.1}
+\]
+For a semistable generic extension, Soul\'e/Moriwaki gives a bound of the schematic form
+\[
+ \widehat\omega^2
+ \le \frac{4(g-1)[K:\Q]}{r}\log\|e_r\|+O(r^{-2})
+\tag{11.2}
+\]
+plus finite Chern terms.  The DI packet, radical saturation, and arithmetic RR then lead to a precise question: can one choose a global representative with an archimedean norm strictly smaller than the generic covolume scale?  A generic geometry-of-numbers lift is circular because arithmetic RR feeds back the same leading $\widehat\omega^2$.
+
+That is a real and difficult problem.  But it belongs to the implication
+\[
+ \boxed{
+ \text{special small Soul\'e extension}
+ \Longrightarrow
+ \text{an arithmetic upper bound}.}
+\tag{11.3}
+\]
+No proof has been given that the direct coefficient-$3$ theorem (9.1) is \emph{equivalent} to this particular rank-two lifting problem.  Therefore strict norm saving must be recorded as a candidate proof mechanism, not as the official Tan bottleneck.
+
+\subsection{Why this distinction matters}
+If tomorrow a direct arithmetic Miyaoka argument based on projectivized cotangent geometry, currents, a Higgs complex, or a 2D arithmetic-cohomology positivity theorem proves (9.1), the Soul\'e norm-saving problem can remain open and the Tan route still succeeds.  Conversely, if a Soul\'e extension theorem with sufficient saving implies (9.1), that reduction must be proved explicitly and may then be promoted into the main chain.
+
+\begin{warning}
+The Frey genus-three packet, cross-prime grade assembly, partial successive minima, and phase-adapted theta estimates belong to an even more specialized branch.  They are not imported into the direct Tan ledger.
+\end{warning}
+
+\section{Tame root stacks and ramified covers: implementation, not positivity}
+Tan's geometric proof sends the ramification index $e\to\infty$.  Over number fields, uncontrolled towers would introduce new field discriminants.  A tame order-$e$ root stack at a fixed bad place is a cleaner bookkeeping device.
+
+Locally an atlas has $s^e=\pi$.  An $A_{\nu-1}$ thickness becomes $e\nu$ on the atlas.  After dividing by atlas degree $e$, the residual reciprocal term is
+\[
+ \frac1e\frac3{e\nu}=\frac3{e^2\nu},
+\tag{12.1}
+\]
+while the log canonical degree acquires the expected orbifold Hurwitz term
+\[
+ \left(1-\frac1e\right)\log Nv.
+\tag{12.2}
+\]
+Thus the tame root-stack picture reproduces Tan's two characteristic scalings.  It does not prove the coefficient-$3$ inequality; it only supplies a controlled way to run the limiting algebra once positivity is known.
+
+\section{Wild primes, ramification, and normalization errors}
+The preceding formulas are cleanest in the tame/unramified semistable situation.  A complete theorem must address:
+\begin{itemize}
+\item residue characteristics dividing stabilizer orders;
+\item wild semistable reduction and nonsplit nodes;
+\item compatibility of the codifferent with stacky base change;
+\item the normalization change between $\delta$ and $\delta^0$;
+\item possible additive constants $C_g[K:\Q]$.
+\end{itemize}
+These are real.  They should be quarantined into the error term until a local calculation shows that one of them changes the coefficient of $\widehat\omega^2$, $\DeltaN$, or $\log|D_K|$.  At present none has been shown to do so.
+
+\section{The next iteration: one task only}
+\label{sec:next}
+The next iteration should not construct another carrier.  It should reconstruct the geometric proof of (2.2) at the exact level Tan uses and identify the one positivity mechanism that produces coefficient $3$.
+
+The workflow is fixed:
+\begin{enumerate}
+\item Starting from Miyaoka's quotient-singularity inequality, rederive (2.2) without treating ``Miyaoka'' as a black box.  Track exactly where nefness, semipositivity, logarithmic differentials, projectivization, or symmetric powers enter.
+\item Express that exact positivity step in a form that only uses structures already present in the arithmetic package: Gillet--Soul\'e classes, codifferent, Noether metric anomaly, and the DI/KS variation packet.
+\item Attempt the arithmetic analogue directly.  If a stronger all-orders logarithmic torsor or a global Hermitian comparison is required at a specific line of the proof, introduce it there and state exactly what it must prove.
+\item Accept progress only when it yields a lower bound for the scalar defect $\mathcal M_{\mathrm{ar}}(X,H)$ in (9.3).  A new class, determinant identity, or local residue is not by itself progress on the locked wall.
+\end{enumerate}
+
+\begin{audit}[Pass/fail criterion for the next round]
+A successful next round must produce either
+\[
+ \mathcal M_{\mathrm{ar}}(X,H)\ge -C_g[K:\Q]
+\]
+under explicit hypotheses, or a strictly weaker intermediate inequality whose deficit from coefficient $3$ is explicitly quantified.  Merely renaming the missing input is a failed iteration.
+\end{audit}
+
+\section{Locked theorem ledger}
+\label{sec:ledger}
+\small
+\begin{longtable}{P{0.31\textwidth}P{0.16\textwidth}P{0.44\textwidth}}
+\toprule
+Component & Status & Exact conclusion\\
+\midrule
+\endhead
+Tan's semistable height reduction & \EST & Miyaoka quotient correction plus uniform ramified base change yields (2.7).\\
+Tame $A_{\nu-1}$ defect & \EST & Orbifold defect $q_\nu=\nu-\nu^{-1}$; Miyaoka weight is $3q_\nu$.\\
+Section splitting correction & \EST & The correction is $3(1/\nu'+1/\nu''-1/\nu)$.\\
+$e^{-2}$ ramification scaling & \EST & Reciprocal term scales as $3d/(e^2\nu)$.\\
+Prime-local arithmetic KS/DI class & \EST & Total-$p$ exact sequence and arithmetic Gauss--Manin map exist.\\
+Finite multiplicity-to-radical line & \EST & $(t,\delta t)t^{-1}=p^{-1}R$ at a bad unramified place, independent of thickness.\\
+Primitive nodal Frobenius residue & \DER & The normalized residue $-\overline{p\delta(t)/t}\,\theta_F$ is nonzero and thickness-independent up to a unit.\\
+Codifferent base line & \EST & Its arithmetic degree is exactly $\log|D_K|$.\\
+Gillet--Soul\'e Chern/Bott--Chern receptacle & \EST & Virtual Hermitian classes and exact-sequence anomalies are available with fixed signs.\\
+Finite Chern package & \DER & Equations (6.5)--(6.6).\\
+Noether archimedean completion & \EST & Equation (7.2); archimedean delta is a separate analytic-torsion/Noether term.\\
+Parshin-normalized numerical target & \DER & Coefficient $3$ is equivalent to (7.6), up to $C_g[K:\Q]$.\\
+Arithmetic section/log target & \DER & Equation (8.8), conditional only on coefficient-$3$ positivity.\\
+Ordinary rank-two arithmetic BG & \EST & Gives coefficient $4$; insufficient by itself for Tan.\\
+Strict adelic norm saving in Soul\'e converter & \ROUTE & Open and difficult, but not logically identical to the direct Tan wall.\\
+Full all-orders logarithmic nodal jet torsor & \ROUTE & Partial/open in earlier notes; needed only if a selected positivity proof requires it.\\
+Arithmetic log/orbifold Miyaoka coefficient $3$ & \OPEN & Principal wall; equation (9.1).\\
+Tame root-stack limiting algebra & \DER & Reproduces $e^{-2}$ reciprocal and $(1-e^{-1})$ Hurwitz scalings once positivity is granted.\\
+Wild/small-prime local normalization & \OPEN & Secondary technical ledger to be absorbed into explicit discriminant/constant terms.\\
+\bottomrule
+\end{longtable}
+\normalsize
+
+\section{Corrections to the September sequence}
+For future reference, the September iterations should be read with the following supersession rules.
+
+\begin{enumerate}
+\item \textbf{Initial consolidation.}  Its separation of Tan from the old Soul\'e branch remains authoritative.  Its broad ``coefficient-$3$ positivity'' diagnosis was directionally correct.
+\item \textbf{Focused rank-three iteration.}  The local length calculation is useful, but the proposal to obtain the reciprocal term from a rank-three norm is retired.
+\item \textbf{Todd-bridge iteration.}  The cyclic identity (3.2) survives.  The claim that it had already been localized in a determinant line is retracted.
+\item \textbf{Log-cotangent iteration.}  The exact geometric cotangent sequence and log/orbifold interpretation survive.  Its statement that the arithmetic KS direction was absent is superseded by Section~\ref{sec:KS}.
+\item \textbf{Codifferent--Noether iteration.}  The codifferent degree, numerical Chern package, Noether anomaly separation, and master formula survive.  Its claim that one must now construct a new ``positivity carrier'' is too strong: the existing KS/DI packet is the variation input.  What is missing is the positivity theorem for the assembled package.
+\item \textbf{Subsequent ``strict adelic lift'' answer.}  This is retained only as the status of the older Soul\'e-extension proof strategy, not as the official Tan bottleneck.
+\end{enumerate}
+
+\section{Conclusion}
+After merging the discussions, the situation is not a list of six blockers.  The project has accumulated a substantial amount of correct infrastructure:
+\[
+\boxed{
+\begin{gathered}
+\text{Tan local quotient algebra and ramification scaling}\\
++\ \text{arithmetic KS/DI variation and radical saturation}\\
++\ \text{codifferent base degree and Gillet--Soul\'e Chern theory}\\
++\ \text{Noether/Faltings archimedean completion}.
+\end{gathered}}
+\tag{16.1}
+\]
+These data determine the exact arithmetic BMY defect that must be controlled.  The remaining principal problem is
+\[
+\boxed{
+3C_{2,\log}^{\mathrm{orb}}(H)-C_{1,\log}^2(H)
+\ \ge\ -C_g[K:\Q].}
+\tag{16.2}
+\]
+Everything else currently discussed is either a local refinement, a normalization issue, or a candidate proof strategy for (16.2).
+
+This is the point at which the project should stop moving the goalposts.  The next work should attack the geometric source of the coefficient $3$ and translate that positivity into the already existing arithmetic package.  If that translation fails, the failure must be stated as an explicit missing inequality inside the proof of (16.2), rather than as another newly named ``missing object.''
+
+\begin{thebibliography}{99}
+\small
+\bibitem{Tan}
+S.-L. Tan, \emph{Height inequality of algebraic points on curves over functional fields}, arXiv:alg-geom/9502011.
+
+\bibitem{Miyaoka}
+Y. Miyaoka, \emph{The maximal number of quotient singularities on surfaces with given numerical invariants}, Math. Ann. 268 (1984), 159--171.
+
+\bibitem{Parshin}
+A. N. Parshin, \emph{On the application of ramified coverings in the theory of Diophantine equations}, Math. USSR-Sb. 66 (1990), 249--264.
+
+\bibitem{GSI}
+H. Gillet and C. Soul\'e, \emph{Characteristic classes for algebraic vector bundles with Hermitian metric, I}, Ann. of Math. 131 (1990), 163--203.
+
+\bibitem{GSII}
+H. Gillet and C. Soul\'e, \emph{Characteristic classes for algebraic vector bundles with Hermitian metric, II}, Ann. of Math. 131 (1990), 205--238.
+
+\bibitem{Moriwaki}
+A. Moriwaki, \emph{Inequality of Bogomolov--Gieseker type on arithmetic surfaces}, Duke Math. J. 74 (1994), 713--761.
+
+\bibitem{Naumann}
+N. Naumann, \emph{A quantitative sharpening of Moriwaki's arithmetic Bogomolov inequality}, Math. Res. Lett. 12 (2005), 877--884.
+
+\bibitem{SouleExt}
+C. Soul\'e, \emph{Semi-stable extensions on arithmetic surfaces}, Adv. Stud. Pure Math. 45 (2006), 283--295.
+
+\bibitem{DI}
+T. Dupuy and D. Zureick-Brown, \emph{Deligne--Illusie classes as arithmetic Kodaira--Spencer classes}, J. Th\'eor. Nombres Bordeaux 31 (2019), 371--383.
+
+\bibitem{TotalP}
+T. Dupuy, E. Katz, J. Rabinoff, and D. Zureick-Brown, \emph{Total $p$-differentials on schemes over $\mathbf Z/p^2$}, J. Algebra 524 (2019), 110--123.
+
+\bibitem{Morrow}
+M. Morrow, \emph{An explicit approach to residues on and dualizing sheaves of arithmetic surfaces}, New York J. Math. 16 (2010), 575--627.
+
+\bibitem{FaltingsDeg}
+G. Faltings, \emph{Arakelov geometry on degenerating curves}, J. Reine Angew. Math. 771 (2021), 65--84.
+
+\bibitem{Wilms}
+R. Wilms, \emph{The delta invariant in Arakelov geometry}, Ph.D. thesis, Bonn, 2016.
+\end{thebibliography}
+
+\end{document}

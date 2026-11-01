@@ -1,0 +1,817 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+\usepackage{booktabs}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{warning}[theorem]{Warning}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\wh}{\widehat}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\om}{\omega}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\Td}{\operatorname{Td}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\degAr}{\widehat{\deg}}
+
+\title{Tan--Soul\'e Arithmetic BMY Route\\
+Hostile Correction and the Log-Cotangent Reduction}
+\author{Working audit --- 11 September 2026}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This iteration does two things and deliberately does not do anything broader.
+First, it audits the previous ``Todd bridge'' and retracts one overstatement: the
+cyclic fixed-point sum
+\[
+ \tau_\nu=\frac1{12}\Bigl(\nu-\frac1\nu\Bigr)
+\]
+is correct, but we had not proved that it is a local contribution to the Hodge
+determinant line.  What is actually proved is that $12\tau_\nu$ is the local
+orbifold second-Chern defect of an $A_{\nu-1}$ quotient.  That is exactly the
+quantity used by Miyaoka and Tan, and no determinant-line interpretation is
+needed.
+
+Second, we reconstruct Tan's calculation at the level of the logarithmic
+cotangent bundle.  The elementary exact sequence at a semistable node shows
+that the whole calculation is the inequality
+\[
+ c_1\bigl(\Omega^1(\log D)\bigr)^2
+ \le 3c_2^{\rm orb}\bigl(\Omega^1(\log D)\bigr).
+\]
+This gives a precise arithmetic target in Gillet--Soul\'e language: construct an
+arithmetic logarithmic cotangent class with the same $\wh c_1,\wh c_2$
+identities, and prove a cotangent-specific arithmetic Miyaoka inequality with
+coefficient $3$.  Ordinary rank-two arithmetic Bogomolov--Gieseker gives only
+coefficient $4$, so Soul\'e's extension machinery by itself cannot close the
+argument.  Finally, we show that tame root stacks reproduce Tan's
+$e^{-1}/e^{-2}$ ramification bookkeeping without requiring global number-field
+extensions of unbounded ramification index.
+\end{abstract}
+
+\tableofcontents
+
+\section{Fixed scope and current verdict}
+
+The official route remains the Tan route:
+\[
+\boxed{\begin{gathered}
+\text{Tan's log/orbifold Miyaoka calculation}\\
+\Downarrow\\
+\text{arithmetic characteristic classes}\\
+\Downarrow\\
+\text{arithmetic log-Miyaoka with coefficient }3
+\end{gathered}}
+\]
+The older rank-two Serre-extension $+$ arithmetic Bogomolov--Gieseker $+$
+successive-minima program is not used as the proof engine here.
+
+The main conclusion of this iteration is sharper than in the preceding note.
+The local reciprocal term is no longer mysterious.  The real missing theorem
+is global:
+
+\begin{center}
+\fbox{\parbox{0.88\linewidth}{
+Construct the arithmetic analogue of the logarithmic cotangent object and
+prove for it a Miyaoka inequality with coefficient $3$, including the
+archimedean and mixed-characteristic corrections.  Generic arithmetic
+Bogomolov--Gieseker only yields coefficient $4$ and is therefore insufficient.
+}}
+\end{center}
+
+\section{Audit of the previous Todd-bridge claim}
+
+\subsection{The cyclic sum is correct}
+
+Let $\zeta=\zeta_\nu$ be a primitive $\nu$-th root of unity and put
+\[
+ \tau_\nu
+ =\frac1\nu\sum_{k=1}^{\nu-1}
+ \frac1{(1-\zeta^k)(1-\zeta^{-k})}.
+\]
+Since
+\[
+ (1-e^{i\theta})(1-e^{-i\theta})
+ =4\sin^2(\theta/2),
+\]
+we get
+\[
+ \tau_\nu
+ =\frac1{4\nu}\sum_{k=1}^{\nu-1}
+ \csc^2\!\left(\frac{\pi k}{\nu}\right).
+\]
+The elementary identity
+\[
+ \sum_{k=1}^{\nu-1}
+ \csc^2\!\left(\frac{\pi k}{\nu}\right)
+ =\frac{\nu^2-1}{3}
+\]
+therefore gives
+\begin{equation}
+ \boxed{
+ \tau_\nu=\frac1{12}\left(\nu-\frac1\nu\right).
+ }
+ \label{eq:tau}
+\end{equation}
+For completeness, the trigonometric identity follows by differentiating
+\[
+ \sum_{k=0}^{\nu-1}\cot\left(x+\frac{\pi k}{\nu}\right)
+ =\nu\cot(\nu x)
+\]
+and comparing the constant terms at $x=0$ after removing the $k=0$ pole.
+
+\subsection{The local quotient chart is also correct}
+
+Let $R$ be a DVR with uniformizer $\varpi$, and assume $\nu$ is invertible in
+the residue field.  On
+\[
+ A=R[[u,v]]/(uv-\varpi)
+\]
+let $\mu_\nu$ act by
+\[
+ u\longmapsto\zeta u,\qquad v\longmapsto\zeta^{-1}v.
+\]
+The invariant elements
+\[
+ x=u^\nu,\qquad y=v^\nu
+\]
+satisfy $xy=\varpi^\nu$, hence
+\[
+ A^{\mu_\nu}\simeq R[[x,y]]/(xy-\varpi^\nu).
+\]
+The coarse space has an $A_{\nu-1}$ rational double point.
+
+\subsection{What was not proved}
+
+The preceding note then promoted \eqref{eq:tau} to a local contribution to the
+Hodge determinant line.  That promotion was too fast.  The fixed-point
+denominator
+\[
+ \frac1{(1-\zeta^k)(1-\zeta^{-k})}
+\]
+is exactly what appears in equivariant localization, but identifying its sum
+with a specific local change of a metrized determinant line requires a full
+localization theorem with the determinant functor, the relative dualizing
+complex, and the chosen metric normalization all tracked simultaneously.  We
+did not prove that theorem.
+
+What \emph{is} already forced by the geometry is more useful for Tan's method.
+Let $E$ be the exceptional divisor of the minimal resolution of the
+$A_{\nu-1}$ point.  It is a chain of $\nu-1$ projective lines, hence
+\[
+ \chi_{\rm top}(E)=2(\nu-1)-(\nu-2)=\nu.
+\]
+The local orbifold Euler weight of the quotient point is $1/\nu$.  Therefore
+its resolution-to-orbifold defect is
+\begin{equation}
+ q_\nu:=\chi_{\rm top}(E)-\frac1\nu
+ =\nu-\frac1\nu
+ =12\tau_\nu.
+ \label{eq:qnu}
+\end{equation}
+This is exactly the defect appearing in Miyaoka's quotient-singularity
+inequality and in Tan's formula
+\[
+ m(A_{\nu-1})=3\left(\nu-\frac1\nu\right)=3q_\nu.
+\]
+Thus the Todd sum has a proved role: it is one twelfth of the local orbifold
+second-Chern defect.  No determinant-line interpretation is needed for the
+current route.
+
+\begin{warning}[Retraction]
+The numerical identity
+\[
+ 36\tau_\nu=3\left(\nu-\frac1\nu\right)
+\]
+is retained.  The statement that the left side has already been localized as a
+contribution to $\wh\lambda^{36}$ is withdrawn.  The line
+$\wh\lambda^{36}\otimes\langle\wh\om,\wh\om\rangle^{-4}$ is still a useful
+rewriting of $3\Delta-\wh\om^2$ through Noether, but the matching exponent
+$36$ is not by itself a localization theorem.
+\end{warning}
+
+\section{The geometric calculation in one exact sequence}
+
+We now reconstruct the part of Tan's argument that matters for transport to
+arithmetic geometry.
+
+\subsection{The semistable node}
+
+Let $f:S\to C$ be a semistable fibration of a smooth surface over a smooth
+curve.  Near a node choose regular parameters $x,y$ on $S$ and $t$ on $C$ so
+that
+\[
+ t=xy.
+\]
+Let $Z$ denote the critical locus, so locally $Z=(x,y)$.
+
+Write $\eta$ for the standard local generator of the relative dualizing sheaf:
+\[
+ \eta=\frac{dx}{x}=-\frac{dy}{y}.
+\]
+Define
+\[
+ q:\Omega^1_S\longrightarrow\om_{S/C},
+ \qquad dx\longmapsto x\eta,\qquad dy\longmapsto-y\eta.
+\]
+If $a\,dx+b\,dy$ lies in the kernel, then $ax=by$.  Since $x,y$ are coprime
+in the regular local ring, $a=cy$ and $b=cx$ for some $c$.  Hence the kernel
+is generated by
+\[
+ y\,dx+x\,dy=dt.
+\]
+The image is $(x,y)\om_{S/C}$ and the cokernel is $\cO_Z$.  Thus we obtain
+an exact sequence
+\begin{equation}
+ 0\longrightarrow f^*\Omega_C^1
+ \longrightarrow \Omega_S^1
+ \longrightarrow \om_{S/C}
+ \longrightarrow \cO_Z\longrightarrow0.
+ \label{eq:cotseq}
+\end{equation}
+This is the local algebraic skeleton of the whole Chern-number calculation.
+
+\subsection{Chern classes from the $K$-class}
+
+Put
+\[
+ \alpha=c_1(\om_{S/C}),\qquad
+ \beta=c_1(f^*\Omega_C^1).
+\]
+From \eqref{eq:cotseq}, in $K_0(S)$,
+\[
+ [\Omega_S^1]=[f^*\Omega_C^1]+[\om_{S/C}]-[\cO_Z].
+\]
+Since a codimension-two structure sheaf contributes
+$\ch_2(\cO_Z)=[Z]$, we have
+\[
+ \ch_1(\Omega_S^1)=\alpha+\beta,
+\qquad
+ \ch_2(\Omega_S^1)=\frac{\alpha^2}{2}
+ +\frac{\beta^2}{2}-[Z].
+\]
+For a rank-two class,
+\[
+ \ch_2=\frac12(c_1^2-2c_2),
+\]
+so
+\begin{equation}
+ \boxed{
+ c_1(\Omega_S^1)=\alpha+\beta,
+ \qquad
+ c_2(\Omega_S^1)=\alpha\beta+[Z].
+ }
+ \label{eq:c1c2ordinary}
+\end{equation}
+After integration, $\alpha\beta=(2g-2)(2g(C)-2)$ and $[Z]$ counts the nodes.
+Thus \eqref{eq:c1c2ordinary} recovers the familiar formulas
+\[
+ c_1(S)^2=K_{S/C}^2+2(2g-2)(2g(C)-2),
+\]
+\[
+ c_2(S)=e_f+(2g-2)(2g(C)-2).
+\]
+
+\subsection{Adding a horizontal divisor}
+
+Let $D\subset S$ be a smooth divisor meeting the singular fibres transversely.
+The logarithmic cotangent sequence is
+\[
+ 0\longrightarrow\Omega_S^1
+ \longrightarrow\Omega_S^1(\log D)
+ \longrightarrow\cO_D\longrightarrow0.
+\]
+From
+\[
+ 0\longrightarrow\cO_S(-D)\longrightarrow\cO_S
+ \longrightarrow\cO_D\longrightarrow0
+\]
+we obtain
+\[
+ \ch(\cO_D)=D-\frac{D^2}{2}
+\]
+through codimension two.  Therefore
+\begin{align*}
+ c_1\bigl(\Omega_S^1(\log D)\bigr)
+ &=\alpha+\beta+D,\\
+ c_2\bigl(\Omega_S^1(\log D)\bigr)
+ &=\alpha\beta+[Z]+(\alpha+\beta+D)D.
+\end{align*}
+By adjunction,
+\[
+ (K_S+D)D=2g(D)-2=-\chi_{\rm top}(D),
+\]
+so equivalently
+\begin{equation}
+ \boxed{
+ c_2\bigl(\Omega_S^1(\log D)\bigr)
+ =c_2(S)-\chi_{\rm top}(D).
+ }
+ \label{eq:logc2}
+\end{equation}
+
+\section{Tan's Miyaoka inequality is log-orbifold BMY}
+
+Miyaoka's inequality in the form used by Tan states that if $E_i$ are disjoint
+ADE configurations and $D$ is a reduced normal-crossing divisor disjoint from
+them, then
+\[
+ \sum_i m(E_i)+3\chi_{\rm top}(D)
+ \le 3c_2(S)-(K_S+D)^2.
+\]
+Using \eqref{eq:logc2}, this is exactly
+\begin{equation}
+ \boxed{
+ c_1\bigl(\Omega_S^1(\log D)\bigr)^2
+ \le 3\left(
+ c_2\bigl(\Omega_S^1(\log D)\bigr)
+ -\sum_i q(E_i)
+ \right),
+ }
+ \label{eq:logorbBMY}
+\end{equation}
+where
+\[
+ q(E_i)=\chi_{\rm top}(E_i)-\frac1{|G_i|}
+\]
+for the quotient group $G_i$.  For $A_{\nu-1}$,
+\[
+ q(E)=q_\nu=\nu-\frac1\nu,
+\]
+and \eqref{eq:logorbBMY} contributes precisely
+$3(\nu-1/\nu)$.
+
+\subsection{The section correction is automatic}
+
+Suppose the image of a section passes through the $A_{\nu-1}$ point and, on
+the resolution, meets one component of the exceptional chain.  Removing that
+component splits the chain into two chains of types
+$A_{\nu'-1}$ and $A_{\nu''-1}$ with
+\[
+ \nu=\nu'+\nu''.
+\]
+The orbifold defect used in \eqref{eq:logorbBMY} is then
+$q_{\nu'}+q_{\nu''}$ instead of $q_\nu$.  Hence
+\begin{align*}
+ 3\bigl(q_\nu-q_{\nu'}-q_{\nu''}\bigr)
+ &=3\left(
+ \frac1{\nu'}+\frac1{\nu''}-\frac1\nu
+ \right)\\
+ &=\varepsilon_q,
+\end{align*}
+which is exactly Tan's correction term.
+
+There is an even more transparent way to read this.  On the regular resolution,
+the local node contribution to $c_2$ is $\nu$.  Subtracting the orbifold defect
+gives
+\[
+ \nu-q_\nu=\frac1\nu.
+\]
+If the section meets the chain, the residual becomes
+\[
+ \nu-q_{\nu'}-q_{\nu''}
+ =\frac1{\nu'}+\frac1{\nu''}.
+\]
+Multiplication by $3$ gives respectively Tan's
+\[
+ \frac3\nu
+ \quad\text{and}\quad
+ \frac3\nu+\varepsilon_q.
+\]
+Thus the entire local part of Tan's equation (7) is a Chern-class identity for
+the log-orbifold cotangent bundle.
+
+\section{Why ordinary arithmetic Bogomolov--Gieseker cannot be the missing theorem}
+
+For a rank-two hermitian sheaf $E$ on an arithmetic surface, Moriwaki's
+arithmetic Bogomolov--Gieseker discriminant inequality has the numerical form
+\[
+ -\wh c_1(E)^2+4\wh c_2(E)\ge0,
+\]
+i.e.
+\begin{equation}
+ \wh c_1(E)^2\le4\wh c_2(E).
+ \label{eq:BG4}
+\end{equation}
+Soul\'e's semistable-extension method and Naumann's quantitative sharpening
+improve the control of destabilising subsheaves and extension classes, but they
+do not change the coefficient $4$ in \eqref{eq:BG4}.
+
+Tan needs the cotangent-specific inequality
+\begin{equation}
+ \wh c_1(\Omega_{\rm ar}^{\log})^2
+ \le3\wh c_2^{\rm orb}(\Omega_{\rm ar}^{\log}).
+ \label{eq:need3}
+\end{equation}
+Therefore the gap $4\to3$ is not Bott--Chern bookkeeping and is not a missing
+local reciprocal term.  It is the arithmetic analogue of Miyaoka's improvement
+from generic vector-bundle Bogomolov theory to the special geometry of the
+cotangent bundle.
+
+\begin{warning}[No-go for the retired branch]
+Any argument whose only positivity input is the ordinary rank-two arithmetic
+Bogomolov--Gieseker inequality can at best reproduce coefficient $4$.  Local
+$A_{\nu-1}$ corrections can change the $c_2$ term, but they do not alter this
+leading coefficient.  Hence the old rank-two extension/successive-minima route
+cannot simply be re-labelled as the Tan proof.
+\end{warning}
+
+\section{The arithmetic Chern-number package that would reproduce Tan}
+
+We now state the arithmetic target numerically before trying to construct the
+underlying hermitian complex.  This avoids hiding a metric normalization error
+inside notation.
+
+Let $B=\Spec\cO_K$ and let $\cX\to B$ be a regular semistable arithmetic
+surface with generic fibre of genus $g\ge2$.  Put
+\[
+ d_B:=\log|D_K|.
+\]
+Let
+\[
+ \Delta_{\rm reg}
+ =\sum_{v<\infty}\delta_v\log Nv
+ +\sum_{\sigma:K\hookrightarrow\mathbf C}\epsilon_\sigma\,\delta(X_\sigma)
+\]
+with a fixed Faltings/Parshin normalization at infinity.
+
+The arithmetic analogues of the two geometric absolute Chern numbers must be
+\begin{equation}
+ \boxed{
+ C_{1,\rm abs}^2
+ :=\wh\om^2+2(2g-2)d_B,
+ }
+ \label{eq:C1abs}
+\end{equation}
+\begin{equation}
+ \boxed{
+ C_{2,\rm abs}
+ :=\Delta_{\rm reg}+(2g-2)d_B.
+ }
+ \label{eq:C2abs}
+\end{equation}
+Indeed, the formal inequality $C_{1,\rm abs}^2\le3C_{2,\rm abs}$ is exactly
+\[
+ \wh\om^2
+ \le3\Delta_{\rm reg}+(2g-2)d_B,
+\]
+which is Parshin's arithmetic BMY shape.
+
+\subsection{A virtual log-cotangent skeleton}
+
+Formally, suppose there exists a metrized base-canonical line
+$\bar\kappa_B$ with
+\[
+ \degAr(\bar\kappa_B)=d_B
+\]
+and compatible pullback, and let $Z$ be the finite nodal locus.  The algebraic
+$K$-class suggested by \eqref{eq:cotseq} is
+\begin{equation}
+ \mathbb\Omega_{\rm ar}
+ :=[\bar\om]+[f^*\bar\kappa_B]-[\cO_Z].
+ \label{eq:arOmega}
+\end{equation}
+For a horizontal divisor $H$, the logarithmic class is
+\begin{equation}
+ \mathbb\Omega_{\rm ar}^{\log H}
+ :=[\bar\om]+[f^*\bar\kappa_B]-[\cO_Z]+[\cO_H].
+ \label{eq:arlogOmega}
+\end{equation}
+Algebraically, the same Chern-character calculation as above gives
+\begin{align}
+ c_1(\mathbb\Omega_{\rm ar}^{\log H})
+ &=c_1(\om)+f^*c_1(\kappa_B)+H,\label{eq:arlogc1}\\
+ c_2(\mathbb\Omega_{\rm ar}^{\log H})
+ &=c_1(\om)f^*c_1(\kappa_B)+[Z]
+ +(K_{\rm abs}+H)H.\label{eq:arlogc2}
+\end{align}
+At the hermitian level, \eqref{eq:arlogOmega} is not yet a completed
+construction: resolutions of $\cO_Z$ and $\cO_H$, Bott--Chern classes, and the
+archimedean $\delta$ correction must be inserted with fixed conventions.
+Because $\degAr:\wh{\mathrm{CH}}^2(\cX)_{\mathbf R}\to\mathbf R$ is an
+isomorphism for an arithmetic surface, the required numerical codimension-two
+class is uniquely determined once its arithmetic degree is fixed.  What remains
+is to realize it by a natural hermitian perfect complex, rather than by an
+ad hoc scalar correction.
+
+\section{Conditional arithmetic Tan inequality: exact algebra}
+
+Let $H$ be a horizontal divisor whose normalization has degree $n$ over $B$.
+Write
+\[
+ h:=\wh\om\cdot H
+\]
+for the relative canonical height numerator, and let $d_H$ denote the
+arithmetic canonical degree of the normalization of $H$.  The arithmetic
+adjunction identity we need is
+\begin{equation}
+ (K_{\rm abs}+H)\cdot H=d_H.
+ \label{eq:aradj}
+\end{equation}
+Assume also that the orbifold correction at tame quotient chains is a number
+$Q(H)$, equal to the sum of the $q_\nu\log Nv$ terms for chains disjoint from
+$H$, with $q_\nu$ replaced by $q_{\nu'}+q_{\nu''}$ when $H$ meets the chain.
+
+Suppose the arithmetic log-orbifold Miyaoka inequality holds:
+\begin{equation}
+ c_1(\mathbb\Omega_{\rm ar}^{\log H})^2
+ \le3\left(
+ c_2(\mathbb\Omega_{\rm ar}^{\log H})-Q(H)
+ \right)
+ \label{eq:arithlogMiyaoka}
+\end{equation}
+with all terms interpreted as arithmetic degrees.
+
+Set
+\[
+ A_B=(2g-2)d_B.
+\]
+By \eqref{eq:C1abs}, \eqref{eq:aradj}, and
+$K_{\rm abs}\cdot H=h+nd_B$,
+\begin{align*}
+ c_1(\mathbb\Omega_{\rm ar}^{\log H})^2
+ &=C_{1,\rm abs}^2+K_{\rm abs}\cdot H+d_H\\
+ &=\wh\om^2+2A_B+h+nd_B+d_H.
+\end{align*}
+On the other hand,
+\[
+ c_2(\mathbb\Omega_{\rm ar}^{\log H})
+ =C_{2,\rm abs}+d_H
+ =\Delta_{\rm reg}+A_B+d_H.
+\]
+Substitution into \eqref{eq:arithlogMiyaoka} gives the exact conditional bound
+\begin{equation}
+ \boxed{
+ h\le
+ 3\Delta_{\rm reg}-\wh\om^2
+ +2d_H+(2g-2-n)d_B
+ -3Q(H).
+ }
+ \label{eq:arithTanMaster}
+\end{equation}
+
+For a genuine section $H\simeq B$, $n=1$ and $d_H=d_B$, so
+\begin{equation}
+ \boxed{
+ h\le
+ 3\Delta_{\rm reg}-\wh\om^2
+ +(2g-1)d_B
+ -3Q(H).
+ }
+ \label{eq:arithTanSection}
+\end{equation}
+This is the arithmetic counterpart of Tan's equation (7) before the final
+ramified-cover limit.
+
+\subsection{Local check against Tan}
+
+At a tame $A_{\nu-1}$ chain disjoint from the section, the regular model
+contributes $\nu\log Nv$ to $\Delta_{\rm reg}$ and
+$q_\nu\log Nv$ to $Q(H)$.  Therefore the net local term on the right of
+\eqref{eq:arithTanSection} is
+\[
+ 3\left(\nu-q_\nu\right)\log Nv
+ =\frac3\nu\log Nv.
+\]
+If the section meets the chain and produces $\nu',\nu''$, the net term is
+\[
+ 3\left(\nu-q_{\nu'}-q_{\nu''}\right)\log Nv
+ =3\left(\frac1{\nu'}+\frac1{\nu''}\right)\log Nv,
+\]
+which is
+\[
+ \frac3\nu\log Nv+\varepsilon_q\log Nv.
+\]
+Thus the finite-place algebra of \eqref{eq:arithTanMaster} reproduces Tan's
+local formula exactly.
+
+\section{The ramified-cover issue and the root-stack replacement}
+
+Tan obtains the final sharp bound by passing to covers with arbitrarily large
+ramification index $e$ over the bad fibres.  A literal number-field analogue
+would ask for extensions $L/K$ with arbitrarily large prescribed ramification
+at a fixed finite set of primes and uniformly controlled extra root
+discriminant.  That is a genuine global arithmetic problem and is not automatic.
+A Kummer construction, for example, typically introduces ramification at primes
+dividing $e$, whose normalized discriminant contribution can grow with $e$.
+
+There is a cleaner arithmetic analogue that stays inside Tan's geometry: use a
+tame root stack on the base.
+
+\subsection{Local normalized degree on a root stack}
+
+Fix a finite set $S$ of primes and choose $e$ prime to all residue
+characteristics in $S$.  Let
+\[
+ \cB_e=\sqrt[e]{(B,S)}
+\]
+be the order-$e$ root stack.  Locally at $v\in S$ it has an atlas obtained by
+adjoining $s$ with
+\[
+ s^e=\varpi,
+\]
+and quotienting by $\mu_e$.
+
+On the atlas, an $A_{\nu-1}$ thickness becomes $A_{e\nu-1}$.  The reciprocal
+Miyaoka residue is therefore
+\[
+ \frac3{e\nu}.
+\]
+Arithmetic degree on the stack divides the atlas degree by $e$, because the
+atlas has generic degree $e$.  Hence the normalized local term is
+\begin{equation}
+ \boxed{
+ \frac1e\cdot\frac3{e\nu}
+ =\frac3{e^2\nu}.
+ }
+ \label{eq:e2root}
+\end{equation}
+This is Tan's $e^{-2}$ term with no global field extension.
+
+If a section splits the chain into $\nu',\nu''$, the same calculation gives
+\[
+ \frac3{e^2}
+ \left(\frac1{\nu'}+\frac1{\nu''}\right),
+\]
+so the full $\varepsilon$-correction has exactly the same $e^{-2}$ scaling.
+
+\subsection{The base canonical term}
+
+On the atlas, the tame ramification divisor has coefficient $e-1$.  After
+dividing by the atlas degree $e$, the orbifold canonical degree acquires
+\[
+ \left(1-\frac1e\right)\log Nv.
+\]
+Thus
+\begin{equation}
+ \degAr K_{\cB_e}
+ =d_B+
+ \sum_{v\in S}
+ \left(1-\frac1e\right)\log Nv
+ \label{eq:rootHurwitz}
+\end{equation}
+up to the fixed archimedean normalization.  This is exactly the arithmetic
+analogue of the Hurwitz term in Tan's covering construction.
+
+Equations \eqref{eq:e2root} and \eqref{eq:rootHurwitz} show that the root-stack
+construction reproduces both of Tan's crucial scalings:
+\[
+ e^{-2}\quad\text{for the reciprocal ADE term},
+\qquad
+ 1-e^{-1}\quad\text{for the base-canonical term}.
+\]
+This makes the root-stack formulation substantially cleaner than trying to
+manufacture a tower of number fields.
+
+\section{What is now proved and what is still open}
+
+\begin{center}
+\begin{tabular}{p{0.43\linewidth}p{0.46\linewidth}}
+\toprule
+Item & Status \\
+\midrule
+Cyclic identity $\tau_\nu=(\nu-\nu^{-1})/12$ & Proved directly. \\
+Local quotient chart $[uv=\varpi]/\mu_\nu\to xy=\varpi^\nu$ & Proved directly. \\
+Identification $12\tau_\nu=q_\nu$ with the orbifold $c_2$ defect & Proved from the exceptional-chain Euler number. \\
+Tan's $\varepsilon_q$ from splitting an $A$-chain & Proved algebraically. \\
+Semistable cotangent exact sequence \eqref{eq:cotseq} & Proved in local coordinates. \\
+Chern formulas for $\Omega^1_S(\log D)$ & Proved from the $K$-class. \\
+Interpretation of Tan's Miyaoka inequality as log-orbifold BMY & Proved by substitution. \\
+Arithmetic master formula \eqref{eq:arithTanMaster} & Conditional only on the arithmetic log-Miyaoka inequality and arithmetic adjunction package. \\
+Root-stack recovery of $e^{-2}$ and $1-e^{-1}$ & Proved at the tame local/degree-bookkeeping level. \\
+Local contribution of $\tau_\nu$ to the Hodge determinant line & Retracted as unproved and unnecessary. \\
+Arithmetic coefficient-$3$ log-Miyaoka theorem & Open; principal theorem. \\
+Natural hermitian perfect-complex realization of \eqref{eq:arlogOmega} with the correct $\delta_\infty$ anomaly & Open. \\
+Wild primes and primes dividing $e$ & Open; should be isolated into discriminant/error terms. \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Next pass/fail sublemmas}
+
+The next iteration should not search for another vector-bundle carrier.  It should
+attack the following items in order.
+
+\begin{enumerate}[label=\textbf{N\arabic*.},leftmargin=*]
+\item \textbf{Arithmetic log-cotangent construction.}
+Construct a canonical class in $\wh K_0(\cX)$ or a hermitian perfect complex whose
+algebraic class is \eqref{eq:arlogOmega} and whose codimension-two arithmetic
+Chern class has degree
+\[
+ \Delta_{\rm reg}+(2g-2)d_B+d_H.
+\]
+Every Bott--Chern sign and every factor $2$ must be written explicitly.
+
+\item \textbf{Base dualizing normalization.}
+Starting from the inverse different $\mathfrak D_{K/\mathbf Q}^{-1}$, fix the
+archimedean metric and prove, rather than assume, the normalization that makes
+the base canonical degree equal to the $\log|D_K|$ appearing in Parshin's
+formula.
+
+\item \textbf{Coefficient-three theorem.}
+Identify the exact additional property of the arithmetic log cotangent object
+that can improve generic arithmetic BG from $4$ to $3$.  Soul\'e's
+extension/vanishing machinery may be an ingredient, but an argument using only
+ordinary rank-two BG is ruled out by \eqref{eq:BG4}.  The missing input should
+be stated as a cotangent-specific vanishing/semipositivity theorem, not as a
+vague positivity principle.
+
+\item \textbf{Root-stack descent.}
+Develop the tame root-stack version of arithmetic Chern classes only to the
+minimal level needed to justify dividing atlas degrees by $e$, the canonical
+term \eqref{eq:rootHurwitz}, and the orbifold $c_2$ correction.  Do not invoke a
+full arithmetic intersection theory on DM stacks unless these three operations
+force it.
+
+\item \textbf{Wild-place audit.}
+For residue characteristic dividing the quotient order, separate Swan and different
+corrections from the tame $q_\nu$.  They may be charged to a discriminant error,
+but this must be derived locally.
+\end{enumerate}
+
+\section{Bottom line}
+
+The previous iteration was right that the quantity
+$3(\nu-1/\nu)$ is the correct local finite-place target, but wrong to regard a
+local Hodge-determinant interpretation as already established.  The corrected
+picture is cleaner:
+\[
+\boxed{
+\begin{gathered}
+0\to f^*\Omega_C^1\to\Omega_S^1\to\om_{S/C}\to\cO_Z\to0,\\
+\Omega_S^1(\log D)
+\quad\Longrightarrow\quad
+c_1^2\le3c_2^{\rm orb},\\
+q_\nu=\nu-\nu^{-1},\qquad
+\nu-q_\nu=\nu^{-1}.
+\end{gathered}}
+\]
+This is Tan's calculation in characteristic-class form.  The arithmetic task is
+therefore no longer ``find the reciprocal term'' and no longer ``find a rank-three
+bundle.''  It is to construct the arithmetic logarithmic cotangent class and prove
+the cotangent-specific coefficient-$3$ Miyaoka inequality for it.  The tame
+root-stack calculation shows that, once such an inequality exists, Tan's
+ramification limit can be reproduced without an uncontrolled tower of number
+fields.
+
+\begin{thebibliography}{99}
+\small
+
+\bibitem{Tan}
+S.-L. Tan,
+\emph{Height inequality of algebraic points on curves over functional fields},
+arXiv:alg-geom/9502011 (1995).
+
+\bibitem{GS1}
+H. Gillet and C. Soul\'e,
+\emph{Characteristic classes for algebraic vector bundles with Hermitian metric, I},
+Ann. of Math. (2) \textbf{131} (1990), 163--203.
+
+\bibitem{GS2}
+H. Gillet and C. Soul\'e,
+\emph{Characteristic classes for algebraic vector bundles with Hermitian metric, II},
+Ann. of Math. (2) \textbf{131} (1990), 205--238.
+
+\bibitem{Parshin}
+A. N. Parshin,
+\emph{On the application of ramified coverings in the theory of Diophantine equations},
+Math. USSR Sb. \textbf{66} (1990), 249--264.
+
+\bibitem{Naumann}
+N. Naumann,
+\emph{A quantitative sharpening of Moriwaki's arithmetic Bogomolov inequality},
+Math. Res. Lett. \textbf{12} (2005), 877--884.
+
+\bibitem{SouleVan}
+C. Soul\'e,
+\emph{A vanishing theorem on arithmetic surfaces},
+Invent. Math. \textbf{116} (1994), 577--599.
+
+\bibitem{SouleExt}
+C. Soul\'e,
+\emph{Semi-stable extensions on arithmetic surfaces},
+Adv. Stud. Pure Math. \textbf{45} (2006), 283--295.
+
+\bibitem{Jorgenson}
+J. Jorgenson,
+\emph{Degenerating hyperbolic Riemann surfaces and an evaluation of the constant in Deligne's arithmetic Riemann--Roch theorem},
+preprint completed 1992, circulated version 2019.
+
+\end{thebibliography}
+
+\end{document}
