@@ -1,0 +1,41 @@
+Waiting for the focused check slot: faltings
+'ArithCoh.Faltings.RiemannRochConstruction.ResidueRestriction.actualResidueCartierGenerator_restrict' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Faltings.RiemannRochConstruction.ResidueRestriction.actualResidueCartierEquation_restrict' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Faltings.RiemannRochConstruction.ResidueRestriction.actualHorizontalResidueJacobian_restrict' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Faltings.RiemannRochConstruction.ResidueRestriction.actualHorizontalRationalResidueJacobian_restrict' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Faltings.RiemannRochConstruction.ResidueRestriction.actualHorizontalLocalJacobianResidue_restrict' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalLocalJacobianResidue_chart' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ArithCoh.Faltings.RiemannRochConstruction.ResidueRestriction.actualHorizontalLocalJacobianResidue_restrict {K : Type}
+  [Field K] [NumberField K] (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K)
+  (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f) [AlgebraicGeometry.IsIntegral E.D]
+  (k : ArithCoh.Faltings.RiemannRochConstruction.actualResidueFrameIndex C)
+  (V V' : ↑(ArithCoh.Projective.space (NumberField.RingOfIntegers K) C.dimension).affineOpens) (h : ↑V' ≤ ↑V)
+  (hV :
+    (TopologicalSpace.Opens.map C.embedding.base).obj ↑V ≤
+      ArithCoh.Faltings.RiemannRochConstruction.actualResidueFrameOpen C E k)
+  (hj : ↑V ≤ C.regularImmersion.U k.1)
+  (ha : ↑V ≤ ArithCoh.Projective.standardOpen (NumberField.RingOfIntegers K) C.dimension k.2.1)
+  [Nonempty ↥↑((TopologicalSpace.Opens.map (CategoryTheory.CategoryStruct.comp E.ι C.embedding).base).obj ↑V)]
+  [Nonempty ↥↑((TopologicalSpace.Opens.map (CategoryTheory.CategoryStruct.comp E.ι C.embedding).base).obj ↑V')]
+  (s :
+    ↑((ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueRestriction C E).presheaf.obj
+        (Opposite.op
+          ((TopologicalSpace.Opens.map (CategoryTheory.CategoryStruct.comp E.ι C.embedding).base).obj ↑V)))) :
+  ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalLocalJacobianResidue C E k V' ⋯ ⋯ ⋯
+      ((CategoryTheory.ConcreteCategory.hom
+          ((ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueRestriction C E).presheaf.map
+            (CategoryTheory.homOfLE ⋯).op))
+        s) =
+    ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalLocalJacobianResidue C E k V hV hj ha s

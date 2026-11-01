@@ -1,0 +1,67 @@
+import RequestProject.RelativeCanonical.SectionCartierDualOffPole
+import RequestProject.RelativeCanonical.CartierCanonicalDualCoordinates
+
+/-! The intrinsic off-pole coordinate and every actual local dual frame
+are related by the literal original Cartier equation. This is the algebraic
+coordinate comparison needed for the Green metric's local agreement. -/
+noncomputable section
+set_option autoImplicit false
+open AlgebraicGeometry CategoryTheory
+open AlgebraicGeometry.Scheme.Modules
+namespace ArithCoh.RelativeCanonical
+variable {X : Scheme.{0}} (f : X ⟶ Spec (CommRingCat.of ℂ))
+  [IsSeparated f] [SmoothOfRelativeDimension 1 f]
+  (p q : Spec (CommRingCat.of ℂ) ⟶ X)
+  (hp : p ≫ f = 𝟙 _) (hq : q ≫ f = 𝟙 _) (hne : q ≠ p)
+  (U : X.affineOpens) (t : Γ(X, U.1))
+  (ht : t ∈ nonZeroDivisors Γ(X, U.1))
+  (hI : p.ker.ideal U = Ideal.span {t})
+  (hUq : Set.range q ⊆ (U.1 : Set X))
+
+/-- The actual original canonical section generates the off-pole fibre. -/
+theorem sectionCartierDualOffPoleCoordinate_smul_canonical
+    (s : GeometricComplexPointFibre (dual p.ker.toModules) q) :
+    s = (sectionCartierDualOffPoleCoordinate f p q hp hq hne s) •
+      cartierCanonicalDualPoint p.ker q := by
+  apply (sectionCartierDualOffPoleCoordinate f p q hp hq hne).injective
+  rw [map_smul, sectionCartierDualOffPoleCoordinate_canonical]
+  exact (mul_one _).symm
+
+/-- No transition coefficient is supplied: the coefficient is the value
+of the original local equation under the original scheme-valued point. -/
+theorem sectionCartierDualOffPoleCoordinate_local
+    (s : GeometricComplexPointFibre (dual p.ker.toModules) q) :
+    geometricComplexPointDualFrameCoordinates p.ker.toModules q U.1
+      (cartierPointLift U q hUq) (cartierPointLift_fac U q hUq)
+      (p.ker.regularEquationSection U t hI)
+      (p.ker.isFrameOn_regularEquationSection U ht hI) s =
+    sectionCartierDualOffPoleCoordinate f p q hp hq hne s *
+      (StructureSheaf.globalSectionsIso (CommRingCat.of ℂ)).inv
+        (q.appLE U.1 ⊤ (fun x _ => hUq ⟨x, rfl⟩) t) := by
+  let d := geometricComplexPointDualFrameCoordinates p.ker.toModules q U.1
+    (cartierPointLift U q hUq) (cartierPointLift_fac U q hUq)
+    (p.ker.regularEquationSection U t hI)
+    (p.ker.isFrameOn_regularEquationSection U ht hI)
+  calc
+    d s = d ((sectionCartierDualOffPoleCoordinate f p q hp hq hne s) •
+        cartierCanonicalDualPoint p.ker q) :=
+      congrArg d (sectionCartierDualOffPoleCoordinate_smul_canonical f p q hp hq hne s)
+    _ = sectionCartierDualOffPoleCoordinate f p q hp hq hne s *
+        d (cartierCanonicalDualPoint p.ker q) := by rw [map_smul, smul_eq_mul]
+    _ = _ := by rw [cartierCanonicalDualPoint_coordinates]
+
+/-- The corresponding absolute-value transition is derived on the actual
+fibre; it is the coefficient identity used to compare local Green norms. -/
+theorem sectionCartierDualOffPoleCoordinate_local_norm
+    (s : GeometricComplexPointFibre (dual p.ker.toModules) q) :
+    ‖geometricComplexPointDualFrameCoordinates p.ker.toModules q U.1
+      (cartierPointLift U q hUq) (cartierPointLift_fac U q hUq)
+      (p.ker.regularEquationSection U t hI)
+      (p.ker.isFrameOn_regularEquationSection U ht hI) s‖ =
+    ‖sectionCartierDualOffPoleCoordinate f p q hp hq hne s‖ *
+      ‖(StructureSheaf.globalSectionsIso (CommRingCat.of ℂ)).inv
+        (q.appLE U.1 ⊤ (fun x _ => hUq ⟨x, rfl⟩) t)‖ := by
+  simpa only [norm_mul] using congrArg norm
+    (sectionCartierDualOffPoleCoordinate_local f p q hp hq hne U t ht hI hUq s)
+
+end ArithCoh.RelativeCanonical

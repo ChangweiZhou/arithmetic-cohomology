@@ -1,0 +1,889 @@
+{
+  "status": "FOCUSED_CHECKED",
+  "parent_commit": "1bea2037921287e0cf1404dc7409be56470f3453",
+  "lean_version": "4.28.0",
+  "mathlib_commit": "8f9d9cff6bd728b17a24e163c9402775d9e6a365",
+  "limits": {
+    "wall_seconds_per_source": 180,
+    "memory_mib": 6500,
+    "threads": 1
+  },
+  "producer_count": 5,
+  "audit_count": 2,
+  "audited_declarations": 11,
+  "gates": [
+    {
+      "final_binding_sha256": "de1e0c2dfe9e8ea2262544f93885c8963d68245560626a24e01897d5cc4526b4",
+      "verified_receipt_sha256": "a28fec1ee8aaf03aae7d40cf1b20fcf9f314d3343985359b59112c74e784f993",
+      "audit_report_count": 8
+    },
+    {
+      "final_binding_sha256": "8353b8e5084c450ec3c7f3903231252df6fc050087424e9414d985f1eb4f3c6b",
+      "verified_receipt_sha256": "58de6509f73d88fbf633f015d4e7818812bad7f19b5fb4ef3143253bb46e4019",
+      "audit_report_count": 3
+    }
+  ],
+  "degree_combined_receipt_sha256": "4e911328bc66c2da027a7d1315a75a9c2a40f62375c935dc0a97670d63dccf43",
+  "successful_stages": [
+    {
+      "source": "RequestProject/Faltings/Calculus/OriginalFiniteFieldSemilocalLineDegree.lean",
+      "source_sha256": "5714482a5cc2c05c287a49986519c9f492122e54d66c9c1f1ac34ea2c95431bc",
+      "terminal_sha256": "363da17c66f926fe7397afb7837a6c5dd4506ede40b9535a404547cecc0efac2",
+      "binding_sha256": "ad89456fdf089438b194d5f1364b434fb30a0577d5cb7c62366e83654f6ccdb6",
+      "passed": true,
+      "audit": false,
+      "compiler_exit_code": 0,
+      "compiler_log_sha256": "dc4dac769158a8712a14419ffc4190bb59acbfc8f9f18b62f1f17afb70dc9834",
+      "compiler_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "completed": "2026-10-15T09:52:14.359516+00:00",
+      "success_excerpt_original_lines": [
+        2404,
+        2406
+      ]
+    },
+    {
+      "source": "RequestProject/Faltings/Calculus/FiniteSchemeLineSectionsDegreeCore.lean",
+      "source_sha256": "bd5feeb8b40350088c17fc700b4e46fcfedb55403872f9e4e243f94eba950eea",
+      "terminal_sha256": "08f075bf9b76d1b50d1b376cce7ef4d6213c5d6cfaa3c02d7761fbe861644416",
+      "binding_sha256": "0eb744ad9d77a2afaa416d744b0db19157117dd00b62d6c05a0e8b9e2fe325ad",
+      "passed": true,
+      "audit": false,
+      "compiler_exit_code": 0,
+      "compiler_log_sha256": "4d64135cc444ec007c988b94014a8cb8bfba1a6218f4c948ccd70857dcd3c098",
+      "compiler_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "completed": "2026-10-15T09:58:08.474514+00:00",
+      "success_excerpt_original_lines": [
+        3062,
+        3064
+      ]
+    },
+    {
+      "source": "RequestProject/Faltings/Calculus/OriginalVerticalComponentNativeZeroDegree.lean",
+      "source_sha256": "f1ab13c2a8305c0579e8f904b12e5d58671c5c25517c24cdeec7834dc16912e1",
+      "terminal_sha256": "af608a5d844f9498fdf5fe9bb075c263c22ca0ba7942530d3ccb47f1598a745e",
+      "binding_sha256": "de1e0c2dfe9e8ea2262544f93885c8963d68245560626a24e01897d5cc4526b4",
+      "passed": true,
+      "audit": false,
+      "compiler_exit_code": 0,
+      "compiler_log_sha256": "79c0d5331d02ca1f8c5c762ca8f84255bf717ad87aa47b2b1c7ec64198107c8f",
+      "compiler_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "completed": "2026-10-15T10:03:09.325228+00:00",
+      "success_excerpt_original_lines": [
+        4340,
+        4342
+      ]
+    },
+    {
+      "source": "Verification/FaltingsNativeZeroDegreeGateAudit.lean",
+      "source_sha256": "fdb8f3703fac646f8d1a95c21a82c8f90b36ac8344c2faf0f3b7b015cfc42fdc",
+      "terminal_sha256": "ec8f3ddaaafdbaa268f8ea938c98f33a02ebba930a51bbbd6d26b53e729402b6",
+      "binding_sha256": "de1e0c2dfe9e8ea2262544f93885c8963d68245560626a24e01897d5cc4526b4",
+      "passed": true,
+      "audit": true,
+      "compiler_exit_code": 0,
+      "compiler_log_sha256": "bf7ff3fe74ed01781c940f9e55aad4b554c90c5012d8cc59a3dffd5ccca0ee8d",
+      "compiler_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "completed": "2026-10-15T10:03:28.489242+00:00",
+      "axiom_reports": [
+        {
+          "declaration": "ArithCoh.Faltings.Calculus.originalFiniteField_semilocalInvertibleLinearEquiv",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.Faltings.Calculus.originalFiniteField_semilocalInvertible_finrank_eq",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.Faltings.Calculus.originalFiniteField_finiteAlgebraInvertibleLinearEquiv",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.Faltings.Calculus.originalFiniteField_finiteAlgebraInvertible_finrank_eq",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.Faltings.Calculus.finiteScheme_sections_moduleFinite",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.Faltings.Calculus.finiteScheme_lineSectionsEquivRing",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.Faltings.Calculus.finiteScheme_lineSections_finrank_eq",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.Faltings.Calculus.originalVerticalComponent_section_exists_degreeIndependentNativeZeroScheme",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ]
+    },
+    {
+      "source": "RequestProject/Faltings/Calculus/OriginalFiniteFieldDerivedH0Sections.lean",
+      "source_sha256": "f806885bb373d27000f31305920798602010e0b61af121d2e94f436fd35a6a0a",
+      "terminal_sha256": "9b82edef60e82b25e7284b34add7e39a36ced18bc786a62a0876c9c7bb8257eb",
+      "binding_sha256": "8353b8e5084c450ec3c7f3903231252df6fc050087424e9414d985f1eb4f3c6b",
+      "passed": true,
+      "audit": false,
+      "compiler_exit_code": 0,
+      "compiler_log_sha256": "df31c67602963e664b33fe657beeb3f3bd9798cc7559aa4b990a1f9103f68e77",
+      "compiler_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "completed": "2026-10-15T10:05:04.521698+00:00",
+      "success_excerpt_original_lines": [
+        2706,
+        2708
+      ]
+    },
+    {
+      "source": "RequestProject/Faltings/Calculus/FiniteSchemeH0DegreeCore.lean",
+      "source_sha256": "a078ae100e0bb9797af8c73b501e3f8d850877b36b3c87a753d583e81cba7a2f",
+      "terminal_sha256": "fe627c693f4e7c7775e4adbb0555ed43299ddf827347ced933203bba975dc02e",
+      "binding_sha256": "8353b8e5084c450ec3c7f3903231252df6fc050087424e9414d985f1eb4f3c6b",
+      "passed": true,
+      "audit": false,
+      "compiler_exit_code": 0,
+      "compiler_log_sha256": "610aae49cad3e1c4573d59284e34e3fcd6f4d32a5e5d68065aeac96e2091d651",
+      "compiler_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "completed": "2026-10-15T10:05:14.044131+00:00",
+      "success_excerpt_original_lines": [
+        3066,
+        3068
+      ]
+    },
+    {
+      "source": "Verification/FaltingsFiniteSchemeH0DegreeGateAudit.lean",
+      "source_sha256": "5bc4d92937a9bc13283e71ee1579e9cd3609d6944dfb027be3b2b09519c14afb",
+      "terminal_sha256": "6e5256ee5115b63e92569b42b6a9ce201972432bfca9d6d1702f73679654b6b3",
+      "binding_sha256": "8353b8e5084c450ec3c7f3903231252df6fc050087424e9414d985f1eb4f3c6b",
+      "passed": true,
+      "audit": true,
+      "compiler_exit_code": 0,
+      "compiler_log_sha256": "b89ade0412f4e7bc6a8409f759a1b6f4f5e4ffd45a20cb5283e87af624b4c213",
+      "compiler_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "completed": "2026-10-15T10:05:26.205482+00:00",
+      "axiom_reports": [
+        {
+          "declaration": "ArithCoh.Faltings.Calculus.originalDerivedH0_sectionsLinearEquiv",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.Faltings.Calculus.finiteScheme_lineH0EquivRing",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.Faltings.Calculus.finiteScheme_lineH0_finrank_eq",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ]
+    }
+  ],
+  "source_closure": [
+    {
+      "path": "RequestProject/BaseLinear/SchemeActionCore.lean",
+      "sha256": "28fa9c6f50ceb43793a9153b909357eebf76e88e83318b9f61d65d00041358a8",
+      "git_blob_sha1": "4f81b2a8a13b8bed9380f75b20058cb18ed6593c",
+      "remote_git_blob_sha1": "4f81b2a8a13b8bed9380f75b20058cb18ed6593c",
+      "action": "unchanged"
+    },
+    {
+      "path": "RequestProject/ClosedImmersion/AffineBaseChange.lean",
+      "sha256": "41183b8a218b9c7d063a298411abc217b0a09e0c1cf5114dadf47625a34486b4",
+      "git_blob_sha1": "d2238812b2e375a7cdffdc09dcf66f7a206bc253",
+      "remote_git_blob_sha1": "d2238812b2e375a7cdffdc09dcf66f7a206bc253",
+      "action": "unchanged"
+    },
+    {
+      "path": "RequestProject/ClosedImmersion/AffineLineBundleCore.lean",
+      "sha256": "6ebce64a50ace1f1666096d1bb29704388706190162356ef1573ac21d63caa15",
+      "git_blob_sha1": "5d107dca10ffa072d59cc90c8b6264de00f70e34",
+      "remote_git_blob_sha1": "5d107dca10ffa072d59cc90c8b6264de00f70e34",
+      "action": "unchanged"
+    },
+    {
+      "path": "RequestProject/ClosedImmersion/AffineLocalization.lean",
+      "sha256": "200e6bdf5db0fafa86148eb89002167b63837625d81258704b4182102e0c045b",
+      "git_blob_sha1": "5e968be2bbf73d7f46c3c98ab655f08b7d6904b1",
+      "remote_git_blob_sha1": "5e968be2bbf73d7f46c3c98ab655f08b7d6904b1",
+      "action": "unchanged"
+    },
+    {
+      "path": "RequestProject/ClosedImmersion/AffineLocalizing.lean",
+      "sha256": "be3d253753308c8252b874a3a2f65fe666b3e139c96c6eb786223b993cec9efb",
+      "git_blob_sha1": "a2c3f8faffd90c2dbc0eed78eebf067250d47d77",
+      "remote_git_blob_sha1": "a2c3f8faffd90c2dbc0eed78eebf067250d47d77",
+      "action": "unchanged"
+    },
+    {
+      "path": "RequestProject/ClosedImmersion/AffinePresentation.lean",
+      "sha256": "9d1a996ebc6609e9bed8926ae6a45bf7b22875ccc2d13f6ca731fe3a35b54f80",
+      "git_blob_sha1": "e27e5ac3c587b0b531d24a1dd0d11faf211bde5c",
+      "remote_git_blob_sha1": "e27e5ac3c587b0b531d24a1dd0d11faf211bde5c",
+      "action": "unchanged"
+    },
+    {
+      "path": "RequestProject/ClosedImmersion/AffinePushforward.lean",
+      "sha256": "868a366bd6aed182a8ccb6e9adfe093fe2711d02b0cc3b52af88122e3c94f663",
+      "git_blob_sha1": "bc9b0f9e33e5ba0658a1e45d5343b62c90ed11e5",
+      "remote_git_blob_sha1": "bc9b0f9e33e5ba0658a1e45d5343b62c90ed11e5",
+      "action": "unchanged"
+    },
+    {
+      "path": "RequestProject/ClosedImmersion/AffineQuasicoherent.lean",
+      "sha256": "2950bdfcdab7d5f64935f9f0124999d58087f83cf2559962e5ad4ffc79b9a9d2",
+      "git_blob_sha1": "4aced48737dd81dfc76151751842cec27a29fa23",
+      "remote_git_blob_sha1": "4aced48737dd81dfc76151751842cec27a29fa23",
+      "action": "unchanged"
+    },
+    {
+      "path": "RequestProject/ClosedImmersion/CoherenceDescent.lean",
+      "sha256": "7302c4295090e3049fb3b16fc4f840ad8cd0828780ca4e1c1f02d69ad8961e41",
+      "git_blob_sha1": "ee07be346cd1ab0db4f5ddc481c650eac77f5859",
+      "remote_git_blob_sha1": "ee07be346cd1ab0db4f5ddc481c650eac77f5859",
+      "action": "unchanged"
+    },
+    {
+      "path": "RequestProject/ClosedImmersion/FiniteLineBundleAtlasCore.lean",
+      "sha256": "77f1dbc142d51b12550d3cce11a4e7e85c67ec859972a2fee94b48daeea7a80f",
+      "git_blob_sha1": "55d1b42c8c45915c2f4bedfe14c64c069367a483",
+      "remote_git_blob_sha1": "55d1b42c8c45915c2f4bedfe14c64c069367a483",
+      "action": "unchanged"
+    },
+    {
+      "path": "RequestProject/ClosedImmersion/FinitePresentation.lean",
+      "sha256": "098723721be3162e6ff8e087d1318f29bad0e65ff8916c1e78a2a9a82b123359",
+      "git_blob_sha1": "620bf01aa62e5c96a2ad9bfca5505e612cfb9617",
+      "remote_git_blob_sha1": "620bf01aa62e5c96a2ad9bfca5505e612cfb9617",
+      "action": "unchanged"
+    },
+    {
+      "path": "RequestProject/ClosedImmersion/LineBundleCoherenceCore.lean",
+      "sha256": "6ed6b03f0266f46937cbc5b3804395a51660c4bdfb5352eb34cb99df79d04804",
+      "git_blob_sha1": "0540c1c451c593c6a3e9dcfd543d444df2cee0d1",
+      "remote_git_blob_sha1": "0540c1c451c593c6a3e9dcfd543d444df2cee0d1",
+      "action": "unchanged"
+    },
+    {
+      "path": "RequestProject/ClosedImmersion/LineChartModulesCore.lean",
+      "sha256": "7a9f6cbf17bfb9b67b06ed5173a5614d1549351a72f0207470f49b8b12daa569",
+      "git_blob_sha1": "5134a5f477d7ac062318e81fcbe2651735790609",
+      "remote_git_blob_sha1": "5134a5f477d7ac062318e81fcbe2651735790609",
+      "action": "unchanged"
+    },
+    {
+      "path": "RequestProject/ClosedImmersion/LinePushforwardFinitePresentationCore.lean",
+      "sha256": "049759eaa2ba0eadb392a211eb1bea43646cf144b2f2c1c7131b58c0d564c2ec",
+      "git_blob_sha1": "7b7fee19c179859e119817e6e9bc41b1ba3ede73",
+      "remote_git_blob_sha1": "7b7fee19c179859e119817e6e9bc41b1ba3ede73",
+      "action": "unchanged"
+    },
+    {
+      "path": "RequestProject/ClosedImmersion/OpenRestriction.lean",
+      "sha256": "68ad18be2a1d1511062ca6bb041fbba6f07e9ce002613784e4ed47947a82ff8f",
+      "git_blob_sha1": "9ab537377c17cf834a372bfba5842d01c92e64bc",
+      "remote_git_blob_sha1": "9ab537377c17cf834a372bfba5842d01c92e64bc",
+      "action": "unchanged"
+    },
+    {
+      "path": "RequestProject/ClosedImmersion/ProjectiveLinePushforwardCore.lean",
+      "sha256": "80c83e75817266a7753c51356a139f7c472be5daafe260088bc4a62b82a6b84b",
+      "git_blob_sha1": "f5871173e1a6a7ff023fa6cc1da33550505be836",
+      "remote_git_blob_sha1": "f5871173e1a6a7ff023fa6cc1da33550505be836",
+      "action": "unchanged"
+    },
+    {
+      "path": "RequestProject/ClosedImmersion/RestrictionPushforward.lean",
+      "sha256": "410a1f982b0f02b0d1261a00079e8ad25638f52af3b1a1ebe292b37c7261fa71",
+      "git_blob_sha1": "4dd29eaaeff2b3c424faf612d9972a48c95e10b2",
+      "remote_git_blob_sha1": "4dd29eaaeff2b3c424faf612d9972a48c95e10b2",
+      "action": "unchanged"
+    },
+    {
+      "path": "RequestProject/Curves/FiniteAffineCoverCore.lean",
+      "sha256": "cbaffa751176480ec6844b2a561a33326ef41a5347c4a304c9891437b136c5fa",
+      "git_blob_sha1": "04bb80d9d9eea7e15176267c3631ed069ffb189e",
+      "remote_git_blob_sha1": "04bb80d9d9eea7e15176267c3631ed069ffb189e",
+      "action": "unchanged"
+    },
+    {
+      "path": "RequestProject/Curves/ModuleAbSheaf.lean",
+      "sha256": "1191527fc750c657d2441fa71ea194c91d8fbf9699c23496f35e098157dc9734",
+      "git_blob_sha1": "4b3b9955168c4ec840b183ca345ec49c75f438aa",
+      "remote_git_blob_sha1": "4b3b9955168c4ec840b183ca345ec49c75f438aa",
+      "action": "unchanged"
+    },
+    {
+      "path": "RequestProject/DRR/Divisor/AffineChartSectionsCore.lean",
+      "sha256": "aadf020fea29df2bb48cf9639bddadb30968d1a558263ee543af389832d04466",
+      "git_blob_sha1": "f5f6a8c9ffeb3b96db6f5fff3645f2c09fee79f8",
+      "remote_git_blob_sha1": "f5f6a8c9ffeb3b96db6f5fff3645f2c09fee79f8",
+      "action": "unchanged"
+    },
+    {
+      "path": "RequestProject/DRR/Divisor/H0LinearSectionsCore.lean",
+      "sha256": "c222625352cf7fbba24566ec74cbf09d4e7ad4435724bda0f2bdb47b182a3c8e",
+      "git_blob_sha1": "b461c2a40be66de9515530e976075e8bb056fbcb",
+      "remote_git_blob_sha1": "b461c2a40be66de9515530e976075e8bb056fbcb",
+      "action": "unchanged"
+    },
+    {
+      "path": "RequestProject/DRR/Divisor/PositiveTwistCocycleCore.lean",
+      "sha256": "7a3c4d5d7146e106efdd4bda8578fd1df73b183d6f0d2c70efb519c750e833aa",
+      "git_blob_sha1": "06c9c425f746d6ab370e0727dffdd4621510d01a",
+      "remote_git_blob_sha1": "06c9c425f746d6ab370e0727dffdd4621510d01a",
+      "action": "unchanged"
+    },
+    {
+      "path": "RequestProject/DRR/Divisor/RelativeCartierCore.lean",
+      "sha256": "f9d18eb0541da9593d1c5302dc49503b7af2152b978341d685a2aed022cd62d9",
+      "git_blob_sha1": "713b3c8ed548521f1f5cb2491ee49c176da3436b",
+      "remote_git_blob_sha1": "713b3c8ed548521f1f5cb2491ee49c176da3436b",
+      "action": "unchanged"
+    },
+    {
+      "path": "RequestProject/Faltings/Calculus/FiniteSchemeH0DegreeCore.lean",
+      "sha256": "a078ae100e0bb9797af8c73b501e3f8d850877b36b3c87a753d583e81cba7a2f",
+      "git_blob_sha1": "cd658ffc480b336e91c04186e2241659d06b5cb7",
+      "remote_git_blob_sha1": null,
+      "action": "add"
+    },
+    {
+      "path": "RequestProject/Faltings/Calculus/FiniteSchemeLineSectionsDegreeCore.lean",
+      "sha256": "bd5feeb8b40350088c17fc700b4e46fcfedb55403872f9e4e243f94eba950eea",
+      "git_blob_sha1": "e19bcc66b3c6b7a99b61725429351b5143880e4c",
+      "remote_git_blob_sha1": null,
+      "action": "add"
+    },
+    {
+      "path": "RequestProject/Faltings/Calculus/OriginalFiniteFieldActualAffineLineSections.lean",
+      "sha256": "923e0c9b44dd2b66d4ddd8d5ae9371a0303515a90a9986f91938cfe09cb62710",
+      "git_blob_sha1": "af14c19907ab588a9dc98d7dfbb76c707b946cd7",
+      "remote_git_blob_sha1": "af14c19907ab588a9dc98d7dfbb76c707b946cd7",
+      "action": "unchanged"
+    },
+    {
+      "path": "RequestProject/Faltings/Calculus/OriginalFiniteFieldAffineNonzeroLineSection.lean",
+      "sha256": "902707afbb41333f24a7bdc35d752ef4cbb6d087aa55d94dc053a1e0472032d6",
+      "git_blob_sha1": "3a2a89609f70ee1920f1a52a8623bc12eb7a88bf",
+      "remote_git_blob_sha1": "3a2a89609f70ee1920f1a52a8623bc12eb7a88bf",
+      "action": "unchanged"
+    },
+    {
+      "path": "RequestProject/Faltings/Calculus/OriginalFiniteFieldDerivedH0Sections.lean",
+      "sha256": "f806885bb373d27000f31305920798602010e0b61af121d2e94f436fd35a6a0a",
+      "git_blob_sha1": "b9844ca9d5fbb6d19192a573d7828a0de18d57dd",
+      "remote_git_blob_sha1": "63a31df9f71fa28be95f6302e512518c704b9aef",
+      "action": "update"
+    },
+    {
+      "path": "RequestProject/Faltings/Calculus/OriginalFiniteFieldSemilocalLineDegree.lean",
+      "sha256": "5714482a5cc2c05c287a49986519c9f492122e54d66c9c1f1ac34ea2c95431bc",
+      "git_blob_sha1": "29b198a06ea456ad79bce81e3a57fd6250371e20",
+      "remote_git_blob_sha1": "7ecbba788e088242e606cb039350b3bdd0f62393",
+      "action": "update"
+    },
+    {
+      "path": "RequestProject/Faltings/Calculus/OriginalFinitePlaceResidueFields.lean",
+      "sha256": "62d051381dfd35b42dd6abed2364bc228d13f100268d34792d79a15a30b431a3",
+      "git_blob_sha1": "33ac17c711d0ef1e19ef88669bbac7b0f74433ef",
+      "remote_git_blob_sha1": "33ac17c711d0ef1e19ef88669bbac7b0f74433ef",
+      "action": "unchanged"
+    },
+    {
+      "path": "RequestProject/Faltings/Calculus/OriginalHorizontalVerticalLocalCore.lean",
+      "sha256": "b250abd075dce4461d07d512a6fa07e1d2bade2978e5b07cf4da1f5863a4172e",
+      "git_blob_sha1": "43be5d793b5b82079651a17c5ea20af9e8a0cbb5",
+      "remote_git_blob_sha1": "43be5d793b5b82079651a17c5ea20af9e8a0cbb5",
+      "action": "unchanged"
+    },
+    {
+      "path": "RequestProject/Faltings/Calculus/OriginalVerticalComponentDimension.lean",
+      "sha256": "1a3f6fe64924d6a72dac00fe057db34fa7e41f25ea30ae3cd5ec8113e71424a3",
+      "git_blob_sha1": "fdc5d7be571a86b193ab6fad771ec05bd3ec01a8",
+      "remote_git_blob_sha1": "fdc5d7be571a86b193ab6fad771ec05bd3ec01a8",
+      "action": "unchanged"
+    },
+    {
+      "path": "RequestProject/Faltings/Calculus/OriginalVerticalComponentFiniteZeroSchemes.lean",
+      "sha256": "cdf647dc9337befec730f0b62f02997d207cfb5546bb1103292c54824990d1f5",
+      "git_blob_sha1": "cbca2fd7b860e37858d28f18210f561744a3e55c",
+      "remote_git_blob_sha1": "cbca2fd7b860e37858d28f18210f561744a3e55c",
+      "action": "unchanged"
+    },
+    {
+      "path": "RequestProject/Faltings/Calculus/OriginalVerticalComponentGeometry.lean",
+      "sha256": "873610a3f1dd7ceaf142dff8f6151210d5128f25a45f3fc41ce700d79d75b174",
+      "git_blob_sha1": "2a83b458f868b94bcc1ef1e9340250364e80b141",
+      "remote_git_blob_sha1": "2a83b458f868b94bcc1ef1e9340250364e80b141",
+      "action": "unchanged"
+    },
+    {
+      "path": "RequestProject/Faltings/Calculus/OriginalVerticalComponentIntegral.lean",
+      "sha256": "ee518ff8146039c13b37e7173cafaec825e6ccb1187e0da4b1c8cb18e57d5cfd",
+      "git_blob_sha1": "6ee146ae15a1a57a81981f214978db0c076d1caa",
+      "remote_git_blob_sha1": "6ee146ae15a1a57a81981f214978db0c076d1caa",
+      "action": "unchanged"
+    },
+    {
+      "path": "RequestProject/Faltings/Calculus/OriginalVerticalComponentNativeZeroDegree.lean",
+      "sha256": "f1ab13c2a8305c0579e8f904b12e5d58671c5c25517c24cdeec7834dc16912e1",
+      "git_blob_sha1": "bcb0f500e45c420b0c02db39a34d4192a2564733",
+      "remote_git_blob_sha1": null,
+      "action": "add"
+    },
+    {
+      "path": "RequestProject/Faltings/Calculus/OriginalVerticalComponentPositiveSections.lean",
+      "sha256": "c251cfae362914db9f54c337d9559a73e7029e7274ea3668d28cc0b87c7f35f5",
+      "git_blob_sha1": "cf87c3fcea048cd2a4e8ba4187487d43ae64cef2",
+      "remote_git_blob_sha1": "cf87c3fcea048cd2a4e8ba4187487d43ae64cef2",
+      "action": "unchanged"
+    },
+    {
+      "path": "RequestProject/Faltings/Calculus/OriginalVerticalComponentProjectiveLineFP.lean",
+      "sha256": "6f43dfbbfb6789ca90be12c3a9ada2dbba380046a8efc038d2a55b20374ac435",
+      "git_blob_sha1": "90e0256246c830d4ac556464815136539212b2e2",
+      "remote_git_blob_sha1": "90e0256246c830d4ac556464815136539212b2e2",
+      "action": "unchanged"
+    },
+    {
+      "path": "RequestProject/Faltings/Calculus/OriginalVerticalComponentSectionZeroSchemes.lean",
+      "sha256": "cc88f6a43ca1f73f26e1a1e7b6308beb9d4be85b4e82558df9fe22bbc46cc4b5",
+      "git_blob_sha1": "ecacbcd94da7aa0737ced2ab41dfd8391adad93d",
+      "remote_git_blob_sha1": "ecacbcd94da7aa0737ced2ab41dfd8391adad93d",
+      "action": "unchanged"
+    },
+    {
+      "path": "RequestProject/Geometry/TwoChartCharts.lean",
+      "sha256": "beb8909e7682e85f3193868a8c1958c21ebe70e08055b90b5c0576e16b7afd81",
+      "git_blob_sha1": "2811d49262a1d1dfe495d413adf41a58c5bc1a6f",
+      "remote_git_blob_sha1": "2811d49262a1d1dfe495d413adf41a58c5bc1a6f",
+      "action": "unchanged"
+    },
+    {
+      "path": "RequestProject/Geometry/TwoChartGluing.lean",
+      "sha256": "62e7bdadd4b3d4736d4228beaea9b8ee0dafbfdf6251f28ace71fc11349c5fa9",
+      "git_blob_sha1": "1aa7668d4c798247a1f558dc3a3329f4c8a704d4",
+      "remote_git_blob_sha1": "1aa7668d4c798247a1f558dc3a3329f4c8a704d4",
+      "action": "unchanged"
+    },
+    {
+      "path": "RequestProject/Geometry/TwoChartMorphisms.lean",
+      "sha256": "13cc7b1e862862de44b5d6528975e6e0ca4852ec85c80b67efd1425b68740c6c",
+      "git_blob_sha1": "e3eff11dc780f050a0e28060069ccd988ebbfa3f",
+      "remote_git_blob_sha1": "e3eff11dc780f050a0e28060069ccd988ebbfa3f",
+      "action": "unchanged"
+    },
+    {
+      "path": "RequestProject/ProjectiveTwists/BasicSectionLocalization.lean",
+      "sha256": "1ff8a432f6ebf81b6e71a328fa33cad5f32bbecbec73319bf69009d16349d1e5",
+      "git_blob_sha1": "c7e7a2453f45aa5d7f855d772f91d8a6c0edee1e",
+      "remote_git_blob_sha1": "c7e7a2453f45aa5d7f855d772f91d8a6c0edee1e",
+      "action": "unchanged"
+    },
+    {
+      "path": "RequestProject/ProjectiveTwists/ChartSectionMultiplicationCore.lean",
+      "sha256": "603e8d1ec00ad3bc9eb5c916d4cbb5cdc094e21ecd4008c53f38d13792560ba3",
+      "git_blob_sha1": "519f404f88570ae0b61e6fdf0f1495fe825eb1ac",
+      "remote_git_blob_sha1": "519f404f88570ae0b61e6fdf0f1495fe825eb1ac",
+      "action": "unchanged"
+    },
+    {
+      "path": "RequestProject/ProjectiveTwists/CoordinateFrame.lean",
+      "sha256": "9a3f46662810f82ec48f6e40bb332dcd8a762ee82b070360339053cf7bc54d85",
+      "git_blob_sha1": "be054af2331ed7f608637468ece8cc3c6d746470",
+      "remote_git_blob_sha1": "be054af2331ed7f608637468ece8cc3c6d746470",
+      "action": "unchanged"
+    },
+    {
+      "path": "RequestProject/ProjectiveTwists/CoordinateOverlap.lean",
+      "sha256": "ce8bd2c3e44b095b1bda96f8113a04a74b1e5afa86aeb79f114c86b459ca3747",
+      "git_blob_sha1": "7ba57cc7df6bfc178922c81b4049efdeca3015e2",
+      "remote_git_blob_sha1": "7ba57cc7df6bfc178922c81b4049efdeca3015e2",
+      "action": "unchanged"
+    },
+    {
+      "path": "RequestProject/ProjectiveTwists/CoordinateRatios.lean",
+      "sha256": "bbb5f7abaa9ac61b4a32869824d6d77d0225a98cd5e3aa5752da52502c31a650",
+      "git_blob_sha1": "b871e181b44d7a24dd70823b03bc79d0da6b73bb",
+      "remote_git_blob_sha1": "b871e181b44d7a24dd70823b03bc79d0da6b73bb",
+      "action": "unchanged"
+    },
+    {
+      "path": "RequestProject/ProjectiveTwists/FiniteChartGluing.lean",
+      "sha256": "97e44e5f44ce34abbfdd7d0c67429a33d937c4b96cfeed36938078e8ff34bd68",
+      "git_blob_sha1": "248ebfeda6dc5ee305dee4809e19514bfd0a1caf",
+      "remote_git_blob_sha1": "248ebfeda6dc5ee305dee4809e19514bfd0a1caf",
+      "action": "unchanged"
+    },
+    {
+      "path": "RequestProject/ProjectiveTwists/FiniteChartTrivial.lean",
+      "sha256": "377e6c28c439c785e7172389ad4bdbe8a8e48e6c266fb5b753c3e03a77075be6",
+      "git_blob_sha1": "201aa5a9f2f8bb341d3ab003f2180d67fb57b3b0",
+      "remote_git_blob_sha1": "201aa5a9f2f8bb341d3ab003f2180d67fb57b3b0",
+      "action": "unchanged"
+    },
+    {
+      "path": "RequestProject/ProjectiveTwists/IntersectionFrame.lean",
+      "sha256": "50691c6e4caa9de85a3904610fcf8979746023481f507368b5aa989dc831340b",
+      "git_blob_sha1": "ac3353c28a5e532bdceabc8bdea7e8ea04aa41a7",
+      "remote_git_blob_sha1": "ac3353c28a5e532bdceabc8bdea7e8ea04aa41a7",
+      "action": "unchanged"
+    },
+    {
+      "path": "RequestProject/ProjectiveTwists/LocalizationRestriction.lean",
+      "sha256": "bb4d02283efa914ddc6eb18c7252544e401c8d23d0857f5ada3cecab195e8076",
+      "git_blob_sha1": "9bf525452c07438f16b6c24f17b3d1d939048327",
+      "remote_git_blob_sha1": "9bf525452c07438f16b6c24f17b3d1d939048327",
+      "action": "unchanged"
+    },
+    {
+      "path": "RequestProject/ProjectiveTwists/LocalizedDegree.lean",
+      "sha256": "53573405aa1b577bd4be5167bdd525bd6c56fdcdfcaf3b9bef45871f3824ea6b",
+      "git_blob_sha1": "b08827ad03c16489b30e06c2d66e5aea66163a64",
+      "remote_git_blob_sha1": "b08827ad03c16489b30e06c2d66e5aea66163a64",
+      "action": "unchanged"
+    },
+    {
+      "path": "RequestProject/ProjectiveTwists/PNTwist.lean",
+      "sha256": "1dca2630ec3483dae564720a04dfa65d0638a1a9149efdaf20151cf0815d3540",
+      "git_blob_sha1": "24904f883cc2359c2fda91cf57c69368d8f3efe7",
+      "remote_git_blob_sha1": "24904f883cc2359c2fda91cf57c69368d8f3efe7",
+      "action": "unchanged"
+    },
+    {
+      "path": "RequestProject/RelativeCanonical/ChartTensorCore.lean",
+      "sha256": "bef7fdf3942f222331ca92af73f93d8632b93c6182d8d5b291311b1b65ed3872",
+      "git_blob_sha1": "236fb7ce8ef7c387a155925bb0f5b38f093f7610",
+      "remote_git_blob_sha1": "236fb7ce8ef7c387a155925bb0f5b38f093f7610",
+      "action": "unchanged"
+    },
+    {
+      "path": "RequestProject/RelativeCanonical/ConormalSheaf.lean",
+      "sha256": "8a66fd7a23c5580e1b25c69c21e38f9d44f2204741db1becb83f79acb19e2bec",
+      "git_blob_sha1": "f137de5512bd657d79a3854790ecdfe55fa7d08c",
+      "remote_git_blob_sha1": "f137de5512bd657d79a3854790ecdfe55fa7d08c",
+      "action": "unchanged"
+    },
+    {
+      "path": "RequestProject/RelativeCanonical/FreeSheafSections.lean",
+      "sha256": "e820db61bffd74e0c8af4360e380d0f760e0adabdd2b0b2b180aba203bda935a",
+      "git_blob_sha1": "a52814d8a2cc3366adc411bcfd0204dedd55557b",
+      "remote_git_blob_sha1": "a52814d8a2cc3366adc411bcfd0204dedd55557b",
+      "action": "unchanged"
+    },
+    {
+      "path": "RequestProject/RelativeCanonical/LineRepresentationCore.lean",
+      "sha256": "f4fd62b96eae5ca301dba388ee16537ed23fec5eb72e7bd3aec35779e2cd389f",
+      "git_blob_sha1": "dd7a21fe47c963009ae7bfb64325fc380dd6b69a",
+      "remote_git_blob_sha1": "dd7a21fe47c963009ae7bfb64325fc380dd6b69a",
+      "action": "unchanged"
+    },
+    {
+      "path": "RequestProject/RelativeCanonical/LocalIsomorphismCore.lean",
+      "sha256": "54c8b4605f290938383e2ef05bac28b7ada4ae4554dcfd6b870b3d932dfcf6b4",
+      "git_blob_sha1": "4016f5a8f6b1a9aafe392bf45b4a9b36c9259c1b",
+      "remote_git_blob_sha1": "4016f5a8f6b1a9aafe392bf45b4a9b36c9259c1b",
+      "action": "unchanged"
+    },
+    {
+      "path": "RequestProject/RelativeCanonical/LocalLineFramesCore.lean",
+      "sha256": "96326951ce717d6ab7ed289a8fc05e8ef5d05a4f28b682793fc2fbc57c7c390d",
+      "git_blob_sha1": "f22b83516160c8d8dab8e916ae6ade4d401be3a1",
+      "remote_git_blob_sha1": "f22b83516160c8d8dab8e916ae6ade4d401be3a1",
+      "action": "unchanged"
+    },
+    {
+      "path": "RequestProject/RelativeCanonical/ModuleLineCoordinatesCore.lean",
+      "sha256": "0b59690bec6c241c655c66b6bd95644e4c59eb9bdfb9adeb1db8efedc2ab32b6",
+      "git_blob_sha1": "bf7d299795e1ce5d537b4eb7cf1b20b0a0782bb0",
+      "remote_git_blob_sha1": "bf7d299795e1ce5d537b4eb7cf1b20b0a0782bb0",
+      "action": "unchanged"
+    },
+    {
+      "path": "RequestProject/RelativeCanonical/ModuleRankFramesCore.lean",
+      "sha256": "6eaed99d91021c9e7b638e4e54d0febd316ad963bffe7a09fb1f88cbbef2bf91",
+      "git_blob_sha1": "4ee00db03f68ed1dae71ae942898c184ff56a4e4",
+      "remote_git_blob_sha1": "4ee00db03f68ed1dae71ae942898c184ff56a4e4",
+      "action": "unchanged"
+    },
+    {
+      "path": "RequestProject/RelativeCanonical/ProductChartCocycleCore.lean",
+      "sha256": "9d4dfd73ea1f66d319085c2566d75691944e17b12da35917cdf3f3aca0bd1c88",
+      "git_blob_sha1": "81ad71b2d2ccb6a63cbc40bcf247ac6972634ee8",
+      "remote_git_blob_sha1": "81ad71b2d2ccb6a63cbc40bcf247ac6972634ee8",
+      "action": "unchanged"
+    },
+    {
+      "path": "RequestProject/RelativeCanonical/PullbackLocalFramesCore.lean",
+      "sha256": "6b0a6f8725cc811732dac6f9ab3bb86066192a33267dda19afc8309e1228ea57",
+      "git_blob_sha1": "c9c45b1c8f0e534fd0fd5f4850c8147c105b9831",
+      "remote_git_blob_sha1": "c9c45b1c8f0e534fd0fd5f4850c8147c105b9831",
+      "action": "unchanged"
+    },
+    {
+      "path": "RequestProject/RelativeCanonical/PullbackUnit.lean",
+      "sha256": "aac9124343908699d995e1ad471fae727e576d5e7703697c1833c08f34d54c8a",
+      "git_blob_sha1": "fdf56442e927983544d604d460014213dc137d5d",
+      "remote_git_blob_sha1": "fdf56442e927983544d604d460014213dc137d5d",
+      "action": "unchanged"
+    },
+    {
+      "path": "RequestProject/RelativeCanonical/SheafTensor.lean",
+      "sha256": "16994e63e2154dfc755992c10f0df1629b7f28fa821b74fc4aa79c897dce88c2",
+      "git_blob_sha1": "28c373ca044027a8f82b9df10cd4e91e70ce3e9b",
+      "remote_git_blob_sha1": "28c373ca044027a8f82b9df10cd4e91e70ce3e9b",
+      "action": "unchanged"
+    },
+    {
+      "path": "RequestProject/RelativeCanonical/TensorLocalFramesCore.lean",
+      "sha256": "da71b06076dd53937a7e9c57e5d7dbdc7c49d402ca07401951739449a46c02ce",
+      "git_blob_sha1": "3aedb56b4f7a16ea4a3048a4849b2e6c232b7614",
+      "remote_git_blob_sha1": "3aedb56b4f7a16ea4a3048a4849b2e6c232b7614",
+      "action": "unchanged"
+    },
+    {
+      "path": "RequestProject/Round4E/GradedPieces.lean",
+      "sha256": "ea3b9ea1bc6b26c97f46b3e41fe022e29c58e28a3fe42d80cde364864df3aea8",
+      "git_blob_sha1": "c649c9c3ee987d52cade4b6ac975e631fe06e7e9",
+      "remote_git_blob_sha1": "c649c9c3ee987d52cade4b6ac975e631fe06e7e9",
+      "action": "unchanged"
+    },
+    {
+      "path": "RequestProject/Round4E/ProjectiveCurve.lean",
+      "sha256": "b363a18337d63996eb386c64923957e70ee45228d14ab2d732739deb95a6cd2e",
+      "git_blob_sha1": "469c47b92927df902d12029d6840804be5223320",
+      "remote_git_blob_sha1": "469c47b92927df902d12029d6840804be5223320",
+      "action": "unchanged"
+    },
+    {
+      "path": "RequestProject/Round4E/ProjectiveSpaceCover.lean",
+      "sha256": "ee1d14fb6a785bd70b2531f6d76efc6097ad935bb1a3c843330856ee44e76b8b",
+      "git_blob_sha1": "9696ddfe7cb3d69ac5c094b964b275d11980ea44",
+      "remote_git_blob_sha1": "9696ddfe7cb3d69ac5c094b964b275d11980ea44",
+      "action": "unchanged"
+    },
+    {
+      "path": "RequestProject/SheafCohomology/AbelianSheafExt.lean",
+      "sha256": "364a78ff8648c2195f7f8fa98b2172036a357e882009f34448e99f6749d195f2",
+      "git_blob_sha1": "2f77cb96a738bbaf0e6d763f67ad7626961a1bf1",
+      "remote_git_blob_sha1": "2f77cb96a738bbaf0e6d763f67ad7626961a1bf1",
+      "action": "unchanged"
+    },
+    {
+      "path": "RequestProject/SheafCohomology/H0SectionsCore.lean",
+      "sha256": "071f386df379deb08af96843305815f1b2915a935fcfcd45b71ebffe0d2cd6bc",
+      "git_blob_sha1": "276fc2cbd6ea84ffb722113eda0079fc539c1246",
+      "remote_git_blob_sha1": "276fc2cbd6ea84ffb722113eda0079fc539c1246",
+      "action": "unchanged"
+    },
+    {
+      "path": "RequestProject/SheafCohomology/SheafActionCohomologyCore.lean",
+      "sha256": "b5c8c46bc4a3311b7c943ac2ad3e463fedb4e43911bdf7637a0e6aafe6f70761",
+      "git_blob_sha1": "4cb7e324abc90e43b856aaf34097599aebdb6341",
+      "remote_git_blob_sha1": "4cb7e324abc90e43b856aaf34097599aebdb6341",
+      "action": "unchanged"
+    },
+    {
+      "path": "RequestProject/TwistGeneration/AffineDenominators.lean",
+      "sha256": "af755ff5b51b7aa5d92c8d202c7154140d466421568d95e5e024ecbb5c3bcc3a",
+      "git_blob_sha1": "937d062106409bcdf689f223db94ee62933f1250",
+      "remote_git_blob_sha1": "937d062106409bcdf689f223db94ee62933f1250",
+      "action": "unchanged"
+    },
+    {
+      "path": "RequestProject/TwistGeneration/AffineRegularQuotientLengthCore.lean",
+      "sha256": "747af5a3966b9cfaa6bf49f950ada7f4b1f4353e5fbe54abd57a2485aa5cde89",
+      "git_blob_sha1": "b5dac86ae491a3096739d6a3588f45172db00afa",
+      "remote_git_blob_sha1": "b5dac86ae491a3096739d6a3588f45172db00afa",
+      "action": "unchanged"
+    },
+    {
+      "path": "RequestProject/TwistGeneration/ChartMapCore.lean",
+      "sha256": "63d65fc96cafc2ebf49b931c740b2a4fc67d5bfb0aeb654de0198b47a1dd5da6",
+      "git_blob_sha1": "59b54ba4c70b484426b39edaeead5761f064121e",
+      "remote_git_blob_sha1": "59b54ba4c70b484426b39edaeead5761f064121e",
+      "action": "unchanged"
+    },
+    {
+      "path": "RequestProject/TwistGeneration/CoordinateBasicOpenCore.lean",
+      "sha256": "94216096e436a5801bb583d36495efd0a7af3912966f3f8eddd4bd8e19801846",
+      "git_blob_sha1": "2fb5a9d5f3b18b7747a74b25878903cdb5bcd3fe",
+      "remote_git_blob_sha1": "2fb5a9d5f3b18b7747a74b25878903cdb5bcd3fe",
+      "action": "unchanged"
+    },
+    {
+      "path": "RequestProject/TwistGeneration/FiniteDenominatorGluingCore.lean",
+      "sha256": "db4d71458ed1c7dd859cc729d10234fb0bbc8e0859a2485c2a017524da60baa4",
+      "git_blob_sha1": "257773a742bd65cede4a74a1e2cbf2a458ce333d",
+      "remote_git_blob_sha1": "257773a742bd65cede4a74a1e2cbf2a458ce333d",
+      "action": "unchanged"
+    },
+    {
+      "path": "RequestProject/TwistGeneration/FiniteFrameSectionIdealCore.lean",
+      "sha256": "81216dbbdaf6594e27f0992e600497457736a1de209b06027fa471720841feb9",
+      "git_blob_sha1": "95b16db2da998f18b8356c08aa4d4e6511840803",
+      "remote_git_blob_sha1": "95b16db2da998f18b8356c08aa4d4e6511840803",
+      "action": "unchanged"
+    },
+    {
+      "path": "RequestProject/TwistGeneration/IntegralLineSectionRegularCore.lean",
+      "sha256": "8f1e120b164f76d08a0e584c22e8b4d456f37c52433646bfaf0e38d81c194f40",
+      "git_blob_sha1": "5c5a8fcfde2ca79624b039dc18f10ead0fd31d00",
+      "remote_git_blob_sha1": "5c5a8fcfde2ca79624b039dc18f10ead0fd31d00",
+      "action": "unchanged"
+    },
+    {
+      "path": "RequestProject/TwistGeneration/ModuleChartTensorCore.lean",
+      "sha256": "6714a7003e3b6cf279959452eb509e6c2d35d90bfc1c57d3a380a0fe5d6779a4",
+      "git_blob_sha1": "833edcb296a8621e0e792a0e971b9c1296ef15fd",
+      "remote_git_blob_sha1": "833edcb296a8621e0e792a0e971b9c1296ef15fd",
+      "action": "unchanged"
+    },
+    {
+      "path": "RequestProject/TwistGeneration/NonzeroPreimageTwistedSectionsCore.lean",
+      "sha256": "96faf672351d5595bdc708135469f44b98d193ee419e535ca96118eda296cbf3",
+      "git_blob_sha1": "6d8237dfee5e295a3fd451464f4be9116f1e1667",
+      "remote_git_blob_sha1": "6d8237dfee5e295a3fd451464f4be9116f1e1667",
+      "action": "unchanged"
+    },
+    {
+      "path": "RequestProject/TwistGeneration/PreimageChartCocycleCore.lean",
+      "sha256": "192e67730febe3352357d11bbe7af366beeefb1b2403417c57679528b0afd2be",
+      "git_blob_sha1": "7200a6ecfc0adeb5083deff58b9b8245f86ac569",
+      "remote_git_blob_sha1": "7200a6ecfc0adeb5083deff58b9b8245f86ac569",
+      "action": "unchanged"
+    },
+    {
+      "path": "RequestProject/TwistGeneration/PreimageTwistedSectionsCore.lean",
+      "sha256": "724f3bf72f03887f3d946eff891ac430c49320a99cbc4b700a0f4336c4bfe48c",
+      "git_blob_sha1": "37f03f9015e79c8bc6f67d89c4977f7986958d52",
+      "remote_git_blob_sha1": "37f03f9015e79c8bc6f67d89c4977f7986958d52",
+      "action": "unchanged"
+    },
+    {
+      "path": "RequestProject/TwistGeneration/ProjectiveDenominatorsCore.lean",
+      "sha256": "9b86723cb3ea1ebf26440eb75aebbcf0af086b609717ac1ecc867b912afdf636",
+      "git_blob_sha1": "cdc7343db5b0098b21aab5a80d5a5247d11bd3d0",
+      "remote_git_blob_sha1": "cdc7343db5b0098b21aab5a80d5a5247d11bd3d0",
+      "action": "unchanged"
+    },
+    {
+      "path": "RequestProject/TwistGeneration/RegularIdealSubschemeFiniteCore.lean",
+      "sha256": "6cb1bdb1028788f0adc547e1fc9a8655f585e49a1f5dbad1112ea2c8928bfa98",
+      "git_blob_sha1": "ad78affbca5e2098db1ef4d5b079522e44d16641",
+      "remote_git_blob_sha1": "ad78affbca5e2098db1ef4d5b079522e44d16641",
+      "action": "unchanged"
+    },
+    {
+      "path": "RequestProject/TwistGeneration/RegularSectionZeroSchemeCore.lean",
+      "sha256": "1a7449e2165eed293cf9540d86fcd1dbc9fdb0e6e195221e2311c1882e12bc9a",
+      "git_blob_sha1": "a4629a88876720f091949bd01ff109394216422d",
+      "remote_git_blob_sha1": "a4629a88876720f091949bd01ff109394216422d",
+      "action": "unchanged"
+    },
+    {
+      "path": "RequestProject/TwistGeneration/SectionCoordinateIdealsCore.lean",
+      "sha256": "06bc92e06d0781cd767eaa57890e2922892b28201056f27fb070f2d0254fbb50",
+      "git_blob_sha1": "6fa7e329e636b72730bc5afa0861d7aef180dfda",
+      "remote_git_blob_sha1": "6fa7e329e636b72730bc5afa0861d7aef180dfda",
+      "action": "unchanged"
+    },
+    {
+      "path": "RequestProject/TwistGeneration/TwistedModuleCore.lean",
+      "sha256": "a2910bf781b0ac7d6ab1db23725f6e9f2874c81781df8b22efa10e2676cefff3",
+      "git_blob_sha1": "64b4da634022064b6136699cf8da9d45308998af",
+      "remote_git_blob_sha1": "64b4da634022064b6136699cf8da9d45308998af",
+      "action": "unchanged"
+    },
+    {
+      "path": "Verification/FaltingsFiniteSchemeH0DegreeGateAudit.lean",
+      "sha256": "5bc4d92937a9bc13283e71ee1579e9cd3609d6944dfb027be3b2b09519c14afb",
+      "git_blob_sha1": "d2d2ac540dfb755b5000d7d89cb836ec588cd0af",
+      "remote_git_blob_sha1": null,
+      "action": "add"
+    },
+    {
+      "path": "Verification/FaltingsNativeZeroDegreeGateAudit.lean",
+      "sha256": "fdb8f3703fac646f8d1a95c21a82c8f90b36ac8344c2faf0f3b7b015cfc42fdc",
+      "git_blob_sha1": "abf44cac318ca7038db2ad0e49c9df09ecfb7928",
+      "remote_git_blob_sha1": null,
+      "action": "add"
+    },
+    {
+      "path": "lake-manifest.json",
+      "sha256": "116c6ef00aa899fb38c08c5e4c92c0e434d0e7f9d574fcb5d4d42cc90ffb07cb",
+      "git_blob_sha1": "57bef473f4e93ba8f5d0387c29642e4327c08cda",
+      "remote_git_blob_sha1": "57bef473f4e93ba8f5d0387c29642e4327c08cda",
+      "action": "unchanged"
+    },
+    {
+      "path": "lakefile.toml",
+      "sha256": "b1481968ce2912f2b85288fc18aa05fb22750e4083f9e03f49f59a8814ba268a",
+      "git_blob_sha1": "d1331e3725185586634d12846a2ef43f829fc639",
+      "remote_git_blob_sha1": "d1331e3725185586634d12846a2ef43f829fc639",
+      "action": "unchanged"
+    },
+    {
+      "path": "lean-toolchain",
+      "sha256": "db7bb24b756d745bbde83fe92718b51bd3625dae3701ba0f598d0eedcd3f3028",
+      "git_blob_sha1": "4c685fa085fa1c66103533e992fc82c014a12142",
+      "remote_git_blob_sha1": "4c685fa085fa1c66103533e992fc82c014a12142",
+      "action": "unchanged"
+    }
+  ],
+  "source_corrections": [
+    "Semilocal four declaration bodies unchanged; neutral verification prose only.",
+    "Generic finrank proof explicitly reinstates its existing rho, Algebra and Module.compHom lets.",
+    "Actual component receiver explicitly fixes k to the original Scheme.residueField; original scalar map and derived Finite witness unchanged.",
+    "Original H0 statement preserved; proof reuses accepted H0Sec_smul through its narrow checked owner.",
+    "Finite-scheme H0 finrank proof explicitly repeats its existing rho and Algebra lets."
+  ],
+  "scope": "Actual finite native zero schemes have line-section dimension independent of the restricted line over the literal original residue field. On every finite scheme over a finite field, the genuine derived HR degree zero is linearly equivalent to the coordinate algebra through the same structure-map action. No inverse-line identification, proper-component H1 finiteness/vanishing, Euler, or RR assertion.",
+  "held_insertion_dependency_excluded": true,
+  "whole_branch_build_claimed": false,
+  "new_transfer_or_official_restore": false
+}

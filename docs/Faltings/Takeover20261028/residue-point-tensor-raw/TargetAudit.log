@@ -1,0 +1,43 @@
+'ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueCoordinates_symm_one_tensor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueRestrictionRawGenerator_tensor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Faltings.RiemannRochConstruction.actualResidueCartierGenerator_inverse_pairing' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResiduePointTensorIso_section' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueCoordinates_symm_one_tensor : ∀ {K : Type}
+  [inst : Field K] [inst_1 : NumberField K] (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K)
+  (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f)
+  (k : ArithCoh.Faltings.RiemannRochConstruction.actualResidueFrameIndex C) (W : C.X.Opens)
+  (hW : W ≤ ArithCoh.Faltings.RiemannRochConstruction.actualResidueFrameOpen C E k),
+  ((ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueCoordinates C E k).e W hW).symm 1 =
+    (ArithCoh.SerreLambda.sheafTensorSection (ArithCoh.RelativeCanonical.omegaAdj C)
+        (ArithCoh.SerreLambda.lineInverse (ArithCoh.RelativeCanonical.immersionIdealSheaf E.ι) ⋯) W)
+      (ArithCoh.Faltings.RiemannRochConstruction.actualResidueOmegaRawGenerator C E k W
+          hW ⊗ₜ[↑(C.X.presheaf.obj (Opposite.op W))]
+        ((ArithCoh.Faltings.RiemannRochConstruction.actualResidueInverseCoordinates C E k).e W hW).symm 1)
+@ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueRestrictionRawGenerator_tensor : ∀ {K : Type}
+  [inst : Field K] [inst_1 : NumberField K] (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K)
+  (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f) [AlgebraicGeometry.IsIntegral E.D]
+  (k : ArithCoh.Faltings.RiemannRochConstruction.actualResidueFrameIndex C),
+  ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueRestrictionRawGenerator C E k =
+    (CategoryTheory.ConcreteCategory.hom
+        (AlgebraicGeometry.Scheme.Modules.Hom.app
+          ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction E.ι).unit.app
+            (ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueLine C E))
+          (ArithCoh.Faltings.RiemannRochConstruction.actualResidueFrameOpen C E k)))
+      ((ArithCoh.SerreLambda.sheafTensorSection (ArithCoh.RelativeCanonical.omegaAdj C)
+          (ArithCoh.SerreLambda.lineInverse (ArithCoh.RelativeCanonical.immersionIdealSheaf E.ι) ⋯)
+          (ArithCoh.Faltings.RiemannRochConstruction.actualResidueFrameOpen C E k))
+        (ArithCoh.Faltings.RiemannRochConstruction.actualResidueOmegaRawGenerator C E k
+            (ArithCoh.Faltings.RiemannRochConstruction.actualResidueFrameOpen C E k)
+            ⋯ ⊗ₜ[↑(C.X.presheaf.obj
+              (Opposite.op (ArithCoh.Faltings.RiemannRochConstruction.actualResidueFrameOpen C E k)))]
+          ((ArithCoh.Faltings.RiemannRochConstruction.actualResidueInverseCoordinates C E k).e
+                (ArithCoh.Faltings.RiemannRochConstruction.actualResidueFrameOpen C E k) ⋯).symm
+            1))
