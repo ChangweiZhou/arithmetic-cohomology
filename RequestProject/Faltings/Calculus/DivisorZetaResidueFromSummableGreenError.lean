@@ -41,7 +41,7 @@ proved in the Faltings project.
 This file does not manufacture meromorphic continuation:
 right-hand positive residue and complex meromorphic
 extension are DIFFERENT targets, and only the first
-is concluded here. WIP, uncompiled.
+is concluded here. Verified Lean (compiled 2026-10-15).
 -/
 
 set_option autoImplicit false

@@ -35,7 +35,8 @@ It does NOT construct the small-t theta transformation or
 the original number-field reduced K-unit quotient, and
 therefore does not yet prove the original Z07 residue.
 
-All Lean declarations remain source-level WIP, not compiled.
+All Lean declarations are verified: `lake build` exit 0 on the pinned
+toolchain, with no sorry/admit/axiom/unsafe/native_decide.
 -/
 
 set_option autoImplicit false

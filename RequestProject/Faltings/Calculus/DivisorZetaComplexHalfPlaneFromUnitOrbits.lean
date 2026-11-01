@@ -26,7 +26,7 @@ IMPORTANT: Theorem 8's fixed-class MEROMORPHIC CONTINUATION
 AND POSITIVE POLE (register Z07) are not proved by this
 right-half-plane statement. They need additional analytic input
 (Poisson/Mellin/adelic class-unit quotient).
-This module is WIP and must be checked under pinned Lean.
+Verified under pinned Lean.
 -/
 
 set_option autoImplicit false

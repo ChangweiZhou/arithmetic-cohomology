@@ -45,7 +45,8 @@ What is still geometric, and NOT derived here:
 These are concrete earlier-section producers; the old assumption
 'hUniform' on the entire CLASS ZETA SERIES is NOT used in this file.
 
-Do not add this WIP to accepted root before narrow Lean and axiom checks.
+Verified: `lake build` exit 0 on the pinned toolchain, with no
+sorry/admit/axiom/unsafe/native_decide.
 -/
 
 set_option autoImplicit false

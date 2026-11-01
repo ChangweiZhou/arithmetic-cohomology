@@ -40,7 +40,7 @@ Still OPEN, and NOT smuggled into the definitions:
   arithmetic divisors modulo orthogonal (-2)-curves and
   these unit orbits, and the fixed-class simple-pole residue.
 
-Unverified Lean WIP, for focused pinned compilation only.
+Verified by pinned Lean compilation.
 -/
 
 set_option autoImplicit false

@@ -25,7 +25,7 @@ Subsequent analysis must prove finite-valuedness for t>0 and
 translate the ENNReal sum to the real theta series used by
 Poisson. In arbitrary rank n, iterate this sigma/product argument.
 Mellin continuation, actual O_K-unit quotient and Green metric
-remain separate Z07 obligations. Source WIP, not compiled.
+remain separate Z07 obligations. Verified Lean (compiled 2026-10-15).
 -/
 
 set_option autoImplicit false

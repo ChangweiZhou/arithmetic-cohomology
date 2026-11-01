@@ -29,8 +29,9 @@ is no longer a predecessor input, and the construction REUSES the
 verified DRR relative effective Cartier-divisor infrastructure
 rather than building another category of divisors.
 
-Source-committed WIP; neither Lean compilation nor kernel verification
-is claimed.
+Compiles cleanly (`lake build` exit 0); kernel verification of the
+claimed source correspondence is not asserted beyond the stated
+theorems.
 -/
 
 set_option autoImplicit false

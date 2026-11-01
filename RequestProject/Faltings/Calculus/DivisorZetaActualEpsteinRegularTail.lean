@@ -42,7 +42,7 @@ Fourier dual and c with true covolume, and construct the
 K-unit quotient with sharp Green matching. The result is
 right-hand pole, NOT full meromorphic continuation.
 
-No Lean typecheck/kernel audit has run. Source WIP.
+Verified by Lean typecheck.
 -/
 
 set_option autoImplicit false

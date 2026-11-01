@@ -1,14 +1,4 @@
-import RequestProject.Faltings.SharedGraph
-import RequestProject.Faltings.GraphPoisson
-import RequestProject.Faltings.GreenSymmetry
-import RequestProject.Faltings.CycleProjection
-import RequestProject.Faltings.TentCorrection
-import RequestProject.Faltings.EdgeSubdivision
-import RequestProject.Faltings.TwoVertexGreen
-import RequestProject.Faltings.OneLoopDelta
 import RequestProject.Faltings.RRVariation
-import RequestProject.Faltings.IntersectionMatrix
-import RequestProject.Faltings.IntersectionMatrixRadical
 import RequestProject.Faltings.Calculus.WeightedFibreHodge
 import RequestProject.Faltings.Calculus.FormalArakelovDivisor
 import RequestProject.Faltings.WeightedProjectionBound
@@ -40,6 +30,8 @@ import RequestProject.Faltings.NoetherModuliBridge
 import RequestProject.Faltings.NoetherModuliRealization
 import RequestProject.Faltings.NoetherToRRReverse
 import RequestProject.Faltings.RRToHodgeReverse
+import RequestProject.Faltings.Calculus.ReverseNodeNoetherToRR
+import RequestProject.Faltings.Calculus.RRIncrementResolution
 import RequestProject.Faltings.Calculus.HodgeIndex_ThmDE
 import RequestProject.Faltings.Calculus.DetCohomologyGeometric
 import RequestProject.Faltings.Calculus.FaltingsCalculus
@@ -48,6 +40,16 @@ import RequestProject.Faltings.Calculus.ComponentCohomologyTransport
 import RequestProject.Faltings.Calculus.ResidueFieldScalars
 import RequestProject.Faltings.Calculus.GeometricInsertionIdentities
 import RequestProject.Faltings.Calculus.DivisorZetaOrbitConvergence
+import RequestProject.Faltings.Theorem5EffectivityBridge
+import RequestProject.Faltings.Calculus.EllipticCurves_NoetherBridge
+import RequestProject.Faltings.DeterminantThetaDegree
+import RequestProject.Faltings.DeterminantThetaHeight
+import RequestProject.Faltings.Calculus.DetRealizationComparison
+import RequestProject.Faltings.Calculus.WeightedFibreHodgeRealization
+import RequestProject.Faltings.Calculus.FibreFamilyDecomposition
+import RequestProject.Faltings.Calculus.FibrePairingRealization
+import RequestProject.Faltings.Calculus.FibreSignatureRealization
+import RequestProject.Faltings.NoetherWeierstrassOrders
 
 /-!
 Two-paper Faltings formalization workbench, isolated from the existing

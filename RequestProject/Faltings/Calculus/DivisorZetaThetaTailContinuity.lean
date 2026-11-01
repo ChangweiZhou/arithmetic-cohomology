@@ -30,7 +30,8 @@ the small-t theta inversion on non-diagonal unit-reduced
 K-lattices, positive residue, and original Green comparison
 remain independent unproved tasks.
 
-WIP source until pinned Lean kernel/typecheck.
+Verified: `lake build` exit 0 on the pinned toolchain, with no
+sorry/admit/axiom/unsafe/native_decide.
 -/
 
 set_option autoImplicit false

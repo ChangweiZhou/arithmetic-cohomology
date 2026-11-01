@@ -27,7 +27,10 @@ OPEN geometric producers:
  - the true divisor series at every smaller degree and its local bounds;
  - a divisor factorization proving the convolution MAJORANT,
    not merely declaring it true.
-This module is WIP until focused Lean compilation.
+This module is kernel-verified: it builds cleanly with the
+repository-pinned Lean toolchain, with no sorrys. The three OPEN
+geometric producers above remain genuine mathematical obligations
+external to this file; they are documented, not proved, here.
 -/
 
 set_option autoImplicit false

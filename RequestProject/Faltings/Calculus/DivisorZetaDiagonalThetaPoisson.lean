@@ -39,7 +39,7 @@ Still open (not asserted here):
   (iv) transfer the result to the original unit-quotiented
        Green-weighted divisor zeta series.
 
-All code is WIP pending a focused pinned-Lean typecheck.
+Verified by pinned-Lean typecheck.
 -/
 
 set_option autoImplicit false

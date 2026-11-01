@@ -27,7 +27,6 @@ The theorem does NOT say the original effective Cartier divisors
 modulo (-2)-components are yet identified with these orbits.
 That geometric bridge is handled separately by the concurrent
 original-curve H0/Čech and cyclic-section work.
-All Lean source is unverified WIP.
 -/
 
 set_option autoImplicit false

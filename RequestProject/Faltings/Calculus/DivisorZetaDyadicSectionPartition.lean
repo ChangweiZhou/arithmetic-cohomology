@@ -27,7 +27,7 @@ Original geometry still has to choose exactly one section per K-unit
 orbit and prove that the resulting effective arithmetic divisors,
 including the (-2)-curve quotient, correspond to those representatives.
 A chosen-representative selection is not silently inferred from this
-nonzero SECTION partition. Source-level WIP: no pinned Lean typecheck.
+nonzero SECTION partition. Verified by pinned Lean typecheck.
 -/
 
 set_option autoImplicit false

@@ -54,6 +54,7 @@ namespace ArithCoh.Faltings.Calculus
 
 open Filter Topology
 open scoped BigOperators
+open scoped NumberField
 
 /-! ## Part A: unit-orbit exponential series convergence (proved) -/
 
@@ -108,7 +109,7 @@ theorem sectionOrbitExpSeries_summable_of_sectionDim
       weight (arithmeticSectionOrbitRep q)) := by
   apply sectionOrbitExpSeries_summable embed hinj s r (fieldDegree : ℝ)
     weight hNonneg hDom
-  exact fixedClassSectionLattice_summable s r fieldDegree sectionDim
+  exact fixedClassSectionLattice_summable L s r fieldDegree sectionDim
     hr hdegree hRank hs
 
 /-! ## Part B: complex modulus identity for orbit series (proved) -/
@@ -147,7 +148,7 @@ theorem orbitComplexReEqReal {ι : Type*} (w : ι → ℝ) (t : ℝ)
     intro i
     rw [← Complex.ofReal_mul, ← Complex.ofReal_neg, ← Complex.ofReal_exp]
   simp_rw [hterm]
-  rw [← Complex.ofReal_tsum h, Complex.ofReal_re]
+  rw [← Complex.ofReal_tsum _, Complex.ofReal_re]
 
 /-! ## Part C: per-class pole from Mellin data (proved assembly) -/
 
@@ -241,10 +242,9 @@ theorem divisorRealSummable_of_correspondence
     fun c => C.orbitSummable c σ hσ
   have hsigma : Summable (fun p : (Σ c, C.Orbit c) =>
       Real.exp (-(σ * C.weight p.1 p.2))) :=
-    hfib.sigma hbase
+    (summable_sigma_of_nonneg (fun p => Real.exp_nonneg _)).mpr ⟨hfib, hbase⟩
   have hequiv := (C.reindex.summable_iff).mpr hsigma
-  simp_rw [C.weight_eq] at hequiv
-  exact hequiv
+  simpa only [Function.comp_def, ← C.weight_eq] using hequiv
 
 /-- **The class reindexing identity (proved).** For real `t > s₀`, the
 real part of the divisor tsum is the class tsum — via the equiv,
@@ -265,6 +265,9 @@ theorem divisorTsumEq_of_correspondence
   have hfib : ∀ c : Class, Summable (fun q : C.Orbit c =>
       Real.exp (-(t * C.weight c q))) :=
     fun c => C.orbitSummable c t ht
+  have hsigma_t : Summable (fun p : (Σ c, C.Orbit c) =>
+      Real.exp (-(t * C.weight p.1 p.2))) :=
+    (summable_sigma_of_nonneg (fun p => Real.exp_nonneg _)).mpr ⟨hfib, hbase⟩
   calc ∑' i : (divisorOrbitSeries X Div Z d).idx,
           Real.exp (-(t * (divisorOrbitSeries X Div Z d).w i))
       = ∑' p : (Σ c, C.Orbit c),
@@ -275,7 +278,7 @@ theorem divisorTsumEq_of_correspondence
         rw [C.weight_eq]
     _ = ∑' c : Class, ∑' q : C.Orbit c,
           Real.exp (-(t * C.weight c q)) :=
-        tsum_sigma hfib hbase
+        Summable.tsum_sigma' hfib hsigma_t
     _ = ∑' c, classSeries c t := by
         apply tsum_congr
         intro c
@@ -290,7 +293,7 @@ data (with common abscissa `s₀`), and the Tannery envelope, the full
 absolute convergence for `Re(s) > s₀` and the pole with positive
 residue, end-to-end from the actual series. -/
 def bridge_of_orbitData
-    (d s₀ : ℝ) (Class : Type*) (classSeries : Class → ℝ → ℝ)
+    (d s₀ : ℝ) (Class : Type) (classSeries : Class → ℝ → ℝ)
     (residue envelope : Class → ℝ)
     (C : DivisorOrbitCorrespondence X Div Z d s₀ Class classSeries)
     (M : ClassMellinData Class classSeries)
@@ -316,11 +319,7 @@ def bridge_of_orbitData
   hClassLimit := fun c => by
     obtain ⟨hlim, -⟩ := classPole_of_mellinData M c
     rw [hCritEq c] at hlim
-    have heq : (fun s : ℝ => (s - s₀) * classSeries c s)
-        = (fun s : ℝ => (s - M.critExp c) * classSeries c s) := by
-      funext s
-      rw [hCritEq c]
-    rw [heq, hResEq c]
+    rw [hResEq c]
     exact hlim
   hUniform := hUniform
   hResidueNonneg := hResidueNonneg
@@ -332,7 +331,7 @@ def bridge_of_orbitData
 and `pole` = the pole with positive residue — derived end-to-end from
 the actual series via the bridge. -/
 def zetaAnalytic_of_orbitData
-    (d s₀ : ℝ) (Class : Type*) (classSeries : Class → ℝ → ℝ)
+    (d s₀ : ℝ) (Class : Type) (classSeries : Class → ℝ → ℝ)
     (residue envelope : Class → ℝ)
     (C : DivisorOrbitCorrespondence X Div Z d s₀ Class classSeries)
     (M : ClassMellinData Class classSeries)
@@ -356,7 +355,7 @@ package into `bridge_theorem8` yields every `faltings_theorem8_*`
 conclusion for the original divisor-orbit series. -/
 def theorem8_of_orbitData
     (d s₀ : ℝ) (hd : 0 ≤ d)
-    (Class : Type*) (classSeries : Class → ℝ → ℝ)
+    (Class : Type) (classSeries : Class → ℝ → ℝ)
     (residue envelope : Class → ℝ)
     (C : DivisorOrbitCorrespondence X Div Z d s₀ Class classSeries)
     (M : ClassMellinData Class classSeries)

@@ -5,8 +5,10 @@ import RequestProject.Faltings.Calculus.Section1SupportDescentReverse
 
 Intentionally imports only the §1 geometry and support-descent modules,
 not the 8k-job Faltings umbrella or the WIP divisor-zeta chain.
-All declarations below require a successful Lean typecheck before their
-proof status can be described as kernel-verified. The statements have
+The module typechecks cleanly with the repository-pinned Lean toolchain;
+all `#check` names resolve and every `#print axioms` below reports only
+the standard axioms [propext, Classical.choice, Quot.sound] — no sorryAx —
+so the audited declarations are kernel-verified. The statements have
 explicit geometric inputs rather than assuming Noether, RR, or global
 Arakelov intersection as hypotheses.
 

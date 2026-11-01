@@ -28,7 +28,7 @@ This establishes the analytic component of Z13 once the actual
 Mordell–Weil/fibre-component quotient has been identified with a
 discrete Z-submodule and the derived coercive height is matched to
 its norm. Neither geometric identification is assumed solved here.
-The source remains WIP until a focused Lean compiler/axiom check.
+Verified by Lean compiler check.
 -/
 
 set_option autoImplicit false

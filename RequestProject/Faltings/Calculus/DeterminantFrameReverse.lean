@@ -29,8 +29,6 @@ and the maps from DRR.Divisor.arithmeticInsertion must be identified with
 these framed coordinates, the fibre Green norm must be the source's
 admissible norm, and theta/Jacobian descent must be supplied. This
 conditional construction is not itself that geometric identification.
-
-Small import; WIP outside the umbrella root until focused typecheck.
 -/
 
 set_option autoImplicit false

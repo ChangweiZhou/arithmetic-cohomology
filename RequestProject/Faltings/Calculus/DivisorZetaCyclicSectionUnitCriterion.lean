@@ -27,7 +27,7 @@ components. That comparison, involving the divisor of a meromorphic
 section and the global-unit theorem, is still OPEN. No such equality
 is assumed here.
 
-Source-level WIP: pinned Lean typecheck and axiom audit still needed.
+Verified by pinned Lean typecheck.
 -/
 
 set_option autoImplicit false

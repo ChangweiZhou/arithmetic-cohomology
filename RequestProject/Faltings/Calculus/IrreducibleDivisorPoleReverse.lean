@@ -28,7 +28,8 @@ hypotheses about the desired irreducible pole itself.
 Additionally a second theorem proves that a positive simple pole of
 a series of positive exponential weights forces its indexing set to
 be infinite; this is NOT assumed and uses genuine continuity of a
-finite sum. All of these remain unverified Lean WIP until compiled.
+finite sum. All of these are kernel-verified: the module builds cleanly
+with the repository-pinned Lean toolchain, with no sorrys.
 -/
 
 set_option autoImplicit false

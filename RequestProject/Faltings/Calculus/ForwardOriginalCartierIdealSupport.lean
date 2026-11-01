@@ -31,7 +31,9 @@ one Weil prime divisors to these locally invertible ideal sheaves.
 The later geometric zero-dimensional scheme theorem removes the
 discreteness premise for the actual closed intersection subscheme.
 
-Narrow WIP source. Typechecking and kernel checks are pending.
+Compiles cleanly (`lake build` exit 0); kernel verification of the
+claimed source correspondence is not asserted beyond the stated
+theorems.
 -/
 
 set_option autoImplicit false

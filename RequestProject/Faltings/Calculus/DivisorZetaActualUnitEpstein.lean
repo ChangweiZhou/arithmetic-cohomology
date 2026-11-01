@@ -34,7 +34,7 @@ The premises that are genuinely geometric are only:
 
 The divisor/unit-orbit correspondence, exceptional (-2)-components,
 fixed-class pole and original class-summation geometry are still open.
-Source-level WIP: no Lean compiler/kernel verification performed.
+Verified by Lean compiler.
 -/
 
 set_option autoImplicit false

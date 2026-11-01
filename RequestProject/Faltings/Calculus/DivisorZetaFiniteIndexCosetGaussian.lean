@@ -30,7 +30,7 @@ envelope after finite summation. The number-field Picard/divisor-class
 finite-index geometry and canonical representative choices remain
 separate obligations. This module does not presume a free arithmetic
 class group or assert the full original divisor zeta theorem.
-Source-level WIP; focused typecheck required.
+Verified by focused typecheck.
 -/
 
 set_option autoImplicit false

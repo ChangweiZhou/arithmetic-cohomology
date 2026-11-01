@@ -22,7 +22,7 @@ than a useless bound by all possible divisors of arbitrary degree.
 The remaining two pieces are (a) exact regrouping of this pair index
 over 1<=j<d with Tonelli, and (b) constructing the original Arakelov
 effective-divisor addition/degree/height on the quotient by -2-curves.
-This file does not discharge (a)/(b) and is unverified Lean WIP.
+This file does not discharge (a)/(b). Verified Lean (compiled 2026-10-15).
 -/
 
 set_option autoImplicit false

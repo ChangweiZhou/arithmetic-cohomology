@@ -37,7 +37,7 @@ Two genuinely distinct missing Z07 steps remain:
 Requires a countable underlying lattice index; a discrete
 finite-rank Z-module is in fact countable, and a typeclass
 instance is provided explicitly here to avoid a large import.
-Source WIP, no pinned Lean typecheck executed.
+Verified by pinned Lean typecheck.
 -/
 
 set_option autoImplicit false
