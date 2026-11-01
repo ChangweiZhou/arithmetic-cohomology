@@ -1,0 +1,150 @@
+'ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalCartierInverseDualPointIso' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalCartierInverseDualPointIso : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K) →
+        (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f) →
+          [inst_2 : AlgebraicGeometry.IsIntegral E.D] →
+            (σ : K →+* ℂ) →
+              (i : ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueSupportIndex C E σ) →
+                ↑(ArithCoh.RelativeCanonical.GeometricComplexPointFibre
+                      (ArithCoh.SerreLambda.lineInverse (ArithCoh.RelativeCanonical.immersionIdealSheaf E.ι) ⋯)
+                      (CategoryTheory.CategoryStruct.comp
+                        (ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueDivisorPoint C E σ i)
+                        E.ι)) ≃ₗ[ℂ]
+                  ↑(ArithCoh.RelativeCanonical.GeometricComplexPointFibre
+                      (ArithCoh.RelativeCanonical.immersionIdealSheaf E.ι).dual
+                      (CategoryTheory.CategoryStruct.comp
+                        (ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueDivisorPoint C E σ i) E.ι))
+'ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalCartierInversePointUnit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalCartierInversePointUnit : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K) →
+        (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f) →
+          [inst_2 : AlgebraicGeometry.IsIntegral E.D] →
+            (σ : K →+* ℂ) →
+              (i : ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueSupportIndex C E σ) →
+                (k : ArithCoh.Faltings.RiemannRochConstruction.actualResidueFrameIndex C) →
+                  (V : ↑(ArithCoh.Projective.space (NumberField.RingOfIntegers K) C.dimension).affineOpens) →
+                    (TopologicalSpace.Opens.map C.embedding.base).obj ↑V ≤
+                        ArithCoh.Faltings.RiemannRochConstruction.actualResidueFrameOpen C E k →
+                      [Nonempty
+                            ↥↑((TopologicalSpace.Opens.map
+                                      (CategoryTheory.CategoryStruct.comp E.ι C.embedding).base).obj
+                                  ↑V)] →
+                        ↑(ArithCoh.RelativeCanonical.GeometricComplexPointFibre
+                            (ArithCoh.SerreLambda.lineInverse (ArithCoh.RelativeCanonical.immersionIdealSheaf E.ι) ⋯)
+                            (CategoryTheory.CategoryStruct.comp
+                              (ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueDivisorPoint C E σ i)
+                              E.ι))
+'ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalCartierInverseDualPointCoordinate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalCartierInverseDualPointCoordinate : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K) →
+        (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f) →
+          [inst_2 : AlgebraicGeometry.IsIntegral E.D] →
+            (σ : K →+* ℂ) →
+              (i : ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueSupportIndex C E σ) →
+                (k : ArithCoh.Faltings.RiemannRochConstruction.actualResidueFrameIndex C) →
+                  (V : ↑(ArithCoh.Projective.space (NumberField.RingOfIntegers K) C.dimension).affineOpens) →
+                    (TopologicalSpace.Opens.map C.embedding.base).obj ↑V ≤
+                        ArithCoh.Faltings.RiemannRochConstruction.actualResidueFrameOpen C E k →
+                      [Nonempty
+                            ↥↑((TopologicalSpace.Opens.map
+                                      (CategoryTheory.CategoryStruct.comp E.ι C.embedding).base).obj
+                                  ↑V)] →
+                        ↑(ArithCoh.RelativeCanonical.GeometricComplexPointFibre
+                              (ArithCoh.SerreLambda.lineInverse (ArithCoh.RelativeCanonical.immersionIdealSheaf E.ι) ⋯)
+                              (CategoryTheory.CategoryStruct.comp
+                                (ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueDivisorPoint C E σ i)
+                                E.ι)) ≃ₗ[ℂ]
+                          ℂ
+'ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalCartierInverseDualPointCoordinate_unit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalCartierInverseDualPointCoordinate_unit : ∀ {K : Type}
+  [inst : Field K] [inst_1 : NumberField K] (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K)
+  (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f) [inst_2 : AlgebraicGeometry.IsIntegral E.D] (σ : K →+* ℂ)
+  (i : ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueSupportIndex C E σ)
+  (k : ArithCoh.Faltings.RiemannRochConstruction.actualResidueFrameIndex C)
+  (V : ↑(ArithCoh.Projective.space (NumberField.RingOfIntegers K) C.dimension).affineOpens)
+  (hV :
+    (TopologicalSpace.Opens.map C.embedding.base).obj ↑V ≤
+      ArithCoh.Faltings.RiemannRochConstruction.actualResidueFrameOpen C E k)
+  [inst_3 : Nonempty ↥↑((TopologicalSpace.Opens.map (CategoryTheory.CategoryStruct.comp E.ι C.embedding).base).obj ↑V)],
+  (ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalCartierInverseDualPointCoordinate C E σ i k V hV)
+      (ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalCartierInversePointUnit C E σ i k V hV) =
+    1
+'ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalCartierInverseDualPointCore' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalCartierInverseDualPointCore : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K) →
+        (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f) →
+          [inst_2 : AlgebraicGeometry.IsIntegral E.D] →
+            (σ : K →+* ℂ) →
+              (i : ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueSupportIndex C E σ) →
+                (k : ArithCoh.Faltings.RiemannRochConstruction.actualResidueFrameIndex C) →
+                  (V : ↑(ArithCoh.Projective.space (NumberField.RingOfIntegers K) C.dimension).affineOpens) →
+                    (TopologicalSpace.Opens.map C.embedding.base).obj ↑V ≤
+                        ArithCoh.Faltings.RiemannRochConstruction.actualResidueFrameOpen C E k →
+                      [Nonempty
+                            ↥↑((TopologicalSpace.Opens.map
+                                      (CategoryTheory.CategoryStruct.comp E.ι C.embedding).base).obj
+                                  ↑V)] →
+                        (H : ℝ) →
+                          0 < H →
+                            InnerProductSpace.Core ℂ
+                              ↑(ArithCoh.RelativeCanonical.GeometricComplexPointFibre
+                                  (ArithCoh.SerreLambda.lineInverse (ArithCoh.RelativeCanonical.immersionIdealSheaf E.ι)
+                                    ⋯)
+                                  (CategoryTheory.CategoryStruct.comp
+                                    (ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueDivisorPoint C E σ
+                                      i)
+                                    E.ι))
+'ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalCartierInverseDualPointCore_norm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalCartierInverseDualPointCore_norm : ∀ {K : Type}
+  [inst : Field K] [inst_1 : NumberField K] (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K)
+  (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f) [inst_2 : AlgebraicGeometry.IsIntegral E.D] (σ : K →+* ℂ)
+  (i : ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueSupportIndex C E σ)
+  (k : ArithCoh.Faltings.RiemannRochConstruction.actualResidueFrameIndex C)
+  (V : ↑(ArithCoh.Projective.space (NumberField.RingOfIntegers K) C.dimension).affineOpens)
+  (hV :
+    (TopologicalSpace.Opens.map C.embedding.base).obj ↑V ≤
+      ArithCoh.Faltings.RiemannRochConstruction.actualResidueFrameOpen C E k)
+  [inst_3 : Nonempty ↥↑((TopologicalSpace.Opens.map (CategoryTheory.CategoryStruct.comp E.ι C.embedding).base).obj ↑V)]
+  (H : ℝ) (hH : 0 < H)
+  (v :
+    ↑(ArithCoh.RelativeCanonical.GeometricComplexPointFibre
+        (ArithCoh.SerreLambda.lineInverse (ArithCoh.RelativeCanonical.immersionIdealSheaf E.ι) ⋯)
+        (CategoryTheory.CategoryStruct.comp
+          (ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueDivisorPoint C E σ i) E.ι))),
+  ‖v‖ =
+    ‖(ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalCartierInverseDualPointCoordinate C E σ i k V hV) v‖ * H
+'ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalCartierInverseDualPointCore_unit_norm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalCartierInverseDualPointCore_unit_norm : ∀ {K : Type}
+  [inst : Field K] [inst_1 : NumberField K] (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K)
+  (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f) [inst_2 : AlgebraicGeometry.IsIntegral E.D] (σ : K →+* ℂ)
+  (i : ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueSupportIndex C E σ)
+  (k : ArithCoh.Faltings.RiemannRochConstruction.actualResidueFrameIndex C)
+  (V : ↑(ArithCoh.Projective.space (NumberField.RingOfIntegers K) C.dimension).affineOpens)
+  (hV :
+    (TopologicalSpace.Opens.map C.embedding.base).obj ↑V ≤
+      ArithCoh.Faltings.RiemannRochConstruction.actualResidueFrameOpen C E k)
+  [inst_3 : Nonempty ↥↑((TopologicalSpace.Opens.map (CategoryTheory.CategoryStruct.comp E.ι C.embedding).base).obj ↑V)]
+  (H : ℝ) (hH : 0 < H),
+  ‖ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalCartierInversePointUnit C E σ i k V hV‖ = H

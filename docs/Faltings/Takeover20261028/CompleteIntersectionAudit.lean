@@ -1,0 +1,11 @@
+import FaltingsRRResidueDualityCompleteIntersection
+#check @ArithCoh.Faltings.ResidueDuality.traceDual_eq_jacobian_inv_of_completeIntersection
+#print axioms ArithCoh.Faltings.ResidueDuality.baseChangedPresentation_surjective
+#print axioms ArithCoh.Faltings.ResidueDuality.baseChangedPresentation_ker_span
+#print axioms ArithCoh.Faltings.ResidueDuality.eq_zero_of_smul_det_mem
+#print axioms ArithCoh.Faltings.ResidueDuality.koszulExact_X_sub_C
+#print axioms ArithCoh.Faltings.ResidueDuality.eq_zero_of_smul_psi_det
+#print axioms ArithCoh.Faltings.ResidueDuality.diagonalElement_fibre_injective
+#print axioms ArithCoh.Faltings.ResidueDuality.uniformizerQuotient_isArtinian
+#print axioms ArithCoh.Faltings.ResidueDuality.diagonalElement_uniformizer_primitive
+#print axioms ArithCoh.Faltings.ResidueDuality.traceDual_eq_jacobian_inv_of_completeIntersection

@@ -1,0 +1,43 @@
+@ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalLocalBase_isDVR : ∀ {K : Type} [inst : Field K]
+  [NumberField K] (P : Ideal (NumberField.RingOfIntegers K)) [inst_2 : P.IsPrime],
+  P ≠ ⊥ → IsDiscreteValuationRing (Localization.AtPrime P)
+@ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalLocalCoordinateMap_injective : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K)
+  (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f) [AlgebraicGeometry.IsIntegral E.D]
+  (P : Ideal (NumberField.RingOfIntegers K)) [inst_3 : P.IsPrime],
+  Function.Injective ⇑(ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalLocalCoordinateMap C E P)
+@ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalLocalTraceOrder_span : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K)
+  (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f) [AlgebraicGeometry.IsIntegral E.D]
+  (P : Ideal (NumberField.RingOfIntegers K)) [inst_3 : P.IsPrime],
+  Submodule.span K ↑(ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalLocalTraceOrder C E P) = ⊤
+'ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalCoordinateToGeneric_injective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalTraceOrderEquiv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalTraceOrder_finite' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalTraceOrder_span' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalLocalBase_fractionField' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalLocalBase_isDVR' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalLocalCoordinateMap_injective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalLocalTraceOrderEquiv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalLocalTraceOrder_finite' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalLocalTraceOrder_span' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

@@ -1,0 +1,11 @@
+import FaltingsRRActualGreenCoordinateCovariance
+#print axioms ArithCoh.Faltings.RiemannRochConstruction.actualGreenCanonicalResidueLog
+#print axioms ArithCoh.Faltings.RiemannRochConstruction.actualGreenResidue_chart_change
+#print axioms ArithCoh.Faltings.RiemannRochConstruction.actualGreenResidue_rescaling
+#print axioms ArithCoh.Faltings.RiemannRochConstruction.actualGreenResidue_rescaling_norm
+#print axioms ArithCoh.Faltings.RiemannRochConstruction.actualGreenResidue_chart_norm
+#print axioms ArithCoh.Archimedean.complexFibreMultiplicativeGreen_ratio_limit
+#check @ArithCoh.Faltings.RiemannRochConstruction.actualGreenResidue_chart_change
+#check @ArithCoh.Faltings.RiemannRochConstruction.actualGreenResidue_rescaling
+#check @ArithCoh.Faltings.RiemannRochConstruction.actualGreenResidue_rescaling_norm
+#check @ArithCoh.Faltings.RiemannRochConstruction.actualGreenResidue_chart_norm

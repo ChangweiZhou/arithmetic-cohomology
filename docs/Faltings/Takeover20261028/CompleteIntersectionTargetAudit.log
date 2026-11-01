@@ -1,0 +1,34 @@
+@ArithCoh.Faltings.ResidueDuality.traceDual_eq_jacobian_inv_of_completeIntersection : ∀ {A : Type u_1} {K : Type u_2}
+  {L : Type u_3} [inst : CommRing A] [inst_1 : IsDomain A] [IsDiscreteValuationRing A] [inst_3 : Field K]
+  [inst_4 : Algebra A K] [IsFractionRing A K] [inst_6 : Field L] [inst_7 : Algebra K L] [FiniteDimensional K L]
+  [Algebra.IsSeparable K L] [inst_10 : Algebra A L] [inst_11 : IsScalarTower A K L] (B : Subalgebra A L)
+  [Module.Finite A ↥B] {σ : Type u_4} {ι : Type u_5} [Fintype σ] [DecidableEq σ] [inst_15 : Fintype ι]
+  [inst_16 : DecidableEq ι] (φ : MvPolynomial σ A →ₐ[A] ↥B),
+  Function.Surjective ⇑φ →
+    ∀ (e : ι ≃ σ) (f : ι → MvPolynomial σ A),
+      RingHom.ker φ = Ideal.span (Set.range f) →
+        Submodule.span K ↑B = ⊤ →
+          ↑(φ (ArithCoh.Faltings.ResidueDuality.jacobianMatrix f e).det) ≠ 0 →
+            ∀ (c : L),
+              c ∈ Submodule.traceDual A K 1 ↔ ↑(φ (ArithCoh.Faltings.ResidueDuality.jacobianMatrix f e).det) * c ∈ 1
+'ArithCoh.Faltings.ResidueDuality.baseChangedPresentation_surjective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Faltings.ResidueDuality.baseChangedPresentation_ker_span' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Faltings.ResidueDuality.eq_zero_of_smul_det_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Faltings.ResidueDuality.koszulExact_X_sub_C' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Faltings.ResidueDuality.eq_zero_of_smul_psi_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Faltings.ResidueDuality.diagonalElement_fibre_injective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Faltings.ResidueDuality.uniformizerQuotient_isArtinian' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Faltings.ResidueDuality.diagonalElement_uniformizer_primitive' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Faltings.ResidueDuality.traceDual_eq_jacobian_inv_of_completeIntersection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
