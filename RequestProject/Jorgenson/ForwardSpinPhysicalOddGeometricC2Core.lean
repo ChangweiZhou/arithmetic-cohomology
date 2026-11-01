@@ -1,0 +1,164 @@
+module
+
+public import RequestProject.Jorgenson.ForwardSpinPhysicalOddFourierBasis
+
+public import RequestProject.Jorgenson.ForwardSpinPhysicalGeometricPolynomialC2Core
+public import RequestProject.Jorgenson.ForwardSpinCoverDeckFourierCore
+public import RequestProject.Jorgenson.ForwardSpinCoverPhysicalOddL2
+public import RequestProject.Jorgenson.ForwardHilbertDiagonalGraph
+public import Mathlib.Tactic.FinCases
+public import Mathlib.Tactic.Ring
+
+/-! Original geometric C² graph and genuine physical odd eigenpairs. -/
+
+@[expose] public noncomputable section
+
+open MeasureTheory
+open ArithCoh.Jorgenson.ForwardHilbertDiagonal
+
+namespace ArithCoh.Jorgenson.ForwardFlatTorus
+
+local instance originalOddC2Circle : MeasureSpace UnitAddCircle :=
+  ⟨AddCircle.haarAddCircle⟩
+
+local instance originalOddC2Measurable
+    (c : SpinDoubleCoverKind) (a b : ℝ) (hb : 0 < b) :
+    MeasurableSpace (OriginalSpinPhysicalCover c a b hb) := borel _
+
+local instance originalOddC2Borel
+    (c : SpinDoubleCoverKind) (a b : ℝ) (hb : 0 < b) :
+    BorelSpace (OriginalSpinPhysicalCover c a b hb) := ⟨rfl⟩
+
+local instance originalOddC2Compact
+    (c : SpinDoubleCoverKind) (a b : ℝ) (hb : 0 < b) :
+    CompactSpace (OriginalSpinPhysicalCover c a b hb) :=
+  (originalCoverPhysicalQuotientHomeomorph c a b hb).symm.compactSpace
+
+local instance originalOddC2Probability
+    (c : SpinDoubleCoverKind) (a b : ℝ) (hb : 0 < b) :
+    IsProbabilityMeasure (originalCoverPhysicalQuotientArea c a b hb) :=
+  originalSpinPhysicalQuotientArea_probability c a b hb
+
+/-- A genuine original Fourier mode carries the CORRECT geometric
+first-order dbar eigenpair in physical covering L². This is proved
+from the separately constructed physical C² derivatives, their
+ordinary Fourier integration-by-parts equation, and uniqueness of
+the independently closed first-order spectral graph. -/
+theorem originalSpinPhysicalFourierC2Mode_dolbeault_toLp
+    (c : SpinDoubleCoverKind) (a b : ℝ) (hb : 0 < b)
+    (k : FlatTorusFrequency) :
+    ContinuousMap.toLp 2
+      (originalCoverPhysicalQuotientArea c a b hb) ℂ
+      (originalSpinPhysicalFourierC2Mode c a b hb k).dolbeault =
+        originalCoverPhysicalDolbeaultSymbol c a b k •
+          originalCoverPhysicalFourierBasis c a b hb k := by
+  let D := originalSpinPhysicalFourierC2Mode c a b hb k
+  let A := originalCoverPhysicalDolbeaultFourierOperator c a b hb
+  let e := originalCoverPhysicalFourierBasis c a b hb
+  have hgeom :
+      (ContinuousMap.toLp 2 (originalCoverPhysicalQuotientArea c a b hb) ℂ D.f,
+       ContinuousMap.toLp 2 (originalCoverPhysicalQuotientArea c a b hb)
+         ℂ D.dolbeault) ∈ A.graph :=
+    originalSpinPhysicalGeometricDolbeault_mem_closedFourierGraph
+      c a b hb D
+  have hmode : (e k,
+      originalCoverPhysicalDolbeaultSymbol c a b k • e k) ∈ A.graph := by
+    rw [originalCoverPhysicalDolbeaultFourierOperator_graph]
+    exact diagonalGraph_basis_pair e
+      (originalCoverPhysicalDolbeaultSymbol c a b) k
+  have hsource : ContinuousMap.toLp 2
+      (originalCoverPhysicalQuotientArea c a b hb) ℂ D.f = e k :=
+    originalSpinPhysicalFourierC2Mode_toLp c a b hb k
+  rw [hsource] at hgeom
+  exact A.mem_graph_snd_inj' hgeom hmode rfl
+
+/-- A genuine geometric physical C² dbar input whose L²
+class lies in the ORIGINAL deck-odd geometric Hilbert
+subspace. This condition is checked using the actual deck
+unitary, not by choosing a Fourier sign at construction. -/
+abbrev OriginalSpinPhysicalOddC2Data
+    (c : SpinDoubleCoverKind) (a b : ℝ) (hb : 0 < b) :=
+  {D : OriginalSpinPhysicalC2Data c a b hb //
+     ContinuousMap.toLp 2
+       (originalCoverPhysicalQuotientArea c a b hb) ℂ D.f ∈
+       originalCoverPhysicalOddL2 c a b hb}
+
+/-- An actual geometric C² deck-odd dbar graph PAIR,
+whose output is provably odd by the real geometric
+closed-Fourier graph inclusion and deck invariance. -/
+def originalSpinPhysicalOddC2Pair
+    (c : SpinDoubleCoverKind) (a b : ℝ) (hb : 0 < b)
+    (D : OriginalSpinPhysicalOddC2Data c a b hb) :
+    originalCoverPhysicalOddL2 c a b hb ×
+      originalCoverPhysicalOddL2 c a b hb :=
+  (⟨ContinuousMap.toLp 2
+      (originalCoverPhysicalQuotientArea c a b hb) ℂ D.val.f,
+      D.property⟩,
+   ⟨ContinuousMap.toLp 2
+      (originalCoverPhysicalQuotientArea c a b hb) ℂ D.val.dolbeault,
+      originalSpinPhysicalGeometricDolbeault_preserves_odd
+        c a b hb D.val D.property⟩)
+
+/-- The original PHYSICAL odd geometric first-order C² graph
+is defined as the range of independently differentiated
+real geometric quotient functions, NOT as a Fourier graph. -/
+def originalSpinPhysicalOddGeometricC2Graph
+    (c : SpinDoubleCoverKind) (a b : ℝ) (hb : 0 < b) :
+    Set (originalCoverPhysicalOddL2 c a b hb ×
+      originalCoverPhysicalOddL2 c a b hb) :=
+  Set.range (originalSpinPhysicalOddC2Pair c a b hb)
+
+/-- The ORIGINAL geometric odd C² graph is INCLUDED in the
+independently constructed CLOSED physical odd spectral graph.
+The proof uses genuine geometric first-order C² Fourier
+coefficients, physical Euclidean-area L² transport and
+actual deck invariance, not a free graph equality. -/
+theorem originalSpinPhysicalOddGeometricC2Graph_subset_closedFourier
+    (c : SpinDoubleCoverKind) (a b : ℝ) (hb : 0 < b) :
+    originalSpinPhysicalOddGeometricC2Graph c a b hb ⊆
+      (originalCoverPhysicalOddDolbeaultFourierOperator c a b hb).graph := by
+  rintro _ ⟨D,rfl⟩
+  rw [originalCoverPhysicalOddDolbeaultFourierOperator_graph]
+  exact originalSpinPhysicalGeometricDolbeault_mem_closedFourierGraph
+    c a b hb D.val
+
+/-- Every actual original twisted spin covering Fourier
+mode is represented by an honest original geometric
+physical C² function with the same differentiated dbar
+eigenpair, viewed in the ACTUAL deck-odd Hilbert subspace. -/
+theorem originalSpinPhysicalOddModePair_mem_geometricC2
+    (c : SpinDoubleCoverKind) (a b : ℝ) (hb : 0 < b)
+    (p : ℤ × ℤ) :
+    (originalSpinPhysicalOddFourierBasis c a b hb p,
+      originalCoverPhysicalDolbeaultSymbol c a b
+        (originalSpinPhysicalOddFourierIndex c p) •
+          originalSpinPhysicalOddFourierBasis c a b hb p) ∈
+      originalSpinPhysicalOddGeometricC2Graph c a b hb := by
+  let k := originalSpinPhysicalOddFourierIndex c p
+  let D := originalSpinPhysicalFourierC2Mode c a b hb k
+  have hodd : ContinuousMap.toLp 2
+      (originalCoverPhysicalQuotientArea c a b hb) ℂ D.f ∈
+      originalCoverPhysicalOddL2 c a b hb := by
+    rw [originalSpinPhysicalFourierC2Mode_toLp]
+    exact originalSpinPhysicalOddFourierBasis_mem c a b hb p
+  refine ⟨⟨D,hodd⟩,?_⟩
+  apply Prod.ext
+  · apply Subtype.ext
+    exact originalSpinPhysicalFourierC2Mode_toLp c a b hb k
+  · apply Subtype.ext
+    exact originalSpinPhysicalFourierC2Mode_dolbeault_toLp c a b hb k
+
+/-- Since the independently built physical odd Fourier operator
+is CLOSED, the closure of the genuine original odd geometric C²
+graph is a SUBSET of that spectral graph. Equality is a separate
+finite-odd-mode graph-core theorem. -/
+theorem originalSpinPhysicalOddGeometricC2Graph_closure_subset
+    (c : SpinDoubleCoverKind) (a b : ℝ) (hb : 0 < b) :
+    closure (originalSpinPhysicalOddGeometricC2Graph c a b hb) ⊆
+      (originalCoverPhysicalOddDolbeaultFourierOperator c a b hb).graph :=
+  closure_minimal
+    (originalSpinPhysicalOddGeometricC2Graph_subset_closedFourier
+      c a b hb)
+    (originalCoverPhysicalOddDolbeaultFourierOperator_isClosed c a b hb)
+
+end ArithCoh.Jorgenson.ForwardFlatTorus

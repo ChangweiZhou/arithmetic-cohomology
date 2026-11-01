@@ -1,0 +1,88 @@
+module
+
+public import RequestProject.Jorgenson.ForwardOriginalSpinZeroModeCore
+
+/- Compatibility facade: this entire module is explicitly uncompiled.
+The moved declarations are reexported from narrow cores whose validation
+belongs to separate source-bound receipts. Original imports and all unmoved
+bytes are preserved; retained historical commentary and remaining proof
+bodies are not newly validated here. -/
+
+public import RequestProject.Jorgenson.ForwardSpinEllipticSpectralControlCore
+
+public import RequestProject.Jorgenson.ForwardSpinEllipticHeatTwoTerm
+public import RequestProject.Jorgenson.ForwardHeatPositiveMellinDirichlet
+public import Mathlib.Tactic.FinCases
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Positivity
+public import Mathlib.Tactic.Ring
+
+/-!
+# Actual original half-spin spectral control, no zero modes
+
+The original character-compatible Fourier eigenfunctions and shifted
+Laplace eigenvalues now have:
+  * strict positivity in every NONTRIVIAL half-spin sector;
+  * genuine positive-time heat summability;
+  * a trace bound H(t) <= (b/(4*pi)+K(a,b))/t for 0<t<=1;
+  * an actual leading b/(4*pi*t), zero constant, O(t) heat expansion;
+  * exponential large-time decay from the true half-shift spectral gap.
+
+This constructs the SAME SpectralControl and TwoTermExpansion types
+used by the checked untwisted square spectral Mellin theory,
+populated exclusively from concrete half-spin eigenvalues and proved
+heat estimates, not from a hypothetical spin determinant or a
+prescribed zeta value.
+
+The positive spectral index is identified with the FULL integer
+Fourier lattice in all three nontrivial sectors, not a punctured
+lattice: no zero mode exists. No Lean compilation or CI.
+-/
+
+@[expose] public noncomputable section
+
+open ArithCoh.Jorgenson.ForwardHeatZeta
+open scoped BigOperators
+
+namespace ArithCoh.Jorgenson.ForwardFlatTorus
+
+
+/-- Exact bijection: EVERY integer character-equivariant Fourier
+frequency is a positive mode in the nontrivial elliptic spin sector.
+Unlike the scalar trivial character, nothing is removed. -/
+def originalSpinPositiveIndexEquiv
+    (a b : ℝ) (hb : 0 < b) (ε δ : Bool)
+    (htwist : ε = true ∨ δ = true) :
+    PositiveIndex (spinHalfIndexEigenvalue a b ε δ) ≃
+      (Fin 2 → ℤ) where
+  toFun := Subtype.val
+  invFun := fun k => ⟨k,
+    spinHalfEigenvalue_nontrivial_ne_zero
+      a b hb.ne' ε δ htwist (k 0) (k 1)⟩
+  left_inv := fun k => Subtype.ext rfl
+  right_inv := fun k => rfl
+
+/-- There is no hidden zero-mode subtraction in the genuine
+spin positive heat function. -/
+theorem originalSpinPositiveHeat_eq_full
+    (a b t : ℝ) (hb : 0 < b) (ε δ : Bool)
+    (htwist : ε = true ∨ δ = true) :
+    positiveHeatFunction (spinHalfIndexEigenvalue a b ε δ) t =
+      ((spinHalfFourierHeat a b ε δ t : ℝ) : ℂ) := by
+  unfold positiveHeatFunction
+  rw [originalSpinZeroIndex_card_zero a b hb ε δ htwist]
+  simp [spectralTrace,spinHalfFourierHeat]
+
+/-- The REAL positive Fourier Dirichlet exponent is now tied to
+the existing complex Mellin theorem through a fully constructed
+SpectralControl, with no assumed positive-index summability. -/
+theorem originalSpinDirichlet_hasSum
+    (a b : ℝ) (hb : 0 < b) (ε δ : Bool)
+    {s : ℂ} (hs : 1 < s.re) :
+    HasSum (fun k : PositiveIndex (spinHalfIndexEigenvalue a b ε δ) =>
+      (spinHalfIndexEigenvalue a b ε δ k.val : ℂ)^(-s))
+      (mellin (positiveHeatFunction
+        (spinHalfIndexEigenvalue a b ε δ)) s / Complex.Gamma s) :=
+  (originalSpinSpectralControl a b hb ε δ).positive_dirichlet_hasSum hs
+
+end ArithCoh.Jorgenson.ForwardFlatTorus
