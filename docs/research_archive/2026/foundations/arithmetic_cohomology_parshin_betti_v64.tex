@@ -1,0 +1,519 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,tabularx,array,enumitem}
+\usepackage{xcolor,microtype}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=blue!55!black,urlcolor=blue!55!black]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{problem}[theorem]{Problem}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{warning}[theorem]{Warning}
+
+\newcommand{\OK}{\mathcal O_K}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\tors}{\mathrm{tor}}
+\newcommand{\fr}{\mathrm{fr}}
+\newcommand{\Perf}{\mathsf{Perf}}
+\newcommand{\Cone}{\operatorname{Cone}}
+\newcommand{\Nm}{\operatorname{N}}
+\newcommand{\covol}{\operatorname{covol}}
+\newcommand{\DONE}{\textcolor{green!45!black}{\textbf{proved/standard}}}
+\newcommand{\PARTIAL}{\textcolor{orange!80!black}{\textbf{partial}}}
+\newcommand{\OPEN}{\textcolor{red!65!black}{\textbf{open}}}
+\newcommand{\EXTERNAL}{\textcolor{purple!70!black}{\textbf{external}}}
+
+\title{Arithmetic Cohomology after Iteration 63\\
+\large Arithmetic Betti Numbers and the Parshin BMY Test}
+\author{}
+\date{Iteration 64 --- 21 July 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This note asks whether the arithmetic-cohomology framework surviving iteration 63 has
+arithmetic applications, and tests it against the Hodge--Betti proof in Parshin's paper on
+ramified coverings and Diophantine equations.  The answer has two parts.  The framework
+has rigorous identity- and computation-level consumers: arithmetic Riemann--Roch and
+Noether determinants, theta and successive-minimum data on an actual Hodge presentation,
+finite Fitting lengths, Petri wall multiplicities, and local degeneration packets.  It
+does not produce a new BMY, Szpiro, height--conductor, or truncated-counting inequality.
+
+The reason is more precise than ``an estimate is missing.''  Parshin's proof uses the
+compactly supported Betti number of an open \emph{complex surface}, a Leray bound for a
+punctured complex base, and the inclusion of two Hodge summands
+\(H^{2,0}\oplus H^{0,2}\) in \(H^2\).  None of the three real-valued shadows in the
+current arithmetic theory has that type.  The third Price row is a wrapped dual-lattice
+value attached to \(H^1\), not an \(H^{0,2}\)-space.  The packet has no constructed
+coherent compact-support theory for the required open arithmetic surface, and scalar
+exactness is replaced by anomaly cells.  The transfer therefore breaks before the
+arithmetic Noether formula is reached.  No conjectural inequality is asserted here.
+\end{abstract}
+
+\tableofcontents
+
+\section{Status after iteration 63}
+
+The framework has two established layers and one analytic boundary extension.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em]
+\item The canonical layer is the perfect direct image with its Postnikov tower,
+cohomology modules, torsion, Fitting ideals, maps, Hermitian anomaly classes, and total
+Deligne--Quillen determinant.
+\item On an actual Hermitian geometric presentation one retains the Dolbeault Hilbert
+complex, heat operators, harmonic metrics, products, and shape-sensitive lattice data.
+This layer does not descend after the Hodge norms have been forgotten.
+\item At a separating node the proposed value is the Calder\'on relation together with
+kernel/cokernel traces, the critical indicial packet, and polyhomogeneous Gram data.
+Iteration 63 constructs the value type and affine diagnostics; full variable-coefficient
+Arakelov transport remains open.
+\end{enumerate}
+
+These layers must not be compressed into one purported triple of canonical nonnegative
+real numbers.  Iteration 57 proved that the determinant/Hermitian-derived quotient forgets
+metric shape, while iteration 63 did not reverse that no-go result.
+
+\section{Four notions that have been called Betti numbers}
+
+Let
+\[
+ f:X\longrightarrow S=\Spec\OK
+\]
+be regular, projective, and flat of relative dimension one, and let
+\(\overline E^\bullet\) be an actual bounded Hermitian perfect complex.  Put
+\[
+ C(E)=Rf_*E^\bullet\in\Perf(\OK),\qquad
+ M^i(E)=H^i(C(E)).
+\]
+
+\subsection{Canonical algebraic ranks}
+
+\begin{definition}[Canonical algebraic Betti data]
+The canonical degree-\(i\) Betti module and rank are
+\[
+ \mathcal B^i_{\rm alg}(E)=M^i(E),\qquad
+ \beta^i_{\rm alg}(E)=\rk_{\OK}M^i(E).
+\]
+The finite contribution is retained separately as the torsion module
+\(M^i(E)_{\tors}\), or as the divisor
+\[
+ \tau^i(E)=\sum_{\mathfrak p}
+ \operatorname{length}_{(\OK)_{\mathfrak p}}
+      M^i(E)_{\tors,\mathfrak p}\,[\mathfrak p].
+\]
+\end{definition}
+
+These are intrinsic to the perfect direct image.  They are the only quantities in the
+present theory that should be called canonical arithmetic Betti \emph{numbers} without a
+qualifier.  For a line bundle in sheaf degree zero only \(M^0=H^0(X,E)\) and
+\(M^1=H^1(X,E)\) occur.  There is no third coherent cohomology module secretly supplied
+by the formalism.
+
+\subsection{Harmonic dimensions and heat profiles}
+
+At an embedding \(\sigma:K\hookrightarrow\mathbb C\), let
+\(\Box^q_{E,\sigma}\) be the Laplacian of the total Dolbeault complex and let
+\(K^q_{E,\sigma}=e^{-\Box^q_{E,\sigma}}\).
+
+\begin{definition}[Harmonic Betti number and heat profile]
+Define
+\[
+ \beta^q_{\sigma,\rm Hdg}(E)
+   =\dim_{\mathbb C}\ker\Box^q_{E,\sigma},
+ \qquad
+ b^q_{\sigma}(t;E)=\Tr(e^{-t\Box^q_{E,\sigma}}),\quad t>0.
+\]
+Then
+\[
+ \lim_{t\to\infty}b^q_{\sigma}(t;E)
+   =\beta^q_{\sigma,\rm Hdg}(E).
+\]
+\end{definition}
+
+The Hodge comparison identifies the harmonic space with
+\(M^q(E)\otimes_{\OK,\sigma}\mathbb C\) in the smooth proper scope.  The fixed-time
+quantity \(b^q_\sigma(t;E)\) is positive, but it is not a Betti number: it includes every
+positive eigenvalue, varies with the metric and \(t\), and contains no integral torsion.
+Its alternating supertrace is an index, not an arithmetic Euler characteristic.
+
+For the complex curve \(X_\sigma\) itself, the ordinary topological Betti numbers are
+\[
+ (b_0,b_1,b_2)(X_\sigma)=(1,2g,1).
+\]
+They are unchanged when vertical fibers are removed from the arithmetic model and hence
+cannot record its bad primes.
+
+\subsection{The Price point and wrapped values}
+
+Let \(M\) be a finitely generated Hermitian \(\OK\)-module.  Use the underlying
+Minkowski lattice with the fixed trace/inverse-different normalization, put
+\(M_{\fr}=M/M_{\tors}\), and set
+\[
+ \rho(M_{\fr})=\sum_{x\in M_{\fr}}e^{-\pi\|x\|^2}.
+\]
+The dual lattice is taken with the corresponding trace pairing.
+
+\begin{definition}[Price values]
+\[
+ p^0(M)=\log\#M_{\tors}+\log\rho(M_{\fr}),
+ \qquad
+ p^1(M_{\fr})=\log\rho(M_{\fr}^{\vee}).
+\]
+Poisson summation gives
+\[
+ p^0(M)-p^1(M_{\fr})
+ =\log\#M_{\tors}-\log\covol(M_{\fr}).
+\]
+\end{definition}
+
+These quantities are nonnegative for a fixed normed lattice and retain its shape.  They
+are not invariants of the tight Hermitian-derived quotient.  Indeed, the equal-determinant
+family
+\[
+ Q_a(m,n)=a^2m^2+a^{-2}n^2
+\]
+has fixed determinant but theta mass asymptotic to \(a\).  This is the shape-collapse
+obstruction of iteration 57.
+
+\subsection{The restricted three-row numerical realization}
+
+For a line bundle, or a two-row perfect input, write
+\[
+ A=H^0(X,E),\qquad B=H^1(X,E)
+\]
+with the harmonic \(L^2\) metrics induced by the chosen geometric presentation.  Define
+\begin{align*}
+ t^0(E)&=p^0(A),\\
+ t^1(E)&=p^1(A_{\fr})+p^0(B),\\
+ t^2(E)&=p^1(B_{\fr}).
+\end{align*}
+Let
+\[
+ a_Q(E)=\widehat{\deg}\lambda_Q(E)
+       -\widehat{\deg}\lambda_{L^2}(H^\bullet E)
+\]
+with the fixed determinant sign and number-field normalization.
+
+\begin{definition}[Restricted arithmetic numerical rows]
+\[
+ \boxed{
+ (h^0_{\rm Hdg},h^1_{\rm Hdg},h^2_{\rm Hdg})(E)
+ =\bigl(t^0(E),t^1(E)-a_Q(E),t^2(E)\bigr).}
+\]
+Their alternating sum is
+\[
+ h^0_{\rm Hdg}-h^1_{\rm Hdg}+h^2_{\rm Hdg}
+ =\widehat{\deg}\lambda_Q(E).
+\]
+\end{definition}
+
+The notation is convenient, but these values are not classical Betti numbers:
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em]
+\item they depend on the complete Hodge presentation;
+\item \(h^1_{\rm Hdg}\) can be signed because it contains \(-a_Q\);
+\item a triangle gives a long exact packet plus Bott--Chern and analytic-torsion cells,
+not termwise scalar additivity;
+\item \(h^2_{\rm Hdg}=p^1(B_{\fr})\) is a wrapped dual-lattice mass, not the dimension
+of a degree-two cohomology space.
+\end{enumerate}
+
+\begin{warning}[Terminology]
+The words ``arithmetic Betti number'' should henceforth mean
+\(\beta^i_{\rm alg}\), or else carry one of the explicit qualifiers
+\(\rm Hdg\), heat, or Price.  In particular, the triple
+\((h^0_{\rm Hdg},h^1_{\rm Hdg},h^2_{\rm Hdg})\) should be called the restricted
+numerical realization, not the Betti triple.
+\end{warning}
+
+\section{Parshin's geometric argument}
+
+We isolate the argument on pages 254--255 of Parshin \cite{Parshin}.  Let
+\(f:V\to B\) be a nonisotrivial family of curves over a smooth complete complex curve,
+let \(S\subset B\) be the bad fibers, put \(s=\#S\), and set
+\[
+ U=V-f^{-1}(S).
+\]
+
+\subsection{The compact-support Betti lemma}
+
+Parshin proves
+\begin{equation}\label{eq:parshin-betti}
+ b_c^2(U)\le 2g\bigl(2g(B)+s\bigr)+3.
+\end{equation}
+The ingredients are:
+\begin{enumerate}[label=\textup{(P\arabic*)},leftmargin=2.7em]
+\item the compact-support Euler identity for the open complex surface \(U\);
+\item Poincar\'e duality \(b_c^3(U)=b^1(U)\);
+\item multiplicativity of the compact-support Euler characteristic for the smooth
+fibration \(U\to B-S\);
+\item the Leray spectral sequence for the rank-\(2g\) local system
+\(R^1f_*\mathbb C\) on the punctured Riemann surface \(B-S\).
+\end{enumerate}
+For a nonisotrivial elliptic family the invariant terms vanish and the sharper estimate is
+\begin{equation}\label{eq:parshin-ell}
+ b_c^2(U)\le 2\bigl(2g(B)+s\bigr)-1.
+\end{equation}
+
+\subsection{The Hodge step}
+
+The localization sequence contains
+\begin{equation}\label{eq:loc}
+ H_c^2(U,\mathbb C)\longrightarrow H^2(V,\mathbb C)
+ \longrightarrow H^2(f^{-1}(S),\mathbb C).
+\end{equation}
+Hodge theory places \(H^2(V,\mathcal O_V)=H^{0,2}(V)\) and its conjugate
+\(H^{2,0}(V)\) inside \(H^2(V,\mathbb C)\).  The fiber classes on the right of
+\eqref{eq:loc} are of type \((1,1)\), so these two summands come from
+\(H_c^2(U,\mathbb C)\).  For an elliptic surface, using
+\(q(V)=g(B)\), Parshin obtains
+\begin{equation}\label{eq:hodge-bound}
+ \chi(\mathcal O_V)
+ \le \frac12 b_c^2(U)-g(B)+1.
+\end{equation}
+
+\subsection{Noether closes the geometric proof}
+
+For a relatively minimal elliptic surface in this setting,
+\(c_1^2(V)=0\), and the Noether formula gives
+\[
+ 12\chi(\mathcal O_V)=c_2(V)=\delta,
+\]
+where \(\delta\) is the sum of the Euler contributions of the singular fibers.  Combining
+this with \eqref{eq:parshin-ell} and \eqref{eq:hodge-bound} yields
+\[
+ \delta\le 12s+6(2g(B)-2)+18.
+\]
+This is Parshin's second proof of the geometric Szpiro inequality.  His first section also
+derives fibred inequalities from the genuine complex-surface BMY inequality
+\(c_1^2\le3c_2\); that proof already uses BMY as its positivity input rather than deriving
+it from cohomology.
+
+\section{Where the arithmetic transfer breaks}
+
+Let \(\mathcal S\) be a finite set of finite places and put
+\(U=X-X_{\mathcal S}\).  The following failures occur in logical order.
+
+\subsection{Failure 1: the required compact-support object is not in the theory}
+
+The current source is proper coherent/perfect cohomology.  For a closed vertical
+subscheme \(i:Z\hookrightarrow X\), one can form algebraic localization cones such as
+\[
+ \Cone\bigl(R\Gamma(X,E)\to R\Gamma(Z,i^*E)\bigr)[-1].
+\]
+This is useful relative coherent data, but it has not been proved to be a compact-support
+theory satisfying the duality, Euler identity, and Leray properties used for
+\(H_c^2(U,\mathbb C)\).  In coherent categories, extension by zero across an open
+immersion does not provide the missing proper perfect object in the manner needed here.
+
+At every archimedean embedding, removing vertical fibers changes nothing:
+\(U_\sigma=X_\sigma\).  Hence the heat/Hodge component by itself cannot see
+\(\mathcal S\).  Only the finite cone changes.
+
+\subsection{Failure 2: there is no arithmetic analogue of the Betti lemma}
+
+Parshin's bound \eqref{eq:parshin-betti} is a dimension count for a local system on the
+punctured Riemann surface \(B-S\).  The coherent base \(\Spec\OK[\mathcal S^{-1}]\) is
+affine, so its coherent \(H^1\) does not supply an analogue of
+\(2g(B)+s\).  The arithmetic quantities that could replace it include the field
+discriminant, units, class groups, regulators, ramification, and perhaps compactly
+supported \(\ell\)-adic cohomology.  None is contained in the current finite-place rule,
+which retains modules, lengths, and Fitting ideals but no Frobenius or coefficient
+cohomology.
+
+Thus no theorem of the form
+\[
+ b^2_{c,\rm ar}(U)\le
+ C_1\sum_{v\in\mathcal S}\log\Nm v
+ C_2\log|D_K|+C_3[K:\mathbb Q]
+\]
+has been defined or proved by the framework.
+
+\subsection{Failure 3: the Hodge inclusion has no arithmetic counterpart}
+
+The decisive classical map has the type
+\[
+ H^{2,0}(V)\oplus H^{0,2}(V)
+ \hookrightarrow H_c^2(U,\mathbb C).
+\]
+An arithmetic surface has complex fibers of complex dimension one, not two.  The current
+third numerical row
+\[
+ h^2_{\rm Hdg}(\mathcal O_X)=p^1(H^1(X,\mathcal O_X)_{\fr})
+\]
+is a real logarithmic theta mass of a dual lattice.  It is not a vector space, has no
+dimension, and is not a Hodge summand of a degree-two compact-support group.  There is
+therefore no constructed arrow from which an arithmetic analogue of
+\eqref{eq:hodge-bound} could follow.
+
+This is a type mismatch, not an estimate that can be repaired by choosing a larger
+constant.
+
+\subsection{Failure 4: packets do not give dimension inequalities}
+
+Parshin uses nonnegative integer dimensions and exact sequences.  Our canonical layer
+does give exact triangles and long exact modules, but the shape-sensitive scalar layer is
+exact only after retaining theta, Bott--Chern, and analytic-torsion defects.  The corrected
+middle value \(h^1_{\rm Hdg}=t^1-a_Q\) may be negative.  Consequently an alternating
+Euler identity cannot be rearranged into an upper bound for one row by discarding the
+others.
+
+\subsection{Failure 5: arithmetic Noether is an identity, not BMY}
+
+With a fixed standard normalization, arithmetic Noether has the schematic form
+\begin{equation}\label{eq:noether}
+ 12\,\widehat{\deg}\lambda_F
+ =\widehat\omega^{,2}
+  +\sum_{v\nmid\infty}\delta_v\log\Nm v
+  +\sum_{\sigma}\delta_F(X_\sigma)
+  +c(g)[K:\mathbb Q].
+\end{equation}
+The heat packet determines the spectral term entering \(\delta_F\), and the determinant
+core records \(\lambda_F\).  This proves that the framework can reconstruct every term of
+\eqref{eq:noether}; it gives no inequality between them.
+
+To finish Parshin's arithmetic program one would still need an independent coercive
+estimate bounding the determinant/height or \(\widehat\omega^{,2}\) by a truncated bad-
+reduction term.  In genus three, the Petri/Gross--Schoen normal height shows concretely
+why local wall anatomy does not supply that estimate.  A section can meet the smooth
+interior hyperelliptic divisor to high order while the node count is zero.
+
+\begin{theorem}[Parshin transfer verdict]
+The constructions through iteration 63 do not imply an arithmetic version of Parshin's
+compact-support Betti lemma, his Hodge inequality \eqref{eq:hodge-bound}, or the ensuing
+Szpiro/BMY inequality.  The proof cannot presently be transferred past the formation of
+the open complement.  Even if a compact-support extension were added, the Leray bound and
+the Hodge comparison would be new theorems, and arithmetic Noether would still require an
+external height--conductor inequality.
+\end{theorem}
+
+\section{Arithmetic applications that are presently justified}
+
+The negative Parshin test does not make the theory empty.  It fixes the level of the
+applications that can be claimed.
+
+\begin{center}\small
+\renewcommand{\arraystretch}{1.12}
+\begin{tabularx}{\textwidth}{@{}p{0.29\textwidth}p{0.18\textwidth}X@{}}
+\toprule
+Application & Status & Exact content \\
+\midrule
+Number-ring Price/Poisson theory & \DONE &
+The identity \(p^0-p^1=\log\#M_{\tors}-\log\covol(M_{\fr})\) recovers the
+dimension-zero arithmetic Riemann--Roch formula. \\
+Arithmetic Riemann--Roch and Noether & \DONE &
+The determinant realization reproduces the Quillen/Faltings determinant and its anomaly
+formula.  This is exact reconstruction, not a new inequality. \\
+Fixed-curve theta and minima & \DONE{} on actual Hodge input &
+The heat/Hodge packet determines the Gram lattices, theta masses, and successive minima.
+It can support certified calculations and known geometry-of-numbers estimates. \\
+Dualizing-sheaf minima bridge & \PARTIAL &
+The audited leading asymptotic comparison of \(\widehat\omega_a^{,2}\) with
+pluricanonical minima survives.  It does not bound those minima by conductor data, and
+the earlier favorable finite-\(N\) correction was retracted. \\
+Finite wall multiplicities & \DONE &
+Fitting ideals and cokernel lengths recover orders of determinant sections, including the
+Petri wall and finite boundary corrections. \\
+Separating one-node anatomy & \PARTIAL &
+The affine critical packet and balanced \(K^2\) logarithm are proved in iteration 63;
+published determinant asymptotics provide the scalar check.  Full Arakelov operator
+transport remains open. \\
+New BMY, Szpiro, Bogomolov, or effective Mordell theorem & \OPEN/\EXTERNAL &
+No such theorem follows from the current framework. \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+The strongest honest arithmetic use is therefore local and computational: given a
+specific arithmetic family, the theory keeps integral cohomology, torsion, maps, spectra,
+Gram matrices, and wall orders in one compatible ledger.  It can verify exact formulas,
+compute local contributions, and expose precisely which global estimate is missing.
+
+There is also a qualitative successive-minimum consequence obtainable from standard
+arithmetic Noether, Minkowski, and a known genus-dependent lower bound for
+\(\delta_F\): after fixing all metric and discriminant normalizations one obtains an
+inequality of the shape
+\[
+ \widehat\omega^{,2}
+ \le 12[K:\mathbb Q]\sum_{i=1}^{g}-\log\lambda_i
+      +C(g,K),
+\]
+where \(\lambda_i\) are the successive minima of the Hodge lattice
+\(H^0(X,\omega)\).  Its force comes from Minkowski and the external lower bound for
+\(\delta_F\), not from a new Betti argument.  The project should not print an explicit
+\(C(g,K)\) until the inverse-different, real/complex-place, and Faltings/Quillen
+normalizations are recomputed in one ledger.
+
+\section{What would be needed to revive Parshin's route}
+
+A genuine transfer would require all of the following, not merely a refinement of the
+heat packet:
+\begin{enumerate}[label=\textbf{A\arabic*.},leftmargin=3em]
+\item a compact-support arithmetic cohomology for open arithmetic surfaces with
+localization, Poincar\'e duality, and a compatible determinant/heat realization;
+\item a coefficient theory at finite places rich enough to formulate an arithmetic Leray
+bound involving \(\mathcal S\), \(D_K\), ramification, and the relevant monodromy;
+\item a positivity theorem comparing an arithmetic Hodge piece with the compact-support
+middle object;
+\item a scalar inequality stable under all anomaly cells;
+\item finally, a height--conductor estimate strong enough to turn arithmetic Noether into
+an upper bound.
+\end{enumerate}
+
+Items A2--A5 contain essentially the missing arithmetic BMY/Szpiro force.  Adding them as
+axioms would repackage the desired theorem rather than prove it.  The realistic next
+application target is therefore not Parshin's global inequality, but a fully certified
+fixed-family computation or a restricted class for which the needed height estimate is
+already known independently, such as a calibrated hyperelliptic family.
+
+\section{Conclusion}
+
+Iteration 63 leaves a coherent object-valued arithmetic cohomology theory and a useful
+shape-sensitive realization on actual Hermitian presentations.  It does not leave
+canonical scalar Betti numbers in degrees \(0,1,2\).  The canonical numbers are the ranks
+of the integral cohomology modules; heat traces are spectral profiles; and the Price--
+Quillen triple is a presentation-dependent signed numerical realization.
+
+Parshin's geometric proof succeeds because topology, Hodge decomposition, and Noether
+fit together on a complex surface.  In the arithmetic setting the archimedean fiber is
+only a complex curve and the finite primes are not topological punctures of a complex
+base.  The present theory faithfully records both kinds of local data, but it does not
+create the missing global positivity relation between them.  Its current arithmetic
+yield is exact reconstruction, local wall/degeneration calculus, and lattice-sensitive
+computation; a global BMY or Szpiro application remains external.
+
+\begin{thebibliography}{9}\small
+\bibitem{Parshin}
+A.~N.~Parshin,
+\emph{On the application of ramified coverings in the theory of Diophantine equations},
+Math. USSR-Sb. \textbf{66} (1990), no.~1, 249--264.
+
+\bibitem{Price}
+T.~M.~Price,
+\emph{Numerical cohomology},
+Algebraic Geometry \textbf{4} (2017), no.~2, 136--159.
+
+\bibitem{deJong}
+R.~de Jong,
+\emph{Faltings delta-invariant and semistable degeneration},
+J. Differential Geom. \textbf{111} (2019), 241--301.
+
+\bibitem{v57}
+\emph{Arithmetic Numerical Cohomology, Iteration 57: Shape Collapse and the Maximal
+Canonical Theory}, working research memo, July 2026.
+
+\bibitem{v63}
+\emph{Arithmetic Cohomology at One Node IV: The Critical Indicial Packet}, working
+research memo, iteration 63, July 2026.
+\end{thebibliography}
+
+\end{document}

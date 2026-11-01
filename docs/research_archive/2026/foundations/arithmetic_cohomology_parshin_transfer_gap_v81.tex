@@ -1,0 +1,698 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1.05in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools,mathrsfs}
+\usepackage{booktabs,longtable,array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{deepblue}{RGB}{28,67,112}
+\definecolor{darkred}{RGB}{130,38,38}
+\definecolor{darkgreen}{RGB}{38,105,64}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=deepblue,
+  citecolor=deepblue,
+  urlcolor=deepblue
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{problem}[theorem]{Problem}
+\newtheorem{conclusion}[theorem]{Conclusion}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{warning}[theorem]{Warning}
+
+\newcommand{\OK}{\mathcal O_K}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\Cone}{\operatorname{Cone}}
+\newcommand{\dR}{\mathrm{dR}}
+\newcommand{\fin}{\mathrm{fin}}
+\newcommand{\abs}{\mathrm{abs}}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\whdeg}{\widehat{\deg}}
+\newcommand{\whomega}{\widehat{\omega}}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Sha}{\mathop{\mathrm{Sha}}}
+\newcommand{\DONE}{\textcolor{darkgreen}{\textsc{done}}}
+\newcommand{\OPEN}{\textcolor{darkred}{\textsc{open}}}
+\newcommand{\EXTERNAL}{\textcolor{deepblue}{\textsc{external}}}
+
+\title{\textbf{Why the Parshin Transfer Still Fails in Genus Two}\\
+\large The missing arithmetic dimension principle and the correct genus-three test}
+\author{Arithmetic cohomology project}
+\date{30 July 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The preceding iterations answered the wrong comparison question.  The
+existence of an unconditional genus-two inequality by the
+Kausz--Bost--Wilms route does not show that the proposed three-space
+arithmetic cohomology reproduces Parshin's argument.  Parshin's proved
+compact-support calculation is geometric: it concerns a complex surface
+fibred over a complex curve.  His number-field VBMY inequality is proposed
+as a conjecture and is assumed in the arithmetic applications.
+
+The exact obstruction to transferring the geometric proof is isolated here.
+Ordinary dimension has two properties at once: it is additive in exact
+sequences and monotone under inclusions.  The arithmetic replacements split
+these properties.  Determinant/Quillen degree is exact and sees the desired
+Hodge height, but is not monotone.  Theta mass is positive and partially
+monotone, but exactness acquires an extension defect and its ambient mass is
+not bounded by conductor data.  The current \(H^0,H^1,H^2\) theory therefore
+reconstructs arithmetic Noether but does not prove the inequality that
+precedes it.
+
+This failure is independent of genus.  A genuine arithmetic
+Serre--Parshin dimension theorem would apply to the rank-\(2g\)
+Gauss--Manin system and hence, with genus-dependent constants, to both
+\(g=2\) and \(g=3\).  The hyperelliptic/Petri divisor obstructs a particular
+scalar certificate in genus three; it is not an obstruction to the
+unconstructed universal cohomological argument.
+\end{abstract}
+
+\tableofcontents
+
+\section{Corrected verdict}
+
+\begin{conclusion}[The short answer]
+The cohomology route has not passed the genus-two test.  Kausz supplies a
+different proof which bypasses the missing cohomological inequality.
+Borrowing Parshin is insufficient because the part of Parshin which is
+proved cohomologically is a function-field argument, while the corresponding
+number-field inequality is his hypothesis.  The missing transfer is exactly
+the passage from a rank bound to a metrized height bound.
+\end{conclusion}
+
+There are consequently two separate statements:
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.5em]
+\item The known genus-two inequality is unconditional.
+\item The universal three-space arithmetic cohomology has not derived it.
+\end{enumerate}
+The first statement does not imply the second.  Adding the Kausz
+discriminant as a determinant certificate lets the framework \emph{record}
+the known proof, but does not make that proof a consequence of the
+cohomology axioms.
+
+\section{What Parshin actually proves}
+
+\subsection{The geometric compact-support calculation}
+
+Let
+\[
+ f:V\longrightarrow B
+\]
+be a nonisotrivial family of curves of genus \(g\) over a smooth complete
+complex curve, let \(S\subset B\) be the bad set, and put
+\[
+ D=f^{-1}(S),\qquad U=V-D,\qquad s=\#S.
+\]
+On pages 254--255 of \cite{Parshin}, Parshin proves
+\begin{equation}\label{eq:parshin-betti}
+ b_c^2(U)\le 2g\bigl(2g(B)+s\bigr)+3.
+\end{equation}
+The proof uses:
+\begin{enumerate}[label=\textup{(P\arabic*)},leftmargin=2.8em]
+\item the compact-support Euler identity for the open complex surface \(U\);
+\item Poincar\'e duality \(b_c^3(U)=b^1(U)\);
+\item multiplicativity of \(\chi_c\) for \(U\to B-S\);
+\item the Leray spectral sequence for the rank-\(2g\) local system
+      \(R^1f_*\C\) on the punctured Riemann surface \(B-S\).
+\end{enumerate}
+
+The localization sequence contains
+\begin{equation}\label{eq:localization}
+ H_c^2(U,\C)\longrightarrow H^2(V,\C)
+ \longrightarrow H^2(D,\C).
+\end{equation}
+The right-hand term is generated by algebraic fiber classes and is of Hodge
+type \((1,1)\).  Hence
+\begin{equation}\label{eq:hodge-lift}
+ H^{2,0}(V)\oplus H^{0,2}(V)
+ \subset
+ \im\!\left(H_c^2(U,\C)\to H^2(V,\C)\right).
+\end{equation}
+Taking dimensions gives the decisive inequality
+\begin{equation}\label{eq:dimension-step}
+ 2h^{0,2}(V)\le b_c^2(U).
+\end{equation}
+For the elliptic-surface application, the identity
+\(\chi(\mathcal O_V)=1-q(V)+h^{0,2}(V)\), together with Noether's formula,
+turns \eqref{eq:dimension-step} and \eqref{eq:parshin-betti} into a
+discriminant estimate.
+
+\begin{remark}[The displayed second proof and the general template]
+Parshin's displayed ``second method'' on page 255 is applied to elliptic
+fibrations.  The compact-support lemma itself is stated for fiber genus
+\(g\), and Remark 4 on page 253 describes Hodge-decomposition estimates for
+higher-genus fibrations.  The reusable mechanism is therefore the
+genus-independent chain
+\[
+ \text{Hodge piece}
+ \ \hookrightarrow\
+ \text{compact-support middle cohomology}
+ \ \xrightarrow{\text{Leray dimension bound}}\
+ \text{bad-support budget}.
+\]
+\end{remark}
+
+\subsection{The arithmetic inequality is not proved there}
+
+On pages 252--253 of \cite{Parshin}, Parshin writes down an arithmetic
+analogue of VBMY involving finite singularities, archimedean delta
+invariants, the discriminant of \(K\), and a constant.  It is presented as
+the inequality which it is natural to expect.  Section 3 then begins by
+\emph{assuming} that arithmetic VBMY inequality and derives its
+Diophantine consequences.
+
+\begin{warning}[There is no arithmetic cohomological proof to import]
+One may borrow Parshin's geometric blueprint, or one may assume his
+arithmetic inequality.  The paper does not supply a proof turning the first
+into the second.  Treating the proposed arithmetic VBMY inequality as the
+output of the compact-support calculation inserts the desired theorem at
+the missing step.
+\end{warning}
+
+Parshin's optional reference to BSD has a narrower role.  It occurs when he
+suggests replacing the archimedean delta normalization by the canonical
+height of the Jacobian.  BSD is not an ingredient in the original
+arithmetic VBMY statement retaining the delta terms.
+
+\section{Why the three-space labels do not match Parshin's spaces}
+
+\subsection{The present theory is relative coherent cohomology}
+
+For a Hermitian line bundle \(\overline L\) on
+\[
+ f:X\longrightarrow \Spec\OK,
+\]
+the frozen algebraic input is a perfect representative of
+\(Rf_*L\), of amplitude \([0,1]\).  Its free cohomology lattices may be
+denoted
+\[
+ A_L=H^0(X,L)_{\mathrm{fr}},\qquad
+ B_L=H^1(X,L)_{\mathrm{fr}}.
+\]
+The three numerical channels have the schematic form
+\begin{equation}\label{eq:three-space}
+ h^0=p^0(A_L),\qquad
+ h^1=p^1(A_L)+p^0(B_L)
+ \quad\text{(with possible extension refinement)},\qquad
+ h^2=p^1(B_L).
+\end{equation}
+Poisson summation, trace duality, and analytic torsion give an exact
+determinant/Quillen Euler ledger.  This is a valid arithmetic
+Riemann--Roch structure.
+
+Parshin's \(H_c^2(U,\C)\), however, is the absolute Betti cohomology of an
+open \emph{complex surface}.  It contains two complex directions: one from
+the fiber and one from the base.  At an archimedean embedding, an arithmetic
+surface produces a compact complex curve \(X_\sigma\), not a complex
+surface.  Its Dolbeault complex has only the vertical complex direction.
+The label \(h^2\) in \eqref{eq:three-space} is created by arithmetic
+trace-duality; it is not a Hodge summand \(H^{2,0}\) of an absolute complex
+surface.
+
+\begin{conclusion}[The first type mismatch]
+There is no constructed map
+\[
+ \text{arithmetic Hodge-height object}
+ \longrightarrow
+ H^2_{c,\abs}(U)
+\]
+whose archimedean realization is the analogue of
+\eqref{eq:hodge-lift}.  Serre duality for the relative
+adelic--Dolbeault complex does not create the missing horizontal Hodge
+direction.
+\end{conclusion}
+
+\subsection{What the later constructions repaired}
+
+The later project stages do repair several categorical deficiencies:
+\begin{itemize}
+\item supported localization cones and pro-compact-support systems;
+\item finite conductor packets, including cycle and component contributions;
+\item Cais's canonical integral lattice in \(H^1_{\dR}\) and its
+      self-dual Hodge filtration \cite{Cais};
+\item determinant lines with Quillen metrics and arithmetic
+      Riemann--Roch;
+\item finite-level Selmer realization systems.
+\end{itemize}
+These pieces make a universal arithmetic coefficient package plausible.
+They do not prove a numerical analogue of
+\eqref{eq:dimension-step} or \eqref{eq:parshin-betti}.  Cais supplies the
+integral Hodge lattice; he does not bound its archimedean covolume by its
+local conductor.
+
+\section{The decisive loss: dimension is both exact and ordered}
+
+\subsection{The property used silently by Parshin}
+
+For an exact sequence of finite-dimensional vector spaces
+\[
+ 0\longrightarrow K\longrightarrow E\longrightarrow W\longrightarrow0,
+\]
+ordinary dimension gives
+\[
+ \dim E=\dim K+\dim W,\qquad
+ \dim W\le\dim E.
+\]
+Thus dimension is simultaneously:
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2.4em]
+\item exactly additive;
+\item nonnegative;
+\item monotone under subobjects and quotients;
+\item insensitive to the norm and to the extension class.
+\end{enumerate}
+The step from \eqref{eq:hodge-lift} to
+\eqref{eq:dimension-step} uses all four facts at once.
+
+\subsection{The arithmetic replacements split these properties}
+
+Let
+\begin{equation}\label{eq:hermitian-extension}
+ 0\longrightarrow\overline K
+ \longrightarrow\overline E
+ \longrightarrow\overline W
+ \longrightarrow0
+\end{equation}
+be an admissible exact sequence of Hermitian lattices.
+
+The determinant degree is exact:
+\[
+ \whdeg\overline E
+ =
+ \whdeg\overline K+\whdeg\overline W,
+\]
+up to the explicitly retained anomaly when the metrics are not the
+subspace/quotient metrics.  But it is not monotone:
+\(\whdeg\overline K\) can have either sign, so no inequality
+\(\whdeg\overline W\le\whdeg\overline E\) follows.
+
+Theta mass is positive, but Bost's subadditivity introduces the exact
+defect
+\begin{equation}\label{eq:theta-defect}
+ \beta_\theta
+ :=
+ p^0(\overline K)+p^0(\overline W)-p^0(\overline E)\ge0
+ \qquad\text{\cite{Bost}}.
+\end{equation}
+Equivalently,
+\begin{equation}\label{eq:theta-lift}
+ p^0(\overline W)
+ =
+ p^0(\overline E)-p^0(\overline K)+\beta_\theta.
+\end{equation}
+The classical inequality would follow if the last two terms had a favorable
+combined sign.  Positivity of \(p^0(\overline K)\) is not sufficient because
+\(\beta_\theta\) is added back.  Neither exactness nor self-duality gives a
+support-sensitive upper bound for \(\beta_\theta\).
+
+\renewcommand{\arraystretch}{1.18}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.18\textwidth}
+                  >{\centering\arraybackslash}p{0.12\textwidth}
+                  >{\centering\arraybackslash}p{0.13\textwidth}
+                  >{\centering\arraybackslash}p{0.14\textwidth}
+                  >{\raggedright\arraybackslash}p{0.21\textwidth}}
+\toprule
+Realization & Exact & Ordered & Sees Hodge height & Obstruction \\
+\midrule
+\endhead
+Ordinary rank/dimension
+& yes & yes & no
+& Forgets every metric and covolume.\\
+Determinant and Quillen degree
+& yes & no & yes
+& An identity has no one-sided force.\\
+Theta/Price mass
+& only with defect & partly & yes
+& Extension/period mass is not conductor-bounded formally.\\
+Local conductor length
+& yes & yes & no
+& Sees bad reduction, not unramified archimedean shape.\\
+\bottomrule
+\end{longtable}
+
+\begin{conclusion}[The arithmetic dimension fork]
+No numerical realization presently in the framework has all three
+properties needed by Parshin:
+\[
+ \boxed{\text{exactness}+\text{monotonicity}+
+        \text{Hodge-metric sensitivity}.}
+\]
+Ordinary dimension has the first two and not the third.  Determinant degree
+has the first and third and not the second.  Theta mass has the second and
+third only after an uncontrolled defect is retained.
+\end{conclusion}
+
+\subsection{A formal countermodel to any purely categorical proof}
+
+\begin{proposition}[Self-duality and zero conductor do not bound a Hodge subdegree]
+\label{prop:lattice}
+For every \(T>0\), let
+\[
+ M_T=\Z e\oplus\Z f,\qquad
+ \|e\|=e^{-T},\qquad \|f\|=e^T,
+\]
+with symplectic pairing \(\langle e,f\rangle=1\).  Put
+\(E_T=\Z e\).  Then
+\[
+ 0\longrightarrow E_T\longrightarrow M_T
+ \longrightarrow E_T^\vee\longrightarrow0
+\]
+is orthogonally split, \(M_T\) has fixed rank, covolume one, and a
+self-duality exchanging the two factors, while
+\[
+ \whdeg E_T=T\longrightarrow+\infty.
+\]
+\end{proposition}
+
+\begin{proof}
+The product of the two basis norms is one, so the covolume and determinant
+of \(M_T\) are independent of \(T\).  The dual norm interchanges
+\(e^{-T}\) and \(e^T\), compatibly with the symplectic pairing.  Finally,
+the covolume of \(E_T\) is \(e^{-T}\), hence
+\(\whdeg E_T=-\log(e^{-T})=T\).
+\end{proof}
+
+This is not asserted to be a family of Jacobians.  Its role is sharper: it
+proves that exactness, polarization, self-duality, fixed rank, fixed
+determinant, and zero abstract conductor cannot by themselves imply the
+desired Hodge bound.  Any proof for curves must use an additional geometric
+restriction on period lattices.  Establishing that restriction is the
+missing positivity theorem, not a formal consequence of cohomology.
+
+\section{Why allowing signed \texorpdfstring{\(h^1\)}{h1} does not fix the transfer}
+
+The project correctly abandoned the demand that the numerical middle
+cohomology be nonnegative.  A signed \(h^1\) is compatible with an exact
+Euler identity and is often necessary to retain Quillen and extension
+corrections.  The present obstruction is different.
+
+Parshin does not obtain his inequality by rearranging a signed Euler
+characteristic and dropping the middle term.  He first exhibits a genuine
+positive Hodge subspace of an ambient positive-dimensional vector space and
+uses monotonicity of dimension.  Only afterward does he use Noether.
+
+In the arithmetic theory, the signed determinant ledger is
+the correct analogue of the final Noether identity, but it supplies no
+positive comparison before that identity.  Declaring \(h^1\) signed avoids
+a false argument; it does not manufacture the missing ordered Hodge
+inclusion.
+
+\section{Why Kausz does not validate the cohomology route}
+
+Let
+\[
+ \lambda=\det f_*\omega_{X/\OK},\qquad
+ h_F(C)=\frac{1}{[K:\Q]}\whdeg\overline\lambda,\qquad
+ e(C)=\frac{1}{[K:\Q]}\whomega^2.
+\]
+With the normalization used in this project, arithmetic Noether reads
+\begin{equation}\label{eq:noether}
+ 12h_F(C)
+ =
+ e(C)+\Delta_{\fin}(C)+\delta_F(C)-4g\log(2\pi).
+\end{equation}
+Thus an upper bound for \(e(C)\) requires an upper bound for the exact
+metrized determinant \(\whdeg\overline\lambda\).
+
+For a hyperelliptic curve, Kausz constructs a canonical discriminant section
+of a power of \(\lambda\), computes its finite divisor, and controls its
+archimedean norm \cite{Kausz}.  In genus two every smooth curve is
+hyperelliptic, so this gives a global genus-two certificate.  Bost's explicit
+theta formula and Wilms's refinements sharpen the analytic comparison.
+
+This proof supplies an extra datum:
+\[
+ \boxed{\text{a special nonzero section of a power of }\lambda
+        \text{ with controlled divisor and norm}.}
+\]
+Neither localization, duality, the three numerical rows, nor arithmetic
+Riemann--Roch produces that section.  The certificate converts an exact
+determinant into a positive divisor/Green-function identity and thereby
+bypasses the arithmetic dimension fork.
+
+\begin{warning}[Correct classification of the genus-two result]
+The Kausz--Bost--Wilms inequality is an unconditional external benchmark and
+can be represented natively by the determinant layer.  It is not a proof
+that the \(H^0,H^1,H^2\) theory has reproduced Parshin's
+compact-support/Hodge mechanism.
+\end{warning}
+
+The earlier positive theta envelope made the comparison even harder:
+\[
+ \mathscr H_\theta
+ =
+ \whdeg\overline\lambda+S_\theta,\qquad S_\theta\ge0.
+\]
+Bounding \(\mathscr H_\theta\) asks for control of an auxiliary slack absent
+from \eqref{eq:noether}.  Removing that overestimate is necessary, but it
+does not solve the original problem: the exact determinant still needs an
+independent positivity bridge.  Kausz supplies one in genus two; universal
+cohomology presently does not.
+
+\section{The number-field Leray step is itself new arithmetic}
+
+Over \(B-S\), Parshin bounds cohomology of a rank-\(2g\) local system by the
+topology of a punctured Riemann surface.  Replacing \(B\) by
+\(\Spec\OK\) is not a change of notation:
+\begin{itemize}
+\item coherent cohomology of \(\Spec\OK[S^{-1}]\) does not reproduce the
+      punctured-base Betti group;
+\item \(\ell\)-adic compact-support cohomology sees Galois and local
+      monodromy, but its global realizations involve Mordell--Weil,
+      regulator, and Tate--Shafarevich phenomena;
+\item de Rham lattices see the Hodge filtration, but not by themselves the
+      global arithmetic-base cohomology;
+\item archimedean embeddings contribute metrics and analytic torsion rather
+      than a second holomorphic tangent direction.
+\end{itemize}
+
+A finite local conductor formula can control Euler characteristics or local
+indices.  It does not formally control an individual metrized middle group.
+Conversely, a Selmer or special-value scalar can retain the global
+regulator, but collapsing it to a finite Euler number introduces
+\(\Sha\)-finiteness or BSD.  That special-value route is optional and should
+not be confused with Parshin's original delta-retaining target.
+
+\section{Why a genuine success would extend to genus three}
+
+\subsection{The universal test}
+
+The geometric bounds \eqref{eq:parshin-betti}--\eqref{eq:dimension-step}
+depend on the fiber genus only through the rank \(2g\) and through the
+eventual Noether constants.  They do not use:
+\begin{itemize}
+\item hyperellipticity;
+\item the binary-sextic discriminant;
+\item the Petri map;
+\item a relation special to \(\operatorname{Pic}(\overline{\cM}_2)\).
+\end{itemize}
+
+Therefore the user's proposed test is correct.
+
+\begin{theorem}[Genus-independence criterion]
+Suppose the arithmetic cohomology framework constructs, for every
+semistable genus-\(g\) curve, a polarized absolute compact-support object
+\(\mathbb H^2_{c,\abs}(f)\) and a numerical size \(\mathfrak b_c(f)\)
+satisfying:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.8em]
+\item a metrically controlled lift of the Hodge determinant into
+      \(\mathbb H^2_{c,\abs}(f)\);
+\item monotonicity of the Hodge size under that lift;
+\item a Leray bound for \(\mathfrak b_c(f)\) in terms of finite bad support,
+      archimedean delta terms, \(D_K\), and constants depending only on \(g\).
+\end{enumerate}
+Then arithmetic Noether yields an arithmetic BMY-type inequality for every
+genus in the scope, in particular for both \(g=2\) and \(g=3\).
+\end{theorem}
+
+The theorem is formal once (i)--(iii) are supplied.  The difficulty is that
+(ii)--(iii) are exactly the missing arithmetic positivity statement.
+
+\subsection{Why the Petri divisor is irrelevant to this test}
+
+For all genus-three curves, the determinant of
+\[
+ \operatorname{Sym}^2 f_*\omega\longrightarrow f_*\omega^2
+\]
+vanishes on the smooth hyperelliptic divisor.  This proves that this
+\emph{particular scalar certificate} cannot have boundary-only divisor on
+all of \(\cM_3\).  It does not prove that an arithmetic
+compact-support/Hodge inequality is impossible.
+
+At a smooth hyperelliptic genus-three curve, the polarized \(H^1\), the
+Hodge bundle, and its Hodge metric remain regular.  Only the chosen Petri
+determinant degenerates.  A true Parshin-style cohomological proof would not
+introduce that artificial zero and therefore would not require a
+hyperelliptic interior-height term at this stage.
+
+\begin{conclusion}[Correction to the previous genus-three diagnosis]
+The hyperelliptic divisor explains why the genus-two
+\emph{determinant-certificate shortcut} does not extend to every
+genus-three curve.  It does not explain why the universal cohomology route
+fails.  That route fails earlier, already in genus two, at the arithmetic
+dimension principle.  If that principle is proved universally, genus three
+is part of the same theorem.
+\end{conclusion}
+
+\section{The precise missing theorem}
+
+The next project target should no longer be called merely ``construct
+compact support.''  Much of that categorical construction now exists.  The
+missing statement is an ordered metric comparison.
+
+\begin{problem}[Arithmetic Serre--Parshin dimension principle]
+\label{prob:asp}
+For a semistable curve \(f:X\to\Spec\OK\), construct a polarized,
+all-realization compact-support object
+\[
+ \mathbb H^2_{c,\abs}
+ \bigl(\Spec\OK[S^{-1}],R^1f_*\mathbf 1\bigr)
+\]
+and a metric size \(\mathfrak b_c(f)\) such that:
+\begin{align}
+ \whdeg\overline\lambda_Q
+ &\le \mathfrak b_c(f)+A_g\,\delta_F(f)+C_{g,K},
+ \label{eq:hodge-budget}\\
+ \mathfrak b_c(f)
+ &\le B_g\,\Delta_{\fin}(f)
+       +B'_g\,\delta_F(f)+C'_{g,K}.
+ \label{eq:leray-budget}
+\end{align}
+The normalization should be arranged so that analytic torsion is counted
+once, not both in \(\overline\lambda_Q\) and in \(\mathfrak b_c\).
+\end{problem}
+
+The exact coefficients and placement of \(\delta_F\) are secondary at this
+stage.  What matters is that
+\eqref{eq:hodge-budget} is a metrized analogue of the Hodge lift and
+\eqref{eq:leray-budget} is a metrized analogue of Parshin's Betti lemma.
+
+\begin{remark}[Why this is not another formal completion]
+If \(\mathfrak b_c\) is rank-valued, \eqref{eq:leray-budget} is plausible
+but \eqref{eq:hodge-budget} cannot see height.  If it is determinant-valued,
+\eqref{eq:hodge-budget} sees height but monotonicity is absent.  If it is
+theta-valued, the extension defect and the unramified period term must be
+controlled.  The theorem must therefore use genuine geometric positivity,
+for example curvature/semistability of the Hodge object, an arithmetic
+index theorem with an order structure, or an equivalent moduli-height
+estimate.  Defining \(\mathfrak b_c\) so that the two inequalities hold
+would merely rename arithmetic BMY.
+\end{remark}
+
+\section{Current status}
+
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.31\textwidth}
+                  >{\centering\arraybackslash}p{0.14\textwidth}
+                  >{\raggedright\arraybackslash}p{0.43\textwidth}}
+\toprule
+Component & Status & Meaning \\
+\midrule
+\endhead
+Relative coherent \(H^0,H^1,H^2\) realization
+& \DONE
+& Valid signed theta/Poisson realization of \(Rf_*L\).\\
+Serre/trace duality and determinant/Quillen ledger
+& \DONE
+& Recovers arithmetic Riemann--Roch and Noether identities.\\
+Finite localization and conductor packets
+& \DONE
+& Records bad-fiber cycle and component data.\\
+Integral polarized \(H^1_{\dR}\) lattice
+& \DONE
+& Cais supplies the genus-independent Hodge filtration and local conductor
+  comparison.\\
+Absolute arithmetic-base compact-support realization
+& partial
+& Realization systems exist, but no single ordered metric size has all
+  required properties.\\
+Arithmetic Hodge lift with norm control
+& \OPEN
+& The exact analogue of Parshin's use of \(H^{2,0}\oplus H^{0,2}\).\\
+Metric Leray/conductor bound
+& \OPEN
+& The arithmetic analogue of \(b_c^2(U)\le
+  2g(2g(B)+s)+3\).\\
+Genus-two Kausz--Bost--Wilms inequality
+& \EXTERNAL
+& Unconditional special certificate; not derived from the universal
+  cohomology mechanism.\\
+Universal genus-three consequence
+& \OPEN
+& Would follow from the same arithmetic dimension principle, with
+  genus-dependent constants.\\
+\bottomrule
+\end{longtable}
+
+\begin{conclusion}[Where we are]
+The cohomology framework is strong as an exact and duality-preserving
+bookkeeping theory.  It now knows the determinant line, Quillen anomaly,
+finite conductor packets, and the integral Hodge lattice.  It still lacks
+the ordered metric theorem which turns those data into a global upper
+bound.
+
+This is why the route does not yet work for \(g=2\).  Parshin identifies the
+shape of the missing theorem but does not prove its arithmetic version.
+Kausz solves genus two by a special determinant section and therefore
+bypasses, rather than fills, the gap.  A genuine completion of the
+Parshin/cohomology route would be genus-independent and should reach
+\(g=3\) without invoking the Petri determinant.  Until such an arithmetic
+dimension principle is proved, genus two has an external benchmark but the
+universal cohomological application remains open.
+\end{conclusion}
+
+\begin{thebibliography}{9}
+\small
+
+\bibitem{Parshin}
+A.~N. Parshin,
+\emph{On the application of ramified coverings in the theory of
+Diophantine equations},
+Math. USSR-Sb. \textbf{66} (1990), 249--264.
+\url{https://www.mathnet.ru/eng/sm1608}.
+
+\bibitem{Cais}
+B.~Cais,
+\emph{Canonical integral structures on the de Rham cohomology of curves},
+Ann. Inst. Fourier \textbf{59} (2009), 2255--2300.
+\url{https://doi.org/10.5802/aif.2490}.
+
+\bibitem{Bost}
+J.-B.~Bost,
+\emph{Theta invariants of Euclidean lattices and infinite-dimensional
+Hermitian vector bundles over arithmetic curves},
+\url{https://arxiv.org/abs/1512.08946}.
+
+\bibitem{Kausz}
+I.~Kausz,
+\emph{A discriminant and an upper bound for \(\omega^2\) for
+hyperelliptic arithmetic surfaces},
+Compos. Math. \textbf{115} (1999), 37--69.
+\url{https://doi.org/10.1023/A:1000580901251}.
+
+\bibitem{GilletSoule}
+H.~Gillet and C.~Soul\'e,
+\emph{Characteristic classes for algebraic vector bundles with Hermitian
+metric, I--II},
+Ann. of Math. \textbf{131} (1990), 163--203, 205--238.
+
+\end{thebibliography}
+
+\end{document}

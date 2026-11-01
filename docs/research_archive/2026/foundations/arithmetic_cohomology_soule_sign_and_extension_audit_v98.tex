@@ -1,0 +1,736 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=0.84in]{geometry}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,tabularx,longtable,array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!48!black,
+  citecolor=blue!48!black,urlcolor=blue!58!black]{hyperref}
+\allowdisplaybreaks
+\setlist[itemize]{leftmargin=2em,itemsep=.25em,topsep=.35em}
+\setlist[enumerate]{leftmargin=2.3em,itemsep=.25em,topsep=.35em}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{conclusion}[theorem]{Conclusion}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{warning}[theorem]{Warning}
+
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\OK}{\mathcal O_K}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\DI}{\operatorname{DI}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\DONE}{\textcolor{green!34!black}{\textbf{verified}}}
+\newcommand{\PARTIAL}{\textcolor{orange!82!black}{\textbf{partial}}}
+\newcommand{\OPEN}{\textcolor{red!65!black}{\textbf{open}}}
+\newcommand{\CORRECTED}{\textcolor{purple!70!black}{\textbf{corrected}}}
+\newcommand{\NOTAPPLICABLE}{\textcolor{blue!55!black}{\textbf{different source}}}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+
+\title{Soul\'e Sign, Metric, and Extension Audit\\
+\large Corrections to Iteration 97 and a stepwise reassessment of the
+Deligne--Illusie route}
+\author{}
+\date{Iteration 98 --- 1 August 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This audit was undertaken before making further use of the extension inequality
+quoted in Iteration 97.  It separates three sources that had been conflated:
+Gillet--Soul\'e's 1990 papers on arithmetic characteristic classes, Soul\'e's
+2005 paper on semistable extensions, and the prime-local
+Deligne--Illusie construction.
+
+The sign conventions in Gillet--Soul\'e are compatible with the upper-bound
+calculation: rescaling a squared metric by $t$ lowers the arithmetic
+self-intersection by $nd\log t$, while the Bott--Chern contribution of a
+harmonic extension is positive.  There is, however, a normalization mismatch
+inside the printed proof of Soul\'e's Theorem~2.  The paper defines the norm of
+an extension by a supremum over embeddings, but later bounds the sum of the
+squared norms by the square of that supremum rather than by $d$ times it.  With
+the printed norm, the terminal constant $2$ must be $2d$.  Equivalently, one
+may use the global $\ell^2$ norm and retain $2$.  The leading term
+$2nd\log\lVert e\rVert$ is unchanged.
+
+This correction does not explain away the circularity.  Soul\'e's own
+introduction already identifies the archimedean second-Chern term as the
+uncontrolled step.  Moreover, the raw Deligne--Illusie classes at primes of
+different residue characteristics live in different Frobenius powers of the
+tangent bundle.  They therefore do not form the localizations of a single
+extension of one fixed line bundle.  At fixed coefficient type, additive
+approximation removes the purely algebraic soldering problem; the remaining
+obstructions are coefficient unification, semistability, and a genuinely small
+archimedean representative.
+\end{abstract}
+
+\tableofcontents
+
+\section{Which Soul\'e paper is being audited?}
+
+The two supplied PDFs are
+\begin{itemize}
+\item H.~Gillet and C.~Soul\'e, \emph{Characteristic Classes for Algebraic
+  Vector Bundles with Hermitian Metric, I}, Ann. of Math. 131 (1990),
+  163--203;
+\item H.~Gillet and C.~Soul\'e, \emph{Characteristic Classes for Algebraic
+  Vector Bundles with Hermitian Metric, II}, Ann. of Math. 131 (1990),
+  205--238.
+\end{itemize}
+They establish the arithmetic Chow, Bott--Chern, and hermitian $K$-theory
+conventions that underlie the later calculation.  They do \emph{not} contain
+the semistable-extension inequality quoted in Iteration 97.
+
+That inequality occurs in a third paper:
+\begin{quote}
+C.~Soul\'e, \emph{Semi-stable extensions on arithmetic surfaces},
+Adv. Stud. Pure Math. 45 (2006), 283--295; arXiv:math/0505079.
+\end{quote}
+Accordingly, the audit has two logically separate parts:
+\begin{enumerate}
+\item check the sign and metric conventions against Gillet--Soul\'e I--II;
+\item check the statement and proof of Soul\'e's 2005 Theorem~2 directly.
+\end{enumerate}
+
+\section{The Gillet--Soul\'e convention ledger}
+
+\subsection{Green functions and the first arithmetic Chern class}
+
+Gillet--Soul\'e use
+\[
+ d^c=\frac{\partial-\bar\partial}{4\pi i},
+ \qquad dd^c=-\frac{1}{2\pi i}\partial\bar\partial.
+\]
+For a nonzero rational section $s$ of a hermitian line bundle
+$\overline L=(L,h)$, the Poincar\'e--Lelong equation is
+\begin{equation}
+ dd^c\log\lVert s\rVert^2=[\operatorname{div}(s)]-c_1(\overline L).
+ \label{eq:PL}
+\end{equation}
+Consequently
+\begin{equation}
+ \widehat c_1(\overline L)
+ =[(\operatorname{div}(s),-\log\lVert s\rVert^2)].
+ \label{eq:c1}
+\end{equation}
+The minus sign in \eqref{eq:c1} is essential.  Principal arithmetic divisors
+are $(\operatorname{div}(f),-\log|f|^2)$.
+
+If $h'=t h$ for a positive constant $t$, where $h$ and $h'$ are squared-norm
+metrics, Proposition~2.5 together with Proposition~1.2.5 gives
+\begin{equation}
+ \widehat c_1(L,h')=\widehat c_1(L,h)-a(\log t).
+ \label{eq:metricchange}
+\end{equation}
+For a line bundle of generic degree $n$ on an arithmetic surface over
+$\mathcal O_F$, with $d=[F:\Q]$, this yields Soul\'e's later formula
+\begin{equation}
+ \widehat c_1(L,t h)^2
+ =\widehat c_1(L,h)^2-nd\log t.
+ \label{eq:squarechange}
+\end{equation}
+Thus the sign used in Iteration 97 was correct.
+
+\subsection{The exact-sequence anomaly}
+
+For an exact sequence of hermitian bundles
+\[
+ \overline\varepsilon:
+ 0\longrightarrow\overline S\longrightarrow\overline E
+ \longrightarrow\overline Q\longrightarrow0,
+\]
+Gillet--Soul\'e define the Bott--Chern class by
+\begin{equation}
+ dd^c\widetilde{\operatorname{ch}}(\overline\varepsilon)
+ =\operatorname{ch}(\overline S)+\operatorname{ch}(\overline Q)
+ -\operatorname{ch}(\overline E).
+ \label{eq:BCddc}
+\end{equation}
+The arithmetic Chern character satisfies
+\begin{equation}
+ \widehat{\operatorname{ch}}(\overline E)
+ =\widehat{\operatorname{ch}}(\overline S)
+ +\widehat{\operatorname{ch}}(\overline Q)
+ -a\!\left(\widetilde{\operatorname{ch}}
+ (\overline\varepsilon)\right).
+ \label{eq:BCar}
+\end{equation}
+The two minus signs are compatible; changing only one of them would reverse
+the extension energy.
+
+For
+\begin{equation}
+ 0\longrightarrow\cO_{\cX}\longrightarrow E_e
+ \longrightarrow N\longrightarrow0,
+ \label{eq:ext}
+\end{equation}
+with the orthogonal metric supplied by a smooth splitting and with harmonic
+off-diagonal form representing $e$, the degree-two part of
+\eqref{eq:BCar} gives a positive secondary contribution.  In Soul\'e's
+normalization this becomes
+\begin{equation}
+ 2\widehat c_2(\overline E_e)
+ =\sum_{\sigma:F\hookrightarrow\mathbb C}
+ \lVert\sigma(e)\rVert_{L^2}^2.
+ \label{eq:c2energy}
+\end{equation}
+No hidden sign change turns this energy negative.
+
+\subsection{What determinants remember}
+
+There is an important correction to the language of Iteration 97.  The
+algebraic determinant
+\[
+ \det E_e\simeq N
+\]
+forgets the extension class.  The full arithmetic characteristic-class theory
+does not.  Equation \eqref{eq:BCar} stores the class in the Bott--Chern
+secondary term, and Gillet--Soul\'e's comparison with Deligne's $IC_2(E)$
+(Part I, Theorem~4.10.1) places its pushforward in a metrized line on the base.
+
+Therefore the correct assertion is
+\[
+ \boxed{\text{endpoint determinants forget }e;
+ \quad \widehat c_2(E_e)\text{ and }IC_2(E_e)\text{ retain its energy}.}
+\]
+Our Deligne--Quillen layer can measure a global middle extension once it has
+been constructed.  It does not construct that extension from its endpoints.
+
+\subsection{What Part II adds}
+
+Part II builds the hermitian $K$-group and relative regulator formalism.  Its
+defining relation adds the Bott--Chern correction to a metrized exact
+sequence, consistently with \eqref{eq:BCar}.  It also shows that the determinant
+metric of a triple $(E,h,\eta)$ is rescaled by $\exp(-\eta_0)$.  These are useful
+bookkeeping results for anomaly and gluing questions, but they provide no
+semistability theorem and no bound on an extension norm.  A relative
+$K$-class is not a replacement for an actual rank-two bundle whose generic
+fibre is semistable.
+
+\section{Audit of Soul\'e's semistable-extension theorem}
+
+\subsection{Exact hypotheses and norm}
+
+Let $\cX/\mathcal O_F$ be regular and semistable, with geometrically
+irreducible generic fibre of genus $g$.  Let $\overline N=(N,h)$ have generic
+degree $n>0$, and let
+\[
+ \Lambda=H^1(\cX,N^{-1}).
+\]
+Soul\'e defines
+\begin{equation}
+ \lVert\alpha\rVert_{L^2}^2
+ =\frac{i}{2\pi}\int_{X_\sigma}\alpha^*\alpha,
+ \qquad
+ \lVert e\rVert=\sup_\sigma\lVert\sigma(e)\rVert_{L^2}.
+ \label{eq:soulenorm}
+\end{equation}
+Let $\mu_k$ be the logarithm of the $k$th successive minimum for this
+supremum norm.  If $n+2g-2$ belongs to twice the image of the degree map and
+$k\ge n-m+g$, Theorem~2 states
+\begin{equation}
+ \mu_k\ge
+ \frac{\widehat c_1(\overline N)^2}{2nd}
+ -\left(\frac1{nd}+\log(m(n+g-1))\right).
+ \label{eq:souletheoremprinted}
+\end{equation}
+
+The algebraic part of the proof is a secant-avoidance theorem.  A sufficiently
+large vector space of extension classes contains an $e$ for which the generic
+extension \eqref{eq:ext} is semistable.  The analytic part then applies the
+arithmetic Bogomolov--Moriwaki inequality
+\begin{equation}
+ \widehat c_1(\overline E_e)^2
+ \le 4\widehat c_2(\overline E_e).
+ \label{eq:bog}
+\end{equation}
+
+\subsection{The printed normalization mismatch}
+
+Set $t=\lVert e\rVert^2$ and replace $h$ by $h'=t h$.  Equations
+\eqref{eq:squarechange} and \eqref{eq:c2energy} give
+\begin{align}
+ \widehat c_1(N,h')^2
+ &=\widehat c_1(\overline N)^2-nd\log t,
+ \label{eq:scale1}\\
+ 2\widehat c_2(\overline E_e)
+ &=t^{-1}\sum_\sigma\lVert\sigma(e)\rVert_{L^2}^2.
+ \label{eq:scale2}
+\end{align}
+The printed proof next asserts that the right side of \eqref{eq:scale2} is at
+most $1$.  Under the printed definition \eqref{eq:soulenorm}, only
+\begin{equation}
+ t^{-1}\sum_\sigma\lVert\sigma(e)\rVert_{L^2}^2\le d
+ \label{eq:supbound}
+\end{equation}
+follows.  Hence the internally consistent supremum-norm conclusion is
+\begin{equation}
+ \boxed{
+ \widehat c_1(\overline N)^2
+ \le 2nd\log\lVert e\rVert+2d.}
+ \label{eq:correctedsoule}
+\end{equation}
+Consequently the additive constant in \eqref{eq:souletheoremprinted} should be
+\begin{equation}
+ \frac1n+\log(m(n+g-1))
+ \label{eq:correctedA}
+\end{equation}
+if the supremum norm is retained.
+
+Alternatively, define
+\[
+ \lVert e\rVert_{\ell^2}^2
+ =\sum_\sigma\lVert\sigma(e)\rVert_{L^2}^2.
+\]
+Then the printed $+2$ and $1/(nd)$ are correct with
+$\lVert e\rVert_{\ell^2}$ in place of the supremum norm.  The two versions
+differ only by
+\[
+ \lVert e\rVert_{\sup}
+ \le\lVert e\rVert_{\ell^2}
+ \le\sqrt d\,\lVert e\rVert_{\sup}.
+\]
+
+\begin{conclusion}[Effect of the mismatch]
+The leading coefficient $2nd$ of $\log\lVert e\rVert$ is unchanged.  Thus the
+normalization mismatch changes an additive constant but neither creates nor
+removes the circularity identified in Iteration 97.
+\end{conclusion}
+
+\subsection{Specialization to powers of the dualizing sheaf}
+
+To avoid confusing a tensor exponent with a residue characteristic, write
+$N=\omega^r$.  Then
+\[
+ n=2r(g-1),
+ \qquad
+ \widehat c_1(\overline N)^2=r^2\widehat\omega^2.
+\]
+Equation \eqref{eq:correctedsoule} becomes
+\begin{equation}
+ \boxed{
+ \widehat\omega^2
+ \le \frac{4(g-1)d}{r}\log\lVert e_r\rVert
+ +\frac{2d}{r^2}.}
+ \label{eq:omega}
+\end{equation}
+This is the correct supremum-norm benchmark.
+
+\section{Difficulty 1: what has really been proved locally?}
+
+\subsection{The valid one-place calculation}
+
+Let $R$ be an unramified DVR of residue characteristic $p$, with uniformizer
+$p$, and let $\phi$ be a Frobenius lift satisfying $\phi(p)=p$.  Put
+\[
+ \delta(x)=\frac{\phi(x)-x^q}{p},
+ \qquad
+ \kappa(x)=\frac{\delta(x)}x,
+\]
+where $q$ is the chosen Frobenius power.  If $z=p^m u$, $m>0$ and $u$ is a
+unit, then
+\[
+ \kappa(z)=p^{-1}
+ \left(\frac{\phi(u)}u-p^{m(q-1)}u^{q-1}\right),
+\]
+so
+\begin{equation}
+ \ord_p\kappa(z)=-1.
+ \label{eq:simplepole}
+\end{equation}
+For a unit $z$, $\kappa(z)$ is integral.  This proves a simple-pole statement
+for a chosen Frobenius derivative in an unramified chart.
+
+The pole order is stable under a change $z'=uz$ by a unit.  Indeed,
+\[
+ \kappa(uz)=u^{q-1}\kappa(z)+z^{q-1}\kappa(u)
+ +p\,\kappa(u)\kappa(z),
+\]
+where the last term is present for the genuine Frobenius-lift
+$q$-derivation (and disappears after reduction modulo $p$).  The second and
+third terms are integral, while the first is a unit multiple of the pole.  This
+resolves coordinate invariance of the \emph{valuation} under log-etale unit
+changes.
+
+This also corrects an exact-formula error in Iteration 97: for
+$\delta(x)=(\phi(x)-x^q)/p$ one has
+\[
+ \delta(xy)=x^q\delta(y)+y^q\delta(x)+p\,\delta(x)\delta(y),
+\]
+not the two-term rule written there.  The omitted term is integral in the
+simple-pole test, so it does not change \eqref{eq:simplepole}, but it cannot be
+dropped in a functorial transformation law.
+
+\subsection{What the calculation does not prove}
+
+Iteration 97 promoted \eqref{eq:simplepole} to a completed
+``multiplicity-to-radical'' theorem.  That was premature for four reasons.
+\begin{enumerate}
+\item The displayed $\kappa(z)$ is a base-coordinate calculation.  A
+  functorial map from the logarithmic Deligne--Illusie cohomology class of the
+  curve to this scalar boundary component was not constructed.
+\item The standard total-$p$ and Deligne--Illusie theorems used in Iterations
+  96--97 concern smooth objects over a $p^2$-thickening.  A precise cited
+  logarithmic theorem covering a nodal arithmetic surface and identifying its
+  integral lattice was not supplied.
+\item At a ramified place, division by $p$ has valuation $e_v$, and a
+  Frobenius lift of the required form need not exist.  The phrase ``controlled
+  different term'' in Iteration 97 was a placeholder, not a proved bound.
+\item One simple pole per smoothing coordinate removes its thickness.  A
+  support-sized prime contribution additionally requires packaging all node
+  coordinates into one local vector with a max-type lattice norm.  An additive
+  determinant can still count several nodes at the same prime.
+\end{enumerate}
+
+There is nevertheless a concrete possible repair to the fourth point.  If the
+whole local packet is one vector in a lattice $V_v$ and satisfies
+\[
+ e_v\in p^{-1}V_v\setminus V_v
+\]
+whenever the fibre is bad, then its denominator ideal contributes only one
+$\log Nv$, independently of the number of nonzero coordinates.  Proving that
+the logarithmic DI packet has this lattice property is now a precise local
+problem.
+
+\section{Difficulty 2: coefficient mismatch across primes}
+
+At a place of residue characteristic $p$, the one-step class has type
+\begin{equation}
+ \DI_v(X)\in H^1(X_v,F_v^*T_{X_v})
+ \simeq H^1(X_v,\omega_v^{-p})
+ \label{eq:typep}
+\end{equation}
+for a curve.  At a place of residue characteristic $\ell\ne p$, the analogous
+class lies in $H^1(\omega_v^{-\ell})$.  Iterating Frobenius changes the exponent
+to $p^a$, not to a prime-independent integer.
+
+This exposes a type error in the schematic arrow of Iteration 97.  A single
+global class
+\[
+ e_r\in H^1(\cX,\omega^{-r})
+\]
+can reduce to DI data of exponent $r$ only at places for which the relevant
+Frobenius power has that exponent.  The raw all-prime DI packet therefore is
+not merely missing comparison maps; its components do not even belong to
+localizations of the same finite-dimensional $K$-vector space.
+
+There are three conceivable repairs, none presently completed:
+\begin{enumerate}
+\item construct a characteristic-independent coefficient object, for example
+  a prismatic/Witt object with an archimedean realization;
+\item work in the graded infinite object
+  $\bigoplus_{r\ge1}H^1(\omega^{-r})$ and prove a new Bogomolov-type inequality
+  for it;
+\item construct functorial transfer operators from the varying Frobenius grades
+  to one fixed grade without choosing a canonical differential that does not
+  exist.
+\end{enumerate}
+The third option is particularly constrained: there is no natural inclusion
+$\omega^{-p}\hookrightarrow\omega^{-r}$ for unrelated $p$ and $r$.
+
+\section{Difficulty 3: algebraic soldering at fixed type}
+
+Suppose, separately, that all local classes have already been placed in one
+fixed vector space
+\[
+ V_r=H^1(X_K,\omega^{-r})
+\]
+with integral lattices $\Lambda_{r,v}$.  Then the purely algebraic diagonal
+problem is not an obstruction.  Strong approximation for the additive group
+$V_r$ gives
+\[
+ V_r(\mathbb A_f)=V_r(K)+\prod_v\Lambda_{r,v}.
+\]
+Hence any restricted finite adelic packet has a rational representative modulo
+the integral lattices.
+
+This corrects the overly strong statement in Iteration 97 that a diagonal
+algebraic element is simply absent.  At fixed type it exists.  What strong
+approximation does not control is
+\begin{itemize}
+\item the archimedean size of the representative;
+\item whether it lies in the integral global lattice rather than a fractional
+  one;
+\item whether its associated extension is generically semistable.
+\end{itemize}
+Thus algebraic soldering is easy only after the harder coefficient-unification
+problem has been solved.
+
+\section{Difficulty 4: semistability is not DI nonvanishing}
+
+For $N=\omega^r$, Soul\'e's semistability test is obtained after choosing a
+square root of $N\omega$.  When $r$ is odd, it asks that cup product by $e_r$
+give an isomorphism
+\begin{equation}
+ H^0\!\left(\omega^{(r+1)/2}\right)
+ \xrightarrow{\ \cup e_r\ }
+ H^1\!\left(\omega^{(1-r)/2}\right).
+ \label{eq:balancedpetri}
+\end{equation}
+This is not the raw total-$p$ connecting map
+\[
+ H^0(F^*\omega)\longrightarrow H^1(\cO).
+\]
+The same cohomology class can define both cup products, but nonzero rank of the
+second does not imply invertibility of \eqref{eq:balancedpetri}.
+
+Soul\'e guarantees a semistable class only when one begins with a sufficiently
+large vector space $V$ of candidates.  For large $r$, the required dimension is
+approximately half of
+$h^1(\omega^{-r})$.  A single DI class, or even a small collection of its
+canonical transforms, does not meet this hypothesis.
+
+The missing theorem is therefore precise:
+\begin{quote}
+the DI-selected affine adelic coset must not be contained in the determinant
+hypersurface on which \eqref{eq:balancedpetri} is singular.
+\end{quote}
+This is a DI--Petri transversality statement, not a formal consequence of the
+existence of an arithmetic Kodaira--Spencer class.
+
+\section{Difficulty 5: the archimedean norm and the circularity}
+
+\subsection{What Soul\'e actually proves}
+
+Equation \eqref{eq:omega} says that a small semistable extension would give an
+upper bound for $\widehat\omega^2$.  Soul\'e's Theorem~2 runs this implication
+in reverse: arithmetic Bogomolov gives a \emph{lower} bound for sufficiently
+high successive minima in $H^1(N^{-1})$.  His introduction explicitly says
+that the archimedean summand of $\widehat c_2(E)$ is not easy to bound above
+and that the paper does not prove Parshin's conjecture.
+
+Therefore using Soul\'e to prove the desired upper bound requires an
+independent construction of a small semistable class.  Soul\'e's theorem cannot
+also be used to prove that the same class is small.
+
+\subsection{Correction to the Riemann--Roch heuristic}
+
+Iteration 97 wrote a leading covolume term
+\[
+ \frac{r(r-1)}2\widehat\omega^2.
+\]
+For $H^1(\omega^{-r})$, Serre duality identifies the relevant positive bundle
+as $\omega^{r+1}$.  The quadratic Riemann--Roch term is therefore
+\begin{equation}
+ \frac{r(r+1)}2\widehat\omega^2,
+ \label{eq:rrshift}
+\end{equation}
+up to the fixed normalization and lower-order anomaly terms.  The shift from
+$r(r-1)$ to $r(r+1)$ does not change the leading $r^2/2$ term, but it should be
+corrected before any exact cancellation calculation.
+
+More importantly, a determinant or covolume does not by itself bound the
+covering radius of every adelic coset.  Highly anisotropic lattices can have a
+fixed determinant and an arbitrarily large last successive minimum.  Thus the
+claim that geometry of numbers automatically supplies a representative of
+determinant-scale size was not proved.  The correct statement is stronger and
+more negative:
+\begin{equation}
+ \boxed{\begin{gathered}
+ \text{Riemann--Roch controls the product of lattice scales;}\\
+ \text{it does not control the required coset representative.}
+ \end{gathered}}
+\end{equation}
+Even under the optimistic assumption that all scales are balanced, inserting
+the leading term \eqref{eq:rrshift} into \eqref{eq:omega} reproduces
+$\widehat\omega^2$ with no strict saving.  Without balance, one cannot even
+deduce that optimistic bound.
+
+\section{What the characteristic-class audit positively contributes}
+
+The audit does not merely close routes.  It identifies the exact role of the
+existing cohomological machinery.
+\begin{enumerate}
+\item Once a global extension $E_e$ exists, the Bott--Chern class records its
+  archimedean energy with the correct positive sign.
+\item Deligne's $IC_2(E_e)$ and the Gillet--Soul\'e comparison place that
+  energy in a metrized line on the arithmetic base.
+\item The anomaly formula makes metric changes explicit, so no unknown sign
+  is hidden in the passage from the $L^2$ norm to arithmetic intersection.
+\item Relative hermitian $K$-theory can store discrepancies between local
+  models, although semistability still requires an actual middle bundle.
+\end{enumerate}
+
+Thus our theory already has an adequate \emph{receptacle} for a global DI
+extension.  The missing construction lies before the characteristic-class
+calculation: unify the coefficient types and select a small semistable diagonal
+class.
+
+\section{Revised one-by-one ledger}
+
+\begin{longtable}{P{0.24\textwidth}P{0.15\textwidth}P{0.51\textwidth}}
+\toprule
+Component & Status & Audited conclusion\\
+\midrule
+\endhead
+Gillet--Soul\'e Green sign & \DONE &
+$\widehat c_1(L,h)=(\operatorname{div}s,-\log\lVert s\rVert^2)$ and
+$dd^c\log\lVert s\rVert^2=[\operatorname{div}s]-c_1(L,h)$.\\
+Metric rescaling & \DONE &
+$h'=th$ gives
+$\widehat c_1(N,h')^2=\widehat c_1(N,h)^2-nd\log t$.\\
+Bott--Chern extension sign & \DONE &
+The harmonic extension contributes positively to $\widehat c_2$; no sign
+reversal explains the obstruction.\\
+Identity of cited paper & \CORRECTED &
+The supplied 1990 papers give the characteristic-class conventions; the
+semistable inequality is in Soul\'e 2005/2006.\\
+Soul\'e terminal constant & \CORRECTED &
+With the printed supremum norm, $+2$ becomes $+2d$; with the global
+$\ell^2$ norm, $+2$ is correct.\\
+Soul\'e leading coefficient & \DONE &
+$\widehat c_1(N)^2\le2nd\log\lVert e\rVert+O(d)$; the coefficient driving
+the upper-bound test is unchanged.\\
+Determinants forget the class & \CORRECTED &
+$\det E$ forgets $e$, but $\widehat c_2(E)$, Bott--Chern energy, and
+$IC_2(E)$ retain it once $E$ exists.\\
+Unramified simple-pole calculation & \DONE &
+For a chosen Frobenius derivative and $z=p^m u$,
+$\ord_p(\delta z/z)=-1$.\\
+DI-to-boundary scalar map & \OPEN &
+The scalar calculation has not been functorially extracted from the
+logarithmic DI cohomology class of a nodal arithmetic curve.\\
+Ramified places & \OPEN &
+The claimed different correction and existence of a suitable Frobenius lift
+were not proved.\\
+Prime support rather than node count & \PARTIAL &
+A max-type norm on one local vector could count a bad prime once; the required
+lattice theorem for the full DI packet is missing.\\
+All-prime coefficient unification & \OPEN &
+Different residue characteristics produce $H^1(\omega^{-p})$ in different
+grades, so the raw packet is not of one global Soul\'e type.\\
+Fixed-type algebraic soldering & \DONE &
+Once local data lie in one adelic vector space, additive strong approximation
+gives a rational diagonal representative modulo integral lattices.\\
+Integral small representative & \OPEN &
+Strong approximation gives no useful archimedean norm and may produce a
+fractional rather than integral extension.\\
+DI-selected semistability & \OPEN &
+Requires invertibility of the balanced cup-product map
+\eqref{eq:balancedpetri}; raw DI rank does not imply it.\\
+Riemann--Roch covolume term & \CORRECTED &
+The quadratic shift is $r(r+1)/2$, and determinant alone does not control a
+coset covering radius.\\
+Archimedean norm saving & \OPEN &
+This is exactly the step Soul\'e identifies as unavailable.\\
+Upper bound for $\widehat\omega^2$ & \OPEN &
+No sign correction or known DI existence theorem presently supplies it.\\
+\bottomrule
+\end{longtable}
+
+\section{The corrected next experiment}
+
+The next iteration should not try to prove all arrows simultaneously.  The
+following order prevents another circular loop.
+
+\begin{enumerate}[label=\textbf{Test \arabic*.}]
+\item \textbf{Local lattice theorem at one unramified prime.}
+  For the four-pointed line, construct the actual total-$p$/DI class, not only
+  the scalar $\delta\lambda/\lambda$, and prove that its class in a specified
+  integral cohomology lattice has denominator at most $p^{-1}$ precisely at a
+  boundary collision.
+\item \textbf{Nodal logarithmic comparison.}
+  State and prove, or locate, the exact log-DI theorem for $xy=p^m$ and compare
+  its class with the four-point calculation.  Separate a stable-model
+  thickness from the number of nodes on a regular semistable resolution.
+\item \textbf{Coefficient audit.}
+  Decide on one of the three coefficient-unification routes in Section~5
+  before speaking of a global extension.  No adelic norm should be defined on
+  elements that live in different grades.
+\item \textbf{Fixed-grade approximation test.}
+  After choosing a fixed grade $r$, use strong approximation to construct an
+  explicit rational lift of prescribed local cosets and calculate its
+  denominator ideal.  This isolates the finite radical term without making an
+  archimedean claim.
+\item \textbf{Independent Petri and norm tests.}
+  Check separately whether the chosen coset meets the semistable open set and
+  whether it contains a representative satisfying a strict archimedean bound.
+  Neither test may use the desired upper bound for $\widehat\omega^2$.
+\end{enumerate}
+
+Only after Tests 1--5 should one substitute a class into
+\eqref{eq:omega}.  The stop condition is exact: if the best norm estimate is
+obtained only from the determinant of $H^1(\omega^{-r})$, then arithmetic
+Riemann--Roch returns the same $\widehat\omega^2$ and the argument is circular.
+
+\section{Final assessment}
+
+The audit rules out the simplest feared explanation.  There is no hidden sign
+error in the Gillet--Soul\'e conventions that reverses the extension energy or
+the metric-rescaling inequality.  There is a real factor-$d$ normalization
+mismatch in Soul\'e's printed use of the supremum norm, but correcting it
+changes only an additive constant.
+
+The more important revision is structural.  The Deligne--Illusie class removes
+the nonexistence of arithmetic variation at one prime, and Gillet--Soul\'e give
+the correct positive receptacle for a global extension.  The remaining gap is
+not one monolithic ``soldering'' problem.  It splits as
+\[
+ \boxed{
+ \begin{gathered}
+ \text{log-DI lattice control at one place}\\
+ +\ \text{coefficient unification across residue characteristics}\\
+ +\ \text{DI--Petri semistability}\\
+ +\ \text{a strict archimedean norm saving}.
+ \end{gathered}}
+\]
+At fixed coefficient type, the algebraic diagonal exists by additive
+approximation.  The hard part is to make it both semistable and small.  This is
+precisely where Soul\'e stopped: his theorem converts such a class into the
+desired upper direction, but it proves lower bounds for the available minima
+rather than constructing the needed small class.
+
+\enlargethispage{5\baselineskip}
+\begin{thebibliography}{99}
+\footnotesize
+
+\bibitem{GSI}
+H.~Gillet and C.~Soul\'e,
+\emph{Characteristic Classes for Algebraic Vector Bundles with Hermitian
+Metric, I},
+Ann. of Math. (2) \textbf{131} (1990), 163--203.
+
+\bibitem{GSII}
+H.~Gillet and C.~Soul\'e,
+\emph{Characteristic Classes for Algebraic Vector Bundles with Hermitian
+Metric, II},
+Ann. of Math. (2) \textbf{131} (1990), 205--238.
+
+\bibitem{Soule}
+C.~Soul\'e,
+\emph{Semi-stable extensions on arithmetic surfaces},
+Adv. Stud. Pure Math. \textbf{45} (2006), 283--295.
+\url{https://arxiv.org/abs/math/0505079}.
+
+\bibitem{Moriwaki}
+A.~Moriwaki,
+\emph{Inequality of Bogomolov--Gieseker type on arithmetic surfaces},
+Duke Math. J. \textbf{74} (1994), 713--761.
+
+\bibitem{DupuyZB}
+T.~Dupuy and D.~Zureick-Brown,
+\emph{Deligne--Illusie classes as arithmetic Kodaira--Spencer classes},
+J. Th\'eor. Nombres Bordeaux \textbf{31} (2019), 371--383.
+
+\bibitem{TotalP}
+T.~Dupuy, E.~Katz, J.~Rabinoff, and D.~Zureick-Brown,
+\emph{Total $p$-differentials on schemes over $\Z/p^2$},
+J. Algebra \textbf{524} (2019), 110--123.
+
+\end{thebibliography}
+
+\end{document}

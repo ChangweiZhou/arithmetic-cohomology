@@ -1,0 +1,781 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools,mathrsfs}
+\usepackage[margin=0.92in]{geometry}
+\usepackage{microtype}
+\usepackage{booktabs,tabularx,array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,
+  citecolor=blue!50!black,urlcolor=blue!60!black]{hyperref}
+\allowdisplaybreaks
+\setlist[itemize]{leftmargin=2em,itemsep=.25em,topsep=.35em}
+\setlist[enumerate]{leftmargin=2em,itemsep=.25em,topsep=.35em}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conclusion}[theorem]{Conclusion}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{problem}[theorem]{Problem}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{warning}[theorem]{Warning}
+
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\OK}{\mathcal O_K}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\covol}{\operatorname{covol}}
+\newcommand{\DONE}{\textcolor{green!40!black}{\textbf{proved/cited}}}
+\newcommand{\PARTIAL}{\textcolor{orange!85!black}{\textbf{partial}}}
+\newcommand{\OPEN}{\textcolor{red!65!black}{\textbf{open}}}
+
+\title{Arithmetic Cohomology after the Borisov--Serre--Parshin Merge\\
+\large Quotient Ghosts, Theta Defects, and the Missing Hodge Comparison}
+\author{}
+\date{Iteration 33 --- July 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The preceding iteration identified a Bost theta defect in the arithmetic
+version of Parshin's localization argument and made a uniform upper bound for
+that defect the next target.  Merging the argument with Borisov's convolution
+framework corrects that diagnosis.
+
+For an admissible exact sequence of Hermitian lattices
+\[
+ 0\longrightarrow K\longrightarrow E\longrightarrow W\longrightarrow0,
+\]
+Borisov's developed quotient construction does not replace the quotient by
+the independent Gaussian on \(W\).  It assigns to \(w\in W\) the normalized
+Gaussian mass of its entire fiber in \(E\).  The resulting positive-definite
+weight \(v\) satisfies the exact disintegration
+\[
+ \Theta(E)=\Theta(K)\sum_{w\in W}v(w).
+\]
+Consequently its Borisov dimension is
+\[
+ \dim_{\rm Bor}W_v=p^0(E)-p^0(K)\le p^0(E).
+\]
+This is the direct Gaussian analogue of the dimension step in Parshin's
+proof.  The Bost defect is not an additional obstruction inside this quotient
+object; it is exactly the loss incurred by forgetting the fiber weights and
+using the separate theta mass \(p^0(W)\).
+
+The merge therefore helps materially, but it does not prove an arithmetic
+Szpiro or BMY inequality.  The principal missing construction moves one
+stage earlier: an arithmetic Hodge--Kodaira--Spencer comparison must produce
+the relevant integral, polarized localization quotient in the first place.
+Serre supplies the supported Fr\'echet/current transpose, while Borisov
+supplies the correct quotient after a polarized exact sequence exists.
+Neither supplies the horizontal Hodge direction, its integral structure, or
+a conductor bound for the ambient supported ghost.  This is also why the
+merge does not redefine the already frozen middle arithmetic cohomology
+group: the Borisov quotient belongs in an added Betti--conductor comparison
+sector.
+\end{abstract}
+
+\tableofcontents
+
+\section{Verdict and correction of iteration 32}
+
+For a complex fibration \(f:V\to B\), with bad-fiber divisor \(D\) and
+\(U=V-D\), Parshin uses
+\[
+ H_c^2(U,\C)\xrightarrow{j}H^2(V,\C)\longrightarrow H^2(D,\C).
+\]
+Because the last term is of Hodge type \((1,1)\),
+\[
+ W:=H^{2,0}(V)\oplus H^{0,2}(V)\subset\im j.
+\]
+Writing
+\[
+ E_{\rm SP}=j^{-1}(W),\qquad K_{\rm SP}=\ker j,
+\]
+one obtains
+\begin{equation}\label{eq:SP-classical}
+ 0\longrightarrow K_{\rm SP}\longrightarrow E_{\rm SP}
+ \longrightarrow W\longrightarrow0
+\end{equation}
+and hence
+\[
+ 2h^2(V,\mathcal O_V)=\dim_\C W
+ \le \dim_\C H_c^2(U,\C)=b_c^2(U).
+\]
+
+Iteration 32 replaced \eqref{eq:SP-classical} by an admissible Hermitian
+extension and observed Bost's identity
+\begin{equation}\label{eq:bost-old}
+ p^0(W)=p^0(E)-p^0(K)+\beta_\theta,
+ \qquad \beta_\theta\ge0.
+\end{equation}
+It then declared an upper bound for \(\beta_\theta\) to be the principal
+application theorem.  Equation \eqref{eq:bost-old} is correct, but the
+conclusion decategorizes too soon.
+
+\begin{conclusion}[The Borisov correction]\label{concl:main}
+The categorical quotient corresponding to
+\eqref{eq:SP-classical} is not the independent Gaussian ghost \(W_u\).
+It is the induced quotient ghost \(W_v=E_u/K_u\), whose weight remembers
+the mass of every lift.  For this object the Parshin inequality survives
+without a defect:
+\[
+ \dim_{\rm Bor}W_v=p^0(E)-p^0(K)\le p^0(E).
+\]
+The defect \(\beta_\theta\) measures the later comparison
+\(W_v\rightsquigarrow W_u\); it is not the price of localization itself.
+\end{conclusion}
+
+This correction must be read with two cautions.
+\begin{enumerate}
+ \item It is a finite-dimensional theorem about an already constructed
+ Hermitian lattice extension.  It does not construct the arithmetic
+ analogue of \eqref{eq:SP-classical}.
+ \item The quotient ghost is an auxiliary Betti--Hodge comparison object.
+ It does not replace or redefine the frozen theta--adelic \(H^1\), and no
+ degree is defined by Riemann--Roch or by Serre duality.
+\end{enumerate}
+
+\section{The part of Borisov's framework that is actually needed}
+
+\subsection{First kind, second kind, and exact quotients}
+
+Let \(G\) be a locally compact abelian group.  Borisov associates to a
+strictly positive, normalized, continuous positive-definite function \(u\)
+the first-kind convolution
+\[
+ \delta_x*_u\delta_y
+ =\frac{u(x)u(y)}{u(x+y)}\delta_{x+y}.
+\]
+When the integral is defined, its dimension relative to Haar measure \(m\)
+is
+\[
+ \dim_m G_u=\log\int_Gu\,dm.
+\]
+An even positive-definite probability measure \(\mu\) produces a
+second-kind ghost \(G^\mu\), with
+\[
+ \delta_x*_\mu\delta_y=T_{x+y}\mu.
+\]
+Fourier transform exchanges the two kinds.
+
+The essential construction here is Borisov's Definition 3.2.  If \(H\) is a
+closed subgroup of \(G\), the quotient of a first-kind ghost is assigned the
+fiber-integrated weight
+\begin{equation}\label{eq:borisov-general-quotient}
+ \bar u(x+H)
+ =
+ \frac{\displaystyle\int_Hu(x+h)\,dm_H(h)}
+      {\displaystyle\int_Hu(h)\,dm_H(h)}.
+\end{equation}
+Whenever the quotient weight is continuous and positive-definite, dimension
+is additive for the resulting exact sequence.
+
+Borisov's Section 6 also proposes the mixed convolution
+\[
+ \delta_x*\delta_y
+ =
+ \frac{u(x)u(y)}{u(x+y)}T_{x+y}\mu
+\]
+for the middle cohomology of higher-dimensional arithmetic objects.  Its
+general dimension, duality, and exact-category theory are left open.  The
+present merge does not need to pretend that this conjectural theory has been
+completed: the Gaussian localization quotient is already covered by
+\eqref{eq:borisov-general-quotient}, and its positive-definiteness can be
+proved directly.
+
+\subsection{The later bi-Euclidean direction}
+
+Borisov's 2021 account describes later work, including Milano's 2018 thesis,
+in which a quotient of two Euclidean structures is encoded as a
+bi-Euclidean space.  Finite-dimensional objects admit a singular-value
+decomposition
+\[
+ \bigoplus_i\mathcal O_{\R}/a_i\mathcal O_{\R},
+ \qquad \ell(\mathcal O_{\R}/a_i\mathcal O_{\R})=-\log a_i.
+\]
+This is useful language for the archimedean metric mismatch in a comparison
+map.  It is not yet the exact/derived target required here.  The same account
+lists nonassociativity of the proposed sum and intersection operations, the
+absence of a general first isomorphism theorem, the failure of arbitrary
+subobjects to possess natural quotients, and direct images of coherent
+objects as open problems.
+
+\begin{remark}
+The 2003 quotient ghost and the later bi-Euclidean object retain different
+information.  The latter diagonalizes continuous metric distortion.  The
+former, when applied to a lattice extension, also sees the position of the
+integral lattice through the masses of individual fibers.  Both are useful,
+but neither constructs an arithmetic Hodge comparison functor.
+\end{remark}
+
+\section{The Gaussian quotient theorem}
+
+Let
+\begin{equation}\label{eq:hermitian-extension}
+ 0\longrightarrow K\longrightarrow E\xrightarrow{q}W\longrightarrow0
+\end{equation}
+be an exact sequence of free finite-rank \(\Z\)-modules.  Give \(E_\R\) a
+Euclidean norm, \(K_\R\) the restricted norm, and \(W_\R\) the quotient norm.
+The same discussion applies over \(\OK\) after restriction of scalars and
+summing over the archimedean embeddings.
+
+For a Euclidean lattice \(M\), put
+\[
+ u_M(m)=e^{-\pi\|m\|_M^2},\qquad
+ \Theta(M)=\sum_{m\in M}u_M(m),\qquad
+ p^0(M)=\log\Theta(M).
+\]
+Choose an integral splitting of \eqref{eq:hermitian-extension}.  Relative to
+the orthogonal real splitting, there is a map
+\[
+ T:W_\R\longrightarrow K_\R,\qquad
+ [T]\in
+ \frac{\Hom_\R(W_\R,K_\R)}{\Hom_\Z(W,K)}
+\]
+such that
+\begin{equation}\label{eq:extension-norm}
+ \|(k,w)\|_E^2=\|k-Tw\|_K^2+\|w\|_W^2.
+\end{equation}
+
+\begin{definition}[Induced localization weight]\label{def:v}
+For \(w\in W\), define
+\begin{align}
+ \vartheta_K(x)&=\sum_{k\in K}e^{-\pi\|k-x\|_K^2},\\
+ v_T(w)&=
+ \frac{\displaystyle\sum_{e\in q^{-1}(w)}
+       e^{-\pi\|e\|_E^2}}
+      {\displaystyle\sum_{k\in K}e^{-\pi\|k\|_K^2}}
+ =
+ e^{-\pi\|w\|_W^2}
+ \frac{\vartheta_K(Tw)}{\vartheta_K(0)}.
+\end{align}
+\end{definition}
+
+The first expression is intrinsic and shows that \(v_T\) is independent of
+the chosen integral splitting.  The second displays the extension class.
+
+\begin{theorem}[Borisov--Bost quotient identity]\label{thm:quotient}
+The function \(v_T\) is normalized, strictly positive, and
+positive-definite on \(W\).  It therefore defines a first-kind Borisov ghost
+\(W_{v_T}\).  Moreover:
+\begin{align}
+ \Theta(E)&=\Theta(K)\sum_{w\in W}v_T(w),
+ \label{eq:disintegration}\\
+ \dim_{\rm Bor}W_{v_T}
+ &=\log\sum_{w\in W}v_T(w)
+ =p^0(E)-p^0(K),\label{eq:quotient-dim}\\
+ 0\le \dim_{\rm Bor}W_{v_T}
+ &\le \min\{p^0(E),p^0(W)\}.\label{eq:double-monotonicity}
+\end{align}
+If
+\[
+ \beta_\theta(T):=p^0(K)-p^0(E)+p^0(W),
+\]
+then
+\begin{equation}\label{eq:beta-gap}
+ \beta_\theta(T)
+ =p^0(W)-\dim_{\rm Bor}W_{v_T}
+ =\log\frac{\sum_{w\in W}u_W(w)}
+                 {\sum_{w\in W}v_T(w)}
+ \ge0.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Equation \eqref{eq:disintegration} follows by partitioning \(E\) into the
+fibers of \(q\).  It immediately gives \eqref{eq:quotient-dim}.
+
+For positive-definiteness, Poisson summation gives
+\[
+ \frac{\vartheta_K(x)}{\vartheta_K(0)}
+ =
+ \frac{\displaystyle\sum_{\xi\in K^\#}
+ e^{-\pi\|\xi\|_{K^\#}^2}e^{2\pi i\langle\xi,x\rangle}}
+ {\displaystyle\sum_{\xi\in K^\#}
+ e^{-\pi\|\xi\|_{K^\#}^2}}.
+\]
+After substituting \(x=Tw\), this is the Fourier transform of the
+pushforward to \(\widehat W\) of the discrete Gaussian probability on
+\(K^\#\).  Hence it is positive-definite.  The Gaussian \(u_W\) is also
+positive-definite, and so is their pointwise product \(v_T\).
+
+The Fourier expression also shows
+\[
+ 0<\frac{\vartheta_K(Tw)}{\vartheta_K(0)}\le1.
+\]
+Thus \(v_T(w)\le u_W(w)\), proving the second inequality in
+\eqref{eq:double-monotonicity}.  The first follows because
+\(\Theta(E)\ge\Theta(K)\), or equivalently because \(v_T(0)=1\).  Finally
+\(\dim_{\rm Bor}W_{v_T}\le p^0(E)\) follows from \(p^0(K)\ge0\), and
+\eqref{eq:beta-gap} is a rearrangement of
+\eqref{eq:quotient-dim}.
+\end{proof}
+
+\begin{corollary}[Probabilistic meaning of the defect]
+Let
+\[
+ \nu_W(w)=\frac{u_W(w)}{\Theta(W)},\qquad
+ r_T(w)=\frac{\vartheta_K(Tw)}{\vartheta_K(0)}.
+\]
+Then
+\begin{equation}\label{eq:beta-expectation}
+ e^{-\beta_\theta(T)}
+ =\mathbb E_{w\sim\nu_W}[r_T(w)].
+\end{equation}
+Thus the defect is the logarithmic attenuation obtained by forgetting the
+actual lifting probability and replacing it by \(1\).
+\end{corollary}
+
+\begin{remark}[Dual cloud]
+Let \(\mu_T\) be the pushforward to \(\widehat W\) of the normalized
+discrete Gaussian on \(K^\#\).  If \(\widehat u_W\) denotes the Bochner
+probability measure of \(u_W\), then the Fourier-dual second-kind measure of
+the quotient is
+\[
+ \widehat v_T=\widehat u_W*\mu_T.
+\]
+For \(T=0\), \(\mu_T\) is the point mass at the identity; a nontrivial
+extension broadens the dual Gaussian cloud.  This is the precise
+first-kind/second-kind content supplied by Borisov's developed theory.  No
+unproved general dimension formula for the conjectural mixed convolution is
+being used.
+\end{remark}
+
+\section{A rank-one stress test}
+
+The quotient theorem removes the defect from the localization inequality,
+but it does not make the comparison with the independent theta series
+uniform.  This distinction is already visible in rank one.
+
+\begin{proposition}[The comparison defect is not rank-bounded]
+For every integer \(q\ge2\), take \(K=W=\Z\) with
+\[
+ \|k\|_K^2=q^4k^2,\qquad
+ \|w\|_W^2=q^{-4}w^2,\qquad
+ T_q(w)=\frac{w}{q}.
+\]
+For the extension norm \eqref{eq:extension-norm}, as \(q\to\infty\),
+\begin{align}
+ p^0(K)&=o(1),\\
+ p^0(W)&=2\log q+o(1),\\
+ p^0(E)&=\log q+o(1),\\
+ \dim_{\rm Bor}W_{v_{T_q}}&=\log q+o(1),\\
+ \beta_\theta(T_q)&=\log q+o(1).
+\end{align}
+In particular, \(\beta_\theta\) has no upper bound depending only on the
+ranks.
+\end{proposition}
+
+\begin{proof}
+Poisson summation gives
+\[
+ \Theta(W)=\sum_we^{-\pi q^{-4}w^2}
+ =q^2\sum_ne^{-\pi q^4n^2}
+ =q^2(1+o(1)),
+\]
+while \(\Theta(K)=1+o(1)\).  For \(E\),
+\[
+ \Theta(E)=\sum_{k,w\in\Z}
+ \exp\!\left[-\pi\left(
+ q^4(k-w/q)^2+q^{-4}w^2\right)\right].
+\]
+The terms \(w=qm,\ k=m\) contribute
+\[
+ \sum_{m\in\Z}e^{-\pi m^2/q^2}
+ =q\sum_{n\in\Z}e^{-\pi q^2n^2}
+ =q(1+o(1)).
+\]
+All other residue classes \(w\bmod q\), and all other lifts in the zero
+class, are exponentially suppressed by the first quadratic term.  Hence
+\(\Theta(E)=q(1+o(1))\).  The remaining statements follow from
+Theorem~\ref{thm:quotient}.
+\end{proof}
+
+\begin{center}\small
+\renewcommand{\arraystretch}{1.08}
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+\(q\) & \(p^0(W)\) & \(\dim_{\rm Bor}W_{v_{T_q}}\) &
+\(\beta_\theta(T_q)\)\\
+\midrule
+2  & 1.386294 & 0.693161 & 0.693133\\
+3  & 2.197225 & 1.098612 & 1.098612\\
+5  & 3.218876 & 1.609438 & 1.609438\\
+10 & 4.605170 & 2.302585 & 2.302585\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The example is not a pathology of the quotient.  The induced quotient has
+exactly the size allowed by the ambient lattice.  The large number is the
+error made by substituting the much larger independent Gaussian on \(W\).
+
+\section{Merge with the Serre--Parshin localization sequence}
+
+Suppose, provisionally, that an arithmetic Hodge comparison has produced an
+admissible integral enhancement
+\begin{equation}\label{eq:arith-SP}
+ 0\longrightarrow\overline K_{\rm SP}
+ \longrightarrow\overline E_{\rm SP}
+ \longrightarrow\overline W_{\rm SP}
+ \longrightarrow0
+\end{equation}
+of the classical extension \eqref{eq:SP-classical}.  Apply
+Definition~\ref{def:v} and denote the induced quotient ghost by
+\(\cW_{\rm SP}^{\rm ind}\).
+
+\begin{theorem}[Formal arithmetic Parshin step]\label{thm:formal-parshin}
+For every such enhancement,
+\begin{equation}\label{eq:formal-parshin}
+ \dim_{\rm Bor}\cW_{\rm SP}^{\rm ind}
+ =p^0(E_{\rm SP})-p^0(K_{\rm SP})
+ \le p^0(E_{\rm SP})
+ \le p^0\!\left(H^2_{{\rm abs},c}(U)\right),
+\end{equation}
+where the last inequality holds whenever
+\(E_{\rm SP}\) is realized as an isometric saturated sublattice of the
+ambient supported lattice.
+\end{theorem}
+
+\begin{proof}
+The first two assertions are
+\eqref{eq:quotient-dim} and \(p^0(K_{\rm SP})\ge0\).  The last follows by
+termwise inclusion of the Gaussian sums.
+\end{proof}
+
+At scale \(t>0\), replace every norm square by \(t\|\cdot\|^2\).  Poisson
+summation gives
+\[
+ p_t^0(M)
+ =\frac{\rk M}{2}\log(1/t)-\log\covol(M)+o(1)
+ \qquad(t\downarrow0).
+\]
+The leading coefficient of \eqref{eq:formal-parshin} is therefore precisely
+the classical rank inequality.  The constant term retains the covolume and
+extension data which ordinary dimension discards.
+
+\subsection{Three objects that must not be conflated}
+
+\begin{center}\small
+\renewcommand{\arraystretch}{1.16}
+\begin{tabularx}{\textwidth}{@{}p{0.25\textwidth}p{0.22\textwidth}X@{}}
+\toprule
+Object & Scalar & Meaning \\
+\midrule
+Independent Hodge ghost \(W_{u_W}\) &
+\(p^0(W)\) &
+Uses the quotient norm on \(W\), but forgets the distribution of integral
+lifts.\\
+\addlinespace
+Induced Borisov quotient \(W_{v_T}\) &
+\(p^0(E)-p^0(K)\) &
+The actual image object of the localization extension; it satisfies
+Parshin monotonicity.\\
+\addlinespace
+Bost defect &
+\(\beta_\theta=p^0(W)-\dim_{\rm Bor}W_{v_T}\) &
+The comparison cost between the preceding two objects, not a failure of
+exactness.\\
+\addlinespace
+Quillen determinant line &
+\(\widehat{\deg}\det R\Gamma\) &
+The alternating covolume and positive-spectrum determinant; insensitive to
+the fiberwise quotient weight unless an additional comparison is proved.\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\begin{conclusion}
+Borisov restores the inequality at the object where Parshin actually uses
+an image.  If the coherent/Quillen side can be identified directly with
+\(W_{v_T}\), no separate upper bound for \(\beta_\theta\) is needed.  If it
+can only be identified with \(W_{u_W}\), the defect reappears and the
+rank-one example shows that geometry must control it.
+\end{conclusion}
+
+\section{What the merge does not supply}
+
+\subsection{The arithmetic Hodge--Kodaira--Spencer arrow}
+
+The preceding theorem begins with \eqref{eq:arith-SP}; this is exactly the
+object not yet constructed.
+
+In Parshin's proof, \(W=H^{2,0}\oplus H^{0,2}\) is a complex Hodge subspace
+of the Betti group of the total complex surface \(V\).  It need not be
+defined over \(\Q\).  Generically,
+\[
+ W\cap H^2(V,\Z)
+\]
+is not a full lattice in \(W\).  Thus the classical inclusion does not
+automatically give the lattice quotient required by
+Theorem~\ref{thm:quotient}.
+
+There is a second, specifically arithmetic mismatch.  An archimedean fiber
+of \(X\to\Spec\OK\) is a complex curve, not a complex surface.  Its
+Dolbeault complex has no horizontal holomorphic degree corresponding to the
+base direction of \(V\to B\).  The arithmetic adelic degree provides a
+localization/residue direction, but it is not by itself a Hodge type.
+
+For a complex family, the missing horizontal information is carried by the
+Kodaira--Spencer or Higgs map, schematically
+\begin{equation}\label{eq:KS}
+ f_*\omega_{V/B}
+ \longrightarrow
+ R^1f_*\mathcal O_V\otimes\Omega_B^1(\log S).
+\end{equation}
+For the arithmetic base, the finite cotangent complex records the different,
+nodes, and ramification, while the archimedean fiber has no intrinsic
+analytic base tangent.  A genuine comparison must glue these finite
+cotangent defects to archimedean variation or Quillen curvature.  Borisov
+himself singles out translating the Kodaira--Spencer map as the step needed
+toward \(abc\)-type applications.
+
+\begin{conclusion}[Main construction]
+Serre supplies the topological ordinary/compact-support transpose, and
+Borisov supplies the quotient once a polarized exact sequence is present.
+The principal missing arrow is the arithmetic Hodge--Kodaira--Spencer
+comparison which creates the horizontal Hodge piece, gives it an integral or
+theta-finite realization, and maps it into supported absolute arithmetic
+cohomology.
+\end{conclusion}
+
+\subsection{The ambient supported budget}
+
+Parshin also proves a topological estimate for the ambient group,
+\[
+ b_c^2(U)\le 2g\bigl(2g(B)+\#S\bigr)+3.
+\]
+Theorem~\ref{thm:formal-parshin} needs an arithmetic analogue such as
+\begin{equation}\label{eq:ambient-target}
+ p^0\!\left(H^2_{{\rm abs},c}(U)\right)
+ \le
+ A_g\,\widehat\delta
+ B_g\log|D_K|
+ C_g[K:\Q]+H_{\rm int}.
+\end{equation}
+Borisov's dimension additivity cannot prove
+\eqref{eq:ambient-target} from no geometric input.  Gaussian lattice
+inequalities of Price and Regev--Stephens-Davidowitz can control sums,
+intersections, and stable lattices once determinant or slope hypotheses are
+known.  The missing geometry must prove those hypotheses and relate them to
+the conductor and cotangent defect.
+
+\subsection{The coherent--Quillen identification}
+
+The frozen adelic theory already has determinant of cohomology,
+Serre transpose, Deligne pairing, and the Quillen metric.  These determine an
+Euler line and its norm.  They do not determine the fiber weight
+\(v_T(w)\).  A new comparison theorem must state whether the coherent Hodge
+term is represented by the induced quotient ghost or by the independent
+Hodge ghost, and must account for analytic torsion without hiding the
+extension in a determinant identity.
+
+This explains the genus-three obstruction more accurately.  The
+hyperelliptic divisor
+\[
+ [\overline{\mathcal H}_3]=9\lambda-\delta_0-3\delta_1
+\]
+can enter the comparison norm through
+\(-\log\|s_{\mathcal H}(X)\|\).  Borisov's quotient records such a loss if it
+is already present in the lifting weights; it does not bound the loss or
+show that it is controlled by boundary nodes.  An interior divisor height,
+a compactness/avoidance hypothesis, or a new coercivity theorem may still be
+necessary.
+
+\subsection{The infinite-dimensional target}
+
+At chain level, Serre's spaces are nuclear Fr\'echet spaces and their strong
+duals are current spaces.  Bochner--Minlos supplies Gaussian measures on
+nuclear duals, but there is no infinite-dimensional Haar measure with which
+to apply Borisov's original dimension formula.  Bost's theta-finite
+pro-Hermitian theory covers an important class of limits, but a functorial
+category with strict images, quotients, duality, and Quillen determinant has
+not yet been constructed for the full hybrid complex.  Passing first to
+finite-dimensional harmonic cohomology avoids this problem only after
+closed range and compatibility with integral models have been proved.
+
+\section{The revised next theorem}
+
+The appropriate target is not ``bound every Bost defect.''  It is a
+ghost-valued Hodge comparison with an ambient conductor estimate.
+
+\begin{problem}[Borisov--Serre--Parshin comparison]\label{prob:BSP}
+For a controlled regular semistable arithmetic surface and
+\(U=X-Z\), construct:
+\begin{enumerate}[label=\textup{(BSP\arabic*)},leftmargin=3.5em]
+ \item a theta-finite, polarized supported absolute object
+ \(\cB^2_{{\rm ar},c}(U)\), with finite residue and archimedean
+ de Rham/current realizations;
+ \item an arithmetic Kodaira--Spencer/Hodge comparison whose extreme
+ coherent pieces lift through localization to an exact sequence
+ \(0\to\overline K_{\rm SP}\to\overline E_{\rm SP}
+ \to\overline W_{\rm SP}\to0\);
+ \item the induced Borisov quotient
+ \(\cW_{\rm SP}^{\rm ind}=(W_{\rm SP})_{v_{T_{\rm SP}}}\), functorial under
+ localization, Serre transpose, and controlled finite covers;
+ \item a comparison of \(\cW_{\rm SP}^{\rm ind}\) with the frozen
+ coherent--Quillen sector, without redefining the middle \(H^1\);
+ \item an ambient estimate of the form \eqref{eq:ambient-target}.
+\end{enumerate}
+\end{problem}
+
+If these five items hold, the inequality-producing chain is
+\[
+ \boxed{\text{coherent--Quillen term}}
+ \ \longleftrightarrow\
+ \dim_{\rm Bor}\cW_{\rm SP}^{\rm ind}
+ \ \le\
+ p^0(E_{\rm SP})
+ \ \le\
+ p^0\!\left(\cB^2_{{\rm ar},c}(U)\right)
+ \ \le\
+ \boxed{\text{conductor/base budget}}.
+\]
+The first and last arrows contain the arithmetic geometry.  The two middle
+inequalities are supplied by Borisov's quotient formalism.
+
+\subsection{A bounded genus-three test}
+
+Before attempting a global statement over \(\mathcal M_3\), choose one
+explicit semistable one-parameter genus-three family with a fixed integral
+model.  Then:
+\begin{enumerate}
+ \item construct the supported Serre/current and finite-adelic mapping cone;
+ \item write the Kodaira--Spencer map and its integral saturation;
+ \item form the harmonic localization extension
+ \(0\to K_{\rm SP}\to E_{\rm SP}\to W_{\rm SP}\to0\);
+ \item compute the quotient weight \(v_{T_{\rm SP}}\), rather than only
+ \(p^0(W_{\rm SP})\);
+ \item compare its dimension with the coherent--Quillen term and separate
+ node, discriminant, and interior-divisor contributions;
+ \item bound the ambient supported theta mass from monodromy and conductor.
+\end{enumerate}
+This test can determine whether the coherent comparison lands on the induced
+quotient or pays an unavoidable interior defect.  It is stronger than
+another determinant identity and smaller than a conjectural global BMY
+inequality.
+
+\section{Revised status}
+
+\begin{center}\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{@{}p{0.33\textwidth}p{0.16\textwidth}X@{}}
+\toprule
+Component & Status & Consequence \\
+\midrule
+Serre support/Fr\'echet transpose & \DONE &
+Correct topology for ordinary and compactly supported duality.\\
+Borisov Gaussian quotient & \DONE &
+Exact fiber weight, dimension additivity, and Parshin monotonicity for an
+existing Hermitian lattice extension.\\
+Bost theta defect identity & \DONE &
+Comparison between induced and independent quotient Gaussians.\\
+Borisov mixed-ghost exact category & \OPEN &
+The Section 6 proposal is not a completed higher-dimensional cohomology
+theory.\\
+Bi-Euclidean quotient language & \PARTIAL &
+Finite-dimensional metric classification; exact/derived functoriality and
+pushforward remain incomplete.\\
+Arithmetic Hodge--Kodaira--Spencer map & \OPEN &
+Principal missing construction; no canonical integral extreme Hodge
+quotient has yet been produced.\\
+Ambient Betti--conductor theta bound & \OPEN &
+Arithmetic replacement of Parshin's \(b_c^2(U)\) budget.\\
+Coherent--Quillen/quotient comparison & \OPEN &
+Determines whether a Bost/interior defect remains in applications.\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\section{Conclusion}
+
+Borisov's framework does help, and it helps at exactly the point where the
+last iteration was too pessimistic.  The Gaussian image of a localization
+map has an intrinsic quotient weight.  Its dimension is additive and
+monotone, so the formal core of Parshin's dimension argument survives.
+
+What Borisov does not supply is more revealing than the defect calculation.
+The arithmetic surface program still lacks the analogue of the Hodge and
+Kodaira--Spencer comparison which makes the relevant coherent piece an
+image inside supported absolute cohomology.  It also lacks the conductor
+bound for the ambient supported ghost and the comparison with the Quillen
+determinant.
+
+\begin{conclusion}
+The corrected project slogan is: \emph{Serre gives the supported transpose;
+Borisov gives the quotient; the missing theorem is the arithmetic
+Hodge--Kodaira--Spencer comparison and its conductor budget.}
+
+The Bost defect is retained as a diagnostic of a bad or incomplete
+comparison, not promoted to the definition of \(H^1\) and not assumed to be
+the principal obstruction before the comparison arrow exists.
+\end{conclusion}
+
+\begin{thebibliography}{99}\footnotesize
+\setlength{\itemsep}{0pt}
+\setlength{\parskip}{0pt}
+
+\bibitem{Borisov}
+A.~Borisov,
+\emph{Convolution structures and arithmetic cohomology},
+Compositio Math. \textbf{136} (2003), no.~3, 237--254;
+\href{https://arxiv.org/abs/math/9807151}{arXiv:math/9807151}.
+
+\bibitem{BorisovTalk}
+A.~Borisov,
+\emph{Bi-Euclidean Spaces and Coherent Sheaves on Arakelov Curves},
+Intercity Seminar on Arakelov Geometry, Regensburg, 2021;
+\href{https://people.math.binghamton.edu/borisov/documents/talks/RegensburgConference_talk2021.pdf}{seminar slides}.
+
+\bibitem{Bost}
+J.-B.~Bost,
+\emph{Theta invariants of Euclidean lattices and infinite-dimensional
+Hermitian vector bundles over arithmetic curves},
+Progress in Mathematics \textbf{334}, Birkh\"auser, 2020;
+\href{https://arxiv.org/abs/1512.08946}{arXiv:1512.08946}.
+
+\bibitem{Parshin}
+A.~N.~Parshin,
+\emph{On the application of ramified coverings in the theory of
+Diophantine equations},
+Math. USSR-Sb. \textbf{66} (1990), no.~1, 249--264.
+
+\bibitem{Serre}
+J.-P.~Serre,
+\emph{Un th\'eor\`eme de dualit\'e},
+Comment. Math. Helv. \textbf{29} (1955), 9--26;
+\href{https://www.college-de-france.fr/media/jean-pierre-serre/UPL35645220559164287_Un_theoreme_de_dualite.pdf}{online scan}.
+
+\bibitem{GaussianInequalities}
+T.~McMurray Price,
+\emph{Numerical cohomology},
+Algebr. Geom. \textbf{4} (2017), no.~2, 136--159;
+O.~Regev and N.~Stephens-Davidowitz,
+\emph{An inequality for Gaussians on lattices},
+SIAM J. Discrete Math. \textbf{31} (2017), no.~2, 749--757;
+\href{https://arxiv.org/abs/1502.04796}{arXiv:1502.04796}.
+
+\end{thebibliography}
+
+\end{document}

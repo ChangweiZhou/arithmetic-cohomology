@@ -1,0 +1,675 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools,mathrsfs}
+\usepackage[margin=0.92in]{geometry}
+\usepackage{microtype}
+\usepackage{booktabs,tabularx,array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,
+  citecolor=blue!50!black,urlcolor=blue!60!black]{hyperref}
+\allowdisplaybreaks
+\setlist[itemize]{leftmargin=2em,itemsep=.25em,topsep=.35em}
+\setlist[enumerate]{leftmargin=2em,itemsep=.25em,topsep=.35em}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{conclusion}[theorem]{Conclusion}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{problem}[theorem]{Problem}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{warning}[theorem]{Warning}
+
+\newcommand{\OK}{\mathcal O_K}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\HH}{\mathbb H}
+\newcommand{\RR}{\mathbf R}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\Cone}{\operatorname{Cone}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\tors}{\mathrm{tors}}
+\newcommand{\fr}{\mathrm{fr}}
+\newcommand{\widehatdeg}{\widehat{\deg}}
+\newcommand{\DONE}{\textcolor{green!40!black}{\textbf{proved/cited}}}
+\newcommand{\PARTIAL}{\textcolor{orange!85!black}{\textbf{partial}}}
+\newcommand{\OPEN}{\textcolor{red!65!black}{\textbf{open}}}
+
+\title{Arithmetic Cohomology after the Serre--Parshin Reconciliation\\
+\large The Localization Extension and Its Missing Polarization}
+\author{}
+\date{Iteration 32 --- July 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The previous diagnosis made compactly supported cohomology and topological
+duality look like the principal missing structures in the arithmetic-surface
+program.  That diagnosis was too coarse.  Serre's 1955 proof already treats
+ordinary smooth forms as nuclear Fr\'echet spaces, identifies their strong
+duals with compactly supported currents, and passes the transposed
+Dolbeault differential to cohomology under a strictness hypothesis.  This is
+exactly compatible with the localization sequence used in Parshin's second
+proof of the geometric Szpiro inequality.  The present hybrid
+adelic--Dolbeault complex has already reproduced the same topological
+transpose in total degree two.
+
+The decisive classical step is instead the apparently harmless passage
+\[
+ H^{2,0}(V)\oplus H^{0,2}(V)
+ \subset \im\!\left(H_c^2(U,\C)\longrightarrow H^2(V,\C)\right)
+ \quad\Longrightarrow\quad
+ 2h^2(V,\mathcal O_V)\le b_c^2(U).
+\]
+Dimension forgets the norm, the choice of a lift, the integral saturation
+index, and the angle between the two subspaces.  Theta masses, Quillen norms,
+and Gaussian measures forget none of them.  The arithmetic replacement of
+the displayed inclusion is therefore an admissible Hermitian extension, and
+its non-additivity is a Bost theta defect.  Constructing that extension
+canonically and giving its defect a geometric upper bound is the missing
+\emph{polarized Serre--Parshin comparison theorem}.
+
+This identifies one obstruction behind the three failed genus-three
+strategies.  Metric variation, stability, and deformation each control one
+face of the comparison extension, but none controls its full integral and
+archimedean defect.  It also corrects the status of the latest three
+quantized cohomology spaces: their middle object is a canonical split
+associated-graded shadow, sufficient for the Euler and
+Deligne--Riemann--Roch identities but insufficient for Parshin's inequality
+mechanism.
+\end{abstract}
+
+\tableofcontents
+
+\section{Correction to the previous diagnosis}
+
+Let \(f:X\to\Spec\OK\) be a regular projective arithmetic surface.  The
+project now has three distinct layers:
+\begin{enumerate}
+  \item a two-dimensional hybrid adelic--Dolbeault complex with closed range
+  in the proper case and degree-two residue/current duality;
+  \item a determinant refinement recovering the Deligne pairing, the Quillen
+  metric, and Deligne--Riemann--Roch;
+  \item degreewise theta/thermal objects whose alternating logarithmic size
+  is the arithmetic degree of the Quillen determinant.
+\end{enumerate}
+These are substantial equality and duality results.  They do not yet contain
+the step in Parshin's proof which turns a localization sequence into an
+inequality.
+
+The correction is best stated negatively.
+\begin{conclusion}[What is not the main obstruction]
+The main obstruction is not the existence of a current dual, the formal
+localization cone, or Serre duality for that cone.  Serre's original method
+was designed to handle ordinary and compactly supported cohomology on a
+noncompact analytic manifold.
+\end{conclusion}
+
+There are two remaining qualifications.
+\begin{itemize}
+  \item For an open arithmetic surface, strictness of the full hybrid
+  differential still has to be checked.  This is a real analytic theorem,
+  but it is a typed closed-range problem, not a missing conceptual
+  cohomology theory.
+  \item The current hybrid complex is a coherent/Dolbeault realization.  A
+  Parshin inequality additionally needs an absolute de Rham/Betti
+  realization with a Hodge filtration and a polarization.  The
+  arithmetic-base adelic degree must not be mistaken for the holomorphic
+  degree in a Hodge decomposition.
+\end{itemize}
+
+The second qualification is the important one.  It is equivalent, at the
+numerical level, to the absence of an admissible Hermitian structure on the
+localization extension.
+
+\section{What Serre's Fr\'echet proof actually supplies}
+
+Let \(Y\) be a complex analytic manifold, countable at infinity, of complex
+dimension \(n\), and let \(E\) be a holomorphic vector bundle.  Put
+\[
+ \cA^{p,q}(Y,E)=A^{p,q}(Y,E)
+\]
+with the topology of uniform convergence on compact sets of every derivative.
+This is a nuclear Fr\'echet space.  Its strong continuous dual is the space
+of compactly supported complementary currents:
+\[
+ \cA^{p,q}(Y,E)'_b
+ \simeq
+ \cD'^{\,n-p,n-q}_c(Y,E^\vee).
+\]
+Under the integration pairing, Stokes' formula gives
+\[
+ \bar\partial^{\,t}=\pm\bar\partial.
+\]
+
+Serre works from the outset with families of supports; ordinary supports and
+compact supports are the two principal cases.  If the relevant
+\(\bar\partial\)-maps are topological homomorphisms onto their images
+(equivalently, in the present setting, have closed range), Hahn--Banach and
+the open mapping theorem allow the transpose to pass from complexes to
+cohomology.  The result is
+\begin{equation}\label{eq:serre-support-duality}
+ H^q(Y,\Omega^p(E))'_b
+ \simeq
+ H_c^{\,n-q}(Y,\Omega^{n-p}(E^\vee)).
+\end{equation}
+For compact \(Y\), finite-dimensional Dolbeault cohomology supplies the
+strictness.  On suitable noncompact spaces one must prove it separately.
+
+\begin{remark}[The nuclear/GFF refinement]
+The project later refined Serre's Fr\'echet space to the nuclear Gelfand
+triple
+\[
+ \mathscr E_L\subset L^2_\perp\subset\mathscr E'_L,
+ \qquad
+ \mathscr E'_L\simeq\varinjlim_m H^{-m}_{L,\perp}.
+\]
+The Green covariance \(\Box_L^{-1}\) then defines a Gaussian law on
+\(\mathscr E'_L\) by Bochner--Minlos.  This is extra structure.  The
+Fr\'echet topology and the strong dual determine which distributions exist;
+they do not determine a covariance, a Cameron--Martin norm, or a positive
+Gaussian measure.
+\end{remark}
+
+Thus Serre already gives the correct topological language for Parshin's
+ordinary/compact-support duality.  What he does not give, and does not claim
+to give, is a positive polarization of a middle cohomology group.
+
+\section{The exact place where Parshin obtains an inequality}
+
+Let \(f:V\to B\) be a nonisotrivial family of curves over a smooth complete
+complex curve, let \(S\subset B\) be the finite set of bad fibers, put
+\[
+ D=V_S=f^{-1}(S),\qquad U=V-D.
+\]
+Parshin first bounds the compactly supported Betti number:
+\begin{equation}\label{eq:parshin-betti}
+ b_c^2(U)\le 2g\bigl(2g(B)+\#S\bigr)+3.
+\end{equation}
+For a nonisotrivial elliptic family he obtains the sharper
+\[
+ b_c^2(U)\le 2\bigl(2g(B)+\#S\bigr)-1.
+\]
+This uses Poincar\'e duality, the compact-support Euler characteristic, and
+the Leray sequence for the local system \(R^1f_*\C\) on \(B-S\).
+
+The second proof then uses the localization sequence
+\begin{equation}\label{eq:parshin-localization}
+ H_c^2(U,\C)\xrightarrow{j}
+ H^2(V,\C)\xrightarrow{r}H^2(D,\C).
+\end{equation}
+The image of \(r\) is of Hodge type \((1,1)\).  Consequently
+\[
+ W:=H^{2,0}(V)\oplus H^{0,2}(V)
+ \subset \ker r=\im j.
+\]
+Since \(H^{0,2}(V)=H^2(V,\mathcal O_V)\) and
+\(H^{2,0}(V)\) is its Serre-conjugate dual, this gives
+\begin{equation}\label{eq:dimension-step}
+ 2h^2(V,\mathcal O_V)=\dim_\C W\le b_c^2(U).
+\end{equation}
+Together with
+\(\chi(\mathcal O_V)=1-q(V)+h^2(V,\mathcal O_V)\) and Noether's
+formula, this yields Parshin's second geometric Szpiro estimate.
+
+The same point can be expressed as an extension.  Put
+\[
+ E_{\rm SP}:=j^{-1}(W),\qquad K_{\rm SP}:=\ker j.
+\]
+There is an exact sequence
+\begin{equation}\label{eq:SP-extension}
+ 0\longrightarrow K_{\rm SP}
+ \longrightarrow E_{\rm SP}
+ \longrightarrow W
+ \longrightarrow0.
+\end{equation}
+Ordinary dimension is exactly additive on
+\eqref{eq:SP-extension}.  It does not remember which lift of a Hodge class
+was chosen, how large the lift is, or whether an integral lattice in \(W\)
+lifts to a saturated lattice in \(E_{\rm SP}\).
+
+\begin{conclusion}[The hidden classical simplification]
+Parshin's second proof is powerful because dimension makes every exact
+sequence admissible for free.  The arithmetic problem is the cost of making
+\eqref{eq:SP-extension} admissible after norms, lattices, and local
+integrality conditions are retained.
+\end{conclusion}
+
+Parshin's third proof uses the signature of the intersection form on
+\(H^2(V,\R)\).  The components of the singular fibers supply negative
+directions, while \eqref{eq:parshin-betti} bounds the positive directions.
+This is the same missing structure in another guise: a self-dual pairing is
+not enough; one needs its polarized positive/negative decomposition.
+
+\section{The supported hybrid complex is not the conceptual wall}
+
+Let \(\cC^\bullet_{\rm hyb}(X,L)\) denote the proper hybrid
+adelic--Dolbeault complex already constructed in the project.  For a finite
+set \(\Sigma\) of vertical fibers, let \(Z=X_\Sigma\) and \(U=X-Z\).
+At chain level the natural supported candidate is the relative cone
+\begin{equation}\label{eq:supported-cone}
+ \cC^\bullet_{{\rm hyb},c}(U,L):=
+ \Cone\!\left(
+ \cC^\bullet_{\rm hyb}(X,L)
+ \longrightarrow
+ \cC^\bullet_{\rm hyb}(Z,L|_Z)
+ \right)[-1].
+\end{equation}
+Equivalently, one may impose the complementary support conditions directly
+on the finite flags.  At infinity, Serre's strong dual replaces unrestricted
+smooth forms by compactly supported currents.  At finite flags, Morrow's
+residue pairing identifies complementary integrality/support conditions as
+annihilators.
+
+Subject to strictness of the differentials in the open hybrid model, the
+expected transpose is
+\begin{equation}\label{eq:supported-hybrid-duality}
+ H^i\!\left(\cC^\bullet_{{\rm hyb},c}(U,L)\right)'_b
+ \simeq
+ H^{2-i}\!\left(\cC^\bullet_{\rm hyb}(U,L^\star)\right).
+\end{equation}
+The archimedean part of \eqref{eq:supported-hybrid-duality} is Serre's
+theorem; the finite part is residue/Pontryagin duality.  Formula
+\eqref{eq:supported-hybrid-duality} should therefore be treated as a
+strictness/comparison theorem to finish, not as a new foundational idea.
+
+\begin{warning}[Coherent is not absolute]
+Even after \eqref{eq:supported-hybrid-duality} is proved, the current complex
+retains only the relative Dolbeault direction
+\(A^{0,\bullet}(X_\sigma,L_\sigma)\).  Parshin's \(H_c^2(U,\C)\) belongs to
+the full de Rham complex, with Hodge types
+\((2,0),(1,1),(0,2)\) on a complex surface.  The arithmetic-base adelic
+degree in the hybrid complex is a Poisson/cohomological degree; it is not a
+substitute for the missing holomorphic Hodge degree.  A polarized absolute
+realization is therefore still required.
+\end{warning}
+
+This warning sharpens the phrase ``ambient absolute cohomology'' from the
+previous iteration.  The missing object is not an unrelated fourth theory.
+It is a polarized de Rham/Betti realization of the supported hybrid complex,
+together with a comparison from its coherent filtration.
+
+\section{Why a topological inclusion gives no arithmetic inequality}
+
+Let
+\begin{equation}\label{eq:hermitian-SP}
+ \overline{\cE}_{\rm SP}:\quad
+ 0\longrightarrow\overline K
+ \longrightarrow\overline E
+ \longrightarrow\overline W
+ \longrightarrow0
+\end{equation}
+be an admissible short exact sequence of Hermitian lattices.  Bost's
+subadditivity theorem gives
+\begin{equation}\label{eq:bost-defect}
+ \beta_\theta(\overline{\cE}_{\rm SP})
+ :=
+ h_\theta^0(\overline K)
+ -h_\theta^0(\overline E)
+ +h_\theta^0(\overline W)
+ \ge0,
+\end{equation}
+with equality exactly when the Hermitian extension is integrally
+orthogonally split.  Consequently
+\begin{equation}\label{eq:arithmetic-dimension}
+ h_\theta^0(\overline W)
+ =
+ h_\theta^0(\overline E)
+ -h_\theta^0(\overline K)
+ +\beta_\theta(\overline{\cE}_{\rm SP}).
+\end{equation}
+Since \(h_\theta^0(\overline K)\ge0\),
+\[
+ h_\theta^0(\overline W)
+ \le h_\theta^0(\overline E)
+ +\beta_\theta(\overline{\cE}_{\rm SP}).
+\]
+Thus the arithmetic analogue of \eqref{eq:dimension-step} requires an
+\emph{upper bound} for the theta defect.  Its nonnegativity alone is not
+enough.
+
+This statement does not require, and does not imply, nonnegativity of the
+signed middle invariant \(h_Q^1\).  The positive quantity here is a separate
+extension defect.
+
+\subsection{A one-dimensional warning}
+
+For \(a>0\), let
+\[
+ \overline\Lambda_a=(\Z,\|n\|_a=a|n|).
+\]
+The identity of the underlying group gives a continuous and integral
+injection between any two such lattices, while
+\[
+ h_\theta^0(\overline\Lambda_a)
+ =\log\sum_{n\in\Z}e^{-\pi a^2n^2}
+\]
+ranges from \(+\infty\) as \(a\to0\) to \(0\) as \(a\to\infty\).
+An injection has no numerical force until its metric distortion and
+saturation are controlled.
+
+The nuclear version is more severe.  A Fr\'echet topology determines a
+strong distributional dual, but two covariances on that dual may define
+mutually singular Gaussian measures.  The Cameron--Martin structure, not
+the topology alone, governs quantitative comparison.
+
+\section{The missing defect is the previously found middle polarization}
+
+For projective Hermitian lattices \(K\) and \(W\), an arithmetic extension
+class may be represented after choosing an integral splitting by
+\[
+ [T]\in
+ \frac{\Hom_\R(W_\R,K_\R)}
+ {\Hom_\Z(W,K)}.
+\]
+The associated mixed Gaussian is
+\begin{equation}\label{eq:mixed-Gaussian}
+ G_{K,W}(T)=
+ \sum_{(k,w)\in K\times W}
+ \exp\!\left[-\pi\bigl(\|k-Tw\|_K^2+\|w\|_W^2\bigr)\right].
+\end{equation}
+Bost's Fourier formula gives
+\begin{equation}\label{eq:beta-Gaussian}
+ \exp\!\left[-\beta_\theta(T)\right]
+ =
+ \frac{G_{K,W}(T)}{G_{K,W}(0)},
+ \qquad
+ 0<G_{K,W}(T)\le G_{K,W}(0).
+\end{equation}
+The classical dimension calculation corresponds to forgetting \(T\)
+altogether.  Arithmetic cohomology cannot forget it.
+
+This is precisely the issue isolated in iterations 67--69.  The bare middle
+locally compact group has an exact sequence
+\[
+ 0\longrightarrow H_{\rm ar}^1(S,f_*L)
+ \longrightarrow\HH_{\rm ar}^1(X,L)
+ \longrightarrow H_{\rm ar}^0(S,R^1f_*L)
+ \longrightarrow0.
+\]
+It splits as a sequence of locally compact groups and therefore does not
+select an arithmetic extension class.  A harmonic splitting of the
+archimedean Dolbeault complex supplies one face of \(T\), but comparison with
+the integral adelic model and independence of the strict presentation were
+not proved.
+
+Parshin now tells us what the missing class should measure.  It is the
+arithmetic cost of lifting the two Serre-dual Hodge pieces through the
+compact-support localization sequence.  The desired class is not an
+arbitrary decoration of \(Rf_*L\); it is the polarized Postnikov class of
+the supported comparison extension \eqref{eq:SP-extension}.
+
+\subsection{Audit of the latest three-space construction}
+
+The latest middle object was
+\[
+ \HH_Q^1(X,\overline L)=
+ \Theta(A_L^\sharp)\widehat\otimes
+ \Theta(B_L)\widehat\otimes\mathcal T_Q(\overline L)^\vee.
+\]
+The two theta factors are independent.  In the notation
+\eqref{eq:mixed-Gaussian}, this is the split value \(G(0)\).  It is therefore
+a canonical associated-graded or split shadow, not the quantization of a
+geometric localization extension \(G(T_{\rm SP})\).
+
+This distinction does not invalidate its Euler identity.  Determinant
+functors are multiplicative on exact triangles and are deliberately blind to
+the extension angle \(T\).  The Deligne--Riemann--Roch sanity test therefore
+checks the determinant shadow but cannot check the missing theta defect.
+
+Likewise, the Quillen line records the zeta-regularized Jacobian of the
+positive spectrum.  Parshin's inequality uses the harmonic middle
+cohomology and its Hodge/intersection polarization.  Adding analytic torsion
+to the split harmonic factors does not manufacture that polarization.
+
+\section{One obstruction behind the three genus-three failures}
+
+The three old strategies can now be compared at the same arrow.
+
+\begin{center}\small
+\renewcommand{\arraystretch}{1.16}
+\begin{tabularx}{\textwidth}{@{}p{0.20\textwidth}p{0.32\textwidth}X@{}}
+\toprule
+Variation & What it controls & What remains uncontrolled \\
+\midrule
+Metric/Quillen &
+The variation of the positive-spectrum determinant and of a chosen
+Hermitian splitting is a local Bott--Chern anomaly. &
+The absolute harmonic extension class, its integral saturation, and a
+uniform lower bound for \(G(T)/G(0)\).  A local anomaly formula determines a
+derivative, not the required global upper bound for \(\beta_\theta(T)\).\\
+\addlinespace
+Line bundle/stability &
+An algebraic Hodge subobject, theta section, or stable quotient can be made
+effective or nonzero. &
+The inclusion need not be admissible, and nonvanishing gives no quantitative
+lower bound for the norm of the section or for the mixed Gaussian.\\
+\addlinespace
+Curve/deformation &
+The boundary slopes of Green functions, Quillen norms, and comparison
+determinants can be computed in plumbing coordinates. &
+Boundary slopes do not control the interior value of the extension defect;
+the integral model and finite saturation also move.\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+In genus three the hyperelliptic divisor makes the interior defect visible:
+\[
+ [\overline{\mathcal H}_3]=9\lambda-\delta_0-3\delta_1.
+\]
+The class identity supplies a geometric relation, but a metrized use of its
+section contains the term
+\[
+ -\log\|s_{\mathcal H}(X)\|.
+\]
+That term is not controlled by the node conductor alone.  A smooth family
+can move close to, or meet, the interior hyperelliptic divisor while its
+boundary node count remains zero.  Thus a global genus-three estimate must
+either retain an interior divisor height, impose an avoidance/compactness
+condition, or prove a new coercivity theorem which absorbs that term.
+
+This does not prove that every desired genus-three inequality is false.  It
+shows why none of the three variational methods could close the same missing
+comparison defect by itself.
+
+\section{The precise next theorem}
+
+The required statement has a structural part and an estimate part.  They
+should not be conflated.
+
+\begin{problem}[Polarized Serre--Parshin comparison]\label{prob:PSP}
+For a regular semistable arithmetic surface and an open complement
+\(U=X-Z\), construct the following data.
+\begin{enumerate}[label=\textup{(SP\arabic*)},leftmargin=3em]
+  \item A strict supported absolute complex
+  \(\cB^\bullet_{{\rm ar},c}(U)\) with localization, finite residue
+  realization, archimedean de Rham/current realization, and degree-two
+  duality.
+  \item A filtered comparison from the coherent hybrid complex
+  \(\cC^\bullet_{{\rm hyb},c}(U)\) to
+  \(\cB^\bullet_{{\rm ar},c}(U)\), whose two extreme Hodge pieces are
+  exchanged by Serre duality.
+  \item A real structure and a Weil/fundamental-symmetry operator \(J\) such
+  that the residue/current pairing together with \(J\) gives the required
+  Hermitian or Krein polarization on harmonic cohomology.
+  \item An integral, saturated version of the localization extension
+  \eqref{eq:SP-extension}, with a canonical arithmetic extension class
+  \([T_{\rm SP}]\), independent of the adelic model and compatible with
+  localization, finite covers, and Serre transpose.
+  \item A cycle-class map from the boundary components and the cotangent
+  defect packet
+  \[
+    D_f=H^0\!\left(X,
+       \mathcal Ext^1(L_{X/S},\mathcal O_X)\right)
+  \]
+  into the polarized middle object, with the expected negative
+  intersection form.
+\end{enumerate}
+\end{problem}
+
+Even a solution of Problem~\ref{prob:PSP} would construct the arithmetic
+analogue of Parshin's Hodge inclusion but would not yet yield a global
+inequality.  The application theorem is a bound for the resulting defect.
+
+\begin{problem}[Serre--Parshin coercivity]\label{prob:coercivity}
+Prove a geometric upper bound for
+\[
+ \beta_{\rm SP}:=\beta_\theta(T_{\rm SP}).
+\]
+In a genus-three statement valid over all of moduli, the right side cannot
+be expected to contain only the node packet.  Its typed form must allow
+\begin{equation}\label{eq:schematic-defect-bound}
+ \beta_{\rm SP}\ \le\
+ a_g\log\#D_f
+ +b_g\,H_{\rm int}(X)
+ +c_g\log|D_K|
+ +d_g[K:\mathbb Q],
+\end{equation}
+where \(H_{\rm int}\) is either a genuine interior divisor height or is
+removed by a stated compactness/avoidance hypothesis.  Formula
+\eqref{eq:schematic-defect-bound} is a target shape, not a theorem or a
+claim about optimal terms.
+\end{problem}
+
+Once \eqref{eq:hermitian-SP} is admissible, Bost's
+\eqref{eq:arithmetic-dimension} converts
+Problem~\ref{prob:coercivity} into the arithmetic replacement of
+\eqref{eq:dimension-step}.  No sign condition on the middle Euler term is
+used.
+
+\section{Revised status and a bounded next test}
+
+\begin{center}\small
+\renewcommand{\arraystretch}{1.14}
+\begin{tabularx}{\textwidth}{@{}p{0.34\textwidth}p{0.15\textwidth}X@{}}
+\toprule
+Statement & Status & Revised scope \\
+\midrule
+Proper hybrid adelic--Dolbeault duality & \DONE &
+Strong current dual, smooth-current comparison, and closed range in the
+proper model.\\
+Supported localization cone & \PARTIAL &
+Chain-level cone and local annihilator pairings are available; global
+strictness in the chosen open topology remains to be checked.\\
+Deligne pairing, Quillen metric, DRR & \DONE &
+Complete determinant shadow; insensitive to the localization extension
+angle.\\
+Three split thermal objects & \DONE &
+Canonical associated-graded objects with the correct Euler determinant.\\
+Canonical geometric middle Gaussian & \OPEN &
+Requires \(T_{\rm SP}\), not merely the split product of its two faces.\\
+Absolute Hodge/Betti realization and polarization & \OPEN &
+Problem~\ref{prob:PSP}.\\
+Upper bound for the theta defect & \OPEN &
+Problem~\ref{prob:coercivity}; this is the principal arithmetic-application
+wall.\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+The next useful experiment is deliberately smaller than a global
+\(\mathcal M_3\) inequality.  Choose one explicit semistable
+one-parameter genus-three family, together with a fixed integral model.
+Then:
+\begin{enumerate}
+  \item write the supported current/adelic mapping cone;
+  \item compute the harmonic orthogonal lift at infinity;
+  \item compute the finite saturation index of the lift;
+  \item form the resulting arithmetic extension class \(T_{\rm SP}\);
+  \item evaluate or rigorously bound \(\beta_\theta(T_{\rm SP})\);
+  \item compare it separately with the node packet and with intersections
+  against the hyperelliptic divisor.
+\end{enumerate}
+This test can distinguish three outcomes: the defect is boundary-controlled;
+an interior height is compulsory; or the proposed polarization fails to
+descend.  Each outcome is mathematically meaningful and none presupposes the
+desired inequality.
+
+\section{Conclusion}
+
+Serre and Parshin fit together more closely than the previous iteration
+allowed.  Serre's Fr\'echet/current method supplies precisely the
+ordinary/compact-support transpose needed to formulate Parshin's
+localization argument.  The missing step occurs afterward.
+
+Parshin takes a lift of two Hodge pieces through localization and then takes
+dimension.  Dimension erases the extension class.  Arithmetic theta and
+Quillen invariants retain it.  The resulting Bost defect is the exact price
+of replacing classical dimension additivity by a metrized, integral
+statement.
+
+\begin{conclusion}
+The main difficulty is a canonical polarized lift of the Serre-dual Hodge
+pieces into supported absolute arithmetic cohomology, together with a
+uniform upper bound for its theta defect.  This is the same middle
+polarization obstruction already found in the three-space program, now
+located at Parshin's decisive inequality-producing map.
+\end{conclusion}
+
+The completed determinant theory remains valuable, but it cannot see this
+defect.  The latest split middle thermal object should therefore be retained
+as an associated-graded determinant shadow, not advertised as the
+application-ready middle cohomology.  The next iteration should construct
+and test \(T_{\rm SP}\), rather than add another scalar or another formal
+duality.
+
+\begin{thebibliography}{99}\small
+
+\bibitem{Serre}
+J.-P.~Serre,
+\emph{Un th\'eor\`eme de dualit\'e},
+Comment. Math. Helv. \textbf{29} (1955), 9--26.
+\url{https://www.college-de-france.fr/media/jean-pierre-serre/UPL35645220559164287_Un_theoreme_de_dualite.pdf}.
+
+\bibitem{Parshin}
+A.~N.~Parshin,
+\emph{On the application of ramified coverings in the theory of
+Diophantine equations},
+Math. USSR-Sb. \textbf{66} (1990), no.~1, 249--264.
+
+\bibitem{Bost}
+J.-B.~Bost,
+\emph{Theta invariants of Euclidean lattices and infinite-dimensional
+Hermitian vector bundles over arithmetic curves},
+Progress in Mathematics \textbf{334}, Birkh\"auser, 2020;
+arXiv:1512.08946.
+
+\bibitem{Deligne}
+P.~Deligne,
+\emph{Le d\'eterminant de la cohomologie},
+Contemp. Math. \textbf{67} (1987), 93--177.
+
+\bibitem{Quillen}
+D.~Quillen,
+\emph{Determinants of Cauchy--Riemann operators over a Riemann surface},
+Funct. Anal. Appl. \textbf{19} (1985), 31--34.
+
+\bibitem{Morrow}
+M.~Morrow,
+\emph{Grothendieck's trace map for arithmetic surfaces via residues and
+higher adeles},
+Algebra Number Theory \textbf{6} (2012), 1503--1536.
+
+\end{thebibliography}
+
+\end{document}

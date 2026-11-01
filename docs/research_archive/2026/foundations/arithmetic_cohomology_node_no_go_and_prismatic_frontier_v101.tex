@@ -1,0 +1,634 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=0.84in]{geometry}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,tabularx,longtable,array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!48!black,
+  citecolor=blue!48!black,urlcolor=blue!58!black]{hyperref}
+\allowdisplaybreaks
+\setlist[itemize]{leftmargin=2em,itemsep=.25em,topsep=.35em}
+\setlist[enumerate]{leftmargin=2.3em,itemsep=.25em,topsep=.35em}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{warning}[theorem]{Warning}
+
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\DI}{\operatorname{DI}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\VERIFIED}{\textcolor{green!34!black}{\textbf{verified}}}
+\newcommand{\IMPOSSIBLE}{\textcolor{purple!72!black}{\textbf{impossible as stated}}}
+\newcommand{\OPEN}{\textcolor{red!65!black}{\textbf{open}}}
+\newcommand{\FORMAL}{\textcolor{blue!55!black}{\textbf{formal after realization}}}
+\newcommand{\ROUTE}{\textcolor{orange!82!black}{\textbf{route-dependent}}}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+
+\title{The Arithmetic Node Obstruction and Its Prismatic Replacement\\
+\large What remains after the exact radical-ideal calculation}
+\author{}
+\date{Iteration 101 --- 1 August 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Iteration 100 proved a correct scalar identity,
+\[
+ (t,\delta t)(t)^{-1}=R\quad(t\in R^\times),
+ \qquad
+ (t,\delta t)(t)^{-1}=p^{-1}R\quad(t\in pR-\{0\}),
+\]
+but its proposed next step---extending Dupuy's smooth arithmetic-jet torsor
+across the semistable node $xy=t$---is impossible over the actual discrete
+valuation ring in the ordinary $p$-jet category.  For the regular node
+$xy=pu$, the product rule forces
+\[
+ x^p\overline{\delta(y)}+y^p\overline{\delta(x)}
+   =\overline{\delta(pu)}\in k^\times .
+\]
+At the closed node the left side is zero.  Thus the first arithmetic jet
+space has no local section there and is not a torsor over the node.
+
+The same obstruction survives the naive logarithmic repair.  Koshikawa's
+$\delta_{\log}$ compatibility requires $\delta(t)$ to be divisible by $t^p$,
+which fails maximally for $t=pu$.  The correct ambient object is instead the
+Breuil--Kisin log prism: the boundary variable $u$ has
+$\varphi(u)=u^p$ before one specializes by an Eisenstein equation $E(u)=0$.
+The Frobenius descent defect is primitive,
+\[
+ \varphi(E)=E^p+p\delta(E),\qquad \delta(E)\in\mathfrak S^\times .
+\]
+This supplies a canonical one-prime base defect.  It does not by itself
+detect bad reduction, since it exists at every $p$; it must be coupled to the
+node singularity direction $T^1$.  Constructing that coupling, and then
+placing the resulting primewise object in a single Hermitian metric theorem,
+are the two remaining realization problems.  A strict norm saving below the
+arithmetic Riemann--Roch scale remains the final global, genuinely
+Szpiro/Vojta-shaped obstruction.
+\end{abstract}
+
+\tableofcontents
+
+\section{Audited verdict}
+
+The three-line conclusion of Iteration 100 must be revised as follows:
+\begin{equation}
+ \boxed{\begin{gathered}
+ \text{support-saturated scalar fractional ideal: proved;}\\
+ \text{ordinary or naive log $p$-jet torsor across a regular node:
+ impossible;}\\
+ \text{prismatic boundary defect: primitive, but not yet coupled to a
+ cohomology class;}\\
+ \text{strict global Hodge-norm saving: open.}
+ \end{gathered}}
+ \label{eq:verdict}
+\end{equation}
+
+This is not merely a change of terminology.  Iteration 100 treated the
+missing logarithmic torsor as an existence theorem waiting to be proved.
+The calculation below shows that the proposed object has no local point over
+the most basic regular semistable node.  One must change the ambient category,
+not adapt the smooth proof verbatim.
+
+Three items from the earlier five-item obstruction list are no longer
+independent:
+\begin{itemize}
+\item a product formula is built into arithmetic degree once one global
+  fractional Hermitian object exists;
+\item Soul\'e's $L^2$ metric supplies an archimedean metric once the class has
+  been transferred to his extension space;
+\item qualitative semistability can be sought inside a Zariski-open locus of
+  a full congruence coset.  The hard issue is the norm of such a point, not
+  qualitative nonemptiness.
+\end{itemize}
+The genuine frontier consists of boundary realization, metric/coefficient
+realization, and strict norm saving.
+
+\section{A local no-go theorem at the regular semistable node}
+
+Let $R=W(k)$, where $k$ is perfect of characteristic $p$, and let $\varphi_R$
+be the Witt Frobenius.  Put
+\[
+ \delta_R(a)=\frac{\varphi_R(a)-a^p}{p}.
+\]
+Let $u\in R^\times$ and consider the complete local semistable ring
+\begin{equation}
+ B=R[[x,y]]/(xy-pu).
+ \label{eq:regular-node}
+\end{equation}
+
+\begin{proposition}[No local arithmetic Frobenius lift at the node]
+\label{prop:no-go}
+There is no $p$-derivation
+\[
+ \delta_B:B\longrightarrow B/pB
+\]
+extending $\delta_R$ (equivalently, no Frobenius lift modulo $p^2$
+extending $\varphi_R$) on any neighbourhood containing the closed node
+$(p,x,y)$.
+\end{proposition}
+
+\begin{proof}
+For any $p$-derivation one has
+\[
+ \delta_B(xy)=x^p\delta_B(y)+y^p\delta_B(x)
+                  +p\delta_B(x)\delta_B(y).
+\]
+The target is annihilated by $p$, and $xy=pu$, so reduction modulo $p$ gives
+\begin{equation}
+ x^p\overline{\delta_B(y)}+y^p\overline{\delta_B(x)}
+ =\overline{\delta_R(pu)}.
+ \label{eq:node-obstruction}
+\end{equation}
+But
+\[
+ \delta_R(pu)=\varphi_R(u)-p^{p-1}u^p,
+\]
+whose reduction is the unit $\bar u^p$.  Evaluating
+\eqref{eq:node-obstruction} at $x=y=0$ makes the left side zero and the right
+side nonzero.
+\end{proof}
+
+\begin{corollary}
+The restriction of the ordinary first arithmetic jet space to the smooth
+locus of \eqref{eq:regular-node} may be described by branchwise Frobenius
+lifts, but it does not extend as a torsor under $F^*T$ across the node.
+\end{corollary}
+
+This isolates the defect hidden by the annulus calculation in Iteration 100.
+On $D(x)$ and $D(y)$ one may divide by $x^p$ or $y^p$ and write the two
+branchwise lifts.  At the node neither division is available, and the
+inhomogeneous unit on the right of \eqref{eq:node-obstruction} prevents a
+local lift.
+
+\subsection{The first-order dichotomy for a thick node}
+
+For $t=p^m u$ one has
+\[
+ \delta_R(t)=p^{m-1}\bigl(\varphi_R(u)-p^{m(p-1)}u^p\bigr).
+\]
+Hence:
+\begin{itemize}
+\item for $m=1$, the first-order class is a unit and makes a local Frobenius
+  lift at the node impossible;
+\item for $m\ge2$, its reduction modulo $p$ is zero, so the first-order
+  total-$p$/DI object does not see the thickness.
+\end{itemize}
+Thus the naive first-jet theory offers precisely the wrong dichotomy:
+obstruction without a torsor in the regular case, and invisibility in the
+thick case.  Dupuy's all-order torsor theorem does not contradict this,
+because it assumes a smooth projective $p$-adic curve
+\cite{DupuyLifted}.
+
+\section{Why naive logarithmic linearization does not repair the node}
+
+Koshikawa defines a $\delta_{\log}$-ring by a $\delta$-ring $(A,\delta)$, a
+prelog map $\alpha:M\to A$, and a function $\delta_{\log}$ satisfying
+\begin{align}
+ \delta(\alpha(m))&=\alpha(m)^p\delta_{\log}(m),
+ \label{eq:deltalog-compat}\
+ \delta_{\log}(mn)&=\delta_{\log}(m)+\delta_{\log}(n)
+ +p\delta_{\log}(m)\delta_{\log}(n).
+\end{align}
+If $\alpha(M)$ consists of non-zero-divisors, the first identity says that a
+$\delta_{\log}$-structure exists only if
+$\alpha(m)^p$ divides $\delta(\alpha(m))$
+\cite{Koshikawa}.
+
+Take the standard divisorial prelog structure $\mathbb N\to R$, $1\mapsto
+pu$.  Then $\delta_R(pu)$ is a unit, whereas $(pu)^p$ is not.  Consequently:
+\begin{equation}
+ \boxed{
+ (R,\mathbb N\xrightarrow{1\mapsto pu}R)
+ \text{ admits no }\delta_{\log}\text{-structure compatible with }
+ \delta_R.}
+ \label{eq:no-deltalog}
+\end{equation}
+
+Takeuchi's logarithmic Frobenius--Witt module is a valuable universal linear
+object, but the same incompatibility appears after reduction modulo $p$.
+Its condition is
+\[
+ D(\alpha(m))=\alpha(m)^pD_{\log}(m).
+\]
+The arithmetic $D=\delta_R\bmod p$ has $D(pu)\ne0$, while the right side is
+zero.  Thus the universal log FW module exists, but the canonical arithmetic
+$p$-derivation does not define the point of it that our argument needs
+\cite{Takeuchi}.  This sharpens the earlier observation that monoid additivity
+does not saturate multiplicity.
+
+\section{The prismatic replacement}
+
+The obstruction \eqref{eq:no-deltalog} is exactly why the boundary parameter
+must be lifted before specialization.  Let
+\[
+ \mathfrak S=W(k)[[u]],\qquad I=(E(u)),
+\]
+where $E$ is the Eisenstein polynomial of a uniformizer $\pi$ of a finite
+extension $K/W(k)[1/p]$.  The Breuil--Kisin prism has
+\[
+ \varphi(u)=u^p,\qquad \delta(u)=0,
+\]
+and the rank-one log chart $\mathbb N\to\mathfrak S$, $1\mapsto u$.
+Koshikawa's logarithmic prismatic theory treats semistable formal schemes in
+this setting \cite{Koshikawa}.
+
+For the local semistable chart set
+\begin{equation}
+ A_\square=\mathfrak S[[x,y]]/(xy-u).
+ \label{eq:prismatic-node}
+\end{equation}
+Now
+\[
+ \varphi(x)=x^p,\qquad \varphi(y)=y^p,\qquad \varphi(u)=u^p
+\]
+preserves the relation.  The integral Frobenius therefore exists upstairs.
+Specialization by $E=0$ gives the actual arithmetic node, but Frobenius does
+not descend through this quotient.
+
+\begin{proposition}[Primitive Frobenius-descent defect]
+\label{prop:prism-defect}
+For the Breuil--Kisin orientation $E$, the normalized descent defect
+\begin{equation}
+ \epsilon_E=\frac{\varphi(E)}p\bmod E
+ \label{eq:epsilonE}
+\end{equation}
+is a unit of $\mathfrak S/(E)=\cO_K$.
+\end{proposition}
+
+\begin{proof}
+An Eisenstein orientation of a Breuil--Kisin prism is distinguished, so
+$\delta(E)$ is a unit.  Since
+\[
+ \varphi(E)=E^p+p\delta(E),
+\]
+reduction modulo $E$ identifies \eqref{eq:epsilonE} with the unit
+$\delta(E)\bmod E$.
+\end{proof}
+
+Replacing $E$ by a unit multiple changes the generated defect line only by a
+unit.  For an unramified place, the factor $p$ is one copy of the maximal
+ideal.  At a ramified place $p\cO_{K_v}=\mathfrak p_v^{e_v}$, it gives
+$e_v\log Nv$.  If $d_v$ is the different exponent, $d_v\ge e_v-1$, so
+\begin{equation}
+ e_v\log Nv\le \log Nv+d_v\log Nv.
+ \label{eq:ramified-budget}
+\end{equation}
+After summing, the excess over reduced support is bounded by
+$\log|D_K|$.  Thus the prismatic base defect has exactly the acceptable
+``radical plus different'' finite budget.
+
+\subsection{What this does not yet prove}
+
+The defect $\epsilon_E$ is a property of the specialization
+$\mathfrak S\to\cO_K$ and exists whether the curve has good or bad reduction.
+It becomes a boundary invariant only after coupling it to a singularity
+direction.  For a nodal special fibre $C_v$, that direction is
+\[
+ T^1_{C_v}=\mathcal Ext^1(\Omega^1_{C_v},\cO_{C_v}),
+\]
+with one local generator at each node.  For a smooth fibre this sheaf is zero.
+
+The precise missing local arrow is therefore of the form
+\begin{equation}
+ \boxed{
+ \text{prismatic descent defect }\epsilon_E
+ \quad\longrightarrow\quad
+ \text{a Frobenius-twisted principal-parts or }T^1\text{ class}.}
+ \label{eq:missing-local-arrow}
+\end{equation}
+It must satisfy four conditions:
+\begin{enumerate}
+\item vanish when the special fibre is smooth;
+\item be primitive when at least one node is present;
+\item use the single base factor $p$, not a tensor product of one factor per
+  node;
+\item be invariant under changes of node chart and under Kummer
+  presentation or semistable resolution of a thick node.
+\end{enumerate}
+Neither Dupuy's smooth lifted torsor nor Takeuchi's log FW module constructs
+this arrow.  Log prismatic cohomology supplies the correct ambient category,
+but its standard comparison theorems do not identify the requested
+arithmetic Kodaira--Spencer extension or its Arakelov norm.
+
+\section{Reclassification of the Iteration 100 radical ideal}
+
+The scalar calculation of Iteration 100 remains correct.  For
+$t=p^m u\ne0$,
+\begin{equation}
+ \mathcal A_\delta(t)=(t,\delta t)(t)^{-1}
+ =\begin{cases}
+ R,&m=0,\\
+ p^{-1}R,&m>0.
+ \end{cases}
+ \label{eq:Adelta}
+\end{equation}
+It is invariant under $t\mapsto ct$ with $c\in R^\times$.  What changes is
+its interpretation.
+
+\begin{warning}[A fractional ideal is not yet a variation class]
+The passage from $\delta(t)/t$ to the fractional ideal it generates applies a
+minimum-of-valuations operation.  It is nonlinear.  It forgets the scalar's
+chart transformation law and therefore does not define a class in
+$H^1(F^*T)$, $T^1$, or a Soul\'e extension space.
+\end{warning}
+
+The annulus computation in Iteration 100 started from
+$-\delta(t)t^{-p}\theta_F$ and multiplied by $pt^{p-1}$ to obtain the
+primitive residue $-p\delta(t)t^{-1}\theta_F$.  Algebraically this is valid.
+Categorically it twists the translation lattice by $t^{p-1}$, i.e. by the
+full boundary multiplicity.  Until one constructs a functorial lattice map,
+the normalization may merely move multiplicity from the cocycle into its
+coefficient object.
+
+Accordingly, \eqref{eq:Adelta} should be called the exact scalar radical
+shadow.  The prismatic calculation explains where its single $p$ can come
+from without the ad hoc factor $t^{p-1}$, but the boundary coupling
+\eqref{eq:missing-local-arrow} is still needed before the word
+``cohomological'' is justified.
+
+\section{The remaining obstructions, with redundancies removed}
+
+\subsection{Obstruction I: boundary realization}
+
+Construct the arrow \eqref{eq:missing-local-arrow} and globalize it on a
+semistable or stable arithmetic curve.  The output must be a genuine
+extension/principal-parts class, not merely the ideal
+$\prod_{v\in S_{\rm bad}}\mathfrak p_v^{-1}$, which can of course be written
+down without the curve's cohomology.
+
+This obstruction includes:
+\begin{itemize}
+\item the node-chart transformation law;
+\item compatibility with thick stable nodes or their regular semistable
+  resolutions;
+\item the common-denominator statement for several nodes;
+\item noncancellation when local node directions enter global cohomology.
+\end{itemize}
+
+\subsection{Obstruction II: a metric coefficient realization}
+
+At characteristic $p$, a DI translation line is $F^*T\simeq\omega^{-p}$;
+different rational primes therefore give different grades.  One application
+of Soul\'e's theorem requires one fixed $H^1(\omega^{-r})$.  There are still
+only two routes:
+\begin{enumerate}[label=\textbf{Route \Alph*.}]
+\item Transfer all local classes to one fixed grade.  Any transfer obtained
+  by multiplying by an auxiliary differential has interior zeros and risks
+  reintroducing precisely the uncontrolled moduli height.
+\item Retain the classes in the graded canonical algebra or in a primewise
+  log-prismatic packet, and prove a new graded/adelic analogue of Soul\'e's
+  arithmetic Bogomolov inequality.
+\end{enumerate}
+Fixed-grade strong approximation is not the issue: once local data already
+live in one vector space, a diagonal rational representative exists.  The
+issue is reaching such a metrized space without losing the boundary-only
+budget.
+
+Soul\'e supplies the archimedean $L^2$ metric after Route A succeeds.  Hence
+an ``archimedean DI class'' is not separately required.  Route B, however,
+would require a new archimedean/Quillen metric theorem for the graded or
+prismatic packet.
+
+\subsection{Obstruction III: strict norm saving}
+
+For a semistable class $e_r\in H^1(\cX,\omega^{-r})$, the audited Soul\'e
+benchmark is
+\begin{equation}
+ \widehat\omega^2
+ \le \frac{4(g-1)[K:\Q]}{r}\log\lVert e_r\rVert
+      +\frac{2[K:\Q]}{r^2},
+ \label{eq:soule}
+\end{equation}
+with the last constant corresponding to the global $\ell^2$ convention; the
+supremum convention changes that additive normalization as recorded in
+Iteration 98 \cite{Soule}.
+
+Arithmetic Riemann--Roch controls a determinant/covolume scale.  At that
+scale, the best generic representative gives, after substitution into
+\eqref{eq:soule}, only
+\[
+ \widehat\omega^2\le \widehat\omega^2+
+ O_g\!\left(\log|D_K|+
+ \sum_{v\in S_{\rm bad}}\log Nv+[K:\Q]\right).
+\]
+The coefficient one on the right must be reduced strictly.  Neither a
+fractional radical line, a prismatic Frobenius, nor qualitative semistability
+does this.  This strict saving is the global Diophantine content of the
+program and is presently not derived from the three-space cohomology.
+
+\section{Benchmark against the attached degeneration results}
+
+Kausz's hyperelliptic discriminant is a canonical section of a power of the
+Hodge line.  It gives an upper bound for $\widehat\omega^2$, but its finite
+term is the full geometric discriminant
+\[
+ \sum_v \delta_v\log Nv,
+\]
+together with archimedean delta terms; it does not replace $\delta_v$ by the
+indicator of bad reduction \cite{Kausz}.  This is exactly the benchmark our
+new comparison must improve: determinant sections naturally retain
+multiplicity because that is how they stay connected to the Hodge line.
+
+Faltings's degeneration formula gives the complementary archimedean warning.
+The delta invariant is asymptotic to a homogeneous degree-one function of
+the edge lengths $s_e=-\log|t_e|$, with graph Green-function terms and a
+lower-order log--log term \cite{FaltingsDeg}.  Thus the natural analytic
+metric also remembers degeneration lengths.  A boundary-only upper bound
+cannot arise from merely replacing a discriminant divisor by its support at
+finite places; it needs a global compensation or strictness theorem.
+
+These two sources show why the final norm saving is not a sign convention or
+a missing product formula.  The known finite and archimedean Hodge
+certificates both retain the data that radicalization discards.
+
+\section{Revised obstruction ledger}
+
+\begin{longtable}{P{0.28\textwidth}P{0.19\textwidth}P{0.43\textwidth}}
+\toprule
+Item & Status & Audited conclusion\\
+\midrule
+\endhead
+Scalar radical ideal $\mathcal A_\delta(t)$ & \VERIFIED &
+Equals $R$ off the boundary and $p^{-1}R$ on it; nonlinear and not yet a
+cohomology class.\\
+Ordinary first $p$-jet torsor at $xy=pu$ & \IMPOSSIBLE &
+The product rule gives a unit obstruction at the closed node.\\
+Compatible $\delta_{\log}$ on the actual DVR log point & \IMPOSSIBLE &
+$\delta(pu)$ is not divisible by $(pu)^p$.\\
+Breuil--Kisin prismatic node & \VERIFIED &
+Frobenius exists upstairs; its descent defect $\varphi(E)/p\bmod E$ is a
+unit.\\
+Radical plus different local budget & \VERIFIED &
+The base factor $p$ contributes $e_v\log Nv\le\log Nv+d_v\log Nv$.\\
+Coupling the base defect to $T^1$ or principal parts & \OPEN &
+Needed to vanish at good reduction and produce a genuine node-supported
+variation class.\\
+Several nodes, one base denominator & \OPEN &
+True for the scalar ideal; not yet proved for a global cohomology vector
+without cancellation or determinant multiplication.\\
+Cross-prime coefficient realization & \ROUTE &
+Required for the one-Soul\'e-extension route; otherwise replaced by a new
+graded/prismatic metric theorem.\\
+Product formula & \FORMAL &
+Automatic only after a single global fractional Hermitian object exists.\\
+Archimedean metric & \FORMAL &
+Soul\'e's $L^2$ metric suffices in a fixed grade; a graded/prismatic route
+needs a new comparison.\\
+Qualitative semistability & \FORMAL &
+Expected from the semistable open locus and a full congruence coset; it gives
+no quantitative norm bound.\\
+Small semistable representative & \OPEN &
+The required strict saving below the determinant scale is absent.\\
+Szpiro/Parshin upper bound & \OPEN &
+No bound of $\widehat\omega^2$ by discriminant plus reduced bad support has
+been proved.\\
+\bottomrule
+\end{longtable}
+
+\section{The next iteration and its stop conditions}
+
+The next local experiment should no longer be phrased as ``extend Dupuy's
+torsor over the node.''  It should be the following prismatic principal-parts
+test.
+
+\begin{enumerate}[label=\textbf{Test \arabic*.}]
+\item For $A_\square=\mathfrak S[[x,y]]/(xy-u)$, use the transitivity triangle
+  for the logarithmic cotangent complex and the quotient by $E$ to construct
+  the first-order obstruction to Frobenius descent.
+\item Compute its image in the node singularity line
+  $T^1\simeq k$ and prove that the scalar is
+  $\epsilon_E=\varphi(E)/p\bmod(E,p)$ up to a unit.
+\item Prove that the class vanishes for a smooth chart and is primitive for a
+  nodal chart.  This is the missing support gate.
+\item Treat a Kummer thick node and compare with a regular semistable
+  resolution.  The resulting vector must have one common base denominator,
+  and its norm must not grow with the chain length.
+\item Determine the precise coefficient object of the class.  If it remains
+  Frobenius graded, formulate the smallest possible graded metric inequality
+  before attempting a global adelic construction.
+\item Audit the result against Kausz: first recover his full-discriminant
+  Hodge certificate, then identify the additional operation that truncates
+  multiplicity and the archimedean term that pays for that truncation.
+\end{enumerate}
+
+The following stop conditions prevent another circular iteration:
+\begin{itemize}
+\item A torsor must have local sections in its topology; the ordinary
+  $p$-jet space at $xy=pu$ does not.
+\item A universal log FW module is not enough; the canonical arithmetic
+  $p$-derivation must define a compatible point or class.
+\item The unit $\varphi(E)/p\bmod E$ is a base defect at every prime.  It is
+  not a bad-reduction invariant until it is coupled to $T^1$.
+\item Multiplication by $t^{p-1}$ is a boundary twist, not a proof that
+  multiplicity has disappeared from the coefficient lattice.
+\item Writing down $\prod_{v\in S_{\rm bad}}\mathfrak p_v^{-1}$ does not
+  control a Hodge class or its archimedean norm.
+\item Any estimate obtained only at arithmetic Riemann--Roch determinant
+  scale has the circular leading coefficient one.
+\end{itemize}
+
+\section{Final assessment}
+
+After the present audit, the obstruction list is shorter but more serious.
+There are not five unrelated missing gadgets.  There are three successive
+bridges:
+\begin{equation}
+ \boxed{
+ \begin{gathered}
+ \text{prismatic base defect coupled to a node class}\\
+ \Downarrow\\
+ \text{one fixed-grade Hermitian extension, or a new graded metric theorem}\\
+ \Downarrow\\
+ \text{a semistable representative with a strict norm saving.}
+ \end{gathered}}
+ \label{eq:three-bridges}
+\end{equation}
+
+The scalar radical identity of Iteration 100 is correct, and the
+Breuil--Kisin prism explains the primitive one-prime defect more canonically.
+But the ordinary local torsor proposed there does not exist at a regular
+node.  The first bridge must therefore be prismatic/derived or
+principal-parts in nature.  Even if it is constructed, the final strict norm
+saving remains the place where the desired Szpiro/Vojta inequality enters.
+The current arithmetic cohomology framework has not yet supplied that
+saving; claiming otherwise would again turn the desired conclusion into an
+input.
+
+\begin{thebibliography}{99}
+\footnotesize
+
+\bibitem{DupuyLifted}
+T.~Dupuy,
+\emph{Lifted torsors of lifts of the Frobenius on algebraic curves},
+expanded preprint; see also arXiv:1403.2025.
+\url{https://tdupu.github.io/notes/Dupuy-LiftedTorsorsv3.pdf}.
+
+\bibitem{DKRZB}
+T.~Dupuy, E.~Katz, J.~Rabinoff, and D.~Zureick-Brown,
+\emph{Total $p$-differentials on schemes over $\Z/p^2$},
+J. Algebra \textbf{524} (2019), 110--123.
+\url{https://arxiv.org/abs/1712.09487}.
+
+\bibitem{DZB}
+T.~Dupuy and D.~Zureick-Brown,
+\emph{Deligne--Illusie classes as arithmetic Kodaira--Spencer classes},
+J. Th\'eor. Nombres Bordeaux \textbf{31} (2019), 371--383.
+\url{https://jtnb.centre-mersenne.org/articles/10.5802/jtnb.1086/}.
+
+\bibitem{Koshikawa}
+T.~Koshikawa,
+\emph{Logarithmic prismatic cohomology I},
+arXiv:2007.14037v3 (2022).
+\url{https://arxiv.org/abs/2007.14037}.
+
+\bibitem{Takeuchi}
+R.~Takeuchi,
+\emph{A criterion for log regularity via log Frobenius--Witt differentials},
+arXiv:2604.17394v2 (2026).
+\url{https://arxiv.org/abs/2604.17394}.
+
+\bibitem{Soule}
+C.~Soul\'e,
+\emph{Semi-stable extensions on arithmetic surfaces},
+Adv. Stud. Pure Math. \textbf{45} (2006), 283--295.
+\url{https://arxiv.org/abs/math/0505079}.
+
+\bibitem{Kausz}
+I.~Kausz,
+\emph{A discriminant and an upper bound for $\omega^2$ for hyperelliptic
+arithmetic surfaces},
+Compos. Math. \textbf{115} (1999), 37--69.
+
+\bibitem{FaltingsDeg}
+G.~Faltings,
+\emph{Arakelov geometry on degenerating curves},
+J. Reine Angew. Math. \textbf{771} (2021), 65--84.
+\url{https://doi.org/10.1515/crelle-2020-0015}.
+
+\bibitem{FaltingsKS}
+G.~Faltings,
+\emph{A new arithmetic Kodaira--Spencer class}, in
+\emph{Algebraic Geometry: Hirzebruch 70}, Contemp. Math. \textbf{241}
+(1999), 81--86.
+
+\end{thebibliography}
+
+\end{document}

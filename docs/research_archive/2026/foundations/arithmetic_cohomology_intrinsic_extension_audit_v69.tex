@@ -1,0 +1,615 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.92in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools,mathrsfs}
+\usepackage{booktabs,tabularx,array,enumitem}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{problem}[theorem]{Problem}
+\newtheorem{hypothesis}[theorem]{Hypothesis}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{warning}[theorem]{Warning}
+
+\newcommand{\OK}{\mathcal O_K}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\Perf}{\operatorname{Perf}}
+\newcommand{\Har}{H_{\mathrm{ar}}}
+\newcommand{\HH}{\mathbb H}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\tor}{\mathrm{tor}}
+\newcommand{\fr}{\mathrm{fr}}
+\newcommand{\degh}{\widehat{\deg}}
+\newcommand{\DONE}{\textcolor{green!45!black}{\textbf{proved}}}
+\newcommand{\CITED}{\textcolor{blue!60!black}{\textbf{cited}}}
+\newcommand{\CONDITIONAL}{\textcolor{orange!85!black}{\textbf{conditional}}}
+\newcommand{\OPEN}{\textcolor{red!65!black}{\textbf{open}}}
+\newcommand{\RETRACT}{\textcolor{purple!70!black}{\textbf{retracted}}}
+
+\title{Arithmetic Cohomology after the Extension-Class Audit\\
+\large Intrinsic Groups, Polarized Theta Masses,\\
+and the First Conductor-Sensitive Packet}
+\author{}
+\date{Iteration 69 --- 21 July 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The proposed closure of the middle-extension problem in iteration 68 is not
+valid.  If $B$ is discrete and $T$ is a torus, every extension
+$0\to T\to E\to B\to0$ of locally compact abelian groups splits; hence its
+extension class is zero.  The group $\Hom(B,T)$ parametrizes differences
+between splittings, not extension classes.  Thus the middle hypercohomology
+group does not canonically determine the claimed map $\varepsilon_L:B_L\to
+T_A$.
+
+There is nevertheless a correct theorem nearby.  Bost's arithmetic extension
+group classifies an algebraic extension of projective $\OK$-modules together
+with archimedean splittings.  Given such extra data, Bost's Gaussian function
+produces a mixed theta mass, a nonnegative theta defect, sharp two-channel
+bounds, and a transposition identity.  These statements are valid for a
+\emph{chosen Hermitian Postnikov polarization}; descent under changing the
+strict comparison is not proved.  Torsion is not covered by this projective
+arithmetic-extension theorem.  Its algebraic extension group does have a
+canonical torus description, but a derived object or unmarked presentation
+does not select a distinguished extension class.
+
+The intrinsic core survives: the three base-arithmetic hypercohomology groups,
+the independently constructed top degree, Serre's current transpose, Morrow's
+residue transpose, and the Quillen positive-mode determinant.  Large ample
+powers also survive because $R^1f_*A^n=0$, so no middle-extension datum is
+present.  We give the resulting theta asymptotics and a normalization-explicit
+canonical-power identity for $\widehat\omega^2$.  Neither is evidence that the
+mixed middle scalar has been closed.
+
+Finally, bad reduction cannot be read from $f_*\mathcal O_X$ and
+$R^1f_*\mathcal O_X$ alone.  For a regular semistable curve the finite module
+$f_*\mathcal Ext^1(L_{X/S},\mathcal O_X)$ has logarithmic order equal to the
+finite discriminant.  This cotangent-defect packet is the first rigorous
+conductor-sensitive addition.  No new BMY or Szpiro inequality is claimed.
+\end{abstract}
+
+\tableofcontents
+
+\section{Binding requirements and verdict}
+
+Let $f:X\to S=\Spec\OK$ be regular, integral, projective, and flat of
+relative dimension one, and let $\bar L$ be a smooth Hermitian line bundle.
+The binding requirements are:
+\begin{enumerate}[label=(C\arabic*),leftmargin=2.8em]
+\item degree two must be constructed before Serre duality;
+\item degree one may not be defined by Riemann--Roch or by a Serre partner;
+\item Poisson summation and Serre duality should be realizations of one
+distributional transpose, with analytic torsion produced by heat contraction;
+\item shape-sensitive scalars may not be claimed to descend after the shape
+data have been forgotten;
+\item an added structure must lead to a computation or arithmetic estimate,
+not merely repair a formal ledger.
+\end{enumerate}
+
+The central verdict is as follows.
+
+\begin{center}\small
+\renewcommand{\arraystretch}{1.12}
+\begin{tabularx}{\textwidth}{@{}p{0.32\textwidth}p{0.16\textwidth}X@{}}
+\toprule
+Claim in the proposed v68 summary & Status & Audit outcome \\
+\midrule
+$\widehat\Ext^1(B,T_A)\simeq\Hom(B,T_A)$ classifies the middle locally
+compact extension. & \RETRACT & Every such extension splits.  The right side
+parametrizes changes of splitting and is generally nonzero, whereas the
+extension group is zero. \\
+The middle group canonically determines $\varepsilon_L$. & \RETRACT & A
+class appears only after an algebraic exact sequence and archimedean splitting
+have been supplied.  These are extra polarization data. \\
+The Green operator makes the class independent of the strict comparison. &
+\OPEN & Harmonic projection is canonical on the Dolbeault complex, but its
+comparison with an integral perfect model is not. \\
+The torsion component is canonically selected by the presented complex. &
+\RETRACT & There is a canonical isomorphism
+$\Ext^1_{\OK}(B_{\tor},A)\simeq\Hom_{\OK}(B_{\tor},T_A)$, but neither the
+derived object nor an unmarked strict presentation selects a distinguished
+point of this group. \\
+Bost's twisted theta bounds. & \DONE{} for chosen data & Correct for an
+arithmetic extension of projective Hermitian modules.  They do not construct
+that extension from $Rf_*L$. \\
+Exact scalar Serre reversal. & \CONDITIONAL & Correct for a pair of explicitly
+transposed arithmetic extensions; compatibility of geometrically chosen
+polarizations is unproved. \\
+Double-exponential decay for ample powers. & \CITED & Correct from the
+Zhang--Bost small-basis theorem and norm comparison.  It is independent of the
+middle-extension issue. \\
+The middle-extension problem is closed. & \RETRACT & It is localized to a
+precise descent/polarization problem, but it is not solved. \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\section{Why the proposed classification is false}
+
+Put $A_L=f_*L$, $B_L=R^1f_*L$, and let
+$T_A=(A_L\otimes_{\mathbb Z}\mathbb R)/A_L$ in the torsion-free case.
+
+\begin{proposition}[The locally compact extension has no class]
+\label{prop:lca-split}
+If $B$ is a discrete abelian group and $T$ is a compact divisible abelian
+group, every exact sequence of locally compact abelian groups
+\[
+ 0\longrightarrow T\longrightarrow E\longrightarrow B\longrightarrow0
+\]
+splits continuously.  Consequently its equivalence class is zero.
+\end{proposition}
+
+\begin{proof}
+A divisible abelian group is injective, so the underlying extension of
+abelian groups splits.  A homomorphism from the discrete group $B$ is
+automatically continuous.  Hence the algebraic splitting is a splitting in
+the locally compact category.
+\end{proof}
+
+The error can be seen without any geometry.  For $B=\mathbb Z$ and
+$T=\mathbb R/\mathbb Z$, all extensions split because $\mathbb Z$ is
+projective, while
+$\Hom(\mathbb Z,\mathbb R/\mathbb Z)\simeq\mathbb R/\mathbb Z$ is nonzero.
+For $B=\mathbb Z/m\mathbb Z$, divisibility gives
+$\Ext^1_{\mathbb Z}(B,T)=T/mT=0$, whereas
+$\Hom(B,T)=T[m]\simeq\mathbb Z/m\mathbb Z$.  Thus $\Hom(B,T)$ measures the
+difference between two splittings; it cannot be the class of the extension.
+
+This does not invalidate the middle group itself.  The spectral sequence of
+the base-arithmetic resolution of
+\[
+ P_L:=Rf_*L\in\Perf(\OK)
+\]
+still has edges
+\begin{align}
+ \HH^0_{\rm ar}(X,L)&=\Har^0(S,A_L),\\
+ \HH^2_{\rm ar}(X,L)&=\Har^1(S,B_L),
+\end{align}
+and a middle exact sequence
+\begin{equation}\label{eq:middle}
+ 0\longrightarrow\Har^1(S,A_L)
+ \longrightarrow\HH^1_{\rm ar}(X,L)
+ \longrightarrow\Har^0(S,B_L)\longrightarrow0.
+\end{equation}
+In particular the top degree is constructed from the actual module $B_L$
+before Serre duality.  Proposition~\ref{prop:lca-split} says only that the
+bare group \eqref{eq:middle} does not retain a canonical mixed Gaussian
+polarization.
+
+\section{What Bost's theorem actually supplies}
+
+Suppose now that $A$ and $B$ are projective $\OK$-modules with Hermitian
+metrics.  Bost's arithmetic extension group is
+\begin{equation}\label{eq:ar-ext}
+ \widehat\Ext^{,1}_{\OK}(B,A)
+ =\frac{\left(\bigoplus_{\sigma:K\hookrightarrow\mathbb C}
+ \Hom_{\mathbb C}(B_\sigma,A_\sigma)\right)^{F_\infty}}
+ {\Hom_{\OK}(B,A)}.
+\end{equation}
+It classifies an algebraic exact sequence
+$0\to A\to F\to B\to0$ together with archimedean splittings.  Since $B$ is
+projective the algebraic sequence splits; the nontrivial datum is the mismatch
+between an integral splitting and the specified archimedean splittings.  This
+is not the same category as Proposition~\ref{prop:lca-split}.
+
+After restriction of scalars, let $T:B_{\mathbb R}\to A_{\mathbb R}$ represent
+a class in \eqref{eq:ar-ext}, and equip the underlying lattice $A\oplus B$ with
+the norm
+\[
+ \|(a,b)\|_T^2=\|a-Tb\|_A^2+\|b\|_B^2.
+\]
+Write $p^0(M)=\log\sum_{m\in M}e^{-\pi\|m\|^2}$ and
+$p^1(M)=p^0(M^\#)$.
+
+\begin{definition}[The polarized middle theta mass]
+\label{def:polarized}
+For the chosen arithmetic extension put
+\begin{align}
+ G_{A,B}(T)&:=\sum_{(a,b)\in A\times B}
+ e^{-\pi(\|a-Tb\|^2+\|b\|^2)},\\
+ Z_{A,B}(T)&:=\operatorname{covol}(A)\,G_{A,B}(T),\\
+ h^1_T(A,B)&:=\log Z_{A,B}(T),\\
+ \beta_\theta(T)&:=p^1(A)+p^0(B)-h^1_T(A,B).
+\end{align}
+Here covolume is the Euclidean volume of a fundamental domain.  The prefactor
+is forced by Poisson summation; omitting or inverting it breaks the
+Riemann--Roch normalization.
+\end{definition}
+
+\begin{theorem}[Bost package, exact scope]
+\label{thm:bost-package}
+For a chosen arithmetic extension of projective Hermitian modules:
+\begin{enumerate}[label=(\roman*),leftmargin=2em]
+\item $h^1_T$ depends only on the class $[T]$ in
+$\widehat\Ext^1_{\OK}(B,A)$;
+\item
+\[
+ 0\le \beta_\theta(T)
+ \le\min\{p^1(A),p^0(B)\};
+\]
+equivalently,
+\[
+ \max\{p^1(A),p^0(B)\}\le h^1_T(A,B)
+ \le p^1(A)+p^0(B);
+\]
+\item $\beta_\theta(T)=0$ precisely when the arithmetic extension is split;
+\item the theta mass of the explicitly transposed extension is equal to
+$h^1_T(A,B)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+The norm above makes $0\to A\to A\oplus B\to B\to0$ an admissible Hermitian
+extension.  Bost's subadditivity gives
+\[
+ p^0(A)-\log G_{A,B}(T)+p^0(B)\ge0,
+\]
+with equality exactly for a split arithmetic extension.  Poisson summation
+gives
+\[
+ p^1(A)-p^0(A)=\log\operatorname{covol}(A)
+\]
+and the Fourier expansion
+\[
+ Z_{A,B}(T)=
+ \sum_{(a^\#,b)\in A^\#\times B}
+ e^{-\pi(\|a^\#\|_*^2+\|b\|^2)}
+ e^{2\pi i\langle a^\#,Tb\rangle}.
+\]
+The $b=0$ term and the transposed expansion give the two lower bounds; Bost's
+subadditivity gives the upper bound.  Transposition exchanges the two Fourier
+channels.
+\end{proof}
+
+\begin{warning}[Conditional is not canonical]
+Theorem~\ref{thm:bost-package} is a theorem about
+$(A,B,[T])$.  To turn it into $h^1(X,\bar L)$ one must construct a class
+\[
+ [T_L]\in\widehat\Ext^1_{\OK}(B_L,A_L)
+\]
+from the geometric object $Rf_*L$ and prove independence of the strict
+integral--Dolbeault comparison.  Harmonic projection supplies a canonical
+retract of the Dolbeault complex, but not a canonical integral splitting of an
+arbitrary perfect model.  Iterations 67--68 did not prove the required descent.
+\end{warning}
+
+The normalized Haar average over \eqref{eq:ar-ext} is a valid identity of Bost:
+\[
+ \int Z_{A,B}(T)\,dT=e^{p^1(A)}+e^{p^0(B)}-1.
+\]
+It is a useful benchmark, not a geometric cohomology value: averaging removes
+exactly the extension shape one hoped to measure.
+
+\section{Torsion is a separate obstruction}
+
+Bost's group \eqref{eq:ar-ext} assumes that the quotient $B$ is projective.
+If $B_L$ has vertical torsion, an algebraic extension can carry genuine finite
+data.  Put $A_{\mathbb R}=A\otimes_{\mathbb Z}\mathbb R$ and
+$T_A=A_{\mathbb R}/A$.  Since $A_{\mathbb R}$ is divisible, hence injective,
+as an $\OK$-module, the exact sequence
+$0\to A\to A_{\mathbb R}\to T_A\to0$ gives a canonical connecting
+isomorphism
+\[
+ \Ext^1_{\OK}(B_{\tor},A)\simeq\Hom_{\OK}(B_{\tor},T_A).
+\]
+Thus the group-level identification in the proposed v68 can be repaired by
+inserting $\OK$-linearity.  What cannot be repaired is the claim that a
+canonical element of this group has been produced.
+
+There is a more fundamental issue.  Since $\OK$ is hereditary,
+$\Ext^2_{\OK}=0$, so the object $P_L$ is formal in the ordinary derived
+category.  Choices of a formality equivalence form a torsor under an $\Ext^1$
+group, but no point of that torsor is selected by the derived object.  An
+additional marked contraction or Postnikov splitting can select a point; the
+unmarked strict complex alone does not.  A scalar depending on such a marking
+is not yet a cohomology invariant.
+
+Accordingly, this iteration makes no torsion-coupled mixed-theta claim.  The
+finite module $B_{L,\tor}$, its Fitting ideal, its order, and its determinant
+contribution are intrinsic and are retained separately.
+
+\section{The distributional and heat architecture: exact boundary}
+
+At each complex embedding, Serre's nuclear Fr\'echet/current pairing gives
+\[
+ \mathcal E^{0,q}(L)'_{\mathrm{cont}}
+ \simeq \mathcal E'^{\,1,1-q}_c(L^\vee),
+ \qquad \bar\partial^{\,t}=\pm\bar\partial.
+\]
+Closed range permits this transpose to descend to cohomology.  At finite
+relative places Morrow's residue formalism realizes the corresponding trace
+transpose.  Base Poisson--Pontryagin duality exchanges the two arithmetic
+degrees.  These ingredients explain the total reversal $i\mapsto2-i$ after
+the three groups have been constructed.
+
+The Dolbeault heat contraction
+\[
+ e^{-t\Box}=P+\bar\partial Q_t+Q_t\bar\partial
+\]
+has two sectors.  Its harmonic sector supplies Hodge metrics on $A_L$ and
+$B_{L,\fr}$; its positive spectrum has zeta-regularized Jacobian equal to the
+Quillen analytic-torsion factor.  Thus analytic torsion is genuinely a heat
+by-product.
+
+What remains missing is one canonical comparison object.  The base adelic
+complex is locally compact; the Dolbeault/current complex is nuclear
+Fr\'echet and not locally compact.  A comparison quasi-isomorphism relates
+their cohomology, but it does not automatically transport an integral
+splitting to the harmonic splitting in a presentation-independent way.  A
+complete middle scalar requires a construction satisfying all four clauses:
+\begin{enumerate}[label=(D\arabic*),leftmargin=2.8em]
+\item invariance under quasi-isometric changes of the perfect model;
+\item functoriality for morphisms and localization triangles;
+\item transposition to the corresponding datum for
+$L^!=\omega_{X/S}\otimes f^*\omega_{\OK/\mathbb Z}\otimes L^{-1}$;
+\item compatibility with vertical torsion and finite residue data.
+\end{enumerate}
+Theorem~\ref{thm:bost-package} evaluates such a datum once it exists; it does
+not supply it.
+
+\section{Unconditional scalar range: ample powers}
+
+Let $\bar A$ be arithmetically ample in Zhang's sense.  For all sufficiently
+large $n$, relative Serre vanishing gives $R^1f_*A^n=0$.  Therefore the middle
+extension and every proposed defect disappear:
+\[
+ h^0_n=p^0(f_*A^n),\qquad h^1_n=p^1(f_*A^n),\qquad h^2_n=0.
+\]
+
+\begin{theorem}[Zhang--Bost ample-power range]
+\label{thm:ample}
+For some $\kappa>0$ and all sufficiently large $n$,
+\begin{align}
+ p^0(f_*A^n)&=\frac12\widehat c_1(\bar A)^2n^2+o(n^2),\\
+ p^1(f_*A^n)&\le \exp(-e^{\kappa n}),\\
+ R^1f_*A^n&=0.
+\end{align}
+The first two statements remain true for the harmonic $L^2$ metric.
+\end{theorem}
+
+\begin{proof}[Source and normalization audit]
+Bost's account of Zhang's arithmetic ampleness theorem states directly that,
+for every sufficiently large $n$, the underlying $\mathbb Z$-lattice of
+sections has a basis of sup norm at most $e^{-\eta n}$.  Geometry of numbers
+then gives the double-exponential bound for the dual theta invariant.  No
+normal-generation reconstruction is needed.  On a compact complex curve,
+$L^2$ is bounded above by a constant times the sup norm, while the reverse
+holomorphic estimate loses only a polynomial factor in $n$.  Since the rank is
+$O(n)$, this changes logarithmic theta estimates by $O(n\log n)=o(n^2)$ and
+preserves double-exponential decay after decreasing $\kappa$.  Arithmetic
+Hilbert--Samuel and the $o(n^2)$ analytic-torsion asymptotic give the first
+formula in the $L^2$ normalization.
+\end{proof}
+
+This theorem is a concrete arithmetic application of the edge/heat package,
+but it does not test the mixed middle construction: its validity is precisely
+due to $B_{A^n}=0$.
+
+\section{A canonical-power heat--theta identity}
+
+Assume that the generic fiber has genus $g\ge2$, and choose $n$ such that
+$R^1f_*\omega^n=R^1f_*\omega^{n+1}=0$.  Put
+$M_n=f_*\omega^n$ with its $L^2$ metric and
+\begin{align}
+ \mathcal R_n&:=p^0(M_n)-p^1(M_n)+\tau_n,\\
+ \tau_n&:=\frac12\sum_{\sigma\mid\infty}\epsilon_\sigma
+              \log\det{}'\Box^0_{\omega^n,\sigma}.
+\end{align}
+Fix the conventions
+\[
+ \degh\lambda_Q(\omega^n)=\degh\lambda_{L^2}(\omega^n)+\tau_n
+\]
+and
+\[
+ p^0(M)-p^1(M)=\degh\det M
+ -\frac{\rk_{\OK}M}{2}\log|\Delta_K|.
+\]
+
+\begin{proposition}[Normalization-explicit finite difference]
+\label{prop:omega}
+Under the preceding conventions and the Deligne--Riemann--Roch isometry,
+\begin{equation}\label{eq:omega}
+ \boxed{
+ \widehat\omega^2=
+ \frac{\mathcal R_{n+1}-\mathcal R_n
+ +(g-1)\log|\Delta_K|}{n}.}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Since $\chi(\omega^n_K)=(2n-1)(g-1)$, Price's identity gives
+\[
+ \mathcal R_n=\degh\lambda_Q(\omega^n)
+ -\frac{(2n-1)(g-1)}2\log|\Delta_K|.
+\]
+The relative Deligne--Riemann--Roch formula, with the term independent of the
+line bundle cancelled, gives
+\[
+ \degh\lambda_Q(\omega^{n+1})-
+ \degh\lambda_Q(\omega^n)=n\widehat\omega^2.
+\]
+Subtracting proves \eqref{eq:omega}.
+\end{proof}
+
+Formula \eqref{eq:omega} is non-circular in the narrow computational sense:
+its inputs are integral section lattices and archimedean spectral
+determinants.  It is nevertheless a finite-difference form of established
+Deligne--Riemann--Roch, not a new inequality.  Computing the determinants with
+certified error may also be harder than computing the intersection directly.
+It should therefore be used as a fixed-curve numerical validation, not as
+evidence that the general middle scalar exists.
+
+\section{The first conductor-sensitive packet}
+
+The modules $f_*\mathcal O_X$ and $R^1f_*\mathcal O_X$ can remain locally
+free while a semistable special fiber acquires arbitrarily many nodes.
+Consequently no scalar depending only on these two modules and their
+archimedean metrics can recover the node/discriminant divisor.
+
+Let $L_{X/S}$ be the cotangent complex and define
+\[
+ \mathcal T^1_f:=\mathcal Ext^1_{\mathcal O_X}
+ (L_{X/S},\mathcal O_X),\qquad
+ D_f:=H^0(X,\mathcal T^1_f).
+\]
+
+\begin{proposition}[Finite discriminant packet]
+\label{prop:disc}
+If $f$ is a regular semistable curve, $D_f$ is a finite $\OK$-module supported
+at the singular points of the fibers, and
+\begin{equation}\label{eq:disc}
+ \log\#D_f=\sum_{v\nmid\infty}\delta_v\log Nv,
+\end{equation}
+where $\delta_v$ is the residue-degree-weighted number of geometric nodes in
+the fiber at $v$.
+\end{proposition}
+
+\begin{proof}
+At a semistable node the completed local equation is $xy-\pi_v=0$ after an
+unramified residue extension.  The first cotangent obstruction module is the
+residue field of the node.  Summing its lengths and taking norms gives
+\eqref{eq:disc}.  Away from the nodes the morphism is smooth, so
+$\mathcal T^1_f=0$.
+\end{proof}
+
+In Price's convention a finite module has
+$p^0(D_f)=\log\#D_f$.  Thus \eqref{eq:disc} is an exact arithmetic-cohomology
+value, independently constructed and directly sensitive to bad reduction.
+Faltings's degeneration formula supplies the corresponding archimedean
+singularity of the Quillen metric.  The determinant/Noether channel couples
+this finite packet to $\widehat\omega^2$ and the Hodge determinant.
+
+This is the correct location for node/discriminant information.  It is
+conductor-sensitive, but it should not be identified with the full Artin
+conductor outside the stated semistable comparison.  It is not a lower bound
+for the middle theta mass, and this iteration proves no coercive relation
+between $D_f$ and a polarized Bost defect.  Such a relation would be a
+genuinely new arithmetic theorem and is the next relevant test.
+
+\section{Status after iteration 69}
+
+\begin{center}\small
+\renewcommand{\arraystretch}{1.12}
+\begin{tabularx}{\textwidth}{@{}p{0.33\textwidth}p{0.16\textwidth}X@{}}
+\toprule
+Object or statement & Status & Exact scope \\
+\midrule
+Three base-arithmetic hypercohomology groups & \DONE & Constructed from
+$Rf_*L$; middle group retained as \eqref{eq:middle}. \\
+Independent degree two & \DONE & $\HH^2_{\rm ar}=\Har^1(S,R^1f_*L)$ before
+duality. \\
+Serre/Morrow distributional transpose & \DONE{} in cited scope & Current
+transpose at infinity and residue transpose at finite relative places. \\
+Quillen torsion from heat contraction & \DONE & Positive-spectrum Jacobian. \\
+Canonical mixed middle scalar from the LCA extension & \RETRACT & The LCA
+extension splits and has no classifying $\varepsilon_L$. \\
+Mixed theta mass for a chosen arithmetic extension & \DONE &
+Theorem~\ref{thm:bost-package}, projective-cohomology stratum. \\
+Descent of the arithmetic extension from geometry & \OPEN & Conditions
+(D1)--(D4). \\
+Vertical-torsion mixed scalar & \OPEN & No presentation-independent class is
+constructed. \\
+Ample-power theta asymptotics & \CITED & Theorem~\ref{thm:ample}; independent
+of the open middle problem. \\
+Canonical-power identity for $\widehat\omega^2$ & \DONE{} with fixed
+normalization & Proposition~\ref{prop:omega}; established RR in finite-difference
+form. \\
+Finite discriminant packet & \DONE & Proposition~\ref{prop:disc}. \\
+Conductor lower bound for a mixed theta defect & \OPEN & This would provide
+new Diophantine content. \\
+New BMY/Szpiro inequality & \OPEN & The v63 positivity obstructions remain. \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\section{Next theorem, without drift}
+
+The next step is not another scalar definition.  It is the following typed
+comparison problem.
+
+\begin{problem}[Canonical polarization and conductor test]
+Construct, from the integral adelic resolution of $Rf_*L$ and Serre's
+Fr\'echet/current Dolbeault enhancement, an arithmetic-extension class
+$[T_L]$ satisfying (D1)--(D4).  Then test whether, on a semistable family,
+the associated Bost defect obeys a nontrivial inequality involving
+$p^0(D_f)=\sum_v\delta_v\log Nv$.
+\end{problem}
+
+There are only two honest outcomes.  If $[T_L]$ descends and the conductor
+controls its theta defect, the theory gains new arithmetic force.  If no such
+descent exists, the intrinsic theory consists of the three group objects,
+their determinant/heat packet, and the separate cotangent-defect packet; the
+mixed scalar must remain a polarization-dependent refinement.  Either outcome
+is mathematically informative.  Averaging over all polarizations cannot decide
+between them because it discards the geometry under investigation.
+
+\section{Conclusion}
+
+Mythos identified the correct analytic formula but attached it to the wrong
+object.  Bost's theta defect evaluates a chosen arithmetic extension; it does
+not arise canonically from a split compact-by-discrete locally compact group.
+The proposed classification, the torsion closure, and the unconditional
+self-duality claim are therefore retracted.
+
+The program still has a rigorous core: an independently constructed top
+degree, distributional Serre and residue transposes, heat-produced Quillen
+torsion, exact ample-power asymptotics, and the canonical-power identity
+\eqref{eq:omega}.  The new finite cotangent packet \eqref{eq:disc} identifies
+where bad-reduction data actually live.  What remains is no longer vague: prove
+descent of a Hermitian Postnikov polarization and relate its Bost defect to the
+cotangent/conductor packet.  Until that theorem is proved, the middle extension
+is not closed and no new BMY/Szpiro claim is justified.
+
+\begin{thebibliography}{99}\small
+
+\bibitem{BGS}
+J.-M. Bismut, H. Gillet, and C. Soul\'e,
+\emph{Analytic torsion and holomorphic determinant bundles I--III},
+Comm. Math. Phys. \textbf{115} (1988), 49--78, 79--126, 301--351.
+
+\bibitem{Bost}
+J.-B. Bost,
+\emph{Theta invariants of Euclidean lattices and infinite-dimensional
+Hermitian vector bundles over arithmetic curves},
+Progress in Mathematics \textbf{334}, Birkh\"auser, 2020;
+arXiv:1512.08946.
+
+\bibitem{Deligne}
+P. Deligne, \emph{Le d\'eterminant de la cohomologie},
+Contemp. Math. \textbf{67} (1987), 93--177.
+
+\bibitem{Faltings}
+G. Faltings, \emph{Arakelov geometry on degenerating curves},
+preprint supplied with the project sources.
+
+\bibitem{Morrow}
+M. Morrow,
+\emph{An explicit approach to residues on and dualizing sheaves of arithmetic
+surfaces}, New York J. Math. \textbf{16} (2010), 575--627;
+\emph{Grothendieck's trace map for arithmetic surfaces via residues and higher
+adeles}, Algebra Number Theory \textbf{6} (2012), 1503--1536.
+
+\bibitem{Serre}
+J.-P. Serre, \emph{Un th\'eor\`eme de dualit\'e},
+Comment. Math. Helv. \textbf{29} (1955), 9--26.
+
+\bibitem{Zhang}
+S. Zhang, \emph{Positive line bundles on arithmetic varieties},
+J. Amer. Math. Soc. \textbf{8} (1995), 187--221.
+
+\end{thebibliography}
+
+\end{document}

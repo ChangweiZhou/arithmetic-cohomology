@@ -1,0 +1,858 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools,mathrsfs}
+\usepackage{booktabs,tabularx,array,enumitem}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{problem}[theorem]{Problem}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{warning}[theorem]{Warning}
+
+\newcommand{\OK}{\mathcal O_K}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Det}{\operatorname{Det}}
+\newcommand{\covol}{\operatorname{covol}}
+\newcommand{\tor}{\mathrm{tor}}
+\newcommand{\fr}{\mathrm{fr}}
+\newcommand{\A}{\mathbb A}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\bH}{\mathbb H}
+\newcommand{\Sha}{\mathop{\mathrm{\Sigma}}}
+\newcommand{\DONE}{\textcolor{green!45!black}{\textbf{proved}}}
+\newcommand{\CITED}{\textcolor{blue!60!black}{\textbf{cited}}}
+\newcommand{\PARTIAL}{\textcolor{orange!85!black}{\textbf{partial}}}
+\newcommand{\OPEN}{\textcolor{red!65!black}{\textbf{open}}}
+\newcommand{\RETRACT}{\textcolor{purple!70!black}{\textbf{retracted}}}
+
+\title{Arithmetic Cohomology from Heat and Poisson Distributions\\
+\large A proved application core and the unresolved middle polarization}
+\author{}
+\date{Iteration 67 --- 21 July 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Iteration 66 had the right ingredients---Poisson summation as a distribution identity,
+Serre's Fr\'echet/current transpose, and heat regularization---but put them on a
+nonexistent bicomplex.  Its ``arithmetic Fourier degree'' labelled two evaluations of a
+Gaussian, not a cochain differential.  A second audit also finds a subtler defect in a
+first repair: the middle cohomology of an iterated adelic complex is a locally compact
+extension; it does not automatically produce the finite Hermitian extension required
+by Bost's theta formula.
+
+The rigorous application core is therefore stated without manufacturing that missing
+polarization.  For
+\[
+ P_L=Rf_*L,\qquad A_L=H^0(X,L),\qquad B_L=H^1(X,L),
+\]
+the Dolbeault heat distribution supplies the harmonic metrics on $A_L$ and $B_L$ and,
+on the positive spectrum, the Quillen torsion.  Poisson summation on the harmonic
+lattices then gives the independently defined outer values
+\[
+ h^0_\theta=p^0(A_L),\qquad h^2_\theta=p^1(B_L{}_{\fr}),
+\]
+and the two middle endpoints
+\[
+ h^1_-:=p^1(A_L)+\log\#B_L{}_{\tor},\qquad
+ h^1_+:=p^1(A_L)+p^0(B_L).
+\]
+There is not yet a canonical exact scalar $h^1$ in general.  If a compatible
+polarized middle extension is supplied, Bost proves
+$h^1_-\le h^1\le h^1_+$; this is a conditional refinement, not part of the
+definition.
+
+The unconditional determinant ledger is
+\[
+ \widehat{\deg}\lambda_Q(Rf_*L)
+ =h^0_\theta-h^1_++h^2_\theta+\tau_Q(\bar L),
+\]
+where $\tau_Q$ is the zeta-renormalized Jacobian of heat contraction on the positive
+Dolbeault spectrum.  Hence
+\[
+ \widehat{\deg}\lambda_Q(Rf_*L)
+ \le h^0_\theta-h^1_-+h^2_\theta+\tau_Q(\bar L).
+\]
+This is enough for arithmetic applications.  For arithmetically ample powers,
+$B_L=0$ and $h^1_-=h^1_+$, so the three heat-theta values are exact; Bost--Zhang theory
+gives arithmetic Hilbert--Samuel growth, double-exponential middle decay, and strictly
+small sections.  Existing determinant arguments of Wei He and Kausz also remain valid
+consumers.  No new BMY or Szpiro inequality is claimed: the missing application theorem
+is a conductor-sensitive lower bound for the middle heat mass, after its polarization
+has first been constructed.
+\end{abstract}
+
+\tableofcontents
+
+\section{Audit of iteration 66}
+
+The following distinction is decisive.  Fourier transform interchanges two
+\emph{realizations} of a distribution; it does not, by itself, create a two-term
+cochain complex.  In v66 the symbols $p=0,1$ meant ``point Gaussian'' and ``wrapped
+Gaussian''.  No differential in the $p$-direction was defined.  Hence
+$\mathscr K^{p,q}$ was not a bicomplex and its total degree was formal notation.
+
+\begin{center}\small
+\begin{tabularx}{\textwidth}{@{}p{0.29\textwidth}p{0.18\textwidth}X@{}}
+\toprule
+Assertion in v66 & Status & Repair \\
+\midrule
+Arithmetic adelic groups $H^0_{\rm ar},H^1_{\rm ar},H^2_{\rm ar}$ exist independently
+& \CITED & Retain Sugahara--Weng's construction and residue duality as a comparison
+theory. \\
+Serre's smooth/current transpose & \CITED & Retain it at each compact complex fibre;
+closed range is already known there. \\
+$p=0,1$ is an arithmetic cochain degree & \RETRACT & Replace it by the genuine
+one-dimensional adelic degree on $S$. \\
+Finite-level $\mathscr K^{p,q}$ theorem & \RETRACT & Tensoring two unrelated local
+identities did not construct a common object. \\
+$h^1=p^1(A)+p^0(B)$ universally & \RETRACT & This is the split endpoint.  Bost's
+defect applies only after a compatible Hermitian middle extension has been constructed. \\
+$h^2=p^1(B)$ is already the heat density on the full $H^2_{\rm ar}(X,L)$ & \RETRACT &
+It is a valid harmonic candidate, but v66 explicitly left the comparison unproved.
+The iterated complex below constructs its own top group first. \\
+Analytic torsion is a heat Jacobian & retained with corrected scope & State it on the
+nuclear Dolbeault complex and keep its determinant-line sign fixed. \\
+Ample-power theta asymptotic & repairable & Prove it from Bost--Zhang plus the
+$L^2$/sup comparison; it does not follow from the nonexistent v66 bicomplex. \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+Thus v66 did not reduce the project to one closed-range theorem.  Before asking for an
+ind--pro limit, one needed an actual bicomplex and a metric realization compatible with
+Green data.  The group-level bicomplex and the unconditional outer packet are supplied
+below.  The polarization of its middle extension is isolated, rather than asserted.
+
+\section{The fixed input and the one-dimensional distribution law}
+
+Let $K$ be a number field, $S=\Spec\OK$, and
+$f:X\to S$ a regular, integral, projective, flat arithmetic surface.  Let
+$\bar L=(L,\|\cdot\|)$ be a line bundle with smooth conjugation-invariant Hermitian
+metrics on $L_\sigma\to X_\sigma$ and fix K\"ahler metrics on the compact Riemann
+surfaces $X_\sigma$.  These metrics are part of the input before any numerical
+evaluation is made.
+
+For a finitely generated Hermitian $\mathbb Z$-module $M$, write
+$M_{\fr}=M/M_{\tor}$ and let $M^\sharp=\operatorname{Hom}_{\mathbb Z}(M_{\fr},\mathbb Z)$
+with dual norm.  Over $\OK$, $M^\sharp$ is equivalently the $\OK$-dual twisted by the
+codifferent and equipped with the trace metric.  Put
+\begin{align}
+ p^0(\bar M)&=\log\#M_{\tor}
+  +\log\sum_{m\in M_{\fr}}e^{-\pi\|m\|^2},\label{eq:p0}\\
+ p^1(\bar M)&=\log\sum_{\xi\in M^\sharp}e^{-\pi\|\xi\|_*^2}.
+ \label{eq:p1}
+\end{align}
+
+These two numbers come from a single distribution identity.  If $\Lambda\subset V$ is
+a Euclidean lattice and $\Sha_\Lambda=\sum_{\lambda\in\Lambda}\delta_\lambda$, then
+\begin{equation}\label{eq:poisson-comb}
+ \widehat{\Sha_\Lambda}=\covol(\Lambda)^{-1}\Sha_{\Lambda^\vee}.
+\end{equation}
+Pairing with the Euclidean heat kernel gives the point theta sum on $V$ and the heat
+density at the identity of $V/\Lambda$.  In particular,
+\begin{equation}\label{eq:price-rr}
+ p^0(\bar M)-p^1(\bar M)
+ =\log\#M_{\tor}-\log\covol(M_{\fr}).
+\end{equation}
+Equation \eqref{eq:poisson-comb}, rather than only its logarithm
+\eqref{eq:price-rr}, is the required relative-dimension-zero boundary.
+
+\section{The group-level \texorpdfstring{$2\times2$}{2 x 2} object}
+
+\subsection{Push forward first}
+
+Properness and the regular/Gorenstein hypotheses give a perfect complex
+\begin{equation}\label{eq:perfect}
+ P_L:=Rf_*L\in D^{\mathrm{perf}}(\OK),
+ \qquad \operatorname{amp}(P_L)\subset[0,1].
+\end{equation}
+Write
+\begin{equation}\label{eq:AB}
+ A_L=H^0(P_L)=H^0(X,L),\qquad
+ B_L=H^1(P_L)=H^1(X,L).
+\end{equation}
+Neither group is defined by duality or Riemann--Roch.
+
+Let $\A_S^\bullet(-)$ denote the standard two-term, one-dimensional arithmetic adelic
+complex on $S$, including the archimedean factor.  Apply it termwise to a two-term
+strictly perfect representative $P_L^\bullet$ of \eqref{eq:perfect} and totalize:
+\begin{equation}\label{eq:iterated-complex}
+ \mathcal C_{\rm it}^\bullet(X,L)
+ :=\operatorname{Tot}\bigl(\A_S^p(P_L^q)\bigr)_{0\le p,q\le1}.
+\end{equation}
+Here $p$ is a genuine base adelic cochain degree and $q$ is a genuine relative derived
+degree.  At the level of topological groups this is an actual bicomplex, unlike the
+formal array in v66.  Define, for the chosen presentation,
+\begin{equation}\label{eq:iterated-groups}
+ \bH^i_{\rm it}(X,L)=H^i(\mathcal C_{\rm it}^\bullet(X,L)),
+ \qquad i=0,1,2.
+\end{equation}
+In particular, $\bH^2_{\rm it}$ is constructed before any dual bundle appears.
+
+Its hypercohomology spectral sequence is
+\begin{equation}\label{eq:ss}
+ E_2^{p,q}=\cH_S^p(R^qf_*L)Longrightarrow
+ \bH^{p+q}_{\rm it}(X,L),\qquad 0\le p,q\le1,
+\end{equation}
+where $\cH_S^p$ denotes one-dimensional arithmetic adelic cohomology.  There is no
+room for a nonzero differential from the $E_2$ page.  Hence
+\begin{align}
+ \bH^0_{\rm it}(X,L)&\simeq\cH_S^0(A_L),\label{eq:outer0}\\
+ \bH^2_{\rm it}(X,L)&\simeq\cH_S^1(B_L),\label{eq:outer2}
+\end{align}
+and, crucially,
+\begin{equation}\label{eq:middle-extension}
+ 0\longrightarrow\cH_S^1(A_L)
+ \longrightarrow\bH^1_{\rm it}(X,L)
+ \longrightarrow\cH_S^0(B_L)\longrightarrow0.
+\end{equation}
+The middle object is an extension, not a canonical direct sum.  Equations
+\eqref{eq:iterated-complex}--\eqref{eq:middle-extension} are group-level statements.
+They do \emph{not} yet put a Gaussian or a heat operator on
+$\bH^1_{\rm it}(X,L)$.
+
+\subsection{The metric realization uses Serre's nuclear dual pair}
+
+For an embedding $\sigma:K\hookrightarrow\mathbb C$, put
+\begin{equation}\label{eq:frechet}
+ \cE^q_{\sigma,L}=A^{0,q}(X_\sigma,L_\sigma),\qquad q=0,1,
+\end{equation}
+with the Fr\'echet topology of uniform convergence of all derivatives.  This is a
+nuclear Fr\'echet space.  Under the integration pairing its strong continuous dual is
+the space of compactly supported distributional forms
+\begin{equation}\label{eq:currents}
+ (\cE^q_{\sigma,L})'_b
+ \simeq\cD'^{,1,1-q}_c(X_\sigma,L_\sigma^\vee).
+\end{equation}
+Serre proves that the transpose of $\bar\partial_L$ is, up to the standard sign,
+$\bar\partial$ on \eqref{eq:currents}.  Since $X_\sigma$ is compact, finite-dimensional
+Dolbeault cohomology and the Fr\'echet open-mapping theorem give the required closed
+range.  Thus the transpose descends to cohomology; no new compact-fibre closed-range
+conjecture is needed.
+
+The metric on $\bar L$ defines
+\[
+ \Box^q_L=\bar\partial_L\bar\partial_L^*
+          +\bar\partial_L^*\bar\partial_L,
+ \qquad K^q_L(t)=e^{-t\Box^q_L}.
+\]
+For every $t>0$, $K_L(t)$ is a smoothing map from currents to smooth forms.  With
+$P_L$ the harmonic projector and
+\[
+ G_L=\int_0^\infty(K_L(t)-P_L)\,dt
+\]
+on the positive spectrum, one has the distributional homotopy identity
+\begin{equation}\label{eq:hodge-homotopy}
+ I-P_L=\bar\partial_L\bar\partial_L^*G_L
+      +\bar\partial_L^*G_L\bar\partial_L.
+\end{equation}
+Thus the heat kernel realizes the archimedean part of \eqref{eq:perfect}, supplies the
+Hodge metrics on $A_L{}_{\fr}$ and $B_L{}_{\fr}$, and contracts the positive modes.
+It does not by itself polarize the locally compact extension
+\eqref{eq:middle-extension}.  The Green metric has nevertheless entered before any
+numerical evaluation or Riemann--Roch identity.
+
+\section{One distributional duality theorem}
+
+There are now two transposes acting on an actual two-direction object.
+
+\begin{enumerate}[label=(\roman*),leftmargin=2em]
+\item Tate--Poisson Fourier transform on the one-dimensional arithmetic adelic
+resolution reverses $p$: $p\mapsto1-p$.  The codifferent is part of its character
+normalization.
+\item Relative Grothendieck--Serre duality reverses $q$: $q\mapsto1-q$.  At infinity
+this is precisely Serre's continuous transpose \eqref{eq:currents}, smoothed by
+$K_L(t)$.
+\end{enumerate}
+
+Put
+\begin{equation}\label{eq:absolute-dual}
+ L^!:=\omega_{X/\mathbb Z}\otimes L^{-1}.
+\end{equation}
+The absolute dualizing bundle in \eqref{eq:absolute-dual}, not merely
+$\omega_{X/S}$, incorporates the base codifferent.
+
+\begin{theorem}[Group-level iterated Serre--Poisson reversal]\label{thm:reversal}
+\CITED{} on the algebraic and one-dimensional adelic factors, and \PARTIAL{} for the
+joint topological presentation.  The componentwise continuous transpose sends
+\begin{equation}\label{eq:bigraded-reversal}
+ (p,q,L)\longmapsto(1-p,1-q,L^!).
+\end{equation}
+Consequently, after the groups \eqref{eq:iterated-groups} have been constructed, it
+induces
+\begin{equation}\label{eq:total-duality}
+ \widehat{\bH^i_{\rm it}(X,L)}
+ \simeq\bH^{2-i}_{\rm it}(X,L^!),\qquad i=0,1,2,
+\end{equation}
+with the usual trace/codifferent normalization.
+\end{theorem}
+
+The theorem is non-circular at group level.  Equations \eqref{eq:iterated-complex} and
+\eqref{eq:iterated-groups} define the source and target; duality only identifies their
+continuous character groups afterward.  The self-duality of degree one follows from
+the two reversals in \eqref{eq:bigraded-reversal}.  This statement does not imply that
+the middle group carries a canonical self-dual Gaussian measure.
+
+\begin{warning}[Comparison with full two-dimensional adeles]
+Sugahara--Weng independently construct a three-term arithmetic adelic complex on $X$,
+and Morrow's reciprocity laws supply the residue pairing used in its Pontryagin duality.
+No source cited here proves that its metric/distribution completion is canonically
+isomorphic to \eqref{eq:iterated-complex} with the Dolbeault heat factor.  Nor does the
+group-level comparison manufacture a polarization of \eqref{eq:middle-extension}.
+Those are separate parts of Problem~\ref{prob:comparison} below.  They are not needed
+for the outer-row and ample-tail applications in Sections~\ref{sec:ample}--\ref{sec:apps}.
+\end{warning}
+
+\section{The outer rows and the unresolved middle polarization}
+
+Give $A_L{}_{\fr}$ and $B_L{}_{\fr}$ their harmonic $L^2$ metrics.  The compact top
+factor associated with \eqref{eq:outer2} has heat density at the identity
+$e^{p^1(B_L{}_{\fr})}$.  This constructs the top numerical value from the actual
+module $B_L=H^1(X,L)$, not from sections of $L^!$.
+
+\begin{definition}[Unconditional heat-theta packet]\label{def:values}
+Define
+\begin{align}
+ h^0_\theta(X,\bar L)&:=p^0(\bar A_L),\label{eq:h0}\\
+ h^2_\theta(X,\bar L)&:=p^1(\bar B_L{}_{\fr}),\label{eq:h2}\\
+ h^1_-(X,\bar L)&:=p^1(\bar A_L)+\log\#B_L{}_{\tor},\label{eq:h1minus}\\
+ h^1_+(X,\bar L)&:=p^1(\bar A_L)+p^0(\bar B_L).\label{eq:h1plus}
+\end{align}
+The theory outputs the two outer values and the certified middle interval
+$[h^1_-,h^1_+]$.  It does not call either endpoint the exact middle cohomology in
+general.
+\end{definition}
+
+Both endpoints are constructed directly from $A_L$, $B_L$, their torsion, and their
+heat metrics.  In particular, no dual bundle, Riemann--Roch identity, or unknown
+middle value enters Definition~\ref{def:values}.
+
+\subsection{Why the group extension does not yet define a scalar
+\texorpdfstring{$h^1$}{h1}}
+
+The kernel in \eqref{eq:middle-extension} is a locally compact group attached to
+$A_L$, whereas its quotient has a discrete part attached to $B_L$.  Bost's finite
+Gaussian extension theorem applies instead to an admissible Hermitian lattice
+extension.  Passing from the former to the latter requires a polarization or
+self-dual Gaussian measure.  Neither the abstract exact sequence
+\eqref{eq:middle-extension} nor the Hodge metrics on its two faces canonically supplies
+that extra datum.
+
+Concretely, the missing construction would have to assign, functorially and compatibly
+with the distributional pairing, an admissible extension
+\begin{equation}\label{eq:polarized-extension}
+ 0\longrightarrow\bar A_L^\sharp
+ \longrightarrow\bar M_L
+ \longrightarrow\bar B_L{}_{\fr}
+ \longrightarrow0.
+\end{equation}
+After choosing an integral splitting, its arithmetic class may be represented by
+\begin{equation}\label{eq:Tclass}
+ [T_L]\in
+ \frac{\operatorname{Hom}_{\mathbb R}
+ (B_L{}_{\fr,\mathbb R},A_L^\sharp{}_{\mathbb R})}
+ {\operatorname{Hom}_{\mathbb Z}(B_L{}_{\fr},A_L^\sharp)},
+\end{equation}
+and its norm has the form
+\begin{equation}\label{eq:extension-norm}
+ \|(a,b)\|_{M_L}^2=\|a-T_Lb\|_{A_L^\sharp}^2+\|b\|_{B_L}^2.
+\end{equation}
+Equations \eqref{eq:polarized-extension}--\eqref{eq:extension-norm} describe the
+required output; they are not asserted to follow canonically from
+\eqref{eq:middle-extension}.
+
+\begin{proposition}[What Bost proves once the polarization exists]\label{thm:middle}
+\CITED{} Suppose a compatible extension \eqref{eq:polarized-extension} has been
+constructed, and define
+\begin{equation}\label{eq:h1}
+ h^1_\theta(T_L):=\log\#B_L{}_{\tor}
+ +\log\sum_{m\in M_L}e^{-\pi\|m\|_{M_L}^2}.
+\end{equation}
+Then
+\begin{equation}\label{eq:middle-bounds}
+ \boxed{\quad h^1_-(X,\bar L)\le h^1_\theta(T_L)
+ \le h^1_+(X,\bar L).\quad}
+\end{equation}
+Moreover
+\begin{equation}\label{eq:epsilon}
+ \varepsilon_\theta(T_L):=h^1_+(X,\bar L)-h^1_\theta(T_L)\ge0,
+\end{equation}
+with equality if and only if \eqref{eq:polarized-extension} is integrally
+orthogonally split.
+\end{proposition}
+
+\begin{proof}
+The upper bound and equality criterion are Bost's subadditivity theorem for
+\eqref{eq:polarized-extension}.  For the lower bound, the $b=0$ slice of the theta
+series of $M_L$ is the theta series of $A_L^\sharp$; all other summands are positive.
+Add the independent factor $\log\#B_L{}_{\tor}$.
+\end{proof}
+
+Thus the user-permitted middle output is the unconditional lower endpoint
+\begin{equation}\label{eq:lower-h1}
+ \boxed{\quad \underline h^1_\theta(X,\bar L):=h^1_-(X,\bar L).\quad}
+\end{equation}
+It is a rigorous lower bound for every middle value arising from a Bost-admissible
+polarization.  V66's expression $p^1(A_L)+p^0(B_L)$ is the upper endpoint $h^1_+$,
+not a generally established exact value.
+
+After the outer values have been defined, Theorem~\ref{thm:reversal} may be used to
+prove the outer Serre relations
+\begin{equation}\label{eq:numerical-serre}
+ h^0_\theta(L)=h^2_\theta(L^!),\qquad
+ h^2_\theta(L)=h^0_\theta(L^!),
+\end{equation}
+with the codifferent and torsion normalizations.  The split endpoint $h^1_+$ is also
+Serre-invariant.  Self-duality of an exact middle theta value remains conditional on a
+duality-compatible construction of \eqref{eq:polarized-extension}.  In every case,
+\eqref{eq:numerical-serre} is a theorem about independently defined outer objects, not
+a definition of $h^2$.
+
+\section{Analytic torsion from the same heat contraction}
+
+On the positive Dolbeault spectrum, choose singular vectors with
+$\bar\partial e_j=\sqrt{\lambda_j}f_j$.  At spectral cutoff $R$, contraction of this
+acyclic pair changes the determinant norm by
+\begin{equation}\label{eq:JR}
+ J_R(\bar L)=\prod_{0<\lambda_j\le R}\lambda_j^{-1/2}.
+\end{equation}
+With the convention used in Deligne's determinant formula and in the supplied
+arithmetic-surface application, set
+\begin{equation}\label{eq:Jinf}
+ J_\infty(\bar L)=(\Det{}'\Box^0_L)^{-1/2},\qquad
+ \tau_Q(\bar L):=-\log J_\infty(\bar L)
+ =\frac12\log\Det{}'\Box^0_L,
+\end{equation}
+summed with the usual real/complex-place weights.  Equivalently,
+\begin{equation}\label{eq:zeta}
+ \log\Det{}'\Box^0_L
+ =-\left.\frac{d}{ds}\right|_{s=0}
+ \frac1{\Gamma(s)}\int_0^\infty t^{s-1}
+ \bigl(\Tr e^{-t\Box^0_L}-\dim\ker\Box^0_L\bigr)\,dt,
+\end{equation}
+with meromorphic continuation.  Formula \eqref{eq:zeta} shows that torsion is the
+renormalized Jacobian of the positive modes of the same heat deformation that produces
+the harmonic theta sector.
+
+At a finite spectral cutoff this is one finite-dimensional distribution calculation.
+The Dolbeault complex decomposes into its harmonic part and acyclic pairs
+$e_j\mapsto\sqrt{\lambda_j}f_j$.  Fourier transformation of the harmonic Dirac combs
+is \eqref{eq:poisson-comb}; Gaussian elimination of the acyclic pairs contributes
+\eqref{eq:JR}.  Passing to the limit keeps the former as the Price theta values and
+zeta-regularizes the latter as \eqref{eq:Jinf}.  Thus Poisson summation, the Serre
+transpose, and analytic torsion are three faces of the same cutoff heat distribution,
+even though a global Schwartz space on the full two-dimensional adelic object has not
+been constructed.
+
+Let $\lambda_{L^2}(P_L)$ be the determinant of cohomology with its harmonic $L^2$
+metric and $\lambda_Q(P_L)$ the same algebraic line with its Quillen metric.  Fix signs
+by the identity
+\begin{equation}\label{eq:tau-definition}
+ \widehat{\deg}\lambda_Q(P_L)
+ =\widehat{\deg}\lambda_{L^2}(P_L)+\tau_Q(\bar L).
+\end{equation}
+
+\begin{theorem}[Corrected determinant ledger]\label{thm:ledger}
+\DONE{} The unconditional packet of Definition~\ref{def:values} satisfies
+\begin{equation}\label{eq:l2-ledger}
+ \boxed{\quad
+ h^0_\theta-h^1_++h^2_\theta
+ =\widehat{\deg}\lambda_{L^2}(P_L).
+ \quad}
+\end{equation}
+Consequently,
+\begin{equation}\label{eq:q-ledger}
+ \boxed{\quad
+ h^0_\theta-h^1_++h^2_\theta+\tau_Q
+ =\widehat{\deg}\lambda_Q(P_L).
+ \quad}
+\end{equation}
+If a polarized middle value \eqref{eq:h1} is available, the equivalent refinement is
+\begin{equation}\label{eq:conditional-ledger}
+ h^0_\theta-h^1_\theta(T_L)+h^2_\theta
+ -\varepsilon_\theta(T_L)+\tau_Q
+ =\widehat{\deg}\lambda_Q(P_L).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+The left side of \eqref{eq:l2-ledger} equals
+\[
+ [p^0(A_L)-p^1(A_L)]-[p^0(B_L)-p^1(B_L)].
+\]
+Apply the one-dimensional Poisson identity \eqref{eq:price-rr} to $A_L$ and $B_L$,
+including the determinant trivializations of their torsion.  This is exactly the
+arithmetic degree of
+$\det A_L\otimes(\det B_L)^{-1}$ with its $L^2$ metric.  Equation
+\eqref{eq:q-ledger} follows from \eqref{eq:tau-definition}, and
+\eqref{eq:conditional-ledger} follows from \eqref{eq:epsilon}.
+\end{proof}
+
+When a middle polarization exists, its extension defect and analytic torsion play
+different roles.  The former measures failure of the two harmonic faces to split; the
+latter measures elimination of the nonzero Dolbeault modes.  Neither may be
+redistributed arbitrarily among the degreewise values.
+
+\begin{corollary}[Application-ready one-sided Riemann--Roch]\label{cor:onesided}
+\DONE{} The computable lower bound \eqref{eq:lower-h1} gives
+\begin{equation}\label{eq:onesided}
+ \boxed{\quad
+ \widehat{\deg}\lambda_Q(P_L)
+ \le h^0_\theta(X,\bar L)-\underline h^1_\theta(X,\bar L)
+      +h^2_\theta(X,\bar L)+\tau_Q(\bar L).
+ \quad}
+\end{equation}
+\end{corollary}
+
+Indeed, \eqref{eq:h1plus} gives $h^1_+\ge\underline h^1_\theta$; substitute this in
+\eqref{eq:q-ledger}.  This is the precise way in which a lower middle endpoint feeds
+an arithmetic upper bound without assuming that the missing polarization has already
+been constructed.
+
+\section{Boundary tests}
+
+\subsection{Relative dimension zero}
+
+If the relative complex has only $q=0$, \eqref{eq:iterated-complex} reduces to the
+one-dimensional arithmetic adelic complex.  There are only two values,
+\[
+ h^0=p^0(M),\qquad h^1=p^1(M),
+\]
+and \eqref{eq:price-rr} is exactly Poisson--Riemann--Roch.  There is no residual
+surface correction.
+
+\subsection{The ample and anti-ample corners}
+
+If $B_L=0$, then $h^1_-=h^1_+=p^1(A_L)$; the middle value is exact and
+\begin{equation}\label{eq:ample-corner}
+ (h^0,h^1,h^2)=(p^0(A_L),p^1(A_L),0).
+\end{equation}
+If $A_L=0$, the group extension has no compact kernel, so it is again unambiguous and
+\begin{equation}\label{eq:antiample-corner}
+ (h^0,h^1,h^2)=(0,p^0(B_L),p^1(B_L)),
+\end{equation}
+with no extension defect.  For pure vertical torsion $B_L=T$ the values are
+$(0,\log\#T,0)$.
+
+\subsection{Insertion}
+
+For a regular horizontal divisor $P$, the triangle
+\[
+ L\longrightarrow L(P)\longrightarrow L(P)|_P\longrightarrow L[1]
+\]
+induces a morphism of the presented iterated adelic complexes.  Deligne's determinant
+formalism and the Quillen anomaly give a rigorous line-valued insertion identity.  A
+scalar theta identity would additionally have to construct and transport the missing
+polarizations \eqref{eq:polarized-extension}; if they exist, Bost's defect is the
+correction omitted by a termwise-additive formula.  The supplied
+Jorgenson--Wentworth formulas control the archimedean determinant/Green factor, but do
+not construct those polarizations.  Thus determinant insertion is established;
+scalar degreewise insertion remains open.
+
+\section{Arithmetic ampleness: a complete application}\label{sec:ample}
+
+Let $\bar A$ be an arithmetically ample Hermitian line bundle on $X$ in Zhang's sense,
+and put $L_n=A^{\otimes n}$.  For $n\gg0$, relative Serre vanishing gives
+$B_{L_n}=0$ algebraically.  Hence \eqref{eq:ample-corner} applies and the middle
+extension issue disappears.  In this subsection $h^1_\theta$ denotes the common value
+$h^1_-=h^1_+$.
+
+\begin{theorem}[$L^2$ heat-theta Hilbert--Samuel and Kodaira]\label{thm:ample}
+\CITED{} from Bost--Zhang and the standard $L^2$/sup comparison.  There exists
+$\kappa>0$ such that
+\begin{align}
+ h^0_\theta(X,\bar A^{\otimes n})
+ &=\frac{\widehat c_1(\bar A)^2}{2}n^2+o(n^2),\label{eq:ample-h0}\\
+ 0\le h^1_\theta(X,\bar A^{\otimes n})
+ &\le\exp(-\exp(\kappa n)),\label{eq:ample-h1}\\
+ h^2_\theta(X,\bar A^{\otimes n})&=0.\label{eq:ample-h2}
+\end{align}
+\end{theorem}
+
+\begin{proof}[Proof with the imported inputs displayed]
+Zhang's arithmetic ampleness theorem gives, for $n\gg0$, a basis of
+$H^0(X,A^n)$ whose sup norms are at most $e^{-\eta n}$.  Since the volume of each
+compact fibre is fixed, the $L^2$ norm is bounded by a constant times the sup norm.
+Thus the last successive minimum of the $L^2$ section lattice is exponentially small.
+Bost's transference estimate then gives the double-exponential upper bound
+\eqref{eq:ample-h1} for the dual theta mass.
+
+The $L^2$ arithmetic Hilbert--Samuel theorem gives
+\[
+ \widehat{\deg}H^0(X,A^n)_{L^2}
+ =\frac12\widehat c_1(\bar A)^2n^2+o(n^2).
+\]
+Apply Poisson--Riemann--Roch
+$p^0=p^1+\widehat{\deg}$ and use \eqref{eq:ample-h1} to obtain
+\eqref{eq:ample-h0}.  Relative Serre vanishing gives \eqref{eq:ample-h2}; since
+$B=0$, there is no middle polarization or extension defect to choose.
+\end{proof}
+
+This is a concrete arithmetic consumer of the heat-theta normalization.  Bost's
+comparison between theta mass and lattice-point counting, together with Zhang's small
+basis, gives nonzero strictly small sections.  Analytic torsion remains visible through
+\eqref{eq:q-ledger}; its high-power asymptotic is a lower-order term than $n^2$ and is
+not used to define any $h^i$.
+
+\section{Established arithmetic consumers and the BMY wall}\label{sec:apps}
+
+\subsection{Successive minima and \texorpdfstring{$\widehat\omega^2$}{omega squared}}
+
+Let $g\ge2$ and let $\lambda_1,\ldots,\lambda_g$ be the $L^2$ successive minima of
+$f_*\omega_{X/S}$.  Wei He's Theorem~3.5 proves an explicit estimate of the form
+\begin{equation}\label{eq:he}
+ (\omega_{X/S},\omega_{X/S})
+ \le12[K:\mathbb Q]\sum_{j=1}^g(-\log\lambda_j)+C_{\rm He}(g,K).
+\end{equation}
+Its proof uses arithmetic Noether, Minkowski's second theorem, and Wilms's lower bound
+for Faltings's delta invariant.  Although He's numerical $h^2$ is defined by the
+Serre-dual bundle and is therefore inadmissible here, the proof of \eqref{eq:he} can be
+read entirely on the determinant line.  Equation \eqref{eq:q-ledger} supplies that
+determinant ledger without using duality to define the top degree.  Thus
+\eqref{eq:he} is a valid consumer of the repaired foundation, but it is not a new
+consequence of the present manuscript.
+
+\subsection{The hyperelliptic discriminant consumer}
+
+Kausz proves the following concrete arithmetic inequality.  For a minimal regular
+arithmetic surface with smooth hyperelliptic generic fibre of genus $g\ge2$, good
+reduction above $2$, and semistable reduction elsewhere, and for every $\epsilon>0$,
+\begin{equation}\label{eq:kausz}
+ (\omega_{X/S},\omega_{X/S})
+ \le\left(\frac{3(g^2+\epsilon)}{2g+1}-1\right)
+ \left(\sum_{\mathfrak p}\delta_{\mathfrak p}\log N\mathfrak p
+       +\sum_{\sigma:K\hookrightarrow\mathbb C}\delta(X_\sigma)\right)
+ +c'(g,\epsilon,\|\cdot\|_{\rm mod})[K:\mathbb Q].
+\end{equation}
+This is Corollary~7.8 of the supplied paper, with its stated metric and reduction
+hypotheses.  It is exactly the application shape Parshin sought.  Deligne's determinant
+identity is the bridge from Kausz's discriminant section to
+$\widehat\omega^2$.
+
+If the chosen metrized dualizing bundle is additionally arithmetically ample, then
+Theorem~\ref{thm:ample} rewrites the left side of \eqref{eq:kausz} as
+\begin{equation}\label{eq:kausz-heat}
+ \lim_{n\to\infty}\frac{2}{n^2}
+ h^0_\theta(X,\bar\omega^{\otimes n}).
+\end{equation}
+Equations \eqref{eq:kausz}--\eqref{eq:kausz-heat} give a rigorous heat-theta
+reformulation of Kausz's arithmetic application under that extra ampleness hypothesis.
+They do not improve Kausz's coefficient or hypotheses.
+
+\subsection{Why this still does not prove arithmetic BMY}
+
+For $L=\mathcal O_X$, the certified bound \eqref{eq:lower-h1} becomes
+\[
+ \underline h^1_\theta
+ =p^1(\OK)+\log\#H^1(X,\mathcal O_X)_{\tor}.
+\]
+Nothing presently proves that this grows with the conductor or discriminant of $X$.
+Consequently \eqref{eq:onesided} gives a valid inequality but not a new BMY/Szpiro
+estimate.  The missing application theorem is quantitative, not categorical: one must
+first construct a canonical polarized extension
+\eqref{eq:polarized-extension} for $L=\mathcal O_X$ in a tractable class and then
+bound its theta mass from below in terms of bad reduction.
+
+The nodal heat analysis of iterations 60--63 remains relevant only to the
+archimedean part of this task.  Wentworth and Faltings show that degeneration produces
+graph, logarithmic, and sometimes log--log terms in Green functions and determinants.
+Those results can control $\tau_Q$ and the Hodge metric near the boundary.  They do not
+by themselves construct the finite-place component of the polarization
+\eqref{eq:polarized-extension}.  Therefore they are application modules, not the
+definition of the cohomology theory.
+
+\section{The two focused remaining problems}
+
+\begin{problem}[Adelic Fubini/heat comparison]\label{prob:comparison}
+\OPEN{} Construct a natural comparison, in a virtual-measure or determinant-line
+category,
+\begin{equation}\label{eq:fubini}
+ \operatorname{Tot}\A_S^\bullet(Rf_*L)
+ \longrightarrow \A_{X,\mathrm{ar}}^\bullet(L),
+\end{equation}
+and prove that it is a topological quasi-isomorphism compatible with:
+\begin{enumerate}[label=(\roman*),leftmargin=2em]
+\item Morrow's horizontal and vertical residue reciprocity;
+\item Serre's Fr\'echet/current transpose at infinity;
+\item the heat smoothing operators and their nuclear topology;
+\item virtual Haar-measure lines and zeta determinant normalization;
+\item a self-dual Gaussian polarization of the middle extension, with
+\eqref{eq:polarized-extension} as its finite-dimensional shadow.
+\end{enumerate}
+\end{problem}
+
+This is the correct descendant of v66's ind--pro limit problem.  It compares two
+already defined cohomological constructions.  It is not needed for
+Theorem~\ref{thm:ample}, Corollary~\ref{cor:onesided}, or the determinant-level
+applications \eqref{eq:he} and \eqref{eq:kausz}.
+
+\begin{problem}[Polarization and conductor-sensitive middle bound]\label{prob:conductor}
+\OPEN{} In a first tractable class---semistable hyperelliptic surfaces or genus two---
+construct \eqref{eq:polarized-extension} from residue and Green data, prove its
+compatibility with the Serre--Poisson transpose, and estimate Bost's Fourier series for
+the resulting $T_L$.  The resulting lower bound for $h^1_\theta(T_L)$ should be strong
+enough that \eqref{eq:conditional-ledger}, combined with Noether, improves an existing
+height--conductor inequality.  It must display all finite conductor, archimedean delta,
+and base-discriminant terms and be tested against Kausz's examples and Faltings's
+degeneration formula.
+\end{problem}
+
+The tractable-class portion of Problem~\ref{prob:conductor} is the next
+application-facing theorem; the global comparison in Problem~\ref{prob:comparison}
+can follow later.  Once the polarization has been constructed, the explicit formula
+\begin{equation}\label{eq:bost-fourier}
+ \sum_{(a,b)\in A^\sharp\times B_{\fr}}
+ e^{-\pi(\|a-T_Lb\|^2+\|b\|^2)}
+\end{equation}
+turns it into a concrete harmonic-analysis problem once $T_L$ is expressed through
+Green/residue data.
+
+\section{Status ledger}
+
+\begin{center}\small
+\begin{tabularx}{\textwidth}{@{}p{0.34\textwidth}p{0.18\textwidth}X@{}}
+\toprule
+Item & Status & Reason \\
+\midrule
+$P_L=Rf_*L$ of amplitude $[0,1]$ & \CITED & Proper perfect direct image. \\
+Iterated $2\times2$ group complex & \DONE & One-dimensional arithmetic adelic
+complex applied termwise to a strict presentation of $P_L$. \\
+Independent total degrees $0,1,2$ & \DONE & Presentation-level hypercohomology of
+\eqref{eq:iterated-complex}. \\
+Top group and outer value before duality & \DONE & Equations \eqref{eq:outer2} and
+\eqref{eq:h2}. \\
+Serre current transpose and compact-fibre closed range & \CITED & Serre 1955. \\
+Heat contraction and zeta Jacobian & \DONE & Spectral theorem and zeta determinant. \\
+Combined group-level degree reversal & \PARTIAL & Base Poisson plus Serre transpose;
+the joint topology and full two-dimensional adelic comparison remain open. \\
+Canonical polarized middle row & \OPEN & The locally compact middle extension does not
+automatically give \eqref{eq:polarized-extension}. \\
+Unconditional middle endpoints & \DONE & Equations \eqref{eq:h1minus}--\eqref{eq:h1plus}. \\
+Bost bounds for a polarized middle row & \CITED & Proposition~\ref{thm:middle},
+conditional on \eqref{eq:polarized-extension}. \\
+Corrected Quillen ledger & \DONE & Equation \eqref{eq:q-ledger}, using $h^1_+$. \\
+Ample-power heat-theta theorem & \CITED & Bost--Zhang plus $L^2$/sup comparison. \\
+Successive-minima and hyperelliptic applications & established externally & He,
+Wilms, and Kausz. \\
+New arithmetic BMY/Szpiro theorem & \OPEN & Requires
+Problem~\ref{prob:conductor}. \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\section{Conclusion}
+
+Iteration 67 removes two overclaims.  Poisson point/wrapped evaluations are not
+promoted to cochain degrees, and the locally compact middle extension is not silently
+replaced by a finite Hermitian lattice.  The genuine base adelic complex supplies one
+group-level direction, $Rf_*L$ supplies the other, and Serre's current complex with the
+heat semigroup realizes the archimedean factor.  Degree two exists before duality;
+analytic torsion is the positive-mode Jacobian of the same cutoff distribution.
+
+The unconditional numerical output is
+\[
+ h^0=p^0(A),\qquad h^2=p^1(B_{\fr}),\qquad
+ h^1_-=p^1(A)+\log\#B_{\tor},\qquad
+ h^1_+=p^1(A)+p^0(B).
+\]
+The exact determinant ledger uses the split endpoint,
+\[
+ h^0-h^1_++h^2+\tau_Q=\widehat{\deg}\lambda_Q,
+\]
+and the lower endpoint yields the application-ready one-sided inequality
+\eqref{eq:onesided}.  If a compatible middle polarization is later constructed, Bost
+places its theta value between these endpoints and supplies the nonnegative extension
+defect.
+
+The ample-power theorem is complete because $B=0$ and the two endpoints coincide.  It
+gives an actual arithmetic heat-theta application: Hilbert--Samuel growth,
+double-exponential Kodaira decay, and strictly small sections.  General BMY remains
+open for an exact reason: no theorem yet constructs a finite-place-compatible middle
+polarization and turns bad reduction into a strong lower bound for its heat mass.  That
+tractable-class problem is the next arithmetic target; the global two-dimensional
+adelic comparison can proceed in parallel.
+
+\begin{thebibliography}{99}
+
+\bibitem{BGS}
+J.-M. Bismut, H. Gillet, and C. Soul\'e,
+\emph{Analytic torsion and holomorphic determinant bundles I--III},
+Comm. Math. Phys. \textbf{115} (1988), 49--78, 79--126, 301--351.
+
+\bibitem{Bost}
+J.-B. Bost,
+\emph{Theta invariants of Euclidean lattices and infinite-dimensional Hermitian vector
+bundles over arithmetic curves}, arXiv:1512.08946.
+
+\bibitem{Deligne}
+P. Deligne,
+\emph{Le d\'eterminant de la cohomologie},
+Contemp. Math. \textbf{67} (1987), 93--177.
+
+\bibitem{FaltingsDeg}
+G. Faltings,
+\emph{Arakelov geometry on degenerating curves},
+J. Reine Angew. Math. \textbf{771} (2021), 65--84.
+
+\bibitem{He}
+W. He,
+\emph{Numerical cohomology for arithmetic surfaces and applications},
+arXiv:2512.01811v2.
+
+\bibitem{Kausz}
+I. Kausz,
+\emph{A discriminant and an upper bound for $\omega^2$ for hyperelliptic arithmetic
+surfaces}, Compos. Math. \textbf{115} (1999), 37--69.
+
+\bibitem{Morrow}
+M. Morrow,
+\emph{Grothendieck's trace map for arithmetic surfaces via residues and higher adeles},
+Algebra Number Theory \textbf{6} (2012), 1503--1536; arXiv:1101.1883.
+
+\bibitem{Osipov}
+D. V. Osipov,
+\emph{Arithmetic surfaces and adelic quotient groups},
+Izv. Math. \textbf{82} (2018), 817--836; arXiv:1801.02282.
+
+\bibitem{Serre}
+J.-P. Serre,
+\emph{Un th\'eor\`eme de dualit\'e},
+Comment. Math. Helv. \textbf{29} (1955), 9--26.
+
+\bibitem{SugaharaWeng}
+K. Sugahara and L. Weng,
+\emph{Arithmetic cohomology groups}, arXiv:1507.06074;
+\emph{$H^1_{\rm ar}$ for arithmetic surface is finite}, arXiv:1603.02353.
+
+\bibitem{Wentworth}
+R. Wentworth,
+\emph{Precise constants in bosonization formulas on Riemann surfaces II},
+Comm. Anal. Geom. \textbf{20} (2012), 455--499.
+
+\bibitem{Wilms}
+R. Wilms,
+\emph{The delta invariant in Arakelov geometry}, Ph.D. thesis, Bonn, 2016.
+
+\bibitem{Zhang}
+S. Zhang,
+\emph{Positive line bundles on arithmetic varieties},
+J. Amer. Math. Soc. \textbf{8} (1995), 187--221.
+
+\end{thebibliography}
+
+\end{document}
