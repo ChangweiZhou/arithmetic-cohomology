@@ -1,0 +1,66 @@
+import RequestProject.RelativeCanonical.GeometricComplexPointSection
+import Mathlib.CategoryTheory.Adjunction.Mates
+noncomputable section
+set_option autoImplicit false
+open AlgebraicGeometry CategoryTheory Opposite
+namespace ArithCoh.RelativeCanonical
+variable {X Y Z : Scheme.{0}} (f : X ⟶ Y) (g : Y ⟶ Z) (F : Z.Modules)
+
+theorem root_pullbackComp_unit_section (W : Z.Opens) (s : Γ(F,W)) :
+    ((Scheme.Modules.pullbackComp f g).hom.app F).app ((f ≫ g) ⁻¹ᵁ W)
+      (((Scheme.Modules.pullbackPushforwardAdjunction f).unit.app
+        ((Scheme.Modules.pullback g).obj F)).app (g ⁻¹ᵁ W)
+          (((Scheme.Modules.pullbackPushforwardAdjunction g).unit.app F).app W s)) =
+    ((Scheme.Modules.pullbackPushforwardAdjunction (f ≫ g)).unit.app F).app W s := by
+  have hu := unit_conjugateEquiv
+    ((Scheme.Modules.pullbackPushforwardAdjunction g).comp (Scheme.Modules.pullbackPushforwardAdjunction f))
+    (Scheme.Modules.pullbackPushforwardAdjunction (f ≫ g))
+    (Scheme.Modules.pullbackComp f g).inv F
+  rw [Scheme.Modules.conjugateEquiv_pullbackComp_inv] at hu
+  have hv := congrArg (fun α => α ≫ (Scheme.Modules.pushforward (f ≫ g)).map
+    ((Scheme.Modules.pullbackComp f g).hom.app F)) hu
+  simp only [Category.assoc,← Functor.map_comp,Iso.inv_hom_id_app,Functor.map_id,Category.comp_id] at hv
+  rw [Adjunction.comp_unit_app] at hv
+  have he := ConcreteCategory.congr_hom (congrArg (fun α => α.app W) hv) s
+  exact he
+
+#print axioms root_pullbackComp_unit_section
+
+variable {A B : Scheme.{0}} (f : B ⟶ A) (F : A.Modules)
+  (p : Spec (CommRingCat.of ℂ) ⟶ B)
+
+theorem root_pointSection_pullbackComp (W : A.Opens) (U : B.Opens)
+    (hU : U ≤ f ⁻¹ᵁ W) (hpU : Set.range p ⊆ (U : Set B)) (β : Γ(F,W)) :
+    ((moduleSpecΓFunctor (R := CommRingCat.of ℂ)).mapIso ((Scheme.Modules.pullbackComp p f).app F)).hom
+      (geometricComplexPointSection ((Scheme.Modules.pullback f).obj F) p U hpU
+        (((Scheme.Modules.pullback f).obj F).presheaf.map (homOfLE hU).op
+          (((Scheme.Modules.pullbackPushforwardAdjunction f).unit.app F).app W β))) =
+      geometricComplexPointSection F (p ≫ f) W
+        (by rintro _ ⟨x,rfl⟩; exact hU (hpU ⟨x,rfl⟩)) β := by
+  rw [geometricComplexPointSection_restrict]
+  let e := (Scheme.Modules.pullbackComp p f).hom.app F
+  let hp : ⊤ ≤ p ⁻¹ᵁ (f ⁻¹ᵁ W) := by
+    intro x _
+    exact hU (hpU ⟨x,rfl⟩)
+  let b := (((Scheme.Modules.pullbackPushforwardAdjunction p).unit.app
+      ((Scheme.Modules.pullback f).obj F)).app (f ⁻¹ᵁ W)
+        (((Scheme.Modules.pullbackPushforwardAdjunction f).unit.app F).app W β))
+  have hn := ConcreteCategory.congr_hom
+    ((Scheme.Modules.Hom.mapPresheaf e).naturality (homOfLE hp).op) b
+  dsimp only [geometricComplexPointSection]
+  change e.app ⊤
+    (((Scheme.Modules.pullback p).obj ((Scheme.Modules.pullback f).obj F)).presheaf.map
+      (homOfLE hp).op b) = _
+  change e.app ⊤
+    (((Scheme.Modules.pullback p).obj ((Scheme.Modules.pullback f).obj F)).presheaf.map
+      (homOfLE hp).op b) =
+    ((Scheme.Modules.pullback (p ≫ f)).obj F).presheaf.map (homOfLE hp).op
+      (e.app (p ⁻¹ᵁ (f ⁻¹ᵁ W)) b) at hn
+  rw [hn]
+  dsimp only [e,b]
+  exact congrArg (fun s => ((Scheme.Modules.pullback (p ≫ f)).obj F).presheaf.map
+    (homOfLE hp).op s) (root_pullbackComp_unit_section p f F W β)
+
+#print axioms root_pointSection_pullbackComp
+
+end ArithCoh.RelativeCanonical

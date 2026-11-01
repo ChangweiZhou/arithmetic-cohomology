@@ -1,0 +1,60 @@
+{
+  "upstream_commit": "5204d7c0fbc4143e9d1b5122273ab40ec4fa80bc",
+  "lean_toolchain": "leanprover/lean4:v4.28.0",
+  "lean_toolchain_sha256": "db7bb24b756d745bbde83fe92718b51bd3625dae3701ba0f598d0eedcd3f3028",
+  "lake_manifest_sha256": "116c6ef00aa899fb38c08c5e4c92c0e434d0e7f9d574fcb5d4d42cc90ffb07cb",
+  "command": [
+    "lake",
+    "env",
+    "lean",
+    "-j1",
+    "-o",
+    "<module>.olean",
+    "<source>"
+  ],
+  "resource_limits": "Lean defaults; no -D overrides",
+  "source_gate": "source-gate.json",
+  "importing_audit": {
+    "exit_code": 0,
+    "audit_source": "ResidueDualityAudit.lean",
+    "log": "ResidueDualityAudit.log",
+    "gate": "axiom-gate.json",
+    "expected_receipts": 11,
+    "all_standard_axioms": true
+  },
+  "scope": "Tate assembly with explicit hF; geometric residue duality and final RR open",
+  "sources": [
+    {
+      "module": "FaltingsRRResidueDualityLattice",
+      "source": "rr/FaltingsRRResidueDualityLattice.lean",
+      "source_sha256": "c35cfbfca0d76a3c790726b48abc0c0603aecbe7f549664d97bb89611e623084",
+      "producer_exit_code": 0,
+      "producer_log": "FaltingsRRResidueDualityLattice.log",
+      "upstream_exact": true
+    },
+    {
+      "module": "FaltingsRRResidueDualityDelta",
+      "source": "rr/FaltingsRRResidueDualityDelta.lean",
+      "source_sha256": "71bfbc8a06c7c4f14bdf548fc0f507d2f2909c456c4f6a22d936590770ade33e",
+      "producer_exit_code": 0,
+      "producer_log": "FaltingsRRResidueDualityDelta.log",
+      "upstream_exact": true
+    },
+    {
+      "module": "FaltingsRRResidueDualityIdempotent",
+      "source": "rr/FaltingsRRResidueDualityIdempotent.lean",
+      "source_sha256": "a3e51fe57f73fbfcaf28650ca91df7569cc916de2e0fd9a383c33f87ee302205",
+      "producer_exit_code": 0,
+      "producer_log": "FaltingsRRResidueDualityIdempotent.log",
+      "upstream_exact": true
+    },
+    {
+      "module": "FaltingsRRResidueDualityTate",
+      "source": "rr/FaltingsRRResidueDualityTate.lean",
+      "source_sha256": "f54095f8a60bfac5b0f8657948087371b4449f700d2eb3cc0a34a6ce32e44483",
+      "producer_exit_code": 0,
+      "producer_log": "FaltingsRRResidueDualityTate.log",
+      "upstream_exact": false
+    }
+  ]
+}

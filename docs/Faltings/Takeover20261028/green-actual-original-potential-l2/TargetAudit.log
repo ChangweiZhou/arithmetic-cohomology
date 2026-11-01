@@ -1,0 +1,37 @@
+'ArithCoh.Faltings.RiemannRochConstruction.actualGreenConstructedCutoff_memLp_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Faltings.RiemannRochConstruction.actualGreenGlobalCutoff_memLp_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Faltings.RiemannRochConstruction.actualGreenNormalizedPotential_memLp_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Faltings.TakeoverGreenL2Audit.literalCutoffCertificate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Faltings.TakeoverGreenL2Audit.literalGlobalCertificate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Faltings.TakeoverGreenL2Audit.literalNormalizedCertificate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@actualGreenGlobalCutoff_memLp_two : ∀ {K : Type} [inst : Field K] [inst_1 : NumberField K]
+  (C : LCIProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : SmoothOfRelativeDimension 1 (genericFibreMap C.toProjectiveFlatRelativeCurve))
+  (P :
+    ComplexFibreFiniteFramePartition C.toProjectiveFlatRelativeCurve σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf))
+  (A : ComplexFibreSmoothAreaDensity C.toProjectiveFlatRelativeCurve σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf))
+  (q : ComplexRationalPoint C.toProjectiveFlatRelativeCurve σ),
+  MemLp (complexFibreGlobalCutoffNegLog C.toProjectiveFlatRelativeCurve σ hSmooth q) 2
+    (complexFibreGlobalAreaMeasure C.toProjectiveFlatRelativeCurve σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf) P A)
+@actualGreenNormalizedPotential_memLp_two : ∀ {K : Type} [inst : Field K] [inst_1 : NumberField K]
+  (C : LCIProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : SmoothOfRelativeDimension 1 (genericFibreMap C.toProjectiveFlatRelativeCurve))
+  (P :
+    ComplexFibreFiniteFramePartition C.toProjectiveFlatRelativeCurve σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf))
+  (A : ComplexFibreSmoothAreaDensity C.toProjectiveFlatRelativeCurve σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf))
+  (hConnected : PreconnectedSpace (ComplexRationalPoint C.toProjectiveFlatRelativeCurve σ))
+  (q : ComplexRationalPoint C.toProjectiveFlatRelativeCurve σ),
+  MemLp (complexFibreNormalizedLogPotential C.toProjectiveFlatRelativeCurve σ hSmooth P A hConnected q) 2
+    (complexFibreGlobalAreaMeasure C.toProjectiveFlatRelativeCurve σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf) P A)
