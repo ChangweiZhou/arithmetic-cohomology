@@ -1,9 +1,6 @@
 module
 
 public import RequestProject.Mumford.NodeCotangentDefect
-public import Mathlib.RingTheory.Localization.Away.Basic
-public import Mathlib.RingTheory.Etale.Kaehler
-public import Mathlib.RingTheory.Flat.Equalizer
 
 /-!
 # The intrinsic differential presentation and residue of a plane hypersurface
