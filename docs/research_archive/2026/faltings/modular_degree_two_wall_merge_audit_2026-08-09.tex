@@ -1,0 +1,996 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=0.90in]{geometry}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,longtable,array,tabularx}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!55!black,
+  urlcolor=blue!55!black,
+  citecolor=blue!55!black,
+  pdftitle={Two-Wall Merge Audit for the Direct Faltings Modular-Degree Program},
+  pdfauthor={Arithmetic cohomology project}
+}
+\setlist{nosep,leftmargin=*}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.52em}
+\renewcommand{\arraystretch}{1.14}
+\pagestyle{fancy}
+\fancyhf{}
+\setlength{\headheight}{14pt}
+\lhead{Direct Faltings modular-degree program}
+\rhead{Two-wall merge audit --- 9 August 2026}
+\cfoot{\thepage\ of \pageref{LastPage}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{problem}[theorem]{Residual problem}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{warning}[theorem]{Warning}
+
+\newcommand{\merge}{\textcolor{blue!65!black}{\textbf{MERGE}}}
+\newcommand{\checked}{\textcolor{teal!65!black}{\textbf{CHECKED}}}
+\newcommand{\conditional}{\textcolor{orange!85!black}{\textbf{CONDITIONAL}}}
+\newcommand{\openstatus}{\textcolor{red!68!black}{\textbf{OPEN}}}
+\newcommand{\retired}{\textcolor{gray!75!black}{\textbf{RETIRED}}}
+\newcommand{\downgrade}{\textcolor{violet!72!black}{\textbf{DOWNGRADE}}}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\wh}[1]{\widehat{#1}}
+\newcommand{\NT}{\mathrm{NT}}
+\newcommand{\BB}{\mathrm{BB}}
+\newcommand{\Sp}{\mathrm{Sp}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\CH}{\operatorname{CH}}
+\newcommand{\Div}{\operatorname{Div}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\vol}{\operatorname{vol}}
+
+\title{\textbf{Two-Wall Merge Audit}\\[0.3em]
+\large Post-attack consolidation for the direct Faltings modular-degree program}
+\author{Arithmetic cohomology project}
+\date{9 August 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This memorandum audits the three-pass upper- and lower-wall attacks launched
+from the self-contained briefs of 8 August 2026, and determines what may be
+merged into the direct Faltings modular-degree program after the independent
+re-audit through Iteration 259.  The answer is a strict partial merge.
+
+On the lower side, the finite cycle-to-point obstruction is removed.  After
+cutting the elliptic correspondence by the degree-one Chow--K\"unneth
+projector, permutation symmetry and the Koszul sign put the repeated projected
+Gross--Schoen cycle in the Tate-line summand
+$\bigwedge^2H^1(E)=\Q(-1)$ already in rational Chow.  Poincar\'e evaluation
+has an explicit inverse there.  In the Faltings--Hriljac exterior-product
+height convention, the intrinsic cycle height equals the N\'eron--Tate height
+of the contracted point.  The comparison with the coefficient-field-valued
+automorphic pairing, however, still needs a trace, polarization, projector,
+and measure ledger.  Booker--Krishnamurthy--Lee supply a nonzero common
+Steinberg forward vector with raw local ratio
+\[
+ r_p=\frac{1-\mu_p/p}{p+1},
+\]
+whose product has the permitted $H^{-1}N^{-\varepsilon}$ scale.  This is not
+yet the normalized differentiated local height weight.
+
+On the upper side, the factor-of-$24$ tau normalization and the
+principal-stratum divisor are source-verified, and the tame pair-collision
+formula is exact.  But an explicit degree-$4$ tame family over the fixed
+elliptic curve of conductor $37$ exhibits unbounded Maxwell collision while
+the source differential remains in the principal stratum.  Hence the proposed
+universal tame tau absorption theorem is false.  The upper route survives only
+as a modular-specific trace-to-admissible Maxwell-anomaly problem, with wild
+and resolution terms still open.
+
+Neither wall is proved; no modular-degree bound, Frey bound, or consequence
+for $abc$ is obtained.  This memorandum is the conservative merge supplement:
+only the statements explicitly marked \merge\ may be imported into the main
+program.
+\end{abstract}
+
+\tableofcontents
+\newpage
+
+\section{Authority, scope, and decision}
+
+The controlling baseline is the independent re-audit through Iteration 259,
+not the older historical consolidation and not the abstracts of the attack
+reports.  The baseline retains the exact projection package but leaves both
+walls open.  This memorandum changes the baseline only where a proof or an
+exact primary-source comparison was recovered.
+
+Let $E/\Q$ be semistable of conductor $N$, let
+\[
+ \phi:X=X_0(N)\longrightarrow E
+\]
+be an optimal modular parametrization, and put
+\[
+ d=\deg\phi,\qquad H=2g(X)-2.
+\]
+In one common regular-model and admissible-metric convention, define
+\[
+ \wh b_\phi=\phi_*\wh\omega_X,\qquad
+ \wh L_\phi=d\wh\omega_X-\phi^*\wh b_\phi,
+\]
+\[
+ \Xi_\phi=\frac18\left(\wh b_\phi^{\,2}
+                  -d\wh\omega_X^{\,2}\right),
+ \qquad S_\phi=\frac{\Xi_\phi}{d}.
+\]
+The projection formula gives the exact identity
+\begin{equation}\label{eq:projection}
+ -\wh L_\phi^{\,2}=8d\Xi_\phi.
+\end{equation}
+
+The two desired walls are
+\begin{align}
+ \Xi_\phi&\ll_\varepsilon
+ N^{2+\varepsilon}H\log N,
+ \label{eq:upper-target}\\
+ S_\phi&\gg_\varepsilon HN^{-\varepsilon}.
+ \label{eq:lower-target}
+\end{align}
+The exact lower decomposition imported from the baseline is
+\begin{equation}\label{eq:master}
+ S_\phi=\frac14\wh h_{\NT}(P_\phi)
+       +\frac{\cD_\phi}{8d^2},
+ \qquad \cD_\phi\ge0,
+\end{equation}
+where
+\begin{equation}\label{eq:Pphi}
+ P_\phi=\frac1d\left[dK_X-\phi^*(\phi_*K_X)\right]
+ \in\Pic^0(X)(\Q)\otimes\Q.
+\end{equation}
+Equation \eqref{eq:master} remains conditional on the common model and metric
+compatibility specified in the original brief.  The attack reports do not
+strengthen that input.
+
+The global decision is:
+\begin{equation}\label{eq:decision}
+ \fbox{\parbox{0.88\linewidth}{\centering
+ merge the lower algebraic bridge and the upper counterexample;
+ retain both quantitative walls as open.}}
+\end{equation}
+
+\section{Executive merge ledger}
+
+\begin{longtable}{@{}p{0.28\textwidth}p{0.16\textwidth}p{0.49\textwidth}@{}}
+\toprule
+Claim & Decision & Audited meaning \\
+\midrule
+\endhead
+Tau power and scaling & \merge &
+The Korotkin--Zograf algebraic tau is the $24$th power of the
+Kokotov--Korotkin Bergman tau.  The conical zeta and determinant scaling
+factors are correct. \\
+Principal-stratum tau divisor & \merge &
+On the projectivized principal Hodge stratum, in the rational stack Picard
+group, the divisor coefficients are $1,2,3$.  This does not include Maxwell
+collisions of branch images. \\
+Tame pair-collision formula & \merge &
+In the smooth tame finite-flat chamber, the pair contribution to $\Xi_\phi$ is
+the target intersection minus $d$ times the source intersection, divided by
+$4$. \\
+Universal U4 absorption & \retired &
+The degree-$4$ Maxwell family makes the positive target collision arbitrarily
+large at fixed target conductor, degree, and $H$.  A theorem for all tame
+covers is false. \\
+Upper wall for optimal maps & \openstatus &
+The counterfamily is nonmodular.  A modular-specific trace-to-admissible
+Maxwell anomaly bound, plus wild and resolution terms, is still required. \\
+Elliptic Chow projector & \merge &
+Use $\pi_1^X(d^{-1}{}^t\Gamma_\phi\Gamma_\phi)\pi_1^X$; the uncut
+correspondence contains the Tate pieces of $h(E)$. \\
+Symmetric-square leakage & \retired &
+The geometric $+1$ transposition eigensummand realizes the ordinary alternating
+line.  Permutation invariance gives zero ordinary $\Sym^2H^1(E)$ component in
+Chow. \\
+Algebraic contraction inverse & \merge &
+Poincar\'e evaluation and coevaluation give scalar $2$ on the Tate line and an
+explicit inverse.  The repeated projected cycle is recovered from its point. \\
+Intrinsic height scalar & \merge; \conditional &
+For the exterior-product arithmetic-Chow pairing in the same
+Faltings--Hriljac convention as \eqref{eq:master}, cycle height equals point
+height.  Comparison with the automorphic coefficient-field pairing remains a
+typed compatibility problem. \\
+Correct cycle-moment scale & \merge &
+The sufficient component target is $H^{-1}N^{-\varepsilon}$, not
+$N^{-\varepsilon}$; the global coefficient is $H^2/4$, not $H^2/2$. \\
+BKL common Steinberg vector & \merge &
+The raw forward zeta-integral ratio $r_p$ is source-verified for odd common
+Steinberg primes. \\
+Raw Euler product & \merge; \downgrade &
+The product of the $r_p$ has $H^{-1}N^{-\varepsilon}$ scale.  It is not yet
+identified with the normalized local height weight and may acquire additional
+norm, adjoint, trace, dual-transform, or squaring factors. \\
+Yang spherical bad-prime weight & \retired &
+Section 12 assumes the fixed $\mathrm{GL}_3$ representation is unramified;
+here it is $\Sp_3$. \\
+He--Zhu closes ramified YZZ & \retired &
+Their minimal odd-prime theorem is relevant but does not state transport to the
+spectrally projected modified diagonal. \\
+Positive differentiated moment & \openstatus &
+No theorem supplies the required uniform lower bound for every fixed optimal
+elliptic quotient. \\
+Lower wall & \openstatus &
+The finite algebraic gate is closed; the ramified automorphic and global
+analytic gates remain. \\
+\bottomrule
+\end{longtable}
+
+\section{Upper wall: source-verified normalizations}
+
+\subsection{Conical determinant scaling}
+
+Let a holomorphic differential have divisor
+\[
+ (\omega)=\sum_{i=1}^r m_iP_i,
+ \qquad e_i=m_i+1,
+ \qquad H=\sum_i m_i,
+\]
+and put
+\begin{equation}\label{eq:w}
+ w=2\left(H+r-\sum_{i=1}^r\frac1{e_i}\right).
+\end{equation}
+For the nonnegative Friedrichs scalar Laplacian with the constant kernel
+removed, Kokotov--Korotkin's heat coefficient gives
+\begin{align}
+ \zeta_\Delta(0)
+ &=\frac{2-2g}{6}-1
+   +\frac1{12}\sum_i\left(e_i+\frac1{e_i}-2\right)\notag\\
+ &=-1-\frac{w}{24}.
+ \label{eq:zeta0}
+\end{align}
+Since $\Delta_{cg}=c^{-1}\Delta_g$,
+\begin{equation}\label{eq:det-scale}
+ \log\frac{\det'\Delta_{cg}}{\det'\Delta_g}
+ =\left(1+\frac{w}{24}\right)\log c.
+\end{equation}
+
+Let $\tau_{\mathrm{KK}}$ be the Bergman tau in the determinant formula
+\[
+ \det'\Delta_{|\omega|^2}
+ =C_\mu\operatorname{Area}(X,|\omega|^2)
+   \det\Im\Omega\,|\tau_{\mathrm{KK}}|^2.
+\]
+Korotkin--Zograf explicitly state that their algebraic tau is
+\begin{equation}\label{eq:power24}
+ T_\mu=\tau_{\mathrm{KK}}^{24},
+\end{equation}
+and that it is a section of
+\begin{equation}\label{eq:carrier-line}
+ \lambda^{24}\otimes\mathcal L^{-w}.
+\end{equation}
+Thus the determinant contains $|T_\mu|^{1/12}$, or the $1/24$ power of its
+squared norm.  The attack report's factor-of-$24$ correction is correct and may
+be merged.
+
+\subsection{Principal-stratum divisor}
+
+When every zero is simple, $r=H$ and $w=3H=6g-6$.
+Korotkin--Zograf prove
+\begin{equation}\label{eq:KZ}
+ \lambda=\frac{g-1}{4}\psi
+ +\frac1{24}\delta_{\mathrm{deg}}
+ +\frac1{12}\delta_0
+ +\frac18\sum_{j=1}^{\lfloor g/2\rfloor}\delta_j.
+\end{equation}
+Equivalently,
+\begin{equation}\label{eq:tau-divisor}
+ \Div(T_0)=D_{\mathrm{deg}}+2D_0+3\sum_jD_j
+\end{equation}
+in the rational stack convention.  At the elliptic-tail boundary the coarse
+divisor multiplicity and the stack class differ by the familiar factor $2$;
+formula \eqref{eq:tau-divisor} is the stack-normalized statement.
+
+This result sees collision of source zeros and stable-curve boundary.  It does
+not see equality of two branch images while the source zeros remain disjoint.
+
+\section{Upper wall: exact Maxwell obstruction}
+
+\subsection{Pair-collision formula}
+
+Let $R$ be a DVR whose residue characteristic is prime to all ramification
+indices.  Suppose
+\[
+ \phi:\mathcal X\longrightarrow\mathcal E
+\]
+is finite flat between smooth relative curves over $R$.  Trivialize
+$\omega_{\mathcal E/R}$ locally and write
+\[
+ R_\phi=\sum_i m_iP_i,
+ \qquad Q_i=\phi(P_i),
+ \qquad B_\phi=\sum_i m_iQ_i.
+\]
+For distinct horizontal sections put
+\[
+ i_R(P_i,P_j)=\operatorname{length}_R(P_i\cap P_j),
+ \qquad
+ i_R(Q_i,Q_j)=\operatorname{length}_R(Q_i\cap Q_j).
+\]
+
+\begin{proposition}[tame pair contribution]\label{prop:pair}
+The cross-term of the pair $(i,j)$ in the finite part of $\Xi_\phi$ is
+\begin{equation}\label{eq:pair}
+ \Xi_{\phi,R}^{(i,j)}
+ =\frac{m_im_j}{4}
+ \left(i_R(Q_i,Q_j)-d,i_R(P_i,P_j)\right)\log\#k.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Locally $\omega_{\mathcal X/R}=\OO(R_\phi)$.  The pair contributes
+$2m_im_j i_R(Q_i,Q_j)$ to $B_\phi^2$ and
+$2dm_im_j i_R(P_i,P_j)$ to $dR_\phi^2$.  Divide their difference by $8$.
+\end{proof}
+
+A Maxwell collision has disjoint source sections but intersecting images, so
+its contribution is positive:
+\begin{equation}\label{eq:maxwell}
+ \Xi_{\phi,R}^{(i,j)}
+ =\frac{m_im_j}{4}i_R(Q_i,Q_j)\log\#k.
+\end{equation}
+
+\subsection{The degree-four counterfamily}
+
+Fix $p>3$, $p\ne37$, and let
+\[
+ E:\quad y^2+y=x^3-x.
+\]
+This elliptic curve has conductor $37$ and good reduction at $p$.  For $n\ge1$
+put
+\begin{equation}\label{eq:fn}
+ f_n(z)=z^4-\frac{p^n}{4}z^3-2z^2+\frac{3p^n}{4}z
+\end{equation}
+and let $X_n$ be the normalization of
+\begin{equation}\label{eq:Xn}
+ y^2+y=f_n(z)^3-f_n(z),
+ \qquad
+ \phi_n(z,y)=(f_n(z),y).
+\end{equation}
+
+The elementary identities are
+\begin{equation}\label{eq:family-checks}
+ f_n'(z)=4(z-1)(z+1)\left(z-\frac{3p^n}{16}\right),
+ \qquad
+ f_n(\pm1)=-1\pm\frac{p^n}{2}.
+\end{equation}
+The branch cubic of $E\to\mathbb P^1_x$ is
+$1+4(x^3-x)$; after dividing by $4$, its discriminant is $37/16$.
+Thus the exclusions $p=2,3,37$ ensure the claimed tame smooth chamber.
+There are six finite simple ramification points and two simple ramification
+points at infinity.  Riemann--Hurwitz gives $g(X_n)=5$ and $H=8$.
+
+The ramification sections over $z=1$ and $z=-1$ are disjoint on the source,
+but the two branch images specializing to each of $(-1,0)$ and $(-1,-1)$
+have intersection length $n$.  Proposition \ref{prop:pair} gives
+\begin{equation}\label{eq:family-maxwell}
+ \Xi_{\phi_n,p}^{\mathrm{Maxwell}}=\frac n2\log p.
+\end{equation}
+The eight source zeros stay distinct, so the family does not meet
+$D_{\mathrm{deg}}$ or the stable boundary in the source Hodge stratum.
+
+\begin{corollary}[failure of universal U4]\label{cor:U4-fails}
+No estimate for all tame covers can bound the complete Maxwell contribution
+using only the target conductor, $d$, and $H$.  In particular, the trace
+complex together with the source conical tau divisor cannot universally absorb
+every tame collision.
+\end{corollary}
+
+\begin{warning}[scope]
+The maps $\phi_n$ are not optimal modular parametrizations.  Corollary
+\ref{cor:U4-fails} retires the universal local U4 theorem from the attack
+brief; it does not disprove the modular upper target \eqref{eq:upper-target}.
+\end{warning}
+
+\subsection{Merged upper endpoint}
+
+The surviving upper problem is no longer ``extend source tau to every
+stratum.''  It is:
+\begin{problem}[modular Maxwell anomaly]\label{prob:upper-new}
+For an optimal modular map, construct the exact arithmetic
+trace-to-regular or trace-to-admissible comparison line whose finite divisor
+contains the Maxwell intersections in \eqref{eq:maxwell}.  Prove a signed
+identity placing this line, the source caustic tau divisor, and all wild and
+resolution corrections inside $\Xi_\phi$.  Then prove a modular-specific
+level bound of size
+\[
+ O_\varepsilon(N^{2+\varepsilon}H\log N)
+\]
+without using a modular-degree or Szpiro estimate.
+\end{problem}
+
+Generalized arithmetic GRR supplies a receptacle for this anomaly but no such
+level estimate.  The direct-image upper architecture should stop unless
+optimality, Hecke symmetry, or another modular input constrains this target
+branch-configuration height.
+
+\section{Lower wall: corrected Chow projector and symmetry}
+
+Fix a rational degree-one divisor class on $X$, and let $\pi_1^X$ be the
+associated degree-one Chow--K\"unneth projector.  In the correspondence
+convention in which ${}^t\Gamma_\phi\Gamma_\phi$ acts as
+$\phi^*\phi_*$, define
+\begin{equation}\label{eq:epsE}
+ \varepsilon_E=
+ \pi_1^X\circ\frac1d{}^t\Gamma_\phi\circ\Gamma_\phi\circ\pi_1^X.
+\end{equation}
+
+\begin{proposition}[typed elliptic projector]\label{prop:epsE}
+The correspondence $\varepsilon_E$ is idempotent and its image is
+$h^1(E)$.  The uncut correspondence
+$d^{-1}{}^t\Gamma_\phi\Gamma_\phi$ has image $h(E)$ and retains its two Tate
+pieces.
+\end{proposition}
+
+\begin{proof}
+On $h^1(E)$ one has $\phi_*\phi^*=d$.  Hence
+$(d^{-1}\phi^*\phi_*)^2=d^{-1}\phi^*\phi_*$.  Cutting by $\pi_1^X$ removes
+the degree-zero and degree-two pieces.
+\end{proof}
+
+Let $e_\pi$ be a self-adjoint rational Hecke idempotent orthogonal to
+$\varepsilon_E$, and define
+\begin{equation}\label{eq:Zpi}
+ Z_\pi=(\varepsilon_E,\varepsilon_E,e_\pi)_*\Delta_\xi,
+ \qquad \xi=K_X/H.
+\end{equation}
+Let $s_{12}$ exchange the first two factors and put
+\[
+ q_+=\frac{1+s_{12}}2,
+ \qquad
+ q_-=\frac{1-s_{12}}2.
+\]
+
+\begin{theorem}[no symmetric-square leakage]\label{thm:no-leak}
+In rational Chow,
+\begin{equation}\label{eq:qplus}
+ q_+Z_\pi=Z_\pi,
+ \qquad q_-Z_\pi=0.
+\end{equation}
+Under a graded Weil realization,
+\begin{equation}\label{eq:koszul}
+ q_+\bigl(H^1(E)^{\otimes2}\bigr)=\bigwedge^2H^1(E)=\Q(-1),
+ \qquad
+ q_-\bigl(H^1(E)^{\otimes2}\bigr)=\Sym^2H^1(E).
+\end{equation}
+Thus the ordinary symmetric-square component of $Z_\pi$ is zero before
+passing to cohomology.
+\end{theorem}
+
+\begin{proof}
+The seven-term modified diagonal is invariant under every permutation of the
+three factors, and the two elliptic projectors are equal.  Hence
+$s_{12}Z_\pi=Z_\pi$ as a Chow cycle.  On degree-one cohomology, geometric
+transposition is minus the ordinary tensor flip because the realization
+symmetry carries the Koszul sign $(-1)^{1\cdot1}$.  This proves both claims.
+\end{proof}
+
+The historical concern about an unseen $\Sym^2H^1(E)$ kernel is therefore
+resolved positively.  This is the strongest genuine advance of the lower
+attack round.
+
+\section{Lower wall: exact algebraic contraction}
+
+Let
+\begin{equation}\label{eq:Poincare}
+ \cP_E=[\Delta_E]-[E\times\{0\}]-[\{0\}\times E]
+ \in\CH^1(E\times E)_\Q
+\end{equation}
+and put
+\begin{equation}\label{eq:Ephi}
+ \cE_\phi=\frac1d(\phi\times\phi)^*\cP_E.
+\end{equation}
+Direct intersection gives
+\begin{equation}\label{eq:P-square}
+ \deg(\cP_E^2)=-2,
+ \qquad
+ \deg(\cE_\phi^2)=-2.
+\end{equation}
+
+On the summand
+$q_+(h^1(E)^{\otimes2})\otimes M_\pi\simeq\mathbb L\otimes M_\pi$,
+define
+\begin{align}
+ \cC(z)&=p_{3*}\left(p_{12}^*\cE_\phi\cdot z\right),
+ \label{eq:C}\\
+ T(Q)&=q_+(\varepsilon_E,\varepsilon_E,e_\pi)_*
+ \left(p_{12}^*\cE_\phi\cdot p_3^*D_Q\right),
+ \label{eq:T}
+\end{align}
+where $D_Q$ is a degree-zero divisor representing $Q$.  Put
+\begin{equation}\label{eq:Cstar}
+ \cC^*=-\frac12T.
+\end{equation}
+
+\begin{theorem}[exact cycle-to-point inverse]\label{thm:inverse}
+On the indicated Chow-motive summands,
+\begin{equation}\label{eq:operators}
+ \cC T=-2\operatorname{id},
+ \qquad T\cC=-2q_+,
+ \qquad \cC\cC^*=\operatorname{id},
+ \qquad \cC^*\cC=q_+.
+\end{equation}
+If
+\begin{equation}\label{eq:Qpi}
+ Q_{\phi,\pi}=\frac2H e_\pi P_\phi
+\end{equation}
+and the generic-fibre contraction is normalized by
+$\cC(Z_\pi)=Q_{\phi,\pi}$, then
+\begin{equation}\label{eq:Z-from-Q}
+ \boxed{Z_\pi=\cC^*Q_{\phi,\pi}=-\frac12TQ_{\phi,\pi}.}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+The composite $\cC T$ contributes the scalar
+$\deg(\cE_\phi^2)=-2$.  The reverse composite is the same scalar on the
+one-dimensional Tate-line summand and zero on its complement, hence
+$T\cC=-2q_+$.  The normalized identities follow from
+\eqref{eq:Cstar}.  Finally use Theorem \ref{thm:no-leak}:
+\[
+ \cC^*Q_{\phi,\pi}=\cC^*\cC Z_\pi=q_+Z_\pi=Z_\pi.
+\]
+\end{proof}
+
+No Griffiths-group or Chow-motivic kernel survives in this specified summand.
+This closes the finite algebraic cycle-to-point gate from the lower attack
+brief.
+
+\section{Lower wall: height scalar and its exact scope}
+
+Let $b_\pi$ be the polarized bilinear form of the quadratic N\'eron--Tate
+height, so $b_\pi(Q,Q)=\wh h_\pi(Q)$.  In the Faltings--Hriljac convention
+used by the master decomposition,
+\begin{equation}\label{eq:FH}
+ \wh{\deg}(\wh D_P\cdot\wh D_Q)=-2b_\pi(P,Q).
+\end{equation}
+
+\begin{proposition}[intrinsic exterior-product height]\label{prop:height}
+Suppose the Beilinson--Bloch pairing is realized by the arithmetic-Chow
+exterior-product pairing compatible with \eqref{eq:FH}, and the displayed
+projectors are self-adjoint.  Then
+\begin{equation}\label{eq:T-height}
+ \langle T(P),T(Q)\rangle_{\BB}=4b_\pi(P,Q)
+\end{equation}
+and
+\begin{equation}\label{eq:Z-height}
+ \boxed{\langle Z_\pi,Z_\pi\rangle_{\BB}
+       =\wh h_\pi(Q_{\phi,\pi}).}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+The exterior-product projection formula gives
+\[
+ \langle T(P),T(Q)\rangle_{\BB}
+ =\deg(\cE_\phi^2)\,
+   \wh{\deg}(\wh D_P\cdot\wh D_Q)
+ =(-2)(-2b_\pi(P,Q)).
+\]
+Substitute $Z_\pi=-T(Q_{\phi,\pi})/2$.
+\end{proof}
+
+This fixes the intrinsic rational-motive scalar; it is neither $1/2$ nor an
+arbitrary constant.  But it does not finish the automorphic comparison.
+Yuan--Zhang--Zhang define the trilinear height using Poincar\'e bundles on
+products of abelian varieties and prove the relevant projection formalism.
+Their Remark 3.1.1 also explains that the Gross--Schoen height can be compared
+with the trilinear projection after mapping to the Jacobian, while noting a
+module-structure issue on the full homologically trivial cycle space.
+
+Accordingly, the following items remain open in an application of
+\eqref{eq:Z-height} to the automorphic formula:
+\begin{enumerate}
+\item the pairing with the dual representation and the polarization;
+\item the trace from the Hecke coefficient field;
+\item rational Hecke-projector denominators on one arithmetic model;
+\item Petersson, Whittaker, Tamagawa, and local Haar normalizations; and
+\item compatibility of the ramified arithmetic cycle with those projectors.
+\end{enumerate}
+
+\begin{warning}[correct status]
+Merge Proposition \ref{prop:height} as the intrinsic exterior-product
+identity.  Do not label the YZZ-to-N\'eron--Tate comparison ``closed'' until
+the five-item automorphic ledger above is written in one normalization.
+\end{warning}
+
+\section{Lower wall: corrected global scale}
+
+Let the $e_\pi$ form a complete mutually orthogonal self-adjoint system on the
+Prym complement.  Since $e_EP_\phi=0$,
+\begin{equation}\label{eq:height-decomp}
+ \wh h_{\NT}(P_\phi)
+ =\frac{H^2}{4}\sum_{\pi\ne E}
+   \wh h_\pi(Q_{\phi,\pi}).
+\end{equation}
+Under Proposition \ref{prop:height},
+\begin{equation}\label{eq:cycle-decomp}
+ \wh h_{\NT}(P_\phi)
+ =\frac{H^2}{4}\sum_{\pi\ne E}
+   \langle Z_\pi,Z_\pi\rangle_{\BB}.
+\end{equation}
+Combining this with \eqref{eq:master} gives
+\begin{equation}\label{eq:S-cycle}
+ S_\phi\ge\frac{H^2}{16}
+ \sum_{\pi\ne E}\langle Z_\pi,Z_\pi\rangle_{\BB}.
+\end{equation}
+Thus the exact sufficient target is
+\begin{equation}\label{eq:cycle-target}
+ \boxed{
+ \sum_{\pi\ne E}\langle Z_\pi,Z_\pi\rangle_{\BB}
+ \ge16L_\varepsilon H^{-1}N^{-\varepsilon}.}
+\end{equation}
+
+The earlier $H^2/2$ global factor and the component target without
+$H^{-1}$ are retired.
+
+\section{Lower wall: common Steinberg forward vector}
+
+Let $F=\Q_p$ with $p\ge5$, and consider unitary Steinberg types
+\[
+ \Pi=\Sp_3\otimes\chi_3,
+ \qquad
+ \sigma=\Sp_2\otimes\chi_2,
+ \qquad
+ \mu=\chi_3\chi_2,
+\]
+with unramified unitary characters.  In the modular application
+$\Sym^2\pi_{E,p}=\Sp_3$ and the exact-level variable representation is
+$\Sp_2\otimes\chi_2$.
+
+The Weil--Deligne decomposition
+\begin{equation}\label{eq:Sp-tensor}
+ \Sp_3\otimes\Sp_2\simeq\Sp_4\oplus\Sp_2
+\end{equation}
+gives
+\begin{equation}\label{eq:true-L}
+ L(s,\Pi\boxtimes\sigma)
+ =L\left(s+\frac32,\mu\right)
+  L\left(s+\frac12,\mu\right).
+\end{equation}
+BKL's naive factor retains only
+\begin{equation}\label{eq:naive-L}
+ L_{\mathrm{nv}}(s,\Pi\times\sigma)
+ =L\left(s+\frac32,\mu\right)
+ =\left(1-\mu(\varpi)p^{-s-1/2}\right)
+  L(s,\Pi\boxtimes\sigma).
+\end{equation}
+
+Let $\widetilde\xi$ be the BKL unipotent average of the essential
+$\mathrm{GL}_3$ vector.  Since the variable Steinberg central character is
+unramified and
+$[\mathrm{GL}_2(\OO_F):K_0(p)]=p+1$, BKL's formula gives
+\begin{equation}\label{eq:BKL}
+ \Psi(s;W_{\widetilde\xi},W_{\sigma}^{\circ})
+ =\frac1{p+1}L_{\mathrm{nv}}(s,\Pi\times\sigma).
+\end{equation}
+At $s=1/2$,
+\begin{equation}\label{eq:rp}
+ r_p=\frac{\Psi(1/2;W_{\widetilde\xi},W_{\sigma}^{\circ})}
+ {L(1/2,\Pi\boxtimes\sigma)}
+ =\frac{1-\mu(\varpi)/p}{p+1},
+\end{equation}
+so
+\begin{equation}\label{eq:rp-bounds}
+ \frac{p-1}{p(p+1)}\le r_p\le\frac1p.
+\end{equation}
+
+\subsection{The raw product bound}
+
+Assume $N$ is squarefree, $(N,6)=1$, and $H>0$.  Put
+\[
+ \psi(N)=N\prod_{p\mid N}\left(1+\frac1p\right)
+        =\prod_{p\mid N}(p+1).
+\]
+Then
+\begin{equation}\label{eq:raw-product}
+ \prod_{p\mid N}r_p
+ \ge\frac{\varphi(N)/N}{\psi(N)}.
+\end{equation}
+For every $\varepsilon>0$ there is an explicit $c_\varepsilon>0$ such that
+$\varphi(N)/N\ge c_\varepsilon N^{-\varepsilon}$.  The squarefree genus
+formula
+\[
+ H=\frac{\psi(N)}6-\frac{e_2(N)}2
+ -\frac{2e_3(N)}3-2^{\omega(N)}
+\]
+gives $H\ge\psi(N)/12$ for $N\ge100$.  The remaining levels can be checked
+directly; the minimum of
+$H(\varphi(N)/N)/\psi(N)$ occurs at $N=37$ and is $36/703>1/20$.
+Consequently:
+
+\begin{theorem}[raw local scale]\label{thm:raw-scale}
+For every $\varepsilon>0$ there is an explicit $C_\varepsilon>0$ such that
+\begin{equation}\label{eq:raw-final}
+ \prod_{p\mid N}r_p
+ \ge C_\varepsilon H^{-1}N^{-\varepsilon}
+\end{equation}
+for squarefree $(N,6)=1$ with $H>0$.
+\end{theorem}
+
+The algebra, small-level list, and minimum $36/703$ were independently
+recomputed.  This theorem is a genuine local input.
+
+\begin{warning}[the central downgrade]
+Theorem \ref{thm:raw-scale} concerns a raw forward Rankin--Selberg zeta
+integral in BKL's essential-vector normalization.  It is not yet the local
+factor in the YZZ height formula or Yang's differentiated spectral weight.
+The missing ledger must determine whether $r_p$ enters linearly, through a
+dual product, through $|r_p|^2$, or with compensating Petersson, Whittaker,
+adjoint-$L$, and Haar factors.  Therefore the sentence ``the unavoidable Euler
+product has the right size'' is too strong.  The correct statement is:
+\begin{quote}
+The first explicit forward vector is nonzero and loses only the permitted
+scale before norm, dual-transform, and height normalization.
+\end{quote}
+\end{warning}
+
+\section{Lower wall: exact scope of Yang and He--Zhu}
+
+At every common bad prime,
+\[
+ \Pi_p=\Sym^2\pi_{E,p}=\Sp_3,
+ \qquad a(\Pi_p)=2.
+\]
+Yang's explicit nonarchimedean calculations in Section 12 assume that the
+fixed $\mathrm{GL}_3$ representation is unramified.  They therefore cannot be
+substituted at $p\mid N$.  Yang's Atkin--Lehner basis formula does imply that
+for a conductor-$p$ $\Sp_2$ representation,
+\[
+ \dim\sigma^{K_0(p^2)}=2.
+\]
+But the program must still prove that the BKL ramified vector induces exactly
+that subgroup and compute its functional and dual transform on this
+two-dimensional space.
+
+He--Zhu prove a semiglobal arithmetic Siegel--Weil formula at an odd
+$\Gamma_0(p)$ prime for the characteristic functions of $H_0(p)$ or its dual,
+subject to regular support at an auxiliary good place.  Their theorem concerns
+standard special or Hecke correspondences.  It does not state that the
+rationally projected modified diagonal
+\[
+ (\varepsilon_E,\varepsilon_E,e_\pi)_*\Delta_\xi
+\]
+is represented by their kernel, nor that spectral projection commutes with all
+local, vertical, and boundary corrections.
+
+The two residual local problems are therefore:
+\begin{enumerate}
+\item compute Yang's ramified two-shift forward and dual transform for the BKL
+      $\Sp_3$ vector, including its norm, derivative, sign, and all local
+      normalizations;
+\item transport the He--Zhu standard kernel to the projected modified diagonal
+      on one regular arithmetic model, simultaneously at every bad prime and
+      with separate treatment of $2$ and $3$.
+\end{enumerate}
+
+\section{Merged lower endpoint}
+
+The lower attack round passes the finite gate but does not reach the global
+wall.  The shortest correct implication is:
+
+\begin{theorem}[conditional lower closure]\label{thm:lower-closure}
+Assume the master identity \eqref{eq:master}.  Suppose that:
+\begin{enumerate}
+\item the automorphic trace, polarization, and measure ledger identifies the
+      YZZ trilinear height with Proposition \ref{prop:height};
+\item the ramified Yang transform and He--Zhu kernel transport are proved at
+      every bad prime; and
+\item a differentiated positive moment proves \eqref{eq:cycle-target}
+      uniformly for every fixed semistable optimal quotient beyond an explicit
+      threshold.
+\end{enumerate}
+Then the lower wall \eqref{eq:lower-target} follows.
+\end{theorem}
+
+\begin{proof}
+Theorems \ref{thm:no-leak} and \ref{thm:inverse} identify the correct
+observable.  Proposition \ref{prop:height} and the automorphic ledger convert
+the cycle moment to the component point heights.  Equations
+\eqref{eq:height-decomp}, \eqref{eq:S-cycle}, and
+\eqref{eq:cycle-target} give the result.
+\end{proof}
+
+The load-bearing remaining theorem is the differentiated positive global
+moment with the fixed-$E$ quantifier.  The local work only makes that problem
+well-posed.
+
+\section{Supersession ledger for the three lower drafts}
+
+The three lower reports contain a genuine convergence, but intermediate
+claims must not be merged indiscriminately.
+
+\begin{longtable}{@{}p{0.30\textwidth}p{0.30\textwidth}p{0.33\textwidth}@{}}
+\toprule
+Intermediate claim & Audit & Main-program replacement \\
+\midrule
+\endhead
+The repeated cycle may have an ordinary $\Sym^2H^1(E)$ component. &
+False after the Koszul sign and Chow symmetry are included. &
+The component vanishes in rational Chow; merge Theorem \ref{thm:no-leak}. \\
+$C^\dagger C=H^2/2$ on the full cycle space. &
+Ill-typed and unsupported. &
+$\cC\cC^*=1$ and $\cC^*\cC=q_+$ on the Tate-line summand. \\
+The component cycle height is one half of the point height. &
+Factor-of-two error from confusing the Poincar\'e pairing with the quadratic
+height pairing. &
+Use Proposition \ref{prop:height} in the master Faltings--Hriljac convention. \\
+The height scalar is an arbitrary unknown $\kappa_{\mathrm{ht}}$. &
+Too pessimistic intrinsically, but it correctly warned about the automorphic
+comparison. &
+No intrinsic scalar remains; the coefficient-field and measure ledger is open. \\
+The global converter has coefficient $H^2/2$. &
+Incorrect. &
+The coefficient is $H^2/4$. \\
+The component moment should be $\gg N^{-\varepsilon}$. &
+Stronger than needed by a factor $H$. &
+The exact sufficient scale is $H^{-1}N^{-\varepsilon}$. \\
+The relevant oldspace has dimension $p^2+p$. &
+Wrong subgroup for Yang's $K_0$ formula. &
+For $\Sp_2^{K_0(p^2)}$ the dimension is $2$, conditional on identifying this
+as the subgroup induced by the ramified vector. \\
+The relevant oldspace has dimension $3$. &
+This is the unramified variable row, not the conductor-$p$ row. &
+Use dimension $2$ only after the subgroup is matched. \\
+Yang's spherical local positivity applies at $p\mid N$. &
+False: the fixed $\mathrm{GL}_3$ representation is $\Sp_3$. &
+Compute a new ramified transform. \\
+He--Zhu close the projected ramified height formula. &
+Not stated by their theorem. &
+Kernel transport and spectral-projector compatibility remain open. \\
+The BKL product is the normalized local height weight. &
+Not proved. &
+Merge only the raw forward integral and its product bound. \\
+\bottomrule
+\end{longtable}
+
+\section{Revised main program after the merge}
+
+The attack round changes the two walls in opposite ways.
+
+\subsection*{Upper route}
+
+The source-tau normalization is cleaner, but the universal local cancellation
+architecture is closed by Corollary \ref{cor:U4-fails}.  The only defensible
+continuation is one modular-specific gate:
+\begin{quote}
+Does optimality or Hecke symmetry bound the trace-to-admissible Maxwell
+anomaly of the branch-image configuration at level scale?
+\end{quote}
+If no precise modular mechanism can be formulated, the present upper
+direct-image architecture should be retired.  General cover geometry cannot
+prove the required estimate.
+
+\subsection*{Lower route}
+
+The cycle-to-point observable is now correct and algebraically lossless.  The
+next work should not revisit the $\bigwedge^2/\Sym^2$ decomposition.  It should
+proceed in this order:
+\begin{enumerate}
+\item finish the YZZ/Poincar\'e/N\'eron--Tate trace and polarization ledger;
+\item compute the ramified Yang transform for the explicit BKL vector and
+      determine whether the factor in \eqref{eq:rp} enters at the needed scale;
+\item prove the He--Zhu kernel transport for the projected modified diagonal;
+\item only then attempt the differentiated positive global moment.
+\end{enumerate}
+
+The decisive stop test is now local and finite:
+\begin{warning}[lower stop test]
+If the fully normalized ramified forward/dual weight incurs an additional
+$p^{-\delta}$ at every common bad prime beyond the single $p^{-1}$ scale in
+$r_p$, or if the BKL factor is squared without compensation, the product falls
+below the $H^{-1}N^{-\varepsilon}$ budget.  In that event, stop the present
+reciprocity implementation before attempting the global moment.
+\end{warning}
+
+\section{Final verdict}
+
+The two attack threads do produce mergeable mathematics:
+\begin{enumerate}
+\item the lower cycle-to-point gate closes after correcting the Chow projector,
+      Koszul sign, and Faltings--Hriljac normalization;
+\item an explicit nonzero common Steinberg forward vector is available;
+\item the upper tau normalization and principal-stratum divisor are fixed; and
+\item a concrete tame Maxwell family disproves the proposed universal upper
+      absorption theorem.
+\end{enumerate}
+
+They do not close either wall.  The correct post-merge status is
+\begin{equation}\label{eq:final}
+ \boxed{
+ \begin{minipage}{0.88\textwidth}
+ Lower M1 passes: the repeated cycle is exactly the contraction-visible Tate
+ component and its intrinsic height is the point height.  Lower M2--M3 remain:
+ ramified normalization/kernel transport and a uniform differentiated positive
+ moment.  Upper U4 fails universally: source tau does not absorb Maxwell
+ collisions.  The upper route now requires a genuinely modular
+ trace-to-admissible anomaly theorem.
+ \end{minipage}}
+\end{equation}
+
+No claim beyond this box should be imported into the main program from the
+three attack iterations.
+
+\begin{thebibliography}{99}
+\footnotesize
+
+\bibitem{Reaudit259}
+Arithmetic cohomology project,
+\emph{Direct Faltings Modular-Degree Program: Independent Re-audit through
+Iteration 259}, 8 August 2026.
+
+\bibitem{KK}
+A.~Kokotov and D.~Korotkin,
+\emph{Tau-functions on spaces of Abelian differentials and higher genus
+generalizations of the Ray--Singer formula},
+J. Differential Geom. 82 (2009), 35--100,
+\url{https://arxiv.org/abs/math/0405042}.
+
+\bibitem{KZ}
+D.~Korotkin and P.~Zograf,
+\emph{Tau function and moduli of differentials},
+Math. Res. Lett. 18 (2011), 447--458,
+\url{https://arxiv.org/abs/1003.2173}.
+
+\bibitem{BKL}
+A.~R.~Booker, M.~Krishnamurthy, and M.~Lee,
+\emph{Test vectors for Rankin--Selberg $L$-functions},
+\url{https://arxiv.org/abs/1903.03458}.
+
+\bibitem{Yang}
+L.~Yang,
+\emph{Spectral Reciprocity: A Fourier--Analytic Approach},
+\url{https://arxiv.org/abs/2512.03305}.
+
+\bibitem{YZZ}
+X.~Yuan, S.-W.~Zhang, and W.~Zhang,
+\emph{Triple product $L$-series and Gross--Kudla--Schoen cycles},
+revised manuscript, 14 November 2023,
+\url{https://web.math.princeton.edu/~shouwu/publications/triple2023.pdf}.
+
+\bibitem{HeZhu}
+Q.~He and B.~Zhu,
+\emph{Intersections of Hecke correspondences on modular curves},
+\url{https://arxiv.org/abs/2502.19600}.
+
+\bibitem{Faltings}
+G.~Faltings,
+\emph{Calculus on arithmetic surfaces},
+Ann. of Math. 119 (1984), 387--424.
+
+\bibitem{Hriljac}
+P.~Hriljac,
+\emph{Heights and Arakelov's intersection theory},
+Amer. J. Math. 107 (1985), 23--38.
+
+\bibitem{ZhangGS}
+S.-W.~Zhang,
+\emph{Gross--Schoen cycles and dualising sheaves},
+Invent. Math. 179 (2010), 1--73.
+
+\end{thebibliography}
+
+\end{document}

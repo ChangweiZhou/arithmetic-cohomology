@@ -1,0 +1,165 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,longtable}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\setlist{itemsep=3pt,topsep=4pt,leftmargin=*}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small Parshin conjecture: falsifier-first programme}\fancyhead[R]{\small 9 October 2026}\fancyfoot[C]{\thepage}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}[proposition]{Lemma}
+\newtheorem{remark}[proposition]{Remark}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Ar}{\mathrm{Ar}}
+\newcommand{\Fal}{\mathrm{Fal}}
+\title{\textbf{Adversarial, Certificate-Driven Stress Tests of Parshin's Arithmetic BMY Conjecture}\\[5pt]\large A normalized ratio, a ramified-base-change attack, and an explicit six-node quartic}
+\author{Research-design note --- mathematical deductions separated from open realization tasks}
+\date{9 October 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+This note replaces the search for isolated ``bad'' local phenomena by a test of the complete, normalized inequality in Parshin (1990), equation (10).  A genus-dependent uniform lower bound for Faltings' delta function (Wilms) makes the existential-coefficient statement equivalent, for fixed genus, to boundedness of a single nonnegative ratio.  A second observation is that the reduced stable-node count, unlike the full thickness discriminant, decreases after ramified base change; the relative field discriminant pays only a competing amount.  We quantify this trade and propose an explicitly controlled genus-three family with six split nodes at a chosen prime.  All new elementary identities are independently reproducible, while the global Arakelov comparisons and any counterexample remain open.  The resulting research programme enforces a geometric-to-numerical proof certificate for each proposed witness.
+\end{abstract}
+
+\section{Freeze Parshin's exact target}
+Let $C/K$ have genus $g\ge2$ and an appropriate stable arithmetic model over $\mathcal O_K$, with any required residue-field rationality of the nodes understood.  In one fixed archimedean convention set
+\begin{align*}
+ e(C/K)&=\frac{\widehat\omega_{\Ar}^{\,2}}{[K:\Q]},
+ &N(C/K)&=\frac1{[K:\Q]}\sum_{v\nmid\infty}n_v\log Nv,\\
+ A(C/K)&=\frac1{[K:\Q]}\sum_{\sigma:K\hookrightarrow\mathbb C}\delta_{\Fal}(C_\sigma),
+ &d(K)&=\frac{\log|D_K|}{[K:\Q]}.
+\end{align*}
+The $n_v$ are \emph{reduced stable singularity counts}, as in Parshin's formula, rather than the sum of smoothing thicknesses.  We retain the signed Faltings delta.  Writing $(a,b,c)$ for candidate constants, the normalized test is
+\begin{equation}\label{eq:original}
+ e(C/K)\ \le\ a\bigl(N(C/K)+A(C/K)\bigr)+b(2g-2)d(K)+c.
+\end{equation}
+The constants are not canonically $a=3,b=1,c=0$: Parshin's revised formulation permits constants.  A single violating example to a specified triple only challenges that triple, not the existential assertion.  For curves not yet semistable over the original field, use the actual field of semistable reduction in every term; do not discard its discriminant.
+
+\section{An exactly equivalent falsification score}
+By Wilms' lower-bound theorem there is a finite constant $m_g$, depending only on $g$, with $\delta_{\Fal}(X)\ge m_g$ for all compact Riemann surfaces of genus $g$.  Define
+\[
+ B_g(C/K)=1+N(C/K)+\bigl(A(C/K)-m_g\bigr)+(2g-2)d(K),
+ \qquad S_g(C/K)=\frac{\max\{e(C/K),0\}}{B_g(C/K)}.
+\]
+Every summand of $B_g-1$ is nonnegative.
+\begin{proposition}[Exact reduction of the existential-coefficient problem]\label{prop:equiv}
+Fix $g$.  There exist finite nonnegative constants $a,b$ and a finite $c$ such that \eqref{eq:original} holds for every curve in the specified admissible class if and only if
+\[
+ \sup_{C/K\ \mathrm{admissible}}S_g(C/K)<\infty.
+\]
+\end{proposition}
+\begin{proof}
+If \eqref{eq:original} holds, substitute $A=m_g+(A-m_g)$.  Since $N,A-m_g,(2g-2)d(K)$ are nonnegative, $e_+$ is bounded by a fixed multiple of $B_g$.  Conversely, if $e_+\le M B_g$, expand $B_g$ and take $a=b=M$ and $c=M(1-m_g)$ (increasing $c$ if necessary).  No equivalence of node count with the full stable discriminant was used.
+\end{proof}
+This is an exact criterion for the \emph{existence} of coefficients at fixed genus.  For a prescribed coefficient, e.g. $a=3$, one must also keep the additive defect $e-a(N+A)-b(2g-2)d(K)$ and prove its unboundedness if proposing a counterexample.  An isolated large value of $S_g$ is not a counterexample to Proposition~\ref{prop:equiv}.
+
+\section{The underused adversary: change the semistable field}
+Consider a split node of a stable model over a DVR with residue cardinality $q$ and equation $xy=\pi^m$.  After a totally ramified degree-$r$ tame extension, $xy=\varpi^{rm}$.  Hence the thickness contribution is invariant after normalizing by the global field degree, while the reduced-node contribution is divided by $r$.
+\begin{lemma}[Local cost after tame ramification]\label{lem:local}
+Suppose there are $n$ split geometric nodes over a single rational prime $p$ and the local extension is tame and totally ramified of index $r$, with residue degree one.  Relative to the degree-normalized invariants on the base, the new node term is
+\[
+ \frac{n}{r}\log p,
+\]
+whereas the normalized \emph{relative} number-field discriminant adds
+\[
+ (1-r^{-1})\log p.
+\]
+Thus the candidate weighted local cost becomes
+\begin{equation}\label{eq:cost}
+ \left(\frac{an}{r}+b(2g-2)\left(1-\frac1r\right)\right)\log p
+ =\left(b(2g-2)+\frac{an-b(2g-2)}r\right)\log p.
+\end{equation}
+\end{lemma}
+\begin{proof}
+A stable fibre retains the same $n$ geometric nodes upon base change.  The residue norm at the unique prime above $p$ is still $p$, but the total global degree has been multiplied by $r$, giving $n\log p/r$.  The tame local different exponent is $r-1$; the relative discriminant divided by the global extension degree contributes $(r-1)\log p/r$.  Smoothing thickness instead increases from $m$ to $rm$, canceling the degree factor.
+\end{proof}
+For fixed $(a,b,g)$ the infimum of the displayed local cost over $r\ge1$ is
+\[
+ \min\{an,b(2g-2)\}\log p.
+\]
+This is a \emph{local relaxation}, not a claim that minimizing all primes independently is globally realizable.  However it supplies an adversarial design variable that previous one-parameter searches neglected.
+
+\section{An explicit split-six-node genus-three probe}
+Set
+\[
+ P(X,Y,Z)=XYZ(X+Y+Z),\qquad G(X,Y,Z)=X^4+2Y^4+3Z^4,
+\]
+and, for a prime $p\ge7$, let
+\begin{equation}\label{eq:family}
+ C_p:\quad P+pG=0\ \subset\ \mathbb P^2_{\Q}.
+\end{equation}
+The four lines in $P$ have exactly six pairwise intersections.  Representatives are
+\[
+ [1:0:0],\ [0:1:0],\ [0:0:1],\ [0:1:-1],\ [1:0:-1],\ [1:-1:0].
+\]
+In this order, the values of $G$ are $1,2,3,5,4,3$; none is zero modulo $p\ge7$.  Thus each of the six ordinary nodes on $P=0$ has a transverse smoothing parameter $p$ in \eqref{eq:family}.  The reduced fibre is stable (each rational component has three special points) and all nodes are $\mathbb F_p$-rational.  Smoothness of the rational generic fibre holds for all but finitely many $p$: as $p\to\infty$ the equation, divided by $p$, converges to the smooth diagonal quartic $G=0$.
+
+The choice of $G$ is intentional: unlike $X^4+Y^4+Z^4$, it meets all four components of $P=0$ transversely.  On $Z=-X-Y$, putting $Y=1$ gives $4X^4+12X^3+18X^2+12X+5$, whose discriminant is $91904\ne0$.  The other three line restrictions are separable diagonal quartics.  Hence the geometric pencil $P+tG$ has sixteen simple base points.  Blowing up these points gives $K_S^2=9-16=-7$; with a genus-three fibre $F$ satisfying $K_S\cdot F=4$, the relative canonical degree is
+\[
+ \kappa=K_f^2=-7+4\cdot4=9,\qquad \deg\lambda=3,
+\]
+and the geometric discriminant degree (counted with multiplicity) is $12\deg\lambda-\kappa=27$.  The fibre at $t=0$ accounts for six of those 27 orders.  None of these intersection identities identifies the number-field \emph{radical} of the remaining degree-21 discriminant polynomial.
+
+Let $K_{p,r}=\Q(p^{1/r})$ with fixed $r\ge2$, $p\nmid r$.  The extension is tame totally ramified at $p$; its degree is $r$ and
+\[
+ d(K_{p,r})=(1-r^{-1})\log p+O_r(1).
+\]
+For the diagnostic coefficients $(a,b,g)=(3,1,3)$, the local combined cost at $p$ is exactly
+\begin{equation}\label{eq:six}
+ \left(4+\frac{14}{r}\right)\log p+O_r(1).
+\end{equation}
+The corresponding \emph{reduction} in the candidate deficit relative to testing over $\Q$ is $14(1-1/r)\log p+O_r(1)$.  The $O_r(1)$ accounts for auxiliary ramifications at fixed primes dividing $r$.  It is essential to certify stable reduction at every other prime before treating this as a full arithmetic example.
+
+\begin{center}
+\begin{tabular}{c|rrrrrrr}
+\toprule
+$r$&1&2&3&4&6&12&$\infty$\\\midrule
+$4+14/r$&18&11&$26/3$&$15/2$&$19/3$&$31/6$&4\\\bottomrule
+\end{tabular}
+\end{center}
+The geometric self-intersection degree $\kappa=9$ is a \emph{screening benchmark}, not yet a certified assertion that $e(C_p)=9\log p+O(1)$; that equality requires genuine integral Hodge lattices, complete finite stable discriminants and analytic metrics.  In particular, the other degree-21 discriminant contribution can be large enough to overwhelm the ramification discount.
+
+\section{One research programme, two proof layers}
+\textbf{Candidate-discovery layer (untrusted until certified).}  Use the published database of 82,240 nonhyperelliptic genus-three quartics of small discriminant as a baseline, not as a proof of a conductor bound.  Test ordinary/nodal models first, and screen generic integral ternary quartics separately to escape the low-discriminant sampling bias.  For each candidate compute a \emph{provisional} interval for the exact objective $S_3$ and the additive $a=3$ deficit, retaining all prime, archimedean and number-field costs.  Apply minimization and controlled Kummer base changes as adversarial mutations; eliminate isomorphic and coordinate-only duplicates using invariant data.
+
+\textbf{Certificate layer (the only publishable mathematics).}  Each survivor must provide a machine-checkable chain
+\[
+ \text{quartic equation}\to\text{actual semistable model over }K
+ \to\text{node and thickness certificates}
+ \to\text{integral Hodge lattice}
+ \to\text{certified period/theta bounds}
+ \to\text{Noether and Parshin deficit interval}.
+\]
+At every prime record residue splitting, local coordinate charts and the stable-model morphism; compute the discriminant of the \emph{actual} number field; certify analytic intervals with explicit error/tail bounds, not floating-point values.  External CAS and Sage algorithms can discover models, but their proposed results must be translated into checkable algebraic certificates.  Existing Mumford/Noether Lean consumer statements carrying real-number hypotheses are not equivalent to such certificates.
+
+\begin{center}
+\small
+\begin{tabular}{p{24mm}p{45mm}p{73mm}}
+\toprule
+\textbf{Campaign} & \textbf{Adversarial variable} & \textbf{What would genuinely count as a discovery?}\\\midrule
+Generic $\Q$ quartics & all 15 coefficients; certified small bad support & An actual curve with an unprecedented \emph{complete} normalized score; an exact decomposition showing what compensates it.\\
+Ramified-base-change probe & split node count $n$, degree $r$, field discriminant & Quantitative mismatch between reduced-node savings and field cost, or a theorem forcing other-prime compensation.\\
+Varying low-root-discriminant fields & arithmetic points over fields of increasing degree & A certified unbounded sequence of $S_3$ (would falsify existential constants), or an obstruction with genuinely new arithmetic content.\\\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Stopping and success rules}
+An isolated positive value of $e-3(N+A)-4d(K)$ does not refute the existential-constant conjecture.  Conversely, a sequence with $S_3\to\infty$ would refute it outright.  Repeating a good-reduction curve under base change does not generate such a sequence: the degree-normalized geometric invariants remain unchanged and the field discriminant can only increase.  Fixed-field, fixed finite bad support also cannot give infinitely many pairwise nonisomorphic genus-three curves, by Shafarevich--Faltings finiteness.
+
+The first finite milestone is one previously unstudied genus-three quartic with an \emph{end-to-end} numerical interval certificate for $e,N,A,d(K)$ in a consistent normalization, plus one nontrivial ramified field change with all identities checked.  The second is a heterogeneous cohort of certified curves whose rankings are robust to interval uncertainty.  Only then should one invest in a symbolic infinite family with a proven complete deficit slope or a general compensating inequality.
+
+\paragraph{Scope and provenance.}  Propositions~\ref{prop:equiv} and Lemma~\ref{lem:local} are mathematical deductions from the stated normalizations and classical results.  The six-node special fibre and geometric pencil ledger admit elementary algebraic checks; the attached verifier checks these checks independently.  There is \emph{no} new Lean end-to-end theorem, no completed Arakelov self-intersection computation for \eqref{eq:family}, and no Parshin counterexample claimed.
+
+\begin{thebibliography}{9}\small
+\bibitem{Parshin} A.~N. Parshin, \emph{On the Application of Ramified Coverings in the Theory of Diophantine Equations}, Math. USSR-Sbornik \textbf{66} (1990), 249--264, especially formulas (9)--(10).
+\bibitem{Wilms} R.~Wilms, \emph{New explicit formulas for Faltings' delta-invariant}, Invent. Math. \textbf{209} (2017), 481--539. \url{https://arxiv.org/abs/1605.00847}.
+\bibitem{Database} A.~V. Sutherland, \emph{Genus 3 curves over $\Q$}, online database. \url{https://math.mit.edu/~drew/genus3curves.html}.
+\bibitem{Reduction} M.~Schwegele, K.~Stern, S.~Wewers, \emph{Semistable reduction of smooth quartics}, 2026. \url{https://arxiv.org/abs/2606.13863}.
+\bibitem{Octads} R.~van Bommel, J.~Docking, V.~Dokchitser, R.~Lercier, E.~Lorenzo~Garc\'ia, \emph{Reduction of Plane Quartics and Cayley Octads}, Found. Comput. Math. \textbf{26} (2026), 1425--1496.
+\end{thebibliography}
+\end{document}

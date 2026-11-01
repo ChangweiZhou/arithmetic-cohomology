@@ -1,0 +1,1103 @@
+\documentclass[11pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,longtable,tabularx,array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage[nameinlink,noabbrev]{cleveref}
+\usepackage{fancyhdr}
+
+\definecolor{deepblue}{HTML}{17365D}
+\definecolor{softblue}{HTML}{EAF2F8}
+\definecolor{deepgreen}{HTML}{1B5E20}
+\definecolor{softgreen}{HTML}{EAF5EA}
+\definecolor{deepred}{HTML}{8B1A1A}
+\definecolor{softred}{HTML}{FBECEC}
+\definecolor{deepamber}{HTML}{8A5700}
+\definecolor{softamber}{HTML}{FFF4D6}
+\definecolor{softgray}{HTML}{F3F4F6}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=deepblue,
+  citecolor=deepgreen,
+  urlcolor=deepblue,
+  pdftitle={A Pruned Audit of the Attempted Two-Dimensional Tate Thesis},
+  pdfauthor={Arithmetic Cohomology Project}
+}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{Two-dimensional Tate thesis: pruned audit}
+\fancyhead[R]{1 September 2026}
+\fancyfoot[C]{\thepage}
+\setlength{\headheight}{14pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.55em}
+\setcounter{tocdepth}{2}
+\allowdisplaybreaks
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{problem}[theorem]{Open Problem}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{warning}[theorem]{Warning}
+
+\newcommand{\OK}{\mathcal O_K}
+\newcommand{\A}{\mathbb A}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\Det}{\operatorname{Det}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\StatusDone}{\colorbox{softgreen}{\textcolor{deepgreen}{\textbf{retained}}}}
+\newcommand{\StatusInput}{\colorbox{softblue}{\textcolor{deepblue}{\textbf{project input}}}}
+\newcommand{\StatusOpen}{\colorbox{softamber}{\textcolor{deepamber}{\textbf{open}}}}
+\newcommand{\StatusRetracted}{\colorbox{softred}{\textcolor{deepred}{\textbf{retracted}}}}
+\newcommand{\StatusPruned}{\colorbox{softgray}{\textbf{pruned}}}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+
+\newenvironment{auditbox}[1]
+  {\begin{center}\begin{minipage}{0.93\textwidth}
+   \color{deepblue}\hrule\medskip
+   \textbf{#1}\par\smallskip\color{black}}
+  {\medskip\color{deepblue}\hrule
+   \end{minipage}\end{center}}
+
+\title{\textbf{A Pruned Audit of the Attempted\\
+Two-Dimensional Tate Thesis for Arithmetic Surfaces}\\[0.4em]
+\large What survives, what fails, and the exact remaining bridge}
+\author{Arithmetic Cohomology Project}
+\date{1 September 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The preceding conversation attempted to construct a two-dimensional analogue of
+Tate's thesis for a regular arithmetic surface. It moved through arithmetic
+cohomology, heat kernels, Picard theta series, determinant lines, higher adelic
+boundary terms, and a proposed Mordell--Weil interpretation of the central
+boundary. Several of those moves confused three different levels: an existing
+cohomology theory, a finite Fourier identity, and a global zeta theorem.
+
+This report reconstructs the attempt after all later corrections and deletes the
+branches that do not advance the stated target. The retained core is:
+\begin{enumerate}[label=(\roman*),leftmargin=2em]
+\item independently defined groups in degrees \(0,1,2\), together with
+residue/Serre duality;
+\item determinant-of-cohomology and Quillen data;
+\item a self-contained finite principal-parts Fourier--Serre transgression
+theorem; and
+\item elementary no-go statements showing why a literal scalar Picard sum and
+several scalar boundary projections cannot supply the missing positive-genus
+factor.
+\end{enumerate}
+The report does \emph{not} claim a Schwartz space on the full two-dimensional
+adelic object, an Euler-product unfolding, meromorphic continuation, a functional
+equation in positive genus, or a BSD theorem. The remaining central task is an
+all-fibre, virtual-measure-valued boundary transgression compatible with residue
+Fourier transform, followed by a separate global unfolding and convergence
+theorem. Consequently the positive-genus two-dimensional Tate thesis remains
+open in this program.
+\end{abstract}
+
+\tableofcontents
+\newpage
+
+\section{Executive verdict}
+
+\begin{auditbox}{Final status}
+The previous attempt did not prove a two-dimensional Tate thesis. It did prove,
+or correctly recover, a finite Fourier--Serre identity on principal-parts
+spaces. It also isolated genuine determinant-line and heat-kernel data.
+Neither result constructs the global zeta functional required by Tate's method.
+
+\begin{center}
+\fbox{\begin{minipage}{0.82\textwidth}
+\centering
+finite principal-parts transgression: proved;\\
+all-fibre arithmetic transgression: not proved;\\
+Euler-product unfolding and positive-genus functional equation: not proved.
+\end{minipage}}
+\end{center}
+\end{auditbox}
+
+The iteration numbers in the old conversation are not retained. They were
+reused for different branches, and later reports retracted claims made by
+earlier reports bearing similar numbers. This document instead groups the work
+by mathematical dependency.
+
+\subsection{The one-sentence diagnosis}
+
+The project already had cohomology and duality, but Tate's thesis needs more:
+a test-function category, a Fourier transform with canonical measure
+normalization, a zeta functional that unfolds to the desired Euler product, an
+initial convergence region, and a Poisson formula whose boundary terms can be
+continued. The attempt repeatedly treated the first item as if it supplied the
+remaining four.
+
+\subsection{Status vocabulary}
+
+\begin{longtable}{@{}P{0.19\textwidth}P{0.73\textwidth}@{}}
+\toprule
+Label & Meaning in this report\\
+\midrule
+\endhead
+\StatusInput & Accepted as established infrastructure of the Arithmetic
+Cohomology project, but not reproved here.\\
+\StatusDone & Proved in this report, or a standard cited result used within its
+stated scope.\\
+\StatusOpen & Precisely formulated but not established.\\
+\StatusRetracted & An earlier assertion whose proof fails or whose underlying
+object was not constructed.\\
+\StatusPruned & Mathematically useful elsewhere, but not part of the shortest
+route to the two-dimensional Tate target.\\
+\bottomrule
+\end{longtable}
+
+\section{What a two-dimensional Tate thesis must contain}
+
+\subsection{Geometric setup}
+
+Let
+\[
+f:X\longrightarrow S=\Spec\OK
+\]
+be a regular, integral, projective, flat arithmetic surface, with smooth
+geometrically connected generic fibre \(C/K\). Let \(L\) be a line bundle on
+\(X\), and write
+\[
+P_L=Rf_*L,\qquad
+A_L=H^0(X,L),\qquad B_L=H^1(X,L).
+\]
+The discussion has two possible analytic targets:
+\begin{enumerate}[label=(\alph*),leftmargin=2em]
+\item the Hasse--Weil zeta function of the model \(X\); or
+\item the middle \(L\)-function attached to \(H^1(C)\), together with the
+elementary base factors.
+\end{enumerate}
+The distinction matters. In relative genus zero the middle factor is absent.
+In positive genus it is the central new content and cannot be manufactured from
+Riemann--Roch alone.
+
+\subsection{The classical logical chain}
+
+Tate's one-dimensional argument separates five operations:
+\[
+\begin{array}{c}
+\text{Schwartz--Bruhat space and self-dual measure}\\
+\Downarrow\\
+\text{zeta integral in an absolute-convergence half-plane}\\
+\Downarrow\\
+\text{unfolding to a Hecke Euler product}\\
+\Downarrow\\
+\text{Poisson summation and explicit boundary terms}\\
+\Downarrow\\
+\text{meromorphic continuation and functional equation.}
+\end{array}
+\]
+A two-dimensional analogue must provide analogues of \emph{all} five
+operations. Cohomological duality corresponds only to part of the fourth
+line.
+
+\begin{definition}[Minimal two-dimensional Tate package]
+A two-dimensional Tate package for \(X\) consists of:
+\begin{enumerate}[label=(T\arabic*),leftmargin=2.8em]
+\item a functorial test-object category \(\cS_X\), normally line-valued because
+the full higher adelic space has no scalar Haar measure;
+\item a residue Fourier transform
+\(\cF_X:\cS_X\to\cS_{X}^{\vee}\) with a proved inversion theorem;
+\item a zeta functional \(Z_X(\Phi,s)\) with a nonempty
+absolute-convergence domain;
+\item an unfolding identity identifying \(Z_X(\Phi,s)\), for factorizable
+data, with the intended Euler product up to explicit elementary factors;
+\item a Poisson/boundary formula compatible with the all-flags and
+archimedean limits; and
+\item a deduction of meromorphic continuation and a functional equation.
+\end{enumerate}
+Special-value or BSD consequences are a later layer, not part of this minimal
+definition.
+\end{definition}
+
+\begin{warning}
+A duality isomorphism
+\[
+\widehat{H^i_{\rm ar}(X,L)}
+\simeq H^{2-i}_{\rm ar}(X,L^!)
+\]
+does not itself define \(\cS_X\), \(Z_X\), an Euler product, or a convergence
+domain. This is the main separation enforced throughout the report.
+\end{warning}
+
+\section{Stable input from arithmetic cohomology}
+
+\subsection{The three degrees already exist}
+
+The project may use either of two group-level presentations:
+\begin{enumerate}[label=(\roman*),leftmargin=2em]
+\item the full arithmetic Parshin--Beilinson adelic complex on \(X\); or
+\item the base-arithmetic hypercohomology of \(P_L=Rf_*L\).
+\end{enumerate}
+The previous conversation sometimes identified these presentations at the
+metric/distributional level. That identification is not retained without a
+comparison theorem.
+
+For the second presentation, apply the two-term arithmetic adelic resolution
+of \(S\) to a strictly perfect representative of \(P_L\), and totalize. The
+result has three independently defined hypercohomology groups
+\[
+\mathbb H^i_{\rm ar}(X,L),\qquad i=0,1,2.
+\]
+Its spectral sequence has no possible differential after the \(E_2\)-page and
+gives
+\begin{align}
+\mathbb H^0_{\rm ar}(X,L)
+  &\simeq H^0_{\rm ar}(S,A_L),\\
+\mathbb H^2_{\rm ar}(X,L)
+  &\simeq H^1_{\rm ar}(S,B_L),\\
+0\longrightarrow H^1_{\rm ar}(S,A_L)
+  &\longrightarrow \mathbb H^1_{\rm ar}(X,L)
+  \longrightarrow H^0_{\rm ar}(S,B_L)\longrightarrow0.
+\label{eq:middle-extension}
+\end{align}
+In particular, degree two exists before a dual bundle is introduced. This
+solves the foundational circularity problem, but not the Tate problem.
+
+\subsection{The middle group does not carry an intrinsic scalar Gaussian}
+
+The old attempt tried to extract a canonical arithmetic-extension parameter
+from \eqref{eq:middle-extension}. The final audit retracted this.
+
+\begin{proposition}[Compact-by-discrete extensions split]
+Let \(B\) be a discrete abelian group and \(T\) a compact divisible abelian
+group. Every exact sequence of locally compact abelian groups
+\[
+0\longrightarrow T\longrightarrow E\longrightarrow B\longrightarrow0
+\]
+splits continuously.
+\end{proposition}
+
+\begin{proof}
+A divisible abelian group is injective, so the underlying algebraic extension
+splits. Every homomorphism from the discrete group \(B\) is continuous.
+\end{proof}
+
+Thus \(\Hom(B,T)\) parametrizes differences between splittings; it does not
+classify the extension. A Bost theta mass can evaluate a \emph{chosen}
+arithmetic extension of projective Hermitian modules, but the bare LCA middle
+group does not select such an extension. Any intrinsic middle scalar requires
+additional, presentation-independent polarization data. That construction was
+not completed.
+
+\subsection{Duality, determinant lines, and heat kernels}
+
+The following data survive:
+\begin{enumerate}[label=(\roman*),leftmargin=2em]
+\item the residue pairing at finite flags and its reciprocity law;
+\item Serre's transpose between smooth Dolbeault forms and currents on each
+compact complex fibre;
+\item the determinant line
+\[
+\lambda(P_L)=\det A_L\otimes(\det B_L)^{-1};
+\]
+\item the Quillen metric, whose positive-spectrum factor is the
+zeta-regularized Jacobian of the Dolbeault heat contraction; and
+\item Deligne's cross-effect
+\begin{equation}
+\langle L,M\rangle
+\simeq
+\lambda(L\otimes M)\otimes\lambda(L)^{-1}
+\otimes\lambda(M)^{-1}\otimes\lambda(\mathcal O_X),
+\label{eq:deligne-cross-effect}
+\end{equation}
+with arithmetic degree equal to the arithmetic intersection pairing in the
+standard normalization.
+\end{enumerate}
+These are genuine structural inputs. They produce Riemann--Roch ledgers,
+height pairings, and determinant normalizations. They do not by themselves
+produce a Hasse--Weil Euler product.
+
+\section{Reconstruction of the attempted proof}
+
+\subsection{Phase A: the formal heat--Poisson bicomplex}
+
+The first architecture placed a point Gaussian and a wrapped Gaussian in an
+\emph{arithmetic Fourier degree} \(p=0,1\), placed Dolbeault degrees in
+\(q=0,1\), and declared the total degree \(p+q\). Fourier and Serre transforms
+then appeared to send
+\[
+(p,q)\longmapsto(1-p,1-q).
+\]
+
+\StatusRetracted\ The point and wrapped Gaussians are two realizations of a
+distribution, not two terms of a cochain complex. No differential in the
+\(p\)-direction had been defined. Consequently the claimed finite-level
+bicomplex and its total cohomology did not exist.
+
+The corrected group-level replacement is the genuine base adelic degree
+applied to \(Rf_*L\), as in \eqref{eq:middle-extension}. Even there, the
+metric/distributional comparison with the full two-dimensional adelic complex
+remains open.
+
+\subsection{Phase B: the Hodge--Postnikov middle class}
+
+A second repair compared an integral contraction of a strict perfect model
+with the harmonic contraction of the Dolbeault complex and proposed a class
+\[
+\varepsilon_L\in
+\widehat{\Ext}^{\,1}_{\OK}(B_L,A_L).
+\]
+For a chosen arithmetic extension, Bost's Gaussian formalism indeed gives a
+mixed theta mass and a nonnegative defect.
+
+\StatusRetracted\ The attempt did not prove that this class descends from the
+geometry independently of the strict integral--Dolbeault comparison. The
+subsequent claim that the LCA middle extension itself supplies the class is
+false by the splitting proposition above. The normalized Haar average over
+all polarizations is a valid numerical identity, but it deliberately discards
+the geometric shape that the proposed invariant was meant to retain.
+
+\StatusDone\ Bost's theorem remains valid for explicitly supplied arithmetic
+extension data. It is a conditional refinement, not an intrinsic definition
+of \(h^1(X,\bar L)\).
+
+\subsection{Phase C: the literal Picard--Hodge theta sum}
+
+The next route tried to imitate Tate's scalar zeta integral by summing a
+Quillen/intersection weight over arithmetic line bundles. Three obstructions
+were found.
+
+\begin{enumerate}[label=(\roman*),leftmargin=2em]
+\item A linear degree is constant on \(\Pic^0\) and hence supplies no decay in
+Mordell--Weil directions.
+\item The natural quadratic intersection form on the full arithmetic Picard
+lattice has mixed sign unless one restricts to a polarized degree-zero slice
+and changes sign. A literal exponential of the full quadratic form therefore
+has no absolute-convergence half-plane.
+\item Adding a N\'eron--Tate Gaussian repairs convergence on the
+Mordell--Weil lattice, but then the resulting functional equation is an
+ordinary lattice/Epstein functional equation. No argument identifies it with
+the middle Hasse--Weil \(L\)-factor or gives an Euler-product unfolding.
+\end{enumerate}
+
+\StatusPruned\ The literal scalar Picard sum is closed as a route to the
+positive-genus Tate theorem. Height theta series remain useful for regulators
+and special-value ledgers.
+
+\subsection{Phase D: the determinant-line route}
+
+The determinant line survived the Picard-sum failure. Formula
+\eqref{eq:deligne-cross-effect} shows that the second variation of determinant
+of cohomology is the Deligne pairing. On degree-zero divisor classes,
+Faltings--Hriljac identifies the associated quadratic form, up to fixed
+normalization and sign, with the N\'eron--Tate height. Its lattice
+discriminant therefore contains the regulator, with the usual torsion-square
+normalization; vertical component complexes account for local component
+factors.
+
+\StatusDone\ This is a legitimate determinant/special-value packet.
+
+\StatusOpen\ It does not identify the packet with the leading coefficient of
+an analytically continued Hasse--Weil \(L\)-function. Such an identification
+needs Selmer or Weil--\'etale determinant data, period and integral
+trivializations, and the actual analytic continuation. In an elliptic or
+Jacobian setting these are BSD-type comparison statements.
+
+The determinant line is therefore retained as a normalization and
+leading-term side channel, not as the engine of the two-dimensional Tate
+thesis.
+
+\subsection{Phase E: fixed-coefficient Fourier--Serre transgression}
+
+After the scalar Picard route was closed, the attempt returned to a fixed line
+bundle \(L\) and finite principal-parts spaces. Here the residue pairing,
+connecting homomorphism, and Serre duality genuinely lie in one finite
+Fourier diagram. This is the strongest surviving theorem and is proved in
+\cref{sec:finite-transgression}.
+
+\StatusDone\ The finite theorem is exact and non-circular.
+
+\StatusOpen\ Passing from one finite divisor on one fibre to all vertical
+fibres, horizontal flags, and archimedean factors was not proved.
+
+\subsection{Phase F: the global Fesenko boundary and heat route}
+
+The global route combined:
+\begin{enumerate}[label=(\roman*),leftmargin=2em]
+\item higher residue reciprocity at finite flags;
+\item virtual measure lines on finite subquotients;
+\item Serre's current transpose at infinity;
+\item Dolbeault heat smoothing and Quillen torsion; and
+\item boundary distributions intended to replace the elementary boundary
+terms in Tate's one-dimensional Poisson formula.
+\end{enumerate}
+
+The local ingredients are meaningful. The global synthesis was overstated.
+The full two-dimensional adelic object is not an ordinary LCA group with a
+scalar Haar measure. One must prove compatibility through an ind--pro or
+\(C_2\)-type system, including Fourier transform, horizontal uniformity,
+archimedean nuclear limits, and zeta regularization in a determinant line.
+No such theorem was completed.
+
+\StatusOpen\ The appropriate surviving formulation is the all-fibre boundary
+transgression problem in \cref{prob:abt}. The informal phrase about taking a
+heat kernel directly on the two-dimensional adeles is deleted.
+
+Some intermediate reports announced a completed local-to-global Poisson
+theorem, a vertical Hasse--Weil unfolding, or a new genus-zero theorem. Those
+announcements are not retained. The finite residue identities survive; the
+all-flags compatibility and unfolding do not. In the split genus-zero case,
+the known zeta identity reduces to classical one-dimensional Tate theory, as
+recorded in \cref{sec:genus-zero}.
+
+\subsection{Phase G: central boundary identification and BSD}
+
+In the elliptic/Jacobian branch, the attempt proposed identifying a primitive
+central boundary quotient with the Mordell--Weil vector space. A minimally
+adequate comparison would require a map
+\[
+\mathrm{CBI}:\mathcal P_{\mathrm{cent}}(J)
+\longrightarrow J(K)\otimes_{\mathbb Z}\mathbb R
+\]
+that is:
+\begin{enumerate}[label=(\roman*),leftmargin=2em]
+\item defined and functorial;
+\item injective and surjective;
+\item compatible with the boundary pairing and the
+N\'eron--Tate/Faltings--Hriljac pairing; and
+\item compatible with the analytic multiplicity of the central zero or pole.
+\end{enumerate}
+None of these four clauses was proved as a theorem of the global boundary
+object, and the global boundary object itself remained incomplete.
+
+\StatusPruned\ CBI is removed from the core construction. It contains
+rank-and-regulator information of BSD type and can only be revisited after a
+genuine zeta functional and boundary theory exist.
+
+\subsection{Phase H: the b-calculus and APS route}
+
+The attached lecture notes organize the analytic chain
+\[
+\text{\(b\)-symbol and indicial family}
+\longrightarrow
+\text{\(b\)-parametrix}
+\longrightarrow
+\text{\(b\)-heat kernel}
+\longrightarrow
+\text{\(b\)-trace defect and eta term}.
+\]
+This is a valuable model for secondary boundary invariants at an
+archimedean degeneration. It does not supply the finite-place residue
+characters, the all-flags restricted product, or an Euler-product unfolding.
+Moreover zero modes require a genuine global smoothing perturbation or
+spectral-section comparison; simply shifting the indicial family is not a
+complete repair.
+
+\StatusPruned\ The \(b\)-calculus is retained only as an optional local
+archimedean tool. It is not the missing global arithmetic Fourier theory.
+
+\section{The surviving finite theorem}
+\label{sec:finite-transgression}
+
+\subsection{Principal parts and their residue dual}
+
+Let \(k=\mathbb F_q\), let \(C/k\) be a smooth projective geometrically
+connected curve, let \(L\) be a line bundle on \(C\), and let \(D\) be an
+effective divisor. Set
+\[
+P_D(L):=H^0\!\left(C,L(D)/L\right)
+       =H^0\!\left(D,L(D)|_D\right)
+\]
+and
+\[
+Q_D(L):=
+H^0\!\left(D,(K_C\otimes L^{-1})|_D\right).
+\]
+Local residues give a perfect \(k\)-bilinear pairing
+\begin{equation}
+\langle p,\eta\rangle_D
+=\sum_{x\in |D|}
+\Tr_{k(x)/k}\Res_x(p_x\eta_x):
+P_D(L)\times Q_D(L)\longrightarrow k.
+\label{eq:residue-pairing}
+\end{equation}
+Locally, if \(D=m[x]\) and \(t\) is a uniformizer, this is the perfect
+pairing between
+\[
+t^{-m}\mathcal O_x/\mathcal O_x
+\quad\text{and}\quad
+(\mathcal O_x/t^m\mathcal O_x)\,\dd t.
+\]
+In particular,
+\[
+\dim_k P_D(L)=\dim_k Q_D(L)=\deg D.
+\]
+
+The exact sequence
+\[
+0\longrightarrow L\longrightarrow L(D)
+\longrightarrow L(D)|_D\longrightarrow0
+\]
+gives
+\begin{equation}
+0\to H^0(L)\to H^0(L(D))\to P_D(L)
+\xrightarrow{\delta_D}H^1(L)\to H^1(L(D))\to0.
+\label{eq:principal-sequence}
+\end{equation}
+The dual exact sequence is the cohomology sequence of
+\[
+0\longrightarrow K_C\otimes L^{-1}(-D)
+\longrightarrow K_C\otimes L^{-1}
+\longrightarrow (K_C\otimes L^{-1})|_D\longrightarrow0.
+\]
+Write
+\[
+r_D:H^0(K_C\otimes L^{-1})\longrightarrow Q_D(L)
+\]
+for restriction.
+
+\begin{theorem}[Finite principal-parts Fourier--Serre transgression]
+\label{thm:finite-transgression}
+Choose the sign of \(\delta_D\) compatibly with the residue convention in
+\eqref{eq:residue-pairing}. Then:
+\begin{enumerate}[label=(\roman*),leftmargin=2em]
+\item the transpose of \(\delta_D\) under Serre duality and
+\eqref{eq:residue-pairing} is \(r_D\):
+\begin{equation}
+\langle \delta_D p,\omega\rangle_{\mathrm{Serre}}
+=\langle p,r_D\omega\rangle_D;
+\label{eq:transpose}
+\end{equation}
+\item if
+\[
+W_D(L):=\ker\delta_D
+=\im\!\bigl(H^0(L(D))\to P_D(L)\bigr),
+\]
+then
+\[
+W_D(L)^\perp=\im r_D;
+\]
+\item for a nontrivial additive character
+\(\psi:k\to\mathbb C^\times\), define the self-dually normalized finite
+Fourier transform by
+\[
+\widehat f(\eta)=q^{-\deg D/2}
+\sum_{p\in P_D(L)}f(p)\psi(\langle p,\eta\rangle_D).
+\]
+Then
+\begin{equation}
+\boxed{
+\widehat{\mathbf 1_{W_D(L)}}(\eta)
+=q^{\,\dim W_D(L)-\deg D/2}\,
+\mathbf 1_{\im r_D}(\eta).}
+\label{eq:finite-fourier}
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+The transpose identity \eqref{eq:transpose} is the standard residue
+description of the Serre-dual connecting homomorphism. In finite-dimensional
+linear algebra,
+\[
+(\ker\delta_D)^\perp=\im(\delta_D^\vee).
+\]
+By \eqref{eq:transpose}, \(\delta_D^\vee=r_D\), proving (ii). Finally,
+\[
+\widehat{\mathbf 1_W}(\eta)
+=q^{-\deg D/2}\sum_{w\in W}\psi(\langle w,\eta\rangle_D).
+\]
+The character sum equals \(\#W=q^{\dim W}\) when
+\(\eta\in W^\perp\), and vanishes otherwise. Substitute
+\(W=W_D(L)\) and use (ii).
+\end{proof}
+
+\begin{corollary}[Difference Riemann--Roch]
+\[
+\bigl(h^0(L(D))-h^0(L)\bigr)
++\bigl(h^0(K_C\otimes L^{-1})
+-h^0(K_C\otimes L^{-1}(-D))\bigr)
+=\deg D.
+\]
+Equivalently,
+\[
+\chi(L(D))-\chi(L)=\deg D.
+\]
+\end{corollary}
+
+\begin{proof}
+Take dimensions in
+\[
+\dim W_D(L)+\dim W_D(L)^\perp=\dim P_D(L)=\deg D
+\]
+and identify the two dimensions using
+\eqref{eq:principal-sequence} and \(W_D(L)^\perp=\im r_D\).
+The second form follows from Serre duality.
+\end{proof}
+
+\subsection{Exact scope of the theorem}
+
+The theorem is the clean finite analogue of the desired mechanism:
+\[
+\text{principal-parts boundary map}
+\quad\stackrel{\text{Fourier transpose}}{\longleftrightarrow}\quad
+\text{restriction of dual differentials}.
+\]
+It contains a finite Poisson formula and recovers the increment in
+Riemann--Roch. It does \emph{not} contain:
+\begin{itemize}[leftmargin=2em]
+\item an infinite restricted product over all fibres and flags;
+\item a scalar measure on the full two-dimensional adelic object;
+\item a zeta parameter \(s\) and an initial convergence domain;
+\item an unfolding to the middle Hasse--Weil Euler factors;
+\item archimedean gamma factors; or
+\item meromorphic continuation and a global functional equation.
+\end{itemize}
+Calling \cref{thm:finite-transgression} a two-dimensional Tate thesis would
+therefore be a category error.
+
+\section{No-go statements retained from the audit}
+
+\subsection{Divergence of the literal Picard sum}
+
+\begin{proposition}[Degree and \(h^0\) do not control \(\Pic^0\)]
+\label{prop:picard-divergence}
+Let \(E/K\) be an elliptic curve with \(E(K)\) infinite. For
+\(P\in E(K)\), put \(L_P=\mathcal O_E(P)\). Then
+\[
+\deg L_P=1,\qquad h^0(E_{\overline K},L_P)=1.
+\]
+Consequently, any nonzero summand depending only on
+\(\deg L_P\) and \(h^0(L_P)\) is constant on an infinite subset of
+\(\Pic^1(E)(K)\), and its unregularized Picard sum diverges.
+\end{proposition}
+
+\begin{proof}
+Every degree-one effective divisor on a genus-one curve has one-dimensional
+space of sections. The map \(P\mapsto\mathcal O_E(P)\) identifies
+\(E(K)\) with a torsor inside \(\Pic^1(E)(K)\).
+\end{proof}
+
+This proposition does not rule out a height-regularized sum
+\(\sum_P e^{-\pi t\widehat h(P)}\). It says that such a height is an
+essential extra input. The height-regularized sum is a theta series of the
+Mordell--Weil lattice; its Poisson formula is not automatically the
+Hasse--Weil functional equation.
+
+\begin{lemma}[Indefinite quadratic kernels have no convergence half-plane]
+Let \(\Lambda\) be a lattice and \(Q:\Lambda\to\mathbb R\) a quadratic form
+that is unbounded above and below on \(\Lambda\). Then
+\[
+\sum_{\lambda\in\Lambda}e^{-sQ(\lambda)}
+\]
+is not absolutely convergent for any \(s\in\mathbb C\).
+\end{lemma}
+
+\begin{proof}
+If \(\Re(s)>0\), a sequence with \(Q(\lambda)\to-\infty\) has summands whose
+absolute values tend to infinity. If \(\Re(s)<0\), use a sequence with
+\(Q(\lambda)\to+\infty\). If \(\Re(s)=0\), every summand has absolute value
+one.
+\end{proof}
+
+Thus an intersection-theoretic Picard kernel must first be restricted to a
+definite slice or modified by a polarization. That modification changes the
+analytic object and must be justified, not hidden in notation.
+
+\subsection{Sharp boundary cutoffs are not Fourier-stable multipliers}
+
+\begin{lemma}[Fourier covariance obstruction]
+Let \(G\) be a nontrivial finite abelian group or LCA group in a setting where
+Fourier inversion holds. If \(M_{\mathbf 1_A}\) is multiplication by the
+indicator of a nontrivial proper measurable subset \(A\subset G\), then
+\[
+\cF M_{\mathbf 1_A}\cF^{-1}
+\]
+is convolution by \(\widehat{\mathbf 1_A}\), not another sharp multiplication
+operator, except in degenerate cases.
+\end{lemma}
+
+\begin{proof}
+Fourier transform exchanges pointwise products and convolutions. A
+convolution operator is a multiplication operator only when its kernel is
+supported at the identity, which would force the original multiplier to be
+essentially constant.
+\end{proof}
+
+Therefore a global boundary truncation cannot simply be postulated to remain a
+sharp truncation after Fourier transform. One needs a graded or
+correspondence-valued boundary formalism.
+
+\subsection{Translation-invariant scalarization loses tangent differences}
+
+\begin{lemma}[Scalar invariant quotient]
+Let a group \(J\) act by translations \(\tau_x\) on a vector space of boundary
+distributions \(\mathcal B\), and let
+\(\beta:\mathcal B\to\mathbb C\) be a translation-invariant linear functional.
+Then
+\[
+\beta\bigl((\tau_x-1)B\bigr)=0
+\qquad\text{for every }x\in J,\ B\in\mathcal B.
+\]
+\end{lemma}
+
+\begin{proof}
+Translation invariance gives \(\beta(\tau_xB)=\beta(B)\).
+\end{proof}
+
+This elementary observation is the rigorous residue of the earlier phrase
+\emph{intrinsic boundary non-cyclicity}. It does not prove that every
+vector-valued boundary construction fails. It proves only that an invariant
+scalar quotient erases the first translation-difference directions that a
+Mordell--Weil comparison would need to distinguish.
+
+\section{The exact remaining bridge}
+
+\begin{problem}[Weak all-fibre boundary transgression]
+\label{prob:abt}
+Construct a system of virtual-measure- or determinant-line-valued boundary
+distributions for finite sets of flags of \(X\) such that:
+\begin{enumerate}[label=(A\arabic*),leftmargin=2.8em]
+\item on every smooth finite fibre and finite divisor it specializes to
+\cref{thm:finite-transgression};
+\item it is compatible with enlargement of the finite flag set and with the
+ind--pro transition maps;
+\item its residue Fourier transform sends \(L\) to the absolute dual
+\[
+L^!=\omega_{X/S}\otimes f^*\omega_{\OK/\mathbb Z}\otimes L^{-1};
+\]
+\item vertical different, component, and torsion factors are retained rather
+than silently scalarized;
+\item horizontal reciprocity supplies the finite--infinite compatibility;
+\item at archimedean places it matches Serre's current transpose and the
+Quillen determinant normalization; and
+\item the construction is independent of auxiliary local parameters,
+models, spectral cutoffs, and presentations.
+\end{enumerate}
+\end{problem}
+
+This problem is intentionally called weak: it asks only for the global
+boundary transgression, not yet for a zeta theorem.
+
+\begin{problem}[Euler unfolding and analytic continuation]
+After solving \cref{prob:abt}, construct \(Z_X(\Phi,s)\) and prove:
+\begin{enumerate}[label=(U\arabic*),leftmargin=2.8em]
+\item absolute convergence in a nonempty half-plane;
+\item factorization for restricted tensor products;
+\item equality of the local factors with the intended zeta or
+\(H^1\)-\(L\) factors, including bad places;
+\item control of the all-flags boundary terms;
+\item meromorphic continuation; and
+\item the global functional equation with the correct conductor and
+archimedean factors.
+\end{enumerate}
+\end{problem}
+
+The second problem is logically independent of merely possessing
+\(H^0,H^1,H^2\). In positive genus it is where the middle arithmetic
+information must enter.
+
+\subsection{The genus-zero sanity check}
+\label{sec:genus-zero}
+
+For the split projective line,
+\[
+\zeta(\mathbb P^1_{\OK},s)=\zeta_K(s)\zeta_K(s-1).
+\]
+Its continuation and functional equation reduce to two copies of the classical
+one-dimensional Tate thesis. This is a valid boundary test. It is not a
+proof that the positive-genus middle factor is controlled by the proposed
+two-dimensional construction.
+
+\section{Final status ledger}
+
+\begin{longtable}{@{}P{0.31\textwidth}P{0.17\textwidth}P{0.44\textwidth}@{}}
+\toprule
+Object or claim & Status & Exact reason\\
+\midrule
+\endhead
+Independent degree \(0,1,2\) group objects
+& \StatusInput
+& Supplied by the existing arithmetic cohomology framework; degree two is
+not defined by duality.\\
+
+Residue/Serre degree reversal
+& \StatusInput
+& Accepted in its finite-flag and compact-fibre scope.\\
+
+Determinant line and Deligne pairing
+& \StatusDone
+& Standard determinant-of-cohomology formalism; useful for intersection and
+height Hessians.\\
+
+Quillen torsion from heat contraction
+& \StatusDone
+& Positive-spectrum zeta determinant on compact complex fibres.\\
+
+Formal point/wrapped heat bicomplex
+& \StatusRetracted
+& Two Fourier realizations were mislabeled as cochain degrees.\\
+
+Canonical middle class from the LCA extension
+& \StatusRetracted
+& The compact-by-discrete extension splits; no intrinsic class is selected.\\
+
+Bost mixed theta for chosen arithmetic extension
+& \StatusDone
+& Valid only after the extension/polarization is explicitly supplied.\\
+
+Literal scalar Picard sum
+& \StatusPruned
+& No decay on \(\Pic^0\); indefinite kernels have no convergence region.\\
+
+Height-regularized Mordell--Weil theta
+& \StatusDone
+& Ordinary lattice theta theory; not identified with the Hasse--Weil
+\(L\)-function.\\
+
+Determinant/Hessian regulator packet
+& \StatusDone
+& Retained as special-value normalization, not analytic continuation.\\
+
+Finite principal-parts Fourier--Serre theorem
+& \StatusDone
+& \Cref{thm:finite-transgression}.\\
+
+All-fibre boundary transgression
+& \StatusOpen
+& \Cref{prob:abt}; no compatible global limit was constructed.\\
+
+Scalar sharp-boundary Fourier covariance
+& \StatusRetracted
+& Fourier conjugation turns multiplication into convolution.\\
+
+Central boundary identification with Mordell--Weil
+& \StatusPruned
+& Requires an unconstructed boundary quotient and BSD-type rank/pairing
+comparisons.\\
+
+\(b\)-calculus/APS as global arithmetic engine
+& \StatusPruned
+& Controls an archimedean analytic boundary, not all arithmetic flags or the
+Euler product.\\
+
+Euler-product unfolding
+& \StatusOpen
+& No global zeta functional with an initial convergence domain was supplied.\\
+
+Positive-genus continuation and functional equation
+& \StatusOpen
+& Not a consequence of the retained finite Fourier identity.\\
+
+BSD or special-value theorem
+& \StatusOpen
+& Not claimed; determinant data alone do not identify an analytic leading
+coefficient.\\
+\bottomrule
+\end{longtable}
+
+\section{Source triage}
+
+The attached sources are valuable, but most do not address the missing global
+harmonic-analysis step. The following triage prevents the project from
+drifting back into height inequalities or local analytic estimates.
+
+\begin{longtable}{@{}P{0.28\textwidth}P{0.20\textwidth}P{0.44\textwidth}@{}}
+\toprule
+Attached source & Role retained here & What it does not supply\\
+\midrule
+\endhead
+Gillet--Soul\'e, \emph{Characteristic Classes I--II}
+& Arithmetic intersection and characteristic-class background
+& No higher-adelic Schwartz space or zeta unfolding.\\
+
+Deligne, \emph{Le d\'eterminant de la cohomologie}
+& Determinant line and Deligne-pairing cross-effect
+& No Hasse--Weil continuation.\\
+
+Bost, \emph{Theta Invariants} and lecture notes
+& One-dimensional lattice Poisson theory and theta defects for supplied
+Hermitian extensions
+& No canonical polarization of the surface middle group; no positive-genus
+Euler product.\\
+
+Wentworth, Wilms, and Faltings on determinants, delta, and degeneration
+& Archimedean Quillen/Green normalization and degeneration diagnostics
+& No finite-place all-flags transgression.\\
+
+Jorgenson--Kramer papers
+& Metric, heat, Selberg-zeta, and degeneration estimates in their stated
+Riemann-surface settings
+& No two-dimensional arithmetic Poisson theorem.\\
+
+Parshin (1990)
+& Motivation for arithmetic-surface inequalities and Diophantine consequences
+& This is a BMY/Szpiro/ramified-covering route, not a Tate-thesis proof.\\
+
+Kausz and Yamaki
+& Established hyperelliptic discriminant and height applications
+& Family-specific height inequalities do not construct the missing global
+zeta functional.\\
+
+\emph{Notes on the \(b\)-Calculus and the APS Index Theorem}
+& Optional archimedean boundary technology
+& No arithmetic restricted product, residue reciprocity, or Euler unfolding.\\
+\bottomrule
+\end{longtable}
+
+Two housekeeping observations:
+\begin{itemize}[leftmargin=2em]
+\item the two attached Yamaki PDFs are duplicate copies of the same 2008
+paper;
+\item the file labelled \texttt{Number58 (1).pdf} is Deligne's
+\emph{Le d\'eterminant de la cohomologie}.
+\end{itemize}
+
+\section{Clean research program after pruning}
+
+Only the following sequence should remain active:
+\begin{enumerate}[label=\textbf{Step \arabic*.},leftmargin=4.2em]
+\item Formalize \cref{thm:finite-transgression} over nonreduced and
+semistable fibres, keeping the different and component modules explicit.
+\item Prove the compatible all-fibre, virtual-measure-valued limit of
+\cref{prob:abt}. Do not introduce a scalar global zeta integral before this
+step is complete.
+\item Define the global test category and zeta functional, then prove an
+actual absolute-convergence region.
+\item Prove Euler-product unfolding, including the positive-genus middle
+factor and bad places.
+\item Use the global boundary formula to deduce continuation and the
+functional equation.
+\item Only afterward compare central boundary multiplicities and pairings
+with Selmer, Mordell--Weil, regulator, or BSD data.
+\end{enumerate}
+
+The deleted branches are the literal Picard sum; intrinsic LCA polarization;
+scalar sharp-boundary projection; immediate CBI/BSD; BMY/Szpiro; and use of
+the \(b\)-calculus as a global arithmetic engine.
+
+\section{Conclusion}
+
+The previous conversation found a real piece of the desired mechanism butmistook its scale. On a finite principal-parts space, Fourier transform and
+Serre transposition are exactly the same linear-algebraic operation, and the
+result recovers a difference Riemann--Roch identity. That is the durable
+advance.
+
+The missing theorem is not another definition of \(H^0,H^1,H^2\), another
+theta scalar, or another determinant formula. It is a global compatibility
+theorem that carries the finite transgression through every arithmetic fibre,
+horizontal flag, archimedean factor, and virtual measure line, followed by a
+separate Euler-product and convergence argument. Until those two stages are
+proved, the positive-genus two-dimensional Tate thesis remains unproved.
+
+\begin{thebibliography}{99}
+\small
+
+\bibitem{Tate}
+J.~Tate,
+\emph{Fourier analysis in number fields and Hecke's zeta-functions},
+in J.~W.~S. Cassels and A.~Fr\"ohlich (eds.),
+\emph{Algebraic Number Theory}, Academic Press, 1967.
+
+\bibitem{DeligneDet}
+P.~Deligne,
+\emph{Le d\'eterminant de la cohomologie},
+Contemporary Mathematics \textbf{67} (1987), 93--177.
+
+\bibitem{GS1}
+H.~Gillet and C.~Soul\'e,
+\emph{Characteristic classes for algebraic vector bundles with Hermitian
+metric, I},
+Annals of Mathematics \textbf{131} (1990), 163--203.
+
+\bibitem{GS2}
+H.~Gillet and C.~Soul\'e,
+\emph{Characteristic classes for algebraic vector bundles with Hermitian
+metric, II},
+Annals of Mathematics \textbf{131} (1990), 205--238.
+
+\bibitem{BostTheta}
+J.-B.~Bost,
+\emph{Theta invariants of Euclidean lattices and infinite dimensional
+Hermitian vector bundles over arithmetic curves},
+arXiv:1512.08946v2.
+
+\bibitem{BostThermo}
+J.-B.~Bost,
+\emph{Euclidean lattices, theta invariants, and thermodynamic formalism},
+arXiv:1909.04992v1.
+
+\bibitem{Wentworth}
+R.~A.~Wentworth,
+\emph{Precise constants in bosonization formulas on Riemann surfaces II},
+preprint, 2010.
+
+\bibitem{Wilms}
+R.~Wilms,
+\emph{The Delta Invariant in Arakelov Geometry},
+Ph.D. thesis, Universit\"at Bonn, 2016.
+
+\bibitem{FaltingsDeg}
+G.~Faltings,
+\emph{Arakelov geometry on degenerating curves},
+Journal f\"ur die reine und angewandte Mathematik \textbf{771} (2021),
+65--84.
+
+\bibitem{JK2001}
+J.~Jorgenson and J.~Kramer,
+\emph{Bounds for special values of Selberg zeta functions of Riemann
+surfaces},
+Journal f\"ur die reine und angewandte Mathematik \textbf{541} (2001),
+1--28.
+
+\bibitem{JK2004}
+J.~Jorgenson and J.~Kramer,
+\emph{Bounding the sup-norm of automorphic forms},
+Geometric and Functional Analysis \textbf{14} (2004), 1267--1277.
+
+\bibitem{JK2006}
+J.~Jorgenson and J.~Kramer,
+\emph{Non-completeness of the Arakelov-induced metric on moduli space of
+curves},
+Manuscripta Mathematica \textbf{119} (2006), 453--463.
+
+\bibitem{Parshin}
+A.~N.~Parshin,
+\emph{On the application of ramified coverings in the theory of
+Diophantine equations},
+Mathematics of the USSR-Sbornik \textbf{66} (1990), 249--264.
+
+\bibitem{Kausz}
+I.~Kausz,
+\emph{A discriminant and an upper bound for \(\omega^2\) for hyperelliptic
+arithmetic surfaces},
+Compositio Mathematica \textbf{115} (1999), 37--69.
+
+\bibitem{Yamaki}
+K.~Yamaki,
+\emph{Effective calculation of the geometric height and the Bogomolov
+conjecture for hyperelliptic curves over function fields},
+Journal of Mathematics of Kyoto University \textbf{48} (2008), 401--443.
+
+\end{thebibliography}
+
+\end{document}

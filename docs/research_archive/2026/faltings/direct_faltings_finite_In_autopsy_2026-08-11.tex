@@ -1,0 +1,1076 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=0.82in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,longtable,array}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage{cleveref}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=MidnightBlue,
+  citecolor=ForestGreen,
+  urlcolor=RoyalBlue,
+  pdftitle={Direct Faltings modular-degree program: finite In autopsy},
+  pdfauthor={OpenAI Codex}
+}
+
+\setlist[itemize]{leftmargin=1.6em,itemsep=0.25em,topsep=0.3em}
+\setlist[enumerate]{leftmargin=1.8em,itemsep=0.25em,topsep=0.3em}
+\renewcommand{\arraystretch}{1.17}
+\allowdisplaybreaks
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\R}{\mathbf R}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\cY}{\mathcal Y}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\wh}{\widehat}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\divi}{\operatorname{div}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Frob}{\operatorname{Frob}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\VSC}{\mathsf{VSC}}
+
+\title{\textbf{Direct Faltings modular-degree program}\\
+Finite-place $I_n$ autopsy after graph resolution}
+\author{A symbolic local report in the fixed regular/admissible convention}
+\date{11 August 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This report belongs exclusively to the \emph{direct Faltings modular-degree
+program}.  It is separate from the Wilms/Parshin/BMY special-locus program;
+no hyperelliptic discriminant, $\chi_{18}$ input, or universal BMY hypothesis
+is used.  The instruction dated 11 August 2026 supersedes every earlier
+upper-wall instruction.
+
+At an odd prime $p\parallel N$, the horizontal $I_n$ calculation and its
+Schur-complement check are complete.  In the notation defined below, the
+exact finite identity is
+\[
+ \frac{(\wh b_\phi^2)_p}{\log p}
+ =2M_p+\frac{nH^2}{12}
+  -\frac12\sum_{i,j}m_im_j r_n(a_i-a_j)
+  +2Ht_{\phi,p}-\nu_{\phi,p}^{\!T}L_{C_n}\nu_{\phi,p}.
+\]
+Equivalently, the first two noncollision terms are
+\[
+ \frac{H^2}{12n}+\mu_p^{T}L_{C_n}^{+}\mu_p.
+\]
+The positive resistance coefficient and its sign are independently recovered
+by eliminating the degree-zero vertical variable from the block intersection
+matrix.  Reflexive and Fitting defects supported in codimension two contribute
+exactly zero to this divisor-square convention; the height-one different and
+the graph-resolution discrepancy remain in the explicitly defined pair
+$(t_{\phi,p},\nu_{\phi,p})$.
+
+The smallest missing local identity is the evaluation of the single signed
+vertical specialization correction
+\[
+ \VSC_{\phi,p}:=2Ht_{\phi,p}
+   -\nu_{\phi,p}^{T}L_{C_n}\nu_{\phi,p}
+\]
+from the resolved modular map.  Existing integrality, primitivity, optimality,
+Atkin--Lehner, and N\'eron-model results do not compute it.  Therefore the
+principal verdict is \textbf{D: LEDGER INCOMPLETE}.  RDI, SMAB, and global
+Hecke-family work remain frozen.
+\end{abstract}
+
+\tableofcontents
+
+\section{Authority, separation, and exact scope}
+
+Let $E/\Q$ be semistable of conductor $N$, and let
+\[
+ \phi:X=X_0(N)\longrightarrow E,\qquad \phi(\infty)=O_E,
+\]
+be the optimal modular parametrization.  Put
+\[
+ d=\deg\phi,\qquad H=2g(X)-2,
+\]
+and, in the fixed regular-model/admissible convention,
+\[
+ \wh b_\phi=\phi_*\wh\omega_X,\qquad
+ \wh L_\phi=d\wh\omega_X-\phi^*\wh b_\phi,
+ \qquad
+ \Xi_\phi=\frac{\wh b_\phi^2-d\wh\omega_X^2}8.
+\]
+The projection identity is
+\[
+ -\wh L_\phi^2=8d\Xi_\phi.
+\]
+
+This report does not attempt the global estimate
+$\Xi_\phi\ll_\epsilon N^{2+\epsilon}H\log N$.  It performs only the
+finite-place autopsy at an odd prime $p\parallel N$ for which the optimal
+target has geometric multiplicative type $I_n$, with
+\[
+ n=v_p(\Delta_{\min}(E)).
+\]
+The modular degree $d$ is never held fixed while $n$ varies.  There is no
+placewise sign assertion for $\Xi_{\phi,p}$.  Metric changes at infinity do
+not affect any calculation below, but no uniform estimate for their global
+effect is assumed.
+
+\paragraph{Supersession and separation.}
+The 11 August 2026 prompt is the sole controlling authority for this round.
+The Wilms/Parshin/BMY materials are deliberately not used.  Conversely, the
+verdict here has no implication for that separate program.  The retired
+norm-one trace metric and direct-image determinant architecture are not
+restarted.
+
+\section{Source and version ledger}
+
+The load-bearing external inputs are recorded here before they are used.
+Page numbers refer to printed pages when available and otherwise to PDF pages.
+
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.18\textwidth}
+                  >{\raggedright\arraybackslash}p{0.48\textwidth}
+                  >{\raggedright\arraybackslash}p{0.24\textwidth}}
+\toprule
+Input & Exact source and location & Use here\\
+\midrule
+\endfirsthead
+\toprule
+Input & Exact source and location & Use here\\
+\midrule
+\endhead
+Multiplicative local height & Silverman, \emph{Advanced Topics in the
+Arithmetic of Elliptic Curves}, GTM 151 (1994), Chapter VI, Theorem 4.2.
+The Bernoulli convention is independently restated in Silverman,
+arXiv:2402.14771v3 (18 April 2024), Definition 12 and Lemma 13(c), pp.~7--9.
+& Fixes $\frac n2B_2(a/n)$ and the $n/12$ baseline.\\
+
+Intersection/local-height normalization & Busch--M\"uller,
+arXiv:1003.2050v3, Theorem 1, p.~2; equation (3), p.~2; Hriljac Lemma 4 and
+Faltings--Hriljac Theorem 5, p.~4. & Fixes the finite intersection sign and
+the relation to the canonical height.\\
+
+Graph Laplacian & Holmes--de Jong, arXiv:1304.4768v2 (6 January 2014),
+\S7, especially Proposition 7.3, Proposition 7.4 and Corollary 7.5,
+pp.~17--18. & The component matrix is $-L$; $L^+$ gives the positive Green
+pairing.\\
+
+$I_n$ components & Cremona, ``Computing in component groups of elliptic
+curves,'' ANTS VIII, LNCS 5011 (2008), pp.~118--124, especially pp.~118 and
+122--123; Dokchitser--Dokchitser, arXiv:1208.5519v4, Table 1, pp.~2--3, and
+Theorem A.1, p.~19. & Split/nonsplit Tamagawa groups, Tate parameter, and
+geometric component labels.\\
+
+Target differential & Edixhoven, \emph{Stable models of modular curves and
+applications} (PhD thesis, 5 June 1989), Proposition 4.1.2, printed p.~44.
+& The N\'eron differential has exponent $a=0$ for type $I_\nu$.\\
+
+Dualizing trace & Cais, \emph{Ann. Inst. Fourier} 59 (2009), \S4,
+equations (4.9)--(4.14) and Proposition 4.5, pp.~2272--2274; Proposition 5.5,
+p.~2278. & Grothendieck-duality trace/pullback for finite generically
+\'etale maps of relative curves.\\
+
+Reflexive and codimension two & Hartshorne's codimension-one description of
+rank-one reflexive sheaves, as organized in the Stacks Project, Tags 0AVT and
+0EBM (version accessed 11 August 2026); Fulton, \emph{Intersection Theory},
+2nd ed., \S15.3. & A rank-one reflexive divisor is determined at height one;
+a finite-length defect has $c_1=0$.\\
+
+Resolution/Stein model & Lipman, ``Desingularization of two-dimensional
+schemes,'' \emph{Ann. Math.} 107 (1978), Main Theorem, pp.~151--152; standard
+Stein factorization. & Resolves the graph over the fixed regular source and
+produces a normal finite intermediate surface.\\
+
+Deligne--Rapoport fibre & Deligne--Rapoport, LNM 349 (1973), VI.6.7 and
+VI.6.9; Jordan--Ribet--Scholl, \emph{Compos. Math.} 160 (2024), Theorem 2.3
+and its proof, printed pp.~26--27. & At $p\parallel N$, two main components
+meet at supersingular points, with only the stated $A_2/A_3$ resolution
+exceptions.\\
+
+Integral newform & \v{C}esnavi\v{c}ius--Neururer--Saha, \emph{JEMS} 26
+(2024), Theorem 5.15 and Remark 5.16, printed pp.~623--625; Lemma 7.1,
+p.~632. & $\omega_f$ is integral and primitive; $\pi\pi^\vee=[d]$.\\
+
+Semistable Manin constant & \v{C}esnavi\v{c}ius, ``The Manin constant in the
+semistable case,'' version 3 May 2017, Theorem 1.2 (= Theorem 2.13),
+pp.~1 and 7. & $c_E=\pm1$ for the optimal semistable quotient.\\
+
+Watkins normalization & Watkins, ``Computing the modular degree of an
+elliptic curve,'' \emph{Experimental Mathematics} 11 (2002), displayed
+formula on printed p.~2; analytic formula and motivic correction on printed
+p.~4. & Uses $L(\Sym^2E,2)/(\pi i\Omega_E)$, not a shifted $s=1$ value.\\
+
+Isogeny transfer & Dokchitser--Dokchitser, arXiv:1208.5519v4 (28 October
+2013), Table 1, Theorems 1.2, 6.1 and 8.7, and Appendix A. & Transfers
+thickness, splitness, Tamagawa number, differential, and periods.\\
+
+Rational isogeny graph & Chiloyan--Lozano-Robledo,
+arXiv:2001.05616v3 (14 December 2020), Theorem 1.2, pp.~2--3, and Theorem
+4.3, p.~6. & At most eight $\Q$-isomorphism classes; prime edge labels lie
+in the explicit finite list with maximum $163$.\\
+\bottomrule
+\end{longtable}
+
+\section{The fixed local arithmetic model and convention}
+
+\subsection{Base change and normalization}
+
+Put $K=\Q_p$.  Choose a finite Galois extension $K'/K$ over which the
+geometric components of the target and all horizontal branches under
+discussion are defined.  If $e=e(K'/K)$ and $f=f(K'/K)$, integral
+intersections over $\mathcal O_{K'}$ are divided by $e$; equivalently, the
+arithmetic intersection $i_{K'}f\log p$ is divided by $[K':K]=ef$.  Thus
+all valuations below satisfy $v(p)=1$, and every displayed local arithmetic
+quantity is a coefficient of $\log p$.  Pullback contains all Galois
+conjugates, so the result descends and is independent of $K'$.
+
+Let $\cE/\Z_p$ be the minimal proper regular model of $E$.  Geometrically
+its special fibre has components
+\[
+ C_a,\qquad a\in\Z/n\Z,
+\]
+with $C_0$ the identity component.  We use the multigraph convention:
+$I_1$ is one vertex with one loop, $I_2$ has two parallel edges, and
+$I_n$ for $n\ge3$ is the usual $n$-cycle.  On the degree-zero vertical
+subspace, the component intersection matrix is
+\[
+ (C_a\cdot C_b)_p=-\bigl(L_{C_n}\bigr)_{ab}\log p.
+\]
+The fibre vector $\one$ spans the kernel.
+
+The N\'eron differential $\omega_E$ generates the relative dualizing sheaf
+in codimension one for type $I_n$; this is the $a=0$ row of Edixhoven's
+Proposition 4.1.2.  We therefore take
+\[
+ K_{\cE/\Z_p}=\divi(\omega_E)=0
+\]
+in the local canonical-divisor calculation.  This choice fixes the target
+whole-fibre gauge.  At infinity the global admissible metric remains the one
+specified in the program, but it plays no role in the finite calculation.
+
+\subsection{Resolved graph and Stein factorization}
+
+Let $\cX_0$ be the fixed regular model used to define $\wh\omega_X$.
+Resolve the rational extension of $\phi$ by normalizing the closure of its
+graph and resolving the resulting two-dimensional scheme.  We obtain
+\[
+ \cX\xrightarrow{\rho}\cY\xrightarrow{\psi}\cE,
+ \qquad r:\cX\longrightarrow\cX_0,\qquad F:=\psi\circ\rho.
+\]
+Here $\cX$ is regular, $r$ and $\rho$ are proper birational morphisms,
+$\cY$ is normal, and $\psi$ is finite.  This is the Stein factorization of
+the resolved map.  All exceptional curves are vertical because the generic
+map was already a morphism.
+
+Define canonical discrepancies by
+\begin{align}
+ K_{\cX/\Z_p}&=r^*K_{\cX_0/\Z_p}+E_r,\label{eq:Er}\\
+ K_{\cX/\Z_p}&=\rho^*K_{\cY/\Z_p}+C_\rho,\label{eq:Crho}\\
+ K_{\cY/\Z_p}&=\psi^*K_{\cE/\Z_p}+D_\psi.\label{eq:Dpsi}
+\end{align}
+Here $\rho^*$ in \eqref{eq:Crho} means the divisorial (double-dual)
+pullback of the rank-one reflexive canonical module; this convention
+defines $C_\rho$ even when $\cY$ is not Gorenstein.  The last equality is
+an equality of Weil divisors obtained from the same reflexive module.
+At every height-one point both local rings are DVRs, and the coefficient
+of $D_\psi$ is the ordinary different exponent.  Divisorial pullback is
+additive with the Cartier summand $\psi^*K_{\cE/\Z_p}$, so combining
+\eqref{eq:Er}--\eqref{eq:Dpsi} gives the exact divisor identity
+\begin{equation}
+ Z_\phi^{\mathrm{alg}}
+ :=r^*K_{\cX_0/\Z_p}-F^*K_{\cE/\Z_p}
+ =\rho^*D_\psi+C_\rho-E_r.                 \label{eq:Zalg}
+\end{equation}
+
+\section{Derivation of \texorpdfstring{$\wh b_\phi$}{b-phi} versus the horizontal divisor}
+
+\subsection{The height-one pushforward}
+
+Split the different divisor into horizontal and vertical parts,
+$D_\psi=D_{\psi,h}+D_{\psi,v}$.  Its horizontal pushforward is the critical
+value divisor
+\[
+ B_h=\psi_*D_{\psi,h}=\sum_i m_iQ_i,
+ \qquad \deg B_h=\sum_i m_i=H.
+\]
+Since $C_\rho$ is $\rho$-exceptional, every component of it maps to a
+closed point of $\cY$, hence to a closed point of $\cE$.  Therefore
+\[
+ F_*C_\rho=0\quad\text{as a codimension-one cycle on }\cE.
+\]
+Pushing \eqref{eq:Zalg} forward now gives, without a remainder,
+\begin{equation}
+ b_\phi=B_h+V_{\phi,p}^{\mathrm{raw}},
+ \qquad
+ V_{\phi,p}^{\mathrm{raw}}
+ =\psi_*D_{\psi,v}-F_*E_r.                 \label{eq:rawdecomp}
+\end{equation}
+
+This formula is completely explicit in height-one data.  Write
+\[
+ V_{\phi,p}^{\mathrm{raw}}=\sum_{a\in\Z/n\Z}q_aC_a.
+\]
+For a vertical prime $\Delta\subset\cY$ above $C_a$, let
+$\delta_\Delta$ be the different exponent of the corresponding DVR
+extension.  For an $r$-exceptional curve $\Gamma$ with coefficient
+$e_\Gamma$ in $E_r$ and with $F(\Gamma)=C_a$, put
+\begin{align}
+ \beta_a&:=\sum_{\Delta\mapsto C_a}
+ [\kappa(\Delta):\kappa(C_a)]\,\delta_\Delta,\label{eq:beta}\\
+ \epsilon_a&:=\sum_{\substack{\Gamma\subset\supp(E_r)\\F(\Gamma)=C_a}}
+ [\kappa(\Gamma):\kappa(C_a)]\,e_\Gamma.\label{eq:epsilon}
+\end{align}
+Then
+\begin{equation}
+ q_a=\beta_a-\epsilon_a.                   \label{eq:q}
+\end{equation}
+Thus the vertical branch/different contribution is $\beta$, the graph
+resolution contribution is $-\epsilon$, and $C_\rho$ contributes zero after
+the pushforward relevant to $b_\phi$.
+
+\subsection{Reflexive and Fitting terms are zero in this convention}
+
+The equality \eqref{eq:Dpsi} may fail to be represented by an invertible
+sheaf at finitely many closed points of the normal surface $\cY$.  This does
+not create a new Weil divisor: a rank-one reflexive sheaf on a normal
+surface is determined by its height-one localizations.  Consequently the
+entire codimension-one reflexive contribution is already the vector
+$\beta$ in \eqref{eq:beta}.
+
+Likewise, the quotient between a torsion-free rank-one module and its
+reflexive hull, and any associated Fitting defect, has finite length.  Its
+class has $c_1=0$ and begins in codimension two.  Since the present object is
+literally the arithmetic Chow divisor $b_\phi=F_*c_1(r^*\omega_{\cX_0})$ and
+the requested expression is $\wh b_\phi^2$, no localized $c_2$ is
+inserted.  Therefore, in this fixed convention,
+\begin{equation}
+ R_{\mathrm{Fitt},p}=0,
+ \qquad V_{\mathrm{refl},p}^{\mathrm{extra}}=0.   \label{eq:fittzero}
+\end{equation}
+If one instead defines a determinant of a derived direct image, a localized
+$c_2$ can occur; that is a different object and is not the program's
+$\wh b_\phi$.  Equation \eqref{eq:fittzero} is therefore a convention
+statement with mathematical content, not an omitted remainder.
+
+\section{Horizontal \texorpdfstring{$I_n$}{In} calculation}
+
+\subsection{Galois-stable component distribution}
+
+Record the geometric specializations of the critical values as the
+Galois-stable weighted multiset
+\[
+ \{(a_i,m_i)\},\qquad a_i\in\Z/n\Z.
+\]
+Define
+\begin{equation}
+ w_a:=\sum_{a_i=a}m_i,\qquad
+ H=\sum_aw_a,\qquad
+ \mu:=w-\frac Hn\one.                       \label{eq:mu}
+\end{equation}
+Thus $\one^T\mu=0$.  The actual Frobenius action is retained:
+\begin{itemize}
+\item in the split case, geometric Frobenius fixes each component label;
+\item in the nonsplit case, after fixing the identity component and an
+orientation, geometric Frobenius sends $a\mapsto-a$, so $w_a=w_{-a}$.
+\end{itemize}
+This uses the geometric $n$-gon, not the rational Tamagawa number.  The
+rational component group has order
+\[
+ c_p=\begin{cases}
+ n,&\text{split},\\
+ 1,&\text{nonsplit and $n$ odd},\\
+ 2,&\text{nonsplit and $n$ even}.
+ \end{cases}
+\]
+
+Let
+\begin{equation}
+ M_p:=\sum_{i<j}m_im_j\,i_p(Q_i,Q_j),      \label{eq:Mp}
+\end{equation}
+where the intersection is the normalized geometric intersection from
+\S3.1.  Galois conjugates and residue degrees are already included.
+
+\subsection{Bernoulli kernel and resistance}
+
+For $0\le i\le n$, put
+\[
+ B_2(x)=x^2-x+\frac16,\qquad
+ r_n(i)=\frac{i(n-i)}n.
+\]
+Direct algebra gives the required convention check
+\begin{equation}
+ \frac n2B_2\!\left(\frac in\right)
+ =\frac n{12}-\frac{i(n-i)}{2n}
+ =\frac n{12}-\frac12r_n(i).                \label{eq:B2}
+\end{equation}
+For the $n$-cycle,
+\begin{equation}
+ (L_{C_n}^+)_{ab}=c_n-\frac12r_n(a-b),
+ \qquad c_n=\frac{n^2-1}{12n}.              \label{eq:Lplus}
+\end{equation}
+Equations \eqref{eq:B2} and \eqref{eq:Lplus} imply the exact kernel identity
+\begin{equation}
+ \frac n2B_2\!\left(\frac{a-b}{n}\right)
+ =(L_{C_n}^+)_{ab}+\frac1{12n}.             \label{eq:kernel}
+\end{equation}
+Consequently
+\begin{align}
+ \sum_{i,j}m_im_j\frac n2B_2\!\left(
+       \frac{a_i-a_j}{n}\right)
+ &=\frac{nH^2}{12}
+   -\frac12\sum_{i,j}m_im_jr_n(a_i-a_j)\label{eq:uncentered}\\
+ &=\frac{H^2}{12n}+\mu^TL_{C_n}^+\mu.       \label{eq:centeredkernel}
+\end{align}
+The apparent $nH^2/12$ baseline is therefore not by itself the centered
+answer: most of it is paired with the negative pair-resistance term.
+
+With Silverman's local canonical-height normalization, the horizontal
+admissible divisor has local square
+\begin{equation}
+ \boxed{\displaystyle
+ \frac{(\wh B_h^2)_p}{\log p}
+ =2M_p+\frac{nH^2}{12}
+  -\frac12\sum_{i,j}m_im_jr_n(a_i-a_j)
+ =2M_p+\frac{H^2}{12n}+\mu^TL_{C_n}^+\mu.}
+                                                        \label{eq:Bh2}
+\end{equation}
+For weight one on the identity component, the self-term is
+$(n/12)\log p$.  Thus
+\[
+ \sum_p\frac{n_p}{12}\log p
+ =\frac1{12}\log|\Delta_{\min}(E)|
+\]
+is recovered as a normalization check only; it is not used as an inequality.
+
+\section{The complete symbolic vertical/model correction}
+
+\subsection{The canonical horizontal representative}
+
+The admissible horizontal divisor in \eqref{eq:Bh2} may be represented at
+$p$ by the vertical coefficient vector
+\begin{equation}
+ v^{\mathrm{ad}}
+ :=L_{C_n}^{+}\mu+\frac{H}{24n}\one.        \label{eq:vad}
+\end{equation}
+The degree-zero part solves the component-orthogonality equation; the
+whole-fibre term fixes precisely the Bernoulli constant in
+\eqref{eq:kernel}.  Define the residual vertical divisor by
+\begin{equation}
+ U_{\phi,p}:=V_{\phi,p}^{\mathrm{raw}}
+   -\sum_av_a^{\mathrm{ad}}C_a,
+ \qquad
+ u:=q-v^{\mathrm{ad}}.                      \label{eq:u}
+\end{equation}
+Decompose it uniquely as
+\begin{equation}
+ u=t_{\phi,p}\one+\nu_{\phi,p},\qquad
+ t_{\phi,p}=\frac1n\one^Tu,\qquad
+ \one^T\nu_{\phi,p}=0.                     \label{eq:tnu}
+\end{equation}
+By \eqref{eq:q}, this is an explicit expression in the requested model data:
+\begin{equation}
+ \boxed{\displaystyle
+ t_{\phi,p}\one+\nu_{\phi,p}
+ =\beta-\epsilon-L_{C_n}^{+}\mu
+  -\frac{H}{24n}\one.}                     \label{eq:tnuexplicit}
+\end{equation}
+
+The arithmetic Chow decomposition, as opposed to the raw cycle
+decomposition \eqref{eq:rawdecomp}, is now
+\begin{equation}
+ \wh b_\phi=\wh B_h+\wh U_{\phi,p}
+ \quad\text{at }p.                          \label{eq:hatdecomp}
+\end{equation}
+Thus $U_{\phi,p}$ is precisely the $V_{\phi,p}$ of the requested hatted
+expansion; the superscript \emph{raw} in \eqref{eq:rawdecomp} distinguishes
+the underlying vertical cycle before the admissible representative is
+absorbed into $\wh B_h$.  In particular,
+\begin{equation}
+ (\wh b_\phi^2)_p=(\wh B_h^2)_p
+ +2(\wh B_h,\wh U_{\phi,p})_p
+ +(\wh U_{\phi,p}^2)_p+R_{\mathrm{Fitt},p}. \label{eq:squareexpansion}
+\end{equation}
+
+\subsection{Exact expansion and the four classes}
+
+The intersection of $\wh B_h$ with the centered part of $U_{\phi,p}$
+cancels: $w^T\nu-(L^+\mu)^TL\nu=0$.  The fibre part has square zero and
+meets a degree-$H$ horizontal divisor in $H$.  Hence
+\begin{align}
+ \frac{2(\wh B_h,\wh U_{\phi,p})_p}{\log p}
+   &=2Ht_{\phi,p},\label{eq:cross}\\
+ \frac{(\wh U_{\phi,p}^2)_p}{\log p}
+   &=-\nu_{\phi,p}^TL_{C_n}\nu_{\phi,p}.   \label{eq:U2}
+\end{align}
+Together with \eqref{eq:fittzero}, this proves
+\begin{equation}
+ \boxed{\displaystyle
+ \frac{(\wh b_\phi^2)_p}{\log p}
+ =2M_p+\frac{nH^2}{12}
+  -\frac12\sum_{i,j}m_im_jr_n(a_i-a_j)
+  +2Ht_{\phi,p}
+  -\nu_{\phi,p}^TL_{C_n}\nu_{\phi,p}.}     \label{eq:b2full}
+\end{equation}
+There is no unnamed remainder.
+
+The required four-way split is therefore:
+\begin{align*}
+ \mathrm{I}\quad&\frac{nH^2}{12}
+ &&\text{universal minimal-discriminant/Bernoulli baseline},\\
+ \mathrm{II}\quad&-\frac12\sum_{i,j}m_im_jr_n(a_i-a_j)
+ &&\text{component-group pair-resistance},\\
+ \mathrm{III}\quad&2\sum_{i<j}m_im_j i_p(Q_i,Q_j)
+ &&\text{horizontal Maxwell collision term},\\
+ \mathrm{IV}\quad&2Ht_{\phi,p}
+       -\nu_{\phi,p}^TL_{C_n}\nu_{\phi,p}
+ &&\text{different/resolution/reflexive/Fitting correction}.
+\end{align*}
+Within IV, the different is $\beta$, graph resolution is $-\epsilon$,
+$C_\rho$ pushes to zero, the extra reflexive divisor is zero, and
+$R_{\mathrm{Fitt},p}=0$.  These statements exhaust the terms forced by
+the resolved morphism.
+
+Using \eqref{eq:centeredkernel}, the same formula is
+\begin{equation}
+ \frac{(\wh b_\phi^2)_p}{\log p}
+ =2M_p+\frac{H^2}{12n}+\mu^TL_{C_n}^+\mu
+  +\VSC_{\phi,p},                            \label{eq:b2centered}
+\end{equation}
+where
+\begin{equation}
+ \boxed{\displaystyle
+ \VSC_{\phi,p}:=2Ht_{\phi,p}
+      -\nu_{\phi,p}^TL_{C_n}\nu_{\phi,p}.} \label{eq:VSC}
+\end{equation}
+The second term of \eqref{eq:VSC} is nonpositive, but the whole-fibre mean
+$t_{\phi,p}$ has no local sign.  It can cancel, reinforce, or convert the
+terms I--III.
+
+\paragraph{Maxwell normalization check.}
+In the good tame horizontal chamber, expanding the source canonical square
+into critical sections supplies
+$-2d\sum_{i<j}m_im_j i_p(P_i,P_j)$ inside the source term below.  Combining
+it with III gives
+\[
+ 2\sum_{i<j}m_im_j
+ \bigl(i_p(Q_i,Q_j)-d\,i_p(P_i,P_j)\bigr).
+\]
+Division by eight gives the exact Maxwell coefficient $1/4$.  This is a
+check, not a replacement for the full source geometry.
+
+\section{Independent Schur-complement calculation}
+
+The sign in \eqref{eq:centeredkernel} is not inferred from the preceding
+Bernoulli calculation.  Let $z\in\one^\perp$ be a degree-zero vertical
+coefficient vector.  The relevant part of the local intersection quadratic
+form has block shape
+\[
+ \begin{pmatrix} A_{\mathrm{hor}}&B\\B^T&-L_{C_n}\end{pmatrix}.
+\]
+For the aggregate horizontal distribution, $B^Th=\mu$, so its variable part
+is
+\begin{equation}
+ Q_\mu(z)=2\mu^Tz-z^TL_{C_n}z.              \label{eq:Qz}
+\end{equation}
+On $\one^\perp$, $L_{C_n}$ is positive definite.  The stationary point is
+$z=L_{C_n}^+\mu$, and completion of the square gives
+\begin{equation}
+ Q_\mu(z)=\mu^TL_{C_n}^+\mu
+ -(z-L_{C_n}^+\mu)^TL_{C_n}(z-L_{C_n}^+\mu).\label{eq:complete}
+\end{equation}
+Equivalently, eliminating $z$ changes the horizontal block to
+\begin{equation}
+ A_{\mathrm{hor}}+B L_{C_n}^{+}B^T.         \label{eq:schur}
+\end{equation}
+Thus the effective horizontal term is
+$+\mu^TL_{C_n}^+\mu$, with coefficient $+1$.  The discrepancy from the
+stationary vertical solution is the negative penalty
+$-\nu^TL_{C_n}\nu$.  This independently agrees with
+\eqref{eq:b2centered}.  There is no sign or factor discrepancy, so the
+matrix cross-check does not trigger a stop.
+
+\subsection{Fourier diagnostic}
+
+Use the unnormalized discrete Fourier transform
+\[
+ \widehat\mu(k)=\sum_{a=0}^{n-1}\mu_a e^{-2\pi iak/n},
+ \qquad
+ \mu_a=\frac1n\sum_{k=0}^{n-1}\widehat\mu(k)e^{2\pi iak/n}.
+\]
+Since the nonzero Laplacian eigenvalues are
+$4\sin^2(\pi k/n)$,
+\begin{equation}
+ \boxed{\displaystyle
+ \mu^TL_{C_n}^+\mu
+ =\frac1n\sum_{k=1}^{n-1}
+   \frac{|\widehat\mu(k)|^2}{4\sin^2(\pi k/n)}.} \label{eq:fourier}
+\end{equation}
+For fixed $k$ and large $n$, the multiplier is asymptotic to
+$n/(4\pi^2k^2)$; hence the first few nonzero modes are dangerous.  In the
+nonsplit case $w_a=w_{-a}$, so $\widehat\mu(k)$ is real, but its cosine part
+need not vanish.
+
+If $w_p$ is an Atkin--Lehner involution, then
+$\phi\circ w_p=\varepsilon_p\phi+T_p$ for a sign $\varepsilon_p$ and a
+translation $T_p$: pullback of the N\'eron differential proves the equality
+up to a constant.  On component labels this is an affine symmetry
+$a\mapsto\varepsilon_pa+\tau_p$.  It yields only
+\[
+ \widehat\mu(k)=e^{-2\pi ik\tau_p/n}
+   \widehat\mu(\varepsilon_pk),
+\]
+not a uniform vanishing of $\widehat\mu(1)$ or the next modes.  Optimality
+and the modular differential similarly control lattices and degree, not the
+Fourier coefficients of the specialized critical-value distribution.
+
+The exact horizontal theorem that would suffice at the intended global
+scale is the following named statement; it is not presently known.
+
+\begin{quote}
+\textbf{Modular low-mode theorem $\mathsf{LF}(N,H)$.}
+For the critical-value distributions of optimal semistable modular
+parametrizations,
+\[
+ \sum_{p\parallel N}\log p\,
+ \frac1{n_p}\sum_{k=1}^{n_p-1}
+ \frac{|\widehat\mu_p(k)|^2}
+      {4\sin^2(\pi k/n_p)}
+ \ll_\epsilon N^{2+\epsilon}H\log N.
+\]
+\end{quote}
+No cited modular theorem proves $\mathsf{LF}(N,H)$.  More importantly,
+because \eqref{eq:VSC} is still unevaluated, even this theorem would not yet
+complete the local ledger.
+
+\section{Centering with the source term; \texorpdfstring{$d$}{d} remains symbolic}
+
+Define the fixed source-model coefficient
+\begin{equation}
+ (\wh\omega_X^2)_p=\kappa_{X,p}\log p.  \label{eq:kappa}
+\end{equation}
+The Deligne--Rapoport model at $p\parallel N$ has two main components
+meeting at the supersingular points, with the known $A_2/A_3$ resolution
+exceptions.  Thus $\kappa_{X,p}$ is source modular geometry.  It contains no
+target label $a_i$, no target resistance kernel, and no target Frobenius
+distribution.
+
+Only after \eqref{eq:b2full} is complete do we form
+\begin{align}
+ \frac{8\Xi_{\phi,p}}{\log p}
+ &=2M_p+\frac{nH^2}{12}
+  -\frac12\sum_{i,j}m_im_jr_n(a_i-a_j)
+  +2Ht_{\phi,p}-\nu_{\phi,p}^TL_{C_n}\nu_{\phi,p}
+  -d\kappa_{X,p}                            \label{eq:Xifull}\\
+ &=2M_p+\frac{H^2}{12n}+\mu^TL_{C_n}^+\mu
+   +\VSC_{\phi,p}-d\kappa_{X,p}.            \label{eq:Xicentered}
+\end{align}
+The modular degree $d$ is untouched.  Equations
+\eqref{eq:Xifull}--\eqref{eq:Xicentered} are identities in the fixed model
+and local-height gauge; neither asserts a local sign.
+
+\section{Watkins: the one permitted normalization}
+
+Watkins prints, on p.~2 of the cited paper, the motivic/classical formula
+\begin{equation}
+ \boxed{\displaystyle
+ \frac{L(\Sym^2E,2)}{\pi i\Omega_E}
+ =\frac{d}{N(c_E^{\mathrm{Man}})^2}
+   \prod_{\ell^2\mid N}U_\ell(2),
+ \qquad
+ \Omega_E=\int_{E(\mathbf C)}\omega_E\wedge\overline{\omega_E}.}
+                                                        \label{eq:watkins}
+\end{equation}
+On p.~4 he first gives the analytic Rankin--Selberg identity and then defines
+the motivic correction $U(s)$; $U_\ell(s)=1$ unless $\ell^2\mid N$.  Hence
+for semistable squarefree level, the product is trivial and the
+symmetric-square conductor is $N$.  By \v{C}esnavi\v{c}ius's semistable
+Manin theorem, $c_E^{\mathrm{Man}}=\pm1$ for the optimal quotient, so
+\begin{equation}
+ d=N\,\frac{L(\Sym^2E,2)}{\pi i\Omega_E}.   \label{eq:watkinssemi}
+\end{equation}
+This is a coupling identity among $d$, period, and symmetric-square data.
+It is not an upper bound for $d$ and is not used to estimate
+\eqref{eq:Xicentered}.  No $L(\Sym^2E,1)/(2\pi\Omega_E)$ normalization is
+introduced.
+
+\section{Optimal Frey stress test}
+
+\subsection{A semistable one-prime-thick family}
+
+Fix a prime $q\equiv17\pmod{32}$ (for example $q=17$), and let $m$ tend to
+infinity through odd positive integers.  Reorder and sign the elementary
+identity $1+(q^m-1)=q^m$ as
+\[
+ A_m+B_m+C_m=0,\qquad
+ A_m=-q^m,\quad B_m=q^m-1,\quad C_m=1.
+\]
+The associated Frey curve is
+\begin{equation}
+ E_m^{F}:\quad y^2=x(x-A_m)(x+B_m)
+ =x(x+q^m)(x+q^m-1).                       \label{eq:frey}
+\end{equation}
+Its standard invariants are
+\begin{equation}
+ \Delta=16(A_mB_mC_m)^2,\qquad
+ c_4=16(A_m^2+A_mB_m+B_m^2).                \label{eq:freyinv}
+\end{equation}
+Since $v_2(B_m)=v_2(q-1)=4$, the change $x=4X$, $y=4X+8Y$ gives the integral
+model
+\begin{equation}
+ Y^2+XY=X^3+\frac{B_m-A_m-1}{4}X^2
+              -\frac{A_mB_m}{16}X,         \label{eq:frey2}
+\end{equation}
+with
+\[
+ \Delta_{\min}=2^{-8}(A_mB_mC_m)^2,\qquad
+ c_{4,\min}=A_m^2+A_mB_m+B_m^2.
+\]
+The latter is odd and $v_2(\Delta_{\min})=0$, so reduction at $2$ is good.
+At every odd prime dividing $A_mB_mC_m$, $c_4$ is a unit and the reduction
+is multiplicative.  Hence $E_m^F$ is semistable, with
+\begin{equation}
+ N_m=q\prod_{\substack{r\mid q^m-1\\r\text{ odd}}}r.    \label{eq:freyN}
+\end{equation}
+
+At the distinguished prime $q$,
+\[
+ v_q(\Delta_{\min})=2m,\qquad E_m^F\text{ has type }I_{2m}.
+\]
+Modulo $q$, the tangent cone at the node is $y^2=-x^2$; since
+$q\equiv1\pmod4$, it splits.  Thus
+\begin{equation}
+ \Phi_q(\overline{\Q}_q)\simeq\Z/(2m)\Z,\qquad
+ \Frob_q=1,\qquad c_q(E_m^F)=2m.            \label{eq:freyq}
+\end{equation}
+
+\subsection{Passage to the optimal quotient}
+
+Let $E_m^{\mathrm{opt}}$ be the $X_0(N_m)$-optimal curve in the
+$\Q$-isogeny class.  Choose a path of prime-degree isogenies
+\[
+ E_{m,0}=E_m^F\xrightarrow{\varphi_0}E_{m,1}\longrightarrow\cdots
+ \xrightarrow{\varphi_{s-1}}E_{m,s}=E_m^{\mathrm{opt}},
+ \qquad \deg\varphi_j=\ell_j.
+\]
+Let $\omega_j$ be the global minimal differential and write
+\[
+ \alpha_j=\frac{\varphi_j^*\omega_{j+1}}{\omega_j}
+ \in\{1,\ell_j\}.
+\]
+Dokchitser--Dokchitser's multiplicative rows give the exact transfer
+\begin{equation}
+ n_{j+1}=n_j\frac{\alpha_j^2}{\ell_j}.       \label{eq:ntransfer}
+\end{equation}
+Split multiplicative reduction is preserved, so
+\begin{equation}
+ c_q(E_{m,j})=n_j,\qquad \Frob_q=1.         \label{eq:ctran}
+\end{equation}
+On geometric components, the two Tate-curve cases are explicit:
+\[
+ \begin{array}{c|c|c}
+ \alpha_j&n_{j+1}&\Z/n_j\Z\longrightarrow\Z/n_{j+1}\Z\\ \hline
+ \ell_j&\ell_jn_j&\bar a\longmapsto\ell_j\bar a\\
+ 1&n_j/\ell_j&\bar a\longmapsto\bar a.
+ \end{array}                                      \label{eq:componenttransfer}
+\]
+The complex-volume transfer, in the Watkins convention, is
+\begin{equation}
+ \frac{\Omega_{E_{m,j}}}{\Omega_{E_{m,j+1}}}
+ =\frac{\ell_j}{\alpha_j^2}
+ =\frac{n_j}{n_{j+1}}.                       \label{eq:periodtransfer}
+\end{equation}
+Therefore
+\begin{equation}
+ n_q(E_m^{\mathrm{opt}})
+ =2m\prod_{j=0}^{s-1}\frac{\alpha_j^2}{\ell_j},
+ \qquad
+ \frac{\Omega_{E_m^F}}{\Omega_{E_m^{\mathrm{opt}}}}
+ =\prod_{j=0}^{s-1}\frac{\ell_j}{\alpha_j^2}
+ =\frac{2m}{n_q(E_m^{\mathrm{opt}})}.         \label{eq:totaltransfer}
+\end{equation}
+
+Chiloyan--Lozano-Robledo's Theorem 4.3 gives at most eight vertices in a
+rational isogeny class, and their classification lists prime edge labels no
+larger than $163$.  Hence one may take $s\le7$, and
+\begin{equation}
+ n_q(E_m^{\mathrm{opt}})\ge\frac{2m}{163^7}\longrightarrow\infty. \label{eq:unbounded}
+\end{equation}
+Thus optimalization does not bound the distinguished multiplicative
+thickness.  This is only a local stress test.  Primes dividing $q^m-1$, the
+archimedean contribution, $d$, and the unresolved term \eqref{eq:VSC} have
+not been shown negligible; therefore \eqref{eq:unbounded} does not prove
+local domination and does not justify verdict C.
+
+\section{Hodge-index consistency}
+
+The global arithmetic Hodge index gives $\Xi_\phi\ge0$ only after all finite
+and archimedean contributions have been assembled.  In the present fixed
+local convention,
+\[
+ 8\Xi_\phi
+ =\sum_{v<\infty}8\Xi_{\phi,v}+8\Xi_{\phi,\infty}.
+\]
+Neither $\VSC_{\phi,p}$ nor $8\Xi_{\phi,p}$ has a required sign.  In
+particular, the negative penalty in \eqref{eq:VSC} is not an error, and a
+positive horizontal resistance energy cannot be retained while silently
+discarding its vertical correction.
+
+The Frey family proves no global dominance statement: it has other moving
+bad primes, its modular degree varies, and no uniform $O(1)$ or $O(H)$
+bound for the archimedean metric change has been supplied.  Thus the global
+Hodge index is not invoked on that family.
+
+\section{The single missing local identity}
+
+Equations \eqref{eq:beta}--\eqref{eq:tnuexplicit} define every local model
+term, and equations \eqref{eq:b2full} and \eqref{eq:Xifull} show exactly how
+they enter.  What is not known is their evaluation for the resolved optimal
+modular map.  The smallest missing datum is not a codimension-two defect and
+not the entire vector $u$ if only the square is sought; it is the one scalar
+\begin{equation}
+ \boxed{\displaystyle
+ \VSC_{\phi,p}
+ =2H\,\overline{\left(
+     \beta-\epsilon-L_{C_n}^{+}\mu-\frac{H}{24n}\one\right)}
+ -\left(\beta-\epsilon-L_{C_n}^{+}\mu\right)_0^{T}
+  L_{C_n}
+  \left(\beta-\epsilon-L_{C_n}^{+}\mu\right)_0.} \label{eq:missing}
+\end{equation}
+Here the bar is the mean coordinate and the subscript $0$ denotes projection
+to $\one^\perp$; the whole-fibre term disappears under that projection.
+Call the missing evaluation \emph{the vertical specialization correction
+identity at $p$}, or $\VSC_p$.
+
+Theorem 5.15 and Remark 5.16 of
+\v{C}esnavi\v{c}ius--Neururer--Saha show that the newform differential is an
+integral primitive section of the relative dualizing lattice.  Primitivity
+fixes no componentwise order after resolving the graph and does not compute
+the mean in \eqref{eq:missing}.  Lemma 7.1 controls the polarization through
+$\pi\pi^\vee=[d]$, but introduces $d$ rather than evaluating
+$\VSC_{\phi,p}$.  Atkin--Lehner symmetry relates entries of the vector but
+does not determine its mean or Laplacian norm.  No cited extension theorem
+for optimal modular parametrizations supplies \eqref{eq:missing}.
+
+Until $\VSC_p$ is proved, class IV may cancel, reinforce, or convert every
+$n$-linear term in I--III.  This is precisely why RDI, SMAB, and global
+Hecke-family estimates remain frozen.
+
+\section{Theorem ledger}
+
+The status vocabulary in this table is exactly the required four-word
+vocabulary.  ``Conditional'' rows name the theorem on which they depend.
+
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.46\textwidth}
+                  >{\raggedright\arraybackslash}p{0.24\textwidth}
+                  >{\raggedright\arraybackslash}p{0.20\textwidth}}
+\toprule
+Statement & Evidence or named theorem & Status\\
+\midrule
+\endfirsthead
+\toprule
+Statement & Evidence or named theorem & Status\\
+\midrule
+\endhead
+$\frac n2B_2(i/n)=n/12-r_n(i)/2$ in the stated local-height convention.
+& Silverman VI.4.2 and direct algebra. & \textbf{PROVED}\\
+
+$L^+_{ab}=(n^2-1)/(12n)-r_n(a-b)/2$ and
+$I+II=H^2/(12n)+\mu^TL^+\mu$. & Direct cycle-Laplacian computation. &
+\textbf{PROVED}\\
+
+The Schur complement has resistance coefficient $+1$, and a residual
+vertical vector contributes $-\nu^TL\nu$. & Equations
+\eqref{eq:Qz}--\eqref{eq:schur}; Holmes--de Jong \S7. & \textbf{PROVED}\\
+
+Split Frobenius is $+1$; nonsplit Frobenius is $a\mapsto-a$; rational
+Tamagawa order is $n$, $1$, or $2$ as stated. & Tate uniformization and
+Cremona's component tables. & \textbf{PROVED}\\
+
+$b_\phi=B_h+\psi_*D_{\psi,v}-F_*E_r$; $F_*C_\rho=0$. & Canonical-divisor
+identities and dimension of exceptional images. & \textbf{PROVED}\\
+
+There is an additional codimension-two reflexive/Fitting term in
+$\wh b_\phi^2$ in the present cycle-pushforward convention. & Rank-one
+reflexive $c_1$ is height-one; finite length starts in $c_2$. &
+\textbf{FALSE}\\
+
+The exact finite identities \eqref{eq:b2full} and \eqref{eq:Xifull} hold
+with $d$ symbolic. & Sections 4--8. & \textbf{PROVED}\\
+
+$\VSC_{\phi,p}$ is determined by existing newform integrality,
+primitivity, optimality, or Atkin--Lehner theorems. & No cited theorem
+computes the resolved component orders or their mean. & \textbf{OPEN}\\
+
+If the named identity $\VSC_p$ evaluates \eqref{eq:missing}, then the
+four-class ledger decides whether the $n$-linear terms cancel. & Named
+vertical specialization correction identity $\VSC_p$. &
+\textbf{CONDITIONAL ON NAMED THEOREM}\\
+
+The modular low-mode bound $\mathsf{LF}(N,H)$ holds. & Exact statement
+following \eqref{eq:fourier}; no current proof identified. & \textbf{OPEN}\\
+
+Assuming $\mathsf{LF}(N,H)$, the summed positive horizontal resistance
+energy is at the desired scale. & Named theorem $\mathsf{LF}(N,H)$. &
+\textbf{CONDITIONAL ON NAMED THEOREM}\\
+
+Watkins's printed semistable convention is
+$L(\Sym^2E,2)/(\pi i\Omega_E)=d/(Nc_E^2)$, with no correction product.
+& Watkins pp.~2, 4; semistable $c_E=\pm1$ by \v{C}esnavi\v{c}ius. &
+\textbf{PROVED}\\
+
+The optimal members of the Frey family \eqref{eq:frey} have unbounded
+split thickness at $q$. & Isogeny transfer \eqref{eq:ntransfer} and bound
+\eqref{eq:unbounded}. & \textbf{PROVED}\\
+
+$\Xi_{\phi,p}\ge0$ at every finite place. & Global Hodge index has no such
+placewise consequence. & \textbf{FALSE}\\
+
+The Frey family proves one local term dominates every other finite and
+archimedean term. & No dominance estimates for IV, other bad primes,
+$d$, or infinity. & \textbf{OPEN}\\
+\bottomrule
+\end{longtable}
+
+\section{Principal verdict}
+
+\begin{center}
+\fcolorbox{BrickRed}{BrickRed!6}{\parbox{0.88\textwidth}{
+\centering
+\Large\textbf{D. LEDGER INCOMPLETE}
+
+\normalsize
+The horizontal Bernoulli/resistance/Maxwell ledger and its independent
+Schur-complement verification are complete.  The unique smallest missing
+local identity is the evaluation of the vertical specialization correction
+$\VSC_{\phi,p}$ in \eqref{eq:missing}, equivalently the mean and
+degree-zero Laplacian norm of the height-one vector
+$\beta-\epsilon-v^{\mathrm{ad}}$ for the resolved optimal modular map.
+No reflexive or Fitting remainder is hiding this datum.  Because IV can
+still cancel or reinforce I--III, verdicts A, B, and C are not justified.
+}}
+\end{center}
+
+RDI remains frozen; SMAB remains frozen; no global Hecke-family program is
+launched.  The next admissible round is the narrowly local problem of proving
+or disproving $\VSC_p$ on the Deligne--Rapoport/graph-resolved optimal map.
+
+\begin{thebibliography}{99}
+
+\bibitem{BuschMueller}
+V.~Busch and J.~S.~M\"uller,
+\emph{Local heights on elliptic curves and intersection multiplicities},
+arXiv:1003.2050v3.
+\url{https://arxiv.org/pdf/1003.2050}
+
+\bibitem{Cais}
+B.~Cais,
+\emph{Canonical integral structures on the de Rham cohomology of curves},
+Ann. Inst. Fourier 59 (2009), 2255--2300.
+\url{https://www.numdam.org/item/10.5802/aif.2490.pdf}
+
+\bibitem{CesManin}
+K.~\v{C}esnavi\v{c}ius,
+\emph{The Manin constant in the semistable case}, version 3 May 2017.
+\url{https://www.math.uni-bonn.de/people/kestutis/Manin-semistable.pdf}
+
+\bibitem{CNS}
+K.~\v{C}esnavi\v{c}ius, M.~Neururer and A.~Saha,
+\emph{The Manin constant and the modular degree},
+J. Eur. Math. Soc. 26 (2024), 573--637.
+\url{https://ems.press/content/serial-article-files/42577}
+\bibitem{CLR}
+G.~Chiloyan and \`A.~Lozano-Robledo,
+\emph{A classification of isogeny-torsion graphs of $\Q$-isogeny classes of
+elliptic curves}, arXiv:2001.05616v3.
+\url{https://arxiv.org/pdf/2001.05616}
+
+\bibitem{Cremona}
+J.~E.~Cremona,
+\emph{Computing in component groups of elliptic curves},
+ANTS VIII, LNCS 5011 (2008), 118--124.
+\url{https://johncremona.github.io/papers/component.pdf}
+
+\bibitem{DR}
+P.~Deligne and M.~Rapoport,
+\emph{Les sch\'emas de modules de courbes elliptiques},
+Lecture Notes in Mathematics 349, Springer, 1973.
+
+\bibitem{DD}
+T.~Dokchitser and V.~Dokchitser,
+\emph{Local invariants of isogenous elliptic curves},
+Trans. Amer. Math. Soc. 367 (2015), 4339--4358;
+arXiv:1208.5519v4.
+\url{https://arxiv.org/pdf/1208.5519}
+
+\bibitem{Edixhoven}
+S.~J.~Edixhoven,
+\emph{Stable models of modular curves and applications}, PhD thesis,
+Utrecht, 1989.
+\url{https://websites.math.leidenuniv.nl/edixhoven/publications/1989/phd-thesis.pdf}
+
+\bibitem{Fulton}
+W.~Fulton,
+\emph{Intersection Theory}, second edition, Springer, 1998.
+
+\bibitem{HdJ}
+D.~Holmes and R.~de Jong,
+\emph{Asymptotics of the N\'eron height pairing},
+Math. Res. Lett. 22 (2015), 1337--1371;
+arXiv:1304.4768v2.
+\url{https://arxiv.org/pdf/1304.4768}
+
+\bibitem{JRS}
+B.~W.~Jordan, K.~A.~Ribet and A.~J.~Scholl,
+\emph{Modular curves and N\'eron models of generalized Jacobians},
+Compos. Math. 160 (2024), 1025--1064.
+\url{https://www.dpmms.cam.ac.uk/~ajs1005/preprints/neronfinal.pdf}
+
+\bibitem{Lipman}
+J.~Lipman,
+\emph{Desingularization of two-dimensional schemes},
+Ann. of Math. 107 (1978), 151--207.
+
+\bibitem{Silverman}
+J.~H.~Silverman,
+\emph{Advanced Topics in the Arithmetic of Elliptic Curves},
+Graduate Texts in Mathematics 151, Springer, 1994.
+
+\bibitem{Silverman2024}
+J.~H.~Silverman,
+\emph{An elliptic curve function field Lehmer estimate},
+arXiv:2402.14771v3.
+\url{https://arxiv.org/pdf/2402.14771}
+
+\bibitem{Stacks}
+The Stacks Project, Tags 0AVT and 0EBM, version accessed 11 August 2026.
+\url{https://stacks.math.columbia.edu/}
+
+\bibitem{Watkins}
+M.~Watkins,
+\emph{Computing the modular degree of an elliptic curve},
+Experimental Mathematics 11 (2002), 487--502.
+\url{https://magma.maths.usyd.edu.au/~watkins/papers/moddeg.pdf}
+
+\end{thebibliography}
+
+\end{document}
