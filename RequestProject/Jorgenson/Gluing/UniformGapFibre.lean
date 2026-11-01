@@ -43,6 +43,15 @@ open ArithCoh.Jorgenson.Surface
 open ArithCoh.Jorgenson.Degeneration.SpinGeometry ArithCoh.Jorgenson.Degeneration.Conformal
 open ArithCoh.Jorgenson.Gluing.NeckTrace
 
+/-- The gap inequality is a closed condition. -/
+theorem isClosed_gapSet {V B W : Type*}
+    [NormedAddCommGroup V] [InnerProductSpace ℝ V] [CompleteSpace V]
+    [NormedAddCommGroup B] [InnerProductSpace ℝ B] [CompleteSpace B]
+    [NormedAddCommGroup W] [InnerProductSpace ℝ W] [CompleteSpace W]
+    (F : ClosedForm V B W) (δ : ℝ) : IsClosed {u | δ * ‖F.ι u‖ ^ 2 ≤ F.q u u} :=
+  isClosed_le (continuous_const.mul (F.ι.continuous.norm.pow 2))
+    (F.q.continuous₂.comp (continuous_id.prodMk continuous_id))
+
 section Fibre
 
 variable {X : Type} [TopologicalSpace X] [T2Space X] [ChartedSpace ℂ X]
@@ -87,6 +96,7 @@ variable {Bd : Type*} [NormedAddCommGroup Bd] [InnerProductSpace ℝ Bd] [Comple
     (flatFibreSpinMetric B τ S P e₁ e₂ he₁ he₂ hcharts A)) →L[ℝ] Bd)
   (hγ : Function.Surjective γ)
 
+set_option maxHeartbeats 2000000 in
 /-- **The neck gap on the closure of the collar-supported sections.** -/
 theorem neck_poincare_closure (hτ : 16 * ‖τ.value‖ ≤ 1) {u}
     (hu : u ∈ closure (neckSet B τ S P e₁ e₂ he₁ he₂ hcharts A Pt)) :
@@ -96,10 +106,7 @@ theorem neck_poincare_closure (hτ : 16 * ‖τ.value‖ ≤ 1) {u}
         (flatFibreSpinMetric B τ S P e₁ e₂ he₁ he₂ hcharts A) γ hγ).q u u := by
   set F := atlasClosedForm _ Pt (flatFibreSpinArea B τ S P e₁ e₂ he₁ he₂ hcharts A)
     (flatFibreSpinMetric B τ S P e₁ e₂ he₁ he₂ hcharts A) γ hγ
-  have hcl : IsClosed {u | 1 / 16 * ‖F.ι u‖ ^ 2 ≤ F.q u u} :=
-    isClosed_le (continuous_const.mul (F.ι.continuous.norm.pow 2))
-      (F.q.continuous₂.comp (continuous_id.prodMk continuous_id))
-  refine closure_minimal (fun v hv => ?_) hcl hu
+  refine closure_minimal (fun v hv => ?_) (isClosed_gapSet F (1 / 16)) hu
   obtain ⟨f, rfl, h1, h2, h3, h4⟩ := hv
   exact neck_poincare B τ S P e₁ e₂ he₁ he₂ hcharts A Pt γ hγ hτ f h1 h2 h3 h4
 
@@ -120,6 +127,7 @@ structure FibreIMS (δ ε : ℝ) : Prop where
     (∀ u, χn u ∈ closure (neckSet B τ S P e₁ e₂ he₁ he₂ hcharts A Pt)) ∧
     (∀ u, δ * ‖F.ι (χo u)‖ ^ 2 ≤ F.q (χo u) (χo u))
 
+set_option maxHeartbeats 2000000 in
 /-- **The fibre gap from IMS data**: `(min (1/16) δ − ε) ‖ιu‖² ≤ q(u,u)`. -/
 theorem gap_of_fibreIMS (hτ : 16 * ‖τ.value‖ ≤ 1) {δ ε : ℝ}
     (I : FibreIMS B τ S P e₁ e₂ he₁ he₂ hcharts A Pt γ hγ δ ε) (u) :
@@ -156,6 +164,7 @@ variable {X : Type} [TopologicalSpace X] [T2Space X] [ChartedSpace ℂ X]
   (A : AtlasMetric (baseMetricChart (X := X)))
   (P : SpinAtlas S) (e₁ e₂ : S.ι) (he₁ : S.chart e₁ = B.first) (he₂ : S.chart e₂ = B.second)
 
+set_option maxHeartbeats 2000000 in
 /-- **Uniform bounds (i)–(iii) on the fibre side, modulo IMS data.** There is one `Γ` such that
 for every `τ` with `8|τ| ≤ ρ₁` (`16|τ| ≤ 1` follows) carrying IMS data with exterior gap `≥ δe`
 and error `≤ ε₀`, the fibre form satisfies `UniformFormBounds … (min (1/16) δe − ε₀) 1 Γ`. -/
