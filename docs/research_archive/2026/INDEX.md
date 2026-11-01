@@ -2,7 +2,7 @@
 
 **Scope:** 26 selected original internal documents/scripts recovered from the project's prior research Library and deposited on `main` on 1 November 2026. This is a **historical source archive**, not an import of proved theorems into Lean, and is not a full export of the Library.
 
-**Reading order:** start with the current [consolidated manuscript](../../zhou_arithmetic_cohomology.tex), the [current proof code](../../RequestProject/), and relevant [Parshin branch notes](https://github.com/ChangweiZhou/arithmetic-cohomology/tree/codex/parshin-branch/docs/Parshin); use these older texts for concrete calculations, counterexamples, historical reductions and precisely identified missing arrows. Archive claims are source-level research statements: many are superseded or conditional and have not been kernel-checked.
+**Reading order:** start with the current [consolidated manuscript](../../../zhou_arithmetic_cohomology.tex), the [current proof code](../../../RequestProject/), and relevant [Parshin branch notes](https://github.com/ChangweiZhou/arithmetic-cohomology/tree/codex/parshin-branch/docs/Parshin); use these older texts for concrete calculations, counterexamples, historical reductions and precisely identified missing arrows. Archive claims are source-level research statements: many are superseded or conditional and have not been kernel-checked.
 
 ## Why these were selected
 
