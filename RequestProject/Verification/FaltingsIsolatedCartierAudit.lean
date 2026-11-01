@@ -1,4 +1,3 @@
-import RequestProject.Faltings.Calculus.ForwardCartierIsolatedIntersection
 import RequestProject.Faltings.Calculus.ForwardProjectiveNoetherianStalk
 import RequestProject.Faltings.Calculus.ForwardResidueIsolatedIntersection
 
