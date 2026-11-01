@@ -1,0 +1,24 @@
+{
+  "ref": "b461513f2cf2d2b6e18f71df68cc0e4dee6248dc",
+  "pins": [
+    {
+      "source": "RequestProject/DRR/CauchyBinet.lean",
+      "donor_sha256": "0f20a3b90116bd057f8f113f29745019a3464d46aaa847cee4875c7ba27c4ba5",
+      "same_scratch": true,
+      "same_publication": true,
+      "same_tracked_HEAD": true
+    },
+    {
+      "source": "RequestProject/DRR/Duality.lean",
+      "donor_sha256": "e139f67a7d7daa567ec1a799a0de57ed8a33edab2cd4ad7c203cd41b0c68a66c",
+      "same_scratch": true,
+      "same_publication": true,
+      "same_tracked_HEAD": true
+    }
+  ],
+  "structural_differences": [
+    "Only existing CauchyBinet owner imported (Mathlib-only).",
+    "Only narrow detIdeal_dual_mul source body privately adapted;Chart/ModuleDet/LambdaClass imports omitted.",
+    "Current Faltings ModuleDet owner differs from b461 in finite-projectivity imports;retained untouched and not pulled into this closure."
+  ]
+}

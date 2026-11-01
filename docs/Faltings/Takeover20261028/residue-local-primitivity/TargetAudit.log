@@ -1,0 +1,39 @@
+@ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalPrincipalOrder_diagonal_uniformizer_primitive : ∀ {K : Type}
+  [inst : Field K] [inst_1 : NumberField K] (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K)
+  (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f) (P : Ideal (NumberField.RingOfIntegers K)) [inst_2 : P.IsPrime]
+  (s : TensorProduct (NumberField.RingOfIntegers K) (Localization.AtPrime P) ↑(E.D.presheaf.obj (Opposite.op ⊤))),
+  P ≠ ⊥ →
+    ∀ (π : Localization.AtPrime P),
+      Irreducible π →
+        ∀ {σ ι : Type} [Fintype σ] [DecidableEq σ] [inst_5 : Fintype ι] [inst_6 : DecidableEq ι]
+          (φ : MvPolynomial σ (Localization.AtPrime P) →ₐ[Localization.AtPrime P] Localization.Away s),
+          Function.Surjective ⇑φ →
+            ∀ (e : ι ≃ σ) (f : ι → MvPolynomial σ (Localization.AtPrime P)),
+              RingHom.ker φ = Ideal.span (Set.range f) →
+                ∀
+                  (Δ :
+                    Matrix ι ι
+                      (TensorProduct (Localization.AtPrime P) (MvPolynomial σ (Localization.AtPrime P))
+                        (MvPolynomial σ (Localization.AtPrime P)))),
+                  (∀ (i : ι),
+                      1 ⊗ₜ[Localization.AtPrime P] f i - f i ⊗ₜ[Localization.AtPrime P] 1 =
+                        ∑ j,
+                          Δ i j *
+                            (1 ⊗ₜ[Localization.AtPrime P] MvPolynomial.X (e j) -
+                              MvPolynomial.X (e j) ⊗ₜ[Localization.AtPrime P] 1)) →
+                    ∀ (b : Localization.Away s)
+                      (Z : TensorProduct (Localization.AtPrime P) (Localization.Away s) (Localization.Away s)),
+                      b ⊗ₜ[Localization.AtPrime P] 1 * ArithCoh.Faltings.ResidueDuality.diagonalElement Δ φ = π • Z →
+                        ∃ b', b = π • b'
+'ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalPrincipalOrder_diagonal_uniformizer_primitive' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalPrincipalOrder_uniformizerFibre_isArtinian' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueH0Image_isLattice' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalRationalResidueJacobian_ne_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

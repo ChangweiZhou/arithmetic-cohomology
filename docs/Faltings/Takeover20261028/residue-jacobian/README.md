@@ -1,0 +1,9 @@
+# Actual arithmetic-surface residue Jacobian
+
+Final consumer: `actualRRHorizontalConstant_canonical_restriction` through the minimal finite scalar norm, then the approved line-bundle `actualFaltingsRiemannRoch` on original arithmetic surfaces.
+
+Checked: the SAME original divisor function field/generic tensor field; faithful actual frame coefficients commuting with restriction and preserving the actual trace-order scalar inclusion; actual Cartier native kernel basis, principal equation and regularity; produced ambient equation; lift-independent original signed Jacobian; exact signed determinant in the actual differential basis; concrete local coefficient/J formula. Its coefficient-cancellation theorem still has explicit hJ (actual Jacobian nonzero). No trace-dual lattice conclusion is assumed or proved by this packet.
+
+The narrow arithmetic Jacobian adaptation retains the checked Jorgenson signed-volume/basis bodies (502c56ba0), derives its actual atlas-list ideal from the checked original local LCI producer, and imports only the exact pure JacobianDerivation donor. It avoids the broad ExtAtlas import, which would duplicate legacy LCI source owners. Every existing publication RequestProject owner is unchanged. The 138-source closure is source-bound; all new producers and importing audits use default CLI limits, and preserved upstream per-declaration options are listed explicitly. No limit was raised. Twenty-eight named importing recursive reports pass in both environments, with only the three standard axioms.
+
+Open: nonzero actual Jacobian, the local actual residue/trace-dual lattice norm comparison, and the minimal product/norm identity and Archimedean pairing. Global residue-map/overlap construction and a single global standard chart are not acceptance prerequisites if the norm comparison closes the approved consumer. No full Faltings–RR acceptance is claimed.

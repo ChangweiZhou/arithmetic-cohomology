@@ -1,0 +1,39 @@
+'ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalTraceOrder_local_span' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalTraceOrder_one_local_span' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueH0Image_globalTraceProduct' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueH0Image_traceProduct' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueH0Image_globalTraceProduct {K : Type} [Field K]
+  [NumberField K] (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K)
+  (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f) [AlgebraicGeometry.IsIntegral E.D]
+  (k : ArithCoh.Faltings.RiemannRochConstruction.actualResidueFrameIndex C)
+  (V : ↑(ArithCoh.Projective.space (NumberField.RingOfIntegers K) C.dimension).affineOpens)
+  (hV :
+    (TopologicalSpace.Opens.map C.embedding.base).obj ↑V ≤
+      ArithCoh.Faltings.RiemannRochConstruction.actualResidueFrameOpen C E k)
+  (hj : ↑V ≤ C.regularImmersion.U k.1)
+  (ha : ↑V ≤ ArithCoh.Projective.standardOpen (NumberField.RingOfIntegers K) C.dimension k.2.1)
+  [Nonempty ↥↑((TopologicalSpace.Opens.map (CategoryTheory.CategoryStruct.comp E.ι C.embedding).base).obj ↑V)]
+  {ι : Type} [Fintype ι] [DecidableEq ι]
+  (r s :
+    Module.Basis ι K
+      (ArithCoh.Faltings.RiemannRochConstruction.primeHorizontalGenericField C.toProjectiveFlatRelativeCurve E)) :
+  (NumberField.RingOfIntegers K ∙
+        ArithCoh.SerreLambda.determinantScalar s r.dualBasis
+          ((Algebra.traceForm K
+                (ArithCoh.Faltings.RiemannRochConstruction.primeHorizontalGenericField C.toProjectiveFlatRelativeCurve
+                  E)).toDual
+            ⋯)) *
+      (ArithCoh.DRR.detIdeal r
+          (Subalgebra.toSubmodule
+            (ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalTraceOrder C.toProjectiveFlatRelativeCurve E)) *
+        ArithCoh.DRR.detIdeal s
+          (ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueH0Image C E k V hV hj ha)) =
+    1

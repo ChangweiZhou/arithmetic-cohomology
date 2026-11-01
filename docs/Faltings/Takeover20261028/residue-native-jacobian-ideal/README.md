@@ -1,0 +1,9 @@
+# SAME native localized arithmetic Jacobian ideal
+
+actualHorizontalNativeLocalPrePresentation transports the SAME original square presentation via SAME actual basic-section congruence,arithmetic A_p tensor and original native localization iso. Forgetting is DEFINITIONALLY the actual A_p B_s polynomial presentation already used by Tate primitivity. Existing Mathlib jacobian_ofAlgEquiv/baseChange_jacobian give its exact scalar formula; evaluated Tate polynomial Jacobian equals this scalar.
+
+actualHorizontalNativeLocalJacobian_residue produces exact PN/codimension signed identity, genuine transported inverse unit and EXACT principal ideal equality between native Tate polynomialJacobian and SAME transported original geometric residueJ. actualHorizontalNativeResidueScalarMap is the literal composite of the actual section congruence,tensor inclusion and native localization iso. No polynomial/kernel,hJ,frame scalar or duality interface is supplied.
+
+Both12 ordinary recursive importing reports are standard-only;186 source pins/3configs per environment match; exact3source gate passes; selected producers silent/default limits. BasicSections only exports an actual-chart wrapper of its SAME existing congruence; JacobianBlocks extends actual original/native producers; NativeJacobian is new. Six affected owners freshly built in dependency order; other source bytes unchanged. Unfinished diagonalcontent excluded.
+
+Next is the explicit scalar-map formula on original GLOBAL coordinate sections and identification with SAME generic-field inclusion. Actual finitebasis/native diagonal attachment and localized ORIGINAL trace-dual/coefficient-J lattice equality,determinantnorm/product,actual Archimedean pairing,intrinsic metric covariance and coherent original arithmetic-surface FRR remain OPEN. Native J ideal equality alone is not a duality/isometry claim.

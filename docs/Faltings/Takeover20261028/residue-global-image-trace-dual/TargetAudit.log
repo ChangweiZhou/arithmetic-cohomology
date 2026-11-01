@@ -1,0 +1,53 @@
+'ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueH0Image_local_traceDual' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalGlobalResidue_span_traceDual' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueH0Image_coe_eq_global' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalLocalResidue_span_traceDual' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalGeometricPrincipal_traceDual' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalNativePrincipal_traceDual' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueH0Image_isLattice' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidue_globalFramePowerOn' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueH0Image_local_traceDual {K : Type} [Field K]
+  [NumberField K] (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K)
+  (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f) [AlgebraicGeometry.IsIntegral E.D]
+  (P : Ideal (NumberField.RingOfIntegers K)) [P.IsPrime] (hP : P ≠ ⊥)
+  (k : ArithCoh.Faltings.RiemannRochConstruction.actualResidueFrameIndex C)
+  (f :
+    ↑((ArithCoh.Projective.space (NumberField.RingOfIntegers K) C.dimension).presheaf.obj
+        (Opposite.op (ArithCoh.Projective.standardOpen (NumberField.RingOfIntegers K) C.dimension k.2.1))))
+  (g :
+    ↑((ArithCoh.Projective.space (NumberField.RingOfIntegers K) C.dimension).presheaf.obj
+        (Opposite.op ((ArithCoh.Projective.space (NumberField.RingOfIntegers K) C.dimension).basicOpen f))))
+  (hV :
+    (TopologicalSpace.Opens.map C.embedding.base).obj
+        ((ArithCoh.Projective.space (NumberField.RingOfIntegers K) C.dimension).basicOpen g) ≤
+      ArithCoh.Faltings.RiemannRochConstruction.actualResidueFrameOpen C E k)
+  (hj : (ArithCoh.Projective.space (NumberField.RingOfIntegers K) C.dimension).basicOpen g ≤ C.regularImmersion.U k.1)
+  (s : ↑(E.D.presheaf.obj (Opposite.op ⊤))) (hs : s ≠ 0)
+  (hpre :
+    (TopologicalSpace.Opens.map (CategoryTheory.CategoryStruct.comp E.ι C.embedding).base).obj
+        ((ArithCoh.Projective.space (NumberField.RingOfIntegers K) C.dimension).basicOpen g) =
+      E.D.basicOpen s)
+  [Nonempty
+      ↥↑((TopologicalSpace.Opens.map (CategoryTheory.CategoryStruct.comp E.ι C.embedding).base).obj
+            ((ArithCoh.Projective.space (NumberField.RingOfIntegers K) C.dimension).basicOpen g))] :
+  Submodule.span (Localization.Away (Algebra.TensorProduct.includeRight s))
+      ↑(ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueH0Image C E k
+          ⟨(ArithCoh.Projective.space (NumberField.RingOfIntegers K) C.dimension).basicOpen g, ⋯⟩ hV hj ⋯) =
+    Submodule.span (Localization.Away (Algebra.TensorProduct.includeRight s))
+      ↑(Submodule.traceDual (Localization.AtPrime P) K 1)
