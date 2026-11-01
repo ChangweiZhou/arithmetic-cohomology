@@ -1,0 +1,26 @@
+{
+ "slug": "cap-robin",
+ "date": "20261031",
+ "base": "4bb99172262fbb1e98ca2eea21c64aae21222de7",
+ "scope": "Cap Robin data as a mu-family: Wronskian identity between tip solutions, exact difference formula, differentiability, nonnegativity and derivative bound; corollaries for the R' difference and PairComparison without the Robin hypotheses.",
+ "hypotheses": "hX (splitting identity) and the a-input remain.",
+ "audit_command": "lake env lean Verification/JorgensonCapRobinAudit.lean",
+ "sources": {
+  "RequestProject/Jorgenson/Gluing/CapRobinDeriv.lean": "12217801a9625891cdf9df1173fecac78d7c2d5fdc61ab251f71d800956f577c",
+  "RequestProject/Jorgenson/Gluing/CapRobinDerivPair.lean": "6617aaec8ccafa09a6eb6cb72dfdc02e815b46f46e98354afbf9ebecd7970b41",
+  "RequestProject/Jorgenson/Gluing/CapRobinDerivWronskian.lean": "9ccd072d45b60ba1ed1dba75e64302a94316c3f9bc294826374a22aee41483bf",
+  "Verification/JorgensonCapRobinAudit.lean": "d6db75409b3bde5895af298cf1716d9ca96929045c59e8f1885faf9853bc78c3"
+ },
+ "axiom_gate": {
+  "gate": "listed_axiom_receipts",
+  "expected_count": 10,
+  "observed_count": 10,
+  "missing": {},
+  "unexpected": {},
+  "violations": [],
+  "lean_errors": false,
+  "passed": true,
+  "scope": "Only declarations explicitly listed in the audit source."
+ },
+ "passed": true
+}
