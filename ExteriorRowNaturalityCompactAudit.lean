@@ -1,0 +1,10 @@
+import RequestProject.Archimedean.ComplexPointInsertion.ExteriorRowNaturality
+
+#print axioms ArithCoh.Archimedean.ComplexPointInsertion.topExteriorTransport
+#print axioms ArithCoh.Archimedean.ComplexPointInsertion.topExteriorTransport_topDetVector
+#print axioms ArithCoh.Archimedean.ComplexPointInsertion.rowTransport_adaptedBasis
+#print axioms ArithCoh.Archimedean.ComplexPointInsertion.rowExterior_naturality
+#print axioms ArithCoh.Archimedean.ComplexPointInsertion.rowExterior_naturality_tmul
+#print axioms ArithCoh.DRR.InsertionMaps.transportedSection
+#print axioms ArithCoh.DRR.InsertionMaps.split_naturality
+#check @ArithCoh.Archimedean.ComplexPointInsertion.rowExterior_naturality

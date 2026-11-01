@@ -1,6 +1,10 @@
-import RequestProject.Archimedean.ChartCoordinateComparison
-import RequestProject.Archimedean.PresheafChartLocalBijection
-import Mathlib.Algebra.Category.ModuleCat.Presheaf.Sheafification
+module
+
+public import RequestProject.Archimedean.ChartCoordinateComparison
+public import RequestProject.Archimedean.PresheafChartLocalBijection
+public import Mathlib.Algebra.Category.ModuleCat.Presheaf.Sheafification
+
+@[expose] public section
 
 /-! Genuine local coordinates identify the actual associated module sheaf
 with the original compatible-tuple sheaf, by local bijectivity. -/

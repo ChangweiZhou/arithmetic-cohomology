@@ -5,6 +5,7 @@ public import RequestProject.Archimedean.ComplexFibreHarmonicSerrePairing
 public import Mathlib.Analysis.InnerProductSpace.Dual
 public import Mathlib.Analysis.Normed.Module.FiniteDimension
 public import Mathlib.LinearAlgebra.Dual.Lemmas
+public import Mathlib.LinearAlgebra.PerfectPairing.Basic
 
 /-!
 # The actual analytic Serre perfect pairing, with its oriented factor

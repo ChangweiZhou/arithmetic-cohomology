@@ -1,0 +1,14 @@
+import RequestProject.Archimedean.ComplexFibreActualChartIdeal
+
+#print axioms ArithCoh.Archimedean.ComplexFibreActualChartIdeal.actualQuotient
+#print axioms ArithCoh.Archimedean.ComplexFibreActualChartIdeal.quotient_includeRight
+#print axioms ArithCoh.Archimedean.ComplexFibreActualChartIdeal.quotient_square
+#print axioms ArithCoh.Archimedean.ComplexFibreActualChartIdeal.kernelEquiv
+#print axioms ArithCoh.Archimedean.ComplexFibreActualChartIdeal.kernelEquiv_inclusion
+#print axioms ArithCoh.Archimedean.ComplexFibreActualChartIdeal.original_generator
+set_option pp.proofs true
+set_option pp.deepTerms true
+set_option pp.maxSteps 1000000
+#check @ArithCoh.Archimedean.ComplexFibreActualChartIdeal.quotient_square
+#check @ArithCoh.Archimedean.ComplexFibreActualChartIdeal.kernelEquiv
+#check @ArithCoh.Archimedean.ComplexFibreActualChartIdeal.original_generator

@@ -1,4 +1,8 @@
-import RequestProject.ProjectiveTwists.FiniteChartGluing
+module
+
+public import RequestProject.ProjectiveTwists.FiniteChartGluing
+
+@[expose] public section
 
 /-! A presheaf with actual local linear coordinates and a proved transition
 law maps naturally to the genuine compatible-tuple module sheaf. -/

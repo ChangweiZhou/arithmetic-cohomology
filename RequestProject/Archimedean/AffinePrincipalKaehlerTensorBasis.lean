@@ -1,4 +1,6 @@
-import RequestProject.Archimedean.AffineKaehlerCoordinateFrame
+import RequestProject.Archimedean.AffinePointRestriction
+import RequestProject.Reuse.AnthropicKaehlerSmoothBasis
+import Mathlib.RingTheory.Etale.Kaehler
 
 /-! Smoothness gives a principal affine neighborhood of any original scheme
 point on which the actual scalar extension of the original Kähler module
