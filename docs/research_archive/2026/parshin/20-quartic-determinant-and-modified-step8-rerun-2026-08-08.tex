@@ -1,0 +1,657 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=0.90in]{geometry}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,longtable,tabularx,array}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!55!black,
+  urlcolor=blue!55!black,
+  citecolor=blue!55!black,
+  pdftitle={The Quartic Determinant and Modified Step 8: Exact Rerun},
+  pdfauthor={Internal mathematical synthesis}
+}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.50em}
+\renewcommand{\arraystretch}{1.14}
+\setlist{leftmargin=*,itemsep=0.20em,topsep=0.30em}
+\pagestyle{fancy}
+\fancyhf{}
+\setlength{\headheight}{14pt}
+\lhead{Quartic determinant / modified Step 8}
+\rhead{8 August 2026}
+\cfoot{\thepage\ of \pageref{LastPage}}
+
+\newcommand{\proved}{\textcolor{green!38!black}{\textbf{PROVED}}}
+\newcommand{\checked}{\textcolor{green!38!black}{\textbf{CHECKED}}}
+\newcommand{\derived}{\textcolor{blue!65!black}{\textbf{DERIVED}}}
+\newcommand{\conditional}{\textcolor{orange!85!black}{\textbf{CONDITIONAL}}}
+\newcommand{\openstatus}{\textcolor{red!65!black}{\textbf{OPEN}}}
+\newcommand{\retired}{\textcolor{gray!70!black}{\textbf{RETIRED}}}
+\newcommand{\warningstatus}{\textcolor{purple!70!black}{\textbf{WARNING}}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Det}{\boldsymbol\lambda}
+\newcommand{\Span}{\operatorname{Span}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\Dst}{\Delta_{\mathrm{st}}}
+\newcommand{\dFal}{\delta_{\mathrm F}}
+\newcommand{\hC}{h_{\mathrm F}(J(C))}
+\newcommand{\hE}{h_{\mathrm F}(E)}
+
+\title{\textbf{The Quartic Determinant and Modified Step 8}\
+\large Exact rerun, corrected Hodge weight, three finite-divisor regimes, and the surviving coefficient window}
+\author{Internal mathematical synthesis}
+\date{8 August 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We rerun the determinant replacement for the genus-three quartic
+\[
+ C_{a,b}:z^4=x(x-a)(x+b),\qquad a+b=c,
+\]
+without identifying a raw $L^2$ metric with a Quillen metric and without reusing the old Hartshorne--Serre shell silently.  Two corrections materially change the route.
+
+First, the double-cover line over the elliptic quotient has a base square-root twist.  If $M$ is that line and $\cH$ is the elliptic Hodge line, then
+\[
+ M\simeq\mathcal O_E(2O)\otimes K,\qquad K^2\simeq\cH^3,
+\]
+and the character-three rank-two determinant has smooth-locus class $\cH^5$, not $\cH^2$.  On the compactified root-parameter curve its stable extension is
+\[
+ \det\mathcal V_{2,3}^{\rm st}\simeq
+ \cH^5(-D_0-D_1-D_\infty).
+\]
+
+Second, the finite divisor depends on both the extension class and its rational frame.  A locally-free Hartshorne--Serre shell generator cancels the favourable boundary divisor.  An integral non-shell character-two class, expressed in the original quartic coordinates and then transported to the stable root frame, restores it.  The shell route remains impossible in the balanced region by the already proved universal norm lower bound.  The surviving modified route therefore drops the shell and asks for a nonisotropic integral character-two class.
+
+The exact leading test for that route is simple.  If the combined selection/metric estimate has coefficients $(\alpha,B)$, then the retained Frey ledger has margin
+\[
+ F_{\alpha,B}(\rho)
+ =\frac56-\alpha+
+ \left(\frac56-\frac{4\alpha}{9}-\frac{14B}{9}\right)\rho,
+ \qquad0\le\rho<\frac12.
+\]
+The determinant-average value $\alpha=3/7$ permits every $B<183/196$.  The test pair $B=7/10$ gives exact endpoint margins $17/42$ and $229/1260$.  This is a real reopening of the coefficient ledger.  It is not a theorem: the dyadic saturation, the combined $L^2$ metric estimate, the nonisotropic integral selection theorem, explicit remainder bounds, and the final weak-ABC implication remain open.
+\end{abstract}
+
+\tableofcontents
+\newpage
+
+\section{Executive verdict}
+
+The rerun separates three superficially similar arguments.
+
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.26\textwidth}>{\raggedright\arraybackslash}p{0.18\textwidth}p{0.47\textwidth}}
+\toprule
+Route & Status & Exact conclusion \\
+\midrule
+\endhead
+Normalized-frame $e_B$ & \derived\ at odd places & Its divisor is $(2,2,-8)$ in the root-parameter frame.  The original-coordinate class acquires the missing infinity scaling and belongs to the integral row below. \\
+Hartshorne--Serre shell plus determinant & \retired\ uniformly & The determinant changes the converter, but the old shell norm hypothesis still contradicts the universal lower bound when $\rho\to0$.  Increasing $B_3$ does not repair the balanced region. \\
+Integral non-shell character-two class & \openstatus, coefficient test passed & The integral lattice restores the favourable odd determinant divisor.  The leading all-$\rho$ window contains the determinant-average coefficient $\alpha=3/7$ with substantial room. \\
+\bottomrule
+\end{longtable}
+
+The strongest current conclusion is therefore:
+
+\begin{center}
+\fbox{\parbox{0.90\textwidth}{
+The quartic determinant route survives, but only in a genuinely modified Step 8: select a nonisotropic integral character-two class directly.  Do not impose the locally-free Hartshorne--Serre shell.  The next load-bearing theorem is a quotient-minimum plus metric comparison on this integral eigenspace, together with its prime-$2$ saturation.
+}}
+\end{center}
+
+No weak-ABC theorem is claimed.
+
+\section{Conventions and named remainders}
+
+Let $L$ be a number field over which the chosen stable model and character data are defined, and put $d=[L:\mathbb Q]$.  All finite sums below are divided by $d$.  Write
+\[
+ W=\frac{\widehat\omega^2}{d},\qquad
+ \cT=\sum_v\frac{\nu_v\log Nv}{d},\qquad
+ \Dst=\frac{\deg\Delta_{\rm red}}d.
+\]
+The arithmetic Noether convention retained from the previous audit is
+\begin{equation}\label{eq:noether}
+ 12\hC=W+2\cT+\dFal+C_N(L),
+\end{equation}
+where $C_N(L)$ is a named normalization term.  No numerical bound for $C_N(L)$ is asserted here.
+
+For the Frey stress test put
+\[
+ H=\log(abc),\qquad T_{\rm sh}=\log(a/b),\qquad
+ \rho=T_{\rm sh}/H,\qquad0\le\rho<\frac12.
+\]
+Instead of writing unnamed asymptotic errors, define
+\begin{align}
+ R_h(a,b)&=\hC-\frac{H+T_{\rm sh}}6,\label{eq:Rh}\\
+ R_\delta(a,b)&=\dFal-\frac{14}{9}T_{\rm sh},\label{eq:Rd}\\
+ R_T(a,b)&=2\cT-H.\label{eq:RT}
+\end{align}
+The leading rerun assumes only on the tested sequence that
+\begin{equation}\label{eq:remaindercondition}
+ \frac{|R_h|+|R_\delta|+|R_T|+|C_N(L)|}{H}\longrightarrow0.
+\end{equation}
+No uniform numerical bounds proving \eqref{eq:remaindercondition} for the full family are present in the project.  Every conclusion using it is therefore \conditional.
+
+Equation \eqref{eq:noether} then gives the named identity
+\begin{equation}\label{eq:Wremainder}
+ \frac WH=1+\frac49\rho+R_W(a,b),
+\end{equation}
+where
+\[
+ R_W=\frac{12R_h-R_T-R_\delta-C_N(L)}H.
+\]
+Thus $R_W\to0$ follows from \eqref{eq:remaindercondition}; it is not an additional unnamed error.
+
+\section{The corrected double-cover line}
+
+\subsection{Why the earlier line was missing a twist}
+
+Let
+\[
+ E_{a,b}:y^2=x(x-a)(x+b),\qquad \pi:C_{a,b}\to E_{a,b},\quad y=z^2.
+\]
+Away from residue characteristic $2$, the branch divisor is $E[2]$.  If
+\[
+ \pi_*\mathcal O_C=\mathcal O_E\oplus M^{-1},\qquad M^2\simeq\mathcal O_E(E[2]),
+\]
+then fibrewise $M$ looks like $\mathcal O_E(2O)$.  Relatively, however, the Weierstrass coordinate $y$ has Hodge weight three.  Consequently one needs a base line $K$ with
+\begin{equation}\label{eq:Mcorrect}
+ \boxed{
+ M\simeq\mathcal O_E(2O)\otimes K,
+ \qquad K^2\simeq\cH^3,}
+\end{equation}
+where $\cH=f_*\omega_{E/S}$.
+
+The standard rank-two bundle $f_*\mathcal O_E(2O)$ has determinant $\cH^{-2}$.  Tensoring by $K$ gives
+\begin{equation}\label{eq:detfM}
+ \det f_*M\simeq\cH^{-2}\otimes K^2\simeq\cH.
+\end{equation}
+
+\subsection{The character-three determinant has Hodge weight five}
+
+The anti-invariant degree-two block is
+\[
+ \mathcal V_{2,3}=f_*(\omega_E^2\otimes M)
+ \simeq f_*M\otimes\cH^2.
+\]
+It has rank two.  Therefore
+\begin{equation}\label{eq:Dweight5}
+ \boxed{
+ \det\mathcal V_{2,3}\simeq
+ \det(f_*M)\otimes\cH^4\simeq\cH^5.}
+\end{equation}
+
+Relative duality also gives
+\[
+ \Det_E(M^{-1})\simeq\det(f_*M)\otimes\cH^2\simeq\cH^3,
+ \qquad
+ \Det_E(\mathcal O_E)\simeq\cH.
+\]
+Hence the trace-cancellation line is $\cH^2$, and its ratio with \eqref{eq:Dweight5} is still $\cH^3$.  The previous report got that ratio right but got both absolute weights wrong.  The absolute coefficient five is the one needed in the determinant converter.
+
+Status: \derived\ on the smooth relative locus.  The exponent arithmetic is independently checked by the companion script.
+
+\section{The exact character block}
+
+Put
+\[
+ U=\frac{dx}{z^3},\qquad W=xU,\qquad V=zU=\frac{dx}{z^2}.
+\]
+Under $z\mapsto iz$, the characters of $U,W,V$ are $1,1,2$.  Thus
+\[
+ H^0(C,\omega^2)_{\chi^3}=\langle UV,WV\rangle=:D.
+\]
+The character-two part of $H^1(C,\omega^{-3})$ is dual to
+\[
+ \langle U^2V^2,UWV^2,W^2V^2\rangle.
+\]
+Write a character-two functional as
+\[
+ e=(\alpha,\beta,\gamma)
+\]
+on this ordered basis.  Its block matrix and determinant are
+\begin{equation}\label{eq:quadraticdet}
+ \boxed{
+ b_e|_D=\begin{pmatrix}\alpha&\beta\\\beta&\gamma\end{pmatrix},
+ \qquad Q(e)=\alpha\gamma-\beta^2.}
+\end{equation}
+
+The old trace plane is
+\[
+ W_{\chi^2}=\Span\{M_{1,2}^*,M_{2,2}^*\},
+\]
+where $\alpha=0$.  On this plane
+\begin{equation}\label{eq:linearizedbadlocus}
+ \boxed{Q(e)=-\beta^2.}
+\end{equation}
+Thus nondegeneracy reduces to the linear condition $\beta\ne0$.  For
+\[
+ e_B=M_{1,2}^*-M_{2,2}^*,
+\]
+one has $(\alpha,\beta,\gamma)=(0,1,-1)$ and $Q(e_B)=-1$.
+
+The full six-dimensional pairing is singular for every pure character-two class because the character-zero and character-two summands have dimensions one and three.  The rank-two block does not prove semistability of an extension.  The modified determinant route below does not use it for that purpose.
+
+\section{Stable cusp frames and the algebraic boundary class}
+
+Let $q_0^2=\lambda$, $q_1^2=1-\lambda$, and use the root coordinate $q_\infty$ at infinity from the split stable-reduction calculation.  The verified stable-frame orders are:
+
+\begin{center}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Rational section & $D_0$ & $D_1$ & $D_\infty$ \\
+\midrule
+$\eta=U\wedge W\wedge V$ & $-1$ & $-1$ & $3$ \\
+$d=(UV)\wedge(WV)$ & $-1$ & $-1$ & $4$ \\
+$V=dx/y$ & $0$ & $0$ & $1$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Since
+\[
+ \ord_{D_\kappa}(d)-5\ord_{D_\kappa}(V)=-1
+ \quad(\kappa=0,1,\infty),
+\]
+the compactified algebraic class is
+\begin{equation}\label{eq:compactclass}
+ \boxed{
+ \det\mathcal V_{2,3}^{\rm st}
+ \simeq\cH^5(-D_0-D_1-D_\infty).}
+\end{equation}
+
+For the original scaling $x=aX$, $z=a^{3/4}Z$,
+\[
+ U_{a,b}=a^{-5/4}U_\lambda,\quad
+ W_{a,b}=a^{-1/4}W_\lambda,\quad
+ V_{a,b}=a^{-1/2}V_\lambda,\quad
+ d_{a,b}=a^{-5/2}d_\lambda.
+\]
+These weights agree with Hodge weight five.
+
+Status: \derived\ from the displayed stable frames.  The remaining issue is not the odd boundary exponent; it is which coefficient $\beta$ is permitted by the chosen integral class.
+
+\section{The crucial three-way finite-divisor distinction}
+
+On the trace plane, the determinant section is
+\begin{equation}\label{eq:Deltabeta}
+ \Delta_e=-\beta^2d^{-2}.
+\end{equation}
+At an odd cusp its order is therefore
+\begin{equation}\label{eq:ordDelta}
+ \ord(\Delta_e)=2\ord(\beta)-2\ord(d).
+\end{equation}
+
+The three relevant choices are different.
+
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.23\textwidth}>{\raggedright\arraybackslash}p{0.22\textwidth}>{\raggedright\arraybackslash}p{0.17\textwidth}p{0.25\textwidth}}
+\toprule
+Class & Cusp orders of $\beta$ at $(0,1,\infty)$ & Orders of $\Delta_e$ & Consequence \\
+\midrule
+\endhead
+Normalized-frame $e_B$ & $(0,0,0)$ & $(2,2,-8)$ in that frame & Not a globally favourable divisor.  The original-coordinate class gains order five in $\beta$ at infinity and moves to the integral row. \\
+Locally-free shell generator & $(-1,-1,4)$ & $(0,0,0)$ & The pole required to be a unit local character cancels the determinant boundary divisor. \\
+Integral non-shell trace lattice & $(0,0,5)$ or larger & $(2,2,2)$ or larger & The determinant divisor is at least twice the boundary order at every odd cusp; infinity has the required extra integrality. \\
+\bottomrule
+\end{longtable}
+
+The integral row uses the already computed split-odd lattice
+\[
+ \Lambda_W=
+ \mathfrak q_\infty^6 f_1\oplus
+ \mathfrak q_\infty^5 f_2\oplus
+ \mathfrak q_\infty^4 f_3\oplus
+ \mathfrak q_\infty^3 f_4,
+\]
+with $\beta$ the $f_2$ coefficient.  At cusps zero and one, an integral nonzero coefficient has order at least zero; at infinity it has order at least five.  Comparing with the orders $(-1,-1,4)$ of $d$ gives the last row.
+
+\begin{center}
+\fbox{\parbox{0.90\textwidth}{
+The earlier provisional statement $\ord_v(\Delta)=v(abc)$ is correct for the original-coordinate unit coefficient only after its scaling into the three stable root frames is included.  It is false for a coefficient held equal to one in every normalized root frame, and it cannot be inserted into the old Hartshorne--Serre shell calculation.  The shell coefficient has a pole and its leading determinant divisor is zero.  The integral non-shell lattice restores the favourable divisor for a different reason.
+}}
+\end{center}
+
+This correction is load-bearing.
+
+\section{The rank-two $L^2$ determinant converter}
+
+Equip the saturated rank-two bundle $D=\mathcal V_{2,3}^{\rm st}$ with the chosen $L^2$ metric.  For a rational determinant section,
+\begin{equation}\label{eq:arithdegree}
+ 2\widehat\deg D
+ =\sum_\sigma\log\|\Delta_{e,\sigma}\|
+ -\sum_v\ord_v(\Delta_e)\log Nv.
+\end{equation}
+Let
+\[
+ U(e)=\frac1d\sum_\sigma\log\|e_\sigma\|_{\rm Ar}
+\]
+in the fixed Arakelov convention, and let $M_D$ be the normalized logarithm of the multiplication-operator norm needed to compare $b_e$ with $e$.  Since $D$ has rank two,
+\begin{equation}\label{eq:opdet}
+ \frac1d\sum_\sigma\log\|\Delta_{e,\sigma}\|
+ \le2U(e)+2M_D.
+\end{equation}
+
+Define the exact metric-comparison term $\Theta_D$ by
+\begin{equation}\label{eq:ThetaDef}
+ \frac1d\widehat\deg_{L^2}D
+ =5\hE-\cT_{\rm odd}+\Theta_D+V_2(D).
+\end{equation}
+Here $V_2(D)$ is the full dyadic vertical correction; no value or bound is assigned to it.  Combining \eqref{eq:arithdegree}--\eqref{eq:ThetaDef}, and using the integral non-shell row of the preceding table, cancels the entire odd boundary contribution.  With
+\begin{equation}\label{eq:Xi2}
+ \Xi_2:=-V_2(D)-\frac1{2d}
+ \sum_{v\mid2}\ord_v(\Delta_e)\log Nv,
+\end{equation}
+one obtains
+\begin{equation}\label{eq:newconverter}
+ \boxed{
+ 5\hE\le U(e)+M_D-\Theta_D+\Xi_2.}
+\end{equation}
+
+Status: \derived\ at odd places, \conditional\ globally on the saturated dyadic model and on using one metric convention in every term.
+
+\subsection{Why Quillen is not being confused with $L^2$}
+
+Equation \eqref{eq:newconverter} is an $L^2$ determinant identity and operator estimate.  It is not a Quillen identity.  Quillen metrics may be used to compute $\Theta_D$ through arithmetic Riemann--Roch, but then analytic torsion and the universal constant must be returned explicitly to the $L^2$ side.  Kausz's hyperelliptic calculation is a useful model for such bookkeeping; it is not a theorem about this nonhyperelliptic quartic.
+
+\section{Why the shell route is still impossible}
+
+The old $r=3,m=1$ shell target was
+\begin{equation}\label{eq:shelltarget}
+ U(e)\le\frac1{24}W-\cT+A_3\Dst+B_3\dFal+E_3.
+\end{equation}
+The source-audited Soul\'e--Moriwaki inequality gives the universal lower bound
+\begin{equation}\label{eq:universallower}
+ U(e)\ge\frac38W-\frac13\cT-\frac1{12}.
+\end{equation}
+Combining them gives the necessary condition
+\begin{equation}\label{eq:shellbridge}
+ \frac13W+\frac23\cT
+ \le A_3\Dst+B_3\dFal+E_3+\frac1{12}.
+\end{equation}
+
+Under the named leading ledger \eqref{eq:Rh}--\eqref{eq:remaindercondition}, and on a sequence for which $\Dst/H$ and $E_3/H$ tend to zero, division by $H$ gives
+\begin{equation}\label{eq:balancedfailure}
+ \frac23+\frac4{27}\rho
+ \le\frac{14B_3}{9}\rho+R_{\rm shell},
+ \qquad R_{\rm shell}\longrightarrow0.
+\end{equation}
+As $\rho\to0$, the left side tends to $2/3$ and the right side tends to zero for every fixed $B_3$.
+
+Therefore:
+\begin{center}
+\fbox{\parbox{0.90\textwidth}{
+Raising $B_3$ from $10/21$ to $7/10$ repairs the old worst-cusp numerical strip but does not repair the balanced region.  No fixed $B_3$ can make the locally-free shell target \eqref{eq:shelltarget} uniform when $\rho\to0$ and its other error terms are radical-scale.
+}}
+\end{center}
+
+This is why the surviving determinant route must drop the shell rather than merely retune it.
+
+\section{The genuinely modified Step 8}
+
+\subsection{The combined target}
+
+For an integral non-shell class $e$ with $Q(e)\ne0$, combine the selection norm and the metric comparison instead of estimating them separately.  The target is
+\begin{equation}\label{eq:combinedtarget}
+ \boxed{
+ U(e)+M_D-\Theta_D+\Xi_2
+ \le \alpha W+A\Dst+B\dFal+E.}
+\end{equation}
+Here $A,\alpha,B$ are explicit constants and $E$ is a named remainder with an explicit bound to be supplied.  Equation \eqref{eq:newconverter} then gives
+\begin{equation}\label{eq:heightconverter}
+ 5\hE\le\alpha W+A\Dst+B\dFal+E.
+\end{equation}
+
+This formulation has three advantages.
+\begin{enumerate}
+\item It does not demand a locally-free rank-two extension or invoke its $c_2$ centre.
+\item The odd determinant divisor cancels the algebraic boundary of $D$ before any upper estimate is made.
+\item It asks for the natural combined metric quantity.  A large $M_D$ and a large $\Theta_D$ are harmless if they cancel in their displayed combination.
+\end{enumerate}
+
+\subsection{Exact comparison with the elliptic factor}
+
+Gu\`ardia constructs a degree-eight isogeny over a finite extension
+\[
+ J(C)\longrightarrow E_{1728}^2\times E.
+\]
+Raynaud's isogeny-height formula, in the normalization used there, gives
+\begin{equation}\label{eq:isogenyheight}
+ \hC=\hE+\iota(C),
+ \qquad
+ \iota(C)=2h_{\mathrm F}(E_{1728})+k(C)\log2,
+ \qquad k(C)\in\{-1,0,1\}.
+\end{equation}
+Thus $\iota(C)$ is uniformly bounded with an explicit three-value ambiguity once the common height convention is frozen.  This is stronger than an unnamed bounded comparison.
+
+\subsection{All-region leading margin}
+
+Insert \eqref{eq:Wremainder}, \eqref{eq:Rh}, and \eqref{eq:Rd} into \eqref{eq:heightconverter}, and use \eqref{eq:isogenyheight}.  After division by $H$, the coefficient left after moving the leading terms is
+\begin{equation}\label{eq:FalphaB}
+ \boxed{
+ F_{\alpha,B}(\rho)
+ =\frac56-\alpha+
+ \left(\frac56-\frac{4\alpha}{9}-\frac{14B}{9}\right)\rho.}
+\end{equation}
+All discarded quantities are collected in the named remainder
+\begin{equation}\label{eq:Rtotal}
+ R_{\rm total}
+ =5\frac{R_h-\iota(C)}H
+ -\alpha R_W
+ -B\frac{R_\delta}{H}
+ -A\frac{\Dst}{H}
+ -\frac EH.
+\end{equation}
+No sign or bound is assigned to $R_{\rm total}$ unless its five displayed constituents are bounded.
+
+Since \eqref{eq:FalphaB} is affine, positivity on $0\le\rho\le1/2$ is equivalent to positivity at both endpoints.  A convenient sufficient region is
+\begin{equation}\label{eq:region}
+ \boxed{
+ \alpha<\frac56,
+ \qquad
+ B<\frac{45}{28}-\frac{11}{7}\alpha.}
+\end{equation}
+
+The historical arithmetic-Riemann--Roch determinant-average coefficient is
+\begin{equation}\label{eq:alpha37}
+ c_3^Q=\frac{3(3+1)}{4(2\cdot3+1)}=\frac37.
+\end{equation}
+For $\alpha=3/7$, condition \eqref{eq:region} becomes
+\begin{equation}\label{eq:Bupper}
+ \boxed{B<\frac{183}{196}.}
+\end{equation}
+The exact test value
+\begin{equation}\label{eq:testpair}
+ \boxed{(\alpha,B)=\left(\frac37,\frac7{10}\right)}
+\end{equation}
+has endpoint margins
+\begin{equation}\label{eq:margins}
+ \boxed{
+ F_{3/7,,7/10}(0)=\frac{17}{42},
+ \qquad
+ F_{3/7,,7/10}(1/2)=\frac{229}{1260}.}
+\end{equation}
+Both are positive.  The second is the uniform leading margin.
+
+Status: \checked\ exact rational arithmetic.  The companion Python script verifies \eqref{eq:alpha37}--\eqref{eq:margins}.
+
+\subsection{Interpretation}
+
+The old shell architecture required an enormous improvement from the determinant average $3/7$ down to $1/24$ and remained blocked by the balanced-region bridge.  The non-shell determinant route permits the natural value $3/7$ itself.  The finite thickness term is not paid by a $c_2$ centre; it is cancelled by the determinant divisor.
+
+This is the substantive reason the route is alive.
+
+\section{What the coefficient check does not prove}
+
+\subsection{The determinant average is not a nonisotropic minimum}
+
+Equation \eqref{eq:alpha37} is a covolume/average coefficient.  It does not by itself produce an integral $e$ with $Q(e)\ne0$ satisfying \eqref{eq:combinedtarget}.  On the full character-two space, the bad locus is the conic $\alpha\gamma=\beta^2$.  On the trace plane it is the line $\beta=0$, by \eqref{eq:linearizedbadlocus}.
+
+The useful reduction is therefore a quotient-minimum problem:
+\[
+ W_{\chi^2}^{\rm int}\longrightarrow
+ W_{\chi^2}^{\rm int}/\{\beta=0\}.
+\]
+One must bound the first nonzero quotient minimum, then choose the $\gamma$ coordinate to minimize the full Arakelov norm.  This is smaller than the old six-node generator shell, but it is not automatic from a determinant.
+
+\subsection{Soul\'e's theorem is not a directional selector}
+
+Soul\'e's theorem on semistable extensions gives lower bounds for specified successive minima under its numerical hypotheses.  The symbol $m$ in its displayed constant is a dimension of sections, not the order of a Hartshorne--Serre node centre.  The theorem does not state that the fixed vector $e_B$, or a prescribed character quotient, realizes the relevant minimum.  An equivariant or quotient version must be proved before it is used for \eqref{eq:combinedtarget}.
+
+\subsection{The dyadic defect}
+
+At residue characteristic two the involution and the $\mu_4$ action are not semisimple.  The naive plane $\langle UV,WV\rangle$ is a direct summand in the displayed polynomial lattice, but that does not prove it is saturated in the stable dualizing lattice.  The exact quantity to compute is $\Xi_2$ from \eqref{eq:Xi2}.
+
+For the test pair \eqref{eq:testpair}, an unabsorbed dyadic defect satisfying
+\[
+ \Xi_2\le\gamma_2\,v_2(abc)\log2+C_2
+\]
+would consume at most half its coefficient on the extreme sequences where
+$v_2(abc)\log2/H\to1/2$.  The exact stop condition supplied by the leading margin is
+\begin{equation}\label{eq:dyadicstop}
+ \boxed{
+ \gamma_2<\frac{229}{630}.}
+\end{equation}
+A bound independent of $v_2(abc)$ is preferable.  Neither bound has been proved.
+
+\subsection{The metric term}
+
+The required quantity is $M_D-\Theta_D$, not $M_D$ and not $\Theta_D$ separately.  A Quillen computation is acceptable only after the analytic torsion is converted back to the $L^2$ metric in \eqref{eq:arithdegree}.  The previously quoted scalar coefficient $7/54$ is a component of an Arakelov metric degeneration and is not the coefficient of $M_D-\Theta_D$.
+
+\section{The next finite calculation}
+
+The next iteration should not return to the full fourteen-dimensional shell.  It should do the following, in order.
+
+\begin{enumerate}[label=\textbf{Q\arabic*.},leftmargin=3.4em]
+\item \textbf{Freeze the integral quotient line.}  Define the saturated character-two trace lattice over the full ring of integers, including prime $2$, and the quotient coordinate $\beta$.
+
+\item \textbf{Compute the finite divisor.}  Verify \eqref{eq:ordDelta} on the actual stable model.  At odd places the target is the integral row $(2,2,2)$; at $2$ produce a finite case table indexed by which of $a,b,c$ is even and by the relevant valuation class.
+
+\item \textbf{Compute the quotient metric.}  Take the Schur complement of the $\gamma$ direction in the exact Gram matrix on the trace plane.  This gives the metric on the line $\beta$ and avoids a false full-lattice average.
+
+\item \textbf{Assemble $M_D-\Theta_D$.}  If Quillen metrics are used, insert analytic torsion and the universal constant explicitly before returning to $L^2$.
+
+\item \textbf{Prove one explicit pair $(\alpha,B)$.}  The generous target is \eqref{eq:testpair}; any pair in \eqref{eq:region} is acceptable.  Every residual term must have a displayed numerical bound.
+
+\item \textbf{Only then rerun the Frey implication.}
+Use \eqref{eq:FalphaB} with actual bounds for the named remainders in
+\eqref{eq:Rtotal}.  Do not infer weak ABC from the leading margin alone.
+\end{enumerate}
+
+\section{Status ledger}
+
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.36\textwidth}>{\raggedright\arraybackslash}p{0.18\textwidth}p{0.35\textwidth}}
+\toprule
+Statement & Status & Qualification \\
+\midrule
+\endhead
+$M\simeq\mathcal O_E(2O)\otimes K$, $K^2\simeq\cH^3$ & \derived & Smooth relative Weierstrass locus. \\
+$\det\mathcal V_{2,3}\simeq\cH^5$ & \derived & Corrects the earlier absolute Hodge weight two. \\
+$\det\mathcal V_{2,3}^{\rm st}\simeq\cH^5(-D_0-D_1-D_\infty)$ & \derived & From the displayed stable cusp orders. \\
+$Q(e)=\alpha\gamma-\beta^2$ and $Q|_{W_{\chi^2}}=-\beta^2$ & \proved & Generic character algebra. \\
+Divisor of normalized-frame $e_B$ & \derived & $(2,2,-8)$; original scaling is indispensable. \\
+Odd divisor for the shell class & \derived & Leading order zero; corrects the earlier mixed calculation. \\
+Odd divisor for the integral non-shell lattice & \derived & At least twice the boundary order on the split odd model. \\
+Prime-$2$ saturation and $\Xi_2$ & \openstatus & Wild eigenspace, different, minimal model, and descent. \\
+Exact $L^2$ converter \eqref{eq:newconverter} & \conditional & Odd part derived; global statement needs $\Xi_2$ and one metric convention. \\
+Uniform shell target & \retired & Contradicts \eqref{eq:balancedfailure} as $\rho\to0$. \\
+Modified coefficient region \eqref{eq:region} & \proved & Algebraic consequence of the named leading ledger. \\
+Test pair $(3/7,7/10)$ and margins \eqref{eq:margins} & \checked & Exact rational arithmetic; not an existence theorem. \\
+Nonisotropic integral quotient minimum & \openstatus & The central remaining selection estimate. \\
+Combined metric estimate \eqref{eq:combinedtarget} & \openstatus & Must include $M_D-\Theta_D$ and explicit remainder bounds. \\
+Weak ABC & \openstatus & Final radical conversion and all quantitative remainders are not complete. \\
+\bottomrule
+\end{longtable}
+
+\section{Final assessment}
+
+The rerun changes the research decision in a precise way.
+
+The quartic determinant itself is stronger than the previous audit recognized because its absolute Hodge weight is five and because an integral non-shell character-two coefficient produces exactly the odd finite divisor needed to cancel the stable boundary twist.  The all-region coefficient window is broad: the natural determinant-average value $3/7$ fits with any $B<183/196$, and $B=7/10$ leaves the exact positive margin $229/1260$ at the difficult endpoint.
+
+At the same time, the old locally-free shell cannot be smuggled into this success.  Its coefficient pole cancels the determinant divisor, and its norm hypothesis still fails in the balanced region.  The modified route must be built on the integral quotient line $\beta$, not on the six-node shell.
+
+The next go/no-go calculation is therefore finite and well posed: compute the full integral quotient lattice at $2$ and the combined $L^2$ metric $U+M_D-\Theta_D$ sharply enough to land at one point of \eqref{eq:region}.  Success would produce a new family converter deserving a full Frey implication audit.  Failure, especially a dyadic coefficient violating \eqref{eq:dyadicstop} or a metric coefficient outside \eqref{eq:region}, would close this rank-two determinant branch.
+
+\appendix
+
+\section{Machine-checked identities}
+
+The companion file
+\begin{center}
+\texttt{20-quartic-determinant-modified-step8-checks.py}
+\end{center}
+uses exact rational arithmetic and checks:
+\begin{enumerate}
+\item the character dimensions $(5,4,3,2)$ in $H^0(\omega^4)$;
+\item the determinant polynomial and its restriction $Q=-\beta^2$;
+\item the corrected Hodge exponents $\det f_*M=\cH$, $\det D=\cH^5$, trace line $\cH^2$;
+\item the cusp-class comparison $\ord(d)-5\ord(V)=(-1,-1,-1)$;
+\item the three determinant-divisor regimes;
+\item the failure of the shell target at $\rho=0$;
+\item the exact region and margins for $(\alpha,B)=(3/7,7/10)$.
+\end{enumerate}
+It does not check the open analytic or dyadic estimates.
+
+\begin{thebibliography}{99}
+
+\bibitem{Audit17}
+Internal audit,
+\emph{Weak ABC Programs: Full Audit through the Step-8 Rerun},
+8 August 2026, source file 17 in the project set.
+
+\bibitem{Audit19}
+Internal audit,
+\emph{Comparative Strategy Audit: the Quartic Frey and Faltings Modular-Degree Programs},
+8 August 2026, source file 19 in the project set.
+
+\bibitem{Guardia}
+J.~Gu\`ardia,
+\emph{A family of arithmetic surfaces of genus 3},
+Pacific J. Math. 212 (2003), 71--90,
+\url{https://msp.org/pjm/2003/212-1/pjm-v212-n1-p06-s.pdf}.
+Proposition 2.3 gives the degree-eight isogeny; Proposition 4.1 and Theorem 4.3 give the height comparison used in \eqref{eq:isogenyheight}.
+
+\bibitem{Soule}
+C.~Soul\'e,
+\emph{Semi-stable extensions on arithmetic surfaces},
+Adv. Stud. Pure Math. 45 (2006), 283--295,
+\url{https://arxiv.org/abs/math/0505079}.
+
+\bibitem{Deligne}
+P.~Deligne,
+\emph{Le d\'eterminant de la cohomologie},
+Contemp. Math. 67 (1987), 93--177; attached source file 03.
+
+\bibitem{Kausz}
+I.~Kausz,
+\emph{A discriminant and an upper bound for $\omega^2$ for hyperelliptic arithmetic surfaces},
+attached source file 11.  Used only as a normalization model, not as a theorem about the quartic family.
+
+\bibitem{deJong}
+R.~de Jong,
+\emph{Asymptotic behavior of the Faltings delta invariant},
+\url{https://arxiv.org/abs/1511.06567}.
+
+\bibitem{Faltings}
+G.~Faltings,
+\emph{Arakelov geometry on degenerating curves},
+attached source file 16.
+
+\end{thebibliography}
+
+\end{document}

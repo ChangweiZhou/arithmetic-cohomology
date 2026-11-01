@@ -1,0 +1,759 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,longtable,tabularx,array}
+\usepackage[table]{xcolor}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!55!black,
+  citecolor=blue!55!black,
+  urlcolor=blue!55!black,
+  pdftitle={Arithmetic Cohomology - Wilms / Moret-Bailly Program},
+  pdfauthor={Arithmetic cohomology project audit}
+}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{Wilms / Moret--Bailly program}
+\rhead{11 August 2026}
+\cfoot{\thepage\ of \pageref{LastPage}}
+\setlength{\headheight}{14pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlist[itemize]{leftmargin=1.5em,itemsep=2pt,topsep=3pt}
+\setlist[enumerate]{leftmargin=1.7em,itemsep=2pt,topsep=3pt}
+\renewcommand{\arraystretch}{1.18}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{problem}[theorem]{Open Problem}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\R}{\mathbf R}
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\Hdg}{\mathrm{Hdg}}
+\newcommand{\Div}{\operatorname{Div}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\status}[2]{\textcolor{#1}{\textsc{#2}}}
+\newcommand{\lit}{\status{blue!65!black}{Literature theorem}}
+\newcommand{\derived}{\status{green!45!black}{Derived}}
+\newcommand{\project}{\status{violet!70!black}{Project-internal}}
+\newcommand{\conditional}{\status{orange!80!black}{Conditional}}
+\newcommand{\openstatus}{\status{red!70!black}{Open}}
+\newcommand{\retired}{\status{gray!75!black}{Retired}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+
+\title{\textbf{Arithmetic Cohomology -- Wilms / Moret--Bailly Program}\\
+\large Exact hyperelliptic cancellation and the genus-three scalar-section obstruction}
+\author{Special-agent normalization and source audit}
+\date{11 August 2026}
+
+\begin{document}
+\maketitle
+
+\begin{center}
+\fbox{\parbox{0.92\textwidth}{
+\textbf{Executive verdict: STRUCTURAL NO-GO (for the universal one-section scalar route).}
+The Kausz--Yamaki--Wilms hyperelliptic mechanism survives an exact normalization audit and gives an unconditional full-multiplicity arithmetic-BMY inequality on the hyperelliptic locus.  On all of $\overline{\cM}_3$, however, the Petri determinant and the primitive form $\chi'_{18}$ do not give two independent Hodge equations.  Their quotient is the boundary Mumford section.  More generally, a scalar Hodge section whose only interior divisor is $a\overline{\cH}_3$ has Hodge weight $9a$; therefore any scalar combination that cancels the hyperelliptic divisor also cancels the Hodge weight.  Arithmetic cohomology reconstructs the determinant lines, full local multiplicities, and metric ledger, but supplies neither the missing upper bound for the arithmetic hyperelliptic height nor a second independent coercive metric identity.  No universal genus-three BMY theorem, Moret--Bailly hypothesis, Szpiro inequality, or weak $abc$ theorem is proved here.}}
+\end{center}
+
+\tableofcontents
+\newpage
+
+\section{Scope, labels, and separation}
+
+This report concerns only the arithmetic-cohomology / Wilms / Moret--Bailly program.  It does not use modular-degree quantities, YZZ local factors, the direct Frey radicalization program, Hartshorne--Serre or Soule first minima, or a naive arithmetic Kodaira--Spencer inequality.  Full stable-node multiplicity is retained throughout.
+
+Every load-bearing assertion is labelled as follows.
+
+\begin{center}
+\begin{tabularx}{0.97\textwidth}{L{0.23\textwidth}Y}
+\toprule
+Label & Meaning \\
+\midrule
+\lit & A cited theorem from the literature, in the stated normalization.\\
+\derived & A formal consequence proved in this report from cited inputs.\\
+\project & An established result of the project's audited determinant/cohomology framework.\\
+\conditional & Correct assuming the explicitly named extra inequality or conjecture.\\
+\openstatus & Not supplied by the cited literature or by the project.\\
+\retired & A formerly claimed implication that fails the present audit.\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\section{Gate 0: exact normalization ledger}
+
+\subsection{Stable arithmetic invariants}
+
+Let $K$ be a number field, $d=[K:\Q]$, and let $C/K$ be smooth, projective, geometrically connected of genus $g\ge 2$.  After a finite extension choose the minimal regular semistable model $f:X\to S=\Spec\cO_K$.  The Hodge metric on $\det f_*\omega_{X/S}$ is induced by
+\[
+ (\alpha,\beta)=\frac{i}{2}\int_{C_\sigma}\alpha\wedge\overline\beta.
+\]
+The Arakelov metric on $\omega_{X/S}$ is the canonical Arakelov metric.  Following Wilms, set
+\begin{align*}
+ e(C)&=\frac1d(\overline\omega_{X/S},\overline\omega_{X/S}),\\
+ h_F(C)&=\frac1d\,\widehat{\deg}\det f_*\overline\omega_{X/S},\\
+ \Delta(C)&=\frac1d\sum_{v<\infty}\delta_v\log Nv,\\
+ \delta(C)&=\frac1d\sum_{\sigma:K\hookrightarrow\mathbf C}\delta_F(C_\sigma),\\
+ \varphi(C)&=\frac1d\sum_{\sigma:K\hookrightarrow\mathbf C}\varphi(C_\sigma).
+\end{align*}
+Here $\delta_v$ is the number of nodes on the geometric fibre of a regular semistable model, counted with full stable thickness after passage from a stable model; equivalently it is the length of the stable discriminant module.  Wilms's $\delta_F$ is Faltings's normalization, not de Jong's renormalized $\delta_F-4g\log(2\pi)$.
+
+\paragraph{Arithmetic Noether.} \lit\ In this normalization, Wilms, equation (6.1.1), thesis p.~68, gives
+\begin{equation}
+ 12h_F(C)=e(C)+\Delta(C)+\delta(C)-4g\log(2\pi).
+ \label{eq:noether}
+\end{equation}
+No field-discriminant term is hidden in \eqref{eq:noether}.
+
+All four stable normalized quantities $e,h_F,\Delta,\delta$ are invariant under further finite base extension once the stable convention is used.  The same holds for $\varphi$.  The normalized field discriminant
+\[
+ \mathfrak d_K=\frac{\log|D_K|}{d}
+\]
+is not base-change invariant; it increases by the normalized relative-discriminant contribution.
+
+\subsection{The exact hyperelliptic endpoint}
+
+\lit\ Wilms, Corollaries 6.2.3--6.2.4, thesis pp.~75--76, proves for every semistable hyperelliptic $C/K$
+\begin{equation}
+ \frac{g-1}{2g+1}\bigl(\Delta+2\varphi\bigr)
+ \le e(C)\le
+ \frac{g-1}{2g+1}\bigl((3g+1)\Delta+2\varphi\bigr),
+ \label{eq:wilms-two-sided}
+\end{equation}
+and
+\begin{equation}
+ e(C)<\frac{g-1}{2g+1}
+ \left((3g+1)\Delta(C)+\delta(C)+2g\log(2\pi^4)\right).
+ \label{eq:wilms-bmy}
+\end{equation}
+The notation $\log(2\pi^4)$ is literal.  The theorem retains full nodal multiplicity and has no $\mathfrak d_K$ term.  Its restriction to the hyperelliptic locus is the successful benchmark; it is not universal on $\cM_g$.
+
+\subsection{Parshin's linear VBMY and Moret--Bailly's literal BM}
+
+These two hypotheses must not be identified.
+
+\paragraph{Parshin.} \lit\ Parshin's equation (10), pp.~252--253, asks for constants $c_1,c_2,c_3$ such that every stable arithmetic surface of generic genus $g>1$ satisfies a linear inequality of the shape
+\begin{equation}
+ (\overline\omega,\overline\omega)
+ <c_1\sum_{v\le\infty}\delta_v\varepsilon_v
+  +c_2(2g-2)\log|D_K|+c_3d.
+ \label{eq:parshin-vbmy}
+\end{equation}
+He observes in the proof of his main theorem, pp.~257--260, that the numerical constants may depend on $g$.  His theorem states that a universal inequality of this type for all stable arithmetic surfaces gives effective point-height bounds and a generalized Szpiro inequality.
+
+\paragraph{Moret--Bailly.} \lit\ Moret--Bailly's Hypothese BM (3.1.2), Ast\'erisque 183 (1990), pp.~43--44, is weaker and more flexible.  Let $\mathcal A(X/S)\in\Div_c^+(\Z)$ be his compactified bad-reduction vector, containing the finite stable discriminant and the absolute values of the archimedean delta invariants.  For each genus $g$, degree bound $d_0$, and vector bound $\mathcal A$, BM asserts the existence of numbers
+\[
+ A_{\rm BM}(g,\mathcal A,d_0),\qquad
+ B_{\rm BM}(g,\mathcal A,d_0)
+\]
+such that, whenever $[K:\Q]\le d_0$ and $\mathcal A(X/S)\le\mathcal A$,
+\begin{equation}
+ (\overline\omega,\overline\omega)
+ \le A_{\rm BM}(g,\mathcal A,d_0)\log|D_K|
+   +B_{\rm BM}(g,\mathcal A,d_0).
+ \label{eq:mb-bm}
+\end{equation}
+The dependence on $\mathcal A$ and $d_0$ is arbitrary.  Moret--Bailly proves BM $\Rightarrow$ effective Mordell (Theorems 5.1--5.2) and then derives Szpiro and an $abc$ variant in Sections 6--7.
+
+Consequently, a universal fixed-genus linear inequality
+\begin{equation}
+ e(C)\le A_g\Delta(C)+B_g\delta(C)+C_g\mathfrak d_K+D_g
+ \label{eq:strong-linear-target}
+\end{equation}
+with effective constants and with the archimedean term controlled by $|\delta|$ is stronger than literal BM: after multiplying by $d$, a fixed bound for $\mathcal A(X/S)$ and $d\le d_0$ absorbs all terms except $C_g\log|D_K|$.  Conversely, BM does not assert constants $A_g,B_g,C_g,D_g$ of the linear form \eqref{eq:strong-linear-target}.
+
+\subsection{Established project scope}
+
+\begin{center}
+\begin{tabularx}{0.98\textwidth}{L{0.31\textwidth}L{0.17\textwidth}Y}
+\toprule
+Object or implication & Status & Audit conclusion \\
+\midrule
+Relative coherent/adelic complexes, localization, duality, determinant lines & \project & Available in the audited scope.\\
+Deligne pairing, DRR, Quillen and Bott--Chern accounting & \project\ plus \lit & Exact carrier and anomaly calculus; no coercivity by itself.\\
+Stable-node full multiplicity & \project & Correctly recorded; no attempt is made to replace $n$ by $1$.\\
+Kausz--Yamaki--Wilms inequality & \lit & Unconditional, but hyperelliptic only.\\
+Genus-three Petri arithmetic ledger & \derived & Exact reformulation of Noether with a hyperelliptic-divisor height.\\
+Universal genus-three BMY & \openstatus & Missing an independent upper estimate for that interior height.\\
+``DRR alone implies BMY'' & \retired & DRR is an identity, not the missing one-sided comparison.\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\section{The Wilms--Kausz mechanism, line by line}
+
+\subsection{Finite types and the discriminant section}
+
+Assume that $C$ is hyperelliptic.  Let $\Delta_j(C)$ count nodes of separating type $j$, and let $\Xi_0,\Xi_j$ count the nonseparating hyperelliptic subtypes in Wilms's convention.  Then
+\begin{equation}
+ \delta_0=\xi_0+2\sum_{j=1}^{\lfloor(g-1)/2\rfloor}\xi_j,
+ \qquad
+ \Delta=\Delta_0+\sum_{j=1}^{\lfloor g/2\rfloor}\Delta_j.
+ \label{eq:subtypes}
+\end{equation}
+
+\lit\ Kausz constructs a canonical nonzero section
+\[
+ \Lambda\in H^0\!\left(S,(\det f_*\omega)^{\otimes(8g+4)}\right).
+\]
+Kausz, Theorem 3.1, computes its finite order away from residue characteristic $2$.  Yamaki, Theorem 1.7, supplies the characteristic-$2$ extension used by Wilms.  In the stable normalization, for every finite $v$,
+\begin{equation}
+ \ord_v(\Lambda)
+ =g\xi_0+2\sum_{j=1}^{\lfloor(g-1)/2\rfloor}(g-j)(j+1)\xi_j
+  +4\sum_{j=1}^{\lfloor g/2\rfloor}(g-j)j\delta_j.
+ \label{eq:kausz-finite}
+\end{equation}
+No support truncation occurs.
+
+Put
+\[
+ n_g=\binom{2g}{g-1},\qquad
+ F_g(C)=g\Xi_0+2\sum_j(g-j)(j+1)\Xi_j+4\sum_j(g-j)j\Delta_j.
+\]
+
+\subsection{The same modular quantity at infinity}
+
+\lit\ The archimedean norm identity quoted by Wilms from de Jong is
+\begin{equation}
+ n_g\log\|\Lambda\|_\sigma
+ =g\log\|\Delta_g\|(C_\sigma)
+  +4g^2\binom{2g+1}{g+1}\log(2\pi).
+ \label{eq:kausz-arch}
+\end{equation}
+Equivalently, arithmetic degree gives the exact Hodge-height formula
+\begin{equation}
+ h_F(C)=\frac{F_g(C)}{8g+4}
+ -\frac{g}{(8g+4)n_g}\log\|\Delta_g\|(C)-g\log(2\pi).
+ \label{eq:hodge-hyper}
+\end{equation}
+Here $\log\|\Delta_g\|(C)$ denotes the average over embeddings.
+
+\lit\ Wilms, Corollary 3.3.2, gives the independent analytic identity
+\begin{equation}
+ \delta(C)=
+ -\frac{2(g-1)}{2g+1}\varphi(C)
+ -\frac{3g}{(2g+1)n_g}\log\|\Delta_g\|(C)
+ -8g\log(2\pi).
+ \label{eq:wilms-delta}
+\end{equation}
+The difficult quantity $\log\|\Delta_g\|$ is exactly the same one as in \eqref{eq:hodge-hyper}.
+
+\subsection{Exact cancellation}
+
+Multiply \eqref{eq:hodge-hyper} by $12$:
+\begin{equation}
+ 12h_F=\frac{3}{2g+1}F_g
+ -\frac{3g}{(2g+1)n_g}\log\|\Delta_g\|-12g\log(2\pi).
+ \label{eq:hodge-times12}
+\end{equation}
+Insert \eqref{eq:wilms-delta} into Noether \eqref{eq:noether}:
+\begin{equation}
+ 12h_F=e+\Delta-\frac{2(g-1)}{2g+1}\varphi
+ -\frac{3g}{(2g+1)n_g}\log\|\Delta_g\|-12g\log(2\pi).
+ \label{eq:noether-with-modular}
+\end{equation}
+The modular term and the constant agree exactly.  Cancelling them yields
+\begin{equation}
+ e(C)=\frac{3}{2g+1}F_g(C)-\Delta(C)
+       +\frac{2(g-1)}{2g+1}\varphi(C).
+ \label{eq:exact-pretypes}
+\end{equation}
+Using \eqref{eq:subtypes} gives Wilms's exact Corollary 6.2.1:
+\begin{align}
+e(C)={}&\frac{g-1}{2g+1}\Xi_0
++\sum_{j=1}^{\lfloor(g-1)/2\rfloor}
+ \frac{6j(g-1-j)+2(g-1)}{2g+1}\Xi_j \notag\\
+&+\sum_{j=1}^{\lfloor g/2\rfloor}
+ \left(\frac{12j(g-j)}{2g+1}-1\right)\Delta_j
+ +\frac{2(g-1)}{2g+1}\varphi.
+\label{eq:wilms-exact}
+\end{align}
+
+Elementary coefficient comparison gives \eqref{eq:wilms-two-sided}.  The remaining analytic estimate is also exact in its constants.  Wilms's Proposition 1.1.1 and Corollaries 3.3.3, 3.3.5 give
+\begin{equation}
+ 2\varphi(C)
+ <-n_g^{-1}\log\|\Delta_g\|(C)-2(2g+1)\log2
+ <\delta(C)+2g\log(2\pi^4).
+ \label{eq:phi-delta}
+\end{equation}
+Combining the upper half of \eqref{eq:wilms-two-sided} with \eqref{eq:phi-delta} proves \eqref{eq:wilms-bmy}.
+
+\paragraph{Mechanism classification.}
+The determinant line and its finite order are special-geometry input; the archimedean norm formula and \eqref{eq:wilms-delta} are external analytic identities; arithmetic degree and Noether are the accounting carrier.  The inequality does not follow from DRR alone.
+
+\section{Gate 1: an abstract cancellation criterion}
+
+Let $\Delta=\sum_\tau\Delta_\tau$ and $\mathfrak d_K=d^{-1}\log|D_K|$.  The following formulation fixes all signs.
+
+\begin{theorem}[Exact scalar cancellation criterion]\label{thm:cancellation}
+Assume $m>0$ and that arithmetic degree of a metrized canonical section gives
+\begin{equation}
+ m h_F
+ =\sum_\tau A_\tau\Delta_\tau+H_{\rm int}+U\mathfrak d_K
+  -\alpha Q-\beta\delta-\gamma\varphi-\kappa,
+ \label{eq:abstract-section}
+\end{equation}
+where $H_{\rm int}$ is the complete normalized arithmetic height of the interior divisor.  Assume an independent exact analytic identity
+\begin{equation}
+ \delta=\alpha'Q+\beta'\varphi+\kappa',\qquad \alpha'\ne0.
+ \label{eq:abstract-analytic}
+\end{equation}
+Then eliminating $Q$ and using Noether gives
+\begin{align}
+e={}&\sum_\tau\left(\frac{12A_\tau}{m}-1\right)\Delta_\tau
++\frac{12}{m}H_{\rm int}+\frac{12U}{m}\mathfrak d_K \notag\\
+&-\left(1+\frac{12\alpha}{m\alpha'}+\frac{12\beta}{m}\right)\delta
++\frac{12}{m}\left(\frac{\alpha\beta'}{\alpha'}-\gamma\right)\varphi \notag\\
+&+4g\log(2\pi)
++\frac{12}{m}\left(\frac{\alpha\kappa'}{\alpha'}-\kappa\right).
+\label{eq:abstract-result}
+\end{align}
+\end{theorem}
+
+\begin{proof}
+Solve \eqref{eq:abstract-analytic} for $Q$ and substitute in \eqref{eq:abstract-section}.  Then use
+$e=12h_F-\sum_\tau\Delta_\tau-\delta+4g\log(2\pi)$.  No inequality is used.
+\end{proof}
+
+\begin{corollary}[Orientation and the interior obstruction]\label{cor:orientation}
+In \eqref{eq:abstract-result}, the coefficient of $H_{\rm int}$ is $12/m>0$.  Effectivity of the interior divisor therefore does not permit it to be discarded in an upper bound.  A BMY inequality follows only if at least one of the following is supplied independently:
+\begin{enumerate}
+\item $H_{\rm int}=0$ on the locus under study;
+\item a second exact identity eliminates $H_{\rm int}$ while retaining nonzero Hodge weight;
+\item an effective estimate
+\[
+ H_{\rm int}\le u\Delta+v\delta+w\mathfrak d_K+z
+\]
+with constants in the required uniformity class;
+\item the remaining $\varphi$ coefficient is nonpositive and $\varphi\ge0$, or an independent upper bound for $\varphi$ is available.
+\end{enumerate}
+\end{corollary}
+
+The hyperelliptic mechanism has $H_{\rm int}=0$ and satisfies all coefficient equalities.  The genus-three Petri mechanism has $H_{\rm int}\ne0$ with positive coefficient.
+
+\section{Gate 2: the universal genus-three Petri/\texorpdfstring{$\chi_{18}$}{chi18} audit}
+
+\subsection{The exact determinant lines}
+
+Let $\bar\pi:\overline{\mathcal C}_3\to\overline{\cM}_3$ be the universal stable curve.  Write
+\[
+ E=\bar\pi_*\omega,\qquad G=\bar\pi_*\omega^{\otimes2},\qquad
+ \lambda=\det E,\qquad \lambda_2=\det G.
+\]
+Both $\Sym^2E$ and $G$ have rank six.  Canonical multiplication gives
+\[
+ \nu:\Sym^2E\longrightarrow G,
+ \qquad s_{\rm Pet}=\det\nu.
+\]
+Since $\det\Sym^2E\simeq\lambda^{\otimes4}$,
+\begin{equation}
+ s_{\rm Pet}\in H^0\!\left(\overline{\cM}_3,
+ \lambda_2\otimes\lambda^{-4}\right).
+ \label{eq:petri-line}
+\end{equation}
+Mumford's functorial Riemann--Roch isomorphism in de Jong's convention is
+\begin{equation}
+ \lambda_2\otimes\cO(\Delta_0+\Delta_1)\simeq\lambda^{13},
+ \label{eq:mumford-g3}
+\end{equation}
+so the Petri line has class $9\lambda-\delta_0-\delta_1$.
+
+\subsection{Divisors and stack normalization}
+
+Let $\overline{\cH}_3$ be the reduced hyperelliptic divisor on the moduli stack.  Let
+\[
+ \chi'_{18}=2^{-28}\chi_{18}
+\]
+be de Jong's primitive integral level-one form.
+
+\lit\ De Jong, Propositions 8.1, 9.1--9.3, and 9.6, pp.~16--21, proves
+\begin{align}
+ \Div(s_{\rm Pet})&=\overline{\cH}_3+2\Delta_1,
+ \label{eq:petri-divisor}\\
+ \Div(\chi'_{18})&=2\overline{\cH}_3+2\Delta_0+6\Delta_1,
+ \label{eq:chi-divisor}\\
+ \ord_v(\chi'_{18})&=2\Ind_v(f)+2\delta(\Gamma_v),
+ \qquad
+ \Ind_v(f)=\operatorname{mult}_v\overline{\cH}_3+2\delta_{1,v}.
+ \label{eq:horikawa}
+\end{align}
+The primitivity argument excludes entire vertical fibres, so \eqref{eq:chi-divisor} is an integral all-prime statement, not merely an odd-prime calculation.
+
+Both \eqref{eq:petri-divisor} and \eqref{eq:chi-divisor} give the same rational Picard relation
+\begin{equation}
+ \boxed{9\lambda=\overline{\cH}_3+\delta_0+3\delta_1.}
+ \label{eq:picard-relation}
+\end{equation}
+Arbarello--Cornalba, Theorem 2.2, implies that for $g=3$ the tautological classes $\lambda,\delta_0,\delta_1$ are independent in rational degree two (using $\kappa_1=12\lambda-\delta_0-\delta_1$).
+
+The apparent pair of sections is therefore dependent.  More precisely, de Jong's proof of Proposition 9.2 identifies
+\begin{equation}
+ \chi'_{18}\otimes s_{\rm Pet}^{-2}
+\end{equation}
+with the square of the Mumford section, up to sign.  Its line is $\cO(2\Delta_0+2\Delta_1)$ and its divisor is exactly $2\Delta_0+2\Delta_1$.  No Hodge weight remains.
+
+\subsection{The exact arithmetic Petri ledger}
+
+For a semistable nonhyperelliptic genus-three curve define, in the $\chi'_{18}$ Hodge metric,
+\begin{equation}
+ \widehat h_{\cH}(C)=\frac1d\left(
+ \sum_{v<\infty}\operatorname{mult}_v(C^*\overline{\cH}_3)\log Nv
+ -\frac12\sum_\sigma\log\|\chi'_{18}(C_\sigma)\|_{\Hdg}
+ \right).
+ \label{eq:hH-definition}
+\end{equation}
+This definition absorbs the complete archimedean Green term and fixes its additive normalization.  Arithmetic degree of \eqref{eq:chi-divisor} gives exactly
+\begin{equation}
+ 9h_F(C)=\widehat h_{\cH}(C)+\Delta_0(C)+3\Delta_1(C).
+ \label{eq:petri-hodge-degree}
+\end{equation}
+Combining with Noether at $g=3$ proves:
+
+\begin{theorem}[Exact genus-three enriched identity]\label{thm:petri-ledger}
+For every semistable nonhyperelliptic genus-three curve, in the conventions above,
+\begin{equation}
+ \boxed{
+ e(C)=\frac43\widehat h_{\cH}(C)
+ +\frac13\Delta_0(C)+3\Delta_1(C)
+ -\delta(C)+12\log(2\pi).}
+ \label{eq:petri-ledger}
+\end{equation}
+\end{theorem}
+
+This is an exact identity, not a new upper bound.  The interior height has coefficient $4/3>0$.
+
+\subsection{The scalar-section no-go theorem}
+
+\begin{theorem}[Genus-three scalar interior/Hodge proportionality]\label{thm:no-go}
+Let $s_i$ be rational scalar sections of lines
+\[
+ L_i=\lambda^{m_i}\otimes\cO(r_{i0}\Delta_0+r_{i1}\Delta_1)
+\]
+on $\overline{\cM}_3$.  Suppose the only interior prime divisor in $\Div(s_i)$ is $a_i\overline{\cH}_3$.  Then
+\begin{equation}
+ m_i=9a_i.
+ \label{eq:weight-multiplicity}
+\end{equation}
+Consequently, for any rational combination $\prod_i s_i^{c_i}$, cancellation of the interior divisor,
+$\sum_i c_i a_i=0$, forces cancellation of the Hodge weight,
+$\sum_i c_i m_i=0$.
+\end{theorem}
+
+\begin{proof}
+Compare the $\lambda$ coefficient in the rational Picard group using
+$\overline{\cH}_3=9\lambda-\delta_0-3\delta_1$ and the independence of
+$\lambda,\delta_0,\delta_1$.  Boundary twists contribute no $\lambda$ coefficient.  Thus $m_i=9a_i$.  The second assertion follows by linearity.
+\end{proof}
+
+\begin{corollary}
+No multiplicative scalar construction generated by Petri, $\chi'_{18}$ (or a level-cover square root customarily denoted $\chi_9$), and boundary sections can both eliminate $\widehat h_{\cH}$ and retain a positive multiple of $h_F$.  A one-section Wilms generalization of this type cannot prove a universal BMY inequality on $\overline{\cM}_3$.
+\end{corollary}
+
+The theorem is intentionally limited: it does not rule out a section with additional interior divisors, an independent non-scalar construction, or a new theorem bounding $\widehat h_{\cH}$.  It does prove the structural no-go requested for the present scalar Petri/$\chi_{18}$ route.
+
+\section{Gate 3: controlled special-locus benchmark}
+
+Consider the smooth plane-quartic family
+\begin{equation}
+ D_\kappa:\quad y^4=x(x-1)(x-\kappa),
+ \qquad \kappa\in\mathbf P^1\setminus\{0,1,\infty\}.
+ \label{eq:guardia-family}
+\end{equation}
+Every smooth fibre is a nonhyperelliptic plane quartic.  Therefore the classifying curve avoids $\cH_3$ in its interior, and the pullback of $\overline{\cH}_3$ to a compactification is supported at the cusps.  On this one-dimensional locus, the obstruction $H_{\rm int}$ in Corollary~\ref{cor:orientation} is converted into boundary data.
+
+This explains why the Frey--Guardia locus is a valid laboratory but does not globalize:
+\begin{itemize}
+\item the line that becomes boundary-supported is $\cO(\overline{\cH}_3)$, equivalently the Petri/$\chi'_{18}$ quotient sector;
+\item arithmetic cohomology reconstructs the finite determinant orders without a new assumption;
+\item de Jong's $\chi'_{18}$--$\lambda$ identity supplies an exact analytic ledger along the family;
+\item globally on $\overline{\cM}_3$, $\overline{\cH}_3$ is a genuine interior divisor and cannot be moved to the boundary.
+\end{itemize}
+
+The project's separate relative Kuehn computation obtains a detailed odd split-fibre formula for this family, but still leaves a certified global archimedean remainder, residue characteristic $2$, and descent blocks.  This report does not promote that calculation to a special-locus arithmetic-BMY theorem.
+
+\section{Gate 4: finite arithmetic-cohomology realization}
+
+\subsection{The Petri complex and determinant}
+
+\project\ For a semistable genus-three family, place
+\begin{equation}
+ \mathcal P_f=\left[\Sym^2(f_*\omega)\xrightarrow{\nu}f_*\omega^{\otimes2}\right]
+ \label{eq:petri-complex}
+\end{equation}
+in degrees $0,1$.  Its determinant is
+\[
+ \det\mathcal P_f=\det(f_*\omega^{\otimes2})\otimes
+ (\det\Sym^2f_*\omega)^{-1}=\lambda_2\otimes\lambda^{-4}.
+\]
+When the generic fibre is nonhyperelliptic, $\nu$ is generically an isomorphism and the cokernel $Q_f$ is torsion.  Knudsen--Mumford determinant functoriality gives
+\begin{equation}
+ \Div(\det\nu)=\sum_v\operatorname{length}_{\cO_{S,v}}(Q_{f,v})[v].
+ \label{eq:det-length}
+\end{equation}
+De Jong identifies this length with the Horikawa index, giving \eqref{eq:horikawa}.
+
+\subsection{A thick node}
+
+At a local stable node
+\begin{equation}
+ \widehat\cO_{X,P}\simeq R[[x,y]]/(xy-\pi^n),
+ \label{eq:thick-node}
+\end{equation}
+the relative singularity module is supported on
+\[
+ \Spec R/(\pi^n),
+\]
+and hence has length $n$.  This is Moret--Bailly's local calculation in Sections 2.2--2.4 and is also the local Fitting packet in the project framework.  Thus the boundary term in \eqref{eq:chi-divisor} records $n$, as it must.  There is no $n\mapsto1$ step.
+
+\subsection{Base change}
+
+If $L/K$ has ramification index $e_w$ and residue degree $f_w$ at $w\mid v$, then the pulled-back node has thickness $e_wn_v$ and
+\[
+ \sum_{w\mid v}e_wf_w=[L:K].
+\]
+Therefore
+\[
+ \frac1{[L:\Q]}\sum_{w\mid v}e_wn_v\log Nw
+ =\frac{n_v\log Nv}{[K:\Q]}.
+\]
+The finite normalized discriminant term is stable under base change; the archimedean sum replicates with the same factor.  This verifies the normalization required after the semistable extension.
+
+\subsection{Residue characteristic two}
+
+There are two separate all-prime statements.
+\begin{itemize}
+\item For the hyperelliptic discriminant, Kausz's original odd-residue calculation is extended to characteristic $2$ by Yamaki, as used in Wilms's proof.
+\item For genus three, de Jong's primitive $\chi'_{18}$ and stack divisor identity are over $\Spec\Z$; primitivity excludes a vertical component at $2$.
+\end{itemize}
+Thus no odd-prime computation is silently promoted to an all-prime result.
+
+\section{Gate 5: archimedean and Quillen cancellation audit}
+
+\subsection{What is exact}
+
+The Hodge norm identity
+\begin{equation}
+ 18\,\widehat\deg\lambda
+ =\sum_{v<\infty}\ord_v(\chi'_{18})\log Nv
+  -\sum_\sigma\log\|\chi'_{18}\|_{\Hdg,\sigma}
+ \label{eq:chi-hodge}
+\end{equation}
+is exact.  The Quillen/DRR comparison reconstructs the same metrized determinant line, including anomaly constants.  However, the Petri norm gives no second independent modular quantity: $\chi'_{18}/s_{\rm Pet}^2$ is already the boundary Mumford isomorphism.
+
+\subsection{The Gross--Schoen identity does not have the required orientation}
+
+De Jong, Corollary 4.2 and Theorem 8.2, combines Zhang's formula with $\chi'_{18}$.  For genus $3$, after division by $d$, let
+\[
+ \Lambda_Z(C)=\frac1d\sum_{v\le\infty}\lambda(C_v)\log Nv,
+ \qquad
+ h_{GS}(C)=\frac1d\langle\Delta_{GS},\Delta_{GS}\rangle.
+\]
+Then
+\begin{equation}
+ h_{GS}(C)=21\bigl(h_F(C)-\Lambda_Z(C)\bigr).
+ \label{eq:gs}
+\end{equation}
+Combining with Noether gives the exact alternative ledger
+\begin{equation}
+ e(C)=12\Lambda_Z(C)+\frac47h_{GS}(C)
+      -\Delta(C)-\delta(C)+12\log(2\pi).
+ \label{eq:gs-ledger}
+\end{equation}
+The new term has coefficient $+4/7$.  General nonnegativity of $h_{GS}$ over number fields is conjectural; even if granted, it gives the wrong one-sided information for an upper bound.  What \eqref{eq:gs-ledger} would require is a uniform upper estimate for $h_{GS}$, not its predicted lower bound.
+
+\subsection{Boundary asymptotics are not a global upper bound}
+
+Known degeneration formulae determine many $\log|t|$ and $\log(-\log|t|)$ singularities of $\delta$, $\lambda$, and Quillen norms.  De Jong explicitly notes that the general $\lambda$ asymptotic is not known for every stable graph in the form needed in his equation (7.4), although it is verified in important cases.  Even a complete cusp cancellation would only make the residual metric continuous on a compactification; it would not remove the finite and archimedean arithmetic height of the interior divisor $\overline{\cH}_3$.  No appeal to compactness supplies the missing arithmetic height inequality.
+
+\paragraph{Gate verdict.} \openstatus\ There is no known independent identity containing the same $\widehat h_{\cH}$ with a coefficient that eliminates it while preserving positive Hodge weight.  This is the first analytic/global obstruction after the exact divisor audit.
+
+\section{Gate 6: strongest result and conditional conversion}
+
+The strongest unconditional universal genus-three statement produced by this route is the exact identity \eqref{eq:petri-ledger}.  It contains the full interior height and is not a BMY inequality.
+
+\begin{proposition}[Exact conversion of the missing estimate]\label{prop:conversion}
+Suppose that constants $a_0,a_1,b,c,r\in\R$ exist such that every semistable nonhyperelliptic genus-three curve satisfies
+\begin{equation}
+ \widehat h_{\cH}(C)
+ \le a_0\Delta_0(C)+a_1\Delta_1(C)+b\delta(C)
+   +c\mathfrak d_K+r.
+ \label{eq:missing-bound}
+\end{equation}
+Then
+\begin{align}
+ e(C)\le{}&\left(\frac{4a_0}{3}+\frac13\right)\Delta_0(C)
+ +\left(\frac{4a_1}{3}+3\right)\Delta_1(C)\notag\\
+ &+\left(\frac{4b}{3}-1\right)\delta(C)
+ +\frac{4c}{3}\mathfrak d_K
+ +\frac{4r}{3}+12\log(2\pi).
+ \label{eq:converted-bmy}
+\end{align}
+\end{proposition}
+
+\begin{proof}
+Substitute \eqref{eq:missing-bound} into \eqref{eq:petri-ledger}.
+\end{proof}
+
+The proposition is only a coefficient ledger.  Neither the literature cited here nor the arithmetic-cohomology core proves \eqref{eq:missing-bound}.
+
+\section{Gate 7: universality and Parshin compatibility}
+
+\begin{center}
+\begin{tabularx}{0.99\textwidth}{L{0.36\textwidth}L{0.14\textwidth}Y}
+\toprule
+Required test & Result & Reason \\
+\midrule
+Every genus-three curve & Fail & Hyperelliptic benchmark is special; nonhyperelliptic identity retains $\widehat h_{\cH}$.\\
+Constants depend only on genus & Not reached & No universal inequality has been proved.\\
+Stable under finite extension after division by degree & Pass for ledger & Determinant lengths and archimedean sums have the correct scaling.\\
+Correct field-discriminant term & Not reached & The exact Petri ledger has no estimate producing such a term.\\
+Finite term equals stable singularity term & Pass & Local Fitting length at $xy=\pi^n$ is $n$.\\
+Applies to Parshin auxiliary covers & Fail & Those covers are not confined to the hyperelliptic or plane-quartic loci.\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+Thus the conditional chain
+\[
+ \text{universal MB/Parshin BMY}
+ \Longrightarrow \text{effective height inequality}
+ \Longrightarrow \text{weak Szpiro}
+ \Longrightarrow \text{weak }abc
+\]
+is a literature implication, but its first hypothesis is not established here.  No sharp $abc$ statement is claimed.
+
+\section{Gate 8: contribution audit}
+
+\begin{center}
+\begin{tabularx}{0.99\textwidth}{L{0.34\textwidth}L{0.22\textwidth}Y}
+\toprule
+Load-bearing step & Classification & Source of force \\
+\midrule
+Derived determinant line $\det\mathcal P_f$ & Genuinely produced / reconstructed & Arithmetic-cohomology determinant formalism.\\
+Finite Fitting lengths and full node thickness & Genuinely produced / reconstructed & Local complexes and determinant of torsion.\\
+Mumford/Deligne--Riemann--Roch isomorphism & Classical input reconstructed & Deligne, Knudsen--Mumford, Bismut--Bost.\\
+Kausz discriminant section & External special geometry & Hyperelliptic equation and discriminant geometry.\\
+Yamaki characteristic-$2$ finite formula & External special geometry & Cornalba--Harris equality.\\
+Wilms $\delta/\varphi/\Delta_g$ identity & External analytic identity & Theta and Arakelov analysis.\\
+Petri and $\chi'_{18}$ divisors & External genus-three geometry & de Jong, Mumford RR, Torelli ramification.\\
+Exact identities \eqref{eq:wilms-exact}, \eqref{eq:petri-ledger} & Derived & Arithmetic-degree elimination.\\
+Upper bound for $\widehat h_{\cH}$ & \openstatus & No independent theorem identified.\\
+Universal arithmetic BMY & \openstatus & Equivalent missing coercive input remains.\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+The accurate summary is: arithmetic cohomology is the correct carrier and accounting theory; the coercive section and metric identity in the successful theorem come from special moduli geometry and analysis.
+
+\section{First unresolved lemma}
+
+\begin{problem}[Universal genus-three hyperelliptic-divisor height estimate]\label{prob:first}
+Determine whether there exist effectively computable real constants
+\[
+ a_0,a_1,b,c,r,
+\]
+independent of the number field and the moduli point, such that for every number field $K$ and every smooth nonhyperelliptic genus-three curve $C/K$ with semistable reduction,
+\[
+ \widehat h_{\cH}(C)
+ \le a_0\Delta_0(C)+a_1\Delta_1(C)+b\delta(C)
+ +c\frac{\log|D_K|}{[K:\Q]}+r,
+\]
+where $\widehat h_{\cH}$ is exactly \eqref{eq:hH-definition}.  The estimate must be stable under finite extension, include every residue characteristic, retain full local intersection multiplicity, and be proved independently of the desired BMY inequality.
+\end{problem}
+
+By Proposition~\ref{prop:conversion}, this lemma would immediately yield a universal genus-three BMY inequality with explicit coefficients.  Conversely, \eqref{eq:petri-ledger} shows that a universal BMY estimate and an estimate of this general type differ only by explicit boundary, delta, and field-discriminant terms.  Thus the problem is theorem-sized but not a minor technical remainder; it is essentially the missing global coercivity statement.
+
+\section{Dependency ledger and closure memorandum}
+
+\begin{center}
+\begin{tabularx}{0.99\textwidth}{L{0.30\textwidth}L{0.25\textwidth}Y}
+\toprule
+Input & Produces & Stop condition \\
+\midrule
+Kausz section + Yamaki orders & Exact finite hyperelliptic divisor & Passes all primes.\\
+Wilms common modular identity & Cancellation of $\log\|\Delta_g\|$ & Produces special-locus BMY.\\
+Petri complex + $\chi'_{18}$ & Exact genus-three arithmetic ledger & Interior $\overline{\cH}_3$ remains.\\
+Picard relation $9\lambda=\cH+\delta_0+3\delta_1$ & Scalar no-go theorem & Cancelling $\cH$ cancels Hodge weight.\\
+Gross--Schoen/$\lambda$ identity & Alternative exact ledger & Introduces $+\frac47h_{GS}$ without an upper bound.\\
+Arithmetic cohomology / DRR & Correct finite and metric accounting & Does not create coercivity.\\
+Problem~\ref{prob:first} & Would give universal genus-three BMY & Open; no source theorem found.\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\paragraph{Closure memorandum.}
+The one-section scalar Petri/$\chi_{18}$ route is closed as a universal genus-three Wilms mechanism.  It fails for a precise Picard-theoretic reason, not because of an uncomputed node coefficient or a Quillen normalization ambiguity.  The exact Petri identity is retained as a useful ledger.  The hyperelliptic theorem remains a valid special-locus benchmark.  No replacement architecture is proposed in this report.  A further iteration is justified only if it begins from a genuinely independent candidate theorem for Problem~\ref{prob:first}, or from a canonical section whose interior divisor data are not proportional to Hodge weight in the sense of Theorem~\ref{thm:no-go}.  Repackaging Petri and $\chi'_{18}$ into additional scalar ratios or a matrix cannot add information: their Hodge/interior vectors have rank one.
+
+\section*{References}
+\addcontentsline{toc}{section}{References}
+
+\begin{thebibliography}{99}
+
+\bibitem{AC}
+E.~Arbarello and M.~Cornalba,
+\emph{Calculating cohomology groups of moduli spaces of curves via algebraic geometry},
+Publ. Math. IHES \textbf{88} (1998), 97--127, especially Theorem 2.2.
+\url{https://www.numdam.org/item/10.1007/BF02701767.pdf}
+
+\bibitem{Deligne}
+P.~Deligne,
+\emph{Le determinant de la cohomologie},
+Contemporary Mathematics \textbf{67} (1987), 93--177, especially Theorem 11.4.
+
+\bibitem{deJong}
+R.~de Jong,
+\emph{On the height of Gross--Schoen cycles in genus three},
+Research in Number Theory \textbf{4} (2018), article 38, especially Corollary 4.2 and Propositions 8.1, 9.1--9.6.
+\url{https://arxiv.org/abs/1711.02990}
+
+\bibitem{Kausz}
+I.~Kausz,
+\emph{A discriminant and an upper bound for $\omega^2$ for hyperelliptic arithmetic surfaces},
+Compositio Math. \textbf{115} (1999), 37--69, especially Theorem 3.1 and Corollary 7.8.
+
+\bibitem{MB}
+L.~Moret--Bailly,
+\emph{Hauteurs et classes de Chern sur les surfaces arithmetiques},
+Ast\'erisque \textbf{183} (1990), 37--58, especially Hypothese BM (3.1.2) and Theorems 5.1--5.2.
+\url{https://www.numdam.org/article/AST_1990__183__37_0.pdf}
+
+\bibitem{Parshin}
+A.~N.~Parshin,
+\emph{The Bogomolov--Miyaoka--Yau inequality for arithmetical surfaces and its applications},
+Seminaire de theorie des nombres de Paris 1986--87, Progress in Mathematics \textbf{75}, Birkhauser, 1988, 247--263, especially equation (10) and the main theorem.
+
+\bibitem{Wilms}
+R.~Wilms,
+\emph{The delta invariant in Arakelov geometry},
+doctoral thesis, Universitat Bonn, 2016, especially Corollaries 3.3.2--3.3.5 and 6.2.1--6.2.4.
+
+\bibitem{Yamaki}
+K.~Yamaki,
+\emph{Cornalba--Harris equality for semistable hyperelliptic curves in positive characteristic},
+Asian J. Math. \textbf{8} (2004), 409--426, especially Theorem 1.7.
+
+\end{thebibliography}
+
+\end{document}

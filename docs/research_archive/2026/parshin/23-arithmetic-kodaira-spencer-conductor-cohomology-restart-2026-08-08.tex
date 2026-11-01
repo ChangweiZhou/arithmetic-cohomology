@@ -1,0 +1,720 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=0.88in]{geometry}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,longtable,tabularx,array}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!55!black,
+  urlcolor=blue!55!black,
+  citecolor=blue!55!black,
+  pdftitle={Arithmetic Kodaira--Spencer and conductor cohomology restart},
+  pdfauthor={Internal mathematical synthesis}
+}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.48em}
+\renewcommand{\arraystretch}{1.14}
+\setlist{leftmargin=*,itemsep=0.20em,topsep=0.30em}
+\pagestyle{fancy}
+\fancyhf{}
+\setlength{\headheight}{14pt}
+\lhead{Arithmetic KS / conductor cohomology restart}
+\rhead{8 August 2026}
+\cfoot{\thepage\ of \pageref{LastPage}}
+
+\newcommand{\proved}{\textcolor{green!38!black}{\textbf{PROVED}}}
+\newcommand{\checked}{\textcolor{green!38!black}{\textbf{CHECKED}}}
+\newcommand{\derived}{\textcolor{blue!65!black}{\textbf{DERIVED}}}
+\newcommand{\conditional}{\textcolor{orange!85!black}{\textbf{CONDITIONAL}}}
+\newcommand{\openstatus}{\textcolor{red!65!black}{\textbf{OPEN}}}
+\newcommand{\retired}{\textcolor{gray!70!black}{\textbf{RETIRED}}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\Fil}{\operatorname{Fil}}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\Qmetric}{\mathrm Q}
+\newcommand{\dR}{\mathrm{dR}}
+\newcommand{\cond}{\mathrm{cond}}
+\newcommand{\tot}{\mathrm{tot}}
+\newcommand{\DI}{\mathrm{DI}}
+\newcommand{\KS}{\mathrm{KS}}
+\newcommand{\odd}{\mathrm{odd}}
+\newcommand{\an}{\mathrm{an}}
+
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+\newtheorem{criterion}{Stop/go criterion}
+
+\title{\textbf{Arithmetic Kodaira--Spencer and Conductor--Cohomology Restart}\\
+\large Four iterations: an exact conductor carrier, two exact cancellations, and the surviving filtered gate}
+\author{Internal mathematical synthesis}
+\date{8 August 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This report restarts the arithmetic Kodaira--Spencer/conductor--cohomology route from its definitions rather than from the previously proposed lattice.  The restart produces one genuine positive result.  For a regular arithmetic surface $X/\Spec\mathbb Z$, the Quillen determinant line
+\[
+ \overline{\mathcal C}_{\dR}(X)
+ =\lambda_{\Qmetric}(\Omega^1_{X/\mathbb Z})
+  \otimes\lambda_{\Qmetric}(\cO_X)^{-1}
+\]
+has arithmetic degree $\log A(X)$, the logarithmic conductor.  This is the dimension-one case of the Chinburg--Pappas--Taylor formula together with Bloch's conductor theorem.  Thus a canonical cohomological carrier of the radical really exists.
+
+It does not contain the needed Hodge height.  On the generic curve, Serre duality gives
+$\lambda(\cO_X)\simeq\cH$ and $\lambda(\omega_X)\simeq\cH$, so the Hodge line cancels.  The cancellation persists in the self-dual $\mu_4$-character that is the variable elliptic quotient of the quartic Frey curve.  The Quillen de Rham alternating sum is therefore an exact conductor identity, not a height--conductor inequality.
+
+Two attempted repairs also admit exact diagnoses.  Logarithmic differentials on $\Spec\mathbb Z$ are torsion and record a node thickness $n$ only modulo $p$.  Deligne--Illusie/total $p$-differentials produce a real extension class, but the determinant functor forgets it.  The normalized local quotient $\delta_p(x)/x$ has valuation $-1$ independently of $v_p(x)$, while the Frobenius-covariant quotient $\delta_p(x)/x^p$ retains thickness.  In Buium's modular realization, converting the latter into the former costs a cusp twist of order $p-1$, hence Hodge weight $12(p-1)$ on $X(1)$.  The reduced pole is therefore not free.
+
+The sole surviving formulation is filtered: place the Hodge line $\Fil^1H^1_{\dR}$ inside a rank-two adelic object whose determinant is the conductor line, and prove asymptotic semistability.  An exact Frey calculation shows that a half-slope bound for this prescribed line already implies weak ABC, once a named height-comparison remainder is controlled.  No attached or newly inspected source supplies the required transversality theorem.  The route survives only as a precise hybrid gate, not as a completed or presently independent proof mechanism.
+\end{abstract}
+
+\tableofcontents
+\newpage
+
+\section{Verdict after the restart}
+
+The result is best separated into a carrier problem and a positivity problem.
+
+\begin{center}
+\fbox{\parbox{0.92\textwidth}{
+\textbf{Carrier: solved.}  A Quillen determinant-of-cohomology line has exact degree $\log A(X)$.\\[0.25em]
+\textbf{Hodge extraction: not solved.}  Duality cancels the Hodge line in the full de Rham determinant, and no canonical filtered norm inequality has been found.\\[0.25em]
+\textbf{Consequence.}  Arithmetic Kodaira--Spencer theory can describe the missing extension or direction, but neither total $p$-differentials nor formal determinant identities control its Arakelov norm.  Such control is the height--conductor theorem one is trying to prove.
+}}
+\end{center}
+
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.18\textwidth}>{\raggedright\arraybackslash}p{0.15\textwidth}p{0.56\textwidth}}
+\toprule
+Iteration & Status & Exact outcome \\
+\midrule
+\endhead
+Ordinary/log KS & \retired & $\Omega^1_{\mathbb Q/\mathbb Q}=0$; the log replacement on $\Spec\mathbb Z$ is finite torsion, and $d\log(p^n)=n\,d\log p$ can vanish modulo $p$.  It is not a generic rank-one Hermitian base direction. \\
+
+Deligne--Illusie and total $p$ & \checked\ locally; \retired\ as determinant converter & The extension class $\kappa_p\in H^1(X_0,F^*T_{X_0})$ is genuine and gives an arithmetic Gauss--Manin map.  Nevertheless $\det\Omega^{1,\tot}$ and its determinant of cohomology are additive in the two ends of the extension and contain no numerical norm of $\kappa_p$. \\
+
+Quillen de Rham determinant & \proved & $\widehat\deg\bigl(\lambda_{\Qmetric}(\Omega^1)\lambda_{\Qmetric}(\cO)^{-1}\bigr)=\log A(X)$ for arithmetic surfaces.  This is the exact radical/conductor carrier. \\
+
+Filtered lift & \openstatus & A rank-two conductor-metrized object with prescribed Hodge line would reduce the problem to an asymptotic semistability inequality.  Its determinant is known; its filtered transversality is not. \\
+\bottomrule
+\end{longtable}
+
+This conclusion is not a claim that arithmetic differential geometry is incapable of contributing.  It is a claim about the current logical ledger: the extension class and the conductor determinant now have precise homes, while the inequality between them remains absent.
+
+\section{Target, family, and accounting conventions}
+
+Let $a,b,c$ be pairwise coprime positive integers with
+\[
+ a+b=c,\qquad a>b>0.
+\]
+The quartic and its elliptic quotient are
+\begin{align}
+ C_{a,b}&:\quad z^4=x(x-a)(x+b),\label{eq:quartic}\\
+ E_{a,b}&:\quad y^2=x(x-a)(x+b),\qquad y=z^2.\label{eq:elliptic}
+\end{align}
+Put
+\begin{equation}\label{eq:HTr}
+ H=\log(abc),\qquad T=\log(a/b),\qquad R=\log\rad(abc).
+\end{equation}
+Weak ABC asks, for every $\varepsilon>0$, for an explicit constant $C_\varepsilon$ such that
+\begin{equation}\label{eq:weakabc}
+ \log c\le (1+\varepsilon)R+C_\varepsilon.
+\end{equation}
+
+No unnamed $O(1)$ term is used below.  Define the height-comparison remainder by the exact identity
+\begin{equation}\label{eq:EHdef}
+ \cE_H(a,b):=\frac{H+T}{6}-h_{\cH}(E_{a,b}),
+\end{equation}
+where $h_{\cH}$ is the chosen stable Hodge/Faltings height in one fixed metric convention; the arithmetic-degree sign is fixed so that $h_{\cH}(E)=\widehat\deg\,\overline L_H$.  Equation \eqref{eq:EHdef} is a definition, not an estimate.  Any later use of
+\begin{equation}\label{eq:EHbound}
+ \cE_H(a,b)\le \eta_H R+C_H
+\end{equation}
+will be stated as a separate hypothesis with displayed constants $\eta_H,C_H$.
+
+The elementary invariants of \eqref{eq:elliptic} are
+\begin{equation}\label{eq:freyinvariants}
+ c_4=16(a^2+ab+b^2),\qquad
+ \Delta=16a^2b^2c^2,\qquad
+ j=\frac{256(a^2+ab+b^2)^3}{a^2b^2c^2}.
+\end{equation}
+For a primitive triple,
+\begin{equation}\label{eq:gcdQ}
+ \gcd(a^2+ab+b^2,abc)=1.
+\end{equation}
+Thus every odd $p\mid abc$ is multiplicative and has conductor exponent one.  If $f_2(E_{a,b})$ denotes the exact exponent returned by the $2$-adic minimal-model calculation, then
+\begin{align}
+ N_E&=2^{f_2(E)}\rad_{\odd}(abc),\label{eq:NE}\\
+ \log N_E&=R+\kappa_2(E)\log2,\qquad
+ \kappa_2(E):=f_2(E)-1.\label{eq:kappa2}
+\end{align}
+Here $2\mid abc$ automatically.  Retaining $\kappa_2(E)$ avoids hiding the wild/minimal-model issue in a constant.
+
+\section{What the inspected sources actually provide}
+
+The supplied files were inspected as a source set, with special attention to the determinant, degeneration, and height material.  They are not all sources for arithmetic Kodaira--Spencer theory.
+
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.24\textwidth}>{\raggedright\arraybackslash}p{0.25\textwidth}p{0.40\textwidth}}
+\toprule
+Source group & What it supplies & What it does not supply here \\
+\midrule
+\endhead
+\texttt{Soule1.pdf}, \texttt{Soule II(1).pdf} & Gillet--Soul\'e arithmetic characteristic classes, Bott--Chern anomalies, and the arithmetic $K$-theory framework. & No conductor-sensitive filtered semistability theorem for the Frey Hodge line. \\
+
+\texttt{Number58 (1).pdf} & Determinants of cohomology/Deligne--Riemann--Roch background used by the prior determinant program. & No reduced conductor carrier by itself and no norm saving. \\
+
+Jorgenson files; \texttt{bose2.pdf}; Wilms thesis & Exact and asymptotic analytic determinant, bosonization, Green-function, and Arakelov metric technology. & No theorem bounding a prescribed Hodge half by an Artin conductor determinant. \\
+
+Hyperelliptic/function-field files, \texttt{yamaki.pdf}, Kausz file & Geometric height/discriminant calculations and exact degeneration/cancellation laboratories. & They work with geometric base directions or special families; they do not manufacture an absolute arithmetic KS direction over $\Spec\mathbb Z$. \\
+
+\texttt{Faltings\_Arakelov geometry...pdf} & A warning that degeneration asymptotics retain graph edge lengths/thicknesses and metric terms. & No reduced-support inequality. \\
+
+The two compressed Bost manuscripts & Theta invariants and infinite-dimensional geometry-of-numbers machinery. & Theta estimates analyze a metrized lattice once supplied; they do not force the Hodge line to be transverse to the conductor/monodromy direction. \\
+
+Parshin file & The intended height/conductor philosophy and global Diophantine target. & No missing arithmetic KS construction with the required metric inequality. \\
+\bottomrule
+\end{longtable}
+
+Four primary sources not present among the attachments are load-bearing in this restart:
+\begin{enumerate}
+\item Chinburg--Pappas--Taylor identify the Quillen de Rham Euler characteristic with the conductor in relative dimension one.
+\item Dupuy--Zureick-Brown state the ordinary arithmetic KS obstruction and construct functorial Deligne--Illusie candidates at each $p$.
+\item Dupuy--Katz--Rabinoff--Zureick-Brown construct total $p$-differentials and identify their extension class and arithmetic Gauss--Manin map.
+\item Buium gives a modular realization with an exact $\delta$-Fourier expansion, exposing the Frobenius weight and cusp cost.
+\end{enumerate}
+
+\section{Iteration I: ordinary and logarithmic Kodaira--Spencer}
+
+\subsection{The ordinary base direction vanishes}
+
+For a smooth family $\pi:X\to S$ over a base $B$, the classical exact sequence is
+\begin{equation}\label{eq:ordinaryKS}
+ 0\longrightarrow \pi^*\Omega^1_{S/B}
+ \longrightarrow\Omega^1_{X/B}
+ \longrightarrow\Omega^1_{X/S}\longrightarrow0.
+\end{equation}
+Its extension class is the Kodaira--Spencer class.  If $S=\Spec\mathbb Z$ and $B=\Spec\mathbb Z$, the left term is zero.  Over a number field, the generic statement is still
+\[
+ \Omega^1_{K/\mathbb Q}=0.
+\]
+The integral module $\Omega^1_{\cO_K/\mathbb Z}$ can be nonzero, but is torsion controlled by the different and vanishes after localization at almost every unramified prime.  Dupuy--Zureick-Brown explicitly recall both this obstruction and Faltings' no-go statement for canonical extensions satisfying the ordinary functorial axioms.
+
+Consequently, an ordinary KS line over the arithmetic base has neither generic rank one nor an archimedean Hermitian fiber.  Assigning such a line by choosing local lifts would add precisely the missing data rather than derive it.
+
+\subsection{The log replacement is torsion and can lose the node}
+
+Put the divisorial log structure at a finite set $D$ of rational primes.  Relative to the trivial log structure on the underlying $\Spec\mathbb Z$, one has locally
+\begin{equation}\label{eq:logbase}
+ \Omega^1_{(\Spec\mathbb Z,D)/\Spec\mathbb Z}
+ \simeq \bigoplus_{p\in D}(\mathbb Z/p\mathbb Z)\,d\log p,
+ \qquad p\,d\log p=0.
+\end{equation}
+For the exact local map $t=p^n$,
+\begin{equation}\label{eq:logthickness}
+ d\log t=n\,d\log p.
+\end{equation}
+The coefficient is $n$ in $\mathbb F_p$, not the reduced indicator $1_{n>0}$.  In particular it vanishes when $p\mid n$.
+
+\begin{proposition}[Log-base failure]\label{prop:logfail}
+The log cotangent module \eqref{eq:logbase} cannot be the sought rank-one adelic carrier.  It has generic rank zero, no nontrivial complex fiber, and the local log KS coefficient can vanish at a genuine node of thickness divisible by $p$.
+\end{proposition}
+
+\begin{proof}
+The first two assertions follow from \eqref{eq:logbase}.  The last is \eqref{eq:logthickness} reduced in $\mathbb F_p$.
+\end{proof}
+
+Replacing $n$ by $1_{n>0}$ by hand creates a useful combinatorial conductor sheaf, but it is no longer obtained from the log differential.  A positivity theorem for its chosen metric would still have to be supplied.
+
+\section{Iteration II: Deligne--Illusie and total $p$-differentials}
+
+\subsection{A genuine arithmetic extension class}
+
+Let $X$ be smooth over $W_2(k)$ and let $X_0$ be its reduction.  Total $p$-differentials fit into the fundamental exact sequence
+\begin{equation}\label{eq:totalp}
+ 0\longrightarrow\cO_{X_0}
+ \longrightarrow\Omega^{1,\tot}_X
+ \longrightarrow F_{X_0}^*\Omega^1_{X_0}
+ \longrightarrow0.
+\end{equation}
+Its extension class is
+\begin{equation}\label{eq:kappap}
+ \kappa_p\in
+ \Ext^1(F^*\Omega^1_{X_0},\cO_{X_0})
+ =H^1(X_0,F^*T_{X_0}).
+\end{equation}
+Dupuy--Katz--Rabinoff--Zureick-Brown prove that $\kappa_p$ agrees up to sign with the Deligne--Illusie obstruction to lifting Frobenius.  They also prove that the connecting homomorphism
+\begin{equation}\label{eq:arithGM}
+ H^0(X_0,F^*\Omega^1_{X_0})\longrightarrow H^1(X_0,\cO_{X_0})
+\end{equation}
+is cup product with $\kappa_p$.  This is a legitimate arithmetic Gauss--Manin construction, not a metaphor.
+
+There are, however, three structural restrictions: it is a class on the characteristic-$p$ fiber, its recipient is Frobenius-twisted, and the construction assumes smoothness in the cited form.  A singular multiplicative fiber is not automatically in its domain.
+
+\subsection{The determinant forgets the extension}
+
+Applying the determinant functor to \eqref{eq:totalp} gives
+\begin{equation}\label{eq:dettotalp}
+ \det\Omega^{1,\tot}_X
+ \simeq \det(F^*\Omega^1_{X_0}),
+\end{equation}
+because the left term has determinant $\cO_{X_0}$.  Applying determinant of cohomology gives the multiplicative identity
+\begin{equation}\label{eq:lambdatotalp}
+ \lambda(\Omega^{1,\tot}_X)
+ \simeq\lambda(\cO_{X_0})\otimes
+       \lambda(F^*\Omega^1_{X_0}).
+\end{equation}
+
+\begin{proposition}[Extension/determinant separation]\label{prop:detforget}
+The $K_0$ class, determinant line, and determinant-of-cohomology class of \eqref{eq:totalp} depend only on its two endpoints.  They supply no numerical size of $\kappa_p$.  Recovering such a size requires an additional splitting norm, extension metric, or regulator.
+\end{proposition}
+
+This is the first exact cancellation in the restarted route.  The cohomology class survives, but the proposed determinant converter removes exactly the datum that distinguishes a split extension from a nonsplit one.
+
+\subsection{The reduced local pole and the covariance debt}
+
+Use the Fermat-quotient convention
+\begin{equation}\label{eq:delta}
+ \delta_p(x)=\frac{x-x^p}{p}
+\end{equation}
+on $\mathbb Z_p$.  If $x=p^nu$ with $n\ge1$ and $u\in\mathbb Z_p^\times$, then
+\begin{align}
+ \frac{\delta_p(x)}{x}
+ &=\frac{1-x^{p-1}}p,
+ &v_p\!\left(\frac{\delta_p(x)}x\right)&=-1,\label{eq:reduceddelta}\\
+ \frac{\delta_p(x)}{x^p}
+ &=\frac{x^{1-p}-1}{p},
+ &v_p\!\left(\frac{\delta_p(x)}{x^p}\right)&=-(p-1)n-1.\label{eq:covdelta}
+\end{align}
+Equation \eqref{eq:reduceddelta} is the desired reduced-pole behavior: it is independent of $n$.  Equation \eqref{eq:covdelta} is the Frobenius-covariant quotient occurring naturally in arithmetic jet coordinates, and it remembers $n$ with a coefficient growing in $p$.
+
+The two quotients differ by
+\begin{equation}\label{eq:boundaryfactor}
+ \frac{\delta_p(x)}x=x^{p-1}\frac{\delta_p(x)}{x^p}.
+\end{equation}
+Thus the reduced pole is obtained by a boundary factor of order $p-1$.
+
+\subsection{The modular calculation makes the cost global}
+
+Buium constructs a $\delta$-modular form
+\begin{equation}\label{eq:f1weight}
+ f^1\in H^0(X,L^{-\phi-1})
+\end{equation}
+whose exact $\delta$-Fourier expansion is
+\begin{equation}\label{eq:f1exp}
+ f^1(q,q')=
+ \sum_{m\ge1}(-1)^{m-1}\frac{p^{m-1}}m
+ \left(\frac{q'}{q^p}\right)^m
+ =\frac1p\log\!\left(1+p\frac{q'}{q^p}\right).
+\end{equation}
+The same source constructs
+\begin{equation}\label{eq:fpartial}
+ f^{\partial}\in H^0(X,L^{\phi-1}),\qquad
+ f_{\partial}\in H^0(X,L^{1-\phi}),\qquad
+ f^{\partial}f_{\partial}=1,
+\end{equation}
+both with $\delta$-Fourier expansion $1$.  Therefore
+\begin{equation}\label{eq:fixedweight}
+ f^1f^{\partial}\in H^0(X,L^{-2}),
+\end{equation}
+so the formal Frobenius weight can indeed be removed.  Its $q$-expression is still \eqref{eq:f1exp}; the denominator remains $q^p$.
+
+At the standard cusp of $X(1)$, the modular discriminant is a section
+\begin{equation}\label{eq:modDelta}
+ \Delta_{\mathrm{mod}}\in H^0(X(1),L^{12}),
+ \qquad \Delta_{\mathrm{mod}}=q\prod_{m\ge1}(1-q^m)^{24}.
+\end{equation}
+Hence a global factor with leading term $q^{p-1}$ is
+$\Delta_{\mathrm{mod}}^{p-1}$, of Hodge weight $12(p-1)$ and cusp order $p-1$.
+
+\begin{proposition}[Frobenius/boundary criticality]\label{prop:frobcrit}
+The local passage from the covariant quotient $q'/q^p$ to the reduced quotient $q'/q$ requires a cusp twist of order $p-1$.  On $X(1)$ this can be globalized by a line of Hodge weight $12(p-1)$.  Consequently the reduced local valuation does not define a fixed-weight adelic section with a prime-uniform slope advantage.
+\end{proposition}
+
+This proposition is an exact line-bundle accounting statement, not a bound on all conceivable $\delta$-modular combinations.  It closes the direct proposal ``normalize by $q$ and take a determinant.''  Any different proposal must exhibit how it cancels the growing boundary weight without reintroducing thickness elsewhere.
+
+There is also a domain warning.  The form $f^1$ is constructed on the modular curve with cusps and the supersingular locus removed.  If $q=p^nu$ and $q'$ is specialized to the canonical $\delta_p(q)$, then $q'/q^p$ has valuation \eqref{eq:covdelta}; the formal $p$-adic logarithm in \eqref{eq:f1exp} is not thereby a convergent integral value at a multiplicative bad point.  A bad-fiber extension theorem is an additional requirement.
+
+\section{Iteration III: the exact Quillen conductor carrier}
+
+\subsection{Determinant convention}
+
+Let $X$ be regular, projective, and flat over $\Spec\mathbb Z$, of relative dimension one.  For a coherent sheaf $F$ with the metrics required by arithmetic Riemann--Roch, write
+\begin{equation}\label{eq:lambda}
+ \lambda_{\Qmetric}(F)=
+ \det H^0(X,F)\otimes\det H^1(X,F)^{-1}
+\end{equation}
+with its Quillen metric, and write $\chi_{\Qmetric}(F)$ for its arithmetic degree.
+
+Chinburg--Pappas--Taylor prove, in relative dimension $d$, the identity
+\begin{equation}\label{eq:CPTgeneral}
+ \frac{d+1}{2}\log A(X)
+ =-\sum_{i=0}^d(-1)^i
+ \chi_{\Qmetric}\bigl(\lambda^i(\Omega^1_{X/\mathbb Z})\bigr)
+\end{equation}
+whenever Bloch's conductor formula holds.  Bloch proved the conductor formula for arithmetic surfaces, so $d=1$ gives
+\begin{equation}\label{eq:CPTsurface}
+ \boxed{\log A(X)=
+ \chi_{\Qmetric}(\Omega^1_{X/\mathbb Z})-
+ \chi_{\Qmetric}(\cO_X).}
+\end{equation}
+
+\begin{proposition}[Canonical conductor determinant]\label{prop:carrier}
+The metrized line
+\begin{equation}\label{eq:Cdr}
+ \overline{\mathcal C}_{\dR}(X):=
+ \lambda_{\Qmetric}(\Omega^1_{X/\mathbb Z})
+ \otimes\lambda_{\Qmetric}(\cO_X)^{-1}
+\end{equation}
+has exact arithmetic degree
+\begin{equation}\label{eq:Cdrdegree}
+ \widehat\deg\,\overline{\mathcal C}_{\dR}(X)=\log A(X).
+\end{equation}
+For the regular arithmetic surface of an elliptic curve, $A(X)$ is the conductor of its $H^1$, hence $N_E$ in the standard normalization.
+\end{proposition}
+
+This is the positive result of the restart.  It supplies the previously missing canonical global finite/archimedean object.  It also fixes the metric: \eqref{eq:Cdrdegree} is a Quillen statement.  Replacing either term by a raw $L^2$ determinant without the analytic-torsion anomaly changes the identity.
+
+\subsection{Why the Hodge height cancels}
+
+Let $X_\mathbb Q$ be the smooth generic curve and put
+\begin{equation}\label{eq:Hodge}
+ \cH=\det H^0(X_\mathbb Q,\omega_{X_\mathbb Q}).
+\end{equation}
+Serre duality gives
+\begin{align}
+ \lambda(\cO_{X_\mathbb Q})
+ &=\det H^0(\cO)\otimes\det H^1(\cO)^{-1}
+ \simeq\cH,\label{eq:lambdaO}\\
+ \lambda(\omega_{X_\mathbb Q})
+ &=\det H^0(\omega)\otimes\det H^1(\omega)^{-1}
+ \simeq\cH.\label{eq:lambdaomega}
+\end{align}
+Therefore
+\begin{equation}\label{eq:Hcancel}
+ \lambda(\omega_{X_\mathbb Q})
+ \otimes\lambda(\cO_{X_\mathbb Q})^{-1}\simeq\mathbb Q.
+\end{equation}
+The conductor in \eqref{eq:Cdrdegree} is carried by the failure of the relative cotangent sheaf to behave as the smooth dualizing line at singular fibers, not by a surviving generic Hodge factor.
+
+The metric story agrees.  Chinburg--Pappas--Taylor explain that in the normal-crossing case one can prove the result using Serre duality and the triviality of the analytic torsion of the total de Rham complex.  Thus the de Rham alternating sum cancels the archimedean Hodge contribution as well.  This is not a hidden negative term available for a slope estimate.
+
+\subsection{The variable $\mu_4$ character also cancels}
+
+Normalize \eqref{eq:quartic} by scaling the roots and let $\mu_4$ act by $z\mapsto iz$.  A basis of holomorphic differentials is
+\begin{equation}\label{eq:quarticbasis}
+ U=\frac{dx}{z^3},\qquad
+ W=\frac{x\,dx}{z^3},\qquad
+ V=\frac{dx}{z^2}.
+\end{equation}
+Their characters are
+\begin{equation}\label{eq:characters}
+ U,W\in\chi^1,\qquad V\in\chi^2.
+\end{equation}
+The quotient $y=z^2$ identifies $V$ with the invariant differential $dx/y$ on $E_{a,b}$.  Hence the varying elliptic Hodge line is the $\chi^2$ block.  Since $(\chi^2)^{-1}=\chi^2$, equivariant Serre duality gives
+\begin{equation}\label{eq:charcancel}
+ \lambda(\cO)_{\chi^2}\simeq\cH_{\chi^2}
+ \simeq\lambda(\omega)_{\chi^2}.
+\end{equation}
+Thus the variable character cancels inside the equivariant de Rham determinant just as the full Hodge line does.
+
+At $p=2$, the order of $\mu_4$ is not invertible and the idempotent decomposition need not extend integrally.  Denote the exact discrepancy between an integral $\chi^2$ block and the rational decomposition by
+\begin{equation}\label{eq:B2eq}
+ B^{\mathrm{eq}}_2(X):=
+ \widehat\deg(\text{chosen integral $\chi^2$ determinant})
+ -\widehat\deg(\text{rationally split determinant}).
+\end{equation}
+No estimate for $B^{\mathrm{eq}}_2(X)$ is claimed here.  Whatever its value, it is supported at the fixed prime $2$ and does not undo the generic self-duality \eqref{eq:charcancel}.
+
+\subsection{Compact-support and epsilon-line variants}
+
+For $U=\Spec\mathbb Z[1/N_E]$, the $\ell$-adic local system
+$\cV_\ell=R^1f_*\mathbb Q_\ell$ and its compactly supported cohomology encode the local Artin conductors through Euler characteristic and epsilon-factor formalisms.  This is another canonical conductor carrier.  It is, however, a $\mathbb Q_\ell$ determinant line with local epsilon trivializations.  It has no intrinsic archimedean Hermitian norm and does not contain $\Fil^1H^1_{\dR}$ as a metrized subline.  Comparison isomorphisms identify rational realizations, not the integral filtered lattices needed for an Arakelov slope.
+
+The compact-support route therefore lands at the same exact boundary as \eqref{eq:Cdr}: total conductor is visible; the Hodge half is not controlled.
+
+\section{Iteration IV: the surviving filtered/monodromy gate}
+
+\subsection{Why total covolume cannot bound a Hodge half}
+
+Let $V=\mathbb R e_1\oplus\mathbb R e_2$ and give it the determinant-one norm
+\begin{equation}\label{eq:anisotropic}
+ \|e_1\|_T=e^{-T},\qquad \|e_2\|_T=e^T.
+\end{equation}
+For the lattice $\mathbb Ze_1\oplus\mathbb Ze_2$, the total Arakelov degree is zero, while the degree of the prescribed line $\mathbb Ze_1$ is $T$.  It is unbounded as $T\to\infty$.
+
+This two-dimensional example is exactly the missing logical step in the cohomology proposal.  A determinant identity fixes total covolume.  It does not bound a prescribed Lagrangian line without a transversality, semistability, or curvature statement.
+
+The semistable local geometry exhibits the same separation.  A split Tate curve of type $I_n$ satisfies
+\begin{equation}\label{eq:Tateledger}
+ v_p(\Delta_{\min})=n,\qquad f_p(E)=1,
+\end{equation}
+while its monodromy/component pairing records $n$.  The conductor sees the reduced bad prime; the filtered or monodromy position retains the thickness.  No local inequality can recover $n$ from $f_p=1$ alone.
+
+\subsection{Specification of the desired object}
+
+The natural surviving target is a rank-two adelic object
+\begin{equation}\label{eq:Vcond}
+ \overline V_{\cond}(E),\qquad
+ V=H^1_{\dR}(E/\mathbb Q),
+\end{equation}
+with a distinguished line
+\begin{equation}\label{eq:Fil1}
+ L_H=\Fil^1V=H^0(E,\Omega^1_E).
+\end{equation}
+It would have to satisfy all of the following, not merely one:
+\begin{enumerate}[label=(F\arabic*)]
+\item a canonical integral/adelic construction at every prime, including additive reduction at $2$;
+\item a determinant isometry
+\begin{equation}\label{eq:detVcond}
+ \det\overline V_{\cond}(E)\simeq
+ \overline{\mathcal C}_{\dR}(X_E)
+\end{equation}
+or an exact named anomaly $A_{\det}(E)$;
+\item an induced norm on $L_H$ equal to the fixed Hodge/Faltings norm or differing by an exact named anomaly $A_H(E)$;
+\item an independent semistability or maximal-slope theorem for the specified $L_H$.
+\end{enumerate}
+
+At an odd multiplicative prime, one can model the desired determinant change by enlarging a lattice once along a primitive monodromy line; its index is $p$ and contributes one $\log p$, independently of $n$.  Turning this model into \eqref{eq:Vcond} requires a canonical integral comparison between the semistable/\'etale monodromy line and the de Rham lattice.  That comparison, its compatibility across primes, and its metric at infinity have not been proved in the present source set.
+
+\subsection{The exact semistability deficit}
+
+Suppose, for the moment, that (F1)--(F3) have been completed with zero anomaly.  Define
+\begin{equation}\label{eq:deficit}
+ \mathfrak D(E):=
+ h_{\cH}(E)-\frac12\log N_E.
+\end{equation}
+The required filtered theorem would have the form
+\begin{equation}\label{eq:slopegoal}
+ \mathfrak D(E)\le \eta\log N_E+C_\eta
+\end{equation}
+for arbitrarily small $\eta>0$, at least on the Frey locus.  If nonzero anomalies occur, the exact right side becomes
+\begin{equation}\label{eq:anomalygoal}
+ \eta\log N_E+C_\eta+\frac12A_{\det}(E)-A_H(E).
+\end{equation}
+Writing these terms explicitly prevents a metric normalization from being mistaken for a saving.
+
+\subsection{Why the half-slope theorem is already weak ABC}
+
+The elementary inequalities $c/2<a<c$ give
+\begin{equation}\label{eq:HTc}
+ 3\log c-2\log2
+ <2\log a+\log c
+ =H+T
+ <3\log c.
+\end{equation}
+By definition \eqref{eq:EHdef},
+\begin{equation}\label{eq:HTheight}
+ H+T=6\bigl(h_{\cH}(E_{a,b})+\cE_H(a,b)\bigr).
+\end{equation}
+
+\begin{proposition}[Critical equivalence on the Frey locus]\label{prop:critical}
+Assume the filtered inequality
+\begin{equation}\label{eq:assumeslope}
+ h_{\cH}(E_{a,b})
+ \le\left(\frac12+\eta\right)\log N_E+C_\eta
+\end{equation}
+and the explicit comparison bound \eqref{eq:EHbound}.  Then
+\begin{align}
+ \log c\le{}&
+ (1+2\eta+2\eta_H)R
+ +2(C_\eta+C_H)\notag\\
+ &+\left(\frac23+(1+2\eta)\kappa_2(E)\right)\log2.
+\label{eq:abcfromslope}
+\end{align}
+\end{proposition}
+
+\begin{proof}
+Combine the left inequality in \eqref{eq:HTc} with \eqref{eq:HTheight}, then use \eqref{eq:assumeslope}, \eqref{eq:EHbound}, and the exact conductor identity \eqref{eq:kappa2}.  Division by three gives \eqref{eq:abcfromslope}.
+\end{proof}
+
+The coefficient $1/2$ is therefore critical.  If $\eta$ and $\eta_H$ can be made arbitrarily small and one supplies a numerical uniform bound
+\[
+ f_2(E_{a,b})\le F_2,
+\]
+then \eqref{eq:abcfromslope}, with $(1+2\eta)(F_2-1)\log2$ inserted for the variable part of the $2$-adic term, is weak ABC.  No numerical value of $F_2$ is asserted in this report.  Hence \eqref{eq:slopegoal} is not a routine consequence of determinant additivity, Minkowski, or theta convexity.  It is the missing height--conductor statement in filtered language.
+
+\section{Stress tests of possible positivity mechanisms}
+
+\subsection{Arithmetic Riemann--Roch}
+
+Arithmetic Riemann--Roch proves \eqref{eq:CPTsurface}; it does not order the two Hodge slopes.  Its characteristic-class terms are additive and symmetric under the duality responsible for \eqref{eq:Hcancel}.  Reapplying it to the same complex cannot break that symmetry without inserting a nonsymmetric filtered object.
+
+\subsection{Minkowski and Bost theta invariants}
+
+Geometry-of-numbers inequalities control minima by total degree plus rank/discriminant terms.  The line in \eqref{eq:Fil1} is prescribed, not selected as a favorable minimum.  Example \eqref{eq:anisotropic} shows that determinant one is compatible with an arbitrarily large degree for that line.  Bost's theta invariants refine the analysis of a given normed lattice and its extensions, but the inspected manuscripts contain no theorem identifying the Hodge line as the favorable direction of the conductor lattice.
+
+\subsection{Arithmetic Atiyah classes}
+
+Arithmetic Atiyah classes can measure the obstruction to algebraicity of a unitary connection and organize arithmetic extension groups.  They do not change the fact that the ordinary base differential over $\Spec\mathbb Z$ has generic rank zero, nor do they identify their norm with $\sum f_p\log p$.  They are a possible language for (F3), not a proof of (F4).
+
+\subsection{Curvature of the Hodge bundle}
+
+Over a genuine complex base curve, Griffiths curvature and the classical KS map give positivity of the Hodge bundle.  The arithmetic base has isolated complex embeddings rather than a complex tangent direction.  A sum of $p$-adic Deligne--Illusie classes has no common complex curvature form.  An adelic curvature theorem could be new and relevant, but it is exactly the missing global input; it cannot be inferred from the separate local classes.
+
+\subsection{Modularity as the only visible external source}
+
+A modular parametrization or automorphic realization can provide an independently normalized map whose degree controls a Hodge line.  Such a theorem could supply the transversality absent from the conductor determinant.  This suggests a hybrid division of labor:
+\begin{equation}\label{eq:hybrid}
+ \boxed{\text{CPT/epsilon line: radical bookkeeping}
+ \quad+\quad
+ \text{modular or automorphic map: filtered positivity}.}
+\end{equation}
+No such combined inequality is proved here.  The point is strategic: conductor cohomology now has a precise useful role, but it is the determinant side of a hybrid, not an independent converter.
+
+\section{Iteration ledger and hard stop/go tests}
+
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.08\textwidth}>{\raggedright\arraybackslash}p{0.30\textwidth}>{\raggedright\arraybackslash}p{0.18\textwidth}p{0.33\textwidth}}
+\toprule
+Step & Deliverable & Current state & Failure test \\
+\midrule
+\endhead
+1 & Exact conductor determinant \eqref{eq:Cdr} with Quillen convention & \proved & None at relative dimension one; only model/equivariant normalization must be tracked. \\
+
+2 & Odd-prime $\chi^2$ equivariant specialization for the variable elliptic quotient & \derived\ rationally & Stop if the specialization produces only the self-dual quotient \eqref{eq:charcancel}; that quotient contains no Hodge degree.  This stop has occurred. \\
+
+3 & A local integral filtered lattice from the Tate $1$-motive whose determinant contribution is $\log p$ & \openstatus & Stop if the construction requires choosing a de Rham/\'etale comparison vector whose norm is not product-formula canonical. \\
+
+4 & A global adelic gluing, including $p=2$, with exact anomalies $A_{\det},A_H$ & \openstatus & Stop if either anomaly contains the discriminant thickness $n\log p$ with positive critical coefficient. \\
+
+5 & Independent maximal-slope/transversality theorem for $L_H$ & \openstatus & Stop the standalone KS route if the only available proof assumes \eqref{eq:slopegoal}, a Szpiro inequality, or an equivalent modular-degree bound. \\
+\bottomrule
+\end{longtable}
+
+The next mathematically useful iteration is therefore narrow:
+\begin{enumerate}
+\item construct the odd-prime filtered lattice using the Tate $1$-motive and write its comparison maps, not just its determinant index;
+\item compute the induced Hodge-line norm for type $I_n$ and identify the exact $n$-dependent term;
+\item determine whether a modular parametrization controls that term with coefficient strictly below the critical half-slope;
+\item if it does not, retire the arithmetic KS route as a standalone proof and retain \eqref{eq:Cdr} only as the conductor side of the modular program.
+\end{enumerate}
+
+\section{Reproducible exact checks}
+
+The companion script
+\begin{center}
+\texttt{23-arithmetic-kodaira-spencer-conductor-cohomology-checks.py}
+\end{center}
+checks the following without floating-point arithmetic:
+\begin{itemize}
+\item the sign of the $d=1$ Chinburg--Pappas--Taylor formula;
+\item equality of the Hodge exponents in $\lambda(\cO)$ and $\lambda(\omega)$;
+\item the $\mu_4$ characters of $U,W,V$ and self-duality of $\chi^2$;
+\item the valuations in \eqref{eq:reduceddelta}--\eqref{eq:covdelta};
+\item Buium's weight cancellation and the order-$p-1$ boundary factor;
+\item the formulas for $c_4$ and $\Delta$ in \eqref{eq:freyinvariants};
+\item the coprimality \eqref{eq:gcdQ} on a finite exact test range;
+\item the coefficient conversion in Proposition~\ref{prop:critical}.
+\end{itemize}
+It reports eight passing checks.  It intentionally does not label (F1)--(F4) as computationally verified.
+
+\section{Final conclusion}
+
+Restarting the route was worthwhile because it replaces a vague missing ``conductor lattice'' with the exact line \eqref{eq:Cdr}.  The radical side is no longer the mystery.  The obstruction is now localized sharply:
+\[
+ \text{full de Rham determinant}
+ \xrightarrow{\text{CPT}}
+ \log N_E,
+ \qquad
+ \text{Hodge half}
+ \xrightarrow{\text{needs transversality}}
+ h_{\cH}(E).
+\]
+Ordinary/log KS does not supply a generic arithmetic direction.  Total $p$-differentials supply a direction at each $p$ but their determinant forgets it.  The normalized reduced pole changes Frobenius/boundary weight by an amount growing with $p$.  Finally, any filtered semistability theorem strong enough to bridge the exact conductor determinant to the Hodge line has the critical coefficient that yields weak ABC by Proposition~\ref{prop:critical}.
+
+Accordingly, the current status is:
+\begin{center}
+\fbox{\parbox{0.91\textwidth}{
+\textbf{The arithmetic KS/conductor--cohomology route is not closed.}
+Its determinant carrier is now rigorous and reusable.  Its standalone positivity step is equivalent, on the Frey locus and up to the explicitly named height and $2$-adic terms, to the desired height--conductor theorem.  Further iteration should proceed only through an explicit Tate filtered lattice plus an independent modular/automorphic transversality estimate.
+}}
+\end{center}
+
+\begin{thebibliography}{99}
+
+\bibitem{Buium}
+A. Buium,
+\emph{Differential Calculus with Integers}, survey notes,
+especially Examples 2.8--2.9.
+\url{https://www.math.unm.edu/~buium/resdes1.pdf}
+
+\bibitem{CPT}
+T. Chinburg, G. Pappas, and M. J. Taylor,
+\emph{$\epsilon$-constants and Arakelov Euler characteristics},
+arXiv:math/0006088, especially (1.1), Theorem 1.2, and (2.1).
+\url{https://arxiv.org/pdf/math/0006088}
+
+\bibitem{DKRZB}
+T. Dupuy, E. Katz, J. Rabinoff, and D. Zureick-Brown,
+\emph{Total $p$-differentials on schemes over $\mathbb Z/p^2$},
+arXiv:1712.09487, especially the fundamental exact sequence,
+Theorem 3.2, and Theorem 4.1.
+\url{https://arxiv.org/pdf/1712.09487}
+
+\bibitem{DZB}
+T. Dupuy and D. Zureick-Brown,
+\emph{Deligne--Illusie classes as arithmetic Kodaira--Spencer classes},
+J. Th\'eorie des Nombres de Bordeaux 31 (2019), 371--383.
+\url{https://jtnb.centre-mersenne.org/articles/10.5802/jtnb.1086/}
+
+\bibitem{FaltingsKS}
+G. Faltings,
+\emph{Does there exist an arithmetic Kodaira--Spencer class?},
+in \emph{Algebraic Geometry: Hirzebruch 70}, Contemp. Math. 241 (1999), 141--146.
+
+\bibitem{GS1}
+H. Gillet and C. Soul\'e,
+\emph{Characteristic classes for algebraic vector bundles with Hermitian metric, I},
+Ann. of Math. 131 (1990), 163--203;
+supplied as \texttt{Soule1.pdf}.
+
+\bibitem{GS2}
+H. Gillet and C. Soul\'e,
+\emph{Characteristic classes for algebraic vector bundles with Hermitian metric, II},
+Ann. of Math. 131 (1990), 205--238;
+supplied as \texttt{Soule II(1).pdf}.
+
+\bibitem{KatoSaito}
+K. Kato and T. Saito,
+\emph{On the conductor formula of Bloch},
+Publ. Math. IH\'ES 100 (2004), 5--151.
+\url{https://www.numdam.org/item/PMIHES_2004__100__5_0/}
+
+\bibitem{BK}
+J.-B. Bost and K. K\"unnemann,
+\emph{Hermitian vector bundles and extension groups on arithmetic schemes. I. Geometry of numbers},
+Ast\'erisque 327 (2009), 341--482.
+\url{https://www.numdam.org/book-part/AST_2009__327__361_0/}
+
+\bibitem{FaltingsDeg}
+G. Faltings,
+\emph{Arakelov geometry on degenerating curves},
+supplied as \texttt{Faltings\_Arakelov geometry on degenerating curves\_PuRe.pdf}.
+
+\bibitem{Kausz}
+I. Kausz,
+hyperelliptic discriminant/Arakelov calculation supplied as the Kausz PDF
+(attachment 11).
+
+\bibitem{Wentworth}
+R. Wentworth,
+bosonization/Quillen/Faltings metric source supplied as \texttt{bose2.pdf}.
+
+\end{thebibliography}
+
+\end{document}
