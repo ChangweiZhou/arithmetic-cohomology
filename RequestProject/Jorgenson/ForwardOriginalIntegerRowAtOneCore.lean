@@ -1,0 +1,108 @@
+module
+
+public import RequestProject.Jorgenson.ForwardOriginalShiftedCotangentRowCore
+public import RequestProject.Jorgenson.ForwardOriginalIntegerShiftRowSummabilityCore
+public import RequestProject.Jorgenson.ForwardKroneckerActualRowAtOne
+public import Mathlib.Topology.Algebra.InfiniteSum.NatInt
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.MeasureTheory.Measure.Haar.NormedSpace
+public import Mathlib.Tactic.Ring
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Positivity
+
+/-! Exact original arbitrary-shift cotangent row and actual exponent-one integer-row attachment.
+Validation status is recorded in the separate source-bound verification receipt. -/
+
+@[expose] public noncomputable section
+
+open Set Filter MeasureTheory Complex
+open scoped Topology BigOperators
+
+namespace ArithCoh.Jorgenson.ForwardElliptic
+open ArithCoh.Jorgenson.ForwardKronecker
+
+/-- The actual reciprocal-quadratic real Fourier coefficient at
+spectral exponent ONE is literally the real cast of the COMPLEX
+shifted-cotangent series term. -/
+theorem actualRealRowKernel_one_eq_shiftedComplex
+    (r u : ℝ) (n : ℤ) :
+    (actualRealRowKernel r 1 ((n : ℝ) + u) : ℂ) =
+      actualShiftedRowKernel u r n := by
+  unfold actualRealRowKernel actualShiftedRowKernel
+  simp only [Real.rpow_one]
+  push_cast
+  ring
+
+/-- The complete REAL integer Fourier row at s=1 is exactly
+the original paired COMPLEX shifted cotangent row, with the
+zero-mode and both signs of the integer index preserved. -/
+theorem originalRealIntegerShiftRow_one_cast_eq_cotangent
+    (r u : ℝ) (hr : 0 < r) :
+    (originalRealIntegerShiftRow r 1 u : ℂ) =
+      actualShiftedPairedRow u r := by
+  have hreal := originalRealIntegerShiftRow_summable_pos
+    r 1 u hr (by norm_num)
+  have hcomplex : Summable (actualShiftedRowKernel u r) := by
+    have hcast : Summable (fun n : ℤ =>
+        (actualRealRowKernel r 1 ((n : ℝ)+u) : ℂ)) :=
+      Complex.summable_ofReal.mpr hreal
+    convert hcast using 1
+    ext n
+    exact (actualRealRowKernel_one_eq_shiftedComplex r u n).symm
+  have hpositive0 : Summable (fun n : ℕ =>
+      actualShiftedRowKernel u r (n : ℤ)) :=
+    hcomplex.comp_injective Nat.cast_injective
+  have hpositive : Summable (fun n : ℕ =>
+      actualShiftedRowKernel u r ((n : ℤ)+1)) := by
+    simpa only [Nat.cast_add,Nat.cast_one] using
+      (summable_nat_add_iff 1).mpr hpositive0
+  have hnegative : Summable (fun n : ℕ =>
+      actualShiftedRowKernel u r (-((n : ℤ)+1))) := by
+    exact hcomplex.comp_injective (by
+      intro m n h
+      exact Nat.cast_injective
+        (add_right_cancel (neg_injective h) : (m : ℤ) = n))
+  have hsplit := tsum_of_add_one_of_neg_add_one
+    (f := actualShiftedRowKernel u r) hpositive hnegative
+  calc
+    (originalRealIntegerShiftRow r 1 u : ℂ) =
+        ∑' n : ℤ, actualShiftedRowKernel u r n := by
+          rw [originalRealIntegerShiftRow, Complex.ofReal_tsum]
+          apply tsum_congr
+          intro n
+          exact actualRealRowKernel_one_eq_shiftedComplex r u n
+    _ = (∑' n : ℕ, actualShiftedRowKernel u r ((n : ℤ)+1)) +
+          actualShiftedRowKernel u r 0 +
+          ∑' n : ℕ, actualShiftedRowKernel u r (-((n : ℤ)+1)) := hsplit
+    _ = actualShiftedPairedRow u r := by
+          unfold actualShiftedPairedRow
+          rw [hpositive.tsum_add hnegative]
+          ring
+
+/-- The exact continuum integral of the ORIGINAL real kernel
+on the positive half-line, valid at ALL positive r, including
+small b*m. This is not a normalization field. -/
+theorem actualRealRowKernel_one_halfIntegral_pos (r : ℝ)
+    (hr : 0 < r) :
+    2 * (∫ x : ℝ in Ioi 0, actualRealRowKernel r 1 x) =
+      Real.pi / r := by
+  let f := actualRealRowKernel r 1
+  have hi : Integrable f :=
+    actualRealRowKernel_integrable_pos r 1 hr (by norm_num)
+  have hneg :
+      (∫ x : ℝ in Iic 0, f x) =
+        ∫ x : ℝ in Ioi 0, f x := by
+    calc
+      _ = ∫ x : ℝ in Ioi 0, f (-x) :=
+        by simpa only [neg_zero] using (integral_comp_neg_Ioi (0 : ℝ) f).symm
+      _ = _ := by
+        apply setIntegral_congr_fun measurableSet_Ioi
+        intro x hx
+        exact actualRealRowKernel_even r 1 x
+  have hfull := actualRealRowKernel_one_integral_full r hr
+  rw [← integral_add_compl (s := Ioi 0) (by simp) hi,
+    compl_Ioi, hneg] at hfull
+  simpa only [two_mul] using hfull
+
+
+end ArithCoh.Jorgenson.ForwardElliptic
