@@ -1,0 +1,19 @@
+{
+  "repository": "https://github.com/alejandro-soto-franco/EllipticPDE",
+  "commit": "ae5e3390b889404f64f1a308f4934c72c60556d9",
+  "source": "lean/EllipticPdes/Fredholm/CompactOperator.lean",
+  "license": "Apache-2.0",
+  "original_source_sha256": "a1228a82f049f24ec7941eebc88540efbec7d4f0ed9509d0e3ce8fa136210f87",
+  "scope": "Closed-range and compact-adjoint extraction, all substantive hypotheses retained",
+  "adaptations": [
+    "Import existing4.28 Compact instead of newer Compact.FredholmAlternative",
+    "Replace one_apply_eq_self by one_def/id_apply",
+    "Replace adjoint_one by adjoint_id",
+    "Separate ordinary-import axiom audit; no proof changes for that fix"
+  ],
+  "not_yet_included": [
+    "newer finite-dimensional eigenspaces",
+    "full Fredholm alternative",
+    "global curve operator adapter"
+  ]
+}

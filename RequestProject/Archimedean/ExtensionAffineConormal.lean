@@ -1,12 +1,14 @@
-import RequestProject.RelativeCanonical.AffinePullback
-import Mathlib.RingTheory.Extension.Cotangent.Basic
+module
+
+public import RequestProject.RelativeCanonical.AffinePullback
+public import Mathlib.RingTheory.Extension.Cotangent.Basic
 
 /-! A surjective algebra presentation identifies the actual pulled-back tilde
 kernel ideal with the tilde of its genuine cotangent module, linearly over the
 original quotient algebra. The maps come from the existing affine pullback
 comparison and the universal conormal tensor quotient. -/
 
-noncomputable section
+@[expose] public noncomputable section
 open AlgebraicGeometry CategoryTheory
 namespace ArithCoh.Archimedean
 
