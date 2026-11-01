@@ -1,0 +1,45 @@
+@ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalNativeLocalLCIPresentation : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K) →
+        (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f) →
+          [AlgebraicGeometry.IsIntegral E.D] →
+            (P : Ideal (NumberField.RingOfIntegers K)) →
+              [inst_3 : P.IsPrime] →
+                (k : ArithCoh.Faltings.RiemannRochConstruction.actualResidueFrameIndex C) →
+                  (f :
+                      ↑((ArithCoh.Projective.space (NumberField.RingOfIntegers K) C.dimension).presheaf.obj
+                          (Opposite.op
+                            (ArithCoh.Projective.standardOpen (NumberField.RingOfIntegers K) C.dimension k.2.1)))) →
+                    (g :
+                        ↑((ArithCoh.Projective.space (NumberField.RingOfIntegers K) C.dimension).presheaf.obj
+                            (Opposite.op
+                              ((ArithCoh.Projective.space (NumberField.RingOfIntegers K) C.dimension).basicOpen f)))) →
+                      (TopologicalSpace.Opens.map C.embedding.base).obj
+                            ((ArithCoh.Projective.space (NumberField.RingOfIntegers K) C.dimension).basicOpen g) ≤
+                          ArithCoh.Faltings.RiemannRochConstruction.actualResidueFrameOpen C E k →
+                        (ArithCoh.Projective.space (NumberField.RingOfIntegers K) C.dimension).basicOpen g ≤
+                            C.regularImmersion.U k.1 →
+                          (s : ↑(E.D.presheaf.obj (Opposite.op ⊤))) →
+                            (TopologicalSpace.Opens.map (CategoryTheory.CategoryStruct.comp E.ι C.embedding).base).obj
+                                  ((ArithCoh.Projective.space (NumberField.RingOfIntegers K) C.dimension).basicOpen g) =
+                                E.D.basicOpen s →
+                              Algebra.Presentation (Localization.AtPrime P)
+                                (Localization.Away (Algebra.TensorProduct.includeRight s))
+                                (PEmpty.{u_2 + 1} ⊕ Unit ⊕ Unit ⊕ { j // j ≠ k.2.1 })
+                                (Fin C.dimension ⊕ Unit ⊕ Unit ⊕ PEmpty.{u_1 + 1})
+'ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalBasicSectionsEquiv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalBasicLocalEquiv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalNativeLocalLCIPresentation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalPrincipalOrder_diagonal_uniformizer_primitive' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueH0Image_isLattice' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

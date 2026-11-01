@@ -1,0 +1,19 @@
+'ArithCoh.Faltings.RiemannRochConstruction.actualResidueOmegaRawGenerator' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Faltings.RiemannRochConstruction.actualResidueOmegaCoordinates_raw_generator' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Faltings.RiemannRochConstruction.actualResidueOmegaCoordinates_symm_one_raw' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Faltings.RiemannRochConstruction.actualResidueOmegaCoordinates_eq_smul_raw' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ArithCoh.Faltings.RiemannRochConstruction.actualResidueOmegaCoordinates_symm_one_raw {K : Type} [Field K]
+  [NumberField K] (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K)
+  (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f)
+  (k : ArithCoh.Faltings.RiemannRochConstruction.actualResidueFrameIndex C) (W : C.X.Opens)
+  (hW : W ≤ ArithCoh.Faltings.RiemannRochConstruction.actualResidueFrameOpen C E k) :
+  ((ArithCoh.Faltings.RiemannRochConstruction.actualResidueOmegaCoordinates C E k).e W hW).symm 1 =
+    ArithCoh.Faltings.RiemannRochConstruction.actualResidueOmegaRawGenerator C E k W hW
