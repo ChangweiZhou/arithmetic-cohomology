@@ -1,0 +1,51 @@
+{
+  "run": 55,
+  "mode": "same_primary_source_not_separate_audit",
+  "name_count": 3,
+  "names": [
+    {
+      "name": "ArithCoh.Faltings.RiemannRochConstruction.actualRRVerticalPowerTailNorm",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "original_source_list_line": 108,
+      "original_log_axiom_lines": [
+        30,
+        30
+      ]
+    },
+    {
+      "name": "ArithCoh.Faltings.RiemannRochConstruction.actualRRVerticalPowerTailNorm_hom",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "original_source_list_line": 109,
+      "original_log_axiom_lines": [
+        53,
+        53
+      ]
+    },
+    {
+      "name": "ArithCoh.Faltings.RiemannRochConstruction.actualRRVerticalPowerTailNorm_pos",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "original_source_list_line": 110,
+      "original_log_axiom_lines": [
+        74,
+        74
+      ]
+    }
+  ],
+  "source_sha256": "5853451c9a0f749143340c4a3e96c05439762c4b966a69922697b3566a86a3d9",
+  "log_sha256": "b5f39afa37583ab38f542194f81315f9cefa31137192f977131478d4470a8844",
+  "full_type_gate": "Lean.Elab.Command.elabCommand (#check @name)",
+  "fatal_gate": "Lean.collectAxioms; throwError unless every transitive axiom is propext, Classical.choice, or Quot.sound",
+  "ordinary_kernel_validation": "Successful normal primary receipt and artifact, with no kernel-skipping options; in-source gates execute in this same run."
+}

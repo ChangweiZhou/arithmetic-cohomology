@@ -1,0 +1,67 @@
+{
+  "representation": "PORTABLE_RECEIPT_SUMMARY_NOT_RAW_ORIGINAL",
+  "original_receipt_sha256": "a7ccc73bb0b2c166967b7c37ac11a953a92a17730c1ee11d2759128ec799c127",
+  "original_receipt_bytes": 3810,
+  "module": "RequestProject.Faltings.ActualArithmeticChiHaar",
+  "original_source_sha256": "acb338a64513dac6b08d56047a98172550be652f426a05a83236c261d1d2ad67",
+  "original_environment_sha256": "9ee7ed53acb25ea661c94124f00a3335a33d2334c294ded06add52a04680110a",
+  "status_as_recorded": "COMPILED_CURRENT_DEPENDENCY",
+  "status_scope_as_recorded": "NEW_CURRENT_DEPENDENCY_VALIDATION_NOT_HISTORICAL_REPLAY",
+  "exit_code": 0,
+  "started_utc": "2026-10-23T23:06:29.291734+00:00",
+  "finished_utc": "2026-10-23T23:06:34.815969+00:00",
+  "elapsed_seconds": 5.524,
+  "full_original_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "toolchain": "Lean 4.28.0",
+  "compiler_options_summary": [
+    "-j1",
+    "-M5000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=8",
+    "-DstderrAsMessages=false",
+    "-o"
+  ],
+  "normal_cli_output_flag_used": true,
+  "imports": [
+    {
+      "module": "RequestProject.Faltings.ActualArithmeticChiTorsion",
+      "artifact_sha256": "0b2d74545e74b45129bffae693cc23ce1c2c528e90e40309ee857d492643fe68"
+    },
+    {
+      "module": "Mathlib.Algebra.Module.ZLattice.Covolume",
+      "artifact_sha256": "d5427730c82689a8af4ae5df8b54dfd1bd4c6c515f9800ad5c379cdc3c06aef5"
+    },
+    {
+      "module": "Mathlib.MeasureTheory.Measure.Real",
+      "artifact_sha256": "320055d61a7dcd42b99d370fa67edc55b530a38b4404b38bce148b4ba6c6c1e2"
+    },
+    {
+      "module": "Mathlib.Analysis.SpecialFunctions.Log.Basic",
+      "artifact_sha256": "e459fad64f7b093f50555c18c903d00d01932d621ad92f2dcf70d4be05e18da6"
+    }
+  ],
+  "outputs": [
+    {
+      "module": "RequestProject.Faltings.ActualArithmeticChiHaar",
+      "artifact_format": ".olean",
+      "sha256": "080892a1ebc89bd8a739ec62cf7a8837212ca7871b9b1e3887141670ede7eb0a",
+      "bytes": 162928
+    },
+    {
+      "module": "RequestProject.Faltings.ActualArithmeticChiHaar",
+      "artifact_format": ".server",
+      "sha256": "f4ab480aefe2f6aa56f2ac17dd590cce1a789aae4df458e0d4d440162c044112",
+      "bytes": 5744
+    },
+    {
+      "module": "RequestProject.Faltings.ActualArithmeticChiHaar",
+      "artifact_format": ".private",
+      "sha256": "1141830eeb6e7d40583abca5706a82e08db4c3147a1e02484aaab35da8b72381",
+      "bytes": 106712
+    }
+  ],
+  "purpose_as_recorded": "Necessary source dependency for actual vertical Haar-chi successor or horizontal determinant endpoint",
+  "raw_original_preservation": "Exact receipt and original source are preserved locally, not published as raw originals. Private paths are omitted; this summary has its own published hash.",
+  "qualification_note": null
+}

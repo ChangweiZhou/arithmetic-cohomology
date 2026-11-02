@@ -1,0 +1,90 @@
+{
+  "module": "RequestProject.DRR.TwoTermConeData",
+  "run": "current205_twotermconedata",
+  "status": "ORDINARY_KERNEL_CHECKED_EXACT_RECEIPT_SOURCE",
+  "source_scope": "Exact original cone algebra, integral determinant transport data and model determinant data with their separate mandatory audits.",
+  "compiled_original_source_sha256": "dcffcfd58f04184e66e437a1740fd630718fd26177377dccf00be2ba3aee88df",
+  "comment_clean_source_evidence_path": "verification/faltings-rr-20261024-current294/cone-transport-model-data/evidence/current205_twotermconedata/source/TwoTermConeData.lean",
+  "original_source_reconstruction_diff": null,
+  "published_source_sha256": "dcffcfd58f04184e66e437a1740fd630718fd26177377dccf00be2ba3aee88df",
+  "published_source_path": "verification/faltings-rr-20261024-current294/cone-transport-model-data/source/dcffcfd58f04184e66e437a1740fd630718fd26177377dccf00be2ba3aee88df/TwoTermConeData.lean",
+  "receipt_path": "verification/faltings-rr-20261024-current294/cone-transport-model-data/evidence/current205_twotermconedata/receipt.json",
+  "receipt_sha256": "8dbb1f654a8dc07a19a0d7f6f114c2332fa3d7406f7c29b0a4aa98396872787e",
+  "log_index_path": "verification/faltings-rr-20261024-current294/cone-transport-model-data/evidence/current205_twotermconedata/LOG_EXTRACTS.json",
+  "environment_path": "verification/faltings-rr-20261024-current294/environment/9ee7ed53acb25ea661c94124f00a3335a33d2334c294ded06add52a04680110a.json",
+  "artifact_sha256_not_included": "906f4fb30dc8c9c7caa8d78c06e809ce68cf70d5c13eb38121c2d1cc07682413",
+  "required_group_audits": [
+    "current206_faltingsrrtwotermconedataaudit",
+    "current208_faltingsrrintegraltransportdataaudit",
+    "current210_faltingsrrmodeldeterminantdataaudit"
+  ],
+  "exact_importing_audit_linkages": [
+    {
+      "audit_run": "current206_faltingsrrtwotermconedataaudit",
+      "named_result_count": 6,
+      "audit_summary_path": "verification/faltings-rr-20261024-current294/cone-transport-model-data/audits/current206-NAMED_AXIOM_AUDIT.json",
+      "exact_artifact_dependency_path": [
+        {
+          "consumer_run": "current206",
+          "module": "RequestProject.DRR.TwoTermConeData",
+          "artifact_sha256": "906f4fb30dc8c9c7caa8d78c06e809ce68cf70d5c13eb38121c2d1cc07682413"
+        }
+      ],
+      "scope": "This proves the importing audit used this artifact, not that every declaration in this module was individually named by the audit."
+    },
+    {
+      "audit_run": "current208_faltingsrrintegraltransportdataaudit",
+      "named_result_count": 12,
+      "audit_summary_path": "verification/faltings-rr-20261024-current294/cone-transport-model-data/audits/current208-NAMED_AXIOM_AUDIT.json",
+      "exact_artifact_dependency_path": [
+        {
+          "consumer_run": "current208",
+          "module": "RequestProject.SerreLambda.IntegralTwoTermDeterminantTransportData",
+          "artifact_sha256": "e2c98611590b7b23ce7022fc3a417967b0d58f8c00b82ffacc373c5032e852f1"
+        },
+        {
+          "consumer_run": "current207",
+          "module": "RequestProject.DRR.TwoTermConeData",
+          "artifact_sha256": "906f4fb30dc8c9c7caa8d78c06e809ce68cf70d5c13eb38121c2d1cc07682413"
+        }
+      ],
+      "scope": "This proves the importing audit used this artifact, not that every declaration in this module was individually named by the audit."
+    },
+    {
+      "audit_run": "current210_faltingsrrmodeldeterminantdataaudit",
+      "named_result_count": 1,
+      "audit_summary_path": "verification/faltings-rr-20261024-current294/cone-transport-model-data/audits/current210-NAMED_AXIOM_AUDIT.json",
+      "exact_artifact_dependency_path": [
+        {
+          "consumer_run": "current210",
+          "module": "RequestProject.SerreLambda.IntegralModelDeterminantData",
+          "artifact_sha256": "b99044067986759f82a852eff94a7fe6c0a281037e74bd18c015ff88d6dadace"
+        },
+        {
+          "consumer_run": "current209",
+          "module": "RequestProject.SerreLambda.IntegralTwoTermDeterminantTransportData",
+          "artifact_sha256": "e2c98611590b7b23ce7022fc3a417967b0d58f8c00b82ffacc373c5032e852f1"
+        },
+        {
+          "consumer_run": "current207",
+          "module": "RequestProject.DRR.TwoTermConeData",
+          "artifact_sha256": "906f4fb30dc8c9c7caa8d78c06e809ce68cf70d5c13eb38121c2d1cc07682413"
+        }
+      ],
+      "scope": "This proves the importing audit used this artifact, not that every declaration in this module was individually named by the audit."
+    }
+  ],
+  "no_whole_owner_or_project_acceptance_inferred": true,
+  "comment_only_cleanup": {
+    "changed": false,
+    "removed_exact_status_strings": [],
+    "comment_erased_byte_stream_identical": true,
+    "comment_erased_sha256": "bd8181639e8f559a9b671f92096b65d17dd98e1547aa6b0d49dc0befdb115f77",
+    "proof_tokens_changed": false,
+    "diff_path": null,
+    "cleaned_bytes_recompiled": null,
+    "published_source_is_exact_compiled_bytes": true
+  },
+  "original_receipt_sha256": "52698a4dcccd57e52d204a484459ef7590bea0bf35b2b34bab5f9231c2facb25",
+  "receipt_representation": "PORTABLE_SUMMARY_NOT_RAW_ORIGINAL"
+}

@@ -1,0 +1,60 @@
+{
+  "representation": "PORTABLE_RECEIPT_SUMMARY_NOT_RAW_ORIGINAL",
+  "original_receipt_sha256": "341a26d637f6d5a54517a67806f0d67a2c1b2a84369c65f102006baa24a411d7",
+  "original_receipt_bytes": 3312,
+  "module": "RequestProject.DRR.ComplexComparison.TensorData",
+  "original_source_sha256": "1204141e40eba4f4c3fe9e8559bc20eaa0b73b666fac6b025dd0edc0e827a349",
+  "original_environment_sha256": "9ee7ed53acb25ea661c94124f00a3335a33d2334c294ded06add52a04680110a",
+  "status_as_recorded": "COMPILED_CURRENT_DEPENDENCY",
+  "status_scope_as_recorded": "NEW_CURRENT_DEPENDENCY_VALIDATION_NOT_HISTORICAL_REPLAY",
+  "exit_code": 0,
+  "started_utc": "2026-10-23T23:43:59.509740+00:00",
+  "finished_utc": "2026-10-23T23:44:00.972087+00:00",
+  "elapsed_seconds": 1.462,
+  "full_original_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "toolchain": "Lean 4.28.0",
+  "compiler_options_summary": [
+    "-j1",
+    "-M5000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=8",
+    "-DstderrAsMessages=false",
+    "-DmaxRecDepth=4096",
+    "-o"
+  ],
+  "normal_cli_output_flag_used": true,
+  "imports": [
+    {
+      "module": "Mathlib.Data.Complex.Basic",
+      "artifact_sha256": "c161a4102ebac324e3355a362745a696b230fdd800b0ad51a3ea3af9a9acfca7"
+    },
+    {
+      "module": "Mathlib.LinearAlgebra.TensorProduct.Tower",
+      "artifact_sha256": "4fef8ab4124939b7b3ea7dc667ed8e483203e8349fcbd0b7337b80bba4f15ac1"
+    }
+  ],
+  "outputs": [
+    {
+      "module": "RequestProject.DRR.ComplexComparison.TensorData",
+      "artifact_format": ".private",
+      "sha256": "b235354062ee7434977af027fb42228ca452498e12199d915a053ef8f7c1f1a6",
+      "bytes": 18016
+    },
+    {
+      "module": "RequestProject.DRR.ComplexComparison.TensorData",
+      "artifact_format": ".server",
+      "sha256": "77f16b97dbbbb3d92feb21979d3b762517a18b24c6a2e7152f8be7c346460458",
+      "bytes": 3040
+    },
+    {
+      "module": "RequestProject.DRR.ComplexComparison.TensorData",
+      "artifact_format": ".olean",
+      "sha256": "b41dc0cfe79644e54b2f29ccb3d7ed7255088dec13de1a50d6a8ec4610582b1e",
+      "bytes": 82216
+    }
+  ],
+  "purpose_as_recorded": "Necessary source dependency for actual vertical Haar-chi successor or horizontal determinant endpoint",
+  "raw_original_preservation": "Exact receipt and original source are preserved locally, not published as raw originals. Private paths are omitted; this summary has its own published hash.",
+  "qualification_note": null
+}

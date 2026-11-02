@@ -1,0 +1,51 @@
+{
+  "representation": "PORTABLE_RECEIPT_SUMMARY_NOT_RAW_ORIGINAL",
+  "original_receipt_sha256": "460df584cd48ef4fb04a25cec16f8c643f968ca1f2a7c2526c4e46bf4f5184ba",
+  "original_receipt_bytes": 3161,
+  "module": "FaltingsRRCurrentCochainMapsCohomologyUnionAudit",
+  "original_source_sha256": "9d032c50678dd057dadc107f5891f01431081e5ccced4d88f991b9791a03fbd5",
+  "original_environment_sha256": "9ee7ed53acb25ea661c94124f00a3335a33d2334c294ded06add52a04680110a",
+  "status_as_recorded": "COMPILED_CURRENT_DEPENDENCY",
+  "status_scope_as_recorded": "NEW_CURRENT_DEPENDENCY_VALIDATION_NOT_HISTORICAL_REPLAY",
+  "exit_code": 0,
+  "started_utc": "2026-10-24T00:37:17.240577+00:00",
+  "finished_utc": "2026-10-24T00:37:21.653279+00:00",
+  "elapsed_seconds": 4.413,
+  "full_original_log_sha256": "f7aa2fcd88a39a3126d28005d522159aa3d17ea904002e8c2bb724faca43ca5d",
+  "toolchain": "Lean 4.28.0",
+  "compiler_options_summary": [
+    "-j1",
+    "-M5000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=8",
+    "-DstderrAsMessages=false",
+    "-o"
+  ],
+  "normal_cli_output_flag_used": true,
+  "imports": [
+    {
+      "module": "RequestProject.SerreLambda.TwoTermCochainMapsCohomologyCompatible",
+      "artifact_sha256": "0b575f6626bf1b09952ff42b7bf35edccf10104cb4c98ef6e1df0feff15c8975"
+    },
+    {
+      "module": "RequestProject.ProjectiveFiniteness.ArithmeticCurve",
+      "artifact_sha256": "0a48f9e9b79900e21c9be832e1288249649a8b2d862ab00135df8b48a85066e0"
+    },
+    {
+      "module": "RequestProject.ClosedImmersion.ProjectivePushforward",
+      "artifact_sha256": "1b729a256222e76f408aca322a2d685e20c85ea3bf4bf26c50e4bb371722d448"
+    }
+  ],
+  "outputs": [
+    {
+      "module": "FaltingsRRCurrentCochainMapsCohomologyUnionAudit",
+      "artifact_format": ".olean",
+      "sha256": "36c78e8cda8cc34162321bcfa71254a33f4fb36a516394a1faf6548d7dd575ec",
+      "bytes": 40456
+    }
+  ],
+  "purpose_as_recorded": "Necessary source dependency for actual vertical Haar-chi successor or horizontal determinant endpoint",
+  "raw_original_preservation": "Exact receipt and original source are preserved locally, not published as raw originals. Private paths are omitted; this summary has its own published hash.",
+  "qualification_note": null
+}

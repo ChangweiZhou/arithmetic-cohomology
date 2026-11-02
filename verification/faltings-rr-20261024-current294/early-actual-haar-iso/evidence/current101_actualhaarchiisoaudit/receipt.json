@@ -1,0 +1,48 @@
+{
+  "representation": "PORTABLE_RECEIPT_SUMMARY_NOT_RAW_ORIGINAL",
+  "original_receipt_sha256": "752c69b202a1c7f28881740803bcf24307361eebf7b5788f76ef32e37fd00fdc",
+  "original_receipt_bytes": 2749,
+  "module": "FaltingsRRCurrentHaarIsoAudit",
+  "original_source_sha256": "b4e18406eb2953281cd15403a33e0929643f12a3ac0e4e74f96858d83581d4ce",
+  "original_environment_sha256": "9ee7ed53acb25ea661c94124f00a3335a33d2334c294ded06add52a04680110a",
+  "status_as_recorded": "COMPILED_CURRENT_DEPENDENCY",
+  "status_scope_as_recorded": "NEW_CURRENT_DEPENDENCY_VALIDATION_NOT_HISTORICAL_REPLAY",
+  "exit_code": 0,
+  "started_utc": "2026-10-23T23:31:18.254502+00:00",
+  "finished_utc": "2026-10-23T23:31:42.969374+00:00",
+  "elapsed_seconds": 24.715,
+  "full_original_log_sha256": "7f12133dc8f9b5df6e0796a1ef93f7f88e2f70e288c149bcb571bee57a9d49ee",
+  "toolchain": "Lean 4.28.0",
+  "compiler_options_summary": [
+    "-j1",
+    "-M5000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=8",
+    "-DstderrAsMessages=false",
+    "-DmaxRecDepth=4096",
+    "-o"
+  ],
+  "normal_cli_output_flag_used": true,
+  "imports": [
+    {
+      "module": "FaltingsRRActualHaarChiIsoTransport",
+      "artifact_sha256": "aa812facaa93beced13cddcc69387f4ae2b0d83085d41c4fe48a392876189839"
+    },
+    {
+      "module": "Lean",
+      "artifact_sha256": "11922eb6b028b8cdbe3c12b0af107e371a39f2431477455e6fd7f4f73cd5a47f"
+    }
+  ],
+  "outputs": [
+    {
+      "module": "FaltingsRRCurrentHaarIsoAudit",
+      "artifact_format": ".olean",
+      "sha256": "afeb733b688a220baebae47eb8a8b36dde0a232f3d32748b53ed8c0f2edcdc68",
+      "bytes": 40096
+    }
+  ],
+  "purpose_as_recorded": "Necessary source dependency for actual vertical Haar-chi successor or horizontal determinant endpoint",
+  "raw_original_preservation": "Exact receipt and original source are preserved locally, not published as raw originals. Private paths are omitted; this summary has its own published hash.",
+  "qualification_note": null
+}

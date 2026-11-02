@@ -1,0 +1,59 @@
+{
+  "representation": "PORTABLE_RECEIPT_SUMMARY_NOT_RAW_ORIGINAL",
+  "original_receipt_sha256": "c9c92e36b399856dbfd13c69614a5bdf385b4ee009f477d309eaec557ff83c0f",
+  "original_receipt_bytes": 3476,
+  "module": "RequestProject.SerreLambda.FullCechTruncationCohomologyCompatible",
+  "original_source_sha256": "3c54940f28fd290de35a14d23e361a9ca4b8599c86fd5d46d79cffeb9c8f1ebc",
+  "original_environment_sha256": "9ee7ed53acb25ea661c94124f00a3335a33d2334c294ded06add52a04680110a",
+  "status_as_recorded": "COMPILED_CURRENT_DEPENDENCY",
+  "status_scope_as_recorded": "NEW_CURRENT_DEPENDENCY_VALIDATION_NOT_HISTORICAL_REPLAY",
+  "exit_code": 0,
+  "started_utc": "2026-10-24T00:36:51.992297+00:00",
+  "finished_utc": "2026-10-24T00:37:03.656330+00:00",
+  "elapsed_seconds": 11.664,
+  "full_original_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "toolchain": "Lean 4.28.0",
+  "compiler_options_summary": [
+    "-j1",
+    "-M5000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=8",
+    "-DstderrAsMessages=false",
+    "-o"
+  ],
+  "normal_cli_output_flag_used": true,
+  "imports": [
+    {
+      "module": "FaltingsRRFullCechCohomologyCompatibility",
+      "artifact_sha256": "67f609a95d98168a2462879022f8a107352832d0cb8311d3e04be7d7f0cf4080"
+    },
+    {
+      "module": "Mathlib.Algebra.Homology.QuasiIso",
+      "artifact_sha256": "34a57421ad06277bce335a0c64d272ce9ee93e14dd07f77b1bbe44cf5f67574b"
+    }
+  ],
+  "outputs": [
+    {
+      "module": "RequestProject.SerreLambda.FullCechTruncationCohomologyCompatible",
+      "artifact_format": ".private",
+      "sha256": "ce41cd516f8afe55016e1f32c2d2c6835f6e358972ec56e6599c56bff2b9e4e5",
+      "bytes": 239216
+    },
+    {
+      "module": "RequestProject.SerreLambda.FullCechTruncationCohomologyCompatible",
+      "artifact_format": ".server",
+      "sha256": "12ea6968e6e946e84699ef64b72de8ca7e6fd49a34f3e7f097c3628a839c1925",
+      "bytes": 7808
+    },
+    {
+      "module": "RequestProject.SerreLambda.FullCechTruncationCohomologyCompatible",
+      "artifact_format": ".olean",
+      "sha256": "3a5fca5eddb4a7c48329247dc6d43845ce3c2b57c311c01c4ca4b887e8493f13",
+      "bytes": 234256
+    }
+  ],
+  "purpose_as_recorded": "Necessary source dependency for actual vertical Haar-chi successor or horizontal determinant endpoint",
+  "raw_original_preservation": "Exact receipt and original source are preserved locally, not published as raw originals. Private paths are omitted; this summary has its own published hash.",
+  "qualification_note": null
+}

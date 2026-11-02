@@ -1,0 +1,43 @@
+{
+  "representation": "PORTABLE_RECEIPT_SUMMARY_NOT_RAW_ORIGINAL",
+  "original_receipt_sha256": "72f7af3955710bc356500607200c7084e02a714c8f667c2bd63cae6ec1de03c0",
+  "original_receipt_bytes": 2464,
+  "module": "FaltingsRRCurrentFinitePointCohomologyAudit",
+  "original_source_sha256": "cde4ffc3cf6916c3a59e96be9b5b73ebe375feef66e7040d1d6eab7a3cb0288a",
+  "original_environment_sha256": "9ee7ed53acb25ea661c94124f00a3335a33d2334c294ded06add52a04680110a",
+  "status_as_recorded": "COMPILED_CURRENT_DEPENDENCY",
+  "status_scope_as_recorded": "NEW_CURRENT_DEPENDENCY_VALIDATION_NOT_HISTORICAL_REPLAY",
+  "exit_code": 0,
+  "started_utc": "2026-10-24T00:51:29.547743+00:00",
+  "finished_utc": "2026-10-24T00:51:44.599179+00:00",
+  "elapsed_seconds": 15.051,
+  "full_original_log_sha256": "6ea6a26ebef7f71b2d579bc89c2ae2a8526146d02cd563f012e405b412733548",
+  "toolchain": "Lean 4.28.0",
+  "compiler_options_summary": [
+    "-j1",
+    "-M5000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=8",
+    "-DstderrAsMessages=false",
+    "-o"
+  ],
+  "normal_cli_output_flag_used": true,
+  "imports": [
+    {
+      "module": "FaltingsRRActualFinitePointCohomology",
+      "artifact_sha256": "f58254ff2cd7e428fb94f7efb3b5f798ebdfa69d549b891893d896eda869d175"
+    }
+  ],
+  "outputs": [
+    {
+      "module": "FaltingsRRCurrentFinitePointCohomologyAudit",
+      "artifact_format": ".olean",
+      "sha256": "f9dc1fecdd021ac1f8eb729e0c04d135c30ab53753c169c5e825110f6612337d",
+      "bytes": 40240
+    }
+  ],
+  "purpose_as_recorded": "Necessary source dependency for actual vertical Haar-chi successor or horizontal determinant endpoint",
+  "raw_original_preservation": "Exact receipt and original source are preserved locally, not published as raw originals. Private paths are omitted; this summary has its own published hash.",
+  "qualification_note": null
+}

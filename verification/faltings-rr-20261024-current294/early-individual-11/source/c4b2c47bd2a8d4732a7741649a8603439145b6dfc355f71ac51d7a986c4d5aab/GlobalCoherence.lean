@@ -1,0 +1,83 @@
+module
+public import RequestProject.ClosedImmersion.AffineBaseChange
+public import RequestProject.ClosedImmersion.CoherenceDescent
+public import RequestProject.ClosedImmersion.ChartCompatibility
+public import RequestProject.ClosedImmersion.AffinePushforward
+public import RequestProject.ClosedImmersion.ChartModules
+public import Mathlib.AlgebraicGeometry.Noetherian
+public import RequestProject.ClosedImmersion.LinePushforwardFinitePresentationCore
+
+/-! Actual affine local models and global coherence of closed-immersion direct image. -/
+@[expose] public section
+noncomputable section
+set_option synthInstance.maxHeartbeats 5000
+universe u
+open CategoryTheory AlgebraicGeometry TopologicalSpace
+local instance (X : Scheme.{u}) :
+    HasWeakSheafify (_root_.Opens.grothendieckTopology X) AddCommGrpCat.{u} :=
+  HasSheafify.isRightAdjoint
+local instance (X : Scheme.{u}) (V : X.Opens) :
+    HasWeakSheafify ((_root_.Opens.grothendieckTopology X).over V) AddCommGrpCat.{u} :=
+  HasSheafify.isRightAdjoint
+
+local instance (X : Scheme.{u}) (V : X.Opens) :
+    ((_root_.Opens.grothendieckTopology X).over V).WEqualsLocallyBijective AddCommGrpCat.{u} :=
+  inferInstance
+
+namespace ArithCoh.ClosedImmersion
+open ArithCoh.Curves
+variable {X Y : Scheme.{u}} (i : X ⟶ Y) [IsClosedImmersion i]
+  (L : X.Modules) (U : Y.Opens) (hU : IsAffineOpen U)
+
+variable [X.IsSeparated] {𝔘 : FiniteAffineCover X}
+
+/-- The canonical tilde model viewed on the actual affine open subscheme. -/
+def affineOpenTildeModel : U.toScheme.Modules :=
+  (tilde (affineChartModule i L U hU)).restrict hU.isoSpec.hom
+
+/-- The actual direct image and its canonical affine tilde model agree on the open subscheme. -/
+def affineOpenTildeIso (A : LineBundleAtlas L 𝔘) :
+    ((Scheme.Modules.pushforward i).obj L).restrict U.ι ≅ affineOpenTildeModel i L U hU := by
+  let F := (Scheme.Modules.pushforward i).obj L
+  exact ((Scheme.Modules.restrictFunctorCongr (show hU.isoSpec.hom ≫ hU.fromSpec = U.ι by
+      simp only [IsAffineOpen.fromSpec, Iso.hom_inv_id_assoc])).app F).symm ≪≫
+    (Scheme.Modules.restrictFunctorComp hU.isoSpec.hom hU.fromSpec).app F ≪≫
+    (Scheme.Modules.restrictFunctor hU.isoSpec.hom).mapIso (affineChartTildeIso i L U hU A)
+
+/-- CI7 overlap compatibility of the actual affine tilde models on any common refinement. -/
+def affineChartOverlapIso (A : LineBundleAtlas L 𝔘)
+    (V : Y.Opens) (hV : IsAffineOpen V) (W : Y.Opens) (hWU : W ≤ U) (hWV : W ≤ V) :
+    (affineOpenTildeModel i L U hU).restrict (Y.homOfLE hWU) ≅
+      (affineOpenTildeModel i L V hV).restrict (Y.homOfLE hWV) :=
+  localModelOverlapIso ((Scheme.Modules.pushforward i).obj L) hWU hWV _ _
+    (affineOpenTildeIso i L U hU A) (affineOpenTildeIso i L V hV A)
+
+/-- The canonical affine chart transitions satisfy the cocycle law on triple refinements. -/
+theorem affineChartOverlapIso_cocycle (A : LineBundleAtlas L 𝔘)
+    (V Z W : Y.Opens) (hV : IsAffineOpen V) (hZ : IsAffineOpen Z)
+    (hWU : W ≤ U) (hWV : W ≤ V) (hWZ : W ≤ Z) :
+    (affineChartOverlapIso i L U hU A V hV W hWU hWV).hom ≫
+      (affineChartOverlapIso i L V hV A Z hZ W hWV hWZ).hom =
+        (affineChartOverlapIso i L U hU A Z hZ W hWU hWZ).hom :=
+  localModelOverlapIso_cocycle ((Scheme.Modules.pushforward i).obj L) hWU hWV hWZ _ _ _
+    (affineOpenTildeIso i L U hU A) (affineOpenTildeIso i L V hV A)
+    (affineOpenTildeIso i L Z hZ A)
+
+/-- Every actual affine chart has a presentation, without any Noetherian hypothesis. -/
+def affineOverPresentation (A : LineBundleAtlas L 𝔘) :
+    SheafOfModules.Presentation.{u} (((Scheme.Modules.pushforward i).obj L).over U) :=
+  Scheme.Modules.presentationOverOfRestrict _ U
+    (presentationOnAffineOfChartPresentation i L U hU A
+      (presentationTilde _ Set.univ (by simp) _ (Submodule.span_eq _)))
+
+/-- CI5: actual closed-immersion direct image is quasicoherent from genuine line-bundle frames. -/
+theorem closedImmersion_pushforward_isQuasicoherent (A : LineBundleAtlas L 𝔘) :
+    ((Scheme.Modules.pushforward i).obj L).IsQuasicoherent := by
+  let D : SheafOfModules.QuasicoherentData.{u, u, u, u} ((Scheme.Modules.pushforward i).obj L) := {
+    I := Y.affineOpens
+    X := fun U ↦ U.1
+    coversTop := (TopologicalSpace.Opens.coversTop_iff (fun U : Y.affineOpens ↦ U.1)).mpr (iSup_affineOpens_eq_top Y)
+    presentation U := affineOverPresentation i L U.1 U.2 A }
+  exact D.isQuasicoherent
+
+end ArithCoh.ClosedImmersion

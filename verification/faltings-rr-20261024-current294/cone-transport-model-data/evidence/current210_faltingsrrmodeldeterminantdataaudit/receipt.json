@@ -1,0 +1,51 @@
+{
+  "representation": "PORTABLE_RECEIPT_SUMMARY_NOT_RAW_ORIGINAL",
+  "original_receipt_sha256": "07dead7412b375f612d667d40747ba4aeba98555c911e6e57b31be1d49ecda25",
+  "original_receipt_bytes": 2947,
+  "module": "FaltingsRRModelDeterminantDataAudit",
+  "original_source_sha256": "84ac42e3f2189c140ba5a02d4fbf1b3f9b278a164feec05034c0066e4f1c0985",
+  "original_environment_sha256": "9ee7ed53acb25ea661c94124f00a3335a33d2334c294ded06add52a04680110a",
+  "status_as_recorded": "COMPILED_CURRENT_DEPENDENCY",
+  "status_scope_as_recorded": "NEW_CURRENT_DEPENDENCY_VALIDATION_NOT_HISTORICAL_REPLAY",
+  "exit_code": 0,
+  "started_utc": "2026-10-24T00:52:44.515861+00:00",
+  "finished_utc": "2026-10-24T00:52:48.186582+00:00",
+  "elapsed_seconds": 3.671,
+  "full_original_log_sha256": "981ae0855d1bf4b3fa3df801bc7d4da2f1089ec956342ac5e2fef2add13afe82",
+  "toolchain": "Lean 4.28.0",
+  "compiler_options_summary": [
+    "-j1",
+    "-M5000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=8",
+    "-DstderrAsMessages=false",
+    "-o"
+  ],
+  "normal_cli_output_flag_used": true,
+  "imports": [
+    {
+      "module": "RequestProject.SerreLambda.IntegralModelDeterminantData",
+      "artifact_sha256": "b99044067986759f82a852eff94a7fe6c0a281037e74bd18c015ff88d6dadace"
+    },
+    {
+      "module": "FaltingsRRActualFinitePointModelComparison",
+      "artifact_sha256": "97b99c93131c05a699482e57bce907471e8747d56684914e04ef93fde0cfa0c9"
+    },
+    {
+      "module": "Lean",
+      "artifact_sha256": "11922eb6b028b8cdbe3c12b0af107e371a39f2431477455e6fd7f4f73cd5a47f"
+    }
+  ],
+  "outputs": [
+    {
+      "module": "FaltingsRRModelDeterminantDataAudit",
+      "artifact_format": ".olean",
+      "sha256": "cad8a3053caf79b0f50f575a74314169b002008a26b3891203ed44c32835f827",
+      "bytes": 40224
+    }
+  ],
+  "purpose_as_recorded": "Necessary source dependency for actual vertical Haar-chi successor or horizontal determinant endpoint",
+  "raw_original_preservation": "Exact receipt and original source are preserved locally, not published as raw originals. Private paths are omitted; this summary has its own published hash.",
+  "qualification_note": null
+}

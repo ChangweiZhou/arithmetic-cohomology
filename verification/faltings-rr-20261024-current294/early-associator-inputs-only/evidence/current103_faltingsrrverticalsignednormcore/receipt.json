@@ -1,0 +1,52 @@
+{
+  "representation": "PORTABLE_RECEIPT_SUMMARY_NOT_RAW_ORIGINAL",
+  "original_receipt_sha256": "ae79938babde2166ea0703cb54c1d6bd9d06a49cc95ef9a16b9f5b654ca01b18",
+  "original_receipt_bytes": 3110,
+  "module": "FaltingsRRVerticalSignedNormCore",
+  "original_source_sha256": "d3436aa5848830623effce0f09abe342b95f6e9ccc43fcbb237d1adb759e455e",
+  "original_environment_sha256": "9ee7ed53acb25ea661c94124f00a3335a33d2334c294ded06add52a04680110a",
+  "status_as_recorded": "COMPILED_CURRENT_DEPENDENCY",
+  "status_scope_as_recorded": "NEW_CURRENT_DEPENDENCY_VALIDATION_NOT_HISTORICAL_REPLAY",
+  "exit_code": 0,
+  "started_utc": "2026-10-23T23:32:31.251277+00:00",
+  "finished_utc": "2026-10-23T23:33:47.655472+00:00",
+  "elapsed_seconds": 76.404,
+  "full_original_log_sha256": "f5632dd2232b75841f45867ca5230f15b0d6246a580119a48d34b36901a6b611",
+  "toolchain": "Lean 4.28.0",
+  "compiler_options_summary": [
+    "-j1",
+    "-M5000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=8",
+    "-DstderrAsMessages=false",
+    "-DmaxRecDepth=4096",
+    "-o"
+  ],
+  "normal_cli_output_flag_used": true,
+  "imports": [
+    {
+      "module": "FaltingsRRVerticalHeadCoherence",
+      "artifact_sha256": "c2fcb5cc09819f10de8fa94b33e630ff0573fc8da4a4c4bcc9a40143d63ac202"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexPointInsertion.ComplexPointCohomologyInsertion",
+      "artifact_sha256": "166620bee9cc96433656c8271839a340c84f818a93d0508624cb333d7ed2155b"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexPointInsertion.ActualSwapCohomology",
+      "artifact_sha256": "1796302f104bbeea53f8341efbea2643ce66e7b401663d9bdb5ed350d78dc59c"
+    }
+  ],
+  "outputs": [
+    {
+      "module": "FaltingsRRVerticalSignedNormCore",
+      "artifact_format": ".olean",
+      "sha256": "fc110406c9e3e322b7414cda7014147c23345fab406a019d630747a372b4963e",
+      "bytes": 584936
+    }
+  ],
+  "purpose_as_recorded": "Necessary source dependency for actual vertical Haar-chi successor or horizontal determinant endpoint",
+  "raw_original_preservation": "Exact receipt and original source are preserved locally, not published as raw originals. Private paths are omitted; this summary has its own published hash.",
+  "qualification_note": null
+}

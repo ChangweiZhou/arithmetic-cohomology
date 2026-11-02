@@ -1,0 +1,47 @@
+{
+  "representation": "PORTABLE_RECEIPT_SUMMARY_NOT_RAW_ORIGINAL",
+  "original_receipt_sha256": "350425d79cfc471f924d6b3f30cb262bb581a389e46e9cfb5737c5dc1b7c573b",
+  "original_receipt_bytes": 2583,
+  "module": "FaltingsRRTwoTermConeDataAudit",
+  "original_source_sha256": "221c7719ecb65ee203c9024a5481ba822564c533958ea3387ac0f5741f251605",
+  "original_environment_sha256": "9ee7ed53acb25ea661c94124f00a3335a33d2334c294ded06add52a04680110a",
+  "status_as_recorded": "COMPILED_CURRENT_DEPENDENCY",
+  "status_scope_as_recorded": "NEW_CURRENT_DEPENDENCY_VALIDATION_NOT_HISTORICAL_REPLAY",
+  "exit_code": 0,
+  "started_utc": "2026-10-24T00:52:29.413698+00:00",
+  "finished_utc": "2026-10-24T00:52:31.447476+00:00",
+  "elapsed_seconds": 2.034,
+  "full_original_log_sha256": "a42d59e1cf1c405a008a9c302d183e0560904750ff4409cc92b3b5539669e72e",
+  "toolchain": "Lean 4.28.0",
+  "compiler_options_summary": [
+    "-j1",
+    "-M5000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=8",
+    "-DstderrAsMessages=false",
+    "-o"
+  ],
+  "normal_cli_output_flag_used": true,
+  "imports": [
+    {
+      "module": "RequestProject.DRR.TwoTermConeData",
+      "artifact_sha256": "906f4fb30dc8c9c7caa8d78c06e809ce68cf70d5c13eb38121c2d1cc07682413"
+    },
+    {
+      "module": "Lean",
+      "artifact_sha256": "11922eb6b028b8cdbe3c12b0af107e371a39f2431477455e6fd7f4f73cd5a47f"
+    }
+  ],
+  "outputs": [
+    {
+      "module": "FaltingsRRTwoTermConeDataAudit",
+      "artifact_format": ".olean",
+      "sha256": "2a7e3bf4fce4e3be0718ac316c66a0189875c8e5786f3053b5fdfa8b52183d50",
+      "bytes": 37688
+    }
+  ],
+  "purpose_as_recorded": "Necessary source dependency for actual vertical Haar-chi successor or horizontal determinant endpoint",
+  "raw_original_preservation": "Exact receipt and original source are preserved locally, not published as raw originals. Private paths are omitted; this summary has its own published hash.",
+  "qualification_note": null
+}

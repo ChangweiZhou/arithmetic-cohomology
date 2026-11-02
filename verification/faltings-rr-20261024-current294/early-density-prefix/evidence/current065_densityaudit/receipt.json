@@ -1,0 +1,47 @@
+{
+  "representation": "PORTABLE_RECEIPT_SUMMARY_NOT_RAW_ORIGINAL",
+  "original_receipt_sha256": "b2af8e55bd06aae3636e34ebc92f35ed3356d37becf82d46d6645c951efe1fdc",
+  "original_receipt_bytes": 2636,
+  "module": "FaltingsRRCurrentDensityPrefixAudit",
+  "original_source_sha256": "4a189be847c03b6f87be50bce3aed23ae846914abdd9b0c9e9f9251d79af0876",
+  "original_environment_sha256": "9ee7ed53acb25ea661c94124f00a3335a33d2334c294ded06add52a04680110a",
+  "status_as_recorded": "COMPILED_CURRENT_DEPENDENCY",
+  "status_scope_as_recorded": "NEW_CURRENT_DEPENDENCY_VALIDATION_NOT_HISTORICAL_REPLAY",
+  "exit_code": 0,
+  "started_utc": "2026-10-23T23:10:19.019794+00:00",
+  "finished_utc": "2026-10-23T23:10:40.404888+00:00",
+  "elapsed_seconds": 21.385,
+  "full_original_log_sha256": "2ce452467ca9f646189c6aa61d581b8e94cd8c6ca2b5e91d72fafd62bd95f119",
+  "toolchain": "Lean 4.28.0",
+  "compiler_options_summary": [
+    "-j1",
+    "-M5000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=8",
+    "-DstderrAsMessages=false",
+    "-o"
+  ],
+  "normal_cli_output_flag_used": true,
+  "imports": [
+    {
+      "module": "RequestProject.Faltings.OriginalPointNormHaarDensityContinuation",
+      "artifact_sha256": "6ee44a65554f656879ea4746bb6ae7309816610c718ffc4e47ca8258fad90f8c"
+    },
+    {
+      "module": "Lean",
+      "artifact_sha256": "11922eb6b028b8cdbe3c12b0af107e371a39f2431477455e6fd7f4f73cd5a47f"
+    }
+  ],
+  "outputs": [
+    {
+      "module": "FaltingsRRCurrentDensityPrefixAudit",
+      "artifact_format": ".olean",
+      "sha256": "5cbfdd4ff308845922510c5f7e36503de133d9232deb684a0f92ff0a18b2e2c0",
+      "bytes": 40264
+    }
+  ],
+  "purpose_as_recorded": "Necessary source dependency for actual vertical Haar-chi successor or horizontal determinant endpoint",
+  "raw_original_preservation": "Exact receipt and original source are preserved locally, not published as raw originals. Private paths are omitted; this summary has its own published hash.",
+  "qualification_note": null
+}

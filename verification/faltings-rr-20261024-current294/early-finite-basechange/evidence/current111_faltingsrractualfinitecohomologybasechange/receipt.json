@@ -1,0 +1,56 @@
+{
+  "representation": "PORTABLE_RECEIPT_SUMMARY_NOT_RAW_ORIGINAL",
+  "original_receipt_sha256": "62d64413d8367c6acd414b85387d122fc5006a78ceb1a9f4f31f4048bc6d7f98",
+  "original_receipt_bytes": 3327,
+  "module": "FaltingsRRActualFiniteCohomologyBaseChange",
+  "original_source_sha256": "b92c04bdca405f8361889b7b2bfdb5fd7e686bbcdfb6857f898bb194fa6cac5d",
+  "original_environment_sha256": "9ee7ed53acb25ea661c94124f00a3335a33d2334c294ded06add52a04680110a",
+  "status_as_recorded": "COMPILED_CURRENT_DEPENDENCY",
+  "status_scope_as_recorded": "NEW_CURRENT_DEPENDENCY_VALIDATION_NOT_HISTORICAL_REPLAY",
+  "exit_code": 0,
+  "started_utc": "2026-10-23T23:38:50.704007+00:00",
+  "finished_utc": "2026-10-23T23:38:56.657183+00:00",
+  "elapsed_seconds": 5.953,
+  "full_original_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "toolchain": "Lean 4.28.0",
+  "compiler_options_summary": [
+    "-j1",
+    "-M5000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=8",
+    "-DstderrAsMessages=false",
+    "-DmaxRecDepth=4096",
+    "-o"
+  ],
+  "normal_cli_output_flag_used": true,
+  "imports": [
+    {
+      "module": "FaltingsRRActualConeScalarHomData",
+      "artifact_sha256": "aea0ba55bae785295fb163c62dc8537a27ccf81fb5f8ea7715adc830a0be9026"
+    },
+    {
+      "module": "Mathlib.RingTheory.Flat.Equalizer",
+      "artifact_sha256": "35510c11d88673332ea251c2a24eb193ec896a11d440094cefd4ba6316333d17"
+    },
+    {
+      "module": "Mathlib.LinearAlgebra.TensorProduct.RightExactness",
+      "artifact_sha256": "39675593b6bc7599fff53e9a9445dbab40d2dce38ac9604f616967a71f076d64"
+    },
+    {
+      "module": "Mathlib.LinearAlgebra.Isomorphisms",
+      "artifact_sha256": "3f158df1d6fb48e49e14abcca7f60362e3c1ca7defcf4c194408fba0715be2fe"
+    }
+  ],
+  "outputs": [
+    {
+      "module": "FaltingsRRActualFiniteCohomologyBaseChange",
+      "artifact_format": ".olean",
+      "sha256": "69eaff99ad02914b423186807e7bc05980b38bef71f3db4df68dda100b949c8e",
+      "bytes": 612936
+    }
+  ],
+  "purpose_as_recorded": "Necessary source dependency for actual vertical Haar-chi successor or horizontal determinant endpoint",
+  "raw_original_preservation": "Exact receipt and original source are preserved locally, not published as raw originals. Private paths are omitted; this summary has its own published hash.",
+  "qualification_note": null
+}
