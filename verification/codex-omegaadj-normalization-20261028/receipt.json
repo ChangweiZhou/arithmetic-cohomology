@@ -1,0 +1,165 @@
+{
+  "checkedAt": "2026-10-29T01:07:34.691947+00:00",
+  "producers": [
+    {
+      "source": "RequestProject/Jorgenson/OmegaAdjKaehler/FrameIsoCoordinates.lean",
+      "sha256": "e672c129cf466c687b60297ddc25c188a6a76fde25684eab3951c9c92640ab80",
+      "command": [
+        "python3",
+        "/private/tmp/arithmetic-cohomology-lean-serial.py",
+        "--owner",
+        "mumford-drr",
+        "--cwd",
+        "/private/tmp/arithmetic-omegaadj-latest",
+        "--",
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "-o",
+        "/private/tmp/arithmetic-omegaadj-latest/.lake/build/lib/lean/RequestProject/Jorgenson/OmegaAdjKaehler/FrameIsoCoordinates.olean",
+        "RequestProject/Jorgenson/OmegaAdjKaehler/FrameIsoCoordinates.lean"
+      ],
+      "exit": 0
+    },
+    {
+      "source": "RequestProject/Jorgenson/OmegaAdjKaehler/OriginalIsoFrameData.lean",
+      "sha256": "dcd0fe65a867eaf9cd68f050205af29b08893042d124e03e0fadce94a841406f",
+      "command": [
+        "python3",
+        "/private/tmp/arithmetic-cohomology-lean-serial.py",
+        "--owner",
+        "mumford-drr",
+        "--cwd",
+        "/private/tmp/arithmetic-omegaadj-latest",
+        "--",
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "-o",
+        "/private/tmp/arithmetic-omegaadj-latest/.lake/build/lib/lean/RequestProject/Jorgenson/OmegaAdjKaehler/OriginalIsoFrameData.olean",
+        "RequestProject/Jorgenson/OmegaAdjKaehler/OriginalIsoFrameData.lean"
+      ],
+      "exit": 0
+    },
+    {
+      "source": "RequestProject/Jorgenson/OmegaAdjKaehler/OriginalIsoNormalization.lean",
+      "sha256": "d7d437e44b2583abd4811a731cd723229f846b0378ebb4aa7dee72bc492267b7",
+      "command": [
+        "python3",
+        "/private/tmp/arithmetic-cohomology-lean-serial.py",
+        "--owner",
+        "mumford-drr",
+        "--cwd",
+        "/private/tmp/arithmetic-omegaadj-latest",
+        "--",
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "-o",
+        "/private/tmp/arithmetic-omegaadj-latest/.lake/build/lib/lean/RequestProject/Jorgenson/OmegaAdjKaehler/OriginalIsoNormalization.olean",
+        "RequestProject/Jorgenson/OmegaAdjKaehler/OriginalIsoNormalization.lean"
+      ],
+      "exit": 0
+    },
+    {
+      "source": "RequestProject/Jorgenson/OmegaAdjKaehler/OriginalIsoJacobian.lean",
+      "sha256": "fbb2869283acff296b7e0b44f3dc1faea479a360d69924a5337adb0988d529aa",
+      "command": [
+        "python3",
+        "/private/tmp/arithmetic-cohomology-lean-serial.py",
+        "--owner",
+        "mumford-drr",
+        "--cwd",
+        "/private/tmp/arithmetic-omegaadj-latest",
+        "--",
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "-o",
+        "/private/tmp/arithmetic-omegaadj-latest/.lake/build/lib/lean/RequestProject/Jorgenson/OmegaAdjKaehler/OriginalIsoJacobian.olean",
+        "RequestProject/Jorgenson/OmegaAdjKaehler/OriginalIsoJacobian.lean"
+      ],
+      "exit": 0
+    },
+    {
+      "source": "RequestProject/Jorgenson/OmegaAdjKaehler/OriginalIsoJacobianBasic.lean",
+      "sha256": "2d6fc57ada15ff29ec06e8a2aa80faa78271dfcf9595894d44d042294fcd98cb",
+      "command": [
+        "python3",
+        "/private/tmp/arithmetic-cohomology-lean-serial.py",
+        "--owner",
+        "mumford-drr",
+        "--cwd",
+        "/private/tmp/arithmetic-omegaadj-latest",
+        "--",
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "-o",
+        "/private/tmp/arithmetic-omegaadj-latest/.lake/build/lib/lean/RequestProject/Jorgenson/OmegaAdjKaehler/OriginalIsoJacobianBasic.olean",
+        "RequestProject/Jorgenson/OmegaAdjKaehler/OriginalIsoJacobianBasic.lean"
+      ],
+      "exit": 0
+    }
+  ],
+  "audit": {
+    "source": "Verification/CodexOmegaAdjNormalizationAudit.lean",
+    "sha256": "9ea351b93003bae03bf81b6a36660d17de742d455ff3d52004dbfce397f81824",
+    "command": [
+      "python3",
+      "/private/tmp/arithmetic-cohomology-lean-serial.py",
+      "--owner",
+      "mumford-drr",
+      "--cwd",
+      "/private/tmp/arithmetic-omegaadj-latest",
+      "--",
+      "lake",
+      "env",
+      "lean",
+      "-j1",
+      "Verification/CodexOmegaAdjNormalizationAudit.lean"
+    ],
+    "exit": 0
+  },
+  "axiomGate": {
+    "gate": "listed_axiom_receipts",
+    "expected_count": 20,
+    "observed_count": 20,
+    "missing": {},
+    "unexpected": {},
+    "violations": [],
+    "lean_errors": false,
+    "passed": true,
+    "scope": "Only declarations explicitly listed in the audit source."
+  },
+  "sourceScan": {
+    "files": 5,
+    "passed": true
+  },
+  "exportedTypeGate": "Actual chart c, ambient lift r and SAME published omegaAdjKaehlerIso preserved in all20 exported declaration audits",
+  "endpoint": "SAME actual global omegaAdjKaehlerIso has exact original-frame normalization; quotient-first J times image of original generator equals differential of SAME original ambient lift on actual basic open; local adjunction derivation constructed, no hJ or isometry input",
+  "remaining": "Actual residue/trace-dual lattice and metric comparison remain; full Deligne numbered-paper gates remain including independent Mumford, derived R\u0393 attachment and intrinsic pairing descent",
+  "sharedSourceEdits": [],
+  "dependencySourceBindings": "dependency-source-bindings.json",
+  "projectSourceCount": 376,
+  "baseGlobalIsoPacket": "bada98c40 / root bd5aa1830",
+  "configBindings": [
+    {
+      "source": "lean-toolchain",
+      "sha256": "db7bb24b756d745bbde83fe92718b51bd3625dae3701ba0f598d0eedcd3f3028"
+    },
+    {
+      "source": "lakefile.toml",
+      "sha256": "b1481968ce2912f2b85288fc18aa05fb22750e4083f9e03f49f59a8814ba268a"
+    },
+    {
+      "source": "lake-manifest.json",
+      "sha256": "116c6ef00aa899fb38c08c5e4c92c0e434d0e7f9d574fcb5d4d42cc90ffb07cb"
+    }
+  ]
+}

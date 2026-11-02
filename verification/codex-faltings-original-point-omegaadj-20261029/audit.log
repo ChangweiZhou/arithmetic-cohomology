@@ -1,0 +1,222 @@
+'ArithCoh.Jorgenson.Degeneration.FaltingsOriginalPointOmegaAdjKaehler.originalPointEvaluation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Jorgenson.Degeneration.FaltingsOriginalPointOmegaAdjKaehler.originalDifferential' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Jorgenson.Degeneration.FaltingsOriginalPointOmegaAdjKaehler.originalRawCoordinate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Jorgenson.Degeneration.FaltingsOriginalPointOmegaAdjKaehler.originalGlobalCoordinate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Jorgenson.Degeneration.FaltingsOriginalPointOmegaAdjKaehler.originalJacobian' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Jorgenson.Degeneration.FaltingsOriginalPointOmegaAdjKaehler.originalGlobal_jacobian_coordinates' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Jorgenson.Degeneration.FaltingsOriginalPointOmegaAdjKaehler.actualPoint_differential_ne_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Jorgenson.Degeneration.FaltingsOriginalPointOmegaAdjKaehler.actualPoint_omegaAdjKaehler_coefficient_div_jacobian' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Jorgenson.OmegaAdjKaehler.omegaAdjKaehlerIso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Jorgenson.OmegaAdjKaehler.omegaAdjKaehlerIso_raw_coordinates' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Jorgenson.OmegaAdjKaehler.omegaAdjKaehlerIso_raw_generator' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Jorgenson.OmegaAdjKaehler.omegaAdjKaehlerIso_jacobian_generator_basic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ArithCoh.Jorgenson.Degeneration.FaltingsOriginalPointOmegaAdjKaehler.originalPointEvaluation
+  {X : AlgebraicGeometry.Scheme} (f : X ⟶ AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing })
+  (W : X.Opens) (q : ArithCoh.Archimedean.AffineSchemePoint f W) : ↑(X.presheaf.obj (Opposite.op W)) →+* ℂ
+ArithCoh.Jorgenson.Degeneration.FaltingsOriginalPointOmegaAdjKaehler.originalDifferential {K : Type} [Field K]
+  [NumberField K] (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth :
+    AlgebraicGeometry.SmoothOfRelativeDimension 1
+      (ArithCoh.Archimedean.genericFibreMap C.toProjectiveFlatRelativeCurve))
+  {c : ArithCoh.Archimedean.ComplexRationalPoint C.toProjectiveFlatRelativeCurve σ}
+  (D : ArithCoh.Jorgenson.OmegaAdjKaehler.AdjunctionChart C σ hSmooth c)
+  (g :
+    ↑((ArithCoh.Archimedean.complexFibre C.toProjectiveFlatRelativeCurve σ).presheaf.obj
+        (Opposite.op (ArithCoh.Jorgenson.OmegaAdjKaehler.fibreOpen C σ D.V))))
+  (hD : (ArithCoh.Archimedean.complexFibre C.toProjectiveFlatRelativeCurve σ).basicOpen g ≤ D.dom)
+  (r : ↑((ArithCoh.Projective.space (NumberField.RingOfIntegers K) C.dimension).presheaf.obj (Opposite.op D.V))) :
+  ↑((AlgebraicGeometry.Scheme.Hom.kaehler
+            (ArithCoh.Archimedean.complexFibreMap C.toProjectiveFlatRelativeCurve σ)).presheaf.obj
+      (Opposite.op ((ArithCoh.Archimedean.complexFibre C.toProjectiveFlatRelativeCurve σ).basicOpen g)))
+ArithCoh.Jorgenson.Degeneration.FaltingsOriginalPointOmegaAdjKaehler.originalRawCoordinate {K : Type} [Field K]
+  [NumberField K] (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth :
+    AlgebraicGeometry.SmoothOfRelativeDimension 1
+      (ArithCoh.Archimedean.genericFibreMap C.toProjectiveFlatRelativeCurve))
+  {c : ArithCoh.Archimedean.ComplexRationalPoint C.toProjectiveFlatRelativeCurve σ}
+  (D : ArithCoh.Jorgenson.OmegaAdjKaehler.AdjunctionChart C σ hSmooth c)
+  (g :
+    ↑((ArithCoh.Archimedean.complexFibre C.toProjectiveFlatRelativeCurve σ).presheaf.obj
+        (Opposite.op (ArithCoh.Jorgenson.OmegaAdjKaehler.fibreOpen C σ D.V))))
+  (hD : (ArithCoh.Archimedean.complexFibre C.toProjectiveFlatRelativeCurve σ).basicOpen g ≤ D.dom)
+  (s :
+    ↑((ArithCoh.Archimedean.complexLine C.toProjectiveFlatRelativeCurve σ
+              (ArithCoh.RelativeCanonical.omegaAdj C)).presheaf.obj
+        (Opposite.op ((ArithCoh.Archimedean.complexFibre C.toProjectiveFlatRelativeCurve σ).basicOpen g)))) :
+  ↑((ArithCoh.Archimedean.complexFibre C.toProjectiveFlatRelativeCurve σ).presheaf.obj
+      (Opposite.op ((ArithCoh.Archimedean.complexFibre C.toProjectiveFlatRelativeCurve σ).basicOpen g)))
+ArithCoh.Jorgenson.Degeneration.FaltingsOriginalPointOmegaAdjKaehler.originalGlobalCoordinate {K : Type} [Field K]
+  [NumberField K] (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth :
+    AlgebraicGeometry.SmoothOfRelativeDimension 1
+      (ArithCoh.Archimedean.genericFibreMap C.toProjectiveFlatRelativeCurve))
+  {c : ArithCoh.Archimedean.ComplexRationalPoint C.toProjectiveFlatRelativeCurve σ}
+  (D : ArithCoh.Jorgenson.OmegaAdjKaehler.AdjunctionChart C σ hSmooth c)
+  (g :
+    ↑((ArithCoh.Archimedean.complexFibre C.toProjectiveFlatRelativeCurve σ).presheaf.obj
+        (Opposite.op (ArithCoh.Jorgenson.OmegaAdjKaehler.fibreOpen C σ D.V))))
+  (hc :
+    (ArithCoh.Archimedean.complexFibre C.toProjectiveFlatRelativeCurve σ).basicOpen g ≤
+      ArithCoh.Jorgenson.DeligneDualLine.cotangentFrameDom C.toProjectiveFlatRelativeCurve σ hSmooth c)
+  (s :
+    ↑((ArithCoh.Archimedean.complexLine C.toProjectiveFlatRelativeCurve σ
+              (ArithCoh.RelativeCanonical.omegaAdj C)).presheaf.obj
+        (Opposite.op ((ArithCoh.Archimedean.complexFibre C.toProjectiveFlatRelativeCurve σ).basicOpen g)))) :
+  ↑((ArithCoh.Archimedean.complexFibre C.toProjectiveFlatRelativeCurve σ).presheaf.obj
+      (Opposite.op ((ArithCoh.Archimedean.complexFibre C.toProjectiveFlatRelativeCurve σ).basicOpen g)))
+ArithCoh.Jorgenson.Degeneration.FaltingsOriginalPointOmegaAdjKaehler.originalJacobian {K : Type} [Field K]
+  [NumberField K] (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth :
+    AlgebraicGeometry.SmoothOfRelativeDimension 1
+      (ArithCoh.Archimedean.genericFibreMap C.toProjectiveFlatRelativeCurve))
+  {c : ArithCoh.Archimedean.ComplexRationalPoint C.toProjectiveFlatRelativeCurve σ}
+  (D : ArithCoh.Jorgenson.OmegaAdjKaehler.AdjunctionChart C σ hSmooth c)
+  (g :
+    ↑((ArithCoh.Archimedean.complexFibre C.toProjectiveFlatRelativeCurve σ).presheaf.obj
+        (Opposite.op (ArithCoh.Jorgenson.OmegaAdjKaehler.fibreOpen C σ D.V))))
+  (hD : (ArithCoh.Archimedean.complexFibre C.toProjectiveFlatRelativeCurve σ).basicOpen g ≤ D.dom)
+  (r : ↑((ArithCoh.Projective.space (NumberField.RingOfIntegers K) C.dimension).presheaf.obj (Opposite.op D.V))) :
+  ↑((ArithCoh.Archimedean.complexFibre C.toProjectiveFlatRelativeCurve σ).presheaf.obj
+      (Opposite.op ((ArithCoh.Archimedean.complexFibre C.toProjectiveFlatRelativeCurve σ).basicOpen g)))
+ArithCoh.Jorgenson.Degeneration.FaltingsOriginalPointOmegaAdjKaehler.originalGlobal_jacobian_coordinates {K : Type}
+  [Field K] [NumberField K] (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth :
+    AlgebraicGeometry.SmoothOfRelativeDimension 1
+      (ArithCoh.Archimedean.genericFibreMap C.toProjectiveFlatRelativeCurve))
+  {c : ArithCoh.Archimedean.ComplexRationalPoint C.toProjectiveFlatRelativeCurve σ}
+  (D : ArithCoh.Jorgenson.OmegaAdjKaehler.AdjunctionChart C σ hSmooth c)
+  (g :
+    ↑((ArithCoh.Archimedean.complexFibre C.toProjectiveFlatRelativeCurve σ).presheaf.obj
+        (Opposite.op (ArithCoh.Jorgenson.OmegaAdjKaehler.fibreOpen C σ D.V))))
+  (hD : (ArithCoh.Archimedean.complexFibre C.toProjectiveFlatRelativeCurve σ).basicOpen g ≤ D.dom)
+  (hc :
+    (ArithCoh.Archimedean.complexFibre C.toProjectiveFlatRelativeCurve σ).basicOpen g ≤
+      ArithCoh.Jorgenson.DeligneDualLine.cotangentFrameDom C.toProjectiveFlatRelativeCurve σ hSmooth c)
+  (r : ↑((ArithCoh.Projective.space (NumberField.RingOfIntegers K) C.dimension).presheaf.obj (Opposite.op D.V)))
+  (s :
+    ↑((ArithCoh.Archimedean.complexLine C.toProjectiveFlatRelativeCurve σ
+              (ArithCoh.RelativeCanonical.omegaAdj C)).presheaf.obj
+        (Opposite.op ((ArithCoh.Archimedean.complexFibre C.toProjectiveFlatRelativeCurve σ).basicOpen g)))) :
+  ArithCoh.Jorgenson.Degeneration.FaltingsOriginalPointOmegaAdjKaehler.originalJacobian C σ hSmooth D g hD r *
+      ((ArithCoh.Jorgenson.DeligneDualLine.cotangentFrame C.toProjectiveFlatRelativeCurve σ hSmooth c).e
+          ((ArithCoh.Archimedean.complexFibre C.toProjectiveFlatRelativeCurve σ).basicOpen g) hc)
+        ((ArithCoh.Jorgenson.Degeneration.FaltingsOriginalPointOmegaAdjKaehler.actualIsoSections✝
+            (ArithCoh.Jorgenson.OmegaAdjKaehler.omegaAdjKaehlerIso C σ hSmooth)
+            ((ArithCoh.Archimedean.complexFibre C.toProjectiveFlatRelativeCurve σ).basicOpen g))
+          s) =
+    ((ArithCoh.Jorgenson.DeligneDualLine.fibreFrame C.toProjectiveFlatRelativeCurve σ
+              (ArithCoh.Jorgenson.OmegaAdjKaehler.omegaAdjFrame C D.j D.a)).e
+          ((ArithCoh.Archimedean.complexFibre C.toProjectiveFlatRelativeCurve σ).basicOpen g) ⋯)
+        s *
+      ((ArithCoh.Jorgenson.DeligneDualLine.cotangentFrame C.toProjectiveFlatRelativeCurve σ hSmooth c).e
+          ((ArithCoh.Archimedean.complexFibre C.toProjectiveFlatRelativeCurve σ).basicOpen g) hc)
+        (ArithCoh.Jorgenson.Degeneration.FaltingsOriginalPointOmegaAdjKaehler.originalDifferential C σ hSmooth D g hD r)
+ArithCoh.Jorgenson.Degeneration.FaltingsOriginalPointOmegaAdjKaehler.actualPoint_differential_ne_zero {K : Type}
+  [Field K] [NumberField K] (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth :
+    AlgebraicGeometry.SmoothOfRelativeDimension 1
+      (ArithCoh.Archimedean.genericFibreMap C.toProjectiveFlatRelativeCurve))
+  {c : ArithCoh.Archimedean.ComplexRationalPoint C.toProjectiveFlatRelativeCurve σ}
+  (D : ArithCoh.Jorgenson.OmegaAdjKaehler.AdjunctionChart C σ hSmooth c)
+  (g :
+    ↑((ArithCoh.Archimedean.complexFibre C.toProjectiveFlatRelativeCurve σ).presheaf.obj
+        (Opposite.op (ArithCoh.Jorgenson.OmegaAdjKaehler.fibreOpen C σ D.V))))
+  (hD : (ArithCoh.Archimedean.complexFibre C.toProjectiveFlatRelativeCurve σ).basicOpen g ≤ D.dom)
+  (hc :
+    (ArithCoh.Archimedean.complexFibre C.toProjectiveFlatRelativeCurve σ).basicOpen g ≤
+      ArithCoh.Jorgenson.DeligneDualLine.cotangentFrameDom C.toProjectiveFlatRelativeCurve σ hSmooth c)
+  (q :
+    ArithCoh.Archimedean.AffineSchemePoint (ArithCoh.Archimedean.complexFibreMap C.toProjectiveFlatRelativeCurve σ)
+      ((ArithCoh.Archimedean.complexFibre C.toProjectiveFlatRelativeCurve σ).basicOpen g))
+  (r : ↑((ArithCoh.Projective.space (NumberField.RingOfIntegers K) C.dimension).presheaf.obj (Opposite.op D.V)))
+  (hJ :
+    (ArithCoh.Jorgenson.Degeneration.FaltingsOriginalPointOmegaAdjKaehler.originalPointEvaluation
+          (ArithCoh.Archimedean.complexFibreMap C.toProjectiveFlatRelativeCurve σ)
+          ((ArithCoh.Archimedean.complexFibre C.toProjectiveFlatRelativeCurve σ).basicOpen g) q)
+        (ArithCoh.Jorgenson.Degeneration.FaltingsOriginalPointOmegaAdjKaehler.originalJacobian C σ hSmooth D g hD r) ≠
+      0) :
+  (ArithCoh.Jorgenson.Degeneration.FaltingsOriginalPointOmegaAdjKaehler.originalPointEvaluation
+        (ArithCoh.Archimedean.complexFibreMap C.toProjectiveFlatRelativeCurve σ)
+        ((ArithCoh.Archimedean.complexFibre C.toProjectiveFlatRelativeCurve σ).basicOpen g) q)
+      (((ArithCoh.Jorgenson.DeligneDualLine.cotangentFrame C.toProjectiveFlatRelativeCurve σ hSmooth c).e
+          ((ArithCoh.Archimedean.complexFibre C.toProjectiveFlatRelativeCurve σ).basicOpen g) hc)
+        (ArithCoh.Jorgenson.Degeneration.FaltingsOriginalPointOmegaAdjKaehler.originalDifferential C σ hSmooth D g hD
+          r)) ≠
+    0
+ArithCoh.Jorgenson.Degeneration.FaltingsOriginalPointOmegaAdjKaehler.actualPoint_omegaAdjKaehler_coefficient_div_jacobian
+  {K : Type} [Field K] [NumberField K] (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth :
+    AlgebraicGeometry.SmoothOfRelativeDimension 1
+      (ArithCoh.Archimedean.genericFibreMap C.toProjectiveFlatRelativeCurve))
+  {c : ArithCoh.Archimedean.ComplexRationalPoint C.toProjectiveFlatRelativeCurve σ}
+  (D : ArithCoh.Jorgenson.OmegaAdjKaehler.AdjunctionChart C σ hSmooth c)
+  (g :
+    ↑((ArithCoh.Archimedean.complexFibre C.toProjectiveFlatRelativeCurve σ).presheaf.obj
+        (Opposite.op (ArithCoh.Jorgenson.OmegaAdjKaehler.fibreOpen C σ D.V))))
+  (hD : (ArithCoh.Archimedean.complexFibre C.toProjectiveFlatRelativeCurve σ).basicOpen g ≤ D.dom)
+  (hc :
+    (ArithCoh.Archimedean.complexFibre C.toProjectiveFlatRelativeCurve σ).basicOpen g ≤
+      ArithCoh.Jorgenson.DeligneDualLine.cotangentFrameDom C.toProjectiveFlatRelativeCurve σ hSmooth c)
+  (q :
+    ArithCoh.Archimedean.AffineSchemePoint (ArithCoh.Archimedean.complexFibreMap C.toProjectiveFlatRelativeCurve σ)
+      ((ArithCoh.Archimedean.complexFibre C.toProjectiveFlatRelativeCurve σ).basicOpen g))
+  (r : ↑((ArithCoh.Projective.space (NumberField.RingOfIntegers K) C.dimension).presheaf.obj (Opposite.op D.V)))
+  (s :
+    ↑((ArithCoh.Archimedean.complexLine C.toProjectiveFlatRelativeCurve σ
+              (ArithCoh.RelativeCanonical.omegaAdj C)).presheaf.obj
+        (Opposite.op ((ArithCoh.Archimedean.complexFibre C.toProjectiveFlatRelativeCurve σ).basicOpen g))))
+  (hJ :
+    (ArithCoh.Jorgenson.Degeneration.FaltingsOriginalPointOmegaAdjKaehler.originalPointEvaluation
+          (ArithCoh.Archimedean.complexFibreMap C.toProjectiveFlatRelativeCurve σ)
+          ((ArithCoh.Archimedean.complexFibre C.toProjectiveFlatRelativeCurve σ).basicOpen g) q)
+        (ArithCoh.Jorgenson.Degeneration.FaltingsOriginalPointOmegaAdjKaehler.originalJacobian C σ hSmooth D g hD r) ≠
+      0) :
+  (ArithCoh.Jorgenson.Degeneration.FaltingsOriginalPointOmegaAdjKaehler.originalPointEvaluation
+          (ArithCoh.Archimedean.complexFibreMap C.toProjectiveFlatRelativeCurve σ)
+          ((ArithCoh.Archimedean.complexFibre C.toProjectiveFlatRelativeCurve σ).basicOpen g) q)
+        (((ArithCoh.Jorgenson.DeligneDualLine.cotangentFrame C.toProjectiveFlatRelativeCurve σ hSmooth c).e
+            ((ArithCoh.Archimedean.complexFibre C.toProjectiveFlatRelativeCurve σ).basicOpen g) hc)
+          ((ArithCoh.Jorgenson.Degeneration.FaltingsOriginalPointOmegaAdjKaehler.actualIsoSections✝
+              (ArithCoh.Jorgenson.OmegaAdjKaehler.omegaAdjKaehlerIso C σ hSmooth)
+              ((ArithCoh.Archimedean.complexFibre C.toProjectiveFlatRelativeCurve σ).basicOpen g))
+            s)) /
+      (ArithCoh.Jorgenson.Degeneration.FaltingsOriginalPointOmegaAdjKaehler.originalPointEvaluation
+          (ArithCoh.Archimedean.complexFibreMap C.toProjectiveFlatRelativeCurve σ)
+          ((ArithCoh.Archimedean.complexFibre C.toProjectiveFlatRelativeCurve σ).basicOpen g) q)
+        (((ArithCoh.Jorgenson.DeligneDualLine.cotangentFrame C.toProjectiveFlatRelativeCurve σ hSmooth c).e
+            ((ArithCoh.Archimedean.complexFibre C.toProjectiveFlatRelativeCurve σ).basicOpen g) hc)
+          (ArithCoh.Jorgenson.Degeneration.FaltingsOriginalPointOmegaAdjKaehler.originalDifferential C σ hSmooth D g hD
+            r)) =
+    (ArithCoh.Jorgenson.Degeneration.FaltingsOriginalPointOmegaAdjKaehler.originalPointEvaluation
+          (ArithCoh.Archimedean.complexFibreMap C.toProjectiveFlatRelativeCurve σ)
+          ((ArithCoh.Archimedean.complexFibre C.toProjectiveFlatRelativeCurve σ).basicOpen g) q)
+        (((ArithCoh.Jorgenson.DeligneDualLine.fibreFrame C.toProjectiveFlatRelativeCurve σ
+                (ArithCoh.Jorgenson.OmegaAdjKaehler.omegaAdjFrame C D.j D.a)).e
+            ((ArithCoh.Archimedean.complexFibre C.toProjectiveFlatRelativeCurve σ).basicOpen g) ⋯)
+          s) /
+      (ArithCoh.Jorgenson.Degeneration.FaltingsOriginalPointOmegaAdjKaehler.originalPointEvaluation
+          (ArithCoh.Archimedean.complexFibreMap C.toProjectiveFlatRelativeCurve σ)
+          ((ArithCoh.Archimedean.complexFibre C.toProjectiveFlatRelativeCurve σ).basicOpen g) q)
+        (ArithCoh.Jorgenson.Degeneration.FaltingsOriginalPointOmegaAdjKaehler.originalJacobian C σ hSmooth D g hD r)

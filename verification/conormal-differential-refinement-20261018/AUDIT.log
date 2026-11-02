@@ -1,0 +1,130 @@
+'ArithCoh.Archimedean.ComplexFibreConormalDifferentialNormalization.algebraExtendScalarsTensorIso_one_tmul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.ComplexFibreConormalDifferentialNormalization.extensionScalarsCotangentIso_one_tmul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.ComplexFibreConormalDifferentialNormalization.extensionCotangentCoordinateEquiv_differential' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.ComplexFibreConormalDifferentialNormalization.extensionCotangentCoordinateEquiv_symm_mk_differential' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.ComplexFibreConormalDifferentialNormalization.originalConormalPolynomialIso' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.ComplexFibreConormalDifferentialNormalization.originalConormalPolynomialIso_differential_one_tmul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.ComplexFibreConormalDifferentialSquare.originalStandardConormalTensorIso' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.ComplexFibreConormalDifferentialSquare.standardConormalIso_factor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.ComplexFibreConormalDifferentialSquare.originalEmbeddingDifferential' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.ComplexFibreConormalDifferentialSquare.originalConormalPolynomialIso_differential' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.ComplexFibreConormalDifferentialSquare.refinedConormalPolynomialIso_differential' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.ComplexFibreRefinedConormalDifferential.originalConormalModule_hom_ext' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.ComplexFibreRefinedConormalDifferential.refinedOriginalConormalPolynomialIso' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.ComplexFibreRefinedConormalDifferential.refinedPolynomialCotangentInjection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.ComplexFibreRefinedConormalDifferential.refinedOriginalConormalPolynomialIso_differential' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.ComplexFibreRefinedConormalDifferential.refinedDifferential_composition' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.ComplexFibreRefinedConormalDifferential.refinedDifferential_original_generator' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ComplexFibreConormalDifferentialSquare.standardConormalIso_factor : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (i : Fin (C.dimension + 1)),
+  ArithCoh.Archimedean.ComplexFibreExtendedConormal.standardConormalIso C σ i =
+    ArithCoh.Archimedean.ComplexFibreConormalDifferentialSquare.originalStandardConormalTensorIso C σ i ≪≫
+      (AlgebraicGeometry.tilde.functor (ArithCoh.Archimedean.ComplexFibreExtendedConormal.chartRing C σ i)).mapIso
+        (ArithCoh.Archimedean.ComplexFibreConormalDifferentialNormalization.originalConormalPolynomialIso C σ i)
+@ArithCoh.Archimedean.ComplexFibreConormalDifferentialNormalization.originalConormalPolynomialIso_differential_one_tmul : ∀
+  {K : Type} [inst : Field K] [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (i : Fin (C.dimension + 1)) (z : ↥(ArithCoh.Archimedean.ComplexFibreChartIdealBaseChange.originalIdeal C i)),
+  (ArithCoh.Archimedean.complexFibreCoordinatePolynomialExtension C σ i).cotangentComplex
+      ((CategoryTheory.ConcreteCategory.hom
+          (ArithCoh.Archimedean.ComplexFibreConormalDifferentialNormalization.originalConormalPolynomialIso C σ i).hom)
+        (1 ⊗ₜ[↑(ArithCoh.Archimedean.ComplexFibreChartIdealBaseChange.Curve C i)]
+          (1 ⊗ₜ[↑(ArithCoh.Archimedean.ComplexFibreChartIdealBaseChange.Ambient C i)] z))) =
+    1 ⊗ₜ[(ArithCoh.Archimedean.complexFibreCoordinatePolynomialExtension C σ i).Ring]
+      (KaehlerDifferential.D ℂ (ArithCoh.Archimedean.complexFibreCoordinatePolynomialExtension C σ i).Ring)
+        ((CategoryTheory.ConcreteCategory.hom
+            (ArithCoh.Archimedean.ComplexProjectiveAmbientDifferentialTransport.originalToPolynomial C σ i))
+          ↑z)
+@ArithCoh.Archimedean.ComplexFibreConormalDifferentialSquare.originalConormalPolynomialIso_differential : ∀ {K : Type}
+  [inst : Field K] [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (i : Fin (C.dimension + 1)),
+  (ArithCoh.Archimedean.complexFibreCoordinatePolynomialExtension C σ i).cotangentComplex ∘ₗ
+      ModuleCat.Hom.hom
+        (ArithCoh.Archimedean.ComplexFibreConormalDifferentialNormalization.originalConormalPolynomialIso C σ i).hom =
+    ArithCoh.Archimedean.ComplexFibreConormalDifferentialSquare.originalEmbeddingDifferential C σ i
+@ArithCoh.Archimedean.ComplexFibreRefinedConormalDifferential.originalConormalModule_hom_ext : ∀ {K : Type}
+  [inst : Field K] [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (i : Fin (C.dimension + 1)) {N : ModuleCat ↑(ArithCoh.Archimedean.ComplexFibreExtendedConormal.chartRing C σ i)}
+  (u v : ArithCoh.Archimedean.ComplexFibreConormalDifferentialNormalization.originalConormalModule C σ i ⟶ N),
+  (∀ (z : ↥(ArithCoh.Archimedean.ComplexFibreChartIdealBaseChange.originalIdeal C i)),
+      (CategoryTheory.ConcreteCategory.hom u)
+          (1 ⊗ₜ[↑(ArithCoh.Archimedean.ComplexFibreChartIdealBaseChange.Curve C i)]
+            (1 ⊗ₜ[↑(ArithCoh.Archimedean.ComplexFibreChartIdealBaseChange.Ambient C i)] z)) =
+        (CategoryTheory.ConcreteCategory.hom v)
+          (1 ⊗ₜ[↑(ArithCoh.Archimedean.ComplexFibreChartIdealBaseChange.Curve C i)]
+            (1 ⊗ₜ[↑(ArithCoh.Archimedean.ComplexFibreChartIdealBaseChange.Ambient C i)] z))) →
+    u = v
+@ArithCoh.Archimedean.ComplexFibreRefinedConormalDifferential.refinedDifferential_composition : ∀ {K : Type}
+  [inst : Field K] [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (i : Fin (C.dimension + 1)) {T : CommRingCat}
+  (f : ArithCoh.Archimedean.ComplexFibreExtendedConormal.chartRing C σ i ⟶ T) {S : CommRingCat} (g : T ⟶ S),
+  CategoryTheory.CategoryStruct.comp
+      ((ModuleCat.extendScalarsComp (CommRingCat.Hom.hom f) (CommRingCat.Hom.hom g)).hom.app
+        (ArithCoh.Archimedean.ComplexFibreConormalDifferentialNormalization.originalConormalModule C σ i))
+      ((ModuleCat.extendScalars (CommRingCat.Hom.hom g)).map
+        ((ModuleCat.extendScalars (CommRingCat.Hom.hom f)).map
+          (ModuleCat.ofHom
+            (ArithCoh.Archimedean.ComplexFibreConormalDifferentialSquare.originalEmbeddingDifferential C σ i)))) =
+    CategoryTheory.CategoryStruct.comp
+      ((ModuleCat.extendScalars ((CommRingCat.Hom.hom g).comp (CommRingCat.Hom.hom f))).map
+        (ModuleCat.ofHom
+          (ArithCoh.Archimedean.ComplexFibreConormalDifferentialSquare.originalEmbeddingDifferential C σ i)))
+      ((ModuleCat.extendScalarsComp (CommRingCat.Hom.hom f) (CommRingCat.Hom.hom g)).hom.app
+        (ArithCoh.Archimedean.ComplexFibreAmbientDifferentialFrame.polynomialAmbientModule C σ i))
+@ArithCoh.Archimedean.ComplexFibreRefinedConormalDifferential.refinedDifferential_original_generator : ∀ {K : Type}
+  [inst : Field K] [inst_1 : NumberField K] (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K)
+  (σ : K →+* ℂ) (i : Fin (C.dimension + 1)) {T : CommRingCat}
+  (f : ArithCoh.Archimedean.ComplexFibreExtendedConormal.chartRing C.toProjectiveFlatRelativeCurve σ i ⟶ T)
+  (z : ↥(ArithCoh.Archimedean.ComplexFibreChartIdealBaseChange.originalIdeal C.toProjectiveFlatRelativeCurve i)),
+  (CategoryTheory.ConcreteCategory.hom
+        (ArithCoh.Archimedean.ComplexFibreRefinedConormalDifferential.refinedPolynomialCotangentInjection
+          C.toProjectiveFlatRelativeCurve σ i f))
+      ((CategoryTheory.ConcreteCategory.hom
+          (ArithCoh.Archimedean.ComplexFibreRefinedConormalDifferential.refinedOriginalConormalPolynomialIso
+              C.toProjectiveFlatRelativeCurve σ i f).hom)
+        (1 ⊗ₜ[↑(ArithCoh.Archimedean.ComplexFibreExtendedConormal.chartRing C.toProjectiveFlatRelativeCurve σ i)]
+          (1 ⊗ₜ[↑(ArithCoh.Archimedean.ComplexFibreChartIdealBaseChange.Curve C.toProjectiveFlatRelativeCurve i)]
+            (1 ⊗ₜ[↑(ArithCoh.Archimedean.ComplexFibreChartIdealBaseChange.Ambient C.toProjectiveFlatRelativeCurve i)]
+              z)))) =
+    (CategoryTheory.ConcreteCategory.hom
+        (ArithCoh.Archimedean.ComplexRefinedAmbientDifferentialComparison.actualDifferentialComparison C σ i f).hom)
+      (1 ⊗ₜ[↑(ArithCoh.Archimedean.ComplexProjectiveAmbientDifferentialTransport.originalChartRing
+            C.toProjectiveFlatRelativeCurve i)]
+        (KaehlerDifferential.D (NumberField.RingOfIntegers K)
+            ↑(ArithCoh.Archimedean.ComplexProjectiveAmbientDifferentialTransport.originalChartRing
+                C.toProjectiveFlatRelativeCurve i))
+          ↑z)
