@@ -1,0 +1,95 @@
+{
+  "order": 113,
+  "status": "ACCEPTED_SOURCE",
+  "module": "RequestProject.Faltings.Calculus.OriginalHorizontalVerticalStalkComap",
+  "source": "<temporary-check>/faltings-vertical-whole-endpoint01-uncompiled-20261023/source/RequestProject/Faltings/Calculus/OriginalHorizontalVerticalStalkComap.lean",
+  "source_sha256": "2a60f6cfc1d1ae4de9a12c961b00756ab4c560d8479ffbc9826e4730e057e32d",
+  "source_root": "<temporary-check>/faltings-vertical-whole-endpoint01-uncompiled-20261023/source",
+  "environment": "<temporary-check>/faltings-vertical-whole-endpoint01-uncompiled-20261023/environment.json",
+  "environment_sha256": "39da2fbe87f294c98e27cb55b7c0431979d7705f9991bfc8a55de7f55bd1d459",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/Faltings/Calculus/OriginalHorizontalVerticalStalkComap.olean",
+  "imports": [
+    {
+      "module": "RequestProject.Faltings.Calculus.OriginalHorizontalVerticalLocalCore",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/Faltings/Calculus/OriginalHorizontalVerticalLocalCore.olean",
+      "sha256": "34732153ea4578bcb0e6c2ecae2046bec3c390e206313ad0b4ea48a05bdee03f",
+      "bytes": 108472,
+      "binding": "EXISTING_DONOR_OR_LIBRARY_ARTIFACT_UNCHANGED"
+    },
+    {
+      "module": "RequestProject.Faltings.Calculus.OriginalVerticalFibreStalkIdeal",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/Faltings/Calculus/OriginalVerticalFibreStalkIdeal.olean",
+      "sha256": "6b79879a9c45212e64ca58527c6280718bec9e390c8f44ddd84732f32f664a0e",
+      "binding": "BIND_FROM_SUCCESSFUL_EARLIER_JOB_RECEIPT_BEFORE_EXECUTION",
+      "pending_job_order": 111,
+      "binding_receipt": "<temporary-check>/faltings-whole-rr-source-assembly01-20261022/kernel-validation/library544_vertical_intersection111/receipt.json",
+      "binding_receipt_sha256": "95937d1a6f74405b808bebace0500d296d3aaf079700c89d16d6727f237b7a32",
+      "binding_source_sha256": "836ef3635f45dd53782a1809a4f3c22440589d039850eb133f25f5948d9d39f3"
+    },
+    {
+      "module": "RequestProject.Faltings.Calculus.IdealSheafStalkComap",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/Faltings/Calculus/IdealSheafStalkComap.olean",
+      "sha256": "e0d11e12783033d18aa4fad71a3a023e8093d7e0a04278e50fd9b89c68ff25bb",
+      "binding": "BIND_FROM_SUCCESSFUL_EARLIER_JOB_RECEIPT_BEFORE_EXECUTION",
+      "pending_job_order": 112,
+      "binding_receipt": "<temporary-check>/faltings-whole-rr-source-assembly01-20261022/kernel-validation/library545_vertical_intersection112/receipt.json",
+      "binding_receipt_sha256": "52af1d3aa047c6cb2b28206f872d689178d6a72d481dcc4faf24cc820638da75",
+      "binding_source_sha256": "8559a9c2d3b9b83b8b2fb03a571315f2c4f09c123996f021184147554d212975"
+    }
+  ],
+  "pending_direct_dependencies": [
+    "RequestProject.Faltings.Calculus.OriginalVerticalFibreStalkIdeal",
+    "RequestProject.Faltings.Calculus.IdealSheafStalkComap"
+  ],
+  "all_direct_imports_accepted": false,
+  "execution_gate": "BIND_SUCCESSFUL_PREDECESSOR_OUTPUT_HASHES_THEN_CENTRAL_SOLE_COMPILER",
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualRRFixedVerticalWholeHead_quadratic_increment",
+  "reason": "Exact whole vertical quadratic endpoint dependency cut; actual original norm, same native restriction degree, two actual Cartier rows, original intersection. No conditional replacement endpoint.",
+  "original_source": {
+    "path": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/source/RequestProject/Faltings/Calculus/OriginalHorizontalVerticalStalkComap.lean",
+    "sha256": "2a60f6cfc1d1ae4de9a12c961b00756ab4c560d8479ffbc9826e4730e057e32d",
+    "bytes": 2799
+  },
+  "source_only_not_kernel_acceptance": true,
+  "required_audits": [],
+  "execution_import_binding_status": "ALL_DIRECT_ARTIFACT_HASHES_VERIFIED",
+  "preparation_metadata_role": "Frozen source-plan fields such as pending_direct_dependencies and source_only_not_kernel_acceptance describe preparation; terminal receipt status supplies actual outcome.",
+  "command": [
+    "<system-tools>/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M5000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=8",
+    "-DstderrAsMessages=false",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/Faltings/Calculus/OriginalHorizontalVerticalStalkComap.olean",
+    "RequestProject/Faltings/Calculus/OriginalHorizontalVerticalStalkComap.lean"
+  ],
+  "started_utc": "2026-10-23T05:14:28.687914+00:00",
+  "exit_code": 0,
+  "elapsed_seconds": 2.25,
+  "finished_utc": "2026-10-23T05:14:30.937769+00:00",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/Faltings/Calculus/OriginalHorizontalVerticalStalkComap.olean.private",
+      "sha256": "a5b220e6645c3903c876d588444a859fd90da97fc5e3ad6bd0b4aa884950e83e",
+      "bytes": 23944
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/Faltings/Calculus/OriginalHorizontalVerticalStalkComap.olean.server",
+      "sha256": "4ab193405fbb8b5acbde1da7d235252bf96e03584b4930ddf4cf6cc5b823f21f",
+      "bytes": 3832
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/Faltings/Calculus/OriginalHorizontalVerticalStalkComap.olean",
+      "sha256": "0b9486b436115edd614843c782a9b9a7846c8dfed400d3d26fb1e01d2477834e",
+      "bytes": 78176
+    }
+  ]
+}

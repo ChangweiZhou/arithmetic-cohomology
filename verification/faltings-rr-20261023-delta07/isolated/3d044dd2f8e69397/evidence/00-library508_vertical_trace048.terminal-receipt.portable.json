@@ -1,0 +1,65 @@
+{
+  "order": 48,
+  "status": "ACCEPTED_SOURCE",
+  "module": "RequestProject.SerreLambda.TwoTermGeometricHomotopy",
+  "source": "<temporary-check>/faltings-vertical-whole-endpoint01-uncompiled-20261023/source/RequestProject/SerreLambda/TwoTermGeometricHomotopy.lean",
+  "source_sha256": "3d044dd2f8e6939753f147fd12538568108947e0d14bcf97a7b7005035adc53e",
+  "source_root": "<temporary-check>/faltings-vertical-whole-endpoint01-uncompiled-20261023/source",
+  "environment": "<temporary-check>/faltings-vertical-whole-endpoint01-uncompiled-20261023/environment.json",
+  "environment_sha256": "39da2fbe87f294c98e27cb55b7c0431979d7705f9991bfc8a55de7f55bd1d459",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/TwoTermGeometricHomotopy.olean",
+  "imports": [
+    {
+      "module": "RequestProject.SerreLambda.S3BSerreTwoTermHomotopy",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/S3BSerreTwoTermHomotopy.olean",
+      "sha256": "a200e7fabd87944aaea56342d584ed867e81edb498fba4f83201f2ee31651263",
+      "binding": "BIND_FROM_SUCCESSFUL_EARLIER_JOB_RECEIPT_BEFORE_EXECUTION",
+      "pending_job_order": 47,
+      "binding_receipt": "<temporary-check>/faltings-whole-rr-source-assembly01-20261022/kernel-validation/library507_vertical_trace047/receipt.json",
+      "binding_receipt_sha256": "e25cc1f0e26f4c89cd9ca51b0864f135eb432eeb107e44acd5a58a3d6dfcd561",
+      "binding_source_sha256": "a57a669549e1bee539748441540595f7c96ee01b3dd57f2063cf2fa8624f6697"
+    }
+  ],
+  "pending_direct_dependencies": [
+    "RequestProject.SerreLambda.S3BSerreTwoTermHomotopy"
+  ],
+  "all_direct_imports_accepted": false,
+  "execution_gate": "BIND_SUCCESSFUL_PREDECESSOR_OUTPUT_HASHES_THEN_CENTRAL_SOLE_COMPILER",
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualRRFixedVerticalWholeHead_quadratic_increment",
+  "reason": "Exact whole vertical quadratic endpoint dependency cut; actual original norm, same native restriction degree, two actual Cartier rows, original intersection. No conditional replacement endpoint.",
+  "original_source": {
+    "path": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/source/RequestProject/SerreLambda/TwoTermGeometricHomotopy.lean",
+    "sha256": "3d044dd2f8e6939753f147fd12538568108947e0d14bcf97a7b7005035adc53e",
+    "bytes": 4401
+  },
+  "source_only_not_kernel_acceptance": true,
+  "required_audits": [],
+  "command": [
+    "<system-tools>/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M5000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=8",
+    "-DstderrAsMessages=false",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/TwoTermGeometricHomotopy.olean",
+    "RequestProject/SerreLambda/TwoTermGeometricHomotopy.lean"
+  ],
+  "started_utc": "2026-10-23T02:50:38.504241+00:00",
+  "exit_code": 0,
+  "elapsed_seconds": 4.547,
+  "finished_utc": "2026-10-23T02:50:43.051596+00:00",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/TwoTermGeometricHomotopy.olean",
+      "sha256": "41d06104c838105c1bb29505a7b9342b78f41247dea55c91ce848f68f21510fe",
+      "bytes": 276120
+    }
+  ]
+}

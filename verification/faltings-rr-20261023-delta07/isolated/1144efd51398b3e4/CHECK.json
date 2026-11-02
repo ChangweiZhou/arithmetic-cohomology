@@ -1,0 +1,244 @@
+{
+  "schema": "faltings-exact-compiled-original-and-comment-successor-v2",
+  "module": "FaltingsRRVerticalTensorCoherenceCore",
+  "source_role": "primary",
+  "primary_source_path": "verification/faltings-rr-20261023-delta07/isolated/1144efd51398b3e4/FaltingsRRVerticalTensorCoherenceCore.lean",
+  "primary_source_sha256": "0830c227b63afb77b49b0bd9592c094845a00763a2c1d5f4bda27aac3179374a",
+  "compiled_original_source_sha256": "1144efd51398b3e4dbc449cd28cd899ad9136b8d41257654a79f93bd2c48f73a",
+  "source_bytes": 23242,
+  "compiled_original_source_bytes": 23268,
+  "source_bytes_unchanged": false,
+  "published_source_was_itself_compiled": false,
+  "published_source_compilation_status": "COMMENT_ONLY_SUCCESSOR_NOT_RECOMPILED",
+  "acceptance_scope": "selected_checked_owner_at_cutoff_individual_build_only; explicitly scoped completed source/prefix only",
+  "work_kind": "checked_faltings_application_or_explicit_proved_prefix",
+  "compiled_original_baseline_source_exactly_identical": false,
+  "scope_reason": "Exact generic tensor prefix. Only explicit left-unit naturality congruence and mapIso_hom projection repairs; all actual maps unchanged.",
+  "source_token_scan": "No active sorry, admit, sorryAx or custom axiom declaration outside comments/literals. Every included accepted log is free of sorryAx, compiler errors and error-recovery markers.",
+  "validation_scope": "Complete exact original file compiled individually with Lean 4.28.0 in its recorded import graph. This packet is a set of versioned checked snapshots, not a single jointly rebuilt library or final RR theorem.",
+  "checks": [
+    {
+      "evidence_role": "terminal_whole_file_execution",
+      "receipt_role": "primary",
+      "receipt_id": "actual458_vertical_tensor_coherence_core",
+      "receipt_status": "ACCEPTED_SOURCE",
+      "exit_code": 0,
+      "started_utc": "2026-10-23T08:57:01.794559+00:00",
+      "finished_utc": "2026-10-23T08:58:16.366897+00:00",
+      "elapsed_seconds": 74.572,
+      "verified_source_path": "verification/faltings-rr-20261023-delta07/isolated/1144efd51398b3e4/FaltingsRRVerticalTensorCoherenceCore.lean",
+      "verified_source_sha256": "1144efd51398b3e4dbc449cd28cd899ad9136b8d41257654a79f93bd2c48f73a",
+      "verified_source_path_relation": "Published path is a comment-only successor. Reversing the adjacent diff reconstructs the verified compiled-original hash; changed published bytes were not compiled.",
+      "published_source_sha256": "0830c227b63afb77b49b0bd9592c094845a00763a2c1d5f4bda27aac3179374a",
+      "compiled_original_matches_receipt": true,
+      "published_bytes_match_receipt": false,
+      "receipt_path": "verification/faltings-rr-20261023-delta07/isolated/1144efd51398b3e4/evidence/00-actual458_vertical_tensor_coherence_core.terminal-receipt.portable.json",
+      "raw_receipt_sha256": "99785392cd1b7a87f8258605c764f12613a9225b064414b877555068d43350e4",
+      "portable_receipt_sha256": "0d98c760f577907539f491cb130c6279e292379e89d2551c34bb21a7ca9a2363",
+      "compiler_log_path": "verification/faltings-rr-20261023-delta07/isolated/1144efd51398b3e4/evidence/00-actual458_vertical_tensor_coherence_core.compiler.portable.log",
+      "raw_compiler_log_sha256": "761c34776ae060281ebf28d9dcefe011a75ccd8479f7cf12dc1848df862a5d7f",
+      "portable_compiler_log_sha256": "761c34776ae060281ebf28d9dcefe011a75ccd8479f7cf12dc1848df862a5d7f",
+      "portability_transform": "Only internal path prefixes are replaced by descriptive source/workspace identifiers in public evidence. Raw evidence is retained locally with the original hashes.",
+      "recorded_outputs_not_uploaded": [
+        {
+          "sha256": "03d7b888fb5deeef4288ec851c7bd829f34a9e38243d5ad3465543028fedce59",
+          "bytes": 948520
+        }
+      ],
+      "recorded_import_bindings": [
+        {
+          "module": "RequestProject.Faltings.Calculus.OriginalVerticalComponentPositiveSections",
+          "artifact_sha256": "a347cea155a046e23748be24c0000db658b7b9992cbda48b237a706155a3d19d",
+          "source_sha256": "10b29adfc6013c3011bea4a22c7bd447476578b855b9eeb041913bddb6a97bcf",
+          "receipt_id": null,
+          "binding": "EXISTING_DONOR_OR_LIBRARY_ARTIFACT_UNCHANGED"
+        },
+        {
+          "module": "FaltingsRRVerticalFixedPositiveHead",
+          "artifact_sha256": "c6420b513a5bbabb6024aebb79a13779c902c809b49735ef7dc559af42190aa8",
+          "source_sha256": "8e7a70d5cb95472b93b389582f7e1ddfabb9a146a4ef6e6761f8213be3347108",
+          "receipt_id": "actual446_fixed_positive_chi_paste",
+          "binding": "CURRENT_ACCEPTED_EXACT446_RECEIPT_AND447_AUDIT"
+        },
+        {
+          "module": "FaltingsRRActualVerticalFoldHead",
+          "artifact_sha256": "a7e782172e7f9bd58ea4c0017b8e4ab4828ac3a13455ef475cc668922da39870",
+          "source_sha256": null,
+          "receipt_id": null,
+          "binding": "EXISTING_DONOR_OR_LIBRARY_ARTIFACT_UNCHANGED"
+        },
+        {
+          "module": "RequestProject.DRR.HorizontalIteration.TensorCancellation",
+          "artifact_sha256": "c7a19a623f2b46df6b9f502624b483c7779c7a1c14b870bf7f74a948954ef06f",
+          "source_sha256": null,
+          "receipt_id": null,
+          "binding": "EXISTING_DONOR_OR_LIBRARY_ARTIFACT_UNCHANGED"
+        },
+        {
+          "module": "RequestProject.Archimedean.RankOneTildeTensorNormalization",
+          "artifact_sha256": "a2ceab57b6e19b445138e9fd5ae441687d9eb4282b12e608b0d62526c4dafe12",
+          "source_sha256": null,
+          "receipt_id": null,
+          "binding": "EXISTING_DONOR_OR_LIBRARY_ARTIFACT_UNCHANGED"
+        }
+      ],
+      "named_axiom_results": [
+        {
+          "declaration": "ArithCoh.Faltings.RiemannRochConstruction.verticalAssocCover",
+          "axioms": [
+            "propext",
+            "Quot.sound",
+            "Classical.choice"
+          ],
+          "exact_output": "ArithCoh.Faltings.RiemannRochConstruction.verticalAssocCover: [propext, Quot.sound, Classical.choice]",
+          "output_format": "Lean.collectAxioms named output; guard permits standard axioms only."
+        },
+        {
+          "declaration": "ArithCoh.Faltings.RiemannRochConstruction.verticalAssoc_section",
+          "axioms": [
+            "propext",
+            "Quot.sound",
+            "Classical.choice"
+          ],
+          "exact_output": "ArithCoh.Faltings.RiemannRochConstruction.verticalAssoc_section: [propext, Quot.sound, Classical.choice]",
+          "output_format": "Lean.collectAxioms named output; guard permits standard axioms only."
+        },
+        {
+          "declaration": "ArithCoh.Faltings.RiemannRochConstruction.verticalTensorUnitTail",
+          "axioms": [
+            "propext",
+            "Quot.sound",
+            "Classical.choice"
+          ],
+          "exact_output": "ArithCoh.Faltings.RiemannRochConstruction.verticalTensorUnitTail: [propext, Quot.sound, Classical.choice]",
+          "output_format": "Lean.collectAxioms named output; guard permits standard axioms only."
+        },
+        {
+          "declaration": "ArithCoh.Faltings.RiemannRochConstruction.verticalTensorUnitTail_assoc",
+          "axioms": [
+            "propext",
+            "Quot.sound",
+            "Classical.choice"
+          ],
+          "exact_output": "ArithCoh.Faltings.RiemannRochConstruction.verticalTensorUnitTail_assoc: [propext, Quot.sound, Classical.choice]",
+          "output_format": "Lean.collectAxioms named output; guard permits standard axioms only."
+        },
+        {
+          "declaration": "ArithCoh.Faltings.RiemannRochConstruction.verticalTensorUnitTail_unit",
+          "axioms": [
+            "propext",
+            "Quot.sound",
+            "Classical.choice"
+          ],
+          "exact_output": "ArithCoh.Faltings.RiemannRochConstruction.verticalTensorUnitTail_unit: [propext, Quot.sound, Classical.choice]",
+          "output_format": "Lean.collectAxioms named output; guard permits standard axioms only."
+        },
+        {
+          "declaration": "_private.FaltingsRRVerticalTensorCoherenceCore.0.ArithCoh.Faltings.RiemannRochConstruction.verticalTensorPullback_hom_ext",
+          "axioms": [
+            "propext",
+            "Quot.sound",
+            "Classical.choice"
+          ],
+          "exact_output": "_private.FaltingsRRVerticalTensorCoherenceCore.0.ArithCoh.Faltings.RiemannRochConstruction.verticalTensorPullback_hom_ext: [propext,\n Quot.sound,\n Classical.choice]",
+          "output_format": "Lean.collectAxioms named output; guard permits standard axioms only."
+        },
+        {
+          "declaration": "_private.FaltingsRRVerticalTensorCoherenceCore.0.ArithCoh.Faltings.RiemannRochConstruction.verticalTensorUnitTail_section",
+          "axioms": [
+            "propext",
+            "Quot.sound",
+            "Classical.choice"
+          ],
+          "exact_output": "_private.FaltingsRRVerticalTensorCoherenceCore.0.ArithCoh.Faltings.RiemannRochConstruction.verticalTensorUnitTail_section: [propext,\n Quot.sound,\n Classical.choice]",
+          "output_format": "Lean.collectAxioms named output; guard permits standard axioms only."
+        },
+        {
+          "declaration": "_private.FaltingsRRVerticalTensorCoherenceCore.0.ArithCoh.Faltings.RiemannRochConstruction.verticalLeftUnit_naturality",
+          "axioms": [
+            "propext",
+            "Quot.sound",
+            "Classical.choice"
+          ],
+          "exact_output": "_private.FaltingsRRVerticalTensorCoherenceCore.0.ArithCoh.Faltings.RiemannRochConstruction.verticalLeftUnit_naturality: [propext,\n Quot.sound,\n Classical.choice]",
+          "output_format": "Lean.collectAxioms named output; guard permits standard axioms only."
+        },
+        {
+          "declaration": "_private.FaltingsRRVerticalTensorCoherenceCore.0.ArithCoh.Faltings.RiemannRochConstruction.verticalTensorUnit_product",
+          "axioms": [
+            "propext",
+            "Quot.sound",
+            "Classical.choice"
+          ],
+          "exact_output": "_private.FaltingsRRVerticalTensorCoherenceCore.0.ArithCoh.Faltings.RiemannRochConstruction.verticalTensorUnit_product: [propext,\n Quot.sound,\n Classical.choice]",
+          "output_format": "Lean.collectAxioms named output; guard permits standard axioms only."
+        },
+        {
+          "declaration": "_private.FaltingsRRVerticalTensorCoherenceCore.0.ArithCoh.Faltings.RiemannRochConstruction.verticalPullbackUnit_section",
+          "axioms": [
+            "propext",
+            "Quot.sound",
+            "Classical.choice"
+          ],
+          "exact_output": "_private.FaltingsRRVerticalTensorCoherenceCore.0.ArithCoh.Faltings.RiemannRochConstruction.verticalPullbackUnit_section: [propext,\n Quot.sound,\n Classical.choice]",
+          "output_format": "Lean.collectAxioms named output; guard permits standard axioms only."
+        },
+        {
+          "declaration": "_private.FaltingsRRVerticalTensorCoherenceCore.0.ArithCoh.Faltings.RiemannRochConstruction.verticalTensorUnitTail_suffix",
+          "axioms": [
+            "propext",
+            "Quot.sound",
+            "Classical.choice"
+          ],
+          "exact_output": "_private.FaltingsRRVerticalTensorCoherenceCore.0.ArithCoh.Faltings.RiemannRochConstruction.verticalTensorUnitTail_suffix: [propext,\n Quot.sound,\n Classical.choice]",
+          "output_format": "Lean.collectAxioms named output; guard permits standard axioms only."
+        }
+      ],
+      "receipt_plan_rule": "Any PREPARED_NOT_RUN, pending dependency, source-only or execution-gate fields copied from job plans inside this actual terminal receipt are historical input metadata. Only this receipt terminal status, exit code, exact source/log hashes and completed output records establish acceptance."
+    }
+  ],
+  "named_audit_path": "verification/faltings-rr-20261023-delta07/isolated/1144efd51398b3e4/NAMED_AXIOM_AUDIT.json",
+  "named_audit_sha256": "d42ce75f7f9d093eca226e24299cd926d12eb70ea1588f173728a01352948a39",
+  "named_audit_scope": "Only the printed named declarations are audited. Whole-file exit zero and a no-placeholder source scan are not a blanket named/transitive axiom audit. Absence is disclosed, not converted into an audit claim.",
+  "separate_audit_relation": null,
+  "separate_named_audit_sources": [],
+  "comment_only_cleanup": {
+    "source_path": "verification/faltings-rr-20261023-delta07/isolated/1144efd51398b3e4/FaltingsRRVerticalTensorCoherenceCore.lean",
+    "compiled_original_source_sha256": "1144efd51398b3e4dbc449cd28cd899ad9136b8d41257654a79f93bd2c48f73a",
+    "published_source_sha256": "0830c227b63afb77b49b0bd9592c094845a00763a2c1d5f4bda27aac3179374a",
+    "comment_status_cleanup_applied": true,
+    "published_source_was_itself_compiled": false,
+    "compiled_original_preserved_locally": true,
+    "exact_original_reconstructible_by_reversing_diff": true,
+    "comment_only_diff_path": "verification/faltings-rr-20261023-delta07/isolated/1144efd51398b3e4/COMMENT_ONLY_STATUS_REMOVAL.diff",
+    "comment_only_diff_sha256": "247d3264307b289a729ac8b1caadb2494fbca07d40610505fcd94c72ff781770",
+    "obsolete_status_passages_removed": 1,
+    "proof_tokens_changed": false,
+    "mathematical_scope_comments_preserved": true,
+    "lexical_lean_token_equivalence": {
+      "verified": true,
+      "noncomment_segments_byte_identical": true,
+      "literal_tokens_byte_identical": true,
+      "compiled_original_code_stream_sha256": "b5fe783656466166ad23582ea22553097ae907cfda6dcf56121da0cfb67c5f53",
+      "published_code_stream_sha256": "b5fe783656466166ad23582ea22553097ae907cfda6dcf56121da0cfb67c5f53",
+      "method": "Reused Lean-aware nested block/line comment scanner with strings, raw strings, character literals and quoted identifiers protected. Full non-comment segments and comment-replaced code byte stream are identical. Lexical evidence only, not a compiler run."
+    },
+    "comment_changes": [
+      {
+        "original_line": 7,
+        "before_comment_sha256": "2ac9cdce5295687e7d27075b105d66028191c1ee56fd68fb52f3ce0cee00d4dd",
+        "after_comment_sha256": "7acd7d866f00b014d21ebf7f334b60ec532f41aac0b18e1427a5917bb7486f5e",
+        "before_comment": "/-! SOURCE ONLY / UNCOMPILED. The exact monoidal comparison required by the\nfixed finite06 vertical prime-power fold. The local multiplication below is\nthe existing tensorAssocLineIso chart body, not a supplied coherence/isometry.\nNo alternative norm or divisor presentation is introduced. -/",
+        "after_comment": "/-! The exact monoidal comparison required by the\nfixed finite06 vertical prime-power fold. The local multiplication below is\nthe existing tensorAssocLineIso chart body, not a supplied coherence/isometry.\nNo alternative norm or divisor presentation is introduced. -/"
+      }
+    ]
+  },
+  "no_new_compiler_run_performed": true,
+  "not_claimed": [
+    "whole final RR theorem",
+    "complete horizontal geometric increment",
+    "complete vertical geometric increment",
+    "one joint build of all historical snapshots",
+    "every checked dependency is new mathematics"
+  ]
+}

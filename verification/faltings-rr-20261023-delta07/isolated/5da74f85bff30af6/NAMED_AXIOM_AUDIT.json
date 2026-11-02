@@ -1,0 +1,34 @@
+{
+  "schema": "exact-named-axiom-audit-v1",
+  "source_role": "primary",
+  "verified_source_path": "verification/faltings-rr-20261023-delta07/isolated/5da74f85bff30af6/FaltingsRRVerticalSignedStep.lean",
+  "verified_source_sha256": "5da74f85bff30af663e1ccca0c1c35d8ee6adcbf515aca506fe17d9f9e0900e5",
+  "published_source_sha256": "5da74f85bff30af663e1ccca0c1c35d8ee6adcbf515aca506fe17d9f9e0900e5",
+  "status": "PRINTED_NAMED_AUDIT_RESULTS_VERIFIED_STANDARD_ONLY",
+  "named_results": [
+    {
+      "receipt_id": "actual531_vertical_signed_numerical_increment",
+      "receipt_role": "primary",
+      "audit_source_sha256": "5da74f85bff30af663e1ccca0c1c35d8ee6adcbf515aca506fe17d9f9e0900e5",
+      "compiled_log_sha256": "c8b96a7fd4dc875609bd017a7599478910e9569127eae0fc08dd2d7a92f548c8",
+      "declaration": "ArithCoh.Faltings.RiemannRochConstruction.actualRRVerticalSignedPacket_increment",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "exact_output": "ArithCoh.Faltings.RiemannRochConstruction.actualRRVerticalSignedPacket_increment: [propext,\n Quot.sound,\n Classical.choice]",
+      "output_format": "Lean.collectAxioms named output; guard permits standard axioms only."
+    }
+  ],
+  "claim_limit": "Only the printed named declarations are audited. Whole-file exit zero and a no-placeholder source scan are not a blanket named/transitive axiom audit. Absence is disclosed, not converted into an audit claim.",
+  "separate_audit_relation": null,
+  "separate_audits_attached_to_this_primary": [
+    {
+      "audit_source_sha256": "163073631f36d5f2662c6022f3ea7b06ddc464d48826a555b6877cda0cc09a73",
+      "primary_source_sha256": "5da74f85bff30af663e1ccca0c1c35d8ee6adcbf515aca506fe17d9f9e0900e5",
+      "primary_module": "FaltingsRRVerticalSignedStep",
+      "imported_primary_artifact_sha256": "36ed0af7aae21ac52b0ce8f5f76ef7816869ce82d7c008ce22fe40043c685d7b"
+    }
+  ]
+}

@@ -1,0 +1,197 @@
+{
+  "schema": "faltings-exact-compiled-original-and-comment-successor-v2",
+  "module": "FaltingsRRVerticalPrimeSectionCycle",
+  "source_role": "primary",
+  "primary_source_path": "verification/faltings-rr-20261023-delta07/isolated/0c881a9751430d64/FaltingsRRVerticalPrimeSectionCycle.lean",
+  "primary_source_sha256": "3c8c0cd57a9b66ef168a4f885c5f66c247e2c751aedcacd5b321c4845751d9be",
+  "compiled_original_source_sha256": "0c881a9751430d6486dadfc24ea044b106be96d1c0813c3fc036e7ed26953a95",
+  "source_bytes": 17531,
+  "compiled_original_source_bytes": 17557,
+  "source_bytes_unchanged": false,
+  "published_source_was_itself_compiled": false,
+  "published_source_compilation_status": "COMMENT_ONLY_SUCCESSOR_NOT_RECOMPILED",
+  "acceptance_scope": "selected_checked_owner_at_cutoff_individual_build_only",
+  "work_kind": "checked_faltings_application_or_explicit_proved_prefix",
+  "compiled_original_baseline_source_exactly_identical": false,
+  "scope_reason": "Exact350: specialize support_ker to Set membership by congrArg; bind the existing over-component square to original e/a and use Iso.inv_comp_eq. Same actual section, cycle, and algebra maps; no new geometry or assumption.",
+  "source_token_scan": "No active sorry, admit, sorryAx or custom axiom declaration outside comments/literals. Every included accepted log is free of sorryAx, compiler errors and error-recovery markers.",
+  "validation_scope": "Complete exact original file compiled individually with Lean 4.28.0 in its recorded import graph. This packet is a set of versioned checked snapshots, not a single jointly rebuilt library or final RR theorem.",
+  "checks": [
+    {
+      "evidence_role": "terminal_whole_file_execution",
+      "receipt_role": "primary",
+      "receipt_id": "actual354_vertical_prime_cycle_equalities",
+      "receipt_status": "ACCEPTED_SOURCE",
+      "exit_code": 0,
+      "started_utc": "2026-10-23T05:26:57.610173+00:00",
+      "finished_utc": "2026-10-23T05:27:55.480816+00:00",
+      "elapsed_seconds": 57.87,
+      "verified_source_path": "verification/faltings-rr-20261023-delta07/isolated/0c881a9751430d64/FaltingsRRVerticalPrimeSectionCycle.lean",
+      "verified_source_sha256": "0c881a9751430d6486dadfc24ea044b106be96d1c0813c3fc036e7ed26953a95",
+      "verified_source_path_relation": "Published path is a comment-only successor. Reversing the adjacent diff reconstructs the verified compiled-original hash; changed published bytes were not compiled.",
+      "published_source_sha256": "3c8c0cd57a9b66ef168a4f885c5f66c247e2c751aedcacd5b321c4845751d9be",
+      "compiled_original_matches_receipt": true,
+      "published_bytes_match_receipt": false,
+      "receipt_path": "verification/faltings-rr-20261023-delta07/isolated/0c881a9751430d64/evidence/00-actual354_vertical_prime_cycle_equalities.terminal-receipt.portable.json",
+      "raw_receipt_sha256": "c40c4fd68526ae925498e95d95d65cb0486882ab9d50f887d5c9b199bf3e89f7",
+      "portable_receipt_sha256": "6cffea9afb5fda8fff9db777a86e272dc5821e2dbc82b65d33cc4d56909117a8",
+      "compiler_log_path": "verification/faltings-rr-20261023-delta07/isolated/0c881a9751430d64/evidence/00-actual354_vertical_prime_cycle_equalities.compiler.portable.log",
+      "raw_compiler_log_sha256": "56c8b9c3e242426c4b756e37d135086f0b2009cd74dedef180fb86fcf7e5583d",
+      "portable_compiler_log_sha256": "56c8b9c3e242426c4b756e37d135086f0b2009cd74dedef180fb86fcf7e5583d",
+      "portability_transform": "Only internal path prefixes are replaced by descriptive source/workspace identifiers in public evidence. Raw evidence is retained locally with the original hashes.",
+      "recorded_outputs_not_uploaded": [
+        {
+          "sha256": "5bc967e7b6b7dfd970b6ffe9fa0a3d5c02585ee157dcedaf5ad76455ff749ba3",
+          "bytes": 1400632
+        }
+      ],
+      "recorded_import_bindings": [
+        {
+          "module": "FaltingsRRActualPositiveSectionZeroIdeal",
+          "artifact_sha256": "7823da49ac31ccd317bf892586a78d5285c39488f884392ab9fd2ded142e8229",
+          "source_sha256": "4d56b23673dbd4cdf7ba5f13e6e42d69e2ca9e9f400212c210a7ccec2871340c",
+          "receipt_id": null,
+          "binding": "ACCEPTED_EXACT_RECEIPT"
+        },
+        {
+          "module": "FaltingsRRVerticalNativeSectionDegree",
+          "artifact_sha256": "472e486cd648d37d0ca49518ca14794a797fbbb00ece407212c4efc00738dcdf",
+          "source_sha256": "5607e67806b3abec5eee3ef1e9678d68364026444ee7aa85d1c769f6a3157dd4",
+          "receipt_id": "actual135_vertical_native_section_degree",
+          "binding": "ACCEPTED_EXACT_RECEIPT"
+        },
+        {
+          "module": "FaltingsRRVerticalNativeDegreeWord",
+          "artifact_sha256": "6f965142c5ce088b20f5d4cd64825ef15991f8f5a16b8ef7f8412112479196f7",
+          "source_sha256": "b0516ec178ecf98ec626dfea93375592e92a24e77a42a5f0ba406b39d459c98b",
+          "receipt_id": "actual140_vertical_native_word_explicit",
+          "binding": "ACCEPTED_EXACT_RECEIPT"
+        },
+        {
+          "module": "FaltingsRRVerticalPrimeCycleFinite",
+          "artifact_sha256": "5d065fd79b43eb06a50a723e8a7f615380dc71d41afada6bad7ea194b3ddc67d",
+          "source_sha256": "16244d2fdd88c8571e16e1cbcad50e64d9a8d7e5dbf1cb56c548df6c3bc5c981",
+          "receipt_id": null,
+          "binding": "ACCEPTED_EXACT_RECEIPT"
+        },
+        {
+          "module": "RequestProject.ClosedImmersion.PushforwardSectionsCore",
+          "artifact_sha256": "92efa91c8fac6d985c6d36b1ed4fd4420bfb76f068d751c3329bf0e204f50442",
+          "source_sha256": null,
+          "receipt_id": null,
+          "binding": "EXISTING_DONOR_OR_LIBRARY_ARTIFACT_UNCHANGED"
+        }
+      ],
+      "named_axiom_results": [
+        {
+          "declaration": "ArithCoh.Faltings.RiemannRochConstruction.actualRRDistinctPrime_not_specializes",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "exact_output": "'ArithCoh.Faltings.RiemannRochConstruction.actualRRDistinctPrime_not_specializes' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+        },
+        {
+          "declaration": "ArithCoh.Faltings.RiemannRochConstruction.actualRRNativePrimeCanonicalSection_ne_zero",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "exact_output": "'ArithCoh.Faltings.RiemannRochConstruction.actualRRNativePrimeCanonicalSection_ne_zero' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+        },
+        {
+          "declaration": "ArithCoh.Faltings.RiemannRochConstruction.actualRRNativePrimeSectionZeroCycleIso",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "exact_output": "'ArithCoh.Faltings.RiemannRochConstruction.actualRRNativePrimeSectionZeroCycleIso' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+        },
+        {
+          "declaration": "ArithCoh.Faltings.RiemannRochConstruction.actualRRNativePrimeSectionZeroCycleIso_overComponent",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "exact_output": "'ArithCoh.Faltings.RiemannRochConstruction.actualRRNativePrimeSectionZeroCycleIso_overComponent' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+        },
+        {
+          "declaration": "ArithCoh.Faltings.RiemannRochConstruction.actualRRNativePrimeSectionZero_coordinateEquiv",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "exact_output": "'ArithCoh.Faltings.RiemannRochConstruction.actualRRNativePrimeSectionZero_coordinateEquiv' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+        },
+        {
+          "declaration": "ArithCoh.Faltings.RiemannRochConstruction.actualRRNativePrimeRestrictionDegree_cycle",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "exact_output": "'ArithCoh.Faltings.RiemannRochConstruction.actualRRNativePrimeRestrictionDegree_cycle' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+        },
+        {
+          "declaration": "ArithCoh.Faltings.RiemannRochConstruction.actualRRNativePrimeRestrictionDegree_coordinate",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "exact_output": "'ArithCoh.Faltings.RiemannRochConstruction.actualRRNativePrimeRestrictionDegree_coordinate' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+        }
+      ],
+      "receipt_plan_rule": "Any PREPARED_NOT_RUN, pending dependency, source-only or execution-gate fields copied from job plans inside this actual terminal receipt are historical input metadata. Only this receipt terminal status, exit code, exact source/log hashes and completed output records establish acceptance."
+    }
+  ],
+  "named_audit_path": "verification/faltings-rr-20261023-delta07/isolated/0c881a9751430d64/NAMED_AXIOM_AUDIT.json",
+  "named_audit_sha256": "ceac63e6b9297fc3e8fdecee41dd3a619381dc7c1461b5cc7ec23402eec6ac66",
+  "named_audit_scope": "Only the printed named declarations are audited. Whole-file exit zero and a no-placeholder source scan are not a blanket named/transitive axiom audit. Absence is disclosed, not converted into an audit claim.",
+  "separate_audit_relation": null,
+  "separate_named_audit_sources": [],
+  "comment_only_cleanup": {
+    "source_path": "verification/faltings-rr-20261023-delta07/isolated/0c881a9751430d64/FaltingsRRVerticalPrimeSectionCycle.lean",
+    "compiled_original_source_sha256": "0c881a9751430d6486dadfc24ea044b106be96d1c0813c3fc036e7ed26953a95",
+    "published_source_sha256": "3c8c0cd57a9b66ef168a4f885c5f66c247e2c751aedcacd5b321c4845751d9be",
+    "comment_status_cleanup_applied": true,
+    "published_source_was_itself_compiled": false,
+    "compiled_original_preserved_locally": true,
+    "exact_original_reconstructible_by_reversing_diff": true,
+    "comment_only_diff_path": "verification/faltings-rr-20261023-delta07/isolated/0c881a9751430d64/COMMENT_ONLY_STATUS_REMOVAL.diff",
+    "comment_only_diff_sha256": "508f26e388d353fa5cfddfc6ca85ebfd431a39cafb247b26b074cd6919635fc4",
+    "obsolete_status_passages_removed": 1,
+    "proof_tokens_changed": false,
+    "mathematical_scope_comments_preserved": true,
+    "lexical_lean_token_equivalence": {
+      "verified": true,
+      "noncomment_segments_byte_identical": true,
+      "literal_tokens_byte_identical": true,
+      "compiled_original_code_stream_sha256": "7521812ba7be66f3617d6ed3e78fee3132d9dc829dff812fa4e2f47532f89921",
+      "published_code_stream_sha256": "7521812ba7be66f3617d6ed3e78fee3132d9dc829dff812fa4e2f47532f89921",
+      "method": "Reused Lean-aware nested block/line comment scanner with strings, raw strings, character literals and quoted identifiers protected. Full non-comment segments and comment-replaced code byte stream are identical. Lexical evidence only, not a compiler run."
+    },
+    "comment_changes": [
+      {
+        "original_line": 7,
+        "before_comment_sha256": "beca185ddab299c5b8ea6a3adc74bb4890d75a390bbe63faaa4838091820a9ca",
+        "after_comment_sha256": "3ff57c3c041ca69147058b066c914f2781160c86c8cbbd7756d7d8f846b19769",
+        "before_comment": "/-! SOURCE ONLY / UNCOMPILED. The actual restricted positive singleton\nsection is nonzero for distinct original primes. Its native zero scheme is\nthe original native p-by-q cycle, over the native component, and its\nindependently defined native degree is that cycle's coordinate dimension.\nThe local-length/cardinality readback is deliberately not repeated here. -/",
+        "after_comment": "/-! The actual restricted positive singleton\nsection is nonzero for distinct original primes. Its native zero scheme is\nthe original native p-by-q cycle, over the native component, and its\nindependently defined native degree is that cycle's coordinate dimension.\nThe local-length/cardinality readback is deliberately not repeated here. -/"
+      }
+    ]
+  },
+  "no_new_compiler_run_performed": true,
+  "not_claimed": [
+    "whole final RR theorem",
+    "complete horizontal geometric increment",
+    "complete vertical geometric increment",
+    "one joint build of all historical snapshots",
+    "every checked dependency is new mathematics"
+  ]
+}

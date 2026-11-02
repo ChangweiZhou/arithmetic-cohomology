@@ -1,0 +1,920 @@
+{
+  "excluded_diagnostic_source_hashes": [
+    "04ab66e21dfa89d0cb18e9b1e1ba83ae83e43ce513270bc414bf4f6b1167b967",
+    "0761b2d306ae8976d6c9b54b59eb0ac9254f9b75a0935acbdc807a9cac359866",
+    "2103e72928b475cb9247e2e823976fd29a6174c6b881094b4c71afc8aba9dbe5",
+    "29c191689119868c7d178624712c5e7d1a574e11039e6fe2731b9a5e8f7525fa",
+    "2f88836dc4a35773396cb4e4241030ccbf05746537192b674a89c1485be7ebe1",
+    "5c829b00b943a9ca9589686d901f50c7536e477e63a3bc4f64aeac531ef2d284",
+    "68b8ed549769db2eba99b1e26b33e63b1e09552863f3815407cfc83efd71c695",
+    "7311ebd33a02aa033616a67268a9cab1bd0b1c0b6ac8a5b15833833466a82b91",
+    "7554019ad24f7bc415b65643676a4185994ffd9b3b1c244efff1fa720d64d2e9",
+    "77e1c6f3e3dbf54dbecf435744250216058e8d19e9a17b46b0e0ac70150f5714",
+    "8356cb308e04f15aa00cf389be6cd009b4b1db93dec809faa8cffbe606c97d8b",
+    "a68d81b15f210552355f151f2602ec4c017696008f3ed176ca265aeae7f20951",
+    "acec053b65a52aed4b91c2ba4802a0887dbd5f2d5c19de665724ac1f9dce30ab",
+    "c00821cb27b8aa0583ba9330a437e5d883b4d9736e85f915063f0e2a30d22dde",
+    "c8d35f76ebfbd5651b3c687b0e3dc4a5bf8958cba2846c37cc6c9061482a3fb6",
+    "df61e0c0cb585433b7b9e0b3412c829fd376c4aa010fffa39ce1f4b1bbd9ab52",
+    "e391519d45b445bb721f0f324c62a65d2db2decabd0b62934dff925fecd5ecac",
+    "e8154edcc725c5f97789cb7ea6de44002ecb745439b2592fe5e8d30a31a41922",
+    "ef97758816a13d3ca3d837581482c5ad1588e90a36d280f5d9f7a36eb05fcc03",
+    "f84656b4dbdd5253632932f518cfe2119c1527861a759ea50e17aed91c04d61b"
+  ],
+  "included_receipt_count": 199,
+  "accepted_receipts_traversed": 756,
+  "excluded_diagnostic_dependencies_found": [],
+  "first_party_historical_imports_outside_this_receipt_ledger": [
+    {
+      "module": "FaltingsActualNativeSignedEuler",
+      "artifact_sha256": "f8373e013005f2e36c8d577bbe7e2db998afbb7b5165497182610ac2969c5e47"
+    },
+    {
+      "module": "FaltingsDirectSingleApply",
+      "artifact_sha256": "7b8b9bc5a5d7e54ba8d9a9f632d811f9318ffe5f58b5a2b099e3ff7fc0a5bc8b"
+    },
+    {
+      "module": "FaltingsImageDensityFrames",
+      "artifact_sha256": "e5551c01cdd937c07e29ae0620852a18a400d0444b7af0677c539a6c3e2d2bda"
+    },
+    {
+      "module": "FaltingsImageRowBaseChange",
+      "artifact_sha256": "b4251aca2fe49539099704e1420d235470c599f72079b4836746c64612e54067"
+    },
+    {
+      "module": "FaltingsOrderedCohomologicalDeterminantFibre",
+      "artifact_sha256": "bc1936981e84d3a0976971b13a846dcd4f7cc4925cdfdfb4e6f4d7c4a6885fbb"
+    },
+    {
+      "module": "FaltingsOriginalArithmeticInsertionRepresentative",
+      "artifact_sha256": "4dd255d0ab165b0f0b062ec993f1c456cb7bab774d1abfbccbf52f92dd9d3b20"
+    },
+    {
+      "module": "FaltingsOriginalArithmeticPushforwardCut",
+      "artifact_sha256": "9d9b6708bc378b1204e874cdb4331ea1ec7ef894b55d01162380ad387ad3cd98"
+    },
+    {
+      "module": "FaltingsOriginalArithmeticTorsionFinite",
+      "artifact_sha256": "caa6cce2470a8e3aa4ea64692f2fcf419f2b2572d17d9e85550edaed0bfe492d"
+    },
+    {
+      "module": "FaltingsOriginalCoefficientHomNaturality",
+      "artifact_sha256": "562546a1082753495d6fd6c48ddeeae652e346daa8450592f30f11dd40bd90b5"
+    },
+    {
+      "module": "FaltingsOriginalCompleteArithmeticH1Readback",
+      "artifact_sha256": "6cd3c0e9490475e47a0736d13ad3e6600eeaad004b810cd755e30a2e3929a577"
+    },
+    {
+      "module": "FaltingsOriginalCompleteEmbeddingCycleReadback",
+      "artifact_sha256": "312f34ef8dd1c9c66fc846681069c47bdbd4b35f9ed300e387aa587c1551ee5d"
+    },
+    {
+      "module": "FaltingsOriginalConnectingDirectRow",
+      "artifact_sha256": "b4d8fcc7636dc7ac0bc4c3e8006376f549683c080a8f0d32dcf5065116acc4b5"
+    },
+    {
+      "module": "FaltingsOriginalConnectingIsoTransport",
+      "artifact_sha256": "c03b0c6403c930f1168e3cd1b9e243326cce6d4f5ef8bacf45bc4298334c244d"
+    },
+    {
+      "module": "FaltingsOriginalImageGeneratorCongruence",
+      "artifact_sha256": "fc990e3a775b112d952651b749c706917e2de2f64f1f6b09111e126f1837ffe8"
+    },
+    {
+      "module": "FaltingsOriginalImageGenericRows",
+      "artifact_sha256": "740512bebe1c762411e5f2e71d687b21f12f4baef486c3427ded678f72bccf63"
+    },
+    {
+      "module": "FaltingsOriginalPositiveTensorLifts",
+      "artifact_sha256": "eda5b25c79d99cb96fa727cc88f46cfdff724bce4b18030567ea26d6f5094dd7"
+    },
+    {
+      "module": "FaltingsOriginalReceivingAugmented",
+      "artifact_sha256": "e4302b27d6205948e3ff9f1b8d72e8bdab3e24dc5c9bea18f17cb1fbe6d430b7"
+    },
+    {
+      "module": "FaltingsOriginalReceivingQuotientH0",
+      "artifact_sha256": "50b4f8515b8692068dc02256150118c7837ee774edbfce0a4160150e17e86260"
+    },
+    {
+      "module": "FaltingsOriginalReceivingRectangleClass",
+      "artifact_sha256": "8fcb9c272c122f352fd17c416e024c90a27575f9c742da1ed7674564d74a8eac"
+    },
+    {
+      "module": "FaltingsPrimeHorizontalOrderedKernel",
+      "artifact_sha256": "4a915cc9eb5b84286d5ae7f9751cbc6f8ca43beef5cf87dab1b8e9ef5ff8704c"
+    },
+    {
+      "module": "FaltingsPrimeHorizontalOrderedKernelIso",
+      "artifact_sha256": "237873b2f63452650770fe5a6a34bde703cc3dab3cf90441e7cb1ccd5d7fcb2c"
+    },
+    {
+      "module": "FaltingsPrimeHorizontalSupportAttachment",
+      "artifact_sha256": "e2af55c592eecb27fd0b1cbb5c947906b26fa3caee4c2b9ece7a770fd176bbf2"
+    },
+    {
+      "module": "FaltingsRRActualDistinctPrimeMeeting",
+      "artifact_sha256": "cb3ab581c9f5727f0ea13280bc95685e98276e97e3ca8a1defe93addb0c93332"
+    },
+    {
+      "module": "FaltingsRRActualDistinctPrimeReadback",
+      "artifact_sha256": "1d3070a6b31c1619608163baeea463b5342cfb9995e048c665de5a4e445a65a8"
+    },
+    {
+      "module": "FaltingsRRActualHorizontalArithmeticAwayGreen",
+      "artifact_sha256": "d58f6ffae5c92ff42f0e6cf0ac159bcca4860d0a5d0f1d5da23f92cf7e5fb395"
+    },
+    {
+      "module": "FaltingsRRActualHorizontalChartAvailability",
+      "artifact_sha256": "55e92472fdc6b96dd9a555a96d863d05ddb50b33da787c863688d9dcebf38d3d"
+    },
+    {
+      "module": "FaltingsRRActualHorizontalGreenUnit",
+      "artifact_sha256": "faa809edfc1218d53eb765a73a558535775cb0516dc8b1c3169dbf0429e21ccf"
+    },
+    {
+      "module": "FaltingsRRActualInsertionArithmeticCech",
+      "artifact_sha256": "61d70e416afac45864ffcaf6f1e79db30abeb709bdd8d36cefc3d9f2b1042776"
+    },
+    {
+      "module": "FaltingsRRActualInsertionDirectNaturality",
+      "artifact_sha256": "e2b80d7654fdf777171fa9837aa9327b371efd936c731f04e7761f56808ff186"
+    },
+    {
+      "module": "FaltingsRRActualInsertionEmbeddingCech",
+      "artifact_sha256": "bb64c06c819d5bca4dfbf4956e02cc99e243b0ec414b4e93c9991f89c11f4fc2"
+    },
+    {
+      "module": "FaltingsRRActualInsertionRectangleCech",
+      "artifact_sha256": "e8cc9f57763e322e1616064644c5e6f9609dbb9f887d37f026b62ee7187c6ebd"
+    },
+    {
+      "module": "FaltingsRRActualIntersectionDonorPrefix",
+      "artifact_sha256": "3f0608a24c0fbac87da4a1b957816a305a57a174c38f6e4c873ded1375d28771"
+    },
+    {
+      "module": "FaltingsRRActualNativeDivisorDegree",
+      "artifact_sha256": "800153f43475ead0abd517039a2c9cdacea3b16ccd9fa493e29a834068e8ac6f"
+    },
+    {
+      "module": "FaltingsRRActualPrimeInverseEvaluation",
+      "artifact_sha256": "ce30bc8d3354d2151f3da0fb53c53ce0105cf2a604a51d7da9536ae9a62f2276"
+    },
+    {
+      "module": "FaltingsRRActualPrimePositiveCancellation",
+      "artifact_sha256": "1c73a358f687264064c0d4ae1a72848aa545c3662d676c0d4972e6a7e2774ff4"
+    },
+    {
+      "module": "FaltingsRRActualSignedFibreTensorMaps",
+      "artifact_sha256": "124c5458b3b35f2733fc1a46c9ae6a3ba37e10539ddcaa9a6196495c3d9331e4"
+    },
+    {
+      "module": "FaltingsRRActualVerticalFoldHead",
+      "artifact_sha256": "a7e782172e7f9bd58ea4c0017b8e4ab4828ac3a13455ef475cc668922da39870"
+    },
+    {
+      "module": "FaltingsRRActualVerticalGeometricDegree",
+      "artifact_sha256": "3cb38d5c5aa5ba78112af483ed16f7935da925b20b83a40e7f3e7219fcf5bbb4"
+    },
+    {
+      "module": "FaltingsRRActualVerticalSignedFactors",
+      "artifact_sha256": "835b938a108f2c3c354b773977e0a1593d6884a42bba88bb423c67f6a2be73a9"
+    },
+    {
+      "module": "FaltingsRRCanonicalDualInsertionRow",
+      "artifact_sha256": "6e943ac9c31a036487fa9b44651cd3f861362142ba108177a3c12b384f6b69ff"
+    },
+    {
+      "module": "FaltingsRROriginalCechNaturality",
+      "artifact_sha256": "ec9869e85eaf2890872117e7306680aeca6c8b4cf55ee5fbb04781ff6856dae6"
+    },
+    {
+      "module": "FaltingsRROriginalQuotientH0Construction07Check",
+      "artifact_sha256": "2a47e68e6a0e943366f5a078623a53e1fbee3ad7a06fdc5547b1b5f8b778bf98"
+    },
+    {
+      "module": "FaltingsRROriginalQuotientH0TmulOriginal07Check",
+      "artifact_sha256": "b67b6ccc2ba26551ba873ff24b5b9b43a468b8e99ab4f8b8aa99f855d1d3ed69"
+    },
+    {
+      "module": "FaltingsRROriginalQuotientRowMorphism",
+      "artifact_sha256": "a00dc1e87edbdd057236b4936a4eaac1a36129b5635b55213ccb95552d86550d"
+    },
+    {
+      "module": "FaltingsRRSheafCechComplexCompatibility",
+      "artifact_sha256": "90cde52595c9b197b301e283641b47bb6661a58f168a7d1d3600030c7dcf4e8c"
+    },
+    {
+      "module": "FaltingsRRSystemComplexMapCompatibility",
+      "artifact_sha256": "84ffe909a37e873d8939d96757d8b2a0b7153801a17c9020dcfdff430e17f612"
+    },
+    {
+      "module": "FaltingsRRVerticalFiniteIndex",
+      "artifact_sha256": "b05130a104f66f350001a5c51170fbe522f6e97b21068045129e7726dae3ce63"
+    },
+    {
+      "module": "FaltingsRRVerticalLiteralRowFirstApplication",
+      "artifact_sha256": "f3af74702f596f3195b25fabc85588336b3bdd5b7348f2ddcfd75696085a04fe"
+    },
+    {
+      "module": "FaltingsRRVerticalNativeFixedIdeal",
+      "artifact_sha256": "4f911be537488ad994833e681a68ebcfd42ce931f252db281d2b8cee4d90bf4e"
+    },
+    {
+      "module": "FaltingsRRVerticalNativeFixedIdealInclusion",
+      "artifact_sha256": "96592d89e90edea69f932d22891b7a0b24aa1de94f15aaee9c42770af98a74a7"
+    },
+    {
+      "module": "FaltingsRRVerticalNativeGeneratorEvaluation",
+      "artifact_sha256": "796067c4d03bac5821899565dfe8bc35a259d9794b81c6bec9c949a6e6dba666"
+    },
+    {
+      "module": "FaltingsRRVerticalNativeInverseCoordinates",
+      "artifact_sha256": "18e12c335458eedee82151ec9fc9e22984057d905331db0d1b36c4d9b5152ce0"
+    },
+    {
+      "module": "FaltingsRRVerticalNativeInverseEvaluationOnly",
+      "artifact_sha256": "7d033ef5fb2bacc4cd85ce6ee5386dadef274f2e852f03e7c0ad119440b76c18"
+    },
+    {
+      "module": "FaltingsRRVerticalNativeInverseIso",
+      "artifact_sha256": "c7003084dbaa3910493a58860a33e993678e44944c724ae7a8d5c850714d5d2d"
+    },
+    {
+      "module": "FaltingsRRVerticalNativeInversePairing",
+      "artifact_sha256": "3617949bf22e6618458119c0102f3b74b973dd46b54af9c3f6f6affdc4ccf034"
+    },
+    {
+      "module": "FaltingsRRVerticalNativeOriginalRowFrame",
+      "artifact_sha256": "2ca698e809b381e98061169f50b9cf582501a392b2c49dc997c0902b22726b77"
+    },
+    {
+      "module": "FaltingsRRVerticalNativePositiveTwistIso",
+      "artifact_sha256": "bf5a0eceb76de3c7e350f2cf4640fd148e75d609d377a88981fc54cefeb68e44"
+    },
+    {
+      "module": "FaltingsRRVerticalNativeSameFrameInverse",
+      "artifact_sha256": "b8f31bcd172a4db0eeca7f6e28bd37ddfb40071ebd411e49fb22560d10be9048"
+    },
+    {
+      "module": "FaltingsRRVerticalNativeTensorGenerator",
+      "artifact_sha256": "7f5719939bf2cfd94d980dd6931f76a96cd37d9bfff42ec075bd94036c58fb3a"
+    },
+    {
+      "module": "FaltingsRelativeCechComplexCompatibility",
+      "artifact_sha256": "3e33d3837af794fa7327d143b2e6b55327d5cd10a49d214f7ce4d3f7c8e7ee6c"
+    },
+    {
+      "module": "FaltingsRelativeConcentratedTermsCompatibility",
+      "artifact_sha256": "1787071ed2df62b5c144fe78352b0252c589564e8e742e3601878c6d4f155660"
+    },
+    {
+      "module": "FaltingsRiemannRochBaseChange",
+      "artifact_sha256": "a43203b5f92b428bc7e0121c5343d599130e6d1b974329320c83033998ce4e3e"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreGreenReciprocity",
+      "artifact_sha256": "a882e820fe5e7b76dfac6f0a6093ae161db2ecb70ef65f706c60d22f04daec23"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexLineCohomologyFinite",
+      "artifact_sha256": "bf6114b19b66e47b35a4957068e9a19880fad8749b07c0e9ce09a0986a2201ec"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexPointInsertion.ActualDoubleDownNorm",
+      "artifact_sha256": "9b2edfeac47bfbaebacc6d8bb1403f4484918fe109d53c25e8df0b835d779e81"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexPointInsertion.ActualOffSupportTensorMetric",
+      "artifact_sha256": "35956edf0676bcaaa364ef19446fc3f97c5460b02a8c03105daaf348401cca8a"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexPointInsertion.ActualSwapCohomology",
+      "artifact_sha256": "1796302f104bbeea53f8341efbea2643ce66e7b401663d9bdb5ed350d78dc59c"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexPointInsertion.ComplexPointNormTransport",
+      "artifact_sha256": "922ddb1bfbf6216a26d4286f1ec0db4aa2503d14a6da34919bd54b439c3aeb33"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexPointInsertion.ExteriorFiveTermNaturality",
+      "artifact_sha256": "3f08d0e0f817fa163a1bbd81d959adfeafb550c60c85886569384ab7fa5f8bbb"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexPointInsertion.ExteriorTransportNormalization",
+      "artifact_sha256": "591ae7de0ea11d884c2b31744fd22cfbe759be9b81019232a428b3da110687c9"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexPointInsertion.SequenceInsertionNaturality",
+      "artifact_sha256": "f325363aa7678d453b7aab68eedc4af7193ffd8bb6a5ea6d3ccc4acfc48c610b"
+    },
+    {
+      "module": "RequestProject.Archimedean.OriginalTensorPullbackNormalization",
+      "artifact_sha256": "870c4ba9758b58384bed4c821a4273aa3d79f5bd8991cd8bb2da2e8d6bf1d92c"
+    },
+    {
+      "module": "RequestProject.Archimedean.RankOneTildeTensorNormalization",
+      "artifact_sha256": "a2ceab57b6e19b445138e9fd5ae441687d9eb4282b12e608b0d62526c4dafe12"
+    },
+    {
+      "module": "RequestProject.Archimedean.ThetaFamily.OriginalFramedPullback",
+      "artifact_sha256": "a9c93ee2f50bb5b745acb645976e80f480fea7806e7f79486214720791a226c6"
+    },
+    {
+      "module": "RequestProject.Arith.ProjectiveRangeLiftingCore",
+      "artifact_sha256": "46a2a4877ed0073295e8a3200973fd00425c5f80edc42c442577b23173f979df"
+    },
+    {
+      "module": "RequestProject.Arith.TwoTermQuasiIsoCore",
+      "artifact_sha256": "44ee3e02c76a98e8c9f7d2fcf23c22fd684904b85e17d05f5470c05a7abba27a"
+    },
+    {
+      "module": "RequestProject.BaseLinear.CechNaturality",
+      "artifact_sha256": "f0f56b8c88cf2dd637406370831bbe42bc1704e71f9fc63a8a6d5d99ec55e5b8"
+    },
+    {
+      "module": "RequestProject.BaseLinear.OKModel",
+      "artifact_sha256": "c76555f504094fc655e393a1ef4c725ccb85483065b14d543b04673d6e179285"
+    },
+    {
+      "module": "RequestProject.BaseLinear.ProjectiveModel",
+      "artifact_sha256": "b8efec35baae3677637a62c6a89d6e3cc75ab8d43901600981283fc3766e940d"
+    },
+    {
+      "module": "RequestProject.BaseLinear.SchemeAction",
+      "artifact_sha256": "91f457d7d8eddbf6e292dc3129c3a1eed5649c0a21f0379c6ad70aa601326125"
+    },
+    {
+      "module": "RequestProject.BaseLinear.SchemeActionCore",
+      "artifact_sha256": "3503f6b048131283cc549f19fcacb001165e37ff7e499d0c7b68e5a85ba9093d"
+    },
+    {
+      "module": "RequestProject.BaseLinear.SheafAction",
+      "artifact_sha256": "f3b55e128b34fc3646ca88cb27bd755b899fbd5f93c695c1866a54de5d7926fe"
+    },
+    {
+      "module": "RequestProject.ClosedImmersion.AffineBaseChange",
+      "artifact_sha256": "a08868948dfe72e692de2064a74b2a95ada1c443481dbcd72c9b9c4ef3a4c29d"
+    },
+    {
+      "module": "RequestProject.ClosedImmersion.AffineLineBundleCore",
+      "artifact_sha256": "a7ae9ac0ec915706a002a9751ff20612781edb1a9ef996da2403ccbb9e6ba6d1"
+    },
+    {
+      "module": "RequestProject.ClosedImmersion.AffineLocalization",
+      "artifact_sha256": "a838bfc55dad0883cc74b8bbd993bb713ed7ffd5db89b309e5e43d86fe3978b7"
+    },
+    {
+      "module": "RequestProject.ClosedImmersion.AffineOpenSectionsCore",
+      "artifact_sha256": "acd61342cffd7a092baf00e15bc2a4dc8a2dbdb4d47ce3689e8b9da03609cc6e"
+    },
+    {
+      "module": "RequestProject.ClosedImmersion.AffinePushforward",
+      "artifact_sha256": "2cffc94912c5619b3bed2cd9d17bc8ef1133750c8c8f82736c585d19394a694a"
+    },
+    {
+      "module": "RequestProject.ClosedImmersion.AffineQuasicoherent",
+      "artifact_sha256": "d65e0d519041b291f8b021bd14d75415248e904dbd481b4d110ea559a93d9377"
+    },
+    {
+      "module": "RequestProject.ClosedImmersion.ClosedImmersionPushforwardQuasicoherentCore",
+      "artifact_sha256": "18714aa10e4cfe31928b119f16171ff2a0c24ee1053529f3c45b9cb34c007639"
+    },
+    {
+      "module": "RequestProject.ClosedImmersion.CoherenceDescent",
+      "artifact_sha256": "581432b6adc0dac4248b36c2ebe579ea97b5054e7c220e6e832b76980f2f70f9"
+    },
+    {
+      "module": "RequestProject.ClosedImmersion.DerivedTransport",
+      "artifact_sha256": "f4464b39a43d98dd7675ee1cebf18f54df6f38fe08f3cecc8d1afafa77d687bb"
+    },
+    {
+      "module": "RequestProject.ClosedImmersion.FiniteLineBundleAtlasCore",
+      "artifact_sha256": "506e4226584e5e76343b3aab5d996e76ce1377641d6ef512d23c0d281d940e31"
+    },
+    {
+      "module": "RequestProject.ClosedImmersion.FinitePresentation",
+      "artifact_sha256": "30f40ca890c2da76eb0975e043cc45c91e8f00045fe73ebb207d187b16c3595b"
+    },
+    {
+      "module": "RequestProject.ClosedImmersion.LineBundleCoherenceCore",
+      "artifact_sha256": "8beab9c66e1ef73f09533d81a7694aa72236cfe78caeb83f068b420544847c57"
+    },
+    {
+      "module": "RequestProject.ClosedImmersion.LineChartModulesCore",
+      "artifact_sha256": "5edf3180b77d8484420383b5ffbb3196d4b0e07923fd715190dccea2e255f15e"
+    },
+    {
+      "module": "RequestProject.ClosedImmersion.LinePushforwardFinitePresentationCore",
+      "artifact_sha256": "6b575d0a7413e25d2badc73ab74ff071ee79bb113044e143336eae8b7c1ef9fd"
+    },
+    {
+      "module": "RequestProject.ClosedImmersion.OpenRestriction",
+      "artifact_sha256": "3fdbbda3832eeddb1051ae434e7132dde94d76bb60a62e342815e869bedc7e95"
+    },
+    {
+      "module": "RequestProject.ClosedImmersion.ProjectiveLinePushforwardCore",
+      "artifact_sha256": "3d5cf65c8469d34a79f88da8704293a40d767279abf3690130819408478b87cc"
+    },
+    {
+      "module": "RequestProject.ClosedImmersion.PushforwardSectionsCore",
+      "artifact_sha256": "92efa91c8fac6d985c6d36b1ed4fd4420bfb76f068d751c3329bf0e204f50442"
+    },
+    {
+      "module": "RequestProject.Curves.FiniteAffineCover",
+      "artifact_sha256": "eebf8a60fffd66593be81b4d3bf694a17f4b713810d258bc31ee4ba1bab839ef"
+    },
+    {
+      "module": "RequestProject.DRR.Chart",
+      "artifact_sha256": "ce2165827fa334bb49c79f4cdf522cb6b10fa9cc9eb9bbe1257cce486195c01e"
+    },
+    {
+      "module": "RequestProject.DRR.Divisor.ClosedUnitEpi",
+      "artifact_sha256": "949db038b7958133274fb197c6d389fa716dfa0b4957a35af9c8999af271dc03"
+    },
+    {
+      "module": "RequestProject.DRR.Divisor.RelativeCartierCore",
+      "artifact_sha256": "ee40f16b437f1980e1306f4ace6a58461719b61af5cfc9bf6fee62a2c6197cc5"
+    },
+    {
+      "module": "RequestProject.DRR.Divisor.SheafLinearH0ExactCore",
+      "artifact_sha256": "67f8a2675aea8fd4127b59cfff0708c44c6f1ea28f83ea01190b5519e98ebc5c"
+    },
+    {
+      "module": "RequestProject.DRR.Divisor.TwistTensorCore",
+      "artifact_sha256": "dd4a387a5ef283b11280393e531d1a87887bed9bf5761d483298aa61ea227207"
+    },
+    {
+      "module": "RequestProject.DRR.Divisor.TwistTensorSectionNormalization",
+      "artifact_sha256": "3f6de848be96ce2ad6fd69c3db1936decee3bcdd26b68ce3b2b7ecbfa9642473"
+    },
+    {
+      "module": "RequestProject.DRR.Divisor.TwistUnitIdealCore",
+      "artifact_sha256": "04a7b1dfce6aa92a8c5fbdede1f76499f31cd0560b79b5e3513b4090ee2b743f"
+    },
+    {
+      "module": "RequestProject.DRR.HorizontalIteration.TensorCancellation",
+      "artifact_sha256": "c7a19a623f2b46df6b9f502624b483c7779c7a1c14b870bf7f74a948954ef06f"
+    },
+    {
+      "module": "RequestProject.DRR.Lattice",
+      "artifact_sha256": "9cf98017e1ce3e5a66e90ba063a0dd43c3383eb94efa88e676402d5397e336e0"
+    },
+    {
+      "module": "RequestProject.DRR.ReversedDual",
+      "artifact_sha256": "c515c1154156ee89dae3b040115935e85dcdb90da0b3be2ab4cf8f76017b5084"
+    },
+    {
+      "module": "RequestProject.DRR.Steinitz",
+      "artifact_sha256": "64855309d38280e884eb45b6a2b8b8a829793eda59ee0276ca5e646254a44678"
+    },
+    {
+      "module": "RequestProject.Faltings.ActualArithmeticChiCanonicalSections",
+      "artifact_sha256": "176c07646b7a74c1224348201e2f9ebd348bb722c83940841fc89d25f429651c"
+    },
+    {
+      "module": "RequestProject.Faltings.ActualArithmeticChiFinite",
+      "artifact_sha256": "82b7256626bf11dc9a67a5eb4fea41b5e6e871d0de386614aea044e8d5bafdcb"
+    },
+    {
+      "module": "RequestProject.Faltings.ActualArithmeticChiGenericBoundary",
+      "artifact_sha256": "5e21f55666791077c5e0027d9910d1930ce3487acc7aabc15ea00eb51d07a9e2"
+    },
+    {
+      "module": "RequestProject.Faltings.Calculus.ClosedImmersionAffineOpenStalkKernel",
+      "artifact_sha256": "9b85c8d56eff698d2105778a621f7c15065b084b8a16dd727ab85b64334add69"
+    },
+    {
+      "module": "RequestProject.Faltings.Calculus.ClosedImmersionStalkKernel",
+      "artifact_sha256": "fef4aa3c7968c3df298ec2d10fec8d7267ad39120666aa717544765f58589cb9"
+    },
+    {
+      "module": "RequestProject.Faltings.Calculus.FormalArakelovDivisor",
+      "artifact_sha256": "2b9e78ea32b1fe45926f6e17b0b5f2c38de580f15bde12360a512534b8219660"
+    },
+    {
+      "module": "RequestProject.Faltings.Calculus.OriginalFinitePlaceResidueFields",
+      "artifact_sha256": "429b6edd3306d050ffd1fa677757f1eba25818b02aeabf6d0593cfdf1b8ba458"
+    },
+    {
+      "module": "RequestProject.Faltings.Calculus.OriginalHorizontalVerticalLocalCore",
+      "artifact_sha256": "34732153ea4578bcb0e6c2ecae2046bec3c390e206313ad0b4ea48a05bdee03f"
+    },
+    {
+      "module": "RequestProject.Faltings.Calculus.OriginalVerticalComponentAnyLineLogEuler",
+      "artifact_sha256": "9cec5ef54a1bfb292d32d71d3506868db24a58a955ab121521ef2fbf7c8acf00"
+    },
+    {
+      "module": "RequestProject.Faltings.Calculus.OriginalVerticalComponentAnyLineResidue",
+      "artifact_sha256": "f85292e5301b9e26dedf3d7bbf2c041e1f1ceb5e6aa837680a71e34f636776db"
+    },
+    {
+      "module": "RequestProject.Faltings.Calculus.OriginalVerticalComponentGeometry",
+      "artifact_sha256": "cc11b651e81589fcbc69a681acd7f6aebc1ca7b293489277293ce72162066456"
+    },
+    {
+      "module": "RequestProject.Faltings.Calculus.OriginalVerticalComponentNativeLocalRankOne",
+      "artifact_sha256": "3ee7e7c437351c0ba004b56df58afb02cc558bfe9559fe044fd5da0660d8fafb"
+    },
+    {
+      "module": "RequestProject.Faltings.Calculus.OriginalVerticalComponentPositiveSections",
+      "artifact_sha256": "a347cea155a046e23748be24c0000db658b7b9992cbda48b237a706155a3d19d"
+    },
+    {
+      "module": "RequestProject.Faltings.Calculus.OriginalVerticalComponentPositiveTwist",
+      "artifact_sha256": "48eeb674922c3d72bad6f5ee487d6f0b9b25b2220fa08224831a6b9606ce7087"
+    },
+    {
+      "module": "RequestProject.Faltings.OriginalInsertionHaarChiReadback",
+      "artifact_sha256": "e28d3b271bdeafe9e5a652a053c2a6817d5273253e5c8792d38636eb4ee7e76a"
+    },
+    {
+      "module": "RequestProject.Faltings.OriginalInsertionLastKernel",
+      "artifact_sha256": "a69d5482943543d0130f440c39b55797a11125b37497ae39724d257e394f4a7b"
+    },
+    {
+      "module": "RequestProject.Faltings.OriginalPointNormHaarDensityContinuation",
+      "artifact_sha256": "459c5382ea8f7eb230629861800db3e26583aa745833a1440bf9d567be65c970"
+    },
+    {
+      "module": "RequestProject.Faltings.OriginalSupportedNormLineCoordinates",
+      "artifact_sha256": "70a8044e5cf22f5cf7127a8761a4f4a411e7934ae8571c76ae6ad1490521d1f6"
+    },
+    {
+      "module": "RequestProject.Faltings.OriginalSupportedQuotientHaarDeterminant",
+      "artifact_sha256": "06ede41578269c7d68fa71c793dee46bf651bd647fe0c7070acc3f93f18a195f"
+    },
+    {
+      "module": "RequestProject.Faltings.OriginalVerticalHaarTransportedNorm",
+      "artifact_sha256": "6764ab109016626058a43569632f0afa524b86ae90ef6157ba4dabfc18bf0645"
+    },
+    {
+      "module": "RequestProject.Geometry.P1Twist",
+      "artifact_sha256": "b824133a32170bb0e15e4c88b4371f4152e5eae4d8bc079b2d14ad74774dc7d0"
+    },
+    {
+      "module": "RequestProject.PNCohomology.AffineDerivedAcyclicCore",
+      "artifact_sha256": "60835ec052e578d6eb6f1935747ab5ca5134eebf13da7f0208897e68643c7535"
+    },
+    {
+      "module": "RequestProject.PNCohomology.CanonicalTwistFractionAdapterCore",
+      "artifact_sha256": "b1ca9ac2407e0fa14af131f45372e75bc69ef4b6ddc76be60263c995d40abefa"
+    },
+    {
+      "module": "RequestProject.PNCohomology.CechSystemConeCore",
+      "artifact_sha256": "728c819d805bc2837dd315fa70e8f002695d513200700e28909717cb9cff7b1d"
+    },
+    {
+      "module": "RequestProject.PNCohomology.CechSystemCore",
+      "artifact_sha256": "bec7742cf9c926f33d2658f1f4020eb27f7ad487fcb5420f2a4fafa23fb313a5"
+    },
+    {
+      "module": "RequestProject.PNCohomology.CechSystemExactnessCore",
+      "artifact_sha256": "d3f8c20c6fc7498616e9516a42a4f3b766909997ef2895b8474a486cdb618f8b"
+    },
+    {
+      "module": "RequestProject.PNCohomology.CechSystemPairCore",
+      "artifact_sha256": "03127b05e0e354ad58fd44b170c593670f09811e9dcacac8f4e589064fef2ba0"
+    },
+    {
+      "module": "RequestProject.PNCohomology.CohomologyIsoCore",
+      "artifact_sha256": "7de03b078fc14cfdc22a9b1ec1c2a80ddbd0f0f623535600e0c092f3264dc247"
+    },
+    {
+      "module": "RequestProject.PNCohomology.HomogeneousFractionDegreeCore",
+      "artifact_sha256": "98dfa3bc40443a8bc2c77d6505e0c1b0d6e2b51c22611513966305a050ddebe1"
+    },
+    {
+      "module": "RequestProject.PNCohomology.LESFinitenessCore",
+      "artifact_sha256": "07ec17f40527299655d1dc724b41b7ec457315ea152b3401d1012bf6c72f38b8"
+    },
+    {
+      "module": "RequestProject.PNCohomology.LaurentEmbed",
+      "artifact_sha256": "ba916c36a502a06cb03adf1d20f25e7c8f1a3c000746d998e709bf631e5928f7"
+    },
+    {
+      "module": "RequestProject.PNCohomology.LocalizingExactCore",
+      "artifact_sha256": "1145b9a266f237143d03b01973d6ccd6ae8f83e3c216bf4d1777ee6b2d32d8a4"
+    },
+    {
+      "module": "RequestProject.PNCohomology.PNH0",
+      "artifact_sha256": "b74765c41fee87d982bb8f6c4f6c9bd7993770142d9b0d43cb551813215ab86e"
+    },
+    {
+      "module": "RequestProject.PNCohomology.PNMainFiniteCore",
+      "artifact_sha256": "80f514240d90199f9de16a78adfe4b02b19e38349db3768adc72407fac8c5675"
+    },
+    {
+      "module": "RequestProject.PNCohomology.PNTop",
+      "artifact_sha256": "75499b166e26a29f63606d2170f52a3083fa3f1b323c7dafb53c8b2318b363b1"
+    },
+    {
+      "module": "RequestProject.PNCohomology.SheafCechMapCore",
+      "artifact_sha256": "bae93c883103ad11aeafb35818ec41b164d1f016845eb33f4dc9893a751dfa66"
+    },
+    {
+      "module": "RequestProject.PNCohomology.SheafOpenSystemCore",
+      "artifact_sha256": "e7d5cb1e5f271772116a12158c2f4f14ce3f09997828f85d26f374b08d1afb50"
+    },
+    {
+      "module": "RequestProject.PNCohomology.SheafStandardSystemCore",
+      "artifact_sha256": "d312610c84670b75767d09372a712e058e62c8d0db7f516734ca978e068e46ce"
+    },
+    {
+      "module": "RequestProject.PNSerreDuality.GradedComplex",
+      "artifact_sha256": "c03fa5b078d3ca5a76f28cc94f87a04d4a631410a77907413fdd6b6522a98ea8"
+    },
+    {
+      "module": "RequestProject.PNSerreDuality.LaurentComplex",
+      "artifact_sha256": "56a8ae9da663a96923c08f0e83b150c40da369d9e3635d3f5c63f91ba0ceea3c"
+    },
+    {
+      "module": "RequestProject.PNSerreDuality.LaurentTotal",
+      "artifact_sha256": "2b728b8893a57e19ca635e4979404337b6ee2626f0b5c353ddcabce0a75cdb0c"
+    },
+    {
+      "module": "RequestProject.PNSerreDuality.LaurentTotalWindow",
+      "artifact_sha256": "959eea4ac59c26d0069da3edd86a17c6044b4eceb9d69e5a2fd0441386eb7dc2"
+    },
+    {
+      "module": "RequestProject.PNSerreDuality.LaurentTracePairing",
+      "artifact_sha256": "cb9c77ade226d5ff03d1184da9e928be9addbdb220016fab1654fece49f4a1dd"
+    },
+    {
+      "module": "RequestProject.PNSerreDuality.SystemComplexMap",
+      "artifact_sha256": "e36371fde445ae5e141e137eba82a820a591112cf02dbcc92761568afc15cf8c"
+    },
+    {
+      "module": "RequestProject.Projective.QcohAffineH1",
+      "artifact_sha256": "38d66cfcae096987b85381b2dd6fae890540b274042f33632379e0d5e92e5bbb"
+    },
+    {
+      "module": "RequestProject.ProjectiveFiniteness.AffineQuasicoherentAcyclicCore",
+      "artifact_sha256": "d2c49da662cb7052afc02276e8a55d4930d29211d8988c15b4160f0d31005193"
+    },
+    {
+      "module": "RequestProject.ProjectiveFiniteness.AffineQuasicoherentLocalization",
+      "artifact_sha256": "e2a1b11b11d1bedf901a0b222ffecb2bfc4243ce3775eac2ec0f0f61466b4743"
+    },
+    {
+      "module": "RequestProject.ProjectiveTwists.BasicSectionLocalization",
+      "artifact_sha256": "4cdb608507891ab72663d42ae513e64912cd9c00d9a20828b61b69d38a181761"
+    },
+    {
+      "module": "RequestProject.ProjectiveTwists.ChartSectionMultiplicationCore",
+      "artifact_sha256": "62613ed138058e119711123db3bb4b5ca80117cf54edde1a3963ff74513925b5"
+    },
+    {
+      "module": "RequestProject.ProjectiveTwists.CoordinateOverlap",
+      "artifact_sha256": "9e8fba1ad50dd09b60f0734189c65e792b6ead2981d00abcfd4cd021182dd894"
+    },
+    {
+      "module": "RequestProject.ProjectiveTwists.CoordinateRatios",
+      "artifact_sha256": "b3fd70147500e6ae632cfc726942ac269544604c57a7ae1ae76dc66bc891b888"
+    },
+    {
+      "module": "RequestProject.ProjectiveTwists.FiniteChartGluing",
+      "artifact_sha256": "3e97b096f94c8d4517c96890cff93e37c64dd6de12687e67aeaaf3146b5dc56d"
+    },
+    {
+      "module": "RequestProject.ProjectiveTwists.IntersectionFrame",
+      "artifact_sha256": "358718034845bb697f06a0999672c8fd6698f70121feaae31627679b7c69ac03"
+    },
+    {
+      "module": "RequestProject.ProjectiveTwists.PNTwist",
+      "artifact_sha256": "1fd95c22e51ac950742cfe665a9effa3716e05ce9c994b2d3666191dcf85c1e9"
+    },
+    {
+      "module": "RequestProject.ProjectiveTwists.PNTwistFurtherRestrictionCore",
+      "artifact_sha256": "17a217e5cbbf07375ecc8df09184eb39625455aa3b03f87153582e97c42e8ee2"
+    },
+    {
+      "module": "RequestProject.ProjectiveTwists.PNTwistSectionsCore",
+      "artifact_sha256": "03b1a5131c5bfdce31371000bb92108c1bd023ad806ec36b26fd6c16c1ce209c"
+    },
+    {
+      "module": "RequestProject.RelativeCanonical.AffinePullback",
+      "artifact_sha256": "0810abad1c6fb494247fa2ecbcf6813013fe2cefe5b0abe9d28eedb0c6549db4"
+    },
+    {
+      "module": "RequestProject.RelativeCanonical.AffineSourceConormal",
+      "artifact_sha256": "11327833e170167b87088d4f8dd6852458ae4652c4a403e3ab11d35f24789be7"
+    },
+    {
+      "module": "RequestProject.RelativeCanonical.ConormalBaseChange",
+      "artifact_sha256": "9f1aeea5c4ca220316a6c62ae134faa7b78be3b2e47939f3ed209b591089c281"
+    },
+    {
+      "module": "RequestProject.RelativeCanonical.ConormalChartFrameCore",
+      "artifact_sha256": "2533392bed454ec1e270f7a02dc7a7faf9446e13afbc80f7e4ec9fc0453d46f5"
+    },
+    {
+      "module": "RequestProject.RelativeCanonical.ConormalSheaf",
+      "artifact_sha256": "ef41fc575bbfaa22c281e6bba85351b88d7c26627ce20a55d740739b70cb2770"
+    },
+    {
+      "module": "RequestProject.RelativeCanonical.DeterminantCocycleCore",
+      "artifact_sha256": "dcdbf1d1f4b56f8f02a32a7176f9c92c14e2e38309e44235e3b2552b90343d71"
+    },
+    {
+      "module": "RequestProject.RelativeCanonical.DeterminantLocalFrame",
+      "artifact_sha256": "e8b8539c2ad88e5fbec3e153c810866abbeb706894c170f52d7ff2760b13cb2f"
+    },
+    {
+      "module": "RequestProject.RelativeCanonical.ExteriorFrameTransition",
+      "artifact_sha256": "bda490f7e31f11a933f1ef1e4fd60608290825a39ef1220401c8d2c6a1150bea"
+    },
+    {
+      "module": "RequestProject.RelativeCanonical.LCIAtlasCore",
+      "artifact_sha256": "2172a6e1c54009def8844e2598f6120ccf18fa9341705776c2290fc4842b2f87"
+    },
+    {
+      "module": "RequestProject.RelativeCanonical.LineCoordinates",
+      "artifact_sha256": "ce9a47571a46654f0a6a1c929e11866cd290eb36a110801c721417cc129a8842"
+    },
+    {
+      "module": "RequestProject.RelativeCanonical.ListConormalBasis",
+      "artifact_sha256": "adffb93fc3877d21079c72824435cb797a3a58ebbe697e43957ba486fc231f5b"
+    },
+    {
+      "module": "RequestProject.RelativeCanonical.ModuleRankFrames",
+      "artifact_sha256": "757a2688411f68b07310d8be98439a52fc85e6fcbf026bfac62fac19e198d8aa"
+    },
+    {
+      "module": "RequestProject.RelativeCanonical.OriginalRelativeConormalFramesCore",
+      "artifact_sha256": "4a5188424c7c1c0374fc36b43e2d107ff4b161561a0751cfb7f02aca27770bd1"
+    },
+    {
+      "module": "RequestProject.RelativeCanonical.ProjectiveCanonicalLineCore",
+      "artifact_sha256": "709ba66983b5b31e4205bab1be1731edb8926cd247a05622dda0cf9c51c74c06"
+    },
+    {
+      "module": "RequestProject.RelativeCanonical.PullbackLocalFramesCore",
+      "artifact_sha256": "5428f95b481b16d2c61caefd185737a187c7fa7e928e7b6e67cdd89c772393f8"
+    },
+    {
+      "module": "RequestProject.RelativeCanonical.PullbackUnit",
+      "artifact_sha256": "6fcf6d43d9ea153d943540e56bc63dd68e2258a677ce597bd7ba26c625267eef"
+    },
+    {
+      "module": "RequestProject.RelativeCanonical.RankFrameTransitionsCore",
+      "artifact_sha256": "e2ce1f53506248c555c6b69b5262bc0959e2d23e73452e54723fd7c777de54a3"
+    },
+    {
+      "module": "RequestProject.RelativeCanonical.RegularImmersionConormalChartsCore",
+      "artifact_sha256": "9ed07177e277c78a495cd665faf6dceb42f05f85a2e31be10bd28f2ebe0170f4"
+    },
+    {
+      "module": "RequestProject.RelativeCanonical.SheafTensor",
+      "artifact_sha256": "c7086a9e4dbcf31735a15a18b7e190ff624d35040e982f5f3950a5e19a17dffe"
+    },
+    {
+      "module": "RequestProject.Round4E.ProjectiveCurve",
+      "artifact_sha256": "4141dfb126becbbcc90e06b31f43d795c14251c244bee6aac5ab721c3d2b2617"
+    },
+    {
+      "module": "RequestProject.SerreLambda.ArithmeticAmplitude",
+      "artifact_sha256": "3ca53fbca531833d86e2f1af17b91418859602802446928c44cf35accfde8b34"
+    },
+    {
+      "module": "RequestProject.SerreLambda.ArithmeticSerreTarget",
+      "artifact_sha256": "6d9031e62c722040b4d05f8c2d0485312d1644c06291596e4cdb35c586e68352"
+    },
+    {
+      "module": "RequestProject.SerreLambda.ArithmeticSerreTargetNaturality",
+      "artifact_sha256": "1d13423596b32e349ed651dba0e302e81042a3de125ff3d0428b3260d36b1b96"
+    },
+    {
+      "module": "RequestProject.SerreLambda.ExtEquationChangeOrientation",
+      "artifact_sha256": "ce424a612b7eb87f050d8d6dbff73f06fcbe56dc034c7f6ee43cb6f729e71be1"
+    },
+    {
+      "module": "RequestProject.SerreLambda.IntegralDeterminantAlgebraCore",
+      "artifact_sha256": "6d4c494b787002e2309ee15b875fd57044419b1eaa271a072065281bb525714c"
+    },
+    {
+      "module": "RequestProject.SerreLambda.IntegralDeterminantCoordinatesCore",
+      "artifact_sha256": "0dba1124d899ab0232a1c00063929d35a943822df071d441ed841752b0cc43e7"
+    },
+    {
+      "module": "RequestProject.SerreLambda.IntegralDeterminantLineMaps",
+      "artifact_sha256": "da9012b00470faeb8e9c9d5a9a621e1c72cefac3e4f9ef800a5bfdb38e6265bc"
+    },
+    {
+      "module": "RequestProject.SerreLambda.LineInverseCoherence",
+      "artifact_sha256": "ad4fcd433593511a2d52a5cda2c0f18a51a108767e3a866244298a85320368b1"
+    },
+    {
+      "module": "RequestProject.SerreLambda.LineInverseNaturality",
+      "artifact_sha256": "87f972548b29fffc8558decd0b379532deee5a19a2198bc669d2af8d9884fcf7"
+    },
+    {
+      "module": "RequestProject.SerreLambda.PullbackUnitCoherence",
+      "artifact_sha256": "1bbe99e9b5cbfaef4fd94ec5116b798301285e051f581f8312208292332248fc"
+    },
+    {
+      "module": "RequestProject.SerreLambda.RegularSequenceAllCodimensions",
+      "artifact_sha256": "8bb56edab23dc767f4dece156e45b21185ebfe5eb27510e062b0cdc4bcec621d"
+    },
+    {
+      "module": "RequestProject.SerreLambda.RegularSequenceExt",
+      "artifact_sha256": "208d5532862623c6840102fa7cd3400229242dbcfd4cfcdec1b43d38dbf9e4fe"
+    },
+    {
+      "module": "RequestProject.SerreLambda.RegularSequenceHom",
+      "artifact_sha256": "aa265e46bd47336cf21334d3e69c28fabc560ddccd07686561479b42fca77051"
+    },
+    {
+      "module": "RequestProject.SerreLambda.RegularSequenceTopExt",
+      "artifact_sha256": "61ec2a7e4bbe1c8f1dd73a446d036fbb4632ac579ccfe445077bfc6d855cf4de"
+    },
+    {
+      "module": "RequestProject.SerreLambda.RegularSequenceTopHom",
+      "artifact_sha256": "a1ed3cfaba3ef2c5ce20a02410873759c2641b6351372ef2a75f24167551ca1b"
+    },
+    {
+      "module": "RequestProject.SerreLambda.SheafTensorFrameCoordinatesCore",
+      "artifact_sha256": "f47c0fea0cc72eb91a59edaf021a8fcad851648126282411cd897c6bb6255e9f"
+    },
+    {
+      "module": "RequestProject.SerreLambda.SheafTensorSectionCore",
+      "artifact_sha256": "dc439964a58d66ec1953503f11fbb0d28d569ec469de3bf2350462fcae456395"
+    },
+    {
+      "module": "RequestProject.SheafCohomology.Flasque",
+      "artifact_sha256": "536b304adb2aa3a2b6ae14213c8248dbb646e4dcbb29e13899fa9951f9d461b3"
+    },
+    {
+      "module": "RequestProject.SheafCohomology.H0Sections",
+      "artifact_sha256": "116957c1c486c33fd55d2d1595fe5a5c12629eb752d967e2ad6233eef81b5573"
+    },
+    {
+      "module": "RequestProject.SheafCohomology.H2Vanishing",
+      "artifact_sha256": "b3b86d3f407a3f6ccf6b51f0546a9c6ccf276ff646edd55388998dbd62648006"
+    },
+    {
+      "module": "RequestProject.SheafCohomology.MayerVietorisNaturality",
+      "artifact_sha256": "e0d165dc264b6cc5b7a69d90d0d6144342346d7c0ac5f0973384966111dda357"
+    },
+    {
+      "module": "RequestProject.SheafCohomology.P1SheafCohomology",
+      "artifact_sha256": "f197915fa75c516710da636ff73c50f7c212a0289ae9d2b9e5dfcbcbb0977d22"
+    },
+    {
+      "module": "RequestProject.SheafCohomology.SchemeCech",
+      "artifact_sha256": "b374a43b34f6b9a8dc0166a7b45034c9f9f0bd8f3bb52ed4a54dc31854238100"
+    },
+    {
+      "module": "RequestProject.TwistGeneration.AffineDenominators",
+      "artifact_sha256": "6d1b532983fb564b00c5f4ebfae7e10c6e78edc7b1ee09089d70ab56ced50bb9"
+    },
+    {
+      "module": "RequestProject.TwistGeneration.AffineKernels",
+      "artifact_sha256": "fafd2f360f894d0c4d1467ad67077b7139a85fc7abfaf29feb763f5b6e9eafb5"
+    },
+    {
+      "module": "RequestProject.TwistGeneration.CanonicalTwistMapCore",
+      "artifact_sha256": "a8855cd44d79e312d1011c4f23da4fbabf7a37ef78228cc08cd9cfd0fd7b611e"
+    },
+    {
+      "module": "RequestProject.TwistGeneration.ChartMapCore",
+      "artifact_sha256": "938ce06e4ba084a4654c3682176c46969ec7a709de5a6823d9b8f22c5cf98e2b"
+    },
+    {
+      "module": "RequestProject.TwistGeneration.FinitePresentationConstruction",
+      "artifact_sha256": "1e87294c47e2b5407b7df6ed9645c455e283d37f977baae5e31a89d9a8e00a9d"
+    },
+    {
+      "module": "RequestProject.TwistGeneration.FiniteTwistResolutionConstructionCore",
+      "artifact_sha256": "9d1c59361a1ddb03c4768a1ccf14542a9127aa75f2e47632cfe031cfe8db0294"
+    },
+    {
+      "module": "RequestProject.TwistGeneration.FiniteTwistSumsCore",
+      "artifact_sha256": "c95133b2d70c24a125bc159c7fb50d5d4e025cc00af3a68d6a3e6a9113c67403"
+    },
+    {
+      "module": "RequestProject.TwistGeneration.InverseLineNativeIdealIsoCore",
+      "artifact_sha256": "4084667eb37f32823a306220284876290302fbc4da8353c84ccea9672eaa4c82"
+    },
+    {
+      "module": "RequestProject.TwistGeneration.KernelClosure",
+      "artifact_sha256": "caf24b9eda047627492bc28004c2b9c866c1bb04dfb759ef6f509b17473843c1"
+    },
+    {
+      "module": "RequestProject.TwistGeneration.KernelLinearSequencesCore",
+      "artifact_sha256": "feb082253efe24428fab373a130085445ec8e5e234094633ead1b82ba6b4de1f"
+    },
+    {
+      "module": "RequestProject.TwistGeneration.KernelSequences",
+      "artifact_sha256": "ea5d499022db928606d9191410845ec068682feaaf0f39d6437bb08fca0a576e"
+    },
+    {
+      "module": "RequestProject.TwistGeneration.KernelSplicingConstructionCore",
+      "artifact_sha256": "02bf83efd8a3e338f911c0a7f514223d2e678ddc78399a07751b3ba9ac8cc261"
+    }
+  ],
+  "claim_scope": "Exact recorded import artifact graph for all reachable accepted receipts; older cached imports outside this ledger are listed, not claimed rebuilt or newly audited.",
+  "excluded_sources_not_uploaded": true,
+  "dependency_claim_limit": "No path to any of the20 excluded diagnostic-source hashes was found in756 reachable accepted receipt import records.222 first-party historical import bindings outside this receipt ledger are listed, not newly rebuilt or claimed audited. None has an excluded diagnostic module name."
+}

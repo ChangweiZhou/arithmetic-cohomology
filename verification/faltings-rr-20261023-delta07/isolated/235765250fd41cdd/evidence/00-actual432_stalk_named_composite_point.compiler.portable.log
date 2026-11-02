@@ -1,0 +1,37 @@
+BEGIN actualRRPrimeMeeting_secondIdeal_namedCompositePoint
+actualRRPrimeMeeting_secondIdeal_namedCompositePoint SYNCHRONOUS DECLARATION RETURNED
+@ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimeMeeting_secondIdeal_namedCompositePoint : ∀ {K : Type}
+  [inst : Field K] [inst_1 : NumberField K] (C : ProjectiveFlatRelativeCurve K)
+  (p q : ArithCoh.Faltings.RiemannRochConstruction.actualRRPrime✝ C)
+  (z : ↥(ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimeMeeting✝ C p q))
+  (e' :
+    (ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimeImmersion✝ C q)
+        ((pullback.snd (ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimeImmersion✝¹ C p)
+            (ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimeImmersion✝² C q))
+          z) =
+      (ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimeImmersion✝³ C p)
+        ((pullback.fst (ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimeImmersion✝⁴ C p)
+            (ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimeImmersion✝⁵ C q))
+          z))
+  (J :
+    Ideal ↑(C.X.presheaf.stalk ((ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimeMeetingImmersion✝ C p q) z))),
+  J =
+      ⋯ ▸
+        RingHom.ker
+          (CommRingCat.Hom.hom
+            (Scheme.Hom.stalkMap (ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimeImmersion✝⁶ C q)
+              ((pullback.snd (ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimeImmersion✝⁷ C p)
+                  (ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimeImmersion✝⁸ C q))
+                z))) →
+    (have this := ⋯ ▸ J;
+      this) =
+      e' ▸
+        RingHom.ker
+          (CommRingCat.Hom.hom
+            (Scheme.Hom.stalkMap (ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimeImmersion✝⁹ C q)
+              ((pullback.snd (ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimeImmersion✝¹⁰ C p)
+                  (ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimeImmersion✝¹¹ C q))
+                z)))
+'ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimeMeeting_secondIdeal_namedCompositePoint' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

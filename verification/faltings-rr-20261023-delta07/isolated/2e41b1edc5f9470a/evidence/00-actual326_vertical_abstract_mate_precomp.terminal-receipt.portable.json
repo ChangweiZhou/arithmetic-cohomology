@@ -1,0 +1,75 @@
+{
+  "order": 85,
+  "status": "ACCEPTED_SOURCE",
+  "module": "FaltingsRRVerticalNativeMatePrecompSection",
+  "source": "<temporary-check>/faltings-vertical-negative-section-abstract-precomp07-uncompiled-20261023/source/FaltingsRRVerticalNativeMatePrecompSection.lean",
+  "source_sha256": "2e41b1edc5f9470a1bc94424dcf04f24630ce2cd1cde052f2fc4bbecf52ddae6",
+  "source_root": "<temporary-check>/faltings-vertical-negative-section-abstract-precomp07-uncompiled-20261023/source",
+  "environment": "<temporary-check>/faltings-vertical-negative-section-abstract-precomp07-uncompiled-20261023/environment.json",
+  "environment_sha256": "4b0aaabf05f0bace53009b2e64d574c3fcf3bc4d7e58a1e8528f476750ec7f82",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRVerticalNativeMatePrecompSection.olean",
+  "imports": [
+    {
+      "module": "FaltingsRRVerticalNativeUnitArrowCore",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRVerticalNativeUnitArrowCore.olean",
+      "sha256": "4a24ff0e66d82a42484dc51c9f09fb12bbe5bb0f861f46a395def6d156db28fd",
+      "binding": "ACCEPTED_EXACT313_CORE_RECEIPT",
+      "accepted_receipt": "<temporary-check>/faltings-whole-rr-source-assembly01-20261022/kernel-validation/actual313_vertical_unit_arrow_core/receipt.json",
+      "accepted_receipt_sha256": "459c54afd46ac3c924ae73e4cc812a81080d8229a57a87fd09b8d0e85554daad",
+      "accepted_source_sha256": "dfa6bc513e711e07ea38bf0fcd2580c8196cf819aa70c972ba08586e43f9aa85"
+    }
+  ],
+  "pending_direct_dependencies": [],
+  "all_direct_imports_accepted": true,
+  "execution_gate": "CENTRAL_SOLE_COMPILER_ONLY_EXACT314_APPLICATION_REPAIR",
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualRRFixedVerticalWholeHead_quadratic_increment",
+  "reason": "Exact322 terminal180s even with True-only body: avoid kernel-checking expanded concrete hm/hi locals. Bundle only the two already-existing map equalities abstractly on unit-module sections; actual theorem directly applies that result with original mate and inclusion-square proofs. No scalar/norm/compatibility assumption added.",
+  "original_source": {
+    "path": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/source/FaltingsRRVerticalNativeUnitArrow.lean",
+    "sha256": "ed3351309c545eaea8c7ee8e5137b83cf3e66204ae8761f0606c18c0ca3ced1a",
+    "bytes": 18847
+  },
+  "source_only_not_kernel_acceptance": true,
+  "required_audits": [
+    "unitArrow_mate_precomp_section"
+  ],
+  "supersedes_uncompiled_source": "<temporary-check>/faltings-vertical-negative-section-explicit-rings04-uncompiled-20261023/source/FaltingsRRVerticalNativeNegativeUnitSection.lean",
+  "supersedes_uncompiled_source_sha256": "e1ec763c44d66ffc9f25594859f4aa2cb622512eaec738b7bfcf6257d43a77ca",
+  "limits": {
+    "timeout_seconds": 180,
+    "max_memory_mb": 5000,
+    "max_errors": 8
+  },
+  "failure_receipt": "<temporary-check>/faltings-whole-rr-source-assembly01-20261022/kernel-validation/diagnostic322_vertical_negative_types/receipt.json",
+  "suborder": 1,
+  "execution_import_binding_status": "ALL_DIRECT_ARTIFACT_HASHES_VERIFIED",
+  "preparation_metadata_role": "Frozen source-plan fields such as pending_direct_dependencies and source_only_not_kernel_acceptance describe preparation; terminal receipt status supplies actual outcome.",
+  "command": [
+    "<system-tools>/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M5000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=8",
+    "-DstderrAsMessages=false",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRVerticalNativeMatePrecompSection.olean",
+    "FaltingsRRVerticalNativeMatePrecompSection.lean"
+  ],
+  "started_utc": "2026-10-23T04:40:38.810248+00:00",
+  "exit_code": 0,
+  "elapsed_seconds": 10.408,
+  "finished_utc": "2026-10-23T04:40:49.217971+00:00",
+  "log_sha256": "9dcf1e01de822b481b67ebd3641783e326c4d1662742fc8452226848b81821c0",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRVerticalNativeMatePrecompSection.olean",
+      "sha256": "a7657ffb79462c7b635d23a71b9bd1c4908b7219f3d96545492ed25c193e6148",
+      "bytes": 220800
+    }
+  ]
+}

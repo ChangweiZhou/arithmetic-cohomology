@@ -1,0 +1,25 @@
+BEGIN ORIGINAL NEGATIVE CANCELLATION NORM EQUATION
+ORIGINAL NEGATIVE CANCELLATION NORM DECLARATION RETURNED
+@ArithCoh.Faltings.RiemannRochConstruction.verticalNegativePacketNorm_cancellation : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ProjectiveFlatRelativeCurve K) [inst_2 : AlgebraicGeometry.IsIntegral C.X]
+  (hregular :
+    ∀ (y : ↥C.X),
+      ↑(Submodule.spanFinrank (IsLocalRing.maximalIdeal ↑(C.X.presheaf.stalk y))) =
+        ringKrullDim ↑(C.X.presheaf.stalk y))
+  (hdim : ∀ (y : ↥C.X), ringKrullDim ↑(C.X.presheaf.stalk y) ≤ 2)
+  (p : ArithCoh.Faltings.RiemannRochConstruction.actualRRPrime✝ C) (hp : (C.f ↑p).asIdeal ≠ ⊥) (N : C.X.Modules)
+  (hN : LocallyRankOne N) (ν : (w : InfinitePlace K) → pointLambda C w.embedding (complexLine C w.embedding N) → ℝ),
+  let M := sheafTensor (ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimeNegative✝ C p) N;
+  have hM := ⋯;
+  have μ := ArithCoh.Faltings.RiemannRochConstruction.actualRRVerticalSignedStepNorm C hregular hdim p hp N hN ν false;
+  have E :=
+    ArithCoh.Faltings.RiemannRochConstruction.actualRRVerticalPositiveNegativeCancellation C hregular hdim p N hN;
+  (fun w x =>
+      ν w
+        ((determinantEquiv (baseHom (complexFibreMap C w.embedding))
+            ((Scheme.Modules.pullback (complexFibreι C w.embedding)).mapIso E))
+          x)) =
+    ArithCoh.Faltings.RiemannRochConstruction.actualRRVerticalSignedStepNorm C hregular hdim p hp M hM μ true
+_private.FaltingsRRVerticalNegativePacketNorm.0.ArithCoh.Faltings.RiemannRochConstruction.verticalNegativePacketNorm_cancellation: [propext,
+ Quot.sound,
+ Classical.choice]

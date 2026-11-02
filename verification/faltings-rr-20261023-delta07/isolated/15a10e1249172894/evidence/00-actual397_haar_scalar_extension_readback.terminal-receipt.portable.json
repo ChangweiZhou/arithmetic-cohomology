@@ -1,0 +1,63 @@
+{
+  "status": "ACCEPTED_SOURCE",
+  "module": "FaltingsRRVerticalHaarScalarExtensionReadback",
+  "source": "<temporary-check>/faltings-vertical-haar-scalar-readback29-uncompiled-20261023/source/FaltingsRRVerticalHaarScalarExtensionReadback.lean",
+  "source_sha256": "15a10e12491728945c3ce54aadabca7fc0aa6c1212108b15ecb6dfb190e3b95a",
+  "source_root": "<temporary-check>/faltings-vertical-haar-scalar-readback29-uncompiled-20261023/source",
+  "environment": "<temporary-check>/faltings-vertical-haar-scalar-readback29-uncompiled-20261023/environment.json",
+  "environment_sha256": "aad15afca02a3a3264df6034cd7a3cd89ab267f2b0a6bc4aa6e983905a6d25ca",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRVerticalHaarScalarExtensionReadback.olean",
+  "imports": [
+    {
+      "module": "FaltingsRRVerticalNativeHaarH1Naturality",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRVerticalNativeHaarH1Naturality.olean",
+      "sha256": "fd72539f9a1028d76ec9f93f852710e10bcd91147d213ecfc2bc7ae50c16b2a8",
+      "source": "<temporary-check>/faltings-vertical-native-haar-notation-hygiene28-uncompiled-20261023/source/FaltingsRRVerticalNativeHaarH1Naturality.lean",
+      "source_sha256": "2aaa79a14bf40536d2be5ad0bcaa60b77e54c51ed006b149fd8482cab2e9e0ba",
+      "binding": "CURRENT_ACCEPTED_SOURCE_RECEIPT",
+      "receipt": "<temporary-check>/faltings-whole-rr-source-assembly01-20261022/kernel-validation/actual391_vertical_native_haar_h1/receipt.json",
+      "receipt_sha256": "3077242ea0d9bb95cd545f2967597bc39047d82dc74be37fe0be0b61459f1417"
+    }
+  ],
+  "pending_direct_dependencies": [],
+  "all_direct_imports_accepted": true,
+  "execution_gate": "CENTRAL_SOLE_COMPILER_ONLY",
+  "required_audits": [
+    "ArithCoh.Faltings.RiemannRochConstruction.verticalHeadScalarExtension_apply_zero",
+    "ArithCoh.Faltings.RiemannRochConstruction.verticalHeadScalarExtension_apply_one"
+  ],
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.verticalHeadScalarExtension_apply_one",
+  "source_only_not_kernel_acceptance": true,
+  "reason": "Exact392 change conversion localized: existing originalHaarPointScalarExtension at Fin0/1 is read back by rfl for abstract original line L. No new map, scalar or compatibility premise.",
+  "execution_import_binding_status": "ALL_DIRECT_ARTIFACT_HASHES_VERIFIED",
+  "preparation_metadata_role": "Frozen source-plan fields such as pending_direct_dependencies and source_only_not_kernel_acceptance describe preparation; terminal receipt status supplies actual outcome.",
+  "command": [
+    "<system-tools>/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M5000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=8",
+    "-DstderrAsMessages=false",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRVerticalHaarScalarExtensionReadback.olean",
+    "FaltingsRRVerticalHaarScalarExtensionReadback.lean"
+  ],
+  "started_utc": "2026-10-23T06:51:22.627216+00:00",
+  "exit_code": 0,
+  "peak_child_rss_kib": 3840252,
+  "elapsed_seconds": 58.12,
+  "finished_utc": "2026-10-23T06:52:20.747455+00:00",
+  "log_sha256": "712ba7191a370311637f5c53a3f69603554a30bb24f89731959787ead72c87b9",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRVerticalHaarScalarExtensionReadback.olean",
+      "sha256": "3bc5189ff6cd80a7c51a1eb741cdfaa3502fe687d1353905f72bd1c8425a326f",
+      "bytes": 479152
+    }
+  ]
+}

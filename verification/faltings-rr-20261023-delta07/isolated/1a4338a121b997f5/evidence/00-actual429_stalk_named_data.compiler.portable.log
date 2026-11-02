@@ -1,0 +1,54 @@
+BEGIN actualRRPrimeMeeting_secondIdeal_namedData
+COMPOSITE SCHEME X bound hash=2892608291
+COMPOSITE SCHEME P bound hash=1401259072
+COMPOSITE SCHEME Q bound hash=1104256893
+COMPOSITE SCHEME Z bound hash=2450853341
+COMPOSITE ARGUMENT BEGIN f
+COMPOSITE ARGUMENT ELABORATED f termHash=3071826311 typeHash=1071970182 typeHead=(some Quiver.Hom)
+COMPOSITE ARGUMENT APPLIED f appHash=2027299473 typeHash=3380069334 typeHead=none
+COMPOSITE ARGUMENT BEGIN ip
+COMPOSITE ARGUMENT ELABORATED ip termHash=1174613010 typeHash=2457475564 typeHead=(some Quiver.Hom)
+COMPOSITE ARGUMENT APPLIED ip appHash=1428374929 typeHash=3140435885 typeHead=none
+COMPOSITE ARGUMENT BEGIN iq
+COMPOSITE ARGUMENT ELABORATED iq termHash=923839999 typeHash=3560819715 typeHead=(some Quiver.Hom)
+COMPOSITE ARGUMENT APPLIED iq appHash=2932451091 typeHash=3590551969 typeHead=none
+COMPOSITE ARGUMENT BEGIN namedImmersion
+COMPOSITE ARGUMENT ELABORATED namedImmersion termHash=877608568 typeHash=3480235068 typeHead=(some Quiver.Hom)
+COMPOSITE ARGUMENT APPLIED namedImmersion appHash=3479000988 typeHash=478662028 typeHead=none
+NAMED COMPOSITE DATA-ONLY EXACT PARTIAL APPLICATION RETURNED
+actualRRPrimeMeeting_secondIdeal_namedData SYNCHRONOUS DECLARATION RETURNED
+@ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimeMeeting_secondIdeal_namedData : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ProjectiveFlatRelativeCurve K)
+  (p q : ArithCoh.Faltings.RiemannRochConstruction.actualRRPrime✝ C)
+  (hi :
+    ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimeMeetingImmersion✝ C p q =
+      pullback.fst (ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimeImmersion✝ C p)
+          (ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimeImmersion✝¹ C q) ≫
+        ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimeImmersion✝² C p)
+  (z : ↥(ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimeMeeting✝ C p q))
+  (zq : ↥(ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimeClosure✝ C q))
+  (e :
+    (ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimeImmersion✝³ C q) zq =
+      (ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimeMeetingImmersion✝¹ C p q) z)
+  (e' :
+    (ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimeImmersion✝⁴ C q) zq =
+      (ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimeImmersion✝⁵ C p)
+        ((pullback.fst (ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimeImmersion✝⁶ C p)
+            (ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimeImmersion✝⁷ C q))
+          z))
+  (J :
+    Ideal ↑(C.X.presheaf.stalk ((ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimeMeetingImmersion✝² C p q) z))),
+  J =
+      e ▸
+        RingHom.ker
+          (CommRingCat.Hom.hom
+            (Scheme.Hom.stalkMap (ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimeImmersion✝⁸ C q) zq)) →
+    (have this := hi ▸ J;
+      this) =
+      e' ▸
+        RingHom.ker
+          (CommRingCat.Hom.hom
+            (Scheme.Hom.stalkMap (ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimeImmersion✝⁹ C q) zq))
+'ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimeMeeting_secondIdeal_namedData' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

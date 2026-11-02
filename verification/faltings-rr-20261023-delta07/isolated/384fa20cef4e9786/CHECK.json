@@ -1,0 +1,139 @@
+{
+  "schema": "faltings-exact-compiled-original-and-comment-successor-v2",
+  "module": "RequestProject.SerreLambda.S3BSerreTwoTermInverse",
+  "source_role": "primary",
+  "primary_source_path": "verification/faltings-rr-20261023-delta07/isolated/384fa20cef4e9786/RequestProject/SerreLambda/S3BSerreTwoTermInverse.lean",
+  "primary_source_sha256": "384fa20cef4e9786189c845a9989dc1d33c5aa07775549d80dab75af5ee975f2",
+  "compiled_original_source_sha256": "384fa20cef4e9786189c845a9989dc1d33c5aa07775549d80dab75af5ee975f2",
+  "source_bytes": 3160,
+  "compiled_original_source_bytes": 3160,
+  "source_bytes_unchanged": true,
+  "published_source_was_itself_compiled": true,
+  "published_source_compilation_status": "EXACT_COMPILED_SOURCE_BYTES_UNCHANGED",
+  "acceptance_scope": "selected_checked_owner_at_cutoff_individual_build_only",
+  "work_kind": "checked_required_dependency_or_compatibility_source_not_claimed_new_math",
+  "compiled_original_baseline_source_exactly_identical": false,
+  "scope_reason": "Exact512 missing identifiers: add explicit accepted PerfectModel owner import for original generic lift, quasi-isomorphism, and uniqueness lemmas. Every original S3B declaration body unchanged.",
+  "source_token_scan": "No active sorry, admit, sorryAx or custom axiom declaration outside comments/literals. Every included accepted log is free of sorryAx, compiler errors and error-recovery markers.",
+  "validation_scope": "Complete exact original file compiled individually with Lean 4.28.0 in its recorded import graph. This packet is a set of versioned checked snapshots, not a single jointly rebuilt library or final RR theorem.",
+  "checks": [
+    {
+      "evidence_role": "terminal_whole_file_execution",
+      "receipt_role": "primary",
+      "receipt_id": "library526_vertical_trace053",
+      "receipt_status": "ACCEPTED_SOURCE",
+      "exit_code": 0,
+      "started_utc": "2026-10-23T02:58:13.102566+00:00",
+      "finished_utc": "2026-10-23T02:59:20.510871+00:00",
+      "elapsed_seconds": 67.408,
+      "verified_source_path": "verification/faltings-rr-20261023-delta07/isolated/384fa20cef4e9786/RequestProject/SerreLambda/S3BSerreTwoTermInverse.lean",
+      "verified_source_sha256": "384fa20cef4e9786189c845a9989dc1d33c5aa07775549d80dab75af5ee975f2",
+      "verified_source_path_relation": "Published path is the exact compiled source.",
+      "published_source_sha256": "384fa20cef4e9786189c845a9989dc1d33c5aa07775549d80dab75af5ee975f2",
+      "compiled_original_matches_receipt": true,
+      "published_bytes_match_receipt": true,
+      "receipt_path": "verification/faltings-rr-20261023-delta07/isolated/384fa20cef4e9786/evidence/00-library526_vertical_trace053.terminal-receipt.portable.json",
+      "raw_receipt_sha256": "cad5a5b8486db3609a14a2c48926768571b0037f445a349771afdf9e1c84b2a3",
+      "portable_receipt_sha256": "41ef6ff28e2ab14ff11c3494eec4eeaaaca6d24bf3a6a8e01bdbf09832135d7b",
+      "compiler_log_path": "verification/faltings-rr-20261023-delta07/isolated/384fa20cef4e9786/evidence/00-library526_vertical_trace053.compiler.portable.log",
+      "raw_compiler_log_sha256": "560f8526b7e22a19d7d84ca3ac2d309f18fe8fe4e0c15aa639c7c39b5ed39690",
+      "portable_compiler_log_sha256": "560f8526b7e22a19d7d84ca3ac2d309f18fe8fe4e0c15aa639c7c39b5ed39690",
+      "portability_transform": "Only internal path prefixes are replaced by descriptive source/workspace identifiers in public evidence. Raw evidence is retained locally with the original hashes.",
+      "recorded_outputs_not_uploaded": [
+        {
+          "sha256": "0532f1302f49195cff354683ad9fa0fea41b144049ac42cdcfd3db282d6887cd",
+          "bytes": 156688
+        }
+      ],
+      "recorded_import_bindings": [
+        {
+          "module": "RequestProject.SerreLambda.S3BSerreTwoTermComparison",
+          "artifact_sha256": "4405666f4463a1f4347add806f80d9b018db2cb1f27533628578096034a38b7a",
+          "source_sha256": "db91e4e8fe7f1a217ff252dd6e90216bc7329399166183c52e766b340769dd63",
+          "receipt_id": "library458_s3b214_owner_118",
+          "binding": "CURRENT_ACCEPTED_SOURCE_RECEIPT"
+        },
+        {
+          "module": "RequestProject.Curves.PerfectModel",
+          "artifact_sha256": "97951acabe98d7fd05d1ae489274a18923419941f8afc670e14fc293474270ca",
+          "source_sha256": "4057959fc5f13b237257950a4f0d3713fa43c6676d8255602e40b41dae7244e6",
+          "receipt_id": "library142_perfect_model_oneowner",
+          "binding": "CURRENT_ACCEPTED_SOURCE_RECEIPT"
+        },
+        {
+          "module": "Mathlib.LinearAlgebra.Dual.Lemmas",
+          "artifact_sha256": "09c7ac24bce880258cb501a0180fb83bbadc7aa0d495cbaa0f02b07a628ecbb5",
+          "source_sha256": null,
+          "receipt_id": null,
+          "binding": "EXISTING_DONOR_OR_LIBRARY_ARTIFACT_UNCHANGED"
+        }
+      ],
+      "named_axiom_results": [
+        {
+          "declaration": "ArithCoh.SerreLambda.arithmeticS3BSerreTwoTermInverse",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "exact_output": "'ArithCoh.SerreLambda.arithmeticS3BSerreTwoTermInverse' depends on axioms: [propext, Classical.choice, Quot.sound]"
+        },
+        {
+          "declaration": "ArithCoh.SerreLambda.arithmeticS3BSerreTwoTermInverse_isQuasiIso",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "exact_output": "'ArithCoh.SerreLambda.arithmeticS3BSerreTwoTermInverse_isQuasiIso' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+        },
+        {
+          "declaration": "ArithCoh.SerreLambda.arithmeticS3BSerreTwoTermInverse_independent",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "exact_output": "'ArithCoh.SerreLambda.arithmeticS3BSerreTwoTermInverse_independent' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+        }
+      ],
+      "receipt_plan_rule": "Any PREPARED_NOT_RUN, pending dependency, source-only or execution-gate fields copied from job plans inside this actual terminal receipt are historical input metadata. Only this receipt terminal status, exit code, exact source/log hashes and completed output records establish acceptance."
+    }
+  ],
+  "named_audit_path": "verification/faltings-rr-20261023-delta07/isolated/384fa20cef4e9786/NAMED_AXIOM_AUDIT.json",
+  "named_audit_sha256": "8dbe73f50eba99ed39585da19a3e95dd3bc0f53b14b3e3bbb3179737bb14112c",
+  "named_audit_scope": "Only the printed named declarations are audited. Whole-file exit zero and a no-placeholder source scan are not a blanket named/transitive axiom audit. Absence is disclosed, not converted into an audit claim.",
+  "separate_audit_relation": null,
+  "separate_named_audit_sources": [],
+  "comment_only_cleanup": {
+    "source_path": "verification/faltings-rr-20261023-delta07/isolated/384fa20cef4e9786/RequestProject/SerreLambda/S3BSerreTwoTermInverse.lean",
+    "compiled_original_source_sha256": "384fa20cef4e9786189c845a9989dc1d33c5aa07775549d80dab75af5ee975f2",
+    "published_source_sha256": "384fa20cef4e9786189c845a9989dc1d33c5aa07775549d80dab75af5ee975f2",
+    "comment_status_cleanup_applied": false,
+    "published_source_was_itself_compiled": true,
+    "compiled_original_preserved_locally": true,
+    "exact_original_reconstructible_by_reversing_diff": false,
+    "comment_only_diff_path": null,
+    "comment_only_diff_sha256": null,
+    "obsolete_status_passages_removed": 0,
+    "proof_tokens_changed": false,
+    "mathematical_scope_comments_preserved": true,
+    "lexical_lean_token_equivalence": {
+      "verified": true,
+      "noncomment_segments_byte_identical": true,
+      "literal_tokens_byte_identical": true,
+      "compiled_original_code_stream_sha256": "a66b710930f3527694ad44f0f94dd3b48325810e29f8f97f0e629430c2af18b7",
+      "published_code_stream_sha256": "a66b710930f3527694ad44f0f94dd3b48325810e29f8f97f0e629430c2af18b7",
+      "method": "Reused Lean-aware nested block/line comment scanner with strings, raw strings, character literals and quoted identifiers protected. Full non-comment segments and comment-replaced code byte stream are identical. Lexical evidence only, not a compiler run."
+    },
+    "comment_changes": []
+  },
+  "no_new_compiler_run_performed": true,
+  "not_claimed": [
+    "whole final RR theorem",
+    "complete horizontal geometric increment",
+    "complete vertical geometric increment",
+    "one joint build of all historical snapshots",
+    "every checked dependency is new mathematics"
+  ]
+}

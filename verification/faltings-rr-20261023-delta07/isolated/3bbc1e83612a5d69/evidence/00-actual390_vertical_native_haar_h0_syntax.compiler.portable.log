@@ -1,0 +1,97 @@
+BEGIN FaltingsRRVerticalFixedHeadIncrement.:
+BEGIN FaltingsRRVerticalFixedHeadIncrement.verticalHeadEmbeddingH0_naturality
+BEGIN FaltingsRRVerticalFixedHeadIncrement.verticalHeadComplexH0_naturality_tmul
+BEGIN FaltingsRRVerticalFixedHeadIncrement.verticalHeadPointH0_naturality
+EXACT NATIVE HAAR DECLARATION SLICE AUDIT COMPLETE
+FaltingsRRVerticalNativeHaarH0Naturality.lean:273:23: warning: This simp argument is unused:
+  LinearMap.comp_apply
+
+Hint: Omit it from the simp argument list.
+  simp only [̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵c̵o̵m̵p̵_̵a̵p̵p̵l̵y̵,̵ ̵m̵a̵p̵_̵z̵e̵r̵o̵]̵[̲m̲a̲p̲_̲z̲e̲r̲o̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+FaltingsRRVerticalNativeHaarH0Naturality.lean:275:17: warning: This simp argument is unused:
+  LinearMap.comp_apply
+
+Hint: Omit it from the simp argument list.
+  simp only [̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵c̵o̵m̵p̵_̵a̵p̵p̵l̵y̵,̵ ̵m̵a̵p̵_̵a̵d̵d̵,̵[̲m̲a̲p̲_̲a̲d̲d̲,̲ haddLeft, haddRight]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+@ArithCoh.Faltings.RiemannRochConstruction.verticalHeadEmbeddingH0_naturality : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ProjectiveFlatRelativeCurve K) [inst_2 : AlgebraicGeometry.IsIntegral C.X]
+  (hregular :
+    ∀ (y : ↥C.X),
+      ↑(Submodule.spanFinrank (IsLocalRing.maximalIdeal ↑(C.X.presheaf.stalk y))) =
+        ringKrullDim ↑(C.X.presheaf.stalk y))
+  (hdim : ∀ (y : ↥C.X), ringKrullDim ↑(C.X.presheaf.stalk y) ≤ 2)
+  (p : ArithCoh.Faltings.RiemannRochConstruction.actualRRPrime✝ C) (hp : (C.f ↑p).asIdeal ≠ ⊥) (N : C.X.Modules)
+  (hN : LocallyRankOne N) (σ : K →+* ℂ)
+  (x : ↑ArithCoh.Faltings.RiemannRochConstruction.embeddingScalarRing✝ ⊗[𝓞 K] HR (baseHom C.f) N 0),
+  (ArithCoh.Faltings.RiemannRochConstruction.arithmeticEmbeddingH0 C σ
+        (originalRegularModel_verticalPositiveTwist C hregular hdim p
+          (ArithCoh.Faltings.RiemannRochConstruction.actualRRVerticalPlace✝ C p hp) ⋯ N hN)
+        ⋯)
+      ((LinearMap.baseChange (↑ArithCoh.Faltings.RiemannRochConstruction.embeddingScalarRing✝¹)
+          (ArithCoh.Faltings.RiemannRochConstruction.verticalF✝ C hregular hdim p
+            (ArithCoh.Faltings.RiemannRochConstruction.actualRRVerticalPlace✝¹ C p hp) ⋯ N hN 0))
+        x) =
+    (H'map
+        ((SheafOfModules.toSheaf (RelativeRectangle.total C.f (complexArithmeticBaseMap K σ)).ringCatSheaf).map
+          ((Scheme.Modules.pullback (RelativeRectangle.first C.f (complexArithmeticBaseMap K σ))).map
+            (ArithCoh.Faltings.RiemannRochConstruction.directVerticalOriginalRow C hregular hdim p
+                (ArithCoh.Faltings.RiemannRochConstruction.actualRRVerticalPlace✝² C p hp) ⋯ N hN).f))
+        0 ⊤)
+      ((ArithCoh.Faltings.RiemannRochConstruction.arithmeticEmbeddingH0 C σ N hN) x)
+@ArithCoh.Faltings.RiemannRochConstruction.verticalHeadComplexH0_naturality_tmul : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ProjectiveFlatRelativeCurve K) [inst_2 : AlgebraicGeometry.IsIntegral C.X]
+  (hregular :
+    ∀ (y : ↥C.X),
+      ↑(Submodule.spanFinrank (IsLocalRing.maximalIdeal ↑(C.X.presheaf.stalk y))) =
+        ringKrullDim ↑(C.X.presheaf.stalk y))
+  (hdim : ∀ (y : ↥C.X), ringKrullDim ↑(C.X.presheaf.stalk y) ≤ 2)
+  (p : ArithCoh.Faltings.RiemannRochConstruction.actualRRPrime✝ C) (hp : (C.f ↑p).asIdeal ≠ ⊥) (N : C.X.Modules)
+  (hN : LocallyRankOne N) (σ : K →+* ℂ) (z : ℂ) (x : HR (baseHom C.f) N 0),
+  (ArithCoh.Faltings.RiemannRochConstruction.arithmeticComplexH0 C σ
+        (originalRegularModel_verticalPositiveTwist C hregular hdim p
+          (ArithCoh.Faltings.RiemannRochConstruction.actualRRVerticalPlace✝ C p hp) ⋯ N hN)
+        ⋯)
+      (z ⊗ₜ[𝓞 K]
+        (ArithCoh.Faltings.RiemannRochConstruction.verticalF✝ C hregular hdim p
+            (ArithCoh.Faltings.RiemannRochConstruction.actualRRVerticalPlace✝¹ C p hp) ⋯ N hN 0)
+          x) =
+    (H'map
+        ((SheafOfModules.toSheaf (RelativeRectangle.total C.f (complexArithmeticBaseMap K σ)).ringCatSheaf).map
+          ((Scheme.Modules.pullback (RelativeRectangle.first C.f (complexArithmeticBaseMap K σ))).map
+            (ArithCoh.Faltings.RiemannRochConstruction.directVerticalOriginalRow C hregular hdim p
+                (ArithCoh.Faltings.RiemannRochConstruction.actualRRVerticalPlace✝² C p hp) ⋯ N hN).f))
+        0 ⊤)
+      ((ArithCoh.Faltings.RiemannRochConstruction.arithmeticComplexH0 C σ N hN) (z ⊗ₜ[𝓞 K] x))
+@ArithCoh.Faltings.RiemannRochConstruction.verticalHeadPointH0_naturality : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ProjectiveFlatRelativeCurve K) [inst_2 : AlgebraicGeometry.IsIntegral C.X]
+  (hregular :
+    ∀ (y : ↥C.X),
+      ↑(Submodule.spanFinrank (IsLocalRing.maximalIdeal ↑(C.X.presheaf.stalk y))) =
+        ringKrullDim ↑(C.X.presheaf.stalk y))
+  (hdim : ∀ (y : ↥C.X), ringKrullDim ↑(C.X.presheaf.stalk y) ≤ 2)
+  (p : ArithCoh.Faltings.RiemannRochConstruction.actualRRPrime✝ C) (hp : (C.f ↑p).asIdeal ≠ ⊥) (N : C.X.Modules)
+  (hN : LocallyRankOne N) (σ : K →+* ℂ),
+  ↑(ArithCoh.Faltings.RiemannRochConstruction.arithmeticPointH0 C σ
+          (originalRegularModel_verticalPositiveTwist C hregular hdim p
+            (ArithCoh.Faltings.RiemannRochConstruction.actualRRVerticalPlace✝ C p hp) ⋯ N hN)
+          ⋯) ∘ₗ
+      LinearMap.baseChange ℂ
+        (ArithCoh.Faltings.RiemannRochConstruction.verticalF✝ C hregular hdim p
+          (ArithCoh.Faltings.RiemannRochConstruction.actualRRVerticalPlace✝¹ C p hp) ⋯ N hN 0) =
+    cohomologyLinearMap (baseHom (complexFibreMap C σ))
+        ((Scheme.Modules.pullback (complexFibreι C σ)).map
+          (ArithCoh.Faltings.RiemannRochConstruction.directVerticalOriginalRow C hregular hdim p
+              (ArithCoh.Faltings.RiemannRochConstruction.actualRRVerticalPlace✝² C p hp) ⋯ N hN).f)
+        0 ∘ₗ
+      ↑(ArithCoh.Faltings.RiemannRochConstruction.arithmeticPointH0 C σ N hN)
+_private.FaltingsRRVerticalNativeHaarH0Naturality.0.ArithCoh.Faltings.RiemannRochConstruction.verticalHeadEmbeddingH0_naturality: [propext,
+ Quot.sound,
+ Classical.choice]
+_private.FaltingsRRVerticalNativeHaarH0Naturality.0.ArithCoh.Faltings.RiemannRochConstruction.verticalHeadComplexH0_naturality_tmul: [propext,
+ Quot.sound,
+ Classical.choice]
+ArithCoh.Faltings.RiemannRochConstruction.verticalHeadPointH0_naturality: [propext, Quot.sound, Classical.choice]

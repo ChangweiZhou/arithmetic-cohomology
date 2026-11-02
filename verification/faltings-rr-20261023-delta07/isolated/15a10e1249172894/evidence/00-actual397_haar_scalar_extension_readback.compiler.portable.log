@@ -1,0 +1,18 @@
+ORIGINAL SCALAR EXTENSION ZERO READBACK DECLARATION COMPLETE
+ORIGINAL SCALAR EXTENSION ONE READBACK DECLARATION COMPLETE
+@ArithCoh.Faltings.RiemannRochConstruction.verticalHeadScalarExtension_apply_zero : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ) (L : C.X.Modules) (hL : LocallyRankOne L)
+  (x : ℂ ⊗[K] (K ⊗[𝓞 K] HR (baseHom C.f) L 0)),
+  (ArithCoh.Faltings.RiemannRochConstruction.originalHaarPointScalarExtension C L hL σ 0) x =
+    (ArithCoh.Faltings.RiemannRochConstruction.arithmeticPointH0 C σ L hL)
+      ((TensorProduct.AlgebraTensorModule.cancelBaseChange (𝓞 K) K ℂ ℂ (HR (baseHom C.f) L 0)) x)
+@ArithCoh.Faltings.RiemannRochConstruction.verticalHeadScalarExtension_apply_one : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ) (L : C.X.Modules) (hL : LocallyRankOne L)
+  (x : ℂ ⊗[K] (K ⊗[𝓞 K] HR (baseHom C.f) L 1)),
+  (ArithCoh.Faltings.RiemannRochConstruction.originalHaarPointScalarExtension C L hL σ 1) x =
+    (ArithCoh.Faltings.RiemannRochConstruction.arithmeticPointH1 C σ L hL)
+      ((TensorProduct.AlgebraTensorModule.cancelBaseChange (𝓞 K) K ℂ ℂ (HR (baseHom C.f) L 1)) x)
+ArithCoh.Faltings.RiemannRochConstruction.verticalHeadScalarExtension_apply_zero: [propext,
+ Quot.sound,
+ Classical.choice]
+ArithCoh.Faltings.RiemannRochConstruction.verticalHeadScalarExtension_apply_one: [propext, Quot.sound, Classical.choice]

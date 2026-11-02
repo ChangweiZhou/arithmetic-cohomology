@@ -1,0 +1,28 @@
+ABSTRACT ORIGINAL SCALAR NATURALITY ZERO DECLARATION COMPLETE
+ABSTRACT ORIGINAL SCALAR NATURALITY ONE DECLARATION COMPLETE
+@ArithCoh.Faltings.RiemannRochConstruction.verticalHeadScalarExtension_naturality_zero : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ) (L : C.X.Modules) (hL : LocallyRankOne L)
+  (M : C.X.Modules) (hM : LocallyRankOne M) (f : HR (baseHom C.f) L 0 →ₗ[𝓞 K] HR (baseHom C.f) M 0)
+  (g : pointH C σ (complexLine C σ L) 0 →ₗ[ℂ] pointH C σ (complexLine C σ M) 0),
+  ↑(ArithCoh.Faltings.RiemannRochConstruction.arithmeticPointH0 C σ M hM) ∘ₗ LinearMap.baseChange ℂ f =
+      g ∘ₗ ↑(ArithCoh.Faltings.RiemannRochConstruction.arithmeticPointH0 C σ L hL) →
+    ∀ (x : ℂ ⊗[K] (K ⊗[𝓞 K] HR (baseHom C.f) L 0)),
+      (ArithCoh.Faltings.RiemannRochConstruction.originalHaarPointScalarExtension C M hM σ 0)
+          ((LinearMap.baseChange ℂ (LinearMap.baseChange K f)) x) =
+        g ((ArithCoh.Faltings.RiemannRochConstruction.originalHaarPointScalarExtension C L hL σ 0) x)
+@ArithCoh.Faltings.RiemannRochConstruction.verticalHeadScalarExtension_naturality_one : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ) (L : C.X.Modules) (hL : LocallyRankOne L)
+  (M : C.X.Modules) (hM : LocallyRankOne M) (f : HR (baseHom C.f) L 1 →ₗ[𝓞 K] HR (baseHom C.f) M 1)
+  (g : pointH C σ (complexLine C σ L) 1 →ₗ[ℂ] pointH C σ (complexLine C σ M) 1),
+  ↑(ArithCoh.Faltings.RiemannRochConstruction.arithmeticPointH1 C σ M hM) ∘ₗ LinearMap.baseChange ℂ f =
+      g ∘ₗ ↑(ArithCoh.Faltings.RiemannRochConstruction.arithmeticPointH1 C σ L hL) →
+    ∀ (x : ℂ ⊗[K] (K ⊗[𝓞 K] HR (baseHom C.f) L 1)),
+      (ArithCoh.Faltings.RiemannRochConstruction.originalHaarPointScalarExtension C M hM σ 1)
+          ((LinearMap.baseChange ℂ (LinearMap.baseChange K f)) x) =
+        g ((ArithCoh.Faltings.RiemannRochConstruction.originalHaarPointScalarExtension C L hL σ 1) x)
+ArithCoh.Faltings.RiemannRochConstruction.verticalHeadScalarExtension_naturality_zero: [propext,
+ Quot.sound,
+ Classical.choice]
+ArithCoh.Faltings.RiemannRochConstruction.verticalHeadScalarExtension_naturality_one: [propext,
+ Quot.sound,
+ Classical.choice]

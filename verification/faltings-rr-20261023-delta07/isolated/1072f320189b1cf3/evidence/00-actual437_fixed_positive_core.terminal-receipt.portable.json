@@ -1,0 +1,87 @@
+{
+  "status": "ACCEPTED_SOURCE",
+  "source_root": "<temporary-check>/faltings-vertical-fixed-positive-boundaries41-uncompiled-20261023/source",
+  "environment": "<temporary-check>/faltings-vertical-fixed-positive-boundaries41-uncompiled-20261023/environment.json",
+  "environment_sha256": "1cf867d369fe119b42a17e103a9e988e8cdfb867a990b117e78c8d90768635cd",
+  "source_only_not_kernel_acceptance": true,
+  "execution_gate": "CENTRAL_SOLE_COMPILER_ONLY_AFTER_EXACT_IMPORT_BINDING",
+  "predecessor_job": "<temporary-check>/faltings-vertical-fixed-positive-applications40-uncompiled-20261023/01-FaltingsRRVerticalFixedPositiveHead.JOB.json",
+  "predecessor_job_sha256": "97c20cb7ddc57db6cef4c30cf553b1412542537e3385d1b6812a1f162f2a29b8",
+  "failed_predecessor_receipt": "<temporary-check>/faltings-whole-rr-source-assembly01-20261022/kernel-validation/actual428_vertical_fixed_positive_applications/receipt.json",
+  "failed_predecessor_receipt_sha256": "e334d0d34178f980cddb8b8a36cd0c5f37c8eb5b6a8a94b2035c91e80b9f035c",
+  "limits": {
+    "timeout_seconds": 180,
+    "max_memory_mb": 5000,
+    "max_errors": 8
+  },
+  "module": "FaltingsRRVerticalFixedPositiveHeadCore",
+  "source": "<temporary-check>/faltings-vertical-fixed-positive-boundaries41-uncompiled-20261023/source/FaltingsRRVerticalFixedPositiveHeadCore.lean",
+  "source_sha256": "1072f320189b1cf3052ce13d430559317d6b858dc0997c3bee7c27fd9d3973e2",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRVerticalFixedPositiveHeadCore.olean",
+  "imports": [
+    {
+      "module": "FaltingsRRVerticalFixedHeadIncrement",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRVerticalFixedHeadIncrement.olean",
+      "sha256": "b3b636616419f4fc543a9f23056a6027aaeaa47c43fd9cb51e1ed06c4c6e1eee",
+      "binding": "CURRENT_ACCEPTED_EXACT424_RECEIPT_AND425_AUDIT",
+      "pending_job_order": 86,
+      "source": "<temporary-check>/faltings-vertical-head-determinant-proof37-uncompiled-20261023/source/FaltingsRRVerticalFixedHeadIncrement.lean",
+      "source_sha256": "20ac09b9a16de99bd0e47aafdf346937848a5c0f8ebea34a92b06f1cce33b990",
+      "receipt": "<temporary-check>/faltings-whole-rr-source-assembly01-20261022/kernel-validation/actual424_fixed_head_determinant_proof_readback/receipt.json",
+      "receipt_sha256": "73f7d532817a1402e7bdbbd8af526a57a2b0240f1e8361fa2f243632b4e4b820"
+    },
+    {
+      "module": "FaltingsRRActualHaarChiIsoTransport",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRActualHaarChiIsoTransport.olean",
+      "sha256": "2d46e705b5c71aacef8f02bc28acaa6adbb25ab690870f35cc41dbf51748961d",
+      "bytes": 5033040,
+      "binding": "CURRENT_ACCEPTED_SOURCE_RECEIPT",
+      "source": "<temporary-check>/faltings-haar-iso-log-congruence14-20261022/source/FaltingsRRActualHaarChiIsoTransport.lean",
+      "source_sha256": "12e1c4e0d566772c05207bc461df9ea503978460ec5262ee2213c18dfe4a17c3",
+      "receipt": "<temporary-check>/faltings-whole-rr-source-assembly01-20261022/kernel-validation/actual126_haar_iso_log_congruence/receipt.json",
+      "receipt_sha256": "0d04d7c022c8a18d6720782b738a86cfa5cec03921ea1f78db1b99bff6955246"
+    }
+  ],
+  "pending_direct_dependencies": [],
+  "all_direct_imports_accepted": true,
+  "required_audits": [
+    "_private.FaltingsRRVerticalFixedPositiveHeadCore.0.ArithCoh.Faltings.RiemannRochConstruction.fixedHeadTopTransport_trans",
+    "ArithCoh.Faltings.RiemannRochConstruction.fixedHeadDeterminantEquiv_trans",
+    "ArithCoh.Faltings.RiemannRochConstruction.verticalFixedPositiveTensorComplexIso",
+    "_private.FaltingsRRVerticalFixedPositiveHeadCore.0.ArithCoh.Faltings.RiemannRochConstruction.verticalNativeFixed_unit_factorization",
+    "ArithCoh.Faltings.RiemannRochConstruction.actualRRVerticalFixedPositiveHeadNorm"
+  ],
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualRRVerticalFixedPositiveHeadHaarChi_increment",
+  "reason": "Byte-identical428 prefix through actual fixed-positive norm definition, with complete synchronous boundary/fatal audits. No norm-native or chi theorem included.",
+  "execution_import_binding_status": "ALL_DIRECT_ARTIFACT_HASHES_VERIFIED",
+  "preparation_metadata_role": "Frozen source-plan fields such as pending_direct_dependencies and source_only_not_kernel_acceptance describe preparation; terminal receipt status supplies actual outcome.",
+  "command": [
+    "<system-tools>/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M5000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=8",
+    "-DstderrAsMessages=false",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRVerticalFixedPositiveHeadCore.olean",
+    "FaltingsRRVerticalFixedPositiveHeadCore.lean"
+  ],
+  "started_utc": "2026-10-23T08:10:05.738733+00:00",
+  "exit_code": 0,
+  "peak_child_rss_kib": 3870640,
+  "elapsed_seconds": 96.45,
+  "finished_utc": "2026-10-23T08:11:42.188623+00:00",
+  "log_sha256": "28c6674387be55ab10950f0f26062399629777d4f6c7e4b026cfcde435ab45ba",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRVerticalFixedPositiveHeadCore.olean",
+      "sha256": "83a0df823b531ca6aaa7f166493ffd278da5d7b11808bdc1648fb618e7c05596",
+      "bytes": 1582808
+    }
+  ]
+}

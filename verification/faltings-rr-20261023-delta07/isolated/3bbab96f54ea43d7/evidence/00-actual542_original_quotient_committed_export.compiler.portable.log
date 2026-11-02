@@ -1,0 +1,24 @@
+BEGIN SAFE ORIGINAL QUOTIENT EXPORT
+FINAL COMPLETE QUOTIENT KERNEL CHECK BEGIN
+FINAL COMPLETE QUOTIENT KERNEL CHECK RETURNED typeHash=4142782847
+EXACT ORIGINAL QUOTIENT TERM AND ORIGINAL RAW TARGET MATCH
+ORIGINAL CLOSED LAMBDA PI BEGIN parameterCount=7
+ORIGINAL CLOSED LAMBDA PI RETURNED
+ORIGINAL CLOSED VALUE KERNEL CHECK BEGIN
+ORIGINAL CLOSED VALUE KERNEL CHECK RETURNED RAW TYPE MATCH=true
+SAFE ORIGINAL QUOTIENT ADD DECL BEGIN
+SAFE ORIGINAL QUOTIENT ADD DECL RETURNED EXACT TYPE VALUE STANDARD ONLY
+SAFE ORIGINAL QUOTIENT EXPORT COMMAND RETURNED
+@ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimeMeeting_surfaceQuotientEquivStalk : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ProjectiveFlatRelativeCurve K) →
+        (p q : ArithCoh.Faltings.RiemannRochConstruction.actualRRPrime✝ C) →
+          (z : ↥(ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimeMeeting✝ C p q)) →
+            ↑(C.X.presheaf.stalk ((ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimeMeetingImmersion✝ C p q) z)) ⧸
+                ArithCoh.Faltings.RiemannRochConstruction.actualRRMeetingFirstStalkIdeal✝ C p q z ⊔
+                  ArithCoh.Faltings.RiemannRochConstruction.actualRRMeetingSecondStalkIdeal✝ C p q z ≃+*
+              ↑((ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimeMeeting✝¹ C p q).presheaf.stalk z)
+'ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimeMeeting_surfaceQuotientEquivStalk' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

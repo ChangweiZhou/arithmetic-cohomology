@@ -1,0 +1,18 @@
+BEGIN unitArrow_mate_precomp_section
+BODY COMPLETE unitArrow_mate_precomp_section
+ABSTRACT PRECOMPOSITION AUDIT COMPLETE
+@ArithCoh.Faltings.RiemannRochConstruction.unitArrow_mate_precomp_section : ∀ {X Y : Scheme} (f : Y ⟶ X)
+  (N M : X.Modules) (J : N ⟶ M) (φ : (Scheme.Modules.pullback f).obj M ⟶ SheafOfModules.unit Y.ringCatSheaf)
+  (iM : M ⟶ SheafOfModules.unit X.ringCatSheaf) (iN : N ⟶ SheafOfModules.unit X.ringCatSheaf),
+  ((Scheme.Modules.pullbackPushforwardAdjunction f).homEquiv M (SheafOfModules.unit Y.ringCatSheaf)) φ =
+      iM ≫ structureSheafMap f →
+    J ≫ iM = iN →
+      ∀ (W : X.Opens) (g : ↑Γ(N, W)),
+        (ConcreteCategory.hom (Scheme.Modules.Hom.app φ (f ⁻¹ᵁ W)))
+            ((ConcreteCategory.hom
+                (Scheme.Modules.Hom.app ((Scheme.Modules.pullbackPushforwardAdjunction f).unit.app M) W))
+              ((ConcreteCategory.hom (Scheme.Modules.Hom.app J W)) g)) =
+          (ConcreteCategory.hom (Scheme.Hom.app f W)) ((ConcreteCategory.hom (Scheme.Modules.Hom.app iN W)) g)
+_private.FaltingsRRVerticalNativeMatePrecompSection.0.ArithCoh.Faltings.RiemannRochConstruction.unitArrow_mate_precomp_section: [propext,
+ Quot.sound,
+ Classical.choice]

@@ -1,0 +1,77 @@
+BEGIN verticalPullbackUnit_one
+BEGIN verticalNativePositiveUnit_generator
+UNIT POS: actual fibre-section carriers fixed
+UNIT POS: original pairing bound before naturality
+UNIT ARROW: positive unit generator declaration boundary reached
+POSITIVE UNIT GENERATOR PREFIX AUDIT COMPLETE
+FaltingsRRVerticalNativePositiveUnitGenerator.lean:49:8: warning: automatically included section variable(s) unused in theorem `_private.FaltingsRRVerticalNativePositiveUnitGenerator.0.ArithCoh.Faltings.RiemannRochConstruction.verticalPullbackUnit_one`:
+  [AlgebraicGeometry.IsIntegral C.X]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [AlgebraicGeometry.IsIntegral C.X] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+FaltingsRRVerticalNativePositiveUnitGenerator.lean:102:2: warning: 'run_tac
+  do
+    let err ← IO.getStderr
+    err.putStrLn "UNIT POS: actual fibre-section carriers fixed"
+    err.flush' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+FaltingsRRVerticalNativePositiveUnitGenerator.lean:129:2: warning: 'run_tac
+  do
+    let err ← IO.getStderr
+    err.putStrLn "UNIT POS: original pairing bound before naturality"
+    err.flush' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+@ArithCoh.Faltings.RiemannRochConstruction.verticalPullbackUnit_one : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ProjectiveFlatRelativeCurve K) [AlgebraicGeometry.IsIntegral C.X] (σ : K →+* ℂ)
+  (W : C.X.Opens),
+  have f := complexFibreι C σ;
+  (ConcreteCategory.hom (Scheme.Modules.Hom.app (pullbackUnitIso f).hom (f ⁻¹ᵁ W)))
+      ((ConcreteCategory.hom
+          (Scheme.Modules.Hom.app
+            ((Scheme.Modules.pullbackPushforwardAdjunction f).unit.app (SheafOfModules.unit C.X.ringCatSheaf)) W))
+        1) =
+    1
+@ArithCoh.Faltings.RiemannRochConstruction.verticalNativePositiveUnit_generator : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ProjectiveFlatRelativeCurve K) [inst_2 : AlgebraicGeometry.IsIntegral C.X]
+  (hregular :
+    ∀ (y : ↥C.X),
+      ↑(Submodule.spanFinrank (IsLocalRing.maximalIdeal ↑(C.X.presheaf.stalk y))) =
+        ringKrullDim ↑(C.X.presheaf.stalk y))
+  (hdim : ∀ (y : ↥C.X), ringKrullDim ↑(C.X.presheaf.stalk y) ≤ 2)
+  (p : ArithCoh.Faltings.RiemannRochConstruction.actualRRPrime✝ C) (hp : (C.f ↑p).asIdeal ≠ ⊥) (N : C.X.Modules)
+  (hN : LocallyRankOne N) (σ : K →+* ℂ) (x : ↥C.X) (W : C.X.Opens)
+  (hWN : W ≤ (ArithCoh.Faltings.RiemannRochConstruction.vNative✝ C hregular hdim p hp N hN).U x),
+  W ≤ (ArithCoh.Faltings.RiemannRochConstruction.vFixed✝ C hregular hdim p).U x →
+    W ≤ (ArithCoh.Faltings.RiemannRochConstruction.vEvaluationFrames✝ C hregular hdim p).U x →
+      let f := complexFibreι C σ;
+      let c := ArithCoh.Faltings.RiemannRochConstruction.vNative✝¹ C hregular hdim p hp N hN;
+      have g := ((c.B x).e W hWN).symm 1;
+      have q := (chartSections (cocycleInv c.cocG) x hWN).symm 1;
+      have a :=
+        (ConcreteCategory.hom
+            (Scheme.Modules.Hom.app
+              (immersionIdealInclusion (ArithCoh.Faltings.RiemannRochConstruction.vImmersion✝ C p hp)) W))
+          g;
+      have b :=
+        (ConcreteCategory.hom
+            (Scheme.Modules.Hom.app
+              (ArithCoh.Faltings.RiemannRochConstruction.verticalNativeFixedInverseIso C hregular hdim p hp N hN).hom
+              W))
+          q;
+      (ConcreteCategory.hom
+            (Scheme.Modules.Hom.app
+              (ArithCoh.Faltings.RiemannRochConstruction.vPositiveUnit✝ C hregular hdim p hp σ).hom (f ⁻¹ᵁ W)))
+          ((ConcreteCategory.hom
+              (Scheme.Modules.Hom.app
+                ((Scheme.Modules.pullbackPushforwardAdjunction f).unit.app
+                  (ArithCoh.Faltings.RiemannRochConstruction.vPositive✝ C hregular hdim p))
+                W))
+            (a • b)) =
+        1
+_private.FaltingsRRVerticalNativePositiveUnitGenerator.0.ArithCoh.Faltings.RiemannRochConstruction.verticalPullbackUnit_one: [propext,
+ Quot.sound,
+ Classical.choice]
+ArithCoh.Faltings.RiemannRochConstruction.verticalNativePositiveUnit_generator: [propext, Quot.sound, Classical.choice]

@@ -1,0 +1,62 @@
+BEGIN verticalNativeFixedInverse_generator_pairing
+PAIRING: existing inverse cancellation bound
+PAIRING: original generator evaluation bound
+PAIRING: accepted native coordinate equality bound
+BODY COMPLETE verticalNativeFixedInverse_generator_pairing
+AUDIT COMPLETE FaltingsRRVerticalNativeGeneratorPairing
+FaltingsRRVerticalNativeGeneratorPairing.lean:56:2: warning: 'run_tac
+  do
+    let err ← IO.getStderr
+    err.putStrLn "PAIRING: existing inverse cancellation bound"
+    err.flush' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+FaltingsRRVerticalNativeGeneratorPairing.lean:61:2: warning: 'run_tac
+  do
+    let err ← IO.getStderr
+    err.putStrLn "PAIRING: original generator evaluation bound"
+    err.flush' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+FaltingsRRVerticalNativeGeneratorPairing.lean:66:2: warning: 'run_tac
+  do
+    let err ← IO.getStderr
+    err.putStrLn "PAIRING: accepted native coordinate equality bound"
+    err.flush' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+@ArithCoh.Faltings.RiemannRochConstruction.verticalNativeFixedInverse_generator_pairing : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ProjectiveFlatRelativeCurve K) [inst_2 : AlgebraicGeometry.IsIntegral C.X]
+  (hregular :
+    ∀ (y : ↥C.X),
+      ↑(Submodule.spanFinrank (IsLocalRing.maximalIdeal ↑(C.X.presheaf.stalk y))) =
+        ringKrullDim ↑(C.X.presheaf.stalk y))
+  (hdim : ∀ (y : ↥C.X), ringKrullDim ↑(C.X.presheaf.stalk y) ≤ 2)
+  (p : ArithCoh.Faltings.RiemannRochConstruction.actualRRPrime✝ C) (hp : (C.f ↑p).asIdeal ≠ ⊥) (N : C.X.Modules)
+  (hN : LocallyRankOne N) (x : ↥C.X) (W : C.X.Opens)
+  (hWN : W ≤ (ArithCoh.Faltings.RiemannRochConstruction.cNative✝ C hregular hdim p hp N hN).U x),
+  W ≤ (ArithCoh.Faltings.RiemannRochConstruction.cFixed✝ C hregular hdim p).U x →
+    (ConcreteCategory.hom
+          (Scheme.Modules.Hom.app
+            (ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimeNegativePositiveIso✝ C hregular hdim p).hom W))
+        ((sheafTensorSection (ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimeNegative✝ C p)
+            (ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimePositive✝ C hregular hdim p) W)
+          ((ConcreteCategory.hom
+                (Scheme.Modules.Hom.app
+                  (ArithCoh.Faltings.RiemannRochConstruction.verticalNativeFixedIdealIso C p hp).hom W))
+              ((((ArithCoh.Faltings.RiemannRochConstruction.cNative✝¹ C hregular hdim p hp N hN).B x).e W hWN).symm
+                1) ⊗ₜ[↑Γ(C.X, W)]
+            (ConcreteCategory.hom
+                (Scheme.Modules.Hom.app
+                  (ArithCoh.Faltings.RiemannRochConstruction.verticalNativeFixedInverseIso C hregular hdim p hp N
+                      hN).hom
+                  W))
+              ((chartSections
+                    (cocycleInv (ArithCoh.Faltings.RiemannRochConstruction.cNative✝² C hregular hdim p hp N hN).cocG) x
+                    hWN).symm
+                1))) =
+      1
+ArithCoh.Faltings.RiemannRochConstruction.verticalNativeGeneratorPairing_native: [propext, Quot.sound, Classical.choice]
+ArithCoh.Faltings.RiemannRochConstruction.verticalNativeFixedInverse_generator_pairing: [propext,
+ Quot.sound,
+ Classical.choice]

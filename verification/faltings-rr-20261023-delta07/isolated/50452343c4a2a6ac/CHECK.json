@@ -1,0 +1,115 @@
+{
+  "schema": "faltings-exact-compiled-original-and-comment-successor-v2",
+  "module": "FaltingsRROriginalPrimeMeetingStalkWitnessOutputPoint",
+  "source_role": "primary",
+  "primary_source_path": "verification/faltings-rr-20261023-delta07/isolated/50452343c4a2a6ac/FaltingsRROriginalPrimeMeetingStalkWitnessOutputPoint.lean",
+  "primary_source_sha256": "b195e1d88e8ef262631507014d0ed1d47771d2c10c20accc0a9519f82e611249",
+  "compiled_original_source_sha256": "50452343c4a2a6acaa7916f8e96acba2b16a6e6473b6a6ac426a5c6abc6cc7fe",
+  "source_bytes": 3304,
+  "compiled_original_source_bytes": 3317,
+  "source_bytes_unchanged": false,
+  "published_source_was_itself_compiled": false,
+  "published_source_compilation_status": "COMMENT_ONLY_SUCCESSOR_NOT_RECOMPILED",
+  "acceptance_scope": "selected_checked_owner_at_cutoff_individual_build_only",
+  "work_kind": "checked_faltings_application_or_explicit_proved_prefix",
+  "compiled_original_baseline_source_exactly_identical": false,
+  "scope_reason": "Exact445 only: same original schemes, same actual fst map value, same points/equalities/J and accepted435. Replace its source HasPullback proof witness using abstract literal map/stalk receiver. Cache actual arguments separately; concrete quotient unchanged.",
+  "source_token_scan": "No active sorry, admit, sorryAx or custom axiom declaration outside comments/literals. Every included accepted log is free of sorryAx, compiler errors and error-recovery markers.",
+  "validation_scope": "Complete exact original file compiled individually with Lean 4.28.0 in its recorded import graph. This packet is a set of versioned checked snapshots, not a single jointly rebuilt library or final RR theorem.",
+  "checks": [
+    {
+      "evidence_role": "terminal_whole_file_execution",
+      "receipt_role": "primary",
+      "receipt_id": "actual453_stalk_witness_output_point",
+      "receipt_status": "ACCEPTED_SOURCE",
+      "exit_code": 0,
+      "started_utc": "2026-10-23T08:43:44.709725+00:00",
+      "finished_utc": "2026-10-23T08:43:50.592410+00:00",
+      "elapsed_seconds": 5.882,
+      "verified_source_path": "verification/faltings-rr-20261023-delta07/isolated/50452343c4a2a6ac/FaltingsRROriginalPrimeMeetingStalkWitnessOutputPoint.lean",
+      "verified_source_sha256": "50452343c4a2a6acaa7916f8e96acba2b16a6e6473b6a6ac426a5c6abc6cc7fe",
+      "verified_source_path_relation": "Published path is a comment-only successor. Reversing the adjacent diff reconstructs the verified compiled-original hash; changed published bytes were not compiled.",
+      "published_source_sha256": "b195e1d88e8ef262631507014d0ed1d47771d2c10c20accc0a9519f82e611249",
+      "compiled_original_matches_receipt": true,
+      "published_bytes_match_receipt": false,
+      "receipt_path": "verification/faltings-rr-20261023-delta07/isolated/50452343c4a2a6ac/evidence/00-actual453_stalk_witness_output_point.terminal-receipt.portable.json",
+      "raw_receipt_sha256": "f20769c3367cac0e161da9f54298edbcea0f948daa53bb17b517040dabc38afe",
+      "portable_receipt_sha256": "cd2c78459ebe3e8dadcf25a5952e86c3efa961fca2f3d20004589d98b1d39300",
+      "compiler_log_path": "verification/faltings-rr-20261023-delta07/isolated/50452343c4a2a6ac/evidence/00-actual453_stalk_witness_output_point.compiler.portable.log",
+      "raw_compiler_log_sha256": "c8e41e57c879e74b59df68334e51fb53bb7f1163dab25723317f4f16bda0844d",
+      "portable_compiler_log_sha256": "c8e41e57c879e74b59df68334e51fb53bb7f1163dab25723317f4f16bda0844d",
+      "portability_transform": "Only internal path prefixes are replaced by descriptive source/workspace identifiers in public evidence. Raw evidence is retained locally with the original hashes.",
+      "recorded_outputs_not_uploaded": [
+        {
+          "sha256": "c656419c3a37c9c585adce87f51dad7830bd28de63512e475c000146fb51b6eb",
+          "bytes": 365464
+        }
+      ],
+      "recorded_import_bindings": [
+        {
+          "module": "FaltingsRROriginalPrimeMeetingStalkWitnessInputPoint",
+          "artifact_sha256": "591ce71071f5e64ff3cb2e0ef204fe5844f339c7895a40b8a80af1ca2abd0be2",
+          "source_sha256": "a3c9f367fe1121b7e551d20b5c963954cdecabbaa6fe8e6d7e56c419706d0743",
+          "receipt_id": "actual452_stalk_witness_input_point",
+          "binding": "BIND_SUCCESSFUL_EXACT_SOURCE_RECEIPT_BEFORE_EXECUTION"
+        }
+      ],
+      "named_axiom_results": [
+        {
+          "declaration": "ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimeMeeting_secondIdeal_witnessOutputPoint",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "exact_output": "'ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimeMeeting_secondIdeal_witnessOutputPoint' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+        }
+      ],
+      "receipt_plan_rule": "Any PREPARED_NOT_RUN, pending dependency, source-only or execution-gate fields copied from job plans inside this actual terminal receipt are historical input metadata. Only this receipt terminal status, exit code, exact source/log hashes and completed output records establish acceptance."
+    }
+  ],
+  "named_audit_path": "verification/faltings-rr-20261023-delta07/isolated/50452343c4a2a6ac/NAMED_AXIOM_AUDIT.json",
+  "named_audit_sha256": "3de1022a7c544547a8567ea501a73a1033cd5d6ca73341f26b96fcba8f8712a3",
+  "named_audit_scope": "Only the printed named declarations are audited. Whole-file exit zero and a no-placeholder source scan are not a blanket named/transitive axiom audit. Absence is disclosed, not converted into an audit claim.",
+  "separate_audit_relation": null,
+  "separate_named_audit_sources": [],
+  "comment_only_cleanup": {
+    "source_path": "verification/faltings-rr-20261023-delta07/isolated/50452343c4a2a6ac/FaltingsRROriginalPrimeMeetingStalkWitnessOutputPoint.lean",
+    "compiled_original_source_sha256": "50452343c4a2a6acaa7916f8e96acba2b16a6e6473b6a6ac426a5c6abc6cc7fe",
+    "published_source_sha256": "b195e1d88e8ef262631507014d0ed1d47771d2c10c20accc0a9519f82e611249",
+    "comment_status_cleanup_applied": true,
+    "published_source_was_itself_compiled": false,
+    "compiled_original_preserved_locally": true,
+    "exact_original_reconstructible_by_reversing_diff": true,
+    "comment_only_diff_path": "verification/faltings-rr-20261023-delta07/isolated/50452343c4a2a6ac/COMMENT_ONLY_STATUS_REMOVAL.diff",
+    "comment_only_diff_sha256": "a49a3b0cbb8a889edcf5cbf7fde10230fd4c94f49a4b37bc0d845ee2f865ed73",
+    "obsolete_status_passages_removed": 1,
+    "proof_tokens_changed": false,
+    "mathematical_scope_comments_preserved": true,
+    "lexical_lean_token_equivalence": {
+      "verified": true,
+      "noncomment_segments_byte_identical": true,
+      "literal_tokens_byte_identical": true,
+      "compiled_original_code_stream_sha256": "624a41debb6130e6a639fe9ce792920244669e166f84802f779fd05cd26cfd24",
+      "published_code_stream_sha256": "624a41debb6130e6a639fe9ce792920244669e166f84802f779fd05cd26cfd24",
+      "method": "Reused Lean-aware nested block/line comment scanner with strings, raw strings, character literals and quoted identifiers protected. Full non-comment segments and comment-replaced code byte stream are identical. Lexical evidence only, not a compiler run."
+    },
+    "comment_changes": [
+      {
+        "original_line": 3,
+        "before_comment_sha256": "aae12313908992790a4b3ba7aa8efd097bc3d818e98dc2f72e7fa10b230122a7",
+        "after_comment_sha256": "07cd402524c0a4f14ea60cb0be98ee509942e28f516ace187c6b7f021f64832e",
+        "before_comment": "/-! SOURCE-ONLY. The already used original horizontal quotient/stalk proof,\nwith only its affine-neighborhood receiver corrected. It now applies to the\nSAME scheme-theoretic meeting of any two original primes, including vertical\nprimes. No new support, ideal, Cartier equation or compatibility is supplied. -/",
+        "after_comment": "/-! The already used original horizontal quotient/stalk proof,\nwith only its affine-neighborhood receiver corrected. It now applies to the\nSAME scheme-theoretic meeting of any two original primes, including vertical\nprimes. No new support, ideal, Cartier equation or compatibility is supplied. -/"
+      }
+    ]
+  },
+  "no_new_compiler_run_performed": true,
+  "not_claimed": [
+    "whole final RR theorem",
+    "complete horizontal geometric increment",
+    "complete vertical geometric increment",
+    "one joint build of all historical snapshots",
+    "every checked dependency is new mathematics"
+  ]
+}

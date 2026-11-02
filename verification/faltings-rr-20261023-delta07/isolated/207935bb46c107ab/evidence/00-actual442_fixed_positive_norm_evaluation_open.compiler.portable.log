@@ -1,0 +1,13 @@
+ABSTRACT FIXED POSITIVE DETERMINANT EVALUATION COMPLETE
+FaltingsRRVerticalFixedPositiveNormEvaluation.lean:23:42: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+@ArithCoh.Faltings.RiemannRochConstruction.fixedPositiveNormEvaluation_of_factorization : ∀ {X : Scheme}
+  [inst : HasExt (Sheaf (Opens.grothendieckTopology ↥X) AddCommGrpCat)] (φ : ℂ →+* ↑Γ(X, ⊤)) {L M N : X.Modules}
+  (e : L ≅ N) (f : L ≅ M) (g : M ≅ N) [FiniteDimensional ℂ (HR φ L 0)] [FiniteDimensional ℂ (HR φ L 1)],
+  e = f ≪≫ g →
+    ∀ (ν : cohomologyLine φ N → ℝ) (t : cohomologyLine φ L),
+      ν ((determinantEquiv φ g) ((determinantEquiv φ f) t)) = ν ((determinantEquiv φ e) t)
+ArithCoh.Faltings.RiemannRochConstruction.fixedPositiveNormEvaluation_of_factorization: [propext,
+ Quot.sound,
+ Classical.choice]

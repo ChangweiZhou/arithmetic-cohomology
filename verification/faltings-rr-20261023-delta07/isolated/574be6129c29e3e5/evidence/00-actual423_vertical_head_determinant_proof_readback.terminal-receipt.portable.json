@@ -1,0 +1,68 @@
+{
+  "status": "ACCEPTED_SOURCE",
+  "source_root": "<temporary-check>/faltings-vertical-head-determinant-proof37-uncompiled-20261023/source",
+  "environment": "<temporary-check>/faltings-vertical-head-determinant-proof37-uncompiled-20261023/environment.json",
+  "environment_sha256": "9ad795aa871b241c74fdf334ba5fb38a8a9ac0e65dd354eff2bbb6becdc770d1",
+  "source_only_not_kernel_acceptance": true,
+  "execution_gate": "CENTRAL_SOLE_COMPILER_ONLY_AFTER_EXACT_IMPORT_BINDING",
+  "limits": {
+    "timeout_seconds": 180,
+    "max_memory_mb": 5000,
+    "max_errors": 8
+  },
+  "diagnostic_evidence": "<temporary-check>/faltings-whole-rr-source-assembly01-20261022/kernel-validation/actual420_fixed_head_readback_names_typed/receipt.json",
+  "module": "FaltingsRRVerticalHeadDeterminantProofReadback",
+  "source": "<temporary-check>/faltings-vertical-head-determinant-proof37-uncompiled-20261023/source/FaltingsRRVerticalHeadDeterminantProofReadback.lean",
+  "source_sha256": "574be6129c29e3e533c52112b9e81abad9f85f2f5aac1197a86cfc7e01b61f37",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRVerticalHeadDeterminantProofReadback.olean",
+  "imports": [
+    {
+      "module": "FaltingsRRVerticalNativeHaarComparison",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRVerticalNativeHaarComparison.olean",
+      "sha256": "1b5bc4a217c9beb480ab80a15f24d6e5917520121a75c6545d9a986dea039bbf",
+      "source": "<temporary-check>/faltings-vertical-haar-abstract-naturality32-uncompiled-20261023/source/FaltingsRRVerticalNativeHaarComparison.lean",
+      "source_sha256": "2a4e49210eada705f7412a8cac65ab1239801cfe93811450df2736bcf2ed8a2f",
+      "binding": "CURRENT_ACCEPTED_SOURCE_RECEIPT",
+      "receipt": "<temporary-check>/faltings-whole-rr-source-assembly01-20261022/kernel-validation/actual408_native_haar_determinant_receiver/receipt.json",
+      "receipt_sha256": "86bbf211a979f2f3802cebb1df7e2acd277cd16b900901f4455f349179e58518"
+    }
+  ],
+  "pending_direct_dependencies": [],
+  "all_direct_imports_accepted": true,
+  "required_audits": [
+    "ArithCoh.Faltings.RiemannRochConstruction.verticalHeadDeterminantApplication_hasExt_readback"
+  ],
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.verticalHeadDeterminantApplication_hasExt_readback",
+  "reason": "Abstract equality for the SAME determinant equivalence evaluated by the SAME norm function, with only two Prop-valued HasExt witnesses. Subsingleton elimination only, no geometric hypotheses or map/norm compatibility premise.",
+  "execution_import_binding_status": "ALL_DIRECT_ARTIFACT_HASHES_VERIFIED",
+  "preparation_metadata_role": "Frozen source-plan fields such as pending_direct_dependencies and source_only_not_kernel_acceptance describe preparation; terminal receipt status supplies actual outcome.",
+  "command": [
+    "<system-tools>/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M5000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=8",
+    "-DstderrAsMessages=false",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRVerticalHeadDeterminantProofReadback.olean",
+    "FaltingsRRVerticalHeadDeterminantProofReadback.lean"
+  ],
+  "started_utc": "2026-10-23T07:49:10.331968+00:00",
+  "exit_code": 0,
+  "peak_child_rss_kib": 3780064,
+  "elapsed_seconds": 34.811,
+  "finished_utc": "2026-10-23T07:49:45.143210+00:00",
+  "log_sha256": "25d055b780387be2e82bf94f05be5df618ad60abd6d2c6bc1de8db9f8916c971",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRVerticalHeadDeterminantProofReadback.olean",
+      "sha256": "5ee3c869740687df613afc84375b50a0240b42b5ad76103b0d9a62ef13241d50",
+      "bytes": 228528
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "order": 53,
+  "status": "ACCEPTED_SOURCE",
+  "module": "RequestProject.SerreLambda.S3BSerreTwoTermInverse",
+  "source": "<temporary-check>/faltings-s3b-inverse-explicit-lift-owner01-uncompiled-20261023/source/RequestProject/SerreLambda/S3BSerreTwoTermInverse.lean",
+  "source_sha256": "384fa20cef4e9786189c845a9989dc1d33c5aa07775549d80dab75af5ee975f2",
+  "source_root": "<temporary-check>/faltings-s3b-inverse-explicit-lift-owner01-uncompiled-20261023/source",
+  "environment": "<temporary-check>/faltings-s3b-inverse-explicit-lift-owner01-uncompiled-20261023/environment.json",
+  "environment_sha256": "ef80b248a622e8dc8ac9f893cbb6882b4be1b7e04209f03500ce5c038e63175a",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/S3BSerreTwoTermInverse.olean",
+  "imports": [
+    {
+      "module": "RequestProject.SerreLambda.S3BSerreTwoTermComparison",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/S3BSerreTwoTermComparison.olean",
+      "sha256": "4405666f4463a1f4347add806f80d9b018db2cb1f27533628578096034a38b7a",
+      "bytes": 555000,
+      "binding": "CURRENT_ACCEPTED_SOURCE_RECEIPT",
+      "source": "<temporary-check>/faltings-s3b214-batched-owner-cut03-uncompiled-20261023/source/RequestProject/SerreLambda/S3BSerreTwoTermComparison.lean",
+      "source_sha256": "db91e4e8fe7f1a217ff252dd6e90216bc7329399166183c52e766b340769dd63",
+      "receipt": "<temporary-check>/faltings-whole-rr-source-assembly01-20261022/kernel-validation/library458_s3b214_owner_118/receipt.json",
+      "receipt_sha256": "201f2189494c03cd89f13e01601984ec9b7741fa4f32d877802c869ef1e3d34e"
+    },
+    {
+      "module": "RequestProject.Curves.PerfectModel",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/Curves/PerfectModel.olean",
+      "sha256": "97951acabe98d7fd05d1ae489274a18923419941f8afc670e14fc293474270ca",
+      "binding": "CURRENT_ACCEPTED_SOURCE_RECEIPT",
+      "source": "<temporary-check>/faltings-projective-comparison-owner01-20261022/source/RequestProject/Curves/PerfectModel.lean",
+      "source_sha256": "4057959fc5f13b237257950a4f0d3713fa43c6676d8255602e40b41dae7244e6",
+      "receipt": "<temporary-check>/faltings-whole-rr-source-assembly01-20261022/kernel-validation/library142_perfect_model_oneowner/receipt.json",
+      "receipt_sha256": "dbc671c5a65c53faa350430715d25d7ce09646e98558eb684cd3b56b0a83a07b"
+    },
+    {
+      "module": "Mathlib.LinearAlgebra.Dual.Lemmas",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/Mathlib/LinearAlgebra/Dual/Lemmas.olean",
+      "sha256": "09c7ac24bce880258cb501a0180fb83bbadc7aa0d495cbaa0f02b07a628ecbb5",
+      "bytes": 1146016,
+      "binding": "EXISTING_DONOR_OR_LIBRARY_ARTIFACT_UNCHANGED"
+    }
+  ],
+  "pending_direct_dependencies": [],
+  "all_direct_imports_accepted": true,
+  "execution_gate": "CENTRAL_SOLE_COMPILER_ONLY",
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualRRFixedVerticalWholeHead_quadratic_increment",
+  "reason": "Exact512 missing identifiers: add explicit accepted PerfectModel owner import for original generic lift, quasi-isomorphism, and uniqueness lemmas. Every original S3B declaration body unchanged.",
+  "original_source": {
+    "path": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/source/RequestProject/SerreLambda/S3BSerreTwoTermInverse.lean",
+    "sha256": "ab726903204b4fc16b8b24c0935c7a47b7eb3c24d03717702814e3ee58ec4d3b",
+    "bytes": 2684
+  },
+  "source_only_not_kernel_acceptance": true,
+  "required_audits": [
+    "arithmeticS3BSerreTwoTermInverse",
+    "arithmeticS3BSerreTwoTermInverse_isQuasiIso",
+    "arithmeticS3BSerreTwoTermInverse_independent"
+  ],
+  "supersedes_uncompiled_source": "<temporary-check>/faltings-vertical-whole-endpoint01-uncompiled-20261023/source/RequestProject/SerreLambda/S3BSerreTwoTermInverse.lean",
+  "supersedes_uncompiled_source_sha256": "ab726903204b4fc16b8b24c0935c7a47b7eb3c24d03717702814e3ee58ec4d3b",
+  "diagnostic_receipt": "<temporary-check>/faltings-whole-rr-source-assembly01-20261022/kernel-validation/library512_vertical_trace053/receipt.json",
+  "command": [
+    "<system-tools>/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M5000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=8",
+    "-DstderrAsMessages=false",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/S3BSerreTwoTermInverse.olean",
+    "RequestProject/SerreLambda/S3BSerreTwoTermInverse.lean"
+  ],
+  "started_utc": "2026-10-23T02:58:13.102566+00:00",
+  "exit_code": 0,
+  "elapsed_seconds": 67.408,
+  "finished_utc": "2026-10-23T02:59:20.510871+00:00",
+  "log_sha256": "560f8526b7e22a19d7d84ca3ac2d309f18fe8fe4e0c15aa639c7c39b5ed39690",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/S3BSerreTwoTermInverse.olean",
+      "sha256": "0532f1302f49195cff354683ad9fa0fea41b144049ac42cdcfd3db282d6887cd",
+      "bytes": 156688
+    }
+  ]
+}

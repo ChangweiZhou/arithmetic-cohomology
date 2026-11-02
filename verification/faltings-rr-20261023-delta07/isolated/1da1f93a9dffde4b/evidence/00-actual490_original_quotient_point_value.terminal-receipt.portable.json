@@ -1,0 +1,94 @@
+{
+  "order": 105,
+  "status": "ACCEPTED_SOURCE",
+  "module": "FaltingsRROriginalPrimeMeetingQuotientPointEquality",
+  "source": "<temporary-check>/faltings-vertical-quotient-point-equality96-uncompiled-20261023/source/FaltingsRROriginalPrimeMeetingQuotientPointEquality.lean",
+  "source_sha256": "1da1f93a9dffde4b4e94908aaab79d4156dee4e2328ccc45359bbaed954752c7",
+  "source_root": "<temporary-check>/faltings-vertical-quotient-point-equality96-uncompiled-20261023/source",
+  "environment": "<temporary-check>/faltings-vertical-quotient-point-equality96-uncompiled-20261023/environment.json",
+  "environment_sha256": "f488d6311f98d18d63aee87206a58eaa7088438ffeb9cf0caae83962fb02a3bc",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRROriginalPrimeMeetingQuotientPointEquality.olean",
+  "imports": [
+    {
+      "module": "FaltingsRROriginalPrimeMeetingStalkLiteralReadback",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRROriginalPrimeMeetingStalkLiteralReadback.olean",
+      "sha256": "e704bb3d7817e2bcc9828355c4a9de21759dc3396074f96a048d94f7fdee8778",
+      "source": "<temporary-check>/faltings-vertical-stalk-literal-motive59-uncompiled-20261023/source/FaltingsRROriginalPrimeMeetingStalkLiteralReadback.lean",
+      "source_sha256": "427d67a54d15a4e9c03b5119618071ccb33ce153bff87e9d9bd2eac91c6f001b",
+      "accepted_receipt": "<temporary-check>/faltings-whole-rr-source-assembly01-20261022/kernel-validation/actual395_stalk_literal_readback/receipt.json",
+      "accepted_receipt_sha256": "eb759e1b32c1c24de7b4d4bd5bfe763a2f0cb6eb611e3966d32ff8e4f7b222f6"
+    }
+  ],
+  "pending_direct_dependencies": [],
+  "all_direct_imports_accepted": true,
+  "execution_gate": "CENTRAL_SOLE_COMPILER_ONLY_ALL_DIRECT_HASHES_VERIFIED",
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualRRFixedVerticalWholeHead_quadratic_increment",
+  "reason": "Exact489 standalone original e value only, no486 application. Same hpoint, e0, congrArg/symm/trans. Full inferred point equation and fatal audit; no alternate point law or geometry.",
+  "original_source": {
+    "path": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/source/FaltingsRROriginalPrimeMeetingStalk.lean",
+    "sha256": "42c2fa5e7237a3f7b7aca825aaab26b437643a09b470268aa2f681ac261e5b2a",
+    "bytes": 4899
+  },
+  "source_only_not_kernel_acceptance": true,
+  "required_audits": [
+    "actualRRPrimeMeeting_surfaceQuotientPointEquality"
+  ],
+  "suborder": 1,
+  "supersedes_uncompiled_source": "<temporary-check>/faltings-vertical-stalk-named-composite68-uncompiled-20261023/source/FaltingsRROriginalPrimeMeetingStalkCompositeReadback.lean",
+  "supersedes_uncompiled_source_sha256": "24b084e2acf13b5ef44abca45ff967db6f9f42875a28bcce5af1138f131ffd63",
+  "failure_receipt": "<temporary-check>/faltings-whole-rr-source-assembly01-20261022/kernel-validation/actual426_stalk_named_composite_explicit_schemes/receipt.json",
+  "limits": {
+    "timeout_seconds": 180,
+    "max_memory_mb": 5000,
+    "max_errors": 8,
+    "max_heartbeats": 1000000
+  },
+  "failure_receipt_sha256": "0f0358f3817256ee3a9cb16bab8ecee0a92306e2306789abc972408ffb1efcf6",
+  "fatal_axiom_gate": true,
+  "inferred_result_type_requires_review": true,
+  "diagnostic_evidence_receipt": "<temporary-check>/faltings-whole-rr-source-assembly01-20261022/kernel-validation/actual445_stalk_inner_domain_spine/receipt.json",
+  "diagnostic_evidence_receipt_sha256": "e21519fc528fdb32e910d9a5b95f3d759fc6d1f148cd25024eab94cbd56c44cb",
+  "predecessor_job": "<temporary-check>/faltings-vertical-stalk-witness-map76-uncompiled-20261023/07-FaltingsRROriginalPrimeMeetingStalkWitnessReadback.JOB.json",
+  "predecessor_job_sha256": "f5f4576be2a4c76687e09001c35e76278eec797eb6281861c67d18e092ff7d6a",
+  "direct_import_coverage_verified": [
+    "FaltingsRROriginalPrimeMeetingStalkLiteralReadback"
+  ],
+  "typed_predecessor": "<temporary-check>/faltings-vertical-original-quotient-application85-uncompiled-20261023/JOB.json",
+  "typed_predecessor_sha256": "dc84262534e23864f07fd9928c76a4db0334278ea0d586e97d2a607c02d47a51",
+  "body_bytes_unchanged": false,
+  "split_body_arguments_unchanged": true,
+  "direct_source_imports_verified": [
+    "FaltingsRROriginalPrimeMeetingStalkLiteralReadback"
+  ],
+  "execution_import_binding_status": "ALL_DIRECT_ARTIFACT_HASHES_VERIFIED",
+  "preparation_metadata_role": "Frozen source-plan fields such as pending_direct_dependencies and source_only_not_kernel_acceptance describe preparation; terminal receipt status supplies actual outcome.",
+  "command": [
+    "<system-tools>/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M5000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=8",
+    "-DstderrAsMessages=false",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRROriginalPrimeMeetingQuotientPointEquality.olean",
+    "FaltingsRROriginalPrimeMeetingQuotientPointEquality.lean"
+  ],
+  "started_utc": "2026-10-23T10:15:15.333570+00:00",
+  "exit_code": 0,
+  "peak_child_rss_kib": 3724732,
+  "elapsed_seconds": 11.958,
+  "finished_utc": "2026-10-23T10:15:27.291366+00:00",
+  "log_sha256": "7557661c483a69f8294a4ea8c023db84a1ec3dd578d2ac4937d1831ae9f63c41",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRROriginalPrimeMeetingQuotientPointEquality.olean",
+      "sha256": "05d3048332fb2aff942f0d92aa037ce575b33f5009705bb7a471b6b8480ee0f9",
+      "bytes": 346160
+    }
+  ]
+}

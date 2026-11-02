@@ -1,0 +1,135 @@
+BEGIN FaltingsRRVerticalHeadCoherence.verticalAssocCover
+BEGIN FaltingsRRVerticalHeadCoherence.verticalAssoc_section
+BEGIN FaltingsRRVerticalHeadCoherence.verticalTensorPullback_hom_ext
+BEGIN FaltingsRRVerticalHeadCoherence.verticalTensorUnitTail
+BEGIN FaltingsRRVerticalHeadCoherence.verticalTensorUnitTail_section
+BEGIN FaltingsRRVerticalHeadCoherence.verticalLeftUnit_naturality
+BEGIN FaltingsRRVerticalHeadCoherence.verticalTensorUnit_product
+BEGIN FaltingsRRVerticalHeadCoherence.verticalTensorUnitTail_assoc
+BEGIN FaltingsRRVerticalHeadCoherence.verticalPullbackUnit_section
+BEGIN FaltingsRRVerticalHeadCoherence.verticalTensorUnitTail_unit
+BEGIN FaltingsRRVerticalHeadCoherence.verticalTensorUnitTail_suffix
+ORIGINAL TENSOR COHERENCE CORE COMPLETE
+FaltingsRRVerticalTensorCoherenceCore.lean:220:46: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+@ArithCoh.Faltings.RiemannRochConstruction.verticalAssocCover : {X : Scheme} →
+  (F G H : X.Modules) → LocallyRankOne F → LocallyRankOne G → LocallyRankOne H → ↥X → X.Opens
+ArithCoh.Faltings.RiemannRochConstruction.verticalAssocCover: [propext, Quot.sound, Classical.choice]
+@ArithCoh.Faltings.RiemannRochConstruction.verticalAssoc_section : ∀ {X : Scheme} (F G H : X.Modules)
+  (hF : LocallyRankOne F) (hG : LocallyRankOne G) (hH : LocallyRankOne H) (t : ↥X),
+  ∀ W ≤ ArithCoh.Faltings.RiemannRochConstruction.verticalAssocCover F G H hF hG hH t,
+    ∀ (x : ↑Γ(F, W)) (y : ↑Γ(G, W)) (z : ↑Γ(H, W)),
+      (ConcreteCategory.hom (Scheme.Modules.Hom.app (tensorAssocLineIso F G H hF hG hH).hom W))
+          ((sheafTensorSection (sheafTensor F G) H W) ((sheafTensorSection F G W) (x ⊗ₜ[↑Γ(X, W)] y) ⊗ₜ[↑Γ(X, W)] z)) =
+        (sheafTensorSection F (sheafTensor G H) W) (x ⊗ₜ[↑Γ(X, W)] (sheafTensorSection G H W) (y ⊗ₜ[↑Γ(X, W)] z))
+ArithCoh.Faltings.RiemannRochConstruction.verticalAssoc_section: [propext, Quot.sound, Classical.choice]
+@ArithCoh.Faltings.RiemannRochConstruction.verticalTensorUnitTail : {X Y : Scheme} →
+  (f : Y ⟶ X) →
+    (F G : X.Modules) →
+      LocallyRankOne F →
+        LocallyRankOne G →
+          ((Scheme.Modules.pullback f).obj F ≅ SheafOfModules.unit Y.ringCatSheaf) →
+            ((Scheme.Modules.pullback f).obj (sheafTensor F G) ≅ (Scheme.Modules.pullback f).obj G)
+ArithCoh.Faltings.RiemannRochConstruction.verticalTensorUnitTail: [propext, Quot.sound, Classical.choice]
+@ArithCoh.Faltings.RiemannRochConstruction.verticalTensorUnitTail_assoc : ∀ {X Y : Scheme} (f : Y ⟶ X)
+  (F G H : X.Modules) (hF : LocallyRankOne F) (hG : LocallyRankOne G) (hH : LocallyRankOne H)
+  (eF : (Scheme.Modules.pullback f).obj F ≅ SheafOfModules.unit Y.ringCatSheaf)
+  (eG : (Scheme.Modules.pullback f).obj G ≅ SheafOfModules.unit Y.ringCatSheaf),
+  ArithCoh.Faltings.RiemannRochConstruction.verticalTensorUnitTail f (sheafTensor F G) H ⋯ hH
+      (ArithCoh.Faltings.RiemannRochConstruction.verticalTensorUnitTail f F G hF hG eF ≪≫ eG) =
+    (Scheme.Modules.pullback f).mapIso (tensorAssocLineIso F G H hF hG hH) ≪≫
+      ArithCoh.Faltings.RiemannRochConstruction.verticalTensorUnitTail f F (sheafTensor G H) hF ⋯ eF ≪≫
+        ArithCoh.Faltings.RiemannRochConstruction.verticalTensorUnitTail f G H hG hH eG
+ArithCoh.Faltings.RiemannRochConstruction.verticalTensorUnitTail_assoc: [propext, Quot.sound, Classical.choice]
+@ArithCoh.Faltings.RiemannRochConstruction.verticalTensorUnitTail_unit : ∀ {X Y : Scheme} (f : Y ⟶ X) (H : X.Modules)
+  (hH : LocallyRankOne H),
+  ArithCoh.Faltings.RiemannRochConstruction.verticalTensorUnitTail f (SheafOfModules.unit X.ringCatSheaf) H ⋯ hH
+      (pullbackUnitIso f) =
+    (Scheme.Modules.pullback f).mapIso (sheafTensorLeftUnitIso H)
+ArithCoh.Faltings.RiemannRochConstruction.verticalTensorUnitTail_unit: [propext, Quot.sound, Classical.choice]
+@ArithCoh.Faltings.RiemannRochConstruction.verticalTensorPullback_hom_ext : ∀ {X Y : Scheme} (f : Y ⟶ X)
+  (F G : X.Modules) {ι : Type} (U : ι → X.Opens) (A : (i : ι) → ModuleTrivialOn F (U i))
+  (B : (i : ι) → ModuleTrivialOn G (U i)),
+  ⨆ i, U i = ⊤ →
+    ∀ (M : Y.Modules) (a b : (Scheme.Modules.pullback f).obj (sheafTensor F G) ⟶ M),
+      (∀ (i : ι) (x : ↑Γ(F, U i)) (y : ↑Γ(G, U i)),
+          (ConcreteCategory.hom (Scheme.Modules.Hom.app a (f ⁻¹ᵁ U i)))
+              ((ConcreteCategory.hom
+                  (Scheme.Modules.Hom.app ((Scheme.Modules.pullbackPushforwardAdjunction f).unit.app (sheafTensor F G))
+                    (U i)))
+                ((sheafTensorSection F G (U i)) (x ⊗ₜ[↑Γ(X, U i)] y))) =
+            (ConcreteCategory.hom (Scheme.Modules.Hom.app b (f ⁻¹ᵁ U i)))
+              ((ConcreteCategory.hom
+                  (Scheme.Modules.Hom.app ((Scheme.Modules.pullbackPushforwardAdjunction f).unit.app (sheafTensor F G))
+                    (U i)))
+                ((sheafTensorSection F G (U i)) (x ⊗ₜ[↑Γ(X, U i)] y)))) →
+        a = b
+_private.FaltingsRRVerticalTensorCoherenceCore.0.ArithCoh.Faltings.RiemannRochConstruction.verticalTensorPullback_hom_ext: [propext,
+ Quot.sound,
+ Classical.choice]
+@ArithCoh.Faltings.RiemannRochConstruction.verticalTensorUnitTail_section : ∀ {X Y : Scheme} (f : Y ⟶ X)
+  (F G : X.Modules) (hF : LocallyRankOne F) (hG : LocallyRankOne G)
+  (eF : (Scheme.Modules.pullback f).obj F ≅ SheafOfModules.unit Y.ringCatSheaf) (i : ↥X),
+  ∀ W ≤ (commonFrames F G hF hG).U i,
+    ∀ (x : ↑Γ(F, W)) (y : ↑Γ(G, W)),
+      (ConcreteCategory.hom
+            (Scheme.Modules.Hom.app
+              (ArithCoh.Faltings.RiemannRochConstruction.verticalTensorUnitTail f F G hF hG eF).hom (f ⁻¹ᵁ W)))
+          ((ConcreteCategory.hom
+              (Scheme.Modules.Hom.app ((Scheme.Modules.pullbackPushforwardAdjunction f).unit.app (sheafTensor F G)) W))
+            ((sheafTensorSection F G W) (x ⊗ₜ[↑Γ(X, W)] y))) =
+        (have this :=
+            (ConcreteCategory.hom (Scheme.Modules.Hom.app eF.hom (f ⁻¹ᵁ W)))
+              ((ConcreteCategory.hom
+                  (Scheme.Modules.Hom.app ((Scheme.Modules.pullbackPushforwardAdjunction f).unit.app F) W))
+                x);
+          this) •
+          have this :=
+            (ConcreteCategory.hom
+                (Scheme.Modules.Hom.app ((Scheme.Modules.pullbackPushforwardAdjunction f).unit.app G) W))
+              y;
+          this
+_private.FaltingsRRVerticalTensorCoherenceCore.0.ArithCoh.Faltings.RiemannRochConstruction.verticalTensorUnitTail_section: [propext,
+ Quot.sound,
+ Classical.choice]
+@ArithCoh.Faltings.RiemannRochConstruction.verticalLeftUnit_naturality : ∀ {X : Scheme} {F G : X.Modules} (a : F ⟶ G),
+  sheafTensorMap (𝟙 (SheafOfModules.unit X.ringCatSheaf)) a ≫ (sheafTensorLeftUnitIso G).hom =
+    (sheafTensorLeftUnitIso F).hom ≫ a
+_private.FaltingsRRVerticalTensorCoherenceCore.0.ArithCoh.Faltings.RiemannRochConstruction.verticalLeftUnit_naturality: [propext,
+ Quot.sound,
+ Classical.choice]
+@ArithCoh.Faltings.RiemannRochConstruction.verticalTensorUnit_product : ∀ {X Y : Scheme} (f : Y ⟶ X) (F G : X.Modules)
+  (hF : LocallyRankOne F) (hG : LocallyRankOne G)
+  (eF : (Scheme.Modules.pullback f).obj F ≅ SheafOfModules.unit Y.ringCatSheaf)
+  (eG : (Scheme.Modules.pullback f).obj G ≅ SheafOfModules.unit Y.ringCatSheaf),
+  (have c := commonFrames F G hF hG;
+    originalTensorPullbackIso f c.U c.A c.B ⋯ ≪≫
+      sheafTensorIso eF eG ≪≫ sheafTensorLeftUnitIso (SheafOfModules.unit Y.ringCatSheaf)) =
+    ArithCoh.Faltings.RiemannRochConstruction.verticalTensorUnitTail f F G hF hG eF ≪≫ eG
+_private.FaltingsRRVerticalTensorCoherenceCore.0.ArithCoh.Faltings.RiemannRochConstruction.verticalTensorUnit_product: [propext,
+ Quot.sound,
+ Classical.choice]
+@ArithCoh.Faltings.RiemannRochConstruction.verticalPullbackUnit_section : ∀ {X Y : Scheme} (f : Y ⟶ X) (W : X.Opens)
+  (r : ↑Γ(X, W)),
+  (ConcreteCategory.hom (Scheme.Modules.Hom.app (pullbackUnitIso f).hom (f ⁻¹ᵁ W)))
+      ((ConcreteCategory.hom
+          (Scheme.Modules.Hom.app
+            ((Scheme.Modules.pullbackPushforwardAdjunction f).unit.app (SheafOfModules.unit X.ringCatSheaf)) W))
+        r) =
+    (ConcreteCategory.hom (Scheme.Hom.app f W)) r
+_private.FaltingsRRVerticalTensorCoherenceCore.0.ArithCoh.Faltings.RiemannRochConstruction.verticalPullbackUnit_section: [propext,
+ Quot.sound,
+ Classical.choice]
+@ArithCoh.Faltings.RiemannRochConstruction.verticalTensorUnitTail_suffix : ∀ {X Y : Scheme} (f : Y ⟶ X)
+  (F G : X.Modules) (hF : LocallyRankOne F) (hG : LocallyRankOne G)
+  (eF : (Scheme.Modules.pullback f).obj F ≅ SheafOfModules.unit Y.ringCatSheaf) (T : Y.Modules)
+  (eG : (Scheme.Modules.pullback f).obj G ≅ T),
+  (have c := commonFrames F G hF hG;
+    originalTensorPullbackIso f c.U c.A c.B ⋯ ≪≫
+      sheafTensorIso (Iso.refl ((Scheme.Modules.pullback f).obj F)) eG ≪≫
+        sheafTensorIso eF (Iso.refl T) ≪≫ sheafTensorLeftUnitIso T ≪≫ eG.symm) =
+    ArithCoh.Faltings.RiemannRochConstruction.verticalTensorUnitTail f F G hF hG eF
+_private.FaltingsRRVerticalTensorCoherenceCore.0.ArithCoh.Faltings.RiemannRochConstruction.verticalTensorUnitTail_suffix: [propext,
+ Quot.sound,
+ Classical.choice]

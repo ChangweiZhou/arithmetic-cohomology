@@ -1,0 +1,26 @@
+READBACK: abstract proof-argument equality and pasting complete
+BEGIN verticalNativeFixedIdealIso_hom_readback
+BODY COMPLETE verticalNativeFixedIdealIso_hom_readback
+AUDIT COMPLETE FaltingsRRVerticalNativeIdealHomReadback
+FaltingsRRVerticalNativeIdealHomReadback.lean:84:8: warning: automatically included section variable(s) unused in theorem `_private.FaltingsRRVerticalNativeIdealHomReadback.0.ArithCoh.Faltings.RiemannRochConstruction.verticalNativeFixedIdealIso_hom_readback`:
+  [AlgebraicGeometry.IsIntegral C.X]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [AlgebraicGeometry.IsIntegral C.X] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+@ArithCoh.Faltings.RiemannRochConstruction.proofWitnessPair_output : ∀ {P Q : Prop} {D : Sort u_1} (F : P → Q → D)
+  (p p' : P) (q q' : Q), F p q = F p' q'
+@ArithCoh.Faltings.RiemannRochConstruction.mapEquality_compose : ∀ {A : Sort u_1} {B : Sort u_2} (f : A → B) {x y : A}
+  {z : B}, x = y → f y = z → f x = z
+@ArithCoh.Faltings.RiemannRochConstruction.verticalNativeFixedIdealIso_hom_readback : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ProjectiveFlatRelativeCurve K) [AlgebraicGeometry.IsIntegral C.X]
+  (p : ArithCoh.Faltings.RiemannRochConstruction.actualRRPrime✝ C) (hp : (C.f ↑p).asIdeal ≠ ⊥),
+  (ArithCoh.Faltings.RiemannRochConstruction.verticalNativeFixedIdealIso C p hp).hom =
+    (originalClosedImmersion_idealModulesIso (ArithCoh.Faltings.RiemannRochConstruction.nativeIota✝ C p hp) ≪≫
+        eqToIso ⋯ ≪≫
+          (originalClosedImmersion_idealModulesIso (ArithCoh.Faltings.RiemannRochConstruction.fixedIota✝ C p)).symm).hom
+_private.FaltingsRRVerticalNativeIdealHomReadback.0.ArithCoh.Faltings.RiemannRochConstruction.proofWitnessPair_output: []
+_private.FaltingsRRVerticalNativeIdealHomReadback.0.ArithCoh.Faltings.RiemannRochConstruction.mapEquality_compose: []
+_private.FaltingsRRVerticalNativeIdealHomReadback.0.ArithCoh.Faltings.RiemannRochConstruction.verticalNativeFixedIdealIso_hom_readback: [propext,
+ Quot.sound,
+ Classical.choice]

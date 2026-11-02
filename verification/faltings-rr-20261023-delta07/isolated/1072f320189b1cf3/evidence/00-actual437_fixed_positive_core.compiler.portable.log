@@ -1,0 +1,101 @@
+BEGIN FaltingsRRVerticalFixedPositiveHead.fixedHeadTopTransport_trans
+BEGIN FaltingsRRVerticalFixedPositiveHead.fixedHeadDeterminantEquiv_trans
+BEGIN FaltingsRRVerticalFixedPositiveHead.verticalFixedPositiveTensorComplexIso
+BEGIN FaltingsRRVerticalFixedPositiveHead.verticalNativeFixed_unit_factorization
+BEGIN FaltingsRRVerticalFixedPositiveHead.(w
+BEGIN FaltingsRRVerticalFixedPositiveHead.(w
+BEGIN FaltingsRRVerticalFixedPositiveHead.actualRRVerticalFixedPositiveHeadNorm
+FIXED POSITIVE CORE DECLARATIONS COMPLETE
+@ArithCoh.Faltings.RiemannRochConstruction.fixedHeadTopTransport_trans : ∀ {V W U : Type} [inst : AddCommGroup V]
+  [inst_1 : _root_.Module ℂ V] [FiniteDimensional ℂ V] [inst_3 : AddCommGroup W] [inst_4 : _root_.Module ℂ W]
+  [inst_5 : AddCommGroup U] [inst_6 : _root_.Module ℂ U] (e : V ≃ₗ[ℂ] W) (f : W ≃ₗ[ℂ] U),
+  topExteriorTransport (e ≪≫ₗ f) = topExteriorTransport e ≪≫ₗ topExteriorTransport f
+_private.FaltingsRRVerticalFixedPositiveHeadCore.0.ArithCoh.Faltings.RiemannRochConstruction.fixedHeadTopTransport_trans: [propext,
+ Quot.sound,
+ Classical.choice]
+@ArithCoh.Faltings.RiemannRochConstruction.fixedHeadDeterminantEquiv_trans : ∀ {X : Scheme}
+  [inst : HasExt (Sheaf (Opens.grothendieckTopology ↥X) AddCommGrpCat)] (φ : ℂ →+* ↑Γ(X, ⊤)) {L M N : X.Modules}
+  (e : L ≅ M) (f : M ≅ N) [FiniteDimensional ℂ (HR φ L 0)] [FiniteDimensional ℂ (HR φ L 1)],
+  determinantEquiv φ (e ≪≫ f) = determinantEquiv φ e ≪≫ₗ determinantEquiv φ f
+ArithCoh.Faltings.RiemannRochConstruction.fixedHeadDeterminantEquiv_trans: [propext, Quot.sound, Classical.choice]
+@ArithCoh.Faltings.RiemannRochConstruction.verticalFixedPositiveTensorComplexIso : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ProjectiveFlatRelativeCurve K) →
+        [inst_2 : AlgebraicGeometry.IsIntegral C.X] →
+          (hregular :
+              ∀ (y : ↥C.X),
+                ↑(Submodule.spanFinrank (IsLocalRing.maximalIdeal ↑(C.X.presheaf.stalk y))) =
+                  ringKrullDim ↑(C.X.presheaf.stalk y)) →
+            (hdim : ∀ (y : ↥C.X), ringKrullDim ↑(C.X.presheaf.stalk y) ≤ 2) →
+              (p : ArithCoh.Faltings.RiemannRochConstruction.actualRRPrime✝ C) →
+                (C.f ↑p).asIdeal ≠ ⊥ →
+                  (N : C.X.Modules) →
+                    LocallyRankOne N →
+                      (σ : K →+* ℂ) →
+                        (Scheme.Modules.pullback (complexFibreι C σ)).obj
+                            (sheafTensor
+                              (ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimePositive✝ C hregular hdim p) N) ≅
+                          (Scheme.Modules.pullback (complexFibreι C σ)).obj N
+ArithCoh.Faltings.RiemannRochConstruction.verticalFixedPositiveTensorComplexIso: [propext, Quot.sound, Classical.choice]
+@ArithCoh.Faltings.RiemannRochConstruction.verticalNativeFixed_unit_factorization : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ProjectiveFlatRelativeCurve K) [inst_2 : AlgebraicGeometry.IsIntegral C.X]
+  (hregular :
+    ∀ (y : ↥C.X),
+      ↑(Submodule.spanFinrank (IsLocalRing.maximalIdeal ↑(C.X.presheaf.stalk y))) =
+        ringKrullDim ↑(C.X.presheaf.stalk y))
+  (hdim : ∀ (y : ↥C.X), ringKrullDim ↑(C.X.presheaf.stalk y) ≤ 2)
+  (p : ArithCoh.Faltings.RiemannRochConstruction.actualRRPrime✝ C) (hp : (C.f ↑p).asIdeal ≠ ⊥) (N : C.X.Modules)
+  (hN : LocallyRankOne N) (σ : K →+* ℂ),
+  ArithCoh.Faltings.RiemannRochConstruction.verticalNativePositiveComplexIso C hregular hdim p hp N hN σ =
+    (Scheme.Modules.pullback (complexFibreι C σ)).mapIso
+        (ArithCoh.Faltings.RiemannRochConstruction.verticalNativeFixedPositiveTwistIso C hregular hdim p hp N hN) ≪≫
+      ArithCoh.Faltings.RiemannRochConstruction.verticalFixedPositiveTensorComplexIso C hregular hdim p hp N hN σ
+_private.FaltingsRRVerticalFixedPositiveHeadCore.0.ArithCoh.Faltings.RiemannRochConstruction.verticalNativeFixed_unit_factorization: [propext,
+ Quot.sound,
+ Classical.choice]
+@ArithCoh.Faltings.RiemannRochConstruction.actualRRVerticalFixedPositiveHeadNorm : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ProjectiveFlatRelativeCurve K) →
+        [inst_2 : AlgebraicGeometry.IsIntegral C.X] →
+          (hregular :
+              ∀ (y : ↥C.X),
+                ↑(Submodule.spanFinrank (IsLocalRing.maximalIdeal ↑(C.X.presheaf.stalk y))) =
+                  ringKrullDim ↑(C.X.presheaf.stalk y)) →
+            (hdim : ∀ (y : ↥C.X), ringKrullDim ↑(C.X.presheaf.stalk y) ≤ 2) →
+              (hSmooth : SmoothOfRelativeDimension 1 (genericFibreMap C)) →
+                ((w : InfinitePlace K) →
+                    ComplexFibreFiniteFramePartition C w.embedding hSmooth (SheafOfModules.unit C.X.ringCatSheaf)) →
+                  ((w : InfinitePlace K) →
+                      ComplexFibreSmoothAreaDensity C w.embedding hSmooth (SheafOfModules.unit C.X.ringCatSheaf)) →
+                    (∀ (w : InfinitePlace K), PreconnectedSpace (ComplexRationalPoint C w.embedding)) →
+                      (ν0 :
+                          (w : InfinitePlace K) →
+                            pointLambda C w.embedding
+                                (complexLine C w.embedding (SheafOfModules.unit C.X.ringCatSheaf)) →
+                              ℝ) →
+                        (∀ (w : InfinitePlace K) (c : ℂ)
+                            (x :
+                              pointLambda C w.embedding
+                                (complexLine C w.embedding (SheafOfModules.unit C.X.ringCatSheaf))),
+                            ν0 w (c • x) = ‖c‖ * ν0 w x) →
+                          (∀ (w : InfinitePlace K)
+                              (x :
+                                pointLambda C w.embedding
+                                  (complexLine C w.embedding (SheafOfModules.unit C.X.ringCatSheaf))),
+                              x ≠ 0 → 0 < ν0 w x) →
+                            (d : ArithCoh.Faltings.RiemannRochConstruction.actualRRPrime✝ C →₀ ℤ) →
+                              (ps : List (ArithCoh.Faltings.RiemannRochConstruction.actualRRPrime✝¹ C)) →
+                                (p : ArithCoh.Faltings.RiemannRochConstruction.actualRRPrime✝² C) →
+                                  (C.f ↑p).asIdeal ≠ ⊥ →
+                                    (w : InfinitePlace K) →
+                                      pointLambda C w.embedding
+                                          (complexLine C w.embedding
+                                            (sheafTensor
+                                              (ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimePositive✝ C
+                                                hregular hdim p)
+                                              (ArithCoh.Faltings.RiemannRochConstruction.actualRRFiniteSheafList✝ C
+                                                hregular hdim d ps))) →
+                                        ℝ
+ArithCoh.Faltings.RiemannRochConstruction.actualRRVerticalFixedPositiveHeadNorm: [propext, Quot.sound, Classical.choice]

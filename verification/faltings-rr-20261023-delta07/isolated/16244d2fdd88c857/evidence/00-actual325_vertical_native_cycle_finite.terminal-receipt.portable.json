@@ -1,0 +1,71 @@
+{
+  "order": 100,
+  "status": "ACCEPTED_SOURCE",
+  "module": "FaltingsRRVerticalPrimeCycleFinite",
+  "source": "<temporary-check>/faltings-vertical-immediate-cycle-finite-synchronous30-uncompiled-20261023/source/FaltingsRRVerticalPrimeCycleFinite.lean",
+  "source_sha256": "16244d2fdd88c8571e16e1cbcad50e64d9a8d7e5dbf1cb56c548df6c3bc5c981",
+  "source_root": "<temporary-check>/faltings-vertical-immediate-cycle-finite-synchronous30-uncompiled-20261023/source",
+  "environment": "<temporary-check>/faltings-vertical-immediate-cycle-finite-synchronous30-uncompiled-20261023/FaltingsRRVerticalPrimeCycleFinite.environment.json",
+  "environment_sha256": "3cc71204ab32dc9be459241a75b9f6d78344a2528bd3ef088258630ce0186ee5",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRVerticalPrimeCycleFinite.olean",
+  "imports": [
+    {
+      "module": "FaltingsRRActualNativeCycleAffine",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRActualNativeCycleAffine.olean",
+      "sha256": "3142cd23c27dd4f162bc77fe64eea8ff78cf3854fbc54d9c1950a02fae3e0d7b",
+      "binding": "BIND_FROM_SUCCESSFUL_EARLIER_JOB_RECEIPT_BEFORE_EXECUTION",
+      "pending_job_order": 99,
+      "binding_receipt": "<temporary-check>/faltings-whole-rr-source-assembly01-20261022/kernel-validation/actual323_vertical_native_cycle_affine/receipt.json",
+      "binding_receipt_sha256": "59df5914f7b54a8ab2155bd74ea90c7e0282196284c0a438e009a56715aeae2f",
+      "binding_source_sha256": "bebeaf840c16e1ec42c87d3be4bda3f01779f86d7d37b147bf99a9f95e8c1de4"
+    }
+  ],
+  "pending_direct_dependencies": [
+    "FaltingsRRActualNativeCycleAffine"
+  ],
+  "all_direct_imports_accepted": false,
+  "execution_gate": "BIND_SUCCESSFUL_PREDECESSOR_OUTPUT_HASHES_THEN_CENTRAL_SOLE_COMPILER",
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualRRFixedVerticalWholeHead_quadratic_increment",
+  "reason": "Preflight requested after312 asynchronous empty-log run: only Elab.async=false and stderrAsMessages=false plus tested flushed BEGIN boundaries at original declarations. All mathematical bytes preserved; no new prerequisites or inference changes.",
+  "original_source": {
+    "path": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/source/FaltingsRRVerticalPrimeCycleFinite.lean",
+    "sha256": "56e819280b2a882afa58928795212dbef72d66eb9f4074a212af71e1fa8e8a49",
+    "bytes": 2680
+  },
+  "source_only_not_kernel_acceptance": true,
+  "required_audits": [
+    "actualRRNativeVerticalPrimeCycle_isFinite"
+  ],
+  "supersedes_uncompiled_source": "<temporary-check>/faltings-vertical-whole-endpoint01-uncompiled-20261023/source/FaltingsRRVerticalPrimeCycleFinite.lean",
+  "supersedes_uncompiled_source_sha256": "56e819280b2a882afa58928795212dbef72d66eb9f4074a212af71e1fa8e8a49",
+  "execution_import_binding_status": "ALL_DIRECT_ARTIFACT_HASHES_VERIFIED",
+  "preparation_metadata_role": "Frozen source-plan fields such as pending_direct_dependencies and source_only_not_kernel_acceptance describe preparation; terminal receipt status supplies actual outcome.",
+  "command": [
+    "<system-tools>/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M5000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=8",
+    "-DstderrAsMessages=false",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRVerticalPrimeCycleFinite.olean",
+    "FaltingsRRVerticalPrimeCycleFinite.lean"
+  ],
+  "started_utc": "2026-10-23T04:40:18.901922+00:00",
+  "exit_code": 0,
+  "elapsed_seconds": 12.417,
+  "finished_utc": "2026-10-23T04:40:31.318657+00:00",
+  "log_sha256": "4a40740475cebc6176d33c787230ae52a1b90adc5acc5f7760b90c69ed707f19",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRVerticalPrimeCycleFinite.olean",
+      "sha256": "5d065fd79b43eb06a50a723e8a7f615380dc71d41afada6bad7ea194b3ddc67d",
+      "bytes": 154240
+    }
+  ]
+}
