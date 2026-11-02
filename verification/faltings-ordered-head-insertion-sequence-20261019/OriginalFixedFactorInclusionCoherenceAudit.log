@@ -1,0 +1,60 @@
+@ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.fixedFactorRestriction_inclusion : ∀
+  {X Y : AlgebraicGeometry.Scheme} (j : X ⟶ Y) [inst : AlgebraicGeometry.IsOpenImmersion j] {M : Y.Modules}
+  (i : M ⟶ SheafOfModules.unit Y.ringCatSheaf),
+  CategoryTheory.CategoryStruct.comp ((AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback j).hom.app M)
+      (ArithCoh.Archimedean.ThetaFamily.originalPulledInclusion j i) =
+    ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.fixedFactorRestrictedInclusion✝ j i
+'ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.fixedFactorRestriction_inclusion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.fixedFactorPullbackComp_inclusion : ∀
+  {X Y Z : AlgebraicGeometry.Scheme} (a : X ⟶ Y) (b : Y ⟶ Z) {M : Z.Modules}
+  (i : M ⟶ SheafOfModules.unit Z.ringCatSheaf),
+  CategoryTheory.CategoryStruct.comp ((AlgebraicGeometry.Scheme.Modules.pullbackComp a b).hom.app M)
+      (ArithCoh.Archimedean.ThetaFamily.originalPulledInclusion (CategoryTheory.CategoryStruct.comp a b) i) =
+    ArithCoh.Archimedean.ThetaFamily.originalPulledInclusion a
+      (ArithCoh.Archimedean.ThetaFamily.originalPulledInclusion b i)
+'ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.fixedFactorPullbackComp_inclusion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.fixedFactorPullbackComp_inv_inclusion : ∀
+  {X Y Z : AlgebraicGeometry.Scheme} (a : X ⟶ Y) (b : Y ⟶ Z) {M : Z.Modules}
+  (i : M ⟶ SheafOfModules.unit Z.ringCatSheaf),
+  CategoryTheory.CategoryStruct.comp ((AlgebraicGeometry.Scheme.Modules.pullbackComp a b).inv.app M)
+      (ArithCoh.Archimedean.ThetaFamily.originalPulledInclusion a
+        (ArithCoh.Archimedean.ThetaFamily.originalPulledInclusion b i)) =
+    ArithCoh.Archimedean.ThetaFamily.originalPulledInclusion (CategoryTheory.CategoryStruct.comp a b) i
+'ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.fixedFactorPullbackComp_inv_inclusion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.fixedFactorPullbackCongr_inclusion : ∀
+  {X Y : AlgebraicGeometry.Scheme} {a b : X ⟶ Y} (h : a = b) {M : Y.Modules}
+  (i : M ⟶ SheafOfModules.unit Y.ringCatSheaf),
+  CategoryTheory.CategoryStruct.comp ((AlgebraicGeometry.Scheme.Modules.pullbackCongr h).hom.app M)
+      (ArithCoh.Archimedean.ThetaFamily.originalPulledInclusion b i) =
+    ArithCoh.Archimedean.ThetaFamily.originalPulledInclusion a i
+'ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.fixedFactorPullbackCongr_inclusion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.fixedFactorPullbackMap_inclusion : ∀
+  {X Y : AlgebraicGeometry.Scheme} (a : X ⟶ Y) {M N : Y.Modules} (u : M ⟶ N)
+  (i : M ⟶ SheafOfModules.unit Y.ringCatSheaf) (k : N ⟶ SheafOfModules.unit Y.ringCatSheaf),
+  CategoryTheory.CategoryStruct.comp u k = i →
+    CategoryTheory.CategoryStruct.comp ((AlgebraicGeometry.Scheme.Modules.pullback a).map u)
+        (ArithCoh.Archimedean.ThetaFamily.originalPulledInclusion a k) =
+      ArithCoh.Archimedean.ThetaFamily.originalPulledInclusion a i
+'ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.fixedFactorPullbackMap_inclusion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.fixedFactorRestrictIso_inclusion : ∀
+  {X Y : AlgebraicGeometry.Scheme} (j : X ⟶ Y) [inst : AlgebraicGeometry.IsOpenImmersion j] {M N : Y.Modules}
+  {P : X.Modules} (e : P ≅ M.restrict j) (u : M ≅ N) (i : M ⟶ SheafOfModules.unit Y.ringCatSheaf)
+  (k : N ⟶ SheafOfModules.unit Y.ringCatSheaf),
+  CategoryTheory.CategoryStruct.comp u.hom k = i →
+    CategoryTheory.CategoryStruct.comp (e ≪≫ (AlgebraicGeometry.Scheme.Modules.restrictFunctor j).mapIso u).hom
+        (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.fixedFactorRestrictedInclusion✝ j k) =
+      CategoryTheory.CategoryStruct.comp e.hom
+        (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.fixedFactorRestrictedInclusion✝¹ j i)
+'ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.fixedFactorRestrictIso_inclusion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

@@ -1,0 +1,555 @@
+@ArithCoh.Archimedean.ThetaFamily.originalIdealInclusion_isIso_offSupport : ∀ {X : AlgebraicGeometry.Scheme}
+  (I : X.IdealSheafData),
+  ∀ U ≤ ArithCoh.Archimedean.ComplexPointInsertion.OffSupportSections.complementOpen I.subschemeι,
+    CategoryTheory.IsIso (AlgebraicGeometry.Scheme.Modules.Hom.app I.toModulesι U)
+'ArithCoh.Archimedean.ThetaFamily.originalIdealInclusion_isIso_offSupport' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.originalIdealComplementSection : {X : AlgebraicGeometry.Scheme} →
+  (I : X.IdealSheafData) →
+    (U : X.Opens) →
+      U ≤ ArithCoh.Archimedean.ComplexPointInsertion.OffSupportSections.complementOpen I.subschemeι →
+        ↑(I.toModules.presheaf.obj (Opposite.op U))
+'ArithCoh.Archimedean.ThetaFamily.originalIdealComplementSection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+def ArithCoh.Archimedean.ThetaFamily.originalIdealComplementSection : {X : AlgebraicGeometry.Scheme} →
+  (I : X.IdealSheafData) →
+    (U : X.Opens) →
+      U ≤ ArithCoh.Archimedean.ComplexPointInsertion.OffSupportSections.complementOpen I.subschemeι →
+        ↑(I.toModules.presheaf.obj (Opposite.op U)) :=
+fun {X} I U hU =>
+  (CategoryTheory.ConcreteCategory.hom (CategoryTheory.inv (AlgebraicGeometry.Scheme.Modules.Hom.app I.toModulesι U))) 1
+@ArithCoh.Archimedean.ThetaFamily.originalIdealComplementSection_inclusion : ∀ {X : AlgebraicGeometry.Scheme}
+  (I : X.IdealSheafData) (U : X.Opens)
+  (hU : U ≤ ArithCoh.Archimedean.ComplexPointInsertion.OffSupportSections.complementOpen I.subschemeι),
+  (CategoryTheory.ConcreteCategory.hom (AlgebraicGeometry.Scheme.Modules.Hom.app I.toModulesι U))
+      (ArithCoh.Archimedean.ThetaFamily.originalIdealComplementSection I U hU) =
+    1
+'ArithCoh.Archimedean.ThetaFamily.originalIdealComplementSection_inclusion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.originalIdealComplementSection_restrict_inclusion : ∀ {X : AlgebraicGeometry.Scheme}
+  (I : X.IdealSheafData) (U V : X.Opens)
+  (hU : U ≤ ArithCoh.Archimedean.ComplexPointInsertion.OffSupportSections.complementOpen I.subschemeι) (hV : V ≤ U),
+  (CategoryTheory.ConcreteCategory.hom (AlgebraicGeometry.Scheme.Modules.Hom.app I.toModulesι V))
+      ((CategoryTheory.ConcreteCategory.hom (I.toModules.presheaf.map (CategoryTheory.homOfLE hV).op))
+        (ArithCoh.Archimedean.ThetaFamily.originalIdealComplementSection I U hU)) =
+    1
+'ArithCoh.Archimedean.ThetaFamily.originalIdealComplementSection_restrict_inclusion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.originalIdealComplementSection_isFrame : ∀ {X : AlgebraicGeometry.Scheme}
+  (I : X.IdealSheafData) (U : X.Opens)
+  (hU : U ≤ ArithCoh.Archimedean.ComplexPointInsertion.OffSupportSections.complementOpen I.subschemeι),
+  AlgebraicGeometry.Scheme.Modules.IsFrameOn (ArithCoh.Archimedean.ThetaFamily.originalIdealComplementSection I U hU) U
+'ArithCoh.Archimedean.ThetaFamily.originalIdealComplementSection_isFrame' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.originalIdealComplementDualSection : ∀ {X : AlgebraicGeometry.Scheme}
+  (I : X.IdealSheafData) (U : X.Opens)
+  (hU : U ≤ ArithCoh.Archimedean.ComplexPointInsertion.OffSupportSections.complementOpen I.subschemeι),
+  ArithCoh.RelativeCanonical.originalModuleHomSection I.toModulesι U =
+    AlgebraicGeometry.Scheme.Modules.dualFrame (ArithCoh.Archimedean.ThetaFamily.originalIdealComplementSection I U hU)
+      (ArithCoh.Archimedean.ThetaFamily.originalIdealComplementSection_isFrame I U hU)
+'ArithCoh.Archimedean.ThetaFamily.originalIdealComplementDualSection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.originalClosedIdealIso_inclusion : ∀ {X Y : AlgebraicGeometry.Scheme} (f : X ⟶ Y)
+  [inst : AlgebraicGeometry.IsClosedImmersion f],
+  CategoryTheory.CategoryStruct.comp (ArithCoh.Archimedean.originalClosedImmersion_idealModulesIso f).hom
+      (AlgebraicGeometry.Scheme.Hom.ker f).toModulesι =
+    ArithCoh.RelativeCanonical.immersionIdealInclusion f
+'ArithCoh.Archimedean.ThetaFamily.originalClosedIdealIso_inclusion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.originalClosedIdealIso_inv_inclusion : ∀ {X Y : AlgebraicGeometry.Scheme} (f : X ⟶ Y)
+  [inst : AlgebraicGeometry.IsClosedImmersion f],
+  CategoryTheory.CategoryStruct.comp (ArithCoh.Archimedean.originalClosedImmersion_idealModulesIso f).inv
+      (ArithCoh.RelativeCanonical.immersionIdealInclusion f) =
+    (AlgebraicGeometry.Scheme.Hom.ker f).toModulesι
+'ArithCoh.Archimedean.ThetaFamily.originalClosedIdealIso_inv_inclusion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.supportedChartOneFormLocal : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : K →+* ℂ) →
+          (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)) →
+            (L : C.X.Modules) →
+              (i : ArithCoh.Archimedean.ComplexFibreLineFrameChartIndex C σ L) →
+                TestFunction (ArithCoh.Archimedean.complexFibreLineFrameTarget C σ hSmooth L i) ℂ ⊤ →
+                  ↥(ArithCoh.Archimedean.complexFibreOpenSmoothLineOneSubmodule C σ hSmooth L
+                      (ArithCoh.Archimedean.complexFibreGlobalChartTestOpen C σ hSmooth L i))
+'ArithCoh.Archimedean.ThetaFamily.supportedChartOneFormLocal' depends on axioms: [propext, Classical.choice, Quot.sound]
+def ArithCoh.Archimedean.ThetaFamily.supportedChartOneFormLocal : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : K →+* ℂ) →
+          (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)) →
+            (L : C.X.Modules) →
+              (i : ArithCoh.Archimedean.ComplexFibreLineFrameChartIndex C σ L) →
+                TestFunction (ArithCoh.Archimedean.complexFibreLineFrameTarget C σ hSmooth L i) ℂ ⊤ →
+                  ↥(ArithCoh.Archimedean.complexFibreOpenSmoothLineOneSubmodule C σ hSmooth L
+                      (ArithCoh.Archimedean.complexFibreGlobalChartTestOpen C σ hSmooth L i)) :=
+fun {K} [Field K] [NumberField K] C σ hSmooth L i t =>
+  ArithCoh.Archimedean.complexFibreOpenLineOneFromFrameOn C σ hSmooth L
+    (ArithCoh.Archimedean.complexFibreGlobalChartTestOpen C σ hSmooth L i) i (fun x hp => hp) (⇑t)
+    (ArithCoh.Archimedean.ThetaFamily.supportedChartOneFormLocal._proof_1 C σ hSmooth L i t)
+@ArithCoh.Archimedean.ThetaFamily.supportedChartOneFormLocal_zero_off_compact : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)) (L : C.X.Modules)
+  (i : ArithCoh.Archimedean.ComplexFibreLineFrameChartIndex C σ L)
+  (t : TestFunction (ArithCoh.Archimedean.complexFibreLineFrameTarget C σ hSmooth L i) ℂ ⊤)
+  (j : ArithCoh.Archimedean.ComplexFibreLineFrameChartIndex C σ L)
+  (z :
+    { z //
+      z ∈
+        (ArithCoh.Archimedean.complexFibreOpenLineFrameChart C σ hSmooth L
+            (ArithCoh.Archimedean.complexFibreGlobalChartTestOpen C σ hSmooth L i) j).target }),
+  ↑(ArithCoh.Archimedean.complexFibreLineFrameChart C σ hSmooth L j).symm ↑z ∉
+      ArithCoh.Archimedean.complexFibreGlobalChartTestCompact C σ hSmooth L i t →
+    ↑(ArithCoh.Archimedean.ThetaFamily.supportedChartOneFormLocal C σ hSmooth L i t) j z = 0
+'ArithCoh.Archimedean.ThetaFamily.supportedChartOneFormLocal_zero_off_compact' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.supportedChartOneFormOutside : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : K →+* ℂ) →
+          (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)) →
+            (L : C.X.Modules) →
+              (i : ArithCoh.Archimedean.ComplexFibreLineFrameChartIndex C σ L) →
+                TestFunction (ArithCoh.Archimedean.complexFibreLineFrameTarget C σ hSmooth L i) ℂ ⊤ →
+                  ArithCoh.Archimedean.ComplexFibreAnalyticOpen C σ
+'ArithCoh.Archimedean.ThetaFamily.supportedChartOneFormOutside' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+def ArithCoh.Archimedean.ThetaFamily.supportedChartOneFormOutside : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : K →+* ℂ) →
+          (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)) →
+            (L : C.X.Modules) →
+              (i : ArithCoh.Archimedean.ComplexFibreLineFrameChartIndex C σ L) →
+                TestFunction (ArithCoh.Archimedean.complexFibreLineFrameTarget C σ hSmooth L i) ℂ ⊤ →
+                  ArithCoh.Archimedean.ComplexFibreAnalyticOpen C σ :=
+fun {K} [Field K] [NumberField K] C σ hSmooth L i t =>
+  { carrier := (ArithCoh.Archimedean.complexFibreGlobalChartTestCompact C σ hSmooth L i t)ᶜ,
+    is_open' := ArithCoh.Archimedean.ThetaFamily.supportedChartOneFormOutside._proof_1 C σ hSmooth L i t }
+@ArithCoh.Archimedean.ThetaFamily.supportedChartOneFormCover : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : K →+* ℂ) →
+          (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)) →
+            (L : C.X.Modules) →
+              (i : ArithCoh.Archimedean.ComplexFibreLineFrameChartIndex C σ L) →
+                TestFunction (ArithCoh.Archimedean.complexFibreLineFrameTarget C σ hSmooth L i) ℂ ⊤ →
+                  Bool → ArithCoh.Archimedean.ComplexFibreAnalyticOpen C σ
+'ArithCoh.Archimedean.ThetaFamily.supportedChartOneFormCover' depends on axioms: [propext, Classical.choice, Quot.sound]
+def ArithCoh.Archimedean.ThetaFamily.supportedChartOneFormCover : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : K →+* ℂ) →
+          (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)) →
+            (L : C.X.Modules) →
+              (i : ArithCoh.Archimedean.ComplexFibreLineFrameChartIndex C σ L) →
+                TestFunction (ArithCoh.Archimedean.complexFibreLineFrameTarget C σ hSmooth L i) ℂ ⊤ →
+                  Bool → ArithCoh.Archimedean.ComplexFibreAnalyticOpen C σ :=
+fun {K} [Field K] [NumberField K] C σ hSmooth L i t x =>
+  match x with
+  | false => ArithCoh.Archimedean.complexFibreGlobalChartTestOpen C σ hSmooth L i
+  | true => ArithCoh.Archimedean.ThetaFamily.supportedChartOneFormOutside C σ hSmooth L i t
+@ArithCoh.Archimedean.ThetaFamily.supportedChartOneFormCover_top : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)) (L : C.X.Modules)
+  (i : ArithCoh.Archimedean.ComplexFibreLineFrameChartIndex C σ L)
+  (t : TestFunction (ArithCoh.Archimedean.complexFibreLineFrameTarget C σ hSmooth L i) ℂ ⊤),
+  ⊤ ≤ iSup (ArithCoh.Archimedean.ThetaFamily.supportedChartOneFormCover C σ hSmooth L i t)
+'ArithCoh.Archimedean.ThetaFamily.supportedChartOneFormCover_top' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.supportedChartOneFormSections : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : K →+* ℂ) →
+          (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)) →
+            (L : C.X.Modules) →
+              (i : ArithCoh.Archimedean.ComplexFibreLineFrameChartIndex C σ L) →
+                (t : TestFunction (ArithCoh.Archimedean.complexFibreLineFrameTarget C σ hSmooth L i) ℂ ⊤) →
+                  (a : Bool) →
+                    ↥(ArithCoh.Archimedean.complexFibreOpenSmoothLineOneSubmodule C σ hSmooth L
+                        (ArithCoh.Archimedean.ThetaFamily.supportedChartOneFormCover C σ hSmooth L i t a))
+'ArithCoh.Archimedean.ThetaFamily.supportedChartOneFormSections' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+def ArithCoh.Archimedean.ThetaFamily.supportedChartOneFormSections : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : K →+* ℂ) →
+          (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)) →
+            (L : C.X.Modules) →
+              (i : ArithCoh.Archimedean.ComplexFibreLineFrameChartIndex C σ L) →
+                (t : TestFunction (ArithCoh.Archimedean.complexFibreLineFrameTarget C σ hSmooth L i) ℂ ⊤) →
+                  (a : Bool) →
+                    ↥(ArithCoh.Archimedean.complexFibreOpenSmoothLineOneSubmodule C σ hSmooth L
+                        (ArithCoh.Archimedean.ThetaFamily.supportedChartOneFormCover C σ hSmooth L i t a)) :=
+fun {K} [Field K] [NumberField K] C σ hSmooth L i t x =>
+  match x with
+  | false => ArithCoh.Archimedean.ThetaFamily.supportedChartOneFormLocal C σ hSmooth L i t
+  | true => 0
+@ArithCoh.Archimedean.ThetaFamily.supportedChartOneFormSections_compatible : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)) (L : C.X.Modules)
+  (i : ArithCoh.Archimedean.ComplexFibreLineFrameChartIndex C σ L)
+  (t : TestFunction (ArithCoh.Archimedean.complexFibreLineFrameTarget C σ hSmooth L i) ℂ ⊤),
+  (ArithCoh.Archimedean.complexFibreSmoothLineOnePresheaf C σ hSmooth L).IsCompatible
+    (ArithCoh.Archimedean.ThetaFamily.supportedChartOneFormCover C σ hSmooth L i t)
+    (ArithCoh.Archimedean.ThetaFamily.supportedChartOneFormSections C σ hSmooth L i t)
+'ArithCoh.Archimedean.ThetaFamily.supportedChartOneFormSections_compatible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.supportedChartOneForm : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : K →+* ℂ) →
+          (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)) →
+            (L : C.X.Modules) →
+              (i : ArithCoh.Archimedean.ComplexFibreLineFrameChartIndex C σ L) →
+                TestFunction (ArithCoh.Archimedean.complexFibreLineFrameTarget C σ hSmooth L i) ℂ ⊤ →
+                  ↥(ArithCoh.Archimedean.complexFibreOpenSmoothLineOneSubmodule C σ hSmooth L ⊤)
+'ArithCoh.Archimedean.ThetaFamily.supportedChartOneForm' depends on axioms: [propext, Classical.choice, Quot.sound]
+def ArithCoh.Archimedean.ThetaFamily.supportedChartOneForm : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : K →+* ℂ) →
+          (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)) →
+            (L : C.X.Modules) →
+              (i : ArithCoh.Archimedean.ComplexFibreLineFrameChartIndex C σ L) →
+                TestFunction (ArithCoh.Archimedean.complexFibreLineFrameTarget C σ hSmooth L i) ℂ ⊤ →
+                  ↥(ArithCoh.Archimedean.complexFibreOpenSmoothLineOneSubmodule C σ hSmooth L ⊤) :=
+fun {K} [Field K] [NumberField K] C σ hSmooth L i t =>
+  (ArithCoh.Archimedean.complexFibreOpenLineOneRestrict C σ hSmooth L
+      (ArithCoh.Archimedean.ThetaFamily.supportedChartOneFormCover_top C σ hSmooth L i t))
+    (ArithCoh.Archimedean.complexFibreLineOneGlue C σ hSmooth L
+      (ArithCoh.Archimedean.ThetaFamily.supportedChartOneFormCover C σ hSmooth L i t)
+      (ArithCoh.Archimedean.ThetaFamily.supportedChartOneFormSections C σ hSmooth L i t)
+      (ArithCoh.Archimedean.ThetaFamily.supportedChartOneFormSections_compatible C σ hSmooth L i t))
+@ArithCoh.Archimedean.ThetaFamily.supportedChartOneForm_apply_cover : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)) (L : C.X.Modules)
+  (i : ArithCoh.Archimedean.ComplexFibreLineFrameChartIndex C σ L)
+  (t : TestFunction (ArithCoh.Archimedean.complexFibreLineFrameTarget C σ hSmooth L i) ℂ ⊤) (a : Bool)
+  (j : ArithCoh.Archimedean.ComplexFibreLineFrameChartIndex C σ L)
+  (z : { z // z ∈ (ArithCoh.Archimedean.complexFibreOpenLineFrameChart C σ hSmooth L ⊤ j).target })
+  (ha :
+    ↑z ∈
+      (ArithCoh.Archimedean.complexFibreOpenLineFrameChart C σ hSmooth L
+          (ArithCoh.Archimedean.ThetaFamily.supportedChartOneFormCover C σ hSmooth L i t a) j).target),
+  ↑(ArithCoh.Archimedean.ThetaFamily.supportedChartOneForm C σ hSmooth L i t) j z =
+    ↑(ArithCoh.Archimedean.ThetaFamily.supportedChartOneFormSections C σ hSmooth L i t a) j ⟨↑z, ha⟩
+'ArithCoh.Archimedean.ThetaFamily.supportedChartOneForm_apply_cover' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.supportedChartOneForm_apply_of_mem : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)) (L : C.X.Modules)
+  (i : ArithCoh.Archimedean.ComplexFibreLineFrameChartIndex C σ L)
+  (t : TestFunction (ArithCoh.Archimedean.complexFibreLineFrameTarget C σ hSmooth L i) ℂ ⊤)
+  (j : ArithCoh.Archimedean.ComplexFibreLineFrameChartIndex C σ L)
+  (z : { z // z ∈ (ArithCoh.Archimedean.complexFibreOpenLineFrameChart C σ hSmooth L ⊤ j).target }),
+  ↑(ArithCoh.Archimedean.complexFibreLineFrameChart C σ hSmooth L j).symm ↑z ∈
+      (ArithCoh.Archimedean.complexFibreLineFrameChart C σ hSmooth L i).source →
+    ↑(ArithCoh.Archimedean.ThetaFamily.supportedChartOneForm C σ hSmooth L i t) j z =
+      ArithCoh.Archimedean.form01
+        (ArithCoh.Archimedean.complexFibreFormFrameCoefficient C σ hSmooth L j i ↑z *
+          t
+            (↑(ArithCoh.Archimedean.complexFibreLineFrameChart C σ hSmooth L i)
+              (↑(ArithCoh.Archimedean.complexFibreLineFrameChart C σ hSmooth L j).symm ↑z)))
+'ArithCoh.Archimedean.ThetaFamily.supportedChartOneForm_apply_of_mem' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.supportedChartOneForm_zero_off_compact : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)) (L : C.X.Modules)
+  (i : ArithCoh.Archimedean.ComplexFibreLineFrameChartIndex C σ L)
+  (t : TestFunction (ArithCoh.Archimedean.complexFibreLineFrameTarget C σ hSmooth L i) ℂ ⊤)
+  (j : ArithCoh.Archimedean.ComplexFibreLineFrameChartIndex C σ L)
+  (z : { z // z ∈ (ArithCoh.Archimedean.complexFibreOpenLineFrameChart C σ hSmooth L ⊤ j).target }),
+  ↑(ArithCoh.Archimedean.complexFibreLineFrameChart C σ hSmooth L j).symm ↑z ∉
+      ArithCoh.Archimedean.complexFibreGlobalChartTestCompact C σ hSmooth L i t →
+    ↑(ArithCoh.Archimedean.ThetaFamily.supportedChartOneForm C σ hSmooth L i t) j z = 0
+'ArithCoh.Archimedean.ThetaFamily.supportedChartOneForm_zero_off_compact' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.supportedChartOneForm_apply_self : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)) (L : C.X.Modules)
+  (i : ArithCoh.Archimedean.ComplexFibreLineFrameChartIndex C σ L)
+  (t : TestFunction (ArithCoh.Archimedean.complexFibreLineFrameTarget C σ hSmooth L i) ℂ ⊤) (z : ℂ)
+  (hz : z ∈ (ArithCoh.Archimedean.complexFibreLineFrameChart C σ hSmooth L i).target),
+  ↑(ArithCoh.Archimedean.ThetaFamily.supportedChartOneForm C σ hSmooth L i t) i ⟨z, ⟨hz, Set.mem_univ z⟩⟩ =
+    ArithCoh.Archimedean.form01 (t z)
+'ArithCoh.Archimedean.ThetaFamily.supportedChartOneForm_apply_self' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.supportedChartOneForm_coefficient_self : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)) (L : C.X.Modules)
+  (i : ArithCoh.Archimedean.ComplexFibreLineFrameChartIndex C σ L)
+  (t : TestFunction (ArithCoh.Archimedean.complexFibreLineFrameTarget C σ hSmooth L i) ℂ ⊤) (z : ℂ)
+  (hz : z ∈ (ArithCoh.Archimedean.complexFibreLineFrameChart C σ hSmooth L i).target),
+  (↑(ArithCoh.Archimedean.ThetaFamily.supportedChartOneForm C σ hSmooth L i t) i ⟨z, ⟨hz, Set.mem_univ z⟩⟩) 1 = t z
+'ArithCoh.Archimedean.ThetaFamily.supportedChartOneForm_coefficient_self' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.supportedChartOneForm_originalCoefficient_self : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)) (L : C.X.Modules)
+  (i : ArithCoh.Archimedean.ComplexFibreLineFrameChartIndex C σ L)
+  (t : TestFunction (ArithCoh.Archimedean.complexFibreLineFrameTarget C σ hSmooth L i) ℂ ⊤) (z : ℂ),
+  ArithCoh.Archimedean.complexFibreOriginalFormCoefficient C σ hSmooth L
+      (ArithCoh.Archimedean.ThetaFamily.supportedChartOneForm C σ hSmooth L i t) i z =
+    t z
+'ArithCoh.Archimedean.ThetaFamily.supportedChartOneForm_originalCoefficient_self' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.supportedChartOneForm_originalCoefficient_zero_off_compact : ∀ {K : Type}
+  [inst : Field K] [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)) (L : C.X.Modules)
+  (i : ArithCoh.Archimedean.ComplexFibreLineFrameChartIndex C σ L)
+  (t : TestFunction (ArithCoh.Archimedean.complexFibreLineFrameTarget C σ hSmooth L i) ℂ ⊤)
+  (j : ArithCoh.Archimedean.ComplexFibreLineFrameChartIndex C σ L) (z : ℂ),
+  ↑(ArithCoh.Archimedean.complexFibreLineFrameChart C σ hSmooth L j).symm z ∉
+      ArithCoh.Archimedean.complexFibreGlobalChartTestCompact C σ hSmooth L i t →
+    ArithCoh.Archimedean.complexFibreOriginalFormCoefficient C σ hSmooth L
+        (ArithCoh.Archimedean.ThetaFamily.supportedChartOneForm C σ hSmooth L i t) j z =
+      0
+'ArithCoh.Archimedean.ThetaFamily.supportedChartOneForm_originalCoefficient_zero_off_compact' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.movingDivisorLogCocycle_analyticOnNhd : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C))
+  (p : ArithCoh.Archimedean.ComplexRationalPoint C σ) (r : ℝ) (hr : 0 < r)
+  (hsub : Metric.ball 0 r ⊆ (ArithCoh.Archimedean.complexFibreChosenChart C σ hSmooth p).chart.target) {q : ℂ},
+  ‖q‖ < r / 4 →
+    AnalyticOnNhd ℂ (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.divisorLogCocycle q)
+      (ArithCoh.Archimedean.ThetaFamily.AbelChartDisk.movingPointAnnulus C σ hSmooth
+        (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.chosenMovingDisk C σ hSmooth p r hr hsub))
+'ArithCoh.Archimedean.ThetaFamily.movingDivisorLogCocycle_analyticOnNhd' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.movingDivisorSupportedCoefficient : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : K →+* ℂ) →
+          (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)) →
+            (p : ArithCoh.Archimedean.ComplexRationalPoint C σ) →
+              (r : ℝ) →
+                0 < r →
+                  Metric.ball 0 r ⊆ (ArithCoh.Archimedean.complexFibreChosenChart C σ hSmooth p).chart.target →
+                    (q : ℂ) →
+                      ‖q‖ < r / 4 →
+                        TestFunction
+                          (ArithCoh.Archimedean.complexFibreLineFrameTarget C σ hSmooth
+                            (SheafOfModules.unit C.X.ringCatSheaf)
+                            (ArithCoh.Archimedean.complexFibreCanonicalUnitFrameChart C σ p))
+                          ℂ ⊤
+'ArithCoh.Archimedean.ThetaFamily.movingDivisorSupportedCoefficient' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+def ArithCoh.Archimedean.ThetaFamily.movingDivisorSupportedCoefficient : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : K →+* ℂ) →
+          (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)) →
+            (p : ArithCoh.Archimedean.ComplexRationalPoint C σ) →
+              (r : ℝ) →
+                0 < r →
+                  Metric.ball 0 r ⊆ (ArithCoh.Archimedean.complexFibreChosenChart C σ hSmooth p).chart.target →
+                    (q : ℂ) →
+                      ‖q‖ < r / 4 →
+                        TestFunction
+                          (ArithCoh.Archimedean.complexFibreLineFrameTarget C σ hSmooth
+                            (SheafOfModules.unit C.X.ringCatSheaf)
+                            (ArithCoh.Archimedean.complexFibreCanonicalUnitFrameChart C σ p))
+                          ℂ ⊤ :=
+fun {K} [Field K] [NumberField K] C σ hSmooth p r hr hsub q hq =>
+  let D := ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.chosenMovingDisk C σ hSmooth p r hr hsub;
+  let Ω :=
+    { carrier := ArithCoh.Archimedean.ThetaFamily.AbelChartDisk.movingPointAnnulus C σ hSmooth D,
+      is_open' := ArithCoh.Archimedean.ThetaFamily.AbelChartDisk.movingPointAnnulus_isOpen C σ hSmooth D };
+  let β :=
+    { toFun := ⇑(ArithCoh.Archimedean.ThetaFamily.movingDivisorCutoffDbar r hr),
+      contDiff' := ArithCoh.Archimedean.ThetaFamily.movingDivisorSupportedCoefficient._proof_2 r hr,
+      hasCompactSupport' := ArithCoh.Archimedean.ThetaFamily.movingDivisorSupportedCoefficient._proof_3 r hr,
+      tsupport_subset' :=
+        ArithCoh.Archimedean.ThetaFamily.movingDivisorSupportedCoefficient._proof_4 C σ hSmooth p r hr hsub };
+  have hlog := ArithCoh.Archimedean.ThetaFamily.movingDivisorSupportedCoefficient._proof_5 C σ hSmooth p r hr hsub q hq;
+  let t :=
+    ArithCoh.Archimedean.chartSmoothMultiplierTest
+      (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.divisorLogCocycle q) hlog β;
+  { toFun := ⇑t,
+    contDiff' :=
+      ArithCoh.Archimedean.ThetaFamily.movingDivisorSupportedCoefficient._proof_8 C σ hSmooth p r hr hsub q hlog,
+    hasCompactSupport' :=
+      ArithCoh.Archimedean.ThetaFamily.movingDivisorSupportedCoefficient._proof_9 C σ hSmooth p r hr hsub q hlog,
+    tsupport_subset' :=
+      ArithCoh.Archimedean.ThetaFamily.movingDivisorSupportedCoefficient._proof_10 C σ hSmooth p r hr hsub q hlog }
+@ArithCoh.Archimedean.ThetaFamily.movingDivisorSupportedCoefficient_apply : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C))
+  (p : ArithCoh.Archimedean.ComplexRationalPoint C σ) (r : ℝ) (hr : 0 < r)
+  (hsub : Metric.ball 0 r ⊆ (ArithCoh.Archimedean.complexFibreChosenChart C σ hSmooth p).chart.target) (q : ℂ)
+  (hq : ‖q‖ < r / 4) (z : ℂ),
+  (ArithCoh.Archimedean.ThetaFamily.movingDivisorSupportedCoefficient C σ hSmooth p r hr hsub q hq) z =
+    (ArithCoh.Archimedean.ThetaFamily.movingDivisorCutoffDbar r hr) z *
+      ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.divisorLogCocycle q z
+'ArithCoh.Archimedean.ThetaFamily.movingDivisorSupportedCoefficient_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.movingDivisorSupportedCoefficient_support : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C))
+  (p : ArithCoh.Archimedean.ComplexRationalPoint C σ) (r : ℝ) (hr : 0 < r)
+  (hsub : Metric.ball 0 r ⊆ (ArithCoh.Archimedean.complexFibreChosenChart C σ hSmooth p).chart.target) (q : ℂ)
+  (hq : ‖q‖ < r / 4),
+  tsupport ⇑(ArithCoh.Archimedean.ThetaFamily.movingDivisorSupportedCoefficient C σ hSmooth p r hr hsub q hq) ⊆
+    ArithCoh.Archimedean.ThetaFamily.movingDivisorCutoffDbarSupport r hr
+'ArithCoh.Archimedean.ThetaFamily.movingDivisorSupportedCoefficient_support' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.supportedChartTest_mul_integrable : ∀ {Ω : TopologicalSpace.Opens ℂ}
+  (u : TestFunction Ω ℂ ⊤) {F : ℂ → ℂ},
+  ContinuousOn F ↑Ω → MeasureTheory.Integrable (fun z => u z * F z) MeasureTheory.volume
+'ArithCoh.Archimedean.ThetaFamily.supportedChartTest_mul_integrable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.supportedChartOneForm_serrePairing_eq_integral : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)) (L : C.X.Modules)
+  (P : ArithCoh.Archimedean.ComplexFibreFiniteFramePartition C σ hSmooth L)
+  (A : ArithCoh.Archimedean.ComplexFibreSmoothAreaDensity C σ hSmooth L)
+  (H : ArithCoh.Archimedean.ComplexFibreSmoothLineCoefficientMetric C σ hSmooth L)
+  (i : ArithCoh.Archimedean.ComplexFibreLineFrameChartIndex C σ L)
+  (u : TestFunction (ArithCoh.Archimedean.complexFibreLineFrameTarget C σ hSmooth L i) ℂ ⊤)
+  (s : ArithCoh.Archimedean.ComplexFibreComplementaryHolomorphicSections C σ hSmooth L),
+  ((ArithCoh.Archimedean.complexFibreIntegratedAnalyticSerrePairing C σ hSmooth L P A H)
+        ((ArithCoh.Archimedean.complexFibreOpenFormDolbeaultClass C σ hSmooth L)
+          (ArithCoh.Archimedean.ThetaFamily.supportedChartOneForm C σ hSmooth L i u)))
+      s =
+    ∫ (z : ℂ), 2 * Complex.I * u z * ↑s i z
+'ArithCoh.Archimedean.ThetaFamily.supportedChartOneForm_serrePairing_eq_integral' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.movingDivisorGlobalForm : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : K →+* ℂ) →
+          (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)) →
+            (p : ArithCoh.Archimedean.ComplexRationalPoint C σ) →
+              (r : ℝ) →
+                0 < r →
+                  Metric.ball 0 r ⊆ (ArithCoh.Archimedean.complexFibreChosenChart C σ hSmooth p).chart.target →
+                    (q : ℂ) →
+                      ‖q‖ < r / 4 →
+                        ↥(ArithCoh.Archimedean.complexFibreOpenSmoothLineOneSubmodule C σ hSmooth
+                            (SheafOfModules.unit C.X.ringCatSheaf) ⊤)
+'ArithCoh.Archimedean.ThetaFamily.movingDivisorGlobalForm' depends on axioms: [propext, Classical.choice, Quot.sound]
+def ArithCoh.Archimedean.ThetaFamily.movingDivisorGlobalForm : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : K →+* ℂ) →
+          (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)) →
+            (p : ArithCoh.Archimedean.ComplexRationalPoint C σ) →
+              (r : ℝ) →
+                0 < r →
+                  Metric.ball 0 r ⊆ (ArithCoh.Archimedean.complexFibreChosenChart C σ hSmooth p).chart.target →
+                    (q : ℂ) →
+                      ‖q‖ < r / 4 →
+                        ↥(ArithCoh.Archimedean.complexFibreOpenSmoothLineOneSubmodule C σ hSmooth
+                            (SheafOfModules.unit C.X.ringCatSheaf) ⊤) :=
+fun {K} [Field K] [NumberField K] C σ hSmooth p r hr hsub q hq =>
+  ArithCoh.Archimedean.ThetaFamily.supportedChartOneForm C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf)
+    (ArithCoh.Archimedean.complexFibreCanonicalUnitFrameChart C σ p)
+    (ArithCoh.Archimedean.ThetaFamily.movingDivisorSupportedCoefficient C σ hSmooth p r hr hsub q hq)
+@ArithCoh.Archimedean.ThetaFamily.movingDivisorGlobalForm_coefficient : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C))
+  (p : ArithCoh.Archimedean.ComplexRationalPoint C σ) (r : ℝ) (hr : 0 < r)
+  (hsub : Metric.ball 0 r ⊆ (ArithCoh.Archimedean.complexFibreChosenChart C σ hSmooth p).chart.target) (q : ℂ)
+  (hq : ‖q‖ < r / 4) (z : ℂ),
+  ArithCoh.Archimedean.complexFibreOriginalFormCoefficient C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf)
+      (ArithCoh.Archimedean.ThetaFamily.movingDivisorGlobalForm C σ hSmooth p r hr hsub q hq)
+      (ArithCoh.Archimedean.complexFibreCanonicalUnitFrameChart C σ p) z =
+    (ArithCoh.Archimedean.ThetaFamily.movingDivisorCutoffDbar r hr) z *
+      ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.divisorLogCocycle q z
+'ArithCoh.Archimedean.ThetaFamily.movingDivisorGlobalForm_coefficient' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.movingDivisorComplementaryCoefficient : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C))
+  (p : ArithCoh.Archimedean.ComplexRationalPoint C σ)
+  (η : ArithCoh.Archimedean.ComplexFibreUnitCorrectedHolomorphicOneForms C σ hSmooth) (z : ℂ),
+  ↑((ArithCoh.Archimedean.complexFibreComplementaryUnitCorrectionEquiv C σ hSmooth).symm η)
+      (ArithCoh.Archimedean.complexFibreCanonicalUnitFrameChart C σ p) z =
+    ↑η (ArithCoh.Archimedean.complexFibreCanonicalUnitFrameChart C σ p) z
+'ArithCoh.Archimedean.ThetaFamily.movingDivisorComplementaryCoefficient' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.movingDivisorGlobalForm_serrePairing_eq_integral : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C))
+  (p : ArithCoh.Archimedean.ComplexRationalPoint C σ) (r : ℝ) (hr : 0 < r)
+  (hsub : Metric.ball 0 r ⊆ (ArithCoh.Archimedean.complexFibreChosenChart C σ hSmooth p).chart.target) (q : ℂ)
+  (hq : ‖q‖ < r / 4) (η : ArithCoh.Archimedean.ComplexFibreUnitCorrectedHolomorphicOneForms C σ hSmooth),
+  ((ArithCoh.Archimedean.complexFibreIntegratedAnalyticSerrePairing C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf)
+          (ArithCoh.Archimedean.complexFibreCanonicalUnitPartition C σ hSmooth)
+          (ArithCoh.Archimedean.complexFibreSmoothAreaDensityOfPartition C σ hSmooth
+            (SheafOfModules.unit C.X.ringCatSheaf)
+            (ArithCoh.Archimedean.complexFibreCanonicalUnitPartition C σ hSmooth))
+          (ArithCoh.Archimedean.complexFibreCanonicalUnitMetric C σ hSmooth))
+        ((ArithCoh.Archimedean.complexFibreOpenFormDolbeaultClass C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf))
+          (ArithCoh.Archimedean.ThetaFamily.movingDivisorGlobalForm C σ hSmooth p r hr hsub q hq)))
+      ((ArithCoh.Archimedean.complexFibreComplementaryUnitCorrectionEquiv C σ hSmooth).symm η) =
+    ArithCoh.Archimedean.ThetaFamily.movingDivisorSerreIntegral r hr
+      (↑η (ArithCoh.Archimedean.complexFibreCanonicalUnitFrameChart C σ p)) q
+'ArithCoh.Archimedean.ThetaFamily.movingDivisorGlobalForm_serrePairing_eq_integral' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.movingDivisorGlobalForm_serrePairing_eq_localAbelPrimitive : ∀ {K : Type}
+  [inst : Field K] [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C))
+  (p : ArithCoh.Archimedean.ComplexRationalPoint C σ) (r : ℝ) (hr : 0 < r)
+  (hsub : Metric.ball 0 r ⊆ (ArithCoh.Archimedean.complexFibreChosenChart C σ hSmooth p).chart.target) (q : ℂ)
+  (hq : ‖q‖ < r / 4) (η : ArithCoh.Archimedean.ComplexFibreUnitCorrectedHolomorphicOneForms C σ hSmooth),
+  ((ArithCoh.Archimedean.complexFibreIntegratedAnalyticSerrePairing C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf)
+          (ArithCoh.Archimedean.complexFibreCanonicalUnitPartition C σ hSmooth)
+          (ArithCoh.Archimedean.complexFibreSmoothAreaDensityOfPartition C σ hSmooth
+            (SheafOfModules.unit C.X.ringCatSheaf)
+            (ArithCoh.Archimedean.complexFibreCanonicalUnitPartition C σ hSmooth))
+          (ArithCoh.Archimedean.complexFibreCanonicalUnitMetric C σ hSmooth))
+        ((ArithCoh.Archimedean.complexFibreOpenFormDolbeaultClass C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf))
+          (ArithCoh.Archimedean.ThetaFamily.movingDivisorGlobalForm C σ hSmooth p r hr hsub q hq)))
+      ((ArithCoh.Archimedean.complexFibreComplementaryUnitCorrectionEquiv C σ hSmooth).symm η) =
+    ArithCoh.Archimedean.ThetaFamily.holomorphicFormLocalPrimitive C σ hSmooth η
+      (ArithCoh.Archimedean.complexFibreCanonicalUnitFrameChart C σ p) 0 q
+'ArithCoh.Archimedean.ThetaFamily.movingDivisorGlobalForm_serrePairing_eq_localAbelPrimitive' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

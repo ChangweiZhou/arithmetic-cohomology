@@ -1,0 +1,29 @@
+=== RequestProject.Archimedean.ThetaFamily.MovingDivisorOuterSection source 85804e38e7184f07c8a01c73fccd48b1fa2f3489129afdf3b6c2f78fb0200409 ===
+RequestProject/Archimedean/ThetaFamily/MovingDivisorOuterSection.lean:176:10: error: Type mismatch: After simplification, term
+  hzupper
+ has type
+  ‖z‖ < r
+but is expected to have type
+  dist z (chosenMovingDisk C σ hSmooth p r hr hsub).center < (chosenMovingDisk C σ hSmooth p r hr hsub).radius
+
+=== RequestProject.Archimedean.ThetaFamily.MovingDivisorOuterSectionDbar source b7409aae96a0d4ea27575a1d769d869b5bc0e5345c38e91130932d8eed2550d8 ===
+RequestProject/Archimedean/ThetaFamily/MovingDivisorOuterSectionDbar.lean:48:47: error: unsolved goals
+case hz
+K : Type
+inst✝¹ : Field K
+inst✝ : NumberField K
+C : ProjectiveFlatRelativeCurve K
+σ : K →+* ℂ
+hSmooth : SmoothOfRelativeDimension 1 (genericFibreMap C)
+p : ComplexRationalPoint C σ
+r : ℝ
+hr : 0 < r
+hsub : ball 0 r ⊆ (complexFibreChosenChart C σ hSmooth p).chart.target
+q : ℂ
+hq : ‖q‖ < r / 4
+z :
+  { z //
+    z ∈
+      (complexFibreOpenLineFrameChart C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf)
+          (movingDivisorOuterOpen C σ hSmooth p r hr hsub) i).target }
+⊢ ↑z ∈ (complexFibreLineFrameChart C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf) i).target

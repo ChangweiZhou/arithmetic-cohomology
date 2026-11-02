@@ -1,0 +1,49 @@
+rr/FaltingsRRActualNativeGreenCotangentMetric.lean:15:15: error: `ArithCoh.Faltings.RiemannRochConstruction.NativeGreenScalar.nativeArithmeticMetricTopology` has already been declared
+rr/FaltingsRRActualNativeGreenCotangentMetric.lean:21:16: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  TopologicalSpace (ComplexRationalPoint C.toProjectiveFlatRelativeCurve σ)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+rr/FaltingsRRActualNativeGreenCotangentMetric.lean:34:15: error: `ArithCoh.Faltings.RiemannRochConstruction.NativeGreenScalar.nativeMetricSectionAlgebra` has already been declared
+rr/FaltingsRRActualNativeGreenCotangentMetric.lean:45:18: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Algebra ℂ
+    (ComplexFibreOpenSectionRing C.toProjectiveFlatRelativeCurve σ
+      ((complexFibre C.toProjectiveFlatRelativeCurve σ).basicOpen g))
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+rr/FaltingsRRActualNativeGreenCotangentMetric.lean:57:15: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Algebra ℂ (ComplexFibreOpenSectionRing C.toProjectiveFlatRelativeCurve σ W)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+rr/FaltingsRRActualNativeGreenCotangentMetric.lean:66:18: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Algebra ℂ
+    ↑Γ(complexFibre C.toProjectiveFlatRelativeCurve σ, (complexFibre C.toProjectiveFlatRelativeCurve σ).basicOpen g)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+rr/FaltingsRRActualNativeGreenCotangentMetric.lean:95:13: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Algebra ℂ ↑Γ(complexFibre C.toProjectiveFlatRelativeCurve σ, U)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+rr/FaltingsRRActualNativeGreenCotangentMetric.lean:99:42: error(lean.unknownIdentifier): Unknown identifier `lineInverse`
+
+Note: It is not possible to treat `lineInverse` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+rr/FaltingsRRActualNativeGreenCotangentMetric.lean:102:65: error(lean.unknownIdentifier): Unknown identifier `lineInverse`
+
+Note: It is not possible to treat `lineInverse` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+rr/FaltingsRRActualNativeGreenCotangentMetric.lean:117:4: error: Type mismatch: After simplification, term
+  hz
+ has type
+  ↑(complexFibreLineFrameChart C.toProjectiveFlatRelativeCurve σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf)
+          (complexFibreCanonicalUnitFrameChart C.toProjectiveFlatRelativeCurve σ p))
+      p ∈
+    (complexFibrePrincipalChart C.toProjectiveFlatRelativeCurve σ hSmooth p U hc a he r).target
+but is expected to have type
+  0 ∈ (complexFibrePrincipalChart C.toProjectiveFlatRelativeCurve σ hSmooth p U hc a he r).target
+rr/FaltingsRRActualNativeGreenCotangentMetric.lean:118:103: error(lean.unknownIdentifier): Unknown identifier `hConnected`
+rr/FaltingsRRActualNativeGreenCotangentMetric.lean:119:27: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Algebra ℂ (ComplexFibreOpenSectionRing C.toProjectiveFlatRelativeCurve σ U)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+rr/FaltingsRRActualNativeGreenCotangentMetric.lean:122:113: error(lean.unknownIdentifier): Unknown identifier `hConnected`
+rr/FaltingsRRActualNativeGreenCotangentMetric.lean:123:105: error(lean.unknownIdentifier): Unknown identifier `hConnected`
+rr/FaltingsRRActualNativeGreenCotangentMetric.lean:125:70: error(lean.unknownIdentifier): Unknown identifier `hConnected`
+rr/FaltingsRRActualNativeGreenCotangentMetric.lean:126:91: error(lean.unknownIdentifier): Unknown identifier `hConnected`

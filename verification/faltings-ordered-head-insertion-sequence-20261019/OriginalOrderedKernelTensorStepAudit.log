@@ -1,0 +1,28 @@
+@ArithCoh.Archimedean.ThetaFamily.orderedLineFamily_headIdealTensor : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ) (r : ℕ),
+  AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C) →
+    ∀ (E : (ArithCoh.Archimedean.complexFibre C σ).Modules),
+      ArithCoh.RelativeCanonical.LocallyRankOne E →
+        let π := ArithCoh.Archimedean.OrderedFamily.orderedProjection C σ (r + 1);
+        let A := ArithCoh.Archimedean.OrderedFamily.orderedCoefficient C σ (r + 1) E;
+        have ss := (ArithCoh.Archimedean.OrderedFamily.orderedSections C σ (r + 1)).tail;
+        have s :=
+          AlgebraicGeometry.graphOver (ArithCoh.Archimedean.complexFibreMap C σ)
+            (ArithCoh.Archimedean.OrderedFamily.orderedParameterPoint C σ (r + 1) 0)
+            (ArithCoh.Archimedean.OrderedFamily.orderedParameterPoint_over C σ (r + 1) 0);
+        let M := ArithCoh.Archimedean.OrderedFamily.iteratedKernel π A ss;
+        ∃ (e :
+          ArithCoh.RelativeCanonical.sheafTensor (AlgebraicGeometry.Scheme.Hom.ker s).toModules M ≅
+            ArithCoh.Archimedean.ThetaFamily.orderedLineFamily C σ (r + 1) E),
+          CategoryTheory.CategoryStruct.comp e.hom
+              (ArithCoh.Archimedean.OrderedFamily.iteratedInclusion π A
+                (ArithCoh.Archimedean.OrderedFamily.orderedSections C σ (r + 1))) =
+            CategoryTheory.CategoryStruct.comp
+              (CategoryTheory.CategoryStruct.comp
+                (ArithCoh.RelativeCanonical.sheafTensorMap (AlgebraicGeometry.Scheme.Hom.ker s).toModulesι
+                  (CategoryTheory.CategoryStruct.id M))
+                (ArithCoh.RelativeCanonical.sheafTensorLeftUnitIso M).hom)
+              (ArithCoh.Archimedean.OrderedFamily.iteratedInclusion π A ss)
+'ArithCoh.Archimedean.ThetaFamily.orderedLineFamily_headIdealTensor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

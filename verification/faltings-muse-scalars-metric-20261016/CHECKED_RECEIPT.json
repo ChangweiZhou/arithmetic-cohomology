@@ -1,0 +1,1511 @@
+{
+  "schema": "faltings.checked_scalar_metric_checkpoint.v1",
+  "parent": "d0ba5c046b9362423fb3dd3a54bae948d8032389",
+  "base_tree": "f56822cb30f80c84a947496069dfff02d2118d30",
+  "repository": "ChangweiZhou/arithmetic-cohomology",
+  "branch": "codex/faltings-branch",
+  "status": "Nine producers and two audits checked; one separately labeled compatibility facade uncompiled. No whole-branch claim.",
+  "muse_commits": {
+    "metric": "6d31183ff29c18a0b27389517b6f6ff9ad9a2cfd",
+    "scalar": "4c9f8113e70a4045c34dbb9aa20f12413291322b"
+  },
+  "toolchain_pins": {
+    "lean_sha256": "3e0d0d3d801675359f2d4cf9815bfdb417b20b92fdd9d48b3b14c95bbae28bbf",
+    "lake_sha256": "a608ff084d7e2af228b92a29d7c2fd083ba0580e46889175ec74a81678c98359",
+    "official_manifest_sha256": "0aa0968dda4ebd0a3d47c86c7c57fe83a34d852237264698a90bfbb2095c6275",
+    "configs": {
+      "lean-toolchain": "db7bb24b756d745bbde83fe92718b51bd3625dae3701ba0f598d0eedcd3f3028",
+      "lakefile.toml": "b1481968ce2912f2b85288fc18aa05fb22750e4083f9e03f49f59a8814ba268a",
+      "lake-manifest.json": "116c6ef00aa899fb38c08c5e4c92c0e434d0e7f9d574fcb5d4d42cc90ffb07cb"
+    }
+  },
+  "source_pins": [
+    {
+      "sha256": "560ac4d2942425878630a0a9106528526d12fd567ad2685c77fd6859941662a7",
+      "bytes": 1383,
+      "git_blob_sha": "88601391b20423855b82581564fde0c26c6fa9f8",
+      "mode": "100644",
+      "status": "checked producer",
+      "path": "RequestProject/Faltings/Calculus/SurfaceData.lean"
+    },
+    {
+      "sha256": "d4342cc19e1ee774675198b96c165e2816c0d028bf898329b3280f6e5f7816ef",
+      "bytes": 2362,
+      "git_blob_sha": "61208da79c260c557815a4ec3d6b2749e305775b",
+      "mode": "100644",
+      "status": "checked producer",
+      "path": "RequestProject/Faltings/Calculus/CalcPairing.lean"
+    },
+    {
+      "sha256": "2951994e47302d8db3395a2852d077708be62ae5c6ec51c94fb9aa75bf4ed41b",
+      "bytes": 1740,
+      "git_blob_sha": "fd7e43a6edd4cb45a3eff5ba5ea2d5a508e7face",
+      "mode": "100644",
+      "status": "checked producer",
+      "path": "RequestProject/Faltings/Calculus/ArakelovSetup.lean"
+    },
+    {
+      "sha256": "593cb27a16222aa091a69ea798fc6746bcddc07385674fbf2b80193925f777fc",
+      "bytes": 2646,
+      "git_blob_sha": "c0fd8910368f019ea5a24675e84d3fd8fdba71b4",
+      "mode": "100644",
+      "status": "checked producer",
+      "path": "RequestProject/Faltings/Calculus/MetrizedBundle.lean"
+    },
+    {
+      "sha256": "9f7e218b055076e9270619131769a20593211fce1dead20a1aa9a2715b8f0da5",
+      "bytes": 1793,
+      "git_blob_sha": "301dc7a89130f7fa18a0fb6a48cd7685ac5783c6",
+      "mode": "100644",
+      "status": "checked producer",
+      "path": "RequestProject/Faltings/Calculus/AdmissibleMetrics.lean"
+    },
+    {
+      "sha256": "ae8f3c8e21f3247490f20d7cbe81ccc05f22b45cedf510c184dda1a91b5962cb",
+      "bytes": 2061,
+      "git_blob_sha": "c538bf18c617eb5d1a3f3d57536ad34c67469b77",
+      "mode": "100644",
+      "status": "checked producer",
+      "path": "RequestProject/Faltings/Calculus/DetCohomologyDefs.lean"
+    },
+    {
+      "sha256": "fbad7a318cfe99158c978bc86c5a2f6d62c8c80074135b86e31cc7021e8dd73c",
+      "bytes": 1294,
+      "git_blob_sha": "9bfc9c91e3ac1d9e1bc54c212ed357ab3b2b4bc7",
+      "mode": "100644",
+      "status": "checked producer",
+      "path": "RequestProject/Mumford/DetLatticeCore.lean"
+    },
+    {
+      "sha256": "22f6d363b63726c12ab40ed304d2b4d20704371e0528f2a3a1784014d8956894",
+      "bytes": 10697,
+      "git_blob_sha": "cf5cfd7372ea160739f2800cca2b12a378fc4e54",
+      "mode": "100644",
+      "status": "checked producer",
+      "path": "RequestProject/Faltings/Calculus/DetCohomologyGeometric.lean"
+    },
+    {
+      "sha256": "3d74c139aaedd50e2f804c1807f2bff704726795598c2fc90cd04b83aa5c55d6",
+      "bytes": 4832,
+      "git_blob_sha": "b8877c83b00ec262b6020d2004e68afb3ce08b9b",
+      "mode": "100644",
+      "status": "checked producer",
+      "path": "RequestProject/Faltings/Calculus/ResidueFieldScalarsCore.lean"
+    },
+    {
+      "sha256": "b5acfe493ae89267ceba52e1401a3a24ea459569367a745bf9fce82ce9c7b732",
+      "bytes": 2640,
+      "git_blob_sha": "605ae6eb6b8aaa8d56df735600602383e115d69d",
+      "mode": "100644",
+      "status": "executed axiom audit",
+      "path": "Verification/MuseMetricNormalizationGateAudit.lean"
+    },
+    {
+      "sha256": "55d85b459204e2aba0445d02c688573560226550a5cced71e8cf6e5761160548",
+      "bytes": 458,
+      "git_blob_sha": "22947e6c28e1bb35d866a0902e05d7b93c3a4d4b",
+      "mode": "100644",
+      "status": "executed axiom audit",
+      "path": "Verification/MuseResidueScalarsAudit.lean"
+    }
+  ],
+  "producer_receipts": [
+    {
+      "source": "RequestProject/Faltings/Calculus/SurfaceData.lean",
+      "source_sha256": "560ac4d2942425878630a0a9106528526d12fd567ad2685c77fd6859941662a7",
+      "receipt": {
+        "path": "verification/accepted-families/RequestProject.Faltings.Calculus.SurfaceData.json",
+        "sha256": "378a83f367a380f3eb78eb32ca11d7b9c1ece29d0b9a4b2e3933f09dea82e064",
+        "bytes": 4223
+      },
+      "artifact_count": 14,
+      "artifact_manifest_sha256": "7239360153451356d7cfcb67f65458508991837cb2ca8eac3145cd054059f2ca",
+      "all_artifact_hashes_rechecked": true,
+      "setup_sha256": "a19363c8aca453f8e666421645dff4dd0b35906e4812700e180b5a1a4e8c1803",
+      "actual_imports_sha256": "f05377e9e25e4340de201173712dc6848f739a35f2400942af0322629828aa1e",
+      "terminal": {
+        "source": "RequestProject/Faltings/Calculus/SurfaceData.lean",
+        "attempt": "faltings-muse-metric1645-1",
+        "passed": true,
+        "exit_code": 0,
+        "completed": "2026-10-16T16:49:00.491778+00:00",
+        "terminal": {
+          "path": "verification/faltings-muse-metric1645-1/TERMINAL.json",
+          "sha256": "613cd8baf2470cb8f65412c3448b389b468116036fcedf0dd01e3c153b9d08bc",
+          "bytes": 1947
+        },
+        "compiler_log": {
+          "path": "verification/faltings-muse-metric1645-1/compiler.log",
+          "sha256": "f8eceab796773297b13738b9b012aca35eb38049ce630d8becf6772ca365cc79",
+          "bytes": 49744
+        },
+        "compiler_stderr": {
+          "path": "verification/faltings-muse-metric1645-1/compiler.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        }
+      }
+    },
+    {
+      "source": "RequestProject/Faltings/Calculus/CalcPairing.lean",
+      "source_sha256": "d4342cc19e1ee774675198b96c165e2816c0d028bf898329b3280f6e5f7816ef",
+      "receipt": {
+        "path": "verification/accepted-families/RequestProject.Faltings.Calculus.CalcPairing.json",
+        "sha256": "c016f1456104e5199b10b1b82cd76b0bef6340134735e4ba99a2cad959c6b1e4",
+        "bytes": 4223
+      },
+      "artifact_count": 14,
+      "artifact_manifest_sha256": "b5159d7dc9754663ba7421a718ab2a170155856d7a2e2914262a728e714ad557",
+      "all_artifact_hashes_rechecked": true,
+      "setup_sha256": "b174f5a87a89980ca07a6ae010bfb267261355ac2749f83126fbd14f6a4bfbac",
+      "actual_imports_sha256": "43b826bb1ef695f092423306172296c72d3e8de932de36c5b1a9cdc52c6a86b2",
+      "terminal": {
+        "source": "RequestProject/Faltings/Calculus/CalcPairing.lean",
+        "attempt": "faltings-muse-metric1645-2",
+        "passed": true,
+        "exit_code": 0,
+        "completed": "2026-10-16T16:49:05.804636+00:00",
+        "terminal": {
+          "path": "verification/faltings-muse-metric1645-2/TERMINAL.json",
+          "sha256": "95520fc2b6dc46194dd0a957a6f36ea7cb4b4d965c862a21d864811b7d0247a4",
+          "bytes": 1947
+        },
+        "compiler_log": {
+          "path": "verification/faltings-muse-metric1645-2/compiler.log",
+          "sha256": "3977d4ab92f87ccbc3b3001eaf30c1eb7c8f27f81a78346f91da84ee87ced524",
+          "bytes": 55900
+        },
+        "compiler_stderr": {
+          "path": "verification/faltings-muse-metric1645-2/compiler.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        }
+      }
+    },
+    {
+      "source": "RequestProject/Faltings/Calculus/ArakelovSetup.lean",
+      "source_sha256": "2951994e47302d8db3395a2852d077708be62ae5c6ec51c94fb9aa75bf4ed41b",
+      "receipt": {
+        "path": "verification/accepted-families/RequestProject.Faltings.Calculus.ArakelovSetup.json",
+        "sha256": "635a97d304bbc6c8a8900a1c7873355545fffd2b277b899fd977f938591ceb8b",
+        "bytes": 4256
+      },
+      "artifact_count": 14,
+      "artifact_manifest_sha256": "c17de4af9efdc7e37460b7177d5c4355f00e3e7c55d4a737e44971899fc56051",
+      "all_artifact_hashes_rechecked": true,
+      "setup_sha256": "fd0060e28b4f27b5e5cd32e53e2a1df0a87489000a380b5068b4411680431103",
+      "actual_imports_sha256": "2008527eecd5521a8db00316390e8b7220fb597e0ce44c259155b5c60014910b",
+      "terminal": {
+        "source": "RequestProject/Faltings/Calculus/ArakelovSetup.lean",
+        "attempt": "faltings-muse-metric1645-3",
+        "passed": true,
+        "exit_code": 0,
+        "completed": "2026-10-16T16:49:11.140161+00:00",
+        "terminal": {
+          "path": "verification/faltings-muse-metric1645-3/TERMINAL.json",
+          "sha256": "91645f9bdb1178cf7cac16b12fd92f60bb32f5565b97b44f2122ad5baee68d9a",
+          "bytes": 1954
+        },
+        "compiler_log": {
+          "path": "verification/faltings-muse-metric1645-3/compiler.log",
+          "sha256": "7a434017b08948ccdf1b69ab4e2c884606bbffa468e7725448cd05cfa32f0f0e",
+          "bytes": 57640
+        },
+        "compiler_stderr": {
+          "path": "verification/faltings-muse-metric1645-3/compiler.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        }
+      }
+    },
+    {
+      "source": "RequestProject/Faltings/Calculus/MetrizedBundle.lean",
+      "source_sha256": "593cb27a16222aa091a69ea798fc6746bcddc07385674fbf2b80193925f777fc",
+      "receipt": {
+        "path": "verification/accepted-families/RequestProject.Faltings.Calculus.MetrizedBundle.json",
+        "sha256": "4b2bf5c5347c27fc6af4f70bceaa4f389157cc03b495f82e1de240e32eb3c61b",
+        "bytes": 4272
+      },
+      "artifact_count": 14,
+      "artifact_manifest_sha256": "8c93dccde820adc0bb1d1605a98671939a300f319067e8f7b7dfd6cc3ab8ccae",
+      "all_artifact_hashes_rechecked": true,
+      "setup_sha256": "ee7d432a3b89f968a99c99fc7e700e66e2d246bdbdb1292b4eb216cb0ee0892d",
+      "actual_imports_sha256": "c48ac59099ed029050b9f5a3ca66cb4166e8eca1770e7cdc2dfa147ececc857f",
+      "terminal": {
+        "source": "RequestProject/Faltings/Calculus/MetrizedBundle.lean",
+        "attempt": "faltings-muse-metric1645-4",
+        "passed": true,
+        "exit_code": 0,
+        "completed": "2026-10-16T16:49:16.465093+00:00",
+        "terminal": {
+          "path": "verification/faltings-muse-metric1645-4/TERMINAL.json",
+          "sha256": "6dcdf4db2db4226ece8bf8299f6e70e66295110c07f570ad1c66c679f4bff95d",
+          "bytes": 1957
+        },
+        "compiler_log": {
+          "path": "verification/faltings-muse-metric1645-4/compiler.log",
+          "sha256": "c58960c2965885fddc9ff842f9ed5d8d661575611dc3adca295a6e68ca7e5766",
+          "bytes": 59844
+        },
+        "compiler_stderr": {
+          "path": "verification/faltings-muse-metric1645-4/compiler.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        }
+      }
+    },
+    {
+      "source": "RequestProject/Faltings/Calculus/AdmissibleMetrics.lean",
+      "source_sha256": "9f7e218b055076e9270619131769a20593211fce1dead20a1aa9a2715b8f0da5",
+      "receipt": {
+        "path": "verification/accepted-families/RequestProject.Faltings.Calculus.AdmissibleMetrics.json",
+        "sha256": "3208d0690a88b6553cc99ba4383e0d1d27d963a64488c3a08073ac46b677191b",
+        "bytes": 4319
+      },
+      "artifact_count": 14,
+      "artifact_manifest_sha256": "edf49375c2473157a2faec0137674a94ea6647da033e5b2b7ce66ad752f7e7ee",
+      "all_artifact_hashes_rechecked": true,
+      "setup_sha256": "29c73a9ba60d67383a2b40c8d7d3ec2b917c3ae64a187d5bbf93ab53722fd87d",
+      "actual_imports_sha256": "2fcdca94d7839da1058f5450850285a2fb1f823ca0a6f9266883d4c91476c829",
+      "terminal": {
+        "source": "RequestProject/Faltings/Calculus/AdmissibleMetrics.lean",
+        "attempt": "faltings-muse-metric1645-5",
+        "passed": true,
+        "exit_code": 0,
+        "completed": "2026-10-16T16:49:23.790922+00:00",
+        "terminal": {
+          "path": "verification/faltings-muse-metric1645-5/TERMINAL.json",
+          "sha256": "fed20aecd8506eddfdbfd1b9adea89fd6e1947026aea63eab440c944384cdcaa",
+          "bytes": 1965
+        },
+        "compiler_log": {
+          "path": "verification/faltings-muse-metric1645-5/compiler.log",
+          "sha256": "33660f6174907aee785c512ee910b6096ed4c863119d1bceb1dd619d526dbe4d",
+          "bytes": 123267
+        },
+        "compiler_stderr": {
+          "path": "verification/faltings-muse-metric1645-5/compiler.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        }
+      }
+    },
+    {
+      "source": "RequestProject/Faltings/Calculus/DetCohomologyDefs.lean",
+      "source_sha256": "ae8f3c8e21f3247490f20d7cbe81ccc05f22b45cedf510c184dda1a91b5962cb",
+      "receipt": {
+        "path": "verification/accepted-families/RequestProject.Faltings.Calculus.DetCohomologyDefs.json",
+        "sha256": "fd17518f445bf8cfda8f76888ca83e60549da924606bba968bc62c9f1fd15bdc",
+        "bytes": 4319
+      },
+      "artifact_count": 14,
+      "artifact_manifest_sha256": "d522dbb16499e1615028a5b0fa87fb43f25bc26df1eea509b54c28c212f040fa",
+      "all_artifact_hashes_rechecked": true,
+      "setup_sha256": "eb000ac6d387c7050595111c7c71e0e9f14797f4ac8b0c37058da1ee00316137",
+      "actual_imports_sha256": "fdc6496471abc66ef9f069345afbf1a64aa4f10ced8462560dec7d86cb23abce",
+      "terminal": {
+        "source": "RequestProject/Faltings/Calculus/DetCohomologyDefs.lean",
+        "attempt": "faltings-muse-metric1645-6",
+        "passed": true,
+        "exit_code": 0,
+        "completed": "2026-10-16T16:49:31.126988+00:00",
+        "terminal": {
+          "path": "verification/faltings-muse-metric1645-6/TERMINAL.json",
+          "sha256": "eb5cb5acc36125df03cbae69506b78f9ea15386771bd135e11e13922f58c8b97",
+          "bytes": 1964
+        },
+        "compiler_log": {
+          "path": "verification/faltings-muse-metric1645-6/compiler.log",
+          "sha256": "074ecf097e97b724b6ad78c35766ff04d0c6b73976d1fae9f4a544e6663f661a",
+          "bytes": 134230
+        },
+        "compiler_stderr": {
+          "path": "verification/faltings-muse-metric1645-6/compiler.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        }
+      }
+    },
+    {
+      "source": "RequestProject/Mumford/DetLatticeCore.lean",
+      "source_sha256": "fbad7a318cfe99158c978bc86c5a2f6d62c8c80074135b86e31cc7021e8dd73c",
+      "receipt": {
+        "path": "verification/accepted-families/RequestProject.Mumford.DetLatticeCore.json",
+        "sha256": "c36f3639d76b162bb31b5711e159effc0dd8a0efc3aa01c6a5ff263997804c29",
+        "bytes": 4112
+      },
+      "artifact_count": 14,
+      "artifact_manifest_sha256": "0eaabf496719c9e550928af845d60befeade30e7ab325bf597ccfbccc19691a0",
+      "all_artifact_hashes_rechecked": true,
+      "setup_sha256": "4cf904a994c3315a4d6c432ceb2ffc79410dbb9eef9002fb8a407f9fd7a4de89",
+      "actual_imports_sha256": "769f4a297a8788f35d7db78a707f4143dc96fcda386b7bbfa471f52f5528770c",
+      "terminal": {
+        "source": "RequestProject/Mumford/DetLatticeCore.lean",
+        "attempt": "faltings-muse-metric1645-7",
+        "passed": true,
+        "exit_code": 0,
+        "completed": "2026-10-16T16:49:38.494127+00:00",
+        "terminal": {
+          "path": "verification/faltings-muse-metric1645-7/TERMINAL.json",
+          "sha256": "d273e5c09b8c81fe4cc5b14ffd24ce8912ec2a8e9514a7d208b883562f121440",
+          "bytes": 1927
+        },
+        "compiler_log": {
+          "path": "verification/faltings-muse-metric1645-7/compiler.log",
+          "sha256": "1d008e7df83dc8a843165c7d0056346aa04dd6dc9030582abdadb607479b6edc",
+          "bytes": 137692
+        },
+        "compiler_stderr": {
+          "path": "verification/faltings-muse-metric1645-7/compiler.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        }
+      }
+    },
+    {
+      "source": "RequestProject/Faltings/Calculus/DetCohomologyGeometric.lean",
+      "source_sha256": "22f6d363b63726c12ab40ed304d2b4d20704371e0528f2a3a1784014d8956894",
+      "receipt": {
+        "path": "verification/accepted-families/RequestProject.Faltings.Calculus.DetCohomologyGeometric.json",
+        "sha256": "8008ac6c7a5ad871c41f3a07f1f51f5c89d9f127ec03dd6e8738d5bc5975b463",
+        "bytes": 4399
+      },
+      "artifact_count": 14,
+      "artifact_manifest_sha256": "50455c757b34bdc9385e7dfc3365aa750854e96ad83062deeb6a36a623b2b2d8",
+      "all_artifact_hashes_rechecked": true,
+      "setup_sha256": "2ade666521c798f34ae3e080499118b23edc7ddb9417e71f79939a75adf5f841",
+      "actual_imports_sha256": "e7b18dc1b07c7063c353bbceaa35b555c62e73cee0b54833a43f1e0912507c93",
+      "terminal": {
+        "source": "RequestProject/Faltings/Calculus/DetCohomologyGeometric.lean",
+        "attempt": "faltings-muse-metric1645-8",
+        "passed": true,
+        "exit_code": 0,
+        "completed": "2026-10-16T16:49:47.876358+00:00",
+        "terminal": {
+          "path": "verification/faltings-muse-metric1645-8/TERMINAL.json",
+          "sha256": "de752fd40213ccaafa2112bfc4b2c19e2d93035d0cad4da1843fb5a02ab394dd",
+          "bytes": 1980
+        },
+        "compiler_log": {
+          "path": "verification/faltings-muse-metric1645-8/compiler.log",
+          "sha256": "8e549d6ef998df806456af7a5a2832f68b2d91af438cdb48955c0a83634e8617",
+          "bytes": 180072
+        },
+        "compiler_stderr": {
+          "path": "verification/faltings-muse-metric1645-8/compiler.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        }
+      }
+    },
+    {
+      "source": "RequestProject/Faltings/Calculus/ResidueFieldScalarsCore.lean",
+      "source_sha256": "3d74c139aaedd50e2f804c1807f2bff704726795598c2fc90cd04b83aa5c55d6",
+      "receipt": {
+        "path": "verification/accepted-families/RequestProject.Faltings.Calculus.ResidueFieldScalarsCore.json",
+        "sha256": "e48ba5f3b02c50c0e573a271a2d586303de31bafa941696f56876b0db93bbc39",
+        "bytes": 4432
+      },
+      "artifact_count": 14,
+      "artifact_manifest_sha256": "3db37eb6ddb3def7bd9d2499bb56ea3c58e3ee763876815a05a0176380b03a46",
+      "all_artifact_hashes_rechecked": true,
+      "setup_sha256": "2e44b5f179a174699a3e6f0c52f931b0c5c6ace58a03dee2a8584c6c7d5899e8",
+      "actual_imports_sha256": "4b25b8f0c93888be8206b7526a0037082bb5b974407233464f42f3091c1719fc",
+      "terminal": {
+        "source": "RequestProject/Faltings/Calculus/ResidueFieldScalarsCore.lean",
+        "attempt": "faltings-muse-residue-scalars1652-1",
+        "passed": true,
+        "exit_code": 0,
+        "completed": "2026-10-16T16:54:52.778886+00:00",
+        "terminal": {
+          "path": "verification/faltings-muse-residue-scalars1652-1/TERMINAL.json",
+          "sha256": "26aebbf19b29af821e0cb71b70bf51e2b4c4dda0f6ab499d118b6a1e4f39c80c",
+          "bytes": 2018
+        },
+        "compiler_log": {
+          "path": "verification/faltings-muse-residue-scalars1652-1/compiler.log",
+          "sha256": "e49ae6e2bacc5aa743272aeca5ed4531fdd890263ea6bda4d8cebbbec0e6ce06",
+          "bytes": 262368
+        },
+        "compiler_stderr": {
+          "path": "verification/faltings-muse-residue-scalars1652-1/compiler.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        }
+      }
+    }
+  ],
+  "gates": [
+    {
+      "kind": "metric",
+      "gate_terminal": {
+        "path": "preparation/verify-muse-metric-20261016T1645/PROOF_GATE_TERMINAL.json",
+        "sha256": "855e5698f2bfadfbb3bb289de81e4061a9199a4dd5b28c313c822cdc17f4f6ce",
+        "bytes": 14478
+      },
+      "binding": {
+        "path": "preparation/verify-muse-metric-20261016T1645/PROOF_BINDING_CANDIDATE.json",
+        "sha256": "f59e25567353407dc6e7cbd3ce116f86e9decbe5ec1560b39db48a1988e223ce",
+        "bytes": 9005
+      },
+      "audit_validation": {
+        "path": "preparation/verify-muse-metric-20261016T1645/AUDIT_VALIDATION.json",
+        "sha256": "cc5b586819c80be3b2a5258fd04318f7bf028c541f6f4b13c8fc123a7d01a79d",
+        "bytes": 6498
+      },
+      "postcheck": {
+        "path": "preparation/verify-muse-metric-20261016T1645/PROOF_POSTCHECK.json",
+        "sha256": "91e5fba2e263393f2b088bc1345cf7e50366678fb452dd6c48abd9059f3dc287",
+        "bytes": 257
+      },
+      "completed": "2026-10-16T16:50:01.433721+00:00",
+      "passed": true,
+      "producer_count": 8,
+      "audit_report_count": 33,
+      "reports": [
+        {
+          "declaration": "ArithCoh.Faltings.Calculus.Formal.ArithmeticSurface.fieldDegreeR",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.Faltings.Calculus.Formal.ArithmeticSurface.fieldDegreeR_pos",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.Faltings.Calculus.Formal.CalcPairing.add_right",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.Faltings.Calculus.Formal.CalcPairing.smul_right",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.Faltings.Calculus.Formal.CalcPairing.pair_zero_left",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.Faltings.Calculus.Formal.CalcPairing.pair_zero_right",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.Faltings.Calculus.Formal.CalcPairing.pair_neg_left",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.Faltings.Calculus.Formal.CalcPairing.pair_sub_left",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.Faltings.Calculus.Formal.CalcPairing.pair_add_add",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.Faltings.Calculus.Formal.ArakelovSetup.deg_zero",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.Faltings.Calculus.Formal.ArakelovSetup.deg_neg",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.Faltings.Calculus.Formal.ArakelovSetup.deg_sub",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.Faltings.Calculus.Formal.ArakelovSetup.eulerCharRR",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.Faltings.Calculus.Formal.ArakelovSetup.eulerCharRR_zero",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.Faltings.Calculus.Formal.MetrizedBundle.canonical",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.Faltings.Calculus.Formal.MetrizedBundle.scale",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.Faltings.Calculus.Formal.MetrizedBundle.tensor",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.Faltings.Calculus.Formal.MetrizedBundle.dual",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.Faltings.Calculus.Formal.MetrizedBundle.degree",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.Faltings.Calculus.Formal.MetrizedBundle.degree_canonical",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.Faltings.Calculus.Formal.MetrizedBundle.degree_scale",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.Faltings.Calculus.Formal.MetrizedBundle.degree_tensor",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.Faltings.Calculus.Formal.MetrizedBundle.degree_dual",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.Faltings.Calculus.Formal.MetrizedBundle.scale_canonical_eq",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.Faltings.Calculus.Formal.AdmissibleTheory.adm_scale_pos",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.Faltings.Calculus.Formal.AdmissibleTheory.adm_dual",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.Faltings.Calculus.Formal.CanonicalGreenData.fibScale_eq_exp_neg",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.Faltings.Calculus.Formal.CanonicalGreenData.fibScale_add",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.Faltings.Calculus.Formal.residueNorm_unique",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.Faltings.Calculus.Formal.CanonicalGreenData.greenPair_omega",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.Faltings.Calculus.Formal.FaltingsTheorem1Complete.toExistence",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.Faltings.Calculus.Formal.FaltingsTheorem1Complete.residue_at_omega",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.Faltings.Calculus.Formal.FaltingsTheorem1Complete.archimedean_det",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ],
+      "calls": [
+        {
+          "source": "RequestProject/Faltings/Calculus/SurfaceData.lean",
+          "attempt": "faltings-muse-metric1645-1",
+          "passed": true,
+          "exit_code": 0,
+          "completed": "2026-10-16T16:49:00.491778+00:00",
+          "terminal": {
+            "path": "verification/faltings-muse-metric1645-1/TERMINAL.json",
+            "sha256": "613cd8baf2470cb8f65412c3448b389b468116036fcedf0dd01e3c153b9d08bc",
+            "bytes": 1947
+          },
+          "compiler_log": {
+            "path": "verification/faltings-muse-metric1645-1/compiler.log",
+            "sha256": "f8eceab796773297b13738b9b012aca35eb38049ce630d8becf6772ca365cc79",
+            "bytes": 49744
+          },
+          "compiler_stderr": {
+            "path": "verification/faltings-muse-metric1645-1/compiler.stderr",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "bytes": 0
+          }
+        },
+        {
+          "source": "RequestProject/Faltings/Calculus/CalcPairing.lean",
+          "attempt": "faltings-muse-metric1645-2",
+          "passed": true,
+          "exit_code": 0,
+          "completed": "2026-10-16T16:49:05.804636+00:00",
+          "terminal": {
+            "path": "verification/faltings-muse-metric1645-2/TERMINAL.json",
+            "sha256": "95520fc2b6dc46194dd0a957a6f36ea7cb4b4d965c862a21d864811b7d0247a4",
+            "bytes": 1947
+          },
+          "compiler_log": {
+            "path": "verification/faltings-muse-metric1645-2/compiler.log",
+            "sha256": "3977d4ab92f87ccbc3b3001eaf30c1eb7c8f27f81a78346f91da84ee87ced524",
+            "bytes": 55900
+          },
+          "compiler_stderr": {
+            "path": "verification/faltings-muse-metric1645-2/compiler.stderr",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "bytes": 0
+          }
+        },
+        {
+          "source": "RequestProject/Faltings/Calculus/ArakelovSetup.lean",
+          "attempt": "faltings-muse-metric1645-3",
+          "passed": true,
+          "exit_code": 0,
+          "completed": "2026-10-16T16:49:11.140161+00:00",
+          "terminal": {
+            "path": "verification/faltings-muse-metric1645-3/TERMINAL.json",
+            "sha256": "91645f9bdb1178cf7cac16b12fd92f60bb32f5565b97b44f2122ad5baee68d9a",
+            "bytes": 1954
+          },
+          "compiler_log": {
+            "path": "verification/faltings-muse-metric1645-3/compiler.log",
+            "sha256": "7a434017b08948ccdf1b69ab4e2c884606bbffa468e7725448cd05cfa32f0f0e",
+            "bytes": 57640
+          },
+          "compiler_stderr": {
+            "path": "verification/faltings-muse-metric1645-3/compiler.stderr",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "bytes": 0
+          }
+        },
+        {
+          "source": "RequestProject/Faltings/Calculus/MetrizedBundle.lean",
+          "attempt": "faltings-muse-metric1645-4",
+          "passed": true,
+          "exit_code": 0,
+          "completed": "2026-10-16T16:49:16.465093+00:00",
+          "terminal": {
+            "path": "verification/faltings-muse-metric1645-4/TERMINAL.json",
+            "sha256": "6dcdf4db2db4226ece8bf8299f6e70e66295110c07f570ad1c66c679f4bff95d",
+            "bytes": 1957
+          },
+          "compiler_log": {
+            "path": "verification/faltings-muse-metric1645-4/compiler.log",
+            "sha256": "c58960c2965885fddc9ff842f9ed5d8d661575611dc3adca295a6e68ca7e5766",
+            "bytes": 59844
+          },
+          "compiler_stderr": {
+            "path": "verification/faltings-muse-metric1645-4/compiler.stderr",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "bytes": 0
+          }
+        },
+        {
+          "source": "RequestProject/Faltings/Calculus/AdmissibleMetrics.lean",
+          "attempt": "faltings-muse-metric1645-5",
+          "passed": true,
+          "exit_code": 0,
+          "completed": "2026-10-16T16:49:23.790922+00:00",
+          "terminal": {
+            "path": "verification/faltings-muse-metric1645-5/TERMINAL.json",
+            "sha256": "fed20aecd8506eddfdbfd1b9adea89fd6e1947026aea63eab440c944384cdcaa",
+            "bytes": 1965
+          },
+          "compiler_log": {
+            "path": "verification/faltings-muse-metric1645-5/compiler.log",
+            "sha256": "33660f6174907aee785c512ee910b6096ed4c863119d1bceb1dd619d526dbe4d",
+            "bytes": 123267
+          },
+          "compiler_stderr": {
+            "path": "verification/faltings-muse-metric1645-5/compiler.stderr",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "bytes": 0
+          }
+        },
+        {
+          "source": "RequestProject/Faltings/Calculus/DetCohomologyDefs.lean",
+          "attempt": "faltings-muse-metric1645-6",
+          "passed": true,
+          "exit_code": 0,
+          "completed": "2026-10-16T16:49:31.126988+00:00",
+          "terminal": {
+            "path": "verification/faltings-muse-metric1645-6/TERMINAL.json",
+            "sha256": "eb5cb5acc36125df03cbae69506b78f9ea15386771bd135e11e13922f58c8b97",
+            "bytes": 1964
+          },
+          "compiler_log": {
+            "path": "verification/faltings-muse-metric1645-6/compiler.log",
+            "sha256": "074ecf097e97b724b6ad78c35766ff04d0c6b73976d1fae9f4a544e6663f661a",
+            "bytes": 134230
+          },
+          "compiler_stderr": {
+            "path": "verification/faltings-muse-metric1645-6/compiler.stderr",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "bytes": 0
+          }
+        },
+        {
+          "source": "RequestProject/Mumford/DetLatticeCore.lean",
+          "attempt": "faltings-muse-metric1645-7",
+          "passed": true,
+          "exit_code": 0,
+          "completed": "2026-10-16T16:49:38.494127+00:00",
+          "terminal": {
+            "path": "verification/faltings-muse-metric1645-7/TERMINAL.json",
+            "sha256": "d273e5c09b8c81fe4cc5b14ffd24ce8912ec2a8e9514a7d208b883562f121440",
+            "bytes": 1927
+          },
+          "compiler_log": {
+            "path": "verification/faltings-muse-metric1645-7/compiler.log",
+            "sha256": "1d008e7df83dc8a843165c7d0056346aa04dd6dc9030582abdadb607479b6edc",
+            "bytes": 137692
+          },
+          "compiler_stderr": {
+            "path": "verification/faltings-muse-metric1645-7/compiler.stderr",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "bytes": 0
+          }
+        },
+        {
+          "source": "RequestProject/Faltings/Calculus/DetCohomologyGeometric.lean",
+          "attempt": "faltings-muse-metric1645-8",
+          "passed": true,
+          "exit_code": 0,
+          "completed": "2026-10-16T16:49:47.876358+00:00",
+          "terminal": {
+            "path": "verification/faltings-muse-metric1645-8/TERMINAL.json",
+            "sha256": "de752fd40213ccaafa2112bfc4b2c19e2d93035d0cad4da1843fb5a02ab394dd",
+            "bytes": 1980
+          },
+          "compiler_log": {
+            "path": "verification/faltings-muse-metric1645-8/compiler.log",
+            "sha256": "8e549d6ef998df806456af7a5a2832f68b2d91af438cdb48955c0a83634e8617",
+            "bytes": 180072
+          },
+          "compiler_stderr": {
+            "path": "verification/faltings-muse-metric1645-8/compiler.stderr",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "bytes": 0
+          }
+        },
+        {
+          "source": "Verification/MuseMetricNormalizationGateAudit.lean",
+          "attempt": "faltings-muse-metric1645-audit",
+          "passed": true,
+          "exit_code": 0,
+          "completed": "2026-10-16T16:50:01.315071+00:00",
+          "terminal": {
+            "path": "verification/faltings-muse-metric1645-audit/TERMINAL.json",
+            "sha256": "3418d26df935110a1da4b51eafb2fd9505d2bfa5cfa60aac9dd9344fef81df8a",
+            "bytes": 2155
+          },
+          "compiler_log": {
+            "path": "verification/faltings-muse-metric1645-audit/compiler.log",
+            "sha256": "39073dce627bd8739dd88fc9780438d64a3b60ba1fb150629017abee1034d989",
+            "bytes": 4098
+          },
+          "compiler_stderr": {
+            "path": "verification/faltings-muse-metric1645-audit/compiler.stderr",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "bytes": 0
+          }
+        }
+      ]
+    },
+    {
+      "kind": "scalar",
+      "gate_terminal": {
+        "path": "preparation/verify-muse-residue-scalars-20261016T1652/PROOF_GATE_TERMINAL.json",
+        "sha256": "4e970cd46b7ba583494722a8acbda289322d6cef822863098159c84d109217b4",
+        "bytes": 4647
+      },
+      "binding": {
+        "path": "preparation/verify-muse-residue-scalars-20261016T1652/PROOF_BINDING_CANDIDATE.json",
+        "sha256": "3a359372d813eed6101a26acfa1380534da33e14d60041bf6d638638ff8bed51",
+        "bytes": 14390
+      },
+      "audit_validation": {
+        "path": "preparation/verify-muse-residue-scalars-20261016T1652/AUDIT_VALIDATION.json",
+        "sha256": "51a8f5806b81bb503d86888475b72e0b17578cfb719610564f7489030912fd33",
+        "bytes": 1336
+      },
+      "postcheck": {
+        "path": "preparation/verify-muse-residue-scalars-20261016T1652/PROOF_POSTCHECK.json",
+        "sha256": "b6e3095265c5294c89ed7cd20afccd3f3274b81fc1a58a51bcd6bee3f02f7c34",
+        "bytes": 257
+      },
+      "completed": "2026-10-16T16:55:07.540476+00:00",
+      "passed": true,
+      "producer_count": 1,
+      "audit_report_count": 7,
+      "reports": [
+        {
+          "declaration": "ArithCoh.Faltings.Calculus.kappaV",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.Faltings.Calculus.kappaV_field",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.Faltings.Calculus.residueFieldAction",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.Faltings.Calculus.gammaSpecHom",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.Faltings.Calculus.residueReductionMap",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.Faltings.Calculus.baseHom_comp",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.Faltings.Calculus.residueScalar_compat",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ],
+      "calls": [
+        {
+          "source": "RequestProject/Faltings/Calculus/ResidueFieldScalarsCore.lean",
+          "attempt": "faltings-muse-residue-scalars1652-1",
+          "passed": true,
+          "exit_code": 0,
+          "completed": "2026-10-16T16:54:52.778886+00:00",
+          "terminal": {
+            "path": "verification/faltings-muse-residue-scalars1652-1/TERMINAL.json",
+            "sha256": "26aebbf19b29af821e0cb71b70bf51e2b4c4dda0f6ab499d118b6a1e4f39c80c",
+            "bytes": 2018
+          },
+          "compiler_log": {
+            "path": "verification/faltings-muse-residue-scalars1652-1/compiler.log",
+            "sha256": "e49ae6e2bacc5aa743272aeca5ed4531fdd890263ea6bda4d8cebbbec0e6ce06",
+            "bytes": 262368
+          },
+          "compiler_stderr": {
+            "path": "verification/faltings-muse-residue-scalars1652-1/compiler.stderr",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "bytes": 0
+          }
+        },
+        {
+          "source": "Verification/MuseResidueScalarsAudit.lean",
+          "attempt": "faltings-muse-residue-scalars1652-audit",
+          "passed": true,
+          "exit_code": 0,
+          "completed": "2026-10-16T16:55:07.268875+00:00",
+          "terminal": {
+            "path": "verification/faltings-muse-residue-scalars1652-audit/TERMINAL.json",
+            "sha256": "b0f0dcb6eaee8b08529680683b48d737ae703a3118ac6bf0b61bc1e74f4bdd2f",
+            "bytes": 2173
+          },
+          "compiler_log": {
+            "path": "verification/faltings-muse-residue-scalars1652-audit/compiler.log",
+            "sha256": "a1feb476d4f95c976361019128fddc5a7ba10b34b02731c21a4f9e859eabf31c",
+            "bytes": 722
+          },
+          "compiler_stderr": {
+            "path": "verification/faltings-muse-residue-scalars1652-audit/compiler.stderr",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "bytes": 0
+          }
+        }
+      ]
+    }
+  ],
+  "closure": {
+    "source_count": 53,
+    "retained_byte_identical_sources": 42,
+    "new_checked_source_and_audit_files": 11,
+    "no_new_donors": true,
+    "checked_closure_comparison": {
+      "path": "preparation/publish-muse-scalars-metric-20261016T1656/SOURCE_CLOSURE_COMPARISON.json",
+      "sha256": "94a3610d8a3342902046a3babe64e26d0d3cf3786ae7bd3dd4edc5a303482344",
+      "bytes": 18282
+    },
+    "retained_sources": [
+      {
+        "path": "RequestProject/BaseLinear/SchemeActionCore.lean",
+        "sha256": "28fa9c6f50ceb43793a9153b909357eebf76e88e83318b9f61d65d00041358a8",
+        "git_blob_sha": "4f81b2a8a13b8bed9380f75b20058cb18ed6593c",
+        "bytes": 3046,
+        "remote_blob": "4f81b2a8a13b8bed9380f75b20058cb18ed6593c",
+        "remote_identical": true
+      },
+      {
+        "path": "RequestProject/BaseLinear/SectionModuleCore.lean",
+        "sha256": "59e487ccaa2cb4e514b8d31827941a38432577b6373857a20fd6ce285c6f7ec5",
+        "git_blob_sha": "f11264dbd2451add80f9e07b7edd3c53f989335d",
+        "bytes": 1126,
+        "remote_blob": "f11264dbd2451add80f9e07b7edd3c53f989335d",
+        "remote_identical": true
+      },
+      {
+        "path": "RequestProject/ClosedImmersion/AffineBaseChange.lean",
+        "sha256": "41183b8a218b9c7d063a298411abc217b0a09e0c1cf5114dadf47625a34486b4",
+        "git_blob_sha": "d2238812b2e375a7cdffdc09dcf66f7a206bc253",
+        "bytes": 1238,
+        "remote_blob": "d2238812b2e375a7cdffdc09dcf66f7a206bc253",
+        "remote_identical": true
+      },
+      {
+        "path": "RequestProject/ClosedImmersion/AffineLineBundleCore.lean",
+        "sha256": "6ebce64a50ace1f1666096d1bb29704388706190162356ef1573ac21d63caa15",
+        "git_blob_sha": "5d107dca10ffa072d59cc90c8b6264de00f70e34",
+        "bytes": 4038,
+        "remote_blob": "5d107dca10ffa072d59cc90c8b6264de00f70e34",
+        "remote_identical": true
+      },
+      {
+        "path": "RequestProject/ClosedImmersion/AffineLocalization.lean",
+        "sha256": "200e6bdf5db0fafa86148eb89002167b63837625d81258704b4182102e0c045b",
+        "git_blob_sha": "5e968be2bbf73d7f46c3c98ab655f08b7d6904b1",
+        "bytes": 8155,
+        "remote_blob": "5e968be2bbf73d7f46c3c98ab655f08b7d6904b1",
+        "remote_identical": true
+      },
+      {
+        "path": "RequestProject/ClosedImmersion/AffineLocalizing.lean",
+        "sha256": "be3d253753308c8252b874a3a2f65fe666b3e139c96c6eb786223b993cec9efb",
+        "git_blob_sha": "a2c3f8faffd90c2dbc0eed78eebf067250d47d77",
+        "bytes": 11306,
+        "remote_blob": "a2c3f8faffd90c2dbc0eed78eebf067250d47d77",
+        "remote_identical": true
+      },
+      {
+        "path": "RequestProject/ClosedImmersion/AffinePresentation.lean",
+        "sha256": "9d1a996ebc6609e9bed8926ae6a45bf7b22875ccc2d13f6ca731fe3a35b54f80",
+        "git_blob_sha": "e27e5ac3c587b0b531d24a1dd0d11faf211bde5c",
+        "bytes": 3378,
+        "remote_blob": "e27e5ac3c587b0b531d24a1dd0d11faf211bde5c",
+        "remote_identical": true
+      },
+      {
+        "path": "RequestProject/ClosedImmersion/AffinePushforward.lean",
+        "sha256": "868a366bd6aed182a8ccb6e9adfe093fe2711d02b0cc3b52af88122e3c94f663",
+        "git_blob_sha": "bc9b0f9e33e5ba0658a1e45d5343b62c90ed11e5",
+        "bytes": 4156,
+        "remote_blob": "bc9b0f9e33e5ba0658a1e45d5343b62c90ed11e5",
+        "remote_identical": true
+      },
+      {
+        "path": "RequestProject/ClosedImmersion/AffineQuasicoherent.lean",
+        "sha256": "2950bdfcdab7d5f64935f9f0124999d58087f83cf2559962e5ad4ffc79b9a9d2",
+        "git_blob_sha": "4aced48737dd81dfc76151751842cec27a29fa23",
+        "bytes": 19864,
+        "remote_blob": "4aced48737dd81dfc76151751842cec27a29fa23",
+        "remote_identical": true
+      },
+      {
+        "path": "RequestProject/ClosedImmersion/CoherenceDescent.lean",
+        "sha256": "7302c4295090e3049fb3b16fc4f840ad8cd0828780ca4e1c1f02d69ad8961e41",
+        "git_blob_sha": "ee07be346cd1ab0db4f5ddc481c650eac77f5859",
+        "bytes": 3692,
+        "remote_blob": "ee07be346cd1ab0db4f5ddc481c650eac77f5859",
+        "remote_identical": true
+      },
+      {
+        "path": "RequestProject/ClosedImmersion/DerivedAdjunction.lean",
+        "sha256": "749a11626881b87bf2bd5f65572e5928db7a53370683d1f98f262e0fffe56ff3",
+        "git_blob_sha": "271d19d9aa63504bfdd1ac312eb0d7c6e1b6c205",
+        "bytes": 5916,
+        "remote_blob": "271d19d9aa63504bfdd1ac312eb0d7c6e1b6c205",
+        "remote_identical": true
+      },
+      {
+        "path": "RequestProject/ClosedImmersion/DerivedTransport.lean",
+        "sha256": "a9dcfd58c2d7f08d693b4c3ce3010ffad7b73bc65c72cfa8b47398d3d624b71b",
+        "git_blob_sha": "0594f5f5c67b0c9817ee7a1510ab9f030843feef",
+        "bytes": 9854,
+        "remote_blob": "0594f5f5c67b0c9817ee7a1510ab9f030843feef",
+        "remote_identical": true
+      },
+      {
+        "path": "RequestProject/ClosedImmersion/ExactPushforward.lean",
+        "sha256": "325db85e83f4869b66ebf446919bbbe8b033906a02d28abd29b912b024d4f1d4",
+        "git_blob_sha": "489f501503296c975e12bb078544f782e4f4c521",
+        "bytes": 9453,
+        "remote_blob": "489f501503296c975e12bb078544f782e4f4c521",
+        "remote_identical": true
+      },
+      {
+        "path": "RequestProject/ClosedImmersion/FiniteLineBundleAtlasCore.lean",
+        "sha256": "77f1dbc142d51b12550d3cce11a4e7e85c67ec859972a2fee94b48daeea7a80f",
+        "git_blob_sha": "55d1b42c8c45915c2f4bedfe14c64c069367a483",
+        "bytes": 1656,
+        "remote_blob": "55d1b42c8c45915c2f4bedfe14c64c069367a483",
+        "remote_identical": true
+      },
+      {
+        "path": "RequestProject/ClosedImmersion/FinitePresentation.lean",
+        "sha256": "098723721be3162e6ff8e087d1318f29bad0e65ff8916c1e78a2a9a82b123359",
+        "git_blob_sha": "620bf01aa62e5c96a2ad9bfca5505e612cfb9617",
+        "bytes": 5741,
+        "remote_blob": "620bf01aa62e5c96a2ad9bfca5505e612cfb9617",
+        "remote_identical": true
+      },
+      {
+        "path": "RequestProject/ClosedImmersion/LineBundleCoherenceCore.lean",
+        "sha256": "6ed6b03f0266f46937cbc5b3804395a51660c4bdfb5352eb34cb99df79d04804",
+        "git_blob_sha": "0540c1c451c593c6a3e9dcfd543d444df2cee0d1",
+        "bytes": 6306,
+        "remote_blob": "0540c1c451c593c6a3e9dcfd543d444df2cee0d1",
+        "remote_identical": true
+      },
+      {
+        "path": "RequestProject/ClosedImmersion/LineChartModulesCore.lean",
+        "sha256": "7a9f6cbf17bfb9b67b06ed5173a5614d1549351a72f0207470f49b8b12daa569",
+        "git_blob_sha": "5134a5f477d7ac062318e81fcbe2651735790609",
+        "bytes": 4541,
+        "remote_blob": "5134a5f477d7ac062318e81fcbe2651735790609",
+        "remote_identical": true
+      },
+      {
+        "path": "RequestProject/ClosedImmersion/LinePushforwardFinitePresentationCore.lean",
+        "sha256": "049759eaa2ba0eadb392a211eb1bea43646cf144b2f2c1c7131b58c0d564c2ec",
+        "git_blob_sha": "7b7fee19c179859e119817e6e9bc41b1ba3ede73",
+        "bytes": 6182,
+        "remote_blob": "7b7fee19c179859e119817e6e9bc41b1ba3ede73",
+        "remote_identical": true
+      },
+      {
+        "path": "RequestProject/ClosedImmersion/OpenRestriction.lean",
+        "sha256": "68ad18be2a1d1511062ca6bb041fbba6f07e9ce002613784e4ed47947a82ff8f",
+        "git_blob_sha": "9ab537377c17cf834a372bfba5842d01c92e64bc",
+        "bytes": 8984,
+        "remote_blob": "9ab537377c17cf834a372bfba5842d01c92e64bc",
+        "remote_identical": true
+      },
+      {
+        "path": "RequestProject/ClosedImmersion/ProjectiveLinePushforwardCore.lean",
+        "sha256": "80c83e75817266a7753c51356a139f7c472be5daafe260088bc4a62b82a6b84b",
+        "git_blob_sha": "f5871173e1a6a7ff023fa6cc1da33550505be836",
+        "bytes": 1513,
+        "remote_blob": "f5871173e1a6a7ff023fa6cc1da33550505be836",
+        "remote_identical": true
+      },
+      {
+        "path": "RequestProject/ClosedImmersion/PushforwardSectionsCore.lean",
+        "sha256": "05ba6c6fb1545d59c3447dc0d2ade7c994419ff6cf4408e138a86c94873a95ae",
+        "git_blob_sha": "8119c9549deda2050e0140771408925bf6a0eee2",
+        "bytes": 4472,
+        "remote_blob": "8119c9549deda2050e0140771408925bf6a0eee2",
+        "remote_identical": true
+      },
+      {
+        "path": "RequestProject/ClosedImmersion/RestrictionPushforward.lean",
+        "sha256": "410a1f982b0f02b0d1261a00079e8ad25638f52af3b1a1ebe292b37c7261fa71",
+        "git_blob_sha": "4dd29eaaeff2b3c424faf612d9972a48c95e10b2",
+        "bytes": 3362,
+        "remote_blob": "4dd29eaaeff2b3c424faf612d9972a48c95e10b2",
+        "remote_identical": true
+      },
+      {
+        "path": "RequestProject/Curves/FiniteAffineCoverCore.lean",
+        "sha256": "cbaffa751176480ec6844b2a561a33326ef41a5347c4a304c9891437b136c5fa",
+        "git_blob_sha": "04bb80d9d9eea7e15176267c3631ed069ffb189e",
+        "bytes": 1273,
+        "remote_blob": "04bb80d9d9eea7e15176267c3631ed069ffb189e",
+        "remote_identical": true
+      },
+      {
+        "path": "RequestProject/Curves/ModuleAbSheaf.lean",
+        "sha256": "1191527fc750c657d2441fa71ea194c91d8fbf9699c23496f35e098157dc9734",
+        "git_blob_sha": "4b3b9955168c4ec840b183ca345ec49c75f438aa",
+        "bytes": 443,
+        "remote_blob": "4b3b9955168c4ec840b183ca345ec49c75f438aa",
+        "remote_identical": true
+      },
+      {
+        "path": "RequestProject/Faltings/Calculus/ArithmeticRiemannRoch_Defs.lean",
+        "sha256": "50862009c4691382498bceaf746324fd8898310acfdfc364679124a21aeb46e1",
+        "git_blob_sha": "b219241843a012f8ed23898e3ffcb9049f62be01",
+        "bytes": 4040,
+        "remote_blob": "b219241843a012f8ed23898e3ffcb9049f62be01",
+        "remote_identical": true
+      },
+      {
+        "path": "RequestProject/Faltings/Calculus/ArithmeticRiemannRoch_Lemma1.lean",
+        "sha256": "ae281b4befb48f50a3359eaea77b7574c6c651a7363f62a9a26dd0e90f882930",
+        "git_blob_sha": "f89b92924425ec965a653f4c35289ba12efe77f1",
+        "bytes": 2607,
+        "remote_blob": "f89b92924425ec965a653f4c35289ba12efe77f1",
+        "remote_identical": true
+      },
+      {
+        "path": "RequestProject/Faltings/Calculus/ComponentCohomologyTransport.lean",
+        "sha256": "df3abee63a018a85b619d6e0b20cd147619ca70823fa567eef8bc137b887a55c",
+        "git_blob_sha": "93c05e99a6fd7e1014981b4c649d0e852f0c09d7",
+        "bytes": 11755,
+        "remote_blob": "93c05e99a6fd7e1014981b4c649d0e852f0c09d7",
+        "remote_identical": true
+      },
+      {
+        "path": "RequestProject/Faltings/Calculus/FibreComponentGeometry.lean",
+        "sha256": "35a8f8646769749dc0da68d2d3fbdfcb688fae7b644a553cf1ce9579590736a8",
+        "git_blob_sha": "749a3832bc6be21db99d73bbc4c872e6ad6cd856",
+        "bytes": 4478,
+        "remote_blob": "749a3832bc6be21db99d73bbc4c872e6ad6cd856",
+        "remote_identical": true
+      },
+      {
+        "path": "RequestProject/Geometry/TwoChartCharts.lean",
+        "sha256": "beb8909e7682e85f3193868a8c1958c21ebe70e08055b90b5c0576e16b7afd81",
+        "git_blob_sha": "2811d49262a1d1dfe495d413adf41a58c5bc1a6f",
+        "bytes": 13072,
+        "remote_blob": "2811d49262a1d1dfe495d413adf41a58c5bc1a6f",
+        "remote_identical": true
+      },
+      {
+        "path": "RequestProject/Geometry/TwoChartGluing.lean",
+        "sha256": "62e7bdadd4b3d4736d4228beaea9b8ee0dafbfdf6251f28ace71fc11349c5fa9",
+        "git_blob_sha": "1aa7668d4c798247a1f558dc3a3329f4c8a704d4",
+        "bytes": 10478,
+        "remote_blob": "1aa7668d4c798247a1f558dc3a3329f4c8a704d4",
+        "remote_identical": true
+      },
+      {
+        "path": "RequestProject/Geometry/TwoChartMorphisms.lean",
+        "sha256": "13cc7b1e862862de44b5d6528975e6e0ca4852ec85c80b67efd1425b68740c6c",
+        "git_blob_sha": "e3eff11dc780f050a0e28060069ccd988ebbfa3f",
+        "bytes": 6886,
+        "remote_blob": "e3eff11dc780f050a0e28060069ccd988ebbfa3f",
+        "remote_identical": true
+      },
+      {
+        "path": "RequestProject/ProjectiveTwists/FiniteChartGluing.lean",
+        "sha256": "97e44e5f44ce34abbfdd7d0c67429a33d937c4b96cfeed36938078e8ff34bd68",
+        "git_blob_sha": "248ebfeda6dc5ee305dee4809e19514bfd0a1caf",
+        "bytes": 11764,
+        "remote_blob": "248ebfeda6dc5ee305dee4809e19514bfd0a1caf",
+        "remote_identical": true
+      },
+      {
+        "path": "RequestProject/RelativeCanonical/ModuleLineCoordinatesCore.lean",
+        "sha256": "0b59690bec6c241c655c66b6bd95644e4c59eb9bdfb9adeb1db8efedc2ab32b6",
+        "git_blob_sha": "bf7d299795e1ce5d537b4eb7cf1b20b0a0782bb0",
+        "bytes": 3614,
+        "remote_blob": "bf7d299795e1ce5d537b4eb7cf1b20b0a0782bb0",
+        "remote_identical": true
+      },
+      {
+        "path": "RequestProject/Round4E/GradedPieces.lean",
+        "sha256": "ea3b9ea1bc6b26c97f46b3e41fe022e29c58e28a3fe42d80cde364864df3aea8",
+        "git_blob_sha": "c649c9c3ee987d52cade4b6ac975e631fe06e7e9",
+        "bytes": 1421,
+        "remote_blob": "c649c9c3ee987d52cade4b6ac975e631fe06e7e9",
+        "remote_identical": true
+      },
+      {
+        "path": "RequestProject/Round4E/ProjectiveCurve.lean",
+        "sha256": "b363a18337d63996eb386c64923957e70ee45228d14ab2d732739deb95a6cd2e",
+        "git_blob_sha": "469c47b92927df902d12029d6840804be5223320",
+        "bytes": 4132,
+        "remote_blob": "469c47b92927df902d12029d6840804be5223320",
+        "remote_identical": true
+      },
+      {
+        "path": "RequestProject/Round4E/ProjectiveSpaceCover.lean",
+        "sha256": "ee1d14fb6a785bd70b2531f6d76efc6097ad935bb1a3c843330856ee44e76b8b",
+        "git_blob_sha": "9696ddfe7cb3d69ac5c094b964b275d11980ea44",
+        "bytes": 3342,
+        "remote_blob": "9696ddfe7cb3d69ac5c094b964b275d11980ea44",
+        "remote_identical": true
+      },
+      {
+        "path": "RequestProject/SheafCohomology/AbelianSheafExt.lean",
+        "sha256": "364a78ff8648c2195f7f8fa98b2172036a357e882009f34448e99f6749d195f2",
+        "git_blob_sha": "2f77cb96a738bbaf0e6d763f67ad7626961a1bf1",
+        "bytes": 1811,
+        "remote_blob": "2f77cb96a738bbaf0e6d763f67ad7626961a1bf1",
+        "remote_identical": true
+      },
+      {
+        "path": "RequestProject/SheafCohomology/CechCriterionCore.lean",
+        "sha256": "515d7cf59af0961ba136c7a788a56c9ec26a0deb28c273cbdb8b029fd7a84211",
+        "git_blob_sha": "cc0f828fa9a20b2c12e75e3a7711c1d77454a187",
+        "bytes": 9016,
+        "remote_blob": "cc0f828fa9a20b2c12e75e3a7711c1d77454a187",
+        "remote_identical": true
+      },
+      {
+        "path": "RequestProject/SheafCohomology/H0SectionsCore.lean",
+        "sha256": "071f386df379deb08af96843305815f1b2915a935fcfcd45b71ebffe0d2cd6bc",
+        "git_blob_sha": "276fc2cbd6ea84ffb722113eda0079fc539c1246",
+        "bytes": 5416,
+        "remote_blob": "276fc2cbd6ea84ffb722113eda0079fc539c1246",
+        "remote_identical": true
+      },
+      {
+        "path": "RequestProject/SheafCohomology/H1CriterionCore.lean",
+        "sha256": "b9deec3766e71e9eeb6b868d4b861c85093f468a66e9e3f5a0c54ef0ff74ea5c",
+        "git_blob_sha": "c7a240398f63bd0295b50a41d6055afd05f45877",
+        "bytes": 1993,
+        "remote_blob": "c7a240398f63bd0295b50a41d6055afd05f45877",
+        "remote_identical": true
+      },
+      {
+        "path": "RequestProject/SheafCohomology/SheafActionCohomologyCore.lean",
+        "sha256": "b5c8c46bc4a3311b7c943ac2ad3e463fedb4e43911bdf7637a0e6aafe6f70761",
+        "git_blob_sha": "4cb7e324abc90e43b856aaf34097599aebdb6341",
+        "bytes": 5576,
+        "remote_blob": "4cb7e324abc90e43b856aaf34097599aebdb6341",
+        "remote_identical": true
+      },
+      {
+        "path": "RequestProject/SheafCohomology/SheafActionSectionsCore.lean",
+        "sha256": "bdd25ca1347ad82260d319c4679dc6a88de4633a6395e2e14f38411f4d51ff5b",
+        "git_blob_sha": "267868e75ce14253faa8b12643dce7da27e199af",
+        "bytes": 1510,
+        "remote_blob": "267868e75ce14253faa8b12643dce7da27e199af",
+        "remote_identical": true
+      }
+    ]
+  },
+  "uncompiled_compatibility": {
+    "path": "RequestProject/Mumford/IntegralLinesOmegaSq.lean",
+    "status": "UNCOMPILED COMPATIBILITY FACADE: declaration-owner relocation only; remaining proofs preserved; full facade not compiled in this checkpoint",
+    "compiled": false,
+    "active_workspace_installed": false,
+    "original_sha256": "09cc15707047cf6a60ae389e1008a65918884a28de0e71b296a2f9965c50c70f",
+    "original_git_blob": "a574d2d4bede32add7d9b25a2c7bf8c29ee537ba",
+    "prior_candidate": {
+      "path": "preparation/review-muse-metric-defect-20261016T1624/compatibility-uncompiled/RequestProject/Mumford/IntegralLinesOmegaSq.lean",
+      "sha256": "6c35a26351dd8468d7730a68ddb130605b5fc2710e588a49926219cef6400ffe",
+      "bytes": 10112
+    },
+    "prior_diff": {
+      "path": "preparation/review-muse-metric-defect-20261016T1624/diffs/RequestProject__Mumford__IntegralLinesOmegaSq.lean.compatibility.diff",
+      "sha256": "e6a6c6feaf450a6622d94b9ae2283839416d1b4cbd1efc529e4c818fb945742b",
+      "bytes": 1384
+    },
+    "staged_sha256": "601d61c210600cb299730981080a392b8542013adf52e8fc801806d56e412aeb",
+    "staged_git_blob": "1b3e4c62bd0f7a940ceb410aa5ea39db68e662d7",
+    "exact_relocated_block_sha256": "12eb47f7f9ca3b741b08dee84ed7e421a8fa6a1d6f46937d7811ec72d17ec926",
+    "remaining_bytes_and_proofs_preserved": true,
+    "project_prerequisites_without_accepted_receipts": [
+      "RequestProject.Mumford.GenericLine",
+      "RequestProject.Mumford.GlobalMumford",
+      "RequestProject.Mumford.RootDescent"
+    ],
+    "missing_official_families": [
+      "Mathlib.LinearAlgebra.PiTensorProduct.Basis",
+      "Mathlib.Algebra.Module.Lattice"
+    ],
+    "no_install_extraction_or_facade_build_attempt": true
+  },
+  "scalar_handoff": {
+    "path": "preparation/review-muse-residue-scalars-20261016T1645/SCALAR_ACCEPTED_HANDOFF.json",
+    "sha256": "570af63abf135777bcc907d17fa9410ea1b1a5075e685f893576116c208db1f6",
+    "bytes": 9193
+  },
+  "vanishing_blocker": {
+    "path": "preparation/review-muse-residue-scalars-20261016T1645/VANISHING_BLOCKER.json",
+    "sha256": "fc39243240d7d8d98845208d6b46aaccbd153f8f16e25412f2397ea03617f931",
+    "bytes": 15580
+  },
+  "metric_hypothesis_audit": {
+    "path": "preparation/verify-muse-metric-20261016T1645/HYPOTHESIS_AUDIT.json",
+    "sha256": "b34efe52c56577a4751adbce698ef8f3a670e5383d4fa5435505bbd133e5a1a4",
+    "bytes": 1953
+  },
+  "scalar_extraction_diff": {
+    "path": "preparation/review-muse-residue-scalars-20261016T1645/ResidueFieldScalarsCore.final-extraction.diff",
+    "sha256": "c786395c8fc30c41ea52336d61b8164bacbd9e4acd1787868148b33ca1d11553",
+    "bytes": 5937
+  },
+  "scope": {
+    "scalar": [
+      "Constructs the actual scheme residue field kappaV and its Field instance.",
+      "Constructs residueFieldAction and residueReductionMap from scheme morphisms and global sections.",
+      "Proves baseHom_comp and residueScalar_compat from functoriality and the fibre pullback condition."
+    ],
+    "scalar_hypotheses": [
+      "Number field K and its ring of integers.",
+      "Height-one prime v.",
+      "ProjectiveFlatRelativeCurve K for the fibre action and compatibility theorem."
+    ],
+    "scalar_not_supplied": [
+      "Finite-dimensional H0/H1 over kappaV.",
+      "Higher-cohomology vanishing.",
+      "A complete FibreCohomologyFiniteness structure."
+    ],
+    "metric_conditional": [
+      "CanonicalGreenData.fibScale_add derives multiplicativity from assumed divisor-additive greenPair and fibScale identification; nontrivial dependence is not proved.",
+      "greenPair_omega additionally assumes residue normalization at omega; no actual residue operator is constructed.",
+      "FaltingsTheorem1Complete is input data with projection consequences, not a construction.",
+      "DetLineComparison assumes realization and archNorm comparison; there is no actual determinant RΓ construction or degree-splitting field."
+    ],
+    "analytic_inputs": [
+      "CanonicalGreenData with abstract mean/normalization and greenPair laws",
+      "ResidueNormData",
+      "FaltingsTheorem1/DetSystem",
+      "DetLineComparison"
+    ],
+    "original_component": "Existing actual construction retained; full-fibre scalar compatibility is not a new original-component cohomology adapter.",
+    "remaining": "Proper-component finite H0/H1 and Euler, cycle-length/residue-degree, insertion/exact rows, geometric RR/adjunction/intersection, actual determinant and analytic metrics, and full arithmetic RR remain open."
+  },
+  "evidence_status_clarification": "Earlier prepared/uncompiled/inactive labels are historical. Terminal receipts supersede them for exact checked producers/audits only. IntegralLinesOmegaSq remains explicitly uncompiled.",
+  "excluded": "Compiled artifacts, secrets, unfinished vanishing candidates, unrelated excluded projects and every other facade.",
+  "checks": {
+    "producer_count": 9,
+    "audit_count": 2,
+    "audit_reports": 40,
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "sorryAx": false,
+    "all_compiler_stderr_empty": true,
+    "all_accepted_artifacts_rehashed": true
+  }
+}

@@ -1,0 +1,130 @@
+@ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.orderedIdealPullback_restrict_isIso : ∀ {K : Type}
+  [inst : Field K] [inst_1 : NumberField K] {C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K} {σ : K →+* ℂ} {n : ℕ}
+  {i : Fin n}
+  {b :
+    AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing } ⟶
+      (ArithCoh.Archimedean.OrderedFamily.orderedParameters C σ n).left}
+  (d : ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.Data C σ n i b)
+  (hb :
+    CategoryTheory.CategoryStruct.comp b (ArithCoh.Archimedean.OrderedFamily.orderedParameters C σ n).hom =
+      CategoryTheory.CategoryStruct.id (AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing })),
+  CategoryTheory.IsIso
+    ((AlgebraicGeometry.Scheme.Modules.restrictFunctor d.curveAffine.fromSpec).map
+      (ArithCoh.Archimedean.ThetaFamily.originalClosedIdealPullbackMap
+        (↑(ArithCoh.Archimedean.ThetaFamily.orderedFibrePoint C σ n b hb i)) b
+        (ArithCoh.Archimedean.ThetaFamily.orderedFibreMap C σ n b hb)
+        (AlgebraicGeometry.graphOver (ArithCoh.Archimedean.complexFibreMap C σ)
+          (ArithCoh.Archimedean.OrderedFamily.orderedParameterPoint C σ n i)
+          (ArithCoh.Archimedean.OrderedFamily.orderedParameterPoint_over C σ n i))
+        (ArithCoh.Archimedean.ThetaFamily.orderedFibrePoint_graph C σ n b hb i)))
+'ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.orderedIdealPullback_restrict_isIso' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+def ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.orderedIdealPullback_restrict_isIso : ∀ {K : Type}
+  [inst : Field K] [inst_1 : NumberField K] {C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K} {σ : K →+* ℂ} {n : ℕ}
+  {i : Fin n}
+  {b :
+    AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing } ⟶
+      (ArithCoh.Archimedean.OrderedFamily.orderedParameters C σ n).left}
+  (d : ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.Data C σ n i b)
+  (hb :
+    CategoryTheory.CategoryStruct.comp b (ArithCoh.Archimedean.OrderedFamily.orderedParameters C σ n).hom =
+      CategoryTheory.CategoryStruct.id (AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing })),
+  CategoryTheory.IsIso
+    ((AlgebraicGeometry.Scheme.Modules.restrictFunctor d.curveAffine.fromSpec).map
+      (ArithCoh.Archimedean.ThetaFamily.originalClosedIdealPullbackMap
+        (↑(ArithCoh.Archimedean.ThetaFamily.orderedFibrePoint C σ n b hb i)) b
+        (ArithCoh.Archimedean.ThetaFamily.orderedFibreMap C σ n b hb)
+        (AlgebraicGeometry.graphOver (ArithCoh.Archimedean.complexFibreMap C σ)
+          (ArithCoh.Archimedean.OrderedFamily.orderedParameterPoint C σ n i)
+          (ArithCoh.Archimedean.OrderedFamily.orderedParameterPoint_over C σ n i))
+        (ArithCoh.Archimedean.ThetaFamily.orderedFibrePoint_graph C σ n b hb i))) :=
+fun {K : Type} [Field K] [NumberField K] {C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K} {σ : K →+* ℂ} {n : ℕ}
+    {i : Fin n}
+    {b :
+      AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing } ⟶
+        (ArithCoh.Archimedean.OrderedFamily.orderedParameters C σ n).left}
+    (d : ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.Data C σ n i b)
+    (hb :
+      CategoryTheory.CategoryStruct.comp b (ArithCoh.Archimedean.OrderedFamily.orderedParameters C σ n).hom =
+        CategoryTheory.CategoryStruct.id (AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing })) =>
+  ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.isIsoOfChartInclusionTriangles✝
+    ((AlgebraicGeometry.Scheme.Modules.restrictFunctor d.curveAffine.fromSpec).map
+      (ArithCoh.Archimedean.ThetaFamily.originalClosedIdealPullbackMap
+        (↑(ArithCoh.Archimedean.ThetaFamily.orderedFibrePoint C σ n b hb i)) b
+        (ArithCoh.Archimedean.ThetaFamily.orderedFibreMap C σ n b hb)
+        (AlgebraicGeometry.graphOver (ArithCoh.Archimedean.complexFibreMap C σ)
+          (ArithCoh.Archimedean.OrderedFamily.orderedParameterPoint C σ n i)
+          (ArithCoh.Archimedean.OrderedFamily.orderedParameterPoint_over C σ n i))
+        (ArithCoh.Archimedean.ThetaFamily.orderedFibrePoint_graph C σ n b hb i)))
+    (ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.fiveFactorChartSourceIso d.curveAffine.fromSpec
+      (ArithCoh.Archimedean.ThetaFamily.orderedFibreMap C σ n b hb)
+      (ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.sliceSpec d hb)
+      (ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.tensorToOrderedTotal d)
+      (Eq.symm (ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.sliceSpec_toOrderedTotal d hb))
+      (ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.graphChartIdealIso d))
+    (ArithCoh.Archimedean.ThetaFamily.GraphSlice.graphSliceIdealPullbackIso
+      (ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.coordinateSectionAlgHom d)
+      (ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.parameterSectionAlgHom d hb))
+    (ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.pointChartIdealIso d hb)
+    (CategoryTheory.CategoryStruct.comp
+      ((AlgebraicGeometry.Scheme.Modules.restrictFunctor d.curveAffine.fromSpec).map
+        (ArithCoh.Archimedean.ThetaFamily.originalPulledInclusion
+          (ArithCoh.Archimedean.ThetaFamily.orderedFibreMap C σ n b hb)
+          (AlgebraicGeometry.Scheme.Hom.ker
+              (AlgebraicGeometry.graphOver (ArithCoh.Archimedean.complexFibreMap C σ)
+                (ArithCoh.Archimedean.OrderedFamily.orderedParameterPoint C σ n i)
+                (ArithCoh.Archimedean.OrderedFamily.orderedParameterPoint_over C σ n i))).toModulesι))
+      (AlgebraicGeometry.Scheme.Modules.restrictUnitIso d.curveAffine.fromSpec).hom)
+    (ArithCoh.Archimedean.ThetaFamily.originalPulledInclusion
+      (ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.sliceSpec d hb)
+      (AlgebraicGeometry.Scheme.Hom.ker
+          (ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.graphSpec d)).toModulesι)
+    (CategoryTheory.CategoryStruct.comp
+      ((AlgebraicGeometry.Scheme.Modules.restrictFunctor d.curveAffine.fromSpec).map
+        (AlgebraicGeometry.Scheme.Hom.ker
+            ↑(ArithCoh.Archimedean.ThetaFamily.orderedFibrePoint C σ n b hb i)).toModulesι)
+      (AlgebraicGeometry.Scheme.Modules.restrictUnitIso d.curveAffine.fromSpec).hom)
+    (AlgebraicGeometry.Scheme.Hom.ker
+        (ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.pointSpec d hb)).toModulesι
+    (ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.fiveFactorChartSourceIso_inclusion d.curveAffine.fromSpec
+      (ArithCoh.Archimedean.ThetaFamily.orderedFibreMap C σ n b hb)
+      (ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.sliceSpec d hb)
+      (ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.tensorToOrderedTotal d)
+      (Eq.symm (ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.sliceSpec_toOrderedTotal d hb))
+      (AlgebraicGeometry.Scheme.Hom.ker
+          (AlgebraicGeometry.graphOver (ArithCoh.Archimedean.complexFibreMap C σ)
+            (ArithCoh.Archimedean.OrderedFamily.orderedParameterPoint C σ n i)
+            (ArithCoh.Archimedean.OrderedFamily.orderedParameterPoint_over C σ n i))).toModulesι
+      (AlgebraicGeometry.Scheme.Hom.ker
+          (ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.graphSpec d)).toModulesι
+      (ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.graphChartIdealIso d)
+      (ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.graphChartIdealIso_inclusion d))
+    (ArithCoh.Archimedean.ThetaFamily.GraphSlice.graphSliceIdealPullbackIso_inclusion
+      (ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.coordinateSectionAlgHom d)
+      (ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.parameterSectionAlgHom d hb))
+    (ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.pointChartIdealIso_inclusion d hb)
+    (ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.mappedInclusionTriangle✝
+      (AlgebraicGeometry.Scheme.Modules.restrictFunctor d.curveAffine.fromSpec)
+      (ArithCoh.Archimedean.ThetaFamily.originalClosedIdealPullbackMap
+        (↑(ArithCoh.Archimedean.ThetaFamily.orderedFibrePoint C σ n b hb i)) b
+        (ArithCoh.Archimedean.ThetaFamily.orderedFibreMap C σ n b hb)
+        (AlgebraicGeometry.graphOver (ArithCoh.Archimedean.complexFibreMap C σ)
+          (ArithCoh.Archimedean.OrderedFamily.orderedParameterPoint C σ n i)
+          (ArithCoh.Archimedean.OrderedFamily.orderedParameterPoint_over C σ n i))
+        (ArithCoh.Archimedean.ThetaFamily.orderedFibrePoint_graph C σ n b hb i))
+      (ArithCoh.Archimedean.ThetaFamily.originalPulledInclusion
+        (ArithCoh.Archimedean.ThetaFamily.orderedFibreMap C σ n b hb)
+        (AlgebraicGeometry.Scheme.Hom.ker
+            (AlgebraicGeometry.graphOver (ArithCoh.Archimedean.complexFibreMap C σ)
+              (ArithCoh.Archimedean.OrderedFamily.orderedParameterPoint C σ n i)
+              (ArithCoh.Archimedean.OrderedFamily.orderedParameterPoint_over C σ n i))).toModulesι)
+      (AlgebraicGeometry.Scheme.Hom.ker ↑(ArithCoh.Archimedean.ThetaFamily.orderedFibrePoint C σ n b hb i)).toModulesι
+      (ArithCoh.Archimedean.ThetaFamily.originalClosedIdealPullbackMap_inclusion
+        (↑(ArithCoh.Archimedean.ThetaFamily.orderedFibrePoint C σ n b hb i)) b
+        (ArithCoh.Archimedean.ThetaFamily.orderedFibreMap C σ n b hb)
+        (AlgebraicGeometry.graphOver (ArithCoh.Archimedean.complexFibreMap C σ)
+          (ArithCoh.Archimedean.OrderedFamily.orderedParameterPoint C σ n i)
+          (ArithCoh.Archimedean.OrderedFamily.orderedParameterPoint_over C σ n i))
+        (ArithCoh.Archimedean.ThetaFamily.orderedFibrePoint_graph C σ n b hb i))
+      (AlgebraicGeometry.Scheme.Modules.restrictUnitIso d.curveAffine.fromSpec).hom)

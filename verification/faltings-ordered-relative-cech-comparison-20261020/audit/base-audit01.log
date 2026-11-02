@@ -1,0 +1,394 @@
+AUDITED_DECLARATION_COUNT 15
+AUDIT_DECLARATION ArithCoh.Archimedean.H1BaseChange.RelativeCech.baseRestriction
+@ArithCoh.Archimedean.H1BaseChange.RelativeCech.baseRestriction : {R : Type} →
+  [inst : CommRing.{0} R] →
+    {X Y : AlgebraicGeometry.Scheme.{0}} →
+      (f : Quiver.Hom.{0, 1} X (AlgebraicGeometry.Spec.{0} (CommRingCat.of.{0} R))) →
+        (g : Quiver.Hom.{0, 1} Y (AlgebraicGeometry.Spec.{0} (CommRingCat.of.{0} R))) →
+          (E : AlgebraicGeometry.Scheme.Modules.{0} X) →
+            {ι : Type} →
+              [inst_1 : LinearOrder.{0} ι] →
+                (O :
+                    ArithCoh.SheafCech.OpenSys.{0, 0}
+                      (AlgebraicGeometry.LocallyRingedSpace.toTopCat.{0}
+                        (AlgebraicGeometry.Scheme.toLocallyRingedSpace.{0} X))
+                      ι) →
+                  {V' V : AlgebraicGeometry.Scheme.Opens.{0} Y} →
+                    LE.le.{0} V' V →
+                      (q : Nat) →
+                        AddMonoidHom.{0, 0}
+                          ↥(ArithCoh.PNSerre.concentratedCochains.{0, 0, 0}
+                              (ArithCoh.Archimedean.H1BaseChange.RelativeCech.rectangleSystem f g E O V)
+                              (HAdd.hAdd.{0, 0, 0} q 1))
+                          ↥(ArithCoh.PNSerre.concentratedCochains.{0, 0, 0}
+                              (ArithCoh.Archimedean.H1BaseChange.RelativeCech.rectangleSystem f g E O V')
+                              (HAdd.hAdd.{0, 0, 0} q 1))
+'ArithCoh.Archimedean.H1BaseChange.RelativeCech.baseRestriction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+AUDIT_DECLARATION ArithCoh.Archimedean.H1BaseChange.RelativeCech.baseRestriction._proof_1
+@ArithCoh.Archimedean.H1BaseChange.RelativeCech.baseRestriction._proof_1 : ∀ {R : Type} [inst : CommRing.{0} R]
+  {X Y : AlgebraicGeometry.Scheme.{0}} (f : Quiver.Hom.{0, 1} X (AlgebraicGeometry.Spec.{0} (CommRingCat.of.{0} R)))
+  (g : Quiver.Hom.{0, 1} Y (AlgebraicGeometry.Spec.{0} (CommRingCat.of.{0} R))) {ι : Type} [inst_1 : LinearOrder.{0} ι]
+  (O :
+    ArithCoh.SheafCech.OpenSys.{0, 0}
+      (AlgebraicGeometry.LocallyRingedSpace.toTopCat.{0} (AlgebraicGeometry.Scheme.toLocallyRingedSpace.{0} X)) ι)
+  {V' V : AlgebraicGeometry.Scheme.Opens.{0} Y},
+  LE.le.{0} V' V →
+    ∀ (I : Finset.{0} ι),
+      LE.le.{0}
+        (ArithCoh.Archimedean.H1BaseChange.RelativeRectangle.rectangle f g (ArithCoh.SheafCech.OpenSys.O.{0, 0} O I) V')
+        (ArithCoh.Archimedean.H1BaseChange.RelativeRectangle.rectangle f g (ArithCoh.SheafCech.OpenSys.O.{0, 0} O I) V)
+'ArithCoh.Archimedean.H1BaseChange.RelativeCech.baseRestriction._proof_1' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+AUDIT_DECLARATION ArithCoh.Archimedean.H1BaseChange.RelativeCech.baseRestriction._proof_2
+@ArithCoh.Archimedean.H1BaseChange.RelativeCech.baseRestriction._proof_2 : ∀ {R : Type} [inst : CommRing.{0} R]
+  {X Y : AlgebraicGeometry.Scheme.{0}} (f : Quiver.Hom.{0, 1} X (AlgebraicGeometry.Spec.{0} (CommRingCat.of.{0} R)))
+  (g : Quiver.Hom.{0, 1} Y (AlgebraicGeometry.Spec.{0} (CommRingCat.of.{0} R)))
+  (E : AlgebraicGeometry.Scheme.Modules.{0} X) {ι : Type} [inst_1 : LinearOrder.{0} ι]
+  (O :
+    ArithCoh.SheafCech.OpenSys.{0, 0}
+      (AlgebraicGeometry.LocallyRingedSpace.toTopCat.{0} (AlgebraicGeometry.Scheme.toLocallyRingedSpace.{0} X)) ι)
+  {V' V : AlgebraicGeometry.Scheme.Opens.{0} Y} (h : LE.le.{0} V' V) (q : Nat)
+  (c :
+    ↥(ArithCoh.PNSerre.concentratedCochains.{0, 0, 0}
+        (ArithCoh.Archimedean.H1BaseChange.RelativeCech.rectangleSystem f g E O V) (HAdd.hAdd.{0, 0, 0} q 1)))
+  (I : Finset.{0} ι),
+  Ne.{1} (Finset.card.{0} I) (HAdd.hAdd.{0, 0, 0} q 1) →
+    Eq.{1}
+      ((CategoryTheory.ConcreteCategory.hom.{0, 0, 1, 0}
+          (CategoryTheory.Functor.map.{0, 0, 0, 1}
+            (AlgebraicGeometry.Scheme.Modules.presheaf.{0}
+              (ArithCoh.Archimedean.H1BaseChange.RelativeRectangle.coefficient f g E))
+            (Quiver.Hom.op.{0, 0}
+              (CategoryTheory.homOfLE.{0}
+                (ArithCoh.Archimedean.H1BaseChange.RelativeCech.baseRestriction._proof_1 f g O h I)))))
+        (↑c I))
+      0
+'ArithCoh.Archimedean.H1BaseChange.RelativeCech.baseRestriction._proof_2' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+AUDIT_DECLARATION ArithCoh.Archimedean.H1BaseChange.RelativeCech.baseRestriction._proof_3
+@ArithCoh.Archimedean.H1BaseChange.RelativeCech.baseRestriction._proof_3 : ∀ {R : Type} [inst : CommRing.{0} R]
+  {X Y : AlgebraicGeometry.Scheme.{0}} (f : Quiver.Hom.{0, 1} X (AlgebraicGeometry.Spec.{0} (CommRingCat.of.{0} R)))
+  (g : Quiver.Hom.{0, 1} Y (AlgebraicGeometry.Spec.{0} (CommRingCat.of.{0} R)))
+  (E : AlgebraicGeometry.Scheme.Modules.{0} X) {ι : Type} [inst_1 : LinearOrder.{0} ι]
+  (O :
+    ArithCoh.SheafCech.OpenSys.{0, 0}
+      (AlgebraicGeometry.LocallyRingedSpace.toTopCat.{0} (AlgebraicGeometry.Scheme.toLocallyRingedSpace.{0} X)) ι)
+  {V' V : AlgebraicGeometry.Scheme.Opens.{0} Y} (h : LE.le.{0} V' V) (q : Nat) (I : Finset.{0} ι),
+  Ne.{1} (Finset.card.{0} I) (HAdd.hAdd.{0, 0, 0} q 1) →
+    Eq.{1}
+      ((CategoryTheory.ConcreteCategory.hom.{0, 0, 1, 0}
+          (CategoryTheory.Functor.map.{0, 0, 0, 1}
+            (AlgebraicGeometry.Scheme.Modules.presheaf.{0}
+              (ArithCoh.Archimedean.H1BaseChange.RelativeRectangle.coefficient f g E))
+            (Quiver.Hom.op.{0, 0}
+              (CategoryTheory.homOfLE.{0}
+                (ArithCoh.Archimedean.H1BaseChange.RelativeCech.baseRestriction._proof_1 f g O h I)))))
+        (↑0 I))
+      0
+'ArithCoh.Archimedean.H1BaseChange.RelativeCech.baseRestriction._proof_3' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+AUDIT_DECLARATION ArithCoh.Archimedean.H1BaseChange.RelativeCech.baseRestriction._proof_4
+@ArithCoh.Archimedean.H1BaseChange.RelativeCech.baseRestriction._proof_4 : ∀ {R : Type} [inst : CommRing.{0} R]
+  {X Y : AlgebraicGeometry.Scheme.{0}} (f : Quiver.Hom.{0, 1} X (AlgebraicGeometry.Spec.{0} (CommRingCat.of.{0} R)))
+  (g : Quiver.Hom.{0, 1} Y (AlgebraicGeometry.Spec.{0} (CommRingCat.of.{0} R)))
+  (E : AlgebraicGeometry.Scheme.Modules.{0} X) {ι : Type} [inst_1 : LinearOrder.{0} ι]
+  (O :
+    ArithCoh.SheafCech.OpenSys.{0, 0}
+      (AlgebraicGeometry.LocallyRingedSpace.toTopCat.{0} (AlgebraicGeometry.Scheme.toLocallyRingedSpace.{0} X)) ι)
+  {V' V : AlgebraicGeometry.Scheme.Opens.{0} Y} (h : LE.le.{0} V' V) (q : Nat),
+  Eq.{1}
+    (Subtype.mk.{1}
+      (fun I =>
+        (CategoryTheory.ConcreteCategory.hom.{0, 0, 1, 0}
+            (CategoryTheory.Functor.map.{0, 0, 0, 1}
+              (AlgebraicGeometry.Scheme.Modules.presheaf.{0}
+                (ArithCoh.Archimedean.H1BaseChange.RelativeRectangle.coefficient f g E))
+              (Quiver.Hom.op.{0, 0}
+                (CategoryTheory.homOfLE.{0}
+                  (ArithCoh.Archimedean.H1BaseChange.RelativeCech.baseRestriction._proof_1 f g O h I)))))
+          (↑0 I))
+      (ArithCoh.Archimedean.H1BaseChange.RelativeCech.baseRestriction._proof_3 f g E O h q))
+    0
+'ArithCoh.Archimedean.H1BaseChange.RelativeCech.baseRestriction._proof_4' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+AUDIT_DECLARATION ArithCoh.Archimedean.H1BaseChange.RelativeCech.baseRestriction._proof_5
+@ArithCoh.Archimedean.H1BaseChange.RelativeCech.baseRestriction._proof_5 : ∀ {R : Type} [inst : CommRing.{0} R]
+  {X Y : AlgebraicGeometry.Scheme.{0}} (f : Quiver.Hom.{0, 1} X (AlgebraicGeometry.Spec.{0} (CommRingCat.of.{0} R)))
+  (g : Quiver.Hom.{0, 1} Y (AlgebraicGeometry.Spec.{0} (CommRingCat.of.{0} R)))
+  (E : AlgebraicGeometry.Scheme.Modules.{0} X) {ι : Type} [inst_1 : LinearOrder.{0} ι]
+  (O :
+    ArithCoh.SheafCech.OpenSys.{0, 0}
+      (AlgebraicGeometry.LocallyRingedSpace.toTopCat.{0} (AlgebraicGeometry.Scheme.toLocallyRingedSpace.{0} X)) ι)
+  {V' V : AlgebraicGeometry.Scheme.Opens.{0} Y} (h : LE.le.{0} V' V) (q : Nat)
+  (c d :
+    ↥(ArithCoh.PNSerre.concentratedCochains.{0, 0, 0}
+        (ArithCoh.Archimedean.H1BaseChange.RelativeCech.rectangleSystem f g E O V) (HAdd.hAdd.{0, 0, 0} q 1)))
+  (I : Finset.{0} ι),
+  Ne.{1} (Finset.card.{0} I) (HAdd.hAdd.{0, 0, 0} q 1) →
+    Eq.{1}
+      ((CategoryTheory.ConcreteCategory.hom.{0, 0, 1, 0}
+          (CategoryTheory.Functor.map.{0, 0, 0, 1}
+            (AlgebraicGeometry.Scheme.Modules.presheaf.{0}
+              (ArithCoh.Archimedean.H1BaseChange.RelativeRectangle.coefficient f g E))
+            (Quiver.Hom.op.{0, 0}
+              (CategoryTheory.homOfLE.{0}
+                (ArithCoh.Archimedean.H1BaseChange.RelativeCech.baseRestriction._proof_1 f g O h I)))))
+        (↑(HAdd.hAdd.{0, 0, 0} c d) I))
+      0
+'ArithCoh.Archimedean.H1BaseChange.RelativeCech.baseRestriction._proof_5' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+AUDIT_DECLARATION ArithCoh.Archimedean.H1BaseChange.RelativeCech.baseRestriction._proof_6
+@ArithCoh.Archimedean.H1BaseChange.RelativeCech.baseRestriction._proof_6 : ∀ {R : Type} [inst : CommRing.{0} R]
+  {X Y : AlgebraicGeometry.Scheme.{0}} (f : Quiver.Hom.{0, 1} X (AlgebraicGeometry.Spec.{0} (CommRingCat.of.{0} R)))
+  (g : Quiver.Hom.{0, 1} Y (AlgebraicGeometry.Spec.{0} (CommRingCat.of.{0} R)))
+  (E : AlgebraicGeometry.Scheme.Modules.{0} X) {ι : Type} [inst_1 : LinearOrder.{0} ι]
+  (O :
+    ArithCoh.SheafCech.OpenSys.{0, 0}
+      (AlgebraicGeometry.LocallyRingedSpace.toTopCat.{0} (AlgebraicGeometry.Scheme.toLocallyRingedSpace.{0} X)) ι)
+  {V' V : AlgebraicGeometry.Scheme.Opens.{0} Y} (h : LE.le.{0} V' V) (q : Nat)
+  (c d :
+    ↥(ArithCoh.PNSerre.concentratedCochains.{0, 0, 0}
+        (ArithCoh.Archimedean.H1BaseChange.RelativeCech.rectangleSystem f g E O V) (HAdd.hAdd.{0, 0, 0} q 1))),
+  Eq.{1}
+    (Subtype.mk.{1}
+      (fun I =>
+        (CategoryTheory.ConcreteCategory.hom.{0, 0, 1, 0}
+            (CategoryTheory.Functor.map.{0, 0, 0, 1}
+              (AlgebraicGeometry.Scheme.Modules.presheaf.{0}
+                (ArithCoh.Archimedean.H1BaseChange.RelativeRectangle.coefficient f g E))
+              (Quiver.Hom.op.{0, 0}
+                (CategoryTheory.homOfLE.{0}
+                  (ArithCoh.Archimedean.H1BaseChange.RelativeCech.baseRestriction._proof_1 f g O h I)))))
+          (↑(HAdd.hAdd.{0, 0, 0} c d) I))
+      (ArithCoh.Archimedean.H1BaseChange.RelativeCech.baseRestriction._proof_5 f g E O h q c d))
+    (HAdd.hAdd.{0, 0, 0}
+      (Subtype.mk.{1}
+        (fun I =>
+          (CategoryTheory.ConcreteCategory.hom.{0, 0, 1, 0}
+              (CategoryTheory.Functor.map.{0, 0, 0, 1}
+                (AlgebraicGeometry.Scheme.Modules.presheaf.{0}
+                  (ArithCoh.Archimedean.H1BaseChange.RelativeRectangle.coefficient f g E))
+                (Quiver.Hom.op.{0, 0}
+                  (CategoryTheory.homOfLE.{0}
+                    (ArithCoh.Archimedean.H1BaseChange.RelativeCech.baseRestriction._proof_1 f g O h I)))))
+            (↑c I))
+        (ArithCoh.Archimedean.H1BaseChange.RelativeCech.baseRestriction._proof_2 f g E O h q c))
+      (Subtype.mk.{1}
+        (fun I =>
+          (CategoryTheory.ConcreteCategory.hom.{0, 0, 1, 0}
+              (CategoryTheory.Functor.map.{0, 0, 0, 1}
+                (AlgebraicGeometry.Scheme.Modules.presheaf.{0}
+                  (ArithCoh.Archimedean.H1BaseChange.RelativeRectangle.coefficient f g E))
+                (Quiver.Hom.op.{0, 0}
+                  (CategoryTheory.homOfLE.{0}
+                    (ArithCoh.Archimedean.H1BaseChange.RelativeCech.baseRestriction._proof_1 f g O h I)))))
+            (↑d I))
+        (ArithCoh.Archimedean.H1BaseChange.RelativeCech.baseRestriction._proof_2 f g E O h q d)))
+'ArithCoh.Archimedean.H1BaseChange.RelativeCech.baseRestriction._proof_6' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+AUDIT_DECLARATION ArithCoh.Archimedean.H1BaseChange.RelativeCech.baseRestriction.congr_simp
+@ArithCoh.Archimedean.H1BaseChange.RelativeCech.baseRestriction.congr_simp : ∀ {R : Type} [inst : CommRing.{0} R]
+  {X Y : AlgebraicGeometry.Scheme.{0}} (f : Quiver.Hom.{0, 1} X (AlgebraicGeometry.Spec.{0} (CommRingCat.of.{0} R)))
+  (g : Quiver.Hom.{0, 1} Y (AlgebraicGeometry.Spec.{0} (CommRingCat.of.{0} R)))
+  (E : AlgebraicGeometry.Scheme.Modules.{0} X) {ι : Type} [inst_1 : LinearOrder.{0} ι]
+  (O :
+    ArithCoh.SheafCech.OpenSys.{0, 0}
+      (AlgebraicGeometry.LocallyRingedSpace.toTopCat.{0} (AlgebraicGeometry.Scheme.toLocallyRingedSpace.{0} X)) ι)
+  {V' V : AlgebraicGeometry.Scheme.Opens.{0} Y} (h : LE.le.{0} V' V) (q : Nat),
+  Eq.{1} (ArithCoh.Archimedean.H1BaseChange.RelativeCech.baseRestriction f g E O h q)
+    (ArithCoh.Archimedean.H1BaseChange.RelativeCech.baseRestriction f g E O h q)
+'ArithCoh.Archimedean.H1BaseChange.RelativeCech.baseRestriction.congr_simp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+AUDIT_DECLARATION ArithCoh.Archimedean.H1BaseChange.RelativeCech.baseRestriction_comp
+@ArithCoh.Archimedean.H1BaseChange.RelativeCech.baseRestriction_comp : ∀ {R : Type} [inst : CommRing.{0} R]
+  {X Y : AlgebraicGeometry.Scheme.{0}} (f : Quiver.Hom.{0, 1} X (AlgebraicGeometry.Spec.{0} (CommRingCat.of.{0} R)))
+  (g : Quiver.Hom.{0, 1} Y (AlgebraicGeometry.Spec.{0} (CommRingCat.of.{0} R)))
+  (E : AlgebraicGeometry.Scheme.Modules.{0} X) {ι : Type} [inst_1 : LinearOrder.{0} ι]
+  (O :
+    ArithCoh.SheafCech.OpenSys.{0, 0}
+      (AlgebraicGeometry.LocallyRingedSpace.toTopCat.{0} (AlgebraicGeometry.Scheme.toLocallyRingedSpace.{0} X)) ι)
+  {V'' V' V : AlgebraicGeometry.Scheme.Opens.{0} Y} (h : LE.le.{0} V' V) (h' : LE.le.{0} V'' V') (q : Nat)
+  (c :
+    ↥(ArithCoh.PNSerre.concentratedCochains.{0, 0, 0}
+        (ArithCoh.Archimedean.H1BaseChange.RelativeCech.rectangleSystem f g E O V) (HAdd.hAdd.{0, 0, 0} q 1))),
+  Eq.{1}
+    ((ArithCoh.Archimedean.H1BaseChange.RelativeCech.baseRestriction f g E O h' q)
+      ((ArithCoh.Archimedean.H1BaseChange.RelativeCech.baseRestriction f g E O h q) c))
+    ((ArithCoh.Archimedean.H1BaseChange.RelativeCech.baseRestriction f g E O (LE.le.trans.{0} h' h) q) c)
+'ArithCoh.Archimedean.H1BaseChange.RelativeCech.baseRestriction_comp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+AUDIT_DECLARATION ArithCoh.Archimedean.H1BaseChange.RelativeCech.baseRestriction_d
+@ArithCoh.Archimedean.H1BaseChange.RelativeCech.baseRestriction_d : ∀ {R : Type} [inst : CommRing.{0} R]
+  {X Y : AlgebraicGeometry.Scheme.{0}} (f : Quiver.Hom.{0, 1} X (AlgebraicGeometry.Spec.{0} (CommRingCat.of.{0} R)))
+  (g : Quiver.Hom.{0, 1} Y (AlgebraicGeometry.Spec.{0} (CommRingCat.of.{0} R)))
+  (E : AlgebraicGeometry.Scheme.Modules.{0} X) {ι : Type} [inst_1 : LinearOrder.{0} ι]
+  (O :
+    ArithCoh.SheafCech.OpenSys.{0, 0}
+      (AlgebraicGeometry.LocallyRingedSpace.toTopCat.{0} (AlgebraicGeometry.Scheme.toLocallyRingedSpace.{0} X)) ι)
+  {V' V : AlgebraicGeometry.Scheme.Opens.{0} Y} (h : LE.le.{0} V' V) (q : Nat)
+  (c :
+    ↥(ArithCoh.PNSerre.concentratedCochains.{0, 0, 0}
+        (ArithCoh.Archimedean.H1BaseChange.RelativeCech.rectangleSystem f g E O V) (HAdd.hAdd.{0, 0, 0} q 1))),
+  Eq.{1}
+    ((ArithCoh.Archimedean.H1BaseChange.RelativeCech.baseRestriction f g E O h (HAdd.hAdd.{0, 0, 0} q 1))
+      ((ArithCoh.PNSerre.concentratedDifferential.{0, 0, 0}
+          (ArithCoh.Archimedean.H1BaseChange.RelativeCech.rectangleSystem f g E O V) (HAdd.hAdd.{0, 0, 0} q 1))
+        c))
+    ((ArithCoh.PNSerre.concentratedDifferential.{0, 0, 0}
+        (ArithCoh.Archimedean.H1BaseChange.RelativeCech.rectangleSystem f g E O V') (HAdd.hAdd.{0, 0, 0} q 1))
+      ((ArithCoh.Archimedean.H1BaseChange.RelativeCech.baseRestriction f g E O h q) c))
+'ArithCoh.Archimedean.H1BaseChange.RelativeCech.baseRestriction_d' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+AUDIT_DECLARATION ArithCoh.Archimedean.H1BaseChange.RelativeCech.baseRestriction_refl
+@ArithCoh.Archimedean.H1BaseChange.RelativeCech.baseRestriction_refl : ∀ {R : Type} [inst : CommRing.{0} R]
+  {X Y : AlgebraicGeometry.Scheme.{0}} (f : Quiver.Hom.{0, 1} X (AlgebraicGeometry.Spec.{0} (CommRingCat.of.{0} R)))
+  (g : Quiver.Hom.{0, 1} Y (AlgebraicGeometry.Spec.{0} (CommRingCat.of.{0} R)))
+  (E : AlgebraicGeometry.Scheme.Modules.{0} X) {ι : Type} [inst_1 : LinearOrder.{0} ι]
+  (O :
+    ArithCoh.SheafCech.OpenSys.{0, 0}
+      (AlgebraicGeometry.LocallyRingedSpace.toTopCat.{0} (AlgebraicGeometry.Scheme.toLocallyRingedSpace.{0} X)) ι)
+  (V : AlgebraicGeometry.Scheme.Opens.{0} Y) (q : Nat)
+  (c :
+    ↥(ArithCoh.PNSerre.concentratedCochains.{0, 0, 0}
+        (ArithCoh.Archimedean.H1BaseChange.RelativeCech.rectangleSystem f g E O V) (HAdd.hAdd.{0, 0, 0} q 1))),
+  Eq.{1} ((ArithCoh.Archimedean.H1BaseChange.RelativeCech.baseRestriction f g E O (le_refl.{0} V) q) c) c
+'ArithCoh.Archimedean.H1BaseChange.RelativeCech.baseRestriction_refl' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+AUDIT_DECLARATION ArithCoh.Archimedean.H1BaseChange.RelativeCech.baseRestriction_smul
+@ArithCoh.Archimedean.H1BaseChange.RelativeCech.baseRestriction_smul : ∀ {R : Type} [inst : CommRing.{0} R]
+  {X Y : AlgebraicGeometry.Scheme.{0}} (f : Quiver.Hom.{0, 1} X (AlgebraicGeometry.Spec.{0} (CommRingCat.of.{0} R)))
+  (g : Quiver.Hom.{0, 1} Y (AlgebraicGeometry.Spec.{0} (CommRingCat.of.{0} R)))
+  (E : AlgebraicGeometry.Scheme.Modules.{0} X) {ι : Type} [inst_1 : LinearOrder.{0} ι]
+  (O :
+    ArithCoh.SheafCech.OpenSys.{0, 0}
+      (AlgebraicGeometry.LocallyRingedSpace.toTopCat.{0} (AlgebraicGeometry.Scheme.toLocallyRingedSpace.{0} X)) ι)
+  {V' V : AlgebraicGeometry.Scheme.Opens.{0} Y} (h : LE.le.{0} V' V) (q : Nat)
+  (a :
+    ↑(CategoryTheory.Functor.obj.{0, 0, 0, 1}
+        (AlgebraicGeometry.PresheafedSpace.presheaf.{0, 1, 0}
+          (AlgebraicGeometry.SheafedSpace.toPresheafedSpace.{1, 0, 0}
+            (AlgebraicGeometry.LocallyRingedSpace.toSheafedSpace.{0}
+              (AlgebraicGeometry.Scheme.toLocallyRingedSpace.{0} Y))))
+        (Opposite.op.{1} V)))
+  (c :
+    ↥(ArithCoh.PNSerre.concentratedCochains.{0, 0, 0}
+        (ArithCoh.Archimedean.H1BaseChange.RelativeCech.rectangleSystem f g E O V) (HAdd.hAdd.{0, 0, 0} q 1))),
+  Eq.{1} ((ArithCoh.Archimedean.H1BaseChange.RelativeCech.baseRestriction f g E O h q) (HSMul.hSMul.{0, 0, 0} a c))
+    (HSMul.hSMul.{0, 0, 0}
+      ((CategoryTheory.ConcreteCategory.hom.{0, 0, 1, 0}
+          (CategoryTheory.Functor.map.{0, 0, 0, 1}
+            (AlgebraicGeometry.PresheafedSpace.presheaf.{0, 1, 0}
+              (AlgebraicGeometry.SheafedSpace.toPresheafedSpace.{1, 0, 0}
+                (AlgebraicGeometry.LocallyRingedSpace.toSheafedSpace.{0}
+                  (AlgebraicGeometry.Scheme.toLocallyRingedSpace.{0} Y))))
+            (Quiver.Hom.op.{0, 0} (CategoryTheory.homOfLE.{0} h))))
+        a)
+      ((ArithCoh.Archimedean.H1BaseChange.RelativeCech.baseRestriction f g E O h q) c))
+'ArithCoh.Archimedean.H1BaseChange.RelativeCech.baseRestriction_smul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+AUDIT_DECLARATION ArithCoh.Archimedean.H1BaseChange.RelativeCech.cochainTensorEquiv_restrict_base
+@ArithCoh.Archimedean.H1BaseChange.RelativeCech.cochainTensorEquiv_restrict_base : ∀ {R : Type} [inst : CommRing.{0} R]
+  {X Y : AlgebraicGeometry.Scheme.{0}} (f : Quiver.Hom.{0, 1} X (AlgebraicGeometry.Spec.{0} (CommRingCat.of.{0} R)))
+  (g : Quiver.Hom.{0, 1} Y (AlgebraicGeometry.Spec.{0} (CommRingCat.of.{0} R)))
+  (E : AlgebraicGeometry.Scheme.Modules.{0} X) {ι : Type} [inst_1 : LinearOrder.{0} ι]
+  (O :
+    ArithCoh.SheafCech.OpenSys.{0, 0}
+      (AlgebraicGeometry.LocallyRingedSpace.toTopCat.{0} (AlgebraicGeometry.Scheme.toLocallyRingedSpace.{0} X)) ι)
+  [inst_2 : Fintype.{0} ι]
+  (hO :
+    ∀ (I : Finset.{0} ι),
+      Finset.Nonempty.{0} I → AlgebraicGeometry.IsAffineOpen.{0} (ArithCoh.SheafCech.OpenSys.O.{0, 0} O I))
+  (hE :
+    ∀ (I : Finset.{0} ι) (hI : Finset.Nonempty.{0} I),
+      SheafOfModules.IsQuasicoherent.{0, 0, 0}
+        (AlgebraicGeometry.Scheme.Modules.restrict.{0} E (AlgebraicGeometry.IsAffineOpen.fromSpec.{0} (hO I hI))))
+  {V' V : AlgebraicGeometry.Scheme.Opens.{0} Y} (h : LE.le.{0} V' V) (hV : AlgebraicGeometry.IsAffineOpen.{0} V)
+  (hV' : AlgebraicGeometry.IsAffineOpen.{0} V') (q : Nat)
+  (t :
+    TensorProduct.{0, 0, 0} R
+      ↑(CategoryTheory.Functor.obj.{0, 0, 0, 1}
+          (AlgebraicGeometry.PresheafedSpace.presheaf.{0, 1, 0}
+            (AlgebraicGeometry.SheafedSpace.toPresheafedSpace.{1, 0, 0}
+              (AlgebraicGeometry.LocallyRingedSpace.toSheafedSpace.{0}
+                (AlgebraicGeometry.Scheme.toLocallyRingedSpace.{0} Y))))
+          (Opposite.op.{1} V))
+      ↥(ArithCoh.PNSerre.concentratedCochains.{0, 0, 0}
+          (ArithCoh.Archimedean.H1BaseChange.RelativeCech.curveSystem f E O) (HAdd.hAdd.{0, 0, 0} q 1))),
+  Eq.{1}
+    ((ArithCoh.Archimedean.H1BaseChange.RelativeCech.baseRestriction f g E O h q)
+      ((ArithCoh.Archimedean.H1BaseChange.RelativeCech.cochainTensorEquiv f g E O hO hE V hV q) t))
+    ((ArithCoh.Archimedean.H1BaseChange.RelativeCech.cochainTensorEquiv f g E O hO hE V' hV' q)
+      ((TensorProduct.map.{0, 0, 0, 0, 0, 0}
+          (AlgHom.toLinearMap.{0, 0, 0} (ArithCoh.Archimedean.H1BaseChange.affineSectionRestrictionAlgHom g h))
+          LinearMap.id.{0, 0})
+        t))
+'ArithCoh.Archimedean.H1BaseChange.RelativeCech.cochainTensorEquiv_restrict_base' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+AUDIT_DECLARATION ArithCoh.Archimedean.H1BaseChange.RelativeCech.cochainTensorEquiv_restrict_base._proof_1_2
+@ArithCoh.Archimedean.H1BaseChange.RelativeCech.cochainTensorEquiv_restrict_base._proof_1_2 : ∀ {ι : Type} (q : Nat)
+  (I : Finset.{0} ι),
+  Eq.{1} (Finset.card.{0} I) (HAdd.hAdd.{0, 0, 0} q 1) → Not (LT.lt.{0} 0 (Finset.card.{0} I)) → False
+'ArithCoh.Archimedean.H1BaseChange.RelativeCech.cochainTensorEquiv_restrict_base._proof_1_2' depends on axioms: [propext,
+ Quot.sound]
+AUDIT_DECLARATION ArithCoh.Archimedean.H1BaseChange.RelativeCech.intersectionTensorEquiv_restrict_base
+@ArithCoh.Archimedean.H1BaseChange.RelativeCech.intersectionTensorEquiv_restrict_base : ∀ {R : Type}
+  [inst : CommRing.{0} R] {X Y : AlgebraicGeometry.Scheme.{0}}
+  (f : Quiver.Hom.{0, 1} X (AlgebraicGeometry.Spec.{0} (CommRingCat.of.{0} R)))
+  (g : Quiver.Hom.{0, 1} Y (AlgebraicGeometry.Spec.{0} (CommRingCat.of.{0} R)))
+  (E : AlgebraicGeometry.Scheme.Modules.{0} X) {ι : Type} [inst_1 : LinearOrder.{0} ι]
+  (O :
+    ArithCoh.SheafCech.OpenSys.{0, 0}
+      (AlgebraicGeometry.LocallyRingedSpace.toTopCat.{0} (AlgebraicGeometry.Scheme.toLocallyRingedSpace.{0} X)) ι)
+  (hO :
+    ∀ (I : Finset.{0} ι),
+      Finset.Nonempty.{0} I → AlgebraicGeometry.IsAffineOpen.{0} (ArithCoh.SheafCech.OpenSys.O.{0, 0} O I))
+  (hE :
+    ∀ (I : Finset.{0} ι) (hI : Finset.Nonempty.{0} I),
+      SheafOfModules.IsQuasicoherent.{0, 0, 0}
+        (AlgebraicGeometry.Scheme.Modules.restrict.{0} E (AlgebraicGeometry.IsAffineOpen.fromSpec.{0} (hO I hI))))
+  {V' V : AlgebraicGeometry.Scheme.Opens.{0} Y} (h : LE.le.{0} V' V) (hV : AlgebraicGeometry.IsAffineOpen.{0} V)
+  (hV' : AlgebraicGeometry.IsAffineOpen.{0} V') (I : Finset.{0} ι) (hI : Finset.Nonempty.{0} I)
+  (t :
+    TensorProduct.{0, 0, 0} R
+      (↑(CategoryTheory.Functor.obj.{0, 0, 0, 1}
+          (AlgebraicGeometry.PresheafedSpace.presheaf.{0, 1, 0}
+            (AlgebraicGeometry.SheafedSpace.toPresheafedSpace.{1, 0, 0}
+              (AlgebraicGeometry.LocallyRingedSpace.toSheafedSpace.{0}
+                (AlgebraicGeometry.Scheme.toLocallyRingedSpace.{0} Y))))
+          (Opposite.op.{1} V)))
+      (ArithCoh.CechSys.System.M.{0, 0, 0} (ArithCoh.Archimedean.H1BaseChange.RelativeCech.curveSystem f E O) I)),
+  Eq.{1}
+    ((CategoryTheory.ConcreteCategory.hom.{0, 0, 1, 0}
+        (CategoryTheory.Functor.map.{0, 0, 0, 1}
+          (AlgebraicGeometry.Scheme.Modules.presheaf.{0}
+            (ArithCoh.Archimedean.H1BaseChange.RelativeRectangle.coefficient f g E))
+          (Quiver.Hom.op.{0, 0}
+            (CategoryTheory.homOfLE.{0}
+              (have this :=
+                inf_le_inf.{0} le_rfl.{0}
+                  (AlgebraicGeometry.Scheme.Hom.preimage_mono.{0}
+                    (ArithCoh.Archimedean.H1BaseChange.RelativeRectangle.projection f g) h);
+              this)))))
+      ((ArithCoh.Archimedean.H1BaseChange.RelativeCech.intersectionTensorEquiv f g E O hO hE V hV I hI) t))
+    ((ArithCoh.Archimedean.H1BaseChange.RelativeCech.intersectionTensorEquiv f g E O hO hE V' hV' I hI)
+      ((TensorProduct.map.{0, 0, 0, 0, 0, 0}
+          (AlgHom.toLinearMap.{0, 0, 0} (ArithCoh.Archimedean.H1BaseChange.affineSectionRestrictionAlgHom g h))
+          LinearMap.id.{0, 0})
+        t))
+'ArithCoh.Archimedean.H1BaseChange.RelativeCech.intersectionTensorEquiv_restrict_base' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
