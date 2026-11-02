@@ -1,0 +1,79 @@
+{
+  "schema": "exact-named-axiom-audit-v1",
+  "source_role": "audit",
+  "verified_source_path": "verification/faltings-rr-20261023-delta09/isolated/9e266bf7b87dc7af/audits/b8304a52b0d25ef6/FaltingsRRHorizontalCurveInsertionGeometricSupportAudit.lean",
+  "verified_source_sha256": "b8304a52b0d25ef6c5098ee681a0ce3d94be60a632cad93d5cc1bfaf5ba5bb9b",
+  "published_source_sha256": "b8304a52b0d25ef6c5098ee681a0ce3d94be60a632cad93d5cc1bfaf5ba5bb9b",
+  "status": "PRINTED_NAMED_AUDIT_RESULTS_VERIFIED_STANDARD_ONLY",
+  "named_results": [
+    {
+      "receipt_id": "actual678_horizontal_curve_support_audit",
+      "receipt_role": "audit",
+      "audit_source_sha256": "b8304a52b0d25ef6c5098ee681a0ce3d94be60a632cad93d5cc1bfaf5ba5bb9b",
+      "compiled_log_sha256": "6bfe3fe7fff0df6aa45636999ce0d6d54b408162111eeeeee0e0b2db01850be6",
+      "declaration": "ArithCoh.DRR.Divisor.curve_HR_finite",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "exact_output": "ArithCoh.DRR.Divisor.curve_HR_finite: [propext, Quot.sound, Classical.choice]",
+      "output_format": "Lean.collectAxioms named output; guard permits standard axioms only."
+    },
+    {
+      "receipt_id": "actual678_horizontal_curve_support_audit",
+      "receipt_role": "audit",
+      "audit_source_sha256": "b8304a52b0d25ef6c5098ee681a0ce3d94be60a632cad93d5cc1bfaf5ba5bb9b",
+      "compiled_log_sha256": "6bfe3fe7fff0df6aa45636999ce0d6d54b408162111eeeeee0e0b2db01850be6",
+      "declaration": "ArithCoh.DRR.Divisor.curve_restrict_H0_finite",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "exact_output": "ArithCoh.DRR.Divisor.curve_restrict_H0_finite: [propext, Quot.sound, Classical.choice]",
+      "output_format": "Lean.collectAxioms named output; guard permits standard axioms only."
+    },
+    {
+      "receipt_id": "actual678_horizontal_curve_support_audit",
+      "receipt_role": "audit",
+      "audit_source_sha256": "b8304a52b0d25ef6c5098ee681a0ce3d94be60a632cad93d5cc1bfaf5ba5bb9b",
+      "compiled_log_sha256": "6bfe3fe7fff0df6aa45636999ce0d6d54b408162111eeeeee0e0b2db01850be6",
+      "declaration": "ArithCoh.DRR.Divisor.curveAcyclicQuotient_projective",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "exact_output": "ArithCoh.DRR.Divisor.curveAcyclicQuotient_projective: [propext, Quot.sound, Classical.choice]",
+      "output_format": "Lean.collectAxioms named output; guard permits standard axioms only."
+    }
+  ],
+  "claim_limit": "Only the printed named declarations are audited. Whole-file exit zero and a no-placeholder source scan are not a blanket named/transitive axiom audit. Absence is disclosed, not converted into an audit claim.",
+  "separate_audit_relation": {
+    "primary_source_sha256": "9e266bf7b87dc7afc482d0655cfc70732bd01c02919cd51b4b8c93f4c6597f1c",
+    "primary_module": "RequestProject.DRR.Divisor.CurveInsertionGeometricSupport",
+    "imported_primary_artifact_sha256": "eb160cceedaf6c1a2fdde2edbab53d22a51ba25f185e9f1b8d49b93030b30501"
+  },
+  "separate_audits_attached_to_this_primary": [],
+  "required_target_audit_verification": {
+    "required_declarations": [
+      "ArithCoh.DRR.Divisor.curve_HR_finite",
+      "ArithCoh.DRR.Divisor.curve_restrict_H0_finite",
+      "ArithCoh.DRR.Divisor.curveAcyclicQuotient_projective"
+    ],
+    "all_required_named_axiom_results_present": true,
+    "ordinary_kernel_checking_guard_present": true,
+    "synchronous_elaboration_required": true,
+    "full_type_command_present": true,
+    "explicit_and_universe_printing_enabled": false,
+    "fatal_transitive_standard_only_guard_present": true,
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "actual_named_result_count": 3,
+    "claim_limit": "The exact audit source and terminal log are included. Named-target full-type commands and fatal transitive standard-only guards were present in the accepted audit execution. This is not a blanket audit claim for every declaration."
+  }
+}

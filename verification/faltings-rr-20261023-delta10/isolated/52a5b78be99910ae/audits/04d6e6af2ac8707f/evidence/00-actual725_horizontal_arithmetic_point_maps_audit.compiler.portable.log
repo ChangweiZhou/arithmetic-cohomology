@@ -1,0 +1,40 @@
+ARITHMETIC_POINT_MAPS AUDIT TYPE BEGIN ArithCoh.Faltings.RiemannRochConstruction.originalArithmeticExteriorToPointLambda
+ARITHMETIC_POINT_MAPS AUDIT TYPE RETURNED ArithCoh.Faltings.RiemannRochConstruction.originalArithmeticExteriorToPointLambda
+ARITHMETIC_POINT_MAPS AUDIT AXIOMS BEGIN ArithCoh.Faltings.RiemannRochConstruction.originalArithmeticExteriorToPointLambda
+ARITHMETIC_POINT_MAPS AUDIT AXIOMS RETURNED ArithCoh.Faltings.RiemannRochConstruction.originalArithmeticExteriorToPointLambda
+ARITHMETIC_POINT_MAPS AUDIT TYPE BEGIN ArithCoh.Faltings.RiemannRochConstruction.originalArithmeticPointLambdaEquiv
+ARITHMETIC_POINT_MAPS AUDIT TYPE RETURNED ArithCoh.Faltings.RiemannRochConstruction.originalArithmeticPointLambdaEquiv
+ARITHMETIC_POINT_MAPS AUDIT AXIOMS BEGIN ArithCoh.Faltings.RiemannRochConstruction.originalArithmeticPointLambdaEquiv
+ARITHMETIC_POINT_MAPS AUDIT AXIOMS RETURNED ArithCoh.Faltings.RiemannRochConstruction.originalArithmeticPointLambdaEquiv
+@ArithCoh.Faltings.RiemannRochConstruction.originalArithmeticExteriorToPointLambda : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K) →
+        (L : C.X.Modules) →
+          (hL : ArithCoh.RelativeCanonical.LocallyRankOne L) →
+            (σ : K →+* ℂ) →
+              ArithCoh.FiniteHermitian.DetLine
+                  (ArithCoh.SerreLambda.integralDeterminantData (NumberField.RingOfIntegers K) K
+                      (ArithCoh.SerreLambda.commonCechFiniteModel C.toProjectiveFlatRelativeCurve L hL).P0).rank
+                  (ArithCoh.SerreLambda.integralDeterminantData (NumberField.RingOfIntegers K) K
+                      (ArithCoh.SerreLambda.commonCechFiniteModel C.toProjectiveFlatRelativeCurve L hL).P1).rank
+                  (ArithCoh.DRR.ComplexComparison.complexTerm
+                    (ArithCoh.SerreLambda.commonCechFiniteModel C.toProjectiveFlatRelativeCurve L hL).P0)
+                  (ArithCoh.DRR.ComplexComparison.complexTerm
+                    (ArithCoh.SerreLambda.commonCechFiniteModel C.toProjectiveFlatRelativeCurve L hL).P1) ≃ₗ[ℂ]
+                ArithCoh.Archimedean.ComplexPointInsertion.pointLambda C.toProjectiveFlatRelativeCurve σ
+                  (ArithCoh.Archimedean.complexLine C.toProjectiveFlatRelativeCurve σ L)
+ArithCoh.Faltings.RiemannRochConstruction.originalArithmeticExteriorToPointLambda: [propext,
+ Quot.sound,
+ Classical.choice]
+@ArithCoh.Faltings.RiemannRochConstruction.originalArithmeticPointLambdaEquiv : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K) →
+        (L : C.X.Modules) →
+          (hL : ArithCoh.RelativeCanonical.LocallyRankOne L) →
+            (σ : K →+* ℂ) →
+              TensorProduct (NumberField.RingOfIntegers K) ℂ (ArithCoh.SerreLambda.arithmeticLambdaLine C L hL) ≃ₗ[ℂ]
+                ArithCoh.Archimedean.ComplexPointInsertion.pointLambda C.toProjectiveFlatRelativeCurve σ
+                  (ArithCoh.Archimedean.complexLine C.toProjectiveFlatRelativeCurve σ L)
+ArithCoh.Faltings.RiemannRochConstruction.originalArithmeticPointLambdaEquiv: [propext, Quot.sound, Classical.choice]

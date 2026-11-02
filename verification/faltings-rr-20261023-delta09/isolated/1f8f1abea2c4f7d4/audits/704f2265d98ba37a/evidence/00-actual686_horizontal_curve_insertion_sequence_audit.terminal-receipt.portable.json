@@ -1,0 +1,86 @@
+{
+  "status": "ACCEPTED_SOURCE",
+  "module": "FaltingsRRHorizontalCurveInsertionSequenceAudit",
+  "source": "<temporary-check>/faltings-horizontal-projective-cech-geometric03-uncompiled-20261023/source/FaltingsRRHorizontalCurveInsertionSequenceAudit.lean",
+  "source_sha256": "704f2265d98ba37a9dfc0895ce46a82710891dc89fabf985860d71e1f539797b",
+  "source_root": "<temporary-check>/faltings-horizontal-projective-cech-geometric03-uncompiled-20261023/source",
+  "environment": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/environment.json",
+  "environment_sha256": "e6ff1b8dafd6a50ad3d5e730f853f2a9055bb183aeafa5f8d4b2951a44435b54",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRHorizontalCurveInsertionSequenceAudit.olean",
+  "imports": [
+    {
+      "module": "RequestProject.DRR.Divisor.CurveInsertionSequence",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/DRR/Divisor/CurveInsertionSequence.olean",
+      "sha256": "b4516074bb813a014c18d22a6650594b115bf59191b3f9c4dba527bcfce70535",
+      "source": "<temporary-check>/faltings-horizontal-projective-cech-geometric03-uncompiled-20261023/source/RequestProject/DRR/Divisor/CurveInsertionSequence.lean",
+      "source_sha256": "1f8f1abea2c4f7d4a963e1b45bf174f4e2fb70dae70b09898f846e34ce9936bf",
+      "job": "<temporary-check>/faltings-horizontal-projective-cech-geometric03-uncompiled-20261023/03-CurveInsertionSequence.JOB.json",
+      "job_sha256": "d5b97732e79f894761babb67ba05722709c7287e57f2b94ad2155291fcc6a741",
+      "binding_receipt": "<temporary-check>/faltings-whole-rr-source-assembly01-20261022/kernel-validation/actual685_horizontal_curve_insertion_sequence_compatible/receipt.json",
+      "binding_receipt_sha256": "82284f8c3f1955764d98599bb68fdbbd3849fdd9d8f835ae6367beec52986fb4",
+      "binding_source_sha256": "1f8f1abea2c4f7d4a963e1b45bf174f4e2fb70dae70b09898f846e34ce9936bf"
+    }
+  ],
+  "pending_direct_dependencies": [
+    {
+      "module": "RequestProject.DRR.Divisor.CurveInsertionSequence",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/DRR/Divisor/CurveInsertionSequence.olean",
+      "sha256": null,
+      "source": "<temporary-check>/faltings-horizontal-projective-cech-geometric03-uncompiled-20261023/source/RequestProject/DRR/Divisor/CurveInsertionSequence.lean",
+      "source_sha256": "1f8f1abea2c4f7d4a963e1b45bf174f4e2fb70dae70b09898f846e34ce9936bf",
+      "job": "<temporary-check>/faltings-horizontal-projective-cech-geometric03-uncompiled-20261023/03-CurveInsertionSequence.JOB.json",
+      "job_sha256": "d5b97732e79f894761babb67ba05722709c7287e57f2b94ad2155291fcc6a741"
+    }
+  ],
+  "all_direct_imports_accepted": false,
+  "required_audits": [
+    "ArithCoh.DRR.Divisor.curveInsertionSheafSequence",
+    "ArithCoh.DRR.Divisor.curveInsertionSheafSequence_shortExact",
+    "ArithCoh.DRR.Divisor.curveInsertionQuotient_isQuasicoherent",
+    "ArithCoh.DRR.Divisor.curveInsertionExact",
+    "ArithCoh.DRR.Divisor.curveInsertionExact_injection",
+    "ArithCoh.DRR.Divisor.curveInsertionExact_projection",
+    "ArithCoh.DRR.Divisor.curveInsertionQuotientH0",
+    "ArithCoh.DRR.Divisor.curveInsertionQuotientH0_projective",
+    "ArithCoh.DRR.Divisor.curveInsertionQuotientH0_finite",
+    "ArithCoh.DRR.Divisor.curveInsertionQuotientH1_subsingleton",
+    "ArithCoh.DRR.Divisor.curveInsertionMiddleModel"
+  ],
+  "execution_gate": "AFTER_EXACT_PRIMARY_ACCEPTANCE_AND_HASH_REBIND",
+  "predecessor_job": "<temporary-check>/faltings-horizontal-curve-geometric-support07-uncompiled-20261023/02-CurveInsertionSequence.AUDIT_JOB.json",
+  "predecessor_job_sha256": "27328dffd2948b499dd0d912e1b8486e1083bf2685b71b9f15db8b069110b924",
+  "direct_source_imports_verified": [
+    "RequestProject.DRR.Divisor.CurveInsertionSequence"
+  ],
+  "execution_import_binding_status": "ALL_DIRECT_ARTIFACT_HASHES_VERIFIED",
+  "preparation_metadata_role": "Frozen source-plan fields such as pending_direct_dependencies and source_only_not_kernel_acceptance describe preparation; terminal receipt status supplies actual outcome.",
+  "command": [
+    "<system-tools>/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M5000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=8",
+    "-DstderrAsMessages=false",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRHorizontalCurveInsertionSequenceAudit.olean",
+    "FaltingsRRHorizontalCurveInsertionSequenceAudit.lean"
+  ],
+  "started_utc": "2026-10-23T18:51:54.892452+00:00",
+  "exit_code": 0,
+  "peak_child_rss_kib": 4018756,
+  "elapsed_seconds": 29.909,
+  "finished_utc": "2026-10-23T18:52:24.801407+00:00",
+  "log_sha256": "04718f2f7aa3976f76986a018c0c6690c28d35556a71477af44de1d90b811894",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRHorizontalCurveInsertionSequenceAudit.olean",
+      "sha256": "77c0ae93df301741603e7b157bf434aeac0988e1c3cf52590eb5f3bde8b7bf78",
+      "bytes": 39920
+    }
+  ]
+}

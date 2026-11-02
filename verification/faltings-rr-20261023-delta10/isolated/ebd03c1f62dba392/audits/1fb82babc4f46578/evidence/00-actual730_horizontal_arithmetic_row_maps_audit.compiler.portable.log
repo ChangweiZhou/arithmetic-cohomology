@@ -1,0 +1,68 @@
+@ArithCoh.Faltings.RiemannRochConstruction.originalCompatibleArithmeticH0Left : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f) →
+          (N : C.X.Modules) →
+            (M :
+                ArithCoh.FiniteProjectiveModel (NumberField.RingOfIntegers K)
+                  (ArithCoh.SerreLambda.commonCechTruncation C (ArithCoh.DRR.Divisor.twistDown E.ι N))) →
+              ↥(ArithCoh.TwoTermH0 M.d) ≃ₗ[NumberField.RingOfIntegers K]
+                ArithCoh.Curves.HR (ArithCoh.Curves.baseHom C.f) (ArithCoh.DRR.Divisor.twistDown E.ι N) 0
+ArithCoh.Faltings.RiemannRochConstruction.originalCompatibleArithmeticH0Left: [propext, Quot.sound, Classical.choice]
+@ArithCoh.Faltings.RiemannRochConstruction.originalCompatibleArithmeticH1Left : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f) →
+          (N : C.X.Modules) →
+            ArithCoh.RelativeCanonical.LocallyRankOne N →
+              (M :
+                  ArithCoh.FiniteProjectiveModel (NumberField.RingOfIntegers K)
+                    (ArithCoh.SerreLambda.commonCechTruncation C (ArithCoh.DRR.Divisor.twistDown E.ι N))) →
+                ArithCoh.TwoTermH1 M.d ≃ₗ[NumberField.RingOfIntegers K]
+                  ArithCoh.Curves.HR (ArithCoh.Curves.baseHom C.f) (ArithCoh.DRR.Divisor.twistDown E.ι N) 1
+ArithCoh.Faltings.RiemannRochConstruction.originalCompatibleArithmeticH1Left: [propext, Quot.sound, Classical.choice]
+@ArithCoh.Faltings.RiemannRochConstruction.originalCompatibleArithmeticH0Middle : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f) →
+          (N : C.X.Modules) →
+            (hN : ArithCoh.RelativeCanonical.LocallyRankOne N) →
+              (M :
+                  ArithCoh.FiniteProjectiveModel (NumberField.RingOfIntegers K)
+                    (ArithCoh.SerreLambda.commonCechTruncation C (ArithCoh.DRR.Divisor.twistDown E.ι N))) →
+                ↥(ArithCoh.TwoTermH0
+                      (ArithCoh.DRR.InsertionMaps.ExtensionModel.differential
+                        (ArithCoh.DRR.Divisor.curveInsertionExact C E N hN) M)) ≃ₗ[NumberField.RingOfIntegers K]
+                  ArithCoh.Curves.HR (ArithCoh.Curves.baseHom C.f) N 0
+ArithCoh.Faltings.RiemannRochConstruction.originalCompatibleArithmeticH0Middle: [propext, Quot.sound, Classical.choice]
+@ArithCoh.Faltings.RiemannRochConstruction.originalCompatibleArithmeticH1Middle : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f) →
+          (N : C.X.Modules) →
+            (hN : ArithCoh.RelativeCanonical.LocallyRankOne N) →
+              (M :
+                  ArithCoh.FiniteProjectiveModel (NumberField.RingOfIntegers K)
+                    (ArithCoh.SerreLambda.commonCechTruncation C (ArithCoh.DRR.Divisor.twistDown E.ι N))) →
+                ArithCoh.TwoTermH1
+                    (ArithCoh.DRR.InsertionMaps.ExtensionModel.differential
+                      (ArithCoh.DRR.Divisor.curveInsertionExact C E N hN) M) ≃ₗ[NumberField.RingOfIntegers K]
+                  ArithCoh.Curves.HR (ArithCoh.Curves.baseHom C.f) N 1
+ArithCoh.Faltings.RiemannRochConstruction.originalCompatibleArithmeticH1Middle: [propext, Quot.sound, Classical.choice]
+@ArithCoh.Faltings.RiemannRochConstruction.originalCompatibleArithmeticH0Quotient : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f) →
+          (N : C.X.Modules) →
+            ↥(ArithCoh.TwoTermH0
+                  (ArithCoh.SerreLambda.commonCechTruncation C
+                    (ArithCoh.DRR.Divisor.restrictQuot E.ι N))) ≃ₗ[NumberField.RingOfIntegers K]
+              ArithCoh.Curves.HR (ArithCoh.Curves.baseHom C.f) (ArithCoh.DRR.Divisor.restrictQuot E.ι N) 0
+ArithCoh.Faltings.RiemannRochConstruction.originalCompatibleArithmeticH0Quotient: [propext,
+ Quot.sound,
+ Classical.choice]

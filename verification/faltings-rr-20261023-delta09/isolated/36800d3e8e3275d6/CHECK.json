@@ -1,0 +1,150 @@
+{
+  "schema": "faltings-exact-compiled-original-and-comment-successor-v2",
+  "module": "RequestProject.DRR.Divisor.CurveInsertionH0Naturality",
+  "source_role": "primary",
+  "primary_source_path": "verification/faltings-rr-20261023-delta09/isolated/36800d3e8e3275d6/RequestProject/DRR/Divisor/CurveInsertionH0Naturality.lean",
+  "primary_source_sha256": "36800d3e8e3275d61265c32fb3bcb56cd303950c50ad5d091f127adff9cde4d7",
+  "compiled_original_source_sha256": "36800d3e8e3275d61265c32fb3bcb56cd303950c50ad5d091f127adff9cde4d7",
+  "source_bytes": 2550,
+  "compiled_original_source_bytes": 2550,
+  "source_bytes_unchanged": true,
+  "published_source_was_itself_compiled": true,
+  "published_source_compilation_status": "EXACT_COMPILED_SOURCE_BYTES_UNCHANGED",
+  "acceptance_scope": "selected_checked_owner_at_cutoff_individual_build_only",
+  "work_kind": "checked_required_dependency_or_compatibility_source_not_claimed_new_math",
+  "compiled_original_baseline_source_exactly_identical": false,
+  "scope_reason": "Original selected mathematical signatures and bodies unchanged; safe declaration-boundary markers and named audits only. Actual arithmetic row consumer graph, not a new theorem premise. Shared vertical owners selected separately, never redeclared.",
+  "source_token_scan": "No active sorry, admit, sorryAx or custom axiom declaration outside comments/literals. Every included accepted log is free of sorryAx, compiler errors and error-recovery markers.",
+  "validation_scope": "Complete exact original file compiled individually with Lean 4.28.0 in its recorded import graph. This packet is a set of versioned checked snapshots, not a single jointly rebuilt library or final RR theorem.",
+  "checks": [
+    {
+      "evidence_role": "terminal_whole_file_execution",
+      "receipt_role": "primary",
+      "receipt_id": "actual701_horizontal_insertion_h0_naturality_maps",
+      "receipt_status": "ACCEPTED_SOURCE",
+      "exit_code": 0,
+      "started_utc": "2026-10-23T19:11:55.851460+00:00",
+      "finished_utc": "2026-10-23T19:12:18.093409+00:00",
+      "elapsed_seconds": 22.242,
+      "verified_source_path": "verification/faltings-rr-20261023-delta09/isolated/36800d3e8e3275d6/RequestProject/DRR/Divisor/CurveInsertionH0Naturality.lean",
+      "verified_source_sha256": "36800d3e8e3275d61265c32fb3bcb56cd303950c50ad5d091f127adff9cde4d7",
+      "verified_source_path_relation": "Published path is the exact compiled source.",
+      "published_source_sha256": "36800d3e8e3275d61265c32fb3bcb56cd303950c50ad5d091f127adff9cde4d7",
+      "compiled_original_matches_receipt": true,
+      "published_bytes_match_receipt": true,
+      "receipt_path": "verification/faltings-rr-20261023-delta09/isolated/36800d3e8e3275d6/evidence/00-actual701_horizontal_insertion_h0_naturality_maps.terminal-receipt.portable.json",
+      "raw_receipt_sha256": "968bd7ff788d3b45641a2dfc6c33c1b935e0132cd57c70a065901062ccc398fc",
+      "portable_receipt_sha256": "eb649cbeb7872a6605081249f5979eedcf0245e88d1f4a925b8e5c417931eb28",
+      "compiler_log_path": "verification/faltings-rr-20261023-delta09/isolated/36800d3e8e3275d6/evidence/00-actual701_horizontal_insertion_h0_naturality_maps.compiler.portable.log",
+      "raw_compiler_log_sha256": "0cac8f9b6e53477d53fa1f2dba5b9c28375f6a98d709183e101494f3b42e72a5",
+      "portable_compiler_log_sha256": "0cac8f9b6e53477d53fa1f2dba5b9c28375f6a98d709183e101494f3b42e72a5",
+      "portability_transform": "Only internal path prefixes are replaced by descriptive source/workspace identifiers in public evidence. Raw evidence is retained locally with the original hashes.",
+      "recorded_outputs_not_uploaded": [
+        {
+          "sha256": "4710d4b726b22ba4e13a555903dc55d1a10059cfdbcc5df844b42c3a35b88bb2",
+          "bytes": 234672
+        }
+      ],
+      "recorded_import_bindings": [
+        {
+          "module": "RequestProject.DRR.Divisor.CurveInsertionSequence",
+          "artifact_sha256": "b4516074bb813a014c18d22a6650594b115bf59191b3f9c4dba527bcfce70535",
+          "source_sha256": "1f8f1abea2c4f7d4a963e1b45bf174f4e2fb70dae70b09898f846e34ce9936bf",
+          "receipt_id": "actual685_horizontal_curve_insertion_sequence_compatible",
+          "binding": null
+        },
+        {
+          "module": "RequestProject.SerreLambda.CommonCechH0Naturality",
+          "artifact_sha256": "68f03fceba9f086ce3afc320c056797e71933c1d29acba888f9d36a65f526286",
+          "source_sha256": "b587751debf95bc0e7811d5d162bec5ff232e60e2d01cff213cc1175662ea3cf",
+          "receipt_id": "library539_vertical_cohomology078",
+          "binding": null
+        },
+        {
+          "module": "RequestProject.DRR.Divisor.InsertionCohomologyMaps",
+          "artifact_sha256": "122c8fbc18362c8d599bd32b3bc8c798fe9818b45e047bc5488d20bd5131d045",
+          "source_sha256": "024244b50d63bd55a8726a438170b01a5c75a05758f21d94c780a16dd811004e",
+          "receipt_id": "actual699_horizontal_insertion_cohomology_maps",
+          "binding": null
+        }
+      ],
+      "named_axiom_results": [
+        {
+          "declaration": "ArithCoh.DRR.Divisor.curveInsertionH0_injection",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "exact_output": "'ArithCoh.DRR.Divisor.curveInsertionH0_injection' depends on axioms: [propext, Classical.choice, Quot.sound]"
+        },
+        {
+          "declaration": "ArithCoh.DRR.Divisor.curveInsertionH0_projection",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "exact_output": "'ArithCoh.DRR.Divisor.curveInsertionH0_projection' depends on axioms: [propext, Classical.choice, Quot.sound]"
+        }
+      ],
+      "receipt_plan_rule": "Any PREPARED_NOT_RUN, pending dependency, source-only or execution-gate fields copied from job plans inside this actual terminal receipt are historical input metadata. Only this receipt terminal status, exit code, exact source/log hashes and completed output records establish acceptance.",
+      "recorded_output_artifact_bytes_hash_verified_locally": true,
+      "transitive_source_provenance_exceptions": []
+    }
+  ],
+  "named_audit_path": "verification/faltings-rr-20261023-delta09/isolated/36800d3e8e3275d6/NAMED_AXIOM_AUDIT.json",
+  "named_audit_sha256": "5ea1e462169765ff7ec41fad0138c497d383596fd6a8996621aad8d0ec93a94b",
+  "named_audit_scope": "Only the printed named declarations are audited. Whole-file exit zero and a no-placeholder source scan are not a blanket named/transitive axiom audit. Absence is disclosed, not converted into an audit claim.",
+  "separate_audit_relation": null,
+  "separate_named_audit_sources": [
+    "3fb5b90607a3388eaaea9e3e2879b42ad30bee773edb09459cbd483279373553"
+  ],
+  "comment_only_cleanup": {
+    "source_path": "verification/faltings-rr-20261023-delta09/isolated/36800d3e8e3275d6/RequestProject/DRR/Divisor/CurveInsertionH0Naturality.lean",
+    "compiled_original_source_sha256": "36800d3e8e3275d61265c32fb3bcb56cd303950c50ad5d091f127adff9cde4d7",
+    "published_source_sha256": "36800d3e8e3275d61265c32fb3bcb56cd303950c50ad5d091f127adff9cde4d7",
+    "comment_status_cleanup_applied": false,
+    "published_source_was_itself_compiled": true,
+    "compiled_original_preserved_locally": true,
+    "exact_original_reconstructible_by_reversing_diff": false,
+    "comment_only_diff_path": null,
+    "comment_only_diff_sha256": null,
+    "obsolete_status_passages_removed": 0,
+    "proof_tokens_changed": false,
+    "mathematical_scope_comments_preserved": true,
+    "lexical_lean_token_equivalence": {
+      "verified": true,
+      "noncomment_segments_byte_identical": true,
+      "literal_tokens_byte_identical": true,
+      "compiled_original_code_stream_sha256": "67b1bfde47a79abf65343252592770c3f85a3b6039a48c20b4b3d7f1352ee696",
+      "published_code_stream_sha256": "67b1bfde47a79abf65343252592770c3f85a3b6039a48c20b4b3d7f1352ee696",
+      "method": "Reused Lean-aware nested block/line comment scanner with strings, raw strings, character literals and quoted identifiers protected. Full non-comment segments and comment-replaced code byte stream are identical. Lexical evidence only, not a compiler run."
+    },
+    "comment_changes": []
+  },
+  "no_new_compiler_run_performed": true,
+  "not_claimed": [
+    "whole final RR theorem",
+    "complete horizontal geometric increment",
+    "complete vertical geometric increment",
+    "one joint build of all historical snapshots",
+    "every checked dependency is new mathematics"
+  ],
+  "recorded_artifact_bytes_hash_verified_locally": true,
+  "output_artifact_hash_verification": {
+    "receipt_id": "actual701_horizontal_insertion_h0_naturality_maps",
+    "source_sha256": "36800d3e8e3275d61265c32fb3bcb56cd303950c50ad5d091f127adff9cde4d7",
+    "outputs": [
+      {
+        "sha256": "4710d4b726b22ba4e13a555903dc55d1a10059cfdbcc5df844b42c3a35b88bb2",
+        "bytes": 234672,
+        "artifact_bytes_hash_verified": true,
+        "uploaded": false
+      }
+    ],
+    "selected_artifact_sha256": "4710d4b726b22ba4e13a555903dc55d1a10059cfdbcc5df844b42c3a35b88bb2"
+  },
+  "transitive_source_provenance_exceptions": [],
+  "required_separate_audit_complete": true
+}

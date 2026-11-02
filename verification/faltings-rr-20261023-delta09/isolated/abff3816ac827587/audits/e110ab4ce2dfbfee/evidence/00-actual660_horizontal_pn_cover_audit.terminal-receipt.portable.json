@@ -1,0 +1,80 @@
+{
+  "status": "ACCEPTED_SOURCE",
+  "module": "FaltingsRRHorizontalPNCoverAudit",
+  "source": "<temporary-check>/faltings-horizontal-pn-cover-fatal-audit04-uncompiled-20261023/source/FaltingsRRHorizontalPNCoverAudit.lean",
+  "source_sha256": "e110ab4ce2dfbfeec2008fbb92cb76acfa5f463d7e11dda6185aa4158f29ed0c",
+  "source_root": "<temporary-check>/faltings-horizontal-pn-cover-fatal-audit04-uncompiled-20261023/source",
+  "environment": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/environment.json",
+  "environment_sha256": "e6ff1b8dafd6a50ad3d5e730f853f2a9055bb183aeafa5f8d4b2951a44435b54",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRHorizontalPNCoverAudit.olean",
+  "imports": [
+    {
+      "module": "RequestProject.PNCohomology.PNCover",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNCohomology/PNCover.olean",
+      "sha256": "bd29692ec8851a387ceaa1d249a7bdcf7ff4868913cefba54d2a20e8cb5c51dc",
+      "source": "<temporary-check>/faltings-horizontal-arithmetic-row-module-audits03-uncompiled-20261023/source/RequestProject/PNCohomology/PNCover.lean",
+      "source_sha256": "abff3816ac827587ec8304ade1dab36773a4f700e499398ecd6acd9901215471",
+      "receipt": "<temporary-check>/faltings-whole-rr-source-assembly01-20261022/kernel-validation/actual659_horizontal_pn_cover/receipt.json",
+      "receipt_sha256": "a091d26981bdc284c1be6c4142fe147bdaa36e43fa25320627ba13dc5f1a942d"
+    }
+  ],
+  "all_direct_imports_accepted": true,
+  "pending_direct_dependencies": [],
+  "required_audits": [
+    "ArithCoh.PNCoh.Xprod",
+    "ArithCoh.PNCoh.Xprod_mem",
+    "ArithCoh.PNCoh.stdInter",
+    "ArithCoh.PNCoh.stdInter_eq_basicOpen",
+    "ArithCoh.PNCoh.isAffineOpen_stdInter",
+    "ArithCoh.PNCoh.twistTrivialOn",
+    "ArithCoh.PNCoh.PNTwist_localizesOn",
+    "ArithCoh.PNCoh.PNTwist_Hq_stdInter_subsingleton",
+    "ArithCoh.PNCoh.pnSys",
+    "ArithCoh.PNCoh.pnSys_O",
+    "ArithCoh.PNCoh.pnSys_empty",
+    "ArithCoh.PNCoh.pnSys_cov",
+    "ArithCoh.PNCoh.twistAbN",
+    "ArithCoh.PNCoh.pn_acyclic",
+    "ArithCoh.PNCoh.pnCechClass",
+    "ArithCoh.PNCoh.pn_cechClass_surjective",
+    "ArithCoh.PNCoh.pn_cechClass_eq_zero_iff",
+    "ArithCoh.PNCoh.pn_Hsucc_subsingleton_of_exactAt"
+  ],
+  "predecessor_source": "<temporary-check>/faltings-horizontal-arithmetic-row-module-audits03-uncompiled-20261023/audit/002-RequestProject_PNCohomology_PNCoverAudit.lean",
+  "predecessor_source_sha256": "99504402938eb5857fccf0fed2b913c88e5314b8b0423d0b940ec538645fc60c",
+  "reason": "Unchanged prepared eighteen-name full-type/axiom prints plus standard-only fatal gate and ordinary kernel guard. No mathematical declaration.",
+  "direct_source_imports_verified": [
+    "RequestProject.PNCohomology.PNCover"
+  ],
+  "execution_import_binding_status": "ALL_DIRECT_ARTIFACT_HASHES_VERIFIED",
+  "preparation_metadata_role": "Frozen source-plan fields such as pending_direct_dependencies and source_only_not_kernel_acceptance describe preparation; terminal receipt status supplies actual outcome.",
+  "command": [
+    "<system-tools>/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M5000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=8",
+    "-DstderrAsMessages=false",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRHorizontalPNCoverAudit.olean",
+    "FaltingsRRHorizontalPNCoverAudit.lean"
+  ],
+  "started_utc": "2026-10-23T18:15:56.594855+00:00",
+  "exit_code": 0,
+  "peak_child_rss_kib": 3452532,
+  "elapsed_seconds": 35.262,
+  "finished_utc": "2026-10-23T18:16:31.857455+00:00",
+  "log_sha256": "e5f9ab2653888b788c479b569670763a3ab3e0caf0632b1a286e9dc537db974f",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRHorizontalPNCoverAudit.olean",
+      "sha256": "b81b049e2016e4102eef5eb9bbcf578a7d79e0fbf464d8e83a4ab9230989e9c8",
+      "bytes": 39488
+    }
+  ]
+}

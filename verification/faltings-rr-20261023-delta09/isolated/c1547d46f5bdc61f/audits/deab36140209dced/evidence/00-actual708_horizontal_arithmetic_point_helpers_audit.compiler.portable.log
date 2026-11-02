@@ -1,0 +1,142 @@
+ARITHMETIC_POINT_HELPERS AUDIT TYPE BEGIN _private.FaltingsRRActualArithmeticPointHelpers06.0.ArithCoh.Faltings.RiemannRochConstruction.originalFiniteCoordinateCore
+ARITHMETIC_POINT_HELPERS AUDIT TYPE RETURNED _private.FaltingsRRActualArithmeticPointHelpers06.0.ArithCoh.Faltings.RiemannRochConstruction.originalFiniteCoordinateCore
+ARITHMETIC_POINT_HELPERS AUDIT AXIOMS BEGIN _private.FaltingsRRActualArithmeticPointHelpers06.0.ArithCoh.Faltings.RiemannRochConstruction.originalFiniteCoordinateCore
+ARITHMETIC_POINT_HELPERS AUDIT AXIOMS RETURNED _private.FaltingsRRActualArithmeticPointHelpers06.0.ArithCoh.Faltings.RiemannRochConstruction.originalFiniteCoordinateCore
+ARITHMETIC_POINT_HELPERS AUDIT TYPE BEGIN _private.FaltingsRRActualArithmeticPointHelpers06.0.ArithCoh.Faltings.RiemannRochConstruction.originalArithmeticPointH0Basis
+ARITHMETIC_POINT_HELPERS AUDIT TYPE RETURNED _private.FaltingsRRActualArithmeticPointHelpers06.0.ArithCoh.Faltings.RiemannRochConstruction.originalArithmeticPointH0Basis
+ARITHMETIC_POINT_HELPERS AUDIT AXIOMS BEGIN _private.FaltingsRRActualArithmeticPointHelpers06.0.ArithCoh.Faltings.RiemannRochConstruction.originalArithmeticPointH0Basis
+ARITHMETIC_POINT_HELPERS AUDIT AXIOMS RETURNED _private.FaltingsRRActualArithmeticPointHelpers06.0.ArithCoh.Faltings.RiemannRochConstruction.originalArithmeticPointH0Basis
+ARITHMETIC_POINT_HELPERS AUDIT TYPE BEGIN _private.FaltingsRRActualArithmeticPointHelpers06.0.ArithCoh.Faltings.RiemannRochConstruction.originalArithmeticPointH1Basis
+ARITHMETIC_POINT_HELPERS AUDIT TYPE RETURNED _private.FaltingsRRActualArithmeticPointHelpers06.0.ArithCoh.Faltings.RiemannRochConstruction.originalArithmeticPointH1Basis
+ARITHMETIC_POINT_HELPERS AUDIT AXIOMS BEGIN _private.FaltingsRRActualArithmeticPointHelpers06.0.ArithCoh.Faltings.RiemannRochConstruction.originalArithmeticPointH1Basis
+ARITHMETIC_POINT_HELPERS AUDIT AXIOMS RETURNED _private.FaltingsRRActualArithmeticPointHelpers06.0.ArithCoh.Faltings.RiemannRochConstruction.originalArithmeticPointH1Basis
+ARITHMETIC_POINT_HELPERS AUDIT TYPE BEGIN _private.FaltingsRRActualArithmeticPointHelpers06.0.ArithCoh.Faltings.RiemannRochConstruction.originalArithmeticPointABasis
+ARITHMETIC_POINT_HELPERS AUDIT TYPE RETURNED _private.FaltingsRRActualArithmeticPointHelpers06.0.ArithCoh.Faltings.RiemannRochConstruction.originalArithmeticPointABasis
+ARITHMETIC_POINT_HELPERS AUDIT AXIOMS BEGIN _private.FaltingsRRActualArithmeticPointHelpers06.0.ArithCoh.Faltings.RiemannRochConstruction.originalArithmeticPointABasis
+ARITHMETIC_POINT_HELPERS AUDIT AXIOMS RETURNED _private.FaltingsRRActualArithmeticPointHelpers06.0.ArithCoh.Faltings.RiemannRochConstruction.originalArithmeticPointABasis
+ARITHMETIC_POINT_HELPERS AUDIT TYPE BEGIN _private.FaltingsRRActualArithmeticPointHelpers06.0.ArithCoh.Faltings.RiemannRochConstruction.originalArithmeticPointBBasis
+ARITHMETIC_POINT_HELPERS AUDIT TYPE RETURNED _private.FaltingsRRActualArithmeticPointHelpers06.0.ArithCoh.Faltings.RiemannRochConstruction.originalArithmeticPointBBasis
+ARITHMETIC_POINT_HELPERS AUDIT AXIOMS BEGIN _private.FaltingsRRActualArithmeticPointHelpers06.0.ArithCoh.Faltings.RiemannRochConstruction.originalArithmeticPointBBasis
+ARITHMETIC_POINT_HELPERS AUDIT AXIOMS RETURNED _private.FaltingsRRActualArithmeticPointHelpers06.0.ArithCoh.Faltings.RiemannRochConstruction.originalArithmeticPointBBasis
+ARITHMETIC_POINT_HELPERS AUDIT TYPE BEGIN _private.FaltingsRRActualArithmeticPointHelpers06.0.ArithCoh.Faltings.RiemannRochConstruction.originalArithmeticPointRank0
+ARITHMETIC_POINT_HELPERS AUDIT TYPE RETURNED _private.FaltingsRRActualArithmeticPointHelpers06.0.ArithCoh.Faltings.RiemannRochConstruction.originalArithmeticPointRank0
+ARITHMETIC_POINT_HELPERS AUDIT AXIOMS BEGIN _private.FaltingsRRActualArithmeticPointHelpers06.0.ArithCoh.Faltings.RiemannRochConstruction.originalArithmeticPointRank0
+ARITHMETIC_POINT_HELPERS AUDIT AXIOMS RETURNED _private.FaltingsRRActualArithmeticPointHelpers06.0.ArithCoh.Faltings.RiemannRochConstruction.originalArithmeticPointRank0
+ARITHMETIC_POINT_HELPERS AUDIT TYPE BEGIN _private.FaltingsRRActualArithmeticPointHelpers06.0.ArithCoh.Faltings.RiemannRochConstruction.originalArithmeticPointRank1
+ARITHMETIC_POINT_HELPERS AUDIT TYPE RETURNED _private.FaltingsRRActualArithmeticPointHelpers06.0.ArithCoh.Faltings.RiemannRochConstruction.originalArithmeticPointRank1
+ARITHMETIC_POINT_HELPERS AUDIT AXIOMS BEGIN _private.FaltingsRRActualArithmeticPointHelpers06.0.ArithCoh.Faltings.RiemannRochConstruction.originalArithmeticPointRank1
+ARITHMETIC_POINT_HELPERS AUDIT AXIOMS RETURNED _private.FaltingsRRActualArithmeticPointHelpers06.0.ArithCoh.Faltings.RiemannRochConstruction.originalArithmeticPointRank1
+@ArithCoh.Faltings.RiemannRochConstruction.originalFiniteCoordinateCore✝ : {V : Type u_1} →
+  [inst : AddCommGroup V] →
+    [inst_1 : _root_.Module ℂ V] → {n : ℕ} → Module.Basis (Fin n) ℂ V → InnerProductSpace.Core ℂ V
+_private.FaltingsRRActualArithmeticPointHelpers06.0.ArithCoh.Faltings.RiemannRochConstruction.originalFiniteCoordinateCore: [propext,
+ Quot.sound,
+ Classical.choice]
+@ArithCoh.Faltings.RiemannRochConstruction.originalArithmeticPointH0Basis✝ : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K) →
+        (L : C.X.Modules) →
+          (hL : ArithCoh.RelativeCanonical.LocallyRankOne L) →
+            (σ : K →+* ℂ) →
+              Module.Basis
+                (Fin
+                  (Module.finrank ℂ
+                    (ArithCoh.Archimedean.ComplexPointInsertion.pointH C.toProjectiveFlatRelativeCurve σ
+                      (ArithCoh.Archimedean.complexLine C.toProjectiveFlatRelativeCurve σ L) 0)))
+                ℂ
+                ↥(ArithCoh.FiniteHermitian.H0
+                    (ArithCoh.DRR.ComplexComparison.complexDifferential
+                      (ArithCoh.SerreLambda.commonCechFiniteModel C.toProjectiveFlatRelativeCurve L hL).d))
+_private.FaltingsRRActualArithmeticPointHelpers06.0.ArithCoh.Faltings.RiemannRochConstruction.originalArithmeticPointH0Basis: [propext,
+ Quot.sound,
+ Classical.choice]
+@ArithCoh.Faltings.RiemannRochConstruction.originalArithmeticPointH1Basis✝ : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K) →
+        (L : C.X.Modules) →
+          (hL : ArithCoh.RelativeCanonical.LocallyRankOne L) →
+            (σ : K →+* ℂ) →
+              Module.Basis
+                (Fin
+                  (Module.finrank ℂ
+                    (ArithCoh.Archimedean.ComplexPointInsertion.pointH C.toProjectiveFlatRelativeCurve σ
+                      (ArithCoh.Archimedean.complexLine C.toProjectiveFlatRelativeCurve σ L) 1)))
+                ℂ
+                ↥(ArithCoh.FiniteHermitian.H1
+                    (ArithCoh.DRR.ComplexComparison.complexDifferential
+                      (ArithCoh.SerreLambda.commonCechFiniteModel C.toProjectiveFlatRelativeCurve L hL).d))
+_private.FaltingsRRActualArithmeticPointHelpers06.0.ArithCoh.Faltings.RiemannRochConstruction.originalArithmeticPointH1Basis: [propext,
+ Quot.sound,
+ Classical.choice]
+@ArithCoh.Faltings.RiemannRochConstruction.originalArithmeticPointABasis✝ : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K) →
+        (L : C.X.Modules) →
+          (hL : ArithCoh.RelativeCanonical.LocallyRankOne L) →
+            (σ : K →+* ℂ) →
+              Module.Basis
+                (Fin
+                  (Module.finrank ℂ
+                    ↥(ArithCoh.FiniteHermitian.A
+                        (ArithCoh.DRR.ComplexComparison.complexDifferential
+                          (ArithCoh.SerreLambda.commonCechFiniteModel C.toProjectiveFlatRelativeCurve L hL).d))))
+                ℂ
+                ↥(ArithCoh.FiniteHermitian.A
+                    (ArithCoh.DRR.ComplexComparison.complexDifferential
+                      (ArithCoh.SerreLambda.commonCechFiniteModel C.toProjectiveFlatRelativeCurve L hL).d))
+_private.FaltingsRRActualArithmeticPointHelpers06.0.ArithCoh.Faltings.RiemannRochConstruction.originalArithmeticPointABasis: [propext,
+ Quot.sound,
+ Classical.choice]
+@ArithCoh.Faltings.RiemannRochConstruction.originalArithmeticPointBBasis✝ : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K) →
+        (L : C.X.Modules) →
+          (hL : ArithCoh.RelativeCanonical.LocallyRankOne L) →
+            (σ : K →+* ℂ) →
+              Module.Basis
+                (Fin
+                  (Module.finrank ℂ
+                    ↥(ArithCoh.FiniteHermitian.A
+                        (ArithCoh.DRR.ComplexComparison.complexDifferential
+                          (ArithCoh.SerreLambda.commonCechFiniteModel C.toProjectiveFlatRelativeCurve L hL).d))))
+                ℂ
+                ↥(ArithCoh.FiniteHermitian.B
+                    (ArithCoh.DRR.ComplexComparison.complexDifferential
+                      (ArithCoh.SerreLambda.commonCechFiniteModel C.toProjectiveFlatRelativeCurve L hL).d))
+_private.FaltingsRRActualArithmeticPointHelpers06.0.ArithCoh.Faltings.RiemannRochConstruction.originalArithmeticPointBBasis: [propext,
+ Quot.sound,
+ Classical.choice]
+@ArithCoh.Faltings.RiemannRochConstruction.originalArithmeticPointRank0✝ : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K) (L : C.X.Modules)
+  (hL : ArithCoh.RelativeCanonical.LocallyRankOne L) (σ : K →+* ℂ),
+  (ArithCoh.SerreLambda.integralDeterminantData (NumberField.RingOfIntegers K) K
+        (ArithCoh.SerreLambda.commonCechFiniteModel C.toProjectiveFlatRelativeCurve L hL).P0).rank =
+    Module.finrank ℂ
+        (ArithCoh.Archimedean.ComplexPointInsertion.pointH C.toProjectiveFlatRelativeCurve σ
+          (ArithCoh.Archimedean.complexLine C.toProjectiveFlatRelativeCurve σ L) 0) +
+      Module.finrank ℂ
+        ↥(ArithCoh.FiniteHermitian.A
+            (ArithCoh.DRR.ComplexComparison.complexDifferential
+              (ArithCoh.SerreLambda.commonCechFiniteModel C.toProjectiveFlatRelativeCurve L hL).d))
+_private.FaltingsRRActualArithmeticPointHelpers06.0.ArithCoh.Faltings.RiemannRochConstruction.originalArithmeticPointRank0: [propext,
+ Quot.sound,
+ Classical.choice]
+@ArithCoh.Faltings.RiemannRochConstruction.originalArithmeticPointRank1✝ : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K) (L : C.X.Modules)
+  (hL : ArithCoh.RelativeCanonical.LocallyRankOne L) (σ : K →+* ℂ),
+  (ArithCoh.SerreLambda.integralDeterminantData (NumberField.RingOfIntegers K) K
+        (ArithCoh.SerreLambda.commonCechFiniteModel C.toProjectiveFlatRelativeCurve L hL).P1).rank =
+    Module.finrank ℂ
+        (ArithCoh.Archimedean.ComplexPointInsertion.pointH C.toProjectiveFlatRelativeCurve σ
+          (ArithCoh.Archimedean.complexLine C.toProjectiveFlatRelativeCurve σ L) 1) +
+      Module.finrank ℂ
+        ↥(ArithCoh.FiniteHermitian.A
+            (ArithCoh.DRR.ComplexComparison.complexDifferential
+              (ArithCoh.SerreLambda.commonCechFiniteModel C.toProjectiveFlatRelativeCurve L hL).d))
+_private.FaltingsRRActualArithmeticPointHelpers06.0.ArithCoh.Faltings.RiemannRochConstruction.originalArithmeticPointRank1: [propext,
+ Quot.sound,
+ Classical.choice]

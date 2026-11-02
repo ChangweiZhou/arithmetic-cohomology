@@ -1,0 +1,66 @@
+{
+  "status": "ACCEPTED_SOURCE",
+  "module": "FaltingsRROriginalProductContractionAudit",
+  "source": "<temporary-check>/faltings-horizontal-product-contraction-audit04-uncompiled-20261023/source/FaltingsRROriginalProductContractionAudit.lean",
+  "source_sha256": "51e3b2f22dce241576fe9970c136fc72e95976bb5cb4b6a7800d09159b8e3a26",
+  "source_root": "<temporary-check>/faltings-horizontal-product-contraction-audit04-uncompiled-20261023/source",
+  "environment": "<temporary-check>/faltings-horizontal-product-contraction-audit04-uncompiled-20261023/environment.json",
+  "environment_sha256": "e6ff1b8dafd6a50ad3d5e730f853f2a9055bb183aeafa5f8d4b2951a44435b54",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRROriginalProductContractionAudit.olean",
+  "imports": [
+    {
+      "module": "FaltingsRROriginalProductContraction",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRROriginalProductContraction.olean",
+      "sha256": "8aaad4996155a8f8ed8082a454d90f5db55cadd69d0c479e705f0a48f92d2d0d",
+      "source": "<temporary-check>/faltings-horizontal-product-basis-identity10-uncompiled-20261023/source/FaltingsRROriginalProductContraction.lean",
+      "source_sha256": "9efc3bdd155c13462de66a103a01da2cee197d03e51ba571445400e6455e467f",
+      "receipt": "<temporary-check>/faltings-whole-rr-source-assembly01-20261022/kernel-validation/actual644_horizontal_contraction_basis_identity/receipt.json",
+      "receipt_sha256": "1b2a5a04ab19980d5310cab25fe7fd6c9a7a45ac1c9f01b357af97a4691b829d"
+    }
+  ],
+  "pending_direct_dependencies": [],
+  "all_direct_imports_accepted": true,
+  "required_audits": [
+    "ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.originalCompatibleProduct_contraction_inverse",
+    "ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.originalCompatibleProduct_contraction"
+  ],
+  "execution_gate": "CENTRAL_SOLE_COMPILER_ONLY_AFTER_CONTRACTION_ACCEPTANCE_AND_EXACT_RECEIPT_REBIND",
+  "reason": "Only importing two-name full-type/fatal standard-only audit, gated on the exact original contraction primary. No mathematics or changed statement.",
+  "source_only_not_kernel_acceptance": true,
+  "predecessor_job": "<temporary-check>/faltings-horizontal-product-contraction-audit04-uncompiled-20261023/JOB.json",
+  "predecessor_job_sha256": "20558b9d096ab537af986528f134bfb76bcf307a4cbf7a8d8e2033770967f81b",
+  "direct_source_imports_verified": [
+    "FaltingsRROriginalProductContraction"
+  ],
+  "execution_import_binding_status": "ALL_DIRECT_ARTIFACT_HASHES_VERIFIED",
+  "preparation_metadata_role": "Frozen source-plan fields such as pending_direct_dependencies and source_only_not_kernel_acceptance describe preparation; terminal receipt status supplies actual outcome.",
+  "command": [
+    "<system-tools>/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M5000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=8",
+    "-DstderrAsMessages=false",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRROriginalProductContractionAudit.olean",
+    "FaltingsRROriginalProductContractionAudit.lean"
+  ],
+  "started_utc": "2026-10-23T17:54:39.656775+00:00",
+  "exit_code": 0,
+  "peak_child_rss_kib": 3990132,
+  "elapsed_seconds": 5.119,
+  "finished_utc": "2026-10-23T17:54:44.776465+00:00",
+  "log_sha256": "9220ed1ac41f631087d8222c6d0e3bea6eab4473a4302746b1192370b65675da",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRROriginalProductContractionAudit.olean",
+      "sha256": "55a230bd35d568e4a5dfcf0e4aa3fd8d1ff9936c0539aaa597ca43d4cde68d37",
+      "bytes": 39952
+    }
+  ]
+}

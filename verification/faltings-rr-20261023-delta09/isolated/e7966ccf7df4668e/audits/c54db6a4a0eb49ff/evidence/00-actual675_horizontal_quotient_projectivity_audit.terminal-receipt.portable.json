@@ -1,0 +1,77 @@
+{
+  "status": "ACCEPTED_SOURCE",
+  "module": "FaltingsRRHorizontalNormLineProjectiveGeometricCoreAudit",
+  "source": "<temporary-check>/faltings-horizontal-geometric-projectivity-plain06-uncompiled-20261023/source/FaltingsRRHorizontalNormLineProjectiveGeometricCoreAudit.lean",
+  "source_sha256": "c54db6a4a0eb49ffe4f4ad6607083d23cafd9be3eec4e1df6cf35449ff76726f",
+  "source_root": "<temporary-check>/faltings-horizontal-geometric-projectivity-plain06-uncompiled-20261023/source",
+  "environment": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/environment.json",
+  "environment_sha256": "e6ff1b8dafd6a50ad3d5e730f853f2a9055bb183aeafa5f8d4b2951a44435b54",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRHorizontalNormLineProjectiveGeometricCoreAudit.olean",
+  "imports": [
+    {
+      "module": "RequestProject.DRR.Divisor.NormLineProjectiveGeometricCore",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/DRR/Divisor/NormLineProjectiveGeometricCore.olean",
+      "sha256": "590e39c3e668b0907839e07b963621898dbd16139afb9c442e555b1c54ce862f",
+      "source": "<temporary-check>/faltings-horizontal-geometric-projectivity-plain06-uncompiled-20261023/source/RequestProject/DRR/Divisor/NormLineProjectiveGeometricCore.lean",
+      "source_sha256": "e7966ccf7df4668e9d78a31638290434612fc62f043a9b76fb802379c245f25a",
+      "job": "<temporary-check>/faltings-horizontal-geometric-projectivity-plain06-uncompiled-20261023/02-NormLineProjectiveGeometricCore.JOB.json",
+      "job_sha256": "8f1364997372107694a5507bf155ba1d9bcfd5920a9f4d82eafa54b58601a401",
+      "binding_receipt": "<temporary-check>/faltings-whole-rr-source-assembly01-20261022/kernel-validation/actual674_horizontal_quotient_projectivity_geometry/receipt.json",
+      "binding_receipt_sha256": "cec0735cee593530592c6b07cf599ec231d3adaea00210d58635b251b2003db1",
+      "binding_source_sha256": "e7966ccf7df4668e9d78a31638290434612fc62f043a9b76fb802379c245f25a"
+    }
+  ],
+  "pending_direct_dependencies": [
+    {
+      "module": "RequestProject.DRR.Divisor.NormLineProjectiveGeometricCore",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/DRR/Divisor/NormLineProjectiveGeometricCore.olean",
+      "sha256": null,
+      "source": "<temporary-check>/faltings-horizontal-geometric-projectivity-plain06-uncompiled-20261023/source/RequestProject/DRR/Divisor/NormLineProjectiveGeometricCore.lean",
+      "source_sha256": "e7966ccf7df4668e9d78a31638290434612fc62f043a9b76fb802379c245f25a",
+      "job": "<temporary-check>/faltings-horizontal-geometric-projectivity-plain06-uncompiled-20261023/02-NormLineProjectiveGeometricCore.JOB.json",
+      "job_sha256": "8f1364997372107694a5507bf155ba1d9bcfd5920a9f4d82eafa54b58601a401"
+    }
+  ],
+  "all_direct_imports_accepted": false,
+  "required_audits": [
+    "ArithCoh.DRR.Divisor.baseSec_mul_eq_zero",
+    "ArithCoh.DRR.Divisor.sections_eq_zero_of_smul",
+    "ArithCoh.DRR.Divisor.H0_isTorsionFree",
+    "ArithCoh.DRR.Divisor.H0_projective"
+  ],
+  "execution_gate": "AFTER_EXACT_PRIMARY_ACCEPTANCE_AND_HASH_REBIND",
+  "direct_source_imports_verified": [
+    "RequestProject.DRR.Divisor.NormLineProjectiveGeometricCore"
+  ],
+  "execution_import_binding_status": "ALL_DIRECT_ARTIFACT_HASHES_VERIFIED",
+  "preparation_metadata_role": "Frozen source-plan fields such as pending_direct_dependencies and source_only_not_kernel_acceptance describe preparation; terminal receipt status supplies actual outcome.",
+  "command": [
+    "<system-tools>/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M5000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=8",
+    "-DstderrAsMessages=false",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRHorizontalNormLineProjectiveGeometricCoreAudit.olean",
+    "FaltingsRRHorizontalNormLineProjectiveGeometricCoreAudit.lean"
+  ],
+  "started_utc": "2026-10-23T18:35:01.301414+00:00",
+  "exit_code": 0,
+  "peak_child_rss_kib": 3417892,
+  "elapsed_seconds": 8.227,
+  "finished_utc": "2026-10-23T18:35:09.528357+00:00",
+  "log_sha256": "5d09f4713acc8f22bf4ff550662e466597ba8bb5268d3f4cc69c0594a0998434",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRHorizontalNormLineProjectiveGeometricCoreAudit.olean",
+      "sha256": "db09e16f6ba5d684834194976aa7d1b1aeea7f9b684a35368deaf197f0c84ac9",
+      "bytes": 39240
+    }
+  ]
+}

@@ -1,0 +1,83 @@
+{
+  "status": "ACCEPTED_SOURCE",
+  "module": "FaltingsRRHorizontalInsertionGeometricCoreAudit",
+  "source": "<temporary-check>/faltings-horizontal-geometric-insertion-core01-uncompiled-20261023/source/FaltingsRRHorizontalInsertionGeometricCoreAudit.lean",
+  "source_sha256": "eb2f5ec4068c820ff2410bb4783936d45b055d411e27d8ca007e7fbb9154e6bb",
+  "source_root": "<temporary-check>/faltings-horizontal-geometric-insertion-core01-uncompiled-20261023/source",
+  "environment": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/environment.json",
+  "environment_sha256": "e6ff1b8dafd6a50ad3d5e730f853f2a9055bb183aeafa5f8d4b2951a44435b54",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRHorizontalInsertionGeometricCoreAudit.olean",
+  "imports": [
+    {
+      "module": "RequestProject.DRR.Divisor.InsertionGeometricCore",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/DRR/Divisor/InsertionGeometricCore.olean",
+      "sha256": "65e452f6fbcbc0432d9a358f403ee93a8f1aa9d8e72545c3f481b096e9986c98",
+      "source": "<temporary-check>/faltings-horizontal-geometric-insertion-plain05-uncompiled-20261023/source/RequestProject/DRR/Divisor/InsertionGeometricCore.lean",
+      "source_sha256": "3b7c21834302c7fc80eaa3a27361a0c120b7170459f7b9b5a68a1c6ef84a0bca",
+      "job": "<temporary-check>/faltings-horizontal-geometric-insertion-plain05-uncompiled-20261023/01-PRIMARY_JOB.json",
+      "job_sha256": "6c198e8373237811c68bb5dd29751a99b0204b8f84f389a4f805a26740f34d78",
+      "binding_receipt": "<temporary-check>/faltings-whole-rr-source-assembly01-20261022/kernel-validation/actual670_horizontal_insertion_geometric_plain/receipt.json",
+      "binding_receipt_sha256": "770d4a953ff0b370ef36ab4eeff52c5295cf71dca7aa1f68bd9ae652120a0a6e",
+      "binding_source_sha256": "3b7c21834302c7fc80eaa3a27361a0c120b7170459f7b9b5a68a1c6ef84a0bca"
+    }
+  ],
+  "pending_direct_dependencies": [
+    {
+      "module": "RequestProject.DRR.Divisor.InsertionGeometricCore",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/DRR/Divisor/InsertionGeometricCore.olean",
+      "sha256": null,
+      "source": "<temporary-check>/faltings-horizontal-geometric-insertion-plain05-uncompiled-20261023/source/RequestProject/DRR/Divisor/InsertionGeometricCore.lean",
+      "source_sha256": "3b7c21834302c7fc80eaa3a27361a0c120b7170459f7b9b5a68a1c6ef84a0bca",
+      "job": "<temporary-check>/faltings-horizontal-geometric-insertion-plain05-uncompiled-20261023/01-PRIMARY_JOB.json",
+      "job_sha256": "6c198e8373237811c68bb5dd29751a99b0204b8f84f389a4f805a26740f34d78"
+    }
+  ],
+  "all_direct_imports_accepted": false,
+  "required_audits": [
+    "ArithCoh.DRR.Divisor.insertionSequence_shortExact",
+    "ArithCoh.DRR.Divisor.abelianInsertionSequence_shortExact",
+    "ArithCoh.DRR.Divisor.restrictQuot_linearEquiv",
+    "ArithCoh.DRR.Divisor.restrictQuot_H_subsingleton",
+    "ArithCoh.DRR.Divisor.module_finite_of_subsingleton",
+    "ArithCoh.DRR.Divisor.RelEffCartierDivisor.restrict_isQuasicoherent",
+    "ArithCoh.DRR.Divisor.RelEffCartierDivisor.restrictQuot_H_subsingleton",
+    "ArithCoh.DRR.Divisor.insertion_comm\u2081",
+    "ArithCoh.DRR.Divisor.insertion_comm\u2082",
+    "ArithCoh.DRR.Divisor.finite_restrict_H0"
+  ],
+  "execution_gate": "AFTER_EXACT_PRIMARY_ACCEPTANCE_AND_HASH_REBIND",
+  "direct_source_imports_verified": [
+    "RequestProject.DRR.Divisor.InsertionGeometricCore"
+  ],
+  "execution_import_binding_status": "ALL_DIRECT_ARTIFACT_HASHES_VERIFIED",
+  "preparation_metadata_role": "Frozen source-plan fields such as pending_direct_dependencies and source_only_not_kernel_acceptance describe preparation; terminal receipt status supplies actual outcome.",
+  "command": [
+    "<system-tools>/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M5000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=8",
+    "-DstderrAsMessages=false",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRHorizontalInsertionGeometricCoreAudit.olean",
+    "FaltingsRRHorizontalInsertionGeometricCoreAudit.lean"
+  ],
+  "started_utc": "2026-10-23T18:33:05.820615+00:00",
+  "exit_code": 0,
+  "peak_child_rss_kib": 3367164,
+  "elapsed_seconds": 14.133,
+  "finished_utc": "2026-10-23T18:33:19.954263+00:00",
+  "log_sha256": "6b7ba9ef26c8c2406b5e78f4a53989b9747aed8f610ea987ba0b4d20757f93a0",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRHorizontalInsertionGeometricCoreAudit.olean",
+      "sha256": "b80b2ff1864f82b5cd723f2f91c4175cb72ffc7f51c6053cbbbbb10306c2ab27",
+      "bytes": 39232
+    }
+  ]
+}

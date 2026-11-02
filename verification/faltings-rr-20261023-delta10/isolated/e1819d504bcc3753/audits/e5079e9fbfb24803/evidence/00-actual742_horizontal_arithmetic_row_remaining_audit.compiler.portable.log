@@ -1,0 +1,55 @@
+@ArithCoh.Faltings.RiemannRochConstruction.originalCompatibleArithmetic_projection : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K)
+  (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f) (N : C.X.Modules)
+  (hN : ArithCoh.RelativeCanonical.LocallyRankOne N)
+  (M :
+    ArithCoh.FiniteProjectiveModel (NumberField.RingOfIntegers K)
+      (ArithCoh.SerreLambda.commonCechTruncation C (ArithCoh.DRR.Divisor.twistDown E.ι N)))
+  (x :
+    ↥(ArithCoh.TwoTermH0
+        (ArithCoh.DRR.InsertionMaps.ExtensionModel.differential (ArithCoh.DRR.Divisor.curveInsertionExact C E N hN)
+          M))),
+  (ArithCoh.Faltings.RiemannRochConstruction.originalCompatibleArithmeticH0Quotient C E N)
+      ↑((ArithCoh.DRR.InsertionMaps.ExtensionModel.finiteProjection (ArithCoh.DRR.Divisor.curveInsertionExact C E N hN)
+              M).H0map
+          x) =
+    (ArithCoh.Faltings.RiemannRochConstruction.originalImageRestriction C E N)
+      ((ArithCoh.Faltings.RiemannRochConstruction.originalCompatibleArithmeticH0Middle C E N hN M) x)
+ArithCoh.Faltings.RiemannRochConstruction.originalCompatibleArithmetic_projection: [propext,
+ Quot.sound,
+ Classical.choice]
+@ArithCoh.Faltings.RiemannRochConstruction.originalCompatibleArithmetic_connecting : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K)
+  (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f) (N : C.X.Modules)
+  (hN : ArithCoh.RelativeCanonical.LocallyRankOne N)
+  (M :
+    ArithCoh.FiniteProjectiveModel (NumberField.RingOfIntegers K)
+      (ArithCoh.SerreLambda.commonCechTruncation C (ArithCoh.DRR.Divisor.twistDown E.ι N)))
+  (x : ↥(ArithCoh.TwoTermH0 (ArithCoh.SerreLambda.commonCechTruncation C (ArithCoh.DRR.Divisor.restrictQuot E.ι N)))),
+  (ArithCoh.Faltings.RiemannRochConstruction.originalCompatibleArithmeticH1Left C E N hN M)
+      (Submodule.Quotient.mk
+        ((ArithCoh.DRR.InsertionMaps.ExtensionModel.finiteExtension (ArithCoh.DRR.Divisor.curveInsertionExact C E N hN)
+            M)
+          x)) =
+    (ArithCoh.Faltings.RiemannRochConstruction.originalImageConnecting C E N hN)
+      ((ArithCoh.Faltings.RiemannRochConstruction.originalCompatibleArithmeticH0Quotient C E N) x)
+ArithCoh.Faltings.RiemannRochConstruction.originalCompatibleArithmetic_connecting: [propext,
+ Quot.sound,
+ Classical.choice]
+@ArithCoh.Faltings.RiemannRochConstruction.originalCompatibleArithmetic_inclusion1 : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K)
+  (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f) (N : C.X.Modules)
+  (hN : ArithCoh.RelativeCanonical.LocallyRankOne N)
+  (M :
+    ArithCoh.FiniteProjectiveModel (NumberField.RingOfIntegers K)
+      (ArithCoh.SerreLambda.commonCechTruncation C (ArithCoh.DRR.Divisor.twistDown E.ι N)))
+  (x : ArithCoh.TwoTermH1 M.d),
+  (ArithCoh.Faltings.RiemannRochConstruction.originalCompatibleArithmeticH1Middle C E N hN M)
+      ((ArithCoh.DRR.InsertionMaps.ExtensionModel.finiteInjection (ArithCoh.DRR.Divisor.curveInsertionExact C E N hN)
+            M).H1map
+        x) =
+    (ArithCoh.Faltings.RiemannRochConstruction.originalImageInclusion C E N 1)
+      ((ArithCoh.Faltings.RiemannRochConstruction.originalCompatibleArithmeticH1Left C E N hN M) x)
+ArithCoh.Faltings.RiemannRochConstruction.originalCompatibleArithmetic_inclusion1: [propext,
+ Quot.sound,
+ Classical.choice]

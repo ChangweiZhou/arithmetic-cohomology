@@ -1,0 +1,21 @@
+@ArithCoh.DRR.Divisor.curveInsertionH0_injection : ∀ {K : Type} [inst : Field K] [inst_1 : NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f)
+  (N : C.X.Modules) (hN : ArithCoh.RelativeCanonical.LocallyRankOne N)
+  (x : ↥(ArithCoh.TwoTermH0 (ArithCoh.SerreLambda.commonCechTruncation C (ArithCoh.DRR.Divisor.twistDown E.ι N)))),
+  (ArithCoh.SerreLambda.commonCechTruncationH0 C N)
+      ((ArithCoh.DRR.InsertionMaps.ExtensionModel.ambientInjection
+            (ArithCoh.DRR.Divisor.curveInsertionExact C E N hN)).H0map
+        x) =
+    (ArithCoh.DRR.Divisor.acyclicInsertionInjection E N)
+      ((ArithCoh.SerreLambda.commonCechTruncationH0 C (ArithCoh.DRR.Divisor.twistDown E.ι N)) x)
+ArithCoh.DRR.Divisor.curveInsertionH0_injection: [propext, Quot.sound, Classical.choice]
+@ArithCoh.DRR.Divisor.curveInsertionH0_projection : ∀ {K : Type} [inst : Field K] [inst_1 : NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f)
+  (N : C.X.Modules) (hN : ArithCoh.RelativeCanonical.LocallyRankOne N)
+  (x : ↥(ArithCoh.TwoTermH0 (ArithCoh.SerreLambda.commonCechTruncation C N))),
+  (ArithCoh.DRR.Divisor.curveInsertionQuotientH0 C E N)
+      ((ArithCoh.DRR.InsertionMaps.ExtensionModel.ambientProjection
+            (ArithCoh.DRR.Divisor.curveInsertionExact C E N hN)).H0map
+        x) =
+    (ArithCoh.DRR.Divisor.acyclicInsertionRestriction E N) ((ArithCoh.SerreLambda.commonCechTruncationH0 C N) x)
+ArithCoh.DRR.Divisor.curveInsertionH0_projection: [propext, Quot.sound, Classical.choice]

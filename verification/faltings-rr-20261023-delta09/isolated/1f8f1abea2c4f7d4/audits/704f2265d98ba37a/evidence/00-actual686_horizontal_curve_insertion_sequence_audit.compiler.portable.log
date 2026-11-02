@@ -1,0 +1,88 @@
+@ArithCoh.DRR.Divisor.curveInsertionSheafSequence : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f →
+          C.X.Modules →
+            CategoryTheory.ShortComplex (ArithCoh.Projective.space (NumberField.RingOfIntegers K) C.dimension).Modules
+ArithCoh.DRR.Divisor.curveInsertionSheafSequence: [propext, Quot.sound, Classical.choice]
+@ArithCoh.DRR.Divisor.curveInsertionSheafSequence_shortExact : ∀ {K : Type} [inst : Field K] [inst_1 : NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f)
+  (N : C.X.Modules),
+  ArithCoh.RelativeCanonical.LocallyRankOne N → (ArithCoh.DRR.Divisor.curveInsertionSheafSequence C E N).ShortExact
+ArithCoh.DRR.Divisor.curveInsertionSheafSequence_shortExact: [propext, Quot.sound, Classical.choice]
+@ArithCoh.DRR.Divisor.curveInsertionQuotient_isQuasicoherent : ∀ {K : Type} [inst : Field K] [inst_1 : NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f)
+  (N : C.X.Modules),
+  ArithCoh.RelativeCanonical.LocallyRankOne N →
+    SheafOfModules.IsQuasicoherent (ArithCoh.DRR.Divisor.curveInsertionSheafSequence C E N).X₃
+ArithCoh.DRR.Divisor.curveInsertionQuotient_isQuasicoherent: [propext, Quot.sound, Classical.choice]
+@ArithCoh.DRR.Divisor.curveInsertionExact : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f) →
+          (N : C.X.Modules) →
+            ArithCoh.RelativeCanonical.LocallyRankOne N →
+              ArithCoh.DRR.InsertionMaps.ExactTwoTerm
+                (ArithCoh.SerreLambda.commonCechTruncation C (ArithCoh.DRR.Divisor.twistDown E.ι N))
+                (ArithCoh.SerreLambda.commonCechTruncation C N)
+                (ArithCoh.SerreLambda.commonCechTruncation C (ArithCoh.DRR.Divisor.restrictQuot E.ι N))
+ArithCoh.DRR.Divisor.curveInsertionExact: [propext, Quot.sound, Classical.choice]
+@ArithCoh.DRR.Divisor.curveInsertionExact_injection : ∀ {K : Type} [inst : Field K] [inst_1 : NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f)
+  (N : C.X.Modules) (hN : ArithCoh.RelativeCanonical.LocallyRankOne N),
+  ArithCoh.DRR.InsertionMaps.ExtensionModel.ambientInjection (ArithCoh.DRR.Divisor.curveInsertionExact C E N hN) =
+    ArithCoh.SerreLambda.commonCechTruncationMap C (ArithCoh.DRR.Divisor.insertionSequence E.ι N).f
+ArithCoh.DRR.Divisor.curveInsertionExact_injection: [propext, Quot.sound, Classical.choice]
+@ArithCoh.DRR.Divisor.curveInsertionExact_projection : ∀ {K : Type} [inst : Field K] [inst_1 : NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f)
+  (N : C.X.Modules) (hN : ArithCoh.RelativeCanonical.LocallyRankOne N),
+  ArithCoh.DRR.InsertionMaps.ExtensionModel.ambientProjection (ArithCoh.DRR.Divisor.curveInsertionExact C E N hN) =
+    ArithCoh.SerreLambda.commonCechTruncationMap C (ArithCoh.DRR.Divisor.insertionSequence E.ι N).g
+ArithCoh.DRR.Divisor.curveInsertionExact_projection: [propext, Quot.sound, Classical.choice]
+@ArithCoh.DRR.Divisor.curveInsertionQuotientH0 : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f) →
+          (N : C.X.Modules) →
+            ↥(ArithCoh.TwoTermH0
+                  (ArithCoh.SerreLambda.commonCechTruncation C
+                    (ArithCoh.DRR.Divisor.restrictQuot E.ι N))) ≃ₗ[NumberField.RingOfIntegers K]
+              ArithCoh.Curves.HR (ArithCoh.Curves.baseHom (CategoryTheory.CategoryStruct.comp E.ι C.f))
+                ((AlgebraicGeometry.Scheme.Modules.pullback E.ι).obj N) 0
+ArithCoh.DRR.Divisor.curveInsertionQuotientH0: [propext, Quot.sound, Classical.choice]
+@ArithCoh.DRR.Divisor.curveInsertionQuotientH0_projective : ∀ {K : Type} [inst : Field K] [inst_1 : NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f)
+  (N : C.X.Modules),
+  ArithCoh.RelativeCanonical.LocallyRankOne N →
+    Module.Projective (NumberField.RingOfIntegers K)
+      ↥(ArithCoh.TwoTermH0 (ArithCoh.SerreLambda.commonCechTruncation C (ArithCoh.DRR.Divisor.restrictQuot E.ι N)))
+ArithCoh.DRR.Divisor.curveInsertionQuotientH0_projective: [propext, Quot.sound, Classical.choice]
+@ArithCoh.DRR.Divisor.curveInsertionQuotientH0_finite : ∀ {K : Type} [inst : Field K] [inst_1 : NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f)
+  (N : C.X.Modules),
+  ArithCoh.RelativeCanonical.LocallyRankOne N →
+    Module.Finite (NumberField.RingOfIntegers K)
+      ↥(ArithCoh.TwoTermH0 (ArithCoh.SerreLambda.commonCechTruncation C (ArithCoh.DRR.Divisor.restrictQuot E.ι N)))
+ArithCoh.DRR.Divisor.curveInsertionQuotientH0_finite: [propext, Quot.sound, Classical.choice]
+@ArithCoh.DRR.Divisor.curveInsertionQuotientH1_subsingleton : ∀ {K : Type} [inst : Field K] [inst_1 : NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f)
+  (N : C.X.Modules),
+  ArithCoh.RelativeCanonical.LocallyRankOne N →
+    Subsingleton
+      (ArithCoh.TwoTermH1 (ArithCoh.SerreLambda.commonCechTruncation C (ArithCoh.DRR.Divisor.restrictQuot E.ι N)))
+ArithCoh.DRR.Divisor.curveInsertionQuotientH1_subsingleton: [propext, Quot.sound, Classical.choice]
+@ArithCoh.DRR.Divisor.curveInsertionMiddleModel : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f) →
+          (N : C.X.Modules) →
+            ArithCoh.RelativeCanonical.LocallyRankOne N →
+              ArithCoh.FiniteProjectiveModel (NumberField.RingOfIntegers K)
+                  (ArithCoh.SerreLambda.commonCechTruncation C (ArithCoh.DRR.Divisor.twistDown E.ι N)) →
+                ArithCoh.FiniteProjectiveModel (NumberField.RingOfIntegers K)
+                  (ArithCoh.SerreLambda.commonCechTruncation C N)
+ArithCoh.DRR.Divisor.curveInsertionMiddleModel: [propext, Quot.sound, Classical.choice]

@@ -1,0 +1,24 @@
+@ArithCoh.SerreLambda.IntegralDeterminantData.pullback : {R : Type u_1} →
+  {K : Type u_2} →
+    {A : Type u_3} →
+      {B : Type u_4} →
+        [inst : CommRing R] →
+          [inst_1 : Field K] →
+            [inst_2 : Algebra R K] →
+              [inst_3 : AddCommGroup A] →
+                [inst_4 : _root_.Module R A] →
+                  [inst_5 : AddCommGroup B] →
+                    [inst_6 : _root_.Module R B] →
+                      ArithCoh.SerreLambda.IntegralDeterminantData R K B →
+                        (A ≃ₗ[R] B) → ArithCoh.SerreLambda.IntegralDeterminantData R K A
+ArithCoh.SerreLambda.IntegralDeterminantData.pullback: [propext, Quot.sound, Classical.choice]
+@ArithCoh.SerreLambda.IntegralDeterminantData.pullback_lattice : ∀ {R : Type u_1} {K : Type u_2} {A : Type u_3}
+  {B : Type u_4} [inst : CommRing R] [inst_1 : Field K] [inst_2 : Algebra R K] [inst_3 : AddCommGroup A]
+  [inst_4 : _root_.Module R A] [inst_5 : AddCommGroup B] [inst_6 : _root_.Module R B]
+  (p : ArithCoh.SerreLambda.IntegralDeterminantData R K B) (e : A ≃ₗ[R] B), (p.pullback e).lattice = p.lattice
+ArithCoh.SerreLambda.IntegralDeterminantData.pullback_lattice: [propext, Quot.sound, Classical.choice]
+@ArithCoh.SerreLambda.IntegralDeterminantData.pullback_rank : ∀ {R : Type u_1} {K : Type u_2} {A : Type u_3}
+  {B : Type u_4} [inst : CommRing R] [inst_1 : Field K] [inst_2 : Algebra R K] [inst_3 : AddCommGroup A]
+  [inst_4 : _root_.Module R A] [inst_5 : AddCommGroup B] [inst_6 : _root_.Module R B]
+  (p : ArithCoh.SerreLambda.IntegralDeterminantData R K B) (e : A ≃ₗ[R] B), (p.pullback e).rank = p.rank
+ArithCoh.SerreLambda.IntegralDeterminantData.pullback_rank: [propext, Quot.sound, Classical.choice]

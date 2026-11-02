@@ -1,0 +1,49 @@
+{
+  "schema": "exact-named-axiom-audit-v1",
+  "source_role": "audit",
+  "verified_source_path": "verification/faltings-rr-20261023-delta09/isolated/b89f5a5b83aab317/audits/f751534fcb858fd3/FaltingsRRHorizontalFiniteProjectivityCoreAudit.lean",
+  "verified_source_sha256": "f751534fcb858fd3cde6cc03889f76c51efd56651dd7c2a2927db8674f928ad5",
+  "published_source_sha256": "f751534fcb858fd3cde6cc03889f76c51efd56651dd7c2a2927db8674f928ad5",
+  "status": "PRINTED_NAMED_AUDIT_RESULTS_VERIFIED_STANDARD_ONLY",
+  "named_results": [
+    {
+      "receipt_id": "actual673_horizontal_finite_projectivity_audit",
+      "receipt_role": "audit",
+      "audit_source_sha256": "f751534fcb858fd3cde6cc03889f76c51efd56651dd7c2a2927db8674f928ad5",
+      "compiled_log_sha256": "1017237d03310af8b13213eb2a55c6d7f1494dd717622f6fbf615fae1c1d47e7",
+      "declaration": "ArithCoh.DRR.projective_of_finite_torsionFree",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "exact_output": "ArithCoh.DRR.projective_of_finite_torsionFree: [propext, Quot.sound, Classical.choice]",
+      "output_format": "Lean.collectAxioms named output; guard permits standard axioms only."
+    }
+  ],
+  "claim_limit": "Only the printed named declarations are audited. Whole-file exit zero and a no-placeholder source scan are not a blanket named/transitive axiom audit. Absence is disclosed, not converted into an audit claim.",
+  "separate_audit_relation": {
+    "primary_source_sha256": "b89f5a5b83aab317378ffce2f8c670e33894470bfeebd5c5a7fe8aa2c97e2ef1",
+    "primary_module": "RequestProject.DRR.FiniteProjectivityCore",
+    "imported_primary_artifact_sha256": "57bf6c7b009ce017eec2c128d1872c7130024b29edcc5365fe0b68d258f2b390"
+  },
+  "separate_audits_attached_to_this_primary": [],
+  "required_target_audit_verification": {
+    "required_declarations": [
+      "ArithCoh.DRR.projective_of_finite_torsionFree"
+    ],
+    "all_required_named_axiom_results_present": true,
+    "ordinary_kernel_checking_guard_present": true,
+    "synchronous_elaboration_required": true,
+    "full_type_command_present": true,
+    "explicit_and_universe_printing_enabled": false,
+    "fatal_transitive_standard_only_guard_present": true,
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "actual_named_result_count": 1,
+    "claim_limit": "The exact audit source and terminal log are included. Named-target full-type commands and fatal transitive standard-only guards were present in the accepted audit execution. This is not a blanket audit claim for every declaration."
+  }
+}

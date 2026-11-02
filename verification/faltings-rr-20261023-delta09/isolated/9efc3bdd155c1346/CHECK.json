@@ -1,0 +1,171 @@
+{
+  "schema": "faltings-exact-compiled-original-and-comment-successor-v2",
+  "module": "FaltingsRROriginalProductContraction",
+  "source_role": "primary",
+  "primary_source_path": "verification/faltings-rr-20261023-delta09/isolated/9efc3bdd155c1346/FaltingsRROriginalProductContraction.lean",
+  "primary_source_sha256": "cb020d916e0b9d142e8a2122224cfca652bb9161b67b9935d548ac8ff1a776ec",
+  "compiled_original_source_sha256": "9efc3bdd155c13462de66a103a01da2cee197d03e51ba571445400e6455e467f",
+  "source_bytes": 10192,
+  "compiled_original_source_bytes": 10218,
+  "source_bytes_unchanged": false,
+  "published_source_was_itself_compiled": false,
+  "published_source_compilation_status": "COMMENT_ONLY_SUCCESSOR_NOT_RECOMPILED",
+  "acceptance_scope": "selected_checked_owner_at_cutoff_individual_build_only",
+  "work_kind": "checked_faltings_application_or_explicit_proved_prefix",
+  "compiled_original_baseline_source_exactly_identical": false,
+  "scope_reason": "One measured642 final basis identity correction: replace nonexistent Module.Basis.map_refl with the actual b.map refl=b proved by existing Basis.eq_of_apply_eq and rfl, as already used in accepted137. All prior theorem bodies, actual maps and fatal gates otherwise unchanged.",
+  "source_token_scan": "No active sorry, admit, sorryAx or custom axiom declaration outside comments/literals. Every included accepted log is free of sorryAx, compiler errors and error-recovery markers.",
+  "validation_scope": "Complete exact original file compiled individually with Lean 4.28.0 in its recorded import graph. This packet is a set of versioned checked snapshots, not a single jointly rebuilt library or final RR theorem.",
+  "checks": [
+    {
+      "evidence_role": "terminal_whole_file_execution",
+      "receipt_role": "primary",
+      "receipt_id": "actual644_horizontal_contraction_basis_identity",
+      "receipt_status": "ACCEPTED_SOURCE",
+      "exit_code": 0,
+      "started_utc": "2026-10-23T17:51:12.842008+00:00",
+      "finished_utc": "2026-10-23T17:54:07.495322+00:00",
+      "elapsed_seconds": 174.653,
+      "verified_source_path": "verification/faltings-rr-20261023-delta09/isolated/9efc3bdd155c1346/FaltingsRROriginalProductContraction.lean",
+      "verified_source_sha256": "9efc3bdd155c13462de66a103a01da2cee197d03e51ba571445400e6455e467f",
+      "verified_source_path_relation": "Published path is a comment-only successor. Reversing the adjacent diff reconstructs the verified compiled-original hash; changed published bytes were not compiled.",
+      "published_source_sha256": "cb020d916e0b9d142e8a2122224cfca652bb9161b67b9935d548ac8ff1a776ec",
+      "compiled_original_matches_receipt": true,
+      "published_bytes_match_receipt": false,
+      "receipt_path": "verification/faltings-rr-20261023-delta09/isolated/9efc3bdd155c1346/evidence/00-actual644_horizontal_contraction_basis_identity.terminal-receipt.portable.json",
+      "raw_receipt_sha256": "1b2a5a04ab19980d5310cab25fe7fd6c9a7a45ac1c9f01b357af97a4691b829d",
+      "portable_receipt_sha256": "77dc8967fcd2c4e84d405c47e3326106f4edde925ef96f06af8be98da9f2f120",
+      "compiler_log_path": "verification/faltings-rr-20261023-delta09/isolated/9efc3bdd155c1346/evidence/00-actual644_horizontal_contraction_basis_identity.compiler.portable.log",
+      "raw_compiler_log_sha256": "3cab86d48304e1a8f937eccc369346557a025f1ca9c49b4f7ba923d57ba85299",
+      "portable_compiler_log_sha256": "3cab86d48304e1a8f937eccc369346557a025f1ca9c49b4f7ba923d57ba85299",
+      "portability_transform": "Only internal path prefixes are replaced by descriptive source/workspace identifiers in public evidence. Raw evidence is retained locally with the original hashes.",
+      "recorded_outputs_not_uploaded": [
+        {
+          "sha256": "8aaad4996155a8f8ed8082a454d90f5db55cadd69d0c479e705f0a48f92d2d0d",
+          "bytes": 1125224
+        }
+      ],
+      "recorded_import_bindings": [
+        {
+          "module": "FaltingsRROriginalProductContractionRows",
+          "artifact_sha256": "272d8b688201d223c237a4c76e168b4d4f0b0819de140a673bd915f57186c138",
+          "source_sha256": "f7619f997b4f640914629b5d37d6b0e12defc432fc70d3b6b8292be1490cb9d1",
+          "receipt_id": "actual181_product_contraction_rows",
+          "binding": null
+        },
+        {
+          "module": "FaltingsRRActualCompatibleProductCohomology",
+          "artifact_sha256": "4560d710e664d6da3f278851aaac5d32c3429d9817108284ae412cffde5ab60e",
+          "source_sha256": "3b93ba2e1ceece5f2c3bb7b135ac3a08133eafad327a92f3a91f747b43830697",
+          "receipt_id": "actual626_horizontal_product_projection",
+          "binding": null
+        }
+      ],
+      "named_axiom_results": [
+        {
+          "declaration": "ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.originalCompatibleProduct_contraction_inverse",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "exact_output": "'ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.originalCompatibleProduct_contraction_inverse' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+        },
+        {
+          "declaration": "ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.originalCompatibleProduct_contraction",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "exact_output": "'ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.originalCompatibleProduct_contraction' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+        },
+        {
+          "declaration": "ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.originalCompatibleProduct_contraction_inverse",
+          "axioms": [
+            "propext",
+            "Quot.sound",
+            "Classical.choice"
+          ],
+          "exact_output": "ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.originalCompatibleProduct_contraction_inverse: [propext,\n Quot.sound,\n Classical.choice]",
+          "output_format": "Lean.collectAxioms named output; guard permits standard axioms only."
+        },
+        {
+          "declaration": "ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.originalCompatibleProduct_contraction",
+          "axioms": [
+            "propext",
+            "Quot.sound",
+            "Classical.choice"
+          ],
+          "exact_output": "ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.originalCompatibleProduct_contraction: [propext,\n Quot.sound,\n Classical.choice]",
+          "output_format": "Lean.collectAxioms named output; guard permits standard axioms only."
+        }
+      ],
+      "receipt_plan_rule": "Any PREPARED_NOT_RUN, pending dependency, source-only or execution-gate fields copied from job plans inside this actual terminal receipt are historical input metadata. Only this receipt terminal status, exit code, exact source/log hashes and completed output records establish acceptance.",
+      "recorded_output_artifact_bytes_hash_verified_locally": true,
+      "transitive_source_provenance_exceptions": []
+    }
+  ],
+  "named_audit_path": "verification/faltings-rr-20261023-delta09/isolated/9efc3bdd155c1346/NAMED_AXIOM_AUDIT.json",
+  "named_audit_sha256": "c040a78e7f1c6bbf6a25e847eeee230949e001433fe882316b8da5bf6ad12c96",
+  "named_audit_scope": "Only the printed named declarations are audited. Whole-file exit zero and a no-placeholder source scan are not a blanket named/transitive axiom audit. Absence is disclosed, not converted into an audit claim.",
+  "separate_audit_relation": null,
+  "separate_named_audit_sources": [
+    "51e3b2f22dce241576fe9970c136fc72e95976bb5cb4b6a7800d09159b8e3a26"
+  ],
+  "comment_only_cleanup": {
+    "source_path": "verification/faltings-rr-20261023-delta09/isolated/9efc3bdd155c1346/FaltingsRROriginalProductContraction.lean",
+    "compiled_original_source_sha256": "9efc3bdd155c13462de66a103a01da2cee197d03e51ba571445400e6455e467f",
+    "published_source_sha256": "cb020d916e0b9d142e8a2122224cfca652bb9161b67b9935d548ac8ff1a776ec",
+    "comment_status_cleanup_applied": true,
+    "published_source_was_itself_compiled": false,
+    "compiled_original_preserved_locally": true,
+    "exact_original_reconstructible_by_reversing_diff": true,
+    "comment_only_diff_path": "verification/faltings-rr-20261023-delta09/isolated/9efc3bdd155c1346/COMMENT_ONLY_STATUS_REMOVAL.diff",
+    "comment_only_diff_sha256": "08dc9887218fbbdf0d819f0020be6ceaf6b71e80df45ca34d5a50e62ba133af5",
+    "obsolete_status_passages_removed": 1,
+    "proof_tokens_changed": false,
+    "mathematical_scope_comments_preserved": true,
+    "lexical_lean_token_equivalence": {
+      "verified": true,
+      "noncomment_segments_byte_identical": true,
+      "literal_tokens_byte_identical": true,
+      "compiled_original_code_stream_sha256": "de4768e1d464d52308a223faf4422a0a5ecec8858f1bf39ed025bc12ee5c611b",
+      "published_code_stream_sha256": "de4768e1d464d52308a223faf4422a0a5ecec8858f1bf39ed025bc12ee5c611b",
+      "method": "Reused Lean-aware nested block/line comment scanner with strings, raw strings, character literals and quoted identifiers protected. Full non-comment segments and comment-replaced code byte stream are identical. Lexical evidence only, not a compiler run."
+    },
+    "comment_changes": [
+      {
+        "original_line": 4,
+        "before_comment_sha256": "1551dc802561e1655f16f2c9fdeb3f32933d95f7cee11941a2164ecee86fc064",
+        "after_comment_sha256": "c6d73e386189c2c56a0080fac2d2b5010bc4691f0babe43e8be0d2d163bfd959",
+        "before_comment": "/-! SOURCE ONLY / UNCOMPILED. Specialize exact-row determinant naturality\nto the literal originalComplexProduct. The two cochain inner products are\nallowed to be unrelated coordinate choices. No isometry is assumed. -/",
+        "after_comment": "/-! Specialize exact-row determinant naturality\nto the literal originalComplexProduct. The two cochain inner products are\nallowed to be unrelated coordinate choices. No isometry is assumed. -/"
+      }
+    ]
+  },
+  "no_new_compiler_run_performed": true,
+  "not_claimed": [
+    "whole final RR theorem",
+    "complete horizontal geometric increment",
+    "complete vertical geometric increment",
+    "one joint build of all historical snapshots",
+    "every checked dependency is new mathematics"
+  ],
+  "recorded_artifact_bytes_hash_verified_locally": true,
+  "output_artifact_hash_verification": {
+    "receipt_id": "actual644_horizontal_contraction_basis_identity",
+    "source_sha256": "9efc3bdd155c13462de66a103a01da2cee197d03e51ba571445400e6455e467f",
+    "outputs": [
+      {
+        "sha256": "8aaad4996155a8f8ed8082a454d90f5db55cadd69d0c479e705f0a48f92d2d0d",
+        "bytes": 1125224,
+        "artifact_bytes_hash_verified": true,
+        "uploaded": false
+      }
+    ],
+    "selected_artifact_sha256": "8aaad4996155a8f8ed8082a454d90f5db55cadd69d0c479e705f0a48f92d2d0d"
+  },
+  "transitive_source_provenance_exceptions": [],
+  "required_separate_audit_complete": true
+}

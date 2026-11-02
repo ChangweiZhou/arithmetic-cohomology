@@ -1,0 +1,25 @@
+@ArithCoh.Faltings.RiemannRochConstruction.originalDoubleCancel_natural : ∀ {R : Type u_1} {K : Type u_2}
+  [inst : CommRing R] [inst_1 : Field K] [inst_2 : Algebra R K] [inst_3 : Algebra K ℂ] [inst_4 : Algebra R ℂ]
+  [inst_5 : IsScalarTower R K ℂ] {P : Type u_3} {Q : Type u_4} [inst_6 : AddCommGroup P] [inst_7 : _root_.Module R P]
+  [inst_8 : AddCommGroup Q] [inst_9 : _root_.Module R Q] (f : P →ₗ[R] Q)
+  (x : ArithCoh.DRR.ComplexComparison.complexTerm P),
+  (TensorProduct.AlgebraTensorModule.cancelBaseChange R K ℂ ℂ Q)
+      ((ArithCoh.DRR.ComplexComparison.complexDifferential f) x) =
+    (LinearMap.baseChange ℂ f) ((TensorProduct.AlgebraTensorModule.cancelBaseChange R K ℂ ℂ P) x)
+ArithCoh.Faltings.RiemannRochConstruction.originalDoubleCancel_natural: [propext, Quot.sound, Classical.choice]
+@ArithCoh.Faltings.RiemannRochConstruction.originalDoubleFiniteH0_subtype : ∀ {R : Type u_1} {K : Type u_2}
+  [inst : CommRing R] [inst_1 : Field K] [inst_2 : Algebra R K] [inst_3 : Algebra K ℂ] [inst_4 : Algebra R ℂ]
+  [inst_5 : IsScalarTower R K ℂ] {P : Type u_3} {Q : Type u_4} [inst_6 : AddCommGroup P] [inst_7 : _root_.Module R P]
+  [inst_8 : AddCommGroup Q] [inst_9 : _root_.Module R Q] [inst_10 : Module.Flat R K] (d : P →ₗ[R] Q)
+  (x : ↥(ArithCoh.TwoTermH0 (ArithCoh.DRR.ComplexComparison.complexDifferential d))),
+  (TensorProduct.AlgebraTensorModule.cancelBaseChange R K ℂ ℂ P) ↑x =
+    (LinearMap.baseChange ℂ d.ker.subtype) ((ArithCoh.Faltings.RiemannRochConstruction.originalDoubleFiniteH0 d) x)
+ArithCoh.Faltings.RiemannRochConstruction.originalDoubleFiniteH0_subtype: [propext, Quot.sound, Classical.choice]
+@ArithCoh.Faltings.RiemannRochConstruction.originalDoubleFiniteH1_mk : ∀ {R : Type u_1} {K : Type u_2}
+  [inst : CommRing R] [inst_1 : Field K] [inst_2 : Algebra R K] [inst_3 : Algebra K ℂ] [inst_4 : Algebra R ℂ]
+  [inst_5 : IsScalarTower R K ℂ] {P : Type u_3} {Q : Type u_4} [inst_6 : AddCommGroup P] [inst_7 : _root_.Module R P]
+  [inst_8 : AddCommGroup Q] [inst_9 : _root_.Module R Q] (d : P →ₗ[R] Q)
+  (x : ArithCoh.DRR.ComplexComparison.complexTerm Q),
+  (ArithCoh.Faltings.RiemannRochConstruction.originalDoubleFiniteH1 d) (Submodule.Quotient.mk x) =
+    (LinearMap.baseChange ℂ d.range.mkQ) ((TensorProduct.AlgebraTensorModule.cancelBaseChange R K ℂ ℂ Q) x)
+ArithCoh.Faltings.RiemannRochConstruction.originalDoubleFiniteH1_mk: [propext, Quot.sound, Classical.choice]

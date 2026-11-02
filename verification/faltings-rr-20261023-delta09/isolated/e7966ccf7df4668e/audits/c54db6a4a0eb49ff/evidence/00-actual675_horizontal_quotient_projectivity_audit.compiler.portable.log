@@ -1,0 +1,33 @@
+@ArithCoh.DRR.Divisor.baseSec_mul_eq_zero : ∀ {R : Type} [inst : CommRing R] [IsDomain R] {X : AlgebraicGeometry.Scheme}
+  {p : X ⟶ AlgebraicGeometry.Spec { carrier := R, commRing := inst }} (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor p)
+  (V : E.D.Opens),
+  AlgebraicGeometry.IsAffineOpen V →
+    ∀ {r : R},
+      r ≠ 0 →
+        ∀ (a : ↑(E.D.presheaf.obj (Opposite.op V))),
+          ArithCoh.Curves.baseSec (ArithCoh.Curves.baseHom (CategoryTheory.CategoryStruct.comp E.ι p)) V r * a = 0 →
+            a = 0
+ArithCoh.DRR.Divisor.baseSec_mul_eq_zero: [propext, Quot.sound, Classical.choice]
+@ArithCoh.DRR.Divisor.sections_eq_zero_of_smul : ∀ {R : Type} [inst : CommRing R] [IsDomain R]
+  {X : AlgebraicGeometry.Scheme} {p : X ⟶ AlgebraicGeometry.Spec { carrier := R, commRing := inst }}
+  (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor p) (L : E.D.Modules),
+  ArithCoh.RelativeCanonical.LocallyRankOne L →
+    ∀ {r : R},
+      r ≠ 0 →
+        ∀ (s : ↑(L.presheaf.obj (Opposite.op ⊤))),
+          ArithCoh.Curves.baseSec (ArithCoh.Curves.baseHom (CategoryTheory.CategoryStruct.comp E.ι p)) ⊤ r • s = 0 →
+            s = 0
+ArithCoh.DRR.Divisor.sections_eq_zero_of_smul: [propext, Quot.sound, Classical.choice]
+@ArithCoh.DRR.Divisor.H0_isTorsionFree : ∀ {R : Type} [inst : CommRing R] [IsDomain R] {X : AlgebraicGeometry.Scheme}
+  {p : X ⟶ AlgebraicGeometry.Spec { carrier := R, commRing := inst }} (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor p)
+  (L : E.D.Modules),
+  ArithCoh.RelativeCanonical.LocallyRankOne L →
+    Module.IsTorsionFree R (ArithCoh.Curves.HR (ArithCoh.Curves.baseHom (CategoryTheory.CategoryStruct.comp E.ι p)) L 0)
+ArithCoh.DRR.Divisor.H0_isTorsionFree: [propext, Quot.sound, Classical.choice]
+@ArithCoh.DRR.Divisor.H0_projective : ∀ {R : Type} [inst : CommRing R] [IsDomain R] {X : AlgebraicGeometry.Scheme}
+  {p : X ⟶ AlgebraicGeometry.Spec { carrier := R, commRing := inst }} (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor p)
+  [IsDedekindDomain R] (L : E.D.Modules),
+  ArithCoh.RelativeCanonical.LocallyRankOne L →
+    ∀ [Module.Finite R (ArithCoh.Curves.HR (ArithCoh.Curves.baseHom (CategoryTheory.CategoryStruct.comp E.ι p)) L 0)],
+      Module.Projective R (ArithCoh.Curves.HR (ArithCoh.Curves.baseHom (CategoryTheory.CategoryStruct.comp E.ι p)) L 0)
+ArithCoh.DRR.Divisor.H0_projective: [propext, Quot.sound, Classical.choice]

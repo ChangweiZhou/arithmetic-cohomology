@@ -1,0 +1,28 @@
+@ArithCoh.DRR.Divisor.acyclicInsertionInjection : {R : Type} →
+  [inst : CommRing R] →
+    {X : AlgebraicGeometry.Scheme} →
+      {p : X ⟶ AlgebraicGeometry.Spec { carrier := R, commRing := inst }} →
+        (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor p) →
+          (N : X.Modules) →
+            ArithCoh.Curves.HR (ArithCoh.Curves.baseHom p) (ArithCoh.DRR.Divisor.twistDown E.ι N) 0 →ₗ[R]
+              ArithCoh.Curves.HR (ArithCoh.Curves.baseHom p) N 0
+ArithCoh.DRR.Divisor.acyclicInsertionInjection: [propext, Quot.sound, Classical.choice]
+@ArithCoh.DRR.Divisor.insertionRestrictionOnX : {R : Type} →
+  [inst : CommRing R] →
+    {X : AlgebraicGeometry.Scheme} →
+      {p : X ⟶ AlgebraicGeometry.Spec { carrier := R, commRing := inst }} →
+        (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor p) →
+          (N : X.Modules) →
+            ArithCoh.Curves.HR (ArithCoh.Curves.baseHom p) N 0 →ₗ[R]
+              ArithCoh.Curves.HR (ArithCoh.Curves.baseHom p) (ArithCoh.DRR.Divisor.restrictQuot E.ι N) 0
+ArithCoh.DRR.Divisor.insertionRestrictionOnX: [propext, Quot.sound, Classical.choice]
+@ArithCoh.DRR.Divisor.acyclicInsertionRestriction : {R : Type} →
+  [inst : CommRing R] →
+    {X : AlgebraicGeometry.Scheme} →
+      {p : X ⟶ AlgebraicGeometry.Spec { carrier := R, commRing := inst }} →
+        (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor p) →
+          (N : X.Modules) →
+            ArithCoh.Curves.HR (ArithCoh.Curves.baseHom p) N 0 →ₗ[R]
+              ArithCoh.Curves.HR (ArithCoh.Curves.baseHom (CategoryTheory.CategoryStruct.comp E.ι p))
+                ((AlgebraicGeometry.Scheme.Modules.pullback E.ι).obj N) 0
+ArithCoh.DRR.Divisor.acyclicInsertionRestriction: [propext, Quot.sound, Classical.choice]

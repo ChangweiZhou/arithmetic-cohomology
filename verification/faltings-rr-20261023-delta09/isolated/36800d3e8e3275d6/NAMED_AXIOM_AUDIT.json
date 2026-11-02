@@ -1,0 +1,52 @@
+{
+  "schema": "exact-named-axiom-audit-v1",
+  "source_role": "primary",
+  "verified_source_path": "verification/faltings-rr-20261023-delta09/isolated/36800d3e8e3275d6/RequestProject/DRR/Divisor/CurveInsertionH0Naturality.lean",
+  "verified_source_sha256": "36800d3e8e3275d61265c32fb3bcb56cd303950c50ad5d091f127adff9cde4d7",
+  "published_source_sha256": "36800d3e8e3275d61265c32fb3bcb56cd303950c50ad5d091f127adff9cde4d7",
+  "status": "PRINTED_NAMED_AUDIT_RESULTS_VERIFIED_STANDARD_ONLY",
+  "named_results": [
+    {
+      "receipt_id": "actual701_horizontal_insertion_h0_naturality_maps",
+      "receipt_role": "primary",
+      "audit_source_sha256": "36800d3e8e3275d61265c32fb3bcb56cd303950c50ad5d091f127adff9cde4d7",
+      "compiled_log_sha256": "0cac8f9b6e53477d53fa1f2dba5b9c28375f6a98d709183e101494f3b42e72a5",
+      "declaration": "ArithCoh.DRR.Divisor.curveInsertionH0_injection",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "exact_output": "'ArithCoh.DRR.Divisor.curveInsertionH0_injection' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "receipt_id": "actual701_horizontal_insertion_h0_naturality_maps",
+      "receipt_role": "primary",
+      "audit_source_sha256": "36800d3e8e3275d61265c32fb3bcb56cd303950c50ad5d091f127adff9cde4d7",
+      "compiled_log_sha256": "0cac8f9b6e53477d53fa1f2dba5b9c28375f6a98d709183e101494f3b42e72a5",
+      "declaration": "ArithCoh.DRR.Divisor.curveInsertionH0_projection",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "exact_output": "'ArithCoh.DRR.Divisor.curveInsertionH0_projection' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    }
+  ],
+  "claim_limit": "Only the printed named declarations are audited. Whole-file exit zero and a no-placeholder source scan are not a blanket named/transitive axiom audit. Absence is disclosed, not converted into an audit claim.",
+  "separate_audit_relation": null,
+  "separate_audits_attached_to_this_primary": [
+    {
+      "audit_source_sha256": "3fb5b90607a3388eaaea9e3e2879b42ad30bee773edb09459cbd483279373553",
+      "primary_source_sha256": "36800d3e8e3275d61265c32fb3bcb56cd303950c50ad5d091f127adff9cde4d7",
+      "primary_module": "RequestProject.DRR.Divisor.CurveInsertionH0Naturality",
+      "imported_primary_artifact_sha256": "4710d4b726b22ba4e13a555903dc55d1a10059cfdbcc5df844b42c3a35b88bb2"
+    }
+  ],
+  "required_separate_audit_target_counts": [
+    {
+      "audit_source_sha256": "3fb5b90607a3388eaaea9e3e2879b42ad30bee773edb09459cbd483279373553",
+      "required_target_count": 2
+    }
+  ]
+}

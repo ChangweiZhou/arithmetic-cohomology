@@ -1,0 +1,109 @@
+{
+  "schema": "exact-named-axiom-audit-v1",
+  "source_role": "audit",
+  "verified_source_path": "verification/faltings-rr-20261023-delta09/isolated/1311bd8f5f0ba770/audits/0e473bb737d185dc/FaltingsRRHorizontalCurveInsertionMapsAudit.lean",
+  "verified_source_sha256": "0e473bb737d185dc7e0573c5aeb4b805b7d53b5f1f633aa4b9d8c341fc4a6126",
+  "published_source_sha256": "0e473bb737d185dc7e0573c5aeb4b805b7d53b5f1f633aa4b9d8c341fc4a6126",
+  "status": "PRINTED_NAMED_AUDIT_RESULTS_VERIFIED_STANDARD_ONLY",
+  "named_results": [
+    {
+      "receipt_id": "actual698_horizontal_curve_insertion_maps_audit",
+      "receipt_role": "audit",
+      "audit_source_sha256": "0e473bb737d185dc7e0573c5aeb4b805b7d53b5f1f633aa4b9d8c341fc4a6126",
+      "compiled_log_sha256": "8c972f1bd0e804e82e92da25a774d9cf369cec091fb41c9274818c10e45754ce",
+      "declaration": "ArithCoh.DRR.Divisor.curveInsertionQuotientData",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "exact_output": "ArithCoh.DRR.Divisor.curveInsertionQuotientData: [propext, Quot.sound, Classical.choice]",
+      "output_format": "Lean.collectAxioms named output; guard permits standard axioms only."
+    },
+    {
+      "receipt_id": "actual698_horizontal_curve_insertion_maps_audit",
+      "receipt_role": "audit",
+      "audit_source_sha256": "0e473bb737d185dc7e0573c5aeb4b805b7d53b5f1f633aa4b9d8c341fc4a6126",
+      "compiled_log_sha256": "8c972f1bd0e804e82e92da25a774d9cf369cec091fb41c9274818c10e45754ce",
+      "declaration": "ArithCoh.DRR.Divisor.curveInsertionQuotientData_lattice",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "exact_output": "ArithCoh.DRR.Divisor.curveInsertionQuotientData_lattice: [propext, Quot.sound, Classical.choice]",
+      "output_format": "Lean.collectAxioms named output; guard permits standard axioms only."
+    },
+    {
+      "receipt_id": "actual698_horizontal_curve_insertion_maps_audit",
+      "receipt_role": "audit",
+      "audit_source_sha256": "0e473bb737d185dc7e0573c5aeb4b805b7d53b5f1f633aa4b9d8c341fc4a6126",
+      "compiled_log_sha256": "8c972f1bd0e804e82e92da25a774d9cf369cec091fb41c9274818c10e45754ce",
+      "declaration": "ArithCoh.DRR.Divisor.curveInsertionToModel",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "exact_output": "ArithCoh.DRR.Divisor.curveInsertionToModel: [propext, Quot.sound, Classical.choice]",
+      "output_format": "Lean.collectAxioms named output; guard permits standard axioms only."
+    },
+    {
+      "receipt_id": "actual698_horizontal_curve_insertion_maps_audit",
+      "receipt_role": "audit",
+      "audit_source_sha256": "0e473bb737d185dc7e0573c5aeb4b805b7d53b5f1f633aa4b9d8c341fc4a6126",
+      "compiled_log_sha256": "8c972f1bd0e804e82e92da25a774d9cf369cec091fb41c9274818c10e45754ce",
+      "declaration": "ArithCoh.DRR.Divisor.curveInsertionToModel_targetChange",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "exact_output": "ArithCoh.DRR.Divisor.curveInsertionToModel_targetChange: [propext, Quot.sound, Classical.choice]",
+      "output_format": "Lean.collectAxioms named output; guard permits standard axioms only."
+    },
+    {
+      "receipt_id": "actual698_horizontal_curve_insertion_maps_audit",
+      "receipt_role": "audit",
+      "audit_source_sha256": "0e473bb737d185dc7e0573c5aeb4b805b7d53b5f1f633aa4b9d8c341fc4a6126",
+      "compiled_log_sha256": "8c972f1bd0e804e82e92da25a774d9cf369cec091fb41c9274818c10e45754ce",
+      "declaration": "ArithCoh.DRR.Divisor.arithmeticInsertion",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "exact_output": "ArithCoh.DRR.Divisor.arithmeticInsertion: [propext, Quot.sound, Classical.choice]",
+      "output_format": "Lean.collectAxioms named output; guard permits standard axioms only."
+    }
+  ],
+  "claim_limit": "Only the printed named declarations are audited. Whole-file exit zero and a no-placeholder source scan are not a blanket named/transitive axiom audit. Absence is disclosed, not converted into an audit claim.",
+  "separate_audit_relation": {
+    "primary_source_sha256": "1311bd8f5f0ba77001d7562f2f4f577ad58e7fca0b219138c8485bc7ab9d94df",
+    "primary_module": "RequestProject.DRR.Divisor.CurveInsertionMaps",
+    "imported_primary_artifact_sha256": "1fdac4c1473664eb38873cf99e8f269ee3622242f94ceee5870868b18bdb8164"
+  },
+  "separate_audits_attached_to_this_primary": [],
+  "required_target_audit_verification": {
+    "required_declarations": [
+      "ArithCoh.DRR.Divisor.curveInsertionQuotientData",
+      "ArithCoh.DRR.Divisor.curveInsertionQuotientData_lattice",
+      "ArithCoh.DRR.Divisor.curveInsertionToModel",
+      "ArithCoh.DRR.Divisor.curveInsertionToModel_targetChange",
+      "ArithCoh.DRR.Divisor.arithmeticInsertion"
+    ],
+    "all_required_named_axiom_results_present": true,
+    "ordinary_kernel_checking_guard_present": true,
+    "synchronous_elaboration_required": true,
+    "full_type_command_present": true,
+    "explicit_and_universe_printing_enabled": false,
+    "fatal_transitive_standard_only_guard_present": true,
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "actual_named_result_count": 5,
+    "claim_limit": "The exact audit source and terminal log are included. Named-target full-type commands and fatal transitive standard-only guards were present in the accepted audit execution. This is not a blanket audit claim for every declaration."
+  }
+}

@@ -1,0 +1,21 @@
+@ArithCoh.DRR.Divisor.curve_HR_finite : ∀ {K : Type} [inst : Field K] [inst_1 : NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (L : C.X.Modules),
+  ArithCoh.RelativeCanonical.LocallyRankOne L →
+    ∀ (q : ℕ), Module.Finite (NumberField.RingOfIntegers K) (ArithCoh.Curves.HR (ArithCoh.Curves.baseHom C.f) L q)
+ArithCoh.DRR.Divisor.curve_HR_finite: [propext, Quot.sound, Classical.choice]
+@ArithCoh.DRR.Divisor.curve_restrict_H0_finite : ∀ {K : Type} [inst : Field K] [inst_1 : NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f)
+  (N : C.X.Modules),
+  ArithCoh.RelativeCanonical.LocallyRankOne N →
+    Module.Finite (NumberField.RingOfIntegers K)
+      (ArithCoh.Curves.HR (ArithCoh.Curves.baseHom (CategoryTheory.CategoryStruct.comp E.ι C.f))
+        ((AlgebraicGeometry.Scheme.Modules.pullback E.ι).obj N) 0)
+ArithCoh.DRR.Divisor.curve_restrict_H0_finite: [propext, Quot.sound, Classical.choice]
+@ArithCoh.DRR.Divisor.curveAcyclicQuotient_projective : ∀ {K : Type} [inst : Field K] [inst_1 : NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f)
+  (N : C.X.Modules),
+  ArithCoh.RelativeCanonical.LocallyRankOne N →
+    Module.Projective (NumberField.RingOfIntegers K)
+      (ArithCoh.Curves.HR (ArithCoh.Curves.baseHom (CategoryTheory.CategoryStruct.comp E.ι C.f))
+        ((AlgebraicGeometry.Scheme.Modules.pullback E.ι).obj N) 0)
+ArithCoh.DRR.Divisor.curveAcyclicQuotient_projective: [propext, Quot.sound, Classical.choice]

@@ -1,0 +1,289 @@
+{
+  "scope": "Exact cone scalar extension, harmonic decomposition dependency and compatible product L2 result; audits216 and219 have their explicitly named scopes.",
+  "limits": [],
+  "cutoff": 294,
+  "runs": [
+    {
+      "run": "current215_faltingsrractualconescalarextension",
+      "number": 215,
+      "module": "FaltingsRRActualConeScalarExtension",
+      "role": "checked_primary",
+      "receipt_path": "verification/faltings-rr-20261024-current294/cone-scalar-product-l2/evidence/current215_faltingsrractualconescalarextension/receipt.json",
+      "receipt_sha256": "2ffc1c4a66ec13ca114891554720d76b8d19b441f5623b72b71ce45f53b4c72b",
+      "source_path": "verification/faltings-rr-20261024-current294/cone-scalar-product-l2/evidence/current215_faltingsrractualconescalarextension/source/FaltingsRRActualConeScalarExtension.lean",
+      "source_sha256": "47d64c3e0e7a11ba59a37c8cc17a8218f363be28fe1c9c01770a9b74c5a06a86",
+      "source_bytes": 6523,
+      "published_evidence_source_sha256": "1a4c8b842a8aa357141b8bfff7c2121cdf27960af89b520eb45ff0de08a4d28b",
+      "original_source_reconstruction_diff": "verification/faltings-rr-20261024-current294/cone-scalar-product-l2/evidence/current215_faltingsrractualconescalarextension/ORIGINAL_SOURCE_RECONSTRUCTION.diff",
+      "log_index_path": "verification/faltings-rr-20261024-current294/cone-scalar-product-l2/evidence/current215_faltingsrractualconescalarextension/LOG_EXTRACTS.json",
+      "log_sha256": "68ea0303f3c0ac47a07951705ec0dde2b832c3e345fb8520285f97245a0a0022",
+      "environment_path": "verification/faltings-rr-20261024-current294/environment/9ee7ed53acb25ea661c94124f00a3335a33d2334c294ded06add52a04680110a.json",
+      "environment_sha256": "9098003ac8ac444edca7c57937eafdfe280acdcbc87a59ae3c9edc8cf6830345",
+      "exit_code": 0,
+      "status_as_recorded": "COMPILED_CURRENT_DEPENDENCY",
+      "imports": [
+        {
+          "module": "FaltingsRRActualConeScalarHomData",
+          "path_origin_filename": "FaltingsRRActualConeScalarHomData.olean",
+          "path_private_path_omitted": true,
+          "sha256": "aea0ba55bae785295fb163c62dc8537a27ccf81fb5f8ea7715adc830a0be9026"
+        },
+        {
+          "module": "RequestProject.SerreLambda.ProjectiveQuasiIsoHomotopyData",
+          "path_origin_filename": "ProjectiveQuasiIsoHomotopyData.olean",
+          "path_private_path_omitted": true,
+          "sha256": "5322f08d60356cf89ba273adad9f188dd9bca7ad2e212b84d5716e10f9c290c5"
+        },
+        {
+          "module": "RequestProject.SerreLambda.IntegralTwoTermDeterminantTransportData",
+          "path_origin_filename": "IntegralTwoTermDeterminantTransportData.olean",
+          "path_private_path_omitted": true,
+          "sha256": "e2c98611590b7b23ce7022fc3a417967b0d58f8c00b82ffacc373c5032e852f1"
+        }
+      ],
+      "outputs": [
+        {
+          "path_origin_filename": "FaltingsRRActualConeScalarExtension.olean",
+          "path_private_path_omitted": true,
+          "sha256": "b0ec26efc34d0d1f4105cadad693d1504d12819ceaf4805e1b95254e4b284ebd",
+          "bytes": 979088
+        }
+      ],
+      "original_receipt_sha256": "cb4907f53f5f79c32f9ee08085ed96b5c6c663a5befb57ee44770d9bb2a8a5e8",
+      "receipt_representation": "PORTABLE_SUMMARY_NOT_RAW_ORIGINAL",
+      "original_environment_sha256": "9ee7ed53acb25ea661c94124f00a3335a33d2334c294ded06add52a04680110a",
+      "environment_representation": "PORTABLE_SUMMARY_NOT_RAW_ORIGINAL"
+    },
+    {
+      "run": "current216_conescalarextensionaudit",
+      "number": 216,
+      "module": "FaltingsRRCurrentConeScalarExtensionAudit",
+      "role": "mandatory_fatal_audit",
+      "receipt_path": "verification/faltings-rr-20261024-current294/cone-scalar-product-l2/evidence/current216_conescalarextensionaudit/receipt.json",
+      "receipt_sha256": "6ff2a61426d86e1583a5d909c8c49ec8b820e9369e6950006aef0da356d21b08",
+      "source_path": "verification/faltings-rr-20261024-current294/cone-scalar-product-l2/evidence/current216_conescalarextensionaudit/source/FaltingsRRCurrentConeScalarExtensionAudit.lean",
+      "source_sha256": "b57d4c93cab86d042ac3ff653ab7d2bb341b9833b81cc4e626dd8236d975f5df",
+      "source_bytes": 1090,
+      "published_evidence_source_sha256": "b57d4c93cab86d042ac3ff653ab7d2bb341b9833b81cc4e626dd8236d975f5df",
+      "original_source_reconstruction_diff": null,
+      "log_index_path": "verification/faltings-rr-20261024-current294/cone-scalar-product-l2/evidence/current216_conescalarextensionaudit/LOG_EXTRACTS.json",
+      "log_sha256": "a43febd0bbd0354e3fd5d1f9b5c84a6c52a799767498ebccdb9542de71e7c738",
+      "environment_path": "verification/faltings-rr-20261024-current294/environment/9ee7ed53acb25ea661c94124f00a3335a33d2334c294ded06add52a04680110a.json",
+      "environment_sha256": "9098003ac8ac444edca7c57937eafdfe280acdcbc87a59ae3c9edc8cf6830345",
+      "exit_code": 0,
+      "status_as_recorded": "COMPILED_CURRENT_DEPENDENCY",
+      "imports": [
+        {
+          "module": "FaltingsRRActualConeScalarExtension",
+          "path_origin_filename": "FaltingsRRActualConeScalarExtension.olean",
+          "path_private_path_omitted": true,
+          "sha256": "b0ec26efc34d0d1f4105cadad693d1504d12819ceaf4805e1b95254e4b284ebd"
+        },
+        {
+          "module": "Lean",
+          "path_origin_filename": "Lean.olean",
+          "path_private_path_omitted": true,
+          "sha256": "11922eb6b028b8cdbe3c12b0af107e371a39f2431477455e6fd7f4f73cd5a47f"
+        }
+      ],
+      "outputs": [
+        {
+          "path_origin_filename": "FaltingsRRCurrentConeScalarExtensionAudit.olean",
+          "path_private_path_omitted": true,
+          "sha256": "72002696a68728085ef5233b7ccaf57f90ac2058006102566e506052975e0640",
+          "bytes": 38896
+        }
+      ],
+      "original_receipt_sha256": "614f71b06a0a3f0bf4fda75a0c99912011ae1f054a163a1d6006c3a325c668e3",
+      "receipt_representation": "PORTABLE_SUMMARY_NOT_RAW_ORIGINAL",
+      "original_environment_sha256": "9ee7ed53acb25ea661c94124f00a3335a33d2334c294ded06add52a04680110a",
+      "environment_representation": "PORTABLE_SUMMARY_NOT_RAW_ORIGINAL"
+    },
+    {
+      "run": "current217_requestproject_finitehermitian_harmonicdecomposition",
+      "number": 217,
+      "module": "RequestProject.FiniteHermitian.HarmonicDecomposition",
+      "role": "checked_primary",
+      "receipt_path": "verification/faltings-rr-20261024-current294/cone-scalar-product-l2/evidence/current217_requestproject_finitehermitian_harmonicdecomposition/receipt.json",
+      "receipt_sha256": "7c02c00cc8d3d3f95050e362c77102d1fd1cd192f32f3aed0a2e3e37e23268af",
+      "source_path": "verification/faltings-rr-20261024-current294/cone-scalar-product-l2/evidence/current217_requestproject_finitehermitian_harmonicdecomposition/source/HarmonicDecomposition.lean",
+      "source_sha256": "61749656a2d61e3d02d73aecf5e2a8c02d3cc3560ac56c4b53b8d0999ae88e4d",
+      "source_bytes": 7778,
+      "published_evidence_source_sha256": "61749656a2d61e3d02d73aecf5e2a8c02d3cc3560ac56c4b53b8d0999ae88e4d",
+      "original_source_reconstruction_diff": null,
+      "log_index_path": "verification/faltings-rr-20261024-current294/cone-scalar-product-l2/evidence/current217_requestproject_finitehermitian_harmonicdecomposition/LOG_EXTRACTS.json",
+      "log_sha256": "011633810fa83196a59418b14edf454973f729018afcb5580746687f537a80ea",
+      "environment_path": "verification/faltings-rr-20261024-current294/environment/9ee7ed53acb25ea661c94124f00a3335a33d2334c294ded06add52a04680110a.json",
+      "environment_sha256": "9098003ac8ac444edca7c57937eafdfe280acdcbc87a59ae3c9edc8cf6830345",
+      "exit_code": 0,
+      "status_as_recorded": "COMPILED_CURRENT_DEPENDENCY",
+      "imports": [
+        {
+          "module": "Mathlib.Analysis.InnerProductSpace.ProdL2",
+          "path_origin_filename": "ProdL2.olean",
+          "path_private_path_omitted": true,
+          "sha256": "d621eb9178526beddce880024f7739a301debb80800d62fb3f4900caf6b17617"
+        }
+      ],
+      "outputs": [
+        {
+          "path_origin_filename": "HarmonicDecomposition.olean.server",
+          "path_private_path_omitted": true,
+          "sha256": "b4af0f68ed1a044985b83e634ffaaf99e355879f451809cad761b8ce6488d00e",
+          "bytes": 11424
+        },
+        {
+          "path_origin_filename": "HarmonicDecomposition.olean",
+          "path_private_path_omitted": true,
+          "sha256": "d9ffb88571301b06d4c2a86c26e23372287d540ad20593daabd669e119ecc76c",
+          "bytes": 218304
+        },
+        {
+          "path_origin_filename": "HarmonicDecomposition.olean.private",
+          "path_private_path_omitted": true,
+          "sha256": "7310d9a52c2659a59006972037f57de821228c70a524fd3a002c3502a0f0eb88",
+          "bytes": 136192
+        }
+      ],
+      "original_receipt_sha256": "c6a4e8e9f8e1a90f615b7f9680306336a327d675b011465d687ff144c6f859e4",
+      "receipt_representation": "PORTABLE_SUMMARY_NOT_RAW_ORIGINAL",
+      "original_environment_sha256": "9ee7ed53acb25ea661c94124f00a3335a33d2334c294ded06add52a04680110a",
+      "environment_representation": "PORTABLE_SUMMARY_NOT_RAW_ORIGINAL"
+    },
+    {
+      "run": "current218_faltingsrractualcompatibleproductl2",
+      "number": 218,
+      "module": "FaltingsRRActualCompatibleProductL2",
+      "role": "checked_primary",
+      "receipt_path": "verification/faltings-rr-20261024-current294/cone-scalar-product-l2/evidence/current218_faltingsrractualcompatibleproductl2/receipt.json",
+      "receipt_sha256": "a5f59792f5627a129ccd1043c4f96b9779f79e071f82d193cb587f11eb254690",
+      "source_path": "verification/faltings-rr-20261024-current294/cone-scalar-product-l2/evidence/current218_faltingsrractualcompatibleproductl2/source/FaltingsRRActualCompatibleProductL2.lean",
+      "source_sha256": "5c1b7fc6da8e8c8d9a07be7f194215dc2eec7f0a424fb24c3b3d55d095135e1c",
+      "source_bytes": 3484,
+      "published_evidence_source_sha256": "39d76a597ed0a546762979971e4b755aa13d1c458d6f355a53b8639e9cbdafde",
+      "original_source_reconstruction_diff": "verification/faltings-rr-20261024-current294/cone-scalar-product-l2/evidence/current218_faltingsrractualcompatibleproductl2/ORIGINAL_SOURCE_RECONSTRUCTION.diff",
+      "log_index_path": "verification/faltings-rr-20261024-current294/cone-scalar-product-l2/evidence/current218_faltingsrractualcompatibleproductl2/LOG_EXTRACTS.json",
+      "log_sha256": "1fc2005d38e21cc9c1f76432179898915f80945db46b2fb07d665a5617064d41",
+      "environment_path": "verification/faltings-rr-20261024-current294/environment/9ee7ed53acb25ea661c94124f00a3335a33d2334c294ded06add52a04680110a.json",
+      "environment_sha256": "9098003ac8ac444edca7c57937eafdfe280acdcbc87a59ae3c9edc8cf6830345",
+      "exit_code": 0,
+      "status_as_recorded": "COMPILED_CURRENT_DEPENDENCY",
+      "imports": [
+        {
+          "module": "RequestProject.FiniteHermitian.HarmonicDecomposition",
+          "path_origin_filename": "HarmonicDecomposition.olean",
+          "path_private_path_omitted": true,
+          "sha256": "d9ffb88571301b06d4c2a86c26e23372287d540ad20593daabd669e119ecc76c"
+        }
+      ],
+      "outputs": [
+        {
+          "path_origin_filename": "FaltingsRRActualCompatibleProductL2.olean",
+          "path_private_path_omitted": true,
+          "sha256": "6eeb148a0a8bcea9ff5c38d9807b9a4073d374c3d3d34edd49c28d7fde5ced05",
+          "bytes": 144448
+        }
+      ],
+      "original_receipt_sha256": "e3ee3facfaf27259d9da7eed8b8e7f281522762b7eb93d2cc4520c5c8363e8e4",
+      "receipt_representation": "PORTABLE_SUMMARY_NOT_RAW_ORIGINAL",
+      "original_environment_sha256": "9ee7ed53acb25ea661c94124f00a3335a33d2334c294ded06add52a04680110a",
+      "environment_representation": "PORTABLE_SUMMARY_NOT_RAW_ORIGINAL"
+    },
+    {
+      "run": "current219_productl2audit",
+      "number": 219,
+      "module": "FaltingsRRCurrentProductL2Audit",
+      "role": "mandatory_fatal_audit",
+      "receipt_path": "verification/faltings-rr-20261024-current294/cone-scalar-product-l2/evidence/current219_productl2audit/receipt.json",
+      "receipt_sha256": "2b228151709ef35923558ed4980f152080223c4a54782551aacd75e5d5fcbadc",
+      "source_path": "verification/faltings-rr-20261024-current294/cone-scalar-product-l2/evidence/current219_productl2audit/source/FaltingsRRCurrentProductL2Audit.lean",
+      "source_sha256": "9aed01dce70b01c488c3f1689e689141618d3056acaaf6196297ac791fea7333",
+      "source_bytes": 929,
+      "published_evidence_source_sha256": "9aed01dce70b01c488c3f1689e689141618d3056acaaf6196297ac791fea7333",
+      "original_source_reconstruction_diff": null,
+      "log_index_path": "verification/faltings-rr-20261024-current294/cone-scalar-product-l2/evidence/current219_productl2audit/LOG_EXTRACTS.json",
+      "log_sha256": "f3142b99d23317100f75d492496ddd3a8c0e2e598fd795494a915f25a4a7bb8c",
+      "environment_path": "verification/faltings-rr-20261024-current294/environment/9ee7ed53acb25ea661c94124f00a3335a33d2334c294ded06add52a04680110a.json",
+      "environment_sha256": "9098003ac8ac444edca7c57937eafdfe280acdcbc87a59ae3c9edc8cf6830345",
+      "exit_code": 0,
+      "status_as_recorded": "COMPILED_CURRENT_DEPENDENCY",
+      "imports": [
+        {
+          "module": "FaltingsRRActualCompatibleProductL2",
+          "path_origin_filename": "FaltingsRRActualCompatibleProductL2.olean",
+          "path_private_path_omitted": true,
+          "sha256": "6eeb148a0a8bcea9ff5c38d9807b9a4073d374c3d3d34edd49c28d7fde5ced05"
+        },
+        {
+          "module": "Lean",
+          "path_origin_filename": "Lean.olean",
+          "path_private_path_omitted": true,
+          "sha256": "11922eb6b028b8cdbe3c12b0af107e371a39f2431477455e6fd7f4f73cd5a47f"
+        }
+      ],
+      "outputs": [
+        {
+          "path_origin_filename": "FaltingsRRCurrentProductL2Audit.olean",
+          "path_private_path_omitted": true,
+          "sha256": "5e447976566f5112e4d69825f2d5c55df834df98591a236285ddb390ac886003",
+          "bytes": 38888
+        }
+      ],
+      "original_receipt_sha256": "f9cc37234523776a659925c2d618247191580a86dc202e8bca15ebfb24c579cf",
+      "receipt_representation": "PORTABLE_SUMMARY_NOT_RAW_ORIGINAL",
+      "original_environment_sha256": "9ee7ed53acb25ea661c94124f00a3335a33d2334c294ded06add52a04680110a",
+      "environment_representation": "PORTABLE_SUMMARY_NOT_RAW_ORIGINAL"
+    }
+  ],
+  "primaries": [
+    {
+      "number": 215,
+      "module": "FaltingsRRActualConeScalarExtension",
+      "check_path": "verification/faltings-rr-20261024-current294/cone-scalar-product-l2/source/47d64c3e0e7a11ba59a37c8cc17a8218f363be28fe1c9c01770a9b74c5a06a86/CHECK.json",
+      "source_path": "verification/faltings-rr-20261024-current294/cone-scalar-product-l2/source/47d64c3e0e7a11ba59a37c8cc17a8218f363be28fe1c9c01770a9b74c5a06a86/FaltingsRRActualConeScalarExtension.lean",
+      "source_sha256": "1a4c8b842a8aa357141b8bfff7c2121cdf27960af89b520eb45ff0de08a4d28b",
+      "compiled_original_source_sha256": "47d64c3e0e7a11ba59a37c8cc17a8218f363be28fe1c9c01770a9b74c5a06a86",
+      "comment_cleanup_applied": true
+    },
+    {
+      "number": 217,
+      "module": "RequestProject.FiniteHermitian.HarmonicDecomposition",
+      "check_path": "verification/faltings-rr-20261024-current294/cone-scalar-product-l2/source/61749656a2d61e3d02d73aecf5e2a8c02d3cc3560ac56c4b53b8d0999ae88e4d/CHECK.json",
+      "source_path": "verification/faltings-rr-20261024-current294/cone-scalar-product-l2/source/61749656a2d61e3d02d73aecf5e2a8c02d3cc3560ac56c4b53b8d0999ae88e4d/HarmonicDecomposition.lean",
+      "source_sha256": "61749656a2d61e3d02d73aecf5e2a8c02d3cc3560ac56c4b53b8d0999ae88e4d",
+      "compiled_original_source_sha256": "61749656a2d61e3d02d73aecf5e2a8c02d3cc3560ac56c4b53b8d0999ae88e4d",
+      "comment_cleanup_applied": false
+    },
+    {
+      "number": 218,
+      "module": "FaltingsRRActualCompatibleProductL2",
+      "check_path": "verification/faltings-rr-20261024-current294/cone-scalar-product-l2/source/5c1b7fc6da8e8c8d9a07be7f194215dc2eec7f0a424fb24c3b3d55d095135e1c/CHECK.json",
+      "source_path": "verification/faltings-rr-20261024-current294/cone-scalar-product-l2/source/5c1b7fc6da8e8c8d9a07be7f194215dc2eec7f0a424fb24c3b3d55d095135e1c/FaltingsRRActualCompatibleProductL2.lean",
+      "source_sha256": "39d76a597ed0a546762979971e4b755aa13d1c458d6f355a53b8639e9cbdafde",
+      "compiled_original_source_sha256": "5c1b7fc6da8e8c8d9a07be7f194215dc2eec7f0a424fb24c3b3d55d095135e1c",
+      "comment_cleanup_applied": true
+    }
+  ],
+  "audits": [
+    {
+      "run": "current216_conescalarextensionaudit",
+      "path": "verification/faltings-rr-20261024-current294/cone-scalar-product-l2/audits/current216-NAMED_AXIOM_AUDIT.json",
+      "named_result_count": 3
+    },
+    {
+      "run": "current219_productl2audit",
+      "path": "verification/faltings-rr-20261024-current294/cone-scalar-product-l2/audits/current219-NAMED_AXIOM_AUDIT.json",
+      "named_result_count": 1
+    }
+  ],
+  "scope_rule": "Every source is accepted only at its exact recorded snapshot. An audited prefix, selected declaration or compatibility facade does not certify omitted portions of a historical owner. Different historical owner branches are not asserted to form one compiled union.",
+  "joint_from_source_whole_project_build": false,
+  "historical_BaseChange14_source_unavailable_exception_preserved": true,
+  "full_RR_accepted": false,
+  "full_horizontal_insertion_accepted": false,
+  "vertical_chi_successor_accepted": false,
+  "all_compiled_artifacts_excluded": true,
+  "public_receipts_and_environments_are_portable_summaries": true,
+  "raw_original_hashes_retained": true,
+  "private_absolute_paths_omitted": true
+}

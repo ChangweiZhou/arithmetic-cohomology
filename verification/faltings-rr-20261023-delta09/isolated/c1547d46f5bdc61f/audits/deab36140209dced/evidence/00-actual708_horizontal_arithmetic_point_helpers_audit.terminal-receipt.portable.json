@@ -1,0 +1,118 @@
+{
+  "status": "ACCEPTED_SOURCE",
+  "source_root": "<temporary-check>/faltings-horizontal-arithmetic-point-split06-uncompiled-20261023/source",
+  "environment": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/environment.json",
+  "environment_sha256": "e6ff1b8dafd6a50ad3d5e730f853f2a9055bb183aeafa5f8d4b2951a44435b54",
+  "historical_provenance_note": "FinitePoint657 depends on accepted BaseChange14 artifact whose matching historical source snapshot is unavailable; this transitive exception is retained, not replaced by another source.",
+  "transitive_source_provenance_exceptions": [
+    {
+      "module": "FaltingsRiemannRochBaseChange",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRiemannRochBaseChange.olean",
+      "sha256": "a43203b5f92b428bc7e0121c5343d599130e6d1b974329320c83033998ce4e3e",
+      "source": null,
+      "source_sha256": "2f12c7f5f409bfd83b9f1f12a7314e6d586ee374b414b0a31e886e2a3655de4a",
+      "receipt": "<checked-workspace>/rr-actual-construction01/logs/basechange14/receipt.json",
+      "receipt_sha256": "44ec816338eb446e453c257537b09735a5ec1b0f82eab5b73b0dfe7d99e3af31",
+      "source_provenance_exception": "Historical artifact is bound to source SHA 2f12c7f5..., but matching source snapshot was not recovered by existing searches. Do not pair it with current root or isolated prefix sources. No new search was attempted.",
+      "status": "EXISTING_ACCEPTED_OPAQUE_ARTIFACT_HISTORICAL_SOURCE_UNAVAILABLE"
+    }
+  ],
+  "predecessor_source": "<temporary-check>/faltings-horizontal-arithmetic-point-core05-uncompiled-20261023/source/FaltingsRRActualArithmeticPointDeterminant04.lean",
+  "predecessor_source_sha256": "387c4f5bf1ce0310ccb286dea854c04210c3d0a9a3c91079d6d4889a855264db",
+  "predecessor_job": "<temporary-check>/faltings-horizontal-arithmetic-point-core05-uncompiled-20261023/01-PRIMARY_JOB.json",
+  "predecessor_job_sha256": "dfade8a3723104ddd95f11e96d58a67bece3fb57dea64790b4e5153448c65e5d",
+  "accepted_registry": "<temporary-check>/faltings-whole-rr-source-assembly01-20261022/CURRENT_ACCEPTED_VALIDATION_SOURCES.json",
+  "accepted_registry_sha256_at_preparation": "4a21c0f4bb92d9bc6a9ad49180fec18f2bd26eecf5e918f3e6e949b5c1fe6518",
+  "trigger_receipt": "<temporary-check>/faltings-whole-rr-source-assembly01-20261022/kernel-validation/actual704_horizontal_arithmetic_point_core_fields/receipt.json",
+  "trigger_receipt_sha256": "9a29c576c5e928c09e73dba3dc3543d9691b422ad05708c750a0c4d2d604057b",
+  "requested_validation_limits": {
+    "timeout_seconds": 180,
+    "memory_mib": 5000,
+    "max_errors": 1,
+    "elab_async": false
+  },
+  "source_only_not_kernel_acceptance": true,
+  "private_dispatch_api": {
+    "source": "<checked-workspace>/runtime/lean-4.28.0-linux/src/lean/Lean/PrivateName.lean",
+    "source_sha256": "f40339a7ed3fa6d741b26d9fe3e5c3c16c4ab8f283604e756dc6d0d43e399ae1",
+    "function": "Lean.mkPrivateNameCore",
+    "name_rule": "_private.<module>.0.<original full name>"
+  },
+  "no_new_premises": true,
+  "canonical_core_terms_unchanged": true,
+  "original_maps_unchanged": true,
+  "module": "FaltingsRRActualArithmeticPointHelpers06Audit",
+  "source": "<temporary-check>/faltings-horizontal-arithmetic-point-split06-uncompiled-20261023/source/FaltingsRRActualArithmeticPointHelpers06Audit.lean",
+  "source_sha256": "deab36140209dcedcc335e65153d621a4b5d911a171e1e7355c81c048a43c7fa",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRActualArithmeticPointHelpers06Audit.olean",
+  "imports": [
+    {
+      "module": "FaltingsRRActualArithmeticPointHelpers06",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRActualArithmeticPointHelpers06.olean",
+      "sha256": "949a791cc19406bf111f0d2493ddfd8ed328452953dfc33f6f4991e339a703c3",
+      "source": "<temporary-check>/faltings-horizontal-arithmetic-point-split06-uncompiled-20261023/source/FaltingsRRActualArithmeticPointHelpers06.lean",
+      "source_sha256": "c1547d46f5bdc61f8c385f3d27e49ea46ff91f30b5509868c25ce656e056fb27",
+      "job": "<temporary-check>/faltings-horizontal-arithmetic-point-split06-uncompiled-20261023/01-PRIMARY_JOB.json",
+      "job_sha256": "5873f3305d977f27a5a08f038a67a4c016abd8abfc20fe4d6d87b701bb01412b",
+      "binding_receipt": "<temporary-check>/faltings-whole-rr-source-assembly01-20261022/kernel-validation/actual707_horizontal_arithmetic_point_helpers/receipt.json",
+      "binding_receipt_sha256": "12ac0a3473a992b6c6e9d6eb553ed46140b485c2feb86301852cf166189ba07c",
+      "binding_source_sha256": "c1547d46f5bdc61f8c385f3d27e49ea46ff91f30b5509868c25ce656e056fb27"
+    }
+  ],
+  "all_direct_imports_accepted": false,
+  "pending_direct_dependencies": [
+    {
+      "module": "FaltingsRRActualArithmeticPointHelpers06",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRActualArithmeticPointHelpers06.olean",
+      "sha256": null,
+      "source": "<temporary-check>/faltings-horizontal-arithmetic-point-split06-uncompiled-20261023/source/FaltingsRRActualArithmeticPointHelpers06.lean",
+      "source_sha256": "c1547d46f5bdc61f8c385f3d27e49ea46ff91f30b5509868c25ce656e056fb27",
+      "job": "<temporary-check>/faltings-horizontal-arithmetic-point-split06-uncompiled-20261023/01-PRIMARY_JOB.json",
+      "job_sha256": "5873f3305d977f27a5a08f038a67a4c016abd8abfc20fe4d6d87b701bb01412b"
+    }
+  ],
+  "required_audits": [
+    "_private.FaltingsRRActualArithmeticPointHelpers06.0.ArithCoh.Faltings.RiemannRochConstruction.originalFiniteCoordinateCore",
+    "_private.FaltingsRRActualArithmeticPointHelpers06.0.ArithCoh.Faltings.RiemannRochConstruction.originalArithmeticPointH0Basis",
+    "_private.FaltingsRRActualArithmeticPointHelpers06.0.ArithCoh.Faltings.RiemannRochConstruction.originalArithmeticPointH1Basis",
+    "_private.FaltingsRRActualArithmeticPointHelpers06.0.ArithCoh.Faltings.RiemannRochConstruction.originalArithmeticPointABasis",
+    "_private.FaltingsRRActualArithmeticPointHelpers06.0.ArithCoh.Faltings.RiemannRochConstruction.originalArithmeticPointBBasis",
+    "_private.FaltingsRRActualArithmeticPointHelpers06.0.ArithCoh.Faltings.RiemannRochConstruction.originalArithmeticPointRank0",
+    "_private.FaltingsRRActualArithmeticPointHelpers06.0.ArithCoh.Faltings.RiemannRochConstruction.originalArithmeticPointRank1"
+  ],
+  "execution_gate": "Only after exact Helpers06 primary acceptance; bind the actual artifact and receipt hashes before execution. Audit all seven exact private helper types and fail on every nonstandard axiom.",
+  "direct_source_imports_verified": [
+    "FaltingsRRActualArithmeticPointHelpers06"
+  ],
+  "execution_import_binding_status": "ALL_DIRECT_ARTIFACT_HASHES_VERIFIED",
+  "preparation_metadata_role": "Frozen source-plan fields such as pending_direct_dependencies and source_only_not_kernel_acceptance describe preparation; terminal receipt status supplies actual outcome.",
+  "command": [
+    "<system-tools>/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M5000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=8",
+    "-DstderrAsMessages=false",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRActualArithmeticPointHelpers06Audit.olean",
+    "FaltingsRRActualArithmeticPointHelpers06Audit.lean"
+  ],
+  "started_utc": "2026-10-23T19:24:49.012097+00:00",
+  "exit_code": 0,
+  "peak_child_rss_kib": 3424336,
+  "elapsed_seconds": 37.912,
+  "finished_utc": "2026-10-23T19:25:26.924658+00:00",
+  "log_sha256": "695edbb6e8f1b44851b1097fa0caabdb2286998f4855e068913edfef8afa0d7e",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRActualArithmeticPointHelpers06Audit.olean",
+      "sha256": "e6fbaf20eacda573639bef4bb42988ffe9c4a2ed942133ec0ca9e9914990f82a",
+      "bytes": 40264
+    }
+  ]
+}

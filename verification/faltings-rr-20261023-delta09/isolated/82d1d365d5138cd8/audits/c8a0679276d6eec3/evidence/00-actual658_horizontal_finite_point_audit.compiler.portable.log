@@ -1,0 +1,69 @@
+FINITE_POINT AUDIT TYPE BEGIN ArithCoh.Faltings.RiemannRochConstruction.originalRRFiniteModelPointH0
+FINITE_POINT AUDIT TYPE RETURNED ArithCoh.Faltings.RiemannRochConstruction.originalRRFiniteModelPointH0
+FINITE_POINT AUDIT AXIOMS BEGIN ArithCoh.Faltings.RiemannRochConstruction.originalRRFiniteModelPointH0
+FINITE_POINT AUDIT AXIOMS RETURNED ArithCoh.Faltings.RiemannRochConstruction.originalRRFiniteModelPointH0
+FINITE_POINT AUDIT TYPE BEGIN ArithCoh.Faltings.RiemannRochConstruction.originalRRFiniteModelPointH1
+FINITE_POINT AUDIT TYPE RETURNED ArithCoh.Faltings.RiemannRochConstruction.originalRRFiniteModelPointH1
+FINITE_POINT AUDIT AXIOMS BEGIN ArithCoh.Faltings.RiemannRochConstruction.originalRRFiniteModelPointH1
+FINITE_POINT AUDIT AXIOMS RETURNED ArithCoh.Faltings.RiemannRochConstruction.originalRRFiniteModelPointH1
+FINITE_POINT AUDIT TYPE BEGIN ArithCoh.Faltings.RiemannRochConstruction.originalRRFiniteModelPointH0_tmul
+FINITE_POINT AUDIT TYPE RETURNED ArithCoh.Faltings.RiemannRochConstruction.originalRRFiniteModelPointH0_tmul
+FINITE_POINT AUDIT AXIOMS BEGIN ArithCoh.Faltings.RiemannRochConstruction.originalRRFiniteModelPointH0_tmul
+FINITE_POINT AUDIT AXIOMS RETURNED ArithCoh.Faltings.RiemannRochConstruction.originalRRFiniteModelPointH0_tmul
+FINITE_POINT AUDIT TYPE BEGIN ArithCoh.Faltings.RiemannRochConstruction.originalRRFiniteModelPointH1_mk_tmul
+FINITE_POINT AUDIT TYPE RETURNED ArithCoh.Faltings.RiemannRochConstruction.originalRRFiniteModelPointH1_mk_tmul
+FINITE_POINT AUDIT AXIOMS BEGIN ArithCoh.Faltings.RiemannRochConstruction.originalRRFiniteModelPointH1_mk_tmul
+FINITE_POINT AUDIT AXIOMS RETURNED ArithCoh.Faltings.RiemannRochConstruction.originalRRFiniteModelPointH1_mk_tmul
+@ArithCoh.Faltings.RiemannRochConstruction.originalRRFiniteModelPointH0 : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (L : C.X.Modules) →
+          ArithCoh.RelativeCanonical.LocallyRankOne L →
+            (M :
+                ArithCoh.FiniteProjectiveModel (NumberField.RingOfIntegers K)
+                  (ArithCoh.SerreLambda.commonCechTruncation C L)) →
+              (σ : K →+* ℂ) →
+                ↥(ArithCoh.TwoTermH0 (LinearMap.baseChange ℂ (LinearMap.baseChange K M.d))) ≃ₗ[ℂ]
+                  ArithCoh.Curves.HR (ArithCoh.Curves.baseHom (ArithCoh.Archimedean.complexFibreMap C σ))
+                    (ArithCoh.Archimedean.complexLine C σ L) 0
+ArithCoh.Faltings.RiemannRochConstruction.originalRRFiniteModelPointH0: [propext, Quot.sound, Classical.choice]
+@ArithCoh.Faltings.RiemannRochConstruction.originalRRFiniteModelPointH1 : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (L : C.X.Modules) →
+          ArithCoh.RelativeCanonical.LocallyRankOne L →
+            (M :
+                ArithCoh.FiniteProjectiveModel (NumberField.RingOfIntegers K)
+                  (ArithCoh.SerreLambda.commonCechTruncation C L)) →
+              (σ : K →+* ℂ) →
+                ArithCoh.TwoTermH1 (LinearMap.baseChange ℂ (LinearMap.baseChange K M.d)) ≃ₗ[ℂ]
+                  ArithCoh.Curves.HR (ArithCoh.Curves.baseHom (ArithCoh.Archimedean.complexFibreMap C σ))
+                    (ArithCoh.Archimedean.complexLine C σ L) 1
+ArithCoh.Faltings.RiemannRochConstruction.originalRRFiniteModelPointH1: [propext, Quot.sound, Classical.choice]
+@ArithCoh.Faltings.RiemannRochConstruction.originalRRFiniteModelPointH0_tmul : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (L : C.X.Modules)
+  (hL : ArithCoh.RelativeCanonical.LocallyRankOne L)
+  (M : ArithCoh.FiniteProjectiveModel (NumberField.RingOfIntegers K) (ArithCoh.SerreLambda.commonCechTruncation C L))
+  (σ : K →+* ℂ) (z : ℂ) (a : K) (x : ↥(ArithCoh.TwoTermH0 M.d)),
+  (ArithCoh.Faltings.RiemannRochConstruction.originalRRFiniteModelPointH0 C L hL M σ)
+      ((ArithCoh.Faltings.RiemannRochConstruction.originalFiniteH0BaseChange (LinearMap.baseChange K M.d))
+        (z ⊗ₜ[K]
+          (ArithCoh.Faltings.RiemannRochConstruction.originalFiniteH0BaseChange M.d)
+            (a ⊗ₜ[NumberField.RingOfIntegers K] x))) =
+    (ArithCoh.Faltings.RiemannRochConstruction.arithmeticPointH0 C σ L hL)
+      ((σ a * z) ⊗ₜ[NumberField.RingOfIntegers K]
+        (ArithCoh.Faltings.RiemannRochConstruction.actualCanonicalModelH0 C M) x)
+ArithCoh.Faltings.RiemannRochConstruction.originalRRFiniteModelPointH0_tmul: [propext, Quot.sound, Classical.choice]
+@ArithCoh.Faltings.RiemannRochConstruction.originalRRFiniteModelPointH1_mk_tmul : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (L : C.X.Modules)
+  (hL : ArithCoh.RelativeCanonical.LocallyRankOne L)
+  (M : ArithCoh.FiniteProjectiveModel (NumberField.RingOfIntegers K) (ArithCoh.SerreLambda.commonCechTruncation C L))
+  (σ : K →+* ℂ) (z : ℂ) (a : K) (x : M.P1),
+  (ArithCoh.Faltings.RiemannRochConstruction.originalRRFiniteModelPointH1 C L hL M σ)
+      (Submodule.Quotient.mk (z ⊗ₜ[K] (a ⊗ₜ[NumberField.RingOfIntegers K] x))) =
+    (ArithCoh.Faltings.RiemannRochConstruction.arithmeticPointH1 C σ L hL)
+      ((σ a * z) ⊗ₜ[NumberField.RingOfIntegers K]
+        (ArithCoh.Faltings.RiemannRochConstruction.actualCanonicalModelH1 C hL M) (Submodule.Quotient.mk x))
+ArithCoh.Faltings.RiemannRochConstruction.originalRRFiniteModelPointH1_mk_tmul: [propext, Quot.sound, Classical.choice]

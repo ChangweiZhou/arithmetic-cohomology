@@ -1,0 +1,95 @@
+{
+  "status": "ACCEPTED_SOURCE",
+  "module": "FaltingsRRHorizontalRetainedTransportCoreAudit",
+  "source": "<temporary-check>/faltings-horizontal-retained-transport-core01-uncompiled-20261023/source/FaltingsRRHorizontalRetainedTransportCoreAudit.lean",
+  "source_sha256": "7b7ee903913228c53d5c194016c77304776935f970fad751c8f701dd98a804f0",
+  "source_root": "<temporary-check>/faltings-horizontal-retained-transport-core01-uncompiled-20261023/source",
+  "environment": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/environment.json",
+  "environment_sha256": "e6ff1b8dafd6a50ad3d5e730f853f2a9055bb183aeafa5f8d4b2951a44435b54",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRHorizontalRetainedTransportCoreAudit.olean",
+  "imports": [
+    {
+      "module": "FaltingsRROriginalRetainedTransportCore",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRROriginalRetainedTransportCore.olean",
+      "sha256": "520291efc04bab06dd0549dbff5b955206286be55fb160fca1c80c2b678bbc43",
+      "source": "<temporary-check>/faltings-horizontal-retained-transport-api02-uncompiled-20261023/source/FaltingsRROriginalRetainedTransportCore.lean",
+      "source_sha256": "88ddebc93a17ced90bfd0897484210ebd09d879e39b8f29f493221b7af1c874c",
+      "job": "<temporary-check>/faltings-horizontal-retained-transport-api02-uncompiled-20261023/01-CORE_JOB.json",
+      "job_sha256": "cb0291cbf6f9caaee8d3d839da8803d38869e36e0fcc5afce2fc73f286aeb8db",
+      "binding": "EXACT_PENDING_MEASURED_REPAIR_NOT_ACCEPTED",
+      "binding_receipt": "<temporary-check>/faltings-whole-rr-source-assembly01-20261022/kernel-validation/actual719_horizontal_retained_transport_api/receipt.json",
+      "binding_receipt_sha256": "d27ba412a3495560e8d230a052e596309315d4d430a25eb8ce92c23e3d1a7eac",
+      "binding_source_sha256": "88ddebc93a17ced90bfd0897484210ebd09d879e39b8f29f493221b7af1c874c"
+    }
+  ],
+  "pending_direct_dependencies": [
+    {
+      "module": "FaltingsRROriginalRetainedTransportCore",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRROriginalRetainedTransportCore.olean",
+      "sha256": null,
+      "source": "<temporary-check>/faltings-horizontal-retained-transport-api02-uncompiled-20261023/source/FaltingsRROriginalRetainedTransportCore.lean",
+      "source_sha256": "88ddebc93a17ced90bfd0897484210ebd09d879e39b8f29f493221b7af1c874c",
+      "job": "<temporary-check>/faltings-horizontal-retained-transport-api02-uncompiled-20261023/01-CORE_JOB.json",
+      "job_sha256": "cb0291cbf6f9caaee8d3d839da8803d38869e36e0fcc5afce2fc73f286aeb8db",
+      "binding": "EXACT_PENDING_MEASURED_REPAIR_NOT_ACCEPTED"
+    }
+  ],
+  "all_direct_imports_accepted": false,
+  "required_audits": [
+    "_private.FaltingsRROriginalRetainedTransportCore.0.ArithCoh.Faltings.RiemannRochConstruction.retainedTopTransport_trans",
+    "_private.FaltingsRROriginalRetainedTransportCore.0.ArithCoh.Faltings.RiemannRochConstruction.retainedCohomologyTransport_trans",
+    "ArithCoh.Faltings.RiemannRochConstruction.arithmeticOriginalKernelPointLambdaEquiv"
+  ],
+  "audit_policy": "MANDATORY_FULL_TYPE_AND_FATAL_TRANSITIVE_STANDARD_ONLY; allow propext, Classical.choice, Quot.sound only",
+  "execution_gate": "AFTER_EXACT_PRIMARY_ACCEPTANCE_AND_HASH_REBIND",
+  "predecessor_job": "<temporary-check>/faltings-horizontal-retained-transport-core01-uncompiled-20261023/02-CORE_AUDIT_JOB.json",
+  "predecessor_job_sha256": "caebeb8d883f2bafb2a45e23a07b942b67a1ed5d3758e9255e2bb5b7f9c61690",
+  "transitive_source_provenance_exceptions": [
+    {
+      "module": "FaltingsRiemannRochBaseChange",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRiemannRochBaseChange.olean",
+      "sha256": "a43203b5f92b428bc7e0121c5343d599130e6d1b974329320c83033998ce4e3e",
+      "source": null,
+      "source_sha256": "2f12c7f5f409bfd83b9f1f12a7314e6d586ee374b414b0a31e886e2a3655de4a",
+      "receipt": "<checked-workspace>/rr-actual-construction01/logs/basechange14/receipt.json",
+      "receipt_sha256": "44ec816338eb446e453c257537b09735a5ec1b0f82eab5b73b0dfe7d99e3af31",
+      "source_provenance_exception": "Historical artifact is bound to source SHA 2f12c7f5..., but matching source snapshot was not recovered by existing searches. Do not pair it with current root or isolated prefix sources. No new search was attempted.",
+      "status": "EXISTING_ACCEPTED_OPAQUE_ARTIFACT_HISTORICAL_SOURCE_UNAVAILABLE"
+    }
+  ],
+  "historical_provenance_note": "Retain accepted BaseChange14 artifact and its unavailable matching historical-source snapshot exception. No source substitution or new library family.",
+  "direct_source_imports_verified": [
+    "FaltingsRROriginalRetainedTransportCore"
+  ],
+  "execution_import_binding_status": "ALL_DIRECT_ARTIFACT_HASHES_VERIFIED",
+  "preparation_metadata_role": "Frozen source-plan fields such as pending_direct_dependencies and source_only_not_kernel_acceptance describe preparation; terminal receipt status supplies actual outcome.",
+  "command": [
+    "<system-tools>/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M5000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=8",
+    "-DstderrAsMessages=false",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRHorizontalRetainedTransportCoreAudit.olean",
+    "FaltingsRRHorizontalRetainedTransportCoreAudit.lean"
+  ],
+  "started_utc": "2026-10-23T19:50:52.972067+00:00",
+  "exit_code": 0,
+  "peak_child_rss_kib": 3442032,
+  "elapsed_seconds": 28.779,
+  "finished_utc": "2026-10-23T19:51:21.750931+00:00",
+  "log_sha256": "4a3bb0c2e2352d5e04d369703c75d7cc021dc2a973d1db1d0611ae1809a8cbc6",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRHorizontalRetainedTransportCoreAudit.olean",
+      "sha256": "e34c16a12e02123750cc7c3207771e72208ce45ace0224ebdbdaf34ae87f6ad0",
+      "bytes": 40560
+    }
+  ]
+}

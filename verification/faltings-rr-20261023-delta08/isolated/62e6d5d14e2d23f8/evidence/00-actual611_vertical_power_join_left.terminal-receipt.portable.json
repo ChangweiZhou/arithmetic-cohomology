@@ -1,0 +1,96 @@
+{
+  "order": 95,
+  "status": "ACCEPTED_SOURCE",
+  "module": "FaltingsRRVerticalPowerSuccessorLeftPointwise",
+  "source": "<temporary-check>/faltings-vertical-power-join-delimiter124-uncompiled-20261023/source/FaltingsRRVerticalPowerSuccessorLeftPointwise.lean",
+  "source_sha256": "62e6d5d14e2d23f87867618a85bed48969025db1e64d907e26774d78e518387f",
+  "source_root": "<temporary-check>/faltings-vertical-power-join-delimiter124-uncompiled-20261023/source",
+  "environment": "<temporary-check>/faltings-vertical-power-join-delimiter124-uncompiled-20261023/environment.json",
+  "environment_sha256": "3bbe2af71a79c14adc7be891d68c75e8c852f65d80955b586c0f46336be1f48c",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRVerticalPowerSuccessorLeftPointwise.olean",
+  "imports": [
+    {
+      "module": "FaltingsRRVerticalPowerSuccessorOuterPointwise",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRVerticalPowerSuccessorOuterPointwise.olean",
+      "sha256": "0d2e46256c27ade103182cc37de16cbfd60f58c4d813b15c7fd50bef08a5192b",
+      "source": "<temporary-check>/faltings-vertical-power-outer-lift121-uncompiled-20261023/source/FaltingsRRVerticalPowerSuccessorOuterPointwise.lean",
+      "source_sha256": "2df71d710b9e00e448682d0dae0b5e8b8e3d1275c9b96d62c7e08d6c7d1a7614",
+      "receipt": "<temporary-check>/faltings-whole-rr-source-assembly01-20261022/kernel-validation/actual604_vertical_power_outer_cache/receipt.json",
+      "receipt_sha256": "9052d2cb10d4e928024aab575d25286b8581caddc77c314af5a8ec9002bfca8c"
+    },
+    {
+      "module": "FaltingsRRVerticalPowerSuccessorLeftTailPointwise",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRVerticalPowerSuccessorLeftTailPointwise.olean",
+      "sha256": "37631420c18ff4ec6d6e784daf1f83c19775222917482d8de4f4b6984f26bd2d",
+      "source": "<temporary-check>/faltings-vertical-power-join-delimiter124-uncompiled-20261023/source/FaltingsRRVerticalPowerSuccessorLeftTailPointwise.lean",
+      "source_sha256": "3b00d77333c134c818205983f781f9701d4e6d9341b26aa13ecb551142b536e8",
+      "job": "<temporary-check>/faltings-vertical-power-join-delimiter124-uncompiled-20261023/01-FaltingsRRVerticalPowerSuccessorLeftTailPointwise.JOB.json",
+      "job_sha256": "d415fb016402692c6a3a3d15594e7570c4f79f965ae8bd62e91903ba58976661",
+      "status": "PENDING_EXACT_OPAQUE_WHOLE_SOURCE_ACCEPTANCE",
+      "binding_receipt": "<temporary-check>/faltings-whole-rr-source-assembly01-20261022/kernel-validation/actual610_vertical_power_join_middle_rank/receipt.json",
+      "binding_receipt_sha256": "7077a8582a423abe96aea1188a49193dc3fbd95e0b9770dfa36b1cc50feb0984",
+      "binding_source_sha256": "3b00d77333c134c818205983f781f9701d4e6d9341b26aa13ecb551142b536e8"
+    }
+  ],
+  "pending_direct_dependencies": [
+    {
+      "module": "FaltingsRRVerticalPowerSuccessorLeftTailPointwise",
+      "job": "<temporary-check>/faltings-vertical-power-join-delimiter124-uncompiled-20261023/01-FaltingsRRVerticalPowerSuccessorLeftTailPointwise.JOB.json",
+      "job_sha256": "d415fb016402692c6a3a3d15594e7570c4f79f965ae8bd62e91903ba58976661",
+      "source_sha256": "3b00d77333c134c818205983f781f9701d4e6d9341b26aa13ecb551142b536e8"
+    }
+  ],
+  "all_direct_imports_accepted": false,
+  "execution_gate": "CENTRAL_SOLE_COMPILER_AFTER_EXACT_PARENT_OPAQUE_RECEIPTS",
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualRRVerticalPowerHaarChi_succ",
+  "reason": "Parser-only609 correction: explicit comma separates the two exact existing opaque theorem applications; same Eq.trans/symmetry and all gates.",
+  "required_audits": [
+    "verticalPowerSuccessor_left_pointwise_value",
+    "verticalPowerSuccessor_left_pointwise",
+    "OPAQUE_INPUT_CONSTANT_HEADS",
+    "SAFE_INTERNAL_VALUE",
+    "EXACT_COPIED_TYPE_CONSTANT_VALUE",
+    "KERNEL_THEOREM_CONSTANT_KIND"
+  ],
+  "source_only_not_kernel_acceptance": true,
+  "opaque_theorem_required": true,
+  "consumer_must_use": "verticalPowerSuccessor_left_pointwise",
+  "finite_join_id": "A3b",
+  "predecessor_job": "<temporary-check>/faltings-vertical-power-opaque-joins123-uncompiled-20261023/02-FaltingsRRVerticalPowerSuccessorLeftPointwise.JOB.json",
+  "predecessor_job_sha256": "efe80b50793a1aec4b74ff8b185449225acb7f8d423e420d058efabe3b0eb21d",
+  "direct_source_imports_verified": [
+    "FaltingsRRVerticalPowerSuccessorOuterPointwise",
+    "FaltingsRRVerticalPowerSuccessorLeftTailPointwise"
+  ],
+  "execution_import_binding_status": "ALL_DIRECT_ARTIFACT_HASHES_VERIFIED",
+  "preparation_metadata_role": "Frozen source-plan fields such as pending_direct_dependencies and source_only_not_kernel_acceptance describe preparation; terminal receipt status supplies actual outcome.",
+  "command": [
+    "<system-tools>/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M5000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=8",
+    "-DstderrAsMessages=false",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRVerticalPowerSuccessorLeftPointwise.olean",
+    "FaltingsRRVerticalPowerSuccessorLeftPointwise.lean"
+  ],
+  "started_utc": "2026-10-23T16:06:27.347689+00:00",
+  "exit_code": 0,
+  "peak_child_rss_kib": 3090660,
+  "elapsed_seconds": 71.177,
+  "finished_utc": "2026-10-23T16:07:38.524635+00:00",
+  "log_sha256": "607986a4b8c1fb6720d589fd8e27e00198df0b8e0b4fb55ba02c125d57b24a87",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRVerticalPowerSuccessorLeftPointwise.olean",
+      "sha256": "f1cad2cf1e71d0993a93c40b225c273243c615ce71c28dc46c0bdffd9ecf869c",
+      "bytes": 1458856
+    }
+  ]
+}

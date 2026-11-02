@@ -1,0 +1,80 @@
+{
+  "status": "ACCEPTED_SOURCE",
+  "module": "FaltingsRRHorizontalQuasicoherentCechAudit",
+  "source": "<temporary-check>/faltings-horizontal-quasicoherent-current01-metadata-only-20261023/source/FaltingsRRHorizontalQuasicoherentCechAudit.lean",
+  "source_sha256": "f2b0cda1e103a8bc908afc7471e2a8cb6e1928700a6f48c2b60f5b0e0ca1ebbc",
+  "source_root": "<temporary-check>/faltings-horizontal-quasicoherent-current01-metadata-only-20261023/source",
+  "environment": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/environment.json",
+  "environment_sha256": "e6ff1b8dafd6a50ad3d5e730f853f2a9055bb183aeafa5f8d4b2951a44435b54",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRHorizontalQuasicoherentCechAudit.olean",
+  "imports": [
+    {
+      "module": "RequestProject.ProjectiveFiniteness.QuasicoherentCech",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/ProjectiveFiniteness/QuasicoherentCech.olean",
+      "sha256": "1160f7c4a4bb034e33bc274d7a2af2e4b0beeeeca61081042b5effddd97777ae",
+      "source": "<temporary-check>/faltings-horizontal-arithmetic-row-module-audits03-uncompiled-20261023/source/RequestProject/ProjectiveFiniteness/QuasicoherentCech.lean",
+      "source_sha256": "10afe30ce39ee280e28f492eb3cf25039772cc17c2aef15dcc8f54b0a306859d",
+      "job": "<temporary-check>/faltings-horizontal-quasicoherent-current01-metadata-only-20261023/01-PRIMARY_JOB.json",
+      "job_sha256": "d1f01ca6f6391b969fd84254b40c485247fb63706c0a97455dd63f99cec9efa0",
+      "binding_receipt": "<temporary-check>/faltings-whole-rr-source-assembly01-20261022/kernel-validation/actual661_horizontal_quasicoherent_cech/receipt.json",
+      "binding_receipt_sha256": "e360fd9ac452da727c0a29f5f48dc398b6c8d618ab33a5c9a4f39e0ce5b24721",
+      "binding_source_sha256": "10afe30ce39ee280e28f492eb3cf25039772cc17c2aef15dcc8f54b0a306859d"
+    }
+  ],
+  "pending_direct_dependencies": [
+    {
+      "module": "RequestProject.ProjectiveFiniteness.QuasicoherentCech",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/ProjectiveFiniteness/QuasicoherentCech.olean",
+      "sha256": null,
+      "source": "<temporary-check>/faltings-horizontal-arithmetic-row-module-audits03-uncompiled-20261023/source/RequestProject/ProjectiveFiniteness/QuasicoherentCech.lean",
+      "source_sha256": "10afe30ce39ee280e28f492eb3cf25039772cc17c2aef15dcc8f54b0a306859d",
+      "job": "<temporary-check>/faltings-horizontal-quasicoherent-current01-metadata-only-20261023/01-PRIMARY_JOB.json",
+      "job_sha256": "d1f01ca6f6391b969fd84254b40c485247fb63706c0a97455dd63f99cec9efa0"
+    }
+  ],
+  "all_direct_imports_accepted": false,
+  "required_audits": [
+    "ArithCoh.ProjectiveFiniteness.projectiveCechClass",
+    "ArithCoh.ProjectiveFiniteness.projective_localizesOn_stdInter",
+    "ArithCoh.ProjectiveFiniteness.projective_Hq_stdInter_subsingleton",
+    "ArithCoh.ProjectiveFiniteness.projective_acyclic",
+    "ArithCoh.ProjectiveFiniteness.projective_cechClass_surjective",
+    "ArithCoh.ProjectiveFiniteness.projective_cechClass_eq_zero_iff",
+    "ArithCoh.ProjectiveFiniteness.projective_Hsucc_subsingleton_of_exactAt"
+  ],
+  "execution_gate": "AFTER_EXACT_PRIMARY_ACCEPTANCE_AND_HASH_REBIND",
+  "direct_source_imports_verified": [
+    "RequestProject.ProjectiveFiniteness.QuasicoherentCech"
+  ],
+  "execution_import_binding_status": "ALL_DIRECT_ARTIFACT_HASHES_VERIFIED",
+  "preparation_metadata_role": "Frozen source-plan fields such as pending_direct_dependencies and source_only_not_kernel_acceptance describe preparation; terminal receipt status supplies actual outcome.",
+  "command": [
+    "<system-tools>/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M5000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=8",
+    "-DstderrAsMessages=false",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRHorizontalQuasicoherentCechAudit.olean",
+    "FaltingsRRHorizontalQuasicoherentCechAudit.lean"
+  ],
+  "started_utc": "2026-10-23T18:20:21.589785+00:00",
+  "exit_code": 0,
+  "peak_child_rss_kib": 3468980,
+  "elapsed_seconds": 13.323,
+  "finished_utc": "2026-10-23T18:20:34.913418+00:00",
+  "log_sha256": "4f7fb9414595471ba61c2f5ec78f5df54ccd45a2ea1895638b2de9c445c31b52",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRHorizontalQuasicoherentCechAudit.olean",
+      "sha256": "f0462c2df802b2853829a6d18ec776d6e5b430fa6d8d7d3f011b4ca7fe842db4",
+      "bytes": 39512
+    }
+  ]
+}

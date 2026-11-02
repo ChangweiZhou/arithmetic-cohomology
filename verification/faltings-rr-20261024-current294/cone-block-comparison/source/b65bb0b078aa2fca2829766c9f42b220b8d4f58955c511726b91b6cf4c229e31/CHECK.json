@@ -1,0 +1,66 @@
+{
+  "module": "FaltingsOriginalConeBlock",
+  "run": "current231_originalconeblock",
+  "status": "ORDINARY_KERNEL_CHECKED_EXACT_RECEIPT_SOURCE",
+  "source_scope": "Exact cone block and cone comparison source chain; separate block audit232 and mandatory 45-name cone-comparison audit240.",
+  "compiled_original_source_sha256": "b65bb0b078aa2fca2829766c9f42b220b8d4f58955c511726b91b6cf4c229e31",
+  "comment_clean_source_evidence_path": "verification/faltings-rr-20261024-current294/cone-block-comparison/evidence/current231_originalconeblock/source/FaltingsOriginalConeBlock.lean",
+  "original_source_reconstruction_diff": null,
+  "published_source_sha256": "b65bb0b078aa2fca2829766c9f42b220b8d4f58955c511726b91b6cf4c229e31",
+  "published_source_path": "verification/faltings-rr-20261024-current294/cone-block-comparison/source/b65bb0b078aa2fca2829766c9f42b220b8d4f58955c511726b91b6cf4c229e31/FaltingsOriginalConeBlock.lean",
+  "receipt_path": "verification/faltings-rr-20261024-current294/cone-block-comparison/evidence/current231_originalconeblock/receipt.json",
+  "receipt_sha256": "4c1338ac076e45793423e6a9082bdf0292aa357ddd04ac1f6367c5b6837d63b6",
+  "log_index_path": "verification/faltings-rr-20261024-current294/cone-block-comparison/evidence/current231_originalconeblock/LOG_EXTRACTS.json",
+  "environment_path": "verification/faltings-rr-20261024-current294/environment/9ee7ed53acb25ea661c94124f00a3335a33d2334c294ded06add52a04680110a.json",
+  "artifact_sha256_not_included": "0b0019567897902aaff763556672af1f56d84ae5712be0d177196c71d43800c3",
+  "required_group_audits": [
+    "current232_coneblockaudit",
+    "current240_actualconecomparisonaudit"
+  ],
+  "exact_importing_audit_linkages": [
+    {
+      "audit_run": "current232_coneblockaudit",
+      "named_result_count": 8,
+      "audit_summary_path": "verification/faltings-rr-20261024-current294/cone-block-comparison/audits/current232-NAMED_AXIOM_AUDIT.json",
+      "exact_artifact_dependency_path": [
+        {
+          "consumer_run": "current232",
+          "module": "FaltingsOriginalConeBlock",
+          "artifact_sha256": "0b0019567897902aaff763556672af1f56d84ae5712be0d177196c71d43800c3"
+        }
+      ],
+      "scope": "This proves the importing audit used this artifact, not that every declaration in this module was individually named by the audit."
+    },
+    {
+      "audit_run": "current240_actualconecomparisonaudit",
+      "named_result_count": 45,
+      "audit_summary_path": "verification/faltings-rr-20261024-current294/cone-block-comparison/audits/current240-NAMED_AXIOM_AUDIT.json",
+      "exact_artifact_dependency_path": [
+        {
+          "consumer_run": "current240",
+          "module": "FaltingsRRActualConeHarmonicSection",
+          "artifact_sha256": "5e4abc737bbc8bc2a31268f51b74648b8b217c5516cce6b82052d2430b2668b3"
+        },
+        {
+          "consumer_run": "current235",
+          "module": "FaltingsOriginalConeBlock",
+          "artifact_sha256": "0b0019567897902aaff763556672af1f56d84ae5712be0d177196c71d43800c3"
+        }
+      ],
+      "scope": "This proves the importing audit used this artifact, not that every declaration in this module was individually named by the audit."
+    }
+  ],
+  "no_whole_owner_or_project_acceptance_inferred": true,
+  "comment_only_cleanup": {
+    "changed": false,
+    "removed_exact_status_strings": [],
+    "comment_erased_byte_stream_identical": true,
+    "comment_erased_sha256": "721054aba4b1022ca1edfc3597b9b48582bfc8b58b196d2b2fc27a1ff1d87391",
+    "proof_tokens_changed": false,
+    "diff_path": null,
+    "cleaned_bytes_recompiled": null,
+    "published_source_is_exact_compiled_bytes": true
+  },
+  "original_receipt_sha256": "7739ddcba0bb65448a907ee30ee865b6385d117f56a8eb669f875557febc9bf7",
+  "receipt_representation": "PORTABLE_SUMMARY_NOT_RAW_ORIGINAL"
+}

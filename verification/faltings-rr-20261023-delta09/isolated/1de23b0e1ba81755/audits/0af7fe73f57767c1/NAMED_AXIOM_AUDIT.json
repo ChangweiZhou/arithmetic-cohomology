@@ -1,0 +1,64 @@
+{
+  "schema": "exact-named-axiom-audit-v1",
+  "source_role": "audit",
+  "verified_source_path": "verification/faltings-rr-20261023-delta09/isolated/1de23b0e1ba81755/audits/0af7fe73f57767c1/FaltingsRRHorizontalSmartTruncationConnectingAudit.lean",
+  "verified_source_sha256": "0af7fe73f57767c1331742b1247c20aea44cd01b72d190c9fd2be3b58206f6f6",
+  "published_source_sha256": "0af7fe73f57767c1331742b1247c20aea44cd01b72d190c9fd2be3b58206f6f6",
+  "status": "PRINTED_NAMED_AUDIT_RESULTS_VERIFIED_STANDARD_ONLY",
+  "named_results": [
+    {
+      "receipt_id": "actual712_horizontal_smart_connecting_audit",
+      "receipt_role": "audit",
+      "audit_source_sha256": "0af7fe73f57767c1331742b1247c20aea44cd01b72d190c9fd2be3b58206f6f6",
+      "compiled_log_sha256": "b75a8cb8de9d364dd4f84cce264eba615429d098e5b09c32a315451aae4a72a2",
+      "declaration": "ArithCoh.Faltings.RiemannRochConstruction.originalCurveInsertion_smartConnecting_ambient",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "exact_output": "ArithCoh.Faltings.RiemannRochConstruction.originalCurveInsertion_smartConnecting_ambient: [propext,\n Quot.sound,\n Classical.choice]",
+      "output_format": "Lean.collectAxioms named output; guard permits standard axioms only."
+    },
+    {
+      "receipt_id": "actual712_horizontal_smart_connecting_audit",
+      "receipt_role": "audit",
+      "audit_source_sha256": "0af7fe73f57767c1331742b1247c20aea44cd01b72d190c9fd2be3b58206f6f6",
+      "compiled_log_sha256": "b75a8cb8de9d364dd4f84cce264eba615429d098e5b09c32a315451aae4a72a2",
+      "declaration": "ArithCoh.Faltings.RiemannRochConstruction.originalCurveInsertion_smartConnecting",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "exact_output": "ArithCoh.Faltings.RiemannRochConstruction.originalCurveInsertion_smartConnecting: [propext,\n Quot.sound,\n Classical.choice]",
+      "output_format": "Lean.collectAxioms named output; guard permits standard axioms only."
+    }
+  ],
+  "claim_limit": "Only the printed named declarations are audited. Whole-file exit zero and a no-placeholder source scan are not a blanket named/transitive axiom audit. Absence is disclosed, not converted into an audit claim.",
+  "separate_audit_relation": {
+    "primary_source_sha256": "1de23b0e1ba81755d9f23c55f89dd916e449c8c440fbff66e5f67099cd00cdda",
+    "primary_module": "FaltingsRRActualSmartTruncationConnecting",
+    "imported_primary_artifact_sha256": "6bab8e2af648bb8c1734cf6e9d56afccddd4cb4ce966775aa5d204b13f4c831f"
+  },
+  "separate_audits_attached_to_this_primary": [],
+  "required_target_audit_verification": {
+    "required_declarations": [
+      "ArithCoh.Faltings.RiemannRochConstruction.originalCurveInsertion_smartConnecting_ambient",
+      "ArithCoh.Faltings.RiemannRochConstruction.originalCurveInsertion_smartConnecting"
+    ],
+    "all_required_named_axiom_results_present": true,
+    "ordinary_kernel_checking_guard_present": true,
+    "synchronous_elaboration_required": true,
+    "full_type_command_present": true,
+    "explicit_and_universe_printing_enabled": false,
+    "fatal_transitive_standard_only_guard_present": true,
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "actual_named_result_count": 2,
+    "claim_limit": "The exact audit source and terminal log are included. Named-target full-type commands and fatal transitive standard-only guards were present in the accepted audit execution. This is not a blanket audit claim for every declaration."
+  }
+}

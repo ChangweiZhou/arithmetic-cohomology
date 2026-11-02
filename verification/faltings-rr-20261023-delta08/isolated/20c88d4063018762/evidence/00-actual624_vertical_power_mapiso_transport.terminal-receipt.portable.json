@@ -1,0 +1,66 @@
+{
+  "order": 95,
+  "status": "ACCEPTED_SOURCE",
+  "module": "FaltingsRRVerticalPowerSourceMapIsoTransport",
+  "source": "<temporary-check>/faltings-vertical-power-mapiso-transport137-uncompiled-20261023/source/FaltingsRRVerticalPowerSourceMapIsoTransport.lean",
+  "source_sha256": "20c88d406301876290374102e9cd3a6baceec37e0daa73a21b3e712ea21f1896",
+  "source_root": "<temporary-check>/faltings-vertical-power-mapiso-transport137-uncompiled-20261023/source",
+  "environment": "<temporary-check>/faltings-vertical-power-mapiso-transport137-uncompiled-20261023/environment.json",
+  "environment_sha256": "ffc5b462711f0b7abcab6151c47ed3816dcae6723c0ad155776f75b7f246bee9",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRVerticalPowerSourceMapIsoTransport.olean",
+  "imports": [
+    {
+      "module": "FaltingsRRVerticalPowerSourceTransport",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRVerticalPowerSourceTransport.olean",
+      "sha256": "f5af6008c64f999bdb015dadc24fc02ae1d431ec6a383d3ebf3fd632c78b5b15",
+      "source": "<temporary-check>/faltings-vertical-power-source-transport135-uncompiled-20261023/source/FaltingsRRVerticalPowerSourceTransport.lean",
+      "source_sha256": "a22b3ca017139d887395b8a47e3a7de4d7a6dd0046ab50c423a119395796bc1a",
+      "receipt": "<temporary-check>/faltings-whole-rr-source-assembly01-20261022/kernel-validation/actual620_vertical_power_source_transport/receipt.json",
+      "receipt_sha256": "bd09525f3e7b971df01e14913ca62e983392a7b560aceb7c2ce446d706027e75"
+    }
+  ],
+  "pending_direct_dependencies": [],
+  "all_direct_imports_accepted": true,
+  "execution_gate": "CENTRAL_SOLE_COMPILER_SINGLE_SOURCE_TRANSPORT_WITH_IMMEDIATE_ACTUAL_JOB",
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualRRVerticalPowerHaarChi_succ",
+  "reason": "Single precise extension of accepted620: transport the original source isomorphism before functor.mapIso, proved by cases on the same original sheaf equality and rfl. Immediate actual specialization is job02.",
+  "required_audits": [
+    "verticalPowerSourceMapIsoTransport_evaluation"
+  ],
+  "source_only_not_kernel_acceptance": true,
+  "no_new_final_premises": true,
+  "direct_source_imports_verified": [
+    "FaltingsRRVerticalPowerSourceTransport"
+  ],
+  "execution_import_binding_status": "ALL_DIRECT_ARTIFACT_HASHES_VERIFIED",
+  "preparation_metadata_role": "Frozen source-plan fields such as pending_direct_dependencies and source_only_not_kernel_acceptance describe preparation; terminal receipt status supplies actual outcome.",
+  "command": [
+    "<system-tools>/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M5000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=8",
+    "-DstderrAsMessages=false",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRVerticalPowerSourceMapIsoTransport.olean",
+    "FaltingsRRVerticalPowerSourceMapIsoTransport.lean"
+  ],
+  "started_utc": "2026-10-23T17:03:43.448109+00:00",
+  "exit_code": 0,
+  "peak_child_rss_kib": 3149580,
+  "elapsed_seconds": 45.42,
+  "finished_utc": "2026-10-23T17:04:28.868240+00:00",
+  "log_sha256": "07899c6435374457911ee670454f8c27af44d66c3cdacaf0a7432bcd186fb250",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRVerticalPowerSourceMapIsoTransport.olean",
+      "sha256": "f316c163bf138a80f2c15fa7e13356bb2a0ab09f3d820976f0639035bb7e0d01",
+      "bytes": 203808
+    }
+  ]
+}

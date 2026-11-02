@@ -1,0 +1,86 @@
+{
+  "status": "ACCEPTED_SOURCE",
+  "module": "RequestProject.DRR.FiniteProjectivityCore",
+  "source": "<temporary-check>/faltings-horizontal-geometric-projectivity-plain06-uncompiled-20261023/source/RequestProject/DRR/FiniteProjectivityCore.lean",
+  "source_sha256": "b89f5a5b83aab317378ffce2f8c670e33894470bfeebd5c5a7fe8aa2c97e2ef1",
+  "source_root": "<temporary-check>/faltings-horizontal-geometric-projectivity-plain06-uncompiled-20261023/source",
+  "environment": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/environment.json",
+  "environment_sha256": "e6ff1b8dafd6a50ad3d5e730f853f2a9055bb183aeafa5f8d4b2951a44435b54",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/DRR/FiniteProjectivityCore.olean",
+  "imports": [
+    {
+      "module": "Mathlib.RingTheory.Flat.EquationalCriterion",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/Mathlib/RingTheory/Flat/EquationalCriterion.olean",
+      "sha256": "099a3ffb1a1c8f8599c603458acaeaaa074d23ac04bea80b88d5b59cb661e5d3",
+      "binding": "EXISTING_DONOR_OR_LIBRARY_ARTIFACT_UNCHANGED"
+    },
+    {
+      "module": "Mathlib.RingTheory.Flat.TorsionFree",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/Mathlib/RingTheory/Flat/TorsionFree.olean",
+      "sha256": "0d83d199318e243b4e10307cba0b0392f8e8283a2881ee6947ba2c96be51d3d7",
+      "binding": "EXISTING_DONOR_OR_LIBRARY_ARTIFACT_UNCHANGED"
+    },
+    {
+      "module": "Mathlib.Algebra.Module.FinitePresentation",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/Mathlib/Algebra/Module/FinitePresentation.olean",
+      "sha256": "95d273e78c89e6d0a5cfda9cf1b3def2676de2845f3714b89b857d4159b0e90b",
+      "binding": "EXISTING_DONOR_OR_LIBRARY_ARTIFACT_UNCHANGED"
+    }
+  ],
+  "pending_direct_dependencies": [],
+  "all_direct_imports_accepted": true,
+  "required_audits": [
+    "ArithCoh.DRR.projective_of_finite_torsionFree"
+  ],
+  "audit_source": "<temporary-check>/faltings-horizontal-geometric-projectivity-plain06-uncompiled-20261023/source/FaltingsRRHorizontalFiniteProjectivityCoreAudit.lean",
+  "required_audit_source": "<temporary-check>/faltings-horizontal-geometric-projectivity-plain06-uncompiled-20261023/source/FaltingsRRHorizontalFiniteProjectivityCoreAudit.lean",
+  "audit_source_sha256": "f751534fcb858fd3cde6cc03889f76c51efd56651dd7c2a2927db8674f928ad5",
+  "source_local_resource_overrides": [],
+  "reason": "Exact original geometric declaration bodies and signatures. No Picard-class dependency, new equality premise or mathematical reconstruction.",
+  "direct_source_imports_verified": [
+    "Mathlib.RingTheory.Flat.EquationalCriterion",
+    "Mathlib.RingTheory.Flat.TorsionFree",
+    "Mathlib.Algebra.Module.FinitePresentation"
+  ],
+  "execution_import_binding_status": "ALL_DIRECT_ARTIFACT_HASHES_VERIFIED",
+  "preparation_metadata_role": "Frozen source-plan fields such as pending_direct_dependencies and source_only_not_kernel_acceptance describe preparation; terminal receipt status supplies actual outcome.",
+  "command": [
+    "<system-tools>/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M5000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=8",
+    "-DstderrAsMessages=false",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/DRR/FiniteProjectivityCore.olean",
+    "RequestProject/DRR/FiniteProjectivityCore.lean"
+  ],
+  "started_utc": "2026-10-23T18:33:26.933163+00:00",
+  "exit_code": 0,
+  "peak_child_rss_kib": 1707696,
+  "elapsed_seconds": 1.649,
+  "finished_utc": "2026-10-23T18:33:28.582669+00:00",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/DRR/FiniteProjectivityCore.olean.private",
+      "sha256": "93271eaba885815ec3019b81827db661ebc7aa572917250eb965c626aa703d15",
+      "bytes": 4936
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/DRR/FiniteProjectivityCore.olean.server",
+      "sha256": "37d51bce5a8f81c415e8e3bb1314baa73e33155bd88f93cd8da838edd67d2f8b",
+      "bytes": 2752
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/DRR/FiniteProjectivityCore.olean",
+      "sha256": "57bf6c7b009ce017eec2c128d1872c7130024b29edcc5365fe0b68d258f2b390",
+      "bytes": 44664
+    }
+  ]
+}

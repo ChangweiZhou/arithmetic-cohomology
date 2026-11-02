@@ -1,0 +1,64 @@
+{
+  "schema": "exact-named-axiom-audit-v1",
+  "source_role": "audit",
+  "verified_source_path": "verification/faltings-rr-20261023-delta09/isolated/1430af4dd91fa617/audits/22e52fd3a13ad3bc/FaltingsRRHorizontalCurveInsertionQuotientDataAudit.lean",
+  "verified_source_sha256": "22e52fd3a13ad3bc36cddc93a162bb1aeaa7fe4b596bdf8ad14db01810306a34",
+  "published_source_sha256": "22e52fd3a13ad3bc36cddc93a162bb1aeaa7fe4b596bdf8ad14db01810306a34",
+  "status": "PRINTED_NAMED_AUDIT_RESULTS_VERIFIED_STANDARD_ONLY",
+  "named_results": [
+    {
+      "receipt_id": "actual692_horizontal_curve_quotient_data_audit",
+      "receipt_role": "audit",
+      "audit_source_sha256": "22e52fd3a13ad3bc36cddc93a162bb1aeaa7fe4b596bdf8ad14db01810306a34",
+      "compiled_log_sha256": "eaf3e8e1bc1f6ec532829618a71f494eeff2bd52abe4a71c9881d671faec3045",
+      "declaration": "ArithCoh.DRR.Divisor.acyclicDeterminantData",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "exact_output": "ArithCoh.DRR.Divisor.acyclicDeterminantData: [propext, Quot.sound, Classical.choice]",
+      "output_format": "Lean.collectAxioms named output; guard permits standard axioms only."
+    },
+    {
+      "receipt_id": "actual692_horizontal_curve_quotient_data_audit",
+      "receipt_role": "audit",
+      "audit_source_sha256": "22e52fd3a13ad3bc36cddc93a162bb1aeaa7fe4b596bdf8ad14db01810306a34",
+      "compiled_log_sha256": "eaf3e8e1bc1f6ec532829618a71f494eeff2bd52abe4a71c9881d671faec3045",
+      "declaration": "ArithCoh.DRR.Divisor.curveAcyclicQuotientData",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "exact_output": "ArithCoh.DRR.Divisor.curveAcyclicQuotientData: [propext, Quot.sound, Classical.choice]",
+      "output_format": "Lean.collectAxioms named output; guard permits standard axioms only."
+    }
+  ],
+  "claim_limit": "Only the printed named declarations are audited. Whole-file exit zero and a no-placeholder source scan are not a blanket named/transitive axiom audit. Absence is disclosed, not converted into an audit claim.",
+  "separate_audit_relation": {
+    "primary_source_sha256": "1430af4dd91fa6173c0dc7e0b9e2df859f19add137fe0608b08acd332cff29ea",
+    "primary_module": "RequestProject.DRR.Divisor.CurveInsertionQuotientData",
+    "imported_primary_artifact_sha256": "bad89806f04924e6da3e4d6aa1cea02b603e68bb5c7b2338af79cbd02886a360"
+  },
+  "separate_audits_attached_to_this_primary": [],
+  "required_target_audit_verification": {
+    "required_declarations": [
+      "ArithCoh.DRR.Divisor.acyclicDeterminantData",
+      "ArithCoh.DRR.Divisor.curveAcyclicQuotientData"
+    ],
+    "all_required_named_axiom_results_present": true,
+    "ordinary_kernel_checking_guard_present": true,
+    "synchronous_elaboration_required": true,
+    "full_type_command_present": true,
+    "explicit_and_universe_printing_enabled": false,
+    "fatal_transitive_standard_only_guard_present": true,
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "actual_named_result_count": 2,
+    "claim_limit": "The exact audit source and terminal log are included. Named-target full-type commands and fatal transitive standard-only guards were present in the accepted audit execution. This is not a blanket audit claim for every declaration."
+  }
+}

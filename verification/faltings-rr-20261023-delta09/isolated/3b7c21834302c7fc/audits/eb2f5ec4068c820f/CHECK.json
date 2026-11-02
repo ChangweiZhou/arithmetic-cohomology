@@ -1,0 +1,220 @@
+{
+  "schema": "faltings-exact-compiled-original-and-comment-successor-v2",
+  "module": "FaltingsRRHorizontalInsertionGeometricCoreAudit",
+  "source_role": "audit",
+  "primary_source_path": "verification/faltings-rr-20261023-delta09/isolated/3b7c21834302c7fc/audits/eb2f5ec4068c820f/FaltingsRRHorizontalInsertionGeometricCoreAudit.lean",
+  "primary_source_sha256": "eb2f5ec4068c820ff2410bb4783936d45b055d411e27d8ca007e7fbb9154e6bb",
+  "compiled_original_source_sha256": "eb2f5ec4068c820ff2410bb4783936d45b055d411e27d8ca007e7fbb9154e6bb",
+  "source_bytes": 1254,
+  "compiled_original_source_bytes": 1254,
+  "source_bytes_unchanged": true,
+  "published_source_was_itself_compiled": true,
+  "published_source_compilation_status": "EXACT_COMPILED_SOURCE_BYTES_UNCHANGED",
+  "acceptance_scope": "separate_named_audit_of_exact_imported_primary_artifact",
+  "work_kind": "separate_named_axiom_audit",
+  "compiled_original_baseline_source_exactly_identical": false,
+  "scope_reason": "",
+  "source_token_scan": "No active sorry, admit, sorryAx or custom axiom declaration outside comments/literals. Every included accepted log is free of sorryAx, compiler errors and error-recovery markers.",
+  "validation_scope": "Complete exact original file compiled individually with Lean 4.28.0 in its recorded import graph. This packet is a set of versioned checked snapshots, not a single jointly rebuilt library or final RR theorem.",
+  "checks": [
+    {
+      "evidence_role": "terminal_whole_file_execution",
+      "receipt_role": "audit",
+      "receipt_id": "actual671_horizontal_insertion_geometric_audit",
+      "receipt_status": "ACCEPTED_SOURCE",
+      "exit_code": 0,
+      "started_utc": "2026-10-23T18:33:05.820615+00:00",
+      "finished_utc": "2026-10-23T18:33:19.954263+00:00",
+      "elapsed_seconds": 14.133,
+      "verified_source_path": "verification/faltings-rr-20261023-delta09/isolated/3b7c21834302c7fc/audits/eb2f5ec4068c820f/FaltingsRRHorizontalInsertionGeometricCoreAudit.lean",
+      "verified_source_sha256": "eb2f5ec4068c820ff2410bb4783936d45b055d411e27d8ca007e7fbb9154e6bb",
+      "verified_source_path_relation": "Published path is the exact compiled source.",
+      "published_source_sha256": "eb2f5ec4068c820ff2410bb4783936d45b055d411e27d8ca007e7fbb9154e6bb",
+      "compiled_original_matches_receipt": true,
+      "published_bytes_match_receipt": true,
+      "receipt_path": "verification/faltings-rr-20261023-delta09/isolated/3b7c21834302c7fc/audits/eb2f5ec4068c820f/evidence/00-actual671_horizontal_insertion_geometric_audit.terminal-receipt.portable.json",
+      "raw_receipt_sha256": "4681851039aec05a6d598284dd5b072e8ce08827a5bcb6bf5f48a2e60beed776",
+      "portable_receipt_sha256": "2d1ecf4da089717215e6d921b4ee48f7e1b3ad7d61c6be6716653267867a6f14",
+      "compiler_log_path": "verification/faltings-rr-20261023-delta09/isolated/3b7c21834302c7fc/audits/eb2f5ec4068c820f/evidence/00-actual671_horizontal_insertion_geometric_audit.compiler.portable.log",
+      "raw_compiler_log_sha256": "6b7ba9ef26c8c2406b5e78f4a53989b9747aed8f610ea987ba0b4d20757f93a0",
+      "portable_compiler_log_sha256": "6b7ba9ef26c8c2406b5e78f4a53989b9747aed8f610ea987ba0b4d20757f93a0",
+      "portability_transform": "Only internal path prefixes are replaced by descriptive source/workspace identifiers in public evidence. Raw evidence is retained locally with the original hashes.",
+      "recorded_outputs_not_uploaded": [
+        {
+          "sha256": "b80b2ff1864f82b5cd723f2f91c4175cb72ffc7f51c6053cbbbbb10306c2ab27",
+          "bytes": 39232
+        }
+      ],
+      "recorded_import_bindings": [
+        {
+          "module": "RequestProject.DRR.Divisor.InsertionGeometricCore",
+          "artifact_sha256": "65e452f6fbcbc0432d9a358f403ee93a8f1aa9d8e72545c3f481b096e9986c98",
+          "source_sha256": "3b7c21834302c7fc80eaa3a27361a0c120b7170459f7b9b5a68a1c6ef84a0bca",
+          "receipt_id": "actual670_horizontal_insertion_geometric_plain",
+          "binding": null
+        }
+      ],
+      "named_axiom_results": [
+        {
+          "declaration": "ArithCoh.DRR.Divisor.insertionSequence_shortExact",
+          "axioms": [
+            "propext",
+            "Quot.sound",
+            "Classical.choice"
+          ],
+          "exact_output": "ArithCoh.DRR.Divisor.insertionSequence_shortExact: [propext, Quot.sound, Classical.choice]",
+          "output_format": "Lean.collectAxioms named output; guard permits standard axioms only."
+        },
+        {
+          "declaration": "ArithCoh.DRR.Divisor.abelianInsertionSequence_shortExact",
+          "axioms": [
+            "propext",
+            "Quot.sound",
+            "Classical.choice"
+          ],
+          "exact_output": "ArithCoh.DRR.Divisor.abelianInsertionSequence_shortExact: [propext, Quot.sound, Classical.choice]",
+          "output_format": "Lean.collectAxioms named output; guard permits standard axioms only."
+        },
+        {
+          "declaration": "ArithCoh.DRR.Divisor.restrictQuot_linearEquiv",
+          "axioms": [
+            "propext",
+            "Quot.sound",
+            "Classical.choice"
+          ],
+          "exact_output": "ArithCoh.DRR.Divisor.restrictQuot_linearEquiv: [propext, Quot.sound, Classical.choice]",
+          "output_format": "Lean.collectAxioms named output; guard permits standard axioms only."
+        },
+        {
+          "declaration": "ArithCoh.DRR.Divisor.restrictQuot_H_subsingleton",
+          "axioms": [
+            "propext",
+            "Quot.sound",
+            "Classical.choice"
+          ],
+          "exact_output": "ArithCoh.DRR.Divisor.restrictQuot_H_subsingleton: [propext, Quot.sound, Classical.choice]",
+          "output_format": "Lean.collectAxioms named output; guard permits standard axioms only."
+        },
+        {
+          "declaration": "ArithCoh.DRR.Divisor.module_finite_of_subsingleton",
+          "axioms": [
+            "propext",
+            "Quot.sound",
+            "Classical.choice"
+          ],
+          "exact_output": "ArithCoh.DRR.Divisor.module_finite_of_subsingleton: [propext, Quot.sound, Classical.choice]",
+          "output_format": "Lean.collectAxioms named output; guard permits standard axioms only."
+        },
+        {
+          "declaration": "ArithCoh.DRR.Divisor.RelEffCartierDivisor.restrict_isQuasicoherent",
+          "axioms": [
+            "propext",
+            "Quot.sound",
+            "Classical.choice"
+          ],
+          "exact_output": "ArithCoh.DRR.Divisor.RelEffCartierDivisor.restrict_isQuasicoherent: [propext, Quot.sound, Classical.choice]",
+          "output_format": "Lean.collectAxioms named output; guard permits standard axioms only."
+        },
+        {
+          "declaration": "ArithCoh.DRR.Divisor.RelEffCartierDivisor.restrictQuot_H_subsingleton",
+          "axioms": [
+            "propext",
+            "Quot.sound",
+            "Classical.choice"
+          ],
+          "exact_output": "ArithCoh.DRR.Divisor.RelEffCartierDivisor.restrictQuot_H_subsingleton: [propext, Quot.sound, Classical.choice]",
+          "output_format": "Lean.collectAxioms named output; guard permits standard axioms only."
+        },
+        {
+          "declaration": "ArithCoh.DRR.Divisor.insertion_comm₁",
+          "axioms": [
+            "propext",
+            "Quot.sound",
+            "Classical.choice"
+          ],
+          "exact_output": "ArithCoh.DRR.Divisor.insertion_comm₁: [propext, Quot.sound, Classical.choice]",
+          "output_format": "Lean.collectAxioms named output; guard permits standard axioms only."
+        },
+        {
+          "declaration": "ArithCoh.DRR.Divisor.insertion_comm₂",
+          "axioms": [
+            "propext",
+            "Quot.sound",
+            "Classical.choice"
+          ],
+          "exact_output": "ArithCoh.DRR.Divisor.insertion_comm₂: [propext, Quot.sound, Classical.choice]",
+          "output_format": "Lean.collectAxioms named output; guard permits standard axioms only."
+        },
+        {
+          "declaration": "ArithCoh.DRR.Divisor.finite_restrict_H0",
+          "axioms": [
+            "propext",
+            "Quot.sound",
+            "Classical.choice"
+          ],
+          "exact_output": "ArithCoh.DRR.Divisor.finite_restrict_H0: [propext, Quot.sound, Classical.choice]",
+          "output_format": "Lean.collectAxioms named output; guard permits standard axioms only."
+        }
+      ],
+      "receipt_plan_rule": "Any PREPARED_NOT_RUN, pending dependency, source-only or execution-gate fields copied from job plans inside this actual terminal receipt are historical input metadata. Only this receipt terminal status, exit code, exact source/log hashes and completed output records establish acceptance.",
+      "recorded_output_artifact_bytes_hash_verified_locally": true,
+      "transitive_source_provenance_exceptions": []
+    }
+  ],
+  "named_audit_path": "verification/faltings-rr-20261023-delta09/isolated/3b7c21834302c7fc/audits/eb2f5ec4068c820f/NAMED_AXIOM_AUDIT.json",
+  "named_audit_sha256": "60eaebc0c3b64bc23d6aa50b558ac2fc21c49702f7dbdd342bad2a948d492c73",
+  "named_audit_scope": "Only the printed named declarations are audited. Whole-file exit zero and a no-placeholder source scan are not a blanket named/transitive axiom audit. Absence is disclosed, not converted into an audit claim.",
+  "separate_audit_relation": {
+    "primary_source_sha256": "3b7c21834302c7fc80eaa3a27361a0c120b7170459f7b9b5a68a1c6ef84a0bca",
+    "primary_module": "RequestProject.DRR.Divisor.InsertionGeometricCore",
+    "imported_primary_artifact_sha256": "65e452f6fbcbc0432d9a358f403ee93a8f1aa9d8e72545c3f481b096e9986c98"
+  },
+  "separate_named_audit_sources": [],
+  "comment_only_cleanup": {
+    "source_path": "verification/faltings-rr-20261023-delta09/isolated/3b7c21834302c7fc/audits/eb2f5ec4068c820f/FaltingsRRHorizontalInsertionGeometricCoreAudit.lean",
+    "compiled_original_source_sha256": "eb2f5ec4068c820ff2410bb4783936d45b055d411e27d8ca007e7fbb9154e6bb",
+    "published_source_sha256": "eb2f5ec4068c820ff2410bb4783936d45b055d411e27d8ca007e7fbb9154e6bb",
+    "comment_status_cleanup_applied": false,
+    "published_source_was_itself_compiled": true,
+    "compiled_original_preserved_locally": true,
+    "exact_original_reconstructible_by_reversing_diff": false,
+    "comment_only_diff_path": null,
+    "comment_only_diff_sha256": null,
+    "obsolete_status_passages_removed": 0,
+    "proof_tokens_changed": false,
+    "mathematical_scope_comments_preserved": true,
+    "lexical_lean_token_equivalence": {
+      "verified": true,
+      "noncomment_segments_byte_identical": true,
+      "literal_tokens_byte_identical": true,
+      "compiled_original_code_stream_sha256": "eb2f5ec4068c820ff2410bb4783936d45b055d411e27d8ca007e7fbb9154e6bb",
+      "published_code_stream_sha256": "eb2f5ec4068c820ff2410bb4783936d45b055d411e27d8ca007e7fbb9154e6bb",
+      "method": "Reused Lean-aware nested block/line comment scanner with strings, raw strings, character literals and quoted identifiers protected. Full non-comment segments and comment-replaced code byte stream are identical. Lexical evidence only, not a compiler run."
+    },
+    "comment_changes": []
+  },
+  "no_new_compiler_run_performed": true,
+  "not_claimed": [
+    "whole final RR theorem",
+    "complete horizontal geometric increment",
+    "complete vertical geometric increment",
+    "one joint build of all historical snapshots",
+    "every checked dependency is new mathematics"
+  ],
+  "recorded_artifact_bytes_hash_verified_locally": true,
+  "output_artifact_hash_verification": {
+    "receipt_id": "actual671_horizontal_insertion_geometric_audit",
+    "source_sha256": "eb2f5ec4068c820ff2410bb4783936d45b055d411e27d8ca007e7fbb9154e6bb",
+    "outputs": [
+      {
+        "sha256": "b80b2ff1864f82b5cd723f2f91c4175cb72ffc7f51c6053cbbbbb10306c2ab27",
+        "bytes": 39232,
+        "artifact_bytes_hash_verified": true,
+        "uploaded": false
+      }
+    ],
+    "selected_artifact_sha256": "b80b2ff1864f82b5cd723f2f91c4175cb72ffc7f51c6053cbbbbb10306c2ab27"
+  },
+  "transitive_source_provenance_exceptions": [],
+  "required_separate_audit_complete": true
+}

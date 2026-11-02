@@ -1,0 +1,70 @@
+{
+  "status": "ACCEPTED_SOURCE",
+  "module": "FaltingsRRActualCompatibleDoubleBaseChangeAudit",
+  "source": "<temporary-check>/faltings-horizontal-double-audit03-uncompiled-20261023/source/FaltingsRRActualCompatibleDoubleBaseChangeAudit.lean",
+  "source_sha256": "beafa22b41ef3e02a25eb50309cf4d16f3ec786958545ba165610d6752b5cf71",
+  "source_root": "<temporary-check>/faltings-horizontal-double-audit03-uncompiled-20261023/source",
+  "environment": "<temporary-check>/faltings-horizontal-double-audit03-uncompiled-20261023/environment.json",
+  "environment_sha256": "e6ff1b8dafd6a50ad3d5e730f853f2a9055bb183aeafa5f8d4b2951a44435b54",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRActualCompatibleDoubleBaseChangeAudit.olean",
+  "imports": [
+    {
+      "module": "FaltingsRRActualCompatibleDoubleBaseChange",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRActualCompatibleDoubleBaseChange.olean",
+      "sha256": "63fd7d0b234d654bc11105609283aca964d38da03f201694047ee1b13c6832ce",
+      "source": "<temporary-check>/faltings-horizontal-double-direct-attachment10-uncompiled-20261023/source/FaltingsRRActualCompatibleDoubleBaseChange.lean",
+      "source_sha256": "9c2140eebac0ba3896401d783f0e39616a25354e16e57adf96e1ab3e90ca5ac2",
+      "receipt": "<temporary-check>/faltings-whole-rr-source-assembly01-20261022/kernel-validation/actual646_horizontal_double_direct_attachment/receipt.json",
+      "receipt_sha256": "4411f0963d18460ff99005d893e74294f23cf91357a7e3dc2295eabc81de6f6e"
+    }
+  ],
+  "pending_direct_dependencies": [],
+  "all_direct_imports_accepted": true,
+  "required_audits": [
+    "ArithCoh.Faltings.RiemannRochConstruction.originalDoubleFiniteH0",
+    "ArithCoh.Faltings.RiemannRochConstruction.originalDoubleFiniteH1",
+    "ArithCoh.Faltings.RiemannRochConstruction.originalDoubleFiniteH0_tmul",
+    "ArithCoh.Faltings.RiemannRochConstruction.originalDoubleFiniteH1_mk_tmul",
+    "ArithCoh.Faltings.RiemannRochConstruction.originalDoubleFiniteH0_naturality",
+    "ArithCoh.Faltings.RiemannRochConstruction.originalDoubleFiniteH1_naturality"
+  ],
+  "execution_gate": "CENTRAL_SOLE_COMPILER_ONLY_AFTER_DOUBLE_BASECHANGE_ACCEPTANCE_AND_EXACT_RECEIPT_REBIND",
+  "reason": "Only importing six-name full-type/fatal standard-only audit, gated on the exact original double base-change primary. No mathematical declaration or changed statement.",
+  "source_only_not_kernel_acceptance": true,
+  "predecessor_job": "<temporary-check>/faltings-horizontal-double-audit03-uncompiled-20261023/JOB.json",
+  "predecessor_job_sha256": "bca4ddd442295983841e12b7dd19d1182807e0339f34c9f661f080e6468772af",
+  "direct_source_imports_verified": [
+    "FaltingsRRActualCompatibleDoubleBaseChange"
+  ],
+  "execution_import_binding_status": "ALL_DIRECT_ARTIFACT_HASHES_VERIFIED",
+  "preparation_metadata_role": "Frozen source-plan fields such as pending_direct_dependencies and source_only_not_kernel_acceptance describe preparation; terminal receipt status supplies actual outcome.",
+  "command": [
+    "<system-tools>/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M5000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=8",
+    "-DstderrAsMessages=false",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRActualCompatibleDoubleBaseChangeAudit.olean",
+    "FaltingsRRActualCompatibleDoubleBaseChangeAudit.lean"
+  ],
+  "started_utc": "2026-10-23T17:56:11.580423+00:00",
+  "exit_code": 0,
+  "peak_child_rss_kib": 3452344,
+  "elapsed_seconds": 6.179,
+  "finished_utc": "2026-10-23T17:56:17.759805+00:00",
+  "log_sha256": "dd55ac1fa04c6b9346e1563f6aad652e7b62cd64d85b8e66a88b260b69749365",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRActualCompatibleDoubleBaseChangeAudit.olean",
+      "sha256": "b58811f1305cf1043e6bf4f3f811cca5f0c42c50e02909684a969b9fe10cb329",
+      "bytes": 39280
+    }
+  ]
+}

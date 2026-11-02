@@ -1,0 +1,165 @@
+{
+  "scope": "Exact individually checked owner branches and current compatible corrections. These are not a claim that every earlier branch forms one importable union.",
+  "corrections": [
+    {
+      "id": "hmap",
+      "earlier_checked_runs": [
+        130,
+        131
+      ],
+      "active_compatible_runs": [
+        134,
+        136
+      ],
+      "mandatory_audits": [
+        135,
+        137
+      ],
+      "evidence": "HORIZONTAL_HMAP_OWNERSHIP_SELECTION.json",
+      "limitation": "Core remains sole owner of six Hmap declarations. Earlier130/131 remain individually checked but must not be imported into the corrected action union alongside the distinct compatible owners; actual consumers138/139 use corrected imports.",
+      "selection_evidence": [
+        {
+          "path": "verification/faltings-rr-20261024-current294/provenance/owner-selection/HORIZONTAL_HMAP_OWNERSHIP_SELECTION.json",
+          "sha256": "7ca3676676f5db78b5489036276719a73d0a653aa433d2ec5fa533ef0a7496c9",
+          "original_sha256": "d22ac2029c1df49a2db29a618d64a93985f74931388239bfa408dd1074cfb419",
+          "representation": "PORTABLE_SUMMARY_NOT_RAW_ORIGINAL"
+        }
+      ]
+    },
+    {
+      "id": "rsec",
+      "earlier_checked_runs": [
+        138,
+        140,
+        146
+      ],
+      "intermediate_compatible_runs": [
+        159,
+        161,
+        163
+      ],
+      "mandatory_audits": [
+        160,
+        162,
+        164
+      ],
+      "evidence": "HORIZONTAL_RSEC_INITIAL_SELECTION.json; HORIZONTAL_RSEC_COMPATIBLE_SELECTION.json",
+      "limitation": "SectionModuleCore remains sole RSec carrier/instance owner. Intermediate159/161/163 are individually checked, not the final full restriction-compatible union.",
+      "selection_evidence": [
+        {
+          "path": "verification/faltings-rr-20261024-current294/provenance/owner-selection/HORIZONTAL_RSEC_INITIAL_SELECTION.json",
+          "sha256": "e2423a862f1086e9016c14f46eed789d78579a94e432a886abe4dbdd2c88cfb6",
+          "original_sha256": "4a5fbe6f5b6647fdd129fc6709971ef4d5efc2660865250925e4b4d874e9f2c2",
+          "representation": "PORTABLE_SUMMARY_NOT_RAW_ORIGINAL"
+        },
+        {
+          "path": "verification/faltings-rr-20261024-current294/provenance/owner-selection/HORIZONTAL_RSEC_COMPATIBLE_SELECTION.json",
+          "sha256": "89e64f7d4707b43d6bfb2c403238a8fcf1df8e9f4c013a196cb091c35701e556",
+          "original_sha256": "6f213d50c4efed79f146c87b6a57b4dcaf52918082549f9e87cc0c558b7f944b",
+          "representation": "PORTABLE_SUMMARY_NOT_RAW_ORIGINAL"
+        }
+      ]
+    },
+    {
+      "id": "restriction",
+      "earlier_checked_runs": [
+        159,
+        161,
+        163
+      ],
+      "active_compatible_runs": [
+        181,
+        183,
+        185
+      ],
+      "mandatory_audits": [
+        182,
+        184,
+        186
+      ],
+      "evidence": "HORIZONTAL_RESTRICTION_OWNERSHIP_SELECTION.json",
+      "limitation": "FaltingsRRSectionRestrictionCompatibility owns the byte-identical rres/rres_apply block. Keep all other original action/OK-model bodies; use185 in current188/198. Earlier branches remain separately checked, not simultaneous imports.",
+      "selection_evidence": [
+        {
+          "path": "verification/faltings-rr-20261024-current294/provenance/owner-selection/HORIZONTAL_RESTRICTION_OWNERSHIP_SELECTION.json",
+          "sha256": "62f9768e9650d10c6ae2723eb0b6914fe235904f6cce76152f6c313db46ddadd",
+          "original_sha256": "aa12087af99795258db8be39656b6da0e687b61a619ad2c1d364b7cbfef0729b",
+          "representation": "PORTABLE_SUMMARY_NOT_RAW_ORIGINAL"
+        }
+      ]
+    },
+    {
+      "id": "fibre_principal",
+      "earlier_checked_runs": [
+        141
+      ],
+      "active_compatible_runs": [
+        166
+      ],
+      "mandatory_audits": [
+        167
+      ],
+      "evidence": "HORIZONTAL_RSEC_COMPATIBLE_SELECTION.json",
+      "limitation": "Import-only compatible continuation uses SchemeActionCore; current197 uses166, not old141.",
+      "selection_evidence": [
+        {
+          "path": "verification/faltings-rr-20261024-current294/provenance/owner-selection/HORIZONTAL_RSEC_COMPATIBLE_SELECTION.json",
+          "sha256": "89e64f7d4707b43d6bfb2c403238a8fcf1df8e9f4c013a196cb091c35701e556",
+          "original_sha256": "6f213d50c4efed79f146c87b6a57b4dcaf52918082549f9e87cc0c558b7f944b",
+          "representation": "PORTABLE_SUMMARY_NOT_RAW_ORIGINAL"
+        }
+      ]
+    },
+    {
+      "id": "two_affine",
+      "earlier_checked_runs": [
+        155
+      ],
+      "active_compatible_runs": [
+        177
+      ],
+      "mandatory_audits": [
+        178
+      ],
+      "evidence": "HORIZONTAL_FIBRE_IMPORT_SELECTION.json",
+      "limitation": "Import-only TwoAffineAmplitudeSectionCompatible uses SchemeActionCore and preserves155 bodies. Current179/197 use177, not155.",
+      "selection_evidence": [
+        {
+          "path": "verification/faltings-rr-20261024-current294/provenance/owner-selection/HORIZONTAL_FIBRE_IMPORT_SELECTION.json",
+          "sha256": "46996b76ec35445343d9c8f1f65cf8304cad98db70daf7eb864557d7933beb8a",
+          "original_sha256": "2be55ebf7be224a96e24b4fa58203d02563e3644b96621c596fb904db57409f9",
+          "representation": "PORTABLE_SUMMARY_NOT_RAW_ORIGINAL"
+        }
+      ]
+    },
+    {
+      "id": "full_cech_cohomology",
+      "earlier_checked_runs": [
+        144,
+        174,
+        176
+      ],
+      "active_compatible_runs": [
+        191,
+        193,
+        195,
+        198
+      ],
+      "mandatory_audits": [
+        192,
+        194,
+        196
+      ],
+      "evidence": "HORIZONTAL_FULL_COHOMOLOGY_OWNER_SELECTION.json",
+      "limitation": "FaltingsRRFullCechCohomologyCompatibility is the reused original owner. Earlier144/174/176 are individually checked but incompatible with this finite-model union.191 removes redundant original FullCechCohomology import;193/195 are distinct import-only continuations;198 uses195.",
+      "selection_evidence": [
+        {
+          "path": "verification/faltings-rr-20261024-current294/provenance/owner-selection/HORIZONTAL_FULL_COHOMOLOGY_OWNER_SELECTION.json",
+          "sha256": "4722c8ec31e64df4ac411e13d146690a2d17bddefabcedf05c5d5d1f9673f736",
+          "original_sha256": "d8073057c7b86c0d3c6773f6b1586e6b76031de6678808c33b3867bae25ba085",
+          "representation": "PORTABLE_SUMMARY_NOT_RAW_ORIGINAL"
+        }
+      ]
+    }
+  ]
+}

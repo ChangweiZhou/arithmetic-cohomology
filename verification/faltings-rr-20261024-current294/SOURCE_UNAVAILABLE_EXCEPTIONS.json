@@ -1,0 +1,35 @@
+{
+  "historical_BaseChange14": {
+    "label": "historical_BaseChange14_source_exception",
+    "verbatim": "The surviving direct runtime artifact is reused without claiming its unavailable original source was reconstructed.",
+    "evidence_origin_filename": "CURRENT_FINITE_POINT_AUDIT_SELECTION.json",
+    "evidence_private_path_omitted": true,
+    "affected_current_primary": 200,
+    "mandatory_audit": 204,
+    "direct_basechange_wrapper_dependency": {
+      "module": "FaltingsRiemannRochBaseChange",
+      "path_origin_filename": "FaltingsRiemannRochBaseChange.olean",
+      "path_private_path_omitted": true,
+      "sha256": "a43203b5f92b428bc7e0121c5343d599130e6d1b974329320c83033998ce4e3e"
+    },
+    "qualification": "The exception names historical BaseChange14; the current200 receipt directly records FaltingsRiemannRochBaseChange. This classification does not infer an unverified identity between those source owners."
+  },
+  "early_environment_bytes": {
+    "runs": [
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "recorded_hashes": {
+      "2": "518210b6a4c6e693a47077a5d63f0b6383488e3226e4a9a41a6f6456265e3628",
+      "3": "518210b6a4c6e693a47077a5d63f0b6383488e3226e4a9a41a6f6456265e3628",
+      "4": "518210b6a4c6e693a47077a5d63f0b6383488e3226e4a9a41a6f6456265e3628",
+      "5": "518210b6a4c6e693a47077a5d63f0b6383488e3226e4a9a41a6f6456265e3628",
+      "6": "d31a54b3569bbbb646c0aae9c95c8857a06fe4d7f2b3a440399e8494d6460f6f"
+    },
+    "limitation": "Original environment bytes were not preserved per run, and the shared file changed. Receipt/source/log/direct-import hashes survive; original environment bytes were not reconstructed or claimed verified."
+  },
+  "whole_project_clean_source_rebuild_claim": false
+}

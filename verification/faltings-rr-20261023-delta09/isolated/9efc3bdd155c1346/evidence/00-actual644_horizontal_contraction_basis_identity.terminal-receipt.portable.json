@@ -1,0 +1,94 @@
+{
+  "status": "ACCEPTED_SOURCE",
+  "module": "FaltingsRROriginalProductContraction",
+  "source": "<temporary-check>/faltings-horizontal-product-basis-identity10-uncompiled-20261023/source/FaltingsRROriginalProductContraction.lean",
+  "source_sha256": "9efc3bdd155c13462de66a103a01da2cee197d03e51ba571445400e6455e467f",
+  "source_root": "<temporary-check>/faltings-horizontal-product-basis-identity10-uncompiled-20261023/source",
+  "environment": "<temporary-check>/faltings-horizontal-product-basis-identity10-uncompiled-20261023/environment.json",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRROriginalProductContraction.olean",
+  "imports": [
+    {
+      "module": "FaltingsRROriginalProductContractionRows",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRROriginalProductContractionRows.olean",
+      "sha256": "272d8b688201d223c237a4c76e168b4d4f0b0819de140a673bd915f57186c138",
+      "source": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/source/FaltingsRROriginalProductContractionRows.lean",
+      "source_sha256": "f7619f997b4f640914629b5d37d6b0e12defc432fc70d3b6b8292be1490cb9d1",
+      "receipt": "<temporary-check>/faltings-whole-rr-source-assembly01-20261022/kernel-validation/actual181_product_contraction_rows/receipt.json",
+      "receipt_sha256": "d41ff67d05e33e8c3f8e1b0cb88951af067f81ef5c7fdc3443acde205f883a43"
+    },
+    {
+      "module": "FaltingsRRActualCompatibleProductCohomology",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRActualCompatibleProductCohomology.olean",
+      "sha256": "4560d710e664d6da3f278851aaac5d32c3429d9817108284ae412cffde5ab60e",
+      "source": "<temporary-check>/faltings-horizontal-product-projection07-uncompiled-20261023/source/FaltingsRRActualCompatibleProductCohomology.lean",
+      "source_sha256": "3b93ba2e1ceece5f2c3bb7b135ac3a08133eafad327a92f3a91f747b43830697",
+      "receipt": "<temporary-check>/faltings-whole-rr-source-assembly01-20261022/kernel-validation/actual626_horizontal_product_projection/receipt.json",
+      "receipt_sha256": "5c30dfafb20ec272b189fd1fc5e69ec236863733cd4c39f89ab647580d7b660c"
+    }
+  ],
+  "predecessor": "<temporary-check>/faltings-horizontal-product-contraction-explicit01-20261023/source/FaltingsRROriginalProductContraction.lean",
+  "predecessor_sha256": "a265998d82875afed2a7d3f4c3966f6a90b49d1837e059b64d10ee19cf508e8a",
+  "reason": "One measured642 final basis identity correction: replace nonexistent Module.Basis.map_refl with the actual b.map refl=b proved by existing Basis.eq_of_apply_eq and rfl, as already used in accepted137. All prior theorem bodies, actual maps and fatal gates otherwise unchanged.",
+  "all_direct_imports_accepted": true,
+  "pending_direct_dependencies": [],
+  "environment_sha256": "e6ff1b8dafd6a50ad3d5e730f853f2a9055bb183aeafa5f8d4b2951a44435b54",
+  "predecessor_job": "<temporary-check>/faltings-horizontal-product-core-applications09-uncompiled-20261023/JOB.json",
+  "predecessor_job_sha256": "b472c86c4c80cb8e02cf5bdd9efacb1278ef449f04a09392df9817c215c1e835",
+  "source_bytes_unchanged": false,
+  "execution_gate": "CENTRAL_SOLE_COMPILER_HORIZONTAL_ORIGINAL_ARITHMETIC_INSERTION",
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.originalArithmeticInsertion_point",
+  "endpoint_dependency_route": [
+    "FaltingsRROriginalProductContraction",
+    "FaltingsRRActualCompatibleMiddlePoint",
+    "FaltingsRROriginalArithmeticInsertionPoint03"
+  ],
+  "required_audits": [
+    "ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.originalCompatibleProduct_contraction_inverse",
+    "ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.originalCompatibleProduct_contraction"
+  ],
+  "audit_scope": "Two inline full-type/fatal standard-only gates plus existing axiom prints.",
+  "predecessor_source": "<temporary-check>/faltings-horizontal-product-core-applications09-uncompiled-20261023/source/FaltingsRROriginalProductContraction.lean",
+  "predecessor_source_sha256": "df12e3634d349fdb1ef71b02f781edcd297e7df6ffd361fb6ea74f937e707b72",
+  "explicit_parameter_pin_counts": {
+    "originalCompatibleProductH0": 3,
+    "originalCompatibleProductH1": 3,
+    "originalProductContractionBoundary": 1,
+    "originalCompatibleProductH1_mk": 1,
+    "originalCompatibleProduct_contraction_inverse": 1
+  },
+  "direct_source_imports_verified": [
+    "FaltingsRROriginalProductContractionRows",
+    "FaltingsRRActualCompatibleProductCohomology"
+  ],
+  "execution_import_binding_status": "ALL_DIRECT_ARTIFACT_HASHES_VERIFIED",
+  "preparation_metadata_role": "Frozen source-plan fields such as pending_direct_dependencies and source_only_not_kernel_acceptance describe preparation; terminal receipt status supplies actual outcome.",
+  "command": [
+    "<system-tools>/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M5000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=8",
+    "-DstderrAsMessages=false",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRROriginalProductContraction.olean",
+    "FaltingsRROriginalProductContraction.lean"
+  ],
+  "started_utc": "2026-10-23T17:51:12.842008+00:00",
+  "exit_code": 0,
+  "peak_child_rss_kib": 4055116,
+  "elapsed_seconds": 174.653,
+  "finished_utc": "2026-10-23T17:54:07.495322+00:00",
+  "log_sha256": "3cab86d48304e1a8f937eccc369346557a025f1ca9c49b4f7ba923d57ba85299",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRROriginalProductContraction.olean",
+      "sha256": "8aaad4996155a8f8ed8082a454d90f5db55cadd69d0c479e705f0a48f92d2d0d",
+      "bytes": 1125224
+    }
+  ]
+}

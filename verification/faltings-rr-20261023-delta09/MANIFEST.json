@@ -1,0 +1,1946 @@
+{
+  "schema": "faltings-finished-source-publication-delta09-v1",
+  "base_commit": "6c5635c1b185e2cdd99284593f78c2921249ff91",
+  "parent_tree_status": "Root must reverify the existing remote parent and tree before committing; no newer parent or tree is invented here.",
+  "cutoff_utc": "2026-10-23T19:51:21.750931+00:00",
+  "cutoff_receipt_id": "actual720_horizontal_retained_transport_audit",
+  "receipt_number_selection_rule": "Frozen exact selected entries with 630 < actual receipt number <= 720. Later terminal jobs are outside this packet.",
+  "additive_publication_only": true,
+  "lean_version": "4.28.0",
+  "primary_source_units": 24,
+  "separate_named_audit_source_units": 24,
+  "receipt_count": 48,
+  "published_layout": "Versioned isolated complete-source snapshots. Each atomic group includes one primary and its required separate audit source, fresh CHECKs, named-audit JSONs, exact source-bound terminal receipts/logs and reversible comment-only diffs when applicable.",
+  "dedupe_inputs": [
+    {
+      "manifest_id": "final338/MANIFEST.json",
+      "sha256": "49845bbf7368abee7a6f5d22f714d4c27745d39fce5dcd4f2a0819419af71f75",
+      "primary_units": 338
+    },
+    {
+      "manifest_id": "faltings-rr-publish-20261022/manifest.json",
+      "sha256": "e6977c26f4aeb853d564659cc692bd2d7e6f4e92e7ac82d1bb17eb2a4f61817a",
+      "primary_units": 62
+    },
+    {
+      "manifest_id": "faltings-checked-publication-comment-clean04-20261022/MANIFEST.json",
+      "sha256": "e837b45eb5f4c714b6da31902e1ddad82212fc40f7408e96079b5a3dc65a8277",
+      "primary_units": 139
+    },
+    {
+      "manifest_id": "faltings-checked-publication-addendum-comment-clean05-20261022/MANIFEST.json",
+      "sha256": "ca25ff93367d68b1f271b804a0110967e9ec6e0adacec8eb07088678368e8b93",
+      "primary_units": 5
+    },
+    {
+      "manifest_id": "faltings-checked-publication-delta06-final-20261023/MANIFEST.json",
+      "sha256": "30d9349efdceb40fb3c990de538463689008118a6ce13e18c53a61a8c8beec32",
+      "primary_units": 270
+    },
+    {
+      "manifest_id": "faltings-checked-publication-delta07-final-20261023/MANIFEST.json",
+      "sha256": "1e9a8b91a55c08e9163a39980efbac01b8918b223c10f797a744cbcd1fb7bd7b",
+      "primary_units": 193
+    },
+    {
+      "manifest_id": "faltings-checked-publication-delta08-20261023/MANIFEST.json",
+      "sha256": "5fd321dc6d4c25e45d6896bdc45d0caa6498a4d1dc7f7b714e4428ba114aec4b",
+      "primary_units": 12
+    }
+  ],
+  "source_selection_snapshot_sha256": "bdc9be38dab2dd5929c70a1071327651d7189b3ed12a0af7809358ecc6af7882",
+  "joint_library_build": false,
+  "actual_RR_kernel_accepted": false,
+  "complete_horizontal_increment_accepted": false,
+  "complete_vertical_increment_accepted": false,
+  "complete_quadratic_infinite_increment_accepted": true,
+  "source_bytes_modified": true,
+  "proof_tokens_changed": false,
+  "cleaned_sources_recompiled": false,
+  "compiled_artifacts_included": false,
+  "duplicate_module_basename_rule": "Repeated module basenames are distinct content-addressed source snapshots in separate original-SHA256 subdirectories, not overwrites and not a claim that all versions form one library.",
+  "classification_counts": {
+    "checked_faltings_application_or_explicit_proved_prefix": 8,
+    "checked_required_dependency_or_compatibility_source_not_claimed_new_math": 15,
+    "checked_import_only_compatibility_facade_not_new_mathematics": 1
+  },
+  "units": [
+    {
+      "module": "FaltingsRROriginalProductContraction",
+      "source_role": "primary",
+      "source_path": "verification/faltings-rr-20261023-delta09/isolated/9efc3bdd155c1346/FaltingsRROriginalProductContraction.lean",
+      "primary_source_sha256": "cb020d916e0b9d142e8a2122224cfca652bb9161b67b9935d548ac8ff1a776ec",
+      "compiled_original_source_sha256": "9efc3bdd155c13462de66a103a01da2cee197d03e51ba571445400e6455e467f",
+      "check_path": "verification/faltings-rr-20261023-delta09/isolated/9efc3bdd155c1346/CHECK.json",
+      "check_sha256": "21c20fe07b799f1409977936eb1bf38086deb97fbf80d34c20d08847873b3ff2",
+      "named_audit_path": "verification/faltings-rr-20261023-delta09/isolated/9efc3bdd155c1346/NAMED_AXIOM_AUDIT.json",
+      "named_audit_sha256": "c040a78e7f1c6bbf6a25e847eeee230949e001433fe882316b8da5bf6ad12c96",
+      "receipt_ids": [
+        "actual644_horizontal_contraction_basis_identity"
+      ],
+      "acceptance_scope": "selected_checked_owner_at_cutoff_individual_build_only",
+      "work_kind": "checked_faltings_application_or_explicit_proved_prefix",
+      "comment_status_cleanup_applied": true,
+      "published_source_was_itself_compiled": false,
+      "comment_only_diff_path": "verification/faltings-rr-20261023-delta09/isolated/9efc3bdd155c1346/COMMENT_ONLY_STATUS_REMOVAL.diff",
+      "named_audit_result_count": 4,
+      "source_bytes": 10192,
+      "file_count": 6,
+      "content_bytes": 38042,
+      "separate_named_audit_sources": [
+        {
+          "module": "FaltingsRROriginalProductContractionAudit",
+          "source_role": "audit",
+          "source_path": "verification/faltings-rr-20261023-delta09/isolated/9efc3bdd155c1346/audits/51e3b2f22dce2415/FaltingsRROriginalProductContractionAudit.lean",
+          "primary_source_sha256": "51e3b2f22dce241576fe9970c136fc72e95976bb5cb4b6a7800d09159b8e3a26",
+          "compiled_original_source_sha256": "51e3b2f22dce241576fe9970c136fc72e95976bb5cb4b6a7800d09159b8e3a26",
+          "check_path": "verification/faltings-rr-20261023-delta09/isolated/9efc3bdd155c1346/audits/51e3b2f22dce2415/CHECK.json",
+          "check_sha256": "9b4d42711dac491a5d9305d64437d5533ef1a789611fab9232b9bd2f49695cba",
+          "named_audit_path": "verification/faltings-rr-20261023-delta09/isolated/9efc3bdd155c1346/audits/51e3b2f22dce2415/NAMED_AXIOM_AUDIT.json",
+          "named_audit_sha256": "0e95f209daf403399062fa652d715cee788a5bd80592bc5f8601f3feb4e2dd43",
+          "receipt_ids": [
+            "actual645_horizontal_contraction_import_audit"
+          ],
+          "acceptance_scope": "separate_named_audit_of_exact_imported_primary_artifact",
+          "work_kind": "separate_named_axiom_audit",
+          "comment_status_cleanup_applied": false,
+          "published_source_was_itself_compiled": true,
+          "comment_only_diff_path": null,
+          "named_audit_result_count": 2,
+          "source_bytes": 963,
+          "file_count": 5,
+          "content_bytes": 23768
+        }
+      ],
+      "atomic_packet_file_count": 11
+    },
+    {
+      "module": "FaltingsRRActualCompatibleDoubleBaseChange",
+      "source_role": "primary",
+      "source_path": "verification/faltings-rr-20261023-delta09/isolated/9c2140eebac0ba38/FaltingsRRActualCompatibleDoubleBaseChange.lean",
+      "primary_source_sha256": "6646c1dc4b9a59a948421d7a592759241e4f9703ba6aa9fc5a7413fefaf35ec8",
+      "compiled_original_source_sha256": "9c2140eebac0ba3896401d783f0e39616a25354e16e57adf96e1ab3e90ca5ac2",
+      "check_path": "verification/faltings-rr-20261023-delta09/isolated/9c2140eebac0ba38/CHECK.json",
+      "check_sha256": "1c13012cc5a675584be000abdcf06e2205face0ce9f451f7f3e64372c2981820",
+      "named_audit_path": "verification/faltings-rr-20261023-delta09/isolated/9c2140eebac0ba38/NAMED_AXIOM_AUDIT.json",
+      "named_audit_sha256": "4f168d17270dcb5317c3bb7c6ed9ec9281ff95f54cec18ca09bbe1801e1a077a",
+      "receipt_ids": [
+        "actual646_horizontal_double_direct_attachment"
+      ],
+      "acceptance_scope": "selected_checked_owner_at_cutoff_individual_build_only",
+      "work_kind": "checked_faltings_application_or_explicit_proved_prefix",
+      "comment_status_cleanup_applied": true,
+      "published_source_was_itself_compiled": false,
+      "comment_only_diff_path": "verification/faltings-rr-20261023-delta09/isolated/9c2140eebac0ba38/COMMENT_ONLY_STATUS_REMOVAL.diff",
+      "named_audit_result_count": 12,
+      "source_bytes": 8820,
+      "file_count": 6,
+      "content_bytes": 45907,
+      "separate_named_audit_sources": [
+        {
+          "module": "FaltingsRRActualCompatibleDoubleBaseChangeAudit",
+          "source_role": "audit",
+          "source_path": "verification/faltings-rr-20261023-delta09/isolated/9c2140eebac0ba38/audits/beafa22b41ef3e02/FaltingsRRActualCompatibleDoubleBaseChangeAudit.lean",
+          "primary_source_sha256": "beafa22b41ef3e02a25eb50309cf4d16f3ec786958545ba165610d6752b5cf71",
+          "compiled_original_source_sha256": "beafa22b41ef3e02a25eb50309cf4d16f3ec786958545ba165610d6752b5cf71",
+          "check_path": "verification/faltings-rr-20261023-delta09/isolated/9c2140eebac0ba38/audits/beafa22b41ef3e02/CHECK.json",
+          "check_sha256": "916edc87d549bbb71f23554b34b615a695a6c3239e2536d0497c3760245cafc8",
+          "named_audit_path": "verification/faltings-rr-20261023-delta09/isolated/9c2140eebac0ba38/audits/beafa22b41ef3e02/NAMED_AXIOM_AUDIT.json",
+          "named_audit_sha256": "f96560cb449080d6a70ba29feda0e729d4772f8b4bd3146b99c82c7213111dda",
+          "receipt_ids": [
+            "actual647_horizontal_double_import_audit"
+          ],
+          "acceptance_scope": "separate_named_audit_of_exact_imported_primary_artifact",
+          "work_kind": "separate_named_axiom_audit",
+          "comment_status_cleanup_applied": false,
+          "published_source_was_itself_compiled": true,
+          "comment_only_diff_path": null,
+          "named_audit_result_count": 6,
+          "source_bytes": 1196,
+          "file_count": 5,
+          "content_bytes": 28737
+        }
+      ],
+      "atomic_packet_file_count": 11
+    },
+    {
+      "module": "FaltingsRRActualCompatibleDoubleReadbacks",
+      "source_role": "primary",
+      "source_path": "verification/faltings-rr-20261023-delta09/isolated/cb036ce111d72875/FaltingsRRActualCompatibleDoubleReadbacks.lean",
+      "primary_source_sha256": "e637dad59fd2aeb43b0bf8516fc707fe5a76e23cf5a4831ccf5b9ae77f9e5a06",
+      "compiled_original_source_sha256": "cb036ce111d72875661d1e990f1e2e7d0a2198398439c6617e7ef5e82f9afa70",
+      "check_path": "verification/faltings-rr-20261023-delta09/isolated/cb036ce111d72875/CHECK.json",
+      "check_sha256": "113737c604fa59ff68a3c2696d54cfbb29ba6714a3b548451506279c09e9cb40",
+      "named_audit_path": "verification/faltings-rr-20261023-delta09/isolated/cb036ce111d72875/NAMED_AXIOM_AUDIT.json",
+      "named_audit_sha256": "3aa639c4473d1c3bf598c72ced9e465627f00ee9f3330946e5cba37ac20d35ed",
+      "receipt_ids": [
+        "actual650_horizontal_double_readbacks_projections"
+      ],
+      "acceptance_scope": "selected_checked_owner_at_cutoff_individual_build_only",
+      "work_kind": "checked_faltings_application_or_explicit_proved_prefix",
+      "comment_status_cleanup_applied": true,
+      "published_source_was_itself_compiled": false,
+      "comment_only_diff_path": "verification/faltings-rr-20261023-delta09/isolated/cb036ce111d72875/COMMENT_ONLY_STATUS_REMOVAL.diff",
+      "named_audit_result_count": 3,
+      "source_bytes": 4207,
+      "file_count": 6,
+      "content_bytes": 24727,
+      "separate_named_audit_sources": [
+        {
+          "module": "FaltingsRRActualCompatibleDoubleReadbacksAudit",
+          "source_role": "audit",
+          "source_path": "verification/faltings-rr-20261023-delta09/isolated/cb036ce111d72875/audits/fa7c33b4458fef35/FaltingsRRActualCompatibleDoubleReadbacksAudit.lean",
+          "primary_source_sha256": "fa7c33b4458fef35eaf4a8559482228e8ae17475a6d186f24725b91445e3da08",
+          "compiled_original_source_sha256": "fa7c33b4458fef35eaf4a8559482228e8ae17475a6d186f24725b91445e3da08",
+          "check_path": "verification/faltings-rr-20261023-delta09/isolated/cb036ce111d72875/audits/fa7c33b4458fef35/CHECK.json",
+          "check_sha256": "5a3d7665617c8a7be324faef71bb4dd580a0b6a690c5bd5007ea24fc7658ee08",
+          "named_audit_path": "verification/faltings-rr-20261023-delta09/isolated/cb036ce111d72875/audits/fa7c33b4458fef35/NAMED_AXIOM_AUDIT.json",
+          "named_audit_sha256": "71a75281d9f25faeb59cf55673bb77905424cdd93e9d049a61ba8959ab10d824",
+          "receipt_ids": [
+            "actual651_horizontal_double_readbacks_audit"
+          ],
+          "acceptance_scope": "separate_named_audit_of_exact_imported_primary_artifact",
+          "work_kind": "separate_named_axiom_audit",
+          "comment_status_cleanup_applied": false,
+          "published_source_was_itself_compiled": true,
+          "comment_only_diff_path": null,
+          "named_audit_result_count": 3,
+          "source_bytes": 878,
+          "file_count": 5,
+          "content_bytes": 20487
+        }
+      ],
+      "atomic_packet_file_count": 11
+    },
+    {
+      "module": "RequestProject.DRR.InsertionMaps.SmartTruncationExact",
+      "source_role": "primary",
+      "source_path": "verification/faltings-rr-20261023-delta09/isolated/1654118113b8e5b4/RequestProject/DRR/InsertionMaps/SmartTruncationExact.lean",
+      "primary_source_sha256": "1654118113b8e5b4078ced85747e8ab10c2c1cb867325fa4e394ae175356abdd",
+      "compiled_original_source_sha256": "1654118113b8e5b4078ced85747e8ab10c2c1cb867325fa4e394ae175356abdd",
+      "check_path": "verification/faltings-rr-20261023-delta09/isolated/1654118113b8e5b4/CHECK.json",
+      "check_sha256": "8cd1e4c38d32774c85313b41223cff5953ac2b193ec59e01f32cdeb426142acb",
+      "named_audit_path": "verification/faltings-rr-20261023-delta09/isolated/1654118113b8e5b4/NAMED_AXIOM_AUDIT.json",
+      "named_audit_sha256": "572c1813e5a67bf6906a1c84766dc5a6bde82f241363cda0c918198446471f87",
+      "receipt_ids": [
+        "actual653_horizontal_smart_truncation_exact"
+      ],
+      "acceptance_scope": "selected_checked_owner_at_cutoff_individual_build_only",
+      "work_kind": "checked_required_dependency_or_compatibility_source_not_claimed_new_math",
+      "comment_status_cleanup_applied": false,
+      "published_source_was_itself_compiled": true,
+      "comment_only_diff_path": null,
+      "named_audit_result_count": 0,
+      "source_bytes": 5408,
+      "file_count": 5,
+      "content_bytes": 21055,
+      "separate_named_audit_sources": [
+        {
+          "module": "FaltingsRRHorizontalSmartTruncationExactAudit",
+          "source_role": "audit",
+          "source_path": "verification/faltings-rr-20261023-delta09/isolated/1654118113b8e5b4/audits/f1b17586c0a6e644/FaltingsRRHorizontalSmartTruncationExactAudit.lean",
+          "primary_source_sha256": "f1b17586c0a6e644815078e2362cfe9530064ceed69248e5e2b2de21996fe5cc",
+          "compiled_original_source_sha256": "f1b17586c0a6e644815078e2362cfe9530064ceed69248e5e2b2de21996fe5cc",
+          "check_path": "verification/faltings-rr-20261023-delta09/isolated/1654118113b8e5b4/audits/f1b17586c0a6e644/CHECK.json",
+          "check_sha256": "7bec68acea7cf50ea21b06c4f52fda5dec66e9260a285b703fad5d54ed4f1330",
+          "named_audit_path": "verification/faltings-rr-20261023-delta09/isolated/1654118113b8e5b4/audits/f1b17586c0a6e644/NAMED_AXIOM_AUDIT.json",
+          "named_audit_sha256": "c7436ebfc55cca37a251da9db8b8653c3adbc7d107cb8067c189400fc5a1cd67",
+          "receipt_ids": [
+            "actual655_horizontal_smart_exact_audit"
+          ],
+          "acceptance_scope": "separate_named_audit_of_exact_imported_primary_artifact",
+          "work_kind": "separate_named_axiom_audit",
+          "comment_status_cleanup_applied": false,
+          "published_source_was_itself_compiled": true,
+          "comment_only_diff_path": null,
+          "named_audit_result_count": 16,
+          "source_bytes": 2296,
+          "file_count": 5,
+          "content_bytes": 46535
+        }
+      ],
+      "atomic_packet_file_count": 10
+    },
+    {
+      "module": "FaltingsRRActualFinitePointCohomology",
+      "source_role": "primary",
+      "source_path": "verification/faltings-rr-20261023-delta09/isolated/82d1d365d5138cd8/FaltingsRRActualFinitePointCohomology.lean",
+      "primary_source_sha256": "6a8e99a8ab04387afaca588856083a8b5cea94442c97fc8084188a308ed764a9",
+      "compiled_original_source_sha256": "82d1d365d5138cd8698be5b4fb21c5a60c4c57b76305dad75144a7a02bbf56b3",
+      "check_path": "verification/faltings-rr-20261023-delta09/isolated/82d1d365d5138cd8/CHECK.json",
+      "check_sha256": "475413cf66c5be7104c4403c3b069ce3fc4d5ee74bab3fa40435b1cf88087c21",
+      "named_audit_path": "verification/faltings-rr-20261023-delta09/isolated/82d1d365d5138cd8/NAMED_AXIOM_AUDIT.json",
+      "named_audit_sha256": "ce25673b27de77e615ffe867b6efe20bc0827a6a20128f8d0cc9b75d3a0d8546",
+      "receipt_ids": [
+        "actual657_horizontal_finite_point_primary"
+      ],
+      "acceptance_scope": "selected_checked_owner_at_cutoff_individual_build_only",
+      "work_kind": "checked_faltings_application_or_explicit_proved_prefix",
+      "comment_status_cleanup_applied": true,
+      "published_source_was_itself_compiled": false,
+      "comment_only_diff_path": "verification/faltings-rr-20261023-delta09/isolated/82d1d365d5138cd8/COMMENT_ONLY_STATUS_REMOVAL.diff",
+      "named_audit_result_count": 0,
+      "source_bytes": 6488,
+      "file_count": 6,
+      "content_bytes": 25658,
+      "separate_named_audit_sources": [
+        {
+          "module": "FaltingsRRActualFinitePointCohomologyAudit",
+          "source_role": "audit",
+          "source_path": "verification/faltings-rr-20261023-delta09/isolated/82d1d365d5138cd8/audits/c8a0679276d6eec3/FaltingsRRActualFinitePointCohomologyAudit.lean",
+          "primary_source_sha256": "c8a0679276d6eec3eae2b23c9b914c19fab2d57ce3d048a659b0c65b36d6ca0b",
+          "compiled_original_source_sha256": "c8a0679276d6eec3eae2b23c9b914c19fab2d57ce3d048a659b0c65b36d6ca0b",
+          "check_path": "verification/faltings-rr-20261023-delta09/isolated/82d1d365d5138cd8/audits/c8a0679276d6eec3/CHECK.json",
+          "check_sha256": "016361286202b96b4a91e9c6c2d49169dc01bb4df3055e4487baa1b0fd543253",
+          "named_audit_path": "verification/faltings-rr-20261023-delta09/isolated/82d1d365d5138cd8/audits/c8a0679276d6eec3/NAMED_AXIOM_AUDIT.json",
+          "named_audit_sha256": "cdf7d5537270426b3d622c660cc8dbb0d5fb78523607f60319789c36d7e3d0e4",
+          "receipt_ids": [
+            "actual658_horizontal_finite_point_audit"
+          ],
+          "acceptance_scope": "separate_named_audit_of_exact_imported_primary_artifact",
+          "work_kind": "separate_named_axiom_audit",
+          "comment_status_cleanup_applied": false,
+          "published_source_was_itself_compiled": true,
+          "comment_only_diff_path": null,
+          "named_audit_result_count": 4,
+          "source_bytes": 1451,
+          "file_count": 5,
+          "content_bytes": 29845
+        }
+      ],
+      "atomic_packet_file_count": 11
+    },
+    {
+      "module": "RequestProject.PNCohomology.PNCover",
+      "source_role": "primary",
+      "source_path": "verification/faltings-rr-20261023-delta09/isolated/abff3816ac827587/RequestProject/PNCohomology/PNCover.lean",
+      "primary_source_sha256": "fbcdc02de5b3e34d35cac79dd7930d9bca041326823142818cc92cc66de9f2ab",
+      "compiled_original_source_sha256": "abff3816ac827587ec8304ade1dab36773a4f700e499398ecd6acd9901215471",
+      "check_path": "verification/faltings-rr-20261023-delta09/isolated/abff3816ac827587/CHECK.json",
+      "check_sha256": "0f695e02a2e195b9b367efb525768e5be69fd6dc905568a53bd77f03fa0bcfec",
+      "named_audit_path": "verification/faltings-rr-20261023-delta09/isolated/abff3816ac827587/NAMED_AXIOM_AUDIT.json",
+      "named_audit_sha256": "11af1646073c0ba303e2dd3da9b4a6221cb69f238afc33ba91cbbe66e2518938",
+      "receipt_ids": [
+        "actual659_horizontal_pn_cover"
+      ],
+      "acceptance_scope": "selected_checked_owner_at_cutoff_individual_build_only",
+      "work_kind": "checked_import_only_compatibility_facade_not_new_mathematics",
+      "comment_status_cleanup_applied": true,
+      "published_source_was_itself_compiled": false,
+      "comment_only_diff_path": "verification/faltings-rr-20261023-delta09/isolated/abff3816ac827587/COMMENT_ONLY_STATUS_REMOVAL.diff",
+      "named_audit_result_count": 0,
+      "source_bytes": 673,
+      "file_count": 6,
+      "content_bytes": 21303,
+      "separate_named_audit_sources": [
+        {
+          "module": "FaltingsRRHorizontalPNCoverAudit",
+          "source_role": "audit",
+          "source_path": "verification/faltings-rr-20261023-delta09/isolated/abff3816ac827587/audits/e110ab4ce2dfbfee/FaltingsRRHorizontalPNCoverAudit.lean",
+          "primary_source_sha256": "e110ab4ce2dfbfeec2008fbb92cb76acfa5f463d7e11dda6185aa4158f29ed0c",
+          "compiled_original_source_sha256": "e110ab4ce2dfbfeec2008fbb92cb76acfa5f463d7e11dda6185aa4158f29ed0c",
+          "check_path": "verification/faltings-rr-20261023-delta09/isolated/abff3816ac827587/audits/e110ab4ce2dfbfee/CHECK.json",
+          "check_sha256": "15fa92cc8d5cac3e718483d82d7638b91f00caf2daf2ed21bddaf360a0cac157",
+          "named_audit_path": "verification/faltings-rr-20261023-delta09/isolated/abff3816ac827587/audits/e110ab4ce2dfbfee/NAMED_AXIOM_AUDIT.json",
+          "named_audit_sha256": "6df3fbe0242b9b0be1060db43d1baefd3bf7c7906b424eb195158c816f112a46",
+          "receipt_ids": [
+            "actual660_horizontal_pn_cover_audit"
+          ],
+          "acceptance_scope": "separate_named_audit_of_exact_imported_primary_artifact",
+          "work_kind": "separate_named_axiom_audit",
+          "comment_status_cleanup_applied": false,
+          "published_source_was_itself_compiled": true,
+          "comment_only_diff_path": null,
+          "named_audit_result_count": 36,
+          "source_bytes": 2799,
+          "file_count": 5,
+          "content_bytes": 59360
+        }
+      ],
+      "atomic_packet_file_count": 11
+    },
+    {
+      "module": "RequestProject.ProjectiveFiniteness.QuasicoherentCech",
+      "source_role": "primary",
+      "source_path": "verification/faltings-rr-20261023-delta09/isolated/10afe30ce39ee280/RequestProject/ProjectiveFiniteness/QuasicoherentCech.lean",
+      "primary_source_sha256": "10afe30ce39ee280e28f492eb3cf25039772cc17c2aef15dcc8f54b0a306859d",
+      "compiled_original_source_sha256": "10afe30ce39ee280e28f492eb3cf25039772cc17c2aef15dcc8f54b0a306859d",
+      "check_path": "verification/faltings-rr-20261023-delta09/isolated/10afe30ce39ee280/CHECK.json",
+      "check_sha256": "03aee2a8d4558c1e0a4cf95f55a7c45aee69cf95515a9b3fb3b6fd17d5f4b0c7",
+      "named_audit_path": "verification/faltings-rr-20261023-delta09/isolated/10afe30ce39ee280/NAMED_AXIOM_AUDIT.json",
+      "named_audit_sha256": "2e15cff18ca99a277cc33b32f27e9e83988d7f6c70ab3cbb8bf7035c5f09e3e1",
+      "receipt_ids": [
+        "actual661_horizontal_quasicoherent_cech"
+      ],
+      "acceptance_scope": "selected_checked_owner_at_cutoff_individual_build_only",
+      "work_kind": "checked_required_dependency_or_compatibility_source_not_claimed_new_math",
+      "comment_status_cleanup_applied": false,
+      "published_source_was_itself_compiled": true,
+      "comment_only_diff_path": null,
+      "named_audit_result_count": 0,
+      "source_bytes": 3689,
+      "file_count": 5,
+      "content_bytes": 20903,
+      "separate_named_audit_sources": [
+        {
+          "module": "FaltingsRRHorizontalQuasicoherentCechAudit",
+          "source_role": "audit",
+          "source_path": "verification/faltings-rr-20261023-delta09/isolated/10afe30ce39ee280/audits/f2b0cda1e103a8bc/FaltingsRRHorizontalQuasicoherentCechAudit.lean",
+          "primary_source_sha256": "f2b0cda1e103a8bc908afc7471e2a8cb6e1928700a6f48c2b60f5b0e0ca1ebbc",
+          "compiled_original_source_sha256": "f2b0cda1e103a8bc908afc7471e2a8cb6e1928700a6f48c2b60f5b0e0ca1ebbc",
+          "check_path": "verification/faltings-rr-20261023-delta09/isolated/10afe30ce39ee280/audits/f2b0cda1e103a8bc/CHECK.json",
+          "check_sha256": "c85149fbe2a3c4fdc3bda56e0bc031885f8acf7da43188ac1d6e8046b17797f8",
+          "named_audit_path": "verification/faltings-rr-20261023-delta09/isolated/10afe30ce39ee280/audits/f2b0cda1e103a8bc/NAMED_AXIOM_AUDIT.json",
+          "named_audit_sha256": "3556c50e3202635624693e10a4dc6ca5898ada1840f2d2e3abe3068c9158a4ca",
+          "receipt_ids": [
+            "actual662_horizontal_quasicoherent_cech_audit"
+          ],
+          "acceptance_scope": "separate_named_audit_of_exact_imported_primary_artifact",
+          "work_kind": "separate_named_axiom_audit",
+          "comment_status_cleanup_applied": false,
+          "published_source_was_itself_compiled": true,
+          "comment_only_diff_path": null,
+          "named_audit_result_count": 7,
+          "source_bytes": 1157,
+          "file_count": 5,
+          "content_bytes": 28115
+        }
+      ],
+      "atomic_packet_file_count": 10
+    },
+    {
+      "module": "RequestProject.DRR.InsertionMaps.ProjectiveCechExact",
+      "source_role": "primary",
+      "source_path": "verification/faltings-rr-20261023-delta09/isolated/c0d366b5eccdd37e/RequestProject/DRR/InsertionMaps/ProjectiveCechExact.lean",
+      "primary_source_sha256": "c0d366b5eccdd37e37ac30557542521ac3d97e98915eb4907bfa03c2cd498318",
+      "compiled_original_source_sha256": "c0d366b5eccdd37e37ac30557542521ac3d97e98915eb4907bfa03c2cd498318",
+      "check_path": "verification/faltings-rr-20261023-delta09/isolated/c0d366b5eccdd37e/CHECK.json",
+      "check_sha256": "2c885b5a21e70617f479dd02698baba81404f7fde46797d80a29595654901b99",
+      "named_audit_path": "verification/faltings-rr-20261023-delta09/isolated/c0d366b5eccdd37e/NAMED_AXIOM_AUDIT.json",
+      "named_audit_sha256": "db5ac831e90721501d8cbb156a3cb71a22832969faa7b8f799cd2d1f176e0db9",
+      "receipt_ids": [
+        "actual663_horizontal_projective_cech_exact"
+      ],
+      "acceptance_scope": "selected_checked_owner_at_cutoff_individual_build_only",
+      "work_kind": "checked_required_dependency_or_compatibility_source_not_claimed_new_math",
+      "comment_status_cleanup_applied": false,
+      "published_source_was_itself_compiled": true,
+      "comment_only_diff_path": null,
+      "named_audit_result_count": 0,
+      "source_bytes": 8868,
+      "file_count": 5,
+      "content_bytes": 36612,
+      "separate_named_audit_sources": [
+        {
+          "module": "FaltingsRRHorizontalProjectiveCechExactAudit",
+          "source_role": "audit",
+          "source_path": "verification/faltings-rr-20261023-delta09/isolated/c0d366b5eccdd37e/audits/2dc4b5213930fd2e/FaltingsRRHorizontalProjectiveCechExactAudit.lean",
+          "primary_source_sha256": "2dc4b5213930fd2eb68ce20d752d89504b81fc452b4e18fd4497dbf733608163",
+          "compiled_original_source_sha256": "2dc4b5213930fd2eb68ce20d752d89504b81fc452b4e18fd4497dbf733608163",
+          "check_path": "verification/faltings-rr-20261023-delta09/isolated/c0d366b5eccdd37e/audits/2dc4b5213930fd2e/CHECK.json",
+          "check_sha256": "039741297cc2b19a2612b2d3990392383dd217a1812c47b68fe25204168fb603",
+          "named_audit_path": "verification/faltings-rr-20261023-delta09/isolated/c0d366b5eccdd37e/audits/2dc4b5213930fd2e/NAMED_AXIOM_AUDIT.json",
+          "named_audit_sha256": "dcf007123dd22e6fd7ccd312859473ac868157cb9fc240f5e50ac47b591262d9",
+          "receipt_ids": [
+            "actual664_horizontal_projective_cech_exact_audit"
+          ],
+          "acceptance_scope": "separate_named_audit_of_exact_imported_primary_artifact",
+          "work_kind": "separate_named_axiom_audit",
+          "comment_status_cleanup_applied": false,
+          "published_source_was_itself_compiled": true,
+          "comment_only_diff_path": null,
+          "named_audit_result_count": 14,
+          "source_bytes": 1613,
+          "file_count": 5,
+          "content_bytes": 41590
+        }
+      ],
+      "atomic_packet_file_count": 10
+    },
+    {
+      "module": "RequestProject.DRR.Divisor.InsertionGeometricCore",
+      "source_role": "primary",
+      "source_path": "verification/faltings-rr-20261023-delta09/isolated/3b7c21834302c7fc/RequestProject/DRR/Divisor/InsertionGeometricCore.lean",
+      "primary_source_sha256": "3b7c21834302c7fc80eaa3a27361a0c120b7170459f7b9b5a68a1c6ef84a0bca",
+      "compiled_original_source_sha256": "3b7c21834302c7fc80eaa3a27361a0c120b7170459f7b9b5a68a1c6ef84a0bca",
+      "check_path": "verification/faltings-rr-20261023-delta09/isolated/3b7c21834302c7fc/CHECK.json",
+      "check_sha256": "817a4e5673e490a94d163fddc75289302d80d5cbc42cb2d1648b300d4efde953",
+      "named_audit_path": "verification/faltings-rr-20261023-delta09/isolated/3b7c21834302c7fc/NAMED_AXIOM_AUDIT.json",
+      "named_audit_sha256": "bd696713ef6bb00a81197d8e1432101a7b3d2ae83b05869b004d75b737ebef68",
+      "receipt_ids": [
+        "actual670_horizontal_insertion_geometric_plain"
+      ],
+      "acceptance_scope": "selected_checked_owner_at_cutoff_individual_build_only",
+      "work_kind": "checked_required_dependency_or_compatibility_source_not_claimed_new_math",
+      "comment_status_cleanup_applied": false,
+      "published_source_was_itself_compiled": true,
+      "comment_only_diff_path": null,
+      "named_audit_result_count": 0,
+      "source_bytes": 8335,
+      "file_count": 5,
+      "content_bytes": 34552,
+      "separate_named_audit_sources": [
+        {
+          "module": "FaltingsRRHorizontalInsertionGeometricCoreAudit",
+          "source_role": "audit",
+          "source_path": "verification/faltings-rr-20261023-delta09/isolated/3b7c21834302c7fc/audits/eb2f5ec4068c820f/FaltingsRRHorizontalInsertionGeometricCoreAudit.lean",
+          "primary_source_sha256": "eb2f5ec4068c820ff2410bb4783936d45b055d411e27d8ca007e7fbb9154e6bb",
+          "compiled_original_source_sha256": "eb2f5ec4068c820ff2410bb4783936d45b055d411e27d8ca007e7fbb9154e6bb",
+          "check_path": "verification/faltings-rr-20261023-delta09/isolated/3b7c21834302c7fc/audits/eb2f5ec4068c820f/CHECK.json",
+          "check_sha256": "c6276b260311e897e5c2139f7459c4f4346a46e398fe8bdb3aadaac37242fdd4",
+          "named_audit_path": "verification/faltings-rr-20261023-delta09/isolated/3b7c21834302c7fc/audits/eb2f5ec4068c820f/NAMED_AXIOM_AUDIT.json",
+          "named_audit_sha256": "60eaebc0c3b64bc23d6aa50b558ac2fc21c49702f7dbdd342bad2a948d492c73",
+          "receipt_ids": [
+            "actual671_horizontal_insertion_geometric_audit"
+          ],
+          "acceptance_scope": "separate_named_audit_of_exact_imported_primary_artifact",
+          "work_kind": "separate_named_axiom_audit",
+          "comment_status_cleanup_applied": false,
+          "published_source_was_itself_compiled": true,
+          "comment_only_diff_path": null,
+          "named_audit_result_count": 10,
+          "source_bytes": 1254,
+          "file_count": 5,
+          "content_bytes": 33884
+        }
+      ],
+      "atomic_packet_file_count": 10
+    },
+    {
+      "module": "RequestProject.DRR.FiniteProjectivityCore",
+      "source_role": "primary",
+      "source_path": "verification/faltings-rr-20261023-delta09/isolated/b89f5a5b83aab317/RequestProject/DRR/FiniteProjectivityCore.lean",
+      "primary_source_sha256": "b89f5a5b83aab317378ffce2f8c670e33894470bfeebd5c5a7fe8aa2c97e2ef1",
+      "compiled_original_source_sha256": "b89f5a5b83aab317378ffce2f8c670e33894470bfeebd5c5a7fe8aa2c97e2ef1",
+      "check_path": "verification/faltings-rr-20261023-delta09/isolated/b89f5a5b83aab317/CHECK.json",
+      "check_sha256": "2f3104a55450b18370529e2d930ed73e807b5bcff4a5198b0054738de79be300",
+      "named_audit_path": "verification/faltings-rr-20261023-delta09/isolated/b89f5a5b83aab317/NAMED_AXIOM_AUDIT.json",
+      "named_audit_sha256": "0723333ea6942ae214e6905d4a0c31a7057defa9201ebc643b04904818393e01",
+      "receipt_ids": [
+        "actual672_horizontal_finite_projectivity_core"
+      ],
+      "acceptance_scope": "selected_checked_owner_at_cutoff_individual_build_only",
+      "work_kind": "checked_required_dependency_or_compatibility_source_not_claimed_new_math",
+      "comment_status_cleanup_applied": false,
+      "published_source_was_itself_compiled": true,
+      "comment_only_diff_path": null,
+      "named_audit_result_count": 0,
+      "source_bytes": 765,
+      "file_count": 5,
+      "content_bytes": 15607,
+      "separate_named_audit_sources": [
+        {
+          "module": "FaltingsRRHorizontalFiniteProjectivityCoreAudit",
+          "source_role": "audit",
+          "source_path": "verification/faltings-rr-20261023-delta09/isolated/b89f5a5b83aab317/audits/f751534fcb858fd3/FaltingsRRHorizontalFiniteProjectivityCoreAudit.lean",
+          "primary_source_sha256": "f751534fcb858fd3cde6cc03889f76c51efd56651dd7c2a2927db8674f928ad5",
+          "compiled_original_source_sha256": "f751534fcb858fd3cde6cc03889f76c51efd56651dd7c2a2927db8674f928ad5",
+          "check_path": "verification/faltings-rr-20261023-delta09/isolated/b89f5a5b83aab317/audits/f751534fcb858fd3/CHECK.json",
+          "check_sha256": "686b4b2e1504a9c087c510d0a675c86c571fe8aa7d04b0d1ab72a7414edf306b",
+          "named_audit_path": "verification/faltings-rr-20261023-delta09/isolated/b89f5a5b83aab317/audits/f751534fcb858fd3/NAMED_AXIOM_AUDIT.json",
+          "named_audit_sha256": "178054ad6cffae41654dc177dacfa475705e5f437185d8c84978f21e06be87c5",
+          "receipt_ids": [
+            "actual673_horizontal_finite_projectivity_audit"
+          ],
+          "acceptance_scope": "separate_named_audit_of_exact_imported_primary_artifact",
+          "work_kind": "separate_named_axiom_audit",
+          "comment_status_cleanup_applied": false,
+          "published_source_was_itself_compiled": true,
+          "comment_only_diff_path": null,
+          "named_audit_result_count": 1,
+          "source_bytes": 703,
+          "file_count": 5,
+          "content_bytes": 16174
+        }
+      ],
+      "atomic_packet_file_count": 10
+    },
+    {
+      "module": "RequestProject.DRR.Divisor.NormLineProjectiveGeometricCore",
+      "source_role": "primary",
+      "source_path": "verification/faltings-rr-20261023-delta09/isolated/e7966ccf7df4668e/RequestProject/DRR/Divisor/NormLineProjectiveGeometricCore.lean",
+      "primary_source_sha256": "e7966ccf7df4668e9d78a31638290434612fc62f043a9b76fb802379c245f25a",
+      "compiled_original_source_sha256": "e7966ccf7df4668e9d78a31638290434612fc62f043a9b76fb802379c245f25a",
+      "check_path": "verification/faltings-rr-20261023-delta09/isolated/e7966ccf7df4668e/CHECK.json",
+      "check_sha256": "51bb61cb57a0655733dfd21d0ef217a6615a858102e8a2fa14e537204e788d50",
+      "named_audit_path": "verification/faltings-rr-20261023-delta09/isolated/e7966ccf7df4668e/NAMED_AXIOM_AUDIT.json",
+      "named_audit_sha256": "afd8596bff0e1d1f4ecbb2777eb0fb341288fe8097cee3cf2553b2373dea929e",
+      "receipt_ids": [
+        "actual674_horizontal_quotient_projectivity_geometry"
+      ],
+      "acceptance_scope": "selected_checked_owner_at_cutoff_individual_build_only",
+      "work_kind": "checked_required_dependency_or_compatibility_source_not_claimed_new_math",
+      "comment_status_cleanup_applied": false,
+      "published_source_was_itself_compiled": true,
+      "comment_only_diff_path": null,
+      "named_audit_result_count": 0,
+      "source_bytes": 5209,
+      "file_count": 5,
+      "content_bytes": 23229,
+      "separate_named_audit_sources": [
+        {
+          "module": "FaltingsRRHorizontalNormLineProjectiveGeometricCoreAudit",
+          "source_role": "audit",
+          "source_path": "verification/faltings-rr-20261023-delta09/isolated/e7966ccf7df4668e/audits/c54db6a4a0eb49ff/FaltingsRRHorizontalNormLineProjectiveGeometricCoreAudit.lean",
+          "primary_source_sha256": "c54db6a4a0eb49ffe4f4ad6607083d23cafd9be3eec4e1df6cf35449ff76726f",
+          "compiled_original_source_sha256": "c54db6a4a0eb49ffe4f4ad6607083d23cafd9be3eec4e1df6cf35449ff76726f",
+          "check_path": "verification/faltings-rr-20261023-delta09/isolated/e7966ccf7df4668e/audits/c54db6a4a0eb49ff/CHECK.json",
+          "check_sha256": "4a8294d24c41c643abafb02a47c7f0406bf2b3946c6932ba2be5a8796f031bf2",
+          "named_audit_path": "verification/faltings-rr-20261023-delta09/isolated/e7966ccf7df4668e/audits/c54db6a4a0eb49ff/NAMED_AXIOM_AUDIT.json",
+          "named_audit_sha256": "4d3e6acd87957de9994036e8c09d20d84e9d7cf9c3ffa8918bcba2ffdc017ac9",
+          "receipt_ids": [
+            "actual675_horizontal_quotient_projectivity_audit"
+          ],
+          "acceptance_scope": "separate_named_audit_of_exact_imported_primary_artifact",
+          "work_kind": "separate_named_axiom_audit",
+          "comment_status_cleanup_applied": false,
+          "published_source_was_itself_compiled": true,
+          "comment_only_diff_path": null,
+          "named_audit_result_count": 4,
+          "source_bytes": 855,
+          "file_count": 5,
+          "content_bytes": 22198
+        }
+      ],
+      "atomic_packet_file_count": 10
+    },
+    {
+      "module": "RequestProject.DRR.Divisor.CurveInsertionGeometricSupport",
+      "source_role": "primary",
+      "source_path": "verification/faltings-rr-20261023-delta09/isolated/9e266bf7b87dc7af/RequestProject/DRR/Divisor/CurveInsertionGeometricSupport.lean",
+      "primary_source_sha256": "9e266bf7b87dc7afc482d0655cfc70732bd01c02919cd51b4b8c93f4c6597f1c",
+      "compiled_original_source_sha256": "9e266bf7b87dc7afc482d0655cfc70732bd01c02919cd51b4b8c93f4c6597f1c",
+      "check_path": "verification/faltings-rr-20261023-delta09/isolated/9e266bf7b87dc7af/CHECK.json",
+      "check_sha256": "9fe91627e1c190fc325548745648ac3b9e226592b7d0d1cd0a6293bf8dc9dca4",
+      "named_audit_path": "verification/faltings-rr-20261023-delta09/isolated/9e266bf7b87dc7af/NAMED_AXIOM_AUDIT.json",
+      "named_audit_sha256": "83a09203492362d11a701fa4f21a304355e50509ec5d5c3fd1ae6cb0111090c5",
+      "receipt_ids": [
+        "actual677_horizontal_curve_support_existing_rank"
+      ],
+      "acceptance_scope": "selected_checked_owner_at_cutoff_individual_build_only",
+      "work_kind": "checked_required_dependency_or_compatibility_source_not_claimed_new_math",
+      "comment_status_cleanup_applied": false,
+      "published_source_was_itself_compiled": true,
+      "comment_only_diff_path": null,
+      "named_audit_result_count": 0,
+      "source_bytes": 1988,
+      "file_count": 5,
+      "content_bytes": 18759,
+      "separate_named_audit_sources": [
+        {
+          "module": "FaltingsRRHorizontalCurveInsertionGeometricSupportAudit",
+          "source_role": "audit",
+          "source_path": "verification/faltings-rr-20261023-delta09/isolated/9e266bf7b87dc7af/audits/b8304a52b0d25ef6/FaltingsRRHorizontalCurveInsertionGeometricSupportAudit.lean",
+          "primary_source_sha256": "b8304a52b0d25ef6c5098ee681a0ce3d94be60a632cad93d5cc1bfaf5ba5bb9b",
+          "compiled_original_source_sha256": "b8304a52b0d25ef6c5098ee681a0ce3d94be60a632cad93d5cc1bfaf5ba5bb9b",
+          "check_path": "verification/faltings-rr-20261023-delta09/isolated/9e266bf7b87dc7af/audits/b8304a52b0d25ef6/CHECK.json",
+          "check_sha256": "6980604f596305b969d8ddd420d21b8b3dfb372ec91bdf3df7249dcc60066316",
+          "named_audit_path": "verification/faltings-rr-20261023-delta09/isolated/9e266bf7b87dc7af/audits/b8304a52b0d25ef6/NAMED_AXIOM_AUDIT.json",
+          "named_audit_sha256": "7e9887fc4a57101fdbff2a75395209bc53f6e86d94a880ba56ef101b1e52c21e",
+          "receipt_ids": [
+            "actual678_horizontal_curve_support_audit"
+          ],
+          "acceptance_scope": "separate_named_audit_of_exact_imported_primary_artifact",
+          "work_kind": "separate_named_axiom_audit",
+          "comment_status_cleanup_applied": false,
+          "published_source_was_itself_compiled": true,
+          "comment_only_diff_path": null,
+          "named_audit_result_count": 3,
+          "source_bytes": 819,
+          "file_count": 5,
+          "content_bytes": 20562
+        }
+      ],
+      "atomic_packet_file_count": 10
+    },
+    {
+      "module": "RequestProject.SerreLambda.ArithmeticLambdaLineData",
+      "source_role": "primary",
+      "source_path": "verification/faltings-rr-20261023-delta09/isolated/e77033a5768c274d/RequestProject/SerreLambda/ArithmeticLambdaLineData.lean",
+      "primary_source_sha256": "eac40b98b37135db4d3f268265e0676ff659d8fdc67ff53572cc8fc6942245f6",
+      "compiled_original_source_sha256": "e77033a5768c274d4f22d09fc2e64e810ff5f1394427d37cfbf1df97eff27ec0",
+      "check_path": "verification/faltings-rr-20261023-delta09/isolated/e77033a5768c274d/CHECK.json",
+      "check_sha256": "8489fc4d780895fe456033d281e256fda0ba751a04a0ad12a3668b44eec171f1",
+      "named_audit_path": "verification/faltings-rr-20261023-delta09/isolated/e77033a5768c274d/NAMED_AXIOM_AUDIT.json",
+      "named_audit_sha256": "426a128bdf52812bc4a9034f84835418db334aa62fef8aa1dc5b7f6ba991979e",
+      "receipt_ids": [
+        "actual680_horizontal_arithmetic_lambda_data"
+      ],
+      "acceptance_scope": "selected_checked_owner_at_cutoff_individual_build_only",
+      "work_kind": "checked_required_dependency_or_compatibility_source_not_claimed_new_math",
+      "comment_status_cleanup_applied": true,
+      "published_source_was_itself_compiled": false,
+      "comment_only_diff_path": "verification/faltings-rr-20261023-delta09/isolated/e77033a5768c274d/COMMENT_ONLY_STATUS_REMOVAL.diff",
+      "named_audit_result_count": 0,
+      "source_bytes": 2046,
+      "file_count": 6,
+      "content_bytes": 21803,
+      "separate_named_audit_sources": [
+        {
+          "module": "FaltingsRRArithmeticLambdaLineDataAudit",
+          "source_role": "audit",
+          "source_path": "verification/faltings-rr-20261023-delta09/isolated/e77033a5768c274d/audits/ba402f3cd660ee23/FaltingsRRArithmeticLambdaLineDataAudit.lean",
+          "primary_source_sha256": "8f50cf19c868497badc28d24ba6c5dfd78159f36c3fe01c3c7e9263650c8b0d3",
+          "compiled_original_source_sha256": "ba402f3cd660ee234b33b26ec88dd9eafc6971d0c8c20b750c92d9ad58e350a7",
+          "check_path": "verification/faltings-rr-20261023-delta09/isolated/e77033a5768c274d/audits/ba402f3cd660ee23/CHECK.json",
+          "check_sha256": "59185590782cc527088329de27ba9827256adef2e5f052604ecda344f393d69d",
+          "named_audit_path": "verification/faltings-rr-20261023-delta09/isolated/e77033a5768c274d/audits/ba402f3cd660ee23/NAMED_AXIOM_AUDIT.json",
+          "named_audit_sha256": "5487f47fba3000d0aef051ed81619d8c539c8a46a629bf4c37d33beae84cb654",
+          "receipt_ids": [
+            "actual681_horizontal_arithmetic_lambda_data_audit"
+          ],
+          "acceptance_scope": "separate_named_audit_of_exact_imported_primary_artifact",
+          "work_kind": "separate_named_axiom_audit",
+          "comment_status_cleanup_applied": true,
+          "published_source_was_itself_compiled": false,
+          "comment_only_diff_path": "verification/faltings-rr-20261023-delta09/isolated/e77033a5768c274d/audits/ba402f3cd660ee23/COMMENT_ONLY_STATUS_REMOVAL.diff",
+          "named_audit_result_count": 3,
+          "source_bytes": 1251,
+          "file_count": 6,
+          "content_bytes": 23018
+        }
+      ],
+      "atomic_packet_file_count": 12
+    },
+    {
+      "module": "RequestProject.DRR.InsertionMaps.ProjectiveCechExactGeometric",
+      "source_role": "primary",
+      "source_path": "verification/faltings-rr-20261023-delta09/isolated/149e9c1f7cda7f03/RequestProject/DRR/InsertionMaps/ProjectiveCechExactGeometric.lean",
+      "primary_source_sha256": "149e9c1f7cda7f03ff86b0d3ef5777c3e4b76305d61d07809a0513fde0fd64d0",
+      "compiled_original_source_sha256": "149e9c1f7cda7f03ff86b0d3ef5777c3e4b76305d61d07809a0513fde0fd64d0",
+      "check_path": "verification/faltings-rr-20261023-delta09/isolated/149e9c1f7cda7f03/CHECK.json",
+      "check_sha256": "3599f1d07802acf2e62ce2d6e643c132df8d47834be8cda393f94cbbc31d6679",
+      "named_audit_path": "verification/faltings-rr-20261023-delta09/isolated/149e9c1f7cda7f03/NAMED_AXIOM_AUDIT.json",
+      "named_audit_sha256": "06decea6c4eea0c7348878413a3303d3b36eca5d98db4408919c1b5ecaf89cab",
+      "receipt_ids": [
+        "actual683_horizontal_projective_cech_geometric"
+      ],
+      "acceptance_scope": "selected_checked_owner_at_cutoff_individual_build_only",
+      "work_kind": "checked_required_dependency_or_compatibility_source_not_claimed_new_math",
+      "comment_status_cleanup_applied": false,
+      "published_source_was_itself_compiled": true,
+      "comment_only_diff_path": null,
+      "named_audit_result_count": 0,
+      "source_bytes": 8882,
+      "file_count": 5,
+      "content_bytes": 37607,
+      "separate_named_audit_sources": [
+        {
+          "module": "FaltingsRRHorizontalProjectiveCechExactGeometricAudit",
+          "source_role": "audit",
+          "source_path": "verification/faltings-rr-20261023-delta09/isolated/149e9c1f7cda7f03/audits/8ab61c8452b1c15e/FaltingsRRHorizontalProjectiveCechExactGeometricAudit.lean",
+          "primary_source_sha256": "8ab61c8452b1c15e81e2efb27254ef5bdf093aef1b8ca57f65f44a3cfde07518",
+          "compiled_original_source_sha256": "8ab61c8452b1c15e81e2efb27254ef5bdf093aef1b8ca57f65f44a3cfde07518",
+          "check_path": "verification/faltings-rr-20261023-delta09/isolated/149e9c1f7cda7f03/audits/8ab61c8452b1c15e/CHECK.json",
+          "check_sha256": "fec4532a882ec87efb30da13b40af686bdb3af5b76e1a18430687c79b9fb816d",
+          "named_audit_path": "verification/faltings-rr-20261023-delta09/isolated/149e9c1f7cda7f03/audits/8ab61c8452b1c15e/NAMED_AXIOM_AUDIT.json",
+          "named_audit_sha256": "a9d4611e8da48bcc8a7a0da61a30ae13dcf1329cf2c08cd9971d9e259102733c",
+          "receipt_ids": [
+            "actual684_horizontal_projective_cech_geometric_audit"
+          ],
+          "acceptance_scope": "separate_named_audit_of_exact_imported_primary_artifact",
+          "work_kind": "separate_named_axiom_audit",
+          "comment_status_cleanup_applied": false,
+          "published_source_was_itself_compiled": true,
+          "comment_only_diff_path": null,
+          "named_audit_result_count": 14,
+          "source_bytes": 1622,
+          "file_count": 5,
+          "content_bytes": 41858
+        }
+      ],
+      "atomic_packet_file_count": 10
+    },
+    {
+      "module": "RequestProject.DRR.Divisor.CurveInsertionSequence",
+      "source_role": "primary",
+      "source_path": "verification/faltings-rr-20261023-delta09/isolated/1f8f1abea2c4f7d4/RequestProject/DRR/Divisor/CurveInsertionSequence.lean",
+      "primary_source_sha256": "1f8f1abea2c4f7d4a963e1b45bf174f4e2fb70dae70b09898f846e34ce9936bf",
+      "compiled_original_source_sha256": "1f8f1abea2c4f7d4a963e1b45bf174f4e2fb70dae70b09898f846e34ce9936bf",
+      "check_path": "verification/faltings-rr-20261023-delta09/isolated/1f8f1abea2c4f7d4/CHECK.json",
+      "check_sha256": "d8a9da128f3159e80ef6c27b19a52b800ba866f073642961f6a72798ebf23912",
+      "named_audit_path": "verification/faltings-rr-20261023-delta09/isolated/1f8f1abea2c4f7d4/NAMED_AXIOM_AUDIT.json",
+      "named_audit_sha256": "333576de6da79c43431bd6554c51d2bf1a041dfc15001492849ba9917539c27f",
+      "receipt_ids": [
+        "actual685_horizontal_curve_insertion_sequence_compatible"
+      ],
+      "acceptance_scope": "selected_checked_owner_at_cutoff_individual_build_only",
+      "work_kind": "checked_required_dependency_or_compatibility_source_not_claimed_new_math",
+      "comment_status_cleanup_applied": false,
+      "published_source_was_itself_compiled": true,
+      "comment_only_diff_path": null,
+      "named_audit_result_count": 11,
+      "source_bytes": 8733,
+      "file_count": 5,
+      "content_bytes": 40106,
+      "separate_named_audit_sources": [
+        {
+          "module": "FaltingsRRHorizontalCurveInsertionSequenceAudit",
+          "source_role": "audit",
+          "source_path": "verification/faltings-rr-20261023-delta09/isolated/1f8f1abea2c4f7d4/audits/704f2265d98ba37a/FaltingsRRHorizontalCurveInsertionSequenceAudit.lean",
+          "primary_source_sha256": "704f2265d98ba37a9dfc0895ce46a82710891dc89fabf985860d71e1f539797b",
+          "compiled_original_source_sha256": "704f2265d98ba37a9dfc0895ce46a82710891dc89fabf985860d71e1f539797b",
+          "check_path": "verification/faltings-rr-20261023-delta09/isolated/1f8f1abea2c4f7d4/audits/704f2265d98ba37a/CHECK.json",
+          "check_sha256": "e6913faf727c960e7841ed5df2e89d4b910aeb791756a6715f573aec552e6675",
+          "named_audit_path": "verification/faltings-rr-20261023-delta09/isolated/1f8f1abea2c4f7d4/audits/704f2265d98ba37a/NAMED_AXIOM_AUDIT.json",
+          "named_audit_sha256": "7d1847a5d29a309ef36d0d0d4bcb118a9582861e735c33e67f68733ebe612bfa",
+          "receipt_ids": [
+            "actual686_horizontal_curve_insertion_sequence_audit"
+          ],
+          "acceptance_scope": "separate_named_audit_of_exact_imported_primary_artifact",
+          "work_kind": "separate_named_axiom_audit",
+          "comment_status_cleanup_applied": false,
+          "published_source_was_itself_compiled": true,
+          "comment_only_diff_path": null,
+          "named_audit_result_count": 11,
+          "source_bytes": 1306,
+          "file_count": 5,
+          "content_bytes": 35878
+        }
+      ],
+      "atomic_packet_file_count": 10
+    },
+    {
+      "module": "FaltingsRRActualAmbientConnecting",
+      "source_role": "primary",
+      "source_path": "verification/faltings-rr-20261023-delta09/isolated/af157b536e01e663/FaltingsRRActualAmbientConnecting.lean",
+      "primary_source_sha256": "2ba5c5f0699ec8cefb315348c1b09002977fc1045ead6d885e595a4671c4d50d",
+      "compiled_original_source_sha256": "af157b536e01e663833177fe89b22858d48397bd18b7af821b20ffa222c1bed2",
+      "check_path": "verification/faltings-rr-20261023-delta09/isolated/af157b536e01e663/CHECK.json",
+      "check_sha256": "d1366277be6ad9ebfec3432dd19c39eeb42b48bc38c7d22235ba3614ec2ca9fe",
+      "named_audit_path": "verification/faltings-rr-20261023-delta09/isolated/af157b536e01e663/NAMED_AXIOM_AUDIT.json",
+      "named_audit_sha256": "1130dff89c774384ff5ae6df95753c2052fc18d2c31778584cdc3cbb25108c9b",
+      "receipt_ids": [
+        "actual689_horizontal_ambient_connecting_comment"
+      ],
+      "acceptance_scope": "selected_checked_owner_at_cutoff_individual_build_only",
+      "work_kind": "checked_faltings_application_or_explicit_proved_prefix",
+      "comment_status_cleanup_applied": true,
+      "published_source_was_itself_compiled": false,
+      "comment_only_diff_path": "verification/faltings-rr-20261023-delta09/isolated/af157b536e01e663/COMMENT_ONLY_STATUS_REMOVAL.diff",
+      "named_audit_result_count": 4,
+      "source_bytes": 19714,
+      "file_count": 6,
+      "content_bytes": 47360,
+      "separate_named_audit_sources": [
+        {
+          "module": "FaltingsRRHorizontalAmbientConnectingAudit",
+          "source_role": "audit",
+          "source_path": "verification/faltings-rr-20261023-delta09/isolated/af157b536e01e663/audits/7608835e3bf139d3/FaltingsRRHorizontalAmbientConnectingAudit.lean",
+          "primary_source_sha256": "7608835e3bf139d38ec3090dacdd24480769268986d12e07191600581507fdd6",
+          "compiled_original_source_sha256": "7608835e3bf139d38ec3090dacdd24480769268986d12e07191600581507fdd6",
+          "check_path": "verification/faltings-rr-20261023-delta09/isolated/af157b536e01e663/audits/7608835e3bf139d3/CHECK.json",
+          "check_sha256": "d874cb247416446d2dd579ef321f4a7fab7eff5da63e6dddbfc0cd5861863777",
+          "named_audit_path": "verification/faltings-rr-20261023-delta09/isolated/af157b536e01e663/audits/7608835e3bf139d3/NAMED_AXIOM_AUDIT.json",
+          "named_audit_sha256": "9a7868bafc33b520923eec41edc284aa2760b7b9cc57acf69eb511f81e226282",
+          "receipt_ids": [
+            "actual690_horizontal_ambient_connecting_audit"
+          ],
+          "acceptance_scope": "separate_named_audit_of_exact_imported_primary_artifact",
+          "work_kind": "separate_named_axiom_audit",
+          "comment_status_cleanup_applied": false,
+          "published_source_was_itself_compiled": true,
+          "comment_only_diff_path": null,
+          "named_audit_result_count": 1,
+          "source_bytes": 714,
+          "file_count": 5,
+          "content_bytes": 16959
+        }
+      ],
+      "atomic_packet_file_count": 11
+    },
+    {
+      "module": "RequestProject.DRR.Divisor.CurveInsertionQuotientData",
+      "source_role": "primary",
+      "source_path": "verification/faltings-rr-20261023-delta09/isolated/1430af4dd91fa617/RequestProject/DRR/Divisor/CurveInsertionQuotientData.lean",
+      "primary_source_sha256": "1430af4dd91fa6173c0dc7e0b9e2df859f19add137fe0608b08acd332cff29ea",
+      "compiled_original_source_sha256": "1430af4dd91fa6173c0dc7e0b9e2df859f19add137fe0608b08acd332cff29ea",
+      "check_path": "verification/faltings-rr-20261023-delta09/isolated/1430af4dd91fa617/CHECK.json",
+      "check_sha256": "6249de826afce8b3a297e205e191e86a4802a36ad00a5488644c7d22a4800e64",
+      "named_audit_path": "verification/faltings-rr-20261023-delta09/isolated/1430af4dd91fa617/NAMED_AXIOM_AUDIT.json",
+      "named_audit_sha256": "1c78d62d9458f53ecf5c99c32aad1fc363b44647ade2e02f07d538cbbc618221",
+      "receipt_ids": [
+        "actual691_horizontal_curve_quotient_data"
+      ],
+      "acceptance_scope": "selected_checked_owner_at_cutoff_individual_build_only",
+      "work_kind": "checked_required_dependency_or_compatibility_source_not_claimed_new_math",
+      "comment_status_cleanup_applied": false,
+      "published_source_was_itself_compiled": true,
+      "comment_only_diff_path": null,
+      "named_audit_result_count": 0,
+      "source_bytes": 1675,
+      "file_count": 5,
+      "content_bytes": 15508,
+      "separate_named_audit_sources": [
+        {
+          "module": "FaltingsRRHorizontalCurveInsertionQuotientDataAudit",
+          "source_role": "audit",
+          "source_path": "verification/faltings-rr-20261023-delta09/isolated/1430af4dd91fa617/audits/22e52fd3a13ad3bc/FaltingsRRHorizontalCurveInsertionQuotientDataAudit.lean",
+          "primary_source_sha256": "22e52fd3a13ad3bc36cddc93a162bb1aeaa7fe4b596bdf8ad14db01810306a34",
+          "compiled_original_source_sha256": "22e52fd3a13ad3bc36cddc93a162bb1aeaa7fe4b596bdf8ad14db01810306a34",
+          "check_path": "verification/faltings-rr-20261023-delta09/isolated/1430af4dd91fa617/audits/22e52fd3a13ad3bc/CHECK.json",
+          "check_sha256": "fe4744c583565ce39199e509002cf089ac134a46a9c5576dfa4aa134356ea01a",
+          "named_audit_path": "verification/faltings-rr-20261023-delta09/isolated/1430af4dd91fa617/audits/22e52fd3a13ad3bc/NAMED_AXIOM_AUDIT.json",
+          "named_audit_sha256": "f5f2abfdbf2ae7da724793ccd538cf66abb2fa007a230bd3f5ff6e44e2b373f2",
+          "receipt_ids": [
+            "actual692_horizontal_curve_quotient_data_audit"
+          ],
+          "acceptance_scope": "separate_named_audit_of_exact_imported_primary_artifact",
+          "work_kind": "separate_named_axiom_audit",
+          "comment_status_cleanup_applied": false,
+          "published_source_was_itself_compiled": true,
+          "comment_only_diff_path": null,
+          "named_audit_result_count": 2,
+          "source_bytes": 758,
+          "file_count": 5,
+          "content_bytes": 18434
+        }
+      ],
+      "atomic_packet_file_count": 10
+    },
+    {
+      "module": "RequestProject.DRR.InsertionMaps.DeterminantDataPullback",
+      "source_role": "primary",
+      "source_path": "verification/faltings-rr-20261023-delta09/isolated/d49958487671d0d4/RequestProject/DRR/InsertionMaps/DeterminantDataPullback.lean",
+      "primary_source_sha256": "d49958487671d0d44819f2eb8d7b345dfe5faf7d6b7279acf4a754cfab9b46f1",
+      "compiled_original_source_sha256": "d49958487671d0d44819f2eb8d7b345dfe5faf7d6b7279acf4a754cfab9b46f1",
+      "check_path": "verification/faltings-rr-20261023-delta09/isolated/d49958487671d0d4/CHECK.json",
+      "check_sha256": "283593c5ac57c7610ef452d7bd56e723ced7142d3da3129f98e4899a1b81ca2f",
+      "named_audit_path": "verification/faltings-rr-20261023-delta09/isolated/d49958487671d0d4/NAMED_AXIOM_AUDIT.json",
+      "named_audit_sha256": "7de8cdc02969d8072b9f7f207f4b766aafebe98458f8783368b9a86259c02ad4",
+      "receipt_ids": [
+        "actual695_horizontal_determinant_data_pullback"
+      ],
+      "acceptance_scope": "selected_checked_owner_at_cutoff_individual_build_only",
+      "work_kind": "checked_required_dependency_or_compatibility_source_not_claimed_new_math",
+      "comment_status_cleanup_applied": false,
+      "published_source_was_itself_compiled": true,
+      "comment_only_diff_path": null,
+      "named_audit_result_count": 0,
+      "source_bytes": 1556,
+      "file_count": 5,
+      "content_bytes": 17360,
+      "separate_named_audit_sources": [
+        {
+          "module": "FaltingsRRHorizontalDeterminantDataPullbackAudit",
+          "source_role": "audit",
+          "source_path": "verification/faltings-rr-20261023-delta09/isolated/d49958487671d0d4/audits/fb24e4864d0adbff/FaltingsRRHorizontalDeterminantDataPullbackAudit.lean",
+          "primary_source_sha256": "fb24e4864d0adbff17d244697c1dce916861f30661197593e4d823256e7eac00",
+          "compiled_original_source_sha256": "fb24e4864d0adbff17d244697c1dce916861f30661197593e4d823256e7eac00",
+          "check_path": "verification/faltings-rr-20261023-delta09/isolated/d49958487671d0d4/audits/fb24e4864d0adbff/CHECK.json",
+          "check_sha256": "fab9948ee481dc19be5c16313aa05140cfd645d9d99c254693cb461b214d2f41",
+          "named_audit_path": "verification/faltings-rr-20261023-delta09/isolated/d49958487671d0d4/audits/fb24e4864d0adbff/NAMED_AXIOM_AUDIT.json",
+          "named_audit_sha256": "c8cbb43b1cafaaf95e9d1cd6409051022d5b6a2078814cc1ac292e0203c99aa0",
+          "receipt_ids": [
+            "actual696_horizontal_determinant_data_pullback_audit"
+          ],
+          "acceptance_scope": "separate_named_audit_of_exact_imported_primary_artifact",
+          "work_kind": "separate_named_axiom_audit",
+          "comment_status_cleanup_applied": false,
+          "published_source_was_itself_compiled": true,
+          "comment_only_diff_path": null,
+          "named_audit_result_count": 3,
+          "source_bytes": 855,
+          "file_count": 5,
+          "content_bytes": 20520
+        }
+      ],
+      "atomic_packet_file_count": 10
+    },
+    {
+      "module": "RequestProject.DRR.Divisor.CurveInsertionMaps",
+      "source_role": "primary",
+      "source_path": "verification/faltings-rr-20261023-delta09/isolated/1311bd8f5f0ba770/RequestProject/DRR/Divisor/CurveInsertionMaps.lean",
+      "primary_source_sha256": "1311bd8f5f0ba77001d7562f2f4f577ad58e7fca0b219138c8485bc7ab9d94df",
+      "compiled_original_source_sha256": "1311bd8f5f0ba77001d7562f2f4f577ad58e7fca0b219138c8485bc7ab9d94df",
+      "check_path": "verification/faltings-rr-20261023-delta09/isolated/1311bd8f5f0ba770/CHECK.json",
+      "check_sha256": "1eeaebf4640d852e90fb6b8152d91c61b76618693dd80bcd5e7a12322fe02e88",
+      "named_audit_path": "verification/faltings-rr-20261023-delta09/isolated/1311bd8f5f0ba770/NAMED_AXIOM_AUDIT.json",
+      "named_audit_sha256": "732c6919408bd2b6dc77eeb8dd1c5cc635243bcc97d0fd7e1534f406e2401108",
+      "receipt_ids": [
+        "actual697_horizontal_curve_insertion_maps"
+      ],
+      "acceptance_scope": "selected_checked_owner_at_cutoff_individual_build_only",
+      "work_kind": "checked_required_dependency_or_compatibility_source_not_claimed_new_math",
+      "comment_status_cleanup_applied": false,
+      "published_source_was_itself_compiled": true,
+      "comment_only_diff_path": null,
+      "named_audit_result_count": 5,
+      "source_bytes": 6763,
+      "file_count": 5,
+      "content_bytes": 33740,
+      "separate_named_audit_sources": [
+        {
+          "module": "FaltingsRRHorizontalCurveInsertionMapsAudit",
+          "source_role": "audit",
+          "source_path": "verification/faltings-rr-20261023-delta09/isolated/1311bd8f5f0ba770/audits/0e473bb737d185dc/FaltingsRRHorizontalCurveInsertionMapsAudit.lean",
+          "primary_source_sha256": "0e473bb737d185dc7e0573c5aeb4b805b7d53b5f1f633aa4b9d8c341fc4a6126",
+          "compiled_original_source_sha256": "0e473bb737d185dc7e0573c5aeb4b805b7d53b5f1f633aa4b9d8c341fc4a6126",
+          "check_path": "verification/faltings-rr-20261023-delta09/isolated/1311bd8f5f0ba770/audits/0e473bb737d185dc/CHECK.json",
+          "check_sha256": "1587d29ea2f562e476e02b51e8500148d916d36aeb8fc0a77fe539635abc27d3",
+          "named_audit_path": "verification/faltings-rr-20261023-delta09/isolated/1311bd8f5f0ba770/audits/0e473bb737d185dc/NAMED_AXIOM_AUDIT.json",
+          "named_audit_sha256": "739dcfefe029f986f8b87a8732ba66f5d0673f061b596abe56cdecb6af1b3f4e",
+          "receipt_ids": [
+            "actual698_horizontal_curve_insertion_maps_audit"
+          ],
+          "acceptance_scope": "separate_named_audit_of_exact_imported_primary_artifact",
+          "work_kind": "separate_named_axiom_audit",
+          "comment_status_cleanup_applied": false,
+          "published_source_was_itself_compiled": true,
+          "comment_only_diff_path": null,
+          "named_audit_result_count": 5,
+          "source_bytes": 925,
+          "file_count": 5,
+          "content_bytes": 26109
+        }
+      ],
+      "atomic_packet_file_count": 10
+    },
+    {
+      "module": "RequestProject.DRR.Divisor.InsertionCohomologyMaps",
+      "source_role": "primary",
+      "source_path": "verification/faltings-rr-20261023-delta09/isolated/024244b50d63bd55/RequestProject/DRR/Divisor/InsertionCohomologyMaps.lean",
+      "primary_source_sha256": "024244b50d63bd55a8726a438170b01a5c75a05758f21d94c780a16dd811004e",
+      "compiled_original_source_sha256": "024244b50d63bd55a8726a438170b01a5c75a05758f21d94c780a16dd811004e",
+      "check_path": "verification/faltings-rr-20261023-delta09/isolated/024244b50d63bd55/CHECK.json",
+      "check_sha256": "e6c4bfa6fa9e8e28e74b1a34d76ba205bfb37db500a4f2ce2a6840a07cf4554c",
+      "named_audit_path": "verification/faltings-rr-20261023-delta09/isolated/024244b50d63bd55/NAMED_AXIOM_AUDIT.json",
+      "named_audit_sha256": "1e01354eade85d909d67f8f27788af6ff748781532220e4fd225d6e058d9f8ec",
+      "receipt_ids": [
+        "actual699_horizontal_insertion_cohomology_maps"
+      ],
+      "acceptance_scope": "selected_checked_owner_at_cutoff_individual_build_only",
+      "work_kind": "checked_required_dependency_or_compatibility_source_not_claimed_new_math",
+      "comment_status_cleanup_applied": false,
+      "published_source_was_itself_compiled": true,
+      "comment_only_diff_path": null,
+      "named_audit_result_count": 0,
+      "source_bytes": 1789,
+      "file_count": 5,
+      "content_bytes": 14488,
+      "separate_named_audit_sources": [
+        {
+          "module": "FaltingsRRHorizontalInsertionCohomologyMapsAudit",
+          "source_role": "audit",
+          "source_path": "verification/faltings-rr-20261023-delta09/isolated/024244b50d63bd55/audits/75e26641456f1ec6/FaltingsRRHorizontalInsertionCohomologyMapsAudit.lean",
+          "primary_source_sha256": "75e26641456f1ec6fd5f96051c91fc09d6bfe41852326c0fc209669476dbc7fd",
+          "compiled_original_source_sha256": "75e26641456f1ec6fd5f96051c91fc09d6bfe41852326c0fc209669476dbc7fd",
+          "check_path": "verification/faltings-rr-20261023-delta09/isolated/024244b50d63bd55/audits/75e26641456f1ec6/CHECK.json",
+          "check_sha256": "965372ffb8f03ba50c10e36dd542d9c88070763b93f2c61cf6ab4169e150fc4b",
+          "named_audit_path": "verification/faltings-rr-20261023-delta09/isolated/024244b50d63bd55/audits/75e26641456f1ec6/NAMED_AXIOM_AUDIT.json",
+          "named_audit_sha256": "0c4e9fff8d9540cf6994d885dce35bef4375ce0042d6902d5f3758f33f4c2153",
+          "receipt_ids": [
+            "actual700_horizontal_insertion_cohomology_maps_audit"
+          ],
+          "acceptance_scope": "separate_named_audit_of_exact_imported_primary_artifact",
+          "work_kind": "separate_named_axiom_audit",
+          "comment_status_cleanup_applied": false,
+          "published_source_was_itself_compiled": true,
+          "comment_only_diff_path": null,
+          "named_audit_result_count": 3,
+          "source_bytes": 814,
+          "file_count": 5,
+          "content_bytes": 20245
+        }
+      ],
+      "atomic_packet_file_count": 10
+    },
+    {
+      "module": "RequestProject.DRR.Divisor.CurveInsertionH0Naturality",
+      "source_role": "primary",
+      "source_path": "verification/faltings-rr-20261023-delta09/isolated/36800d3e8e3275d6/RequestProject/DRR/Divisor/CurveInsertionH0Naturality.lean",
+      "primary_source_sha256": "36800d3e8e3275d61265c32fb3bcb56cd303950c50ad5d091f127adff9cde4d7",
+      "compiled_original_source_sha256": "36800d3e8e3275d61265c32fb3bcb56cd303950c50ad5d091f127adff9cde4d7",
+      "check_path": "verification/faltings-rr-20261023-delta09/isolated/36800d3e8e3275d6/CHECK.json",
+      "check_sha256": "546996005ea485cd30346117e0a7ff36a31c7bcf857a07fbcccee766fbb1b8bc",
+      "named_audit_path": "verification/faltings-rr-20261023-delta09/isolated/36800d3e8e3275d6/NAMED_AXIOM_AUDIT.json",
+      "named_audit_sha256": "5ea1e462169765ff7ec41fad0138c497d383596fd6a8996621aad8d0ec93a94b",
+      "receipt_ids": [
+        "actual701_horizontal_insertion_h0_naturality_maps"
+      ],
+      "acceptance_scope": "selected_checked_owner_at_cutoff_individual_build_only",
+      "work_kind": "checked_required_dependency_or_compatibility_source_not_claimed_new_math",
+      "comment_status_cleanup_applied": false,
+      "published_source_was_itself_compiled": true,
+      "comment_only_diff_path": null,
+      "named_audit_result_count": 2,
+      "source_bytes": 2550,
+      "file_count": 5,
+      "content_bytes": 22488,
+      "separate_named_audit_sources": [
+        {
+          "module": "FaltingsRRHorizontalCurveInsertionH0NaturalityAudit",
+          "source_role": "audit",
+          "source_path": "verification/faltings-rr-20261023-delta09/isolated/36800d3e8e3275d6/audits/3fb5b90607a3388e/FaltingsRRHorizontalCurveInsertionH0NaturalityAudit.lean",
+          "primary_source_sha256": "3fb5b90607a3388eaaea9e3e2879b42ad30bee773edb09459cbd483279373553",
+          "compiled_original_source_sha256": "3fb5b90607a3388eaaea9e3e2879b42ad30bee773edb09459cbd483279373553",
+          "check_path": "verification/faltings-rr-20261023-delta09/isolated/36800d3e8e3275d6/audits/3fb5b90607a3388e/CHECK.json",
+          "check_sha256": "5cf3247354490854370216fc0ef4dcf6a1aa3358795b70f3d5dd7a0f2a1e5a09",
+          "named_audit_path": "verification/faltings-rr-20261023-delta09/isolated/36800d3e8e3275d6/audits/3fb5b90607a3388e/NAMED_AXIOM_AUDIT.json",
+          "named_audit_sha256": "f1074a9313a4b1b946b46defba13d0b75cae09f7519ec6b55e266c2b825e5ccf",
+          "receipt_ids": [
+            "actual702_horizontal_insertion_h0_naturality_audit"
+          ],
+          "acceptance_scope": "separate_named_audit_of_exact_imported_primary_artifact",
+          "work_kind": "separate_named_axiom_audit",
+          "comment_status_cleanup_applied": false,
+          "published_source_was_itself_compiled": true,
+          "comment_only_diff_path": null,
+          "named_audit_result_count": 2,
+          "source_bytes": 755,
+          "file_count": 5,
+          "content_bytes": 18893
+        }
+      ],
+      "atomic_packet_file_count": 10
+    },
+    {
+      "module": "FaltingsRRActualArithmeticPointHelpers06",
+      "source_role": "primary",
+      "source_path": "verification/faltings-rr-20261023-delta09/isolated/c1547d46f5bdc61f/FaltingsRRActualArithmeticPointHelpers06.lean",
+      "primary_source_sha256": "3bb9bd38d839e255cfd73853807ebedff83771d040b2cab18a549f971c767744",
+      "compiled_original_source_sha256": "c1547d46f5bdc61f8c385f3d27e49ea46ff91f30b5509868c25ce656e056fb27",
+      "check_path": "verification/faltings-rr-20261023-delta09/isolated/c1547d46f5bdc61f/CHECK.json",
+      "check_sha256": "d9fa840815e3b0e59eb490f0e02b92425cfcc80cc118f995b7969127b39b4347",
+      "named_audit_path": "verification/faltings-rr-20261023-delta09/isolated/c1547d46f5bdc61f/NAMED_AXIOM_AUDIT.json",
+      "named_audit_sha256": "ae54c53531c6b956b6eb2757ce0e418808378fdfb17db81dc63ffb39f7af39c4",
+      "receipt_ids": [
+        "actual707_horizontal_arithmetic_point_helpers"
+      ],
+      "acceptance_scope": "selected_checked_owner_at_cutoff_individual_build_only; explicitly scoped completed source/prefix only",
+      "work_kind": "checked_faltings_application_or_explicit_proved_prefix",
+      "comment_status_cleanup_applied": true,
+      "published_source_was_itself_compiled": false,
+      "comment_only_diff_path": "verification/faltings-rr-20261023-delta09/isolated/c1547d46f5bdc61f/COMMENT_ONLY_STATUS_REMOVAL.diff",
+      "named_audit_result_count": 0,
+      "source_bytes": 15479,
+      "file_count": 6,
+      "content_bytes": 45739,
+      "separate_named_audit_sources": [
+        {
+          "module": "FaltingsRRActualArithmeticPointHelpers06Audit",
+          "source_role": "audit",
+          "source_path": "verification/faltings-rr-20261023-delta09/isolated/c1547d46f5bdc61f/audits/deab36140209dced/FaltingsRRActualArithmeticPointHelpers06Audit.lean",
+          "primary_source_sha256": "deab36140209dcedcc335e65153d621a4b5d911a171e1e7355c81c048a43c7fa",
+          "compiled_original_source_sha256": "deab36140209dcedcc335e65153d621a4b5d911a171e1e7355c81c048a43c7fa",
+          "check_path": "verification/faltings-rr-20261023-delta09/isolated/c1547d46f5bdc61f/audits/deab36140209dced/CHECK.json",
+          "check_sha256": "687fce18b4d96729fd039bf0a14efe4b26cbdcac3c999d09edc956e8eccc31e6",
+          "named_audit_path": "verification/faltings-rr-20261023-delta09/isolated/c1547d46f5bdc61f/audits/deab36140209dced/NAMED_AXIOM_AUDIT.json",
+          "named_audit_sha256": "0e0214434804b7a4f491499e146273a8d71ac26134564061ae7f7bf2dfc51c61",
+          "receipt_ids": [
+            "actual708_horizontal_arithmetic_point_helpers_audit"
+          ],
+          "acceptance_scope": "separate_named_audit_of_exact_imported_primary_artifact",
+          "work_kind": "separate_named_axiom_audit",
+          "comment_status_cleanup_applied": false,
+          "published_source_was_itself_compiled": true,
+          "comment_only_diff_path": null,
+          "named_audit_result_count": 7,
+          "source_bytes": 1928,
+          "file_count": 5,
+          "content_bytes": 44719
+        }
+      ],
+      "atomic_packet_file_count": 11
+    },
+    {
+      "module": "FaltingsRRActualSmartTruncationConnecting",
+      "source_role": "primary",
+      "source_path": "verification/faltings-rr-20261023-delta09/isolated/1de23b0e1ba81755/FaltingsRRActualSmartTruncationConnecting.lean",
+      "primary_source_sha256": "6e19f5e909f1ba3d65ab4db0f254d5884ea8e0c635b0a0c6ccdfe1a8f6fe730e",
+      "compiled_original_source_sha256": "1de23b0e1ba81755d9f23c55f89dd916e449c8c440fbff66e5f67099cd00cdda",
+      "check_path": "verification/faltings-rr-20261023-delta09/isolated/1de23b0e1ba81755/CHECK.json",
+      "check_sha256": "7f1415950ed0b1d7e9895efb010a9f05e2eb74178e490ec32a7b0774ca6597e2",
+      "named_audit_path": "verification/faltings-rr-20261023-delta09/isolated/1de23b0e1ba81755/NAMED_AXIOM_AUDIT.json",
+      "named_audit_sha256": "eb09c47a3b15e935d39dfe033b930033e8e022710b5fe92802d3711a0e338b39",
+      "receipt_ids": [
+        "actual711_horizontal_smart_connecting_overbase"
+      ],
+      "acceptance_scope": "selected_checked_owner_at_cutoff_individual_build_only",
+      "work_kind": "checked_faltings_application_or_explicit_proved_prefix",
+      "comment_status_cleanup_applied": true,
+      "published_source_was_itself_compiled": false,
+      "comment_only_diff_path": "verification/faltings-rr-20261023-delta09/isolated/1de23b0e1ba81755/COMMENT_ONLY_STATUS_REMOVAL.diff",
+      "named_audit_result_count": 2,
+      "source_bytes": 12149,
+      "file_count": 6,
+      "content_bytes": 34456,
+      "separate_named_audit_sources": [
+        {
+          "module": "FaltingsRRHorizontalSmartTruncationConnectingAudit",
+          "source_role": "audit",
+          "source_path": "verification/faltings-rr-20261023-delta09/isolated/1de23b0e1ba81755/audits/0af7fe73f57767c1/FaltingsRRHorizontalSmartTruncationConnectingAudit.lean",
+          "primary_source_sha256": "0af7fe73f57767c1331742b1247c20aea44cd01b72d190c9fd2be3b58206f6f6",
+          "compiled_original_source_sha256": "0af7fe73f57767c1331742b1247c20aea44cd01b72d190c9fd2be3b58206f6f6",
+          "check_path": "verification/faltings-rr-20261023-delta09/isolated/1de23b0e1ba81755/audits/0af7fe73f57767c1/CHECK.json",
+          "check_sha256": "72f5ac020967692847d3981c78c96e082c36d5120fa5f16c09df3a1f2a88ffd6",
+          "named_audit_path": "verification/faltings-rr-20261023-delta09/isolated/1de23b0e1ba81755/audits/0af7fe73f57767c1/NAMED_AXIOM_AUDIT.json",
+          "named_audit_sha256": "4e0b2758e28fdb5c23faff0ca8c72383415afd9b090fed7ad6b3f1d4dae45dd0",
+          "receipt_ids": [
+            "actual712_horizontal_smart_connecting_audit"
+          ],
+          "acceptance_scope": "separate_named_audit_of_exact_imported_primary_artifact",
+          "work_kind": "separate_named_axiom_audit",
+          "comment_status_cleanup_applied": false,
+          "published_source_was_itself_compiled": true,
+          "comment_only_diff_path": null,
+          "named_audit_result_count": 2,
+          "source_bytes": 816,
+          "file_count": 5,
+          "content_bytes": 19694
+        }
+      ],
+      "atomic_packet_file_count": 11
+    },
+    {
+      "module": "FaltingsRROriginalRetainedTransportCore",
+      "source_role": "primary",
+      "source_path": "verification/faltings-rr-20261023-delta09/isolated/88ddebc93a17ced9/FaltingsRROriginalRetainedTransportCore.lean",
+      "primary_source_sha256": "aad6f25c51fda53907405a2ad2609343c5640b2d9da2e5c8a124c6f79a46266b",
+      "compiled_original_source_sha256": "88ddebc93a17ced90bfd0897484210ebd09d879e39b8f29f493221b7af1c874c",
+      "check_path": "verification/faltings-rr-20261023-delta09/isolated/88ddebc93a17ced9/CHECK.json",
+      "check_sha256": "82cdbafa8042e01e6760b2de3ac451a488b15e4d62940cf22d65992aed7905db",
+      "named_audit_path": "verification/faltings-rr-20261023-delta09/isolated/88ddebc93a17ced9/NAMED_AXIOM_AUDIT.json",
+      "named_audit_sha256": "c37ff15b7b1bf9a86df03e1ca3fe0938856e01760a243285af813391cdca478d",
+      "receipt_ids": [
+        "actual719_horizontal_retained_transport_api"
+      ],
+      "acceptance_scope": "selected_checked_owner_at_cutoff_individual_build_only",
+      "work_kind": "checked_faltings_application_or_explicit_proved_prefix",
+      "comment_status_cleanup_applied": true,
+      "published_source_was_itself_compiled": false,
+      "comment_only_diff_path": "verification/faltings-rr-20261023-delta09/isolated/88ddebc93a17ced9/COMMENT_ONLY_STATUS_REMOVAL.diff",
+      "named_audit_result_count": 0,
+      "source_bytes": 4583,
+      "file_count": 6,
+      "content_bytes": 25349,
+      "separate_named_audit_sources": [
+        {
+          "module": "FaltingsRRHorizontalRetainedTransportCoreAudit",
+          "source_role": "audit",
+          "source_path": "verification/faltings-rr-20261023-delta09/isolated/88ddebc93a17ced9/audits/7b7ee903913228c5/FaltingsRRHorizontalRetainedTransportCoreAudit.lean",
+          "primary_source_sha256": "f1725f5ab34a823a9737bc331cb870e2a0c70e32e3b4c6d968cfbdcf32c90eee",
+          "compiled_original_source_sha256": "7b7ee903913228c53d5c194016c77304776935f970fad751c8f701dd98a804f0",
+          "check_path": "verification/faltings-rr-20261023-delta09/isolated/88ddebc93a17ced9/audits/7b7ee903913228c5/CHECK.json",
+          "check_sha256": "5e63a5891e27016d71f71d54b3e60b1d31b6248a12c747edb9047916c34d1bdd",
+          "named_audit_path": "verification/faltings-rr-20261023-delta09/isolated/88ddebc93a17ced9/audits/7b7ee903913228c5/NAMED_AXIOM_AUDIT.json",
+          "named_audit_sha256": "505e61d8619ee169e4506f540d02db3528b045216e212b25a9432a7857368e80",
+          "receipt_ids": [
+            "actual720_horizontal_retained_transport_audit"
+          ],
+          "acceptance_scope": "separate_named_audit_of_exact_imported_primary_artifact",
+          "work_kind": "separate_named_axiom_audit",
+          "comment_status_cleanup_applied": true,
+          "published_source_was_itself_compiled": false,
+          "comment_only_diff_path": "verification/faltings-rr-20261023-delta09/isolated/88ddebc93a17ced9/audits/7b7ee903913228c5/COMMENT_ONLY_STATUS_REMOVAL.diff",
+          "named_audit_result_count": 3,
+          "source_bytes": 1390,
+          "file_count": 6,
+          "content_bytes": 346613
+        }
+      ],
+      "atomic_packet_file_count": 12
+    }
+  ],
+  "separate_named_audit_sources": [
+    {
+      "module": "FaltingsRROriginalProductContractionAudit",
+      "source_role": "audit",
+      "source_path": "verification/faltings-rr-20261023-delta09/isolated/9efc3bdd155c1346/audits/51e3b2f22dce2415/FaltingsRROriginalProductContractionAudit.lean",
+      "primary_source_sha256": "51e3b2f22dce241576fe9970c136fc72e95976bb5cb4b6a7800d09159b8e3a26",
+      "compiled_original_source_sha256": "51e3b2f22dce241576fe9970c136fc72e95976bb5cb4b6a7800d09159b8e3a26",
+      "check_path": "verification/faltings-rr-20261023-delta09/isolated/9efc3bdd155c1346/audits/51e3b2f22dce2415/CHECK.json",
+      "check_sha256": "9b4d42711dac491a5d9305d64437d5533ef1a789611fab9232b9bd2f49695cba",
+      "named_audit_path": "verification/faltings-rr-20261023-delta09/isolated/9efc3bdd155c1346/audits/51e3b2f22dce2415/NAMED_AXIOM_AUDIT.json",
+      "named_audit_sha256": "0e95f209daf403399062fa652d715cee788a5bd80592bc5f8601f3feb4e2dd43",
+      "receipt_ids": [
+        "actual645_horizontal_contraction_import_audit"
+      ],
+      "acceptance_scope": "separate_named_audit_of_exact_imported_primary_artifact",
+      "work_kind": "separate_named_axiom_audit",
+      "comment_status_cleanup_applied": false,
+      "published_source_was_itself_compiled": true,
+      "comment_only_diff_path": null,
+      "named_audit_result_count": 2,
+      "source_bytes": 963,
+      "file_count": 5,
+      "content_bytes": 23768
+    },
+    {
+      "module": "FaltingsRRActualCompatibleDoubleBaseChangeAudit",
+      "source_role": "audit",
+      "source_path": "verification/faltings-rr-20261023-delta09/isolated/9c2140eebac0ba38/audits/beafa22b41ef3e02/FaltingsRRActualCompatibleDoubleBaseChangeAudit.lean",
+      "primary_source_sha256": "beafa22b41ef3e02a25eb50309cf4d16f3ec786958545ba165610d6752b5cf71",
+      "compiled_original_source_sha256": "beafa22b41ef3e02a25eb50309cf4d16f3ec786958545ba165610d6752b5cf71",
+      "check_path": "verification/faltings-rr-20261023-delta09/isolated/9c2140eebac0ba38/audits/beafa22b41ef3e02/CHECK.json",
+      "check_sha256": "916edc87d549bbb71f23554b34b615a695a6c3239e2536d0497c3760245cafc8",
+      "named_audit_path": "verification/faltings-rr-20261023-delta09/isolated/9c2140eebac0ba38/audits/beafa22b41ef3e02/NAMED_AXIOM_AUDIT.json",
+      "named_audit_sha256": "f96560cb449080d6a70ba29feda0e729d4772f8b4bd3146b99c82c7213111dda",
+      "receipt_ids": [
+        "actual647_horizontal_double_import_audit"
+      ],
+      "acceptance_scope": "separate_named_audit_of_exact_imported_primary_artifact",
+      "work_kind": "separate_named_axiom_audit",
+      "comment_status_cleanup_applied": false,
+      "published_source_was_itself_compiled": true,
+      "comment_only_diff_path": null,
+      "named_audit_result_count": 6,
+      "source_bytes": 1196,
+      "file_count": 5,
+      "content_bytes": 28737
+    },
+    {
+      "module": "FaltingsRRActualCompatibleDoubleReadbacksAudit",
+      "source_role": "audit",
+      "source_path": "verification/faltings-rr-20261023-delta09/isolated/cb036ce111d72875/audits/fa7c33b4458fef35/FaltingsRRActualCompatibleDoubleReadbacksAudit.lean",
+      "primary_source_sha256": "fa7c33b4458fef35eaf4a8559482228e8ae17475a6d186f24725b91445e3da08",
+      "compiled_original_source_sha256": "fa7c33b4458fef35eaf4a8559482228e8ae17475a6d186f24725b91445e3da08",
+      "check_path": "verification/faltings-rr-20261023-delta09/isolated/cb036ce111d72875/audits/fa7c33b4458fef35/CHECK.json",
+      "check_sha256": "5a3d7665617c8a7be324faef71bb4dd580a0b6a690c5bd5007ea24fc7658ee08",
+      "named_audit_path": "verification/faltings-rr-20261023-delta09/isolated/cb036ce111d72875/audits/fa7c33b4458fef35/NAMED_AXIOM_AUDIT.json",
+      "named_audit_sha256": "71a75281d9f25faeb59cf55673bb77905424cdd93e9d049a61ba8959ab10d824",
+      "receipt_ids": [
+        "actual651_horizontal_double_readbacks_audit"
+      ],
+      "acceptance_scope": "separate_named_audit_of_exact_imported_primary_artifact",
+      "work_kind": "separate_named_axiom_audit",
+      "comment_status_cleanup_applied": false,
+      "published_source_was_itself_compiled": true,
+      "comment_only_diff_path": null,
+      "named_audit_result_count": 3,
+      "source_bytes": 878,
+      "file_count": 5,
+      "content_bytes": 20487
+    },
+    {
+      "module": "FaltingsRRHorizontalSmartTruncationExactAudit",
+      "source_role": "audit",
+      "source_path": "verification/faltings-rr-20261023-delta09/isolated/1654118113b8e5b4/audits/f1b17586c0a6e644/FaltingsRRHorizontalSmartTruncationExactAudit.lean",
+      "primary_source_sha256": "f1b17586c0a6e644815078e2362cfe9530064ceed69248e5e2b2de21996fe5cc",
+      "compiled_original_source_sha256": "f1b17586c0a6e644815078e2362cfe9530064ceed69248e5e2b2de21996fe5cc",
+      "check_path": "verification/faltings-rr-20261023-delta09/isolated/1654118113b8e5b4/audits/f1b17586c0a6e644/CHECK.json",
+      "check_sha256": "7bec68acea7cf50ea21b06c4f52fda5dec66e9260a285b703fad5d54ed4f1330",
+      "named_audit_path": "verification/faltings-rr-20261023-delta09/isolated/1654118113b8e5b4/audits/f1b17586c0a6e644/NAMED_AXIOM_AUDIT.json",
+      "named_audit_sha256": "c7436ebfc55cca37a251da9db8b8653c3adbc7d107cb8067c189400fc5a1cd67",
+      "receipt_ids": [
+        "actual655_horizontal_smart_exact_audit"
+      ],
+      "acceptance_scope": "separate_named_audit_of_exact_imported_primary_artifact",
+      "work_kind": "separate_named_axiom_audit",
+      "comment_status_cleanup_applied": false,
+      "published_source_was_itself_compiled": true,
+      "comment_only_diff_path": null,
+      "named_audit_result_count": 16,
+      "source_bytes": 2296,
+      "file_count": 5,
+      "content_bytes": 46535
+    },
+    {
+      "module": "FaltingsRRActualFinitePointCohomologyAudit",
+      "source_role": "audit",
+      "source_path": "verification/faltings-rr-20261023-delta09/isolated/82d1d365d5138cd8/audits/c8a0679276d6eec3/FaltingsRRActualFinitePointCohomologyAudit.lean",
+      "primary_source_sha256": "c8a0679276d6eec3eae2b23c9b914c19fab2d57ce3d048a659b0c65b36d6ca0b",
+      "compiled_original_source_sha256": "c8a0679276d6eec3eae2b23c9b914c19fab2d57ce3d048a659b0c65b36d6ca0b",
+      "check_path": "verification/faltings-rr-20261023-delta09/isolated/82d1d365d5138cd8/audits/c8a0679276d6eec3/CHECK.json",
+      "check_sha256": "016361286202b96b4a91e9c6c2d49169dc01bb4df3055e4487baa1b0fd543253",
+      "named_audit_path": "verification/faltings-rr-20261023-delta09/isolated/82d1d365d5138cd8/audits/c8a0679276d6eec3/NAMED_AXIOM_AUDIT.json",
+      "named_audit_sha256": "cdf7d5537270426b3d622c660cc8dbb0d5fb78523607f60319789c36d7e3d0e4",
+      "receipt_ids": [
+        "actual658_horizontal_finite_point_audit"
+      ],
+      "acceptance_scope": "separate_named_audit_of_exact_imported_primary_artifact",
+      "work_kind": "separate_named_axiom_audit",
+      "comment_status_cleanup_applied": false,
+      "published_source_was_itself_compiled": true,
+      "comment_only_diff_path": null,
+      "named_audit_result_count": 4,
+      "source_bytes": 1451,
+      "file_count": 5,
+      "content_bytes": 29845
+    },
+    {
+      "module": "FaltingsRRHorizontalPNCoverAudit",
+      "source_role": "audit",
+      "source_path": "verification/faltings-rr-20261023-delta09/isolated/abff3816ac827587/audits/e110ab4ce2dfbfee/FaltingsRRHorizontalPNCoverAudit.lean",
+      "primary_source_sha256": "e110ab4ce2dfbfeec2008fbb92cb76acfa5f463d7e11dda6185aa4158f29ed0c",
+      "compiled_original_source_sha256": "e110ab4ce2dfbfeec2008fbb92cb76acfa5f463d7e11dda6185aa4158f29ed0c",
+      "check_path": "verification/faltings-rr-20261023-delta09/isolated/abff3816ac827587/audits/e110ab4ce2dfbfee/CHECK.json",
+      "check_sha256": "15fa92cc8d5cac3e718483d82d7638b91f00caf2daf2ed21bddaf360a0cac157",
+      "named_audit_path": "verification/faltings-rr-20261023-delta09/isolated/abff3816ac827587/audits/e110ab4ce2dfbfee/NAMED_AXIOM_AUDIT.json",
+      "named_audit_sha256": "6df3fbe0242b9b0be1060db43d1baefd3bf7c7906b424eb195158c816f112a46",
+      "receipt_ids": [
+        "actual660_horizontal_pn_cover_audit"
+      ],
+      "acceptance_scope": "separate_named_audit_of_exact_imported_primary_artifact",
+      "work_kind": "separate_named_axiom_audit",
+      "comment_status_cleanup_applied": false,
+      "published_source_was_itself_compiled": true,
+      "comment_only_diff_path": null,
+      "named_audit_result_count": 36,
+      "source_bytes": 2799,
+      "file_count": 5,
+      "content_bytes": 59360
+    },
+    {
+      "module": "FaltingsRRHorizontalQuasicoherentCechAudit",
+      "source_role": "audit",
+      "source_path": "verification/faltings-rr-20261023-delta09/isolated/10afe30ce39ee280/audits/f2b0cda1e103a8bc/FaltingsRRHorizontalQuasicoherentCechAudit.lean",
+      "primary_source_sha256": "f2b0cda1e103a8bc908afc7471e2a8cb6e1928700a6f48c2b60f5b0e0ca1ebbc",
+      "compiled_original_source_sha256": "f2b0cda1e103a8bc908afc7471e2a8cb6e1928700a6f48c2b60f5b0e0ca1ebbc",
+      "check_path": "verification/faltings-rr-20261023-delta09/isolated/10afe30ce39ee280/audits/f2b0cda1e103a8bc/CHECK.json",
+      "check_sha256": "c85149fbe2a3c4fdc3bda56e0bc031885f8acf7da43188ac1d6e8046b17797f8",
+      "named_audit_path": "verification/faltings-rr-20261023-delta09/isolated/10afe30ce39ee280/audits/f2b0cda1e103a8bc/NAMED_AXIOM_AUDIT.json",
+      "named_audit_sha256": "3556c50e3202635624693e10a4dc6ca5898ada1840f2d2e3abe3068c9158a4ca",
+      "receipt_ids": [
+        "actual662_horizontal_quasicoherent_cech_audit"
+      ],
+      "acceptance_scope": "separate_named_audit_of_exact_imported_primary_artifact",
+      "work_kind": "separate_named_axiom_audit",
+      "comment_status_cleanup_applied": false,
+      "published_source_was_itself_compiled": true,
+      "comment_only_diff_path": null,
+      "named_audit_result_count": 7,
+      "source_bytes": 1157,
+      "file_count": 5,
+      "content_bytes": 28115
+    },
+    {
+      "module": "FaltingsRRHorizontalProjectiveCechExactAudit",
+      "source_role": "audit",
+      "source_path": "verification/faltings-rr-20261023-delta09/isolated/c0d366b5eccdd37e/audits/2dc4b5213930fd2e/FaltingsRRHorizontalProjectiveCechExactAudit.lean",
+      "primary_source_sha256": "2dc4b5213930fd2eb68ce20d752d89504b81fc452b4e18fd4497dbf733608163",
+      "compiled_original_source_sha256": "2dc4b5213930fd2eb68ce20d752d89504b81fc452b4e18fd4497dbf733608163",
+      "check_path": "verification/faltings-rr-20261023-delta09/isolated/c0d366b5eccdd37e/audits/2dc4b5213930fd2e/CHECK.json",
+      "check_sha256": "039741297cc2b19a2612b2d3990392383dd217a1812c47b68fe25204168fb603",
+      "named_audit_path": "verification/faltings-rr-20261023-delta09/isolated/c0d366b5eccdd37e/audits/2dc4b5213930fd2e/NAMED_AXIOM_AUDIT.json",
+      "named_audit_sha256": "dcf007123dd22e6fd7ccd312859473ac868157cb9fc240f5e50ac47b591262d9",
+      "receipt_ids": [
+        "actual664_horizontal_projective_cech_exact_audit"
+      ],
+      "acceptance_scope": "separate_named_audit_of_exact_imported_primary_artifact",
+      "work_kind": "separate_named_axiom_audit",
+      "comment_status_cleanup_applied": false,
+      "published_source_was_itself_compiled": true,
+      "comment_only_diff_path": null,
+      "named_audit_result_count": 14,
+      "source_bytes": 1613,
+      "file_count": 5,
+      "content_bytes": 41590
+    },
+    {
+      "module": "FaltingsRRHorizontalInsertionGeometricCoreAudit",
+      "source_role": "audit",
+      "source_path": "verification/faltings-rr-20261023-delta09/isolated/3b7c21834302c7fc/audits/eb2f5ec4068c820f/FaltingsRRHorizontalInsertionGeometricCoreAudit.lean",
+      "primary_source_sha256": "eb2f5ec4068c820ff2410bb4783936d45b055d411e27d8ca007e7fbb9154e6bb",
+      "compiled_original_source_sha256": "eb2f5ec4068c820ff2410bb4783936d45b055d411e27d8ca007e7fbb9154e6bb",
+      "check_path": "verification/faltings-rr-20261023-delta09/isolated/3b7c21834302c7fc/audits/eb2f5ec4068c820f/CHECK.json",
+      "check_sha256": "c6276b260311e897e5c2139f7459c4f4346a46e398fe8bdb3aadaac37242fdd4",
+      "named_audit_path": "verification/faltings-rr-20261023-delta09/isolated/3b7c21834302c7fc/audits/eb2f5ec4068c820f/NAMED_AXIOM_AUDIT.json",
+      "named_audit_sha256": "60eaebc0c3b64bc23d6aa50b558ac2fc21c49702f7dbdd342bad2a948d492c73",
+      "receipt_ids": [
+        "actual671_horizontal_insertion_geometric_audit"
+      ],
+      "acceptance_scope": "separate_named_audit_of_exact_imported_primary_artifact",
+      "work_kind": "separate_named_axiom_audit",
+      "comment_status_cleanup_applied": false,
+      "published_source_was_itself_compiled": true,
+      "comment_only_diff_path": null,
+      "named_audit_result_count": 10,
+      "source_bytes": 1254,
+      "file_count": 5,
+      "content_bytes": 33884
+    },
+    {
+      "module": "FaltingsRRHorizontalFiniteProjectivityCoreAudit",
+      "source_role": "audit",
+      "source_path": "verification/faltings-rr-20261023-delta09/isolated/b89f5a5b83aab317/audits/f751534fcb858fd3/FaltingsRRHorizontalFiniteProjectivityCoreAudit.lean",
+      "primary_source_sha256": "f751534fcb858fd3cde6cc03889f76c51efd56651dd7c2a2927db8674f928ad5",
+      "compiled_original_source_sha256": "f751534fcb858fd3cde6cc03889f76c51efd56651dd7c2a2927db8674f928ad5",
+      "check_path": "verification/faltings-rr-20261023-delta09/isolated/b89f5a5b83aab317/audits/f751534fcb858fd3/CHECK.json",
+      "check_sha256": "686b4b2e1504a9c087c510d0a675c86c571fe8aa7d04b0d1ab72a7414edf306b",
+      "named_audit_path": "verification/faltings-rr-20261023-delta09/isolated/b89f5a5b83aab317/audits/f751534fcb858fd3/NAMED_AXIOM_AUDIT.json",
+      "named_audit_sha256": "178054ad6cffae41654dc177dacfa475705e5f437185d8c84978f21e06be87c5",
+      "receipt_ids": [
+        "actual673_horizontal_finite_projectivity_audit"
+      ],
+      "acceptance_scope": "separate_named_audit_of_exact_imported_primary_artifact",
+      "work_kind": "separate_named_axiom_audit",
+      "comment_status_cleanup_applied": false,
+      "published_source_was_itself_compiled": true,
+      "comment_only_diff_path": null,
+      "named_audit_result_count": 1,
+      "source_bytes": 703,
+      "file_count": 5,
+      "content_bytes": 16174
+    },
+    {
+      "module": "FaltingsRRHorizontalNormLineProjectiveGeometricCoreAudit",
+      "source_role": "audit",
+      "source_path": "verification/faltings-rr-20261023-delta09/isolated/e7966ccf7df4668e/audits/c54db6a4a0eb49ff/FaltingsRRHorizontalNormLineProjectiveGeometricCoreAudit.lean",
+      "primary_source_sha256": "c54db6a4a0eb49ffe4f4ad6607083d23cafd9be3eec4e1df6cf35449ff76726f",
+      "compiled_original_source_sha256": "c54db6a4a0eb49ffe4f4ad6607083d23cafd9be3eec4e1df6cf35449ff76726f",
+      "check_path": "verification/faltings-rr-20261023-delta09/isolated/e7966ccf7df4668e/audits/c54db6a4a0eb49ff/CHECK.json",
+      "check_sha256": "4a8294d24c41c643abafb02a47c7f0406bf2b3946c6932ba2be5a8796f031bf2",
+      "named_audit_path": "verification/faltings-rr-20261023-delta09/isolated/e7966ccf7df4668e/audits/c54db6a4a0eb49ff/NAMED_AXIOM_AUDIT.json",
+      "named_audit_sha256": "4d3e6acd87957de9994036e8c09d20d84e9d7cf9c3ffa8918bcba2ffdc017ac9",
+      "receipt_ids": [
+        "actual675_horizontal_quotient_projectivity_audit"
+      ],
+      "acceptance_scope": "separate_named_audit_of_exact_imported_primary_artifact",
+      "work_kind": "separate_named_axiom_audit",
+      "comment_status_cleanup_applied": false,
+      "published_source_was_itself_compiled": true,
+      "comment_only_diff_path": null,
+      "named_audit_result_count": 4,
+      "source_bytes": 855,
+      "file_count": 5,
+      "content_bytes": 22198
+    },
+    {
+      "module": "FaltingsRRHorizontalCurveInsertionGeometricSupportAudit",
+      "source_role": "audit",
+      "source_path": "verification/faltings-rr-20261023-delta09/isolated/9e266bf7b87dc7af/audits/b8304a52b0d25ef6/FaltingsRRHorizontalCurveInsertionGeometricSupportAudit.lean",
+      "primary_source_sha256": "b8304a52b0d25ef6c5098ee681a0ce3d94be60a632cad93d5cc1bfaf5ba5bb9b",
+      "compiled_original_source_sha256": "b8304a52b0d25ef6c5098ee681a0ce3d94be60a632cad93d5cc1bfaf5ba5bb9b",
+      "check_path": "verification/faltings-rr-20261023-delta09/isolated/9e266bf7b87dc7af/audits/b8304a52b0d25ef6/CHECK.json",
+      "check_sha256": "6980604f596305b969d8ddd420d21b8b3dfb372ec91bdf3df7249dcc60066316",
+      "named_audit_path": "verification/faltings-rr-20261023-delta09/isolated/9e266bf7b87dc7af/audits/b8304a52b0d25ef6/NAMED_AXIOM_AUDIT.json",
+      "named_audit_sha256": "7e9887fc4a57101fdbff2a75395209bc53f6e86d94a880ba56ef101b1e52c21e",
+      "receipt_ids": [
+        "actual678_horizontal_curve_support_audit"
+      ],
+      "acceptance_scope": "separate_named_audit_of_exact_imported_primary_artifact",
+      "work_kind": "separate_named_axiom_audit",
+      "comment_status_cleanup_applied": false,
+      "published_source_was_itself_compiled": true,
+      "comment_only_diff_path": null,
+      "named_audit_result_count": 3,
+      "source_bytes": 819,
+      "file_count": 5,
+      "content_bytes": 20562
+    },
+    {
+      "module": "FaltingsRRArithmeticLambdaLineDataAudit",
+      "source_role": "audit",
+      "source_path": "verification/faltings-rr-20261023-delta09/isolated/e77033a5768c274d/audits/ba402f3cd660ee23/FaltingsRRArithmeticLambdaLineDataAudit.lean",
+      "primary_source_sha256": "8f50cf19c868497badc28d24ba6c5dfd78159f36c3fe01c3c7e9263650c8b0d3",
+      "compiled_original_source_sha256": "ba402f3cd660ee234b33b26ec88dd9eafc6971d0c8c20b750c92d9ad58e350a7",
+      "check_path": "verification/faltings-rr-20261023-delta09/isolated/e77033a5768c274d/audits/ba402f3cd660ee23/CHECK.json",
+      "check_sha256": "59185590782cc527088329de27ba9827256adef2e5f052604ecda344f393d69d",
+      "named_audit_path": "verification/faltings-rr-20261023-delta09/isolated/e77033a5768c274d/audits/ba402f3cd660ee23/NAMED_AXIOM_AUDIT.json",
+      "named_audit_sha256": "5487f47fba3000d0aef051ed81619d8c539c8a46a629bf4c37d33beae84cb654",
+      "receipt_ids": [
+        "actual681_horizontal_arithmetic_lambda_data_audit"
+      ],
+      "acceptance_scope": "separate_named_audit_of_exact_imported_primary_artifact",
+      "work_kind": "separate_named_axiom_audit",
+      "comment_status_cleanup_applied": true,
+      "published_source_was_itself_compiled": false,
+      "comment_only_diff_path": "verification/faltings-rr-20261023-delta09/isolated/e77033a5768c274d/audits/ba402f3cd660ee23/COMMENT_ONLY_STATUS_REMOVAL.diff",
+      "named_audit_result_count": 3,
+      "source_bytes": 1251,
+      "file_count": 6,
+      "content_bytes": 23018
+    },
+    {
+      "module": "FaltingsRRHorizontalProjectiveCechExactGeometricAudit",
+      "source_role": "audit",
+      "source_path": "verification/faltings-rr-20261023-delta09/isolated/149e9c1f7cda7f03/audits/8ab61c8452b1c15e/FaltingsRRHorizontalProjectiveCechExactGeometricAudit.lean",
+      "primary_source_sha256": "8ab61c8452b1c15e81e2efb27254ef5bdf093aef1b8ca57f65f44a3cfde07518",
+      "compiled_original_source_sha256": "8ab61c8452b1c15e81e2efb27254ef5bdf093aef1b8ca57f65f44a3cfde07518",
+      "check_path": "verification/faltings-rr-20261023-delta09/isolated/149e9c1f7cda7f03/audits/8ab61c8452b1c15e/CHECK.json",
+      "check_sha256": "fec4532a882ec87efb30da13b40af686bdb3af5b76e1a18430687c79b9fb816d",
+      "named_audit_path": "verification/faltings-rr-20261023-delta09/isolated/149e9c1f7cda7f03/audits/8ab61c8452b1c15e/NAMED_AXIOM_AUDIT.json",
+      "named_audit_sha256": "a9d4611e8da48bcc8a7a0da61a30ae13dcf1329cf2c08cd9971d9e259102733c",
+      "receipt_ids": [
+        "actual684_horizontal_projective_cech_geometric_audit"
+      ],
+      "acceptance_scope": "separate_named_audit_of_exact_imported_primary_artifact",
+      "work_kind": "separate_named_axiom_audit",
+      "comment_status_cleanup_applied": false,
+      "published_source_was_itself_compiled": true,
+      "comment_only_diff_path": null,
+      "named_audit_result_count": 14,
+      "source_bytes": 1622,
+      "file_count": 5,
+      "content_bytes": 41858
+    },
+    {
+      "module": "FaltingsRRHorizontalCurveInsertionSequenceAudit",
+      "source_role": "audit",
+      "source_path": "verification/faltings-rr-20261023-delta09/isolated/1f8f1abea2c4f7d4/audits/704f2265d98ba37a/FaltingsRRHorizontalCurveInsertionSequenceAudit.lean",
+      "primary_source_sha256": "704f2265d98ba37a9dfc0895ce46a82710891dc89fabf985860d71e1f539797b",
+      "compiled_original_source_sha256": "704f2265d98ba37a9dfc0895ce46a82710891dc89fabf985860d71e1f539797b",
+      "check_path": "verification/faltings-rr-20261023-delta09/isolated/1f8f1abea2c4f7d4/audits/704f2265d98ba37a/CHECK.json",
+      "check_sha256": "e6913faf727c960e7841ed5df2e89d4b910aeb791756a6715f573aec552e6675",
+      "named_audit_path": "verification/faltings-rr-20261023-delta09/isolated/1f8f1abea2c4f7d4/audits/704f2265d98ba37a/NAMED_AXIOM_AUDIT.json",
+      "named_audit_sha256": "7d1847a5d29a309ef36d0d0d4bcb118a9582861e735c33e67f68733ebe612bfa",
+      "receipt_ids": [
+        "actual686_horizontal_curve_insertion_sequence_audit"
+      ],
+      "acceptance_scope": "separate_named_audit_of_exact_imported_primary_artifact",
+      "work_kind": "separate_named_axiom_audit",
+      "comment_status_cleanup_applied": false,
+      "published_source_was_itself_compiled": true,
+      "comment_only_diff_path": null,
+      "named_audit_result_count": 11,
+      "source_bytes": 1306,
+      "file_count": 5,
+      "content_bytes": 35878
+    },
+    {
+      "module": "FaltingsRRHorizontalAmbientConnectingAudit",
+      "source_role": "audit",
+      "source_path": "verification/faltings-rr-20261023-delta09/isolated/af157b536e01e663/audits/7608835e3bf139d3/FaltingsRRHorizontalAmbientConnectingAudit.lean",
+      "primary_source_sha256": "7608835e3bf139d38ec3090dacdd24480769268986d12e07191600581507fdd6",
+      "compiled_original_source_sha256": "7608835e3bf139d38ec3090dacdd24480769268986d12e07191600581507fdd6",
+      "check_path": "verification/faltings-rr-20261023-delta09/isolated/af157b536e01e663/audits/7608835e3bf139d3/CHECK.json",
+      "check_sha256": "d874cb247416446d2dd579ef321f4a7fab7eff5da63e6dddbfc0cd5861863777",
+      "named_audit_path": "verification/faltings-rr-20261023-delta09/isolated/af157b536e01e663/audits/7608835e3bf139d3/NAMED_AXIOM_AUDIT.json",
+      "named_audit_sha256": "9a7868bafc33b520923eec41edc284aa2760b7b9cc57acf69eb511f81e226282",
+      "receipt_ids": [
+        "actual690_horizontal_ambient_connecting_audit"
+      ],
+      "acceptance_scope": "separate_named_audit_of_exact_imported_primary_artifact",
+      "work_kind": "separate_named_axiom_audit",
+      "comment_status_cleanup_applied": false,
+      "published_source_was_itself_compiled": true,
+      "comment_only_diff_path": null,
+      "named_audit_result_count": 1,
+      "source_bytes": 714,
+      "file_count": 5,
+      "content_bytes": 16959
+    },
+    {
+      "module": "FaltingsRRHorizontalCurveInsertionQuotientDataAudit",
+      "source_role": "audit",
+      "source_path": "verification/faltings-rr-20261023-delta09/isolated/1430af4dd91fa617/audits/22e52fd3a13ad3bc/FaltingsRRHorizontalCurveInsertionQuotientDataAudit.lean",
+      "primary_source_sha256": "22e52fd3a13ad3bc36cddc93a162bb1aeaa7fe4b596bdf8ad14db01810306a34",
+      "compiled_original_source_sha256": "22e52fd3a13ad3bc36cddc93a162bb1aeaa7fe4b596bdf8ad14db01810306a34",
+      "check_path": "verification/faltings-rr-20261023-delta09/isolated/1430af4dd91fa617/audits/22e52fd3a13ad3bc/CHECK.json",
+      "check_sha256": "fe4744c583565ce39199e509002cf089ac134a46a9c5576dfa4aa134356ea01a",
+      "named_audit_path": "verification/faltings-rr-20261023-delta09/isolated/1430af4dd91fa617/audits/22e52fd3a13ad3bc/NAMED_AXIOM_AUDIT.json",
+      "named_audit_sha256": "f5f2abfdbf2ae7da724793ccd538cf66abb2fa007a230bd3f5ff6e44e2b373f2",
+      "receipt_ids": [
+        "actual692_horizontal_curve_quotient_data_audit"
+      ],
+      "acceptance_scope": "separate_named_audit_of_exact_imported_primary_artifact",
+      "work_kind": "separate_named_axiom_audit",
+      "comment_status_cleanup_applied": false,
+      "published_source_was_itself_compiled": true,
+      "comment_only_diff_path": null,
+      "named_audit_result_count": 2,
+      "source_bytes": 758,
+      "file_count": 5,
+      "content_bytes": 18434
+    },
+    {
+      "module": "FaltingsRRHorizontalDeterminantDataPullbackAudit",
+      "source_role": "audit",
+      "source_path": "verification/faltings-rr-20261023-delta09/isolated/d49958487671d0d4/audits/fb24e4864d0adbff/FaltingsRRHorizontalDeterminantDataPullbackAudit.lean",
+      "primary_source_sha256": "fb24e4864d0adbff17d244697c1dce916861f30661197593e4d823256e7eac00",
+      "compiled_original_source_sha256": "fb24e4864d0adbff17d244697c1dce916861f30661197593e4d823256e7eac00",
+      "check_path": "verification/faltings-rr-20261023-delta09/isolated/d49958487671d0d4/audits/fb24e4864d0adbff/CHECK.json",
+      "check_sha256": "fab9948ee481dc19be5c16313aa05140cfd645d9d99c254693cb461b214d2f41",
+      "named_audit_path": "verification/faltings-rr-20261023-delta09/isolated/d49958487671d0d4/audits/fb24e4864d0adbff/NAMED_AXIOM_AUDIT.json",
+      "named_audit_sha256": "c8cbb43b1cafaaf95e9d1cd6409051022d5b6a2078814cc1ac292e0203c99aa0",
+      "receipt_ids": [
+        "actual696_horizontal_determinant_data_pullback_audit"
+      ],
+      "acceptance_scope": "separate_named_audit_of_exact_imported_primary_artifact",
+      "work_kind": "separate_named_axiom_audit",
+      "comment_status_cleanup_applied": false,
+      "published_source_was_itself_compiled": true,
+      "comment_only_diff_path": null,
+      "named_audit_result_count": 3,
+      "source_bytes": 855,
+      "file_count": 5,
+      "content_bytes": 20520
+    },
+    {
+      "module": "FaltingsRRHorizontalCurveInsertionMapsAudit",
+      "source_role": "audit",
+      "source_path": "verification/faltings-rr-20261023-delta09/isolated/1311bd8f5f0ba770/audits/0e473bb737d185dc/FaltingsRRHorizontalCurveInsertionMapsAudit.lean",
+      "primary_source_sha256": "0e473bb737d185dc7e0573c5aeb4b805b7d53b5f1f633aa4b9d8c341fc4a6126",
+      "compiled_original_source_sha256": "0e473bb737d185dc7e0573c5aeb4b805b7d53b5f1f633aa4b9d8c341fc4a6126",
+      "check_path": "verification/faltings-rr-20261023-delta09/isolated/1311bd8f5f0ba770/audits/0e473bb737d185dc/CHECK.json",
+      "check_sha256": "1587d29ea2f562e476e02b51e8500148d916d36aeb8fc0a77fe539635abc27d3",
+      "named_audit_path": "verification/faltings-rr-20261023-delta09/isolated/1311bd8f5f0ba770/audits/0e473bb737d185dc/NAMED_AXIOM_AUDIT.json",
+      "named_audit_sha256": "739dcfefe029f986f8b87a8732ba66f5d0673f061b596abe56cdecb6af1b3f4e",
+      "receipt_ids": [
+        "actual698_horizontal_curve_insertion_maps_audit"
+      ],
+      "acceptance_scope": "separate_named_audit_of_exact_imported_primary_artifact",
+      "work_kind": "separate_named_axiom_audit",
+      "comment_status_cleanup_applied": false,
+      "published_source_was_itself_compiled": true,
+      "comment_only_diff_path": null,
+      "named_audit_result_count": 5,
+      "source_bytes": 925,
+      "file_count": 5,
+      "content_bytes": 26109
+    },
+    {
+      "module": "FaltingsRRHorizontalInsertionCohomologyMapsAudit",
+      "source_role": "audit",
+      "source_path": "verification/faltings-rr-20261023-delta09/isolated/024244b50d63bd55/audits/75e26641456f1ec6/FaltingsRRHorizontalInsertionCohomologyMapsAudit.lean",
+      "primary_source_sha256": "75e26641456f1ec6fd5f96051c91fc09d6bfe41852326c0fc209669476dbc7fd",
+      "compiled_original_source_sha256": "75e26641456f1ec6fd5f96051c91fc09d6bfe41852326c0fc209669476dbc7fd",
+      "check_path": "verification/faltings-rr-20261023-delta09/isolated/024244b50d63bd55/audits/75e26641456f1ec6/CHECK.json",
+      "check_sha256": "965372ffb8f03ba50c10e36dd542d9c88070763b93f2c61cf6ab4169e150fc4b",
+      "named_audit_path": "verification/faltings-rr-20261023-delta09/isolated/024244b50d63bd55/audits/75e26641456f1ec6/NAMED_AXIOM_AUDIT.json",
+      "named_audit_sha256": "0c4e9fff8d9540cf6994d885dce35bef4375ce0042d6902d5f3758f33f4c2153",
+      "receipt_ids": [
+        "actual700_horizontal_insertion_cohomology_maps_audit"
+      ],
+      "acceptance_scope": "separate_named_audit_of_exact_imported_primary_artifact",
+      "work_kind": "separate_named_axiom_audit",
+      "comment_status_cleanup_applied": false,
+      "published_source_was_itself_compiled": true,
+      "comment_only_diff_path": null,
+      "named_audit_result_count": 3,
+      "source_bytes": 814,
+      "file_count": 5,
+      "content_bytes": 20245
+    },
+    {
+      "module": "FaltingsRRHorizontalCurveInsertionH0NaturalityAudit",
+      "source_role": "audit",
+      "source_path": "verification/faltings-rr-20261023-delta09/isolated/36800d3e8e3275d6/audits/3fb5b90607a3388e/FaltingsRRHorizontalCurveInsertionH0NaturalityAudit.lean",
+      "primary_source_sha256": "3fb5b90607a3388eaaea9e3e2879b42ad30bee773edb09459cbd483279373553",
+      "compiled_original_source_sha256": "3fb5b90607a3388eaaea9e3e2879b42ad30bee773edb09459cbd483279373553",
+      "check_path": "verification/faltings-rr-20261023-delta09/isolated/36800d3e8e3275d6/audits/3fb5b90607a3388e/CHECK.json",
+      "check_sha256": "5cf3247354490854370216fc0ef4dcf6a1aa3358795b70f3d5dd7a0f2a1e5a09",
+      "named_audit_path": "verification/faltings-rr-20261023-delta09/isolated/36800d3e8e3275d6/audits/3fb5b90607a3388e/NAMED_AXIOM_AUDIT.json",
+      "named_audit_sha256": "f1074a9313a4b1b946b46defba13d0b75cae09f7519ec6b55e266c2b825e5ccf",
+      "receipt_ids": [
+        "actual702_horizontal_insertion_h0_naturality_audit"
+      ],
+      "acceptance_scope": "separate_named_audit_of_exact_imported_primary_artifact",
+      "work_kind": "separate_named_axiom_audit",
+      "comment_status_cleanup_applied": false,
+      "published_source_was_itself_compiled": true,
+      "comment_only_diff_path": null,
+      "named_audit_result_count": 2,
+      "source_bytes": 755,
+      "file_count": 5,
+      "content_bytes": 18893
+    },
+    {
+      "module": "FaltingsRRActualArithmeticPointHelpers06Audit",
+      "source_role": "audit",
+      "source_path": "verification/faltings-rr-20261023-delta09/isolated/c1547d46f5bdc61f/audits/deab36140209dced/FaltingsRRActualArithmeticPointHelpers06Audit.lean",
+      "primary_source_sha256": "deab36140209dcedcc335e65153d621a4b5d911a171e1e7355c81c048a43c7fa",
+      "compiled_original_source_sha256": "deab36140209dcedcc335e65153d621a4b5d911a171e1e7355c81c048a43c7fa",
+      "check_path": "verification/faltings-rr-20261023-delta09/isolated/c1547d46f5bdc61f/audits/deab36140209dced/CHECK.json",
+      "check_sha256": "687fce18b4d96729fd039bf0a14efe4b26cbdcac3c999d09edc956e8eccc31e6",
+      "named_audit_path": "verification/faltings-rr-20261023-delta09/isolated/c1547d46f5bdc61f/audits/deab36140209dced/NAMED_AXIOM_AUDIT.json",
+      "named_audit_sha256": "0e0214434804b7a4f491499e146273a8d71ac26134564061ae7f7bf2dfc51c61",
+      "receipt_ids": [
+        "actual708_horizontal_arithmetic_point_helpers_audit"
+      ],
+      "acceptance_scope": "separate_named_audit_of_exact_imported_primary_artifact",
+      "work_kind": "separate_named_axiom_audit",
+      "comment_status_cleanup_applied": false,
+      "published_source_was_itself_compiled": true,
+      "comment_only_diff_path": null,
+      "named_audit_result_count": 7,
+      "source_bytes": 1928,
+      "file_count": 5,
+      "content_bytes": 44719
+    },
+    {
+      "module": "FaltingsRRHorizontalSmartTruncationConnectingAudit",
+      "source_role": "audit",
+      "source_path": "verification/faltings-rr-20261023-delta09/isolated/1de23b0e1ba81755/audits/0af7fe73f57767c1/FaltingsRRHorizontalSmartTruncationConnectingAudit.lean",
+      "primary_source_sha256": "0af7fe73f57767c1331742b1247c20aea44cd01b72d190c9fd2be3b58206f6f6",
+      "compiled_original_source_sha256": "0af7fe73f57767c1331742b1247c20aea44cd01b72d190c9fd2be3b58206f6f6",
+      "check_path": "verification/faltings-rr-20261023-delta09/isolated/1de23b0e1ba81755/audits/0af7fe73f57767c1/CHECK.json",
+      "check_sha256": "72f5ac020967692847d3981c78c96e082c36d5120fa5f16c09df3a1f2a88ffd6",
+      "named_audit_path": "verification/faltings-rr-20261023-delta09/isolated/1de23b0e1ba81755/audits/0af7fe73f57767c1/NAMED_AXIOM_AUDIT.json",
+      "named_audit_sha256": "4e0b2758e28fdb5c23faff0ca8c72383415afd9b090fed7ad6b3f1d4dae45dd0",
+      "receipt_ids": [
+        "actual712_horizontal_smart_connecting_audit"
+      ],
+      "acceptance_scope": "separate_named_audit_of_exact_imported_primary_artifact",
+      "work_kind": "separate_named_axiom_audit",
+      "comment_status_cleanup_applied": false,
+      "published_source_was_itself_compiled": true,
+      "comment_only_diff_path": null,
+      "named_audit_result_count": 2,
+      "source_bytes": 816,
+      "file_count": 5,
+      "content_bytes": 19694
+    },
+    {
+      "module": "FaltingsRRHorizontalRetainedTransportCoreAudit",
+      "source_role": "audit",
+      "source_path": "verification/faltings-rr-20261023-delta09/isolated/88ddebc93a17ced9/audits/7b7ee903913228c5/FaltingsRRHorizontalRetainedTransportCoreAudit.lean",
+      "primary_source_sha256": "f1725f5ab34a823a9737bc331cb870e2a0c70e32e3b4c6d968cfbdcf32c90eee",
+      "compiled_original_source_sha256": "7b7ee903913228c53d5c194016c77304776935f970fad751c8f701dd98a804f0",
+      "check_path": "verification/faltings-rr-20261023-delta09/isolated/88ddebc93a17ced9/audits/7b7ee903913228c5/CHECK.json",
+      "check_sha256": "5e63a5891e27016d71f71d54b3e60b1d31b6248a12c747edb9047916c34d1bdd",
+      "named_audit_path": "verification/faltings-rr-20261023-delta09/isolated/88ddebc93a17ced9/audits/7b7ee903913228c5/NAMED_AXIOM_AUDIT.json",
+      "named_audit_sha256": "505e61d8619ee169e4506f540d02db3528b045216e212b25a9432a7857368e80",
+      "receipt_ids": [
+        "actual720_horizontal_retained_transport_audit"
+      ],
+      "acceptance_scope": "separate_named_audit_of_exact_imported_primary_artifact",
+      "work_kind": "separate_named_axiom_audit",
+      "comment_status_cleanup_applied": true,
+      "published_source_was_itself_compiled": false,
+      "comment_only_diff_path": "verification/faltings-rr-20261023-delta09/isolated/88ddebc93a17ced9/audits/7b7ee903913228c5/COMMENT_ONLY_STATUS_REMOVAL.diff",
+      "named_audit_result_count": 3,
+      "source_bytes": 1390,
+      "file_count": 6,
+      "content_bytes": 346613
+    }
+  ],
+  "already_published_exact_hashes": [],
+  "already_published_hash_overlap_count": 0,
+  "selected_accepted_units_omitted": [],
+  "transitive_source_provenance_exceptions": [
+    {
+      "receipt_id": "actual658_horizontal_finite_point_audit",
+      "exception": {
+        "module": "FaltingsRiemannRochBaseChange",
+        "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRiemannRochBaseChange.olean",
+        "sha256": "a43203b5f92b428bc7e0121c5343d599130e6d1b974329320c83033998ce4e3e",
+        "source": null,
+        "source_sha256": "2f12c7f5f409bfd83b9f1f12a7314e6d586ee374b414b0a31e886e2a3655de4a",
+        "receipt": "<checked-workspace>/rr-actual-construction01/logs/basechange14/receipt.json",
+        "receipt_sha256": "44ec816338eb446e453c257537b09735a5ec1b0f82eab5b73b0dfe7d99e3af31",
+        "source_provenance_exception": "Historical artifact is bound to source SHA 2f12c7f5..., but matching source snapshot was not recovered by existing searches. Do not pair it with current root or isolated prefix sources. No new search was attempted.",
+        "status": "EXISTING_ACCEPTED_OPAQUE_ARTIFACT_HISTORICAL_SOURCE_UNAVAILABLE"
+      },
+      "raw_exception_sha256": "412b51aec9554f2986ad1a4d6ada4c1ba4e7c4bb8b77fd3b5ca5372044184364",
+      "preservation_rule": "Exact exception text and hashes retained; only internal path prefixes receive the documented portability transform."
+    },
+    {
+      "receipt_id": "actual707_horizontal_arithmetic_point_helpers",
+      "exception": {
+        "module": "FaltingsRiemannRochBaseChange",
+        "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRiemannRochBaseChange.olean",
+        "sha256": "a43203b5f92b428bc7e0121c5343d599130e6d1b974329320c83033998ce4e3e",
+        "source": null,
+        "source_sha256": "2f12c7f5f409bfd83b9f1f12a7314e6d586ee374b414b0a31e886e2a3655de4a",
+        "receipt": "<checked-workspace>/rr-actual-construction01/logs/basechange14/receipt.json",
+        "receipt_sha256": "44ec816338eb446e453c257537b09735a5ec1b0f82eab5b73b0dfe7d99e3af31",
+        "source_provenance_exception": "Historical artifact is bound to source SHA 2f12c7f5..., but matching source snapshot was not recovered by existing searches. Do not pair it with current root or isolated prefix sources. No new search was attempted.",
+        "status": "EXISTING_ACCEPTED_OPAQUE_ARTIFACT_HISTORICAL_SOURCE_UNAVAILABLE"
+      },
+      "raw_exception_sha256": "412b51aec9554f2986ad1a4d6ada4c1ba4e7c4bb8b77fd3b5ca5372044184364",
+      "preservation_rule": "Exact exception text and hashes retained; only internal path prefixes receive the documented portability transform."
+    },
+    {
+      "receipt_id": "actual708_horizontal_arithmetic_point_helpers_audit",
+      "exception": {
+        "module": "FaltingsRiemannRochBaseChange",
+        "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRiemannRochBaseChange.olean",
+        "sha256": "a43203b5f92b428bc7e0121c5343d599130e6d1b974329320c83033998ce4e3e",
+        "source": null,
+        "source_sha256": "2f12c7f5f409bfd83b9f1f12a7314e6d586ee374b414b0a31e886e2a3655de4a",
+        "receipt": "<checked-workspace>/rr-actual-construction01/logs/basechange14/receipt.json",
+        "receipt_sha256": "44ec816338eb446e453c257537b09735a5ec1b0f82eab5b73b0dfe7d99e3af31",
+        "source_provenance_exception": "Historical artifact is bound to source SHA 2f12c7f5..., but matching source snapshot was not recovered by existing searches. Do not pair it with current root or isolated prefix sources. No new search was attempted.",
+        "status": "EXISTING_ACCEPTED_OPAQUE_ARTIFACT_HISTORICAL_SOURCE_UNAVAILABLE"
+      },
+      "raw_exception_sha256": "412b51aec9554f2986ad1a4d6ada4c1ba4e7c4bb8b77fd3b5ca5372044184364",
+      "preservation_rule": "Exact exception text and hashes retained; only internal path prefixes receive the documented portability transform."
+    },
+    {
+      "receipt_id": "actual719_horizontal_retained_transport_api",
+      "exception": {
+        "module": "FaltingsRiemannRochBaseChange",
+        "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRiemannRochBaseChange.olean",
+        "sha256": "a43203b5f92b428bc7e0121c5343d599130e6d1b974329320c83033998ce4e3e",
+        "source": null,
+        "source_sha256": "2f12c7f5f409bfd83b9f1f12a7314e6d586ee374b414b0a31e886e2a3655de4a",
+        "receipt": "<checked-workspace>/rr-actual-construction01/logs/basechange14/receipt.json",
+        "receipt_sha256": "44ec816338eb446e453c257537b09735a5ec1b0f82eab5b73b0dfe7d99e3af31",
+        "source_provenance_exception": "Historical artifact is bound to source SHA 2f12c7f5..., but matching source snapshot was not recovered by existing searches. Do not pair it with current root or isolated prefix sources. No new search was attempted.",
+        "status": "EXISTING_ACCEPTED_OPAQUE_ARTIFACT_HISTORICAL_SOURCE_UNAVAILABLE"
+      },
+      "raw_exception_sha256": "412b51aec9554f2986ad1a4d6ada4c1ba4e7c4bb8b77fd3b5ca5372044184364",
+      "preservation_rule": "Exact exception text and hashes retained; only internal path prefixes receive the documented portability transform."
+    },
+    {
+      "receipt_id": "actual720_horizontal_retained_transport_audit",
+      "exception": {
+        "module": "FaltingsRiemannRochBaseChange",
+        "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRiemannRochBaseChange.olean",
+        "sha256": "a43203b5f92b428bc7e0121c5343d599130e6d1b974329320c83033998ce4e3e",
+        "source": null,
+        "source_sha256": "2f12c7f5f409bfd83b9f1f12a7314e6d586ee374b414b0a31e886e2a3655de4a",
+        "receipt": "<checked-workspace>/rr-actual-construction01/logs/basechange14/receipt.json",
+        "receipt_sha256": "44ec816338eb446e453c257537b09735a5ec1b0f82eab5b73b0dfe7d99e3af31",
+        "source_provenance_exception": "Historical artifact is bound to source SHA 2f12c7f5..., but matching source snapshot was not recovered by existing searches. Do not pair it with current root or isolated prefix sources. No new search was attempted.",
+        "status": "EXISTING_ACCEPTED_OPAQUE_ARTIFACT_HISTORICAL_SOURCE_UNAVAILABLE"
+      },
+      "raw_exception_sha256": "412b51aec9554f2986ad1a4d6ada4c1ba4e7c4bb8b77fd3b5ca5372044184364",
+      "preservation_rule": "Exact exception text and hashes retained; only internal path prefixes receive the documented portability transform."
+    }
+  ],
+  "source_scope_caveats": [
+    "PNCover actual659 is a complete checked import-only compatibility facade. Audit660 checks18 imported targets; no new proof declarations are claimed for the facade.",
+    "ProjectiveCechExact actual663 and ProjectiveCechExactGeometric actual683 are alternative owners of the same14 named targets, differing in one import. Neither28 distinct results nor co-importability is claimed.",
+    "InsertionGeometricCore actual670 and NormLineProjectiveGeometricCore actual674 are explicit source cuts. Inherited prose mentions lambdaClass_insertion and normLineClass_eq_stClass, but those declarations are absent from these exact cuts and are not claimed checked here.",
+    "CurveInsertionMaps actual697 supplies the fixed-embedding integral insertion construction only. Source-model, embedding, iterated-divisor coherence and global Mumford normalization remain separate.",
+    "Actual707 is seven private arithmetic-point helpers only. Actual719 is two private transport-composition laws plus arithmeticOriginalKernelPointLambdaEquiv only. Neither full continuation is included.",
+    "The24 required audits cover136 target occurrences and122 distinct names, including imported reexports and repeated alternative-owner targets. This is not a count of new theorems. Ordinary pretty-printer elisions remain; successful explicit-argument type checks are not lossless expanded-type dumps."
+  ],
+  "comment_cleanup_successor": {
+    "schema": "bounded-comment-only-publication-successor-v1",
+    "predecessor_manifest_sha256": "84a448adce3a24dcc02c7e16b9e9652390cf0d6a07022541555226f9c08da9c4",
+    "predecessor_frozen_ledger_sha256": "6e06ee1d24aea12182b853e618117b319a6a45c7fab336ca0414033e22bd320c",
+    "unchanged_source_batches": [
+      0,
+      1,
+      2,
+      3,
+      5,
+      7,
+      8,
+      9
+    ],
+    "replaced_source_batches": [
+      4,
+      6
+    ],
+    "deleted_status_passage_count": 3,
+    "affected_source_count": 2,
+    "exact_comment_edits": [
+      {
+        "compiled_original_source_sha256": "ba402f3cd660ee234b33b26ec88dd9eafc6971d0c8c20b750c92d9ad58e350a7",
+        "module": "FaltingsRRArithmeticLambdaLineDataAudit",
+        "source_path": "verification/faltings-rr-20261023-delta09/isolated/e77033a5768c274d/audits/ba402f3cd660ee23/FaltingsRRArithmeticLambdaLineDataAudit.lean",
+        "predecessor_published_source_sha256": "ba402f3cd660ee234b33b26ec88dd9eafc6971d0c8c20b750c92d9ad58e350a7",
+        "successor_published_source_sha256": "8f50cf19c868497badc28d24ba6c5dfd78159f36c3fe01c3c7e9263650c8b0d3",
+        "exact_deleted_status_phrases": [
+          "Source only until the exact imported owner has accepted."
+        ],
+        "noncomment_and_literal_bytes_unchanged": true,
+        "reverse_to_compiled_original_verified": true,
+        "new_compiler_run": false
+      },
+      {
+        "compiled_original_source_sha256": "af157b536e01e663833177fe89b22858d48397bd18b7af821b20ffa222c1bed2",
+        "module": "FaltingsRRActualAmbientConnecting",
+        "source_path": "verification/faltings-rr-20261023-delta09/isolated/af157b536e01e663/FaltingsRRActualAmbientConnecting.lean",
+        "predecessor_published_source_sha256": "303e5eeea9538381128bb2bed92f470b30d9eb4ede95c27a71c065602496165a",
+        "successor_published_source_sha256": "2ba5c5f0699ec8cefb315348c1b09002977fc1045ead6d885e595a4671c4d50d",
+        "exact_deleted_status_phrases": [
+          "not checked and ",
+          " None is checked yet."
+        ],
+        "noncomment_and_literal_bytes_unchanged": true,
+        "reverse_to_compiled_original_verified": true,
+        "new_compiler_run": false
+      }
+    ],
+    "mathematical_scope_and_no_kappa_hypothesis_comments_preserved": true,
+    "new_compiler_run": false,
+    "proof_tokens_changed": false,
+    "original_frozen_packet_not_modified": true
+  }
+}

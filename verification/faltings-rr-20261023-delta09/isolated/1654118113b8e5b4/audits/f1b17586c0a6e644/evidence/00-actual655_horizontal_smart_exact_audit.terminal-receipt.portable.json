@@ -1,0 +1,70 @@
+{
+  "status": "ACCEPTED_SOURCE",
+  "module": "FaltingsRRHorizontalSmartTruncationExactAudit",
+  "source": "<temporary-check>/faltings-horizontal-smart-exact-fatal-audit04-uncompiled-20261023/source/FaltingsRRHorizontalSmartTruncationExactAudit.lean",
+  "source_sha256": "f1b17586c0a6e644815078e2362cfe9530064ceed69248e5e2b2de21996fe5cc",
+  "source_root": "<temporary-check>/faltings-horizontal-smart-exact-fatal-audit04-uncompiled-20261023/source",
+  "environment": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/environment.json",
+  "environment_sha256": "e6ff1b8dafd6a50ad3d5e730f853f2a9055bb183aeafa5f8d4b2951a44435b54",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRHorizontalSmartTruncationExactAudit.olean",
+  "imports": [
+    {
+      "module": "RequestProject.DRR.InsertionMaps.SmartTruncationExact",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/DRR/InsertionMaps/SmartTruncationExact.olean",
+      "sha256": "7d23c22629958503383bca20b361e3c09598bb0ed81dfd36066b3863fd783e35",
+      "source": "<temporary-check>/faltings-horizontal-arithmetic-row-module-audits03-uncompiled-20261023/source/RequestProject/DRR/InsertionMaps/SmartTruncationExact.lean",
+      "source_sha256": "1654118113b8e5b4078ced85747e8ab10c2c1cb867325fa4e394ae175356abdd",
+      "receipt": "<temporary-check>/faltings-whole-rr-source-assembly01-20261022/kernel-validation/actual653_horizontal_smart_truncation_exact/receipt.json",
+      "receipt_sha256": "18d56b4f7601a65f7f6ddfbf37b57e1a977e438aecb6e2b195a997cf57be0246"
+    }
+  ],
+  "all_direct_imports_accepted": true,
+  "pending_direct_dependencies": [],
+  "required_audits": [
+    "ArithCoh.DRR.InsertionMaps.SmartTruncation.cycleInjection",
+    "ArithCoh.DRR.InsertionMaps.SmartTruncation.cycleProjection",
+    "ArithCoh.DRR.InsertionMaps.SmartTruncation.cycleInjection_injective",
+    "ArithCoh.DRR.InsertionMaps.SmartTruncation.cycleRow_exact",
+    "ArithCoh.DRR.InsertionMaps.SmartTruncation.cycleProjection_surjective",
+    "ArithCoh.DRR.InsertionMaps.SmartTruncation.cycleRow",
+    "ArithCoh.DRR.InsertionMaps.SmartTruncation.differential",
+    "ArithCoh.DRR.InsertionMaps.SmartTruncation.exactTwoTerm"
+  ],
+  "predecessor_source": "<temporary-check>/faltings-horizontal-arithmetic-row-module-audits03-uncompiled-20261023/audit/001-RequestProject_DRR_InsertionMaps_SmartTruncationExactAudit.lean",
+  "predecessor_source_sha256": "52f171a804552a326bbf0b0f6200ba7cc790bf8f2682f586e99beef6436d3f8e",
+  "reason": "Unchanged prepared eight-name full-type/axiom prints plus exact standard-only fatal gate and ordinary kernel option guard. No mathematical declaration.",
+  "direct_source_imports_verified": [
+    "RequestProject.DRR.InsertionMaps.SmartTruncationExact"
+  ],
+  "execution_import_binding_status": "ALL_DIRECT_ARTIFACT_HASHES_VERIFIED",
+  "preparation_metadata_role": "Frozen source-plan fields such as pending_direct_dependencies and source_only_not_kernel_acceptance describe preparation; terminal receipt status supplies actual outcome.",
+  "command": [
+    "<system-tools>/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M5000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=8",
+    "-DstderrAsMessages=false",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRHorizontalSmartTruncationExactAudit.olean",
+    "FaltingsRRHorizontalSmartTruncationExactAudit.lean"
+  ],
+  "started_utc": "2026-10-23T18:06:30.749968+00:00",
+  "exit_code": 0,
+  "peak_child_rss_kib": 3325304,
+  "elapsed_seconds": 3.154,
+  "finished_utc": "2026-10-23T18:06:33.904242+00:00",
+  "log_sha256": "3948e9839aa4c3e524f4be48b8965934805337ee123bc6dcf6b61f8cf2ff9896",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRHorizontalSmartTruncationExactAudit.olean",
+      "sha256": "7179d094b5b6b45b183d303f988fbdf1115312c26d7476d62fe02077a45c7a93",
+      "bytes": 39248
+    }
+  ]
+}
