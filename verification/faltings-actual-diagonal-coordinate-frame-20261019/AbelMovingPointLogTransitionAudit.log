@@ -1,0 +1,114 @@
+@ArithCoh.Archimedean.ThetaFamily.AbelChartDisk.movingPoint_coordinate : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C))
+  (D : ArithCoh.Archimedean.ThetaFamily.AbelChartDisk C σ hSmooth) {q : ℂ},
+  q ∈ Metric.ball D.center (D.radius / 4) →
+    ↑(ArithCoh.Archimedean.complexFibreLineFrameChart C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf) D.chart)
+        (ArithCoh.Archimedean.ThetaFamily.AbelChartDisk.movingPoint C σ hSmooth D q) =
+      q
+'ArithCoh.Archimedean.ThetaFamily.AbelChartDisk.movingPoint_coordinate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.AbelChartDisk.movingPointAnnulus_isOpen : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C))
+  (D : ArithCoh.Archimedean.ThetaFamily.AbelChartDisk C σ hSmooth),
+  IsOpen (ArithCoh.Archimedean.ThetaFamily.AbelChartDisk.movingPointAnnulus C σ hSmooth D)
+'ArithCoh.Archimedean.ThetaFamily.AbelChartDisk.movingPointAnnulus_isOpen' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.AbelChartDisk.movingPointTransition_near_one : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C))
+  (D : ArithCoh.Archimedean.ThetaFamily.AbelChartDisk C σ hSmooth) {q z : ℂ},
+  q ∈ Metric.ball D.center (D.radius / 4) →
+    D.radius / 2 ≤ ‖z - D.center‖ →
+      ‖ArithCoh.Archimedean.ThetaFamily.AbelChartDisk.movingPointTransition C σ hSmooth D q z - 1‖ < 1
+'ArithCoh.Archimedean.ThetaFamily.AbelChartDisk.movingPointTransition_near_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.AbelChartDisk.movingPointTransition_mem_slitPlane : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C))
+  (D : ArithCoh.Archimedean.ThetaFamily.AbelChartDisk C σ hSmooth) {q z : ℂ},
+  q ∈ Metric.ball D.center (D.radius / 4) →
+    D.radius / 2 ≤ ‖z - D.center‖ →
+      ArithCoh.Archimedean.ThetaFamily.AbelChartDisk.movingPointTransition C σ hSmooth D q z ∈ Complex.slitPlane
+'ArithCoh.Archimedean.ThetaFamily.AbelChartDisk.movingPointTransition_mem_slitPlane' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.AbelChartDisk.movingPointLogTransition_exp : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C))
+  (D : ArithCoh.Archimedean.ThetaFamily.AbelChartDisk C σ hSmooth) {q z : ℂ},
+  q ∈ Metric.ball D.center (D.radius / 4) →
+    D.radius / 2 ≤ ‖z - D.center‖ →
+      Complex.exp (ArithCoh.Archimedean.ThetaFamily.AbelChartDisk.movingPointLogTransition C σ hSmooth D q z) =
+        ArithCoh.Archimedean.ThetaFamily.AbelChartDisk.movingPointTransition C σ hSmooth D q z
+'ArithCoh.Archimedean.ThetaFamily.AbelChartDisk.movingPointLogTransition_exp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.AbelChartDisk.movingPointLogTransition_center : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C))
+  (D : ArithCoh.Archimedean.ThetaFamily.AbelChartDisk C σ hSmooth) {z : ℂ},
+  z ≠ D.center → ArithCoh.Archimedean.ThetaFamily.AbelChartDisk.movingPointLogTransition C σ hSmooth D D.center z = 0
+'ArithCoh.Archimedean.ThetaFamily.AbelChartDisk.movingPointLogTransition_center' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.AbelChartDisk.movingPointLogTransition_hasDerivAt_parameter : ∀ {K : Type}
+  [inst : Field K] [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C))
+  (D : ArithCoh.Archimedean.ThetaFamily.AbelChartDisk C σ hSmooth) {q z : ℂ},
+  q ∈ Metric.ball D.center (D.radius / 4) →
+    D.radius / 2 ≤ ‖z - D.center‖ →
+      HasDerivAt (fun w => ArithCoh.Archimedean.ThetaFamily.AbelChartDisk.movingPointLogTransition C σ hSmooth D w z)
+        (-(z - q)⁻¹) q
+'ArithCoh.Archimedean.ThetaFamily.AbelChartDisk.movingPointLogTransition_hasDerivAt_parameter' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.AbelChartDisk.movingPointLogTransition_analyticOnNhd : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C))
+  (D : ArithCoh.Archimedean.ThetaFamily.AbelChartDisk C σ hSmooth) {q : ℂ},
+  q ∈ Metric.ball D.center (D.radius / 4) →
+    AnalyticOnNhd ℂ (ArithCoh.Archimedean.ThetaFamily.AbelChartDisk.movingPointLogTransition C σ hSmooth D q)
+      (ArithCoh.Archimedean.ThetaFamily.AbelChartDisk.movingPointAnnulus C σ hSmooth D)
+'ArithCoh.Archimedean.ThetaFamily.AbelChartDisk.movingPointLogTransition_analyticOnNhd' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+def ArithCoh.Archimedean.ThetaFamily.AbelChartDisk.movingPoint : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : K →+* ℂ) →
+          (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)) →
+            ArithCoh.Archimedean.ThetaFamily.AbelChartDisk C σ hSmooth →
+              ℂ → ArithCoh.Archimedean.ComplexRationalPoint C σ :=
+fun {K} [Field K] [NumberField K] C σ hSmooth D q =>
+  ↑(ArithCoh.Archimedean.complexFibreLineFrameChart C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf) D.chart).symm q
+def ArithCoh.Archimedean.ThetaFamily.AbelChartDisk.movingPointTransition : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : K →+* ℂ) →
+          (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)) →
+            ArithCoh.Archimedean.ThetaFamily.AbelChartDisk C σ hSmooth → ℂ → ℂ → ℂ :=
+fun {K} [Field K] [NumberField K] C σ hSmooth D q z => (z - q) / (z - D.center)
+def ArithCoh.Archimedean.ThetaFamily.AbelChartDisk.movingPointAnnulus : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : K →+* ℂ) →
+          (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)) →
+            ArithCoh.Archimedean.ThetaFamily.AbelChartDisk C σ hSmooth → Set ℂ :=
+fun {K} [Field K] [NumberField K] C σ hSmooth D => {z | D.radius / 2 < ‖z - D.center‖} ∩ Metric.ball D.center D.radius
+def ArithCoh.Archimedean.ThetaFamily.AbelChartDisk.movingPointLogTransition : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : K →+* ℂ) →
+          (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)) →
+            ArithCoh.Archimedean.ThetaFamily.AbelChartDisk C σ hSmooth → ℂ → ℂ → ℂ :=
+fun {K} [Field K] [NumberField K] C σ hSmooth D q z =>
+  Complex.log (ArithCoh.Archimedean.ThetaFamily.AbelChartDisk.movingPointTransition C σ hSmooth D q z)

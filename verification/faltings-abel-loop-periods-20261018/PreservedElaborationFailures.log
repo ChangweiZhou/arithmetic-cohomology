@@ -1,0 +1,124 @@
+=== RequestProject.Archimedean.ThetaFamily.AbelConcatInterval source 04f1e99433899b7ed93bd02f66dc6a699551f27dd007161e8d1b5b6bc186fdf3 ===
+RequestProject/Archimedean/ThetaFamily/AbelConcatInterval.lean:36:8: warning: `mul_le_mul_left'` has been deprecated: Use `mul_le_mul_right` instead
+RequestProject/Archimedean/ThetaFamily/AbelConcatInterval.lean:95:41: error: Type mismatch: After simplification, term
+  hu.right
+ has type
+  u ≤ abelLeftHalf b
+but is expected to have type
+  ↑u ≤ ↑b / 2
+RequestProject/Archimedean/ThetaFamily/AbelConcatInterval.lean:100:41: error: maximum number of errors (1; from option `maxErrors`) reached, exiting
+
+
+=== RequestProject.Archimedean.ThetaFamily.AbelConcatSubdivision source a247ca787662f85ec391f2352674a787862753f1e57fd7dd1da5a05dba2e1348 ===
+RequestProject/Archimedean/ThetaFamily/AbelConcatSubdivision.lean:72:4: error: Tactic `apply` failed: could not unify the conclusion of `(Fin.forall_fin_add ?m.273).mpr`
+  ?m.273 ?i
+with the goal
+  ∀ (k : Fin (S.length + T.length)),
+    MapsTo (⇑(γ.trans δ))
+      (Icc (abelConcatTimes S.time T.time S.length ↑k) (abelConcatTimes S.time T.time S.length (↑k + 1)))
+      (AbelChartDisk.domain C σ hSmooth (Fin.append S.disk T.disk k))
+
+Note: The full type of `(Fin.forall_fin_add ?m.273).mpr` is
+  ((∀ (i : Fin ?m.271), ?m.273 (Fin.castAdd ?m.272 i)) ∧ ∀ (j : Fin ?m.272), ?m.273 (Fin.natAdd ?m.271 j)) →
+    ∀ (i : Fin (?m.271 + ?m.272)), ?m.273 i
+
+K : Type
+inst✝¹ : Field K
+inst✝ : NumberField K
+C : ProjectiveFlatRelativeCurve K
+σ : K →+* ℂ
+hSmooth : SmoothOfRelativeDimension 1 (genericFibreMap C)
+p q r : ComplexRationalPoint C σ
+γ : Path p q
+δ : Path q r
+S : AbelPathSubdivision C σ hSmooth γ
+T : AbelPathSubdivision C σ hSmooth δ
+⊢ ∀ (k : Fin (S.length + T.length)),
+    MapsTo (⇑(γ.trans δ))
+      (Icc (abelConcatTimes S.time T.time S.length ↑k) (abelConcatTimes S.time T.time S.length (↑k + 1)))
+      (AbelChartDisk.domain C σ hSmooth (Fin.append S.disk T.disk k))
+RequestProject/Archimedean/ThetaFamily/AbelConcatSubdivision.lean:61:4: error: maximum number of errors (1; from option `maxErrors`) reached, exiting
+
+
+=== RequestProject.Archimedean.ThetaFamily.AbelPathConcatenation source df47664f1235815ee8160a1176935273c37496e84924af6fab3f10817d1ea1d8 ===
+RequestProject/Archimedean/ThetaFamily/AbelPathConcatenation.lean:32:85: error: unsolved goals
+K : Type
+inst✝¹ : Field K
+inst✝ : NumberField K
+C : ProjectiveFlatRelativeCurve K
+σ : K →+* ℂ
+hSmooth : SmoothOfRelativeDimension 1 (genericFibreMap C)
+p q r : ComplexRationalPoint C σ
+γ : Path p q
+δ : Path q r
+S : AbelPathSubdivision C σ hSmooth γ
+T : AbelPathSubdivision C σ hSmooth δ
+i : Fin S.length
+⊢ localAbelDualLift C σ hSmooth (S.disk i).chart ⋯ ⋯
+        ⟨↑(complexFibreLineFrameChart C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf) (S.disk i).chart)
+            (γ (S.time (↑i).succ)),
+          ⋯⟩ -
+      localAbelDualLift C σ hSmooth (S.disk i).chart ⋯ ⋯
+        ⟨↑(complexFibreLineFrameChart C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf) (S.disk i).chart)
+            (γ (S.time ↑i)),
+          ⋯⟩ =
+    localAbelDualLift C σ hSmooth (S.disk i).chart ⋯ ⋯
+        ⟨↑(complexFibreLineFrameChart C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf) (S.disk i).chart)
+            (γ (S.time (↑i + 1))),
+          ⋯⟩ -
+      localAbelDualLift C σ hSmooth (S.disk i).chart ⋯ ⋯
+        ⟨↑(complexFibreLineFrameChart C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf) (S.disk i).chart)
+            (γ (S.time ↑i)),
+          ⋯⟩
+RequestProject/Archimedean/ThetaFamily/AbelPathConcatenation.lean:43:84: error: maximum number of errors (1; from option `maxErrors`) reached, exiting
+
+
+=== RequestProject.Archimedean.ThetaFamily.AbelPathConcatenation source 1d27ec624d4a4c80004f6ea22f4251b7d937cd5ffffc90f71bd88d9e8c189fb1 ===
+RequestProject/Archimedean/ThetaFamily/AbelPathConcatenation.lean:37:33: error: Tactic `rfl` failed: The left-hand side
+  localAbelDualLift C σ hSmooth (S.disk i).chart ⋯ ⋯
+      ⟨↑(complexFibreLineFrameChart C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf) (S.disk i).chart)
+          (γ (S.time (↑i).succ)),
+        ⋯⟩ -
+    localAbelDualLift C σ hSmooth (S.disk i).chart ⋯ ⋯
+      ⟨↑(complexFibreLineFrameChart C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf) (S.disk i).chart)
+          (γ (S.time ↑i)),
+        ⋯⟩
+is not definitionally equal to the right-hand side
+  localAbelDualLift C σ hSmooth (S.disk i).chart ⋯ ⋯
+      ⟨↑(complexFibreLineFrameChart C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf) (S.disk i).chart)
+          (γ (S.time (↑i + 1))),
+        ⋯⟩ -
+    localAbelDualLift C σ hSmooth (S.disk i).chart ⋯ ⋯
+      ⟨↑(complexFibreLineFrameChart C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf) (S.disk i).chart)
+          (γ (S.time ↑i)),
+        ⋯⟩
+
+K : Type
+inst✝¹ : Field K
+inst✝ : NumberField K
+C : ProjectiveFlatRelativeCurve K
+σ : K →+* ℂ
+hSmooth : SmoothOfRelativeDimension 1 (genericFibreMap C)
+p q r : ComplexRationalPoint C σ
+γ : Path p q
+δ : Path q r
+S : AbelPathSubdivision C σ hSmooth γ
+T : AbelPathSubdivision C σ hSmooth δ
+i : Fin S.length
+⊢ localAbelDualLift C σ hSmooth (S.disk i).chart ⋯ ⋯
+        ⟨↑(complexFibreLineFrameChart C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf) (S.disk i).chart)
+            (γ (S.time (↑i).succ)),
+          ⋯⟩ -
+      localAbelDualLift C σ hSmooth (S.disk i).chart ⋯ ⋯
+        ⟨↑(complexFibreLineFrameChart C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf) (S.disk i).chart)
+            (γ (S.time ↑i)),
+          ⋯⟩ =
+    localAbelDualLift C σ hSmooth (S.disk i).chart ⋯ ⋯
+        ⟨↑(complexFibreLineFrameChart C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf) (S.disk i).chart)
+            (γ (S.time (↑i + 1))),
+          ⋯⟩ -
+      localAbelDualLift C σ hSmooth (S.disk i).chart ⋯ ⋯
+        ⟨↑(complexFibreLineFrameChart C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf) (S.disk i).chart)
+            (γ (S.time ↑i)),
+          ⋯⟩
+RequestProject/Archimedean/ThetaFamily/AbelPathConcatenation.lean:46:57: error: maximum number of errors (1; from option `maxErrors`) reached, exiting

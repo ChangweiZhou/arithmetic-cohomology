@@ -1,0 +1,18 @@
+=== RequestProject.Archimedean.ThetaFamily.AbelFiniteCoverQuotient source 355a7a13e80aa62be33060e026f33a883a7e15e28d7c4490989a29909e6a5856 ===
+RequestProject/Archimedean/ThetaFamily/AbelFiniteCoverQuotient.lean:62:19: error: Function expected at
+  MapsTo (⇑γ) (Icc (t ↑j) (t (↑j + 1)))
+    (AbelChartDisk.domain C σ hSmooth (AbelCompactChartDisk.inner C σ hSmooth ↑(d j)))
+but this term has type
+  Prop
+
+Note: Expected a function because this term is being applied to the argument
+  C
+
+
+=== RequestProject.Archimedean.ThetaFamily.AbelPeriodFiniteGeneration source 6af2f9553886fcc5755258d2543a67629674f75af093587570e2bd8828d53bb4 ===
+RequestProject/Archimedean/ThetaFamily/AbelPeriodFiniteGeneration.lean:79:51: error: Type mismatch
+  Fin.sum_univ_eq_sum_range ?m.614 n
+has type
+  ∑ i, ?m.614 ↑i = ∑ i ∈ Finset.range n, ?m.614 i
+but is expected to have type
+  ∑ j, (f (↑j + 1) - f ↑j) = ∑ j ∈ Finset.range n, (f (j + 1) - f j)

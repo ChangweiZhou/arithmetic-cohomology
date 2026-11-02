@@ -1,0 +1,149 @@
+=== RequestProject.Archimedean.ThetaFamily.AbelHomotopyCell source 60ba4e0dcb401df99cc2c5082115fd583fcc7afcc2ce508bd2bb3b9333598ea0 ===
+Try this:
+  [apply] abel_nf
+RequestProject/Archimedean/ThetaFamily/AbelHomotopyCell.lean:43:65: error: unsolved goals
+K : Type
+inst✝¹ : Field K
+inst✝ : NumberField K
+C : ProjectiveFlatRelativeCurve K
+σ : K →+* ℂ
+hSmooth : SmoothOfRelativeDimension 1 (genericFibreMap C)
+p q : ComplexRationalPoint C σ
+γ₀ γ₁ : Path p q
+H : γ₀.Homotopy γ₁
+G : AbelHomotopyGrid C σ hSmooth H
+i j : Fin G.length
+hleft :
+  abelPathIntegral C σ hSmooth ((H.evalAt (G.time ↑j)).subpath (G.time ↑i) (G.time (↑i + 1))) =
+    localAbelChartIncrement C σ hSmooth (G.disk i j).chart ⋯ ⋯ ⋯ ⋯
+hright :
+  abelPathIntegral C σ hSmooth ((H.evalAt (G.time (↑j + 1))).subpath (G.time ↑i) (G.time (↑i + 1))) =
+    localAbelChartIncrement C σ hSmooth (G.disk i j).chart ⋯ ⋯ ⋯ ⋯
+⊢ localAbelDualLift C σ hSmooth (G.disk i j).chart ⋯ ⋯
+        ⟨↑(complexFibreLineFrameChart C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf) (G.disk i j).chart)
+            ((H.eval (G.time (↑i + 1))) (G.time (1 + ↑j))),
+          ⋯⟩ +
+      (-1 •
+          localAbelDualLift C σ hSmooth (G.disk i j).chart ⋯ ⋯
+            ⟨↑(complexFibreLineFrameChart C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf) (G.disk i j).chart)
+                ((H.eval (G.time (↑i + 1))) (G.time ↑j)),
+              ⋯⟩ +
+        (-1 •
+            localAbelDualLift C σ hSmooth (G.disk i j).chart ⋯ ⋯
+              ⟨↑(complexFibreLineFrameChart C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf) (G.disk i j).chart)
+                  ((H.eval (G.time ↑i)) (G.time (1 + ↑j))),
+                ⋯⟩ +
+          localAbelDualLift C σ hSmooth (G.disk i j).chart ⋯ ⋯
+            ⟨↑(complexFibreLineFrameChart C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf) (G.disk i j).chart)
+                ((H.eval (G.time ↑i)) (G.time ↑j)),
+              ⋯⟩)) =
+    localAbelDualLift C σ hSmooth (G.disk i j).chart ⋯ ⋯
+        ⟨↑(complexFibreLineFrameChart C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf) (G.disk i j).chart)
+            ((H.evalAt (G.time (↑j + 1))) (G.time (↑i + 1))),
+          ⋯⟩ +
+      (-1 •
+          localAbelDualLift C σ hSmooth (G.disk i j).chart ⋯ ⋯
+            ⟨↑(complexFibreLineFrameChart C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf) (G.disk i j).chart)
+                ((H.evalAt (G.time (↑j + 1))) (G.time ↑i)),
+              ⋯⟩ +
+        (-1 •
+            localAbelDualLift C σ hSmooth (G.disk i j).chart ⋯ ⋯
+              ⟨↑(complexFibreLineFrameChart C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf) (G.disk i j).chart)
+                  ((H.evalAt (G.time ↑j)) (G.time (↑i + 1))),
+                ⋯⟩ +
+          localAbelDualLift C σ hSmooth (G.disk i j).chart ⋯ ⋯
+            ⟨↑(complexFibreLineFrameChart C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf) (G.disk i j).chart)
+                ((H.evalAt (G.time ↑j)) (G.time ↑i)),
+              ⋯⟩))
+
+
+=== RequestProject.Archimedean.ThetaFamily.AbelHomotopyCell source 4f284aa553784a43500ef3a44dce7a5dbf5e93163045ae6cd67a3eecae1ac5b9 ===
+Try this:
+  [apply] abel_nf
+RequestProject/Archimedean/ThetaFamily/AbelHomotopyCell.lean:43:65: error: unsolved goals
+K : Type
+inst✝¹ : Field K
+inst✝ : NumberField K
+C : ProjectiveFlatRelativeCurve K
+σ : K →+* ℂ
+hSmooth : SmoothOfRelativeDimension 1 (genericFibreMap C)
+p q : ComplexRationalPoint C σ
+γ₀ γ₁ : Path p q
+H : γ₀.Homotopy γ₁
+G : AbelHomotopyGrid C σ hSmooth H
+i j : Fin G.length
+hleft :
+  abelPathIntegral C σ hSmooth ((H.evalAt (G.time ↑j)).subpath (G.time ↑i) (G.time (↑i + 1))) =
+    localAbelChartIncrement C σ hSmooth (G.disk i j).chart ⋯ ⋯ ⋯ ⋯
+hright :
+  abelPathIntegral C σ hSmooth ((H.evalAt (G.time (↑j + 1))).subpath (G.time ↑i) (G.time (↑i + 1))) =
+    localAbelChartIncrement C σ hSmooth (G.disk i j).chart ⋯ ⋯ ⋯ ⋯
+⊢ localAbelDualLift C σ hSmooth (G.disk i j).chart ⋯ ⋯
+        ⟨↑(complexFibreLineFrameChart C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf) (G.disk i j).chart)
+            ((H.curry (G.time (↑i + 1))) (G.time (1 + ↑j))),
+          ⋯⟩ +
+      (-1 •
+          localAbelDualLift C σ hSmooth (G.disk i j).chart ⋯ ⋯
+            ⟨↑(complexFibreLineFrameChart C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf) (G.disk i j).chart)
+                ((H.curry (G.time (↑i + 1))) (G.time ↑j)),
+              ⋯⟩ +
+        (-1 •
+            localAbelDualLift C σ hSmooth (G.disk i j).chart ⋯ ⋯
+              ⟨↑(complexFibreLineFrameChart C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf) (G.disk i j).chart)
+                  ((H.curry (G.time ↑i)) (G.time (1 + ↑j))),
+                ⋯⟩ +
+          localAbelDualLift C σ hSmooth (G.disk i j).chart ⋯ ⋯
+            ⟨↑(complexFibreLineFrameChart C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf) (G.disk i j).chart)
+                ((H.curry (G.time ↑i)) (G.time ↑j)),
+              ⋯⟩)) =
+    localAbelDualLift C σ hSmooth (G.disk i j).chart ⋯ ⋯
+        ⟨↑(complexFibreLineFrameChart C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf) (G.disk i j).chart)
+            (H.toHomotopy (G.time (↑i + 1), G.time (1 + ↑j))),
+          ⋯⟩ +
+      (-1 •
+          localAbelDualLift C σ hSmooth (G.disk i j).chart ⋯ ⋯
+            ⟨↑(complexFibreLineFrameChart C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf) (G.disk i j).chart)
+                (H.toHomotopy (G.time ↑i, G.time (1 + ↑j))),
+              ⋯⟩ +
+        (-1 •
+            localAbelDualLift C σ hSmooth (G.disk i j).chart ⋯ ⋯
+              ⟨↑(complexFibreLineFrameChart C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf) (G.disk i j).chart)
+                  (H.toHomotopy (G.time (↑i + 1), G.time ↑j)),
+                ⋯⟩ +
+          localAbelDualLift C σ hSmooth (G.disk i j).chart ⋯ ⋯
+            ⟨↑(complexFibreLineFrameChart C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf) (G.disk i j).chart)
+                (H.toHomotopy (G.time ↑i, G.time ↑j)),
+              ⋯⟩))
+RequestProject/Archimedean/ThetaFamily/AbelHomotopyCell.lean:54:4: warning: This simp argument is unused:
+  Nat.add_comm 1
+
+Hint: Omit it from the simp argument list.
+  simp only [AbelPathSubdivision.segmentIncrement, AbelHomotopyGrid.rowSubdivision,
+      localAbelChartIncrement, Path.Homotopy.eval_apply, ContinuousMap.Homotopy.evalAt_apply,̵
+  ̵ ̵ ̵ ̵ ̵N̵a̵t̵.̵a̵d̵d̵_̵c̵o̵m̵m̵ ̵1̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+
+
+=== RequestProject.Archimedean.ThetaFamily.AbelHomotopyStrip source d4db02c314312877764a70beec766f6369b3adb7ac07379793ab9cc9d7579f90 ===
+RequestProject/Archimedean/ThetaFamily/AbelHomotopyStrip.lean:36:2: error: Type mismatch
+  Path.Homotopy.source H ?m.78
+has type
+  H (?m.78, 0) = p
+but is expected to have type
+  ((H.evalAt (G.time 0)).subpath (G.time ↑i) (G.time (↑i + 1))) t = p
+RequestProject/Archimedean/ThetaFamily/AbelHomotopyStrip.lean:33:48: warning: This simp argument is unused:
+  G.first
+
+Hint: Omit it from the simp argument list.
+  simp only [AbelHomotopyGrid.verticalIntegral,̵ ̵G̵.̵f̵i̵r̵s̵t̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+RequestProject/Archimedean/ThetaFamily/AbelHomotopyStrip.lean:46:2: error: maximum number of errors (1; from option `maxErrors`) reached, exiting
+
+
+=== RequestProject.Archimedean.ThetaFamily.AbelHomotopyStrip source 117d4fda92592e3d990f755bcebf69df26458df25530efdc8ee25c1b72d07e09 ===
+RequestProject/Archimedean/ThetaFamily/AbelHomotopyStrip.lean:64:33: error(lean.invalidField): Invalid field `symm`: The environment does not contain `Function.symm`, so it is not possible to project the field `symm` from an expression
+  Finset.sum_sub_distrib
+of type
+  ∀ (f g : ?m.279 → ?m.280), ∑ x ∈ ?m.281, (f x - g x) = ∑ x ∈ ?m.281, f x - ∑ x ∈ ?m.281, g x

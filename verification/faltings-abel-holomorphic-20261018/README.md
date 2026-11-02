@@ -1,0 +1,11 @@
+# The actual complex period quotient and holomorphic Abel map
+
+The existing compact Hausdorff quotient by the entire actual integral-period image now has an analytic complex-manifold atlas. Its charts are inverses of genuine local homeomorphisms of the original quotient covering projection. A transition minus the identity is a genuine period and is continuous into the proved discrete subgroup. It is therefore locally constant, so every transition is locally a translation.
+
+The original path-integral Abel map is holomorphic for this quotient atlas and the unchanged original complex-curve atlas. The actual scalar integral primitives give an analytic map into the intrinsic-energy continuous dual by finite-dimensional continuous-dual evaluation. The anchored analytic lift is proved equal to the original local path-integral representative. At each point, a genuine quotient-kernel period shifts that lift into an inverse quotient chart, and the original local formula identifies the resulting holomorphic composition with the actual global Abel map.
+
+## Evidence and scope
+
+Seven checked owners extend369 unchanged published sources. The two audits have22 complete endpoint types and standard-only axiom reports, plus eight definitions. The atlas endpoints are generalized over the regularity parameter; the final holomorphic application explicitly selects analytic regularity. Both selective official cache receipts preserve all prior facets and bind only the forecast additions. All checks retain normal single-thread,180-second,6500-MiB and heartbeat bounds with ordinary kernel checking. Failed elaboration variants and their diagnostics remain recorded.
+
+Connectedness is explicit. The original quotient topology and actual period image are retained; no topology is installed on the raw algebraic dual. No covering, chart transition, local analytic lift or holomorphic Abel-map conclusion is assumed. This supplies the genuine analytic target and map needed by the original RR-first theta-descent route. Geometric Picard/Poincare classification, the negative-theta determinant attachment, Faltings metric descent and arithmetic Riemann-Roch remain open. The quotient is not declared a complex vector space.

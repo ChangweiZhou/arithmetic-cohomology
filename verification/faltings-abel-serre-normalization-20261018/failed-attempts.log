@@ -1,0 +1,74 @@
+=== RequestProject.Archimedean.ThetaFamily.AbelCharacterPotentialPeriods source a2c330fce530e60e18de85c0c42d9a8a2c32742272a25ebcf9c04f4a17cf89a4 ===
+RequestProject/Archimedean/ThetaFamily/AbelCharacterPotentialPeriods.lean:136:15: error: unsolved goals
+K : Type
+inst✝² : Field K
+inst✝¹ : NumberField K
+C : ProjectiveFlatRelativeCurve K
+σ : K →+* ℂ
+hSmooth : SmoothOfRelativeDimension 1 (genericFibreMap C)
+inst✝ : ConnectedSpace (ComplexRationalPoint C σ)
+D : AbelSmoothDiskCover C σ hSmooth
+p : ComplexRationalPoint C σ
+χ : ↥(abelIntegralPeriods C σ hSmooth p) →ₗ[ℤ] ℝ
+γ : Path p p
+n : ℕ
+t : ℕ → ↑(Icc 0 1)
+d : Fin n → ↥D.disks
+h0 : t 0 = 0
+hn : t n = 1
+hm : Monotone t
+hd : ∀ (j : Fin n), MapsTo (⇑γ) (Icc (t ↑j) (t (↑j + 1))) (AbelChartDisk.domain C σ hSmooth (↑(d j)).outer)
+S : AbelPathSubdivision C σ hSmooth γ :=
+  { time := t, length := n, first := h0, last := hn, monotone := hm, disk := fun j => (↑(d j)).outer,
+    subordinate := hd }
+L : Submodule ℤ (ComplexFibreUnitCorrectedHolomorphicOneForms C σ hSmooth →ₗ[ℂ] ℂ) := abelIntegralPeriods C σ hSmooth p
+e : ComplexRationalPoint C σ → ↥D.disks := fun q => ⟨Classical.choose ⋯, ⋯⟩
+he : ∀ (q : ComplexRationalPoint C σ), q ∈ AbelChartDisk.domain C σ hSmooth (↑(e q)).outer
+g : ComplexRationalPoint C σ → ComplexFibreUnitCorrectedHolomorphicOneForms C σ hSmooth →ₗ[ℂ] ℂ :=
+  fun q => anchoredLocalAbelLift C σ hSmooth p (↑(e q)).outer ⟨q, ⋯⟩
+hx : ∀ (j : Fin n), γ (t ↑j) ∈ AbelChartDisk.domain C σ hSmooth (↑(d j)).outer
+hy : ∀ (j : Fin n), γ (t (↑j + 1)) ∈ AbelChartDisk.domain C σ hSmooth (↑(d j)).outer
+a : Fin n → ↥L := fun j => abelPeriodTransition C σ hSmooth p (↑(d j)).outer (↑(e (γ (t ↑j)))).outer ⟨γ (t ↑j), ⋯⟩
+b : Fin n → ↥L :=
+  fun j => abelPeriodTransition C σ hSmooth p (↑(d j)).outer (↑(e (γ (t (↑j + 1))))).outer ⟨γ (t (↑j + 1)), ⋯⟩
+hs : ∀ (j : Fin n), S.segmentIncrement j = g (γ (t (↑j + 1))) - g (γ (t ↑j)) + L.subtype (a j - b j)
+hsumg : ∑ j, (g (γ (t (↑j + 1))) - g (γ (t ↑j))) = 0
+hloop : abelPathIntegral C σ hSmooth γ = L.subtype (∑ j, (a j - b j))
+hv : ∑ j, (a j - b j) = ⟨abelPathIntegral C σ hSmooth γ, ⋯⟩
+f : ℕ → ℝ := fun k => abelCharacterRealPotential C σ hSmooth D p χ (e (γ (t k))) ⟨γ (t k), ⋯⟩
+v : Fin n → ℝ :=
+  fun j =>
+    abelCharacterRealPotential C σ hSmooth D p χ (d j) ⟨γ (t (↑j + 1)), ⋯⟩ -
+      abelCharacterRealPotential C σ hSmooth D p χ (d j) ⟨γ (t ↑j), ⋯⟩
+hχ : ∀ (j : Fin n), χ (a j - b j) = v j - (f (↑j + 1) - f ↑j)
+⊢ abelCharacterRealPotential C σ hSmooth D p χ (e (γ (t n))) ⟨p, ⋯⟩ -
+      abelCharacterRealPotential C σ hSmooth D p χ (e (γ (t 0))) ⟨p, ⋯⟩ =
+    0
+RequestProject/Archimedean/ThetaFamily/AbelCharacterPotentialPeriods.lean:136:60: warning: This simp argument is unused:
+  sub_self
+
+Hint: Omit it from the simp argument list.
+  simp only [f, h0, hn, γ.source, γ.target,̵ ̵s̵u̵b̵_̵s̵e̵l̵f̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+
+=== RequestProject.Archimedean.ThetaFamily.AbelSerreLocalNormalization source 2057dd9ecab48090c2b76a3c416bf4e23d363a91e9f5f4bf08b4ac39f8fe4c44 ===
+RequestProject/Archimedean/ThetaFamily/AbelSerreLocalNormalization.lean:19:66: error: unsolved goals
+f : ℂ → ℂ
+z t : ℂ
+⊢ Complex.I * (fderiv ℝ f z) 1 * t + -1 * (fderiv ℝ f z) Complex.I * t =
+    Complex.I * (fderiv ℝ f z) 1 * t - (fderiv ℝ f z) Complex.I * t
+RequestProject/Archimedean/ThetaFamily/AbelSerreLocalNormalization.lean:23:47: warning: This simp argument is unused:
+  Matrix.head_cons
+
+Hint: Omit it from the simp argument list.
+  simp only [localDbar, dbarCoefficient_apply, orientedCoefficient, wedgeOne_apply, form10,
+  ̲  ̲ ̲ ̲ContinuousLinearMap.smul_apply, smul_eq_mul, dz_apply, Matrix.cons_val_zero,
+  ̲  ̲ ̲ ̲M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵o̵n̵e̵,̵ ̵M̵a̵t̵r̵i̵x̵.̵h̵e̵a̵d̵_̵c̵o̵n̵s̵]̵M̲a̲t̲r̲i̲x̲.̲c̲o̲n̲s̲_̲v̲a̲l̲_̲o̲n̲e̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+RequestProject/Archimedean/ThetaFamily/AbelSerreLocalNormalization.lean:31:16: error: maximum number of errors (1; from option `maxErrors`) reached, exiting
+
+=== RequestProject.Archimedean.ThetaFamily.AbelSerreLocalNormalization source c36d63e678b2499fd8a78308c90951e65034919831f706967406b190bc64b710 ===
+RequestProject/Archimedean/ThetaFamily/AbelSerreLocalNormalization.lean:32:16: error(lean.unknownIdentifier): Unknown constant `Real.pi`
+RequestProject/Archimedean/ThetaFamily/AbelSerreLocalNormalization.lean:33:30: error: maximum number of errors (1; from option `maxErrors`) reached, exiting

@@ -1,0 +1,36 @@
+=== RequestProject.Archimedean.ThetaFamily.ComplexDualRealPart source c138bc2003ebdc6d381b0d2daa2913f661657d556386947ecd91cd46322f69f2 ===
+RequestProject/Archimedean/ThetaFamily/ComplexDualRealPart.lean:36:8: error(lean.unknownIdentifier): Unknown constant `Complex.finrank_real_of_complex`
+RequestProject/Archimedean/ThetaFamily/ComplexDualRealPart.lean:38:9: error: maximum number of errors (1; from option `maxErrors`) reached, exiting
+
+
+=== RequestProject.Archimedean.ThetaFamily.ComplexDualRealPart source 6c943a9ed0dc8ebbe829e9aa7779c7446ab0806520dfdfd5078b5383d4cfbee0 ===
+RequestProject/Archimedean/ThetaFamily/ComplexDualRealPart.lean:36:8: error(lean.unknownIdentifier): Unknown constant `Module.finrank_real_of_complex`
+RequestProject/Archimedean/ThetaFamily/ComplexDualRealPart.lean:38:9: error: maximum number of errors (1; from option `maxErrors`) reached, exiting
+
+
+=== RequestProject.Archimedean.ThetaFamily.ComplexDualRealPart source 31e2de4e558cbca78e46507b778a01514fd5857df3a350eb3f3f4ba6c24758bd ===
+RequestProject/Archimedean/ThetaFamily/ComplexDualRealPart.lean:36:33: error(lean.unknownIdentifier): Unknown constant `Module.dual_finrank_eq`
+RequestProject/Archimedean/ThetaFamily/ComplexDualRealPart.lean:38:9: error: maximum number of errors (1; from option `maxErrors`) reached, exiting
+
+
+=== RequestProject.Archimedean.ThetaFamily.ComplexDualRealPart source 15ebe1a8373f0f143ccf2a41bcd905e88ac6c36b51104c2ce68563bfbfd9af65 ===
+RequestProject/Archimedean/ThetaFamily/ComplexDualRealPart.lean:37:32: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  Module.finrank ℝ ?E
+in the target expression
+  2 * Module.finrank ℂ M = Module.finrank ℝ M
+
+M : Type u_1
+inst✝⁴ : AddCommGroup M
+inst✝³ : Module ℂ M
+inst✝² : Module ℝ M
+inst✝¹ : IsScalarTower ℝ ℂ M
+inst✝ : FiniteDimensional ℂ M
+⊢ 2 * Module.finrank ℂ M = Module.finrank ℝ M
+RequestProject/Archimedean/ThetaFamily/ComplexDualRealPart.lean:38:9: error: maximum number of errors (1; from option `maxErrors`) reached, exiting
+
+
+=== RequestProject.Archimedean.ThetaFamily.ComplexDualRealPart source fdd2185064936f04b4d17c1bc7947618e6513a4a6526db439746edce3bc41ece ===
+RequestProject/Archimedean/ThetaFamily/ComplexDualRealPart.lean:39:9: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  FiniteDimensional ℝ (M →ₗ[ℝ] ℝ)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.

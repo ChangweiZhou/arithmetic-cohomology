@@ -1,0 +1,329 @@
+{
+  "recorded_utc": "2026-10-12T15:30:00Z",
+  "status": "Source-only integration review; no compiler calls, active source edits, remote publication or paper-convention correction.",
+  "pins": {
+    "main": "1daf1c6024ef2d7798601c6f4c74ba09e54fff33",
+    "jorgenson": "10ce572293b3e9f1ae989e7fe00d155ff128f30b",
+    "drr": "cbab15bcc60940f5456b262c7831a3857bdb9785"
+  },
+  "main_files": [
+    {
+      "path": "RequestProject/Archimedean/QuillenHeatZeta_Lemma7.lean",
+      "remote_matches": true,
+      "sha256": "a8786c7201ea9cb533eab94f1bddc3363082a88fa3546ac535e25f7faeb4a1e9"
+    },
+    {
+      "path": "RequestProject/Archimedean/QuillenHeatZeta_Lemma5.lean",
+      "remote_matches": true,
+      "sha256": "abc9f58b0d822044346d85eaa1507913da3043dbb02a7922c140d5b48e551716"
+    },
+    {
+      "path": "RequestProject/Archimedean/DeligneConstant_Lemma1.lean",
+      "remote_matches": true,
+      "sha256": "936e2266c8c343d5cfa489e3af319d0af33216b96c5b7e4ec705054c8ae7fe9f"
+    },
+    {
+      "path": "RequestProject/Archimedean/DeligneConstant_Lemma4.lean",
+      "remote_matches": true,
+      "sha256": "b8694bd57ce8a584bdfe19f02cee93ad64f50254b7593a6d06b5960b49d68d27"
+    },
+    {
+      "path": "RequestProject/Archimedean/M5DeltaDefect.lean",
+      "remote_matches": true,
+      "sha256": "ede550aef7ab39f886fb9383c75a6cd6b24fb00a3907040b49e96b96437bf26a"
+    },
+    {
+      "path": "RequestProject/DRR/ArithmeticDRRIsometry_Lemma2.lean",
+      "remote_matches": true,
+      "sha256": "d571f49a6507edf2220461da6f334cec45bc618721162e4cfeb1732b875eb593"
+    },
+    {
+      "path": "RequestProject/DRR/ArithmeticDRRIsometry_Lemma6.lean",
+      "remote_matches": true,
+      "sha256": "349c057c892fbc512ac4d663cf0d0ba977517e7fa0c847a8370237f98188cf7b"
+    },
+    {
+      "path": "RequestProject/Archimedean/ComplexFibreIntegratedDeterminantMetrizedLine.lean",
+      "remote_matches": true,
+      "sha256": "8341e0a7680d5874776da829862acf3e4163ade25b6dd54e0df862e55099435a"
+    }
+  ],
+  "incoming_reuse": [
+    {
+      "module": "ForwardKroneckerRowKernel",
+      "local_path": "next-candidates/ForwardKroneckerRowKernel.lean",
+      "local_sha256": "5ed952f2f9e64ec1efe820a4576e8b481d6c9ab1def062e623d7f2435a8f57ec",
+      "remote_blob": "ce1c6a561938bcfb191fb040c8d78caff8f6fb9a",
+      "exact_bytes": false,
+      "body_equal": true,
+      "imports_equal": true,
+      "imports": [
+        "public import Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral",
+        "public import Mathlib.Analysis.SpecialFunctions.Gamma.Basic",
+        "public import Mathlib.MeasureTheory.Integral.Prod",
+        "public import Mathlib.Tactic.Ring",
+        "public import Mathlib.Tactic.Positivity"
+      ]
+    },
+    {
+      "module": "ForwardKroneckerRowIntegral",
+      "local_path": "next-candidates/ForwardKroneckerRowIntegral.lean",
+      "local_sha256": "b055dffff6070c0e9c280a14aac1be63c1950495666c0756c16e2b17d7b4414d",
+      "remote_blob": "6b39d197a803766371197b5a433ccb55afe8af3f",
+      "exact_bytes": false,
+      "body_equal": true,
+      "imports_equal": true,
+      "imports": [
+        "public import RequestProject.Jorgenson.ForwardKroneckerRowKernel"
+      ]
+    },
+    {
+      "module": "ForwardKroneckerGammaFactor",
+      "local_path": "RequestProject/Jorgenson/ForwardKroneckerGammaFactor.lean",
+      "local_sha256": "b1f25f16febb7127111c1bf1bdfdf565d66b53cee46b64b8338cc51d2f2f0b55",
+      "remote_blob": "56621598795fb0174eb0f16095f4a604a17400f0",
+      "exact_bytes": false,
+      "body_equal": true,
+      "imports_equal": true,
+      "imports": [
+        "public import Mathlib.NumberTheory.Harmonic.GammaDeriv",
+        "public import Mathlib.Tactic.Ring",
+        "public import Mathlib.Tactic.FieldSimp"
+      ]
+    },
+    {
+      "module": "ForwardKroneckerRationalRow",
+      "local_path": "RequestProject/Jorgenson/ForwardKroneckerRationalRow.lean",
+      "local_sha256": "c350763c446dabda651ad70dffd269458c01a57dc3963ba5cf61a329511e05d5",
+      "remote_blob": "3c2d6a01d71554f3f4e108a05dc27838984178b3",
+      "exact_bytes": false,
+      "body_equal": true,
+      "imports_equal": true,
+      "imports": [
+        "public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Cotangent",
+        "public import Mathlib.Tactic.FieldSimp",
+        "public import Mathlib.Tactic.Ring",
+        "public import Mathlib.Tactic.Positivity"
+      ]
+    },
+    {
+      "module": "ForwardKroneckerMonotoneError",
+      "local_path": "RequestProject/Jorgenson/ForwardKroneckerMonotoneError.lean",
+      "local_sha256": "df5a7b482f6ab22a60ca37f3e300cadfbcb530964dffa9e3db7ed2f99aa48e88",
+      "remote_blob": "f92166f314256fb3d351459c20da664fee12f038",
+      "exact_bytes": false,
+      "body_equal": true,
+      "imports_equal": true,
+      "imports": [
+        "public import Mathlib.Analysis.SumIntegralComparisons",
+        "public import Mathlib.MeasureTheory.Integral.IntegralEqImproper",
+        "public import Mathlib.Topology.Algebra.InfiniteSum.NatInt",
+        "public import Mathlib.Tactic.Linarith"
+      ]
+    }
+  ],
+  "jorgenson_changed_paths": [
+    {
+      "filename": "RequestProject/Jorgenson/ForwardHyperellipticAffineJacobian.lean",
+      "status": "modified",
+      "sha": "1bb7fa756d7a610e38edddea0bdf586fdc2fe4b9"
+    },
+    {
+      "filename": "RequestProject/Jorgenson/ForwardHyperellipticChartOverlapEquiv.lean",
+      "status": "added",
+      "sha": "f066a33966ab037d9703849fe1a4197d01f121f9"
+    },
+    {
+      "filename": "RequestProject/Jorgenson/ForwardKroneckerActualRowDomination.lean",
+      "status": "added",
+      "sha": "1f772750f2c8751362502a8f7487a02bf6923c17"
+    },
+    {
+      "filename": "RequestProject/Jorgenson/ForwardKroneckerGammaFactor.lean",
+      "status": "added",
+      "sha": "56621598795fb0174eb0f16095f4a604a17400f0"
+    },
+    {
+      "filename": "RequestProject/Jorgenson/ForwardKroneckerMonotoneError.lean",
+      "status": "added",
+      "sha": "f92166f314256fb3d351459c20da664fee12f038"
+    },
+    {
+      "filename": "RequestProject/Jorgenson/ForwardKroneckerRationalRow.lean",
+      "status": "added",
+      "sha": "3c2d6a01d71554f3f4e108a05dc27838984178b3"
+    },
+    {
+      "filename": "RequestProject/Jorgenson/ForwardKroneckerRowIntegral.lean",
+      "status": "added",
+      "sha": "6b39d197a803766371197b5a433ccb55afe8af3f"
+    },
+    {
+      "filename": "RequestProject/Jorgenson/ForwardKroneckerRowKernel.lean",
+      "status": "added",
+      "sha": "ce1c6a561938bcfb191fb040c8d78caff8f6fb9a"
+    },
+    {
+      "filename": "RequestProject/Jorgenson/ForwardKroneckerRowRemainder.lean",
+      "status": "added",
+      "sha": "bb2757d32755ada018b82e1b2b79d79e02f6fde8"
+    },
+    {
+      "filename": "RequestProject/Jorgenson/ForwardKroneckerRowSeriesDomination.lean",
+      "status": "added",
+      "sha": "08e47da966a556666fd0ad5c85808f12e9394992"
+    },
+    {
+      "filename": "RequestProject/Jorgenson/ForwardOriginalJacobiThetaMetricDescent.lean",
+      "status": "added",
+      "sha": "801b3fa5f43fd899dda76a78b3b8b89e6942210e"
+    },
+    {
+      "filename": "docs/Jorgenson/KRONECKER_THETA_GEOMETRY_ITERATION_20261012.md",
+      "status": "added",
+      "sha": "352144a0d1daae25c0256709af170a2de2ccca39"
+    }
+  ],
+  "main_changed_paths": [
+    {
+      "filename": "RequestProject/Archimedean/ComplexFibreRealAnnulusMassGraph.lean",
+      "status": "added",
+      "sha": "a2c7bca924987900caf761c44c9416c73f68933c"
+    },
+    {
+      "filename": "RequestProject/Archimedean/ComplexFibreRealAnnulusMassGraphAudit.lean",
+      "status": "added",
+      "sha": "e08cd84a1f27a25fe3f8805133d8dad1cf7c97ae"
+    },
+    {
+      "filename": "RequestProject/Archimedean/ComplexFibreSmoothRealTraceDifference.lean",
+      "status": "added",
+      "sha": "f3ba64fba87b2122e3692b95aa250f48c1fe0e51"
+    },
+    {
+      "filename": "RequestProject/Archimedean/ComplexFibreSmoothRealTraceDifferenceAudit.lean",
+      "status": "added",
+      "sha": "ef815b831fa55257a73a63dbaf26218e8db86ea1"
+    },
+    {
+      "filename": "RequestProject/Archimedean/ComplexFibreUniformRealAreaAnchor.lean",
+      "status": "added",
+      "sha": "a06002d9f4d6a254326cc1b1be516177cc241bff"
+    },
+    {
+      "filename": "RequestProject/Archimedean/ComplexFibreUniformRealAreaAnchorAudit.lean",
+      "status": "added",
+      "sha": "080a7bbd9fabf1938cb8c33ec6a1750f7ec7f1c4"
+    },
+    {
+      "filename": "RequestProject/DRR/Noether/TorsionIntegralDeterminantLine.lean",
+      "status": "added",
+      "sha": "76e68d3ccca7e268a0a8735df9bda8f6b96ef5da"
+    },
+    {
+      "filename": "RequestProject/DRR/Noether/TorsionIntegralDeterminantLineAudit.lean",
+      "status": "added",
+      "sha": "9955c34dcd44572175ab3de157ea8953d6dd43d1"
+    },
+    {
+      "filename": "RequestProject/Faltings/Calculus/DivisorZetaActualUnitEpstein.lean",
+      "status": "added",
+      "sha": "52dcbafab81601af457958de3c665cc71459de72"
+    },
+    {
+      "filename": "RequestProject/Faltings/Calculus/DivisorZetaCyclicSectionUnitCriterion.lean",
+      "status": "added",
+      "sha": "a2300e0843c210b373561c967439501d9a675980"
+    },
+    {
+      "filename": "RequestProject/Faltings/Calculus/DivisorZetaSelectedLiftDegrees.lean",
+      "status": "added",
+      "sha": "82178c487ba88c14b4dcef1b49f055bb839c5d14"
+    },
+    {
+      "filename": "RequestProject/Faltings/Calculus/ForwardCartierIdealReverseGlue.lean",
+      "status": "added",
+      "sha": "ba416b6ec857fa639af860c0ada349d347e6dec2"
+    },
+    {
+      "filename": "RequestProject/Faltings/Calculus/ForwardCartierIdealReverseGlueAudit.lean",
+      "status": "added",
+      "sha": "07a9c759abf418266c95e503ef48716126af9aaa"
+    },
+    {
+      "filename": "RequestProject/Faltings/Calculus/ForwardGeometricCartierMeeting.lean",
+      "status": "added",
+      "sha": "2e9897e2fee25cfa4893cdaf3d20b2bb33f99aef"
+    },
+    {
+      "filename": "RequestProject/Faltings/Calculus/ForwardHorizontalVerticalFibreSupport.lean",
+      "status": "added",
+      "sha": "60847a7b24d21479ab5143a0c9862aebd4b3bdf4"
+    },
+    {
+      "filename": "RequestProject/Faltings/Calculus/ForwardTransverseCartierAudit.lean",
+      "status": "added",
+      "sha": "9b7ad0484b57fd0d2932f1daa18b9c974874fd8b"
+    },
+    {
+      "filename": "RequestProject/Faltings/Calculus/ForwardTransverseResidueGlue.lean",
+      "status": "added",
+      "sha": "60854ac45396237863cebae2980c51bcfbe5d83f"
+    },
+    {
+      "filename": "RequestProject/Mumford/NodeBranchSwap.lean",
+      "status": "added",
+      "sha": "cdaf972dfbbaaf7bea59e494cdca65be082f3aad"
+    },
+    {
+      "filename": "RequestProject/Mumford/NodeBranchSwapAudit.lean",
+      "status": "added",
+      "sha": "d312d4be8e3eb4d3b9b456448523c2790ed9d2ab"
+    },
+    {
+      "filename": "RequestProject/Verification/FaltingsReverseWaveP424Audit.lean",
+      "status": "added",
+      "sha": "09e0e0072d96221bad0a30cf98c4c99ef8e8788e"
+    },
+    {
+      "filename": "RequestProject/Verification/FaltingsZ04GeometricH0OrbitAudit.lean",
+      "status": "added",
+      "sha": "7fd05d3f6c28df7449d923c0da5493b75c21c2b6"
+    },
+    {
+      "filename": "RequestProject/Verification/FaltingsZ07MellinToGreenAudit.lean",
+      "status": "added",
+      "sha": "5316c3bbeb6fdd43b41d24905bb608ad1427c4f9"
+    },
+    {
+      "filename": "docs/Integration/DRR_CHECKED_SUBSET_2026-10-12_SECOND.json",
+      "status": "added",
+      "sha": "7a4e509c5084e558e9d88e06687b38ff1d0423b5"
+    }
+  ],
+  "paper_sha256": "4d5994f70df575f0b87a0a04cc2d96c7d07e45d84e04a669f755dff925c9c9b4",
+  "paper_pages": [
+    2,
+    3,
+    4,
+    7,
+    35,
+    41,
+    42,
+    43,
+    44,
+    45
+  ],
+  "visual_review_page": 44,
+  "external_owner": "Not messaging-identity verified; no direct contact attempted.",
+  "accepted_derivative": {
+    "source_sha256": "1d9a130012d396ca75fc61c92fe0b56921516768f821602dd774aa884c1afcae",
+    "audit_sha256": "f71165398502ba527268e5691bd1eaa9f42428ef9c86d9b918b35fc02d1e7c03",
+    "binding_sha256": "092cf0cf857cbf8c3d869bf72834e109c3f1fd8cdd67f71daa9d94e5734473f7",
+    "terminal_sha256": "b92fc4d889be0d3edcc0a5a2ab4ed7aa40ca8e48e5fa91bb5691222ddd3da6e6",
+    "session": 76300,
+    "published": false,
+    "current_renamed04_checked": false
+  },
+  "paper_page44_render_sha256": "e1fbb5be7b860d32c209ef56e054aa1531530757f98fcfaa39b01b1aa73bb604"
+}

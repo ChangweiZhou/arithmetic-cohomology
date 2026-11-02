@@ -1,0 +1,220 @@
+=== RequestProject.Archimedean.ThetaFamily.AbelMovingPointLogTransition source e1b975c20e7fd9f7b80d73b2103a4a655d83223ef2c6cffc58d9ee335fe8bea5 ===
+RequestProject/Archimedean/ThetaFamily/AbelMovingPointLogTransition.lean:33:32: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  TopologicalSpace (ComplexRationalPoint C σ)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+RequestProject/Archimedean/ThetaFamily/AbelMovingPointLogTransition.lean:38:8: error: maximum number of errors (1; from option `maxErrors`) reached, exiting
+
+=== RequestProject.Archimedean.ThetaFamily.AbelMovingPointLogTransition source 944faf73201bc9835a3e0b56471b3717be2c94ffcfaa1f1d8f2a2e30c4b37402 ===
+RequestProject/Archimedean/ThetaFamily/AbelMovingPointLogTransition.lean:68:4: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+RequestProject/Archimedean/ThetaFamily/AbelMovingPointLogTransition.lean:122:4: error: `simp` made no progress
+RequestProject/Archimedean/ThetaFamily/AbelMovingPointLogTransition.lean:123:2: error: maximum number of errors (1; from option `maxErrors`) reached, exiting
+
+=== RequestProject.Archimedean.ThetaFamily.AbelMovingPointLogTransition source 44352e79dbca38ca9cc6f096c4c2f26400a225bf2b92529cdd094d8c56dd2703 ===
+RequestProject/Archimedean/ThetaFamily/AbelMovingPointLogTransition.lean:68:4: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+RequestProject/Archimedean/ThetaFamily/AbelMovingPointLogTransition.lean:111:24: error: unsolved goals
+case h.e'_9
+K : Type
+inst✝¹ : Field K
+inst✝ : NumberField K
+C : ProjectiveFlatRelativeCurve K
+σ : K →+* ℂ
+hSmooth : SmoothOfRelativeDimension 1 (genericFibreMap C)
+D : AbelChartDisk C σ hSmooth
+q z : ℂ
+hq : q ∈ ball D.center (D.radius / 4)
+hz : D.radius / 2 ≤ ‖z - D.center‖
+hs : movingPointTransition C σ hSmooth D q z ∈ Complex.slitPlane
+hz0 : z - D.center ≠ 0
+hzq : z - q ≠ 0
+hd :
+  HasDerivAt (fun t => Complex.log ((z - id t) / (z - D.center))) (-1 / (z - D.center) / ((z - id q) / (z - D.center)))
+    q
+⊢ -1 = -(z * (z - id q)⁻¹) + q * (z - id q)⁻¹
+RequestProject/Archimedean/ThetaFamily/AbelMovingPointLogTransition.lean:133:53: error: maximum number of errors (1; from option `maxErrors`) reached, exiting
+
+=== RequestProject.Archimedean.ThetaFamily.AbelMovingPointLogTransition source a8eab9fbab4c66038458027960a65a2b1490ac2b6d6228c9be42101db6854572 ===
+RequestProject/Archimedean/ThetaFamily/AbelMovingPointLogTransition.lean:68:4: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+RequestProject/Archimedean/ThetaFamily/AbelMovingPointLogTransition.lean:123:6: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+RequestProject/Archimedean/ThetaFamily/AbelMovingPointLogTransition.lean:121:21: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+RequestProject/Archimedean/ThetaFamily/AbelMovingPointLogTransition.lean:123:6: warning: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+RequestProject/Archimedean/ThetaFamily/AbelMovingPointLogTransition.lean:133:53: error: linarith failed to find a contradiction
+case h
+K : Type
+inst✝¹ : Field K
+inst✝ : NumberField K
+C : ProjectiveFlatRelativeCurve K
+σ : K →+* ℂ
+hSmooth : SmoothOfRelativeDimension 1 (genericFibreMap C)
+D : AbelChartDisk C σ hSmooth
+q : ℂ
+hq : q ∈ ball D.center (D.radius / 4)
+z : ℂ
+hz : z ∈ movingPointAnnulus C σ hSmooth D
+a✝ : ‖z - D.center‖ ≤ 0
+⊢ False
+failed
+
+=== RequestProject.Archimedean.ThetaFamily.ChosenChartDiagonalEquation source ee76a0ec06d1c092614b6ddb17215f34e68e953d02c641f0b0c4a9c8b67a4d8c ===
+RequestProject/Archimedean/ThetaFamily/ChosenChartDiagonalEquation.lean:32:22: error: overloaded, errors 
+  32:42 Unknown identifier `«d».affineOpen`
+  
+  32:42 Unknown identifier `«d».affineOpen`
+RequestProject/Archimedean/ThetaFamily/ChosenChartDiagonalEquation.lean:34:43: error: maximum number of errors (1; from option `maxErrors`) reached, exiting
+
+=== RequestProject.Archimedean.ThetaFamily.ChosenChartDiagonalEquation source fbd8c19b2bc1a15f4153f01878cbb6c338e53dd66a4b02bd0673781b08e60ad1 ===
+RequestProject/Archimedean/ThetaFamily/ChosenChartDiagonalEquation.lean:97:22: error: unexpected token '('; expected ']'
+RequestProject/Archimedean/ThetaFamily/ChosenChartDiagonalEquation.lean:97:6: error: maximum number of errors (1; from option `maxErrors`) reached, exiting
+
+=== RequestProject.Archimedean.ThetaFamily.ChosenChartDiagonalEquation source 2e027bf1a337a869915e843b321f334b072bbe9f2ce0abfda1ee7686377a18bb ===
+RequestProject/Archimedean/ThetaFamily/ChosenChartDiagonalEquation.lean:68:8: warning: `ext` did not consume the patterns `t`
+
+Note: This linter can be disabled with `set_option linter.unusedRCasesPattern false`
+RequestProject/Archimedean/ThetaFamily/ChosenChartDiagonalEquation.lean:67:62: error: unsolved goals
+case hb.H
+K : Type
+inst✝¹ : Field K
+inst✝ : NumberField K
+C : ProjectiveFlatRelativeCurve K
+σ : K →+* ℂ
+hSmooth : SmoothOfRelativeDimension 1 (genericFibreMap C)
+p : ComplexRationalPoint C σ
+w : ℂ × ℂ
+s : ↑(SectionRing C σ hSmooth p)
+⊢ ((AlgHom.restrictScalars ℂ (evaluationTensor C σ hSmooth p w)).comp Algebra.TensorProduct.includeRight) s =
+    ((AlgHom.restrictScalars ℂ
+            (AffineComplexPoint.tensorPair
+                (AffineSchemePoint.toAffineComplexPoint (complexFibreMap C σ) ⋯ (↑d.chart.symm w.1),
+                  AffineSchemePoint.toAffineComplexPoint (complexFibreMap C σ) ⋯ (↑d.chart.symm w.2))).toAlgHom).comp
+        Algebra.TensorProduct.includeRight)
+      s
+
+=== RequestProject.Archimedean.ThetaFamily.ChosenChartPrincipalEvaluation source c36d1727287535b97b2b79488551df50178617f107478e88a119cff463833192 ===
+RequestProject/Archimedean/ThetaFamily/ChosenChartPrincipalEvaluation.lean:56:36: error(lean.unknownIdentifier): Unknown identifier `«X».Opens`
+
+=== RequestProject.Archimedean.ThetaFamily.ChosenChartPrincipalEvaluation source bcce95a40d3845d61ffb91f98d1a544c74d9f1ba0087908b0a974e6edbc3ee99 ===
+RequestProject/Archimedean/ThetaFamily/ChosenChartPrincipalEvaluation.lean:64:48: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  Scheme.Hom.appTop ?g ≫ Scheme.Hom.appTop ?«f»
+in the target expression
+  (CommRingCat.Hom.hom
+        (Scheme.Hom.appTop U.ι ≫
+          Scheme.Hom.appTop ↑q ≫ (Scheme.ΓSpecIso { carrier := ℂ, commRing := Complex.commRing }).hom))
+      s =
+    evaluationGlobal C σ hSmooth p w s
+
+K : Type
+inst✝¹ : Field K
+inst✝ : NumberField K
+C : ProjectiveFlatRelativeCurve K
+σ : K →+* ℂ
+hSmooth : SmoothOfRelativeDimension 1 (genericFibreMap C)
+p : ComplexRationalPoint C σ
+U :
+  (Spec
+      { carrier := ↑(SectionRing C σ hSmooth p) ⊗[ℂ] ↑(SectionRing C σ hSmooth p),
+        commRing := Algebra.TensorProduct.instCommRing }).Opens
+q :
+  AffineSchemePoint
+    (Spec.map (CommRingCat.ofHom (algebraMap ℂ (↑(SectionRing C σ hSmooth p) ⊗[ℂ] ↑(SectionRing C σ hSmooth p))))) U
+w : ℂ × ℂ
+hq : ↑q ≫ U.ι = productPoint C σ hSmooth p w
+s :
+  ↑Γ(Spec
+        { carrier := ↑(SectionRing C σ hSmooth p) ⊗[ℂ] ↑(SectionRing C σ hSmooth p),
+          commRing := Algebra.TensorProduct.instCommRing },
+      ⊤)
+⊢ (CommRingCat.Hom.hom
+        (Scheme.Hom.appTop U.ι ≫
+          Scheme.Hom.appTop ↑q ≫ (Scheme.ΓSpecIso { carrier := ℂ, commRing := Complex.commRing }).hom))
+      s =
+    evaluationGlobal C σ hSmooth p w s
+
+=== RequestProject.Archimedean.ThetaFamily.ChosenChartPrincipalEvaluation source 6db16a7c1e8c17541b7744c372f998adb649f4d33bdd21bc7e7d1bf99f341eab ===
+RequestProject/Archimedean/ThetaFamily/ChosenChartPrincipalEvaluation.lean:186:71: error: unexpected token ':='; expected ')', ',' or ':'
+RequestProject/Archimedean/ThetaFamily/ChosenChartPrincipalEvaluation.lean:186:69: error: maximum number of errors (1; from option `maxErrors`) reached, exiting
+
+=== RequestProject.Archimedean.ThetaFamily.ChosenChartDiagonalNormalization source 82a714c03a9ae96dba745ee491064a7e82a10f9b57bd069907c02e13fa318dd5 ===
+RequestProject/Archimedean/ThetaFamily/ChosenChartDiagonalNormalization.lean:73:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  evaluationGlobal C σ hSmooth p (0, 0) a
+in the target expression
+  (0, 0) ∈ {w | evaluationGlobal C σ hSmooth p w a ≠ 0}
+
+K : Type
+inst✝¹ : Field K
+inst✝ : NumberField K
+C : ProjectiveFlatRelativeCurve K
+σ : K →+* ℂ
+hSmooth : SmoothOfRelativeDimension 1 (genericFibreMap C)
+p : ComplexRationalPoint C σ
+a : ↑Γ(X, ⊤)
+ha : (tensorDiagonal C σ hSmooth p) (affineCenter C σ hSmooth p) ∈ X.basicOpen a
+hz : 0 ∈ d.chart.target
+⊢ (0, 0) ∈ {w | evaluationGlobal C σ hSmooth p w a ≠ 0}
+RequestProject/Archimedean/ThetaFamily/ChosenChartDiagonalNormalization.lean:83:77: error: maximum number of errors (1; from option `maxErrors`) reached, exiting
+
+=== RequestProject.Archimedean.ThetaFamily.ChosenChartDiagonalNormalization source 9b3745e0c071c47ea69f62c64aa900288d685397fa44ad4ea44b42c254e4f68b ===
+RequestProject/Archimedean/ThetaFamily/ChosenChartDiagonalNormalization.lean:84:77: error: Type mismatch
+  Ideal.span {t}
+has type
+  Ideal ↑Γ(X, X.basicOpen a)
+but is expected to have type
+  Ideal ↑Γ(X, ↑(X.affineBasicOpen ?m.70))
+RequestProject/Archimedean/ThetaFamily/ChosenChartDiagonalNormalization.lean:84:72: error: maximum number of errors (1; from option `maxErrors`) reached, exiting
+
+=== RequestProject.Archimedean.ThetaFamily.ChosenChartDiagonalNormalization source 3b7639203fa58f749b8dbd3cbda0c782dda12978e05c0aa8d4eaad08da20e18a ===
+RequestProject/Archimedean/ThetaFamily/ChosenChartDiagonalNormalization.lean:84:78: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Top ↑X.affineOpens
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+RequestProject/Archimedean/ThetaFamily/ChosenChartDiagonalNormalization.lean:91:36: error: maximum number of errors (1; from option `maxErrors`) reached, exiting
+
+=== RequestProject.Archimedean.ThetaFamily.ChosenChartDiagonalNormalization source 9ea38b16586cfa2c7190dbea72d3aca31f315d0dbec61300227014fa5e9a4c7a ===
+RequestProject/Archimedean/ThetaFamily/ChosenChartDiagonalNormalization.lean:95:46: error(lean.invalidField): Invalid field `mp`: The environment does not contain `Function.mp`, so it is not possible to project the field `mp` from an expression
+  Scheme.mem_zeroLocus_iff ?m.182 ?m.184
+of type
+  ∀ (x : ↥?m.182), x ∈ Scheme.zeroLocus ?m.182 ?m.184 ↔ ∀ «f» ∈ ?m.184, x ∉ Scheme.basicOpen ?m.182 «f»
+RequestProject/Archimedean/ThetaFamily/ChosenChartDiagonalNormalization.lean:85:56: error: maximum number of errors (1; from option `maxErrors`) reached, exiting
+
+=== RequestProject.Archimedean.ThetaFamily.ChosenChartDiagonalNormalization source b2f0f0dc7b2d5088a3ba9da4164b84dedf1f538b2e0a825934db4bc2b970a701 ===
+RequestProject/Archimedean/ThetaFamily/ChosenChartDiagonalNormalization.lean:129:21: error(lean.invalidField): Invalid field `prodMk`: The environment does not contain `Exists.prodMk`, so it is not possible to project the field `prodMk` from an expression
+  analyticAt_id
+of type
+  ∃ p, HasFPowerSeriesAt id p ?m.194
+RequestProject/Archimedean/ThetaFamily/ChosenChartDiagonalNormalization.lean:132:21: error: maximum number of errors (1; from option `maxErrors`) reached, exiting
+
+=== RequestProject.Archimedean.ThetaFamily.ChosenChartDiagonalNormalization source 733ae193f795cb6dc419b5ca3c94ebd3654450a6ccafc35dbf366e27d76dccad ===
+RequestProject/Archimedean/ThetaFamily/ChosenChartDiagonalNormalization.lean:128:4: error: Type mismatch
+  AnalyticAt.comp (principalEvaluation_analyticOnNhd C σ hSmooth p a v (0, 0) h0) ?m.219
+has type
+  AnalyticAt ℂ ((fun w => principalEvaluation C σ hSmooth p a w v) ∘ Prod.mk 0) 0
+but is expected to have type
+  AnalyticAt ℂ V 0
+RequestProject/Archimedean/ThetaFamily/ChosenChartDiagonalNormalization.lean:129:6: error: maximum number of errors (1; from option `maxErrors`) reached, exiting
+
+=== RequestProject.Archimedean.ThetaFamily.ChosenChartDiagonalNormalization source 0b5bf04d248c4f9c897334c3e13c68f9bb60c438b3722744d99a61e16b583741 ===
+RequestProject/Archimedean/ThetaFamily/ChosenChartDiagonalNormalization.lean:128:75: error: unexpected token ':='; expected ')', ',' or ':'
+RequestProject/Archimedean/ThetaFamily/ChosenChartDiagonalNormalization.lean:128:73: error: maximum number of errors (1; from option `maxErrors`) reached, exiting
+
+=== RequestProject.Archimedean.ThetaFamily.ChosenChartDiagonalCoordinateFrame source 01e2d81b458a3f50356161d530d4a5808bb5c1febe8bc4916024e6f649819338 ===
+RequestProject/Archimedean/ThetaFamily/ChosenChartDiagonalCoordinateFrame.lean:82:8: error: No goals to be solved
+
+=== RequestProject.Archimedean.ThetaFamily.ChosenChartDiagonalModuleFrame source 625e91b8fa0dcbb42a4959c463546f6ba00e524f875a8895b7be0957e14ca10c ===
+RequestProject/Archimedean/ThetaFamily/ChosenChartDiagonalModuleFrame.lean:26:15: error: `ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.coordinateFrameSectionAlgebra` has already been declared

@@ -1,0 +1,230 @@
+'ArithCoh.Archimedean.ThetaFamily.abelPathSubdivision_nonempty' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.ThetaFamily.AbelPathSubdivision.subpath_range' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.ThetaFamily.AbelPathSubdivision.segmentIncrement' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.ThetaFamily.AbelPathSubdivision.sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.ThetaFamily.AbelPathSubdivision.sum_eq_chartIncrement' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.ThetaFamily.AbelPathSubdivision.sum_eq_on_disk' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.ThetaFamily.AbelPathSubdivision.segmentValue' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.ThetaFamily.AbelPathSubdivision.segmentValue_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.ThetaFamily.AbelPathSubdivision.sum_eq_sum_range' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.ThetaFamily.AbelPathSubdivision.block_sum_eq_chartIncrement' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.ThetaFamily.AbelPathSubdivision.sum_eq_of_refinement' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.ThetaFamily.intervalSubdivision_commonRefinement' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.ThetaFamily.exists_subdivision_covering_block' does not depend on any axioms
+'ArithCoh.Archimedean.ThetaFamily.AbelPathSubdivision.exists_common_refinement' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.ThetaFamily.AbelPathSubdivision.sum_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.ThetaFamily.abelPathIntegral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.ThetaFamily.abelPathIntegral_eq_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.ThetaFamily.abelPathIntegral_eq_chartIncrement' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.abelPathSubdivision_nonempty : ∀ {K : Type} [inst : Field K] [inst_1 : NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C))
+  {p q : ArithCoh.Archimedean.ComplexRationalPoint C σ} (γ : Path p q),
+  Nonempty (ArithCoh.Archimedean.ThetaFamily.AbelPathSubdivision C σ hSmooth γ)
+@ArithCoh.Archimedean.ThetaFamily.AbelPathSubdivision.subpath_range : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] {C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K} {σ : K →+* ℂ}
+  {hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)}
+  {p q : ArithCoh.Archimedean.ComplexRationalPoint C σ} {γ : Path p q}
+  (S : ArithCoh.Archimedean.ThetaFamily.AbelPathSubdivision C σ hSmooth γ) (k : Fin S.length),
+  Set.range ⇑(γ.subpath (S.time ↑k) (S.time (↑k + 1))) ⊆
+    ArithCoh.Archimedean.ThetaFamily.AbelChartDisk.domain C σ hSmooth (S.disk k)
+@ArithCoh.Archimedean.ThetaFamily.AbelPathSubdivision.segmentIncrement : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      {C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K} →
+        {σ : K →+* ℂ} →
+          {hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)} →
+            {p q : ArithCoh.Archimedean.ComplexRationalPoint C σ} →
+              {γ : Path p q} →
+                (S : ArithCoh.Archimedean.ThetaFamily.AbelPathSubdivision C σ hSmooth γ) →
+                  Fin S.length → ArithCoh.Archimedean.ComplexFibreUnitCorrectedHolomorphicOneForms C σ hSmooth →ₗ[ℂ] ℂ
+@ArithCoh.Archimedean.ThetaFamily.AbelPathSubdivision.sum : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      {C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K} →
+        {σ : K →+* ℂ} →
+          {hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)} →
+            {p q : ArithCoh.Archimedean.ComplexRationalPoint C σ} →
+              {γ : Path p q} →
+                ArithCoh.Archimedean.ThetaFamily.AbelPathSubdivision C σ hSmooth γ →
+                  ArithCoh.Archimedean.ComplexFibreUnitCorrectedHolomorphicOneForms C σ hSmooth →ₗ[ℂ] ℂ
+@ArithCoh.Archimedean.ThetaFamily.AbelPathSubdivision.sum_eq_chartIncrement : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C))
+  {p q : ArithCoh.Archimedean.ComplexRationalPoint C σ} {γ : Path p q}
+  (S : ArithCoh.Archimedean.ThetaFamily.AbelPathSubdivision C σ hSmooth γ)
+  (D : ArithCoh.Archimedean.ThetaFamily.AbelChartDisk C σ hSmooth)
+  (hγ : Set.range ⇑γ ⊆ ArithCoh.Archimedean.ThetaFamily.AbelChartDisk.domain C σ hSmooth D),
+  S.sum =
+    ArithCoh.Archimedean.ThetaFamily.localAbelChartIncrement C σ hSmooth D.chart D.positive D.subordinate
+      (hγ (Path.source_mem_range γ)) (hγ (Path.target_mem_range γ))
+@ArithCoh.Archimedean.ThetaFamily.AbelPathSubdivision.sum_eq_on_disk : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C))
+  {p q : ArithCoh.Archimedean.ComplexRationalPoint C σ} {γ : Path p q}
+  (S T : ArithCoh.Archimedean.ThetaFamily.AbelPathSubdivision C σ hSmooth γ)
+  (D : ArithCoh.Archimedean.ThetaFamily.AbelChartDisk C σ hSmooth),
+  Set.range ⇑γ ⊆ ArithCoh.Archimedean.ThetaFamily.AbelChartDisk.domain C σ hSmooth D → S.sum = T.sum
+@ArithCoh.Archimedean.ThetaFamily.AbelPathSubdivision.segmentValue : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      {C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K} →
+        {σ : K →+* ℂ} →
+          {hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)} →
+            {p q : ArithCoh.Archimedean.ComplexRationalPoint C σ} →
+              {γ : Path p q} →
+                ArithCoh.Archimedean.ThetaFamily.AbelPathSubdivision C σ hSmooth γ →
+                  ℕ → ArithCoh.Archimedean.ComplexFibreUnitCorrectedHolomorphicOneForms C σ hSmooth →ₗ[ℂ] ℂ
+@ArithCoh.Archimedean.ThetaFamily.AbelPathSubdivision.segmentValue_eq : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] {C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K} {σ : K →+* ℂ}
+  {hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)}
+  {p q : ArithCoh.Archimedean.ComplexRationalPoint C σ} {γ : Path p q}
+  (S : ArithCoh.Archimedean.ThetaFamily.AbelPathSubdivision C σ hSmooth γ) {k : ℕ} (hk : k < S.length),
+  S.segmentValue k = S.segmentIncrement ⟨k, hk⟩
+@ArithCoh.Archimedean.ThetaFamily.AbelPathSubdivision.sum_eq_sum_range : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] {C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K} {σ : K →+* ℂ}
+  {hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)}
+  {p q : ArithCoh.Archimedean.ComplexRationalPoint C σ} {γ : Path p q}
+  (S : ArithCoh.Archimedean.ThetaFamily.AbelPathSubdivision C σ hSmooth γ),
+  S.sum = ∑ k ∈ Finset.range S.length, S.segmentValue k
+@ArithCoh.Archimedean.ThetaFamily.AbelPathSubdivision.block_sum_eq_chartIncrement : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] {C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K} {σ : K →+* ℂ}
+  {hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)}
+  {p q : ArithCoh.Archimedean.ComplexRationalPoint C σ} {γ : Path p q}
+  (S : ArithCoh.Archimedean.ThetaFamily.AbelPathSubdivision C σ hSmooth γ)
+  (D : ArithCoh.Archimedean.ThetaFamily.AbelChartDisk C σ hSmooth) {a b : ℕ} (hab : a ≤ b),
+  b ≤ S.length →
+    ∀
+      (hD :
+        Set.MapsTo (⇑γ) (Set.Icc (S.time a) (S.time b))
+          (ArithCoh.Archimedean.ThetaFamily.AbelChartDisk.domain C σ hSmooth D)),
+      ∑ k ∈ Finset.Ico a b, S.segmentValue k =
+        ArithCoh.Archimedean.ThetaFamily.localAbelChartIncrement C σ hSmooth D.chart D.positive D.subordinate
+          (hD ⟨le_rfl, S.monotone hab⟩) (hD ⟨S.monotone hab, le_rfl⟩)
+@ArithCoh.Archimedean.ThetaFamily.AbelPathSubdivision.sum_eq_of_refinement : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] {C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K} {σ : K →+* ℂ}
+  {hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)}
+  {p q : ArithCoh.Archimedean.ComplexRationalPoint C σ} {γ : Path p q}
+  (S T : ArithCoh.Archimedean.ThetaFamily.AbelPathSubdivision C σ hSmooth γ) (f : ℕ → ℕ),
+  Monotone f → f 0 = 0 → f S.length = T.length → (∀ i ≤ S.length, T.time (f i) = S.time i) → T.sum = S.sum
+ArithCoh.Archimedean.ThetaFamily.intervalSubdivision_commonRefinement : ∀ (t s : ℕ → ↑unitInterval) (n m : ℕ),
+  Monotone t →
+    Monotone s →
+      t 0 = 0 →
+        s 0 = 0 →
+          t n = 1 →
+            s m = 1 →
+              ∃ k u f g,
+                Monotone u ∧
+                  u 0 = 0 ∧
+                    u k = 1 ∧
+                      Monotone f ∧
+                        Monotone g ∧
+                          f 0 = 0 ∧ g 0 = 0 ∧ f n = k ∧ g m = k ∧ (∀ i ≤ n, u (f i) = t i) ∧ ∀ j ≤ m, u (g j) = s j
+ArithCoh.Archimedean.ThetaFamily.exists_subdivision_covering_block : ∀ (f : ℕ → ℕ) {j n : ℕ},
+  f 0 ≤ j → j < f n → ∃ i < n, f i ≤ j ∧ j < f (i + 1)
+@ArithCoh.Archimedean.ThetaFamily.AbelPathSubdivision.exists_common_refinement : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] {C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K} {σ : K →+* ℂ}
+  {hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)}
+  {p q : ArithCoh.Archimedean.ComplexRationalPoint C σ} {γ : Path p q}
+  (S T : ArithCoh.Archimedean.ThetaFamily.AbelPathSubdivision C σ hSmooth γ),
+  ∃ U f g,
+    Monotone f ∧
+      Monotone g ∧
+        f 0 = 0 ∧
+          g 0 = 0 ∧
+            f S.length = U.length ∧
+              g T.length = U.length ∧
+                (∀ i ≤ S.length, U.time (f i) = S.time i) ∧ ∀ j ≤ T.length, U.time (g j) = T.time j
+@ArithCoh.Archimedean.ThetaFamily.AbelPathSubdivision.sum_eq : ∀ {K : Type} [inst : Field K] [inst_1 : NumberField K]
+  {C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K} {σ : K →+* ℂ}
+  {hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)}
+  {p q : ArithCoh.Archimedean.ComplexRationalPoint C σ} {γ : Path p q}
+  (S T : ArithCoh.Archimedean.ThetaFamily.AbelPathSubdivision C σ hSmooth γ), S.sum = T.sum
+@ArithCoh.Archimedean.ThetaFamily.abelPathIntegral : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : K →+* ℂ) →
+          (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)) →
+            {p q : ArithCoh.Archimedean.ComplexRationalPoint C σ} →
+              Path p q → ArithCoh.Archimedean.ComplexFibreUnitCorrectedHolomorphicOneForms C σ hSmooth →ₗ[ℂ] ℂ
+@ArithCoh.Archimedean.ThetaFamily.abelPathIntegral_eq_sum : ∀ {K : Type} [inst : Field K] [inst_1 : NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C))
+  {p q : ArithCoh.Archimedean.ComplexRationalPoint C σ} (γ : Path p q)
+  (S : ArithCoh.Archimedean.ThetaFamily.AbelPathSubdivision C σ hSmooth γ),
+  ArithCoh.Archimedean.ThetaFamily.abelPathIntegral C σ hSmooth γ = S.sum
+@ArithCoh.Archimedean.ThetaFamily.abelPathIntegral_eq_chartIncrement : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C))
+  {p q : ArithCoh.Archimedean.ComplexRationalPoint C σ} (γ : Path p q)
+  (D : ArithCoh.Archimedean.ThetaFamily.AbelChartDisk C σ hSmooth)
+  (hγ : Set.range ⇑γ ⊆ ArithCoh.Archimedean.ThetaFamily.AbelChartDisk.domain C σ hSmooth D),
+  ArithCoh.Archimedean.ThetaFamily.abelPathIntegral C σ hSmooth γ =
+    ArithCoh.Archimedean.ThetaFamily.localAbelChartIncrement C σ hSmooth D.chart D.positive D.subordinate
+      (hγ (Path.source_mem_range γ)) (hγ (Path.target_mem_range γ))
+structure ArithCoh.Archimedean.ThetaFamily.AbelPathSubdivision {K : Type} [Field K] [NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C))
+  {p q : ArithCoh.Archimedean.ComplexRationalPoint C σ} (γ : Path p q) : Type
+number of parameters: 9
+fields:
+  ArithCoh.Archimedean.ThetaFamily.AbelPathSubdivision.time : ℕ → ↑(Set.Icc 0 1)
+  ArithCoh.Archimedean.ThetaFamily.AbelPathSubdivision.length : ℕ
+  ArithCoh.Archimedean.ThetaFamily.AbelPathSubdivision.first : self.time 0 = 0
+  ArithCoh.Archimedean.ThetaFamily.AbelPathSubdivision.last : self.time self.length = 1
+  ArithCoh.Archimedean.ThetaFamily.AbelPathSubdivision.monotone : Monotone self.time
+  ArithCoh.Archimedean.ThetaFamily.AbelPathSubdivision.disk : Fin self.length →
+      ArithCoh.Archimedean.ThetaFamily.AbelChartDisk C σ hSmooth
+  ArithCoh.Archimedean.ThetaFamily.AbelPathSubdivision.subordinate : ∀ (k : Fin self.length),
+      Set.MapsTo (⇑γ) (Set.Icc (self.time ↑k) (self.time (↑k + 1)))
+        (ArithCoh.Archimedean.ThetaFamily.AbelChartDisk.domain C σ hSmooth (self.disk k))
+constructor:
+  ArithCoh.Archimedean.ThetaFamily.AbelPathSubdivision.mk {K : Type} [Field K] [NumberField K]
+    {C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K} {σ : K →+* ℂ}
+    {hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)}
+    {p q : ArithCoh.Archimedean.ComplexRationalPoint C σ} {γ : Path p q} (time : ℕ → ↑(Set.Icc 0 1)) (length : ℕ)
+    (first : time 0 = 0) (last : time length = 1) (monotone : Monotone time)
+    (disk : Fin length → ArithCoh.Archimedean.ThetaFamily.AbelChartDisk C σ hSmooth)
+    (subordinate :
+      ∀ (k : Fin length),
+        Set.MapsTo (⇑γ) (Set.Icc (time ↑k) (time (↑k + 1)))
+          (ArithCoh.Archimedean.ThetaFamily.AbelChartDisk.domain C σ hSmooth (disk k))) :
+    ArithCoh.Archimedean.ThetaFamily.AbelPathSubdivision C σ hSmooth γ
+def ArithCoh.Archimedean.ThetaFamily.abelPathIntegral : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : K →+* ℂ) →
+          (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)) →
+            {p q : ArithCoh.Archimedean.ComplexRationalPoint C σ} →
+              Path p q → ArithCoh.Archimedean.ComplexFibreUnitCorrectedHolomorphicOneForms C σ hSmooth →ₗ[ℂ] ℂ :=
+fun {K} [Field K] [NumberField K] C σ hSmooth {p q} γ =>
+  (Classical.choice (ArithCoh.Archimedean.ThetaFamily.abelPathSubdivision_nonempty C σ hSmooth γ)).sum

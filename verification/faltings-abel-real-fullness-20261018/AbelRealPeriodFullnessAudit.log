@@ -1,0 +1,55 @@
+ArithCoh.Archimedean.ThetaFamily.complexDualRealPart_apply : ∀ (M : Type u_1) [inst : AddCommGroup M]
+  [inst_1 : Module ℂ M] [inst_2 : Module ℝ M] [inst_3 : IsScalarTower ℝ ℂ M] (f : M →ₗ[ℂ] ℂ) (x : M),
+  ((ArithCoh.Archimedean.ThetaFamily.complexDualRealPart M) f) x = (f x).re
+'ArithCoh.Archimedean.ThetaFamily.complexDualRealPart_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+ArithCoh.Archimedean.ThetaFamily.complexDualRealPart_injective : ∀ (M : Type u_1) [inst : AddCommGroup M]
+  [inst_1 : Module ℂ M] [inst_2 : Module ℝ M] [inst_3 : IsScalarTower ℝ ℂ M],
+  Function.Injective ⇑(ArithCoh.Archimedean.ThetaFamily.complexDualRealPart M)
+'ArithCoh.Archimedean.ThetaFamily.complexDualRealPart_injective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ArithCoh.Archimedean.ThetaFamily.complexDualRealPart_surjective : ∀ (M : Type u_1) [inst : AddCommGroup M]
+  [inst_1 : Module ℂ M] [inst_2 : Module ℝ M] [inst_3 : IsScalarTower ℝ ℂ M] [FiniteDimensional ℂ M],
+  Function.Surjective ⇑(ArithCoh.Archimedean.ThetaFamily.complexDualRealPart M)
+'ArithCoh.Archimedean.ThetaFamily.complexDualRealPart_surjective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.abelPeriodGroup_real_span_eq_top : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C))
+  [ConnectedSpace (ArithCoh.Archimedean.ComplexRationalPoint C σ)] (p : ArithCoh.Archimedean.ComplexRationalPoint C σ),
+  Submodule.span ℝ ↑(ArithCoh.Archimedean.ThetaFamily.abelPeriodGroup C σ hSmooth p) = ⊤
+'ArithCoh.Archimedean.ThetaFamily.abelPeriodGroup_real_span_eq_top' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.abelIntegralPeriods_real_span_eq_top : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C))
+  [ConnectedSpace (ArithCoh.Archimedean.ComplexRationalPoint C σ)] (p : ArithCoh.Archimedean.ComplexRationalPoint C σ),
+  Submodule.span ℝ ↑(ArithCoh.Archimedean.ThetaFamily.abelIntegralPeriods C σ hSmooth p) = ⊤
+'ArithCoh.Archimedean.ThetaFamily.abelIntegralPeriods_real_span_eq_top' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ArithCoh.Archimedean.ThetaFamily.complexDualRealPart : (M : Type u_1) →
+  [inst : AddCommGroup M] →
+    [inst_1 : Module ℂ M] → [inst_2 : Module ℝ M] → [IsScalarTower ℝ ℂ M] → (M →ₗ[ℂ] ℂ) →ₗ[ℝ] M →ₗ[ℝ] ℝ
+'ArithCoh.Archimedean.ThetaFamily.complexDualRealPart' depends on axioms: [propext, Classical.choice, Quot.sound]
+ArithCoh.Archimedean.ThetaFamily.complexDualRealPartEquiv : (M : Type u_1) →
+  [inst : AddCommGroup M] →
+    [inst_1 : Module ℂ M] →
+      [inst_2 : Module ℝ M] → [IsScalarTower ℝ ℂ M] → [FiniteDimensional ℂ M] → (M →ₗ[ℂ] ℂ) ≃ₗ[ℝ] M →ₗ[ℝ] ℝ
+'ArithCoh.Archimedean.ThetaFamily.complexDualRealPartEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+def ArithCoh.Archimedean.ThetaFamily.complexDualRealPart.{u_1} : (M : Type u_1) →
+  [inst : AddCommGroup M] →
+    [inst_1 : Module ℂ M] → [inst_2 : Module ℝ M] → [IsScalarTower ℝ ℂ M] → (M →ₗ[ℂ] ℂ) →ₗ[ℝ] M →ₗ[ℝ] ℝ :=
+fun M [AddCommGroup M] [Module ℂ M] [Module ℝ M] [IsScalarTower ℝ ℂ M] =>
+  { toFun := fun f => Complex.reLm ∘ₗ ↑ℝ f,
+    map_add' := fun f g => ArithCoh.Archimedean.ThetaFamily.complexDualRealPart._proof_1 M f g,
+    map_smul' := fun a f => ArithCoh.Archimedean.ThetaFamily.complexDualRealPart._proof_2 M a f }
+def ArithCoh.Archimedean.ThetaFamily.complexDualRealPartEquiv.{u_1} : (M : Type u_1) →
+  [inst : AddCommGroup M] →
+    [inst_1 : Module ℂ M] →
+      [inst_2 : Module ℝ M] → [IsScalarTower ℝ ℂ M] → [FiniteDimensional ℂ M] → (M →ₗ[ℂ] ℂ) ≃ₗ[ℝ] M →ₗ[ℝ] ℝ :=
+fun M [AddCommGroup M] [Module ℂ M] [Module ℝ M] [IsScalarTower ℝ ℂ M] [FiniteDimensional ℂ M] =>
+  LinearEquiv.ofBijective (ArithCoh.Archimedean.ThetaFamily.complexDualRealPart M)
+    (ArithCoh.Archimedean.ThetaFamily.complexDualRealPartEquiv._proof_1 M)
