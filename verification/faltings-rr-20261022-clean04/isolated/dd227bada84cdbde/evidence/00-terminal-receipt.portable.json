@@ -1,0 +1,99 @@
+{
+  "module": "FaltingsOriginalKappaLambdaAssembly",
+  "source": "<temporary-check>/faltings-original-kappa-lambda-validation-repair05-20261022/source/FaltingsOriginalKappaLambdaAssembly.lean",
+  "source_sha256": "dd227bada84cdbde703225edacdb52f2d3ff9c248b92f05f8583bad7bcdc9454",
+  "source_root": "<temporary-check>/faltings-original-kappa-lambda-validation-repair05-20261022/source",
+  "environment": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/environment.json",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsOriginalKappaLambdaAssembly.olean",
+  "imports": [
+    {
+      "module": "FaltingsOriginalProjectionSquareContinuation",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsOriginalProjectionSquareContinuation.olean",
+      "sha256": "ee321a7a4b8fbca545170ad2bee730c04f4645e1ab91844d3d6b29185c0a056b"
+    },
+    {
+      "module": "FaltingsOriginalDeltaSquareContinuation",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsOriginalDeltaSquareContinuation.olean",
+      "sha256": "2cb53212c4ca64bd97e44e760ee311a374834749279453d14f5bc462f46948f9"
+    },
+    {
+      "module": "RequestProject.Faltings.OriginalInsertionLastKernel",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/Faltings/OriginalInsertionLastKernel.olean",
+      "sha256": "a69d5482943543d0130f440c39b55797a11125b37497ae39724d257e394f4a7b"
+    },
+    {
+      "module": "FaltingsRRActualInsertionPointInclusions",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRActualInsertionPointInclusions.olean",
+      "sha256": "0f7e64089b6f9a4ac8666172591bbe319fc450b4386451c5b13cbf0aa97cbeeb"
+    },
+    {
+      "module": "FaltingsRROriginalQuotientH0TmulOriginal07Check",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRROriginalQuotientH0TmulOriginal07Check.olean",
+      "sha256": "b67b6ccc2ba26551ba873ff24b5b9b43a468b8e99ab4f8b8aa99f855d1d3ed69"
+    },
+    {
+      "module": "FaltingsRROriginalCechNaturality",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRROriginalCechNaturality.olean",
+      "sha256": "ec9869e85eaf2890872117e7306680aeca6c8b4cf55ee5fbb04781ff6856dae6"
+    },
+    {
+      "module": "FaltingsPrimeHorizontalOrderedKernelIso",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsPrimeHorizontalOrderedKernelIso.olean",
+      "sha256": "237873b2f63452650770fe5a6a34bde703cc3dab3cf90441e7cb1ccd5d7fcb2c"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexPointInsertion.SequenceInsertionNaturality",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/Archimedean/ComplexPointInsertion/SequenceInsertionNaturality.olean",
+      "sha256": "f325363aa7678d453b7aab68eedc4af7193ffd8bb6a5ea6d3ccc4acfc48c610b"
+    },
+    {
+      "module": "Mathlib.Algebra.FiveLemma",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/Mathlib/Algebra/FiveLemma.olean",
+      "sha256": "2f9473037e5d75c76463ce675845b3778c7c06fc17c1f5782cb6ee27d4864927"
+    },
+    {
+      "module": "Mathlib.RingTheory.Flat.Localization",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/Mathlib/RingTheory/Flat/Localization.olean",
+      "sha256": "b058480047a514d74eb02521f26adc90824048abd1c681a8833a6a1ef20e8039"
+    },
+    {
+      "module": "Mathlib.RingTheory.Flat.Stability",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/Mathlib/RingTheory/Flat/Stability.olean",
+      "sha256": "c17b3e0800398c420b5375236c6b1e8964785922c15ffe95d06a497dda958168"
+    }
+  ],
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualFaltingsRiemannRoch",
+  "reason": "Actual H0/H1-to-lambda consumer: exact typed inverse endpoint proofs under congrArg, not generic simplification. All actual maps and five-lemma data unchanged.",
+  "selection_manifest": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/REQUIRED_SOURCE_OWNER_SELECTION.json",
+  "selection_sha256": "1fcebc9ae62b224ab187c9cfd9215024a3c5189d78bd7744faf0728231ad14ee",
+  "predecessor_source_sha256": "bb35009b1c66540233b3a474fb8ba488feeefc0d29c1ab6bafdda310b53c2255",
+  "command": [
+    "/usr/bin/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M6500",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=1",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsOriginalKappaLambdaAssembly.olean",
+    "FaltingsOriginalKappaLambdaAssembly.lean"
+  ],
+  "status": "ACCEPTED_SOURCE",
+  "started_utc": "2026-10-22T14:30:21.538609+00:00",
+  "environment_sha256": "e6ff1b8dafd6a50ad3d5e730f853f2a9055bb183aeafa5f8d4b2951a44435b54",
+  "exit_code": 0,
+  "elapsed_seconds": 89.551,
+  "finished_utc": "2026-10-22T14:31:51.090093+00:00",
+  "log_sha256": "b6748f24a87db61b53899292e57fbf46ee18a4ecc154b899964caa3314811332",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsOriginalKappaLambdaAssembly.olean",
+      "sha256": "62e9e55c7db4d80ac425031d3f7f0fdb4e827f234a43539f5b7d4e82676676be",
+      "bytes": 1109744
+    }
+  ]
+}

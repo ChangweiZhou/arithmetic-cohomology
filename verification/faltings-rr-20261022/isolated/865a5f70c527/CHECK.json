@@ -1,0 +1,82 @@
+{
+  "schema": "exact_whole_source_checked_unit_v3",
+  "module": "FaltingsOriginalNormInvertibleIdealCut",
+  "source_path": "verification/faltings-rr-20261022/isolated/865a5f70c527/FaltingsOriginalNormInvertibleIdealCut.lean",
+  "source_sha256": "865a5f70c5274c7edeada08988ceb16b78cc6315353c88237ab2cdc82a1280c1",
+  "source_bytes": 2150,
+  "source_bytes_unchanged": true,
+  "historical_source_comments_preserved": true,
+  "historical_compilation_comment_resolution": "Comments saying SOURCE ONLY, UNCOMPILED or not yet checked are preserved. For compilation status, the later exact whole-source exit-zero receipt supersedes them. Mathematical scope limitations in comments remain valid.",
+  "validation": "Whole exact source compiled successfully in recorded Lean4.28 import view. Named audits are limited to declarations actually printed; donor units without a named audit are identified below.",
+  "not_claimed": [
+    "joint build of isolated snapshots",
+    "finished geometric horizontal/vertical/infinite increment",
+    "final arithmetic Riemann-Roch theorem"
+  ],
+  "source_token_scan": "No sorry/admit/custom axiom declaration outside comments and strings.",
+  "checks": [
+    {
+      "receipt": "verification/faltings-rr-20261022/isolated/865a5f70c527/evidence/00-receipt.json",
+      "original_receipt_sha256": "2db1e6b367c21001186bf559c87ed7406b6950850f4562305198d4079722ca60",
+      "exit_code": 0,
+      "receipt_source_sha256": "865a5f70c5274c7edeada08988ceb16b78cc6315353c88237ab2cdc82a1280c1",
+      "compiler_log": "verification/faltings-rr-20261022/isolated/865a5f70c527/evidence/00-compiler.log",
+      "original_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "compilation_role": "primary_unit_whole_source",
+      "compiled_source_path": "verification/faltings-rr-20261022/isolated/865a5f70c527/FaltingsOriginalNormInvertibleIdealCut.lean",
+      "compiled_source_hash_matches_receipt": true,
+      "comparison_rule": "Receipt SHA256 is compared to the exact compiled source named here, not to a different imported primary unit."
+    },
+    {
+      "receipt": "verification/faltings-rr-20261022/isolated/865a5f70c527/evidence/01-receipt.json",
+      "original_receipt_sha256": "8c9ee8b0883123be1b695d17fa6fadfec3cafeb9813dd7487895070ae2701f1c",
+      "exit_code": 0,
+      "receipt_source_sha256": "e7692ec1c7baa1eb987757effeb2a9887ca4a9ca0a8608b0c65c151555bed1f2",
+      "compiler_log": "verification/faltings-rr-20261022/isolated/865a5f70c527/evidence/01-compiler.log",
+      "original_log_sha256": "8cf723f4c4318c0dadfda986ac414c83763d8fac043cf1bff4d4d80f67b5735a",
+      "compilation_role": "separate_named_audit_whole_source",
+      "compiled_source_path": "verification/faltings-rr-20261022/isolated/865a5f70c527/audits/FaltingsOriginalSupportedQuotientRankAudit.lean",
+      "compiled_source_hash_matches_receipt": true,
+      "comparison_rule": "Receipt SHA256 is compared to the exact compiled source named here, not to a different imported primary unit.",
+      "audit_of_primary_unit": {
+        "primary_source_path": "verification/faltings-rr-20261022/isolated/865a5f70c527/FaltingsOriginalNormInvertibleIdealCut.lean",
+        "primary_source_sha256": "865a5f70c5274c7edeada08988ceb16b78cc6315353c88237ab2cdc82a1280c1",
+        "printed_primary_declarations": [
+          "ArithCoh.DRR.Divisor.exists_ideal_of_invertible"
+        ],
+        "other_printed_declarations": [
+          "ArithCoh.Faltings.RiemannRochConstruction.originalSupportedQuotientRank_eq_unit",
+          "ArithCoh.Faltings.RiemannRochConstruction.originalInsertionEulerRank_unitDegree"
+        ],
+        "coverage": "Only these printed declarations are claimed audited; source/receipt/import records retain the exact checked dependency view."
+      }
+    }
+  ],
+  "audit_sources": [
+    {
+      "path": "verification/faltings-rr-20261022/isolated/865a5f70c527/audits/FaltingsOriginalSupportedQuotientRankAudit.lean",
+      "sha256": "e7692ec1c7baa1eb987757effeb2a9887ca4a9ca0a8608b0c65c151555bed1f2"
+    }
+  ],
+  "provenance": {
+    "module": "FaltingsOriginalNormInvertibleIdealCut",
+    "status": "whole source accepted; separate named standard-only audit accepted",
+    "result": "NormMultiplicative exact two-declaration prefix",
+    "key_declarations": "ArithCoh.DRR.Divisor.exists_ideal_of_invertible",
+    "compilation_scope": "isolated compatible Lean4.28 import view; no claim of full upstream branch build",
+    "source_header_stale_uncompiled": true,
+    "origin": {
+      "pinned_revision": "a8f71b5545c7975e45b1aeb5a56b89e482e61e94",
+      "original_module": "RequestProject.DRR.Divisor.NormMultiplicative",
+      "git_blob": "c692162616852b619fb70a0f65e4847701b1eb7e",
+      "edit_scope": "Original first two declarations unchanged; imports and boundary comment only"
+    },
+    "frozen_job": {
+      "path": "<checked-workspace>/rr-actual-construction01/infinity-point-scaling/NATIVE_QUOTIENT_RANK_FROZEN_JOB02.json",
+      "sha256": "cd165213346ee4c3a1b5ab68e9d912f84c803746d0c8026870ac8de50d647f31",
+      "bytes": 16561
+    }
+  },
+  "source_inventory_sha256": "ba86eb1a75cc65945cb1a313d979d45b86894cf6f55e388a7c43c2468fbff1ed",
+  "historical_owner_exception": "The complete BaseChange source with SHA2562f12c7f5f409bfd83b9f1f12a7314e6d586ee374b414b0a31e886e2a3655de4a remains unrecovered. Its cached artifact is recorded only as a check dependency and is not uploaded or replaced. This and same-name compatibility owners prevent a joint-build claim."
+}

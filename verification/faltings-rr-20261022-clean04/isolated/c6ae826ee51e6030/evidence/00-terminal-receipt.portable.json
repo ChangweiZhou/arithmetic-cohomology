@@ -1,0 +1,88 @@
+{
+  "module": "FaltingsOriginalProjectionSquare",
+  "source": "<temporary-check>/faltings-original-projection-square-continuation01-20261022/source/FaltingsOriginalProjectionSquare.lean",
+  "source_root": "<temporary-check>/faltings-original-projection-square-continuation01-20261022/source",
+  "source_sha256": "c6ae826ee51e6030123c76a3aca96f22eab7ffe55ef1b00e40459d9a7926c42d",
+  "environment": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/environment.json",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsOriginalProjectionSquare.olean",
+  "imports": [
+    {
+      "module": "FaltingsOriginalDeltaSquareContinuation",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsOriginalDeltaSquareContinuation.olean",
+      "sha256": "2cb53212c4ca64bd97e44e760ee311a374834749279453d14f5bc462f46948f9"
+    },
+    {
+      "module": "FaltingsOriginalCompleteArithmeticH1Readback",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsOriginalCompleteArithmeticH1Readback.olean",
+      "sha256": "6cd3c0e9490475e47a0736d13ad3e6600eeaad004b810cd755e30a2e3929a577"
+    },
+    {
+      "module": "FaltingsOriginalCompleteEmbeddingCycleReadback",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsOriginalCompleteEmbeddingCycleReadback.olean",
+      "sha256": "312f34ef8dd1c9c66fc846681069c47bdbd4b35f9ed300e387aa587c1551ee5d"
+    },
+    {
+      "module": "FaltingsOriginalReceivingAugmented",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsOriginalReceivingAugmented.olean",
+      "sha256": "e4302b27d6205948e3ff9f1b8d72e8bdab3e24dc5c9bea18f17cb1fbe6d430b7"
+    },
+    {
+      "module": "FaltingsOriginalReceivingQuotientH0",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsOriginalReceivingQuotientH0.olean",
+      "sha256": "50b4f8515b8692068dc02256150118c7837ee774edbfce0a4160150e17e86260"
+    },
+    {
+      "module": "FaltingsOriginalPositiveTensorLifts",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsOriginalPositiveTensorLifts.olean",
+      "sha256": "eda5b25c79d99cb96fa727cc88f46cfdff724bce4b18030567ea26d6f5094dd7"
+    },
+    {
+      "module": "FaltingsOriginalConnectingDirectRow",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsOriginalConnectingDirectRow.olean",
+      "sha256": "b4d8fcc7636dc7ac0bc4c3e8006376f549683c080a8f0d32dcf5065116acc4b5"
+    },
+    {
+      "module": "FaltingsDirectSingleApply",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsDirectSingleApply.olean",
+      "sha256": "7b8b9bc5a5d7e54ba8d9a9f632d811f9318ffe5f58b5a2b099e3ff7fc0a5bc8b"
+    },
+    {
+      "module": "RequestProject.TwistGeneration.KernelLinearSequencesCore",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/TwistGeneration/KernelLinearSequencesCore.olean",
+      "sha256": "feb082253efe24428fab373a130085445ec8e5e234094633ead1b82ba6b4de1f"
+    }
+  ],
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualFaltingsRiemannRoch",
+  "reason": "Original projection prefix at declaration boundary. Mathematical bodies unchanged; first independent acceptance, no acceptance inferred from predecessor late error.",
+  "split_manifest": "<temporary-check>/faltings-original-projection-square-continuation01-20261022/OWNER_SPLIT_MANIFEST.json",
+  "split_manifest_sha256": "500160125c2297c30b9dafb281f40dbb4f7ce5a2bf2ca5a97f0ddb68f49a148c",
+  "command": [
+    "/usr/bin/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M6500",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=1",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsOriginalProjectionSquare.olean",
+    "FaltingsOriginalProjectionSquare.lean"
+  ],
+  "status": "ACCEPTED_SOURCE",
+  "started_utc": "2026-10-22T13:50:40.715991+00:00",
+  "environment_sha256": "4336278e66b099be05fb65c63243d915c423f321dc139edc4f8bff7cef56c3fc",
+  "exit_code": 0,
+  "elapsed_seconds": 79.439,
+  "finished_utc": "2026-10-22T13:52:00.155288+00:00",
+  "log_sha256": "6a7740ecc06b1e079514c056b979c994ce81c9dc6437441d289430c6c25574d7",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsOriginalProjectionSquare.olean",
+      "sha256": "bddbd700b2f606ccafef9e1db09c31fee4801acfa33f9ca79c5775581fcd7cb0",
+      "bytes": 1796416
+    }
+  ]
+}

@@ -1,0 +1,727 @@
+{
+  "status": "CHECKED",
+  "module": "RequestProject.Faltings.OriginalVerticalHaarTransportedNorm",
+  "source_path": "<checked-workspace>/rr-actual-construction01/arithmetic-chi/source/RequestProject/Faltings/OriginalVerticalHaarTransportedNorm.lean",
+  "source_sha256": "d9884d31647c76c14c46a57ca57738e98a266b33ed3c3d92b88dcf4eb1985d2f",
+  "job_path": "<temporary-check>/faltings-rr-vertical-k-coordinate-20261021/transported-norm05.job.json",
+  "job_sha256": "e3f0811fa81ca960c582fa0bf49cdef3158274590160a2bbf5d384924fbbd84a",
+  "runner_sha256": "4914043020920e031237229a4034549f24a4766cbe351c8f27c28df17647f22a",
+  "command": [
+    "timeout",
+    "--kill-after=1s",
+    "180s",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M6500",
+    "-DmaxHeartbeats=200000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=1",
+    "-o",
+    "<temporary-check>/faltings-rr-vertical-k-coordinate-20261021/build/RequestProject/Faltings/OriginalVerticalHaarTransportedNorm.olean",
+    "RequestProject/Faltings/OriginalVerticalHaarTransportedNorm.lean"
+  ],
+  "cwd": "<checked-workspace>/rr-actual-construction01/arithmetic-chi/source",
+  "environment": {
+    "PATH": "<checked-workspace>/runtime/lean-4.28.0-linux/bin:/usr/bin:/bin",
+    "LEAN_PATH": "<temporary-check>/faltings-rr-vertical-k-coordinate-20261021/norm-import-view:<temporary-check>/faltings-rr-vertical-k-coordinate-20261021/lambda-import-view:<temporary-check>/faltings-rr-vertical-k-coordinate-20261021/volume-import-view:<temporary-check>/faltings-rr-vertical-k-coordinate-20261021/matrix-import-view:<temporary-check>/faltings-rr-vertical-point-frame-import-view-20261021:<temporary-check>/faltings-rr-first-volume-import-view-20261021:<checked-workspace>/rr-actual-construction01/image-density01/build:<checked-workspace>/rr-actual-construction01/arithmetic-chi/build:<checked-workspace>/rr-actual-construction01/basechange-naturality/build:<checked-workspace>/rr-actual-construction01/build:<checked-workspace>/rr-actual-construction01/basechange-donors/compat-build:<checked-workspace>/theta-abel-local/source-only-variants/graph-point-slice01/ordered-relative-cech-comparison01/build:<checked-workspace>/theta-abel-local/source-only-variants/graph-point-slice01/ordered-relative-rectangle-comparison01/build:<checked-workspace>/theta-abel-local/source-only-variants/graph-point-slice01/ordered-relative-rectangle-comparison01/context-build:<checked-workspace>/theta-abel-local/source-only-variants/graph-point-slice01/ordered-evaluation-cohomology-normalization01/build:<checked-workspace>/theta-abel-local/source-only-variants/graph-point-slice01/ordered-evaluation-cohomology-normalization01/context-build:<checked-workspace>/theta-abel-local/source-only-variants/graph-point-slice01/ordered-cohomological-determinant-fibre01/build:<checked-workspace>/theta-abel-local/source-only-variants/graph-point-slice01/ordered-quotient-specialized-fibre01/producer05:<checked-workspace>/theta-abel-local/source-only-variants/graph-point-slice01/ordered-determinant-tensor-point-fibre01/build:<checked-workspace>/theta-abel-local/source-only-variants/graph-point-slice01/ordered-determinant-tensor-point-fibre01/context-build:<checked-workspace>/theta-abel-local/source-only-variants/graph-point-slice01/ordered-inverse-determinant-point-fibre01/fibre-isolated-export01/producer-build:<checked-workspace>/theta-abel-local/source-only-variants/graph-point-slice01/point-transition-evaluation01/original-unit-module-qualification01/qualified-build:<checked-workspace>/theta-abel-local/source-only-variants/graph-point-slice01/complex-line-cohomology-finiteness01/isolated-compatible-chain02/build:<checked-workspace>/runtime/mathlib/.lake/build/lib/lean:<checked-workspace>/runtime/mathlib/.lake/packages/Cli/.lake/build/lib/lean:<checked-workspace>/runtime/mathlib/.lake/packages/LeanSearchClient/.lake/build/lib/lean:<checked-workspace>/runtime/mathlib/.lake/packages/Qq/.lake/build/lib/lean:<checked-workspace>/runtime/mathlib/.lake/packages/aesop/.lake/build/lib/lean:<checked-workspace>/runtime/mathlib/.lake/packages/batteries/.lake/build/lib/lean:<checked-workspace>/runtime/mathlib/.lake/packages/importGraph/.lake/build/lib/lean:<checked-workspace>/runtime/mathlib/.lake/packages/plausible/.lake/build/lib/lean:<checked-workspace>/runtime/mathlib/.lake/packages/proofwidgets/.lake/build/lib/lean:<checked-workspace>/runtime/lean-4.28.0-linux/lib/lean:<temporary-check>/faltings-vertical-row-cut-20261021/build:<temporary-check>/faltings-vertical-row-cut-20261021/views/v00:<temporary-check>/faltings-vertical-row-cut-20261021/views/v01:<temporary-check>/faltings-vertical-row-cut-20261021/views/v02:<temporary-check>/faltings-vertical-row-cut-20261021/views/v03:<temporary-check>/faltings-vertical-row-cut-20261021/views/v04:<temporary-check>/faltings-vertical-row-cut-20261021/views/v05:<temporary-check>/faltings-vertical-row-cut-20261021/views/v06:<temporary-check>/faltings-vertical-row-cut-20261021/views/v07:<temporary-check>/faltings-vertical-row-cut-20261021/views/v08:<temporary-check>/faltings-vertical-row-cut-20261021/views/v09:<temporary-check>/faltings-vertical-row-cut-20261021/views/v10:<temporary-check>/faltings-vertical-row-cut-20261021/views/v11:<temporary-check>/faltings-vertical-row-cut-20261021/views/v12:<temporary-check>/faltings-vertical-row-cut-20261021/views/v13:<temporary-check>/faltings-vertical-row-cut-20261021/views/v14:<temporary-check>/faltings-vertical-row-cut-20261021/views/v15:<temporary-check>/faltings-vertical-row-cut-20261021/views/v16:<temporary-check>/faltings-vertical-row-cut-20261021/views/v17:<temporary-check>/faltings-vertical-row-cut-20261021/views/v18:<temporary-check>/faltings-vertical-row-cut-20261021/views/v19:<temporary-check>/faltings-vertical-row-cut-20261021/views/v20:<temporary-check>/faltings-vertical-row-cut-20261021/views/v21:<temporary-check>/faltings-vertical-row-cut-20261021/views/v22:<temporary-check>/faltings-vertical-row-cut-20261021/views/v23:<temporary-check>/faltings-vertical-row-cut-20261021/views/v24:<temporary-check>/faltings-vertical-row-cut-20261021/views/v25:<temporary-check>/faltings-vertical-row-cut-20261021/views/v26:<temporary-check>/faltings-vertical-row-cut-20261021/views/v27:<temporary-check>/faltings-vertical-row-cut-20261021/views/v28:<temporary-check>/faltings-image-concat-20261021:<temporary-check>/faltings-rr-point-positivity-20261021:<temporary-check>/faltings-rr-torsion-finite-20261021",
+    "LEAN_SRC_PATH": "<checked-workspace>/theta-abel-local/source-only-variants/graph-point-slice01/ordered-relative-cech-comparison01/source:<checked-workspace>/theta-abel-local/source-only-variants/graph-point-slice01/ordered-relative-rectangle-comparison01/source:<checked-workspace>/h1-basechange-factored/source:<checked-workspace>/theta-abel-local/source-only-variants/graph-point-slice01/ordered-evaluation-cohomology-normalization01/source:<checked-workspace>/theta-abel-local/source-only-variants/graph-point-slice01/ordered-cohomological-determinant-fibre01/source:<checked-workspace>/theta-abel-local/source-only-variants/graph-point-slice01/ordered-quotient-specialized-fibre01/source:<checked-workspace>/theta-abel-local/source-only-variants/graph-point-slice01/ordered-determinant-tensor-point-fibre01/source:<checked-workspace>/theta-abel-local/source-only-variants/graph-point-slice01/ordered-inverse-determinant-point-fibre01/fibre-isolated-export01/source:<checked-workspace>/theta-abel-local/source-only-variants/graph-point-slice01/point-transition-evaluation01/original-unit-module-qualification01/qualified-source:<checked-workspace>/theta-abel-local/source-only-variants/graph-point-slice01/complex-line-cohomology-finiteness01/isolated-compatible-chain02/source:<checked-workspace>/runtime/mathlib:<checked-workspace>/runtime/mathlib/.lake/packages/Cli:<checked-workspace>/runtime/mathlib/.lake/packages/LeanSearchClient:<checked-workspace>/runtime/mathlib/.lake/packages/Qq:<checked-workspace>/runtime/mathlib/.lake/packages/aesop:<checked-workspace>/runtime/mathlib/.lake/packages/batteries:<checked-workspace>/runtime/mathlib/.lake/packages/importGraph:<checked-workspace>/runtime/mathlib/.lake/packages/plausible:<checked-workspace>/runtime/mathlib/.lake/packages/proofwidgets:<checked-workspace>/ordered-family/source"
+  },
+  "verified_import_owners": [
+    {
+      "module": "RequestProject.Faltings.OriginalVerticalHaarPointVolume",
+      "resolved_owner": "<temporary-check>/faltings-rr-vertical-k-coordinate-20261021/build/RequestProject/Faltings/OriginalVerticalHaarPointVolume.olean",
+      "sha256": "98d1a827f3ebc0c74482345492d2de441c8bab3b6ef82d9cd4e684719a390ccd"
+    },
+    {
+      "module": "FaltingsRRVerticalOriginalWeightedJacobian",
+      "resolved_owner": "<temporary-check>/faltings-vertical-row-cut-20261021/build/FaltingsRRVerticalOriginalWeightedJacobian.olean",
+      "sha256": "b3484fc003cbec9e9bc185164da128305d589d331659f26bee2c3cb2e5bab989"
+    },
+    {
+      "module": "FaltingsRRVerticalOriginalHaarChiReadback",
+      "resolved_owner": "<temporary-check>/faltings-vertical-row-cut-20261021/build/FaltingsRRVerticalOriginalHaarChiReadback.olean",
+      "sha256": "4e4137ccf837e794e82c956c6b2045a68fa54d2934cc56e5d4db07c4dfda8257"
+    },
+    {
+      "module": "RequestProject.Faltings.OriginalVerticalHaarPointVolumePrefix",
+      "resolved_owner": "<temporary-check>/faltings-rr-vertical-k-coordinate-20261021/build/RequestProject/Faltings/OriginalVerticalHaarPointVolumePrefix.olean",
+      "sha256": "81e151196d1960250bad9dbab635fa2e8ac03c4af8fc53f8b28ec274af891386"
+    },
+    {
+      "module": "RequestProject.Faltings.OriginalVerticalHaarPointMapCut",
+      "resolved_owner": "<temporary-check>/faltings-rr-vertical-k-coordinate-20261021/build/RequestProject/Faltings/OriginalVerticalHaarPointMapCut.olean",
+      "sha256": "2f1bc167972e1dbf6295671204a70c20c50082e67bac3d3dfab4ec09ffc6d02c"
+    },
+    {
+      "module": "RequestProject.Faltings.OriginalVerticalHaarPointMatrixCoordinate",
+      "resolved_owner": "<temporary-check>/faltings-rr-vertical-k-coordinate-20261021/build/RequestProject/Faltings/OriginalVerticalHaarPointMatrixCoordinate.olean",
+      "sha256": "da1623b365f5b647e8fbeb980983b38e4913cc6bbf0a7236e69c1df6298adea2"
+    },
+    {
+      "module": "FaltingsImageRowBaseChange",
+      "resolved_owner": "<temporary-check>/faltings-image-density-20261021/FaltingsImageRowBaseChange.olean",
+      "sha256": "b4251aca2fe49539099704e1420d235470c599f72079b4836746c64612e54067"
+    },
+    {
+      "module": "RequestProject.Faltings.OriginalHaarPointFrames",
+      "resolved_owner": "<temporary-check>/faltings-rr-original-haar-point-frames-20261021/RequestProject/Faltings/OriginalHaarPointFrames.olean",
+      "sha256": "1e44a62933b07999e63073a5b0ca954c94dd385ce058313b8f74d1d589bacdf2"
+    },
+    {
+      "module": "FaltingsRRVerticalOwnCoordinateDeterminant",
+      "resolved_owner": "<temporary-check>/faltings-vertical-row-cut-20261021/build/FaltingsRRVerticalOwnCoordinateDeterminant.olean",
+      "sha256": "9b2b502795991af49d3d528c9a1ff35dd2ab377b917203c42d4877162bb50de7"
+    },
+    {
+      "module": "FaltingsRiemannRochBaseChange",
+      "resolved_owner": "<checked-workspace>/rr-actual-construction01/build/FaltingsRiemannRochBaseChange.olean",
+      "sha256": "a43203b5f92b428bc7e0121c5343d599130e6d1b974329320c83033998ce4e3e"
+    },
+    {
+      "module": "Aesop",
+      "resolved_owner": "<checked-workspace>/runtime/mathlib/.lake/packages/aesop/.lake/build/lib/lean/Aesop.olean",
+      "sha256": "2710b73457ec7caa663cc574751c1fa6e6542c64e3921ff02b4704b7829801ee"
+    },
+    {
+      "module": "FaltingsComplexFibreCanonicalOpenSys",
+      "resolved_owner": "<checked-workspace>/theta-abel-local/source-only-variants/graph-point-slice01/ordered-relative-cech-comparison01/build/FaltingsComplexFibreCanonicalOpenSys.olean",
+      "sha256": "3689055eeba07837a7773cd459230e84b86bb3d0e5cf08d786a563106910b670"
+    },
+    {
+      "module": "FaltingsImageDensityFrames",
+      "resolved_owner": "<checked-workspace>/rr-actual-construction01/image-density01/build/FaltingsImageDensityFrames.olean",
+      "sha256": "e5551c01cdd937c07e29ae0620852a18a400d0444b7af0677c539a6c3e2d2bda"
+    },
+    {
+      "module": "FaltingsImageInsertionDensity",
+      "resolved_owner": "<checked-workspace>/rr-actual-construction01/image-density01/build/FaltingsImageInsertionDensity.olean",
+      "sha256": "4b99875bca4404fa09cad9d882e137f35f376ccc3c322046faa12c0394e77b4a"
+    },
+    {
+      "module": "FaltingsOrderedCohomologicalDeterminantFibre",
+      "resolved_owner": "<checked-workspace>/theta-abel-local/source-only-variants/graph-point-slice01/ordered-cohomological-determinant-fibre01/build/FaltingsOrderedCohomologicalDeterminantFibre.olean",
+      "sha256": "bc1936981e84d3a0976971b13a846dcd4f7cc4925cdfdfb4e6f4d7c4a6885fbb"
+    },
+    {
+      "module": "FaltingsOrderedCohomologicalDeterminantFibreAudit",
+      "resolved_owner": "<checked-workspace>/theta-abel-local/source-only-variants/graph-point-slice01/ordered-cohomological-determinant-fibre01/build/FaltingsOrderedCohomologicalDeterminantFibreAudit.olean",
+      "sha256": "12bbfbf65b89eb0ecc9a2b2c2010c0a4c96d479900f5c6aecbcff7218f95bf18"
+    },
+    {
+      "module": "FaltingsOrderedDeterminantSpecializedH0Fibre",
+      "resolved_owner": "<checked-workspace>/theta-abel-local/source-only-variants/graph-point-slice01/ordered-determinant-tensor-point-fibre01/build/FaltingsOrderedDeterminantSpecializedH0Fibre.olean",
+      "sha256": "2842a546e5ba53cbe513278f75ca8069284555e275e0378b8f8ea17990840fb8"
+    },
+    {
+      "module": "FaltingsOrderedDeterminantTensorPointFibre",
+      "resolved_owner": "<checked-workspace>/theta-abel-local/source-only-variants/graph-point-slice01/ordered-determinant-tensor-point-fibre01/build/FaltingsOrderedDeterminantTensorPointFibre.olean",
+      "sha256": "8e889073d2fba99d9e481b415c602da548e8cbc35fdf40817063eff75d7e90b8"
+    },
+    {
+      "module": "FaltingsOrderedDeterminantTensorPointFibreAudit",
+      "resolved_owner": "<checked-workspace>/theta-abel-local/source-only-variants/graph-point-slice01/ordered-determinant-tensor-point-fibre01/build/FaltingsOrderedDeterminantTensorPointFibreAudit.olean",
+      "sha256": "1d452e5aa8d220b01dc8946ebb671eb17cf665041dfe1dbc87921d78a68f39c7"
+    },
+    {
+      "module": "FaltingsOrderedEvaluationCohomologyNormalization",
+      "resolved_owner": "<checked-workspace>/theta-abel-local/source-only-variants/graph-point-slice01/ordered-evaluation-cohomology-normalization01/build/FaltingsOrderedEvaluationCohomologyNormalization.olean",
+      "sha256": "41b4c352b15bf92c1a37c168b3ec3030beea39438f778c13db1f63c48ebd7ecc"
+    },
+    {
+      "module": "FaltingsOrderedEvaluationCohomologyNormalizationAudit",
+      "resolved_owner": "<checked-workspace>/theta-abel-local/source-only-variants/graph-point-slice01/ordered-evaluation-cohomology-normalization01/build/FaltingsOrderedEvaluationCohomologyNormalizationAudit.olean",
+      "sha256": "83dbedf980975d5c8333ecbbec1ce55cb3ae569224e44767716ba66ec31edae1"
+    },
+    {
+      "module": "FaltingsOrderedEvaluationPullbackCoherence",
+      "resolved_owner": "<checked-workspace>/theta-abel-local/source-only-variants/graph-point-slice01/ordered-evaluation-cohomology-normalization01/build/FaltingsOrderedEvaluationPullbackCoherence.olean",
+      "sha256": "76b81ac71a10b06115eb4de12bc3fe2939ae2cdc57e92feebcad33ae57cfe8b6"
+    },
+    {
+      "module": "FaltingsOrderedInverseDeterminantPointFibre",
+      "resolved_owner": "<checked-workspace>/theta-abel-local/source-only-variants/graph-point-slice01/ordered-inverse-determinant-point-fibre01/fibre-isolated-export01/producer-build/FaltingsOrderedInverseDeterminantPointFibre.olean",
+      "sha256": "1341d83294fc74f27817968b7924862b79eb8efe40044a0aad9b0395eed6473a"
+    },
+    {
+      "module": "FaltingsOrderedQuotientSpecializedFibre",
+      "resolved_owner": "<checked-workspace>/theta-abel-local/source-only-variants/graph-point-slice01/ordered-quotient-specialized-fibre01/producer05/FaltingsOrderedQuotientSpecializedFibre.olean",
+      "sha256": "c7b30a3f42182d6b5622ec8964d4a3d17e9c0827c5e5542edc835c8554c0a213"
+    },
+    {
+      "module": "FaltingsOrderedRelativeCechBaseNaturality",
+      "resolved_owner": "<checked-workspace>/theta-abel-local/source-only-variants/graph-point-slice01/ordered-relative-cech-comparison01/build/FaltingsOrderedRelativeCechBaseNaturality.olean",
+      "sha256": "e9e65db7ca2549c937b4eeaac3a5811d41715bde7dfb544c6aad0a8ee879fe33"
+    },
+    {
+      "module": "FaltingsOrderedRelativeCechBaseNaturalityAudit",
+      "resolved_owner": "<checked-workspace>/theta-abel-local/source-only-variants/graph-point-slice01/ordered-relative-cech-comparison01/build/FaltingsOrderedRelativeCechBaseNaturalityAudit.olean",
+      "sha256": "6781a8e740f71b6d27dc550a33f4bf563da04935c2db9d2d1c9f7284822fbcba"
+    },
+    {
+      "module": "FaltingsOrderedRelativeCechComparison",
+      "resolved_owner": "<checked-workspace>/theta-abel-local/source-only-variants/graph-point-slice01/ordered-relative-cech-comparison01/build/FaltingsOrderedRelativeCechComparison.olean",
+      "sha256": "e88898af44f041991d791ca1e7fcfd507580d051fdd6a2797814a0af5c35e2e7"
+    },
+    {
+      "module": "FaltingsOrderedRelativeCechComparisonAudit",
+      "resolved_owner": "<checked-workspace>/theta-abel-local/source-only-variants/graph-point-slice01/ordered-relative-cech-comparison01/build/FaltingsOrderedRelativeCechComparisonAudit.olean",
+      "sha256": "7ad8ad44f00426575ee94793ed796044c9f5445af27a9d7089d7c394516ee767"
+    },
+    {
+      "module": "FaltingsOrderedRelativeCechOrderedSpecialization",
+      "resolved_owner": "<checked-workspace>/theta-abel-local/source-only-variants/graph-point-slice01/ordered-relative-cech-comparison01/build/FaltingsOrderedRelativeCechOrderedSpecialization.olean",
+      "sha256": "7c53b3cbd46e0002860f24d3a85489d7d609692d3aa0b290344e3a895e0b6fb9"
+    },
+    {
+      "module": "FaltingsOrderedRelativeCechOrderedSpecializationAudit",
+      "resolved_owner": "<checked-workspace>/theta-abel-local/source-only-variants/graph-point-slice01/ordered-relative-cech-comparison01/build/FaltingsOrderedRelativeCechOrderedSpecializationAudit.olean",
+      "sha256": "6e41107f6cc32d94f4bf2c155a27dcdf90c84b90be378d5e25710ce953365a4a"
+    },
+    {
+      "module": "FaltingsOrderedRelativeRectangleComparison",
+      "resolved_owner": "<checked-workspace>/theta-abel-local/source-only-variants/graph-point-slice01/ordered-relative-rectangle-comparison01/build/FaltingsOrderedRelativeRectangleComparison.olean",
+      "sha256": "d32506d86be81b72d33c78e3a74611edd7b829351de37ebddd45aab502afad19"
+    },
+    {
+      "module": "FaltingsOrderedRelativeRectangleComparisonAudit",
+      "resolved_owner": "<checked-workspace>/theta-abel-local/source-only-variants/graph-point-slice01/ordered-relative-rectangle-comparison01/build/FaltingsOrderedRelativeRectangleComparisonAudit.olean",
+      "sha256": "2c877247cc0d733fbc27e8ee449b57f3e26aa8ab7d6afdabe838512ba85ed9c8"
+    },
+    {
+      "module": "FaltingsOriginalArithmeticPushforwardCut",
+      "resolved_owner": "<checked-workspace>/rr-actual-construction01/geometry-finite-cut/build/FaltingsOriginalArithmeticPushforwardCut.olean",
+      "sha256": "9d9b6708bc378b1204e874cdb4331ea1ec7ef894b55d01162380ad387ad3cd98"
+    },
+    {
+      "module": "FaltingsOriginalArithmeticTorsionFinite",
+      "resolved_owner": "<temporary-check>/faltings-rr-torsion-finite-20261021/FaltingsOriginalArithmeticTorsionFinite.olean",
+      "sha256": "caa6cce2470a8e3aa4ea64692f2fcf419f2b2572d17d9e85550edaed0bfe492d"
+    },
+    {
+      "module": "FaltingsOriginalImageGeneratorCongruence",
+      "resolved_owner": "<checked-workspace>/rr-actual-construction01/image-density01/build/FaltingsOriginalImageGeneratorCongruence.olean",
+      "sha256": "fc990e3a775b112d952651b749c706917e2de2f64f1f6b09111e126f1837ffe8"
+    },
+    {
+      "module": "FaltingsOriginalImageGenericRows",
+      "resolved_owner": "<temporary-check>/faltings-image-density-20261021/FaltingsOriginalImageGenericRows.olean",
+      "sha256": "740512bebe1c762411e5f2e71d687b21f12f4baef486c3427ded678f72bccf63"
+    },
+    {
+      "module": "FaltingsOriginalImageNormDensity",
+      "resolved_owner": "<checked-workspace>/rr-actual-construction01/image-density01/build/FaltingsOriginalImageNormDensity.olean",
+      "sha256": "8ead5a4c63a18bf3f1ca5fdfef0ac9c7a8c3976b598abff5506e43a58b31cfc7"
+    },
+    {
+      "module": "FaltingsOriginalImageProofTypes",
+      "resolved_owner": "<checked-workspace>/rr-actual-construction01/image-density01/build/FaltingsOriginalImageProofTypes.olean",
+      "sha256": "b083d62ee1c10df917680d12179c7403afb28f1d84305857eda0ecb112d6fe3f"
+    },
+    {
+      "module": "FaltingsOriginalMiddleConcatVolume",
+      "resolved_owner": "<temporary-check>/faltings-image-concat-20261021/FaltingsOriginalMiddleConcatVolume.olean",
+      "sha256": "7058914d0e653a7410e68afe1f2e37696ca079de892002e28e2c7c9d5f43c325"
+    },
+    {
+      "module": "FaltingsOriginalPullbackUnitNaturality",
+      "resolved_owner": "<checked-workspace>/theta-abel-local/source-only-variants/graph-point-slice01/point-transition-evaluation01/original-unit-module-qualification01/qualified-build/FaltingsOriginalPullbackUnitNaturality.olean",
+      "sha256": "bd9de355995b65032fe962daa16db04824f7dc780ca7129a3ecf20bc8829212b"
+    },
+    {
+      "module": "FaltingsOriginalQuotientProjectiveCut",
+      "resolved_owner": "<checked-workspace>/rr-actual-construction01/geometry-finite-cut/build/FaltingsOriginalQuotientProjectiveCut.olean",
+      "sha256": "977b70132521c38c9171a80b88d0f1e8c1219ba988b3d3169bf7ee2c8edd2646"
+    },
+    {
+      "module": "FaltingsRRActualH0TorsionDirect",
+      "resolved_owner": "<temporary-check>/faltings-vertical-row-cut-20261021/build/FaltingsRRActualH0TorsionDirect.olean",
+      "sha256": "0059d2d6a3303e96edde77832d7eb210daf1b0475d754b85f6b005b03e60ac8e"
+    },
+    {
+      "module": "FaltingsRRActualPrimeInverseEvaluation",
+      "resolved_owner": "<temporary-check>/faltings-vertical-row-cut-20261021/build/FaltingsRRActualPrimeInverseEvaluation.olean",
+      "sha256": "ce30bc8d3354d2151f3da0fb53c53ce0105cf2a604a51d7da9536ae9a62f2276"
+    },
+    {
+      "module": "FaltingsRRActualSignedDivisorLines",
+      "resolved_owner": "<temporary-check>/faltings-actual-degree-cut-20261021/build/FaltingsRRActualSignedDivisorLines.olean",
+      "sha256": "ca66f5f88e91d82dccfd13e23f5cf5cbce19e14c06614e9e1f55df69dced24c8"
+    },
+    {
+      "module": "FaltingsRRActualVerticalComplexUnit",
+      "resolved_owner": "<temporary-check>/faltings-actual-degree-cut-20261021/build/FaltingsRRActualVerticalComplexUnit.olean",
+      "sha256": "b2cb9eb6e84a2ffb8ed0eba4d1d6038d2cabdc7468c35d39a3230abf6b64f434"
+    },
+    {
+      "module": "FaltingsRRActualVerticalSignedFactors",
+      "resolved_owner": "<temporary-check>/faltings-actual-degree-cut-20261021/build/FaltingsRRActualVerticalSignedFactors.olean",
+      "sha256": "835b938a108f2c3c354b773977e0a1593d6884a42bba88bb423c67f6a2be73a9"
+    },
+    {
+      "module": "FaltingsRRAddedEquationBoundaryClassDef",
+      "resolved_owner": "<temporary-check>/faltings-vertical-row-cut-20261021/build/FaltingsRRAddedEquationBoundaryClassDef.olean",
+      "sha256": "4c06e3952cb3e51d87bf65b04dfdd00684c0b7e9cf50a05e5220f8e083276f98"
+    },
+    {
+      "module": "FaltingsRRAddedEquationCartierClass",
+      "resolved_owner": "<temporary-check>/faltings-vertical-row-cut-20261021/build/FaltingsRRAddedEquationCartierClass.olean",
+      "sha256": "de586afd80b29e6c4e42f26e000e5b64b7b291bd33c276934bb747f92deea9dc"
+    },
+    {
+      "module": "FaltingsRRAddedEquationCartierRow",
+      "resolved_owner": "<temporary-check>/faltings-vertical-row-cut-20261021/build/FaltingsRRAddedEquationCartierRow.olean",
+      "sha256": "e5a172636b718e52bf02b39de276334738cec43ebbd4ca1744b4779f60b89cf7"
+    },
+    {
+      "module": "FaltingsRRAddedEquationCartierRowMap",
+      "resolved_owner": "<temporary-check>/faltings-vertical-row-cut-20261021/build/FaltingsRRAddedEquationCartierRowMap.olean",
+      "sha256": "710f939191910c331017711ee691755f17bddcc86939b6cbcc577187a239f0e6"
+    },
+    {
+      "module": "FaltingsRRAddedEquationNaturality",
+      "resolved_owner": "<temporary-check>/faltings-vertical-row-cut-20261021/build/FaltingsRRAddedEquationNaturality.olean",
+      "sha256": "dfccaa7ee0da946866e5fe904d8baf62b22e93234b0175a5a58f07602f348aca"
+    },
+    {
+      "module": "FaltingsRRAddedEquationProjection",
+      "resolved_owner": "<temporary-check>/faltings-vertical-row-cut-20261021/build/FaltingsRRAddedEquationProjection.olean",
+      "sha256": "7b7c87413241d970cfb6040116258bc393cc934ed273687fa53d783ee58dd905"
+    },
+    {
+      "module": "FaltingsRRAddedEquationResolutionRowMap",
+      "resolved_owner": "<temporary-check>/faltings-vertical-row-cut-20261021/build/FaltingsRRAddedEquationResolutionRowMap.olean",
+      "sha256": "5e533943ce4e9cd2c73bd3288058a414d38dd88500ea0d69f80dbc199ace5777"
+    },
+    {
+      "module": "FaltingsRRAddedEquationTopCochain",
+      "resolved_owner": "<temporary-check>/faltings-vertical-row-cut-20261021/build/FaltingsRRAddedEquationTopCochain.olean",
+      "sha256": "ec0faa5811432c089a0c4e494e450b00289cb204a25a434985096c1821d45e82"
+    },
+    {
+      "module": "FaltingsRRAddedEquationTopExtBoundary",
+      "resolved_owner": "<temporary-check>/faltings-vertical-row-cut-20261021/build/FaltingsRRAddedEquationTopExtBoundary.olean",
+      "sha256": "0c3982a840f8a6d5445a3c7720c0504629be845f476141cfa2ca9eb68ebf6b42"
+    },
+    {
+      "module": "FaltingsRRAddedEquationTopSyzygy",
+      "resolved_owner": "<temporary-check>/faltings-vertical-row-cut-20261021/build/FaltingsRRAddedEquationTopSyzygy.olean",
+      "sha256": "462b87e5216e589e30d8288433b31e58222ccccc2cb075eecbaf537757f98af2"
+    },
+    {
+      "module": "FaltingsRRAddedEquationZeroExtBoundary",
+      "resolved_owner": "<temporary-check>/faltings-vertical-row-cut-20261021/build/FaltingsRRAddedEquationZeroExtBoundary.olean",
+      "sha256": "a45c0e647f02d27583b9c5b41f2a33856cd1d794936fdd5c323a7d6cfe86a077"
+    },
+    {
+      "module": "FaltingsRRCanonicalBoundarySummands",
+      "resolved_owner": "<temporary-check>/faltings-vertical-row-cut-20261021/build/FaltingsRRCanonicalBoundarySummands.olean",
+      "sha256": "a3cca3baf1034e169225319914e09a95151c3586dec902df8c6bdeff74065454"
+    },
+    {
+      "module": "FaltingsRRCanonicalDualInsertionRow",
+      "resolved_owner": "<temporary-check>/faltings-vertical-row-cut-20261021/build/FaltingsRRCanonicalDualInsertionRow.olean",
+      "sha256": "6e943ac9c31a036487fa9b44651cd3f861362142ba108177a3c12b384f6b69ff"
+    },
+    {
+      "module": "FaltingsRRCanonicalProductContraction",
+      "resolved_owner": "<temporary-check>/faltings-vertical-row-cut-20261021/build/FaltingsRRCanonicalProductContraction.olean",
+      "sha256": "7c9f577c0f008b292f8d121ba6aa9b24de3779af3ae08f093b65f242893b2f5e"
+    },
+    {
+      "module": "FaltingsRRCanonicalSupportedBoundary",
+      "resolved_owner": "<temporary-check>/faltings-vertical-row-cut-20261021/build/FaltingsRRCanonicalSupportedBoundary.olean",
+      "sha256": "e7fa5f30bc174e92ed3c81cce1f3389f584a7397916adc3fe9d7bd2181ef543e"
+    },
+    {
+      "module": "FaltingsRRCanonicalUnitBoundary",
+      "resolved_owner": "<temporary-check>/faltings-vertical-row-cut-20261021/build/FaltingsRRCanonicalUnitBoundary.olean",
+      "sha256": "3921b3b9c0d0fc974b7053301a785dc9c6fee682aecdb0adf3bf92a9ff440689"
+    },
+    {
+      "module": "FaltingsRRCanonicalUnitBoundaryAudit",
+      "resolved_owner": "<temporary-check>/faltings-vertical-row-cut-20261021/build/FaltingsRRCanonicalUnitBoundaryAudit.olean",
+      "sha256": "386ca8da6170d26cebff184cb618a61c407fb55c9a6b3059d04f5d4517d30d7c"
+    },
+    {
+      "module": "FaltingsRRCechCohomologyCompatibility",
+      "resolved_owner": "<checked-workspace>/rr-actual-construction01/basechange-donors/compat-build/FaltingsRRCechCohomologyCompatibility.olean",
+      "sha256": "b86590acc99e41a993611553639648dd5cb8a841c34ade7fb27fb3aee1c61e12"
+    },
+    {
+      "module": "FaltingsRRFullCechCohomologyCompatibility",
+      "resolved_owner": "<checked-workspace>/rr-actual-construction01/basechange-donors/compat-build/FaltingsRRFullCechCohomologyCompatibility.olean",
+      "sha256": "67f609a95d98168a2462879022f8a107352832d0cb8311d3e04be7d7f0cf4080"
+    },
+    {
+      "module": "FaltingsRRInverseIdealArrow",
+      "resolved_owner": "<temporary-check>/faltings-vertical-row-cut-20261021/build/FaltingsRRInverseIdealArrow.olean",
+      "sha256": "34ccd1991b85a889f7f223a24c746b827ac1a75e0fc6822eda535da32f083c2f"
+    },
+    {
+      "module": "FaltingsRRInverseIdealIso",
+      "resolved_owner": "<temporary-check>/faltings-vertical-row-cut-20261021/build/FaltingsRRInverseIdealIso.olean",
+      "sha256": "c514a9c4f25c8851a72bdf6be33c7df45005b0bb92d2c6e0d6e195b4fa74b64d"
+    },
+    {
+      "module": "FaltingsRRInverseIdealKernel",
+      "resolved_owner": "<temporary-check>/faltings-vertical-row-cut-20261021/build/FaltingsRRInverseIdealKernel.olean",
+      "sha256": "360ddbdaf903e4078eca96cb9e232940b594f51236050a4669e6f0d3a901b2eb"
+    },
+    {
+      "module": "FaltingsRRLineInverseEvaluationSection",
+      "resolved_owner": "<temporary-check>/faltings-vertical-row-cut-20261021/build/FaltingsRRLineInverseEvaluationSection.olean",
+      "sha256": "85937948a588416010bf8003ab7500fc18bcca000579f68281d8622c6ba7779a"
+    },
+    {
+      "module": "FaltingsRROriginalCechNaturality",
+      "resolved_owner": "<checked-workspace>/rr-actual-construction01/basechange-naturality/build/FaltingsRROriginalCechNaturality.olean",
+      "sha256": "ec9869e85eaf2890872117e7306680aeca6c8b4cf55ee5fbb04781ff6856dae6"
+    },
+    {
+      "module": "FaltingsRRPointEquationCofactors",
+      "resolved_owner": "<temporary-check>/faltings-vertical-row-cut-20261021/build/FaltingsRRPointEquationCofactors.olean",
+      "sha256": "c2bd13731cda86574b016ad94de44c19571bfd0dd4928a4dad1c89672266cd30"
+    },
+    {
+      "module": "FaltingsRRPointLaurentComponents",
+      "resolved_owner": "<temporary-check>/faltings-vertical-row-cut-20261021/build/FaltingsRRPointLaurentComponents.olean",
+      "sha256": "c61b71eb0f617bbd41174d2409ced129f7d9480768a3ae23027ffc0041d836c6"
+    },
+    {
+      "module": "FaltingsRRSectionRestrictionCompatibility",
+      "resolved_owner": "<checked-workspace>/rr-actual-construction01/basechange-donors/compat-build/FaltingsRRSectionRestrictionCompatibility.olean",
+      "sha256": "9d4f0044a0649be89433a70b5e17e8968ff0ae3db41a3acf31efda97dbb4d46b"
+    },
+    {
+      "module": "FaltingsRRSheafCechComplexCompatibility",
+      "resolved_owner": "<checked-workspace>/rr-actual-construction01/basechange-donors/compat-build/FaltingsRRSheafCechComplexCompatibility.olean",
+      "sha256": "90cde52595c9b197b301e283641b47bb6661a58f168a7d1d3600030c7dcf4e8c"
+    },
+    {
+      "module": "FaltingsRRSupportedProductBoundary",
+      "resolved_owner": "<temporary-check>/faltings-vertical-row-cut-20261021/build/FaltingsRRSupportedProductBoundary.olean",
+      "sha256": "72ed25941dbf242913673e34d3bc38b3ae39b0344b8fb0242e1f57eaf1847b05"
+    },
+    {
+      "module": "FaltingsRRSystemComplexMapCompatibility",
+      "resolved_owner": "<checked-workspace>/rr-actual-construction01/basechange-donors/compat-build/FaltingsRRSystemComplexMapCompatibility.olean",
+      "sha256": "84ffe909a37e873d8939d96757d8b2a0b7153801a17c9020dcfdff430e17f612"
+    },
+    {
+      "module": "FaltingsRRVerticalActualMixedIndices",
+      "resolved_owner": "<temporary-check>/faltings-vertical-row-cut-20261021/build/FaltingsRRVerticalActualMixedIndices.olean",
+      "sha256": "3dfd6e603ccfd0347dcde283b217e15eac792f8f1ff8123fc493a5bd75cbbb29"
+    },
+    {
+      "module": "FaltingsRRVerticalCardLog",
+      "resolved_owner": "<temporary-check>/faltings-vertical-row-cut-20261021/build/FaltingsRRVerticalCardLog.olean",
+      "sha256": "0546654d4a84addc554265fc8863fdf4405991a7a7f8ac70d320e15afa9e7334"
+    },
+    {
+      "module": "FaltingsRRVerticalCoherentCovolumes",
+      "resolved_owner": "<temporary-check>/faltings-vertical-row-cut-20261021/build/FaltingsRRVerticalCoherentCovolumes.olean",
+      "sha256": "9e75160ed709a4d2d37af95729d06e2a397c3e130570bd328b3bf722f52c6550"
+    },
+    {
+      "module": "FaltingsRRVerticalFiniteIndex",
+      "resolved_owner": "<temporary-check>/faltings-vertical-row-cut-20261021/build/FaltingsRRVerticalFiniteIndex.olean",
+      "sha256": "b05130a104f66f350001a5c51170fbe522f6e97b21068045129e7726dae3ce63"
+    },
+    {
+      "module": "FaltingsRRVerticalFixedInverseCoordinates",
+      "resolved_owner": "<temporary-check>/faltings-vertical-row-cut-20261021/build/FaltingsRRVerticalFixedInverseCoordinates.olean",
+      "sha256": "79cd439addbb79dfec4f8fc935934134eac77322534fe64cb2ab9dc119293355"
+    },
+    {
+      "module": "FaltingsRRVerticalGenericMapReadback",
+      "resolved_owner": "<temporary-check>/faltings-vertical-row-cut-20261021/build/FaltingsRRVerticalGenericMapReadback.olean",
+      "sha256": "fd9fca73988d982f03f5d2097e012c455110801cc84a1b899de306a2ef94fb7b"
+    },
+    {
+      "module": "FaltingsRRVerticalGenericOriginalIso",
+      "resolved_owner": "<temporary-check>/faltings-vertical-row-cut-20261021/build/FaltingsRRVerticalGenericOriginalIso.olean",
+      "sha256": "b45f9c2fc0a5f7ad5e4ee24b4b72037d1f9918a5c22c77271c88d877390cca98"
+    },
+    {
+      "module": "FaltingsRRVerticalH1CoherentImage",
+      "resolved_owner": "<temporary-check>/faltings-vertical-row-cut-20261021/build/FaltingsRRVerticalH1CoherentImage.olean",
+      "sha256": "5ddb09e6395fa59465bc96eb7059749cbce1740d78d8ec84c1bb7b96d57d7133"
+    },
+    {
+      "module": "FaltingsRRVerticalH1CoherentImageAudit",
+      "resolved_owner": "<temporary-check>/faltings-vertical-row-cut-20261021/build/FaltingsRRVerticalH1CoherentImageAudit.olean",
+      "sha256": "c0145faa397fd20b2f77b65fa1f7389e2d4ac523c5d8895da93d8eebd615a0bd"
+    },
+    {
+      "module": "FaltingsRRVerticalIdealInclusionReceiver",
+      "resolved_owner": "<temporary-check>/faltings-vertical-row-cut-20261021/build/FaltingsRRVerticalIdealInclusionReceiver.olean",
+      "sha256": "d08f413fa2dc2dbb0287b8fc0da2177a7863d71ad4047ca332eda2cd43870db3"
+    },
+    {
+      "module": "FaltingsRRVerticalLiteralRowAxiomAudit",
+      "resolved_owner": "<temporary-check>/faltings-vertical-row-cut-20261021/build/FaltingsRRVerticalLiteralRowAxiomAudit.olean",
+      "sha256": "d8e1de3324c4473bd184fec7e0e7c8fe9804653922ffe507507327368b49bb52"
+    },
+    {
+      "module": "FaltingsRRVerticalLiteralRowFirstApplication",
+      "resolved_owner": "<temporary-check>/faltings-vertical-row-cut-20261021/build/FaltingsRRVerticalLiteralRowFirstApplication.olean",
+      "sha256": "f3af74702f596f3195b25fabc85588336b3bdd5b7348f2ddcfd75696085a04fe"
+    },
+    {
+      "module": "FaltingsRRVerticalLiteralRowWithAmplitude",
+      "resolved_owner": "<temporary-check>/faltings-vertical-row-cut-20261021/build/FaltingsRRVerticalLiteralRowWithAmplitude.olean",
+      "sha256": "bfcfa3df9cbf8ee55a886e94d2d3afeec1371553a007f04c6c52dee45c4fa6b4"
+    },
+    {
+      "module": "FaltingsRRVerticalNativeCancellationCoordinates",
+      "resolved_owner": "<temporary-check>/faltings-vertical-row-cut-20261021/build/FaltingsRRVerticalNativeCancellationCoordinates.olean",
+      "sha256": "60bcd7e519e12a2849e79d87e6b0d31518bc3ea0349ac7d44f3ae32611b66723"
+    },
+    {
+      "module": "FaltingsRRVerticalNativeFixedIdeal",
+      "resolved_owner": "<temporary-check>/faltings-vertical-row-cut-20261021/build/FaltingsRRVerticalNativeFixedIdeal.olean",
+      "sha256": "4f911be537488ad994833e681a68ebcfd42ce931f252db281d2b8cee4d90bf4e"
+    },
+    {
+      "module": "FaltingsRRVerticalNativeFixedIdealInclusion",
+      "resolved_owner": "<temporary-check>/faltings-vertical-row-cut-20261021/build/FaltingsRRVerticalNativeFixedIdealInclusion.olean",
+      "sha256": "96592d89e90edea69f932d22891b7a0b24aa1de94f15aaee9c42770af98a74a7"
+    },
+    {
+      "module": "FaltingsRRVerticalNativeFixedIdealPrefix",
+      "resolved_owner": "<temporary-check>/faltings-vertical-row-cut-20261021/build/FaltingsRRVerticalNativeFixedIdealPrefix.olean",
+      "sha256": "f7a245915b93d9595c5fa6dd6325f69d911991bbcb80c743727857a4f817a824"
+    },
+    {
+      "module": "FaltingsRRVerticalNativeGeneratorEvaluation",
+      "resolved_owner": "<temporary-check>/faltings-vertical-row-cut-20261021/build/FaltingsRRVerticalNativeGeneratorEvaluation.olean",
+      "sha256": "796067c4d03bac5821899565dfe8bc35a259d9794b81c6bec9c949a6e6dba666"
+    },
+    {
+      "module": "FaltingsRRVerticalNativeIdealInferred",
+      "resolved_owner": "<temporary-check>/faltings-vertical-row-cut-20261021/build/FaltingsRRVerticalNativeIdealInferred.olean",
+      "sha256": "c0911117ddb639c2f665f26db563282d52c945bcf4a141e36b9a271c47500913"
+    },
+    {
+      "module": "FaltingsRRVerticalNativeInverseCoordinates",
+      "resolved_owner": "<temporary-check>/faltings-vertical-row-cut-20261021/build/FaltingsRRVerticalNativeInverseCoordinates.olean",
+      "sha256": "18e12c335458eedee82151ec9fc9e22984057d905331db0d1b36c4d9b5152ce0"
+    },
+    {
+      "module": "FaltingsRRVerticalNativeInverseEvaluationOnly",
+      "resolved_owner": "<temporary-check>/faltings-vertical-row-cut-20261021/build/FaltingsRRVerticalNativeInverseEvaluationOnly.olean",
+      "sha256": "7d033ef5fb2bacc4cd85ce6ee5386dadef274f2e852f03e7c0ad119440b76c18"
+    },
+    {
+      "module": "FaltingsRRVerticalNativeInverseIso",
+      "resolved_owner": "<temporary-check>/faltings-vertical-row-cut-20261021/build/FaltingsRRVerticalNativeInverseIso.olean",
+      "sha256": "c7003084dbaa3910493a58860a33e993678e44944c724ae7a8d5c850714d5d2d"
+    },
+    {
+      "module": "FaltingsRRVerticalNativeInverseMapIso",
+      "resolved_owner": "<temporary-check>/faltings-vertical-row-cut-20261021/build/FaltingsRRVerticalNativeInverseMapIso.olean",
+      "sha256": "5608db7c61e9919b4ecc935412af61e3cacf4a99d59e48dc6eb90ab4f44fc4d8"
+    },
+    {
+      "module": "FaltingsRRVerticalNativeInversePairing",
+      "resolved_owner": "<temporary-check>/faltings-vertical-row-cut-20261021/build/FaltingsRRVerticalNativeInversePairing.olean",
+      "sha256": "3617949bf22e6618458119c0102f3b74b973dd46b54af9c3f6f6affdc4ccf034"
+    },
+    {
+      "module": "FaltingsRRVerticalNativeOriginalRowFrame",
+      "resolved_owner": "<temporary-check>/faltings-vertical-row-cut-20261021/build/FaltingsRRVerticalNativeOriginalRowFrame.olean",
+      "sha256": "2ca698e809b381e98061169f50b9cf582501a392b2c49dc997c0902b22726b77"
+    },
+    {
+      "module": "FaltingsRRVerticalNativePositiveTwistIso",
+      "resolved_owner": "<temporary-check>/faltings-vertical-row-cut-20261021/build/FaltingsRRVerticalNativePositiveTwistIso.olean",
+      "sha256": "bf5a0eceb76de3c7e350f2cf4640fd148e75d609d377a88981fc54cefeb68e44"
+    },
+    {
+      "module": "FaltingsRRVerticalNativeSameFrameInverse",
+      "resolved_owner": "<temporary-check>/faltings-vertical-row-cut-20261021/build/FaltingsRRVerticalNativeSameFrameInverse.olean",
+      "sha256": "b8f31bcd172a4db0eeca7f6e28bd37ddfb40071ebd411e49fb22560d10be9048"
+    },
+    {
+      "module": "FaltingsRRVerticalNativeTensorGenerator",
+      "resolved_owner": "<temporary-check>/faltings-vertical-row-cut-20261021/build/FaltingsRRVerticalNativeTensorGenerator.olean",
+      "sha256": "7f5719939bf2cfd94d980dd6931f76a96cd37d9bfff42ec075bd94036c58fb3a"
+    },
+    {
+      "module": "FaltingsRRVerticalOriginalMixedImage",
+      "resolved_owner": "<temporary-check>/faltings-vertical-row-cut-20261021/build/FaltingsRRVerticalOriginalMixedImage.olean",
+      "sha256": "e7e76b7f382cfc9550ef0908c6537a614c3db27f1565f27fbf451d88032c30cf"
+    },
+    {
+      "module": "FaltingsRRVerticalOwnCoordinateCovolume",
+      "resolved_owner": "<temporary-check>/faltings-vertical-row-cut-20261021/build/FaltingsRRVerticalOwnCoordinateCovolume.olean",
+      "sha256": "a097f95900f8faacb751045b28d7fe630c3b8dbb023eafd73643d64c7bb74f38"
+    },
+    {
+      "module": "FaltingsRRVerticalOwnCoordinateCovolumeAudit",
+      "resolved_owner": "<temporary-check>/faltings-vertical-row-cut-20261021/build/FaltingsRRVerticalOwnCoordinateCovolumeAudit.olean",
+      "sha256": "f3799d994605cbc12189d8ebdeaba22ff2c9e511de98d31c1be08ab5a1ba81b1"
+    },
+    {
+      "module": "FaltingsRRVerticalOwnCoordinateMap",
+      "resolved_owner": "<temporary-check>/faltings-vertical-row-cut-20261021/build/FaltingsRRVerticalOwnCoordinateMap.olean",
+      "sha256": "2d3286e019102576368a025298aa92bee663553141213126b9116ab041278087"
+    },
+    {
+      "module": "FaltingsRRVerticalOwnCoordinateMapAudit",
+      "resolved_owner": "<temporary-check>/faltings-vertical-row-cut-20261021/build/FaltingsRRVerticalOwnCoordinateMapAudit.olean",
+      "sha256": "1b9050354d41f787a53627c6221695f1d5d9199186651393fe251336be72fe15"
+    },
+    {
+      "module": "FaltingsRRVerticalOwnIndexHaar",
+      "resolved_owner": "<temporary-check>/faltings-vertical-row-cut-20261021/build/FaltingsRRVerticalOwnIndexHaar.olean",
+      "sha256": "88b5162790b803b299c371706bbfef2520f03e78db93dc515b481ca30bedef65"
+    },
+    {
+      "module": "FaltingsRelativeCechComplexCompatibility",
+      "resolved_owner": "<checked-workspace>/theta-abel-local/source-only-variants/graph-point-slice01/ordered-relative-cech-comparison01/build/FaltingsRelativeCechComplexCompatibility.olean",
+      "sha256": "3e33d3837af794fa7327d143b2e6b55327d5cd10a49d214f7ce4d3f7c8e7ee6c"
+    },
+    {
+      "module": "FaltingsRelativeCechInfrastructureAudit",
+      "resolved_owner": "<checked-workspace>/theta-abel-local/source-only-variants/graph-point-slice01/ordered-relative-cech-comparison01/build/FaltingsRelativeCechInfrastructureAudit.olean",
+      "sha256": "6693f5bc8429f6d8505ea397f55aec6a1679aca6d66d97e21eade6184fb10a18"
+    },
+    {
+      "module": "FaltingsRelativeConcentratedTermsCompatibility",
+      "resolved_owner": "<checked-workspace>/theta-abel-local/source-only-variants/graph-point-slice01/ordered-relative-cech-comparison01/build/FaltingsRelativeConcentratedTermsCompatibility.olean",
+      "sha256": "1787071ed2df62b5c144fe78352b0252c589564e8e742e3601878c6d4f155660"
+    },
+    {
+      "module": "FaltingsRelativeRectangleOpenSys",
+      "resolved_owner": "<checked-workspace>/theta-abel-local/source-only-variants/graph-point-slice01/ordered-relative-cech-comparison01/build/FaltingsRelativeRectangleOpenSys.olean",
+      "sha256": "299ca81ae1f63185fdce9e9af5428a3d16b7235f8365f584ca4a44afd638eb58"
+    },
+    {
+      "module": "FaltingsRiemannRochConstruction",
+      "resolved_owner": "<checked-workspace>/rr-actual-construction01/build/FaltingsRiemannRochConstruction.olean",
+      "sha256": "12af2332cde9b90486f37f98c6b4d5ffa21e29a55d22bb1b545e8957a0d4a603"
+    },
+    {
+      "module": "FaltingsSpecGammaTensor",
+      "resolved_owner": "<checked-workspace>/theta-abel-local/source-only-variants/graph-point-slice01/ordered-determinant-tensor-point-fibre01/build/FaltingsSpecGammaTensor.olean",
+      "sha256": "024d98ff3e60821a6b30936173df16ce74728da60c63c0517ccad8224a6eead7"
+    },
+    {
+      "module": "Init",
+      "resolved_owner": "<checked-workspace>/runtime/lean-4.28.0-linux/lib/lean/Init.olean",
+      "sha256": "9536a81d186ceaf681a93dfedc99d48f4438266389b69538feee86985306d8e2"
+    },
+    {
+      "module": "Lake",
+      "resolved_owner": "<checked-workspace>/runtime/lean-4.28.0-linux/lib/lean/Lake.olean",
+      "sha256": "b7501054ad1f1dacea3dcf38c619f67183046f93701845112008d750b835b231"
+    },
+    {
+      "module": "LakeMain",
+      "resolved_owner": "<checked-workspace>/runtime/lean-4.28.0-linux/lib/lean/LakeMain.olean",
+      "sha256": "126508ba464f31dab4584b221154344a815960bd441da853b9450ea3a9efdf5d"
+    },
+    {
+      "module": "Lean",
+      "resolved_owner": "<checked-workspace>/runtime/lean-4.28.0-linux/lib/lean/Lean.olean",
+      "sha256": "11922eb6b028b8cdbe3c12b0af107e371a39f2431477455e6fd7f4f73cd5a47f"
+    },
+    {
+      "module": "LeanChecker",
+      "resolved_owner": "<checked-workspace>/runtime/lean-4.28.0-linux/lib/lean/LeanChecker.olean",
+      "sha256": "bcbe53c812445df353acdecbd175f74d13caede8265d76ba552ee80a248539f3"
+    },
+    {
+      "module": "LeanSearchClient",
+      "resolved_owner": "<checked-workspace>/runtime/mathlib/.lake/packages/LeanSearchClient/.lake/build/lib/lean/LeanSearchClient.olean",
+      "sha256": "10f13253e226259ab95c7df852a08d3e872641f54d069ee9a7d609b352171000"
+    },
+    {
+      "module": "Leanc",
+      "resolved_owner": "<checked-workspace>/runtime/lean-4.28.0-linux/lib/lean/Leanc.olean",
+      "sha256": "fe62c4c02d236dbc82eed54614a5ab28924fe9298dd4a27c7e9177ed9677ba22"
+    },
+    {
+      "module": "OriginalPointUpPositivity",
+      "resolved_owner": "<temporary-check>/faltings-rr-point-positivity-20261021/OriginalPointUpPositivity.olean",
+      "sha256": "c267b2ddcb8d41519957012a929a6c7aad5b91d41d30bda7fabbbda18cbecbad"
+    },
+    {
+      "module": "Plausible",
+      "resolved_owner": "<checked-workspace>/runtime/mathlib/.lake/packages/plausible/.lake/build/lib/lean/Plausible.olean",
+      "sha256": "368933d377529448721c5a667a2bc12dff99d50b52c777131e1ccd1835be8c97"
+    },
+    {
+      "module": "Qq",
+      "resolved_owner": "<checked-workspace>/runtime/mathlib/.lake/packages/Qq/.lake/build/lib/lean/Qq.olean",
+      "sha256": "c99c83745585b57c96559f60124af6e50e544f4d5e5518ad4632c99119022ef4"
+    },
+    {
+      "module": "Std",
+      "resolved_owner": "<checked-workspace>/runtime/lean-4.28.0-linux/lib/lean/Std.olean",
+      "sha256": "aa9fb7b915e79969d349eff139b8dc4a64d5aa4afd77237178d2a30f4c07a985"
+    }
+  ],
+  "exit_code": 0,
+  "elapsed_seconds": 29.09875424398342,
+  "log": "<temporary-check>/faltings-rr-vertical-k-coordinate-20261021/logs/transported-norm05.log",
+  "named_audits": {
+    "ArithCoh.Faltings.RiemannRochConstruction.originalVerticalHaarPointLambda_inverse_volume": {
+      "found": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    "ArithCoh.Faltings.RiemannRochConstruction.originalVerticalHaarPointLambda_pullback_norm": {
+      "found": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    "ArithCoh.Faltings.RiemannRochConstruction.originalVerticalHaarChi_transported": {
+      "found": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    }
+  },
+  "accepted": true,
+  "source_and_job_unchanged": true,
+  "artifact": "<temporary-check>/faltings-rr-vertical-k-coordinate-20261021/build/RequestProject/Faltings/OriginalVerticalHaarTransportedNorm.olean",
+  "artifact_sha256": "6764ab109016626058a43569632f0afa524b86ae90ef6157ba4dabfc18bf0645",
+  "per_file_output_cap_bytes": 4194304,
+  "max_compiler_seconds": 180,
+  "prerequisite_receipts": [
+    {
+      "path": "<temporary-check>/faltings-rr-vertical-k-coordinate-20261021/logs/map-cut-cache.json",
+      "sha256": "0fb32db5acb488129a010b03f707735573348d549193d5195e64c94bdd92919f",
+      "artifact_sha256": "2f1bc167972e1dbf6295671204a70c20c50082e67bac3d3dfab4ec09ffc6d02c"
+    },
+    {
+      "path": "<temporary-check>/faltings-rr-vertical-k-coordinate-20261021/logs/matrix-coordinate-full.json",
+      "sha256": "05f63ccab95922906ba2cf84fdd0f41a9bc5b4bed1680d0fce9a2d1fc74b224c",
+      "artifact_sha256": "da1623b365f5b647e8fbeb980983b38e4913cc6bbf0a7236e69c1df6298adea2"
+    },
+    {
+      "path": "<temporary-check>/faltings-rr-vertical-k-coordinate-20261021/logs/point-volume-prefix.json",
+      "sha256": "ce9eaee52600c70279983106e21eae21313bd5776409e579081386a5104f8305",
+      "artifact_sha256": "81e151196d1960250bad9dbab635fa2e8ac03c4af8fc53f8b28ec274af891386"
+    },
+    {
+      "path": "<temporary-check>/faltings-rr-vertical-k-coordinate-20261021/logs/point-lambda-volume11.json",
+      "sha256": "e6350b4ec2f90eb26174dd2253747ef21799a792c002f296ef3e022e1dbc8907",
+      "artifact_sha256": "98d1a827f3ebc0c74482345492d2de441c8bab3b6ef82d9cd4e684719a390ccd"
+    }
+  ],
+  "next_gate": "Only original-frame determinant action is checked here, not the native fixed-unit identification."
+}

@@ -1,0 +1,53 @@
+{
+  "module": "RequestProject.PNSerreDuality.LaurentTracePairingContinuation",
+  "source": "<temporary-check>/faltings-canonical-native-euler-replay01-20261021/source-laurent04/RequestProject/PNSerreDuality/LaurentTracePairingContinuation.lean",
+  "source_sha256": "265507fc78d439c33c727701a0e04f8f2387d76ae64f11d461febeb9b7f6904e",
+  "manifest_sha256": "912dce5ad1f132e5a0f6b39913eace203e88afdd4f2f147b95513b2d7451317d",
+  "command": [
+    "/usr/bin/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "177",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M6500",
+    "-DmaxHeartbeats=200000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=5",
+    "-o",
+    "<temporary-check>/faltings-canonical-native-euler-replay01-20261021/build/RequestProject/PNSerreDuality/LaurentTracePairingContinuation.olean",
+    "RequestProject/PNSerreDuality/LaurentTracePairingContinuation.lean"
+  ],
+  "exit_code": 0,
+  "accepted": true,
+  "elapsed_seconds": 4.452,
+  "memory_available_before_bytes": 8214736896,
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-canonical-native-euler-replay01-20261021/build/RequestProject/PNSerreDuality/LaurentTracePairingContinuation.ir",
+      "bytes": 2784,
+      "sha256": "d991c1c7ed5422da2d55d5ce9e670dc95a46bf727552a5dfbd1a54338a0cd332"
+    },
+    {
+      "path": "<temporary-check>/faltings-canonical-native-euler-replay01-20261021/build/RequestProject/PNSerreDuality/LaurentTracePairingContinuation.olean",
+      "bytes": 135568,
+      "sha256": "8df56c893f57a04e1acf326afeda0a24cde772c7d80acf9ebc471b43604bfcc8"
+    },
+    {
+      "path": "<temporary-check>/faltings-canonical-native-euler-replay01-20261021/build/RequestProject/PNSerreDuality/LaurentTracePairingContinuation.olean.private",
+      "bytes": 363424,
+      "sha256": "f75f95ba66fa6a2c8074e93170f8560a8dac2b6a40871b7335dfe957d3ade679"
+    },
+    {
+      "path": "<temporary-check>/faltings-canonical-native-euler-replay01-20261021/build/RequestProject/PNSerreDuality/LaurentTracePairingContinuation.olean.server",
+      "bytes": 12200,
+      "sha256": "5e410d45c34f63804f0101e9b79ed7d21d7bd74209bec74ea41c8538cb37ea0a"
+    }
+  ],
+  "log": "<temporary-check>/faltings-canonical-native-euler-replay01-20261021/logs/laurent02/1_RequestProject_PNSerreDuality_LaurentTracePairingContinuation.log",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "temporary_bytes_before": 7856128,
+  "temporary_bytes_after": 8376320,
+  "stopped_for_cap": false,
+  "finished_utc": "2026-10-22T00:16:17.911739+00:00"
+}

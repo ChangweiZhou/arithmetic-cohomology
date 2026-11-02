@@ -1,0 +1,36 @@
+'_private.FaltingsOriginalReceivingQuotientSection.0.ArithCoh.Faltings.RiemannRochConstruction.diagnosticOriginalCoefficientUnit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'_private.FaltingsOriginalReceivingQuotientSection.0.ArithCoh.Faltings.RiemannRochConstruction.diagnosticOriginalCompUnit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'_private.FaltingsOriginalReceivingQuotientSection.0.ArithCoh.Faltings.RiemannRochConstruction.diagnosticOriginalCompHom' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'_private.FaltingsOriginalReceivingQuotientSection.0.ArithCoh.Faltings.RiemannRochConstruction.originalQuotientUnitCoefficientComponent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'_private.FaltingsOriginalReceivingQuotientSection.0.ArithCoh.Faltings.RiemannRochConstruction.originalQuotientUnitPushforwardComponent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'_private.FaltingsOriginalReceivingQuotientSection.0.ArithCoh.Faltings.RiemannRochConstruction.originalQuotientUnitPullbackComponent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'_private.FaltingsOriginalReceivingQuotientSection.0.ArithCoh.Faltings.RiemannRochConstruction.originalQuotientUnitInferred' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ArithCoh.Faltings.RiemannRochConstruction.originalQuotientUnitInferred {K : Type} [Field K] [NumberField K]
+  (C : ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ) (Q : C.X.Modules) (s : ↑Γ(Q, ⊤)) :
+  (globalSectionsEquiv (complexFibreDirectIso C σ).hom (complexLine C σ Q))
+      ((ConcreteCategory.hom
+          (Scheme.Modules.Hom.app (ArithCoh.Faltings.RiemannRochConstruction.arithmeticDirectOriginalCoefficient✝ C σ Q)
+            ⊤))
+        ((ConcreteCategory.hom
+            (Scheme.Modules.Hom.app
+              ((Scheme.Modules.pullbackPushforwardAdjunction (pullback.fst C.f (complexArithmeticBaseMap K σ))).unit.app
+                Q)
+              ⊤))
+          s)) =
+    (ConcreteCategory.hom
+        (Scheme.Modules.Hom.app ((Scheme.Modules.pullbackPushforwardAdjunction (complexFibreι C σ)).unit.app Q) ⊤))
+      s

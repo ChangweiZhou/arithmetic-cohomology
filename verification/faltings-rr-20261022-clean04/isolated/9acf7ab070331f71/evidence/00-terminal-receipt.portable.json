@@ -1,0 +1,73 @@
+{
+  "module": "RequestProject.ClosedImmersion.ProjectivePushforward",
+  "source": "<temporary-check>/faltings-whole-rr-source-bindings11-20261022/source/RequestProject/ClosedImmersion/ProjectivePushforward.lean",
+  "source_sha256": "9acf7ab070331f71c9b493c2ea124450ed08ef054e96d9931e0812f8981b33dc",
+  "source_root": "<temporary-check>/faltings-whole-rr-source-bindings11-20261022/source",
+  "environment": "<temporary-check>/faltings-whole-rr-source-bindings11-20261022/environment.json",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/ClosedImmersion/ProjectivePushforward.olean",
+  "imports": [
+    {
+      "module": "RequestProject.ClosedImmersion.GlobalCoherence",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/ClosedImmersion/GlobalCoherence.olean",
+      "sha256": "7a63f80c0e31c22ef61c54228fbf4bfde7ef975a540e23017c1cc446aeb49e7e"
+    },
+    {
+      "module": "RequestProject.ClosedImmersion.ProjectiveChartModules",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/ClosedImmersion/ProjectiveChartModules.olean",
+      "sha256": "c6f38a8f171838d594d659525d9b9f97b6eadd103e758c9c6aa0d43d7a456726"
+    },
+    {
+      "module": "RequestProject.ClosedImmersion.DerivedTransport",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/ClosedImmersion/DerivedTransport.olean",
+      "sha256": "f4464b39a43d98dd7675ee1cebf18f54df6f38fe08f3cecc8d1afafa77d687bb"
+    },
+    {
+      "module": "RequestProject.ClosedImmersion.FiniteLineBundleAtlas",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/ClosedImmersion/FiniteLineBundleAtlas.olean",
+      "sha256": "f7c43baea4c0580132f26cf33c7466044896b71c778075949968bc8265a487c0"
+    }
+  ],
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualFaltingsRiemannRoch",
+  "reason": "Necessary source in fixed endpoint closure: FaltingsRRActualFinalAssembly03 -> FaltingsRRHorizontalQuadraticHead -> FaltingsRRHorizontalCanonicalRestrictionIntersection -> FaltingsRRHorizontalFixedWordRestrictionDegree -> FaltingsRRHorizontalPrimeRestrictionDegree -> FaltingsRRHorizontalSectionGreen -> FaltingsRRHorizontalSectionDeterminant -> FaltingsRRHorizontalSectionCokernel -> RequestProject.DRR.Divisor.NormLineTensor -> RequestProject.ClosedImmersion.ProjectivePushforward",
+  "selection_manifest": "<temporary-check>/faltings-whole-rr-source-bindings11-20261022/REQUIRED_SOURCE_OWNER_SELECTION.json",
+  "selection_sha256": "7259d7bd12e2201a01e501d2f1d33061212e0920b7b7a16453fbba20fa30fa4d",
+  "command": [
+    "/usr/bin/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M6500",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=1",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/ClosedImmersion/ProjectivePushforward.olean",
+    "RequestProject/ClosedImmersion/ProjectivePushforward.lean"
+  ],
+  "status": "ACCEPTED_SOURCE",
+  "started_utc": "2026-10-22T13:12:40.037348+00:00",
+  "environment_sha256": "1e9d107e2fe795e0d03c2e87fa773568211b59b635c51da5e5ffc1d4150a8d4b",
+  "exit_code": 0,
+  "elapsed_seconds": 8.177,
+  "finished_utc": "2026-10-22T13:12:48.214868+00:00",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/ClosedImmersion/ProjectivePushforward.olean.private",
+      "sha256": "2833419166f861fe454d681eefda64afda555f05fcc4cb3c263272ae00e531c1",
+      "bytes": 50496
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/ClosedImmersion/ProjectivePushforward.olean.server",
+      "sha256": "3cf0c65456f2c120e405906595bbdd2c7e943cc48ade1feb342fa8555a18c2dd",
+      "bytes": 6696
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/ClosedImmersion/ProjectivePushforward.olean",
+      "sha256": "6807cf9f73af872c25c92e4ce614b8d36d8a23e2fb0c8b13c970e0f87e383811",
+      "bytes": 137680
+    }
+  ]
+}

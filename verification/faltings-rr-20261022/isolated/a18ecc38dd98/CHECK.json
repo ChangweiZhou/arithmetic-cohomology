@@ -1,0 +1,85 @@
+{
+  "schema": "exact_whole_source_checked_unit_v3",
+  "module": "FaltingsRRActualSignedFoldCohomology",
+  "source_path": "verification/faltings-rr-20261022/isolated/a18ecc38dd98/FaltingsRRActualSignedFoldCohomology.lean",
+  "source_sha256": "a18ecc38dd98e6e96c1f821ff77062f19993710f9b6eb2a62a22267b5ce10f12",
+  "source_bytes": 4971,
+  "source_bytes_unchanged": true,
+  "historical_source_comments_preserved": true,
+  "historical_compilation_comment_resolution": "Comments saying SOURCE ONLY, UNCOMPILED or not yet checked are preserved. For compilation status, the later exact whole-source exit-zero receipt supersedes them. Mathematical scope limitations in comments remain valid.",
+  "validation": "Whole exact source compiled successfully in recorded Lean4.28 import view. Named audits are limited to declarations actually printed; donor units without a named audit are identified below.",
+  "not_claimed": [
+    "joint build of isolated snapshots",
+    "finished geometric horizontal/vertical/infinite increment",
+    "final arithmetic Riemann-Roch theorem"
+  ],
+  "source_token_scan": "No sorry/admit/custom axiom declaration outside comments and strings.",
+  "checks": [
+    {
+      "receipt": "verification/faltings-rr-20261022/isolated/a18ecc38dd98/evidence/00-receipt.json",
+      "original_receipt_sha256": "d7d0f7168bfdb9109ffea47985ad46fddee6dc6ce61fb7aec1f955852b537916",
+      "exit_code": 0,
+      "receipt_source_sha256": "a18ecc38dd98e6e96c1f821ff77062f19993710f9b6eb2a62a22267b5ce10f12",
+      "compiler_log": "verification/faltings-rr-20261022/isolated/a18ecc38dd98/evidence/00-compiler.log",
+      "original_log_sha256": "6d5da056adb735578ac5517098ed5e1061be0e02a23f1d3188c49bfd1a5fcd2f",
+      "compilation_role": "primary_unit_whole_source",
+      "compiled_source_path": "verification/faltings-rr-20261022/isolated/a18ecc38dd98/FaltingsRRActualSignedFoldCohomology.lean",
+      "compiled_source_hash_matches_receipt": true,
+      "comparison_rule": "Receipt SHA256 is compared to the exact compiled source named here, not to a different imported primary unit."
+    }
+  ],
+  "audit_sources": [],
+  "provenance": {
+    "module": "FaltingsRRActualSignedFoldCohomology",
+    "source_sha256": "a18ecc38dd98e6e96c1f821ff77062f19993710f9b6eb2a62a22267b5ce10f12",
+    "receipt_sha256": "d7d0f7168bfdb9109ffea47985ad46fddee6dc6ce61fb7aec1f955852b537916",
+    "log_sha256": "6d5da056adb735578ac5517098ed5e1061be0e02a23f1d3188c49bfd1a5fcd2f",
+    "exit_code": 0,
+    "started_utc": "2026-10-21T16:46:40Z",
+    "ended_utc": "2026-10-21T16:47:00.591051+00:00",
+    "seconds": null,
+    "named_audits": [
+      {
+        "declaration": "_private.FaltingsRRActualSignedFoldCohomology.0.ArithCoh.Faltings.RiemannRochConstruction.actualRRNegativeOrderedH_inclusion",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "_private.FaltingsRRActualSignedFoldCohomology.0.ArithCoh.Faltings.RiemannRochConstruction.actualRRPositiveOrderedH_inclusion",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    ],
+    "kind": "mathematical application",
+    "whole_source_verified": true,
+    "absent_final338": true,
+    "absent_original_ideal_inventory10": true,
+    "artifact_publication": false,
+    "job": "<temporary-check>/faltings-actual-degree-cut-20261021/fold-cohomology-consumer-job02.json",
+    "job_sha256": "5a5bf981e86cfc4515dc6467b9f2195be84e6881faa9dd65f80661fbaacc470f"
+  },
+  "source_inventory_sha256": "074f827e604619719d99364ba6512bb1cbc44c6937a1ec697dd247097359fc62",
+  "historical_owner_exception": "The complete BaseChange source with SHA2562f12c7f5f409bfd83b9f1f12a7314e6d586ee374b414b0a31e886e2a3655de4a remains unrecovered. Its cached artifact is recorded only as a check dependency and is not uploaded or replaced. This and same-name compatibility owners prevent a joint-build claim.",
+  "execution_record_interpretation": {
+    "frozen_job_role": "Immutable pre-execution command/import specification. A stored status such as PREPARED_NOT_RUN describes preparation, not the later compiler result. The job is preserved to validate the terminal receipt job hash.",
+    "terminal_receipt_role": "The source-matched exit-zero terminal receipt and compiler log below establish the subsequent completed execution. No unrun source is admitted by a preparation record.",
+    "completed_executions": [
+      {
+        "terminal_receipt": "verification/faltings-rr-20261022/isolated/a18ecc38dd98/evidence/00-receipt.json",
+        "exit_code": 0,
+        "source_sha256": "a18ecc38dd98e6e96c1f821ff77062f19993710f9b6eb2a62a22267b5ce10f12",
+        "started_utc": "2026-10-21T16:46:40Z",
+        "ended_utc": "2026-10-21T16:47:00.591051+00:00",
+        "record_role": "Actual completed compiler execution, authoritative for acceptance of this exact source.",
+        "terminal_receipt_job_sha256": "5a5bf981e86cfc4515dc6467b9f2195be84e6881faa9dd65f80661fbaacc470f",
+        "matches_frozen_job_sha256": true
+      }
+    ]
+  }
+}

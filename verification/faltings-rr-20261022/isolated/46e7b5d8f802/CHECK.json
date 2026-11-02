@@ -1,0 +1,85 @@
+{
+  "schema": "exact_whole_source_checked_unit_v3",
+  "module": "FaltingsActualNativeInfinityHaar",
+  "source_path": "verification/faltings-rr-20261022/isolated/46e7b5d8f802/FaltingsActualNativeInfinityHaar.lean",
+  "source_sha256": "46e7b5d8f8024a0bb97f23c248ce50acd7c850013c9a4ced678433e07eb03d98",
+  "source_bytes": 7884,
+  "source_bytes_unchanged": true,
+  "historical_source_comments_preserved": true,
+  "historical_compilation_comment_resolution": "Comments saying SOURCE ONLY, UNCOMPILED or not yet checked are preserved. For compilation status, the later exact whole-source exit-zero receipt supersedes them. Mathematical scope limitations in comments remain valid.",
+  "validation": "Whole exact source compiled successfully in recorded Lean4.28 import view. Named audits are limited to declarations actually printed; donor units without a named audit are identified below.",
+  "not_claimed": [
+    "joint build of isolated snapshots",
+    "finished geometric horizontal/vertical/infinite increment",
+    "final arithmetic Riemann-Roch theorem"
+  ],
+  "source_token_scan": "No sorry/admit/custom axiom declaration outside comments and strings.",
+  "checks": [
+    {
+      "receipt": "verification/faltings-rr-20261022/isolated/46e7b5d8f802/evidence/00-receipt.json",
+      "original_receipt_sha256": "73545ff28729bf9163c036ade43bdf13aecc27e959b17633b887c8b22c3bd430",
+      "exit_code": 0,
+      "receipt_source_sha256": "46e7b5d8f8024a0bb97f23c248ce50acd7c850013c9a4ced678433e07eb03d98",
+      "compiler_log": "verification/faltings-rr-20261022/isolated/46e7b5d8f802/evidence/00-compiler.log",
+      "original_log_sha256": "e5d9dbc1afd6a06f18bef30d8eb84a3cac182c8d88d17bb24fc0e318eb24991b",
+      "compilation_role": "primary_unit_whole_source",
+      "compiled_source_path": "verification/faltings-rr-20261022/isolated/46e7b5d8f802/FaltingsActualNativeInfinityHaar.lean",
+      "compiled_source_hash_matches_receipt": true,
+      "comparison_rule": "Receipt SHA256 is compared to the exact compiled source named here, not to a different imported primary unit."
+    },
+    {
+      "receipt": "verification/faltings-rr-20261022/isolated/46e7b5d8f802/evidence/01-receipt.json",
+      "original_receipt_sha256": "bf47ca692ab24b593eeb732d1aa2c80db4311143468c807ac3b902bd43866d2a",
+      "exit_code": 0,
+      "receipt_source_sha256": "77c098bd56060e44f45cb773ce3dc243e361f81ab8d46e4279bea8ffbbae2e06",
+      "compiler_log": "verification/faltings-rr-20261022/isolated/46e7b5d8f802/evidence/01-compiler.log",
+      "original_log_sha256": "5c8d1ca05978330925b6d749c01c8bf3d02c70f703259a6a271549768162b9de",
+      "compilation_role": "separate_named_audit_whole_source",
+      "compiled_source_path": "verification/faltings-rr-20261022/isolated/46e7b5d8f802/audits/FaltingsActualNativeInfinityHaarAudit.lean",
+      "compiled_source_hash_matches_receipt": true,
+      "comparison_rule": "Receipt SHA256 is compared to the exact compiled source named here, not to a different imported primary unit.",
+      "audit_of_primary_unit": {
+        "primary_source_path": "verification/faltings-rr-20261022/isolated/46e7b5d8f802/FaltingsActualNativeInfinityHaar.lean",
+        "primary_source_sha256": "46e7b5d8f8024a0bb97f23c248ce50acd7c850013c9a4ced678433e07eb03d98",
+        "printed_primary_declarations": [
+          "_private.FaltingsActualNativeInfinityHaar.0.ArithCoh.Faltings.RiemannRochConstruction.originalPointNormHaarChi_exp_rescale",
+          "_private.FaltingsActualNativeInfinityHaar.0.ArithCoh.Faltings.RiemannRochConstruction.originalPointNormHaarChi_exp_rescale_at",
+          "ArithCoh.Faltings.RiemannRochConstruction.actualOriginalDivisorEulerRank_finiteDegree",
+          "ArithCoh.Faltings.RiemannRochConstruction.actualOriginalDivisorHaarChi_infiniteRescale"
+        ],
+        "other_printed_declarations": [],
+        "coverage": "Only these printed declarations are claimed audited; source/receipt/import records retain the exact checked dependency view."
+      }
+    }
+  ],
+  "audit_sources": [
+    {
+      "path": "verification/faltings-rr-20261022/isolated/46e7b5d8f802/audits/FaltingsActualNativeInfinityHaarAudit.lean",
+      "sha256": "77c098bd56060e44f45cb773ce3dc243e361f81ab8d46e4279bea8ffbbae2e06"
+    }
+  ],
+  "provenance": {
+    "module": "FaltingsActualNativeInfinityHaar",
+    "status": "whole source accepted; separate named standard-only audit accepted",
+    "result": "Same-original-divisor weighted Haar rescaling with both torsions retained",
+    "key_declarations": "actualOriginalDivisorHaarChi_infiniteRescale",
+    "compilation_scope": "isolated compatible Lean4.28 import view; no claim of full upstream branch build",
+    "source_header_stale_uncompiled": true,
+    "origin": {
+      "path": "<checked-workspace>/rr-actual-construction01/infinity-point-scaling/source/FaltingsOriginalPointNormHaarScaling02Check.lean",
+      "sha256": "baa3829660dc5f892313f044f0d6ea50715aa19c288c459b13b70694a287ac43",
+      "accepted_receipt": "<checked-workspace>/rr-actual-construction01/infinity-point-scaling/logs/weighted_density02/receipt.json",
+      "begin": "private theorem originalPointNormHaarChi_exp_rescale\n",
+      "end": "/-- The norm rescaling is PROVED",
+      "copied_sha256": "bd34f49f3b694203d9d2bd3ee0e0ec5b6c2b0b6147b5f298c84635f7786785c2"
+    },
+    "frozen_job": {
+      "path": "<checked-workspace>/rr-actual-construction01/infinity-point-scaling/NATIVE_INFINITY_HAAR_FROZEN_JOB01.json",
+      "sha256": "5bb2afc0839ec4c7144aea5ca583422f1e82230f34ce04132ed5eb725c11c5e9",
+      "bytes": 14470
+    },
+    "limitation": "Retains explicit norm family \u03bd and its same-D exponential rescaling; not full normalized-Green-family hInfinite, canonical omega degree, or final RR."
+  },
+  "source_inventory_sha256": "ba86eb1a75cc65945cb1a313d979d45b86894cf6f55e388a7c43c2468fbff1ed",
+  "historical_owner_exception": "The complete BaseChange source with SHA2562f12c7f5f409bfd83b9f1f12a7314e6d586ee374b414b0a31e886e2a3655de4a remains unrecovered. Its cached artifact is recorded only as a check dependency and is not uploaded or replaced. This and same-name compatibility owners prevent a joint-build claim."
+}

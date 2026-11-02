@@ -1,0 +1,41 @@
+{
+  "phase": "02-import-named-audit",
+  "plan": "<temporary-check>/faltings-original-point-unit-augmentation02-20261021/CENTRAL_PLAN.json",
+  "plan_sha256": "e4ed043b972507c2efb2aeb529d43250a4e890f1f50011f7bfdb7a323c3e4685",
+  "source": "<temporary-check>/faltings-original-point-unit-augmentation02-20261021/source/OriginalPointUnitAugmentationAudit.lean",
+  "source_sha256": "f220a6e01b9e0ef2f8d71c1e1450139b3c15d397fa1e1cca2cf03fd66570f42d",
+  "argv": [
+    "timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180s",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M6500",
+    "-DmaxHeartbeats=200000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=5",
+    "OriginalPointUnitAugmentationAudit.lean"
+  ],
+  "cwd": "<temporary-check>/faltings-original-point-unit-augmentation02-20261021/source",
+  "exit_code": 0,
+  "started_utc": "2026-10-21T23:39:36.464280+00:00",
+  "ended_utc": "2026-10-21T23:39:42.932069+00:00",
+  "elapsed_seconds": 6.468,
+  "log": "<temporary-check>/faltings-original-point-unit-augmentation02-20261021/runs/02-import-named-audit/compiler.log",
+  "log_sha256": "b0dc4c6cd83d54878d546a3f6b041eac1703d810973d6db1eea23f7b78735905",
+  "artifacts": [],
+  "named_axiom_audits": {
+    "ArithCoh.Faltings.RRPointChartApplication.primeHorizontalOriginalPoint_unitAugmentation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "accepted": true,
+  "error": null,
+  "prior_receipts": [
+    "<temporary-check>/faltings-original-point-unit-augmentation02-20261021/runs/01-global-original-unit/receipt.json"
+  ],
+  "scope": "Actual SAME original global adjunction unit normalized to equationAugmentation using existing unit_app_unit_comp and accepted point quotient. No new coefficient/sheafification carrier. No higher resolution, rho identity, or residue trace scalar claim."
+}

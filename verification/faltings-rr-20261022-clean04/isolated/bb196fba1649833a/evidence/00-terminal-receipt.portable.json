@@ -1,0 +1,51 @@
+{
+  "module": "FaltingsOriginalInsertionLiftContraction",
+  "source": "<temporary-check>/faltings-whole-rr-source-assembly01-20261022/frozen-source/FaltingsOriginalInsertionLiftContraction.lean",
+  "source_sha256": "bb196fba1649833affd5991d02be0e6749b38819107fd8543e38fd8ccc4adea1",
+  "source_root": "<temporary-check>/faltings-whole-rr-source-assembly01-20261022/frozen-source",
+  "environment": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/environment.json",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsOriginalInsertionLiftContraction.olean",
+  "imports": [
+    {
+      "module": "FaltingsOriginalInsertionContraction",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsOriginalInsertionContraction.olean",
+      "sha256": "4b79b75f0e620724120098fb5acb44060ce8e204bd5618d6cc628a646c1bb4f4"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexPointInsertion.ExteriorExactRows",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/Archimedean/ComplexPointInsertion/ExteriorExactRows.olean",
+      "sha256": "ffb48f96109038fc5c54da4f4824cd3018f6469e0584084d45550d983985f811"
+    }
+  ],
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualFaltingsRiemannRoch",
+  "reason": "Exact source-complete original determinant comparison dependency: FaltingsRRActualFinalAssembly03 -> FaltingsRRHorizontalQuadraticHead -> FaltingsRRHorizontalCanonicalRestrictionIntersection -> FaltingsRRHorizontalAdjunctionProductFormula -> FaltingsRRActualCanonicalResidueDeterminant -> FaltingsRRActualAdjunctionComplexScalar -> FaltingsRRActualAdjunctionPointCoordinate -> FaltingsRRActualArithmeticPointDeterminant04 -> FaltingsRRActualIntegralConeExterior -> FaltingsRRActualConeScalarExtension -> FaltingsRRActualConeHarmonicSection -> FaltingsOriginalInsertionLiftContraction",
+  "command": [
+    "/usr/bin/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M6500",
+    "-DmaxHeartbeats=200000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=8",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsOriginalInsertionLiftContraction.olean",
+    "FaltingsOriginalInsertionLiftContraction.lean"
+  ],
+  "status": "ACCEPTED_SOURCE",
+  "started_utc": "2026-10-22T11:20:11.732367+00:00",
+  "environment_sha256": "4336278e66b099be05fb65c63243d915c423f321dc139edc4f8bff7cef56c3fc",
+  "exit_code": 0,
+  "elapsed_seconds": 17.84,
+  "finished_utc": "2026-10-22T11:20:29.572630+00:00",
+  "log_sha256": "c59b7d68538a7d770f30d18a5f8960a807c93012b758be1a5f2e03d2961afce8",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsOriginalInsertionLiftContraction.olean",
+      "sha256": "aa1b388f3dc5782c096972c578592001f6f84a50089c2caa8e86a32481035116",
+      "bytes": 662128
+    }
+  ]
+}

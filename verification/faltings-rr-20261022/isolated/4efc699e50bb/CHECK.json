@@ -1,0 +1,81 @@
+{
+  "schema": "exact_whole_source_checked_unit_v3",
+  "module": "FaltingsOriginalNativeUnitRankSeed",
+  "source_path": "verification/faltings-rr-20261022/isolated/4efc699e50bb/FaltingsOriginalNativeUnitRankSeed.lean",
+  "source_sha256": "4efc699e50bb57bb7b643d9e55398775b6a210b6d17037c680eb3678098eeeed",
+  "source_bytes": 3410,
+  "source_bytes_unchanged": true,
+  "historical_source_comments_preserved": true,
+  "historical_compilation_comment_resolution": "Comments saying SOURCE ONLY, UNCOMPILED or not yet checked are preserved. For compilation status, the later exact whole-source exit-zero receipt supersedes them. Mathematical scope limitations in comments remain valid.",
+  "validation": "Whole exact source compiled successfully in recorded Lean4.28 import view. Named audits are limited to declarations actually printed; donor units without a named audit are identified below.",
+  "not_claimed": [
+    "joint build of isolated snapshots",
+    "finished geometric horizontal/vertical/infinite increment",
+    "final arithmetic Riemann-Roch theorem"
+  ],
+  "source_token_scan": "No sorry/admit/custom axiom declaration outside comments and strings.",
+  "checks": [
+    {
+      "receipt": "verification/faltings-rr-20261022/isolated/4efc699e50bb/evidence/00-receipt.json",
+      "original_receipt_sha256": "5ac445abe84b5b7a2541741b4de6ea00e757b0448534036f028b8ddf19587dd4",
+      "exit_code": 0,
+      "receipt_source_sha256": "4efc699e50bb57bb7b643d9e55398775b6a210b6d17037c680eb3678098eeeed",
+      "compiler_log": "verification/faltings-rr-20261022/isolated/4efc699e50bb/evidence/00-compiler.log",
+      "original_log_sha256": "550e4cdffe457207e8b42b24b2fc32d6882b4a69f45982a0425449ba5c669de3",
+      "compilation_role": "primary_unit_whole_source",
+      "compiled_source_path": "verification/faltings-rr-20261022/isolated/4efc699e50bb/FaltingsOriginalNativeUnitRankSeed.lean",
+      "compiled_source_hash_matches_receipt": true,
+      "comparison_rule": "Receipt SHA256 is compared to the exact compiled source named here, not to a different imported primary unit."
+    },
+    {
+      "receipt": "verification/faltings-rr-20261022/isolated/4efc699e50bb/evidence/01-receipt.json",
+      "original_receipt_sha256": "9fe68b6bb7d9593dd6e853ae9fd856747f11f50e46349cc19c49dd6055a092f0",
+      "exit_code": 0,
+      "receipt_source_sha256": "1dbbcaf4f99764afb2b35ed6eb01ad58a0501acb6925b587be708f51540df2a3",
+      "compiler_log": "verification/faltings-rr-20261022/isolated/4efc699e50bb/evidence/01-compiler.log",
+      "original_log_sha256": "0d26c7f62973aaea3f0b3edcb14eeb71a3557a99b34dcf55abb2e0e7c943ab82",
+      "compilation_role": "separate_named_audit_whole_source",
+      "compiled_source_path": "verification/faltings-rr-20261022/isolated/4efc699e50bb/audits/FaltingsActualNativeEulerAudit.lean",
+      "compiled_source_hash_matches_receipt": true,
+      "comparison_rule": "Receipt SHA256 is compared to the exact compiled source named here, not to a different imported primary unit.",
+      "audit_of_primary_unit": {
+        "primary_source_path": "verification/faltings-rr-20261022/isolated/4efc699e50bb/FaltingsOriginalNativeUnitRankSeed.lean",
+        "primary_source_sha256": "4efc699e50bb57bb7b643d9e55398775b6a210b6d17037c680eb3678098eeeed",
+        "printed_primary_declarations": [
+          "ArithCoh.Faltings.RiemannRochConstruction.originalNativeUnitH0_rank",
+          "ArithCoh.Faltings.RiemannRochConstruction.originalNativeUnitH1_rank",
+          "ArithCoh.Faltings.RiemannRochConstruction.originalNativeUnitEulerRank"
+        ],
+        "other_printed_declarations": [
+          "_private.FaltingsActualNativeSignedEuler.0.ArithCoh.Faltings.RiemannRochConstruction.actualRRHorizontalUnitDetData_rank_eq_original",
+          "_private.FaltingsActualNativeSignedEuler.0.ArithCoh.Faltings.RiemannRochConstruction.actualRRNativeEuler_positive",
+          "_private.FaltingsActualNativeSignedEuler.0.ArithCoh.Faltings.RiemannRochConstruction.actualRRNativeEuler_divisor_finiteSum",
+          "ArithCoh.Faltings.RiemannRochConstruction.actualOriginalDivisorEulerRank_finiteDegree"
+        ],
+        "coverage": "Only these printed declarations are claimed audited; source/receipt/import records retain the exact checked dependency view."
+      }
+    }
+  ],
+  "audit_sources": [
+    {
+      "path": "verification/faltings-rr-20261022/isolated/4efc699e50bb/audits/FaltingsActualNativeEulerAudit.lean",
+      "sha256": "1dbbcaf4f99764afb2b35ed6eb01ad58a0501acb6925b587be708f51540df2a3"
+    }
+  ],
+  "provenance": {
+    "module": "FaltingsOriginalNativeUnitRankSeed",
+    "status": "whole source accepted; separate named standard-only audit accepted",
+    "result": "Actual native H0=1 and H1=genus from smooth geometrically irreducible generic fibre",
+    "key_declarations": "originalNativeUnitH0_rank; originalNativeUnitH1_rank; originalNativeUnitEulerRank",
+    "compilation_scope": "isolated compatible Lean4.28 import view; no claim of full upstream branch build",
+    "source_header_stale_uncompiled": true,
+    "origin": null,
+    "frozen_job": {
+      "path": "<checked-workspace>/rr-actual-construction01/infinity-point-scaling/NATIVE_SIGNED_EULER_FROZEN_JOB02.json",
+      "sha256": "601b7c0221719414f8a6f16961d40ff3f7f5142747baaafc766d22487438489a",
+      "bytes": 12628
+    }
+  },
+  "source_inventory_sha256": "ba86eb1a75cc65945cb1a313d979d45b86894cf6f55e388a7c43c2468fbff1ed",
+  "historical_owner_exception": "The complete BaseChange source with SHA2562f12c7f5f409bfd83b9f1f12a7314e6d586ee374b414b0a31e886e2a3655de4a remains unrecovered. Its cached artifact is recorded only as a check dependency and is not uploaded or replaced. This and same-name compatibility owners prevent a joint-build claim."
+}

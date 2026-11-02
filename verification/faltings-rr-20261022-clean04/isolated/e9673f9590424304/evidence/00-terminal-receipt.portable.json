@@ -1,0 +1,86 @@
+{
+  "module": "RequestProject.Mumford.SurfaceCartierIntersection",
+  "source": "<temporary-check>/faltings-cartier-shared-owner01-uncompiled-20261022/source/RequestProject/Mumford/SurfaceCartierIntersection.lean",
+  "source_sha256": "e9673f959042430462c3f1aef716c1ea2dd289b60afaa6120ee9214424652726",
+  "source_root": "<temporary-check>/faltings-cartier-shared-owner01-uncompiled-20261022/source",
+  "environment": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/environment.json",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/Mumford/SurfaceCartierIntersection.olean",
+  "imports": [
+    {
+      "module": "FaltingsRRActualIntersectionDonorPrefix",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRActualIntersectionDonorPrefix.olean",
+      "sha256": "3f0608a24c0fbac87da4a1b957816a305a57a174c38f6e4c873ded1375d28771"
+    },
+    {
+      "module": "RequestProject.TwistGeneration.AffineKernels",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/TwistGeneration/AffineKernels.olean",
+      "sha256": "fafd2f360f894d0c4d1467ad67077b7139a85fc7abfaf29feb763f5b6e9eafb5"
+    },
+    {
+      "module": "Mathlib.Algebra.Homology.ShortComplex.ModuleCat",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/Mathlib/Algebra/Homology/ShortComplex/ModuleCat.olean",
+      "sha256": "3fb6131e76cbd2d3ebabddcb713375738b88eb82541134c5300025147d7b5aa7"
+    },
+    {
+      "module": "Mathlib.Algebra.Homology.ShortComplex.ShortExact",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/Mathlib/Algebra/Homology/ShortComplex/ShortExact.olean",
+      "sha256": "b680befc6f7f7e1e57da4a3d6c84d6ad4bcc6f692789c65787d3cb0330288f96"
+    },
+    {
+      "module": "Mathlib.RingTheory.Ideal.Quotient.Operations",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/Mathlib/RingTheory/Ideal/Quotient/Operations.olean",
+      "sha256": "ec57902d4edbd8322c9adc3d405c4d674d8ef6d65b45fe1bdca925b46c1cf8b8"
+    },
+    {
+      "module": "Mathlib.Algebra.GroupWithZero.Regular",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/Mathlib/Algebra/GroupWithZero/Regular.olean",
+      "sha256": "1da341b3c308aba66c1f24a85fec0460ef14d3d95b6bfe91110dab2c3d8783bf"
+    },
+    {
+      "module": "Mathlib.AlgebraicGeometry.Morphisms.ClosedImmersion",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/Mathlib/AlgebraicGeometry/Morphisms/ClosedImmersion.olean",
+      "sha256": "0a7076851f300a4d0cc9b3288c38b295cb42fa85924b89c95faeb55346c86077"
+    }
+  ],
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualFaltingsRiemannRoch",
+  "reason": "Reuse two exact existing donor ideal/ring declarations instead of duplicate definitions; all remaining original SurfaceCartierIntersection bodies preserved. Old artifacts preserved.",
+  "command": [
+    "/usr/bin/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M6500",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=1",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/Mumford/SurfaceCartierIntersection.olean",
+    "RequestProject/Mumford/SurfaceCartierIntersection.lean"
+  ],
+  "status": "ACCEPTED_SOURCE",
+  "started_utc": "2026-10-22T15:57:19.492147+00:00",
+  "environment_sha256": "e6ff1b8dafd6a50ad3d5e730f853f2a9055bb183aeafa5f8d4b2951a44435b54",
+  "exit_code": 0,
+  "elapsed_seconds": 3.641,
+  "finished_utc": "2026-10-22T15:57:23.133718+00:00",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/Mumford/SurfaceCartierIntersection.olean.private",
+      "sha256": "edb380bf250d07b46aa349da463b7dfe961c904d11a51d09f5a593cc717be8e1",
+      "bytes": 174216
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/Mumford/SurfaceCartierIntersection.olean.server",
+      "sha256": "020b6950c343be7a63ace3e7e20273b71ca00c978e5b7ea4022e18ef8b6e7378",
+      "bytes": 10560
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/Mumford/SurfaceCartierIntersection.olean",
+      "sha256": "3b849c4bfa91923e47e2bc81a9be9e93e4e603d6b096b7572d3a854b644de37a",
+      "bytes": 145416
+    }
+  ]
+}

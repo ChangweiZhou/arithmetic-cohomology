@@ -1,0 +1,71 @@
+{
+  "module": "RequestProject.SerreLambda.IntegralDualDeterminant",
+  "source": "<temporary-check>/faltings-integraldualdeterminant-owner-import02-uncompiled-20261022/source/RequestProject/SerreLambda/IntegralDualDeterminant.lean",
+  "source_sha256": "5879cdb3b161ac6e5fe429cfb251d67cd85c9107cd0dfd4d685dc3b2175c8a2a",
+  "source_root": "<temporary-check>/faltings-integraldualdeterminant-owner-import02-uncompiled-20261022/source",
+  "environment": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/environment.json",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/IntegralDualDeterminant.olean",
+  "imports": [
+    {
+      "module": "RequestProject.SerreLambda.IntegralTwoTermDeterminantTransport",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/IntegralTwoTermDeterminantTransport.olean",
+      "sha256": "cf75d6dbcb4ed3787c9b2b2da9e280fbd662e8b3016cc8929878a03215f65400"
+    },
+    {
+      "module": "RequestProject.DRR.ReversedDual",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/DRR/ReversedDual.olean",
+      "sha256": "c515c1154156ee89dae3b040115935e85dcdb90da0b3be2ab4cf8f76017b5084"
+    },
+    {
+      "module": "RequestProject.DRR.SteinitzDual",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/DRR/SteinitzDual.olean",
+      "sha256": "9cf1bee4738523ed41881da9fcee40fdc42c9896a7543a9539de6152b17f63cb"
+    },
+    {
+      "module": "Mathlib.LinearAlgebra.Dual.Lemmas",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/Mathlib/LinearAlgebra/Dual/Lemmas.olean",
+      "sha256": "09c7ac24bce880258cb501a0180fb83bbadc7aa0d495cbaa0f02b07a628ecbb5"
+    }
+  ],
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualFaltingsRiemannRoch",
+  "reason": "Unchanged previously accepted dependent rebuilt against byte-identical common algebra declaration owner; old artifact set preserved.",
+  "command": [
+    "/usr/bin/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M6500",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=1",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/IntegralDualDeterminant.olean",
+    "RequestProject/SerreLambda/IntegralDualDeterminant.lean"
+  ],
+  "status": "ACCEPTED_SOURCE",
+  "started_utc": "2026-10-22T15:47:03.522908+00:00",
+  "environment_sha256": "e6ff1b8dafd6a50ad3d5e730f853f2a9055bb183aeafa5f8d4b2951a44435b54",
+  "exit_code": 0,
+  "elapsed_seconds": 25.687,
+  "finished_utc": "2026-10-22T15:47:29.210220+00:00",
+  "log_sha256": "81e7d71c8faedf405cf6766fffca8f6fffd321bd353ac18a5bead21ec29a5703",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/IntegralDualDeterminant.olean.private",
+      "sha256": "a101d78c9b9f58df00745bbda164511994554d485f17d0cc86dc1cfc538b2452",
+      "bytes": 804096
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/IntegralDualDeterminant.olean.server",
+      "sha256": "a2def9f887c49cdb304f8105b466764085c24869ce5bb0a484638f3ca3581013",
+      "bytes": 19056
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/IntegralDualDeterminant.olean",
+      "sha256": "c01d0f40c8595367a2ccfdb628447611d3de9d9b27b4c871159e5fbea1eb779c",
+      "bytes": 680784
+    }
+  ]
+}

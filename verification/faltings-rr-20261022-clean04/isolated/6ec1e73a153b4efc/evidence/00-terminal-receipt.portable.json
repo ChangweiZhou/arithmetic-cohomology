@@ -1,0 +1,61 @@
+{
+  "module": "RequestProject.DRR.InsertionMaps.ExactRow",
+  "source": "<temporary-check>/faltings-exactrow-oneowner01-20261022/source/RequestProject/DRR/InsertionMaps/ExactRow.lean",
+  "source_sha256": "6ec1e73a153b4efc8fea6483e1aee897a6825ebf72efd76d3792d81797c5bca8",
+  "source_root": "<temporary-check>/faltings-exactrow-oneowner01-20261022/source",
+  "environment": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/environment.json",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/DRR/InsertionMaps/ExactRow.olean",
+  "imports": [
+    {
+      "module": "RequestProject.SerreLambda.IntegralTwoTermDeterminantTransport",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/IntegralTwoTermDeterminantTransport.olean",
+      "sha256": "cf75d6dbcb4ed3787c9b2b2da9e280fbd662e8b3016cc8929878a03215f65400"
+    },
+    {
+      "module": "RequestProject.DRR.InsertionMaps.ExactRowDeterminantCore",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/DRR/InsertionMaps/ExactRowDeterminantCore.olean",
+      "sha256": "eb112a5e91c81dc58573393cbbf2b0e0cdd657ed5013f5d2915578f19455e09a"
+    }
+  ],
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualFaltingsRiemannRoch",
+  "reason": "Same ExactRow one-owner facade after accepted shared AlgebraCore/Transport integration and all five unchanged dependent rebuilds; no declaration body changes.",
+  "command": [
+    "/usr/bin/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M6500",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=1",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/DRR/InsertionMaps/ExactRow.olean",
+    "RequestProject/DRR/InsertionMaps/ExactRow.lean"
+  ],
+  "status": "ACCEPTED_SOURCE",
+  "started_utc": "2026-10-22T15:52:30.847363+00:00",
+  "environment_sha256": "e6ff1b8dafd6a50ad3d5e730f853f2a9055bb183aeafa5f8d4b2951a44435b54",
+  "exit_code": 0,
+  "elapsed_seconds": 2.067,
+  "finished_utc": "2026-10-22T15:52:32.914064+00:00",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/DRR/InsertionMaps/ExactRow.olean.private",
+      "sha256": "3e24cee90bc898fd66f5c53aa8c72c518775332545acaa4cf03c70dc67dfde85",
+      "bytes": 96
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/DRR/InsertionMaps/ExactRow.olean.server",
+      "sha256": "879f0907727c30c99217a9293d5962888a43e49c58516d4777679dad8d272cbe",
+      "bytes": 2856
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/DRR/InsertionMaps/ExactRow.olean",
+      "sha256": "fe6ca535dab95bfbd6ca0612e867dcbaffe427ca298617d4f43dd1f82b58a56b",
+      "bytes": 38904
+    }
+  ]
+}

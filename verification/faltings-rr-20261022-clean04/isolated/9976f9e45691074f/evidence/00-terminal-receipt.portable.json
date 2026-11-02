@@ -1,0 +1,71 @@
+{
+  "module": "RequestProject.Faltings.Calculus.OriginalHorizontalVerticalResidueFields",
+  "source": "<temporary-check>/faltings-original-residue-tail-owner01-uncompiled-20261022/source/RequestProject/Faltings/Calculus/OriginalHorizontalVerticalResidueFields.lean",
+  "source_sha256": "9976f9e45691074fe57467b09fae2d70e9a9da99a84ebe3b0ce84041a75e4b2a",
+  "source_root": "<temporary-check>/faltings-original-residue-tail-owner01-uncompiled-20261022/source",
+  "environment": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/environment.json",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/Faltings/Calculus/OriginalHorizontalVerticalResidueFields.olean",
+  "imports": [
+    {
+      "module": "RequestProject.Faltings.Calculus.OriginalFinitePlaceResidueFields",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/Faltings/Calculus/OriginalFinitePlaceResidueFields.olean",
+      "sha256": "429b6edd3306d050ffd1fa677757f1eba25818b02aeabf6d0593cfdf1b8ba458"
+    },
+    {
+      "module": "RequestProject.Faltings.Calculus.OriginalFinitePlaceResidueFieldsContinuation",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/Faltings/Calculus/OriginalFinitePlaceResidueFieldsContinuation.olean",
+      "sha256": "10d52e6c343ee324304cf8f144faa10c33090b2b0cd25610ede8033c63bd8a82"
+    },
+    {
+      "module": "Mathlib.RingTheory.Artinian.Ring",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/Mathlib/RingTheory/Artinian/Ring.olean",
+      "sha256": "3203a73e30470e3bf8dd1e72d89a1e0f1bcf0c134c6e6e9ebf9987bab7dfebc8"
+    },
+    {
+      "module": "Mathlib.RingTheory.Finiteness.Cardinality",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/Mathlib/RingTheory/Finiteness/Cardinality.olean",
+      "sha256": "f7775faecb502bdeb2fb8ef0ea04c03c0b008bd148a44b77fc68549c8a1dccac"
+    }
+  ],
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualFaltingsRiemannRoch",
+  "reason": "One import restores exact original residue-field declarations now accepted in continuation; consumer declaration bodies unchanged. Actual intersection dependency.",
+  "command": [
+    "/usr/bin/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M6500",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=1",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/Faltings/Calculus/OriginalHorizontalVerticalResidueFields.olean",
+    "RequestProject/Faltings/Calculus/OriginalHorizontalVerticalResidueFields.lean"
+  ],
+  "status": "ACCEPTED_SOURCE",
+  "started_utc": "2026-10-22T14:56:21.789390+00:00",
+  "environment_sha256": "e6ff1b8dafd6a50ad3d5e730f853f2a9055bb183aeafa5f8d4b2951a44435b54",
+  "exit_code": 0,
+  "elapsed_seconds": 3.594,
+  "finished_utc": "2026-10-22T14:56:25.383595+00:00",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/Faltings/Calculus/OriginalHorizontalVerticalResidueFields.olean.private",
+      "sha256": "100cd9b91e27dfaab3f038ec8935d67805a5941d120123e48a13c2140f49f707",
+      "bytes": 71096
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/Faltings/Calculus/OriginalHorizontalVerticalResidueFields.olean.server",
+      "sha256": "06ba43e26cbb1259d79e152c2fe03c2de9ab5bb714a19ce2efed630f88a6b71f",
+      "bytes": 4688
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/Faltings/Calculus/OriginalHorizontalVerticalResidueFields.olean",
+      "sha256": "28ac1d4619abb43842ad05cb953e97a60b590a2ec3e54956f33ddaacbbe3623f",
+      "bytes": 70936
+    }
+  ]
+}

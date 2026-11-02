@@ -1,0 +1,49 @@
+FaltingsOriginalKappaLambdaAssembly.lean:125:23: warning: This simp argument is unused:
+  LinearMap.comp_apply
+
+Hint: Omit it from the simp argument list.
+  simp only [̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵c̵o̵m̵p̵_̵a̵p̵p̵l̵y̵,̵ ̵m̵a̵p̵_̵z̵e̵r̵o̵]̵[̲m̲a̲p̲_̲z̲e̲r̲o̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+FaltingsOriginalKappaLambdaAssembly.lean:126:32: warning: This simp argument is unused:
+  LinearMap.comp_apply
+
+Hint: Omit it from the simp argument list.
+  simp only [̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵c̵o̵m̵p̵_̵a̵p̵p̵l̵y̵,̵ ̵m̵a̵p̵_̵a̵d̵d̵,̵[̲m̲a̲p̲_̲a̲d̲d̲,̲ hx, hy]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+FaltingsOriginalKappaLambdaAssembly.lean:128:37: warning: This simp argument is unused:
+  LinearMap.baseChange_tmul
+
+Hint: Omit it from the simp argument list.
+  simp only [LinearMap.comp_apply,̵ ̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵b̵a̵s̵e̵C̵h̵a̵n̵g̵e̵_̵t̵m̵u̵l̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'_private.FaltingsOriginalKappaLambdaAssembly.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticOriginalConnectingSquare' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Faltings.RiemannRochConstruction.arithmeticOriginalKernelCohomology_bijective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Faltings.RiemannRochConstruction.arithmeticOriginalTwistDownOrderedPointLambdaEquiv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@arithmeticOriginalKernelCohomology_bijective : ∀ {K : Type} [inst : Field K] [inst_1 : NumberField K]
+  (C : ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ) (E : RelEffCartierDivisor C.f) (N : C.X.Modules),
+  LocallyRankOne N →
+    Function.Bijective
+        ⇑(cohomologyLinearMap (baseHom (complexFibreMap C σ)) (arithmeticOriginalKernelSheafMap C σ E N) 0) ∧
+      Function.Bijective
+        ⇑(cohomologyLinearMap (baseHom (complexFibreMap C σ)) (arithmeticOriginalKernelSheafMap C σ E N) 1)
+@arithmeticOriginalTwistDownOrderedPointLambdaEquiv : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ProjectiveFlatRelativeCurve K) →
+        (σ : K →+* ℂ) →
+          (E : RelEffCartierDivisor C.f) →
+            [inst_2 : AlgebraicGeometry.IsIntegral E.D] →
+              (N : C.X.Modules) →
+                LocallyRankOne N →
+                  pointLambda C σ (complexLine C σ (twistDown E.ι N)) ≃ₗ[ℂ]
+                    pointLambda C σ
+                      (iteratedKernel (complexFibreMap C σ) (complexLine C σ N) (primeHorizontalOrderedPoints C E σ))

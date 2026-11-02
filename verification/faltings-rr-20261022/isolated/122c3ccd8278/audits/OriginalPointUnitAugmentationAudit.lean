@@ -1,0 +1,4 @@
+import OriginalPointUnitAugmentation
+
+#check ArithCoh.Faltings.RRPointChartApplication.primeHorizontalOriginalPoint_unitAugmentation
+#print axioms ArithCoh.Faltings.RRPointChartApplication.primeHorizontalOriginalPoint_unitAugmentation

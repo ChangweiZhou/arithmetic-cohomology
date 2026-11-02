@@ -1,0 +1,78 @@
+{
+  "module": "RequestProject.Parshin.Envelope.GraphEnergy",
+  "source": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/source/RequestProject/Parshin/Envelope/GraphEnergy.lean",
+  "source_sha256": "32c4c397ab129a54870ace07b6f41fbc1fb2e9c4af89323590c4cbc31a3344ea",
+  "source_root": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/source",
+  "environment": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/environment.json",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/Parshin/Envelope/GraphEnergy.olean",
+  "imports": [
+    {
+      "module": "RequestProject.Parshin.Skeleton",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/Parshin/Skeleton.olean",
+      "sha256": "9c705df522c1c82b0f5e55938cc6220992118ee15be5e31f9f92752de342fda3"
+    },
+    {
+      "module": "Mathlib.Tactic.Conv",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/Mathlib/Tactic/Conv.olean",
+      "sha256": "1e2c1d168f0ef66479fd9e0f1dc6df3b58567b922e451996fa874b8007d7f5e8"
+    },
+    {
+      "module": "Mathlib.Tactic.FieldSimp",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/Mathlib/Tactic/FieldSimp.olean",
+      "sha256": "a2e43c32b0c692da0a57bcad1b31d6a9178c653f9b1bca050fe7d7724c8fda29"
+    },
+    {
+      "module": "Mathlib.Tactic.Linarith",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/Mathlib/Tactic/Linarith.olean",
+      "sha256": "a2a3d8d40cd9cf77f8f5fc2a61879c91569862d267ac7916fd837517c93bebb6"
+    },
+    {
+      "module": "Mathlib.Tactic.Ring",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/Mathlib/Tactic/Ring.olean",
+      "sha256": "cd036a8987e01698b5d2e3ef07f2e59a61202e395395e5b73103819eaf537ece"
+    }
+  ],
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualFaltingsRiemannRoch",
+  "reason": "Necessary source in fixed endpoint closure: FaltingsRRActualFinalAssembly03 -> FaltingsRRActualTerminalFold -> RequestProject.Faltings.RRVariation -> RequestProject.Faltings.SharedGraph -> RequestProject.Parshin.Envelope.GraphEnergy",
+  "selection_manifest": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/REQUIRED_SOURCE_OWNER_SELECTION.json",
+  "selection_sha256": "1fcebc9ae62b224ab187c9cfd9215024a3c5189d78bd7744faf0728231ad14ee",
+  "command": [
+    "/usr/bin/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M6500",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=1",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/Parshin/Envelope/GraphEnergy.olean",
+    "RequestProject/Parshin/Envelope/GraphEnergy.lean"
+  ],
+  "status": "ACCEPTED_SOURCE",
+  "started_utc": "2026-10-22T16:14:35.256375+00:00",
+  "environment_sha256": "e6ff1b8dafd6a50ad3d5e730f853f2a9055bb183aeafa5f8d4b2951a44435b54",
+  "exit_code": 0,
+  "elapsed_seconds": 2.934,
+  "finished_utc": "2026-10-22T16:14:38.190324+00:00",
+  "log_sha256": "467394c1257ebf22ccbc06fa21997a84fbe0ece1dab949e32fc4740a18cc3ad2",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/Parshin/Envelope/GraphEnergy.olean.private",
+      "sha256": "79f47e3765ca7c376cf183e6ea1e498e8677ee2c5a6ffe93d3e5618fa7267792",
+      "bytes": 269016
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/Parshin/Envelope/GraphEnergy.olean.server",
+      "sha256": "92b366262370534a00e3bd2c77dcfb27bdaff82004f945f38960d709dfd99a91",
+      "bytes": 6640
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/Parshin/Envelope/GraphEnergy.olean",
+      "sha256": "35b24562bc83519f61476131b447393a24e3d4a18f18f743ea6cbb63b2a13e9b",
+      "bytes": 100728
+    }
+  ]
+}

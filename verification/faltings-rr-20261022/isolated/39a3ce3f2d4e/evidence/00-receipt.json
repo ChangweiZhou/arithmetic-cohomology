@@ -1,0 +1,53 @@
+{
+  "module": "RequestProject.DRR.ReversedDual",
+  "source": "<temporary-check>/faltings-canonical-native-euler-replay01-20261021/source/RequestProject/DRR/ReversedDual.lean",
+  "source_sha256": "39a3ce3f2d4e832d701a972408b998e22f29104da13fb6c49be6555db7c0ca56",
+  "manifest_sha256": "a3d3b9b1efa86ce8f6e61392276580d29db904b8f9a9f1a2b7d0f14066005ab3",
+  "command": [
+    "/usr/bin/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "172",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M6500",
+    "-DmaxHeartbeats=200000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=5",
+    "-o",
+    "<temporary-check>/faltings-canonical-native-euler-replay01-20261021/build/RequestProject/DRR/ReversedDual.olean",
+    "RequestProject/DRR/ReversedDual.lean"
+  ],
+  "exit_code": 0,
+  "accepted": true,
+  "elapsed_seconds": 1.514,
+  "memory_available_before_bytes": 8283783168,
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-canonical-native-euler-replay01-20261021/build/RequestProject/DRR/ReversedDual.ir",
+      "bytes": 4904,
+      "sha256": "e466a05651ef2cc457302b703667c2f8a12bed683e730c9f7caa98a819964e37"
+    },
+    {
+      "path": "<temporary-check>/faltings-canonical-native-euler-replay01-20261021/build/RequestProject/DRR/ReversedDual.olean",
+      "bytes": 108944,
+      "sha256": "c515c1154156ee89dae3b040115935e85dcdb90da0b3be2ab4cf8f76017b5084"
+    },
+    {
+      "path": "<temporary-check>/faltings-canonical-native-euler-replay01-20261021/build/RequestProject/DRR/ReversedDual.olean.private",
+      "bytes": 21120,
+      "sha256": "f5bc780c10a86384db08d0139f7a80383e1bcb5eba478e7ed7ef298016e6453c"
+    },
+    {
+      "path": "<temporary-check>/faltings-canonical-native-euler-replay01-20261021/build/RequestProject/DRR/ReversedDual.olean.server",
+      "bytes": 4008,
+      "sha256": "91cc8daed6a35d5c9af20143363f14b72d2f000af8b35e50d0fde70cbb6df5a7"
+    }
+  ],
+  "log": "<temporary-check>/faltings-canonical-native-euler-replay01-20261021/logs/algebra01/1_RequestProject_DRR_ReversedDual.log",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "temporary_bytes_before": 1859584,
+  "temporary_bytes_after": 2007040,
+  "stopped_for_cap": false,
+  "finished_utc": "2026-10-22T00:05:00.015288+00:00"
+}

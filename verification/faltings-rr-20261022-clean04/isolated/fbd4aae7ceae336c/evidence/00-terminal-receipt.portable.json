@@ -1,0 +1,58 @@
+{
+  "module": "RequestProject.SerreLambda.TwoTermCochainExtraction",
+  "source": "<temporary-check>/faltings-whole-rr-source-bindings10-20261022/source/RequestProject/SerreLambda/TwoTermCochainExtraction.lean",
+  "source_sha256": "fbd4aae7ceae336cdfecf73f78637c5bab814c18a0509d447be378f9c7c5ade4",
+  "source_root": "<temporary-check>/faltings-whole-rr-source-bindings10-20261022/source",
+  "environment": "<temporary-check>/faltings-whole-rr-source-bindings10-20261022/environment.json",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/TwoTermCochainExtraction.olean",
+  "imports": [
+    {
+      "module": "RequestProject.SerreLambda.TwoTermCochainMaps",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/TwoTermCochainMaps.olean",
+      "sha256": "f13b215830e9e6dc113e23eac4db408de51230e88c3700083225acf55f991b2b"
+    }
+  ],
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualFaltingsRiemannRoch",
+  "reason": "Necessary source in fixed endpoint closure: FaltingsRRActualFinalAssembly03 -> FaltingsRRActualTerminalFold -> FaltingsRRActualWholeInfinity -> RequestProject.SerreLambda.S3BSerreTwoTermComparison -> RequestProject.SerreLambda.TwoTermCochainExtraction",
+  "selection_manifest": "<temporary-check>/faltings-whole-rr-source-bindings10-20261022/REQUIRED_SOURCE_OWNER_SELECTION.json",
+  "selection_sha256": "3b0c8203ae461c3a01bdb987bf5cae169089e97b7f80a07bcaa56c84a567142c",
+  "command": [
+    "/usr/bin/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M6500",
+    "-DmaxHeartbeats=200000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=8",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/TwoTermCochainExtraction.olean",
+    "RequestProject/SerreLambda/TwoTermCochainExtraction.lean"
+  ],
+  "status": "ACCEPTED_SOURCE",
+  "started_utc": "2026-10-22T11:59:20.080384+00:00",
+  "environment_sha256": "4df654f4c42b1663a55cf639ae033bcac9e92a9af6e0dd7acf1402cf1391791e",
+  "exit_code": 0,
+  "elapsed_seconds": 2.703,
+  "finished_utc": "2026-10-22T11:59:22.783352+00:00",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/TwoTermCochainExtraction.olean.private",
+      "sha256": "30cc91be3b4d886bdef0d04d97496ff7a2c62f3c6df40e6a354acc986f4e72a2",
+      "bytes": 85832
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/TwoTermCochainExtraction.olean.server",
+      "sha256": "a728fa3cc44bbb23b47662ae098302ac08503b9f21ce307c13a8f16917cfbcc0",
+      "bytes": 4240
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/TwoTermCochainExtraction.olean",
+      "sha256": "08ad933bd38787d3717e93655c55b60d786333b3814a288cd2ca431091484663",
+      "bytes": 98464
+    }
+  ]
+}

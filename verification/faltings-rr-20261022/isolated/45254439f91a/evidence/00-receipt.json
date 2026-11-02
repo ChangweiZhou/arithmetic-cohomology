@@ -1,0 +1,84 @@
+{
+  "command": [
+    "/usr/bin/timeout",
+    "--foreground",
+    "--signal=TERM",
+    "--kill-after=1s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M6500",
+    "-DmaxHeartbeats=200000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=2",
+    "FaltingsOriginalPositiveTensorLifts.lean"
+  ],
+  "exit_code": 0,
+  "seconds": 9.787,
+  "source_sha256": "45254439f91a517064184a0923903e48838e30e45d8d62b54bb28600d57ce297",
+  "owners": [
+    {
+      "module": "FaltingsOriginalTensorCechNaturality",
+      "resolved": "<temporary-check>/faltings-original-connecting-20261021/FaltingsOriginalTensorCechNaturality.olean",
+      "files": [
+        {
+          "path": "<temporary-check>/faltings-original-connecting-20261021/FaltingsOriginalTensorCechNaturality.olean",
+          "sha256": "cf3ed5ff34b4d197adc875e4a425cd3a65835d2fb64a8c93cd905e273a389e3a"
+        }
+      ]
+    },
+    {
+      "module": "FaltingsRiemannRochBaseChange",
+      "resolved": "<checked-workspace>/rr-actual-construction01/build/FaltingsRiemannRochBaseChange.olean",
+      "files": [
+        {
+          "path": "<checked-workspace>/rr-actual-construction01/build/FaltingsRiemannRochBaseChange.olean",
+          "sha256": "a43203b5f92b428bc7e0121c5343d599130e6d1b974329320c83033998ce4e3e"
+        }
+      ]
+    },
+    {
+      "module": "FaltingsOrderedRelativeCechComparison",
+      "resolved": "<temporary-check>/faltings-vertical-row-cut-20261021/build/FaltingsOrderedRelativeCechComparison.olean",
+      "files": [
+        {
+          "path": "<temporary-check>/faltings-vertical-row-cut-20261021/build/FaltingsOrderedRelativeCechComparison.olean",
+          "sha256": "e88898af44f041991d791ca1e7fcfd507580d051fdd6a2797814a0af5c35e2e7"
+        }
+      ]
+    },
+    {
+      "module": "FaltingsRelativeCechComplexCompatibility",
+      "resolved": "<temporary-check>/faltings-vertical-row-cut-20261021/build/FaltingsRelativeCechComplexCompatibility.olean",
+      "files": [
+        {
+          "path": "<temporary-check>/faltings-vertical-row-cut-20261021/build/FaltingsRelativeCechComplexCompatibility.olean",
+          "sha256": "3e33d3837af794fa7327d143b2e6b55327d5cd10a49d214f7ce4d3f7c8e7ee6c"
+        },
+        {
+          "path": "<temporary-check>/faltings-vertical-row-cut-20261021/build/FaltingsRelativeCechComplexCompatibility.olean.private",
+          "sha256": "ea06b6d6bd129108206cc365fe0b0cadc30cfabed0cd1e0e008504e5d919cb74"
+        },
+        {
+          "path": "<temporary-check>/faltings-vertical-row-cut-20261021/build/FaltingsRelativeCechComplexCompatibility.olean.server",
+          "sha256": "7aa4c8608063ea79140dd81b42a860f7dacf4b4dd16849c36bcc69b11552263a"
+        }
+      ]
+    },
+    {
+      "module": "FaltingsOriginalImageGeneratorCongruence",
+      "resolved": "<temporary-check>/faltings-vertical-row-cut-20261021/build/FaltingsOriginalImageGeneratorCongruence.olean",
+      "files": [
+        {
+          "path": "<temporary-check>/faltings-vertical-row-cut-20261021/build/FaltingsOriginalImageGeneratorCongruence.olean",
+          "sha256": "fc990e3a775b112d952651b749c706917e2de2f64f1f6b09111e126f1837ffe8"
+        }
+      ]
+    }
+  ],
+  "scope": "Original positive free-Yoneda tensor differential application only, using checked image/cochain producer and one exact typed scalar-parent equality. No coefficient naturality or augmented quotient/delta acceptance.",
+  "artifact": null,
+  "log": "<temporary-check>/faltings-positive-differential-application10-20261021/run-1792602676919031647/compiler.log",
+  "has_sorryAx": false,
+  "named_audit_printed": true
+}

@@ -1,0 +1,85 @@
+{
+  "schema": "exact_whole_source_checked_unit_v3",
+  "module": "FaltingsRRActualPrimePositiveCancellation",
+  "source_path": "verification/faltings-rr-20261022/isolated/20cdf208a736/FaltingsRRActualPrimePositiveCancellation.lean",
+  "source_sha256": "20cdf208a736c405e6aa646c76b5cfc8265d761063d14c199eab0a18748bdb69",
+  "source_bytes": 10189,
+  "source_bytes_unchanged": true,
+  "historical_source_comments_preserved": true,
+  "historical_compilation_comment_resolution": "Comments saying SOURCE ONLY, UNCOMPILED or not yet checked are preserved. For compilation status, the later exact whole-source exit-zero receipt supersedes them. Mathematical scope limitations in comments remain valid.",
+  "validation": "Whole exact source compiled successfully in recorded Lean4.28 import view. Named audits are limited to declarations actually printed; donor units without a named audit are identified below.",
+  "not_claimed": [
+    "joint build of isolated snapshots",
+    "finished geometric horizontal/vertical/infinite increment",
+    "final arithmetic Riemann-Roch theorem"
+  ],
+  "source_token_scan": "No sorry/admit/custom axiom declaration outside comments and strings.",
+  "checks": [
+    {
+      "receipt": "verification/faltings-rr-20261022/isolated/20cdf208a736/evidence/00-receipt.json",
+      "original_receipt_sha256": "67980bd4a4214a3df0c18d9dc71a3642e496e8ca6073af2bd7db5b245c6b2f2a",
+      "exit_code": 0,
+      "receipt_source_sha256": "20cdf208a736c405e6aa646c76b5cfc8265d761063d14c199eab0a18748bdb69",
+      "compiler_log": "verification/faltings-rr-20261022/isolated/20cdf208a736/evidence/00-compiler.log",
+      "original_log_sha256": "fa7306fcbeae88b9faa33d3fc51fb0506f3f0f4b1d84377c5419fa62e734c1f4",
+      "compilation_role": "primary_unit_whole_source",
+      "compiled_source_path": "verification/faltings-rr-20261022/isolated/20cdf208a736/FaltingsRRActualPrimePositiveCancellation.lean",
+      "compiled_source_hash_matches_receipt": true,
+      "comparison_rule": "Receipt SHA256 is compared to the exact compiled source named here, not to a different imported primary unit."
+    }
+  ],
+  "audit_sources": [],
+  "provenance": {
+    "module": "FaltingsRRActualPrimePositiveCancellation",
+    "source_sha256": "20cdf208a736c405e6aa646c76b5cfc8265d761063d14c199eab0a18748bdb69",
+    "receipt_sha256": "67980bd4a4214a3df0c18d9dc71a3642e496e8ca6073af2bd7db5b245c6b2f2a",
+    "log_sha256": "fa7306fcbeae88b9faa33d3fc51fb0506f3f0f4b1d84377c5419fa62e734c1f4",
+    "exit_code": 0,
+    "started_utc": "2026-10-21T16:00:48Z",
+    "ended_utc": "2026-10-21T16:01:06.707596+00:00",
+    "seconds": null,
+    "named_audits": [
+      {
+        "declaration": "_private.FaltingsRRActualPrimePositiveCancellation.0.ArithCoh.Faltings.RiemannRochConstruction.actualRRPositiveCancellation",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "_private.FaltingsRRActualPrimePositiveCancellation.0.ArithCoh.Faltings.RiemannRochConstruction.actualRRPositiveCancellation_section_coordinates",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    ],
+    "kind": "mathematical application",
+    "whole_source_verified": true,
+    "absent_final338": true,
+    "absent_original_ideal_inventory10": true,
+    "artifact_publication": false,
+    "job": "<temporary-check>/faltings-actual-degree-cut-20261021/positive-cancellation-third-job.json",
+    "job_sha256": "7a732ff718ea628be4813cdaaafd97549accb7b471d6622ede0b20fe104a0210"
+  },
+  "source_inventory_sha256": "074f827e604619719d99364ba6512bb1cbc44c6937a1ec697dd247097359fc62",
+  "historical_owner_exception": "The complete BaseChange source with SHA2562f12c7f5f409bfd83b9f1f12a7314e6d586ee374b414b0a31e886e2a3655de4a remains unrecovered. Its cached artifact is recorded only as a check dependency and is not uploaded or replaced. This and same-name compatibility owners prevent a joint-build claim.",
+  "execution_record_interpretation": {
+    "frozen_job_role": "Immutable pre-execution command/import specification. A stored status such as PREPARED_NOT_RUN describes preparation, not the later compiler result. The job is preserved to validate the terminal receipt job hash.",
+    "terminal_receipt_role": "The source-matched exit-zero terminal receipt and compiler log below establish the subsequent completed execution. No unrun source is admitted by a preparation record.",
+    "completed_executions": [
+      {
+        "terminal_receipt": "verification/faltings-rr-20261022/isolated/20cdf208a736/evidence/00-receipt.json",
+        "exit_code": 0,
+        "source_sha256": "20cdf208a736c405e6aa646c76b5cfc8265d761063d14c199eab0a18748bdb69",
+        "started_utc": "2026-10-21T16:00:48Z",
+        "ended_utc": "2026-10-21T16:01:06.707596+00:00",
+        "record_role": "Actual completed compiler execution, authoritative for acceptance of this exact source.",
+        "terminal_receipt_job_sha256": "7a732ff718ea628be4813cdaaafd97549accb7b471d6622ede0b20fe104a0210",
+        "matches_frozen_job_sha256": true
+      }
+    ]
+  }
+}

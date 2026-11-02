@@ -1,0 +1,302 @@
+{
+  "schema": "exact_whole_source_checked_unit_v3",
+  "module": "FaltingsRROriginalQuotientH0TmulOriginal07Check",
+  "source_path": "verification/faltings-rr-20261022/isolated/41bdd432c0f8/FaltingsRROriginalQuotientH0TmulOriginal07Check.lean",
+  "source_sha256": "41bdd432c0f899657a884004d4d89e3b3c2aa31b6d21421910b8b42f1d09995c",
+  "source_bytes": 6682,
+  "source_bytes_unchanged": true,
+  "historical_source_comments_preserved": true,
+  "historical_compilation_comment_resolution": "Comments saying SOURCE ONLY, UNCOMPILED or not yet checked are preserved. For compilation status, the later exact whole-source exit-zero receipt supersedes them. Mathematical scope limitations in comments remain valid.",
+  "validation": "Whole exact source compiled successfully in recorded Lean4.28 import view. Named audits are limited to declarations actually printed; donor units without a named audit are identified below.",
+  "not_claimed": [
+    "joint build of isolated snapshots",
+    "finished geometric horizontal/vertical/infinite increment",
+    "final arithmetic Riemann-Roch theorem"
+  ],
+  "source_token_scan": "No sorry/admit/custom axiom declaration outside comments and strings.",
+  "checks": [
+    {
+      "receipt": "verification/faltings-rr-20261022/isolated/41bdd432c0f8/evidence/00-receipt.json",
+      "original_receipt_sha256": "ec35978e6748a0664485353c4ef90ff3051b979e52813116e79004b0a7c0faa9",
+      "exit_code": 0,
+      "receipt_source_sha256": "41bdd432c0f899657a884004d4d89e3b3c2aa31b6d21421910b8b42f1d09995c",
+      "compiler_log": "verification/faltings-rr-20261022/isolated/41bdd432c0f8/evidence/00-compiler.log",
+      "original_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "compilation_role": "primary_unit_whole_source",
+      "compiled_source_path": "verification/faltings-rr-20261022/isolated/41bdd432c0f8/FaltingsRROriginalQuotientH0TmulOriginal07Check.lean",
+      "compiled_source_hash_matches_receipt": true,
+      "comparison_rule": "Receipt SHA256 is compared to the exact compiled source named here, not to a different imported primary unit."
+    },
+    {
+      "receipt": "verification/faltings-rr-20261022/isolated/41bdd432c0f8/evidence/01-receipt.json",
+      "original_receipt_sha256": "9787f1b58041cded41fc5c1cd7b68a9c7b90d8aac0934c881ebcce31d1064dbd",
+      "exit_code": 0,
+      "receipt_source_sha256": "db260fa2fa3888a02eb2a6405107c46b11ae998b978443ccbbca32b18f4d9e9f",
+      "compiler_log": "verification/faltings-rr-20261022/isolated/41bdd432c0f8/evidence/01-compiler.log",
+      "original_log_sha256": "e8d41ed79717758c7da0564283d5db8c95e32f4730db848bb0c5103a347d5239",
+      "compilation_role": "separate_named_audit_whole_source",
+      "compiled_source_path": "verification/faltings-rr-20261022/isolated/41bdd432c0f8/audits/FaltingsRROriginalQuotientH0TmulOriginalAudit08.lean",
+      "compiled_source_hash_matches_receipt": true,
+      "comparison_rule": "Receipt SHA256 is compared to the exact compiled source named here, not to a different imported primary unit.",
+      "audit_of_primary_unit": {
+        "primary_source_path": "verification/faltings-rr-20261022/isolated/41bdd432c0f8/FaltingsRROriginalQuotientH0TmulOriginal07Check.lean",
+        "primary_source_sha256": "41bdd432c0f899657a884004d4d89e3b3c2aa31b6d21421910b8b42f1d09995c",
+        "printed_primary_declarations": [
+          "ArithCoh.Faltings.RiemannRochConstruction.arithmeticOriginalQuotientH0_tmul",
+          "ArithCoh.Faltings.RiemannRochConstruction.arithmeticOriginalQuotientH0_tmul_original"
+        ],
+        "other_printed_declarations": [],
+        "coverage": "Only these printed declarations are claimed audited; source/receipt/import records retain the exact checked dependency view."
+      }
+    }
+  ],
+  "audit_sources": [
+    {
+      "path": "verification/faltings-rr-20261022/isolated/41bdd432c0f8/audits/FaltingsRROriginalQuotientH0TmulOriginalAudit08.lean",
+      "sha256": "db260fa2fa3888a02eb2a6405107c46b11ae998b978443ccbbca32b18f4d9e9f"
+    }
+  ],
+  "provenance": {
+    "module": "FaltingsRROriginalQuotientH0TmulOriginal07Check",
+    "source_sha256": "41bdd432c0f899657a884004d4d89e3b3c2aa31b6d21421910b8b42f1d09995c",
+    "source_bytes": 6682,
+    "role": "accepted_owner_leaf",
+    "whole_source_accepted": true,
+    "source_hash_reverified": true,
+    "already_in_final338_manifest": false,
+    "receipt_sha256": "ec35978e6748a0664485353c4ef90ff3051b979e52813116e79004b0a7c0faa9",
+    "exit_code": 0,
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "named_axiom_audits": [],
+    "audit_scope": "no_named_audit_in_this_log",
+    "direct_imports": [
+      "FaltingsRROriginalQuotientH0StoredFunctionApplication01",
+      "FaltingsRROriginalSupportH0SectionsApplyCheck",
+      "FaltingsRROriginalQuotientMateUnitSectionCheck",
+      "FaltingsRROriginalQuotientTensorNormalization07Check",
+      "FaltingsRROriginalQuotientH0Construction07Check",
+      "FaltingsRROriginalQuotientDefinitions",
+      "FaltingsRiemannRochBaseChange",
+      "RequestProject.DRR.Divisor.RelativeCartierCore",
+      "RequestProject.DRR.Divisor.SupportedQuotientH1",
+      "RequestProject.ClosedImmersion.PushforwardSectionsCore",
+      "RequestProject.Archimedean.OriginalPullbackUnitNaturality",
+      "RequestProject.TwistGeneration.KernelLinearSequencesCore"
+    ],
+    "recorded_import_owners": [],
+    "joint_final_RR_acceptance": false,
+    "publish_compiled_artifacts": false,
+    "elapsed_seconds": 31.325217703997623,
+    "job": "<temporary-check>/faltings-qh0-tmul-original06-20261021/tmul-original07/job.json",
+    "job_sha256": "f3e6771b181310c0852fc88ba74312012687ec0c38daffd67d2a8efdf214de5c",
+    "separate_named_audit": {
+      "source": "<temporary-check>/faltings-qh0-tmul-original06-20261021/tmul-audit08/FaltingsRROriginalQuotientH0TmulOriginalAudit08.lean",
+      "source_sha256": "db260fa2fa3888a02eb2a6405107c46b11ae998b978443ccbbca32b18f4d9e9f",
+      "receipt": "<temporary-check>/faltings-qh0-tmul-original06-20261021/tmul-audit08/receipt.json",
+      "receipt_sha256": "9787f1b58041cded41fc5c1cd7b68a9c7b90d8aac0934c881ebcce31d1064dbd",
+      "log": "<temporary-check>/faltings-qh0-tmul-original06-20261021/tmul-audit08/compiler.log",
+      "log_sha256": "e8d41ed79717758c7da0564283d5db8c95e32f4730db848bb0c5103a347d5239",
+      "named_axiom_audits": [
+        {
+          "declaration": "ArithCoh.Faltings.RiemannRochConstruction.arithmeticOriginalQuotientH0_tmul",
+          "axioms": [
+            "propext",
+            "Quot.sound",
+            "Classical.choice"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.Faltings.RiemannRochConstruction.arithmeticOriginalQuotientH0_tmul_original",
+          "axioms": [
+            "propext",
+            "Quot.sound",
+            "Classical.choice"
+          ]
+        }
+      ]
+    },
+    "recorded_job": {
+      "job": "original_q_h0_literal_tmul_original07_typed_support_section",
+      "source": "<temporary-check>/faltings-qh0-tmul-original06-20261021/source/FaltingsRROriginalQuotientH0TmulOriginal07Check.lean",
+      "source_sha256": "41bdd432c0f899657a884004d4d89e3b3c2aa31b6d21421910b8b42f1d09995c",
+      "source_original": "<temporary-check>/faltings-qh0-tmul-original06-20261021/source/FaltingsRROriginalQuotientH0TmulOriginal06Check.lean",
+      "cwd": "<temporary-check>/faltings-qh0-tmul-original06-20261021/source",
+      "argv": [
+        "/usr/bin/timeout",
+        "--foreground",
+        "180",
+        "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+        "-j1",
+        "-M6500",
+        "-DmaxHeartbeats=200000",
+        "-DsynthInstance.maxHeartbeats=20000",
+        "-DmaxErrors=1",
+        "-o",
+        "<temporary-check>/faltings-qh0-tmul-original06-20261021/build/FaltingsRROriginalQuotientH0TmulOriginal07Check.olean",
+        "FaltingsRROriginalQuotientH0TmulOriginal07Check.lean"
+      ],
+      "environment": {
+        "PATH": "<checked-workspace>/runtime/lean-4.28.0-linux/bin:/usr/bin:/bin",
+        "LEAN_PATH": "<temporary-check>/faltings-qh0-stored-function-application01-20261021/accept180:<temporary-check>/faltings-qh0-tmul-original06-20261021/build:<temporary-check>/faltings-seed-constants-20261021/build:<temporary-check>/faltings-actual-degree-cut-20261021/build:<checked-workspace>/rr-actual-construction01/basechange-naturality/build:<checked-workspace>/rr-actual-construction01/build:<checked-workspace>/rr-actual-construction01/basechange-donors/compat-build:<checked-workspace>/theta-abel-local/source-only-variants/graph-point-slice01/ordered-relative-cech-comparison01/build:<checked-workspace>/theta-abel-local/source-only-variants/graph-point-slice01/ordered-relative-rectangle-comparison01/build:<checked-workspace>/theta-abel-local/source-only-variants/graph-point-slice01/ordered-relative-rectangle-comparison01/context-build:<checked-workspace>/theta-abel-local/source-only-variants/graph-point-slice01/ordered-evaluation-cohomology-normalization01/build:<checked-workspace>/theta-abel-local/source-only-variants/graph-point-slice01/ordered-evaluation-cohomology-normalization01/context-build:<checked-workspace>/theta-abel-local/source-only-variants/graph-point-slice01/ordered-cohomological-determinant-fibre01/build:<checked-workspace>/theta-abel-local/source-only-variants/graph-point-slice01/ordered-quotient-specialized-fibre01/producer05:<checked-workspace>/theta-abel-local/source-only-variants/graph-point-slice01/ordered-determinant-tensor-point-fibre01/build:<checked-workspace>/theta-abel-local/source-only-variants/graph-point-slice01/ordered-determinant-tensor-point-fibre01/context-build:<checked-workspace>/theta-abel-local/source-only-variants/graph-point-slice01/ordered-inverse-determinant-point-fibre01/fibre-isolated-export01/producer-build:<checked-workspace>/theta-abel-local/source-only-variants/graph-point-slice01/point-transition-evaluation01/original-unit-module-qualification01/qualified-build:<checked-workspace>/theta-abel-local/source-only-variants/graph-point-slice01/complex-line-cohomology-finiteness01/isolated-compatible-chain02/build:<checked-workspace>/runtime/mathlib/.lake/build/lib/lean:<checked-workspace>/runtime/mathlib/.lake/packages/Cli/.lake/build/lib/lean:<checked-workspace>/runtime/mathlib/.lake/packages/LeanSearchClient/.lake/build/lib/lean:<checked-workspace>/runtime/mathlib/.lake/packages/Qq/.lake/build/lib/lean:<checked-workspace>/runtime/mathlib/.lake/packages/aesop/.lake/build/lib/lean:<checked-workspace>/runtime/mathlib/.lake/packages/batteries/.lake/build/lib/lean:<checked-workspace>/runtime/mathlib/.lake/packages/importGraph/.lake/build/lib/lean:<checked-workspace>/runtime/mathlib/.lake/packages/plausible/.lake/build/lib/lean:<checked-workspace>/runtime/mathlib/.lake/packages/proofwidgets/.lake/build/lib/lean:<checked-workspace>/runtime/lean-4.28.0-linux/lib/lean",
+        "LEAN_SRC_PATH": "<checked-workspace>/theta-abel-local/source-only-variants/graph-point-slice01/ordered-relative-cech-comparison01/source:<checked-workspace>/theta-abel-local/source-only-variants/graph-point-slice01/ordered-relative-rectangle-comparison01/source:<checked-workspace>/h1-basechange-factored/source:<checked-workspace>/theta-abel-local/source-only-variants/graph-point-slice01/ordered-evaluation-cohomology-normalization01/source:<checked-workspace>/theta-abel-local/source-only-variants/graph-point-slice01/ordered-cohomological-determinant-fibre01/source:<checked-workspace>/theta-abel-local/source-only-variants/graph-point-slice01/ordered-quotient-specialized-fibre01/source:<checked-workspace>/theta-abel-local/source-only-variants/graph-point-slice01/ordered-determinant-tensor-point-fibre01/source:<checked-workspace>/theta-abel-local/source-only-variants/graph-point-slice01/ordered-inverse-determinant-point-fibre01/fibre-isolated-export01/source:<checked-workspace>/theta-abel-local/source-only-variants/graph-point-slice01/point-transition-evaluation01/original-unit-module-qualification01/qualified-source:<checked-workspace>/theta-abel-local/source-only-variants/graph-point-slice01/complex-line-cohomology-finiteness01/isolated-compatible-chain02/source:<checked-workspace>/runtime/mathlib:<checked-workspace>/runtime/mathlib/.lake/packages/Cli:<checked-workspace>/runtime/mathlib/.lake/packages/LeanSearchClient:<checked-workspace>/runtime/mathlib/.lake/packages/Qq:<checked-workspace>/runtime/mathlib/.lake/packages/aesop:<checked-workspace>/runtime/mathlib/.lake/packages/batteries:<checked-workspace>/runtime/mathlib/.lake/packages/importGraph:<checked-workspace>/runtime/mathlib/.lake/packages/plausible:<checked-workspace>/runtime/mathlib/.lake/packages/proofwidgets:<checked-workspace>/ordered-family/source"
+      },
+      "import_locks": [
+        {
+          "module": "FaltingsRROriginalQuotientH0StoredFunctionApplication01",
+          "artifact": "<temporary-check>/faltings-qh0-stored-function-application01-20261021/accept180/FaltingsRROriginalQuotientH0StoredFunctionApplication01.olean",
+          "sha256": "c3b1235312223e79331fbf13843476aac3b06701451217a87f24ace867962899",
+          "existing_companions": []
+        },
+        {
+          "module": "FaltingsRROriginalQuotientMateUnitSectionCheck",
+          "artifact": "<temporary-check>/faltings-seed-constants-20261021/build/FaltingsRROriginalQuotientMateUnitSectionCheck.olean",
+          "sha256": "2ccf4e8a69c49ceaabd93893acf1fe87163a4aa9a7d3b0231e1bb21083e80095",
+          "existing_companions": []
+        },
+        {
+          "module": "FaltingsRROriginalQuotientH0Construction07Check",
+          "artifact": "<temporary-check>/faltings-seed-constants-20261021/build/FaltingsRROriginalQuotientH0Construction07Check.olean",
+          "sha256": "2a47e68e6a0e943366f5a078623a53e1fbee3ad7a06fdc5547b1b5f8b778bf98",
+          "existing_companions": []
+        },
+        {
+          "module": "FaltingsRROriginalQuotientDefinitions",
+          "artifact": "<temporary-check>/faltings-seed-constants-20261021/build/FaltingsRROriginalQuotientDefinitions.olean",
+          "sha256": "4b1e2b57a83e42ae75e7346a831ebf553b8311a8ecb9c46c35b6a1abf7d6cdfc",
+          "existing_companions": []
+        },
+        {
+          "module": "FaltingsRiemannRochBaseChange",
+          "artifact": "<temporary-check>/faltings-actual-degree-cut-20261021/build/FaltingsRiemannRochBaseChange.olean",
+          "sha256": "a43203b5f92b428bc7e0121c5343d599130e6d1b974329320c83033998ce4e3e",
+          "existing_companions": []
+        },
+        {
+          "module": "RequestProject.DRR.Divisor.RelativeCartierCore",
+          "artifact": "<temporary-check>/faltings-seed-constants-20261021/build/RequestProject/DRR/Divisor/RelativeCartierCore.olean",
+          "sha256": "ee40f16b437f1980e1306f4ace6a58461719b61af5cfc9bf6fee62a2c6197cc5",
+          "existing_companions": []
+        },
+        {
+          "module": "RequestProject.DRR.Divisor.SupportedQuotientH1",
+          "artifact": "<temporary-check>/faltings-seed-constants-20261021/build/RequestProject/DRR/Divisor/SupportedQuotientH1.olean",
+          "sha256": "9e3f46c4ed2a61197db929932e6513eab8570c2a5a571593bad4cab7d0da017b",
+          "existing_companions": []
+        },
+        {
+          "module": "RequestProject.ClosedImmersion.PushforwardSectionsCore",
+          "artifact": "<temporary-check>/faltings-seed-constants-20261021/build/RequestProject/ClosedImmersion/PushforwardSectionsCore.olean",
+          "sha256": "92efa91c8fac6d985c6d36b1ed4fd4420bfb76f068d751c3329bf0e204f50442",
+          "existing_companions": []
+        },
+        {
+          "module": "RequestProject.Archimedean.OriginalPullbackUnitNaturality",
+          "artifact": "<temporary-check>/faltings-seed-constants-20261021/build/RequestProject/Archimedean/OriginalPullbackUnitNaturality.olean",
+          "sha256": "a2116ccb6d541f38debf9a0cf4e6ebd9eeb388ddcbaa9d1be3010d60a981c7f6",
+          "existing_companions": []
+        },
+        {
+          "module": "RequestProject.TwistGeneration.KernelLinearSequencesCore",
+          "artifact": "<temporary-check>/faltings-seed-constants-20261021/build/RequestProject/TwistGeneration/KernelLinearSequencesCore.olean",
+          "sha256": "feb082253efe24428fab373a130085445ec8e5e234094633ead1b82ba6b4de1f",
+          "existing_companions": []
+        },
+        {
+          "module": "FaltingsRROriginalSupportH0SectionsApplyCheck",
+          "artifact": "<temporary-check>/faltings-qh0-tmul-original06-20261021/build/FaltingsRROriginalSupportH0SectionsApplyCheck.olean",
+          "sha256": "929f998ff1fe98f1c43b1a32d4e7c63f7d68917dcb6950a5018081ab2acda802",
+          "existing_companions": []
+        },
+        {
+          "module": "FaltingsRROriginalQuotientTensorNormalization07Check",
+          "artifact": "<temporary-check>/faltings-qh0-tmul-original06-20261021/build/FaltingsRROriginalQuotientTensorNormalization07Check.olean",
+          "sha256": "6954cebfb0d47286365f913724b9687b92b3ab3dbd927840ac7f357180b35b37",
+          "existing_companions": []
+        }
+      ],
+      "stdout_stderr_log": "<temporary-check>/faltings-qh0-tmul-original06-20261021/tmul-original07/compiler.log",
+      "receipt": "<temporary-check>/faltings-qh0-tmul-original06-20261021/tmul-original07/receipt.json",
+      "limits": {
+        "wall_seconds": 180,
+        "threads": 1,
+        "memory_mib": 6500,
+        "max_output_bytes": 16384,
+        "minimum_persistent_free_bytes": 5368709120,
+        "emit_artifact": true,
+        "build_dependencies": false,
+        "maximum_artifact_bytes": 4194304
+      },
+      "target_declaration": "ArithCoh.Faltings.RiemannRochConstruction.arithmeticComplexQuotientH0Sections_support_apply",
+      "scope": "Exact literal tmul06 consumer; only annotate the two final smul arguments with the original \u0393(pullback(actualSupportInclusion)(complexLine N),top) carrier. No map, action, theorem premise, or earlier proof changed. Reuse all existing accepted artifacts; full180s source check and separate named audit.",
+      "last_executed_different_source": {
+        "source_sha256": "03b91c243ca5d10454401922711d7848db5be1a768a9afdd464f14fbb9a5f16d",
+        "receipt": "<checked-workspace>/rr-actual-construction01/basechange-quotient/logs/quotient_h0proofargumenttransport01/receipt.json",
+        "exit_code": 1
+      },
+      "current_source_receipt_status": "SOURCE-ONLY UNRUN; previous06 failed only final smul operand metavariable at line101.",
+      "history": [
+        {
+          "source_sha256": "8acc61726b0a7d52f3f77a2c0b7a1855c4325ebb582336e65886c422e97b7fef",
+          "receipt": "<temporary-check>/faltings-qh0-proofargumenttransport02-resume-20261021/receipt.json",
+          "status": "exit1; first original-left-coercion raw endpoint mismatch"
+        },
+        {
+          "source_sha256": "4ccf24c200e34a13dcc828a129d49952285cf092b3dd341b36ee80c651abf042",
+          "receipt": "<temporary-check>/faltings-qh0-proofargument-endpoint-diagnostic-20261021/receipt.json",
+          "status": "intentional diagnostic exit1; DFunLike.coe argument0 let T\u03c3 versus LinearEquiv/14; both head-normalize to LinearEquiv/14"
+        },
+        {
+          "source_sha256": "b340e56f724710ccb771d653c8b919dd8ac21e1ba2dc9f6fa1739fd05c51e02d",
+          "receipt": "<temporary-check>/faltings-qh0-right-endpoint-diagnostic-20261021/receipt.json",
+          "status": "intentional exit1 4.478s; right/arg0/arg2 Complex.instSemiring versus CommSemiring.toSemiring; data projection, not proof"
+        },
+        {
+          "source_sha256": "bcefe663c170c899d05aadb4b0a12265f737d2ce59667022f80c331cef24da8a",
+          "receipt": "<temporary-check>/faltings-qh0-right-data-collection-20261021/receipt.json",
+          "status": "intentional exit1 5.060s; exactly one remaining distinct raw nonproof node: Complex.instCommSemiring versus CommRing.toCommSemiring, both CommSemiring \u2102"
+        },
+        {
+          "source_sha256": "1c0f41dc4fc306726840ea92cb7a7f0c7cf3f4bd9c5f11d354b109984f8bb313",
+          "receipt": "<temporary-check>/faltings-qh0-carrier-kernel-diagnostic02-20261021/receipt.json",
+          "status": "isolated native Kernel.check and raw expected type comparison for hCarrier returned; full target unassigned/unaccepted"
+        }
+      ],
+      "artifact": "<temporary-check>/faltings-qh0-tmul-original06-20261021/build/FaltingsRROriginalQuotientH0TmulOriginal07Check.olean",
+      "required_receipts": [
+        {
+          "receipt": "<temporary-check>/faltings-qh0-stored-function-audit02-20261021/receipt.json",
+          "source_sha256": "ac3e605dcb15f48016c9e98706d9bbed8f1b3375f7d8d8dce0a558639ba5a956"
+        },
+        {
+          "receipt": "<temporary-check>/faltings-qh0-tmul-original06-20261021/FaltingsRROriginalSupportH0SectionsApplyCheck/receipt.json",
+          "source_sha256": "9496356a4e01ac6c5f4004ba4820a87bc5db50e1cdffbac5f31ec13f4187e791",
+          "artifact": "<temporary-check>/faltings-qh0-tmul-original06-20261021/build/FaltingsRROriginalSupportH0SectionsApplyCheck.olean"
+        },
+        {
+          "receipt": "<temporary-check>/faltings-qh0-tmul-original06-20261021/FaltingsRROriginalQuotientTensorNormalization07Check/receipt.json",
+          "source_sha256": "0a525e62aec59f63565a1b754cfca06081c2a346fe5a9c09df3592aadcb54901",
+          "artifact": "<temporary-check>/faltings-qh0-tmul-original06-20261021/build/FaltingsRROriginalQuotientTensorNormalization07Check.olean"
+        }
+      ]
+    }
+  },
+  "source_inventory_sha256": "534dcea53e4bf01b04ee7ca27b0bafada08d05fa7d924c14f5369522856cb29b",
+  "historical_owner_exception": "The complete BaseChange source with SHA2562f12c7f5f409bfd83b9f1f12a7314e6d586ee374b414b0a31e886e2a3655de4a remains unrecovered. Its cached artifact is recorded only as a check dependency and is not uploaded or replaced. This and same-name compatibility owners prevent a joint-build claim.",
+  "execution_record_interpretation": {
+    "frozen_job_role": "Immutable pre-execution command/import specification. A stored status such as PREPARED_NOT_RUN describes preparation, not the later compiler result. The job is preserved to validate the terminal receipt job hash.",
+    "terminal_receipt_role": "The source-matched exit-zero terminal receipt and compiler log below establish the subsequent completed execution. No unrun source is admitted by a preparation record.",
+    "completed_executions": [
+      {
+        "terminal_receipt": "verification/faltings-rr-20261022/isolated/41bdd432c0f8/evidence/00-receipt.json",
+        "exit_code": 0,
+        "source_sha256": "41bdd432c0f899657a884004d4d89e3b3c2aa31b6d21421910b8b42f1d09995c",
+        "started_utc": null,
+        "ended_utc": null,
+        "record_role": "Actual completed compiler execution, authoritative for acceptance of this exact source.",
+        "terminal_receipt_job_sha256": "f3e6771b181310c0852fc88ba74312012687ec0c38daffd67d2a8efdf214de5c",
+        "matches_frozen_job_sha256": true
+      }
+    ],
+    "preserved_preparation_status": null
+  }
+}

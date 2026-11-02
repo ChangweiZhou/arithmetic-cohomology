@@ -1,0 +1,58 @@
+{
+  "module": "RequestProject.Faltings.OriginalPrimeOrderedNormFamily",
+  "source": "<temporary-check>/faltings-whole-rr-source-bindings10-20261022/source/RequestProject/Faltings/OriginalPrimeOrderedNormFamily.lean",
+  "source_sha256": "8274791022bbd3bb92570ae3dd17ff35806cc9b12f31c455dc1311831701124d",
+  "source_root": "<temporary-check>/faltings-whole-rr-source-bindings10-20261022/source",
+  "environment": "<temporary-check>/faltings-whole-rr-source-bindings10-20261022/environment.json",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/Faltings/OriginalPrimeOrderedNormFamily.olean",
+  "imports": [
+    {
+      "module": "FaltingsPrimeHorizontalOrderedKernel",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsPrimeHorizontalOrderedKernel.olean",
+      "sha256": "4a915cc9eb5b84286d5ae7f9751cbc6f8ca43beef5cf87dab1b8e9ef5ff8704c"
+    },
+    {
+      "module": "FaltingsOrderedCohomologicalDeterminantFibre",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsOrderedCohomologicalDeterminantFibre.olean",
+      "sha256": "bc1936981e84d3a0976971b13a846dcd4f7cc4925cdfdfb4e6f4d7c4a6885fbb"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexPointInsertion.ComplexPointNormTransport",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/Archimedean/ComplexPointInsertion/ComplexPointNormTransport.olean",
+      "sha256": "922ddb1bfbf6216a26d4286f1ec0db4aa2503d14a6da34919bd54b439c3aeb33"
+    }
+  ],
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualFaltingsRiemannRoch",
+  "reason": "Necessary source in fixed endpoint closure: FaltingsRRActualFinalAssembly03 -> FaltingsRRActualTerminalFold -> FaltingsRRActualWholeInfinity -> FaltingsRRActualFiniteSignedNorm -> RequestProject.Faltings.OriginalPrimeOrderedNormFamily",
+  "selection_manifest": "<temporary-check>/faltings-whole-rr-source-bindings10-20261022/REQUIRED_SOURCE_OWNER_SELECTION.json",
+  "selection_sha256": "3b0c8203ae461c3a01bdb987bf5cae169089e97b7f80a07bcaa56c84a567142c",
+  "command": [
+    "/usr/bin/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M6500",
+    "-DmaxHeartbeats=200000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=8",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/Faltings/OriginalPrimeOrderedNormFamily.olean",
+    "RequestProject/Faltings/OriginalPrimeOrderedNormFamily.lean"
+  ],
+  "status": "ACCEPTED_SOURCE",
+  "started_utc": "2026-10-22T11:43:34.095854+00:00",
+  "environment_sha256": "4df654f4c42b1663a55cf639ae033bcac9e92a9af6e0dd7acf1402cf1391791e",
+  "exit_code": 0,
+  "elapsed_seconds": 62.789,
+  "finished_utc": "2026-10-22T11:44:36.884789+00:00",
+  "log_sha256": "b7320478679f7316bd601d567df47f67bf64804fe01180ce260551046d944940",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/Faltings/OriginalPrimeOrderedNormFamily.olean",
+      "sha256": "d0a5cfa5dbc92f641ac80903ccf89fbed37ed1cab25aad8850c65f0127734757",
+      "bytes": 576688
+    }
+  ]
+}

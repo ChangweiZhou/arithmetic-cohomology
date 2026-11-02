@@ -1,0 +1,68 @@
+{
+  "module": "RequestProject.SerreLambda.IntegralDeterminantComposition",
+  "source": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/source/RequestProject/SerreLambda/IntegralDeterminantComposition.lean",
+  "source_sha256": "747ddef738d081e79db6eae0c1cb8cb9a7cd1b71678955cf917722c71d8c2bbf",
+  "source_root": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/source",
+  "environment": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/environment.json",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/IntegralDeterminantComposition.olean",
+  "imports": [
+    {
+      "module": "RequestProject.SerreLambda.IntegralTwoTermDeterminantTransport",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/IntegralTwoTermDeterminantTransport.olean",
+      "sha256": "49283849f88dba9b5075ab7032fe6930fb709d9c811dcd4a696b5b2fe3faa8fc"
+    },
+    {
+      "module": "Mathlib.GroupTheory.Perm.Fin",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/Mathlib/GroupTheory/Perm/Fin.olean",
+      "sha256": "4c6a12852cf25e9f00df87c65092f629db7f9b4de4f62ca00804a84e30115a93"
+    },
+    {
+      "module": "Mathlib.Algebra.BigOperators.Fin",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/Mathlib/Algebra/BigOperators/Fin.olean",
+      "sha256": "fac59e7107df82ea641b44c1529654b14329b8eefe515ea973fd5fbcbb3b3dda"
+    }
+  ],
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualFaltingsRiemannRoch",
+  "reason": "Necessary source in fixed endpoint closure: FaltingsRRActualFinalAssembly03 -> FaltingsRRVerticalQuadraticHead -> FaltingsRRVerticalFixedPowerChi -> FaltingsRRVerticalSignedStep -> FaltingsRRVerticalCanonicalPresentationDegree -> FaltingsRRVerticalCanonicalCorrection -> FaltingsRRVerticalNativeTwoRowIndices -> FaltingsRRVerticalArithmeticDualIndices -> RequestProject.SerreLambda.CommonCechSourceModelHomotopy -> RequestProject.SerreLambda.IntegralCoverDeterminant -> RequestProject.SerreLambda.IntegralModelDeterminant -> RequestProject.SerreLambda.IntegralDeterminantComposition",
+  "selection_manifest": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/REQUIRED_SOURCE_OWNER_SELECTION.json",
+  "selection_sha256": "1fcebc9ae62b224ab187c9cfd9215024a3c5189d78bd7744faf0728231ad14ee",
+  "command": [
+    "/usr/bin/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M6500",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=1",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/IntegralDeterminantComposition.olean",
+    "RequestProject/SerreLambda/IntegralDeterminantComposition.lean"
+  ],
+  "status": "ACCEPTED_SOURCE",
+  "started_utc": "2026-10-22T15:03:02.500785+00:00",
+  "environment_sha256": "e6ff1b8dafd6a50ad3d5e730f853f2a9055bb183aeafa5f8d4b2951a44435b54",
+  "exit_code": 0,
+  "elapsed_seconds": 49.938,
+  "finished_utc": "2026-10-22T15:03:52.438573+00:00",
+  "log_sha256": "b25951ab4c5870da365a3df0a755009d2b891313d4d5035cb2941013fd66377b",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/IntegralDeterminantComposition.olean.private",
+      "sha256": "eabcac5f60fffb07c229105bbe219349eab3d37e5cf1bd70692a9dae0ebc256e",
+      "bytes": 2291264
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/IntegralDeterminantComposition.olean.server",
+      "sha256": "9ca93ac28ebac65b91a992ddef53b8ca8636490755425aba7d450dce7a481b02",
+      "bytes": 17952
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/IntegralDeterminantComposition.olean",
+      "sha256": "d09e01261af1bc488a212340e0f17363e22cacada55c44c7eebbf780d2f8d907",
+      "bytes": 880184
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "module": "RequestProject.Arith.ReversedDual",
+  "source": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/source/RequestProject/Arith/ReversedDual.lean",
+  "source_sha256": "f96f8db6a02ce8c156ddd6debe78779d0cd7057aa474469d83fb36795bbdc65b",
+  "source_root": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/source",
+  "environment": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/environment.json",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/Arith/ReversedDual.olean",
+  "imports": [
+    {
+      "module": "RequestProject.Arith.TwoTermCone",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/Arith/TwoTermCone.olean",
+      "sha256": "49a078bbff006f1a3c3a0485c94d6b054c5d53d693658f4c465bda6cbc7fe673"
+    }
+  ],
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualFaltingsRiemannRoch",
+  "reason": "Necessary source in fixed endpoint closure: FaltingsRRActualFinalAssembly03 -> FaltingsRRActualTerminalFold -> FaltingsRRActualWholeInfinity -> RequestProject.SerreLambda.IntegralDualDeterminant -> RequestProject.SerreLambda.IntegralTwoTermDeterminantTransport -> RequestProject.Arith.TwoTermQuasiIso -> RequestProject.Arith.ConeNaturality -> RequestProject.Arith.CodifferentDuality -> RequestProject.Arith.ConeDuality -> RequestProject.Arith.ReversedDual",
+  "selection_manifest": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/REQUIRED_SOURCE_OWNER_SELECTION.json",
+  "selection_sha256": "1fcebc9ae62b224ab187c9cfd9215024a3c5189d78bd7744faf0728231ad14ee",
+  "command": [
+    "/usr/bin/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M6500",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=1",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/Arith/ReversedDual.olean",
+    "RequestProject/Arith/ReversedDual.lean"
+  ],
+  "status": "ACCEPTED_SOURCE",
+  "started_utc": "2026-10-22T14:56:58.199323+00:00",
+  "environment_sha256": "e6ff1b8dafd6a50ad3d5e730f853f2a9055bb183aeafa5f8d4b2951a44435b54",
+  "exit_code": 0,
+  "elapsed_seconds": 14.009,
+  "finished_utc": "2026-10-22T14:57:12.208375+00:00",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/Arith/ReversedDual.olean.private",
+      "sha256": "dbe78801426af44e840d5610d5b28803ef2e749b7cab28ed6f190c7cec34c482",
+      "bytes": 661648
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/Arith/ReversedDual.olean.server",
+      "sha256": "26a152336beae363bac34faf8dee76d4228fe281c143759fb9cae3803a86f85e",
+      "bytes": 12912
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/Arith/ReversedDual.olean",
+      "sha256": "ed2dabb5e943d254610c0cc935a256758df96a5a31c4962f81e4556826b31f42",
+      "bytes": 484232
+    }
+  ]
+}

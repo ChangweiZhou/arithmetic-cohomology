@@ -1,0 +1,29 @@
+{
+  "job_sha256": "54a1a2b98d7aac9d1727cc662ba06cc536ca59d3786e9542295cbe7d7e40c942",
+  "source_sha256": "be58e0e06dc60637b1d19debdd482ef2a9d465e5ad52445729c7c255c0dd5923",
+  "argv": [
+    "/usr/bin/timeout",
+    "--foreground",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M6500",
+    "-DmaxHeartbeats=200000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=5",
+    "FaltingsRRActualHorizontalOriginalGenerator.lean"
+  ],
+  "exit_code": 0,
+  "elapsed_seconds": 23.12235286703799,
+  "peak_rss_kib": 4326316,
+  "log_sha256": "1dd690a64fd9ebe113442e92cbbb2a9cd40d1a3dfff374ff973ade634906c360",
+  "log_bytes": 914,
+  "output_cap_hit": false,
+  "import_locks_verified": true,
+  "target_accepted": true,
+  "named_axiom_audit": true,
+  "artifact": null,
+  "artifact_sha256": null,
+  "artifact_emitted": false,
+  "compiler_lane": "serial-owner-only"
+}

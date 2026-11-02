@@ -1,0 +1,64 @@
+FaltingsOriginalReceivingRectangleClass.lean:233:6: warning: unused variable `A`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+FaltingsOriginalReceivingRectangleClass.lean:234:6: warning: unused variable `hA`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'_private.FaltingsOriginalReceivingRectangleClass.0.ArithCoh.Faltings.RiemannRochConstruction.originalModuleAbPushforward_shortExact' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'_private.FaltingsOriginalReceivingRectangleClass.0.ArithCoh.Faltings.RiemannRochConstruction.originalRectangleConnecting_sameRow' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'_private.FaltingsOriginalReceivingRectangleClass.0.ArithCoh.Faltings.RiemannRochConstruction.originalModuleAbPushforwardFunctor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'_private.FaltingsOriginalReceivingRectangleClass.0.ArithCoh.Faltings.RiemannRochConstruction.originalModuleAbPushforward_comp_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'_private.FaltingsOriginalReceivingRectangleClass.0.ArithCoh.Faltings.RiemannRochConstruction.originalRectangleReceivingC_closed' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'_private.FaltingsOriginalReceivingRectangleClass.0.ArithCoh.Faltings.RiemannRochConstruction.originalRectangleReceivingCB' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'_private.FaltingsOriginalReceivingRectangleClass.0.ArithCoh.Faltings.RiemannRochConstruction.originalRectangleReceivingBA' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'_private.FaltingsOriginalReceivingRectangleClass.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticOriginalReceivingRectangleClass' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@arithmeticOriginalReceivingRectangleClass : ∀ {K : Type} [inst : Field K] [inst_1 : NumberField K]
+  (C : ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ) (E : RelEffCartierDivisor C.f) (N : C.X.Modules)
+  (hN : LocallyRankOne N) (aσ : ↑ArithCoh.Faltings.RiemannRochConstruction.embeddingScalarRing✝)
+  (q : CechRes.K (ArithCoh.Faltings.RiemannRochConstruction.arithmeticStandardOpens✝ C) 0 ⟶ modAb (restrictQuot E.ι N))
+  (b : CechRes.K (ArithCoh.Faltings.RiemannRochConstruction.arithmeticStandardOpens✝¹ C) 1 ⟶ modAb N)
+  (c : CechRes.K (ArithCoh.Faltings.RiemannRochConstruction.arithmeticStandardOpens✝² C) 2 ⟶ modAb (twistDown E.ι N))
+  (hc : dK (ArithCoh.Faltings.RiemannRochConstruction.arithmeticStandardOpens✝³ C) 2 ≫ c = 0),
+  c ≫ (TwistGeneration.abelianKernelSequence ((Scheme.Modules.pullbackPushforwardAdjunction E.ι).unit.app N)).f =
+      dK (ArithCoh.Faltings.RiemannRochConstruction.arithmeticStandardOpens✝⁴ C) 1 ≫ b →
+    b ≫ (SheafOfModules.toSheaf C.X.ringCatSheaf).map (insertionSequence E.ι N).g =
+        dK (ArithCoh.Faltings.RiemannRochConstruction.arithmeticStandardOpens✝⁵ C) 0 ≫ q →
+      cechClassHom (originalRectangleTargetCover C σ) ⋯ 0 (originalRectangleReceivingC C σ E N hN aσ c) ⋯ =
+        (Ext.mk₀ ((k0Iso (originalRectangleTargetCover C σ)).hom ≫ originalRectangleReceivingA C σ E N hN aσ q)).comp
+          ⋯.extClass ⋯
+private def ArithCoh.Faltings.RiemannRochConstruction.arithmeticOriginalReceivingRectangleClass : ∀ {K : Type}
+  [inst : Field K] [inst_1 : NumberField K] (C : ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (E : RelEffCartierDivisor C.f) (N : C.X.Modules) (hN : LocallyRankOne N)
+  (aσ : ↑ArithCoh.Faltings.RiemannRochConstruction.embeddingScalarRing✝)
+  (q : CechRes.K (ArithCoh.Faltings.RiemannRochConstruction.arithmeticStandardOpens✝ C) 0 ⟶ modAb (restrictQuot E.ι N))
+  (b : CechRes.K (ArithCoh.Faltings.RiemannRochConstruction.arithmeticStandardOpens✝¹ C) 1 ⟶ modAb N)
+  (c : CechRes.K (ArithCoh.Faltings.RiemannRochConstruction.arithmeticStandardOpens✝² C) 2 ⟶ modAb (twistDown E.ι N))
+  (hc : dK (ArithCoh.Faltings.RiemannRochConstruction.arithmeticStandardOpens✝³ C) 2 ≫ c = 0),
+  c ≫ (TwistGeneration.abelianKernelSequence ((Scheme.Modules.pullbackPushforwardAdjunction E.ι).unit.app N)).f =
+      dK (ArithCoh.Faltings.RiemannRochConstruction.arithmeticStandardOpens✝⁴ C) 1 ≫ b →
+    b ≫ (SheafOfModules.toSheaf C.X.ringCatSheaf).map (insertionSequence E.ι N).g =
+        dK (ArithCoh.Faltings.RiemannRochConstruction.arithmeticStandardOpens✝⁵ C) 0 ≫ q →
+      cechClassHom (originalRectangleTargetCover C σ) ⋯ 0 (originalRectangleReceivingC C σ E N hN aσ c) ⋯ =
+        (Ext.mk₀ ((k0Iso (originalRectangleTargetCover C σ)).hom ≫ originalRectangleReceivingA C σ E N hN aσ q)).comp
+          ⋯.extClass ⋯ :=
+fun {K} [Field K] [NumberField K] C σ E N hN aσ q b c hc hcb hbq =>
+  originalRectangleConnecting_sameRow C σ E N hN (originalRectangleReceivingA C σ E N hN aσ q)
+    (originalRectangleReceivingB C σ E N hN aσ b) (originalRectangleReceivingC C σ E N hN aσ c)
+    (originalRectangleReceivingC_closed C σ E N hN aσ c hc) (originalRectangleReceivingCB C σ E N hN aσ b c hcb)
+    (originalRectangleReceivingBA C σ E N hN aσ q b hbq)

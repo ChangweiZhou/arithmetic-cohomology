@@ -1,0 +1,29 @@
+{
+  "job_sha256": "05046735c20b8dd11e1384ebdbd90eec6a8b778de73ad11bed3f393ef7aa0cab",
+  "source_sha256": "e8cc0071d709709a1c8bbd9d496051eec574081082e494f2b6fcd3e9493b39ae",
+  "argv": [
+    "/usr/bin/timeout",
+    "--foreground",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M6500",
+    "-DmaxHeartbeats=200000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=2",
+    "FaltingsOriginalRestrictionCanonicalPointFrames.lean"
+  ],
+  "exit_code": 0,
+  "elapsed_seconds": 21.298972090997268,
+  "peak_rss_kib": 4335264,
+  "log_sha256": "c1c520a261cdd1ba55755fe7cba5794240ece53387d34cccd18896643db9f2e0",
+  "log_bytes": 578,
+  "output_cap_hit": false,
+  "import_locks_verified": true,
+  "target_accepted": true,
+  "named_axiom_audit": true,
+  "artifact": null,
+  "artifact_sha256": null,
+  "artifact_emitted": false,
+  "compiler_lane": "serial-owner-only"
+}

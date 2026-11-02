@@ -1,0 +1,53 @@
+{
+  "module": "RequestProject.Faltings.SharedGraph",
+  "source": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/source/RequestProject/Faltings/SharedGraph.lean",
+  "source_sha256": "ba7604743135aa03509852b248911a61fb22fea9d995b127335420f5a6a74b14",
+  "source_root": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/source",
+  "environment": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/environment.json",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/Faltings/SharedGraph.olean",
+  "imports": [
+    {
+      "module": "RequestProject.Parshin.Envelope.GraphEnergy",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/Parshin/Envelope/GraphEnergy.olean",
+      "sha256": "35b24562bc83519f61476131b447393a24e3d4a18f18f743ea6cbb63b2a13e9b"
+    },
+    {
+      "module": "Mathlib.Tactic.Ring",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/Mathlib/Tactic/Ring.olean",
+      "sha256": "cd036a8987e01698b5d2e3ef07f2e59a61202e395395e5b73103819eaf537ece"
+    }
+  ],
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualFaltingsRiemannRoch",
+  "reason": "Necessary source in fixed endpoint closure: FaltingsRRActualFinalAssembly03 -> FaltingsRRActualTerminalFold -> RequestProject.Faltings.RRVariation -> RequestProject.Faltings.SharedGraph",
+  "selection_manifest": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/REQUIRED_SOURCE_OWNER_SELECTION.json",
+  "selection_sha256": "1fcebc9ae62b224ab187c9cfd9215024a3c5189d78bd7744faf0728231ad14ee",
+  "command": [
+    "/usr/bin/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M6500",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=1",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/Faltings/SharedGraph.olean",
+    "RequestProject/Faltings/SharedGraph.lean"
+  ],
+  "status": "ACCEPTED_SOURCE",
+  "started_utc": "2026-10-22T16:15:10.154351+00:00",
+  "environment_sha256": "e6ff1b8dafd6a50ad3d5e730f853f2a9055bb183aeafa5f8d4b2951a44435b54",
+  "exit_code": 0,
+  "elapsed_seconds": 2.465,
+  "finished_utc": "2026-10-22T16:15:12.618984+00:00",
+  "log_sha256": "cff6915506e70990ea6889059df3efeed9882913365657042fc48d37bdf02b80",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/Faltings/SharedGraph.olean",
+      "sha256": "ee3cc39888b46653c7af54d9895d5454fc735176b3b5e762be452a0938430b60",
+      "bytes": 280184
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+--- compiled-original/FaltingsRRActualVerticalSelfRestrictionDegree.lean
++++ comment-cleaned/FaltingsRRActualVerticalSelfRestrictionDegree.lean
+@@ -1,13 +1,13 @@
+ import Mathlib.RingTheory.Ideal.Norm.AbsNorm
+ import FaltingsRRActualNativeDivisorDegree
+ 
+-/- PRIVATE UNCOMPILED SOURCE-ONLY literal vertical diagonal contribution.
++/- PRIVATE literal vertical diagonal contribution.
+ The imported, accepted producer restricts the same actual signed O(D) through
+ its original native immersion and applies the independent finite-zero-scheme
+ degree. Specializing D to finitePrime p therefore needs no carrier-changing
+ iso, no Euler definition, no self-value parameter, and no degree hypothesis.
+ This is only the numeric diagonal producer, not the intersection evaluation
+-or vertical RR increment theorem. No compiler/build/import view was invoked. -/
++or vertical RR increment theorem. -/
+ noncomputable section
+ set_option autoImplicit false
+ open AlgebraicGeometry NumberField

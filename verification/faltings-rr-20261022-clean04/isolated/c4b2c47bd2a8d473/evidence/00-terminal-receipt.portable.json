@@ -1,0 +1,88 @@
+{
+  "module": "RequestProject.ClosedImmersion.GlobalCoherence",
+  "source": "<temporary-check>/faltings-projective-owner-cut-compat01-uncompiled-20261022/source/RequestProject/ClosedImmersion/GlobalCoherence.lean",
+  "source_root": "<temporary-check>/faltings-projective-owner-cut-compat01-uncompiled-20261022/source",
+  "source_sha256": "c4b2c47bd2a8d4732a7741649a8603439145b6dfc355f71ac51d7a986c4d5aab",
+  "environment": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/environment.json",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/ClosedImmersion/GlobalCoherence.olean",
+  "imports": [
+    {
+      "module": "RequestProject.ClosedImmersion.AffineBaseChange",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/ClosedImmersion/AffineBaseChange.olean",
+      "sha256": "a08868948dfe72e692de2064a74b2a95ada1c443481dbcd72c9b9c4ef3a4c29d"
+    },
+    {
+      "module": "RequestProject.ClosedImmersion.CoherenceDescent",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/ClosedImmersion/CoherenceDescent.olean",
+      "sha256": "581432b6adc0dac4248b36c2ebe579ea97b5054e7c220e6e832b76980f2f70f9"
+    },
+    {
+      "module": "RequestProject.ClosedImmersion.ChartCompatibility",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/ClosedImmersion/ChartCompatibility.olean",
+      "sha256": "fb4b431799124bfdfb513a024ee58d3a3a1ca65672a86af52a332a1a17573cc6"
+    },
+    {
+      "module": "RequestProject.ClosedImmersion.AffinePushforward",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/ClosedImmersion/AffinePushforward.olean",
+      "sha256": "2cffc94912c5619b3bed2cd9d17bc8ef1133750c8c8f82736c585d19394a694a"
+    },
+    {
+      "module": "RequestProject.ClosedImmersion.ChartModules",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/ClosedImmersion/ChartModules.olean",
+      "sha256": "9f88ff6a7bea29de20721e48a055b30d28026699530260f0aabb73397d081063"
+    },
+    {
+      "module": "Mathlib.AlgebraicGeometry.Noetherian",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/Mathlib/AlgebraicGeometry/Noetherian.olean",
+      "sha256": "656625db2f9608250ec5d7e896aeb10df779aef09f2bf7f16c3b341d5bf370b0"
+    },
+    {
+      "module": "RequestProject.ClosedImmersion.LinePushforwardFinitePresentationCore",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/ClosedImmersion/LinePushforwardFinitePresentationCore.olean",
+      "sha256": "6b575d0a7413e25d2badc73ab74ff071ee79bb113044e143336eae8b7c1ef9fd"
+    }
+  ],
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualFaltingsRiemannRoch",
+  "reason": "Necessary existing-owner compatibility cut. Exact shared declarations reused from accepted Core owners; unique bodies retained. GlobalCoherence explicit universe-annotation difference recorded, not claimed byte-identical.",
+  "owner_manifest": "<temporary-check>/faltings-projective-owner-cut-compat01-uncompiled-20261022/EXACT_OWNER_CUT_MANIFEST.json",
+  "owner_manifest_sha256": "ff295183630b53e8889699c09c3cf34a4ea306f7c931ac4e31c9743c3204eece",
+  "command": [
+    "/usr/bin/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M6500",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=1",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/ClosedImmersion/GlobalCoherence.olean",
+    "RequestProject/ClosedImmersion/GlobalCoherence.lean"
+  ],
+  "status": "ACCEPTED_SOURCE",
+  "started_utc": "2026-10-22T13:33:55.229481+00:00",
+  "environment_sha256": "4336278e66b099be05fb65c63243d915c423f321dc139edc4f8bff7cef56c3fc",
+  "exit_code": 0,
+  "elapsed_seconds": 3.847,
+  "finished_utc": "2026-10-22T13:33:59.076462+00:00",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/ClosedImmersion/GlobalCoherence.olean.private",
+      "sha256": "e34aa2b8549f5be3b64df68dc843f443915b61fa7c015693c5646166c3da24be",
+      "bytes": 45072
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/ClosedImmersion/GlobalCoherence.olean.server",
+      "sha256": "f534f61e94198dbacb429ff385bbd628500c547c09712cd8e129a34795639363",
+      "bytes": 5688
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/ClosedImmersion/GlobalCoherence.olean",
+      "sha256": "b8a9c8eacd4374eb41dc1ee842b1bf932c04bf072725cf333d09fc6f81418424",
+      "bytes": 129984
+    }
+  ]
+}

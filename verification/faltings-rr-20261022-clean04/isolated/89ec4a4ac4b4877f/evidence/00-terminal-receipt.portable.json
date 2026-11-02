@@ -1,0 +1,68 @@
+{
+  "module": "RequestProject.Faltings.Calculus.ArakelovFractionalLineDegree",
+  "source": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/source/RequestProject/Faltings/Calculus/ArakelovFractionalLineDegree.lean",
+  "source_sha256": "89ec4a4ac4b4877f332653caa23ea6189755edb2c35b5a16e476eb0a192ea8a2",
+  "source_root": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/source",
+  "environment": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/environment.json",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/Faltings/Calculus/ArakelovFractionalLineDegree.olean",
+  "imports": [
+    {
+      "module": "RequestProject.Faltings.Calculus.ArakelovPrincipalProductFormula",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/Faltings/Calculus/ArakelovPrincipalProductFormula.olean",
+      "sha256": "b26eaf91b7296628c53bebccd8b1ab07d8fe83c4e8bb4fc539d5b310d5f0d34c"
+    },
+    {
+      "module": "Mathlib.NumberTheory.NumberField.FractionalIdeal",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/Mathlib/NumberTheory/NumberField/FractionalIdeal.olean",
+      "sha256": "6515708c65849a32fbee7a47d7e0896500ae1d485695db6c7e91d6bbc2b43683"
+    },
+    {
+      "module": "Mathlib.RingTheory.FractionalIdeal.Norm",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/Mathlib/RingTheory/FractionalIdeal/Norm.olean",
+      "sha256": "0ad7cee80fdb6ae829f01cfcd351cd276fef0598fd3b108ce75f257477d0053d"
+    }
+  ],
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualFaltingsRiemannRoch",
+  "reason": "Necessary source in fixed endpoint closure: FaltingsRRActualFinalAssembly03 -> FaltingsRRHorizontalQuadraticHead -> FaltingsRRActualHorizontalIntegerHead -> FaltingsRRActualHorizontalFullInsertion -> RequestProject.Faltings.Calculus.ArakelovFractionalLineDegree",
+  "selection_manifest": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/REQUIRED_SOURCE_OWNER_SELECTION.json",
+  "selection_sha256": "1fcebc9ae62b224ab187c9cfd9215024a3c5189d78bd7744faf0728231ad14ee",
+  "command": [
+    "/usr/bin/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M6500",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=1",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/Faltings/Calculus/ArakelovFractionalLineDegree.olean",
+    "RequestProject/Faltings/Calculus/ArakelovFractionalLineDegree.lean"
+  ],
+  "status": "ACCEPTED_SOURCE",
+  "started_utc": "2026-10-22T15:43:30.475788+00:00",
+  "environment_sha256": "e6ff1b8dafd6a50ad3d5e730f853f2a9055bb183aeafa5f8d4b2951a44435b54",
+  "exit_code": 0,
+  "elapsed_seconds": 2.986,
+  "finished_utc": "2026-10-22T15:43:33.461514+00:00",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/Faltings/Calculus/ArakelovFractionalLineDegree.olean.private",
+      "sha256": "8c276a467da5233dedba9229a284b054257155d8720fd1d8de8704f33a5412ac",
+      "bytes": 150064
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/Faltings/Calculus/ArakelovFractionalLineDegree.olean.server",
+      "sha256": "fe6d5793d7081e58a9181493801b2c2b48c87ff974534498ca8d69e4492bdd5b",
+      "bytes": 7680
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/Faltings/Calculus/ArakelovFractionalLineDegree.olean",
+      "sha256": "b93bddeafdb4b665207cc840f56e5297ef3353e3f91d9b736abf42e6cef2c2a5",
+      "bytes": 146680
+    }
+  ]
+}

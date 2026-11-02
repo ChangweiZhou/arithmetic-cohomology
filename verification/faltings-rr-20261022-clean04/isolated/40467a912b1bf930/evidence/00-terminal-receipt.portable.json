@@ -1,0 +1,81 @@
+{
+  "module": "RequestProject.SerreLambda.IntegralTwoTermDeterminantTransport",
+  "source": "<temporary-check>/faltings-integral-transport-oneowner01-20261022/source/RequestProject/SerreLambda/IntegralTwoTermDeterminantTransport.lean",
+  "source_sha256": "40467a912b1bf930a03b858d34bb68c73b25a4513be72b96aa22b187d32ac3d2",
+  "source_root": "<temporary-check>/faltings-integral-transport-oneowner01-20261022/source",
+  "environment": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/environment.json",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/IntegralTwoTermDeterminantTransport.olean",
+  "imports": [
+    {
+      "module": "RequestProject.SerreLambda.IntegralDeterminantLineMaps",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/IntegralDeterminantLineMaps.olean",
+      "sha256": "da9012b00470faeb8e9c9d5a9a621e1c72cefac3e4f9ef800a5bfdb38e6265bc"
+    },
+    {
+      "module": "RequestProject.SerreLambda.IntegralDeterminantAlgebraCore",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/IntegralDeterminantAlgebraCore.olean",
+      "sha256": "6d4c494b787002e2309ee15b875fd57044419b1eaa271a072065281bb525714c"
+    },
+    {
+      "module": "RequestProject.Arith.TwoTermQuasiIso",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/Arith/TwoTermQuasiIso.olean",
+      "sha256": "6008a5a0137946e76c8fa54019dc19393d59caa1f670c3f9e671ac7ed66b6f72"
+    },
+    {
+      "module": "RequestProject.DRR.LambdaClass",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/DRR/LambdaClass.olean",
+      "sha256": "6da5dabce6952ec187898c7b41c0fc2872dc5a3942c4babaf8391d83e1e95a96"
+    },
+    {
+      "module": "Mathlib.LinearAlgebra.Basis.Fin",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/Mathlib/LinearAlgebra/Basis/Fin.olean",
+      "sha256": "cb0a94a717f8f505d57d5dc684f7e14ca0a147165ac34d440f2ab9ae4a01bed9"
+    },
+    {
+      "module": "Mathlib.Algebra.Module.PUnit",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/Mathlib/Algebra/Module/PUnit.olean",
+      "sha256": "3838e2e4ed25ec646807645e41ed1c25db4c11f07472f3be9858170846e90aa4"
+    }
+  ],
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualFaltingsRiemannRoch",
+  "reason": "Original 46 cone/transport/sign bodies unchanged, 26 exact duplicate algebra declarations imported from accepted common owner. Old output sets preserved before rebuilding five dependents.",
+  "command": [
+    "/usr/bin/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M6500",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=1",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/IntegralTwoTermDeterminantTransport.olean",
+    "RequestProject/SerreLambda/IntegralTwoTermDeterminantTransport.lean"
+  ],
+  "status": "ACCEPTED_SOURCE",
+  "started_utc": "2026-10-22T15:44:36.232596+00:00",
+  "environment_sha256": "e6ff1b8dafd6a50ad3d5e730f853f2a9055bb183aeafa5f8d4b2951a44435b54",
+  "exit_code": 0,
+  "elapsed_seconds": 29.518,
+  "finished_utc": "2026-10-22T15:45:05.750600+00:00",
+  "log_sha256": "26d958669ba4f23a9f10e609acc3d771b52754fe91980e0c279de93cf1b19cda",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/IntegralTwoTermDeterminantTransport.olean.private",
+      "sha256": "30610cc598e8504773eeb45e11d6c24569fef3f54fbaf34c30de85cb4fd51617",
+      "bytes": 1045672
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/IntegralTwoTermDeterminantTransport.olean.server",
+      "sha256": "32ac87714a173b14bc1982fef0be51cf67550f5463d94cf7d0e0c9655f6c2541",
+      "bytes": 18504
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/IntegralTwoTermDeterminantTransport.olean",
+      "sha256": "cf75d6dbcb4ed3787c9b2b2da9e280fbd662e8b3016cc8929878a03215f65400",
+      "bytes": 888824
+    }
+  ]
+}
