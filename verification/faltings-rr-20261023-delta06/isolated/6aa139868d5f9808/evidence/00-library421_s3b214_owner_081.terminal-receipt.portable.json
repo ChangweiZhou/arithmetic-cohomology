@@ -1,0 +1,78 @@
+{
+  "order": 81,
+  "phase": "ORIGINAL_PENDING_S3B214_CONTINUATION",
+  "status": "ACCEPTED_SOURCE",
+  "module": "RequestProject.SerreLambda.AffineResolutionBaseChange",
+  "action": "compile_unchanged_pending_original",
+  "source": "<temporary-check>/faltings-s3b214-batched-owner-cut03-uncompiled-20261023/source/RequestProject/SerreLambda/AffineResolutionBaseChange.lean",
+  "source_sha256": "6aa139868d5f9808137f268d3ccac1df6357c7395d4023da1bb459eb711ecdb8",
+  "source_root": "<temporary-check>/faltings-s3b214-batched-owner-cut03-uncompiled-20261023/source",
+  "environment": "<temporary-check>/faltings-s3b214-batched-owner-cut03-uncompiled-20261023/environment.json",
+  "environment_sha256": "5c4a03ba820aa26dbca2cb69b1821a5a8e52197743b9848386257e018e7f1830",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/AffineResolutionBaseChange.olean",
+  "imports": [
+    {
+      "module": "RequestProject.SerreLambda.AffineResolutionExt",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/AffineResolutionExt.olean",
+      "sha256": "bb22fd03a825dc8b7463e4180eae363ec38aa016d4529c67f2a6f59025ea726c",
+      "binding": "EXISTING_PINNED_UNCHANGED_ARTIFACT"
+    },
+    {
+      "module": "RequestProject.SerreLambda.EquationYonedaBaseChange",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/EquationYonedaBaseChange.olean",
+      "sha256": "15f79e768cd9d9437196fff1026ab0a818dde629b48bbc87b1fcfa34913c824c",
+      "binding": "EXISTING_PINNED_UNCHANGED_ARTIFACT"
+    }
+  ],
+  "direct_reverse_cut_predecessors": [],
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualFaltingsRiemannRoch",
+  "reason": "One batched exact owner-compatibility cut for required original S3B173 through214. Shared handwritten declarations reuse their byte-identical accepted Core owners; all unique original declarations and unchanged original consumers retained.",
+  "original_source": {
+    "path": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/source/RequestProject/SerreLambda/AffineResolutionBaseChange.lean",
+    "sha256": "6aa139868d5f9808137f268d3ccac1df6357c7395d4023da1bb459eb711ecdb8",
+    "bytes": 25945
+  },
+  "original_receipt": null,
+  "compiled_type_representation_delta": false,
+  "execution_gate": "Preserve all78 existing families first. Bind null dependency hashes only from successful earlier jobs with exact required source hashes. Stop on failure or hash mismatch; do not compile through stale dependencies.",
+  "job_json": "<temporary-check>/faltings-s3b214-batched-owner-cut03-uncompiled-20261023/jobs/081_AffineResolutionBaseChange/JOB.json",
+  "job_sha256": "77db3ad1dc91e2b0cf6d900f6eca3ffb0f2bb3feddf8cbba4efb52bd2294049e",
+  "command": [
+    "<system-tools>/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M5000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=1",
+    "-DstderrAsMessages=false",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/AffineResolutionBaseChange.olean",
+    "RequestProject/SerreLambda/AffineResolutionBaseChange.lean"
+  ],
+  "started_utc": "2026-10-23T00:47:21.377874+00:00",
+  "exit_code": 0,
+  "elapsed_seconds": 7.883,
+  "finished_utc": "2026-10-23T00:47:29.260939+00:00",
+  "log_sha256": "e0dbc45e4d0008cc3d26a49bc203f09214dae4e67b43c48fd81ece18c957cb09",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/AffineResolutionBaseChange.olean.private",
+      "sha256": "c8233ee01fe81796b00a87848be86564bd7fe4bea8a1711a17eb0992c8a2de5b",
+      "bytes": 744880
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/AffineResolutionBaseChange.olean.server",
+      "sha256": "dfad19b97dd147d678a4d541cc0c204f16c160ea8c9cfffd16317dd566873471",
+      "bytes": 10696
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/AffineResolutionBaseChange.olean",
+      "sha256": "d9b83c2694c83f3c3b2f8538d575ab82d6e548bd9ae20817af417793235ed323",
+      "bytes": 365608
+    }
+  ]
+}

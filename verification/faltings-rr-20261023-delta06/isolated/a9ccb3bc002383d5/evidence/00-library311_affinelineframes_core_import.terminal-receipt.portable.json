@@ -1,0 +1,83 @@
+{
+  "module": "RequestProject.SerreLambda.AffineLineCoefficientFrames",
+  "source": "<temporary-check>/faltings-affinelineframes-canonical-core-import01-uncompiled-20261022/source/RequestProject/SerreLambda/AffineLineCoefficientFrames.lean",
+  "source_sha256": "a9ccb3bc002383d5ed3c14e85d4482bf193fb369a53da28eccfe2b07e6b3b21a",
+  "source_root": "<temporary-check>/faltings-affinelineframes-canonical-core-import01-uncompiled-20261022/source",
+  "environment": "<temporary-check>/faltings-affinelineframes-canonical-core-import01-uncompiled-20261022/environment.json",
+  "environment_sha256": "9e9fe8565f21fd73bba34610b66fe54b43d5e10ac0be161aedd23537f27d6d2c",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/AffineLineCoefficientFrames.olean",
+  "imports": [
+    {
+      "module": "RequestProject.ClosedImmersion.PushforwardSections",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/ClosedImmersion/PushforwardSections.olean",
+      "sha256": "5725674d1ca06e4aec94f22b921c26e7d431270f783a2d486271cda8d59f32e3",
+      "bytes": 38800
+    },
+    {
+      "module": "RequestProject.RelativeCanonical.LineCoordinates",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/RelativeCanonical/LineCoordinates.olean",
+      "sha256": "ce9a47571a46654f0a6a1c929e11866cd290eb36a110801c721417cc129a8842",
+      "bytes": 38984
+    },
+    {
+      "module": "RequestProject.SerreLambda.ExtConormalSourceRestriction",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/ExtConormalSourceRestriction.olean",
+      "sha256": "2071356d0799da83e59035fc1ac78e4a6cef38839ea3c7567716f48350a3d3fb",
+      "bytes": 163320
+    },
+    {
+      "module": "RequestProject.PNCohomology.CanonicalAdapter",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNCohomology/CanonicalAdapter.olean",
+      "sha256": "af204fe2507f80c71df5f4cb7a5d5c383d2e71b690ed47083e3185367663d909",
+      "bytes": 350224
+    },
+    {
+      "module": "RequestProject.RelativeCanonical.ProjectiveCanonicalLineCore",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/RelativeCanonical/ProjectiveCanonicalLineCore.olean",
+      "sha256": "709ba66983b5b31e4205bab1be1731edb8926cd247a05622dda0cf9c51c74c06",
+      "bytes": 47328
+    }
+  ],
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualFaltingsRiemannRoch",
+  "reason": "Pinned S3B128 actual duplicate omegaPN avoided by importing its existing exact Core owner directly. Original consumer bodies and accepted CanonicalAdapter/full Canonical remain unchanged.",
+  "frozen_queue_index": 128,
+  "status": "ACCEPTED_SOURCE",
+  "command": [
+    "<system-tools>/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M6000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=1",
+    "-DstderrAsMessages=false",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/AffineLineCoefficientFrames.olean",
+    "RequestProject/SerreLambda/AffineLineCoefficientFrames.lean"
+  ],
+  "started_utc": "2026-10-22T23:34:48.289355+00:00",
+  "exit_code": 0,
+  "elapsed_seconds": 7.579,
+  "finished_utc": "2026-10-22T23:34:55.868628+00:00",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/AffineLineCoefficientFrames.olean.private",
+      "sha256": "4a6a2660a60f0ddc10f757014cf8d3c29f3e65962dc7003df86bcff4d476e3aa",
+      "bytes": 97704
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/AffineLineCoefficientFrames.olean.server",
+      "sha256": "c84994bfd8a788537eb2a0e28a2cb07756fb7c3b5979cb59429fd96c00cd4f11",
+      "bytes": 6272
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/AffineLineCoefficientFrames.olean",
+      "sha256": "c0c5b9c27c746c24e918264ed91bc7339ddc8ea098bf9dea1d7f51a7ec1ef2ab",
+      "bytes": 241624
+    }
+  ]
+}

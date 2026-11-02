@@ -1,0 +1,73 @@
+{
+  "module": "RequestProject.PNSerreDuality.S3BCycleCorrection",
+  "source": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/source/RequestProject/PNSerreDuality/S3BCycleCorrection.lean",
+  "source_root": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/source",
+  "source_sha256": "a6e877f1f66a234c15c34b4c50e4a4d4688b2676fbc55dd945490d610e4fa508",
+  "environment": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/environment.json",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNSerreDuality/S3BCycleCorrection.olean",
+  "imports": [
+    {
+      "module": "RequestProject.PNSerreDuality.S3BColumns",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNSerreDuality/S3BColumns.olean",
+      "sha256": "ab3ccf9dbefb5e3d1f82855ff7e6e65315c648b7d3ec7553e94074242f2eb5c6"
+    },
+    {
+      "module": "RequestProject.PNSerreDuality.S3BCochainRows",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNSerreDuality/S3BCochainRows.olean",
+      "sha256": "45f9e549b9cb1dae12ad43f4b9106b78cc890a91c384f791effcc8bacec50edb"
+    },
+    {
+      "module": "RequestProject.PNSerreDuality.FiniteCechFiltration",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNSerreDuality/FiniteCechFiltration.olean",
+      "sha256": "07a28e86ff0a76f5631a6625e35f29f18ff620c18c194e443ac919c770716f98"
+    },
+    {
+      "module": "Mathlib.Algebra.Homology.HomotopyCategory.Acyclic",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/Mathlib/Algebra/Homology/HomotopyCategory/Acyclic.olean",
+      "sha256": "1d2cba92d35d0e486a8784bd2303e244b38cf4a0a1141572b5405b58683b1d8f"
+    }
+  ],
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualFaltingsRiemannRoch",
+  "reason": "Necessary fixed original S3B dependency owner integration: TwistResolution existing CohomologyIsoCore and verbatim unique tail; dependent current accepted bodies unchanged. No cohomology proof reconstruction.",
+  "queue_manifest": "<temporary-check>/faltings-twistresolution-shared-owner01-uncompiled-20261022/CENTRAL_EXECUTION_ORDER.json",
+  "queue_manifest_sha256": "6679a434194a18a11cb3a49afe843075164701c8d6e788f7c25cdcf33edab3f6",
+  "command": [
+    "<system-tools>/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M6000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=1",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNSerreDuality/S3BCycleCorrection.olean",
+    "RequestProject/PNSerreDuality/S3BCycleCorrection.lean"
+  ],
+  "status": "ACCEPTED_SOURCE",
+  "started_utc": "2026-10-22T19:35:24.308543+00:00",
+  "environment_sha256": "e6ff1b8dafd6a50ad3d5e730f853f2a9055bb183aeafa5f8d4b2951a44435b54",
+  "exit_code": 0,
+  "elapsed_seconds": 19.801,
+  "finished_utc": "2026-10-22T19:35:44.109964+00:00",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNSerreDuality/S3BCycleCorrection.olean.private",
+      "sha256": "1d00d3c68c44cf69a4fd71ef0102cfabb3eb3865f989517669547d7898d16239",
+      "bytes": 912144
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNSerreDuality/S3BCycleCorrection.olean.server",
+      "sha256": "ebd05de132dbb807a5f25883808ceb67af4b06c028540527710cb94022fe5c1c",
+      "bytes": 8104
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNSerreDuality/S3BCycleCorrection.olean",
+      "sha256": "c504798927f644abdad43a3fd1e4b68fb66d6257c11dedbdb40c90fa876f1c97",
+      "bytes": 306560
+    }
+  ]
+}

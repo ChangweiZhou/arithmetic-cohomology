@@ -1,0 +1,58 @@
+{
+  "module": "RequestProject.DRR.ComplexComparison.FiniteCone",
+  "source": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/source/RequestProject/DRR/ComplexComparison/FiniteCone.lean",
+  "source_sha256": "8ca68a2e17dc734906a3feb73c3a7503516a99814fbbdf0a6d5146d547e75ff9",
+  "source_root": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/source",
+  "environment": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/environment.json",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/DRR/ComplexComparison/FiniteCone.olean",
+  "imports": [
+    {
+      "module": "RequestProject.DRR.ComplexComparison.BaseChange",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/DRR/ComplexComparison/BaseChange.olean",
+      "sha256": "fd0ae6267ad8588875a093ea0cc65e8c21b9d7cda934fd92db66150411f59f43"
+    }
+  ],
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualFaltingsRiemannRoch",
+  "reason": "Necessary source in fixed endpoint closure: FaltingsRRActualFinalAssembly03 -> FaltingsRRHorizontalQuadraticHead -> FaltingsRRHorizontalCanonicalRestrictionIntersection -> FaltingsRRHorizontalAdjunctionProductFormula -> FaltingsRRActualCanonicalResidueDeterminant -> FaltingsRRActualAdjunctionComplexScalar -> FaltingsRRActualAdjunctionPointCoordinate -> FaltingsRRActualArithmeticPointDeterminant04 -> FaltingsRRActualIntegralConeExterior -> FaltingsRRActualConeScalarExtension -> RequestProject.DRR.ComplexComparison.FiniteCone",
+  "selection_manifest": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/REQUIRED_SOURCE_OWNER_SELECTION.json",
+  "selection_sha256": "1fcebc9ae62b224ab187c9cfd9215024a3c5189d78bd7744faf0728231ad14ee",
+  "command": [
+    "<system-tools>/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M6000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=1",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/DRR/ComplexComparison/FiniteCone.olean",
+    "RequestProject/DRR/ComplexComparison/FiniteCone.lean"
+  ],
+  "status": "ACCEPTED_SOURCE",
+  "started_utc": "2026-10-22T16:37:19.285433+00:00",
+  "environment_sha256": "e6ff1b8dafd6a50ad3d5e730f853f2a9055bb183aeafa5f8d4b2951a44435b54",
+  "exit_code": 0,
+  "elapsed_seconds": 6.344,
+  "finished_utc": "2026-10-22T16:37:25.629964+00:00",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/DRR/ComplexComparison/FiniteCone.olean.private",
+      "sha256": "0e2ba41016c74a4e8a7026aeb13020c31d324154dc75b39e6c223d3428f32cae",
+      "bytes": 281752
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/DRR/ComplexComparison/FiniteCone.olean.server",
+      "sha256": "13ee07f1dcda1d22b9eab3477233bc5dd41dbf6fc0699e4ca5842fac3f63a588",
+      "bytes": 6600
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/DRR/ComplexComparison/FiniteCone.olean",
+      "sha256": "6e7cbd4f284f93d2d3d3cc13462716e17df574a01db4fbe7460a33936404c93f",
+      "bytes": 281184
+    }
+  ]
+}

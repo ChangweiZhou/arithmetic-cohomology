@@ -1,0 +1,68 @@
+{
+  "module": "RequestProject.Projective.TildeVanishing",
+  "source": "<temporary-check>/faltings-tildevanishing-tilde-import01-20261022/source/RequestProject/Projective/TildeVanishing.lean",
+  "source_sha256": "8de9cbce6a51ddc41952f712e03a7b917a1d223df046406bc276f237912d77ce",
+  "source_root": "<temporary-check>/faltings-tildevanishing-tilde-import01-20261022/source",
+  "environment": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/environment.json",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/Projective/TildeVanishing.olean",
+  "imports": [
+    {
+      "module": "RequestProject.Projective.QcohAffineVanishing",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/Projective/QcohAffineVanishing.olean",
+      "sha256": "8f43f8394bde4efde2c57ae550c9cf7bbb60c13b117ca36003369a064f14a373"
+    },
+    {
+      "module": "RequestProject.SheafCohomology.P1SheafCohomology",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SheafCohomology/P1SheafCohomology.olean",
+      "sha256": "f197915fa75c516710da636ff73c50f7c212a0289ae9d2b9e5dfcbcbb0977d22"
+    },
+    {
+      "module": "Mathlib.AlgebraicGeometry.Modules.Tilde",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/Mathlib/AlgebraicGeometry/Modules/Tilde.olean",
+      "sha256": "05fad19f1efb1a2aab5450139e8ae0b7731d31f4cf3c79ba59384628493aedff"
+    }
+  ],
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualFaltingsRiemannRoch",
+  "reason": "Pinned unchanged required S3B arithmetic Euler-rank dependency for actual whole-infinity increment. No alternative duality/trace proof.",
+  "queue_manifest": "<temporary-check>/faltings-s3b-twoterm-dependency-cut01-20261022/S3B_TWO_TERM_DEPENDENCY_CUT.json",
+  "queue_manifest_sha256": "17942564a80fea463a4c61a2dd81da183c16098aba811c0f0378ece344833a24",
+  "command": [
+    "<system-tools>/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M6000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=1",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/Projective/TildeVanishing.olean",
+    "RequestProject/Projective/TildeVanishing.lean"
+  ],
+  "status": "ACCEPTED_SOURCE",
+  "started_utc": "2026-10-22T18:36:33.839834+00:00",
+  "environment_sha256": "e6ff1b8dafd6a50ad3d5e730f853f2a9055bb183aeafa5f8d4b2951a44435b54",
+  "exit_code": 0,
+  "elapsed_seconds": 9.637,
+  "finished_utc": "2026-10-22T18:36:43.476522+00:00",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/Projective/TildeVanishing.olean.private",
+      "sha256": "a859753413df61d28fba888fb4c44f4db3679f20daab46f7406c1b6661bec487",
+      "bytes": 667352
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/Projective/TildeVanishing.olean.server",
+      "sha256": "2745350521e350cbc4faab43054453140edde952c43b9dc3db8a3b51a077e58a",
+      "bytes": 6704
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/Projective/TildeVanishing.olean",
+      "sha256": "a9ca59f1d39e746b395c95d02fc539b75cc5a642b53532b5fe2db679eef75361",
+      "bytes": 205104
+    }
+  ]
+}

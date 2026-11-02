@@ -1,0 +1,77 @@
+{
+  "module": "RequestProject.SerreLambda.ExtConormalComparison",
+  "source": "<temporary-check>/faltings-regularsequence-allcodim-continuation01-uncompiled-20261022/source/RequestProject/SerreLambda/ExtConormalComparison.lean",
+  "source_sha256": "e3b5a972fe210653271d1b5b4ed3ac4913175fc588b52d526b2a47f6f2cc64cd",
+  "source_root": "<temporary-check>/faltings-regularsequence-allcodim-continuation01-uncompiled-20261022/source",
+  "environment": "<temporary-check>/faltings-regularsequence-allcodim-continuation01-uncompiled-20261022/environment.json",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/ExtConormalComparison.olean",
+  "imports": [
+    {
+      "module": "RequestProject.SerreLambda.RegularSequenceAllCodimensions",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/RegularSequenceAllCodimensions.olean",
+      "sha256": "8bb56edab23dc767f4dece156e45b21185ebfe5eb27510e062b0cdc4bcec621d"
+    },
+    {
+      "module": "RequestProject.SerreLambda.QuotientExtScalars",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/QuotientExtScalars.olean",
+      "sha256": "85c673345a6350768ff0a72785acdc2fc4c1927ab6719e762d354ddde5612e47"
+    },
+    {
+      "module": "RequestProject.SerreLambda.DualConormalFrame",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/DualConormalFrame.olean",
+      "sha256": "661bc7bf4df9b6e141ec4ab5be420cf6ffc24a4429caf308dda09f3d07005d59"
+    },
+    {
+      "module": "RequestProject.SerreLambda.ExtEquationChangeOrientation",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/ExtEquationChangeOrientation.olean",
+      "sha256": "ce424a612b7eb87f050d8d6dbff73f06fcbe56dc034c7f6ee43cb6f729e71be1"
+    },
+    {
+      "module": "RequestProject.SerreLambda.RegularSequenceAllCodimensionsContinuation",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/RegularSequenceAllCodimensionsContinuation.olean",
+      "sha256": "8f43af081c9e96141dd328c2757537cad7f5f5b9a56dd3acf904c022063f079a"
+    }
+  ],
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualFaltingsRiemannRoch",
+  "reason": "Verbatim original all-codimension suffix continuation plus original prerequisites and import-only ExtConormalComparison; existing prefix artifacts unchanged. No mathematical body or hypothesis change.",
+  "command": [
+    "<system-tools>/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M6000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=1",
+    "-DstderrAsMessages=false",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/ExtConormalComparison.olean",
+    "RequestProject/SerreLambda/ExtConormalComparison.lean"
+  ],
+  "status": "ACCEPTED_SOURCE",
+  "started_utc": "2026-10-22T23:03:18.145341+00:00",
+  "environment_sha256": "925a59b577787ea22f53a2a350ae4562d0b4a45040e049339aad2dfc606be8e5",
+  "exit_code": 0,
+  "elapsed_seconds": 7.361,
+  "finished_utc": "2026-10-22T23:03:25.506244+00:00",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/ExtConormalComparison.olean.private",
+      "sha256": "a0440932814280a27affd76de8e84139c3ab1636ce57a1cf2536d2e425579c99",
+      "bytes": 173216
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/ExtConormalComparison.olean.server",
+      "sha256": "d79d5615f003eb20ca89385dbd852adb96c70086fd6b025550ea76dbcd451a24",
+      "bytes": 6456
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/ExtConormalComparison.olean",
+      "sha256": "f6aa4bc7ae031981dc7fa3391517328fef99ca08f9704adf04dcd7530d52bcec",
+      "bytes": 267912
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "module": "FaltingsRRActualBoundaryFlagHaar",
+  "source": "<temporary-check>/faltings-boundary-flag-haar-final-alias05-20261023/source/FaltingsRRActualBoundaryFlagHaar.lean",
+  "source_sha256": "ddfbfd64f15b77706de51ca5ef6d980198c2a4ba8dad7bd640f2463556615c6a",
+  "source_root": "<temporary-check>/faltings-boundary-flag-haar-final-alias05-20261023/source",
+  "environment": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/environment.json",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRActualBoundaryFlagHaar.olean",
+  "imports": [
+    {
+      "module": "RequestProject.Faltings.OriginalSupportedQuotientHaarDeterminant",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/Faltings/OriginalSupportedQuotientHaarDeterminant.olean",
+      "sha256": "06ede41578269c7d68fa71c793dee46bf651bd647fe0c7070acc3f93f18a195f"
+    },
+    {
+      "module": "RequestProject.SerreLambda.IntegralDualDeterminant",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/IntegralDualDeterminant.olean",
+      "sha256": "c01d0f40c8595367a2ccfdb628447611d3de9d9b27b4c871159e5fbea1eb779c"
+    }
+  ],
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualFaltingsRiemannRoch",
+  "reason": "Only final numerical cancellation: explicitly normalize the RHS ofBasis determinant data to the identical local pM/pN aliases in the existing change step, then retain hz and latticeNorm_ne_zero in field_simp with ring for any polynomial remainder. Local hc and every map, lattice, measure, statement, and previous proof are unchanged.",
+  "validation_limits": {
+    "timeout_seconds": 180,
+    "lean_options": [
+      "-M5500"
+    ],
+    "resource_escalation": false
+  },
+  "status": "ACCEPTED_SOURCE",
+  "command": [
+    "<system-tools>/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M5500",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=1",
+    "-DstderrAsMessages=false",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRActualBoundaryFlagHaar.olean",
+    "FaltingsRRActualBoundaryFlagHaar.lean"
+  ],
+  "started_utc": "2026-10-23T00:30:28.139840+00:00",
+  "environment_sha256": "e6ff1b8dafd6a50ad3d5e730f853f2a9055bb183aeafa5f8d4b2951a44435b54",
+  "exit_code": 0,
+  "elapsed_seconds": 61.906,
+  "finished_utc": "2026-10-23T00:31:30.046284+00:00",
+  "log_sha256": "55fecc95510f61ad4d15de30b2bef4b1b2a1c3c679f7451646bfc2b7ba5521ea",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRActualBoundaryFlagHaar.olean",
+      "sha256": "d2c2d14dc1ed5d38f5dd867e20899786e0cd4067cef252f0d120a13481be747c",
+      "bytes": 3424296
+    }
+  ]
+}

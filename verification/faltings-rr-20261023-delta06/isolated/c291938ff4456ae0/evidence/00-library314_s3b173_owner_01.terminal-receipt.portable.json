@@ -1,0 +1,81 @@
+{
+  "order": 1,
+  "status": "ACCEPTED_SOURCE",
+  "module": "RequestProject.ClosedImmersion.SectionModuleComparison",
+  "action": "replace_owner_source",
+  "source": "<temporary-check>/faltings-s3b173-affine-sections-owner02-uncompiled-20261023/source/RequestProject/ClosedImmersion/SectionModuleComparison.lean",
+  "source_sha256": "c291938ff4456ae0970cb4051c266a3bbc0d5b1547c974a5dc523cefe6f48a1f",
+  "source_root": "<temporary-check>/faltings-s3b173-affine-sections-owner02-uncompiled-20261023/source",
+  "environment": "<temporary-check>/faltings-s3b173-affine-sections-owner02-uncompiled-20261023/environment.json",
+  "environment_sha256": "4db6c35b5c44e62404415bad09859388d90155735ec92ecb3c51ad78e0512dec",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/ClosedImmersion/SectionModuleComparison.olean",
+  "imports": [
+    {
+      "module": "RequestProject.ClosedImmersion.ChartModules",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/ClosedImmersion/ChartModules.olean",
+      "sha256": "9f88ff6a7bea29de20721e48a055b30d28026699530260f0aabb73397d081063",
+      "binding": "EXISTING_PINNED_UNCHANGED_ARTIFACT"
+    },
+    {
+      "module": "RequestProject.ClosedImmersion.AffineOpenSectionsCore",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/ClosedImmersion/AffineOpenSectionsCore.olean",
+      "sha256": "acd61342cffd7a092baf00e15bc2a4dc8a2dbdb4d47ce3689e8b9da03609cc6e",
+      "binding": "EXISTING_PINNED_UNCHANGED_ARTIFACT"
+    }
+  ],
+  "direct_reverse_cut_predecessors": [],
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualFaltingsRiemannRoch",
+  "reason": "Minimal exact duplicate-owner compatibility cut required only for unchanged S3B173 integration. No new proof or assumption.",
+  "original_source": {
+    "path": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/source/RequestProject/ClosedImmersion/SectionModuleComparison.lean",
+    "sha256": "ef6b01152848844d742a545002174a5b9c17da8a5acb26722527a7ccdbf5bc94",
+    "bytes": 5447
+  },
+  "original_receipt": {
+    "path": "<temporary-check>/faltings-whole-rr-source-assembly01-20261022/kernel-validation/s3b129_sectionmodulecomparison/receipt.json",
+    "sha256": "f77348c767857b81321833218de14330e047ae3758ebd766b8b2412226851fc8",
+    "bytes": 3025
+  },
+  "prior_acceptance_preserved": true,
+  "execution_gate": "Central validator only; first preserve all 26 old families, then bind null dependency hashes from earlier successful new receipts and execute serially. Never treat old predecessor hashes as current accepted replacement dependencies.",
+  "job_json": "<temporary-check>/faltings-s3b173-affine-sections-owner02-uncompiled-20261023/jobs/01_SectionModuleComparison/JOB.json",
+  "job_sha256": "915cefe866515dc3a30ab5b0bc69e575e75d8ba06f6dd42fa650994721b15a45",
+  "command": [
+    "<system-tools>/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M6000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=1",
+    "-DstderrAsMessages=false",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/ClosedImmersion/SectionModuleComparison.olean",
+    "RequestProject/ClosedImmersion/SectionModuleComparison.lean"
+  ],
+  "started_utc": "2026-10-23T00:07:12.510624+00:00",
+  "exit_code": 0,
+  "elapsed_seconds": 2.99,
+  "finished_utc": "2026-10-23T00:07:15.500664+00:00",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/ClosedImmersion/SectionModuleComparison.olean.private",
+      "sha256": "de506274077bad7962ec94bfba4df6eecd38633388fa0671278ea25c3c5113f6",
+      "bytes": 9344
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/ClosedImmersion/SectionModuleComparison.olean.server",
+      "sha256": "d7df584ce4e5262e8c864bf0aa76a0d8cac5ba8505ed3d0ca37c498b5613acf2",
+      "bytes": 4640
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/ClosedImmersion/SectionModuleComparison.olean",
+      "sha256": "97276e294fad83f9830bde30c496c526d8995643f7840e15d67928ed6767baa7",
+      "bytes": 85496
+    }
+  ]
+}

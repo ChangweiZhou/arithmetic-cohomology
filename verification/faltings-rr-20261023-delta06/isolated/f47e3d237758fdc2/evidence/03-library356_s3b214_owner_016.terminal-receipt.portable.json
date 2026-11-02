@@ -1,0 +1,105 @@
+{
+  "order": 16,
+  "phase": "PRESERVED_EXISTING_FAMILY_CUT",
+  "status": "ACCEPTED_SOURCE",
+  "module": "RequestProject.PNSerreDuality.TwistSumCechLaurentEquiv",
+  "action": "rebuild_same_accepted_source",
+  "source": "<temporary-check>/faltings-s3b214-batched-owner-cut03-uncompiled-20261023/source/RequestProject/PNSerreDuality/TwistSumCechLaurentEquiv.lean",
+  "source_sha256": "f47e3d237758fdc2c6cabbac31b078131465d08d4d2e6aee906201de47a0c159",
+  "source_root": "<temporary-check>/faltings-s3b214-batched-owner-cut03-uncompiled-20261023/source",
+  "environment": "<temporary-check>/faltings-s3b214-batched-owner-cut03-uncompiled-20261023/environment.json",
+  "environment_sha256": "5c4a03ba820aa26dbca2cb69b1821a5a8e52197743b9848386257e018e7f1830",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNSerreDuality/TwistSumCechLaurentEquiv.olean",
+  "imports": [
+    {
+      "module": "Init",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/Init.olean",
+      "sha256": "9536a81d186ceaf681a93dfedc99d48f4438266389b69538feee86985306d8e2",
+      "binding": "EXISTING_PINNED_UNCHANGED_ARTIFACT"
+    },
+    {
+      "module": "RequestProject.PNSerreDuality.TwistCechLaurentEquiv",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNSerreDuality/TwistCechLaurentEquiv.olean",
+      "sha256": "57885b29b68d477af8f5bb63e6e48af05fe5e5d81fbb5ce5a781b187443cef3c",
+      "binding": "EARLIER_JOB_ACCEPTED_OUTPUT_HASH_REQUIRED",
+      "dependency_job_order": 15,
+      "required_successor_source_sha256": "8729bf24717ffef26c32a0bb2dece73bb5c72f8a39668cc65cd40eef012b3048",
+      "predecessor_artifact_sha256": "57885b29b68d477af8f5bb63e6e48af05fe5e5d81fbb5ce5a781b187443cef3c",
+      "do_not_use_predecessor_hash_as_rebuild_dependency": true
+    },
+    {
+      "module": "RequestProject.PNSerreDuality.TwistSumLaurent",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNSerreDuality/TwistSumLaurent.olean",
+      "sha256": "df8bb29bf01fd6081d04c23f832b379c060948ff0fc137794573621cf160a9b0",
+      "binding": "EARLIER_JOB_ACCEPTED_OUTPUT_HASH_REQUIRED",
+      "dependency_job_order": 12,
+      "required_successor_source_sha256": "287c4adca5146479256da86883d013f0c2bf9e4ebff06d97d08cb6007471d6fb",
+      "predecessor_artifact_sha256": "df8bb29bf01fd6081d04c23f832b379c060948ff0fc137794573621cf160a9b0",
+      "do_not_use_predecessor_hash_as_rebuild_dependency": true
+    },
+    {
+      "module": "RequestProject.PNCohomology.TwistResolution",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNCohomology/TwistResolution.olean",
+      "sha256": "c201543fcc42a9bebccd9103e720d8418b768b7b62de3fbba312977187085c57",
+      "binding": "EXISTING_PINNED_UNCHANGED_ARTIFACT"
+    }
+  ],
+  "direct_reverse_cut_predecessors": [
+    "RequestProject.PNSerreDuality.TwistCechLaurentEquiv",
+    "RequestProject.PNSerreDuality.TwistSumLaurent"
+  ],
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualFaltingsRiemannRoch",
+  "reason": "One batched exact owner-compatibility cut for required original S3B173 through214. Shared handwritten declarations reuse their byte-identical accepted Core owners; all unique original declarations and unchanged original consumers retained.",
+  "original_source": {
+    "path": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/source/RequestProject/PNSerreDuality/TwistSumCechLaurentEquiv.lean",
+    "sha256": "f47e3d237758fdc2c6cabbac31b078131465d08d4d2e6aee906201de47a0c159",
+    "bytes": 6838
+  },
+  "original_receipt": {
+    "path": "<temporary-check>/faltings-whole-rr-source-assembly01-20261022/kernel-validation/library278_twistresolution_cut_16/receipt.json",
+    "sha256": "7723b36f4902e9737ce056a5f6b4b480f1023f98d9f97d4575771d9971e36b04",
+    "bytes": 3661
+  },
+  "compiled_type_representation_delta": false,
+  "execution_gate": "Preserve all78 existing families first. Bind null dependency hashes only from successful earlier jobs with exact required source hashes. Stop on failure or hash mismatch; do not compile through stale dependencies.",
+  "job_json": "<temporary-check>/faltings-s3b214-batched-owner-cut03-uncompiled-20261023/jobs/016_TwistSumCechLaurentEquiv/JOB.json",
+  "job_sha256": "65728146b01ba333a29c725fc34b57a2e0caff1761e77edf8512886e9d0a5dd0",
+  "command": [
+    "<system-tools>/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M5500",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=1",
+    "-DstderrAsMessages=false",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNSerreDuality/TwistSumCechLaurentEquiv.olean",
+    "RequestProject/PNSerreDuality/TwistSumCechLaurentEquiv.lean"
+  ],
+  "started_utc": "2026-10-23T00:30:00.103933+00:00",
+  "exit_code": 0,
+  "elapsed_seconds": 5.347,
+  "finished_utc": "2026-10-23T00:30:05.451485+00:00",
+  "log_sha256": "99e727718f3e20f336534a6e71201de930e0cbd28b480c87339c8aec84558d2e",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNSerreDuality/TwistSumCechLaurentEquiv.olean.private",
+      "sha256": "63a636cdb5b4be28ebe0c6fdbb57f44b8ac800cd8580c027d5cbc1cae6eb9736",
+      "bytes": 291672
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNSerreDuality/TwistSumCechLaurentEquiv.olean.server",
+      "sha256": "e30916bb90ee808d8f10806589a70d499c617e3aa38ad6659bb44bd2c2d0734c",
+      "bytes": 6624
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNSerreDuality/TwistSumCechLaurentEquiv.olean",
+      "sha256": "0841167ac9014c5de30e7c448e56676b1295997a91661f184c3ec29faf447d3f",
+      "bytes": 252040
+    }
+  ]
+}

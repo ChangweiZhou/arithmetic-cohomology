@@ -1,0 +1,111 @@
+{
+  "order": 21,
+  "phase": "PRESERVED_EXISTING_FAMILY_CUT",
+  "status": "ACCEPTED_SOURCE",
+  "module": "RequestProject.PNSerreDuality.S3BCycleCorrection",
+  "action": "rebuild_same_accepted_source",
+  "source": "<temporary-check>/faltings-s3b214-batched-owner-cut03-uncompiled-20261023/source/RequestProject/PNSerreDuality/S3BCycleCorrection.lean",
+  "source_sha256": "a6e877f1f66a234c15c34b4c50e4a4d4688b2676fbc55dd945490d610e4fa508",
+  "source_root": "<temporary-check>/faltings-s3b214-batched-owner-cut03-uncompiled-20261023/source",
+  "environment": "<temporary-check>/faltings-s3b214-batched-owner-cut03-uncompiled-20261023/environment.json",
+  "environment_sha256": "5c4a03ba820aa26dbca2cb69b1821a5a8e52197743b9848386257e018e7f1830",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNSerreDuality/S3BCycleCorrection.olean",
+  "imports": [
+    {
+      "module": "Init",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/Init.olean",
+      "sha256": "9536a81d186ceaf681a93dfedc99d48f4438266389b69538feee86985306d8e2",
+      "binding": "EXISTING_PINNED_UNCHANGED_ARTIFACT"
+    },
+    {
+      "module": "RequestProject.PNSerreDuality.S3BColumns",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNSerreDuality/S3BColumns.olean",
+      "sha256": "47c0be9beb36d90f954f2397feb1b2d6593f95eb3bf925f5f57310b89d869811",
+      "binding": "EARLIER_JOB_ACCEPTED_OUTPUT_HASH_REQUIRED",
+      "dependency_job_order": 19,
+      "required_successor_source_sha256": "720a516aa536340a91c15fd7634d6bf5c39d53cfa27c4bb924be14113a9ac78c",
+      "predecessor_artifact_sha256": "47c0be9beb36d90f954f2397feb1b2d6593f95eb3bf925f5f57310b89d869811",
+      "do_not_use_predecessor_hash_as_rebuild_dependency": true
+    },
+    {
+      "module": "RequestProject.PNSerreDuality.S3BCochainRows",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNSerreDuality/S3BCochainRows.olean",
+      "sha256": "45f9e549b9cb1dae12ad43f4b9106b78cc890a91c384f791effcc8bacec50edb",
+      "binding": "EARLIER_JOB_ACCEPTED_OUTPUT_HASH_REQUIRED",
+      "dependency_job_order": 20,
+      "required_successor_source_sha256": "d279176b4eb5dbf37e37f1e8d56538a0381521e2514ef6848a4253f1106ba13c",
+      "predecessor_artifact_sha256": "45f9e549b9cb1dae12ad43f4b9106b78cc890a91c384f791effcc8bacec50edb",
+      "do_not_use_predecessor_hash_as_rebuild_dependency": true
+    },
+    {
+      "module": "RequestProject.PNSerreDuality.FiniteCechFiltration",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNSerreDuality/FiniteCechFiltration.olean",
+      "sha256": "07a28e86ff0a76f5631a6625e35f29f18ff620c18c194e443ac919c770716f98",
+      "binding": "EXISTING_PINNED_UNCHANGED_ARTIFACT"
+    },
+    {
+      "module": "Mathlib.Algebra.Homology.HomotopyCategory.Acyclic",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/Mathlib/Algebra/Homology/HomotopyCategory/Acyclic.olean",
+      "sha256": "1d2cba92d35d0e486a8784bd2303e244b38cf4a0a1141572b5405b58683b1d8f",
+      "binding": "EXISTING_PINNED_UNCHANGED_ARTIFACT"
+    }
+  ],
+  "direct_reverse_cut_predecessors": [
+    "RequestProject.PNSerreDuality.S3BColumns",
+    "RequestProject.PNSerreDuality.S3BCochainRows"
+  ],
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualFaltingsRiemannRoch",
+  "reason": "One batched exact owner-compatibility cut for required original S3B173 through214. Shared handwritten declarations reuse their byte-identical accepted Core owners; all unique original declarations and unchanged original consumers retained.",
+  "original_source": {
+    "path": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/source/RequestProject/PNSerreDuality/S3BCycleCorrection.lean",
+    "sha256": "a6e877f1f66a234c15c34b4c50e4a4d4688b2676fbc55dd945490d610e4fa508",
+    "bytes": 12368
+  },
+  "original_receipt": {
+    "path": "<temporary-check>/faltings-whole-rr-source-assembly01-20261022/kernel-validation/library300_s3b_three_owner_13/receipt.json",
+    "sha256": "c612104de045fcd04307754ff16ada9a8b23876ff0fb6a16f5759151171ca734",
+    "bytes": 3956
+  },
+  "compiled_type_representation_delta": false,
+  "execution_gate": "Preserve all78 existing families first. Bind null dependency hashes only from successful earlier jobs with exact required source hashes. Stop on failure or hash mismatch; do not compile through stale dependencies.",
+  "job_json": "<temporary-check>/faltings-s3b214-batched-owner-cut03-uncompiled-20261023/jobs/021_S3BCycleCorrection/JOB.json",
+  "job_sha256": "29b8d1ce6bbeba0c66759ef2b0cebf31874186c6f7c92ba6de84a3cbc3f07a87",
+  "command": [
+    "<system-tools>/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M5500",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=1",
+    "-DstderrAsMessages=false",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNSerreDuality/S3BCycleCorrection.olean",
+    "RequestProject/PNSerreDuality/S3BCycleCorrection.lean"
+  ],
+  "started_utc": "2026-10-23T00:32:50.983215+00:00",
+  "exit_code": 0,
+  "elapsed_seconds": 19.503,
+  "finished_utc": "2026-10-23T00:33:10.486089+00:00",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNSerreDuality/S3BCycleCorrection.olean.private",
+      "sha256": "b4b801c746899dd224d8a7e538ff77eb5d2eb6a88b7218c626fe9193d209bc21",
+      "bytes": 912160
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNSerreDuality/S3BCycleCorrection.olean.server",
+      "sha256": "ebd05de132dbb807a5f25883808ceb67af4b06c028540527710cb94022fe5c1c",
+      "bytes": 8104
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNSerreDuality/S3BCycleCorrection.olean",
+      "sha256": "c504798927f644abdad43a3fd1e4b68fb66d6257c11dedbdb40c90fa876f1c97",
+      "bytes": 306560
+    }
+  ]
+}

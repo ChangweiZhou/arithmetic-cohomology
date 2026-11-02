@@ -1,0 +1,68 @@
+{
+  "module": "RequestProject.PNSerreDuality.TwistCechLaurentEquiv",
+  "source": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/source/RequestProject/PNSerreDuality/TwistCechLaurentEquiv.lean",
+  "source_root": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/source",
+  "source_sha256": "8729bf24717ffef26c32a0bb2dece73bb5c72f8a39668cc65cd40eef012b3048",
+  "environment": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/environment.json",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNSerreDuality/TwistCechLaurentEquiv.olean",
+  "imports": [
+    {
+      "module": "RequestProject.PNSerreDuality.LaurentComplex",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNSerreDuality/LaurentComplex.olean",
+      "sha256": "56a8ae9da663a96923c08f0e83b150c40da369d9e3635d3f5c63f91ba0ceea3c"
+    },
+    {
+      "module": "RequestProject.PNSerreDuality.CechTracePairing",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNSerreDuality/CechTracePairing.olean",
+      "sha256": "145a32398be59f29c70c4b485aa92decab198b0c43b4851ac4d8d8fd58c0f231"
+    },
+    {
+      "module": "RequestProject.PNSerreDuality.SheafCechComplex",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNSerreDuality/SheafCechComplex.olean",
+      "sha256": "1494409235ecf37a96aa068c509ee0d813c474d41fdbdf7740f4ae6044547568"
+    }
+  ],
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualFaltingsRiemannRoch",
+  "reason": "Necessary fixed original S3B dependency owner integration: PNMain existing finite Core and verbatim unique tail; dependent current accepted bodies unchanged. No cohomology proof reconstruction.",
+  "queue_manifest": "<temporary-check>/faltings-pnmain-shared-owner01-uncompiled-20261022/CENTRAL_EXECUTION_ORDER.json",
+  "queue_manifest_sha256": "39c8e13426622fa9a8b8176c48e6005359f4395ddf6918ae03bca2db0a65d65f",
+  "command": [
+    "<system-tools>/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M6000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=1",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNSerreDuality/TwistCechLaurentEquiv.olean",
+    "RequestProject/PNSerreDuality/TwistCechLaurentEquiv.lean"
+  ],
+  "status": "ACCEPTED_SOURCE",
+  "started_utc": "2026-10-22T19:12:05.014903+00:00",
+  "environment_sha256": "e6ff1b8dafd6a50ad3d5e730f853f2a9055bb183aeafa5f8d4b2951a44435b54",
+  "exit_code": 0,
+  "elapsed_seconds": 8.506,
+  "finished_utc": "2026-10-22T19:12:13.520685+00:00",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNSerreDuality/TwistCechLaurentEquiv.olean.private",
+      "sha256": "da32f8d72278e702704fa7ecf1b2f7dff3ea840d5a4e683595219138ce90b677",
+      "bytes": 151024
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNSerreDuality/TwistCechLaurentEquiv.olean.server",
+      "sha256": "7d294022180d9e9d89f4e38d9c97d8eae9d57d0fa593b79435b2f466d4694842",
+      "bytes": 4680
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNSerreDuality/TwistCechLaurentEquiv.olean",
+      "sha256": "57885b29b68d477af8f5bb63e6e48af05fe5e5d81fbb5ce5a781b187443cef3c",
+      "bytes": 143520
+    }
+  ]
+}

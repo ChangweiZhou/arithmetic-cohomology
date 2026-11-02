@@ -1,0 +1,72 @@
+{
+  "schema": "exact-named-axiom-audit-v1",
+  "source_role": "audit",
+  "verified_source_path": "verification/faltings-rr-20261023-delta06/isolated/80b4d839999193d6/FaltingsInfinityAxiomOrigin.lean",
+  "verified_source_sha256": "80b4d839999193d6a05f0bf5aabd5c1b67cb16fdeb87f298a4333a4c007e89d8",
+  "published_source_sha256": "80b4d839999193d6a05f0bf5aabd5c1b67cb16fdeb87f298a4333a4c007e89d8",
+  "status": "PRINTED_NAMED_AUDIT_RESULTS_VERIFIED_STANDARD_ONLY",
+  "named_results": [
+    {
+      "receipt_id": "actual242_infinity_axiom_origin",
+      "receipt_role": "audit",
+      "audit_source_sha256": "80b4d839999193d6a05f0bf5aabd5c1b67cb16fdeb87f298a4333a4c007e89d8",
+      "compiled_log_sha256": "ea3793bb317babed9b90d832b24cdee4f93d617e86141b8ef31a9ed5f3fe884e",
+      "declaration": "ArithCoh.Faltings.RiemannRochConstruction.actualRRGreenHaarChi",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "exact_output": "'ArithCoh.Faltings.RiemannRochConstruction.actualRRGreenHaarChi' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "receipt_id": "actual242_infinity_axiom_origin",
+      "receipt_role": "audit",
+      "audit_source_sha256": "80b4d839999193d6a05f0bf5aabd5c1b67cb16fdeb87f298a4333a4c007e89d8",
+      "compiled_log_sha256": "ea3793bb317babed9b90d832b24cdee4f93d617e86141b8ef31a9ed5f3fe884e",
+      "declaration": "ArithCoh.Faltings.RiemannRochConstruction.actualRRGreenHaarChi_infinite_increment",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "exact_output": "'ArithCoh.Faltings.RiemannRochConstruction.actualRRGreenHaarChi_infinite_increment' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "receipt_id": "actual242_infinity_axiom_origin",
+      "receipt_role": "audit",
+      "audit_source_sha256": "80b4d839999193d6a05f0bf5aabd5c1b67cb16fdeb87f298a4333a4c007e89d8",
+      "compiled_log_sha256": "ea3793bb317babed9b90d832b24cdee4f93d617e86141b8ef31a9ed5f3fe884e",
+      "declaration": "ArithCoh.Faltings.RiemannRochConstruction.actualRRIntersection",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "exact_output": "'ArithCoh.Faltings.RiemannRochConstruction.actualRRIntersection' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "receipt_id": "actual242_infinity_axiom_origin",
+      "receipt_role": "audit",
+      "audit_source_sha256": "80b4d839999193d6a05f0bf5aabd5c1b67cb16fdeb87f298a4333a4c007e89d8",
+      "compiled_log_sha256": "ea3793bb317babed9b90d832b24cdee4f93d617e86141b8ef31a9ed5f3fe884e",
+      "declaration": "ArithCoh.Faltings.Calculus.arakelovInfinityExtension_pair_fibre",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "exact_output": "'ArithCoh.Faltings.Calculus.arakelovInfinityExtension_pair_fibre' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    }
+  ],
+  "claim_limit": "Only the printed named declarations are audited. Whole-file exit zero and a no-placeholder source scan are not a blanket named/transitive axiom audit. Absence is disclosed, not converted into an audit claim.",
+  "separate_audit_relation": {
+    "primary_source_sha256": "a5ff2bf331fdbbea813c9777387466061d58bd428a7a8b3df3c2c8d9a75796ec",
+    "primary_module": "FaltingsRRActualCanonicalDegree",
+    "imported_primary_artifact_sha256": "e08ff4fcafb56f72f2796579d2657bc3d1e8b56129b2be5c55c215c4d851b17f",
+    "primary_source_path": "verification/faltings-rr-20261023-delta06/isolated/a5ff2bf331fdbbea/FaltingsRRActualCanonicalDegree.lean",
+    "primary_evidence_batch": "batch-000.json",
+    "relation_scope": "Audit source prints four explicitly named declarations available through the exact canonical-degree imported artifact. This is not a blanket audit of every theorem in the imported source."
+  },
+  "separate_audits_attached_to_this_primary": []
+}

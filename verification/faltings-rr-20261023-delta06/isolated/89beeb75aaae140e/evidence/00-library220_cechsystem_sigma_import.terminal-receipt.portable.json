@@ -1,0 +1,103 @@
+{
+  "module": "RequestProject.PNCohomology.CechSystem",
+  "source": "<temporary-check>/faltings-cechsystem-sigma-import01-20261022/source/RequestProject/PNCohomology/CechSystem.lean",
+  "source_sha256": "89beeb75aaae140e5480635d10aaaa2cf37a3cf72bb6e50752cf8d50f85548ca",
+  "source_root": "<temporary-check>/faltings-cechsystem-sigma-import01-20261022/source",
+  "environment": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/environment.json",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNCohomology/CechSystem.olean",
+  "imports": [
+    {
+      "module": "Mathlib.LinearAlgebra.Pi",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/Mathlib/LinearAlgebra/Pi.olean",
+      "sha256": "febbebacbb7ef25d42b753b5e47502c268b1ce94b0dc4202234009108202077a"
+    },
+    {
+      "module": "Mathlib.Algebra.BigOperators.Group.Finset.Pi",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/Mathlib/Algebra/BigOperators/Group/Finset/Pi.olean",
+      "sha256": "6f9581e466e8a19b16bd3621f871633d9bbfdf958a6ff3cd321ed25531470e25"
+    },
+    {
+      "module": "Mathlib.Data.Finset.Card",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/Mathlib/Data/Finset/Card.olean",
+      "sha256": "5f80be6bc126b68e9a929ea0d9af4ef3b5ad7fe9d91c0de61fd75dd03ee0022f"
+    },
+    {
+      "module": "Mathlib.Tactic.Convert",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/Mathlib/Tactic/Convert.olean",
+      "sha256": "afe60a003a40c94ec911d0822d3bccd21f1d8c34f810108d4b7da28fde227cfc"
+    },
+    {
+      "module": "Mathlib.Tactic.Linarith",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/Mathlib/Tactic/Linarith.olean",
+      "sha256": "a2a3d8d40cd9cf77f8f5fc2a61879c91569862d267ac7916fd837517c93bebb6"
+    },
+    {
+      "module": "Mathlib.Tactic.Ring",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/Mathlib/Tactic/Ring.olean",
+      "sha256": "cd036a8987e01698b5d2e3ef07f2e59a61202e395395e5b73103819eaf537ece"
+    },
+    {
+      "module": "Mathlib.Tactic.SplitIfs",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/Mathlib/Tactic/SplitIfs.olean",
+      "sha256": "b1acbe0c0237f305dcaf84f5dff230702008b6fc211d2c4b9acf1fcebf28cb79"
+    },
+    {
+      "module": "Lean.Elab.Tactic.Omega",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/Lean/Elab/Tactic/Omega.olean",
+      "sha256": "43395343a4285781fdc7e838ed07ca3f02d2d96da43c320d5d7acf05951b7a28"
+    },
+    {
+      "module": "Lean.Elab.Tactic.Ext",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/Lean/Elab/Tactic/Ext.olean",
+      "sha256": "60fd1482b6d07642b782ed2608f1372373da83da84dfae21badcd79fd3114361"
+    },
+    {
+      "module": "Mathlib.Algebra.BigOperators.Group.Finset.Sigma",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/Mathlib/Algebra/BigOperators/Group/Finset/Sigma.olean",
+      "sha256": "16119a1216ba5e6e22078ee5dbac2c9eed5515137269af6cc0bb3404b426742b"
+    }
+  ],
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualFaltingsRiemannRoch",
+  "reason": "Existing original CechSystem: restore direct Mathlib sigma-sum owner, unchanged declaration bodies; required S3B canonical-degree cut.",
+  "queue_manifest": "<temporary-check>/faltings-s3b-twoterm-dependency-cut01-20261022/S3B_TWO_TERM_DEPENDENCY_CUT.json",
+  "queue_manifest_sha256": "17942564a80fea463a4c61a2dd81da183c16098aba811c0f0378ece344833a24",
+  "command": [
+    "<system-tools>/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M6000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=1",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNCohomology/CechSystem.olean",
+    "RequestProject/PNCohomology/CechSystem.lean"
+  ],
+  "status": "ACCEPTED_SOURCE",
+  "started_utc": "2026-10-22T18:14:55.320444+00:00",
+  "environment_sha256": "e6ff1b8dafd6a50ad3d5e730f853f2a9055bb183aeafa5f8d4b2951a44435b54",
+  "exit_code": 0,
+  "elapsed_seconds": 3.473,
+  "finished_utc": "2026-10-22T18:14:58.793884+00:00",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNCohomology/CechSystem.olean.private",
+      "sha256": "893d0b8f60764cec4489f34c0574598a37928027474d41b96da79dac09b9a9d5",
+      "bytes": 706384
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNCohomology/CechSystem.olean.server",
+      "sha256": "b2ba419cb82d6ae18224c536ac4574194e04a84322c404793a9c31861bbaf18b",
+      "bytes": 14448
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNCohomology/CechSystem.olean",
+      "sha256": "32e5bd2ee854016bc229bfa645850192bd7c672e5a61e4ba53076c8f999d5ee9",
+      "bytes": 303688
+    }
+  ]
+}

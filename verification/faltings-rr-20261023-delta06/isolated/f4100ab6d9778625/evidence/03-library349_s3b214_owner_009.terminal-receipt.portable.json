@@ -1,0 +1,133 @@
+{
+  "order": 9,
+  "phase": "PRESERVED_EXISTING_FAMILY_CUT",
+  "status": "ACCEPTED_SOURCE",
+  "module": "RequestProject.PNSerreDuality.ActualMatrix",
+  "action": "rebuild_same_accepted_source",
+  "source": "<temporary-check>/faltings-s3b214-batched-owner-cut03-uncompiled-20261023/source/RequestProject/PNSerreDuality/ActualMatrix.lean",
+  "source_sha256": "f4100ab6d9778625fe74cd85db5d58dae116816aaef8b5174357235945170636",
+  "source_root": "<temporary-check>/faltings-s3b214-batched-owner-cut03-uncompiled-20261023/source",
+  "environment": "<temporary-check>/faltings-s3b214-batched-owner-cut03-uncompiled-20261023/environment.json",
+  "environment_sha256": "5c4a03ba820aa26dbca2cb69b1821a5a8e52197743b9848386257e018e7f1830",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNSerreDuality/ActualMatrix.olean",
+  "imports": [
+    {
+      "module": "Init",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/Init.olean",
+      "sha256": "9536a81d186ceaf681a93dfedc99d48f4438266389b69538feee86985306d8e2",
+      "binding": "EXISTING_PINNED_UNCHANGED_ARTIFACT"
+    },
+    {
+      "module": "RequestProject.PNSerreDuality.Pairing",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNSerreDuality/Pairing.olean",
+      "sha256": "1debc096b33b5e3563b3d845d9061f249b49066e2c9b873f20da8787fcd44568",
+      "binding": "EARLIER_JOB_ACCEPTED_OUTPUT_HASH_REQUIRED",
+      "dependency_job_order": 3,
+      "required_successor_source_sha256": "2fcfbfc2940a531e5079657e136ee5a767309360d2db14eb303f3714f1da81a2",
+      "predecessor_artifact_sha256": "1debc096b33b5e3563b3d845d9061f249b49066e2c9b873f20da8787fcd44568",
+      "do_not_use_predecessor_hash_as_rebuild_dependency": true
+    },
+    {
+      "module": "RequestProject.PNSerreDuality.CupCech",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNSerreDuality/CupCech.olean",
+      "sha256": "48b8305703547aeee4c469ae256b59a669779ebdd767b65fcfbdd599d1b243ae",
+      "binding": "EXISTING_PINNED_UNCHANGED_ARTIFACT"
+    },
+    {
+      "module": "RequestProject.PNSerreDuality.GlobalLaurent",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNSerreDuality/GlobalLaurent.olean",
+      "sha256": "dc055f21474959926ba851ab8cc75b97dde45be31123043d6c1bc547777bcff9",
+      "binding": "EXISTING_PINNED_UNCHANGED_ARTIFACT"
+    },
+    {
+      "module": "RequestProject.PNSerreDuality.H0Monomials",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNSerreDuality/H0Monomials.olean",
+      "sha256": "2193b7cc7d131464c2b8605224c74ef2bbeb42a7b1614958f73fa0562c457ecb",
+      "binding": "EARLIER_JOB_ACCEPTED_OUTPUT_HASH_REQUIRED",
+      "dependency_job_order": 5,
+      "required_successor_source_sha256": "1e055411bd85fd096da23a868f0d6741546c0be300ab75fd284373a1973a337c",
+      "predecessor_artifact_sha256": "2193b7cc7d131464c2b8605224c74ef2bbeb42a7b1614958f73fa0562c457ecb",
+      "do_not_use_predecessor_hash_as_rebuild_dependency": true
+    },
+    {
+      "module": "RequestProject.PNSerreDuality.TraceCoefficient",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNSerreDuality/TraceCoefficient.olean",
+      "sha256": "e72e13b61478980048fe8eefc4351e7fc5007a44b8b0cfb57eb386093a7192b1",
+      "binding": "EARLIER_JOB_ACCEPTED_OUTPUT_HASH_REQUIRED",
+      "dependency_job_order": 7,
+      "required_successor_source_sha256": "0ae2d1f138765e8d5f248937b5a400aa020cc2dbb3f64c96006dcbc7415136e7",
+      "predecessor_artifact_sha256": "e72e13b61478980048fe8eefc4351e7fc5007a44b8b0cfb57eb386093a7192b1",
+      "do_not_use_predecessor_hash_as_rebuild_dependency": true
+    },
+    {
+      "module": "RequestProject.PNSerreDuality.LaurentMatrix",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNSerreDuality/LaurentMatrix.olean",
+      "sha256": "b1460d2dd71a1b85bd8f22dac42c93f451fe34c15cd49398d5ff6cbe713ac838",
+      "binding": "EARLIER_JOB_ACCEPTED_OUTPUT_HASH_REQUIRED",
+      "dependency_job_order": 8,
+      "required_successor_source_sha256": "00d6ba05d591f34cafda118794579bad08ead8ee39beb3a46c304d3857957077",
+      "predecessor_artifact_sha256": "b1460d2dd71a1b85bd8f22dac42c93f451fe34c15cd49398d5ff6cbe713ac838",
+      "do_not_use_predecessor_hash_as_rebuild_dependency": true
+    }
+  ],
+  "direct_reverse_cut_predecessors": [
+    "RequestProject.PNSerreDuality.Pairing",
+    "RequestProject.PNSerreDuality.H0Monomials",
+    "RequestProject.PNSerreDuality.TraceCoefficient",
+    "RequestProject.PNSerreDuality.LaurentMatrix"
+  ],
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualFaltingsRiemannRoch",
+  "reason": "One batched exact owner-compatibility cut for required original S3B173 through214. Shared handwritten declarations reuse their byte-identical accepted Core owners; all unique original declarations and unchanged original consumers retained.",
+  "original_source": {
+    "path": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/source/RequestProject/PNSerreDuality/ActualMatrix.lean",
+    "sha256": "f4100ab6d9778625fe74cd85db5d58dae116816aaef8b5174357235945170636",
+    "bytes": 2112
+  },
+  "original_receipt": {
+    "path": "<temporary-check>/faltings-whole-rr-source-assembly01-20261022/kernel-validation/library272_twistresolution_cut_10/receipt.json",
+    "sha256": "c87c1e22be64c7554f6405671bfcbbe5c253094ed7bea64ff33ee94726901b89",
+    "bytes": 4372
+  },
+  "compiled_type_representation_delta": false,
+  "execution_gate": "Preserve all78 existing families first. Bind null dependency hashes only from successful earlier jobs with exact required source hashes. Stop on failure or hash mismatch; do not compile through stale dependencies.",
+  "job_json": "<temporary-check>/faltings-s3b214-batched-owner-cut03-uncompiled-20261023/jobs/009_ActualMatrix/JOB.json",
+  "job_sha256": "f94d93b9124f61d96784ccdf2e663c03a15ea81a8a60c38f52a8b5ee31c28522",
+  "command": [
+    "<system-tools>/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M5500",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=1",
+    "-DstderrAsMessages=false",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNSerreDuality/ActualMatrix.olean",
+    "RequestProject/PNSerreDuality/ActualMatrix.lean"
+  ],
+  "started_utc": "2026-10-23T00:28:41.391550+00:00",
+  "exit_code": 0,
+  "elapsed_seconds": 17.689,
+  "finished_utc": "2026-10-23T00:28:59.080652+00:00",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNSerreDuality/ActualMatrix.olean.private",
+      "sha256": "5528d5e75f3e18fe716cfff9ff4fc543523f43e051efce56b205f60067003c6c",
+      "bytes": 218960
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNSerreDuality/ActualMatrix.olean.server",
+      "sha256": "44dde62a4aed01f325ee330b07e8bad9650935e0f3fc74e88b46590823fa7103",
+      "bytes": 3128
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNSerreDuality/ActualMatrix.olean",
+      "sha256": "466dbd9bd5f49cc2cda7a6219ef896dfa2358f45a82fa61252784a48b30a9d19",
+      "bytes": 73504
+    }
+  ]
+}

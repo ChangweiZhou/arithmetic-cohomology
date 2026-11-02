@@ -1,0 +1,61 @@
+{
+  "module": "RequestProject.ProjectiveTwists.PNTwistMultiplication",
+  "source": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/source/RequestProject/ProjectiveTwists/PNTwistMultiplication.lean",
+  "source_sha256": "db87fc07d2d1d2092571a2981322f83e3d6089c0d6a456368a9bd2172476ee20",
+  "source_root": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/source",
+  "environment": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/environment.json",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/ProjectiveTwists/PNTwistMultiplication.olean",
+  "imports": [
+    {
+      "module": "RequestProject.ProjectiveTwists.PNTwistSections",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/ProjectiveTwists/PNTwistSections.olean",
+      "sha256": "55b34b34886c5d63a30212ae238f73580b67f8c7158c0d50d7cf877f96918507"
+    },
+    {
+      "module": "RequestProject.ProjectiveTwists.ChartSectionMultiplicationCore",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/ProjectiveTwists/ChartSectionMultiplicationCore.olean",
+      "sha256": "62613ed138058e119711123db3bb4b5ca80117cf54edde1a3963ff74513925b5"
+    }
+  ],
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualFaltingsRiemannRoch",
+  "reason": "Exact unchanged original consumer after Sections/Core common-owner facade integration. Prior old artifacts preserved with hashes; no proof change.",
+  "command": [
+    "<system-tools>/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M6000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=1",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/ProjectiveTwists/PNTwistMultiplication.olean",
+    "RequestProject/ProjectiveTwists/PNTwistMultiplication.lean"
+  ],
+  "status": "ACCEPTED_SOURCE",
+  "started_utc": "2026-10-22T16:44:43.635285+00:00",
+  "environment_sha256": "e6ff1b8dafd6a50ad3d5e730f853f2a9055bb183aeafa5f8d4b2951a44435b54",
+  "exit_code": 0,
+  "elapsed_seconds": 8.933,
+  "finished_utc": "2026-10-22T16:44:52.568000+00:00",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/ProjectiveTwists/PNTwistMultiplication.olean.private",
+      "sha256": "91ea4aaef8c034854217027eda7c7e30be2b1899be95d6c0430d22d5cc71b93e",
+      "bytes": 178720
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/ProjectiveTwists/PNTwistMultiplication.olean.server",
+      "sha256": "dac22e97445db5c6f9e348527a3acbc857188cfce92a4fee314ecb9d3e46a447",
+      "bytes": 5800
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/ProjectiveTwists/PNTwistMultiplication.olean",
+      "sha256": "60e07cca1ae3d3baf496a58925f748bce62039b136845c2a3f79b30954235fe1",
+      "bytes": 170256
+    }
+  ]
+}

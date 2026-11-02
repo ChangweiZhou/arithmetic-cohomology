@@ -1,0 +1,61 @@
+{
+  "module": "FaltingsRRActualCompatibleQuotientCoordinate",
+  "source": "<temporary-check>/faltings-compatible-quotient-acyclic-namespace01-20261022/source/FaltingsRRActualCompatibleQuotientCoordinate.lean",
+  "source_sha256": "60a22b6018d524fb5380333b8a69815718b1b467c4938a37ac94a76114ddd7bd",
+  "source_root": "<temporary-check>/faltings-compatible-quotient-acyclic-namespace01-20261022/source",
+  "environment": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/environment.json",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRActualCompatibleQuotientCoordinate.olean",
+  "imports": [
+    {
+      "module": "FaltingsRRActualCompatiblePointContraction",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRActualCompatiblePointContraction.olean",
+      "sha256": "150cc5a987f61dd79d1dea768d801f61f741ff395cbbacadb64a589631e02c3c"
+    },
+    {
+      "module": "RequestProject.DRR.ComplexComparison.ExteriorComparison",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/DRR/ComplexComparison/ExteriorComparison.olean",
+      "sha256": "66027cdd6d84e7944fce0e678a063618d33101ef6f3b176fb17a57f81cccec5c"
+    },
+    {
+      "module": "RequestProject.DRR.InsertionMaps.ExtensionDeterminant",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/DRR/InsertionMaps/ExtensionDeterminant.olean",
+      "sha256": "0d03da9f339e5dcc0d41d57695bff4e3e47b7f2e511d1276b8c8f336692e6ffd"
+    },
+    {
+      "module": "RequestProject.DRR.InsertionMaps.BaseChange",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/DRR/InsertionMaps/BaseChange.olean",
+      "sha256": "a5c7fc87078ba6f6d96ef943f68297d21ac787d8eec5b675d852ff4525b0fe02"
+    }
+  ],
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualFaltingsRiemannRoch",
+  "reason": "Exact quotient determinant scalar-extension consumer: add only defining namespace AcyclicModel, unchanged proof bodies. Existing DRR determinant owners now use one shared coordinate declaration owner.",
+  "command": [
+    "<system-tools>/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M6000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=1",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRActualCompatibleQuotientCoordinate.olean",
+    "FaltingsRRActualCompatibleQuotientCoordinate.lean"
+  ],
+  "status": "ACCEPTED_SOURCE",
+  "started_utc": "2026-10-22T17:11:37.945133+00:00",
+  "environment_sha256": "e6ff1b8dafd6a50ad3d5e730f853f2a9055bb183aeafa5f8d4b2951a44435b54",
+  "exit_code": 0,
+  "elapsed_seconds": 10.588,
+  "finished_utc": "2026-10-22T17:11:48.533074+00:00",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRActualCompatibleQuotientCoordinate.olean",
+      "sha256": "25b1284282fb1701704428b05af66d4146407ee05a88c2dfb460b0c29ced3038",
+      "bytes": 320864
+    }
+  ]
+}

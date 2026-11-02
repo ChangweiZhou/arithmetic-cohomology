@@ -1,0 +1,90 @@
+{
+  "order": 89,
+  "phase": "ORIGINAL_PENDING_S3B214_CONTINUATION",
+  "status": "ACCEPTED_SOURCE",
+  "module": "RequestProject.RelativeCanonical.RankFrameTransitions",
+  "action": "compile_pending_core_owner_facade",
+  "source": "<temporary-check>/faltings-s3b214-batched-owner-cut03-uncompiled-20261023/source/RequestProject/RelativeCanonical/RankFrameTransitions.lean",
+  "source_sha256": "9c4f7a03be001d6c27c0f24e965cb613193be6330025f14fce6da73840857550",
+  "source_root": "<temporary-check>/faltings-s3b214-batched-owner-cut03-uncompiled-20261023/source",
+  "environment": "<temporary-check>/faltings-s3b214-batched-owner-cut03-uncompiled-20261023/environment.json",
+  "environment_sha256": "5c4a03ba820aa26dbca2cb69b1821a5a8e52197743b9848386257e018e7f1830",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/RelativeCanonical/RankFrameTransitions.olean",
+  "imports": [
+    {
+      "module": "RequestProject.RelativeCanonical.ModuleRankFrames",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/RelativeCanonical/ModuleRankFrames.olean",
+      "sha256": "757a2688411f68b07310d8be98439a52fc85e6fcbf026bfac62fac19e198d8aa",
+      "binding": "EXISTING_PINNED_UNCHANGED_ARTIFACT"
+    },
+    {
+      "module": "RequestProject.RelativeCanonical.RankFrameTransitionsCore",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/RelativeCanonical/RankFrameTransitionsCore.olean",
+      "sha256": "e2ce1f53506248c555c6b69b5262bc0959e2d23e73452e54723fd7c777de54a3",
+      "binding": "EXISTING_PINNED_UNCHANGED_ARTIFACT"
+    },
+    {
+      "module": "Mathlib.LinearAlgebra.Matrix.ToLin",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/Mathlib/LinearAlgebra/Matrix/ToLin.olean",
+      "sha256": "3c7cb1ecadc9c575c17384b92edb406339d7a6a5271edde42de8042b09f3642b",
+      "binding": "EXISTING_PINNED_UNCHANGED_ARTIFACT"
+    },
+    {
+      "module": "Mathlib.LinearAlgebra.Matrix.Determinant.Basic",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/Mathlib/LinearAlgebra/Matrix/Determinant/Basic.olean",
+      "sha256": "a5e920133777f1f9286235f326c3c6001622ea5e5af42c5aeaf7d1e0fcddc58d",
+      "binding": "EXISTING_PINNED_UNCHANGED_ARTIFACT"
+    }
+  ],
+  "direct_reverse_cut_predecessors": [],
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualFaltingsRiemannRoch",
+  "reason": "One batched exact owner-compatibility cut for required original S3B173 through214. Shared handwritten declarations reuse their byte-identical accepted Core owners; all unique original declarations and unchanged original consumers retained.",
+  "original_source": {
+    "path": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/source/RequestProject/RelativeCanonical/RankFrameTransitions.lean",
+    "sha256": "e87ce4e77d0dcf2fff4b1c791ec16b1f17ebb33f9ff0614930c090d35292ec3a",
+    "bytes": 3179
+  },
+  "original_receipt": null,
+  "compiled_type_representation_delta": false,
+  "execution_gate": "Preserve all78 existing families first. Bind null dependency hashes only from successful earlier jobs with exact required source hashes. Stop on failure or hash mismatch; do not compile through stale dependencies.",
+  "job_json": "<temporary-check>/faltings-s3b214-batched-owner-cut03-uncompiled-20261023/jobs/089_RankFrameTransitions/JOB.json",
+  "job_sha256": "407e6a93d965a9fef87e1cafb10efac67876227d807c7ec2fe5ce5de5900df39",
+  "command": [
+    "<system-tools>/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M5000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=1",
+    "-DstderrAsMessages=false",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/RelativeCanonical/RankFrameTransitions.olean",
+    "RequestProject/RelativeCanonical/RankFrameTransitions.lean"
+  ],
+  "started_utc": "2026-10-23T00:54:14.146701+00:00",
+  "exit_code": 0,
+  "elapsed_seconds": 2.05,
+  "finished_utc": "2026-10-23T00:54:16.196498+00:00",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/RelativeCanonical/RankFrameTransitions.olean.private",
+      "sha256": "80a5be3309fed83de52511483452145e44076033a73c32c226198729273f44b4",
+      "bytes": 96
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/RelativeCanonical/RankFrameTransitions.olean.server",
+      "sha256": "ece633eda2ad6aaef2152bf962648f5cbefb0c5b0415f8e37c1eec14786cf3c9",
+      "bytes": 2704
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/RelativeCanonical/RankFrameTransitions.olean",
+      "sha256": "99409b033af827a1de987ac2b34ba2e904e947045d753e2361077f66589c7415",
+      "bytes": 39184
+    }
+  ]
+}

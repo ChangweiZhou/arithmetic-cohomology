@@ -1,0 +1,68 @@
+{
+  "module": "RequestProject.TwistGeneration.FiniteTwistSums",
+  "source": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/source/RequestProject/TwistGeneration/FiniteTwistSums.lean",
+  "source_sha256": "a2593ac9de83c16877f3b40ac366525e07eda36133d79eaa83949871d3d57d4a",
+  "source_root": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/source",
+  "environment": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/environment.json",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/TwistGeneration/FiniteTwistSums.olean",
+  "imports": [
+    {
+      "module": "RequestProject.ProjectiveTwists.PNTwist",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/ProjectiveTwists/PNTwist.olean",
+      "sha256": "1fd95c22e51ac950742cfe665a9effa3716e05ce9c994b2d3666191dcf85c1e9"
+    },
+    {
+      "module": "RequestProject.ClosedImmersion.CoherenceDescent",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/ClosedImmersion/CoherenceDescent.olean",
+      "sha256": "581432b6adc0dac4248b36c2ebe579ea97b5054e7c220e6e832b76980f2f70f9"
+    },
+    {
+      "module": "Mathlib.CategoryTheory.Limits.Preserves.Shapes.Products",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/Mathlib/CategoryTheory/Limits/Preserves/Shapes/Products.olean",
+      "sha256": "5276961e6c6843cc8b5c292125e5223fe9c7b564f4f29ef9680a89b5c5782aee"
+    }
+  ],
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualFaltingsRiemannRoch",
+  "reason": "Pinned unchanged required S3B arithmetic Euler-rank dependency for actual whole-infinity increment. No alternative duality/trace proof.",
+  "queue_manifest": "<temporary-check>/faltings-s3b-twoterm-dependency-cut01-20261022/S3B_TWO_TERM_DEPENDENCY_CUT.json",
+  "queue_manifest_sha256": "17942564a80fea463a4c61a2dd81da183c16098aba811c0f0378ece344833a24",
+  "command": [
+    "<system-tools>/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M6000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=1",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/TwistGeneration/FiniteTwistSums.olean",
+    "RequestProject/TwistGeneration/FiniteTwistSums.lean"
+  ],
+  "status": "ACCEPTED_SOURCE",
+  "started_utc": "2026-10-22T17:57:57.550781+00:00",
+  "environment_sha256": "e6ff1b8dafd6a50ad3d5e730f853f2a9055bb183aeafa5f8d4b2951a44435b54",
+  "exit_code": 0,
+  "elapsed_seconds": 6.389,
+  "finished_utc": "2026-10-22T17:58:03.939633+00:00",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/TwistGeneration/FiniteTwistSums.olean.private",
+      "sha256": "8762873d58a33e496c54c3d15654e8d7f7e1ec22fb8ac71c3c1884a7544b5888",
+      "bytes": 88840
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/TwistGeneration/FiniteTwistSums.olean.server",
+      "sha256": "153972540eb2c0d73db0ec59a8f1c644598e85fd339124e5d2bf0d72bc9e330d",
+      "bytes": 8280
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/TwistGeneration/FiniteTwistSums.olean",
+      "sha256": "c2f44d714bbcba80b77fbd081a086d7a27f3e61c3afa739e520f4daaa40d03cf",
+      "bytes": 177328
+    }
+  ]
+}

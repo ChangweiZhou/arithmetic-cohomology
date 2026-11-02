@@ -1,0 +1,79 @@
+{
+  "module": "RequestProject.TwistGeneration.FiniteTwistResolution",
+  "source": "<temporary-check>/faltings-arithmetics3b-minimal-owner-cut01-uncompiled-20261022/source/RequestProject/TwistGeneration/FiniteTwistResolution.lean",
+  "source_root": "<temporary-check>/faltings-arithmetics3b-minimal-owner-cut01-uncompiled-20261022/source",
+  "source_sha256": "61c0b911857315d84e543fc43b344e205cb2ab41a0e85da93d760c16377658c3",
+  "environment": "<temporary-check>/faltings-arithmetics3b-minimal-owner-cut01-uncompiled-20261022/environment.json",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/TwistGeneration/FiniteTwistResolution.olean",
+  "imports": [
+    {
+      "module": "RequestProject.TwistGeneration.FinitePresentationConstruction",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/TwistGeneration/FinitePresentationConstruction.olean",
+      "sha256": "1e87294c47e2b5407b7df6ed9645c455e283d37f977baae5e31a89d9a8e00a9d"
+    },
+    {
+      "module": "RequestProject.TwistGeneration.ProjectiveKernels",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/TwistGeneration/ProjectiveKernels.olean",
+      "sha256": "7b63afbda6daaea2750a4adb4bf7f69e7bf6a13f1a2825d47860d68d6aa51165"
+    },
+    {
+      "module": "RequestProject.TwistGeneration.KernelSplicing",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/TwistGeneration/KernelSplicing.olean",
+      "sha256": "4a4601433edf13e539ff933a0243ce0a2a09fc90dd25a8250b8037ee3d1b8cbb"
+    },
+    {
+      "module": "RequestProject.TwistGeneration.KernelSequences",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/TwistGeneration/KernelSequences.olean",
+      "sha256": "ea5d499022db928606d9191410845ec068682feaaf0f39d6437bb08fca0a576e"
+    },
+    {
+      "module": "RequestProject.TwistGeneration.FiniteTwistResolutionConstructionCore",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/TwistGeneration/FiniteTwistResolutionConstructionCore.olean",
+      "sha256": "9d1c59361a1ddb03c4768a1ccf14542a9127aa75f2e47632cfe031cfe8db0294"
+    }
+  ],
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualFaltingsRiemannRoch",
+  "reason": "Necessary original S3B final-consumer closure: three actual duplicate owners reused; eleven dependent bodies unchanged. AffineQuasicoherent explicitly fixes existing Prop instance, not a new hypothesis. Final original consumer must accept.",
+  "queue_manifest": "<temporary-check>/faltings-arithmetics3b-minimal-owner-cut01-uncompiled-20261022/RECOMPILE_JOBS.json",
+  "queue_manifest_sha256": "269c945fd737eebd9b650f42bfbab6fc206912cad619bb3771c41e7838eba983",
+  "command": [
+    "<system-tools>/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M6000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=1",
+    "-DstderrAsMessages=false",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/TwistGeneration/FiniteTwistResolution.olean",
+    "RequestProject/TwistGeneration/FiniteTwistResolution.lean"
+  ],
+  "status": "ACCEPTED_SOURCE",
+  "started_utc": "2026-10-22T22:28:52.823571+00:00",
+  "environment_sha256": "df2333a00c6054f054155672024e673e1c6646b46a3182cf7a9a074a490c71f8",
+  "exit_code": 0,
+  "elapsed_seconds": 17.143,
+  "finished_utc": "2026-10-22T22:29:09.966740+00:00",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/TwistGeneration/FiniteTwistResolution.olean.private",
+      "sha256": "7c95e2df6005a7c7f1938e349a795e38b5155aa611eb49bc9c43f9439b4dfe26",
+      "bytes": 215464
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/TwistGeneration/FiniteTwistResolution.olean.server",
+      "sha256": "0fb33f43796645c81b50f83b94805633083c9006de5eb864ca50bde6e9eaf4a4",
+      "bytes": 8384
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/TwistGeneration/FiniteTwistResolution.olean",
+      "sha256": "0ecd3726f35492e30c6d7636f6816b62c384de60db8494d66ad5b9c4a15645d5",
+      "bytes": 190800
+    }
+  ]
+}

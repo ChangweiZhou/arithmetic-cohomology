@@ -1,0 +1,106 @@
+{
+  "order": 43,
+  "phase": "PRESERVED_EXISTING_FAMILY_CUT",
+  "status": "ACCEPTED_SOURCE",
+  "module": "RequestProject.PNCohomology.CanonicalAdapter",
+  "action": "replace_existing_owner",
+  "source": "<temporary-check>/faltings-s3b214-batched-owner-cut03-uncompiled-20261023/source/RequestProject/PNCohomology/CanonicalAdapter.lean",
+  "source_sha256": "a085724013a88ee0ef40703590e63b8c24a804a4c103010a89f898c40b18f11e",
+  "source_root": "<temporary-check>/faltings-s3b214-batched-owner-cut03-uncompiled-20261023/source",
+  "environment": "<temporary-check>/faltings-s3b214-batched-owner-cut03-uncompiled-20261023/environment.json",
+  "environment_sha256": "5c4a03ba820aa26dbca2cb69b1821a5a8e52197743b9848386257e018e7f1830",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNCohomology/CanonicalAdapter.olean",
+  "imports": [
+    {
+      "module": "RequestProject.PNTwist.LocalizedDegree",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNTwist/LocalizedDegree.olean",
+      "sha256": "91988a545970115b11862232d844d34f82d93fc1f34308c9f6729069772913e3",
+      "binding": "EARLIER_JOB_ACCEPTED_OUTPUT_HASH_REQUIRED",
+      "dependency_job_order": 42,
+      "required_successor_source_sha256": "eafb147f61ae662198e2f4a62aa278d137f4ce9ef62f86a2565902f17ec1645b",
+      "predecessor_artifact_sha256": "532df664ce344c99d2933ac8fa48accadd9fe17c42b10a2dbae4eb495082d139",
+      "do_not_use_predecessor_hash_as_rebuild_dependency": true
+    },
+    {
+      "module": "RequestProject.PNCohomology.CanonicalTwistFractionAdapterCore",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNCohomology/CanonicalTwistFractionAdapterCore.olean",
+      "sha256": "b1ca9ac2407e0fa14af131f45372e75bc69ef4b6ddc76be60263c995d40abefa",
+      "binding": "EXISTING_PINNED_UNCHANGED_ARTIFACT"
+    },
+    {
+      "module": "RequestProject.ProjectiveTwists.PNTwistFurtherRestriction",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/ProjectiveTwists/PNTwistFurtherRestriction.olean",
+      "sha256": "ca03db6e603134c2304c2e5c082647c5154f5b5945a7d77b5d0d533826611978",
+      "binding": "EXISTING_PINNED_UNCHANGED_ARTIFACT"
+    },
+    {
+      "module": "RequestProject.ProjectiveTwists.PNTwistP1Comparison",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/ProjectiveTwists/PNTwistP1Comparison.olean",
+      "sha256": "aace5331d1630579704112e296c6e30cd061982c7f42c02a69b3c495e6e07675",
+      "binding": "EXISTING_PINNED_UNCHANGED_ARTIFACT"
+    },
+    {
+      "module": "RequestProject.Round4E.ProjectiveCurve",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/Round4E/ProjectiveCurve.olean",
+      "sha256": "4141dfb126becbbcc90e06b31f43d795c14251c244bee6aac5ab721c3d2b2617",
+      "binding": "EXISTING_PINNED_UNCHANGED_ARTIFACT"
+    }
+  ],
+  "direct_reverse_cut_predecessors": [
+    "RequestProject.PNTwist.LocalizedDegree"
+  ],
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualFaltingsRiemannRoch",
+  "reason": "One batched exact owner-compatibility cut for required original S3B173 through214. Shared handwritten declarations reuse their byte-identical accepted Core owners; all unique original declarations and unchanged original consumers retained.",
+  "original_source": {
+    "path": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/source/RequestProject/PNCohomology/CanonicalAdapter.lean",
+    "sha256": "1bb4317811a05ac9928a41bca05c13ce53ad464b8349592920c4da10fae89ef0",
+    "bytes": 10178
+  },
+  "original_receipt": {
+    "path": "<temporary-check>/faltings-whole-rr-source-assembly01-20261022/kernel-validation/s3b127_canonicaladapter/receipt.json",
+    "sha256": "e1be5818cb04fddbd5c2fbeb4a056dca41cb51585bc02a356510886657b58023",
+    "bytes": 3819
+  },
+  "compiled_type_representation_delta": false,
+  "execution_gate": "Preserve all78 existing families first. Bind null dependency hashes only from successful earlier jobs with exact required source hashes. Stop on failure or hash mismatch; do not compile through stale dependencies.",
+  "job_json": "<temporary-check>/faltings-s3b214-batched-owner-cut03-uncompiled-20261023/jobs/043_CanonicalAdapter/JOB.json",
+  "job_sha256": "8b0a9f68c3247b737ba4b2e0777cf987308e5ffdd1e7da38c179aa259c67da24",
+  "command": [
+    "<system-tools>/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M5000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=1",
+    "-DstderrAsMessages=false",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNCohomology/CanonicalAdapter.olean",
+    "RequestProject/PNCohomology/CanonicalAdapter.lean"
+  ],
+  "started_utc": "2026-10-23T00:36:27.941435+00:00",
+  "exit_code": 0,
+  "elapsed_seconds": 2.001,
+  "finished_utc": "2026-10-23T00:36:29.942201+00:00",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNCohomology/CanonicalAdapter.olean.private",
+      "sha256": "d90d8cdb8f92ea0bf9700434c40c56101ef331d1a7dfe6803f87d2864b9e25ab",
+      "bytes": 2624
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNCohomology/CanonicalAdapter.olean.server",
+      "sha256": "c0da7452dbc88f63daf920eefb82d486aac14ab77892c191c9ca0c25138de380",
+      "bytes": 3432
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNCohomology/CanonicalAdapter.olean",
+      "sha256": "b9987233b18be169ce89072475e6c0cdd6a78ede1b6acf941d853cfdf4f39b70",
+      "bytes": 43624
+    }
+  ]
+}

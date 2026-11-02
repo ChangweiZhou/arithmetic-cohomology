@@ -1,0 +1,47 @@
+{
+  "status": "ACCEPTED_SOURCE",
+  "module": "RequestProject.Faltings.Calculus.OriginalGreenCanonicalResidueLogCore",
+  "source": "<temporary-check>/faltings-horizontal-canonical-object-cut01-20261023/source/RequestProject/Faltings/Calculus/OriginalGreenCanonicalResidueLogCore.lean",
+  "source_sha256": "77e7842d00e1847ffd0c6825c64630f1faa271e8efb2392ea7d6e2937dfcef4c",
+  "source_root": "<temporary-check>/faltings-horizontal-canonical-object-cut01-20261023/source",
+  "environment": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/environment.json",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/Faltings/Calculus/OriginalGreenCanonicalResidueLogCore.olean",
+  "imports": [
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreMultiplicativeGreen",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/Archimedean/ComplexFibreMultiplicativeGreen.olean",
+      "sha256": "665bdd0704bfcb73438aaf92a04e807e25b9c2fa553f773bdde3b0efdfabad4d"
+    }
+  ],
+  "reason": "No new mathematical data or hypothesis. The originalGreenCanonicalResidueLog and actualRRCanonicalDivisorPresentationAt definitions move verbatim to small public owners after the explicit projection correction. Global imports only the genuine object definition. Original covariance and canonical differential cancellation continuations import the exact new owners and omit duplicates. Existing Green, local adjunction and jet producers are not reproved.",
+  "depends_on_new_source": [],
+  "command": [
+    "<system-tools>/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M5000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=1",
+    "-DstderrAsMessages=false",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/Faltings/Calculus/OriginalGreenCanonicalResidueLogCore.olean",
+    "RequestProject/Faltings/Calculus/OriginalGreenCanonicalResidueLogCore.lean"
+  ],
+  "started_utc": "2026-10-23T01:39:06.838564+00:00",
+  "environment_sha256": "e6ff1b8dafd6a50ad3d5e730f853f2a9055bb183aeafa5f8d4b2951a44435b54",
+  "exit_code": 0,
+  "elapsed_seconds": 11.212,
+  "finished_utc": "2026-10-23T01:39:18.050385+00:00",
+  "log_sha256": "09546598c0a82c7e4d6c8071fdcbeb2b7442c751a4bda28f6ff39c45f8060158",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/Faltings/Calculus/OriginalGreenCanonicalResidueLogCore.olean",
+      "sha256": "9f8c3b6e573de5d420813bb05455cabee5e03742b6a4dbdcdb14ea00653191ae",
+      "bytes": 90696
+    }
+  ]
+}

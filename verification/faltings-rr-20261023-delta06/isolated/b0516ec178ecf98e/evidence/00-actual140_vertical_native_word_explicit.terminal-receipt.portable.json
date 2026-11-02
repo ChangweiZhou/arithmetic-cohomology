@@ -1,0 +1,63 @@
+{
+  "module": "FaltingsRRVerticalNativeDegreeWord",
+  "source": "<temporary-check>/faltings-vertical-native-degree-word-explicit02-20261022/source/FaltingsRRVerticalNativeDegreeWord.lean",
+  "source_root": "<temporary-check>/faltings-vertical-native-degree-word-explicit02-20261022/source",
+  "source_sha256": "b0516ec178ecf98ec626dfea93375592e92a24e77a42a5f0ba406b39d459c98b",
+  "environment": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/environment.json",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRVerticalNativeDegreeWord.olean",
+  "imports": [
+    {
+      "module": "FaltingsRRVerticalNativeDegreeTensor",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRVerticalNativeDegreeTensor.olean",
+      "sha256": "8ddf677917525a603da5186a44f5a6cf010706966888f7006ba1230a0bd55843"
+    },
+    {
+      "module": "FaltingsRRActualNativeDivisorDegree",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRActualNativeDivisorDegree.olean",
+      "sha256": "800153f43475ead0abd517039a2c9cdacea3b16ccd9fa493e29a834068e8ac6f"
+    },
+    {
+      "module": "FaltingsRRActualVerticalSelfRestrictionDegree",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRActualVerticalSelfRestrictionDegree.olean",
+      "sha256": "3a4bd1c44240a7147929d05a16275a39b2920c8dafbbedf0d851404323fcd842"
+    },
+    {
+      "module": "RequestProject.Archimedean.OriginalTensorPullbackNormalization",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/Archimedean/OriginalTensorPullbackNormalization.olean",
+      "sha256": "870c4ba9758b58384bed4c821a4273aa3d79f5bd8991cd8bb2da2e8d6bf1d92c"
+    }
+  ],
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualFaltingsRiemannRoch",
+  "reason": "Same native word and self restriction consumer: instantiate existing tensor/integer/singleton rewrite arguments, original proof witnesses unchanged.",
+  "selection_manifest": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/REQUIRED_SOURCE_OWNER_SELECTION.json",
+  "selection_sha256": "1fcebc9ae62b224ab187c9cfd9215024a3c5189d78bd7744faf0728231ad14ee",
+  "command": [
+    "<system-tools>/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M6000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=1",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRVerticalNativeDegreeWord.olean",
+    "FaltingsRRVerticalNativeDegreeWord.lean"
+  ],
+  "status": "ACCEPTED_SOURCE",
+  "started_utc": "2026-10-22T18:25:42.651553+00:00",
+  "environment_sha256": "e6ff1b8dafd6a50ad3d5e730f853f2a9055bb183aeafa5f8d4b2951a44435b54",
+  "exit_code": 0,
+  "elapsed_seconds": 5.026,
+  "finished_utc": "2026-10-22T18:25:47.678169+00:00",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRVerticalNativeDegreeWord.olean",
+      "sha256": "6f965142c5ce088b20f5d4cd64825ef15991f8f5a16b8ef7f8412112479196f7",
+      "bytes": 631880
+    }
+  ]
+}

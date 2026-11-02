@@ -1,0 +1,91 @@
+{
+  "module": "FaltingsRRActualHaarChiIsoArrowPrefix",
+  "source": "<temporary-check>/faltings-haar-iso-stable-cuts01-20261022/source/FaltingsRRActualHaarChiIsoArrowPrefix.lean",
+  "source_sha256": "ac88972ef13528e9618c437cff948e9ebd37183095541d71c3203e7a44345414",
+  "source_root": "<temporary-check>/faltings-haar-iso-stable-cuts01-20261022/source",
+  "environment": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/environment.json",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRActualHaarChiIsoArrowPrefix.olean",
+  "imports": [
+    {
+      "module": "FaltingsRRActualInsertionArithmeticCech",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRActualInsertionArithmeticCech.olean",
+      "sha256": "61d70e416afac45864ffcaf6f1e79db30abeb709bdd8d36cefc3d9f2b1042776"
+    },
+    {
+      "module": "FaltingsRRActualInsertionEmbeddingCech",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRActualInsertionEmbeddingCech.olean",
+      "sha256": "bb64c06c819d5bca4dfbf4956e02cc99e243b0ec414b4e93c9991f89c11f4fc2"
+    },
+    {
+      "module": "FaltingsRRActualInsertionRectangleCech",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRActualInsertionRectangleCech.olean",
+      "sha256": "e8cc9f57763e322e1616064644c5e6f9609dbb9f887d37f026b62ee7187c6ebd"
+    },
+    {
+      "module": "FaltingsDirectSingleApply",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsDirectSingleApply.olean",
+      "sha256": "7b8b9bc5a5d7e54ba8d9a9f632d811f9318ffe5f58b5a2b099e3ff7fc0a5bc8b"
+    },
+    {
+      "module": "FaltingsOriginalCoefficientHomNaturality",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsOriginalCoefficientHomNaturality.olean",
+      "sha256": "562546a1082753495d6fd6c48ddeeae652e346daa8450592f30f11dd40bd90b5"
+    },
+    {
+      "module": "FaltingsRROriginalQuotientRowMorphism",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRROriginalQuotientRowMorphism.olean",
+      "sha256": "a00dc1e87edbdd057236b4936a4eaac1a36129b5635b55213ccb95552d86550d"
+    },
+    {
+      "module": "RequestProject.Faltings.OriginalHaarPointFrames",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/Faltings/OriginalHaarPointFrames.olean",
+      "sha256": "1e44a62933b07999e63073a5b0ca954c94dd385ce058313b8f74d1d589bacdf2"
+    },
+    {
+      "module": "RequestProject.Faltings.OriginalInsertionHaarChiReadback",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/Faltings/OriginalInsertionHaarChiReadback.olean",
+      "sha256": "e28d3b271bdeafe9e5a652a053c2a6817d5273253e5c8792d38636eb4ee7e76a"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexPointInsertion.ExteriorTransportNormalization",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/Archimedean/ComplexPointInsertion/ExteriorTransportNormalization.olean",
+      "sha256": "591ae7de0ea11d884c2b31744fd22cfbe759be9b81019232a428b3da110687c9"
+    },
+    {
+      "module": "Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/Mathlib/MeasureTheory/Measure/Lebesgue/EqHaar.olean",
+      "sha256": "f39eb3abe20841bbe97835eaaa972270ad81775b7bb768cd5fa5608758757564"
+    }
+  ],
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualFaltingsRiemannRoch",
+  "reason": "Complete unchanged declaration-boundary prefix of exact Haar chi isomorphism consumer; avoid re-elaboration of seventy-second accepted prefix while fixing later parser. Original source bodies unchanged; private owner aliases pinned in split manifest.",
+  "command": [
+    "<system-tools>/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M6000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=1",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRActualHaarChiIsoArrowPrefix.olean",
+    "FaltingsRRActualHaarChiIsoArrowPrefix.lean"
+  ],
+  "status": "ACCEPTED_SOURCE",
+  "started_utc": "2026-10-22T16:55:58.541236+00:00",
+  "environment_sha256": "e6ff1b8dafd6a50ad3d5e730f853f2a9055bb183aeafa5f8d4b2951a44435b54",
+  "exit_code": 0,
+  "elapsed_seconds": 46.879,
+  "finished_utc": "2026-10-22T16:56:45.420662+00:00",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRActualHaarChiIsoArrowPrefix.olean",
+      "sha256": "cb4893e2395d23a59b89e6cd59be41a4e5909d52b9644d70eac495914440456e",
+      "bytes": 1771016
+    }
+  ]
+}

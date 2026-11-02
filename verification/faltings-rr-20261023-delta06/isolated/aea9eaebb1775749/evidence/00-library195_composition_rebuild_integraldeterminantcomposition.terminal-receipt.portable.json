@@ -1,0 +1,73 @@
+{
+  "module": "RequestProject.SerreLambda.IntegralDeterminantComposition",
+  "source": "<temporary-check>/faltings-integral-composition-oneowner01-uncompiled-20261022/source/RequestProject/SerreLambda/IntegralDeterminantComposition.lean",
+  "source_sha256": "aea9eaebb1775749502275a97054b2f6dbecf6595c52842cd4f132437c94b8cb",
+  "source_root": "<temporary-check>/faltings-integral-composition-oneowner01-uncompiled-20261022/source",
+  "environment": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/environment.json",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/IntegralDeterminantComposition.olean",
+  "imports": [
+    {
+      "module": "RequestProject.SerreLambda.IntegralTwoTermDeterminantTransport",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/IntegralTwoTermDeterminantTransport.olean",
+      "sha256": "cf75d6dbcb4ed3787c9b2b2da9e280fbd662e8b3016cc8929878a03215f65400"
+    },
+    {
+      "module": "RequestProject.SerreLambda.IntegralDeterminantCoordinatesCore",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/IntegralDeterminantCoordinatesCore.olean",
+      "sha256": "0dba1124d899ab0232a1c00063929d35a943822df071d441ed841752b0cc43e7"
+    },
+    {
+      "module": "Mathlib.GroupTheory.Perm.Fin",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/Mathlib/GroupTheory/Perm/Fin.olean",
+      "sha256": "4c6a12852cf25e9f00df87c65092f629db7f9b4de4f62ca00804a84e30115a93"
+    },
+    {
+      "module": "Mathlib.Algebra.BigOperators.Fin",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/Mathlib/Algebra/BigOperators/Fin.olean",
+      "sha256": "fac59e7107df82ea641b44c1529654b14329b8eefe515ea973fd5fbcbb3b3dda"
+    }
+  ],
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualFaltingsRiemannRoch",
+  "reason": "Exact existing determinant scalar-extension consumer owner integration: Composition reuses fifteen byte-identical CoordinatesCore declarations; all other bodies unchanged. Revalidate only eleven affected accepted owners after preserving old four-facet families.",
+  "compatibility_plan": "<temporary-check>/faltings-integral-composition-oneowner01-uncompiled-20261022/CENTRAL_EXECUTION_ORDER.json",
+  "compatibility_plan_sha256": "ef8a72718a9043f863c1eb0d13dcc64078b775e41b7bcfde51cfb3d325ff9d1d",
+  "command": [
+    "<system-tools>/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M6000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=1",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/IntegralDeterminantComposition.olean",
+    "RequestProject/SerreLambda/IntegralDeterminantComposition.lean"
+  ],
+  "status": "ACCEPTED_SOURCE",
+  "started_utc": "2026-10-22T17:01:16.163194+00:00",
+  "environment_sha256": "e6ff1b8dafd6a50ad3d5e730f853f2a9055bb183aeafa5f8d4b2951a44435b54",
+  "exit_code": 0,
+  "elapsed_seconds": 43.012,
+  "finished_utc": "2026-10-22T17:01:59.175242+00:00",
+  "log_sha256": "b25951ab4c5870da365a3df0a755009d2b891313d4d5035cb2941013fd66377b",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/IntegralDeterminantComposition.olean.private",
+      "sha256": "40e5715f0d3aeebd720076134599d5b0c82060f983ab2305c9bd7a53cd973798",
+      "bytes": 1690048
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/IntegralDeterminantComposition.olean.server",
+      "sha256": "4fc444c7a0ebe5af36533015def9525641bafb0fb0ef0a15261c2999cd1a23c8",
+      "bytes": 12984
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/IntegralDeterminantComposition.olean",
+      "sha256": "9621007eade17bea18e788c2bc7d2a510566cb2f213153b4e803d73ff471e16d",
+      "bytes": 746200
+    }
+  ]
+}

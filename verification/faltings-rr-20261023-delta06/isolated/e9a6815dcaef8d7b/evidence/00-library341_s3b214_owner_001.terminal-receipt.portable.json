@@ -1,0 +1,82 @@
+{
+  "order": 1,
+  "phase": "PRESERVED_EXISTING_FAMILY_CUT",
+  "status": "ACCEPTED_SOURCE",
+  "module": "RequestProject.PNSerreDuality.Canonical",
+  "action": "replace_existing_owner",
+  "source": "<temporary-check>/faltings-s3b214-batched-owner-cut03-uncompiled-20261023/source/RequestProject/PNSerreDuality/Canonical.lean",
+  "source_sha256": "e9a6815dcaef8d7b11a53b9f536e65e6d6cc97fa92fafc8fd7f4329ee87366e7",
+  "source_root": "<temporary-check>/faltings-s3b214-batched-owner-cut03-uncompiled-20261023/source",
+  "environment": "<temporary-check>/faltings-s3b214-batched-owner-cut03-uncompiled-20261023/environment.json",
+  "environment_sha256": "5c4a03ba820aa26dbca2cb69b1821a5a8e52197743b9848386257e018e7f1830",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNSerreDuality/Canonical.olean",
+  "imports": [
+    {
+      "module": "RequestProject.ProjectiveTwists.PNTwistP1Comparison",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/ProjectiveTwists/PNTwistP1Comparison.olean",
+      "sha256": "aace5331d1630579704112e296c6e30cd061982c7f42c02a69b3c495e6e07675",
+      "binding": "EXISTING_PINNED_UNCHANGED_ARTIFACT"
+    },
+    {
+      "module": "RequestProject.RelativeCanonical.ProjectiveCanonicalLineCore",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/RelativeCanonical/ProjectiveCanonicalLineCore.olean",
+      "sha256": "709ba66983b5b31e4205bab1be1731edb8926cd247a05622dda0cf9c51c74c06",
+      "binding": "EXISTING_PINNED_UNCHANGED_ARTIFACT"
+    }
+  ],
+  "direct_reverse_cut_predecessors": [],
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualFaltingsRiemannRoch",
+  "reason": "One batched exact owner-compatibility cut for required original S3B173 through214. Shared handwritten declarations reuse their byte-identical accepted Core owners; all unique original declarations and unchanged original consumers retained.",
+  "original_source": {
+    "path": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/source/RequestProject/PNSerreDuality/Canonical.lean",
+    "sha256": "11af9544e873f2ba87117eb7c902f87beed9686bdc5c5285c80c850fd5f03996",
+    "bytes": 725
+  },
+  "original_receipt": {
+    "path": "<temporary-check>/faltings-whole-rr-source-assembly01-20261022/kernel-validation/s3b011_canonical/receipt.json",
+    "sha256": "8d5d180ade53af6a7815dab85a002a38165f4dff9634d2698bfc21921d806884",
+    "bytes": 2886
+  },
+  "compiled_type_representation_delta": false,
+  "execution_gate": "Preserve all78 existing families first. Bind null dependency hashes only from successful earlier jobs with exact required source hashes. Stop on failure or hash mismatch; do not compile through stale dependencies.",
+  "job_json": "<temporary-check>/faltings-s3b214-batched-owner-cut03-uncompiled-20261023/jobs/001_Canonical/JOB.json",
+  "job_sha256": "72b59e4b5652f8638dcf0844b27e17c8910605ab557f211491ae6525d202937a",
+  "command": [
+    "<system-tools>/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M5500",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=1",
+    "-DstderrAsMessages=false",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNSerreDuality/Canonical.olean",
+    "RequestProject/PNSerreDuality/Canonical.lean"
+  ],
+  "started_utc": "2026-10-23T00:28:17.232658+00:00",
+  "exit_code": 0,
+  "elapsed_seconds": 2.333,
+  "finished_utc": "2026-10-23T00:28:19.566249+00:00",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNSerreDuality/Canonical.olean.private",
+      "sha256": "492e96c397705f07bf1b410b007dafb9e4367cf8388dcfd92a22bd8b3afaa50d",
+      "bytes": 2624
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNSerreDuality/Canonical.olean.server",
+      "sha256": "7a2e6d7d300b76148dda27f2aae131ae0fa8329bf3463f29e35750c497281d0d",
+      "bytes": 3064
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNSerreDuality/Canonical.olean",
+      "sha256": "835def40f98c40b9bcadcc097c15a332cd45c87bd3df0b91225206ecbab25cc6",
+      "bytes": 43272
+    }
+  ]
+}

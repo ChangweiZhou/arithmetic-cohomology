@@ -1,0 +1,81 @@
+{
+  "order": 1,
+  "status": "ACCEPTED_SOURCE",
+  "module": "FaltingsRRVerticalFreeDualNaturality",
+  "source": "<temporary-check>/faltings-vertical-free-dual-ext05-uncompiled-20261023/source/FaltingsRRVerticalFreeDualNaturality.lean",
+  "source_sha256": "c21e4a58b785029451133fc985cfc5d93a9a3a9aec7a28f08faab2c4c7032a41",
+  "source_root": "<temporary-check>/faltings-vertical-free-dual-ext05-uncompiled-20261023/source",
+  "environment": "<temporary-check>/faltings-vertical-free-dual-ext05-uncompiled-20261023/environment.json",
+  "environment_sha256": "b8f26c55c715f71dc68d82e7240ceafa56d79788830eaf0281b0c97d7fc47ca1",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRVerticalFreeDualNaturality.olean",
+  "imports": [
+    {
+      "module": "FaltingsRRVerticalAmbientDualNormalForm",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRVerticalAmbientDualNormalForm.olean",
+      "sha256": "a1765332c63020e8d4c7f49e30b9f7784ba2b4183140edfa58c495b429bbcaa1",
+      "bytes": 1599304,
+      "binding": "CURRENT_ACCEPTED_SOURCE_RECEIPT",
+      "source": "<temporary-check>/faltings-vertical-dual-normal-dualH0-val07-20261023/source/FaltingsRRVerticalAmbientDualNormalForm.lean",
+      "source_sha256": "361040f24f3ff15b732ead114eea010afd147727e4b55fe27103b1d3ae6345f0",
+      "receipt": "<temporary-check>/faltings-whole-rr-source-assembly01-20261022/kernel-validation/actual229_vertical_ambient_dualH0_val/receipt.json",
+      "receipt_sha256": "759ceb7e6c5fd6bd56059bac6dc49bf5c3e55475e6adfe5936ff0be0db43d1c1"
+    },
+    {
+      "module": "RequestProject.SerreLambda.IntegralDualNaturality",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/IntegralDualNaturality.olean",
+      "sha256": "133fed84fba4bc87314bf792dfcd5e1cf76c9b4af8ad5fce451bdedc79acd7d6",
+      "bytes": 517016,
+      "binding": "CURRENT_ACCEPTED_SOURCE_RECEIPT",
+      "source": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/source/RequestProject/SerreLambda/IntegralDualNaturality.lean",
+      "source_sha256": "04b744dbfc9f5c477a71528542f9f2f44b8c229dbc5f132ecf920f4f9f10262d",
+      "receipt": "<temporary-check>/faltings-whole-rr-source-assembly01-20261022/kernel-validation/library226_integral_dual_naturality/receipt.json",
+      "receipt_sha256": "97e9876454c36dd8ab03b2e7f9f5c3b7f9f936ed8c5a3e48d446f7172ebf1ea1"
+    }
+  ],
+  "pending_direct_dependencies": [],
+  "all_direct_imports_accepted": true,
+  "execution_gate": "CENTRAL_SOLE_COMPILER_ONLY",
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualRRFixedVerticalWholeHead_quadratic_increment",
+  "reason": "Exact267: replace recursively descending ext by two explicit LinearMap.ext applications, so z remains integralH1Free before the existing surjective representative step. All preceding successful fields and H1 naturality unchanged.",
+  "original_source": {
+    "path": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/source/FaltingsRRVerticalFreeDualNaturality.lean",
+    "sha256": "2e7b2e4e104b1e34085f368d5e0b52b3a017e66b924a309684a35a9d3bdf6b1c",
+    "bytes": 4621
+  },
+  "source_only_not_kernel_acceptance": true,
+  "required_audits": [
+    "actualAmbientDualH1Free_naturality",
+    "actualAmbientDualH0Free_naturality"
+  ],
+  "supersedes_uncompiled_source": "<temporary-check>/faltings-vertical-free-dual-square04-uncompiled-20261023/source/FaltingsRRVerticalFreeDualNaturality.lean",
+  "supersedes_uncompiled_source_sha256": "00284cef4c771d30146dbfbd85ca046524f1acab58c758d48c0801d7ff2bf0e5",
+  "diagnostic_receipt": "<temporary-check>/faltings-whole-rr-source-assembly01-20261022/kernel-validation/actual267_free_dual_square/receipt.json",
+  "command": [
+    "<system-tools>/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M5000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=8",
+    "-DstderrAsMessages=false",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRVerticalFreeDualNaturality.olean",
+    "FaltingsRRVerticalFreeDualNaturality.lean"
+  ],
+  "started_utc": "2026-10-23T02:03:26.817469+00:00",
+  "exit_code": 0,
+  "elapsed_seconds": 9.935,
+  "finished_utc": "2026-10-23T02:03:36.752311+00:00",
+  "log_sha256": "cb8a032c6be20f9030c69f459409e54a632f0444dde9d24526d588afd18126c8",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRVerticalFreeDualNaturality.olean",
+      "sha256": "0a641c3a14a238e6ab2ee239a03bf77bfef43124fa37bb19dd957d45cbdc595d",
+      "bytes": 657256
+    }
+  ]
+}

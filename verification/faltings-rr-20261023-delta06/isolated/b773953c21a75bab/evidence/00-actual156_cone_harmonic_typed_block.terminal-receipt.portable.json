@@ -1,0 +1,58 @@
+{
+  "module": "FaltingsRRActualConeHarmonicSection",
+  "source": "<temporary-check>/faltings-cone-harmonic-block-evaluation04-20261022/source/FaltingsRRActualConeHarmonicSection.lean",
+  "source_root": "<temporary-check>/faltings-cone-harmonic-block-evaluation04-20261022/source",
+  "source_sha256": "b773953c21a75baba06717293e25a7ed305bb4c11964191cb11e034ccb8fc6dd",
+  "environment": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/environment.json",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRActualConeHarmonicSection.olean",
+  "imports": [
+    {
+      "module": "FaltingsOriginalConeBlock",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsOriginalConeBlock.olean",
+      "sha256": "0b0019567897902aaff763556672af1f56d84ae5712be0d177196c71d43800c3"
+    },
+    {
+      "module": "FaltingsOriginalInsertionLiftContraction",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsOriginalInsertionLiftContraction.olean",
+      "sha256": "aa1b388f3dc5782c096972c578592001f6f84a50089c2caa8e86a32481035116"
+    },
+    {
+      "module": "RequestProject.SerreLambda.IntegralTwoTermDeterminantTransport",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/IntegralTwoTermDeterminantTransport.olean",
+      "sha256": "cf75d6dbcb4ed3787c9b2b2da9e280fbd662e8b3016cc8929878a03215f65400"
+    }
+  ],
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualFaltingsRiemannRoch",
+  "reason": "Original cone block conjugation via explicitly typed actual section and coneIn application equalities; no new map, matrix or isometry assumption.",
+  "selection_manifest": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/REQUIRED_SOURCE_OWNER_SELECTION.json",
+  "selection_sha256": "1fcebc9ae62b224ab187c9cfd9215024a3c5189d78bd7744faf0728231ad14ee",
+  "command": [
+    "<system-tools>/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M6000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=1",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRActualConeHarmonicSection.olean",
+    "FaltingsRRActualConeHarmonicSection.lean"
+  ],
+  "status": "ACCEPTED_SOURCE",
+  "started_utc": "2026-10-22T18:57:44.630776+00:00",
+  "environment_sha256": "e6ff1b8dafd6a50ad3d5e730f853f2a9055bb183aeafa5f8d4b2951a44435b54",
+  "exit_code": 0,
+  "elapsed_seconds": 12.492,
+  "finished_utc": "2026-10-22T18:57:57.122451+00:00",
+  "log_sha256": "5df3c8ddd379421922fb516665d865efcefcd9183c824399fd187d1cdb3557c0",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRActualConeHarmonicSection.olean",
+      "sha256": "bb7f76074445b6b5927f41ac5ac80f61ae15482914d3d12d74813c3873f0e006",
+      "bytes": 946816
+    }
+  ]
+}

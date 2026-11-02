@@ -1,0 +1,5 @@
+import FaltingsRRActualCanonicalDegree
+#print axioms ArithCoh.Faltings.RiemannRochConstruction.actualRRGreenHaarChi
+#print axioms ArithCoh.Faltings.RiemannRochConstruction.actualRRGreenHaarChi_infinite_increment
+#print axioms ArithCoh.Faltings.RiemannRochConstruction.actualRRIntersection
+#print axioms ArithCoh.Faltings.Calculus.arakelovInfinityExtension_pair_fibre

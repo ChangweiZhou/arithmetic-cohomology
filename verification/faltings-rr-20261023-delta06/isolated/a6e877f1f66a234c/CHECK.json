@@ -1,0 +1,409 @@
+{
+  "schema": "faltings-exact-compiled-original-and-comment-successor-v2",
+  "module": "RequestProject.PNSerreDuality.S3BCycleCorrection",
+  "source_role": "primary",
+  "primary_source_path": "verification/faltings-rr-20261023-delta06/isolated/a6e877f1f66a234c/RequestProject/PNSerreDuality/S3BCycleCorrection.lean",
+  "primary_source_sha256": "a6e877f1f66a234c15c34b4c50e4a4d4688b2676fbc55dd945490d610e4fa508",
+  "compiled_original_source_sha256": "a6e877f1f66a234c15c34b4c50e4a4d4688b2676fbc55dd945490d610e4fa508",
+  "source_bytes": 12368,
+  "compiled_original_source_bytes": 12368,
+  "source_bytes_unchanged": true,
+  "published_source_was_itself_compiled": true,
+  "published_source_compilation_status": "EXACT_COMPILED_SOURCE_BYTES_UNCHANGED",
+  "acceptance_scope": "selected_checked_owner_at_cutoff_individual_build_only",
+  "work_kind": "checked_required_dependency_or_compatibility_source_not_claimed_new_math",
+  "compiled_original_baseline_source_exactly_identical": false,
+  "scope_reason": "One batched exact owner-compatibility cut for required original S3B173 through214. Shared handwritten declarations reuse their byte-identical accepted Core owners; all unique original declarations and unchanged original consumers retained.",
+  "source_token_scan": "No active sorry, admit, sorryAx or custom axiom declaration outside comments/literals. Every included accepted log is free of sorryAx, compiler errors and error-recovery markers.",
+  "validation_scope": "Complete exact original file compiled individually with Lean 4.28.0 in its recorded import graph. This packet is a set of versioned checked snapshots, not a single jointly rebuilt library or final RR theorem.",
+  "checks": [
+    {
+      "evidence_role": "terminal_whole_file_execution",
+      "receipt_role": "primary",
+      "receipt_id": "s3b047_s3bcyclecorrection",
+      "receipt_status": "ACCEPTED_SOURCE",
+      "exit_code": 0,
+      "started_utc": "2026-10-22T18:54:35.266130+00:00",
+      "finished_utc": "2026-10-22T18:54:54.744529+00:00",
+      "elapsed_seconds": 19.478,
+      "verified_source_path": "verification/faltings-rr-20261023-delta06/isolated/a6e877f1f66a234c/RequestProject/PNSerreDuality/S3BCycleCorrection.lean",
+      "verified_source_sha256": "a6e877f1f66a234c15c34b4c50e4a4d4688b2676fbc55dd945490d610e4fa508",
+      "verified_source_path_relation": "Published path is the exact compiled source.",
+      "published_source_sha256": "a6e877f1f66a234c15c34b4c50e4a4d4688b2676fbc55dd945490d610e4fa508",
+      "compiled_original_matches_receipt": true,
+      "published_bytes_match_receipt": true,
+      "receipt_path": "verification/faltings-rr-20261023-delta06/isolated/a6e877f1f66a234c/evidence/00-s3b047_s3bcyclecorrection.terminal-receipt.portable.json",
+      "raw_receipt_sha256": "db2e961d944f9a806b7a22de70759fdf219211f6f2b68aec9ab0a13bb74901e0",
+      "portable_receipt_sha256": "541bd4f5af72a776936cd9bed86fafb1aa779daeb1f2837aa5d70abc7e20b1a1",
+      "compiler_log_path": "verification/faltings-rr-20261023-delta06/isolated/a6e877f1f66a234c/evidence/00-s3b047_s3bcyclecorrection.compiler.portable.log",
+      "raw_compiler_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "portable_compiler_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "portability_transform": "Only internal path prefixes are replaced by descriptive source/workspace identifiers in public evidence. Raw evidence is retained locally with the original hashes.",
+      "recorded_outputs_not_uploaded": [
+        {
+          "sha256": "1d00d3c68c44cf69a4fd71ef0102cfabb3eb3865f989517669547d7898d16239",
+          "bytes": 912144
+        },
+        {
+          "sha256": "ebd05de132dbb807a5f25883808ceb67af4b06c028540527710cb94022fe5c1c",
+          "bytes": 8104
+        },
+        {
+          "sha256": "c504798927f644abdad43a3fd1e4b68fb66d6257c11dedbdb40c90fa876f1c97",
+          "bytes": 306560
+        }
+      ],
+      "recorded_import_bindings": [
+        {
+          "module": "RequestProject.PNSerreDuality.S3BColumns",
+          "artifact_sha256": "ab3ccf9dbefb5e3d1f82855ff7e6e65315c648b7d3ec7553e94074242f2eb5c6",
+          "source_sha256": null,
+          "receipt_id": null,
+          "binding": null
+        },
+        {
+          "module": "RequestProject.PNSerreDuality.S3BCochainRows",
+          "artifact_sha256": "45f9e549b9cb1dae12ad43f4b9106b78cc890a91c384f791effcc8bacec50edb",
+          "source_sha256": null,
+          "receipt_id": null,
+          "binding": null
+        },
+        {
+          "module": "RequestProject.PNSerreDuality.FiniteCechFiltration",
+          "artifact_sha256": "07a28e86ff0a76f5631a6625e35f29f18ff620c18c194e443ac919c770716f98",
+          "source_sha256": null,
+          "receipt_id": null,
+          "binding": null
+        },
+        {
+          "module": "Mathlib.Algebra.Homology.HomotopyCategory.Acyclic",
+          "artifact_sha256": "1d2cba92d35d0e486a8784bd2303e244b38cf4a0a1141572b5405b58683b1d8f",
+          "source_sha256": null,
+          "receipt_id": null,
+          "binding": null
+        }
+      ],
+      "named_axiom_results": [],
+      "receipt_plan_rule": "Any PREPARED_NOT_RUN, pending dependency, source-only or execution-gate fields copied from job plans inside this actual terminal receipt are historical input metadata. Only this receipt terminal status, exit code, exact source/log hashes and completed output records establish acceptance."
+    },
+    {
+      "evidence_role": "terminal_whole_file_execution",
+      "receipt_role": "primary",
+      "receipt_id": "library259_pnmain_cut_30",
+      "receipt_status": "ACCEPTED_SOURCE",
+      "exit_code": 0,
+      "started_utc": "2026-10-22T19:20:10.754518+00:00",
+      "finished_utc": "2026-10-22T19:20:31.383787+00:00",
+      "elapsed_seconds": 20.629,
+      "verified_source_path": "verification/faltings-rr-20261023-delta06/isolated/a6e877f1f66a234c/RequestProject/PNSerreDuality/S3BCycleCorrection.lean",
+      "verified_source_sha256": "a6e877f1f66a234c15c34b4c50e4a4d4688b2676fbc55dd945490d610e4fa508",
+      "verified_source_path_relation": "Published path is the exact compiled source.",
+      "published_source_sha256": "a6e877f1f66a234c15c34b4c50e4a4d4688b2676fbc55dd945490d610e4fa508",
+      "compiled_original_matches_receipt": true,
+      "published_bytes_match_receipt": true,
+      "receipt_path": "verification/faltings-rr-20261023-delta06/isolated/a6e877f1f66a234c/evidence/01-library259_pnmain_cut_30.terminal-receipt.portable.json",
+      "raw_receipt_sha256": "16d604f24bca9666e46459158bf9de2ba0e108ebd293fa13181f75cafb91117d",
+      "portable_receipt_sha256": "4aebf74495a3920e12c01022f84ca5dd060ea7d6028c5fb56f0661d7797ae147",
+      "compiler_log_path": "verification/faltings-rr-20261023-delta06/isolated/a6e877f1f66a234c/evidence/01-library259_pnmain_cut_30.compiler.portable.log",
+      "raw_compiler_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "portable_compiler_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "portability_transform": "Only internal path prefixes are replaced by descriptive source/workspace identifiers in public evidence. Raw evidence is retained locally with the original hashes.",
+      "recorded_outputs_not_uploaded": [
+        {
+          "sha256": "1d00d3c68c44cf69a4fd71ef0102cfabb3eb3865f989517669547d7898d16239",
+          "bytes": 912144
+        },
+        {
+          "sha256": "ebd05de132dbb807a5f25883808ceb67af4b06c028540527710cb94022fe5c1c",
+          "bytes": 8104
+        },
+        {
+          "sha256": "c504798927f644abdad43a3fd1e4b68fb66d6257c11dedbdb40c90fa876f1c97",
+          "bytes": 306560
+        }
+      ],
+      "recorded_import_bindings": [
+        {
+          "module": "RequestProject.PNSerreDuality.S3BColumns",
+          "artifact_sha256": "ab3ccf9dbefb5e3d1f82855ff7e6e65315c648b7d3ec7553e94074242f2eb5c6",
+          "source_sha256": null,
+          "receipt_id": null,
+          "binding": null
+        },
+        {
+          "module": "RequestProject.PNSerreDuality.S3BCochainRows",
+          "artifact_sha256": "45f9e549b9cb1dae12ad43f4b9106b78cc890a91c384f791effcc8bacec50edb",
+          "source_sha256": null,
+          "receipt_id": null,
+          "binding": null
+        },
+        {
+          "module": "RequestProject.PNSerreDuality.FiniteCechFiltration",
+          "artifact_sha256": "07a28e86ff0a76f5631a6625e35f29f18ff620c18c194e443ac919c770716f98",
+          "source_sha256": null,
+          "receipt_id": null,
+          "binding": null
+        },
+        {
+          "module": "Mathlib.Algebra.Homology.HomotopyCategory.Acyclic",
+          "artifact_sha256": "1d2cba92d35d0e486a8784bd2303e244b38cf4a0a1141572b5405b58683b1d8f",
+          "source_sha256": null,
+          "receipt_id": null,
+          "binding": null
+        }
+      ],
+      "named_axiom_results": [],
+      "receipt_plan_rule": "Any PREPARED_NOT_RUN, pending dependency, source-only or execution-gate fields copied from job plans inside this actual terminal receipt are historical input metadata. Only this receipt terminal status, exit code, exact source/log hashes and completed output records establish acceptance."
+    },
+    {
+      "evidence_role": "terminal_whole_file_execution",
+      "receipt_role": "primary",
+      "receipt_id": "library285_twistresolution_cut_23",
+      "receipt_status": "ACCEPTED_SOURCE",
+      "exit_code": 0,
+      "started_utc": "2026-10-22T19:35:24.308543+00:00",
+      "finished_utc": "2026-10-22T19:35:44.109964+00:00",
+      "elapsed_seconds": 19.801,
+      "verified_source_path": "verification/faltings-rr-20261023-delta06/isolated/a6e877f1f66a234c/RequestProject/PNSerreDuality/S3BCycleCorrection.lean",
+      "verified_source_sha256": "a6e877f1f66a234c15c34b4c50e4a4d4688b2676fbc55dd945490d610e4fa508",
+      "verified_source_path_relation": "Published path is the exact compiled source.",
+      "published_source_sha256": "a6e877f1f66a234c15c34b4c50e4a4d4688b2676fbc55dd945490d610e4fa508",
+      "compiled_original_matches_receipt": true,
+      "published_bytes_match_receipt": true,
+      "receipt_path": "verification/faltings-rr-20261023-delta06/isolated/a6e877f1f66a234c/evidence/02-library285_twistresolution_cut_23.terminal-receipt.portable.json",
+      "raw_receipt_sha256": "3c80a58cbe66948d8bcd8b4bdfd5119b4790c4495f0d09845c1d98f6304e12d4",
+      "portable_receipt_sha256": "c1d7ad1572957a402b30f7edb26d81199d1ff01978035c36ec988bc97bfef033",
+      "compiler_log_path": "verification/faltings-rr-20261023-delta06/isolated/a6e877f1f66a234c/evidence/02-library285_twistresolution_cut_23.compiler.portable.log",
+      "raw_compiler_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "portable_compiler_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "portability_transform": "Only internal path prefixes are replaced by descriptive source/workspace identifiers in public evidence. Raw evidence is retained locally with the original hashes.",
+      "recorded_outputs_not_uploaded": [
+        {
+          "sha256": "1d00d3c68c44cf69a4fd71ef0102cfabb3eb3865f989517669547d7898d16239",
+          "bytes": 912144
+        },
+        {
+          "sha256": "ebd05de132dbb807a5f25883808ceb67af4b06c028540527710cb94022fe5c1c",
+          "bytes": 8104
+        },
+        {
+          "sha256": "c504798927f644abdad43a3fd1e4b68fb66d6257c11dedbdb40c90fa876f1c97",
+          "bytes": 306560
+        }
+      ],
+      "recorded_import_bindings": [
+        {
+          "module": "RequestProject.PNSerreDuality.S3BColumns",
+          "artifact_sha256": "ab3ccf9dbefb5e3d1f82855ff7e6e65315c648b7d3ec7553e94074242f2eb5c6",
+          "source_sha256": null,
+          "receipt_id": null,
+          "binding": null
+        },
+        {
+          "module": "RequestProject.PNSerreDuality.S3BCochainRows",
+          "artifact_sha256": "45f9e549b9cb1dae12ad43f4b9106b78cc890a91c384f791effcc8bacec50edb",
+          "source_sha256": null,
+          "receipt_id": null,
+          "binding": null
+        },
+        {
+          "module": "RequestProject.PNSerreDuality.FiniteCechFiltration",
+          "artifact_sha256": "07a28e86ff0a76f5631a6625e35f29f18ff620c18c194e443ac919c770716f98",
+          "source_sha256": null,
+          "receipt_id": null,
+          "binding": null
+        },
+        {
+          "module": "Mathlib.Algebra.Homology.HomotopyCategory.Acyclic",
+          "artifact_sha256": "1d2cba92d35d0e486a8784bd2303e244b38cf4a0a1141572b5405b58683b1d8f",
+          "source_sha256": null,
+          "receipt_id": null,
+          "binding": null
+        }
+      ],
+      "named_axiom_results": [],
+      "receipt_plan_rule": "Any PREPARED_NOT_RUN, pending dependency, source-only or execution-gate fields copied from job plans inside this actual terminal receipt are historical input metadata. Only this receipt terminal status, exit code, exact source/log hashes and completed output records establish acceptance."
+    },
+    {
+      "evidence_role": "terminal_whole_file_execution",
+      "receipt_role": "primary",
+      "receipt_id": "library300_s3b_three_owner_13",
+      "receipt_status": "ACCEPTED_SOURCE",
+      "exit_code": 0,
+      "started_utc": "2026-10-22T22:31:17.401493+00:00",
+      "finished_utc": "2026-10-22T22:31:36.218829+00:00",
+      "elapsed_seconds": 18.817,
+      "verified_source_path": "verification/faltings-rr-20261023-delta06/isolated/a6e877f1f66a234c/RequestProject/PNSerreDuality/S3BCycleCorrection.lean",
+      "verified_source_sha256": "a6e877f1f66a234c15c34b4c50e4a4d4688b2676fbc55dd945490d610e4fa508",
+      "verified_source_path_relation": "Published path is the exact compiled source.",
+      "published_source_sha256": "a6e877f1f66a234c15c34b4c50e4a4d4688b2676fbc55dd945490d610e4fa508",
+      "compiled_original_matches_receipt": true,
+      "published_bytes_match_receipt": true,
+      "receipt_path": "verification/faltings-rr-20261023-delta06/isolated/a6e877f1f66a234c/evidence/03-library300_s3b_three_owner_13.terminal-receipt.portable.json",
+      "raw_receipt_sha256": "c612104de045fcd04307754ff16ada9a8b23876ff0fb6a16f5759151171ca734",
+      "portable_receipt_sha256": "083fe0d19b8b885cb44d5e35ea0f42345a92427e1de52bed5475716c8f501a5c",
+      "compiler_log_path": "verification/faltings-rr-20261023-delta06/isolated/a6e877f1f66a234c/evidence/03-library300_s3b_three_owner_13.compiler.portable.log",
+      "raw_compiler_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "portable_compiler_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "portability_transform": "Only internal path prefixes are replaced by descriptive source/workspace identifiers in public evidence. Raw evidence is retained locally with the original hashes.",
+      "recorded_outputs_not_uploaded": [
+        {
+          "sha256": "b4b801c746899dd224d8a7e538ff77eb5d2eb6a88b7218c626fe9193d209bc21",
+          "bytes": 912160
+        },
+        {
+          "sha256": "ebd05de132dbb807a5f25883808ceb67af4b06c028540527710cb94022fe5c1c",
+          "bytes": 8104
+        },
+        {
+          "sha256": "c504798927f644abdad43a3fd1e4b68fb66d6257c11dedbdb40c90fa876f1c97",
+          "bytes": 306560
+        }
+      ],
+      "recorded_import_bindings": [
+        {
+          "module": "RequestProject.PNSerreDuality.S3BColumns",
+          "artifact_sha256": "47c0be9beb36d90f954f2397feb1b2d6593f95eb3bf925f5f57310b89d869811",
+          "source_sha256": null,
+          "receipt_id": null,
+          "binding": null
+        },
+        {
+          "module": "RequestProject.PNSerreDuality.S3BCochainRows",
+          "artifact_sha256": "45f9e549b9cb1dae12ad43f4b9106b78cc890a91c384f791effcc8bacec50edb",
+          "source_sha256": null,
+          "receipt_id": null,
+          "binding": null
+        },
+        {
+          "module": "RequestProject.PNSerreDuality.FiniteCechFiltration",
+          "artifact_sha256": "07a28e86ff0a76f5631a6625e35f29f18ff620c18c194e443ac919c770716f98",
+          "source_sha256": null,
+          "receipt_id": null,
+          "binding": null
+        },
+        {
+          "module": "Mathlib.Algebra.Homology.HomotopyCategory.Acyclic",
+          "artifact_sha256": "1d2cba92d35d0e486a8784bd2303e244b38cf4a0a1141572b5405b58683b1d8f",
+          "source_sha256": null,
+          "receipt_id": null,
+          "binding": null
+        }
+      ],
+      "named_axiom_results": [],
+      "receipt_plan_rule": "Any PREPARED_NOT_RUN, pending dependency, source-only or execution-gate fields copied from job plans inside this actual terminal receipt are historical input metadata. Only this receipt terminal status, exit code, exact source/log hashes and completed output records establish acceptance."
+    },
+    {
+      "evidence_role": "terminal_whole_file_execution",
+      "receipt_role": "primary",
+      "receipt_id": "library361_s3b214_owner_021",
+      "receipt_status": "ACCEPTED_SOURCE",
+      "exit_code": 0,
+      "started_utc": "2026-10-23T00:32:50.983215+00:00",
+      "finished_utc": "2026-10-23T00:33:10.486089+00:00",
+      "elapsed_seconds": 19.503,
+      "verified_source_path": "verification/faltings-rr-20261023-delta06/isolated/a6e877f1f66a234c/RequestProject/PNSerreDuality/S3BCycleCorrection.lean",
+      "verified_source_sha256": "a6e877f1f66a234c15c34b4c50e4a4d4688b2676fbc55dd945490d610e4fa508",
+      "verified_source_path_relation": "Published path is the exact compiled source.",
+      "published_source_sha256": "a6e877f1f66a234c15c34b4c50e4a4d4688b2676fbc55dd945490d610e4fa508",
+      "compiled_original_matches_receipt": true,
+      "published_bytes_match_receipt": true,
+      "receipt_path": "verification/faltings-rr-20261023-delta06/isolated/a6e877f1f66a234c/evidence/04-library361_s3b214_owner_021.terminal-receipt.portable.json",
+      "raw_receipt_sha256": "c35c250dcf76ba20feafb5904f1cabae22b8e60ec46126455a66f28be1d2cfc9",
+      "portable_receipt_sha256": "51bf791f87db2cfe05383747474d7ade27003086dbc289bcf1bf5d1cccb65b7b",
+      "compiler_log_path": "verification/faltings-rr-20261023-delta06/isolated/a6e877f1f66a234c/evidence/04-library361_s3b214_owner_021.compiler.portable.log",
+      "raw_compiler_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "portable_compiler_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "portability_transform": "Only internal path prefixes are replaced by descriptive source/workspace identifiers in public evidence. Raw evidence is retained locally with the original hashes.",
+      "recorded_outputs_not_uploaded": [
+        {
+          "sha256": "b4b801c746899dd224d8a7e538ff77eb5d2eb6a88b7218c626fe9193d209bc21",
+          "bytes": 912160
+        },
+        {
+          "sha256": "ebd05de132dbb807a5f25883808ceb67af4b06c028540527710cb94022fe5c1c",
+          "bytes": 8104
+        },
+        {
+          "sha256": "c504798927f644abdad43a3fd1e4b68fb66d6257c11dedbdb40c90fa876f1c97",
+          "bytes": 306560
+        }
+      ],
+      "recorded_import_bindings": [
+        {
+          "module": "Init",
+          "artifact_sha256": "9536a81d186ceaf681a93dfedc99d48f4438266389b69538feee86985306d8e2",
+          "source_sha256": null,
+          "receipt_id": null,
+          "binding": "EXISTING_PINNED_UNCHANGED_ARTIFACT"
+        },
+        {
+          "module": "RequestProject.PNSerreDuality.S3BColumns",
+          "artifact_sha256": "47c0be9beb36d90f954f2397feb1b2d6593f95eb3bf925f5f57310b89d869811",
+          "source_sha256": null,
+          "receipt_id": null,
+          "binding": "EARLIER_JOB_ACCEPTED_OUTPUT_HASH_REQUIRED"
+        },
+        {
+          "module": "RequestProject.PNSerreDuality.S3BCochainRows",
+          "artifact_sha256": "45f9e549b9cb1dae12ad43f4b9106b78cc890a91c384f791effcc8bacec50edb",
+          "source_sha256": null,
+          "receipt_id": null,
+          "binding": "EARLIER_JOB_ACCEPTED_OUTPUT_HASH_REQUIRED"
+        },
+        {
+          "module": "RequestProject.PNSerreDuality.FiniteCechFiltration",
+          "artifact_sha256": "07a28e86ff0a76f5631a6625e35f29f18ff620c18c194e443ac919c770716f98",
+          "source_sha256": null,
+          "receipt_id": null,
+          "binding": "EXISTING_PINNED_UNCHANGED_ARTIFACT"
+        },
+        {
+          "module": "Mathlib.Algebra.Homology.HomotopyCategory.Acyclic",
+          "artifact_sha256": "1d2cba92d35d0e486a8784bd2303e244b38cf4a0a1141572b5405b58683b1d8f",
+          "source_sha256": null,
+          "receipt_id": null,
+          "binding": "EXISTING_PINNED_UNCHANGED_ARTIFACT"
+        }
+      ],
+      "named_axiom_results": [],
+      "receipt_plan_rule": "Any PREPARED_NOT_RUN, pending dependency, source-only or execution-gate fields copied from job plans inside this actual terminal receipt are historical input metadata. Only this receipt terminal status, exit code, exact source/log hashes and completed output records establish acceptance."
+    }
+  ],
+  "named_audit_path": "verification/faltings-rr-20261023-delta06/isolated/a6e877f1f66a234c/NAMED_AXIOM_AUDIT.json",
+  "named_audit_sha256": "260fce538406737a7ad5c295692ea7ffa6eec03075c7470ab2f3612667ecba2d",
+  "named_audit_scope": "Only the printed named declarations are audited. Whole-file exit zero and a no-placeholder source scan are not a blanket named/transitive axiom audit. Absence is disclosed, not converted into an audit claim.",
+  "separate_audit_relation": null,
+  "separate_named_audit_sources": [],
+  "comment_only_cleanup": {
+    "source_path": "verification/faltings-rr-20261023-delta06/isolated/a6e877f1f66a234c/RequestProject/PNSerreDuality/S3BCycleCorrection.lean",
+    "compiled_original_source_sha256": "a6e877f1f66a234c15c34b4c50e4a4d4688b2676fbc55dd945490d610e4fa508",
+    "published_source_sha256": "a6e877f1f66a234c15c34b4c50e4a4d4688b2676fbc55dd945490d610e4fa508",
+    "comment_status_cleanup_applied": false,
+    "published_source_was_itself_compiled": true,
+    "compiled_original_preserved_locally": true,
+    "exact_original_reconstructible_by_reversing_diff": false,
+    "comment_only_diff_path": null,
+    "comment_only_diff_sha256": null,
+    "obsolete_status_passages_removed": 0,
+    "proof_tokens_changed": false,
+    "mathematical_scope_comments_preserved": true,
+    "lexical_lean_token_equivalence": {
+      "verified": true,
+      "noncomment_segments_byte_identical": true,
+      "literal_tokens_byte_identical": true,
+      "compiled_original_code_stream_sha256": "6fd2639fe3ca37819cbb9e2fa533976eba0edc41ddb596ce6ad10021bdb6e1c9",
+      "published_code_stream_sha256": "6fd2639fe3ca37819cbb9e2fa533976eba0edc41ddb596ce6ad10021bdb6e1c9",
+      "method": "Reused Lean-aware nested block/line comment scanner with strings, raw strings, character literals and quoted identifiers protected. Full non-comment segments and comment-replaced code byte stream are identical. Lexical evidence only, not a compiler run."
+    },
+    "comment_changes": []
+  },
+  "no_new_compiler_run_performed": true,
+  "not_claimed": [
+    "whole final RR theorem",
+    "complete horizontal geometric increment",
+    "complete vertical geometric increment",
+    "one joint build of all historical snapshots",
+    "every checked dependency is new mathematics"
+  ]
+}
