@@ -1,0 +1,22 @@
+import RequestProject.ClosedImmersion.FiniteLineBundleAtlasCore
+import RequestProject.ClosedImmersion.ProjectiveLinePushforwardCore
+import RequestProject.TwistGeneration.ProjectiveKernelsCore
+import RequestProject.TwistGeneration.KernelSplicingConstructionCore
+
+set_option pp.proofs true
+set_option pp.proofs.threshold 1000000
+set_option pp.deepTerms true
+set_option pp.maxSteps 1000000
+set_option pp.universes true
+set_option pp.fullNames true
+
+#check @ArithCoh.ClosedImmersion.exists_finiteAffineAtlas
+#print axioms ArithCoh.ClosedImmersion.exists_finiteAffineAtlas
+#check @ArithCoh.ClosedImmersion.projectiveSpace_isLocallyNoetherian
+#print axioms ArithCoh.ClosedImmersion.projectiveSpace_isLocallyNoetherian
+#check @ArithCoh.ClosedImmersion.projective_pushforward_isFinitePresentation
+#print axioms ArithCoh.ClosedImmersion.projective_pushforward_isFinitePresentation
+#check @ArithCoh.TwistGeneration.twistSum_kernel_isFinitePresentation
+#print axioms ArithCoh.TwistGeneration.twistSum_kernel_isFinitePresentation
+#check @ArithCoh.TwistGeneration.replaceLeftByKernel
+#print axioms ArithCoh.TwistGeneration.replaceLeftByKernel

@@ -1,0 +1,148 @@
+{
+  "module": "FaltingsRRCanonicalOriginalCechApplication",
+  "source_path": "verification/faltings-rr-20261021/isolated/0b8bce53cc9c/FaltingsRRCanonicalOriginalCechApplication.lean",
+  "source_sha256": "0b8bce53cc9c38430fbe55b97e3f98ea75a501a33ba927ac935b0139c42739bf",
+  "whole_file_exit_code": 0,
+  "original_receipt_sha256": "52d6fdf880fc81c1ec7ab5fec63753cadca4a7ea277b0af5df4ed9397b1e97fc",
+  "compiler_log_sha256": "49be2f4c8406a64b081912508b5664b6b717789dbc74891cff46d4f82d0118b8",
+  "compiler": "Lean4.28.0",
+  "printed_endpoint_audits": [
+    {
+      "declaration": "_private.FaltingsRRCanonicalOriginalCechApplication.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticCanonicalScalarSection_surjective",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "line": 4
+    },
+    {
+      "declaration": "_private.FaltingsRRCanonicalOriginalCechApplication.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticCanonicalDualSection_surjective",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "line": 7
+    },
+    {
+      "declaration": "_private.FaltingsRRCanonicalOriginalCechApplication.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticCanonicalScalarLifts_over",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "line": 10
+    },
+    {
+      "declaration": "_private.FaltingsRRCanonicalOriginalCechApplication.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticCanonicalDualLifts_over",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "line": 13
+    },
+    {
+      "declaration": "_private.FaltingsRRCanonicalOriginalCechApplication.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticCanonicalDualConnectingRepresentative",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "line": 16
+    },
+    {
+      "declaration": "_private.FaltingsRRCanonicalOriginalCechApplication.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticCanonicalProduct_q_H0Sections",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "line": 19
+    },
+    {
+      "declaration": "_private.FaltingsRRCanonicalOriginalCechApplication.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticCanonicalDualConnectingActualLifts",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "line": 22
+    }
+  ],
+  "preserved_historical_label_lines": [
+    [
+      19,
+      "/- SOURCE-ONLY SAME-OWNER APPEND. Uses the already defined arithmeticStandardOpens"
+    ],
+    [
+      140,
+      "/- SOURCE-ONLY APPEND FRAGMENT, not a standalone importable module."
+    ],
+    [
+      202,
+      "/- SOURCE-ONLY, same-owner append beside the canonical Yoneda application."
+    ]
+  ],
+  "exact_byte_reconciliation": "Current source bytes equal the successful compiler receipt source hash; label lines are present in those same bytes. Receipt and log hashes match the pre-gate manifest. All actual printed axiom sets are standard-only; listed endpoints are declared in this exact source.",
+  "jointly_compiled_library": false,
+  "actual_RR_proved": false,
+  "source_edited": false,
+  "scope": "One-time artifact of accepted canonical02, same exact source and isolated original prefix owner; actual canonical affine lifts/Yoneda application and literal q-H0 product. NOT S6 trace/perfection or arithmetic scalar-extension delta",
+  "imports": [
+    "FaltingsRiemannRochBaseChange",
+    "FaltingsRRCanonicalSupportedBoundary",
+    "RequestProject.TwistGeneration.KernelSequences",
+    "RequestProject.ProjectiveFiniteness.AffineQuasicoherentAcyclicCore"
+  ],
+  "fresh_context_scope": "Recorded original isolated import context reused; no joint library build",
+  "fresh_unchanged_source_recheck": {
+    "date_utc": "2026-10-21",
+    "whole_source_exit_code": 0,
+    "elapsed_seconds": 32.280630157969426,
+    "receipt_sha256": "0224103fac56aa137a92b17231ea3d2bc1815c941e147eb169fb9005db8505b3",
+    "job_sha256": "e04665478ec741b5a680b2b7db43c3b5d365db5a7074bf224ace9f4936088789",
+    "compiler_log_sha256": "49be2f4c8406a64b081912508b5664b6b717789dbc74891cff46d4f82d0118b8",
+    "standard_only_printed_audits": true,
+    "source_bytes_unchanged": true,
+    "historical_headers_preserved": true,
+    "no_artifact_emitted": true,
+    "direct_imports": [
+      {
+        "module": "FaltingsRiemannRochBaseChange",
+        "sha256": "d564b163a8f65554b1fc7633b3605237fdc62601ac8b6796a46beb82063e48f2",
+        "companions": []
+      },
+      {
+        "module": "FaltingsRRCanonicalSupportedBoundary",
+        "sha256": "e7fa5f30bc174e92ed3c81cce1f3389f584a7397916adc3fe9d7bd2181ef543e",
+        "companions": []
+      },
+      {
+        "module": "RequestProject.TwistGeneration.KernelSequences",
+        "sha256": "ea5d499022db928606d9191410845ec068682feaaf0f39d6437bb08fca0a576e",
+        "companions": [
+          {
+            "sha256": "6d96e2445366ced5850a1a42ad4f0081209e9f167a03aaeb29064295d52b4fc8"
+          },
+          {
+            "sha256": "75c39d932d58727ceefd8a6ca0a5931304cf1ed1bdba2cf2373b4274edcfa0da"
+          }
+        ]
+      },
+      {
+        "module": "RequestProject.ProjectiveFiniteness.AffineQuasicoherentAcyclicCore",
+        "sha256": "d2c49da662cb7052afc02276e8a55d4930d29211d8988c15b4160f0d31005193",
+        "companions": [
+          {
+            "sha256": "aac65dcf15285fb0b5d78ba1cb12ce12df4666b883825d86baf441acf7481260"
+          },
+          {
+            "sha256": "9c5551df65e61733bb792892676f40976ed6fd32a97bc8bab4f2e27b3d783a5e"
+          }
+        ]
+      }
+    ]
+  }
+}

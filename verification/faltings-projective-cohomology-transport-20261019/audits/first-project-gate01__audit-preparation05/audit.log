@@ -1,0 +1,18 @@
+@ArithCoh.ProjectiveFiniteness.cohomology_finite_of_kernel_step.{u_1} : ∀ {R : Type u_1} [inst : CommRing.{u_1} R]
+  [IsNoetherianRing.{u_1} R] {X : AlgebraicGeometry.Scheme.{u_1}}
+  (φ :
+    RingHom.{u_1, u_1} R
+      ↑(CategoryTheory.Functor.obj.{u_1, u_1, u_1, u_1 + 1}
+          (AlgebraicGeometry.PresheafedSpace.presheaf.{u_1, u_1 + 1, u_1}
+            (AlgebraicGeometry.SheafedSpace.toPresheafedSpace.{u_1 + 1, u_1, u_1}
+              (AlgebraicGeometry.LocallyRingedSpace.toSheafedSpace.{u_1}
+                (AlgebraicGeometry.Scheme.toLocallyRingedSpace.{u_1} X))))
+          (Opposite.op.{u_1 + 1} Top.top.{u_1})))
+  {E F : AlgebraicGeometry.Scheme.Modules.{u_1} X} (f : Quiver.Hom.{u_1, u_1 + 1} E F)
+  [CategoryTheory.Epi.{u_1, u_1 + 1} f] (q : Nat) [Module.Finite.{u_1, u_1} R (ArithCoh.Curves.HR.{u_1} φ E q)]
+  [Module.Finite.{u_1, u_1} R
+      (ArithCoh.Curves.HR.{u_1} φ (CategoryTheory.Limits.kernel.{u_1, u_1 + 1} f) (HAdd.hAdd.{0, 0, 0} q 1))],
+  Module.Finite.{u_1, u_1} R (ArithCoh.Curves.HR.{u_1} φ F q)
+'ArithCoh.ProjectiveFiniteness.cohomology_finite_of_kernel_step' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

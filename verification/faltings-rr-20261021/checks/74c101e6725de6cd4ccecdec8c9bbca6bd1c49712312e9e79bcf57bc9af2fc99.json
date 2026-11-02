@@ -1,0 +1,48 @@
+{
+  "module": "FaltingsOriginalPositiveTensorLifts",
+  "source_sha256": "74c101e6725de6cd4ccecdec8c9bbca6bd1c49712312e9e79bcf57bc9af2fc99",
+  "publication_path": "verification/faltings-rr-20261021/isolated/74c101e6725d/FaltingsOriginalPositiveTensorLifts.lean",
+  "source_bytes": 4089,
+  "source_bytes_reverified": true,
+  "whole_file_success": {
+    "exit_code": 0,
+    "source_hash_key_in_receipt": "source_sha256",
+    "receipt_job_pointer": "/",
+    "original_receipt_sha256": "83ad707ccd101ee494299f6d4e0311637324275781e7ebc2422c95a817c31d29",
+    "original_log_sha256": "f859f62f0e5051acaf5b6a341e787cb4e9a7ce26c0aaf1c3f09e20467fd209ed",
+    "portable_log": "verification/faltings-rr-20261021/logs/f859f62f0e5051acaf5b6a341e787cb4e9a7ce26c0aaf1c3f09e20467fd209ed.log",
+    "portable_log_sha256": "f859f62f0e5051acaf5b6a341e787cb4e9a7ce26c0aaf1c3f09e20467fd209ed",
+    "compiler_source_argument": "FaltingsOriginalPositiveTensorLifts.lean"
+  },
+  "audit_status": "actual_named_endpoint_audits_standard_only",
+  "printed_axiom_audits": [
+    {
+      "declaration": "_private.FaltingsOriginalPositiveTensorLifts.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticPositiveTensorImage",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "line": 1
+    },
+    {
+      "declaration": "_private.FaltingsOriginalPositiveTensorLifts.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticPositiveTensorCochain_conc",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "line": 4
+    }
+  ],
+  "own_source_endpoint_audit_count": 2,
+  "provenance_notes": [],
+  "scope": "Only the same named original concentrated tensor image and its value/property; no changed map or differential/naturality/delta acceptance",
+  "limited_conclusion": null,
+  "composition_status": "isolated_exact_checked_source_not_integrated",
+  "isolation_reason": "Depends on an isolated or conflicting checked module owner: FaltingsOriginalTensorCechNaturality",
+  "imports": [
+    "FaltingsOriginalTensorCechNaturality"
+  ],
+  "joint_final_RR_checked": false
+}

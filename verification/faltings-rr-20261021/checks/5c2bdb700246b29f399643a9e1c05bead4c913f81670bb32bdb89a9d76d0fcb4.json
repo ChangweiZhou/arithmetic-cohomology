@@ -1,0 +1,50 @@
+{
+  "module": "FaltingsOriginalPrimeSupportEulerApplication02",
+  "source_sha256": "5c2bdb700246b29f399643a9e1c05bead4c913f81670bb32bdb89a9d76d0fcb4",
+  "publication_path": "verification/faltings-rr-20261021/isolated/5c2bdb700246/FaltingsOriginalPrimeSupportEulerApplication02.lean",
+  "source_bytes": 4770,
+  "source_bytes_reverified": true,
+  "whole_file_success": {
+    "exit_code": 0,
+    "source_hash_key_in_receipt": "source_sha256",
+    "receipt_job_pointer": "/jobs/0",
+    "original_receipt_sha256": "70797b588f8d94a2cc58f671a3e991f903319256e1db529ede3c1458a8875c75",
+    "original_log_sha256": "fa0f6a385c84440af61dea017cbf66f15a766d4c4aafdf5ebcb841fdb8478b1e",
+    "portable_log": "verification/faltings-rr-20261021/logs/fa0f6a385c84440af61dea017cbf66f15a766d4c4aafdf5ebcb841fdb8478b1e.log",
+    "portable_log_sha256": "fa0f6a385c84440af61dea017cbf66f15a766d4c4aafdf5ebcb841fdb8478b1e",
+    "compiler_source_argument": "FaltingsOriginalPrimeSupportEulerApplication02.lean"
+  },
+  "audit_status": "actual_named_endpoint_audits_standard_only",
+  "printed_axiom_audits": [
+    {
+      "declaration": "ArithCoh.Faltings.RiemannRochConstruction.originalOrderedPointInsertion_euler",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "line": 1
+    },
+    {
+      "declaration": "ArithCoh.Faltings.RiemannRochConstruction.originalPrimeSupportInsertion_euler",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "line": 4
+    }
+  ],
+  "own_source_endpoint_audit_count": 2,
+  "provenance_notes": [],
+  "scope": "complete isolated source unit, checked against accepted import owners",
+  "limited_conclusion": null,
+  "composition_status": "isolated_exact_checked_source_not_integrated",
+  "isolation_reason": "Original import owner is not supplied by the published base/source closure: FaltingsOriginalPointEulerApplication02",
+  "imports": [
+    "FaltingsOriginalPointEulerApplication02",
+    "FaltingsPrimeHorizontalOrderedKernelIso",
+    "RequestProject.Archimedean.ComplexPointInsertion.ActualSwapCohomology"
+  ],
+  "joint_final_RR_checked": false
+}

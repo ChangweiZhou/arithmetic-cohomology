@@ -1,0 +1,49 @@
+{
+  "module": "RequestProject.Faltings.OriginalSupportedQuotientFlagMixedRow",
+  "source_sha256": "0729b0b9a5a0b9cdd493ac5903223a270d8b3c41e72d8018639e89bd8f9efe1c",
+  "publication_path": "verification/faltings-rr-20261021/isolated/0729b0b9a5a0/RequestProject/Faltings/OriginalSupportedQuotientFlagMixedRow.lean",
+  "source_bytes": 9709,
+  "source_bytes_reverified": true,
+  "whole_file_success": {
+    "exit_code": 0,
+    "source_hash_key_in_receipt": "source_sha256",
+    "receipt_job_pointer": "/",
+    "original_receipt_sha256": "47a09f1a030fe18d846ea48288315b474f1de4d699d68c8899b3e30c0f4e980a",
+    "original_log_sha256": "0faab5f620bb3af7c878778ed2861626aba9b1c108576d20d6f7548ce1e78b03",
+    "portable_log": "verification/faltings-rr-20261021/logs/0faab5f620bb3af7c878778ed2861626aba9b1c108576d20d6f7548ce1e78b03.log",
+    "portable_log_sha256": "0faab5f620bb3af7c878778ed2861626aba9b1c108576d20d6f7548ce1e78b03",
+    "compiler_source_argument": "RequestProject/Faltings/OriginalSupportedQuotientFlagMixedRow.lean"
+  },
+  "audit_status": "actual_named_endpoint_audits_standard_only",
+  "printed_axiom_audits": [
+    {
+      "declaration": "ArithCoh.Faltings.RiemannRochConstruction.originalQuotientFlagMixedSplit_integral",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "line": 1
+    },
+    {
+      "declaration": "ArithCoh.Faltings.RiemannRochConstruction.originalQuotientFlag_mixed_lattice_image",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "line": 4
+    }
+  ],
+  "own_source_endpoint_audit_count": 2,
+  "provenance_notes": [],
+  "scope": "checked complete source unit",
+  "limited_conclusion": null,
+  "composition_status": "isolated_exact_checked_source_not_integrated",
+  "isolation_reason": "Depends on an isolated or conflicting checked module owner: RequestProject.Faltings.OriginalSupportedQuotientFlagDeterminant",
+  "imports": [
+    "RequestProject.Faltings.OriginalSupportedQuotientFlagDeterminant",
+    "Mathlib.MeasureTheory.Constructions.Pi"
+  ],
+  "joint_final_RR_checked": false
+}

@@ -1,0 +1,49 @@
+{
+  "module": "FaltingsRRAddedEquationTopSyzygy",
+  "source_sha256": "bfb0933c9a5e84ceb7f79d7803dd726c08ae43f4c4d0e415e82d8415efceca4f",
+  "publication_path": "verification/faltings-rr-20261021/isolated/bfb0933c9a5e/FaltingsRRAddedEquationTopSyzygy.lean",
+  "source_bytes": 2312,
+  "source_bytes_reverified": true,
+  "whole_file_success": {
+    "exit_code": 0,
+    "source_hash_key_in_receipt": "source_sha256",
+    "receipt_job_pointer": "/",
+    "original_receipt_sha256": "60d3f90f032fd9340030e65b01c79fb97dbac8c05da3ca9efd1a1e477cf6224e",
+    "original_log_sha256": "6626059f0a9e72ebd3ac8243472b5d1b970a1bf1e895d069d7e20d64391959cd",
+    "portable_log": "verification/faltings-rr-20261021/logs/6626059f0a9e72ebd3ac8243472b5d1b970a1bf1e895d069d7e20d64391959cd.log",
+    "portable_log_sha256": "6626059f0a9e72ebd3ac8243472b5d1b970a1bf1e895d069d7e20d64391959cd",
+    "compiler_source_argument": "FaltingsRRAddedEquationTopSyzygy.lean"
+  },
+  "audit_status": "actual_named_endpoint_audits_standard_only",
+  "printed_axiom_audits": [
+    {
+      "declaration": "ArithCoh.Faltings.RRExtraEquation.topImage_projection",
+      "axioms": [
+        "Quot.sound",
+        "propext",
+        "Classical.choice"
+      ],
+      "line": 1
+    },
+    {
+      "declaration": "ArithCoh.Faltings.RRExtraEquation.topSyzygyHom_projection",
+      "axioms": [
+        "Quot.sound",
+        "propext",
+        "Classical.choice"
+      ],
+      "line": 2
+    }
+  ],
+  "own_source_endpoint_audit_count": 2,
+  "provenance_notes": [],
+  "scope": "Accepted as this exact module with its actual imported dependencies in the recorded companion-complete view; no all-inventory joint import or final RR claim.",
+  "limited_conclusion": "Actual top syzygy compatibility needed for the one-step boundary.",
+  "composition_status": "isolated_exact_checked_source_not_integrated",
+  "isolation_reason": "Depends on an isolated or conflicting checked module owner: FaltingsRRAddedEquationTopCochain",
+  "imports": [
+    "FaltingsRRAddedEquationTopCochain",
+    "Lean.Util.CollectAxioms"
+  ],
+  "joint_final_RR_checked": false
+}

@@ -1,0 +1,493 @@
+{
+  "schema": "faltings_normalized_actual_rr_current_gaps_v2",
+  "prepared_utc": "2026-10-21T14:49:00Z",
+  "publication_anchor": "00fdd35e1dad6fd4e28211db59b11bedc565cfa5",
+  "repository": "ChangweiZhou/arithmetic-cohomology",
+  "actual_RR_proved": false,
+  "joint_all_units_build": false,
+  "scope": "Current first uncompleted applications only. Checked producers remain closed. Failed or untested applications are not new assumptions or claims that the underlying theory is missing.",
+  "endpoint": {
+    "formula": "chi_R D = I.pair D (D - omega_rel) / 2 + chi_R 0",
+    "carrier": "FormalArakelovDivisor {p : C.X // ringKrullDim (C.X.presheaf.stalk p) = 1} (InfinitePlace K)",
+    "declaration": "ArithCoh.Faltings.rr_of_three_local_insertion_rules_global",
+    "literal_call": "rr_of_three_local_insertion_rules_global I omega_rel chi_R (chi_R 0) horizontal vertical infinite rfl hHorizontal hVertical hInfinite hDecompose D",
+    "source": {
+      "module": "RequestProject.Faltings.NoetherToRRReverse",
+      "source_path": "RequestProject/Faltings/NoetherToRRReverse.lean",
+      "commit": "868295142f2171d99ca747acc42b32e15d655e9b",
+      "git_blob_sha1": "db7ed67a257b87102cebf0dd1926048c25e1f46c",
+      "source_sha256": "f7f63ad32537e7a97064daefb461e1ef866342e3ca826929f78d2d329f7e98d8"
+    },
+    "terminal_application_status": "OPEN",
+    "required_local_rule": "For each permitted signed component c and every d: chi_R (d+c)-chi_R d = I.pair c (2 • d+c-omega_rel)/2.",
+    "terminal_induction_scope": "The existing theorem proves induction from the local rules and decomposition, not those geometric rules."
+  },
+  "normalization": {
+    "base": "R = O_K, with rank_R M = dim_K (K tensor_R M).",
+    "formula": "chi_R(L) = -log(covol(H0_free)/#Tor(H0)) + log(covol(H1_free)/#Tor(H1)) + (rank_R H0-rank_R H1)*log(covol(R))",
+    "base_measure": "The existing originalBaseHaarCovolume uses the fixed 2^(number of complex places) times plain-volume Haar normalization.",
+    "source_ref": "963810ba",
+    "sign": "The base-covolume correction is PLUS the Euler rank times log(covol(R)). Both original torsion terms are retained.",
+    "norm": "Use the geometric determinant-line norm of the same fixed signed O(D), with InfinitePlace.mult weights, not a norm or chi defined by the RR formula.",
+    "canonical_line": "omega_rel is the relative dualizing line omega_(X/R), represented by a chosen actual Arakelov divisor with genuine O(omega_rel) isomorphism and matching canonical metric. It is not the absolute dualizing line.",
+    "constant": "chi_R(0) remains the actual normalized characteristic of O_X; no numerical Noether constant is needed to state this endpoint."
+  },
+  "geometric_baseline": {
+    "paper_scope": "A regular integral projective flat arithmetic surface over O_K with smooth geometrically irreducible generic curve, as in Faltings sections 2 and 4.",
+    "lean_inputs": [
+      "Existing projective-flat arithmetic-curve carrier and genuine regularity/integrality hypotheses.",
+      "SmoothOfRelativeDimension 1 (genericFibreMap C).",
+      "GeometricallyIrreducible (genericFibreMap C).",
+      "Existing geometric projective embedding/LCI data for omegaAdj and the normalized S6 trace."
+    ],
+    "genus": "g is the actual dimension of generic H1(O).",
+    "h0": "H0(O)=K is derived from the geometric hypotheses, not assumed. The actual complex unit H0 and generic genus applications are already checked.",
+    "source_refs": [
+      "f3c5bb4a",
+      "624b00a0"
+    ],
+    "not_assumed": [
+      "Any RR recurrence or any of the three geometric increments.",
+      "An arbitrary finite pairing, self-intersection value, logScale, metric isometry, or trace scalar.",
+      "h0=1 or degree(omega_rel)=2g-2 as numerical hypotheses.",
+      "Smoothness of an arbitrary native vertical component."
+    ],
+    "not_prerequisites": [
+      "A new general Cartier or intersection theory.",
+      "A global sheaf IsIso(kappa) when only the induced H0/H1 identifications are needed.",
+      "A new global divisor-presentation/descent theorem or degreewise L2-isometry theorem."
+    ]
+  },
+  "terminal_obligations": {
+    "common_I_omega_chi_binding": "OPEN",
+    "hHorizontal": "OPEN",
+    "hVertical": "OPEN",
+    "hInfinite": "OPEN",
+    "hDecompose": "CLOSED",
+    "hZero": "rfl after the common chi_R family is actually defined"
+  },
+  "closed_decomposition": {
+    "declaration": "actualRR_hDecompose C",
+    "scope": "Every actual formal divisor is a finite sum of signed horizontal primes, signed vertical primes, and real multiples of infinite fibres. The horizontal classification uses the actual base image; no decomposition or classifier is assumed.",
+    "source_ref": "5973d76d",
+    "remaining_application": "None for decomposition itself."
+  },
+  "current_first_applications": [
+    {
+      "id": "common_binding",
+      "terminal_group": "common_I_omega_chi_binding",
+      "status": "OPEN",
+      "application_state": "UNCONSTRUCTED_COMMON_APPLICATION",
+      "literal_target": "The same actual signed O(D), determinant norm nu_D, restriction normLine degrees, chi_R, and arithmetic I.",
+      "existing_producers": "Signed O(D), its actual ideal/inverse evaluation, distinct-prime local lengths, actual point Green norm, and native independent restriction degree are checked.",
+      "first_uncompleted_application": "Attach the arithmetic prime fibre to the existing normalized affine/point ideal fibre evaluation. Then use the fixed signed fold with pointUp/down norms and determinant transport along the checked vertical unit map. Its actual restriction-degree evaluations must instantiate I; the finite off-diagonal kernel alone does not supply the diagonal or product fibre metric.",
+      "source_refs": [
+        "3984fa15",
+        "92ee41ad",
+        "5791fbde",
+        "c0b93665",
+        "10cf270c",
+        "6d9adb62",
+        "259025a9"
+      ],
+      "intended_constructor": "arakelovInfinityExtension (finiteKernelAdditiveIntersection actualPrimeKernel derivedKernelSymmetry) (finiteGenericDegreeHom actualPrimeGenericDegree)",
+      "evaluation_targets": [
+        "Horizontal: degree of the actual restriction normLine, retaining its unit determinant denominator and original product fibre norm, equals I.pair D E.",
+        "Vertical: I.pair D V = logNorm(v) * degree of the actual native restriction O(D)|V."
+      ],
+      "caution": "These displayed constructor inputs/evaluations are obligations, not completed declarations or supplied pairing/metric assumptions."
+    },
+    {
+      "id": "horizontal_Q_H0",
+      "terminal_group": "hHorizontal",
+      "status": "OPEN",
+      "application_state": "FAILED_ELABORATION_REPAIR_UNTESTED",
+      "literal_target": "arithmeticComplexQuotientH0Sections_support_apply, followed by arithmeticOriginalQuotientH0_tmul_original.",
+      "existing_producers": "The original coefficient/unit maps, H0 transport, HasExt witness comparison and support H0 evaluation are checked.",
+      "first_uncompleted_application": "Apply the exact original Eq.rec proof-argument transport to the same H0 map. The last executed candidate failed in traversal indexing; the repaired ProofArgumentTransport02 source is untested. This is not a request for a new cohomology theorem.",
+      "source_refs": [
+        "0269abb2",
+        "9496356a"
+      ],
+      "unaccepted_candidate": {
+        "module": "FaltingsRROriginalQuotientH0ProofArgumentTransport02Check",
+        "source_sha256": "8acc61726b0a7d52f3f77a2c0b7a1855c4325ebb582336e65886c422e97b7fef",
+        "publication_included": false
+      }
+    },
+    {
+      "id": "original_coefficient_square",
+      "terminal_group": "hHorizontal",
+      "status": "OPEN",
+      "application_state": "FAILED_ELABORATION",
+      "literal_target": "The literal original direct-complex-fibre coefficient square.",
+      "existing_producers": "Component naturality, composition-map stages, and the pasted square are checked.",
+      "first_uncompleted_application": "Normalize the same supported proof-conversion data at the pullback versus directComplexFibre heads. The whole literal coefficient application is not accepted.",
+      "source_refs": [
+        "96694d88",
+        "a88ed31d",
+        "3a65d9eb"
+      ]
+    },
+    {
+      "id": "original_delta_square",
+      "terminal_group": "hHorizontal",
+      "status": "OPEN",
+      "application_state": "UNCONSTRUCTED_LITERAL_COMPOSITION",
+      "literal_target": "The original arithmetic-to-ordered connecting square and the required H0/H1 bijectivity of kappa.",
+      "existing_producers": "Complete-owner H1 sender/receiver and actual cycle/cochain readbacks, plus the same ordered kernel and quotient isomorphisms, are checked.",
+      "first_uncompleted_application": "Attach the actual connecting representative to the same complete owner and compose the original arrows. A global sheaf IsIso(kappa) is not required.",
+      "source_refs": [
+        "28894c54"
+      ]
+    },
+    {
+      "id": "horizontal_determinant_norm",
+      "terminal_group": "hHorizontal",
+      "status": "OPEN",
+      "application_state": "FAILED_ELABORATION_AND_UNCOMPOSED_MAPS",
+      "literal_target": "The actual integral insertion determinant agrees with normalized complex imageFiveTermInsertion, up to a proved Koszul sign only.",
+      "existing_producers": "The finite quotient determinant/covolume, canonical numerator and retained unit denominator, finite chi norm-line evaluation, and original Haar-to-point lambda frame are checked.",
+      "first_uncompleted_application": "Finish the original row-map comparison and the fixed-list point-norm successor/telescope. The current successor return-carrier conversion is unaccepted; the staged application has not been checked. No product norm equality follows yet.",
+      "source_refs": [
+        "89840f2b",
+        "79c7f2ea",
+        "8acc6af3",
+        "023649ba"
+      ]
+    },
+    {
+      "id": "horizontal_trace_representative",
+      "terminal_group": "hHorizontal",
+      "status": "OPEN",
+      "application_state": "UNCONSTRUCTED_REPRESENTATIVE_EVALUATION",
+      "literal_target": "rho(w)(a)=Trace_X(delta(a*w)), with ev_unit(Trace_O.H1map(delta eta_j))=1, or an explicitly proved common sign of norm one.",
+      "existing_producers": "S6 normalized trace/naturality, originalNormalizedAdjunction_lift, the actual canonical dual row, and original Cartier boundary/product identifications are established.",
+      "first_uncompleted_application": "Evaluate this particular original Cartier connecting representative eta_j under the already normalized global trace. This representative readback is open; normalized S6 and local adjunction themselves are not missing.",
+      "source_refs": [
+        "34583f78",
+        "5470f538",
+        "9d66ce9c",
+        "481a2cae"
+      ]
+    },
+    {
+      "id": "horizontal_metrized_adjunction",
+      "terminal_group": "hHorizontal",
+      "status": "OPEN",
+      "application_state": "UNCONSTRUCTED_METRIC_READBACK",
+      "literal_target": "2*degree(baseDet E)+I.pair E (E+omega_rel)=0.",
+      "existing_producers": "HorizontalIteration.horizontal_adjunction supplies the algebraic Picard equality; original Green up/down cancellation is established.",
+      "first_uncompleted_application": "Apply the actual residue/insertion representative and the same geometric norms to that existing equality. Do not replace this by a second algebraic adjunction proof or a supplied numerical equality.",
+      "source_refs": [
+        "c0b93665",
+        "8acc6af3"
+      ]
+    },
+    {
+      "id": "vertical_norm_transport",
+      "terminal_group": "hVertical",
+      "status": "OPEN",
+      "application_state": "FAILED_ELABORATION",
+      "literal_target": "The norm term is -log J0+log J1 for the same original vertical mixed cohomology map.",
+      "existing_producers": "The six-term row, torsion-sensitive Haar readback, weighted Jacobian, original determinant map cut, and native generator evaluation are checked.",
+      "first_uncompleted_application": "Complete originalVerticalHaarPointMatrix_coordinate/top and the same native fixed-unit pairing, then identify determinant transport along the checked fixed-fold vertical unit map with the common nu_D. Do not infer an L2 isometry or a Haar isometry from a sheaf IsIso alone.",
+      "source_refs": [
+        "9ee2a5f0",
+        "4155a773",
+        "5fdd05da",
+        "ab93f7ca",
+        "6d9adb62"
+      ],
+      "unaccepted_candidate": {
+        "module": "RequestProject.Faltings.OriginalVerticalHaarPointDeterminant",
+        "source_sha256": "6d78c975f00a0b863405b002e813ca059d5a032ac0545ac2712c521ccbba3a91",
+        "publication_included": false,
+        "last_result": "Timeout; no acceptance."
+      }
+    },
+    {
+      "id": "vertical_geometric_readback",
+      "terminal_group": "hVertical",
+      "status": "OPEN",
+      "application_state": "UNCONSTRUCTED_LITERAL_COMPOSITION",
+      "literal_target": "chi_R(L)-chi_R(L(-V))=logNorm(v)*(degree(L|V)+chi_k(O_V)), followed by the actual quadratic I increment.",
+      "existing_producers": "The native independent zero-scheme degree/Euler conversion and arithmetic log-Euler readback are checked, retaining both supported H0 and H1.",
+      "first_uncompleted_application": "Identify the same I pairing with that native restriction degree and apply the existing S6 dual row for O_X and I_V to obtain the required canonical correction. The supported sheaf i_*O_V is not locally rank one; no line-duality call on it or smooth-genus substitution is permitted.",
+      "source_refs": [
+        "442e17df",
+        "259025a9"
+      ]
+    },
+    {
+      "id": "infinity",
+      "terminal_group": "hInfinite",
+      "status": "OPEN",
+      "application_state": "UNCONSTRUCTED_COMMON_CARRIER_APPLICATION",
+      "literal_target": "chi_R(D+tF_v)-chi_R(D)=mult(v)*t*(degree(D)+1-g), with fibre metric scaled by exp(-t).",
+      "existing_producers": "Weighted Haar scaling, derived actual unit H0 rank, generic H1/genus, unit determinant exponent 1-g, and actual ordered-prime support Euler are checked.",
+      "first_uncompleted_application": "Transfer the same signed arithmetic O(D) through the original horizontal H0/H1 maps and vertical unit maps, proving its Euler rank and compatible determinant-norm exponent. Derive degree(omega_rel)=2g-2 from the chosen canonical identification and existing S6 ranks, rather than assuming it.",
+      "source_refs": [
+        "baa38296",
+        "f3c5bb4a",
+        "624b00a0",
+        "2ce71ff2",
+        "5c2bdb70"
+      ]
+    }
+  ],
+  "authoritative_reuse": [
+    {
+      "declaration": "originalNormalizedAdjunction_lift",
+      "scope": "The actual normalized local adjunction lift is established; it is not reopened as a missing scalar normalization."
+    },
+    {
+      "declaration": "HorizontalIteration.horizontal_adjunction",
+      "scope": "The algebraic Picard equality from Serre duality and insertion is established. Its use with the actual geometric metrics is a separate application."
+    },
+    {
+      "certificate": "S6_FINAL_SERRE_NORMALIZATION_2026-10-05.md",
+      "git_blob_sha1": "fd00f2c8ebafc8950ccbd8c9edfe159d75a8006d",
+      "scope": "Actual normalized geometric trace, naturality, model/cover independence, and integral P1 +1 normalization are authoritative completed work."
+    }
+  ],
+  "execution_only_caveats": [
+    "A missing compiled owner, import-view incompatibility, heartbeat timeout, or proof-argument conversion failure is not evidence that the mathematical producer is absent.",
+    "The historical complete FaltingsRiemannRochBaseChange source snapshot has not been recovered for reproducible publication of that exact owner. Dependent checked units are therefore explicitly isolated, not a newly reproducible joint library.",
+    "The already accepted S6 compiled closure is an execution constraint only; no new canonical normalization theorem is required.",
+    "This report cites exact checked/recoverable source identities. The publication anchor records the verified finished-source commit. No compiled artifacts or unfinished proof candidates are part of this report."
+  ],
+  "source_catalog": {
+    "5973d76d": {
+      "module": "FaltingsRRActualSignedDecomposition",
+      "source_sha256": "5973d76d2589befa066395180a1d5844de86f5f57b76fab7db7f8948dcef3d05",
+      "source_path": "verification/faltings-rr-20261021/isolated/5973d76d2589/FaltingsRRActualSignedDecomposition.lean",
+      "status": "CHECKED_SOURCE_UNIT",
+      "scope": "Exact source unit checked against recorded import owners; not a joint RR endpoint."
+    },
+    "3984fa15": {
+      "module": "FaltingsRRActualSignedDivisorLines",
+      "source_sha256": "3984fa15b0c12253cd36ccd9802f9ef511b4ad159e5d1b4812e31cd7a106384c",
+      "source_path": "verification/faltings-rr-20261021/isolated/3984fa15b0c1/FaltingsRRActualSignedDivisorLines.lean",
+      "status": "CHECKED_SOURCE_UNIT",
+      "scope": "Exact source unit checked against recorded import owners; not a joint RR endpoint."
+    },
+    "92ee41ad": {
+      "module": "FaltingsRRActualDistinctPrimeLengthApplication",
+      "source_sha256": "92ee41adb49a98d17c907c4877f77b77dbb4bf693719a7ce7dca30ef3e7bf19f",
+      "source_path": "verification/faltings-rr-20261021/isolated/92ee41adb49a/FaltingsRRActualDistinctPrimeLengthApplication.lean",
+      "status": "CHECKED_SOURCE_UNIT",
+      "scope": "Exact source unit checked against recorded import owners; not a joint RR endpoint."
+    },
+    "5791fbde": {
+      "module": "FaltingsRRActualHorizontalPointGreenFrame",
+      "source_sha256": "5791fbde4ec13e4e4dc665e4bef65e8f274d242db196a02eeb913fd631cc64e3",
+      "source_path": "verification/faltings-rr-20261021/isolated/5791fbde4ec1/FaltingsRRActualHorizontalPointGreenFrame.lean",
+      "status": "CHECKED_SOURCE_UNIT",
+      "scope": "Exact source unit checked against recorded import owners; not a joint RR endpoint."
+    },
+    "c0b93665": {
+      "module": "FaltingsRRActualHorizontalPointGreenNorm",
+      "source_sha256": "c0b9366589cf790789f14095fe51fb85eee3ff1674492a0830b17ab22ee2199b",
+      "source_path": "verification/faltings-rr-20261021/isolated/c0b9366589cf/FaltingsRRActualHorizontalPointGreenNorm.lean",
+      "status": "CHECKED_SOURCE_UNIT",
+      "scope": "Exact source unit checked against recorded import owners; not a joint RR endpoint."
+    },
+    "10cf270c": {
+      "module": "FaltingsRRActualHorizontalOriginalKernelNormalization",
+      "source_sha256": "10cf270cfb0d2a633aca632e324c48f009d004ce12d3b64b21d398e81f040ea2",
+      "source_path": "verification/faltings-rr-20261021/isolated/10cf270cfb0d/FaltingsRRActualHorizontalOriginalKernelNormalization.lean",
+      "status": "CHECKED_SOURCE_UNIT",
+      "scope": "Exact source unit checked against recorded import owners; not a joint RR endpoint."
+    },
+    "6d9adb62": {
+      "module": "FaltingsRRActualVerticalFoldHead",
+      "source_sha256": "6d9adb62f7b03a2543d63568643182365c5699c31fbde8efd449f4987df4da3e",
+      "source_path": "verification/faltings-rr-20261021/isolated/6d9adb62f7b0/FaltingsRRActualVerticalFoldHead.lean",
+      "status": "CHECKED_SOURCE_UNIT",
+      "scope": "Exact source unit checked against recorded import owners; not a joint RR endpoint."
+    },
+    "963810ba": {
+      "module": "RequestProject.Faltings.OriginalPointNormHaarDensityContinuation",
+      "source_sha256": "963810ba8cd76a09c072ab6ef69cd134e86270fe270defff1f8707c2090c65ac",
+      "source_path": "verification/faltings-rr-20261021/isolated/963810ba8cd7/RequestProject/Faltings/OriginalPointNormHaarDensityContinuation.lean",
+      "status": "CHECKED_SOURCE_UNIT",
+      "scope": "Exact source unit checked against recorded import owners; not a joint RR endpoint."
+    },
+    "8acc6af3": {
+      "module": "RequestProject.Faltings.OriginalInsertionHaarChiNormLineFinite",
+      "source_sha256": "8acc6af3994dcac4292d9fe2d629e872ff17ba842507bb431eb113ac980ae7f0",
+      "source_path": "verification/faltings-rr-20261021/isolated/8acc6af3994d/RequestProject/Faltings/OriginalInsertionHaarChiNormLineFinite.lean",
+      "status": "CHECKED_SOURCE_UNIT",
+      "scope": "Exact source unit checked against recorded import owners; not a joint RR endpoint."
+    },
+    "89840f2b": {
+      "module": "RequestProject.Faltings.OriginalSupportedQuotientHaarDeterminant",
+      "source_sha256": "89840f2b60729b71ceb163b5bbe713dc03667d152efc788e1659097d25a0a3fd",
+      "source_path": "verification/faltings-rr-20261021/isolated/89840f2b6072/RequestProject/Faltings/OriginalSupportedQuotientHaarDeterminant.lean",
+      "status": "CHECKED_SOURCE_UNIT",
+      "scope": "Exact source unit checked against recorded import owners; not a joint RR endpoint."
+    },
+    "79c7f2ea": {
+      "module": "RequestProject.Faltings.OriginalSupportedNormLineHaarFinite",
+      "source_sha256": "79c7f2eaf13a9eff582bade731049f565ab64a735dffc701b420c13e7486a2a6",
+      "source_path": "verification/faltings-rr-20261021/isolated/79c7f2eaf13a/RequestProject/Faltings/OriginalSupportedNormLineHaarFinite.lean",
+      "status": "CHECKED_SOURCE_UNIT",
+      "scope": "Exact source unit checked against recorded import owners; not a joint RR endpoint."
+    },
+    "023649ba": {
+      "module": "RequestProject.Faltings.OriginalHaarPointFrames",
+      "source_sha256": "023649baab4b5f86b820d0ec48c060a2e1a3ca9441575a426aabdfe8579473c4",
+      "source_path": "verification/faltings-rr-20261021/isolated/023649baab4b/RequestProject/Faltings/OriginalHaarPointFrames.lean",
+      "status": "CHECKED_SOURCE_UNIT",
+      "scope": "Exact source unit checked against recorded import owners; not a joint RR endpoint."
+    },
+    "0269abb2": {
+      "module": "FaltingsRROriginalQuotientH0ProofWitnessCheck",
+      "source_sha256": "0269abb26356ba65d72c76d98527ba6118c995a07b88dc8e16b2f1551d663727",
+      "source_path": "verification/faltings-rr-20261021/isolated/0269abb26356/FaltingsRROriginalQuotientH0ProofWitnessCheck.lean",
+      "status": "CHECKED_SOURCE_UNIT",
+      "scope": "Exact source unit checked against recorded import owners; not a joint RR endpoint."
+    },
+    "9496356a": {
+      "module": "FaltingsRROriginalSupportH0SectionsApplyCheck",
+      "source_sha256": "9496356a4e01ac6c5f4004ba4820a87bc5db50e1cdffbac5f31ec13f4187e791",
+      "source_path": "verification/faltings-rr-20261021/isolated/9496356a4e01/FaltingsRROriginalSupportH0SectionsApplyCheck.lean",
+      "status": "CHECKED_SOURCE_UNIT",
+      "scope": "Exact source unit checked against recorded import owners; not a joint RR endpoint."
+    },
+    "28894c54": {
+      "module": "FaltingsPrimeHorizontalOrderedKernelIso",
+      "source_sha256": "28894c5426b899f586e3ef42b4f32b667de5efd1bd90c8e13d3771d35198ef6d",
+      "source_path": "verification/faltings-rr-20261021/isolated/28894c5426b8/FaltingsPrimeHorizontalOrderedKernelIso.lean",
+      "status": "CHECKED_SOURCE_UNIT",
+      "scope": "Exact source unit checked against recorded import owners; not a joint RR endpoint."
+    },
+    "96694d88": {
+      "module": "FaltingsOriginalCoefficientComponentNaturality",
+      "source_sha256": "96694d883a81ad5919d4876b2b188537ebdc5ab0e03d8db87ca8a3660ec92956",
+      "source_path": "FaltingsOriginalCoefficientComponentNaturality.lean",
+      "status": "CHECKED_SOURCE_UNIT",
+      "scope": "Exact source unit checked against recorded import owners; not a joint RR endpoint."
+    },
+    "a88ed31d": {
+      "module": "FaltingsOriginalCoefficientCompMapStages",
+      "source_sha256": "a88ed31dad6ca5fab7551a525e65a038da74c6c0e95e8689d8f908f76871d17f",
+      "source_path": "FaltingsOriginalCoefficientCompMapStages.lean",
+      "status": "CHECKED_SOURCE_UNIT",
+      "scope": "Exact source unit checked against recorded import owners; not a joint RR endpoint."
+    },
+    "3a65d9eb": {
+      "module": "FaltingsOriginalCoefficientPastedNaturality",
+      "source_sha256": "3a65d9ebbaccefba183e20b6089251f09eaea912f471ca490f5b07d1dd635e5c",
+      "source_path": "FaltingsOriginalCoefficientPastedNaturality.lean",
+      "status": "CHECKED_SOURCE_UNIT",
+      "scope": "Exact source unit checked against recorded import owners; not a joint RR endpoint."
+    },
+    "34583f78": {
+      "module": "FaltingsRRCanonicalUnitBoundary",
+      "source_sha256": "34583f78c9a142089d384737fa21df4a8d0c7c416eb21c72a9b282fd221fb486",
+      "source_path": "verification/faltings-rr-20261021/isolated/34583f78c9a1/FaltingsRRCanonicalUnitBoundary.lean",
+      "status": "CHECKED_SOURCE_UNIT",
+      "scope": "Exact source unit checked against recorded import owners; not a joint RR endpoint."
+    },
+    "5470f538": {
+      "module": "FaltingsRRAddedEquationCartierRowMap",
+      "source_sha256": "5470f538f407ae0e7ca354ac85bb12ab1043cce61ae1c34391399abe96fae42b",
+      "source_path": "FaltingsRRAddedEquationCartierRowMap.lean",
+      "status": "CHECKED_SOURCE_UNIT",
+      "scope": "Exact source unit checked against recorded import owners; not a joint RR endpoint."
+    },
+    "9d66ce9c": {
+      "module": "FaltingsRRAddedEquationCartierClass",
+      "source_sha256": "9d66ce9cc45f8642d85405ffab65e85b60ef50dadd08e6aac525b4caf4f9751e",
+      "source_path": "FaltingsRRAddedEquationCartierClass.lean",
+      "status": "CHECKED_SOURCE_UNIT",
+      "scope": "Exact source unit checked against recorded import owners; not a joint RR endpoint."
+    },
+    "481a2cae": {
+      "module": "FaltingsRRAddedEquationNaturality",
+      "source_sha256": "481a2cae9de6f176fd8fefbf2eff9ce72ae8e5af337fbcc01fb514076e1b7e47",
+      "source_path": "FaltingsRRAddedEquationNaturality.lean",
+      "status": "CHECKED_SOURCE_UNIT",
+      "scope": "Exact source unit checked against recorded import owners; not a joint RR endpoint."
+    },
+    "5fdd05da": {
+      "module": "RequestProject.Faltings.OriginalVerticalHaarPointMapCut",
+      "source_sha256": "5fdd05da673ff1863df3c436c9f9ca47dd6bbaaf7594999e1b6256f57d3edbe8",
+      "source_path": "verification/faltings-rr-20261021/isolated/5fdd05da673f/RequestProject/Faltings/OriginalVerticalHaarPointMapCut.lean",
+      "status": "CHECKED_SOURCE_UNIT",
+      "scope": "Exact source unit checked against recorded import owners; not a joint RR endpoint."
+    },
+    "9ee2a5f0": {
+      "module": "FaltingsRRVerticalOriginalHaarChiReadback",
+      "source_sha256": "9ee2a5f0197e2e7b2e77b8e8cf4d9c9231c1b76dcaf97c14c39707f7ab4dbe0a",
+      "source_path": "verification/faltings-rr-20261021/isolated/9ee2a5f0197e/FaltingsRRVerticalOriginalHaarChiReadback.lean",
+      "status": "CHECKED_SOURCE_UNIT",
+      "scope": "Exact source unit checked against recorded import owners; not a joint RR endpoint."
+    },
+    "4155a773": {
+      "module": "FaltingsRRVerticalOriginalWeightedJacobian",
+      "source_sha256": "4155a773a0f067e3cb49a53582edb8f996a911e9078f25d19fea9f7a0027a174",
+      "source_path": "verification/faltings-rr-20261021/isolated/4155a773a0f0/FaltingsRRVerticalOriginalWeightedJacobian.lean",
+      "status": "CHECKED_SOURCE_UNIT",
+      "scope": "Exact source unit checked against recorded import owners; not a joint RR endpoint."
+    },
+    "ab93f7ca": {
+      "module": "FaltingsRRVerticalNativeGeneratorEvaluation",
+      "source_sha256": "ab93f7caf8599ad617e9983478cc96959598c870752a027bf532c61e07e23431",
+      "source_path": "verification/faltings-rr-20261021/isolated/ab93f7caf859/FaltingsRRVerticalNativeGeneratorEvaluation.lean",
+      "status": "CHECKED_SOURCE_UNIT",
+      "scope": "Exact source unit checked against recorded import owners; not a joint RR endpoint."
+    },
+    "442e17df": {
+      "module": "FaltingsRRActualVerticalGeometricDegree",
+      "source_sha256": "442e17df51cdf050708c52df48f74dfd69408789d595741882396894fd3ee3fe",
+      "source_path": "verification/faltings-rr-20261021/isolated/442e17df51cd/FaltingsRRActualVerticalGeometricDegree.lean",
+      "status": "CHECKED_SOURCE_UNIT",
+      "scope": "Exact source unit checked against recorded import owners; not a joint RR endpoint."
+    },
+    "259025a9": {
+      "module": "FaltingsRRActualNativeDivisorArithmeticDegree",
+      "source_sha256": "259025a942af2cc38ddb35a3dbfc6c89c3697ead1d07570b8f915777485a04e5",
+      "source_path": "verification/faltings-rr-20261021/isolated/259025a942af/FaltingsRRActualNativeDivisorArithmeticDegree.lean",
+      "status": "CHECKED_SOURCE_UNIT",
+      "scope": "Exact source unit checked against recorded import owners; not a joint RR endpoint."
+    },
+    "5c2bdb70": {
+      "module": "FaltingsOriginalPrimeSupportEulerApplication02",
+      "source_sha256": "5c2bdb700246b29f399643a9e1c05bead4c913f81670bb32bdb89a9d76d0fcb4",
+      "source_path": "verification/faltings-rr-20261021/isolated/5c2bdb700246/FaltingsOriginalPrimeSupportEulerApplication02.lean",
+      "status": "CHECKED_SOURCE_UNIT",
+      "scope": "Exact source unit checked against recorded import owners; not a joint RR endpoint."
+    },
+    "baa38296": {
+      "module": "FaltingsOriginalPointNormHaarScaling02Check",
+      "source_sha256": "baa3829660dc5f892313f044f0d6ea50715aa19c288c459b13b70694a287ac43",
+      "source_path": "verification/faltings-rr-20261021/isolated/baa3829660dc/FaltingsOriginalPointNormHaarScaling02Check.lean",
+      "status": "CHECKED_SOURCE_UNIT",
+      "scope": "Exact source unit checked against recorded import owners; not a joint RR endpoint."
+    },
+    "624b00a0": {
+      "module": "FaltingsOriginalGenericGenus03",
+      "source_sha256": "624b00a09abe23f8df71d4e7c965245f5a19474c0266f445dfb43d05f4067a0d",
+      "source_path": "verification/faltings-rr-20261021/isolated/624b00a09abe/FaltingsOriginalGenericGenus03.lean",
+      "status": "CHECKED_SOURCE_UNIT",
+      "scope": "Exact source unit checked against recorded import owners; not a joint RR endpoint."
+    },
+    "2ce71ff2": {
+      "module": "FaltingsOriginalGenericSeedMetricAction02Check",
+      "source_sha256": "2ce71ff28c039b0fe668ed1521b2d73ee9eb5f360e99c8333fb87bdccf0cf90b",
+      "source_path": "verification/faltings-rr-20261021/isolated/2ce71ff28c03/FaltingsOriginalGenericSeedMetricAction02Check.lean",
+      "status": "CHECKED_SOURCE_UNIT",
+      "scope": "Exact source unit checked against recorded import owners; not a joint RR endpoint."
+    },
+    "f3c5bb4a": {
+      "module": "FaltingsOriginalUnitConstants",
+      "source_sha256": "f3c5bb4aeb8e7f050ad11f292fb7e18757906f330fd6331d06d3b454f6173ddb",
+      "source_path": "verification/faltings-rr-20261021/isolated/f3c5bb4aeb8e/FaltingsOriginalUnitConstants.lean",
+      "status": "CHECKED_SOURCE_UNIT",
+      "scope": "Exact source unit checked against recorded import owners; not a joint RR endpoint."
+    }
+  }
+}

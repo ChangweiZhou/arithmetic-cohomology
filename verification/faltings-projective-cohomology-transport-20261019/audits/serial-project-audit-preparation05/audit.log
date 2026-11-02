@@ -1,0 +1,305 @@
+ArithCoh.Projective.basicOpenTwistModule : (R : Type) →
+  [inst : CommRing.{0} R] →
+    (N : Nat) →
+      (n : Int) →
+        (f : MvPolynomial.{0, 0} (Fin (HAdd.hAdd.{0, 0, 0} N 1)) R) →
+          Module.{0, 0} (HomogeneousLocalization.Away.{0, 0, 0} (ArithCoh.Projective.grading R N) f)
+            ↑(CategoryTheory.Functor.obj.{0, 0, 0, 1}
+                (AlgebraicGeometry.Scheme.Modules.presheaf.{0} (ArithCoh.Projective.PNTwist R N n))
+                (Opposite.op.{1} (AlgebraicGeometry.Proj.basicOpen.{0, 0} (ArithCoh.Projective.grading R N) f)))
+'ArithCoh.Projective.basicOpenTwistModule' depends on axioms: [propext, Classical.choice, Quot.sound]
+ArithCoh.Projective.coordinateOpenTwistModule : (R : Type) →
+  [inst : CommRing.{0} R] →
+    (N : Nat) →
+      (n : Int) →
+        (i : Fin (HAdd.hAdd.{0, 0, 0} N 1)) →
+          Module.{0, 0}
+            (HomogeneousLocalization.Away.{0, 0, 0} (ArithCoh.Projective.grading R N) (MvPolynomial.X.{0, 0} i))
+            ↑(CategoryTheory.Functor.obj.{0, 0, 0, 1}
+                (AlgebraicGeometry.Scheme.Modules.presheaf.{0} (ArithCoh.Projective.PNTwist R N n))
+                (Opposite.op.{1} (ArithCoh.Projective.standardOpen R N i)))
+'ArithCoh.Projective.coordinateOpenTwistModule' depends on axioms: [propext, Classical.choice, Quot.sound]
+ArithCoh.Projective.twistSectionToAway : (R : Type) →
+  [inst : CommRing.{0} R] →
+    (N : Nat) →
+      (n : Int) →
+        (i : Fin (HAdd.hAdd.{0, 0, 0} N 1)) →
+          (f : MvPolynomial.{0, 0} (Fin (HAdd.hAdd.{0, 0, 0} N 1)) R) →
+            {d : Nat} →
+              Membership.mem.{0, 0} (ArithCoh.Projective.grading R N d) f →
+                LT.lt.{0} 0 d →
+                  LE.le.{0} (AlgebraicGeometry.Proj.basicOpen.{0, 0} (ArithCoh.Projective.grading R N) f)
+                      (ArithCoh.Projective.standardOpen R N i) →
+                    LinearEquiv.{0, 0, 0, 0}
+                      (RingHom.id.{0} (HomogeneousLocalization.Away.{0, 0, 0} (ArithCoh.Projective.grading R N) f))
+                      (↑(CategoryTheory.Functor.obj.{0, 0, 0, 1}
+                          (AlgebraicGeometry.Scheme.Modules.presheaf.{0} (ArithCoh.Projective.PNTwist R N n))
+                          (Opposite.op.{1}
+                            (AlgebraicGeometry.Proj.basicOpen.{0, 0} (ArithCoh.Projective.grading R N) f))))
+                      (HomogeneousLocalization.Away.{0, 0, 0} (ArithCoh.Projective.grading R N) f)
+'ArithCoh.Projective.twistSectionToAway' depends on axioms: [propext, Classical.choice, Quot.sound]
+ArithCoh.Projective.PNTwist_sections : (R : Type) →
+  [inst : CommRing.{0} R] →
+    (N : Nat) →
+      (n : Int) →
+        (i : Fin (HAdd.hAdd.{0, 0, 0} N 1)) →
+          LinearEquiv.{0, 0, 0, 0}
+            (RingHom.id.{0}
+              (HomogeneousLocalization.Away.{0, 0, 0} (ArithCoh.Projective.grading R N) (MvPolynomial.X.{0, 0} i)))
+            ↑(CategoryTheory.Functor.obj.{0, 0, 0, 1}
+                (AlgebraicGeometry.Scheme.Modules.presheaf.{0} (ArithCoh.Projective.PNTwist R N n))
+                (Opposite.op.{1} (ArithCoh.Projective.standardOpen R N i)))
+            ↥(ArithCoh.ProjectiveTwists.localizedDegree.{0, 0} (ArithCoh.Projective.grading R N)
+                (Submonoid.powers.{0} (MvPolynomial.X.{0, 0} i)) n)
+'ArithCoh.Projective.PNTwist_sections' depends on axioms: [propext, Classical.choice, Quot.sound]
+ArithCoh.Projective.PNTwist_productSections : (R : Type) →
+  [inst : CommRing.{0} R] →
+    (N : Nat) →
+      (n : Int) →
+        (i : Fin (HAdd.hAdd.{0, 0, 0} N 1)) →
+          {g x : MvPolynomial.{0, 0} (Fin (HAdd.hAdd.{0, 0, 0} N 1)) R} →
+            {e : Nat} →
+              Membership.mem.{0, 0} (ArithCoh.Projective.grading R N e) g →
+                Eq.{1} x (HMul.hMul.{0, 0, 0} (MvPolynomial.X.{0, 0} i) g) →
+                  LinearEquiv.{0, 0, 0, 0}
+                    (RingHom.id.{0} (HomogeneousLocalization.Away.{0, 0, 0} (ArithCoh.Projective.grading R N) x))
+                    ↑(CategoryTheory.Functor.obj.{0, 0, 0, 1}
+                        (AlgebraicGeometry.Scheme.Modules.presheaf.{0} (ArithCoh.Projective.PNTwist R N n))
+                        (Opposite.op.{1} (AlgebraicGeometry.Proj.basicOpen.{0, 0} (ArithCoh.Projective.grading R N) x)))
+                    ↥(ArithCoh.ProjectiveTwists.localizedDegree.{0, 0} (ArithCoh.Projective.grading R N)
+                        (Submonoid.powers.{0} x) n)
+'ArithCoh.Projective.PNTwist_productSections' depends on axioms: [propext, Classical.choice, Quot.sound]
+ArithCoh.Projective.twistSectionToAway_restrict : ∀ (R : Type) [inst : CommRing.{0} R] (N : Nat) (n : Int)
+  (i : Fin (HAdd.hAdd.{0, 0, 0} N 1)) {g x : MvPolynomial.{0, 0} (Fin (HAdd.hAdd.{0, 0, 0} N 1)) R} {e : Nat}
+  (hg : Membership.mem.{0, 0} (ArithCoh.Projective.grading R N e) g)
+  (hx : Eq.{1} x (HMul.hMul.{0, 0, 0} (MvPolynomial.X.{0, 0} i) g))
+  (s :
+    ↑(CategoryTheory.Functor.obj.{0, 0, 0, 1}
+        (AlgebraicGeometry.Scheme.Modules.presheaf.{0} (ArithCoh.Projective.PNTwist R N n))
+        (Opposite.op.{1} (ArithCoh.Projective.standardOpen R N i)))),
+  Eq.{1}
+    ((ArithCoh.Projective.twistSectionToAway R N n i x
+        (Eq.rec.{0, 1} (SetLike.mul_mem_graded.{0, 0, 0} (ArithCoh.Projective.coordinate_mem R N i) hg)
+          (Eq.symm.{1} hx))
+        ArithCoh.Projective.PNTwist_productSections._proof_2 (ArithCoh.Projective.productBasicOpen_le R N i hx))
+      ((CategoryTheory.ConcreteCategory.hom.{0, 0, 1, 0}
+          (CategoryTheory.Functor.map.{0, 0, 0, 1}
+            (AlgebraicGeometry.Scheme.Modules.presheaf.{0} (ArithCoh.Projective.PNTwist R N n))
+            (Quiver.Hom.op.{0, 0} (CategoryTheory.homOfLE.{0} (ArithCoh.Projective.productBasicOpen_le R N i hx)))))
+        s))
+    ((HomogeneousLocalization.awayMap.{0, 0, 0} (ArithCoh.Projective.grading R N) hg hx)
+      ((ArithCoh.Projective.twistSectionToAway R N n i (MvPolynomial.X.{0, 0} i)
+          (ArithCoh.Projective.coordinate_mem R N i) one_pos.{0} le_rfl.{0})
+        s))
+'ArithCoh.Projective.twistSectionToAway_restrict' depends on axioms: [propext, Classical.choice, Quot.sound]
+ArithCoh.Projective.PNTwist_sections_restrict : ∀ (R : Type) [inst : CommRing.{0} R] (N : Nat) (n : Int)
+  (i : Fin (HAdd.hAdd.{0, 0, 0} N 1)) {g x : MvPolynomial.{0, 0} (Fin (HAdd.hAdd.{0, 0, 0} N 1)) R} {e : Nat}
+  (hg : Membership.mem.{0, 0} (ArithCoh.Projective.grading R N e) g)
+  (hx : Eq.{1} x (HMul.hMul.{0, 0, 0} (MvPolynomial.X.{0, 0} i) g))
+  (s :
+    ↑(CategoryTheory.Functor.obj.{0, 0, 0, 1}
+        (AlgebraicGeometry.Scheme.Modules.presheaf.{0} (ArithCoh.Projective.PNTwist R N n))
+        (Opposite.op.{1} (ArithCoh.Projective.standardOpen R N i)))),
+  Eq.{1}
+    ((ArithCoh.Projective.PNTwist_productSections R N n i hg hx)
+      ((CategoryTheory.ConcreteCategory.hom.{0, 0, 1, 0}
+          (CategoryTheory.Functor.map.{0, 0, 0, 1}
+            (AlgebraicGeometry.Scheme.Modules.presheaf.{0} (ArithCoh.Projective.PNTwist R N n))
+            (Quiver.Hom.op.{0, 0} (CategoryTheory.homOfLE.{0} (ArithCoh.Projective.productBasicOpen_le R N i hx)))))
+        s))
+    ((ArithCoh.ProjectiveTwists.localizedDegreeRestriction.{0, 0} (ArithCoh.Projective.grading R N) hg hx n)
+      ((ArithCoh.Projective.PNTwist_sections R N n i) s))
+'ArithCoh.Projective.PNTwist_sections_restrict' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.ProjectiveTwists.coordinatePowerAtProduct_further.{u_1} : ∀ {A : Type u_1} [inst : CommRing.{u_1} A]
+  {f g h x y : A} (hx : Eq.{u_1 + 1} x (HMul.hMul.{u_1, u_1, u_1} f g))
+  (hy : Eq.{u_1 + 1} y (HMul.hMul.{u_1, u_1, u_1} x h)) (n : Int),
+  Eq.{u_1 + 1}
+    ((Units.map.{u_1, u_1}
+        ↑(ArithCoh.ProjectiveTwists.awayLocalizationMap.{u_1}
+            (have this := Exists.intro.{u_1 + 1} h hy;
+            this)))
+      (ArithCoh.ProjectiveTwists.coordinatePowerAtProduct.{u_1} hx n))
+    (ArithCoh.ProjectiveTwists.coordinatePowerAtProduct.{u_1}
+      (have this := ArithCoh.ProjectiveTwists.coordinatePowerAtProduct_further._proof_1.{u_1} hx hy;
+      this)
+      n)
+'ArithCoh.ProjectiveTwists.coordinatePowerAtProduct_further' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.ProjectiveTwists.coordinateFrameAtProduct_restriction.{u_1,
+    u_2} : ∀ {A : Type u_1} {σ : Type u_2} [inst : CommRing.{u_1} A] [inst_1 : SetLike.{u_2, u_1} σ A]
+  [inst_2 : AddSubgroupClass.{u_2, u_1} σ A] (𝒜 : Nat → σ) [inst_3 : GradedRing.{0, u_1, u_2} 𝒜] {f g h x y : A}
+  {e d : Nat} (hf : Membership.mem.{u_1, u_2} (𝒜 1) f) (hg : Membership.mem.{u_1, u_2} (𝒜 e) g)
+  (hh : Membership.mem.{u_1, u_2} (𝒜 d) h) (hx : Eq.{u_1 + 1} x (HMul.hMul.{u_1, u_1, u_1} f g))
+  (hy : Eq.{u_1 + 1} y (HMul.hMul.{u_1, u_1, u_1} x h)) (n : Int) (r : HomogeneousLocalization.Away.{0, u_1, u_2} 𝒜 x),
+  Eq.{u_1 + 1}
+    ((ArithCoh.ProjectiveTwists.localizedDegreeRestriction.{u_1, u_2} 𝒜 hh hy n)
+      ((ArithCoh.ProjectiveTwists.coordinateFrameAtProduct.{u_1, u_2} 𝒜 hf hg hx n) r))
+    ((ArithCoh.ProjectiveTwists.coordinateFrameAtProduct.{u_1, u_2} 𝒜 hf (SetLike.mul_mem_graded.{0, u_1, u_2} hg hh)
+        (have this := ArithCoh.ProjectiveTwists.coordinatePowerAtProduct_further._proof_1.{u_1} hx hy;
+        this)
+        n)
+      ((HomogeneousLocalization.awayMap.{0, u_1, u_2} 𝒜 hh hy) r))
+'ArithCoh.ProjectiveTwists.coordinateFrameAtProduct_restriction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ArithCoh.Projective.basicSectionRingEquiv_degree_independent : ∀ (R : Type) [inst : CommRing.{0} R] (N : Nat)
+  (f : MvPolynomial.{0, 0} (Fin (HAdd.hAdd.{0, 0, 0} N 1)) R) {d e : Nat}
+  (hf : Membership.mem.{0, 0} (ArithCoh.Projective.grading R N d) f) (hd : LT.lt.{0} 0 d)
+  (hf' : Membership.mem.{0, 0} (ArithCoh.Projective.grading R N e) f) (he : LT.lt.{0} 0 e),
+  Eq.{1} (ArithCoh.Projective.basicSectionRingEquiv R N f hf hd)
+    (ArithCoh.Projective.basicSectionRingEquiv R N f hf' he)
+'ArithCoh.Projective.basicSectionRingEquiv_degree_independent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ArithCoh.Projective.basicSectionRingEquiv_restrict_mul : ∀ (R : Type) [inst : CommRing.{0} R] (N : Nat)
+  {f g x : MvPolynomial.{0, 0} (Fin (HAdd.hAdd.{0, 0, 0} N 1)) R} {d e k : Nat}
+  (hf : Membership.mem.{0, 0} (ArithCoh.Projective.grading R N d) f) (hd : LT.lt.{0} 0 d)
+  (hg : Membership.mem.{0, 0} (ArithCoh.Projective.grading R N e) g) (hx : Eq.{1} x (HMul.hMul.{0, 0, 0} f g))
+  (hxf : Membership.mem.{0, 0} (ArithCoh.Projective.grading R N k) x) (hk : LT.lt.{0} 0 k)
+  (h :
+    LE.le.{0} (AlgebraicGeometry.Proj.basicOpen.{0, 0} (ArithCoh.Projective.grading R N) x)
+      (AlgebraicGeometry.Proj.basicOpen.{0, 0} (ArithCoh.Projective.grading R N) f))
+  (s :
+    ↑(CategoryTheory.Functor.obj.{0, 0, 0, 1}
+        (AlgebraicGeometry.PresheafedSpace.presheaf.{0, 1, 0}
+          (AlgebraicGeometry.SheafedSpace.toPresheafedSpace.{1, 0, 0}
+            (AlgebraicGeometry.LocallyRingedSpace.toSheafedSpace.{0}
+              (AlgebraicGeometry.Scheme.toLocallyRingedSpace.{0} (ArithCoh.Projective.space R N)))))
+        (Opposite.op.{1} (AlgebraicGeometry.Proj.basicOpen.{0, 0} (ArithCoh.Projective.grading R N) f)))),
+  Eq.{1} ((ArithCoh.Projective.basicSectionRingEquiv R N x hxf hk) ((ArithCoh.Geom.resO.{0} h) s))
+    ((HomogeneousLocalization.awayMap.{0, 0, 0} (ArithCoh.Projective.grading R N) hg hx)
+      ((ArithCoh.Projective.basicSectionRingEquiv R N f hf hd) s))
+'ArithCoh.Projective.basicSectionRingEquiv_restrict_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+ArithCoh.Projective.twistSectionToAway_further_restrict : ∀ (R : Type) [inst : CommRing.{0} R] (N : Nat) (n : Int)
+  (i : Fin (HAdd.hAdd.{0, 0, 0} N 1)) {g h x y : MvPolynomial.{0, 0} (Fin (HAdd.hAdd.{0, 0, 0} N 1)) R} {e d : Nat}
+  (hg : Membership.mem.{0, 0} (ArithCoh.Projective.grading R N e) g)
+  (hh : Membership.mem.{0, 0} (ArithCoh.Projective.grading R N d) h)
+  (hx : Eq.{1} x (HMul.hMul.{0, 0, 0} (MvPolynomial.X.{0, 0} i) g)) (hy : Eq.{1} y (HMul.hMul.{0, 0, 0} x h))
+  (s :
+    ↑(CategoryTheory.Functor.obj.{0, 0, 0, 1}
+        (AlgebraicGeometry.Scheme.Modules.presheaf.{0} (ArithCoh.Projective.PNTwist R N n))
+        (Opposite.op.{1} (AlgebraicGeometry.Proj.basicOpen.{0, 0} (ArithCoh.Projective.grading R N) x)))),
+  Eq.{1}
+    ((ArithCoh.Projective.twistSectionToAway R N n i y
+        (Eq.rec.{0, 1}
+          (SetLike.mul_mem_graded.{0, 0, 0} (ArithCoh.Projective.coordinate_mem R N i)
+            (SetLike.mul_mem_graded.{0, 0, 0} hg hh))
+          (Eq.symm.{1}
+            (have this := ArithCoh.Projective.twistSectionToAway_further_restrict._proof_1 R N i hx hy;
+            this)))
+        ArithCoh.Projective.twistSectionToAway_further_restrict._proof_3
+        (ArithCoh.Projective.productBasicOpen_le R N i
+          (have this := ArithCoh.Projective.twistSectionToAway_further_restrict._proof_1 R N i hx hy;
+          this)))
+      ((CategoryTheory.ConcreteCategory.hom.{0, 0, 1, 0}
+          (CategoryTheory.Functor.map.{0, 0, 0, 1}
+            (AlgebraicGeometry.Scheme.Modules.presheaf.{0} (ArithCoh.Projective.PNTwist R N n))
+            (Quiver.Hom.op.{0, 0}
+              (CategoryTheory.homOfLE.{0}
+                (AlgebraicGeometry.Proj.basicOpen_mono.{0, 0} (ArithCoh.Projective.grading R N) x y
+                  (Exists.intro.{1} h hy))))))
+        s))
+    ((HomogeneousLocalization.awayMap.{0, 0, 0} (ArithCoh.Projective.grading R N) hh hy)
+      ((ArithCoh.Projective.twistSectionToAway R N n i x
+          (Eq.rec.{0, 1} (SetLike.mul_mem_graded.{0, 0, 0} (ArithCoh.Projective.coordinate_mem R N i) hg)
+            (Eq.symm.{1} hx))
+          ArithCoh.Projective.twistSectionToAway_further_restrict._proof_5
+          (ArithCoh.Projective.productBasicOpen_le R N i hx))
+        s))
+'ArithCoh.Projective.twistSectionToAway_further_restrict' depends on axioms: [propext, Classical.choice, Quot.sound]
+ArithCoh.Projective.PNTwist_productSections_restrict : ∀ (R : Type) [inst : CommRing.{0} R] (N : Nat) (n : Int)
+  (i : Fin (HAdd.hAdd.{0, 0, 0} N 1)) {g h x y : MvPolynomial.{0, 0} (Fin (HAdd.hAdd.{0, 0, 0} N 1)) R} {e d : Nat}
+  (hg : Membership.mem.{0, 0} (ArithCoh.Projective.grading R N e) g)
+  (hh : Membership.mem.{0, 0} (ArithCoh.Projective.grading R N d) h)
+  (hx : Eq.{1} x (HMul.hMul.{0, 0, 0} (MvPolynomial.X.{0, 0} i) g)) (hy : Eq.{1} y (HMul.hMul.{0, 0, 0} x h))
+  (s :
+    ↑(CategoryTheory.Functor.obj.{0, 0, 0, 1}
+        (AlgebraicGeometry.Scheme.Modules.presheaf.{0} (ArithCoh.Projective.PNTwist R N n))
+        (Opposite.op.{1} (AlgebraicGeometry.Proj.basicOpen.{0, 0} (ArithCoh.Projective.grading R N) x)))),
+  Eq.{1}
+    ((ArithCoh.Projective.PNTwist_productSections R N n i (SetLike.mul_mem_graded.{0, 0, 0} hg hh)
+        (have this := ArithCoh.Projective.twistSectionToAway_further_restrict._proof_1 R N i hx hy;
+        this))
+      ((CategoryTheory.ConcreteCategory.hom.{0, 0, 1, 0}
+          (CategoryTheory.Functor.map.{0, 0, 0, 1}
+            (AlgebraicGeometry.Scheme.Modules.presheaf.{0} (ArithCoh.Projective.PNTwist R N n))
+            (Quiver.Hom.op.{0, 0}
+              (CategoryTheory.homOfLE.{0}
+                (AlgebraicGeometry.Proj.basicOpen_mono.{0, 0} (ArithCoh.Projective.grading R N) x y
+                  (Exists.intro.{1} h hy))))))
+        s))
+    ((ArithCoh.ProjectiveTwists.localizedDegreeRestriction.{0, 0} (ArithCoh.Projective.grading R N) hh hy n)
+      ((ArithCoh.Projective.PNTwist_productSections R N n i hg hx) s))
+'ArithCoh.Projective.PNTwist_productSections_restrict' depends on axioms: [propext, Classical.choice, Quot.sound]
+ArithCoh.Projective.basicRatioUnit_val_of_product : ∀ (R : Type) [inst : CommRing.{0} R] (N : Nat)
+  (i j : Fin (HAdd.hAdd.{0, 0, 0} N 1)) {g x : MvPolynomial.{0, 0} (Fin (HAdd.hAdd.{0, 0, 0} N 1)) R} {e d : Nat}
+  (hg : Membership.mem.{0, 0} (ArithCoh.Projective.grading R N e) g)
+  (hx : Eq.{1} x (HMul.hMul.{0, 0, 0} (MvPolynomial.X.{0, 0} i) g))
+  (hxf : Membership.mem.{0, 0} (ArithCoh.Projective.grading R N d) x) (hd : LT.lt.{0} 0 d)
+  (hj :
+    LE.le.{0} (AlgebraicGeometry.Proj.basicOpen.{0, 0} (ArithCoh.Projective.grading R N) x)
+      (ArithCoh.Projective.standardOpen R N j)),
+  Eq.{1} (↑(ArithCoh.Projective.basicRatioUnit R N x hxf hd i j (ArithCoh.Projective.productBasicOpen_le R N i hx) hj))
+    ((HomogeneousLocalization.awayMap.{0, 0, 0} (ArithCoh.Projective.grading R N) hg hx)
+      (ArithCoh.Projective.coordinateFraction R N i j))
+'ArithCoh.Projective.basicRatioUnit_val_of_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+ArithCoh.Projective.basicFrame_mul_ratio_one : ∀ (R : Type) [inst : CommRing.{0} R] (N : Nat)
+  (i j : Fin (HAdd.hAdd.{0, 0, 0} N 1)) {g h x : MvPolynomial.{0, 0} (Fin (HAdd.hAdd.{0, 0, 0} N 1)) R} {e d : Nat},
+  Membership.mem.{0, 0} (ArithCoh.Projective.grading R N e) g →
+    ∀ (hxi : Eq.{1} x (HMul.hMul.{0, 0, 0} (MvPolynomial.X.{0, 0} i) g))
+      (hxj : Eq.{1} x (HMul.hMul.{0, 0, 0} (MvPolynomial.X.{0, 0} j) h))
+      (hxf : Membership.mem.{0, 0} (ArithCoh.Projective.grading R N d) x) (hd : LT.lt.{0} 0 d),
+      Eq.{1}
+        (HMul.hMul.{0, 0, 0} (ArithCoh.ProjectiveTwists.coordinatePowerAtProduct.{0} hxi 1)
+          ((Units.map.{0, 0}
+              ↑(algebraMap.{0, 0} (HomogeneousLocalization.Away.{0, 0, 0} (ArithCoh.Projective.grading R N) x)
+                  (Localization.Away.{0} x)))
+            (ArithCoh.Projective.basicRatioUnit R N x hxf hd i j (ArithCoh.Projective.productBasicOpen_le R N i hxi)
+              (ArithCoh.Projective.productBasicOpen_le R N j hxj))))
+        (ArithCoh.ProjectiveTwists.coordinatePowerAtProduct.{0} hxj 1)
+'ArithCoh.Projective.basicFrame_mul_ratio_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+ArithCoh.Projective.basicFrame_mul_ratio : ∀ (R : Type) [inst : CommRing.{0} R] (N : Nat) (n : Int)
+  (i j : Fin (HAdd.hAdd.{0, 0, 0} N 1)) {g h x : MvPolynomial.{0, 0} (Fin (HAdd.hAdd.{0, 0, 0} N 1)) R} {e d : Nat},
+  Membership.mem.{0, 0} (ArithCoh.Projective.grading R N e) g →
+    ∀ (hxi : Eq.{1} x (HMul.hMul.{0, 0, 0} (MvPolynomial.X.{0, 0} i) g))
+      (hxj : Eq.{1} x (HMul.hMul.{0, 0, 0} (MvPolynomial.X.{0, 0} j) h))
+      (hxf : Membership.mem.{0, 0} (ArithCoh.Projective.grading R N d) x) (hd : LT.lt.{0} 0 d),
+      Eq.{1}
+        (HMul.hMul.{0, 0, 0} (ArithCoh.ProjectiveTwists.coordinatePowerAtProduct.{0} hxi n)
+          ((Units.map.{0, 0}
+              ↑(algebraMap.{0, 0} (HomogeneousLocalization.Away.{0, 0, 0} (ArithCoh.Projective.grading R N) x)
+                  (Localization.Away.{0} x)))
+            (HPow.hPow.{0, 0, 0}
+              (ArithCoh.Projective.basicRatioUnit R N x hxf hd i j (ArithCoh.Projective.productBasicOpen_le R N i hxi)
+                (ArithCoh.Projective.productBasicOpen_le R N j hxj))
+              n)))
+        (ArithCoh.ProjectiveTwists.coordinatePowerAtProduct.{0} hxj n)
+'ArithCoh.Projective.basicFrame_mul_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+ArithCoh.Projective.basicSectionRingEquiv_ratio_power : ∀ (R : Type) [inst : CommRing.{0} R] (N : Nat)
+  (x : MvPolynomial.{0, 0} (Fin (HAdd.hAdd.{0, 0, 0} N 1)) R) {d : Nat}
+  (hxf : Membership.mem.{0, 0} (ArithCoh.Projective.grading R N d) x) (hd : LT.lt.{0} 0 d) (n : Int)
+  (i j : Fin (HAdd.hAdd.{0, 0, 0} N 1))
+  (hi :
+    LE.le.{0} (AlgebraicGeometry.Proj.basicOpen.{0, 0} (ArithCoh.Projective.grading R N) x)
+      (ArithCoh.Projective.standardOpen R N i))
+  (hj :
+    LE.le.{0} (AlgebraicGeometry.Proj.basicOpen.{0, 0} (ArithCoh.Projective.grading R N) x)
+      (ArithCoh.Projective.standardOpen R N j)),
+  Eq.{1}
+    ((ArithCoh.Projective.basicSectionRingEquiv R N x hxf hd)
+      ((ArithCoh.Geom.resO.{0} (le_inf.{0} hi hj))
+        ↑(HPow.hPow.{0, 0, 0} (ArithCoh.Projective.coordinateRatioUnit R N i j) n)))
+    ↑(HPow.hPow.{0, 0, 0} (ArithCoh.Projective.basicRatioUnit R N x hxf hd i j hi hj) n)
+'ArithCoh.Projective.basicSectionRingEquiv_ratio_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+ArithCoh.Projective.PNTwist_productSections_independent : ∀ (R : Type) [inst : CommRing.{0} R] (N : Nat) (n : Int)
+  (i j : Fin (HAdd.hAdd.{0, 0, 0} N 1)) {g h x : MvPolynomial.{0, 0} (Fin (HAdd.hAdd.{0, 0, 0} N 1)) R} {e d : Nat}
+  (hg : Membership.mem.{0, 0} (ArithCoh.Projective.grading R N e) g)
+  (hh : Membership.mem.{0, 0} (ArithCoh.Projective.grading R N d) h)
+  (hxi : Eq.{1} x (HMul.hMul.{0, 0, 0} (MvPolynomial.X.{0, 0} i) g))
+  (hxj : Eq.{1} x (HMul.hMul.{0, 0, 0} (MvPolynomial.X.{0, 0} j) h))
+  (s :
+    ↑(CategoryTheory.Functor.obj.{0, 0, 0, 1}
+        (AlgebraicGeometry.Scheme.Modules.presheaf.{0} (ArithCoh.Projective.PNTwist R N n))
+        (Opposite.op.{1} (AlgebraicGeometry.Proj.basicOpen.{0, 0} (ArithCoh.Projective.grading R N) x)))),
+  Eq.{1} ((ArithCoh.Projective.PNTwist_productSections R N n i hg hxi) s)
+    ((ArithCoh.Projective.PNTwist_productSections R N n j hh hxj) s)
+'ArithCoh.Projective.PNTwist_productSections_independent' depends on axioms: [propext, Classical.choice, Quot.sound]

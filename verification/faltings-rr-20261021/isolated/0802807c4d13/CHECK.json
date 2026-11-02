@@ -1,0 +1,65 @@
+{
+  "module": "FaltingsRRActualDistinctPrimeTransport",
+  "source_path": "verification/faltings-rr-20261021/isolated/0802807c4d13/FaltingsRRActualDistinctPrimeTransport.lean",
+  "source_sha256": "0802807c4d13cf29d498c44538110c99ab4a55cc113cd7e1687f596df37eac9b",
+  "whole_file_exit_code": 0,
+  "original_receipt_sha256": "07332ab8ade4e807df2f213967b0428aa706cd81d4dbe24e444cc0b79c51438a",
+  "compiler_log_sha256": "8afbd6e49e7b8d202eb6215c3808db0a219151f1fb2e3390a0c86bbbf25c3466",
+  "compiler": "Lean4.28.0",
+  "printed_endpoint_audits": [
+    {
+      "declaration": "_private.FaltingsRRActualDistinctPrimeTransport.0.ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimeStalkIdeal_isPrincipal",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "line": 1
+    },
+    {
+      "declaration": "_private.FaltingsRRActualDistinctPrimeTransport.0.ArithCoh.Faltings.RiemannRochConstruction.actualRRStalkIdealTransport_isPrincipal",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "line": 4
+    },
+    {
+      "declaration": "_private.FaltingsRRActualDistinctPrimeTransport.0.ArithCoh.Faltings.RiemannRochConstruction.actualRRMeetingSecondStalkIdeal_isPrincipal",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "line": 7
+    }
+  ],
+  "preserved_historical_label_lines": [
+    [
+      21,
+      "/- PRIVATE SOURCE-ONLY literal actual-prime quotient/length application."
+    ]
+  ],
+  "exact_byte_reconciliation": "Current source bytes equal the successful compiler receipt source hash; label lines are present in those same bytes. Receipt and log hashes match the pre-gate manifest. All actual printed axiom sets are standard-only; listed endpoints are declared in this exact source.",
+  "jointly_compiled_library": false,
+  "actual_RR_proved": false,
+  "source_edited": false,
+  "scope": "Each recorded Lean invocation checks one complete source module, importing its dependencies; no final RR joint compilation claimed.",
+  "imports": [
+    "FaltingsRRActualDistinctPrimeMeeting",
+    "FaltingsRRActualIntersectionDonorPrefix"
+  ],
+  "fresh_unchanged_source_recheck": {
+    "date_utc": "2026-10-21",
+    "after_rejected_publication": true,
+    "whole_source_exit_code": 0,
+    "elapsed_seconds": 7.859,
+    "receipt_sha256": "bcc2c81d54866070bc3dbea89d56719c2860f68e31ca6285c8556140c5b2f215",
+    "compiler_log_sha256": "8afbd6e49e7b8d202eb6215c3808db0a219151f1fb2e3390a0c86bbbf25c3466",
+    "same_source_bytes": true,
+    "same_original_label_lines": true,
+    "original_import_artifacts_unchanged": true,
+    "proof_source_modified": false
+  }
+}

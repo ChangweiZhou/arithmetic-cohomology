@@ -1,0 +1,408 @@
+{
+  "status": "SEVEN_DERIVED_COMPARISON_OWNER_FULL_TYPE_STANDARD_AXIOM_AUDIT_PASSED_PENDING_REVIEW",
+  "source": {
+    "path": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/source-only-variants/graph-point-slice01/official-projective-cache-restoration01/serial-project-audit-preparation04/SevenDerivedComparisonDonorsAudit.lean",
+    "sha256": "79845e814a343daccec3616e4fa2f5f6208d6a1082b106538e5084a0cd564658",
+    "bytes": 4076
+  },
+  "terminal": {
+    "path": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/source-only-variants/graph-point-slice01/official-projective-cache-restoration01/serial-project-audit-preparation04/run01/TERMINAL_RECEIPT.json",
+    "sha256": "8c7653ce873f4ba42576a6e30e874b51468bdabe43ed91f9fce91fb477d8eb1e",
+    "bytes": 1580
+  },
+  "log": {
+    "path": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/source-only-variants/graph-point-slice01/official-projective-cache-restoration01/serial-project-audit-preparation04/run01/audit.log",
+    "sha256": "9b0663f75d8501823412632c030d8bb0cd5aa3563a9aaa6da9b0ffc474761a82",
+    "bytes": 35810
+  },
+  "reports": [
+    {
+      "declaration": "ArithCoh.CechRes.epi_\u03c0",
+      "full_type": "@ArithCoh.CechRes.epi_\u03c0.{u_1,\n    u_2} : \u2200 {X : TopCat.{u_1}} {\u03b9 : Type u_2} [inst : LinearOrder.{u_2} \u03b9] [inst_1 : Fintype.{u_2} \u03b9]\n  (O : ArithCoh.SheafCech.OpenSys.{u_1, u_2} X \u03b9)\n  [CategoryTheory.EnoughInjectives.{u_1, u_1 + 1} (ArithCoh.CechRes.Sh.{u_1} X)],\n  LE.le.{u_1} (ArithCoh.SheafCech.OpenSys.O.{u_1, u_2} O EmptyCollection.emptyCollection.{u_2})\n      (\u2a06 i, ArithCoh.SheafCech.OpenSys.O.{u_1, u_2} O (Singleton.singleton.{u_2, u_2} i)) \u2192\n    \u2200 (p : Nat),\n      CategoryTheory.Epi.{u_1, u_1 + 1}\n        (ArithCoh.ExtRes.\u03c0.{u_1, u_1 + 1} (ArithCoh.CechRes.K.{u_1, u_2} O) (ArithCoh.CechRes.dK.{u_1, u_2} O)\n          (ArithCoh.CechRes.dK_dK.{u_1, u_2} O) p)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "declaration": "ArithCoh.CechRes.idx0",
+      "full_type": "@ArithCoh.CechRes.idx0.{u_1} : {\u03b9 : Type u_1} \u2192 ArithCoh.CechRes.Idx.{u_1} \u03b9 0",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "declaration": "ArithCoh.CechRes.idx0_unique",
+      "full_type": "@ArithCoh.CechRes.idx0_unique.{u_1} : \u2200 {\u03b9 : Type u_1} (I : ArithCoh.CechRes.Idx.{u_1} \u03b9 0),\n  Eq.{u_1 + 1} I ArithCoh.CechRes.idx0.{u_1}",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "declaration": "ArithCoh.CechRes.k0Iso",
+      "full_type": "@ArithCoh.CechRes.k0Iso.{u_1,\n    u_2} : {X : TopCat.{u_1}} \u2192\n  {\u03b9 : Type u_2} \u2192\n    [inst : LinearOrder.{u_2} \u03b9] \u2192\n      [inst_1 : Fintype.{u_2} \u03b9] \u2192\n        (O : ArithCoh.SheafCech.OpenSys.{u_1, u_2} X \u03b9) \u2192\n          CategoryTheory.Iso.{u_1, u_1 + 1}\n            (ArithCoh.CechRes.fy.{u_1}\n              (ArithCoh.SheafCech.OpenSys.O.{u_1, u_2} O EmptyCollection.emptyCollection.{u_2}))\n            (ArithCoh.CechRes.K.{u_1, u_2} O 0)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "declaration": "ArithCoh.ExtRes.\u03b4",
+      "full_type": "@ArithCoh.ExtRes.\u03b4.{u_1, u_2,\n    u_3} : {C : Type u_3} \u2192\n  [inst : CategoryTheory.Category.{u_2, u_3} C] \u2192\n    [inst_1 : CategoryTheory.Abelian.{u_2, u_3} C] \u2192\n      (K : Nat \u2192 C) \u2192\n        (d : (p : Nat) \u2192 Quiver.Hom.{u_2, u_3} (K (HAdd.hAdd.{0, 0, 0} p 1)) (K p)) \u2192\n          (dd :\n              \u2200 (p : Nat),\n                Eq.{u_2 + 1} (CategoryTheory.CategoryStruct.comp.{u_2, u_3} (d (HAdd.hAdd.{0, 0, 0} p 1)) (d p)) 0) \u2192\n            [inst_2 : CategoryTheory.HasExt.{u_1, u_2, u_3} C] \u2192\n              (\u2200 (p : Nat), CategoryTheory.Epi.{u_2, u_3} (ArithCoh.ExtRes.\u03c0.{u_2, u_3} K d dd p)) \u2192\n                (p : Nat) \u2192\n                  CategoryTheory.Abelian.Ext.{u_1, u_2, u_3} (ArithCoh.ExtRes.Z.{u_2, u_3} K d dd p)\n                    (ArithCoh.ExtRes.Z.{u_2, u_3} K d dd (HAdd.hAdd.{0, 0, 0} p 1)) 1",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "declaration": "ArithCoh.ExtRes.E",
+      "full_type": "@ArithCoh.ExtRes.E.{u_1, u_2,\n    u_3} : {C : Type u_3} \u2192\n  [inst : CategoryTheory.Category.{u_2, u_3} C] \u2192\n    [inst_1 : CategoryTheory.Abelian.{u_2, u_3} C] \u2192\n      (K : Nat \u2192 C) \u2192\n        (d : (p : Nat) \u2192 Quiver.Hom.{u_2, u_3} (K (HAdd.hAdd.{0, 0, 0} p 1)) (K p)) \u2192\n          (dd :\n              \u2200 (p : Nat),\n                Eq.{u_2 + 1} (CategoryTheory.CategoryStruct.comp.{u_2, u_3} (d (HAdd.hAdd.{0, 0, 0} p 1)) (d p)) 0) \u2192\n            [inst_2 : CategoryTheory.HasExt.{u_1, u_2, u_3} C] \u2192\n              (\u2200 (p : Nat), CategoryTheory.Epi.{u_2, u_3} (ArithCoh.ExtRes.\u03c0.{u_2, u_3} K d dd p)) \u2192\n                (q : Nat) \u2192 CategoryTheory.Abelian.Ext.{u_1, u_2, u_3} (K 0) (ArithCoh.ExtRes.Z.{u_2, u_3} K d dd q) q",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "declaration": "ArithCoh.ExtRes.\u03a6",
+      "full_type": "@ArithCoh.ExtRes.\u03a6.{u_1, u_2,\n    u_3} : {C : Type u_3} \u2192\n  [inst : CategoryTheory.Category.{u_2, u_3} C] \u2192\n    [inst_1 : CategoryTheory.Abelian.{u_2, u_3} C] \u2192\n      (K : Nat \u2192 C) \u2192\n        (d : (p : Nat) \u2192 Quiver.Hom.{u_2, u_3} (K (HAdd.hAdd.{0, 0, 0} p 1)) (K p)) \u2192\n          (dd :\n              \u2200 (p : Nat),\n                Eq.{u_2 + 1} (CategoryTheory.CategoryStruct.comp.{u_2, u_3} (d (HAdd.hAdd.{0, 0, 0} p 1)) (d p)) 0) \u2192\n            [inst_2 : CategoryTheory.HasExt.{u_1, u_2, u_3} C] \u2192\n              (\u2200 (p : Nat), CategoryTheory.Epi.{u_2, u_3} (ArithCoh.ExtRes.\u03c0.{u_2, u_3} K d dd p)) \u2192\n                {F : C} \u2192\n                  (q : Nat) \u2192\n                    Quiver.Hom.{u_2, u_3} (ArithCoh.ExtRes.Z.{u_2, u_3} K d dd q) F \u2192\n                      CategoryTheory.Abelian.Ext.{u_1, u_2, u_3} (K 0) F q",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "declaration": "ArithCoh.ExtRes.\u03a6_add",
+      "full_type": "@ArithCoh.ExtRes.\u03a6_add.{u_1, u_2,\n    u_3} : \u2200 {C : Type u_3} [inst : CategoryTheory.Category.{u_2, u_3} C] [inst_1 : CategoryTheory.Abelian.{u_2, u_3} C]\n  (K : Nat \u2192 C) (d : (p : Nat) \u2192 Quiver.Hom.{u_2, u_3} (K (HAdd.hAdd.{0, 0, 0} p 1)) (K p))\n  (dd : \u2200 (p : Nat), Eq.{u_2 + 1} (CategoryTheory.CategoryStruct.comp.{u_2, u_3} (d (HAdd.hAdd.{0, 0, 0} p 1)) (d p)) 0)\n  [inst_2 : CategoryTheory.HasExt.{u_1, u_2, u_3} C]\n  (hepi : \u2200 (p : Nat), CategoryTheory.Epi.{u_2, u_3} (ArithCoh.ExtRes.\u03c0.{u_2, u_3} K d dd p)) {F : C} (q : Nat)\n  (\u03c6 \u03c6' : Quiver.Hom.{u_2, u_3} (ArithCoh.ExtRes.Z.{u_2, u_3} K d dd q) F),\n  Eq.{u_1 + 1} (ArithCoh.ExtRes.\u03a6.{u_1, u_2, u_3} K d dd hepi q (HAdd.hAdd.{u_2, u_2, u_2} \u03c6 \u03c6'))\n    (HAdd.hAdd.{u_1, u_1, u_1} (ArithCoh.ExtRes.\u03a6.{u_1, u_2, u_3} K d dd hepi q \u03c6)\n      (ArithCoh.ExtRes.\u03a6.{u_1, u_2, u_3} K d dd hepi q \u03c6'))",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "declaration": "ArithCoh.ExtRes.\u03a6_comp",
+      "full_type": "@ArithCoh.ExtRes.\u03a6_comp.{u_1, u_2,\n    u_3} : \u2200 {C : Type u_3} [inst : CategoryTheory.Category.{u_2, u_3} C] [inst_1 : CategoryTheory.Abelian.{u_2, u_3} C]\n  (K : Nat \u2192 C) (d : (p : Nat) \u2192 Quiver.Hom.{u_2, u_3} (K (HAdd.hAdd.{0, 0, 0} p 1)) (K p))\n  (dd : \u2200 (p : Nat), Eq.{u_2 + 1} (CategoryTheory.CategoryStruct.comp.{u_2, u_3} (d (HAdd.hAdd.{0, 0, 0} p 1)) (d p)) 0)\n  [inst_2 : CategoryTheory.HasExt.{u_1, u_2, u_3} C]\n  (hepi : \u2200 (p : Nat), CategoryTheory.Epi.{u_2, u_3} (ArithCoh.ExtRes.\u03c0.{u_2, u_3} K d dd p)) {F : C} (q : Nat)\n  (\u03c6 : Quiver.Hom.{u_2, u_3} (ArithCoh.ExtRes.Z.{u_2, u_3} K d dd q) F) {G : C} (f : Quiver.Hom.{u_2, u_3} F G),\n  Eq.{u_1 + 1} (ArithCoh.ExtRes.\u03a6.{u_1, u_2, u_3} K d dd hepi q (CategoryTheory.CategoryStruct.comp.{u_2, u_3} \u03c6 f))\n    (CategoryTheory.Abelian.Ext.comp.{u_1, u_2, u_3} (ArithCoh.ExtRes.\u03a6.{u_1, u_2, u_3} K d dd hepi q \u03c6)\n      (CategoryTheory.Abelian.Ext.mk\u2080.{u_1, u_2, u_3} f) (add_zero.{0} q))",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "declaration": "ArithCoh.ExtRes.\u03a6_succ",
+      "full_type": "@ArithCoh.ExtRes.\u03a6_succ.{u_1, u_2,\n    u_3} : \u2200 {C : Type u_3} [inst : CategoryTheory.Category.{u_2, u_3} C] [inst_1 : CategoryTheory.Abelian.{u_2, u_3} C]\n  (K : Nat \u2192 C) (d : (p : Nat) \u2192 Quiver.Hom.{u_2, u_3} (K (HAdd.hAdd.{0, 0, 0} p 1)) (K p))\n  (dd : \u2200 (p : Nat), Eq.{u_2 + 1} (CategoryTheory.CategoryStruct.comp.{u_2, u_3} (d (HAdd.hAdd.{0, 0, 0} p 1)) (d p)) 0)\n  [inst_2 : CategoryTheory.HasExt.{u_1, u_2, u_3} C]\n  (hepi : \u2200 (p : Nat), CategoryTheory.Epi.{u_2, u_3} (ArithCoh.ExtRes.\u03c0.{u_2, u_3} K d dd p)) {F : C} (m : Nat)\n  (\u03c6 : Quiver.Hom.{u_2, u_3} (ArithCoh.ExtRes.Z.{u_2, u_3} K d dd (HAdd.hAdd.{0, 0, 0} m 1)) F),\n  Eq.{u_1 + 1} (ArithCoh.ExtRes.\u03a6.{u_1, u_2, u_3} K d dd hepi (HAdd.hAdd.{0, 0, 0} m 1) \u03c6)\n    (CategoryTheory.Abelian.Ext.comp.{u_1, u_2, u_3} (ArithCoh.ExtRes.E.{u_1, u_2, u_3} K d dd hepi m)\n      (CategoryTheory.Abelian.Ext.comp.{u_1, u_2, u_3} (ArithCoh.ExtRes.\u03b4.{u_1, u_2, u_3} K d dd hepi m)\n        (CategoryTheory.Abelian.Ext.mk\u2080.{u_1, u_2, u_3} \u03c6) (add_zero.{0} 1))\n      rfl.{1})",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "declaration": "ArithCoh.ExtRes.lift",
+      "full_type": "@ArithCoh.ExtRes.lift.{u_1,\n    u_2} : {C : Type u_2} \u2192\n  [inst : CategoryTheory.Category.{u_1, u_2} C] \u2192\n    [inst_1 : CategoryTheory.Abelian.{u_1, u_2} C] \u2192\n      (K : Nat \u2192 C) \u2192\n        (d : (p : Nat) \u2192 Quiver.Hom.{u_1, u_2} (K (HAdd.hAdd.{0, 0, 0} p 1)) (K p)) \u2192\n          (dd :\n              \u2200 (p : Nat),\n                Eq.{u_1 + 1} (CategoryTheory.CategoryStruct.comp.{u_1, u_2} (d (HAdd.hAdd.{0, 0, 0} p 1)) (d p)) 0) \u2192\n            (\u2200 (p : Nat), CategoryTheory.Epi.{u_1, u_2} (ArithCoh.ExtRes.\u03c0.{u_1, u_2} K d dd p)) \u2192\n              {F : C} \u2192\n                (m : Nat) \u2192\n                  (c : Quiver.Hom.{u_1, u_2} (K (HAdd.hAdd.{0, 0, 0} m 1)) F) \u2192\n                    Eq.{u_1 + 1}\n                        (CategoryTheory.CategoryStruct.comp.{u_1, u_2} (ArithCoh.ExtRes.\u03b9.{u_1, u_2} K d dd m) c) 0 \u2192\n                      Quiver.Hom.{u_1, u_2} (ArithCoh.ExtRes.Z.{u_1, u_2} K d dd m) F",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "declaration": "ArithCoh.ExtRes.\u03c0_lift",
+      "full_type": "@ArithCoh.ExtRes.\u03c0_lift.{u_1,\n    u_2} : \u2200 {C : Type u_2} [inst : CategoryTheory.Category.{u_1, u_2} C] [inst_1 : CategoryTheory.Abelian.{u_1, u_2} C]\n  (K : Nat \u2192 C) (d : (p : Nat) \u2192 Quiver.Hom.{u_1, u_2} (K (HAdd.hAdd.{0, 0, 0} p 1)) (K p))\n  (dd : \u2200 (p : Nat), Eq.{u_1 + 1} (CategoryTheory.CategoryStruct.comp.{u_1, u_2} (d (HAdd.hAdd.{0, 0, 0} p 1)) (d p)) 0)\n  (hepi : \u2200 (p : Nat), CategoryTheory.Epi.{u_1, u_2} (ArithCoh.ExtRes.\u03c0.{u_1, u_2} K d dd p)) {F : C} (m : Nat)\n  (c : Quiver.Hom.{u_1, u_2} (K (HAdd.hAdd.{0, 0, 0} m 1)) F)\n  (hc : Eq.{u_1 + 1} (CategoryTheory.CategoryStruct.comp.{u_1, u_2} (ArithCoh.ExtRes.\u03b9.{u_1, u_2} K d dd m) c) 0),\n  Eq.{u_1 + 1}\n    (CategoryTheory.CategoryStruct.comp.{u_1, u_2} (ArithCoh.ExtRes.\u03c0.{u_1, u_2} K d dd m)\n      (ArithCoh.ExtRes.lift.{u_1, u_2} K d dd hepi m c hc))\n    c",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "declaration": "ArithCoh.ExtRes.\u03b9_comp_eq_zero",
+      "full_type": "@ArithCoh.ExtRes.\u03b9_comp_eq_zero.{u_1,\n    u_2} : \u2200 {C : Type u_2} [inst : CategoryTheory.Category.{u_1, u_2} C] [inst_1 : CategoryTheory.Abelian.{u_1, u_2} C]\n  (K : Nat \u2192 C) (d : (p : Nat) \u2192 Quiver.Hom.{u_1, u_2} (K (HAdd.hAdd.{0, 0, 0} p 1)) (K p))\n  (dd :\n    \u2200 (p : Nat), Eq.{u_1 + 1} (CategoryTheory.CategoryStruct.comp.{u_1, u_2} (d (HAdd.hAdd.{0, 0, 0} p 1)) (d p)) 0),\n  (\u2200 (p : Nat), CategoryTheory.Epi.{u_1, u_2} (ArithCoh.ExtRes.\u03c0.{u_1, u_2} K d dd p)) \u2192\n    \u2200 {F : C} (m : Nat) (c : Quiver.Hom.{u_1, u_2} (K (HAdd.hAdd.{0, 0, 0} m 2)) F),\n      Eq.{u_1 + 1} (CategoryTheory.CategoryStruct.comp.{u_1, u_2} (d (HAdd.hAdd.{0, 0, 0} m 2)) c) 0 \u2192\n        Eq.{u_1 + 1}\n          (CategoryTheory.CategoryStruct.comp.{u_1, u_2} (ArithCoh.ExtRes.\u03b9.{u_1, u_2} K d dd (HAdd.hAdd.{0, 0, 0} m 1))\n            c)\n          0",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "declaration": "ArithCoh.ExtRes.extMap",
+      "full_type": "@ArithCoh.ExtRes.extMap.{u_1, u_2,\n    u_3} : {C : Type u_3} \u2192\n  [inst : CategoryTheory.Category.{u_2, u_3} C] \u2192\n    [inst_1 : CategoryTheory.Abelian.{u_2, u_3} C] \u2192\n      (K : Nat \u2192 C) \u2192\n        (d : (p : Nat) \u2192 Quiver.Hom.{u_2, u_3} (K (HAdd.hAdd.{0, 0, 0} p 1)) (K p)) \u2192\n          (dd :\n              \u2200 (p : Nat),\n                Eq.{u_2 + 1} (CategoryTheory.CategoryStruct.comp.{u_2, u_3} (d (HAdd.hAdd.{0, 0, 0} p 1)) (d p)) 0) \u2192\n            [inst_2 : CategoryTheory.HasExt.{u_1, u_2, u_3} C] \u2192\n              (\u2200 (p : Nat), CategoryTheory.Epi.{u_2, u_3} (ArithCoh.ExtRes.\u03c0.{u_2, u_3} K d dd p)) \u2192\n                {F : C} \u2192\n                  (m : Nat) \u2192\n                    (c : Quiver.Hom.{u_2, u_3} (K (HAdd.hAdd.{0, 0, 0} m 2)) F) \u2192\n                      Eq.{u_2 + 1} (CategoryTheory.CategoryStruct.comp.{u_2, u_3} (d (HAdd.hAdd.{0, 0, 0} m 2)) c) 0 \u2192\n                        CategoryTheory.Abelian.Ext.{u_1, u_2, u_3} (K 0) F (HAdd.hAdd.{0, 0, 0} m 1)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "declaration": "ArithCoh.ExtRes.lift_unique",
+      "full_type": "@ArithCoh.ExtRes.lift_unique.{u_1,\n    u_2} : \u2200 {C : Type u_2} [inst : CategoryTheory.Category.{u_1, u_2} C] [inst_1 : CategoryTheory.Abelian.{u_1, u_2} C]\n  (K : Nat \u2192 C) (d : (p : Nat) \u2192 Quiver.Hom.{u_1, u_2} (K (HAdd.hAdd.{0, 0, 0} p 1)) (K p))\n  (dd : \u2200 (p : Nat), Eq.{u_1 + 1} (CategoryTheory.CategoryStruct.comp.{u_1, u_2} (d (HAdd.hAdd.{0, 0, 0} p 1)) (d p)) 0)\n  (hepi : \u2200 (p : Nat), CategoryTheory.Epi.{u_1, u_2} (ArithCoh.ExtRes.\u03c0.{u_1, u_2} K d dd p)) {F : C} (m : Nat)\n  (c : Quiver.Hom.{u_1, u_2} (K (HAdd.hAdd.{0, 0, 0} m 1)) F)\n  (hc : Eq.{u_1 + 1} (CategoryTheory.CategoryStruct.comp.{u_1, u_2} (ArithCoh.ExtRes.\u03b9.{u_1, u_2} K d dd m) c) 0)\n  (\u03c6 : Quiver.Hom.{u_1, u_2} (ArithCoh.ExtRes.Z.{u_1, u_2} K d dd m) F),\n  Eq.{u_1 + 1} (CategoryTheory.CategoryStruct.comp.{u_1, u_2} (ArithCoh.ExtRes.\u03c0.{u_1, u_2} K d dd m) \u03c6) c \u2192\n    Eq.{u_1 + 1} (ArithCoh.ExtRes.lift.{u_1, u_2} K d dd hepi m c hc) \u03c6",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "declaration": "ArithCoh.ExtRes.extMap_add",
+      "full_type": "@ArithCoh.ExtRes.extMap_add.{u_1, u_2,\n    u_3} : \u2200 {C : Type u_3} [inst : CategoryTheory.Category.{u_2, u_3} C] [inst_1 : CategoryTheory.Abelian.{u_2, u_3} C]\n  (K : Nat \u2192 C) (d : (p : Nat) \u2192 Quiver.Hom.{u_2, u_3} (K (HAdd.hAdd.{0, 0, 0} p 1)) (K p))\n  (dd : \u2200 (p : Nat), Eq.{u_2 + 1} (CategoryTheory.CategoryStruct.comp.{u_2, u_3} (d (HAdd.hAdd.{0, 0, 0} p 1)) (d p)) 0)\n  [inst_2 : CategoryTheory.HasExt.{u_1, u_2, u_3} C]\n  (hepi : \u2200 (p : Nat), CategoryTheory.Epi.{u_2, u_3} (ArithCoh.ExtRes.\u03c0.{u_2, u_3} K d dd p)) {F : C} (m : Nat)\n  (c c' : Quiver.Hom.{u_2, u_3} (K (HAdd.hAdd.{0, 0, 0} m 2)) F)\n  (hc : Eq.{u_2 + 1} (CategoryTheory.CategoryStruct.comp.{u_2, u_3} (d (HAdd.hAdd.{0, 0, 0} m 2)) c) 0)\n  (hc' : Eq.{u_2 + 1} (CategoryTheory.CategoryStruct.comp.{u_2, u_3} (d (HAdd.hAdd.{0, 0, 0} m 2)) c') 0),\n  Eq.{u_1 + 1}\n    (ArithCoh.ExtRes.extMap.{u_1, u_2, u_3} K d dd hepi m (HAdd.hAdd.{u_2, u_2, u_2} c c')\n      (ArithCoh.ExtRes.extMap_add._proof_1.{u_2, u_3} K d m c c' hc hc'))\n    (HAdd.hAdd.{u_1, u_1, u_1} (ArithCoh.ExtRes.extMap.{u_1, u_2, u_3} K d dd hepi m c hc)\n      (ArithCoh.ExtRes.extMap.{u_1, u_2, u_3} K d dd hepi m c' hc'))",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "declaration": "ArithCoh.ExtRes.extMap_comp",
+      "full_type": "@ArithCoh.ExtRes.extMap_comp.{u_1, u_2,\n    u_3} : \u2200 {C : Type u_3} [inst : CategoryTheory.Category.{u_2, u_3} C] [inst_1 : CategoryTheory.Abelian.{u_2, u_3} C]\n  (K : Nat \u2192 C) (d : (p : Nat) \u2192 Quiver.Hom.{u_2, u_3} (K (HAdd.hAdd.{0, 0, 0} p 1)) (K p))\n  (dd : \u2200 (p : Nat), Eq.{u_2 + 1} (CategoryTheory.CategoryStruct.comp.{u_2, u_3} (d (HAdd.hAdd.{0, 0, 0} p 1)) (d p)) 0)\n  [inst_2 : CategoryTheory.HasExt.{u_1, u_2, u_3} C]\n  (hepi : \u2200 (p : Nat), CategoryTheory.Epi.{u_2, u_3} (ArithCoh.ExtRes.\u03c0.{u_2, u_3} K d dd p)) {F : C} (m : Nat)\n  (c : Quiver.Hom.{u_2, u_3} (K (HAdd.hAdd.{0, 0, 0} m 2)) F)\n  (hc : Eq.{u_2 + 1} (CategoryTheory.CategoryStruct.comp.{u_2, u_3} (d (HAdd.hAdd.{0, 0, 0} m 2)) c) 0) {G : C}\n  (f : Quiver.Hom.{u_2, u_3} F G),\n  Eq.{u_1 + 1}\n    (ArithCoh.ExtRes.extMap.{u_1, u_2, u_3} K d dd hepi m (CategoryTheory.CategoryStruct.comp.{u_2, u_3} c f)\n      (ArithCoh.ExtRes.extMap_comp._proof_1.{u_2, u_3} K d m c hc f))\n    (CategoryTheory.Abelian.Ext.comp.{u_1, u_2, u_3} (ArithCoh.ExtRes.extMap.{u_1, u_2, u_3} K d dd hepi m c hc)\n      (CategoryTheory.Abelian.Ext.mk\u2080.{u_1, u_2, u_3} f) (add_zero.{0} (HAdd.hAdd.{0, 0, 0} m 1)))",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "declaration": "ArithCoh.CechRes.dK_comp_eq_zero",
+      "full_type": "@ArithCoh.CechRes.dK_comp_eq_zero.{u_1,\n    u_2} : \u2200 {X : TopCat.{u_1}} {\u03b9 : Type u_2} [inst : LinearOrder.{u_2} \u03b9] [inst_1 : Fintype.{u_2} \u03b9]\n  (O : ArithCoh.SheafCech.OpenSys.{u_1, u_2} X \u03b9) {F : ArithCoh.CechRes.Sh.{u_1} X} (m : Nat)\n  (g : Quiver.Hom.{u_1, u_1 + 1} (ArithCoh.CechRes.K.{u_1, u_2} O (HAdd.hAdd.{0, 0, 0} m 2)) F),\n  Eq.{max (u_1 + 1) (u_2 + 1)}\n      ((ArithCoh.CechSys.System.d.{u_2, u_1, 0} (ArithCoh.SheafCech.sys.{u_1, u_2} F O))\n        (ArithCoh.CechRes.toCoch.{u_1, u_2} O (HAdd.hAdd.{0, 0, 0} m 2) g))\n      0 \u2192\n    Eq.{u_1 + 1}\n      (CategoryTheory.CategoryStruct.comp.{u_1, u_1 + 1} (ArithCoh.CechRes.dK.{u_1, u_2} O (HAdd.hAdd.{0, 0, 0} m 2)) g)\n      0",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "declaration": "ArithCoh.CechRes.cechClassHom",
+      "full_type": "@ArithCoh.CechRes.cechClassHom.{u_1,\n    u_2} : {X : TopCat.{u_1}} \u2192\n  {\u03b9 : Type u_2} \u2192\n    [inst : LinearOrder.{u_2} \u03b9] \u2192\n      [inst_1 : Fintype.{u_2} \u03b9] \u2192\n        (O : ArithCoh.SheafCech.OpenSys.{u_1, u_2} X \u03b9) \u2192\n          [CategoryTheory.EnoughInjectives.{u_1, u_1 + 1} (ArithCoh.CechRes.Sh.{u_1} X)] \u2192\n            [inst_3 : CategoryTheory.HasExt.{u_1, u_1, u_1 + 1} (ArithCoh.CechRes.Sh.{u_1} X)] \u2192\n              LE.le.{u_1} (ArithCoh.SheafCech.OpenSys.O.{u_1, u_2} O EmptyCollection.emptyCollection.{u_2})\n                  (\u2a06 i, ArithCoh.SheafCech.OpenSys.O.{u_1, u_2} O (Singleton.singleton.{u_2, u_2} i)) \u2192\n                {F : ArithCoh.CechRes.Sh.{u_1} X} \u2192\n                  (m : Nat) \u2192\n                    (g : Quiver.Hom.{u_1, u_1 + 1} (ArithCoh.CechRes.K.{u_1, u_2} O (HAdd.hAdd.{0, 0, 0} m 2)) F) \u2192\n                      Eq.{u_1 + 1}\n                          (CategoryTheory.CategoryStruct.comp.{u_1, u_1 + 1}\n                            (ArithCoh.CechRes.dK.{u_1, u_2} O (HAdd.hAdd.{0, 0, 0} m 2)) g)\n                          0 \u2192\n                        \u2191(CategoryTheory.Sheaf.H'.{u_1, u_1, u_1} F (HAdd.hAdd.{0, 0, 0} m 1)\n                            (ArithCoh.SheafCech.OpenSys.O.{u_1, u_2} O EmptyCollection.emptyCollection.{u_2}))",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "declaration": "ArithCoh.CechRes.cechClass",
+      "full_type": "@ArithCoh.CechRes.cechClass.{u_1,\n    u_2} : {X : TopCat.{u_1}} \u2192\n  {\u03b9 : Type u_2} \u2192\n    [inst : LinearOrder.{u_2} \u03b9] \u2192\n      [Fintype.{u_2} \u03b9] \u2192\n        (O : ArithCoh.SheafCech.OpenSys.{u_1, u_2} X \u03b9) \u2192\n          [CategoryTheory.EnoughInjectives.{u_1, u_1 + 1} (ArithCoh.CechRes.Sh.{u_1} X)] \u2192\n            [inst_3 : CategoryTheory.HasExt.{u_1, u_1, u_1 + 1} (ArithCoh.CechRes.Sh.{u_1} X)] \u2192\n              LE.le.{u_1} (ArithCoh.SheafCech.OpenSys.O.{u_1, u_2} O EmptyCollection.emptyCollection.{u_2})\n                  (\u2a06 i, ArithCoh.SheafCech.OpenSys.O.{u_1, u_2} O (Singleton.singleton.{u_2, u_2} i)) \u2192\n                {F : ArithCoh.CechRes.Sh.{u_1} X} \u2192\n                  (m : Nat) \u2192\n                    (c : ArithCoh.CechSys.System.Cochain.{u_2, u_1, 0} (ArithCoh.SheafCech.sys.{u_1, u_2} F O)) \u2192\n                      ArithCoh.CechSys.System.Conc.{u_2, u_1, 0} (ArithCoh.SheafCech.sys.{u_1, u_2} F O)\n                          (HAdd.hAdd.{0, 0, 0} m 2) c \u2192\n                        Eq.{max (u_1 + 1) (u_2 + 1)}\n                            ((ArithCoh.CechSys.System.d.{u_2, u_1, 0} (ArithCoh.SheafCech.sys.{u_1, u_2} F O)) c) 0 \u2192\n                          \u2191(CategoryTheory.Sheaf.H'.{u_1, u_1, u_1} F (HAdd.hAdd.{0, 0, 0} m 1)\n                              (ArithCoh.SheafCech.OpenSys.O.{u_1, u_2} O EmptyCollection.emptyCollection.{u_2}))",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "declaration": "ArithCoh.CechRes.cechClass_toCoch",
+      "full_type": "@ArithCoh.CechRes.cechClass_toCoch.{u_1,\n    u_2} : \u2200 {X : TopCat.{u_1}} {\u03b9 : Type u_2} [inst : LinearOrder.{u_2} \u03b9] [inst_1 : Fintype.{u_2} \u03b9]\n  (O : ArithCoh.SheafCech.OpenSys.{u_1, u_2} X \u03b9)\n  [inst_2 : CategoryTheory.EnoughInjectives.{u_1, u_1 + 1} (ArithCoh.CechRes.Sh.{u_1} X)]\n  [inst_3 : CategoryTheory.HasExt.{u_1, u_1, u_1 + 1} (ArithCoh.CechRes.Sh.{u_1} X)]\n  (hcov :\n    LE.le.{u_1} (ArithCoh.SheafCech.OpenSys.O.{u_1, u_2} O EmptyCollection.emptyCollection.{u_2})\n      (\u2a06 i, ArithCoh.SheafCech.OpenSys.O.{u_1, u_2} O (Singleton.singleton.{u_2, u_2} i)))\n  {F : ArithCoh.CechRes.Sh.{u_1} X} (m : Nat)\n  (g : Quiver.Hom.{u_1, u_1 + 1} (ArithCoh.CechRes.K.{u_1, u_2} O (HAdd.hAdd.{0, 0, 0} m 2)) F)\n  (hc :\n    ArithCoh.CechSys.System.Conc.{u_2, u_1, 0} (ArithCoh.SheafCech.sys.{u_1, u_2} F O) (HAdd.hAdd.{0, 0, 0} m 2)\n      (ArithCoh.CechRes.toCoch.{u_1, u_2} O (HAdd.hAdd.{0, 0, 0} m 2) g))\n  (hdc :\n    Eq.{max (u_1 + 1) (u_2 + 1)}\n      ((ArithCoh.CechSys.System.d.{u_2, u_1, 0} (ArithCoh.SheafCech.sys.{u_1, u_2} F O))\n        (ArithCoh.CechRes.toCoch.{u_1, u_2} O (HAdd.hAdd.{0, 0, 0} m 2) g))\n      0),\n  Eq.{u_1 + 1}\n    (ArithCoh.CechRes.cechClass.{u_1, u_2} O hcov m (ArithCoh.CechRes.toCoch.{u_1, u_2} O (HAdd.hAdd.{0, 0, 0} m 2) g)\n      hc hdc)\n    (ArithCoh.CechRes.cechClassHom.{u_1, u_2} O hcov m g (ArithCoh.CechRes.dK_comp_eq_zero.{u_1, u_2} O m g hdc))",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "declaration": "ArithCoh.ExtRes.shift_bijective",
+      "full_type": "@ArithCoh.ExtRes.shift_bijective.{u_1, u_2,\n    u_3} : \u2200 {C : Type u_3} [inst : CategoryTheory.Category.{u_2, u_3} C] [inst_1 : CategoryTheory.Abelian.{u_2, u_3} C]\n  (K : Nat \u2192 C) (d : (p : Nat) \u2192 Quiver.Hom.{u_2, u_3} (K (HAdd.hAdd.{0, 0, 0} p 1)) (K p))\n  (dd : \u2200 (p : Nat), Eq.{u_2 + 1} (CategoryTheory.CategoryStruct.comp.{u_2, u_3} (d (HAdd.hAdd.{0, 0, 0} p 1)) (d p)) 0)\n  [inst_2 : CategoryTheory.HasExt.{u_1, u_2, u_3} C]\n  (hepi : \u2200 (p : Nat), CategoryTheory.Epi.{u_2, u_3} (ArithCoh.ExtRes.\u03c0.{u_2, u_3} K d dd p)) {F : C},\n  (\u2200 (p j : Nat),\n      LT.lt.{0} 0 j \u2192\n        \u2200 (x : CategoryTheory.Abelian.Ext.{u_1, u_2, u_3} (K (HAdd.hAdd.{0, 0, 0} p 1)) F j), Eq.{u_1 + 1} x 0) \u2192\n    \u2200 (p j n : Nat),\n      LT.lt.{0} 0 j \u2192\n        \u2200 (h : Eq.{1} (HAdd.hAdd.{0, 0, 0} 1 j) n),\n          Function.Bijective.{u_1 + 1, u_1 + 1} fun x =>\n            CategoryTheory.Abelian.Ext.comp.{u_1, u_2, u_3} (ArithCoh.ExtRes.\u03b4.{u_1, u_2, u_3} K d dd hepi p) x h",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "declaration": "ArithCoh.ExtRes.E_comp_bijective",
+      "full_type": "@ArithCoh.ExtRes.E_comp_bijective.{u_1, u_2,\n    u_3} : \u2200 {C : Type u_3} [inst : CategoryTheory.Category.{u_2, u_3} C] [inst_1 : CategoryTheory.Abelian.{u_2, u_3} C]\n  (K : Nat \u2192 C) (d : (p : Nat) \u2192 Quiver.Hom.{u_2, u_3} (K (HAdd.hAdd.{0, 0, 0} p 1)) (K p))\n  (dd : \u2200 (p : Nat), Eq.{u_2 + 1} (CategoryTheory.CategoryStruct.comp.{u_2, u_3} (d (HAdd.hAdd.{0, 0, 0} p 1)) (d p)) 0)\n  [inst_2 : CategoryTheory.HasExt.{u_1, u_2, u_3} C]\n  (hepi : \u2200 (p : Nat), CategoryTheory.Epi.{u_2, u_3} (ArithCoh.ExtRes.\u03c0.{u_2, u_3} K d dd p)) {F : C},\n  (\u2200 (p j : Nat),\n      LT.lt.{0} 0 j \u2192\n        \u2200 (x : CategoryTheory.Abelian.Ext.{u_1, u_2, u_3} (K (HAdd.hAdd.{0, 0, 0} p 1)) F j), Eq.{u_1 + 1} x 0) \u2192\n    \u2200 (m j n : Nat),\n      LT.lt.{0} 0 j \u2192\n        \u2200 (h : Eq.{1} (HAdd.hAdd.{0, 0, 0} m j) n),\n          Function.Bijective.{u_1 + 1, u_1 + 1} fun x =>\n            CategoryTheory.Abelian.Ext.comp.{u_1, u_2, u_3} (ArithCoh.ExtRes.E.{u_1, u_2, u_3} K d dd hepi m) x h",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "declaration": "ArithCoh.ExtRes.extMap_surjective",
+      "full_type": "@ArithCoh.ExtRes.extMap_surjective.{u_1, u_2,\n    u_3} : \u2200 {C : Type u_3} [inst : CategoryTheory.Category.{u_2, u_3} C] [inst_1 : CategoryTheory.Abelian.{u_2, u_3} C]\n  (K : Nat \u2192 C) (d : (p : Nat) \u2192 Quiver.Hom.{u_2, u_3} (K (HAdd.hAdd.{0, 0, 0} p 1)) (K p))\n  (dd : \u2200 (p : Nat), Eq.{u_2 + 1} (CategoryTheory.CategoryStruct.comp.{u_2, u_3} (d (HAdd.hAdd.{0, 0, 0} p 1)) (d p)) 0)\n  [inst_2 : CategoryTheory.HasExt.{u_1, u_2, u_3} C]\n  (hepi : \u2200 (p : Nat), CategoryTheory.Epi.{u_2, u_3} (ArithCoh.ExtRes.\u03c0.{u_2, u_3} K d dd p)) {F : C},\n  (\u2200 (p j : Nat),\n      LT.lt.{0} 0 j \u2192\n        \u2200 (x : CategoryTheory.Abelian.Ext.{u_1, u_2, u_3} (K (HAdd.hAdd.{0, 0, 0} p 1)) F j), Eq.{u_1 + 1} x 0) \u2192\n    \u2200 (m : Nat) (x : CategoryTheory.Abelian.Ext.{u_1, u_2, u_3} (K 0) F (HAdd.hAdd.{0, 0, 0} m 1)),\n      \u2203 c,\n        \u2203 (hc : Eq.{u_2 + 1} (CategoryTheory.CategoryStruct.comp.{u_2, u_3} (d (HAdd.hAdd.{0, 0, 0} m 2)) c) 0),\n          Eq.{u_1 + 1} (ArithCoh.ExtRes.extMap.{u_1, u_2, u_3} K d dd hepi m c hc) x",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "declaration": "ArithCoh.ExtRes.extMap_eq_zero_iff",
+      "full_type": "@ArithCoh.ExtRes.extMap_eq_zero_iff.{u_1, u_2,\n    u_3} : \u2200 {C : Type u_3} [inst : CategoryTheory.Category.{u_2, u_3} C] [inst_1 : CategoryTheory.Abelian.{u_2, u_3} C]\n  (K : Nat \u2192 C) (d : (p : Nat) \u2192 Quiver.Hom.{u_2, u_3} (K (HAdd.hAdd.{0, 0, 0} p 1)) (K p))\n  (dd : \u2200 (p : Nat), Eq.{u_2 + 1} (CategoryTheory.CategoryStruct.comp.{u_2, u_3} (d (HAdd.hAdd.{0, 0, 0} p 1)) (d p)) 0)\n  [inst_2 : CategoryTheory.HasExt.{u_1, u_2, u_3} C]\n  (hepi : \u2200 (p : Nat), CategoryTheory.Epi.{u_2, u_3} (ArithCoh.ExtRes.\u03c0.{u_2, u_3} K d dd p)) {F : C},\n  (\u2200 (p j : Nat),\n      LT.lt.{0} 0 j \u2192\n        \u2200 (x : CategoryTheory.Abelian.Ext.{u_1, u_2, u_3} (K (HAdd.hAdd.{0, 0, 0} p 1)) F j), Eq.{u_1 + 1} x 0) \u2192\n    \u2200 (m : Nat) (c : Quiver.Hom.{u_2, u_3} (K (HAdd.hAdd.{0, 0, 0} m 2)) F)\n      (hc : Eq.{u_2 + 1} (CategoryTheory.CategoryStruct.comp.{u_2, u_3} (d (HAdd.hAdd.{0, 0, 0} m 2)) c) 0),\n      Iff (Eq.{u_1 + 1} (ArithCoh.ExtRes.extMap.{u_1, u_2, u_3} K d dd hepi m c hc) 0)\n        (\u2203 \u03c8, Eq.{u_2 + 1} c (CategoryTheory.CategoryStruct.comp.{u_2, u_3} (d (HAdd.hAdd.{0, 0, 0} m 1)) \u03c8))",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "declaration": "ArithCoh.CechRes.mk\u2080_k0_comp_bijective",
+      "full_type": "@ArithCoh.CechRes.mk\u2080_k0_comp_bijective.{u_1,\n    u_2} : \u2200 {X : TopCat.{u_1}} {\u03b9 : Type u_2} [inst : LinearOrder.{u_2} \u03b9] [inst_1 : Fintype.{u_2} \u03b9]\n  (O : ArithCoh.SheafCech.OpenSys.{u_1, u_2} X \u03b9)\n  [inst_2 : CategoryTheory.HasExt.{u_1, u_1, u_1 + 1} (ArithCoh.CechRes.Sh.{u_1} X)] {F : ArithCoh.CechRes.Sh.{u_1} X}\n  (n : Nat),\n  Function.Bijective.{u_1 + 1, u_1 + 1} fun x =>\n    CategoryTheory.Abelian.Ext.comp.{u_1, u_1, u_1 + 1}\n      (CategoryTheory.Abelian.Ext.mk\u2080.{u_1, u_1, u_1 + 1}\n        (CategoryTheory.Iso.hom.{u_1, u_1 + 1} (ArithCoh.CechRes.k0Iso.{u_1, u_2} O)))\n      x (zero_add.{0} n)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "declaration": "ArithCoh.CechRes.ext_K_eq_zero",
+      "full_type": "@ArithCoh.CechRes.ext_K_eq_zero.{u_1,\n    u_2} : \u2200 {X : TopCat.{u_1}} {\u03b9 : Type u_2} [inst : LinearOrder.{u_2} \u03b9] [inst_1 : Fintype.{u_2} \u03b9]\n  (O : ArithCoh.SheafCech.OpenSys.{u_1, u_2} X \u03b9)\n  [inst_2 : CategoryTheory.HasExt.{u_1, u_1, u_1 + 1} (ArithCoh.CechRes.Sh.{u_1} X)] {F : ArithCoh.CechRes.Sh.{u_1} X},\n  (\u2200 (I : Finset.{u_2} \u03b9),\n      Finset.Nonempty.{u_2} I \u2192\n        \u2200 (j : Nat),\n          LT.lt.{0} 0 j \u2192\n            Subsingleton.{u_1 + 1}\n              \u2191(CategoryTheory.Sheaf.H'.{u_1, u_1, u_1} F j (ArithCoh.SheafCech.OpenSys.O.{u_1, u_2} O I))) \u2192\n    \u2200 (p j : Nat),\n      LT.lt.{0} 0 j \u2192\n        \u2200\n          (x :\n            CategoryTheory.Abelian.Ext.{u_1, u_1, u_1 + 1} (ArithCoh.CechRes.K.{u_1, u_2} O (HAdd.hAdd.{0, 0, 0} p 1)) F\n              j),\n          Eq.{u_1 + 1} x 0",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "declaration": "ArithCoh.CechRes.cechClass_surjective",
+      "full_type": "@ArithCoh.CechRes.cechClass_surjective.{u_1,\n    u_2} : \u2200 {X : TopCat.{u_1}} {\u03b9 : Type u_2} [inst : LinearOrder.{u_2} \u03b9] [inst_1 : Fintype.{u_2} \u03b9]\n  {O : ArithCoh.SheafCech.OpenSys.{u_1, u_2} X \u03b9}\n  [inst_2 : CategoryTheory.EnoughInjectives.{u_1, u_1 + 1} (ArithCoh.CechRes.Sh.{u_1} X)]\n  [inst_3 : CategoryTheory.HasExt.{u_1, u_1, u_1 + 1} (ArithCoh.CechRes.Sh.{u_1} X)]\n  {hcov :\n    LE.le.{u_1} (ArithCoh.SheafCech.OpenSys.O.{u_1, u_2} O EmptyCollection.emptyCollection.{u_2})\n      (\u2a06 i, ArithCoh.SheafCech.OpenSys.O.{u_1, u_2} O (Singleton.singleton.{u_2, u_2} i))}\n  {F : ArithCoh.CechRes.Sh.{u_1} X},\n  (\u2200 (I : Finset.{u_2} \u03b9),\n      Finset.Nonempty.{u_2} I \u2192\n        \u2200 (j : Nat),\n          LT.lt.{0} 0 j \u2192\n            Subsingleton.{u_1 + 1}\n              \u2191(CategoryTheory.Sheaf.H'.{u_1, u_1, u_1} F j (ArithCoh.SheafCech.OpenSys.O.{u_1, u_2} O I))) \u2192\n    \u2200 (m : Nat)\n      (x :\n        \u2191(CategoryTheory.Sheaf.H'.{u_1, u_1, u_1} F (HAdd.hAdd.{0, 0, 0} m 1)\n            (ArithCoh.SheafCech.OpenSys.O.{u_1, u_2} O EmptyCollection.emptyCollection.{u_2}))),\n      \u2203 c,\n        \u2203 (hc :\n          ArithCoh.CechSys.System.Conc.{u_2, u_1, 0} (ArithCoh.SheafCech.sys.{u_1, u_2} F O) (HAdd.hAdd.{0, 0, 0} m 2)\n            c)\n          (hdc :\n          Eq.{max (u_1 + 1) (u_2 + 1)}\n            ((ArithCoh.CechSys.System.d.{u_2, u_1, 0} (ArithCoh.SheafCech.sys.{u_1, u_2} F O)) c) 0),\n          Eq.{u_1 + 1} (ArithCoh.CechRes.cechClass.{u_1, u_2} O hcov m c hc hdc) x",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "declaration": "ArithCoh.CechRes.cechClass_eq_zero_iff",
+      "full_type": "@ArithCoh.CechRes.cechClass_eq_zero_iff.{u_1,\n    u_2} : \u2200 {X : TopCat.{u_1}} {\u03b9 : Type u_2} [inst : LinearOrder.{u_2} \u03b9] [inst_1 : Fintype.{u_2} \u03b9]\n  {O : ArithCoh.SheafCech.OpenSys.{u_1, u_2} X \u03b9}\n  [inst_2 : CategoryTheory.EnoughInjectives.{u_1, u_1 + 1} (ArithCoh.CechRes.Sh.{u_1} X)]\n  [inst_3 : CategoryTheory.HasExt.{u_1, u_1, u_1 + 1} (ArithCoh.CechRes.Sh.{u_1} X)]\n  {hcov :\n    LE.le.{u_1} (ArithCoh.SheafCech.OpenSys.O.{u_1, u_2} O EmptyCollection.emptyCollection.{u_2})\n      (\u2a06 i, ArithCoh.SheafCech.OpenSys.O.{u_1, u_2} O (Singleton.singleton.{u_2, u_2} i))}\n  {F : ArithCoh.CechRes.Sh.{u_1} X},\n  (\u2200 (I : Finset.{u_2} \u03b9),\n      Finset.Nonempty.{u_2} I \u2192\n        \u2200 (j : Nat),\n          LT.lt.{0} 0 j \u2192\n            Subsingleton.{u_1 + 1}\n              \u2191(CategoryTheory.Sheaf.H'.{u_1, u_1, u_1} F j (ArithCoh.SheafCech.OpenSys.O.{u_1, u_2} O I))) \u2192\n    \u2200 (m : Nat) (c : ArithCoh.CechSys.System.Cochain.{u_2, u_1, 0} (ArithCoh.SheafCech.sys.{u_1, u_2} F O))\n      (hc :\n        ArithCoh.CechSys.System.Conc.{u_2, u_1, 0} (ArithCoh.SheafCech.sys.{u_1, u_2} F O) (HAdd.hAdd.{0, 0, 0} m 2) c)\n      (hdc :\n        Eq.{max (u_1 + 1) (u_2 + 1)}\n          ((ArithCoh.CechSys.System.d.{u_2, u_1, 0} (ArithCoh.SheafCech.sys.{u_1, u_2} F O)) c) 0),\n      Iff (Eq.{u_1 + 1} (ArithCoh.CechRes.cechClass.{u_1, u_2} O hcov m c hc hdc) 0)\n        (\u2203 b,\n          And\n            (ArithCoh.CechSys.System.Conc.{u_2, u_1, 0} (ArithCoh.SheafCech.sys.{u_1, u_2} F O)\n              (HAdd.hAdd.{0, 0, 0} m 1) b)\n            (Eq.{max (u_1 + 1) (u_2 + 1)}\n              ((ArithCoh.CechSys.System.d.{u_2, u_1, 0} (ArithCoh.SheafCech.sys.{u_1, u_2} F O)) b) c))",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "declaration": "ArithCoh.ProjectiveFiniteness.projectiveCechClass",
+      "full_type": "@ArithCoh.ProjectiveFiniteness.projectiveCechClass : {R : Type} \u2192\n  [inst : CommRing.{0} R] \u2192\n    {N : Nat} \u2192\n      (F : AlgebraicGeometry.Scheme.Modules.{0} (ArithCoh.Projective.space R N)) \u2192\n        (m : Nat) \u2192\n          (c :\n              ArithCoh.CechSys.System.Cochain.{0, 0, 0}\n                (ArithCoh.SheafCech.sys.{0, 0} (ArithCoh.Curves.modAb.{0} F) (ArithCoh.PNCoh.pnSys R N))) \u2192\n            ArithCoh.CechSys.System.Conc.{0, 0, 0}\n                (ArithCoh.SheafCech.sys.{0, 0} (ArithCoh.Curves.modAb.{0} F) (ArithCoh.PNCoh.pnSys R N))\n                (HAdd.hAdd.{0, 0, 0} m 2) c \u2192\n              Eq.{1}\n                  ((ArithCoh.CechSys.System.d.{0, 0, 0}\n                      (ArithCoh.SheafCech.sys.{0, 0} (ArithCoh.Curves.modAb.{0} F) (ArithCoh.PNCoh.pnSys R N)))\n                    c)\n                  0 \u2192\n                \u2191(CategoryTheory.Sheaf.H'.{0, 0, 0} (ArithCoh.Curves.modAb.{0} F) (HAdd.hAdd.{0, 0, 0} m 1) Top.top.{0})",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "declaration": "ArithCoh.ProjectiveFiniteness.projective_cechClass_surjective",
+      "full_type": "@ArithCoh.ProjectiveFiniteness.projective_cechClass_surjective : \u2200 {R : Type} [inst : CommRing.{0} R] {N : Nat}\n  (F : AlgebraicGeometry.Scheme.Modules.{0} (ArithCoh.Projective.space R N))\n  [SheafOfModules.IsQuasicoherent.{0, 0, 0} F] (m : Nat)\n  (x : \u2191(CategoryTheory.Sheaf.H'.{0, 0, 0} (ArithCoh.Curves.modAb.{0} F) (HAdd.hAdd.{0, 0, 0} m 1) Top.top.{0})),\n  \u2203 c,\n    \u2203 (hc :\n      ArithCoh.CechSys.System.Conc.{0, 0, 0}\n        (ArithCoh.SheafCech.sys.{0, 0} (ArithCoh.Curves.modAb.{0} F) (ArithCoh.PNCoh.pnSys R N))\n        (HAdd.hAdd.{0, 0, 0} m 2) c)\n      (hdc :\n      Eq.{1}\n        ((ArithCoh.CechSys.System.d.{0, 0, 0}\n            (ArithCoh.SheafCech.sys.{0, 0} (ArithCoh.Curves.modAb.{0} F) (ArithCoh.PNCoh.pnSys R N)))\n          c)\n        0),\n      Eq.{1} (ArithCoh.ProjectiveFiniteness.projectiveCechClass F m c hc hdc) x",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "declaration": "ArithCoh.ProjectiveFiniteness.projective_cechClass_eq_zero_iff",
+      "full_type": "@ArithCoh.ProjectiveFiniteness.projective_cechClass_eq_zero_iff : \u2200 {R : Type} [inst : CommRing.{0} R] {N : Nat}\n  (F : AlgebraicGeometry.Scheme.Modules.{0} (ArithCoh.Projective.space R N))\n  [SheafOfModules.IsQuasicoherent.{0, 0, 0} F] (m : Nat)\n  (c :\n    ArithCoh.CechSys.System.Cochain.{0, 0, 0}\n      (ArithCoh.SheafCech.sys.{0, 0} (ArithCoh.Curves.modAb.{0} F) (ArithCoh.PNCoh.pnSys R N)))\n  (hc :\n    ArithCoh.CechSys.System.Conc.{0, 0, 0}\n      (ArithCoh.SheafCech.sys.{0, 0} (ArithCoh.Curves.modAb.{0} F) (ArithCoh.PNCoh.pnSys R N)) (HAdd.hAdd.{0, 0, 0} m 2)\n      c)\n  (hdc :\n    Eq.{1}\n      ((ArithCoh.CechSys.System.d.{0, 0, 0}\n          (ArithCoh.SheafCech.sys.{0, 0} (ArithCoh.Curves.modAb.{0} F) (ArithCoh.PNCoh.pnSys R N)))\n        c)\n      0),\n  Iff (Eq.{1} (ArithCoh.ProjectiveFiniteness.projectiveCechClass F m c hc hdc) 0)\n    (\u2203 b,\n      And\n        (ArithCoh.CechSys.System.Conc.{0, 0, 0}\n          (ArithCoh.SheafCech.sys.{0, 0} (ArithCoh.Curves.modAb.{0} F) (ArithCoh.PNCoh.pnSys R N))\n          (HAdd.hAdd.{0, 0, 0} m 1) b)\n        (Eq.{1}\n          ((ArithCoh.CechSys.System.d.{0, 0, 0}\n              (ArithCoh.SheafCech.sys.{0, 0} (ArithCoh.Curves.modAb.{0} F) (ArithCoh.PNCoh.pnSys R N)))\n            b)\n          c))",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "declaration": "ArithCoh.ProjectiveFiniteness.projective_Hsucc_subsingleton_of_exactAt",
+      "full_type": "@ArithCoh.ProjectiveFiniteness.projective_Hsucc_subsingleton_of_exactAt : \u2200 {R : Type} [inst : CommRing.{0} R] {N : Nat}\n  (F : AlgebraicGeometry.Scheme.Modules.{0} (ArithCoh.Projective.space R N))\n  [SheafOfModules.IsQuasicoherent.{0, 0, 0} F] (m : Nat),\n  ArithCoh.CechSys.System.ExactAt.{0, 0, 0}\n      (ArithCoh.SheafCech.sys.{0, 0} (ArithCoh.Curves.modAb.{0} F) (ArithCoh.PNCoh.pnSys R N))\n      (HAdd.hAdd.{0, 0, 0} m 1) \u2192\n    Subsingleton.{1}\n      \u2191(CategoryTheory.Sheaf.H'.{0, 0, 0} (ArithCoh.Curves.modAb.{0} F) (HAdd.hAdd.{0, 0, 0} m 1) Top.top.{0})",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "declaration": "ArithCoh.ProjectiveFiniteness.projective_cochain_eq_zero_of_gt_card",
+      "full_type": "@ArithCoh.ProjectiveFiniteness.projective_cochain_eq_zero_of_gt_card : \u2200 {R : Type} [inst : CommRing.{0} R] {N : Nat}\n  (F : AlgebraicGeometry.Scheme.Modules.{0} (ArithCoh.Projective.space R N)) {p : Nat},\n  LT.lt.{0} (HAdd.hAdd.{0, 0, 0} N 1) p \u2192\n    \u2200\n      (c :\n        ArithCoh.CechSys.System.Cochain.{0, 0, 0}\n          (ArithCoh.SheafCech.sys.{0, 0} (ArithCoh.Curves.modAb.{0} F) (ArithCoh.PNCoh.pnSys R N))),\n      ArithCoh.CechSys.System.Conc.{0, 0, 0}\n          (ArithCoh.SheafCech.sys.{0, 0} (ArithCoh.Curves.modAb.{0} F) (ArithCoh.PNCoh.pnSys R N)) p c \u2192\n        Eq.{1} c 0",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "declaration": "ArithCoh.ProjectiveFiniteness.projective_cech_exactAt_gt_dim",
+      "full_type": "@ArithCoh.ProjectiveFiniteness.projective_cech_exactAt_gt_dim : \u2200 {R : Type} [inst : CommRing.{0} R] {N : Nat}\n  (F : AlgebraicGeometry.Scheme.Modules.{0} (ArithCoh.Projective.space R N)) {q : Nat},\n  LT.lt.{0} N q \u2192\n    ArithCoh.CechSys.System.ExactAt.{0, 0, 0}\n      (ArithCoh.SheafCech.sys.{0, 0} (ArithCoh.Curves.modAb.{0} F) (ArithCoh.PNCoh.pnSys R N)) q",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "declaration": "ArithCoh.ProjectiveFiniteness.projective_Hq_subsingleton_gt_dim",
+      "full_type": "@ArithCoh.ProjectiveFiniteness.projective_Hq_subsingleton_gt_dim : \u2200 {R : Type} [inst : CommRing.{0} R] {N : Nat}\n  (F : AlgebraicGeometry.Scheme.Modules.{0} (ArithCoh.Projective.space R N))\n  [SheafOfModules.IsQuasicoherent.{0, 0, 0} F] {q : Nat},\n  LT.lt.{0} N q \u2192 Subsingleton.{1} \u2191(CategoryTheory.Sheaf.H'.{0, 0, 0} (ArithCoh.Curves.modAb.{0} F) q Top.top.{0})",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "declaration": "ArithCoh.ProjectiveFiniteness.canonical_HR_subsingleton_gt_dim",
+      "full_type": "@ArithCoh.ProjectiveFiniteness.canonical_HR_subsingleton_gt_dim : \u2200 {R : Type} [inst : CommRing.{0} R] {N : Nat}\n  (F : AlgebraicGeometry.Scheme.Modules.{0} (ArithCoh.Projective.space R N))\n  [SheafOfModules.IsQuasicoherent.{0, 0, 0} F] {q : Nat},\n  LT.lt.{0} N q \u2192 Subsingleton.{1} (ArithCoh.Curves.HR.{0} (ArithCoh.PNCoh.pnBase R N) F q)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    }
+  ],
+  "artifact_facets": {
+    ".olean": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/source-only-variants/graph-point-slice01/official-projective-cache-restoration01/serial-project-audit-preparation04/run01/SevenDerivedComparisonDonorsAudit.olean",
+      "sha256": "81e3f15c30027e245c335c36009c3dd88c2d4f03f27f66e595b4ca495ad95304",
+      "bytes": 39792
+    }
+  },
+  "input_plan": {
+    "path": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/source-only-variants/graph-point-slice01/official-projective-cache-restoration01/serial-project-audit-preparation04/AUDIT_PLAN.json",
+    "sha256": "5e14553c0e947b475db1105f1277e679eb95945c1591e133d95f9f18dd0079ff",
+    "bytes": 198313
+  },
+  "driver": {
+    "path": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/source-only-variants/graph-point-slice01/official-projective-cache-restoration01/serial-project-audit-preparation04/run_audit_once.py",
+    "sha256": "bd730a6b2bd46b05adeb39b8f5f08d4df1bcd597594004e1543fa551d890b0cf",
+    "bytes": 5213
+  },
+  "validation_passed": true,
+  "failure": null,
+  "no_canonical_source_artifact_or_manifest_changed": true
+}

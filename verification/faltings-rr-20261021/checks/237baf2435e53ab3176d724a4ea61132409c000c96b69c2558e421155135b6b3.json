@@ -1,0 +1,53 @@
+{
+  "module": "FaltingsRROriginalQuotientOpaqueFactorWitnessCheck",
+  "source_sha256": "237baf2435e53ab3176d724a4ea61132409c000c96b69c2558e421155135b6b3",
+  "publication_path": "verification/faltings-rr-20261021/isolated/237baf2435e5/FaltingsRROriginalQuotientOpaqueFactorWitnessCheck.lean",
+  "source_bytes": 3349,
+  "source_bytes_reverified": true,
+  "whole_file_success": {
+    "exit_code": 0,
+    "source_hash_key_in_receipt": "source_sha256",
+    "receipt_job_pointer": "/",
+    "original_receipt_sha256": "01fa957a8adb724c7907cbfcd5bc794d3165d23428fc0bd72235986a5085f324",
+    "original_log_sha256": "56412c16b55d5f4ae51448a6a73dba83c104e65698b66a3c700e5e32fc5fb8a6",
+    "portable_log": "verification/faltings-rr-20261021/logs/56412c16b55d5f4ae51448a6a73dba83c104e65698b66a3c700e5e32fc5fb8a6.log",
+    "portable_log_sha256": "56412c16b55d5f4ae51448a6a73dba83c104e65698b66a3c700e5e32fc5fb8a6",
+    "compiler_source_argument": "FaltingsRROriginalQuotientOpaqueFactorWitnessCheck.lean"
+  },
+  "audit_status": "actual_named_endpoint_audits_standard_only",
+  "printed_axiom_audits": [
+    {
+      "declaration": "_private.FaltingsRROriginalQuotientOpaqueFactorWitnessCheck.0.ArithCoh.Faltings.RiemannRochConstruction.originalModulesNatTrans_three_app",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "line": 3
+    },
+    {
+      "declaration": "_private.FaltingsRROriginalQuotientOpaqueFactorWitnessCheck.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticSupportFactorWitness",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "line": 12
+    }
+  ],
+  "own_source_endpoint_audit_count": 2,
+  "provenance_notes": [],
+  "scope": "complete isolated source unit, checked against accepted import owners",
+  "limited_conclusion": null,
+  "composition_status": "isolated_exact_checked_source_not_integrated",
+  "isolation_reason": "Depends on an isolated or conflicting checked module owner: FaltingsRROriginalQuotientDefinitions",
+  "imports": [
+    "FaltingsRROriginalQuotientDefinitions",
+    "FaltingsRiemannRochBaseChange",
+    "RequestProject.DRR.Divisor.RelativeCartierCore",
+    "RequestProject.DRR.Divisor.SupportedQuotientH1",
+    "RequestProject.ClosedImmersion.PushforwardSectionsCore",
+    "RequestProject.Archimedean.OriginalPullbackUnitNaturality"
+  ],
+  "joint_final_RR_checked": false
+}

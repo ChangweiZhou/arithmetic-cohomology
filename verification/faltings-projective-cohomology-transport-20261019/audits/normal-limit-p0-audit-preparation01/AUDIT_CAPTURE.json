@@ -1,0 +1,206 @@
+{
+  "status": "NORMAL_LIMIT_P0_FULL_TYPE_STANDARD_AXIOM_AUDIT_PASSED_PENDING_REVIEW",
+  "source": {
+    "path": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/source-only-variants/graph-point-slice01/official-projective-cache-restoration01/normal-limit-p0-audit-preparation01/NormalLimitP0TwistAudit.lean",
+    "sha256": "5d084ac16cf6136dfa0dc63234720c654d9c8a92fb6a6461cdc62c4838670883",
+    "bytes": 2056
+  },
+  "terminal": {
+    "path": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/source-only-variants/graph-point-slice01/official-projective-cache-restoration01/normal-limit-p0-audit-preparation01/run01/TERMINAL_RECEIPT.json",
+    "sha256": "0e35e564a1001985ba8c84e73fed4955469cd2c41a5ef66535249a6b3912296e",
+    "bytes": 1555
+  },
+  "log": {
+    "path": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/source-only-variants/graph-point-slice01/official-projective-cache-restoration01/normal-limit-p0-audit-preparation01/run01/audit.log",
+    "sha256": "9b420c9f768c2525d49ab3b35aff9ff0e6677a55866107657670d87d0d52ecb0",
+    "bytes": 6127
+  },
+  "reports": [
+    {
+      "declaration": "p0HasSheafify",
+      "full_type": "p0HasSheafify : \u2200 (X : AlgebraicGeometry.Scheme.{0}),\n  CategoryTheory.HasSheafify.{0, 0, 0, 1} (Opens.grothendieckTopology.{0} \u21a5X) AddCommGrpCat.{0}",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "declaration": "p0HasWeakSheafify",
+      "full_type": "p0HasWeakSheafify : \u2200 (X : AlgebraicGeometry.Scheme.{0}),\n  CategoryTheory.HasWeakSheafify.{0, 0, 0, 1} (Opens.grothendieckTopology.{0} \u21a5X) AddCommGrpCat.{0}",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "declaration": "p0AbGrothendieck",
+      "full_type": "p0AbGrothendieck : CategoryTheory.IsGrothendieckAbelian.{0, 0, 1} AddCommGrpCat.{0}",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "declaration": "p0HasExt",
+      "full_type": "p0HasExt : \u2200 (X : AlgebraicGeometry.Scheme.{0}),\n  CategoryTheory.HasExt.{0, 0, 1}\n    (CategoryTheory.Sheaf.{0, 0, 0, 1} (Opens.grothendieckTopology.{0} \u21a5X) AddCommGrpCat.{0})",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "declaration": "ArithCoh.ProjectiveFiniteness.p0_standardOpen_eq_top",
+      "full_type": "ArithCoh.ProjectiveFiniteness.p0_standardOpen_eq_top : \u2200 (R : Type) [inst : CommRing.{0} R],\n  Eq.{1} (ArithCoh.Projective.standardOpen R 0 0) Top.top.{0}",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "declaration": "ArithCoh.ProjectiveFiniteness.p0_stdInter_eq_top",
+      "full_type": "ArithCoh.ProjectiveFiniteness.p0_stdInter_eq_top : \u2200 (R : Type) [inst : CommRing.{0} R],\n  Eq.{1} (ArithCoh.PNCoh.stdInter R 0 (Singleton.singleton.{0, 0} 0)) Top.top.{0}",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "declaration": "ArithCoh.ProjectiveFiniteness.p0Exponent",
+      "full_type": "ArithCoh.ProjectiveFiniteness.p0Exponent : Int \u2192 Fin 1 \u2192 Int",
+      "axioms": [],
+      "standard_only": true
+    },
+    {
+      "declaration": "ArithCoh.ProjectiveFiniteness.p0LaurentPiece",
+      "full_type": "ArithCoh.ProjectiveFiniteness.p0LaurentPiece : (R : Type) \u2192\n  [inst : CommRing.{0} R] \u2192 Int \u2192 Submodule.{0, 0} R (ArithCoh.Laurent.L.{0, 0} (Fin 1) R)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "declaration": "ArithCoh.ProjectiveFiniteness.p0_admissible_iff",
+      "full_type": "ArithCoh.ProjectiveFiniteness.p0_admissible_iff : \u2200 (R : Type) [inst : CommRing.{0} R] (n : Int)\n  (p : ArithCoh.Laurent.L.{0, 0} (Fin 1) R),\n  Iff (ArithCoh.Laurent.Adm.{0, 0} n (Singleton.singleton.{0, 0} 0) p)\n    (Membership.mem.{0, 0} (ArithCoh.ProjectiveFiniteness.p0LaurentPiece R n) p)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "declaration": "ArithCoh.ProjectiveFiniteness.p0SectionLaurent",
+      "full_type": "ArithCoh.ProjectiveFiniteness.p0SectionLaurent : (R : Type) \u2192\n  [inst : CommRing.{0} R] \u2192\n    (n : Int) \u2192\n      AddMonoidHom.{0, 0}\n        (\u2191(CategoryTheory.Functor.obj.{0, 0, 0, 1}\n            (AlgebraicGeometry.Scheme.Modules.presheaf.{0} (ArithCoh.Projective.PNTwist R 0 n))\n            (Opposite.op.{1} Top.top.{0})))\n        (ArithCoh.Laurent.L.{0, 0} (Fin 1) R)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "declaration": "ArithCoh.ProjectiveFiniteness.p0SectionLaurent_injective",
+      "full_type": "ArithCoh.ProjectiveFiniteness.p0SectionLaurent_injective : \u2200 (R : Type) [inst : CommRing.{0} R] (n : Int),\n  Function.Injective.{1, 1} \u21d1(ArithCoh.ProjectiveFiniteness.p0SectionLaurent R n)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "declaration": "ArithCoh.ProjectiveFiniteness.p0SectionLaurent_range",
+      "full_type": "ArithCoh.ProjectiveFiniteness.p0SectionLaurent_range : \u2200 (R : Type) [inst : CommRing.{0} R] (n : Int)\n  (p : ArithCoh.Laurent.L.{0, 0} (Fin 1) R),\n  Iff (\u2203 s, Eq.{1} ((ArithCoh.ProjectiveFiniteness.p0SectionLaurent R n) s) p)\n    (Membership.mem.{0, 0} (ArithCoh.ProjectiveFiniteness.p0LaurentPiece R n) p)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "declaration": "ArithCoh.ProjectiveFiniteness.p0SectionLaurent_smul",
+      "full_type": "ArithCoh.ProjectiveFiniteness.p0SectionLaurent_smul : \u2200 (R : Type) [inst : CommRing.{0} R] (n : Int) (r : R)\n  (s :\n    \u2191(CategoryTheory.Functor.obj.{0, 0, 0, 1}\n        (AlgebraicGeometry.Scheme.Modules.presheaf.{0} (ArithCoh.Projective.PNTwist R 0 n))\n        (Opposite.op.{1} Top.top.{0}))),\n  Eq.{1}\n    ((ArithCoh.ProjectiveFiniteness.p0SectionLaurent R n)\n      ((CategoryTheory.ConcreteCategory.hom.{0, 0, 1, 0}\n          (CategoryTheory.NatTrans.app.{0, 0, 0, 1}\n            (CategoryTheory.Sheaf.Hom.val.{0, 0, 0, 1}\n              (ArithCoh.Curves.baseAct.{0} (ArithCoh.PNCoh.pnBase R 0) (ArithCoh.Projective.PNTwist R 0 n) r))\n            (Opposite.op.{1} Top.top.{0})))\n        s))\n    (HSMul.hSMul.{0, 0, 0} r ((ArithCoh.ProjectiveFiniteness.p0SectionLaurent R n) s))",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "declaration": "ArithCoh.ProjectiveFiniteness.p0SectionLaurentEquiv",
+      "full_type": "ArithCoh.ProjectiveFiniteness.p0SectionLaurentEquiv : (R : Type) \u2192\n  [inst : CommRing.{0} R] \u2192\n    (n : Int) \u2192\n      AddEquiv.{0, 0}\n        \u2191(CategoryTheory.Functor.obj.{0, 0, 0, 1}\n            (AlgebraicGeometry.Scheme.Modules.presheaf.{0} (ArithCoh.Projective.PNTwist R 0 n))\n            (Opposite.op.{1} Top.top.{0}))\n        \u21a5(ArithCoh.ProjectiveFiniteness.p0LaurentPiece R n)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "declaration": "ArithCoh.ProjectiveFiniteness.p0TwistH0LaurentAddEquiv",
+      "full_type": "ArithCoh.ProjectiveFiniteness.p0TwistH0LaurentAddEquiv : (R : Type) \u2192\n  [inst : CommRing.{0} R] \u2192\n    (n : Int) \u2192\n      AddEquiv.{0, 0}\n        \u2191(CategoryTheory.Sheaf.H'.{0, 0, 0} (ArithCoh.Curves.modAb.{0} (ArithCoh.Projective.PNTwist R 0 n)) 0\n            Top.top.{0})\n        \u21a5(ArithCoh.ProjectiveFiniteness.p0LaurentPiece R n)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "declaration": "ArithCoh.ProjectiveFiniteness.p0TwistH0LaurentEquiv",
+      "full_type": "ArithCoh.ProjectiveFiniteness.p0TwistH0LaurentEquiv : (R : Type) \u2192\n  [inst : CommRing.{0} R] \u2192\n    (n : Int) \u2192\n      LinearEquiv.{0, 0, 0, 0} (RingHom.id.{0} R)\n        (ArithCoh.Curves.HR.{0} (ArithCoh.PNCoh.pnBase R 0) (ArithCoh.Projective.PNTwist R 0 n) 0)\n        \u21a5(ArithCoh.ProjectiveFiniteness.p0LaurentPiece R n)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "declaration": "ArithCoh.ProjectiveFiniteness.pntwist_cohomology_finite",
+      "full_type": "ArithCoh.ProjectiveFiniteness.pntwist_cohomology_finite : \u2200 (R : Type) [inst : CommRing.{0} R] (N : Nat) (n : Int)\n  (q : Nat),\n  Module.Finite.{0, 0} R (ArithCoh.Curves.HR.{0} (ArithCoh.PNCoh.pnBase R N) (ArithCoh.Projective.PNTwist R N n) q)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    }
+  ],
+  "artifact_facets": {
+    ".olean": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/source-only-variants/graph-point-slice01/official-projective-cache-restoration01/normal-limit-p0-audit-preparation01/run01/NormalLimitP0TwistAudit.olean",
+      "sha256": "08bbc8ddd420e2eda7757e9383c8e2100c352aa0b53a91859a3e24dc00e5f13d",
+      "bytes": 38952
+    }
+  },
+  "input_plan": {
+    "path": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/source-only-variants/graph-point-slice01/official-projective-cache-restoration01/normal-limit-p0-audit-preparation01/AUDIT_PLAN.json",
+    "sha256": "dd76d07512138a967b19feceb4dc0de62c18bae4b30c1fbdf9e0bcb09a88118f",
+    "bytes": 240357
+  },
+  "driver": {
+    "path": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/source-only-variants/graph-point-slice01/official-projective-cache-restoration01/normal-limit-p0-audit-preparation01/run_audit_once.py",
+    "sha256": "5805109bf80591f1bf416359433a0ebc6c85a4032eca9d8004137fe956ad3912",
+    "bytes": 5205
+  },
+  "validation_passed": true,
+  "failure": null,
+  "no_canonical_source_artifact_or_manifest_changed": true
+}

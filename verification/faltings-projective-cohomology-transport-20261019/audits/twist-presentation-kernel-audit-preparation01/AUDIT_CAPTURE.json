@@ -1,0 +1,180 @@
+{
+  "status": "TWIST_PRESENTATION_KERNEL_FULL_TYPE_STANDARD_AXIOM_AUDIT_PASSED_PENDING_REVIEW",
+  "source": {
+    "path": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/source-only-variants/graph-point-slice01/official-projective-cache-restoration01/twist-presentation-kernel-audit-preparation01/TwistPresentationKernelDonorsAudit.lean",
+    "sha256": "8ecc7e314f332c528bd192811f4a2b98f53af9482e043d32017e1e5854ceb45f",
+    "bytes": 3418
+  },
+  "terminal": {
+    "path": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/source-only-variants/graph-point-slice01/official-projective-cache-restoration01/twist-presentation-kernel-audit-preparation01/run01/TERMINAL_RECEIPT.json",
+    "sha256": "2956c882e854b94db5f89c8e7e11f4507ba26e8f8930b51a4395435c095df113",
+    "bytes": 1638
+  },
+  "log": {
+    "path": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/source-only-variants/graph-point-slice01/official-projective-cache-restoration01/twist-presentation-kernel-audit-preparation01/run01/audit.log",
+    "sha256": "faffff25f4a66ed0daf291347a5f971d6b0cff4c3f1dbaefa819165416df8d81",
+    "bytes": 8350
+  },
+  "reports": [
+    {
+      "declaration": "ArithCoh.TwistGeneration.twistSumDesc_epi_of_span",
+      "full_type": "ArithCoh.TwistGeneration.twistSumDesc_epi_of_span : \u2200 (R : Type) [inst : CommRing.{0} R] (N : Nat) {A : Type}\n  (n : A \u2192 Int) {F : AlgebraicGeometry.Scheme.Modules.{0} (ArithCoh.Projective.space R N)}\n  [SheafOfModules.IsQuasicoherent.{0, 0, 0} F]\n  (f : (a : A) \u2192 Quiver.Hom.{0, 1} (ArithCoh.Projective.PNTwist R N (n a)) F),\n  (\u2200 (i : Fin (HAdd.hAdd.{0, 0, 0} N 1)),\n      Eq.{1}\n        (Submodule.span.{0, 0} (\u2191\u0393(ArithCoh.Projective.space R N, ArithCoh.Projective.standardOpen R N i))\n          (Set.range.{0, 1} fun a =>\n            (CategoryTheory.ConcreteCategory.hom.{0, 0, 1, 0}\n                (AlgebraicGeometry.Scheme.Modules.Hom.app.{0} (f a) (ArithCoh.Projective.standardOpen R N i)))\n              ((LinearEquiv.symm.{0, 0, 0, 0} (ArithCoh.Projective.twistChartSections R N (n a) i le_rfl.{0})) 1)))\n        Top.top.{0}) \u2192\n    CategoryTheory.Epi.{0, 1} (ArithCoh.TwistGeneration.twistSumDesc R N n f)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "declaration": "ArithCoh.TwistGeneration.exists_finite_common_twist_generators",
+      "full_type": "ArithCoh.TwistGeneration.exists_finite_common_twist_generators : \u2200 (R : Type) [inst : CommRing.{0} R] (N : Nat)\n  (F : AlgebraicGeometry.Scheme.Modules.{0} (ArithCoh.Projective.space R N))\n  [SheafOfModules.IsFinitePresentation.{0, 0, 0} F],\n  \u2203 m r \u03c6,\n    \u2200 (i : Fin (HAdd.hAdd.{0, 0, 0} N 1)),\n      Eq.{1}\n        (Submodule.span.{0, 0} (\u2191\u0393(ArithCoh.Projective.space R N, ArithCoh.Projective.standardOpen R N i))\n          (Set.range.{0, 1} fun a =>\n            (CategoryTheory.ConcreteCategory.hom.{0, 0, 1, 0}\n                (AlgebraicGeometry.Scheme.Modules.Hom.app.{0} (\u03c6 a) (ArithCoh.Projective.standardOpen R N i)))\n              ((LinearEquiv.symm.{0, 0, 0, 0}\n                  (ArithCoh.Projective.twistChartSections R N (Neg.neg.{0} \u2191m) i le_rfl.{0}))\n                1)))\n        Top.top.{0}",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "declaration": "ArithCoh.TwistGeneration.exists_finite_twist_epimorphism",
+      "full_type": "ArithCoh.TwistGeneration.exists_finite_twist_epimorphism : \u2200 (R : Type) [inst : CommRing.{0} R] (N : Nat)\n  (F : AlgebraicGeometry.Scheme.Modules.{0} (ArithCoh.Projective.space R N))\n  [SheafOfModules.IsFinitePresentation.{0, 0, 0} F], \u2203 m r f, CategoryTheory.Epi.{0, 1} f",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "declaration": "ArithCoh.TwistGeneration.FiniteTwistPresentation",
+      "full_type": "ArithCoh.TwistGeneration.FiniteTwistPresentation : (R : Type) \u2192\n  [inst : CommRing.{0} R] \u2192 (N : Nat) \u2192 AlgebraicGeometry.Scheme.Modules.{0} (ArithCoh.Projective.space R N) \u2192 Type",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "declaration": "ArithCoh.TwistGeneration.finiteTwistPresentation",
+      "full_type": "ArithCoh.TwistGeneration.finiteTwistPresentation : (R : Type) \u2192\n  [inst : CommRing.{0} R] \u2192\n    (N : Nat) \u2192\n      (F : AlgebraicGeometry.Scheme.Modules.{0} (ArithCoh.Projective.space R N)) \u2192\n        [SheafOfModules.IsFinitePresentation.{0, 0, 0} F] \u2192 ArithCoh.TwistGeneration.FiniteTwistPresentation R N F",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "declaration": "ArithCoh.TwistGeneration.FiniteTwistPresentation.mk",
+      "full_type": "@ArithCoh.TwistGeneration.FiniteTwistPresentation.mk : {R : Type} \u2192\n  [inst : CommRing.{0} R] \u2192\n    {N : Nat} \u2192\n      {F : AlgebraicGeometry.Scheme.Modules.{0} (ArithCoh.Projective.space R N)} \u2192\n        (degree rank : Nat) \u2192\n          (map : Quiver.Hom.{0, 1} (ArithCoh.TwistGeneration.twistSum R N fun x => Neg.neg.{0} \u2191degree) F) \u2192\n            CategoryTheory.Epi.{0, 1} map \u2192 ArithCoh.TwistGeneration.FiniteTwistPresentation R N F",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "declaration": "ArithCoh.TwistGeneration.FiniteTwistPresentation.degree",
+      "full_type": "@ArithCoh.TwistGeneration.FiniteTwistPresentation.degree : {R : Type} \u2192\n  [inst : CommRing.{0} R] \u2192\n    {N : Nat} \u2192\n      {F : AlgebraicGeometry.Scheme.Modules.{0} (ArithCoh.Projective.space R N)} \u2192\n        ArithCoh.TwistGeneration.FiniteTwistPresentation R N F \u2192 Nat",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "declaration": "ArithCoh.TwistGeneration.FiniteTwistPresentation.rank",
+      "full_type": "@ArithCoh.TwistGeneration.FiniteTwistPresentation.rank : {R : Type} \u2192\n  [inst : CommRing.{0} R] \u2192\n    {N : Nat} \u2192\n      {F : AlgebraicGeometry.Scheme.Modules.{0} (ArithCoh.Projective.space R N)} \u2192\n        ArithCoh.TwistGeneration.FiniteTwistPresentation R N F \u2192 Nat",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "declaration": "ArithCoh.TwistGeneration.FiniteTwistPresentation.map",
+      "full_type": "@ArithCoh.TwistGeneration.FiniteTwistPresentation.map : {R : Type} \u2192\n  [inst : CommRing.{0} R] \u2192\n    {N : Nat} \u2192\n      {F : AlgebraicGeometry.Scheme.Modules.{0} (ArithCoh.Projective.space R N)} \u2192\n        (self : ArithCoh.TwistGeneration.FiniteTwistPresentation R N F) \u2192\n          Quiver.Hom.{0, 1}\n            (ArithCoh.TwistGeneration.twistSum R N fun x =>\n              Neg.neg.{0} \u2191(ArithCoh.TwistGeneration.FiniteTwistPresentation.degree self))\n            F",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "declaration": "ArithCoh.TwistGeneration.FiniteTwistPresentation.epi",
+      "full_type": "@ArithCoh.TwistGeneration.FiniteTwistPresentation.epi : \u2200 {R : Type} [inst : CommRing.{0} R] {N : Nat}\n  {F : AlgebraicGeometry.Scheme.Modules.{0} (ArithCoh.Projective.space R N)}\n  (self : ArithCoh.TwistGeneration.FiniteTwistPresentation R N F),\n  CategoryTheory.Epi.{0, 1} (ArithCoh.TwistGeneration.FiniteTwistPresentation.map self)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "declaration": "ArithCoh.TwistGeneration.finiteAffineKernelPresentation",
+      "full_type": "@ArithCoh.TwistGeneration.finiteAffineKernelPresentation.{u_1} : {R : CommRingCat.{u_1}} \u2192\n  [IsNoetherianRing.{u_1} \u2191R] \u2192\n    {M N : AlgebraicGeometry.Scheme.Modules.{u_1} (AlgebraicGeometry.Spec.{u_1} R)} \u2192\n      [SheafOfModules.IsQuasicoherent.{u_1, u_1, u_1} M] \u2192\n        [SheafOfModules.IsQuasicoherent.{u_1, u_1, u_1} N] \u2192\n          [Module.Finite.{u_1, u_1} \u2191R\n                \u2191(CategoryTheory.Functor.obj.{u_1, u_1, u_1 + 1, u_1 + 1} AlgebraicGeometry.moduleSpec\u0393Functor.{u_1}\n                    M)] \u2192\n            (f : Quiver.Hom.{u_1, u_1 + 1} M N) \u2192\n              Subtype.{u_1 + 2} fun P => SheafOfModules.Presentation.IsFinite.{u_1, u_1, u_1} P",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "declaration": "ArithCoh.TwistGeneration.finiteKernelAffineOverPresentation",
+      "full_type": "@ArithCoh.TwistGeneration.finiteKernelAffineOverPresentation.{u_1} : {X : AlgebraicGeometry.Scheme.{u_1}} \u2192\n  [AlgebraicGeometry.IsLocallyNoetherian.{u_1} X] \u2192\n    {M N : AlgebraicGeometry.Scheme.Modules.{u_1} X} \u2192\n      [SheafOfModules.IsFinitePresentation.{u_1, u_1, u_1} M] \u2192\n        [SheafOfModules.IsQuasicoherent.{u_1, u_1, u_1} N] \u2192\n          (f : Quiver.Hom.{u_1, u_1 + 1} M N) \u2192\n            (U : AlgebraicGeometry.Scheme.Opens.{u_1} X) \u2192\n              AlgebraicGeometry.IsAffineOpen.{u_1} U \u2192\n                Subtype.{u_1 + 2} fun P => SheafOfModules.Presentation.IsFinite.{u_1, u_1, u_1} P",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "declaration": "ArithCoh.TwistGeneration.kernel_isFinitePresentation",
+      "full_type": "@ArithCoh.TwistGeneration.kernel_isFinitePresentation.{u_1} : \u2200 {X : AlgebraicGeometry.Scheme.{u_1}}\n  [AlgebraicGeometry.IsLocallyNoetherian.{u_1} X] {M N : AlgebraicGeometry.Scheme.Modules.{u_1} X}\n  [SheafOfModules.IsFinitePresentation.{u_1, u_1, u_1} M] [SheafOfModules.IsQuasicoherent.{u_1, u_1, u_1} N]\n  (f : Quiver.Hom.{u_1, u_1 + 1} M N),\n  SheafOfModules.IsFinitePresentation.{u_1, u_1, u_1} (CategoryTheory.Limits.kernel.{u_1, u_1 + 1} f)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "declaration": "TwistPresentationKernelAudit.presentationOverOfAffineRestrictionFinite",
+      "full_type": "@TwistPresentationKernelAudit.presentationOverOfAffineRestrictionFinite.{u_1} : \u2200 {X : AlgebraicGeometry.Scheme.{u_1}}\n  (M : AlgebraicGeometry.Scheme.Modules.{u_1} X) (U : AlgebraicGeometry.Scheme.Opens.{u_1} X)\n  (hU : AlgebraicGeometry.IsAffineOpen.{u_1} U)\n  (P :\n    SheafOfModules.Presentation.{u_1, u_1, u_1}\n      (AlgebraicGeometry.Scheme.Modules.restrict.{u_1} M (AlgebraicGeometry.IsAffineOpen.fromSpec.{u_1} hU)))\n  [SheafOfModules.Presentation.IsFinite.{u_1, u_1, u_1} P],\n  SheafOfModules.Presentation.IsFinite.{u_1, u_1, u_1}\n    (ArithCoh.TwistGeneration.presentationOverOfAffineRestriction.{u_1} M U hU P)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    }
+  ],
+  "artifact_facets": {
+    ".olean": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/source-only-variants/graph-point-slice01/official-projective-cache-restoration01/twist-presentation-kernel-audit-preparation01/run01/TwistPresentationKernelDonorsAudit.olean",
+      "sha256": "6154706af8fdaf4c6972b1e4f8be8642a994fc1cd8495b520792cf451f4f56e9",
+      "bytes": 102192
+    }
+  },
+  "input_plan": {
+    "path": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/source-only-variants/graph-point-slice01/official-projective-cache-restoration01/twist-presentation-kernel-audit-preparation01/AUDIT_PLAN.json",
+    "sha256": "e0fd478d7e9ebfcebf33d738b8f339c9dd9e1d0018d7b2786796da476b5dccbb",
+    "bytes": 152584
+  },
+  "driver": {
+    "path": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/source-only-variants/graph-point-slice01/official-projective-cache-restoration01/twist-presentation-kernel-audit-preparation01/run_audit_once.py",
+    "sha256": "de3fb52b9747b97b23dd4c3fa76da7694ec6fcd3146610ec169937d96fae218e",
+    "bytes": 5228
+  },
+  "validation_passed": true,
+  "failure": null,
+  "no_canonical_source_artifact_or_manifest_changed": true
+}

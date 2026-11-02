@@ -1,0 +1,50 @@
+{
+  "module": "FaltingsImageRowBaseChange",
+  "source_sha256": "f65f2a65fee38772d44b593e6ec6ef70ab6b76b8b78c435dc6452f0c921d493d",
+  "publication_path": "FaltingsImageRowBaseChange.lean",
+  "source_bytes": 8393,
+  "source_bytes_reverified": true,
+  "whole_file_success": {
+    "exit_code": 0,
+    "source_hash_key_in_receipt": "source_sha256",
+    "receipt_job_pointer": "/",
+    "original_receipt_sha256": "cf6a9f1094051f9a8b413047ad4802a30f27a182d2b037b699efded037fcf7df",
+    "original_log_sha256": "4a67c707ea4563cd285a29c499ecf3ab603844863374c010b838c45a53d954fc",
+    "portable_log": "verification/faltings-rr-20261021/logs/4a67c707ea4563cd285a29c499ecf3ab603844863374c010b838c45a53d954fc.log",
+    "portable_log_sha256": "4a67c707ea4563cd285a29c499ecf3ab603844863374c010b838c45a53d954fc",
+    "compiler_source_argument": "FaltingsImageRowBaseChange.lean"
+  },
+  "audit_status": "actual_named_endpoint_audits_standard_only",
+  "printed_axiom_audits": [
+    {
+      "declaration": "ArithCoh.Faltings.RiemannRochConstruction.imageDensity_rowExterior_baseChange",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "line": 9
+    },
+    {
+      "declaration": "ArithCoh.Faltings.RiemannRochConstruction.imageDensity_rowScalar_baseChange",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "line": 12
+    }
+  ],
+  "own_source_endpoint_audit_count": 2,
+  "provenance_notes": [],
+  "scope": null,
+  "limited_conclusion": null,
+  "composition_status": "original_module_path_source_compatible_no_joint_build",
+  "isolation_reason": null,
+  "imports": [
+    "FaltingsImageInsertionDensity",
+    "RequestProject.Archimedean.ComplexPointInsertion.ExteriorFiltration",
+    "Mathlib.LinearAlgebra.TensorProduct.Basis"
+  ],
+  "joint_final_RR_checked": false
+}

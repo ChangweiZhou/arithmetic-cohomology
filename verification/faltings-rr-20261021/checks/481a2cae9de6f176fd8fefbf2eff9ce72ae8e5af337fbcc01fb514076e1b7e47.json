@@ -1,0 +1,50 @@
+{
+  "module": "FaltingsRRAddedEquationNaturality",
+  "source_sha256": "481a2cae9de6f176fd8fefbf2eff9ce72ae8e5af337fbcc01fb514076e1b7e47",
+  "publication_path": "verification/faltings-rr-20261021/isolated/481a2cae9de6/FaltingsRRAddedEquationNaturality.lean",
+  "source_bytes": 2339,
+  "source_bytes_reverified": true,
+  "whole_file_success": {
+    "exit_code": 0,
+    "source_hash_key_in_receipt": "source_sha256",
+    "receipt_job_pointer": "/",
+    "original_receipt_sha256": "abe9b75ab9720811e8b0c6b5b9c4b5cd9c11bae054fbb27cdaef0662ae980774",
+    "original_log_sha256": "df43a98452ca9466d007032d592dfec1f704ee7d79a96c2704829ef8b1bf4888",
+    "portable_log": "verification/faltings-rr-20261021/logs/df43a98452ca9466d007032d592dfec1f704ee7d79a96c2704829ef8b1bf4888.log",
+    "portable_log_sha256": "df43a98452ca9466d007032d592dfec1f704ee7d79a96c2704829ef8b1bf4888",
+    "compiler_source_argument": "FaltingsRRAddedEquationNaturality.lean"
+  },
+  "audit_status": "actual_named_endpoint_audits_standard_only",
+  "printed_axiom_audits": [
+    {
+      "declaration": "ArithCoh.Faltings.RRExtraEquation.appendedResolutionRow_ext_naturality",
+      "axioms": [
+        "Quot.sound",
+        "propext",
+        "Classical.choice"
+      ],
+      "line": 2
+    },
+    {
+      "declaration": "ArithCoh.Faltings.RRExtraEquation.appendedExtension_naturality",
+      "axioms": [
+        "Quot.sound",
+        "propext",
+        "Classical.choice"
+      ],
+      "line": 3
+    }
+  ],
+  "own_source_endpoint_audit_count": 2,
+  "provenance_notes": [],
+  "scope": "Accepted as this exact module with its actual imported dependencies in the recorded companion-complete view; no all-inventory joint import or final RR claim.",
+  "limited_conclusion": "Actual Ext-class naturality for the checked appended-equation/Cartier row morphism.",
+  "composition_status": "isolated_exact_checked_source_not_integrated",
+  "isolation_reason": "Depends on an isolated or conflicting checked module owner: FaltingsRRAddedEquationResolutionRowMap",
+  "imports": [
+    "FaltingsRRAddedEquationCartierClass",
+    "FaltingsRRAddedEquationResolutionRowMap",
+    "Lean.Util.CollectAxioms"
+  ],
+  "joint_final_RR_checked": false
+}

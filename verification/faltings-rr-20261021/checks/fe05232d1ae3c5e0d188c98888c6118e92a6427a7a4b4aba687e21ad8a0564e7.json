@@ -1,0 +1,70 @@
+{
+  "module": "FaltingsRRActualHorizontalUnitCoordinates",
+  "source_sha256": "fe05232d1ae3c5e0d188c98888c6118e92a6427a7a4b4aba687e21ad8a0564e7",
+  "publication_path": "verification/faltings-rr-20261021/isolated/fe05232d1ae3/FaltingsRRActualHorizontalUnitCoordinates.lean",
+  "source_bytes": 7128,
+  "source_bytes_reverified": true,
+  "whole_file_success": {
+    "exit_code": 0,
+    "source_hash_key_in_receipt": "source_sha256",
+    "receipt_job_pointer": "/",
+    "original_receipt_sha256": "e2df9055fa9755ef805b26099cb53adf109283d3ba83c44e3ea7817ecc7dcf16",
+    "original_log_sha256": "1ab0f79ca872870932de645d5ca25f30b6af9a6c3dd5317a47a6b8ab7364b162",
+    "portable_log": "verification/faltings-rr-20261021/logs/1ab0f79ca872870932de645d5ca25f30b6af9a6c3dd5317a47a6b8ab7364b162.log",
+    "portable_log_sha256": "1ab0f79ca872870932de645d5ca25f30b6af9a6c3dd5317a47a6b8ab7364b162",
+    "compiler_source_argument": "FaltingsRRActualHorizontalUnitCoordinates.lean"
+  },
+  "audit_status": "actual_named_endpoint_audits_standard_only",
+  "printed_axiom_audits": [
+    {
+      "declaration": "_private.FaltingsRRActualHorizontalUnitCoordinates.0.ArithCoh.Faltings.RiemannRochConstruction.actualRRHorizontalUnitH0SectionsEquiv",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "line": 1
+    },
+    {
+      "declaration": "_private.FaltingsRRActualHorizontalUnitCoordinates.0.ArithCoh.Faltings.RiemannRochConstruction.actualRRHorizontalUnitGenericFieldEquiv",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "line": 4
+    },
+    {
+      "declaration": "_private.FaltingsRRActualHorizontalUnitCoordinates.0.ArithCoh.Faltings.RiemannRochConstruction.actualRRHorizontalUnitComplexCoordinates",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "line": 7
+    },
+    {
+      "declaration": "_private.FaltingsRRActualHorizontalUnitCoordinates.0.ArithCoh.Faltings.RiemannRochConstruction.actualRRHorizontalUnitComplexCoordinates_tmul",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "line": 10
+    }
+  ],
+  "own_source_endpoint_audit_count": 4,
+  "provenance_notes": [],
+  "scope": "Each recorded Lean invocation checks one complete source module, importing its dependencies; no final RR joint compilation claimed.",
+  "limited_conclusion": null,
+  "composition_status": "isolated_exact_checked_source_not_integrated",
+  "isolation_reason": "Original import owner is not supplied by the published base/source closure: FaltingsRRActualSignedDivisorLines",
+  "imports": [
+    "FaltingsRRActualSignedDivisorLines",
+    "RequestProject.DRR.Divisor.H0LinearSectionsCore",
+    "FaltingsPrimeHorizontalField",
+    "FaltingsPrimeHorizontalSplit",
+    "Mathlib.LinearAlgebra.TensorProduct.Tower"
+  ],
+  "joint_final_RR_checked": false
+}

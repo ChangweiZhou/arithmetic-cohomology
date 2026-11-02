@@ -1,0 +1,44 @@
+{
+  "module": "FaltingsRROriginalQuotientUnitComponentCheck",
+  "source_sha256": "8967b1641d23f3128caa0e11ed7fd136fc1ba7a3d97d7b6a883030d53a25c2a7",
+  "publication_path": "verification/faltings-rr-20261021/isolated/8967b1641d23/FaltingsRROriginalQuotientUnitComponentCheck.lean",
+  "source_bytes": 2372,
+  "source_bytes_reverified": true,
+  "whole_file_success": {
+    "exit_code": 0,
+    "source_hash_key_in_receipt": "source_sha256",
+    "receipt_job_pointer": "/",
+    "original_receipt_sha256": "bd12dd351636558b4cfcd0ce35f66cf5ac95b13624fd4ea1b82fec88bd7b90a0",
+    "original_log_sha256": "9cf63b8cf3f497c951a3bd8e91b2e4f40e68169a8ea3bb23efa98b93c38ccafd",
+    "portable_log": "verification/faltings-rr-20261021/logs/9cf63b8cf3f497c951a3bd8e91b2e4f40e68169a8ea3bb23efa98b93c38ccafd.log",
+    "portable_log_sha256": "9cf63b8cf3f497c951a3bd8e91b2e4f40e68169a8ea3bb23efa98b93c38ccafd",
+    "compiler_source_argument": "FaltingsRROriginalQuotientUnitComponentCheck.lean"
+  },
+  "audit_status": "actual_named_endpoint_audits_standard_only",
+  "printed_axiom_audits": [
+    {
+      "declaration": "ArithCoh.Faltings.RiemannRochConstruction.arithmeticSupportPullbackComp_cancel_unit",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "line": 12
+    }
+  ],
+  "own_source_endpoint_audit_count": 1,
+  "provenance_notes": [],
+  "scope": "complete isolated source unit, checked against accepted import owners",
+  "limited_conclusion": null,
+  "composition_status": "isolated_exact_checked_source_not_integrated",
+  "isolation_reason": "Depends on an isolated or conflicting checked module owner: FaltingsRROriginalQuotientDefinitions",
+  "imports": [
+    "FaltingsRROriginalQuotientDefinitions",
+    "FaltingsRiemannRochBaseChange",
+    "RequestProject.DRR.Divisor.RelativeCartierCore",
+    "RequestProject.DRR.Divisor.SupportedQuotientH1",
+    "RequestProject.ClosedImmersion.PushforwardSectionsCore",
+    "RequestProject.Archimedean.OriginalPullbackUnitNaturality"
+  ],
+  "joint_final_RR_checked": false
+}

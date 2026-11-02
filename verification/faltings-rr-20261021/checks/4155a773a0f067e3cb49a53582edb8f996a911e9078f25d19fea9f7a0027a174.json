@@ -1,0 +1,50 @@
+{
+  "module": "FaltingsRRVerticalOriginalWeightedJacobian",
+  "source_sha256": "4155a773a0f067e3cb49a53582edb8f996a911e9078f25d19fea9f7a0027a174",
+  "publication_path": "verification/faltings-rr-20261021/isolated/4155a773a0f0/FaltingsRRVerticalOriginalWeightedJacobian.lean",
+  "source_bytes": 2907,
+  "source_bytes_reverified": true,
+  "whole_file_success": {
+    "exit_code": 0,
+    "source_hash_key_in_receipt": "source_sha256",
+    "receipt_job_pointer": "/",
+    "original_receipt_sha256": "84d6f90c6155250de57975f4c545953b0d45056d003b47b47b4a3c6183c84440",
+    "original_log_sha256": "ab880598958a08d3751cdcfba5c01a26241f516283a2eb16ddf09b4f6d1dc7b6",
+    "portable_log": "verification/faltings-rr-20261021/logs/ab880598958a08d3751cdcfba5c01a26241f516283a2eb16ddf09b4f6d1dc7b6.log",
+    "portable_log_sha256": "ab880598958a08d3751cdcfba5c01a26241f516283a2eb16ddf09b4f6d1dc7b6",
+    "compiler_source_argument": "FaltingsRRVerticalOriginalWeightedJacobian.lean"
+  },
+  "audit_status": "actual_named_endpoint_audits_standard_only",
+  "printed_axiom_audits": [
+    {
+      "declaration": "_private.FaltingsRRVerticalOriginalWeightedJacobian.0.ArithCoh.Faltings.RiemannRochConstruction.verticalOriginalJ_weightedNorm",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "line": 1
+    },
+    {
+      "declaration": "_private.FaltingsRRVerticalOriginalWeightedJacobian.0.ArithCoh.Faltings.RiemannRochConstruction.verticalOriginalJ_weightedLog",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "line": 4
+    }
+  ],
+  "own_source_endpoint_audit_count": 2,
+  "provenance_notes": [],
+  "scope": "Accepted as this exact module with its actual imported dependencies in the recorded companion-complete view; no all-inventory joint import or final RR claim.",
+  "limited_conclusion": null,
+  "composition_status": "isolated_exact_checked_source_not_integrated",
+  "isolation_reason": "Original import owner is not supplied by the published base/source closure: FaltingsRRVerticalOwnCoordinateCovolume",
+  "imports": [
+    "FaltingsRRVerticalOwnCoordinateCovolume",
+    "FaltingsRRVerticalOwnCoordinateDeterminant",
+    "Mathlib.Analysis.SpecialFunctions.Log.Basic"
+  ],
+  "joint_final_RR_checked": false
+}

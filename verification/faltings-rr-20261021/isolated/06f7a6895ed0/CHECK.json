@@ -1,0 +1,91 @@
+{
+  "module": "FaltingsRRVerticalCoherentCovolumes",
+  "source_path": "verification/faltings-rr-20261021/isolated/06f7a6895ed0/FaltingsRRVerticalCoherentCovolumes.lean",
+  "source_sha256": "06f7a6895ed0e75fb00b581ea545d4a65a3c5511cdb62b19dc0cb23b4437decc",
+  "whole_file_exit_code": 0,
+  "original_receipt_sha256": "6e7beb7222c4a2418b522a72dedf40232bdfeecc7a0dbea1ba21814f86bfc33b",
+  "compiler_log_sha256": "265915e3bde495ac3bfc19bdade8aa8b3bacdf4f96a5c08a850612e3082ad13e",
+  "compiler": "Lean4.28.0",
+  "printed_endpoint_audits": [
+    {
+      "declaration": "ArithCoh.Faltings.RiemannRochConstruction.verticalCoherentCovolumeLogIdentity",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "line": 1
+    }
+  ],
+  "preserved_historical_label_lines": [
+    [
+      7,
+      "/-! RR-local actual upper-coordinate covolume application. SOURCE ONLY."
+    ]
+  ],
+  "exact_byte_reconciliation": "Current source bytes equal the successful compiler receipt source hash; label lines are present in those same bytes. Receipt and log hashes match the pre-gate manifest. All actual printed axiom sets are standard-only; listed endpoints are declared in this exact source.",
+  "jointly_compiled_library": false,
+  "actual_RR_proved": false,
+  "source_edited": false,
+  "scope": "Accepted as this exact module with its actual imported dependencies in the recorded companion-complete view; no all-inventory joint import or final RR claim.",
+  "imports": [
+    "FaltingsRRVerticalActualMixedIndices",
+    "FaltingsRRVerticalCardLog",
+    "RequestProject.Faltings.OriginalPointNormHaarDensityContinuation",
+    "Mathlib.Algebra.Module.ZLattice.Covolume",
+    "Lean.Util.CollectAxioms"
+  ],
+  "fresh_unchanged_source_recheck": {
+    "date_utc": "2026-10-21",
+    "whole_source_exit_code": 0,
+    "elapsed_seconds": 43.27584911097074,
+    "receipt_sha256": "ea8903c1fa8ede414ab54bade4d6654b4580790b10514871b521202e25fe37e2",
+    "job_sha256": "ff65427b8ebf11ab3ec07afd6748e0963892818443a7d79f688a5f680bcf19d6",
+    "compiler_log_sha256": "265915e3bde495ac3bfc19bdade8aa8b3bacdf4f96a5c08a850612e3082ad13e",
+    "standard_only_printed_audits": true,
+    "source_bytes_unchanged": true,
+    "historical_headers_preserved": true,
+    "no_artifact_emitted": true,
+    "direct_imports": [
+      {
+        "module": "FaltingsRRVerticalActualMixedIndices",
+        "sha256": "3dfd6e603ccfd0347dcde283b217e15eac792f8f1ff8123fc493a5bd75cbbb29",
+        "companions": []
+      },
+      {
+        "module": "FaltingsRRVerticalCardLog",
+        "sha256": "0546654d4a84addc554265fc8863fdf4405991a7a7f8ac70d320e15afa9e7334",
+        "companions": []
+      },
+      {
+        "module": "RequestProject.Faltings.OriginalPointNormHaarDensityContinuation",
+        "sha256": "459c5382ea8f7eb230629861800db3e26583aa745833a1440bf9d567be65c970",
+        "companions": []
+      },
+      {
+        "module": "Mathlib.Algebra.Module.ZLattice.Covolume",
+        "sha256": "d5427730c82689a8af4ae5df8b54dfd1bd4c6c515f9800ad5c379cdc3c06aef5",
+        "companions": [
+          {
+            "sha256": "7034043c8887b254095d478a79ae067093dd19eb51644837e89c51098f9c0adc"
+          },
+          {
+            "sha256": "ff0bd9b77bba05c109b889df8d4a7edd786f67e10566afe77fcd437e4f689dbc"
+          }
+        ]
+      },
+      {
+        "module": "Lean.Util.CollectAxioms",
+        "sha256": "374c4c841b1aa75cd12438d762ef80d4453b4980c4dc641ef2fbd89a36a3c145",
+        "companions": [
+          {
+            "sha256": "677b218b306627397d02c95e8fe2bdba5bb275884af381fb5ba404fe857d5f32"
+          },
+          {
+            "sha256": "fe46740329d16ca15de50ef93e9cbdf546d04aa892da5cec607c3492288f3661"
+          }
+        ]
+      }
+    ]
+  }
+}

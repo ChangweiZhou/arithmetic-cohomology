@@ -1,0 +1,380 @@
+{
+  "status": "FRESH_HOMOGENEOUS_FRACTION_FULL_TYPE_STANDARD_AXIOM_AUDIT_PASSED_PENDING_REVIEW",
+  "source": {
+    "path": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/source-only-variants/graph-point-slice01/official-projective-cache-restoration01/fresh-homogeneous-fraction-audit-preparation01/HomogeneousFractionDegreeCompleteAudit.lean",
+    "sha256": "a84c6a1c606a34218724441c9c79ffbca8fd55d8b7a119e85532dd729dd790db",
+    "bytes": 2846
+  },
+  "terminal": {
+    "path": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/source-only-variants/graph-point-slice01/official-projective-cache-restoration01/fresh-homogeneous-fraction-audit-preparation01/run01/TERMINAL_RECEIPT.json",
+    "sha256": "9d609e77879b8a6dc1b692afa44585ac5473ef437a20959a2a554655766a8603",
+    "bytes": 1654
+  },
+  "log": {
+    "path": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/source-only-variants/graph-point-slice01/official-projective-cache-restoration01/fresh-homogeneous-fraction-audit-preparation01/run01/audit.log",
+    "sha256": "4e48282625ec7f539301be8ef1eb00a0e68bb16ad42b094a2f46201954b39106",
+    "bytes": 21990
+  },
+  "reports": [
+    {
+      "declaration": "ArithCoh.PN.powSub",
+      "full_type": "@ArithCoh.PN.powSub.{u_1} : {A : Type u_1} \u2192 [inst : CommRing.{u_1} A] \u2192 (f : A) \u2192 Nat \u2192 \u21a5(Submonoid.powers.{u_1} f)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "declaration": "ArithCoh.PN.powSub_mul",
+      "full_type": "@ArithCoh.PN.powSub_mul.{u_1} : \u2200 {A : Type u_1} [inst : CommRing.{u_1} A] (f : A) (k l : Nat),\n  Eq.{u_1 + 1} (HMul.hMul.{u_1, u_1, u_1} (ArithCoh.PN.powSub.{u_1} f k) (ArithCoh.PN.powSub.{u_1} f l))\n    (ArithCoh.PN.powSub.{u_1} f (HAdd.hAdd.{0, 0, 0} k l))",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "declaration": "ArithCoh.PN.AwayDeg",
+      "full_type": "@ArithCoh.PN.AwayDeg.{u_1,\n    u_2} : {R : Type u_1} \u2192\n  {A : Type u_2} \u2192\n    [inst : CommRing.{u_1} R] \u2192\n      [inst_1 : CommRing.{u_2} A] \u2192\n        [inst_2 : Algebra.{u_1, u_2} R A] \u2192\n          {\ud835\udc9c : Nat \u2192 Submodule.{u_1, u_2} R A} \u2192\n            [inst_3 : GradedAlgebra.{0, u_1, u_2} \ud835\udc9c] \u2192\n              {f : A} \u2192\n                {d : Nat} \u2192\n                  Membership.mem.{u_2, u_2} (\ud835\udc9c d) f \u2192\n                    LT.lt.{0} 0 d \u2192\n                      Int \u2192\n                        Submodule.{u_2, u_2} (HomogeneousLocalization.Away.{0, u_2, u_2} \ud835\udc9c f)\n                          (Localization.Away.{u_2} f)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "declaration": "ArithCoh.PN.AwayDeg.mk_mem",
+      "full_type": "@ArithCoh.PN.AwayDeg.mk_mem.{u_1,\n    u_2} : \u2200 {R : Type u_1} {A : Type u_2} [inst : CommRing.{u_1} R] [inst_1 : CommRing.{u_2} A]\n  [inst_2 : Algebra.{u_1, u_2} R A] {\ud835\udc9c : Nat \u2192 Submodule.{u_1, u_2} R A} [inst_3 : GradedAlgebra.{0, u_1, u_2} \ud835\udc9c]\n  {f : A} {d : Nat} (hf : Membership.mem.{u_2, u_2} (\ud835\udc9c d) f) (hd : LT.lt.{0} 0 d) {n : Int} {k m : Nat} {a : A},\n  Membership.mem.{u_2, u_2} (\ud835\udc9c m) a \u2192\n    Eq.{1} (\u2191m) (HAdd.hAdd.{0, 0, 0} n (HMul.hMul.{0, 0, 0} \u2191k \u2191d)) \u2192\n      Membership.mem.{u_2, u_2} (ArithCoh.PN.AwayDeg.{u_1, u_2} hf hd n)\n        (Localization.mk.{u_2} a (ArithCoh.PN.powSub.{u_2} f k))",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "declaration": "ArithCoh.PN.AwayDeg.mul_mem",
+      "full_type": "@ArithCoh.PN.AwayDeg.mul_mem.{u_1,\n    u_2} : \u2200 {R : Type u_1} {A : Type u_2} [inst : CommRing.{u_1} R] [inst_1 : CommRing.{u_2} A]\n  [inst_2 : Algebra.{u_1, u_2} R A] {\ud835\udc9c : Nat \u2192 Submodule.{u_1, u_2} R A} [inst_3 : GradedAlgebra.{0, u_1, u_2} \ud835\udc9c]\n  {f : A} {d : Nat} (hf : Membership.mem.{u_2, u_2} (\ud835\udc9c d) f) (hd : LT.lt.{0} 0 d) {n n' : Int}\n  {x y : Localization.Away.{u_2} f},\n  Membership.mem.{u_2, u_2} (ArithCoh.PN.AwayDeg.{u_1, u_2} hf hd n) x \u2192\n    Membership.mem.{u_2, u_2} (ArithCoh.PN.AwayDeg.{u_1, u_2} hf hd n') y \u2192\n      Membership.mem.{u_2, u_2} (ArithCoh.PN.AwayDeg.{u_1, u_2} hf hd (HAdd.hAdd.{0, 0, 0} n n'))\n        (HMul.hMul.{u_2, u_2, u_2} x y)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "declaration": "ArithCoh.PN.powSub_zero",
+      "full_type": "@ArithCoh.PN.powSub_zero.{u_1} : \u2200 {A : Type u_1} [inst : CommRing.{u_1} A] (f : A),\n  Eq.{u_1 + 1} (ArithCoh.PN.powSub.{u_1} f 0) 1",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "declaration": "ArithCoh.PN.AwayDeg.one_mem",
+      "full_type": "@ArithCoh.PN.AwayDeg.one_mem.{u_1,\n    u_2} : \u2200 {R : Type u_1} {A : Type u_2} [inst : CommRing.{u_1} R] [inst_1 : CommRing.{u_2} A]\n  [inst_2 : Algebra.{u_1, u_2} R A] {\ud835\udc9c : Nat \u2192 Submodule.{u_1, u_2} R A} [inst_3 : GradedAlgebra.{0, u_1, u_2} \ud835\udc9c]\n  {f : A} {d : Nat} (hf : Membership.mem.{u_2, u_2} (\ud835\udc9c d) f) (hd : LT.lt.{0} 0 d),\n  Membership.mem.{u_2, u_2} (ArithCoh.PN.AwayDeg.{u_1, u_2} hf hd 0) 1",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "declaration": "ArithCoh.PN.AwayDeg.mem_zero_iff",
+      "full_type": "@ArithCoh.PN.AwayDeg.mem_zero_iff.{u_1,\n    u_2} : \u2200 {R : Type u_1} {A : Type u_2} [inst : CommRing.{u_1} R] [inst_1 : CommRing.{u_2} A]\n  [inst_2 : Algebra.{u_1, u_2} R A] {\ud835\udc9c : Nat \u2192 Submodule.{u_1, u_2} R A} [inst_3 : GradedAlgebra.{0, u_1, u_2} \ud835\udc9c]\n  {f : A} {d : Nat} (hf : Membership.mem.{u_2, u_2} (\ud835\udc9c d) f) (hd : LT.lt.{0} 0 d) (x : Localization.Away.{u_2} f),\n  Iff (Membership.mem.{u_2, u_2} (ArithCoh.PN.AwayDeg.{u_1, u_2} hf hd 0) x)\n    (\u2203 z, Eq.{u_2 + 1} (HomogeneousLocalization.val.{0, u_2, u_2} z) x)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "declaration": "ArithCoh.PN.AwayDeg.algebraMap_mem",
+      "full_type": "@ArithCoh.PN.AwayDeg.algebraMap_mem.{u_1,\n    u_2} : \u2200 {R : Type u_1} {A : Type u_2} [inst : CommRing.{u_1} R] [inst_1 : CommRing.{u_2} A]\n  [inst_2 : Algebra.{u_1, u_2} R A] {\ud835\udc9c : Nat \u2192 Submodule.{u_1, u_2} R A} [inst_3 : GradedAlgebra.{0, u_1, u_2} \ud835\udc9c]\n  {f : A} {d : Nat} (hf : Membership.mem.{u_2, u_2} (\ud835\udc9c d) f) (hd : LT.lt.{0} 0 d) {m : Nat} {a : A},\n  Membership.mem.{u_2, u_2} (\ud835\udc9c m) a \u2192\n    Membership.mem.{u_2, u_2} (ArithCoh.PN.AwayDeg.{u_1, u_2} hf hd \u2191m)\n      ((algebraMap.{u_2, u_2} A (Localization.Away.{u_2} f)) a)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "declaration": "ArithCoh.PN.isUnit_frame",
+      "full_type": "@ArithCoh.PN.isUnit_frame.{u_1} : \u2200 {A : Type u_1} [inst : CommRing.{u_1} A] {f h g : A},\n  Eq.{u_1 + 1} f (HMul.hMul.{u_1, u_1, u_1} h g) \u2192\n    IsUnit.{u_1} ((algebraMap.{u_1, u_1} A (Localization.Away.{u_1} f)) h)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "declaration": "ArithCoh.PN.frameUnit",
+      "full_type": "@ArithCoh.PN.frameUnit.{u_1} : {A : Type u_1} \u2192\n  [inst : CommRing.{u_1} A] \u2192\n    {f h g : A} \u2192 Eq.{u_1 + 1} f (HMul.hMul.{u_1, u_1, u_1} h g) \u2192 Units.{u_1} (Localization.Away.{u_1} f)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "declaration": "ArithCoh.PN.frameUnit_val",
+      "full_type": "@ArithCoh.PN.frameUnit_val.{u_1} : \u2200 {A : Type u_1} [inst : CommRing.{u_1} A] {f h g : A}\n  (hfhg : Eq.{u_1 + 1} f (HMul.hMul.{u_1, u_1, u_1} h g)),\n  Eq.{u_1 + 1} (\u2191(ArithCoh.PN.frameUnit.{u_1} hfhg)) ((algebraMap.{u_1, u_1} A (Localization.Away.{u_1} f)) h)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "declaration": "ArithCoh.PN.frameUnit_inv_val",
+      "full_type": "@ArithCoh.PN.frameUnit_inv_val.{u_1} : \u2200 {A : Type u_1} [inst : CommRing.{u_1} A] {f h g : A}\n  (hfhg : Eq.{u_1 + 1} f (HMul.hMul.{u_1, u_1, u_1} h g)),\n  Eq.{u_1 + 1} (\u2191(Inv.inv.{u_1} (ArithCoh.PN.frameUnit.{u_1} hfhg)))\n    (Localization.mk.{u_1} g (ArithCoh.PN.powSub.{u_1} f 1))",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "declaration": "ArithCoh.PN.frameUnit_mem_one",
+      "full_type": "@ArithCoh.PN.frameUnit_mem_one.{u_1,\n    u_2} : \u2200 {R : Type u_1} {A : Type u_2} [inst : CommRing.{u_1} R] [inst_1 : CommRing.{u_2} A]\n  [inst_2 : Algebra.{u_1, u_2} R A] {\ud835\udc9c : Nat \u2192 Submodule.{u_1, u_2} R A} [inst_3 : GradedAlgebra.{0, u_1, u_2} \ud835\udc9c]\n  {f : A} {d : Nat} (hf : Membership.mem.{u_2, u_2} (\ud835\udc9c d) f) (hd : LT.lt.{0} 0 d) {h g : A},\n  Membership.mem.{u_2, u_2} (\ud835\udc9c 1) h \u2192\n    \u2200 (hfhg : Eq.{u_2 + 1} f (HMul.hMul.{u_2, u_2, u_2} h g)),\n      Membership.mem.{u_2, u_2} (ArithCoh.PN.AwayDeg.{u_1, u_2} hf hd 1) \u2191(ArithCoh.PN.frameUnit.{u_2} hfhg)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "declaration": "ArithCoh.PN.frameUnit_inv_mem",
+      "full_type": "@ArithCoh.PN.frameUnit_inv_mem.{u_1,\n    u_2} : \u2200 {R : Type u_1} {A : Type u_2} [inst : CommRing.{u_1} R] [inst_1 : CommRing.{u_2} A]\n  [inst_2 : Algebra.{u_1, u_2} R A] {\ud835\udc9c : Nat \u2192 Submodule.{u_1, u_2} R A} [inst_3 : GradedAlgebra.{0, u_1, u_2} \ud835\udc9c]\n  {f : A} {d : Nat} (hf : Membership.mem.{u_2, u_2} (\ud835\udc9c d) f) (hd : LT.lt.{0} 0 d) {h g : A},\n  Membership.mem.{u_2, u_2} (\ud835\udc9c (HSub.hSub.{0, 0, 0} d 1)) g \u2192\n    \u2200 (hfhg : Eq.{u_2 + 1} f (HMul.hMul.{u_2, u_2, u_2} h g)),\n      Membership.mem.{u_2, u_2} (ArithCoh.PN.AwayDeg.{u_1, u_2} hf hd (-1))\n        \u2191(Inv.inv.{u_2} (ArithCoh.PN.frameUnit.{u_2} hfhg))",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "declaration": "ArithCoh.PN.frameUnit_zpow_mem",
+      "full_type": "@ArithCoh.PN.frameUnit_zpow_mem.{u_1,\n    u_2} : \u2200 {R : Type u_1} {A : Type u_2} [inst : CommRing.{u_1} R] [inst_1 : CommRing.{u_2} A]\n  [inst_2 : Algebra.{u_1, u_2} R A] {\ud835\udc9c : Nat \u2192 Submodule.{u_1, u_2} R A} [inst_3 : GradedAlgebra.{0, u_1, u_2} \ud835\udc9c]\n  {f : A} {d : Nat} (hf : Membership.mem.{u_2, u_2} (\ud835\udc9c d) f) (hd : LT.lt.{0} 0 d) {h g : A},\n  Membership.mem.{u_2, u_2} (\ud835\udc9c 1) h \u2192\n    Membership.mem.{u_2, u_2} (\ud835\udc9c (HSub.hSub.{0, 0, 0} d 1)) g \u2192\n      \u2200 (hfhg : Eq.{u_2 + 1} f (HMul.hMul.{u_2, u_2, u_2} h g)) (n : Int),\n        Membership.mem.{u_2, u_2} (ArithCoh.PN.AwayDeg.{u_1, u_2} hf hd n)\n          \u2191(HPow.hPow.{u_2, 0, u_2} (ArithCoh.PN.frameUnit.{u_2} hfhg) n)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "declaration": "ArithCoh.PN.awayDegFrameMap",
+      "full_type": "@ArithCoh.PN.awayDegFrameMap.{u_1,\n    u_2} : {R : Type u_1} \u2192\n  {A : Type u_2} \u2192\n    [inst : CommRing.{u_1} R] \u2192\n      [inst_1 : CommRing.{u_2} A] \u2192\n        [inst_2 : Algebra.{u_1, u_2} R A] \u2192\n          {\ud835\udc9c : Nat \u2192 Submodule.{u_1, u_2} R A} \u2192\n            [inst_3 : GradedAlgebra.{0, u_1, u_2} \ud835\udc9c] \u2192\n              {f : A} \u2192\n                {d : Nat} \u2192\n                  (hf : Membership.mem.{u_2, u_2} (\ud835\udc9c d) f) \u2192\n                    (hd : LT.lt.{0} 0 d) \u2192\n                      {h g : A} \u2192\n                        Membership.mem.{u_2, u_2} (\ud835\udc9c 1) h \u2192\n                          Membership.mem.{u_2, u_2} (\ud835\udc9c (HSub.hSub.{0, 0, 0} d 1)) g \u2192\n                            Eq.{u_2 + 1} f (HMul.hMul.{u_2, u_2, u_2} h g) \u2192\n                              (n : Int) \u2192\n                                LinearMap.{u_2, u_2, u_2, u_2}\n                                  (RingHom.id.{u_2} (HomogeneousLocalization.Away.{0, u_2, u_2} \ud835\udc9c f))\n                                  (HomogeneousLocalization.Away.{0, u_2, u_2} \ud835\udc9c f)\n                                  \u21a5(ArithCoh.PN.AwayDeg.{u_1, u_2} hf hd n)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "declaration": "ArithCoh.PN.awayDegFrameMap_val",
+      "full_type": "@ArithCoh.PN.awayDegFrameMap_val.{u_1,\n    u_2} : \u2200 {R : Type u_1} {A : Type u_2} [inst : CommRing.{u_1} R] [inst_1 : CommRing.{u_2} A]\n  [inst_2 : Algebra.{u_1, u_2} R A] {\ud835\udc9c : Nat \u2192 Submodule.{u_1, u_2} R A} [inst_3 : GradedAlgebra.{0, u_1, u_2} \ud835\udc9c]\n  {f : A} {d : Nat} (hf : Membership.mem.{u_2, u_2} (\ud835\udc9c d) f) (hd : LT.lt.{0} 0 d) {h g : A}\n  (hh : Membership.mem.{u_2, u_2} (\ud835\udc9c 1) h) (hg : Membership.mem.{u_2, u_2} (\ud835\udc9c (HSub.hSub.{0, 0, 0} d 1)) g)\n  (hfhg : Eq.{u_2 + 1} f (HMul.hMul.{u_2, u_2, u_2} h g)) (n : Int)\n  (z : HomogeneousLocalization.Away.{0, u_2, u_2} \ud835\udc9c f),\n  Eq.{u_2 + 1} (\u2191((ArithCoh.PN.awayDegFrameMap.{u_1, u_2} hf hd hh hg hfhg n) z))\n    (HMul.hMul.{u_2, u_2, u_2} (HomogeneousLocalization.val.{0, u_2, u_2} z)\n      \u2191(HPow.hPow.{u_2, 0, u_2} (ArithCoh.PN.frameUnit.{u_2} hfhg) n))",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "declaration": "ArithCoh.PN.awayDegFrameMap_bijective",
+      "full_type": "@ArithCoh.PN.awayDegFrameMap_bijective.{u_1,\n    u_2} : \u2200 {R : Type u_1} {A : Type u_2} [inst : CommRing.{u_1} R] [inst_1 : CommRing.{u_2} A]\n  [inst_2 : Algebra.{u_1, u_2} R A] {\ud835\udc9c : Nat \u2192 Submodule.{u_1, u_2} R A} [inst_3 : GradedAlgebra.{0, u_1, u_2} \ud835\udc9c]\n  {f : A} {d : Nat} (hf : Membership.mem.{u_2, u_2} (\ud835\udc9c d) f) (hd : LT.lt.{0} 0 d) {h g : A}\n  (hh : Membership.mem.{u_2, u_2} (\ud835\udc9c 1) h) (hg : Membership.mem.{u_2, u_2} (\ud835\udc9c (HSub.hSub.{0, 0, 0} d 1)) g)\n  (hfhg : Eq.{u_2 + 1} f (HMul.hMul.{u_2, u_2, u_2} h g)) (n : Int),\n  Function.Bijective.{u_2 + 1, u_2 + 1} \u21d1(ArithCoh.PN.awayDegFrameMap.{u_1, u_2} hf hd hh hg hfhg n)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "declaration": "ArithCoh.PN.awayDegFrameEquiv",
+      "full_type": "@ArithCoh.PN.awayDegFrameEquiv.{u_1,\n    u_2} : {R : Type u_1} \u2192\n  {A : Type u_2} \u2192\n    [inst : CommRing.{u_1} R] \u2192\n      [inst_1 : CommRing.{u_2} A] \u2192\n        [inst_2 : Algebra.{u_1, u_2} R A] \u2192\n          {\ud835\udc9c : Nat \u2192 Submodule.{u_1, u_2} R A} \u2192\n            [inst_3 : GradedAlgebra.{0, u_1, u_2} \ud835\udc9c] \u2192\n              {f : A} \u2192\n                {d : Nat} \u2192\n                  (hf : Membership.mem.{u_2, u_2} (\ud835\udc9c d) f) \u2192\n                    (hd : LT.lt.{0} 0 d) \u2192\n                      {h g : A} \u2192\n                        Membership.mem.{u_2, u_2} (\ud835\udc9c 1) h \u2192\n                          Membership.mem.{u_2, u_2} (\ud835\udc9c (HSub.hSub.{0, 0, 0} d 1)) g \u2192\n                            Eq.{u_2 + 1} f (HMul.hMul.{u_2, u_2, u_2} h g) \u2192\n                              (n : Int) \u2192\n                                LinearEquiv.{u_2, u_2, u_2, u_2}\n                                  (RingHom.id.{u_2} (HomogeneousLocalization.Away.{0, u_2, u_2} \ud835\udc9c f))\n                                  (HomogeneousLocalization.Away.{0, u_2, u_2} \ud835\udc9c f)\n                                  \u21a5(ArithCoh.PN.AwayDeg.{u_1, u_2} hf hd n)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "declaration": "ArithCoh.PN.awayDegFrameEquiv_val",
+      "full_type": "@ArithCoh.PN.awayDegFrameEquiv_val.{u_1,\n    u_2} : \u2200 {R : Type u_1} {A : Type u_2} [inst : CommRing.{u_1} R] [inst_1 : CommRing.{u_2} A]\n  [inst_2 : Algebra.{u_1, u_2} R A] {\ud835\udc9c : Nat \u2192 Submodule.{u_1, u_2} R A} [inst_3 : GradedAlgebra.{0, u_1, u_2} \ud835\udc9c]\n  {f : A} {d : Nat} (hf : Membership.mem.{u_2, u_2} (\ud835\udc9c d) f) (hd : LT.lt.{0} 0 d) {h g : A}\n  (hh : Membership.mem.{u_2, u_2} (\ud835\udc9c 1) h) (hg : Membership.mem.{u_2, u_2} (\ud835\udc9c (HSub.hSub.{0, 0, 0} d 1)) g)\n  (hfhg : Eq.{u_2 + 1} f (HMul.hMul.{u_2, u_2, u_2} h g)) (n : Int)\n  (z : HomogeneousLocalization.Away.{0, u_2, u_2} \ud835\udc9c f),\n  Eq.{u_2 + 1} (\u2191((ArithCoh.PN.awayDegFrameEquiv.{u_1, u_2} hf hd hh hg hfhg n) z))\n    (HMul.hMul.{u_2, u_2, u_2} (HomogeneousLocalization.val.{0, u_2, u_2} z)\n      \u2191(HPow.hPow.{u_2, 0, u_2} (ArithCoh.PN.frameUnit.{u_2} hfhg) n))",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "declaration": "ArithCoh.PN.locMap",
+      "full_type": "@ArithCoh.PN.locMap.{u_1} : {A : Type u_1} \u2192\n  [inst : CommRing.{u_1} A] \u2192\n    {f x : A} \u2192 Dvd.dvd.{u_1} f x \u2192 RingHom.{u_1, u_1} (Localization.Away.{u_1} f) (Localization.Away.{u_1} x)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "declaration": "ArithCoh.PN.locMap_algebraMap",
+      "full_type": "@ArithCoh.PN.locMap_algebraMap.{u_1} : \u2200 {A : Type u_1} [inst : CommRing.{u_1} A] {f x : A} (hdvd : Dvd.dvd.{u_1} f x)\n  (a : A),\n  Eq.{u_1 + 1} ((ArithCoh.PN.locMap.{u_1} hdvd) ((algebraMap.{u_1, u_1} A (Localization.Away.{u_1} f)) a))\n    ((algebraMap.{u_1, u_1} A (Localization.Away.{u_1} x)) a)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "declaration": "ArithCoh.PN.locMap_comp",
+      "full_type": "@ArithCoh.PN.locMap_comp.{u_1} : \u2200 {A : Type u_1} [inst : CommRing.{u_1} A] {f x y : A} (h1 : Dvd.dvd.{u_1} f x)\n  (h2 : Dvd.dvd.{u_1} x y),\n  Eq.{u_1 + 1} (RingHom.comp.{u_1, u_1, u_1} (ArithCoh.PN.locMap.{u_1} h2) (ArithCoh.PN.locMap.{u_1} h1))\n    (ArithCoh.PN.locMap.{u_1} (Dvd.dvd.trans.{u_1} h1 h2))",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "declaration": "ArithCoh.PN.locMap_self",
+      "full_type": "@ArithCoh.PN.locMap_self.{u_1} : \u2200 {A : Type u_1} [inst : CommRing.{u_1} A] {f : A},\n  Eq.{u_1 + 1} (ArithCoh.PN.locMap.{u_1} (dvd_refl.{u_1} f)) (RingHom.id.{u_1} (Localization.Away.{u_1} f))",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "declaration": "ArithCoh.PN.locMap_mk",
+      "full_type": "@ArithCoh.PN.locMap_mk.{u_1} : \u2200 {A : Type u_1} [inst : CommRing.{u_1} A] {f x : A} (hdvd : Dvd.dvd.{u_1} f x) (a : A)\n  (k : Nat),\n  Eq.{u_1 + 1}\n    (HMul.hMul.{u_1, u_1, u_1}\n      ((ArithCoh.PN.locMap.{u_1} hdvd) (Localization.mk.{u_1} a (ArithCoh.PN.powSub.{u_1} f k)))\n      (HPow.hPow.{u_1, 0, u_1} ((algebraMap.{u_1, u_1} A (Localization.Away.{u_1} x)) f) k))\n    ((algebraMap.{u_1, u_1} A (Localization.Away.{u_1} x)) a)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "declaration": "ArithCoh.PN.val_awayMap_eq_locMap",
+      "full_type": "@ArithCoh.PN.val_awayMap_eq_locMap.{u_1,\n    u_2} : \u2200 {R : Type u_1} {A : Type u_2} [inst : CommRing.{u_1} R] [inst_1 : CommRing.{u_2} A]\n  [inst_2 : Algebra.{u_1, u_2} R A] {\ud835\udc9c : Nat \u2192 Submodule.{u_1, u_2} R A} [inst_3 : GradedAlgebra.{0, u_1, u_2} \ud835\udc9c]\n  {f : A} {e : Nat} {g x : A} (hg : Membership.mem.{u_2, u_2} (\ud835\udc9c e) g)\n  (hx : Eq.{u_2 + 1} x (HMul.hMul.{u_2, u_2, u_2} f g)) (z : HomogeneousLocalization.Away.{0, u_2, u_2} \ud835\udc9c f),\n  Eq.{u_2 + 1} (HomogeneousLocalization.val.{0, u_2, u_2} ((HomogeneousLocalization.awayMap.{0, u_2, u_2} \ud835\udc9c hg hx) z))\n    ((ArithCoh.PN.locMap.{u_2} (Exists.intro.{u_2 + 1} g hx)) (HomogeneousLocalization.val.{0, u_2, u_2} z))",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "declaration": "ArithCoh.PN.mul_mem_x",
+      "full_type": "@ArithCoh.PN.mul_mem_x.{u_1,\n    u_2} : \u2200 {R : Type u_1} {A : Type u_2} [inst : CommRing.{u_1} R] [inst_1 : CommRing.{u_2} A]\n  [inst_2 : Algebra.{u_1, u_2} R A] {\ud835\udc9c : Nat \u2192 Submodule.{u_1, u_2} R A} [GradedAlgebra.{0, u_1, u_2} \ud835\udc9c] {f : A}\n  {d : Nat},\n  Membership.mem.{u_2, u_2} (\ud835\udc9c d) f \u2192\n    \u2200 {e : Nat} {g x : A},\n      Membership.mem.{u_2, u_2} (\ud835\udc9c e) g \u2192\n        Eq.{u_2 + 1} x (HMul.hMul.{u_2, u_2, u_2} f g) \u2192 Membership.mem.{u_2, u_2} (\ud835\udc9c (HAdd.hAdd.{0, 0, 0} d e)) x",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "declaration": "ArithCoh.PN.locMap_mem",
+      "full_type": "@ArithCoh.PN.locMap_mem.{u_1,\n    u_2} : \u2200 {R : Type u_1} {A : Type u_2} [inst : CommRing.{u_1} R] [inst_1 : CommRing.{u_2} A]\n  [inst_2 : Algebra.{u_1, u_2} R A] {\ud835\udc9c : Nat \u2192 Submodule.{u_1, u_2} R A} [inst_3 : GradedAlgebra.{0, u_1, u_2} \ud835\udc9c]\n  {f : A} {d : Nat} (hf : Membership.mem.{u_2, u_2} (\ud835\udc9c d) f) (hd : LT.lt.{0} 0 d) {e : Nat} {g x : A}\n  (hg : Membership.mem.{u_2, u_2} (\ud835\udc9c e) g) (hx : Eq.{u_2 + 1} x (HMul.hMul.{u_2, u_2, u_2} f g)) {n : Int}\n  {y : Localization.Away.{u_2} f},\n  Membership.mem.{u_2, u_2} (ArithCoh.PN.AwayDeg.{u_1, u_2} hf hd n) y \u2192\n    Membership.mem.{u_2, u_2}\n      (ArithCoh.PN.AwayDeg.{u_1, u_2} (ArithCoh.PN.mul_mem_x.{u_1, u_2} hf hg hx) (ArithCoh.PN.locMap_mem._proof_2 hd)\n        n)\n      ((ArithCoh.PN.locMap.{u_2} (Exists.intro.{u_2 + 1} g hx)) y)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "declaration": "ArithCoh.PN.awayDegMap",
+      "full_type": "@ArithCoh.PN.awayDegMap.{u_1,\n    u_2} : {R : Type u_1} \u2192\n  {A : Type u_2} \u2192\n    [inst : CommRing.{u_1} R] \u2192\n      [inst_1 : CommRing.{u_2} A] \u2192\n        [inst_2 : Algebra.{u_1, u_2} R A] \u2192\n          {\ud835\udc9c : Nat \u2192 Submodule.{u_1, u_2} R A} \u2192\n            [inst_3 : GradedAlgebra.{0, u_1, u_2} \ud835\udc9c] \u2192\n              {f : A} \u2192\n                {d : Nat} \u2192\n                  (hf : Membership.mem.{u_2, u_2} (\ud835\udc9c d) f) \u2192\n                    (hd : LT.lt.{0} 0 d) \u2192\n                      {e : Nat} \u2192\n                        {g x : A} \u2192\n                          (hg : Membership.mem.{u_2, u_2} (\ud835\udc9c e) g) \u2192\n                            (hx : Eq.{u_2 + 1} x (HMul.hMul.{u_2, u_2, u_2} f g)) \u2192\n                              (n : Int) \u2192\n                                AddMonoidHom.{u_2, u_2} \u21a5(ArithCoh.PN.AwayDeg.{u_1, u_2} hf hd n)\n                                  \u21a5(ArithCoh.PN.AwayDeg.{u_1, u_2} (ArithCoh.PN.mul_mem_x.{u_1, u_2} hf hg hx)\n                                      (ArithCoh.PN.locMap_mem._proof_2 hd) n)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "declaration": "ArithCoh.PN.awayDegMap_val",
+      "full_type": "@ArithCoh.PN.awayDegMap_val.{u_1,\n    u_2} : \u2200 {R : Type u_1} {A : Type u_2} [inst : CommRing.{u_1} R] [inst_1 : CommRing.{u_2} A]\n  [inst_2 : Algebra.{u_1, u_2} R A] {\ud835\udc9c : Nat \u2192 Submodule.{u_1, u_2} R A} [inst_3 : GradedAlgebra.{0, u_1, u_2} \ud835\udc9c]\n  {f : A} {d : Nat} (hf : Membership.mem.{u_2, u_2} (\ud835\udc9c d) f) (hd : LT.lt.{0} 0 d) {e : Nat} {g x : A}\n  (hg : Membership.mem.{u_2, u_2} (\ud835\udc9c e) g) (hx : Eq.{u_2 + 1} x (HMul.hMul.{u_2, u_2, u_2} f g)) (n : Int)\n  (y : \u21a5(ArithCoh.PN.AwayDeg.{u_1, u_2} hf hd n)),\n  Eq.{u_2 + 1} (\u2191((ArithCoh.PN.awayDegMap.{u_1, u_2} hf hd hg hx n) y))\n    ((ArithCoh.PN.locMap.{u_2} (Exists.intro.{u_2 + 1} g hx)) \u2191y)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "declaration": "ArithCoh.PN.awayDegMap_smul",
+      "full_type": "@ArithCoh.PN.awayDegMap_smul.{u_1,\n    u_2} : \u2200 {R : Type u_1} {A : Type u_2} [inst : CommRing.{u_1} R] [inst_1 : CommRing.{u_2} A]\n  [inst_2 : Algebra.{u_1, u_2} R A] {\ud835\udc9c : Nat \u2192 Submodule.{u_1, u_2} R A} [inst_3 : GradedAlgebra.{0, u_1, u_2} \ud835\udc9c]\n  {f : A} {d : Nat} (hf : Membership.mem.{u_2, u_2} (\ud835\udc9c d) f) (hd : LT.lt.{0} 0 d) {e : Nat} {g x : A}\n  (hg : Membership.mem.{u_2, u_2} (\ud835\udc9c e) g) (hx : Eq.{u_2 + 1} x (HMul.hMul.{u_2, u_2, u_2} f g)) (n : Int)\n  (z : HomogeneousLocalization.Away.{0, u_2, u_2} \ud835\udc9c f) (y : \u21a5(ArithCoh.PN.AwayDeg.{u_1, u_2} hf hd n)),\n  Eq.{u_2 + 1} ((ArithCoh.PN.awayDegMap.{u_1, u_2} hf hd hg hx n) (HSMul.hSMul.{u_2, u_2, u_2} z y))\n    (HSMul.hSMul.{u_2, u_2, u_2} ((HomogeneousLocalization.awayMap.{0, u_2, u_2} \ud835\udc9c hg hx) z)\n      ((ArithCoh.PN.awayDegMap.{u_1, u_2} hf hd hg hx n) y))",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "declaration": "ArithCoh.PN.awayDegMap_one",
+      "full_type": "@ArithCoh.PN.awayDegMap_one.{u_1,\n    u_2} : \u2200 {R : Type u_1} {A : Type u_2} [inst : CommRing.{u_1} R] [inst_1 : CommRing.{u_2} A]\n  [inst_2 : Algebra.{u_1, u_2} R A] {\ud835\udc9c : Nat \u2192 Submodule.{u_1, u_2} R A} [inst_3 : GradedAlgebra.{0, u_1, u_2} \ud835\udc9c]\n  {f : A} {d : Nat} (hf : Membership.mem.{u_2, u_2} (\ud835\udc9c d) f) (hd : LT.lt.{0} 0 d) (n : Int)\n  (y : \u21a5(ArithCoh.PN.AwayDeg.{u_1, u_2} hf hd n)),\n  Eq.{u_2 + 1}\n    \u2191((ArithCoh.PN.awayDegMap.{u_1, u_2} hf hd SetLike.GradedOne.one_mem.{0, u_2, u_2}\n          (Eq.symm.{u_2 + 1} (mul_one.{u_2} f)) n)\n        y)\n    \u2191y",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "declaration": "ArithCoh.PN.awayDegMap_comp",
+      "full_type": "@ArithCoh.PN.awayDegMap_comp.{u_1,\n    u_2} : \u2200 {R : Type u_1} {A : Type u_2} [inst : CommRing.{u_1} R] [inst_1 : CommRing.{u_2} A]\n  [inst_2 : Algebra.{u_1, u_2} R A] {\ud835\udc9c : Nat \u2192 Submodule.{u_1, u_2} R A} [inst_3 : GradedAlgebra.{0, u_1, u_2} \ud835\udc9c]\n  {d : Nat} {f : A} {d_1 e e' : Nat} (hf : Membership.mem.{u_2, u_2} (\ud835\udc9c d_1) f) (hd : LT.lt.{0} 0 d_1) {g g' x y : A}\n  (hg : Membership.mem.{u_2, u_2} (\ud835\udc9c e) g) (hx : Eq.{u_2 + 1} x (HMul.hMul.{u_2, u_2, u_2} f g))\n  (hg' : Membership.mem.{u_2, u_2} (\ud835\udc9c e') g') (hy : Eq.{u_2 + 1} y (HMul.hMul.{u_2, u_2, u_2} x g')) (n : Int)\n  (s : \u21a5(ArithCoh.PN.AwayDeg.{u_1, u_2} hf hd n)),\n  Eq.{u_2 + 1}\n    (\u2191((ArithCoh.PN.awayDegMap.{u_1, u_2} (ArithCoh.PN.mul_mem_x.{u_1, u_2} hf hg hx)\n          (ArithCoh.PN.awayDegMap_comp._proof_2 hd) hg' hy n)\n        ((ArithCoh.PN.awayDegMap.{u_1, u_2} hf hd hg hx n) s)))\n    ((ArithCoh.PN.locMap.{u_2}\n        (Exists.intro.{u_2 + 1} (HMul.hMul.{u_2, u_2, u_2} g g') (ArithCoh.PN.awayDegMap_comp._proof_3.{u_2} hx hy)))\n      \u2191s)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    }
+  ],
+  "artifact_facets": {
+    ".olean": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/source-only-variants/graph-point-slice01/official-projective-cache-restoration01/fresh-homogeneous-fraction-audit-preparation01/run01/HomogeneousFractionDegreeCompleteAudit.olean",
+      "sha256": "2b5aaa494eff9959758083ebb3ffc1eab586dcf350661d4a4e105f638886c3a1",
+      "bytes": 37120
+    }
+  },
+  "input_plan": {
+    "path": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/source-only-variants/graph-point-slice01/official-projective-cache-restoration01/fresh-homogeneous-fraction-audit-preparation01/AUDIT_PLAN.json",
+    "sha256": "86fec9c03d09fab0eb425388a6a8c1451fb4ff2de8acdf801cd801751d53539e",
+    "bytes": 25319
+  },
+  "driver": {
+    "path": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/source-only-variants/graph-point-slice01/official-projective-cache-restoration01/fresh-homogeneous-fraction-audit-preparation01/run_audit_once.py",
+    "sha256": "9356674433e8a9dfa613fb02803c1c17d0c3b0d1a23ecea9581dc665a85c1a14",
+    "bytes": 5236
+  },
+  "validation_passed": true,
+  "failure": null,
+  "no_canonical_source_artifact_or_manifest_changed": true
+}

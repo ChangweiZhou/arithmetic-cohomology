@@ -1,0 +1,41 @@
+{
+  "module": "FaltingsRRAddedEquationTopExtBoundary",
+  "source_sha256": "2a4076db3ed106c2cbb497ecb361c3612d0d39adc9826289f55be8dd1fbd66a1",
+  "publication_path": "verification/faltings-rr-20261021/isolated/2a4076db3ed1/FaltingsRRAddedEquationTopExtBoundary.lean",
+  "source_bytes": 3464,
+  "source_bytes_reverified": true,
+  "whole_file_success": {
+    "exit_code": 0,
+    "source_hash_key_in_receipt": "source_sha256",
+    "receipt_job_pointer": "/",
+    "original_receipt_sha256": "4bfbeffa09ff43b5f46ef2ead12459df3ba7bf8ab0fb79a08084e36f9325c9a5",
+    "original_log_sha256": "ca21e4a1d74bad4f2a9829e3d3b09822f66afc373ec5eb43e6710c42b2b59915",
+    "portable_log": "verification/faltings-rr-20261021/logs/ca21e4a1d74bad4f2a9829e3d3b09822f66afc373ec5eb43e6710c42b2b59915.log",
+    "portable_log_sha256": "ca21e4a1d74bad4f2a9829e3d3b09822f66afc373ec5eb43e6710c42b2b59915",
+    "compiler_source_argument": "FaltingsRRAddedEquationTopExtBoundary.lean"
+  },
+  "audit_status": "actual_named_endpoint_audits_standard_only",
+  "printed_axiom_audits": [
+    {
+      "declaration": "ArithCoh.Faltings.RRExtraEquation.cartierOrderedTopExtGenerator_boundary",
+      "axioms": [
+        "Quot.sound",
+        "propext",
+        "Classical.choice"
+      ],
+      "line": 2
+    }
+  ],
+  "own_source_endpoint_audit_count": 1,
+  "provenance_notes": [],
+  "scope": "Accepted as this exact module with its actual imported dependencies in the recorded companion-complete view; no all-inventory joint import or final RR claim.",
+  "limited_conclusion": "One-step top Ext boundary sends the actual ordered generator to the appended generator with the proved sign.",
+  "composition_status": "isolated_exact_checked_source_not_integrated",
+  "isolation_reason": "Depends on an isolated or conflicting checked module owner: FaltingsRRAddedEquationTopSyzygy",
+  "imports": [
+    "FaltingsRRAddedEquationTopSyzygy",
+    "FaltingsRRAddedEquationNaturality",
+    "Lean.Util.CollectAxioms"
+  ],
+  "joint_final_RR_checked": false
+}

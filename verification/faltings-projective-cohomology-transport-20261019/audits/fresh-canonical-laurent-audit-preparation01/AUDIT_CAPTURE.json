@@ -1,0 +1,508 @@
+{
+  "status": "FRESH_CANONICAL_LAURENT_FULL_TYPE_STANDARD_AXIOM_AUDIT_PASSED_PENDING_REVIEW",
+  "source": {
+    "path": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/source-only-variants/graph-point-slice01/official-projective-cache-restoration01/fresh-canonical-laurent-audit-preparation01/CanonicalLaurentFreshDonorsAudit.lean",
+    "sha256": "8815aa917bd1691a2bc81b1662526ff1b9c9c3eccaf256642a48527f463cf06f",
+    "bytes": 4144
+  },
+  "terminal": {
+    "path": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/source-only-variants/graph-point-slice01/official-projective-cache-restoration01/fresh-canonical-laurent-audit-preparation01/run01/TERMINAL_RECEIPT.json",
+    "sha256": "50c589bfb5c74f26499ecf98a081a36a1fdaafff9a3a6b66fa9ea611020f2c0c",
+    "bytes": 1622
+  },
+  "log": {
+    "path": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/source-only-variants/graph-point-slice01/official-projective-cache-restoration01/fresh-canonical-laurent-audit-preparation01/run01/audit.log",
+    "sha256": "ea5a928a439e39a48ea9c8b6e81fd9895d2a8424be267022feabe75457a19119",
+    "bytes": 30231
+  },
+  "reports": [
+    {
+      "declaration": "ArithCoh.PN.secAwayG",
+      "full_type": "@ArithCoh.PN.secAwayG.{u_1} : {R A : Type u_1} \u2192\n  [inst : CommRing.{u_1} R] \u2192\n    [inst_1 : CommRing.{u_1} A] \u2192\n      [inst_2 : Algebra.{u_1, u_1} R A] \u2192\n        (\ud835\udc9c : Nat \u2192 Submodule.{u_1, u_1} R A) \u2192\n          [inst_3 : GradedAlgebra.{0, u_1, u_1} \ud835\udc9c] \u2192\n            {f : A} \u2192\n              {m : Nat} \u2192\n                Membership.mem.{u_1, u_1} (\ud835\udc9c m) f \u2192\n                  LT.lt.{0} 0 m \u2192\n                    RingEquiv.{u_1, u_1}\n                      (\u2191(CategoryTheory.Functor.obj.{u_1, u_1, u_1, u_1 + 1}\n                          (AlgebraicGeometry.PresheafedSpace.presheaf.{u_1, u_1 + 1, u_1}\n                            (AlgebraicGeometry.SheafedSpace.toPresheafedSpace.{u_1 + 1, u_1, u_1}\n                              (AlgebraicGeometry.LocallyRingedSpace.toSheafedSpace.{u_1}\n                                (AlgebraicGeometry.Scheme.toLocallyRingedSpace.{u_1}\n                                  (AlgebraicGeometry.Proj.{u_1, u_1} \ud835\udc9c)))))\n                          (Opposite.op.{u_1 + 1} (AlgebraicGeometry.Proj.basicOpen.{u_1, u_1} \ud835\udc9c f))))\n                      (HomogeneousLocalization.Away.{0, u_1, u_1} \ud835\udc9c f)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "declaration": "ArithCoh.PN.secAwayG_symm_apply",
+      "full_type": "@ArithCoh.PN.secAwayG_symm_apply.{u_1} : \u2200 {R A : Type u_1} [inst : CommRing.{u_1} R] [inst_1 : CommRing.{u_1} A]\n  [inst_2 : Algebra.{u_1, u_1} R A] (\ud835\udc9c : Nat \u2192 Submodule.{u_1, u_1} R A) [inst_3 : GradedAlgebra.{0, u_1, u_1} \ud835\udc9c]\n  {f : A} {m : Nat} (hf : Membership.mem.{u_1, u_1} (\ud835\udc9c m) f) (hm : LT.lt.{0} 0 m)\n  (a : HomogeneousLocalization.Away.{0, u_1, u_1} \ud835\udc9c f),\n  Eq.{u_1 + 1} ((RingEquiv.symm.{u_1, u_1} (ArithCoh.PN.secAwayG.{u_1} \ud835\udc9c hf hm)) a)\n    ((CommRingCat.Hom.hom.{u_1} (AlgebraicGeometry.Proj.awayToSection.{u_1, u_1} \ud835\udc9c f)) a)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "declaration": "ArithCoh.PN.secAwayG_awayToSection",
+      "full_type": "@ArithCoh.PN.secAwayG_awayToSection.{u_1} : \u2200 {R A : Type u_1} [inst : CommRing.{u_1} R] [inst_1 : CommRing.{u_1} A]\n  [inst_2 : Algebra.{u_1, u_1} R A] (\ud835\udc9c : Nat \u2192 Submodule.{u_1, u_1} R A) [inst_3 : GradedAlgebra.{0, u_1, u_1} \ud835\udc9c]\n  {f : A} {m : Nat} (hf : Membership.mem.{u_1, u_1} (\ud835\udc9c m) f) (hm : LT.lt.{0} 0 m)\n  (a : HomogeneousLocalization.Away.{0, u_1, u_1} \ud835\udc9c f),\n  Eq.{u_1 + 1}\n    ((ArithCoh.PN.secAwayG.{u_1} \ud835\udc9c hf hm)\n      ((CommRingCat.Hom.hom.{u_1} (AlgebraicGeometry.Proj.awayToSection.{u_1, u_1} \ud835\udc9c f)) a))\n    a",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "declaration": "ArithCoh.PN.awayToSection_resO",
+      "full_type": "@ArithCoh.PN.awayToSection_resO.{u_1} : \u2200 {R A : Type u_1} [inst : CommRing.{u_1} R] [inst_1 : CommRing.{u_1} A]\n  [inst_2 : Algebra.{u_1, u_1} R A] {\ud835\udc9c : Nat \u2192 Submodule.{u_1, u_1} R A} [inst_3 : GradedAlgebra.{0, u_1, u_1} \ud835\udc9c]\n  {f g x : A} {e : Nat} (hg : Membership.mem.{u_1, u_1} (\ud835\udc9c e) g) (hx : Eq.{u_1 + 1} x (HMul.hMul.{u_1, u_1, u_1} f g))\n  (a : HomogeneousLocalization.Away.{0, u_1, u_1} \ud835\udc9c f)\n  (h : LE.le.{u_1} (AlgebraicGeometry.Proj.basicOpen.{u_1, u_1} \ud835\udc9c x) (AlgebraicGeometry.Proj.basicOpen.{u_1, u_1} \ud835\udc9c f)),\n  Eq.{u_1 + 1}\n    ((ArithCoh.Geom.resO.{u_1} h) ((CommRingCat.Hom.hom.{u_1} (AlgebraicGeometry.Proj.awayToSection.{u_1, u_1} \ud835\udc9c f)) a))\n    ((CommRingCat.Hom.hom.{u_1} (AlgebraicGeometry.Proj.awayToSection.{u_1, u_1} \ud835\udc9c x))\n      ((HomogeneousLocalization.awayMap.{0, u_1, u_1} \ud835\udc9c hg hx) a))",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "declaration": "ArithCoh.PN.secToLoc",
+      "full_type": "@ArithCoh.PN.secToLoc.{u_1} : {R A : Type u_1} \u2192\n  [inst : CommRing.{u_1} R] \u2192\n    [inst_1 : CommRing.{u_1} A] \u2192\n      [inst_2 : Algebra.{u_1, u_1} R A] \u2192\n        {\ud835\udc9c : Nat \u2192 Submodule.{u_1, u_1} R A} \u2192\n          [inst_3 : GradedAlgebra.{0, u_1, u_1} \ud835\udc9c] \u2192\n            {f : A} \u2192\n              {m : Nat} \u2192\n                Membership.mem.{u_1, u_1} (\ud835\udc9c m) f \u2192\n                  LT.lt.{0} 0 m \u2192\n                    RingHom.{u_1, u_1}\n                      (\u2191(CategoryTheory.Functor.obj.{u_1, u_1, u_1, u_1 + 1}\n                          (AlgebraicGeometry.PresheafedSpace.presheaf.{u_1, u_1 + 1, u_1}\n                            (AlgebraicGeometry.SheafedSpace.toPresheafedSpace.{u_1 + 1, u_1, u_1}\n                              (AlgebraicGeometry.LocallyRingedSpace.toSheafedSpace.{u_1}\n                                (AlgebraicGeometry.Scheme.toLocallyRingedSpace.{u_1}\n                                  (AlgebraicGeometry.Proj.{u_1, u_1} \ud835\udc9c)))))\n                          (Opposite.op.{u_1 + 1} (AlgebraicGeometry.Proj.basicOpen.{u_1, u_1} \ud835\udc9c f))))\n                      (Localization.Away.{u_1} f)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "declaration": "ArithCoh.PN.secToLoc_apply",
+      "full_type": "@ArithCoh.PN.secToLoc_apply.{u_1} : \u2200 {R A : Type u_1} [inst : CommRing.{u_1} R] [inst_1 : CommRing.{u_1} A]\n  [inst_2 : Algebra.{u_1, u_1} R A] {\ud835\udc9c : Nat \u2192 Submodule.{u_1, u_1} R A} [inst_3 : GradedAlgebra.{0, u_1, u_1} \ud835\udc9c]\n  {f : A} {m : Nat} (hf : Membership.mem.{u_1, u_1} (\ud835\udc9c m) f) (hm : LT.lt.{0} 0 m)\n  (s :\n    \u2191(CategoryTheory.Functor.obj.{u_1, u_1, u_1, u_1 + 1}\n        (AlgebraicGeometry.PresheafedSpace.presheaf.{u_1, u_1 + 1, u_1}\n          (AlgebraicGeometry.SheafedSpace.toPresheafedSpace.{u_1 + 1, u_1, u_1}\n            (AlgebraicGeometry.LocallyRingedSpace.toSheafedSpace.{u_1}\n              (AlgebraicGeometry.Scheme.toLocallyRingedSpace.{u_1} (AlgebraicGeometry.Proj.{u_1, u_1} \ud835\udc9c)))))\n        (Opposite.op.{u_1 + 1} (AlgebraicGeometry.Proj.basicOpen.{u_1, u_1} \ud835\udc9c f)))),\n  Eq.{u_1 + 1} ((ArithCoh.PN.secToLoc.{u_1} hf hm) s)\n    (HomogeneousLocalization.val.{0, u_1, u_1} ((ArithCoh.PN.secAwayG.{u_1} \ud835\udc9c hf hm) s))",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "declaration": "ArithCoh.PN.secToLoc_injective",
+      "full_type": "@ArithCoh.PN.secToLoc_injective.{u_1} : \u2200 {R A : Type u_1} [inst : CommRing.{u_1} R] [inst_1 : CommRing.{u_1} A]\n  [inst_2 : Algebra.{u_1, u_1} R A] {\ud835\udc9c : Nat \u2192 Submodule.{u_1, u_1} R A} [inst_3 : GradedAlgebra.{0, u_1, u_1} \ud835\udc9c]\n  {f : A} {m : Nat} (hf : Membership.mem.{u_1, u_1} (\ud835\udc9c m) f) (hm : LT.lt.{0} 0 m),\n  Function.Injective.{u_1 + 1, u_1 + 1} \u21d1(ArithCoh.PN.secToLoc.{u_1} hf hm)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "declaration": "ArithCoh.PN.secToLoc_awayToSection",
+      "full_type": "@ArithCoh.PN.secToLoc_awayToSection.{u_1} : \u2200 {R A : Type u_1} [inst : CommRing.{u_1} R] [inst_1 : CommRing.{u_1} A]\n  [inst_2 : Algebra.{u_1, u_1} R A] {\ud835\udc9c : Nat \u2192 Submodule.{u_1, u_1} R A} [inst_3 : GradedAlgebra.{0, u_1, u_1} \ud835\udc9c]\n  {f : A} {m : Nat} (hf : Membership.mem.{u_1, u_1} (\ud835\udc9c m) f) (hm : LT.lt.{0} 0 m)\n  (a : HomogeneousLocalization.Away.{0, u_1, u_1} \ud835\udc9c f),\n  Eq.{u_1 + 1}\n    ((ArithCoh.PN.secToLoc.{u_1} hf hm)\n      ((CommRingCat.Hom.hom.{u_1} (AlgebraicGeometry.Proj.awayToSection.{u_1, u_1} \ud835\udc9c f)) a))\n    (HomogeneousLocalization.val.{0, u_1, u_1} a)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "declaration": "ArithCoh.PN.secToLoc_congr",
+      "full_type": "@ArithCoh.PN.secToLoc_congr.{u_1} : \u2200 {R A : Type u_1} [inst : CommRing.{u_1} R] [inst_1 : CommRing.{u_1} A]\n  [inst_2 : Algebra.{u_1, u_1} R A] {\ud835\udc9c : Nat \u2192 Submodule.{u_1, u_1} R A} [inst_3 : GradedAlgebra.{0, u_1, u_1} \ud835\udc9c]\n  {f : A} {m m' : Nat} (hf : Membership.mem.{u_1, u_1} (\ud835\udc9c m) f) (hm : LT.lt.{0} 0 m)\n  (hf' : Membership.mem.{u_1, u_1} (\ud835\udc9c m') f) (hm' : LT.lt.{0} 0 m')\n  (s :\n    \u2191(CategoryTheory.Functor.obj.{u_1, u_1, u_1, u_1 + 1}\n        (AlgebraicGeometry.PresheafedSpace.presheaf.{u_1, u_1 + 1, u_1}\n          (AlgebraicGeometry.SheafedSpace.toPresheafedSpace.{u_1 + 1, u_1, u_1}\n            (AlgebraicGeometry.LocallyRingedSpace.toSheafedSpace.{u_1}\n              (AlgebraicGeometry.Scheme.toLocallyRingedSpace.{u_1} (AlgebraicGeometry.Proj.{u_1, u_1} \ud835\udc9c)))))\n        (Opposite.op.{u_1 + 1} (AlgebraicGeometry.Proj.basicOpen.{u_1, u_1} \ud835\udc9c f)))),\n  Eq.{u_1 + 1} ((ArithCoh.PN.secToLoc.{u_1} hf hm) s) ((ArithCoh.PN.secToLoc.{u_1} hf' hm') s)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "declaration": "ArithCoh.PN.secToLoc_resO",
+      "full_type": "@ArithCoh.PN.secToLoc_resO.{u_1} : \u2200 {R A : Type u_1} [inst : CommRing.{u_1} R] [inst_1 : CommRing.{u_1} A]\n  [inst_2 : Algebra.{u_1, u_1} R A] {\ud835\udc9c : Nat \u2192 Submodule.{u_1, u_1} R A} [inst_3 : GradedAlgebra.{0, u_1, u_1} \ud835\udc9c]\n  {f g x : A} {m e : Nat} (hf : Membership.mem.{u_1, u_1} (\ud835\udc9c m) f) (hm : LT.lt.{0} 0 m)\n  (hg : Membership.mem.{u_1, u_1} (\ud835\udc9c e) g) (hx : Eq.{u_1 + 1} x (HMul.hMul.{u_1, u_1, u_1} f g))\n  (h : LE.le.{u_1} (AlgebraicGeometry.Proj.basicOpen.{u_1, u_1} \ud835\udc9c x) (AlgebraicGeometry.Proj.basicOpen.{u_1, u_1} \ud835\udc9c f))\n  (s :\n    \u2191(CategoryTheory.Functor.obj.{u_1, u_1, u_1, u_1 + 1}\n        (AlgebraicGeometry.PresheafedSpace.presheaf.{u_1, u_1 + 1, u_1}\n          (AlgebraicGeometry.SheafedSpace.toPresheafedSpace.{u_1 + 1, u_1, u_1}\n            (AlgebraicGeometry.LocallyRingedSpace.toSheafedSpace.{u_1}\n              (AlgebraicGeometry.Scheme.toLocallyRingedSpace.{u_1} (AlgebraicGeometry.Proj.{u_1, u_1} \ud835\udc9c)))))\n        (Opposite.op.{u_1 + 1} (AlgebraicGeometry.Proj.basicOpen.{u_1, u_1} \ud835\udc9c f)))),\n  Eq.{u_1 + 1}\n    ((ArithCoh.PN.secToLoc.{u_1} (ArithCoh.PN.mul_mem_x.{u_1, u_1} hf hg hx) (ArithCoh.PN.secToLoc_resO._proof_2 hm))\n      ((ArithCoh.Geom.resO.{u_1} h) s))\n    ((ArithCoh.PN.locMap.{u_1} (Exists.intro.{u_1 + 1} g hx)) ((ArithCoh.PN.secToLoc.{u_1} hf hm) s))",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "declaration": "ArithCoh.Projective.twistCoord",
+      "full_type": "@ArithCoh.Projective.twistCoord : {R : Type} \u2192\n  [inst : CommRing.{0} R] \u2192\n    {N : Nat} \u2192\n      (n : Int) \u2192\n        (i : Fin (HAdd.hAdd.{0, 0, 0} N 1)) \u2192\n          {W : AlgebraicGeometry.Scheme.Opens.{0} (ArithCoh.Projective.space R N)} \u2192\n            LE.le.{0} W (ArithCoh.Projective.stdOpen R N i) \u2192\n              LinearEquiv.{0, 0, 0, 0}\n                (RingHom.id.{0}\n                  \u2191(CategoryTheory.Functor.obj.{0, 0, 0, 1}\n                      (AlgebraicGeometry.PresheafedSpace.presheaf.{0, 1, 0}\n                        (AlgebraicGeometry.SheafedSpace.toPresheafedSpace.{1, 0, 0}\n                          (AlgebraicGeometry.LocallyRingedSpace.toSheafedSpace.{0}\n                            (AlgebraicGeometry.Scheme.toLocallyRingedSpace.{0} (ArithCoh.Projective.space R N)))))\n                      (Opposite.op.{1} W)))\n                \u2191(CategoryTheory.Functor.obj.{0, 0, 0, 1}\n                    (AlgebraicGeometry.Scheme.Modules.presheaf.{0} (ArithCoh.Projective.PNTwist R N n))\n                    (Opposite.op.{1} W))\n                \u2191(CategoryTheory.Functor.obj.{0, 0, 0, 1}\n                    (AlgebraicGeometry.PresheafedSpace.presheaf.{0, 1, 0}\n                      (AlgebraicGeometry.SheafedSpace.toPresheafedSpace.{1, 0, 0}\n                        (AlgebraicGeometry.LocallyRingedSpace.toSheafedSpace.{0}\n                          (AlgebraicGeometry.Scheme.toLocallyRingedSpace.{0} (ArithCoh.Projective.space R N)))))\n                    (Opposite.op.{1} W))",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "declaration": "ArithCoh.Projective.twistRes",
+      "full_type": "@ArithCoh.Projective.twistRes : {R : Type} \u2192\n  [inst : CommRing.{0} R] \u2192\n    {N : Nat} \u2192\n      (n : Int) \u2192\n        {W W' : AlgebraicGeometry.Scheme.Opens.{0} (ArithCoh.Projective.space R N)} \u2192\n          LE.le.{0} W' W \u2192\n            AddMonoidHom.{0, 0}\n              \u2191(CategoryTheory.Functor.obj.{0, 0, 0, 1}\n                  (AlgebraicGeometry.Scheme.Modules.presheaf.{0} (ArithCoh.Projective.PNTwist R N n))\n                  (Opposite.op.{1} W))\n              \u2191(CategoryTheory.Functor.obj.{0, 0, 0, 1}\n                  (AlgebraicGeometry.Scheme.Modules.presheaf.{0} (ArithCoh.Projective.PNTwist R N n))\n                  (Opposite.op.{1} W'))",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "declaration": "ArithCoh.Projective.twistCoord_res",
+      "full_type": "@ArithCoh.Projective.twistCoord_res : \u2200 {R : Type} [inst : CommRing.{0} R] {N : Nat} (n : Int)\n  (i : Fin (HAdd.hAdd.{0, 0, 0} N 1)) {W W' : AlgebraicGeometry.Scheme.Opens.{0} (ArithCoh.Projective.space R N)}\n  (hW : LE.le.{0} W (ArithCoh.Projective.stdOpen R N i)) (h : LE.le.{0} W' W)\n  (s :\n    \u2191(CategoryTheory.Functor.obj.{0, 0, 0, 1}\n        (AlgebraicGeometry.Scheme.Modules.presheaf.{0} (ArithCoh.Projective.PNTwist R N n)) (Opposite.op.{1} W))),\n  Eq.{1} ((ArithCoh.Projective.twistCoord n i (LE.le.trans.{0} h hW)) ((ArithCoh.Projective.twistRes n h) s))\n    ((ArithCoh.Geom.resO.{0} h) ((ArithCoh.Projective.twistCoord n i hW) s))",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "declaration": "ArithCoh.Projective.away_smul_def",
+      "full_type": "@ArithCoh.Projective.away_smul_def : \u2200 {R : Type} [inst : CommRing.{0} R] {N : Nat} (n : Int)\n  (f : MvPolynomial.{0, 0} (Fin (HAdd.hAdd.{0, 0, 0} N 1)) R)\n  (z : HomogeneousLocalization.Away.{0, 0, 0} (ArithCoh.Projective.grading R N) f)\n  (s :\n    \u2191(CategoryTheory.Functor.obj.{0, 0, 0, 1}\n        (AlgebraicGeometry.Scheme.Modules.presheaf.{0} (ArithCoh.Projective.PNTwist R N n))\n        (Opposite.op.{1} (AlgebraicGeometry.Proj.basicOpen.{0, 0} (ArithCoh.Projective.grading R N) f)))),\n  Eq.{1} (HSMul.hSMul.{0, 0, 0} z s)\n    (HSMul.hSMul.{0, 0, 0}\n      ((CommRingCat.Hom.hom.{0} (AlgebraicGeometry.Proj.awayToSection.{0, 0} (ArithCoh.Projective.grading R N) f)) z) s)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "declaration": "ArithCoh.Projective.basicOpen_le_std",
+      "full_type": "@ArithCoh.Projective.basicOpen_le_std : \u2200 {R : Type} [inst : CommRing.{0} R] {N : Nat}\n  (i : Fin (HAdd.hAdd.{0, 0, 0} N 1)) {f g : MvPolynomial.{0, 0} (Fin (HAdd.hAdd.{0, 0, 0} N 1)) R},\n  Eq.{1} f (HMul.hMul.{0, 0, 0} (ArithCoh.Projective.Xn i) g) \u2192\n    LE.le.{0} (AlgebraicGeometry.Proj.basicOpen.{0, 0} (ArithCoh.Projective.grading R N) f)\n      (ArithCoh.Projective.stdOpen R N i)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "declaration": "ArithCoh.Projective.frameN",
+      "full_type": "@ArithCoh.Projective.frameN : {R : Type} \u2192\n  [inst : CommRing.{0} R] \u2192\n    {N : Nat} \u2192\n      Int \u2192\n        (i : Fin (HAdd.hAdd.{0, 0, 0} N 1)) \u2192\n          {f g : MvPolynomial.{0, 0} (Fin (HAdd.hAdd.{0, 0, 0} N 1)) R} \u2192\n            Eq.{1} f (HMul.hMul.{0, 0, 0} (ArithCoh.Projective.Xn i) g) \u2192 Units.{0} (Localization.Away.{0} f)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "declaration": "ArithCoh.Projective.sectionEquiv",
+      "full_type": "@ArithCoh.Projective.sectionEquiv : {R : Type} \u2192\n  [inst : CommRing.{0} R] \u2192\n    {N : Nat} \u2192\n      (n : Int) \u2192\n        (i : Fin (HAdd.hAdd.{0, 0, 0} N 1)) \u2192\n          {f : MvPolynomial.{0, 0} (Fin (HAdd.hAdd.{0, 0, 0} N 1)) R} \u2192\n            {d : Nat} \u2192\n              (hf : Membership.mem.{0, 0} (ArithCoh.Projective.grading R N d) f) \u2192\n                (hd : LT.lt.{0} 0 d) \u2192\n                  {g : MvPolynomial.{0, 0} (Fin (HAdd.hAdd.{0, 0, 0} N 1)) R} \u2192\n                    Membership.mem.{0, 0} (ArithCoh.Projective.grading R N (HSub.hSub.{0, 0, 0} d 1)) g \u2192\n                      Eq.{1} f (HMul.hMul.{0, 0, 0} (ArithCoh.Projective.Xn i) g) \u2192\n                        LinearEquiv.{0, 0, 0, 0}\n                          (RingHom.id.{0} (HomogeneousLocalization.Away.{0, 0, 0} (ArithCoh.Projective.grading R N) f))\n                          \u2191(CategoryTheory.Functor.obj.{0, 0, 0, 1}\n                              (AlgebraicGeometry.Scheme.Modules.presheaf.{0} (ArithCoh.Projective.PNTwist R N n))\n                              (Opposite.op.{1}\n                                (AlgebraicGeometry.Proj.basicOpen.{0, 0} (ArithCoh.Projective.grading R N) f)))\n                          \u21a5(ArithCoh.PN.AwayDeg.{0, 0} hf hd n)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "declaration": "ArithCoh.Projective.sectionEquiv_val",
+      "full_type": "@ArithCoh.Projective.sectionEquiv_val : \u2200 {R : Type} [inst : CommRing.{0} R] {N : Nat} (n : Int)\n  (i : Fin (HAdd.hAdd.{0, 0, 0} N 1)) {f : MvPolynomial.{0, 0} (Fin (HAdd.hAdd.{0, 0, 0} N 1)) R} {d : Nat}\n  (hf : Membership.mem.{0, 0} (ArithCoh.Projective.grading R N d) f) (hd : LT.lt.{0} 0 d)\n  {g : MvPolynomial.{0, 0} (Fin (HAdd.hAdd.{0, 0, 0} N 1)) R}\n  (hg : Membership.mem.{0, 0} (ArithCoh.Projective.grading R N (HSub.hSub.{0, 0, 0} d 1)) g)\n  (hfg : Eq.{1} f (HMul.hMul.{0, 0, 0} (ArithCoh.Projective.Xn i) g))\n  (s :\n    \u2191(CategoryTheory.Functor.obj.{0, 0, 0, 1}\n        (AlgebraicGeometry.Scheme.Modules.presheaf.{0} (ArithCoh.Projective.PNTwist R N n))\n        (Opposite.op.{1} (AlgebraicGeometry.Proj.basicOpen.{0, 0} (ArithCoh.Projective.grading R N) f)))),\n  Eq.{1} (\u2191((ArithCoh.Projective.sectionEquiv n i hf hd hg hfg) s))\n    (HMul.hMul.{0, 0, 0}\n      ((ArithCoh.PN.secToLoc.{0} hf hd)\n        ((ArithCoh.Projective.twistCoord n i (ArithCoh.Projective.basicOpen_le_std i hfg)) s))\n      \u2191(ArithCoh.Projective.frameN n i hfg))",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "declaration": "ArithCoh.Projective.frameN_eq_coordinatePower",
+      "full_type": "@ArithCoh.Projective.frameN_eq_coordinatePower : \u2200 {R : Type} [inst : CommRing.{0} R] {N : Nat} (n : Int)\n  (i : Fin (HAdd.hAdd.{0, 0, 0} N 1)) {f g : MvPolynomial.{0, 0} (Fin (HAdd.hAdd.{0, 0, 0} N 1)) R}\n  (hfg : Eq.{1} f (HMul.hMul.{0, 0, 0} (ArithCoh.Projective.Xn i) g)),\n  Eq.{1} (ArithCoh.Projective.frameN n i hfg) (ArithCoh.ProjectiveTwists.coordinatePowerAtProduct.{0} hfg n)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "declaration": "ArithCoh.Projective.sectionEquiv_val_eq_canonical",
+      "full_type": "@ArithCoh.Projective.sectionEquiv_val_eq_canonical : \u2200 {R : Type} [inst : CommRing.{0} R] {N : Nat} (n : Int)\n  (i : Fin (HAdd.hAdd.{0, 0, 0} N 1)) {f : MvPolynomial.{0, 0} (Fin (HAdd.hAdd.{0, 0, 0} N 1)) R} {d : Nat}\n  (hf : Membership.mem.{0, 0} (ArithCoh.Projective.grading R N d) f) (hd : LT.lt.{0} 0 d)\n  {g : MvPolynomial.{0, 0} (Fin (HAdd.hAdd.{0, 0, 0} N 1)) R}\n  (hg : Membership.mem.{0, 0} (ArithCoh.Projective.grading R N (HSub.hSub.{0, 0, 0} d 1)) g)\n  (hfg : Eq.{1} f (HMul.hMul.{0, 0, 0} (ArithCoh.Projective.Xn i) g))\n  (s :\n    \u2191(CategoryTheory.Functor.obj.{0, 0, 0, 1}\n        (AlgebraicGeometry.Scheme.Modules.presheaf.{0} (ArithCoh.Projective.PNTwist R N n))\n        (Opposite.op.{1} (AlgebraicGeometry.Proj.basicOpen.{0, 0} (ArithCoh.Projective.grading R N) f)))),\n  Eq.{1} \u2191((ArithCoh.Projective.sectionEquiv n i hf hd hg hfg) s)\n    \u2191((ArithCoh.Projective.PNTwist_productSections R N n i hg hfg) s)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "declaration": "ArithCoh.Projective.sectionEquiv_indep",
+      "full_type": "@ArithCoh.Projective.sectionEquiv_indep : \u2200 {R : Type} [inst : CommRing.{0} R] {N : Nat} (n : Int)\n  (i : Fin (HAdd.hAdd.{0, 0, 0} N 1)) {f : MvPolynomial.{0, 0} (Fin (HAdd.hAdd.{0, 0, 0} N 1)) R} {d : Nat}\n  (hf : Membership.mem.{0, 0} (ArithCoh.Projective.grading R N d) f) (hd : LT.lt.{0} 0 d)\n  {g : MvPolynomial.{0, 0} (Fin (HAdd.hAdd.{0, 0, 0} N 1)) R}\n  (hg : Membership.mem.{0, 0} (ArithCoh.Projective.grading R N (HSub.hSub.{0, 0, 0} d 1)) g)\n  (hfg : Eq.{1} f (HMul.hMul.{0, 0, 0} (ArithCoh.Projective.Xn i) g)) (j : Fin (HAdd.hAdd.{0, 0, 0} N 1))\n  {g' : MvPolynomial.{0, 0} (Fin (HAdd.hAdd.{0, 0, 0} N 1)) R}\n  (hg' : Membership.mem.{0, 0} (ArithCoh.Projective.grading R N (HSub.hSub.{0, 0, 0} d 1)) g')\n  (hfg' : Eq.{1} f (HMul.hMul.{0, 0, 0} (ArithCoh.Projective.Xn j) g'))\n  (s :\n    \u2191(CategoryTheory.Functor.obj.{0, 0, 0, 1}\n        (AlgebraicGeometry.Scheme.Modules.presheaf.{0} (ArithCoh.Projective.PNTwist R N n))\n        (Opposite.op.{1} (AlgebraicGeometry.Proj.basicOpen.{0, 0} (ArithCoh.Projective.grading R N) f)))),\n  Eq.{1} ((ArithCoh.Projective.sectionEquiv n i hf hd hg hfg) s)\n    ((ArithCoh.Projective.sectionEquiv n j hf hd hg' hfg') s)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "declaration": "ArithCoh.Projective.sectionEquiv_res_val",
+      "full_type": "@ArithCoh.Projective.sectionEquiv_res_val : \u2200 {R : Type} [inst : CommRing.{0} R] {N : Nat} (n : Int)\n  (i : Fin (HAdd.hAdd.{0, 0, 0} N 1)) {f : MvPolynomial.{0, 0} (Fin (HAdd.hAdd.{0, 0, 0} N 1)) R} {d : Nat}\n  (hf : Membership.mem.{0, 0} (ArithCoh.Projective.grading R N d) f) (hd : LT.lt.{0} 0 d)\n  {g : MvPolynomial.{0, 0} (Fin (HAdd.hAdd.{0, 0, 0} N 1)) R}\n  (hg : Membership.mem.{0, 0} (ArithCoh.Projective.grading R N (HSub.hSub.{0, 0, 0} d 1)) g)\n  (hfg : Eq.{1} f (HMul.hMul.{0, 0, 0} (ArithCoh.Projective.Xn i) g)) {e : Nat}\n  {h f' : MvPolynomial.{0, 0} (Fin (HAdd.hAdd.{0, 0, 0} N 1)) R}\n  (hh : Membership.mem.{0, 0} (ArithCoh.Projective.grading R N e) h) (hf' : Eq.{1} f' (HMul.hMul.{0, 0, 0} f h))\n  (j : Fin (HAdd.hAdd.{0, 0, 0} N 1)) {g\u2082 : MvPolynomial.{0, 0} (Fin (HAdd.hAdd.{0, 0, 0} N 1)) R}\n  (hg\u2082 : Membership.mem.{0, 0} (ArithCoh.Projective.grading R N (HSub.hSub.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} d e) 1)) g\u2082)\n  (hfg\u2082 : Eq.{1} f' (HMul.hMul.{0, 0, 0} (ArithCoh.Projective.Xn j) g\u2082))\n  (s :\n    \u2191(CategoryTheory.Functor.obj.{0, 0, 0, 1}\n        (AlgebraicGeometry.Scheme.Modules.presheaf.{0} (ArithCoh.Projective.PNTwist R N n))\n        (Opposite.op.{1} (AlgebraicGeometry.Proj.basicOpen.{0, 0} (ArithCoh.Projective.grading R N) f)))),\n  Eq.{1}\n    (\u2191((ArithCoh.Projective.sectionEquiv n j (ArithCoh.PN.mul_mem_x.{0, 0} hf hh hf')\n          (ArithCoh.Projective.sectionEquiv_res_val._proof_2 hd) hg\u2082 hfg\u2082)\n        ((ArithCoh.Projective.twistRes n\n            (AlgebraicGeometry.Proj.basicOpen_mono.{0, 0} (ArithCoh.Projective.grading R N) f f'\n              (Exists.intro.{1} h hf')))\n          s)))\n    ((ArithCoh.PN.locMap.{0} (Exists.intro.{1} h hf')) \u2191((ArithCoh.Projective.sectionEquiv n i hf hd hg hfg) s))",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "declaration": "ArithCoh.PNCoh.LR",
+      "full_type": "ArithCoh.PNCoh.LR : (R : Type) \u2192 [CommRing.{0} R] \u2192 Nat \u2192 Type",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "declaration": "ArithCoh.PNCoh.expHom",
+      "full_type": "ArithCoh.PNCoh.expHom : (N : Nat) \u2192\n  AddMonoidHom.{0, 0} (Finsupp.{0, 0} (Fin (HAdd.hAdd.{0, 0, 0} N 1)) Nat) (Fin (HAdd.hAdd.{0, 0, 0} N 1) \u2192 Int)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "declaration": "ArithCoh.PNCoh.expHom_apply",
+      "full_type": "@ArithCoh.PNCoh.expHom_apply : \u2200 {N : Nat} (e : Finsupp.{0, 0} (Fin (HAdd.hAdd.{0, 0, 0} N 1)) Nat)\n  (i : Fin (HAdd.hAdd.{0, 0, 0} N 1)), Eq.{1} ((ArithCoh.PNCoh.expHom N) e i) \u2191(e i)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "declaration": "ArithCoh.PNCoh.expHom_injective",
+      "full_type": "@ArithCoh.PNCoh.expHom_injective : \u2200 {N : Nat}, Function.Injective.{1, 1} \u21d1(ArithCoh.PNCoh.expHom N)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "declaration": "ArithCoh.PNCoh.polyToL",
+      "full_type": "ArithCoh.PNCoh.polyToL : (R : Type) \u2192\n  [inst : CommRing.{0} R] \u2192\n    (N : Nat) \u2192 RingHom.{0, 0} (MvPolynomial.{0, 0} (Fin (HAdd.hAdd.{0, 0, 0} N 1)) R) (ArithCoh.PNCoh.LR R N)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "declaration": "ArithCoh.PNCoh.polyToL_apply",
+      "full_type": "@ArithCoh.PNCoh.polyToL_apply : \u2200 {R : Type} [inst : CommRing.{0} R] {N : Nat}\n  (p : MvPolynomial.{0, 0} (Fin (HAdd.hAdd.{0, 0, 0} N 1)) R),\n  Eq.{1} ((ArithCoh.PNCoh.polyToL R N) p) (Finsupp.mapDomain.{0, 0, 0} (\u21d1(ArithCoh.PNCoh.expHom N)) p)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "declaration": "ArithCoh.PNCoh.polyToL_injective",
+      "full_type": "@ArithCoh.PNCoh.polyToL_injective : \u2200 {R : Type} [inst : CommRing.{0} R] {N : Nat},\n  Function.Injective.{1, 1} \u21d1(ArithCoh.PNCoh.polyToL R N)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "declaration": "ArithCoh.PNCoh.polyToL_monomial",
+      "full_type": "@ArithCoh.PNCoh.polyToL_monomial : \u2200 {R : Type} [inst : CommRing.{0} R] {N : Nat}\n  (e : Finsupp.{0, 0} (Fin (HAdd.hAdd.{0, 0, 0} N 1)) Nat) (r : R),\n  Eq.{1} ((ArithCoh.PNCoh.polyToL R N) ((MvPolynomial.monomial.{0, 0} e) r))\n    (AddMonoidAlgebra.single.{0, 0} ((ArithCoh.PNCoh.expHom N) e) r)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "declaration": "ArithCoh.PNCoh.polyToL_C",
+      "full_type": "@ArithCoh.PNCoh.polyToL_C : \u2200 {R : Type} [inst : CommRing.{0} R] {N : Nat} (r : R),\n  Eq.{1} ((ArithCoh.PNCoh.polyToL R N) (MvPolynomial.C.{0, 0} r)) (AddMonoidAlgebra.single.{0, 0} 0 r)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "declaration": "ArithCoh.PNCoh.ind",
+      "full_type": "@ArithCoh.PNCoh.ind : {N : Nat} \u2192 Finset.{0} (Fin (HAdd.hAdd.{0, 0, 0} N 1)) \u2192 Fin (HAdd.hAdd.{0, 0, 0} N 1) \u2192 Int",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "declaration": "ArithCoh.PNCoh.polyToL_Xprod",
+      "full_type": "@ArithCoh.PNCoh.polyToL_Xprod : \u2200 {R : Type} [inst : CommRing.{0} R] {N : Nat}\n  (I : Finset.{0} (Fin (HAdd.hAdd.{0, 0, 0} N 1))),\n  Eq.{1} ((ArithCoh.PNCoh.polyToL R N) (ArithCoh.PNCoh.Xprod R N I))\n    (AddMonoidAlgebra.single.{0, 0} (ArithCoh.PNCoh.ind I) 1)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "declaration": "ArithCoh.PNCoh.single_ind_mul_neg",
+      "full_type": "@ArithCoh.PNCoh.single_ind_mul_neg : \u2200 {R : Type} [inst : CommRing.{0} R] {N : Nat}\n  (g : Fin (HAdd.hAdd.{0, 0, 0} N 1) \u2192 Int),\n  Eq.{1} (HMul.hMul.{0, 0, 0} (AddMonoidAlgebra.single.{0, 0} g 1) (AddMonoidAlgebra.single.{0, 0} (Neg.neg.{0} g) 1)) 1",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "declaration": "ArithCoh.PNCoh.isUnit_polyToL_Xprod",
+      "full_type": "@ArithCoh.PNCoh.isUnit_polyToL_Xprod : \u2200 {R : Type} [inst : CommRing.{0} R] {N : Nat}\n  (I : Finset.{0} (Fin (HAdd.hAdd.{0, 0, 0} N 1))),\n  IsUnit.{0} ((ArithCoh.PNCoh.polyToL R N) (ArithCoh.PNCoh.Xprod R N I))",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "declaration": "ArithCoh.PNCoh.ell",
+      "full_type": "@ArithCoh.PNCoh.ell : {R : Type} \u2192\n  [inst : CommRing.{0} R] \u2192\n    {N : Nat} \u2192\n      (I : Finset.{0} (Fin (HAdd.hAdd.{0, 0, 0} N 1))) \u2192\n        RingHom.{0, 0} (Localization.Away.{0} (ArithCoh.PNCoh.Xprod R N I)) (ArithCoh.PNCoh.LR R N)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "declaration": "ArithCoh.PNCoh.ell_algebraMap",
+      "full_type": "@ArithCoh.PNCoh.ell_algebraMap : \u2200 {R : Type} [inst : CommRing.{0} R] {N : Nat}\n  (I : Finset.{0} (Fin (HAdd.hAdd.{0, 0, 0} N 1))) (a : MvPolynomial.{0, 0} (Fin (HAdd.hAdd.{0, 0, 0} N 1)) R),\n  Eq.{1}\n    ((ArithCoh.PNCoh.ell I)\n      ((algebraMap.{0, 0} (MvPolynomial.{0, 0} (Fin (HAdd.hAdd.{0, 0, 0} N 1)) R)\n          (Localization.Away.{0} (ArithCoh.PNCoh.Xprod R N I)))\n        a))\n    ((ArithCoh.PNCoh.polyToL R N) a)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "declaration": "ArithCoh.PNCoh.single_ind_pow",
+      "full_type": "@ArithCoh.PNCoh.single_ind_pow : \u2200 {R : Type} [inst : CommRing.{0} R] {N : Nat}\n  (I : Finset.{0} (Fin (HAdd.hAdd.{0, 0, 0} N 1))) (k : Nat),\n  Eq.{1} (HPow.hPow.{0, 0, 0} (AddMonoidAlgebra.single.{0, 0} (ArithCoh.PNCoh.ind I) 1) k)\n    (AddMonoidAlgebra.single.{0, 0} (HSMul.hSMul.{0, 0, 0} (\u2191k) (ArithCoh.PNCoh.ind I)) 1)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "declaration": "ArithCoh.PNCoh.ell_mk_mul",
+      "full_type": "@ArithCoh.PNCoh.ell_mk_mul : \u2200 {R : Type} [inst : CommRing.{0} R] {N : Nat}\n  (I : Finset.{0} (Fin (HAdd.hAdd.{0, 0, 0} N 1))) (a : MvPolynomial.{0, 0} (Fin (HAdd.hAdd.{0, 0, 0} N 1)) R)\n  (k : Nat),\n  Eq.{1}\n    (HMul.hMul.{0, 0, 0}\n      ((ArithCoh.PNCoh.ell I) (Localization.mk.{0} a (ArithCoh.PN.powSub.{0} (ArithCoh.PNCoh.Xprod R N I) k)))\n      (AddMonoidAlgebra.single.{0, 0} (HSMul.hSMul.{0, 0, 0} (\u2191k) (ArithCoh.PNCoh.ind I)) 1))\n    ((ArithCoh.PNCoh.polyToL R N) a)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "declaration": "ArithCoh.PNCoh.ell_mk",
+      "full_type": "@ArithCoh.PNCoh.ell_mk : \u2200 {R : Type} [inst : CommRing.{0} R] {N : Nat} (I : Finset.{0} (Fin (HAdd.hAdd.{0, 0, 0} N 1)))\n  (a : MvPolynomial.{0, 0} (Fin (HAdd.hAdd.{0, 0, 0} N 1)) R) (k : Nat),\n  Eq.{1} ((ArithCoh.PNCoh.ell I) (Localization.mk.{0} a (ArithCoh.PN.powSub.{0} (ArithCoh.PNCoh.Xprod R N I) k)))\n    (HMul.hMul.{0, 0, 0} ((ArithCoh.PNCoh.polyToL R N) a)\n      (AddMonoidAlgebra.single.{0, 0} (Neg.neg.{0} (HSMul.hSMul.{0, 0, 0} (\u2191k) (ArithCoh.PNCoh.ind I))) 1))",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "declaration": "ArithCoh.PNCoh.ell_locMap",
+      "full_type": "@ArithCoh.PNCoh.ell_locMap : \u2200 {R : Type} [inst : CommRing.{0} R] {N : Nat}\n  {I J : Finset.{0} (Fin (HAdd.hAdd.{0, 0, 0} N 1))}\n  (hdvd : Dvd.dvd.{0} (ArithCoh.PNCoh.Xprod R N I) (ArithCoh.PNCoh.Xprod R N J))\n  (y : Localization.Away.{0} (ArithCoh.PNCoh.Xprod R N I)),\n  Eq.{1} ((ArithCoh.PNCoh.ell J) ((ArithCoh.PN.locMap.{0} hdvd) y)) ((ArithCoh.PNCoh.ell I) y)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "declaration": "ArithCoh.PNCoh.ell_injective",
+      "full_type": "@ArithCoh.PNCoh.ell_injective : \u2200 {R : Type} [inst : CommRing.{0} R] {N : Nat}\n  (I : Finset.{0} (Fin (HAdd.hAdd.{0, 0, 0} N 1))), Function.Injective.{1, 1} \u21d1(ArithCoh.PNCoh.ell I)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "declaration": "ArithCoh.PNCoh.sum_ind",
+      "full_type": "@ArithCoh.PNCoh.sum_ind : \u2200 {N : Nat} (I : Finset.{0} (Fin (HAdd.hAdd.{0, 0, 0} N 1))),\n  Eq.{1} (\u2211 j, ArithCoh.PNCoh.ind I j) \u2191(Finset.card.{0} I)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "declaration": "ArithCoh.PNCoh.sum_expHom",
+      "full_type": "@ArithCoh.PNCoh.sum_expHom : \u2200 {N : Nat} (e : Finsupp.{0, 0} (Fin (HAdd.hAdd.{0, 0, 0} N 1)) Nat),\n  Eq.{1} (\u2211 j, (ArithCoh.PNCoh.expHom N) e j) \u2191(Finsupp.degree.{0, 0} e)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "declaration": "ArithCoh.PNCoh.adm_ell",
+      "full_type": "@ArithCoh.PNCoh.adm_ell : \u2200 {R : Type} [inst : CommRing.{0} R] {N : Nat}\n  {I : Finset.{0} (Fin (HAdd.hAdd.{0, 0, 0} N 1))} (hI : Finset.Nonempty.{0} I) {n : Int}\n  (y : Localization.Away.{0} (ArithCoh.PNCoh.Xprod R N I)),\n  Membership.mem.{0, 0} (ArithCoh.PN.AwayDeg.{0, 0} (ArithCoh.PNCoh.Xprod_mem I) (Iff.mpr Finset.card_pos.{0} hI) n) y \u2192\n    ArithCoh.Laurent.Adm.{0, 0} n I ((ArithCoh.PNCoh.ell I) y)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "declaration": "ArithCoh.PNCoh.single_mem_image",
+      "full_type": "@ArithCoh.PNCoh.single_mem_image : \u2200 {R : Type} [inst : CommRing.{0} R] {N : Nat}\n  {I : Finset.{0} (Fin (HAdd.hAdd.{0, 0, 0} N 1))} (hI : Finset.Nonempty.{0} I) {n : Int}\n  (x : Fin (HAdd.hAdd.{0, 0, 0} N 1) \u2192 Int),\n  And (Eq.{1} (\u2211 j, x j) n) (HasSubset.Subset.{0} (ArithCoh.Laurent.neg.{0} x) I) \u2192\n    \u2200 (r : R),\n      \u2203 y,\n        And\n          (Membership.mem.{0, 0}\n            (ArithCoh.PN.AwayDeg.{0, 0} (ArithCoh.PNCoh.Xprod_mem I) (Iff.mpr Finset.card_pos.{0} hI) n) y)\n          (Eq.{1} ((ArithCoh.PNCoh.ell I) y) (AddMonoidAlgebra.single.{0, 0} x r))",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "declaration": "ArithCoh.PNCoh.exists_ell_of_adm",
+      "full_type": "@ArithCoh.PNCoh.exists_ell_of_adm : \u2200 {R : Type} [inst : CommRing.{0} R] {N : Nat}\n  {I : Finset.{0} (Fin (HAdd.hAdd.{0, 0, 0} N 1))} (hI : Finset.Nonempty.{0} I) {n : Int}\n  (p : ArithCoh.Laurent.L.{0, 0} (Fin (HAdd.hAdd.{0, 0, 0} N 1)) R),\n  ArithCoh.Laurent.Adm.{0, 0} n I p \u2192\n    \u2203 y,\n      And\n        (Membership.mem.{0, 0}\n          (ArithCoh.PN.AwayDeg.{0, 0} (ArithCoh.PNCoh.Xprod_mem I) (Iff.mpr Finset.card_pos.{0} hI) n) y)\n        (Eq.{1} ((ArithCoh.PNCoh.ell I) y) p)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    }
+  ],
+  "artifact_facets": {
+    ".olean": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/source-only-variants/graph-point-slice01/official-projective-cache-restoration01/fresh-canonical-laurent-audit-preparation01/run01/CanonicalLaurentFreshDonorsAudit.olean",
+      "sha256": "1806a622470870b5b17d27f49d703c7f1c3322ddb7c2f01c351133951b1bf3be",
+      "bytes": 39072
+    }
+  },
+  "input_plan": {
+    "path": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/source-only-variants/graph-point-slice01/official-projective-cache-restoration01/fresh-canonical-laurent-audit-preparation01/AUDIT_PLAN.json",
+    "sha256": "eae9510197ccee6b523147d9ecc3840f316c79513d8e6f882e3d775fdcdf2eb2",
+    "bytes": 134411
+  },
+  "driver": {
+    "path": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/source-only-variants/graph-point-slice01/official-projective-cache-restoration01/fresh-canonical-laurent-audit-preparation01/run_audit_once.py",
+    "sha256": "353f98d5057f605c4051818b70639e98af05f2fb08b99fb15f2731ca6781319c",
+    "bytes": 5229
+  },
+  "validation_passed": true,
+  "failure": null,
+  "no_canonical_source_artifact_or_manifest_changed": true
+}

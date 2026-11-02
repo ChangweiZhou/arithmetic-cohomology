@@ -1,0 +1,59 @@
+{
+  "module": "FaltingsRRActualFiniteResidueReconcileAudit05",
+  "source_sha256": "b8d1b32a1b94988c8a2665791621748755c3ce753c44baef50fe955796216f8a",
+  "publication_path": "FaltingsRRActualFiniteResidueReconcileAudit05.lean",
+  "source_bytes": 531,
+  "source_bytes_reverified": true,
+  "whole_file_success": {
+    "exit_code": 0,
+    "source_hash_key_in_receipt": "audit_sha256",
+    "receipt_job_pointer": "/",
+    "original_receipt_sha256": "722d3453f6245d42bf905420a07d56e65672779f0eb7226cbfcba160804b1866",
+    "original_log_sha256": "34f5d87758abaa28141e2cb5759fd3f43ee3ab4b2019414da0497e897f590785",
+    "portable_log": "verification/faltings-rr-20261021/logs/34f5d87758abaa28141e2cb5759fd3f43ee3ab4b2019414da0497e897f590785.log",
+    "portable_log_sha256": "34f5d87758abaa28141e2cb5759fd3f43ee3ab4b2019414da0497e897f590785",
+    "compiler_source_argument": "FaltingsRRActualFiniteResidueReconcileAudit05.lean"
+  },
+  "audit_status": "printed_imported_declaration_audits_standard_only_no_own_endpoint_print",
+  "printed_axiom_audits": [
+    {
+      "declaration": "ArithCoh.Faltings.Calculus.originalFinitePrime_quotResidueEquiv",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "line": 4
+    },
+    {
+      "declaration": "ArithCoh.Faltings.Calculus.originalFinitePrime_schemeResidueEquiv",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "line": 14
+    },
+    {
+      "declaration": "ArithCoh.Faltings.Calculus.originalFinitePrime_schemeResidueFinite",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "line": 24
+    }
+  ],
+  "own_source_endpoint_audit_count": 0,
+  "provenance_notes": [
+    "This accepted file is the audit source. The receipt separately states that the imported donor source compilation exit was not observed; no such donor success is inferred."
+  ],
+  "scope": "Each recorded Lean invocation checks one complete source module, importing its dependencies; no final RR joint compilation claimed.",
+  "limited_conclusion": null,
+  "composition_status": "original_module_path_source_compatible_no_joint_build",
+  "isolation_reason": null,
+  "imports": [
+    "RequestProject.Faltings.Calculus.OriginalFinitePlaceResidueFields"
+  ],
+  "joint_final_RR_checked": false
+}

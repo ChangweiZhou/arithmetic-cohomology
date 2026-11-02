@@ -1,0 +1,45 @@
+{
+  "module": "FaltingsRROriginalQuotientH0Construction07Check",
+  "source_sha256": "892952a661e38bc11cdc165ef47a6b74f1e09cf63bfbf733fabf3e1e9ab2d379",
+  "publication_path": "verification/faltings-rr-20261021/isolated/892952a661e3/FaltingsRROriginalQuotientH0Construction07Check.lean",
+  "source_bytes": 15057,
+  "source_bytes_reverified": true,
+  "whole_file_success": {
+    "exit_code": 0,
+    "source_hash_key_in_receipt": "source_sha256",
+    "receipt_job_pointer": "/",
+    "original_receipt_sha256": "26fe5f15e8d9dc4d2a6ccab9a7fa87f0b51e89b28e98012ba819f912c6894a9f",
+    "original_log_sha256": "656c572c065ce30dabeb82a75a40041624d043d560fcb82d81882edaf4fa6d9d",
+    "portable_log": "verification/faltings-rr-20261021/logs/656c572c065ce30dabeb82a75a40041624d043d560fcb82d81882edaf4fa6d9d.log",
+    "portable_log_sha256": "656c572c065ce30dabeb82a75a40041624d043d560fcb82d81882edaf4fa6d9d",
+    "compiler_source_argument": "FaltingsRROriginalQuotientH0Construction07Check.lean"
+  },
+  "audit_status": "actual_named_endpoint_audits_standard_only",
+  "printed_axiom_audits": [
+    {
+      "declaration": "ArithCoh.Faltings.RiemannRochConstruction.arithmeticOriginalQuotientH0",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "line": 33
+    }
+  ],
+  "own_source_endpoint_audit_count": 1,
+  "provenance_notes": [],
+  "scope": "complete isolated source unit, checked against accepted import owners",
+  "limited_conclusion": null,
+  "composition_status": "isolated_exact_checked_source_not_integrated",
+  "isolation_reason": "Depends on an isolated or conflicting checked module owner: FaltingsRROriginalQuotientDefinitions",
+  "imports": [
+    "FaltingsRROriginalQuotientDefinitions",
+    "FaltingsRiemannRochBaseChange",
+    "RequestProject.DRR.Divisor.RelativeCartierCore",
+    "RequestProject.DRR.Divisor.SupportedQuotientH1",
+    "RequestProject.ClosedImmersion.PushforwardSectionsCore",
+    "RequestProject.Archimedean.OriginalPullbackUnitNaturality",
+    "RequestProject.TwistGeneration.KernelLinearSequencesCore"
+  ],
+  "joint_final_RR_checked": false
+}

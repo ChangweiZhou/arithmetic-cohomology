@@ -1,0 +1,323 @@
+@ArithCoh.TwistGeneration.resR.{u_1} : {X : AlgebraicGeometry.Scheme.{u_1}} →
+  {U V : AlgebraicGeometry.Scheme.Opens.{u_1} X} →
+    LE.le.{u_1} V U →
+      RingHom.{u_1, u_1}
+        ↑(CategoryTheory.Functor.obj.{u_1, u_1, u_1, u_1 + 1}
+            (AlgebraicGeometry.PresheafedSpace.presheaf.{u_1, u_1 + 1, u_1}
+              (AlgebraicGeometry.SheafedSpace.toPresheafedSpace.{u_1 + 1, u_1, u_1}
+                (AlgebraicGeometry.LocallyRingedSpace.toSheafedSpace.{u_1}
+                  (AlgebraicGeometry.Scheme.toLocallyRingedSpace.{u_1} X))))
+            (Opposite.op.{u_1 + 1} U))
+        ↑(CategoryTheory.Functor.obj.{u_1, u_1, u_1, u_1 + 1}
+            (AlgebraicGeometry.PresheafedSpace.presheaf.{u_1, u_1 + 1, u_1}
+              (AlgebraicGeometry.SheafedSpace.toPresheafedSpace.{u_1 + 1, u_1, u_1}
+                (AlgebraicGeometry.LocallyRingedSpace.toSheafedSpace.{u_1}
+                  (AlgebraicGeometry.Scheme.toLocallyRingedSpace.{u_1} X))))
+            (Opposite.op.{u_1 + 1} V))
+'ArithCoh.TwistGeneration.resR' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.TwistGeneration.resR_resR.{u_1} : ∀ {X : AlgebraicGeometry.Scheme.{u_1}}
+  {U V W : AlgebraicGeometry.Scheme.Opens.{u_1} X} (h : LE.le.{u_1} V U) (k : LE.le.{u_1} W V)
+  (a :
+    ↑(CategoryTheory.Functor.obj.{u_1, u_1, u_1, u_1 + 1}
+        (AlgebraicGeometry.PresheafedSpace.presheaf.{u_1, u_1 + 1, u_1}
+          (AlgebraicGeometry.SheafedSpace.toPresheafedSpace.{u_1 + 1, u_1, u_1}
+            (AlgebraicGeometry.LocallyRingedSpace.toSheafedSpace.{u_1}
+              (AlgebraicGeometry.Scheme.toLocallyRingedSpace.{u_1} X))))
+        (Opposite.op.{u_1 + 1} U))),
+  Eq.{u_1 + 1} ((ArithCoh.TwistGeneration.resR.{u_1} k) ((ArithCoh.TwistGeneration.resR.{u_1} h) a))
+    ((ArithCoh.TwistGeneration.resR.{u_1} (LE.le.trans.{u_1} k h)) a)
+'ArithCoh.TwistGeneration.resR_resR' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.TwistGeneration.resM.{u_1} : {X : AlgebraicGeometry.Scheme.{u_1}} →
+  (F : AlgebraicGeometry.Scheme.Modules.{u_1} X) →
+    {U V : AlgebraicGeometry.Scheme.Opens.{u_1} X} →
+      LE.le.{u_1} V U →
+        AddMonoidHom.{u_1, u_1}
+          ↑(CategoryTheory.Functor.obj.{u_1, u_1, u_1, u_1 + 1} (AlgebraicGeometry.Scheme.Modules.presheaf.{u_1} F)
+              (Opposite.op.{u_1 + 1} U))
+          ↑(CategoryTheory.Functor.obj.{u_1, u_1, u_1, u_1 + 1} (AlgebraicGeometry.Scheme.Modules.presheaf.{u_1} F)
+              (Opposite.op.{u_1 + 1} V))
+'ArithCoh.TwistGeneration.resM' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.TwistGeneration.resM_refl.{u_1} : ∀ {X : AlgebraicGeometry.Scheme.{u_1}}
+  (F : AlgebraicGeometry.Scheme.Modules.{u_1} X) {U : AlgebraicGeometry.Scheme.Opens.{u_1} X} (h : LE.le.{u_1} U U)
+  (s :
+    ↑(CategoryTheory.Functor.obj.{u_1, u_1, u_1, u_1 + 1} (AlgebraicGeometry.Scheme.Modules.presheaf.{u_1} F)
+        (Opposite.op.{u_1 + 1} U))),
+  Eq.{u_1 + 1} ((ArithCoh.TwistGeneration.resM.{u_1} F h) s) s
+'ArithCoh.TwistGeneration.resM_refl' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.TwistGeneration.resM_resM.{u_1} : ∀ {X : AlgebraicGeometry.Scheme.{u_1}}
+  (F : AlgebraicGeometry.Scheme.Modules.{u_1} X) {U V W : AlgebraicGeometry.Scheme.Opens.{u_1} X} (h : LE.le.{u_1} V U)
+  (k : LE.le.{u_1} W V)
+  (s :
+    ↑(CategoryTheory.Functor.obj.{u_1, u_1, u_1, u_1 + 1} (AlgebraicGeometry.Scheme.Modules.presheaf.{u_1} F)
+        (Opposite.op.{u_1 + 1} U))),
+  Eq.{u_1 + 1} ((ArithCoh.TwistGeneration.resM.{u_1} F k) ((ArithCoh.TwistGeneration.resM.{u_1} F h) s))
+    ((ArithCoh.TwistGeneration.resM.{u_1} F (LE.le.trans.{u_1} k h)) s)
+'ArithCoh.TwistGeneration.resM_resM' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.TwistGeneration.resM_smul.{u_1} : ∀ {X : AlgebraicGeometry.Scheme.{u_1}}
+  (F : AlgebraicGeometry.Scheme.Modules.{u_1} X) {U V : AlgebraicGeometry.Scheme.Opens.{u_1} X} (h : LE.le.{u_1} V U)
+  (a :
+    ↑(CategoryTheory.Functor.obj.{u_1, u_1, u_1, u_1 + 1}
+        (AlgebraicGeometry.PresheafedSpace.presheaf.{u_1, u_1 + 1, u_1}
+          (AlgebraicGeometry.SheafedSpace.toPresheafedSpace.{u_1 + 1, u_1, u_1}
+            (AlgebraicGeometry.LocallyRingedSpace.toSheafedSpace.{u_1}
+              (AlgebraicGeometry.Scheme.toLocallyRingedSpace.{u_1} X))))
+        (Opposite.op.{u_1 + 1} U)))
+  (s :
+    ↑(CategoryTheory.Functor.obj.{u_1, u_1, u_1, u_1 + 1} (AlgebraicGeometry.Scheme.Modules.presheaf.{u_1} F)
+        (Opposite.op.{u_1 + 1} U))),
+  Eq.{u_1 + 1} ((ArithCoh.TwistGeneration.resM.{u_1} F h) (HSMul.hSMul.{u_1, u_1, u_1} a s))
+    (HSMul.hSMul.{u_1, u_1, u_1} ((ArithCoh.TwistGeneration.resR.{u_1} h) a)
+      ((ArithCoh.TwistGeneration.resM.{u_1} F h) s))
+'ArithCoh.TwistGeneration.resM_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.TwistGeneration.resM_zero.{u_1} : ∀ {X : AlgebraicGeometry.Scheme.{u_1}}
+  (F : AlgebraicGeometry.Scheme.Modules.{u_1} X) {U V : AlgebraicGeometry.Scheme.Opens.{u_1} X} (h : LE.le.{u_1} V U),
+  Eq.{u_1 + 1} ((ArithCoh.TwistGeneration.resM.{u_1} F h) 0) 0
+'ArithCoh.TwistGeneration.resM_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.TwistGeneration.resM_sub.{u_1} : ∀ {X : AlgebraicGeometry.Scheme.{u_1}}
+  (F : AlgebraicGeometry.Scheme.Modules.{u_1} X) {U V : AlgebraicGeometry.Scheme.Opens.{u_1} X} (h : LE.le.{u_1} V U)
+  (s t :
+    ↑(CategoryTheory.Functor.obj.{u_1, u_1, u_1, u_1 + 1} (AlgebraicGeometry.Scheme.Modules.presheaf.{u_1} F)
+        (Opposite.op.{u_1 + 1} U))),
+  Eq.{u_1 + 1} ((ArithCoh.TwistGeneration.resM.{u_1} F h) (HSub.hSub.{u_1, u_1, u_1} s t))
+    (HSub.hSub.{u_1, u_1, u_1} ((ArithCoh.TwistGeneration.resM.{u_1} F h) s)
+      ((ArithCoh.TwistGeneration.resM.{u_1} F h) t))
+'ArithCoh.TwistGeneration.resM_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.TwistGeneration.finite_denominator_gluing.{u_1} : ∀ {X : AlgebraicGeometry.Scheme.{u_1}}
+  (F : AlgebraicGeometry.Scheme.Modules.{u_1} X) {ι : Type u_1} [Fintype.{u_1} ι]
+  (U : ι → AlgebraicGeometry.Scheme.Opens.{u_1} X) (V : AlgebraicGeometry.Scheme.Opens.{u_1} X)
+  (a :
+    (j : ι) →
+      ↑(CategoryTheory.Functor.obj.{u_1, u_1, u_1, u_1 + 1}
+          (AlgebraicGeometry.PresheafedSpace.presheaf.{u_1, u_1 + 1, u_1}
+            (AlgebraicGeometry.SheafedSpace.toPresheafedSpace.{u_1 + 1, u_1, u_1}
+              (AlgebraicGeometry.LocallyRingedSpace.toSheafedSpace.{u_1}
+                (AlgebraicGeometry.Scheme.toLocallyRingedSpace.{u_1} X))))
+          (Opposite.op.{u_1 + 1} (U j))))
+  (b :
+    (j k : ι) →
+      ↑(CategoryTheory.Functor.obj.{u_1, u_1, u_1, u_1 + 1}
+          (AlgebraicGeometry.PresheafedSpace.presheaf.{u_1, u_1 + 1, u_1}
+            (AlgebraicGeometry.SheafedSpace.toPresheafedSpace.{u_1 + 1, u_1, u_1}
+              (AlgebraicGeometry.LocallyRingedSpace.toSheafedSpace.{u_1}
+                (AlgebraicGeometry.Scheme.toLocallyRingedSpace.{u_1} X))))
+          (Opposite.op.{u_1 + 1} (U j ⊓ U k)))),
+  (∀ (j k : ι),
+      Eq.{u_1 + 1}
+        ((ArithCoh.TwistGeneration.resR.{u_1}
+            (have this := inf_le_left.{u_1};
+            this))
+          (a j))
+        (HMul.hMul.{u_1, u_1, u_1} (b j k) ((ArithCoh.TwistGeneration.resR.{u_1} inf_le_right.{u_1}) (a k)))) →
+    ∀
+      (s :
+        ↑(CategoryTheory.Functor.obj.{u_1, u_1, u_1, u_1 + 1} (AlgebraicGeometry.Scheme.Modules.presheaf.{u_1} F)
+            (Opposite.op.{u_1 + 1} V))),
+      (∀ (j : ι),
+          ∃ n t,
+            ∀ (W : AlgebraicGeometry.Scheme.Opens.{u_1} X) (hj : LE.le.{u_1} W (U j)) (hV : LE.le.{u_1} W V),
+              Eq.{u_1 + 1} ((ArithCoh.TwistGeneration.resM.{u_1} F hj) t)
+                (HSMul.hSMul.{u_1, u_1, u_1}
+                  (HPow.hPow.{u_1, 0, u_1} ((ArithCoh.TwistGeneration.resR.{u_1} hj) (a j)) n)
+                  ((ArithCoh.TwistGeneration.resM.{u_1} F hV) s))) →
+        (∀ (j k : ι)
+            (t :
+              ↑(CategoryTheory.Functor.obj.{u_1, u_1, u_1, u_1 + 1} (AlgebraicGeometry.Scheme.Modules.presheaf.{u_1} F)
+                  (Opposite.op.{u_1 + 1} (U j ⊓ U k)))),
+            (∀ (W : AlgebraicGeometry.Scheme.Opens.{u_1} X) (hW : LE.le.{u_1} W (U j ⊓ U k)),
+                LE.le.{u_1} W V → Eq.{u_1 + 1} ((ArithCoh.TwistGeneration.resM.{u_1} F hW) t) 0) →
+              ∃ n,
+                Eq.{u_1 + 1}
+                  (HSMul.hSMul.{u_1, u_1, u_1}
+                    (HPow.hPow.{u_1, 0, u_1}
+                      ((ArithCoh.TwistGeneration.resR.{u_1}
+                          (have this := inf_le_left.{u_1};
+                          this))
+                        (a j))
+                      n)
+                    t)
+                  0) →
+          ∃ m t,
+            And
+              (∀ (j k : ι),
+                Eq.{u_1 + 1} ((ArithCoh.TwistGeneration.resM.{u_1} F inf_le_left.{u_1}) (t j))
+                  (HSMul.hSMul.{u_1, u_1, u_1} (HPow.hPow.{u_1, 0, u_1} (b j k) m)
+                    ((ArithCoh.TwistGeneration.resM.{u_1} F inf_le_right.{u_1}) (t k))))
+              (∀ (j : ι) (W : AlgebraicGeometry.Scheme.Opens.{u_1} X) (hj : LE.le.{u_1} W (U j)) (hV : LE.le.{u_1} W V),
+                Eq.{u_1 + 1} ((ArithCoh.TwistGeneration.resM.{u_1} F hj) (t j))
+                  (HSMul.hSMul.{u_1, u_1, u_1}
+                    (HPow.hPow.{u_1, 0, u_1} ((ArithCoh.TwistGeneration.resR.{u_1} hj) (a j)) m)
+                    ((ArithCoh.TwistGeneration.resM.{u_1} F hV) s)))
+'ArithCoh.TwistGeneration.finite_denominator_gluing' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.TwistGeneration.resR_eq_resO.{u_1} : ∀ {X : AlgebraicGeometry.Scheme.{u_1}}
+  {U V : AlgebraicGeometry.Scheme.Opens.{u_1} X} (h : LE.le.{u_1} V U),
+  Eq.{u_1 + 1} (ArithCoh.TwistGeneration.resR.{u_1} h) (ArithCoh.Geom.resO.{u_1} h)
+'ArithCoh.TwistGeneration.resR_eq_resO' depends on axioms: [propext, Classical.choice, Quot.sound]
+ArithCoh.TwistGeneration.projective_exists_twisted_coefficients : ∀ (R : Type) [inst : CommRing.{0} R] (N : Nat)
+  (F : AlgebraicGeometry.Scheme.Modules.{0} (ArithCoh.Projective.space R N))
+  [SheafOfModules.IsQuasicoherent.{0, 0, 0} F] (i : Fin (HAdd.hAdd.{0, 0, 0} N 1))
+  (s :
+    ↑(CategoryTheory.Functor.obj.{0, 0, 0, 1} (AlgebraicGeometry.Scheme.Modules.presheaf.{0} F)
+        (Opposite.op.{1} (ArithCoh.Projective.standardOpen R N i)))),
+  ∃ m t,
+    And
+      (∀ (j k : Fin (HAdd.hAdd.{0, 0, 0} N 1)),
+        Eq.{1} ((ArithCoh.TwistGeneration.resM.{0} F inf_le_left.{0}) (t j))
+          (HSMul.hSMul.{0, 0, 0} (HPow.hPow.{0, 0, 0} (ArithCoh.Projective.coordinateRatio R N j k) m)
+            ((ArithCoh.TwistGeneration.resM.{0} F inf_le_right.{0}) (t k))))
+      (Eq.{1} (t i) s)
+'ArithCoh.TwistGeneration.projective_exists_twisted_coefficients' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ArithCoh.TwistGeneration.projective_twisted_coefficients_raise : ∀ (R : Type) [inst : CommRing.{0} R] (N : Nat)
+  (F : AlgebraicGeometry.Scheme.Modules.{0} (ArithCoh.Projective.space R N)) (i : Fin (HAdd.hAdd.{0, 0, 0} N 1))
+  (m q : Nat)
+  (t :
+    (j : Fin (HAdd.hAdd.{0, 0, 0} N 1)) →
+      ↑(CategoryTheory.Functor.obj.{0, 0, 0, 1} (AlgebraicGeometry.Scheme.Modules.presheaf.{0} F)
+          (Opposite.op.{1} (ArithCoh.Projective.standardOpen R N j)))),
+  (∀ (j k : Fin (HAdd.hAdd.{0, 0, 0} N 1)),
+      Eq.{1} ((ArithCoh.TwistGeneration.resM.{0} F inf_le_left.{0}) (t j))
+        (HSMul.hSMul.{0, 0, 0} (HPow.hPow.{0, 0, 0} (ArithCoh.Projective.coordinateRatio R N j k) m)
+          ((ArithCoh.TwistGeneration.resM.{0} F inf_le_right.{0}) (t k)))) →
+    And
+      (∀ (j k : Fin (HAdd.hAdd.{0, 0, 0} N 1)),
+        Eq.{1}
+          ((ArithCoh.TwistGeneration.resM.{0} F inf_le_left.{0})
+            (HSMul.hSMul.{0, 0, 0} (HPow.hPow.{0, 0, 0} (ArithCoh.Projective.coordinateSection R N j i) q) (t j)))
+          (HSMul.hSMul.{0, 0, 0}
+            (HPow.hPow.{0, 0, 0} (ArithCoh.Projective.coordinateRatio R N j k) (HAdd.hAdd.{0, 0, 0} m q))
+            ((ArithCoh.TwistGeneration.resM.{0} F inf_le_right.{0})
+              (HSMul.hSMul.{0, 0, 0} (HPow.hPow.{0, 0, 0} (ArithCoh.Projective.coordinateSection R N k i) q) (t k)))))
+      (Eq.{1} (HSMul.hSMul.{0, 0, 0} (HPow.hPow.{0, 0, 0} (ArithCoh.Projective.coordinateSection R N i i) q) (t i))
+        (t i))
+'ArithCoh.TwistGeneration.projective_twisted_coefficients_raise' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ArithCoh.TwistGeneration.projective_exists_eventually_twisted_coefficients : ∀ (R : Type) [inst : CommRing.{0} R]
+  (N : Nat) (F : AlgebraicGeometry.Scheme.Modules.{0} (ArithCoh.Projective.space R N))
+  [SheafOfModules.IsQuasicoherent.{0, 0, 0} F] (i : Fin (HAdd.hAdd.{0, 0, 0} N 1))
+  (s :
+    ↑(CategoryTheory.Functor.obj.{0, 0, 0, 1} (AlgebraicGeometry.Scheme.Modules.presheaf.{0} F)
+        (Opposite.op.{1} (ArithCoh.Projective.standardOpen R N i)))),
+  ∃ m₀,
+    ∀ (m : Nat),
+      LE.le.{0} m₀ m →
+        ∃ t,
+          And
+            (∀ (j k : Fin (HAdd.hAdd.{0, 0, 0} N 1)),
+              Eq.{1} ((ArithCoh.TwistGeneration.resM.{0} F inf_le_left.{0}) (t j))
+                (HSMul.hSMul.{0, 0, 0} (HPow.hPow.{0, 0, 0} (ArithCoh.Projective.coordinateRatio R N j k) m)
+                  ((ArithCoh.TwistGeneration.resM.{0} F inf_le_right.{0}) (t k))))
+            (Eq.{1} (t i) s)
+'ArithCoh.TwistGeneration.projective_exists_eventually_twisted_coefficients' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ArithCoh.Projective.twistCoefficient_dual_compatible : ∀ (R : Type) [inst : CommRing.{0} R] (N : Nat)
+  (F : AlgebraicGeometry.Scheme.Modules.{0} (ArithCoh.Projective.space R N)) (m : Nat)
+  (t :
+    (j : Fin (HAdd.hAdd.{0, 0, 0} N 1)) →
+      ↑(CategoryTheory.Functor.obj.{0, 0, 0, 1} (AlgebraicGeometry.Scheme.Modules.presheaf.{0} F)
+          (Opposite.op.{1} (ArithCoh.Projective.standardOpen R N j)))),
+  (∀ (j k : Fin (HAdd.hAdd.{0, 0, 0} N 1)),
+      Eq.{1} ((ArithCoh.Geom.moduleRes.{0} F inf_le_left.{0}) (t j))
+        (HSMul.hSMul.{0, 0, 0} (HPow.hPow.{0, 0, 0} (ArithCoh.Projective.coordinateRatio R N j k) m)
+          ((ArithCoh.Geom.moduleRes.{0} F inf_le_right.{0}) (t k)))) →
+    ∀ (j k : Fin (HAdd.hAdd.{0, 0, 0} N 1)),
+      Eq.{1}
+        (HSMul.hSMul.{0, 0, 0}
+          (ArithCoh.Geom.ChartCocycle.transition.{0} (ArithCoh.Projective.coordinatePowerCocycle R N (Neg.neg.{0} ↑m)) j
+            k)
+          ((ArithCoh.Geom.moduleRes.{0} F inf_le_left.{0}) (t j)))
+        ((ArithCoh.Geom.moduleRes.{0} F inf_le_right.{0}) (t k))
+'ArithCoh.Projective.twistCoefficient_dual_compatible' depends on axioms: [propext, Classical.choice, Quot.sound]
+ArithCoh.Projective.twistMapOfCompatible : (R : Type) →
+  [inst : CommRing.{0} R] →
+    (N : Nat) →
+      (F : AlgebraicGeometry.Scheme.Modules.{0} (ArithCoh.Projective.space R N)) →
+        (m : Nat) →
+          (t :
+              (j : Fin (HAdd.hAdd.{0, 0, 0} N 1)) →
+                ↑(CategoryTheory.Functor.obj.{0, 0, 0, 1} (AlgebraicGeometry.Scheme.Modules.presheaf.{0} F)
+                    (Opposite.op.{1} (ArithCoh.Projective.standardOpen R N j)))) →
+            (∀ (j k : Fin (HAdd.hAdd.{0, 0, 0} N 1)),
+                Eq.{1} ((ArithCoh.Geom.moduleRes.{0} F inf_le_left.{0}) (t j))
+                  (HSMul.hSMul.{0, 0, 0} (HPow.hPow.{0, 0, 0} (ArithCoh.Projective.coordinateRatio R N j k) m)
+                    ((ArithCoh.Geom.moduleRes.{0} F inf_le_right.{0}) (t k)))) →
+              Quiver.Hom.{0, 1} (ArithCoh.Projective.PNTwist R N (Neg.neg.{0} ↑m)) F
+'ArithCoh.Projective.twistMapOfCompatible' depends on axioms: [propext, Classical.choice, Quot.sound]
+ArithCoh.Projective.twistMapOfCompatible_app_frame : ∀ (R : Type) [inst : CommRing.{0} R] (N : Nat)
+  (F : AlgebraicGeometry.Scheme.Modules.{0} (ArithCoh.Projective.space R N)) (m : Nat)
+  (t :
+    (j : Fin (HAdd.hAdd.{0, 0, 0} N 1)) →
+      ↑(CategoryTheory.Functor.obj.{0, 0, 0, 1} (AlgebraicGeometry.Scheme.Modules.presheaf.{0} F)
+          (Opposite.op.{1} (ArithCoh.Projective.standardOpen R N j))))
+  (ht :
+    ∀ (j k : Fin (HAdd.hAdd.{0, 0, 0} N 1)),
+      Eq.{1} ((ArithCoh.Geom.moduleRes.{0} F inf_le_left.{0}) (t j))
+        (HSMul.hSMul.{0, 0, 0} (HPow.hPow.{0, 0, 0} (ArithCoh.Projective.coordinateRatio R N j k) m)
+          ((ArithCoh.Geom.moduleRes.{0} F inf_le_right.{0}) (t k))))
+  (j : Fin (HAdd.hAdd.{0, 0, 0} N 1)),
+  Eq.{1}
+    ((CategoryTheory.ConcreteCategory.hom.{0, 0, 1, 0}
+        (AlgebraicGeometry.Scheme.Modules.Hom.app.{0} (ArithCoh.Projective.twistMapOfCompatible R N F m t ht)
+          (ArithCoh.Projective.standardOpen R N j)))
+      ((LinearEquiv.symm.{0, 0, 0, 0} (ArithCoh.Projective.twistChartSections R N (Neg.neg.{0} ↑m) j le_rfl.{0})) 1))
+    (t j)
+'ArithCoh.Projective.twistMapOfCompatible_app_frame' depends on axioms: [propext, Classical.choice, Quot.sound]
+ArithCoh.Projective.twistMapOfCompatible_app_on_chart : ∀ (R : Type) [inst : CommRing.{0} R] (N : Nat)
+  (F : AlgebraicGeometry.Scheme.Modules.{0} (ArithCoh.Projective.space R N)) (m : Nat)
+  (t :
+    (j : Fin (HAdd.hAdd.{0, 0, 0} N 1)) →
+      ↑(CategoryTheory.Functor.obj.{0, 0, 0, 1} (AlgebraicGeometry.Scheme.Modules.presheaf.{0} F)
+          (Opposite.op.{1} (ArithCoh.Projective.standardOpen R N j))))
+  (ht :
+    ∀ (j k : Fin (HAdd.hAdd.{0, 0, 0} N 1)),
+      Eq.{1} ((ArithCoh.Geom.moduleRes.{0} F inf_le_left.{0}) (t j))
+        (HSMul.hSMul.{0, 0, 0} (HPow.hPow.{0, 0, 0} (ArithCoh.Projective.coordinateRatio R N j k) m)
+          ((ArithCoh.Geom.moduleRes.{0} F inf_le_right.{0}) (t k))))
+  (j : Fin (HAdd.hAdd.{0, 0, 0} N 1)) {W : AlgebraicGeometry.Scheme.Opens.{0} (ArithCoh.Projective.space R N)}
+  (hj : LE.le.{0} W (ArithCoh.Projective.standardOpen R N j))
+  (s :
+    ↑(CategoryTheory.Functor.obj.{0, 0, 0, 1}
+        (AlgebraicGeometry.Scheme.Modules.presheaf.{0} (ArithCoh.Projective.PNTwist R N (Neg.neg.{0} ↑m)))
+        (Opposite.op.{1} W))),
+  Eq.{1}
+    ((CategoryTheory.ConcreteCategory.hom.{0, 0, 1, 0}
+        (AlgebraicGeometry.Scheme.Modules.Hom.app.{0} (ArithCoh.Projective.twistMapOfCompatible R N F m t ht) W))
+      s)
+    (HSMul.hSMul.{0, 0, 0} ((ArithCoh.Projective.twistChartSections R N (Neg.neg.{0} ↑m) j hj) s)
+      ((ArithCoh.Geom.moduleRes.{0} F hj) (t j)))
+'ArithCoh.Projective.twistMapOfCompatible_app_on_chart' depends on axioms: [propext, Classical.choice, Quot.sound]
+ArithCoh.TwistGeneration.projective_exists_twist_map : ∀ (R : Type) [inst : CommRing.{0} R] (N : Nat)
+  (F : AlgebraicGeometry.Scheme.Modules.{0} (ArithCoh.Projective.space R N))
+  [SheafOfModules.IsQuasicoherent.{0, 0, 0} F] (i : Fin (HAdd.hAdd.{0, 0, 0} N 1))
+  (s :
+    ↑(CategoryTheory.Functor.obj.{0, 0, 0, 1} (AlgebraicGeometry.Scheme.Modules.presheaf.{0} F)
+        (Opposite.op.{1} (ArithCoh.Projective.standardOpen R N i)))),
+  ∃ m φ,
+    Eq.{1}
+      ((CategoryTheory.ConcreteCategory.hom.{0, 0, 1, 0}
+          (AlgebraicGeometry.Scheme.Modules.Hom.app.{0} φ (ArithCoh.Projective.standardOpen R N i)))
+        ((LinearEquiv.symm.{0, 0, 0, 0} (ArithCoh.Projective.twistChartSections R N (Neg.neg.{0} ↑m) i le_rfl.{0})) 1))
+      s
+'ArithCoh.TwistGeneration.projective_exists_twist_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+ArithCoh.TwistGeneration.projective_exists_eventually_twist_map : ∀ (R : Type) [inst : CommRing.{0} R] (N : Nat)
+  (F : AlgebraicGeometry.Scheme.Modules.{0} (ArithCoh.Projective.space R N))
+  [SheafOfModules.IsQuasicoherent.{0, 0, 0} F] (i : Fin (HAdd.hAdd.{0, 0, 0} N 1))
+  (s :
+    ↑(CategoryTheory.Functor.obj.{0, 0, 0, 1} (AlgebraicGeometry.Scheme.Modules.presheaf.{0} F)
+        (Opposite.op.{1} (ArithCoh.Projective.standardOpen R N i)))),
+  ∃ m₀,
+    ∀ (m : Nat),
+      LE.le.{0} m₀ m →
+        ∃ φ,
+          Eq.{1}
+            ((CategoryTheory.ConcreteCategory.hom.{0, 0, 1, 0}
+                (AlgebraicGeometry.Scheme.Modules.Hom.app.{0} φ (ArithCoh.Projective.standardOpen R N i)))
+              ((LinearEquiv.symm.{0, 0, 0, 0}
+                  (ArithCoh.Projective.twistChartSections R N (Neg.neg.{0} ↑m) i le_rfl.{0}))
+                1))
+            s
+'ArithCoh.TwistGeneration.projective_exists_eventually_twist_map' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

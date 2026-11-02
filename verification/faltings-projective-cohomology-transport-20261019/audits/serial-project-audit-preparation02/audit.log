@@ -1,0 +1,251 @@
+@ArithCoh.CechSys.System.ExactAt.{u_1, u_2,
+    u_3} : {ι : Type u_1} →
+  [LinearOrder.{u_1} ι] →
+    {R : Type u_3} → [inst : CommRing.{u_3} R] → ArithCoh.CechSys.System.{u_1, u_2, u_3} ι R → Nat → Prop
+'ArithCoh.CechSys.System.ExactAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.CechSys.System.Supp.{u_1, u_2,
+    u_3} : {ι : Type u_1} →
+  {R : Type u_3} →
+    [inst : CommRing.{u_3} R] →
+      (S : ArithCoh.CechSys.System.{u_1, u_2, u_3} ι R) →
+        Finset.{u_1} ι → ArithCoh.CechSys.System.Cochain.{u_1, u_2, u_3} S → Prop
+'ArithCoh.CechSys.System.Supp' depends on axioms: [propext, Quot.sound]
+@ArithCoh.CechSys.System.d_insert_max.{u_1, u_2,
+    u_3} : ∀ {ι : Type u_1} [inst : LinearOrder.{u_1} ι] {R : Type u_3} [inst_1 : CommRing.{u_3} R]
+  (S : ArithCoh.CechSys.System.{u_1, u_2, u_3} ι R) (c : ArithCoh.CechSys.System.Cochain.{u_1, u_2, u_3} S) {a : ι}
+  {J : Finset.{u_1} ι},
+  (∀ (x : ι), Membership.mem.{u_1, u_1} J x → LT.lt.{u_1} x a) →
+    Eq.{u_2 + 1} ((ArithCoh.CechSys.System.d.{u_1, u_2, u_3} S) c (Insert.insert.{u_1, u_1} a J))
+      (HAdd.hAdd.{u_2, u_2, u_2}
+        (HSMul.hSMul.{0, u_2, u_2} (HPow.hPow.{0, 0, 0} (-1) (Finset.card.{u_1} J))
+          ((ArithCoh.CechSys.System.ρ.{u_1, u_2, u_3} S (Finset.subset_insert.{u_1} a J)) (c J)))
+        (∑ i ∈ J,
+          HSMul.hSMul.{0, u_2, u_2} (ArithCoh.CechSys.sgn.{u_1} i (Finset.erase.{u_1} J i))
+            ((ArithCoh.CechSys.System.ρ.{u_1, u_2, u_3} S
+                (Finset.insert_subset_insert.{u_1} a (Finset.erase_subset.{u_1} i J)))
+              (c (Insert.insert.{u_1, u_1} a (Finset.erase.{u_1} J i))))))
+'ArithCoh.CechSys.System.d_insert_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.AffineAcyclic.basicOpen_mul_prod.{u_1,
+    u_2} : ∀ {X : AlgebraicGeometry.Scheme.{u_1}} {U : AlgebraicGeometry.Scheme.Opens.{u_1} X} {κ : Type u_2}
+  [DecidableEq.{u_2 + 1} κ]
+  (g :
+    ↑(CategoryTheory.Functor.obj.{u_1, u_1, u_1, u_1 + 1}
+        (AlgebraicGeometry.PresheafedSpace.presheaf.{u_1, u_1 + 1, u_1}
+          (AlgebraicGeometry.SheafedSpace.toPresheafedSpace.{u_1 + 1, u_1, u_1}
+            (AlgebraicGeometry.LocallyRingedSpace.toSheafedSpace.{u_1}
+              (AlgebraicGeometry.Scheme.toLocallyRingedSpace.{u_1} X))))
+        (Opposite.op.{u_1 + 1} U)))
+  (f :
+    κ →
+      ↑(CategoryTheory.Functor.obj.{u_1, u_1, u_1, u_1 + 1}
+          (AlgebraicGeometry.PresheafedSpace.presheaf.{u_1, u_1 + 1, u_1}
+            (AlgebraicGeometry.SheafedSpace.toPresheafedSpace.{u_1 + 1, u_1, u_1}
+              (AlgebraicGeometry.LocallyRingedSpace.toSheafedSpace.{u_1}
+                (AlgebraicGeometry.Scheme.toLocallyRingedSpace.{u_1} X))))
+          (Opposite.op.{u_1 + 1} U)))
+  (I : Finset.{u_2} κ),
+  Eq.{u_1 + 1} (AlgebraicGeometry.Scheme.basicOpen.{u_1} X (HMul.hMul.{u_1, u_1, u_1} g (∏ i ∈ I, f i)))
+    (AlgebraicGeometry.Scheme.basicOpen.{u_1} X g ⊓
+      Finset.inf.{u_1, u_2} I fun k => AlgebraicGeometry.Scheme.basicOpen.{u_1} X (f k))
+'ArithCoh.AffineAcyclic.basicOpen_mul_prod' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.AffineAcyclic.resL_refl.{u_1} : ∀ {X : AlgebraicGeometry.Scheme.{u_1}}
+  (L : AlgebraicGeometry.Scheme.Modules.{u_1} X) {W : AlgebraicGeometry.Scheme.Opens.{u_1} X} (h : LE.le.{u_1} W W)
+  (s :
+    ↑(CategoryTheory.Functor.obj.{u_1, u_1, u_1, u_1 + 1} (AlgebraicGeometry.Scheme.Modules.presheaf.{u_1} L)
+        (Opposite.op.{u_1 + 1} W))),
+  Eq.{u_1 + 1} ((ArithCoh.Projective.resL.{u_1} L h) s) s
+'ArithCoh.AffineAcyclic.resL_refl' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.AffineAcyclic.BasicAcyclic.{u_1} : {X : AlgebraicGeometry.Scheme.{u_1}} →
+  AlgebraicGeometry.Scheme.Opens.{u_1} X →
+    CategoryTheory.Sheaf.{u_1, u_1, u_1, u_1 + 1}
+        (Opens.grothendieckTopology.{u_1}
+          ↑(AlgebraicGeometry.LocallyRingedSpace.toTopCat.{u_1}
+              (AlgebraicGeometry.Scheme.toLocallyRingedSpace.{u_1} X)))
+        AddCommGrpCat.{u_1} →
+      Prop
+'ArithCoh.AffineAcyclic.BasicAcyclic' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.AffineAcyclic.modSysModule.{u_1,
+    u_2} : {X : AlgebraicGeometry.Scheme.{u_1}} →
+  (L : AlgebraicGeometry.Scheme.Modules.{u_1} X) →
+    (V : AlgebraicGeometry.Scheme.Opens.{u_1} X) →
+      {κ : Type u_2} →
+        [inst : LinearOrder.{u_2} κ] →
+          (W : κ → AlgebraicGeometry.Scheme.Opens.{u_1} X) →
+            (I : Finset.{u_2} κ) →
+              Module.{u_1, u_1}
+                ↑(CategoryTheory.Functor.obj.{u_1, u_1, u_1, u_1 + 1}
+                    (AlgebraicGeometry.PresheafedSpace.presheaf.{u_1, u_1 + 1, u_1}
+                      (AlgebraicGeometry.SheafedSpace.toPresheafedSpace.{u_1 + 1, u_1, u_1}
+                        (AlgebraicGeometry.LocallyRingedSpace.toSheafedSpace.{u_1}
+                          (AlgebraicGeometry.Scheme.toLocallyRingedSpace.{u_1} X))))
+                    (Opposite.op.{u_1 + 1} V))
+                ↑(CategoryTheory.Functor.obj.{u_1, u_1, u_1, u_1 + 1}
+                    (AlgebraicGeometry.Scheme.Modules.presheaf.{u_1} L)
+                    (Opposite.op.{u_1 + 1}
+                      (ArithCoh.SheafCech.OpenSys.O.{u_1, u_2} (ArithCoh.SheafCech.stdSys.{u_1, u_2} V W) I)))
+'ArithCoh.AffineAcyclic.modSysModule' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.AffineAcyclic.modSys.{u_1,
+    u_2} : {X : AlgebraicGeometry.Scheme.{u_1}} →
+  AlgebraicGeometry.Scheme.Modules.{u_1} X →
+    (V : AlgebraicGeometry.Scheme.Opens.{u_1} X) →
+      {κ : Type u_2} →
+        [LinearOrder.{u_2} κ] →
+          (κ → AlgebraicGeometry.Scheme.Opens.{u_1} X) →
+            ArithCoh.CechSys.System.{u_2, u_1, u_1} κ
+              ↑(CategoryTheory.Functor.obj.{u_1, u_1, u_1, u_1 + 1}
+                  (AlgebraicGeometry.PresheafedSpace.presheaf.{u_1, u_1 + 1, u_1}
+                    (AlgebraicGeometry.SheafedSpace.toPresheafedSpace.{u_1 + 1, u_1, u_1}
+                      (AlgebraicGeometry.LocallyRingedSpace.toSheafedSpace.{u_1}
+                        (AlgebraicGeometry.Scheme.toLocallyRingedSpace.{u_1} X))))
+                  (Opposite.op.{u_1 + 1} V))
+'ArithCoh.AffineAcyclic.modSys' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.CechSys.System.cone.{u_1, u_2,
+    u_3} : {ι : Type u_1} →
+  [inst : LinearOrder.{u_1} ι] →
+    {R : Type u_3} →
+      [inst_1 : CommRing.{u_3} R] →
+        (S : ArithCoh.CechSys.System.{u_1, u_2, u_3} ι R) →
+          (k : ι) →
+            ArithCoh.CechSys.System.Cochain.{u_1, u_2, u_3} S →
+              (I : Finset.{u_1} ι) → ArithCoh.CechSys.System.M.{u_1, u_2, u_3} S (Insert.insert.{u_1, u_1} k I)
+'ArithCoh.CechSys.System.cone' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.CechSys.System.cone_add.{u_1, u_2,
+    u_3} : ∀ {ι : Type u_1} [inst : LinearOrder.{u_1} ι] {R : Type u_3} [inst_1 : CommRing.{u_3} R]
+  (S : ArithCoh.CechSys.System.{u_1, u_2, u_3} ι R) (k : ι) (c c' : ArithCoh.CechSys.System.Cochain.{u_1, u_2, u_3} S)
+  (I : Finset.{u_1} ι),
+  Eq.{u_2 + 1}
+    (ArithCoh.CechSys.System.cone.{u_1, u_2, u_3} S k (HAdd.hAdd.{max u_1 u_2, max u_1 u_2, max u_1 u_2} c c') I)
+    (HAdd.hAdd.{u_2, u_2, u_2} (ArithCoh.CechSys.System.cone.{u_1, u_2, u_3} S k c I)
+      (ArithCoh.CechSys.System.cone.{u_1, u_2, u_3} S k c' I))
+'ArithCoh.CechSys.System.cone_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.CechSys.System.cone_smul.{u_1, u_2,
+    u_3} : ∀ {ι : Type u_1} [inst : LinearOrder.{u_1} ι] {R : Type u_3} [inst_1 : CommRing.{u_3} R]
+  (S : ArithCoh.CechSys.System.{u_1, u_2, u_3} ι R) (k : ι) (r : R)
+  (c : ArithCoh.CechSys.System.Cochain.{u_1, u_2, u_3} S) (I : Finset.{u_1} ι),
+  Eq.{u_2 + 1} (ArithCoh.CechSys.System.cone.{u_1, u_2, u_3} S k (HSMul.hSMul.{u_3, max u_1 u_2, max u_1 u_2} r c) I)
+    (HSMul.hSMul.{u_3, u_2, u_2} r (ArithCoh.CechSys.System.cone.{u_1, u_2, u_3} S k c I))
+'ArithCoh.CechSys.System.cone_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.CechSys.System.cone_zero.{u_1, u_2,
+    u_3} : ∀ {ι : Type u_1} [inst : LinearOrder.{u_1} ι] {R : Type u_3} [inst_1 : CommRing.{u_3} R]
+  (S : ArithCoh.CechSys.System.{u_1, u_2, u_3} ι R) (k : ι) (I : Finset.{u_1} ι),
+  Eq.{u_2 + 1} (ArithCoh.CechSys.System.cone.{u_1, u_2, u_3} S k 0 I) 0
+'ArithCoh.CechSys.System.cone_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.CechSys.System.cone_identity.{u_1, u_2,
+    u_3} : ∀ {ι : Type u_1} [inst : LinearOrder.{u_1} ι] {R : Type u_3} [inst_1 : CommRing.{u_3} R]
+  (S : ArithCoh.CechSys.System.{u_1, u_2, u_3} ι R) (k : ι) (c : ArithCoh.CechSys.System.Cochain.{u_1, u_2, u_3} S)
+  (J : Finset.{u_1} ι),
+  Eq.{u_2 + 1}
+    (HAdd.hAdd.{u_2, u_2, u_2}
+      (∑ i ∈ J,
+        HSMul.hSMul.{0, u_2, u_2} (ArithCoh.CechSys.sgn.{u_1} i (Finset.erase.{u_1} J i))
+          ((ArithCoh.CechSys.System.ρ.{u_1, u_2, u_3} S
+              (Finset.insert_subset_insert.{u_1} k (Finset.erase_subset.{u_1} i J)))
+            (ArithCoh.CechSys.System.cone.{u_1, u_2, u_3} S k c (Finset.erase.{u_1} J i))))
+      (ArithCoh.CechSys.System.cone.{u_1, u_2, u_3} S k ((ArithCoh.CechSys.System.d.{u_1, u_2, u_3} S) c) J))
+    ((ArithCoh.CechSys.System.ρ.{u_1, u_2, u_3} S (Finset.subset_insert.{u_1} k J)) (c J))
+'ArithCoh.CechSys.System.cone_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.CechSys.System.exactAt_of_localizing.{u_1, u_2,
+    u_3} : ∀ {ι : Type u_1} [inst : LinearOrder.{u_1} ι] [Fintype.{u_1} ι] {A : Type u_3} [inst_2 : CommRing.{u_3} A]
+  (S : ArithCoh.CechSys.System.{u_1, u_2, u_3} ι A) (f : ι → A),
+  Eq.{u_3 + 1} (Ideal.span.{u_3} (Set.range.{u_3, u_1 + 1} f)) Top.top.{u_3} →
+    (∀ (I : Finset.{u_1} ι) (k : ι) (x : ArithCoh.CechSys.System.M.{u_1, u_2, u_3} S (Insert.insert.{u_1, u_1} k I)),
+        ∃ n y,
+          Eq.{u_2 + 1} ((ArithCoh.CechSys.System.ρ.{u_1, u_2, u_3} S (Finset.subset_insert.{u_1} k I)) y)
+            (HSMul.hSMul.{u_3, u_2, u_2} (HPow.hPow.{u_3, 0, u_3} (f k) n) x)) →
+      (∀ (I : Finset.{u_1} ι) (k : ι) (y : ArithCoh.CechSys.System.M.{u_1, u_2, u_3} S I),
+          Eq.{u_2 + 1} ((ArithCoh.CechSys.System.ρ.{u_1, u_2, u_3} S (Finset.subset_insert.{u_1} k I)) y) 0 →
+            ∃ n, Eq.{u_2 + 1} (HSMul.hSMul.{u_3, u_2, u_2} (HPow.hPow.{u_3, 0, u_3} (f k) n) y) 0) →
+        ∀ (q : Nat), ArithCoh.CechSys.System.ExactAt.{u_1, u_2, u_3} S q
+'ArithCoh.CechSys.System.exactAt_of_localizing' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.AffineAcyclic.basicAcyclic_of_localizesOn.{u_1} : ∀ {X : AlgebraicGeometry.Scheme.{u_1}}
+  {L : AlgebraicGeometry.Scheme.Modules.{u_1} X} {U : AlgebraicGeometry.Scheme.Opens.{u_1} X},
+  AlgebraicGeometry.IsAffineOpen.{u_1} U →
+    ArithCoh.Projective.LocalizesOn.{u_1} L U →
+      ArithCoh.AffineAcyclic.BasicAcyclic.{u_1} U (ArithCoh.Curves.modAb.{u_1} L)
+'ArithCoh.AffineAcyclic.basicAcyclic_of_localizesOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.CechSys.System.d_pair.{u_1, u_2,
+    u_3} : ∀ {ι : Type u_1} [inst : LinearOrder.{u_1} ι] {R : Type u_3} [inst_1 : CommRing.{u_3} R]
+  (S : ArithCoh.CechSys.System.{u_1, u_2, u_3} ι R) (c : ArithCoh.CechSys.System.Cochain.{u_1, u_2, u_3} S) {i j : ι},
+  LT.lt.{u_1} i j →
+    Eq.{u_2 + 1}
+      ((ArithCoh.CechSys.System.d.{u_1, u_2, u_3} S) c (Insert.insert.{u_1, u_1} i (Singleton.singleton.{u_1, u_1} j)))
+      (HSub.hSub.{u_2, u_2, u_2}
+        ((ArithCoh.CechSys.System.ρ.{u_1, u_2, u_3} S ArithCoh.CechSys.System.d_pair._proof_1.{u_1})
+          (c (Singleton.singleton.{u_1, u_1} j)))
+        ((ArithCoh.CechSys.System.ρ.{u_1, u_2, u_3} S ArithCoh.CechSys.System.d_pair._proof_2.{u_1})
+          (c (Singleton.singleton.{u_1, u_1} i))))
+'ArithCoh.CechSys.System.d_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.SheafCech.glue0.{u_1,
+    u_2} : ∀ {X : TopCat.{u_1}} {ι : Type u_2} [inst : LinearOrder.{u_2} ι]
+  (F : CategoryTheory.Sheaf.{u_1, u_1, u_1, u_1 + 1} (Opens.grothendieckTopology.{u_1} ↑X) AddCommGrpCat.{u_1}),
+  ArithCoh.SheafCech.Flasque.{u_1} F →
+    ∀ (O : ArithCoh.SheafCech.OpenSys.{u_1, u_2} X ι) (T : Finset.{u_2} ι)
+      (c : ArithCoh.CechSys.System.Cochain.{u_2, u_1, 0} (ArithCoh.SheafCech.sys.{u_1, u_2} F O)),
+      ArithCoh.CechSys.System.Conc.{u_2, u_1, 0} (ArithCoh.SheafCech.sys.{u_1, u_2} F O) 1 c →
+        (∀ (J : Finset.{u_2} ι),
+            HasSubset.Subset.{u_2} J T →
+              Eq.{u_1 + 1} ((ArithCoh.CechSys.System.d.{u_2, u_1, 0} (ArithCoh.SheafCech.sys.{u_1, u_2} F O)) c J) 0) →
+          ∃ b,
+            And (ArithCoh.CechSys.System.Conc.{u_2, u_1, 0} (ArithCoh.SheafCech.sys.{u_1, u_2} F O) 0 b)
+              (And (ArithCoh.CechSys.System.Supp.{u_2, u_1, 0} (ArithCoh.SheafCech.sys.{u_1, u_2} F O) T b)
+                (∀ (J : Finset.{u_2} ι),
+                  HasSubset.Subset.{u_2} J T →
+                    Eq.{u_1 + 1} ((ArithCoh.CechSys.System.d.{u_2, u_1, 0} (ArithCoh.SheafCech.sys.{u_1, u_2} F O)) b J)
+                      (c J)))
+'ArithCoh.SheafCech.glue0' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.SheafCech.mapCochain.{u_1,
+    u_2} : {X : TopCat.{u_1}} →
+  {ι : Type u_2} →
+    [inst : LinearOrder.{u_2} ι] →
+      {F G : CategoryTheory.Sheaf.{u_1, u_1, u_1, u_1 + 1} (Opens.grothendieckTopology.{u_1} ↑X) AddCommGrpCat.{u_1}} →
+        Quiver.Hom.{u_1, u_1 + 1} F G →
+          (O : ArithCoh.SheafCech.OpenSys.{u_1, u_2} X ι) →
+            ArithCoh.CechSys.System.Cochain.{u_2, u_1, 0} (ArithCoh.SheafCech.sys.{u_1, u_2} F O) →
+              ArithCoh.CechSys.System.Cochain.{u_2, u_1, 0} (ArithCoh.SheafCech.sys.{u_1, u_2} G O)
+'ArithCoh.SheafCech.mapCochain' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.SheafCech.mapCochain_add.{u_1,
+    u_2} : ∀ {X : TopCat.{u_1}} {ι : Type u_2} [inst : LinearOrder.{u_2} ι]
+  {F G : CategoryTheory.Sheaf.{u_1, u_1, u_1, u_1 + 1} (Opens.grothendieckTopology.{u_1} ↑X) AddCommGrpCat.{u_1}}
+  (φ : Quiver.Hom.{u_1, u_1 + 1} F G) (O : ArithCoh.SheafCech.OpenSys.{u_1, u_2} X ι)
+  (c c' : ArithCoh.CechSys.System.Cochain.{u_2, u_1, 0} (ArithCoh.SheafCech.sys.{u_1, u_2} F O)),
+  Eq.{max (u_1 + 1) (u_2 + 1)}
+    (ArithCoh.SheafCech.mapCochain.{u_1, u_2} φ O (HAdd.hAdd.{max u_1 u_2, max u_1 u_2, max u_1 u_2} c c'))
+    (HAdd.hAdd.{max u_1 u_2, max u_1 u_2, max u_1 u_2} (ArithCoh.SheafCech.mapCochain.{u_1, u_2} φ O c)
+      (ArithCoh.SheafCech.mapCochain.{u_1, u_2} φ O c'))
+'ArithCoh.SheafCech.mapCochain_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.SheafCech.mapCochain_sub.{u_1,
+    u_2} : ∀ {X : TopCat.{u_1}} {ι : Type u_2} [inst : LinearOrder.{u_2} ι]
+  {F G : CategoryTheory.Sheaf.{u_1, u_1, u_1, u_1 + 1} (Opens.grothendieckTopology.{u_1} ↑X) AddCommGrpCat.{u_1}}
+  (φ : Quiver.Hom.{u_1, u_1 + 1} F G) (O : ArithCoh.SheafCech.OpenSys.{u_1, u_2} X ι)
+  (c c' : ArithCoh.CechSys.System.Cochain.{u_2, u_1, 0} (ArithCoh.SheafCech.sys.{u_1, u_2} F O)),
+  Eq.{max (u_1 + 1) (u_2 + 1)}
+    (ArithCoh.SheafCech.mapCochain.{u_1, u_2} φ O (HSub.hSub.{max u_1 u_2, max u_1 u_2, max u_1 u_2} c c'))
+    (HSub.hSub.{max u_1 u_2, max u_1 u_2, max u_1 u_2} (ArithCoh.SheafCech.mapCochain.{u_1, u_2} φ O c)
+      (ArithCoh.SheafCech.mapCochain.{u_1, u_2} φ O c'))
+'ArithCoh.SheafCech.mapCochain_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.SheafCech.mapCochain_zero.{u_1,
+    u_2} : ∀ {X : TopCat.{u_1}} {ι : Type u_2} [inst : LinearOrder.{u_2} ι]
+  {F G : CategoryTheory.Sheaf.{u_1, u_1, u_1, u_1 + 1} (Opens.grothendieckTopology.{u_1} ↑X) AddCommGrpCat.{u_1}}
+  (φ : Quiver.Hom.{u_1, u_1 + 1} F G) (O : ArithCoh.SheafCech.OpenSys.{u_1, u_2} X ι),
+  Eq.{max (u_1 + 1) (u_2 + 1)} (ArithCoh.SheafCech.mapCochain.{u_1, u_2} φ O 0) 0
+'ArithCoh.SheafCech.mapCochain_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.SheafCech.d_mapCochain.{u_1,
+    u_2} : ∀ {X : TopCat.{u_1}} {ι : Type u_2} [inst : LinearOrder.{u_2} ι]
+  {F G : CategoryTheory.Sheaf.{u_1, u_1, u_1, u_1 + 1} (Opens.grothendieckTopology.{u_1} ↑X) AddCommGrpCat.{u_1}}
+  (φ : Quiver.Hom.{u_1, u_1 + 1} F G) (O : ArithCoh.SheafCech.OpenSys.{u_1, u_2} X ι)
+  (c : ArithCoh.CechSys.System.Cochain.{u_2, u_1, 0} (ArithCoh.SheafCech.sys.{u_1, u_2} F O)),
+  Eq.{max (u_1 + 1) (u_2 + 1)}
+    ((ArithCoh.CechSys.System.d.{u_2, u_1, 0} (ArithCoh.SheafCech.sys.{u_1, u_2} G O))
+      (ArithCoh.SheafCech.mapCochain.{u_1, u_2} φ O c))
+    (ArithCoh.SheafCech.mapCochain.{u_1, u_2} φ O
+      ((ArithCoh.CechSys.System.d.{u_2, u_1, 0} (ArithCoh.SheafCech.sys.{u_1, u_2} F O)) c))
+'ArithCoh.SheafCech.d_mapCochain' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.SheafCech.Conc.mapCochain.{u_1,
+    u_2} : ∀ {X : TopCat.{u_1}} {ι : Type u_2} [inst : LinearOrder.{u_2} ι]
+  {F G : CategoryTheory.Sheaf.{u_1, u_1, u_1, u_1 + 1} (Opens.grothendieckTopology.{u_1} ↑X) AddCommGrpCat.{u_1}}
+  {φ : Quiver.Hom.{u_1, u_1 + 1} F G} {O : ArithCoh.SheafCech.OpenSys.{u_1, u_2} X ι} {n : Nat}
+  {c : ArithCoh.CechSys.System.Cochain.{u_2, u_1, 0} (ArithCoh.SheafCech.sys.{u_1, u_2} F O)},
+  ArithCoh.CechSys.System.Conc.{u_2, u_1, 0} (ArithCoh.SheafCech.sys.{u_1, u_2} F O) n c →
+    ArithCoh.CechSys.System.Conc.{u_2, u_1, 0} (ArithCoh.SheafCech.sys.{u_1, u_2} G O) n
+      (ArithCoh.SheafCech.mapCochain.{u_1, u_2} φ O c)
+'ArithCoh.SheafCech.Conc.mapCochain' depends on axioms: [propext, Classical.choice, Quot.sound]

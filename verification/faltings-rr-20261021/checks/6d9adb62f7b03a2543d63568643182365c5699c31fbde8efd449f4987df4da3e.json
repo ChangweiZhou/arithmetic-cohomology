@@ -1,0 +1,50 @@
+{
+  "module": "FaltingsRRActualVerticalFoldHead",
+  "source_sha256": "6d9adb62f7b03a2543d63568643182365c5699c31fbde8efd449f4987df4da3e",
+  "publication_path": "verification/faltings-rr-20261021/isolated/6d9adb62f7b0/FaltingsRRActualVerticalFoldHead.lean",
+  "source_bytes": 3039,
+  "source_bytes_reverified": true,
+  "whole_file_success": {
+    "exit_code": 0,
+    "source_hash_key_in_receipt": "source_sha256",
+    "receipt_job_pointer": "/",
+    "original_receipt_sha256": "a6edcc32651d27114e578a4d58eb977b8b491ee73e9823efaf440e3045631788",
+    "original_log_sha256": "585f83c04df95fd81b54411f13010a2a868e69601b8570821ec1557a15481d11",
+    "portable_log": "verification/faltings-rr-20261021/logs/585f83c04df95fd81b54411f13010a2a868e69601b8570821ec1557a15481d11.log",
+    "portable_log_sha256": "585f83c04df95fd81b54411f13010a2a868e69601b8570821ec1557a15481d11",
+    "compiler_source_argument": "FaltingsRRActualVerticalFoldHead.lean"
+  },
+  "audit_status": "actual_named_endpoint_audits_standard_only",
+  "printed_axiom_audits": [
+    {
+      "declaration": "_private.FaltingsRRActualVerticalFoldHead.0.ArithCoh.Faltings.RiemannRochConstruction.actualRRComplexFiniteSheafList_vertical_consIso",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "line": 1
+    },
+    {
+      "declaration": "_private.FaltingsRRActualVerticalFoldHead.0.ArithCoh.Faltings.RiemannRochConstruction.actualRRFiniteSheafList_vertical_consPullbackIso",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "line": 4
+    }
+  ],
+  "own_source_endpoint_audit_count": 2,
+  "provenance_notes": [],
+  "scope": "Each recorded Lean invocation checks one complete source module, importing its dependencies; no final RR joint compilation claimed.",
+  "limited_conclusion": null,
+  "composition_status": "isolated_exact_checked_source_not_integrated",
+  "isolation_reason": "Original import owner is not supplied by the published base/source closure: FaltingsRRActualSignedDivisorLines",
+  "imports": [
+    "FaltingsRRActualSignedDivisorLines",
+    "FaltingsRRActualComplexFold",
+    "FaltingsRRActualVerticalSignedFactors"
+  ],
+  "joint_final_RR_checked": false
+}

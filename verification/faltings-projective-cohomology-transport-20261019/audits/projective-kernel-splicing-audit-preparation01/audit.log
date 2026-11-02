@@ -1,0 +1,38 @@
+@ArithCoh.ClosedImmersion.exists_finiteAffineAtlas.{u_1} : ∀ {X : AlgebraicGeometry.Scheme.{u_1}}
+  (L : AlgebraicGeometry.Scheme.Modules.{u_1} X) [CompactSpace.{u_1} ↥X],
+  (∀ (x : ↥X),
+      ∃ U, And (Membership.mem.{u_1, u_1} U x) (Nonempty.{u_1 + 1} (ArithCoh.Curves.ModuleTrivialOn.{u_1} L U))) →
+    ∃ 𝔘, Nonempty.{u_1 + 1} (ArithCoh.Curves.LineBundleAtlas.{u_1} L 𝔘)
+'ArithCoh.ClosedImmersion.exists_finiteAffineAtlas' depends on axioms: [propext, Classical.choice, Quot.sound]
+ArithCoh.ClosedImmersion.projectiveSpace_isLocallyNoetherian : ∀ (R : Type) [inst : CommRing.{0} R] (N : Nat)
+  [IsNoetherianRing.{0} R], AlgebraicGeometry.IsLocallyNoetherian.{0} (ArithCoh.Projective.space R N)
+'ArithCoh.ClosedImmersion.projectiveSpace_isLocallyNoetherian' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.ClosedImmersion.projective_pushforward_isFinitePresentation : ∀ {R : Type} [inst : CommRing.{0} R] {N : Nat}
+  [IsNoetherianRing.{0} R] {X : AlgebraicGeometry.Scheme.{0}} [AlgebraicGeometry.Scheme.IsSeparated.{0} X]
+  (i : Quiver.Hom.{0, 1} X (ArithCoh.Projective.space R N)) [AlgebraicGeometry.IsClosedImmersion.{0} i]
+  (L : AlgebraicGeometry.Scheme.Modules.{0} X) {𝔘 : ArithCoh.Curves.FiniteAffineCover.{0} X}
+  (A : ArithCoh.Curves.LineBundleAtlas.{0} L 𝔘),
+  SheafOfModules.IsFinitePresentation.{0, 0, 0}
+    (CategoryTheory.Functor.obj.{0, 0, 1, 1} (AlgebraicGeometry.Scheme.Modules.pushforward.{0} i) L)
+'ArithCoh.ClosedImmersion.projective_pushforward_isFinitePresentation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ArithCoh.TwistGeneration.twistSum_kernel_isFinitePresentation : ∀ (R : Type) [inst : CommRing.{0} R] (N : Nat)
+  {A : Type} [Finite.{1} A] (n : A → Int) {F : AlgebraicGeometry.Scheme.Modules.{0} (ArithCoh.Projective.space R N)}
+  [SheafOfModules.IsQuasicoherent.{0, 0, 0} F] (f : Quiver.Hom.{0, 1} (ArithCoh.TwistGeneration.twistSum R N n) F)
+  [IsNoetherianRing.{0} R], SheafOfModules.IsFinitePresentation.{0, 0, 0} (CategoryTheory.Limits.kernel.{0, 1} f)
+'ArithCoh.TwistGeneration.twistSum_kernel_isFinitePresentation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.TwistGeneration.replaceLeftByKernel.{u_1,
+    u_2} : {C : Type u_2} →
+  [inst : CategoryTheory.Category.{u_1, u_2} C] →
+    [CategoryTheory.Abelian.{u_1, u_2} C] →
+      {n : Nat} →
+        (S : CategoryTheory.ComposableArrows.{u_1, u_2} C (HAdd.hAdd.{0, 0, 0} n 2)) →
+          {E : C} →
+            Quiver.Hom.{u_1, u_2} E (CategoryTheory.ComposableArrows.left.{u_1, u_2} S) →
+              CategoryTheory.ComposableArrows.{u_1, u_2} C (HAdd.hAdd.{0, 0, 0} n 3)
+'ArithCoh.TwistGeneration.replaceLeftByKernel' depends on axioms: [propext, Classical.choice, Quot.sound]

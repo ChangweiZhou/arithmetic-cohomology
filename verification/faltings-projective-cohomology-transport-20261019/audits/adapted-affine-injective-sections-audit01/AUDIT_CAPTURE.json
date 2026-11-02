@@ -1,0 +1,60 @@
+{
+  "status": "ADAPTED_AFFINE_INJECTIVE_SECTIONS_FULL_TYPE_STANDARD_AXIOM_AUDIT_PASSED_PENDING_REVIEW",
+  "source": {
+    "path": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/source-only-variants/graph-point-slice01/official-projective-cache-restoration01/adapted-affine-injective-sections-audit01/AffineInjectiveSectionsAudit.lean",
+    "sha256": "d998318700e0d39ee20dd2584851ec12f31ad3aff4b46b475a0ac4edc9eb9e9c",
+    "bytes": 492
+  },
+  "terminal": {
+    "path": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/source-only-variants/graph-point-slice01/official-projective-cache-restoration01/adapted-affine-injective-sections-audit01/run01/TERMINAL_RECEIPT.json",
+    "sha256": "0d057992c7ec09e6f07e721571930682ed8a283b92f3118c17dd0d8e01581622",
+    "bytes": 1598
+  },
+  "log": {
+    "path": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/source-only-variants/graph-point-slice01/official-projective-cache-restoration01/adapted-affine-injective-sections-audit01/run01/audit.log",
+    "sha256": "773e702be6970b81a1cb8de9b1441e316fedbd2c15462196d7de011140fe34cd",
+    "bytes": 2800
+  },
+  "reports": [
+    {
+      "declaration": "ArithCoh.AffineAcyclic.sres_index_congr",
+      "full_type": "@ArithCoh.AffineAcyclic.sres_index_congr.{u_1,\n    u_2} : \u2200 {X : AlgebraicGeometry.Scheme.{u_1}}\n  {F :\n    CategoryTheory.Sheaf.{u_1, u_1, u_1, u_1 + 1}\n      (Opens.grothendieckTopology.{u_1}\n        \u2191(AlgebraicGeometry.LocallyRingedSpace.toTopCat.{u_1} (AlgebraicGeometry.Scheme.toLocallyRingedSpace.{u_1} X)))\n      AddCommGrpCat.{u_1}}\n  {\u03ba : Type u_2} {W : \u03ba \u2192 AlgebraicGeometry.Scheme.Opens.{u_1} X}\n  (P :\n    (k : \u03ba) \u2192\n      \u2191(CategoryTheory.Functor.obj.{u_1, u_1, u_1, u_1 + 1} (CategoryTheory.Sheaf.val.{u_1, u_1, u_1, u_1 + 1} F)\n          (Opposite.op.{u_1 + 1} (W k))))\n  {Z : AlgebraicGeometry.Scheme.Opens.{u_1} X} {a b : \u03ba},\n  Eq.{u_2 + 1} a b \u2192\n    \u2200 (h\u2081 : LE.le.{u_1} Z (W a)) (h\u2082 : LE.le.{u_1} Z (W b)),\n      Eq.{u_1 + 1} ((ArithCoh.SheafCoh.sres.{u_1} F h\u2081) (P a)) ((ArithCoh.SheafCoh.sres.{u_1} F h\u2082) (P b))",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "declaration": "ArithCoh.AffineAcyclic.sections_surjective_of_basicAcyclic",
+      "full_type": "@ArithCoh.AffineAcyclic.sections_surjective_of_basicAcyclic.{u_1} : \u2200 {X : AlgebraicGeometry.Scheme.{u_1}}\n  {S :\n    CategoryTheory.ShortComplex.{u_1, u_1 + 1}\n      (CategoryTheory.Sheaf.{u_1, u_1, u_1, u_1 + 1}\n        (Opens.grothendieckTopology.{u_1}\n          \u2191(AlgebraicGeometry.LocallyRingedSpace.toTopCat.{u_1}\n              (AlgebraicGeometry.Scheme.toLocallyRingedSpace.{u_1} X)))\n        AddCommGrpCat.{u_1})}\n  {U : AlgebraicGeometry.Scheme.Opens.{u_1} X},\n  AlgebraicGeometry.IsAffineOpen.{u_1} U \u2192\n    CategoryTheory.ShortComplex.ShortExact.{u_1, u_1 + 1} S \u2192\n      \u2200 [CategoryTheory.Injective.{u_1, u_1 + 1} (CategoryTheory.ShortComplex.X\u2082.{u_1, u_1 + 1} S)],\n        ArithCoh.AffineAcyclic.BasicAcyclic.{u_1} U (CategoryTheory.ShortComplex.X\u2081.{u_1, u_1 + 1} S) \u2192\n          \u2200\n            (g :\n              \u2191(CategoryTheory.Functor.obj.{u_1, u_1, u_1, u_1 + 1}\n                  (AlgebraicGeometry.PresheafedSpace.presheaf.{u_1, u_1 + 1, u_1}\n                    (AlgebraicGeometry.SheafedSpace.toPresheafedSpace.{u_1 + 1, u_1, u_1}\n                      (AlgebraicGeometry.LocallyRingedSpace.toSheafedSpace.{u_1}\n                        (AlgebraicGeometry.Scheme.toLocallyRingedSpace.{u_1} X))))\n                  (Opposite.op.{u_1 + 1} U))),\n            Function.Surjective.{u_1 + 1, u_1 + 1}\n              \u21d1(CategoryTheory.ConcreteCategory.hom.{u_1, u_1, u_1 + 1, u_1}\n                  (CategoryTheory.NatTrans.app.{u_1, u_1, u_1, u_1 + 1}\n                    (CategoryTheory.Sheaf.Hom.val.{u_1, u_1, u_1, u_1 + 1}\n                      (CategoryTheory.ShortComplex.g.{u_1, u_1 + 1} S))\n                    (Opposite.op.{u_1 + 1} (AlgebraicGeometry.Scheme.basicOpen.{u_1} X g))))",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    }
+  ],
+  "artifact_facets": {
+    ".olean": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/source-only-variants/graph-point-slice01/official-projective-cache-restoration01/adapted-affine-injective-sections-audit01/run01/AffineInjectiveSectionsAudit.olean",
+      "sha256": "e1bbd21a6d23311470a323097f15e58ae0562298bddc1556d4dded8cf1e6d6ad",
+      "bytes": 38616
+    }
+  },
+  "input_plan": {
+    "path": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/source-only-variants/graph-point-slice01/official-projective-cache-restoration01/adapted-affine-injective-sections-audit01/AUDIT_PLAN.json",
+    "sha256": "6bc739551511f8528d8337a97853b4864ea381eb7d0af24f205155df7a6c7ef4",
+    "bytes": 72065
+  },
+  "driver": {
+    "path": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/source-only-variants/graph-point-slice01/official-projective-cache-restoration01/adapted-affine-injective-sections-audit01/run_audit_once.py",
+    "sha256": "40df267aaef343014a1b5db1e9a86e2143fdc36d8ca85ada8a75697c2ed38b9b",
+    "bytes": 5213
+  },
+  "validation_passed": true,
+  "failure": null,
+  "no_canonical_source_artifact_or_manifest_changed": true
+}

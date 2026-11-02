@@ -1,0 +1,287 @@
+{
+  "module": "FaltingsRRVerticalOwnCoordinateCovolume",
+  "source_sha256": "11d56d15dec349e37f70b79483337edf5a19648bc39a4703d23c119762ea1d78",
+  "publication_path": "verification/faltings-rr-20261021/isolated/11d56d15dec3/FaltingsRRVerticalOwnCoordinateCovolume.lean",
+  "source_bytes": 12764,
+  "source_bytes_reverified": true,
+  "unchanged_original_label_lines": [
+    [
+      12,
+      "/-! SOURCE ONLY. Exact next original-carrier vertical chi application."
+    ]
+  ],
+  "whole_file_success": {
+    "exit_code": 0,
+    "source_hash_key_in_receipt": "source_sha256",
+    "receipt_job_pointer": "/",
+    "original_receipt_sha256": "0cf45e07db3d031324ce271e20041a7a2d6244c858931c23e462c0db87060598",
+    "original_log_sha256": "fde553f22f17c8b6694dde067a11084d9768b32717e145090839f305ce7f4d38",
+    "portable_log": "verification/faltings-rr-20261021/isolated/11d56d15dec3/compiler.log",
+    "portable_log_sha256": "fde553f22f17c8b6694dde067a11084d9768b32717e145090839f305ce7f4d38",
+    "compiler_source_argument": "FaltingsRRVerticalOwnCoordinateCovolume.lean"
+  },
+  "audit_status": "COMPLETE_WHOLE_SOURCE_EXIT_ZERO_NO_NAMED_PRINTED_OR_EMBEDDED_REJECTING_AXIOM_AUDIT",
+  "printed_axiom_audits": [],
+  "own_source_endpoint_audit_count": 0,
+  "provenance_notes": [
+    "Whole-source compilation is verified, but no dedicated printed endpoint axiom audit is claimed. Definitions or unchanged donor cuts are not reclassified as unfinished candidates."
+  ],
+  "scope": "Accepted as this exact module with its actual imported dependencies in the recorded companion-complete view; no all-inventory joint import or final RR claim.",
+  "limited_conclusion": null,
+  "composition_status": "isolated_exact_checked_source_not_integrated",
+  "isolation_reason": "Original import owner is not supplied by the published base/source closure: FaltingsRRVerticalH1CoherentImage",
+  "imports": [
+    "FaltingsRRVerticalOwnIndexHaar",
+    "FaltingsRRVerticalOwnCoordinateMap",
+    "FaltingsRRVerticalH1CoherentImage",
+    "FaltingsRRVerticalCoherentCovolumes",
+    "FaltingsRRVerticalGenericOriginalIso",
+    "FaltingsRRVerticalOriginalMixedImage",
+    "RequestProject.Faltings.ActualArithmeticChiCochainHaar",
+    "Mathlib.MeasureTheory.Constructions.Pi",
+    "Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar",
+    "RequestProject.FiniteHermitian.DeterminantMap"
+  ],
+  "joint_final_RR_checked": false,
+  "source_path": "verification/faltings-rr-20261021/isolated/11d56d15dec3/FaltingsRRVerticalOwnCoordinateCovolume.lean",
+  "historical_CHECK_sha256": "38add7d75f85bcdca5d1f1854c34c8a1df986fa48e0acc6d6d9122aca1759c39",
+  "historical_CHECK_path": "verification/faltings-rr-20261021/isolated/11d56d15dec3/historical-CHECK.json",
+  "fresh_unchanged_source_recheck": {
+    "whole_source_exit_code": 0,
+    "elapsed_seconds": 21.22345570800826,
+    "receipt_sha256": "7c5a8151f91b8887e5f337702dd484b725e9f01c5c3344f77761c845b079470b",
+    "job_sha256": "88ed06577d60d8ef93ea0a71c5f17597b6d771b221fb9a32d4f12328c546843a",
+    "runner_sha256": "988dc047fa7322102ba62851182e855ec2f8833866701dee33585139e73b34e7",
+    "compiler_log_path": "verification/faltings-rr-20261021/isolated/11d56d15dec3/fresh-compiler.log",
+    "compiler_log_sha256": "fde553f22f17c8b6694dde067a11084d9768b32717e145090839f305ce7f4d38",
+    "source_bytes_unchanged": true,
+    "historical_headers_preserved": true,
+    "no_artifact_emitted": true,
+    "dedicated_named_printed_axiom_audit": false,
+    "embedded_rejecting_axiom_audit": false,
+    "transitive_axiom_certification": false,
+    "compiler_success_is_not_an_axiom_audit": true,
+    "central_wrapper_accepted_field": false,
+    "wrapper_note": "The wrapper may mark accepted:false solely because it requires a printed audit. This record relies on the separately recorded actual Lean exit0 and never relabels it as an axiom-audit pass.",
+    "command": [
+      "/usr/bin/timeout",
+      "--foreground",
+      "--kill-after=1",
+      "45",
+      "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+      "-j1",
+      "-M6500",
+      "-DmaxHeartbeats=200000",
+      "-DsynthInstance.maxHeartbeats=20000",
+      "-DmaxErrors=5",
+      "FaltingsRRVerticalOwnCoordinateCovolume.lean"
+    ],
+    "cwd": "<checked-workspace>/rr-actual-construction01/vertical-index/ephemeral-check01/source",
+    "environment_sha256": "e30431e1ee0f6945c743b7ef0b0d9b4a7955a1ba7cbb402151a41fabb047d525",
+    "context_provenance": {
+      "kind": "NEW_CURRENT_OWNER_CONTEXT",
+      "environment_file": "<checked-workspace>/rr-actual-construction01/vertical-index/ephemeral-check01/compile-environment.json",
+      "environment_file_sha256": "b66cd46217907dd6196b6a86b5cf190cd43810bbf210346e2c69ebf0e53a6c6d",
+      "existing_original_runner": "<checked-workspace>/rr-actual-construction01/vertical-index/ephemeral-check01/run_one.py",
+      "existing_original_runner_sha256": "eb25de6c9c23ed696bd7d79a2716721c2166d6055e2f6d3eab56dc4e0e58ca1e",
+      "historical_owner_hashes_recovered": false,
+      "basis": "Unchanged existing environment file. Current selected direct owners are freshly pinned below. Missing historical owner hashes are not filled by inference."
+    },
+    "direct_imports": [
+      {
+        "module": "FaltingsRRVerticalOwnIndexHaar",
+        "path": "<temporary-check>/faltings-vertical-row-cut-20261021/build/FaltingsRRVerticalOwnIndexHaar.olean",
+        "resolved_owner": "<temporary-check>/faltings-vertical-row-cut-20261021/build/FaltingsRRVerticalOwnIndexHaar.olean",
+        "sha256": "88b5162790b803b299c371706bbfef2520f03e78db93dc515b481ca30bedef65",
+        "companions": [],
+        "owner_evidence": {
+          "kind": "CURRENT_EXISTING_OWNER_PIN_ONLY",
+          "historical_success_in_this_exact_context_claimed": false,
+          "historical_hash_missing": false,
+          "prior_missing_hash_classification": null
+        }
+      },
+      {
+        "module": "FaltingsRRVerticalOwnCoordinateMap",
+        "path": "<temporary-check>/faltings-vertical-row-cut-20261021/build/FaltingsRRVerticalOwnCoordinateMap.olean",
+        "resolved_owner": "<temporary-check>/faltings-vertical-row-cut-20261021/build/FaltingsRRVerticalOwnCoordinateMap.olean",
+        "sha256": "2d3286e019102576368a025298aa92bee663553141213126b9116ab041278087",
+        "companions": [],
+        "owner_evidence": {
+          "kind": "CURRENT_EXISTING_OWNER_PIN_ONLY",
+          "historical_success_in_this_exact_context_claimed": false,
+          "historical_hash_missing": false,
+          "prior_missing_hash_classification": null
+        }
+      },
+      {
+        "module": "FaltingsRRVerticalH1CoherentImage",
+        "path": "<temporary-check>/faltings-vertical-row-cut-20261021/build/FaltingsRRVerticalH1CoherentImage.olean",
+        "resolved_owner": "<temporary-check>/faltings-vertical-row-cut-20261021/build/FaltingsRRVerticalH1CoherentImage.olean",
+        "sha256": "5ddb09e6395fa59465bc96eb7059749cbce1740d78d8ec84c1bb7b96d57d7133",
+        "companions": [],
+        "owner_evidence": {
+          "kind": "CURRENT_EXISTING_OWNER_PIN_ONLY",
+          "historical_success_in_this_exact_context_claimed": false,
+          "historical_hash_missing": true,
+          "prior_missing_hash_classification": "no_preserved_accepted_owner_hash"
+        }
+      },
+      {
+        "module": "FaltingsRRVerticalCoherentCovolumes",
+        "path": "<temporary-check>/faltings-vertical-row-cut-20261021/build/FaltingsRRVerticalCoherentCovolumes.olean",
+        "resolved_owner": "<temporary-check>/faltings-vertical-row-cut-20261021/build/FaltingsRRVerticalCoherentCovolumes.olean",
+        "sha256": "9e75160ed709a4d2d37af95729d06e2a397c3e130570bd328b3bf722f52c6550",
+        "companions": [],
+        "owner_evidence": {
+          "kind": "CURRENT_EXISTING_OWNER_PIN_ONLY",
+          "historical_success_in_this_exact_context_claimed": false,
+          "historical_hash_missing": false,
+          "prior_missing_hash_classification": null
+        }
+      },
+      {
+        "module": "FaltingsRRVerticalGenericOriginalIso",
+        "path": "<temporary-check>/faltings-vertical-row-cut-20261021/build/FaltingsRRVerticalGenericOriginalIso.olean",
+        "resolved_owner": "<temporary-check>/faltings-vertical-row-cut-20261021/build/FaltingsRRVerticalGenericOriginalIso.olean",
+        "sha256": "b45f9c2fc0a5f7ad5e4ee24b4b72037d1f9918a5c22c77271c88d877390cca98",
+        "companions": [],
+        "owner_evidence": {
+          "kind": "CURRENT_EXISTING_OWNER_PIN_ONLY",
+          "historical_success_in_this_exact_context_claimed": false,
+          "historical_hash_missing": false,
+          "prior_missing_hash_classification": null
+        }
+      },
+      {
+        "module": "FaltingsRRVerticalOriginalMixedImage",
+        "path": "<temporary-check>/faltings-vertical-row-cut-20261021/build/FaltingsRRVerticalOriginalMixedImage.olean",
+        "resolved_owner": "<temporary-check>/faltings-vertical-row-cut-20261021/build/FaltingsRRVerticalOriginalMixedImage.olean",
+        "sha256": "e7e76b7f382cfc9550ef0908c6537a614c3db27f1565f27fbf451d88032c30cf",
+        "companions": [],
+        "owner_evidence": {
+          "kind": "CURRENT_EXISTING_OWNER_PIN_ONLY",
+          "historical_success_in_this_exact_context_claimed": false,
+          "historical_hash_missing": false,
+          "prior_missing_hash_classification": null
+        }
+      },
+      {
+        "module": "RequestProject.Faltings.ActualArithmeticChiCochainHaar",
+        "path": "<temporary-check>/faltings-vertical-row-cut-20261021/build/RequestProject/Faltings/ActualArithmeticChiCochainHaar.olean",
+        "resolved_owner": "<checked-workspace>/rr-actual-construction01/arithmetic-chi/build/RequestProject/Faltings/ActualArithmeticChiCochainHaar.olean",
+        "sha256": "cec8c6f7774357e9186313bd99f65d0a451779d816c8b93489c43d9415e79d22",
+        "companions": [
+          {
+            "path": "<temporary-check>/faltings-vertical-row-cut-20261021/build/RequestProject/Faltings/ActualArithmeticChiCochainHaar.olean.private",
+            "resolved_owner": "<checked-workspace>/rr-actual-construction01/arithmetic-chi/build/RequestProject/Faltings/ActualArithmeticChiCochainHaar.olean.private",
+            "sha256": "83c2b339a694d544879a948b91692dad3dd6fc7ebb03d5b3bdc240b6ef19f5e9"
+          },
+          {
+            "path": "<temporary-check>/faltings-vertical-row-cut-20261021/build/RequestProject/Faltings/ActualArithmeticChiCochainHaar.olean.server",
+            "resolved_owner": "<checked-workspace>/rr-actual-construction01/arithmetic-chi/build/RequestProject/Faltings/ActualArithmeticChiCochainHaar.olean.server",
+            "sha256": "e0edfae90b060fa40386407b95e1671bee208a2ee6dda3513c92c707b80e785f"
+          }
+        ],
+        "owner_evidence": {
+          "kind": "CURRENT_EXISTING_OWNER_PIN_ONLY",
+          "historical_success_in_this_exact_context_claimed": false,
+          "historical_hash_missing": true,
+          "prior_missing_hash_classification": "no_preserved_accepted_owner_hash"
+        }
+      },
+      {
+        "module": "Mathlib.MeasureTheory.Constructions.Pi",
+        "path": "<temporary-check>/faltings-vertical-row-cut-20261021/build/Mathlib/MeasureTheory/Constructions/Pi.olean",
+        "resolved_owner": "<checked-workspace>/runtime/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Constructions/Pi.olean",
+        "sha256": "114e10f55dad09fe8df45226ad4be2159024049978b0d1ea90094831e6ef6979",
+        "companions": [
+          {
+            "path": "<temporary-check>/faltings-vertical-row-cut-20261021/build/Mathlib/MeasureTheory/Constructions/Pi.olean.private",
+            "resolved_owner": "<checked-workspace>/runtime/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Constructions/Pi.olean.private",
+            "sha256": "bd80d0ba3a47c957ddb840bdf325712f0cb07a63fd293d1541fb44992742d9e3"
+          },
+          {
+            "path": "<temporary-check>/faltings-vertical-row-cut-20261021/build/Mathlib/MeasureTheory/Constructions/Pi.olean.server",
+            "resolved_owner": "<checked-workspace>/runtime/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Constructions/Pi.olean.server",
+            "sha256": "354a7a52550d4c473b773a1ceca9950a67153a46a10c10f5dfa769f8200d3f61"
+          }
+        ],
+        "owner_evidence": {
+          "kind": "CURRENT_EXISTING_OWNER_PIN_ONLY",
+          "historical_success_in_this_exact_context_claimed": false,
+          "historical_hash_missing": false,
+          "prior_missing_hash_classification": null
+        }
+      },
+      {
+        "module": "Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar",
+        "path": "<temporary-check>/faltings-vertical-row-cut-20261021/build/Mathlib/MeasureTheory/Measure/Lebesgue/EqHaar.olean",
+        "resolved_owner": "<checked-workspace>/runtime/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Measure/Lebesgue/EqHaar.olean",
+        "sha256": "f39eb3abe20841bbe97835eaaa972270ad81775b7bb768cd5fa5608758757564",
+        "companions": [
+          {
+            "path": "<temporary-check>/faltings-vertical-row-cut-20261021/build/Mathlib/MeasureTheory/Measure/Lebesgue/EqHaar.olean.private",
+            "resolved_owner": "<checked-workspace>/runtime/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Measure/Lebesgue/EqHaar.olean.private",
+            "sha256": "870c7657106d6e2cfa23c5170c18c24419e054355449072d0a1984d15c062ba8"
+          },
+          {
+            "path": "<temporary-check>/faltings-vertical-row-cut-20261021/build/Mathlib/MeasureTheory/Measure/Lebesgue/EqHaar.olean.server",
+            "resolved_owner": "<checked-workspace>/runtime/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Measure/Lebesgue/EqHaar.olean.server",
+            "sha256": "1042bf0e72c96abef7cd51370115186796d0e9bb332cdcab2dfde86c4826d09b"
+          }
+        ],
+        "owner_evidence": {
+          "kind": "CURRENT_EXISTING_OWNER_PIN_ONLY",
+          "historical_success_in_this_exact_context_claimed": false,
+          "historical_hash_missing": false,
+          "prior_missing_hash_classification": null
+        }
+      },
+      {
+        "module": "RequestProject.FiniteHermitian.DeterminantMap",
+        "path": "<temporary-check>/faltings-vertical-row-cut-20261021/build/RequestProject/FiniteHermitian/DeterminantMap.olean",
+        "resolved_owner": "<checked-workspace>/build/RequestProject/FiniteHermitian/DeterminantMap.olean",
+        "sha256": "c1943963d910129be9aa81e33292c7b16d319e2b70248b0cf83e3876fca00c14",
+        "companions": [
+          {
+            "path": "<temporary-check>/faltings-vertical-row-cut-20261021/build/RequestProject/FiniteHermitian/DeterminantMap.olean.private",
+            "resolved_owner": "<checked-workspace>/build/RequestProject/FiniteHermitian/DeterminantMap.olean.private",
+            "sha256": "03cc426753b8309cea5c778e37fddedc77fddef8984604b4ed355a2d0ce7db3c"
+          },
+          {
+            "path": "<temporary-check>/faltings-vertical-row-cut-20261021/build/RequestProject/FiniteHermitian/DeterminantMap.olean.server",
+            "resolved_owner": "<checked-workspace>/build/RequestProject/FiniteHermitian/DeterminantMap.olean.server",
+            "sha256": "943dd3a50865ea12243f7f40f59c5111ea2f39552aad0495512024a4f1797104"
+          }
+        ],
+        "owner_evidence": {
+          "kind": "CURRENT_EXISTING_OWNER_PIN_ONLY",
+          "historical_success_in_this_exact_context_claimed": false,
+          "historical_hash_missing": false,
+          "prior_missing_hash_classification": null
+        }
+      }
+    ]
+  },
+  "exact_source_completion_scan": {
+    "report_sha256": "31c179f8e363c44cceddff14faf61ac76ab478e0c16c448d0f5afa7e5f02d17f",
+    "structural_classification": "includes_proved_theorems",
+    "provenance_classification": "proved_application_or_application_cut_not_certified_as_unchanged_donor",
+    "declaration_counts": {
+      "elab": 1,
+      "abbrev": 3,
+      "def": 1,
+      "instance": 6,
+      "theorem": 7
+    },
+    "direct_source_findings": [],
+    "embedded_rejecting_axiom_check": {
+      "present": false,
+      "exact_source_findings": [],
+      "explanation": "No collectAxioms/getAxioms/axiom assertion call or # audit command occurs in this exact file. No rejecting check is inferred from imports, names, successful compilation, or source comments."
+    },
+    "scope": "Direct source syntax/provenance only. Does not certify imported axioms or prove a joint RR endpoint."
+  },
+  "publication_claim": "Exact individually checked complete source, with stale headers retained. No transitive-axiom or jointly compiled RR certification."
+}

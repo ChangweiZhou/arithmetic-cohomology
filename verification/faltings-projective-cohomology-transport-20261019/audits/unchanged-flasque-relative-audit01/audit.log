@@ -1,0 +1,20 @@
+@ArithCoh.SheafCech.flasque_exact_rel.{u_1,
+    u_2} : ∀ {X : TopCat.{u_1}} {ι : Type u_2} [inst : LinearOrder.{u_2} ι]
+  (F : CategoryTheory.Sheaf.{u_1, u_1, u_1, u_1 + 1} (Opens.grothendieckTopology.{u_1} ↑X) AddCommGrpCat.{u_1}),
+  ArithCoh.SheafCech.Flasque.{u_1} F →
+    ∀ (T : Finset.{u_2} ι) (O : ArithCoh.SheafCech.OpenSys.{u_1, u_2} X ι) (q : Nat)
+      (c : ArithCoh.CechSys.System.Cochain.{u_2, u_1, 0} (ArithCoh.SheafCech.sys.{u_1, u_2} F O)),
+      ArithCoh.CechSys.System.Conc.{u_2, u_1, 0} (ArithCoh.SheafCech.sys.{u_1, u_2} F O) (HAdd.hAdd.{0, 0, 0} q 1) c →
+        ArithCoh.CechSys.System.Supp.{u_2, u_1, 0} (ArithCoh.SheafCech.sys.{u_1, u_2} F O) T c →
+          (∀ (J : Finset.{u_2} ι),
+              HasSubset.Subset.{u_2} J T →
+                Eq.{u_1 + 1} ((ArithCoh.CechSys.System.d.{u_2, u_1, 0} (ArithCoh.SheafCech.sys.{u_1, u_2} F O)) c J)
+                  0) →
+            ∃ b,
+              And (ArithCoh.CechSys.System.Conc.{u_2, u_1, 0} (ArithCoh.SheafCech.sys.{u_1, u_2} F O) q b)
+                (And (ArithCoh.CechSys.System.Supp.{u_2, u_1, 0} (ArithCoh.SheafCech.sys.{u_1, u_2} F O) T b)
+                  (∀ (J : Finset.{u_2} ι),
+                    HasSubset.Subset.{u_2} J T →
+                      Eq.{u_1 + 1}
+                        ((ArithCoh.CechSys.System.d.{u_2, u_1, 0} (ArithCoh.SheafCech.sys.{u_1, u_2} F O)) b J) (c J)))
+'ArithCoh.SheafCech.flasque_exact_rel' depends on axioms: [propext, Classical.choice, Quot.sound]

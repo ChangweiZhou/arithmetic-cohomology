@@ -1,0 +1,78 @@
+{
+  "module": "RequestProject.Faltings.OriginalInsertionFirstMixedImage",
+  "source_path": "verification/faltings-rr-20261021/isolated/128a94746d81/RequestProject/Faltings/OriginalInsertionFirstMixedImage.lean",
+  "source_sha256": "128a94746d81bae2aa04cf1780b49b76a771015c3c625b315dcc1fc31ab5a8a1",
+  "whole_file_exit_code": 0,
+  "original_receipt_sha256": "c0983c08fda82e050a467610afe19ca513452d48df4ec5629d34f394cbf59094",
+  "compiler_log_sha256": "b525cfdd5bba289df71a4ee2c952d9d34ec0416111d664a69b063a61011f86a7",
+  "compiler": "Lean4.28.0",
+  "printed_endpoint_audits": [
+    {
+      "declaration": "ArithCoh.Faltings.RiemannRochConstruction.originalFirst_mixed_lattice_image",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "line": 1
+    },
+    {
+      "declaration": "ArithCoh.Faltings.RiemannRochConstruction.originalFirst_matrix_jacobian",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "line": 4
+    },
+    {
+      "declaration": "ArithCoh.Faltings.RiemannRochConstruction.originalFirstMixedJ_eq_middle",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "line": 7
+    }
+  ],
+  "preserved_historical_label_lines": [
+    [
+      4,
+      "/-! SOURCE-ONLY actual first-row mixed image and identical-matrix Jacobian."
+    ]
+  ],
+  "exact_byte_reconciliation": "Current source bytes equal the successful compiler receipt source hash; label lines are present in those same bytes. Receipt and log hashes match the pre-gate manifest. All actual printed axiom sets are standard-only; listed endpoints are declared in this exact source.",
+  "jointly_compiled_library": false,
+  "actual_RR_proved": false,
+  "source_edited": false,
+  "scope": "checked complete source unit",
+  "imports": [
+    "FaltingsOriginalImageGenericRows",
+    "RequestProject.Faltings.OriginalPointNormHaarCoordinates"
+  ],
+  "fresh_context_scope": "Recorded original isolated import context reused; no joint library build",
+  "fresh_unchanged_source_recheck": {
+    "date_utc": "2026-10-21",
+    "whole_source_exit_code": 0,
+    "elapsed_seconds": 36.525697678967845,
+    "receipt_sha256": "9217ca4b640bee6e5a7a4658f883e242ce77d78ee8aa717b1c70a557b606b942",
+    "job_sha256": "19fc95784754a3353c4ec59c0481e1d243065b3248a346a0e3f7a2973e904bbd",
+    "compiler_log_sha256": "b525cfdd5bba289df71a4ee2c952d9d34ec0416111d664a69b063a61011f86a7",
+    "standard_only_printed_audits": true,
+    "source_bytes_unchanged": true,
+    "historical_headers_preserved": true,
+    "no_artifact_emitted": true,
+    "direct_imports": [
+      {
+        "module": "FaltingsOriginalImageGenericRows",
+        "sha256": "740512bebe1c762411e5f2e71d687b21f12f4baef486c3427ded678f72bccf63",
+        "companions": []
+      },
+      {
+        "module": "RequestProject.Faltings.OriginalPointNormHaarCoordinates",
+        "sha256": "507eaaa16dd59080713493f69fa2268f9d537b53f04f68c987a074fe505d634f",
+        "companions": []
+      }
+    ]
+  }
+}

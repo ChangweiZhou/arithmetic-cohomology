@@ -1,0 +1,115 @@
+{
+  "module": "FaltingsRROriginalQuotientMateUnitSectionCheck",
+  "source_path": "verification/faltings-rr-20261021/isolated/146d95f3b39b/FaltingsRROriginalQuotientMateUnitSectionCheck.lean",
+  "source_sha256": "146d95f3b39be7afc2540ac60d9f36180a68ad1915cb7ddbf39c70b40fad190a",
+  "whole_file_exit_code": 0,
+  "original_receipt_sha256": "72cdc2a64ae318eb540c4beb7451f4140c2111951e1be589aaa6c445d15242f0",
+  "compiler_log_sha256": "c6f3424b277e714b755948366a6e1f8ae8a5af6f278548b90509139d99c15810",
+  "compiler": "Lean4.28.0",
+  "printed_endpoint_audits": [
+    {
+      "declaration": "ArithCoh.Faltings.RiemannRochConstruction.arithmeticOriginalQuotientSheafMap_unit_section",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "line": 1
+    }
+  ],
+  "preserved_historical_label_lines": [
+    [
+      32,
+      "-- SOURCE ONLY. Typed component reductions for the exact original Q mate."
+    ],
+    [
+      65,
+      "-- SOURCE ONLY. Requires the exact coefficient-unit theorem and typed component reductions."
+    ]
+  ],
+  "exact_byte_reconciliation": "Current source bytes equal the successful compiler receipt source hash; label lines are present in those same bytes. Receipt and log hashes match the pre-gate manifest. All actual printed axiom sets are standard-only; listed endpoints are declared in this exact source.",
+  "jointly_compiled_library": false,
+  "actual_RR_proved": false,
+  "source_edited": false,
+  "scope": "complete isolated source unit, checked against accepted import owners",
+  "imports": [
+    "FaltingsRROriginalQuotientCoefficientUnitComposite02Check",
+    "FaltingsRROriginalQuotientDefinitions",
+    "FaltingsRiemannRochBaseChange",
+    "RequestProject.DRR.Divisor.RelativeCartierCore",
+    "RequestProject.DRR.Divisor.SupportedQuotientH1",
+    "RequestProject.ClosedImmersion.PushforwardSectionsCore",
+    "RequestProject.Archimedean.OriginalPullbackUnitNaturality"
+  ],
+  "fresh_context_scope": "Recorded original isolated import context reused; no joint library build",
+  "fresh_unchanged_source_recheck": {
+    "date_utc": "2026-10-21",
+    "whole_source_exit_code": 0,
+    "elapsed_seconds": 14.289434142992832,
+    "receipt_sha256": "068b032836f80959488fec561763f909c08ae9f77f2f736026d4bdc70809011b",
+    "job_sha256": "906c389b380ac5dd1b403ae587464910888c4e02a758eea43a6385a098668edc",
+    "compiler_log_sha256": "c6f3424b277e714b755948366a6e1f8ae8a5af6f278548b90509139d99c15810",
+    "standard_only_printed_audits": true,
+    "source_bytes_unchanged": true,
+    "historical_headers_preserved": true,
+    "no_artifact_emitted": true,
+    "direct_imports": [
+      {
+        "module": "FaltingsRROriginalQuotientCoefficientUnitComposite02Check",
+        "sha256": "a6034e29dcfeacabbd88a8c565de004284d3479a5da3cb0740cfa81368746360",
+        "companions": []
+      },
+      {
+        "module": "FaltingsRROriginalQuotientDefinitions",
+        "sha256": "4b1e2b57a83e42ae75e7346a831ebf553b8311a8ecb9c46c35b6a1abf7d6cdfc",
+        "companions": []
+      },
+      {
+        "module": "FaltingsRiemannRochBaseChange",
+        "sha256": "a43203b5f92b428bc7e0121c5343d599130e6d1b974329320c83033998ce4e3e",
+        "companions": []
+      },
+      {
+        "module": "RequestProject.DRR.Divisor.RelativeCartierCore",
+        "sha256": "ee40f16b437f1980e1306f4ace6a58461719b61af5cfc9bf6fee62a2c6197cc5",
+        "companions": [
+          {
+            "sha256": "0ceb029d1e030c97983599febdd51e3e4bbac01c1bdb8e99df008df6fbff26b8"
+          },
+          {
+            "sha256": "01f539607e3c6c4426676d562fb95e44bd154ca4178a17481999375d453e8115"
+          }
+        ]
+      },
+      {
+        "module": "RequestProject.DRR.Divisor.SupportedQuotientH1",
+        "sha256": "9e3f46c4ed2a61197db929932e6513eab8570c2a5a571593bad4cab7d0da017b",
+        "companions": [
+          {
+            "sha256": "2b99071605e22a735d316f3aa2ad4d5727537152cef9894fd4f3ad0bbf4b4d0c"
+          },
+          {
+            "sha256": "fb3b6eca2f05484abdaccd1b41619f2f2e387c69c65db4338235820638f522ae"
+          }
+        ]
+      },
+      {
+        "module": "RequestProject.ClosedImmersion.PushforwardSectionsCore",
+        "sha256": "92efa91c8fac6d985c6d36b1ed4fd4420bfb76f068d751c3329bf0e204f50442",
+        "companions": [
+          {
+            "sha256": "1dfa5c12e30499d627fa099dac712c4903668881237d8ca0474db73a4ec258fc"
+          },
+          {
+            "sha256": "f32cca841c50b310f8c1826f7432e6df7a50a730dbe52bb20c8d0d2e0fd9d5c2"
+          }
+        ]
+      },
+      {
+        "module": "RequestProject.Archimedean.OriginalPullbackUnitNaturality",
+        "sha256": "a2116ccb6d541f38debf9a0cf4e6ebd9eeb388ddcbaa9d1be3010d60a981c7f6",
+        "companions": []
+      }
+    ]
+  }
+}

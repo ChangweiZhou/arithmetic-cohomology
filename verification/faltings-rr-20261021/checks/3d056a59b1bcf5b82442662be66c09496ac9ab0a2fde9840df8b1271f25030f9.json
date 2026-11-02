@@ -1,0 +1,51 @@
+{
+  "module": "FaltingsRRAddedEquationTopCochain",
+  "source_sha256": "3d056a59b1bcf5b82442662be66c09496ac9ab0a2fde9840df8b1271f25030f9",
+  "publication_path": "verification/faltings-rr-20261021/isolated/3d056a59b1bc/FaltingsRRAddedEquationTopCochain.lean",
+  "source_bytes": 3379,
+  "source_bytes_reverified": true,
+  "whole_file_success": {
+    "exit_code": 0,
+    "source_hash_key_in_receipt": "source_sha256",
+    "receipt_job_pointer": "/",
+    "original_receipt_sha256": "8988a81e42ae0621b5e90ff6775dcf206be9a1336b4a55589126038f66c21503",
+    "original_log_sha256": "01565baff42183a8343e339c4165547e5329c69e7035a67cfb9a10ec107bc93f",
+    "portable_log": "verification/faltings-rr-20261021/logs/01565baff42183a8343e339c4165547e5329c69e7035a67cfb9a10ec107bc93f.log",
+    "portable_log_sha256": "01565baff42183a8343e339c4165547e5329c69e7035a67cfb9a10ec107bc93f",
+    "compiler_source_argument": "FaltingsRRAddedEquationTopCochain.lean"
+  },
+  "audit_status": "actual_named_endpoint_audits_standard_only",
+  "printed_axiom_audits": [
+    {
+      "declaration": "ArithCoh.Faltings.RRExtraEquation.appendedTopExt_representative",
+      "axioms": [
+        "Quot.sound",
+        "propext",
+        "Classical.choice"
+      ],
+      "line": 1
+    },
+    {
+      "declaration": "ArithCoh.Faltings.RRExtraEquation.appendedTopExt_ordered",
+      "axioms": [
+        "Quot.sound",
+        "propext",
+        "Classical.choice"
+      ],
+      "line": 2
+    }
+  ],
+  "own_source_endpoint_audit_count": 2,
+  "provenance_notes": [],
+  "scope": "Accepted as this exact module with its actual imported dependencies in the recorded companion-complete view; no all-inventory joint import or final RR claim.",
+  "limited_conclusion": "Actual top cochain representative and its signed boundary expression.",
+  "composition_status": "isolated_exact_checked_source_not_integrated",
+  "isolation_reason": "Depends on an isolated or conflicting checked module owner: FaltingsRRAddedEquationProjection",
+  "imports": [
+    "FaltingsRRAddedEquationProjection",
+    "RequestProject.SerreLambda.RegularSequenceTopExt",
+    "Mathlib.Data.Nat.Choose.Basic",
+    "Lean.Util.CollectAxioms"
+  ],
+  "joint_final_RR_checked": false
+}

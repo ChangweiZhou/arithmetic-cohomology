@@ -1,0 +1,45 @@
+{
+  "module": "FaltingsRROriginalQuotientTargetH0FunctionBoundaryCheck",
+  "source_sha256": "0ccb020083f1413a1544025355df26571889e9dd9f78d2b39de282bc320a6bb3",
+  "publication_path": "verification/faltings-rr-20261021/isolated/0ccb020083f1/FaltingsRROriginalQuotientTargetH0FunctionBoundaryCheck.lean",
+  "source_bytes": 3084,
+  "source_bytes_reverified": true,
+  "whole_file_success": {
+    "exit_code": 0,
+    "source_hash_key_in_receipt": "source_sha256",
+    "receipt_job_pointer": "/",
+    "original_receipt_sha256": "b1fd097cdc9fcf0b5bdc9d370c8fb165c97e386fd87931e76009eef1f96389d0",
+    "original_log_sha256": "9ca62a889c1a0e7983158ece987d9f1f80264da9fc58ae4417d9bb378bc73cce",
+    "portable_log": "verification/faltings-rr-20261021/logs/9ca62a889c1a0e7983158ece987d9f1f80264da9fc58ae4417d9bb378bc73cce.log",
+    "portable_log_sha256": "9ca62a889c1a0e7983158ece987d9f1f80264da9fc58ae4417d9bb378bc73cce",
+    "compiler_source_argument": "FaltingsRROriginalQuotientTargetH0FunctionBoundaryCheck.lean"
+  },
+  "audit_status": "actual_named_endpoint_audits_standard_only",
+  "printed_axiom_audits": [
+    {
+      "declaration": "_private.FaltingsRROriginalQuotientTargetH0FunctionBoundaryCheck.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticComplexQuotientSectionsFunction",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "line": 10
+    }
+  ],
+  "own_source_endpoint_audit_count": 1,
+  "provenance_notes": [],
+  "scope": "complete isolated source unit, checked against accepted import owners",
+  "limited_conclusion": null,
+  "composition_status": "isolated_exact_checked_source_not_integrated",
+  "isolation_reason": "Depends on an isolated or conflicting checked module owner: FaltingsRROriginalQuotientH0Construction07Check",
+  "imports": [
+    "FaltingsRROriginalQuotientH0Construction07Check",
+    "FaltingsRROriginalQuotientDefinitions",
+    "FaltingsRiemannRochBaseChange",
+    "RequestProject.DRR.Divisor.RelativeCartierCore",
+    "RequestProject.DRR.Divisor.SupportedQuotientH1",
+    "RequestProject.ClosedImmersion.PushforwardSectionsCore",
+    "RequestProject.Archimedean.OriginalPullbackUnitNaturality"
+  ],
+  "joint_final_RR_checked": false
+}
