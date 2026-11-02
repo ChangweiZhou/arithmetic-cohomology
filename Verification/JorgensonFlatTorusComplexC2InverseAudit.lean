@@ -1,0 +1,12 @@
+import RequestProject.Jorgenson.ForwardFlatTorusComplexC2Inverse
+
+open ArithCoh.Jorgenson.ForwardFlatTorus
+
+#check flatComplexContinuousToTorus_inverse
+#print axioms flatComplexContinuousToTorus_inverse
+#check flatTorusContinuousToComplex_inverse
+#print axioms flatTorusContinuousToComplex_inverse
+#check FlatTorusC2Derivatives.toComplex
+#print axioms FlatTorusC2Derivatives.toComplex
+#check flatComplexC2Laplacian_of_torus
+#print axioms flatComplexC2Laplacian_of_torus

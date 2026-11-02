@@ -1,0 +1,4 @@
+import RequestProject.Faltings.Calculus.OriginalVerticalComponentFiniteZeroSchemes
+
+#print axioms ArithCoh.Faltings.Calculus.originalVerticalComponent_section_exists_finiteRegularZeroScheme
+#print axioms ArithCoh.Faltings.Calculus.originalVerticalComponent_eventually_finiteRegularZeroSchemes

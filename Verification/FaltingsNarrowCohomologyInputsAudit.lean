@@ -1,0 +1,11 @@
+import RequestProject.SheafCohomology.SchemeCech
+import RequestProject.SheafCohomology.AffineCech2
+import RequestProject.Curves.H1Coker
+import RequestProject.Geometry.P1Cech
+#print axioms ArithCoh.SheafCoh.H1_subsingleton_of_surjective
+#print axioms ArithCoh.SheafCoh.affine_cech_cocycle_is_coboundary
+#print axioms ArithCoh.SheafCoh.affine_cech2_cocycle_is_coboundary
+#print axioms ArithCoh.SheafCoh.H1_equiv_coker_sections
+#print axioms ArithCoh.SheafCoh.H1_subsingleton_of_cechRefinable
+#print axioms ArithCoh.SheafCoh.H1_subsingleton_of_trivialOn_affine
+#print axioms ArithCoh.P1Cech.mem_range_cechD_iff

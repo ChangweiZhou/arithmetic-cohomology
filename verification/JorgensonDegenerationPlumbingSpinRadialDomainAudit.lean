@@ -1,0 +1,28 @@
+import RequestProject.Jorgenson.Degeneration.SpinPlumbingRadialTests
+import RequestProject.Jorgenson.Degeneration.PlumbingSpinRadialDomain
+import RequestProject.Jorgenson.Degeneration.PlumbingSpinRadialFactor
+import RequestProject.Jorgenson.Degeneration.PlumbingGraftedMetric
+
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.orientedCoordinate_contDiff
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.plumbingRadialPullback_hasCompactSupport
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.plumbingRadialTest
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.plumbingRadialTest_mem_closedFactor
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.plumbingRadialTest_closedFactor_action
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinCentralMode_radialHilbert_norm_sq
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinCentralMode_radialFactor_pullback
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedMetric_exterior_weight
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedMetric_neck_weight
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedCoreLength_exact
+
+#check @ArithCoh.Jorgenson.Degeneration.Spin.orientedCoordinate_contDiff
+#check @ArithCoh.Jorgenson.Degeneration.Spin.plumbingRadialPullback_hasCompactSupport
+#check @ArithCoh.Jorgenson.Degeneration.Spin.plumbingRadialTest
+#check @ArithCoh.Jorgenson.Degeneration.Spin.plumbingRadialTest_mem_closedFactor
+#check @ArithCoh.Jorgenson.Degeneration.Spin.plumbingRadialTest_closedFactor_action
+#check @ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinCentralMode_radialHilbert_norm_sq
+#check @ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinCentralMode_radialFactor_pullback
+#check @ArithCoh.Jorgenson.Degeneration.Plumbing.graftedMetric_exterior_weight
+#check @ArithCoh.Jorgenson.Degeneration.Plumbing.graftedMetric_neck_weight
+#check @ArithCoh.Jorgenson.Degeneration.Plumbing.graftedCoreLength_exact
+#print ArithCoh.Jorgenson.Degeneration.Spin.annulusModeTest
+#print ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinNeckModeNativeCoordinate

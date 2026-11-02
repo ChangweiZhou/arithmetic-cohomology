@@ -1,0 +1,5 @@
+import RequestProject.Faltings.Calculus.FiniteSchemeH0DegreeCore
+
+#print axioms ArithCoh.Faltings.Calculus.originalDerivedH0_sectionsLinearEquiv
+#print axioms ArithCoh.Faltings.Calculus.finiteScheme_lineH0EquivRing
+#print axioms ArithCoh.Faltings.Calculus.finiteScheme_lineH0_finrank_eq

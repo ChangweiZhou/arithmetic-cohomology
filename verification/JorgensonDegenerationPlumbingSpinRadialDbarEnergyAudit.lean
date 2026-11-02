@@ -1,0 +1,35 @@
+import RequestProject.Jorgenson.Degeneration.SpinAnnulusDbarRadialEnergy
+import RequestProject.Jorgenson.Degeneration.SpinAnnulusDbarPolarEnergy
+import RequestProject.Jorgenson.Degeneration.SpinFermiDbarEnergySubstitution
+import RequestProject.Jorgenson.Degeneration.PlumbingSpinCentralDbarEnergy
+import RequestProject.Jorgenson.Degeneration.PlumbingSpinRadialDbarNorm
+import RequestProject.Jorgenson.Degeneration.PlumbingGraftedMetric
+import RequestProject.Jorgenson.Degeneration.PlumbingSpinNeckModes
+
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.annulusModeTest_dbar_norm_square
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.annulusModeTest_dbar_model_density
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.annulusModeTest_dbar_model_integral
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.plumbingRadialTest_factor_formula
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.plumbingRadialTest_dbar_energy_integral
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.realLogRadius_integral
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinCentralMode_dbar_model_norm_sq
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinCentralMode_dbar_radial_norm_sq
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinCentralMode_dbar_closedFactor_norm_sq
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedMetric_exterior_weight
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedMetric_neck_weight
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedCoreLength_exact
+
+#check @ArithCoh.Jorgenson.Degeneration.Spin.annulusModeTest_dbar_norm_square
+#check @ArithCoh.Jorgenson.Degeneration.Spin.annulusModeTest_dbar_model_density
+#check @ArithCoh.Jorgenson.Degeneration.Spin.annulusModeTest_dbar_model_integral
+#check @ArithCoh.Jorgenson.Degeneration.Spin.plumbingRadialTest_factor_formula
+#check @ArithCoh.Jorgenson.Degeneration.Spin.plumbingRadialTest_dbar_energy_integral
+#check @ArithCoh.Jorgenson.Degeneration.Spin.realLogRadius_integral
+#check @ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinCentralMode_dbar_model_norm_sq
+#check @ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinCentralMode_dbar_radial_norm_sq
+#check @ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinCentralMode_dbar_closedFactor_norm_sq
+#check @ArithCoh.Jorgenson.Degeneration.Plumbing.graftedMetric_exterior_weight
+#check @ArithCoh.Jorgenson.Degeneration.Plumbing.graftedMetric_neck_weight
+#check @ArithCoh.Jorgenson.Degeneration.Plumbing.graftedCoreLength_exact
+#print ArithCoh.Jorgenson.Degeneration.Spin.annulusModeTest
+#print ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinNeckModeNativeCoordinate

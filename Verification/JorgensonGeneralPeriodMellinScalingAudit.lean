@@ -1,0 +1,5 @@
+import RequestProject.Jorgenson.ForwardEllipticAreaOneMellinScalingCore
+
+#print axioms ArithCoh.Jorgenson.ForwardHeatZeta.SpectralControl.positiveHeatFunction_eq
+#print axioms ArithCoh.Jorgenson.ForwardElliptic.originalScalarPositiveHeat_eq_areaTheta
+#print axioms ArithCoh.Jorgenson.ForwardElliptic.originalScalarPositiveHeat_mellin_eq_completed

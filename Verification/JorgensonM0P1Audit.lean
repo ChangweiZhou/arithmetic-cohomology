@@ -1,0 +1,15 @@
+import RequestProject.Jorgenson.ForwardJorgensonM0P1
+
+#print axioms ArithCoh.Jorgenson.ForwardJorgensonM0.tateP1_atlas_J
+#print axioms ArithCoh.Jorgenson.ForwardJorgensonM0.spin_restrict_eq
+#print axioms ArithCoh.Jorgenson.ForwardJorgensonM0.tateP1RoundMetric_round
+#print axioms ArithCoh.Jorgenson.ForwardJorgensonM0.not_P1Normalization
+#print axioms ArithCoh.Jorgenson.ForwardJorgensonM0.not_nonempty_P1Normalization
+#print axioms ArithCoh.Jorgenson.ForwardJorgensonM0.p1NormalizationOnTargets
+#print axioms ArithCoh.Jorgenson.ForwardJorgensonM0.P1Model.J_eq_onTargets
+#print axioms ArithCoh.Jorgenson.ForwardJorgensonM0.P1Model.J_eq_uncond
+#print axioms ArithCoh.Jorgenson.ForwardJorgensonM0.P1Model.J_eq_of_admissible_uncond
+#print axioms ArithCoh.Jorgenson.ForwardJorgensonM0.pairSupplyNoP1
+#print axioms ArithCoh.Jorgenson.ForwardJorgensonM0.m0_core_noP1
+#print axioms ArithCoh.Jorgenson.ForwardJorgensonM0.jorgenson_theorem_3_13_M0_noP1
+#print axioms ArithCoh.Jorgenson.ForwardJorgensonM0.jorgenson_theorem_3_13_M0'_noP1

@@ -1,0 +1,24 @@
+import RequestProject.Jorgenson.Degeneration.TowerFay3Torus
+#print axioms ArithCoh.Jorgenson.Degeneration.TowerFay3.hasFDerivAt_radialPrim
+#print axioms ArithCoh.Jorgenson.Degeneration.TowerFay3.primitive_translate_const
+#print axioms ArithCoh.Jorgenson.Degeneration.TowerFay3.integral_segment_eq_sub
+#print axioms ArithCoh.Jorgenson.Degeneration.TowerFay3.beta_closed
+#print axioms ArithCoh.Jorgenson.Degeneration.TowerFay3.contDiff_beta
+#print axioms ArithCoh.Jorgenson.Degeneration.TowerFay3.segPeriod_eq
+#print axioms ArithCoh.Jorgenson.Degeneration.TowerFay3.chainPeriod_a
+#print axioms ArithCoh.Jorgenson.Degeneration.TowerFay3.chainPeriod_b
+#print axioms ArithCoh.Jorgenson.Degeneration.TowerFay3.smoothExactRel_torus
+#print axioms ArithCoh.Jorgenson.Degeneration.TowerFay3.pairRadial_subset_pairSources
+#print axioms ArithCoh.Jorgenson.Degeneration.PairTower.TowerFay3
+#print axioms ArithCoh.Jorgenson.Degeneration.PairTower.TowerFay3.hodge
+#print axioms ArithCoh.Jorgenson.Degeneration.TowerFay3.StepExact
+#print axioms ArithCoh.Jorgenson.Degeneration.TowerFay3.StepRadial
+#print axioms ArithCoh.Jorgenson.Degeneration.TowerFay3.next3
+#print axioms ArithCoh.Jorgenson.Degeneration.TowerFay3.next3_toTowerFay2
+#print axioms ArithCoh.Jorgenson.Degeneration.TowerFay3.syncLevel3
+#print axioms ArithCoh.Jorgenson.Degeneration.TowerFay3.loops_avoid_marked
+#print axioms ArithCoh.Jorgenson.Degeneration.TowerFay3.torusFay2Q
+#print axioms ArithCoh.Jorgenson.Degeneration.TowerFay3.torusRadial
+#print axioms ArithCoh.Jorgenson.Degeneration.TowerFay3.torusExact
+#print axioms ArithCoh.Jorgenson.Degeneration.TowerFay3.torusFay3
+#print axioms ArithCoh.Jorgenson.Degeneration.TowerFay3.syncTower3

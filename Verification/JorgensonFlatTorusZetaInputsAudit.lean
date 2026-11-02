@@ -1,0 +1,8 @@
+import RequestProject.Jorgenson.ForwardFlatTorusZetaInputs
+
+open ArithCoh.Jorgenson.ForwardFlatTorus
+
+#print axioms flatTorusSpectralControl
+#print axioms squareTorusHeatExpansion
+#print axioms squareTorusHeatExpansion_coefficients
+#print axioms flatTorusSpectral_zero_card

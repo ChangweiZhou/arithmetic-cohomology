@@ -1,0 +1,6 @@
+import RequestProject.Faltings.Calculus.OriginalVerticalComponentGlobalCartier
+
+-- Unexecuted #print axioms source probe; not a Lean/kernel/CI receipt.
+#print axioms ArithCoh.Faltings.Calculus.originalRegularModel_component_onSupportCartierEquation
+#print axioms ArithCoh.Faltings.Calculus.originalRegularModel_componentIdeal_isInvertible
+#print axioms ArithCoh.Faltings.Calculus.originalRegularModel_componentIdeal_toModules_locallyRankOne

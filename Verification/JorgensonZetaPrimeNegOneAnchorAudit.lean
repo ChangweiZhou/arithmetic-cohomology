@@ -1,0 +1,10 @@
+import RequestProject.Jorgenson.ForwardZetaPrimeNegOneAnchor
+
+#print axioms ArithCoh.Jorgenson.ForwardSphere.sphereLaplaceDeterminant_eq
+#print axioms ArithCoh.Jorgenson.ForwardSphere.sphereDiracSqDeterminant_eq
+#print axioms ArithCoh.Jorgenson.ForwardSphere.log_norm_sphereLaplaceDeterminant
+#print axioms ArithCoh.Jorgenson.ForwardSphere.log_norm_sphereDiracSqDeterminant
+#print axioms ArithCoh.Jorgenson.ForwardSphere.deligneA0_eq_sphere
+#print axioms ArithCoh.Jorgenson.ForwardSphere.wC0_eq_sphere
+#print axioms ArithCoh.Jorgenson.ForwardSphere.riemannZeta_neg_one
+#print axioms ArithCoh.Jorgenson.ForwardSphere.gilletSoule_logC_re

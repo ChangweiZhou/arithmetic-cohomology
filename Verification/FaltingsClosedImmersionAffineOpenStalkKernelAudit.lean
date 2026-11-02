@@ -1,0 +1,4 @@
+import RequestProject.Faltings.Calculus.ClosedImmersionAffineOpenStalkKernel
+#print axioms ArithCoh.Faltings.Calculus.closedImmersion_stalkMap_kernel_on_affineOpen
+#print axioms ArithCoh.Faltings.Calculus.closedImmersion_stalkMap_kernel_idealOn_affineOpen
+

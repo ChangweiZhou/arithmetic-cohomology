@@ -1,0 +1,7 @@
+import RequestProject.Jorgenson.ForwardSpinPhysicalGeometricC2DolbeaultCore
+
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.originalSpinPhysicalCoverPoint_reduced
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.originalSpinPhysicalReducedContinuous_cover
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.OriginalSpinPhysicalC2Data.deriv_x_cover
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.OriginalSpinPhysicalC2Data.deriv_y_cover
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.OriginalSpinPhysicalC2Data.dolbeault_cover

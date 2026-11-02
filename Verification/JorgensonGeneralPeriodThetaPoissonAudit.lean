@@ -1,0 +1,11 @@
+import RequestProject.Jorgenson.ForwardEllipticAreaOneThetaPoissonCore
+
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.pairedOriginalSpinHeat
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.pairedOriginalSpinHeat_eq_original
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.originalAreaOneEpsteinTheta
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.originalEpsteinQuarterTurnEquiv
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.originalEpsteinDualQuadratic_eq_rotated
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.originalAreaOneEpsteinTheta_eq_scalarHeat
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.originalSpinPoissonDualKernel_trivial
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.originalSpinDualGaussian_tsum_eq_theta
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.originalAreaOneEpsteinTheta_reciprocal

@@ -1,0 +1,8 @@
+import RequestProject.Jorgenson.ForwardSpinCoverExactDeckKernel
+
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.originalUnitAddCircle_double_zero_iff
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.originalUnitAddCircle_half_ne_zero
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.originalCoverDeckHalfTurn_ne_zero
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.originalCoverToBaseTorusHom_kernel_exact
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.originalCoverToBaseTorusHom_surjective
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.originalCoverToBaseTorusHom_fibre_exact

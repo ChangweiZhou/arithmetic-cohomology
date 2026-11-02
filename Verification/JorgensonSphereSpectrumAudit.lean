@@ -1,0 +1,16 @@
+import RequestProject.Jorgenson.ForwardSphereSpectrum
+
+#print axioms ArithCoh.Jorgenson.ForwardSphere.Spectrum.sphericalLaplacian_restr
+#print axioms ArithCoh.Jorgenson.ForwardSphere.Spectrum.sphericalLaplacian_harmonic
+#print axioms ArithCoh.Jorgenson.ForwardSphere.Spectrum.finrank_P
+#print axioms ArithCoh.Jorgenson.ForwardSphere.Spectrum.finrank_H
+#print axioms ArithCoh.Jorgenson.ForwardSphere.Spectrum.finrank_sphericalHarmonics
+#print axioms ArithCoh.Jorgenson.ForwardSphere.Spectrum.sphericalHarmonics_eigen
+#print axioms ArithCoh.Jorgenson.ForwardSphere.Spectrum.harmonicSpan_dense
+#print axioms ArithCoh.Jorgenson.ForwardSphere.Spectrum.integral_harmonic_mul_eq_zero
+#print axioms ArithCoh.Jorgenson.ForwardSphere.Spectrum.harmonicSpan_dense_L2
+#print axioms ArithCoh.Jorgenson.ForwardSphere.Spectrum.eq_zero_of_orthogonal_harmonics
+#print axioms ArithCoh.Jorgenson.ForwardSphere.Spectrum.finrank_H_eq_harmonicPolynomialDimension
+#print axioms ArithCoh.Jorgenson.ForwardSphere.Spectrum.sphere_spectral_table
+#print axioms ArithCoh.Jorgenson.ForwardSphere.Spectrum.sphereModeTerm_eq_spectral
+#print axioms ArithCoh.Jorgenson.ForwardSphere.Spectrum.sphereSpectralZeta_eq_spectral

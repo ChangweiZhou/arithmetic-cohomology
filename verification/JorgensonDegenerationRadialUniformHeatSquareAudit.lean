@@ -1,0 +1,48 @@
+import RequestProject.Jorgenson.Degeneration.SpinRadialUniformFormBound
+import RequestProject.Jorgenson.Degeneration.SpinRadialUniformHeatEnergy
+import RequestProject.Jorgenson.Degeneration.SpinRadialTestSobolev
+import RequestProject.Jorgenson.Degeneration.SpinRadialGraphRepresentative
+import RequestProject.Jorgenson.Degeneration.SpinRadialGraphRepresentativeL2
+import RequestProject.Jorgenson.Degeneration.SpinRadialHeatBoundedRepresentative
+import RequestProject.Jorgenson.Degeneration.SpinRadialUniformPointSquareSum
+import RequestProject.Jorgenson.Degeneration.SpinRadialUniformLocalizedHeatSquare
+import RequestProject.Jorgenson.Degeneration.PlumbingGraftedMetric
+
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialPotentialMultiplier_uniform_lower
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.spinLaplacian_free_energy_le
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialModeHeat_laplacian_norm_le
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialModeHeat_energy_le
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialModeHeat_free_derivative_energy
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialTest_norm_sq_integral
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialTest_point_energy
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.testFactor_zero_eq_deriv
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialFreeTestGraph
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialFreeTestGraph_denseRange
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialTestBoundedContinuous
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialTestBoundedContinuous_graph_bound
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialFreeGraphRepresentative
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialFreeGraphRepresentative_test
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialFreeGraphRepresentative_norm
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialFreeGraphRepresentative_ae
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialModeHeatFreeGraph
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialModeHeatBounded
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialModeHeatBounded_ae
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialModeHeatFreeGraph_norm_sq
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialModeHeatBounded_norm_sq
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialModeHeatBounded_point_sq
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialModeHeatBoundedLinear
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialModeHeatToBounded
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialModeHeatPointFunctional
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialModeHeatPointFunctional_norm
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialModeHeatPointRiesz
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialModeHeatPointRiesz_inner
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialModeHeatPointRiesz_norm_sq
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialModeHeatBounded_point_hasSum
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialModeHeatBounded_point_sum_le
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialModeHeatBounded_integrableOn_sq
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.spinRadialLocalizedHeat_norm_sq_bounded
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.spinRadialLocalizedHeat_uniform_squareSum_le
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.spinRadialLocalizedKernel_uniform_squareIntegral_le
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedMetric_exterior_weight
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedMetric_neck_weight
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedCoreLength_exact

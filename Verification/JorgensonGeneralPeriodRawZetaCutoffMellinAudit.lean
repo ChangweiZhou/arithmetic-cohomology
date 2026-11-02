@@ -1,0 +1,6 @@
+import RequestProject.Jorgenson.ForwardOriginalEllipticScalarZetaMellinCore
+
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.originalTwoTermPositiveHeat_mellin_eq
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.originalTwoTermRegularizedZeta_eq_Dirichlet
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.originalEllipticScalarZeta_eq_positiveDirichlet
+#print axioms ArithCoh.Jorgenson.ForwardElliptic.originalScalarZeta_eq_positiveHeatMellin

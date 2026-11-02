@@ -1,0 +1,10 @@
+import RequestProject.Jorgenson.ForwardSpinCoverPhysicalOddL2
+
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.originalCoverDeckTorusL2_involutive
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.originalCoverPhysicalDeckL2_involutive
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.originalCoverPhysicalDeckL2_fourier
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.originalCoverPhysicalOddL2_isClosed
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.originalCoverPhysicalEvenL2_isClosed
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.originalCoverPhysicalOddPart_mem
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.originalCoverPhysicalEvenPart_mem
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.originalCoverPhysical_even_add_odd

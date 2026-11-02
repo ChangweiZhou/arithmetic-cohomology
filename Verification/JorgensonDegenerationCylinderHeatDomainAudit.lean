@@ -1,0 +1,22 @@
+import RequestProject.Jorgenson.Degeneration.SpinHeatMultiplierJoint
+import RequestProject.Jorgenson.Degeneration.SpinCylinderHeatContinuity
+import RequestProject.Jorgenson.Degeneration.SpinHeatGeneratorMultiplier
+import RequestProject.Jorgenson.Degeneration.SpinCylinderHeatGenerator
+import RequestProject.Jorgenson.Degeneration.PlumbingGraftedMetric
+
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.heatResolventMultiplier_joint_contDiffAt
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.heatResolventMultiplier_uniform_at
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.cylinderHeatPositiveTime_continuousAt
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.heatInverseResolventMultiplier
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.heatInverseResolventMultiplier_glue
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.heatInverseResolventMultiplier_contDiff
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.heatInverseResolventMultiplier_cancel
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.cylinderHeatForcing
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.cylinderHeat_forcing_operator
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.cylinderHeat_forcing_apply
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.cylinderHeat_laplacian_graph
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.cylinderHeat_mem_laplacianDomain
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.cylinderHeat_laplacian_action
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedMetric_exterior_weight
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedMetric_neck_weight
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedCoreLength_exact

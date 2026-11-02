@@ -1,0 +1,74 @@
+import RequestProject.Jorgenson.Degeneration.HyperbolicCylinder
+import RequestProject.Jorgenson.Degeneration.CylinderRadialOperator
+import RequestProject.Jorgenson.Degeneration.CylinderAngularModes
+import RequestProject.Jorgenson.Degeneration.CylinderEnergy
+import RequestProject.Jorgenson.Degeneration.CollarFermiBridge
+
+#print axioms ArithCoh.Jorgenson.Degeneration.Cylinder.x
+#print axioms ArithCoh.Jorgenson.Degeneration.Cylinder.y
+#print axioms ArithCoh.Jorgenson.Degeneration.Cylinder.y_pos
+#print axioms ArithCoh.Jorgenson.Degeneration.Cylinder.point
+#print axioms ArithCoh.Jorgenson.Degeneration.Cylinder.point_re
+#print axioms ArithCoh.Jorgenson.Degeneration.Cylinder.point_im
+#print axioms ArithCoh.Jorgenson.Degeneration.Cylinder.deck
+#print axioms ArithCoh.Jorgenson.Degeneration.Cylinder.cosh_sq_sub_sinh_sq
+#print axioms ArithCoh.Jorgenson.Degeneration.Cylinder.x_radial
+#print axioms ArithCoh.Jorgenson.Degeneration.Cylinder.y_radial
+#print axioms ArithCoh.Jorgenson.Degeneration.Cylinder.x_angular
+#print axioms ArithCoh.Jorgenson.Degeneration.Cylinder.y_angular
+#print axioms ArithCoh.Jorgenson.Degeneration.Cylinder.dx
+#print axioms ArithCoh.Jorgenson.Degeneration.Cylinder.dy
+#print axioms ArithCoh.Jorgenson.Degeneration.Cylinder.poincare_pullback
+#print axioms ArithCoh.Jorgenson.Degeneration.Cylinder.warp
+#print axioms ArithCoh.Jorgenson.Degeneration.Cylinder.warp_pos
+#print axioms ArithCoh.Jorgenson.Degeneration.Cylinder.warp_deriv
+#print axioms ArithCoh.Jorgenson.Degeneration.Cylinder.warp_second_deriv
+#print axioms ArithCoh.Jorgenson.Degeneration.Cylinder.curvature
+#print axioms ArithCoh.Jorgenson.Degeneration.Cylinder.core_warp
+#print axioms ArithCoh.Jorgenson.Degeneration.Cylinder.core_minimizes
+#print axioms ArithCoh.Jorgenson.Degeneration.Cylinder.drift
+#print axioms ArithCoh.Jorgenson.Degeneration.Cylinder.drift_deriv
+#print axioms ArithCoh.Jorgenson.Degeneration.Cylinder.drift_sq
+#print axioms ArithCoh.Jorgenson.Degeneration.Cylinder.densityWeight
+#print axioms ArithCoh.Jorgenson.Degeneration.Cylinder.densityWeight_pos
+#print axioms ArithCoh.Jorgenson.Degeneration.Cylinder.densityWeight_deriv
+#print axioms ArithCoh.Jorgenson.Degeneration.Cylinder.densityWeight_isometry
+#print axioms ArithCoh.Jorgenson.Degeneration.Cylinder.densityWeightD
+#print axioms ArithCoh.Jorgenson.Degeneration.Cylinder.densityWeightD_deriv
+#print axioms ArithCoh.Jorgenson.Degeneration.Cylinder.radialOperator
+#print axioms ArithCoh.Jorgenson.Degeneration.Cylinder.radial_divergence
+#print axioms ArithCoh.Jorgenson.Degeneration.Cylinder.potential
+#print axioms ArithCoh.Jorgenson.Degeneration.Cylinder.radial_conjugation
+#print axioms ArithCoh.Jorgenson.Degeneration.Cylinder.potential_ge_quarter
+#print axioms ArithCoh.Jorgenson.Degeneration.Cylinder.half_integer_sq
+#print axioms ArithCoh.Jorgenson.Degeneration.Cylinder.frequency
+#print axioms ArithCoh.Jorgenson.Degeneration.Cylinder.half_frequency_sq
+#print axioms ArithCoh.Jorgenson.Degeneration.Cylinder.half_mode_barrier
+#print axioms ArithCoh.Jorgenson.Degeneration.Cylinder.potential_window
+#print axioms ArithCoh.Jorgenson.Degeneration.Cylinder.half_mode_window
+#print axioms ArithCoh.Jorgenson.Degeneration.Cylinder.angularMode
+#print axioms ArithCoh.Jorgenson.Degeneration.Cylinder.angularMode_norm
+#print axioms ArithCoh.Jorgenson.Degeneration.Cylinder.angularMode_deriv
+#print axioms ArithCoh.Jorgenson.Degeneration.Cylinder.angularMode_second_deriv
+#print axioms ArithCoh.Jorgenson.Degeneration.Cylinder.frequency_exp
+#print axioms ArithCoh.Jorgenson.Degeneration.Cylinder.angularMode_translate
+#print axioms ArithCoh.Jorgenson.Degeneration.Cylinder.half_mode_antiperiodic
+#print axioms ArithCoh.Jorgenson.Degeneration.Cylinder.modeEnergy
+#print axioms ArithCoh.Jorgenson.Degeneration.Cylinder.boundaryFlux
+#print axioms ArithCoh.Jorgenson.Degeneration.Cylinder.boundaryFluxD
+#print axioms ArithCoh.Jorgenson.Degeneration.Cylinder.boundaryFlux_deriv
+#print axioms ArithCoh.Jorgenson.Degeneration.Cylinder.modeEnergy_conjugation
+#print axioms ArithCoh.Jorgenson.Degeneration.Cylinder.drift_continuous
+#print axioms ArithCoh.Jorgenson.Degeneration.Cylinder.potential_continuous
+#print axioms ArithCoh.Jorgenson.Degeneration.Cylinder.boundaryFluxD_continuous
+#print axioms ArithCoh.Jorgenson.Degeneration.Cylinder.modeEnergy_integral
+#print axioms ArithCoh.Jorgenson.Degeneration.Cylinder.dirichlet_energy_ge
+#print axioms ArithCoh.Jorgenson.Degeneration.Cylinder.dirichlet_energy_ge_quarter
+#print axioms ArithCoh.Jorgenson.Degeneration.Cylinder.half_mode_dirichlet_energy
+#print axioms ArithCoh.Jorgenson.Degeneration.Cylinder.collarCoordinate
+#print axioms ArithCoh.Jorgenson.Degeneration.Cylinder.sin_two_arctan_exp
+#print axioms ArithCoh.Jorgenson.Degeneration.Cylinder.collarCoordinate_mem
+#print axioms ArithCoh.Jorgenson.Degeneration.Cylinder.collar_lam_fermi
+#print axioms ArithCoh.Jorgenson.Degeneration.Cylinder.collarCoordinate_deriv
+#print axioms ArithCoh.Jorgenson.Degeneration.Cylinder.collar_radial_metric
+#print axioms ArithCoh.Jorgenson.Degeneration.Cylinder.collar_metric_fermi

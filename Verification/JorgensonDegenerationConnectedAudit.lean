@@ -1,0 +1,26 @@
+import RequestProject.Jorgenson.Degeneration.OpenAttachmentConnected
+import RequestProject.Jorgenson.Degeneration.ComplexAnnulusConnected
+import RequestProject.Jorgenson.Degeneration.PlumbingExteriorConnected
+import RequestProject.Jorgenson.Degeneration.PlumbingConnected
+
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.isPreconnected_of_open_attachment
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.logPolarPoint_log_arg
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.logPolarPoint_strip_image
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.complex_annulus_isPreconnected
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.chartHalfDisk
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.chartHalfDisk_isOpen
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.deletedDisk_subset_half
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.BaseCharts.swapCharts
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.BaseCharts.swapCharts_exterior
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.first_annulus_image
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.first_overlap_isPreconnected
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.second_overlap_isPreconnected
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.chartHalfDisks_disjoint
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.exterior_halfDisk_cover
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.exterior_isPreconnected
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.exteriorConnected
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.neckConnected
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.fiber_ranges_inter_nonempty
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.fiber_ranges_cover
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.fiberConnected
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.fiber_pathConnected

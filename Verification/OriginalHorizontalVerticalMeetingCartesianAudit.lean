@@ -1,0 +1,6 @@
+import RequestProject.Faltings.Calculus.OriginalHorizontalVerticalMeetingCartesianCore
+
+#print axioms ArithCoh.Faltings.Calculus.originalHorizontalVerticalMeeting_isPullback
+#print axioms ArithCoh.Faltings.Calculus.originalHorizontalVerticalMeeting_pullbackIso
+#print axioms ArithCoh.Faltings.Calculus.originalHorizontalVerticalMeeting_pullbackIso_hom_fst
+#print axioms ArithCoh.Faltings.Calculus.originalHorizontalVerticalMeeting_pullbackIso_hom_snd

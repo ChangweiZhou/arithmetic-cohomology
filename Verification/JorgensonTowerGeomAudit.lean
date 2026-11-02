@@ -1,0 +1,32 @@
+import RequestProject.Jorgenson.Degeneration.TowerFay2GeomAssembly
+
+#print axioms ArithCoh.Jorgenson.Degeneration.TowerFay2.closurePeriods
+#print axioms ArithCoh.Jorgenson.Degeneration.TowerFay2.closes_integral
+#print axioms ArithCoh.Jorgenson.Degeneration.TowerFay2.closes_integral_crossing
+#print axioms ArithCoh.Jorgenson.Degeneration.TowerFay2.closureLoop
+#print axioms ArithCoh.Jorgenson.Degeneration.TowerFay2.closureLoop_closes
+#print axioms ArithCoh.Jorgenson.Degeneration.TowerFay2.neckClosing
+#print axioms ArithCoh.Jorgenson.Degeneration.TowerFay2.restrictLoop
+#print axioms ArithCoh.Jorgenson.Degeneration.TowerFay2.toBaseLoop_restrictLoop
+#print axioms ArithCoh.Jorgenson.Degeneration.TowerFay2.liftArc
+#print axioms ArithCoh.Jorgenson.Degeneration.TowerFay2.liftArc_image
+#print axioms ArithCoh.Jorgenson.Degeneration.TowerFay2.stepRestrictData
+#print axioms ArithCoh.Jorgenson.Degeneration.TowerFay2.stepRestrict
+#print axioms ArithCoh.Jorgenson.Degeneration.TowerFay2.image_of_isLiftOf
+#print axioms ArithCoh.Jorgenson.Degeneration.TowerFay2.nextArcProps_geom
+#print axioms ArithCoh.Jorgenson.Degeneration.TowerFay2.stepArcProps_of_spin
+#print axioms ArithCoh.Jorgenson.Degeneration.TowerFay2.stepArcSpin_of_stepArcProps
+#print axioms ArithCoh.Jorgenson.Degeneration.TowerFay2.stepResiduals_of
+#print axioms ArithCoh.Jorgenson.Degeneration.TowerFay2.stepResiduals_iff
+#print axioms ArithCoh.Jorgenson.Degeneration.TowerFay2.phiLoop
+#print axioms ArithCoh.Jorgenson.Degeneration.TowerFay2.phiLoop_closes
+#print axioms ArithCoh.Jorgenson.Degeneration.TowerFay2.spin_transfer_core
+#print axioms ArithCoh.Jorgenson.Degeneration.TowerFay2.arcSpinEven_lift
+#print axioms ArithCoh.Jorgenson.Degeneration.TowerFay2.stepArcSpin
+#print axioms ArithCoh.Jorgenson.Degeneration.TowerFay2.stepArcProps
+#print axioms ArithCoh.Jorgenson.Degeneration.TowerFay2.stepResiduals_of_analytic
+#print axioms ArithCoh.Jorgenson.Degeneration.TowerFay2.stepResiduals_iff_analytic
+#print axioms ArithCoh.Jorgenson.Degeneration.TowerFay2.nonempty_towerFayBaseDataEv2_of_analytic
+#print axioms ArithCoh.Jorgenson.Degeneration.TowerFay2.coeff_inl_inr_first
+#print axioms ArithCoh.Jorgenson.Degeneration.TowerFay2.coeff_inr_inl_second
+#print axioms ArithCoh.Jorgenson.Degeneration.TowerFay2.deriv_seam_eq

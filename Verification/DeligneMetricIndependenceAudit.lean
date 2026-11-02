@@ -1,0 +1,17 @@
+import RequestProject.Jorgenson.ForwardDeligneMetricIndependence
+#print axioms ArithCoh.Archimedean.ComplexFibreSmoothWeight.range_graphDerivative_conformal
+#print axioms ArithCoh.Archimedean.ComplexFibreSmoothWeight.h1_norm_conformal
+#print axioms ArithCoh.Archimedean.ComplexFibreSmoothWeight.gram_h1_conformal
+#print axioms ArithCoh.Archimedean.ComplexFibreSmoothWeight.integral_zeroModeTrace_eq_h0Gram_conformal
+#print axioms ArithCoh.Archimedean.ComplexFibreSmoothWeight.spectralNorm_conformal_anomaly
+#print axioms ArithCoh.Archimedean.ComplexFibreSmoothWeight.spectralNorm_conformal_bgsTwelve
+#print axioms ArithCoh.Archimedean.actual_balance_conformal
+#print axioms ArithCoh.Archimedean.actual_balance_line
+#print axioms ArithCoh.Archimedean.delignePhi_conformal
+#print axioms ArithCoh.Archimedean.delignePhi_lineMetric
+#print axioms ArithCoh.Archimedean.delignePhi_eqvGen
+#print axioms ArithCoh.Archimedean.delignePhi_independent
+#print axioms ArithCoh.Archimedean.deligne_11_2_actual
+#print axioms ArithCoh.Archimedean.deligne_11_2_actual_eqvGen
+#print axioms ArithCoh.Archimedean.noether_anomaly_scalar_unconditional
+#print axioms ArithCoh.Archimedean.phi_conformal_invariant_scalar_unconditional

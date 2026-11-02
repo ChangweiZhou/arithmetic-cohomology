@@ -1,0 +1,8 @@
+import RequestProject.Faltings.Calculus.OriginalPositiveMeetingEulerCore
+
+#print axioms ArithCoh.Faltings.Calculus.originalHorizontalVerticalMeeting_positiveTwist
+#print axioms ArithCoh.Faltings.Calculus.originalHorizontalVerticalMeeting_positiveTwist_locallyRankOne
+#print axioms ArithCoh.Faltings.Calculus.originalHorizontalVerticalMeeting_positiveKernelIso
+#print axioms ArithCoh.Faltings.Calculus.originalHorizontalVerticalMeeting_positiveKernelIso_inv_comp_inclusion
+#print axioms ArithCoh.PNCoh.HR_linearEquiv_of_iso
+#print axioms ArithCoh.Faltings.Calculus.originalVerticalFibre_positiveTwist_euler_eq_weightedIntersection

@@ -1,0 +1,4 @@
+import RequestProject.Faltings.Calculus.OriginalHorizontalVerticalSurfaceQuotient
+#print axioms ArithCoh.Faltings.Calculus.quotientKerSupEquivQuotientMap
+#print axioms ArithCoh.Faltings.Calculus.originalHorizontalVertical_surfaceQuotientEquivFibreStalk_actual
+#print axioms ArithCoh.Faltings.Calculus.originalHorizontalVertical_surfaceQuotientEquivFibreStalk_actual_mk

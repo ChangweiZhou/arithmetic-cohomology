@@ -1,0 +1,18 @@
+import RequestProject.Jorgenson.Degeneration.SpinCylinderSourceLaplacianSquare
+import RequestProject.Jorgenson.Degeneration.SpinCylinderSupportedMultiplierHeat
+import RequestProject.Jorgenson.Degeneration.SpinCylinderSquareSumCauchy
+import RequestProject.Jorgenson.Degeneration.SpinCylinderSeparatedDerivativeSquare
+import RequestProject.Jorgenson.Degeneration.PlumbingGraftedMetric
+
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.cylinderLaplacianHeat
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.cylinderLaplacianHeat_original
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.cylinderLaplacianHeat_add
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.cylinderSourceLaplacian_basis_square
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.cylinderRadialBoundedMultiplier_supported
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.cylinderSupportedHeat_basis_square
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.cylinderSquareSum_norm_product
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialTest_derivative_supported
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.cylinderSeparatedDerivative_basis_square
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedMetric_exterior_weight
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedMetric_neck_weight
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedCoreLength_exact

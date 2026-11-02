@@ -1,0 +1,7 @@
+import RequestProject.RelativeCanonical.SectionCartierDualOffPole
+
+#print axioms ArithCoh.RelativeCanonical.sectionCartierPointDualComparison_exists
+#print axioms ArithCoh.RelativeCanonical.sectionCartierPointDualComparison_eq_chart
+#print axioms ArithCoh.RelativeCanonical.sectionCartierPointDualComparison_canonical
+#print axioms ArithCoh.RelativeCanonical.sectionCartierDualOffPoleCoordinate_apply
+#print axioms ArithCoh.RelativeCanonical.sectionCartierDualOffPoleCoordinate_canonical

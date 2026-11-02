@@ -1,0 +1,7 @@
+import RequestProject.Jorgenson.ForwardSquareEpsteinSpectralSumCore
+
+open ArithCoh.Jorgenson.ForwardSquareEpstein
+
+#print axioms originalSquareEpsteinSeries_eq_punctured
+#print axioms squareSpectrum_inversePower_eq_originalEpstein
+#print axioms squareSpectrum_complexDirichlet_eq_real

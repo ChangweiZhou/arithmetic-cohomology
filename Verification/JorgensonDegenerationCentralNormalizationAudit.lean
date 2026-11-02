@@ -1,0 +1,56 @@
+import RequestProject.Jorgenson.Degeneration.PlumbingCentralBranches
+import RequestProject.Jorgenson.Degeneration.PlumbingCentralNormalization
+import RequestProject.Jorgenson.Degeneration.PlumbingCentralSurjection
+import RequestProject.Jorgenson.Degeneration.PlumbingCentralIdentifications
+import RequestProject.Jorgenson.Degeneration.PlumbingCentralKernel
+import RequestProject.Jorgenson.Degeneration.PlumbingCentralQuotient
+
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.centralLeftNode
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.centralRightNode
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.centralLeftNode_continuous
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.centralRightNode_continuous
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.coordinateDisk
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.diskCoordinate
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.diskCoordinate_continuous
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.centralFirstInclusion
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.centralSecondInclusion
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.centralFirstInclusion_continuous
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.centralSecondInclusion_continuous
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.centralExterior_first
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.centralExterior_second
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.deletedDisk_coordinate
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.deletedDisk_subset_coordinateDisk
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.centralNormalization
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.centralNormalization_exterior
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.centralNormalization_first
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.centralNormalization_second
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.normalization_disk_cover
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.centralNormalization_continuous
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.inverseDiskPoint
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.inverseDiskPoint_coordinate
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.centralNormalization_surjective
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.centralFiberCompact
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.centralFiberConnected
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.BaseCharts.firstMarkedPoint
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.BaseCharts.secondMarkedPoint
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.centralNodeFiber
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.diskCoordinate_injective
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.centralFirstInclusion_injective
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.centralSecondInclusion_injective
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.central_first_second_eq_iff
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.central_exterior_first_eq_iff
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.central_exterior_second_eq_iff
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.first_coordinate_zero_iff
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.centralNormalization_firstMarkedPoint
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.second_coordinate_zero_iff
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.centralNormalization_secondMarkedPoint
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.normalization_point_cover
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.centralNormalization_eq_iff
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.markedPoints_distinct
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.centralNormalization_eq_node_iff
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.centralNodeSetoid
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.centralQuotientMap
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.centralQuotient_continuous
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.centralQuotient_bijective
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.centralQuotientHomeomorph
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.centralQuotientHomeomorph_apply

@@ -1,0 +1,5 @@
+import RequestProject.Jorgenson.ForwardRiemannZetaZeroRegularization
+
+#print axioms ArithCoh.Jorgenson.ForwardRiemannZetaScalar.gammaReal_two
+#print axioms ArithCoh.Jorgenson.ForwardRiemannZetaScalar.riemannZeta_zero_regularization
+#print axioms ArithCoh.Jorgenson.ForwardRiemannZetaScalar.completedRiemannZeta_zero_regular_value

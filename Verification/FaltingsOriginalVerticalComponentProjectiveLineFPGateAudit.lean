@@ -1,0 +1,8 @@
+import RequestProject.Faltings.Calculus.OriginalVerticalComponentProjectiveLineFP
+
+#print axioms ArithCoh.Faltings.Calculus.originalVerticalComponent_projectiveEmbedding
+#print axioms ArithCoh.Faltings.Calculus.originalVerticalComponent_projectiveEmbedding_isClosed
+#print axioms ArithCoh.Faltings.Calculus.originalVerticalComponent_compactSpace
+#print axioms ArithCoh.Faltings.Calculus.originalVerticalComponent_isSeparated
+#print axioms ArithCoh.Faltings.Calculus.originalVerticalComponent_projectiveEmbedding_overBase
+#print axioms ArithCoh.Faltings.Calculus.originalVerticalComponent_anyLine_pushforward_isFinitePresentation

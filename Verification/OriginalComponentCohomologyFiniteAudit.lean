@@ -1,0 +1,5 @@
+import RequestProject.Faltings.Calculus.OriginalComponentCohomologyFiniteCore
+
+#print axioms ArithCoh.Faltings.Calculus.originalVerticalComponent_anyLine_pushforward_isFinitePresentation
+#print axioms ArithCoh.ProjectiveFiniteness.projective_fp_sheaf_cohomology_finite
+#print axioms ArithCoh.Faltings.Calculus.originalVerticalComponent_cohomology_finite_over_baseResidueField

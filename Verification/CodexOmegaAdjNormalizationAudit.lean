@@ -1,0 +1,22 @@
+import RequestProject.Jorgenson.OmegaAdjKaehler.OriginalIsoJacobianBasic
+
+#print axioms ArithCoh.Jorgenson.OmegaAdjKaehler.chartSections_transport
+#print axioms ArithCoh.Jorgenson.OmegaAdjKaehler.lineFrameIso_hom_coordinates
+#print axioms ArithCoh.Jorgenson.OmegaAdjKaehler.lineFrameComparison_coordinates
+#print axioms ArithCoh.Jorgenson.OmegaAdjKaehler.frame_eq_of_coordinates
+#print axioms ArithCoh.Jorgenson.OmegaAdjKaehler.frames_coordinates_eq_of_transitions
+#print axioms ArithCoh.Jorgenson.OmegaAdjKaehler.lineFrameComparison_other_coordinates
+#print axioms ArithCoh.Jorgenson.OmegaAdjKaehler.originalIsoAdjunctionChart
+#print axioms ArithCoh.Jorgenson.OmegaAdjKaehler.originalIsoDom
+#print axioms ArithCoh.Jorgenson.OmegaAdjKaehler.originalIsoOmegaFrame
+#print axioms ArithCoh.Jorgenson.OmegaAdjKaehler.originalIsoCotangentFrame
+#print axioms ArithCoh.Jorgenson.OmegaAdjKaehler.originalIsoDom_cover
+#print axioms ArithCoh.Jorgenson.OmegaAdjKaehler.originalIsoFrameCocycle
+#print axioms ArithCoh.Jorgenson.OmegaAdjKaehler.omegaAdjKaehlerIso_eq_originalFrames
+#print axioms ArithCoh.Jorgenson.OmegaAdjKaehler.omegaAdjKaehlerIso_original_coordinates
+#print axioms ArithCoh.Jorgenson.OmegaAdjKaehler.omegaAdjKaehlerIso_chart_coordinates
+#print axioms ArithCoh.Jorgenson.OmegaAdjKaehler.omegaAdjKaehlerIso_raw_coordinates
+#print axioms ArithCoh.Jorgenson.OmegaAdjKaehler.omegaAdjKaehlerIso_raw_generator
+#print axioms ArithCoh.Jorgenson.OmegaAdjKaehler.originalDifferential_coordinate_mul_u
+#print axioms ArithCoh.Jorgenson.OmegaAdjKaehler.omegaAdjKaehlerIso_jacobian_generator
+#print axioms ArithCoh.Jorgenson.OmegaAdjKaehler.omegaAdjKaehlerIso_jacobian_generator_basic

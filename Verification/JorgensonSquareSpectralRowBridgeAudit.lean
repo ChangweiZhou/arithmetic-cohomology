@@ -1,0 +1,4 @@
+import RequestProject.Jorgenson.ForwardSquareEpsteinSpectralDirichletCore
+
+#print axioms ArithCoh.Jorgenson.ForwardSquareEpstein.squareRegularizedZeta_eq_originalEpstein
+#print axioms ArithCoh.Jorgenson.ForwardSquareEpstein.squareRegularizedZeta_eq_originalKroneckerRows

@@ -1,0 +1,10 @@
+import RequestProject.RelativeCanonical.GeometricComplexPointFrameRestriction
+
+#print axioms ArithCoh.RelativeCanonical.geometricComplexPointSection_restrict
+#print axioms ArithCoh.RelativeCanonical.localFramePullback_unit
+#print axioms ArithCoh.RelativeCanonical.localFramePullback_unit_section
+#print axioms ArithCoh.RelativeCanonical.sectionFrameRestrictionUnitIso_hom_generator
+#print axioms ArithCoh.RelativeCanonical.localFramePullback_unit_generator
+#print axioms ArithCoh.RelativeCanonical.pointPullbackFrameIso_unit_generator
+#print axioms ArithCoh.RelativeCanonical.geometricComplexPointFibreCoordinates_section
+#print axioms ArithCoh.RelativeCanonical.geometricComplexPointFibreCoordinates_restrict

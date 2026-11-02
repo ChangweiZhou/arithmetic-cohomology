@@ -1,0 +1,19 @@
+import RequestProject.Jorgenson.Surface.ZetaZeroGenusSpinShift
+
+#print axioms ArithCoh.Archimedean.AtlasPort.ZetaZeroGenus.chartLap_comp_holomorphic
+#print axioms ArithCoh.Archimedean.AtlasPort.ZetaZeroGenus.areaLogDensityLaw
+#print axioms ArithCoh.Archimedean.AtlasPort.ZetaZeroGenus.lineLogDensityLaw
+#print axioms ArithCoh.Archimedean.AtlasPort.ZetaZeroGenus.areaLog_re_eq_familyIntegral
+#print axioms ArithCoh.Archimedean.AtlasPort.ZetaZeroGenus.lineLog_re_eq_familyIntegral
+#print axioms ArithCoh.Archimedean.AtlasPort.ZetaZeroGenus.plumbing_areaLog_locality
+#print axioms ArithCoh.Archimedean.AtlasPort.ZetaZeroGenus.scalar_zeroModes_card
+#print axioms ArithCoh.Archimedean.AtlasPort.ZetaZeroGenus.plumbing_scalarZetaZero_sub_base
+#print axioms ArithCoh.Archimedean.AtlasPort.ZetaZeroGenus.scalarPlumbingShift_congr
+#print axioms ArithCoh.Jorgenson.Degeneration.GeometricPair.GeometricOneNodePair.scalarZetaZero_fibre_sub_eq_base_sub
+#print axioms ArithCoh.Jorgenson.Degeneration.GeometricPair.GeometricOneNodePair.scalarZetaZeroShift
+#print axioms ArithCoh.Archimedean.AtlasPort.ZetaZeroGenus.spin_lineLog_eq
+#print axioms ArithCoh.Archimedean.AtlasPort.ZetaZeroGenus.spin_zetaZero_eq
+#print axioms ArithCoh.Archimedean.AtlasPort.ZetaZeroGenus.plumbingSpin_areaLog_eq
+#print axioms ArithCoh.Archimedean.AtlasPort.ZetaZeroGenus.plumbing_spinZetaZero_sub_base
+#print axioms ArithCoh.Jorgenson.Degeneration.GeometricPair.GeometricOneNodePair.spinZetaZeroShift_of_zeroModes
+#print axioms ArithCoh.Jorgenson.Degeneration.GeometricPair.GeometricOneNodePair.spinZetaZeroShift_of_noSpinZeroModes

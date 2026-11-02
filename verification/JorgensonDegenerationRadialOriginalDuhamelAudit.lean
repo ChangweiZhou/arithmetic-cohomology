@@ -1,0 +1,19 @@
+import RequestProject.Jorgenson.Degeneration.SpinRadialGaussianResolvent
+import RequestProject.Jorgenson.Degeneration.SpinRadialModeDuhamelDerivative
+import RequestProject.Jorgenson.Degeneration.SpinRadialGaussianJointAction
+import RequestProject.Jorgenson.Degeneration.SpinRadialModeDuhamel
+import RequestProject.Jorgenson.Degeneration.SpinRadialVolterraUniqueness
+import RequestProject.Jorgenson.Degeneration.PlumbingGraftedMetric
+
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.weakResolvent_on_laplacian
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialGaussianEvolution_resolvent_commutes
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialGaussianEvolution_laplacian_commutes
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialModeHeat_duhamel_hasDerivAt
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialGaussianEvolution_continuousAt_nonneg
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialGaussianEvolution_apply_tendsto
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialModeHeat_duhamel
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.spinRadialResidualTime_contracts
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.spinRadialVolterra_zero
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedMetric_exterior_weight
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedMetric_neck_weight
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedCoreLength_exact

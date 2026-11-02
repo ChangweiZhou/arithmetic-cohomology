@@ -1,0 +1,28 @@
+import RequestProject.Jorgenson.OmegaAdjKaehler.JacobianPointMatrix
+import RequestProject.Jorgenson.OmegaAdjKaehler.PointDerivationCross
+import RequestProject.Jorgenson.OmegaAdjKaehler.SectionPointAlgebras
+open ArithCoh.Jorgenson.OmegaAdjKaehler
+#print axioms ambientDifferentialSectionsEquiv
+#print axioms ambientDifferentialBasis
+#print axioms ambientDifferentialBasis_apply
+#print axioms ambientVol_basis
+#print axioms ambientVol_eq_signed_det
+#print axioms derivation_ext_of_coordinate_basis
+#print axioms derivation_eq_zero_iff_coordinate
+#print axioms pointDerivation_zero_on_equation_ideal
+#print axioms basisPointCotangent
+#print axioms basisPointDerivation
+#print axioms basisPointDerivation_coordinate
+#print axioms pointDerivation_apply_eq_coordinate
+#print axioms pointDerivation_cross
+#print axioms pointDerivation_eq_zero_of_detecting_function
+#print axioms eval_basis_det
+#print axioms eval_basis_det_cons
+#print axioms ambientJacobian_evaluation_matrix
+#print axioms ambientJacobian_coordinate_evaluation
+#print axioms pointSectionAlgHom
+#print axioms pointSectionAlgebra
+#print axioms pointSectionAlgebra_scalarTower
+#print axioms sectionRestrictionAlgHom
+#print axioms pointSectionAlgHom_restrict
+#print axioms pointSectionAlgebra_restrictionTower

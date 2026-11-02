@@ -1,0 +1,23 @@
+import RequestProject.Jorgenson.ForwardDeligneSerreDualAnomaly
+#print axioms ArithCoh.Jorgenson.DeligneSerreDual.det_gram_mul_det_gram_eq_normSq
+#print axioms ArithCoh.Jorgenson.DeligneSerreDual.complexFibreOpenFormDolbeaultClass_smoothRepresentative
+#print axioms ArithCoh.Jorgenson.DeligneSerreDual.analyticSerrePairing_metric_independent
+#print axioms ArithCoh.Jorgenson.DeligneSerreDual.log_gram_h1_sub_eq_log_gram_complementary_sub
+#print axioms ArithCoh.Jorgenson.DeligneSerreDual.extMetric
+#print axioms ArithCoh.Jorgenson.DeligneSerreDual.extArea
+#print axioms ArithCoh.Jorgenson.DeligneSerreDual.extWeight_unique
+#print axioms ArithCoh.Jorgenson.DeligneSerreDual.serreArea
+#print axioms ArithCoh.Jorgenson.DeligneSerreDual.serreMetric
+#print axioms ArithCoh.Jorgenson.DeligneSerreDual.serreArea_mul_serreMetric_auxSerre
+#print axioms ArithCoh.Jorgenson.DeligneSerreDual.exists_serrePartition
+#print axioms ArithCoh.Jorgenson.DeligneSerreDual.serreTarget_linePairing_eq
+#print axioms ArithCoh.Jorgenson.DeligneSerreDual.serreDualH0_inner
+#print axioms ArithCoh.Jorgenson.DeligneSerreDual.serreDualMap_inner
+#print axioms ArithCoh.Jorgenson.DeligneSerreDual.serreDualMap_norm
+#print axioms ArithCoh.Jorgenson.DeligneSerreDual.log_gram_h1_sub_eq_log_gram_serreDual_sub
+#print axioms ArithCoh.Jorgenson.DeligneSerreDual.serreWeight
+#print axioms ArithCoh.Jorgenson.DeligneSerreDual.lineMetric_serreMetric_weight
+#print axioms ArithCoh.Jorgenson.DeligneSerreDual.LineSerreDual.ofSerreData
+#print axioms ArithCoh.Jorgenson.DeligneSerreDual.hH1_serre
+#print axioms ArithCoh.Jorgenson.DeligneSerreDual.spectralNorm_lineMetric_serreData
+#print axioms ArithCoh.Jorgenson.DeligneSerreDual.spectralNorm_lineMetric_bgsTwelve_serreData

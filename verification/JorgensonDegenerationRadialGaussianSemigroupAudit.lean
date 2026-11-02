@@ -1,0 +1,19 @@
+import RequestProject.Jorgenson.Degeneration.SpinRadialGaussianIntegralSemigroup
+import RequestProject.Jorgenson.Degeneration.SpinRadialGaussianOperatorSemigroup
+import RequestProject.Jorgenson.Degeneration.SpinRadialGaussianTimeContinuity
+import RequestProject.Jorgenson.Degeneration.PlumbingGraftedMetric
+
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialGaussian_integral_measure
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialGaussian_integral_centered
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialGaussianVariance_add
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialGaussian_integral_semigroup
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialGaussianOperator_comp_test
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialGaussianOperator_comp
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialGaussianEvolution_zero
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialGaussianEvolution_initial_all
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialGaussianOperator_time_difference_le
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialGaussianEvolution_time_difference_le
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialGaussianEvolution_continuousAt
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedMetric_exterior_weight
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedMetric_neck_weight
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedCoreLength_exact

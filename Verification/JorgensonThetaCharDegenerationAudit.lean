@@ -1,0 +1,23 @@
+import RequestProject.Jorgenson.Degeneration.ThetaCharDegenerationFibre
+
+#print axioms ArithCoh.Jorgenson.Theta.norm_thetaCharTerm
+#print axioms ArithCoh.Jorgenson.Theta.summable_gauss_shift
+#print axioms ArithCoh.Jorgenson.Theta.summable_thetaCharTerm_of_bound
+#print axioms ArithCoh.Jorgenson.Theta.thetaChar_zero_eq_riemannThetaChar
+#print axioms ArithCoh.Jorgenson.Theta.halfChar_theta_eq_riemannThetaChar
+#print axioms ArithCoh.Jorgenson.Theta.OneNodePeriods.quad_tendsto_atTop
+#print axioms ArithCoh.Jorgenson.Theta.OneNodePeriods.thetaCharTerm_tendsto_zero
+#print axioms ArithCoh.Jorgenson.Theta.OneNodePeriods.thetaChar_tendsto_of_terms
+#print axioms ArithCoh.Jorgenson.Theta.OneNodePeriods.thetaChar_tendsto
+#print axioms ArithCoh.Jorgenson.Theta.OneNodePeriods.thetaChar_tendsto_zero
+#print axioms ArithCoh.Jorgenson.Theta.OneNodePeriods.halfChar_theta_tendsto
+#print axioms ArithCoh.Jorgenson.Theta.OneNodePeriods.halfChar_theta_tendsto_zero
+#print axioms ArithCoh.Jorgenson.Theta.OneNodePeriods.eventually_halfChar_theta_ne_zero
+#print axioms ArithCoh.Jorgenson.Theta.OneNodePeriods.theorem_2_4_char
+#print axioms ArithCoh.Jorgenson.Degeneration.Fay.NormalizedSeedCollection.actual_thetaChar_norm_limit
+#print axioms ArithCoh.Jorgenson.Degeneration.Fay.NormalizedSeedCollection.actual_halfChar_theta_tendsto
+#print axioms ArithCoh.Jorgenson.Degeneration.Fay.NormalizedSeedCollection.actual_halfChar_theta_tendsto_zero
+#print axioms ArithCoh.Jorgenson.Degeneration.ThetaCharDegenerationFibre.eventually_fibreHalfCharTheta_ne_zero
+#print axioms ArithCoh.Jorgenson.Degeneration.ThetaCharDegenerationFibre.eventually_fibreSpinNoHarmonic_char
+#print axioms ArithCoh.Jorgenson.Degeneration.ThetaCharDegenerationFibre.eventually_fibreSpinNoHarmonic_char_shift
+#print axioms ArithCoh.Jorgenson.Degeneration.ThetaCharDegenerationFibre.theorem312Compact_of_flatConvexCapDoubleDifference_thetaChar

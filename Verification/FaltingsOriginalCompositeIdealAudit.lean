@@ -1,0 +1,7 @@
+import RequestProject.Archimedean.OriginalCompositeIdealKernel
+
+#print axioms ArithCoh.Archimedean.originalCompositeIdealToIncidencePushforward
+#print axioms ArithCoh.Archimedean.originalCompositeIdealToIncidencePushforward_comp_inclusion
+#print axioms ArithCoh.Archimedean.originalCompositeIdealKernelIso_inclusion
+#print axioms ArithCoh.Archimedean.originalCompositeIdealToIncidencePushforward_eq_kernelMap
+#print axioms ArithCoh.Archimedean.originalCompositeIdealToIncidencePushforward_epi

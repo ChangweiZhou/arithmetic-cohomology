@@ -1,0 +1,25 @@
+import RequestProject.Jorgenson.Degeneration.PlumbingSmoothCuspModel
+import RequestProject.Jorgenson.Degeneration.PlumbingSmoothNeckLimit
+import RequestProject.Jorgenson.Degeneration.PlumbingUniformNeckLimit
+import RequestProject.Jorgenson.Degeneration.PlumbingSpatialNeckLimit
+import RequestProject.Jorgenson.Degeneration.PlumbingGraftedMetric
+
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.complexSineSlope_real
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.sinc_contDiff
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.regularCollarLam_joint_contDiffAt
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.regularCollarDensity_joint_contDiffAt
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.regularNeckDensity
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.regularNeckDensity_zero
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.neckModelDensity_eq_regular
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.regularNeckDensity_joint_contDiffAt
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.regularNeckDensity_iteratedFDeriv_tendsto
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.regularNeckDensity_iteratedFDeriv_uniform
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.neckModelDensity_joint_differential_uniform
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.neckModelDensity_uniform_cusp
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.regularNeckDensity_spatial_contDiffAt
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.regularNeckDensity_spatial_uniform
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.neckModelDensity_spatial_eq_regular
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.neckModelDensity_spatial_uniform_cusp
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedMetric_exterior_weight
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedMetric_neck_weight
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedCoreLength_exact

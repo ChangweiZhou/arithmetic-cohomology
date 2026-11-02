@@ -1,0 +1,28 @@
+import RequestProject.Jorgenson.ForwardFlatTorusClosedLaplacian
+
+#print axioms ArithCoh.Jorgenson.ForwardHilbertDiagonal.diagonalGraph
+#print axioms ArithCoh.Jorgenson.ForwardHilbertDiagonal.diagonalGraph_isClosed
+#print axioms ArithCoh.Jorgenson.ForwardHilbertDiagonal.diagonalGraph_zero_fst
+#print axioms ArithCoh.Jorgenson.ForwardHilbertDiagonal.diagonalGraph_basis_pair
+#print axioms ArithCoh.Jorgenson.ForwardHilbertDiagonal.diagonalOperator
+#print axioms ArithCoh.Jorgenson.ForwardHilbertDiagonal.diagonalOperator_graph
+#print axioms ArithCoh.Jorgenson.ForwardHilbertDiagonal.diagonalOperator_isClosed
+#print axioms ArithCoh.Jorgenson.ForwardHilbertDiagonal.diagonalOperator_dense_domain
+#print axioms ArithCoh.Jorgenson.ForwardHilbertDiagonal.diagonalGraph_finite_span_closure
+#print axioms ArithCoh.Jorgenson.ForwardHilbertDiagonal.diagonalGraph_adjoint_real
+#print axioms ArithCoh.Jorgenson.ForwardHilbertDiagonal.diagonalOperator_selfAdjoint
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.FlatTorusL2
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.flatTorusPolynomial_L2
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.flatTorusDifferentialPolynomial_L2
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.flatTorusDifferentialPair
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.flatTorusDifferentialPair_eq
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.flatTorusDifferentialCore
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.flatTorusDifferentialCore_eq
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.flatTorusDifferentialCore_closure
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.flatTorusClosedLaplacian
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.flatTorusClosedLaplacian_eq_diagonal
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.flatTorusClosedLaplacian_graph
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.flatTorusClosedLaplacian_mem_graph
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.flatTorusClosedLaplacian_isClosed
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.flatTorusClosedLaplacian_dense_domain
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.flatTorusClosedLaplacian_selfAdjoint

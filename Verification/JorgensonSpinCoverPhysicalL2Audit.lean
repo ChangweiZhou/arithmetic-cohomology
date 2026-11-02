@@ -1,0 +1,9 @@
+import RequestProject.Jorgenson.ForwardSpinCoverPhysicalL2
+
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.originalCoverPhysicalJacobian_eq_area
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.originalCoverPhysicalCoordinates_map_normalized_area
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.originalCoverPhysicalQuotientHomeomorph_map_area
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.originalCoverPhysicalL2Equiv
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.originalCoverPhysicalDeckHomeomorph_mk
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.originalCoverPhysicalDeckHomeomorph_involutive
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.originalCoverPhysicalDeckL2_norm

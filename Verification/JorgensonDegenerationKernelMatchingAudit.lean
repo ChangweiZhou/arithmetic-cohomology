@@ -1,0 +1,33 @@
+import RequestProject.Jorgenson.Degeneration.FayPrincipalCoefficients
+import RequestProject.Jorgenson.Degeneration.FayRegularReconstruction
+import RequestProject.Jorgenson.Degeneration.FayVectorCauchy
+import RequestProject.Jorgenson.Degeneration.FayExteriorKernelColumns
+import RequestProject.Jorgenson.Degeneration.FayRegularKernelSewing
+import RequestProject.Jorgenson.Degeneration.FayLocalKernelMatching
+
+#print axioms ArithCoh.Jorgenson.Degeneration.Fay.circleCoefficient_eq_cauchySeries
+#print axioms ArithCoh.Jorgenson.Degeneration.Fay.circleCoefficient_eq_series
+#print axioms ArithCoh.Jorgenson.Degeneration.Fay.reciprocal_differentiableOn
+#print axioms ArithCoh.Jorgenson.Degeneration.Fay.reciprocal_hasFPowerSeriesAt
+#print axioms ArithCoh.Jorgenson.Degeneration.Fay.circleCoefficient_reciprocal
+#print axioms ArithCoh.Jorgenson.Degeneration.Fay.circleCoefficient_regularizedPrincipal
+#print axioms ArithCoh.Jorgenson.Degeneration.Fay.regularizedPrincipal_correction
+#print axioms ArithCoh.Jorgenson.Degeneration.Fay.regularFunction_eq_of_circleCoefficients
+#print axioms ArithCoh.Jorgenson.Degeneration.Fay.solvedRegularFunction_eq
+#print axioms ArithCoh.Jorgenson.Degeneration.Fay.vectorCircleCoefficient
+#print axioms ArithCoh.Jorgenson.Degeneration.Fay.vectorCircleCoefficient_map
+#print axioms ArithCoh.Jorgenson.Degeneration.Fay.vectorCircleCoefficient_eval
+#print axioms ArithCoh.Jorgenson.Degeneration.Fay.exteriorKernelCoefficient
+#print axioms ArithCoh.Jorgenson.Degeneration.Fay.exteriorKernelCoefficient_norm
+#print axioms ArithCoh.Jorgenson.Degeneration.Fay.KernelColumns.ofExteriorCauchyKernel
+#print axioms ArithCoh.Jorgenson.Degeneration.Fay.regularContour_circleCoefficient
+#print axioms ArithCoh.Jorgenson.Degeneration.Fay.circleCoefficient_add
+#print axioms ArithCoh.Jorgenson.Degeneration.Fay.KernelColumns.branchSeries_summable
+#print axioms ArithCoh.Jorgenson.Degeneration.Fay.regularKernelTail
+#print axioms ArithCoh.Jorgenson.Degeneration.Fay.regularKernelTail_holomorphic
+#print axioms ArithCoh.Jorgenson.Degeneration.Fay.regularKernelTail_coefficients
+#print axioms ArithCoh.Jorgenson.Degeneration.Fay.solved_regularKernelTail
+#print axioms ArithCoh.Jorgenson.Degeneration.Fay.weightedIntegral_comm
+#print axioms ArithCoh.Jorgenson.Degeneration.Fay.integrated_regularizedPrincipal
+#print axioms ArithCoh.Jorgenson.Degeneration.Fay.sewnExterior_firstBranch
+#print axioms ArithCoh.Jorgenson.Degeneration.Fay.sewnExterior_secondBranch

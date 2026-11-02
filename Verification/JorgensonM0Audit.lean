@@ -1,0 +1,31 @@
+import RequestProject.Jorgenson.ForwardJorgensonM0
+
+#print axioms ArithCoh.Jorgenson.ForwardJorgensonM0.jorgenson_theorem_3_13_M0
+#print axioms ArithCoh.Jorgenson.ForwardJorgensonM0.jorgenson_theorem_3_13_M0'
+#print axioms ArithCoh.Jorgenson.ForwardJorgensonM0.jorgenson_theorem_3_13_M0_closure
+#print axioms ArithCoh.Jorgenson.ForwardJorgensonM0.m0_core
+#print axioms ArithCoh.Jorgenson.ForwardJorgensonM0.c4_of_gate
+#print axioms ArithCoh.Jorgenson.ForwardJorgensonM0.pairSupply
+#print axioms ArithCoh.Jorgenson.ForwardJorgensonM0.supplyPair_F₁
+#print axioms ArithCoh.Jorgenson.ForwardJorgensonM0.supplyPair_F₀
+#print axioms ArithCoh.Jorgenson.ForwardJorgensonM0.admPair
+#print axioms ArithCoh.Jorgenson.ForwardJorgensonM0.thetaPair
+#print axioms ArithCoh.Jorgenson.ForwardJorgensonM0.spinShift
+#print axioms ArithCoh.Jorgenson.ForwardJorgensonM0.charMatchingNS
+#print axioms ArithCoh.Jorgenson.ForwardJorgensonM0.c1'_tateClass
+#print axioms ArithCoh.Jorgenson.ForwardJorgensonM0.TateModel.J_eq_zero
+#print axioms ArithCoh.Jorgenson.ForwardJorgensonM0.tateSurface_J
+#print axioms ArithCoh.Jorgenson.ForwardJorgensonM0.P1Model.J_eq
+#print axioms ArithCoh.Jorgenson.ForwardJorgensonM0.P1Model.J_eq_of_admissible
+#print axioms ArithCoh.Jorgenson.ForwardJorgensonM0.p1Surface_J_eq_a0
+#print axioms ArithCoh.Jorgenson.ForwardJorgensonM0.p1Surface_admissible
+#print axioms ArithCoh.Jorgenson.ForwardJorgensonM0.fibreSurface_admissible
+#print axioms ArithCoh.Jorgenson.ForwardJorgensonM0.baseSurface_admissible
+#print axioms ArithCoh.Jorgenson.ForwardJorgensonM0.member_fibre_eventually
+#print axioms ArithCoh.Jorgenson.ForwardJorgensonM0.fibreChar_matching
+#print axioms ArithCoh.Jorgenson.ForwardJorgensonM0.PairOps.restrict
+#print axioms ArithCoh.Jorgenson.ForwardJorgensonM0.M0_J_eq_surfacePaperJ
+#print axioms ArithCoh.Jorgenson.ForwardJorgensonM0.M0_fibre_J_eq_plumbingPaperJ
+#print axioms ArithCoh.Jorgenson.ForwardJorgensonM0.M0_sanity
+#print axioms ArithCoh.Jorgenson.ForwardJorgensonM0.projLine_connected
+#print axioms ArithCoh.Jorgenson.ForwardJorgensonM0.thetaCharNormSq_of_isEmpty

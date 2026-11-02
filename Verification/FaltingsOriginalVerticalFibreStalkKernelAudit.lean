@@ -1,0 +1,6 @@
+import RequestProject.Faltings.Calculus.OriginalVerticalFibreStalkKernel
+#print axioms ArithCoh.Faltings.Calculus.surjective_localized_kernel
+#print axioms ArithCoh.Faltings.Calculus.closedImmersion_stalkMap_kernel_of_isAffine
+#print axioms ArithCoh.Faltings.Calculus.originalVerticalFibreStalk_kernel
+#print axioms ArithCoh.Faltings.Calculus.originalVerticalFibreStalkQuotientEquiv
+#print axioms ArithCoh.Faltings.Calculus.originalVerticalFibreStalkQuotientEquiv_mk

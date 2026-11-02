@@ -1,0 +1,3 @@
+import RequestProject.Faltings.Calculus.LocalPrincipalMaximalIdeal
+
+#print axioms ArithCoh.Faltings.Calculus.local_principalIdealRing_of_maximalIdeal_principal

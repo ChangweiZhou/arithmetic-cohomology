@@ -1,0 +1,4 @@
+import RequestProject.Faltings.Calculus.OriginalRegularModelComponentGenerator
+
+#print axioms ArithCoh.Faltings.Calculus.originalProjectiveCurve_isLocallyNoetherian
+#print axioms ArithCoh.Faltings.Calculus.originalRegularModel_componentStalk_regularGenerator

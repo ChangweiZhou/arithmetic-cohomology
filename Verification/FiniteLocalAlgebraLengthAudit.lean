@@ -1,0 +1,6 @@
+import RequestProject.Faltings.Calculus.FiniteLocalAlgebraLengthCore
+
+#print axioms Module.length_eq_add_of_exact
+#print axioms isSimpleModule_iff_quot_maximal
+#print axioms Module.length_eq_finrank
+#print axioms ArithCoh.Faltings.Calculus.finiteLocalAlgebra_finrank_eq_length_mul_residue_finrank

@@ -1,0 +1,18 @@
+import RequestProject.Jorgenson.Degeneration.SpinRadialKernelBounds
+import RequestProject.Jorgenson.Degeneration.SpinRadialLocalizedKernel
+import RequestProject.Jorgenson.Degeneration.PlumbingGraftedMetric
+
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.spinRadialLocalKernelBound
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.spinRadialLocalKernelBound_nonneg
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.spinRadialLocalHeatSchur_sup
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialSchurPositivePower_column
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialSchurPositivePower_sup
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.spinRadialGlobalKernelBound
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.spinRadialGlobalKernelBound_nonneg
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.spinRadialGlobalKernel_sup
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.spinRadialLocalizedKernel
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.spinRadialLocalizedKernel_measurable
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.spinRadialLocalizedKernel_memLp_two
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedMetric_exterior_weight
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedMetric_neck_weight
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedCoreLength_exact

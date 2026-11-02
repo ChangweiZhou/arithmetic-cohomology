@@ -1,0 +1,7 @@
+import RequestProject.Jorgenson.ForwardFlatTorusAreaCoordinates
+
+open ArithCoh.Jorgenson.ForwardFlatTorus
+
+#print axioms flatPeriodRealMatrix_det
+#print axioms flatPeriodCoordinatePi_eq
+#print axioms flatPeriodCoordinatePi_map_volume

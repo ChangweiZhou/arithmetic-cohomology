@@ -1,0 +1,7 @@
+import RequestProject.Jorgenson.ForwardOriginalEllipticScalarZetaDefinitionsCore
+
+#print axioms ArithCoh.Jorgenson.ForwardHeatZeta.TwoTermExpansion
+#print axioms ArithCoh.Jorgenson.ForwardHeatZeta.twoTermHeatRemainder
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.originalSpinTwoTermExpansion
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.originalSpinMellinRemainder
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.originalEllipticScalarZeta

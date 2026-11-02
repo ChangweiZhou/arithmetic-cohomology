@@ -1,0 +1,7 @@
+import RequestProject.Jorgenson.ForwardSpinCoverPhysicalClosedGraph
+
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.originalCoverPhysicalLengthSquare_eq_existing
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.originalCoverPhysicalPlaneWave_eigen
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.originalCoverPhysicalGraphPairHomeomorph
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.originalCoverPhysicalC2Graph_closure
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.originalCoverPhysicalClosedGraph_isClosed

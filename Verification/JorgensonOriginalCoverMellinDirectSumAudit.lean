@@ -1,0 +1,28 @@
+import RequestProject.Jorgenson.ForwardSpinCoverMellinDirectSum
+
+#check @ArithCoh.Jorgenson.ForwardFlatTorus.flatTorusClosedLaplacian_zero_graph_iff
+#check @ArithCoh.Jorgenson.ForwardFlatTorus.originalSpinZeta
+#check @ArithCoh.Jorgenson.ForwardFlatTorus.originalSpinZeta_zero
+#check @ArithCoh.Jorgenson.ForwardFlatTorus.originalSpinZeta_deriv_zero
+#check @ArithCoh.Jorgenson.ForwardFlatTorus.originalSpinZetaDeterminant_eq_heatMellin
+#check @ArithCoh.Jorgenson.ForwardFlatTorus.originalSpinPositiveMellin_eq_regularized
+#check @ArithCoh.Jorgenson.ForwardFlatTorus.originalSpinZeta_eq_positiveDirichlet
+#check @ArithCoh.Jorgenson.ForwardFlatTorus.originalCoverMellinRemainder
+#check @ArithCoh.Jorgenson.ForwardFlatTorus.originalEllipticCoverZeta
+#check @ArithCoh.Jorgenson.ForwardFlatTorus.originalEllipticScalarZeta_zero
+#check @ArithCoh.Jorgenson.ForwardFlatTorus.originalEllipticCoverZeta_zero
+#check @ArithCoh.Jorgenson.ForwardFlatTorus.originalCoverMellinRemainder_differentiableAt
+#check @ArithCoh.Jorgenson.ForwardFlatTorus.originalCoverMellinRemainder_eq_scalar_add_spin
+#check @ArithCoh.Jorgenson.ForwardFlatTorus.originalCoverZeta_eq_scalar_add_spin
+
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.flatTorusClosedLaplacian_zero_graph_iff
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.originalSpinZeta_zero
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.originalSpinZeta_deriv_zero
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.originalSpinZetaDeterminant_eq_heatMellin
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.originalSpinPositiveMellin_eq_regularized
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.originalSpinZeta_eq_positiveDirichlet
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.originalEllipticScalarZeta_zero
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.originalEllipticCoverZeta_zero
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.originalCoverMellinRemainder_differentiableAt
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.originalCoverMellinRemainder_eq_scalar_add_spin
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.originalCoverZeta_eq_scalar_add_spin

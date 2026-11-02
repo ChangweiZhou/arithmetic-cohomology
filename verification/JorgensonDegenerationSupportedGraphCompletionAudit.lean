@@ -1,0 +1,64 @@
+import RequestProject.Jorgenson.Degeneration.SpinRadialGaussianGraphInitial
+import RequestProject.Jorgenson.Degeneration.SpinRadialGaussianGraphDense
+import RequestProject.Jorgenson.Degeneration.SpinRadialGraphDerivative
+import RequestProject.Jorgenson.Degeneration.SpinRadialSecondCutoffGraph
+import RequestProject.Jorgenson.Degeneration.SpinRadialGaussianSubtypeDense
+import RequestProject.Jorgenson.Degeneration.SpinRadialCutoffGaussianDense
+import RequestProject.Jorgenson.Degeneration.SpinRadialPotentialGraph
+import RequestProject.Jorgenson.Degeneration.SpinCentralCutoffGraphClosure
+import RequestProject.Jorgenson.Degeneration.OriginalCompletionSubtypeRange
+import RequestProject.Jorgenson.Degeneration.SpinCentralCutoffCompletion
+import RequestProject.Jorgenson.Degeneration.PlumbingGraftedMetric
+import RequestProject.Jorgenson.Degeneration.PlumbingSpinNeckModes
+
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialGaussianOriginalGraphCurve
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialGaussianOriginalGraphCurve_mem
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialGaussianOriginalGraphCurve_initial
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialGaussianGraph_test_dense
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.positiveGaussianTestGraphs
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.originalFreeGraph_gaussian_test_dense
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialGraphInput_mem_factor
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialGraphDerivativeLinear
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialGraphDerivative_norm_le
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialGraphDerivative
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialFreeCutoffGraph
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialFreeCutoffGraph_mem
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.positiveGaussianOriginalGraph
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.positiveGaussianOriginalGraph_dense
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialFreeCutoffGraph_gaussian_dense
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialPotentialGraphMap
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialPotentialGraphMap_mem
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.centralCutoffGraph_mem_supportedClosure
+#print axioms ArithCoh.Jorgenson.Degeneration.originalCompletionSubtype_isometry
+#print axioms ArithCoh.Jorgenson.Degeneration.originalCompletionSubtype_exists
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.centralCutoffGraph_completion_exists
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedMetric_exterior_weight
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedMetric_neck_weight
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedCoreLength_exact
+
+#check @ArithCoh.Jorgenson.Degeneration.Spin.radialGaussianOriginalGraphCurve
+#check @ArithCoh.Jorgenson.Degeneration.Spin.radialGaussianOriginalGraphCurve_mem
+#check @ArithCoh.Jorgenson.Degeneration.Spin.radialGaussianOriginalGraphCurve_initial
+#check @ArithCoh.Jorgenson.Degeneration.Spin.radialGaussianGraph_test_dense
+#check @ArithCoh.Jorgenson.Degeneration.Spin.positiveGaussianTestGraphs
+#check @ArithCoh.Jorgenson.Degeneration.Spin.originalFreeGraph_gaussian_test_dense
+#check @ArithCoh.Jorgenson.Degeneration.Spin.radialGraphInput_mem_factor
+#check @ArithCoh.Jorgenson.Degeneration.Spin.radialGraphDerivativeLinear
+#check @ArithCoh.Jorgenson.Degeneration.Spin.radialGraphDerivative_norm_le
+#check @ArithCoh.Jorgenson.Degeneration.Spin.radialGraphDerivative
+#check @ArithCoh.Jorgenson.Degeneration.Spin.radialFreeCutoffGraph
+#check @ArithCoh.Jorgenson.Degeneration.Spin.radialFreeCutoffGraph_mem
+#check @ArithCoh.Jorgenson.Degeneration.Spin.positiveGaussianOriginalGraph
+#check @ArithCoh.Jorgenson.Degeneration.Spin.positiveGaussianOriginalGraph_dense
+#check @ArithCoh.Jorgenson.Degeneration.Spin.radialFreeCutoffGraph_gaussian_dense
+#check @ArithCoh.Jorgenson.Degeneration.Spin.radialPotentialGraphMap
+#check @ArithCoh.Jorgenson.Degeneration.Spin.radialPotentialGraphMap_mem
+#check @ArithCoh.Jorgenson.Degeneration.Spin.centralCutoffGraph_mem_supportedClosure
+#check @ArithCoh.Jorgenson.Degeneration.originalCompletionSubtype_isometry
+#check @ArithCoh.Jorgenson.Degeneration.originalCompletionSubtype_exists
+#check @ArithCoh.Jorgenson.Degeneration.Spin.centralCutoffGraph_completion_exists
+#check @ArithCoh.Jorgenson.Degeneration.Plumbing.graftedMetric_exterior_weight
+#check @ArithCoh.Jorgenson.Degeneration.Plumbing.graftedMetric_neck_weight
+#check @ArithCoh.Jorgenson.Degeneration.Plumbing.graftedCoreLength_exact
+#print ArithCoh.Jorgenson.Degeneration.Spin.annulusModeTest
+#print ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinNeckModeNativeCoordinate

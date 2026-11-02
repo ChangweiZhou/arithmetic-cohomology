@@ -1,0 +1,5 @@
+import RequestProject.Faltings.Calculus.ActualCartierDifferentialPointCoordinate
+#print axioms ArithCoh.Faltings.RiemannRochConstruction.actualPrincipalCotangentCoordinate_D
+#check @ArithCoh.Faltings.RiemannRochConstruction.actualPrincipalCotangentCoordinate_D
+#print axioms ArithCoh.Faltings.RiemannRochConstruction.actualOriginalDifferential_point_deriv
+#check @ArithCoh.Faltings.RiemannRochConstruction.actualOriginalDifferential_point_deriv

@@ -1,0 +1,49 @@
+import RequestProject.Jorgenson.Degeneration.SurfaceGluedDifferentialRestriction
+import RequestProject.Jorgenson.Degeneration.FayFixedBaseNormalization
+import RequestProject.Jorgenson.Degeneration.FayKernelCorrection
+import RequestProject.Jorgenson.Degeneration.FayArbitraryExteriorReduction
+import RequestProject.Jorgenson.Degeneration.FayDiskCoefficientUniqueness
+import RequestProject.Jorgenson.Degeneration.FayArbitrarySewingEquation
+import RequestProject.Jorgenson.Degeneration.FayZeroCoefficients
+import RequestProject.Jorgenson.Degeneration.FayAPeriodUniqueness
+import RequestProject.Jorgenson.Degeneration.SurfaceNormalizedBasisCompleteness
+import RequestProject.Jorgenson.Degeneration.FayCompletePlumbingForms
+
+#print axioms ArithCoh.Jorgenson.Degeneration.Differentials.restrictGluedLeft
+#print axioms ArithCoh.Jorgenson.Degeneration.Differentials.restrictGluedLeft_coefficient
+#print axioms ArithCoh.Jorgenson.Degeneration.Fay.RegularFixedExterior
+#print axioms ArithCoh.Jorgenson.Degeneration.Fay.FixedNormalizedFirstKindBasis
+#print axioms ArithCoh.Jorgenson.Degeneration.Fay.FixedNormalizedFirstKindBasis.mk
+#print axioms ArithCoh.Jorgenson.Degeneration.Fay.FixedNormalizedFirstKindBasis.zero_of_periods
+#print axioms ArithCoh.Jorgenson.Degeneration.Fay.FixedKernelData.correction
+#print axioms ArithCoh.Jorgenson.Degeneration.Fay.FixedKernelData.correctionRegular
+#print axioms ArithCoh.Jorgenson.Degeneration.Fay.FixedKernelData.correctionRegular_holomorphic
+#print axioms ArithCoh.Jorgenson.Degeneration.Fay.FixedKernelData.correction_first
+#print axioms ArithCoh.Jorgenson.Degeneration.Fay.FixedKernelData.correction_second
+#print axioms ArithCoh.Jorgenson.Degeneration.Fay.FixedKernelData.correction_chain_zero
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.arbitraryExteriorRestriction
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.arbitrary_first_sewn
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.arbitrary_second_sewn
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.fixedExteriorRemainder
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.fixedExteriorRemainder_regular
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.fixedExteriorRemainder_period_zero
+#print axioms ArithCoh.Jorgenson.Degeneration.Fay.disk_eq_of_exterior_annulus
+#print axioms ArithCoh.Jorgenson.Degeneration.Fay.bounded_coefficient_eq_circleCoefficient
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.remainder_zero_first_tail
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.remainder_zero_second_tail
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.remainder_zero_disk_tail
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.arbitrary_sewing_equation
+#print axioms ArithCoh.Jorgenson.Degeneration.Fay.coefficientFunction_zero
+#print axioms ArithCoh.Jorgenson.Degeneration.Fay.angularWeight_zero
+#print axioms ArithCoh.Jorgenson.Degeneration.Fay.weightedIntegral_zero_weight
+#print axioms ArithCoh.Jorgenson.Degeneration.Fay.KernelColumns.fixed_point_zero
+#print axioms ArithCoh.Jorgenson.Degeneration.Fay.FixedKernelData.correction_zero
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.zero_class_of_a_periods
+#print axioms ArithCoh.Jorgenson.Degeneration.Differentials.normalized_class_expansion
+#print axioms ArithCoh.Jorgenson.Degeneration.Differentials.normalized_classes_span
+#print axioms ArithCoh.Jorgenson.Degeneration.Differentials.normalizedGeometricBasis
+#print axioms ArithCoh.Jorgenson.Degeneration.Differentials.normalizedGeometricBasis_apply
+#print axioms ArithCoh.Jorgenson.Degeneration.Fay.NormalizedSeedCollection.periods_separate
+#print axioms ArithCoh.Jorgenson.Degeneration.Fay.NormalizedSeedCollection.geometric_expansion
+#print axioms ArithCoh.Jorgenson.Degeneration.Fay.NormalizedSeedCollection.geometricBasis
+#print axioms ArithCoh.Jorgenson.Degeneration.Fay.NormalizedSeedCollection.geometricBasis_apply

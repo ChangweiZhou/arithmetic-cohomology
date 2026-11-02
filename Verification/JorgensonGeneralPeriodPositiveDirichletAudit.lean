@@ -1,0 +1,7 @@
+import RequestProject.Jorgenson.ForwardHeatPositiveMellinDirichletCore
+
+#print axioms ArithCoh.Jorgenson.ForwardHeatZeta.SpectralControl.positive_inversePower_summable
+#print axioms ArithCoh.Jorgenson.ForwardHeatZeta.SpectralControl.positiveIndex_countable
+#print axioms ArithCoh.Jorgenson.ForwardHeatZeta.SpectralControl.positive_dirichlet_hasSum
+#print axioms ArithCoh.Jorgenson.ForwardHeatZeta.SpectralControl.positive_complexPower_summable
+#print axioms ArithCoh.Jorgenson.ForwardHeatZeta.SpectralControl.positive_dirichlet_tsum

@@ -1,0 +1,38 @@
+import RequestProject.Archimedean.ComplexPointInsertion.ComplexPointNormTransport
+
+/- Ordinary external audit: #print axioms is intentionally outside module mode. -/
+
+#print axioms ArithCoh.Archimedean.ComplexPointInsertion.pointFibreFrame_reconstruct
+#print axioms ArithCoh.Archimedean.ComplexPointInsertion.pointFibreFrame_ne_zero
+#print axioms ArithCoh.Archimedean.ComplexPointInsertion.pointNormFibreCoordinate
+#print axioms ArithCoh.Archimedean.ComplexPointInsertion.pointFrameInsertion
+#print axioms ArithCoh.Archimedean.ComplexPointInsertion.pointFrameInsertion_apply
+#print axioms ArithCoh.Archimedean.ComplexPointInsertion.pointFrameInsertion_tmul
+#print axioms ArithCoh.Archimedean.ComplexPointInsertion.pointDownNormWithCoordinate
+#print axioms ArithCoh.Archimedean.ComplexPointInsertion.pointUpNormWithCoordinate
+#print axioms ArithCoh.Archimedean.ComplexPointInsertion.pointDownNormWithCoordinate_isometry
+#print axioms ArithCoh.Archimedean.ComplexPointInsertion.pointUpNormWithCoordinate_isometry
+#print axioms ArithCoh.Archimedean.ComplexPointInsertion.pointDownNormWithCoordinate_independent
+#print axioms ArithCoh.Archimedean.ComplexPointInsertion.pointUpNormWithCoordinate_independent
+#print axioms ArithCoh.Archimedean.ComplexPointInsertion.pointDownNorm
+#print axioms ArithCoh.Archimedean.ComplexPointInsertion.pointUpNorm
+#print axioms ArithCoh.Archimedean.ComplexPointInsertion.pointDownNorm_eq_withCoordinate
+#print axioms ArithCoh.Archimedean.ComplexPointInsertion.pointUpNorm_eq_withCoordinate
+#print axioms ArithCoh.Archimedean.ComplexPointInsertion.pointDownNorm_isometry
+#print axioms ArithCoh.Archimedean.ComplexPointInsertion.pointUpNorm_isometry
+#print axioms ArithCoh.Archimedean.ComplexPointInsertion.pointDownNorm_nonneg
+#print axioms ArithCoh.Archimedean.ComplexPointInsertion.pointUpNorm_nonneg
+#print axioms ArithCoh.Archimedean.ComplexPointInsertion.pointDownNorm_eq_zero
+#print axioms ArithCoh.Archimedean.ComplexPointInsertion.pointUpNorm_eq_zero
+#print axioms ArithCoh.Archimedean.ComplexPointInsertion.pointDownNorm_add_le
+#print axioms ArithCoh.Archimedean.ComplexPointInsertion.pointUpNorm_add_le
+#print axioms ArithCoh.Archimedean.ComplexPointInsertion.pointDownNorm_smul
+#print axioms ArithCoh.Archimedean.ComplexPointInsertion.pointUpNorm_smul
+#print axioms ArithCoh.Archimedean.ComplexPointInsertion.pointUpNorm_downNorm
+#print axioms ArithCoh.Archimedean.ComplexPointInsertion.pointDownNorm_upNorm
+
+#check @ArithCoh.Archimedean.ComplexPointInsertion.pointDownNorm_isometry
+#check @ArithCoh.Archimedean.ComplexPointInsertion.pointUpNorm_isometry
+#check @ArithCoh.Archimedean.ComplexPointInsertion.pointDownNorm_eq_zero
+#check @ArithCoh.Archimedean.ComplexPointInsertion.pointUpNorm_downNorm
+

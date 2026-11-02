@@ -1,0 +1,10 @@
+import RequestProject.Jorgenson.ForwardFlatTorusSmoothGraph
+
+open ArithCoh.Jorgenson.ForwardFlatTorus
+
+#print axioms flatTorusPullback_eq_vec
+#print axioms flatTorusC2Laplacian_pullback
+#print axioms flatTorusC2Laplacian_eq_differentialValue
+#print axioms flatTorus_fourierCoeff_eq_inner
+#print axioms flatTorusC2Laplacian_fourierCoeff
+#print axioms flatTorusC2Laplacian_mem_closed_graph

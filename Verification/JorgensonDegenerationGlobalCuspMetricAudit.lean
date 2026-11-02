@@ -1,0 +1,25 @@
+import RequestProject.Jorgenson.Degeneration.PlumbingCuspMetricWeights
+import RequestProject.Jorgenson.Degeneration.ConformalTransitionRefinement
+import RequestProject.Jorgenson.Degeneration.PlumbingCuspTransition
+import RequestProject.Jorgenson.Degeneration.PlumbingCuspExteriorTensor
+import RequestProject.Jorgenson.Degeneration.ConformalTensorReverse
+import RequestProject.Jorgenson.Degeneration.PlumbingCuspGlobalMetric
+import RequestProject.Jorgenson.Degeneration.PlumbingGraftedMetric
+
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.cuspMetricWeight
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.cuspMetricWeight_smooth
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.cuspMetricWeight_positive
+#print axioms ArithCoh.Jorgenson.Degeneration.Conformal.refined_transition_point
+#print axioms ArithCoh.Jorgenson.Degeneration.Conformal.refined_transition_deriv
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.cusp_transition_original_point
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.cusp_transition_original_deriv
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.cusp_exterior_inverse_mem
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.cusp_exterior_first_tensor
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.cusp_exterior_second_tensor
+#print axioms ArithCoh.Jorgenson.Degeneration.Conformal.tensor_identity_reverse
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.cuspMetricChart_branch_disjoint
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.cuspMetricWeight_transform
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.cuspGlobalMetric
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedMetric_exterior_weight
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedMetric_neck_weight
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedCoreLength_exact

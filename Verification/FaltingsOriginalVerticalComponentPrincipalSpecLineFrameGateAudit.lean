@@ -1,0 +1,10 @@
+import RequestProject.Faltings.Calculus.OriginalVerticalComponentPrincipalSpecLineFrame
+
+-- The focused receipt records execution status for these exact seven declarations.
+#print axioms ArithCoh.Archimedean.algebraExtendScalarsTensorIso
+#print axioms ArithCoh.Archimedean.extensionScalarsCotangentIso
+#print axioms ArithCoh.Archimedean.extensionIdealPullbackCotangentIso
+#print axioms ArithCoh.Archimedean.principalTildeBasisFrame
+#print axioms ArithCoh.Faltings.Calculus.originalVerticalComponent_affineIdealSectionsTildeIso
+#print axioms ArithCoh.Faltings.Calculus.originalVerticalComponent_principalSpecIdealLineFrame
+#print axioms ArithCoh.Faltings.Calculus.originalRegularModel_componentIdeal_existsPrincipalSpecLineFrame

@@ -1,0 +1,15 @@
+import RequestProject.TwistGeneration.FiniteTwistSumSectionsCore
+
+#print axioms ArithCoh.TwistGeneration.twistSum
+#print axioms ArithCoh.TwistGeneration.twistSumι
+#print axioms ArithCoh.TwistGeneration.twistSumDesc
+#print axioms ArithCoh.TwistGeneration.twistSumι_desc
+#print axioms ArithCoh.TwistGeneration.twistSumDesc_app_ι
+#print axioms ArithCoh.TwistGeneration.twistSumFrame
+#print axioms ArithCoh.TwistGeneration.twistSumDesc_app_frame
+#print axioms ArithCoh.TwistGeneration.twistSumRestrictIso
+#print axioms ArithCoh.TwistGeneration.twistSumRestrictPresentation
+#print axioms ArithCoh.TwistGeneration.twistSumQuasicoherentData
+#print axioms ArithCoh.TwistGeneration.twistSum_isQuasicoherent
+#print axioms ArithCoh.TwistGeneration.twistSum_isFinitePresentation
+#print axioms ArithCoh.TwistGeneration.twistSumDesc_app_surjective_of_span

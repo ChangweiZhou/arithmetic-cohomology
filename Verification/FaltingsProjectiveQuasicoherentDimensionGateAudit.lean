@@ -1,0 +1,10 @@
+import RequestProject.ProjectiveFiniteness.QuasicoherentDimensionCore
+
+#print axioms ArithCoh.ProjectiveFiniteness.projectiveCechClass
+#print axioms ArithCoh.ProjectiveFiniteness.projective_cechClass_surjective
+#print axioms ArithCoh.ProjectiveFiniteness.projective_cechClass_eq_zero_iff
+#print axioms ArithCoh.ProjectiveFiniteness.projective_Hsucc_subsingleton_of_exactAt
+#print axioms ArithCoh.ProjectiveFiniteness.projective_cochain_eq_zero_of_gt_card
+#print axioms ArithCoh.ProjectiveFiniteness.projective_cech_exactAt_gt_dim
+#print axioms ArithCoh.ProjectiveFiniteness.projective_Hq_subsingleton_gt_dim
+#print axioms ArithCoh.ProjectiveFiniteness.canonical_HR_subsingleton_gt_dim

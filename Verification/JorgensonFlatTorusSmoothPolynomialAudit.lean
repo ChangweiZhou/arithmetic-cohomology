@@ -1,0 +1,8 @@
+import RequestProject.Jorgenson.ForwardFlatTorusSmoothPolynomial
+
+open ArithCoh.Jorgenson.ForwardFlatTorus
+
+#print axioms flatTorusPolynomial_hasPartial0
+#print axioms flatTorusPolynomial_hasPartial1
+#print axioms flatTorusPolynomialC2
+#print axioms flatTorusPolynomialC2_laplacian

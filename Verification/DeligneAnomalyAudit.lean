@@ -1,0 +1,17 @@
+import RequestProject.Jorgenson.ForwardDeligneAnomalyPairing
+import RequestProject.Jorgenson.ForwardDeligneAnomalyNoether
+import RequestProject.Jorgenson.ForwardDeligneAnomalyBalance
+
+#print axioms ArithCoh.Jorgenson.DeligneSerre.ChartLogNorm.delignePairingLog_metricChange_left
+#print axioms ArithCoh.Jorgenson.DeligneSerre.ChartLogNorm.pairingAnomaly_eq_bilinear
+#print axioms ArithCoh.Jorgenson.DeligneAnomaly.CurveForms.anom_cocycle
+#print axioms ArithCoh.Jorgenson.DeligneAnomaly.CurveForms.rhsAnom_split
+#print axioms ArithCoh.Jorgenson.DeligneAnomaly.CurveForms.bgsTwelve_eq_rhsAnomLine
+#print axioms ArithCoh.Jorgenson.DeligneAnomaly.phi_metric_independent
+#print axioms ArithCoh.Jorgenson.DeligneAnomaly.split_balance
+#print axioms ArithCoh.Jorgenson.DeligneAnomaly.torsion_constant_balance
+#print axioms ArithCoh.Jorgenson.DeligneAnomaly.riemannRoch_of_torsion_constant_balance
+#print axioms ArithCoh.Jorgenson.DeligneAnomaly.deligne_11_2_of_metric_independence
+#print axioms ArithCoh.Archimedean.ComplexFibreSmoothWeight.omegaPairingAnomaly_eq
+#print axioms ArithCoh.Archimedean.noether_anomaly_scalar
+#print axioms ArithCoh.Archimedean.phi_conformal_invariant_scalar

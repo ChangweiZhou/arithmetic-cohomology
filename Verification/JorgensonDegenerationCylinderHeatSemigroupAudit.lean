@@ -1,0 +1,38 @@
+import RequestProject.Jorgenson.Degeneration.PlumbingHyperbolicRegion
+import RequestProject.Jorgenson.Degeneration.SpinHeatResolventMultiplier
+import RequestProject.Jorgenson.Degeneration.SpinHeatMultiplierContinuity
+import RequestProject.Jorgenson.Degeneration.SpinCylinderResolventPositive
+import RequestProject.Jorgenson.Degeneration.SpinCylinderHeatOperator
+import RequestProject.Jorgenson.Degeneration.SpinCylinderHeatInitialBound
+import RequestProject.Jorgenson.Degeneration.SpinCylinderHeatInitialLimit
+import RequestProject.Jorgenson.Degeneration.SpinCylinderHeatSemigroup
+import RequestProject.Jorgenson.Degeneration.PlumbingGraftedMetric
+
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.hyperbolicNeckRegion
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.neckDensity_hyperbolicRegion
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.corePoint_mem_hyperbolicRegion
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.heatResolventMultiplier
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.heatResolventMultiplier_bounds
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.heatResolventMultiplier_add
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.heatResolventMultiplier_weighted_error
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.heatResolventMultiplier_eq_glue
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.heatResolventMultiplier_contDiff
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.modeResolvent_re_inner_nonneg
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.cylinderResolvent_re_inner_nonneg
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.cylinderResolvent_isPositive
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.cylinderResolvent_opNorm_le
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.cylinderHeatPositiveTime
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.cylinderHeatPositiveTime_add
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.cylinderResolvent_spectrum_bounds
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.cylinderHeatPositiveTime_norm_le
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.cylinderHeat_resolvent_error_norm
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.cylinderHeat_resolvent_error
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.cylinderHeat_tendsto_initial
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.cylinderHeat
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.cylinderHeat_zero
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.cylinderHeat_add
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.cylinderHeat_norm_le
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.cylinderHeat_initial
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedMetric_exterior_weight
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedMetric_neck_weight
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedCoreLength_exact

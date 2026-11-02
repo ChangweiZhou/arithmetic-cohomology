@@ -1,0 +1,18 @@
+import RequestProject.Jorgenson.Degeneration.PlumbingNormalizedBackground
+import RequestProject.Jorgenson.Degeneration.PlumbingCuspAdaptedFamily
+import RequestProject.Jorgenson.Degeneration.PlumbingGraftedMetric
+
+#print axioms ArithCoh.Jorgenson.Degeneration.Conformal.scaleAtlasMetric
+#print axioms ArithCoh.Jorgenson.Degeneration.Conformal.scaleAtlasMetric_weight
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.exists_original_background_scale
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.cuspAdaptedBackground
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.cuspAdaptedBackground_first_bound
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.cuspAdaptedBackground_second_bound
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.fixed_point_eventually_neck
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.cuspAdaptedGraftedMetric_neck_tendsto
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.cuspAdaptedGraftedMetric_limit_le_cusp
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.cuspAdaptedGraftedMetric_core_length
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.cuspAdaptedGraftedMetric_exterior_fixed
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedMetric_exterior_weight
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedMetric_neck_weight
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedCoreLength_exact

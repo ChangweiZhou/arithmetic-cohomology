@@ -1,0 +1,67 @@
+import RequestProject.Jorgenson.Degeneration.SpinCylinderL2
+import RequestProject.Jorgenson.Degeneration.SpinCylinderModes
+import RequestProject.Jorgenson.Degeneration.SpinCylinderOrthogonality
+import RequestProject.Jorgenson.Degeneration.SpinCylinderSections
+import RequestProject.Jorgenson.Degeneration.SpinCylinderCoefficients
+import RequestProject.Jorgenson.Degeneration.SpinCylinderModeAdjoint
+import RequestProject.Jorgenson.Degeneration.SpinCylinderCompleteness
+import RequestProject.Jorgenson.Degeneration.SpinCylinderSeparation
+import RequestProject.Jorgenson.Degeneration.SpinCylinderReconstruction
+import RequestProject.Jorgenson.Degeneration.SpinFermiConnection
+
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.angularMeasureProbability
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.CylinderCoordinates
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.cylinderMeasure
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.CylinderL2
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.cylinderFst_measurePreserving
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialLift
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.coeFn_radialLift
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.cylinderModeWeight
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.cylinderModeWeight_norm
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.cylinderModeWeight_continuous
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.cylinderMode_memLp
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.cylinderModeEmbedding
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.coeFn_cylinderModeEmbedding
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.cylinderModeEmbedding_norm
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.cylinderModeEmbedding_isClosed_range
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.angularMode_pair_integral
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radial_inner_integral
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.cylinderModeEmbedding_inner
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.cylinderModeEmbedding_orthogonal
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.cylinderModeFamily_orthogonal
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.cylinderModeSynthesis
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.cylinderModeSynthesis_apply
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.cylinderModeSynthesis_hasSum
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.cylinder_norm_sq_integrable
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.cylinderSection_stronglyMeasurable
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.cylinderSection_memLp_ae
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.cylinderSection
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.coeFn_cylinderSection
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.cylinderSectionEnergy
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.cylinderSectionEnergy_integrable
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.angularL2_norm_sq
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.cylinderSection_norm_sq
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.cylinderCoefficient
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.cylinderCoefficient_stronglyMeasurable
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.cylinderCoefficient_eq_section
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.cylinderCoefficient_norm_le
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.cylinderCoefficient_sq_le_energy
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.cylinderCoefficient_memLp
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.cylinderCoefficientL2
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.coeFn_cylinderCoefficientL2
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.cylinderCoefficient_pair_integrable
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.cylinderCoefficient_pairing
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.cylinderModeEmbedding_adjoint
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.cylinderCoefficientL2_eq_zero
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.cylinder_eq_zero_of_coefficients
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.cylinder_eq_zero_of_mode_orthogonal
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.cylinderModeSynthesis_single
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.cylinderModeRange_total
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.cylinderHilbertSum
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.cylinderSeparationUnitary
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.cylinderSeparationUnitary_symm_apply
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.cylinder_fourier_hasSum
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.cylinder_fourier_reconstruction
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.logHalfFrame_differential
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.logCoefficient_metric
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.angular_connection_fermi

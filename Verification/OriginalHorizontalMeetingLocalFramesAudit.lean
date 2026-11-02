@@ -1,0 +1,6 @@
+import RequestProject.Faltings.Calculus.OriginalHorizontalMeetingLocalFramesCore
+
+#print axioms ArithCoh.Faltings.Calculus.originalHorizontalVerticalMeeting_affineKernelTensorEquiv
+#print axioms ArithCoh.RelativeCanonical.idealAffineTildeIso
+#print axioms ArithCoh.RelativeCanonical.affineTildePullbackIso
+#print axioms ArithCoh.Faltings.Calculus.originalHorizontalVerticalMeeting_ideal_locallyRankOne

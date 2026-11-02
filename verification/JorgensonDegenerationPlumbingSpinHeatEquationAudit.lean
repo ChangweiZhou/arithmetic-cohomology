@@ -1,0 +1,52 @@
+import RequestProject.Jorgenson.Degeneration.OriginalResolventHeat
+import RequestProject.Jorgenson.Degeneration.OriginalResolventHeatDerivative
+import RequestProject.Jorgenson.Degeneration.PlumbingSpinHeat
+import RequestProject.Jorgenson.Degeneration.PlumbingSpinHeatEquation
+import RequestProject.Jorgenson.Degeneration.PlumbingGraftedMetric
+import RequestProject.Jorgenson.Degeneration.PlumbingSpinNeckModes
+
+#print axioms ArithCoh.Jorgenson.Degeneration.originalResolventHeat
+#print axioms ArithCoh.Jorgenson.Degeneration.originalResolventHeat_add
+#print axioms ArithCoh.Jorgenson.Degeneration.originalResolvent_spectrum_bounds
+#print axioms ArithCoh.Jorgenson.Degeneration.originalResolventHeat_norm_le
+#print axioms ArithCoh.Jorgenson.Degeneration.originalResolventHeatForcing
+#print axioms ArithCoh.Jorgenson.Degeneration.originalResolventHeat_forcing_operator
+#print axioms ArithCoh.Jorgenson.Degeneration.originalResolventHeat_forcing_apply
+#print axioms ArithCoh.Jorgenson.Degeneration.originalResolventHeat_hasDerivAt
+#print axioms ArithCoh.Jorgenson.Degeneration.originalResolventHeat_apply_hasDerivAt
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinHeat
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinHeatForcing
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinHeat_add
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinHeat_norm_le
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinHeat_forcing
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinHeat_mem_formDomain
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinHeat_formLaplacian_action
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinHeat_apply_hasDerivAt
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinHeat_originalHeatEquation
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedMetric_exterior_weight
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedMetric_neck_weight
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedCoreLength_exact
+
+#check @ArithCoh.Jorgenson.Degeneration.originalResolventHeat
+#check @ArithCoh.Jorgenson.Degeneration.originalResolventHeat_add
+#check @ArithCoh.Jorgenson.Degeneration.originalResolvent_spectrum_bounds
+#check @ArithCoh.Jorgenson.Degeneration.originalResolventHeat_norm_le
+#check @ArithCoh.Jorgenson.Degeneration.originalResolventHeatForcing
+#check @ArithCoh.Jorgenson.Degeneration.originalResolventHeat_forcing_operator
+#check @ArithCoh.Jorgenson.Degeneration.originalResolventHeat_forcing_apply
+#check @ArithCoh.Jorgenson.Degeneration.originalResolventHeat_hasDerivAt
+#check @ArithCoh.Jorgenson.Degeneration.originalResolventHeat_apply_hasDerivAt
+#check @ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinHeat
+#check @ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinHeatForcing
+#check @ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinHeat_add
+#check @ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinHeat_norm_le
+#check @ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinHeat_forcing
+#check @ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinHeat_mem_formDomain
+#check @ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinHeat_formLaplacian_action
+#check @ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinHeat_apply_hasDerivAt
+#check @ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinHeat_originalHeatEquation
+#check @ArithCoh.Jorgenson.Degeneration.Plumbing.graftedMetric_exterior_weight
+#check @ArithCoh.Jorgenson.Degeneration.Plumbing.graftedMetric_neck_weight
+#check @ArithCoh.Jorgenson.Degeneration.Plumbing.graftedCoreLength_exact
+#print ArithCoh.Jorgenson.Degeneration.Spin.annulusModeTest
+#print ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinNeckModeNativeCoordinate

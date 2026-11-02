@@ -1,0 +1,24 @@
+import RequestProject.Jorgenson.ForwardJorgensonThetaBridge
+#print axioms ArithCoh.Jorgenson.ThetaBridge.riemannTheta_zero_eq_jorgenson
+#print axioms ArithCoh.Jorgenson.ThetaBridge.halfChar_zero_theta_eq_jorgenson
+#print axioms ArithCoh.Jorgenson.ThetaBridge.quad_imMat_pos_of_isSiegel
+#print axioms ArithCoh.Jorgenson.ThetaBridge.thetaNormSq_pos_of_isSiegel
+#print axioms ArithCoh.Jorgenson.ThetaBridge.hpos_of_riemannBilinear
+#print axioms ArithCoh.Jorgenson.ThetaBridge.hpos_of_genusEqMarkingCard
+#print axioms ArithCoh.Jorgenson.ThetaBridge.htheta_of_spinThetaVanishing
+#print axioms ArithCoh.Jorgenson.ThetaBridge.spinCocycle
+#print axioms ArithCoh.Jorgenson.ThetaBridge.spinCocycle_toLineAtlas
+#print axioms ArithCoh.Jorgenson.ThetaBridge.spinCocycle_h0
+#print axioms ArithCoh.Jorgenson.ThetaBridge.spinData_spinCocycle
+#print axioms ArithCoh.Jorgenson.ThetaBridge.holSectionsToHolomorphic
+#print axioms ArithCoh.Jorgenson.ThetaBridge.holSectionsEquivHolomorphic
+#print axioms ArithCoh.Jorgenson.ThetaBridge.h0_eq_finrank_holomorphicSections
+#print axioms ArithCoh.Jorgenson.ThetaBridge.zeroModeCard_eq_h0
+#print axioms ArithCoh.Jorgenson.ThetaBridge.isEmpty_zeroIndex_iff_h0_eq_zero
+#print axioms ArithCoh.Jorgenson.ThetaBridge.baseSpinNoHarmonic_iff_h0_eq_zero
+#print axioms ArithCoh.Jorgenson.ThetaBridge.baseSpinNoHarmonic_of_spinThetaVanishing
+#print axioms ArithCoh.Jorgenson.ThetaBridge.htheta_of_baseSpinNoHarmonic
+#print axioms ArithCoh.Jorgenson.ThetaBridge.thetaGenus
+#print axioms ArithCoh.Jorgenson.ThetaBridge.GeometricOneNodePair.genusData_of_genusEqMarkingCard
+#print axioms ArithCoh.Jorgenson.ThetaBridge.GeometricOneNodePair.toThetaOneNodePair
+#print axioms ArithCoh.Jorgenson.ThetaBridge.GeometricOneNodePair.toThetaOneNodePair_F₁

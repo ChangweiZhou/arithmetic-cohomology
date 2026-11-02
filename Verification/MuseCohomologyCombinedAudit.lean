@@ -1,0 +1,28 @@
+import RequestProject.Faltings.Calculus.ComponentCohomologyTransport
+import RequestProject.Faltings.Calculus.FibreComponentGeometry
+import RequestProject.ProjectiveFiniteness.ProjectiveCohomologyCore
+import RequestProject.Faltings.Calculus.OriginalVerticalComponentProjectiveLineFP
+
+-- Combined retained-owner and Muse transport audit. Prepared, not executed.
+#print axioms ArithCoh.ClosedImmersion.pushforwardAb_injective_acyclic
+#print axioms ArithCoh.ClosedImmersion.sectionsCorepresentable
+#print axioms ArithCoh.ClosedImmersion.pullbackFreeYonedaIso
+#print axioms ArithCoh.ClosedImmersion.closedEmbedding_sheafH'_equiv
+#print axioms ArithCoh.ClosedImmersion.closedEmbedding_sheafH'_equiv_naturality
+#print axioms ArithCoh.ClosedImmersion.closedImmersion_sheafH_equiv
+#print axioms ArithCoh.ClosedImmersion.closedImmersion_sheafH_linearEquiv
+#print axioms ArithCoh.ClosedImmersion.closedImmersion_sheafH_overBase_linearEquiv
+#print axioms ArithCoh.ClosedImmersion.closedImmersion_sheafH_smul
+#print axioms ArithCoh.ClosedImmersion.closedImmersion_sheafH_over_linearEquiv
+#print axioms ArithCoh.Faltings.Calculus.verticalFibreBasePrime_isClosed
+#print axioms ArithCoh.Faltings.Calculus.verticalFibreBasePrime_isClosedImmersion
+#print axioms ArithCoh.Faltings.Calculus.verticalFibreImmersion_isClosedImmersion_aux
+#print axioms ArithCoh.Faltings.Calculus.verticalFibre_isClosedImmersion
+#print axioms ArithCoh.Faltings.Calculus.verticalFibre_sheafH_addEquiv
+#print axioms ArithCoh.Faltings.Calculus.verticalFibre_sheafH_linearEquiv
+#print axioms ArithCoh.Faltings.Calculus.verticalFibre_sheafH_overOK_linearEquiv
+#print axioms ArithCoh.Faltings.Calculus.fibrePushforwardComp
+#print axioms ArithCoh.Faltings.Calculus.verticalFibre_pushforward_isFinitePresentation
+#print axioms ArithCoh.Faltings.Calculus.fibre_bridge
+#print axioms ArithCoh.ProjectiveFiniteness.projective_fp_sheaf_cohomology_finite
+#print axioms ArithCoh.Faltings.Calculus.originalVerticalComponent_anyLine_pushforward_isFinitePresentation

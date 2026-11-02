@@ -1,0 +1,11 @@
+import RequestProject.Jorgenson.ForwardKroneckerGeneralContinuumScaling
+
+open ArithCoh.Jorgenson.ForwardKronecker
+
+#print axioms rowGammaFactor_one
+#print axioms rowGammaFactor_hasDerivAt_one
+#print axioms actualRealRowKernel_scaling
+#print axioms actualRealRowKernel_integral_scaled
+#print axioms actualRealRowKernel_integral_gammaFactor
+#print axioms actualRealRowKernel_even
+#print axioms actualRealRowKernel_halfIntegral_gammaFactor

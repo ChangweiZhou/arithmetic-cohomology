@@ -1,0 +1,30 @@
+import RequestProject.Jorgenson.Gluing.CappedSplitLocal
+
+#print axioms ArithCoh.Jorgenson.Gluing.CappedSplit.twoChart_dirichletDense
+#print axioms ArithCoh.Jorgenson.Gluing.CappedSplit.matchedCapped_dirichletDense
+#print axioms ArithCoh.Jorgenson.Gluing.CappedSplit.FlatTwoChartCut.form_dirichletDense
+#print axioms ArithCoh.Jorgenson.Gluing.CappedSplit.graphKerForm
+#print axioms ArithCoh.Jorgenson.Gluing.CappedSplit.graphKerIso
+#print axioms ArithCoh.Jorgenson.Gluing.CappedSplit.graphRestr_surj
+#print axioms ArithCoh.Jorgenson.Gluing.CappedSplit.graphKerSplitting
+#print axioms ArithCoh.Jorgenson.Gluing.CappedSplit.capγ
+#print axioms ArithCoh.Jorgenson.Gluing.CappedSplit.capQ
+#print axioms ArithCoh.Jorgenson.Gluing.CappedSplit.capM
+#print axioms ArithCoh.Jorgenson.Gluing.CappedSplit.memℓp_capCoord
+#print axioms ArithCoh.Jorgenson.Gluing.CappedSplit.two_region_dbar_le
+#print axioms ArithCoh.Jorgenson.Gluing.CappedSplit.two_region_scalar_le
+#print axioms ArithCoh.Jorgenson.Gluing.CappedSplit.capRestrData
+#print axioms ArithCoh.Jorgenson.Gluing.CappedSplit.capCutSplitting
+#print axioms ArithCoh.Jorgenson.Gluing.CappedSplit.capCutKerIso
+#print axioms ArithCoh.Jorgenson.Gluing.CappedSplit.matchedCapCut
+#print axioms ArithCoh.Jorgenson.Gluing.CappedSplit.matchedCapForm_dirichletDense
+#print axioms ArithCoh.Jorgenson.Gluing.CappedSplit.matchedCapRestrData
+#print axioms ArithCoh.Jorgenson.Gluing.CappedSplit.matchedCapSplitting
+#print axioms ArithCoh.Jorgenson.Gluing.CappedSplit.matchedCapPairIso
+#print axioms ArithCoh.Jorgenson.Gluing.CappedSplit.hδ_nsFibres_matched
+#print axioms ArithCoh.Jorgenson.Gluing.CappedSplit.two_region_dbar_eq
+#print axioms ArithCoh.Jorgenson.Gluing.CappedSplit.two_region_scalar_eq
+#print axioms ArithCoh.Jorgenson.Gluing.CappedSplit.capRestrSmooth_capPairSection
+#print axioms ArithCoh.Jorgenson.Gluing.CappedSplit.restrOutRestr_capPairSection
+#print axioms ArithCoh.Jorgenson.Gluing.CappedSplit.modelDense_of_local
+#print axioms ArithCoh.Jorgenson.Gluing.CappedSplit.hδ_nsFibres_matched_local

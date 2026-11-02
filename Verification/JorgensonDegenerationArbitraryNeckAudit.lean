@@ -1,0 +1,37 @@
+import RequestProject.Jorgenson.Degeneration.HolomorphicOpenGluing
+import RequestProject.Jorgenson.Degeneration.PlumbingArbitraryFormOverlap
+import RequestProject.Jorgenson.Degeneration.PlumbingNeckContinuationDomains
+import RequestProject.Jorgenson.Degeneration.PlumbingArbitraryNeckMatching
+import RequestProject.Jorgenson.Degeneration.PlumbingArbitraryNeckContinuation
+
+#print axioms ArithCoh.Jorgenson.Degeneration.Differentials.glueFunctions
+#print axioms ArithCoh.Jorgenson.Degeneration.Differentials.glueFunctions_left
+#print axioms ArithCoh.Jorgenson.Degeneration.Differentials.glueFunctions_right
+#print axioms ArithCoh.Jorgenson.Degeneration.Differentials.glueFunctions_holomorphic
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.arbitrary_read_covector
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.arbitrary_first_overlap
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.arbitrary_second_overlap
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.BaseCharts.second_outer_mem_exterior
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.exteriorCoordinateTarget
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.exteriorCoordinateTarget_isOpen
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.first_exteriorCoordinateTarget
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.second_exteriorCoordinateTarget
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.reflectedCoordinateDomain
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.reflectedCoordinateDomain_isOpen
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.closed_neck_coordinate_cover
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.first_exteriorCoordinateTarget_norm
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.second_exteriorCoordinateTarget_norm
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.exteriorCoordinateDomains_disjoint
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.arbitrary_neck_holomorphic
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.arbitrary_exterior_holomorphic
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.arbitrary_first_coordinate_match
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.reflectedExteriorCoefficient
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.arbitrary_second_coordinate_match
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.reflectedExteriorCoefficient_holomorphic
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.outerContinuedCoefficient
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.continuedNeckCoefficient
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.outerContinuedCoefficient_holomorphic
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.continuedNeckCoefficient_holomorphic
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.continuedNeckCoefficient_eq
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.continuedNeckCoefficient_holomorphic_closed
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.arbitrary_neck_regular_decomposition

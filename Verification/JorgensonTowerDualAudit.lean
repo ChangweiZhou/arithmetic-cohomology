@@ -1,0 +1,29 @@
+import RequestProject.Jorgenson.Degeneration.TowerDualChord
+
+#print axioms ArithCoh.Jorgenson.Degeneration.TowerDual.sum_stdCup_complex
+#print axioms ArithCoh.Jorgenson.Degeneration.TowerDual.realPartForm_sub_exact
+#print axioms ArithCoh.Jorgenson.Degeneration.TowerDual.im_formInner_eq_std
+#print axioms ArithCoh.Jorgenson.Degeneration.TowerDual.generates_of_dualBasis
+#print axioms ArithCoh.Jorgenson.Degeneration.TowerDual.periodMarking_of_dualBasis
+#print axioms ArithCoh.Jorgenson.Degeneration.TowerDual.FibreDualData.ζ_dual
+#print axioms ArithCoh.Jorgenson.Degeneration.TowerDual.FibreDualData.ζ_cup
+#print axioms ArithCoh.Jorgenson.Degeneration.TowerDual.FibreDualData.toDualBasis
+#print axioms ArithCoh.Jorgenson.Degeneration.TowerDual.periodMarking_of_fibreDualData
+#print axioms ArithCoh.Jorgenson.Degeneration.TowerDual.jform_pd
+#print axioms ArithCoh.Jorgenson.Degeneration.TowerDual.FibreDualData.ofParts
+#print axioms ArithCoh.Jorgenson.Degeneration.TowerDual.chainIntegral_codexLoops
+#print axioms ArithCoh.Jorgenson.Degeneration.TowerDual.markingLoops_eq_codexLoops
+#print axioms ArithCoh.Jorgenson.Degeneration.TowerDual.fibre_hodge
+#print axioms ArithCoh.Jorgenson.Degeneration.TowerDual.levelAnalytic_of_dualData
+#print axioms ArithCoh.Jorgenson.Degeneration.TowerDual.levelAnalytic_of_parts
+#print axioms ArithCoh.Jorgenson.Degeneration.TowerDual.stepExact_of_stepExactLoops
+#print axioms ArithCoh.Jorgenson.Degeneration.TowerDual.levelAnalytic3_of
+#print axioms ArithCoh.Jorgenson.Degeneration.TowerDual.stepInput3
+#print axioms ArithCoh.Jorgenson.Degeneration.TowerDual.stepInput_eq_stepInput3
+#print axioms ArithCoh.Jorgenson.Degeneration.TowerDual.eventualFibreMarkings3
+#print axioms ArithCoh.Jorgenson.Degeneration.TowerDual.eventualFibreMarkings_of_routeD
+#print axioms ArithCoh.Jorgenson.Degeneration.TowerDual.jform_coeff_eq_zero
+#print axioms ArithCoh.Jorgenson.Degeneration.TowerDual.jform_chainPeriod_eq_zero
+#print axioms ArithCoh.Jorgenson.Degeneration.TowerDual.ChordSupportDual.toChordDual
+#print axioms ArithCoh.Jorgenson.Degeneration.TowerDual.fibreDualResidual_of'
+#print axioms ArithCoh.Jorgenson.Degeneration.TowerDual.levelAnalytic3_of'

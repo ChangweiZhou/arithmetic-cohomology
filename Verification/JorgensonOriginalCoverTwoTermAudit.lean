@@ -1,0 +1,7 @@
+import RequestProject.Jorgenson.ForwardOriginalSpinCoverTwoTermCore
+
+#check ArithCoh.Jorgenson.ForwardFlatTorus.spinDoubleCoverHeat_twoTerm
+#check ArithCoh.Jorgenson.ForwardFlatTorus.spinDoubleCoverTwoTermExpansion
+
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.spinDoubleCoverHeat_twoTerm
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.spinDoubleCoverTwoTermExpansion

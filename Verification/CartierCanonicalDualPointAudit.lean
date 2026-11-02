@@ -1,0 +1,8 @@
+import RequestProject.RelativeCanonical.CartierCanonicalDualCoordinates
+
+#print axioms ArithCoh.RelativeCanonical.originalModuleHomSection_eval
+#print axioms ArithCoh.RelativeCanonical.originalModuleHomSection_restrict
+#print axioms ArithCoh.RelativeCanonical.geometricComplexPointDualComparisonOfFrame_morphism
+#print axioms ArithCoh.RelativeCanonical.cartierCanonicalDualPoint_local
+#print axioms ArithCoh.RelativeCanonical.cartierCanonicalDualPoint_comparison
+#print axioms ArithCoh.RelativeCanonical.cartierCanonicalDualPoint_coordinates

@@ -1,0 +1,7 @@
+import RequestProject.Jorgenson.ForwardOriginalSpinCoverZeroModeCore
+
+#check ArithCoh.Jorgenson.ForwardFlatTorus.spinDoubleCoverEigenvalue_zero_iff
+#check ArithCoh.Jorgenson.ForwardFlatTorus.spinDoubleCoverZeroIndex_card_one
+
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.spinDoubleCoverEigenvalue_zero_iff
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.spinDoubleCoverZeroIndex_card_one

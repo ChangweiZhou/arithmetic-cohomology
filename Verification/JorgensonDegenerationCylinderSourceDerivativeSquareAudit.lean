@@ -1,0 +1,16 @@
+import RequestProject.Jorgenson.Degeneration.SpinCylinderSourceHeatSquare
+import RequestProject.Jorgenson.Degeneration.SpinCylinderSourceDerivativeSquare
+import RequestProject.Jorgenson.Degeneration.PlumbingGraftedMetric
+
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.cylinderHeatKernelSeries_column_ae
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.cylinderHeatKernelSeries_column_square_integrable
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.cylinderHeatKernelSeries_column_square_integral
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.cylinderHeatPointRiesz_square_le_moving
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.cylinderHeatKernelSeries_source_square_integrable
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.cylinderLocalizedHeatKernel_source_memLp
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.cylinderIndicatorProjection_univ_apply
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.cylinderSourceHeat_basis_summable
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.cylinderSourceRadialDerivative_basis_summable
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedMetric_exterior_weight
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedMetric_neck_weight
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedCoreLength_exact

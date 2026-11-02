@@ -1,0 +1,8 @@
+import RequestProject.Jorgenson.ForwardSpinCoverReducedPeriodSpectrum
+
+#print axioms ArithCoh.Jorgenson.ForwardElliptic.originalCoverReducedB_pos
+#print axioms ArithCoh.Jorgenson.ForwardElliptic.originalCoverLengthSquare_pos
+#print axioms ArithCoh.Jorgenson.ForwardElliptic.originalCoverReducedTau_eq_original
+#print axioms ArithCoh.Jorgenson.ForwardElliptic.originalCover_actualArea_eq_two
+#print axioms ArithCoh.Jorgenson.ForwardElliptic.originalCoverEigenvalue_eq_reducedRaw_div
+#print axioms ArithCoh.Jorgenson.ForwardElliptic.originalCoverIndexEigenvalue_eq_reducedRaw_div

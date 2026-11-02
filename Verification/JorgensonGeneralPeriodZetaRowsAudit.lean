@@ -1,0 +1,5 @@
+import RequestProject.Jorgenson.ForwardOriginalGeneralEpsteinZetaRowsCore
+
+#print axioms ArithCoh.Jorgenson.ForwardElliptic.originalGeneralEpstein_zeroRow_eq_zeta
+#print axioms ArithCoh.Jorgenson.ForwardElliptic.originalGeneralEpstein_continuumRow_scale
+#print axioms ArithCoh.Jorgenson.ForwardElliptic.originalGeneralEpstein_continuumRows_eq_zeta

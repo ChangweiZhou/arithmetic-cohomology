@@ -1,0 +1,18 @@
+import RequestProject.Jorgenson.Degeneration.ComplexAnnulusNeighborhood
+import RequestProject.Jorgenson.Degeneration.AnnularClosedDiskDecomposition
+import RequestProject.Jorgenson.Degeneration.PlumbingArbitraryBoundedCoefficients
+import RequestProject.Jorgenson.Degeneration.PlumbingArbitraryCorePeriod
+
+#print axioms ArithCoh.Jorgenson.Degeneration.ComplexAnnulus.radialPoint
+#print axioms ArithCoh.Jorgenson.Degeneration.ComplexAnnulus.radialPoint_norm
+#print axioms ArithCoh.Jorgenson.Degeneration.ComplexAnnulus.radialPoint_dist
+#print axioms ArithCoh.Jorgenson.Degeneration.ComplexAnnulus.closedAnnulus_isCompact
+#print axioms ArithCoh.Jorgenson.Degeneration.ComplexAnnulus.expandedAnnulus_subset_cthickening
+#print axioms ArithCoh.Jorgenson.Degeneration.ComplexAnnulus.exists_expandedAnnulus
+#print axioms ArithCoh.Jorgenson.Degeneration.ComplexAnnulus.closedUnitBall_subset_ball
+#print axioms ArithCoh.Jorgenson.Degeneration.ComplexAnnulus.exists_closed_disk_decomposition
+#print axioms ArithCoh.Jorgenson.Degeneration.Fay.fixedSeedCoefficients_reconstruct
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.arbitrary_neck_bounded_decomposition
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.arbitrary_representation_core_period
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.arbitrary_representation_residue
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.arbitrary_neck_zero_residue

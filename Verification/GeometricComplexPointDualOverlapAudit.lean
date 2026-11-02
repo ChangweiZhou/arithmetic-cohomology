@@ -1,0 +1,7 @@
+import RequestProject.RelativeCanonical.GeometricComplexPointDualOverlap
+
+#print axioms ArithCoh.RelativeCanonical.geometricComplexPointPairing_ext
+#print axioms ArithCoh.RelativeCanonical.geometricComplexPointDualComparisonOfFrame_independent
+#print axioms ArithCoh.RelativeCanonical.originalLocalHomEval_restrict
+#print axioms ArithCoh.RelativeCanonical.geometricComplexPointDualComparisonOfFrame_restrict
+#print axioms ArithCoh.RelativeCanonical.geometricComplexPointDualComparisonOfFrame_overlap

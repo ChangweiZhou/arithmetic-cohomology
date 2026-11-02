@@ -1,0 +1,13 @@
+import RequestProject.Faltings.Calculus.OriginalVerticalComponentActualOpenLineFrame
+
+-- Execution status is recorded by the accompanying focused receipt.
+#print axioms ArithCoh.Faltings.Calculus.originalAffinePrincipalBasicOpenIso
+#print axioms ArithCoh.Faltings.Calculus.originalRegularModel_componentIdeal_existsCanonicalPrincipalChart
+#print axioms ArithCoh.Faltings.Calculus.originalAffinePrincipalLocalizationToSurface
+#print axioms ArithCoh.Faltings.Calculus.originalAffinePrincipalLocalization_range
+#print axioms ArithCoh.Faltings.Calculus.originalAffinePrincipalLocalizationOverOpenIso
+#print axioms ArithCoh.Faltings.Calculus.originalAffinePrincipalLocalizationOverOpenIso_hom_ι
+#print axioms ArithCoh.Faltings.Calculus.originalAffinePrincipalLocalization_originalSheafSquare
+#print axioms ArithCoh.Faltings.Calculus.originalAffinePrincipalLocalization_descentLineFrame
+#print axioms ArithCoh.Faltings.Calculus.originalVerticalComponent_originalBasicOpenIdealLineFrame
+#print axioms ArithCoh.Faltings.Calculus.originalRegularModel_componentIdeal_existsActualOpenLineFrame

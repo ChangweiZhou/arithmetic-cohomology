@@ -1,0 +1,9 @@
+import RequestProject.Jorgenson.ForwardKroneckerRowSeriesDomination
+
+open ArithCoh.Jorgenson.ForwardKronecker
+
+#print axioms actualRealRowResidual_abs_le
+#print axioms actualRealRowResidual_majorant
+#print axioms actualKronecker_majorant_summable
+#print axioms actualRealRowResidual_abs_summable
+#print axioms actualRealRowResidual_summable

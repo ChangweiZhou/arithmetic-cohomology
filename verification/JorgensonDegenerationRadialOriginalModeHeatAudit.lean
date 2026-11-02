@@ -1,0 +1,27 @@
+import RequestProject.Jorgenson.Degeneration.SpinRadialSpinHeatUniqueness
+import RequestProject.Jorgenson.Degeneration.SpinRadialModeHeat
+import RequestProject.Jorgenson.Degeneration.SpinRadialModeHeatInvariance
+import RequestProject.Jorgenson.Degeneration.SpinRadialGaussianTestedEquation
+import RequestProject.Jorgenson.Degeneration.PlumbingGraftedMetric
+
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialSpinHeat_zero_solution
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialModeHeat
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialModeHeat_apply
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialModeHeat_original_graph
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialModeHeat_mem_originalDomain
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialModeHeat_original_action
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialModeHeat_original_heatEquation
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialModeHeat_initial
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialModeHeat_solution_unique
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialModeHeat_embedding_domain
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialModeHeat_embedding_action
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.cylinderHeat_preserves_spin_mode
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialModeHeat_add
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialModeHeat_contracts
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialSpinTestLaplacian
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialGaussianEvolution_continuousOn_nonneg
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialGaussianEvolution_tested_hasDerivAt
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialGaussianEvolution_tested_integrated
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedMetric_exterior_weight
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedMetric_neck_weight
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedCoreLength_exact

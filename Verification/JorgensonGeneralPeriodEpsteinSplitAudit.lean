@@ -1,0 +1,9 @@
+import RequestProject.Jorgenson.ForwardOriginalGeneralEpsteinSplitCore
+
+#print axioms ArithCoh.Jorgenson.ForwardElliptic.tsum_int_pair_simultaneous_even_split
+#print axioms ArithCoh.Jorgenson.ForwardElliptic.originalGeneralEpsteinKernel_nonneg
+#print axioms ArithCoh.Jorgenson.ForwardElliptic.originalGeneralEpsteinKernel_simultaneous_even
+#print axioms ArithCoh.Jorgenson.ForwardElliptic.originalGeneralEpsteinKernel_origin_zero
+#print axioms ArithCoh.Jorgenson.ForwardElliptic.originalGeneralEpsteinKernel_positive_row
+#print axioms ArithCoh.Jorgenson.ForwardElliptic.originalGeneralEpsteinKernel_zero_row
+#print axioms ArithCoh.Jorgenson.ForwardElliptic.originalGeneralEpsteinSeries_row_split_of_summable

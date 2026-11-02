@@ -1,0 +1,20 @@
+import RequestProject.Jorgenson.Degeneration.SpinCentralCutoffChoice
+import RequestProject.Jorgenson.Degeneration.PlumbingSpinGlobalCutoffComparison
+import RequestProject.Jorgenson.Degeneration.PlumbingGraftedMetric
+import RequestProject.Jorgenson.Degeneration.PlumbingSpinNeckModes
+
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.centralCutoffGraphCompletion
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.centralCutoffGraphCompletion_action
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinGlobalCutoffGraph_exists
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedMetric_exterior_weight
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedMetric_neck_weight
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedCoreLength_exact
+
+#check @ArithCoh.Jorgenson.Degeneration.Spin.centralCutoffGraphCompletion
+#check @ArithCoh.Jorgenson.Degeneration.Spin.centralCutoffGraphCompletion_action
+#check @ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinGlobalCutoffGraph_exists
+#check @ArithCoh.Jorgenson.Degeneration.Plumbing.graftedMetric_exterior_weight
+#check @ArithCoh.Jorgenson.Degeneration.Plumbing.graftedMetric_neck_weight
+#check @ArithCoh.Jorgenson.Degeneration.Plumbing.graftedCoreLength_exact
+#print ArithCoh.Jorgenson.Degeneration.Spin.annulusModeTest
+#print ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinNeckModeNativeCoordinate

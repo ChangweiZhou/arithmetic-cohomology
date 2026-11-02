@@ -1,0 +1,4 @@
+import RequestProject.Faltings.Calculus.OriginalVerticalFibreStalkIdeal
+#print axioms ArithCoh.Faltings.Calculus.originalVerticalFibreIdeal_comap
+#print axioms ArithCoh.Faltings.Calculus.originalVerticalFibreStalk_kernel_verticalIdeal
+

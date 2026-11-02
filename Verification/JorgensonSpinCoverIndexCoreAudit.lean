@@ -1,0 +1,6 @@
+import RequestProject.Jorgenson.ForwardSpinCoverIndexCore
+
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.spinDoubleCoverParityEquiv
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.spinCoverCharacter_nontrivial
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.spinDoubleCoverEven_mode
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.spinDoubleCoverOdd_mode

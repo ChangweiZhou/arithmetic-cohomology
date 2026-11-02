@@ -1,0 +1,11 @@
+import RequestProject.Jorgenson.Degeneration.SpinCylinderSeparatedCutoffErrorSquare
+import RequestProject.Jorgenson.Degeneration.SpinCylinderSeparatedGaussianAllOrders
+import RequestProject.Jorgenson.Degeneration.PlumbingGraftedMetric
+
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.cylinderSeparatedCutoffError_basis_square
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.inverse_fourth_exp_neg_div_le_power
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.cylinderSeparatedOrderConstant
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.cylinderSeparatedGaussianConstant_all_orders
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedMetric_exterior_weight
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedMetric_neck_weight
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedCoreLength_exact

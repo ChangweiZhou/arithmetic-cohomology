@@ -1,0 +1,9 @@
+import RequestProject.Jorgenson.ForwardEllipticArakelovScalarDeterminant
+
+#print axioms ArithCoh.Jorgenson.ForwardElliptic.originalEllipticScalarZeta_zero
+#print axioms ArithCoh.Jorgenson.ForwardElliptic.arakelovEllipticScalarZeta_eq_dirichlet
+#print axioms ArithCoh.Jorgenson.ForwardElliptic.arakelovEllipticScalarDeterminant_eq_eta
+#print axioms ArithCoh.Jorgenson.ForwardElliptic.arakelovEllipticScalarDeterminant_eq_petersson
+#print axioms ArithCoh.Jorgenson.ForwardElliptic.genusOneFaltingsLambda_eq
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.originalScalarZetaDeterminant_scale
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.scalarRescaledZeta_deriv_zero

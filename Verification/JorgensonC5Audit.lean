@@ -1,0 +1,24 @@
+import RequestProject.Jorgenson.ForwardJorgensonM0v3
+
+#print axioms ArithCoh.Jorgenson.ThetaRiemannBridge.halfPeriod
+#print axioms ArithCoh.Jorgenson.ThetaRiemannBridge.halfChar_theta_zero_ne_zero_iff
+#print axioms ArithCoh.Jorgenson.ThetaRiemannBridge.halfChar_theta_isEmpty
+#print axioms ArithCoh.Jorgenson.ThetaRiemannBridge.SpinPointOnW
+#print axioms ArithCoh.Jorgenson.ThetaRiemannBridge.theta_ne_zero_iff_not_spinPointOnW
+#print axioms ArithCoh.Jorgenson.ThetaRiemannBridge.SpinPicVanishing
+#print axioms ArithCoh.Jorgenson.ThetaRiemannBridge.spinThetaVanishing_of_spinPicVanishing
+#print axioms ArithCoh.Jorgenson.ThetaRiemannBridge.spinPicVanishing_iff_spinThetaVanishing
+#print axioms ArithCoh.Jorgenson.ThetaRiemannBridge.BaseSpinPointOffW
+#print axioms ArithCoh.Jorgenson.ThetaRiemannBridge.spinThetaVanishing_of_offW
+#print axioms ArithCoh.Jorgenson.ThetaRiemannBridge.baseSpinPointOffW_of_spinThetaVanishing
+#print axioms ArithCoh.Jorgenson.ThetaRiemannBridge.SpinPicNoSection
+#print axioms ArithCoh.Jorgenson.ThetaRiemannBridge.spinThetaVanishing_of_noSection
+#print axioms ArithCoh.Jorgenson.ThetaRiemannBridge.spinPicNoSection_of_spinThetaVanishing
+#print axioms ArithCoh.Jorgenson.ForwardJorgensonM0v3.fibreSpinThetaVanishing_eventually
+#print axioms ArithCoh.Jorgenson.ForwardJorgensonM0v3.CitedThetaEvV3
+#print axioms ArithCoh.Jorgenson.ForwardJorgensonM0v3.CitedThetaEvV3.hV₁
+#print axioms ArithCoh.Jorgenson.ForwardJorgensonM0v3.CitedThetaEvV3.hV₀
+#print axioms ArithCoh.Jorgenson.ForwardJorgensonM0v3.CitedThetaEvV3.toCitedThetaEv
+#print axioms ArithCoh.Jorgenson.ForwardJorgensonM0v3.CitedThetaEvV3.ofCitedThetaEv
+#print axioms ArithCoh.Jorgenson.ForwardJorgensonM0v3.jorgenson_theorem_3_13_M0v3
+#print axioms ArithCoh.Jorgenson.ForwardJorgensonM0v3.jorgenson_theorem_3_13_M0v3'

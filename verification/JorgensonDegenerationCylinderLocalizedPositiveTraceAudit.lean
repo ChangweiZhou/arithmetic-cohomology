@@ -1,0 +1,13 @@
+import RequestProject.Jorgenson.Degeneration.SpinCylinderLocalizedPositiveTrace
+import RequestProject.Jorgenson.Degeneration.PlumbingGraftedMetric
+
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.cylinderLocalizedHeatPositiveSquare
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.cylinderSeparatedHeatBlock_square_arbitrary_basis
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.cylinderSeparatedHeatPositiveSquare_diagonal
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.cylinderSeparatedHeatPositiveSquare_diagonal_bound
+#print axioms ArithCoh.Archimedean.complexHilbertBasis_adjoint_square_sum
+#print axioms ArithCoh.Archimedean.complexHilbertBasis_adjoint_product_diagonal_summable
+#print axioms ArithCoh.Archimedean.complexHilbertBasis_adjoint_self_diagonal_hasSum
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedMetric_exterior_weight
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedMetric_neck_weight
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedCoreLength_exact

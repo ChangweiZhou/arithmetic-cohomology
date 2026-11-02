@@ -1,0 +1,16 @@
+import RequestProject.Jorgenson.ForwardFlatTorusSpinHeatSummabilityCore
+
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.flatTorusCoercivity
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.flatTorusCoercivity_pos
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.flatTorusEigenvalue_coercive
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.flatTorusEigenvalue_nonneg
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.flatTorusFourierHeat_summable
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.halfTwist
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.spinHalfFrequencyX
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.spinHalfFrequencyY
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.spinHalfEigenvalue
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.spinHalfIndexEigenvalue
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.spinHalfFourierHeat
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.spinHalfGaussianShift
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.spinHalfFourierHeat_summable
+#print axioms ArithCoh.Jorgenson.ForwardElliptic.originalUntwistedSpinEigenvalue_eq_flat

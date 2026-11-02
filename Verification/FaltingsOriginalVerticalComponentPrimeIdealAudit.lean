@@ -1,0 +1,4 @@
+import RequestProject.Faltings.Calculus.OriginalVerticalComponentPrimeIdeal
+
+#print axioms ArithCoh.Faltings.Calculus.originalVerticalComponentImmersion_kernel_vanishingIdeal
+#print axioms ArithCoh.Faltings.Calculus.originalVerticalComponentImmersion_kernel_idealOn

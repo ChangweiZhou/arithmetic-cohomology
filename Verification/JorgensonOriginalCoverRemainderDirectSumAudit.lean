@@ -1,0 +1,7 @@
+import RequestProject.Jorgenson.ForwardOriginalSpinCoverRemainderDirectSumCore
+
+#check ArithCoh.Jorgenson.ForwardFlatTorus.originalCoverHeatRemainder_eq_scalar_add_spin
+
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.originalCoverHeatRemainder_eq_scalar_add_spin
+
+#check ArithCoh.Jorgenson.ForwardFlatTorus.originalUntwistedZeroIndex_card_one

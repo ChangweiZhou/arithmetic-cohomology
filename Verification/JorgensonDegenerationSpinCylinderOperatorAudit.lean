@@ -1,0 +1,57 @@
+import RequestProject.Jorgenson.Degeneration.SpinCylinderModeResolvent
+import RequestProject.Jorgenson.Degeneration.SpinCylinderResolventProperties
+import RequestProject.Jorgenson.Degeneration.SpinCylinderResolventRange
+import RequestProject.Jorgenson.Degeneration.SpinCylinderLaplacianDomain
+import RequestProject.Jorgenson.Degeneration.SpinCylinderSelfAdjoint
+import RequestProject.Jorgenson.Degeneration.SpinCylinderOperatorModes
+import RequestProject.Jorgenson.Degeneration.SpinCylinderOperatorIdentification
+import RequestProject.Jorgenson.Degeneration.SpinCylinderEnergy
+import RequestProject.Jorgenson.Degeneration.SpinFermiConnection
+
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.CylinderModeL2
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.spinModeResolvent
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.spinModeResolvent_norm_le
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.modeResolvent_memℓp
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.modeResolventLinear
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.modeResolventLinear_apply
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.modeResolventLinear_norm_le
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.modeResolvent
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.modeResolvent_apply
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.modeResolvent_isSelfAdjoint
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.modeResolvent_injective
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.modeResolvent_norm_le
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.modeResolvent_denseRange
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.cylinderResolvent
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.cylinderResolvent_apply
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.cylinderResolvent_norm_le
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.cylinderResolvent_injective
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.cylinderResolvent_isSelfAdjoint
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.cylinderResolvent_denseRange
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.cylinder_laplacianParametrization
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.cylinder_laplacianRelation
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.cylinder_laplacianRelation_zero
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.closedCylinderLaplacian
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.closedCylinderLaplacian_graph
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.closedCylinderLaplacian_forcing
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.cylinder_laplacian_resolvent_mem_graph
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.cylinder_resolvent_mem_laplacianDomain
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.closedCylinderLaplacian_onResolvent
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.cylinder_mem_laplacianDomain_iff
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.closedCylinderLaplacian_denseDomain
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.closedCylinderLaplacian_formalAdjoint
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.cylinder_adjoint_cylinderLaplacian_resolvent
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.cylinder_adjoint_cylinderLaplacian_mem_domain
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.cylinder_adjoint_cylinderLaplacian_eq
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.closedCylinderLaplacian_isSelfAdjoint
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.closedCylinderLaplacian_isClosed
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.cylinderCoefficientL2_sub
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.cylinderResolvent_coefficient
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.closedCylinderLaplacian_mode_graph
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.cylinderCoefficientL2_add
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.cylinder_mode_graph_implies_graph
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.closedCylinderLaplacian_graph_iff
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.closedCylinderLaplacian_mode_nonnegative
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.closedCylinderLaplacian_nonnegative
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.logHalfFrame_differential
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.logCoefficient_metric
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.angular_connection_fermi
