@@ -1,0 +1,95 @@
+{
+  "module": "FaltingsOriginalPointNormHaarScaling02Check",
+  "source_path": "verification/faltings-rr-20261021/isolated/baa3829660dc/FaltingsOriginalPointNormHaarScaling02Check.lean",
+  "source_sha256": "baa3829660dc5f892313f044f0d6ea50715aa19c288c459b13b70694a287ac43",
+  "whole_file_exit_code": 0,
+  "original_receipt_sha256": "e758a5da1a9365774022bdb681e07222c4c43c09f66c3172e1cc545d8ecee2eb",
+  "compiler_log_sha256": "bc7f1e0df282c49996f0f245e38699099a4d4aac573885796cfb347a0c020f26",
+  "compiler": "Lean4.28.0",
+  "printed_endpoint_audits": [
+    {
+      "declaration": "ArithCoh.Faltings.RiemannRochConstruction.originalPointUpNorm_exp_rescale",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "line": 23
+    },
+    {
+      "declaration": "ArithCoh.Faltings.RiemannRochConstruction.originalPointDownNorm_exp_rescale",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "line": 26
+    },
+    {
+      "declaration": "ArithCoh.Faltings.RiemannRochConstruction.originalPointUpDownNorm_exp_cancel",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "line": 29
+    },
+    {
+      "declaration": "ArithCoh.Faltings.RiemannRochConstruction.originalPointDownUpNorm_exp_cancel",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "line": 32
+    },
+    {
+      "declaration": "_private.FaltingsOriginalPointNormHaarScaling02Check.0.ArithCoh.Faltings.RiemannRochConstruction.originalPointNormHaarChi_exp_rescale",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "line": 35
+    },
+    {
+      "declaration": "_private.FaltingsOriginalPointNormHaarScaling02Check.0.ArithCoh.Faltings.RiemannRochConstruction.originalPointNormHaarChi_exp_rescale_at",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "line": 38
+    },
+    {
+      "declaration": "_private.FaltingsOriginalPointNormHaarScaling02Check.0.ArithCoh.Faltings.RiemannRochConstruction.originalConstructedUpHaarChi_exp_rescale",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "line": 41
+    }
+  ],
+  "preserved_historical_label_lines": [
+    [
+      8,
+      "SOURCE ONLY, NOT COMPILED. No norm-family descent or chi increment is assumed."
+    ],
+    [
+      108,
+      "-- SOURCE-ONLY until this complete file receives an exit-zero receipt."
+    ]
+  ],
+  "exact_byte_reconciliation": "Current source bytes equal the successful compiler receipt source hash; label lines are present in those same bytes. Receipt and log hashes match the pre-gate manifest. All actual printed axiom sets are standard-only; listed endpoints are declared in this exact source.",
+  "jointly_compiled_library": false,
+  "actual_RR_proved": false,
+  "source_edited": false,
+  "scope": "complete isolated source unit, checked against accepted import owners",
+  "imports": [
+    "RequestProject.Faltings.OriginalPointNormHaarDensityContinuation",
+    "RequestProject.Archimedean.ComplexPointInsertion.ComplexPointNormTransport",
+    "Mathlib.Analysis.SpecialFunctions.Exponential",
+    "Mathlib.Tactic.Ring"
+  ]
+}

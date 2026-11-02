@@ -1,0 +1,29 @@
+'_private.FaltingsDirectActualCoercionNode.0.ArithCoh.Faltings.RiemannRochConstruction.originalDirectActualUnit_coercion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'_private.FaltingsDirectActualCoercionNode.0.ArithCoh.Faltings.RiemannRochConstruction.originalDirectActualUnit_toFun' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ArithCoh.Faltings.RiemannRochConstruction.originalDirectActualUnit_coercion {K : Type} [Field K] [NumberField K]
+  (C : ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ) (N : C.X.Modules) (q : ℕ)
+  (h : IsIso ((Scheme.Modules.restrictAdjunction (complexFibreDirectIso C σ).hom).unit.app (directComplexLine C σ N)))
+  (x : HR (baseHom (pullback.snd C.f (complexArithmeticBaseMap K σ))) (directComplexLine C σ N) q) :
+  have e :=
+    HR_linearEquiv_of_iso (baseHom (pullback.snd C.f (complexArithmeticBaseMap K σ)))
+      (asIso ((Scheme.Modules.restrictAdjunction (complexFibreDirectIso C σ).hom).unit.app (directComplexLine C σ N)))
+      q;
+  e x = (↑e).toFun x
+ArithCoh.Faltings.RiemannRochConstruction.originalDirectActualUnit_toFun {K : Type} [Field K] [NumberField K]
+  (C : ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ) (N : C.X.Modules) (q : ℕ)
+  (h : IsIso ((Scheme.Modules.restrictAdjunction (complexFibreDirectIso C σ).hom).unit.app (directComplexLine C σ N)))
+  (x : HR (baseHom (pullback.snd C.f (complexArithmeticBaseMap K σ))) (directComplexLine C σ N) q) :
+  (↑(HR_linearEquiv_of_iso (baseHom (pullback.snd C.f (complexArithmeticBaseMap K σ)))
+            (asIso
+              ((Scheme.Modules.restrictAdjunction (complexFibreDirectIso C σ).hom).unit.app (directComplexLine C σ N)))
+            q)).toFun
+      x =
+    (H'map
+        ((SheafOfModules.toSheaf (directComplexFibre C σ).ringCatSheaf).map
+          ((Scheme.Modules.restrictAdjunction (complexFibreDirectIso C σ).hom).unit.app (directComplexLine C σ N)))
+        q ⊤)
+      x

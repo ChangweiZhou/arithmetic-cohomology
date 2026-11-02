@@ -1,0 +1,259 @@
+{
+  "module": "RequestProject.SerreLambda.ArithmeticAmplitude",
+  "source_sha256": "ae62cf596dcead8780fa63289f6adcbb0bd36be5729ef7568669e472d54dc610",
+  "publication_path": "verification/faltings-rr-20261021/isolated/ae62cf596dce/RequestProject/SerreLambda/ArithmeticAmplitude.lean",
+  "source_bytes": 14257,
+  "source_bytes_reverified": true,
+  "unchanged_original_label_lines": [
+    [
+      11,
+      "/- Private exact existing-source prefix. Only import/public-module compatibility headers differ; declaration bodies unchanged. Uncompiled pending receipt. -/"
+    ]
+  ],
+  "whole_file_success": {
+    "exit_code": 0,
+    "source_hash_key_in_receipt": "source_sha256",
+    "receipt_job_pointer": "/",
+    "original_receipt_sha256": "d001875095c65c13f8f8aab670ab96ea87b58068d0ee47a47fca1744fb74bd75",
+    "original_log_sha256": "e55f11af0cfe1d3dfb29d98bd1e77c2465c2fcc411a20e2f8e27cc712427e1c0",
+    "portable_log": "verification/faltings-rr-20261021/isolated/ae62cf596dce/compiler.log",
+    "portable_log_sha256": "e55f11af0cfe1d3dfb29d98bd1e77c2465c2fcc411a20e2f8e27cc712427e1c0",
+    "compiler_source_argument": "RequestProject/SerreLambda/ArithmeticAmplitude.lean"
+  },
+  "audit_status": "COMPLETE_WHOLE_SOURCE_EXIT_ZERO_NO_NAMED_PRINTED_OR_EMBEDDED_REJECTING_AXIOM_AUDIT",
+  "printed_axiom_audits": [],
+  "own_source_endpoint_audit_count": 0,
+  "provenance_notes": [
+    "Whole-source compilation is verified, but no dedicated printed endpoint axiom audit is claimed. Definitions or unchanged donor cuts are not reclassified as unfinished candidates."
+  ],
+  "scope": "Accepted as this exact module with its actual imported dependencies in the recorded companion-complete view; no all-inventory joint import or final RR claim.",
+  "limited_conclusion": null,
+  "composition_status": "isolated_exact_checked_source_not_integrated",
+  "isolation_reason": "Checked compatibility/declaration-prefix owner differs from the existing branch module.",
+  "imports": [
+    "RequestProject.SerreLambda.CechPowerKilling",
+    "RequestProject.SerreLambda.FibrePrincipalCover",
+    "RequestProject.SerreLambda.FullCechAtlasComparison",
+    "RequestProject.SerreLambda.FibreCohomologyVanishing",
+    "RequestProject.SerreLambda.TwoAffineAmplitude",
+    "RequestProject.RelativeCanonical.LocalLineFramesCore",
+    "RequestProject.ClosedImmersion.FiniteLineBundleAtlasCore",
+    "RequestProject.ProjectiveFiniteness.ArithmeticCurve",
+    "RequestProject.ProjectiveFiniteness.AffineQuasicoherentAcyclicCore"
+  ],
+  "joint_final_RR_checked": false,
+  "source_path": "verification/faltings-rr-20261021/isolated/ae62cf596dce/RequestProject/SerreLambda/ArithmeticAmplitude.lean",
+  "historical_CHECK_sha256": "1fed13f5c8323724ba0511916716062cb9940d33d785829435be3bf2660560ea",
+  "historical_CHECK_path": "verification/faltings-rr-20261021/isolated/ae62cf596dce/historical-CHECK.json",
+  "fresh_unchanged_source_recheck": {
+    "whole_source_exit_code": 0,
+    "elapsed_seconds": 30.897220838000067,
+    "receipt_sha256": "152e0fc8e648cc2d98b4b175e93d438d61f6dc8e6998f64b72ec7fe7546ded86",
+    "job_sha256": "99a1b30ce36b77305d15fce7730b1ad6ee06f2506090611440537e1813923675",
+    "runner_sha256": "988dc047fa7322102ba62851182e855ec2f8833866701dee33585139e73b34e7",
+    "compiler_log_path": "verification/faltings-rr-20261021/isolated/ae62cf596dce/fresh-compiler.log",
+    "compiler_log_sha256": "e55f11af0cfe1d3dfb29d98bd1e77c2465c2fcc411a20e2f8e27cc712427e1c0",
+    "source_bytes_unchanged": true,
+    "historical_headers_preserved": true,
+    "no_artifact_emitted": true,
+    "dedicated_named_printed_axiom_audit": false,
+    "embedded_rejecting_axiom_audit": false,
+    "transitive_axiom_certification": false,
+    "compiler_success_is_not_an_axiom_audit": true,
+    "central_wrapper_accepted_field": false,
+    "wrapper_note": "The wrapper may mark accepted:false solely because it requires a printed audit. This record relies on the separately recorded actual Lean exit0 and never relabels it as an axiom-audit pass.",
+    "command": [
+      "/usr/bin/timeout",
+      "--foreground",
+      "--kill-after=1",
+      "45",
+      "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+      "-j1",
+      "-M6500",
+      "-DmaxHeartbeats=200000",
+      "-DsynthInstance.maxHeartbeats=20000",
+      "-DmaxErrors=5",
+      "RequestProject/SerreLambda/ArithmeticAmplitude.lean"
+    ],
+    "cwd": "<checked-workspace>/rr-actual-construction01/vertical-index/ephemeral-check01/source",
+    "environment_sha256": "e30431e1ee0f6945c743b7ef0b0d9b4a7955a1ba7cbb402151a41fabb047d525",
+    "context_provenance": {
+      "kind": "NEW_CURRENT_OWNER_CONTEXT",
+      "environment_file": "<checked-workspace>/rr-actual-construction01/vertical-index/ephemeral-check01/compile-environment.json",
+      "environment_file_sha256": "b66cd46217907dd6196b6a86b5cf190cd43810bbf210346e2c69ebf0e53a6c6d",
+      "existing_original_runner": "<checked-workspace>/rr-actual-construction01/vertical-index/ephemeral-check01/run_one.py",
+      "existing_original_runner_sha256": "eb25de6c9c23ed696bd7d79a2716721c2166d6055e2f6d3eab56dc4e0e58ca1e",
+      "historical_owner_hashes_recovered": false,
+      "basis": "Unchanged existing environment file. Current selected direct owners are freshly pinned below. Missing historical owner hashes are not filled by inference."
+    },
+    "direct_imports": [
+      {
+        "module": "RequestProject.SerreLambda.CechPowerKilling",
+        "path": "<temporary-check>/faltings-vertical-row-cut-20261021/build/RequestProject/SerreLambda/CechPowerKilling.olean",
+        "resolved_owner": "<temporary-check>/faltings-vertical-row-cut-20261021/build/RequestProject/SerreLambda/CechPowerKilling.olean",
+        "sha256": "c504c742955a11d5b57d104495eb183dfd948e1438b60879ac5fdae9a9544baf",
+        "companions": [],
+        "owner_evidence": {
+          "kind": "CURRENT_EXISTING_OWNER_PIN_ONLY",
+          "historical_success_in_this_exact_context_claimed": false,
+          "historical_hash_missing": false,
+          "prior_missing_hash_classification": null
+        }
+      },
+      {
+        "module": "RequestProject.SerreLambda.FibrePrincipalCover",
+        "path": "<temporary-check>/faltings-vertical-row-cut-20261021/build/RequestProject/SerreLambda/FibrePrincipalCover.olean",
+        "resolved_owner": "<temporary-check>/faltings-vertical-row-cut-20261021/build/RequestProject/SerreLambda/FibrePrincipalCover.olean",
+        "sha256": "b900e519588284555c69a2dcc351a535d7265b645cc2b71fc68562b98978de6c",
+        "companions": [],
+        "owner_evidence": {
+          "kind": "CURRENT_EXISTING_OWNER_PIN_ONLY",
+          "historical_success_in_this_exact_context_claimed": false,
+          "historical_hash_missing": false,
+          "prior_missing_hash_classification": null
+        }
+      },
+      {
+        "module": "RequestProject.SerreLambda.FullCechAtlasComparison",
+        "path": "<temporary-check>/faltings-vertical-row-cut-20261021/build/RequestProject/SerreLambda/FullCechAtlasComparison.olean",
+        "resolved_owner": "<temporary-check>/faltings-vertical-row-cut-20261021/build/RequestProject/SerreLambda/FullCechAtlasComparison.olean",
+        "sha256": "2ac64dd725492fc5b8354a8df3686eafd983282ac8248fbc0c4150c463144fef",
+        "companions": [],
+        "owner_evidence": {
+          "kind": "CURRENT_EXISTING_OWNER_PIN_ONLY",
+          "historical_success_in_this_exact_context_claimed": false,
+          "historical_hash_missing": false,
+          "prior_missing_hash_classification": null
+        }
+      },
+      {
+        "module": "RequestProject.SerreLambda.FibreCohomologyVanishing",
+        "path": "<temporary-check>/faltings-vertical-row-cut-20261021/build/RequestProject/SerreLambda/FibreCohomologyVanishing.olean",
+        "resolved_owner": "<temporary-check>/faltings-vertical-row-cut-20261021/build/RequestProject/SerreLambda/FibreCohomologyVanishing.olean",
+        "sha256": "76da55805a69f37dc4d308d5111df7cf3896313e4bb223f8db929401ed6bbb8a",
+        "companions": [],
+        "owner_evidence": {
+          "kind": "CURRENT_EXISTING_OWNER_PIN_ONLY",
+          "historical_success_in_this_exact_context_claimed": false,
+          "historical_hash_missing": false,
+          "prior_missing_hash_classification": null
+        }
+      },
+      {
+        "module": "RequestProject.SerreLambda.TwoAffineAmplitude",
+        "path": "<temporary-check>/faltings-vertical-row-cut-20261021/build/RequestProject/SerreLambda/TwoAffineAmplitude.olean",
+        "resolved_owner": "<temporary-check>/faltings-vertical-row-cut-20261021/build/RequestProject/SerreLambda/TwoAffineAmplitude.olean",
+        "sha256": "5e7939a0f1c5e644d277eca9fc9e0f88fa406dd11613a81e6c9ded6b65254b22",
+        "companions": [],
+        "owner_evidence": {
+          "kind": "CURRENT_EXISTING_OWNER_PIN_ONLY",
+          "historical_success_in_this_exact_context_claimed": false,
+          "historical_hash_missing": false,
+          "prior_missing_hash_classification": null
+        }
+      },
+      {
+        "module": "RequestProject.RelativeCanonical.LocalLineFramesCore",
+        "path": "<temporary-check>/faltings-vertical-row-cut-20261021/build/RequestProject/RelativeCanonical/LocalLineFramesCore.olean",
+        "resolved_owner": "<checked-workspace>/normal-factor/build/RequestProject/RelativeCanonical/LocalLineFramesCore.olean",
+        "sha256": "65d245febf8f02783c2ffaaeb4eb84dd145cdfe23c9308f842ef0a63013657e9",
+        "companions": [
+          {
+            "path": "<temporary-check>/faltings-vertical-row-cut-20261021/build/RequestProject/RelativeCanonical/LocalLineFramesCore.olean.private",
+            "resolved_owner": "<checked-workspace>/normal-factor/build/RequestProject/RelativeCanonical/LocalLineFramesCore.olean.private",
+            "sha256": "caf347175f791bd177960b149bfc97ec356eec198474bc04624ab5cc6199fbab"
+          },
+          {
+            "path": "<temporary-check>/faltings-vertical-row-cut-20261021/build/RequestProject/RelativeCanonical/LocalLineFramesCore.olean.server",
+            "resolved_owner": "<checked-workspace>/normal-factor/build/RequestProject/RelativeCanonical/LocalLineFramesCore.olean.server",
+            "sha256": "19398a3684ebb655c6e33b744e7aba7a2b3127bde48f138c76d5065b7e83d21c"
+          }
+        ],
+        "owner_evidence": {
+          "kind": "CURRENT_EXISTING_OWNER_PIN_ONLY",
+          "historical_success_in_this_exact_context_claimed": false,
+          "historical_hash_missing": false,
+          "prior_missing_hash_classification": null
+        }
+      },
+      {
+        "module": "RequestProject.ClosedImmersion.FiniteLineBundleAtlasCore",
+        "path": "<temporary-check>/faltings-vertical-row-cut-20261021/build/RequestProject/ClosedImmersion/FiniteLineBundleAtlasCore.olean",
+        "resolved_owner": "<checked-workspace>/theta-abel-local/build/RequestProject/ClosedImmersion/FiniteLineBundleAtlasCore.olean",
+        "sha256": "506e4226584e5e76343b3aab5d996e76ce1377641d6ef512d23c0d281d940e31",
+        "companions": [
+          {
+            "path": "<temporary-check>/faltings-vertical-row-cut-20261021/build/RequestProject/ClosedImmersion/FiniteLineBundleAtlasCore.olean.private",
+            "resolved_owner": "<checked-workspace>/theta-abel-local/build/RequestProject/ClosedImmersion/FiniteLineBundleAtlasCore.olean.private",
+            "sha256": "e07fee9428266d3dcaf194695575838dc5232edc1e088c61070149d32d4fc457"
+          },
+          {
+            "path": "<temporary-check>/faltings-vertical-row-cut-20261021/build/RequestProject/ClosedImmersion/FiniteLineBundleAtlasCore.olean.server",
+            "resolved_owner": "<checked-workspace>/theta-abel-local/build/RequestProject/ClosedImmersion/FiniteLineBundleAtlasCore.olean.server",
+            "sha256": "14d644b7097056cb9e60c218005e9a325e060e8dbb875325024e438f7537d386"
+          }
+        ],
+        "owner_evidence": {
+          "kind": "CURRENT_EXISTING_OWNER_PIN_ONLY",
+          "historical_success_in_this_exact_context_claimed": false,
+          "historical_hash_missing": false,
+          "prior_missing_hash_classification": null
+        }
+      },
+      {
+        "module": "RequestProject.ProjectiveFiniteness.ArithmeticCurve",
+        "path": "<temporary-check>/faltings-vertical-row-cut-20261021/build/RequestProject/ProjectiveFiniteness/ArithmeticCurve.olean",
+        "resolved_owner": "<checked-workspace>/rr-actual-construction01/geometry-finite-cut/build/RequestProject/ProjectiveFiniteness/ArithmeticCurve.olean",
+        "sha256": "0a48f9e9b79900e21c9be832e1288249649a8b2d862ab00135df8b48a85066e0",
+        "companions": [],
+        "owner_evidence": {
+          "kind": "CURRENT_EXISTING_OWNER_PIN_ONLY",
+          "historical_success_in_this_exact_context_claimed": false,
+          "historical_hash_missing": true,
+          "prior_missing_hash_classification": "no_preserved_accepted_owner_hash"
+        }
+      },
+      {
+        "module": "RequestProject.ProjectiveFiniteness.AffineQuasicoherentAcyclicCore",
+        "path": "<temporary-check>/faltings-vertical-row-cut-20261021/build/RequestProject/ProjectiveFiniteness/AffineQuasicoherentAcyclicCore.olean",
+        "resolved_owner": "<checked-workspace>/theta-abel-local/build/RequestProject/ProjectiveFiniteness/AffineQuasicoherentAcyclicCore.olean",
+        "sha256": "d2c49da662cb7052afc02276e8a55d4930d29211d8988c15b4160f0d31005193",
+        "companions": [
+          {
+            "path": "<temporary-check>/faltings-vertical-row-cut-20261021/build/RequestProject/ProjectiveFiniteness/AffineQuasicoherentAcyclicCore.olean.private",
+            "resolved_owner": "<checked-workspace>/theta-abel-local/build/RequestProject/ProjectiveFiniteness/AffineQuasicoherentAcyclicCore.olean.private",
+            "sha256": "aac65dcf15285fb0b5d78ba1cb12ce12df4666b883825d86baf441acf7481260"
+          },
+          {
+            "path": "<temporary-check>/faltings-vertical-row-cut-20261021/build/RequestProject/ProjectiveFiniteness/AffineQuasicoherentAcyclicCore.olean.server",
+            "resolved_owner": "<checked-workspace>/theta-abel-local/build/RequestProject/ProjectiveFiniteness/AffineQuasicoherentAcyclicCore.olean.server",
+            "sha256": "9c5551df65e61733bb792892676f40976ed6fd32a97bc8bab4f2e27b3d783a5e"
+          }
+        ],
+        "owner_evidence": {
+          "kind": "CURRENT_EXISTING_OWNER_PIN_ONLY",
+          "historical_success_in_this_exact_context_claimed": false,
+          "historical_hash_missing": false,
+          "prior_missing_hash_classification": null
+        }
+      }
+    ]
+  },
+  "exact_source_completion_scan": {
+    "report_sha256": "31c179f8e363c44cceddff14faf61ac76ab478e0c16c448d0f5afa7e5f02d17f",
+    "structural_classification": "includes_proved_theorems",
+    "provenance_classification": "recorded_unchanged_accepted_dependency_prefix",
+    "declaration_counts": {
+      "theorem": 10,
+      "def": 1
+    },
+    "direct_source_findings": [],
+    "embedded_rejecting_axiom_check": {
+      "present": false,
+      "exact_source_findings": [],
+      "explanation": "No collectAxioms/getAxioms/axiom assertion call or # audit command occurs in this exact file. No rejecting check is inferred from imports, names, successful compilation, or source comments."
+    },
+    "scope": "Direct source syntax/provenance only. Does not certify imported axioms or prove a joint RR endpoint."
+  },
+  "publication_claim": "Exact individually checked complete source, with stale headers retained. No transitive-axiom or jointly compiled RR certification."
+}

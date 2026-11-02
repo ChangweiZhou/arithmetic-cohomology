@@ -1,0 +1,14 @@
+FaltingsRROriginalQuotientSupportTensorCheck.lean:29:8: warning: unused variable `Dσ`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+ArithCoh.Faltings.RiemannRochConstruction.arithmeticSupportTensorSections {K : Type} [Field K] [NumberField K]
+  (C : ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ) (E : RelEffCartierDivisor C.f) (N : C.X.Modules)
+  (hN : LocallyRankOne N) :
+  let L := (Scheme.Modules.pullback E.ι).obj N;
+  have Dσ := arithmeticComplexSupport C σ E;
+  let Lσ := (Scheme.Modules.pullback (arithmeticComplexSupportFirst C σ E)).obj L;
+  let B := Γ(Spec { carrier := ℂ, commRing := Complex.commRing }, ⊤);
+  ↑B ⊗[𝓞 K] ↑Γ(L, ⊤) ≃ₗ[↑B] ↑Γ(Lσ, ⊤)
+'_private.FaltingsRROriginalQuotientSupportTensorCheck.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticSupportTensorSections' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

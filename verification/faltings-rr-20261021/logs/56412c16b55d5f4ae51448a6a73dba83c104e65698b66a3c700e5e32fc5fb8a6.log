@@ -1,0 +1,14 @@
+RR opaque component: before exact original map specialization
+RR opaque component02: before transitivity of exact original witnesses
+'_private.FaltingsRROriginalQuotientOpaqueFactorWitnessCheck.0.ArithCoh.Faltings.RiemannRochConstruction.originalModulesNatTrans_three_app' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ArithCoh.Faltings.RiemannRochConstruction.arithmeticSupportFactorWitness {K : Type} [Field K] [NumberField K]
+  (C : ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ) (E : RelEffCartierDivisor C.f) (N : C.X.Modules) :
+  (arithmeticComplexSupportPullbackIso C σ E).hom.app N =
+    (Scheme.Modules.pullbackComp (arithmeticComplexSupportFirst C σ E) E.ι).hom.app N ≫
+      (Scheme.Modules.pullbackCongr ⋯).hom.app N ≫
+        (Scheme.Modules.pullbackComp (arithmeticComplexSupportInclusion C σ E) (complexFibreι C σ)).inv.app N
+'_private.FaltingsRROriginalQuotientOpaqueFactorWitnessCheck.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticSupportFactorWitness' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

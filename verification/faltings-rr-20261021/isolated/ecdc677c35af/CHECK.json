@@ -1,0 +1,103 @@
+{
+  "module": "FaltingsRRCanonicalProductContraction",
+  "source_path": "verification/faltings-rr-20261021/isolated/ecdc677c35af/FaltingsRRCanonicalProductContraction.lean",
+  "source_sha256": "ecdc677c35afad46f5c88736db58ac036cc0ca3266eafcdfa1eb84579dc94381",
+  "whole_file_exit_code": 0,
+  "original_receipt_sha256": "c296f88c3251b5056b61c0d7bc2c3e3fcec4a15735294d6b9157447c3cd483a7",
+  "compiler_log_sha256": "81ba4bbcc69fbf5adc8dc33e9778cdec489d07405bfa904af54bdeddfbb1a344",
+  "compiler": "Lean4.28.0",
+  "printed_endpoint_audits": [
+    {
+      "declaration": "ArithCoh.Faltings.RiemannRochConstruction.canonicalIdealContraction_comp_inclusion",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "line": 1
+    },
+    {
+      "declaration": "ArithCoh.Faltings.RiemannRochConstruction.canonicalIdealContraction_section",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "line": 4
+    },
+    {
+      "declaration": "ArithCoh.Faltings.RiemannRochConstruction.canonicalProduct_twoSummands",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "line": 5
+    }
+  ],
+  "preserved_historical_label_lines": [
+    [
+      6,
+      "/- Private final-RR representative attachment, SOURCE ONLY / UNCOMPILED."
+    ]
+  ],
+  "exact_byte_reconciliation": "Current source bytes equal the successful compiler receipt source hash; label lines are present in those same bytes. Receipt and log hashes match the pre-gate manifest. All actual printed axiom sets are standard-only; listed endpoints are declared in this exact source.",
+  "jointly_compiled_library": false,
+  "actual_RR_proved": false,
+  "source_edited": false,
+  "scope": "Accepted as this exact module with its actual imported dependencies in the recorded companion-complete view; no all-inventory joint import or final RR claim.",
+  "imports": [
+    "FaltingsRRCanonicalDualInsertionRow",
+    "RequestProject.DRR.Divisor.TwistTensorSectionNormalization",
+    "RequestProject.SerreLambda.SheafTensorSectionCore",
+    "Lean.Util.CollectAxioms"
+  ],
+  "fresh_unchanged_source_recheck": {
+    "date_utc": "2026-10-21",
+    "whole_source_exit_code": 0,
+    "elapsed_seconds": 10.30066786595853,
+    "receipt_sha256": "38d2d15c3f3948c52660204a5f742035dfa3f3cd5024c04ff10f84f33d0c9138",
+    "job_sha256": "b16d56d2e8341ae20436680485df4d0f88317619090c5e997be331caa86f7d7e",
+    "compiler_log_sha256": "81ba4bbcc69fbf5adc8dc33e9778cdec489d07405bfa904af54bdeddfbb1a344",
+    "standard_only_printed_audits": true,
+    "source_bytes_unchanged": true,
+    "historical_headers_preserved": true,
+    "no_artifact_emitted": true,
+    "direct_imports": [
+      {
+        "module": "FaltingsRRCanonicalDualInsertionRow",
+        "sha256": "6e943ac9c31a036487fa9b44651cd3f861362142ba108177a3c12b384f6b69ff",
+        "companions": []
+      },
+      {
+        "module": "RequestProject.DRR.Divisor.TwistTensorSectionNormalization",
+        "sha256": "3f6de848be96ce2ad6fd69c3db1936decee3bcdd26b68ce3b2b7ecbfa9642473",
+        "companions": []
+      },
+      {
+        "module": "RequestProject.SerreLambda.SheafTensorSectionCore",
+        "sha256": "dc439964a58d66ec1953503f11fbb0d28d569ec469de3bf2350462fcae456395",
+        "companions": [
+          {
+            "sha256": "04d26f0ab3e41f49bf248a29129a6b89ea3f1e2b066bdf35848665bc8ab6e9b2"
+          },
+          {
+            "sha256": "4d62c0fb012c3595bfe8bf79f147216985b9bee43c8563b4a6579b19bb57bc36"
+          }
+        ]
+      },
+      {
+        "module": "Lean.Util.CollectAxioms",
+        "sha256": "374c4c841b1aa75cd12438d762ef80d4453b4980c4dc641ef2fbd89a36a3c145",
+        "companions": [
+          {
+            "sha256": "677b218b306627397d02c95e8fe2bdba5bb275884af381fb5ba404fe857d5f32"
+          },
+          {
+            "sha256": "fe46740329d16ca15de50ef93e9cbdf546d04aa892da5cec607c3492288f3661"
+          }
+        ]
+      }
+    ]
+  }
+}

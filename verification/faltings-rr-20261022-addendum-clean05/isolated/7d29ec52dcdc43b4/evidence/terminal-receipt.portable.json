@@ -1,0 +1,56 @@
+{
+  "module": "FaltingsRRActualNumericalInfinity",
+  "source": "<temporary-check>/faltings-numerical-infinity-acceptance01-20261022/source/FaltingsRRActualNumericalInfinity.lean",
+  "source_sha256": "7d29ec52dcdc43b4419243d325138f949caf44acbeb298a41abac7a450d69be5",
+  "source_root": "<temporary-check>/faltings-numerical-infinity-acceptance01-20261022/source",
+  "environment": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/environment.json",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRActualNumericalInfinity.olean",
+  "imports": [
+    {
+      "module": "FaltingsRRActualFiniteSignedNorm",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRActualFiniteSignedNorm.olean",
+      "sha256": "545a05fdf9255c8c5a2b9295f0fdb17eccee74c18c9362439fe50a81cfe916fb"
+    },
+    {
+      "module": "FaltingsActualNativeInfinityHaar",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsActualNativeInfinityHaar.olean",
+      "sha256": "4c72d31a87ed666fde57fef4f1d38ad3852db4df413761afaa34d314bd325d1d"
+    },
+    {
+      "module": "Mathlib.Tactic.Ring",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/Mathlib/Tactic/Ring.olean",
+      "sha256": "cd036a8987e01698b5d2e3ef07f2e59a61202e395395e5b73103819eaf537ece"
+    }
+  ],
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualFaltingsRiemannRoch",
+  "reason": "Complete weighted numerical infinity increment on the actual finite signed norm family and original Haar chi. Seven declarations unchanged from frozen WholeInfinity first section; named audits appended; no supplied \u03bd_D, isometry, recurrence, or canonical degree assumption.",
+  "command": [
+    "/usr/bin/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M6000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=1",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRActualNumericalInfinity.olean",
+    "FaltingsRRActualNumericalInfinity.lean"
+  ],
+  "status": "ACCEPTED_SOURCE",
+  "started_utc": "2026-10-22T16:33:29.118306+00:00",
+  "environment_sha256": "e6ff1b8dafd6a50ad3d5e730f853f2a9055bb183aeafa5f8d4b2951a44435b54",
+  "exit_code": 0,
+  "elapsed_seconds": 56.288,
+  "finished_utc": "2026-10-22T16:34:25.406527+00:00",
+  "log_sha256": "bac10b73b0b7053c821421596304d90817c0ae9d7e8251cc822fc9f346947f13",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRActualNumericalInfinity.olean",
+      "sha256": "a9e372c340a632ad9ddb1d6b2ede362be951efcd8cdde083729b0cbbe1a72f25",
+      "bytes": 451440
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "module": "RequestProject.PNSerreDuality.SystemComplexMap",
+  "source": "<temporary-check>/faltings-cech-map-chain-owner-compat01-uncompiled-20261022/source/RequestProject/PNSerreDuality/SystemComplexMap.lean",
+  "source_sha256": "284f68b8e805f61992cadb28f55decd301f462d11fe0e002b50b547e8dbdb7b4",
+  "source_root": "<temporary-check>/faltings-cech-map-chain-owner-compat01-uncompiled-20261022/source",
+  "environment": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/environment.json",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNSerreDuality/SystemComplexMap.olean",
+  "imports": [
+    {
+      "module": "RequestProject.PNSerreDuality.SystemComplex",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNSerreDuality/SystemComplex.olean",
+      "sha256": "e29046c481822e1dc75ea148f4a6fa1a287037e65fb52b2027e8d46638b32e8c"
+    },
+    {
+      "module": "FaltingsRRSystemComplexMapCompatibility",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRSystemComplexMapCompatibility.olean",
+      "sha256": "84ffe909a37e873d8939d96757d8b2a0b7153801a17c9020dcfdff430e17f612"
+    }
+  ],
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualFaltingsRiemannRoch",
+  "reason": "Fixed final-theorem CommonCech owner cut, byte-identical declaration ownership only",
+  "repair_manifest": "<temporary-check>/faltings-cech-map-chain-owner-compat01-uncompiled-20261022/IMMEDIATE_OWNER_CUT_MANIFEST.json",
+  "command": [
+    "/usr/bin/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M6500",
+    "-DmaxHeartbeats=200000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=8",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNSerreDuality/SystemComplexMap.olean",
+    "RequestProject/PNSerreDuality/SystemComplexMap.lean"
+  ],
+  "status": "ACCEPTED_SOURCE",
+  "started_utc": "2026-10-22T12:36:16.768420+00:00",
+  "environment_sha256": "4336278e66b099be05fb65c63243d915c423f321dc139edc4f8bff7cef56c3fc",
+  "exit_code": 0,
+  "elapsed_seconds": 1.431,
+  "finished_utc": "2026-10-22T12:36:18.199660+00:00",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNSerreDuality/SystemComplexMap.olean.private",
+      "sha256": "8366402db8e501c4f7e364fe580fb76b47d1c1940be47bdf8b630d7a189d083a",
+      "bytes": 96
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNSerreDuality/SystemComplexMap.olean.server",
+      "sha256": "6f1b10d997549d00fa4fa7967cd5818558bacebf84208e5ec480bd5d91276fba",
+      "bytes": 2480
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNSerreDuality/SystemComplexMap.olean",
+      "sha256": "0030fd31d2a60d52c48f95f741b2ff8014479f47a81a783262c457dd93af017b",
+      "bytes": 37416
+    }
+  ]
+}

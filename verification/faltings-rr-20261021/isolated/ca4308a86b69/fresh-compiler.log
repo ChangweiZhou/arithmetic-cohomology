@@ -1,0 +1,14 @@
+native inverse iso: imports complete
+native inverse iso: actual composite constructed
+ArithCoh.Faltings.RiemannRochConstruction.verticalNativeFixedInverseIso {K : Type} [Field K] [NumberField K]
+  (C : ProjectiveFlatRelativeCurve K) [AlgebraicGeometry.IsIntegral C.X]
+  (hregular :
+    ∀ (y : ↥C.X),
+      ↑(Submodule.spanFinrank (IsLocalRing.maximalIdeal ↑(C.X.presheaf.stalk y))) =
+        ringKrullDim ↑(C.X.presheaf.stalk y))
+  (hdim : ∀ (y : ↥C.X), ringKrullDim ↑(C.X.presheaf.stalk y) ≤ 2)
+  (p : ArithCoh.Faltings.RiemannRochConstruction.actualRRPrime✝ C) (hp : (C.f ↑p).asIdeal ≠ ⊥) (N : C.X.Modules)
+  (hN : LocallyRankOne N) :
+  (ArithCoh.Faltings.RiemannRochConstruction.cNative✝ C hregular hdim p hp N hN).invG ≅
+    ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimePositive✝ C hregular hdim p
+ArithCoh.Faltings.RiemannRochConstruction.verticalNativeFixedInverseIso: [propext, Quot.sound, Classical.choice]

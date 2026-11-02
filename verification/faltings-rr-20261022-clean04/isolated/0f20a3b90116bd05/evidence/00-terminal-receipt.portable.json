@@ -1,0 +1,71 @@
+{
+  "module": "RequestProject.DRR.CauchyBinet",
+  "source": "<temporary-check>/faltings-integraldualdeterminant-owner-import02-uncompiled-20261022/source/RequestProject/DRR/CauchyBinet.lean",
+  "source_root": "<temporary-check>/faltings-integraldualdeterminant-owner-import02-uncompiled-20261022/source",
+  "source_sha256": "0f20a3b90116bd057f8f113f29745019a3464d46aaa847cee4875c7ba27c4ba5",
+  "environment": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/environment.json",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/DRR/CauchyBinet.olean",
+  "imports": [
+    {
+      "module": "Mathlib.LinearAlgebra.ExteriorPower.Basis",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/Mathlib/LinearAlgebra/ExteriorPower/Basis.olean",
+      "sha256": "64d832a401478ef48019025d8fa3853af41a31a639c418435637ceed7389a8e9"
+    },
+    {
+      "module": "Mathlib.LinearAlgebra.ExteriorPower.Pairing",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/Mathlib/LinearAlgebra/ExteriorPower/Pairing.olean",
+      "sha256": "658baf5dbb2f235c9c52ed888bc52c581a26c11710d553594f26511f32072723"
+    },
+    {
+      "module": "Mathlib.LinearAlgebra.Dual.Basis",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/Mathlib/LinearAlgebra/Dual/Basis.olean",
+      "sha256": "cea81c7a13c699d8beb17f680d8e493ebe13926b625e422513937982ff84e10a"
+    },
+    {
+      "module": "Mathlib.LinearAlgebra.Determinant",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/Mathlib/LinearAlgebra/Determinant.olean",
+      "sha256": "9a9086e30ab03703648087aee8fde31fa78553a3c163936632cec4be4137c52b"
+    }
+  ],
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualFaltingsRiemannRoch",
+  "reason": "Exact existing original dual determinant owner closure restored from immutable selected source; accepted Chart reused, no new duality or determinant proof.",
+  "command": [
+    "/usr/bin/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M6500",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=1",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/DRR/CauchyBinet.olean",
+    "RequestProject/DRR/CauchyBinet.lean"
+  ],
+  "status": "ACCEPTED_SOURCE",
+  "started_utc": "2026-10-22T15:17:35.995835+00:00",
+  "environment_sha256": "e6ff1b8dafd6a50ad3d5e730f853f2a9055bb183aeafa5f8d4b2951a44435b54",
+  "exit_code": 0,
+  "elapsed_seconds": 4.971,
+  "finished_utc": "2026-10-22T15:17:40.967277+00:00",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/DRR/CauchyBinet.olean.private",
+      "sha256": "3d627bfef37066509cafe2719db425737eac30ab47dc26a5056af82b15d2464e",
+      "bytes": 469168
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/DRR/CauchyBinet.olean.server",
+      "sha256": "86a4fe336ab7ffac57305d2136cbeb3b6c05363d4a25bfb1fee344c9fb3fb205",
+      "bytes": 4352
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/DRR/CauchyBinet.olean",
+      "sha256": "4de41c27aabae42bdef4cf33ea3ea8f7c48e059ab664d9c547c5a5b55f010420",
+      "bytes": 94728
+    }
+  ]
+}

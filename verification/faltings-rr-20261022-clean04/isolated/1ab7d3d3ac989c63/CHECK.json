@@ -1,0 +1,122 @@
+{
+  "schema": "faltings-comment-only-successor-with-exact-original-evidence-v1",
+  "module": "RequestProject.PNCohomology.CechResolution",
+  "primary_source_path": "verification/faltings-rr-20261022-clean04/isolated/1ab7d3d3ac989c63/RequestProject/PNCohomology/CechResolution.lean",
+  "primary_source_sha256": "1ab7d3d3ac989c639c33879d369f924cc839329249c2ac950e36baf1b162c6e1",
+  "primary_source_bytes": 15418,
+  "source_bytes_unchanged": true,
+  "historical_comments_preserved": true,
+  "historical_comments_rule": "Only obsolete compilation/status phrases were deleted with explicit user authorization. All mathematical-scope comments remain. Compiled original bytes are retained locally and reconstructible from the published successor plus the reverse exact diff when changed.",
+  "acceptance_scope": "superseded_independently_checked_source_snapshot",
+  "work_kind": "checked_required_original_dependency_or_application_not_claimed_new_math",
+  "baseline_source_exactly_identical": false,
+  "acceptance_is_not_inferred_from_filename": true,
+  "receipt_role_rule": "The included receipts are terminal executions, not pre-execution plans. Referenced job/selection/repair manifests are provenance inputs, not success receipts. No pre-execution status is used as acceptance.",
+  "validation": "The terminal receipts certify the exact compiled-original SHA, not a changed published SHA. Where comment cleanup applies, the successor has not been compiled; exact non-comment lexical equivalence and a reversible comment-only diff are verified. Mathematical scope is unchanged.",
+  "source_token_scan": "No sorry/admit/custom axiom declaration outside comments and strings.",
+  "checks": [
+    {
+      "evidence_role": "terminal_whole_source_execution_receipt",
+      "receipt_id": "required021_cechresolution",
+      "receipt_source_role": "primary_source",
+      "receipt_source_sha256": "1ab7d3d3ac989c639c33879d369f924cc839329249c2ac950e36baf1b162c6e1",
+      "exit_code": 0,
+      "finished_utc": "2026-10-22T11:32:35.531971+00:00",
+      "elapsed_seconds": 22.568,
+      "receipt_path": "verification/faltings-rr-20261022-clean04/isolated/1ab7d3d3ac989c63/evidence/00-terminal-receipt.portable.json",
+      "raw_receipt_sha256": "db946c23890fa2fa7fb46a2e91c9c55f05017cc63636a33be84416e139c89f86",
+      "published_portable_receipt_sha256": "195e7fdddeb61e11822c8cec82ece9bcb4eb3702d095b8e48097e893b685284e",
+      "compiler_log_path": "verification/faltings-rr-20261022-clean04/isolated/1ab7d3d3ac989c63/evidence/00-compiler.portable.log",
+      "raw_compiler_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "published_portable_compiler_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "portability_transform": "Public receipt/log/spec copies retain their historical internal-path-prefix normalization. The compiled original source was not transformed by that evidence-portability step. Any later published comment-only cleanup is described separately in comment_only_cleanup; changed successor bytes are not recompiled.",
+      "artifacts_recorded_not_uploaded": [
+        {
+          "sha256": "9673a4001d11328ed83fa782db541a92bb076d1647f5c9aad67cc89d98e582fd",
+          "bytes": 794968,
+          "current_artifact_matches": false
+        },
+        {
+          "sha256": "7262334f0b3ec38022c7e0d0df658a0c85b6974418180b7edb2ace331c7c475a",
+          "bytes": 15152,
+          "current_artifact_matches": false
+        },
+        {
+          "sha256": "6401e398db29936e6811a2be115362ba2aed921855f8dbaa4e74ab27ce403cee",
+          "bytes": 336832,
+          "current_artifact_matches": false
+        }
+      ],
+      "import_artifact_bindings": [
+        {
+          "module": "RequestProject.PNCohomology.ExtResolution",
+          "sha256": "bf21094089b5d5b5eb2922b94d8a1ba1cb50765f58f1133be4732bd8483cdd14"
+        },
+        {
+          "module": "RequestProject.PNCohomology.SheafCech",
+          "sha256": "0d634aa1c43dc06bafe6bde033afe125fea83835d466c919e1dc6458665c5d01"
+        },
+        {
+          "module": "RequestProject.SheafCohomology.H0Sections",
+          "sha256": "116957c1c486c33fd55d2d1595fe5a5c12629eb752d967e2ad6233eef81b5573"
+        },
+        {
+          "module": "RequestProject.SheafCohomology.MayerVietorisNaturality",
+          "sha256": "e0d165dc264b6cc5b7a69d90d0d6144342346d7c0ac5f0973384966111dda357"
+        }
+      ],
+      "compiled_original_source_sha256": "1ab7d3d3ac989c639c33879d369f924cc839329249c2ac950e36baf1b162c6e1",
+      "compiled_original_source_matches_receipt": true,
+      "published_successor_source_path": "verification/faltings-rr-20261022-clean04/isolated/1ab7d3d3ac989c63/RequestProject/PNCohomology/CechResolution.lean",
+      "published_successor_source_sha256": "1ab7d3d3ac989c639c33879d369f924cc839329249c2ac950e36baf1b162c6e1",
+      "published_successor_source_matches_receipt": true,
+      "receipt_scope_rule": "Exit-zero acceptance belongs to compiled_original_source_sha256. A comment-cleaned successor is not falsely presented as that exact compiled hash."
+    }
+  ],
+  "separate_named_audit_sources": [],
+  "named_audit_scope": "Whole-source exit-zero only; no separate named-axiom audit claimed.",
+  "embedded_named_audit_output": [],
+  "scope_reason": "Necessary source in fixed endpoint closure: FaltingsRRActualFinalAssembly03 -> FaltingsRRActualTerminalFold -> FaltingsRRActualWholeInfinity -> RequestProject.SerreLambda.S3BSerreTwoTermComparison -> RequestProject.SerreLambda.TwoTermCochainExtraction -> RequestProject.SerreLambda.TwoTermCochainMaps -> RequestProject.SerreLambda.FullCechTruncation -> RequestProject.SerreLambda.FullCechCohomology -> RequestProject.PNSerreDuality.CechCohomology -> RequestProject.PNCohomology.CechResolution",
+  "source_selection_snapshot_sha256": "c53631e675976502f9c70f4e1bacfef53eb0a0c7100615eb0e7ee7ee2f970d20",
+  "not_claimed": [
+    "joint build of all isolated snapshots",
+    "full horizontal geometric increment",
+    "full vertical geometric increment",
+    "full infinite-place geometric increment",
+    "actualFaltingsRiemannRoch kernel acceptance",
+    "all new source snapshots constitute new mathematics"
+  ],
+  "overall_target_field_rule": "A receipt target naming actualFaltingsRiemannRoch denotes the intended overall project target, not successful execution of that endpoint.",
+  "compiled_original_source_sha256": "1ab7d3d3ac989c639c33879d369f924cc839329249c2ac950e36baf1b162c6e1",
+  "mathematical_scope_comments_preserved": true,
+  "published_source_compilation_status": "EXACT_COMPILED_SOURCE_BYTES_UNCHANGED",
+  "comment_only_cleanup": {
+    "compiled_original_source_sha256": "1ab7d3d3ac989c639c33879d369f924cc839329249c2ac950e36baf1b162c6e1",
+    "published_source_sha256": "1ab7d3d3ac989c639c33879d369f924cc839329249c2ac950e36baf1b162c6e1",
+    "compiled_original_source_bytes": 15418,
+    "published_source_bytes": 15418,
+    "comment_status_cleanup_applied": false,
+    "published_source_was_itself_compiled": true,
+    "proof_code_or_theorem_tokens_changed": false,
+    "obsolete_status_comment_passages_removed": 0,
+    "diff_path": null,
+    "diff_sha256": null,
+    "lexical_lean_token_equivalence": {
+      "verified": true,
+      "method": "Lean-aware nested block/line comment partition with strings, character literals, raw strings and quoted identifiers protected. The full non-comment segment list and comment-replaced code byte stream are identical; therefore every non-comment Lean token and its whitespace context is identical. This is a lexical certificate, not a compiler run.",
+      "compiled_original_code_stream_sha256": "ed562a4bd54d34f13a056740526d5ac8d4fad0ed015c238d6319593b8fa28442",
+      "published_code_stream_sha256": "ed562a4bd54d34f13a056740526d5ac8d4fad0ed015c238d6319593b8fa28442",
+      "noncomment_segments_byte_identical": true,
+      "literal_tokens_byte_identical": true,
+      "comment_count_before": 24,
+      "comment_count_after": 24
+    },
+    "removed_statuses_only": true,
+    "mathematical_scope_comments_preserved": true,
+    "changes": [],
+    "compiled_original_preserved_locally": true,
+    "exact_compiled_original_reconstructible_by_reversing_diff": false
+  },
+  "original_frozen_check_sha256": "397648353a011cd9ce271039b9594b4798853879ea8f4a033b02619455e65e69",
+  "no_new_compiler_run_performed": true
+}

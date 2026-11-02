@@ -1,0 +1,25 @@
+RR complex unit boundary: before second complex composition-unit declaration
+RR complex unit boundary: normalized statement elaborated
+RR complex unit boundary: original composition-unit instantiated
+RR complex unit boundary: original top-section equality instantiated
+FaltingsRROriginalQuotientComplexUnitBoundaryCheck.lean:39:2: warning: 'run_tac
+  do
+    IO.println "RR complex unit boundary: normalized statement elaborated"
+    (← IO.getStdout).flush' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+FaltingsRROriginalQuotientComplexUnitBoundaryCheck.lean:44:2: warning: 'run_tac
+  do
+    IO.println "RR complex unit boundary: original composition-unit instantiated"
+    (← IO.getStdout).flush' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+FaltingsRROriginalQuotientComplexUnitBoundaryCheck.lean:48:2: warning: 'run_tac
+  do
+    IO.println "RR complex unit boundary: original top-section equality instantiated"
+    (← IO.getStdout).flush' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+'_private.FaltingsRROriginalQuotientComplexUnitBoundaryCheck.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticComplex_comp_unit_component' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

@@ -1,0 +1,174 @@
+{
+  "module": "RequestProject.SerreLambda.FibreCohomologyVanishing",
+  "source_sha256": "f87d3c5460114b389670dbbefc6fba544d1b35366d3d8ddf4b9c1ca2ad6d0c5e",
+  "publication_path": "verification/faltings-rr-20261021/isolated/f87d3c546011/RequestProject/SerreLambda/FibreCohomologyVanishing.lean",
+  "source_bytes": 1441,
+  "source_bytes_reverified": true,
+  "unchanged_original_label_lines": [
+    [
+      5,
+      "/- Private exact existing-source prefix. Only import/public-module compatibility headers differ; declaration bodies unchanged. Uncompiled pending receipt. -/"
+    ]
+  ],
+  "whole_file_success": {
+    "exit_code": 0,
+    "source_hash_key_in_receipt": "source_sha256",
+    "receipt_job_pointer": "/",
+    "original_receipt_sha256": "168797c850087899d391158800181167aeedb82d7ffdc53d3dd4e3f0eb4a98e5",
+    "original_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "portable_log": "verification/faltings-rr-20261021/isolated/f87d3c546011/compiler.log",
+    "portable_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "compiler_source_argument": "RequestProject/SerreLambda/FibreCohomologyVanishing.lean"
+  },
+  "audit_status": "COMPLETE_WHOLE_SOURCE_EXIT_ZERO_NO_NAMED_PRINTED_OR_EMBEDDED_REJECTING_AXIOM_AUDIT",
+  "printed_axiom_audits": [],
+  "own_source_endpoint_audit_count": 0,
+  "provenance_notes": [
+    "Whole-source compilation is verified, but no dedicated printed endpoint axiom audit is claimed. Definitions or unchanged donor cuts are not reclassified as unfinished candidates."
+  ],
+  "scope": "Accepted as this exact module with its actual imported dependencies in the recorded companion-complete view; no all-inventory joint import or final RR claim.",
+  "limited_conclusion": null,
+  "composition_status": "isolated_exact_checked_source_not_integrated",
+  "isolation_reason": "Checked compatibility/declaration-prefix owner differs from the existing branch module.",
+  "imports": [
+    "RequestProject.RelativeCanonical.LocalLineFramesCore",
+    "RequestProject.ClosedImmersion.FiniteLineBundleAtlasCore",
+    "RequestProject.ClosedImmersion.LineBundleCoherenceCore"
+  ],
+  "joint_final_RR_checked": false,
+  "source_path": "verification/faltings-rr-20261021/isolated/f87d3c546011/RequestProject/SerreLambda/FibreCohomologyVanishing.lean",
+  "historical_CHECK_sha256": "8a229e7b1726c93f474e358542114a7476b7f8ff9c627b470a1be976e2e92406",
+  "historical_CHECK_path": "verification/faltings-rr-20261021/isolated/f87d3c546011/historical-CHECK.json",
+  "fresh_unchanged_source_recheck": {
+    "whole_source_exit_code": 0,
+    "elapsed_seconds": 3.122654450009577,
+    "receipt_sha256": "488cb0d1541aa15ac8551980568686f0d23cea9dc7fe7ba9e8267a8e240c4e93",
+    "job_sha256": "3f08fef3a0856f6c439a349bdb2ce3bb314618e354d9db1b8750df4f8675365a",
+    "runner_sha256": "988dc047fa7322102ba62851182e855ec2f8833866701dee33585139e73b34e7",
+    "compiler_log_path": "verification/faltings-rr-20261021/isolated/f87d3c546011/fresh-compiler.log",
+    "compiler_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "source_bytes_unchanged": true,
+    "historical_headers_preserved": true,
+    "no_artifact_emitted": true,
+    "dedicated_named_printed_axiom_audit": false,
+    "embedded_rejecting_axiom_audit": false,
+    "transitive_axiom_certification": false,
+    "compiler_success_is_not_an_axiom_audit": true,
+    "central_wrapper_accepted_field": false,
+    "wrapper_note": "The wrapper may mark accepted:false solely because it requires a printed audit. This record relies on the separately recorded actual Lean exit0 and never relabels it as an axiom-audit pass.",
+    "command": [
+      "/usr/bin/timeout",
+      "--foreground",
+      "--kill-after=1",
+      "45",
+      "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+      "-j1",
+      "-M6500",
+      "-DmaxHeartbeats=200000",
+      "-DsynthInstance.maxHeartbeats=20000",
+      "-DmaxErrors=5",
+      "RequestProject/SerreLambda/FibreCohomologyVanishing.lean"
+    ],
+    "cwd": "<checked-workspace>/rr-actual-construction01/vertical-index/ephemeral-check01/source",
+    "environment_sha256": "e30431e1ee0f6945c743b7ef0b0d9b4a7955a1ba7cbb402151a41fabb047d525",
+    "context_provenance": {
+      "kind": "NEW_CURRENT_OWNER_CONTEXT",
+      "environment_file": "<checked-workspace>/rr-actual-construction01/vertical-index/ephemeral-check01/compile-environment.json",
+      "environment_file_sha256": "b66cd46217907dd6196b6a86b5cf190cd43810bbf210346e2c69ebf0e53a6c6d",
+      "existing_original_runner": "<checked-workspace>/rr-actual-construction01/vertical-index/ephemeral-check01/run_one.py",
+      "existing_original_runner_sha256": "eb25de6c9c23ed696bd7d79a2716721c2166d6055e2f6d3eab56dc4e0e58ca1e",
+      "historical_owner_hashes_recovered": false,
+      "basis": "Unchanged existing environment file. Current selected direct owners are freshly pinned below. Missing historical owner hashes are not filled by inference."
+    },
+    "direct_imports": [
+      {
+        "module": "RequestProject.RelativeCanonical.LocalLineFramesCore",
+        "path": "<temporary-check>/faltings-vertical-row-cut-20261021/build/RequestProject/RelativeCanonical/LocalLineFramesCore.olean",
+        "resolved_owner": "<checked-workspace>/normal-factor/build/RequestProject/RelativeCanonical/LocalLineFramesCore.olean",
+        "sha256": "65d245febf8f02783c2ffaaeb4eb84dd145cdfe23c9308f842ef0a63013657e9",
+        "companions": [
+          {
+            "path": "<temporary-check>/faltings-vertical-row-cut-20261021/build/RequestProject/RelativeCanonical/LocalLineFramesCore.olean.private",
+            "resolved_owner": "<checked-workspace>/normal-factor/build/RequestProject/RelativeCanonical/LocalLineFramesCore.olean.private",
+            "sha256": "caf347175f791bd177960b149bfc97ec356eec198474bc04624ab5cc6199fbab"
+          },
+          {
+            "path": "<temporary-check>/faltings-vertical-row-cut-20261021/build/RequestProject/RelativeCanonical/LocalLineFramesCore.olean.server",
+            "resolved_owner": "<checked-workspace>/normal-factor/build/RequestProject/RelativeCanonical/LocalLineFramesCore.olean.server",
+            "sha256": "19398a3684ebb655c6e33b744e7aba7a2b3127bde48f138c76d5065b7e83d21c"
+          }
+        ],
+        "owner_evidence": {
+          "kind": "CURRENT_EXISTING_OWNER_PIN_ONLY",
+          "historical_success_in_this_exact_context_claimed": false,
+          "historical_hash_missing": false,
+          "prior_missing_hash_classification": null
+        }
+      },
+      {
+        "module": "RequestProject.ClosedImmersion.FiniteLineBundleAtlasCore",
+        "path": "<temporary-check>/faltings-vertical-row-cut-20261021/build/RequestProject/ClosedImmersion/FiniteLineBundleAtlasCore.olean",
+        "resolved_owner": "<checked-workspace>/theta-abel-local/build/RequestProject/ClosedImmersion/FiniteLineBundleAtlasCore.olean",
+        "sha256": "506e4226584e5e76343b3aab5d996e76ce1377641d6ef512d23c0d281d940e31",
+        "companions": [
+          {
+            "path": "<temporary-check>/faltings-vertical-row-cut-20261021/build/RequestProject/ClosedImmersion/FiniteLineBundleAtlasCore.olean.private",
+            "resolved_owner": "<checked-workspace>/theta-abel-local/build/RequestProject/ClosedImmersion/FiniteLineBundleAtlasCore.olean.private",
+            "sha256": "e07fee9428266d3dcaf194695575838dc5232edc1e088c61070149d32d4fc457"
+          },
+          {
+            "path": "<temporary-check>/faltings-vertical-row-cut-20261021/build/RequestProject/ClosedImmersion/FiniteLineBundleAtlasCore.olean.server",
+            "resolved_owner": "<checked-workspace>/theta-abel-local/build/RequestProject/ClosedImmersion/FiniteLineBundleAtlasCore.olean.server",
+            "sha256": "14d644b7097056cb9e60c218005e9a325e060e8dbb875325024e438f7537d386"
+          }
+        ],
+        "owner_evidence": {
+          "kind": "CURRENT_EXISTING_OWNER_PIN_ONLY",
+          "historical_success_in_this_exact_context_claimed": false,
+          "historical_hash_missing": false,
+          "prior_missing_hash_classification": null
+        }
+      },
+      {
+        "module": "RequestProject.ClosedImmersion.LineBundleCoherenceCore",
+        "path": "<temporary-check>/faltings-vertical-row-cut-20261021/build/RequestProject/ClosedImmersion/LineBundleCoherenceCore.olean",
+        "resolved_owner": "<checked-workspace>/theta-abel-local/build/RequestProject/ClosedImmersion/LineBundleCoherenceCore.olean",
+        "sha256": "8beab9c66e1ef73f09533d81a7694aa72236cfe78caeb83f068b420544847c57",
+        "companions": [
+          {
+            "path": "<temporary-check>/faltings-vertical-row-cut-20261021/build/RequestProject/ClosedImmersion/LineBundleCoherenceCore.olean.private",
+            "resolved_owner": "<checked-workspace>/theta-abel-local/build/RequestProject/ClosedImmersion/LineBundleCoherenceCore.olean.private",
+            "sha256": "c224c0263ae6e592870fa23a393dcf2ff468ccfadbc027c22b56afe487cb1df3"
+          },
+          {
+            "path": "<temporary-check>/faltings-vertical-row-cut-20261021/build/RequestProject/ClosedImmersion/LineBundleCoherenceCore.olean.server",
+            "resolved_owner": "<checked-workspace>/theta-abel-local/build/RequestProject/ClosedImmersion/LineBundleCoherenceCore.olean.server",
+            "sha256": "7497a3e241a4d2d5985bfde2d4dd3a4c84f8be240caa7a2191538dc10f41a0fc"
+          }
+        ],
+        "owner_evidence": {
+          "kind": "CURRENT_EXISTING_OWNER_PIN_ONLY",
+          "historical_success_in_this_exact_context_claimed": false,
+          "historical_hash_missing": true,
+          "prior_missing_hash_classification": "no_preserved_accepted_owner_hash"
+        }
+      }
+    ]
+  },
+  "exact_source_completion_scan": {
+    "report_sha256": "31c179f8e363c44cceddff14faf61ac76ab478e0c16c448d0f5afa7e5f02d17f",
+    "structural_classification": "includes_proved_theorems",
+    "provenance_classification": "recorded_unchanged_accepted_dependency_prefix",
+    "declaration_counts": {
+      "theorem": 1
+    },
+    "direct_source_findings": [],
+    "embedded_rejecting_axiom_check": {
+      "present": false,
+      "exact_source_findings": [],
+      "explanation": "No collectAxioms/getAxioms/axiom assertion call or # audit command occurs in this exact file. No rejecting check is inferred from imports, names, successful compilation, or source comments."
+    },
+    "scope": "Direct source syntax/provenance only. Does not certify imported axioms or prove a joint RR endpoint."
+  },
+  "publication_claim": "Exact individually checked complete source, with stale headers retained. No transitive-axiom or jointly compiled RR certification."
+}

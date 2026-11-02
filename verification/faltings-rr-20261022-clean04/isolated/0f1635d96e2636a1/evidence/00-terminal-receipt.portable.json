@@ -1,0 +1,74 @@
+{
+  "module": "FaltingsRRActualOriginalFirstRowScalar",
+  "source": "<temporary-check>/faltings-original-first-row-scalar-factor08-20261022/source/FaltingsRRActualOriginalFirstRowScalar.lean",
+  "source_sha256": "0f1635d96e2636a1431bf24af39602a09860f869d5d651ecf8cb304a7030d00a",
+  "source_root": "<temporary-check>/faltings-original-first-row-scalar-factor08-20261022/source",
+  "environment": "<temporary-check>/faltings-whole-rr-source-bindings10-20261022/environment.json",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRActualOriginalFirstRowScalar.olean",
+  "imports": [
+    {
+      "module": "FaltingsOriginalImageFieldRows",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsOriginalImageFieldRows.olean",
+      "sha256": "b134ffcf4c381f902a091d4fe5e7de95c57baad7f721901e2e7dd1c9f726cdef"
+    },
+    {
+      "module": "FaltingsImageRowBaseChange",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsImageRowBaseChange.olean",
+      "sha256": "b4251aca2fe49539099704e1420d235470c599f72079b4836746c64612e54067"
+    },
+    {
+      "module": "RequestProject.Faltings.OriginalInsertionRowDeterminantCoordinates",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/Faltings/OriginalInsertionRowDeterminantCoordinates.olean",
+      "sha256": "569b6ea73104471840a427c342ed196aefffad6d8442c9137cd5c3f9d0c8f55a"
+    },
+    {
+      "module": "Mathlib.RingTheory.Flat.Stability",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/Mathlib/RingTheory/Flat/Stability.olean",
+      "sha256": "c17b3e0800398c420b5375236c6b1e8964785922c15ffe95d06a497dda958168"
+    }
+  ],
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualFaltingsRiemannRoch",
+  "reason": "Necessary source in fixed endpoint closure: FaltingsRRActualFinalAssembly03 -> FaltingsRRHorizontalQuadraticHead -> FaltingsRRActualHorizontalIntegerHead -> FaltingsRRActualHorizontalFullInsertion -> FaltingsRRActualUnitInsertionAbsolute -> FaltingsRROriginalOrderedRetainedGenerator -> FaltingsRRActualOriginalImageGenerator -> FaltingsRRActualOriginalLastImageFrame -> FaltingsRRActualOriginalComplexImageFrames -> FaltingsRRActualOriginalFirstRowScalar",
+  "selection_manifest": "<temporary-check>/faltings-whole-rr-source-bindings10-20261022/REQUIRED_SOURCE_OWNER_SELECTION.json",
+  "selection_sha256": "3b0c8203ae461c3a01bdb987bf5cae169089e97b7f80a07bcaa56c84a567142c",
+  "predecessor_source_sha256": "21d41f6370c23033f2cd59938089c9f0094aed15f51275c7708d421eefeabd76",
+  "repair_manifest": "<temporary-check>/faltings-original-first-row-scalar-factor08-20261022/provenance.json",
+  "controlled_validation_config": {
+    "maxHeartbeats": 1000000,
+    "previous_maxHeartbeats": 200000,
+    "wall_seconds": 180,
+    "memory_MiB": 6500,
+    "jobs": 1,
+    "reason": "One unchanged-source acceptance within existing wall/memory caps after Meta heartbeat failure37s; no unequal data pair identified; no repeated escalation",
+    "runner_sha256": "c680d4087acbbadf8eb69f8f80b46a30e4f2b76af4b8d803c6769b9c9f6cb139"
+  },
+  "command": [
+    "/usr/bin/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M6500",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=8",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRActualOriginalFirstRowScalar.olean",
+    "FaltingsRRActualOriginalFirstRowScalar.lean"
+  ],
+  "status": "ACCEPTED_SOURCE",
+  "started_utc": "2026-10-22T12:40:24.943689+00:00",
+  "environment_sha256": "4df654f4c42b1663a55cf639ae033bcac9e92a9af6e0dd7acf1402cf1391791e",
+  "exit_code": 0,
+  "elapsed_seconds": 45.035,
+  "finished_utc": "2026-10-22T12:41:09.978922+00:00",
+  "log_sha256": "229fb52c9fe5e8c564a105caab0ad1060cb5fa8ecd4771e05482dd277afeb9aa",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRActualOriginalFirstRowScalar.olean",
+      "sha256": "104af4834477ed58316c7691a7f1a674a2c03d6d74e208499881d6790840272f",
+      "bytes": 1010080
+    }
+  ]
+}

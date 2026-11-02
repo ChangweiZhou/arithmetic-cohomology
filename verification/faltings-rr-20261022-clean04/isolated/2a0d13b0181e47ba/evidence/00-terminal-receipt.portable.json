@@ -1,0 +1,56 @@
+{
+  "module": "RequestProject.SerreLambda.S3BSerreFiniteFiltration",
+  "source": "<temporary-check>/faltings-whole-rr-source-bindings04-20261022/source/RequestProject/SerreLambda/S3BSerreFiniteFiltration.lean",
+  "source_sha256": "2a0d13b0181e47ba750bdaf2bdb8ff2d17e3aefcf9b956fc2e70c9704d9c7641",
+  "source_root": "<temporary-check>/faltings-whole-rr-source-bindings04-20261022/source",
+  "environment": "<temporary-check>/faltings-whole-rr-source-bindings04-20261022/environment.json",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/S3BSerreFiniteFiltration.olean",
+  "imports": [
+    {
+      "module": "RequestProject.PNSerreDuality.FiniteCechFiltration",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNSerreDuality/FiniteCechFiltration.olean",
+      "sha256": "07a28e86ff0a76f5631a6625e35f29f18ff620c18c194e443ac919c770716f98"
+    }
+  ],
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualFaltingsRiemannRoch",
+  "reason": "Necessary unchanged original S3B finite model owner for actual canonical-degree readback used by infinity increment. Exact chain: FaltingsRRActualFinalAssembly03 -> FaltingsRRActualTerminalFold -> FaltingsRRActualWholeInfinity -> RequestProject.SerreLambda.S3BSerreTwoTermComparison -> RequestProject.SerreLambda.S3BSerreFiniteModel -> RequestProject.SerreLambda.S3BSerreCechQuasiIso -> RequestProject.SerreLambda.S3BSerreFiniteFiltration",
+  "command": [
+    "/usr/bin/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M6500",
+    "-DmaxHeartbeats=200000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=8",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/S3BSerreFiniteFiltration.olean",
+    "RequestProject/SerreLambda/S3BSerreFiniteFiltration.lean"
+  ],
+  "status": "ACCEPTED_SOURCE",
+  "started_utc": "2026-10-22T11:21:24.930269+00:00",
+  "environment_sha256": "ef4c885b2fff82b3bfc3a17a05a3b0624a36677745daa0431f77d39f13ecf954",
+  "exit_code": 0,
+  "elapsed_seconds": 2.556,
+  "finished_utc": "2026-10-22T11:21:27.486302+00:00",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/S3BSerreFiniteFiltration.olean.private",
+      "sha256": "7f9cc9886d4c78983e268cf013d2a040d3166fa9028dc5ff03dea799f84c3714",
+      "bytes": 292648
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/S3BSerreFiniteFiltration.olean.server",
+      "sha256": "0dc55ba56879075cde9d60f937d695f3ac963d8b36c88fdc77228604a849cb5c",
+      "bytes": 3640
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/S3BSerreFiniteFiltration.olean",
+      "sha256": "a3a043409b597bee288c63926e4ea5148e00423591e9aba1a506fd9ad071e5dc",
+      "bytes": 128856
+    }
+  ]
+}

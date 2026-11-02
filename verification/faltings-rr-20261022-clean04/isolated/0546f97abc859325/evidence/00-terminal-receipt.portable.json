@@ -1,0 +1,75 @@
+{
+  "module": "FaltingsRRActualOriginalRemainingRowScalars",
+  "source": "<temporary-check>/faltings-original-remaining-row-scalars-factor02-20261022/source/FaltingsRRActualOriginalRemainingRowScalars.lean",
+  "source_root": "<temporary-check>/faltings-original-remaining-row-scalars-factor02-20261022/source",
+  "source_sha256": "0546f97abc8593256f24c87b0576c0054f0014eb037d76f3815cf163ac6c7913",
+  "environment": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/environment.json",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRActualOriginalRemainingRowScalars.olean",
+  "imports": [
+    {
+      "module": "FaltingsOriginalImageFieldRows",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsOriginalImageFieldRows.olean",
+      "sha256": "b134ffcf4c381f902a091d4fe5e7de95c57baad7f721901e2e7dd1c9f726cdef"
+    },
+    {
+      "module": "FaltingsRRActualOriginalFirstRowScalar",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRActualOriginalFirstRowScalar.olean",
+      "sha256": "104af4834477ed58316c7691a7f1a674a2c03d6d74e208499881d6790840272f"
+    },
+    {
+      "module": "FaltingsImageRowBaseChange",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsImageRowBaseChange.olean",
+      "sha256": "b4251aca2fe49539099704e1420d235470c599f72079b4836746c64612e54067"
+    },
+    {
+      "module": "RequestProject.Faltings.OriginalInsertionRowDeterminantCoordinates",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/Faltings/OriginalInsertionRowDeterminantCoordinates.olean",
+      "sha256": "569b6ea73104471840a427c342ed196aefffad6d8442c9137cd5c3f9d0c8f55a"
+    },
+    {
+      "module": "Mathlib.RingTheory.Flat.Stability",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/Mathlib/RingTheory/Flat/Stability.olean",
+      "sha256": "c17b3e0800398c420b5375236c6b1e8964785922c15ffe95d06a497dda958168"
+    }
+  ],
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualFaltingsRiemannRoch",
+  "reason": "Exact necessary original determinant-row scalar dependency of the frozen final theorem. Existing rows, sections, maps, bases and signs unchanged; local proof application repaired.",
+  "controlled_validation_config": {
+    "maxHeartbeats": 1000000,
+    "maxErrors": 1,
+    "wall_seconds": 180,
+    "memory_MiB": 6500,
+    "jobs": 1
+  },
+  "predecessor_source_sha256": "426282b94dda923307e0a3a32d5054b644ae9d162f9d1c17ffeef355a68e74c7",
+  "repair_manifest": "<temporary-check>/faltings-original-remaining-row-scalars-factor02-20261022/PROVENANCE.json",
+  "command": [
+    "/usr/bin/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M6500",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=1",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRActualOriginalRemainingRowScalars.olean",
+    "FaltingsRRActualOriginalRemainingRowScalars.lean"
+  ],
+  "status": "ACCEPTED_SOURCE",
+  "started_utc": "2026-10-22T13:14:10.199858+00:00",
+  "environment_sha256": "4336278e66b099be05fb65c63243d915c423f321dc139edc4f8bff7cef56c3fc",
+  "exit_code": 0,
+  "elapsed_seconds": 44.583,
+  "finished_utc": "2026-10-22T13:14:54.783247+00:00",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRActualOriginalRemainingRowScalars.olean",
+      "sha256": "a762c9e0c75ac3f91f7d4febbd518683df5ff3d56f25564d6e03e146e1949052",
+      "bytes": 469528
+    }
+  ]
+}

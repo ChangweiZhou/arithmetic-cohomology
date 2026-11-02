@@ -1,0 +1,68 @@
+{
+  "module": "RequestProject.ClosedImmersion.AffineLineBundle",
+  "source": "<temporary-check>/faltings-whole-rr-source-bindings11-20261022/source/RequestProject/ClosedImmersion/AffineLineBundle.lean",
+  "source_sha256": "1f201c2c38b3e196a901e2ec631de31dafe565279a7cd7d2eab50c59766da785",
+  "source_root": "<temporary-check>/faltings-whole-rr-source-bindings11-20261022/source",
+  "environment": "<temporary-check>/faltings-whole-rr-source-bindings11-20261022/environment.json",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/ClosedImmersion/AffineLineBundle.olean",
+  "imports": [
+    {
+      "module": "RequestProject.ClosedImmersion.AffineQuasicoherent",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/ClosedImmersion/AffineQuasicoherent.olean",
+      "sha256": "d65e0d519041b291f8b021bd14d75415248e904dbd481b4d110ea559a93d9377"
+    },
+    {
+      "module": "RequestProject.ClosedImmersion.LineBundleCoherence",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/ClosedImmersion/LineBundleCoherence.olean",
+      "sha256": "69a93bed0964d3b179c02f2075006fe2860032bc24671e47391f3e3cdaa05c77"
+    },
+    {
+      "module": "Mathlib.RingTheory.Localization.Finiteness",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/Mathlib/RingTheory/Localization/Finiteness.olean",
+      "sha256": "738d3661307ff7bfc4deffa9a83436b40eb71ef403057d54a518b647538d05a4"
+    }
+  ],
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualFaltingsRiemannRoch",
+  "reason": "Necessary source in fixed endpoint closure: FaltingsRRActualFinalAssembly03 -> FaltingsRRHorizontalQuadraticHead -> FaltingsRRHorizontalCanonicalRestrictionIntersection -> FaltingsRRHorizontalFixedWordRestrictionDegree -> FaltingsRRHorizontalPrimeRestrictionDegree -> FaltingsRRHorizontalSectionGreen -> FaltingsRRHorizontalSectionDeterminant -> FaltingsRRHorizontalSectionCokernel -> RequestProject.DRR.Divisor.NormLineTensor -> RequestProject.ClosedImmersion.ProjectivePushforward -> RequestProject.ClosedImmersion.GlobalCoherence -> RequestProject.ClosedImmersion.ChartModules -> RequestProject.ClosedImmersion.AffineLineBundle",
+  "selection_manifest": "<temporary-check>/faltings-whole-rr-source-bindings11-20261022/REQUIRED_SOURCE_OWNER_SELECTION.json",
+  "selection_sha256": "7259d7bd12e2201a01e501d2f1d33061212e0920b7b7a16453fbba20fa30fa4d",
+  "command": [
+    "/usr/bin/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M6500",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=1",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/ClosedImmersion/AffineLineBundle.olean",
+    "RequestProject/ClosedImmersion/AffineLineBundle.lean"
+  ],
+  "status": "ACCEPTED_SOURCE",
+  "started_utc": "2026-10-22T13:12:09.470772+00:00",
+  "environment_sha256": "1e9d107e2fe795e0d03c2e87fa773568211b59b635c51da5e5ffc1d4150a8d4b",
+  "exit_code": 0,
+  "elapsed_seconds": 5.184,
+  "finished_utc": "2026-10-22T13:12:14.655348+00:00",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/ClosedImmersion/AffineLineBundle.olean.private",
+      "sha256": "f9fe13a6acc7e5700e3be7eef5aa6c7eabf299918a06674b3c2c90b63e93df9a",
+      "bytes": 103784
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/ClosedImmersion/AffineLineBundle.olean.server",
+      "sha256": "c32536da0c42365072ae6912678df1a18f643ca3eb9ade28575d24c7e33e2e31",
+      "bytes": 3808
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/ClosedImmersion/AffineLineBundle.olean",
+      "sha256": "ef244f769d1006efbaeab921f33b3ffcfaa80ccffebf72123b6b4245db41fb1c",
+      "bytes": 52200
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+FaltingsOriginalGenericGenus03.lean:144:8: warning: automatically included section variable(s) unused in theorem `_private.FaltingsOriginalGenericGenus03.0.ArithCoh.Faltings.RiemannRochConstruction.originalGenusExtension_additive`:
+  [NumberField K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NumberField K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+ArithCoh.Faltings.RiemannRochConstruction.originalGenericUnitComplexH1 {K : Type} [Field K] [NumberField K]
+  (C : ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ) :
+  ℂ ⊗[K] HR (baseHom (genericFibreMap C)) (SheafOfModules.unit (genericFibre C).ringCatSheaf) 1 ≃ₗ[ℂ]
+    HR (baseHom (complexFibreMap C σ)) (complexLine C σ (SheafOfModules.unit C.X.ringCatSheaf)) 1
+'ArithCoh.Faltings.RiemannRochConstruction.originalGenericUnitComplexH1' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Faltings.RiemannRochConstruction.originalArithmeticUnitComplexH1_finrank' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

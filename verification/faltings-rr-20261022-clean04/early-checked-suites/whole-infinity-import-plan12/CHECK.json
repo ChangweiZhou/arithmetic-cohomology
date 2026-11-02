@@ -1,0 +1,70 @@
+{
+  "schema": "faltings-complete-checked-source-suite-v1",
+  "suite": "whole-infinity-import-plan12",
+  "primary_sources": [
+    {
+      "module": "RequestProject.DRR.Chart",
+      "source_path": "verification/faltings-rr-20261022-clean04/early-checked-suites/whole-infinity-import-plan12/source/RequestProject/DRR/Chart.lean",
+      "source_sha256": "fdddbd25061d090281bbb6111a2dcbe52c8e71aa15c66235eedc6f52e202117b",
+      "source_role": "primary_source",
+      "bytes": 3204,
+      "compiled_original_source_sha256": "fdddbd25061d090281bbb6111a2dcbe52c8e71aa15c66235eedc6f52e202117b"
+    }
+  ],
+  "separate_named_audit_sources": [],
+  "atomicity": "All primary source files and the separate named audit source/log/receipt are uploaded together as one complete suite; the audit hash is never confused with a primary-source hash.",
+  "checks": [
+    {
+      "evidence_role": "terminal_whole_source_execution_receipt",
+      "compiled_source_role": "primary_source",
+      "compiled_source_path": "verification/faltings-rr-20261022-clean04/early-checked-suites/whole-infinity-import-plan12/source/RequestProject/DRR/Chart.lean",
+      "receipt_source_sha256": "fdddbd25061d090281bbb6111a2dcbe52c8e71aa15c66235eedc6f52e202117b",
+      "source_matches_receipt": true,
+      "exit_code": 0,
+      "finished_utc": "2026-10-22T02:12:55.862998+00:00",
+      "receipt_path": "verification/faltings-rr-20261022-clean04/early-checked-suites/whole-infinity-import-plan12/evidence/RequestProject_DRR_Chart.terminal-receipt.portable.json",
+      "raw_receipt_sha256": "4a57c7a4a0f392c4b0cf3f8a16db9cdad6822af433871f6c1d91ffef017b1210",
+      "published_portable_receipt_sha256": "dd9e881f4da3adf3f75e7158fb006b6d110f759b8ee00fb3eb1e07bf6aa282ef",
+      "compiler_log_path": "verification/faltings-rr-20261022-clean04/early-checked-suites/whole-infinity-import-plan12/evidence/RequestProject_DRR_Chart.compiler.portable.log",
+      "raw_compiler_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "published_portable_compiler_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "portability_transform": "Public receipt/log/spec copies retain their historical internal-path-prefix normalization. The compiled original source was not transformed by that evidence-portability step. Any later published comment-only cleanup is described separately in comment_only_cleanup; changed successor bytes are not recompiled.",
+      "pre_execution_manifest_sha256": "3ca3c3b4db325ee0c2dc18ba329ef39496e6c0383d15247d39cda9e70f9282a3",
+      "pre_execution_manifest_role": "Frozen job input only, not acceptance evidence.",
+      "current_artifacts_match_recorded_hashes": true,
+      "artifacts_recorded_not_uploaded": [
+        {
+          "sha256": "ce2165827fa334bb49c79f4cdf522cb6b10fa9cc9eb9bbe1257cce486195c01e",
+          "bytes": 59752
+        },
+        {
+          "sha256": "654396c7a428564274773f077b030c07e9e7024ae7c94837c5170c092ab5e3ad",
+          "bytes": 297440
+        },
+        {
+          "sha256": "3e26ceb317de2c18368af7628dd3a184d161fa5a6a79a17aaa67a67e4b2ea1bb",
+          "bytes": 2680
+        },
+        {
+          "sha256": "bf47383b0c30d39445f077e4cd13cb14e652a58f03954d77365be372feba5e97",
+          "bytes": 1408
+        }
+      ],
+      "named_audit_output": []
+    }
+  ],
+  "source_bytes_unchanged": true,
+  "historical_comments_preserved": true,
+  "historical_comments_rule": "Stale source-only or pending comments are preserved verbatim. Exact later terminal receipts establish only the complete-source acceptance explicitly identified here.",
+  "audit_scope": "Only the six declarations explicitly named in each audit source and compiler log. An audit of imported declarations is not a blanket audit of every primary source in this suite.",
+  "work_kind": "Finished original dependency and module-boundary compatibility checks; not claimed as new mathematical theorems.",
+  "acceptance_scope": "Individually whole-source checked snapshots in their recorded views; not a joint build with later source owners.",
+  "not_claimed": [
+    "joint current library build",
+    "full geometric increments",
+    "actualFaltingsRiemannRoch kernel acceptance"
+  ],
+  "comment_cleanup": "No obsolete-status comment matched this suite; every source remains exact compiled bytes.",
+  "original_frozen_check_sha256": "56b90ba2d996b69eebff5421a0b60c28ec140063fcb19eecab24b7c50c70b29f",
+  "no_new_compiler_run_performed": true
+}

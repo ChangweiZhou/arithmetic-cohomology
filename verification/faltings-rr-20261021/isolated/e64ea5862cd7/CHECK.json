@@ -1,0 +1,99 @@
+{
+  "module": "FaltingsRRCanonicalSupportedBoundary",
+  "source_path": "verification/faltings-rr-20261021/isolated/e64ea5862cd7/FaltingsRRCanonicalSupportedBoundary.lean",
+  "source_sha256": "e64ea5862cd7f23a09edca3190974793f04995fabdf7381577b9f053d24de904",
+  "whole_file_exit_code": 0,
+  "original_receipt_sha256": "3865d2f6e4bc764da936417098c749e8f9c6711fd1655f7d9d3e1efd22be08a9",
+  "compiler_log_sha256": "5dd21c06bbc6f52b8358d84c90d233323ccfdc2cb51a0ba14a1443a4bc61464c",
+  "compiler": "Lean4.28.0",
+  "printed_endpoint_audits": [
+    {
+      "declaration": "ArithCoh.Faltings.RiemannRochConstruction.canonicalSupportedProduct_restrict",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "line": 13
+    },
+    {
+      "declaration": "ArithCoh.Faltings.RiemannRochConstruction.canonicalProduct_b_over",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "line": 14
+    },
+    {
+      "declaration": "ArithCoh.Faltings.RiemannRochConstruction.canonicalProduct_c_inclusion",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "line": 15
+    },
+    {
+      "declaration": "ArithCoh.Faltings.RiemannRochConstruction.canonicalProduct_c_closed",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "line": 16
+    }
+  ],
+  "preserved_historical_label_lines": [
+    [
+      6,
+      "SOURCE ONLY / UNCOMPILED. Uses the original inverse-ideal row, original O_D"
+    ]
+  ],
+  "exact_byte_reconciliation": "Current source bytes equal the successful compiler receipt source hash; label lines are present in those same bytes. Receipt and log hashes match the pre-gate manifest. All actual printed axiom sets are standard-only; listed endpoints are declared in this exact source.",
+  "jointly_compiled_library": false,
+  "actual_RR_proved": false,
+  "source_edited": false,
+  "scope": "Accepted as this exact module with its actual imported dependencies in the recorded companion-complete view; no all-inventory joint import or final RR claim.",
+  "imports": [
+    "Lean.Util.CollectAxioms",
+    "FaltingsRRCanonicalDualInsertionRow",
+    "FaltingsRRSupportedProductBoundary"
+  ],
+  "fresh_unchanged_source_recheck": {
+    "date_utc": "2026-10-21",
+    "whole_source_exit_code": 0,
+    "elapsed_seconds": 16.910328576981556,
+    "receipt_sha256": "317db7c828f9d58dc9a17e726f94a1eed1b7dfc518c4c74187511511166050ef",
+    "job_sha256": "58af3d46d6983c7747789142b8cacdc86559e35afa8ef408858620ca94dd2650",
+    "compiler_log_sha256": "5dd21c06bbc6f52b8358d84c90d233323ccfdc2cb51a0ba14a1443a4bc61464c",
+    "standard_only_printed_audits": true,
+    "source_bytes_unchanged": true,
+    "historical_headers_preserved": true,
+    "no_artifact_emitted": true,
+    "direct_imports": [
+      {
+        "module": "Lean.Util.CollectAxioms",
+        "sha256": "374c4c841b1aa75cd12438d762ef80d4453b4980c4dc641ef2fbd89a36a3c145",
+        "companions": [
+          {
+            "sha256": "677b218b306627397d02c95e8fe2bdba5bb275884af381fb5ba404fe857d5f32"
+          },
+          {
+            "sha256": "fe46740329d16ca15de50ef93e9cbdf546d04aa892da5cec607c3492288f3661"
+          }
+        ]
+      },
+      {
+        "module": "FaltingsRRCanonicalDualInsertionRow",
+        "sha256": "6e943ac9c31a036487fa9b44651cd3f861362142ba108177a3c12b384f6b69ff",
+        "companions": []
+      },
+      {
+        "module": "FaltingsRRSupportedProductBoundary",
+        "sha256": "72ed25941dbf242913673e34d3bc38b3ae39b0344b8fb0242e1f57eaf1847b05",
+        "companions": []
+      }
+    ]
+  }
+}

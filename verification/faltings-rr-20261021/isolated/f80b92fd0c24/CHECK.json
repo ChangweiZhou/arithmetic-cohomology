@@ -1,0 +1,117 @@
+{
+  "module": "FaltingsRRVerticalNativeCancellationCoordinates",
+  "source_path": "verification/faltings-rr-20261021/isolated/f80b92fd0c24/FaltingsRRVerticalNativeCancellationCoordinates.lean",
+  "source_sha256": "f80b92fd0c247a9e099c2de4516cb4e6b16f644eb49347247cb03ec1ddb1d4ed",
+  "whole_file_exit_code": 0,
+  "original_receipt_sha256": "d4105c675e4ab7dcf1a663e04e3bea57d2df37265d2a0786fb5002297f11c408",
+  "compiler_log_sha256": "18842642bcb83936f475efacf1c4a1d125c32d8cabb994bc7975ee014ac3e321",
+  "compiler": "Lean4.28.0",
+  "printed_endpoint_audits": [
+    {
+      "declaration": "ArithCoh.Faltings.RiemannRochConstruction.verticalNativeCancellation_section_coordinate",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "line": 1
+    }
+  ],
+  "preserved_historical_label_lines": [
+    [
+      9,
+      "/-! SOURCE ONLY. An actual pairingToInverseHom application, on the native"
+    ]
+  ],
+  "exact_byte_reconciliation": "Current source bytes equal the successful compiler receipt source hash; label lines are present in those same bytes. Receipt and log hashes match the pre-gate manifest. All actual printed axiom sets are standard-only; listed endpoints are declared in this exact source.",
+  "jointly_compiled_library": false,
+  "actual_RR_proved": false,
+  "source_edited": false,
+  "scope": "Accepted as this exact module with its actual imported dependencies in the recorded companion-complete view; no all-inventory joint import or final RR claim.",
+  "imports": [
+    "FaltingsRRVerticalNativeInversePairing",
+    "FaltingsRRVerticalLiteralRowFirstApplication",
+    "RequestProject.DRR.Divisor.TwistTensorSectionNormalization",
+    "RequestProject.SerreLambda.SheafTensorFrameCoordinatesCore",
+    "RequestProject.Faltings.Calculus.OriginalVerticalComponentPositiveTwist",
+    "RequestProject.SerreLambda.LineInverseCoherence",
+    "Lean.Util.CollectAxioms"
+  ],
+  "fresh_unchanged_source_recheck": {
+    "date_utc": "2026-10-21",
+    "whole_source_exit_code": 0,
+    "elapsed_seconds": 9.42865094699664,
+    "receipt_sha256": "43a45c1872902429613a8d24d98aafecaaaeeb1e98daf63686e9c8239005a465",
+    "job_sha256": "5f3b7db7182c71f7120ed5c37f34975ee04938e082448e4f5f9103c7c35a5ae4",
+    "compiler_log_sha256": "18842642bcb83936f475efacf1c4a1d125c32d8cabb994bc7975ee014ac3e321",
+    "standard_only_printed_audits": true,
+    "source_bytes_unchanged": true,
+    "historical_headers_preserved": true,
+    "no_artifact_emitted": true,
+    "direct_imports": [
+      {
+        "module": "FaltingsRRVerticalNativeInversePairing",
+        "sha256": "3617949bf22e6618458119c0102f3b74b973dd46b54af9c3f6f6affdc4ccf034",
+        "companions": []
+      },
+      {
+        "module": "FaltingsRRVerticalLiteralRowFirstApplication",
+        "sha256": "f3af74702f596f3195b25fabc85588336b3bdd5b7348f2ddcfd75696085a04fe",
+        "companions": []
+      },
+      {
+        "module": "RequestProject.DRR.Divisor.TwistTensorSectionNormalization",
+        "sha256": "3f6de848be96ce2ad6fd69c3db1936decee3bcdd26b68ce3b2b7ecbfa9642473",
+        "companions": []
+      },
+      {
+        "module": "RequestProject.SerreLambda.SheafTensorFrameCoordinatesCore",
+        "sha256": "f47c0fea0cc72eb91a59edaf021a8fcad851648126282411cd897c6bb6255e9f",
+        "companions": [
+          {
+            "sha256": "88748b5f7daa2431dc611b9f04462bbd6ce78075b077fa3cd4c136e68e3b16c2"
+          },
+          {
+            "sha256": "6dcaa869f662c3c80850890e2bce5589a363449a1946b23f4a4a6d0837a6fa8a"
+          }
+        ]
+      },
+      {
+        "module": "RequestProject.Faltings.Calculus.OriginalVerticalComponentPositiveTwist",
+        "sha256": "48eeb674922c3d72bad6f5ee487d6f0b9b25b2220fa08224831a6b9606ce7087",
+        "companions": [
+          {
+            "sha256": "e68b14e2916d883ac5e6f9a9697c62abf8038c99bee79e536871690ab74da094"
+          },
+          {
+            "sha256": "0ecebdc6091078afde3a2ed672dc132c3d0b7a54e9458b673cfc9b0372622dab"
+          }
+        ]
+      },
+      {
+        "module": "RequestProject.SerreLambda.LineInverseCoherence",
+        "sha256": "ad4fcd433593511a2d52a5cda2c0f18a51a108767e3a866244298a85320368b1",
+        "companions": [
+          {
+            "sha256": "5f86d248b4fb40ff16c8b242a7b694415144bea17a275ee75e6c15b4c9f0c071"
+          },
+          {
+            "sha256": "e502f8d06385e977f089105a8f3b1f2b0bf9558c42f46746458fdb64a0a26b3f"
+          }
+        ]
+      },
+      {
+        "module": "Lean.Util.CollectAxioms",
+        "sha256": "374c4c841b1aa75cd12438d762ef80d4453b4980c4dc641ef2fbd89a36a3c145",
+        "companions": [
+          {
+            "sha256": "677b218b306627397d02c95e8fe2bdba5bb275884af381fb5ba404fe857d5f32"
+          },
+          {
+            "sha256": "fe46740329d16ca15de50ef93e9cbdf546d04aa892da5cec607c3492288f3661"
+          }
+        ]
+      }
+    ]
+  }
+}

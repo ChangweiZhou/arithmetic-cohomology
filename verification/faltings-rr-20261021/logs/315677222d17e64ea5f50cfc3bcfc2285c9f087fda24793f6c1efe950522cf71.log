@@ -1,0 +1,20 @@
+NATIVE_RECEIVER: literal equality-transport inclusion passed
+NATIVE_RECEIVER: exact statement elaborated
+NATIVE_RECEIVER: three fully typed existing identities elaborated
+FaltingsRRVerticalIdealInclusionReceiver.lean:30:2: warning: 'run_tac
+  do
+    let h ← IO.getStderr
+    h.putStrLn "NATIVE_RECEIVER: exact statement elaborated"
+    h.flush' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+FaltingsRRVerticalIdealInclusionReceiver.lean:41:2: warning: 'run_tac
+  do
+    let h ← IO.getStderr
+    h.putStrLn "NATIVE_RECEIVER: three fully typed existing identities elaborated"
+    h.flush' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+ArithCoh.Faltings.RiemannRochConstruction.verticalOriginalIdealKernelIso_inclusion: [propext,
+ Quot.sound,
+ Classical.choice]

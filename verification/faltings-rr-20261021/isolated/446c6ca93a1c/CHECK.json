@@ -1,0 +1,172 @@
+{
+  "module": "RequestProject.DRR.Divisor.PositiveTwistCommonFramesCore",
+  "source_sha256": "446c6ca93a1c402697aa49407d93536a66a36b7da9dff3cc5c9f321fce21930c",
+  "publication_path": "verification/faltings-rr-20261021/isolated/446c6ca93a1c/RequestProject/DRR/Divisor/PositiveTwistCommonFramesCore.lean",
+  "source_bytes": 2820,
+  "source_bytes_reverified": true,
+  "unchanged_original_label_lines": [
+    [
+      3,
+      "/- Private bounded import/prefix compatibility cut of exact revision 868295142f2171d99ca747acc42b32e15d655e9b. Existing declaration bodies are unchanged. SOURCE ONLY until a source-bound receipt records acceptance. -/"
+    ]
+  ],
+  "whole_file_success": {
+    "exit_code": 0,
+    "source_hash_key_in_receipt": "source_sha256",
+    "receipt_job_pointer": "/",
+    "original_receipt_sha256": "4a578184b8cc6193d5a3ea298813311230469d3aa253258d88c9f97ed7417d87",
+    "original_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "portable_log": "verification/faltings-rr-20261021/isolated/446c6ca93a1c/compiler.log",
+    "portable_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "compiler_source_argument": "RequestProject/DRR/Divisor/PositiveTwistCommonFramesCore.lean"
+  },
+  "audit_status": "COMPLETE_WHOLE_SOURCE_EXIT_ZERO_NO_NAMED_PRINTED_OR_EMBEDDED_REJECTING_AXIOM_AUDIT",
+  "printed_axiom_audits": [],
+  "own_source_endpoint_audit_count": 0,
+  "provenance_notes": [
+    "Whole-source compilation is verified, but no dedicated printed endpoint axiom audit is claimed. Definitions or unchanged donor cuts are not reclassified as unfinished candidates."
+  ],
+  "scope": "Accepted as this exact module with its actual imported dependencies in the recorded companion-complete view; no all-inventory joint import or final RR claim.",
+  "limited_conclusion": null,
+  "composition_status": "isolated_exact_checked_source_not_integrated",
+  "isolation_reason": "Checked compatibility/declaration-prefix owner differs from the existing branch module.",
+  "imports": [
+    "RequestProject.DRR.Divisor.AffineCommonFramesCore",
+    "RequestProject.DRR.Divisor.PositiveTwistCocycleCore",
+    "RequestProject.RelativeCanonical.TensorLocalFramesCore"
+  ],
+  "joint_final_RR_checked": false,
+  "source_path": "verification/faltings-rr-20261021/isolated/446c6ca93a1c/RequestProject/DRR/Divisor/PositiveTwistCommonFramesCore.lean",
+  "historical_CHECK_sha256": "3ca6d9272a10fa4b61e55c878f23c5739adf94446ba865324200525f38effe53",
+  "historical_CHECK_path": "verification/faltings-rr-20261021/isolated/446c6ca93a1c/historical-CHECK.json",
+  "fresh_unchanged_source_recheck": {
+    "whole_source_exit_code": 0,
+    "elapsed_seconds": 2.6518121610279195,
+    "receipt_sha256": "95f096b8915f2b7c69e1a950a81954e5b17afaf1f098c6dc8f38c53e2206a895",
+    "job_sha256": "f27d5eb441d53a1e7d4f37b8e092e8ca97a22ce2ca71b66ed309b179249f9afb",
+    "runner_sha256": "988dc047fa7322102ba62851182e855ec2f8833866701dee33585139e73b34e7",
+    "compiler_log_path": "verification/faltings-rr-20261021/isolated/446c6ca93a1c/fresh-compiler.log",
+    "compiler_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "source_bytes_unchanged": true,
+    "historical_headers_preserved": true,
+    "no_artifact_emitted": true,
+    "dedicated_named_printed_axiom_audit": false,
+    "embedded_rejecting_axiom_audit": false,
+    "transitive_axiom_certification": false,
+    "compiler_success_is_not_an_axiom_audit": true,
+    "central_wrapper_accepted_field": false,
+    "wrapper_note": "The wrapper may mark accepted:false solely because it requires a printed audit. This record relies on the separately recorded actual Lean exit0 and never relabels it as an axiom-audit pass.",
+    "command": [
+      "/usr/bin/timeout",
+      "--foreground",
+      "--kill-after=1",
+      "45",
+      "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+      "-j1",
+      "-M6500",
+      "-DmaxHeartbeats=200000",
+      "-DsynthInstance.maxHeartbeats=20000",
+      "-DmaxErrors=5",
+      "RequestProject/DRR/Divisor/PositiveTwistCommonFramesCore.lean"
+    ],
+    "cwd": "<checked-workspace>/rr-actual-construction01/vertical-index/ephemeral-check01/source",
+    "environment_sha256": "e30431e1ee0f6945c743b7ef0b0d9b4a7955a1ba7cbb402151a41fabb047d525",
+    "context_provenance": {
+      "runner": "<checked-workspace>/rr-actual-construction01/vertical-index/ephemeral-check01/run_one.py",
+      "runner_sha256": "eb25de6c9c23ed696bd7d79a2716721c2166d6055e2f6d3eab56dc4e0e58ca1e",
+      "environment_file": "<checked-workspace>/rr-actual-construction01/vertical-index/ephemeral-check01/compile-environment.json",
+      "environment_file_sha256": "b66cd46217907dd6196b6a86b5cf190cd43810bbf210346e2c69ebf0e53a6c6d",
+      "binding_file": "<checked-workspace>/rr-actual-construction01/vertical-index/ephemeral-check01/OVERLAY_BINDING.json",
+      "binding_sha256": "e3ec6567ebe469a74edb2d6d11956bcdc22cc64e07dbf0c496973c44b433ad25",
+      "explanation": "Exact original run_one environment input; no overlay builder or runner is invoked. Current direct owners verified below."
+    },
+    "direct_imports": [
+      {
+        "module": "RequestProject.DRR.Divisor.AffineCommonFramesCore",
+        "resolved_owner": "<temporary-check>/faltings-vertical-row-cut-20261021/build/RequestProject/DRR/Divisor/AffineCommonFramesCore.olean",
+        "sha256": "dae1c852f736d093bee74fb4ad03af9abc9ac34e5badbbcf36bb061cad021f24",
+        "owner_evidence": {
+          "kind": "source_receipt_output",
+          "receipt_sha256": "b8c8adc77be7e4f5a313826b9e70bb30c7189bce347acd63774b781b07db6658"
+        },
+        "companions": [
+          {
+            "path": "<temporary-check>/faltings-vertical-row-cut-20261021/build/RequestProject/DRR/Divisor/AffineCommonFramesCore.olean.private",
+            "resolved_owner": "<temporary-check>/faltings-vertical-row-cut-20261021/build/RequestProject/DRR/Divisor/AffineCommonFramesCore.olean.private",
+            "sha256": "f18772d873e46bd1fa389e2376c05c544312ef6fe5238ad5ba8a61da45305a9e"
+          },
+          {
+            "path": "<temporary-check>/faltings-vertical-row-cut-20261021/build/RequestProject/DRR/Divisor/AffineCommonFramesCore.olean.server",
+            "resolved_owner": "<temporary-check>/faltings-vertical-row-cut-20261021/build/RequestProject/DRR/Divisor/AffineCommonFramesCore.olean.server",
+            "sha256": "1c214061553fc741a4f669cc8fca27351d42ff1bda2a1057adfc0785a5fbd0ef"
+          }
+        ],
+        "path": "<temporary-check>/faltings-vertical-row-cut-20261021/build/RequestProject/DRR/Divisor/AffineCommonFramesCore.olean"
+      },
+      {
+        "module": "RequestProject.DRR.Divisor.PositiveTwistCocycleCore",
+        "resolved_owner": "<temporary-check>/faltings-vertical-row-cut-20261021/build/RequestProject/DRR/Divisor/PositiveTwistCocycleCore.olean",
+        "sha256": "741898f7879f40f2e21fd6ce547f7d3253c5dc18a13a13015c3f93c1e33c407e",
+        "owner_evidence": {
+          "kind": "hash_gated_owner_manifest",
+          "manifest": "<temporary-check>/faltings-actual-degree-cut-20261021/horizontal-green-norm-first-manifest.json",
+          "manifest_sha256": "4b8c2c8312b2a052f483218f335d0d9f84fa2cd3e7c361650d1dc30b78bb82ea"
+        },
+        "companions": [
+          {
+            "path": "<temporary-check>/faltings-vertical-row-cut-20261021/build/RequestProject/DRR/Divisor/PositiveTwistCocycleCore.olean.private",
+            "resolved_owner": "<temporary-check>/faltings-vertical-row-cut-20261021/build/RequestProject/DRR/Divisor/PositiveTwistCocycleCore.olean.private",
+            "sha256": "ffc1fad1932fd545a3dcce4227bb7ec70d7b2411244972d6547ba8655c484e19"
+          },
+          {
+            "path": "<temporary-check>/faltings-vertical-row-cut-20261021/build/RequestProject/DRR/Divisor/PositiveTwistCocycleCore.olean.server",
+            "resolved_owner": "<temporary-check>/faltings-vertical-row-cut-20261021/build/RequestProject/DRR/Divisor/PositiveTwistCocycleCore.olean.server",
+            "sha256": "f42399954462e35a64b6f8749a49d33174373f2155aae348f745217808c4f0bf"
+          }
+        ],
+        "path": "<temporary-check>/faltings-vertical-row-cut-20261021/build/RequestProject/DRR/Divisor/PositiveTwistCocycleCore.olean"
+      },
+      {
+        "module": "RequestProject.RelativeCanonical.TensorLocalFramesCore",
+        "resolved_owner": "<checked-workspace>/normal-factor/build/RequestProject/RelativeCanonical/TensorLocalFramesCore.olean",
+        "sha256": "2297ffb36862a97896f610a49b6f89430f8f9bf6f595cf3b6604d0951f844977",
+        "owner_evidence": {
+          "kind": "hash_gated_owner_manifest",
+          "manifest": "<temporary-check>/faltings-actual-degree-cut-20261021/horizontal-green-norm-first-manifest.json",
+          "manifest_sha256": "4b8c2c8312b2a052f483218f335d0d9f84fa2cd3e7c361650d1dc30b78bb82ea"
+        },
+        "companions": [
+          {
+            "path": "<temporary-check>/faltings-vertical-row-cut-20261021/build/RequestProject/RelativeCanonical/TensorLocalFramesCore.olean.private",
+            "resolved_owner": "<checked-workspace>/normal-factor/build/RequestProject/RelativeCanonical/TensorLocalFramesCore.olean.private",
+            "sha256": "c5159e3964ad0bb30055a55bd95c959e10a16772e423e7dfc14decdf40f686f7"
+          },
+          {
+            "path": "<temporary-check>/faltings-vertical-row-cut-20261021/build/RequestProject/RelativeCanonical/TensorLocalFramesCore.olean.server",
+            "resolved_owner": "<checked-workspace>/normal-factor/build/RequestProject/RelativeCanonical/TensorLocalFramesCore.olean.server",
+            "sha256": "ea2f57a898a18cf5181562ca4de919d429078a93e7c2a2b554ba008d27e7aa60"
+          }
+        ],
+        "path": "<temporary-check>/faltings-vertical-row-cut-20261021/build/RequestProject/RelativeCanonical/TensorLocalFramesCore.olean"
+      }
+    ]
+  },
+  "exact_source_completion_scan": {
+    "report_sha256": "31c179f8e363c44cceddff14faf61ac76ab478e0c16c448d0f5afa7e5f02d17f",
+    "structural_classification": "includes_proved_theorems",
+    "provenance_classification": "recorded_unchanged_accepted_dependency_prefix",
+    "declaration_counts": {
+      "abbrev": 2,
+      "def": 5,
+      "lemma": 2
+    },
+    "direct_source_findings": [],
+    "embedded_rejecting_axiom_check": {
+      "present": false,
+      "exact_source_findings": [],
+      "explanation": "No collectAxioms/getAxioms/axiom assertion call or # audit command occurs in this exact file. No rejecting check is inferred from imports, names, successful compilation, or source comments."
+    },
+    "scope": "Direct source syntax/provenance only. Does not certify imported axioms or prove a joint RR endpoint."
+  },
+  "publication_claim": "Exact individually checked complete source, with stale headers retained. No transitive-axiom or jointly compiled RR certification."
+}

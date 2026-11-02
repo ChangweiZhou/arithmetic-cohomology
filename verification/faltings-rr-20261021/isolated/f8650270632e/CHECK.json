@@ -1,0 +1,213 @@
+{
+  "module": "RequestProject.SerreLambda.FullCechAtlasComparison",
+  "source_sha256": "f8650270632e7defcf5e95e4240f6b35428d6a6825232bfe141cac38c434a60a",
+  "publication_path": "verification/faltings-rr-20261021/isolated/f8650270632e/RequestProject/SerreLambda/FullCechAtlasComparison.lean",
+  "source_bytes": 3016,
+  "source_bytes_reverified": true,
+  "unchanged_original_label_lines": [
+    [
+      7,
+      "/- Private exact existing-source prefix. Only import/public-module compatibility headers differ; declaration bodies unchanged. Uncompiled pending receipt. -/"
+    ]
+  ],
+  "whole_file_success": {
+    "exit_code": 0,
+    "source_hash_key_in_receipt": "source_sha256",
+    "receipt_job_pointer": "/",
+    "original_receipt_sha256": "172b543ecabfff82e85a8867995c5d1f51128ac7501b893e2d8eaa19cfe077d1",
+    "original_log_sha256": "47a375f1dafc297f39f7cf0262b6cfeb212158af1f3562a885aa5e8f36afaa93",
+    "portable_log": "verification/faltings-rr-20261021/isolated/f8650270632e/compiler.log",
+    "portable_log_sha256": "47a375f1dafc297f39f7cf0262b6cfeb212158af1f3562a885aa5e8f36afaa93",
+    "compiler_source_argument": "RequestProject/SerreLambda/FullCechAtlasComparison.lean"
+  },
+  "audit_status": "COMPLETE_WHOLE_SOURCE_EXIT_ZERO_NO_NAMED_PRINTED_OR_EMBEDDED_REJECTING_AXIOM_AUDIT",
+  "printed_axiom_audits": [],
+  "own_source_endpoint_audit_count": 0,
+  "provenance_notes": [
+    "Whole-source compilation is verified, but no dedicated printed endpoint axiom audit is claimed. Definitions or unchanged donor cuts are not reclassified as unfinished candidates."
+  ],
+  "scope": "Accepted as this exact module with its actual imported dependencies in the recorded companion-complete view; no all-inventory joint import or final RR claim.",
+  "limited_conclusion": null,
+  "composition_status": "isolated_exact_checked_source_not_integrated",
+  "isolation_reason": "Checked compatibility/declaration-prefix owner differs from the existing branch module.",
+  "imports": [
+    "FaltingsRRCechCohomologyCompatibility",
+    "RequestProject.ClosedImmersion.FiniteLineBundleAtlasCore",
+    "RequestProject.PNCohomology.AffineDerivedAcyclicCore",
+    "RequestProject.ClosedImmersion.AffineLocalization",
+    "RequestProject.ProjectiveFiniteness.ArithmeticCurve"
+  ],
+  "joint_final_RR_checked": false,
+  "source_path": "verification/faltings-rr-20261021/isolated/f8650270632e/RequestProject/SerreLambda/FullCechAtlasComparison.lean",
+  "historical_CHECK_sha256": "5e189524dfa645c4209c569727f340f4980fe14c55b01812ef9891a5aee0a5b4",
+  "historical_CHECK_path": "verification/faltings-rr-20261021/isolated/f8650270632e/historical-CHECK.json",
+  "fresh_unchanged_source_recheck": {
+    "whole_source_exit_code": 0,
+    "elapsed_seconds": 4.642725267040078,
+    "receipt_sha256": "cd81389324933b343a0a98e929a722736e85bda15130a3cb3b57cdd08242c82b",
+    "job_sha256": "df9446840801356619ba66908281166fa87de6f792e4d2aae68ec9226cca5291",
+    "runner_sha256": "988dc047fa7322102ba62851182e855ec2f8833866701dee33585139e73b34e7",
+    "compiler_log_path": "verification/faltings-rr-20261021/isolated/f8650270632e/fresh-compiler.log",
+    "compiler_log_sha256": "47a375f1dafc297f39f7cf0262b6cfeb212158af1f3562a885aa5e8f36afaa93",
+    "source_bytes_unchanged": true,
+    "historical_headers_preserved": true,
+    "no_artifact_emitted": true,
+    "dedicated_named_printed_axiom_audit": false,
+    "embedded_rejecting_axiom_audit": false,
+    "transitive_axiom_certification": false,
+    "compiler_success_is_not_an_axiom_audit": true,
+    "central_wrapper_accepted_field": false,
+    "wrapper_note": "The wrapper may mark accepted:false solely because it requires a printed audit. This record relies on the separately recorded actual Lean exit0 and never relabels it as an axiom-audit pass.",
+    "command": [
+      "/usr/bin/timeout",
+      "--foreground",
+      "--kill-after=1",
+      "45",
+      "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+      "-j1",
+      "-M6500",
+      "-DmaxHeartbeats=200000",
+      "-DsynthInstance.maxHeartbeats=20000",
+      "-DmaxErrors=5",
+      "RequestProject/SerreLambda/FullCechAtlasComparison.lean"
+    ],
+    "cwd": "<checked-workspace>/rr-actual-construction01/vertical-index/ephemeral-check01/source",
+    "environment_sha256": "e30431e1ee0f6945c743b7ef0b0d9b4a7955a1ba7cbb402151a41fabb047d525",
+    "context_provenance": {
+      "kind": "NEW_CURRENT_OWNER_CONTEXT",
+      "environment_file": "<checked-workspace>/rr-actual-construction01/vertical-index/ephemeral-check01/compile-environment.json",
+      "environment_file_sha256": "b66cd46217907dd6196b6a86b5cf190cd43810bbf210346e2c69ebf0e53a6c6d",
+      "existing_original_runner": "<checked-workspace>/rr-actual-construction01/vertical-index/ephemeral-check01/run_one.py",
+      "existing_original_runner_sha256": "eb25de6c9c23ed696bd7d79a2716721c2166d6055e2f6d3eab56dc4e0e58ca1e",
+      "historical_owner_hashes_recovered": false,
+      "basis": "Unchanged existing environment file. Current selected direct owners are freshly pinned below. Missing historical owner hashes are not filled by inference."
+    },
+    "direct_imports": [
+      {
+        "module": "FaltingsRRCechCohomologyCompatibility",
+        "path": "<temporary-check>/faltings-vertical-row-cut-20261021/build/FaltingsRRCechCohomologyCompatibility.olean",
+        "resolved_owner": "<checked-workspace>/rr-actual-construction01/basechange-donors/compat-build/FaltingsRRCechCohomologyCompatibility.olean",
+        "sha256": "b86590acc99e41a993611553639648dd5cb8a841c34ade7fb27fb3aee1c61e12",
+        "companions": [
+          {
+            "path": "<temporary-check>/faltings-vertical-row-cut-20261021/build/FaltingsRRCechCohomologyCompatibility.olean.private",
+            "resolved_owner": "<checked-workspace>/rr-actual-construction01/basechange-donors/compat-build/FaltingsRRCechCohomologyCompatibility.olean.private",
+            "sha256": "c3d7a19548379c5493c03299f7d2fa8d976cf37e070d22d5880b5f7c5be2cec8"
+          },
+          {
+            "path": "<temporary-check>/faltings-vertical-row-cut-20261021/build/FaltingsRRCechCohomologyCompatibility.olean.server",
+            "resolved_owner": "<checked-workspace>/rr-actual-construction01/basechange-donors/compat-build/FaltingsRRCechCohomologyCompatibility.olean.server",
+            "sha256": "fe7b847cffd44c390dd5e4eb60f6c466da95e082625abe1fa5116b3112f9b4cb"
+          }
+        ],
+        "owner_evidence": {
+          "kind": "CURRENT_EXISTING_OWNER_PIN_ONLY",
+          "historical_success_in_this_exact_context_claimed": false,
+          "historical_hash_missing": true,
+          "prior_missing_hash_classification": "no_preserved_accepted_owner_hash"
+        }
+      },
+      {
+        "module": "RequestProject.ClosedImmersion.FiniteLineBundleAtlasCore",
+        "path": "<temporary-check>/faltings-vertical-row-cut-20261021/build/RequestProject/ClosedImmersion/FiniteLineBundleAtlasCore.olean",
+        "resolved_owner": "<checked-workspace>/theta-abel-local/build/RequestProject/ClosedImmersion/FiniteLineBundleAtlasCore.olean",
+        "sha256": "506e4226584e5e76343b3aab5d996e76ce1377641d6ef512d23c0d281d940e31",
+        "companions": [
+          {
+            "path": "<temporary-check>/faltings-vertical-row-cut-20261021/build/RequestProject/ClosedImmersion/FiniteLineBundleAtlasCore.olean.private",
+            "resolved_owner": "<checked-workspace>/theta-abel-local/build/RequestProject/ClosedImmersion/FiniteLineBundleAtlasCore.olean.private",
+            "sha256": "e07fee9428266d3dcaf194695575838dc5232edc1e088c61070149d32d4fc457"
+          },
+          {
+            "path": "<temporary-check>/faltings-vertical-row-cut-20261021/build/RequestProject/ClosedImmersion/FiniteLineBundleAtlasCore.olean.server",
+            "resolved_owner": "<checked-workspace>/theta-abel-local/build/RequestProject/ClosedImmersion/FiniteLineBundleAtlasCore.olean.server",
+            "sha256": "14d644b7097056cb9e60c218005e9a325e060e8dbb875325024e438f7537d386"
+          }
+        ],
+        "owner_evidence": {
+          "kind": "CURRENT_EXISTING_OWNER_PIN_ONLY",
+          "historical_success_in_this_exact_context_claimed": false,
+          "historical_hash_missing": false,
+          "prior_missing_hash_classification": null
+        }
+      },
+      {
+        "module": "RequestProject.PNCohomology.AffineDerivedAcyclicCore",
+        "path": "<temporary-check>/faltings-vertical-row-cut-20261021/build/RequestProject/PNCohomology/AffineDerivedAcyclicCore.olean",
+        "resolved_owner": "<checked-workspace>/theta-abel-local/build/RequestProject/PNCohomology/AffineDerivedAcyclicCore.olean",
+        "sha256": "60835ec052e578d6eb6f1935747ab5ca5134eebf13da7f0208897e68643c7535",
+        "companions": [
+          {
+            "path": "<temporary-check>/faltings-vertical-row-cut-20261021/build/RequestProject/PNCohomology/AffineDerivedAcyclicCore.olean.private",
+            "resolved_owner": "<checked-workspace>/theta-abel-local/build/RequestProject/PNCohomology/AffineDerivedAcyclicCore.olean.private",
+            "sha256": "ed6ce5fb414b1918d840cb6992e79496dab4a770142e2b4351afa168fb13f733"
+          },
+          {
+            "path": "<temporary-check>/faltings-vertical-row-cut-20261021/build/RequestProject/PNCohomology/AffineDerivedAcyclicCore.olean.server",
+            "resolved_owner": "<checked-workspace>/theta-abel-local/build/RequestProject/PNCohomology/AffineDerivedAcyclicCore.olean.server",
+            "sha256": "92c0188514c0de62aadb0877c6c817e3fbb675f4eed00d53b012dacf75ea735c"
+          }
+        ],
+        "owner_evidence": {
+          "kind": "CURRENT_EXISTING_OWNER_PIN_ONLY",
+          "historical_success_in_this_exact_context_claimed": false,
+          "historical_hash_missing": true,
+          "prior_missing_hash_classification": "no_preserved_accepted_owner_hash"
+        }
+      },
+      {
+        "module": "RequestProject.ClosedImmersion.AffineLocalization",
+        "path": "<temporary-check>/faltings-vertical-row-cut-20261021/build/RequestProject/ClosedImmersion/AffineLocalization.olean",
+        "resolved_owner": "<checked-workspace>/repair-variant/build/RequestProject/ClosedImmersion/AffineLocalization.olean",
+        "sha256": "a838bfc55dad0883cc74b8bbd993bb713ed7ffd5db89b309e5e43d86fe3978b7",
+        "companions": [
+          {
+            "path": "<temporary-check>/faltings-vertical-row-cut-20261021/build/RequestProject/ClosedImmersion/AffineLocalization.olean.private",
+            "resolved_owner": "<checked-workspace>/repair-variant/build/RequestProject/ClosedImmersion/AffineLocalization.olean.private",
+            "sha256": "0b31fe897dd645180b3f7385096fc5941518a4d84d6c32b7d5ff55551446781c"
+          },
+          {
+            "path": "<temporary-check>/faltings-vertical-row-cut-20261021/build/RequestProject/ClosedImmersion/AffineLocalization.olean.server",
+            "resolved_owner": "<checked-workspace>/repair-variant/build/RequestProject/ClosedImmersion/AffineLocalization.olean.server",
+            "sha256": "f7eeeb1568df5656deb6773978b5d2077c7e4e4236b8ee776d5edd84f6b300b7"
+          }
+        ],
+        "owner_evidence": {
+          "kind": "CURRENT_EXISTING_OWNER_PIN_ONLY",
+          "historical_success_in_this_exact_context_claimed": false,
+          "historical_hash_missing": true,
+          "prior_missing_hash_classification": "no_preserved_accepted_owner_hash"
+        }
+      },
+      {
+        "module": "RequestProject.ProjectiveFiniteness.ArithmeticCurve",
+        "path": "<temporary-check>/faltings-vertical-row-cut-20261021/build/RequestProject/ProjectiveFiniteness/ArithmeticCurve.olean",
+        "resolved_owner": "<checked-workspace>/rr-actual-construction01/geometry-finite-cut/build/RequestProject/ProjectiveFiniteness/ArithmeticCurve.olean",
+        "sha256": "0a48f9e9b79900e21c9be832e1288249649a8b2d862ab00135df8b48a85066e0",
+        "companions": [],
+        "owner_evidence": {
+          "kind": "CURRENT_EXISTING_OWNER_PIN_ONLY",
+          "historical_success_in_this_exact_context_claimed": false,
+          "historical_hash_missing": true,
+          "prior_missing_hash_classification": "no_preserved_accepted_owner_hash"
+        }
+      }
+    ]
+  },
+  "exact_source_completion_scan": {
+    "report_sha256": "31c179f8e363c44cceddff14faf61ac76ab478e0c16c448d0f5afa7e5f02d17f",
+    "structural_classification": "includes_proved_theorems",
+    "provenance_classification": "recorded_unchanged_accepted_dependency_prefix",
+    "declaration_counts": {
+      "theorem": 3
+    },
+    "direct_source_findings": [],
+    "embedded_rejecting_axiom_check": {
+      "present": false,
+      "exact_source_findings": [],
+      "explanation": "No collectAxioms/getAxioms/axiom assertion call or # audit command occurs in this exact file. No rejecting check is inferred from imports, names, successful compilation, or source comments."
+    },
+    "scope": "Direct source syntax/provenance only. Does not certify imported axioms or prove a joint RR endpoint."
+  },
+  "publication_claim": "Exact individually checked complete source, with stale headers retained. No transitive-axiom or jointly compiled RR certification."
+}

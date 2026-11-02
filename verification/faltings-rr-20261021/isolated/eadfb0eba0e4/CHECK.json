@@ -1,0 +1,63 @@
+{
+  "module": "FaltingsOriginalPointNormScaling",
+  "source_path": "verification/faltings-rr-20261021/isolated/eadfb0eba0e4/FaltingsOriginalPointNormScaling.lean",
+  "source_sha256": "eadfb0eba0e42ab4e6bed15ed042754f50997dd114fdde2bcd80c35458c9b100",
+  "whole_file_exit_code": 0,
+  "original_receipt_sha256": "877b4b9fbe34e4110cbe65a46e3a2ed9bd8eb1c26cdea72ed401293f231c6780",
+  "compiler_log_sha256": "aeb6a51784ebe784097e8e01a8df3a8f8bd6afbf713c054d5ec2218f3f552406",
+  "compiler": "Lean4.28.0",
+  "printed_endpoint_audits": [
+    {
+      "declaration": "ArithCoh.Faltings.RiemannRochConstruction.originalPointUpNorm_exp_rescale",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "line": 23
+    },
+    {
+      "declaration": "ArithCoh.Faltings.RiemannRochConstruction.originalPointDownNorm_exp_rescale",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "line": 26
+    },
+    {
+      "declaration": "ArithCoh.Faltings.RiemannRochConstruction.originalPointUpDownNorm_exp_cancel",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "line": 29
+    },
+    {
+      "declaration": "ArithCoh.Faltings.RiemannRochConstruction.originalPointDownUpNorm_exp_cancel",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "line": 32
+    }
+  ],
+  "preserved_historical_label_lines": [
+    [
+      7,
+      "SOURCE ONLY, NOT COMPILED. No norm-family descent or chi increment is assumed."
+    ]
+  ],
+  "exact_byte_reconciliation": "Current source bytes equal the successful compiler receipt source hash; label lines are present in those same bytes. Receipt and log hashes match the pre-gate manifest. All actual printed axiom sets are standard-only; listed endpoints are declared in this exact source.",
+  "jointly_compiled_library": false,
+  "actual_RR_proved": false,
+  "source_edited": false,
+  "scope": "complete isolated source unit, checked against accepted import owners",
+  "imports": [
+    "RequestProject.Archimedean.ComplexPointInsertion.ComplexPointNormTransport",
+    "Mathlib.Analysis.SpecialFunctions.Exponential",
+    "Mathlib.Tactic.Ring"
+  ]
+}

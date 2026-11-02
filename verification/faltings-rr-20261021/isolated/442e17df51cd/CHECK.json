@@ -1,0 +1,141 @@
+{
+  "module": "FaltingsRRActualVerticalGeometricDegree",
+  "source_path": "verification/faltings-rr-20261021/isolated/442e17df51cd/FaltingsRRActualVerticalGeometricDegree.lean",
+  "source_sha256": "442e17df51cdf050708c52df48f74dfd69408789d595741882396894fd3ee3fe",
+  "whole_file_exit_code": 0,
+  "original_receipt_sha256": "beee65ba934adef876fd745d11dd3aed7672dc34745b538f8df34d9604d6f226",
+  "compiler_log_sha256": "2509403fe417dac518c33c829bfddb1a3071cab6c94a034eed88b3c35e188e66",
+  "compiler": "Lean4.28.0",
+  "printed_endpoint_audits": [
+    {
+      "declaration": "_private.FaltingsRRActualVerticalGeometricDegree.0.ArithCoh.Faltings.RiemannRochConstruction.actualRRNativePositiveSectionKernelIso",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "line": 1
+    },
+    {
+      "declaration": "_private.FaltingsRRActualVerticalGeometricDegree.0.ArithCoh.Faltings.RiemannRochConstruction.actualRRNativeEuler_iso",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "line": 4
+    },
+    {
+      "declaration": "_private.FaltingsRRActualVerticalGeometricDegree.0.ArithCoh.Faltings.RiemannRochConstruction.actualRRNativeLineDegree_euler",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "line": 7
+    }
+  ],
+  "preserved_historical_label_lines": [
+    [
+      8,
+      "/- Private source-only actual native-component degree application."
+    ],
+    [
+      42,
+      "/- PRIVATE SOURCE-ONLY literal application on the original native component."
+    ]
+  ],
+  "exact_byte_reconciliation": "Current source bytes equal the successful compiler receipt source hash; label lines are present in those same bytes. Receipt and log hashes match the pre-gate manifest. All actual printed axiom sets are standard-only; listed endpoints are declared in this exact source.",
+  "jointly_compiled_library": false,
+  "actual_RR_proved": false,
+  "source_edited": false,
+  "scope": "Each recorded Lean invocation checks one complete source module, importing its dependencies; no final RR joint compilation claimed.",
+  "imports": [
+    "RequestProject.Faltings.Calculus.OriginalVerticalComponentActualCycleH0Degree",
+    "RequestProject.Faltings.Calculus.OriginalVerticalComponentFiniteZeroSchemes",
+    "RequestProject.TwistGeneration.NativeZeroIdealTensorCore",
+    "RequestProject.TwistGeneration.ModuleChartTensorCore",
+    "RequestProject.DRR.HorizontalIteration.TensorCancellation",
+    "Lean.Elab.Tactic.Omega"
+  ],
+  "fresh_context_scope": "Recorded original isolated import context reused; no joint library build",
+  "fresh_unchanged_source_recheck": {
+    "date_utc": "2026-10-21",
+    "whole_source_exit_code": 0,
+    "elapsed_seconds": 31.050436031015124,
+    "receipt_sha256": "d86aaa78ca090a57cedab21dd68a96dac882f95d3c8990c32148e6d7434e078e",
+    "job_sha256": "edd37bae697abe813be3a4c3216861a94a5e0ba61f17b18afa88719c1561a263",
+    "compiler_log_sha256": "2509403fe417dac518c33c829bfddb1a3071cab6c94a034eed88b3c35e188e66",
+    "standard_only_printed_audits": true,
+    "source_bytes_unchanged": true,
+    "historical_headers_preserved": true,
+    "no_artifact_emitted": true,
+    "direct_imports": [
+      {
+        "module": "RequestProject.Faltings.Calculus.OriginalVerticalComponentActualCycleH0Degree",
+        "sha256": "ae5d0c923e7e5c90901d73d20d322aa1ef529fe29f26782704c100c398ff2ce5",
+        "companions": []
+      },
+      {
+        "module": "RequestProject.Faltings.Calculus.OriginalVerticalComponentFiniteZeroSchemes",
+        "sha256": "f1ece69d7f8556d3ed96c36bc069912b31624d24b48c1ac017e4737555da64f3",
+        "companions": [
+          {
+            "sha256": "a3120e035c196c690db86762e51d9064f179bee23f8b31d9721b74e6014ac330"
+          },
+          {
+            "sha256": "031ce7e2d1a7ae8b538fce3067788c33482209c37d11867dc835946e9fc61122"
+          }
+        ]
+      },
+      {
+        "module": "RequestProject.TwistGeneration.NativeZeroIdealTensorCore",
+        "sha256": "596f8fa0a3c54dbdc046fb1e7cfc243bff9e85ab88017ac7c632489c39f43973",
+        "companions": [
+          {
+            "sha256": "9701526a41e91dfb10468638bb9926028a40ade3a94b248110f9674c1cb4786b"
+          },
+          {
+            "sha256": "b5df2685587e5dac754f6e071404865640a50b180a5426fb1c5a617c9fce3cd6"
+          }
+        ]
+      },
+      {
+        "module": "RequestProject.TwistGeneration.ModuleChartTensorCore",
+        "sha256": "f739b3e5c1e978009ca356d7d8c94b05a7969ae41b044625f1356d0c142418c7",
+        "companions": [
+          {
+            "sha256": "f034519617822a9b6b58eace0a0c9949b6795c02bbe886a6fcc95187c4061d5b"
+          },
+          {
+            "sha256": "dc3eddd51d19221f773f2fb0cc411dcbf5b8c498fdbb6eaede55a7d3a8d91014"
+          }
+        ]
+      },
+      {
+        "module": "RequestProject.DRR.HorizontalIteration.TensorCancellation",
+        "sha256": "c7a19a623f2b46df6b9f502624b483c7779c7a1c14b870bf7f74a948954ef06f",
+        "companions": [
+          {
+            "sha256": "93008b9531a4fc54c9b7110a120ac5dc11ae219ca373e6cbeba93d85894c98dc"
+          },
+          {
+            "sha256": "30ca3a06535cec2d4b4cd2b6e15823513bb572e80e024b699039dcb2a9f583d6"
+          }
+        ]
+      },
+      {
+        "module": "Lean.Elab.Tactic.Omega",
+        "sha256": "43395343a4285781fdc7e838ed07ca3f02d2d96da43c320d5d7acf05951b7a28",
+        "companions": [
+          {
+            "sha256": "42e792724aedc6a949053657882ddf01193832ca26e2b734e4ccfd938944fbcd"
+          },
+          {
+            "sha256": "c6d6dc7d7d34dc8a9bc359e4dcb1d5508ee342a417503398024aff563fbc9acc"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,89 @@
+{
+  "module": "FaltingsPrimeHorizontalSupportAttachment",
+  "source_path": "verification/faltings-rr-20261021/isolated/4ab148138b7c/FaltingsPrimeHorizontalSupportAttachment.lean",
+  "source_sha256": "4ab148138b7c0836696f41d1c7359f22e858ccd3f1ab6552be86559c13251b98",
+  "whole_file_exit_code": 0,
+  "original_receipt_sha256": "b802471f05ca8bcc83620219d4e670f7b85c94993bd1ff3ad93e14e71c1abf14",
+  "compiler_log_sha256": "826177cc7b9cf47150541e5d3656f682c9c40c8390b56ab3c8b3e5c218ca8666",
+  "compiler": "Lean4.28.0",
+  "printed_endpoint_audits": [
+    {
+      "declaration": "ArithCoh.Faltings.RiemannRochConstruction.primeHorizontalActualSupportIso",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "line": 13
+    },
+    {
+      "declaration": "ArithCoh.Faltings.RiemannRochConstruction.primeHorizontalActualSupportIso_first",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "line": 16
+    },
+    {
+      "declaration": "ArithCoh.Faltings.RiemannRochConstruction.primeHorizontalActualSupportIso_map",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "line": 19
+    },
+    {
+      "declaration": "ArithCoh.Faltings.RiemannRochConstruction.primeHorizontalActualSupportIso_inclusion",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "line": 22
+    },
+    {
+      "declaration": "ArithCoh.Faltings.RiemannRochConstruction.primeHorizontalOriginalComplexInclusion_closed",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "line": 25
+    },
+    {
+      "declaration": "ArithCoh.Faltings.RiemannRochConstruction.primeHorizontalOriginalPoint_injective",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "line": 28
+    },
+    {
+      "declaration": "ArithCoh.Faltings.RiemannRochConstruction.primeHorizontalActualSupport_component",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "line": 31
+    }
+  ],
+  "preserved_historical_label_lines": [
+    [
+      7,
+      "SOURCE-ONLY candidate: the ordered kernel/inclusion equality is not asserted. -/"
+    ]
+  ],
+  "exact_byte_reconciliation": "Current source bytes equal the successful compiler receipt source hash; label lines are present in those same bytes. Receipt and log hashes match the pre-gate manifest. All actual printed axiom sets are standard-only; listed endpoints are declared in this exact source.",
+  "jointly_compiled_library": false,
+  "actual_RR_proved": false,
+  "source_edited": false,
+  "scope": "Literal accepted prime E support comparison, actual inclusion normalization and distinct actual points. Not yet ordered kernel. No dependency build",
+  "imports": [
+    "FaltingsPrimeHorizontalOriginalPoints",
+    "FaltingsRROriginalQuotientDefinitions"
+  ]
+}

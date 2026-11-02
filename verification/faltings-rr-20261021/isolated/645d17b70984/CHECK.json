@@ -1,0 +1,136 @@
+{
+  "module": "RequestProject.SerreLambda.FibrePrincipalCover",
+  "source_sha256": "645d17b709843032e1b820004908d0ed34b380cf1790659f68b2d5d0f0a67cc0",
+  "publication_path": "verification/faltings-rr-20261021/isolated/645d17b70984/RequestProject/SerreLambda/FibrePrincipalCover.lean",
+  "source_bytes": 4540,
+  "source_bytes_reverified": true,
+  "unchanged_original_label_lines": [
+    [
+      4,
+      "/- Private exact existing-source prefix. Only import/public-module compatibility headers differ; declaration bodies unchanged. Uncompiled pending receipt. -/"
+    ]
+  ],
+  "whole_file_success": {
+    "exit_code": 0,
+    "source_hash_key_in_receipt": "source_sha256",
+    "receipt_job_pointer": "/",
+    "original_receipt_sha256": "026dd36b4e29d34c0af9ed402d4004cba63bd035d22f45f997ea6b2d9acfea26",
+    "original_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "portable_log": "verification/faltings-rr-20261021/isolated/645d17b70984/compiler.log",
+    "portable_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "compiler_source_argument": "RequestProject/SerreLambda/FibrePrincipalCover.lean"
+  },
+  "audit_status": "COMPLETE_WHOLE_SOURCE_EXIT_ZERO_NO_NAMED_PRINTED_OR_EMBEDDED_REJECTING_AXIOM_AUDIT",
+  "printed_axiom_audits": [],
+  "own_source_endpoint_audit_count": 0,
+  "provenance_notes": [
+    "Whole-source compilation is verified, but no dedicated printed endpoint axiom audit is claimed. Definitions or unchanged donor cuts are not reclassified as unfinished candidates."
+  ],
+  "scope": "Accepted as this exact module with its actual imported dependencies in the recorded companion-complete view; no all-inventory joint import or final RR claim.",
+  "limited_conclusion": null,
+  "composition_status": "isolated_exact_checked_source_not_integrated",
+  "isolation_reason": "Checked compatibility/declaration-prefix owner differs from the existing branch module.",
+  "imports": [
+    "RequestProject.SerreLambda.TwoAffineCurveCover",
+    "RequestProject.BaseLinear.SchemeActionCore"
+  ],
+  "joint_final_RR_checked": false,
+  "source_path": "verification/faltings-rr-20261021/isolated/645d17b70984/RequestProject/SerreLambda/FibrePrincipalCover.lean",
+  "historical_CHECK_sha256": "ed69da671db9600bd6a4de745a025637dacdf9054e1fe3c7a00d14ecb2f6b837",
+  "historical_CHECK_path": "verification/faltings-rr-20261021/isolated/645d17b70984/historical-CHECK.json",
+  "fresh_unchanged_source_recheck": {
+    "whole_source_exit_code": 0,
+    "elapsed_seconds": 2.669211465981789,
+    "receipt_sha256": "a1ee1fedd9b8a4cc0dc9d06b9a2d0fe8af85b2d1bd06437f31d5ab84bb71438f",
+    "job_sha256": "38a92d1b6ff5bdd2bc425a2ec574f728813b2971c17b90a2df660416f11a1436",
+    "runner_sha256": "988dc047fa7322102ba62851182e855ec2f8833866701dee33585139e73b34e7",
+    "compiler_log_path": "verification/faltings-rr-20261021/isolated/645d17b70984/fresh-compiler.log",
+    "compiler_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "source_bytes_unchanged": true,
+    "historical_headers_preserved": true,
+    "no_artifact_emitted": true,
+    "dedicated_named_printed_axiom_audit": false,
+    "embedded_rejecting_axiom_audit": false,
+    "transitive_axiom_certification": false,
+    "compiler_success_is_not_an_axiom_audit": true,
+    "central_wrapper_accepted_field": false,
+    "wrapper_note": "The wrapper may mark accepted:false solely because it requires a printed audit. This record relies on the separately recorded actual Lean exit0 and never relabels it as an axiom-audit pass.",
+    "command": [
+      "/usr/bin/timeout",
+      "--foreground",
+      "--kill-after=1",
+      "45",
+      "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+      "-j1",
+      "-M6500",
+      "-DmaxHeartbeats=200000",
+      "-DsynthInstance.maxHeartbeats=20000",
+      "-DmaxErrors=5",
+      "RequestProject/SerreLambda/FibrePrincipalCover.lean"
+    ],
+    "cwd": "<checked-workspace>/rr-actual-construction01/vertical-index/ephemeral-check01/source",
+    "environment_sha256": "e30431e1ee0f6945c743b7ef0b0d9b4a7955a1ba7cbb402151a41fabb047d525",
+    "context_provenance": {
+      "runner": "<checked-workspace>/rr-actual-construction01/vertical-index/ephemeral-check01/run_one.py",
+      "runner_sha256": "eb25de6c9c23ed696bd7d79a2716721c2166d6055e2f6d3eab56dc4e0e58ca1e",
+      "environment_file": "<checked-workspace>/rr-actual-construction01/vertical-index/ephemeral-check01/compile-environment.json",
+      "environment_file_sha256": "b66cd46217907dd6196b6a86b5cf190cd43810bbf210346e2c69ebf0e53a6c6d",
+      "binding_file": "<checked-workspace>/rr-actual-construction01/vertical-index/ephemeral-check01/OVERLAY_BINDING.json",
+      "binding_sha256": "e3ec6567ebe469a74edb2d6d11956bcdc22cc64e07dbf0c496973c44b433ad25",
+      "explanation": "Exact original run_one environment input; no overlay builder or runner is invoked. Current direct owners verified below."
+    },
+    "direct_imports": [
+      {
+        "module": "RequestProject.SerreLambda.TwoAffineCurveCover",
+        "resolved_owner": "<temporary-check>/faltings-vertical-row-cut-20261021/build/RequestProject/SerreLambda/TwoAffineCurveCover.olean",
+        "sha256": "2c41679e34f22e10e617bc429e41b459f25fc52af03123a98feaa9b8151031fa",
+        "owner_evidence": {
+          "kind": "hash_gated_owner_manifest",
+          "manifest": "<temporary-check>/faltings-actual-degree-cut-20261021/native-degree-final-first-manifest.json",
+          "manifest_sha256": "8471115582c47f1f2dc96447e2f7d15bbde2f2670f56ee912468bf64f21826db"
+        },
+        "companions": [],
+        "path": "<temporary-check>/faltings-vertical-row-cut-20261021/build/RequestProject/SerreLambda/TwoAffineCurveCover.olean"
+      },
+      {
+        "module": "RequestProject.BaseLinear.SchemeActionCore",
+        "resolved_owner": "<checked-workspace>/repair-variant/build/RequestProject/BaseLinear/SchemeActionCore.olean",
+        "sha256": "3503f6b048131283cc549f19fcacb001165e37ff7e499d0c7b68e5a85ba9093d",
+        "owner_evidence": {
+          "kind": "hash_gated_owner_manifest",
+          "manifest": "<temporary-check>/faltings-actual-degree-cut-20261021/native-degree-final-first-manifest.json",
+          "manifest_sha256": "8471115582c47f1f2dc96447e2f7d15bbde2f2670f56ee912468bf64f21826db"
+        },
+        "companions": [
+          {
+            "path": "<temporary-check>/faltings-vertical-row-cut-20261021/build/RequestProject/BaseLinear/SchemeActionCore.olean.private",
+            "resolved_owner": "<checked-workspace>/repair-variant/build/RequestProject/BaseLinear/SchemeActionCore.olean.private",
+            "sha256": "21704d65f1d4fad2bbe7d1ce834b2f946f1c565fb6e2ce9640205bf08cba1b81"
+          },
+          {
+            "path": "<temporary-check>/faltings-vertical-row-cut-20261021/build/RequestProject/BaseLinear/SchemeActionCore.olean.server",
+            "resolved_owner": "<checked-workspace>/repair-variant/build/RequestProject/BaseLinear/SchemeActionCore.olean.server",
+            "sha256": "628c448b7aa00b87d8e2be894668fcc700f7e46ef84630300396a404e8e65d77"
+          }
+        ],
+        "path": "<temporary-check>/faltings-vertical-row-cut-20261021/build/RequestProject/BaseLinear/SchemeActionCore.olean"
+      }
+    ]
+  },
+  "exact_source_completion_scan": {
+    "report_sha256": "31c179f8e363c44cceddff14faf61ac76ab478e0c16c448d0f5afa7e5f02d17f",
+    "structural_classification": "includes_proved_theorems",
+    "provenance_classification": "recorded_unchanged_accepted_dependency_prefix",
+    "declaration_counts": {
+      "theorem": 3
+    },
+    "direct_source_findings": [],
+    "embedded_rejecting_axiom_check": {
+      "present": false,
+      "exact_source_findings": [],
+      "explanation": "No collectAxioms/getAxioms/axiom assertion call or # audit command occurs in this exact file. No rejecting check is inferred from imports, names, successful compilation, or source comments."
+    },
+    "scope": "Direct source syntax/provenance only. Does not certify imported axioms or prove a joint RR endpoint."
+  },
+  "publication_claim": "Exact individually checked complete source, with stale headers retained. No transitive-axiom or jointly compiled RR certification."
+}

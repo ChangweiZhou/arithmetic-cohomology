@@ -1,0 +1,44 @@
+{
+  "module": "FaltingsOriginalMiddleConcatVolume",
+  "source_path": "verification/faltings-rr-20261021/isolated/204c22f08576/FaltingsOriginalMiddleConcatVolume.lean",
+  "source_sha256": "204c22f08576dad237ce8a91e73a0145a07467415750a3bd33b0acb673c7ce43",
+  "whole_file_exit_code": 0,
+  "original_receipt_sha256": "24c4a826d8365e7aa66f3f89e0684769fb4b03ad6ac78f337c13849a673f4c84",
+  "compiler_log_sha256": "6835c4d520b70be15dfc73343d19759764c4dfb90c554b72e504f980d7dc48c6",
+  "compiler": "Lean4.28.0",
+  "printed_endpoint_audits": [
+    {
+      "declaration": "ArithCoh.Faltings.RiemannRochConstruction.originalMiddleMixedConcat_bijective",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "line": 1
+    },
+    {
+      "declaration": "ArithCoh.Faltings.RiemannRochConstruction.originalMiddleMixedConcat_volumePreserving",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "line": 4
+    }
+  ],
+  "preserved_historical_label_lines": [
+    [
+      4,
+      "/-! SOURCE CANDIDATE: volume preservation of the literal original middle-row"
+    ]
+  ],
+  "exact_byte_reconciliation": "Current source bytes equal the successful compiler receipt source hash; label lines are present in those same bytes. Receipt and log hashes match the pre-gate manifest. All actual printed axiom sets are standard-only; listed endpoints are declared in this exact source.",
+  "jointly_compiled_library": false,
+  "actual_RR_proved": false,
+  "source_edited": false,
+  "scope": "Literal original middle concat volume-preservation and bijectivity; actual Q instances, no norm premise, no dependency build",
+  "imports": [
+    "RequestProject.Faltings.OriginalInsertionMiddleMixedImage",
+    "Mathlib.MeasureTheory.Constructions.Pi"
+  ]
+}

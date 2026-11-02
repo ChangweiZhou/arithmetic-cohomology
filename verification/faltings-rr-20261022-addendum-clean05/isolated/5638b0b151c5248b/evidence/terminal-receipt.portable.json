@@ -1,0 +1,76 @@
+{
+  "module": "FaltingsRRActualIntersection",
+  "source": "<temporary-check>/faltings-actualintersection-proof-application01-20261022/source/FaltingsRRActualIntersection.lean",
+  "source_sha256": "5638b0b151c5248b536f24201b934ac61a2878a46a447ca94b4f560fe6b418cd",
+  "source_root": "<temporary-check>/faltings-actualintersection-proof-application01-20261022/source",
+  "environment": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/environment.json",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRActualIntersection.olean",
+  "imports": [
+    {
+      "module": "FaltingsRRActualRestrictionGreenFrame",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRActualRestrictionGreenFrame.olean",
+      "sha256": "ca6395eb528d68f246d84dc8d2058d8c3f2d4973e9d41fa6f2ef89f4f7111046"
+    },
+    {
+      "module": "FaltingsRRActualVerticalSelfRestrictionDegree",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRActualVerticalSelfRestrictionDegree.olean",
+      "sha256": "3a4bd1c44240a7147929d05a16275a39b2920c8dafbbedf0d851404323fcd842"
+    },
+    {
+      "module": "FaltingsRRActualDistinctPrimeMeeting",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRActualDistinctPrimeMeeting.olean",
+      "sha256": "cb3ab581c9f5727f0ea13280bc95685e98276e97e3ca8a1defe93addb0c93332"
+    },
+    {
+      "module": "FaltingsActualNativeSignedEuler",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsActualNativeSignedEuler.olean",
+      "sha256": "f8373e013005f2e36c8d577bbe7e2db998afbb7b5165497182610ac2969c5e47"
+    },
+    {
+      "module": "RequestProject.Faltings.Calculus.ArakelovFiniteKernelInfinityGluing",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/Faltings/Calculus/ArakelovFiniteKernelInfinityGluing.olean",
+      "sha256": "ef2f624ad104f861a37e7fec280aee20db15046a6237a4adb1906b69b1e85207"
+    },
+    {
+      "module": "FaltingsRRActualIntersectionDonorPrefix",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRActualIntersectionDonorPrefix.olean",
+      "sha256": "3f0608a24c0fbac87da4a1b957816a305a57a174c38f6e4c873ded1375d28771"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreGreenReciprocity",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/Archimedean/ComplexFibreGreenReciprocity.olean",
+      "sha256": "a882e820fe5e7b76dfac6f0a6093ae161db2ecb70ef65f706c60d22f04daec23"
+    }
+  ],
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualFaltingsRiemannRoch",
+  "reason": "Exact necessary final endpoint consumer. Original geometric intersection constructor with exact donor owner import, no arbitrary self value.",
+  "command": [
+    "/usr/bin/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M6500",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=1",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRActualIntersection.olean",
+    "FaltingsRRActualIntersection.lean"
+  ],
+  "status": "ACCEPTED_SOURCE",
+  "started_utc": "2026-10-22T16:28:20.464934+00:00",
+  "environment_sha256": "e6ff1b8dafd6a50ad3d5e730f853f2a9055bb183aeafa5f8d4b2951a44435b54",
+  "exit_code": 0,
+  "elapsed_seconds": 7.552,
+  "finished_utc": "2026-10-22T16:28:28.016955+00:00",
+  "log_sha256": "c57b8998e680c830f29abeb480aaa742338c8b09cb514d5c0bd1cd0fcf565337",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRActualIntersection.olean",
+      "sha256": "ca51201b34c7b4226a9ce2fb19c0b8781a54f28a5f5a0918c73b6384485f5767",
+      "bytes": 559416
+    }
+  ]
+}

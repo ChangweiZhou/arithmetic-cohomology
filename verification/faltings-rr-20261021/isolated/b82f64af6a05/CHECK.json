@@ -1,0 +1,250 @@
+{
+  "module": "RequestProject.Faltings.Calculus.ImmersionIdealAffineModule",
+  "source_sha256": "b82f64af6a0547f49d17ce8e15cea4c3e1f098c8ca8bd5d22d9570bb1f579db4",
+  "publication_path": "verification/faltings-rr-20261021/isolated/b82f64af6a05/RequestProject/Faltings/Calculus/ImmersionIdealAffineModule.lean",
+  "source_bytes": 2705,
+  "source_bytes_reverified": true,
+  "unchanged_original_label_lines": [
+    [
+      3,
+      "/- Private bounded import/prefix compatibility cut of exact revision 868295142f2171d99ca747acc42b32e15d655e9b. Existing declaration bodies are unchanged. SOURCE ONLY until a source-bound receipt records acceptance. -/"
+    ]
+  ],
+  "whole_file_success": {
+    "exit_code": 0,
+    "source_hash_key_in_receipt": "source_sha256",
+    "receipt_job_pointer": "/",
+    "original_receipt_sha256": "ce4db084327208cc28ac4e0acecf4ed211e4e6409b8feeacdb6e7ee6cee570b7",
+    "original_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "portable_log": "verification/faltings-rr-20261021/isolated/b82f64af6a05/compiler.log",
+    "portable_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "compiler_source_argument": "RequestProject/Faltings/Calculus/ImmersionIdealAffineModule.lean"
+  },
+  "audit_status": "COMPLETE_WHOLE_SOURCE_EXIT_ZERO_NO_NAMED_PRINTED_OR_EMBEDDED_REJECTING_AXIOM_AUDIT",
+  "printed_axiom_audits": [],
+  "own_source_endpoint_audit_count": 0,
+  "provenance_notes": [
+    "Whole-source compilation is verified, but no dedicated printed endpoint axiom audit is claimed. Definitions or unchanged donor cuts are not reclassified as unfinished candidates."
+  ],
+  "scope": "Accepted as this exact module with its actual imported dependencies in the recorded companion-complete view; no all-inventory joint import or final RR claim.",
+  "limited_conclusion": null,
+  "composition_status": "isolated_exact_checked_source_not_integrated",
+  "isolation_reason": "Checked compatibility/declaration-prefix owner differs from the existing branch module.",
+  "imports": [
+    "RequestProject.RelativeCanonical.ConormalSheaf",
+    "Mathlib.Algebra.Category.ModuleCat.Sheaf.Limits",
+    "Mathlib.Algebra.Category.ModuleCat.Kernels",
+    "Mathlib.CategoryTheory.Limits.Preserves.Shapes.Kernels",
+    "Mathlib.AlgebraicGeometry.Noetherian",
+    "Mathlib.Algebra.Module.FinitePresentation"
+  ],
+  "joint_final_RR_checked": false,
+  "source_path": "verification/faltings-rr-20261021/isolated/b82f64af6a05/RequestProject/Faltings/Calculus/ImmersionIdealAffineModule.lean",
+  "historical_CHECK_sha256": "62b86639fb98a263a35334d4f7d70dfb486e8b46378ca04b1c942b930693a0b4",
+  "historical_CHECK_path": "verification/faltings-rr-20261021/isolated/b82f64af6a05/historical-CHECK.json",
+  "fresh_unchanged_source_recheck": {
+    "whole_source_exit_code": 0,
+    "elapsed_seconds": 3.4500560449669138,
+    "receipt_sha256": "9314c6b6fce789479a2cd7a181aa8cfc67f6dc0340535d8f0deb4df34a421d1b",
+    "job_sha256": "07e222c463898142415604c7dc714a4de97a0a9a7df63fcc63eb536050d9fabf",
+    "runner_sha256": "988dc047fa7322102ba62851182e855ec2f8833866701dee33585139e73b34e7",
+    "compiler_log_path": "verification/faltings-rr-20261021/isolated/b82f64af6a05/fresh-compiler.log",
+    "compiler_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "source_bytes_unchanged": true,
+    "historical_headers_preserved": true,
+    "no_artifact_emitted": true,
+    "dedicated_named_printed_axiom_audit": false,
+    "embedded_rejecting_axiom_audit": false,
+    "transitive_axiom_certification": false,
+    "compiler_success_is_not_an_axiom_audit": true,
+    "central_wrapper_accepted_field": false,
+    "wrapper_note": "The wrapper may mark accepted:false solely because it requires a printed audit. This record relies on the separately recorded actual Lean exit0 and never relabels it as an axiom-audit pass.",
+    "command": [
+      "/usr/bin/timeout",
+      "--foreground",
+      "--kill-after=1",
+      "45",
+      "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+      "-j1",
+      "-M6500",
+      "-DmaxHeartbeats=200000",
+      "-DsynthInstance.maxHeartbeats=20000",
+      "-DmaxErrors=5",
+      "RequestProject/Faltings/Calculus/ImmersionIdealAffineModule.lean"
+    ],
+    "cwd": "<checked-workspace>/rr-actual-construction01/vertical-index/ephemeral-check01/source",
+    "environment_sha256": "e30431e1ee0f6945c743b7ef0b0d9b4a7955a1ba7cbb402151a41fabb047d525",
+    "context_provenance": {
+      "kind": "NEW_CURRENT_OWNER_CONTEXT",
+      "environment_file": "<checked-workspace>/rr-actual-construction01/vertical-index/ephemeral-check01/compile-environment.json",
+      "environment_file_sha256": "b66cd46217907dd6196b6a86b5cf190cd43810bbf210346e2c69ebf0e53a6c6d",
+      "existing_original_runner": "<checked-workspace>/rr-actual-construction01/vertical-index/ephemeral-check01/run_one.py",
+      "existing_original_runner_sha256": "eb25de6c9c23ed696bd7d79a2716721c2166d6055e2f6d3eab56dc4e0e58ca1e",
+      "historical_owner_hashes_recovered": false,
+      "basis": "Unchanged existing environment file. Current selected direct owners are freshly pinned below. Missing historical owner hashes are not filled by inference."
+    },
+    "direct_imports": [
+      {
+        "module": "RequestProject.RelativeCanonical.ConormalSheaf",
+        "path": "<temporary-check>/faltings-vertical-row-cut-20261021/build/RequestProject/RelativeCanonical/ConormalSheaf.olean",
+        "resolved_owner": "<checked-workspace>/repair-variant/build/RequestProject/RelativeCanonical/ConormalSheaf.olean",
+        "sha256": "ef41fc575bbfaa22c281e6bba85351b88d7c26627ce20a55d740739b70cb2770",
+        "companions": [
+          {
+            "path": "<temporary-check>/faltings-vertical-row-cut-20261021/build/RequestProject/RelativeCanonical/ConormalSheaf.olean.private",
+            "resolved_owner": "<checked-workspace>/repair-variant/build/RequestProject/RelativeCanonical/ConormalSheaf.olean.private",
+            "sha256": "e3418374376aa84e9240dcc62437d4b50aea93cf2fc0bfe8ecd0fa588be7cdb9"
+          },
+          {
+            "path": "<temporary-check>/faltings-vertical-row-cut-20261021/build/RequestProject/RelativeCanonical/ConormalSheaf.olean.server",
+            "resolved_owner": "<checked-workspace>/repair-variant/build/RequestProject/RelativeCanonical/ConormalSheaf.olean.server",
+            "sha256": "f1d689c808ce1658676be292fed1a832ca5aafe60c222b67b55a4b63350c4307"
+          }
+        ],
+        "owner_evidence": {
+          "kind": "CURRENT_EXISTING_OWNER_PIN_ONLY",
+          "historical_success_in_this_exact_context_claimed": false,
+          "historical_hash_missing": true,
+          "prior_missing_hash_classification": "no_preserved_accepted_owner_hash"
+        }
+      },
+      {
+        "module": "Mathlib.Algebra.Category.ModuleCat.Sheaf.Limits",
+        "path": "<temporary-check>/faltings-vertical-row-cut-20261021/build/Mathlib/Algebra/Category/ModuleCat/Sheaf/Limits.olean",
+        "resolved_owner": "<checked-workspace>/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Category/ModuleCat/Sheaf/Limits.olean",
+        "sha256": "21b94d1a32149f711313fc26b70fe7fb6c124bd3f13b96ed6d42a5787b62b400",
+        "companions": [
+          {
+            "path": "<temporary-check>/faltings-vertical-row-cut-20261021/build/Mathlib/Algebra/Category/ModuleCat/Sheaf/Limits.olean.private",
+            "resolved_owner": "<checked-workspace>/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Category/ModuleCat/Sheaf/Limits.olean.private",
+            "sha256": "c90698b7fa0855d42a57a3d87020b6e5634e40f8a417672e7930e88bc72bd504"
+          },
+          {
+            "path": "<temporary-check>/faltings-vertical-row-cut-20261021/build/Mathlib/Algebra/Category/ModuleCat/Sheaf/Limits.olean.server",
+            "resolved_owner": "<checked-workspace>/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Category/ModuleCat/Sheaf/Limits.olean.server",
+            "sha256": "c75c449baaaa656f8676d3d37aa4061df161d4aff8e4e2212543c256c22980dd"
+          }
+        ],
+        "owner_evidence": {
+          "kind": "CURRENT_EXISTING_OWNER_PIN_ONLY",
+          "historical_success_in_this_exact_context_claimed": false,
+          "historical_hash_missing": false,
+          "prior_missing_hash_classification": null
+        }
+      },
+      {
+        "module": "Mathlib.Algebra.Category.ModuleCat.Kernels",
+        "path": "<temporary-check>/faltings-vertical-row-cut-20261021/build/Mathlib/Algebra/Category/ModuleCat/Kernels.olean",
+        "resolved_owner": "<checked-workspace>/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Category/ModuleCat/Kernels.olean",
+        "sha256": "dbc3a4f153315ea0f0a455c9a1fc06e0c3940266e8967a405ede1ae1980fba90",
+        "companions": [
+          {
+            "path": "<temporary-check>/faltings-vertical-row-cut-20261021/build/Mathlib/Algebra/Category/ModuleCat/Kernels.olean.private",
+            "resolved_owner": "<checked-workspace>/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Category/ModuleCat/Kernels.olean.private",
+            "sha256": "e66052a231158017ad38f351c8d074bd016dc519fe313df493b61d50dbb76c2d"
+          },
+          {
+            "path": "<temporary-check>/faltings-vertical-row-cut-20261021/build/Mathlib/Algebra/Category/ModuleCat/Kernels.olean.server",
+            "resolved_owner": "<checked-workspace>/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Category/ModuleCat/Kernels.olean.server",
+            "sha256": "c962da857a49f2e52952f3228e70ceb36b3b6dce940de775141a5864de9cd36a"
+          }
+        ],
+        "owner_evidence": {
+          "kind": "CURRENT_EXISTING_OWNER_PIN_ONLY",
+          "historical_success_in_this_exact_context_claimed": false,
+          "historical_hash_missing": false,
+          "prior_missing_hash_classification": null
+        }
+      },
+      {
+        "module": "Mathlib.CategoryTheory.Limits.Preserves.Shapes.Kernels",
+        "path": "<temporary-check>/faltings-vertical-row-cut-20261021/build/Mathlib/CategoryTheory/Limits/Preserves/Shapes/Kernels.olean",
+        "resolved_owner": "<checked-workspace>/runtime/mathlib/.lake/build/lib/lean/Mathlib/CategoryTheory/Limits/Preserves/Shapes/Kernels.olean",
+        "sha256": "922200fcc10002e9e6956b0947e250d3a1c73edab122e025929e474f3be7a91f",
+        "companions": [
+          {
+            "path": "<temporary-check>/faltings-vertical-row-cut-20261021/build/Mathlib/CategoryTheory/Limits/Preserves/Shapes/Kernels.olean.private",
+            "resolved_owner": "<checked-workspace>/runtime/mathlib/.lake/build/lib/lean/Mathlib/CategoryTheory/Limits/Preserves/Shapes/Kernels.olean.private",
+            "sha256": "b12d2cfae31838f8f3e5ff6b3b33134dce120b68b56887cfa187444f55c12ef4"
+          },
+          {
+            "path": "<temporary-check>/faltings-vertical-row-cut-20261021/build/Mathlib/CategoryTheory/Limits/Preserves/Shapes/Kernels.olean.server",
+            "resolved_owner": "<checked-workspace>/runtime/mathlib/.lake/build/lib/lean/Mathlib/CategoryTheory/Limits/Preserves/Shapes/Kernels.olean.server",
+            "sha256": "a0359530d088854def06cb44304efcc2f7614b05e59df592b946a8d20713fb9b"
+          }
+        ],
+        "owner_evidence": {
+          "kind": "CURRENT_EXISTING_OWNER_PIN_ONLY",
+          "historical_success_in_this_exact_context_claimed": false,
+          "historical_hash_missing": false,
+          "prior_missing_hash_classification": null
+        }
+      },
+      {
+        "module": "Mathlib.AlgebraicGeometry.Noetherian",
+        "path": "<temporary-check>/faltings-vertical-row-cut-20261021/build/Mathlib/AlgebraicGeometry/Noetherian.olean",
+        "resolved_owner": "<checked-workspace>/runtime/mathlib/.lake/build/lib/lean/Mathlib/AlgebraicGeometry/Noetherian.olean",
+        "sha256": "656625db2f9608250ec5d7e896aeb10df779aef09f2bf7f16c3b341d5bf370b0",
+        "companions": [
+          {
+            "path": "<temporary-check>/faltings-vertical-row-cut-20261021/build/Mathlib/AlgebraicGeometry/Noetherian.olean.private",
+            "resolved_owner": "<checked-workspace>/runtime/mathlib/.lake/build/lib/lean/Mathlib/AlgebraicGeometry/Noetherian.olean.private",
+            "sha256": "fc23aeaba638a42aaaf57e18b307039f1473341c8f9d90f5f8cace2630c32a5b"
+          },
+          {
+            "path": "<temporary-check>/faltings-vertical-row-cut-20261021/build/Mathlib/AlgebraicGeometry/Noetherian.olean.server",
+            "resolved_owner": "<checked-workspace>/runtime/mathlib/.lake/build/lib/lean/Mathlib/AlgebraicGeometry/Noetherian.olean.server",
+            "sha256": "8256b962d3718fb8b8ab4e89134eb949fb450b84f74b0f349450c0044ce59733"
+          }
+        ],
+        "owner_evidence": {
+          "kind": "CURRENT_EXISTING_OWNER_PIN_ONLY",
+          "historical_success_in_this_exact_context_claimed": false,
+          "historical_hash_missing": false,
+          "prior_missing_hash_classification": null
+        }
+      },
+      {
+        "module": "Mathlib.Algebra.Module.FinitePresentation",
+        "path": "<temporary-check>/faltings-vertical-row-cut-20261021/build/Mathlib/Algebra/Module/FinitePresentation.olean",
+        "resolved_owner": "<checked-workspace>/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Module/FinitePresentation.olean",
+        "sha256": "95d273e78c89e6d0a5cfda9cf1b3def2676de2845f3714b89b857d4159b0e90b",
+        "companions": [
+          {
+            "path": "<temporary-check>/faltings-vertical-row-cut-20261021/build/Mathlib/Algebra/Module/FinitePresentation.olean.private",
+            "resolved_owner": "<checked-workspace>/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Module/FinitePresentation.olean.private",
+            "sha256": "03f53c6a1757a626c6f8f72ae47a952ddc300285f607358eef2d990a45de7c5d"
+          },
+          {
+            "path": "<temporary-check>/faltings-vertical-row-cut-20261021/build/Mathlib/Algebra/Module/FinitePresentation.olean.server",
+            "resolved_owner": "<checked-workspace>/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Module/FinitePresentation.olean.server",
+            "sha256": "e844d6de1389e3e287e0008ea99736014e777a92cd5d85d9420fe037a22bc2a4"
+          }
+        ],
+        "owner_evidence": {
+          "kind": "CURRENT_EXISTING_OWNER_PIN_ONLY",
+          "historical_success_in_this_exact_context_claimed": false,
+          "historical_hash_missing": false,
+          "prior_missing_hash_classification": null
+        }
+      }
+    ]
+  },
+  "exact_source_completion_scan": {
+    "report_sha256": "31c179f8e363c44cceddff14faf61ac76ab478e0c16c448d0f5afa7e5f02d17f",
+    "structural_classification": "includes_proved_theorems",
+    "provenance_classification": "recorded_unchanged_accepted_dependency_prefix",
+    "declaration_counts": {
+      "def": 1,
+      "theorem": 2
+    },
+    "direct_source_findings": [],
+    "embedded_rejecting_axiom_check": {
+      "present": false,
+      "exact_source_findings": [],
+      "explanation": "No collectAxioms/getAxioms/axiom assertion call or # audit command occurs in this exact file. No rejecting check is inferred from imports, names, successful compilation, or source comments."
+    },
+    "scope": "Direct source syntax/provenance only. Does not certify imported axioms or prove a joint RR endpoint."
+  },
+  "publication_claim": "Exact individually checked complete source, with stale headers retained. No transitive-axiom or jointly compiled RR certification."
+}

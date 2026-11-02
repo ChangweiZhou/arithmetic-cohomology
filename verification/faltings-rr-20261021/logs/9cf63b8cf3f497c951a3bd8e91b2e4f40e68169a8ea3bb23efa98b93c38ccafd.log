@@ -1,0 +1,14 @@
+ArithCoh.Faltings.RiemannRochConstruction.arithmeticSupportPullbackComp_cancel_unit {K : Type} [Field K] [NumberField K]
+  (C : ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ) (E : RelEffCartierDivisor C.f) (N : C.X.Modules) (s : ↑Γ(N, ⊤)) :
+  have a := arithmeticComplexSupportFirst C σ E;
+  (ConcreteCategory.hom (Scheme.Modules.Hom.app ((Scheme.Modules.pullbackComp a E.ι).hom.app N) ⊤))
+      ((ConcreteCategory.hom (Scheme.Modules.Hom.app ((Scheme.Modules.pullbackComp a E.ι).inv.app N) ⊤))
+        ((ConcreteCategory.hom
+            (Scheme.Modules.Hom.app ((Scheme.Modules.pullbackPushforwardAdjunction (a ≫ E.ι)).unit.app N) ⊤))
+          s)) =
+    (ConcreteCategory.hom
+        (Scheme.Modules.Hom.app ((Scheme.Modules.pullbackPushforwardAdjunction (a ≫ E.ι)).unit.app N) ⊤))
+      s
+'ArithCoh.Faltings.RiemannRochConstruction.arithmeticSupportPullbackComp_cancel_unit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

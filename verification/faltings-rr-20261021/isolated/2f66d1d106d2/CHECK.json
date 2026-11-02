@@ -1,0 +1,76 @@
+{
+  "module": "RequestProject.Faltings.OriginalInsertionLastKernel",
+  "source_path": "verification/faltings-rr-20261021/isolated/2f66d1d106d2/RequestProject/Faltings/OriginalInsertionLastKernel.lean",
+  "source_sha256": "2f66d1d106d2a5c0f56013429621b306aeffd7446bf32c971e8aa4ceb72ca5d5",
+  "whole_file_exit_code": 0,
+  "original_receipt_sha256": "20176acf7ecfc14a07f826eae54b514c8e6ec173925b65b02ef83f7be2064bdf",
+  "compiler_log_sha256": "9752420f87f1f0ea88b36181ab77eb8058b22bfefded99c541db8ffc03116f0e",
+  "compiler": "Lean4.28.0",
+  "printed_endpoint_audits": [
+    {
+      "declaration": "ArithCoh.Faltings.RiemannRochConstruction.originalLastFreeArrow_ker",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "line": 1
+    },
+    {
+      "declaration": "ArithCoh.Faltings.RiemannRochConstruction.originalLastSQuotientEquiv",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "line": 4
+    }
+  ],
+  "preserved_historical_label_lines": [
+    [
+      4,
+      "/-! SOURCE-ONLY, untested. The last integral image row of the original"
+    ]
+  ],
+  "exact_byte_reconciliation": "Current source bytes equal the successful compiler receipt source hash; label lines are present in those same bytes. Receipt and log hashes match the pre-gate manifest. All actual printed axiom sets are standard-only; listed endpoints are declared in this exact source.",
+  "jointly_compiled_library": false,
+  "actual_RR_proved": false,
+  "source_edited": false,
+  "scope": "checked complete source unit",
+  "imports": [
+    "RequestProject.Faltings.OriginalInsertionMiddleMixedImage",
+    "RequestProject.DRR.Divisor.SupportedQuotientH1"
+  ],
+  "fresh_context_scope": "Recorded original isolated import context reused; no joint library build",
+  "fresh_unchanged_source_recheck": {
+    "date_utc": "2026-10-21",
+    "whole_source_exit_code": 0,
+    "elapsed_seconds": 58.1436938069528,
+    "receipt_sha256": "f7ca0f1c5b6e87c89e7e5284098eb046e9e882c1be3de656693765b9dcbe410b",
+    "job_sha256": "17127edbdb3f187bd60e07ae60abd6f1ea934a90b1dcc653be91ee6362146c72",
+    "compiler_log_sha256": "9752420f87f1f0ea88b36181ab77eb8058b22bfefded99c541db8ffc03116f0e",
+    "standard_only_printed_audits": true,
+    "source_bytes_unchanged": true,
+    "historical_headers_preserved": true,
+    "no_artifact_emitted": true,
+    "direct_imports": [
+      {
+        "module": "RequestProject.Faltings.OriginalInsertionMiddleMixedImage",
+        "sha256": "d3931b79f57458a6dd34d8a6e0b7eff4810a05218bbf52e88ad06d21822739bc",
+        "companions": []
+      },
+      {
+        "module": "RequestProject.DRR.Divisor.SupportedQuotientH1",
+        "sha256": "9e3f46c4ed2a61197db929932e6513eab8570c2a5a571593bad4cab7d0da017b",
+        "companions": [
+          {
+            "sha256": "2b99071605e22a735d316f3aa2ad4d5727537152cef9894fd4f3ad0bbf4b4d0c"
+          },
+          {
+            "sha256": "fb3b6eca2f05484abdaccd1b41619f2f2e387c69c65db4338235820638f522ae"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,203 @@
+{
+  "module": "RequestProject.Faltings.Calculus.RegularLocalHeightOneGenerator",
+  "source_sha256": "989591b7cf763eb0adf5e790baaf3a59a84cdd7aa2060231d05d79fed2c445a3",
+  "publication_path": "verification/faltings-rr-20261021/isolated/989591b7cf76/RequestProject/Faltings/Calculus/RegularLocalHeightOneGenerator.lean",
+  "source_bytes": 4092,
+  "source_bytes_reverified": true,
+  "unchanged_original_label_lines": [
+    [
+      3,
+      "/- Private bounded import/prefix compatibility cut of exact revision 868295142f2171d99ca747acc42b32e15d655e9b. Existing declaration bodies are unchanged. SOURCE ONLY until a source-bound receipt records acceptance. -/"
+    ],
+    [
+      11,
+      "SOURCE ONLY. Standard local regularity is expressed by its actual defining"
+    ]
+  ],
+  "whole_file_success": {
+    "exit_code": 0,
+    "source_hash_key_in_receipt": "source_sha256",
+    "receipt_job_pointer": "/",
+    "original_receipt_sha256": "f7466c45039aded729c26fd6291e7f58e8505104530bf837152e78872b05854f",
+    "original_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "portable_log": "verification/faltings-rr-20261021/isolated/989591b7cf76/compiler.log",
+    "portable_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "compiler_source_argument": "RequestProject/Faltings/Calculus/RegularLocalHeightOneGenerator.lean"
+  },
+  "audit_status": "COMPLETE_WHOLE_SOURCE_EXIT_ZERO_NO_NAMED_PRINTED_OR_EMBEDDED_REJECTING_AXIOM_AUDIT",
+  "printed_axiom_audits": [],
+  "own_source_endpoint_audit_count": 0,
+  "provenance_notes": [
+    "Whole-source compilation is verified, but no dedicated printed endpoint axiom audit is claimed. Definitions or unchanged donor cuts are not reclassified as unfinished candidates."
+  ],
+  "scope": "Accepted as this exact module with its actual imported dependencies in the recorded companion-complete view; no all-inventory joint import or final RR claim.",
+  "limited_conclusion": null,
+  "composition_status": "isolated_exact_checked_source_not_integrated",
+  "isolation_reason": "Checked compatibility/declaration-prefix owner differs from the existing branch module.",
+  "imports": [
+    "RequestProject.Faltings.Calculus.LocalTwoGeneratorPrime",
+    "Mathlib.Algebra.Module.SpanRank",
+    "Mathlib.RingTheory.Ideal.Height",
+    "Mathlib.Data.Set.Card"
+  ],
+  "joint_final_RR_checked": false,
+  "source_path": "verification/faltings-rr-20261021/isolated/989591b7cf76/RequestProject/Faltings/Calculus/RegularLocalHeightOneGenerator.lean",
+  "historical_CHECK_sha256": "0ca82fc9f6c7541d7b19a1f0a1b26848c3eda51ebfeefba5ddff82c0a29062f6",
+  "historical_CHECK_path": "verification/faltings-rr-20261021/isolated/989591b7cf76/historical-CHECK.json",
+  "fresh_unchanged_source_recheck": {
+    "whole_source_exit_code": 0,
+    "elapsed_seconds": 1.858079077966977,
+    "receipt_sha256": "8d8d994620c74673eecf7e321ae8101aac601b15afaef9ad57c39a16e29575dd",
+    "job_sha256": "82bd63783065fd1c68d5b90ea6fd1ea897d4b4bc5379f98d1845b384e9613232",
+    "runner_sha256": "988dc047fa7322102ba62851182e855ec2f8833866701dee33585139e73b34e7",
+    "compiler_log_path": "verification/faltings-rr-20261021/isolated/989591b7cf76/fresh-compiler.log",
+    "compiler_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "source_bytes_unchanged": true,
+    "historical_headers_preserved": true,
+    "no_artifact_emitted": true,
+    "dedicated_named_printed_axiom_audit": false,
+    "embedded_rejecting_axiom_audit": false,
+    "transitive_axiom_certification": false,
+    "compiler_success_is_not_an_axiom_audit": true,
+    "central_wrapper_accepted_field": false,
+    "wrapper_note": "The wrapper may mark accepted:false solely because it requires a printed audit. This record relies on the separately recorded actual Lean exit0 and never relabels it as an axiom-audit pass.",
+    "command": [
+      "/usr/bin/timeout",
+      "--foreground",
+      "--kill-after=1",
+      "45",
+      "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+      "-j1",
+      "-M6500",
+      "-DmaxHeartbeats=200000",
+      "-DsynthInstance.maxHeartbeats=20000",
+      "-DmaxErrors=5",
+      "RequestProject/Faltings/Calculus/RegularLocalHeightOneGenerator.lean"
+    ],
+    "cwd": "<checked-workspace>/rr-actual-construction01/vertical-index/ephemeral-check01/source",
+    "environment_sha256": "e30431e1ee0f6945c743b7ef0b0d9b4a7955a1ba7cbb402151a41fabb047d525",
+    "context_provenance": {
+      "kind": "NEW_CURRENT_OWNER_CONTEXT",
+      "environment_file": "<checked-workspace>/rr-actual-construction01/vertical-index/ephemeral-check01/compile-environment.json",
+      "environment_file_sha256": "b66cd46217907dd6196b6a86b5cf190cd43810bbf210346e2c69ebf0e53a6c6d",
+      "existing_original_runner": "<checked-workspace>/rr-actual-construction01/vertical-index/ephemeral-check01/run_one.py",
+      "existing_original_runner_sha256": "eb25de6c9c23ed696bd7d79a2716721c2166d6055e2f6d3eab56dc4e0e58ca1e",
+      "historical_owner_hashes_recovered": false,
+      "basis": "Unchanged existing environment file. Current selected direct owners are freshly pinned below. Missing historical owner hashes are not filled by inference."
+    },
+    "direct_imports": [
+      {
+        "module": "RequestProject.Faltings.Calculus.LocalTwoGeneratorPrime",
+        "path": "<temporary-check>/faltings-vertical-row-cut-20261021/build/RequestProject/Faltings/Calculus/LocalTwoGeneratorPrime.olean",
+        "resolved_owner": "<temporary-check>/faltings-vertical-row-cut-20261021/build/RequestProject/Faltings/Calculus/LocalTwoGeneratorPrime.olean",
+        "sha256": "37d2e0aeff8d27f0a16107f49999818025d9fb8ee508c39d72309373f9ea9754",
+        "companions": [
+          {
+            "path": "<temporary-check>/faltings-vertical-row-cut-20261021/build/RequestProject/Faltings/Calculus/LocalTwoGeneratorPrime.olean.private",
+            "resolved_owner": "<temporary-check>/faltings-vertical-row-cut-20261021/build/RequestProject/Faltings/Calculus/LocalTwoGeneratorPrime.olean.private",
+            "sha256": "66032ca2d8738124d347dcd47dbd1f6041f55e5cd133f5a6927162a8c17dbe23"
+          },
+          {
+            "path": "<temporary-check>/faltings-vertical-row-cut-20261021/build/RequestProject/Faltings/Calculus/LocalTwoGeneratorPrime.olean.server",
+            "resolved_owner": "<temporary-check>/faltings-vertical-row-cut-20261021/build/RequestProject/Faltings/Calculus/LocalTwoGeneratorPrime.olean.server",
+            "sha256": "fccf5cffd4c329876c80e577a4827231a89d064acafc16eddb10434ad1c90b96"
+          }
+        ],
+        "owner_evidence": {
+          "kind": "CURRENT_EXISTING_OWNER_PIN_ONLY",
+          "historical_success_in_this_exact_context_claimed": false,
+          "historical_hash_missing": false,
+          "prior_missing_hash_classification": null
+        }
+      },
+      {
+        "module": "Mathlib.Algebra.Module.SpanRank",
+        "path": "<temporary-check>/faltings-vertical-row-cut-20261021/build/Mathlib/Algebra/Module/SpanRank.olean",
+        "resolved_owner": "<temporary-check>/faltings-vertical-row-cut-20261021/build/Mathlib/Algebra/Module/SpanRank.olean",
+        "sha256": "048e2ac264f9b5d7acb237760036f9c0bbb62ea2247da76424a83875c4f41f1b",
+        "companions": [
+          {
+            "path": "<temporary-check>/faltings-vertical-row-cut-20261021/build/Mathlib/Algebra/Module/SpanRank.olean.private",
+            "resolved_owner": "<temporary-check>/faltings-vertical-row-cut-20261021/build/Mathlib/Algebra/Module/SpanRank.olean.private",
+            "sha256": "fda96945898dc6806b3d2034585e71b05c6e2ced81ba6663a07fc43ad0b70072"
+          },
+          {
+            "path": "<temporary-check>/faltings-vertical-row-cut-20261021/build/Mathlib/Algebra/Module/SpanRank.olean.server",
+            "resolved_owner": "<temporary-check>/faltings-vertical-row-cut-20261021/build/Mathlib/Algebra/Module/SpanRank.olean.server",
+            "sha256": "8d821af2393c1d751f934634a3ff703073f58adf53c153a8190a298994f92a06"
+          }
+        ],
+        "owner_evidence": {
+          "kind": "CURRENT_EXISTING_OWNER_PIN_ONLY",
+          "historical_success_in_this_exact_context_claimed": false,
+          "historical_hash_missing": true,
+          "prior_missing_hash_classification": "no_preserved_accepted_owner_hash"
+        }
+      },
+      {
+        "module": "Mathlib.RingTheory.Ideal.Height",
+        "path": "<temporary-check>/faltings-vertical-row-cut-20261021/build/Mathlib/RingTheory/Ideal/Height.olean",
+        "resolved_owner": "<temporary-check>/faltings-vertical-row-cut-20261021/build/Mathlib/RingTheory/Ideal/Height.olean",
+        "sha256": "1b859cdfc542b4a5632758e577e24f5c4b8959785bbf2055fbafc95fa7f3681c",
+        "companions": [
+          {
+            "path": "<temporary-check>/faltings-vertical-row-cut-20261021/build/Mathlib/RingTheory/Ideal/Height.olean.private",
+            "resolved_owner": "<temporary-check>/faltings-vertical-row-cut-20261021/build/Mathlib/RingTheory/Ideal/Height.olean.private",
+            "sha256": "b148f7e2136391130eb77bf9644c7cb08852d75f9654f6a31b9cf686e65a6d9f"
+          },
+          {
+            "path": "<temporary-check>/faltings-vertical-row-cut-20261021/build/Mathlib/RingTheory/Ideal/Height.olean.server",
+            "resolved_owner": "<temporary-check>/faltings-vertical-row-cut-20261021/build/Mathlib/RingTheory/Ideal/Height.olean.server",
+            "sha256": "f028b9099815fc2a9d20004d7b3cb1b2c9ab122344a76cf7233b61fdc0fc38f8"
+          }
+        ],
+        "owner_evidence": {
+          "kind": "CURRENT_EXISTING_OWNER_PIN_ONLY",
+          "historical_success_in_this_exact_context_claimed": false,
+          "historical_hash_missing": true,
+          "prior_missing_hash_classification": "no_preserved_accepted_owner_hash"
+        }
+      },
+      {
+        "module": "Mathlib.Data.Set.Card",
+        "path": "<temporary-check>/faltings-vertical-row-cut-20261021/build/Mathlib/Data/Set/Card.olean",
+        "resolved_owner": "<checked-workspace>/runtime/mathlib/.lake/build/lib/lean/Mathlib/Data/Set/Card.olean",
+        "sha256": "4b79cc7836db410b3610175cf1abd44df45077171748fc5076fcbef3a0a17757",
+        "companions": [
+          {
+            "path": "<temporary-check>/faltings-vertical-row-cut-20261021/build/Mathlib/Data/Set/Card.olean.private",
+            "resolved_owner": "<checked-workspace>/runtime/mathlib/.lake/build/lib/lean/Mathlib/Data/Set/Card.olean.private",
+            "sha256": "46847eed3aff9d0463e057fd003623b67736714f94a3ca30daa3b830e33dc5e8"
+          },
+          {
+            "path": "<temporary-check>/faltings-vertical-row-cut-20261021/build/Mathlib/Data/Set/Card.olean.server",
+            "resolved_owner": "<checked-workspace>/runtime/mathlib/.lake/build/lib/lean/Mathlib/Data/Set/Card.olean.server",
+            "sha256": "c6ab9f0173c6713ee6d8b4e54f8ac4d18aea4b89ab6a3b4e356c9a0b7e3d3348"
+          }
+        ],
+        "owner_evidence": {
+          "kind": "CURRENT_EXISTING_OWNER_PIN_ONLY",
+          "historical_success_in_this_exact_context_claimed": false,
+          "historical_hash_missing": false,
+          "prior_missing_hash_classification": null
+        }
+      }
+    ]
+  },
+  "exact_source_completion_scan": {
+    "report_sha256": "31c179f8e363c44cceddff14faf61ac76ab478e0c16c448d0f5afa7e5f02d17f",
+    "structural_classification": "includes_proved_theorems",
+    "provenance_classification": "recorded_unchanged_accepted_dependency_prefix",
+    "declaration_counts": {
+      "theorem": 2
+    },
+    "direct_source_findings": [],
+    "embedded_rejecting_axiom_check": {
+      "present": false,
+      "exact_source_findings": [],
+      "explanation": "No collectAxioms/getAxioms/axiom assertion call or # audit command occurs in this exact file. No rejecting check is inferred from imports, names, successful compilation, or source comments."
+    },
+    "scope": "Direct source syntax/provenance only. Does not certify imported axioms or prove a joint RR endpoint."
+  },
+  "publication_claim": "Exact individually checked complete source, with stale headers retained. No transitive-axiom or jointly compiled RR certification."
+}

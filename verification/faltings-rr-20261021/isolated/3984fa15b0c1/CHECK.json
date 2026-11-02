@@ -1,0 +1,252 @@
+{
+  "module": "FaltingsRRActualSignedDivisorLines",
+  "source_path": "verification/faltings-rr-20261021/isolated/3984fa15b0c1/FaltingsRRActualSignedDivisorLines.lean",
+  "source_sha256": "3984fa15b0c12253cd36ccd9802f9ef511b4ad159e5d1b4812e31cd7a106384c",
+  "whole_file_exit_code": 0,
+  "original_receipt_sha256": "8e296ba7645ca1eb1b2712ed4f6657b095b6f4c2fb9d7a636329ef91c7204b4b",
+  "compiler_log_sha256": "a85a825e81d196d0998bb0f47d2e960cfbad06ad80f09297cfbcfebc36996b6c",
+  "compiler": "Lean4.28.0",
+  "printed_endpoint_audits": [
+    {
+      "declaration": "_private.FaltingsRRActualSignedDivisorLines.0.ArithCoh.Faltings.RiemannRochConstruction.actualRRHorizontalPrime_isFinite",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "line": 1
+    },
+    {
+      "declaration": "_private.FaltingsRRActualSignedDivisorLines.0.ArithCoh.Faltings.RiemannRochConstruction.actualRRPrime_stalkKernel_prime_height",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "line": 4
+    },
+    {
+      "declaration": "_private.FaltingsRRActualSignedDivisorLines.0.ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimeClosure_isIntegral",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "line": 7
+    },
+    {
+      "declaration": "_private.FaltingsRRActualSignedDivisorLines.0.ArithCoh.Faltings.RiemannRochConstruction.actualRRHorizontalPrime_flat",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "line": 10
+    },
+    {
+      "declaration": "_private.FaltingsRRActualSignedDivisorLines.0.ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimeIdeal_locallyRankOne",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "line": 13
+    },
+    {
+      "declaration": "_private.FaltingsRRActualSignedDivisorLines.0.ArithCoh.Faltings.RiemannRochConstruction.actualRRHorizontalCartier",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "line": 16
+    },
+    {
+      "declaration": "_private.FaltingsRRActualSignedDivisorLines.0.ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimeNegativePositiveIso",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "line": 19
+    },
+    {
+      "declaration": "_private.FaltingsRRActualSignedDivisorLines.0.ArithCoh.Faltings.RiemannRochConstruction.actualRRDivisorSheaf_locallyRankOne",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "line": 22
+    },
+    {
+      "declaration": "_private.FaltingsRRActualSignedDivisorLines.0.ArithCoh.Faltings.RiemannRochConstruction.actualRRDivisorSheaf_zero",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "line": 25
+    },
+    {
+      "declaration": "_private.FaltingsRRActualSignedDivisorLines.0.ArithCoh.Faltings.RiemannRochConstruction.actualRRDivisorSheaf_infinite",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "line": 28
+    }
+  ],
+  "preserved_historical_label_lines": [
+    [
+      12,
+      "/-! PRIVATE actual horizontal closure finite/flat/Cartier field binding. SOURCE ONLY / UNCOMPILED."
+    ]
+  ],
+  "exact_byte_reconciliation": "Current source bytes equal the successful compiler receipt source hash; label lines are present in those same bytes. Receipt and log hashes match the pre-gate manifest. All actual printed axiom sets are standard-only; listed endpoints are declared in this exact source.",
+  "jointly_compiled_library": false,
+  "actual_RR_proved": false,
+  "source_edited": false,
+  "scope": "Each recorded Lean invocation checks one complete source module, importing its dependencies; no final RR joint compilation claimed.",
+  "imports": [
+    "RequestProject.DRR.Divisor.PositiveTwistCommonFramesCore",
+    "RequestProject.Faltings.Calculus.FormalArakelovDivisor",
+    "Mathlib.NumberTheory.NumberField.InfinitePlace.Basic",
+    "RequestProject.Faltings.Calculus.OriginalVerticalComponentNativeLocalRankOne",
+    "Mathlib.AlgebraicGeometry.Morphisms.SchemeTheoreticallyDominant",
+    "Mathlib.RingTheory.Flat.TorsionFree",
+    "RequestProject.Faltings.Calculus.OriginalVerticalComponentGeometry",
+    "Mathlib.AlgebraicGeometry.ZariskisMainTheorem",
+    "Mathlib.Tactic.FinCases",
+    "Mathlib.Tactic.NormNum"
+  ],
+  "fresh_context_scope": "Recorded original isolated import context reused; no joint library build",
+  "fresh_unchanged_source_recheck": {
+    "date_utc": "2026-10-21",
+    "whole_source_exit_code": 0,
+    "elapsed_seconds": 41.76527878904017,
+    "receipt_sha256": "0d9a2e65fe5dcafbdf67f3bdfb6ea8dc8e368d46b9e89b8f10afc53f1c699740",
+    "job_sha256": "25df29e17ac667a93248f70f5d5ec93618c76309db6f1cab02c90f2bff5831fd",
+    "compiler_log_sha256": "a85a825e81d196d0998bb0f47d2e960cfbad06ad80f09297cfbcfebc36996b6c",
+    "standard_only_printed_audits": true,
+    "source_bytes_unchanged": true,
+    "historical_headers_preserved": true,
+    "no_artifact_emitted": true,
+    "direct_imports": [
+      {
+        "module": "RequestProject.DRR.Divisor.PositiveTwistCommonFramesCore",
+        "sha256": "7504be7bacd958f26625e72187f7b83a7b368d006791f325687640e257f9eed8",
+        "companions": [
+          {
+            "sha256": "820d61cb6e3e7098c2eca43e06bdaf4dc578413b84c42b86f75f5e70fc2b014d"
+          },
+          {
+            "sha256": "6bf5112e056a21559727de673d2f97ceda4b38fc0089c019d39e52374eeb1f85"
+          }
+        ]
+      },
+      {
+        "module": "RequestProject.Faltings.Calculus.FormalArakelovDivisor",
+        "sha256": "2b9e78ea32b1fe45926f6e17b0b5f2c38de580f15bde12360a512534b8219660",
+        "companions": []
+      },
+      {
+        "module": "Mathlib.NumberTheory.NumberField.InfinitePlace.Basic",
+        "sha256": "4fddf102dacd41a66434711f05326650eea14fd0dec9d16f3eb2eb74670b39d9",
+        "companions": [
+          {
+            "sha256": "372843b79b53d3b6a7c2484280d99a8b2a4bf3a9075b5021c8f1ee07ce9dcef1"
+          },
+          {
+            "sha256": "1f481e0e3819bddb8c09a7def6cce5d58c075eb3f778ef7a096eb5a7f31f7e7b"
+          }
+        ]
+      },
+      {
+        "module": "RequestProject.Faltings.Calculus.OriginalVerticalComponentNativeLocalRankOne",
+        "sha256": "3ee7e7c437351c0ba004b56df58afb02cc558bfe9559fe044fd5da0660d8fafb",
+        "companions": [
+          {
+            "sha256": "70b8779248ab6cb91c2d4d325a3c599c2bf5d74f18c165257346cbec5d41047b"
+          },
+          {
+            "sha256": "5acf47749dc27ca965ca26e6706c653f69297e40364998cecb28f5279ac02080"
+          }
+        ]
+      },
+      {
+        "module": "Mathlib.AlgebraicGeometry.Morphisms.SchemeTheoreticallyDominant",
+        "sha256": "c9bedbe7241bd6b41f972cd0f9bd5b68e8f22dc6ae5964e8077bbbe7148a40a6",
+        "companions": [
+          {
+            "sha256": "958c0944cfd52bc210b2464229062986fc06bf0b0c4b4af42bd3df981b7b981a"
+          },
+          {
+            "sha256": "09211fa87e331ec921830546dc9a32b852a1c2665a56c9589d7325911b20319b"
+          }
+        ]
+      },
+      {
+        "module": "Mathlib.RingTheory.Flat.TorsionFree",
+        "sha256": "0d83d199318e243b4e10307cba0b0392f8e8283a2881ee6947ba2c96be51d3d7",
+        "companions": [
+          {
+            "sha256": "464985cfcc1949b2c8fb8358fd3ef27a9a5fa7f26d4718ab0297d4c8c040dc07"
+          },
+          {
+            "sha256": "cc7ae010feb675649b05ccffc898ad56d5004844402a09d39f73c2113a1c0b06"
+          }
+        ]
+      },
+      {
+        "module": "RequestProject.Faltings.Calculus.OriginalVerticalComponentGeometry",
+        "sha256": "cc11b651e81589fcbc69a681acd7f6aebc1ca7b293489277293ce72162066456",
+        "companions": [
+          {
+            "sha256": "541d791692aedba06d1ab713dd7fd0b65ece57d1db4f7997f2f1fb9417768722"
+          },
+          {
+            "sha256": "5b3139e29d74316e8cf1fc3a5307c7b3c93df5795962993c0970f0618903e5c4"
+          }
+        ]
+      },
+      {
+        "module": "Mathlib.AlgebraicGeometry.ZariskisMainTheorem",
+        "sha256": "2876cd2761a9502ea414cc3ef9f0d1da19c3bf94fa155ca307b2b6d80cef652c",
+        "companions": [
+          {
+            "sha256": "6cb5aab84b3aa01a65d8b723156fd42c8ab576b72f6035f4e2bfa122424257c5"
+          },
+          {
+            "sha256": "31abda62bbdc1616e696dc1bd6bff50ae0e52ecd53d0160f26b6f39ade464b84"
+          }
+        ]
+      },
+      {
+        "module": "Mathlib.Tactic.FinCases",
+        "sha256": "4ebaf8f447b079a72f4dad99b153664f8e00047f822e1b3aa86a5b2b2094704a",
+        "companions": [
+          {
+            "sha256": "7ee65d883aa3e1baca3c446724c9c18834f734571d8e8ffe0fd2f4cdb32379d1"
+          },
+          {
+            "sha256": "147db2fc62d26c49bee0987945865d23b25787a3e188ab217d4043691404e1a8"
+          }
+        ]
+      },
+      {
+        "module": "Mathlib.Tactic.NormNum",
+        "sha256": "7ff7921f6ce86b04c370d6db897372ffa08b85fb83641526caa2bc08f719bf0a",
+        "companions": [
+          {
+            "sha256": "9bd47a0153d32268c150eb8a38e6ceaa810737756bf7d503df5e8dd8da6021c5"
+          },
+          {
+            "sha256": "fc615ac920298ee23c73762d0f5797622ba2affd3e5ca8cee13b389401b69b36"
+          }
+        ]
+      }
+    ]
+  }
+}

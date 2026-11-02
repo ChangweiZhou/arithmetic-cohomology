@@ -1,0 +1,162 @@
+{
+  "module": "RequestProject.Faltings.Calculus.OriginalVerticalComponentAnyLineLogEuler",
+  "source_sha256": "50190cfb5be5c8068c94eb7c321f260a730d039a9091f12bf38f89e4a6f20aa9",
+  "publication_path": "verification/faltings-rr-20261021/isolated/50190cfb5be5/RequestProject/Faltings/Calculus/OriginalVerticalComponentAnyLineLogEuler.lean",
+  "source_bytes": 3576,
+  "source_bytes_reverified": true,
+  "unchanged_original_label_lines": [
+    [
+      30,
+      "Source candidate; no Lean/kernel receipt."
+    ]
+  ],
+  "whole_file_success": {
+    "exit_code": 0,
+    "source_hash_key_in_receipt": "source_sha256",
+    "receipt_job_pointer": "/",
+    "original_receipt_sha256": "bd594656fa33d210ee04472d05f5b5d8b10097c07aeaf89ac0432d770c3b7507",
+    "original_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "portable_log": "verification/faltings-rr-20261021/isolated/50190cfb5be5/compiler.log",
+    "portable_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "compiler_source_argument": "RequestProject/Faltings/Calculus/OriginalVerticalComponentAnyLineLogEuler.lean"
+  },
+  "audit_status": "COMPLETE_WHOLE_SOURCE_EXIT_ZERO_NO_NAMED_PRINTED_OR_EMBEDDED_REJECTING_AXIOM_AUDIT",
+  "printed_axiom_audits": [],
+  "own_source_endpoint_audit_count": 0,
+  "provenance_notes": [
+    "Whole-source compilation is verified, but no dedicated printed endpoint axiom audit is claimed. Definitions or unchanged donor cuts are not reclassified as unfinished candidates."
+  ],
+  "scope": "Each recorded Lean invocation checks one complete source module, importing its dependencies; no final RR joint compilation claimed.",
+  "limited_conclusion": null,
+  "composition_status": "isolated_exact_checked_source_not_integrated",
+  "isolation_reason": "Checked compatibility/declaration-prefix owner differs from the existing branch module.",
+  "imports": [
+    "FaltingsRRActualVerticalCardinalityDonorPrefix",
+    "Mathlib.Analysis.SpecialFunctions.Log.Basic",
+    "Mathlib.RingTheory.Ideal.Norm.AbsNorm"
+  ],
+  "joint_final_RR_checked": false,
+  "source_path": "verification/faltings-rr-20261021/isolated/50190cfb5be5/RequestProject/Faltings/Calculus/OriginalVerticalComponentAnyLineLogEuler.lean",
+  "historical_CHECK_sha256": "93e52a8ec87f65181d10450282e80268542aeccffef027b31b99ba726d3d8183",
+  "historical_CHECK_path": "verification/faltings-rr-20261021/isolated/50190cfb5be5/historical-CHECK.json",
+  "fresh_unchanged_source_recheck": {
+    "whole_source_exit_code": 0,
+    "elapsed_seconds": 4.572880018968135,
+    "receipt_sha256": "23e6756a12d2873dbce24b07c06e631cb5b6513b16a10fa4780153ea1a306946",
+    "job_sha256": "4774324eccf5832b1b57f91b33419abd544d9a11553dd138c6ba80db2ede8a1c",
+    "runner_sha256": "988dc047fa7322102ba62851182e855ec2f8833866701dee33585139e73b34e7",
+    "compiler_log_path": "verification/faltings-rr-20261021/isolated/50190cfb5be5/fresh-compiler.log",
+    "compiler_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "source_bytes_unchanged": true,
+    "historical_headers_preserved": true,
+    "no_artifact_emitted": true,
+    "dedicated_named_printed_axiom_audit": false,
+    "embedded_rejecting_axiom_audit": false,
+    "transitive_axiom_certification": false,
+    "compiler_success_is_not_an_axiom_audit": true,
+    "central_wrapper_accepted_field": false,
+    "wrapper_note": "The wrapper may mark accepted:false solely because it requires a printed audit. This record relies on the separately recorded actual Lean exit0 and never relabels it as an axiom-audit pass.",
+    "command": [
+      "/usr/bin/timeout",
+      "--foreground",
+      "--kill-after=1",
+      "45",
+      "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+      "-j1",
+      "-M6500",
+      "-DmaxHeartbeats=200000",
+      "-DsynthInstance.maxHeartbeats=20000",
+      "-DmaxErrors=5",
+      "RequestProject/Faltings/Calculus/OriginalVerticalComponentAnyLineLogEuler.lean"
+    ],
+    "cwd": "<temporary-check>/faltings-actual-degree-cut-20261021/source-native-log02",
+    "environment_sha256": "b45c19c71ffa5ac8b102e6acfc9a733d3aaeac4aece17cabbdd797821d310d8f",
+    "context_provenance": {
+      "kind": "NEW_CURRENT_OWNER_CONTEXT",
+      "existing_manifest": "<temporary-check>/faltings-actual-degree-cut-20261021/native-arithmetic-degree-second-manifest.json",
+      "existing_manifest_sha256": "5a3ca2a79a20be3e0a6e6f4621a195091cc51f33cf3017dfd5fb5acd21675230",
+      "existing_complete_view": "<temporary-check>/faltings-actual-degree-cut-20261021/build",
+      "historical_owner_hashes_recovered": false,
+      "basis": "Original command/environment is recorded, but historical hashes of some imports are not. This new execution context pins the already-existing current view, without rebuilding or merging it."
+    },
+    "direct_imports": [
+      {
+        "module": "FaltingsRRActualVerticalCardinalityDonorPrefix",
+        "path": "<temporary-check>/faltings-actual-degree-cut-20261021/build/FaltingsRRActualVerticalCardinalityDonorPrefix.olean",
+        "resolved_owner": "<temporary-check>/faltings-actual-degree-cut-20261021/build/FaltingsRRActualVerticalCardinalityDonorPrefix.olean",
+        "sha256": "157b6e588c5a2d990d24cb3156d5ff78202b36692d0622ac7a23ba0a456ef11d",
+        "companions": [],
+        "owner_evidence": {
+          "kind": "CURRENT_EXISTING_OWNER_PIN_ONLY",
+          "historical_success_in_this_exact_context_claimed": false,
+          "historical_hash_missing": false,
+          "prior_missing_hash_classification": null
+        }
+      },
+      {
+        "module": "Mathlib.Analysis.SpecialFunctions.Log.Basic",
+        "path": "<temporary-check>/faltings-actual-degree-cut-20261021/build/Mathlib/Analysis/SpecialFunctions/Log/Basic.olean",
+        "resolved_owner": "<checked-workspace>/runtime/mathlib/.lake/build/lib/lean/Mathlib/Analysis/SpecialFunctions/Log/Basic.olean",
+        "sha256": "e459fad64f7b093f50555c18c903d00d01932d621ad92f2dcf70d4be05e18da6",
+        "companions": [
+          {
+            "path": "<temporary-check>/faltings-actual-degree-cut-20261021/build/Mathlib/Analysis/SpecialFunctions/Log/Basic.olean.private",
+            "resolved_owner": "<checked-workspace>/runtime/mathlib/.lake/build/lib/lean/Mathlib/Analysis/SpecialFunctions/Log/Basic.olean.private",
+            "sha256": "85f0176f1daf483eee4c07df6f564079a79d7116bc66977373a1532f6b7d4eb9"
+          },
+          {
+            "path": "<temporary-check>/faltings-actual-degree-cut-20261021/build/Mathlib/Analysis/SpecialFunctions/Log/Basic.olean.server",
+            "resolved_owner": "<checked-workspace>/runtime/mathlib/.lake/build/lib/lean/Mathlib/Analysis/SpecialFunctions/Log/Basic.olean.server",
+            "sha256": "233e7e67faaef015c75338e672e082a3a637fe9a9a966f5b888c6fa478236e4f"
+          }
+        ],
+        "owner_evidence": {
+          "kind": "CURRENT_EXISTING_OWNER_PIN_ONLY",
+          "historical_success_in_this_exact_context_claimed": false,
+          "historical_hash_missing": false,
+          "prior_missing_hash_classification": null
+        }
+      },
+      {
+        "module": "Mathlib.RingTheory.Ideal.Norm.AbsNorm",
+        "path": "<temporary-check>/faltings-actual-degree-cut-20261021/build/Mathlib/RingTheory/Ideal/Norm/AbsNorm.olean",
+        "resolved_owner": "<checked-workspace>/rr-actual-construction01/arithmetic-chi/original-embedding-closure/lib/Mathlib/RingTheory/Ideal/Norm/AbsNorm.olean",
+        "sha256": "eaf8ecf476f3939881b400bbcf8590f10791ea81d08966bf5699f08cdb8aede8",
+        "companions": [
+          {
+            "path": "<temporary-check>/faltings-actual-degree-cut-20261021/build/Mathlib/RingTheory/Ideal/Norm/AbsNorm.olean.private",
+            "resolved_owner": "<checked-workspace>/rr-actual-construction01/arithmetic-chi/original-embedding-closure/lib/Mathlib/RingTheory/Ideal/Norm/AbsNorm.olean.private",
+            "sha256": "2d3e5bad05803e2c804af7891d70b6373ccec064031e2bafd999769c85466f3c"
+          },
+          {
+            "path": "<temporary-check>/faltings-actual-degree-cut-20261021/build/Mathlib/RingTheory/Ideal/Norm/AbsNorm.olean.server",
+            "resolved_owner": "<checked-workspace>/rr-actual-construction01/arithmetic-chi/original-embedding-closure/lib/Mathlib/RingTheory/Ideal/Norm/AbsNorm.olean.server",
+            "sha256": "3e0091309c3a676793fd805df7a0e64937192d367d99f182bdfee1558384f6eb"
+          }
+        ],
+        "owner_evidence": {
+          "kind": "CURRENT_EXISTING_OWNER_PIN_ONLY",
+          "historical_success_in_this_exact_context_claimed": false,
+          "historical_hash_missing": true,
+          "prior_missing_hash_classification": "no_preserved_accepted_owner_hash"
+        }
+      }
+    ]
+  },
+  "exact_source_completion_scan": {
+    "report_sha256": "31c179f8e363c44cceddff14faf61ac76ab478e0c16c448d0f5afa7e5f02d17f",
+    "structural_classification": "includes_proved_theorems",
+    "provenance_classification": "proved_application_or_application_cut_not_certified_as_unchanged_donor",
+    "declaration_counts": {
+      "theorem": 1
+    },
+    "direct_source_findings": [],
+    "embedded_rejecting_axiom_check": {
+      "present": false,
+      "exact_source_findings": [],
+      "explanation": "No collectAxioms/getAxioms/axiom assertion call or # audit command occurs in this exact file. No rejecting check is inferred from imports, names, successful compilation, or source comments."
+    },
+    "scope": "Direct source syntax/provenance only. Does not certify imported axioms or prove a joint RR endpoint."
+  },
+  "publication_claim": "Exact individually checked complete source, with stale headers retained. No transitive-axiom or jointly compiled RR certification."
+}

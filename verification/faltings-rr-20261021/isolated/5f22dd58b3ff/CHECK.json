@@ -1,0 +1,155 @@
+{
+  "module": "RequestProject.DRR.Divisor.TwistTensorCore",
+  "source_sha256": "5f22dd58b3ffe5799d7d9c5caafffb9e26dbde8f74aef6fc27817589c8375451",
+  "publication_path": "verification/faltings-rr-20261021/isolated/5f22dd58b3ff/RequestProject/DRR/Divisor/TwistTensorCore.lean",
+  "source_bytes": 18810,
+  "source_bytes_reverified": true,
+  "unchanged_original_label_lines": [
+    [
+      3,
+      "/- Private bounded import/prefix compatibility cut of exact revision 868295142f2171d99ca747acc42b32e15d655e9b. Existing declaration bodies are unchanged. SOURCE ONLY until a source-bound receipt records acceptance. -/"
+    ],
+    [
+      9,
+      "SOURCE-ONLY IMPORT-NARROWING CANDIDATE. Original declaration bodies unchanged."
+    ]
+  ],
+  "whole_file_success": {
+    "exit_code": 0,
+    "source_hash_key_in_receipt": "source_sha256",
+    "receipt_job_pointer": "/",
+    "original_receipt_sha256": "fde8d48cc6ebff0f5d8cdea953ad6bdffb9d54e6999386bb2c411b4a9f45f721",
+    "original_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "portable_log": "verification/faltings-rr-20261021/isolated/5f22dd58b3ff/compiler.log",
+    "portable_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "compiler_source_argument": "RequestProject/DRR/Divisor/TwistTensorCore.lean"
+  },
+  "audit_status": "COMPLETE_WHOLE_SOURCE_EXIT_ZERO_NO_NAMED_PRINTED_OR_EMBEDDED_REJECTING_AXIOM_AUDIT",
+  "printed_axiom_audits": [],
+  "own_source_endpoint_audit_count": 0,
+  "provenance_notes": [
+    "Whole-source compilation is verified, but no dedicated printed endpoint axiom audit is claimed. Definitions or unchanged donor cuts are not reclassified as unfinished candidates."
+  ],
+  "scope": "Accepted as this exact module with its actual imported dependencies in the recorded companion-complete view; no all-inventory joint import or final RR claim.",
+  "limited_conclusion": null,
+  "composition_status": "isolated_exact_checked_source_not_integrated",
+  "isolation_reason": "Checked compatibility/declaration-prefix owner differs from the existing branch module.",
+  "imports": [
+    "RequestProject.DRR.Divisor.TwistLocalFramesCore",
+    "RequestProject.RelativeCanonical.TensorLocalFramesCore"
+  ],
+  "joint_final_RR_checked": false,
+  "source_path": "verification/faltings-rr-20261021/isolated/5f22dd58b3ff/RequestProject/DRR/Divisor/TwistTensorCore.lean",
+  "historical_CHECK_sha256": "4baef987275aec8db228f82026f739d865cdafa55984b584edb3eb18a54c0a23",
+  "historical_CHECK_path": "verification/faltings-rr-20261021/isolated/5f22dd58b3ff/historical-CHECK.json",
+  "fresh_unchanged_source_recheck": {
+    "whole_source_exit_code": 0,
+    "elapsed_seconds": 19.546864546020515,
+    "receipt_sha256": "57e425a19cc0616ec866b5a0b727a96fb55e51582f0be9e22bde4e7bbb198c3c",
+    "job_sha256": "f6032fb8051aaecdc148d0cd5051986349aa064446de331313f50c5cdbf3a745",
+    "runner_sha256": "988dc047fa7322102ba62851182e855ec2f8833866701dee33585139e73b34e7",
+    "compiler_log_path": "verification/faltings-rr-20261021/isolated/5f22dd58b3ff/fresh-compiler.log",
+    "compiler_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "source_bytes_unchanged": true,
+    "historical_headers_preserved": true,
+    "no_artifact_emitted": true,
+    "dedicated_named_printed_axiom_audit": false,
+    "embedded_rejecting_axiom_audit": false,
+    "transitive_axiom_certification": false,
+    "compiler_success_is_not_an_axiom_audit": true,
+    "central_wrapper_accepted_field": false,
+    "wrapper_note": "The wrapper may mark accepted:false solely because it requires a printed audit. This record relies on the separately recorded actual Lean exit0 and never relabels it as an axiom-audit pass.",
+    "command": [
+      "/usr/bin/timeout",
+      "--foreground",
+      "--kill-after=1",
+      "45",
+      "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+      "-j1",
+      "-M6500",
+      "-DmaxHeartbeats=200000",
+      "-DsynthInstance.maxHeartbeats=20000",
+      "-DmaxErrors=5",
+      "RequestProject/DRR/Divisor/TwistTensorCore.lean"
+    ],
+    "cwd": "<checked-workspace>/rr-actual-construction01/vertical-index/ephemeral-check01/source",
+    "environment_sha256": "e30431e1ee0f6945c743b7ef0b0d9b4a7955a1ba7cbb402151a41fabb047d525",
+    "context_provenance": {
+      "kind": "NEW_CURRENT_OWNER_CONTEXT",
+      "environment_file": "<checked-workspace>/rr-actual-construction01/vertical-index/ephemeral-check01/compile-environment.json",
+      "environment_file_sha256": "b66cd46217907dd6196b6a86b5cf190cd43810bbf210346e2c69ebf0e53a6c6d",
+      "existing_original_runner": "<checked-workspace>/rr-actual-construction01/vertical-index/ephemeral-check01/run_one.py",
+      "existing_original_runner_sha256": "eb25de6c9c23ed696bd7d79a2716721c2166d6055e2f6d3eab56dc4e0e58ca1e",
+      "historical_owner_hashes_recovered": false,
+      "basis": "Unchanged existing environment file. Current selected direct owners are freshly pinned below. Missing historical owner hashes are not filled by inference."
+    },
+    "direct_imports": [
+      {
+        "module": "RequestProject.DRR.Divisor.TwistLocalFramesCore",
+        "path": "<temporary-check>/faltings-vertical-row-cut-20261021/build/RequestProject/DRR/Divisor/TwistLocalFramesCore.olean",
+        "resolved_owner": "<checked-workspace>/ordered-family/build/RequestProject/DRR/Divisor/TwistLocalFramesCore.olean",
+        "sha256": "3209c2a1ad52d27b63e5cd7a61985519aaf5e16adc719f39c742868390c92d00",
+        "companions": [
+          {
+            "path": "<temporary-check>/faltings-vertical-row-cut-20261021/build/RequestProject/DRR/Divisor/TwistLocalFramesCore.olean.private",
+            "resolved_owner": "<checked-workspace>/ordered-family/build/RequestProject/DRR/Divisor/TwistLocalFramesCore.olean.private",
+            "sha256": "554b98baa4b3919b8c8472db8fb166371661e2eba5db82d96e8a240536297290"
+          },
+          {
+            "path": "<temporary-check>/faltings-vertical-row-cut-20261021/build/RequestProject/DRR/Divisor/TwistLocalFramesCore.olean.server",
+            "resolved_owner": "<checked-workspace>/ordered-family/build/RequestProject/DRR/Divisor/TwistLocalFramesCore.olean.server",
+            "sha256": "f56215a96d58d23eda6eab485c5c7f6a92fdd20467c2d9eca47d605343f7bda3"
+          }
+        ],
+        "owner_evidence": {
+          "kind": "CURRENT_EXISTING_OWNER_PIN_ONLY",
+          "historical_success_in_this_exact_context_claimed": false,
+          "historical_hash_missing": true,
+          "prior_missing_hash_classification": "no_preserved_accepted_owner_hash"
+        }
+      },
+      {
+        "module": "RequestProject.RelativeCanonical.TensorLocalFramesCore",
+        "path": "<temporary-check>/faltings-vertical-row-cut-20261021/build/RequestProject/RelativeCanonical/TensorLocalFramesCore.olean",
+        "resolved_owner": "<checked-workspace>/normal-factor/build/RequestProject/RelativeCanonical/TensorLocalFramesCore.olean",
+        "sha256": "2297ffb36862a97896f610a49b6f89430f8f9bf6f595cf3b6604d0951f844977",
+        "companions": [
+          {
+            "path": "<temporary-check>/faltings-vertical-row-cut-20261021/build/RequestProject/RelativeCanonical/TensorLocalFramesCore.olean.private",
+            "resolved_owner": "<checked-workspace>/normal-factor/build/RequestProject/RelativeCanonical/TensorLocalFramesCore.olean.private",
+            "sha256": "c5159e3964ad0bb30055a55bd95c959e10a16772e423e7dfc14decdf40f686f7"
+          },
+          {
+            "path": "<temporary-check>/faltings-vertical-row-cut-20261021/build/RequestProject/RelativeCanonical/TensorLocalFramesCore.olean.server",
+            "resolved_owner": "<checked-workspace>/normal-factor/build/RequestProject/RelativeCanonical/TensorLocalFramesCore.olean.server",
+            "sha256": "ea2f57a898a18cf5181562ca4de919d429078a93e7c2a2b554ba008d27e7aa60"
+          }
+        ],
+        "owner_evidence": {
+          "kind": "CURRENT_EXISTING_OWNER_PIN_ONLY",
+          "historical_success_in_this_exact_context_claimed": false,
+          "historical_hash_missing": false,
+          "prior_missing_hash_classification": null
+        }
+      }
+    ]
+  },
+  "exact_source_completion_scan": {
+    "report_sha256": "31c179f8e363c44cceddff14faf61ac76ab478e0c16c448d0f5afa7e5f02d17f",
+    "structural_classification": "includes_proved_theorems",
+    "provenance_classification": "recorded_unchanged_accepted_dependency_prefix",
+    "declaration_counts": {
+      "lemma": 15,
+      "theorem": 3,
+      "def": 7
+    },
+    "direct_source_findings": [],
+    "embedded_rejecting_axiom_check": {
+      "present": false,
+      "exact_source_findings": [],
+      "explanation": "No collectAxioms/getAxioms/axiom assertion call or # audit command occurs in this exact file. No rejecting check is inferred from imports, names, successful compilation, or source comments."
+    },
+    "scope": "Direct source syntax/provenance only. Does not certify imported axioms or prove a joint RR endpoint."
+  },
+  "publication_claim": "Exact individually checked complete source, with stale headers retained. No transitive-axiom or jointly compiled RR certification."
+}
