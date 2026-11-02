@@ -1,0 +1,35 @@
+'ArithCoh.Archimedean.ComplexPointInsertion.ActualAmbientIdentity.ambientCohomology_identity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.ComplexPointInsertion.ActualAmbientIdentity.ambientExterior_identity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ComplexPointInsertion.ActualAmbientIdentity.ambientExterior_identity : ∀ {K : Type}
+  [inst : Field K] [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  [inst_2 :
+    CategoryTheory.HasExt
+      (CategoryTheory.Sheaf (Opens.grothendieckTopology ↥(ArithCoh.Archimedean.complexFibre C σ)) AddCommGrpCat)]
+  [CategoryTheory.HasExt
+      (CategoryTheory.Sheaf
+        (Opens.grothendieckTopology ↥(AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing }))
+        AddCommGrpCat)]
+  [CategoryTheory.EnoughInjectives
+      (CategoryTheory.Sheaf
+        (Opens.grothendieckTopology ↥(AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing }))
+        AddCommGrpCat)]
+  (p q : ArithCoh.Archimedean.ComplexRationalPoint C σ) (N : (ArithCoh.Archimedean.complexFibre C σ).Modules)
+  (hne : p ≠ q),
+  ArithCoh.Archimedean.ComplexPointInsertion.cohomologyExteriorTransport
+      (ArithCoh.Archimedean.ComplexPointInsertion.ActualSwapCohomology.cohomologyEquiv
+        (ArithCoh.Archimedean.ComplexPointInsertion.PointPair.pairBase C σ)
+        (CategoryTheory.ShortComplex.π₂.mapIso
+          (ArithCoh.Archimedean.ComplexPointInsertion.ComplexPointTotalSwapNaturality.originalSequenceSwap C σ p q N
+            hne))
+        0)
+      (ArithCoh.Archimedean.ComplexPointInsertion.ActualSwapCohomology.cohomologyEquiv
+        (ArithCoh.Archimedean.ComplexPointInsertion.PointPair.pairBase C σ)
+        (CategoryTheory.ShortComplex.π₂.mapIso
+          (ArithCoh.Archimedean.ComplexPointInsertion.ComplexPointTotalSwapNaturality.originalSequenceSwap C σ p q N
+            hne))
+        1) =
+    LinearEquiv.refl ℂ (ArithCoh.Archimedean.ComplexPointInsertion.pointLambda C σ N)

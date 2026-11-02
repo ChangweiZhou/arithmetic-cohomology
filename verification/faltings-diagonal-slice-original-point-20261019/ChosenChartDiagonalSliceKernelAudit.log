@@ -1,0 +1,395 @@
+@ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.sliceKernelSectionAlgebra : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : K →+* ℂ) →
+          (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)) →
+            (p : ArithCoh.Archimedean.ComplexRationalPoint C σ) →
+              Algebra ℂ ↑(ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.SectionRing C σ hSmooth p)
+'ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.sliceKernelSectionAlgebra' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.sliceParameterAlgebra : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : K →+* ℂ) →
+          (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)) →
+            (p : ArithCoh.Archimedean.ComplexRationalPoint C σ) →
+              Algebra (↑(ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.SectionRing C σ hSmooth p))
+                (TensorProduct ℂ ↑(ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.SectionRing C σ hSmooth p)
+                  ↑(ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.SectionRing C σ hSmooth p))
+'ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.sliceParameterAlgebra' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.sliceParameterSMul : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : K →+* ℂ) →
+          (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)) →
+            (p : ArithCoh.Archimedean.ComplexRationalPoint C σ) →
+              SMul (↑(ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.SectionRing C σ hSmooth p))
+                (TensorProduct ℂ ↑(ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.SectionRing C σ hSmooth p)
+                  ↑(ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.SectionRing C σ hSmooth p))
+'ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.sliceParameterSMul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.sliceParameterModule : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : K →+* ℂ) →
+          (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)) →
+            (p : ArithCoh.Archimedean.ComplexRationalPoint C σ) →
+              Module (↑(ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.SectionRing C σ hSmooth p))
+                (TensorProduct ℂ ↑(ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.SectionRing C σ hSmooth p)
+                  ↑(ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.SectionRing C σ hSmooth p))
+'ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.sliceParameterModule' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.sliceParameterBaseTower : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C))
+  (p : ArithCoh.Archimedean.ComplexRationalPoint C σ),
+  IsScalarTower ℂ (↑(ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.SectionRing C σ hSmooth p))
+    (TensorProduct ℂ ↑(ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.SectionRing C σ hSmooth p)
+      ↑(ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.SectionRing C σ hSmooth p))
+'ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.sliceParameterBaseTower' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.sliceParameterQuotientAlgebra : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : K →+* ℂ) →
+          (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)) →
+            (p : ArithCoh.Archimedean.ComplexRationalPoint C σ) →
+              Algebra
+                (TensorProduct ℂ ↑(ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.SectionRing C σ hSmooth p)
+                  ↑(ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.SectionRing C σ hSmooth p))
+                ↑(ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.SectionRing C σ hSmooth p)
+'ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.sliceParameterQuotientAlgebra' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.sliceParameterQuotientTower : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C))
+  (p : ArithCoh.Archimedean.ComplexRationalPoint C σ),
+  IsScalarTower (↑(ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.SectionRing C σ hSmooth p))
+    (TensorProduct ℂ ↑(ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.SectionRing C σ hSmooth p)
+      ↑(ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.SectionRing C σ hSmooth p))
+    ↑(ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.SectionRing C σ hSmooth p)
+'ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.sliceParameterQuotientTower' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.diagonalSliceBaseChangeAlgebraEquiv : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : K →+* ℂ) →
+          (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)) →
+            (p : ArithCoh.Archimedean.ComplexRationalPoint C σ) →
+              (a : ℂ) →
+                TensorProduct ↑(ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.SectionRing C σ hSmooth p) ℂ
+                    (TensorProduct ℂ ↑(ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.SectionRing C σ hSmooth p)
+                      ↑(ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.SectionRing C σ hSmooth p)) ≃ₐ[ℂ]
+                  ↑(ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.SectionRing C σ hSmooth p)
+'ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.diagonalSliceBaseChangeAlgebraEquiv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.diagonalSliceBaseChangeAlgebraEquiv_tmul : ∀ {K : Type}
+  [inst : Field K] [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C))
+  (p : ArithCoh.Archimedean.ComplexRationalPoint C σ) (a c : ℂ)
+  (t :
+    TensorProduct ℂ ↑(ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.SectionRing C σ hSmooth p)
+      ↑(ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.SectionRing C σ hSmooth p)),
+  (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.diagonalSliceBaseChangeAlgebraEquiv C σ hSmooth p a)
+      (c ⊗ₜ[↑(ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.SectionRing C σ hSmooth p)] t) =
+    (algebraMap ℂ ↑(ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.SectionRing C σ hSmooth p)) c *
+      (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.diagonalSlice C σ hSmooth p a) t
+'ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.diagonalSliceBaseChangeAlgebraEquiv_tmul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.diagonalSliceBaseChangeAlgebraEquiv_square : ∀ {K : Type}
+  [inst : Field K] [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C))
+  (p : ArithCoh.Archimedean.ComplexRationalPoint C σ) (a : ℂ)
+  (x :
+    TensorProduct ↑(ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.SectionRing C σ hSmooth p) ℂ
+      (TensorProduct ℂ ↑(ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.SectionRing C σ hSmooth p)
+        ↑(ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.SectionRing C σ hSmooth p))),
+  (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.evaluation C σ hSmooth p a)
+      ((ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.diagonalSliceBaseChangeAlgebraEquiv C σ hSmooth p a) x) =
+    (Algebra.TensorProduct.rid ↑(ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.SectionRing C σ hSmooth p) ℂ ℂ)
+      ((Algebra.TensorProduct.map (AlgHom.id ℂ ℂ)
+          (IsScalarTower.toAlgHom (↑(ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.SectionRing C σ hSmooth p))
+            (TensorProduct ℂ ↑(ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.SectionRing C σ hSmooth p)
+              ↑(ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.SectionRing C σ hSmooth p))
+            ↑(ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.SectionRing C σ hSmooth p)))
+        x)
+'ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.diagonalSliceBaseChangeAlgebraEquiv_square' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.flatKernelModuleIso : {R S Q A : Type} →
+  [inst : CommRing R] →
+    [inst_1 : CommRing S] →
+      [inst_2 : CommRing Q] →
+        [inst_3 : CommRing A] →
+          [inst_4 : Algebra R S] →
+            [inst_5 : Algebra R Q] →
+              [inst_6 : Algebra S Q] →
+                [inst_7 : IsScalarTower R S Q] →
+                  [inst_8 : Algebra R A] →
+                    [Module.Flat R Q] →
+                      Function.Surjective ⇑(algebraMap S Q) →
+                        ((ModuleCat.extendScalars Algebra.TensorProduct.includeRight.toRingHom).obj
+                            (ModuleCat.of S ↥(RingHom.ker (algebraMap S Q))) ≅
+                          ModuleCat.of (TensorProduct R A S)
+                            ↥(RingHom.ker
+                                (Algebra.TensorProduct.map (AlgHom.id A A) (IsScalarTower.toAlgHom R S Q)).toRingHom))
+'ArithCoh.Archimedean.ThetaFamily.flatKernelModuleIso' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.flatKernelModuleIso_tmul : ∀ {R S Q A : Type} [inst : CommRing R]
+  [inst_1 : CommRing S] [inst_2 : CommRing Q] [inst_3 : CommRing A] [inst_4 : Algebra R S] [inst_5 : Algebra R Q]
+  [inst_6 : Algebra S Q] [inst_7 : IsScalarTower R S Q] [inst_8 : Algebra R A] [inst_9 : Module.Flat R Q]
+  (h : Function.Surjective ⇑(algebraMap S Q)) (c : A) (s : S) (x : ↥(RingHom.ker (algebraMap S Q))),
+  ↑((CategoryTheory.ConcreteCategory.hom (ArithCoh.Archimedean.ThetaFamily.flatKernelModuleIso h).hom)
+        (c ⊗ₜ[R] s ⊗ₜ[S] x)) =
+    c ⊗ₜ[R] (s * ↑x)
+'ArithCoh.Archimedean.ThetaFamily.flatKernelModuleIso_tmul' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.diagonalSliceFlatKernelIso : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : K →+* ℂ) →
+          (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)) →
+            (p : ArithCoh.Archimedean.ComplexRationalPoint C σ) →
+              (a : ℂ) →
+                let B :=
+                  TensorProduct ↑(ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.SectionRing C σ hSmooth p) ℂ
+                    (TensorProduct ℂ ↑(ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.SectionRing C σ hSmooth p)
+                      ↑(ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.SectionRing C σ hSmooth p));
+                have φ :=
+                  Algebra.TensorProduct.map (AlgHom.id ℂ ℂ)
+                    (IsScalarTower.toAlgHom
+                      (↑(ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.SectionRing C σ hSmooth p))
+                      (TensorProduct ℂ ↑(ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.SectionRing C σ hSmooth p)
+                        ↑(ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.SectionRing C σ hSmooth p))
+                      ↑(ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.SectionRing C σ hSmooth p));
+                (ModuleCat.extendScalars Algebra.TensorProduct.includeRight.toRingHom).obj
+                    (ModuleCat.of
+                      (TensorProduct ℂ ↑(ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.SectionRing C σ hSmooth p)
+                        ↑(ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.SectionRing C σ hSmooth p))
+                      ↥(RingHom.ker
+                          (algebraMap
+                            (TensorProduct ℂ
+                              ↑(ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.SectionRing C σ hSmooth p)
+                              ↑(ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.SectionRing C σ hSmooth p))
+                            ↑(ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.SectionRing C σ hSmooth p)))) ≅
+                  ModuleCat.of B ↥(RingHom.ker φ.toRingHom)
+'ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.diagonalSliceFlatKernelIso' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.diagonalSliceFlatKernelIso_tmul : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C))
+  (p : ArithCoh.Archimedean.ComplexRationalPoint C σ) (a c : ℂ)
+  (s :
+    TensorProduct ℂ ↑(ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.SectionRing C σ hSmooth p)
+      ↑(ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.SectionRing C σ hSmooth p))
+  (x :
+    ↥(RingHom.ker
+        (algebraMap
+          (TensorProduct ℂ ↑(ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.SectionRing C σ hSmooth p)
+            ↑(ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.SectionRing C σ hSmooth p))
+          ↑(ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.SectionRing C σ hSmooth p)))),
+  ↑((CategoryTheory.ConcreteCategory.hom
+          (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.diagonalSliceFlatKernelIso C σ hSmooth p a).hom)
+        (c ⊗ₜ[↑(ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.SectionRing C σ hSmooth p)]
+            s ⊗ₜ[TensorProduct ℂ ↑(ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.SectionRing C σ hSmooth p)
+            ↑(ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.SectionRing C σ hSmooth p)]
+          x)) =
+    c ⊗ₜ[↑(ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.SectionRing C σ hSmooth p)] (s * ↑x)
+'ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.diagonalSliceFlatKernelIso_tmul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.sliceExtensionAlongEquiv : {R S : Type} →
+  [inst : CommRing R] →
+    [inst_1 : CommRing S] →
+      (e : R ≃+* S) →
+        (M : ModuleCat R) →
+          (N : ModuleCat S) →
+            (f : ↑M →ₛₗ[e.toRingHom] ↑N) → Function.Bijective ⇑f → ((ModuleCat.extendScalars e.toRingHom).obj M ≅ N)
+'ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.sliceExtensionAlongEquiv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.sliceExtensionAlongEquiv_one_tmul : ∀ {R S : Type}
+  [inst : CommRing R] [inst_1 : CommRing S] (e : R ≃+* S) (M : ModuleCat R) (N : ModuleCat S)
+  (f : ↑M →ₛₗ[e.toRingHom] ↑N) (hf : Function.Bijective ⇑f) (m : ↑M),
+  (CategoryTheory.ConcreteCategory.hom
+        (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.sliceExtensionAlongEquiv e M N f hf).hom)
+      (1 ⊗ₜ[R] m) =
+    f m
+'ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.sliceExtensionAlongEquiv_one_tmul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.sliceEqToIso_one_tmul : ∀ {R S : Type} [inst : CommRing R]
+  [inst_1 : CommRing S] (f g : R →+* S) (h : f = g) (M : ModuleCat R) (m : ↑M),
+  (CategoryTheory.ConcreteCategory.hom
+        (CategoryTheory.eqToIso (congrArg (fun a => (ModuleCat.extendScalars a).obj M) h)).hom)
+      (1 ⊗ₜ[R] m) =
+    1 ⊗ₜ[R] m
+'ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.sliceEqToIso_one_tmul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.sliceCompositeExtension_one_tmul : ∀ {R T S : Type}
+  [inst : CommRing R] [inst_1 : CommRing T] [inst_2 : CommRing S] (a : R →+* S) (t : R →+* T) (e : T ≃+* S)
+  (h : a = e.toRingHom.comp t) (M : ModuleCat R) (J : ModuleCat T) (N : ModuleCat S)
+  (k : (ModuleCat.extendScalars t).obj M ≅ J) (f : ↑J →ₛₗ[e.toRingHom] ↑N) (hf : Function.Bijective ⇑f) (m : ↑M),
+  (CategoryTheory.ConcreteCategory.hom
+        (CategoryTheory.eqToIso (congrArg (fun b => (ModuleCat.extendScalars b).obj M) h) ≪≫
+            (ModuleCat.extendScalarsComp t e.toRingHom).app M ≪≫
+              (ModuleCat.extendScalars e.toRingHom).mapIso k ≪≫
+                ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.sliceExtensionAlongEquiv e J N f hf).hom)
+      (1 ⊗ₜ[R] m) =
+    f ((CategoryTheory.ConcreteCategory.hom k.hom) (1 ⊗ₜ[R] m))
+'ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.sliceCompositeExtension_one_tmul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.sliceCompositeExtensionIso : {R T S : Type} →
+  [inst : CommRing R] →
+    [inst_1 : CommRing T] →
+      [inst_2 : CommRing S] →
+        (a : R →+* S) →
+          (t : R →+* T) →
+            (e : T ≃+* S) →
+              a = e.toRingHom.comp t →
+                (M : ModuleCat R) →
+                  (J : ModuleCat T) →
+                    (N : ModuleCat S) →
+                      ((ModuleCat.extendScalars t).obj M ≅ J) →
+                        (f : ↑J →ₛₗ[e.toRingHom] ↑N) → Function.Bijective ⇑f → ((ModuleCat.extendScalars a).obj M ≅ N)
+'ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.sliceCompositeExtensionIso' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.sliceCompositeExtensionIso_one_tmul : ∀ {R T S : Type}
+  [inst : CommRing R] [inst_1 : CommRing T] [inst_2 : CommRing S] (a : R →+* S) (t : R →+* T) (e : T ≃+* S)
+  (h : a = e.toRingHom.comp t) (M : ModuleCat R) (J : ModuleCat T) (N : ModuleCat S)
+  (k : (ModuleCat.extendScalars t).obj M ≅ J) (f : ↑J →ₛₗ[e.toRingHom] ↑N) (hf : Function.Bijective ⇑f) (m : ↑M),
+  (CategoryTheory.ConcreteCategory.hom
+        (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.sliceCompositeExtensionIso a t e h M J N k f hf).hom)
+      (1 ⊗ₜ[R] m) =
+    f ((CategoryTheory.ConcreteCategory.hom k.hom) (1 ⊗ₜ[R] m))
+'ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.sliceCompositeExtensionIso_one_tmul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.diagonalSliceIdealData : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : K →+* ℂ) →
+          (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)) →
+            (p : ArithCoh.Archimedean.ComplexRationalPoint C σ) →
+              (a : ℂ) →
+                { e //
+                  ∀ (x : ↥(RingHom.ker (Algebra.TensorProduct.lmul' ℂ).toRingHom)),
+                    ↑((CategoryTheory.ConcreteCategory.hom e.hom)
+                          (1 ⊗ₜ[TensorProduct ℂ
+                              ↑(ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.SectionRing C σ hSmooth p)
+                              ↑(ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.SectionRing C σ hSmooth p)]
+                            x)) =
+                      (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.diagonalSlice C σ hSmooth p a) ↑x }
+'ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.diagonalSliceIdealData' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.diagonalSliceIdealIso : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : K →+* ℂ) →
+          (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)) →
+            (p : ArithCoh.Archimedean.ComplexRationalPoint C σ) →
+              (a : ℂ) →
+                (ModuleCat.extendScalars
+                        (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.diagonalSlice C σ hSmooth p
+                            a).toRingHom).obj
+                    (ModuleCat.of
+                      (TensorProduct ℂ ↑(ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.SectionRing C σ hSmooth p)
+                        ↑(ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.SectionRing C σ hSmooth p))
+                      ↥(RingHom.ker (Algebra.TensorProduct.lmul' ℂ).toRingHom)) ≅
+                  ModuleCat.of ↑(ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.SectionRing C σ hSmooth p)
+                    ↥(RingHom.ker
+                        (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.evaluation C σ hSmooth p a).toRingHom)
+'ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.diagonalSliceIdealIso' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.diagonalSliceIdealIso_one_tmul : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C))
+  (p : ArithCoh.Archimedean.ComplexRationalPoint C σ) (a : ℂ)
+  (x : ↥(RingHom.ker (Algebra.TensorProduct.lmul' ℂ).toRingHom)),
+  ↑((CategoryTheory.ConcreteCategory.hom
+          (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.diagonalSliceIdealIso C σ hSmooth p a).hom)
+        (1 ⊗ₜ[TensorProduct ℂ ↑(ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.SectionRing C σ hSmooth p)
+            ↑(ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.SectionRing C σ hSmooth p)]
+          x)) =
+    (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.diagonalSlice C σ hSmooth p a) ↑x
+'ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.diagonalSliceIdealIso_one_tmul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.diagonalSliceKernelTransport : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : K →+* ℂ) →
+          (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)) →
+            (p : ArithCoh.Archimedean.ComplexRationalPoint C σ) →
+              (a : ℂ) →
+                let B :=
+                  TensorProduct ↑(ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.SectionRing C σ hSmooth p) ℂ
+                    (TensorProduct ℂ ↑(ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.SectionRing C σ hSmooth p)
+                      ↑(ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.SectionRing C σ hSmooth p));
+                have φ :=
+                  Algebra.TensorProduct.map (AlgHom.id ℂ ℂ)
+                    (IsScalarTower.toAlgHom
+                      (↑(ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.SectionRing C σ hSmooth p))
+                      (TensorProduct ℂ ↑(ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.SectionRing C σ hSmooth p)
+                        ↑(ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.SectionRing C σ hSmooth p))
+                      ↑(ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.SectionRing C σ hSmooth p));
+                ↥(RingHom.ker
+                      φ.toRingHom) →ₛₗ[(ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.diagonalSliceBaseChangeAlgebraEquiv
+                        C σ hSmooth p a).toRingEquiv.toRingHom]
+                  ↥(RingHom.ker
+                      (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.evaluation C σ hSmooth p a).toRingHom)
+'ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.diagonalSliceKernelTransport' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.diagonalSliceKernelTransport_apply : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C))
+  (p : ArithCoh.Archimedean.ComplexRationalPoint C σ) (a : ℂ),
+  let B :=
+    TensorProduct ↑(ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.SectionRing C σ hSmooth p) ℂ
+      (TensorProduct ℂ ↑(ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.SectionRing C σ hSmooth p)
+        ↑(ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.SectionRing C σ hSmooth p));
+  let φ :=
+    Algebra.TensorProduct.map (AlgHom.id ℂ ℂ)
+      (IsScalarTower.toAlgHom (↑(ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.SectionRing C σ hSmooth p))
+        (TensorProduct ℂ ↑(ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.SectionRing C σ hSmooth p)
+          ↑(ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.SectionRing C σ hSmooth p))
+        ↑(ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.SectionRing C σ hSmooth p));
+  ∀ (x : ↥(RingHom.ker φ.toRingHom)),
+    ↑((ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.diagonalSliceKernelTransport C σ hSmooth p a) x) =
+      (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.diagonalSliceBaseChangeAlgebraEquiv C σ hSmooth p a) ↑x
+'ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.diagonalSliceKernelTransport_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.diagonalSliceKernelTransport_bijective : ∀ {K : Type}
+  [inst : Field K] [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C))
+  (p : ArithCoh.Archimedean.ComplexRationalPoint C σ) (a : ℂ),
+  Function.Bijective ⇑(ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.diagonalSliceKernelTransport C σ hSmooth p a)
+'ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.diagonalSliceKernelTransport_bijective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

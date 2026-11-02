@@ -1,0 +1,25 @@
+'ArithCoh.Archimedean.ComplexPointInsertion.complexPointSwapDeterminant' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ArithCoh.Archimedean.ComplexPointInsertion.complexPointSwapDeterminant {K : Type} [Field K] [NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  [CategoryTheory.HasExt
+      (CategoryTheory.Sheaf (Opens.grothendieckTopology ↥(ArithCoh.Archimedean.complexFibre C σ)) AddCommGrpCat)]
+  (p q : ArithCoh.Archimedean.ComplexRationalPoint C σ) (hne : p ≠ q)
+  (N : (ArithCoh.Archimedean.complexFibre C σ).Modules)
+  [FiniteDimensional ℂ
+      (ArithCoh.Archimedean.ComplexPointInsertion.pointH C σ
+        (ArithCoh.DRR.Divisor.twistDown (↑p) (ArithCoh.DRR.Divisor.twistDown (↑q) N)) 0)]
+  [FiniteDimensional ℂ
+      (ArithCoh.Archimedean.ComplexPointInsertion.pointH C σ
+        (ArithCoh.DRR.Divisor.twistDown (↑p) (ArithCoh.DRR.Divisor.twistDown (↑q) N)) 1)]
+  [FiniteDimensional ℂ
+      (ArithCoh.Archimedean.ComplexPointInsertion.pointH C σ
+        (ArithCoh.DRR.Divisor.twistDown (↑q) (ArithCoh.DRR.Divisor.twistDown (↑p) N)) 0)]
+  [FiniteDimensional ℂ
+      (ArithCoh.Archimedean.ComplexPointInsertion.pointH C σ
+        (ArithCoh.DRR.Divisor.twistDown (↑q) (ArithCoh.DRR.Divisor.twistDown (↑p) N)) 1)] :
+  ArithCoh.Archimedean.ComplexPointInsertion.pointLambda C σ
+      (ArithCoh.DRR.Divisor.twistDown (↑p) (ArithCoh.DRR.Divisor.twistDown (↑q) N)) ≃ₗ[ℂ]
+    ArithCoh.Archimedean.ComplexPointInsertion.pointLambda C σ
+      (ArithCoh.DRR.Divisor.twistDown (↑q) (ArithCoh.DRR.Divisor.twistDown (↑p) N))

@@ -1,0 +1,44 @@
+'ArithCoh.Archimedean.ComplexPointInsertion.ActualSupportedQuotientSwap.point_val_ne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.ComplexPointInsertion.ActualSupportedQuotientSwap.totalQuotientSwap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.ComplexPointInsertion.ActualSupportedQuotientSwap.totalQuotientSwap_projection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.ComplexPointInsertion.ActualSupportedQuotientSwap.supportedFiltration_swap_cross' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.ComplexPointInsertion.ActualSupportedQuotientSwap.totalQuotientSwap_inv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.ComplexPointInsertion.ActualSupportedQuotientSwap.supportedFiltration_swap_inv_cross' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ComplexPointInsertion.ActualSupportedQuotientSwap.supportedFiltration_swap_cross : ∀ {K : Type}
+  [inst : Field K] [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (p q : ArithCoh.Archimedean.ComplexRationalPoint C σ) (hne : p ≠ q)
+  (N : (ArithCoh.Archimedean.complexFibre C σ).Modules) (hN : ArithCoh.RelativeCanonical.LocallyRankOne N)
+  (hMq :
+    ArithCoh.RelativeCanonical.LocallyRankOne (ArithCoh.Archimedean.ComplexPointInsertion.PointPair.middle C σ q N))
+  (hMp :
+    ArithCoh.RelativeCanonical.LocallyRankOne (ArithCoh.Archimedean.ComplexPointInsertion.PointPair.middle C σ p N)),
+  CategoryTheory.CategoryStruct.comp (ArithCoh.Archimedean.ComplexPointInsertion.PointPair.SQ C σ p q N hN hMq).f
+      (CategoryTheory.CategoryStruct.comp
+        (ArithCoh.Archimedean.ComplexPointInsertion.ActualSupportedQuotientSwap.totalQuotientSwap C σ p q hne N).hom
+        (ArithCoh.Archimedean.ComplexPointInsertion.PointPair.SQ C σ q p N hN hMp).g) =
+    ArithCoh.Archimedean.ComplexPointInsertion.GenericPairedKernelSwap.crossRestriction (↑p) (↑q) N
+@ArithCoh.Archimedean.ComplexPointInsertion.ActualSupportedQuotientSwap.supportedFiltration_swap_inv_cross : ∀
+  {K : Type} [inst : Field K] [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (p q : ArithCoh.Archimedean.ComplexRationalPoint C σ) (hne : p ≠ q)
+  (N : (ArithCoh.Archimedean.complexFibre C σ).Modules) (hN : ArithCoh.RelativeCanonical.LocallyRankOne N)
+  (hMq :
+    ArithCoh.RelativeCanonical.LocallyRankOne (ArithCoh.Archimedean.ComplexPointInsertion.PointPair.middle C σ q N))
+  (hMp :
+    ArithCoh.RelativeCanonical.LocallyRankOne (ArithCoh.Archimedean.ComplexPointInsertion.PointPair.middle C σ p N)),
+  CategoryTheory.CategoryStruct.comp (ArithCoh.Archimedean.ComplexPointInsertion.PointPair.SQ C σ q p N hN hMp).f
+      (CategoryTheory.CategoryStruct.comp
+        (ArithCoh.Archimedean.ComplexPointInsertion.ActualSupportedQuotientSwap.totalQuotientSwap C σ p q hne N).inv
+        (ArithCoh.Archimedean.ComplexPointInsertion.PointPair.SQ C σ p q N hN hMq).g) =
+    ArithCoh.Archimedean.ComplexPointInsertion.GenericPairedKernelSwap.crossRestriction (↑q) (↑p) N

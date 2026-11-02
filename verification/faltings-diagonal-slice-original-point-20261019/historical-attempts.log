@@ -1,0 +1,510 @@
+=== failed_producer | RequestProject.Archimedean.ThetaFamily.ChosenChartDiagonalSliceKernel | source 1bcad054da6fd693676b4b939b5da0389efae838cd3b4698293f66804eea5fb7 | exit 1 ===
+RequestProject/Archimedean/ThetaFamily/ChosenChartDiagonalSliceKernel.lean:98:2: error: Type mismatch
+  IsScalarTower.of_algebraMap_eq fun x => id (of_eq_true (Eq.trans (congrArg (Eq x) (one_mul x)) (eq_self x)))
+has type
+  @IsScalarTower (↑A) (↑A ⊗[ℂ] ↑A) (↑A) (sliceParameterAlgebra C σ hSmooth p).toSMul
+    (sliceParameterQuotientAlgebra C σ hSmooth p).toSMul (Algebra.id ↑A).toSMul
+but is expected to have type
+  @IsScalarTower (↑A) (↑A ⊗[ℂ] ↑A) (↑A) TensorProduct.leftHasSMul (sliceParameterQuotientAlgebra C σ hSmooth p).toSMul
+    (Algebra.id ↑A).toSMul
+RequestProject/Archimedean/ThetaFamily/ChosenChartDiagonalSliceKernel.lean:105:37: error: maximum number of errors (1; from option `maxErrors`) reached, exiting
+
+=== failed_producer | RequestProject.Archimedean.ThetaFamily.ChosenChartDiagonalSliceKernel | source e9b7f67037c694ca20daac17a3fec847d110be61563cfbd4bae0fbeec435f436 | exit 1 ===
+RequestProject/Archimedean/ThetaFamily/ChosenChartDiagonalSliceKernel.lean:113:37: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  failed to pretty print expression (use 'set_option pp.rawOnError true' for raw representation)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+RequestProject/Archimedean/ThetaFamily/ChosenChartDiagonalSliceKernel.lean:115:4: error: maximum number of errors (1; from option `maxErrors`) reached, exiting
+
+=== failed_producer | RequestProject.Archimedean.ThetaFamily.ChosenChartDiagonalSliceKernel | source 49b18fa1c3734a63625b950cadc39682674483f9def3bb918d85bf7ed1f4a0a7 | exit 1 ===
+RequestProject/Archimedean/ThetaFamily/ChosenChartDiagonalSliceKernel.lean:249:15: error: unexpected token ':='; expected ')', ',' or ':'
+RequestProject/Archimedean/ThetaFamily/ChosenChartDiagonalSliceKernel.lean:150:14: error: maximum number of errors (1; from option `maxErrors`) reached, exiting
+
+=== failed_producer | RequestProject.Archimedean.ThetaFamily.ChosenChartDiagonalSliceKernel | source a36f97efa78be3671b99c08a27ba4c87dddab4451902259710b016a7d6e612bb | exit 1 ===
+RequestProject/Archimedean/ThetaFamily/ChosenChartDiagonalSliceKernel.lean:150:14: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  failed to pretty print expression (use 'set_option pp.rawOnError true' for raw representation)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+RequestProject/Archimedean/ThetaFamily/ChosenChartDiagonalSliceKernel.lean:151:4: error: maximum number of errors (1; from option `maxErrors`) reached, exiting
+
+=== failed_producer | RequestProject.Archimedean.ThetaFamily.ChosenChartDiagonalSliceKernel | source e00f82179cbf8ad15d0c9633a0818d68f09f71262603a35c939b3ec59f9eae88 | exit 1 ===
+RequestProject/Archimedean/ThetaFamily/ChosenChartDiagonalSliceKernel.lean:168:8: error: unsolved goals
+case a.h₂.h₁.a
+K : Type
+inst✝¹ : Field K
+inst✝ : NumberField K
+C : ProjectiveFlatRelativeCurve K
+σ : K →+* ℂ
+hSmooth : SmoothOfRelativeDimension 1 (genericFibreMap C)
+p : ComplexRationalPoint C σ
+a : ℂ
+this✝¹ : Algebra ↑A ℂ := (evaluation C σ hSmooth p a).toAlgebra
+this✝ : IsScalarTower ℂ ↑A ℂ :=
+  IsScalarTower.of_algebraMap_eq fun z => Eq.symm (AlgHom.commutes (evaluation C σ hSmooth p a) z)
+B : Type := ℂ ⊗[↑A] (↑A ⊗[ℂ] ↑A)
+this : Algebra (↑A ⊗[ℂ] ↑A) B := Algebra.TensorProduct.rightAlgebra
+toRing : B →ₐ[ℂ] ↑A :=
+  let g :=
+    let __spread.0 := (diagonalSlice C σ hSmooth p a).toRingHom;
+    { toRingHom := __spread.0, commutes' := ⋯ };
+  Algebra.TensorProduct.lift (Algebra.ofId ℂ ↑A) g ⋯
+toRing_tmul : ∀ (c : ℂ) (t : ↑A ⊗[ℂ] ↑A), toRing (c ⊗ₜ[↑A] t) = (algebraMap ℂ ↑A) c * (diagonalSlice C σ hSmooth p a) t
+toTensor : ↑A →ₐ[ℂ] B :=
+  (AlgHom.restrictScalars ℂ Algebra.TensorProduct.includeRight).comp Algebra.TensorProduct.includeLeft
+toTensor_apply : ∀ (x : ↑A), toTensor x = 1 ⊗ₜ[↑A] (x ⊗ₜ[ℂ] 1)
+balance : ∀ (x : ↑A), 1 ⊗ₜ[↑A] (1 ⊗ₜ[ℂ] x) = (evaluation C σ hSmooth p a) x ⊗ₜ[↑A] 1
+x : ↑A
+⊢ 1 ⊗ₜ[↑A] (x ⊗ₜ[ℂ] 1) =
+    (((↑(AlgHom.id ℂ B)).comp Algebra.TensorProduct.includeRight.toRingHom).comp
+        Algebra.TensorProduct.includeLeftRingHom)
+      x
+RequestProject/Archimedean/ThetaFamily/ChosenChartDiagonalSliceKernel.lean:207:29: error: maximum number of errors (1; from option `maxErrors`) reached, exiting
+
+=== failed_producer | RequestProject.Archimedean.ThetaFamily.ChosenChartDiagonalSliceKernel | source b81fd8b697b8bc2d57f5b5710c9d0b593deeefa9e6938942cb4a35c755405a0e | exit 1 ===
+RequestProject/Archimedean/ThetaFamily/ChosenChartDiagonalSliceKernel.lean:207:29: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (evaluation C σ hSmooth p a) (e ?x)
+in the target expression
+  (evaluation C σ hSmooth p a).toRingHom (e ↑x) = 0
+
+K : Type
+inst✝¹ : Field K
+inst✝ : NumberField K
+C : ProjectiveFlatRelativeCurve K
+σ : K →+* ℂ
+hSmooth : SmoothOfRelativeDimension 1 (genericFibreMap C)
+p : ComplexRationalPoint C σ
+a : ℂ
+this✝¹ : Algebra ↑A ℂ := (evaluation C σ hSmooth p a).toAlgebra
+this✝ : IsScalarTower ℂ ↑A ℂ :=
+  IsScalarTower.of_algebraMap_eq fun z => Eq.symm (AlgHom.commutes (evaluation C σ hSmooth p a) z)
+B : Type := ℂ ⊗[↑A] (↑A ⊗[ℂ] ↑A)
+this : Algebra (↑A ⊗[ℂ] ↑A) B := Algebra.TensorProduct.rightAlgebra
+toRing : B →ₐ[ℂ] ↑A :=
+  let g :=
+    let __spread.0 := (diagonalSlice C σ hSmooth p a).toRingHom;
+    { toRingHom := __spread.0, commutes' := ⋯ };
+  Algebra.TensorProduct.lift (Algebra.ofId ℂ ↑A) g ⋯
+toRing_tmul : ∀ (c : ℂ) (t : ↑A ⊗[ℂ] ↑A), toRing (c ⊗ₜ[↑A] t) = (algebraMap ℂ ↑A) c * (diagonalSlice C σ hSmooth p a) t
+toTensor : ↑A →ₐ[ℂ] B :=
+  (AlgHom.restrictScalars ℂ Algebra.TensorProduct.includeRight).comp Algebra.TensorProduct.includeLeft
+toTensor_apply : ∀ (x : ↑A), toTensor x = 1 ⊗ₜ[↑A] (x ⊗ₜ[ℂ] 1)
+balance : ∀ (x : ↑A), 1 ⊗ₜ[↑A] (1 ⊗ₜ[ℂ] x) = (evaluation C σ hSmooth p a) x ⊗ₜ[↑A] 1
+e : B ≃ₐ[ℂ] ↑A := AlgEquiv.ofAlgHom toRing toTensor ⋯ ⋯
+φ : B →ₐ[ℂ] ℂ ⊗[↑A] ↑A := Algebra.TensorProduct.map (AlgHom.id ℂ ℂ) (IsScalarTower.toAlgHom (↑A) (↑A ⊗[ℂ] ↑A) ↑A)
+square : ∀ (x : B), (evaluation C σ hSmooth p a) (e x) = (Algebra.TensorProduct.rid ↑A ℂ ℂ) (φ x)
+hμ : Function.Surjective ⇑(algebraMap (↑A ⊗[ℂ] ↑A) ↑A)
+k : B ⊗[↑A ⊗[ℂ] ↑A] ↥(RingHom.ker (algebraMap (↑A ⊗[ℂ] ↑A) ↑A)) ≃ₗ[B] ↥(RingHom.ker φ.toRingHom) :=
+  (Algebra.kerTensorProductMapIdToAlgHomEquiv (↑A) (↑A ⊗[ℂ] ↑A) ↑A ℂ hμ).symm
+x : ↥(RingHom.ker φ.toRingHom)
+⊢ (evaluation C σ hSmooth p a).toRingHom (e ↑x) = 0
+RequestProject/Archimedean/ThetaFamily/ChosenChartDiagonalSliceKernel.lean:219:22: error: maximum number of errors (1; from option `maxErrors`) reached, exiting
+
+=== failed_producer | RequestProject.Archimedean.ThetaFamily.ChosenChartDiagonalSliceKernel | source 1b1b3d781eab6c842d910624553ef6f1db3d6bdc91c9715fe889b971ebab19b6 | exit 1 ===
+RequestProject/Archimedean/ThetaFamily/ChosenChartDiagonalSliceKernel.lean:220:22: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  failed to pretty print expression (use 'set_option pp.rawOnError true' for raw representation)
+in the target expression
+  failed to pretty print expression (use 'set_option pp.rawOnError true' for raw representation)
+
+case a
+K : Type
+inst✝¹ : Field K
+inst✝ : NumberField K
+C : ProjectiveFlatRelativeCurve K
+σ : K →+* ℂ
+hSmooth : SmoothOfRelativeDimension 1 (genericFibreMap C)
+p : ComplexRationalPoint C σ
+a : ℂ
+this✝¹ : failed to pretty print expression (use 'set_option pp.rawOnError true' for raw representation) :=
+  (evaluation C σ hSmooth p a).toAlgebra
+this✝ : failed to pretty print expression (use 'set_option pp.rawOnError true' for raw representation) :=
+  IsScalarTower.of_algebraMap_eq fun z => Eq.symm (AlgHom.commutes (evaluation C σ hSmooth p a) z)
+B : Type := failed to pretty print expression (use 'set_option pp.rawOnError true' for raw representation)
+this : failed to pretty print expression (use 'set_option pp.rawOnError true' for raw representation) :=
+  Algebra.TensorProduct.rightAlgebra
+toRing : failed to pretty print expression (use 'set_option pp.rawOnError true' for raw representation) :=
+  failed to pretty print expression (use 'set_option pp.rawOnError true' for raw representation)
+toRing_tmul : failed to pretty print expression (use 'set_option pp.rawOnError true' for raw representation)
+toTensor : failed to pretty print expression (use 'set_option pp.rawOnError true' for raw representation) :=
+  (AlgHom.restrictScalars ℂ Algebra.TensorProduct.includeRight).comp Algebra.TensorProduct.includeLeft
+toTensor_apply : failed to pretty print expression (use 'set_option pp.rawOnError true' for raw representation)
+balance : failed to pretty print expression (use 'set_option pp.rawOnError true' for raw representation)
+e : failed to pretty print expression (use 'set_option pp.rawOnError true' for raw representation) :=
+  AlgEquiv.ofAlgHom toRing toTensor ⋯ ⋯
+φ : failed to pretty print expression (use 'set_option pp.rawOnError true' for raw representation) :=
+  failed to pretty print expression (use 'set_option pp.rawOnError true' for raw representation)
+square : failed to pretty print expression (use 'set_option pp.rawOnError true' for raw representation)
+hμ : failed to pretty print expression (use 'set_option pp.rawOnError true' for raw representation)
+k : failed to pretty print expression (use 'set_option pp.rawOnError true' for raw representation) :=
+  failed to pretty print expression (use 'set_option pp.rawOnError true' for raw representation)
+f : ↥(RingHom.ker φ.toRingHom) →ₛₗ[e.toRingEquiv.toRingHom] ↥(RingHom.ker (evaluation C σ hSmooth p a).toRingHom) :=
+  { toFun := fun x => ⟨e ↑x, ⋯⟩, map_add' := ⋯, map_smul' := ⋯ }
+y : ↥(RingHom.ker (evaluation C σ hSmooth p a).toRingHom)
+x : B := e.symm ↑y
+⊢ failed to pretty print expression (use 'set_option pp.rawOnError true' for raw representation)
+RequestProject/Archimedean/ThetaFamily/ChosenChartDiagonalSliceKernel.lean:235:54: error: maximum number of errors (1; from option `maxErrors`) reached, exiting
+
+=== failed_producer | RequestProject.Archimedean.ThetaFamily.ChosenChartDiagonalSliceKernel | source 27a3607f0b9f28672bbe83e2086de7bb840b39a041af34edfa58d940cbad152c | exit 1 ===
+RequestProject/Archimedean/ThetaFamily/ChosenChartDiagonalSliceKernel.lean:242:54: error: Type mismatch
+  LinearEquiv.toModuleIso ?m.2100
+has type
+  ModuleCat.of ?m.2092 ?m.2094 ≅ ModuleCat.of ?m.2092 ?m.2095
+but is expected to have type
+  (ModuleCat.extendScalars ?m.2086).obj M ≅ ?m.2091
+RequestProject/Archimedean/ThetaFamily/ChosenChartDiagonalSliceKernel.lean:290:2: error: maximum number of errors (1; from option `maxErrors`) reached, exiting
+
+=== failed_producer | RequestProject.Archimedean.ThetaFamily.ChosenChartDiagonalSliceKernel | source c0f122e57d64aec16c650a086b7b225dbc00d121c3d2649ebd1370e7b535f297 | exit 1 ===
+RequestProject/Archimedean/ThetaFamily/ChosenChartDiagonalSliceKernel.lean:244:54: error: tactic execution is stuck, goal contains metavariables
+  (ModuleCat.extendScalars ?m.2137).obj M ≅ ?m.2142
+RequestProject/Archimedean/ThetaFamily/ChosenChartDiagonalSliceKernel.lean:295:2: error: maximum number of errors (1; from option `maxErrors`) reached, exiting
+
+=== failed_producer | RequestProject.Archimedean.ThetaFamily.ChosenChartDiagonalSliceKernel | source 2da3cb1e0e5aba1953eb55b7f3bed70e5d0530231ef699ffa14adc370106dea9 | exit 1 ===
+RequestProject/Archimedean/ThetaFamily/ChosenChartDiagonalSliceKernel.lean:118:49: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+RequestProject/Archimedean/ThetaFamily/ChosenChartDiagonalSliceKernel.lean:275:3: error: maximum number of errors (1; from option `maxErrors`) reached, exiting
+
+=== failed_producer | RequestProject.Archimedean.ThetaFamily.ChosenChartDiagonalSliceKernel | source d25c09c762fcf8baf2a6a8fe13370cda5d185d645f0f99f3de643208c7fa2599 | exit 1 ===
+RequestProject/Archimedean/ThetaFamily/ChosenChartDiagonalSliceKernel.lean:99:49: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+RequestProject/Archimedean/ThetaFamily/ChosenChartDiagonalSliceKernel.lean:193:3: error: maximum number of errors (1; from option `maxErrors`) reached, exiting
+
+=== failed_producer | RequestProject.Archimedean.ThetaFamily.ChosenChartDiagonalSliceKernel | source eb178675e7c721caa583382d49f524056175dc48f5b825fcbae4df7c12fc02bd | exit 1 ===
+RequestProject/Archimedean/ThetaFamily/ChosenChartDiagonalSliceKernel.lean:99:49: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+RequestProject/Archimedean/ThetaFamily/ChosenChartDiagonalSliceKernel.lean:182:3: error: maximum number of errors (1; from option `maxErrors`) reached, exiting
+
+=== failed_producer | RequestProject.Archimedean.ThetaFamily.ChosenChartDiagonalSliceKernel | source fab975f68ed34b0e31a2827e3097adb84dd7f40e71f372cee333f316333fa73d | exit 1 ===
+RequestProject/Archimedean/ThetaFamily/ChosenChartDiagonalSliceKernel.lean:48:49: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+RequestProject/Archimedean/ThetaFamily/ChosenChartDiagonalSliceKernel.lean:129:3: error: maximum number of errors (1; from option `maxErrors`) reached, exiting
+
+=== failed_producer | RequestProject.Archimedean.ThetaFamily.ChosenChartDiagonalSliceKernel | source fcd4ad0b260a55f4b774220b4be356ee4940a09a85835fd158b9ed04adc0e8e3 | exit 1 ===
+RequestProject/Archimedean/ThetaFamily/ChosenChartDiagonalSliceKernel.lean:49:49: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+RequestProject/Archimedean/ThetaFamily/ChosenChartDiagonalSliceKernel.lean:102:3: error: maximum number of errors (1; from option `maxErrors`) reached, exiting
+
+=== failed_producer | RequestProject.Archimedean.ThetaFamily.ChosenChartDiagonalSliceKernel | source 301f75b20507a4421f1eb3be35c362c65958b085a3e764dbacb1b44f06386594 | exit 1 ===
+RequestProject/Archimedean/ThetaFamily/ChosenChartDiagonalSliceKernel.lean:48:49: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+RequestProject/Archimedean/ThetaFamily/ChosenChartDiagonalSliceKernel.lean:103:3: error: maximum number of errors (1; from option `maxErrors`) reached, exiting
+
+=== failed_producer | RequestProject.Archimedean.ThetaFamily.ChosenChartDiagonalSliceKernel | source fe169f26ff6d39649c671b7e154652d51fef2e38bbbc73c16f0837631fa74909 | exit 1 ===
+RequestProject/Archimedean/ThetaFamily/ChosenChartDiagonalSliceKernel.lean:48:49: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+RequestProject/Archimedean/ThetaFamily/ChosenChartDiagonalSliceKernel.lean:109:3: error: maximum number of errors (1; from option `maxErrors`) reached, exiting
+
+=== failed_producer | RequestProject.Archimedean.ThetaFamily.ChosenChartDiagonalSliceKernel | source fc6efbff8869d5925ad5e6d23f8fec10000d46c45a467f587ef1d38a6f823c08 | exit 1 ===
+RequestProject/Archimedean/ThetaFamily/ChosenChartDiagonalSliceKernel.lean:99:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  failed to pretty print expression (use 'set_option pp.rawOnError true' for raw representation)
+in the target expression
+  failed to pretty print expression (use 'set_option pp.rawOnError true' for raw representation)
+
+K : Type
+inst✝¹ : Field K
+inst✝ : NumberField K
+C : ProjectiveFlatRelativeCurve K
+σ : K →+* ℂ
+hSmooth : SmoothOfRelativeDimension 1 (genericFibreMap C)
+p : ComplexRationalPoint C σ
+a : ℂ
+this✝¹ : failed to pretty print expression (use 'set_option pp.rawOnError true' for raw representation) :=
+  (evaluation C σ hSmooth p a).toAlgebra
+this✝ : failed to pretty print expression (use 'set_option pp.rawOnError true' for raw representation) :=
+  IsScalarTower.of_algebraMap_eq fun z => Eq.symm (AlgHom.commutes (evaluation C σ hSmooth p a) z)
+B : Type := failed to pretty print expression (use 'set_option pp.rawOnError true' for raw representation)
+this : failed to pretty print expression (use 'set_option pp.rawOnError true' for raw representation) :=
+  Algebra.TensorProduct.rightAlgebra
+e : failed to pretty print expression (use 'set_option pp.rawOnError true' for raw representation) :=
+  diagonalSliceBaseChangeAlgebraEquiv C σ hSmooth p a
+e_tmul : failed to pretty print expression (use 'set_option pp.rawOnError true' for raw representation)
+φ : failed to pretty print expression (use 'set_option pp.rawOnError true' for raw representation) :=
+  failed to pretty print expression (use 'set_option pp.rawOnError true' for raw representation)
+f : failed to pretty print expression (use 'set_option pp.rawOnError true' for raw representation) :=
+  diagonalSliceKernelTransport C σ hSmooth p a
+hf : Function.Bijective ⇑f
+t : failed to pretty print expression (use 'set_option pp.rawOnError true' for raw representation) :=
+  Algebra.TensorProduct.includeRight.toRingHom
+parameter_action : failed to pretty print expression (use 'set_option pp.rawOnError true' for raw representation)
+factor : (diagonalSlice C σ hSmooth p a).toRingHom = e.toRingEquiv.toRingHom.comp t
+M : failed to pretty print expression (use 'set_option pp.rawOnError true' for raw representation) :=
+  failed to pretty print expression (use 'set_option pp.rawOnError true' for raw representation)
+J : ModuleCat B := ModuleCat.of B ↥(RingHom.ker φ.toRingHom)
+N : failed to pretty print expression (use 'set_option pp.rawOnError true' for raw representation) :=
+  failed to pretty print expression (use 'set_option pp.rawOnError true' for raw representation)
+kIso : (ModuleCat.extendScalars t).obj M ≅ J := id (diagonalSliceFlatKernelIso C σ hSmooth p a)
+fTyped : ↑J →ₛₗ[e.toRingEquiv.toRingHom] ↑N := f
+hfTyped : Function.Bijective ⇑fTyped
+comp0 : failed to pretty print expression (use 'set_option pp.rawOnError true' for raw representation) :=
+  sliceCompositeExtensionIso (diagonalSlice C σ hSmooth p a).toRingHom t e.toRingEquiv
+comp1 : ((ModuleCat.extendScalars t).obj M ≅ J) →
+  (f : ↑J →ₛₗ[e.toRingEquiv.toRingHom] ↑N) →
+    Function.Bijective ⇑f → ((ModuleCat.extendScalars (diagonalSlice C σ hSmooth p a).toRingHom).obj M ≅ N) :=
+  comp0 factor M J N
+comp2 : (f : ↑J →ₛₗ[e.toRingEquiv.toRingHom] ↑N) →
+  Function.Bijective ⇑f → ((ModuleCat.extendScalars (diagonalSlice C σ hSmooth p a).toRingHom).obj M ≅ N) :=
+  comp1 kIso
+comp3 : Function.Bijective ⇑fTyped → ((ModuleCat.extendScalars (diagonalSlice C σ hSmooth p a).toRingHom).obj M ≅ N) :=
+  comp2 fTyped
+iso : (ModuleCat.extendScalars (diagonalSlice C σ hSmooth p a).toRingHom).obj M ≅ N := comp3 hfTyped
+x : ↥(RingHom.ker (Algebra.TensorProduct.lmul' ℂ).toRingHom)
+xM : ↑M := id x
+norm0 : failed to pretty print expression (use 'set_option pp.rawOnError true' for raw representation) :=
+  sliceCompositeExtensionIso_one_tmul (diagonalSlice C σ hSmooth p a).toRingHom t e.toRingEquiv
+norm1 : failed to pretty print expression (use 'set_option pp.rawOnError true' for raw representation) :=
+  norm0 factor M J N
+norm2 : failed to pretty print expression (use 'set_option pp.rawOnError true' for raw representation) :=
+  norm1 kIso fTyped hfTyped
+hn : failed to pretty print expression (use 'set_option pp.rawOnError true' for raw representation)
+hh : failed to pretty print expression (use 'set_option pp.rawOnError true' for raw representation)
+⊢ failed to pretty print expression (use 'set_option pp.rawOnError true' for raw representation)
+RequestProject/Archimedean/ThetaFamily/ChosenChartDiagonalSliceKernel.lean:134:2: error: maximum number of errors (1; from option `maxErrors`) reached, exiting
+
+=== failed_producer | RequestProject.Archimedean.ThetaFamily.ChosenChartDiagonalSliceKernel | source d15a603dc7153b7c6f1b787c5980e68563a4c377f68c4e0ef908be68716969e4 | exit 1 ===
+RequestProject/Archimedean/ThetaFamily/ChosenChartDiagonalSliceKernel.lean:135:2: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+
+=== failed_producer | RequestProject.Archimedean.ThetaFamily.SliceModuleComposite | source 27352f6603da107e0a8072c92fb5c93400fba0b02b32f0d180302f5996c00c5d | exit 1 ===
+RequestProject/Archimedean/ThetaFamily/SliceModuleComposite.lean:27:4: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  IsIso ((ModuleCat.extendRestrictScalarsAdj e.toRingHom).counit.app N)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+RequestProject/Archimedean/ThetaFamily/SliceModuleComposite.lean:35:2: error: maximum number of errors (1; from option `maxErrors`) reached, exiting
+
+=== excluded_diagnostic | RequestProject.Archimedean.ThetaFamily.Diagnostics.SliceKernelArgumentDiagnostic | source 832bde839ce70f9777bae38f145609df98f49ab08f6abc5133f3cbaeb5515879 | exit 1 ===
+ARGUMENT_DIAGNOSTIC_START
+ARGUMENT_CONTEXT_AND_FLAT_BINDING_READY
+RequestProject/Archimedean/ThetaFamily/Diagnostics/SliceKernelArgumentDiagnostic.lean:42:18: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+
+=== excluded_diagnostic | RequestProject.Archimedean.ThetaFamily.Diagnostics.SliceKernelArgumentDiagnostic | source 3446a02d09f13fa856eded33b63b8365a252daecbe5f45fea4bd900af59c77a6 | exit 0 ===
+FLAT_BINDING_DIAGNOSTIC_START
+FLAT_BINDING_CONTEXT_READY
+FLAT_BINDING_EXPECTED_TYPE_READY
+FLAT_BINDING_OBJECT_ALIASES_EXPOSED
+FLAT_BINDING_TYPED
+RequestProject/Archimedean/ThetaFamily/Diagnostics/SliceKernelArgumentDiagnostic.lean:43:2: warning: 'trace "FLAT_BINDING_DIAGNOSTIC_START"' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+RequestProject/Archimedean/ThetaFamily/Diagnostics/SliceKernelArgumentDiagnostic.lean:56:2: warning: 'trace "FLAT_BINDING_CONTEXT_READY"' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+RequestProject/Archimedean/ThetaFamily/Diagnostics/SliceKernelArgumentDiagnostic.lean:58:4: warning: 'trace "FLAT_BINDING_EXPECTED_TYPE_READY"' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+RequestProject/Archimedean/ThetaFamily/Diagnostics/SliceKernelArgumentDiagnostic.lean:60:4: warning: 'trace "FLAT_BINDING_OBJECT_ALIASES_EXPOSED"' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+RequestProject/Archimedean/ThetaFamily/Diagnostics/SliceKernelArgumentDiagnostic.lean:62:2: warning: 'trace "FLAT_BINDING_TYPED"' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+
+=== excluded_diagnostic | RequestProject.Archimedean.ThetaFamily.Diagnostics.SliceKernelArgumentDiagnostic | source 2018422c0e06acc5f0468b1425588ce8e7e674ca595ed8b321171396d5867034 | exit 1 ===
+ARGUMENT_DIAGNOSTIC_START
+ARGUMENT_CONTEXT_AND_FLAT_BINDING_READY
+ARGUMENT_FLAT_ISO_TYPED
+ARGUMENT_SEMILINEAR_MAP_TYPED
+RequestProject/Archimedean/ThetaFamily/Diagnostics/SliceKernelArgumentDiagnostic.lean:79:46: error: Type mismatch
+  hf
+has type
+  Function.Bijective ⇑f
+but is expected to have type
+  Function.Bijective ⇑fTyped
+ARGUMENT_BIJECTIVITY_TYPED
+RequestProject/Archimedean/ThetaFamily/Diagnostics/SliceKernelArgumentDiagnostic.lean:42:18: error: maximum number of errors (1; from option `maxErrors`) reached, exiting
+
+=== excluded_diagnostic | RequestProject.Archimedean.ThetaFamily.Diagnostics.SliceKernelArgumentDiagnostic | source f234896663fcdd57a7cea9b75f470d845fde4376efb02be778aa0ae465396efd | exit 1 ===
+ARGUMENT_DIAGNOSTIC_START
+ARGUMENT_CONTEXT_AND_FLAT_BINDING_READY
+ARGUMENT_FLAT_ISO_TYPED
+ARGUMENT_SEMILINEAR_MAP_TYPED
+ARGUMENT_BIJECTIVITY_TYPED
+RequestProject/Archimedean/ThetaFamily/Diagnostics/SliceKernelArgumentDiagnostic.lean:42:18: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+
+=== excluded_diagnostic | RequestProject.Archimedean.ThetaFamily.Diagnostics.SliceKernelArgumentDiagnostic | source 9abe46bdb1a3197337704c6af7e4cb3d23e441202556454816e820213b2edeff | exit 0 ===
+ARGUMENT_DIAGNOSTIC_START
+ARGUMENT_CONTEXT_AND_FLAT_BINDING_READY
+ARGUMENT_FLAT_ISO_TYPED
+ARGUMENT_SEMILINEAR_MAP_TYPED
+ARGUMENT_BIJECTIVITY_TYPED
+COMPOSITE_RING_MAP_ARGUMENTS_READY
+COMPOSITE_FACTOR_OBJECT_ARGUMENTS_READY
+COMPOSITE_FLAT_ARGUMENT_READY
+COMPOSITE_SEMILINEAR_ARGUMENT_READY
+ARGUMENT_COMPOSITE_INFERRED
+ARGUMENT_COMPOSITE_TYPED
+RequestProject/Archimedean/ThetaFamily/Diagnostics/SliceKernelArgumentDiagnostic.lean:43:2: warning: 'trace "ARGUMENT_DIAGNOSTIC_START"' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+RequestProject/Archimedean/ThetaFamily/Diagnostics/SliceKernelArgumentDiagnostic.lean:72:2: warning: 'trace "ARGUMENT_CONTEXT_AND_FLAT_BINDING_READY"' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+RequestProject/Archimedean/ThetaFamily/Diagnostics/SliceKernelArgumentDiagnostic.lean:76:2: warning: 'trace "ARGUMENT_FLAT_ISO_TYPED"' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+RequestProject/Archimedean/ThetaFamily/Diagnostics/SliceKernelArgumentDiagnostic.lean:78:2: warning: 'trace "ARGUMENT_SEMILINEAR_MAP_TYPED"' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+RequestProject/Archimedean/ThetaFamily/Diagnostics/SliceKernelArgumentDiagnostic.lean:80:2: warning: 'trace "ARGUMENT_BIJECTIVITY_TYPED"' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+RequestProject/Archimedean/ThetaFamily/Diagnostics/SliceKernelArgumentDiagnostic.lean:83:2: warning: 'trace "COMPOSITE_RING_MAP_ARGUMENTS_READY"' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+RequestProject/Archimedean/ThetaFamily/Diagnostics/SliceKernelArgumentDiagnostic.lean:85:2: warning: 'trace "COMPOSITE_FACTOR_OBJECT_ARGUMENTS_READY"' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+RequestProject/Archimedean/ThetaFamily/Diagnostics/SliceKernelArgumentDiagnostic.lean:87:2: warning: 'trace "COMPOSITE_FLAT_ARGUMENT_READY"' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+RequestProject/Archimedean/ThetaFamily/Diagnostics/SliceKernelArgumentDiagnostic.lean:89:2: warning: 'trace "COMPOSITE_SEMILINEAR_ARGUMENT_READY"' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+RequestProject/Archimedean/ThetaFamily/Diagnostics/SliceKernelArgumentDiagnostic.lean:91:2: warning: 'trace "ARGUMENT_COMPOSITE_INFERRED"' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+RequestProject/Archimedean/ThetaFamily/Diagnostics/SliceKernelArgumentDiagnostic.lean:94:2: warning: 'trace "ARGUMENT_COMPOSITE_TYPED"' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+
+=== excluded_diagnostic | RequestProject.Archimedean.ThetaFamily.Diagnostics.SliceKernelArgumentDiagnostic | source 24f77591f36cb85210865a5af4a9f55a62fc5f6f3a48242161a81a648bca97bc | exit 0 ===
+ARGUMENT_DIAGNOSTIC_START
+ARGUMENT_CONTEXT_AND_FLAT_BINDING_READY
+ARGUMENT_FLAT_ISO_TYPED
+ARGUMENT_SEMILINEAR_MAP_TYPED
+ARGUMENT_BIJECTIVITY_TYPED
+COMPOSITE_RING_MAP_ARGUMENTS_READY
+COMPOSITE_FACTOR_OBJECT_ARGUMENTS_READY
+COMPOSITE_FLAT_ARGUMENT_READY
+COMPOSITE_SEMILINEAR_ARGUMENT_READY
+ARGUMENT_COMPOSITE_INFERRED
+ARGUMENT_COMPOSITE_TYPED
+NORMALIZATION_ELEMENT_TYPED
+NORMALIZATION_RING_MAPS_READY
+NORMALIZATION_FACTOR_OBJECTS_READY
+NORMALIZATION_ISO_MAP_BIJECTIVITY_READY
+NORMALIZATION_THEOREM_APPLIED
+RequestProject/Archimedean/ThetaFamily/Diagnostics/SliceKernelArgumentDiagnostic.lean:44:2: warning: 'trace "ARGUMENT_DIAGNOSTIC_START"' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+RequestProject/Archimedean/ThetaFamily/Diagnostics/SliceKernelArgumentDiagnostic.lean:73:2: warning: 'trace "ARGUMENT_CONTEXT_AND_FLAT_BINDING_READY"' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+RequestProject/Archimedean/ThetaFamily/Diagnostics/SliceKernelArgumentDiagnostic.lean:77:2: warning: 'trace "ARGUMENT_FLAT_ISO_TYPED"' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+RequestProject/Archimedean/ThetaFamily/Diagnostics/SliceKernelArgumentDiagnostic.lean:79:2: warning: 'trace "ARGUMENT_SEMILINEAR_MAP_TYPED"' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+RequestProject/Archimedean/ThetaFamily/Diagnostics/SliceKernelArgumentDiagnostic.lean:81:2: warning: 'trace "ARGUMENT_BIJECTIVITY_TYPED"' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+RequestProject/Archimedean/ThetaFamily/Diagnostics/SliceKernelArgumentDiagnostic.lean:84:2: warning: 'trace "COMPOSITE_RING_MAP_ARGUMENTS_READY"' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+RequestProject/Archimedean/ThetaFamily/Diagnostics/SliceKernelArgumentDiagnostic.lean:86:2: warning: 'trace "COMPOSITE_FACTOR_OBJECT_ARGUMENTS_READY"' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+RequestProject/Archimedean/ThetaFamily/Diagnostics/SliceKernelArgumentDiagnostic.lean:88:2: warning: 'trace "COMPOSITE_FLAT_ARGUMENT_READY"' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+RequestProject/Archimedean/ThetaFamily/Diagnostics/SliceKernelArgumentDiagnostic.lean:90:2: warning: 'trace "COMPOSITE_SEMILINEAR_ARGUMENT_READY"' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+RequestProject/Archimedean/ThetaFamily/Diagnostics/SliceKernelArgumentDiagnostic.lean:92:2: warning: 'trace "ARGUMENT_COMPOSITE_INFERRED"' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+RequestProject/Archimedean/ThetaFamily/Diagnostics/SliceKernelArgumentDiagnostic.lean:95:2: warning: 'trace "ARGUMENT_COMPOSITE_TYPED"' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+RequestProject/Archimedean/ThetaFamily/Diagnostics/SliceKernelArgumentDiagnostic.lean:99:2: warning: 'trace "NORMALIZATION_ELEMENT_TYPED"' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+RequestProject/Archimedean/ThetaFamily/Diagnostics/SliceKernelArgumentDiagnostic.lean:102:2: warning: 'trace "NORMALIZATION_RING_MAPS_READY"' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+RequestProject/Archimedean/ThetaFamily/Diagnostics/SliceKernelArgumentDiagnostic.lean:104:2: warning: 'trace "NORMALIZATION_FACTOR_OBJECTS_READY"' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+RequestProject/Archimedean/ThetaFamily/Diagnostics/SliceKernelArgumentDiagnostic.lean:106:2: warning: 'trace "NORMALIZATION_ISO_MAP_BIJECTIVITY_READY"' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+RequestProject/Archimedean/ThetaFamily/Diagnostics/SliceKernelArgumentDiagnostic.lean:108:2: warning: 'trace "NORMALIZATION_THEOREM_APPLIED"' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+
+=== excluded_diagnostic | RequestProject.Archimedean.ThetaFamily.Diagnostics.SliceKernelCompositionDiagnostic | source 6e0ca15461575a0c370decfcec92965752cb588487c08f12dbe46ba2cbdd7bcd | exit 1 ===
+DATA_ALGEBRA_AND_SQUARE_READY
+DATA_KERNEL_MAP_READY
+DATA_KERNEL_BIJECTIVITY_READY
+DATA_FACTOR_AND_OBJECTS_READY
+DATA_ACTUAL_FLAT_ISO_BOUND
+RequestProject/Archimedean/ThetaFamily/Diagnostics/SliceKernelCompositionDiagnostic.lean:99:49: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+
+=== excluded_diagnostic | RequestProject.Archimedean.ThetaFamily.Diagnostics.SliceKernelCompositionDiagnostic | source a075088c1ee8f7b702ee44305039afacc5f8627e09d2decc821fbada3fc7c008 | exit 1 ===
+DATA_ALGEBRA_AND_SQUARE_READY
+DATA_KERNEL_MAP_READY
+DATA_KERNEL_BIJECTIVITY_READY
+DATA_FACTOR_AND_OBJECTS_READY
+DATA_ACTUAL_FLAT_ISO_BOUND
+RequestProject/Archimedean/ThetaFamily/Diagnostics/SliceKernelCompositionDiagnostic.lean:48:49: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+
+=== excluded_diagnostic | RequestProject.Archimedean.ThetaFamily.Diagnostics.SliceKernelCompositionDiagnostic | source af14fbd67af1bc8ef6a8b3a0c7a0de7c4c798a1d3101f927415152f5dc588cb2 | exit 1 ===
+DATA_CONTEXT_READY
+DATA_TYPED_FLAT_READY
+DATA_TYPED_MAP_BIJECTIVITY_READY
+DATA_COMPOSITE_PARTIALS_READY
+DATA_COMPOSITE_BOUND
+DATA_SUBTYPE_ASSEMBLED
+DATA_NORMALIZATION_GOAL_READY
+RequestProject/Archimedean/ThetaFamily/Diagnostics/SliceKernelCompositionDiagnostic.lean:48:49: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+
+=== excluded_diagnostic | RequestProject.Archimedean.ThetaFamily.Diagnostics.SliceKernelTypeDiagnostic | source 4b0761dffebb7f7dd8842a23f2488944cdc274c9024f7e6f2e97b8a1c9e11f56 | exit 1 ===
+SLICE_FLAT_KERNEL_ENDPOINT_ELABORATED
+SLICE_FLAT_KERNEL_DONOR_ELABORATED
+RequestProject/Archimedean/ThetaFamily/Diagnostics/SliceKernelTypeDiagnostic.lean:40:79: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.

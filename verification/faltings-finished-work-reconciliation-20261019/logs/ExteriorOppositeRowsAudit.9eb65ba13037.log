@@ -1,0 +1,27 @@
+'ArithCoh.Archimedean.ComplexPointInsertion.oppositeRowSection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.ComplexPointInsertion.oppositeRowSection'' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.ComplexPointInsertion.oppositeRow_split' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.ComplexPointInsertion.rowExterior_opposite_tmul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ArithCoh.Archimedean.ComplexPointInsertion.rowExterior_opposite_tmul.{u_1, u_2, u_3, u_4, u_5, u_6} {U : Type u_1}
+  {T : Type u_2} {V : Type u_3} {U' : Type u_4} {T' : Type u_5} {V' : Type u_6} [AddCommGroup U] [Module ℂ U]
+  [AddCommGroup T] [Module ℂ T] [AddCommGroup V] [Module ℂ V] [AddCommGroup U'] [Module ℂ U'] [AddCommGroup T']
+  [Module ℂ T'] [AddCommGroup V'] [Module ℂ V'] (E : ArithCoh.DRR.InsertionMaps.ExactRow ℂ U T V)
+  (E' : ArithCoh.DRR.InsertionMaps.ExactRow ℂ U' T' V') (τ : T ≃ₗ[ℂ] T') (a : U ≃ₗ[ℂ] V') (b : U' ≃ₗ[ℂ] V)
+  (ha : E'.q ∘ₗ ↑τ ∘ₗ E.i = ↑a) (hb : E.q ∘ₗ ↑τ.symm ∘ₗ E'.i = ↑b) [FiniteDimensional ℂ U] [FiniteDimensional ℂ T]
+  [FiniteDimensional ℂ V] [FiniteDimensional ℂ U'] [FiniteDimensional ℂ T'] [FiniteDimensional ℂ V']
+  (u : ↥(ArithCoh.Archimedean.ComplexPointInsertion.TopExterior U))
+  (v : ↥(ArithCoh.Archimedean.ComplexPointInsertion.TopExterior V)) :
+  (ArithCoh.Archimedean.ComplexPointInsertion.topExteriorTransport τ)
+      ((ArithCoh.Archimedean.ComplexPointInsertion.rowExterior E) (u ⊗ₜ[ℂ] v)) =
+    (-1) ^ (Module.finrank ℂ U * Module.finrank ℂ V) •
+      (ArithCoh.Archimedean.ComplexPointInsertion.rowExterior E')
+        ((ArithCoh.Archimedean.ComplexPointInsertion.topExteriorTransport b.symm) v ⊗ₜ[ℂ]
+          (ArithCoh.Archimedean.ComplexPointInsertion.topExteriorTransport a) u)

@@ -1,0 +1,141 @@
+'ArithCoh.Archimedean.exists_principalLocalization_opens_refinement' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.complexFibre_exists_originalConormal_refinement' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.NormalDeterminantFrameChange.dualDeterminantFrame_change_basis' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.NormalDeterminantFrameChange.dualDeterminantFrame_symm_one_apply_ιMulti' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.refinedOriginalRestrictionIso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.refinedConormalFrame' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.refinedNormalFrame' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.originalConormalTransition_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.ComplexFibreExtendedConormal.standardConormalIso' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.ComplexFibreExtendedConormal.refinedConormalIso' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.ComplexFibreNormalDeterminantFrame.conormalBasisIso' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.ComplexFibreNormalDeterminantFrame.conormalBasis' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.ComplexFibreNormalDeterminantFrame.normalFactorIso' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.ComplexFibreNormalDeterminantFrame.normalFactorIso_coordinate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.ComplexFibreNormalDeterminantFrame.normalFactor_generator_evaluation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.complexFibre_exists_originalConormal_refinement : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (i : Fin (C.dimension + 1)) {T : CommRingCat}
+  (f : ArithCoh.Archimedean.ComplexFibreExtendedConormal.chartRing C.toProjectiveFlatRelativeCurve σ i ⟶ T)
+  (q : ↥(AlgebraicGeometry.Spec T)),
+  ∃ k r q' a,
+    have ℓ := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap (↑T) (Localization.Away r)));
+    ℓ q' = q ∧
+      CategoryTheory.CategoryStruct.comp
+          (ArithCoh.Archimedean.ComplexFibreExtendedConormal.refinedChartMap C.toProjectiveFlatRelativeCurve σ i
+            (CategoryTheory.CategoryStruct.comp f (CommRingCat.ofHom (algebraMap (↑T) (Localization.Away r)))))
+          (ArithCoh.Archimedean.complexFibreι C.toProjectiveFlatRelativeCurve σ) =
+        CategoryTheory.CategoryStruct.comp a (ArithCoh.RelativeCanonical.conormalCover C k).ι
+@ArithCoh.Archimedean.NormalDeterminantFrameChange.dualDeterminantFrame_change_basis : ∀ {R : Type u_1} {M : Type u_2}
+  [inst : CommRing R] [inst_1 : AddCommGroup M] [inst_2 : Module R M] {n : ℕ} (b c : Module.Basis (Fin n) R M)
+  (φ : Module.Dual R ↥(⋀[R]^n M)),
+  (ArithCoh.RelativeCanonical.dualDeterminantFrame b) φ =
+    (c.toMatrix ⇑b).det * (ArithCoh.RelativeCanonical.dualDeterminantFrame c) φ
+@ArithCoh.Archimedean.ComplexFibreNormalDeterminantFrame.conormalBasis : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K) →
+        (σ : K →+* ℂ) →
+          (i : Fin (C.dimension + 1)) →
+            {T : CommRingCat} →
+              (f :
+                  ArithCoh.Archimedean.ComplexFibreExtendedConormal.chartRing C.toProjectiveFlatRelativeCurve σ i ⟶ T) →
+                [AlgebraicGeometry.IsOpenImmersion (AlgebraicGeometry.Spec.map f)] →
+                  (k : C.regularImmersion.ι) →
+                    (a : AlgebraicGeometry.Spec T ⟶ ↑(ArithCoh.RelativeCanonical.conormalCover C k)) →
+                      CategoryTheory.CategoryStruct.comp
+                            (ArithCoh.Archimedean.ComplexFibreExtendedConormal.refinedChartMap
+                              C.toProjectiveFlatRelativeCurve σ i f)
+                            (ArithCoh.Archimedean.complexFibreι C.toProjectiveFlatRelativeCurve σ) =
+                          CategoryTheory.CategoryStruct.comp a (ArithCoh.RelativeCanonical.conormalCover C k).ι →
+                        Module.Basis (Fin C.codimension) ↑T
+                          ↑(ArithCoh.Archimedean.ComplexFibreExtendedConormal.extendedConormalModule
+                              C.toProjectiveFlatRelativeCurve σ i f)
+@ArithCoh.Archimedean.ComplexFibreNormalDeterminantFrame.normalFactorIso : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K) →
+        (σ : K →+* ℂ) →
+          (i : Fin (C.dimension + 1)) →
+            {T : CommRingCat} →
+              (f :
+                  ArithCoh.Archimedean.ComplexFibreExtendedConormal.chartRing C.toProjectiveFlatRelativeCurve σ i ⟶ T) →
+                [inst_2 : AlgebraicGeometry.IsOpenImmersion (AlgebraicGeometry.Spec.map f)] →
+                  (k : C.regularImmersion.ι) →
+                    (a : AlgebraicGeometry.Spec T ⟶ ↑(ArithCoh.RelativeCanonical.conormalCover C k)) →
+                      CategoryTheory.CategoryStruct.comp
+                            (ArithCoh.Archimedean.ComplexFibreExtendedConormal.refinedChartMap
+                              C.toProjectiveFlatRelativeCurve σ i f)
+                            (ArithCoh.Archimedean.complexFibreι C.toProjectiveFlatRelativeCurve σ) =
+                          CategoryTheory.CategoryStruct.comp a (ArithCoh.RelativeCanonical.conormalCover C k).ι →
+                        ((ArithCoh.Archimedean.complexLine C.toProjectiveFlatRelativeCurve σ
+                                (ArithCoh.RelativeCanonical.arithmeticNormalDeterminant C)).restrict
+                            (ArithCoh.Archimedean.ComplexFibreExtendedConormal.refinedChartMap
+                              C.toProjectiveFlatRelativeCurve σ i f) ≅
+                          AlgebraicGeometry.tilde
+                            (ModuleCat.of (↑T)
+                              (Module.Dual ↑T
+                                ↥(⋀[↑T]^C.codimension
+                                    ↑(ArithCoh.Archimedean.ComplexFibreExtendedConormal.extendedConormalModule
+                                        C.toProjectiveFlatRelativeCurve σ i f)))))
+@ArithCoh.Archimedean.ComplexFibreNormalDeterminantFrame.normalFactorIso_coordinate : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (i : Fin (C.dimension + 1)) {T : CommRingCat}
+  (f : ArithCoh.Archimedean.ComplexFibreExtendedConormal.chartRing C.toProjectiveFlatRelativeCurve σ i ⟶ T)
+  [inst_2 : AlgebraicGeometry.IsOpenImmersion (AlgebraicGeometry.Spec.map f)] (k : C.regularImmersion.ι)
+  (a : AlgebraicGeometry.Spec T ⟶ ↑(ArithCoh.RelativeCanonical.conormalCover C k))
+  (h :
+    CategoryTheory.CategoryStruct.comp
+        (ArithCoh.Archimedean.ComplexFibreExtendedConormal.refinedChartMap C.toProjectiveFlatRelativeCurve σ i f)
+        (ArithCoh.Archimedean.complexFibreι C.toProjectiveFlatRelativeCurve σ) =
+      CategoryTheory.CategoryStruct.comp a (ArithCoh.RelativeCanonical.conormalCover C k).ι),
+  CategoryTheory.CategoryStruct.comp
+      (ArithCoh.Archimedean.refinedNormalFrame C σ T
+          (ArithCoh.Archimedean.ComplexFibreExtendedConormal.refinedChartMap C.toProjectiveFlatRelativeCurve σ i f) k a
+          h).inv
+      (CategoryTheory.CategoryStruct.comp
+        (ArithCoh.Archimedean.ComplexFibreNormalDeterminantFrame.normalFactorIso C σ i f k a h).hom
+        ((AlgebraicGeometry.tilde.functor T).map
+          (ArithCoh.RelativeCanonical.dualDeterminantFrame
+                (ArithCoh.Archimedean.ComplexFibreNormalDeterminantFrame.conormalBasis C σ i f k a
+                  h)).toModuleIso.hom)) =
+    AlgebraicGeometry.tildeSelf.inv
+@ArithCoh.Archimedean.ComplexFibreNormalDeterminantFrame.normalFactor_generator_evaluation : ∀ {K : Type}
+  [inst : Field K] [inst_1 : NumberField K] (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K)
+  (σ : K →+* ℂ) (i : Fin (C.dimension + 1)) {T : CommRingCat}
+  (f : ArithCoh.Archimedean.ComplexFibreExtendedConormal.chartRing C.toProjectiveFlatRelativeCurve σ i ⟶ T)
+  [inst_2 : AlgebraicGeometry.IsOpenImmersion (AlgebraicGeometry.Spec.map f)] (k : C.regularImmersion.ι)
+  (a : AlgebraicGeometry.Spec T ⟶ ↑(ArithCoh.RelativeCanonical.conormalCover C k))
+  (h :
+    CategoryTheory.CategoryStruct.comp
+        (ArithCoh.Archimedean.ComplexFibreExtendedConormal.refinedChartMap C.toProjectiveFlatRelativeCurve σ i f)
+        (ArithCoh.Archimedean.complexFibreι C.toProjectiveFlatRelativeCurve σ) =
+      CategoryTheory.CategoryStruct.comp a (ArithCoh.RelativeCanonical.conormalCover C k).ι),
+  ((ArithCoh.RelativeCanonical.dualDeterminantFrame
+            (ArithCoh.Archimedean.ComplexFibreNormalDeterminantFrame.conormalBasis C σ i f k a h)).symm
+        1)
+      ((exteriorPower.ιMulti (↑T) C.codimension)
+        ⇑(ArithCoh.Archimedean.ComplexFibreNormalDeterminantFrame.conormalBasis C σ i f k a h)) =
+    1

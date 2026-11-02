@@ -1,0 +1,72 @@
+'ArithCoh.Archimedean.complexFibreMultiplicativeGreen_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.complexFibreMultiplicativeGreen_reciprocity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.ComplexPointInsertion.ActualAnalyticGreenNormInterchange.pointDownNorm_two_order' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ComplexPointInsertion.ActualAnalyticGreenNormInterchange.pointDownNorm_two_order : ∀ {K : Type}
+  [inst : Field K] [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C))
+  (P : ArithCoh.Archimedean.ComplexFibreFiniteFramePartition C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf))
+  (A : ArithCoh.Archimedean.ComplexFibreSmoothAreaDensity C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf))
+  (hConnected : PreconnectedSpace (ArithCoh.Archimedean.ComplexRationalPoint C σ))
+  [inst_2 :
+    CategoryTheory.HasExt
+      (CategoryTheory.Sheaf (Opens.grothendieckTopology ↥(ArithCoh.Archimedean.complexFibre C σ)) AddCommGrpCat)]
+  [inst_3 : AlgebraicGeometry.IsSeparated (ArithCoh.Archimedean.complexFibreMap C σ)]
+  [inst_4 : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.complexFibreMap C σ)]
+  [inst_5 :
+    CategoryTheory.HasExt
+      (CategoryTheory.Sheaf
+        (Opens.grothendieckTopology ↥(AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing }))
+        AddCommGrpCat)]
+  [inst_6 :
+    CategoryTheory.EnoughInjectives
+      (CategoryTheory.Sheaf
+        (Opens.grothendieckTopology ↥(AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing }))
+        AddCommGrpCat)]
+  (p q : ArithCoh.Archimedean.ComplexRationalPoint C σ) (hne : p ≠ q)
+  (N : (ArithCoh.Archimedean.complexFibre C σ).Modules) (hN : ArithCoh.RelativeCanonical.LocallyRankOne N)
+  (hMq :
+    ArithCoh.RelativeCanonical.LocallyRankOne (ArithCoh.Archimedean.ComplexPointInsertion.PointPair.middle C σ q N))
+  (hMp :
+    ArithCoh.RelativeCanonical.LocallyRankOne (ArithCoh.Archimedean.ComplexPointInsertion.PointPair.middle C σ p N))
+  [inst_7 : FiniteDimensional ℂ (ArithCoh.Archimedean.ComplexPointInsertion.pointH C σ N 0)]
+  [inst_8 : FiniteDimensional ℂ (ArithCoh.Archimedean.ComplexPointInsertion.pointH C σ N 1)]
+  (ν : ArithCoh.Archimedean.ComplexPointInsertion.pointLambda C σ N → ℝ),
+  (∀ (c : ℂ) (w : ArithCoh.Archimedean.ComplexPointInsertion.pointLambda C σ N), ν (c • w) = ‖c‖ * ν w) →
+    ∀ (cNp : InnerProductSpace.Core ℂ ↑(ArithCoh.RelativeCanonical.GeometricComplexPointFibre N ↑p))
+      (cNq : InnerProductSpace.Core ℂ ↑(ArithCoh.RelativeCanonical.GeometricComplexPointFibre N ↑q))
+      (z :
+        ArithCoh.Archimedean.ComplexPointInsertion.pointLambda C σ
+          (ArithCoh.Archimedean.ComplexPointInsertion.PointPair.source C σ p q N)),
+      ArithCoh.Archimedean.ComplexPointInsertion.pointDownNorm C σ p (ArithCoh.DRR.Divisor.twistDown (↑q) N) hMq
+          (ArithCoh.Archimedean.ComplexPointInsertion.pointDownNorm C σ q N hN ν
+            (ArithCoh.Archimedean.ComplexPointInsertion.coreNorm cNq))
+          (ArithCoh.Archimedean.ComplexPointInsertion.coreNorm
+            (ArithCoh.Archimedean.ComplexPointInsertion.ActualOffSupportFibreTensor.twistGreenCore C σ p q hne N cNp
+              (ArithCoh.Archimedean.complexFibreMultiplicativeGreen C σ hSmooth P A hConnected q p)
+              (ArithCoh.Archimedean.complexFibreMultiplicativeGreen_pos C σ hSmooth P A hConnected q p hne)))
+          z =
+        ArithCoh.Archimedean.ComplexPointInsertion.pointDownNorm C σ q (ArithCoh.DRR.Divisor.twistDown (↑p) N) hMp
+          (ArithCoh.Archimedean.ComplexPointInsertion.pointDownNorm C σ p N hN ν
+            (ArithCoh.Archimedean.ComplexPointInsertion.coreNorm cNp))
+          (ArithCoh.Archimedean.ComplexPointInsertion.coreNorm
+            (ArithCoh.Archimedean.ComplexPointInsertion.ActualOffSupportFibreTensor.twistGreenCore C σ q p (Ne.symm hne)
+              N cNq (ArithCoh.Archimedean.complexFibreMultiplicativeGreen C σ hSmooth P A hConnected p q)
+              (ArithCoh.Archimedean.complexFibreMultiplicativeGreen_pos C σ hSmooth P A hConnected p q (Ne.symm hne))))
+          ((ArithCoh.Archimedean.ComplexPointInsertion.cohomologyExteriorTransport
+              (ArithCoh.Archimedean.ComplexPointInsertion.ActualSwapCohomology.cohomologyEquiv
+                (ArithCoh.Archimedean.ComplexPointInsertion.PointPair.pairBase C σ)
+                (CategoryTheory.ShortComplex.π₁.mapIso
+                  (ArithCoh.Archimedean.ComplexPointInsertion.ComplexPointTotalSwapNaturality.originalSequenceSwap C σ p
+                    q N hne))
+                0)
+              (ArithCoh.Archimedean.ComplexPointInsertion.ActualSwapCohomology.cohomologyEquiv
+                (ArithCoh.Archimedean.ComplexPointInsertion.PointPair.pairBase C σ)
+                (CategoryTheory.ShortComplex.π₁.mapIso
+                  (ArithCoh.Archimedean.ComplexPointInsertion.ComplexPointTotalSwapNaturality.originalSequenceSwap C σ p
+                    q N hne))
+                1))
+            z)

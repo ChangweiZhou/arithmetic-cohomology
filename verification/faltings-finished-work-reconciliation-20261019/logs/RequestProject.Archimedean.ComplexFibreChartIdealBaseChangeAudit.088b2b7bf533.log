@@ -1,0 +1,39 @@
+'ArithCoh.Archimedean.ComplexFibreChartIdealBaseChange.curve_flat' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.ComplexFibreChartIdealBaseChange.idealEquiv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.ComplexFibreChartIdealBaseChange.idealEquiv_tmul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.ComplexFibreChartIdealBaseChange.idealEquiv_inclusion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ComplexFibreChartIdealBaseChange.idealEquiv : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : K →+* ℂ) →
+          (i : Fin (C.dimension + 1)) →
+            TensorProduct (↑(ArithCoh.Archimedean.ComplexFibreChartIdealBaseChange.Ambient C i))
+                (TensorProduct (NumberField.RingOfIntegers K) ℂ
+                  ↑(ArithCoh.Archimedean.ComplexFibreChartIdealBaseChange.Ambient C i))
+                ↥(ArithCoh.Archimedean.ComplexFibreChartIdealBaseChange.originalIdeal C
+                    i) ≃ₗ[TensorProduct (NumberField.RingOfIntegers K) ℂ
+                ↑(ArithCoh.Archimedean.ComplexFibreChartIdealBaseChange.Ambient C i)]
+              ↥(ArithCoh.Archimedean.ComplexFibreChartIdealBaseChange.tensorIdeal C σ i)
+@ArithCoh.Archimedean.ComplexFibreChartIdealBaseChange.idealEquiv_tmul : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ) (i : Fin (C.dimension + 1))
+  (x : ℂ) (y : ↑(ArithCoh.Archimedean.ComplexFibreChartIdealBaseChange.Ambient C i))
+  (z : ↥(ArithCoh.Archimedean.ComplexFibreChartIdealBaseChange.originalIdeal C i)),
+  ↑((ArithCoh.Archimedean.ComplexFibreChartIdealBaseChange.idealEquiv C σ i)
+        (x ⊗ₜ[NumberField.RingOfIntegers K] y ⊗ₜ[↑(ArithCoh.Archimedean.ComplexFibreChartIdealBaseChange.Ambient C i)]
+          z)) =
+    x ⊗ₜ[NumberField.RingOfIntegers K] (y * ↑z)
+@ArithCoh.Archimedean.ComplexFibreChartIdealBaseChange.idealEquiv_inclusion : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (i : Fin (C.dimension + 1)),
+  Submodule.subtype (ArithCoh.Archimedean.ComplexFibreChartIdealBaseChange.tensorIdeal C σ i) ∘ₗ
+      ↑(ArithCoh.Archimedean.ComplexFibreChartIdealBaseChange.idealEquiv C σ i) =
+    ArithCoh.Archimedean.ComplexFibreChartIdealBaseChange.extendedInclusion C σ i

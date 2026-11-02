@@ -1,0 +1,108 @@
+'ArithCoh.Archimedean.ComplexFibreChartIdealExtension.extensionAlongEquiv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.ComplexFibreChartIdealExtension.extensionAlongEquiv_one_tmul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.ComplexFibreChartIdealExtension.ambientProjection_factor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.ComplexFibreChartIdealExtension.idealExtensionIso' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.ComplexFibreChartIdealExtension.idealExtensionIso_one_tmul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.complexLineChartRestrictionIso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.complexFibreEmbeddingChartSectionSquare' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.complexFibreEmbeddingChartRingSquare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.ComplexFibreConormalChartComparison.conormalModuleIso' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.ComplexFibreConormalChartComparison.originalConormalAffineIso' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.ComplexFibreConormalChartComparison.actualConormalAffineIso' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.ComplexFibreConormalChartComparison.complexConormalChartIso' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.ComplexFibreConormalChartComparison.conormalModuleIso_one_tmul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.RelativeCanonical.affineTildePullbackIso_homEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.RelativeCanonical.affineTildePullbackIso_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.originalIdealSectionsIso_inclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.originalIdealSectionsIso_inclusion_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.originalIdealAffineTildeIso_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+@idealExtensionIso : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : K →+* ℂ) →
+          (i : Fin (C.dimension + 1)) →
+            (ModuleCat.extendScalars (ambientProjection C σ i)).obj
+                (ModuleCat.of ↑(ComplexFibreChartIdealBaseChange.Ambient C i)
+                  ↥(ComplexFibreChartIdealBaseChange.originalIdeal C i)) ≅
+              ModuleCat.of
+                ↑((complexProjectiveAmbient C σ).presheaf.obj (Opposite.op (complexProjectiveAmbientChartOpen C σ i)))
+                ↥(ComplexFibreActualChartIdeal.actualIdeal C σ i)
+@idealExtensionIso_one_tmul : ∀ {K : Type} [inst : Field K] [inst_1 : NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ) (i : Fin (C.dimension + 1))
+  (z : ↥(ComplexFibreChartIdealBaseChange.originalIdeal C i)),
+  ↑((CategoryTheory.ConcreteCategory.hom (idealExtensionIso C σ i).hom)
+        (1 ⊗ₜ[↑(ComplexFibreChartIdealBaseChange.Ambient C i)] z)) =
+    (ambientProjection C σ i) ↑z
+@complexLineChartRestrictionIso : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : K →+* ℂ) →
+          (i : Fin (C.dimension + 1)) →
+            (M : C.X.Modules) →
+              (complexLine C σ M).restrict (complexFibreCurveChart_isAffineOpen C σ i).fromSpec ≅
+                (AlgebraicGeometry.Scheme.Modules.pullback
+                      (AlgebraicGeometry.Spec.map
+                        (AlgebraicGeometry.Scheme.Hom.app (complexFibreι C σ) (C.curveStandardOpen i)))).obj
+                  (M.restrict (ArithCoh.Curves.ProjectiveFlatRelativeCurve.curveStandardOpen_isAffine C i).fromSpec)
+@complexConormalChartIso : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : K →+* ℂ) →
+          (i : Fin (C.dimension + 1)) →
+            (complexLine C σ (immersionConormalSheaf C.embedding)).restrict
+                (complexFibreCurveChart_isAffineOpen C σ i).fromSpec ≅
+              (immersionConormalSheaf (complexFibreProjectiveEmbedding C σ)).restrict
+                (complexFibreCurveChart_isAffineOpen C σ i).fromSpec
+@conormalModuleIso_one_tmul : ∀ {K : Type} [inst : Field K] [inst_1 : NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ) (i : Fin (C.dimension + 1))
+  (z : ↥(ComplexFibreChartIdealBaseChange.originalIdeal C i)),
+  (CategoryTheory.ConcreteCategory.hom (conormalModuleIso C σ i).hom)
+      (1 ⊗ₜ[↑(ComplexFibreChartIdealBaseChange.Curve C i)] (1 ⊗ₜ[↑(ComplexFibreChartIdealBaseChange.Ambient C i)] z)) =
+    1 ⊗ₜ[↑((complexProjectiveAmbient C σ).presheaf.obj (Opposite.op (complexProjectiveAmbientChartOpen C σ i)))]
+      (CategoryTheory.ConcreteCategory.hom (idealExtensionIso C σ i).hom)
+        (1 ⊗ₜ[↑(ComplexFibreChartIdealBaseChange.Ambient C i)] z)
+@affineTildePullbackIso_unit : ∀ {B A : CommRingCat} (φ : B ⟶ A) (M : ModuleCat ↑B),
+  CategoryTheory.CategoryStruct.comp ((affineTildePullbackSourceAdjunction φ).unit.app M)
+      ((AlgebraicGeometry.moduleSpecΓFunctor.comp (ModuleCat.restrictScalars (CommRingCat.Hom.hom φ))).map
+        ((affineTildePullbackIso φ).hom.app M)) =
+    (affineTildePullbackTargetAdjunction φ).unit.app M
+@originalIdealAffineTildeIso_unit : ∀ {X Y : AlgebraicGeometry.Scheme} (i : X ⟶ Y) (U : Y.Opens)
+  [inst : SheafOfModules.IsQuasicoherent (immersionIdealSheaf i)] (hU : AlgebraicGeometry.IsAffineOpen U),
+  CategoryTheory.CategoryStruct.comp
+      (AlgebraicGeometry.tilde.adjunction.unit.app
+        (ModuleCat.of ↑(Y.presheaf.obj (Opposite.op U))
+          ↥(RingHom.ker (CommRingCat.Hom.hom (AlgebraicGeometry.Scheme.Hom.app i U)))))
+      (CategoryTheory.CategoryStruct.comp
+        (AlgebraicGeometry.moduleSpecΓFunctor.map
+          (CategoryTheory.CategoryStruct.comp (originalIdealAffineTildeIso i U hU).inv
+            ((AlgebraicGeometry.Scheme.Modules.restrictFunctorComp hU.isoSpec.inv U.ι).hom.app
+              (immersionIdealSheaf i))))
+        (originalAffineSectionsLinearIso (immersionIdealSheaf i) U hU).hom) =
+    (originalIdealSectionsIso i U).inv

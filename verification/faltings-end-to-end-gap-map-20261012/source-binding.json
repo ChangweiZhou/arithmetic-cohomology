@@ -1,0 +1,1134 @@
+{
+  "as_of_utc": "2026-10-12T04:35:00.515566+00:00",
+  "paper": "Calculus on arithmetic surfaces (1984)",
+  "document_sha256": "05f1245a5be3701ffcf2f1c86c47be839f00f680354aadf9d9a75db03be1b2d4",
+  "note": "Source binding, not a kernel acceptance receipt. Classification and remaining premises are in the document.",
+  "sources": [
+    {
+      "path": "RequestProject/RelativeCanonical/GeometricComplexPointFibre.lean",
+      "source": "uncompiled candidate",
+      "revision_reference": null,
+      "sha256": "ae86e2c5f7cc7259e1c012299c9b63fb3e57ee43a60436b0851cde5f0f3beac7",
+      "declarations": [
+        {
+          "line": 29,
+          "text": "abbrev GeometricComplexPointFibre : ModuleCat \u2102 :="
+        },
+        {
+          "line": 35,
+          "text": "def pointPullbackFrameIso (U : X.Opens)"
+        },
+        {
+          "line": 50,
+          "text": "def geometricComplexUnitFibreIso :"
+        },
+        {
+          "line": 60,
+          "text": "def geometricComplexPointFibreCoordinates (U : X.Opens)"
+        },
+        {
+          "line": 69,
+          "text": "theorem geometricComplexPointFibreCoordinates_injective (U : X.Opens)"
+        }
+      ]
+    },
+    {
+      "path": "RequestProject/RelativeCanonical/GeometricComplexPointFrameChange.lean",
+      "source": "uncompiled candidate",
+      "revision_reference": null,
+      "sha256": "238f1dee716e96d8e2a22166f3f25d19c7a695d423da25bb1d231c1aa3816d12",
+      "declarations": [
+        {
+          "line": 24,
+          "text": "theorem pointPullbackFrameIso_change (U : X.Opens)"
+        },
+        {
+          "line": 41,
+          "text": "def geometricComplexPointFrameTransition : \u2102 :="
+        },
+        {
+          "line": 46,
+          "text": "theorem geometricComplexPointFrameTransition_apply"
+        },
+        {
+          "line": 63,
+          "text": "theorem geometricComplexPointFrameTransition_ne_zero :"
+        }
+      ]
+    },
+    {
+      "path": "RequestProject/Faltings/Calculus/Theorem1CanonicalBergmanEvaluation.lean",
+      "source": "current main",
+      "revision_reference": "e182418fdeee90c39e0c5cd7981e7ca4bbab54b5",
+      "sha256": "09812936894e48436825e8ad6cb047de2ffbf0adb1f59f2be6bc688158011835",
+      "declarations": [
+        {
+          "line": 86,
+          "text": "noncomputable def complexFibreOmegaH0EvalContinuous"
+        },
+        {
+          "line": 95,
+          "text": "noncomputable def complexFibreOmegaH0EvalRiesz"
+        },
+        {
+          "line": 100,
+          "text": "theorem complexFibreOmegaH0EvalRiesz_inner"
+        },
+        {
+          "line": 110,
+          "text": "theorem complexFibreOmegaH0Eval_parseval"
+        },
+        {
+          "line": 136,
+          "text": "theorem complexFibreOmegaH0DiagonalDensity_basis_independent"
+        },
+        {
+          "line": 148,
+          "text": "theorem complexFibreOmegaH0DiagonalDensity_eq_evalNorm"
+        },
+        {
+          "line": 160,
+          "text": "theorem complexFibreOmegaH0DiagonalDensity_pos_of_eval_ne_zero"
+        },
+        {
+          "line": 198,
+          "text": "noncomputable def rieszLeastNormLift (u : V) (t : \u2102) : V :="
+        },
+        {
+          "line": 201,
+          "text": "theorem rieszLeastNormLift_evaluation"
+        },
+        {
+          "line": 213,
+          "text": "theorem rieszLeastNormLift_norm"
+        },
+        {
+          "line": 231,
+          "text": "theorem rieszLeastNormLift_minimal"
+        },
+        {
+          "line": 245,
+          "text": "noncomputable def complexFibreOmegaH0LeastNormLift"
+        },
+        {
+          "line": 253,
+          "text": "theorem complexFibreOmegaH0LeastNormLift_minimal"
+        },
+        {
+          "line": 286,
+          "text": "theorem complexFibreOmegaH0LeastNormLift_norm"
+        },
+        {
+          "line": 317,
+          "text": "noncomputable def complexFibreOmegaH0BergmanKernel"
+        },
+        {
+          "line": 327,
+          "text": "theorem complexFibreOmegaH0BergmanKernel_eq_riesz"
+        },
+        {
+          "line": 357,
+          "text": "theorem complexFibreOmegaH0BergmanKernel_basis_independent"
+        },
+        {
+          "line": 368,
+          "text": "theorem complexFibreOmegaH0BergmanKernel_hermitian"
+        },
+        {
+          "line": 380,
+          "text": "theorem complexFibreOmegaH0BergmanKernel_diagonal"
+        }
+      ]
+    },
+    {
+      "path": "RequestProject/Geometry/TwoChartGluing.lean",
+      "source": "current main",
+      "revision_reference": "e182418fdeee90c39e0c5cd7981e7ca4bbab54b5",
+      "sha256": "29c65108a34b499dabf9563dba272c1bda666f8736d8453572434e93a2262ca1",
+      "declarations": [
+        {
+          "line": 36,
+          "text": "def resO {W W' : X.Opens} (h : W' \u2264 W) : \u0393(X, W) \u2192+* \u0393(X, W') :="
+        },
+        {
+          "line": 49,
+          "text": "lemma resO_map {W W' : X.Opens} (i : W' \u27f6 W) (s : \u0393(X, W)) :"
+        },
+        {
+          "line": 54,
+          "text": "lemma resO_congr {W W' : X.Opens} (h h' : W' \u2264 W) (s : \u0393(X, W)) : resO h s = resO h' s := rfl"
+        },
+        {
+          "line": 58,
+          "text": "lemma twoChart_le\u2081 (W : X.Opens) : W \u2293 (U \u2293 V) \u2264 W \u2293 U := inf_le_inf_left _ inf_le_left"
+        },
+        {
+          "line": 59,
+          "text": "lemma twoChart_le\u2082 (W : X.Opens) : W \u2293 (U \u2293 V) \u2264 W \u2293 V := inf_le_inf_left _ inf_le_right"
+        },
+        {
+          "line": 60,
+          "text": "lemma twoChart_le\u2083 (W : X.Opens) : W \u2293 (U \u2293 V) \u2264 U \u2293 V := inf_le_right"
+        },
+        {
+          "line": 63,
+          "text": "def twoChartSub (W : X.Opens) : AddSubgroup (\u0393(X, W \u2293 U) \u00d7 \u0393(X, W \u2293 V)) where"
+        },
+        {
+          "line": 77,
+          "text": "abbrev TwoChartSec (W : X.Opens) : Type u := twoChartSub U V u W"
+        },
+        {
+          "line": 81,
+          "text": "lemma TwoChartSec.compat {W : X.Opens} (s : TwoChartSec U V u W) :"
+        },
+        {
+          "line": 90,
+          "text": "def TwoChartSec.mk {W : X.Opens} (a : \u0393(X, W \u2293 U)) (b : \u0393(X, W \u2293 V))"
+        },
+        {
+          "line": 117,
+          "text": "def twoChartRes {W W' : X.Opens} (h : W' \u2264 W) : TwoChartSec U V u W \u2192+ TwoChartSec U V u W' where"
+        },
+        {
+          "line": 135,
+          "text": "def twoChartPresheaf : TopCat.Presheaf Ab X where"
+        },
+        {
+          "line": 151,
+          "text": "lemma twoChartPresheaf_map_apply {W W' : (X.Opens)\u1d52\u1d56} (i : W \u27f6 W')"
+        },
+        {
+          "line": 156,
+          "text": "theorem twoChart_isSheaf : (twoChartPresheaf U V u).IsSheaf := by"
+        },
+        {
+          "line": 206,
+          "text": "def twoChartPresheafOfModules : PresheafOfModules X.ringCatSheaf.val :="
+        },
+        {
+          "line": 217,
+          "text": "def twoChartModule : X.Modules where"
+        },
+        {
+          "line": 224,
+          "text": "lemma twoChartModule_map_apply {W W' : X.Opens} (i : W' \u27f6 W) (s : TwoChartSec U V u W) :"
+        },
+        {
+          "line": 227,
+          "text": "lemma twoChartModule_smul {W : X.Opens} (r : \u0393(X, W)) (s : \u0393(twoChartModule U V u, W)) :"
+        }
+      ]
+    },
+    {
+      "path": "RequestProject/RelativeCanonical/PullbackUnit.lean",
+      "source": "current main",
+      "revision_reference": "e182418fdeee90c39e0c5cd7981e7ca4bbab54b5",
+      "sha256": "aac9124343908699d995e1ad471fae727e576d5e7703697c1833c08f34d54c8a",
+      "declarations": [
+        {
+          "line": 22,
+          "text": "def pullbackUnitIso :"
+        }
+      ]
+    },
+    {
+      "path": "RequestProject/DRR/Divisor/CurveInsertionMaps.lean",
+      "source": "current main",
+      "revision_reference": "e182418fdeee90c39e0c5cd7981e7ca4bbab54b5",
+      "sha256": "edf4c8ba3ee7a1abb18c5e20b1bdb71caa322a8a7e1a9481f5d6acce076030f3",
+      "declarations": [
+        {
+          "line": 40,
+          "text": "def curveInsertionQuotientData : IntegralDeterminantData (\ud835\udcde K) K"
+        },
+        {
+          "line": 50,
+          "text": "def curveInsertionToModel"
+        },
+        {
+          "line": 70,
+          "text": "theorem curveInsertionToModel_targetChange"
+        },
+        {
+          "line": 101,
+          "text": "def arithmeticInsertion :"
+        }
+      ]
+    },
+    {
+      "path": "RequestProject/Faltings/RRToHodgeReverse.lean",
+      "source": "current main",
+      "revision_reference": "e182418fdeee90c39e0c5cd7981e7ca4bbab54b5",
+      "sha256": "7367801082246e44487466d5e303a98b84b0babeb2e5f33cde31cb3e82ef0754",
+      "declarations": [
+        {
+          "line": 55,
+          "text": "theorem rrQuadratic_translate_nsmul"
+        },
+        {
+          "line": 151,
+          "text": "theorem hodge_height_identity_of_rr_theta"
+        },
+        {
+          "line": 205,
+          "text": "theorem hodge_index_nonpos_of_rr_theta"
+        },
+        {
+          "line": 236,
+          "text": "theorem hodge_index_nonpos_of_vertical_orthogonal_decomposition"
+        },
+        {
+          "line": 286,
+          "text": "theorem canonical_section_bound_of_hodge"
+        },
+        {
+          "line": 330,
+          "text": "theorem canonical_section_bound_of_rr_theta"
+        }
+      ]
+    },
+    {
+      "path": "RequestProject/Faltings/NoetherToRRReverse.lean",
+      "source": "current main",
+      "revision_reference": "e182418fdeee90c39e0c5cd7981e7ca4bbab54b5",
+      "sha256": "f7f63ad32537e7a97064daefb461e1ef866342e3ca826929f78d2d329f7e98d8",
+      "declarations": [
+        {
+          "line": 28,
+          "text": "theorem rr_of_three_local_insertion_rules"
+        },
+        {
+          "line": 75,
+          "text": "theorem rr_of_three_local_insertion_rules_global"
+        },
+        {
+          "line": 99,
+          "text": "theorem rr_with_noether_constant_of_three_rules"
+        }
+      ]
+    },
+    {
+      "path": "RequestProject/Faltings/RRVariation.lean",
+      "source": "current main",
+      "revision_reference": "e182418fdeee90c39e0c5cd7981e7ca4bbab54b5",
+      "sha256": "d4600f679707211b73fb9cc85a3023627a0f46d5142c0170bb147b7ff0c02165",
+      "declarations": [
+        {
+          "line": 27,
+          "text": "structure AdditiveIntersection (D : Type*) [AddCommGroup D] where"
+        },
+        {
+          "line": 36,
+          "text": "theorem add_left (a b c : D) :"
+        },
+        {
+          "line": 43,
+          "text": "theorem zero_right (a : D) : I.pair a 0 = 0 := by"
+        },
+        {
+          "line": 48,
+          "text": "theorem zero_left (a : D) : I.pair 0 a = 0 := by"
+        },
+        {
+          "line": 51,
+          "text": "theorem neg_right (a b : D) : I.pair a (-b) = -I.pair a b := by"
+        },
+        {
+          "line": 56,
+          "text": "theorem neg_left (a b : D) : I.pair (-a) b = -I.pair a b := by"
+        },
+        {
+          "line": 59,
+          "text": "theorem sub_right (a b c : D) :"
+        },
+        {
+          "line": 63,
+          "text": "theorem sub_left (a b c : D) :"
+        },
+        {
+          "line": 67,
+          "text": "theorem neg_neg (a b : D) :"
+        },
+        {
+          "line": 76,
+          "text": "def rrQuadratic {D : Type*} [AddCommGroup D]"
+        },
+        {
+          "line": 80,
+          "text": "theorem rrQuadratic_zero {D : Type*} [AddCommGroup D]"
+        },
+        {
+          "line": 87,
+          "text": "theorem rrQuadratic_add {D : Type*} [AddCommGroup D]"
+        },
+        {
+          "line": 112,
+          "text": "theorem rrQuadratic_serre_symmetry {D : Type*} [AddCommGroup D]"
+        },
+        {
+          "line": 123,
+          "text": "theorem rrQuadratic_vertical_step {D : Type*} [AddCommGroup D]"
+        },
+        {
+          "line": 145,
+          "text": "def graphIntersection (src dst : E \u2192 V) (length : E \u2192 \u211d) :"
+        },
+        {
+          "line": 156,
+          "text": "theorem graph_rr_variation (src dst : E \u2192 V) (length : E \u2192 \u211d)"
+        },
+        {
+          "line": 166,
+          "text": "theorem graph_intersection_kernel (src dst : E \u2192 V) (length : E \u2192 \u211d)"
+        }
+      ]
+    },
+    {
+      "path": "RequestProject/Faltings/Calculus/DivisorZetaFullLatticeUnitDivergence.lean",
+      "source": "current main",
+      "revision_reference": "e182418fdeee90c39e0c5cd7981e7ca4bbab54b5",
+      "sha256": "39193c63a72b9a470ca52d50bfcd42b2f842ccf78d1df0352e10f90725778a0c",
+      "declarations": [
+        {
+          "line": 45,
+          "text": "theorem full_lattice_unit_invariant_weight_diverges"
+        },
+        {
+          "line": 68,
+          "text": "theorem torsionFree_unit_orbit_injective"
+        }
+      ]
+    },
+    {
+      "path": "RequestProject/Faltings/Calculus/NoetherReverse.lean",
+      "source": "current main",
+      "revision_reference": "e182418fdeee90c39e0c5cd7981e7ca4bbab54b5",
+      "sha256": "df8c3f0eaf44920622642dc5c0aeb4b22a3b3b2e260d1097726cfd479c7b560d",
+      "declarations": [
+        {
+          "line": 43,
+          "text": "theorem noether_node_family_of_powered_mumford"
+        },
+        {
+          "line": 81,
+          "text": "theorem noether_chiOmega_of_node_comparison"
+        }
+      ]
+    },
+    {
+      "path": "RequestProject/Faltings/Calculus/DivisorZetaBadImageDensity.lean",
+      "source": "current main",
+      "revision_reference": "e182418fdeee90c39e0c5cd7981e7ca4bbab54b5",
+      "sha256": "e4b046a62aa2889b4b467f08717538b86e56c194b850b09ca41bbbc9419d8446",
+      "declarations": [
+        {
+          "line": 41,
+          "text": "theorem theorem9a_fixedClass_of_bad_locus_summable"
+        }
+      ]
+    },
+    {
+      "path": "RequestProject/Faltings/Calculus/DivisorZetaGlobalPoleFromPacking.lean",
+      "source": "current main",
+      "revision_reference": "e182418fdeee90c39e0c5cd7981e7ca4bbab54b5",
+      "sha256": "e5c4c564b838733536bda2e78ee1b5e8926a9b7d83f1e7d95943ac1ed83888ac",
+      "declarations": [
+        {
+          "line": 54,
+          "text": "theorem global_positive_divisor_pole_of_uniform_section_packing"
+        }
+      ]
+    },
+    {
+      "path": "RequestProject/Faltings/Calculus/DivisorZetaActualUnitEpstein.lean",
+      "source": "Faltings working source",
+      "revision_reference": "5cccc448d6965884886c65fcc18c29833690318f",
+      "sha256": "a3ff316ab198cbef0f3aed94f011205bbe2565c8486f29e3b3b1c271c1b90d4e",
+      "declarations": [
+        {
+          "line": 52,
+          "text": "noncomputable def arithmeticWeightedL2Square"
+        },
+        {
+          "line": 61,
+          "text": "theorem arithmeticWeightedL2Square_pos"
+        },
+        {
+          "line": 85,
+          "text": "theorem arithmeticBalancedOrbit_L2sq_upper_of_Green"
+        },
+        {
+          "line": 157,
+          "text": "theorem arithmetic_section_unit_log_mass_invariant"
+        },
+        {
+          "line": 180,
+          "text": "theorem arithmetic_fixed_class_log_height_well_defined"
+        },
+        {
+          "line": 205,
+          "text": "theorem arithmeticUnitOrbit_Epstein_term_of_Green"
+        }
+      ]
+    },
+    {
+      "path": "RequestProject/Faltings/Calculus/DivisorZetaCoverPushforward.lean",
+      "source": "current main",
+      "revision_reference": "e182418fdeee90c39e0c5cd7981e7ca4bbab54b5",
+      "sha256": "66c6d0fb4f78f042cd353a652af960cceaf10917d6042d78c84de0c107cd37b4",
+      "declarations": [
+        {
+          "line": 45,
+          "text": "def arithmeticDivisorExceptionalSeries"
+        },
+        {
+          "line": 57,
+          "text": "theorem arithmeticDivisorExceptionalSeries_le_cover"
+        },
+        {
+          "line": 117,
+          "text": "theorem theorem9b_fixedResidueDegree_of_divisor_lifts"
+        }
+      ]
+    },
+    {
+      "path": "RequestProject/Faltings/Calculus/DivisorZetaCoverDensity.lean",
+      "source": "current main",
+      "revision_reference": "e182418fdeee90c39e0c5cd7981e7ca4bbab54b5",
+      "sha256": "df5f551b78b97f6732b83485e4533103ef3ce84e9ab3dd0a3b69949f2c084a4c",
+      "declarations": [
+        {
+          "line": 35,
+          "text": "def arithmeticDivisorBasePole (d g r : \u211d) : \u211d := (d + 1 - g) / r"
+        },
+        {
+          "line": 39,
+          "text": "def arithmeticDivisorCoverPole (m \u03bc d gp r : \u211d) : \u211d :="
+        },
+        {
+          "line": 45,
+          "text": "theorem arithmeticDivisorCoverPole_cross_strict"
+        },
+        {
+          "line": 62,
+          "text": "theorem arithmeticDivisorCoverPole_separated"
+        },
+        {
+          "line": 90,
+          "text": "theorem divisorSeries_density_zero_of_pole_and_bounded"
+        },
+        {
+          "line": 148,
+          "text": "theorem theorem9b_fixedResidueDegree_conditional"
+        }
+      ]
+    },
+    {
+      "path": "RequestProject/Faltings/Calculus/Section3VolumeReverse.lean",
+      "source": "current main",
+      "revision_reference": "e182418fdeee90c39e0c5cd7981e7ca4bbab54b5",
+      "sha256": "40f23aab800491ffedea8d884b41d980e299714585e126d4d00d3f85d6524efe",
+      "declarations": [
+        {
+          "line": 36,
+          "text": "theorem sectionUnitBallVolume_lower_of_smoothing"
+        }
+      ]
+    },
+    {
+      "path": "RequestProject/Faltings/Calculus/IrreducibleDivisorPoleReverse.lean",
+      "source": "current main",
+      "revision_reference": "e182418fdeee90c39e0c5cd7981e7ca4bbab54b5",
+      "sha256": "1be708fede3867b0a0cd584202714c1c2171e8e4b452b22b552a5411f3f02ae2",
+      "declarations": [
+        {
+          "line": 49,
+          "text": "theorem irreducible_series_positive_pole_of_factorization"
+        },
+        {
+          "line": 87,
+          "text": "theorem infinitely_many_irreducibles_of_positive_pole"
+        }
+      ]
+    },
+    {
+      "path": "RequestProject/Faltings/Calculus/ForwardVerticalTensorKernel.lean",
+      "source": "Faltings working source",
+      "revision_reference": "5cccc448d6965884886c65fcc18c29833690318f",
+      "sha256": "1e4b8e728739dd390ebb7a236f4b48c2c148e53adcd156dcbca8937228d84fea",
+      "declarations": [
+        {
+          "line": 58,
+          "text": "theorem originalAffineVerticalTensor_ker"
+        },
+        {
+          "line": 91,
+          "text": "theorem originalAffineVerticalTensor_ker_of_fibreEquiv"
+        },
+        {
+          "line": 113,
+          "text": "theorem numberFieldVerticalTensor_ker"
+        },
+        {
+          "line": 125,
+          "text": "theorem numberFieldVerticalTensor_isArtinian"
+        }
+      ]
+    },
+    {
+      "path": "RequestProject/Faltings/Calculus/DivisorZetaFixedClassFromUnitOrbits.lean",
+      "source": "Faltings working source",
+      "revision_reference": "5cccc448d6965884886c65fcc18c29833690318f",
+      "sha256": "e7b933bc4c4f2173e1da81dcf79d3297b1556aa537d01577e4f1fc3405a2af9e",
+      "declarations": [
+        {
+          "line": 58,
+          "text": "theorem fixedClass_unitOrbitSeries_summable_of_Green"
+        }
+      ]
+    },
+    {
+      "path": "RequestProject/Faltings/Calculus/DivisorZetaAllResidueDegrees.lean",
+      "source": "current main",
+      "revision_reference": "e182418fdeee90c39e0c5cd7981e7ca4bbab54b5",
+      "sha256": "c8f81f82a6efc491840ddf2bf49835b49588e5ee7bc8da6c80fb90a15ac4a9cd",
+      "declarations": [
+        {
+          "line": 31,
+          "text": "def smallResidueDegrees (m : \u2115) : Finset \u2115 :="
+        },
+        {
+          "line": 36,
+          "text": "theorem mem_smallResidueDegrees_iff (m \u03bc : \u2115) :"
+        },
+        {
+          "line": 52,
+          "text": "theorem smallResidueDegrees_real_bounds"
+        },
+        {
+          "line": 68,
+          "text": "theorem smallResidueDegrees_finite_weight_partition"
+        },
+        {
+          "line": 86,
+          "text": "theorem smallResidueDegrees_strict_pole_separation"
+        },
+        {
+          "line": 105,
+          "text": "theorem theorem9b_all_small_residue_degrees_conditional"
+        }
+      ]
+    },
+    {
+      "path": "RequestProject/Faltings/Calculus/ClosedPointResidueDegree.lean",
+      "source": "current main",
+      "revision_reference": "e182418fdeee90c39e0c5cd7981e7ca4bbab54b5",
+      "sha256": "bcd37ba045865fa8e88f70bbfb08259e711dfc12b4004ed98dd3b8fd67fe2f04",
+      "declarations": [
+        {
+          "line": 32,
+          "text": "theorem closed_point_residue_degree_tower"
+        }
+      ]
+    },
+    {
+      "path": "RequestProject/Faltings/Calculus/Theorem1ActualInsertionScalarDefect.lean",
+      "source": "current main",
+      "revision_reference": "e182418fdeee90c39e0c5cd7981e7ca4bbab54b5",
+      "sha256": "1d929e02053c2ba62807732f83edd235d82d8753e6ca23bb061f6ab7f508b554",
+      "declarations": [
+        {
+          "line": 69,
+          "text": "noncomputable def arithmeticInsertion_fieldExtension"
+        },
+        {
+          "line": 83,
+          "text": "theorem arithmeticInsertion_fieldExtension_tmul"
+        },
+        {
+          "line": 136,
+          "text": "theorem actualInsertion_coordinate_norm_defect"
+        },
+        {
+          "line": 168,
+          "text": "theorem actualInsertion_gradedSign_norm"
+        }
+      ]
+    },
+    {
+      "path": "RequestProject/Faltings/Calculus/Theorem1ActualAnalyticSerreGaga.lean",
+      "source": "current main",
+      "revision_reference": "e182418fdeee90c39e0c5cd7981e7ca4bbab54b5",
+      "sha256": "f5d2255ed0d3453ff44208e5dedec9abe3374747024f26c5cfac167a5c755b76",
+      "declarations": [
+        {
+          "line": 71,
+          "text": "abbrev Theorem1DualH0Identification :="
+        },
+        {
+          "line": 83,
+          "text": "noncomputable def theorem1_serreGagaPairingData_from_actual_analytic"
+        },
+        {
+          "line": 124,
+          "text": "theorem theorem1_gagaH1_bijective_of_actual_analytic_serre"
+        },
+        {
+          "line": 169,
+          "text": "theorem theorem1_gagaH1_inverseTranspose_of_actual_analytic_serre"
+        },
+        {
+          "line": 218,
+          "text": "noncomputable def theorem1_gagaComparisonData_from_actual_analytic_serre"
+        }
+      ]
+    },
+    {
+      "path": "RequestProject/Faltings/Calculus/CanonicalSquareNonnegativeReverse.lean",
+      "source": "current main",
+      "revision_reference": "e182418fdeee90c39e0c5cd7981e7ca4bbab54b5",
+      "sha256": "902c1a834cb6997f19caf8e76501b562e29275910d89caea4a7d9fd4c7f93e0f",
+      "declarations": [
+        {
+          "line": 41,
+          "text": "theorem canonical_square_nonneg_of_rational_effective_bounds"
+        }
+      ]
+    },
+    {
+      "path": "RequestProject/Faltings/Calculus/ForwardVerticalFibreStalkArtinian.lean",
+      "source": "Faltings working source",
+      "revision_reference": "5cccc448d6965884886c65fcc18c29833690318f",
+      "sha256": "d63a8d2251dc6280123221ec2d0793d13fdf4700c5f1ba0142f10b60b5b5d746",
+      "declarations": [
+        {
+          "line": 60,
+          "text": "theorem originalLocallyArtinianScheme_stalk_isArtinian"
+        },
+        {
+          "line": 82,
+          "text": "theorem originalHorizontalVerticalMeeting_stalk_isArtinian"
+        },
+        {
+          "line": 103,
+          "text": "theorem originalHorizontalVerticalMeetingToHorizontal_isClosedImmersion"
+        },
+        {
+          "line": 128,
+          "text": "def originalHorizontalVertical_kernelBaseChangeCondition"
+        },
+        {
+          "line": 146,
+          "text": "noncomputable def originalHorizontalVertical_horizontalQuotientEquivFibreStalk"
+        },
+        {
+          "line": 187,
+          "text": "noncomputable def originalHorizontalVertical_surfaceQuotientEquivFibreStalk"
+        },
+        {
+          "line": 215,
+          "text": "theorem originalHorizontalVertical_localLength_finite_of_fibreKernel"
+        }
+      ]
+    },
+    {
+      "path": "RequestProject/Faltings/Calculus/Theorem1OriginalGreenResidueCovariance.lean",
+      "source": "current main",
+      "revision_reference": "e182418fdeee90c39e0c5cd7981e7ca4bbab54b5",
+      "sha256": "6776f435ec5f6d87fe20a1686ccab36325d4e238e27e843ca697c9eda9e74594",
+      "declarations": [
+        {
+          "line": 57,
+          "text": "noncomputable def originalGreenCanonicalResidueLog : \u211d :="
+        },
+        {
+          "line": 67,
+          "text": "theorem originalGreenResidue_actualChart_change"
+        }
+      ]
+    },
+    {
+      "path": "RequestProject/Faltings/Calculus/DivisorZetaGeometricH0UnitOrbit.lean",
+      "source": "Faltings working source",
+      "revision_reference": "5cccc448d6965884886c65fcc18c29833690318f",
+      "sha256": "6226463b7bb0222201be758d9ed1c7b55a03053326e91a0b74e3540575ef2b65",
+      "declarations": [
+        {
+          "line": 47,
+          "text": "noncomputable def nonzeroSectionLinearEquiv"
+        },
+        {
+          "line": 78,
+          "text": "noncomputable def arithmeticUnitOrbitsOfLinearEquiv"
+        },
+        {
+          "line": 113,
+          "text": "abbrev originalCurveIntegralH0"
+        },
+        {
+          "line": 132,
+          "text": "theorem originalCurveIntegralH0_finite"
+        },
+        {
+          "line": 148,
+          "text": "theorem originalCurveIntegralH0_torsionFree"
+        },
+        {
+          "line": 170,
+          "text": "abbrev originalCurveH0UnitOrbits"
+        },
+        {
+          "line": 176,
+          "text": "abbrev originalCurveCechUnitOrbits"
+        },
+        {
+          "line": 187,
+          "text": "noncomputable def originalCurveH0UnitOrbitCechEquiv"
+        },
+        {
+          "line": 197,
+          "text": "theorem originalCurveH0UnitOrbit_series_transport"
+        }
+      ]
+    },
+    {
+      "path": "RequestProject/Faltings/Calculus/ForwardVerticalStalkQuotientComparison.lean",
+      "source": "Faltings working source",
+      "revision_reference": "5cccc448d6965884886c65fcc18c29833690318f",
+      "sha256": "85aca85e5e145b63cbffd3edaabc42a74bbe30bf8e579f2125080292fcef7834",
+      "declarations": [
+        {
+          "line": 67,
+          "text": "noncomputable def quotientKerSupEquivQuotientMap"
+        },
+        {
+          "line": 93,
+          "text": "theorem quotientKerSup_isArtinianRing_of_quotientMap"
+        },
+        {
+          "line": 106,
+          "text": "theorem quotientKerSup_length_ne_top_of_quotientMap"
+        },
+        {
+          "line": 138,
+          "text": "noncomputable def originalHorizontalVertical_surfaceQuotientEquivHorizontalQuotient"
+        },
+        {
+          "line": 175,
+          "text": "theorem originalHorizontalVertical_localLength_finite_of_horizontalQuotient"
+        }
+      ]
+    },
+    {
+      "path": "RequestProject/Faltings/Calculus/Theorem1ThetaCurvatureAlgebra.lean",
+      "source": "current main",
+      "revision_reference": "e182418fdeee90c39e0c5cd7981e7ca4bbab54b5",
+      "sha256": "fdf696357c1263da298de9fd02cb03ba90d8bf442c433f98cc55fd83af9ff490",
+      "declarations": [
+        {
+          "line": 72,
+          "text": "theorem greenTheta_pairDifference_doubleSum"
+        },
+        {
+          "line": 112,
+          "text": "theorem greenTheta_diagonal_coefficient"
+        },
+        {
+          "line": 126,
+          "text": "theorem theorem1_theta_curvature_algebra"
+        }
+      ]
+    },
+    {
+      "path": "RequestProject/Faltings/Calculus/Theorem1OriginalGreenFrameInsertion.lean",
+      "source": "current main",
+      "revision_reference": "e182418fdeee90c39e0c5cd7981e7ca4bbab54b5",
+      "sha256": "87714ff8a2e3237742afb6ce14365e10075b85a4264e7965ce4a533ea8073412",
+      "declarations": [
+        {
+          "line": 75,
+          "text": "noncomputable def originalIndexedGreenFactor (i j : I) : \u211d :="
+        },
+        {
+          "line": 81,
+          "text": "theorem originalIndexedGreenFactor_symm (i j : I) :"
+        },
+        {
+          "line": 87,
+          "text": "theorem originalIndexedGreenFactor_pos"
+        },
+        {
+          "line": 101,
+          "text": "noncomputable def originalGreenResidueLog (i : I) : \u211d :="
+        },
+        {
+          "line": 108,
+          "text": "theorem originalGreenResidue_ratio_limit (i : I) :"
+        },
+        {
+          "line": 126,
+          "text": "noncomputable def originalGreenDivisorNormScale (D : I \u2192 \u211d) : \u211d :="
+        },
+        {
+          "line": 131,
+          "text": "theorem originalGreenDivisorNormScale_pos (D : I \u2192 \u211d) :"
+        },
+        {
+          "line": 139,
+          "text": "theorem originalGreenDivisorNormScale_insert"
+        },
+        {
+          "line": 159,
+          "text": "theorem originalGreen_fr_detInsertion_isometry"
+        }
+      ]
+    },
+    {
+      "path": "RequestProject/Archimedean/ComplexFibreCartierGreenWeightExistence.lean",
+      "source": "current main",
+      "revision_reference": "e182418fdeee90c39e0c5cd7981e7ca4bbab54b5",
+      "sha256": "0969999ba9ddbba2b7facd8c31fedfc922c1073d959c412b3e324683d5be1d53",
+      "declarations": [
+        {
+          "line": 43,
+          "text": "theorem complexFibre_exists_positive_smooth_cartierGreenWeight :"
+        }
+      ]
+    },
+    {
+      "path": "RequestProject/Archimedean/ComplexFibreAnalyticSerrePerfectPairing.lean",
+      "source": "current main",
+      "revision_reference": "e182418fdeee90c39e0c5cd7981e7ca4bbab54b5",
+      "sha256": "fcbb1fd1ae2edee3a3f8ca4f1192178bbb71a3bebebf520126a66e79e58ffa32",
+      "declarations": [
+        {
+          "line": 31,
+          "text": "def finiteHermitianRieszAlgebraic (V : Type*) [NormedAddCommGroup V]"
+        },
+        {
+          "line": 38,
+          "text": "theorem finiteHermitianRieszAlgebraic_apply (V : Type*) [NormedAddCommGroup V]"
+        },
+        {
+          "line": 76,
+          "text": "def complexFibreComplementaryHolomorphicEquivH1Dual : Comp \u2243\u2097[\u2102] Module.Dual \u2102 H1 :="
+        },
+        {
+          "line": 82,
+          "text": "theorem complexFibreComplementaryHolomorphicEquivH1Dual_apply (t : Comp) (u : H1) :"
+        },
+        {
+          "line": 88,
+          "text": "def complexFibreIntegratedAnalyticSerrePairing : H1 \u2192\u2097[\u2102] Comp \u2192\u2097[\u2102] \u2102 :="
+        },
+        {
+          "line": 91,
+          "text": "theorem complexFibreIntegratedAnalyticSerrePairing_apply (u : H1) (t : Comp) :"
+        },
+        {
+          "line": 104,
+          "text": "def complexFibreIntegratedH1EquivComplementaryDual : H1 \u2243\u2097[\u2102] Module.Dual \u2102 Comp :="
+        },
+        {
+          "line": 107,
+          "text": "theorem complexFibreIntegratedH1EquivComplementaryDual_apply (u : H1) (t : Comp) :"
+        },
+        {
+          "line": 112,
+          "text": "theorem complexFibreIntegratedHarmonicOne_input_inner (g h : Harm) :"
+        },
+        {
+          "line": 119,
+          "text": "theorem complexFibreIntegratedH1EquivComplementaryHolomorphic_symm_harmonic (t : Comp) :"
+        },
+        {
+          "line": 128,
+          "text": "theorem complexFibreIntegratedAnalyticSerrePairing_eq_orientedIntegral (u : H1) (t : Comp) :"
+        },
+        {
+          "line": 149,
+          "text": "def complexFibreIntegratedSheafH1EquivComplementaryDual : SH1 \u2243\u2097[\u2102] Module.Dual \u2102 Comp :="
+        },
+        {
+          "line": 155,
+          "text": "theorem complexFibreIntegratedSheafH1EquivComplementaryDual_apply (u : SH1) (t : Comp) :"
+        }
+      ]
+    },
+    {
+      "path": "RequestProject/Archimedean/ComplexFibreIntegratedDeterminantMetrizedLine.lean",
+      "source": "current main",
+      "revision_reference": "e182418fdeee90c39e0c5cd7981e7ca4bbab54b5",
+      "sha256": "8341e0a7680d5874776da829862acf3e4163ade25b6dd54e0df862e55099435a",
+      "declarations": [
+        {
+          "line": 41,
+          "text": "theorem complexFibreIntegratedCohomologyDeterminantNorm_pos {t : DetH} (ht : t \u2260 0) :"
+        },
+        {
+          "line": 50,
+          "text": "def complexFibreIntegratedDeterminantL2MetrizedLine12 (t : DetH) (ht : t \u2260 0) :"
+        },
+        {
+          "line": 58,
+          "text": "def complexFibreIntegratedDeterminantSpectralMetrizedLine12 (t : DetH) (ht : t \u2260 0) :"
+        },
+        {
+          "line": 76,
+          "text": "theorem complexFibreIntegratedDeterminantMetrizedLine12_defect"
+        },
+        {
+          "line": 99,
+          "text": "theorem complexFibreIntegratedDeterminantMetrizedLine12_defect_eq_deriv"
+        },
+        {
+          "line": 111,
+          "text": "theorem complexFibreIntegratedDeterminantMetrizedLine12_defect_generator_independent"
+        }
+      ]
+    },
+    {
+      "path": "RequestProject/Archimedean/ComplexFibrePrincipalKaehlerBasis.lean",
+      "source": "current main",
+      "revision_reference": "e182418fdeee90c39e0c5cd7981e7ca4bbab54b5",
+      "sha256": "5b2c37a99b18ead4f7d8f99cb290b7256271cc27d43cbaeb82427b8f2cb3fb0a",
+      "declarations": [
+        {
+          "line": 27,
+          "text": "theorem complexFibreChosenChart_exists_principalKaehlerBasis"
+        }
+      ]
+    },
+    {
+      "path": "RequestProject/Archimedean/ComplexFibreGreenReciprocity.lean",
+      "source": "current main",
+      "revision_reference": "e182418fdeee90c39e0c5cd7981e7ca4bbab54b5",
+      "sha256": "7a71ba7a95fca4067fec7cad1e0299358eb91b0866561743eb5a396f3769b362",
+      "declarations": [
+        {
+          "line": 49,
+          "text": "def complexFibreGreenCutoffRemainder"
+        },
+        {
+          "line": 81,
+          "text": "theorem complexFibreGreenCutoffRemainder_im"
+        },
+        {
+          "line": 93,
+          "text": "theorem complexFibreGreenCutoffRemainder_germ_of_notMem_tsupport"
+        },
+        {
+          "line": 108,
+          "text": "theorem complexFibreNormalizedLogPotential_smooth_cutoff_pairing"
+        },
+        {
+          "line": 146,
+          "text": "theorem complexFibreNormalizedLogPotential_reciprocity"
+        },
+        {
+          "line": 225,
+          "text": "theorem complexFibreMultiplicativeGreen_reciprocity"
+        }
+      ]
+    },
+    {
+      "path": "RequestProject/Verification/FaltingsTheorem1OriginalGreenInsertionAudit.lean",
+      "source": "current main checked-subset evidence",
+      "revision_reference": "370dc6123fced6627e99d583ba26d33aa01950a7",
+      "sha256": "c645689c5019f44b90c1d0d1e27911abf2c7594132bd3bfc09592ed1f06628d9",
+      "declarations": []
+    },
+    {
+      "path": "docs/Integration/DRR_CHECKED_SUBSET_2026-10-11_ELEVENTH.json",
+      "source": "current main checked-subset evidence",
+      "revision_reference": "370dc6123fced6627e99d583ba26d33aa01950a7",
+      "sha256": "f62d4e77eea9456c0f72a225c68950a92da07e41e38e9ef7d7df3a31e0151ed7",
+      "declarations": []
+    },
+    {
+      "path": "docs/Integration/DRR_CHECKED_SUBSET_2026-10-11_TWELFTH.json",
+      "source": "current main checked-subset evidence",
+      "revision_reference": "370dc6123fced6627e99d583ba26d33aa01950a7",
+      "sha256": "e7e454c39fa498ec997a8c2b925a65dd866eca1e35b3185781d20515c958aca9",
+      "declarations": []
+    },
+    {
+      "path": "docs/Integration/DRR_CHECKED_SUBSET_2026-10-11_THIRTEENTH.json",
+      "source": "current main checked-subset evidence",
+      "revision_reference": "6d3b90c7a3a204652fcebb2712a3516b84009b43",
+      "sha256": "8d2b83af3618f36e2c4c7f5b2bd867933cc1fcefb3fe44a7fedb2b3d44fd101e",
+      "declarations": []
+    },
+    {
+      "path": "RequestProject/DRR/Noether/TorsionNodeDeterminant.lean",
+      "source": "current main checked-subset evidence",
+      "revision_reference": "6d3b90c7a3a204652fcebb2712a3516b84009b43",
+      "sha256": "0952f90b3d704eda54a6aa76b8307a964432ccca777c9a1ab2311ccafaf38bc6",
+      "declarations": []
+    },
+    {
+      "path": "RequestProject/Faltings/Calculus/ForwardCartierIdealAtlas.lean",
+      "source": "current main checked-subset evidence",
+      "revision_reference": "6d3b90c7a3a204652fcebb2712a3516b84009b43",
+      "sha256": "532e22bab8185043e40259141c9a68e82dcd7074da115046674bf7112b36cde7",
+      "declarations": []
+    },
+    {
+      "path": "RequestProject/Faltings/Calculus/ForwardResidueFieldDegree.lean",
+      "source": "current main checked-subset evidence",
+      "revision_reference": "6d3b90c7a3a204652fcebb2712a3516b84009b43",
+      "sha256": "af373279c0d8455ea53ede1da928c4860ecf6d4e3f593f1e3a6979c5fa2e0baf",
+      "declarations": []
+    },
+    {
+      "path": "RequestProject/Faltings/Calculus/ForwardTransverseCartierIntersection.lean",
+      "source": "current main checked-subset evidence",
+      "revision_reference": "6d3b90c7a3a204652fcebb2712a3516b84009b43",
+      "sha256": "f261a8060da93f0ace88a6fed2f275f98758d3dfb6421bc23c2dff58fac13de7",
+      "declarations": []
+    },
+    {
+      "path": "docs/FALTINGS_1984_THEOREM1_III_PROOF_2026-10-11.md",
+      "source": "retained printed-page proof audit",
+      "revision_reference": "c209097cc2223018d13e3196290735943b996bab",
+      "sha256": "0e9e1f314a448314318e36366d9e5cf8ac80ea5a54e609d046d423ef5fc0ffc9",
+      "declarations": []
+    },
+    {
+      "path": "docs/FALTINGS_1984_POST_RR_ALL_ASSERTIONS_2026-10-11.md",
+      "source": "retained paper assertion register",
+      "revision_reference": "c209097cc2223018d13e3196290735943b996bab",
+      "sha256": "f68753b6a3ef603a6fe3167dcefc056db844ee47768c4c94b7836acf9f7cc24d",
+      "declarations": []
+    },
+    {
+      "path": "RequestProject/DRR/InsertionMaps/FiltrationTwoTerm.lean",
+      "source": "current main generic exact-filtration producer",
+      "revision_reference": "6d3b90c7a3a204652fcebb2712a3516b84009b43",
+      "sha256": "2cdece148915f502b79de2264956ca2e2b65e162814cff24b4434f24222865ba",
+      "declarations": []
+    },
+    {
+      "path": "docs/Integration/DRR_CHECKED_SUBSET_2026-10-11_FOURTEENTH.json",
+      "source": "new main checked-subset evidence; supersedes earlier draft classification",
+      "revision_reference": "a3bb75afb56e147ac3a7eaadab825b35b0d1a934",
+      "sha256": "e1669965b7adf889f8d38d79c7e7835238cca1d89d96889f03d9db72384bb752",
+      "declarations": []
+    },
+    {
+      "path": "RequestProject/Faltings/Calculus/DivisorZetaGeometricH0UnitOrbit.lean",
+      "source": "new main checked-subset evidence; supersedes earlier draft classification",
+      "revision_reference": "a3bb75afb56e147ac3a7eaadab825b35b0d1a934",
+      "sha256": "aa7c1aeeb04be376d14e1e6b82bb800ad77a7b1823377f129bbd7a4b0402095e",
+      "declarations": []
+    },
+    {
+      "path": "RequestProject/Faltings/Calculus/DivisorZetaGeometricShellCount.lean",
+      "source": "new main checked-subset evidence; supersedes earlier draft classification",
+      "revision_reference": "a3bb75afb56e147ac3a7eaadab825b35b0d1a934",
+      "sha256": "613e61ea7ccb67f7bb3667ad734e27339290d38f99ac27333d1b07e6d220ca44",
+      "declarations": []
+    }
+  ]
+}

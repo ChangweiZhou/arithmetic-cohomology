@@ -1,0 +1,121 @@
+'ArithCoh.Archimedean.ComplexPointInsertion.ActualCrossFibreCompatibility.fibreCrossEquiv_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.ComplexPointInsertion.ActualOffSupportFibreTensor.fibreTensorEquiv_inclusion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.ComplexPointInsertion.ActualOffSupportFibreTensor.tensorCoordinate_inverse' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.RelativeCanonical.sectionCartierOffPoleGreenIdealCore_norm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.RelativeCanonical.sectionCartierOffPoleGreenIdealCore_dual_evaluation_norm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.RelativeCanonical.sectionCartierOffPoleGreenIdealCore_unit_norm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.ComplexPointInsertion.coreWeightedHermitian_norm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.ComplexPointInsertion.coreNorm_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.ComplexPointInsertion.ActualOffSupportFibreTensor.twistGreenCore_inner' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.ComplexPointInsertion.ActualOffSupportFibreTensor.twistGreenCore_norm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.ComplexPointInsertion.ActualOffSupportFibreTensor.tensorGreenCore_tmul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.RelativeCanonical.sectionCartierOffPoleGreenDualCore_norm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.RelativeCanonical.sectionCartierOffPoleGreenDual_norm_eq_local' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.RelativeCanonical.sectionCartierOffPoleGreenIdealCore_dual_evaluation_norm : ∀ {X : AlgebraicGeometry.Scheme}
+  (f : X ⟶ AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing })
+  [inst : AlgebraicGeometry.IsSeparated f] [inst_1 : AlgebraicGeometry.SmoothOfRelativeDimension 1 f]
+  (p q : AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing } ⟶ X)
+  (hp :
+    CategoryTheory.CategoryStruct.comp p f =
+      CategoryTheory.CategoryStruct.id (AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing }))
+  (hq :
+    CategoryTheory.CategoryStruct.comp q f =
+      CategoryTheory.CategoryStruct.id (AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing }))
+  (hne : q ≠ p) (g : ℝ) (hg : 0 < g)
+  (s : ↑(ArithCoh.RelativeCanonical.GeometricComplexPointFibre (AlgebraicGeometry.Scheme.Hom.ker p).toModules.dual q))
+  (a : ↑(ArithCoh.RelativeCanonical.GeometricComplexPointFibre (AlgebraicGeometry.Scheme.Hom.ker p).toModules q)),
+  ‖((ArithCoh.RelativeCanonical.sectionCartierPointDualComparison f p hp q) s) a‖ = ‖a‖ * ‖s‖
+@ArithCoh.Archimedean.ComplexPointInsertion.ActualOffSupportFibreTensor.fibreTensorEquiv_inclusion : ∀ {K : Type}
+  [inst : Field K] [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  [inst_2 :
+    CategoryTheory.HasExt
+      (CategoryTheory.Sheaf (Opens.grothendieckTopology ↥(ArithCoh.Archimedean.complexFibre C σ)) AddCommGrpCat)]
+  [inst_3 : AlgebraicGeometry.IsSeparated (ArithCoh.Archimedean.complexFibreMap C σ)]
+  [inst_4 : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.complexFibreMap C σ)]
+  (p q : ArithCoh.Archimedean.ComplexRationalPoint C σ) (hne : p ≠ q)
+  (N : (ArithCoh.Archimedean.complexFibre C σ).Modules)
+  (a : ↑(ArithCoh.RelativeCanonical.GeometricComplexPointFibre (AlgebraicGeometry.Scheme.Hom.ker ↑q).toModules ↑p))
+  (b : ↑(ArithCoh.RelativeCanonical.GeometricComplexPointFibre N ↑p)),
+  (ArithCoh.Archimedean.ComplexPointInsertion.ActualCrossFibreCompatibility.fibreCrossMap C σ p q N)
+      ((ArithCoh.Archimedean.ComplexPointInsertion.ActualOffSupportFibreTensor.fibreTensorEquiv C σ p q hne N)
+        (a ⊗ₜ[ℂ] b)) =
+    (ArithCoh.RelativeCanonical.cartierGeometricPointInclusion (AlgebraicGeometry.Scheme.Hom.ker ↑q) ↑p) a • b
+@ArithCoh.Archimedean.ComplexPointInsertion.ActualOffSupportFibreTensor.tensorGreenCore_tmul : ∀ {K : Type}
+  [inst : Field K] [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  [CategoryTheory.HasExt
+      (CategoryTheory.Sheaf (Opens.grothendieckTopology ↥(ArithCoh.Archimedean.complexFibre C σ)) AddCommGrpCat)]
+  [inst_3 : AlgebraicGeometry.IsSeparated (ArithCoh.Archimedean.complexFibreMap C σ)]
+  [inst_4 : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.complexFibreMap C σ)]
+  (p q : ArithCoh.Archimedean.ComplexRationalPoint C σ) (hne : p ≠ q)
+  (N : (ArithCoh.Archimedean.complexFibre C σ).Modules)
+  (cN : InnerProductSpace.Core ℂ ↑(ArithCoh.RelativeCanonical.GeometricComplexPointFibre N ↑p)) (g : ℝ) (hg : 0 < g)
+  (a : ↑(ArithCoh.RelativeCanonical.GeometricComplexPointFibre (AlgebraicGeometry.Scheme.Hom.ker ↑q).toModules ↑p))
+  (b : ↑(ArithCoh.RelativeCanonical.GeometricComplexPointFibre N ↑p)),
+  ArithCoh.Archimedean.ComplexPointInsertion.coreNorm
+      (ArithCoh.Archimedean.ComplexPointInsertion.ActualOffSupportFibreTensor.tensorGreenCore C σ p q hne N cN g hg)
+      (a ⊗ₜ[ℂ] b) =
+    ArithCoh.Archimedean.ComplexPointInsertion.coreNorm
+        (ArithCoh.RelativeCanonical.sectionCartierOffPoleGreenIdealCore (ArithCoh.Archimedean.complexFibreMap C σ) (↑q)
+          (↑p) q.property p.property
+          (ArithCoh.Archimedean.ComplexPointInsertion.ActualSupportedQuotientSwap.point_val_ne C σ p q hne) g hg)
+        a *
+      ArithCoh.Archimedean.ComplexPointInsertion.coreNorm cN b
+@ArithCoh.Archimedean.ComplexPointInsertion.ActualOffSupportFibreTensor.twistGreenCore_inner : ∀ {K : Type}
+  [inst : Field K] [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  [inst_2 :
+    CategoryTheory.HasExt
+      (CategoryTheory.Sheaf (Opens.grothendieckTopology ↥(ArithCoh.Archimedean.complexFibre C σ)) AddCommGrpCat)]
+  [inst_3 : AlgebraicGeometry.IsSeparated (ArithCoh.Archimedean.complexFibreMap C σ)]
+  [inst_4 : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.complexFibreMap C σ)]
+  (p q : ArithCoh.Archimedean.ComplexRationalPoint C σ) (hne : p ≠ q)
+  (N : (ArithCoh.Archimedean.complexFibre C σ).Modules)
+  (cN : InnerProductSpace.Core ℂ ↑(ArithCoh.RelativeCanonical.GeometricComplexPointFibre N ↑p)) (g : ℝ) (hg : 0 < g)
+  (x y :
+    ↑(ArithCoh.RelativeCanonical.GeometricComplexPointFibre
+        (ArithCoh.Archimedean.ComplexPointInsertion.PointPair.middle C σ q N) ↑p)),
+  inner ℂ x y =
+    inner ℂ
+      ((ArithCoh.Archimedean.ComplexPointInsertion.ActualOffSupportFibreTensor.fibreTensorEquiv C σ p q hne N).symm x)
+      ((ArithCoh.Archimedean.ComplexPointInsertion.ActualOffSupportFibreTensor.fibreTensorEquiv C σ p q hne N).symm y)
+@ArithCoh.Archimedean.ComplexPointInsertion.ActualOffSupportFibreTensor.twistGreenCore_norm : ∀ {K : Type}
+  [inst : Field K] [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  [inst_2 :
+    CategoryTheory.HasExt
+      (CategoryTheory.Sheaf (Opens.grothendieckTopology ↥(ArithCoh.Archimedean.complexFibre C σ)) AddCommGrpCat)]
+  [inst_3 : AlgebraicGeometry.IsSeparated (ArithCoh.Archimedean.complexFibreMap C σ)]
+  [inst_4 : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.complexFibreMap C σ)]
+  (p q : ArithCoh.Archimedean.ComplexRationalPoint C σ) (hne : p ≠ q)
+  (N : (ArithCoh.Archimedean.complexFibre C σ).Modules)
+  (cN : InnerProductSpace.Core ℂ ↑(ArithCoh.RelativeCanonical.GeometricComplexPointFibre N ↑p)) (g : ℝ) (hg : 0 < g)
+  (x :
+    ↑(ArithCoh.RelativeCanonical.GeometricComplexPointFibre
+        (ArithCoh.Archimedean.ComplexPointInsertion.PointPair.middle C σ q N) ↑p)),
+  ArithCoh.Archimedean.ComplexPointInsertion.coreNorm
+      (ArithCoh.Archimedean.ComplexPointInsertion.ActualOffSupportFibreTensor.twistGreenCore C σ p q hne N cN g hg) x =
+    ArithCoh.Archimedean.ComplexPointInsertion.coreNorm cN
+        ((ArithCoh.Archimedean.ComplexPointInsertion.ActualCrossFibreCompatibility.fibreCrossMap C σ p q N) x) /
+      g

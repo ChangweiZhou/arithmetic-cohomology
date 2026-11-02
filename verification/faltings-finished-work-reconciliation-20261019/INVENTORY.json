@@ -1,0 +1,1944 @@
+{
+  "schema": "finished-work-publication-reconciliation-v1",
+  "base_commit": "2366a362d47124c032b0e873bd802b90315795d4",
+  "base_tree": "d01e816ed47ee92b17294522633da38e43c1ed83",
+  "audited_manifest_count": 77,
+  "audited_distinct_source_paths": 961,
+  "audited_source_variants": 967,
+  "omitted_sources": [
+    {
+      "path": "ActualQuotientExteriorSwapAudit.lean",
+      "sha256": "5b73eb243e8c3deb562f17705e6cdda7988ea19d0043b5d143b1728df4ac51e6",
+      "git_blob": "b502a0cd893b081e6f0b399891bcd52ebaa71dce",
+      "bytes": 767,
+      "accepted_manifests": [
+        "metric-swap/ACTUAL_QUOTIENT_EXTERIOR_SWAP_CHECKED_MANIFEST.json"
+      ]
+    },
+    {
+      "path": "ActualSupportedQuotientSwapAudit.lean",
+      "sha256": "8c37e6f0148c93b25e6ce3d1133ff865ce62868c7bd63005fa49011eb1728ced",
+      "git_blob": "ca106d28487fde0ddfd68d83776ee76bdfe841e8",
+      "bytes": 967,
+      "accepted_manifests": [
+        "metric-swap/ACTUAL_SUPPORTED_QUOTIENT_SWAP_CHECKED_MANIFEST.json"
+      ]
+    },
+    {
+      "path": "ExteriorFiveTermNaturalityAudit.lean",
+      "sha256": "45b29cd4a1781cd898a1d9b6954e0caab60446cfca9a0259f081007147938f31",
+      "git_blob": "3fff54aed1aebefc284ba30dfc330d4991eee784",
+      "bytes": 759,
+      "accepted_manifests": [
+        "metric-swap/EXTERIOR_FIVE_TERM_NATURALITY_CHECKED_MANIFEST.json"
+      ]
+    },
+    {
+      "path": "ExteriorOppositeRowsAudit.lean",
+      "sha256": "9eb65ba13037604d8b5b05865084bfb24b39ade8ec398bf64cdb9c47417d2da7",
+      "git_blob": "5dc6bc75c656206dfc5be1a20edab5221c834ee6",
+      "bytes": 464,
+      "accepted_manifests": [
+        "metric-swap/EXTERIOR_OPPOSITE_ROWS_CHECKED_MANIFEST.json"
+      ]
+    },
+    {
+      "path": "ExteriorRowNaturalityCompactAudit.lean",
+      "sha256": "1adbc73c509cfdb4fd9a2386933c8b2b8953a52852cf5357c6bb9dff096e50ed",
+      "git_blob": "9c755575e76a18fdcba5410d5919942e6177f403",
+      "bytes": 688,
+      "accepted_manifests": [
+        "metric-swap/EXTERIOR_ROW_NATURALITY_CHECKED_MANIFEST.json"
+      ]
+    },
+    {
+      "path": "ExteriorTransportNormalizationAudit.lean",
+      "sha256": "ad169a0e81861df78676542faa42f3dc7fcb88378847de3cc0289fd667ae5fc5",
+      "git_blob": "d8939e8c03e101d87575ac725aa2421204880778",
+      "bytes": 549,
+      "accepted_manifests": [
+        "metric-swap/EXTERIOR_TRANSPORT_NORMALIZATION_CHECKED_MANIFEST.json"
+      ]
+    },
+    {
+      "path": "RequestProject/Archimedean/ComplexFibreActualChartIdealAudit.lean",
+      "sha256": "a44d8382c40f40a861d8259f0dd1d1f035df4b6256059cf0affe7686bf249833",
+      "git_blob": "57d5b366ac1a2c49f4ca17e8ae1018e73a676b7c",
+      "bytes": 861,
+      "accepted_manifests": [
+        "conormal-basechange/ACTUAL_CHART_IDEAL_BASECHANGE_CHECKED_MANIFEST.json",
+        "conormal-basechange/ACTUAL_LOCAL_CONORMAL_BASECHANGE_CHECKED_MANIFEST.json",
+        "normal-factor/ACTUAL_LOCAL_NORMAL_FACTOR_CHECKED_MANIFEST.json",
+        "normal-factor/ACTUAL_NORMAL_FACTOR_CHART_INDEPENDENCE_CHECKED_MANIFEST.json"
+      ]
+    },
+    {
+      "path": "RequestProject/Archimedean/ComplexFibreAmbientCanonicalNormalizationAudit.lean",
+      "sha256": "8aa42b85e9627d1897dd42e082a1c3bb65113e696057862f71f2f844f71fae36",
+      "git_blob": "bfc5fc0199bf999e774de08f5b52e37768186318",
+      "bytes": 10644,
+      "accepted_manifests": [
+        "ambient-factor/ACTUAL_AMBIENT_FACTOR_CHECKED_MANIFEST.json"
+      ]
+    },
+    {
+      "path": "RequestProject/Archimedean/ComplexFibreAmbientDifferentialBaseChange.lean",
+      "sha256": "cc75739b534ef0e3c1b63cc3feb0b07354130142f8716827912e0a59685ae649",
+      "git_blob": "54f1a8a0531d3f384e479a7d8b64c83f0a532f03",
+      "bytes": 9766,
+      "accepted_manifests": [
+        "ambient-factor/ACTUAL_AMBIENT_FACTOR_CHECKED_MANIFEST.json"
+      ]
+    },
+    {
+      "path": "RequestProject/Archimedean/ComplexFibreChartIdealBaseChangeAudit.lean",
+      "sha256": "088b2b7bf5335c4b78bbfe22c67908be24b6d7edeb5d9747f5e8e3bbdf6b6acc",
+      "git_blob": "18964989d584c9e942d948126d27b6599a641cd5",
+      "bytes": 749,
+      "accepted_manifests": [
+        "conormal-basechange/ACTUAL_CHART_IDEAL_BASECHANGE_CHECKED_MANIFEST.json",
+        "conormal-basechange/ACTUAL_LOCAL_CONORMAL_BASECHANGE_CHECKED_MANIFEST.json",
+        "normal-factor/ACTUAL_LOCAL_NORMAL_FACTOR_CHECKED_MANIFEST.json",
+        "normal-factor/ACTUAL_NORMAL_FACTOR_CHART_INDEPENDENCE_CHECKED_MANIFEST.json"
+      ]
+    },
+    {
+      "path": "RequestProject/Archimedean/ComplexFibreConormalBaseChangeAudit.lean",
+      "sha256": "10005ac9a51f3241e132b83c1b7c1f82e3a759a70ad70cf4848b37244fedcec9",
+      "git_blob": "cb21218d8b58f082bdb2dc864458963347b06d15",
+      "bytes": 1461,
+      "accepted_manifests": [
+        "conormal-basechange/ACTUAL_LOCAL_CONORMAL_BASECHANGE_CHECKED_MANIFEST.json",
+        "normal-factor/ACTUAL_LOCAL_NORMAL_FACTOR_CHECKED_MANIFEST.json",
+        "normal-factor/ACTUAL_NORMAL_FACTOR_CHART_INDEPENDENCE_CHECKED_MANIFEST.json"
+      ]
+    },
+    {
+      "path": "RequestProject/Archimedean/ComplexFibreConormalBasisCoordinates.lean",
+      "sha256": "cfa84366c686e7f62cc990c36b1c29a007d7d60d63b01c0802e5ad942c5500c9",
+      "git_blob": "8ed6b53e720ba757e6d38d1d7a8f0ad40b3c653a",
+      "bytes": 6038,
+      "accepted_manifests": [
+        "normal-factor/ACTUAL_NORMAL_FACTOR_CHART_INDEPENDENCE_CHECKED_MANIFEST.json"
+      ]
+    },
+    {
+      "path": "RequestProject/Archimedean/ComplexFibreConormalBasisTransition.lean",
+      "sha256": "2310b19b4f6582290851dc95d3adbbadee29ab6981d4645ceb113ca43e036b3b",
+      "git_blob": "83c8357c06ff30714387856ad52fff58281f7148",
+      "bytes": 7439,
+      "accepted_manifests": [
+        "normal-factor/ACTUAL_NORMAL_FACTOR_CHART_INDEPENDENCE_CHECKED_MANIFEST.json"
+      ]
+    },
+    {
+      "path": "RequestProject/Archimedean/ComplexFibreNormalFactorAudit.lean",
+      "sha256": "7aa45be267ba1f0f0b2b26678dec103a2acf8603cf6cedf055f343d1fe52cca8",
+      "git_blob": "800a1c0c779aecaa18d3f1636b75c25ae8e9ecb2",
+      "bytes": 1950,
+      "accepted_manifests": [
+        "normal-factor/ACTUAL_LOCAL_NORMAL_FACTOR_CHECKED_MANIFEST.json",
+        "normal-factor/ACTUAL_NORMAL_FACTOR_CHART_INDEPENDENCE_CHECKED_MANIFEST.json"
+      ]
+    },
+    {
+      "path": "RequestProject/Archimedean/ComplexFibreNormalFactorChartIndependence.lean",
+      "sha256": "a2e01ed07bc8c0a63880d3337fdb5cdaa9299753152a834390563e1a54bb37a3",
+      "git_blob": "34520a8f02fdec2836b17aed8e3353dbe1025d60",
+      "bytes": 5361,
+      "accepted_manifests": [
+        "normal-factor/ACTUAL_NORMAL_FACTOR_CHART_INDEPENDENCE_CHECKED_MANIFEST.json"
+      ]
+    },
+    {
+      "path": "RequestProject/Archimedean/ComplexFibreNormalFactorChartIndependenceAudit.lean",
+      "sha256": "f67baa8c558089d0625421457f0b4c03e752bf95d58eba3da345cd570c4a5ab8",
+      "git_blob": "fe7e0567767880646742bdc34537a324195058d5",
+      "bytes": 5661,
+      "accepted_manifests": [
+        "normal-factor/ACTUAL_NORMAL_FACTOR_CHART_INDEPENDENCE_CHECKED_MANIFEST.json"
+      ]
+    },
+    {
+      "path": "RequestProject/Archimedean/ComplexFibreOmegaAdjunctionUnitNormalization.lean",
+      "sha256": "e34e7a0bb65939caffe1bb63ca04c73dc35fe1d58b0544271a1cefa8b7794a4f",
+      "git_blob": "c6e3e14f69e1c32f4838c05eb91577d62853d118",
+      "bytes": 4260,
+      "accepted_manifests": [
+        "ambient-factor/ACTUAL_OMEGA_ADJUNCTION_ASSEMBLY_CHECKED_MANIFEST.json"
+      ]
+    },
+    {
+      "path": "RequestProject/Archimedean/ComplexFibreOriginalNormalizedAdjunctionAudit.lean",
+      "sha256": "c0882004a54ef5edf22bf12a29c364fb9ec9d8bcb1c97cdad39ad1779d103943",
+      "git_blob": "f82e09de2f415eb56f9faee49738748b167d92c3",
+      "bytes": 5206,
+      "accepted_manifests": [
+        "ambient-factor/ACTUAL_OMEGA_ADJUNCTION_ASSEMBLY_CHECKED_MANIFEST.json"
+      ]
+    },
+    {
+      "path": "RequestProject/Archimedean/ComplexFibreOriginalPrincipalAdjunctionAudit.lean",
+      "sha256": "2ae583b3f75c0436cb819bff59217632c26ce7eadb2307b4fe974b20d409a793",
+      "git_blob": "535486f9b419617e3d6650eb53325d238dd62330",
+      "bytes": 2818,
+      "accepted_manifests": [
+        "ambient-factor/ACTUAL_PRINCIPAL_ADJUNCTION_EXISTENCE_CHECKED_MANIFEST.json"
+      ]
+    },
+    {
+      "path": "RequestProject/Archimedean/ComplexFibreOriginalPrincipalNormalization.lean",
+      "sha256": "b08b25c55d80b7eb6a148d73d4718f7d504275e4bee160698d3e6b498202f5f7",
+      "git_blob": "3b86bb39ea7555f27c5a29ac2f85097d090c818d",
+      "bytes": 6871,
+      "accepted_manifests": [
+        "ambient-factor/ACTUAL_PRINCIPAL_ADJUNCTION_EXISTENCE_CHECKED_MANIFEST.json"
+      ]
+    },
+    {
+      "path": "RequestProject/Archimedean/ComplexPointInsertion/ActualAmbientIdentity.lean",
+      "sha256": "b47ae5c5e90fa64187abef27742ce9f4ccba21ab7c5f97918eac702fd20194c6",
+      "git_blob": "61e17d19474eb1babeef697d5895b6eab319c9f1",
+      "bytes": 2164,
+      "accepted_manifests": [
+        "analytic-green/ACTUAL_ANALYTIC_GREEN_NORM_INTERCHANGE_CHECKED_MANIFEST.json",
+        "metric-swap/ACTUAL_AMBIENT_IDENTITY_CHECKED_MANIFEST.json",
+        "metric-swap/ACTUAL_ORIGINAL_NORM_SUCCESSIVE_CHECKED_MANIFEST.json",
+        "metric-swap/ACTUAL_POSITIVE_WEIGHT_NORM_INTERCHANGE_CHECKED_MANIFEST.json"
+      ]
+    },
+    {
+      "path": "RequestProject/Archimedean/ComplexPointInsertion/ActualAmbientIdentityAudit.lean",
+      "sha256": "b2d20724ade375b808fc4799d28f8eb70e8a2e71c4e1c96674491d6d27ee7dc4",
+      "git_blob": "f031ce9d4104af4a1a08f7721b6b60d0cfbbf1d0",
+      "bytes": 481,
+      "accepted_manifests": [
+        "metric-swap/ACTUAL_AMBIENT_IDENTITY_CHECKED_MANIFEST.json"
+      ]
+    },
+    {
+      "path": "RequestProject/Archimedean/ComplexPointInsertion/ActualAnalyticGreenNormInterchange.lean",
+      "sha256": "9d65629e2fb43823971c5dac4f47789c5aa80f3d546c54ff6245acae440957c0",
+      "git_blob": "49dccc65e642e81a044c3a4570eed958c50d17df",
+      "bytes": 3337,
+      "accepted_manifests": [
+        "analytic-green/ACTUAL_ANALYTIC_GREEN_NORM_INTERCHANGE_CHECKED_MANIFEST.json"
+      ]
+    },
+    {
+      "path": "RequestProject/Archimedean/ComplexPointInsertion/ActualAnalyticGreenNormInterchangeAudit.lean",
+      "sha256": "4145b27a1ea09af1c30cfad9c05c459f8ce0862edb8cddb6d219623187e98a9f",
+      "git_blob": "ce5c33457568b314d622e75d76988b0cb3a1977b",
+      "bytes": 562,
+      "accepted_manifests": [
+        "analytic-green/ACTUAL_ANALYTIC_GREEN_NORM_INTERCHANGE_CHECKED_MANIFEST.json"
+      ]
+    },
+    {
+      "path": "RequestProject/Archimedean/ComplexPointInsertion/ActualCrossExteriorFibreCompatibility.lean",
+      "sha256": "4883e1facc8658bf4ebb53a0ad27eea976f0801d5d984fb9f3b89f7b6f24b760",
+      "git_blob": "e65f5163d4a8951972085fb6e391df54146e3cdc",
+      "bytes": 3105,
+      "accepted_manifests": [
+        "analytic-green/ACTUAL_ANALYTIC_GREEN_NORM_INTERCHANGE_CHECKED_MANIFEST.json",
+        "metric-swap/ACTUAL_CROSS_EXTERIOR_FIBRE_COMPATIBILITY_CHECKED_MANIFEST.json",
+        "metric-swap/ACTUAL_POSITIVE_WEIGHT_NORM_INTERCHANGE_CHECKED_MANIFEST.json"
+      ]
+    },
+    {
+      "path": "RequestProject/Archimedean/ComplexPointInsertion/ActualCrossExteriorFibreCompatibilityAudit.lean",
+      "sha256": "6538944b3546836920deb46707c3cfb191c1745559f15aa34ab8387cbe6a80d9",
+      "git_blob": "caba82c61c666e7072086bda71f6d4a49bb0c0f1",
+      "bytes": 623,
+      "accepted_manifests": [
+        "metric-swap/ACTUAL_CROSS_EXTERIOR_FIBRE_COMPATIBILITY_CHECKED_MANIFEST.json"
+      ]
+    },
+    {
+      "path": "RequestProject/Archimedean/ComplexPointInsertion/ActualCrossFibreCompatibility.lean",
+      "sha256": "63c8cbbe967fa6ecf00b0f4cd29332e2242dc150c22d201df53c6cca38da2278",
+      "git_blob": "52d4e8f174096fa03026373f14bd0f9778d280d1",
+      "bytes": 2098,
+      "accepted_manifests": [
+        "analytic-green/ACTUAL_ANALYTIC_GREEN_NORM_INTERCHANGE_CHECKED_MANIFEST.json",
+        "metric-swap/ACTUAL_CROSS_EXTERIOR_FIBRE_COMPATIBILITY_CHECKED_MANIFEST.json",
+        "metric-swap/ACTUAL_CROSS_FIBRE_COMPATIBILITY_CHECKED_MANIFEST.json",
+        "metric-swap/ACTUAL_OFF_SUPPORT_TENSOR_METRIC_CHECKED_MANIFEST.json",
+        "metric-swap/ACTUAL_POSITIVE_WEIGHT_NORM_INTERCHANGE_CHECKED_MANIFEST.json"
+      ]
+    },
+    {
+      "path": "RequestProject/Archimedean/ComplexPointInsertion/ActualCrossFibreCompatibilityAudit.lean",
+      "sha256": "47426a4c81be77194dee2f7e8aa7ff67c2be63641631db34c849a54b74691e79",
+      "git_blob": "9bd669f81766e9238fbb8ed92b7d9419210c0902",
+      "bytes": 345,
+      "accepted_manifests": [
+        "metric-swap/ACTUAL_CROSS_FIBRE_COMPATIBILITY_CHECKED_MANIFEST.json"
+      ]
+    },
+    {
+      "path": "RequestProject/Archimedean/ComplexPointInsertion/ActualCrossFibreEquivalence.lean",
+      "sha256": "fb1e8f2ab10109dabf63b8e898af1b6678e2b991fe8d054e2ce5e9f657370a95",
+      "git_blob": "078c9d09a926e5e34360d7290b71fb51e728b6d7",
+      "bytes": 1711,
+      "accepted_manifests": [
+        "analytic-green/ACTUAL_ANALYTIC_GREEN_NORM_INTERCHANGE_CHECKED_MANIFEST.json",
+        "metric-swap/ACTUAL_OFF_SUPPORT_TENSOR_METRIC_CHECKED_MANIFEST.json",
+        "metric-swap/ACTUAL_POSITIVE_WEIGHT_NORM_INTERCHANGE_CHECKED_MANIFEST.json"
+      ]
+    },
+    {
+      "path": "RequestProject/Archimedean/ComplexPointInsertion/ActualDoubleDownNorm.lean",
+      "sha256": "97bae37fc2e2ea27e2831e5b97fd70992778cdcfc5149822754838b872527802",
+      "git_blob": "04f8454642dc9bc24ffb75d3f09ab4533aa02f88",
+      "bytes": 3747,
+      "accepted_manifests": [
+        "analytic-green/ACTUAL_ANALYTIC_GREEN_NORM_INTERCHANGE_CHECKED_MANIFEST.json",
+        "metric-swap/ACTUAL_POSITIVE_WEIGHT_NORM_INTERCHANGE_CHECKED_MANIFEST.json"
+      ]
+    },
+    {
+      "path": "RequestProject/Archimedean/ComplexPointInsertion/ActualNestedRecordDownNorm.lean",
+      "sha256": "fb4116bab7f5e83671b87762be1af18b5d7b634fe231ae79e2e03d69acd25f58",
+      "git_blob": "5245de0ff7f52fc2b6495d0c0477d364f383ae6c",
+      "bytes": 2272,
+      "accepted_manifests": [
+        "analytic-green/ACTUAL_ANALYTIC_GREEN_NORM_INTERCHANGE_CHECKED_MANIFEST.json",
+        "metric-swap/ACTUAL_POSITIVE_WEIGHT_NORM_INTERCHANGE_CHECKED_MANIFEST.json"
+      ]
+    },
+    {
+      "path": "RequestProject/Archimedean/ComplexPointInsertion/ActualNormalizedOriginalNormProduct.lean",
+      "sha256": "4c6752565b178eec86b39866f66d14af6501cd1dd86b96ec24193ca310c709f2",
+      "git_blob": "b38766d54c97b92860c1981f281e44354543015d",
+      "bytes": 7899,
+      "accepted_manifests": [
+        "analytic-green/ACTUAL_ANALYTIC_GREEN_NORM_INTERCHANGE_CHECKED_MANIFEST.json",
+        "metric-swap/ACTUAL_POSITIVE_WEIGHT_NORM_INTERCHANGE_CHECKED_MANIFEST.json"
+      ]
+    },
+    {
+      "path": "RequestProject/Archimedean/ComplexPointInsertion/ActualNormalizedOriginalNormProductAudit.lean",
+      "sha256": "3c4bc969056bbeab13becae567a19b6209777752be040bb59547c20841fa2d63",
+      "git_blob": "9049b43547acf767d3e057301dc57c5a44dbe23a",
+      "bytes": 1224,
+      "accepted_manifests": [
+        "analytic-green/ACTUAL_ANALYTIC_GREEN_NORM_INTERCHANGE_CHECKED_MANIFEST.json",
+        "metric-swap/ACTUAL_POSITIVE_WEIGHT_NORM_INTERCHANGE_CHECKED_MANIFEST.json"
+      ]
+    },
+    {
+      "path": "RequestProject/Archimedean/ComplexPointInsertion/ActualNormalizedRecordDownNorm.lean",
+      "sha256": "e5e5b1ce0011533577624cfe0a9ffd060d9eb13a86d51f4b763e0f79ad72dbab",
+      "git_blob": "ab7b84352f1d2693ed685dc454ea20f7f147aa1e",
+      "bytes": 5468,
+      "accepted_manifests": [
+        "analytic-green/ACTUAL_ANALYTIC_GREEN_NORM_INTERCHANGE_CHECKED_MANIFEST.json",
+        "metric-swap/ACTUAL_POSITIVE_WEIGHT_NORM_INTERCHANGE_CHECKED_MANIFEST.json"
+      ]
+    },
+    {
+      "path": "RequestProject/Archimedean/ComplexPointInsertion/ActualNormalizedRecordDownNormAudit.lean",
+      "sha256": "0e5a990523a4abb5d7023a43e741462d3b2ec3fe72437bc3e0a5f6805fb19e0f",
+      "git_blob": "c8dd97c38e84930f2aaf0388050e8d5e706d6e93",
+      "bytes": 825,
+      "accepted_manifests": [
+        "analytic-green/ACTUAL_ANALYTIC_GREEN_NORM_INTERCHANGE_CHECKED_MANIFEST.json",
+        "metric-swap/ACTUAL_POSITIVE_WEIGHT_NORM_INTERCHANGE_CHECKED_MANIFEST.json"
+      ]
+    },
+    {
+      "path": "RequestProject/Archimedean/ComplexPointInsertion/ActualOffSupportFibreTensor.lean",
+      "sha256": "2d3247ff1d88e3cccc95bd469798dab8a8b80d639cecc03893d996b0a74cc09e",
+      "git_blob": "2dae60f30c031d7f64ed2b92d6a1071c63c6ebb2",
+      "bytes": 3012,
+      "accepted_manifests": [
+        "analytic-green/ACTUAL_ANALYTIC_GREEN_NORM_INTERCHANGE_CHECKED_MANIFEST.json",
+        "metric-swap/ACTUAL_OFF_SUPPORT_TENSOR_METRIC_CHECKED_MANIFEST.json",
+        "metric-swap/ACTUAL_POSITIVE_WEIGHT_NORM_INTERCHANGE_CHECKED_MANIFEST.json"
+      ]
+    },
+    {
+      "path": "RequestProject/Archimedean/ComplexPointInsertion/ActualOffSupportMetricAudit.lean",
+      "sha256": "29700096039ef33ddb36c751d15a1282215df1ac91ac9d4a1800d65621bdc704",
+      "git_blob": "673cd590b5c13475abca3d597b12c43d144ee929",
+      "bytes": 2301,
+      "accepted_manifests": [
+        "analytic-green/ACTUAL_ANALYTIC_GREEN_NORM_INTERCHANGE_CHECKED_MANIFEST.json",
+        "metric-swap/ACTUAL_OFF_SUPPORT_TENSOR_METRIC_CHECKED_MANIFEST.json",
+        "metric-swap/ACTUAL_POSITIVE_WEIGHT_NORM_INTERCHANGE_CHECKED_MANIFEST.json"
+      ]
+    },
+    {
+      "path": "RequestProject/Archimedean/ComplexPointInsertion/ActualOffSupportTensorMetric.lean",
+      "sha256": "954b0b924682f2d20d8fb06da5b781a74f9ce18896d2da6e30732ae0e0fb9774",
+      "git_blob": "b5920a2dd87cb3a8e0f0a46732861ea4746d3411",
+      "bytes": 2841,
+      "accepted_manifests": [
+        "analytic-green/ACTUAL_ANALYTIC_GREEN_NORM_INTERCHANGE_CHECKED_MANIFEST.json",
+        "metric-swap/ACTUAL_OFF_SUPPORT_TENSOR_METRIC_CHECKED_MANIFEST.json",
+        "metric-swap/ACTUAL_POSITIVE_WEIGHT_NORM_INTERCHANGE_CHECKED_MANIFEST.json"
+      ]
+    },
+    {
+      "path": "RequestProject/Archimedean/ComplexPointInsertion/ActualOffSupportTensorMetricProduct.lean",
+      "sha256": "2a23362c8496f20647368338793ef864afad20b0a5293effaad95850b06c8b5a",
+      "git_blob": "cfbe77306e1eec8b3010894ae8ef7b8e932ce0fa",
+      "bytes": 1996,
+      "accepted_manifests": [
+        "analytic-green/ACTUAL_ANALYTIC_GREEN_NORM_INTERCHANGE_CHECKED_MANIFEST.json",
+        "metric-swap/ACTUAL_OFF_SUPPORT_TENSOR_METRIC_CHECKED_MANIFEST.json",
+        "metric-swap/ACTUAL_POSITIVE_WEIGHT_NORM_INTERCHANGE_CHECKED_MANIFEST.json"
+      ]
+    },
+    {
+      "path": "RequestProject/Archimedean/ComplexPointInsertion/ActualOriginalInsertionDiagram.lean",
+      "sha256": "fcf19e9f083e87d61e8e727ac4f368c253311590602aa2a3c4c1af6e0b90bbc0",
+      "git_blob": "25fa12ced5940ee502b9be199ab288f3ca95b6f8",
+      "bytes": 3277,
+      "accepted_manifests": [
+        "analytic-green/ACTUAL_ANALYTIC_GREEN_NORM_INTERCHANGE_CHECKED_MANIFEST.json",
+        "metric-swap/ACTUAL_ORIGINAL_NORM_SUCCESSIVE_CHECKED_MANIFEST.json",
+        "metric-swap/ACTUAL_ORIGINAL_SIGNED_SUCCESSIVE_CHECKED_MANIFEST.json",
+        "metric-swap/ACTUAL_POSITIVE_WEIGHT_NORM_INTERCHANGE_CHECKED_MANIFEST.json"
+      ]
+    },
+    {
+      "path": "RequestProject/Archimedean/ComplexPointInsertion/ActualOriginalNormSuccessive.lean",
+      "sha256": "0653198a1886a12606e93b0227cc655e1ab63369dd761d66b7fdc2e77c2b0f31",
+      "git_blob": "9a04233242cc3551c2895a83f43d22a3d2e30d8a",
+      "bytes": 4832,
+      "accepted_manifests": [
+        "analytic-green/ACTUAL_ANALYTIC_GREEN_NORM_INTERCHANGE_CHECKED_MANIFEST.json",
+        "metric-swap/ACTUAL_ORIGINAL_NORM_SUCCESSIVE_CHECKED_MANIFEST.json",
+        "metric-swap/ACTUAL_POSITIVE_WEIGHT_NORM_INTERCHANGE_CHECKED_MANIFEST.json"
+      ]
+    },
+    {
+      "path": "RequestProject/Archimedean/ComplexPointInsertion/ActualOriginalNormSuccessiveAudit.lean",
+      "sha256": "6372c6c2579de3b39883e126ddf9d0c15b014817e8cec50d6c77bb7a6297df10",
+      "git_blob": "a09ea55359aa9f4482c863ff4ef29aa05a539263",
+      "bytes": 621,
+      "accepted_manifests": [
+        "metric-swap/ACTUAL_ORIGINAL_NORM_SUCCESSIVE_CHECKED_MANIFEST.json"
+      ]
+    },
+    {
+      "path": "RequestProject/Archimedean/ComplexPointInsertion/ActualOriginalSignedSuccessive.lean",
+      "sha256": "ef018c865b71d12cb4d6471e13053f59f1a716f2cc9f5066639e3ca9eaa7596b",
+      "git_blob": "11cdb29fa7276781cac5ac9d17d0946159c5c3c2",
+      "bytes": 4500,
+      "accepted_manifests": [
+        "metric-swap/ACTUAL_ORIGINAL_SIGNED_SUCCESSIVE_CHECKED_MANIFEST.json"
+      ]
+    },
+    {
+      "path": "RequestProject/Archimedean/ComplexPointInsertion/ActualOriginalSignedSuccessiveAudit.lean",
+      "sha256": "0417fddfaf985142cb08f7e40d09b3ac9248fb3dc376b9bee84ccd1666debf58",
+      "git_blob": "17b08d2e78836cef8e0423a53022c9de1234b4a9",
+      "bytes": 1088,
+      "accepted_manifests": [
+        "metric-swap/ACTUAL_ORIGINAL_SIGNED_SUCCESSIVE_CHECKED_MANIFEST.json"
+      ]
+    },
+    {
+      "path": "RequestProject/Archimedean/ComplexPointInsertion/ActualPositiveWeightNormInterchange.lean",
+      "sha256": "b194952eb1e6eb4bdff4c97e5ae4f8e199ece1187078a9c367af5b75552c4be4",
+      "git_blob": "bfaf9a79c17f046b787cc9929e417e0b65f74a1c",
+      "bytes": 11953,
+      "accepted_manifests": [
+        "analytic-green/ACTUAL_ANALYTIC_GREEN_NORM_INTERCHANGE_CHECKED_MANIFEST.json",
+        "metric-swap/ACTUAL_POSITIVE_WEIGHT_NORM_INTERCHANGE_CHECKED_MANIFEST.json"
+      ]
+    },
+    {
+      "path": "RequestProject/Archimedean/ComplexPointInsertion/ActualPositiveWeightNormInterchangeAudit.lean",
+      "sha256": "3b316dd58a483b80f1f1cee01f5d423c08abd90e3823609ab1bc2bdb4f750249",
+      "git_blob": "9104f1ddf565bd0206fd1e39322d260071ee4e7f",
+      "bytes": 1494,
+      "accepted_manifests": [
+        "analytic-green/ACTUAL_ANALYTIC_GREEN_NORM_INTERCHANGE_CHECKED_MANIFEST.json",
+        "metric-swap/ACTUAL_POSITIVE_WEIGHT_NORM_INTERCHANGE_CHECKED_MANIFEST.json"
+      ]
+    },
+    {
+      "path": "RequestProject/Archimedean/ComplexPointInsertion/ActualQuotientExteriorSwap.lean",
+      "sha256": "fc1e46c6511aa1625532dc327b85039ccb0da5f74ea115a9839da7346051adc9",
+      "git_blob": "e47fb6ea018bc5edd7d5fe995414ee9527a1bd67",
+      "bytes": 5488,
+      "accepted_manifests": [
+        "analytic-green/ACTUAL_ANALYTIC_GREEN_NORM_INTERCHANGE_CHECKED_MANIFEST.json",
+        "metric-swap/ACTUAL_CROSS_EXTERIOR_FIBRE_COMPATIBILITY_CHECKED_MANIFEST.json",
+        "metric-swap/ACTUAL_CROSS_FIBRE_COMPATIBILITY_CHECKED_MANIFEST.json",
+        "metric-swap/ACTUAL_OFF_SUPPORT_TENSOR_METRIC_CHECKED_MANIFEST.json",
+        "metric-swap/ACTUAL_ORIGINAL_NORM_SUCCESSIVE_CHECKED_MANIFEST.json",
+        "metric-swap/ACTUAL_ORIGINAL_SIGNED_SUCCESSIVE_CHECKED_MANIFEST.json",
+        "metric-swap/ACTUAL_POSITIVE_WEIGHT_NORM_INTERCHANGE_CHECKED_MANIFEST.json",
+        "metric-swap/ACTUAL_QUOTIENT_EXTERIOR_SWAP_CHECKED_MANIFEST.json"
+      ]
+    },
+    {
+      "path": "RequestProject/Archimedean/ComplexPointInsertion/ActualRecordDoubleDownNorm.lean",
+      "sha256": "c7770c2e2774273c5c7c69376d9c76094fc50007f71d02cf3f2745f9f07ddba1",
+      "git_blob": "5083a1cd8c7ed8f5e185a6503dd2e8e2f18f6b72",
+      "bytes": 5666,
+      "accepted_manifests": [
+        "analytic-green/ACTUAL_ANALYTIC_GREEN_NORM_INTERCHANGE_CHECKED_MANIFEST.json",
+        "metric-swap/ACTUAL_POSITIVE_WEIGHT_NORM_INTERCHANGE_CHECKED_MANIFEST.json"
+      ]
+    },
+    {
+      "path": "RequestProject/Archimedean/ComplexPointInsertion/ActualSupportedQuotientSwap.lean",
+      "sha256": "5576b89e3071824082cb03b24da619d067ec55c1412ddb9268e238d4a945d92d",
+      "git_blob": "92b46199e74788548a8d4db65b803553faf92fb8",
+      "bytes": 4370,
+      "accepted_manifests": [
+        "analytic-green/ACTUAL_ANALYTIC_GREEN_NORM_INTERCHANGE_CHECKED_MANIFEST.json",
+        "metric-swap/ACTUAL_CROSS_EXTERIOR_FIBRE_COMPATIBILITY_CHECKED_MANIFEST.json",
+        "metric-swap/ACTUAL_CROSS_FIBRE_COMPATIBILITY_CHECKED_MANIFEST.json",
+        "metric-swap/ACTUAL_OFF_SUPPORT_TENSOR_METRIC_CHECKED_MANIFEST.json",
+        "metric-swap/ACTUAL_ORIGINAL_NORM_SUCCESSIVE_CHECKED_MANIFEST.json",
+        "metric-swap/ACTUAL_ORIGINAL_SIGNED_SUCCESSIVE_CHECKED_MANIFEST.json",
+        "metric-swap/ACTUAL_POSITIVE_WEIGHT_NORM_INTERCHANGE_CHECKED_MANIFEST.json",
+        "metric-swap/ACTUAL_QUOTIENT_EXTERIOR_SWAP_CHECKED_MANIFEST.json",
+        "metric-swap/ACTUAL_SUPPORTED_QUOTIENT_SWAP_CHECKED_MANIFEST.json"
+      ]
+    },
+    {
+      "path": "RequestProject/Archimedean/ComplexPointInsertion/ActualSwapCohomology.lean",
+      "sha256": "818f40dedb6a49ec4324830993edc99a5fb83443786e8903ce90f602149e42c9",
+      "git_blob": "415f8ac1b36caa99800a3f001b3743a6a4c7d448",
+      "bytes": 3233,
+      "accepted_manifests": [
+        "analytic-green/ACTUAL_ANALYTIC_GREEN_NORM_INTERCHANGE_CHECKED_MANIFEST.json",
+        "metric-swap/ACTUAL_AMBIENT_IDENTITY_CHECKED_MANIFEST.json",
+        "metric-swap/ACTUAL_CROSS_EXTERIOR_FIBRE_COMPATIBILITY_CHECKED_MANIFEST.json",
+        "metric-swap/ACTUAL_CROSS_FIBRE_COMPATIBILITY_CHECKED_MANIFEST.json",
+        "metric-swap/ACTUAL_OFF_SUPPORT_TENSOR_METRIC_CHECKED_MANIFEST.json",
+        "metric-swap/ACTUAL_ORIGINAL_NORM_SUCCESSIVE_CHECKED_MANIFEST.json",
+        "metric-swap/ACTUAL_ORIGINAL_SIGNED_SUCCESSIVE_CHECKED_MANIFEST.json",
+        "metric-swap/ACTUAL_POSITIVE_WEIGHT_NORM_INTERCHANGE_CHECKED_MANIFEST.json",
+        "metric-swap/ACTUAL_QUOTIENT_EXTERIOR_SWAP_CHECKED_MANIFEST.json",
+        "metric-swap/ACTUAL_SWAP_COHOMOLOGY_CHECKED_MANIFEST.json",
+        "metric-swap/ACTUAL_SWAP_CONNECTING_CHECKED_MANIFEST.json",
+        "metric-swap/CANONICAL_FIXED_ORDER_TRANSITIVITY_CHECKED_MANIFEST.json",
+        "metric-swap/COMPLEX_POINT_CANONICAL_NATURALITY_CHECKED_MANIFEST.json",
+        "metric-swap/COMPLEX_POINT_NORM_TRANSPORT_CHECKED_MANIFEST.json",
+        "metric-swap/COMPLEX_POINT_SWAP_TRANSPORT_CHECKED_MANIFEST.json",
+        "metric-swap/EXTERIOR_TRANSPORT_NORMALIZATION_CHECKED_MANIFEST.json",
+        "metric-swap/POINT_IMAGE_NORM_COMPATIBILITY_CHECKED_MANIFEST.json",
+        "metric-swap/RAW_POINT_IMAGE_NORM_COMPATIBILITY_CHECKED_MANIFEST.json",
+        "metric-swap/SEQUENCE_INSERTION_NATURALITY_CHECKED_MANIFEST.json"
+      ]
+    },
+    {
+      "path": "RequestProject/Archimedean/ComplexPointInsertion/ActualSwapCohomologyAudit.lean",
+      "sha256": "b08c2e0126a7ab754cfd2c18e198d5aa514332b5cae22a05d748aa75c8d782f5",
+      "git_blob": "f92065e831c3ee47e47c6a8acd4f89e377007b68",
+      "bytes": 369,
+      "accepted_manifests": [
+        "metric-swap/ACTUAL_SWAP_COHOMOLOGY_CHECKED_MANIFEST.json"
+      ]
+    },
+    {
+      "path": "RequestProject/Archimedean/ComplexPointInsertion/ActualSwapConnecting.lean",
+      "sha256": "b8abc56ddb76150fa44058a931dfc97c38158c454b6572bf9d09478536ad8afc",
+      "git_blob": "8750e1ae159284a3687527cab346a23381b2aaea",
+      "bytes": 1720,
+      "accepted_manifests": [
+        "analytic-green/ACTUAL_ANALYTIC_GREEN_NORM_INTERCHANGE_CHECKED_MANIFEST.json",
+        "metric-swap/ACTUAL_AMBIENT_IDENTITY_CHECKED_MANIFEST.json",
+        "metric-swap/ACTUAL_ORIGINAL_NORM_SUCCESSIVE_CHECKED_MANIFEST.json",
+        "metric-swap/ACTUAL_ORIGINAL_SIGNED_SUCCESSIVE_CHECKED_MANIFEST.json",
+        "metric-swap/ACTUAL_POSITIVE_WEIGHT_NORM_INTERCHANGE_CHECKED_MANIFEST.json",
+        "metric-swap/ACTUAL_SWAP_CONNECTING_CHECKED_MANIFEST.json",
+        "metric-swap/CANONICAL_FIXED_ORDER_TRANSITIVITY_CHECKED_MANIFEST.json",
+        "metric-swap/COMPLEX_POINT_CANONICAL_NATURALITY_CHECKED_MANIFEST.json",
+        "metric-swap/SEQUENCE_INSERTION_NATURALITY_CHECKED_MANIFEST.json"
+      ]
+    },
+    {
+      "path": "RequestProject/Archimedean/ComplexPointInsertion/ActualSwapConnectingAudit.lean",
+      "sha256": "725d6aecdf2a6e60d29bc6facaca6950b02cbb47d8c1dd45aeedb7b3b1d27c48",
+      "git_blob": "1309f3851ca4d1a4887aa1d1f6afb3f1f0461224",
+      "bytes": 268,
+      "accepted_manifests": [
+        "metric-swap/ACTUAL_SWAP_CONNECTING_CHECKED_MANIFEST.json"
+      ]
+    },
+    {
+      "path": "RequestProject/Archimedean/ComplexPointInsertion/ActualSwapTotalSequence.lean",
+      "sha256": "206934041e86b9d4388019ba565d2ed3e1c8393992f7130d0b8e6a6f9a1c8195",
+      "git_blob": "a0b38740f6c8a8868aef6c21fef270309602ac7c",
+      "bytes": 2439,
+      "accepted_manifests": [
+        "analytic-green/ACTUAL_ANALYTIC_GREEN_NORM_INTERCHANGE_CHECKED_MANIFEST.json",
+        "metric-swap/ACTUAL_AMBIENT_IDENTITY_CHECKED_MANIFEST.json",
+        "metric-swap/ACTUAL_CROSS_EXTERIOR_FIBRE_COMPATIBILITY_CHECKED_MANIFEST.json",
+        "metric-swap/ACTUAL_CROSS_FIBRE_COMPATIBILITY_CHECKED_MANIFEST.json",
+        "metric-swap/ACTUAL_OFF_SUPPORT_TENSOR_METRIC_CHECKED_MANIFEST.json",
+        "metric-swap/ACTUAL_ORIGINAL_NORM_SUCCESSIVE_CHECKED_MANIFEST.json",
+        "metric-swap/ACTUAL_ORIGINAL_SIGNED_SUCCESSIVE_CHECKED_MANIFEST.json",
+        "metric-swap/ACTUAL_POSITIVE_WEIGHT_NORM_INTERCHANGE_CHECKED_MANIFEST.json",
+        "metric-swap/ACTUAL_QUOTIENT_EXTERIOR_SWAP_CHECKED_MANIFEST.json",
+        "metric-swap/ACTUAL_SUPPORTED_QUOTIENT_SWAP_CHECKED_MANIFEST.json",
+        "metric-swap/ACTUAL_SWAP_CONNECTING_CHECKED_MANIFEST.json",
+        "metric-swap/ACTUAL_SWAP_TOTAL_SEQUENCE_CHECKED_MANIFEST.json",
+        "metric-swap/CANONICAL_FIXED_ORDER_TRANSITIVITY_CHECKED_MANIFEST.json",
+        "metric-swap/COMPLEX_POINT_CANONICAL_NATURALITY_CHECKED_MANIFEST.json",
+        "metric-swap/SEQUENCE_INSERTION_NATURALITY_CHECKED_MANIFEST.json"
+      ]
+    },
+    {
+      "path": "RequestProject/Archimedean/ComplexPointInsertion/ActualSwapTotalSequenceAudit.lean",
+      "sha256": "13e43e0cc184c44e36f92fa27bd1f69ec93eb9e941c0552bef2c951109ae2ad6",
+      "git_blob": "a44b68416ce6b904dab86a7c0e8412fd8dd30e23",
+      "bytes": 373,
+      "accepted_manifests": [
+        "metric-swap/ACTUAL_SWAP_TOTAL_SEQUENCE_CHECKED_MANIFEST.json"
+      ]
+    },
+    {
+      "path": "RequestProject/Archimedean/ComplexPointInsertion/ActualTotalArrowSquares.lean",
+      "sha256": "a1219e842ee38fdd7f20c1002e22181fa57f394063dfa069d6f6fa3a0db0e201",
+      "git_blob": "c52d9ba5d2cf80b18d7b4a6b647a47eac9d7825d",
+      "bytes": 2589,
+      "accepted_manifests": [
+        "analytic-green/ACTUAL_ANALYTIC_GREEN_NORM_INTERCHANGE_CHECKED_MANIFEST.json",
+        "metric-swap/ACTUAL_ORIGINAL_NORM_SUCCESSIVE_CHECKED_MANIFEST.json",
+        "metric-swap/ACTUAL_ORIGINAL_SIGNED_SUCCESSIVE_CHECKED_MANIFEST.json",
+        "metric-swap/ACTUAL_POSITIVE_WEIGHT_NORM_INTERCHANGE_CHECKED_MANIFEST.json"
+      ]
+    },
+    {
+      "path": "RequestProject/Archimedean/ComplexPointInsertion/CanonicalPointTransitivityRaw.lean",
+      "sha256": "7cb7d59f2119c680ac325c635e50308b45bd959543031f2638478e90ce2b4213",
+      "git_blob": "513496b16ed1fb3bf62feb2b44bfd50c35104ead",
+      "bytes": 6020,
+      "accepted_manifests": [
+        "analytic-green/ACTUAL_ANALYTIC_GREEN_NORM_INTERCHANGE_CHECKED_MANIFEST.json",
+        "metric-swap/ACTUAL_ORIGINAL_NORM_SUCCESSIVE_CHECKED_MANIFEST.json",
+        "metric-swap/ACTUAL_ORIGINAL_SIGNED_SUCCESSIVE_CHECKED_MANIFEST.json",
+        "metric-swap/ACTUAL_POSITIVE_WEIGHT_NORM_INTERCHANGE_CHECKED_MANIFEST.json",
+        "metric-swap/CANONICAL_FIXED_ORDER_TRANSITIVITY_CHECKED_MANIFEST.json"
+      ]
+    },
+    {
+      "path": "RequestProject/Archimedean/ComplexPointInsertion/CanonicalTotalInsertion.lean",
+      "sha256": "abaacbeefd3d59a00aecc1d4511099ff3ce7e30d2899e11623cf42c6ba6f135e",
+      "git_blob": "f2516fbe1d9168d90691f69d8822dbe8f4ab2d7f",
+      "bytes": 3178,
+      "accepted_manifests": [
+        "metric-swap/CANONICAL_FIXED_ORDER_TRANSITIVITY_CHECKED_MANIFEST.json"
+      ]
+    },
+    {
+      "path": "RequestProject/Archimedean/ComplexPointInsertion/CanonicalTransitivityProducersAudit.lean",
+      "sha256": "e558e071332e0168497d2f1479db9ee3ee7957a1595d74b21c1e43b7dd13453e",
+      "git_blob": "c3d0cbc592415d1069b709c01cf61465506cebf3",
+      "bytes": 1716,
+      "accepted_manifests": [
+        "metric-swap/CANONICAL_FIXED_ORDER_TRANSITIVITY_CHECKED_MANIFEST.json"
+      ]
+    },
+    {
+      "path": "RequestProject/Archimedean/ComplexPointInsertion/ComplexPointCanonicalNaturality.lean",
+      "sha256": "54d8077bfbb09aebeb2b46d26421090958c5cb6e5fd4fbf822c329e42ef8291b",
+      "git_blob": "04d20c50b3b377386787b8eb5bae5c9ae6d8a944",
+      "bytes": 5447,
+      "accepted_manifests": [
+        "analytic-green/ACTUAL_ANALYTIC_GREEN_NORM_INTERCHANGE_CHECKED_MANIFEST.json",
+        "metric-swap/ACTUAL_AMBIENT_IDENTITY_CHECKED_MANIFEST.json",
+        "metric-swap/ACTUAL_ORIGINAL_NORM_SUCCESSIVE_CHECKED_MANIFEST.json",
+        "metric-swap/ACTUAL_ORIGINAL_SIGNED_SUCCESSIVE_CHECKED_MANIFEST.json",
+        "metric-swap/ACTUAL_POSITIVE_WEIGHT_NORM_INTERCHANGE_CHECKED_MANIFEST.json",
+        "metric-swap/CANONICAL_FIXED_ORDER_TRANSITIVITY_CHECKED_MANIFEST.json",
+        "metric-swap/COMPLEX_POINT_CANONICAL_NATURALITY_CHECKED_MANIFEST.json"
+      ]
+    },
+    {
+      "path": "RequestProject/Archimedean/ComplexPointInsertion/ComplexPointCanonicalNaturalityAudit.lean",
+      "sha256": "95991aa2ed598d5f4e6525b5ffe168d2e00013162fb468c48eb9725bf63e5668",
+      "git_blob": "049fe3a63fdc521df04035172bccc383d126e143",
+      "bytes": 546,
+      "accepted_manifests": [
+        "metric-swap/COMPLEX_POINT_CANONICAL_NATURALITY_CHECKED_MANIFEST.json"
+      ]
+    },
+    {
+      "path": "RequestProject/Archimedean/ComplexPointInsertion/ComplexPointSwapTransport.lean",
+      "sha256": "45b376993f6ddd7e89ae65b5aa7128cbce3b24307e93956d3044a23579dfc7b4",
+      "git_blob": "03f6009d400a2e54bba809b999cba4722640e2d5",
+      "bytes": 1590,
+      "accepted_manifests": [
+        "analytic-green/ACTUAL_ANALYTIC_GREEN_NORM_INTERCHANGE_CHECKED_MANIFEST.json",
+        "metric-swap/ACTUAL_AMBIENT_IDENTITY_CHECKED_MANIFEST.json",
+        "metric-swap/ACTUAL_ORIGINAL_NORM_SUCCESSIVE_CHECKED_MANIFEST.json",
+        "metric-swap/ACTUAL_ORIGINAL_SIGNED_SUCCESSIVE_CHECKED_MANIFEST.json",
+        "metric-swap/ACTUAL_POSITIVE_WEIGHT_NORM_INTERCHANGE_CHECKED_MANIFEST.json",
+        "metric-swap/CANONICAL_FIXED_ORDER_TRANSITIVITY_CHECKED_MANIFEST.json",
+        "metric-swap/COMPLEX_POINT_CANONICAL_NATURALITY_CHECKED_MANIFEST.json",
+        "metric-swap/COMPLEX_POINT_NORM_TRANSPORT_CHECKED_MANIFEST.json",
+        "metric-swap/COMPLEX_POINT_SWAP_TRANSPORT_CHECKED_MANIFEST.json",
+        "metric-swap/POINT_IMAGE_NORM_COMPATIBILITY_CHECKED_MANIFEST.json",
+        "metric-swap/RAW_POINT_IMAGE_NORM_COMPATIBILITY_CHECKED_MANIFEST.json"
+      ]
+    },
+    {
+      "path": "RequestProject/Archimedean/ComplexPointInsertion/ComplexPointSwapTransportAudit.lean",
+      "sha256": "bc3d1b2ee8e8697499fbed530e440412650736abaa603534885369acb3b992aa",
+      "git_blob": "cffdcaf7c9ade7f83e828f94879e0af8352b5a80",
+      "bytes": 245,
+      "accepted_manifests": [
+        "metric-swap/COMPLEX_POINT_SWAP_TRANSPORT_CHECKED_MANIFEST.json"
+      ]
+    },
+    {
+      "path": "RequestProject/Archimedean/ComplexPointInsertion/ComplexPointTotalInsertionSequence.lean",
+      "sha256": "8df13f095afe2f35c78d718cb9df6a32bcf7d1ae542fa407238581c9027765e2",
+      "git_blob": "bce3a2d63f26e1996fbf3272474b38f3b92ebd67",
+      "bytes": 2883,
+      "accepted_manifests": [
+        "analytic-green/ACTUAL_ANALYTIC_GREEN_NORM_INTERCHANGE_CHECKED_MANIFEST.json",
+        "metric-swap/ACTUAL_AMBIENT_IDENTITY_CHECKED_MANIFEST.json",
+        "metric-swap/ACTUAL_ORIGINAL_NORM_SUCCESSIVE_CHECKED_MANIFEST.json",
+        "metric-swap/ACTUAL_ORIGINAL_SIGNED_SUCCESSIVE_CHECKED_MANIFEST.json",
+        "metric-swap/ACTUAL_POSITIVE_WEIGHT_NORM_INTERCHANGE_CHECKED_MANIFEST.json",
+        "metric-swap/CANONICAL_FIXED_ORDER_TRANSITIVITY_CHECKED_MANIFEST.json",
+        "metric-swap/COMPLEX_POINT_CANONICAL_NATURALITY_CHECKED_MANIFEST.json"
+      ]
+    },
+    {
+      "path": "RequestProject/Archimedean/ComplexPointInsertion/ComplexPointTotalSwapData.lean",
+      "sha256": "4cf8b831ebfc20a883a6e2a277c2a0fdf04eef8fabda1ae4de48a4fcff7beb99",
+      "git_blob": "4623a68560a54a2a02b7bd72b8a4b6488f1b7c07",
+      "bytes": 5405,
+      "accepted_manifests": [
+        "analytic-green/ACTUAL_ANALYTIC_GREEN_NORM_INTERCHANGE_CHECKED_MANIFEST.json",
+        "metric-swap/ACTUAL_AMBIENT_IDENTITY_CHECKED_MANIFEST.json",
+        "metric-swap/ACTUAL_ORIGINAL_NORM_SUCCESSIVE_CHECKED_MANIFEST.json",
+        "metric-swap/ACTUAL_ORIGINAL_SIGNED_SUCCESSIVE_CHECKED_MANIFEST.json",
+        "metric-swap/ACTUAL_POSITIVE_WEIGHT_NORM_INTERCHANGE_CHECKED_MANIFEST.json",
+        "metric-swap/CANONICAL_FIXED_ORDER_TRANSITIVITY_CHECKED_MANIFEST.json",
+        "metric-swap/COMPLEX_POINT_CANONICAL_NATURALITY_CHECKED_MANIFEST.json"
+      ]
+    },
+    {
+      "path": "RequestProject/Archimedean/ComplexPointInsertion/ComplexPointTotalSwapInstances.lean",
+      "sha256": "c6a0c5f89def85717805d8ec8670e01f1f993d27672a1e33677e52605fc8b6af",
+      "git_blob": "e8a46282fa47eb5ac15bc73a6a403d8323c41ebb",
+      "bytes": 2584,
+      "accepted_manifests": [
+        "analytic-green/ACTUAL_ANALYTIC_GREEN_NORM_INTERCHANGE_CHECKED_MANIFEST.json",
+        "metric-swap/ACTUAL_AMBIENT_IDENTITY_CHECKED_MANIFEST.json",
+        "metric-swap/ACTUAL_ORIGINAL_NORM_SUCCESSIVE_CHECKED_MANIFEST.json",
+        "metric-swap/ACTUAL_ORIGINAL_SIGNED_SUCCESSIVE_CHECKED_MANIFEST.json",
+        "metric-swap/ACTUAL_POSITIVE_WEIGHT_NORM_INTERCHANGE_CHECKED_MANIFEST.json",
+        "metric-swap/CANONICAL_FIXED_ORDER_TRANSITIVITY_CHECKED_MANIFEST.json",
+        "metric-swap/COMPLEX_POINT_CANONICAL_NATURALITY_CHECKED_MANIFEST.json"
+      ]
+    },
+    {
+      "path": "RequestProject/Archimedean/ComplexPointInsertion/ComplexPointTwoInsertionBridge.lean",
+      "sha256": "cd30237fe05d8a2c0a242ab2cb3dc9d48c6ab92ea619ab02469b4b65336a9db2",
+      "git_blob": "2f6a955aad16015a2d272bd6e532746d2da27162",
+      "bytes": 2266,
+      "accepted_manifests": [
+        "analytic-green/ACTUAL_ANALYTIC_GREEN_NORM_INTERCHANGE_CHECKED_MANIFEST.json",
+        "metric-swap/ACTUAL_AMBIENT_IDENTITY_CHECKED_MANIFEST.json",
+        "metric-swap/ACTUAL_CROSS_EXTERIOR_FIBRE_COMPATIBILITY_CHECKED_MANIFEST.json",
+        "metric-swap/ACTUAL_CROSS_FIBRE_COMPATIBILITY_CHECKED_MANIFEST.json",
+        "metric-swap/ACTUAL_OFF_SUPPORT_TENSOR_METRIC_CHECKED_MANIFEST.json",
+        "metric-swap/ACTUAL_ORIGINAL_NORM_SUCCESSIVE_CHECKED_MANIFEST.json",
+        "metric-swap/ACTUAL_ORIGINAL_SIGNED_SUCCESSIVE_CHECKED_MANIFEST.json",
+        "metric-swap/ACTUAL_POSITIVE_WEIGHT_NORM_INTERCHANGE_CHECKED_MANIFEST.json",
+        "metric-swap/ACTUAL_QUOTIENT_EXTERIOR_SWAP_CHECKED_MANIFEST.json",
+        "metric-swap/CANONICAL_FIXED_ORDER_TRANSITIVITY_CHECKED_MANIFEST.json",
+        "metric-swap/COMPLEX_POINT_CANONICAL_NATURALITY_CHECKED_MANIFEST.json",
+        "metric-swap/COMPLEX_POINT_NORM_TRANSPORT_CHECKED_MANIFEST.json",
+        "metric-swap/POINT_IMAGE_NORM_COMPATIBILITY_CHECKED_MANIFEST.json",
+        "metric-swap/RAW_POINT_IMAGE_NORM_COMPATIBILITY_CHECKED_MANIFEST.json"
+      ]
+    },
+    {
+      "path": "RequestProject/Archimedean/ComplexPointInsertion/ComplexPointTwoInsertionCore.lean",
+      "sha256": "a8e72b3fecd8e49b5b70ddf62d65e84dd193b6f4afe896685f39605cc24a9d39",
+      "git_blob": "5d8b7256244f837fcf80ea254e688bb6ab1c2199",
+      "bytes": 40980,
+      "accepted_manifests": [
+        "analytic-green/ACTUAL_ANALYTIC_GREEN_NORM_INTERCHANGE_CHECKED_MANIFEST.json",
+        "metric-swap/ACTUAL_AMBIENT_IDENTITY_CHECKED_MANIFEST.json",
+        "metric-swap/ACTUAL_CROSS_EXTERIOR_FIBRE_COMPATIBILITY_CHECKED_MANIFEST.json",
+        "metric-swap/ACTUAL_CROSS_FIBRE_COMPATIBILITY_CHECKED_MANIFEST.json",
+        "metric-swap/ACTUAL_OFF_SUPPORT_TENSOR_METRIC_CHECKED_MANIFEST.json",
+        "metric-swap/ACTUAL_ORIGINAL_NORM_SUCCESSIVE_CHECKED_MANIFEST.json",
+        "metric-swap/ACTUAL_ORIGINAL_SIGNED_SUCCESSIVE_CHECKED_MANIFEST.json",
+        "metric-swap/ACTUAL_POSITIVE_WEIGHT_NORM_INTERCHANGE_CHECKED_MANIFEST.json",
+        "metric-swap/ACTUAL_QUOTIENT_EXTERIOR_SWAP_CHECKED_MANIFEST.json",
+        "metric-swap/ACTUAL_SUPPORTED_QUOTIENT_SWAP_CHECKED_MANIFEST.json",
+        "metric-swap/ACTUAL_SWAP_CONNECTING_CHECKED_MANIFEST.json",
+        "metric-swap/CANONICAL_FIXED_ORDER_TRANSITIVITY_CHECKED_MANIFEST.json",
+        "metric-swap/COMPLEX_POINT_CANONICAL_NATURALITY_CHECKED_MANIFEST.json",
+        "metric-swap/COMPLEX_POINT_NORM_TRANSPORT_CHECKED_MANIFEST.json",
+        "metric-swap/EXTERIOR_FIVE_TERM_NATURALITY_CHECKED_MANIFEST.json",
+        "metric-swap/EXTERIOR_TRANSPORT_NORMALIZATION_CHECKED_MANIFEST.json",
+        "metric-swap/POINT_IMAGE_NORM_COMPATIBILITY_CHECKED_MANIFEST.json",
+        "metric-swap/RAW_POINT_IMAGE_NORM_COMPATIBILITY_CHECKED_MANIFEST.json",
+        "metric-swap/SEQUENCE_INSERTION_NATURALITY_CHECKED_MANIFEST.json"
+      ]
+    },
+    {
+      "path": "RequestProject/Archimedean/ComplexPointInsertion/ComplexPointTwoInsertionImageNormalization.lean",
+      "sha256": "b25f4dec0f777ac6881ecca61713b232d791dcd08dc5eea42f11780d160f73ce",
+      "git_blob": "c724acce167bd59ad623f5ada38189056464b90d",
+      "bytes": 2779,
+      "accepted_manifests": [
+        "analytic-green/ACTUAL_ANALYTIC_GREEN_NORM_INTERCHANGE_CHECKED_MANIFEST.json",
+        "metric-swap/ACTUAL_AMBIENT_IDENTITY_CHECKED_MANIFEST.json",
+        "metric-swap/ACTUAL_CROSS_EXTERIOR_FIBRE_COMPATIBILITY_CHECKED_MANIFEST.json",
+        "metric-swap/ACTUAL_CROSS_FIBRE_COMPATIBILITY_CHECKED_MANIFEST.json",
+        "metric-swap/ACTUAL_OFF_SUPPORT_TENSOR_METRIC_CHECKED_MANIFEST.json",
+        "metric-swap/ACTUAL_ORIGINAL_NORM_SUCCESSIVE_CHECKED_MANIFEST.json",
+        "metric-swap/ACTUAL_ORIGINAL_SIGNED_SUCCESSIVE_CHECKED_MANIFEST.json",
+        "metric-swap/ACTUAL_POSITIVE_WEIGHT_NORM_INTERCHANGE_CHECKED_MANIFEST.json",
+        "metric-swap/ACTUAL_QUOTIENT_EXTERIOR_SWAP_CHECKED_MANIFEST.json",
+        "metric-swap/CANONICAL_FIXED_ORDER_TRANSITIVITY_CHECKED_MANIFEST.json",
+        "metric-swap/COMPLEX_POINT_CANONICAL_NATURALITY_CHECKED_MANIFEST.json",
+        "metric-swap/COMPLEX_POINT_NORM_TRANSPORT_CHECKED_MANIFEST.json",
+        "metric-swap/POINT_IMAGE_NORM_COMPATIBILITY_CHECKED_MANIFEST.json",
+        "metric-swap/RAW_POINT_IMAGE_NORM_COMPATIBILITY_CHECKED_MANIFEST.json"
+      ]
+    },
+    {
+      "path": "RequestProject/Archimedean/ComplexPointInsertion/ComplexPointTwoInsertionMapEquations.lean",
+      "sha256": "74ed6fd401f18425c2d57cb961ed13edecb419a276872982a583612227e69bf1",
+      "git_blob": "1fbbccf7011db1d5406279c77e4e16b6cd181e6d",
+      "bytes": 4248,
+      "accepted_manifests": [
+        "analytic-green/ACTUAL_ANALYTIC_GREEN_NORM_INTERCHANGE_CHECKED_MANIFEST.json",
+        "metric-swap/ACTUAL_AMBIENT_IDENTITY_CHECKED_MANIFEST.json",
+        "metric-swap/ACTUAL_CROSS_EXTERIOR_FIBRE_COMPATIBILITY_CHECKED_MANIFEST.json",
+        "metric-swap/ACTUAL_CROSS_FIBRE_COMPATIBILITY_CHECKED_MANIFEST.json",
+        "metric-swap/ACTUAL_OFF_SUPPORT_TENSOR_METRIC_CHECKED_MANIFEST.json",
+        "metric-swap/ACTUAL_ORIGINAL_NORM_SUCCESSIVE_CHECKED_MANIFEST.json",
+        "metric-swap/ACTUAL_ORIGINAL_SIGNED_SUCCESSIVE_CHECKED_MANIFEST.json",
+        "metric-swap/ACTUAL_POSITIVE_WEIGHT_NORM_INTERCHANGE_CHECKED_MANIFEST.json",
+        "metric-swap/ACTUAL_QUOTIENT_EXTERIOR_SWAP_CHECKED_MANIFEST.json",
+        "metric-swap/CANONICAL_FIXED_ORDER_TRANSITIVITY_CHECKED_MANIFEST.json",
+        "metric-swap/COMPLEX_POINT_CANONICAL_NATURALITY_CHECKED_MANIFEST.json",
+        "metric-swap/RAW_POINT_IMAGE_NORM_COMPATIBILITY_CHECKED_MANIFEST.json"
+      ]
+    },
+    {
+      "path": "RequestProject/Archimedean/ComplexPointInsertion/ComplexPointTwoInsertionSetup.lean",
+      "sha256": "8cd2a99641362257a9c28ef90db075b504de18fffe13e0780eee1d25becb7119",
+      "git_blob": "71e7a0117778fcfa6c06d905d678b6d25aa07b60",
+      "bytes": 18869,
+      "accepted_manifests": [
+        "analytic-green/ACTUAL_ANALYTIC_GREEN_NORM_INTERCHANGE_CHECKED_MANIFEST.json",
+        "metric-swap/ACTUAL_AMBIENT_IDENTITY_CHECKED_MANIFEST.json",
+        "metric-swap/ACTUAL_CROSS_EXTERIOR_FIBRE_COMPATIBILITY_CHECKED_MANIFEST.json",
+        "metric-swap/ACTUAL_CROSS_FIBRE_COMPATIBILITY_CHECKED_MANIFEST.json",
+        "metric-swap/ACTUAL_OFF_SUPPORT_TENSOR_METRIC_CHECKED_MANIFEST.json",
+        "metric-swap/ACTUAL_ORIGINAL_NORM_SUCCESSIVE_CHECKED_MANIFEST.json",
+        "metric-swap/ACTUAL_ORIGINAL_SIGNED_SUCCESSIVE_CHECKED_MANIFEST.json",
+        "metric-swap/ACTUAL_POSITIVE_WEIGHT_NORM_INTERCHANGE_CHECKED_MANIFEST.json",
+        "metric-swap/ACTUAL_QUOTIENT_EXTERIOR_SWAP_CHECKED_MANIFEST.json",
+        "metric-swap/ACTUAL_SUPPORTED_QUOTIENT_SWAP_CHECKED_MANIFEST.json",
+        "metric-swap/ACTUAL_SWAP_CONNECTING_CHECKED_MANIFEST.json",
+        "metric-swap/CANONICAL_FIXED_ORDER_TRANSITIVITY_CHECKED_MANIFEST.json",
+        "metric-swap/COMPLEX_POINT_CANONICAL_NATURALITY_CHECKED_MANIFEST.json",
+        "metric-swap/COMPLEX_POINT_NORM_TRANSPORT_CHECKED_MANIFEST.json",
+        "metric-swap/POINT_IMAGE_NORM_COMPATIBILITY_CHECKED_MANIFEST.json",
+        "metric-swap/RAW_POINT_IMAGE_NORM_COMPATIBILITY_CHECKED_MANIFEST.json",
+        "metric-swap/SEQUENCE_INSERTION_NATURALITY_CHECKED_MANIFEST.json"
+      ]
+    },
+    {
+      "path": "RequestProject/Archimedean/ComplexPointInsertion/ConnectingNaturality.lean",
+      "sha256": "a4487f5c7856933cb5793409db3f09dfde3f19f2d95ed74bb9866b7dfdaad56b",
+      "git_blob": "6ef71f94a8b50ea27262dc53a5af22d92744e21c",
+      "bytes": 1486,
+      "accepted_manifests": [
+        "analytic-green/ACTUAL_ANALYTIC_GREEN_NORM_INTERCHANGE_CHECKED_MANIFEST.json",
+        "metric-swap/ACTUAL_AMBIENT_IDENTITY_CHECKED_MANIFEST.json",
+        "metric-swap/ACTUAL_ORIGINAL_NORM_SUCCESSIVE_CHECKED_MANIFEST.json",
+        "metric-swap/ACTUAL_ORIGINAL_SIGNED_SUCCESSIVE_CHECKED_MANIFEST.json",
+        "metric-swap/ACTUAL_POSITIVE_WEIGHT_NORM_INTERCHANGE_CHECKED_MANIFEST.json",
+        "metric-swap/ACTUAL_SWAP_CONNECTING_CHECKED_MANIFEST.json",
+        "metric-swap/CANONICAL_FIXED_ORDER_TRANSITIVITY_CHECKED_MANIFEST.json",
+        "metric-swap/COMPLEX_POINT_CANONICAL_NATURALITY_CHECKED_MANIFEST.json",
+        "metric-swap/SEQUENCE_INSERTION_NATURALITY_CHECKED_MANIFEST.json"
+      ]
+    },
+    {
+      "path": "RequestProject/Archimedean/ComplexPointInsertion/CoreWeightedHermitian.lean",
+      "sha256": "6c9529eb52aaa3d80ecd6dbff7c6196303c64026b14a5480dc1efb7469a4dfd9",
+      "git_blob": "309f11fb7c3d4de8250eb3fc10d3537b6931f1cb",
+      "bytes": 1697,
+      "accepted_manifests": [
+        "analytic-green/ACTUAL_ANALYTIC_GREEN_NORM_INTERCHANGE_CHECKED_MANIFEST.json",
+        "metric-swap/ACTUAL_OFF_SUPPORT_TENSOR_METRIC_CHECKED_MANIFEST.json",
+        "metric-swap/ACTUAL_POSITIVE_WEIGHT_NORM_INTERCHANGE_CHECKED_MANIFEST.json"
+      ]
+    },
+    {
+      "path": "RequestProject/Archimedean/ComplexPointInsertion/ExteriorFiltration.lean",
+      "sha256": "23faa1ef0e660ec2b6ad92163f9bad7aa0209b472f8792bcda24a7ced1d98838",
+      "git_blob": "efde473d4af27a504f695956834c2486f453036f",
+      "bytes": 19949,
+      "accepted_manifests": [
+        "analytic-green/ACTUAL_ANALYTIC_GREEN_NORM_INTERCHANGE_CHECKED_MANIFEST.json",
+        "metric-swap/ACTUAL_AMBIENT_IDENTITY_CHECKED_MANIFEST.json",
+        "metric-swap/ACTUAL_CROSS_EXTERIOR_FIBRE_COMPATIBILITY_CHECKED_MANIFEST.json",
+        "metric-swap/ACTUAL_CROSS_FIBRE_COMPATIBILITY_CHECKED_MANIFEST.json",
+        "metric-swap/ACTUAL_OFF_SUPPORT_TENSOR_METRIC_CHECKED_MANIFEST.json",
+        "metric-swap/ACTUAL_ORIGINAL_NORM_SUCCESSIVE_CHECKED_MANIFEST.json",
+        "metric-swap/ACTUAL_ORIGINAL_SIGNED_SUCCESSIVE_CHECKED_MANIFEST.json",
+        "metric-swap/ACTUAL_POSITIVE_WEIGHT_NORM_INTERCHANGE_CHECKED_MANIFEST.json",
+        "metric-swap/ACTUAL_QUOTIENT_EXTERIOR_SWAP_CHECKED_MANIFEST.json",
+        "metric-swap/ACTUAL_SUPPORTED_QUOTIENT_SWAP_CHECKED_MANIFEST.json",
+        "metric-swap/ACTUAL_SWAP_CONNECTING_CHECKED_MANIFEST.json",
+        "metric-swap/CANONICAL_FIXED_ORDER_TRANSITIVITY_CHECKED_MANIFEST.json",
+        "metric-swap/COMPLEX_POINT_CANONICAL_NATURALITY_CHECKED_MANIFEST.json",
+        "metric-swap/COMPLEX_POINT_NORM_TRANSPORT_CHECKED_MANIFEST.json",
+        "metric-swap/EXTERIOR_FIVE_TERM_NATURALITY_CHECKED_MANIFEST.json",
+        "metric-swap/EXTERIOR_OPPOSITE_ROWS_CHECKED_MANIFEST.json",
+        "metric-swap/EXTERIOR_ROW_NATURALITY_CHECKED_MANIFEST.json",
+        "metric-swap/EXTERIOR_TRANSPORT_NORMALIZATION_CHECKED_MANIFEST.json",
+        "metric-swap/POINT_IMAGE_NORM_COMPATIBILITY_CHECKED_MANIFEST.json",
+        "metric-swap/RAW_POINT_IMAGE_NORM_COMPATIBILITY_CHECKED_MANIFEST.json",
+        "metric-swap/SEQUENCE_INSERTION_NATURALITY_CHECKED_MANIFEST.json"
+      ]
+    },
+    {
+      "path": "RequestProject/Archimedean/ComplexPointInsertion/ExteriorFiveTermNaturality.lean",
+      "sha256": "2e89b43ac4b5573bc1b90e6d2a56aafebca436347a0abf7c9996eadaf75fed7a",
+      "git_blob": "0fb8e1d01a8e5aabe123018cfcfe2adf1b8227f9",
+      "bytes": 9737,
+      "accepted_manifests": [
+        "analytic-green/ACTUAL_ANALYTIC_GREEN_NORM_INTERCHANGE_CHECKED_MANIFEST.json",
+        "metric-swap/ACTUAL_AMBIENT_IDENTITY_CHECKED_MANIFEST.json",
+        "metric-swap/ACTUAL_ORIGINAL_NORM_SUCCESSIVE_CHECKED_MANIFEST.json",
+        "metric-swap/ACTUAL_ORIGINAL_SIGNED_SUCCESSIVE_CHECKED_MANIFEST.json",
+        "metric-swap/ACTUAL_POSITIVE_WEIGHT_NORM_INTERCHANGE_CHECKED_MANIFEST.json",
+        "metric-swap/CANONICAL_FIXED_ORDER_TRANSITIVITY_CHECKED_MANIFEST.json",
+        "metric-swap/COMPLEX_POINT_CANONICAL_NATURALITY_CHECKED_MANIFEST.json",
+        "metric-swap/EXTERIOR_FIVE_TERM_NATURALITY_CHECKED_MANIFEST.json",
+        "metric-swap/EXTERIOR_TRANSPORT_NORMALIZATION_CHECKED_MANIFEST.json",
+        "metric-swap/SEQUENCE_INSERTION_NATURALITY_CHECKED_MANIFEST.json"
+      ]
+    },
+    {
+      "path": "RequestProject/Archimedean/ComplexPointInsertion/ExteriorOppositeRows.lean",
+      "sha256": "c23c36df9055092d51cc24a6e336ade1b6dd22e6bdef6accdca3c79c53e6650a",
+      "git_blob": "a6e0407e6829fee88a4d4af7ea02f30f98acb69c",
+      "bytes": 5270,
+      "accepted_manifests": [
+        "analytic-green/ACTUAL_ANALYTIC_GREEN_NORM_INTERCHANGE_CHECKED_MANIFEST.json",
+        "metric-swap/ACTUAL_CROSS_EXTERIOR_FIBRE_COMPATIBILITY_CHECKED_MANIFEST.json",
+        "metric-swap/ACTUAL_CROSS_FIBRE_COMPATIBILITY_CHECKED_MANIFEST.json",
+        "metric-swap/ACTUAL_OFF_SUPPORT_TENSOR_METRIC_CHECKED_MANIFEST.json",
+        "metric-swap/ACTUAL_ORIGINAL_NORM_SUCCESSIVE_CHECKED_MANIFEST.json",
+        "metric-swap/ACTUAL_ORIGINAL_SIGNED_SUCCESSIVE_CHECKED_MANIFEST.json",
+        "metric-swap/ACTUAL_POSITIVE_WEIGHT_NORM_INTERCHANGE_CHECKED_MANIFEST.json",
+        "metric-swap/ACTUAL_QUOTIENT_EXTERIOR_SWAP_CHECKED_MANIFEST.json",
+        "metric-swap/EXTERIOR_OPPOSITE_ROWS_CHECKED_MANIFEST.json"
+      ]
+    },
+    {
+      "path": "RequestProject/Archimedean/ComplexPointInsertion/ExteriorRowNaturality.lean",
+      "sha256": "5ae5f343c398d9ea81904e45774caeed31e1f874d2323bf5a7cb12f8bb2d0c45",
+      "git_blob": "0e088443430a65098d03d2a6682e1e5584f553af",
+      "bytes": 5049,
+      "accepted_manifests": [
+        "analytic-green/ACTUAL_ANALYTIC_GREEN_NORM_INTERCHANGE_CHECKED_MANIFEST.json",
+        "metric-swap/ACTUAL_AMBIENT_IDENTITY_CHECKED_MANIFEST.json",
+        "metric-swap/ACTUAL_CROSS_EXTERIOR_FIBRE_COMPATIBILITY_CHECKED_MANIFEST.json",
+        "metric-swap/ACTUAL_CROSS_FIBRE_COMPATIBILITY_CHECKED_MANIFEST.json",
+        "metric-swap/ACTUAL_OFF_SUPPORT_TENSOR_METRIC_CHECKED_MANIFEST.json",
+        "metric-swap/ACTUAL_ORIGINAL_NORM_SUCCESSIVE_CHECKED_MANIFEST.json",
+        "metric-swap/ACTUAL_ORIGINAL_SIGNED_SUCCESSIVE_CHECKED_MANIFEST.json",
+        "metric-swap/ACTUAL_POSITIVE_WEIGHT_NORM_INTERCHANGE_CHECKED_MANIFEST.json",
+        "metric-swap/ACTUAL_QUOTIENT_EXTERIOR_SWAP_CHECKED_MANIFEST.json",
+        "metric-swap/CANONICAL_FIXED_ORDER_TRANSITIVITY_CHECKED_MANIFEST.json",
+        "metric-swap/COMPLEX_POINT_CANONICAL_NATURALITY_CHECKED_MANIFEST.json",
+        "metric-swap/EXTERIOR_FIVE_TERM_NATURALITY_CHECKED_MANIFEST.json",
+        "metric-swap/EXTERIOR_OPPOSITE_ROWS_CHECKED_MANIFEST.json",
+        "metric-swap/EXTERIOR_ROW_NATURALITY_CHECKED_MANIFEST.json",
+        "metric-swap/EXTERIOR_TRANSPORT_NORMALIZATION_CHECKED_MANIFEST.json",
+        "metric-swap/SEQUENCE_INSERTION_NATURALITY_CHECKED_MANIFEST.json"
+      ]
+    },
+    {
+      "path": "RequestProject/Archimedean/ComplexPointInsertion/ExteriorTransportNormalization.lean",
+      "sha256": "6a867f3b1dd0d8cced27d157db3a2e801715737ae93cc393ce4bd092aa1c3456",
+      "git_blob": "77ca3d0cc27c6bed5214d517ddbd7b34e60cce8f",
+      "bytes": 2952,
+      "accepted_manifests": [
+        "analytic-green/ACTUAL_ANALYTIC_GREEN_NORM_INTERCHANGE_CHECKED_MANIFEST.json",
+        "metric-swap/ACTUAL_AMBIENT_IDENTITY_CHECKED_MANIFEST.json",
+        "metric-swap/ACTUAL_ORIGINAL_NORM_SUCCESSIVE_CHECKED_MANIFEST.json",
+        "metric-swap/ACTUAL_ORIGINAL_SIGNED_SUCCESSIVE_CHECKED_MANIFEST.json",
+        "metric-swap/ACTUAL_POSITIVE_WEIGHT_NORM_INTERCHANGE_CHECKED_MANIFEST.json",
+        "metric-swap/CANONICAL_FIXED_ORDER_TRANSITIVITY_CHECKED_MANIFEST.json",
+        "metric-swap/COMPLEX_POINT_CANONICAL_NATURALITY_CHECKED_MANIFEST.json",
+        "metric-swap/EXTERIOR_TRANSPORT_NORMALIZATION_CHECKED_MANIFEST.json",
+        "metric-swap/SEQUENCE_INSERTION_NATURALITY_CHECKED_MANIFEST.json"
+      ]
+    },
+    {
+      "path": "RequestProject/Archimedean/ComplexPointInsertion/GenericTotalMapTransitivity.lean",
+      "sha256": "d2d35fb1d0faebdae24cb089fa3e99c2c85f63f0fbc0357509575ed4ac386562",
+      "git_blob": "d66f47e3b0dee03020e91c01f33b25a5f9b2488f",
+      "bytes": 2912,
+      "accepted_manifests": [
+        "analytic-green/ACTUAL_ANALYTIC_GREEN_NORM_INTERCHANGE_CHECKED_MANIFEST.json",
+        "metric-swap/ACTUAL_ORIGINAL_NORM_SUCCESSIVE_CHECKED_MANIFEST.json",
+        "metric-swap/ACTUAL_ORIGINAL_SIGNED_SUCCESSIVE_CHECKED_MANIFEST.json",
+        "metric-swap/ACTUAL_POSITIVE_WEIGHT_NORM_INTERCHANGE_CHECKED_MANIFEST.json",
+        "metric-swap/CANONICAL_FIXED_ORDER_TRANSITIVITY_CHECKED_MANIFEST.json"
+      ]
+    },
+    {
+      "path": "RequestProject/Archimedean/ComplexPointInsertion/GreenNormProductCancellation.lean",
+      "sha256": "301182fe455ab26568b9614a2de64873b770b47a35b2b7d7937abcb3f177ef55",
+      "git_blob": "20df776f47f6f4f5ca23d46c73da99e96cce5a25",
+      "bytes": 1135,
+      "accepted_manifests": [
+        "analytic-green/ACTUAL_ANALYTIC_GREEN_NORM_INTERCHANGE_CHECKED_MANIFEST.json",
+        "metric-swap/ACTUAL_POSITIVE_WEIGHT_NORM_INTERCHANGE_CHECKED_MANIFEST.json"
+      ]
+    },
+    {
+      "path": "RequestProject/Archimedean/ComplexPointInsertion/OriginalDiagramNormComparison.lean",
+      "sha256": "63845a59b51d3cc2fcd69f85543eb2ee37e0750944fd6be07e11201b0efa3db5",
+      "git_blob": "710bf8ca7e02c538ab6595b0fc0f9f545502a094",
+      "bytes": 3195,
+      "accepted_manifests": [
+        "analytic-green/ACTUAL_ANALYTIC_GREEN_NORM_INTERCHANGE_CHECKED_MANIFEST.json",
+        "metric-swap/ACTUAL_ORIGINAL_NORM_SUCCESSIVE_CHECKED_MANIFEST.json",
+        "metric-swap/ACTUAL_POSITIVE_WEIGHT_NORM_INTERCHANGE_CHECKED_MANIFEST.json"
+      ]
+    },
+    {
+      "path": "RequestProject/Archimedean/ComplexPointInsertion/OriginalDiagramNormProduct.lean",
+      "sha256": "1e1077406aa88546430ba430e6a094277cd5c10b8ec9b039511e3cdc6fc7b3c0",
+      "git_blob": "30211155cd0cf30ca0ac8c7d565f73db86e8403d",
+      "bytes": 3602,
+      "accepted_manifests": [
+        "analytic-green/ACTUAL_ANALYTIC_GREEN_NORM_INTERCHANGE_CHECKED_MANIFEST.json",
+        "metric-swap/ACTUAL_POSITIVE_WEIGHT_NORM_INTERCHANGE_CHECKED_MANIFEST.json"
+      ]
+    },
+    {
+      "path": "RequestProject/Archimedean/ComplexPointInsertion/OriginalDiagramSignedComparison.lean",
+      "sha256": "1678025783f85ea3ce26888da8551cd356f3a60484885f0be2ba8412720ce67c",
+      "git_blob": "dd66a02ea48fc4ccc4616accdd525408c17783c2",
+      "bytes": 5296,
+      "accepted_manifests": [
+        "analytic-green/ACTUAL_ANALYTIC_GREEN_NORM_INTERCHANGE_CHECKED_MANIFEST.json",
+        "metric-swap/ACTUAL_ORIGINAL_NORM_SUCCESSIVE_CHECKED_MANIFEST.json",
+        "metric-swap/ACTUAL_ORIGINAL_SIGNED_SUCCESSIVE_CHECKED_MANIFEST.json",
+        "metric-swap/ACTUAL_POSITIVE_WEIGHT_NORM_INTERCHANGE_CHECKED_MANIFEST.json"
+      ]
+    },
+    {
+      "path": "RequestProject/Archimedean/ComplexPointInsertion/PointImageNormCompatibility.lean",
+      "sha256": "307324d947fa71e07737df47a995a5e1f2ff60c3cdb489c8f68104867cd30dbb",
+      "git_blob": "54ceff9153430344bac94305c0e9e588737ce21f",
+      "bytes": 2489,
+      "accepted_manifests": [
+        "analytic-green/ACTUAL_ANALYTIC_GREEN_NORM_INTERCHANGE_CHECKED_MANIFEST.json",
+        "metric-swap/ACTUAL_POSITIVE_WEIGHT_NORM_INTERCHANGE_CHECKED_MANIFEST.json",
+        "metric-swap/COMPLEX_POINT_NORM_TRANSPORT_CHECKED_MANIFEST.json",
+        "metric-swap/POINT_IMAGE_NORM_COMPATIBILITY_CHECKED_MANIFEST.json",
+        "metric-swap/RAW_POINT_IMAGE_NORM_COMPATIBILITY_CHECKED_MANIFEST.json"
+      ]
+    },
+    {
+      "path": "RequestProject/Archimedean/ComplexPointInsertion/PointImageNormCompatibilityAudit.lean",
+      "sha256": "ca73940b81348b2608e36067430a394a85ba268bc8c87f00954b0e219ed95958",
+      "git_blob": "63c8ee022a22d1e7d8de7cc39244e9c424c9810d",
+      "bytes": 495,
+      "accepted_manifests": [
+        "metric-swap/COMPLEX_POINT_NORM_TRANSPORT_CHECKED_MANIFEST.json",
+        "metric-swap/POINT_IMAGE_NORM_COMPATIBILITY_CHECKED_MANIFEST.json"
+      ]
+    },
+    {
+      "path": "RequestProject/Archimedean/ComplexPointInsertion/RawPointImageNormCompatibility.lean",
+      "sha256": "69d57db9470df43456cc78482d115bd8c978b8edf193ccc2fc975d2cdf24d0ec",
+      "git_blob": "7334046bcda9cb5fd7f66cda1905d96f2b3d8547",
+      "bytes": 3118,
+      "accepted_manifests": [
+        "analytic-green/ACTUAL_ANALYTIC_GREEN_NORM_INTERCHANGE_CHECKED_MANIFEST.json",
+        "metric-swap/ACTUAL_POSITIVE_WEIGHT_NORM_INTERCHANGE_CHECKED_MANIFEST.json",
+        "metric-swap/RAW_POINT_IMAGE_NORM_COMPATIBILITY_CHECKED_MANIFEST.json"
+      ]
+    },
+    {
+      "path": "RequestProject/Archimedean/ComplexPointInsertion/RawPointImageNormCompatibilityAudit.lean",
+      "sha256": "a693dde2c87e21a8bfbe9b17109e5e9bc1d7c3c5cb53204cc0e55fc6d3b72c61",
+      "git_blob": "6891f2bc9f8975f2caa7115a94e191dc97c2e2bb",
+      "bytes": 416,
+      "accepted_manifests": [
+        "metric-swap/RAW_POINT_IMAGE_NORM_COMPATIBILITY_CHECKED_MANIFEST.json"
+      ]
+    },
+    {
+      "path": "RequestProject/Archimedean/ComplexPointInsertion/SequenceInsertionNaturality.lean",
+      "sha256": "66b58bbbc76e3ac9d7e45808a6f3cffa0d7f5854c1760c9accaf5227a842ab3c",
+      "git_blob": "d8b9396f33aa3a806bffea8d2cf3665bf5780562",
+      "bytes": 5170,
+      "accepted_manifests": [
+        "analytic-green/ACTUAL_ANALYTIC_GREEN_NORM_INTERCHANGE_CHECKED_MANIFEST.json",
+        "metric-swap/ACTUAL_AMBIENT_IDENTITY_CHECKED_MANIFEST.json",
+        "metric-swap/ACTUAL_ORIGINAL_NORM_SUCCESSIVE_CHECKED_MANIFEST.json",
+        "metric-swap/ACTUAL_ORIGINAL_SIGNED_SUCCESSIVE_CHECKED_MANIFEST.json",
+        "metric-swap/ACTUAL_POSITIVE_WEIGHT_NORM_INTERCHANGE_CHECKED_MANIFEST.json",
+        "metric-swap/CANONICAL_FIXED_ORDER_TRANSITIVITY_CHECKED_MANIFEST.json",
+        "metric-swap/COMPLEX_POINT_CANONICAL_NATURALITY_CHECKED_MANIFEST.json",
+        "metric-swap/SEQUENCE_INSERTION_NATURALITY_CHECKED_MANIFEST.json"
+      ]
+    },
+    {
+      "path": "RequestProject/Archimedean/ComplexPointInsertion/SequenceInsertionNaturalityAudit.lean",
+      "sha256": "c6331788848a06817a9f56e9de67348d7bb5c74384bbbe21f706fa4f59a0e8bb",
+      "git_blob": "15932fea4e089873d0865879bee31ec783a78b39",
+      "bytes": 324,
+      "accepted_manifests": [
+        "metric-swap/SEQUENCE_INSERTION_NATURALITY_CHECKED_MANIFEST.json"
+      ]
+    },
+    {
+      "path": "RequestProject/Archimedean/ComplexPointInsertion/SignedInsertionComposition.lean",
+      "sha256": "94254d8c97a2591b5f92f2b241780de8514328efea56e57f51757de12d0a1891",
+      "git_blob": "d9556d9833b45761733b7bd83f9bc87cd55fecc2",
+      "bytes": 1286,
+      "accepted_manifests": [
+        "analytic-green/ACTUAL_ANALYTIC_GREEN_NORM_INTERCHANGE_CHECKED_MANIFEST.json",
+        "metric-swap/ACTUAL_ORIGINAL_NORM_SUCCESSIVE_CHECKED_MANIFEST.json",
+        "metric-swap/ACTUAL_ORIGINAL_SIGNED_SUCCESSIVE_CHECKED_MANIFEST.json",
+        "metric-swap/ACTUAL_POSITIVE_WEIGHT_NORM_INTERCHANGE_CHECKED_MANIFEST.json"
+      ]
+    },
+    {
+      "path": "RequestProject/Archimedean/ComplexPointInsertion/WeightedEquivalenceHermitian.lean",
+      "sha256": "2ad09d48d339bbb6d0cd7932590f5bdeee4274ead074a81b9f22647955fc928d",
+      "git_blob": "f21c54cd01fc57106eea7b678ab731f65f744ebc",
+      "bytes": 2144,
+      "accepted_manifests": [
+        "analytic-green/ACTUAL_ANALYTIC_GREEN_NORM_INTERCHANGE_CHECKED_MANIFEST.json",
+        "metric-swap/ACTUAL_OFF_SUPPORT_TENSOR_METRIC_CHECKED_MANIFEST.json",
+        "metric-swap/ACTUAL_POSITIVE_WEIGHT_NORM_INTERCHANGE_CHECKED_MANIFEST.json"
+      ]
+    },
+    {
+      "path": "RequestProject/Archimedean/OriginalAffineIdealUnitNormalization.lean",
+      "sha256": "cf3319c7615266c633b4aca0cbd3fd1568108622410b03a428f256f672815bf5",
+      "git_blob": "c09c0a3daab2eb8c94341d88e3acc6d236968a1b",
+      "bytes": 4130,
+      "accepted_manifests": [
+        "conormal-basechange/ACTUAL_LOCAL_CONORMAL_BASECHANGE_CHECKED_MANIFEST.json",
+        "normal-factor/ACTUAL_LOCAL_NORMAL_FACTOR_CHECKED_MANIFEST.json",
+        "normal-factor/ACTUAL_NORMAL_FACTOR_CHART_INDEPENDENCE_CHECKED_MANIFEST.json"
+      ]
+    },
+    {
+      "path": "RequestProject/Archimedean/RefinedNormalFrameCoordinates.lean",
+      "sha256": "4aea46f90f8a0409cda61a944565184ea4a3e7220e231fdf5b8310ba2b4c1b5a",
+      "git_blob": "2791142915e5d4af310e71c3e76c5e8d42df3baa",
+      "bytes": 4903,
+      "accepted_manifests": [
+        "normal-factor/ACTUAL_NORMAL_FACTOR_CHART_INDEPENDENCE_CHECKED_MANIFEST.json"
+      ]
+    },
+    {
+      "path": "RequestProject/Archimedean/RefinedNormalFrameTransition.lean",
+      "sha256": "9a9429cda90a2e98223a3aeeda1e77e3630029e077b8095d8558009335f7995a",
+      "git_blob": "3f4b367120a48a1ff3a1c6ca2ac85cd32fb92db7",
+      "bytes": 6702,
+      "accepted_manifests": [
+        "normal-factor/ACTUAL_NORMAL_FACTOR_CHART_INDEPENDENCE_CHECKED_MANIFEST.json"
+      ]
+    },
+    {
+      "path": "RequestProject/Archimedean/RefinedOriginalFrameCoordinates.lean",
+      "sha256": "40c2e852c64cb821ed240d5a4362219bd2d2a66df29be3114eb539872c19fa7f",
+      "git_blob": "7946726d74de9994ee8af032cc20bb2749a82e3e",
+      "bytes": 5927,
+      "accepted_manifests": [
+        "normal-factor/ACTUAL_NORMAL_FACTOR_CHART_INDEPENDENCE_CHECKED_MANIFEST.json"
+      ]
+    },
+    {
+      "path": "RequestProject/Archimedean/RefinedOriginalFrameTopCoordinates.lean",
+      "sha256": "d1f87ccddff36eedd2e16976894ebf6a2c84499929bd3b134005022d90489a51",
+      "git_blob": "9fff9292787910c80764ce3e1e4c935c0b19a195",
+      "bytes": 3586,
+      "accepted_manifests": [
+        "normal-factor/ACTUAL_NORMAL_FACTOR_CHART_INDEPENDENCE_CHECKED_MANIFEST.json"
+      ]
+    },
+    {
+      "path": "RequestProject/Arith/ProjectiveRangeLiftingCore.lean",
+      "sha256": "9e07ab3b45350d86bb04f8ee8519df6f2cf9c5313fa41a8882d670a305a702bc",
+      "git_blob": "3b3542bd706e078db972c93db6f6492890c70e3c",
+      "bytes": 1351,
+      "accepted_manifests": [
+        "analytic-green/ACTUAL_ANALYTIC_GREEN_NORM_INTERCHANGE_CHECKED_MANIFEST.json",
+        "metric-swap/ACTUAL_AMBIENT_IDENTITY_CHECKED_MANIFEST.json",
+        "metric-swap/ACTUAL_CROSS_EXTERIOR_FIBRE_COMPATIBILITY_CHECKED_MANIFEST.json",
+        "metric-swap/ACTUAL_CROSS_FIBRE_COMPATIBILITY_CHECKED_MANIFEST.json",
+        "metric-swap/ACTUAL_OFF_SUPPORT_TENSOR_METRIC_CHECKED_MANIFEST.json",
+        "metric-swap/ACTUAL_ORIGINAL_NORM_SUCCESSIVE_CHECKED_MANIFEST.json",
+        "metric-swap/ACTUAL_ORIGINAL_SIGNED_SUCCESSIVE_CHECKED_MANIFEST.json",
+        "metric-swap/ACTUAL_POSITIVE_WEIGHT_NORM_INTERCHANGE_CHECKED_MANIFEST.json",
+        "metric-swap/ACTUAL_QUOTIENT_EXTERIOR_SWAP_CHECKED_MANIFEST.json",
+        "metric-swap/ACTUAL_SUPPORTED_QUOTIENT_SWAP_CHECKED_MANIFEST.json",
+        "metric-swap/ACTUAL_SWAP_CONNECTING_CHECKED_MANIFEST.json",
+        "metric-swap/CANONICAL_FIXED_ORDER_TRANSITIVITY_CHECKED_MANIFEST.json",
+        "metric-swap/COMPLEX_POINT_CANONICAL_NATURALITY_CHECKED_MANIFEST.json",
+        "metric-swap/COMPLEX_POINT_NORM_TRANSPORT_CHECKED_MANIFEST.json",
+        "metric-swap/EXTERIOR_FIVE_TERM_NATURALITY_CHECKED_MANIFEST.json",
+        "metric-swap/EXTERIOR_TRANSPORT_NORMALIZATION_CHECKED_MANIFEST.json",
+        "metric-swap/POINT_IMAGE_NORM_COMPATIBILITY_CHECKED_MANIFEST.json",
+        "metric-swap/RAW_POINT_IMAGE_NORM_COMPATIBILITY_CHECKED_MANIFEST.json",
+        "metric-swap/SEQUENCE_INSERTION_NATURALITY_CHECKED_MANIFEST.json"
+      ]
+    },
+    {
+      "path": "RequestProject/Arith/TwoTermQuasiIsoCore.lean",
+      "sha256": "ff6558e65c90edd5f25a48d926d7e628233cd2c084aa9cea44c8fde5f634838d",
+      "git_blob": "5741d46775c83655bf7535c228cc34b9266d20de",
+      "bytes": 10879,
+      "accepted_manifests": [
+        "analytic-green/ACTUAL_ANALYTIC_GREEN_NORM_INTERCHANGE_CHECKED_MANIFEST.json",
+        "metric-swap/ACTUAL_AMBIENT_IDENTITY_CHECKED_MANIFEST.json",
+        "metric-swap/ACTUAL_CROSS_EXTERIOR_FIBRE_COMPATIBILITY_CHECKED_MANIFEST.json",
+        "metric-swap/ACTUAL_CROSS_FIBRE_COMPATIBILITY_CHECKED_MANIFEST.json",
+        "metric-swap/ACTUAL_OFF_SUPPORT_TENSOR_METRIC_CHECKED_MANIFEST.json",
+        "metric-swap/ACTUAL_ORIGINAL_NORM_SUCCESSIVE_CHECKED_MANIFEST.json",
+        "metric-swap/ACTUAL_ORIGINAL_SIGNED_SUCCESSIVE_CHECKED_MANIFEST.json",
+        "metric-swap/ACTUAL_POSITIVE_WEIGHT_NORM_INTERCHANGE_CHECKED_MANIFEST.json",
+        "metric-swap/ACTUAL_QUOTIENT_EXTERIOR_SWAP_CHECKED_MANIFEST.json",
+        "metric-swap/ACTUAL_SUPPORTED_QUOTIENT_SWAP_CHECKED_MANIFEST.json",
+        "metric-swap/ACTUAL_SWAP_CONNECTING_CHECKED_MANIFEST.json",
+        "metric-swap/CANONICAL_FIXED_ORDER_TRANSITIVITY_CHECKED_MANIFEST.json",
+        "metric-swap/COMPLEX_POINT_CANONICAL_NATURALITY_CHECKED_MANIFEST.json",
+        "metric-swap/COMPLEX_POINT_NORM_TRANSPORT_CHECKED_MANIFEST.json",
+        "metric-swap/EXTERIOR_FIVE_TERM_NATURALITY_CHECKED_MANIFEST.json",
+        "metric-swap/EXTERIOR_TRANSPORT_NORMALIZATION_CHECKED_MANIFEST.json",
+        "metric-swap/POINT_IMAGE_NORM_COMPATIBILITY_CHECKED_MANIFEST.json",
+        "metric-swap/RAW_POINT_IMAGE_NORM_COMPATIBILITY_CHECKED_MANIFEST.json",
+        "metric-swap/SEQUENCE_INSERTION_NATURALITY_CHECKED_MANIFEST.json"
+      ]
+    },
+    {
+      "path": "RequestProject/DRR/InsertionMaps/RowFiltrationCore.lean",
+      "sha256": "7c64893379a8deb5f20e8f5a8151daef6cb450cf4affcfd6b175df780dfbce2f",
+      "git_blob": "2f297b6096f946a92d71b5125d3cc8011b5dadc4",
+      "bytes": 8737,
+      "accepted_manifests": [
+        "analytic-green/ACTUAL_ANALYTIC_GREEN_NORM_INTERCHANGE_CHECKED_MANIFEST.json",
+        "metric-swap/ACTUAL_AMBIENT_IDENTITY_CHECKED_MANIFEST.json",
+        "metric-swap/ACTUAL_CROSS_EXTERIOR_FIBRE_COMPATIBILITY_CHECKED_MANIFEST.json",
+        "metric-swap/ACTUAL_CROSS_FIBRE_COMPATIBILITY_CHECKED_MANIFEST.json",
+        "metric-swap/ACTUAL_OFF_SUPPORT_TENSOR_METRIC_CHECKED_MANIFEST.json",
+        "metric-swap/ACTUAL_ORIGINAL_NORM_SUCCESSIVE_CHECKED_MANIFEST.json",
+        "metric-swap/ACTUAL_ORIGINAL_SIGNED_SUCCESSIVE_CHECKED_MANIFEST.json",
+        "metric-swap/ACTUAL_POSITIVE_WEIGHT_NORM_INTERCHANGE_CHECKED_MANIFEST.json",
+        "metric-swap/ACTUAL_QUOTIENT_EXTERIOR_SWAP_CHECKED_MANIFEST.json",
+        "metric-swap/ACTUAL_SUPPORTED_QUOTIENT_SWAP_CHECKED_MANIFEST.json",
+        "metric-swap/ACTUAL_SWAP_CONNECTING_CHECKED_MANIFEST.json",
+        "metric-swap/CANONICAL_FIXED_ORDER_TRANSITIVITY_CHECKED_MANIFEST.json",
+        "metric-swap/COMPLEX_POINT_CANONICAL_NATURALITY_CHECKED_MANIFEST.json",
+        "metric-swap/COMPLEX_POINT_NORM_TRANSPORT_CHECKED_MANIFEST.json",
+        "metric-swap/EXTERIOR_FIVE_TERM_NATURALITY_CHECKED_MANIFEST.json",
+        "metric-swap/EXTERIOR_OPPOSITE_ROWS_CHECKED_MANIFEST.json",
+        "metric-swap/EXTERIOR_ROW_NATURALITY_CHECKED_MANIFEST.json",
+        "metric-swap/EXTERIOR_TRANSPORT_NORMALIZATION_CHECKED_MANIFEST.json",
+        "metric-swap/POINT_IMAGE_NORM_COMPATIBILITY_CHECKED_MANIFEST.json",
+        "metric-swap/RAW_POINT_IMAGE_NORM_COMPATIBILITY_CHECKED_MANIFEST.json",
+        "metric-swap/SEQUENCE_INSERTION_NATURALITY_CHECKED_MANIFEST.json"
+      ]
+    },
+    {
+      "path": "RequestProject/RelativeCanonical/AffineFreeFrameCoordinates.lean",
+      "sha256": "9a4cab3244952e861457d63d37e6cf3eaec139ab7431c0b5bd88560f6e241728",
+      "git_blob": "801604945a71dc49812fa18a5c0708eb5a985249",
+      "bytes": 3527,
+      "accepted_manifests": [
+        "normal-factor/ACTUAL_NORMAL_FACTOR_CHART_INDEPENDENCE_CHECKED_MANIFEST.json"
+      ]
+    },
+    {
+      "path": "RequestProject/RelativeCanonical/AffineScalarCoordinateNaturality.lean",
+      "sha256": "e6ce8bb8c2da26293232c6f070ace336369af6ebdb9c1c1bb3ffb36156f1e51e",
+      "git_blob": "d8daed57d1d7a2fc4473b207f388b6229ea0c5b3",
+      "bytes": 1361,
+      "accepted_manifests": [
+        "normal-factor/ACTUAL_NORMAL_FACTOR_CHART_INDEPENDENCE_CHECKED_MANIFEST.json"
+      ]
+    },
+    {
+      "path": "RequestProject/RelativeCanonical/OriginalChartIntersectionLift.lean",
+      "sha256": "3b94f1e9723603fbe019e43557ac29d89d60738353241dde50ea724913174481",
+      "git_blob": "ef656ddaf7df1cde2b2a572ea5b82d12131e3f42",
+      "bytes": 2077,
+      "accepted_manifests": [
+        "normal-factor/ACTUAL_NORMAL_FACTOR_CHART_INDEPENDENCE_CHECKED_MANIFEST.json"
+      ]
+    },
+    {
+      "path": "RequestProject/RelativeCanonical/OriginalLineFrameHomExt.lean",
+      "sha256": "de2a8aeba2426ed106729ab78fceb8e2d7ddc9b3c546351feb337cce303a6feb",
+      "git_blob": "10ea9f767c87b8025613c7bde150775bf12e739f",
+      "bytes": 1653,
+      "accepted_manifests": [
+        "normal-factor/ACTUAL_NORMAL_FACTOR_CHART_INDEPENDENCE_CHECKED_MANIFEST.json"
+      ]
+    },
+    {
+      "path": "RequestProject/RelativeCanonical/OriginalRestrictionFrameCoordinatePullback.lean",
+      "sha256": "9ae55ef280a87eba7e86ecb0d86390b02f9c17771cd845849e6cd186e414b6d6",
+      "git_blob": "4bbcf6ccdac7de6a8d2c6184bb9eaf3ba96a21e1",
+      "bytes": 4642,
+      "accepted_manifests": [
+        "normal-factor/ACTUAL_NORMAL_FACTOR_CHART_INDEPENDENCE_CHECKED_MANIFEST.json"
+      ]
+    },
+    {
+      "path": "RequestProject/RelativeCanonical/SectionCartierOffPoleGreenIdealNorm.lean",
+      "sha256": "0dedb3c2b1fdef946a7681bf9e5d1b1a879dbf1fab2ceb9554ada7920c9c65bb",
+      "git_blob": "5d088042e0b52a66b6d621b3a06200874037611c",
+      "bytes": 6414,
+      "accepted_manifests": [
+        "analytic-green/ACTUAL_ANALYTIC_GREEN_NORM_INTERCHANGE_CHECKED_MANIFEST.json",
+        "metric-swap/ACTUAL_OFF_SUPPORT_TENSOR_METRIC_CHECKED_MANIFEST.json",
+        "metric-swap/ACTUAL_POSITIVE_WEIGHT_NORM_INTERCHANGE_CHECKED_MANIFEST.json"
+      ]
+    },
+    {
+      "path": "RequestProject/SerreLambda/IntegralDeterminantCoordinatesCore.lean",
+      "sha256": "7b05a87250af3d18e1b279c685f4fcc7e10918b121d2b464d608a4719df5e05c",
+      "git_blob": "d458186a10cdf4a11366b88271594ed252526cf5",
+      "bytes": 11172,
+      "accepted_manifests": [
+        "analytic-green/ACTUAL_ANALYTIC_GREEN_NORM_INTERCHANGE_CHECKED_MANIFEST.json",
+        "metric-swap/ACTUAL_AMBIENT_IDENTITY_CHECKED_MANIFEST.json",
+        "metric-swap/ACTUAL_CROSS_EXTERIOR_FIBRE_COMPATIBILITY_CHECKED_MANIFEST.json",
+        "metric-swap/ACTUAL_CROSS_FIBRE_COMPATIBILITY_CHECKED_MANIFEST.json",
+        "metric-swap/ACTUAL_OFF_SUPPORT_TENSOR_METRIC_CHECKED_MANIFEST.json",
+        "metric-swap/ACTUAL_ORIGINAL_NORM_SUCCESSIVE_CHECKED_MANIFEST.json",
+        "metric-swap/ACTUAL_ORIGINAL_SIGNED_SUCCESSIVE_CHECKED_MANIFEST.json",
+        "metric-swap/ACTUAL_POSITIVE_WEIGHT_NORM_INTERCHANGE_CHECKED_MANIFEST.json",
+        "metric-swap/ACTUAL_QUOTIENT_EXTERIOR_SWAP_CHECKED_MANIFEST.json",
+        "metric-swap/ACTUAL_SUPPORTED_QUOTIENT_SWAP_CHECKED_MANIFEST.json",
+        "metric-swap/ACTUAL_SWAP_CONNECTING_CHECKED_MANIFEST.json",
+        "metric-swap/CANONICAL_FIXED_ORDER_TRANSITIVITY_CHECKED_MANIFEST.json",
+        "metric-swap/COMPLEX_POINT_CANONICAL_NATURALITY_CHECKED_MANIFEST.json",
+        "metric-swap/COMPLEX_POINT_NORM_TRANSPORT_CHECKED_MANIFEST.json",
+        "metric-swap/EXTERIOR_FIVE_TERM_NATURALITY_CHECKED_MANIFEST.json",
+        "metric-swap/EXTERIOR_OPPOSITE_ROWS_CHECKED_MANIFEST.json",
+        "metric-swap/EXTERIOR_ROW_NATURALITY_CHECKED_MANIFEST.json",
+        "metric-swap/EXTERIOR_TRANSPORT_NORMALIZATION_CHECKED_MANIFEST.json",
+        "metric-swap/POINT_IMAGE_NORM_COMPATIBILITY_CHECKED_MANIFEST.json",
+        "metric-swap/RAW_POINT_IMAGE_NORM_COMPATIBILITY_CHECKED_MANIFEST.json",
+        "metric-swap/SEQUENCE_INSERTION_NATURALITY_CHECKED_MANIFEST.json"
+      ]
+    }
+  ],
+  "successful_audit_logs": [
+    {
+      "path": "verification/faltings-finished-work-reconciliation-20261019/logs/ActualQuotientExteriorSwapAudit.5b73eb243e8c.log",
+      "sha256": "2cdbf581f84c4217f05560ac2212b813152703bf3ca5595040e0db04798b4c18",
+      "git_blob": "264496284507c16d32189d29f89ee35005cae5bf",
+      "bytes": 3705
+    },
+    {
+      "path": "verification/faltings-finished-work-reconciliation-20261019/logs/ActualSupportedQuotientSwapAudit.8c37e6f0148c.log",
+      "sha256": "70893ec8edbb5a5b8645e55163d31e5b9253485eb507829c45f7d2f24b6bea5e",
+      "git_blob": "047f56e6b029bbc8a4ebb71d41f2feea05f26d90",
+      "bytes": 3234
+    },
+    {
+      "path": "verification/faltings-finished-work-reconciliation-20261019/logs/ExteriorFiveTermNaturalityAudit.45b29cd4a178.log",
+      "sha256": "9d0b4f9fc31a877915dad393b0d333b041913f850366fc8d0b89104eec74c937",
+      "git_blob": "120c3aa3a6f54a08ef6a60f37bb72fdd6303f5d0",
+      "bytes": 2396
+    },
+    {
+      "path": "verification/faltings-finished-work-reconciliation-20261019/logs/ExteriorOppositeRowsAudit.9eb65ba13037.log",
+      "sha256": "387a4cfb10e1969c285dda33d94e852609d3b27ef3fdd703a361886e3acf7977",
+      "git_blob": "f0c8f1fcdfb9605d0007fd9060e3e69d9b1b61e4",
+      "bytes": 1942
+    },
+    {
+      "path": "verification/faltings-finished-work-reconciliation-20261019/logs/ExteriorRowNaturalityCompactAudit.1adbc73c509c.log",
+      "sha256": "a43e53df4c385a7178c61d948bd88e02be38bc246caf01b663a29852a8600ff9",
+      "git_blob": "06ae9a746bdce42522ff43d7e26ad51516474746",
+      "bytes": 2263
+    },
+    {
+      "path": "verification/faltings-finished-work-reconciliation-20261019/logs/ExteriorTransportNormalizationAudit.ad169a0e8186.log",
+      "sha256": "ca01ade2ceadb9d5bea8d63883f66d8a5f1b5affbd3a4a79cde7ec22f7db35a5",
+      "git_blob": "b693a12dea19555dbb06433d0759f502ad355a30",
+      "bytes": 1238
+    },
+    {
+      "path": "verification/faltings-finished-work-reconciliation-20261019/logs/RequestProject.Archimedean.ComplexFibreActualChartIdealAudit.a44d8382c40f.log",
+      "sha256": "fc1b7a2b3cc5ce0edfe11f774ee1ae9e9b39beae71d3654acda242641cb5e7d0",
+      "git_blob": "de8c8fd1718f943ce670de5e25df997312071e5c",
+      "bytes": 2773
+    },
+    {
+      "path": "verification/faltings-finished-work-reconciliation-20261019/logs/RequestProject.Archimedean.ComplexFibreAmbientCanonicalNormalizationAudit.8aa42b85e962.log",
+      "sha256": "d3d99f9a9d3d753a348fce59146cc4036c8ba86e7718fe8c7d32b248546afbd6",
+      "git_blob": "5bec0975ee22eaba5bbad8bd3da6674b39f7f1c8",
+      "bytes": 24960
+    },
+    {
+      "path": "verification/faltings-finished-work-reconciliation-20261019/logs/RequestProject.Archimedean.ComplexFibreChartIdealBaseChangeAudit.088b2b7bf533.log",
+      "sha256": "834d44451830d030031963d53b4341593bdd3c8e1aefc197620ed6436b934497",
+      "git_blob": "c8832de1421eab2f45b9f302dce2547de3b6c122",
+      "bytes": 2599
+    },
+    {
+      "path": "verification/faltings-finished-work-reconciliation-20261019/logs/RequestProject.Archimedean.ComplexFibreConormalBaseChangeAudit.10005ac9a51f.log",
+      "sha256": "1eeca4c6fb9323fbe89beddd404ab058da3978b372e09ea028352cc15e398d6a",
+      "git_blob": "4b309468b4365a762ee7464812e9abc6da826bc0",
+      "bytes": 6735
+    },
+    {
+      "path": "verification/faltings-finished-work-reconciliation-20261019/logs/RequestProject.Archimedean.ComplexFibreNormalFactorAudit.7aa45be267ba.log",
+      "sha256": "c6d2f5d5e202b5830b128e9ab81b8a87241c8517d530a51e7827c977a886f120",
+      "git_blob": "dbf3a59dced34f82a5894c5cd8ce075beca105e0",
+      "bytes": 9553
+    },
+    {
+      "path": "verification/faltings-finished-work-reconciliation-20261019/logs/RequestProject.Archimedean.ComplexFibreNormalFactorChartIndependenceAudit.f67baa8c5580.log",
+      "sha256": "5f3f416236dace6a1e6ed5cee250a9b7ecd7fd421e9ac3e68770d5b21faca01d",
+      "git_blob": "5a8d1d334bfd0d2d78cdf3dbbfd00c8dfa61ba03",
+      "bytes": 19650
+    },
+    {
+      "path": "verification/faltings-finished-work-reconciliation-20261019/logs/RequestProject.Archimedean.ComplexFibreOriginalNormalizedAdjunctionAudit.c0882004a54e.log",
+      "sha256": "b92ee1606381e961c280d99ddb7d266cf47415ac41cae4fc5d9d81c145cb8176",
+      "git_blob": "f803e4e2af16fae65f320fc7851aef61eccfb447",
+      "bytes": 29629
+    },
+    {
+      "path": "verification/faltings-finished-work-reconciliation-20261019/logs/RequestProject.Archimedean.ComplexFibreOriginalPrincipalAdjunctionAudit.2ae583b3f75c.log",
+      "sha256": "2d6639fa10c18e9713b6d2176acfa0fc405581d5f33afeed18cfd1cbce752043",
+      "git_blob": "88780baf67bf01f052cda12be94298c230394058",
+      "bytes": 16196
+    },
+    {
+      "path": "verification/faltings-finished-work-reconciliation-20261019/logs/RequestProject.Archimedean.ComplexPointInsertion.ActualAmbientIdentityAudit.b2d20724ade3.log",
+      "sha256": "3d44c90074f3435da35a186eb58c14f568957671889e78295d0d34613364bf24",
+      "git_blob": "052605a29cb0fe439f1b59c353dc662811248b7a",
+      "bytes": 2095
+    },
+    {
+      "path": "verification/faltings-finished-work-reconciliation-20261019/logs/RequestProject.Archimedean.ComplexPointInsertion.ActualAnalyticGreenNormInterchangeAudit.4145b27a1ea0.log",
+      "sha256": "1749251e019d175e49d92247ee9f0b84a6cd02587c1baf305f1ddea3e7b851c5",
+      "git_blob": "923d8cbb5b6376ea945405b825cf75cf58ad3533",
+      "bytes": 5306
+    },
+    {
+      "path": "verification/faltings-finished-work-reconciliation-20261019/logs/RequestProject.Archimedean.ComplexPointInsertion.ActualCrossExteriorFibreCompatibilityAudit.6538944b3546.log",
+      "sha256": "bae86e826839552a2a3b9be5ca7a7a2e61c6de20db09990f3b3437b58f89be3f",
+      "git_blob": "0f4ce81a9e53bf3a2f7a65f42f99ef6fd2f3b07f",
+      "bytes": 1983
+    },
+    {
+      "path": "verification/faltings-finished-work-reconciliation-20261019/logs/RequestProject.Archimedean.ComplexPointInsertion.ActualCrossFibreCompatibilityAudit.47426a4c81be.log",
+      "sha256": "ed5f8233f28107ad75187f9934294d9bb093360326a8133b3a14127e2abad25f",
+      "git_blob": "5071efec05c92694ce7aa87eb5d0ca32dba00f4a",
+      "bytes": 1269
+    },
+    {
+      "path": "verification/faltings-finished-work-reconciliation-20261019/logs/RequestProject.Archimedean.ComplexPointInsertion.ActualNormalizedOriginalNormProductAudit.3c4bc969056b.log",
+      "sha256": "543d42d4b2889d61199ebb9b2cc5cf2a69faf36ccbfaf8e27c74f0b6a956dcd0",
+      "git_blob": "a5357cc2f51fa600be7bb692d505efc877467d01",
+      "bytes": 73358
+    },
+    {
+      "path": "verification/faltings-finished-work-reconciliation-20261019/logs/RequestProject.Archimedean.ComplexPointInsertion.ActualNormalizedRecordDownNormAudit.0e5a990523a4.log",
+      "sha256": "c29c976502f07eb033a156a588dee4c8c2137b445bc4126ab6ce39646f61df5f",
+      "git_blob": "f01628533381cd88df4b90cbc16f9cfd82009319",
+      "bytes": 6519
+    },
+    {
+      "path": "verification/faltings-finished-work-reconciliation-20261019/logs/RequestProject.Archimedean.ComplexPointInsertion.ActualOffSupportMetricAudit.29700096039e.log",
+      "sha256": "a9eabffc5beb8aea56972f649dba1f36758979550a30de4860c57edf310b4007",
+      "git_blob": "5a54ead9f16c850e89f82795d11dd6a1ed506c6f",
+      "bytes": 8458
+    },
+    {
+      "path": "verification/faltings-finished-work-reconciliation-20261019/logs/RequestProject.Archimedean.ComplexPointInsertion.ActualOriginalNormSuccessiveAudit.6372c6c2579d.log",
+      "sha256": "b762cfe2b10d507850ffa6463281c357e75b0a87f7599ebba54b1695169e71d5",
+      "git_blob": "c4d44c52a20a82d04d680170441753d46050a74b",
+      "bytes": 8881
+    },
+    {
+      "path": "verification/faltings-finished-work-reconciliation-20261019/logs/RequestProject.Archimedean.ComplexPointInsertion.ActualOriginalSignedSuccessiveAudit.0417fddfaf98.log",
+      "sha256": "da0b70063fd5f77b7d649d904b8f053816c938dde3f4d377a70f9709af38f6d8",
+      "git_blob": "07c43a2e5e478d43725ebbb7c06106780e94ba69",
+      "bytes": 18343
+    },
+    {
+      "path": "verification/faltings-finished-work-reconciliation-20261019/logs/RequestProject.Archimedean.ComplexPointInsertion.ActualPositiveWeightNormInterchangeAudit.3b316dd58a48.log",
+      "sha256": "cff8a5f38f99bce0287d096834ed76fdb178f19be6b87bee031970dedc425b08",
+      "git_blob": "f8ae2d02967445906a6d778011d72f0a94ed5adc",
+      "bytes": 11726
+    },
+    {
+      "path": "verification/faltings-finished-work-reconciliation-20261019/logs/RequestProject.Archimedean.ComplexPointInsertion.ActualSwapCohomologyAudit.b08c2e0126a7.log",
+      "sha256": "3695537b99398a48807962c2050e733fe47bec4d7e41308d7d65020762197984",
+      "git_blob": "ca8fafbf55f967258a22c9bbd21cce4b4cbdea0e",
+      "bytes": 439
+    },
+    {
+      "path": "verification/faltings-finished-work-reconciliation-20261019/logs/RequestProject.Archimedean.ComplexPointInsertion.ActualSwapConnectingAudit.725d6aecdf2a.log",
+      "sha256": "e39187e1dcbcb6cdeb917fd810f1107d37a3e84e6238c2df41f008234b27a9ed",
+      "git_blob": "fdfe359eb6117354cfcb633ee227a0932a647fe7",
+      "bytes": 289
+    },
+    {
+      "path": "verification/faltings-finished-work-reconciliation-20261019/logs/RequestProject.Archimedean.ComplexPointInsertion.ActualSwapTotalSequenceAudit.13e43e0cc184.log",
+      "sha256": "aba94fef1ab19f47415a66ca92bb9d63f60862e14617be6920bafb799eb75fb1",
+      "git_blob": "369411e5ec357bf5845273575dcf4a7cc851ebc3",
+      "bytes": 440
+    },
+    {
+      "path": "verification/faltings-finished-work-reconciliation-20261019/logs/RequestProject.Archimedean.ComplexPointInsertion.CanonicalTransitivityProducersAudit.e558e071332e.log",
+      "sha256": "0d6d8aeeeb648b5e3243f8f9fcb11f12395326498c6b815baa58c1070e66d593",
+      "git_blob": "0a36e0724bf7cea80f398d647f7bef7730979666",
+      "bytes": 14627
+    },
+    {
+      "path": "verification/faltings-finished-work-reconciliation-20261019/logs/RequestProject.Archimedean.ComplexPointInsertion.ComplexPointCanonicalNaturalityAudit.95991aa2ed59.log",
+      "sha256": "eed45f9f8b0aec20ba97f0d405a7b81c1a6169b4cd862aa5c7ede29012d04ec2",
+      "git_blob": "9fa641d95628a2783d1025f9f0be04765a23232e",
+      "bytes": 5552
+    },
+    {
+      "path": "verification/faltings-finished-work-reconciliation-20261019/logs/RequestProject.Archimedean.ComplexPointInsertion.ComplexPointSwapTransportAudit.bc3d1b2ee8e8.log",
+      "sha256": "0270c447487042710e848fa0f6675d6c6503ebfb168005eb9afa90727fe056a3",
+      "git_blob": "e96f828096bbf479a84818e019eb843f825e2ca8",
+      "bytes": 1627
+    },
+    {
+      "path": "verification/faltings-finished-work-reconciliation-20261019/logs/RequestProject.Archimedean.ComplexPointInsertion.PointImageNormCompatibilityAudit.ca73940b8134.log",
+      "sha256": "f516dd6006cac1dea5c052f76960f02bc61969e178da5aeec1e8bd041c6ddab9",
+      "git_blob": "f0678a023eb38ced4c66f1b82a171e7dc50ae61b",
+      "bytes": 2746
+    },
+    {
+      "path": "verification/faltings-finished-work-reconciliation-20261019/logs/RequestProject.Archimedean.ComplexPointInsertion.RawPointImageNormCompatibilityAudit.a693dde2c87e.log",
+      "sha256": "c1aec90c344be750351ce7a3ee39540185da7fed35f884a6558175b41206532f",
+      "git_blob": "9d1c054be90a988506f888031baf607566852e1e",
+      "bytes": 3411
+    },
+    {
+      "path": "verification/faltings-finished-work-reconciliation-20261019/logs/RequestProject.Archimedean.ComplexPointInsertion.SequenceInsertionNaturalityAudit.c6331788848a.log",
+      "sha256": "152111818a05c6c2068bb554e2b789522e1e57df177e2febeb8d4cfa64b7ffc6",
+      "git_blob": "44eaebf6620e9a36e222953340ab95c46caa38a3",
+      "bytes": 338
+    }
+  ],
+  "source_evidence": [
+    {
+      "path": "verification/faltings-finished-work-reconciliation-20261019/source-evidence-01.json",
+      "sha256": "5f825a8bbd0c87fdc87332d9063ed2f7e00cb0ab125a833647c626cd57d6af29",
+      "git_blob": "5f2e1f333c0a2ad7d51597de7ee701975dc3adf3",
+      "bytes": 83923
+    },
+    {
+      "path": "verification/faltings-finished-work-reconciliation-20261019/source-evidence-02.json",
+      "sha256": "b709a60063d6cd58a890c4ff273fcd4b1f18562b31e80e3731f3ac6ace221776",
+      "git_blob": "3c406e264056912f2fb04fb58e51517642b34691",
+      "bytes": 95646
+    },
+    {
+      "path": "verification/faltings-finished-work-reconciliation-20261019/source-evidence-03.json",
+      "sha256": "b348b79b064ca540ccc5a93044e4f1a0b52a1d5daed332beec86ba4860311508",
+      "git_blob": "18a36bd86e8fc31642cce0130e18d065d42c1a96",
+      "bytes": 95111
+    },
+    {
+      "path": "verification/faltings-finished-work-reconciliation-20261019/source-evidence-04.json",
+      "sha256": "ec6ea1244cf384b504d40295cecc45429ae34a7a6ee13f3c95f9a3dd4024f3a9",
+      "git_blob": "d1b4e3f9c21193aa56196577a727b2a95c69a568",
+      "bytes": 94504
+    },
+    {
+      "path": "verification/faltings-finished-work-reconciliation-20261019/source-evidence-05.json",
+      "sha256": "1b9d340ec58d36df7a3c3417ee3c8fa8e3cd9af72fb22e4d770dd40f70a04bd1",
+      "git_blob": "08733f45a8299cfee06715f17fe4cc007aab08b3",
+      "bytes": 94673
+    },
+    {
+      "path": "verification/faltings-finished-work-reconciliation-20261019/source-evidence-06.json",
+      "sha256": "108edbc1a9c60ea57261b07b022cfb5505ff27ffbb54c4158b3bfc11962cbd3f",
+      "git_blob": "aa8c9dd08d3e3166d1e866e046d9edbc3dbbadab",
+      "bytes": 87941
+    },
+    {
+      "path": "verification/faltings-finished-work-reconciliation-20261019/source-evidence-07.json",
+      "sha256": "fb38504f03d52179064a1092b88cff274413d38d35cdcf99fa6aa2148dd8d25c",
+      "git_blob": "96027c1259453281d4b60766eb5f2bf077ff5d72",
+      "bytes": 101613
+    },
+    {
+      "path": "verification/faltings-finished-work-reconciliation-20261019/source-evidence-08.json",
+      "sha256": "46db8281c5464182e761bd5eba4213c30506cab24a7a2647e9a656bebc210d22",
+      "git_blob": "5dcb9cd21036e96a8ad7a41f2f63a38d75286f2b",
+      "bytes": 103009
+    },
+    {
+      "path": "verification/faltings-finished-work-reconciliation-20261019/source-evidence-09.json",
+      "sha256": "0e31fb38fb390f8506e6c3ef29f9e24338abc1c5b0d7e59055f7a345f98084b3",
+      "git_blob": "3e850839907a7e990923fccb1713344b3a74e415",
+      "bytes": 95019
+    },
+    {
+      "path": "verification/faltings-finished-work-reconciliation-20261019/source-evidence-10.json",
+      "sha256": "e8e29f557362f720d91fdca8f30b3597d4eef53f5c94a7b2ec45a051dc810f50",
+      "git_blob": "ec66c77ccb266231c5dc25ba838d915662fe77de",
+      "bytes": 88706
+    },
+    {
+      "path": "verification/faltings-finished-work-reconciliation-20261019/source-evidence-11.json",
+      "sha256": "f5cc679d3d946e8c1d2bf0c6a11d9d589b4b820bc6d46b7c2d28c4fcfdab22e1",
+      "git_blob": "dc6e2cea80e7cb40b18beb45d5be0a4b8edcab46",
+      "bytes": 97939
+    },
+    {
+      "path": "verification/faltings-finished-work-reconciliation-20261019/source-evidence-12.json",
+      "sha256": "dea0d14d783e88a1e0f18d7ef214f2a8932d6c176a12f65b2870711739ce8672",
+      "git_blob": "e2a473a351309593df39db33807b1684c302056e",
+      "bytes": 100575
+    },
+    {
+      "path": "verification/faltings-finished-work-reconciliation-20261019/source-evidence-13.json",
+      "sha256": "398df72389da89582819232ff730ef5f1db39b0f1c7bb2f56714e4b25d1584d1",
+      "git_blob": "8ccb2d3a70973f1ecf0e6dc618b6dba5bfe25797",
+      "bytes": 90894
+    },
+    {
+      "path": "verification/faltings-finished-work-reconciliation-20261019/source-evidence-14.json",
+      "sha256": "25966d302560b220854800e2a500f7e657435a905e461f77e595151730747588",
+      "git_blob": "94bf58857611d86df68d19f7e29c3eb11dca14fe",
+      "bytes": 86189
+    },
+    {
+      "path": "verification/faltings-finished-work-reconciliation-20261019/source-evidence-15.json",
+      "sha256": "1f34efc916c8ccf6cbe22c53c11248a1f3f8706c0335cf6405c61b1e4c6abaa4",
+      "git_blob": "9f26d46b64042ecf4b811edddb2ac7b6b58df5df",
+      "bytes": 119688
+    },
+    {
+      "path": "verification/faltings-finished-work-reconciliation-20261019/source-evidence-16.json",
+      "sha256": "4c8d20c56adc125944e7a6ec498f727890b732bc036c44d36125a31c4519aa54",
+      "git_blob": "2a17363dbd4e442035fa56cfb9013389e9fab3a0",
+      "bytes": 78166
+    },
+    {
+      "path": "verification/faltings-finished-work-reconciliation-20261019/source-evidence-17.json",
+      "sha256": "eb2e1e989d131be227045a8ac512e4a9cf12a565ac1cbb932b0347f278cf4338",
+      "git_blob": "4ac480f0ac93800008e4e991443f032969e8dfbc",
+      "bytes": 91982
+    },
+    {
+      "path": "verification/faltings-finished-work-reconciliation-20261019/source-evidence-18.json",
+      "sha256": "ff0d63121875b9ec13f64c48f91dd238b445f0a51ecec8810b52d19a2cc9d5aa",
+      "git_blob": "9124ffc9d6802e92e32aab48913cbf303a4f2a5d",
+      "bytes": 92478
+    },
+    {
+      "path": "verification/faltings-finished-work-reconciliation-20261019/source-evidence-19.json",
+      "sha256": "6a0e517035a363c4f638c817cc2f4f017ed82bb51c4611221a076976bcb89d28",
+      "git_blob": "fbc496b255442d4d485ff36f65ee841e30075834",
+      "bytes": 88127
+    },
+    {
+      "path": "verification/faltings-finished-work-reconciliation-20261019/source-evidence-20.json",
+      "sha256": "8de7d4dd92e451708465458de2f32be8eb7fc3751b9445aca91a4573092400c8",
+      "git_blob": "ccbb23a2db65ff4f9d11dc1c5f9e77b8aa872ca9",
+      "bytes": 130075
+    },
+    {
+      "path": "verification/faltings-finished-work-reconciliation-20261019/source-evidence-21.json",
+      "sha256": "2c2cfaf6687d1c24377e9541ec96b95a5e675f25388ceec2fc444dd6e28dab5c",
+      "git_blob": "1f8bb9da23da6e6a4435f4fe674454bc8f90168c",
+      "bytes": 115024
+    },
+    {
+      "path": "verification/faltings-finished-work-reconciliation-20261019/source-evidence-22.json",
+      "sha256": "a0470a21b209f638d9f3af3470c6595043bb96e5bfbb3aec9f316b3c2baa9cb3",
+      "git_blob": "a79ba724aeeb744775b5d899ce3a74e95bb2b708",
+      "bytes": 122299
+    },
+    {
+      "path": "verification/faltings-finished-work-reconciliation-20261019/source-evidence-23.json",
+      "sha256": "2a65c93d4bd7956213d9690f10964fc9c7fd1f04726c13f489a822f17926bfeb",
+      "git_blob": "5bf67ec2cbcb6c639b9384838f27a3a19100e7d1",
+      "bytes": 92508
+    },
+    {
+      "path": "verification/faltings-finished-work-reconciliation-20261019/source-evidence-24.json",
+      "sha256": "9822533d2c128af361e7c429e18a26d39f533248de6bb9bed7ac9757268872a6",
+      "git_blob": "f91800b94dc57d27b6c790c1dcdf02d45b452eb6",
+      "bytes": 98346
+    },
+    {
+      "path": "verification/faltings-finished-work-reconciliation-20261019/source-evidence-25.json",
+      "sha256": "1a1d07b026454972d9382d12e51548b38270b839d6302cf8d00ed222c8b66a41",
+      "git_blob": "ecad2ae71aea1420f41913c3849539b7eedfecbe",
+      "bytes": 96511
+    },
+    {
+      "path": "verification/faltings-finished-work-reconciliation-20261019/source-evidence-26.json",
+      "sha256": "03666d1e127ddd86a13f6b4bae852a90db0a417beed2a32685306fbb37683ba3",
+      "git_blob": "cc23ba479463aae705a299f5b14ab038c582eb48",
+      "bytes": 85536
+    },
+    {
+      "path": "verification/faltings-finished-work-reconciliation-20261019/source-evidence-27.json",
+      "sha256": "159118453e182a289f3aaebe15625006ae461c638622365627ac36798ba56cab",
+      "git_blob": "692f62ac299ef1f0ab626408f1a5684fecb6c829",
+      "bytes": 113454
+    },
+    {
+      "path": "verification/faltings-finished-work-reconciliation-20261019/source-evidence-28.json",
+      "sha256": "419096e390ac1b87c0f24c2c10a40c4575735b2701b1a9666ce686eb1dc5323c",
+      "git_blob": "3a054446757e43389633417d07aefc500664da2c",
+      "bytes": 57317
+    }
+  ],
+  "historical_contexts": [
+    {
+      "path": "verification/faltings-finished-work-reconciliation-20261019/historical-contexts-01.json",
+      "sha256": "d5e5a18b8f6bfe2d044ae82224820b8c050b00c82d03c5943038529d4c93e980",
+      "git_blob": "e714e996f6e82467e3db599dfc742b0f27c1c3a8",
+      "bytes": 58007
+    },
+    {
+      "path": "verification/faltings-finished-work-reconciliation-20261019/historical-contexts-02.json",
+      "sha256": "7b1b917f21e94161596056f9e1af7f0d88e62206f37d5d745ab2de7e1be3bec5",
+      "git_blob": "f7079700763a5e677eb04fd8ee2ca65cf92706ed",
+      "bytes": 95938
+    },
+    {
+      "path": "verification/faltings-finished-work-reconciliation-20261019/historical-contexts-03.json",
+      "sha256": "ced4ef8c7d360a3bdf3717f880940fd7e18fba452fa74d1c03ba82ee9a5d9159",
+      "git_blob": "23e1b789ef786db4e2b7e899ee400cba81db7b31",
+      "bytes": 25241
+    },
+    {
+      "path": "verification/faltings-finished-work-reconciliation-20261019/historical-contexts-04.json",
+      "sha256": "027f357d9dd4aa81e10b269cd8d53597295052cbc44c7a7d57daf0b4eabe8ae8",
+      "git_blob": "4a9af133d06c87fa7310cafa60aa810278f8bd78",
+      "bytes": 25965
+    },
+    {
+      "path": "verification/faltings-finished-work-reconciliation-20261019/historical-contexts-05.json",
+      "sha256": "bd8cbb7aceabef00fea509cfed3ee31c0f9931d68bc19d64113e96c20dce37b6",
+      "git_blob": "67bb271ce346f0129368567007af00e51ae1cd22",
+      "bytes": 35034
+    },
+    {
+      "path": "verification/faltings-finished-work-reconciliation-20261019/historical-contexts-06.json",
+      "sha256": "f59883bc3fcd77f1dc01d84103125be04ff6cdd616db36597ca9abd57ae438c6",
+      "git_blob": "7f52326e19197bf56a22de0ec23847335be9594f",
+      "bytes": 30627
+    },
+    {
+      "path": "verification/faltings-finished-work-reconciliation-20261019/historical-contexts-07.json",
+      "sha256": "f333ce1f87ab01a99ae6d4d811f279cfd8dbb3f94b0c2b5fbfa15629b5001fb5",
+      "git_blob": "0c2b70005b308053f6ebf0d83a13e6756d9434f9",
+      "bytes": 39866
+    },
+    {
+      "path": "verification/faltings-finished-work-reconciliation-20261019/historical-contexts-08.json",
+      "sha256": "0b939db467d44e1c12eea7627d9baa3779af170bdac1a6bdb2a34aea972109b2",
+      "git_blob": "2c8767f167fb4d523c9c3bed75daedb2b1d75ccc",
+      "bytes": 14007
+    },
+    {
+      "path": "verification/faltings-finished-work-reconciliation-20261019/historical-contexts-09.json",
+      "sha256": "fb0c87853481d8d5867c896572053e7d07720203dc951846ca002860d1b359c1",
+      "git_blob": "460376679a5ce2994ff346467841b35236c7a3c3",
+      "bytes": 11878
+    },
+    {
+      "path": "verification/faltings-finished-work-reconciliation-20261019/historical-contexts-10.json",
+      "sha256": "381b8c42e34c47be34a98317ae45f5b3f459290249c7a08ca3023dd7ce7f0330",
+      "git_blob": "da38c7fa80afb3d059b8f4b7d441ab8eb23c7939",
+      "bytes": 27052
+    },
+    {
+      "path": "verification/faltings-finished-work-reconciliation-20261019/historical-contexts-11.json",
+      "sha256": "c19daea525a9c53e5d650c36e41ab5378c6b16856069b01bc671e98672717d51",
+      "git_blob": "4d468b09e264976e82b8de939ce738345169788f",
+      "bytes": 20523
+    },
+    {
+      "path": "verification/faltings-finished-work-reconciliation-20261019/historical-contexts-12.json",
+      "sha256": "61f11e444cc4be15b3db9c3b24531c875f60ab52e36b893a0479200290e16fe2",
+      "git_blob": "4157ba1d9f1e0df13e6acf9520387e5efff3a088",
+      "bytes": 14614
+    },
+    {
+      "path": "verification/faltings-finished-work-reconciliation-20261019/historical-contexts-13.json",
+      "sha256": "440c28c51038f58fb3fc3291c3bd756725875cb23451a203b7e970fec60ce007",
+      "git_blob": "3d57e1c13332b60c0271fbf94aa54b9c10c3f689",
+      "bytes": 15424
+    },
+    {
+      "path": "verification/faltings-finished-work-reconciliation-20261019/historical-contexts-14.json",
+      "sha256": "e82f9f80992635f0c125f6b124d09a9b17e0e27fffbbcd35bc489dcbe94d0a16",
+      "git_blob": "ec63777e9959a5109b2eadc2e2180503c5664696",
+      "bytes": 22802
+    },
+    {
+      "path": "verification/faltings-finished-work-reconciliation-20261019/historical-contexts-15.json",
+      "sha256": "d2349829f625bf57a64196fade9d6563caf2160ba91f8a0c6be00b3d34043f04",
+      "git_blob": "a698e78b2b7a4801d33fd7a1dfe1eab4cdccb98c",
+      "bytes": 35888
+    },
+    {
+      "path": "verification/faltings-finished-work-reconciliation-20261019/historical-contexts-16.json",
+      "sha256": "4300be010e607d13422c39806c6a9c550c9ad396bd30f129aef2620eda9bf174",
+      "git_blob": "d9a3d003b534e86f5da87a677f91ec14e040b46e",
+      "bytes": 31648
+    }
+  ],
+  "preserved_remote_differences": {
+    "RequestProject/DRR/InsertionMaps/Naturality.lean": {
+      "remote": "dc3e052ea21432096153404d96d5ad7ecc044d5b",
+      "variants": [
+        {
+          "sha256": "4e1ee8d4c0bad2f12f3906da0c1b1ceea01049e5e938707352719194b0f7f439",
+          "source": "/workspace/shared/faltings-fresh-20261017T2346/metric-swap/source/RequestProject/DRR/InsertionMaps/Naturality.lean",
+          "git_blob": "4e67fc7c2632bd4245e7b44e5ca3cef74f58ccaf",
+          "remote_status": "different",
+          "manifests": [
+            "/workspace/shared/faltings-fresh-20261017T2346/analytic-green/ACTUAL_ANALYTIC_GREEN_NORM_INTERCHANGE_CHECKED_MANIFEST.json",
+            "/workspace/shared/faltings-fresh-20261017T2346/metric-swap/ACTUAL_AMBIENT_IDENTITY_CHECKED_MANIFEST.json",
+            "/workspace/shared/faltings-fresh-20261017T2346/metric-swap/ACTUAL_CROSS_EXTERIOR_FIBRE_COMPATIBILITY_CHECKED_MANIFEST.json",
+            "/workspace/shared/faltings-fresh-20261017T2346/metric-swap/ACTUAL_CROSS_FIBRE_COMPATIBILITY_CHECKED_MANIFEST.json",
+            "/workspace/shared/faltings-fresh-20261017T2346/metric-swap/ACTUAL_OFF_SUPPORT_TENSOR_METRIC_CHECKED_MANIFEST.json",
+            "/workspace/shared/faltings-fresh-20261017T2346/metric-swap/ACTUAL_ORIGINAL_NORM_SUCCESSIVE_CHECKED_MANIFEST.json",
+            "/workspace/shared/faltings-fresh-20261017T2346/metric-swap/ACTUAL_ORIGINAL_SIGNED_SUCCESSIVE_CHECKED_MANIFEST.json",
+            "/workspace/shared/faltings-fresh-20261017T2346/metric-swap/ACTUAL_POSITIVE_WEIGHT_NORM_INTERCHANGE_CHECKED_MANIFEST.json",
+            "/workspace/shared/faltings-fresh-20261017T2346/metric-swap/ACTUAL_QUOTIENT_EXTERIOR_SWAP_CHECKED_MANIFEST.json",
+            "/workspace/shared/faltings-fresh-20261017T2346/metric-swap/CANONICAL_FIXED_ORDER_TRANSITIVITY_CHECKED_MANIFEST.json",
+            "/workspace/shared/faltings-fresh-20261017T2346/metric-swap/COMPLEX_POINT_CANONICAL_NATURALITY_CHECKED_MANIFEST.json",
+            "/workspace/shared/faltings-fresh-20261017T2346/metric-swap/EXTERIOR_FIVE_TERM_NATURALITY_CHECKED_MANIFEST.json",
+            "/workspace/shared/faltings-fresh-20261017T2346/metric-swap/EXTERIOR_OPPOSITE_ROWS_CHECKED_MANIFEST.json",
+            "/workspace/shared/faltings-fresh-20261017T2346/metric-swap/EXTERIOR_ROW_NATURALITY_CHECKED_MANIFEST.json",
+            "/workspace/shared/faltings-fresh-20261017T2346/metric-swap/EXTERIOR_TRANSPORT_NORMALIZATION_CHECKED_MANIFEST.json",
+            "/workspace/shared/faltings-fresh-20261017T2346/metric-swap/SEQUENCE_INSERTION_NATURALITY_CHECKED_MANIFEST.json"
+          ]
+        }
+      ]
+    },
+    "RequestProject/RelativeCanonical/SectionCartierDualGreenOffPoleNorm.lean": {
+      "remote": "55e251b7d631e05d2557a094509df68149905c87",
+      "variants": [
+        {
+          "sha256": "470e4a4a564f46994907458f0be1895f3f636eda174e6a946997228d37a93add",
+          "source": "/workspace/shared/faltings-fresh-20261017T2346/metric-swap/source/RequestProject/RelativeCanonical/SectionCartierDualGreenOffPoleNorm.lean",
+          "git_blob": "d95eb866e8b6fc8193517d3b39ecb49ea0269919",
+          "remote_status": "different",
+          "manifests": [
+            "/workspace/shared/faltings-fresh-20261017T2346/analytic-green/ACTUAL_ANALYTIC_GREEN_NORM_INTERCHANGE_CHECKED_MANIFEST.json",
+            "/workspace/shared/faltings-fresh-20261017T2346/metric-swap/ACTUAL_OFF_SUPPORT_TENSOR_METRIC_CHECKED_MANIFEST.json",
+            "/workspace/shared/faltings-fresh-20261017T2346/metric-swap/ACTUAL_POSITIVE_WEIGHT_NORM_INTERCHANGE_CHECKED_MANIFEST.json"
+          ]
+        }
+      ]
+    }
+  },
+  "current_matching_variants": {
+    "RequestProject/Reuse/AnthropicModuleExteriorPower.lean": [
+      {
+        "sha256": "d27d2add65eacca640b2beacea450a33c68840e8fbcefc4546047143f0b0a78b",
+        "git_blob": "a889e7ca4ee8d62e8340594b41b6599c1cb80c33",
+        "remote_status": "identical"
+      },
+      {
+        "sha256": "16aa59b039d485691dfc138467729e17ca0627699221cdd23319272348bdf5bc",
+        "git_blob": "9ff4b792af32266d918b5552ff7636beb6739a49",
+        "remote_status": "different"
+      }
+    ],
+    "RequestProject/Reuse/AnthropicPresheafExteriorPower.lean": [
+      {
+        "sha256": "ca7fb4f321f6051a0f421345e2ca2607158af0bd47833a9c2605b20d83143d3a",
+        "git_blob": "1342563c7ad0a46fc9769bdb6b1839e6bd28c270",
+        "remote_status": "identical"
+      },
+      {
+        "sha256": "6232c4d9135da1e3db18caa6ebd1d50185e0a58c42a45c504b69fbabc48f82ba",
+        "git_blob": "83154f532fc799acda2713cb0d88b64a0f1b963c",
+        "remote_status": "different"
+      }
+    ],
+    "RequestProject/Archimedean/ProjectiveCanonicalSheafNormalization.lean": [
+      {
+        "sha256": "b8375fad92df555e0af02b43537ab20feab4a08483a392cc304345082d230fd5",
+        "git_blob": "ee3243ba96b64e73008930df8cb0c48cae64e19a",
+        "remote_status": "different"
+      },
+      {
+        "sha256": "3492112f40a1cc72d0357e4288993a3ecfc2be4887e7f4c781e16a499f27b3ee",
+        "git_blob": "530d7ab699c46b179ab3cdd071870531a781f427",
+        "remote_status": "identical"
+      }
+    ],
+    "RequestProject/RelativeCanonical/ModuleRankFrames.lean": [
+      {
+        "sha256": "f57da235c415bbc9e40604bb5700d52070fa056483896337fe8b4a064b045757",
+        "git_blob": "5b2d955afb5871c082766b685c01346b14e8365b",
+        "remote_status": "different"
+      },
+      {
+        "sha256": "ab787f8d335339cf4b0350d8cfd37be984c7fc08b2f29b1a28e0f59961d8c5bd",
+        "git_blob": "868814f1e5f50ff076db77739b4553cf7b29079d",
+        "remote_status": "identical"
+      }
+    ],
+    "RequestProject/RelativeCanonical/PullbackLocalFrames.lean": [
+      {
+        "sha256": "6176847e4e0cf3db2e764350910d0bcd76eafccfa2b9c4c044e9d2a56b4dea39",
+        "git_blob": "fda97fa22668748da34c8a7d2853efbc3739418b",
+        "remote_status": "different"
+      },
+      {
+        "sha256": "e03953aa11f961529e8c04d0cb4ce26a3ed12ce41d99db65a37d9af5b638529b",
+        "git_blob": "c5735443f9aabd5ca2618f011cfb6bdfcb1e9123",
+        "remote_status": "identical"
+      }
+    ],
+    "RequestProject/RelativeCanonical/LineCoordinates.lean": [
+      {
+        "sha256": "1a75f83f8dbe8b2cc74c3581e32108eba90a860015893f5eeb1cc5f704d68ef5",
+        "git_blob": "209ef0206cb25544cbbb3ef1da86a50d3be850fe",
+        "remote_status": "different"
+      },
+      {
+        "sha256": "db84c3b5602ecbc267a0dd987049903a5f387cf617c1ba0be92f32b841ceb442",
+        "git_blob": "09155639a7f45ad30ea5baac243c894dbdb7ebb5",
+        "remote_status": "identical"
+      }
+    ]
+  },
+  "historical_context_qualification": "All added source bytes have successful original receipts. Existing owners are preserved, including current Core facades, normalization and proof repair. These historical receipts are not a fresh compile of the resulting mixed branch context.",
+  "scope": "Publishes omitted finished checked source and evidence. Does not complete global theta descent or arithmetic Riemann–Roch."
+}
