@@ -1,0 +1,71 @@
+{
+  "status": "ACCEPTED_SOURCE",
+  "source_root": "<temporary-check>/faltings-vertical-fixed-positive-chi-paste44-uncompiled-20261023/source",
+  "environment": "<temporary-check>/faltings-vertical-fixed-positive-chi-paste44-uncompiled-20261023/environment.json",
+  "environment_sha256": "5f015c51be9666a6a10a564ea0952edea3087b00a82d6d725292fd2c520e15c4",
+  "source_only_not_kernel_acceptance": true,
+  "execution_gate": "CENTRAL_SOLE_COMPILER_ONLY_AFTER_EXACT_IMPORT_BINDING",
+  "predecessor_job": "<temporary-check>/faltings-vertical-fixed-positive-evaluation43-uncompiled-20261023/03-FaltingsRRVerticalFixedPositiveHead.JOB.json",
+  "predecessor_job_sha256": "877ab7bd22d8df416a10ed06c426b070415385706529272efcaeb8e0b9d3e9d0",
+  "failed_predecessor_receipt": "<temporary-check>/faltings-whole-rr-source-assembly01-20261022/kernel-validation/actual444_fixed_positive_chi_increment/receipt.json",
+  "failed_predecessor_receipt_sha256": "c0399dfd4e319f55f0d2f5f78bc6215f959bc5ac8ca3e585ed178eea2868e01e",
+  "limits": {
+    "timeout_seconds": 180,
+    "max_memory_mb": 5000,
+    "max_errors": 8
+  },
+  "module": "FaltingsRRVerticalFixedPositiveHead",
+  "source": "<temporary-check>/faltings-vertical-fixed-positive-chi-paste44-uncompiled-20261023/source/FaltingsRRVerticalFixedPositiveHead.lean",
+  "source_sha256": "8e7a70d5cb95472b93b389582f7e1ddfabb9a146a4ef6e6761f8213be3347108",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRVerticalFixedPositiveHead.olean",
+  "imports": [
+    {
+      "module": "FaltingsRRVerticalFixedPositiveNormNative",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRVerticalFixedPositiveNormNative.olean",
+      "sha256": "e1e90c439e97d6bd3add73d68628ca76dc950d05597aaa244fa85691a0f6ca2f",
+      "source": "<temporary-check>/faltings-vertical-fixed-positive-evaluation42-uncompiled-20261023/source/FaltingsRRVerticalFixedPositiveNormNative.lean",
+      "source_sha256": "fd4daea45349e0b75da4079eeaa666bd6ec23b9c55221c0e572704abfb24f552",
+      "receipt": "<temporary-check>/faltings-whole-rr-source-assembly01-20261022/kernel-validation/actual443_fixed_positive_norm_native_abstract/receipt.json",
+      "receipt_sha256": "c5e805b2d8f74b646c696100079f2f47858ab0e6c5933356b9940c8207fd0404",
+      "binding": "CURRENT_ACCEPTED_EXACT443_RECEIPT"
+    }
+  ],
+  "pending_direct_dependencies": [],
+  "all_direct_imports_accepted": true,
+  "required_audits": [
+    "ArithCoh.Faltings.RiemannRochConstruction.actualRRVerticalFixedPositiveHeadHaarChi_increment"
+  ],
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualRRVerticalFixedPositiveHeadHaarChi_increment",
+  "reason": "Exact444 only: use already accepted pullnorm packet homogeneity for actual determinant iso, not generic map_smul search. Bind exact443 norm-native equality and apply existing abstract mapEquality_compose to original Haar chi function/transport equality, then same scalar subtraction. No concrete Haar target rewrite or new assumptions.",
+  "execution_import_binding_status": "ALL_DIRECT_ARTIFACT_HASHES_VERIFIED",
+  "preparation_metadata_role": "Frozen source-plan fields such as pending_direct_dependencies and source_only_not_kernel_acceptance describe preparation; terminal receipt status supplies actual outcome.",
+  "command": [
+    "<system-tools>/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M5000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=8",
+    "-DstderrAsMessages=false",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRVerticalFixedPositiveHead.olean",
+    "FaltingsRRVerticalFixedPositiveHead.lean"
+  ],
+  "started_utc": "2026-10-23T08:34:33.962945+00:00",
+  "exit_code": 0,
+  "peak_child_rss_kib": 3854552,
+  "elapsed_seconds": 125.807,
+  "finished_utc": "2026-10-23T08:36:39.769741+00:00",
+  "log_sha256": "1d1c2eead0189ce218a6e9a32feb1a8d48e426e13506eeea6bd60ea2c9402f00",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRVerticalFixedPositiveHead.olean",
+      "sha256": "c6420b513a5bbabb6024aebb79a13779c902c809b49735ef7dc559af42190aa8",
+      "bytes": 1612376
+    }
+  ]
+}

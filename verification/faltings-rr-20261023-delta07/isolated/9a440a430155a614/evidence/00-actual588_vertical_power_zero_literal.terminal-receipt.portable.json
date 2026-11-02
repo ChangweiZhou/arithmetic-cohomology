@@ -1,0 +1,106 @@
+{
+  "order": 95,
+  "status": "ACCEPTED_SOURCE",
+  "module": "FaltingsRRVerticalPowerZeroChi",
+  "source": "<temporary-check>/faltings-vertical-power-zero-literal103-uncompiled-20261023/source/FaltingsRRVerticalPowerZeroChi.lean",
+  "source_sha256": "9a440a430155a614b864553f497ffd6c234b5e3b89a78a187ce2d6af11591741",
+  "source_root": "<temporary-check>/faltings-vertical-power-zero-literal103-uncompiled-20261023/source",
+  "environment": "<temporary-check>/faltings-vertical-power-zero-literal103-uncompiled-20261023/environment.json",
+  "environment_sha256": "47b908e4014fc65d0519059cfce5bc8be29c06719d89b07336557845a6c18a5b",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRVerticalPowerZeroChi.olean",
+  "imports": [
+    {
+      "module": "FaltingsRRVerticalPowerZeroPointwise",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRVerticalPowerZeroPointwise.olean",
+      "sha256": "2161457487f8f30e825c3e205f68ce4d1ec6677d77c2a76c9e97130de0324128",
+      "source": "<temporary-check>/faltings-vertical-power-zero-pointwise82-uncompiled-20261023/source/FaltingsRRVerticalPowerZeroPointwise.lean",
+      "source_sha256": "a8e9932cb5af8a6605ff2d45a34072d2823cf531ddcffa85c30edcbfd9dedd5e",
+      "receipt": "<temporary-check>/faltings-whole-rr-source-assembly01-20261022/kernel-validation/actual558_vertical_power_zero_pointwise/receipt.json",
+      "receipt_sha256": "a8ab012482b99391fb735ff201ca6c5079e333846bd771da055ba433c9a1a2cb"
+    },
+    {
+      "module": "FaltingsRRVerticalPowerZeroCoercionReadback",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRVerticalPowerZeroCoercionReadback.olean",
+      "sha256": "604798a20a6a2854b62e54135aa78647ba2d3b0ba974e97e5c36f6f8ef6c77c8",
+      "source": "<temporary-check>/faltings-vertical-power-zero-readback78-uncompiled-20261023/source/FaltingsRRVerticalPowerZeroCoercionReadback.lean",
+      "source_sha256": "ab9ada4076be6d5885aa820dd42ec90399951b072671dff1237add8077612c13",
+      "receipt": "<temporary-check>/faltings-whole-rr-source-assembly01-20261022/kernel-validation/actual548_vertical_power_zero_receiver/receipt.json",
+      "receipt_sha256": "95c7a801d9bd24e8ac14fa8f2112f985871181c4309ba01a46dadea8a8d65a10"
+    }
+  ],
+  "pending_direct_dependencies": [],
+  "all_direct_imports_accepted": true,
+  "execution_gate": "CENTRAL_SOLE_COMPILER_ONLY_AFTER_EXACT_PREDECESSOR",
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualRRFixedVerticalWholeHead_quadratic_increment",
+  "reason": "Exact583/585 sole hidden carrier: comparison normalization unfolds only closed original Power applications whose final index reduces literally to zero, together with already verified original unit-proof alias. Same zero Haar statement,548 construction and both exact guards.",
+  "original_source": {
+    "path": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/source/FaltingsRRVerticalFixedPowerChi.lean",
+    "sha256": "5671ad097e7c07835b885348cfd3db6f4825b9dce0cef977ac00bbc49ecf890b",
+    "bytes": 17641
+  },
+  "source_only_not_kernel_acceptance": true,
+  "required_audits": [
+    "actualRRVerticalPowerHaarChi_zero",
+    "EXACT_ZERO_ENDPOINT_GUARDS"
+  ],
+  "supersedes_uncompiled_source": "<temporary-check>/faltings-vertical-norm-notation45-uncompiled-20261023/source/FaltingsRRVerticalFixedPowerChi.lean",
+  "supersedes_uncompiled_source_sha256": "a30699e46d211cf4b8c7aa0adcd3f06b70d92563ee06200aae3131ecd08f0096",
+  "proof_only_variable_inclusions": {
+    "actualRRVerticalPowerTailNorm_hom": "h\u03bd",
+    "actualRRVerticalPowerTailNorm_pos": "h\u03bdpos",
+    "actualRRVerticalPowerHaarChi_increment": "h\u03bd h\u03bdpos",
+    "actualRRVerticalIntegerHaarChi_increment": "h\u03bd h\u03bdpos",
+    "actualRRFixedVerticalWholeHeadHaarChi_canonical": "eOmega"
+  },
+  "predecessor_job": "<temporary-check>/faltings-vertical-power-zero-proof-alias97-uncompiled-20261023/JOB.json",
+  "predecessor_job_sha256": "1e88d864f4a08fd5ca8574d42bf4124b58917625f9dbe23d7ffa2187e04d7224",
+  "required_transitive_bindings": [
+    {
+      "module": "FaltingsRRVerticalCanonicalPresentationDegree",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRVerticalCanonicalPresentationDegree.olean",
+      "sha256": "7796204fc8e6bec16003928822a00ada02feaf9bd86ffbad8ad4efeb44fbe4d1",
+      "source": "<temporary-check>/faltings-vertical-immediate-synchronous25-uncompiled-20261023/source/FaltingsRRVerticalCanonicalPresentationDegree.lean",
+      "source_sha256": "a3518a732db9483967378f888b2fc5219473c0c5b8ec3c03e75337d2023ca73e",
+      "receipt": "<temporary-check>/faltings-whole-rr-source-assembly01-20261022/kernel-validation/actual320_vertical_canonical_presentation_degree/receipt.json",
+      "receipt_sha256": "4f24e94bdc9fbe13bc06c0641fd5459487ea1aa39f85fe88573a3fe26ffb55fc",
+      "binding": "EXACT_ACCEPTED320_TRANSITIVE_VIA_SIGNED_STEP_CORE"
+    }
+  ],
+  "original_owner_for_final_facade": "FaltingsRRVerticalFixedPowerChi",
+  "private_owner_redirects": [],
+  "direct_source_imports_verified": [
+    "FaltingsRRVerticalPowerZeroPointwise",
+    "FaltingsRRVerticalPowerZeroCoercionReadback"
+  ],
+  "execution_import_binding_status": "ALL_DIRECT_ARTIFACT_HASHES_VERIFIED",
+  "preparation_metadata_role": "Frozen source-plan fields such as pending_direct_dependencies and source_only_not_kernel_acceptance describe preparation; terminal receipt status supplies actual outcome.",
+  "command": [
+    "<system-tools>/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M5000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=8",
+    "-DstderrAsMessages=false",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRVerticalPowerZeroChi.olean",
+    "FaltingsRRVerticalPowerZeroChi.lean"
+  ],
+  "started_utc": "2026-10-23T13:32:46.403460+00:00",
+  "exit_code": 0,
+  "peak_child_rss_kib": 3968176,
+  "elapsed_seconds": 61.02,
+  "finished_utc": "2026-10-23T13:33:47.423862+00:00",
+  "log_sha256": "c00f0cbf22f4ebc54ebe5087380ac0eea8b52e54cb3523c12f8cf8e1bf79f874",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRVerticalPowerZeroChi.olean",
+      "sha256": "b14831acc6214da05135fcb3401cad4d73aca0a24d11214b9715f7d65e8961ff",
+      "bytes": 2128264
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "order": 77,
+  "status": "ACCEPTED_SOURCE",
+  "module": "RequestProject.ClosedImmersion.ModuleCohomologyNaturality",
+  "source": "<temporary-check>/faltings-vertical-whole-endpoint01-uncompiled-20261023/source/RequestProject/ClosedImmersion/ModuleCohomologyNaturality.lean",
+  "source_sha256": "947d05e2cb931d4fc3d560db67043504eb81ce6e571a9bdb30c37ec8151c100e",
+  "source_root": "<temporary-check>/faltings-vertical-whole-endpoint01-uncompiled-20261023/source",
+  "environment": "<temporary-check>/faltings-vertical-whole-endpoint01-uncompiled-20261023/environment.json",
+  "environment_sha256": "39da2fbe87f294c98e27cb55b7c0431979d7705f9991bfc8a55de7f55bd1d459",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/ClosedImmersion/ModuleCohomologyNaturality.olean",
+  "imports": [
+    {
+      "module": "RequestProject.ClosedImmersion.ProjectivePushforward",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/ClosedImmersion/ProjectivePushforward.olean",
+      "sha256": "1b729a256222e76f408aca322a2d685e20c85ea3bf4bf26c50e4bb371722d448",
+      "bytes": 127704,
+      "binding": "CURRENT_ACCEPTED_SOURCE_RECEIPT",
+      "source": "<temporary-check>/faltings-projective-arithmetic-owner-compat02-uncompiled-20261022/source/RequestProject/ClosedImmersion/ProjectivePushforward.lean",
+      "source_sha256": "268086716f9c9aea9ceebefac25fd7e44e1986197d876d5eae1d934bdb99fc7f",
+      "receipt": "<temporary-check>/faltings-whole-rr-source-assembly01-20261022/kernel-validation/library74_projective_arithmetic_owner02/receipt.json",
+      "receipt_sha256": "7f3dcbc27efbc6ee02c8e35fc0bc71d1ebab6aa426f12d1e8df704590b2aa46e"
+    },
+    {
+      "module": "RequestProject.TwistGeneration.KernelLinearSequences",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/TwistGeneration/KernelLinearSequences.olean",
+      "sha256": "c7b4805cd9b1548632e16404b02276db56222dc72a894c52c09d22ec19e356ff",
+      "binding": "BIND_FROM_SUCCESSFUL_EARLIER_JOB_RECEIPT_BEFORE_EXECUTION",
+      "pending_job_order": 76,
+      "binding_receipt": "<temporary-check>/faltings-whole-rr-source-assembly01-20261022/kernel-validation/library537_vertical_kernel_owner076/receipt.json",
+      "binding_receipt_sha256": "58ed819e1dc5761296e58ddde4f84e8ee5204760d8e995fe875fdc816a941241",
+      "binding_source_sha256": "f9f47fe12d293ebb296b3ce9b133313afb8226c76f247c8bb3851ce8dbaf4f49"
+    }
+  ],
+  "pending_direct_dependencies": [
+    "RequestProject.TwistGeneration.KernelLinearSequences"
+  ],
+  "all_direct_imports_accepted": false,
+  "execution_gate": "BIND_SUCCESSFUL_PREDECESSOR_OUTPUT_HASHES_THEN_CENTRAL_SOLE_COMPILER",
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualRRFixedVerticalWholeHead_quadratic_increment",
+  "reason": "Exact whole vertical quadratic endpoint dependency cut; actual original norm, same native restriction degree, two actual Cartier rows, original intersection. No conditional replacement endpoint.",
+  "original_source": {
+    "path": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/source/RequestProject/ClosedImmersion/ModuleCohomologyNaturality.lean",
+    "sha256": "947d05e2cb931d4fc3d560db67043504eb81ce6e571a9bdb30c37ec8151c100e",
+    "bytes": 4481
+  },
+  "source_only_not_kernel_acceptance": true,
+  "required_audits": [],
+  "execution_import_binding_status": "ALL_DIRECT_ARTIFACT_HASHES_VERIFIED",
+  "preparation_metadata_role": "Frozen source-plan fields such as pending_direct_dependencies and source_only_not_kernel_acceptance describe preparation; terminal receipt status supplies actual outcome.",
+  "command": [
+    "<system-tools>/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M5000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=8",
+    "-DstderrAsMessages=false",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/ClosedImmersion/ModuleCohomologyNaturality.olean",
+    "RequestProject/ClosedImmersion/ModuleCohomologyNaturality.lean"
+  ],
+  "started_utc": "2026-10-23T03:12:41.425398+00:00",
+  "exit_code": 0,
+  "elapsed_seconds": 6.313,
+  "finished_utc": "2026-10-23T03:12:47.738556+00:00",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/ClosedImmersion/ModuleCohomologyNaturality.olean",
+      "sha256": "0ac6c7c072a1d3280d729f318bc55502c7b3f8d9f329bd389d5a90b03d0e1f3f",
+      "bytes": 293696
+    }
+  ]
+}

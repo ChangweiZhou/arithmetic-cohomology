@@ -1,0 +1,119 @@
+{
+  "schema": "faltings-exact-compiled-original-and-comment-successor-v2",
+  "module": "RequestProject.SerreLambda.AffineResolutionHomRowMap",
+  "source_role": "primary",
+  "primary_source_path": "verification/faltings-rr-20261023-delta07/isolated/7e56b1de3ddebfce/RequestProject/SerreLambda/AffineResolutionHomRowMap.lean",
+  "primary_source_sha256": "7e56b1de3ddebfce1e190fae260723acdd3bb43ebe8cbe98d7e5b20cbc149935",
+  "compiled_original_source_sha256": "7e56b1de3ddebfce1e190fae260723acdd3bb43ebe8cbe98d7e5b20cbc149935",
+  "source_bytes": 2686,
+  "compiled_original_source_bytes": 2686,
+  "source_bytes_unchanged": true,
+  "published_source_was_itself_compiled": true,
+  "published_source_compilation_status": "EXACT_COMPILED_SOURCE_BYTES_UNCHANGED",
+  "acceptance_scope": "selected_checked_owner_at_cutoff_individual_build_only",
+  "work_kind": "checked_required_dependency_or_compatibility_source_not_claimed_new_math",
+  "compiled_original_baseline_source_exactly_identical": false,
+  "scope_reason": "Exact whole vertical quadratic endpoint dependency cut; actual original norm, same native restriction degree, two actual Cartier rows, original intersection. No conditional replacement endpoint.",
+  "source_token_scan": "No active sorry, admit, sorryAx or custom axiom declaration outside comments/literals. Every included accepted log is free of sorryAx, compiler errors and error-recovery markers.",
+  "validation_scope": "Complete exact original file compiled individually with Lean 4.28.0 in its recorded import graph. This packet is a set of versioned checked snapshots, not a single jointly rebuilt library or final RR theorem.",
+  "checks": [
+    {
+      "evidence_role": "terminal_whole_file_execution",
+      "receipt_role": "primary",
+      "receipt_id": "library477_vertical_trace017",
+      "receipt_status": "ACCEPTED_SOURCE",
+      "exit_code": 0,
+      "started_utc": "2026-10-23T02:38:29.021745+00:00",
+      "finished_utc": "2026-10-23T02:38:31.124884+00:00",
+      "elapsed_seconds": 2.103,
+      "verified_source_path": "verification/faltings-rr-20261023-delta07/isolated/7e56b1de3ddebfce/RequestProject/SerreLambda/AffineResolutionHomRowMap.lean",
+      "verified_source_sha256": "7e56b1de3ddebfce1e190fae260723acdd3bb43ebe8cbe98d7e5b20cbc149935",
+      "verified_source_path_relation": "Published path is the exact compiled source.",
+      "published_source_sha256": "7e56b1de3ddebfce1e190fae260723acdd3bb43ebe8cbe98d7e5b20cbc149935",
+      "compiled_original_matches_receipt": true,
+      "published_bytes_match_receipt": true,
+      "receipt_path": "verification/faltings-rr-20261023-delta07/isolated/7e56b1de3ddebfce/evidence/00-library477_vertical_trace017.terminal-receipt.portable.json",
+      "raw_receipt_sha256": "7bb396602faa4d2cb00f774b9dbddca6847cc974d8359e9ff3dc61dd1917c21b",
+      "portable_receipt_sha256": "813ec0a7aaaea37750b97a6a3f67738ced517ae5ab4c0ef5c90956d7b8599a0a",
+      "compiler_log_path": "verification/faltings-rr-20261023-delta07/isolated/7e56b1de3ddebfce/evidence/00-library477_vertical_trace017.compiler.portable.log",
+      "raw_compiler_log_sha256": "3d4f2897318038b6d52710ff2472bd73586b98572d157a2c4b05b8a580813003",
+      "portable_compiler_log_sha256": "3d4f2897318038b6d52710ff2472bd73586b98572d157a2c4b05b8a580813003",
+      "portability_transform": "Only internal path prefixes are replaced by descriptive source/workspace identifiers in public evidence. Raw evidence is retained locally with the original hashes.",
+      "recorded_outputs_not_uploaded": [
+        {
+          "sha256": "b17f97e85d5995708a15a581f5f21944970fa49e53de89d83b9ff265ecc6747e",
+          "bytes": 55560
+        },
+        {
+          "sha256": "3b8c8be034a4e6cac53766ec701b9a03540f3e406a0836110d7f10462d8bd75c",
+          "bytes": 4128
+        },
+        {
+          "sha256": "9930d328e032872fd322d6555d64a5ad70b26d33ea1da1c0c9e58b946b5861d2",
+          "bytes": 99192
+        }
+      ],
+      "recorded_import_bindings": [
+        {
+          "module": "RequestProject.SerreLambda.AffineResolutionExt",
+          "artifact_sha256": "bb22fd03a825dc8b7463e4180eae363ec38aa016d4529c67f2a6f59025ea726c",
+          "source_sha256": "d69824b300827db52c1ba0df60086df1f9b20270682013ffd42d55b2a47ffb0e",
+          "receipt_id": "s3b084_affineresolutionext",
+          "binding": "CURRENT_ACCEPTED_SOURCE_RECEIPT"
+        },
+        {
+          "module": "Mathlib.CategoryTheory.Abelian.Projective.Resolution",
+          "artifact_sha256": "e6b8559b69dee3dff0abb98093b24cc887e6d590639e123f9d40d62c43518f75",
+          "source_sha256": "7d868e387e2a5b8557e54cc019607f48125e4b2af01265d635f8210e4b7d8b56",
+          "receipt_id": "s3b073_resolution",
+          "binding": "CURRENT_ACCEPTED_SOURCE_RECEIPT"
+        },
+        {
+          "module": "Mathlib.Algebra.Homology.Opposite",
+          "artifact_sha256": "d051bc5cd50f1d9ec7d2d72b7e72d6b421bcdf12a9f5b8a95f4e693e269c8b13",
+          "source_sha256": null,
+          "receipt_id": null,
+          "binding": "EXISTING_DONOR_OR_LIBRARY_ARTIFACT_UNCHANGED"
+        }
+      ],
+      "named_axiom_results": [],
+      "receipt_plan_rule": "Any PREPARED_NOT_RUN, pending dependency, source-only or execution-gate fields copied from job plans inside this actual terminal receipt are historical input metadata. Only this receipt terminal status, exit code, exact source/log hashes and completed output records establish acceptance."
+    }
+  ],
+  "named_audit_path": "verification/faltings-rr-20261023-delta07/isolated/7e56b1de3ddebfce/NAMED_AXIOM_AUDIT.json",
+  "named_audit_sha256": "3712ce68bc05fd8b03fd0e9e12db2b7275dcc40e83f99af49183fcd92269e6bb",
+  "named_audit_scope": "Only the printed named declarations are audited. Whole-file exit zero and a no-placeholder source scan are not a blanket named/transitive axiom audit. Absence is disclosed, not converted into an audit claim.",
+  "separate_audit_relation": null,
+  "separate_named_audit_sources": [],
+  "comment_only_cleanup": {
+    "source_path": "verification/faltings-rr-20261023-delta07/isolated/7e56b1de3ddebfce/RequestProject/SerreLambda/AffineResolutionHomRowMap.lean",
+    "compiled_original_source_sha256": "7e56b1de3ddebfce1e190fae260723acdd3bb43ebe8cbe98d7e5b20cbc149935",
+    "published_source_sha256": "7e56b1de3ddebfce1e190fae260723acdd3bb43ebe8cbe98d7e5b20cbc149935",
+    "comment_status_cleanup_applied": false,
+    "published_source_was_itself_compiled": true,
+    "compiled_original_preserved_locally": true,
+    "exact_original_reconstructible_by_reversing_diff": false,
+    "comment_only_diff_path": null,
+    "comment_only_diff_sha256": null,
+    "obsolete_status_passages_removed": 0,
+    "proof_tokens_changed": false,
+    "mathematical_scope_comments_preserved": true,
+    "lexical_lean_token_equivalence": {
+      "verified": true,
+      "noncomment_segments_byte_identical": true,
+      "literal_tokens_byte_identical": true,
+      "compiled_original_code_stream_sha256": "7e36828db5602d1f3c77a3dc21dcf1e6c78359cf6bcf11733d61321bf771b6c3",
+      "published_code_stream_sha256": "7e36828db5602d1f3c77a3dc21dcf1e6c78359cf6bcf11733d61321bf771b6c3",
+      "method": "Reused Lean-aware nested block/line comment scanner with strings, raw strings, character literals and quoted identifiers protected. Full non-comment segments and comment-replaced code byte stream are identical. Lexical evidence only, not a compiler run."
+    },
+    "comment_changes": []
+  },
+  "no_new_compiler_run_performed": true,
+  "not_claimed": [
+    "whole final RR theorem",
+    "complete horizontal geometric increment",
+    "complete vertical geometric increment",
+    "one joint build of all historical snapshots",
+    "every checked dependency is new mathematics"
+  ]
+}

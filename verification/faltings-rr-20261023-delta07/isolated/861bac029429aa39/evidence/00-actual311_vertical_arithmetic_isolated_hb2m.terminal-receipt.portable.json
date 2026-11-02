@@ -1,0 +1,80 @@
+{
+  "order": 80,
+  "status": "ACCEPTED_SOURCE",
+  "module": "FaltingsRRVerticalArithmeticDualIndices",
+  "source": "<temporary-check>/faltings-vertical-arithmetic-inferred-free23-uncompiled-20261023/source/FaltingsRRVerticalArithmeticDualIndices.lean",
+  "source_sha256": "861bac029429aa39c419a8eeca19b43552ea84f50e385d019c87567370230269",
+  "source_root": "<temporary-check>/faltings-vertical-arithmetic-inferred-free23-uncompiled-20261023/source",
+  "environment": "<temporary-check>/faltings-vertical-arithmetic-inferred-free23-uncompiled-20261023/environment.json",
+  "environment_sha256": "571f69c925c671d94da7990c8f095627afb87cbd1758c371ecf378ff602e5821",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRVerticalArithmeticDualIndices.olean",
+  "imports": [
+    {
+      "module": "FaltingsRRVerticalArithmeticAugmentation",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRVerticalArithmeticAugmentation.olean",
+      "sha256": "028610ea35150962e90be718f10ffaf2c02ae5a83dda7a6ccabd2dfbe78e46a2",
+      "binding": "ACCEPTED_EXACT_RECEIPT",
+      "accepted_receipt": "<temporary-check>/faltings-whole-rr-source-assembly01-20261022/kernel-validation/actual307_vertical_arithmetic_augmentation/receipt.json",
+      "accepted_receipt_sha256": "bf74f7a9bcffa21f7a7176583de4668dd8991784330a80dd1744e04bd3d428f0",
+      "accepted_source_sha256": "663ac2dc9aa6e47c918b7aca03efbb9aa10eb1580cd2c7db307393dea1197df0"
+    }
+  ],
+  "pending_direct_dependencies": [],
+  "all_direct_imports_accepted": true,
+  "execution_gate": "CENTRAL_SOLE_COMPILER_ONLY_ALL_DIRECT_HASHES_VERIFIED",
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualRRFixedVerticalWholeHead_quadratic_increment",
+  "reason": "308 failed synchronously after H0 injectivity and before the free-H1 equivalence boundary. Bind the accepted307 actualCanonicalModelH1Free producers directly, avoiding only the redundant concrete type-conversion annotations. No theorem/data/premise/math change.",
+  "original_source": {
+    "path": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/source/FaltingsRRVerticalArithmeticDualIndices.lean",
+    "sha256": "e8afa1b293d86037059bdfa99654abe1f44b44cc211e5aa20d9915cbc5ab7007",
+    "bytes": 8115
+  },
+  "source_only_not_kernel_acceptance": true,
+  "required_audits": [
+    "actualArithmeticSerre_image_indices"
+  ],
+  "shared_definition_core_job": "<temporary-check>/faltings-shared-canonical-model-core01-20261023/CANONICAL_MODEL_CORE_JOB.json",
+  "original_continuation_source": "<temporary-check>/faltings-shared-canonical-model-core01-20261023/source/FaltingsRRVerticalArithmeticDualIndices.lean",
+  "original_continuation_sha256": "af102a76c31487cc7a6402034531b215791774d6f168555881b46f6bf2b5c3df",
+  "supersedes_uncompiled_source": "<temporary-check>/faltings-vertical-arithmetic-stage-flush22-uncompiled-20261023/source/FaltingsRRVerticalArithmeticDualIndices.lean",
+  "supersedes_uncompiled_source_sha256": "ce1d63958fff4b4f2f22bc4d4931e15c0a547278d78f8ccd6046c0627f656900",
+  "failure_receipt": "<temporary-check>/faltings-whole-rr-source-assembly01-20261022/kernel-validation/actual308_vertical_arithmetic_index_stages/receipt.json",
+  "limits": {
+    "timeout_seconds": 180,
+    "max_memory_mb": 5000,
+    "max_errors": 8,
+    "max_heartbeats": 2000000
+  },
+  "suborder": 2,
+  "execution_import_binding_status": "ALL_DIRECT_ARTIFACT_HASHES_VERIFIED",
+  "preparation_metadata_role": "Frozen source-plan fields such as pending_direct_dependencies and source_only_not_kernel_acceptance describe preparation; terminal receipt status supplies actual outcome.",
+  "execution_configuration_note": "One controlled2M run of the exact isolated final declaration after accepted307 cached153.966s prefix. Earlier304 whole180s included that prefix. Source bytes unchanged; same180s andM5000. No further escalation.",
+  "command": [
+    "<system-tools>/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M5000",
+    "-DmaxHeartbeats=2000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=8",
+    "-DstderrAsMessages=false",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRVerticalArithmeticDualIndices.olean",
+    "FaltingsRRVerticalArithmeticDualIndices.lean"
+  ],
+  "started_utc": "2026-10-23T04:11:11.074203+00:00",
+  "exit_code": 0,
+  "elapsed_seconds": 68.102,
+  "finished_utc": "2026-10-23T04:12:19.176787+00:00",
+  "log_sha256": "51fc3a841da66043d086e92e71ae67d7e160670bd93de5347a08ff1b5545fc5d",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRVerticalArithmeticDualIndices.olean",
+      "sha256": "b4752fd439169e6c0812dd994a21e1a09c94edc80677c94f673dd19c807dc3d5",
+      "bytes": 756064
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+ABSTRACT REAL SUBTRACTION NEGATION COMPLETE
+BEGIN FaltingsRRVerticalSignedStep.actualRRVerticalNegativePacket_increment
+SIGNED NEGATIVE: original cancellation norm equality bound
+SIGNED NEGATIVE: original Haar and degree equations pasted
+SIGNED NEGATIVE: abstract real negation application returned
+ORIGINAL NEGATIVE PACKET INCREMENT DECLARATION RETURNED
+ORIGINAL NEGATIVE PACKET INCREMENT COMPLETE
+FaltingsRRVerticalNegativePacketIncrement.lean:94:2: warning: 'run_tac
+  do
+    let err ← IO.getStderr
+    err.putStrLn "SIGNED NEGATIVE: original cancellation norm equality bound"
+    err.flush' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+FaltingsRRVerticalNegativePacketIncrement.lean:105:2: warning: 'run_tac
+  do
+    let err ← IO.getStderr
+    err.putStrLn "SIGNED NEGATIVE: original Haar and degree equations pasted"
+    err.flush' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+FaltingsRRVerticalNegativePacketIncrement.lean:114:2: warning: 'run_tac
+  do
+    let err ← IO.getStderr
+    err.putStrLn "SIGNED NEGATIVE: abstract real negation application returned"
+    err.flush' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+@ArithCoh.Faltings.RiemannRochConstruction.actualRRVerticalNegativePacket_increment : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ProjectiveFlatRelativeCurve K) [inst_2 : AlgebraicGeometry.IsIntegral C.X]
+  (hregular :
+    ∀ (y : ↥C.X),
+      ↑(Submodule.spanFinrank (IsLocalRing.maximalIdeal ↑(C.X.presheaf.stalk y))) =
+        ringKrullDim ↑(C.X.presheaf.stalk y))
+  (hdim : ∀ (y : ↥C.X), ringKrullDim ↑(C.X.presheaf.stalk y) ≤ 2)
+  (p : ArithCoh.Faltings.RiemannRochConstruction.actualRRPrime✝ C) (hp : (C.f ↑p).asIdeal ≠ ⊥) (N : C.X.Modules)
+  (hN : LocallyRankOne N) (ν : (w : InfinitePlace K) → pointLambda C w.embedding (complexLine C w.embedding N) → ℝ),
+  (∀ (w : InfinitePlace K) (c : ℂ) (x : pointLambda C w.embedding (complexLine C w.embedding N)),
+      ν w (c • x) = ‖c‖ * ν w x) →
+    (∀ (w : InfinitePlace K) (x : pointLambda C w.embedding (complexLine C w.embedding N)), x ≠ 0 → 0 < ν w x) →
+      ArithCoh.Faltings.RiemannRochConstruction.originalPointNormHaarChi✝ C
+            (sheafTensor (ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimeNegative✝ C p) N) ⋯
+            (ArithCoh.Faltings.RiemannRochConstruction.actualRRVerticalSignedStepNorm C hregular hdim p hp N hN ν
+              false) -
+          ArithCoh.Faltings.RiemannRochConstruction.originalPointNormHaarChi✝¹ C N hN ν =
+        -(↑(ArithCoh.Faltings.RiemannRochConstruction.actualRRNativeRestrictionDegree C p hp N hN) +
+              ↑(originalVerticalComponent_anyLine_eulerDimension C p
+                  (ArithCoh.Faltings.RiemannRochConstruction.actualRRVerticalPlace✝ C p hp) ⋯
+                  (SheafOfModules.unit
+                    (originalVerticalComponentScheme C p
+                        (ArithCoh.Faltings.RiemannRochConstruction.actualRRVerticalPlace✝¹ C p hp) ⋯).ringCatSheaf)
+                  ⋯)) *
+          Real.log ↑(Ideal.absNorm (ArithCoh.Faltings.RiemannRochConstruction.actualRRVerticalPlace✝² C p hp).asIdeal)
+ArithCoh.Faltings.RiemannRochConstruction.actualRRVerticalNegativePacket_increment: [propext,
+ Quot.sound,
+ Classical.choice]
+@ArithCoh.Faltings.RiemannRochConstruction.signedNegative_real_sub : ∀ {a b t s : ℝ}, a - b = t * s → b - a = -t * s
+_private.FaltingsRRVerticalNegativePacketIncrement.0.ArithCoh.Faltings.RiemannRochConstruction.signedNegative_real_sub: [propext,
+ Quot.sound,
+ Classical.choice]

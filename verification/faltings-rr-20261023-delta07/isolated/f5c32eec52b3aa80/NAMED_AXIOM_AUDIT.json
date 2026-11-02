@@ -1,0 +1,27 @@
+{
+  "schema": "exact-named-axiom-audit-v1",
+  "source_role": "primary",
+  "verified_source_path": "verification/faltings-rr-20261023-delta07/isolated/f5c32eec52b3aa80/FaltingsRRVerticalNativeGeneratorPairingCoordinates.lean",
+  "verified_source_sha256": "f5c32eec52b3aa80c83fadd5e0f63b69600b2817d597350e902325b3ee28ada4",
+  "published_source_sha256": "a88d473fba709d1dfd6c5074530246b59d2a1a0da1329a5987ad127736f22753",
+  "status": "PRINTED_NAMED_AUDIT_RESULTS_VERIFIED_STANDARD_ONLY",
+  "named_results": [
+    {
+      "receipt_id": "actual292_vertical_pairing_split01",
+      "receipt_role": "primary",
+      "audit_source_sha256": "f5c32eec52b3aa80c83fadd5e0f63b69600b2817d597350e902325b3ee28ada4",
+      "compiled_log_sha256": "55921cfd0ee2877cd34270da5823bddfee94aa123388bd05c299a3fb27a5e81b",
+      "declaration": "ArithCoh.Faltings.RiemannRochConstruction.verticalNativeGeneratorPairing_native",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "exact_output": "ArithCoh.Faltings.RiemannRochConstruction.verticalNativeGeneratorPairing_native: [propext, Quot.sound, Classical.choice]",
+      "output_format": "Lean.collectAxioms named output; guard permits standard axioms only."
+    }
+  ],
+  "claim_limit": "Only the printed named declarations are audited. Whole-file exit zero and a no-placeholder source scan are not a blanket named/transitive axiom audit. Absence is disclosed, not converted into an audit claim.",
+  "separate_audit_relation": null,
+  "separate_audits_attached_to_this_primary": []
+}

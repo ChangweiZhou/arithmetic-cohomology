@@ -1,0 +1,27 @@
+{
+  "schema": "exact-named-axiom-audit-v1",
+  "source_role": "primary",
+  "verified_source_path": "verification/faltings-rr-20261023-delta07/isolated/f3931f4c6b484f87/FaltingsRRVerticalSignedNormBoolReadback.lean",
+  "verified_source_sha256": "f3931f4c6b484f87039f324fb84fde90a70d4bef8537c129c736ef84bd6bd740",
+  "published_source_sha256": "f3931f4c6b484f87039f324fb84fde90a70d4bef8537c129c736ef84bd6bd740",
+  "status": "PRINTED_NAMED_AUDIT_RESULTS_VERIFIED_STANDARD_ONLY",
+  "named_results": [
+    {
+      "receipt_id": "actual498_negative_bool_readback",
+      "receipt_role": "primary",
+      "audit_source_sha256": "f3931f4c6b484f87039f324fb84fde90a70d4bef8537c129c736ef84bd6bd740",
+      "compiled_log_sha256": "08c1f86ebd7dd1102ca951bebee8144bf9c27a28da0eb1dc28bee9df039e8b2d",
+      "declaration": "ArithCoh.Faltings.RiemannRochConstruction.verticalSignedNormBoolDeterminant_readback",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "exact_output": "ArithCoh.Faltings.RiemannRochConstruction.verticalSignedNormBoolDeterminant_readback: [propext,\n Quot.sound,\n Classical.choice]",
+      "output_format": "Lean.collectAxioms named output; guard permits standard axioms only."
+    }
+  ],
+  "claim_limit": "Only the printed named declarations are audited. Whole-file exit zero and a no-placeholder source scan are not a blanket named/transitive axiom audit. Absence is disclosed, not converted into an audit claim.",
+  "separate_audit_relation": null,
+  "separate_audits_attached_to_this_primary": []
+}

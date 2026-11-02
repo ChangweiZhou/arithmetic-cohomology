@@ -1,0 +1,28 @@
+BEGIN INFERRED ORIGINAL STALK APPLICATION
+INFERRED ORIGINAL STALK APPLICATION SYNCHRONOUS DECLARATION RETURNED
+@ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimeMeeting_firstStalkKernelApplication : ∀ {K : Type}
+  [inst : Field K] [inst_1 : NumberField K] (C : ProjectiveFlatRelativeCurve K)
+  (p q : ArithCoh.Faltings.RiemannRochConstruction.actualRRPrime✝ C)
+  (z : ↥(ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimeMeeting✝ C p q)),
+  RingHom.ker
+      (CommRingCat.Hom.hom
+        (Scheme.Hom.stalkMap
+          (pullback.fst (ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimeImmersion✝ C p)
+            (ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimeImmersion✝¹ C q))
+          z)) =
+    Ideal.map
+      (CommRingCat.Hom.hom
+        (Scheme.Hom.stalkMap (ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimeImmersion✝² C p)
+          ((pullback.fst (ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimeImmersion✝³ C p)
+              (ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimeImmersion✝⁴ C q))
+            z)))
+      (⋯ ▸
+        RingHom.ker
+          (CommRingCat.Hom.hom
+            (Scheme.Hom.stalkMap (ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimeImmersion✝⁵ C q)
+              ((pullback.snd (ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimeImmersion✝⁶ C p)
+                  (ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimeImmersion✝⁷ C q))
+                z))))
+'ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimeMeeting_firstStalkKernelApplication' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

@@ -1,0 +1,39 @@
+BEGIN ORIGINAL NEGATIVE NORM BOOL READBACK
+ORIGINAL LITERAL BOOL / HAS-EXT APPLICATION RETURNED
+ORIGINAL NEGATIVE NORM BOOL READBACK DECLARATION RETURNED
+@ArithCoh.Faltings.RiemannRochConstruction.verticalNegativePacketNorm_boolReadback : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ProjectiveFlatRelativeCurve K) [inst_2 : AlgebraicGeometry.IsIntegral C.X]
+  (hregular :
+    ∀ (y : ↥C.X),
+      ↑(Submodule.spanFinrank (IsLocalRing.maximalIdeal ↑(C.X.presheaf.stalk y))) =
+        ringKrullDim ↑(C.X.presheaf.stalk y))
+  (hdim : ∀ (y : ↥C.X), ringKrullDim ↑(C.X.presheaf.stalk y) ≤ 2)
+  (p : ArithCoh.Faltings.RiemannRochConstruction.actualRRPrime✝ C) (hp : (C.f ↑p).asIdeal ≠ ⊥) (N : C.X.Modules)
+  (hN : LocallyRankOne N) (ν : (w : InfinitePlace K) → pointLambda C w.embedding (complexLine C w.embedding N) → ℝ)
+  (w : InfinitePlace K)
+  (x :
+    pointLambda C w.embedding
+      (complexLine C w.embedding
+        (sheafTensor (ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimePositive✝ C hregular hdim p)
+          (sheafTensor (ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimeNegative✝ C p) N)))),
+  ν w
+      ((determinantEquiv (baseHom (complexFibreMap C w.embedding))
+          (ArithCoh.Faltings.RiemannRochConstruction.actualRRVerticalSignedFactorTailIso C hregular hdim p hp
+            w.embedding N hN false))
+        ((determinantEquiv (baseHom (complexFibreMap C w.embedding))
+            (ArithCoh.Faltings.RiemannRochConstruction.actualRRVerticalSignedFactorTailIso C hregular hdim p hp
+              w.embedding (sheafTensor (ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimeNegative✝¹ C p) N) ⋯
+              true))
+          x)) =
+    ν w
+      ((determinantEquiv (baseHom (complexFibreMap C w.embedding))
+          (ArithCoh.Faltings.RiemannRochConstruction.actualRRVerticalSignedFactorTailIso C hregular hdim p hp
+            w.embedding N hN false))
+        ((determinantEquiv (baseHom (complexFibreMap C w.embedding))
+            (ArithCoh.Faltings.RiemannRochConstruction.actualRRVerticalSignedFactorTailIso C hregular hdim p hp
+              w.embedding (sheafTensor (ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimeNegative✝² C p) N) ⋯
+              true))
+          x))
+_private.FaltingsRRVerticalNegativeNormBoolApplication.0.ArithCoh.Faltings.RiemannRochConstruction.verticalNegativePacketNorm_boolReadback: [propext,
+ Quot.sound,
+ Classical.choice]

@@ -1,0 +1,76 @@
+{
+  "order": 49,
+  "status": "ACCEPTED_SOURCE",
+  "module": "RequestProject.SerreLambda.FiniteModelShiftedDualNaturality",
+  "source": "<temporary-check>/faltings-vertical-whole-endpoint01-uncompiled-20261023/source/RequestProject/SerreLambda/FiniteModelShiftedDualNaturality.lean",
+  "source_sha256": "8cee43c360edcd3fd5ea5f37f8681de4a8acc838870d63349871a999c07d293a",
+  "source_root": "<temporary-check>/faltings-vertical-whole-endpoint01-uncompiled-20261023/source",
+  "environment": "<temporary-check>/faltings-vertical-whole-endpoint01-uncompiled-20261023/environment.json",
+  "environment_sha256": "39da2fbe87f294c98e27cb55b7c0431979d7705f9991bfc8a55de7f55bd1d459",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/FiniteModelShiftedDualNaturality.olean",
+  "imports": [
+    {
+      "module": "RequestProject.SerreLambda.TwoTermGeometricHomotopy",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/TwoTermGeometricHomotopy.olean",
+      "sha256": "41d06104c838105c1bb29505a7b9342b78f41247dea55c91ce848f68f21510fe",
+      "binding": "BIND_FROM_SUCCESSFUL_EARLIER_JOB_RECEIPT_BEFORE_EXECUTION",
+      "pending_job_order": 48,
+      "binding_receipt": "<temporary-check>/faltings-whole-rr-source-assembly01-20261022/kernel-validation/library508_vertical_trace048/receipt.json",
+      "binding_receipt_sha256": "7dff4f062707135d445ab43ef47697d54e33f5c3750d8ff8222343f152fe922d",
+      "binding_source_sha256": "3d044dd2f8e6939753f147fd12538568108947e0d14bcf97a7b7005035adc53e"
+    },
+    {
+      "module": "RequestProject.SerreLambda.IntegralDualNaturality",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/IntegralDualNaturality.olean",
+      "sha256": "133fed84fba4bc87314bf792dfcd5e1cf76c9b4af8ad5fce451bdedc79acd7d6",
+      "bytes": 517016,
+      "binding": "CURRENT_ACCEPTED_SOURCE_RECEIPT",
+      "source": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/source/RequestProject/SerreLambda/IntegralDualNaturality.lean",
+      "source_sha256": "04b744dbfc9f5c477a71528542f9f2f44b8c229dbc5f132ecf920f4f9f10262d",
+      "receipt": "<temporary-check>/faltings-whole-rr-source-assembly01-20261022/kernel-validation/library226_integral_dual_naturality/receipt.json",
+      "receipt_sha256": "97e9876454c36dd8ab03b2e7f9f5c3b7f9f936ed8c5a3e48d446f7172ebf1ea1"
+    }
+  ],
+  "pending_direct_dependencies": [
+    "RequestProject.SerreLambda.TwoTermGeometricHomotopy"
+  ],
+  "all_direct_imports_accepted": false,
+  "execution_gate": "BIND_SUCCESSFUL_PREDECESSOR_OUTPUT_HASHES_THEN_CENTRAL_SOLE_COMPILER",
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualRRFixedVerticalWholeHead_quadratic_increment",
+  "reason": "Exact whole vertical quadratic endpoint dependency cut; actual original norm, same native restriction degree, two actual Cartier rows, original intersection. No conditional replacement endpoint.",
+  "original_source": {
+    "path": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/source/RequestProject/SerreLambda/FiniteModelShiftedDualNaturality.lean",
+    "sha256": "8cee43c360edcd3fd5ea5f37f8681de4a8acc838870d63349871a999c07d293a",
+    "bytes": 7923
+  },
+  "source_only_not_kernel_acceptance": true,
+  "required_audits": [],
+  "command": [
+    "<system-tools>/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M5000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=8",
+    "-DstderrAsMessages=false",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/FiniteModelShiftedDualNaturality.olean",
+    "RequestProject/SerreLambda/FiniteModelShiftedDualNaturality.lean"
+  ],
+  "started_utc": "2026-10-23T02:50:43.196876+00:00",
+  "exit_code": 0,
+  "elapsed_seconds": 6.756,
+  "finished_utc": "2026-10-23T02:50:49.952953+00:00",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/FiniteModelShiftedDualNaturality.olean",
+      "sha256": "a760d084546ef2dbab0863e377a3a6609dd5843e49c6173fb36a4f7b5c7e47a1",
+      "bytes": 461376
+    }
+  ]
+}

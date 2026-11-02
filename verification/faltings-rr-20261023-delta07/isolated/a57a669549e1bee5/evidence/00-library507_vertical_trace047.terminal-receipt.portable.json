@@ -1,0 +1,64 @@
+{
+  "order": 47,
+  "status": "ACCEPTED_SOURCE",
+  "module": "RequestProject.SerreLambda.S3BSerreTwoTermHomotopy",
+  "source": "<temporary-check>/faltings-vertical-whole-endpoint01-uncompiled-20261023/source/RequestProject/SerreLambda/S3BSerreTwoTermHomotopy.lean",
+  "source_sha256": "a57a669549e1bee539748441540595f7c96ee01b3dd57f2063cf2fa8624f6697",
+  "source_root": "<temporary-check>/faltings-vertical-whole-endpoint01-uncompiled-20261023/source",
+  "environment": "<temporary-check>/faltings-vertical-whole-endpoint01-uncompiled-20261023/environment.json",
+  "environment_sha256": "39da2fbe87f294c98e27cb55b7c0431979d7705f9991bfc8a55de7f55bd1d459",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/S3BSerreTwoTermHomotopy.olean",
+  "imports": [
+    {
+      "module": "RequestProject.SerreLambda.S3BSerreTwoTermComparison",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/S3BSerreTwoTermComparison.olean",
+      "sha256": "4405666f4463a1f4347add806f80d9b018db2cb1f27533628578096034a38b7a",
+      "bytes": 555000,
+      "binding": "CURRENT_ACCEPTED_SOURCE_RECEIPT",
+      "source": "<temporary-check>/faltings-s3b214-batched-owner-cut03-uncompiled-20261023/source/RequestProject/SerreLambda/S3BSerreTwoTermComparison.lean",
+      "source_sha256": "db91e4e8fe7f1a217ff252dd6e90216bc7329399166183c52e766b340769dd63",
+      "receipt": "<temporary-check>/faltings-whole-rr-source-assembly01-20261022/kernel-validation/library458_s3b214_owner_118/receipt.json",
+      "receipt_sha256": "201f2189494c03cd89f13e01601984ec9b7741fa4f32d877802c869ef1e3d34e"
+    }
+  ],
+  "pending_direct_dependencies": [],
+  "all_direct_imports_accepted": true,
+  "execution_gate": "CENTRAL_SOLE_COMPILER_ONLY",
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualRRFixedVerticalWholeHead_quadratic_increment",
+  "reason": "Exact whole vertical quadratic endpoint dependency cut; actual original norm, same native restriction degree, two actual Cartier rows, original intersection. No conditional replacement endpoint.",
+  "original_source": {
+    "path": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/source/RequestProject/SerreLambda/S3BSerreTwoTermHomotopy.lean",
+    "sha256": "a57a669549e1bee539748441540595f7c96ee01b3dd57f2063cf2fa8624f6697",
+    "bytes": 4396
+  },
+  "source_only_not_kernel_acceptance": true,
+  "required_audits": [],
+  "command": [
+    "<system-tools>/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M5000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=8",
+    "-DstderrAsMessages=false",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/S3BSerreTwoTermHomotopy.olean",
+    "RequestProject/SerreLambda/S3BSerreTwoTermHomotopy.lean"
+  ],
+  "started_utc": "2026-10-23T02:50:19.186833+00:00",
+  "exit_code": 0,
+  "elapsed_seconds": 19.191,
+  "finished_utc": "2026-10-23T02:50:38.378319+00:00",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/S3BSerreTwoTermHomotopy.olean",
+      "sha256": "a200e7fabd87944aaea56342d584ed867e81edb498fba4f83201f2ee31651263",
+      "bytes": 434800
+    }
+  ]
+}

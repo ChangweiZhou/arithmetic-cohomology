@@ -1,0 +1,78 @@
+BEGIN actualRRPrimeMeeting_firstStalkKernelPasteData
+STALK PASTE: exact60 transient application begins
+STALK PASTE: exact60 transient application elaborated
+STALK PASTE: exact data-only prefix returned, hash=3949711014
+actualRRPrimeMeeting_firstStalkKernelPasteData SYNCHRONOUS DECLARATION RETURNED
+@ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimeMeeting_firstStalkKernelPasteData : ∀ {K : Type}
+  [inst : Field K] [inst_1 : NumberField K] (C : ProjectiveFlatRelativeCurve K)
+  (p q : ArithCoh.Faltings.RiemannRochConstruction.actualRRPrime✝ C)
+  (z : ↥(ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimeMeeting✝ C p q)),
+  RingHom.ker
+        (CommRingCat.Hom.hom
+          (Scheme.Hom.stalkMap
+            (pullback.fst (ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimeImmersion✝ C p)
+              (ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimeImmersion✝¹ C q))
+            z)) =
+      Ideal.map
+        (CommRingCat.Hom.hom
+          (Scheme.Hom.stalkMap (ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimeImmersion✝² C p)
+            ((pullback.fst (ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimeImmersion✝³ C p)
+                (ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimeImmersion✝⁴ C q))
+              z)))
+        (⋯ ▸
+          RingHom.ker
+            (CommRingCat.Hom.hom
+              (Scheme.Hom.stalkMap (ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimeImmersion✝⁵ C q)
+                ((pullback.snd (ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimeImmersion✝⁶ C p)
+                    (ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimeImmersion✝⁷ C q))
+                  z)))) →
+    Ideal.map
+          (CommRingCat.Hom.hom
+            (Scheme.Hom.stalkMap (ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimeImmersion✝⁸ C p)
+              ((pullback.fst (ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimeImmersion✝⁹ C p)
+                  (ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimeImmersion✝¹⁰ C q))
+                z)))
+          (⋯ ▸
+            RingHom.ker
+              (CommRingCat.Hom.hom
+                (Scheme.Hom.stalkMap (ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimeImmersion✝¹¹ C q)
+                  ((pullback.snd (ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimeImmersion✝¹² C p)
+                      (ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimeImmersion✝¹³ C q))
+                    z)))) =
+        Ideal.map
+          (CommRingCat.Hom.hom
+            (Scheme.Hom.stalkMap (ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimeImmersion✝¹⁴ C p)
+              ((pullback.fst (ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimeImmersion✝¹⁵ C p)
+                  (ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimeImmersion✝¹⁶ C q))
+                z)))
+          (⋯ ▸
+            RingHom.ker
+              (CommRingCat.Hom.hom
+                (Scheme.Hom.stalkMap (ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimeImmersion✝¹⁷ C q)
+                  ((pullback.snd (ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimeImmersion✝¹⁸ C p)
+                      (ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimeImmersion✝¹⁹ C q))
+                    z)))) →
+      ArithCoh.Faltings.RiemannRochConstruction.actualRRMeetingSecondStalkIdeal✝ C p q z =
+          ⋯ ▸
+            RingHom.ker
+              (CommRingCat.Hom.hom
+                (Scheme.Hom.stalkMap (ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimeImmersion✝²⁰ C q)
+                  ((pullback.snd (ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimeImmersion✝²¹ C p)
+                      (ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimeImmersion✝²² C q))
+                    z))) →
+        RingHom.ker
+            (CommRingCat.Hom.hom
+              (Scheme.Hom.stalkMap
+                (pullback.fst (ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimeImmersion✝²³ C p)
+                  (ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimeImmersion✝²⁴ C q))
+                z)) =
+          Ideal.map
+            (CommRingCat.Hom.hom
+              (Scheme.Hom.stalkMap (ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimeImmersion✝²⁵ C p)
+                ((pullback.fst (ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimeImmersion✝²⁶ C p)
+                    (ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimeImmersion✝²⁷ C q))
+                  z)))
+            (ArithCoh.Faltings.RiemannRochConstruction.actualRRMeetingSecondStalkIdeal✝¹ C p q z)
+'ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimeMeeting_firstStalkKernelPasteData' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

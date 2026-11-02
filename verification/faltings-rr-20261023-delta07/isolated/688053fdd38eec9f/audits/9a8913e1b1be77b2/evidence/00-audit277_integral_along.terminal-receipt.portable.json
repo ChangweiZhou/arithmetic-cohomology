@@ -1,0 +1,70 @@
+{
+  "status": "ACCEPTED_SOURCE",
+  "role": "audit",
+  "source_role": "audit",
+  "module": "FaltingsIntegralAlongAudit",
+  "source": "<temporary-check>/faltings-whole-rr-source-assembly01-20261022/standalone-audits-20261023/FaltingsIntegralAlongAudit.lean",
+  "source_sha256": "9a8913e1b1be77b24d2d4022beebcd4c4fc45a76279d6c5a7140b80e8e3fe9a1",
+  "source_root": "<temporary-check>/faltings-whole-rr-source-assembly01-20261022/standalone-audits-20261023",
+  "environment": "<temporary-check>/faltings-vertical-module-audit-split01-uncompiled-20261023/environment.json",
+  "environment_sha256": "357acf89fe529e292f630858bfcdd86193f0c380c211f25b24db9e7c58b4cf10",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsIntegralAlongAudit.olean",
+  "imports": [
+    {
+      "module": "RequestProject.SerreLambda.IntegralModelComparisonAlong",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/IntegralModelComparisonAlong.olean",
+      "sha256": "14d11350a24ef54bebf3b0bbcc6d56a16d7be98cda2f5a30572be880ce82ecbe",
+      "binding_receipt": "<temporary-check>/faltings-whole-rr-source-assembly01-20261022/kernel-validation/library529_vertical_along_core/receipt.json",
+      "binding_receipt_sha256": "c52ef7df28b2536e697967833028a57a3e58a434741cc3f87868a345b5f7da42",
+      "binding_source_sha256": "688053fdd38eec9f611c4f023be53ae83b377432422b2518762cf65df7c162ff"
+    }
+  ],
+  "required_audits": [
+    "ArithCoh.SerreLambda.modelComparisonAlong_exists",
+    "ArithCoh.SerreLambda.modelComparisonAlong",
+    "ArithCoh.SerreLambda.modelComparisonAlong_homotopy",
+    "ArithCoh.SerreLambda.modelComparisonAlong_isQuasiIso",
+    "ArithCoh.SerreLambda.modelComparisonAlong_unique",
+    "ArithCoh.SerreLambda.modelComparisonAlong_comp",
+    "ArithCoh.SerreLambda.modelComparisonAlong_homotopic",
+    "ArithCoh.SerreLambda.modelComparisonAlong_id",
+    "ArithCoh.SerreLambda.modelDeterminantAlong",
+    "ArithCoh.SerreLambda.modelDeterminantAlong_unique",
+    "ArithCoh.SerreLambda.modelDeterminantAlong_comp",
+    "ArithCoh.SerreLambda.modelDeterminantAlong_homotopic",
+    "ArithCoh.SerreLambda.modelDeterminantAlong_id"
+  ],
+  "original_audit_source": "<temporary-check>/faltings-vertical-module-audit-split01-uncompiled-20261023/audit/051-RequestProject_SerreLambda_IntegralModelComparisonAlongAudit.lean",
+  "original_audit_source_sha256": "9a8913e1b1be77b24d2d4022beebcd4c4fc45a76279d6c5a7140b80e8e3fe9a1",
+  "primary_source": "<temporary-check>/faltings-vertical-module-audit-split01-uncompiled-20261023/source/RequestProject/SerreLambda/IntegralModelComparisonAlong.lean",
+  "primary_source_sha256": "688053fdd38eec9f611c4f023be53ae83b377432422b2518762cf65df7c162ff",
+  "scope": "Standalone full types and transitive axioms of exact Along declarations only; historical Covers continuation excluded.",
+  "command": [
+    "<system-tools>/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M5000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=8",
+    "-DstderrAsMessages=false",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsIntegralAlongAudit.olean",
+    "FaltingsIntegralAlongAudit.lean"
+  ],
+  "started_utc": "2026-10-23T03:04:36.865438+00:00",
+  "exit_code": 0,
+  "elapsed_seconds": 6.466,
+  "finished_utc": "2026-10-23T03:04:43.331723+00:00",
+  "log_sha256": "de542520edd3341e20db2dd7eb23ec23418a6f0c71ecb18a90ae05ef165675ad",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsIntegralAlongAudit.olean",
+      "sha256": "34a68ab87f79fc08d010c99d6a7f6038d016b1abb5cf7c2135575fdac2cea62b",
+      "bytes": 38968
+    }
+  ]
+}

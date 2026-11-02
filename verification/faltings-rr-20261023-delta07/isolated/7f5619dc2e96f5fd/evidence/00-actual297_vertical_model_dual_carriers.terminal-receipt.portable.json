@@ -1,0 +1,85 @@
+{
+  "order": 75,
+  "status": "ACCEPTED_SOURCE",
+  "module": "FaltingsRRVerticalModelDualIndices",
+  "source": "<temporary-check>/faltings-vertical-dual-index-carriers17-uncompiled-20261023/source/FaltingsRRVerticalModelDualIndices.lean",
+  "source_sha256": "7f5619dc2e96f5fd7ea9652a7d2a4a4f309f4cc30110977dc4063093bab4a537",
+  "source_root": "<temporary-check>/faltings-vertical-dual-index-carriers17-uncompiled-20261023/source",
+  "environment": "<temporary-check>/faltings-vertical-dual-index-carriers17-uncompiled-20261023/environment.json",
+  "environment_sha256": "f23797465fdbc759c5d427eb890e1f2c3c84b9e5be10a248e7fc1a144905b0c6",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRVerticalModelDualIndices.olean",
+  "imports": [
+    {
+      "module": "FaltingsRRActualFreeDualIndex",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRActualFreeDualIndex.olean",
+      "sha256": "630cf00e617bac416c4122d7f1eaf2df4e4fa443886dc21244975a65b2c72c20",
+      "binding": "CURRENT_ACCEPTED_SOURCE_RECEIPT",
+      "source": "<temporary-check>/faltings-vertical-free-dual-index-ext03-uncompiled-20261023/source/FaltingsRRActualFreeDualIndex.lean",
+      "source_sha256": "13a662ece830fe34ce21c02d3154e866c84efef08b06ae16dc0805117bd55fa2",
+      "receipt": "<temporary-check>/faltings-whole-rr-source-assembly01-20261022/kernel-validation/actual275_free_dual_index_ext/receipt.json",
+      "receipt_sha256": "c6af2029821a180bd3ae00fb4414d79a20b610b62c135b9510dda2aac6ce69bc"
+    },
+    {
+      "module": "FaltingsRRVerticalNativeCanonicalTraceHomotopy",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRVerticalNativeCanonicalTraceHomotopy.olean",
+      "sha256": "cd1716724a221da92e27e71010d9f04e53b1856ac629be83ea0b2e7738ff1ff9",
+      "binding": "CURRENT_ACCEPTED_SOURCE_RECEIPT",
+      "source": "<temporary-check>/faltings-vertical-native-trace-split13-uncompiled-20261023/source/FaltingsRRVerticalNativeCanonicalTraceHomotopy.lean",
+      "source_sha256": "b1dd08e75dd82701b4d4dccef400293a0913d55cd4085282667779d8bf7baf52",
+      "receipt": "<temporary-check>/faltings-whole-rr-source-assembly01-20261022/kernel-validation/actual288_vertical_trace_split03/receipt.json",
+      "receipt_sha256": "893ed438bff3cd7f99d564b51c3c4db2859a1ae0d0d4fb90fa29e923e87b5489"
+    }
+  ],
+  "pending_direct_dependencies": [],
+  "all_direct_imports_accepted": true,
+  "execution_gate": "CENTRAL_SOLE_COMPILER_ONLY",
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualRRFixedVerticalWholeHead_quadratic_increment",
+  "reason": "Exact294 unresolved ker target/group metavariables at first H0 square. Pin ring and all four actual carriers explicitly at both H0 applications. All equivalences, homotopy arguments, proofs and H1 theorem unchanged. No new lemma or hypothesis.",
+  "original_source": {
+    "path": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/source/FaltingsRRVerticalModelDualIndices.lean",
+    "sha256": "04dd93b6f9efcf06333db06f5f3fd1f2cf2710df72784c022e3cce4223994d39",
+    "bytes": 5283
+  },
+  "source_only_not_kernel_acceptance": true,
+  "required_audits": [
+    "actualTraceH0_index_eq_H1Free",
+    "actualTraceH1Free_index_eq_H0"
+  ],
+  "supersedes_uncompiled_source": "<temporary-check>/faltings-vertical-dual-index-trace-core16-uncompiled-20261023/source/FaltingsRRVerticalModelDualIndices.lean",
+  "supersedes_uncompiled_source_sha256": "99ade5666449ea082051ba6c8590ff3f91445177248acfa77660be83ea2e79a4",
+  "proof_only_variable_inclusions": {
+    "actualTraceH0_index_eq_H1Free": "ha hb H",
+    "actualTraceH1Free_index_eq_H0": "ha hb H"
+  },
+  "failure_receipt": "<temporary-check>/faltings-whole-rr-source-assembly01-20261022/kernel-validation/actual294_vertical_model_dual_indices/receipt.json",
+  "execution_import_binding_status": "ALL_DIRECT_ARTIFACT_HASHES_VERIFIED",
+  "preparation_metadata_role": "Frozen source-plan fields such as pending_direct_dependencies and source_only_not_kernel_acceptance describe preparation; terminal receipt status supplies actual outcome.",
+  "command": [
+    "<system-tools>/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M5000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=8",
+    "-DstderrAsMessages=false",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRVerticalModelDualIndices.olean",
+    "FaltingsRRVerticalModelDualIndices.lean"
+  ],
+  "started_utc": "2026-10-23T03:40:16.902977+00:00",
+  "exit_code": 0,
+  "elapsed_seconds": 35.915,
+  "finished_utc": "2026-10-23T03:40:52.818180+00:00",
+  "log_sha256": "a99030b2a104fb10af44c3ad2d20c94bc0851f9c4308b60e86a7feabfbcb1627",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRVerticalModelDualIndices.olean",
+      "sha256": "b236f60b196c0236c3a68c0f271f4b63bf46bd623c285d5be1ff8f97ffb18a31",
+      "bytes": 599872
+    }
+  ]
+}

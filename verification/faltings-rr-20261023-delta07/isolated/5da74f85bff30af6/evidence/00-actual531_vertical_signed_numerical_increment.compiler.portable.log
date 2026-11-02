@@ -1,0 +1,38 @@
+BEGIN FaltingsRRVerticalSignedStep.actualRRVerticalSignedPacket_increment
+ORIGINAL BOTH SIGN PACKET INCREMENT COMPLETE
+@ArithCoh.Faltings.RiemannRochConstruction.actualRRVerticalSignedPacket_increment : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ProjectiveFlatRelativeCurve K) [inst_2 : AlgebraicGeometry.IsIntegral C.X]
+  (hregular :
+    ∀ (y : ↥C.X),
+      ↑(Submodule.spanFinrank (IsLocalRing.maximalIdeal ↑(C.X.presheaf.stalk y))) =
+        ringKrullDim ↑(C.X.presheaf.stalk y))
+  (hdim : ∀ (y : ↥C.X), ringKrullDim ↑(C.X.presheaf.stalk y) ≤ 2)
+  (p : ArithCoh.Faltings.RiemannRochConstruction.actualRRPrime✝ C) (hp : (C.f ↑p).asIdeal ≠ ⊥) (N : C.X.Modules)
+  (hN : LocallyRankOne N) (ν : (w : InfinitePlace K) → pointLambda C w.embedding (complexLine C w.embedding N) → ℝ),
+  (∀ (w : InfinitePlace K) (c : ℂ) (x : pointLambda C w.embedding (complexLine C w.embedding N)),
+      ν w (c • x) = ‖c‖ * ν w x) →
+    (∀ (w : InfinitePlace K) (x : pointLambda C w.embedding (complexLine C w.embedding N)), x ≠ 0 → 0 < ν w x) →
+      ∀ (positive : Bool),
+        let F :=
+          if positive = true then ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimePositive✝ C hregular hdim p
+          else ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimeNegative✝ C p;
+        have hF := ⋯;
+        ArithCoh.Faltings.RiemannRochConstruction.originalPointNormHaarChi✝ C (sheafTensor F N) ⋯
+              (ArithCoh.Faltings.RiemannRochConstruction.actualRRVerticalSignedStepNorm C hregular hdim p hp N hN ν
+                positive) -
+            ArithCoh.Faltings.RiemannRochConstruction.originalPointNormHaarChi✝¹ C N hN ν =
+          ((if positive = true then 1 else -1) *
+                (↑(ArithCoh.Faltings.RiemannRochConstruction.actualRRNativeRestrictionDegree C p hp N hN) +
+                  ↑(originalVerticalComponent_anyLine_eulerDimension C p
+                      (ArithCoh.Faltings.RiemannRochConstruction.actualRRVerticalPlace✝ C p hp) ⋯
+                      (SheafOfModules.unit
+                        (originalVerticalComponentScheme C p
+                            (ArithCoh.Faltings.RiemannRochConstruction.actualRRVerticalPlace✝¹ C p hp) ⋯).ringCatSheaf)
+                      ⋯)) +
+              if positive = true then
+                ↑(ArithCoh.Faltings.RiemannRochConstruction.actualRRNativePrimeRestrictionDegree C p hp hregular hdim p)
+              else 0) *
+            Real.log ↑(Ideal.absNorm (ArithCoh.Faltings.RiemannRochConstruction.actualRRVerticalPlace✝² C p hp).asIdeal)
+ArithCoh.Faltings.RiemannRochConstruction.actualRRVerticalSignedPacket_increment: [propext,
+ Quot.sound,
+ Classical.choice]

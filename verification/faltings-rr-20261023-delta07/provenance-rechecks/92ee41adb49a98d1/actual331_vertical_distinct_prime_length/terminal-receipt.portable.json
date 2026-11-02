@@ -1,0 +1,62 @@
+{
+  "order": 103,
+  "status": "ACCEPTED_SOURCE",
+  "module": "FaltingsRRActualDistinctPrimeLengthApplication",
+  "source": "<temporary-check>/faltings-vertical-whole-endpoint01-uncompiled-20261023/source/FaltingsRRActualDistinctPrimeLengthApplication.lean",
+  "source_sha256": "92ee41adb49a98d17c907c4877f77b77dbb4bf693719a7ce7dca30ef3e7bf19f",
+  "source_root": "<temporary-check>/faltings-vertical-whole-endpoint01-uncompiled-20261023/source",
+  "environment": "<temporary-check>/faltings-vertical-whole-endpoint01-uncompiled-20261023/environment.json",
+  "environment_sha256": "39da2fbe87f294c98e27cb55b7c0431979d7705f9991bfc8a55de7f55bd1d459",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRActualDistinctPrimeLengthApplication.olean",
+  "imports": [
+    {
+      "module": "FaltingsRRActualDistinctPrimeReadback",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRActualDistinctPrimeReadback.olean",
+      "sha256": "1d3070a6b31c1619608163baeea463b5342cfb9995e048c665de5a4e445a65a8",
+      "bytes": 135056,
+      "binding": "EXISTING_DONOR_OR_LIBRARY_ARTIFACT_UNCHANGED"
+    }
+  ],
+  "pending_direct_dependencies": [],
+  "all_direct_imports_accepted": true,
+  "execution_gate": "CENTRAL_SOLE_COMPILER_ONLY",
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualRRFixedVerticalWholeHead_quadratic_increment",
+  "reason": "Exact whole vertical quadratic endpoint dependency cut; actual original norm, same native restriction degree, two actual Cartier rows, original intersection. No conditional replacement endpoint.",
+  "original_source": {
+    "path": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/source/FaltingsRRActualDistinctPrimeLengthApplication.lean",
+    "sha256": "92ee41adb49a98d17c907c4877f77b77dbb4bf693719a7ce7dca30ef3e7bf19f",
+    "bytes": 8352
+  },
+  "source_only_not_kernel_acceptance": true,
+  "required_audits": [],
+  "execution_import_binding_status": "ALL_DIRECT_ARTIFACT_HASHES_VERIFIED",
+  "preparation_metadata_role": "Frozen source-plan fields such as pending_direct_dependencies and source_only_not_kernel_acceptance describe preparation; terminal receipt status supplies actual outcome.",
+  "command": [
+    "<system-tools>/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M5000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=8",
+    "-DstderrAsMessages=false",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRActualDistinctPrimeLengthApplication.olean",
+    "FaltingsRRActualDistinctPrimeLengthApplication.lean"
+  ],
+  "started_utc": "2026-10-23T04:48:40.486943+00:00",
+  "exit_code": 0,
+  "elapsed_seconds": 13.643,
+  "finished_utc": "2026-10-23T04:48:54.130292+00:00",
+  "log_sha256": "ba9724b6cc25a9e536042af4ee1d6b6b45945f63346e2cd3a44fea465892a918",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRActualDistinctPrimeLengthApplication.olean",
+      "sha256": "334497436996b8406896fb0041e77ac10829bfb9d813b6b60e23e60e33d1a1b9",
+      "bytes": 206768
+    }
+  ]
+}

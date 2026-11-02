@@ -1,0 +1,90 @@
+{
+  "order": 52,
+  "status": "ACCEPTED_SOURCE",
+  "module": "RequestProject.SerreLambda.CommonCechSourceModelHomotopy",
+  "source": "<temporary-check>/faltings-integral-along-owner-split01-uncompiled-20261023/source/RequestProject/SerreLambda/CommonCechSourceModelHomotopy.lean",
+  "source_sha256": "9ff6c914ab327de8276081493ffcb4621d3670347800656b390f6623621220ff",
+  "source_root": "<temporary-check>/faltings-integral-along-owner-split01-uncompiled-20261023/source",
+  "environment": "<temporary-check>/faltings-integral-along-owner-split01-uncompiled-20261023/environment.json",
+  "environment_sha256": "dfd85ccf8227f6749188f1f16b1bba878e21032a3f551d00ee77c8247197520f",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/CommonCechSourceModelHomotopy.olean",
+  "imports": [
+    {
+      "module": "RequestProject.SerreLambda.CommonCechSourceMap",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/CommonCechSourceMap.olean",
+      "sha256": "1afabc81e9ef45a00ba95cd5b5d3c20e8f4f7b5b0eb875c94da98a1dd9f9ea79",
+      "binding": "CURRENT_ACCEPTED_SOURCE_RECEIPT",
+      "source": "<temporary-check>/faltings-vertical-whole-endpoint01-uncompiled-20261023/source/RequestProject/SerreLambda/CommonCechSourceMap.lean",
+      "source_sha256": "e03629c5a2a89b932645cc7b39860ae072ad694d8ff97fbc0d893be565e9e4bf",
+      "receipt": "<temporary-check>/faltings-whole-rr-source-assembly01-20261022/kernel-validation/library506_vertical_trace046/receipt.json",
+      "receipt_sha256": "c30942303768f7088ea600202fc897e70c922fc4db0df4403c254b9ae3873df8"
+    },
+    {
+      "module": "RequestProject.SerreLambda.FiniteModelShiftedDualNaturalityAlong",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/FiniteModelShiftedDualNaturalityAlong.olean",
+      "sha256": "2bb7963edf63c9218241a5454799b87fd424653ef744679b95c7c8f0ab74b583",
+      "binding": "CURRENT_ACCEPTED_SOURCE_RECEIPT",
+      "source": "<temporary-check>/faltings-vertical-whole-endpoint01-uncompiled-20261023/source/RequestProject/SerreLambda/FiniteModelShiftedDualNaturalityAlong.lean",
+      "source_sha256": "9070009431f3430883ebd762a0f4bd442aae9ac1fea84ffd04548f6303f97bc6",
+      "receipt": "<temporary-check>/faltings-whole-rr-source-assembly01-20261022/kernel-validation/library510_vertical_trace050/receipt.json",
+      "receipt_sha256": "47956fab04f8af49ac8360dcdc1f8c7c25210157518101441428be72a8f5679f"
+    },
+    {
+      "module": "RequestProject.SerreLambda.IntegralModelComparisonAlong",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/IntegralModelComparisonAlong.olean",
+      "sha256": "14d11350a24ef54bebf3b0bbcc6d56a16d7be98cda2f5a30572be880ce82ecbe",
+      "binding": "BIND_FROM_SUCCESSFUL_EARLIER_JOB_RECEIPT_BEFORE_EXECUTION",
+      "pending_job_order": 51,
+      "binding_receipt": "<temporary-check>/faltings-whole-rr-source-assembly01-20261022/kernel-validation/library529_vertical_along_core/receipt.json",
+      "binding_receipt_sha256": "c52ef7df28b2536e697967833028a57a3e58a434741cc3f87868a345b5f7da42",
+      "binding_source_sha256": "688053fdd38eec9f611c4f023be53ae83b377432422b2518762cf65df7c162ff"
+    }
+  ],
+  "pending_direct_dependencies": [
+    "RequestProject.SerreLambda.IntegralModelComparisonAlong"
+  ],
+  "all_direct_imports_accepted": false,
+  "execution_gate": "BIND_SUCCESSFUL_PREDECESSOR_OUTPUT_HASHES_THEN_CENTRAL_SOLE_COMPILER",
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualRRFixedVerticalWholeHead_quadratic_increment",
+  "reason": "Exact511 missing unused Covers owner: retain original Along bodies in single dedicated core, change actual consumer import only; uncompiled Covers continuation retained separately. No refinement proof or new geometric premise.",
+  "original_source": {
+    "path": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/source/RequestProject/SerreLambda/CommonCechSourceModelHomotopy.lean",
+    "sha256": "93f9e7639214af73f3ad71fb172439b6c5839d4085cc72e0c49279a55c03eb88",
+    "bytes": 4345
+  },
+  "source_only_not_kernel_acceptance": true,
+  "required_audits": [],
+  "supersedes_uncompiled_source": "<temporary-check>/faltings-vertical-whole-endpoint01-uncompiled-20261023/source/RequestProject/SerreLambda/CommonCechSourceModelHomotopy.lean",
+  "supersedes_uncompiled_source_sha256": "93f9e7639214af73f3ad71fb172439b6c5839d4085cc72e0c49279a55c03eb88",
+  "diagnostic_receipt": "<temporary-check>/faltings-whole-rr-source-assembly01-20261022/kernel-validation/library511_vertical_trace051/receipt.json",
+  "execution_import_binding_status": "ALL_DIRECT_ARTIFACT_HASHES_VERIFIED",
+  "preparation_metadata_role": "Frozen source-plan fields such as pending_direct_dependencies and source_only_not_kernel_acceptance describe preparation; terminal receipt status supplies actual outcome.",
+  "command": [
+    "<system-tools>/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M5000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=8",
+    "-DstderrAsMessages=false",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/CommonCechSourceModelHomotopy.olean",
+    "RequestProject/SerreLambda/CommonCechSourceModelHomotopy.lean"
+  ],
+  "started_utc": "2026-10-23T03:05:01.962784+00:00",
+  "exit_code": 0,
+  "elapsed_seconds": 16.642,
+  "finished_utc": "2026-10-23T03:05:18.604734+00:00",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/CommonCechSourceModelHomotopy.olean",
+      "sha256": "91401642cda5e8c34c6f13b70a12d12979901d3a016d87cc69ebed9f6e85499d",
+      "bytes": 255816
+    }
+  ]
+}

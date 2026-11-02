@@ -1,0 +1,11 @@
+ABSTRACT EXISTING THREE-FACTOR EVALUATION RETURNED
+@ArithCoh.Faltings.RiemannRochConstruction.verticalPowerNormEvaluation_threeFactors : ∀ {X : Scheme}
+  [inst : HasExt (Sheaf (Opens.grothendieckTopology ↥X) AddCommGrpCat)] (φ : ℂ →+* ↑Γ(X, ⊤)) {L M N Q : X.Modules}
+  (e : L ≅ Q) (f : L ≅ M) (g : M ≅ N) (k : N ≅ Q) [FiniteDimensional ℂ (HR φ L 0)] [FiniteDimensional ℂ (HR φ L 1)]
+  [FiniteDimensional ℂ (HR φ M 0)] [FiniteDimensional ℂ (HR φ M 1)],
+  e = f ≪≫ g ≪≫ k →
+    ∀ (ν : cohomologyLine φ Q → ℝ) (t : cohomologyLine φ L),
+      ν ((determinantEquiv φ k) ((determinantEquiv φ g) ((determinantEquiv φ f) t))) = ν ((determinantEquiv φ e) t)
+ArithCoh.Faltings.RiemannRochConstruction.verticalPowerNormEvaluation_threeFactors: [propext,
+ Quot.sound,
+ Classical.choice]

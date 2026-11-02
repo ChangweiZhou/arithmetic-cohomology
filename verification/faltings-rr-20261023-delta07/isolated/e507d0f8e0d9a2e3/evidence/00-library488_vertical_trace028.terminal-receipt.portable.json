@@ -1,0 +1,74 @@
+{
+  "order": 28,
+  "status": "ACCEPTED_SOURCE",
+  "module": "RequestProject.SerreLambda.FramedExtSourceNaturality",
+  "source": "<temporary-check>/faltings-vertical-whole-endpoint01-uncompiled-20261023/source/RequestProject/SerreLambda/FramedExtSourceNaturality.lean",
+  "source_sha256": "e507d0f8e0d9a2e3ac19e37c5db24830519711d09a40281374e9bf3c267b916f",
+  "source_root": "<temporary-check>/faltings-vertical-whole-endpoint01-uncompiled-20261023/source",
+  "environment": "<temporary-check>/faltings-vertical-whole-endpoint01-uncompiled-20261023/environment.json",
+  "environment_sha256": "39da2fbe87f294c98e27cb55b7c0431979d7705f9991bfc8a55de7f55bd1d459",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/FramedExtSourceNaturality.olean",
+  "imports": [
+    {
+      "module": "RequestProject.SerreLambda.FramedEquationExtCoordinates",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/FramedEquationExtCoordinates.olean",
+      "sha256": "8abc8df9d35567e9a97094a09141d8bf60ea517fd4e2251070f7f8898b193a18",
+      "bytes": 115064,
+      "binding": "CURRENT_ACCEPTED_SOURCE_RECEIPT",
+      "source": "<temporary-check>/faltings-s3b214-batched-owner-cut03-uncompiled-20261023/source/RequestProject/SerreLambda/FramedEquationExtCoordinates.lean",
+      "source_sha256": "6f91e7e7a5ce7bd46e02dd33f97d90ffcb7472846123e3344f2698012771f4f1",
+      "receipt": "<temporary-check>/faltings-whole-rr-source-assembly01-20261022/kernel-validation/library416_s3b214_owner_076/receipt.json",
+      "receipt_sha256": "3bef180980503a5227b99ad25869f45fc23981cf253b14c675580ea2cd6478ea"
+    }
+  ],
+  "pending_direct_dependencies": [],
+  "all_direct_imports_accepted": true,
+  "execution_gate": "CENTRAL_SOLE_COMPILER_ONLY",
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualRRFixedVerticalWholeHead_quadratic_increment",
+  "reason": "Exact whole vertical quadratic endpoint dependency cut; actual original norm, same native restriction degree, two actual Cartier rows, original intersection. No conditional replacement endpoint.",
+  "original_source": {
+    "path": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/source/RequestProject/SerreLambda/FramedExtSourceNaturality.lean",
+    "sha256": "e507d0f8e0d9a2e3ac19e37c5db24830519711d09a40281374e9bf3c267b916f",
+    "bytes": 3478
+  },
+  "source_only_not_kernel_acceptance": true,
+  "required_audits": [],
+  "command": [
+    "<system-tools>/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M5000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=8",
+    "-DstderrAsMessages=false",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/FramedExtSourceNaturality.olean",
+    "RequestProject/SerreLambda/FramedExtSourceNaturality.lean"
+  ],
+  "started_utc": "2026-10-23T02:45:30.692018+00:00",
+  "exit_code": 0,
+  "elapsed_seconds": 2.934,
+  "finished_utc": "2026-10-23T02:45:33.626201+00:00",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/FramedExtSourceNaturality.olean.private",
+      "sha256": "a6f5d0218468898e022d7488bb6959022ff97d14b657a9428bfb308f354d957b",
+      "bytes": 102016
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/FramedExtSourceNaturality.olean.server",
+      "sha256": "cb1e4bb0294d1510f5cebc840e6e1d6bbe4e4be68abf9ac3826815592c9378ec",
+      "bytes": 4848
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/FramedExtSourceNaturality.olean",
+      "sha256": "d57f8684ef273576b9b6ff58b0fea819df80110d3a5cb3a081d327dfd2c1b125",
+      "bytes": 115976
+    }
+  ]
+}

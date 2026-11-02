@@ -1,0 +1,9 @@
+EXPLICIT ABSTRACT COERCION HAS-EXT READBACK RETURNED
+ArithCoh.Faltings.RiemannRochConstruction.verticalPowerZeroCoercion_hasExt_readback : ∀ (X : Scheme)
+  (hMap₁ hMap₂ h₁ h₂ : HasExt (Sheaf (Opens.grothendieckTopology ↥X) AddCommGrpCat)) (φ : ℂ →+* ↑Γ(X, ⊤))
+  (M N : X.Modules) (e : M ≅ N) (ν : cohomologyLine φ N → ℝ) (t : cohomologyLine φ M),
+  ν ((determinantEquiv φ e) t) = ν ((determinantEquiv φ e) t)
+ArithCoh.Faltings.RiemannRochConstruction.verticalPowerZeroCoercion_hasExt_readback: [propext,
+ Quot.sound,
+ Classical.choice]
+All eight abstract coercion instance indices contain their intended local HasExt witness

@@ -1,0 +1,160 @@
+{
+  "schema": "faltings-exact-compiled-original-and-comment-successor-v2",
+  "module": "FaltingsRRVerticalSignedStepCore",
+  "source_role": "primary",
+  "primary_source_path": "verification/faltings-rr-20261023-delta07/isolated/b8b34ad9fd9244b6/FaltingsRRVerticalSignedStepCore.lean",
+  "primary_source_sha256": "899fb301064a07fcbf7fc119f4c3aba2ce51b28e9e2a585887a18e61c4af6334",
+  "compiled_original_source_sha256": "b8b34ad9fd9244b66fe5522ec88f096fa4b35109528ada2e4b223b3d03292b9b",
+  "source_bytes": 8449,
+  "compiled_original_source_bytes": 8475,
+  "source_bytes_unchanged": false,
+  "published_source_was_itself_compiled": false,
+  "published_source_compilation_status": "COMMENT_ONLY_SUCCESSOR_NOT_RECOMPILED",
+  "acceptance_scope": "selected_checked_owner_at_cutoff_individual_build_only; explicitly scoped completed source/prefix only",
+  "work_kind": "checked_faltings_application_or_explicit_proved_prefix",
+  "compiled_original_baseline_source_exactly_identical": false,
+  "scope_reason": "Norm/native-cardinality prefix. Explicit existing determinant LinearEquiv.map_smul avoids generic class search; nonzero proof binder renamed to avoid local hx notation. No added positivity premise on homogeneity theorem.",
+  "source_token_scan": "No active sorry, admit, sorryAx or custom axiom declaration outside comments/literals. Every included accepted log is free of sorryAx, compiler errors and error-recovery markers.",
+  "validation_scope": "Complete exact original file compiled individually with Lean 4.28.0 in its recorded import graph. This packet is a set of versioned checked snapshots, not a single jointly rebuilt library or final RR theorem.",
+  "checks": [
+    {
+      "evidence_role": "terminal_whole_file_execution",
+      "receipt_role": "primary",
+      "receipt_id": "actual469_vertical_signed_norm_core",
+      "receipt_status": "ACCEPTED_SOURCE",
+      "exit_code": 0,
+      "started_utc": "2026-10-23T09:16:35.700638+00:00",
+      "finished_utc": "2026-10-23T09:18:21.585846+00:00",
+      "elapsed_seconds": 105.885,
+      "verified_source_path": "verification/faltings-rr-20261023-delta07/isolated/b8b34ad9fd9244b6/FaltingsRRVerticalSignedStepCore.lean",
+      "verified_source_sha256": "b8b34ad9fd9244b66fe5522ec88f096fa4b35109528ada2e4b223b3d03292b9b",
+      "verified_source_path_relation": "Published path is a comment-only successor. Reversing the adjacent diff reconstructs the verified compiled-original hash; changed published bytes were not compiled.",
+      "published_source_sha256": "899fb301064a07fcbf7fc119f4c3aba2ce51b28e9e2a585887a18e61c4af6334",
+      "compiled_original_matches_receipt": true,
+      "published_bytes_match_receipt": false,
+      "receipt_path": "verification/faltings-rr-20261023-delta07/isolated/b8b34ad9fd9244b6/evidence/00-actual469_vertical_signed_norm_core.terminal-receipt.portable.json",
+      "raw_receipt_sha256": "d2151ca91a8ff8c0b90427b1dea5afa8e6d2db3323a90301f5062caa9d8a9ece",
+      "portable_receipt_sha256": "8f8687c813a2526b2331d7b33bc5de630e9067a74e1f4aaed55ebfb4aef2e3aa",
+      "compiler_log_path": "verification/faltings-rr-20261023-delta07/isolated/b8b34ad9fd9244b6/evidence/00-actual469_vertical_signed_norm_core.compiler.portable.log",
+      "raw_compiler_log_sha256": "0c5e98e627dc2ca51e02340247f6b7f30cffee9b1641a8edc292defed24c0e32",
+      "portable_compiler_log_sha256": "0c5e98e627dc2ca51e02340247f6b7f30cffee9b1641a8edc292defed24c0e32",
+      "portability_transform": "Only internal path prefixes are replaced by descriptive source/workspace identifiers in public evidence. Raw evidence is retained locally with the original hashes.",
+      "recorded_outputs_not_uploaded": [
+        {
+          "sha256": "6b3b8f0592e2bb614642d2c684c288de647793a824d7f0a362508ffd3eb02d34",
+          "bytes": 1198928
+        }
+      ],
+      "recorded_import_bindings": [
+        {
+          "module": "FaltingsRRVerticalHeadCoherence",
+          "artifact_sha256": "c1b8614920bf444baaef86c5533d3aec4c8ee68733e365c47df40f7243630b21",
+          "source_sha256": "7e6df2d87ad7fda43ff2b43d111d5636d256124fe80582622e64c3ba0924f32b",
+          "receipt_id": "actual462_vertical_cancellation_coherence",
+          "binding": "CURRENT_ACCEPTED_EXACT_RECEIPT"
+        },
+        {
+          "module": "FaltingsRRVerticalNativeDegreeWord",
+          "artifact_sha256": "6f965142c5ce088b20f5d4cd64825ef15991f8f5a16b8ef7f8412112479196f7",
+          "source_sha256": "b0516ec178ecf98ec626dfea93375592e92a24e77a42a5f0ba406b39d459c98b",
+          "receipt_id": "actual140_vertical_native_word_explicit",
+          "binding": "CURRENT_ACCEPTED_EXACT_RECEIPT"
+        },
+        {
+          "module": "FaltingsRRVerticalCanonicalPresentationDegree",
+          "artifact_sha256": "7796204fc8e6bec16003928822a00ada02feaf9bd86ffbad8ad4efeb44fbe4d1",
+          "source_sha256": "a3518a732db9483967378f888b2fc5219473c0c5b8ec3c03e75337d2023ca73e",
+          "receipt_id": "actual320_vertical_canonical_presentation_degree",
+          "binding": "CURRENT_ACCEPTED_EXACT_RECEIPT"
+        }
+      ],
+      "named_axiom_results": [
+        {
+          "declaration": "ArithCoh.Faltings.RiemannRochConstruction.actualRRVerticalSignedStepNorm",
+          "axioms": [
+            "propext",
+            "Quot.sound",
+            "Classical.choice"
+          ],
+          "exact_output": "ArithCoh.Faltings.RiemannRochConstruction.actualRRVerticalSignedStepNorm: [propext, Quot.sound, Classical.choice]",
+          "output_format": "Lean.collectAxioms named output; guard permits standard axioms only."
+        },
+        {
+          "declaration": "ArithCoh.Faltings.RiemannRochConstruction.actualRRVerticalSignedStepNorm_hom",
+          "axioms": [
+            "propext",
+            "Quot.sound",
+            "Classical.choice"
+          ],
+          "exact_output": "ArithCoh.Faltings.RiemannRochConstruction.actualRRVerticalSignedStepNorm_hom: [propext, Quot.sound, Classical.choice]",
+          "output_format": "Lean.collectAxioms named output; guard permits standard axioms only."
+        },
+        {
+          "declaration": "ArithCoh.Faltings.RiemannRochConstruction.actualRRVerticalSignedStepNorm_pos",
+          "axioms": [
+            "propext",
+            "Quot.sound",
+            "Classical.choice"
+          ],
+          "exact_output": "ArithCoh.Faltings.RiemannRochConstruction.actualRRVerticalSignedStepNorm_pos: [propext, Quot.sound, Classical.choice]",
+          "output_format": "Lean.collectAxioms named output; guard permits standard axioms only."
+        },
+        {
+          "declaration": "_private.FaltingsRRVerticalSignedStepCore.0.ArithCoh.Faltings.RiemannRochConstruction.verticalNativePacket_increment",
+          "axioms": [
+            "propext",
+            "Quot.sound",
+            "Classical.choice"
+          ],
+          "exact_output": "_private.FaltingsRRVerticalSignedStepCore.0.ArithCoh.Faltings.RiemannRochConstruction.verticalNativePacket_increment: [propext,\n Quot.sound,\n Classical.choice]",
+          "output_format": "Lean.collectAxioms named output; guard permits standard axioms only."
+        }
+      ],
+      "receipt_plan_rule": "Any PREPARED_NOT_RUN, pending dependency, source-only or execution-gate fields copied from job plans inside this actual terminal receipt are historical input metadata. Only this receipt terminal status, exit code, exact source/log hashes and completed output records establish acceptance."
+    }
+  ],
+  "named_audit_path": "verification/faltings-rr-20261023-delta07/isolated/b8b34ad9fd9244b6/NAMED_AXIOM_AUDIT.json",
+  "named_audit_sha256": "4d4508c9f7abd2414380187f292000271233455da9fa457034eeb7de92b530b4",
+  "named_audit_scope": "Only the printed named declarations are audited. Whole-file exit zero and a no-placeholder source scan are not a blanket named/transitive axiom audit. Absence is disclosed, not converted into an audit claim.",
+  "separate_audit_relation": null,
+  "separate_named_audit_sources": [],
+  "comment_only_cleanup": {
+    "source_path": "verification/faltings-rr-20261023-delta07/isolated/b8b34ad9fd9244b6/FaltingsRRVerticalSignedStepCore.lean",
+    "compiled_original_source_sha256": "b8b34ad9fd9244b66fe5522ec88f096fa4b35109528ada2e4b223b3d03292b9b",
+    "published_source_sha256": "899fb301064a07fcbf7fc119f4c3aba2ce51b28e9e2a585887a18e61c4af6334",
+    "comment_status_cleanup_applied": true,
+    "published_source_was_itself_compiled": false,
+    "compiled_original_preserved_locally": true,
+    "exact_original_reconstructible_by_reversing_diff": true,
+    "comment_only_diff_path": "verification/faltings-rr-20261023-delta07/isolated/b8b34ad9fd9244b6/COMMENT_ONLY_STATUS_REMOVAL.diff",
+    "comment_only_diff_sha256": "f96eb7597e75cb253a2ab470b4de7bed41bd4feff599e815e2e515d178deb180",
+    "obsolete_status_passages_removed": 1,
+    "proof_tokens_changed": false,
+    "mathematical_scope_comments_preserved": true,
+    "lexical_lean_token_equivalence": {
+      "verified": true,
+      "noncomment_segments_byte_identical": true,
+      "literal_tokens_byte_identical": true,
+      "compiled_original_code_stream_sha256": "9a5af0b1e8c1a5a6ad9c154773ced9cbce319a2a29d5438d05269f5ca2d91ed6",
+      "published_code_stream_sha256": "9a5af0b1e8c1a5a6ad9c154773ced9cbce319a2a29d5438d05269f5ca2d91ed6",
+      "method": "Reused Lean-aware nested block/line comment scanner with strings, raw strings, character literals and quoted identifiers protected. Full non-comment segments and comment-replaced code byte stream are identical. Lexical evidence only, not a compiler run."
+    },
+    "comment_changes": [
+      {
+        "original_line": 5,
+        "before_comment_sha256": "66ed14d57f96c7f7cbb8138800e8e9aea5e689925920d5db8fef7546642573a8",
+        "after_comment_sha256": "900ab7a4d7ed42c8bee3a6733ba761ec6b5fdd7085f77bf825adc929d2fec06a",
+        "before_comment": "/-! SOURCE ONLY / UNCOMPILED. The original vertical Haar application is\nparametrized by one already constructed suffix packet, so that the exact\nfinite06 signed-power recursion can consume it. The endpoint does not take\nan independently supplied norm family, recurrence, or canonical degree. -/",
+        "after_comment": "/-! The original vertical Haar application is\nparametrized by one already constructed suffix packet, so that the exact\nfinite06 signed-power recursion can consume it. The endpoint does not take\nan independently supplied norm family, recurrence, or canonical degree. -/"
+      }
+    ]
+  },
+  "no_new_compiler_run_performed": true,
+  "not_claimed": [
+    "whole final RR theorem",
+    "complete horizontal geometric increment",
+    "complete vertical geometric increment",
+    "one joint build of all historical snapshots",
+    "every checked dependency is new mathematics"
+  ]
+}

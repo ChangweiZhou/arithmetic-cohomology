@@ -1,0 +1,40 @@
+BEGIN verticalNativePositiveComplexIso_row_frame
+UNIT ROW: both original naturality equalities bound
+UNIT ROW: original tensor comparison pasted
+UNIT ARROW: row frame declaration boundary reached
+BEGIN verticalNativePositiveComplexIso_row
+BODY COMPLETE verticalNativePositiveComplexIso_row
+AUDIT COMPLETE FaltingsRRVerticalNativeUnitArrow
+FaltingsRRVerticalNativeUnitArrow.lean:106:2: warning: 'run_tac
+  do
+    let err ← IO.getStderr
+    err.putStrLn "UNIT ROW: both original naturality equalities bound"
+    err.flush' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+FaltingsRRVerticalNativeUnitArrow.lean:139:2: warning: 'run_tac
+  do
+    let err ← IO.getStderr
+    err.putStrLn "UNIT ROW: original tensor comparison pasted"
+    err.flush' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+@ArithCoh.Faltings.RiemannRochConstruction.verticalNativePositiveComplexIso_row : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ProjectiveFlatRelativeCurve K) [inst_2 : AlgebraicGeometry.IsIntegral C.X]
+  (hregular :
+    ∀ (y : ↥C.X),
+      ↑(Submodule.spanFinrank (IsLocalRing.maximalIdeal ↑(C.X.presheaf.stalk y))) =
+        ringKrullDim ↑(C.X.presheaf.stalk y))
+  (hdim : ∀ (y : ↥C.X), ringKrullDim ↑(C.X.presheaf.stalk y) ≤ 2)
+  (p : ArithCoh.Faltings.RiemannRochConstruction.actualRRPrime✝ C) (hp : (C.f ↑p).asIdeal ≠ ⊥) (N : C.X.Modules)
+  (hN : LocallyRankOne N) (σ : K →+* ℂ),
+  (Scheme.Modules.pullback (complexFibreι C σ)).map
+        (ArithCoh.Faltings.RiemannRochConstruction.directVerticalOriginalRow C hregular hdim p
+            (ArithCoh.Faltings.RiemannRochConstruction.actualRRVerticalPlace✝ C p hp) ⋯ N hN).f ≫
+      (ArithCoh.Faltings.RiemannRochConstruction.verticalNativePositiveComplexIso C hregular hdim p hp N hN σ).hom =
+    𝟙 ((Scheme.Modules.pullback (complexFibreι C σ)).obj N)
+ArithCoh.Faltings.RiemannRochConstruction.verticalNativePositiveUnit_generator: [propext, Quot.sound, Classical.choice]
+ArithCoh.Faltings.RiemannRochConstruction.verticalNativePositiveComplexIso_row_frame: [propext,
+ Quot.sound,
+ Classical.choice]
+ArithCoh.Faltings.RiemannRochConstruction.verticalNativePositiveComplexIso_row: [propext, Quot.sound, Classical.choice]

@@ -1,0 +1,44 @@
+BEGIN actualRRPrimeMeeting_secondIdeal_witnessData
+actualRRPrimeMeeting_secondIdeal_witnessData SYNCHRONOUS DECLARATION RETURNED
+@ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimeMeeting_secondIdeal_witnessData : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ProjectiveFlatRelativeCurve K)
+  (p q : ArithCoh.Faltings.RiemannRochConstruction.actualRRPrime✝ C)
+  (z :
+    ↥(pullback (ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimeImmersion✝ C p)
+        (ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimeImmersion✝¹ C q)))
+  (zq : ↥(ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimeClosure✝ C q))
+  (e₀ :
+    (ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimeImmersion✝² C q) zq =
+      (ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimeImmersion✝³ C p)
+        ((pullback.fst (ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimeImmersion✝⁴ C p)
+            (ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimeImmersion✝⁵ C q))
+          z))
+  (e₁ :
+    (ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimeImmersion✝⁶ C q) zq =
+      (ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimeImmersion✝⁷ C p)
+        ((have this :=
+            pullback.fst (ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimeImmersion✝⁸ C p)
+              (ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimeImmersion✝⁹ C q);
+          this)
+          z))
+  (J :
+    Ideal
+      ↑(C.X.presheaf.stalk
+          ((ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimeImmersion✝¹⁰ C p)
+            ((pullback.fst (ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimeImmersion✝¹¹ C p)
+                (ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimeImmersion✝¹² C q))
+              z)))),
+  J =
+      e₀ ▸
+        RingHom.ker
+          (CommRingCat.Hom.hom
+            (Scheme.Hom.stalkMap (ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimeImmersion✝¹³ C q) zq)) →
+    (have this := J;
+      this) =
+      e₁ ▸
+        RingHom.ker
+          (CommRingCat.Hom.hom
+            (Scheme.Hom.stalkMap (ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimeImmersion✝¹⁴ C q) zq))
+'ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimeMeeting_secondIdeal_witnessData' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

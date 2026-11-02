@@ -1,0 +1,89 @@
+{
+  "order": 72,
+  "status": "ACCEPTED_SOURCE",
+  "module": "RequestProject.SerreLambda.ArithmeticSerreGeometricTraceNaturality",
+  "source": "<temporary-check>/faltings-vertical-whole-endpoint01-uncompiled-20261023/source/RequestProject/SerreLambda/ArithmeticSerreGeometricTraceNaturality.lean",
+  "source_sha256": "d490be10081328db4f6c3081a03d7e8fed48720738ba3a2c0cb9a0ba7f2b7bd9",
+  "source_root": "<temporary-check>/faltings-vertical-whole-endpoint01-uncompiled-20261023/source",
+  "environment": "<temporary-check>/faltings-vertical-whole-endpoint01-uncompiled-20261023/environment.json",
+  "environment_sha256": "39da2fbe87f294c98e27cb55b7c0431979d7705f9991bfc8a55de7f55bd1d459",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/ArithmeticSerreGeometricTraceNaturality.olean",
+  "imports": [
+    {
+      "module": "RequestProject.SerreLambda.CommonTwistSerreLiftNaturality",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/CommonTwistSerreLiftNaturality.olean",
+      "sha256": "27510dbf22652569a77291be31d7d5c988822b49345d922dc45e2e72ec26ec3e",
+      "binding": "BIND_FROM_SUCCESSFUL_EARLIER_JOB_RECEIPT_BEFORE_EXECUTION",
+      "pending_job_order": 58,
+      "binding_receipt": "<temporary-check>/faltings-whole-rr-source-assembly01-20261022/kernel-validation/library533_vertical_trace058/receipt.json",
+      "binding_receipt_sha256": "b03d6576411ad6a5908458c74e5e61fa7b6ad14f5e21cbe8aff7191a4bf1631c",
+      "binding_source_sha256": "f09ac037461afcc04d656ed82801df5f2aec5f5c7dc2149e45d40ebf2ac8a9a2"
+    },
+    {
+      "module": "RequestProject.SerreLambda.CommonTwistFiniteTraceNaturality",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/CommonTwistFiniteTraceNaturality.olean",
+      "sha256": "3f471891767841765127b39be04c1b3b34a0d548440e1c2856431b70b7897110",
+      "binding": "BIND_FROM_SUCCESSFUL_EARLIER_JOB_RECEIPT_BEFORE_EXECUTION",
+      "pending_job_order": 70,
+      "binding_receipt": "<temporary-check>/faltings-whole-rr-source-assembly01-20261022/kernel-validation/library535_vertical_trace070/receipt.json",
+      "binding_receipt_sha256": "d57cdf697f9e86b411dba2858912667fe7f0fa6e6509b07f6c41fa810d04ebb4",
+      "binding_source_sha256": "d5b10c098a25f747929e689f456a808e50417ad286a1c49b692b4829b5b961b5"
+    },
+    {
+      "module": "RequestProject.SerreLambda.GeometricTraceNaturalityAssembly",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/GeometricTraceNaturalityAssembly.olean",
+      "sha256": "1df8c135ba4f0dd3b20b2873836c288a2a65c22dfc5174b9c9a3b919f25917af",
+      "binding": "BIND_FROM_SUCCESSFUL_EARLIER_JOB_RECEIPT_BEFORE_EXECUTION",
+      "pending_job_order": 71,
+      "binding_receipt": "<temporary-check>/faltings-whole-rr-source-assembly01-20261022/kernel-validation/library525_vertical_trace071/receipt.json",
+      "binding_receipt_sha256": "a35998559a13226bef220ac3dacd9a7898867c611fc436c42574bcd49f3bb599",
+      "binding_source_sha256": "e97b39e6e6674b35e4aab8215f7ed019aa615c9320a9670647acda72e022b12f"
+    }
+  ],
+  "pending_direct_dependencies": [
+    "RequestProject.SerreLambda.CommonTwistSerreLiftNaturality",
+    "RequestProject.SerreLambda.CommonTwistFiniteTraceNaturality",
+    "RequestProject.SerreLambda.GeometricTraceNaturalityAssembly"
+  ],
+  "all_direct_imports_accepted": false,
+  "execution_gate": "BIND_SUCCESSFUL_PREDECESSOR_OUTPUT_HASHES_THEN_CENTRAL_SOLE_COMPILER",
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualRRFixedVerticalWholeHead_quadratic_increment",
+  "reason": "Exact whole vertical quadratic endpoint dependency cut; actual original norm, same native restriction degree, two actual Cartier rows, original intersection. No conditional replacement endpoint.",
+  "original_source": {
+    "path": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/source/RequestProject/SerreLambda/ArithmeticSerreGeometricTraceNaturality.lean",
+    "sha256": "d490be10081328db4f6c3081a03d7e8fed48720738ba3a2c0cb9a0ba7f2b7bd9",
+    "bytes": 8771
+  },
+  "source_only_not_kernel_acceptance": true,
+  "required_audits": [],
+  "execution_import_binding_status": "ALL_DIRECT_ARTIFACT_HASHES_VERIFIED",
+  "preparation_metadata_role": "Frozen source-plan fields such as pending_direct_dependencies and source_only_not_kernel_acceptance describe preparation; terminal receipt status supplies actual outcome.",
+  "command": [
+    "<system-tools>/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M5000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=8",
+    "-DstderrAsMessages=false",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/ArithmeticSerreGeometricTraceNaturality.olean",
+    "RequestProject/SerreLambda/ArithmeticSerreGeometricTraceNaturality.lean"
+  ],
+  "started_utc": "2026-10-23T03:06:55.080852+00:00",
+  "exit_code": 0,
+  "elapsed_seconds": 83.643,
+  "finished_utc": "2026-10-23T03:08:18.724138+00:00",
+  "log_sha256": "046342a0dbdbf484d3ffe003a741fa48714b97a646189c16681bea26b791c1bc",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/ArithmeticSerreGeometricTraceNaturality.olean",
+      "sha256": "3c76a56f3120b5fb7e50db59a47b6d7b338959eec1541dd7a970ede9f06551fa",
+      "bytes": 663544
+    }
+  ]
+}

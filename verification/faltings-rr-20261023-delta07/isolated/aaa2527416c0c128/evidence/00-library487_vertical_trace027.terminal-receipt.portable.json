@@ -1,0 +1,93 @@
+{
+  "order": 27,
+  "status": "ACCEPTED_SOURCE",
+  "module": "RequestProject.SerreLambda.ArithmeticSerreTargetCoordinates",
+  "source": "<temporary-check>/faltings-vertical-whole-endpoint01-uncompiled-20261023/source/RequestProject/SerreLambda/ArithmeticSerreTargetCoordinates.lean",
+  "source_sha256": "aaa2527416c0c1287e5eb49b565e32b3b0e09d9894d4b5a5170acc15b1845284",
+  "source_root": "<temporary-check>/faltings-vertical-whole-endpoint01-uncompiled-20261023/source",
+  "environment": "<temporary-check>/faltings-vertical-whole-endpoint01-uncompiled-20261023/environment.json",
+  "environment_sha256": "39da2fbe87f294c98e27cb55b7c0431979d7705f9991bfc8a55de7f55bd1d459",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/ArithmeticSerreTargetCoordinates.olean",
+  "imports": [
+    {
+      "module": "RequestProject.SerreLambda.ArithmeticSerreTargetNaturality",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/ArithmeticSerreTargetNaturality.olean",
+      "sha256": "1d13423596b32e349ed651dba0e302e81042a3de125ff3d0428b3260d36b1b96",
+      "bytes": 63952,
+      "binding": "EXISTING_DONOR_OR_LIBRARY_ARTIFACT_UNCHANGED"
+    },
+    {
+      "module": "RequestProject.SerreLambda.SheafTensorFrameCoordinates",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/SheafTensorFrameCoordinates.olean",
+      "sha256": "8c5f805b10298b1cef9a5e0484d7f6d0727ca84512e5b39b74a6baef64b68942",
+      "binding": "BIND_FROM_SUCCESSFUL_EARLIER_JOB_RECEIPT_BEFORE_EXECUTION",
+      "pending_job_order": 26,
+      "binding_receipt": "<temporary-check>/faltings-whole-rr-source-assembly01-20261022/kernel-validation/library486_vertical_trace026/receipt.json",
+      "binding_receipt_sha256": "eb7ba7d6e2bd728c45cd15a4f0ea1c1993c25f077eb7d722ab4243e2ab7bed1c",
+      "binding_source_sha256": "8a0127dd10c79507a553c56cd5f9894d86136c3c2920e7195061b9d6d2487c61"
+    },
+    {
+      "module": "RequestProject.SerreLambda.SerreTargetFrames",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/SerreTargetFrames.olean",
+      "sha256": "8a2941de71df1fbdabca52a18b9188664f6e02c825d51d2cb9920b015b86e8e6",
+      "bytes": 209912,
+      "binding": "CURRENT_ACCEPTED_SOURCE_RECEIPT",
+      "source": "<temporary-check>/faltings-s3b214-batched-owner-cut03-uncompiled-20261023/source/RequestProject/SerreLambda/SerreTargetFrames.lean",
+      "source_sha256": "7517752e2e46b9fbe1e4e342d7cdb1a2c1a7a66e7dcdfab6d05f2fce65847312",
+      "receipt": "<temporary-check>/faltings-whole-rr-source-assembly01-20261022/kernel-validation/library435_s3b214_owner_095/receipt.json",
+      "receipt_sha256": "d247b52d0df4a73d9e02240f139d3762cb49adc975ac41b99aae81a5e2502e28"
+    }
+  ],
+  "pending_direct_dependencies": [
+    "RequestProject.SerreLambda.SheafTensorFrameCoordinates"
+  ],
+  "all_direct_imports_accepted": false,
+  "execution_gate": "BIND_SUCCESSFUL_PREDECESSOR_OUTPUT_HASHES_THEN_CENTRAL_SOLE_COMPILER",
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualRRFixedVerticalWholeHead_quadratic_increment",
+  "reason": "Exact whole vertical quadratic endpoint dependency cut; actual original norm, same native restriction degree, two actual Cartier rows, original intersection. No conditional replacement endpoint.",
+  "original_source": {
+    "path": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/source/RequestProject/SerreLambda/ArithmeticSerreTargetCoordinates.lean",
+    "sha256": "aaa2527416c0c1287e5eb49b565e32b3b0e09d9894d4b5a5170acc15b1845284",
+    "bytes": 7323
+  },
+  "source_only_not_kernel_acceptance": true,
+  "required_audits": [],
+  "command": [
+    "<system-tools>/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M5000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=8",
+    "-DstderrAsMessages=false",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/ArithmeticSerreTargetCoordinates.olean",
+    "RequestProject/SerreLambda/ArithmeticSerreTargetCoordinates.lean"
+  ],
+  "started_utc": "2026-10-23T02:45:25.114790+00:00",
+  "exit_code": 0,
+  "elapsed_seconds": 5.449,
+  "finished_utc": "2026-10-23T02:45:30.563876+00:00",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/ArithmeticSerreTargetCoordinates.olean.private",
+      "sha256": "cf0f514854450624ba296262e94d767f6602068384f6546eef45f3d3f4e19bf2",
+      "bytes": 210992
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/ArithmeticSerreTargetCoordinates.olean.server",
+      "sha256": "777dbe752526b797884d217bb8394e9e0e3037fe1b65d6826fd3cad5361cd6f1",
+      "bytes": 5264
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/ArithmeticSerreTargetCoordinates.olean",
+      "sha256": "e329a7d2c45b695e692fc259b3f289f1ab0d131a9e565512ef452d53fe984ea0",
+      "bytes": 163576
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "order": 105,
+  "status": "ACCEPTED_SOURCE",
+  "module": "FaltingsRRStalkLiteralMotiveTransport",
+  "source": "<temporary-check>/faltings-vertical-stalk-literal-motive59-uncompiled-20261023/source/FaltingsRRStalkLiteralMotiveTransport.lean",
+  "source_sha256": "80444825fd41be060f4e76126f8a8a4e4b55d6fcdfde09965578e0ae306ae768",
+  "source_root": "<temporary-check>/faltings-vertical-stalk-literal-motive59-uncompiled-20261023/source",
+  "environment": "<temporary-check>/faltings-vertical-stalk-literal-motive59-uncompiled-20261023/FaltingsRRStalkLiteralMotiveTransport.environment.json",
+  "environment_sha256": "f5d6511db0d3c1271287bb8ca9a4b18cf0e00c21537414e661f2219e1994486f",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRStalkLiteralMotiveTransport.olean",
+  "imports": [
+    {
+      "module": "FaltingsRRStalkDependentTransportReadback",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRStalkDependentTransportReadback.olean",
+      "sha256": "09f318a4500f332b5f9cf58997ebd7256d8ab37a507a645bc7d090103d28945e",
+      "binding": "BIND_SUCCESSFUL_EARLIER_SPLIT_JOB_RECEIPT",
+      "pending_split_suborder": 3,
+      "binding_receipt": "<temporary-check>/faltings-whole-rr-source-assembly01-20261022/kernel-validation/actual375_vertical_stalk_transport_alias/receipt.json",
+      "binding_receipt_sha256": "eecae141d3a0b6875bc4962b6ee9392420f0f6bfda06b8018fee0f72927e80e7",
+      "binding_source_sha256": "7d4fa25598e3089ca9b6fc39a8226f8c5a817dbef54eefb2571c21ab3ff2d2f3"
+    }
+  ],
+  "pending_direct_dependencies": [],
+  "all_direct_imports_accepted": true,
+  "execution_gate": "CENTRAL_SOLE_COMPILER_ONLY_ALL_DIRECT_HASHES_VERIFIED",
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualRRFixedVerticalWholeHead_quadratic_increment",
+  "reason": "Exact389 kernel conversion still failed after normalized trans formation. Specialize the accepted dependent-transport law to ABSTRACT Scheme/stalk/kernel carriers, exporting a literal motive before actual instantiation. Direct same-data application then ordinary readback; no new geometric premise, original point equality preserved, accepted381 untouched.",
+  "original_source": {
+    "path": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/source/FaltingsRROriginalPrimeMeetingStalk.lean",
+    "sha256": "42c2fa5e7237a3f7b7aca825aaab26b437643a09b470268aa2f681ac261e5b2a",
+    "bytes": 4899
+  },
+  "source_only_not_kernel_acceptance": true,
+  "required_audits": [
+    "originalSchemeStalkTransport_readback"
+  ],
+  "suborder": 4,
+  "supersedes_uncompiled_source": "<temporary-check>/faltings-vertical-stalk-normalized-trans58-uncompiled-20261023/source/FaltingsRROriginalPrimeMeetingStalkLiteralReadback.lean",
+  "supersedes_uncompiled_source_sha256": "a34a9e1529ae7532fc3723fd701b25b3a22a01294a1b6057597910044f8719e1",
+  "failure_receipt": "<temporary-check>/faltings-whole-rr-source-assembly01-20261022/kernel-validation/actual389_vertical_stalk_normalized_trans/receipt.json",
+  "limits": {
+    "timeout_seconds": 180,
+    "max_memory_mb": 5000,
+    "max_errors": 8,
+    "max_heartbeats": 1000000
+  },
+  "failure_receipt_sha256": "41ab11cce8594391c2ccf633dbf77903feddfd940617741e0bb60296c7c9dbbf",
+  "diagnostic_evidence": "<temporary-check>/faltings-whole-rr-source-assembly01-20261022/kernel-validation/actual387_stalk_beta_types",
+  "fatal_axiom_gate": true,
+  "execution_import_binding_status": "ALL_DIRECT_ARTIFACT_HASHES_VERIFIED",
+  "preparation_metadata_role": "Frozen source-plan fields such as pending_direct_dependencies and source_only_not_kernel_acceptance describe preparation; terminal receipt status supplies actual outcome.",
+  "command": [
+    "<system-tools>/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M5000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=8",
+    "-DstderrAsMessages=false",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRStalkLiteralMotiveTransport.olean",
+    "FaltingsRRStalkLiteralMotiveTransport.lean"
+  ],
+  "started_utc": "2026-10-23T06:47:04.045689+00:00",
+  "exit_code": 0,
+  "peak_child_rss_kib": 3440488,
+  "elapsed_seconds": 12.651,
+  "finished_utc": "2026-10-23T06:47:16.697228+00:00",
+  "log_sha256": "a8872c29b402963eb595b54c742138559993457ecf40d74ca728b7b8051d71ac",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRStalkLiteralMotiveTransport.olean",
+      "sha256": "70230b0555d143f86adfeffe9effb3396f826f42365f90f1df438eacf4080a99",
+      "bytes": 68648
+    }
+  ]
+}

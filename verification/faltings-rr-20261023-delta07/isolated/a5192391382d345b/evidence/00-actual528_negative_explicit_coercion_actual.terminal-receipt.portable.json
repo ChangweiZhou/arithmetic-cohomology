@@ -1,0 +1,89 @@
+{
+  "status": "ACCEPTED_SOURCE",
+  "source_only_not_kernel_acceptance": true,
+  "module": "FaltingsRRVerticalNegativeNormCoercionApplication",
+  "source": "<temporary-check>/faltings-vertical-negative-explicit-coercion71-uncompiled-20261023/source/FaltingsRRVerticalNegativeNormCoercionApplication.lean",
+  "source_sha256": "a5192391382d345bbcba9336161f2a11c7af393c6265e2ff5fcda0e44e55b9aa",
+  "source_root": "<temporary-check>/faltings-vertical-negative-explicit-coercion71-uncompiled-20261023/source",
+  "environment": "<temporary-check>/faltings-vertical-negative-explicit-coercion71-uncompiled-20261023/environment.json",
+  "environment_sha256": "40067e3cacda9b3344345af2e2a5151b6e7c74f3309cf71c0edda4586fa928f7",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRVerticalNegativeNormCoercionApplication.olean",
+  "imports": [
+    {
+      "module": "FaltingsRRVerticalNegativeNormPointwisePaste",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRVerticalNegativeNormPointwisePaste.olean",
+      "sha256": "32856e01a43ee03e6d9c4400deea1d3073da12d8e3029c949979fd5f9b626fe6",
+      "source": "<temporary-check>/faltings-vertical-negative-pointwise-paste63-uncompiled-20261023/source/FaltingsRRVerticalNegativeNormPointwisePaste.lean",
+      "source_sha256": "dff560851b706952dc3d62d47fac1a1fbcba2c7fba603423ed71b37dd9bc3cfd",
+      "receipt": "<temporary-check>/faltings-whole-rr-source-assembly01-20261022/kernel-validation/actual506_negative_pointwise_paste/receipt.json",
+      "receipt_sha256": "1f11eb95b57e2b3a7191a9155c04db57d095c61501cd9300abb5c9b678dab108",
+      "binding": "EXACT_ACCEPTED506_STANDARD_ONLY"
+    },
+    {
+      "module": "FaltingsRRVerticalSignedNormExplicitCoercionReadback",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRVerticalSignedNormExplicitCoercionReadback.olean",
+      "sha256": "9505d4a5a803cc39809ab409123c69a82f53a478114853c25d6fbc605947b5e1",
+      "source": "<temporary-check>/faltings-vertical-negative-explicit-coercion71-uncompiled-20261023/source/FaltingsRRVerticalSignedNormExplicitCoercionReadback.lean",
+      "source_sha256": "d6176a451c846d878f7e51dac75d50c641689070b0873735e0a3e63f90a6d64b",
+      "pending_job": "<temporary-check>/faltings-vertical-negative-explicit-coercion71-uncompiled-20261023/01-FaltingsRRVerticalSignedNormExplicitCoercionReadback.JOB.json",
+      "pending_job_sha256": "e1628d41a427c0a5a35462096442e4502448a9c2e6b91b32cecb62395ec439cc",
+      "binding": "BIND_SUCCESSFUL_EXPLICIT_COERCION_GENERIC_AND_INDEX_GATE",
+      "binding_receipt": "<temporary-check>/faltings-whole-rr-source-assembly01-20261022/kernel-validation/actual527_negative_explicit_coercion_indices/receipt.json",
+      "binding_receipt_sha256": "2131febfd145091a233cc5d57a1d69f68563b5746d346275c8f408b4a4d86857",
+      "binding_source_sha256": "d6176a451c846d878f7e51dac75d50c641689070b0873735e0a3e63f90a6d64b"
+    }
+  ],
+  "pending_direct_dependencies": [
+    "FaltingsRRVerticalSignedNormExplicitCoercionReadback"
+  ],
+  "all_direct_imports_accepted": false,
+  "execution_gate": "CENTRAL_SOLE_COMPILER_ONLY",
+  "required_audits": [
+    "verticalNegativePacketNorm_coercionReadback"
+  ],
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualRRVerticalNegativePacket_increment",
+  "reason": "Same exact actual518 endpoint-guarded application, only helper import/name changed to explicit-expression71. Both exact endpoint guards retained unchanged. Run only after generic theorem and all sixteen generated-index checks pass.",
+  "diagnostic_evidence": "<temporary-check>/faltings-whole-rr-source-assembly01-20261022/kernel-validation/actual514_negative_instance_leaves/receipt.json",
+  "limits": {
+    "timeout_seconds": 180,
+    "max_memory_mb": 5000,
+    "max_errors": 8
+  },
+  "predecessor_job": "<temporary-check>/faltings-vertical-negative-rh-coercion69-uncompiled-20261023/02-FaltingsRRVerticalNegativeNormCoercionApplication.JOB.json",
+  "predecessor_job_sha256": "3c11083afc4e399051d83cd4e67fdd003c286bb63401ca6bb1c427d35c9c12e0",
+  "direct_source_imports_verified": [
+    "FaltingsRRVerticalNegativeNormPointwisePaste",
+    "FaltingsRRVerticalSignedNormExplicitCoercionReadback"
+  ],
+  "execution_import_binding_status": "ALL_DIRECT_ARTIFACT_HASHES_VERIFIED",
+  "preparation_metadata_role": "Frozen source-plan fields such as pending_direct_dependencies and source_only_not_kernel_acceptance describe preparation; terminal receipt status supplies actual outcome.",
+  "command": [
+    "<system-tools>/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M5000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=8",
+    "-DstderrAsMessages=false",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRVerticalNegativeNormCoercionApplication.olean",
+    "FaltingsRRVerticalNegativeNormCoercionApplication.lean"
+  ],
+  "started_utc": "2026-10-23T11:29:43.333623+00:00",
+  "exit_code": 0,
+  "peak_child_rss_kib": 3746120,
+  "elapsed_seconds": 43.597,
+  "finished_utc": "2026-10-23T11:30:26.930850+00:00",
+  "log_sha256": "0c1a62b65afaaf88863f6f7bfa536d5a1b4e3ef90c7d66d872943c377af57c5b",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRVerticalNegativeNormCoercionApplication.olean",
+      "sha256": "0254093529ce13e8553c4346bf554e79e0cd8adffae97fc5ea1632cd6395db43",
+      "bytes": 1956336
+    }
+  ]
+}
