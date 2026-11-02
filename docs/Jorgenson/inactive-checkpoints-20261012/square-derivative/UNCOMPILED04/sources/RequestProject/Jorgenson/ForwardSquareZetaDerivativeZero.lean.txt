@@ -1,0 +1,63 @@
+module
+
+public import RequestProject.Jorgenson.ForwardSquareZetaRegularization
+public import Mathlib.NumberTheory.Harmonic.GammaDeriv
+
+/-! Draft derivative of the constructed square zeta at zero. The answer is
+reduced to the actual finite part of the completed square Mellin integral;
+that finite part has not been assigned its Kronecker eta value. -/
+
+@[expose] public noncomputable section
+
+open Complex
+
+namespace ArithCoh.Jorgenson.ForwardThetaGaussian
+
+theorem squareRegularizedZeta_hasDerivAt_zero :
+    HasDerivAt squareRegularizedZeta
+      (squareCompletedFinitePart - (Real.eulerMascheroniConstant : ℂ) +
+        Complex.log (4 * (Real.pi : ℂ))) 0 := by
+  have hp : (4 * (Real.pi : ℂ)) ≠ 0 := mul_ne_zero (by norm_num)
+    (Complex.ofReal_ne_zero.mpr Real.pi_ne_zero)
+  have hpow : HasDerivAt (fun s : ℂ => (4 * (Real.pi : ℂ)) ^ (-s))
+      (-Complex.log (4 * (Real.pi : ℂ))) 0 := by
+    convert ((hasDerivAt_id (0 : ℂ)).neg.const_cpow
+      (c := 4 * (Real.pi : ℂ)) (Or.inl hp)) using 1 <;> simp
+  have hnum : HasDerivAt (fun s : ℂ => s * squareCompletedMellin₀ s - 1 - s / (1 - s))
+      (squareCompletedMellin₀ 0 - 1) 0 := by
+    convert (((hasDerivAt_id (0 : ℂ)).mul
+      (squareCompletedMellin₀_differentiable 0).hasDerivAt).sub_const 1).sub
+      ((hasDerivAt_id (0 : ℂ)).div ((hasDerivAt_id (0 : ℂ)).const_sub 1)
+        (by norm_num : (1 : ℂ) - 0 ≠ 0)) using 1 <;>
+      simp [Pi.mul_apply, Pi.sub_apply, id_eq]
+  have hg : HasDerivAt (fun s : ℂ => Complex.Gamma (s + 1))
+      (-(Real.eulerMascheroniConstant : ℂ)) 0 := by
+    have h : HasDerivAt Complex.Gamma (-(Real.eulerMascheroniConstant : ℂ))
+        ((0 : ℂ) + 1) := by simpa only [zero_add] using Complex.hasDerivAt_Gamma_one
+    simpa using h.comp (h := fun s : ℂ => s + 1) 0
+      ((hasDerivAt_id (0 : ℂ)).add_const 1)
+  have he : squareCompletedMellin₀ 0 = squareCompletedMellin₀ 1 := by
+    simpa using squareCompletedMellin₀_functional_equation 1
+  change HasDerivAt (fun s : ℂ => (4 * (Real.pi : ℂ)) ^ (-s) *
+    (s * squareCompletedMellin₀ s - 1 - s / (1 - s)) / Complex.Gamma (s + 1)) _ 0
+  apply ((hpow.mul hnum).div hg (by simp : Complex.Gamma ((0 : ℂ) + 1) ≠ 0)).congr_deriv
+  simp only [Pi.mul_apply, neg_zero, cpow_zero, zero_mul, sub_zero, zero_div, zero_add, Complex.Gamma_one,
+    mul_one, one_mul, div_one, one_pow, he, squareCompletedFinitePart]
+  ring
+
+theorem squareRegularizedZeta_deriv_zero_eq_finitePart :
+    deriv squareRegularizedZeta 0 = squareCompletedFinitePart -
+      (Real.eulerMascheroniConstant : ℂ) + Complex.log (4 * (Real.pi : ℂ)) :=
+  squareRegularizedZeta_hasDerivAt_zero.deriv
+
+def squareSpectralRegularizedDeterminant : ℂ := Complex.exp (-deriv squareRegularizedZeta 0)
+
+theorem squareSpectralRegularizedDeterminant_eq_finitePart :
+    squareSpectralRegularizedDeterminant = Complex.exp
+      ((Real.eulerMascheroniConstant : ℂ) - Complex.log (4 * (Real.pi : ℂ)) -
+        squareCompletedFinitePart) := by
+  rw [squareSpectralRegularizedDeterminant, squareRegularizedZeta_deriv_zero_eq_finitePart]
+  congr 1
+  ring
+
+end ArithCoh.Jorgenson.ForwardThetaGaussian

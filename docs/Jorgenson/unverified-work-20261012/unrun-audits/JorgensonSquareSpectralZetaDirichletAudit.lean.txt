@@ -1,0 +1,6 @@
+import RequestProject.Jorgenson.ForwardSquareSpectralZetaDirichlet
+
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.squarePositiveHeat_eq_theta
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.squarePositiveHeat_mellin
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.squareRegularizedZeta_hasSum
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.squareRegularizedZeta_dirichlet

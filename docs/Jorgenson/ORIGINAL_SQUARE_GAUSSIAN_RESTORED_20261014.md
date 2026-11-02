@@ -1,0 +1,7 @@
+# Original square Gaussian prerequisites restored narrowly
+
+Three exact-body cores restore the original shifted real Gaussian summability/bound, finite-lattice product and Gaussian convergence, and square Poisson/reciprocal-time growth results. All 13 public declarations retain their existing names, statements and bodies. The literal Gaussian remains `exp(-π t Σ(mᵢ+shiftᵢ)²)`; the square specialization uses the same `Fin 2 → ℤ` frequencies, zero shift and zero term 1.
+
+The three producers and ordinary audit13 passed in session17447, final2026-10-14 07:30:54 UTC. Every report is standard-only. The new cores are `ForwardRealGaussianSeriesCore`, `ForwardFiniteLatticeGaussianCore` and `ForwardSquareGaussianPoissonCore`. The three original compatibility facades retain every old public import and remove the moved declarations atomically; those wide facades remain **uncompiled**. Exact source/movement/setup/artifact and terminal evidence is retained locally.
+
+This is bounded restoration of existing mathematics after the runtime reset, avoiding unrelated plumbing Schur and genus-two imports. Its immediate receivers are the original square Gaussian tail/two-term estimate and `squareThetaFEPair`, then the existing completed Mellin and `squareRegularizedZeta` construction. The original heat rescaling is `θ(4πt)−1` for eigenvalues `4π²|k|²`. No spectral determinant value or canonical Quillen identification is claimed here.
