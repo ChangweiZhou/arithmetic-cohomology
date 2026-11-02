@@ -1,0 +1,99 @@
+'ArithCoh.Faltings.RiemannRochConstruction.OriginalPointCalibration.actualOriginalResidueFrame_unit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Faltings.RiemannRochConstruction.OriginalPointCalibration.actualOriginalResidueFrame_unit : ∀ {K : Type}
+  [inst : Field K] [inst_1 : NumberField K] (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K)
+  (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f)
+  (k : ArithCoh.Faltings.RiemannRochConstruction.actualResidueFrameIndex C),
+  (CategoryTheory.ConcreteCategory.hom
+        (AlgebraicGeometry.Scheme.Modules.Hom.app
+          (ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueFrame C E k).hom ⊤))
+      ((CategoryTheory.ConcreteCategory.hom
+          ((ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueLine C E).presheaf.map
+            (CategoryTheory.eqToHom ⋯).op))
+        (((ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueCoordinates C E k).e
+              (ArithCoh.Faltings.RiemannRochConstruction.actualResidueFrameOpen C E k) ⋯).symm
+          1)) =
+    1
+'ArithCoh.Faltings.RiemannRochConstruction.OriginalPointCalibration.actualOriginalResidueRestrictionFrame_unit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Faltings.RiemannRochConstruction.OriginalPointCalibration.actualOriginalResidueRestrictionFrame_unit : ∀
+  {K : Type} [inst : Field K] [inst_1 : NumberField K] (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K)
+  (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f)
+  (k : ArithCoh.Faltings.RiemannRochConstruction.actualResidueFrameIndex C),
+  (CategoryTheory.ConcreteCategory.hom
+        (AlgebraicGeometry.Scheme.Modules.Hom.app
+          (ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueRestrictionFrame C E k).hom ⊤))
+      ((CategoryTheory.ConcreteCategory.hom
+          ((ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueRestriction C E).presheaf.map
+            (CategoryTheory.eqToHom ⋯).op))
+        ((CategoryTheory.ConcreteCategory.hom
+            (AlgebraicGeometry.Scheme.Modules.Hom.app
+              ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction E.ι).unit.app
+                (ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueLine C E))
+              (ArithCoh.Faltings.RiemannRochConstruction.actualResidueFrameOpen C E k)))
+          (((ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueCoordinates C E k).e
+                (ArithCoh.Faltings.RiemannRochConstruction.actualResidueFrameOpen C E k) ⋯).symm
+            1))) =
+    1
+'ArithCoh.Faltings.RiemannRochConstruction.OriginalPointCalibration.actualOriginalResiduePointCoordinate_unit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Faltings.RiemannRochConstruction.OriginalPointCalibration.actualOriginalResiduePointCoordinate_unit : ∀
+  {K : Type} [inst : Field K] [inst_1 : NumberField K] (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K)
+  (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f)
+  (k : ArithCoh.Faltings.RiemannRochConstruction.actualResidueFrameIndex C)
+  (p : AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing } ⟶ E.D)
+  (pU :
+    AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing } ⟶
+      ↑((TopologicalSpace.Opens.map E.ι.base).obj
+          (ArithCoh.Faltings.RiemannRochConstruction.actualResidueFrameOpen C E k)))
+  (hp :
+    CategoryTheory.CategoryStruct.comp pU
+        ((TopologicalSpace.Opens.map E.ι.base).obj
+            (ArithCoh.Faltings.RiemannRochConstruction.actualResidueFrameOpen C E k)).ι =
+      p)
+  (hr :
+    Set.range ⇑p ⊆
+      ↑((TopologicalSpace.Opens.map E.ι.base).obj
+          (ArithCoh.Faltings.RiemannRochConstruction.actualResidueFrameOpen C E k))),
+  (ArithCoh.RelativeCanonical.geometricComplexPointFibreCoordinates
+        (ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueRestriction C E) p
+        ((TopologicalSpace.Opens.map E.ι.base).obj
+          (ArithCoh.Faltings.RiemannRochConstruction.actualResidueFrameOpen C E k))
+        pU hp (ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueRestrictionFrame C E k))
+      (ArithCoh.RelativeCanonical.geometricComplexPointSection
+        (ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueRestriction C E) p
+        ((TopologicalSpace.Opens.map E.ι.base).obj
+          (ArithCoh.Faltings.RiemannRochConstruction.actualResidueFrameOpen C E k))
+        hr
+        ((CategoryTheory.ConcreteCategory.hom
+            (AlgebraicGeometry.Scheme.Modules.Hom.app
+              ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction E.ι).unit.app
+                (ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueLine C E))
+              (ArithCoh.Faltings.RiemannRochConstruction.actualResidueFrameOpen C E k)))
+          (((ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueCoordinates C E k).e
+                (ArithCoh.Faltings.RiemannRochConstruction.actualResidueFrameOpen C E k) ⋯).symm
+            1))) =
+    1
+PASS actual original-frame calibration literal equality, no supplied comparison map
+ACTUAL_FRAME_CALIBRATION_TYPE: (ArithCoh.RelativeCanonical.geometricComplexPointFibreCoordinates
+      (ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueRestriction C E) p
+      ((TopologicalSpace.Opens.map E.ι.base).obj
+        (ArithCoh.Faltings.RiemannRochConstruction.actualResidueFrameOpen C E k))
+      pU hp (ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueRestrictionFrame C E k))
+    (ArithCoh.RelativeCanonical.geometricComplexPointSection
+      (ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueRestriction C E) p
+      ((TopologicalSpace.Opens.map E.ι.base).obj
+        (ArithCoh.Faltings.RiemannRochConstruction.actualResidueFrameOpen C E k))
+      hr
+      ((CategoryTheory.ConcreteCategory.hom
+          (AlgebraicGeometry.Scheme.Modules.Hom.app
+            ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction E.ι).unit.app
+              (ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueLine C E))
+            (ArithCoh.Faltings.RiemannRochConstruction.actualResidueFrameOpen C E k)))
+        (((ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueCoordinates C E k).e
+              (ArithCoh.Faltings.RiemannRochConstruction.actualResidueFrameOpen C E k) ⋯).symm
+          1))) =
+  1

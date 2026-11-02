@@ -1,0 +1,8 @@
+import RequestProject.Faltings.Calculus.ActualOriginalCartierEquationComparison
+import Lean
+#print axioms ArithCoh.Faltings.RiemannRochConstruction.actualResidueCartierEquation_inclusion
+#check @ArithCoh.Faltings.RiemannRochConstruction.actualResidueCartierEquation_inclusion
+#print axioms ArithCoh.Faltings.RiemannRochConstruction.actualResidueAmbientEquation_lifts
+#check @ArithCoh.Faltings.RiemannRochConstruction.actualResidueAmbientEquation_lifts
+#print axioms ArithCoh.Faltings.RiemannRochConstruction.actualResidueJacobian_lift_independent
+#check @ArithCoh.Faltings.RiemannRochConstruction.actualResidueJacobian_lift_independent

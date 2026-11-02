@@ -1,0 +1,43 @@
+'ArithCoh.Faltings.RiemannRochConstruction.actualResidueCartierEquation_inclusion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Faltings.RiemannRochConstruction.actualResidueCartierEquation_inclusion : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K)
+  (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f)
+  (k : ArithCoh.Faltings.RiemannRochConstruction.actualResidueFrameIndex C) (W : C.X.Opens)
+  (hW : W ≤ ArithCoh.Faltings.RiemannRochConstruction.actualResidueFrameOpen C E k),
+  ArithCoh.Faltings.RiemannRochConstruction.actualResidueCartierEquation C E k W hW =
+    (CategoryTheory.ConcreteCategory.hom
+        (AlgebraicGeometry.Scheme.Modules.Hom.app (ArithCoh.RelativeCanonical.immersionIdealInclusion E.ι) W))
+      (ArithCoh.Faltings.RiemannRochConstruction.actualResidueCartierGenerator C E k W hW)
+'ArithCoh.Faltings.RiemannRochConstruction.actualResidueAmbientEquation_lifts' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Faltings.RiemannRochConstruction.actualResidueAmbientEquation_lifts : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K)
+  (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f)
+  (k : ArithCoh.Faltings.RiemannRochConstruction.actualResidueFrameIndex C)
+  (V : ↑(ArithCoh.Projective.space (NumberField.RingOfIntegers K) C.dimension).affineOpens)
+  (hV :
+    (TopologicalSpace.Opens.map C.embedding.base).obj ↑V ≤
+      ArithCoh.Faltings.RiemannRochConstruction.actualResidueFrameOpen C E k),
+  (CategoryTheory.ConcreteCategory.hom (AlgebraicGeometry.Scheme.Hom.app C.embedding ↑V))
+      (ArithCoh.Faltings.RiemannRochConstruction.actualResidueAmbientEquation C E k V hV) =
+    ArithCoh.Faltings.RiemannRochConstruction.actualResidueCartierEquation C E k
+      ((TopologicalSpace.Opens.map C.embedding.base).obj ↑V) hV
+'ArithCoh.Faltings.RiemannRochConstruction.actualResidueJacobian_lift_independent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Faltings.RiemannRochConstruction.actualResidueJacobian_lift_independent : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K)
+  (k : ArithCoh.Faltings.RiemannRochConstruction.actualResidueFrameIndex C)
+  (V : ↑(ArithCoh.Projective.space (NumberField.RingOfIntegers K) C.dimension).affineOpens)
+  (hj : ↑V ≤ C.regularImmersion.U k.1)
+  (ha : ↑V ≤ ArithCoh.Projective.standardOpen (NumberField.RingOfIntegers K) C.dimension k.2.1)
+  (h h' : ↑((ArithCoh.Projective.space (NumberField.RingOfIntegers K) C.dimension).presheaf.obj (Opposite.op ↑V))),
+  (CategoryTheory.ConcreteCategory.hom (AlgebraicGeometry.Scheme.Hom.app C.embedding ↑V)) h =
+      (CategoryTheory.ConcreteCategory.hom (AlgebraicGeometry.Scheme.Hom.app C.embedding ↑V)) h' →
+    (CategoryTheory.ConcreteCategory.hom (AlgebraicGeometry.Scheme.Hom.app C.embedding ↑V))
+        ((ArithCoh.Jorgenson.OmegaAdjKaehler.ambientJacobian C k.1 k.2.1 hj ha) h) =
+      (CategoryTheory.ConcreteCategory.hom (AlgebraicGeometry.Scheme.Hom.app C.embedding ↑V))
+        ((ArithCoh.Jorgenson.OmegaAdjKaehler.ambientJacobian C k.1 k.2.1 hj ha) h')

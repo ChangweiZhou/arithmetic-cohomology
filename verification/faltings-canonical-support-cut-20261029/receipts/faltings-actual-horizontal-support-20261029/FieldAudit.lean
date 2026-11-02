@@ -1,0 +1,6 @@
+import RequestProject.Faltings.Calculus.ActualPrimeHorizontalField
+import Lean
+#print axioms ArithCoh.Faltings.RiemannRochConstruction.primeHorizontalGenericField_field
+#check @ArithCoh.Faltings.RiemannRochConstruction.primeHorizontalGenericField_field
+#print axioms ArithCoh.Faltings.RiemannRochConstruction.primeHorizontalGenericAffineIso_divisor
+#check @ArithCoh.Faltings.RiemannRochConstruction.primeHorizontalGenericAffineIso_divisor

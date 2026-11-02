@@ -1,0 +1,11 @@
+RequestProject/Faltings/Calculus/ActualHorizontalSupportScalarEvaluation.lean:81:14: error: invalid `▸` notation, expected result type of cast is 
+  C.embedding ((actualHorizontalResidueDivisorPoint C E σ i ≫ E.ι) z) ∈ D.V
+however, the equality 
+  Eq.symm hv
+of type 
+  (fun f => C.embedding (f z))
+      ((↑(HorizontalSupportCanonicalMetric.actualHorizontalResidueCanonicalLift C E σ hSmooth i D g hm) ≫
+          ((complexFibre C.toProjectiveFlatRelativeCurve σ).basicOpen g).ι) ≫
+        complexFibreι C.toProjectiveFlatRelativeCurve σ) =
+    (fun f => C.embedding (f z)) (actualHorizontalResidueDivisorPoint C E σ i ≫ E.ι)
+does not contain the expected result type on either the left or the right hand side

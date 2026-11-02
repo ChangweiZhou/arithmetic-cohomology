@@ -1,0 +1,459 @@
+@ArithCoh.Archimedean.ThetaFamily.originalSectionCoordinates : {X : AlgebraicGeometry.Scheme} →
+  {M : X.Modules} →
+    {U : X.Opens} →
+      (s : ↑(M.presheaf.obj (Opposite.op U))) →
+        AlgebraicGeometry.Scheme.Modules.IsFrameOn s U → ArithCoh.Curves.ModuleTrivialOn M U
+'ArithCoh.Archimedean.ThetaFamily.originalSectionCoordinates' depends on axioms: [propext, Classical.choice, Quot.sound]
+def ArithCoh.Archimedean.ThetaFamily.originalSectionCoordinates : {X : AlgebraicGeometry.Scheme} →
+  {M : X.Modules} →
+    {U : X.Opens} →
+      (s : ↑(M.presheaf.obj (Opposite.op U))) →
+        AlgebraicGeometry.Scheme.Modules.IsFrameOn s U → ArithCoh.Curves.ModuleTrivialOn M U :=
+fun {X} {M} {U} s hs =>
+  {
+    e := fun W hW =>
+      (AlgebraicGeometry.Scheme.Modules.frameSectionsEquiv s hs
+          (CategoryTheory.Over.mk (CategoryTheory.homOfLE hW))).symm,
+    res := ArithCoh.Archimedean.ThetaFamily.originalSectionCoordinates._proof_5 s hs }
+@ArithCoh.Archimedean.ThetaFamily.originalSectionCoordinates_frame : ∀ {X : AlgebraicGeometry.Scheme} {M : X.Modules}
+  {U : X.Opens} (s : ↑(M.presheaf.obj (Opposite.op U))) (hs : AlgebraicGeometry.Scheme.Modules.IsFrameOn s U)
+  (W : X.Opens) (hW : W ≤ U),
+  ((ArithCoh.Archimedean.ThetaFamily.originalSectionCoordinates s hs).e W hW)
+      ((CategoryTheory.ConcreteCategory.hom (M.presheaf.map (CategoryTheory.homOfLE hW).op)) s) =
+    1
+'ArithCoh.Archimedean.ThetaFamily.originalSectionCoordinates_frame' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.originalTensorSection_restrict : ∀ {X : AlgebraicGeometry.Scheme} {M N : X.Modules}
+  (W V : X.Opens) (h : V ≤ W) (s : ↑(M.presheaf.obj (Opposite.op W))) (t : ↑(N.presheaf.obj (Opposite.op W))),
+  (CategoryTheory.ConcreteCategory.hom
+        ((ArithCoh.RelativeCanonical.sheafTensor M N).presheaf.map (CategoryTheory.homOfLE h).op))
+      ((ArithCoh.SerreLambda.sheafTensorSection M N W) (s ⊗ₜ[↑(X.presheaf.obj (Opposite.op W))] t)) =
+    (ArithCoh.SerreLambda.sheafTensorSection M N V)
+      ((CategoryTheory.ConcreteCategory.hom (M.presheaf.map (CategoryTheory.homOfLE h).op))
+          s ⊗ₜ[↑(X.presheaf.obj (Opposite.op V))]
+        (CategoryTheory.ConcreteCategory.hom (N.presheaf.map (CategoryTheory.homOfLE h).op)) t)
+'ArithCoh.Archimedean.ThetaFamily.originalTensorSection_restrict' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.originalTensorFrame_isFrame : ∀ {X : AlgebraicGeometry.Scheme} {M N : X.Modules}
+  (s : ↑(M.presheaf.obj (Opposite.op ⊤))) (t : ↑(N.presheaf.obj (Opposite.op ⊤))),
+  AlgebraicGeometry.Scheme.Modules.IsFrameOn s ⊤ →
+    AlgebraicGeometry.Scheme.Modules.IsFrameOn t ⊤ →
+      AlgebraicGeometry.Scheme.Modules.IsFrameOn
+        ((ArithCoh.SerreLambda.sheafTensorSection M N ⊤) (s ⊗ₜ[↑(X.presheaf.obj (Opposite.op ⊤))] t)) ⊤
+'ArithCoh.Archimedean.ThetaFamily.originalTensorFrame_isFrame' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.originalSectionFrame_smul_unit : ∀ {X : AlgebraicGeometry.Scheme} {M : X.Modules}
+  {U : X.Opens} (s : ↑(M.presheaf.obj (Opposite.op U))),
+  AlgebraicGeometry.Scheme.Modules.IsFrameOn s U →
+    ∀ (a : (↑(X.presheaf.obj (Opposite.op U)))ˣ), AlgebraicGeometry.Scheme.Modules.IsFrameOn (↑a • s) U
+'ArithCoh.Archimedean.ThetaFamily.originalSectionFrame_smul_unit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.originalFramedPullbackIso : {X Y : AlgebraicGeometry.Scheme} →
+  (f : Y ⟶ X) →
+    {M : X.Modules} →
+      (M ≅ SheafOfModules.unit X.ringCatSheaf) →
+        ((AlgebraicGeometry.Scheme.Modules.pullback f).obj M ≅ SheafOfModules.unit Y.ringCatSheaf)
+'ArithCoh.Archimedean.ThetaFamily.originalFramedPullbackIso' depends on axioms: [propext, Classical.choice, Quot.sound]
+def ArithCoh.Archimedean.ThetaFamily.originalFramedPullbackIso : {X Y : AlgebraicGeometry.Scheme} →
+  (f : Y ⟶ X) →
+    {M : X.Modules} →
+      (M ≅ SheafOfModules.unit X.ringCatSheaf) →
+        ((AlgebraicGeometry.Scheme.Modules.pullback f).obj M ≅ SheafOfModules.unit Y.ringCatSheaf) :=
+fun {X Y} f {M} e =>
+  (AlgebraicGeometry.Scheme.Modules.pullback f).mapIso e ≪≫ ArithCoh.RelativeCanonical.pullbackUnitIso f
+@ArithCoh.Archimedean.ThetaFamily.originalPullbackUnit_scalar : ∀ {X Y : AlgebraicGeometry.Scheme} (f : Y ⟶ X)
+  (U : X.Opens) (s : ↑(X.presheaf.obj (Opposite.op U))),
+  (CategoryTheory.ConcreteCategory.hom
+        (AlgebraicGeometry.Scheme.Modules.Hom.app (ArithCoh.RelativeCanonical.pullbackUnitIso f).hom
+          ((TopologicalSpace.Opens.map f.base).obj U)))
+      ((CategoryTheory.ConcreteCategory.hom
+          (AlgebraicGeometry.Scheme.Modules.Hom.app
+            ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction f).unit.app
+              (SheafOfModules.unit X.ringCatSheaf))
+            U))
+        s) =
+    (CategoryTheory.ConcreteCategory.hom (AlgebraicGeometry.Scheme.Hom.app f U)) s
+'ArithCoh.Archimedean.ThetaFamily.originalPullbackUnit_scalar' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.originalFramedPullbackIso_unit : ∀ {X Y : AlgebraicGeometry.Scheme} (f : Y ⟶ X)
+  {M : X.Modules} (e : M ≅ SheafOfModules.unit X.ringCatSheaf) (U : X.Opens) (s : ↑(M.presheaf.obj (Opposite.op U))),
+  (CategoryTheory.ConcreteCategory.hom
+        (AlgebraicGeometry.Scheme.Modules.Hom.app (ArithCoh.Archimedean.ThetaFamily.originalFramedPullbackIso f e).hom
+          ((TopologicalSpace.Opens.map f.base).obj U)))
+      ((CategoryTheory.ConcreteCategory.hom
+          (AlgebraicGeometry.Scheme.Modules.Hom.app
+            ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction f).unit.app M) U))
+        s) =
+    (CategoryTheory.ConcreteCategory.hom (AlgebraicGeometry.Scheme.Hom.app f U))
+      ((CategoryTheory.ConcreteCategory.hom (AlgebraicGeometry.Scheme.Modules.Hom.app e.hom U)) s)
+'ArithCoh.Archimedean.ThetaFamily.originalFramedPullbackIso_unit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.originalFramedPullbackSection : {X Y : AlgebraicGeometry.Scheme} →
+  (f : Y ⟶ X) →
+    {M : X.Modules} →
+      (M ≅ SheafOfModules.unit X.ringCatSheaf) →
+        ↑(((AlgebraicGeometry.Scheme.Modules.pullback f).obj M).presheaf.obj (Opposite.op ⊤))
+'ArithCoh.Archimedean.ThetaFamily.originalFramedPullbackSection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+def ArithCoh.Archimedean.ThetaFamily.originalFramedPullbackSection : {X Y : AlgebraicGeometry.Scheme} →
+  (f : Y ⟶ X) →
+    {M : X.Modules} →
+      (M ≅ SheafOfModules.unit X.ringCatSheaf) →
+        ↑(((AlgebraicGeometry.Scheme.Modules.pullback f).obj M).presheaf.obj (Opposite.op ⊤)) :=
+fun {X Y} f {M} e =>
+  (CategoryTheory.ConcreteCategory.hom
+      (AlgebraicGeometry.Scheme.Modules.Hom.app (ArithCoh.Archimedean.ThetaFamily.originalFramedPullbackIso f e).inv ⊤))
+    1
+@ArithCoh.Archimedean.ThetaFamily.originalFramedPullbackSection_isFrame : ∀ {X Y : AlgebraicGeometry.Scheme} (f : Y ⟶ X)
+  {M : X.Modules} (e : M ≅ SheafOfModules.unit X.ringCatSheaf),
+  AlgebraicGeometry.Scheme.Modules.IsFrameOn (ArithCoh.Archimedean.ThetaFamily.originalFramedPullbackSection f e) ⊤
+'ArithCoh.Archimedean.ThetaFamily.originalFramedPullbackSection_isFrame' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.originalPulledInclusion : {X Y : AlgebraicGeometry.Scheme} →
+  (f : Y ⟶ X) →
+    {M : X.Modules} →
+      (M ⟶ SheafOfModules.unit X.ringCatSheaf) →
+        ((AlgebraicGeometry.Scheme.Modules.pullback f).obj M ⟶ SheafOfModules.unit Y.ringCatSheaf)
+'ArithCoh.Archimedean.ThetaFamily.originalPulledInclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+def ArithCoh.Archimedean.ThetaFamily.originalPulledInclusion : {X Y : AlgebraicGeometry.Scheme} →
+  (f : Y ⟶ X) →
+    {M : X.Modules} →
+      (M ⟶ SheafOfModules.unit X.ringCatSheaf) →
+        ((AlgebraicGeometry.Scheme.Modules.pullback f).obj M ⟶ SheafOfModules.unit Y.ringCatSheaf) :=
+fun {X Y} f {M} j =>
+  CategoryTheory.CategoryStruct.comp ((AlgebraicGeometry.Scheme.Modules.pullback f).map j)
+    (ArithCoh.RelativeCanonical.pullbackUnitIso f).hom
+@ArithCoh.Archimedean.ThetaFamily.originalPulledInclusion_unit : ∀ {X Y : AlgebraicGeometry.Scheme} (f : Y ⟶ X)
+  {M : X.Modules} (j : M ⟶ SheafOfModules.unit X.ringCatSheaf) (U : X.Opens) (s : ↑(M.presheaf.obj (Opposite.op U))),
+  (CategoryTheory.ConcreteCategory.hom
+        (AlgebraicGeometry.Scheme.Modules.Hom.app (ArithCoh.Archimedean.ThetaFamily.originalPulledInclusion f j)
+          ((TopologicalSpace.Opens.map f.base).obj U)))
+      ((CategoryTheory.ConcreteCategory.hom
+          (AlgebraicGeometry.Scheme.Modules.Hom.app
+            ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction f).unit.app M) U))
+        s) =
+    (CategoryTheory.ConcreteCategory.hom (AlgebraicGeometry.Scheme.Hom.app f U))
+      ((CategoryTheory.ConcreteCategory.hom (AlgebraicGeometry.Scheme.Modules.Hom.app j U)) s)
+'ArithCoh.Archimedean.ThetaFamily.originalPulledInclusion_unit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.originalFramedPullbackSection_eq_unit : ∀ {X Y : AlgebraicGeometry.Scheme} (f : Y ⟶ X)
+  {M : X.Modules} (e : M ≅ SheafOfModules.unit X.ringCatSheaf),
+  ArithCoh.Archimedean.ThetaFamily.originalFramedPullbackSection f e =
+    (CategoryTheory.ConcreteCategory.hom
+        (AlgebraicGeometry.Scheme.Modules.Hom.app
+          ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction f).unit.app M) ⊤))
+      ((CategoryTheory.ConcreteCategory.hom (AlgebraicGeometry.Scheme.Modules.Hom.app e.inv ⊤)) 1)
+'ArithCoh.Archimedean.ThetaFamily.originalFramedPullbackSection_eq_unit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.originalPulledInclusion_frame : ∀ {X Y : AlgebraicGeometry.Scheme} (f : Y ⟶ X)
+  {M : X.Modules} (e : M ≅ SheafOfModules.unit X.ringCatSheaf) (j : M ⟶ SheafOfModules.unit X.ringCatSheaf),
+  (CategoryTheory.ConcreteCategory.hom
+        (AlgebraicGeometry.Scheme.Modules.Hom.app (ArithCoh.Archimedean.ThetaFamily.originalPulledInclusion f j) ⊤))
+      (ArithCoh.Archimedean.ThetaFamily.originalFramedPullbackSection f e) =
+    (CategoryTheory.ConcreteCategory.hom (AlgebraicGeometry.Scheme.Hom.app f ⊤))
+      ((CategoryTheory.ConcreteCategory.hom (AlgebraicGeometry.Scheme.Modules.Hom.app j ⊤))
+        ((CategoryTheory.ConcreteCategory.hom (AlgebraicGeometry.Scheme.Modules.Hom.app e.inv ⊤)) 1))
+'ArithCoh.Archimedean.ThetaFamily.originalPulledInclusion_frame' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.originalRestrictedInclusion : {X : AlgebraicGeometry.Scheme} →
+  {M : X.Modules} →
+    (M ⟶ SheafOfModules.unit X.ringCatSheaf) → (U : X.Opens) → M.restrict U.ι ⟶ SheafOfModules.unit (↑U).ringCatSheaf
+'ArithCoh.Archimedean.ThetaFamily.originalRestrictedInclusion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+def ArithCoh.Archimedean.ThetaFamily.originalRestrictedInclusion : {X : AlgebraicGeometry.Scheme} →
+  {M : X.Modules} →
+    (M ⟶ SheafOfModules.unit X.ringCatSheaf) → (U : X.Opens) → M.restrict U.ι ⟶ SheafOfModules.unit (↑U).ringCatSheaf :=
+fun {X} {M} j U =>
+  CategoryTheory.CategoryStruct.comp ((AlgebraicGeometry.Scheme.Modules.restrictFunctor U.ι).map j)
+    (AlgebraicGeometry.Scheme.Modules.restrictUnitIso U.ι).hom
+@ArithCoh.Archimedean.ThetaFamily.originalRestrictedInclusion_frame : ∀ {X : AlgebraicGeometry.Scheme} {M : X.Modules}
+  (j : M ⟶ SheafOfModules.unit X.ringCatSheaf) (U : X.Opens) (s : ↑(M.presheaf.obj (Opposite.op U)))
+  (hs : AlgebraicGeometry.Scheme.Modules.IsFrameOn s U) (V : (↑U).Opens),
+  (CategoryTheory.ConcreteCategory.hom
+        (AlgebraicGeometry.Scheme.Modules.Hom.app (ArithCoh.Archimedean.ThetaFamily.originalRestrictedInclusion j U) V))
+      ((CategoryTheory.ConcreteCategory.hom
+          (AlgebraicGeometry.Scheme.Modules.Hom.app
+            (ArithCoh.RelativeCanonical.sectionFrameRestrictionUnitIso M U s hs).inv V))
+        1) =
+    (CategoryTheory.ConcreteCategory.hom (AlgebraicGeometry.Scheme.Hom.appIso U.ι V).hom)
+      ((CategoryTheory.ConcreteCategory.hom
+          (X.presheaf.map (CategoryTheory.homOfLE (AlgebraicGeometry.Scheme.Opens.ι_image_le U V)).op))
+        ((CategoryTheory.ConcreteCategory.hom (AlgebraicGeometry.Scheme.Modules.Hom.app j U)) s))
+'ArithCoh.Archimedean.ThetaFamily.originalRestrictedInclusion_frame' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.originalMorphismDualSection_eq_smul_restrict : ∀ {X : AlgebraicGeometry.Scheme}
+  {M : X.Modules} {U : X.Opens} (j : M ⟶ SheafOfModules.unit X.ringCatSheaf) (ξ : ↑(M.presheaf.obj (Opposite.op U)))
+  (hξ : AlgebraicGeometry.Scheme.Modules.IsFrameOn ξ U) {V : X.Opens} (hVU : V ≤ U),
+  ArithCoh.RelativeCanonical.originalModuleHomSection j V =
+    (CategoryTheory.ConcreteCategory.hom (X.presheaf.map (CategoryTheory.homOfLE hVU).op))
+        ((CategoryTheory.ConcreteCategory.hom (AlgebraicGeometry.Scheme.Modules.Hom.app j U)) ξ) •
+      (CategoryTheory.ConcreteCategory.hom (M.dual.presheaf.map (CategoryTheory.homOfLE hVU).op))
+        (AlgebraicGeometry.Scheme.Modules.dualFrame ξ hξ)
+'ArithCoh.Archimedean.ThetaFamily.originalMorphismDualSection_eq_smul_restrict' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.originalMorphismDualSection_eq_smul : ∀ {X : AlgebraicGeometry.Scheme} {M : X.Modules}
+  {U : X.Opens} (j : M ⟶ SheafOfModules.unit X.ringCatSheaf) (ξ : ↑(M.presheaf.obj (Opposite.op U)))
+  (hξ : AlgebraicGeometry.Scheme.Modules.IsFrameOn ξ U),
+  ArithCoh.RelativeCanonical.originalModuleHomSection j U =
+    (have this := (CategoryTheory.ConcreteCategory.hom (AlgebraicGeometry.Scheme.Modules.Hom.app j U)) ξ;
+      this) •
+      AlgebraicGeometry.Scheme.Modules.dualFrame ξ hξ
+'ArithCoh.Archimedean.ThetaFamily.originalMorphismDualSection_eq_smul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.originalMorphismDualSection_restrict_eq_smul : ∀ {X : AlgebraicGeometry.Scheme}
+  {M : X.Modules} {U : X.Opens} (j : M ⟶ SheafOfModules.unit X.ringCatSheaf) (ξ : ↑(M.presheaf.obj (Opposite.op U)))
+  (hξ : AlgebraicGeometry.Scheme.Modules.IsFrameOn ξ U) {V : X.Opens} (hVU : V ≤ U),
+  (CategoryTheory.ConcreteCategory.hom (M.dual.presheaf.map (CategoryTheory.homOfLE hVU).op))
+      (ArithCoh.RelativeCanonical.originalModuleHomSection j U) =
+    (CategoryTheory.ConcreteCategory.hom (X.presheaf.map (CategoryTheory.homOfLE hVU).op))
+        ((CategoryTheory.ConcreteCategory.hom (AlgebraicGeometry.Scheme.Modules.Hom.app j U)) ξ) •
+      (CategoryTheory.ConcreteCategory.hom (M.dual.presheaf.map (CategoryTheory.homOfLE hVU).op))
+        (AlgebraicGeometry.Scheme.Modules.dualFrame ξ hξ)
+'ArithCoh.Archimedean.ThetaFamily.originalMorphismDualSection_restrict_eq_smul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.originalDivisorOuterSection : {X : AlgebraicGeometry.Scheme} →
+  {M N : X.Modules} →
+    (M ⟶ SheafOfModules.unit X.ringCatSheaf) →
+      ↑(N.presheaf.obj (Opposite.op ⊤)) →
+        (V : X.Opens) →
+          (↑(X.presheaf.obj (Opposite.op V)))ˣ →
+            ↑((ArithCoh.RelativeCanonical.sheafTensor M.dual N).presheaf.obj (Opposite.op V))
+'ArithCoh.Archimedean.ThetaFamily.originalDivisorOuterSection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+def ArithCoh.Archimedean.ThetaFamily.originalDivisorOuterSection : {X : AlgebraicGeometry.Scheme} →
+  {M N : X.Modules} →
+    (M ⟶ SheafOfModules.unit X.ringCatSheaf) →
+      ↑(N.presheaf.obj (Opposite.op ⊤)) →
+        (V : X.Opens) →
+          (↑(X.presheaf.obj (Opposite.op V)))ˣ →
+            ↑((ArithCoh.RelativeCanonical.sheafTensor M.dual N).presheaf.obj (Opposite.op V)) :=
+fun {X} {M N} j t V u₀ =>
+  (ArithCoh.SerreLambda.sheafTensorSection M.dual N V)
+    (ArithCoh.RelativeCanonical.originalModuleHomSection j V ⊗ₜ[↑(X.presheaf.obj (Opposite.op V))]
+      (↑u₀⁻¹ •
+        (CategoryTheory.ConcreteCategory.hom
+            (N.presheaf.map
+              (CategoryTheory.homOfLE (ArithCoh.Archimedean.ThetaFamily.originalDivisorOuterSection._proof_2 V)).op))
+          t))
+@ArithCoh.Archimedean.ThetaFamily.originalDivisorOuterSection_eq_ratio : ∀ {X : AlgebraicGeometry.Scheme}
+  {M N : X.Modules} (j : M ⟶ SheafOfModules.unit X.ringCatSheaf) (s : ↑(M.presheaf.obj (Opposite.op ⊤)))
+  (hs : AlgebraicGeometry.Scheme.Modules.IsFrameOn s ⊤) (t : ↑(N.presheaf.obj (Opposite.op ⊤))) (V : X.Opens)
+  (u₀ : (↑(X.presheaf.obj (Opposite.op V)))ˣ),
+  ArithCoh.Archimedean.ThetaFamily.originalDivisorOuterSection j t V u₀ =
+    ((CategoryTheory.ConcreteCategory.hom
+            (X.presheaf.map
+              (CategoryTheory.homOfLE
+                  (have this := le_top;
+                  this)).op))
+          ((CategoryTheory.ConcreteCategory.hom (AlgebraicGeometry.Scheme.Modules.Hom.app j ⊤)) s) *
+        ↑u₀⁻¹) •
+      (CategoryTheory.ConcreteCategory.hom
+          ((ArithCoh.RelativeCanonical.sheafTensor M.dual N).presheaf.map
+            (CategoryTheory.homOfLE
+                (have this := le_top;
+                this)).op))
+        ((ArithCoh.SerreLambda.sheafTensorSection M.dual N ⊤)
+          (AlgebraicGeometry.Scheme.Modules.dualFrame s hs ⊗ₜ[↑(X.presheaf.obj (Opposite.op ⊤))] t))
+'ArithCoh.Archimedean.ThetaFamily.originalDivisorOuterSection_eq_ratio' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.originalDivisorFixedSection_inclusion : ∀ {X : AlgebraicGeometry.Scheme}
+  {N : X.Modules} (j₀ : N ⟶ SheafOfModules.unit X.ringCatSheaf) (t : ↑(N.presheaf.obj (Opposite.op ⊤))) (V : X.Opens)
+  (u₀ : (↑(X.presheaf.obj (Opposite.op V)))ˣ),
+  (CategoryTheory.ConcreteCategory.hom
+          (X.presheaf.map
+            (CategoryTheory.homOfLE
+                (have this := le_top;
+                this)).op))
+        ((CategoryTheory.ConcreteCategory.hom (AlgebraicGeometry.Scheme.Modules.Hom.app j₀ ⊤)) t) =
+      ↑u₀ →
+    (CategoryTheory.ConcreteCategory.hom (AlgebraicGeometry.Scheme.Modules.Hom.app j₀ V))
+        (↑u₀⁻¹ •
+          (CategoryTheory.ConcreteCategory.hom
+              (N.presheaf.map
+                (CategoryTheory.homOfLE
+                    (have this := le_top;
+                    this)).op))
+            t) =
+      1
+'ArithCoh.Archimedean.ThetaFamily.originalDivisorFixedSection_inclusion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.originalRestrictedInclusion_globalEquation : ∀ {X : AlgebraicGeometry.Scheme}
+  {M : X.Modules} (j : M ⟶ SheafOfModules.unit X.ringCatSheaf) (U : X.Opens) (s : ↑(M.presheaf.obj (Opposite.op U)))
+  (hs : AlgebraicGeometry.Scheme.Modules.IsFrameOn s U) (H : ↑(X.presheaf.obj (Opposite.op ⊤))),
+  (CategoryTheory.ConcreteCategory.hom (AlgebraicGeometry.Scheme.Modules.Hom.app j U)) s =
+      (CategoryTheory.ConcreteCategory.hom
+          (X.presheaf.map
+            (CategoryTheory.homOfLE
+                (have this := le_top;
+                this)).op))
+        H →
+    (CategoryTheory.ConcreteCategory.hom
+          (AlgebraicGeometry.Scheme.Modules.Hom.app (ArithCoh.Archimedean.ThetaFamily.originalRestrictedInclusion j U)
+            ⊤))
+        ((CategoryTheory.ConcreteCategory.hom
+            (AlgebraicGeometry.Scheme.Modules.Hom.app
+              (ArithCoh.RelativeCanonical.sectionFrameRestrictionUnitIso M U s hs).inv ⊤))
+          1) =
+      (CategoryTheory.ConcreteCategory.hom (AlgebraicGeometry.Scheme.Hom.appTop U.ι)) H
+'ArithCoh.Archimedean.ThetaFamily.originalRestrictedInclusion_globalEquation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.originalPulledInclusion_globalEquation : ∀ {X : AlgebraicGeometry.Scheme}
+  {M : X.Modules} {Y : AlgebraicGeometry.Scheme} (j : M ⟶ SheafOfModules.unit X.ringCatSheaf) (U : X.Opens)
+  (s : ↑(M.presheaf.obj (Opposite.op U))) (hs : AlgebraicGeometry.Scheme.Modules.IsFrameOn s U)
+  (H : ↑(X.presheaf.obj (Opposite.op ⊤))),
+  (CategoryTheory.ConcreteCategory.hom (AlgebraicGeometry.Scheme.Modules.Hom.app j U)) s =
+      (CategoryTheory.ConcreteCategory.hom
+          (X.presheaf.map
+            (CategoryTheory.homOfLE
+                (have this := le_top;
+                this)).op))
+        H →
+    ∀ (f : Y ⟶ ↑U),
+      (CategoryTheory.ConcreteCategory.hom
+            (AlgebraicGeometry.Scheme.Modules.Hom.app
+              (ArithCoh.Archimedean.ThetaFamily.originalPulledInclusion f
+                (ArithCoh.Archimedean.ThetaFamily.originalRestrictedInclusion j U))
+              ⊤))
+          (ArithCoh.Archimedean.ThetaFamily.originalFramedPullbackSection f
+            (ArithCoh.RelativeCanonical.sectionFrameRestrictionUnitIso M U s hs)) =
+        (CategoryTheory.ConcreteCategory.hom (AlgebraicGeometry.Scheme.Hom.appTop f))
+          ((CategoryTheory.ConcreteCategory.hom (AlgebraicGeometry.Scheme.Hom.appTop U.ι)) H)
+'ArithCoh.Archimedean.ThetaFamily.originalPulledInclusion_globalEquation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.originalDivisorOuterSection_isFrame : ∀ {X : AlgebraicGeometry.Scheme}
+  {M N : X.Modules} (j : M ⟶ SheafOfModules.unit X.ringCatSheaf) (s : ↑(M.presheaf.obj (Opposite.op ⊤))),
+  AlgebraicGeometry.Scheme.Modules.IsFrameOn s ⊤ →
+    ∀ (t : ↑(N.presheaf.obj (Opposite.op ⊤))),
+      AlgebraicGeometry.Scheme.Modules.IsFrameOn t ⊤ →
+        ∀ (V : X.Opens) (u u₀ : (↑(X.presheaf.obj (Opposite.op V)))ˣ),
+          (CategoryTheory.ConcreteCategory.hom
+                  (X.presheaf.map
+                    (CategoryTheory.homOfLE
+                        (have this := le_top;
+                        this)).op))
+                ((CategoryTheory.ConcreteCategory.hom (AlgebraicGeometry.Scheme.Modules.Hom.app j ⊤)) s) =
+              ↑u →
+            AlgebraicGeometry.Scheme.Modules.IsFrameOn
+              (ArithCoh.Archimedean.ThetaFamily.originalDivisorOuterSection j t V u₀) V
+'ArithCoh.Archimedean.ThetaFamily.originalDivisorOuterSection_isFrame' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.originalDivisorLineTransition : ∀ {X : AlgebraicGeometry.Scheme} {M N : X.Modules}
+  (j : M ⟶ SheafOfModules.unit X.ringCatSheaf) (s : ↑(M.presheaf.obj (Opposite.op ⊤)))
+  (hs : AlgebraicGeometry.Scheme.Modules.IsFrameOn s ⊤) (t : ↑(N.presheaf.obj (Opposite.op ⊤)))
+  (ht : AlgebraicGeometry.Scheme.Modules.IsFrameOn t ⊤) (V : X.Opens) (u u₀ : (↑(X.presheaf.obj (Opposite.op V)))ˣ)
+  (hu :
+    (CategoryTheory.ConcreteCategory.hom
+          (X.presheaf.map
+            (CategoryTheory.homOfLE
+                (have this := le_top;
+                this)).op))
+        ((CategoryTheory.ConcreteCategory.hom (AlgebraicGeometry.Scheme.Modules.Hom.app j ⊤)) s) =
+      ↑u),
+  ArithCoh.RelativeCanonical.lineTransition
+      (ArithCoh.Archimedean.ThetaFamily.originalSectionCoordinates
+        ((ArithCoh.SerreLambda.sheafTensorSection M.dual N ⊤)
+          (AlgebraicGeometry.Scheme.Modules.dualFrame s hs ⊗ₜ[↑(X.presheaf.obj (Opposite.op ⊤))] t))
+        (ArithCoh.Archimedean.ThetaFamily.originalTensorFrame_isFrame (AlgebraicGeometry.Scheme.Modules.dualFrame s hs)
+          t (AlgebraicGeometry.Scheme.Modules.isFrameOn_dualFrame s hs) ht))
+      (ArithCoh.Archimedean.ThetaFamily.originalSectionCoordinates
+        (ArithCoh.Archimedean.ThetaFamily.originalDivisorOuterSection j t V u₀)
+        (ArithCoh.Archimedean.ThetaFamily.originalDivisorOuterSection_isFrame j s hs t ht V u u₀ hu))
+      V le_top le_rfl =
+    ↑u * ↑u₀⁻¹
+'ArithCoh.Archimedean.ThetaFamily.originalDivisorLineTransition' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.originalEquation_isUnit_on_basicOpen : ∀ {X : AlgebraicGeometry.Scheme}
+  (H : ↑(X.presheaf.obj (Opposite.op ⊤))),
+  ∀ V ≤ X.basicOpen H,
+    IsUnit
+      ((CategoryTheory.ConcreteCategory.hom
+          (X.presheaf.map
+            (CategoryTheory.homOfLE
+                (have this := le_top;
+                this)).op))
+        H)
+'ArithCoh.Archimedean.ThetaFamily.originalEquation_isUnit_on_basicOpen' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.originalEquationUnit : {X : AlgebraicGeometry.Scheme} →
+  (H : ↑(X.presheaf.obj (Opposite.op ⊤))) → (V : X.Opens) → V ≤ X.basicOpen H → (↑(X.presheaf.obj (Opposite.op V)))ˣ
+'ArithCoh.Archimedean.ThetaFamily.originalEquationUnit' depends on axioms: [propext, Classical.choice, Quot.sound]
+def ArithCoh.Archimedean.ThetaFamily.originalEquationUnit : {X : AlgebraicGeometry.Scheme} →
+  (H : ↑(X.presheaf.obj (Opposite.op ⊤))) → (V : X.Opens) → V ≤ X.basicOpen H → (↑(X.presheaf.obj (Opposite.op V)))ˣ :=
+fun {X} H V hV => (ArithCoh.Archimedean.ThetaFamily.originalEquation_isUnit_on_basicOpen H V hV).unit
+@ArithCoh.Archimedean.ThetaFamily.originalEquationUnit_val : ∀ {X : AlgebraicGeometry.Scheme}
+  (H : ↑(X.presheaf.obj (Opposite.op ⊤))) (V : X.Opens) (hV : V ≤ X.basicOpen H),
+  ↑(ArithCoh.Archimedean.ThetaFamily.originalEquationUnit H V hV) =
+    (CategoryTheory.ConcreteCategory.hom
+        (X.presheaf.map
+          (CategoryTheory.homOfLE
+              (have this := le_top;
+              this)).op))
+      H
+'ArithCoh.Archimedean.ThetaFamily.originalEquationUnit_val' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.originalEquationPairOpen : {X : AlgebraicGeometry.Scheme} →
+  ↑(X.presheaf.obj (Opposite.op ⊤)) → ↑(X.presheaf.obj (Opposite.op ⊤)) → X.Opens
+'ArithCoh.Archimedean.ThetaFamily.originalEquationPairOpen' depends on axioms: [propext, Classical.choice, Quot.sound]
+def ArithCoh.Archimedean.ThetaFamily.originalEquationPairOpen : {X : AlgebraicGeometry.Scheme} →
+  ↑(X.presheaf.obj (Opposite.op ⊤)) → ↑(X.presheaf.obj (Opposite.op ⊤)) → X.Opens :=
+fun {X} H H₀ => X.basicOpen H ⊓ X.basicOpen H₀
+@ArithCoh.Archimedean.ThetaFamily.originalEquationPairLeftUnit : {X : AlgebraicGeometry.Scheme} →
+  (H H₀ : ↑(X.presheaf.obj (Opposite.op ⊤))) →
+    (↑(X.presheaf.obj (Opposite.op (ArithCoh.Archimedean.ThetaFamily.originalEquationPairOpen H H₀))))ˣ
+'ArithCoh.Archimedean.ThetaFamily.originalEquationPairLeftUnit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+def ArithCoh.Archimedean.ThetaFamily.originalEquationPairLeftUnit : {X : AlgebraicGeometry.Scheme} →
+  (H H₀ : ↑(X.presheaf.obj (Opposite.op ⊤))) →
+    (↑(X.presheaf.obj (Opposite.op (ArithCoh.Archimedean.ThetaFamily.originalEquationPairOpen H H₀))))ˣ :=
+fun {X} H H₀ =>
+  ArithCoh.Archimedean.ThetaFamily.originalEquationUnit H
+    (ArithCoh.Archimedean.ThetaFamily.originalEquationPairOpen H H₀)
+    (ArithCoh.Archimedean.ThetaFamily.originalEquationPairLeftUnit._proof_1 H H₀)
+@ArithCoh.Archimedean.ThetaFamily.originalEquationPairRightUnit : {X : AlgebraicGeometry.Scheme} →
+  (H H₀ : ↑(X.presheaf.obj (Opposite.op ⊤))) →
+    (↑(X.presheaf.obj (Opposite.op (ArithCoh.Archimedean.ThetaFamily.originalEquationPairOpen H H₀))))ˣ
+'ArithCoh.Archimedean.ThetaFamily.originalEquationPairRightUnit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+def ArithCoh.Archimedean.ThetaFamily.originalEquationPairRightUnit : {X : AlgebraicGeometry.Scheme} →
+  (H H₀ : ↑(X.presheaf.obj (Opposite.op ⊤))) →
+    (↑(X.presheaf.obj (Opposite.op (ArithCoh.Archimedean.ThetaFamily.originalEquationPairOpen H H₀))))ˣ :=
+fun {X} H H₀ =>
+  ArithCoh.Archimedean.ThetaFamily.originalEquationUnit H₀
+    (ArithCoh.Archimedean.ThetaFamily.originalEquationPairOpen H H₀)
+    (ArithCoh.Archimedean.ThetaFamily.originalEquationPairRightUnit._proof_1 H H₀)
+@ArithCoh.Archimedean.ThetaFamily.complexPoint_mem_basicOpen_of_ne : ∀ {X : AlgebraicGeometry.Scheme}
+  (q : AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing } ⟶ X)
+  (H : ↑(X.presheaf.obj (Opposite.op ⊤))),
+  (CategoryTheory.ConcreteCategory.hom
+          (AlgebraicGeometry.Scheme.ΓSpecIso { carrier := ℂ, commRing := Complex.commRing }).hom)
+        ((CategoryTheory.ConcreteCategory.hom (AlgebraicGeometry.Scheme.Hom.appTop q)) H) ≠
+      0 →
+    q default ∈ X.basicOpen H
+'ArithCoh.Archimedean.ThetaFamily.complexPoint_mem_basicOpen_of_ne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

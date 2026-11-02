@@ -1,0 +1,58 @@
+Waiting for the focused check slot: faltings
+RequestProject/Faltings/Calculus/ActualOriginalResiduePointCalibration.lean:78:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (ConcreteCategory.hom (T.hom.val.app (op ((U i).ι ''ᵁ ⊤))))
+    ((ConcreteCategory.hom ((sheafTensor F G).val.map (eqToHom ⋯).op)) s)
+in the target expression
+  (ConcreteCategory.hom (Scheme.Modules.Hom.app (chartRestrictIso g i).hom ⊤))
+      ((ConcreteCategory.hom (Scheme.Modules.Hom.app T.hom ((U i).ι ''ᵁ ⊤)))
+        ((ConcreteCategory.hom ((sheafTensor F G).presheaf.map (eqToHom ⋯).op)) s)) =
+    1
+
+X : Scheme
+F G : X.Modules
+ι : Type
+U : ι → X.Opens
+A : (i : ι) → ModuleTrivialOn F (U i)
+B : (i : ι) → ModuleTrivialOn G (U i)
+hU : ⨆ i, U i = ⊤
+i : ι
+s : ↑Γ(sheafTensor F G, U i)
+hs : (tensorLineCoordinate U A B hU i (U i) ⋯) s = 1
+T : sheafTensor F G ≅ chartModule U (productChartCocycle (lineFrameCocycle U A) (lineFrameCocycle U B)) :=
+  tensorLineFrameIso U A B hU
+g : ChartCocycle U := productChartCocycle (lineFrameCocycle U A) (lineFrameCocycle U B)
+hgen : (ConcreteCategory.hom (Scheme.Modules.Hom.app T.hom (U i))) s = (chartSections g i ⋯).symm 1
+⊢ (ConcreteCategory.hom (Scheme.Modules.Hom.app (chartRestrictIso g i).hom ⊤))
+      ((ConcreteCategory.hom (Scheme.Modules.Hom.app T.hom ((U i).ι ''ᵁ ⊤)))
+        ((ConcreteCategory.hom ((sheafTensor F G).presheaf.map (eqToHom ⋯).op)) s)) =
+    1
+RequestProject/Faltings/Calculus/ActualOriginalResiduePointCalibration.lean:107:4: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (ConcreteCategory.hom (Scheme.Modules.Hom.app (pullbackLocalFrame ?f ?F ?U ?t).hom ⊤))
+    ((ConcreteCategory.hom (((Scheme.Modules.pullback ?f).obj ?F).presheaf.map (eqToHom ⋯).op))
+      ((ConcreteCategory.hom
+          (Scheme.Modules.Hom.app ((Scheme.Modules.pullbackPushforwardAdjunction ?f).unit.app ?F) ?U))
+        ?s))
+in the target expression
+  (ConcreteCategory.hom (Scheme.Modules.Hom.app (actualHorizontalResidueRestrictionFrame C E k).hom ⊤))
+      ((ConcreteCategory.hom ((actualHorizontalResidueRestriction C E).presheaf.map (eqToHom ⋯).op))
+        ((ConcreteCategory.hom
+            (Scheme.Modules.Hom.app
+              ((Scheme.Modules.pullbackPushforwardAdjunction E.ι).unit.app (actualHorizontalResidueLine C E))
+              (actualResidueFrameOpen C E k)))
+          (((actualHorizontalResidueCoordinates C E k).e (actualResidueFrameOpen C E k) ⋯).symm 1))) =
+    1
+
+K : Type
+inst✝¹ : Field K
+inst✝ : NumberField K
+C : LCIProjectiveFlatRelativeCurve K
+E : RelEffCartierDivisor C.f
+k : actualResidueFrameIndex C
+⊢ (ConcreteCategory.hom (Scheme.Modules.Hom.app (actualHorizontalResidueRestrictionFrame C E k).hom ⊤))
+      ((ConcreteCategory.hom ((actualHorizontalResidueRestriction C E).presheaf.map (eqToHom ⋯).op))
+        ((ConcreteCategory.hom
+            (Scheme.Modules.Hom.app
+              ((Scheme.Modules.pullbackPushforwardAdjunction E.ι).unit.app (actualHorizontalResidueLine C E))
+              (actualResidueFrameOpen C E k)))
+          (((actualHorizontalResidueCoordinates C E k).e (actualResidueFrameOpen C E k) ⋯).symm 1))) =
+    1

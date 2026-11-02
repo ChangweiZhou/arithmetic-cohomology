@@ -1,0 +1,22 @@
+'ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueSupportPoint_arithmetic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueSupportPoint_arithmetic : ∀ {K : Type}
+  [inst : Field K] [inst_1 : NumberField K] (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K)
+  (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f) [inst_2 : AlgebraicGeometry.IsIntegral E.D] (σ : K →+* ℂ)
+  (i : ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueSupportIndex C E σ),
+  CategoryTheory.CategoryStruct.comp
+      (↑(ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueSupportPoint C E σ i))
+      (ArithCoh.Archimedean.complexFibreι C.toProjectiveFlatRelativeCurve σ) =
+    CategoryTheory.CategoryStruct.comp
+      (AlgebraicGeometry.Spec.map
+        (CommRingCat.ofHom
+          (ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueSupportCoordinateMap C E σ i)))
+      (CategoryTheory.CategoryStruct.comp E.D.isoSpec.inv E.ι)
+'ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueSupportEmbedding_bijective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueSupportEmbedding_bijective : ∀ {K : Type}
+  [inst : Field K] [inst_1 : NumberField K] (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K)
+  (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f) [inst_2 : AlgebraicGeometry.IsIntegral E.D] (σ : K →+* ℂ),
+  Function.Bijective (ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueSupportEmbedding C E σ)
