@@ -1,0 +1,44 @@
+import RequestProject.Archimedean.ComplexProjectiveAmbientComparison
+
+/-! Complete types, axiom dependencies, and actual map/isomorphism origins.
+Source-only: run only after the actual final producer and reviewed exposure. -/
+set_option pp.proofs true
+set_option pp.proofs.threshold 1000000
+set_option pp.deepTerms true
+set_option pp.maxSteps 1000000
+set_option pp.universes true
+
+#check @ArithCoh.Archimedean.complexProjectiveAmbientComparisonHom
+#print axioms ArithCoh.Archimedean.complexProjectiveAmbientComparisonHom
+#check @ArithCoh.Archimedean.complexProjectiveAmbientComparisonHom_chart
+#print axioms ArithCoh.Archimedean.complexProjectiveAmbientComparisonHom_chart
+#check @ArithCoh.Archimedean.complexProjectiveAmbientComparison_inv_chart_hom
+#print axioms ArithCoh.Archimedean.complexProjectiveAmbientComparison_inv_chart_hom
+#check @ArithCoh.Archimedean.complexProjectiveAmbientChartComparison_inv_preimage
+#print axioms ArithCoh.Archimedean.complexProjectiveAmbientChartComparison_inv_preimage
+#check @ArithCoh.Archimedean.complexProjectiveAmbientChartComparison_inv_compatibility_inf
+#print axioms ArithCoh.Archimedean.complexProjectiveAmbientChartComparison_inv_compatibility_inf
+#check @ArithCoh.Archimedean.complexProjectiveAmbientChartComparison_inv_compatibility
+#print axioms ArithCoh.Archimedean.complexProjectiveAmbientChartComparison_inv_compatibility
+#check @ArithCoh.Archimedean.complexProjectiveAmbientComparisonInv
+#print axioms ArithCoh.Archimedean.complexProjectiveAmbientComparisonInv
+#check @ArithCoh.Archimedean.complexProjectiveAmbientComparisonInv_chart
+#print axioms ArithCoh.Archimedean.complexProjectiveAmbientComparisonInv_chart
+#check @ArithCoh.Archimedean.complexProjectiveAmbientComparison_hom_inv
+#print axioms ArithCoh.Archimedean.complexProjectiveAmbientComparison_hom_inv
+#check @ArithCoh.Archimedean.complexProjectiveAmbientComparison_inv_hom
+#print axioms ArithCoh.Archimedean.complexProjectiveAmbientComparison_inv_hom
+#check @ArithCoh.Archimedean.complexProjectiveAmbientComparisonIso
+#print axioms ArithCoh.Archimedean.complexProjectiveAmbientComparisonIso
+#check @ArithCoh.Archimedean.complexProjectiveAmbientComparisonIso_over
+#print axioms ArithCoh.Archimedean.complexProjectiveAmbientComparisonIso_over
+#check @ArithCoh.Archimedean.complexFibreCanonicalProjectiveEmbedding
+#print axioms ArithCoh.Archimedean.complexFibreCanonicalProjectiveEmbedding
+#check @ArithCoh.Archimedean.complexFibreCanonicalProjectiveEmbedding_isClosedImmersion
+#print axioms ArithCoh.Archimedean.complexFibreCanonicalProjectiveEmbedding_isClosedImmersion
+#check @ArithCoh.Archimedean.complexFibreCanonicalProjectiveEmbedding_over
+#print axioms ArithCoh.Archimedean.complexFibreCanonicalProjectiveEmbedding_over
+#print ArithCoh.Archimedean.complexProjectiveAmbientComparisonHom
+#print ArithCoh.Archimedean.complexProjectiveAmbientComparisonInv
+#print ArithCoh.Archimedean.complexProjectiveAmbientComparisonIso
+#print ArithCoh.Archimedean.complexFibreCanonicalProjectiveEmbedding

@@ -1,0 +1,763 @@
+{
+  "target": "FaltingsChiInsertion.FaltingsRRActualCompatibleScalarExtension",
+  "purpose": "EXACT existing nonacyclic insertion/cohomology scalar for actual S6 specialization,not new theory or Haar/final RR conclusion",
+  "fresh": [
+    {
+      "source": "/private/tmp/arithmetic-faltings-latest/RequestProject/FiniteHermitian/HarmonicDecomposition.lean",
+      "original_sha256": "17eeb24cc87cc53ac335117340e77496d746c1652bc51167ab337a81b363e4fb",
+      "notes": [
+        "Explicitly omit only five diagnosed unused inherited finite-dimensional instances;proof bodies unchanged,no diagnostic suppression.",
+        "Also omit newly exposed inherited unused W instance at differential_sourceCoordinate.",
+        "Remove unused global codomain finite-dimensional binder to avoid recursively inherited unused-instance warnings;actual arithmetic endpoint unchanged;all proof bodies unchanged."
+      ],
+      "removed_nondefault_options": [],
+      "module": "FaltingsChiInsertion.RequestProject_FiniteHermitian_HarmonicDecomposition",
+      "original_module": "RequestProject.FiniteHermitian.HarmonicDecomposition",
+      "adapted": "FaltingsChiInsertion/RequestProject_FiniteHermitian_HarmonicDecomposition.lean",
+      "adapted_sha256": "299141d2584bdc4b535a8e639a6c85162fbb7bba2c854001d3de749d137b30dd"
+    },
+    {
+      "source": "/private/tmp/arithmetic-faltings-latest/rr/FaltingsRRActualCompatibleProductL2.lean",
+      "original_sha256": "39d76a597ed0a546762979971e4b755aa13d1c458d6f355a53b8639e9cbdafde",
+      "notes": [],
+      "removed_nondefault_options": [],
+      "module": "FaltingsChiInsertion.FaltingsRRActualCompatibleProductL2",
+      "original_module": "FaltingsRRActualCompatibleProductL2",
+      "adapted": "FaltingsChiInsertion/FaltingsRRActualCompatibleProductL2.lean",
+      "adapted_sha256": "557644065ac45f6b8827eb9456ea8ed8707c7c74f9eae956347cc16aaf6b0189"
+    },
+    {
+      "source": "/private/tmp/arithmetic-faltings-latest/RequestProject/FiniteHermitian/DeterminantSum.lean",
+      "original_sha256": "9d2dcb65663b8d6d149bed9a114b5e5117db622b319a42456abb952932b68bed",
+      "notes": [],
+      "removed_nondefault_options": [],
+      "module": "FaltingsChiInsertion.RequestProject_FiniteHermitian_DeterminantSum",
+      "original_module": "RequestProject.FiniteHermitian.DeterminantSum",
+      "adapted": "FaltingsChiInsertion/RequestProject_FiniteHermitian_DeterminantSum.lean",
+      "adapted_sha256": "9d2dcb65663b8d6d149bed9a114b5e5117db622b319a42456abb952932b68bed"
+    },
+    {
+      "source": "/private/tmp/arithmetic-faltings-latest/RequestProject/FiniteHermitian/HarmonicDeterminant.lean",
+      "original_sha256": "83ef930b4a29e905d6bc3142de50bcc5db634817ab6fa81ee47ecde1090bc26c",
+      "notes": [
+        "Explicitly omit only four diagnosed unused codomain-finiteness instances;body unchanged.",
+        "Remove now-redundant global codomain-finiteness instance after the reused harmonic API omits it;actual source/target term types and proof bodies unchanged."
+      ],
+      "removed_nondefault_options": [],
+      "module": "FaltingsChiInsertion.RequestProject_FiniteHermitian_HarmonicDeterminant",
+      "original_module": "RequestProject.FiniteHermitian.HarmonicDeterminant",
+      "adapted": "FaltingsChiInsertion/RequestProject_FiniteHermitian_HarmonicDeterminant.lean",
+      "adapted_sha256": "b86734018928c01f31b57046d112f4e1155ecd6aafed8bb6010901d5c13effad"
+    },
+    {
+      "source": "/private/tmp/arithmetic-faltings-latest/RequestProject/FiniteHermitian/HarmonicCohomology.lean",
+      "original_sha256": "d3f8c73f2f5d42712e93c0bacfe098c6ee54d7593cb770421de495ccfb6ee949",
+      "notes": [
+        "Remove diagnosed redundant codomain-finiteness instance inherited only through the old harmonic API;original quotient/equivalence bodies unchanged."
+      ],
+      "removed_nondefault_options": [],
+      "module": "FaltingsChiInsertion.RequestProject_FiniteHermitian_HarmonicCohomology",
+      "original_module": "RequestProject.FiniteHermitian.HarmonicCohomology",
+      "adapted": "FaltingsChiInsertion/RequestProject_FiniteHermitian_HarmonicCohomology.lean",
+      "adapted_sha256": "cbd10a81bbd83e8fbc3a213c41f43e8689289c1d23e2ae55898f0ea2e76f5286"
+    },
+    {
+      "source": "/private/tmp/arithmetic-faltings-latest/RequestProject/FiniteHermitian/CohomologyDeterminant.lean",
+      "original_sha256": "209f024d75453d0a39b5eb365e69b96dbced7c0cd12af86a18f8722396f6ff82",
+      "notes": [
+        "Remove redundant inherited W-finiteness instance for explicit finite-basis contraction;actual maps/basis data/proof bodies unchanged."
+      ],
+      "removed_nondefault_options": [],
+      "module": "FaltingsChiInsertion.RequestProject_FiniteHermitian_CohomologyDeterminant",
+      "original_module": "RequestProject.FiniteHermitian.CohomologyDeterminant",
+      "adapted": "FaltingsChiInsertion/RequestProject_FiniteHermitian_CohomologyDeterminant.lean",
+      "adapted_sha256": "deefe4c8d993c2be693327b0f90fe60a0e54f3d482c9cd6482ea3fdac024fcf8"
+    },
+    {
+      "source": "/private/tmp/arithmetic-faltings-latest/rr/FaltingsOriginalInsertionContraction.lean",
+      "original_sha256": "9ea79c6e7745f84cb9d505129fd0de60ee14203b8efd5c11ee91a1a625842f88",
+      "notes": [
+        "Remove inherited unused W-finiteness instance diagnosed at the explicit adapted-generator contraction;body unchanged."
+      ],
+      "removed_nondefault_options": [],
+      "module": "FaltingsChiInsertion.FaltingsOriginalInsertionContraction",
+      "original_module": "FaltingsOriginalInsertionContraction",
+      "adapted": "FaltingsChiInsertion/FaltingsOriginalInsertionContraction.lean",
+      "adapted_sha256": "869575dd5e318770f47a7b50ccb3c694473f0630d078b659fbe497e0f4503eee"
+    },
+    {
+      "source": "/private/tmp/arithmetic-faltings-latest/RequestProject/Archimedean/ComplexPointInsertion/ExteriorExactRows.lean",
+      "original_sha256": "1c35beca98c8cea11666831e0dbde7d6cb49d907ace7d36db62547ce88b0aef5",
+      "notes": [
+        "Explicitly omit diagnosed redundant middle-term finite-dimension binder at rowFinrank;exact row proof unchanged.",
+        "Also omit inherited redundant B-finiteness at rowExterior_eq after rowFinrank signature correction."
+      ],
+      "removed_nondefault_options": [],
+      "module": "FaltingsChiInsertion.RequestProject_Archimedean_ComplexPointInsertion_ExteriorExactRows",
+      "original_module": "RequestProject.Archimedean.ComplexPointInsertion.ExteriorExactRows",
+      "adapted": "FaltingsChiInsertion/RequestProject_Archimedean_ComplexPointInsertion_ExteriorExactRows.lean",
+      "adapted_sha256": "451bf1ffcd108e29f06e5087b5675cf44ba282c308e957f1d26dae91e5ed46ab"
+    },
+    {
+      "source": "/private/tmp/arithmetic-faltings-latest/rr/FaltingsOriginalInsertionLiftContraction.lean",
+      "original_sha256": "bb196fba1649833affd5991d02be0e6749b38819107fd8543e38fd8ccc4adea1",
+      "notes": [
+        "Remove only diagnosed inherited unused codomain finiteness in explicit finite-basis lift/contraction;all equations/proof bodies unchanged."
+      ],
+      "removed_nondefault_options": [],
+      "module": "FaltingsChiInsertion.FaltingsOriginalInsertionLiftContraction",
+      "original_module": "FaltingsOriginalInsertionLiftContraction",
+      "adapted": "FaltingsChiInsertion/FaltingsOriginalInsertionLiftContraction.lean",
+      "adapted_sha256": "7fe2a351f5c5a261ae49633c628ed6e53025284250e061b02d0b01c2683eea61"
+    },
+    {
+      "source": "/private/tmp/arithmetic-faltings-latest/RequestProject/Archimedean/ComplexPointInsertion/ExteriorContraction.lean",
+      "original_sha256": "cde83f19003efaee148417c226ed49764bbc2c192a75f3cfe2d75fcdc6cd02c8",
+      "notes": [],
+      "removed_nondefault_options": [],
+      "module": "FaltingsChiInsertion.RequestProject_Archimedean_ComplexPointInsertion_ExteriorContraction",
+      "original_module": "RequestProject.Archimedean.ComplexPointInsertion.ExteriorContraction",
+      "adapted": "FaltingsChiInsertion/RequestProject_Archimedean_ComplexPointInsertion_ExteriorContraction.lean",
+      "adapted_sha256": "cde83f19003efaee148417c226ed49764bbc2c192a75f3cfe2d75fcdc6cd02c8"
+    },
+    {
+      "source": "/private/tmp/arithmetic-faltings-latest/RequestProject/Archimedean/ComplexPointInsertion/ComplexPointTwoInsertionCore.lean",
+      "original_sha256": "a8e72b3fecd8e49b5b70ddf62d65e84dd193b6f4afe896685f39605cc24a9d39",
+      "notes": [
+        "ONLY literal24-line imageFiveTermInsertion definition;all geometric/two-point transitivity code excluded"
+      ],
+      "removed_nondefault_options": [],
+      "module": "FaltingsChiInsertion.RequestProject_Archimedean_ComplexPointInsertion_ComplexPointTwoInsertionCore",
+      "original_module": "RequestProject.Archimedean.ComplexPointInsertion.ComplexPointTwoInsertionCore",
+      "adapted": "FaltingsChiInsertion/RequestProject_Archimedean_ComplexPointInsertion_ComplexPointTwoInsertionCore.lean",
+      "adapted_sha256": "2723692e47a80a3ddc0adadb91ba6419a6fb7fd7b2e7db274778d5a41342ce81"
+    },
+    {
+      "source": "/private/tmp/arithmetic-faltings-latest/rr/FaltingsImageInsertionDensity.lean",
+      "original_sha256": "eb29b3af6f916ae2f042c97ae219f40e77defe9845ccff6a918379bbad29dcee",
+      "notes": [],
+      "removed_nondefault_options": [],
+      "module": "FaltingsChiInsertion.FaltingsImageInsertionDensity",
+      "original_module": "FaltingsImageInsertionDensity",
+      "adapted": "FaltingsChiInsertion/FaltingsImageInsertionDensity.lean",
+      "adapted_sha256": "28c7c3bd1cb252ef9d2c379a5578dccae04791f92f7d2907350418a581abde3c",
+      "diagnosed_unused_binder_repairs": [
+        {
+          "declaration": "imageRowDeterminantScalar_smul",
+          "omit": "[FiniteDimensional \u2102 B]",
+          "diagnostic_log": "/private/tmp/faltings-chi-original-terms-20261030/logs/FaltingsChiInsertion.FaltingsImageInsertionDensity-current-0.log",
+          "body_changed": false
+        },
+        {
+          "declaration": "imageFiveTermInsertion_basis_mul",
+          "omit": "[FiniteDimensional \u2102 A\u2081]",
+          "diagnostic_log": "/private/tmp/faltings-chi-original-terms-20261030/logs/FaltingsChiInsertion.FaltingsImageInsertionDensity-current-0.log",
+          "body_changed": false
+        },
+        {
+          "declaration": "imageRowDeterminantScalar_ne_zero",
+          "omit": "[FiniteDimensional \u2102 B]",
+          "diagnostic_log": "/private/tmp/faltings-chi-original-terms-20261030/logs/FaltingsChiInsertion.FaltingsImageInsertionDensity-current-1.log",
+          "body_changed": false
+        },
+        {
+          "declaration": "imageFiveTermInsertion_basis",
+          "omit": "[FiniteDimensional \u2102 A\u2081]",
+          "diagnostic_log": "/private/tmp/faltings-chi-original-terms-20261030/logs/FaltingsChiInsertion.FaltingsImageInsertionDensity-current-1.log",
+          "body_changed": false
+        },
+        {
+          "declaration": "imageFiveTermInsertion_basis_coordinate",
+          "omit": "[FiniteDimensional \u2102 A\u2081]",
+          "diagnostic_log": "/private/tmp/faltings-chi-original-terms-20261030/logs/FaltingsChiInsertion.FaltingsImageInsertionDensity-current-2.log",
+          "body_changed": false
+        },
+        {
+          "declaration": "imageFiveTermInsertionScalar_ne_zero",
+          "omit": "[FiniteDimensional \u2102 A\u2081]",
+          "diagnostic_log": "/private/tmp/faltings-chi-original-terms-20261030/logs/FaltingsChiInsertion.FaltingsImageInsertionDensity-current-2.log",
+          "body_changed": false
+        },
+        {
+          "declaration": "imageFiveTermInsertion_scalar_generator",
+          "omit": "[FiniteDimensional \u2102 A\u2081]",
+          "diagnostic_log": "/private/tmp/faltings-chi-original-terms-20261030/logs/FaltingsChiInsertion.FaltingsImageInsertionDensity-current-2.log",
+          "body_changed": false
+        },
+        {
+          "declaration": "imageFiveTermInsertion_basis_coordinate_norm",
+          "omit": "[FiniteDimensional \u2102 A\u2081]",
+          "diagnostic_log": "/private/tmp/faltings-chi-original-terms-20261030/logs/FaltingsChiInsertion.FaltingsImageInsertionDensity-current-3.log",
+          "body_changed": false
+        },
+        {
+          "declaration": "imageFiveTermInsertionScalar_eq_basis",
+          "omit": "[FiniteDimensional \u2102 A\u2081]",
+          "diagnostic_log": "/private/tmp/faltings-chi-original-terms-20261030/logs/FaltingsChiInsertion.FaltingsImageInsertionDensity-current-3.log",
+          "body_changed": false
+        }
+      ]
+    },
+    {
+      "source": "/private/tmp/arithmetic-faltings-latest/rr/FaltingsRRActualCompatibleExtensionRows.lean",
+      "original_sha256": "8ae23f0dd31c92cf944baaae73cfb345b60730f6025bdd96368488a01bdf7414",
+      "notes": [],
+      "removed_nondefault_options": [],
+      "module": "FaltingsChiInsertion.FaltingsRRActualCompatibleExtensionRows",
+      "original_module": "FaltingsRRActualCompatibleExtensionRows",
+      "adapted": "FaltingsChiInsertion/FaltingsRRActualCompatibleExtensionRows.lean",
+      "adapted_sha256": "a8885671514e34b650ea27026a928e71fc9dc354df39201ec9bb10500bd59380",
+      "diagnosed_unused_binder_repairs": [
+        {
+          "declaration": "h_mk",
+          "omit": "[FiniteDimensional \u2102 V] [FiniteDimensional \u2102 W] [FiniteDimensional \u2102 Q]",
+          "diagnostic_log": "/private/tmp/faltings-chi-original-terms-20261030/logs/FaltingsChiInsertion.FaltingsRRActualCompatibleExtensionRows-current-0.log",
+          "body_changed": false
+        },
+        {
+          "declaration": "f_injective",
+          "omit": "[FiniteDimensional \u2102 V] [FiniteDimensional \u2102 W] [FiniteDimensional \u2102 Q]",
+          "diagnostic_log": "/private/tmp/faltings-chi-original-terms-20261030/logs/FaltingsChiInsertion.FaltingsRRActualCompatibleExtensionRows-current-0.log",
+          "body_changed": false
+        },
+        {
+          "declaration": "f_q_exact",
+          "omit": "[FiniteDimensional \u2102 V] [FiniteDimensional \u2102 W] [FiniteDimensional \u2102 Q]",
+          "diagnostic_log": "/private/tmp/faltings-chi-original-terms-20261030/logs/FaltingsChiInsertion.FaltingsRRActualCompatibleExtensionRows-current-0.log",
+          "body_changed": false
+        },
+        {
+          "declaration": "q_delta_exact",
+          "omit": "[FiniteDimensional \u2102 V] [FiniteDimensional \u2102 W] [FiniteDimensional \u2102 Q]",
+          "diagnostic_log": "/private/tmp/faltings-chi-original-terms-20261030/logs/FaltingsChiInsertion.FaltingsRRActualCompatibleExtensionRows-current-0.log",
+          "body_changed": false
+        },
+        {
+          "declaration": "delta_h_exact",
+          "omit": "[FiniteDimensional \u2102 V] [FiniteDimensional \u2102 W] [FiniteDimensional \u2102 Q]",
+          "diagnostic_log": "/private/tmp/faltings-chi-original-terms-20261030/logs/FaltingsChiInsertion.FaltingsRRActualCompatibleExtensionRows-current-0.log",
+          "body_changed": false
+        },
+        {
+          "declaration": "h_surjective",
+          "omit": "[FiniteDimensional \u2102 V] [FiniteDimensional \u2102 W] [FiniteDimensional \u2102 Q]",
+          "diagnostic_log": "/private/tmp/faltings-chi-original-terms-20261030/logs/FaltingsChiInsertion.FaltingsRRActualCompatibleExtensionRows-current-0.log",
+          "body_changed": false
+        },
+        {
+          "declaration": "boundaryMap_bijective",
+          "omit": "[FiniteDimensional \u2102 W]",
+          "diagnostic_log": "/private/tmp/faltings-chi-original-terms-20261030/logs/FaltingsChiInsertion.FaltingsRRActualCompatibleExtensionRows-current-1.log",
+          "body_changed": false
+        }
+      ]
+    },
+    {
+      "source": "/private/tmp/arithmetic-faltings-latest/rr/FaltingsRRActualCompatibleExtensionContraction.lean",
+      "original_sha256": "4d05d0d3383490cb35ef638ffa9db3d68eb2b0bd196ae32131605cbe9b0d186f",
+      "notes": [],
+      "removed_nondefault_options": [],
+      "module": "FaltingsChiInsertion.FaltingsRRActualCompatibleExtensionContraction",
+      "original_module": "FaltingsRRActualCompatibleExtensionContraction",
+      "adapted": "FaltingsChiInsertion/FaltingsRRActualCompatibleExtensionContraction.lean",
+      "adapted_sha256": "66f75c90a25613b4d843977b5e320d5af63f8b0f056cb2542f21b8ce1c05ef6b",
+      "diagnosed_unused_binder_repairs": [
+        {
+          "declaration": "contraction_sections",
+          "omit": "[FiniteDimensional \u2102 W]",
+          "diagnostic_log": "/private/tmp/faltings-chi-original-terms-20261030/logs/FaltingsChiInsertion.FaltingsRRActualCompatibleExtensionContraction-current-0.log",
+          "body_changed": false
+        },
+        {
+          "declaration": "contraction_sections_coordinate",
+          "omit": "[FiniteDimensional \u2102 W]",
+          "diagnostic_log": "/private/tmp/faltings-chi-original-terms-20261030/logs/FaltingsChiInsertion.FaltingsRRActualCompatibleExtensionContraction-current-1.log",
+          "body_changed": false
+        }
+      ]
+    },
+    {
+      "source": "/private/tmp/arithmetic-faltings-latest/RequestProject/DRR/InsertionMaps/Filtration.lean",
+      "original_sha256": "ee1ab3a0a19ba17c51319f833331f006350776c9162a4c2342c740959b8a78ef",
+      "notes": [],
+      "removed_nondefault_options": [],
+      "module": "FaltingsChiInsertion.RequestProject_DRR_InsertionMaps_Filtration",
+      "original_module": "RequestProject.DRR.InsertionMaps.Filtration",
+      "adapted": "FaltingsChiInsertion/RequestProject_DRR_InsertionMaps_Filtration.lean",
+      "adapted_sha256": "ee1ab3a0a19ba17c51319f833331f006350776c9162a4c2342c740959b8a78ef"
+    },
+    {
+      "source": "/private/tmp/arithmetic-faltings-latest/RequestProject/Archimedean/ComplexPointInsertion/ExteriorFiltration.lean",
+      "original_sha256": "23faa1ef0e660ec2b6ad92163f9bad7aa0209b472f8792bcda24a7ced1d98838",
+      "notes": [],
+      "removed_nondefault_options": [],
+      "module": "FaltingsChiInsertion.RequestProject_Archimedean_ComplexPointInsertion_ExteriorFiltration",
+      "original_module": "RequestProject.Archimedean.ComplexPointInsertion.ExteriorFiltration",
+      "adapted": "FaltingsChiInsertion/RequestProject_Archimedean_ComplexPointInsertion_ExteriorFiltration.lean",
+      "adapted_sha256": "e22b8072ce6ba0b6188d24e99fc0b1c7c2e3bd13873f6c384e10fc279782a246",
+      "diagnosed_unused_binder_repairs": [
+        {
+          "declaration": "rowExterior_topDetVector",
+          "omit": "[FiniteDimensional \u2102 B]",
+          "diagnostic_log": "/private/tmp/faltings-chi-original-terms-20261030/logs/FaltingsChiInsertion.RequestProject_Archimedean_ComplexPointInsertion_ExteriorFiltration-current-0.log",
+          "body_changed": false
+        },
+        {
+          "declaration": "norm_middle_crossing_scalar",
+          "omit": "[FiniteDimensional \u2102 R\u2081] [FiniteDimensional \u2102 K\u2082]",
+          "diagnostic_log": "/private/tmp/faltings-chi-original-terms-20261030/logs/FaltingsChiInsertion.RequestProject_Archimedean_ComplexPointInsertion_ExteriorFiltration-current-0.log",
+          "body_changed": false
+        },
+        {
+          "declaration": "rowExterior_filtration",
+          "omit": "[FiniteDimensional \u2102 D]",
+          "diagnostic_log": "/private/tmp/faltings-chi-original-terms-20261030/logs/FaltingsChiInsertion.RequestProject_Archimedean_ComplexPointInsertion_ExteriorFiltration-current-1.log",
+          "body_changed": false
+        },
+        {
+          "declaration": "rowExterior_middle_square",
+          "omit": "[FiniteDimensional \u2102 QT]",
+          "diagnostic_log": "/private/tmp/faltings-chi-original-terms-20261030/logs/FaltingsChiInsertion.RequestProject_Archimedean_ComplexPointInsertion_ExteriorFiltration-current-1.log",
+          "body_changed": false
+        }
+      ]
+    },
+    {
+      "source": "/private/tmp/arithmetic-faltings-latest/rr/FaltingsRRActualCompatibleExtensionOrders.lean",
+      "original_sha256": "75f605fa5330f3267c18b875f60b117e27872058bf178b990acec0df650a1d68",
+      "notes": [
+        "Remove ONLY diagnosed redundant simp arguments in sourceCoordinates_correction/target-coordinate calculation;no normalization/sign change."
+      ],
+      "removed_nondefault_options": [],
+      "module": "FaltingsChiInsertion.FaltingsRRActualCompatibleExtensionOrders",
+      "original_module": "FaltingsRRActualCompatibleExtensionOrders",
+      "adapted": "FaltingsChiInsertion/FaltingsRRActualCompatibleExtensionOrders.lean",
+      "adapted_sha256": "dc8dc72ff1a80979cbdfb672085e67964b3e835c20963b7308be954c582460f4",
+      "diagnosed_unused_binder_repairs": [
+        {
+          "declaration": "sourceCoordinates_correction",
+          "omit": "[FiniteDimensional \u2102 W]",
+          "diagnostic_log": "/private/tmp/faltings-chi-original-terms-20261030/logs/FaltingsChiInsertion.FaltingsRRActualCompatibleExtensionOrders-current-0.log",
+          "body_changed": false
+        }
+      ]
+    },
+    {
+      "source": "/private/tmp/arithmetic-faltings-latest/rr/FaltingsRRActualCompatibleExtensionFrameScalars.lean",
+      "original_sha256": "555b282b6c50041180b717f5f42cbd7da7556e271896da77b11e8472db04241b",
+      "notes": [
+        "Replace ONLY diagnosed unnecessary SeqFocus with ordinary sequencing in compatible_sign;identity unchanged."
+      ],
+      "removed_nondefault_options": [],
+      "module": "FaltingsChiInsertion.FaltingsRRActualCompatibleExtensionFrameScalars",
+      "original_module": "FaltingsRRActualCompatibleExtensionFrameScalars",
+      "adapted": "FaltingsChiInsertion/FaltingsRRActualCompatibleExtensionFrameScalars.lean",
+      "adapted_sha256": "f53883508150829655867d2fd492b06b76380977c62d617fbab2850d245329e0",
+      "diagnosed_unused_binder_repairs": [
+        {
+          "declaration": "productBasis0_coordinates",
+          "omit": "[FiniteDimensional \u2102 W]",
+          "diagnostic_log": "/private/tmp/faltings-chi-original-terms-20261030/logs/FaltingsChiInsertion.FaltingsRRActualCompatibleExtensionFrameScalars-current-0.log",
+          "body_changed": false
+        },
+        {
+          "declaration": "middleBasis0_coordinates",
+          "omit": "[FiniteDimensional \u2102 W]",
+          "diagnostic_log": "/private/tmp/faltings-chi-original-terms-20261030/logs/FaltingsChiInsertion.FaltingsRRActualCompatibleExtensionFrameScalars-current-0.log",
+          "body_changed": false
+        },
+        {
+          "declaration": "leftBasis1_coordinates",
+          "omit": "[FiniteDimensional \u2102 V] [FiniteDimensional \u2102 Q]",
+          "diagnostic_log": "/private/tmp/faltings-chi-original-terms-20261030/logs/FaltingsChiInsertion.FaltingsRRActualCompatibleExtensionFrameScalars-current-0.log",
+          "body_changed": false
+        },
+        {
+          "declaration": "source_frame_scalar",
+          "omit": "[FiniteDimensional \u2102 W]",
+          "diagnostic_log": "/private/tmp/faltings-chi-original-terms-20261030/logs/FaltingsChiInsertion.FaltingsRRActualCompatibleExtensionFrameScalars-current-1.log",
+          "body_changed": false
+        }
+      ]
+    },
+    {
+      "source": "/private/tmp/arithmetic-faltings-latest/rr/FaltingsRRActualCompatibleExtensionCohomology.lean",
+      "original_sha256": "2b05bdfe4b3392b4a4ca07b6ad72a602f023a6b81941020cf8e28796615bbb62",
+      "original_module": "FaltingsRRActualCompatibleExtensionCohomology",
+      "module": "FaltingsChiInsertion.CompatibleCohomologyCore",
+      "adapted": "FaltingsChiInsertion/CompatibleCohomologyCore.lean",
+      "adapted_sha256": "d20fc9855aee15eb9dbb72337f81e6a60cfc3d22e79fe21ef53b1cbf5ce7e0b9",
+      "notes": [
+        "Exact original prefix before SixTermApplication;omit only diagnosed unused W-finiteness in cochainInsertion_generator;no normalization change."
+      ],
+      "removed_nondefault_options": []
+    },
+    {
+      "source": "/private/tmp/RootTensorUnitExt.lean",
+      "original_sha256": "8b154c9487d9bf1478f800ba5567ce673cd183e538ccd9b725bc76c7d1e196e0",
+      "original_module": "RootTensorUnitExt",
+      "module": "RootTensorUnitExt",
+      "adapted": "RootTensorUnitExt.lean",
+      "adapted_sha256": "8b154c9487d9bf1478f800ba5567ce673cd183e538ccd9b725bc76c7d1e196e0",
+      "notes": [
+        "Exact unchanged root checked abstract tensor-unit extensionality donor;fresh check here."
+      ],
+      "removed_nondefault_options": []
+    },
+    {
+      "source": "/private/tmp/arithmetic-faltings-latest/rr/FaltingsRRActualCompatibleExtensionCohomology.lean",
+      "original_sha256": "2b05bdfe4b3392b4a4ca07b6ad72a602f023a6b81941020cf8e28796615bbb62",
+      "notes": [
+        "Split exact degree/contraction/cochain prefix into preceding own module;local irreducibility of existing cohomologyContraction avoids default-limit expansion;named actual row normalizations retain same equation.",
+        "Replace broad dependent rewrite search for actual row generator by explicit congrArg/trans of SAME existing row equalities;no formula change.",
+        "Stage identical cohomology scalar on arbitrary adapted bases before chosen finBasis;only Nat scalar equality is transported,avoiding default-limit dependent reductions.",
+        "Explicit calc/congrArg composition of SAME cochain,row,and cohomology equations;Root checked generic tensor-unit extensionality replaces dependent whole-map spanning expansion."
+      ],
+      "removed_nondefault_options": [],
+      "module": "FaltingsChiInsertion.FaltingsRRActualCompatibleExtensionCohomology",
+      "original_module": "FaltingsRRActualCompatibleExtensionCohomology",
+      "adapted": "FaltingsChiInsertion/FaltingsRRActualCompatibleExtensionCohomology.lean",
+      "adapted_sha256": "56950a75a3365420f50d5f9f1de4e0a3cc8fff13b63ca768352f45f916f80fe9"
+    },
+    {
+      "source": "/private/tmp/arithmetic-faltings-latest/RequestProject/DRR/ComplexComparison/BaseChange.lean",
+      "original_sha256": "ac36837e180e303a7cca727fbf6618c4ce57c5d77dda241f10cc54c00ce88554",
+      "notes": [],
+      "removed_nondefault_options": [
+        "set_option synthInstance.maxHeartbeats 400000"
+      ],
+      "module": "FaltingsChiInsertion.RequestProject_DRR_ComplexComparison_BaseChange",
+      "original_module": "RequestProject.DRR.ComplexComparison.BaseChange",
+      "adapted": "FaltingsChiInsertion/RequestProject_DRR_ComplexComparison_BaseChange.lean",
+      "adapted_sha256": "7fe534f6cb687e839e3017b70122208936c173fb04ea8741828eba1be73a0274"
+    },
+    {
+      "source": "/private/tmp/arithmetic-faltings-latest/RequestProject/DRR/ComplexComparison/FiniteCone.lean",
+      "original_sha256": "8ca68a2e17dc734906a3feb73c3a7503516a99814fbbdf0a6d5146d547e75ff9",
+      "notes": [],
+      "removed_nondefault_options": [
+        "set_option synthInstance.maxHeartbeats 400000"
+      ],
+      "module": "FaltingsChiInsertion.RequestProject_DRR_ComplexComparison_FiniteCone",
+      "original_module": "RequestProject.DRR.ComplexComparison.FiniteCone",
+      "adapted": "FaltingsChiInsertion/RequestProject_DRR_ComplexComparison_FiniteCone.lean",
+      "adapted_sha256": "96a426861cf8f963c849c8a028ea88681aa92aea4b69001a28190d8799061d74"
+    },
+    {
+      "source": "/private/tmp/arithmetic-faltings-latest/RequestProject/DRR/ComplexComparison/TensorData.lean",
+      "original_sha256": "bc7039f2624f36eb7a0af2d95f4fcb7f7baff1ebff4bfe4a3e074e09cd43c245",
+      "notes": [],
+      "removed_nondefault_options": [
+        "set_option maxHeartbeats 8000000",
+        "set_option synthInstance.maxHeartbeats 400000"
+      ],
+      "module": "FaltingsChiInsertion.RequestProject_DRR_ComplexComparison_TensorData",
+      "original_module": "RequestProject.DRR.ComplexComparison.TensorData",
+      "adapted": "FaltingsChiInsertion/RequestProject_DRR_ComplexComparison_TensorData.lean",
+      "adapted_sha256": "c8a045ea512d35a6d96d446ff6759f14bba1b1e001629c13aba291a3bfeab77c"
+    },
+    {
+      "source": "/private/tmp/arithmetic-faltings-latest/RequestProject/DRR/ComplexComparison/ExteriorComparison.lean",
+      "original_sha256": "b9d059d0b8c7fae94c523cd81dfc935f12f62bed94553f13a303bc4bc357b8fe",
+      "notes": [],
+      "removed_nondefault_options": [
+        "set_option synthInstance.maxHeartbeats 400000"
+      ],
+      "module": "FaltingsChiInsertion.RequestProject_DRR_ComplexComparison_ExteriorComparison",
+      "original_module": "RequestProject.DRR.ComplexComparison.ExteriorComparison",
+      "adapted": "FaltingsChiInsertion/RequestProject_DRR_ComplexComparison_ExteriorComparison.lean",
+      "adapted_sha256": "e2fbcb00337cf0541a7ac4e35e2a70a64238d7d7ddda4f0b7cf7ba5530708b85",
+      "diagnosed_unused_binder_repairs": [
+        {
+          "declaration": "cohomology_transport_norm",
+          "omit": "[FiniteDimensional \u2102 W] [FiniteDimensional \u2102 Z]",
+          "diagnostic_log": "/private/tmp/faltings-chi-original-terms-20261030/logs/FaltingsChiInsertion.RequestProject_DRR_ComplexComparison_ExteriorComparison-current-0.log",
+          "body_changed": false
+        },
+        {
+          "declaration": "cohomology_coordinate_transport_norm",
+          "omit": "[FiniteDimensional \u2102 W] [FiniteDimensional \u2102 Z]",
+          "diagnostic_log": "/private/tmp/faltings-chi-original-terms-20261030/logs/FaltingsChiInsertion.RequestProject_DRR_ComplexComparison_ExteriorComparison-current-1.log",
+          "body_changed": false
+        }
+      ]
+    },
+    {
+      "source": "/private/tmp/arithmetic-faltings-latest/RequestProject/DRR/InsertionMaps/BaseChange.lean",
+      "original_sha256": "c1140f5c76234d704afe2eedb213873a0115b8cd3be25318d992f97a302c54c7",
+      "notes": [],
+      "removed_nondefault_options": [],
+      "module": "FaltingsChiInsertion.RequestProject_DRR_InsertionMaps_BaseChange",
+      "original_module": "RequestProject.DRR.InsertionMaps.BaseChange",
+      "adapted": "FaltingsChiInsertion/RequestProject_DRR_InsertionMaps_BaseChange.lean",
+      "adapted_sha256": "3e2389cfa0b77fa66fb51c5220d8d8d1ed3594a68c85beedf6965130277c0153"
+    },
+    {
+      "source": "/private/tmp/arithmetic-faltings-latest/rr/FaltingsRRActualCompatibleQuotientCoordinate.lean",
+      "original_sha256": "49d35872ec49f57db20b048956071ebbbf388d276652e9bd027ce64ddd1ecc16",
+      "notes": [
+        "Only original quotient exterior/frame normalization;unused point-carrier transport excluded"
+      ],
+      "removed_nondefault_options": [],
+      "module": "FaltingsChiInsertion.FaltingsRRActualCompatibleQuotientCoordinate",
+      "original_module": "FaltingsRRActualCompatibleQuotientCoordinate",
+      "adapted": "FaltingsChiInsertion/FaltingsRRActualCompatibleQuotientCoordinate.lean",
+      "adapted_sha256": "df50988536dd19a23fae132f718c414816231e129f901ef641ba45c3069d47e5"
+    },
+    {
+      "source": "/private/tmp/arithmetic-faltings-latest/rr/FaltingsRRActualCompatibleScalarFrames.lean",
+      "original_sha256": "7528f6385a75071c660bf70592ab761153ac8ab0d1dd6e15b15ab9ec85210633",
+      "notes": [],
+      "removed_nondefault_options": [],
+      "module": "FaltingsChiInsertion.FaltingsRRActualCompatibleScalarFrames",
+      "original_module": "FaltingsRRActualCompatibleScalarFrames",
+      "adapted": "FaltingsChiInsertion/FaltingsRRActualCompatibleScalarFrames.lean",
+      "adapted_sha256": "a0eaea896755185867ad5459e17394d858a550e992d855337ae74e5dae8545c4",
+      "diagnosed_unused_binder_repairs": [
+        {
+          "declaration": "originalComplexProduct_tmul",
+          "omit": "[Algebra R \u2102] [IsScalarTower R K \u2102] [FaithfulSMul R K]",
+          "diagnostic_log": "/private/tmp/faltings-chi-original-terms-20261030/logs/FaltingsChiInsertion.FaltingsRRActualCompatibleScalarFrames-current-0.log",
+          "body_changed": false
+        },
+        {
+          "declaration": "originalComplexProduct_frame",
+          "omit": "[Algebra R \u2102] [IsScalarTower R K \u2102] [FaithfulSMul R K]",
+          "diagnostic_log": "/private/tmp/faltings-chi-original-terms-20261030/logs/FaltingsChiInsertion.FaltingsRRActualCompatibleScalarFrames-current-0.log",
+          "body_changed": false
+        }
+      ]
+    },
+    {
+      "module": "FaltingsChiInsertion.CompatibleExteriorTransport",
+      "adapted": "/private/tmp/faltings-chi-original-terms-20261030/FaltingsChiInsertion/CompatibleExteriorTransport.lean",
+      "adapted_sha256": "5201c08769a0cff736e9ef2a20752bd0906ee61dcf27a2833942071606260d70",
+      "origin": "Exact generic exterior transport and ordered generator bodies extracted from original ExteriorRowNaturality,ExteriorFiveTermNaturality,CompatiblePointContraction;no row/point/geometric migration"
+    },
+    {
+      "source": "/private/tmp/arithmetic-faltings-latest/rr/FaltingsRRActualCompatibleScalarExtension.lean",
+      "original_sha256": "647683e771d3f2ee22cd54b5d52c8f0a2fc1e0635ad266354fceafaf42cedd37",
+      "notes": [],
+      "removed_nondefault_options": [],
+      "module": "FaltingsChiInsertion.FaltingsRRActualCompatibleScalarExtension",
+      "original_module": "FaltingsRRActualCompatibleScalarExtension",
+      "adapted": "FaltingsChiInsertion/FaltingsRRActualCompatibleScalarExtension.lean",
+      "adapted_sha256": "8cfdd8ca125cf6c4c4d94eb2381151f6f3979c85af67dd5a5a35ab131dc58faf",
+      "diagnosed_unused_binder_repairs": [
+        {
+          "declaration": "originalCompatibleInsertion_exterior_right",
+          "omit": "[Module.Projective R \u21a5(TwoTermH0 dC)]",
+          "diagnostic_log": "/private/tmp/faltings-chi-original-terms-20261030/logs/FaltingsChiInsertion.FaltingsRRActualCompatibleScalarExtension-run-1793364424115724000-0.log",
+          "body_changed": false
+        }
+      ]
+    }
+  ],
+  "retained": [
+    {
+      "source": "RequestProject/FiniteHermitian/DeterminantMap.lean",
+      "sha256": "91bf8a16a451e3f33b2ba62975b32ea40f398423956cefd6bf3f60d7381837f7",
+      "receipt": "/Users/pencilbard/Documents/arithmetic_mumford_consolidation/verification/codex-deligne-actual-cross-effect-cube-20261030/source-artifact-bindings.json",
+      "artifacts": [
+        {
+          "path": ".lake/build/lib/lean/RequestProject/FiniteHermitian/DeterminantMap.olean",
+          "sha256": "c1943963d910129be9aa81e33292c7b16d319e2b70248b0cf83e3876fca00c14"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/FiniteHermitian/DeterminantMap.olean.private",
+          "sha256": "03cc426753b8309cea5c778e37fddedc77fddef8984604b4ed355a2d0ce7db3c"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/FiniteHermitian/DeterminantMap.olean.server",
+          "sha256": "943dd3a50865ea12243f7f40f59c5111ea2f39552aad0495512024a4f1797104"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/FiniteHermitian/DeterminantMap.ir",
+          "sha256": "5c470e3a3f04f1250868716b28c7567de81af7a5e0f897f11b0124ecd7731566"
+        }
+      ]
+    },
+    {
+      "source": "RequestProject/FiniteHermitian/AcyclicTransport.lean",
+      "sha256": "974da536f4bd02c2f9ae0e69fd8c93f95fbd4a188976c76cb36f6bae1812caed",
+      "receipt": "/Users/pencilbard/Documents/arithmetic_mumford_consolidation/verification/codex-deligne-actual-cross-effect-cube-20261030/source-artifact-bindings.json",
+      "artifacts": [
+        {
+          "path": ".lake/build/lib/lean/RequestProject/FiniteHermitian/AcyclicTransport.olean",
+          "sha256": "d4516f2f7bcb19640905611c766f5d4ec652bd2438748547369b2ce48d2435b5"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/FiniteHermitian/AcyclicTransport.olean.private",
+          "sha256": "fa04d8a3385b8a6207c81f604dee68e85e810095c7802e9340b2a6c4c4713c3d"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/FiniteHermitian/AcyclicTransport.olean.server",
+          "sha256": "0e9b124a3342269bc8837487e51e6ef8069a5e9b9f2fcd18a5752ef131e6409c"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/FiniteHermitian/AcyclicTransport.ir",
+          "sha256": "e9db348f509a52fa9d564191df9bf7407dcb94e807c09e324881b4f9c9dfc819"
+        }
+      ]
+    },
+    {
+      "source": "RequestProject/DRR/InsertionMaps/ExactRow.lean",
+      "sha256": "acd91608639d9c7660bd0f1dca38ed7f634dfe026eb2b5c346876997006e0ccf",
+      "receipt": "/Users/pencilbard/Documents/arithmetic_mumford_consolidation/verification/codex-deligne-actual-cross-effect-cube-20261030/source-artifact-bindings.json",
+      "artifacts": [
+        {
+          "path": ".lake/build/lib/lean/RequestProject/DRR/InsertionMaps/ExactRow.olean",
+          "sha256": "02143c12ad80913a4e8b03c4022440c24c928282287e7675993bf580d6a3b842",
+          "lakeHash": null
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/DRR/InsertionMaps/ExactRow.olean.server",
+          "sha256": "46a69568e95de4d96cb3bf9c561bfa9e7c1f493c419d19cee2bea51e41b0513b",
+          "lakeHash": null
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/DRR/InsertionMaps/ExactRow.olean.private",
+          "sha256": "0d7f6ea3c1833f134af84a3c0ffbcacb32f8b3d2648bb968bedbaa9525e42de6",
+          "lakeHash": null
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/DRR/InsertionMaps/ExactRow.ir",
+          "sha256": "b218ed29815330faf81d69ff13a61e745050240552714a2eb76be7a84cc50a3d",
+          "lakeHash": null
+        }
+      ]
+    },
+    {
+      "source": "RequestProject/FiniteHermitian/DeterminantLine.lean",
+      "sha256": "0c94325e1d345ca81a221a3180d85f719c612913c54ec5d6289303cae93bb78e",
+      "receipt": "/Users/pencilbard/Documents/arithmetic_mumford_consolidation/verification/codex-deligne-actual-cross-effect-cube-20261030/source-artifact-bindings.json",
+      "artifacts": [
+        {
+          "path": ".lake/build/lib/lean/RequestProject/FiniteHermitian/DeterminantLine.olean",
+          "sha256": "ef94cddf47ffb10a30c152becf1aaca3fac732a7c7adf1c6c867e75f5c06631f"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/FiniteHermitian/DeterminantLine.olean.private",
+          "sha256": "382b98024ec6e6ff5284afff9980e55f51209bd4fbc27939fc76d73c3e364281"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/FiniteHermitian/DeterminantLine.olean.server",
+          "sha256": "010e099506d0af1be93b4f1a0b370c87e8fbc703e77481b8ae0164c5007b71a6"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/FiniteHermitian/DeterminantLine.ir",
+          "sha256": "13bcfef080d04b418bc40cbbcaeb9deefc5d58c9038d974594546abcadd32a5c"
+        }
+      ]
+    },
+    {
+      "source": "RequestProject/DRR/InsertionMaps/TwoTerm.lean",
+      "sha256": "6ebce22bc7238dc4954ce66cbd6e38dc6778b866cf0f1976739329eaf0cf8912",
+      "receipt": "/Users/pencilbard/Documents/arithmetic_mumford_consolidation/verification/codex-deligne-actual-cross-effect-cube-20261030/source-artifact-bindings.json",
+      "artifacts": [
+        {
+          "path": ".lake/build/lib/lean/RequestProject/DRR/InsertionMaps/TwoTerm.olean",
+          "sha256": "b7cf0ba090973dde7e540ee058f6e6fa744fc76bb68d111d1fc71263cc56c19b",
+          "lakeHash": null
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/DRR/InsertionMaps/TwoTerm.olean.server",
+          "sha256": "f1c8326fc8d0767de94bcde27493501149729538d78fd6d6d6c88710d18a611e",
+          "lakeHash": null
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/DRR/InsertionMaps/TwoTerm.olean.private",
+          "sha256": "a61fe651eca6cac5a5bb129bd0e3bf8466412251173fdc981d4acd0718de5182",
+          "lakeHash": null
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/DRR/InsertionMaps/TwoTerm.ir",
+          "sha256": "12b2d39bf7ba0b23c27ab2990028e685b4e14177eee9088e86aee53d9f965bed",
+          "lakeHash": null
+        }
+      ]
+    },
+    {
+      "source": "RequestProject/SerreLambda/IntegralDeterminantComposition.lean",
+      "sha256": "747ddef738d081e79db6eae0c1cb8cb9a7cd1b71678955cf917722c71d8c2bbf",
+      "receipt": "/Users/pencilbard/Documents/arithmetic_mumford_consolidation/verification/codex-deligne-actual-cross-effect-cube-20261030/source-artifact-bindings.json",
+      "artifacts": [
+        {
+          "path": ".lake/build/lib/lean/RequestProject/SerreLambda/IntegralDeterminantComposition.olean",
+          "sha256": "37d552da8d378b596057386530076f7c610661a1b2749514f47d4eb97ed13fad",
+          "lakeHash": null
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/SerreLambda/IntegralDeterminantComposition.olean.server",
+          "sha256": "4648d3d818dd7481d6e5dbc700256581c83866ebe461cd37aa224da39db6cd37",
+          "lakeHash": null
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/SerreLambda/IntegralDeterminantComposition.olean.private",
+          "sha256": "284859e8c37a3f68c4a749d959047103df1d4f0cd76521d878106207f5a55771",
+          "lakeHash": null
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/SerreLambda/IntegralDeterminantComposition.ir",
+          "sha256": "1c9f2d95295c8987a2e52a442d55eb6a06b4ef88a5e8950d2f72320dca969365",
+          "lakeHash": null
+        }
+      ]
+    },
+    {
+      "source": "RequestProject/DRR/InsertionMaps/ExtensionDeterminant.lean",
+      "sha256": "b48b7d6f2ad0bacfbfcfc162bf61646b27cd1ccea9c894d1814d290d3aee31d0",
+      "receipt": "/Users/pencilbard/Documents/arithmetic_mumford_consolidation/verification/codex-deligne-actual-cross-effect-cube-20261030/source-artifact-bindings.json",
+      "artifacts": [
+        {
+          "path": ".lake/build/lib/lean/RequestProject/DRR/InsertionMaps/ExtensionDeterminant.olean",
+          "sha256": "c3cecc282239efab2de7a196b93e8957a06f61bcc9d15b26ec6d9ab31f29f656",
+          "lakeHash": null
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/DRR/InsertionMaps/ExtensionDeterminant.olean.server",
+          "sha256": "69be2aa3854be01596c796b9a577d6972fd8a72d21becaeb6b9532883f4725ef",
+          "lakeHash": null
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/DRR/InsertionMaps/ExtensionDeterminant.olean.private",
+          "sha256": "6c833d16c3c0e95986b1e3392c1a9f7313d852ede53b5ea0a9872a85f5be0b77",
+          "lakeHash": null
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/DRR/InsertionMaps/ExtensionDeterminant.ir",
+          "sha256": "473012a95896a7a6bfc4fbf49eb3fe1c3928240864391beeb8c488987f1ecab7",
+          "lakeHash": null
+        }
+      ]
+    },
+    {
+      "source": "RequestProject/DRR/InsertionMaps/ExtensionKernelCoordinates.lean",
+      "sha256": "cd87449575459bd0f2932864ce7f003b2b1624a83c7e0d30f07b015179c0eecb",
+      "receipt": "/Users/pencilbard/Documents/arithmetic_mumford_consolidation/verification/codex-deligne-actual-cross-effect-cube-20261030/source-artifact-bindings.json",
+      "artifacts": [
+        {
+          "path": ".lake/build/lib/lean/RequestProject/DRR/InsertionMaps/ExtensionKernelCoordinates.olean",
+          "sha256": "8b2b11bb31c10b0a828bf19ef0761fa0a844ae7217afc8fb4177158139f8a6eb"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/DRR/InsertionMaps/ExtensionKernelCoordinates.olean.private",
+          "sha256": "f92154206b515d1755b8df3173af4076638119fb9d35ebc1222a8922ec830fce"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/DRR/InsertionMaps/ExtensionKernelCoordinates.olean.server",
+          "sha256": "911373e434b448b28b37b93d78dacbc5ac56188e297e6adb36c15faa72cdee9d"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/DRR/InsertionMaps/ExtensionKernelCoordinates.ir",
+          "sha256": "255730129c49546d42d7fe71465f07b8490381600ba808d24e8bb860132444c8"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/DRR/InsertionMaps/ExtensionKernelCoordinates.ilean",
+          "sha256": "7612803d9bad5ea33ae6a70e3dec45cbc9f413d4d8e16be3f87b72aa78c7caa5"
+        }
+      ]
+    }
+  ],
+  "retained_receipt": "/Users/pencilbard/Documents/arithmetic_mumford_consolidation/verification/codex-deligne-actual-cross-effect-cube-20261030/source-artifact-bindings.json"
+}

@@ -1,0 +1,29 @@
+import RequestProject.Archimedean.ComplexProjectiveAmbientComparisonCompatibility
+
+/-! Complete inferred types and axiom dependencies for the five consumed MapExt
+helpers and the four actual chart-compatibility conclusions. No global ambient
+isomorphism or overlap agreement is introduced as an extra parameter. -/
+set_option pp.proofs true
+set_option pp.proofs.threshold 1000000
+set_option pp.deepTerms true
+set_option pp.maxSteps 1000000
+set_option pp.universes true
+
+#check @ArithCoh.Archimedean.ambientComparison_factor_appLE
+#print axioms ArithCoh.Archimedean.ambientComparison_factor_appLE
+#check @ArithCoh.Archimedean.ambientComparison_homOfLE_topIso
+#print axioms ArithCoh.Archimedean.ambientComparison_homOfLE_topIso
+#check @ArithCoh.Archimedean.ambientComparison_projective_scalar
+#print axioms ArithCoh.Archimedean.ambientComparison_projective_scalar
+#check @ArithCoh.Archimedean.ambientComparison_projective_hom_ext
+#print axioms ArithCoh.Archimedean.ambientComparison_projective_hom_ext
+#check @ArithCoh.Archimedean.ambientComparison_projective_pullback_comp
+#print axioms ArithCoh.Archimedean.ambientComparison_projective_pullback_comp
+#check @ArithCoh.Archimedean.complexProjectiveAmbientChartComparison_restrict_appLE
+#print axioms ArithCoh.Archimedean.complexProjectiveAmbientChartComparison_restrict_appLE
+#check @ArithCoh.Archimedean.complexProjectiveAmbientChartComparison_restrict_coordinate
+#print axioms ArithCoh.Archimedean.complexProjectiveAmbientChartComparison_restrict_coordinate
+#check @ArithCoh.Archimedean.complexProjectiveAmbientChartComparison_compatibility_inf
+#print axioms ArithCoh.Archimedean.complexProjectiveAmbientChartComparison_compatibility_inf
+#check @ArithCoh.Archimedean.complexProjectiveAmbientChartComparison_compatibility
+#print axioms ArithCoh.Archimedean.complexProjectiveAmbientChartComparison_compatibility

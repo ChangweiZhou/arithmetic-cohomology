@@ -1,0 +1,33 @@
+import RequestProject.Archimedean.ComplexProjectiveAmbientComparisonCharts
+
+/-! Complete inferred types and axioms of the actual normalized chart comparison,
+followed by the literal scalar origins. No compatibility or global iso is assumed. -/
+set_option pp.proofs true
+set_option pp.proofs.threshold 1000000
+set_option pp.deepTerms true
+set_option pp.maxSteps 1000000
+set_option pp.universes true
+
+#check @ArithCoh.Archimedean.complexProjectiveAmbientComplementPolynomialAlgEquiv
+#print axioms ArithCoh.Archimedean.complexProjectiveAmbientComplementPolynomialAlgEquiv
+#check @ArithCoh.Archimedean.complexProjectiveAmbientComplementPolynomialAlgEquiv_X
+#print axioms ArithCoh.Archimedean.complexProjectiveAmbientComplementPolynomialAlgEquiv_X
+#check @ArithCoh.Archimedean.complexProjectiveAmbientChartComparisonAlgEquiv
+#print axioms ArithCoh.Archimedean.complexProjectiveAmbientChartComparisonAlgEquiv
+#check @ArithCoh.Archimedean.complexProjectiveAmbientChartComparisonAlgEquiv_coordinate
+#print axioms ArithCoh.Archimedean.complexProjectiveAmbientChartComparisonAlgEquiv_coordinate
+#check @ArithCoh.Archimedean.complexProjectiveAmbientChartComparisonIso
+#print axioms ArithCoh.Archimedean.complexProjectiveAmbientChartComparisonIso
+#check @ArithCoh.Archimedean.complexProjectiveAmbientChartComparison_scalar
+#print axioms ArithCoh.Archimedean.complexProjectiveAmbientChartComparison_scalar
+#check @ArithCoh.Archimedean.complexProjectiveAmbientChartComparison_over
+#print axioms ArithCoh.Archimedean.complexProjectiveAmbientChartComparison_over
+
+#print AlgebraicGeometry.Scheme.Hom.constToPresheaf
+#print AlgebraicGeometry.Scheme.Hom.sectionsAlgebra
+#print ArithCoh.Archimedean.affineSectionScalarMap
+#print ArithCoh.Archimedean.affineSectionAlgebra
+#print ArithCoh.Archimedean.complexProjectiveAmbient
+#print ArithCoh.Archimedean.complexProjectiveAmbientProjection
+#print ArithCoh.Archimedean.complexProjectiveAmbientChartComparisonAlgEquiv
+#print ArithCoh.Archimedean.complexProjectiveAmbientChartComparisonIso

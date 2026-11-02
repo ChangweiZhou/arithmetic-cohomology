@@ -1,0 +1,7 @@
+Accepted original global omegaAdj/Kaehler map and SAME original scheme/moduleSpecGamma point normalization reused in one native/original-Green source closure. Actual horizontal-support omega Hermitian core uses literal global e and ORIGINAL Green regular part,no free rho/weight;WHOLE core invariant under principal restriction. This is omega factor and map integration,NOT completed N tensor/native Gram/Haar chi/FRR.
+
+Existing accepted global-map definition/gluing/normalization/actual point proof bodies reused. Imports narrowed to current native owners;actual equation-ideal and conormal-matrix producers substituted instead of old Ext/Serre subtree;unused derivative-atlas cover wrapper replaced by SAME direct proper/algebra-point cover proof;one unused inherited instance explicitly omitted;no source-owner migration/cross-branch artifact identity claimed.
+
+All fresh default producer logs and sixteen independent importing standard-only recursive reports are pinned. All retained predecessor source/artifacts are exact; no cross-branch artifact identity is claimed.
+
+Remaining: Literal actual omega/inverse-Cartier tensor metric = native1798 Gram/7d6 degree; Actual original Green specialization of supported N tensor caller and intrinsic coordinate covariance; Canonical nu-induced Haar/SAME nonacyclic insertion scalar with FULL integral H1torsion; Actual horizontal/quadratic/hGI-connectedness and presentation-independent original line-bundle FRR terminal

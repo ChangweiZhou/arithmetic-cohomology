@@ -1,0 +1,29 @@
+'ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.insertion_adapted_generator' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.cohomologyContraction_product_generator' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.originalCompatibleExtension_cohomology' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.originalCompatibleExtension_cohomology : ∀
+  {V : Type u_1} {W : Type u_2} {Q : Type u_3} [inst : NormedAddCommGroup V] [inst_1 : InnerProductSpace ℂ V]
+  [inst_2 : FiniteDimensional ℂ V] [inst_3 : NormedAddCommGroup W] [inst_4 : InnerProductSpace ℂ W]
+  [inst_5 : FiniteDimensional ℂ W] [inst_6 : NormedAddCommGroup Q] [inst_7 : InnerProductSpace ℂ Q]
+  [inst_8 : FiniteDimensional ℂ Q] (d : V →ₗ[ℂ] W) (e : Q →ₗ[ℂ] W)
+  (x :
+    TensorProduct ℂ (ArithCoh.Archimedean.ComplexPointInsertion.CohomologyLine V W)
+      ↥(ArithCoh.Archimedean.ComplexPointInsertion.TopExterior Q)),
+  (ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.cohomologyContraction
+        (ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.middleDifferential d e))
+      (ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.cochainInsertion x) =
+    (-1) ^
+        (Module.finrank ℂ ↥(ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.U d e) *
+            Module.finrank ℂ (ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.leftH1 d) +
+          Module.finrank ℂ ↥(ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.J d e)) •
+      (ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.insertion d e)
+        ((TensorProduct.congr
+            (ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.cohomologyContraction d)
+            (LinearEquiv.refl ℂ ↥(ArithCoh.Archimedean.ComplexPointInsertion.TopExterior Q)))
+          x)
