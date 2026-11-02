@@ -1,0 +1,391 @@
+AUDITED_DECLARATION_COUNT 34
+AUDIT_DECLARATION ArithCoh.Archimedean.H1BaseChange.RelativeCech.rectangleOpenSys
+@ArithCoh.Archimedean.H1BaseChange.RelativeCech.rectangleOpenSys : {R : Type} →
+  [inst : CommRing.{0} R] →
+    {X Y : AlgebraicGeometry.Scheme.{0}} →
+      (f : Quiver.Hom.{0, 1} X (AlgebraicGeometry.Spec.{0} (CommRingCat.of.{0} R))) →
+        (g : Quiver.Hom.{0, 1} Y (AlgebraicGeometry.Spec.{0} (CommRingCat.of.{0} R))) →
+          {ι : Type} →
+            [inst_1 : LinearOrder.{0} ι] →
+              ArithCoh.SheafCech.OpenSys.{0, 0}
+                  (AlgebraicGeometry.LocallyRingedSpace.toTopCat.{0}
+                    (AlgebraicGeometry.Scheme.toLocallyRingedSpace.{0} X))
+                  ι →
+                AlgebraicGeometry.Scheme.Opens.{0} Y →
+                  ArithCoh.SheafCech.OpenSys.{0, 0}
+                    (AlgebraicGeometry.LocallyRingedSpace.toTopCat.{0}
+                      (AlgebraicGeometry.Scheme.toLocallyRingedSpace.{0}
+                        (ArithCoh.Archimedean.H1BaseChange.RelativeRectangle.total f g)))
+                    ι
+'ArithCoh.Archimedean.H1BaseChange.RelativeCech.rectangleOpenSys' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+AUDIT_DECLARATION ArithCoh.Archimedean.H1BaseChange.RelativeCech.rectangleOpenSys._proof_1
+@ArithCoh.Archimedean.H1BaseChange.RelativeCech.rectangleOpenSys._proof_1 : ∀ {R : Type} [inst : CommRing.{0} R]
+  {X Y : AlgebraicGeometry.Scheme.{0}} (f : Quiver.Hom.{0, 1} X (AlgebraicGeometry.Spec.{0} (CommRingCat.of.{0} R)))
+  (g : Quiver.Hom.{0, 1} Y (AlgebraicGeometry.Spec.{0} (CommRingCat.of.{0} R))) {ι : Type} [inst_1 : LinearOrder.{0} ι]
+  (O :
+    ArithCoh.SheafCech.OpenSys.{0, 0}
+      (AlgebraicGeometry.LocallyRingedSpace.toTopCat.{0} (AlgebraicGeometry.Scheme.toLocallyRingedSpace.{0} X)) ι)
+  (V : AlgebraicGeometry.Scheme.Opens.{0} Y) (I J : Finset.{0} ι),
+  Eq.{1}
+    (ArithCoh.Archimedean.H1BaseChange.RelativeRectangle.rectangle f g
+      (ArithCoh.SheafCech.OpenSys.O.{0, 0} O (Union.union.{0} I J)) V)
+    (ArithCoh.Archimedean.H1BaseChange.RelativeRectangle.rectangle f g (ArithCoh.SheafCech.OpenSys.O.{0, 0} O I) V ⊓
+      ArithCoh.Archimedean.H1BaseChange.RelativeRectangle.rectangle f g (ArithCoh.SheafCech.OpenSys.O.{0, 0} O J) V)
+'ArithCoh.Archimedean.H1BaseChange.RelativeCech.rectangleOpenSys._proof_1' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+AUDIT_DECLARATION ArithCoh.Archimedean.H1BaseChange.RelativeCech.rectangleOpenSys_cov
+@ArithCoh.Archimedean.H1BaseChange.RelativeCech.rectangleOpenSys_cov : ∀ {R : Type} [inst : CommRing.{0} R]
+  {X Y : AlgebraicGeometry.Scheme.{0}} (f : Quiver.Hom.{0, 1} X (AlgebraicGeometry.Spec.{0} (CommRingCat.of.{0} R)))
+  (g : Quiver.Hom.{0, 1} Y (AlgebraicGeometry.Spec.{0} (CommRingCat.of.{0} R))) {ι : Type} [inst_1 : LinearOrder.{0} ι]
+  (O :
+    ArithCoh.SheafCech.OpenSys.{0, 0}
+      (AlgebraicGeometry.LocallyRingedSpace.toTopCat.{0} (AlgebraicGeometry.Scheme.toLocallyRingedSpace.{0} X)) ι),
+  LE.le.{0} (ArithCoh.SheafCech.OpenSys.O.{0, 0} O EmptyCollection.emptyCollection.{0})
+      (⨆ i, ArithCoh.SheafCech.OpenSys.O.{0, 0} O (Singleton.singleton.{0, 0} i)) →
+    ∀ (V : AlgebraicGeometry.Scheme.Opens.{0} Y),
+      LE.le.{0}
+        (ArithCoh.SheafCech.OpenSys.O.{0, 0} (ArithCoh.Archimedean.H1BaseChange.RelativeCech.rectangleOpenSys f g O V)
+          EmptyCollection.emptyCollection.{0})
+        (⨆ i,
+          ArithCoh.SheafCech.OpenSys.O.{0, 0} (ArithCoh.Archimedean.H1BaseChange.RelativeCech.rectangleOpenSys f g O V)
+            (Singleton.singleton.{0, 0} i))
+'ArithCoh.Archimedean.H1BaseChange.RelativeCech.rectangleOpenSys_cov' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+AUDIT_DECLARATION ArithCoh.Archimedean.H1BaseChange.RelativeCech.rectangleOpenSys_empty
+@ArithCoh.Archimedean.H1BaseChange.RelativeCech.rectangleOpenSys_empty : ∀ {R : Type} [inst : CommRing.{0} R]
+  {X Y : AlgebraicGeometry.Scheme.{0}} (f : Quiver.Hom.{0, 1} X (AlgebraicGeometry.Spec.{0} (CommRingCat.of.{0} R)))
+  (g : Quiver.Hom.{0, 1} Y (AlgebraicGeometry.Spec.{0} (CommRingCat.of.{0} R))) {ι : Type} [inst_1 : LinearOrder.{0} ι]
+  (O :
+    ArithCoh.SheafCech.OpenSys.{0, 0}
+      (AlgebraicGeometry.LocallyRingedSpace.toTopCat.{0} (AlgebraicGeometry.Scheme.toLocallyRingedSpace.{0} X)) ι),
+  Eq.{1} (ArithCoh.SheafCech.OpenSys.O.{0, 0} O EmptyCollection.emptyCollection.{0}) Top.top.{0} →
+    ∀ (V : AlgebraicGeometry.Scheme.Opens.{0} Y),
+      Eq.{1}
+        (ArithCoh.SheafCech.OpenSys.O.{0, 0} (ArithCoh.Archimedean.H1BaseChange.RelativeCech.rectangleOpenSys f g O V)
+          EmptyCollection.emptyCollection.{0})
+        (CategoryTheory.Functor.obj.{0, 0, 0, 0}
+          (TopologicalSpace.Opens.map.{0}
+            (AlgebraicGeometry.PresheafedSpace.Hom.base.{0, 1, 0}
+              (AlgebraicGeometry.LocallyRingedSpace.Hom.toHom.{0}
+                (AlgebraicGeometry.Scheme.Hom.toLRSHom'.{0}
+                  (ArithCoh.Archimedean.H1BaseChange.RelativeRectangle.projection f g)))))
+          V)
+'ArithCoh.Archimedean.H1BaseChange.RelativeCech.rectangleOpenSys_empty' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+AUDIT_DECLARATION ArithCoh.Archimedean.H1BaseChange.RelativeCech.rectangleOpenSys_isAffine
+@ArithCoh.Archimedean.H1BaseChange.RelativeCech.rectangleOpenSys_isAffine : ∀ {R : Type} [inst : CommRing.{0} R]
+  {X Y : AlgebraicGeometry.Scheme.{0}} (f : Quiver.Hom.{0, 1} X (AlgebraicGeometry.Spec.{0} (CommRingCat.of.{0} R)))
+  (g : Quiver.Hom.{0, 1} Y (AlgebraicGeometry.Spec.{0} (CommRingCat.of.{0} R))) {ι : Type} [inst_1 : LinearOrder.{0} ι]
+  (O :
+    ArithCoh.SheafCech.OpenSys.{0, 0}
+      (AlgebraicGeometry.LocallyRingedSpace.toTopCat.{0} (AlgebraicGeometry.Scheme.toLocallyRingedSpace.{0} X)) ι),
+  (∀ (I : Finset.{0} ι),
+      Finset.Nonempty.{0} I → AlgebraicGeometry.IsAffineOpen.{0} (ArithCoh.SheafCech.OpenSys.O.{0, 0} O I)) →
+    ∀ (V : AlgebraicGeometry.Scheme.Opens.{0} Y),
+      AlgebraicGeometry.IsAffineOpen.{0} V →
+        ∀ {I : Finset.{0} ι},
+          Finset.Nonempty.{0} I →
+            AlgebraicGeometry.IsAffineOpen.{0}
+              (ArithCoh.SheafCech.OpenSys.O.{0, 0}
+                (ArithCoh.Archimedean.H1BaseChange.RelativeCech.rectangleOpenSys f g O V) I)
+'ArithCoh.Archimedean.H1BaseChange.RelativeCech.rectangleOpenSys_isAffine' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+AUDIT_DECLARATION ArithCoh.Archimedean.complexFibreCanonicalOpenSys
+@ArithCoh.Archimedean.complexFibreCanonicalOpenSys : {K : Type} →
+  [inst : Field.{0} K] →
+    [inst_1 : NumberField.{0} K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : RingHom.{0, 0} K Complex) →
+          ArithCoh.SheafCech.OpenSys.{0, 0}
+            (AlgebraicGeometry.LocallyRingedSpace.toTopCat.{0}
+              (AlgebraicGeometry.Scheme.toLocallyRingedSpace.{0} (ArithCoh.Archimedean.complexFibre C σ)))
+            (Fin (HAdd.hAdd.{0, 0, 0} (ArithCoh.Curves.ProjectiveFlatRelativeCurve.dimension C) 1))
+'ArithCoh.Archimedean.complexFibreCanonicalOpenSys' depends on axioms: [propext, Classical.choice, Quot.sound]
+AUDIT_DECLARATION ArithCoh.Archimedean.complexFibreCanonicalOpenSys._proof_1
+@ArithCoh.Archimedean.complexFibreCanonicalOpenSys._proof_1 : ∀ {K : Type} [inst : Field.{0} K]
+  [inst_1 : NumberField.{0} K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : RingHom.{0, 0} K Complex)
+  (I J : Finset.{0} (Fin (HAdd.hAdd.{0, 0, 0} (ArithCoh.Curves.ProjectiveFlatRelativeCurve.dimension C) 1))),
+  Eq.{1}
+    (CategoryTheory.Functor.obj.{0, 0, 0, 0}
+      (TopologicalSpace.Opens.map.{0}
+        (AlgebraicGeometry.PresheafedSpace.Hom.base.{0, 1, 0}
+          (AlgebraicGeometry.LocallyRingedSpace.Hom.toHom.{0}
+            (AlgebraicGeometry.Scheme.Hom.toLRSHom'.{0}
+              (ArithCoh.Archimedean.complexFibreCanonicalProjectiveEmbedding C σ)))))
+      (ArithCoh.SheafCech.OpenSys.O.{0, 0}
+        (ArithCoh.PNCoh.pnSys Complex (ArithCoh.Curves.ProjectiveFlatRelativeCurve.dimension C)) (Union.union.{0} I J)))
+    (CategoryTheory.Functor.obj.{0, 0, 0, 0}
+        (TopologicalSpace.Opens.map.{0}
+          (AlgebraicGeometry.PresheafedSpace.Hom.base.{0, 1, 0}
+            (AlgebraicGeometry.LocallyRingedSpace.Hom.toHom.{0}
+              (AlgebraicGeometry.Scheme.Hom.toLRSHom'.{0}
+                (ArithCoh.Archimedean.complexFibreCanonicalProjectiveEmbedding C σ)))))
+        (ArithCoh.SheafCech.OpenSys.O.{0, 0}
+          (ArithCoh.PNCoh.pnSys Complex (ArithCoh.Curves.ProjectiveFlatRelativeCurve.dimension C)) I) ⊓
+      CategoryTheory.Functor.obj.{0, 0, 0, 0}
+        (TopologicalSpace.Opens.map.{0}
+          (AlgebraicGeometry.PresheafedSpace.Hom.base.{0, 1, 0}
+            (AlgebraicGeometry.LocallyRingedSpace.Hom.toHom.{0}
+              (AlgebraicGeometry.Scheme.Hom.toLRSHom'.{0}
+                (ArithCoh.Archimedean.complexFibreCanonicalProjectiveEmbedding C σ)))))
+        (ArithCoh.SheafCech.OpenSys.O.{0, 0}
+          (ArithCoh.PNCoh.pnSys Complex (ArithCoh.Curves.ProjectiveFlatRelativeCurve.dimension C)) J))
+'ArithCoh.Archimedean.complexFibreCanonicalOpenSys._proof_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+AUDIT_DECLARATION ArithCoh.Archimedean.complexFibreCanonicalOpenSys_O
+@ArithCoh.Archimedean.complexFibreCanonicalOpenSys_O : ∀ {K : Type} [inst : Field.{0} K] [inst_1 : NumberField.{0} K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : RingHom.{0, 0} K Complex)
+  (I : Finset.{0} (Fin (HAdd.hAdd.{0, 0, 0} (ArithCoh.Curves.ProjectiveFlatRelativeCurve.dimension C) 1))),
+  Eq.{1} (ArithCoh.SheafCech.OpenSys.O.{0, 0} (ArithCoh.Archimedean.complexFibreCanonicalOpenSys C σ) I)
+    (CategoryTheory.Functor.obj.{0, 0, 0, 0}
+      (TopologicalSpace.Opens.map.{0}
+        (AlgebraicGeometry.PresheafedSpace.Hom.base.{0, 1, 0}
+          (AlgebraicGeometry.LocallyRingedSpace.Hom.toHom.{0}
+            (AlgebraicGeometry.Scheme.Hom.toLRSHom'.{0}
+              (ArithCoh.Archimedean.complexFibreCanonicalProjectiveEmbedding C σ)))))
+      (ArithCoh.PNCoh.stdInter Complex (ArithCoh.Curves.ProjectiveFlatRelativeCurve.dimension C) I))
+'ArithCoh.Archimedean.complexFibreCanonicalOpenSys_O' depends on axioms: [propext, Classical.choice, Quot.sound]
+AUDIT_DECLARATION ArithCoh.Archimedean.complexFibreCanonicalOpenSys_cov
+@ArithCoh.Archimedean.complexFibreCanonicalOpenSys_cov : ∀ {K : Type} [inst : Field.{0} K] [inst_1 : NumberField.{0} K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : RingHom.{0, 0} K Complex),
+  LE.le.{0}
+    (ArithCoh.SheafCech.OpenSys.O.{0, 0} (ArithCoh.Archimedean.complexFibreCanonicalOpenSys C σ)
+      EmptyCollection.emptyCollection.{0})
+    (⨆ j,
+      ArithCoh.SheafCech.OpenSys.O.{0, 0} (ArithCoh.Archimedean.complexFibreCanonicalOpenSys C σ)
+        (Singleton.singleton.{0, 0} j))
+'ArithCoh.Archimedean.complexFibreCanonicalOpenSys_cov' depends on axioms: [propext, Classical.choice, Quot.sound]
+AUDIT_DECLARATION ArithCoh.Archimedean.complexFibreCanonicalOpenSys_empty
+@ArithCoh.Archimedean.complexFibreCanonicalOpenSys_empty : ∀ {K : Type} [inst : Field.{0} K]
+  [inst_1 : NumberField.{0} K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : RingHom.{0, 0} K Complex),
+  Eq.{1}
+    (ArithCoh.SheafCech.OpenSys.O.{0, 0} (ArithCoh.Archimedean.complexFibreCanonicalOpenSys C σ)
+      EmptyCollection.emptyCollection.{0})
+    Top.top.{0}
+'ArithCoh.Archimedean.complexFibreCanonicalOpenSys_empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+AUDIT_DECLARATION ArithCoh.Archimedean.complexFibreCanonicalOpenSys_isAffine
+@ArithCoh.Archimedean.complexFibreCanonicalOpenSys_isAffine : ∀ {K : Type} [inst : Field.{0} K]
+  [inst_1 : NumberField.{0} K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : RingHom.{0, 0} K Complex)
+  {I : Finset.{0} (Fin (HAdd.hAdd.{0, 0, 0} (ArithCoh.Curves.ProjectiveFlatRelativeCurve.dimension C) 1))},
+  Finset.Nonempty.{0} I →
+    AlgebraicGeometry.IsAffineOpen.{0}
+      (ArithCoh.SheafCech.OpenSys.O.{0, 0} (ArithCoh.Archimedean.complexFibreCanonicalOpenSys C σ) I)
+'ArithCoh.Archimedean.complexFibreCanonicalOpenSys_isAffine' depends on axioms: [propext, Classical.choice, Quot.sound]
+AUDIT_DECLARATION ArithCoh.PNSerre.concentratedCochains
+@ArithCoh.PNSerre.concentratedCochains.{u_1, u_2,
+    u_3} : {ι : Type u_1} →
+  {R : Type u_3} →
+    [inst : CommRing.{u_3} R] →
+      (S : ArithCoh.CechSys.System.{u_1, u_2, u_3} ι R) →
+        Nat → Submodule.{u_3, max u_1 u_2} R (ArithCoh.CechSys.System.Cochain.{u_1, u_2, u_3} S)
+'ArithCoh.PNSerre.concentratedCochains' depends on axioms: [propext, Quot.sound]
+AUDIT_DECLARATION ArithCoh.PNSerre.concentratedCochains._proof_1
+@ArithCoh.PNSerre.concentratedCochains._proof_1.{u_1, u_2,
+    u_3} : ∀ {ι : Type u_1} {R : Type u_3} [inst : CommRing.{u_3} R] (S : ArithCoh.CechSys.System.{u_1, u_2, u_3} ι R)
+  (n : Nat),
+  Membership.mem.{max u_1 u_2, max u_1 u_2}
+    (setOf.{max u_1 u_2} fun c => ArithCoh.CechSys.System.Conc.{u_1, u_2, u_3} S n c) 0
+'ArithCoh.PNSerre.concentratedCochains._proof_1' depends on axioms: [propext, Quot.sound]
+AUDIT_DECLARATION ArithCoh.PNSerre.concentratedCochains._proof_2
+@ArithCoh.PNSerre.concentratedCochains._proof_2.{u_1, u_2,
+    u_3} : ∀ {ι : Type u_1} {R : Type u_3} [inst : CommRing.{u_3} R] (S : ArithCoh.CechSys.System.{u_1, u_2, u_3} ι R)
+  (n : Nat) (c : R) {x : ArithCoh.CechSys.System.Cochain.{u_1, u_2, u_3} S},
+  Membership.mem.{max u_1 u_2, max u_1 u_2}
+      (setOf.{max u_1 u_2} fun c => ArithCoh.CechSys.System.Conc.{u_1, u_2, u_3} S n c) x →
+    Membership.mem.{max u_1 u_2, max u_1 u_2}
+      (setOf.{max u_1 u_2} fun c => ArithCoh.CechSys.System.Conc.{u_1, u_2, u_3} S n c)
+      (HSMul.hSMul.{u_3, max u_1 u_2, max u_1 u_2} c x)
+'ArithCoh.PNSerre.concentratedCochains._proof_2' depends on axioms: [propext, Quot.sound]
+AUDIT_DECLARATION ArithCoh.PNSerre.concentratedCochainsEquiv
+@ArithCoh.PNSerre.concentratedCochainsEquiv.{u_1, u_2,
+    u_3} : {ι : Type u_1} →
+  {R : Type u_3} →
+    [inst : CommRing.{u_3} R] →
+      (S : ArithCoh.CechSys.System.{u_1, u_2, u_3} ι R) →
+        (n : Nat) →
+          LinearEquiv.{u_3, u_3, max u_1 u_2, max u_1 u_2} (RingHom.id.{u_3} R)
+            (↥(ArithCoh.PNSerre.concentratedCochains.{u_1, u_2, u_3} S n))
+            ((I : Subtype.{u_1 + 1} fun I => Eq.{1} (Finset.card.{u_1} I) n) →
+              ArithCoh.CechSys.System.M.{u_1, u_2, u_3} S ↑I)
+'ArithCoh.PNSerre.concentratedCochainsEquiv' depends on axioms: [propext, Quot.sound]
+AUDIT_DECLARATION ArithCoh.PNSerre.concentratedCochainsEquiv._proof_1
+@ArithCoh.PNSerre.concentratedCochainsEquiv._proof_1.{u_1} : ∀ {R : Type u_1} [inst : CommRing.{u_1} R],
+  RingHomInvPair.{u_1, u_1} (RingHom.id.{u_1} R) (RingHom.id.{u_1} R)
+'ArithCoh.PNSerre.concentratedCochainsEquiv._proof_1' depends on axioms: [propext, Quot.sound]
+AUDIT_DECLARATION ArithCoh.PNSerre.concentratedCochainsEquiv._proof_2
+@ArithCoh.PNSerre.concentratedCochainsEquiv._proof_2.{u_1, u_2,
+    u_3} : ∀ {ι : Type u_1} {R : Type u_3} [inst : CommRing.{u_3} R] (S : ArithCoh.CechSys.System.{u_1, u_2, u_3} ι R)
+  (n : Nat) (c d : ↥(ArithCoh.PNSerre.concentratedCochains.{u_1, u_2, u_3} S n)),
+  Eq.{max (u_1 + 1) (u_2 + 1)} (fun I => ↑(HAdd.hAdd.{max u_1 u_2, max u_1 u_2, max u_1 u_2} c d) ↑I) fun I =>
+    ↑(HAdd.hAdd.{max u_1 u_2, max u_1 u_2, max u_1 u_2} c d) ↑I
+'ArithCoh.PNSerre.concentratedCochainsEquiv._proof_2' depends on axioms: [propext, Quot.sound]
+AUDIT_DECLARATION ArithCoh.PNSerre.concentratedCochainsEquiv._proof_3
+@ArithCoh.PNSerre.concentratedCochainsEquiv._proof_3.{u_1, u_2,
+    u_3} : ∀ {ι : Type u_1} {R : Type u_3} [inst : CommRing.{u_3} R] (S : ArithCoh.CechSys.System.{u_1, u_2, u_3} ι R)
+  (n : Nat) (r : R) (c : ↥(ArithCoh.PNSerre.concentratedCochains.{u_1, u_2, u_3} S n)),
+  Eq.{max (u_1 + 1) (u_2 + 1)} (fun I => ↑(HSMul.hSMul.{u_3, max u_1 u_2, max u_1 u_2} r c) ↑I) fun I =>
+    ↑(HSMul.hSMul.{u_3, max u_1 u_2, max u_1 u_2} r c) ↑I
+'ArithCoh.PNSerre.concentratedCochainsEquiv._proof_3' depends on axioms: [propext, Quot.sound]
+AUDIT_DECLARATION ArithCoh.PNSerre.concentratedCochainsEquiv._proof_4
+@ArithCoh.PNSerre.concentratedCochainsEquiv._proof_4.{u_1, u_2,
+    u_3} : ∀ {ι : Type u_1} {R : Type u_3} [inst : CommRing.{u_3} R] (S : ArithCoh.CechSys.System.{u_1, u_2, u_3} ι R)
+  (n : Nat)
+  (a : (I : Subtype.{u_1 + 1} fun I => Eq.{1} (Finset.card.{u_1} I) n) → ArithCoh.CechSys.System.M.{u_1, u_2, u_3} S ↑I)
+  (I : Finset.{u_1} ι),
+  Ne.{1} (Finset.card.{u_1} I) n →
+    Eq.{u_2 + 1} (if h : Eq.{1} (Finset.card.{u_1} I) n then a (Subtype.mk.{u_1 + 1} I h) else 0) 0
+'ArithCoh.PNSerre.concentratedCochainsEquiv._proof_4' depends on axioms: [propext, Quot.sound]
+AUDIT_DECLARATION ArithCoh.PNSerre.concentratedCochainsEquiv._proof_5
+@ArithCoh.PNSerre.concentratedCochainsEquiv._proof_5.{u_1, u_2,
+    u_3} : ∀ {ι : Type u_1} {R : Type u_3} [inst : CommRing.{u_3} R] (S : ArithCoh.CechSys.System.{u_1, u_2, u_3} ι R)
+  (n : Nat) (c : ↥(ArithCoh.PNSerre.concentratedCochains.{u_1, u_2, u_3} S n)) (I : Finset.{u_1} ι),
+  Ne.{1} (Finset.card.{u_1} I) n →
+    Eq.{u_2 + 1} (if h : Eq.{1} (Finset.card.{u_1} I) n then ↑c ↑(Subtype.mk.{u_1 + 1} I h) else 0) 0
+'ArithCoh.PNSerre.concentratedCochainsEquiv._proof_5' depends on axioms: [propext, Quot.sound]
+AUDIT_DECLARATION ArithCoh.PNSerre.concentratedCochainsEquiv._proof_6
+@ArithCoh.PNSerre.concentratedCochainsEquiv._proof_6.{u_1, u_2,
+    u_3} : ∀ {ι : Type u_1} {R : Type u_3} [inst : CommRing.{u_3} R] (S : ArithCoh.CechSys.System.{u_1, u_2, u_3} ι R)
+  (n : Nat) (c : ↥(ArithCoh.PNSerre.concentratedCochains.{u_1, u_2, u_3} S n)),
+  Eq.{max 1 (u_1 + 1) (u_2 + 1)}
+    (Subtype.mk.{max (u_1 + 1) (u_2 + 1)}
+      (fun I => if h : Eq.{1} (Finset.card.{u_1} I) n then ↑c ↑(Subtype.mk.{u_1 + 1} I h) else 0)
+      (ArithCoh.PNSerre.concentratedCochainsEquiv._proof_5.{u_1, u_2, u_3} S n c))
+    c
+'ArithCoh.PNSerre.concentratedCochainsEquiv._proof_6' depends on axioms: [propext, Quot.sound]
+AUDIT_DECLARATION ArithCoh.PNSerre.concentratedCochainsEquiv._proof_7
+@ArithCoh.PNSerre.concentratedCochainsEquiv._proof_7.{u_1, u_2,
+    u_3} : ∀ {ι : Type u_1} {R : Type u_3} [inst : CommRing.{u_3} R] (S : ArithCoh.CechSys.System.{u_1, u_2, u_3} ι R)
+  (n : Nat)
+  (a :
+    (I : Subtype.{u_1 + 1} fun I => Eq.{1} (Finset.card.{u_1} I) n) → ArithCoh.CechSys.System.M.{u_1, u_2, u_3} S ↑I),
+  Eq.{max (u_1 + 1) (u_2 + 1)}
+    (fun I =>
+      ↑(Subtype.mk.{max (u_1 + 1) (u_2 + 1)}
+            (fun I => if h : Eq.{1} (Finset.card.{u_1} I) n then a (Subtype.mk.{u_1 + 1} I h) else 0)
+            (ArithCoh.PNSerre.concentratedCochainsEquiv._proof_4.{u_1, u_2, u_3} S n a))
+        ↑I)
+    a
+'ArithCoh.PNSerre.concentratedCochainsEquiv._proof_7' depends on axioms: [propext, Quot.sound]
+AUDIT_DECLARATION ArithCoh.PNSerre.concentratedCochains_subsingleton
+@ArithCoh.PNSerre.concentratedCochains_subsingleton.{u_1, u_2,
+    u_3} : ∀ {ι : Type u_1} [LinearOrder.{u_1} ι] {R : Type u_3} [inst : CommRing.{u_3} R]
+  (S : ArithCoh.CechSys.System.{u_1, u_2, u_3} ι R) [inst_1 : Fintype.{u_1} ι] (n : Nat),
+  LT.lt.{0} (Fintype.card.{u_1} ι) n →
+    Subsingleton.{max (u_1 + 1) (u_2 + 1)} ↥(ArithCoh.PNSerre.concentratedCochains.{u_1, u_2, u_3} S n)
+'ArithCoh.PNSerre.concentratedCochains_subsingleton' depends on axioms: [propext, Quot.sound]
+AUDIT_DECLARATION ArithCoh.PNSerre.concentratedDifferential
+@ArithCoh.PNSerre.concentratedDifferential.{u_1, u_2,
+    u_3} : {ι : Type u_1} →
+  [LinearOrder.{u_1} ι] →
+    {R : Type u_3} →
+      [inst : CommRing.{u_3} R] →
+        (S : ArithCoh.CechSys.System.{u_1, u_2, u_3} ι R) →
+          (n : Nat) →
+            LinearMap.{u_3, u_3, max u_1 u_2, max u_1 u_2} (RingHom.id.{u_3} R)
+              ↥(ArithCoh.PNSerre.concentratedCochains.{u_1, u_2, u_3} S n)
+              ↥(ArithCoh.PNSerre.concentratedCochains.{u_1, u_2, u_3} S (HAdd.hAdd.{0, 0, 0} n 1))
+'ArithCoh.PNSerre.concentratedDifferential' depends on axioms: [propext, Classical.choice, Quot.sound]
+AUDIT_DECLARATION ArithCoh.PNSerre.concentratedDifferential._proof_1
+@ArithCoh.PNSerre.concentratedDifferential._proof_1.{u_1, u_2,
+    u_3} : ∀ {ι : Type u_1} [inst : LinearOrder.{u_1} ι] {R : Type u_3} [inst_1 : CommRing.{u_3} R]
+  (S : ArithCoh.CechSys.System.{u_1, u_2, u_3} ι R) (n : Nat)
+  (c : ↥(ArithCoh.PNSerre.concentratedCochains.{u_1, u_2, u_3} S n)),
+  ArithCoh.CechSys.System.Conc.{u_1, u_2, u_3} S (HAdd.hAdd.{0, 0, 0} n 1)
+    ((ArithCoh.CechSys.System.d.{u_1, u_2, u_3} S) ↑c)
+'ArithCoh.PNSerre.concentratedDifferential._proof_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+AUDIT_DECLARATION ArithCoh.PNSerre.concentratedDifferential._proof_2
+@ArithCoh.PNSerre.concentratedDifferential._proof_2.{u_1, u_2,
+    u_3} : ∀ {ι : Type u_1} [inst : LinearOrder.{u_1} ι] {R : Type u_3} [inst_1 : CommRing.{u_3} R]
+  (S : ArithCoh.CechSys.System.{u_1, u_2, u_3} ι R) (n : Nat)
+  (a b : ↥(ArithCoh.PNSerre.concentratedCochains.{u_1, u_2, u_3} S n)),
+  ArithCoh.CechSys.System.Conc.{u_1, u_2, u_3} S (HAdd.hAdd.{0, 0, 0} n 1)
+    ((ArithCoh.CechSys.System.d.{u_1, u_2, u_3} S) ↑(HAdd.hAdd.{max u_1 u_2, max u_1 u_2, max u_1 u_2} a b))
+'ArithCoh.PNSerre.concentratedDifferential._proof_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+AUDIT_DECLARATION ArithCoh.PNSerre.concentratedDifferential._proof_3
+@ArithCoh.PNSerre.concentratedDifferential._proof_3.{u_1, u_2,
+    u_3} : ∀ {ι : Type u_1} [inst : LinearOrder.{u_1} ι] {R : Type u_3} [inst_1 : CommRing.{u_3} R]
+  (S : ArithCoh.CechSys.System.{u_1, u_2, u_3} ι R) (n : Nat)
+  (a b : ↥(ArithCoh.PNSerre.concentratedCochains.{u_1, u_2, u_3} S n)),
+  Eq.{max 1 (u_1 + 1) (u_2 + 1)}
+    (Subtype.mk.{max (u_1 + 1) (u_2 + 1)}
+      ((ArithCoh.CechSys.System.d.{u_1, u_2, u_3} S) ↑(HAdd.hAdd.{max u_1 u_2, max u_1 u_2, max u_1 u_2} a b))
+      (ArithCoh.PNSerre.concentratedDifferential._proof_2.{u_1, u_2, u_3} S n a b))
+    (HAdd.hAdd.{max u_1 u_2, max u_1 u_2, max u_1 u_2}
+      (Subtype.mk.{max (u_1 + 1) (u_2 + 1)} ((ArithCoh.CechSys.System.d.{u_1, u_2, u_3} S) ↑a)
+        (ArithCoh.PNSerre.concentratedDifferential._proof_1.{u_1, u_2, u_3} S n a))
+      (Subtype.mk.{max (u_1 + 1) (u_2 + 1)} ((ArithCoh.CechSys.System.d.{u_1, u_2, u_3} S) ↑b)
+        (ArithCoh.PNSerre.concentratedDifferential._proof_1.{u_1, u_2, u_3} S n b)))
+'ArithCoh.PNSerre.concentratedDifferential._proof_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+AUDIT_DECLARATION ArithCoh.PNSerre.concentratedDifferential._proof_4
+@ArithCoh.PNSerre.concentratedDifferential._proof_4.{u_1, u_2,
+    u_3} : ∀ {ι : Type u_1} [inst : LinearOrder.{u_1} ι] {R : Type u_3} [inst_1 : CommRing.{u_3} R]
+  (S : ArithCoh.CechSys.System.{u_1, u_2, u_3} ι R) (n : Nat) (r : R)
+  (a : ↥(ArithCoh.PNSerre.concentratedCochains.{u_1, u_2, u_3} S n)),
+  ArithCoh.CechSys.System.Conc.{u_1, u_2, u_3} S (HAdd.hAdd.{0, 0, 0} n 1)
+    ((ArithCoh.CechSys.System.d.{u_1, u_2, u_3} S) ↑(HSMul.hSMul.{u_3, max u_1 u_2, max u_1 u_2} r a))
+'ArithCoh.PNSerre.concentratedDifferential._proof_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+AUDIT_DECLARATION ArithCoh.PNSerre.concentratedDifferential._proof_5
+@ArithCoh.PNSerre.concentratedDifferential._proof_5.{u_1, u_2,
+    u_3} : ∀ {ι : Type u_1} [inst : LinearOrder.{u_1} ι] {R : Type u_3} [inst_1 : CommRing.{u_3} R]
+  (S : ArithCoh.CechSys.System.{u_1, u_2, u_3} ι R) (n : Nat) (r : R)
+  (a : ↥(ArithCoh.PNSerre.concentratedCochains.{u_1, u_2, u_3} S n)),
+  Eq.{max 1 (u_1 + 1) (u_2 + 1)}
+    (Subtype.mk.{max (u_1 + 1) (u_2 + 1)}
+      ((ArithCoh.CechSys.System.d.{u_1, u_2, u_3} S) ↑(HSMul.hSMul.{u_3, max u_1 u_2, max u_1 u_2} r a))
+      (ArithCoh.PNSerre.concentratedDifferential._proof_4.{u_1, u_2, u_3} S n r a))
+    (HSMul.hSMul.{u_3, max u_1 u_2, max u_1 u_2} ((RingHom.id.{u_3} R) r)
+      (Subtype.mk.{max (u_1 + 1) (u_2 + 1)} ((ArithCoh.CechSys.System.d.{u_1, u_2, u_3} S) ↑a)
+        (ArithCoh.PNSerre.concentratedDifferential._proof_1.{u_1, u_2, u_3} S n a)))
+'ArithCoh.PNSerre.concentratedDifferential._proof_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+AUDIT_DECLARATION ArithCoh.PNSerre.systemCechComplex
+@ArithCoh.PNSerre.systemCechComplex.{u_1, u_2,
+    u_3} : {ι : Type u_1} →
+  [LinearOrder.{u_1} ι] →
+    {R : Type u_3} →
+      [inst : CommRing.{u_3} R] →
+        ArithCoh.CechSys.System.{u_1, u_2, u_3} ι R →
+          CochainComplex.{max u_1 u_2, max (max (u_1 + 1) (u_2 + 1)) u_3, 0} (ModuleCat.{max u_1 u_2, u_3} R) Nat
+'ArithCoh.PNSerre.systemCechComplex' depends on axioms: [propext, Classical.choice, Quot.sound]
+AUDIT_DECLARATION ArithCoh.PNSerre.systemCechComplex._proof_1
+@ArithCoh.PNSerre.systemCechComplex._proof_1.{u_1, u_2,
+    u_3} : ∀ {ι : Type u_1} [inst : LinearOrder.{u_1} ι] {R : Type u_3} [inst_1 : CommRing.{u_3} R]
+  (S : ArithCoh.CechSys.System.{u_1, u_2, u_3} ι R) (q : Nat),
+  Eq.{(max u_1 u_2) + 1}
+    (CategoryTheory.CategoryStruct.comp.{max u_1 u_2, max (max (u_1 + 1) (u_2 + 1)) u_3}
+      ((fun q =>
+          ModuleCat.ofHom.{max u_1 u_2, u_3}
+            (ArithCoh.PNSerre.concentratedDifferential.{u_1, u_2, u_3} S (HAdd.hAdd.{0, 0, 0} q 1)))
+        q)
+      ((fun q =>
+          ModuleCat.ofHom.{max u_1 u_2, u_3}
+            (ArithCoh.PNSerre.concentratedDifferential.{u_1, u_2, u_3} S (HAdd.hAdd.{0, 0, 0} q 1)))
+        (HAdd.hAdd.{0, 0, 0} q 1)))
+    0
+'ArithCoh.PNSerre.systemCechComplex._proof_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+AUDIT_DECLARATION ArithCoh.PNSerre.systemCechComplex_isZero
+@ArithCoh.PNSerre.systemCechComplex_isZero.{u_1, u_2,
+    u_3} : ∀ {ι : Type u_1} [inst : LinearOrder.{u_1} ι] {R : Type u_3} [inst_1 : CommRing.{u_3} R]
+  (S : ArithCoh.CechSys.System.{u_1, u_2, u_3} ι R) [inst_2 : Fintype.{u_1} ι] (q : Nat),
+  LE.le.{0} (Fintype.card.{u_1} ι) q →
+    CategoryTheory.Limits.IsZero.{max u_1 u_2, max (max (u_1 + 1) (u_2 + 1)) u_3}
+      (HomologicalComplex.X.{max u_1 u_2, max (max (u_1 + 1) (u_2 + 1)) u_3, 0}
+        (ArithCoh.PNSerre.systemCechComplex.{u_1, u_2, u_3} S) q)
+'ArithCoh.PNSerre.systemCechComplex_isZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+AUDIT_DECLARATION _private.FaltingsRelativeCechComplexCompatibility.0.ArithCoh.PNSerre.concentratedCochains_subsingleton._proof_1_1
+@ArithCoh.PNSerre.concentratedCochains_subsingleton._proof_1_1✝.{u_1} : ∀ {ι : Type u_1} [inst : Fintype.{u_1} ι]
+  (n : Nat),
+  LT.lt.{0} (Fintype.card.{u_1} ι) n →
+    ∀ (I : Finset.{u_1} ι),
+      LE.le.{0} (Finset.card.{u_1} I) (Fintype.card.{u_1} ι) → Eq.{1} (Finset.card.{u_1} I) n → False
+'_private.FaltingsRelativeCechComplexCompatibility.0.ArithCoh.PNSerre.concentratedCochains_subsingleton._proof_1_1' depends on axioms: [propext,
+ Quot.sound]
+AUDIT_DECLARATION _private.FaltingsRelativeCechComplexCompatibility.0.ArithCoh.PNSerre.systemCechComplex_isZero._proof_1_1
+@ArithCoh.PNSerre.systemCechComplex_isZero._proof_1_1✝.{u_1} : ∀ {ι : Type u_1} [inst : Fintype.{u_1} ι] (q : Nat),
+  LE.le.{0} (Fintype.card.{u_1} ι) q → Not (LT.lt.{0} (Fintype.card.{u_1} ι) (HAdd.hAdd.{0, 0, 0} q 1)) → False
+'_private.FaltingsRelativeCechComplexCompatibility.0.ArithCoh.PNSerre.systemCechComplex_isZero._proof_1_1' depends on axioms: [propext,
+ Quot.sound]

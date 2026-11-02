@@ -1,0 +1,174 @@
+@ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalGlobalFrame_isFrameOn_image : ∀
+  {T Z : AlgebraicGeometry.Scheme.{0}} (j : Quiver.Hom.{0, 1} T Z) [inst : AlgebraicGeometry.IsOpenImmersion.{0} j]
+  (F : AlgebraicGeometry.Scheme.Modules.{0} Z) (U : AlgebraicGeometry.Scheme.Opens.{0} T)
+  (s :
+    ↑(CategoryTheory.Functor.obj.{0, 0, 0, 1}
+        (AlgebraicGeometry.Scheme.Modules.presheaf.{0} (AlgebraicGeometry.Scheme.Modules.restrict.{0} F j))
+        (Opposite.op.{1} U))),
+  AlgebraicGeometry.Scheme.Modules.IsFrameOn.{0} s U →
+    AlgebraicGeometry.Scheme.Modules.IsFrameOn.{0}
+      (have this := s;
+      this)
+      (CategoryTheory.Functor.obj.{0, 0, 0, 0} (AlgebraicGeometry.Scheme.Hom.opensFunctor.{0} j) U)
+'ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalGlobalFrame_isFrameOn_image' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalGlobalDiagonalFrame : {K : Type} →
+  [inst : Field.{0} K] →
+    [inst_1 : NumberField.{0} K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : RingHom.{0, 0} K Complex) →
+          (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension.{0} 1 (ArithCoh.Archimedean.genericFibreMap C)) →
+            (p : ArithCoh.Archimedean.ComplexRationalPoint C σ) →
+              (W :
+                  AlgebraicGeometry.Scheme.Opens.{0}
+                    (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.tensorScheme C σ hSmooth p)) →
+                ↑(CategoryTheory.Functor.obj.{0, 0, 0, 1}
+                      (AlgebraicGeometry.Scheme.Modules.presheaf.{0}
+                        (AlgebraicGeometry.Scheme.IdealSheafData.toModules.{0}
+                          (AlgebraicGeometry.Scheme.Hom.ker.{0}
+                            (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.tensorDiagonal C σ hSmooth p))))
+                      (Opposite.op.{1} W)) →
+                  ↑(CategoryTheory.Functor.obj.{0, 0, 0, 1}
+                      (AlgebraicGeometry.Scheme.Modules.presheaf.{0}
+                        (AlgebraicGeometry.Scheme.IdealSheafData.toModules.{0}
+                          (AlgebraicGeometry.Scheme.Hom.ker.{0}
+                            (ArithCoh.Archimedean.ThetaFamily.oneGraphSection
+                              (ArithCoh.Archimedean.complexFibreMap C σ)))))
+                      (Opposite.op.{1}
+                        (CategoryTheory.Functor.obj.{0, 0, 0, 0}
+                          (AlgebraicGeometry.Scheme.Hom.opensFunctor.{0}
+                            (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.tensorToOneGraph C σ hSmooth p))
+                          W)))
+'ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalGlobalDiagonalFrame' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+def ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalGlobalDiagonalFrame : {K : Type} →
+  [inst : Field.{0} K] →
+    [inst_1 : NumberField.{0} K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : RingHom.{0, 0} K Complex) →
+          (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension.{0} 1 (ArithCoh.Archimedean.genericFibreMap C)) →
+            (p : ArithCoh.Archimedean.ComplexRationalPoint C σ) →
+              (W :
+                  AlgebraicGeometry.Scheme.Opens.{0}
+                    (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.tensorScheme C σ hSmooth p)) →
+                ↑(CategoryTheory.Functor.obj.{0, 0, 0, 1}
+                      (AlgebraicGeometry.Scheme.Modules.presheaf.{0}
+                        (AlgebraicGeometry.Scheme.IdealSheafData.toModules.{0}
+                          (AlgebraicGeometry.Scheme.Hom.ker.{0}
+                            (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.tensorDiagonal C σ hSmooth p))))
+                      (Opposite.op.{1} W)) →
+                  ↑(CategoryTheory.Functor.obj.{0, 0, 0, 1}
+                      (AlgebraicGeometry.Scheme.Modules.presheaf.{0}
+                        (AlgebraicGeometry.Scheme.IdealSheafData.toModules.{0}
+                          (AlgebraicGeometry.Scheme.Hom.ker.{0}
+                            (ArithCoh.Archimedean.ThetaFamily.oneGraphSection
+                              (ArithCoh.Archimedean.complexFibreMap C σ)))))
+                      (Opposite.op.{1}
+                        (CategoryTheory.Functor.obj.{0, 0, 0, 0}
+                          (AlgebraicGeometry.Scheme.Hom.opensFunctor.{0}
+                            (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.tensorToOneGraph C σ hSmooth p))
+                          W))) :=
+fun {K} [Field.{0} K] [NumberField.{0} K] C σ hSmooth p W τ =>
+  (CategoryTheory.ConcreteCategory.hom.{0, 0, 1, 0}
+      (AlgebraicGeometry.Scheme.Modules.Hom.app.{0}
+        (CategoryTheory.Iso.inv.{0, 1}
+          (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalDiagonalChartIdealIso C σ hSmooth p))
+        W))
+    τ
+@ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalGlobalDiagonalFrame_isFrame : ∀ {K : Type}
+  [inst : Field.{0} K] [inst_1 : NumberField.{0} K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K)
+  (σ : RingHom.{0, 0} K Complex)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension.{0} 1 (ArithCoh.Archimedean.genericFibreMap C))
+  (p : ArithCoh.Archimedean.ComplexRationalPoint C σ)
+  (W :
+    AlgebraicGeometry.Scheme.Opens.{0} (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.tensorScheme C σ hSmooth p))
+  (τ :
+    ↑(CategoryTheory.Functor.obj.{0, 0, 0, 1}
+        (AlgebraicGeometry.Scheme.Modules.presheaf.{0}
+          (AlgebraicGeometry.Scheme.IdealSheafData.toModules.{0}
+            (AlgebraicGeometry.Scheme.Hom.ker.{0}
+              (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.tensorDiagonal C σ hSmooth p))))
+        (Opposite.op.{1} W))),
+  AlgebraicGeometry.Scheme.Modules.IsFrameOn.{0} τ W →
+    AlgebraicGeometry.Scheme.Modules.IsFrameOn.{0}
+      (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalGlobalDiagonalFrame C σ hSmooth p W τ)
+      (CategoryTheory.Functor.obj.{0, 0, 0, 0}
+        (AlgebraicGeometry.Scheme.Hom.opensFunctor.{0}
+          (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.tensorToOneGraph C σ hSmooth p))
+        W)
+'ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalGlobalDiagonalFrame_isFrame' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalGlobalDiagonalFrame_inclusion : ∀ {K : Type}
+  [inst : Field.{0} K] [inst_1 : NumberField.{0} K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K)
+  (σ : RingHom.{0, 0} K Complex)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension.{0} 1 (ArithCoh.Archimedean.genericFibreMap C))
+  (p : ArithCoh.Archimedean.ComplexRationalPoint C σ)
+  (W :
+    AlgebraicGeometry.Scheme.Opens.{0} (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.tensorScheme C σ hSmooth p))
+  (τ :
+    ↑(CategoryTheory.Functor.obj.{0, 0, 0, 1}
+        (AlgebraicGeometry.Scheme.Modules.presheaf.{0}
+          (AlgebraicGeometry.Scheme.IdealSheafData.toModules.{0}
+            (AlgebraicGeometry.Scheme.Hom.ker.{0}
+              (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.tensorDiagonal C σ hSmooth p))))
+        (Opposite.op.{1} W))),
+  Eq.{1}
+    ((CategoryTheory.ConcreteCategory.hom.{0, 0, 1, 0}
+        (CategoryTheory.Iso.hom.{0, 1}
+          (AlgebraicGeometry.Scheme.Hom.appIso.{0}
+            (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.tensorToOneGraph C σ hSmooth p) W)))
+      ((CategoryTheory.ConcreteCategory.hom.{0, 0, 1, 0}
+          (AlgebraicGeometry.Scheme.Modules.Hom.app.{0}
+            (AlgebraicGeometry.Scheme.IdealSheafData.toModulesι.{0}
+              (AlgebraicGeometry.Scheme.Hom.ker.{0}
+                (ArithCoh.Archimedean.ThetaFamily.oneGraphSection (ArithCoh.Archimedean.complexFibreMap C σ))))
+            (CategoryTheory.Functor.obj.{0, 0, 0, 0}
+              (AlgebraicGeometry.Scheme.Hom.opensFunctor.{0}
+                (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.tensorToOneGraph C σ hSmooth p))
+              W)))
+        (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalGlobalDiagonalFrame C σ hSmooth p W τ)))
+    ((CategoryTheory.ConcreteCategory.hom.{0, 0, 1, 0}
+        (AlgebraicGeometry.Scheme.Modules.Hom.app.{0}
+          (AlgebraicGeometry.Scheme.IdealSheafData.toModulesι.{0}
+            (AlgebraicGeometry.Scheme.Hom.ker.{0}
+              (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.tensorDiagonal C σ hSmooth p)))
+          W))
+      τ)
+'ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalGlobalDiagonalFrame_inclusion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.originalGlobalDiagonalIdeal_isInvertible : ∀ {K : Type} [inst : Field.{0} K]
+  [inst_1 : NumberField.{0} K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : RingHom.{0, 0} K Complex),
+  AlgebraicGeometry.SmoothOfRelativeDimension.{0} 1 (ArithCoh.Archimedean.genericFibreMap C) →
+    AlgebraicGeometry.Scheme.IdealSheafData.IsInvertible.{0}
+      (AlgebraicGeometry.Scheme.Hom.ker.{0}
+        (ArithCoh.Archimedean.ThetaFamily.oneGraphSection (ArithCoh.Archimedean.complexFibreMap C σ)))
+'ArithCoh.Archimedean.ThetaFamily.originalGlobalDiagonalIdeal_isInvertible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.originalGlobalMovingDual_locallyRankOne : ∀ {K : Type} [inst : Field.{0} K]
+  [inst_1 : NumberField.{0} K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : RingHom.{0, 0} K Complex),
+  AlgebraicGeometry.SmoothOfRelativeDimension.{0} 1 (ArithCoh.Archimedean.genericFibreMap C) →
+    ArithCoh.RelativeCanonical.LocallyRankOne
+      (AlgebraicGeometry.Scheme.Modules.dual.{0}
+        (AlgebraicGeometry.Scheme.IdealSheafData.toModules.{0}
+          (AlgebraicGeometry.Scheme.Hom.ker.{0}
+            (ArithCoh.Archimedean.ThetaFamily.oneGraphSection (ArithCoh.Archimedean.complexFibreMap C σ)))))
+'ArithCoh.Archimedean.ThetaFamily.originalGlobalMovingDual_locallyRankOne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.originalGlobalFixedFactor_locallyRankOne : ∀ {K : Type} [inst : Field.{0} K]
+  [inst_1 : NumberField.{0} K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : RingHom.{0, 0} K Complex),
+  AlgebraicGeometry.SmoothOfRelativeDimension.{0} 1 (ArithCoh.Archimedean.genericFibreMap C) →
+    ∀ (p : ArithCoh.Archimedean.ComplexRationalPoint C σ),
+      ArithCoh.RelativeCanonical.LocallyRankOne
+        (CategoryTheory.Functor.obj.{0, 0, 1, 1}
+          (AlgebraicGeometry.Scheme.Modules.pullback.{0}
+            (ArithCoh.Archimedean.ThetaFamily.oneGraphFirst (ArithCoh.Archimedean.complexFibreMap C σ)))
+          (AlgebraicGeometry.Scheme.IdealSheafData.toModules.{0} (AlgebraicGeometry.Scheme.Hom.ker.{0} ↑p)))
+'ArithCoh.Archimedean.ThetaFamily.originalGlobalFixedFactor_locallyRankOne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

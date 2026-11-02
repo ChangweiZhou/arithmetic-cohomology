@@ -1,0 +1,248 @@
+@ArithCoh.Archimedean.ThetaFamily.movingDivisorInnerScalarRepresentative_localDbar : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C))
+  (p : ArithCoh.Archimedean.ComplexRationalPoint C σ) (r : ℝ) (hr : 0 < r)
+  (hsub : Metric.ball 0 r ⊆ (ArithCoh.Archimedean.complexFibreChosenChart C σ hSmooth p).chart.target) (a : ℂ)
+  (ha : ‖a‖ < r / 4) (b : ArithCoh.Archimedean.ComplexRationalPoint C σ) (u : ℂ → ℂ)
+  (z :
+    { z //
+      z ∈
+        (ArithCoh.Archimedean.complexFibreOpenLineFrameChart C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf)
+            (ArithCoh.Archimedean.ThetaFamily.movingDivisorInnerOpen C σ hSmooth p r hr hsub)
+            (ArithCoh.Archimedean.complexFibreCanonicalUnitFrameChart C σ b)).target }),
+  (∀
+      (w :
+        { w //
+          w ∈
+            (ArithCoh.Archimedean.complexFibreOpenLineFrameChart C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf)
+                (ArithCoh.Archimedean.ThetaFamily.movingDivisorInnerOpen C σ hSmooth p r hr hsub)
+                (ArithCoh.Archimedean.complexFibreCanonicalUnitFrameChart C σ b)).target }),
+      u ↑w =
+        ↑(ArithCoh.Archimedean.ThetaFamily.movingDivisorInnerSection C σ hSmooth p r hr hsub a ha)
+          (ArithCoh.Archimedean.complexFibreCanonicalUnitFrameChart C σ b) w) →
+    ArithCoh.Archimedean.localDbar u ↑z =
+      (↑(ArithCoh.Archimedean.ThetaFamily.movingDivisorGlobalForm C σ hSmooth p r hr hsub a ha)
+          (ArithCoh.Archimedean.complexFibreCanonicalUnitFrameChart C σ b) ⟨↑z, ⟨z.property.left, Set.mem_univ ↑z⟩⟩)
+        1
+'ArithCoh.Archimedean.ThetaFamily.movingDivisorInnerScalarRepresentative_localDbar' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.movingDivisorOuterScalarRepresentative_localDbar : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C))
+  (p : ArithCoh.Archimedean.ComplexRationalPoint C σ) (r : ℝ) (hr : 0 < r)
+  (hsub : Metric.ball 0 r ⊆ (ArithCoh.Archimedean.complexFibreChosenChart C σ hSmooth p).chart.target) (a : ℂ)
+  (ha : ‖a‖ < r / 4) (b : ArithCoh.Archimedean.ComplexRationalPoint C σ) (u : ℂ → ℂ)
+  (z :
+    { z //
+      z ∈
+        (ArithCoh.Archimedean.complexFibreOpenLineFrameChart C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf)
+            (ArithCoh.Archimedean.ThetaFamily.movingDivisorOuterOpen C σ hSmooth p r hr hsub)
+            (ArithCoh.Archimedean.complexFibreCanonicalUnitFrameChart C σ b)).target }),
+  (∀
+      (w :
+        { w //
+          w ∈
+            (ArithCoh.Archimedean.complexFibreOpenLineFrameChart C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf)
+                (ArithCoh.Archimedean.ThetaFamily.movingDivisorOuterOpen C σ hSmooth p r hr hsub)
+                (ArithCoh.Archimedean.complexFibreCanonicalUnitFrameChart C σ b)).target }),
+      u ↑w =
+        ↑(ArithCoh.Archimedean.ThetaFamily.movingDivisorOuterSection C σ hSmooth p r hr hsub a ha)
+          (ArithCoh.Archimedean.complexFibreCanonicalUnitFrameChart C σ b) w) →
+    ArithCoh.Archimedean.localDbar u ↑z =
+      (↑(ArithCoh.Archimedean.ThetaFamily.movingDivisorGlobalForm C σ hSmooth p r hr hsub a ha)
+          (ArithCoh.Archimedean.complexFibreCanonicalUnitFrameChart C σ b) ⟨↑z, ⟨z.property.left, Set.mem_univ ↑z⟩⟩)
+        1
+'ArithCoh.Archimedean.ThetaFamily.movingDivisorOuterScalarRepresentative_localDbar' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.movingDivisorInnerScalarGauge_localDbar : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C))
+  (p : ArithCoh.Archimedean.ComplexRationalPoint C σ) (r : ℝ) (hr : 0 < r)
+  (hsub : Metric.ball 0 r ⊆ (ArithCoh.Archimedean.complexFibreChosenChart C σ hSmooth p).chart.target) (a : ℂ)
+  (ha : ‖a‖ < r / 4) (b : ArithCoh.Archimedean.ComplexRationalPoint C σ) (u f : ℂ → ℂ)
+  (z :
+    { z //
+      z ∈
+        (ArithCoh.Archimedean.complexFibreOpenLineFrameChart C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf)
+            (ArithCoh.Archimedean.ThetaFamily.movingDivisorInnerOpen C σ hSmooth p r hr hsub)
+            (ArithCoh.Archimedean.complexFibreCanonicalUnitFrameChart C σ b)).target }),
+  (∀
+      (w :
+        { w //
+          w ∈
+            (ArithCoh.Archimedean.complexFibreOpenLineFrameChart C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf)
+                (ArithCoh.Archimedean.ThetaFamily.movingDivisorInnerOpen C σ hSmooth p r hr hsub)
+                (ArithCoh.Archimedean.complexFibreCanonicalUnitFrameChart C σ b)).target }),
+      u ↑w =
+        ↑(ArithCoh.Archimedean.ThetaFamily.movingDivisorInnerSection C σ hSmooth p r hr hsub a ha)
+          (ArithCoh.Archimedean.complexFibreCanonicalUnitFrameChart C σ b) w) →
+    DifferentiableAt ℝ u ↑z →
+      DifferentiableAt ℝ f ↑z →
+        ArithCoh.Archimedean.localDbar (fun w => Complex.exp (2 * ↑Real.pi * Complex.I * u w) * f w) ↑z -
+            2 * ↑Real.pi * Complex.I *
+                (↑(ArithCoh.Archimedean.ThetaFamily.movingDivisorGlobalForm C σ hSmooth p r hr hsub a ha)
+                    (ArithCoh.Archimedean.complexFibreCanonicalUnitFrameChart C σ b)
+                    ⟨↑z, ⟨z.property.left, Set.mem_univ ↑z⟩⟩)
+                  1 *
+              (Complex.exp (2 * ↑Real.pi * Complex.I * u ↑z) * f ↑z) =
+          Complex.exp (2 * ↑Real.pi * Complex.I * u ↑z) * ArithCoh.Archimedean.localDbar f ↑z
+'ArithCoh.Archimedean.ThetaFamily.movingDivisorInnerScalarGauge_localDbar' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.movingDivisorOuterScalarGauge_localDbar : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C))
+  (p : ArithCoh.Archimedean.ComplexRationalPoint C σ) (r : ℝ) (hr : 0 < r)
+  (hsub : Metric.ball 0 r ⊆ (ArithCoh.Archimedean.complexFibreChosenChart C σ hSmooth p).chart.target) (a : ℂ)
+  (ha : ‖a‖ < r / 4) (b : ArithCoh.Archimedean.ComplexRationalPoint C σ) (u f : ℂ → ℂ)
+  (z :
+    { z //
+      z ∈
+        (ArithCoh.Archimedean.complexFibreOpenLineFrameChart C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf)
+            (ArithCoh.Archimedean.ThetaFamily.movingDivisorOuterOpen C σ hSmooth p r hr hsub)
+            (ArithCoh.Archimedean.complexFibreCanonicalUnitFrameChart C σ b)).target }),
+  (∀
+      (w :
+        { w //
+          w ∈
+            (ArithCoh.Archimedean.complexFibreOpenLineFrameChart C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf)
+                (ArithCoh.Archimedean.ThetaFamily.movingDivisorOuterOpen C σ hSmooth p r hr hsub)
+                (ArithCoh.Archimedean.complexFibreCanonicalUnitFrameChart C σ b)).target }),
+      u ↑w =
+        ↑(ArithCoh.Archimedean.ThetaFamily.movingDivisorOuterSection C σ hSmooth p r hr hsub a ha)
+          (ArithCoh.Archimedean.complexFibreCanonicalUnitFrameChart C σ b) w) →
+    DifferentiableAt ℝ u ↑z →
+      DifferentiableAt ℝ f ↑z →
+        ArithCoh.Archimedean.localDbar (fun w => Complex.exp (2 * ↑Real.pi * Complex.I * u w) * f w) ↑z -
+            2 * ↑Real.pi * Complex.I *
+                (↑(ArithCoh.Archimedean.ThetaFamily.movingDivisorGlobalForm C σ hSmooth p r hr hsub a ha)
+                    (ArithCoh.Archimedean.complexFibreCanonicalUnitFrameChart C σ b)
+                    ⟨↑z, ⟨z.property.left, Set.mem_univ ↑z⟩⟩)
+                  1 *
+              (Complex.exp (2 * ↑Real.pi * Complex.I * u ↑z) * f ↑z) =
+          Complex.exp (2 * ↑Real.pi * Complex.I * u ↑z) * ArithCoh.Archimedean.localDbar f ↑z
+'ArithCoh.Archimedean.ThetaFamily.movingDivisorOuterScalarGauge_localDbar' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.movingDivisorInnerScalarRepresentative_value : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C))
+  (p : ArithCoh.Archimedean.ComplexRationalPoint C σ) (r : ℝ) (hr : 0 < r)
+  (hsub : Metric.ball 0 r ⊆ (ArithCoh.Archimedean.complexFibreChosenChart C σ hSmooth p).chart.target) (a : ℂ)
+  (ha : ‖a‖ < r / 4) (b : ArithCoh.Archimedean.ComplexRationalPoint C σ)
+  (z :
+    { z //
+      z ∈
+        (ArithCoh.Archimedean.complexFibreOpenLineFrameChart C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf)
+            (ArithCoh.Archimedean.ThetaFamily.movingDivisorInnerOpen C σ hSmooth p r hr hsub)
+            (ArithCoh.Archimedean.complexFibreCanonicalUnitFrameChart C σ b)).target }),
+  ArithCoh.Archimedean.complexFibreOpenLineZeroRepresentative C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf)
+      (ArithCoh.Archimedean.ThetaFamily.movingDivisorInnerOpen C σ hSmooth p r hr hsub)
+      (ArithCoh.Archimedean.ThetaFamily.movingDivisorInnerSection C σ hSmooth p r hr hsub a ha)
+      (ArithCoh.Archimedean.complexFibreCanonicalUnitFrameChart C σ b) ↑z =
+    ArithCoh.Archimedean.complexFibreOpenUnitScalarValue C σ hSmooth
+      (ArithCoh.Archimedean.ThetaFamily.movingDivisorInnerOpen C σ hSmooth p r hr hsub)
+      (ArithCoh.Archimedean.ThetaFamily.movingDivisorInnerSection C σ hSmooth p r hr hsub a ha)
+      ⟨↑(ArithCoh.Archimedean.complexFibreOpenLineFrameChart C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf)
+                (ArithCoh.Archimedean.ThetaFamily.movingDivisorInnerOpen C σ hSmooth p r hr hsub)
+                (ArithCoh.Archimedean.complexFibreCanonicalUnitFrameChart C σ b)).symm
+          ↑z,
+        (OpenPartialHomeomorph.map_target
+            (ArithCoh.Archimedean.complexFibreOpenLineFrameChart C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf)
+              (ArithCoh.Archimedean.ThetaFamily.movingDivisorInnerOpen C σ hSmooth p r hr hsub)
+              (ArithCoh.Archimedean.complexFibreCanonicalUnitFrameChart C σ b))
+            z.property).right⟩
+'ArithCoh.Archimedean.ThetaFamily.movingDivisorInnerScalarRepresentative_value' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.movingDivisorOuterScalarRepresentative_value : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C))
+  (p : ArithCoh.Archimedean.ComplexRationalPoint C σ) (r : ℝ) (hr : 0 < r)
+  (hsub : Metric.ball 0 r ⊆ (ArithCoh.Archimedean.complexFibreChosenChart C σ hSmooth p).chart.target) (a : ℂ)
+  (ha : ‖a‖ < r / 4) (b : ArithCoh.Archimedean.ComplexRationalPoint C σ)
+  (z :
+    { z //
+      z ∈
+        (ArithCoh.Archimedean.complexFibreOpenLineFrameChart C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf)
+            (ArithCoh.Archimedean.ThetaFamily.movingDivisorOuterOpen C σ hSmooth p r hr hsub)
+            (ArithCoh.Archimedean.complexFibreCanonicalUnitFrameChart C σ b)).target }),
+  ArithCoh.Archimedean.complexFibreOpenLineZeroRepresentative C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf)
+      (ArithCoh.Archimedean.ThetaFamily.movingDivisorOuterOpen C σ hSmooth p r hr hsub)
+      (ArithCoh.Archimedean.ThetaFamily.movingDivisorOuterSection C σ hSmooth p r hr hsub a ha)
+      (ArithCoh.Archimedean.complexFibreCanonicalUnitFrameChart C σ b) ↑z =
+    ArithCoh.Archimedean.complexFibreOpenUnitScalarValue C σ hSmooth
+      (ArithCoh.Archimedean.ThetaFamily.movingDivisorOuterOpen C σ hSmooth p r hr hsub)
+      (ArithCoh.Archimedean.ThetaFamily.movingDivisorOuterSection C σ hSmooth p r hr hsub a ha)
+      ⟨↑(ArithCoh.Archimedean.complexFibreOpenLineFrameChart C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf)
+                (ArithCoh.Archimedean.ThetaFamily.movingDivisorOuterOpen C σ hSmooth p r hr hsub)
+                (ArithCoh.Archimedean.complexFibreCanonicalUnitFrameChart C σ b)).symm
+          ↑z,
+        (OpenPartialHomeomorph.map_target
+            (ArithCoh.Archimedean.complexFibreOpenLineFrameChart C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf)
+              (ArithCoh.Archimedean.ThetaFamily.movingDivisorOuterOpen C σ hSmooth p r hr hsub)
+              (ArithCoh.Archimedean.complexFibreCanonicalUnitFrameChart C σ b))
+            z.property).right⟩
+'ArithCoh.Archimedean.ThetaFamily.movingDivisorOuterScalarRepresentative_value' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.movingDivisorInnerUnitScalarGauge_localDbar : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C))
+  (p : ArithCoh.Archimedean.ComplexRationalPoint C σ) (r : ℝ) (hr : 0 < r)
+  (hsub : Metric.ball 0 r ⊆ (ArithCoh.Archimedean.complexFibreChosenChart C σ hSmooth p).chart.target) (a : ℂ)
+  (ha : ‖a‖ < r / 4) (b : ArithCoh.Archimedean.ComplexRationalPoint C σ) (f : ℂ → ℂ)
+  (z :
+    { z //
+      z ∈
+        (ArithCoh.Archimedean.complexFibreOpenLineFrameChart C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf)
+            (ArithCoh.Archimedean.ThetaFamily.movingDivisorInnerOpen C σ hSmooth p r hr hsub)
+            (ArithCoh.Archimedean.complexFibreCanonicalUnitFrameChart C σ b)).target }),
+  DifferentiableAt ℝ f ↑z →
+    have u :=
+      ArithCoh.Archimedean.complexFibreOpenLineZeroRepresentative C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf)
+        (ArithCoh.Archimedean.ThetaFamily.movingDivisorInnerOpen C σ hSmooth p r hr hsub)
+        (ArithCoh.Archimedean.ThetaFamily.movingDivisorInnerSection C σ hSmooth p r hr hsub a ha)
+        (ArithCoh.Archimedean.complexFibreCanonicalUnitFrameChart C σ b);
+    ArithCoh.Archimedean.localDbar (fun w => Complex.exp (2 * ↑Real.pi * Complex.I * u w) * f w) ↑z -
+        2 * ↑Real.pi * Complex.I *
+            (↑(ArithCoh.Archimedean.ThetaFamily.movingDivisorGlobalForm C σ hSmooth p r hr hsub a ha)
+                (ArithCoh.Archimedean.complexFibreCanonicalUnitFrameChart C σ b)
+                ⟨↑z, ⟨z.property.left, Set.mem_univ ↑z⟩⟩)
+              1 *
+          (Complex.exp (2 * ↑Real.pi * Complex.I * u ↑z) * f ↑z) =
+      Complex.exp (2 * ↑Real.pi * Complex.I * u ↑z) * ArithCoh.Archimedean.localDbar f ↑z
+'ArithCoh.Archimedean.ThetaFamily.movingDivisorInnerUnitScalarGauge_localDbar' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.movingDivisorOuterUnitScalarGauge_localDbar : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C))
+  (p : ArithCoh.Archimedean.ComplexRationalPoint C σ) (r : ℝ) (hr : 0 < r)
+  (hsub : Metric.ball 0 r ⊆ (ArithCoh.Archimedean.complexFibreChosenChart C σ hSmooth p).chart.target) (a : ℂ)
+  (ha : ‖a‖ < r / 4) (b : ArithCoh.Archimedean.ComplexRationalPoint C σ) (f : ℂ → ℂ)
+  (z :
+    { z //
+      z ∈
+        (ArithCoh.Archimedean.complexFibreOpenLineFrameChart C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf)
+            (ArithCoh.Archimedean.ThetaFamily.movingDivisorOuterOpen C σ hSmooth p r hr hsub)
+            (ArithCoh.Archimedean.complexFibreCanonicalUnitFrameChart C σ b)).target }),
+  DifferentiableAt ℝ f ↑z →
+    have u :=
+      ArithCoh.Archimedean.complexFibreOpenLineZeroRepresentative C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf)
+        (ArithCoh.Archimedean.ThetaFamily.movingDivisorOuterOpen C σ hSmooth p r hr hsub)
+        (ArithCoh.Archimedean.ThetaFamily.movingDivisorOuterSection C σ hSmooth p r hr hsub a ha)
+        (ArithCoh.Archimedean.complexFibreCanonicalUnitFrameChart C σ b);
+    ArithCoh.Archimedean.localDbar (fun w => Complex.exp (2 * ↑Real.pi * Complex.I * u w) * f w) ↑z -
+        2 * ↑Real.pi * Complex.I *
+            (↑(ArithCoh.Archimedean.ThetaFamily.movingDivisorGlobalForm C σ hSmooth p r hr hsub a ha)
+                (ArithCoh.Archimedean.complexFibreCanonicalUnitFrameChart C σ b)
+                ⟨↑z, ⟨z.property.left, Set.mem_univ ↑z⟩⟩)
+              1 *
+          (Complex.exp (2 * ↑Real.pi * Complex.I * u ↑z) * f ↑z) =
+      Complex.exp (2 * ↑Real.pi * Complex.I * u ↑z) * ArithCoh.Archimedean.localDbar f ↑z
+'ArithCoh.Archimedean.ThetaFamily.movingDivisorOuterUnitScalarGauge_localDbar' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

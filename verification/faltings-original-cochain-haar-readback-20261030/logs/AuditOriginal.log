@@ -1,0 +1,72 @@
+'ArithCoh.Faltings.ActualRR.actualSurfaceCochainHaar_original_readback' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Faltings.ActualRR.actualSurfaceH1Torsion_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Faltings.ActualRR.actualSurfaceH0Original' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Faltings.ActualRR.actualSurfaceH1Original' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.Faltings.ActualRR.actualSurfaceCochainHaar_original_readback : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K) (L : C.X.Modules)
+  (hL : ArithCoh.RelativeCanonical.LocallyRankOne L) {E0 : Type u_1} {EB : Type u_2} {E1 : Type u_3}
+  [inst_2 : NormedAddCommGroup E0] [inst_3 : NormedSpace ℝ E0] [FiniteDimensional ℝ E0] [inst_5 : MeasurableSpace E0]
+  [BorelSpace E0] [inst_7 : NormedAddCommGroup EB] [inst_8 : InnerProductSpace ℝ EB] [inst_9 : FiniteDimensional ℝ EB]
+  [inst_10 : MeasurableSpace EB] [inst_11 : BorelSpace EB] [inst_12 : NormedAddCommGroup E1]
+  [inst_13 : NormedSpace ℝ E1] [FiniteDimensional ℝ E1] [inst_15 : MeasurableSpace E1] [BorelSpace E1]
+  (j0 :
+    ArithCoh.Faltings.ActualRR.integralH0Free (ArithCoh.Faltings.ActualRR.actualSurfaceDifferential C L hL) →ₗ[ℤ] E0)
+  (jB :
+    ↥(ArithCoh.Faltings.ActualRR.saturatedBoundaries
+          (ArithCoh.Faltings.ActualRR.actualSurfaceDifferential C L hL)) →ₗ[ℤ]
+      EB)
+  (j1 :
+    ArithCoh.Faltings.ActualRR.integralH1Free (ArithCoh.Faltings.ActualRR.actualSurfaceDifferential C L hL) →ₗ[ℤ] E1)
+  [inst_17 : DiscreteTopology ↥j0.range] [IsZLattice ℝ j0.range] [inst_19 : DiscreteTopology ↥j1.range]
+  [IsZLattice ℝ j1.range]
+  [inst_21 :
+    DiscreteTopology
+      ↥(ArithCoh.Faltings.ActualRR.embeddedBoundaries (ArithCoh.Faltings.ActualRR.actualSurfaceDifferential C L hL) jB)]
+  [IsZLattice ℝ
+      (ArithCoh.Faltings.ActualRR.embeddedBoundaries (ArithCoh.Faltings.ActualRR.actualSurfaceDifferential C L hL) jB)]
+  [inst_23 :
+    DiscreteTopology
+      ↥(ArithCoh.Faltings.ActualRR.embeddedSaturatedBoundaries
+          (ArithCoh.Faltings.ActualRR.actualSurfaceDifferential C L hL) jB)]
+  [IsZLattice ℝ
+      (ArithCoh.Faltings.ActualRR.embeddedSaturatedBoundaries
+        (ArithCoh.Faltings.ActualRR.actualSurfaceDifferential C L hL) jB)]
+  (μ0 : MeasureTheory.Measure E0) (μ1 : MeasureTheory.Measure E1) [μ0.IsAddHaarMeasure] [μ1.IsAddHaarMeasure],
+  Function.Injective ⇑jB →
+    ∀ (baseCovolume : ℝ),
+      ArithCoh.Faltings.ActualRR.actualCohomologyHaarChi (ArithCoh.Faltings.ActualRR.actualSurfaceDifferential C L hL)
+          j0 j1 μ0 μ1 baseCovolume =
+        -Real.log
+                (ZLattice.covolume
+                  (ArithCoh.Faltings.ActualRR.actualZeroCochainRealization
+                      (ArithCoh.Faltings.ActualRR.actualSurfaceDifferential C L hL) (j0 ∘ₗ ↑⋯) jB).range
+                  (μ0.prod MeasureTheory.volume)) +
+            Real.log
+              (ZLattice.covolume
+                (ArithCoh.Faltings.ActualRR.actualOneCochainRealization
+                    (ArithCoh.Faltings.ActualRR.actualSurfaceDifferential C L hL) jB j1).range
+                (MeasureTheory.volume.prod μ1)) +
+          ArithCoh.Faltings.ActualRR.cochainEulerExponent
+              (ArithCoh.Faltings.ActualRR.actualSurfaceDifferential C L hL) *
+            Real.log baseCovolume
+@ArithCoh.Faltings.ActualRR.actualSurfaceH0Original : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K) →
+        (L : C.X.Modules) →
+          (hL : ArithCoh.RelativeCanonical.LocallyRankOne L) →
+            ↥(ArithCoh.Faltings.ActualRR.integralH0
+                  (ArithCoh.Faltings.ActualRR.actualSurfaceDifferential C L hL)) ≃ₗ[NumberField.RingOfIntegers K]
+              ArithCoh.Curves.HR (ArithCoh.Curves.baseHom C.f) L 0
+@ArithCoh.Faltings.ActualRR.actualSurfaceH1Original : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K) →
+        (L : C.X.Modules) →
+          (hL : ArithCoh.RelativeCanonical.LocallyRankOne L) →
+            ArithCoh.Faltings.ActualRR.integralH1
+                (ArithCoh.Faltings.ActualRR.actualSurfaceDifferential C L hL) ≃ₗ[NumberField.RingOfIntegers K]
+              ArithCoh.Curves.HR (ArithCoh.Curves.baseHom C.f) L 1
+PASS ORIGINAL surface cochain/Haar readback;actual original HR0/FULL HR1;H1torsion finiteness PRODUCED;exact41inputs/no scalar or increment premise;Haar realizations/measures remain explicit

@@ -1,0 +1,740 @@
+@ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.evaluationSpec_over : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C))
+  (p : ArithCoh.Archimedean.ComplexRationalPoint C σ) (z : ℂ),
+  CategoryTheory.CategoryStruct.comp
+      (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.evaluationSpec C σ hSmooth p z)
+      (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.affineStructure C σ hSmooth p) =
+    CategoryTheory.CategoryStruct.id (AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing })
+'ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.evaluationSpec_over' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.pointIdealFramePoint : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : K →+* ℂ) →
+          (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)) →
+            (p : ArithCoh.Archimedean.ComplexRationalPoint C σ) →
+              (a z : ℂ) →
+                (W : (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.tensorScheme C σ hSmooth p).Opens) →
+                  (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.evaluationSpec C σ hSmooth p z) default ∈
+                      ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.pointIdealFrameOpen C σ hSmooth p a W →
+                    ArithCoh.Archimedean.AffineSchemePoint
+                      (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.affineStructure C σ hSmooth p)
+                      (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.pointIdealFrameOpen C σ hSmooth p a W)
+'ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.pointIdealFramePoint' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+def ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.pointIdealFramePoint : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : K →+* ℂ) →
+          (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)) →
+            (p : ArithCoh.Archimedean.ComplexRationalPoint C σ) →
+              (a z : ℂ) →
+                (W : (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.tensorScheme C σ hSmooth p).Opens) →
+                  (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.evaluationSpec C σ hSmooth p z) default ∈
+                      ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.pointIdealFrameOpen C σ hSmooth p a W →
+                    ArithCoh.Archimedean.AffineSchemePoint
+                      (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.affineStructure C σ hSmooth p)
+                      (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.pointIdealFrameOpen C σ hSmooth p a W) :=
+fun {K} [Field K] [NumberField K] C σ hSmooth p a z W hzW =>
+  Classical.choose
+    (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.pointIdealFramePoint._proof_1 C σ hSmooth p a z W hzW)
+@ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.pointIdealFramePoint_comp : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C))
+  (p : ArithCoh.Archimedean.ComplexRationalPoint C σ) (a z : ℂ)
+  (W : (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.tensorScheme C σ hSmooth p).Opens)
+  (hzW :
+    (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.evaluationSpec C σ hSmooth p z) default ∈
+      ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.pointIdealFrameOpen C σ hSmooth p a W),
+  CategoryTheory.CategoryStruct.comp
+      (↑(ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.pointIdealFramePoint C σ hSmooth p a z W hzW))
+      (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.pointIdealFrameOpen C σ hSmooth p a W).ι =
+    ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.evaluationSpec C σ hSmooth p z
+'ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.pointIdealFramePoint_comp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.pointIdealFrameEvaluation : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : K →+* ℂ) →
+          (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)) →
+            (p : ArithCoh.Archimedean.ComplexRationalPoint C σ) →
+              (a z : ℂ) →
+                (W : (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.tensorScheme C σ hSmooth p).Opens) →
+                  (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.evaluationSpec C σ hSmooth p z) default ∈
+                      ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.pointIdealFrameOpen C σ hSmooth p a W →
+                    ↑((↑(ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.pointIdealFrameOpen C σ hSmooth p a
+                                  W)).presheaf.obj
+                          (Opposite.op ⊤)) →
+                      ℂ
+'ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.pointIdealFrameEvaluation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+def ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.pointIdealFrameEvaluation : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : K →+* ℂ) →
+          (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)) →
+            (p : ArithCoh.Archimedean.ComplexRationalPoint C σ) →
+              (a z : ℂ) →
+                (W : (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.tensorScheme C σ hSmooth p).Opens) →
+                  (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.evaluationSpec C σ hSmooth p z) default ∈
+                      ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.pointIdealFrameOpen C σ hSmooth p a W →
+                    ↑((↑(ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.pointIdealFrameOpen C σ hSmooth p a
+                                  W)).presheaf.obj
+                          (Opposite.op ⊤)) →
+                      ℂ :=
+fun {K} [Field K] [NumberField K] C σ hSmooth p a z W hzW s =>
+  (CommRingCat.Hom.hom
+      (CategoryTheory.CategoryStruct.comp
+        (AlgebraicGeometry.Scheme.Hom.appTop
+          ↑(ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.pointIdealFramePoint C σ hSmooth p a z W hzW))
+        (AlgebraicGeometry.Scheme.ΓSpecIso { carrier := ℂ, commRing := Complex.commRing }).hom))
+    s
+@ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.pointIdealFrameEvaluation_pullback : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C))
+  (p : ArithCoh.Archimedean.ComplexRationalPoint C σ) (a z : ℂ)
+  (W : (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.tensorScheme C σ hSmooth p).Opens)
+  (hzW :
+    (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.evaluationSpec C σ hSmooth p z) default ∈
+      ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.pointIdealFrameOpen C σ hSmooth p a W)
+  (s :
+    ↑((ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.tensorScheme C σ hSmooth p).presheaf.obj (Opposite.op ⊤))),
+  ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.pointIdealFrameEvaluation C σ hSmooth p a z W hzW
+      ((CategoryTheory.ConcreteCategory.hom
+          (AlgebraicGeometry.Scheme.Hom.appTop
+            (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.pointIdealFrameMap C σ hSmooth p a W)))
+        s) =
+    ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.evaluationGlobal C σ hSmooth p (z, a) s
+'ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.pointIdealFrameEvaluation_pullback' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.pointIdealFrameMap_coordinate : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C))
+  (p : ArithCoh.Archimedean.ComplexRationalPoint C σ) (a : ℂ)
+  (b : ↑((ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.tensorScheme C σ hSmooth p).presheaf.obj (Opposite.op ⊤)))
+  (v :
+    ↑((ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.tensorScheme C σ hSmooth p).presheaf.obj
+        (Opposite.op ((ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.tensorScheme C σ hSmooth p).basicOpen b)))),
+  (CategoryTheory.ConcreteCategory.hom
+        (AlgebraicGeometry.Scheme.Hom.appLE
+          (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.pointIdealFrameMap C σ hSmooth p a
+            ((ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.tensorScheme C σ hSmooth p).basicOpen v))
+          ((ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.tensorScheme C σ hSmooth p).basicOpen v) ⊤
+          (Eq.ge
+            (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.pointIdealFrameMap_preimage C σ hSmooth p a
+              ((ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.tensorScheme C σ hSmooth p).basicOpen v)))))
+      (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.coordinateFrameSection C σ hSmooth p b v) =
+    (CategoryTheory.ConcreteCategory.hom
+        (AlgebraicGeometry.Scheme.Hom.appTop
+          (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.pointIdealFrameMap C σ hSmooth p a
+            ((ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.tensorScheme C σ hSmooth p).basicOpen v))))
+      (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.tensorGlobalSection C σ hSmooth p
+        (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.diagonalEquation C σ hSmooth p))
+'ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.pointIdealFrameMap_coordinate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.pointIdealSliceFrame_evaluation : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C))
+  (p : ArithCoh.Archimedean.ComplexRationalPoint C σ) (a z : ℂ)
+  (ha : a ∈ (ArithCoh.Archimedean.complexFibreChosenChart C σ hSmooth p).chart.target),
+  z ∈ (ArithCoh.Archimedean.complexFibreChosenChart C σ hSmooth p).chart.target →
+    ∀
+      (b :
+        ↑((ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.tensorScheme C σ hSmooth p).presheaf.obj
+            (Opposite.op ⊤)))
+      (v :
+        ↑((ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.tensorScheme C σ hSmooth p).presheaf.obj
+            (Opposite.op
+              ((ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.tensorScheme C σ hSmooth p).basicOpen b))))
+      (τ :
+        ↑((AlgebraicGeometry.Scheme.Hom.ker
+                    (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.tensorDiagonal C σ hSmooth
+                      p)).toModules.presheaf.obj
+            (Opposite.op
+              ((ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.tensorScheme C σ hSmooth p).basicOpen v))))
+      (hτ :
+        AlgebraicGeometry.Scheme.Modules.IsFrameOn τ
+          ((ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.tensorScheme C σ hSmooth p).basicOpen v)),
+      (CategoryTheory.ConcreteCategory.hom
+              (AlgebraicGeometry.Scheme.Modules.Hom.app
+                (AlgebraicGeometry.Scheme.Hom.ker
+                    (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.tensorDiagonal C σ hSmooth p)).toModulesι
+                ((ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.tensorScheme C σ hSmooth p).basicOpen v)))
+            τ =
+          ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.coordinateFrameSection C σ hSmooth p b v →
+        ∀
+          (hzW :
+            (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.evaluationSpec C σ hSmooth p z) default ∈
+              ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.pointIdealFrameOpen C σ hSmooth p a
+                ((ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.tensorScheme C σ hSmooth p).basicOpen v)),
+          ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.pointIdealFrameEvaluation C σ hSmooth p a z
+              ((ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.tensorScheme C σ hSmooth p).basicOpen v) hzW
+              ((CategoryTheory.ConcreteCategory.hom
+                  (AlgebraicGeometry.Scheme.Modules.Hom.app
+                    (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.pointIdealFrameInclusion C σ hSmooth p a
+                      ((ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.tensorScheme C σ hSmooth p).basicOpen v))
+                    ⊤))
+                (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.pointIdealSliceFrame C σ hSmooth p a ha
+                  ((ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.tensorScheme C σ hSmooth p).basicOpen v) τ
+                  hτ)) =
+            z - a
+'ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.pointIdealSliceFrame_evaluation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.exists_originalPointIdeal_uniformFrames : ∀ {K : Type}
+  [inst : Field K] [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C))
+  (p : ArithCoh.Archimedean.ComplexRationalPoint C σ),
+  ∃ b v,
+    (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.tensorDiagonal C σ hSmooth p)
+          (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.affineCenter C σ hSmooth p) ∈
+        (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.tensorScheme C σ hSmooth p).basicOpen v ∧
+      ∃ τ,
+        ∃ (hτ :
+          AlgebraicGeometry.Scheme.Modules.IsFrameOn τ
+            ((ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.tensorScheme C σ hSmooth p).basicOpen v)),
+          (CategoryTheory.ConcreteCategory.hom
+                  (AlgebraicGeometry.Scheme.Modules.Hom.app
+                    (AlgebraicGeometry.Scheme.Hom.ker
+                        (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.tensorDiagonal C σ hSmooth p)).toModulesι
+                    ((ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.tensorScheme C σ hSmooth p).basicOpen v)))
+                τ =
+              ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.coordinateFrameSection C σ hSmooth p b v ∧
+            ∃ ε,
+              0 < ε ∧
+                Metric.ball 0 ε ×ˢ Metric.ball 0 ε ⊆
+                    ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.principalDomain C σ hSmooth p b ∧
+                  (∀ w ∈ Metric.ball 0 ε ×ˢ Metric.ball 0 ε,
+                      (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.productPoint C σ hSmooth p w) default ∈
+                        (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.tensorScheme C σ hSmooth p).basicOpen v) ∧
+                    ∀ a ∈ Metric.ball 0 ε,
+                      ∃ (ha : a ∈ (ArithCoh.Archimedean.complexFibreChosenChart C σ hSmooth p).chart.target),
+                        AlgebraicGeometry.Scheme.Modules.IsFrameOn
+                            (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.pointIdealSliceFrame C σ hSmooth p a ha
+                              ((ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.tensorScheme C σ hSmooth
+                                    p).basicOpen
+                                v)
+                              τ hτ)
+                            ⊤ ∧
+                          ∀ z ∈ Metric.ball 0 ε,
+                            ∃ (hzW :
+                              (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.evaluationSpec C σ hSmooth p z)
+                                  default ∈
+                                ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.pointIdealFrameOpen C σ hSmooth p a
+                                  ((ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.tensorScheme C σ hSmooth
+                                        p).basicOpen
+                                    v)),
+                              ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.pointIdealFrameEvaluation C σ hSmooth
+                                  p a z
+                                  ((ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.tensorScheme C σ hSmooth
+                                        p).basicOpen
+                                    v)
+                                  hzW
+                                  ((CategoryTheory.ConcreteCategory.hom
+                                      (AlgebraicGeometry.Scheme.Modules.Hom.app
+                                        (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.pointIdealFrameInclusion C
+                                          σ hSmooth p a
+                                          ((ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.tensorScheme C σ hSmooth
+                                                p).basicOpen
+                                            v))
+                                        ⊤))
+                                    (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.pointIdealSliceFrame C σ
+                                      hSmooth p a ha
+                                      ((ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.tensorScheme C σ hSmooth
+                                            p).basicOpen
+                                        v)
+                                      τ hτ)) =
+                                z - a
+'ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.exists_originalPointIdeal_uniformFrames' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.pointIdealGlobalFrameOpen : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : K →+* ℂ) →
+          (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)) →
+            (p : ArithCoh.Archimedean.ComplexRationalPoint C σ) →
+              ℂ →
+                (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.tensorScheme C σ hSmooth p).Opens →
+                  (ArithCoh.Archimedean.complexFibre C σ).Opens
+'ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.pointIdealGlobalFrameOpen' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+def ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.pointIdealGlobalFrameOpen : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : K →+* ℂ) →
+          (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)) →
+            (p : ArithCoh.Archimedean.ComplexRationalPoint C σ) →
+              ℂ →
+                (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.tensorScheme C σ hSmooth p).Opens →
+                  (ArithCoh.Archimedean.complexFibre C σ).Opens :=
+fun {K} [Field K] [NumberField K] C σ hSmooth p a W =>
+  (AlgebraicGeometry.Scheme.Hom.opensFunctor
+        (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.pointIdealGlobalFrameOpen._proof_1 C σ hSmooth
+            p).fromSpec).obj
+    ((AlgebraicGeometry.Scheme.Hom.opensFunctor
+          (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.pointIdealFrameOpen C σ hSmooth p a W).ι).obj
+      ⊤)
+@ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.pointIdealGlobalFrameOpen_eq_image : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C))
+  (p : ArithCoh.Archimedean.ComplexRationalPoint C σ) (a : ℂ)
+  (W : (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.tensorScheme C σ hSmooth p).Opens),
+  ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.pointIdealGlobalFrameOpen C σ hSmooth p a W =
+    (AlgebraicGeometry.Scheme.Hom.opensFunctor
+          (CategoryTheory.CategoryStruct.comp
+            (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.pointIdealFrameOpen C σ hSmooth p a W).ι
+            (ArithCoh.Archimedean.complexFibreChosenChart C σ hSmooth p).isAffineOpen.fromSpec)).obj
+      ⊤
+'ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.pointIdealGlobalFrameOpen_eq_image' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalPointGlobalFrame : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : K →+* ℂ) →
+          (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)) →
+            (p : ArithCoh.Archimedean.ComplexRationalPoint C σ) →
+              (a : ℂ) →
+                a ∈ (ArithCoh.Archimedean.complexFibreChosenChart C σ hSmooth p).chart.target →
+                  (W : (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.tensorScheme C σ hSmooth p).Opens) →
+                    (τ :
+                        ↑((AlgebraicGeometry.Scheme.Hom.ker
+                                    (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.tensorDiagonal C σ hSmooth
+                                      p)).toModules.presheaf.obj
+                            (Opposite.op W))) →
+                      AlgebraicGeometry.Scheme.Modules.IsFrameOn τ W →
+                        ↑((AlgebraicGeometry.Scheme.Hom.ker
+                                    ↑(ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalChartPoint C σ hSmooth
+                                        p a)).toModules.presheaf.obj
+                            (Opposite.op
+                              (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.pointIdealGlobalFrameOpen C σ hSmooth
+                                p a W)))
+'ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalPointGlobalFrame' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+def ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalPointGlobalFrame : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : K →+* ℂ) →
+          (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)) →
+            (p : ArithCoh.Archimedean.ComplexRationalPoint C σ) →
+              (a : ℂ) →
+                a ∈ (ArithCoh.Archimedean.complexFibreChosenChart C σ hSmooth p).chart.target →
+                  (W : (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.tensorScheme C σ hSmooth p).Opens) →
+                    (τ :
+                        ↑((AlgebraicGeometry.Scheme.Hom.ker
+                                    (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.tensorDiagonal C σ hSmooth
+                                      p)).toModules.presheaf.obj
+                            (Opposite.op W))) →
+                      AlgebraicGeometry.Scheme.Modules.IsFrameOn τ W →
+                        ↑((AlgebraicGeometry.Scheme.Hom.ker
+                                    ↑(ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalChartPoint C σ hSmooth
+                                        p a)).toModules.presheaf.obj
+                            (Opposite.op
+                              (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.pointIdealGlobalFrameOpen C σ hSmooth
+                                p a W))) :=
+fun {K} [Field K] [NumberField K] C σ hSmooth p a ha W τ hτ =>
+  ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.pointIdealSliceFrame C σ hSmooth p a ha W τ hτ
+@ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalPointGlobalFrame_isFrame : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C))
+  (p : ArithCoh.Archimedean.ComplexRationalPoint C σ) (a : ℂ)
+  (ha : a ∈ (ArithCoh.Archimedean.complexFibreChosenChart C σ hSmooth p).chart.target)
+  (W : (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.tensorScheme C σ hSmooth p).Opens)
+  (τ :
+    ↑((AlgebraicGeometry.Scheme.Hom.ker
+                (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.tensorDiagonal C σ hSmooth
+                  p)).toModules.presheaf.obj
+        (Opposite.op W)))
+  (hτ : AlgebraicGeometry.Scheme.Modules.IsFrameOn τ W),
+  AlgebraicGeometry.Scheme.Modules.IsFrameOn
+    (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalPointGlobalFrame C σ hSmooth p a ha W τ hτ)
+    (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.pointIdealGlobalFrameOpen C σ hSmooth p a W)
+'ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalPointGlobalFrame_isFrame' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalPointGlobalFrame_inclusion : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C))
+  (p : ArithCoh.Archimedean.ComplexRationalPoint C σ) (a : ℂ)
+  (ha : a ∈ (ArithCoh.Archimedean.complexFibreChosenChart C σ hSmooth p).chart.target)
+  (W : (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.tensorScheme C σ hSmooth p).Opens)
+  (τ :
+    ↑((AlgebraicGeometry.Scheme.Hom.ker
+                (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.tensorDiagonal C σ hSmooth
+                  p)).toModules.presheaf.obj
+        (Opposite.op W)))
+  (hτ : AlgebraicGeometry.Scheme.Modules.IsFrameOn τ W),
+  (CategoryTheory.ConcreteCategory.hom
+        (AlgebraicGeometry.Scheme.Hom.appIso
+            (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.pointIdealFrameOpen C σ hSmooth p a W).ι ⊤).hom)
+      ((CategoryTheory.ConcreteCategory.hom
+          (AlgebraicGeometry.Scheme.Hom.appIso
+              (ArithCoh.Archimedean.complexFibreChosenChart C σ hSmooth p).isAffineOpen.fromSpec
+              ((AlgebraicGeometry.Scheme.Hom.opensFunctor
+                    (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.pointIdealFrameOpen C σ hSmooth p a W).ι).obj
+                ⊤)).hom)
+        ((CategoryTheory.ConcreteCategory.hom
+            (AlgebraicGeometry.Scheme.Modules.Hom.app
+              (AlgebraicGeometry.Scheme.Hom.ker
+                  ↑(ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalChartPoint C σ hSmooth p a)).toModulesι
+              (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.pointIdealGlobalFrameOpen C σ hSmooth p a W)))
+          (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalPointGlobalFrame C σ hSmooth p a ha W τ hτ))) =
+    (CategoryTheory.ConcreteCategory.hom
+        (AlgebraicGeometry.Scheme.Modules.Hom.app
+          (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.pointIdealFrameInclusion C σ hSmooth p a W) ⊤))
+      (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.pointIdealSliceFrame C σ hSmooth p a ha W τ hτ)
+'ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalPointGlobalFrame_inclusion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalPointGlobalFrame_evaluation : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C))
+  (p : ArithCoh.Archimedean.ComplexRationalPoint C σ) (a z : ℂ)
+  (ha : a ∈ (ArithCoh.Archimedean.complexFibreChosenChart C σ hSmooth p).chart.target),
+  z ∈ (ArithCoh.Archimedean.complexFibreChosenChart C σ hSmooth p).chart.target →
+    ∀
+      (b :
+        ↑((ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.tensorScheme C σ hSmooth p).presheaf.obj
+            (Opposite.op ⊤)))
+      (v :
+        ↑((ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.tensorScheme C σ hSmooth p).presheaf.obj
+            (Opposite.op
+              ((ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.tensorScheme C σ hSmooth p).basicOpen b))))
+      (τ :
+        ↑((AlgebraicGeometry.Scheme.Hom.ker
+                    (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.tensorDiagonal C σ hSmooth
+                      p)).toModules.presheaf.obj
+            (Opposite.op
+              ((ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.tensorScheme C σ hSmooth p).basicOpen v))))
+      (hτ :
+        AlgebraicGeometry.Scheme.Modules.IsFrameOn τ
+          ((ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.tensorScheme C σ hSmooth p).basicOpen v)),
+      (CategoryTheory.ConcreteCategory.hom
+              (AlgebraicGeometry.Scheme.Modules.Hom.app
+                (AlgebraicGeometry.Scheme.Hom.ker
+                    (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.tensorDiagonal C σ hSmooth p)).toModulesι
+                ((ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.tensorScheme C σ hSmooth p).basicOpen v)))
+            τ =
+          ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.coordinateFrameSection C σ hSmooth p b v →
+        ∀
+          (hzW :
+            (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.evaluationSpec C σ hSmooth p z) default ∈
+              ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.pointIdealFrameOpen C σ hSmooth p a
+                ((ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.tensorScheme C σ hSmooth p).basicOpen v)),
+          ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.pointIdealFrameEvaluation C σ hSmooth p a z
+              ((ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.tensorScheme C σ hSmooth p).basicOpen v) hzW
+              ((CategoryTheory.ConcreteCategory.hom
+                  (AlgebraicGeometry.Scheme.Hom.appIso
+                      (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.pointIdealFrameOpen C σ hSmooth p a
+                          ((ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.tensorScheme C σ hSmooth p).basicOpen
+                            v)).ι
+                      ⊤).hom)
+                ((CategoryTheory.ConcreteCategory.hom
+                    (AlgebraicGeometry.Scheme.Hom.appIso
+                        (ArithCoh.Archimedean.complexFibreChosenChart C σ hSmooth p).isAffineOpen.fromSpec
+                        ((AlgebraicGeometry.Scheme.Hom.opensFunctor
+                              (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.pointIdealFrameOpen C σ hSmooth p a
+                                  ((ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.tensorScheme C σ hSmooth
+                                        p).basicOpen
+                                    v)).ι).obj
+                          ⊤)).hom)
+                  ((CategoryTheory.ConcreteCategory.hom
+                      (AlgebraicGeometry.Scheme.Modules.Hom.app
+                        (AlgebraicGeometry.Scheme.Hom.ker
+                            ↑(ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalChartPoint C σ hSmooth p
+                                a)).toModulesι
+                        (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.pointIdealGlobalFrameOpen C σ hSmooth p a
+                          ((ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.tensorScheme C σ hSmooth p).basicOpen
+                            v))))
+                    (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalPointGlobalFrame C σ hSmooth p a ha
+                      ((ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.tensorScheme C σ hSmooth p).basicOpen v) τ
+                      hτ)))) =
+            z - a
+'ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalPointGlobalFrame_evaluation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalChartPoint_mem_globalFrameOpen : ∀ {K : Type}
+  [inst : Field K] [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C))
+  (p : ArithCoh.Archimedean.ComplexRationalPoint C σ) (a z : ℂ)
+  (W : (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.tensorScheme C σ hSmooth p).Opens),
+  (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.evaluationSpec C σ hSmooth p z) default ∈
+      ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.pointIdealFrameOpen C σ hSmooth p a W →
+    ↑(ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalChartPoint C σ hSmooth p z) default ∈
+      ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.pointIdealGlobalFrameOpen C σ hSmooth p a W
+'ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalChartPoint_mem_globalFrameOpen' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.pointIdealCommonFrameOpen : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : K →+* ℂ) →
+          (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)) →
+            (p : ArithCoh.Archimedean.ComplexRationalPoint C σ) →
+              ℂ →
+                (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.tensorScheme C σ hSmooth p).Opens →
+                  (ArithCoh.Archimedean.complexFibre C σ).Opens
+'ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.pointIdealCommonFrameOpen' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+def ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.pointIdealCommonFrameOpen : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : K →+* ℂ) →
+          (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)) →
+            (p : ArithCoh.Archimedean.ComplexRationalPoint C σ) →
+              ℂ →
+                (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.tensorScheme C σ hSmooth p).Opens →
+                  (ArithCoh.Archimedean.complexFibre C σ).Opens :=
+fun {K} [Field K] [NumberField K] C σ hSmooth p a W =>
+  ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.pointIdealGlobalFrameOpen C σ hSmooth p a W ⊓
+    ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.pointIdealGlobalFrameOpen C σ hSmooth p 0 W
+@ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalPointCommonFrame : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : K →+* ℂ) →
+          (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)) →
+            (p : ArithCoh.Archimedean.ComplexRationalPoint C σ) →
+              (a : ℂ) →
+                a ∈ (ArithCoh.Archimedean.complexFibreChosenChart C σ hSmooth p).chart.target →
+                  (W : (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.tensorScheme C σ hSmooth p).Opens) →
+                    (τ :
+                        ↑((AlgebraicGeometry.Scheme.Hom.ker
+                                    (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.tensorDiagonal C σ hSmooth
+                                      p)).toModules.presheaf.obj
+                            (Opposite.op W))) →
+                      AlgebraicGeometry.Scheme.Modules.IsFrameOn τ W →
+                        ↑((AlgebraicGeometry.Scheme.Hom.ker
+                                    ↑(ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalChartPoint C σ hSmooth
+                                        p a)).toModules.presheaf.obj
+                            (Opposite.op
+                              (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.pointIdealCommonFrameOpen C σ hSmooth
+                                p a W)))
+'ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalPointCommonFrame' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+def ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalPointCommonFrame : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : K →+* ℂ) →
+          (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)) →
+            (p : ArithCoh.Archimedean.ComplexRationalPoint C σ) →
+              (a : ℂ) →
+                a ∈ (ArithCoh.Archimedean.complexFibreChosenChart C σ hSmooth p).chart.target →
+                  (W : (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.tensorScheme C σ hSmooth p).Opens) →
+                    (τ :
+                        ↑((AlgebraicGeometry.Scheme.Hom.ker
+                                    (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.tensorDiagonal C σ hSmooth
+                                      p)).toModules.presheaf.obj
+                            (Opposite.op W))) →
+                      AlgebraicGeometry.Scheme.Modules.IsFrameOn τ W →
+                        ↑((AlgebraicGeometry.Scheme.Hom.ker
+                                    ↑(ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalChartPoint C σ hSmooth
+                                        p a)).toModules.presheaf.obj
+                            (Opposite.op
+                              (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.pointIdealCommonFrameOpen C σ hSmooth
+                                p a W))) :=
+fun {K} [Field K] [NumberField K] C σ hSmooth p a ha W τ hτ =>
+  (CategoryTheory.ConcreteCategory.hom
+      ((AlgebraicGeometry.Scheme.Hom.ker
+                ↑(ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalChartPoint C σ hSmooth p
+                    a)).toModules.presheaf.map
+        (CategoryTheory.homOfLE
+            (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalPointCommonFrame._proof_1 C σ hSmooth p a
+              W)).op))
+    (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalPointGlobalFrame C σ hSmooth p a ha W τ hτ)
+@ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalFixedCommonFrame : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : K →+* ℂ) →
+          (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)) →
+            (p : ArithCoh.Archimedean.ComplexRationalPoint C σ) →
+              (a : ℂ) →
+                0 ∈ (ArithCoh.Archimedean.complexFibreChosenChart C σ hSmooth p).chart.target →
+                  (W : (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.tensorScheme C σ hSmooth p).Opens) →
+                    (τ :
+                        ↑((AlgebraicGeometry.Scheme.Hom.ker
+                                    (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.tensorDiagonal C σ hSmooth
+                                      p)).toModules.presheaf.obj
+                            (Opposite.op W))) →
+                      AlgebraicGeometry.Scheme.Modules.IsFrameOn τ W →
+                        ↑((AlgebraicGeometry.Scheme.Hom.ker ↑p).toModules.presheaf.obj
+                            (Opposite.op
+                              (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.pointIdealCommonFrameOpen C σ hSmooth
+                                p a W)))
+'ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalFixedCommonFrame' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+def ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalFixedCommonFrame : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : K →+* ℂ) →
+          (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)) →
+            (p : ArithCoh.Archimedean.ComplexRationalPoint C σ) →
+              (a : ℂ) →
+                0 ∈ (ArithCoh.Archimedean.complexFibreChosenChart C σ hSmooth p).chart.target →
+                  (W : (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.tensorScheme C σ hSmooth p).Opens) →
+                    (τ :
+                        ↑((AlgebraicGeometry.Scheme.Hom.ker
+                                    (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.tensorDiagonal C σ hSmooth
+                                      p)).toModules.presheaf.obj
+                            (Opposite.op W))) →
+                      AlgebraicGeometry.Scheme.Modules.IsFrameOn τ W →
+                        ↑((AlgebraicGeometry.Scheme.Hom.ker ↑p).toModules.presheaf.obj
+                            (Opposite.op
+                              (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.pointIdealCommonFrameOpen C σ hSmooth
+                                p a W))) :=
+fun {K} [Field K] [NumberField K] C σ hSmooth p a h0 W τ hτ =>
+  ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.pointIdealRestrictedTransportedFrame✝
+    (AlgebraicGeometry.Scheme.Hom.ker
+        ↑(ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalChartPoint C σ hSmooth p 0)).toModules
+    (AlgebraicGeometry.Scheme.Hom.ker ↑p).toModules
+    (have this :=
+      CategoryTheory.eqToIso
+        (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalFixedCommonFrame._proof_1 C σ hSmooth p);
+    this)
+    (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.pointIdealGlobalFrameOpen C σ hSmooth p 0 W)
+    (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.pointIdealCommonFrameOpen C σ hSmooth p a W)
+    (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalFixedCommonFrame._proof_2 C σ hSmooth p a W)
+    (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalPointGlobalFrame C σ hSmooth p 0 h0 W τ hτ)
+@ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalPointCommonFrame_isFrame : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C))
+  (p : ArithCoh.Archimedean.ComplexRationalPoint C σ) (a : ℂ)
+  (ha : a ∈ (ArithCoh.Archimedean.complexFibreChosenChart C σ hSmooth p).chart.target)
+  (W : (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.tensorScheme C σ hSmooth p).Opens)
+  (τ :
+    ↑((AlgebraicGeometry.Scheme.Hom.ker
+                (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.tensorDiagonal C σ hSmooth
+                  p)).toModules.presheaf.obj
+        (Opposite.op W)))
+  (hτ : AlgebraicGeometry.Scheme.Modules.IsFrameOn τ W),
+  AlgebraicGeometry.Scheme.Modules.IsFrameOn
+    (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalPointCommonFrame C σ hSmooth p a ha W τ hτ)
+    (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.pointIdealCommonFrameOpen C σ hSmooth p a W)
+'ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalPointCommonFrame_isFrame' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalFixedCommonFrame_isFrame : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C))
+  (p : ArithCoh.Archimedean.ComplexRationalPoint C σ) (a : ℂ)
+  (h0 : 0 ∈ (ArithCoh.Archimedean.complexFibreChosenChart C σ hSmooth p).chart.target)
+  (W : (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.tensorScheme C σ hSmooth p).Opens)
+  (τ :
+    ↑((AlgebraicGeometry.Scheme.Hom.ker
+                (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.tensorDiagonal C σ hSmooth
+                  p)).toModules.presheaf.obj
+        (Opposite.op W)))
+  (hτ : AlgebraicGeometry.Scheme.Modules.IsFrameOn τ W),
+  AlgebraicGeometry.Scheme.Modules.IsFrameOn
+    (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalFixedCommonFrame C σ hSmooth p a h0 W τ hτ)
+    (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.pointIdealCommonFrameOpen C σ hSmooth p a W)
+'ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalFixedCommonFrame_isFrame' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.exists_originalGlobalPointIdeal_uniformFrames : ∀ {K : Type}
+  [inst : Field K] [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C))
+  (p : ArithCoh.Archimedean.ComplexRationalPoint C σ),
+  ∃ b v τ,
+    ∃ (hτ :
+      AlgebraicGeometry.Scheme.Modules.IsFrameOn τ
+        ((ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.tensorScheme C σ hSmooth p).basicOpen v)),
+      (CategoryTheory.ConcreteCategory.hom
+              (AlgebraicGeometry.Scheme.Modules.Hom.app
+                (AlgebraicGeometry.Scheme.Hom.ker
+                    (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.tensorDiagonal C σ hSmooth p)).toModulesι
+                ((ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.tensorScheme C σ hSmooth p).basicOpen v)))
+            τ =
+          ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.coordinateFrameSection C σ hSmooth p b v ∧
+        ∃ ε,
+          0 < ε ∧
+            Metric.ball 0 ε ×ˢ Metric.ball 0 ε ⊆
+                ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.principalDomain C σ hSmooth p b ∧
+              ∃ (h0 : 0 ∈ (ArithCoh.Archimedean.complexFibreChosenChart C σ hSmooth p).chart.target),
+                ∀ a ∈ Metric.ball 0 ε,
+                  ∃ (ha : a ∈ (ArithCoh.Archimedean.complexFibreChosenChart C σ hSmooth p).chart.target),
+                    AlgebraicGeometry.Scheme.Modules.IsFrameOn
+                        (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalPointCommonFrame C σ hSmooth p a ha
+                          ((ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.tensorScheme C σ hSmooth p).basicOpen v)
+                          τ hτ)
+                        (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.pointIdealCommonFrameOpen C σ hSmooth p a
+                          ((ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.tensorScheme C σ hSmooth p).basicOpen
+                            v)) ∧
+                      AlgebraicGeometry.Scheme.Modules.IsFrameOn
+                          (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalFixedCommonFrame C σ hSmooth p a
+                            h0
+                            ((ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.tensorScheme C σ hSmooth p).basicOpen
+                              v)
+                            τ hτ)
+                          (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.pointIdealCommonFrameOpen C σ hSmooth p a
+                            ((ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.tensorScheme C σ hSmooth p).basicOpen
+                              v)) ∧
+                        ∀ z ∈ Metric.ball 0 ε,
+                          ↑(ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalChartPoint C σ hSmooth p z)
+                              default ∈
+                            ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.pointIdealCommonFrameOpen C σ hSmooth p
+                              a
+                              ((ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.tensorScheme C σ hSmooth
+                                    p).basicOpen
+                                v)
+'ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.exists_originalGlobalPointIdeal_uniformFrames' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalFixedCommonFrame_inclusion : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C))
+  (p : ArithCoh.Archimedean.ComplexRationalPoint C σ) (a : ℂ)
+  (h0 : 0 ∈ (ArithCoh.Archimedean.complexFibreChosenChart C σ hSmooth p).chart.target)
+  (W : (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.tensorScheme C σ hSmooth p).Opens)
+  (τ :
+    ↑((AlgebraicGeometry.Scheme.Hom.ker
+                (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.tensorDiagonal C σ hSmooth
+                  p)).toModules.presheaf.obj
+        (Opposite.op W)))
+  (hτ : AlgebraicGeometry.Scheme.Modules.IsFrameOn τ W),
+  (CategoryTheory.ConcreteCategory.hom
+        (AlgebraicGeometry.Scheme.Modules.Hom.app (AlgebraicGeometry.Scheme.Hom.ker ↑p).toModulesι
+          (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.pointIdealCommonFrameOpen C σ hSmooth p a W)))
+      (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalFixedCommonFrame C σ hSmooth p a h0 W τ hτ) =
+    (CategoryTheory.ConcreteCategory.hom
+        (AlgebraicGeometry.Scheme.Modules.Hom.app
+          (AlgebraicGeometry.Scheme.Hom.ker
+              ↑(ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalChartPoint C σ hSmooth p 0)).toModulesι
+          (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.pointIdealCommonFrameOpen C σ hSmooth p a W)))
+      ((CategoryTheory.ConcreteCategory.hom
+          ((AlgebraicGeometry.Scheme.Hom.ker
+                    ↑(ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalChartPoint C σ hSmooth p
+                        0)).toModules.presheaf.map
+            (CategoryTheory.homOfLE
+                (have this := inf_le_right;
+                this)).op))
+        (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalPointGlobalFrame C σ hSmooth p 0 h0 W τ hτ))
+'ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalFixedCommonFrame_inclusion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

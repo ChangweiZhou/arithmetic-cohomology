@@ -1,0 +1,254 @@
+@ArithCoh.Archimedean.ThetaFamily.TwoFrameFibreSectionSheaf.Data : {B : TopCat} →
+  (↑B → ModuleCat ℂ) → (↑B → ModuleCat ℂ) → Type
+'ArithCoh.Archimedean.ThetaFamily.TwoFrameFibreSectionSheaf.Data' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+structure ArithCoh.Archimedean.ThetaFamily.TwoFrameFibreSectionSheaf.Data {B : TopCat} (F G : ↑B → ModuleCat ℂ) : Type
+number of parameters: 3
+fields:
+  ArithCoh.Archimedean.ThetaFamily.TwoFrameFibreSectionSheaf.Data.opens : Bool → TopologicalSpace.Opens ↑B
+  ArithCoh.Archimedean.ThetaFamily.TwoFrameFibreSectionSheaf.Data.covers : ∀ (x : ↑B),
+      x ∈ self.opens false ∨ x ∈ self.opens true
+  ArithCoh.Archimedean.ThetaFamily.TwoFrameFibreSectionSheaf.Data.familyCoord : (i : Bool) →
+      (x : ↥(self.opens i)) → ↑(F ↑x) ≃ₗ[ℂ] ℂ
+  ArithCoh.Archimedean.ThetaFamily.TwoFrameFibreSectionSheaf.Data.originalCoord : (i : Bool) →
+      (x : ↥(self.opens i)) → ↑(G ↑x) ≃ₗ[ℂ] ℂ
+  ArithCoh.Archimedean.ThetaFamily.TwoFrameFibreSectionSheaf.Data.transition : ↥(self.opens false ⊓ self.opens true) → ℂ
+  ArithCoh.Archimedean.ThetaFamily.TwoFrameFibreSectionSheaf.Data.family_change : ∀
+      (x : ↥(self.opens false ⊓ self.opens true)) (v : ↑(F ↑x)),
+      (self.familyCoord false ⟨↑x, x.property.left⟩) v =
+        self.transition x * (self.familyCoord true ⟨↑x, x.property.right⟩) v
+  ArithCoh.Archimedean.ThetaFamily.TwoFrameFibreSectionSheaf.Data.original_change : ∀
+      (x : ↥(self.opens false ⊓ self.opens true)) (v : ↑(G ↑x)),
+      (self.originalCoord false ⟨↑x, x.property.left⟩) v =
+        self.transition x * (self.originalCoord true ⟨↑x, x.property.right⟩) v
+constructor:
+  ArithCoh.Archimedean.ThetaFamily.TwoFrameFibreSectionSheaf.Data.mk {B : TopCat} {F G : ↑B → ModuleCat ℂ}
+    (opens : Bool → TopologicalSpace.Opens ↑B) (covers : ∀ (x : ↑B), x ∈ opens false ∨ x ∈ opens true)
+    (familyCoord : (i : Bool) → (x : ↥(opens i)) → ↑(F ↑x) ≃ₗ[ℂ] ℂ)
+    (originalCoord : (i : Bool) → (x : ↥(opens i)) → ↑(G ↑x) ≃ₗ[ℂ] ℂ) (transition : ↥(opens false ⊓ opens true) → ℂ)
+    (family_change :
+      ∀ (x : ↥(opens false ⊓ opens true)) (v : ↑(F ↑x)),
+        (familyCoord false ⟨↑x, x.property.left⟩) v = transition x * (familyCoord true ⟨↑x, x.property.right⟩) v)
+    (original_change :
+      ∀ (x : ↥(opens false ⊓ opens true)) (v : ↑(G ↑x)),
+        (originalCoord false ⟨↑x, x.property.left⟩) v = transition x * (originalCoord true ⟨↑x, x.property.right⟩) v) :
+    ArithCoh.Archimedean.ThetaFamily.TwoFrameFibreSectionSheaf.Data F G
+@ArithCoh.Archimedean.ThetaFamily.TwoFrameFibreSectionSheaf.coefficientPredicate : {B : TopCat} →
+  (T : ↑B → ModuleCat ℂ) →
+    (U : Bool → TopologicalSpace.Opens ↑B) →
+      ((i : Bool) → (x : ↥(U i)) → ↑(T ↑x) ≃ₗ[ℂ] ℂ) →
+        (TopCat.LocalPredicate fun x => ℂ) → TopCat.LocalPredicate fun x => ↑(T x)
+'ArithCoh.Archimedean.ThetaFamily.TwoFrameFibreSectionSheaf.coefficientPredicate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+def ArithCoh.Archimedean.ThetaFamily.TwoFrameFibreSectionSheaf.coefficientPredicate : {B : TopCat} →
+  (T : ↑B → ModuleCat ℂ) →
+    (U : Bool → TopologicalSpace.Opens ↑B) →
+      ((i : Bool) → (x : ↥(U i)) → ↑(T ↑x) ≃ₗ[ℂ] ℂ) →
+        (TopCat.LocalPredicate fun x => ℂ) → TopCat.LocalPredicate fun x => ↑(T x) :=
+fun {B} T U c P =>
+  {
+    pred := fun {V} s =>
+      ∀ (i : Bool),
+        P.pred fun x =>
+          (c i ⟨↑x, ArithCoh.Archimedean.ThetaFamily.TwoFrameFibreSectionSheaf.coefficientPredicate._proof_1 U i x⟩)
+            (s ⟨↑x, ArithCoh.Archimedean.ThetaFamily.TwoFrameFibreSectionSheaf.coefficientPredicate._proof_2 U i x⟩),
+    res := @ArithCoh.Archimedean.ThetaFamily.TwoFrameFibreSectionSheaf.coefficientPredicate._proof_6 B T U c P,
+    locality := @ArithCoh.Archimedean.ThetaFamily.TwoFrameFibreSectionSheaf.coefficientPredicate._proof_7 B T U c P }
+@ArithCoh.Archimedean.ThetaFamily.TwoFrameFibreSectionSheaf.Sections : {B : TopCat} →
+  (T : ↑B → ModuleCat ℂ) →
+    (U : Bool → TopologicalSpace.Opens ↑B) →
+      ((i : Bool) → (x : ↥(U i)) → ↑(T ↑x) ≃ₗ[ℂ] ℂ) →
+        (TopCat.LocalPredicate fun x => ℂ) → TopologicalSpace.Opens ↑B → Type
+'ArithCoh.Archimedean.ThetaFamily.TwoFrameFibreSectionSheaf.Sections' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@[reducible] def ArithCoh.Archimedean.ThetaFamily.TwoFrameFibreSectionSheaf.Sections : {B : TopCat} →
+  (T : ↑B → ModuleCat ℂ) →
+    (U : Bool → TopologicalSpace.Opens ↑B) →
+      ((i : Bool) → (x : ↥(U i)) → ↑(T ↑x) ≃ₗ[ℂ] ℂ) →
+        (TopCat.LocalPredicate fun x => ℂ) → TopologicalSpace.Opens ↑B → Type :=
+fun {B} T U c P V =>
+  { s // (ArithCoh.Archimedean.ThetaFamily.TwoFrameFibreSectionSheaf.coefficientPredicate T U c P).pred s }
+@ArithCoh.Archimedean.ThetaFamily.TwoFrameFibreSectionSheaf.sectionSheaf : {B : TopCat} →
+  (T : ↑B → ModuleCat ℂ) →
+    (U : Bool → TopologicalSpace.Opens ↑B) →
+      ((i : Bool) → (x : ↥(U i)) → ↑(T ↑x) ≃ₗ[ℂ] ℂ) → (TopCat.LocalPredicate fun x => ℂ) → TopCat.Sheaf Type B
+'ArithCoh.Archimedean.ThetaFamily.TwoFrameFibreSectionSheaf.sectionSheaf' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+def ArithCoh.Archimedean.ThetaFamily.TwoFrameFibreSectionSheaf.sectionSheaf : {B : TopCat} →
+  (T : ↑B → ModuleCat ℂ) →
+    (U : Bool → TopologicalSpace.Opens ↑B) →
+      ((i : Bool) → (x : ↥(U i)) → ↑(T ↑x) ≃ₗ[ℂ] ℂ) → (TopCat.LocalPredicate fun x => ℂ) → TopCat.Sheaf Type B :=
+fun {B} T U c P =>
+  TopCat.subsheafToTypes (ArithCoh.Archimedean.ThetaFamily.TwoFrameFibreSectionSheaf.coefficientPredicate T U c P)
+@ArithCoh.Archimedean.ThetaFamily.TwoFrameFibreSectionSheaf.ScalarLinear : {B : TopCat} →
+  (TopCat.LocalPredicate fun x => ℂ) → Prop
+'ArithCoh.Archimedean.ThetaFamily.TwoFrameFibreSectionSheaf.ScalarLinear' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+structure ArithCoh.Archimedean.ThetaFamily.TwoFrameFibreSectionSheaf.ScalarLinear {B : TopCat}
+  (P : TopCat.LocalPredicate fun x => ℂ) : Prop
+number of parameters: 2
+fields:
+  ArithCoh.Archimedean.ThetaFamily.TwoFrameFibreSectionSheaf.ScalarLinear.zero : ∀ (V : TopologicalSpace.Opens ↑B),
+      P.pred fun x => 0
+  ArithCoh.Archimedean.ThetaFamily.TwoFrameFibreSectionSheaf.ScalarLinear.add : ∀ (V : TopologicalSpace.Opens ↑B)
+      (a b : ↥V → ℂ), P.pred a → P.pred b → P.pred fun x => a x + b x
+  ArithCoh.Archimedean.ThetaFamily.TwoFrameFibreSectionSheaf.ScalarLinear.smul : ∀ (V : TopologicalSpace.Opens ↑B)
+      (r : ℂ) (a : ↥V → ℂ), P.pred a → P.pred fun x => r • a x
+constructor:
+  ArithCoh.Archimedean.ThetaFamily.TwoFrameFibreSectionSheaf.ScalarLinear.mk {B : TopCat}
+    {P : TopCat.LocalPredicate fun x => ℂ} (zero : ∀ (V : TopologicalSpace.Opens ↑B), P.pred fun x => 0)
+    (add : ∀ (V : TopologicalSpace.Opens ↑B) (a b : ↥V → ℂ), P.pred a → P.pred b → P.pred fun x => a x + b x)
+    (smul : ∀ (V : TopologicalSpace.Opens ↑B) (r : ℂ) (a : ↥V → ℂ), P.pred a → P.pred fun x => r • a x) :
+    ArithCoh.Archimedean.ThetaFamily.TwoFrameFibreSectionSheaf.ScalarLinear P
+@ArithCoh.Archimedean.ThetaFamily.TwoFrameFibreSectionSheaf.sectionSubmodule : {B : TopCat} →
+  (T : ↑B → ModuleCat ℂ) →
+    (U : Bool → TopologicalSpace.Opens ↑B) →
+      ((i : Bool) → (x : ↥(U i)) → ↑(T ↑x) ≃ₗ[ℂ] ℂ) →
+        (P : TopCat.LocalPredicate fun x => ℂ) →
+          ArithCoh.Archimedean.ThetaFamily.TwoFrameFibreSectionSheaf.ScalarLinear P →
+            (V : TopologicalSpace.Opens ↑B) → Submodule ℂ ((x : ↥V) → ↑(T ↑x))
+'ArithCoh.Archimedean.ThetaFamily.TwoFrameFibreSectionSheaf.sectionSubmodule' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+def ArithCoh.Archimedean.ThetaFamily.TwoFrameFibreSectionSheaf.sectionSubmodule : {B : TopCat} →
+  (T : ↑B → ModuleCat ℂ) →
+    (U : Bool → TopologicalSpace.Opens ↑B) →
+      ((i : Bool) → (x : ↥(U i)) → ↑(T ↑x) ≃ₗ[ℂ] ℂ) →
+        (P : TopCat.LocalPredicate fun x => ℂ) →
+          ArithCoh.Archimedean.ThetaFamily.TwoFrameFibreSectionSheaf.ScalarLinear P →
+            (V : TopologicalSpace.Opens ↑B) → Submodule ℂ ((x : ↥V) → ↑(T ↑x)) :=
+fun {B} T U c P hP V =>
+  { carrier := {s | (ArithCoh.Archimedean.ThetaFamily.TwoFrameFibreSectionSheaf.coefficientPredicate T U c P).pred s},
+    add_mem' := @ArithCoh.Archimedean.ThetaFamily.TwoFrameFibreSectionSheaf.sectionSubmodule._proof_1 B T U c P hP V,
+    zero_mem' := ArithCoh.Archimedean.ThetaFamily.TwoFrameFibreSectionSheaf.sectionSubmodule._proof_2 T U c P hP V,
+    smul_mem' := ArithCoh.Archimedean.ThetaFamily.TwoFrameFibreSectionSheaf.sectionSubmodule._proof_3 T U c P hP V }
+@ArithCoh.Archimedean.ThetaFamily.TwoFrameFibreSectionSheaf.fibreEquiv : {B : TopCat} →
+  {F G : ↑B → ModuleCat ℂ} →
+    ArithCoh.Archimedean.ThetaFamily.TwoFrameFibreSectionSheaf.Data F G → (x : ↑B) → ↑(F x) ≃ₗ[ℂ] ↑(G x)
+'ArithCoh.Archimedean.ThetaFamily.TwoFrameFibreSectionSheaf.fibreEquiv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.TwoFrameFibreSectionSheaf.sectionSheafIso : {B : TopCat} →
+  {F G : ↑B → ModuleCat ℂ} →
+    (d : ArithCoh.Archimedean.ThetaFamily.TwoFrameFibreSectionSheaf.Data F G) →
+      (P : TopCat.LocalPredicate fun x => ℂ) →
+        ArithCoh.Archimedean.ThetaFamily.TwoFrameFibreSectionSheaf.sectionSheaf F d.opens d.familyCoord P ≅
+          ArithCoh.Archimedean.ThetaFamily.TwoFrameFibreSectionSheaf.sectionSheaf G d.opens d.originalCoord P
+'ArithCoh.Archimedean.ThetaFamily.TwoFrameFibreSectionSheaf.sectionSheafIso' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.TwoFrameFibreSectionSheaf.sectionEquiv : {B : TopCat} →
+  {F G : ↑B → ModuleCat ℂ} →
+    (d : ArithCoh.Archimedean.ThetaFamily.TwoFrameFibreSectionSheaf.Data F G) →
+      (P : TopCat.LocalPredicate fun x => ℂ) →
+        (V : TopologicalSpace.Opens ↑B) →
+          ArithCoh.Archimedean.ThetaFamily.TwoFrameFibreSectionSheaf.Sections F d.opens d.familyCoord P V ≃
+            ArithCoh.Archimedean.ThetaFamily.TwoFrameFibreSectionSheaf.Sections G d.opens d.originalCoord P V
+'ArithCoh.Archimedean.ThetaFamily.TwoFrameFibreSectionSheaf.sectionEquiv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.TwoFrameFibreSectionSheaf.originalCoord_fibreEquiv : ∀ {B : TopCat}
+  {F G : ↑B → ModuleCat ℂ} (d : ArithCoh.Archimedean.ThetaFamily.TwoFrameFibreSectionSheaf.Data F G) (i : Bool)
+  (x : ↥(d.opens i)) (v : ↑(F ↑x)),
+  (d.originalCoord i x) ((ArithCoh.Archimedean.ThetaFamily.TwoFrameFibreSectionSheaf.fibreEquiv d ↑x) v) =
+    (d.familyCoord i x) v
+'ArithCoh.Archimedean.ThetaFamily.TwoFrameFibreSectionSheaf.originalCoord_fibreEquiv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.TwoFrameFibreSectionSheaf.Data.pullback : {B : TopCat} →
+  {F G : ↑B → ModuleCat ℂ} →
+    {Y : TopCat} →
+      (j : ↑Y → ↑B) →
+        Continuous j →
+          ArithCoh.Archimedean.ThetaFamily.TwoFrameFibreSectionSheaf.Data F G →
+            ArithCoh.Archimedean.ThetaFamily.TwoFrameFibreSectionSheaf.Data (fun y => F (j y)) fun y => G (j y)
+'ArithCoh.Archimedean.ThetaFamily.TwoFrameFibreSectionSheaf.Data.pullback' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+def ArithCoh.Archimedean.ThetaFamily.TwoFrameFibreSectionSheaf.Data.pullback : {B : TopCat} →
+  {F G : ↑B → ModuleCat ℂ} →
+    {Y : TopCat} →
+      (j : ↑Y → ↑B) →
+        Continuous j →
+          ArithCoh.Archimedean.ThetaFamily.TwoFrameFibreSectionSheaf.Data F G →
+            ArithCoh.Archimedean.ThetaFamily.TwoFrameFibreSectionSheaf.Data (fun y => F (j y)) fun y => G (j y) :=
+fun {B} {F G} {Y} j hj d =>
+  { opens := fun i => ArithCoh.Archimedean.ThetaFamily.TwoFrameFibreSectionSheaf.preimageOpen j hj (d.opens i),
+    covers := ArithCoh.Archimedean.ThetaFamily.TwoFrameFibreSectionSheaf.Data.pullback._proof_1 j d,
+    familyCoord := fun i y =>
+      d.familyCoord i
+        ⟨j ↑y, ArithCoh.Archimedean.ThetaFamily.TwoFrameFibreSectionSheaf.Data.pullback._proof_2 j hj d i y⟩,
+    originalCoord := fun i y =>
+      d.originalCoord i
+        ⟨j ↑y, ArithCoh.Archimedean.ThetaFamily.TwoFrameFibreSectionSheaf.Data.pullback._proof_2 j hj d i y⟩,
+    transition := fun y =>
+      d.transition ⟨j ↑y, ArithCoh.Archimedean.ThetaFamily.TwoFrameFibreSectionSheaf.Data.pullback._proof_3 j hj d y⟩,
+    family_change := ArithCoh.Archimedean.ThetaFamily.TwoFrameFibreSectionSheaf.Data.pullback._proof_6 j hj d,
+    original_change := ArithCoh.Archimedean.ThetaFamily.TwoFrameFibreSectionSheaf.Data.pullback._proof_7 j hj d }
+@ArithCoh.Archimedean.ThetaFamily.TwoFrameFibreSectionSheaf.ScalarPullbackPreserves : {B Y : TopCat} →
+  (j : ↑Y → ↑B) → Continuous j → (TopCat.LocalPredicate fun x => ℂ) → (TopCat.LocalPredicate fun x => ℂ) → Prop
+'ArithCoh.Archimedean.ThetaFamily.TwoFrameFibreSectionSheaf.ScalarPullbackPreserves' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+def ArithCoh.Archimedean.ThetaFamily.TwoFrameFibreSectionSheaf.ScalarPullbackPreserves : {B Y : TopCat} →
+  (j : ↑Y → ↑B) → Continuous j → (TopCat.LocalPredicate fun x => ℂ) → (TopCat.LocalPredicate fun x => ℂ) → Prop :=
+fun {B Y} j hj P Q =>
+  ∀ (V : TopologicalSpace.Opens ↑B) (a : ↥V → ℂ),
+    P.pred a →
+      Q.pred fun y =>
+        a ⟨j ↑y, ArithCoh.Archimedean.ThetaFamily.TwoFrameFibreSectionSheaf.ScalarPullbackPreserves._proof_1 j hj V y⟩
+@ArithCoh.Archimedean.ThetaFamily.TwoFrameFibreSectionSheaf.restrictParameter : {B Y : TopCat} →
+  (j : ↑Y → ↑B) →
+    (hj : Continuous j) →
+      (T : ↑B → ModuleCat ℂ) →
+        (U : Bool → TopologicalSpace.Opens ↑B) →
+          (c : (i : Bool) → (x : ↥(U i)) → ↑(T ↑x) ≃ₗ[ℂ] ℂ) →
+            (P : TopCat.LocalPredicate fun x => ℂ) →
+              (Q : TopCat.LocalPredicate fun x => ℂ) →
+                ArithCoh.Archimedean.ThetaFamily.TwoFrameFibreSectionSheaf.ScalarPullbackPreserves j hj P Q →
+                  (V : TopologicalSpace.Opens ↑B) →
+                    ArithCoh.Archimedean.ThetaFamily.TwoFrameFibreSectionSheaf.Sections T U c P V →
+                      ArithCoh.Archimedean.ThetaFamily.TwoFrameFibreSectionSheaf.Sections (fun y => T (j y))
+                        (fun i => ArithCoh.Archimedean.ThetaFamily.TwoFrameFibreSectionSheaf.preimageOpen j hj (U i))
+                        (fun i y => c i ⟨j ↑y, y.property⟩) Q
+                        (ArithCoh.Archimedean.ThetaFamily.TwoFrameFibreSectionSheaf.preimageOpen j hj V)
+'ArithCoh.Archimedean.ThetaFamily.TwoFrameFibreSectionSheaf.restrictParameter' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.TwoFrameFibreSectionSheaf.sectionEquiv_parameter_square : ∀ {B : TopCat}
+  {F G : ↑B → ModuleCat ℂ} {Y : TopCat} (j : ↑Y → ↑B) (hj : Continuous j)
+  (d : ArithCoh.Archimedean.ThetaFamily.TwoFrameFibreSectionSheaf.Data F G) (P : TopCat.LocalPredicate fun x => ℂ)
+  (Q : TopCat.LocalPredicate fun x => ℂ)
+  (hPQ : ArithCoh.Archimedean.ThetaFamily.TwoFrameFibreSectionSheaf.ScalarPullbackPreserves j hj P Q)
+  (V : TopologicalSpace.Opens ↑B)
+  (s : ArithCoh.Archimedean.ThetaFamily.TwoFrameFibreSectionSheaf.Sections F d.opens d.familyCoord P V),
+  ArithCoh.Archimedean.ThetaFamily.TwoFrameFibreSectionSheaf.restrictParameter j hj G d.opens d.originalCoord P Q hPQ V
+      ((ArithCoh.Archimedean.ThetaFamily.TwoFrameFibreSectionSheaf.sectionEquiv d P V) s) =
+    (ArithCoh.Archimedean.ThetaFamily.TwoFrameFibreSectionSheaf.sectionEquiv
+        (ArithCoh.Archimedean.ThetaFamily.TwoFrameFibreSectionSheaf.Data.pullback j hj d) Q
+        (ArithCoh.Archimedean.ThetaFamily.TwoFrameFibreSectionSheaf.preimageOpen j hj V))
+      (ArithCoh.Archimedean.ThetaFamily.TwoFrameFibreSectionSheaf.restrictParameter j hj F d.opens d.familyCoord P Q hPQ
+        V s)
+'ArithCoh.Archimedean.ThetaFamily.TwoFrameFibreSectionSheaf.sectionEquiv_parameter_square' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.TwoFrameFibreSectionSheaf.sectionEquiv_parameter_evaluate : ∀ {B : TopCat}
+  {F G : ↑B → ModuleCat ℂ} {Y : TopCat} (j : ↑Y → ↑B) (hj : Continuous j)
+  (d : ArithCoh.Archimedean.ThetaFamily.TwoFrameFibreSectionSheaf.Data F G) (P : TopCat.LocalPredicate fun x => ℂ)
+  (Q : TopCat.LocalPredicate fun x => ℂ)
+  (hPQ : ArithCoh.Archimedean.ThetaFamily.TwoFrameFibreSectionSheaf.ScalarPullbackPreserves j hj P Q)
+  (V : TopologicalSpace.Opens ↑B)
+  (s : ArithCoh.Archimedean.ThetaFamily.TwoFrameFibreSectionSheaf.Sections F d.opens d.familyCoord P V)
+  (y : ↥(ArithCoh.Archimedean.ThetaFamily.TwoFrameFibreSectionSheaf.preimageOpen j hj V)),
+  ↑(ArithCoh.Archimedean.ThetaFamily.TwoFrameFibreSectionSheaf.restrictParameter j hj G d.opens d.originalCoord P Q hPQ
+          V ((ArithCoh.Archimedean.ThetaFamily.TwoFrameFibreSectionSheaf.sectionEquiv d P V) s))
+      y =
+    (ArithCoh.Archimedean.ThetaFamily.TwoFrameFibreSectionSheaf.fibreEquiv d (j ↑y)) (↑s ⟨j ↑y, y.property⟩)
+'ArithCoh.Archimedean.ThetaFamily.TwoFrameFibreSectionSheaf.sectionEquiv_parameter_evaluate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

@@ -1,0 +1,740 @@
+{
+  "status": "PASS_SEMANTICS_AND_COMPLETE_AUDITS",
+  "reviewed_at_utc": "2026-10-20T23:41:52+00:00",
+  "source_root": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/source-only-variants/graph-point-slice01/ordered-relative-cech-comparison01/source",
+  "implementation_source_count": 7,
+  "audit_program_count": 4,
+  "acceptable_conditional_on_compiler_and_axiom_success": true,
+  "semantic_defects_found": [],
+  "endpoint": "An actual chain isomorphism from the standard extension-of-scalars functor applied to the original finite-subset curve Cech complex to the actual rectangle complex, with original actions, unit normalization and affine-base-open restriction coherence; canonically specialized to the genuine ordered family for all r.",
+  "sources": [
+    {
+      "file": "FaltingsComplexFibreCanonicalOpenSys.lean",
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/source-only-variants/graph-point-slice01/ordered-relative-cech-comparison01/source/FaltingsComplexFibreCanonicalOpenSys.lean",
+      "sha256": "91c560a5ba08feb631ea0e9f68deb5224458196f7c3f5a84e9eb734948f56ff3",
+      "bytes": 3191,
+      "lines": 73
+    },
+    {
+      "file": "FaltingsOrderedRelativeCechComparison.lean",
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/source-only-variants/graph-point-slice01/ordered-relative-cech-comparison01/source/FaltingsOrderedRelativeCechComparison.lean",
+      "sha256": "6ee6d2321bc6982fc733c0f179fe08e61586d08143114b7fd587ec48ab7260f2",
+      "bytes": 10917,
+      "lines": 215
+    },
+    {
+      "file": "FaltingsOrderedRelativeCechBaseNaturality.lean",
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/source-only-variants/graph-point-slice01/ordered-relative-cech-comparison01/source/FaltingsOrderedRelativeCechBaseNaturality.lean",
+      "sha256": "95f1185937931af95ffeb15756e3c7c94bf64705b89d911ef38dd6870246f08e",
+      "bytes": 9119,
+      "lines": 176
+    },
+    {
+      "file": "FaltingsRelativeRectangleOpenSys.lean",
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/source-only-variants/graph-point-slice01/ordered-relative-cech-comparison01/source/FaltingsRelativeRectangleOpenSys.lean",
+      "sha256": "f52fd106303093f9b825f4fbb6e01559e710bf7770872b91e6963ac6ac29aecc",
+      "bytes": 2384,
+      "lines": 43
+    },
+    {
+      "file": "FaltingsOrderedRelativeCechOrderedSpecialization.lean",
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/source-only-variants/graph-point-slice01/ordered-relative-cech-comparison01/source/FaltingsOrderedRelativeCechOrderedSpecialization.lean",
+      "sha256": "55fe7b0a7a811c6abc3d23e1fb73523dca300ce36062f9d0f7440e8624f1431a",
+      "bytes": 9577,
+      "lines": 154
+    },
+    {
+      "file": "FaltingsRelativeCechComplexCompatibility.lean",
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/source-only-variants/graph-point-slice01/ordered-relative-cech-comparison01/source/FaltingsRelativeCechComplexCompatibility.lean",
+      "sha256": "89d2d21c79b619b4b82143cfca6825c8fea0c43b8c540ea85f053026dcea6a4b",
+      "bytes": 2482,
+      "lines": 56
+    },
+    {
+      "file": "FaltingsRelativeConcentratedTermsCompatibility.lean",
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/source-only-variants/graph-point-slice01/ordered-relative-cech-comparison01/source/FaltingsRelativeConcentratedTermsCompatibility.lean",
+      "sha256": "15f697e0aa81bab9390ea6294772b29d6f6a0a2c89b6cda6bf5051cf07e82af9",
+      "bytes": 1291,
+      "lines": 36
+    }
+  ],
+  "audit_sources": [
+    {
+      "file": "FaltingsOrderedRelativeCechBaseNaturalityAudit.lean",
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/source-only-variants/graph-point-slice01/ordered-relative-cech-comparison01/source/FaltingsOrderedRelativeCechBaseNaturalityAudit.lean",
+      "sha256": "4e85bfb7337c5555a7d3fd49c18be536f395500ba17d62401a1b270b865d4b3b",
+      "bytes": 753,
+      "lines": 20
+    },
+    {
+      "file": "FaltingsOrderedRelativeCechComparisonAudit.lean",
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/source-only-variants/graph-point-slice01/ordered-relative-cech-comparison01/source/FaltingsOrderedRelativeCechComparisonAudit.lean",
+      "sha256": "9d2dc40a7f9354bf2d0ddeae05bbf9fbebc4f98e6cc69faeecfd3c1d562f2d36",
+      "bytes": 745,
+      "lines": 20
+    },
+    {
+      "file": "FaltingsOrderedRelativeCechOrderedSpecializationAudit.lean",
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/source-only-variants/graph-point-slice01/ordered-relative-cech-comparison01/source/FaltingsOrderedRelativeCechOrderedSpecializationAudit.lean",
+      "sha256": "eaea7d1480c2daa4d3a6d076334ddce1cde2e17339388622f44d2e5fc36c39a4",
+      "bytes": 767,
+      "lines": 20
+    },
+    {
+      "file": "FaltingsRelativeCechInfrastructureAudit.lean",
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/source-only-variants/graph-point-slice01/ordered-relative-cech-comparison01/source/FaltingsRelativeCechInfrastructureAudit.lean",
+      "sha256": "546c507fc03a2622e767fcebc04a394975a5991a768c0a7f5061f7938db95f60",
+      "bytes": 1009,
+      "lines": 23
+    }
+  ],
+  "observations": [
+    {
+      "id": "genuine_chain_iso",
+      "result": "PASS",
+      "source": "FaltingsOrderedRelativeCechComparison.lean:109-122,158-213",
+      "finding": "The degree equivalence is constructed by concentratedCochainsEquiv.baseChange, the finite tensor/product equivalence TensorProduct.piRight, the previously constructed intersection equivalences, and the inverse concentrated-term equivalence. cechComplexIso uses HomologicalComplex.Hom.isoOfComponents with the proved differential equation. Its source is literally ModuleCat.extendScalars.mapHomologicalComplex applied to systemCechComplex; its target is the separately defined original rectangle system. The differential has not been defined by transport to make the comparison true."
+    },
+    {
+      "id": "actual_nonempty_differential",
+      "result": "PASS",
+      "source": "FaltingsRelativeCechComplexCompatibility.lean:15-38; FaltingsOrderedRelativeCechComparison.lean:158-194; imported CechSystemCore.lean:99-165",
+      "finding": "Degree q is the concentration submodule at cardinality q+1. concentratedDifferential uses the existing System.d and its existing concentration theorem; d squared equals zero is inherited from System.d_d. The body of System.d is the alternating sum over i in J, with integer sign determined by the existing linear order and restriction from J.erase i to J. The comparison proof checks this actual sum on pure tensors, using curve-restriction compatibility. In a degree-q to degree-(q+1) differential, relevant J has cardinality q+2 and J.erase i has cardinality q+1, hence is nonempty. The empty intersection is not assumed affine and is not part of the tensor comparison; no augmented-complex comparison is claimed."
+    },
+    {
+      "id": "original_section_actions",
+      "result": "PASS",
+      "source": "FaltingsOrderedRelativeCechComparison.lean:29-89,98-105; imported BaseLinearSectionRestriction.lean:13-44",
+      "finding": "curveSystem.M is literally Gamma(E,O.I). Its R-action is Module.compHom through f.sectionsAlgebra, and its restriction is the original E.presheaf map packaged linearly. rectangleSystem.M is literally sections of the pullback coefficient on the actual fibre-product rectangle. Its Gamma(Y,V)-action uses the original projection.appLE and Module.compHom. rectangleRestriction is the original coefficient presheaf restriction; its linearity is proved from Scheme.Modules.map_smul and projection.appLE_map. The group and scalar structures are not arbitrary supplied or transported substitutes."
+    },
+    {
+      "id": "literal_tensor_normalization",
+      "result": "PASS",
+      "source": "FaltingsOrderedRelativeCechComparison.lean:126-137; FaltingsOrderedRelativeCechOrderedSpecialization.lean:103-130; imported rectangle comparison:210-338",
+      "finding": "The generic component formula evaluates the degreewise comparison at an actual intersection. The new ordered pure-tensor theorem expands this all the way to the original projection scalar times restriction of the same pullback-pushforward adjunction-unit section. The final proof composes the generic component equation with the prior rectangle pure-tensor theorem by equality transitivity. No new unit section, independent chart trivialization, or arbitrary linear identification is chosen."
+    },
+    {
+      "id": "base_open_coherence",
+      "result": "PASS",
+      "source": "FaltingsOrderedRelativeCechBaseNaturality.lean:20-174",
+      "finding": "baseRestriction is defined directly from coefficient presheaf restriction along the actual rectangle inclusion. Its concentration, additivity, differential commutation, scalar law over the actual structure-sheaf restriction, identity law, and composition law are proved. cochainTensorEquiv_restrict_base compares it with TensorProduct.map of the actual affineSectionRestrictionAlgHom on the first factor and the identity on the curve cochain factor. The proof reduces to the accepted component square and handles off-degree entries by concentration. This is an affine-open, chain-level compatibility statement, not a fibrewise or dimension-only argument."
+    },
+    {
+      "id": "canonical_curve_cover",
+      "result": "PASS",
+      "source": "FaltingsComplexFibreCanonicalOpenSys.lean:27-70; imported ComplexProjectiveAmbientComparison.lean:195-213",
+      "finding": "The cover has index Fin(C.dimension+1) and is the inverse image of the existing standard projective intersection system under the constructed canonical closed embedding of the original complex fibre. The body proves the union/intersection law, empty open equal to the whole fibre, singleton coverage, and affineness only for nonempty finite subsets. The closed embedding itself is the prior original projective embedding composed with the previously constructed ambient isomorphism. Canonical here is relative to the fixed original embedding and ordered standard charts, not a new theorem of independence from embeddings, coordinates, or covers."
+    },
+    {
+      "id": "actual_rectangle_cover",
+      "result": "PASS",
+      "source": "FaltingsRelativeRectangleOpenSys.lean:14-41; FaltingsOrderedRelativeCechOrderedSpecialization.lean:35-58",
+      "finding": "The new rectangleOpenSys is built from the exact rectangles used by rectangleSystem. Its union law is proved by preimage/intersection algebra, coverage by preimage of the original singleton cover and intersection with projection inverse-image V, and augmentation by the whole inverse image of V. Affineness is inherited from the previously constructed actual rectangle affine theorem. The ordered wrappers use the constructed canonical curve cover. This closes the provisional missing rectangle OpenSys and coverage wrapper; it does not itself identify the complex with derived sheaf cohomology."
+    },
+    {
+      "id": "original_line_hypotheses",
+      "result": "PASS",
+      "source": "FaltingsOrderedRelativeCechOrderedSpecialization.lean:23-32,73-99",
+      "finding": "The generic theorem takes geometric hypotheses hO (all nonempty intersections affine) and hE (the actual restricted E quasicoherent), not a relative model or a comparison isomorphism. The ordered specialization supplies hO from the canonical closed embedding and derives hE from the original LocallyRankOne E by pullback of its rank-one frames and the actual restriction/pullback isomorphism. No supplied cover, quasicoherence certificate, finite-dimensional cohomology model, smoothness, distinct-point, or H1-vanishing hypothesis is added to the ordered endpoint."
+    },
+    {
+      "id": "zero_and_collisions",
+      "result": "PASS",
+      "source": "FaltingsOrderedRelativeCechOrderedSpecialization.lean:35-152; imported ComplexOrderedQuotient.lean:24-29,56-77",
+      "finding": "Every ordered endpoint quantifies over arbitrary r : Nat without r>0 or distinctness. The imported orderedParameters is the genuine recursive fibre product, with r=0 equal to Spec C over itself; orderedTotal, orderedProjection, and orderedCoefficient are the literal pullback, second projection, and first-projection pullback coefficient. No diagonal/collision locus is removed. The construction therefore includes r=0 and repeated/colliding parameters by its actual definitions and universal quantification, not merely by a comment."
+    },
+    {
+      "id": "bounded_not_perfect",
+      "result": "PASS_WITH_SCOPE_LIMIT",
+      "source": "FaltingsRelativeCechComplexCompatibility.lean:39-55",
+      "finding": "The finite-index result proves concentration terms are subsingletons beyond the cover cardinality and hence the corresponding ModuleCat objects are zero. For the canonical cover, q >= C.dimension+1 is beyond its length. This is boundedness of the raw Cech complex only: its remaining section modules need not be finite-dimensional or finite projective, and it does not prove cohomological vanishing above degree one or a finite perfect model."
+    },
+    {
+      "id": "no_model_or_derived_surrogate",
+      "result": "PASS",
+      "source": "All seven implementation modules",
+      "finding": "No source takes the desired relative model, chain equivalence, derived evaluation, determinant equivalence, acyclicity conclusion, or scalar-extension cohomology theorem as an assumption. No cone or H1 appendage is constructed; neither original H1 contribution is deleted or set to zero. No arbitrary pointwise isomorphism is promoted to a sheaf isomorphism. The sources stop at the concrete chain comparison and base-open coherence."
+    },
+    {
+      "id": "compatibility_body_identity",
+      "result": "PASS",
+      "source": "FaltingsRelativeCechComplexCompatibility.lean; FaltingsRelativeConcentratedTermsCompatibility.lean; COMPATIBILITY_IMPORT_BOUNDARY.json",
+      "finding": "An independent byte-level comparison against the locally recorded original SystemComplex and ConcentratedTerms sources confirms that applying only the stated import substitutions produces the current compatibility files exactly. The declaration bodies are unchanged. Their actual compiler acceptance still belongs to the separate source-bound compiler/audit evidence, not this read-only semantic review."
+    },
+    {
+      "id": "audit_program_coverage",
+      "result": "PASS_WITH_RECORDED_EVIDENCE",
+      "source": "All four *Audit.lean programs",
+      "finding": "Each audit program enumerates environment constants by defining module ownership, sorts them, prints the declaration type and prints transitive axioms. Infrastructure covers four modules and the other three programs cover comparison, naturality and ordered specialization. Independently validated completed logs contain 34+43+15+12 = 104 matching declaration/type/axiom blocks, including private/generated declarations, with only propext, Classical.choice and Quot.sound, and no warnings, errors or elision. The 104 audited declarations include 42 source-written declarations; neither count denotes that many independent mathematical advances."
+    }
+  ],
+  "interface_packaging_not_yet_exposed": [
+    "Base-open maps and naturality are exposed as additive maps, scalar laws, differential equations, and degreewise equations. They are not packaged as a categorical natural isomorphism over a variable-ring base category, a complex of base sheaves, or a relative derived object.",
+    "The tensor-side restriction identity and composition laws and its chain-map packaging are not separately exposed as named declarations. They follow from the actual algebra restriction functoriality, or can be deduced using the proved comparison squares and invertibility, but that packaging is not a new theorem in this capsule.",
+    "The direct R/Gamma(V)-linear section systems have not yet been formally linked to the existing underlying abelian-sheaf Cech system and base-linear cohomology action interfaces. Their literal terms and restrictions make the intended link transparent; a downstream proof still needs the formal identification.",
+    "No independence of cover, projective embedding, coordinates, or ordering is established here. The construction uses the fixed original ordered standard cover."
+  ],
+  "mathematical_work_not_proved": [
+    {
+      "id": "acyclic_cech_derived_comparison",
+      "remaining": "Assemble quasicoherence/acyclicity on the actual nonempty rectangle intersections and the augmented Cech-to-sheaf/derived-cohomology comparison on the full inverse image of each affine V, with the original scalar actions and restriction coherence. The newly proved cover and affineness data are inputs to this step, not the step itself."
+    },
+    {
+      "id": "homology_scalar_extension",
+      "remaining": "Construct the cycle/boundary and categorical homology scalar-extension comparison for this actual complex, and relate it to the accepted original sheaf-cohomology groups and module actions. A termwise chain isomorphism does not by itself commute scalar extension with homology for arbitrary R. In the ordered C case the required flatness is available mathematically, but its use and the concrete cohomology identification are not provided here."
+    },
+    {
+      "id": "base_sheaf_and_finite_models",
+      "remaining": "Package the base-open complexes and comparisons into the required sheaf/derived relative object. Build a finite relative perfect model and valid smart-truncation/quasi-isomorphism comparison that preserves the actual complex and both H0 and H1. Finite cover length is not finite rank, perfectness, or higher-cohomology vanishing."
+    },
+    {
+      "id": "actual_derived_evaluation",
+      "remaining": "Construct or transport the actual derived evaluation into the original moving supported quotient, identifying its restriction maps and coherent overlap homotopies. An H0 evaluation map is not enough. Globally, maps from (H1(E) tensor O_B)[-1] to Q are Ext1-type data and need not vanish; local splittings or vanishing on an affine presentation do not automatically remove their gluing contribution. Coning only H0 evaluation and appending a constant H1 summand is not justified."
+    },
+    {
+      "id": "determinant_descent",
+      "remaining": "Descend determinant constructions from the genuine finite relative complexes and actual evaluation/cone, proving compatibility with the existing ordered insertion and specialized-fibre results, including signs, dual/inverse conventions, r=0, and collisions. Fibrewise determinant identifications alone do not establish a sheaf-level determinant isomorphism."
+    },
+    {
+      "id": "theta_metric_arithmetic",
+      "remaining": "Complete the negative-theta and rigidification identifications, metrized/analytic comparison and normalization, and arithmetic-degree comparison needed by the intended Faltings arithmetic Riemann-Roch result. This capsule proves no such terminal theorem."
+    },
+    {
+      "id": "other_rr_obligations",
+      "remaining": "No unrelated arithmetic-RR obligation is discharged by this capsule. Any independent finite-place/vertical-component, local-length/intersection, horizontal Green-function, or terminal Noether/zeta/analytic obligation must retain its separately evidenced status; this source review does not reclassify older branches or historical gap-list entries."
+    }
+  ],
+  "readme_review": {
+    "reviewed": {
+      "file": "README.md",
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/source-only-variants/graph-point-slice01/ordered-relative-cech-comparison01/README.md",
+      "sha256": "cbfe7783774cb63f2f007bc1fdbdacf4bb54ce237914aaaa16aa2a7fa3f02d9c",
+      "bytes": 4416,
+      "lines": 30
+    },
+    "mathematical_claims": "Accurate at the concrete local chain-comparison scope. Both requested wording clarifications are now confirmed in the current README.",
+    "suggested_clarifications": [],
+    "verification_condition": "The seven producer and four audit claims have now been independently validated from their receipts, current source/artifact hashes and complete raw logs. The parent-created 156-dependency binding record was inspected; the remote tree was not independently refetched by this reviewer. Final packaging paths and publication remain the parent's separate responsibility.",
+    "resolved_clarifications": [
+      "The generic hypotheses now explicitly require every nonempty intersection affine.",
+      "The final scope paragraph now says degreewise affine-open restriction equations, not pointwise base-open equations.",
+      "Runner and compile-environment paths now correctly refer to the capsule root, preserving runner relative-root semantics."
+    ]
+  },
+  "supporting_sources_inspected": [
+    {
+      "file": "CechSystemCore.lean",
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/source/RequestProject/PNCohomology/CechSystemCore.lean",
+      "sha256": "3690af695b32d5327611da2b491da7fb5effc3710b6733325c5eae2303a1ac7f",
+      "bytes": 6628,
+      "lines": 187
+    },
+    {
+      "file": "SheafOpenSystemCore.lean",
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/source/RequestProject/PNCohomology/SheafOpenSystemCore.lean",
+      "sha256": "cc50eaedf2167be5ef47757ecfe5864ac71afbe9aebf6057160e1c391edf27a0",
+      "bytes": 1771,
+      "lines": 56
+    },
+    {
+      "file": "StandardAffineIntersectionsCore.lean",
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/source/RequestProject/PNCohomology/StandardAffineIntersectionsCore.lean",
+      "sha256": "382f50b66470772c7e4859218d0e95c76fa89a50cd3f7625b39deb9454f28805",
+      "bytes": 2172,
+      "lines": 55
+    },
+    {
+      "file": "ComplexProjectiveAmbientComparison.lean",
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/source-only-variants/graph-point-slice01/complex-projective-ambient-comparison01/final-comparison-gate-preparation01/final-inverse-preimage-repair03/source/RequestProject/Archimedean/ComplexProjectiveAmbientComparison.lean",
+      "sha256": "ce2ea89e40ce76c7196381dbcc3bb87b00047288b062ac91416e38183a545082",
+      "bytes": 11826,
+      "lines": 215
+    },
+    {
+      "file": "FaltingsOrderedRelativeRectangleComparison.lean",
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/source-only-variants/graph-point-slice01/ordered-relative-rectangle-comparison01/source/FaltingsOrderedRelativeRectangleComparison.lean",
+      "sha256": "c77bdbd44e56e7519bc15263fca5480212ea37c9098ff4acdcb3a17e4fbdfc1b",
+      "bytes": 33946,
+      "lines": 598
+    },
+    {
+      "file": "ComplexOrderedQuotient.lean",
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/ordered-family/source/RequestProject/Archimedean/OrderedFamily/ComplexOrderedQuotient.lean",
+      "sha256": "784108500074ad7059b99557262c098452726489465e00ab0721110a0dc11f91",
+      "bytes": 5038,
+      "lines": 107
+    },
+    {
+      "file": "BaseLinearSectionRestriction.lean",
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/h1-basechange-factored/source/RequestProject/Archimedean/H1BaseChange/BaseLinearSectionRestriction.lean",
+      "sha256": "516cc166170c1f7fb02b87951830c2c2c6fd8bdc928f6ece16f64fc8c68d92fd",
+      "bytes": 1996,
+      "lines": 43
+    },
+    {
+      "file": "AffineChartTensorSections.lean",
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/h1-basechange-factored/source/RequestProject/Archimedean/H1BaseChange/AffineChartTensorSections.lean",
+      "sha256": "01cc4b1527b5397e66426625a0a80a8ccc8068f395a09b9f3703fa7af16ee439",
+      "bytes": 12305,
+      "lines": 255
+    }
+  ],
+  "supporting_source_scope": "Relevant bodies and definitions were inspected. This is not an independent full transitive re-audit of every imported source; the parent must bind all prerequisites to its accepted manifests.",
+  "changes_since_provisional": [
+    "Added actual rectangle OpenSys, coverage, full base-open augmentation, and nonempty affineness wrappers.",
+    "Added explicit ordered pure-tensor original-unit/scalar formula.",
+    "Added explicit ordered affine-base restriction specialization.",
+    "Final ordered proof repair changes only proof composition, not its statement.",
+    "Base semilinearity proof now explicitly fixes original ring-section module instances."
+  ],
+  "acceptance_conditions": [
+    "The final seven implementation source bytes must match the listed SHA256 hashes.",
+    "All required source producer receipts and the four complete type/axiom audits must succeed against the same qualified dependency boundary.",
+    "Audit logs must contain every module-owned declaration and no sorryAx, unapproved axiom, truncated output or hidden replacement assumption.",
+    "README and final acceptance/provenance records must report only observed final compiler/audit outcomes and retain the mathematical scope limitations."
+  ],
+  "review_actions": "Read-only inspection of current implementation and audit sources, relevant imported bodies, README and prior boundary metadata; exact source hashing; exact import-only compatibility comparison; literal source scan for sorry/admit/axiom/unsafe. No Lean or Lake invocation, proof-source edit, remote mutation, publication, or unrelated branch work. After completion, independently validated all seven producer receipts and all four audit receipts/logs and their source/artifact hashes, and counted 42 source-written declarations. The final JSON was copied to the candidate directory at the parent's request; no Lean sources were edited.",
+  "compiler_execution_by_reviewer": false,
+  "axiom_audit_execution_by_reviewer": false,
+  "parent_reported_final_ordered_compile": {
+    "run": "ordered03",
+    "seconds": 96.678,
+    "log": "empty",
+    "source_sha256": "55fe7b0a7a811c6abc3d23e1fb73523dca300ce36062f9d0f7440e8624f1431a",
+    "verification": "Independently inspected receipt.json, source SHA256 and empty compiler.log; compiler not rerun."
+  },
+  "report_precedence": "This final report supersedes PROVISIONAL_REVIEW.json. Older .lean copies already present in this review directory are provisional snapshots and are not the reviewed source root or final acceptance inputs.",
+  "accepted": true,
+  "acceptance_reason": "No semantic defect found; all seven final source producer receipts and all four complete declaration/type/axiom audit receipts and logs independently validated, with unchanged source bytes and matching produced artifact hashes.",
+  "evidence_validation": {
+    "record_path": "/workspace/scratch/cbb599bc73b9/relative-cech-semantic-review-20261020/EVIDENCE_VALIDATION.json",
+    "record_sha256": "838881789ab8a14bc3291345865c4b8b1340d840bbfee06ea4bc32608cc1c260",
+    "status": "PASS_ALL_RECORDED_EVIDENCE",
+    "all_four_audits_validated": true,
+    "source_hashes_unchanged": true,
+    "validated_declaration_count": 104,
+    "source_written_declaration_count": 42,
+    "source_written_declarations": [
+      {
+        "file": "FaltingsComplexFibreCanonicalOpenSys.lean",
+        "line": 27,
+        "declaration": "complexFibreCanonicalOpenSys"
+      },
+      {
+        "file": "FaltingsComplexFibreCanonicalOpenSys.lean",
+        "line": 36,
+        "declaration": "complexFibreCanonicalOpenSys_O"
+      },
+      {
+        "file": "FaltingsComplexFibreCanonicalOpenSys.lean",
+        "line": 44,
+        "declaration": "complexFibreCanonicalOpenSys_empty"
+      },
+      {
+        "file": "FaltingsComplexFibreCanonicalOpenSys.lean",
+        "line": 51,
+        "declaration": "complexFibreCanonicalOpenSys_cov"
+      },
+      {
+        "file": "FaltingsComplexFibreCanonicalOpenSys.lean",
+        "line": 64,
+        "declaration": "complexFibreCanonicalOpenSys_isAffine"
+      },
+      {
+        "file": "FaltingsOrderedRelativeCechComparison.lean",
+        "line": 30,
+        "declaration": "curveSystem"
+      },
+      {
+        "file": "FaltingsOrderedRelativeCechComparison.lean",
+        "line": 47,
+        "declaration": "rectangleRestriction"
+      },
+      {
+        "file": "FaltingsOrderedRelativeCechComparison.lean",
+        "line": 75,
+        "declaration": "rectangleSystem"
+      },
+      {
+        "file": "FaltingsOrderedRelativeCechComparison.lean",
+        "line": 98,
+        "declaration": "intersectionTensorEquiv"
+      },
+      {
+        "file": "FaltingsOrderedRelativeCechComparison.lean",
+        "line": 109,
+        "declaration": "cochainTensorEquiv"
+      },
+      {
+        "file": "FaltingsOrderedRelativeCechComparison.lean",
+        "line": 126,
+        "declaration": "cochainTensorEquiv_tmul_apply"
+      },
+      {
+        "file": "FaltingsOrderedRelativeCechComparison.lean",
+        "line": 142,
+        "declaration": "intersectionTensorEquiv_restrict"
+      },
+      {
+        "file": "FaltingsOrderedRelativeCechComparison.lean",
+        "line": 158,
+        "declaration": "cochainTensorEquiv_d"
+      },
+      {
+        "file": "FaltingsOrderedRelativeCechComparison.lean",
+        "line": 198,
+        "declaration": "cechComplexIso"
+      },
+      {
+        "file": "FaltingsOrderedRelativeCechBaseNaturality.lean",
+        "line": 20,
+        "declaration": "baseRestriction"
+      },
+      {
+        "file": "FaltingsOrderedRelativeCechBaseNaturality.lean",
+        "line": 36,
+        "declaration": "baseRestriction_d"
+      },
+      {
+        "file": "FaltingsOrderedRelativeCechBaseNaturality.lean",
+        "line": 62,
+        "declaration": "intersectionTensorEquiv_restrict_base"
+      },
+      {
+        "file": "FaltingsOrderedRelativeCechBaseNaturality.lean",
+        "line": 84,
+        "declaration": "cochainTensorEquiv_restrict_base"
+      },
+      {
+        "file": "FaltingsOrderedRelativeCechBaseNaturality.lean",
+        "line": 117,
+        "declaration": "baseRestriction_smul"
+      },
+      {
+        "file": "FaltingsOrderedRelativeCechBaseNaturality.lean",
+        "line": 154,
+        "declaration": "baseRestriction_refl"
+      },
+      {
+        "file": "FaltingsOrderedRelativeCechBaseNaturality.lean",
+        "line": 164,
+        "declaration": "baseRestriction_comp"
+      },
+      {
+        "file": "FaltingsRelativeRectangleOpenSys.lean",
+        "line": 14,
+        "declaration": "rectangleOpenSys"
+      },
+      {
+        "file": "FaltingsRelativeRectangleOpenSys.lean",
+        "line": 22,
+        "declaration": "rectangleOpenSys_cov"
+      },
+      {
+        "file": "FaltingsRelativeRectangleOpenSys.lean",
+        "line": 31,
+        "declaration": "rectangleOpenSys_empty"
+      },
+      {
+        "file": "FaltingsRelativeRectangleOpenSys.lean",
+        "line": 37,
+        "declaration": "rectangleOpenSys_isAffine"
+      },
+      {
+        "file": "FaltingsOrderedRelativeCechOrderedSpecialization.lean",
+        "line": 23,
+        "declaration": "orderedCech_affineQuasicoherent"
+      },
+      {
+        "file": "FaltingsOrderedRelativeCechOrderedSpecialization.lean",
+        "line": 35,
+        "declaration": "orderedCechOpenSys"
+      },
+      {
+        "file": "FaltingsOrderedRelativeCechOrderedSpecialization.lean",
+        "line": 41,
+        "declaration": "orderedCechOpenSys_empty"
+      },
+      {
+        "file": "FaltingsOrderedRelativeCechOrderedSpecialization.lean",
+        "line": 47,
+        "declaration": "orderedCechOpenSys_cov"
+      },
+      {
+        "file": "FaltingsOrderedRelativeCechOrderedSpecialization.lean",
+        "line": 53,
+        "declaration": "orderedCechOpenSys_isAffine"
+      },
+      {
+        "file": "FaltingsOrderedRelativeCechOrderedSpecialization.lean",
+        "line": 61,
+        "declaration": "orderedCechCurveTerm"
+      },
+      {
+        "file": "FaltingsOrderedRelativeCechOrderedSpecialization.lean",
+        "line": 66,
+        "declaration": "orderedCechRectangleTerm"
+      },
+      {
+        "file": "FaltingsOrderedRelativeCechOrderedSpecialization.lean",
+        "line": 73,
+        "declaration": "orderedCechTensorEquiv"
+      },
+      {
+        "file": "FaltingsOrderedRelativeCechOrderedSpecialization.lean",
+        "line": 86,
+        "declaration": "orderedCechComplexIso"
+      },
+      {
+        "file": "FaltingsOrderedRelativeCechOrderedSpecialization.lean",
+        "line": 103,
+        "declaration": "orderedCechTensorEquiv_tmul_apply"
+      },
+      {
+        "file": "FaltingsOrderedRelativeCechOrderedSpecialization.lean",
+        "line": 134,
+        "declaration": "orderedCechTensorEquiv_restrict_base"
+      },
+      {
+        "file": "FaltingsRelativeCechComplexCompatibility.lean",
+        "line": 15,
+        "declaration": "concentratedCochains"
+      },
+      {
+        "file": "FaltingsRelativeCechComplexCompatibility.lean",
+        "line": 24,
+        "declaration": "concentratedDifferential"
+      },
+      {
+        "file": "FaltingsRelativeCechComplexCompatibility.lean",
+        "line": 30,
+        "declaration": "systemCechComplex"
+      },
+      {
+        "file": "FaltingsRelativeCechComplexCompatibility.lean",
+        "line": 40,
+        "declaration": "concentratedCochains_subsingleton"
+      },
+      {
+        "file": "FaltingsRelativeCechComplexCompatibility.lean",
+        "line": 51,
+        "declaration": "systemCechComplex_isZero"
+      },
+      {
+        "file": "FaltingsRelativeConcentratedTermsCompatibility.lean",
+        "line": 13,
+        "declaration": "concentratedCochainsEquiv"
+      }
+    ],
+    "producers": [
+      {
+        "run": "compatibility01",
+        "source": "FaltingsRelativeCechComplexCompatibility.lean",
+        "source_sha256": "89d2d21c79b619b4b82143cfca6825c8fea0c43b8c540ea85f053026dcea6a4b",
+        "receipt": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/source-only-variants/graph-point-slice01/ordered-relative-cech-comparison01/logs/compatibility01/receipt.json",
+        "receipt_sha256": "f486d48c0bc50dad175a32adf3df973ee3a7ed4735aa5a1dd7631fcc996770d1",
+        "exit_code": 0,
+        "seconds": 2.577,
+        "artifact_sha256": "3e33d3837af794fa7327d143b2e6b55327d5cd10a49d214f7ce4d3f7c8e7ee6c",
+        "log_sha256": "7c4ab042aa9f17c3610a62e28b1c64233604a90ab21a559eb4cc69894e4af483",
+        "log_bytes": 434,
+        "warning": "Only the existing unused LinearOrder section-variable linter warning."
+      },
+      {
+        "run": "compatibility02",
+        "source": "FaltingsRelativeConcentratedTermsCompatibility.lean",
+        "source_sha256": "15f697e0aa81bab9390ea6294772b29d6f6a0a2c89b6cda6bf5051cf07e82af9",
+        "receipt": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/source-only-variants/graph-point-slice01/ordered-relative-cech-comparison01/logs/compatibility02/receipt.json",
+        "receipt_sha256": "66bf0900c91a7d7a714b48606508f9487bffeffa60d6e5eb7f835a22444b777f",
+        "exit_code": 0,
+        "seconds": 1.816,
+        "artifact_sha256": "1787071ed2df62b5c144fe78352b0252c589564e8e742e3601878c6d4f155660",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "log_bytes": 0,
+        "warning": null
+      },
+      {
+        "run": "cover01",
+        "source": "FaltingsComplexFibreCanonicalOpenSys.lean",
+        "source_sha256": "91c560a5ba08feb631ea0e9f68deb5224458196f7c3f5a84e9eb734948f56ff3",
+        "receipt": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/source-only-variants/graph-point-slice01/ordered-relative-cech-comparison01/logs/cover01/receipt.json",
+        "receipt_sha256": "6bc3d5fa2379ea1990de6e47e06ec566c3e77c9b672b7cca729b82262eb3997a",
+        "exit_code": 0,
+        "seconds": 3.695,
+        "artifact_sha256": "3689055eeba07837a7773cd459230e84b86bb3d0e5cf08d786a563106910b670",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "log_bytes": 0,
+        "warning": null
+      },
+      {
+        "run": "producer09",
+        "source": "FaltingsOrderedRelativeCechComparison.lean",
+        "source_sha256": "6ee6d2321bc6982fc733c0f179fe08e61586d08143114b7fd587ec48ab7260f2",
+        "receipt": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/source-only-variants/graph-point-slice01/ordered-relative-cech-comparison01/logs/producer09/receipt.json",
+        "receipt_sha256": "467b153761b1b7d9c7b4e1dea823bbede9eab07580a96bbe93632bea9dfcff69",
+        "exit_code": 0,
+        "seconds": 97.988,
+        "artifact_sha256": "e88898af44f041991d791ca1e7fcfd507580d051fdd6a2797814a0af5c35e2e7",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "log_bytes": 0,
+        "warning": null
+      },
+      {
+        "run": "base03",
+        "source": "FaltingsOrderedRelativeCechBaseNaturality.lean",
+        "source_sha256": "95f1185937931af95ffeb15756e3c7c94bf64705b89d911ef38dd6870246f08e",
+        "receipt": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/source-only-variants/graph-point-slice01/ordered-relative-cech-comparison01/logs/base03/receipt.json",
+        "receipt_sha256": "62e5d8b47a010b1a9f0ddd14a093f5745722744ef5e32112a45efcc4ecf47465",
+        "exit_code": 0,
+        "seconds": 60.42,
+        "artifact_sha256": "e9e65db7ca2549c937b4eeaac3a5811d41715bde7dfb544c6aad0a8ee879fe33",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "log_bytes": 0,
+        "warning": null
+      },
+      {
+        "run": "rectangleopens03",
+        "source": "FaltingsRelativeRectangleOpenSys.lean",
+        "source_sha256": "f52fd106303093f9b825f4fbb6e01559e710bf7770872b91e6963ac6ac29aecc",
+        "receipt": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/source-only-variants/graph-point-slice01/ordered-relative-cech-comparison01/logs/rectangleopens03/receipt.json",
+        "receipt_sha256": "260c64f5bf2522e8e0ffe3d44c54be14a053e29089df56c9b73c3c8fd7eda426",
+        "exit_code": 0,
+        "seconds": 3.236,
+        "artifact_sha256": "299ca81ae1f63185fdce9e9af5428a3d16b7235f8365f584ca4a44afd638eb58",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "log_bytes": 0,
+        "warning": null
+      },
+      {
+        "run": "ordered03",
+        "source": "FaltingsOrderedRelativeCechOrderedSpecialization.lean",
+        "source_sha256": "55fe7b0a7a811c6abc3d23e1fb73523dca300ce36062f9d0f7440e8624f1431a",
+        "receipt": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/source-only-variants/graph-point-slice01/ordered-relative-cech-comparison01/logs/ordered03/receipt.json",
+        "receipt_sha256": "cc93c96bd4c93fcb51f524a85b22ddf2c0b91c3ff14940d665015ecaa168fa30",
+        "exit_code": 0,
+        "seconds": 96.678,
+        "artifact_sha256": "7c53b3cbd46e0002860f24d3a85489d7d609692d3aa0b290344e3a895e0b6fb9",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "log_bytes": 0,
+        "warning": null
+      }
+    ],
+    "audits": [
+      {
+        "run": "infra-audit01",
+        "source": "FaltingsRelativeCechInfrastructureAudit.lean",
+        "source_sha256": "546c507fc03a2622e767fcebc04a394975a5991a768c0a7f5061f7938db95f60",
+        "receipt": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/source-only-variants/graph-point-slice01/ordered-relative-cech-comparison01/logs/infra-audit01/receipt.json",
+        "receipt_sha256": "ebf9f5630be401efda04d930e1fd4ec23176b26f5f5d41494153df8d4bcd3a6a",
+        "exit_code": 0,
+        "seconds": 112.433,
+        "artifact_sha256": "6693f5bc8429f6d8505ea397f55aec6a1679aca6d66d97e21eade6184fb10a18",
+        "log": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/source-only-variants/graph-point-slice01/ordered-relative-cech-comparison01/logs/infra-audit01/compiler.log",
+        "log_sha256": "b6007541408a7da9a700d03f859d689c3d4010bf9a6b77e337f815d726e9626b",
+        "log_bytes": 27451,
+        "declared_count": 34,
+        "declaration_markers": 34,
+        "type_blocks": 34,
+        "axiom_blocks": 34,
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "no_elision": true,
+        "no_warnings_or_errors": true
+      },
+      {
+        "run": "chain-audit01",
+        "source": "FaltingsOrderedRelativeCechComparisonAudit.lean",
+        "source_sha256": "9d2dc40a7f9354bf2d0ddeae05bbf9fbebc4f98e6cc69faeecfd3c1d562f2d36",
+        "receipt": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/source-only-variants/graph-point-slice01/ordered-relative-cech-comparison01/logs/chain-audit01/receipt.json",
+        "receipt_sha256": "76cd0a4254bbe5856401ef4209a3661f3049714c1bc4af425f5e117d272eee03",
+        "exit_code": 0,
+        "seconds": 116.872,
+        "artifact_sha256": "7ad8ad44f00426575ee94793ed796044c9f5445af27a9d7089d7c394516ee767",
+        "log": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/source-only-variants/graph-point-slice01/ordered-relative-cech-comparison01/logs/chain-audit01/compiler.log",
+        "log_sha256": "fd1abeef39bd15d0e16b0b058adc2c1bf6d6839385709ffc77f623d3ad3378be",
+        "log_bytes": 66132,
+        "declared_count": 43,
+        "declaration_markers": 43,
+        "type_blocks": 43,
+        "axiom_blocks": 43,
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "no_elision": true,
+        "no_warnings_or_errors": true
+      },
+      {
+        "run": "base-audit01",
+        "source": "FaltingsOrderedRelativeCechBaseNaturalityAudit.lean",
+        "source_sha256": "4e85bfb7337c5555a7d3fd49c18be536f395500ba17d62401a1b270b865d4b3b",
+        "receipt": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/source-only-variants/graph-point-slice01/ordered-relative-cech-comparison01/logs/base-audit01/receipt.json",
+        "receipt_sha256": "1a44977864254cdb689c52d4fcc0c57ce1640da98c28c506a2436f01997e61ee",
+        "exit_code": 0,
+        "seconds": 102.525,
+        "artifact_sha256": "6781a8e740f71b6d27dc550a33f4bf563da04935c2db9d2d1c9f7284822fbcba",
+        "log": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/source-only-variants/graph-point-slice01/ordered-relative-cech-comparison01/logs/base-audit01/compiler.log",
+        "log_sha256": "e88dc4f7f15761bb6b5b86ce9617c82dab9a14901c0d9d3c5c66f2b1fdef9540",
+        "log_bytes": 24772,
+        "declared_count": 15,
+        "declaration_markers": 15,
+        "type_blocks": 15,
+        "axiom_blocks": 15,
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "no_elision": true,
+        "no_warnings_or_errors": true
+      },
+      {
+        "run": "ordered-audit01",
+        "source": "FaltingsOrderedRelativeCechOrderedSpecializationAudit.lean",
+        "source_sha256": "eaea7d1480c2daa4d3a6d076334ddce1cde2e17339388622f44d2e5fc36c39a4",
+        "receipt": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/source-only-variants/graph-point-slice01/ordered-relative-cech-comparison01/logs/ordered-audit01/receipt.json",
+        "receipt_sha256": "b49e3e7497bae4d127785aa21ab4daeef70cf3028cc42f1b654b96e7b771adfc",
+        "exit_code": 0,
+        "seconds": 119.534,
+        "artifact_sha256": "6e41107f6cc32d94f4bf2c155a27dcdf90c84b90be378d5e25710ce953365a4a",
+        "log": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/source-only-variants/graph-point-slice01/ordered-relative-cech-comparison01/logs/ordered-audit01/compiler.log",
+        "log_sha256": "b91feb1d2e75ca687c95ebe3c8b46e75e66ec8fac4fe3a69123ce10529eca844",
+        "log_bytes": 20014,
+        "declared_count": 12,
+        "declaration_markers": 12,
+        "type_blocks": 12,
+        "axiom_blocks": 12,
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "no_elision": true,
+        "no_warnings_or_errors": true
+      }
+    ],
+    "prerequisite_binding_record": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/source-only-variants/graph-point-slice01/ordered-relative-cech-comparison01/PREREQUISITE_SOURCE_BINDING.json",
+      "sha256": "51cdc6bcede098345274f81264e6c46f793a6d8e170b8ff77b4a4cc514676f9e",
+      "status": "PASS_EXACT_SOURCE_BINDING",
+      "base_commit": "db2b79a90ebc5cfb010172941a413ce642e2feff",
+      "existing_dependency_count": 156,
+      "existing_project_dependency_count": 155,
+      "remote_tree_truncated": false,
+      "reviewer_independently_refetched_remote_tree": false,
+      "scope": "Parent-created exact source binding record inspected, not independently refetched from remote."
+    },
+    "reviewer_reran_compiler": false
+  },
+  "acceptance_scope": "The concrete actual ordered relative Cech chain comparison and stated affine-open coherence only. Not end-to-end Faltings arithmetic Riemann-Roch, not an independent full-project rebuild, and not permission or evidence of publication.",
+  "acceptance_conditions_satisfied_for_reviewed_bytes": true,
+  "reviewer_limitations": [
+    "Compiler and audits were run by the parent, not rerun by the reviewer; their completed source-bound receipts and raw logs were independently inspected.",
+    "The parent-created transitive prerequisite source-binding record was inspected, but its complete GitHub tree was not independently refetched by the reviewer.",
+    "This semantic review does not certify later packaging, remote mutation, branch head, CI or publication."
+  ]
+}

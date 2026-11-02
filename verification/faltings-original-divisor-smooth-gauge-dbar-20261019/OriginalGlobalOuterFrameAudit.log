@@ -1,0 +1,287 @@
+@ArithCoh.Archimedean.ThetaFamily.originalGlobalDivisorOuterOpen : {K : Type} →
+  [inst : Field.{0} K] →
+    [inst_1 : NumberField.{0} K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : RingHom.{0, 0} K Complex) →
+          ArithCoh.Archimedean.ComplexRationalPoint C σ →
+            AlgebraicGeometry.Scheme.Opens.{0}
+              (ArithCoh.Archimedean.ThetaFamily.oneGraphTotal (ArithCoh.Archimedean.complexFibreMap C σ))
+'ArithCoh.Archimedean.ThetaFamily.originalGlobalDivisorOuterOpen' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+def ArithCoh.Archimedean.ThetaFamily.originalGlobalDivisorOuterOpen : {K : Type} →
+  [inst : Field.{0} K] →
+    [inst_1 : NumberField.{0} K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : RingHom.{0, 0} K Complex) →
+          ArithCoh.Archimedean.ComplexRationalPoint C σ →
+            AlgebraicGeometry.Scheme.Opens.{0}
+              (ArithCoh.Archimedean.ThetaFamily.oneGraphTotal (ArithCoh.Archimedean.complexFibreMap C σ)) :=
+fun {K} [Field.{0} K] [NumberField.{0} K] C σ p =>
+  ArithCoh.Archimedean.ComplexPointInsertion.OffSupportSections.complementOpen.{0}
+      (AlgebraicGeometry.Scheme.IdealSheafData.subschemeι.{0}
+        (AlgebraicGeometry.Scheme.Hom.ker.{0}
+          (ArithCoh.Archimedean.ThetaFamily.oneGraphSection (ArithCoh.Archimedean.complexFibreMap C σ)))) ⊓
+    CategoryTheory.Functor.obj.{0, 0, 0, 0}
+      (TopologicalSpace.Opens.map.{0}
+        (CategoryTheory.Functor.map.{0, 0, 1, 1} AlgebraicGeometry.Scheme.forgetToTop.{0}
+          (ArithCoh.Archimedean.ThetaFamily.oneGraphFirst (ArithCoh.Archimedean.complexFibreMap C σ))))
+      (ArithCoh.Archimedean.ComplexPointInsertion.OffSupportSections.complementOpen.{0}
+        (AlgebraicGeometry.Scheme.IdealSheafData.subschemeι.{0} (AlgebraicGeometry.Scheme.Hom.ker.{0} ↑p)))
+@ArithCoh.Archimedean.ThetaFamily.originalGlobalDivisorOuterFixed : {K : Type} →
+  [inst : Field.{0} K] →
+    [inst_1 : NumberField.{0} K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : RingHom.{0, 0} K Complex) →
+          (p : ArithCoh.Archimedean.ComplexRationalPoint C σ) →
+            ↑(CategoryTheory.Functor.obj.{0, 0, 0, 1}
+                (AlgebraicGeometry.Scheme.Modules.presheaf.{0}
+                  (CategoryTheory.Functor.obj.{0, 0, 1, 1}
+                    (AlgebraicGeometry.Scheme.Modules.pullback.{0}
+                      (ArithCoh.Archimedean.ThetaFamily.oneGraphFirst (ArithCoh.Archimedean.complexFibreMap C σ)))
+                    (AlgebraicGeometry.Scheme.IdealSheafData.toModules.{0} (AlgebraicGeometry.Scheme.Hom.ker.{0} ↑p))))
+                (Opposite.op.{1} (ArithCoh.Archimedean.ThetaFamily.originalGlobalDivisorOuterOpen C σ p)))
+'ArithCoh.Archimedean.ThetaFamily.originalGlobalDivisorOuterFixed' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+def ArithCoh.Archimedean.ThetaFamily.originalGlobalDivisorOuterFixed : {K : Type} →
+  [inst : Field.{0} K] →
+    [inst_1 : NumberField.{0} K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : RingHom.{0, 0} K Complex) →
+          (p : ArithCoh.Archimedean.ComplexRationalPoint C σ) →
+            ↑(CategoryTheory.Functor.obj.{0, 0, 0, 1}
+                (AlgebraicGeometry.Scheme.Modules.presheaf.{0}
+                  (CategoryTheory.Functor.obj.{0, 0, 1, 1}
+                    (AlgebraicGeometry.Scheme.Modules.pullback.{0}
+                      (ArithCoh.Archimedean.ThetaFamily.oneGraphFirst (ArithCoh.Archimedean.complexFibreMap C σ)))
+                    (AlgebraicGeometry.Scheme.IdealSheafData.toModules.{0} (AlgebraicGeometry.Scheme.Hom.ker.{0} ↑p))))
+                (Opposite.op.{1} (ArithCoh.Archimedean.ThetaFamily.originalGlobalDivisorOuterOpen C σ p))) :=
+fun {K} [Field.{0} K] [NumberField.{0} K] C σ p =>
+  (CategoryTheory.ConcreteCategory.hom.{0, 0, 1, 0}
+      (CategoryTheory.Functor.map.{0, 0, 0, 1}
+        (AlgebraicGeometry.Scheme.Modules.presheaf.{0}
+          (CategoryTheory.Functor.obj.{0, 0, 1, 1}
+            (AlgebraicGeometry.Scheme.Modules.pullback.{0}
+              (ArithCoh.Archimedean.ThetaFamily.oneGraphFirst (ArithCoh.Archimedean.complexFibreMap C σ)))
+            (AlgebraicGeometry.Scheme.IdealSheafData.toModules.{0} (AlgebraicGeometry.Scheme.Hom.ker.{0} ↑p))))
+        (Quiver.Hom.op.{0, 0}
+          (CategoryTheory.homOfLE.{0}
+            (ArithCoh.Archimedean.ThetaFamily.originalGlobalDivisorOuter_le_fixedImage✝ C σ p)))))
+    (ArithCoh.Archimedean.ThetaFamily.originalOuterComplementLocal✝
+      (ArithCoh.Archimedean.ThetaFamily.oneGraphFirst (ArithCoh.Archimedean.complexFibreMap C σ))
+      (AlgebraicGeometry.Scheme.Hom.ker.{0} ↑p))
+@ArithCoh.Archimedean.ThetaFamily.originalGlobalDivisorOuterFixed_inclusion : ∀ {K : Type} [inst : Field.{0} K]
+  [inst_1 : NumberField.{0} K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : RingHom.{0, 0} K Complex)
+  (p : ArithCoh.Archimedean.ComplexRationalPoint C σ),
+  Eq.{1}
+    ((CategoryTheory.ConcreteCategory.hom.{0, 0, 1, 0}
+        (AlgebraicGeometry.Scheme.Modules.Hom.app.{0}
+          (ArithCoh.Archimedean.ThetaFamily.originalPulledInclusion
+            (ArithCoh.Archimedean.ThetaFamily.oneGraphFirst (ArithCoh.Archimedean.complexFibreMap C σ))
+            (AlgebraicGeometry.Scheme.IdealSheafData.toModulesι.{0} (AlgebraicGeometry.Scheme.Hom.ker.{0} ↑p)))
+          (ArithCoh.Archimedean.ThetaFamily.originalGlobalDivisorOuterOpen C σ p)))
+      (ArithCoh.Archimedean.ThetaFamily.originalGlobalDivisorOuterFixed C σ p))
+    1
+'ArithCoh.Archimedean.ThetaFamily.originalGlobalDivisorOuterFixed_inclusion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.originalGlobalDivisorOuterFixed_isFrame : ∀ {K : Type} [inst : Field.{0} K]
+  [inst_1 : NumberField.{0} K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : RingHom.{0, 0} K Complex)
+  (p : ArithCoh.Archimedean.ComplexRationalPoint C σ),
+  AlgebraicGeometry.Scheme.Modules.IsFrameOn.{0}
+    (ArithCoh.Archimedean.ThetaFamily.originalGlobalDivisorOuterFixed C σ p)
+    (ArithCoh.Archimedean.ThetaFamily.originalGlobalDivisorOuterOpen C σ p)
+'ArithCoh.Archimedean.ThetaFamily.originalGlobalDivisorOuterFixed_isFrame' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.originalGlobalDivisorOuterFixed_restrict_inclusion : ∀ {K : Type} [inst : Field.{0} K]
+  [inst_1 : NumberField.{0} K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : RingHom.{0, 0} K Complex)
+  (p : ArithCoh.Archimedean.ComplexRationalPoint C σ)
+  (V :
+    AlgebraicGeometry.Scheme.Opens.{0}
+      (ArithCoh.Archimedean.ThetaFamily.oneGraphTotal (ArithCoh.Archimedean.complexFibreMap C σ)))
+  (hV : LE.le.{0} V (ArithCoh.Archimedean.ThetaFamily.originalGlobalDivisorOuterOpen C σ p)),
+  Eq.{1}
+    ((CategoryTheory.ConcreteCategory.hom.{0, 0, 1, 0}
+        (AlgebraicGeometry.Scheme.Modules.Hom.app.{0}
+          (ArithCoh.Archimedean.ThetaFamily.originalPulledInclusion
+            (ArithCoh.Archimedean.ThetaFamily.oneGraphFirst (ArithCoh.Archimedean.complexFibreMap C σ))
+            (AlgebraicGeometry.Scheme.IdealSheafData.toModulesι.{0} (AlgebraicGeometry.Scheme.Hom.ker.{0} ↑p)))
+          V))
+      ((CategoryTheory.ConcreteCategory.hom.{0, 0, 1, 0}
+          (CategoryTheory.Functor.map.{0, 0, 0, 1}
+            (AlgebraicGeometry.Scheme.Modules.presheaf.{0}
+              (CategoryTheory.Functor.obj.{0, 0, 1, 1}
+                (AlgebraicGeometry.Scheme.Modules.pullback.{0}
+                  (ArithCoh.Archimedean.ThetaFamily.oneGraphFirst (ArithCoh.Archimedean.complexFibreMap C σ)))
+                (AlgebraicGeometry.Scheme.IdealSheafData.toModules.{0} (AlgebraicGeometry.Scheme.Hom.ker.{0} ↑p))))
+            (Quiver.Hom.op.{0, 0} (CategoryTheory.homOfLE.{0} hV))))
+        (ArithCoh.Archimedean.ThetaFamily.originalGlobalDivisorOuterFixed C σ p)))
+    1
+'ArithCoh.Archimedean.ThetaFamily.originalGlobalDivisorOuterFixed_restrict_inclusion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.originalGlobalDivisorOuterMovingDual : {K : Type} →
+  [inst : Field.{0} K] →
+    [inst_1 : NumberField.{0} K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : RingHom.{0, 0} K Complex) →
+          (p : ArithCoh.Archimedean.ComplexRationalPoint C σ) →
+            ↑(CategoryTheory.Functor.obj.{0, 0, 0, 1}
+                (AlgebraicGeometry.Scheme.Modules.presheaf.{0}
+                  (AlgebraicGeometry.Scheme.Modules.dual.{0}
+                    (AlgebraicGeometry.Scheme.IdealSheafData.toModules.{0}
+                      (AlgebraicGeometry.Scheme.Hom.ker.{0}
+                        (ArithCoh.Archimedean.ThetaFamily.oneGraphSection
+                          (ArithCoh.Archimedean.complexFibreMap C σ))))))
+                (Opposite.op.{1} (ArithCoh.Archimedean.ThetaFamily.originalGlobalDivisorOuterOpen C σ p)))
+'ArithCoh.Archimedean.ThetaFamily.originalGlobalDivisorOuterMovingDual' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+def ArithCoh.Archimedean.ThetaFamily.originalGlobalDivisorOuterMovingDual : {K : Type} →
+  [inst : Field.{0} K] →
+    [inst_1 : NumberField.{0} K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : RingHom.{0, 0} K Complex) →
+          (p : ArithCoh.Archimedean.ComplexRationalPoint C σ) →
+            ↑(CategoryTheory.Functor.obj.{0, 0, 0, 1}
+                (AlgebraicGeometry.Scheme.Modules.presheaf.{0}
+                  (AlgebraicGeometry.Scheme.Modules.dual.{0}
+                    (AlgebraicGeometry.Scheme.IdealSheafData.toModules.{0}
+                      (AlgebraicGeometry.Scheme.Hom.ker.{0}
+                        (ArithCoh.Archimedean.ThetaFamily.oneGraphSection
+                          (ArithCoh.Archimedean.complexFibreMap C σ))))))
+                (Opposite.op.{1} (ArithCoh.Archimedean.ThetaFamily.originalGlobalDivisorOuterOpen C σ p))) :=
+fun {K} [Field.{0} K] [NumberField.{0} K] C σ p =>
+  ArithCoh.RelativeCanonical.originalModuleHomSection
+    (AlgebraicGeometry.Scheme.IdealSheafData.toModulesι.{0}
+      (AlgebraicGeometry.Scheme.Hom.ker.{0}
+        (ArithCoh.Archimedean.ThetaFamily.oneGraphSection (ArithCoh.Archimedean.complexFibreMap C σ))))
+    (ArithCoh.Archimedean.ThetaFamily.originalGlobalDivisorOuterOpen C σ p)
+@ArithCoh.Archimedean.ThetaFamily.originalGlobalDivisorOuterMovingDual_isFrame : ∀ {K : Type} [inst : Field.{0} K]
+  [inst_1 : NumberField.{0} K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : RingHom.{0, 0} K Complex)
+  (p : ArithCoh.Archimedean.ComplexRationalPoint C σ),
+  AlgebraicGeometry.Scheme.Modules.IsFrameOn.{0}
+    (ArithCoh.Archimedean.ThetaFamily.originalGlobalDivisorOuterMovingDual C σ p)
+    (ArithCoh.Archimedean.ThetaFamily.originalGlobalDivisorOuterOpen C σ p)
+'ArithCoh.Archimedean.ThetaFamily.originalGlobalDivisorOuterMovingDual_isFrame' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.originalGlobalDivisorOuterMovingDual_eval : ∀ {K : Type} [inst : Field.{0} K]
+  [inst_1 : NumberField.{0} K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : RingHom.{0, 0} K Complex)
+  (p : ArithCoh.Archimedean.ComplexRationalPoint C σ),
+  Eq.{1}
+    ((AlgebraicGeometry.Scheme.Modules.localHomEval.{0}
+        (ArithCoh.Archimedean.ThetaFamily.originalGlobalDivisorOuterMovingDual C σ p))
+      (ArithCoh.Archimedean.ThetaFamily.originalIdealComplementSection
+        (AlgebraicGeometry.Scheme.Hom.ker.{0}
+          (ArithCoh.Archimedean.ThetaFamily.oneGraphSection (ArithCoh.Archimedean.complexFibreMap C σ)))
+        (ArithCoh.Archimedean.ThetaFamily.originalGlobalDivisorOuterOpen C σ p) inf_le_left.{0}))
+    1
+'ArithCoh.Archimedean.ThetaFamily.originalGlobalDivisorOuterMovingDual_eval' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.originalGlobalDivisorOuterSection : {K : Type} →
+  [inst : Field.{0} K] →
+    [inst_1 : NumberField.{0} K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : RingHom.{0, 0} K Complex) →
+          (p : ArithCoh.Archimedean.ComplexRationalPoint C σ) →
+            ↑(CategoryTheory.Functor.obj.{0, 0, 0, 1}
+                (AlgebraicGeometry.Scheme.Modules.presheaf.{0}
+                  (ArithCoh.Archimedean.ThetaFamily.originalDivisorGlobalFamily C σ p))
+                (Opposite.op.{1} (ArithCoh.Archimedean.ThetaFamily.originalGlobalDivisorOuterOpen C σ p)))
+'ArithCoh.Archimedean.ThetaFamily.originalGlobalDivisorOuterSection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+def ArithCoh.Archimedean.ThetaFamily.originalGlobalDivisorOuterSection : {K : Type} →
+  [inst : Field.{0} K] →
+    [inst_1 : NumberField.{0} K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : RingHom.{0, 0} K Complex) →
+          (p : ArithCoh.Archimedean.ComplexRationalPoint C σ) →
+            ↑(CategoryTheory.Functor.obj.{0, 0, 0, 1}
+                (AlgebraicGeometry.Scheme.Modules.presheaf.{0}
+                  (ArithCoh.Archimedean.ThetaFamily.originalDivisorGlobalFamily C σ p))
+                (Opposite.op.{1} (ArithCoh.Archimedean.ThetaFamily.originalGlobalDivisorOuterOpen C σ p))) :=
+fun {K} [Field.{0} K] [NumberField.{0} K] C σ p =>
+  (ArithCoh.SerreLambda.sheafTensorSection
+      (AlgebraicGeometry.Scheme.Modules.dual.{0}
+        (AlgebraicGeometry.Scheme.IdealSheafData.toModules.{0}
+          (AlgebraicGeometry.Scheme.Hom.ker.{0}
+            (ArithCoh.Archimedean.ThetaFamily.oneGraphSection (ArithCoh.Archimedean.complexFibreMap C σ)))))
+      (CategoryTheory.Functor.obj.{0, 0, 1, 1}
+        (AlgebraicGeometry.Scheme.Modules.pullback.{0}
+          (ArithCoh.Archimedean.ThetaFamily.oneGraphFirst (ArithCoh.Archimedean.complexFibreMap C σ)))
+        (AlgebraicGeometry.Scheme.IdealSheafData.toModules.{0} (AlgebraicGeometry.Scheme.Hom.ker.{0} ↑p)))
+      (ArithCoh.Archimedean.ThetaFamily.originalGlobalDivisorOuterOpen C σ p))
+    (TensorProduct.tmul.{0, 0, 0}
+      (↑(CategoryTheory.Functor.obj.{0, 0, 0, 1}
+          (AlgebraicGeometry.PresheafedSpace.presheaf.{0, 1, 0}
+            (AlgebraicGeometry.SheafedSpace.toPresheafedSpace.{1, 0, 0}
+              (AlgebraicGeometry.LocallyRingedSpace.toSheafedSpace.{0}
+                (AlgebraicGeometry.Scheme.toLocallyRingedSpace.{0}
+                  (ArithCoh.Archimedean.ThetaFamily.oneGraphTotal (ArithCoh.Archimedean.complexFibreMap C σ))))))
+          (Opposite.op.{1} (ArithCoh.Archimedean.ThetaFamily.originalGlobalDivisorOuterOpen C σ p))))
+      (ArithCoh.Archimedean.ThetaFamily.originalGlobalDivisorOuterMovingDual C σ p)
+      (ArithCoh.Archimedean.ThetaFamily.originalGlobalDivisorOuterFixed C σ p))
+@ArithCoh.Archimedean.ThetaFamily.originalGlobalDivisorOuterSection_isFrame : ∀ {K : Type} [inst : Field.{0} K]
+  [inst_1 : NumberField.{0} K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : RingHom.{0, 0} K Complex)
+  (p : ArithCoh.Archimedean.ComplexRationalPoint C σ),
+  AlgebraicGeometry.SmoothOfRelativeDimension.{0} 1 (ArithCoh.Archimedean.genericFibreMap C) →
+    AlgebraicGeometry.Scheme.Modules.IsFrameOn.{0}
+      (ArithCoh.Archimedean.ThetaFamily.originalGlobalDivisorOuterSection C σ p)
+      (ArithCoh.Archimedean.ThetaFamily.originalGlobalDivisorOuterOpen C σ p)
+'ArithCoh.Archimedean.ThetaFamily.originalGlobalDivisorOuterSection_isFrame' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.originalGlobalDivisorOuterSection_restrict : ∀ {K : Type} [inst : Field.{0} K]
+  [inst_1 : NumberField.{0} K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : RingHom.{0, 0} K Complex)
+  (p : ArithCoh.Archimedean.ComplexRationalPoint C σ)
+  (V :
+    AlgebraicGeometry.Scheme.Opens.{0}
+      (ArithCoh.Archimedean.ThetaFamily.oneGraphTotal (ArithCoh.Archimedean.complexFibreMap C σ)))
+  (hV : LE.le.{0} V (ArithCoh.Archimedean.ThetaFamily.originalGlobalDivisorOuterOpen C σ p)),
+  Eq.{1}
+    ((CategoryTheory.ConcreteCategory.hom.{0, 0, 1, 0}
+        (CategoryTheory.Functor.map.{0, 0, 0, 1}
+          (AlgebraicGeometry.Scheme.Modules.presheaf.{0}
+            (ArithCoh.Archimedean.ThetaFamily.originalDivisorGlobalFamily C σ p))
+          (Quiver.Hom.op.{0, 0} (CategoryTheory.homOfLE.{0} hV))))
+      (ArithCoh.Archimedean.ThetaFamily.originalGlobalDivisorOuterSection C σ p))
+    ((ArithCoh.SerreLambda.sheafTensorSection
+        (AlgebraicGeometry.Scheme.Modules.dual.{0}
+          (AlgebraicGeometry.Scheme.IdealSheafData.toModules.{0}
+            (AlgebraicGeometry.Scheme.Hom.ker.{0}
+              (ArithCoh.Archimedean.ThetaFamily.oneGraphSection (ArithCoh.Archimedean.complexFibreMap C σ)))))
+        (CategoryTheory.Functor.obj.{0, 0, 1, 1}
+          (AlgebraicGeometry.Scheme.Modules.pullback.{0}
+            (ArithCoh.Archimedean.ThetaFamily.oneGraphFirst (ArithCoh.Archimedean.complexFibreMap C σ)))
+          (AlgebraicGeometry.Scheme.IdealSheafData.toModules.{0} (AlgebraicGeometry.Scheme.Hom.ker.{0} ↑p)))
+        V)
+      (TensorProduct.tmul.{0, 0, 0}
+        (↑(CategoryTheory.Functor.obj.{0, 0, 0, 1}
+            (AlgebraicGeometry.PresheafedSpace.presheaf.{0, 1, 0}
+              (AlgebraicGeometry.SheafedSpace.toPresheafedSpace.{1, 0, 0}
+                (AlgebraicGeometry.LocallyRingedSpace.toSheafedSpace.{0}
+                  (AlgebraicGeometry.Scheme.toLocallyRingedSpace.{0}
+                    (ArithCoh.Archimedean.ThetaFamily.oneGraphTotal (ArithCoh.Archimedean.complexFibreMap C σ))))))
+            (Opposite.op.{1} V)))
+        (ArithCoh.RelativeCanonical.originalModuleHomSection
+          (AlgebraicGeometry.Scheme.IdealSheafData.toModulesι.{0}
+            (AlgebraicGeometry.Scheme.Hom.ker.{0}
+              (ArithCoh.Archimedean.ThetaFamily.oneGraphSection (ArithCoh.Archimedean.complexFibreMap C σ))))
+          V)
+        ((CategoryTheory.ConcreteCategory.hom.{0, 0, 1, 0}
+            (CategoryTheory.Functor.map.{0, 0, 0, 1}
+              (AlgebraicGeometry.Scheme.Modules.presheaf.{0}
+                (CategoryTheory.Functor.obj.{0, 0, 1, 1}
+                  (AlgebraicGeometry.Scheme.Modules.pullback.{0}
+                    (ArithCoh.Archimedean.ThetaFamily.oneGraphFirst (ArithCoh.Archimedean.complexFibreMap C σ)))
+                  (AlgebraicGeometry.Scheme.IdealSheafData.toModules.{0} (AlgebraicGeometry.Scheme.Hom.ker.{0} ↑p))))
+              (Quiver.Hom.op.{0, 0} (CategoryTheory.homOfLE.{0} hV))))
+          (ArithCoh.Archimedean.ThetaFamily.originalGlobalDivisorOuterFixed C σ p))))
+'ArithCoh.Archimedean.ThetaFamily.originalGlobalDivisorOuterSection_restrict' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

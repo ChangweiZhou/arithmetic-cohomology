@@ -1,0 +1,47 @@
+{
+  "prior_environment": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/source-only-variants/graph-point-slice01/ordered-relative-rectangle-comparison01/compile-environment.json",
+  "prior_environment_sha256": "58c9f1ad36d02a538dc769453ea6409ccf9e1e122416a87973404b01e4c8bd83",
+  "source_import_only_adapters": [
+    {
+      "remote_source": "/workspace/scratch/cbb599bc73b9/relative-cech-readonly-inspection-20261020/RequestProject/PNSerreDuality/SystemComplex.lean",
+      "remote_sha256": "7d12ddc4e7786b674028b0e826e84249428a63859661ec3a1962b7514694473d",
+      "compatibility_source": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/source-only-variants/graph-point-slice01/ordered-relative-cech-comparison01/source/FaltingsRelativeCechComplexCompatibility.lean",
+      "compatibility_sha256": "89d2d21c79b619b4b82143cfca6825c8fea0c43b8c540ea85f053026dcea6a4b",
+      "changes": {
+        "RequestProject.PNCohomology.CechSystem": "RequestProject.PNCohomology.CechSystemCore"
+      },
+      "body_changes": false
+    },
+    {
+      "remote_source": "/workspace/scratch/cbb599bc73b9/relative-cech-readonly-inspection-20261020/RequestProject/PNSerreDuality/ConcentratedTerms.lean",
+      "remote_sha256": "2dc87024d15fbc42788865e5c12c3f8940f9140a1bb714b80a4735746c23ab46",
+      "compatibility_source": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/source-only-variants/graph-point-slice01/ordered-relative-cech-comparison01/source/FaltingsRelativeConcentratedTermsCompatibility.lean",
+      "compatibility_sha256": "15f697e0aa81bab9390ea6294772b29d6f6a0a2c89b6cda6bf5051cf07e82af9",
+      "changes": {
+        "RequestProject.PNSerreDuality.SystemComplex": "FaltingsRelativeCechComplexCompatibility"
+      },
+      "body_changes": false
+    }
+  ],
+  "remote_source_receipts": "/workspace/scratch/cbb599bc73b9/relative-cech-readonly-inspection-20261020/FETCHED_SOURCES.json",
+  "compiled": true,
+  "compile_receipts": [
+    {
+      "attempt": "compatibility01",
+      "source_sha256": "89d2d21c79b619b4b82143cfca6825c8fea0c43b8c540ea85f053026dcea6a4b",
+      "receipt_sha256": "f486d48c0bc50dad175a32adf3df973ee3a7ed4735aa5a1dd7631fcc996770d1",
+      "exit_code": 0,
+      "seconds": 2.577,
+      "artifact_sha256": "3e33d3837af794fa7327d143b2e6b55327d5cd10a49d214f7ce4d3f7c8e7ee6c"
+    },
+    {
+      "attempt": "compatibility02",
+      "source_sha256": "15f697e0aa81bab9390ea6294772b29d6f6a0a2c89b6cda6bf5051cf07e82af9",
+      "receipt_sha256": "66bf0900c91a7d7a714b48606508f9487bffeffa60d6e5eb7f835a22444b777f",
+      "exit_code": 0,
+      "seconds": 1.816,
+      "artifact_sha256": "1787071ed2df62b5c144fe78352b0252c589564e8e742e3601878c6d4f155660"
+    }
+  ],
+  "status": "Both import-only adapters compiled and artifact hashes checked; complete declaration audits recorded separately."
+}
