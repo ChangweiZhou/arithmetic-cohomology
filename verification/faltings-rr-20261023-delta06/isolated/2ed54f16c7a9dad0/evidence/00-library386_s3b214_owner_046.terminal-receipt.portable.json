@@ -1,0 +1,106 @@
+{
+  "order": 46,
+  "phase": "PRESERVED_EXISTING_FAMILY_CUT",
+  "status": "ACCEPTED_SOURCE",
+  "module": "RequestProject.RelativeCanonical.ChartAdjunction",
+  "action": "replace_existing_owner",
+  "source": "<temporary-check>/faltings-s3b214-batched-owner-cut03-uncompiled-20261023/source/RequestProject/RelativeCanonical/ChartAdjunction.lean",
+  "source_sha256": "2ed54f16c7a9dad0d48483ed6c769a6457171378023653522bcdc6a2ab15e4a9",
+  "source_root": "<temporary-check>/faltings-s3b214-batched-owner-cut03-uncompiled-20261023/source",
+  "environment": "<temporary-check>/faltings-s3b214-batched-owner-cut03-uncompiled-20261023/environment.json",
+  "environment_sha256": "5c4a03ba820aa26dbca2cb69b1821a5a8e52197743b9848386257e018e7f1830",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/RelativeCanonical/ChartAdjunction.olean",
+  "imports": [
+    {
+      "module": "RequestProject.RelativeCanonical.LCIAtlas",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/RelativeCanonical/LCIAtlas.olean",
+      "sha256": "18c07373a923ab146c548742074b2984fe2e595ebc1018fb2073873b6c539ec3",
+      "binding": "EARLIER_JOB_ACCEPTED_OUTPUT_HASH_REQUIRED",
+      "dependency_job_order": 24,
+      "required_successor_source_sha256": "2c474e244597ca6f1dbff459e502077accb500a946b705ca97b7cf6a13c8f6c8",
+      "predecessor_artifact_sha256": "73384843816babec13836cd1339863cc03cdd75fe5a8ed8ffb33e8e851399b72",
+      "do_not_use_predecessor_hash_as_rebuild_dependency": true
+    },
+    {
+      "module": "RequestProject.RelativeCanonical.ConormalChartFrameCore",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/RelativeCanonical/ConormalChartFrameCore.olean",
+      "sha256": "2533392bed454ec1e270f7a02dc7a7faf9446e13afbc80f7e4ec9fc0453d46f5",
+      "binding": "EXISTING_PINNED_UNCHANGED_ARTIFACT"
+    },
+    {
+      "module": "RequestProject.RelativeCanonical.DeterminantLocalFrame",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/RelativeCanonical/DeterminantLocalFrame.olean",
+      "sha256": "e8b8539c2ad88e5fbec3e153c810866abbeb706894c170f52d7ff2760b13cb2f",
+      "binding": "EXISTING_PINNED_UNCHANGED_ARTIFACT"
+    },
+    {
+      "module": "RequestProject.RelativeCanonical.SheafTensor",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/RelativeCanonical/SheafTensor.olean",
+      "sha256": "c7086a9e4dbcf31735a15a18b7e190ff624d35040e982f5f3950a5e19a17dffe",
+      "binding": "EXISTING_PINNED_UNCHANGED_ARTIFACT"
+    },
+    {
+      "module": "RequestProject.RelativeCanonical.PullbackUnit",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/RelativeCanonical/PullbackUnit.olean",
+      "sha256": "6fcf6d43d9ea153d943540e56bc63dd68e2258a677ce597bd7ba26c625267eef",
+      "binding": "EXISTING_PINNED_UNCHANGED_ARTIFACT"
+    }
+  ],
+  "direct_reverse_cut_predecessors": [
+    "RequestProject.RelativeCanonical.LCIAtlas"
+  ],
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualFaltingsRiemannRoch",
+  "reason": "One batched exact owner-compatibility cut for required original S3B173 through214. Shared handwritten declarations reuse their byte-identical accepted Core owners; all unique original declarations and unchanged original consumers retained.",
+  "original_source": {
+    "path": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/source/RequestProject/RelativeCanonical/ChartAdjunction.lean",
+    "sha256": "c38e0be1c36a86557f57d480ac10e8003a6d0ec6ff1d42825dd04c16d9acb8ca",
+    "bytes": 3125
+  },
+  "original_receipt": {
+    "path": "<temporary-check>/faltings-whole-rr-source-assembly01-20261022/kernel-validation/s3b136_chartadjunction/receipt.json",
+    "sha256": "bb960509ed1aa6e9457aaa18201e19b0d2ee733166f62981bd3996cb9e94e032",
+    "bytes": 3850
+  },
+  "compiled_type_representation_delta": false,
+  "execution_gate": "Preserve all78 existing families first. Bind null dependency hashes only from successful earlier jobs with exact required source hashes. Stop on failure or hash mismatch; do not compile through stale dependencies.",
+  "job_json": "<temporary-check>/faltings-s3b214-batched-owner-cut03-uncompiled-20261023/jobs/046_ChartAdjunction/JOB.json",
+  "job_sha256": "341d270702605d82384cce85fa861ae562060861cb1337122ec9fab3632ded02",
+  "command": [
+    "<system-tools>/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M5000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=1",
+    "-DstderrAsMessages=false",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/RelativeCanonical/ChartAdjunction.olean",
+    "RequestProject/RelativeCanonical/ChartAdjunction.lean"
+  ],
+  "started_utc": "2026-10-23T00:37:34.840194+00:00",
+  "exit_code": 0,
+  "elapsed_seconds": 2.587,
+  "finished_utc": "2026-10-23T00:37:37.427679+00:00",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/RelativeCanonical/ChartAdjunction.olean.private",
+      "sha256": "f05a45d7e6c784e50c86c186d9afbe3b10cd926e11ec58eac617976932a1f607",
+      "bytes": 187536
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/RelativeCanonical/ChartAdjunction.olean.server",
+      "sha256": "a08b65013b61a786a78d2da3ba4e367fb3d763ce878083758a3d16ff6ce27e83",
+      "bytes": 4624
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/RelativeCanonical/ChartAdjunction.olean",
+      "sha256": "8f95e3e6477febbee1e572efeb59378715059e72753a20227f42b83cf1346eb1",
+      "bytes": 141096
+    }
+  ]
+}

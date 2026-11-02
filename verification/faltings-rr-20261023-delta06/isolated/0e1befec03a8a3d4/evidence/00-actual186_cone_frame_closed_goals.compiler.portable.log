@@ -1,0 +1,18 @@
+FaltingsRRActualConeFrameCohomology.lean:40:0: warning: automatically included section variable(s) unused in theorem `ArithCoh.Faltings.RiemannRochConstruction.originalConeFrameScalar_adapted`:
+  [FiniteDimensional ℂ P1]
+  [FiniteDimensional ℂ Q1]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional ℂ P1] [FiniteDimensional ℂ Q1] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+FaltingsRRActualConeFrameCohomology.lean:77:4: warning: 'all_goals
+  apply Units.ext
+  exact originalConeFrameScalar_adapted f hf bH bH' bJ bJ' bA bB bA' bB' coneSection' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+FaltingsRRActualConeFrameCohomology.lean:78:6: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+FaltingsRRActualConeFrameCohomology.lean:79:6: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`

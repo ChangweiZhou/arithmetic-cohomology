@@ -1,0 +1,3 @@
+import FaltingsRRActualHaarChiIsoTransport
+#print axioms ArithCoh.Faltings.RiemannRochConstruction.originalPointNormHaarChi_arithmeticIso
+#print ArithCoh.Faltings.RiemannRochConstruction.originalPointNormHaarChi_arithmeticIso

@@ -1,0 +1,81 @@
+{
+  "order": 5,
+  "status": "ACCEPTED_SOURCE",
+  "module": "RequestProject.SerreLambda.ExtAffineChartRestriction",
+  "action": "rebuild_same_accepted_source",
+  "source": "<temporary-check>/faltings-s3b173-affine-sections-owner02-uncompiled-20261023/source/RequestProject/SerreLambda/ExtAffineChartRestriction.lean",
+  "source_sha256": "0b83c4a2931df4c584297eedc3e969491021387b0fcd2c6ebb9a2a708ea2da57",
+  "source_root": "<temporary-check>/faltings-s3b173-affine-sections-owner02-uncompiled-20261023/source",
+  "environment": "<temporary-check>/faltings-s3b173-affine-sections-owner02-uncompiled-20261023/environment.json",
+  "environment_sha256": "4db6c35b5c44e62404415bad09859388d90155735ec92ecb3c51ad78e0512dec",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/ExtAffineChartRestriction.olean",
+  "imports": [
+    {
+      "module": "RequestProject.SerreLambda.ExtAffineSectionCoordinates",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/ExtAffineSectionCoordinates.olean",
+      "sha256": "af742c1a0720efc9aa9925e4dc8d1e8d22a0c2c40582ad7a03b49e7da06789e7",
+      "binding": "EARLIER_JOB_ACCEPTED_OUTPUT_HASH_REQUIRED",
+      "dependency_job_order": 4,
+      "required_successor_source_sha256": "c99bcbbec2ca016938e183adf6d27984a8759cac5bba193c41c35000afbe8efd",
+      "predecessor_artifact_sha256": "af742c1a0720efc9aa9925e4dc8d1e8d22a0c2c40582ad7a03b49e7da06789e7",
+      "do_not_use_predecessor_hash_as_rebuild_dependency": true
+    }
+  ],
+  "direct_reverse_cut_predecessors": [
+    "RequestProject.SerreLambda.ExtAffineSectionCoordinates"
+  ],
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualFaltingsRiemannRoch",
+  "reason": "Minimal exact duplicate-owner compatibility cut required only for unchanged S3B173 integration. No new proof or assumption.",
+  "original_source": {
+    "path": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/source/RequestProject/SerreLambda/ExtAffineChartRestriction.lean",
+    "sha256": "0b83c4a2931df4c584297eedc3e969491021387b0fcd2c6ebb9a2a708ea2da57",
+    "bytes": 5868
+  },
+  "original_receipt": {
+    "path": "<temporary-check>/faltings-whole-rr-source-assembly01-20261022/kernel-validation/s3b131_extaffinechartrestriction/receipt.json",
+    "sha256": "e16de8152833358ac8250623cd10a174358441467d9e93356fc9c34393878bc1",
+    "bytes": 3030
+  },
+  "prior_acceptance_preserved": true,
+  "execution_gate": "Central validator only; first preserve all 26 old families, then bind null dependency hashes from earlier successful new receipts and execute serially. Never treat old predecessor hashes as current accepted replacement dependencies.",
+  "job_json": "<temporary-check>/faltings-s3b173-affine-sections-owner02-uncompiled-20261023/jobs/05_ExtAffineChartRestriction/JOB.json",
+  "job_sha256": "38fb20ce7634229afdf6f57c23daa23ebc22d7621cdbe4d866b7064deb0c6806",
+  "command": [
+    "<system-tools>/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M6000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=1",
+    "-DstderrAsMessages=false",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/ExtAffineChartRestriction.olean",
+    "RequestProject/SerreLambda/ExtAffineChartRestriction.lean"
+  ],
+  "started_utc": "2026-10-23T00:07:40.131768+00:00",
+  "exit_code": 0,
+  "elapsed_seconds": 7.184,
+  "finished_utc": "2026-10-23T00:07:47.315550+00:00",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/ExtAffineChartRestriction.olean.private",
+      "sha256": "a88d54a810fdac544ab34db8c5f2f995c64e6cdf2c2a9bdb253e529bf1eb3929",
+      "bytes": 52480
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/ExtAffineChartRestriction.olean.server",
+      "sha256": "b14a02faebfbbd8afd9100de7930eaf493f53f01e09b43e9766769bed11196c8",
+      "bytes": 6224
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/ExtAffineChartRestriction.olean",
+      "sha256": "cb6566a6a84563ae6bdcb53e1c4fbbc6142d8a1314f18855924831695589d59d",
+      "bytes": 152240
+    }
+  ]
+}

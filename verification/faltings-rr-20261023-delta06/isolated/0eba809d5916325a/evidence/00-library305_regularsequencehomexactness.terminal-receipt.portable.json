@@ -1,0 +1,57 @@
+{
+  "module": "RequestProject.SerreLambda.RegularSequenceHomExactness",
+  "source": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/source/RequestProject/SerreLambda/RegularSequenceHomExactness.lean",
+  "source_sha256": "0eba809d5916325a12c7abff529d6277d500dae566325c2edd2eb9d1c2cdea1f",
+  "source_root": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/source",
+  "environment": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/environment.json",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/RegularSequenceHomExactness.olean",
+  "imports": [
+    {
+      "module": "RequestProject.SerreLambda.RegularSequenceTopHom",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/RegularSequenceTopHom.olean",
+      "sha256": "a1ed3cfaba3ef2c5ce20a02410873759c2641b6351372ef2a75f24167551ca1b"
+    }
+  ],
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualFaltingsRiemannRoch",
+  "reason": "Verbatim original all-codimension suffix continuation plus original prerequisites and import-only ExtConormalComparison; existing prefix artifacts unchanged. No mathematical body or hypothesis change.",
+  "command": [
+    "<system-tools>/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M6000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=1",
+    "-DstderrAsMessages=false",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/RegularSequenceHomExactness.olean",
+    "RequestProject/SerreLambda/RegularSequenceHomExactness.lean"
+  ],
+  "status": "ACCEPTED_SOURCE",
+  "started_utc": "2026-10-22T23:03:10.592809+00:00",
+  "environment_sha256": "e6ff1b8dafd6a50ad3d5e730f853f2a9055bb183aeafa5f8d4b2951a44435b54",
+  "exit_code": 0,
+  "elapsed_seconds": 3.079,
+  "finished_utc": "2026-10-22T23:03:13.671479+00:00",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/RegularSequenceHomExactness.olean.private",
+      "sha256": "f4e0b36e3ea0426bdd4de68e9f45a28b7e1ce94048e0f0c42694f16002b72be5",
+      "bytes": 714488
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/RegularSequenceHomExactness.olean.server",
+      "sha256": "2833bea7e63247464b41adaca6d5fe63f10b465a69084e2353fa371436262933",
+      "bytes": 4120
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/RegularSequenceHomExactness.olean",
+      "sha256": "d38ff8e7b58a301f19b728a1aeb2086200a7271246c0f13a9a24554a533120f0",
+      "bytes": 77040
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "module": "FaltingsRRActualConeFrameCohomology",
+  "source": "<temporary-check>/faltings-cone-frame-cohomology-closed-goals02-20261022/source/FaltingsRRActualConeFrameCohomology.lean",
+  "source_sha256": "0e1befec03a8a3d4c3077d40ef012739d83351687540c13f6fd1ca4817f628a5",
+  "source_root": "<temporary-check>/faltings-cone-frame-cohomology-closed-goals02-20261022/source",
+  "environment": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/environment.json",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRActualConeFrameCohomology.olean",
+  "imports": [
+    {
+      "module": "FaltingsRRActualConeFrames",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRActualConeFrames.olean",
+      "sha256": "92d3c4bd99ed4fe9c0b275637248710ed6568b65372e1ab6d34c2f2765f7e870"
+    }
+  ],
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualFaltingsRiemannRoch",
+  "reason": "Remove unreachable post-congr1 tactics after exact first equation already closes; guard fallback Units.ext on any remaining goals for same definitional transport equation. No statement/maps/scalars changed.",
+  "command": [
+    "<system-tools>/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M6000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=1",
+    "-DstderrAsMessages=false",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRActualConeFrameCohomology.olean",
+    "FaltingsRRActualConeFrameCohomology.lean"
+  ],
+  "status": "ACCEPTED_SOURCE",
+  "started_utc": "2026-10-22T20:01:53.524758+00:00",
+  "environment_sha256": "e6ff1b8dafd6a50ad3d5e730f853f2a9055bb183aeafa5f8d4b2951a44435b54",
+  "exit_code": 0,
+  "elapsed_seconds": 7.586,
+  "finished_utc": "2026-10-22T20:02:01.110911+00:00",
+  "log_sha256": "bb8a6396dac097179eac4d6610e2033b84e1210050bc0d7a5c5f2d4c142618aa",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRActualConeFrameCohomology.olean",
+      "sha256": "50b53213f53bb46d674b36f49a04918d13e093e0bb537d62552eff2231ff97ca",
+      "bytes": 463904
+    }
+  ]
+}

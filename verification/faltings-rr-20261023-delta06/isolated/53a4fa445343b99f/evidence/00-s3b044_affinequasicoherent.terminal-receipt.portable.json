@@ -1,0 +1,73 @@
+{
+  "module": "RequestProject.ProjectiveFiniteness.AffineQuasicoherent",
+  "source": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/source/RequestProject/ProjectiveFiniteness/AffineQuasicoherent.lean",
+  "source_sha256": "53a4fa445343b99f604decb75afa95bb474a7a24b8d26b1b77e30f533497e590",
+  "source_root": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/source",
+  "environment": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/environment.json",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/ProjectiveFiniteness/AffineQuasicoherent.olean",
+  "imports": [
+    {
+      "module": "RequestProject.TwistGeneration.AffineDenominators",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/TwistGeneration/AffineDenominators.olean",
+      "sha256": "6d1b532983fb564b00c5f4ebfae7e10c6e78edc7b1ee09089d70ab56ced50bb9"
+    },
+    {
+      "module": "RequestProject.PNCohomology.AffineAcyclic",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNCohomology/AffineAcyclic.olean",
+      "sha256": "b24c3a21e3cbb17c4de152363e6ecbf2776b93951f56e1055c874457834b861c"
+    },
+    {
+      "module": "RequestProject.SheafCohomology.P1SheafCohomology",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SheafCohomology/P1SheafCohomology.olean",
+      "sha256": "f197915fa75c516710da636ff73c50f7c212a0289ae9d2b9e5dfcbcbb0977d22"
+    },
+    {
+      "module": "RequestProject.ProjectiveFiniteness.AffineQuasicoherentLocalization",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/ProjectiveFiniteness/AffineQuasicoherentLocalization.olean",
+      "sha256": "e2a1b11b11d1bedf901a0b222ffecb2bfc4243ce3775eac2ec0f0f61466b4743"
+    }
+  ],
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualFaltingsRiemannRoch",
+  "reason": "Pinned unchanged required S3B arithmetic Euler-rank dependency for actual whole-infinity increment. No alternative duality/trace proof.",
+  "queue_manifest": "<temporary-check>/faltings-s3b-twoterm-dependency-cut01-20261022/S3B_TWO_TERM_DEPENDENCY_CUT.json",
+  "queue_manifest_sha256": "17942564a80fea463a4c61a2dd81da183c16098aba811c0f0378ece344833a24",
+  "command": [
+    "<system-tools>/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M6000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=1",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/ProjectiveFiniteness/AffineQuasicoherent.olean",
+    "RequestProject/ProjectiveFiniteness/AffineQuasicoherent.lean"
+  ],
+  "status": "ACCEPTED_SOURCE",
+  "started_utc": "2026-10-22T18:44:43.783066+00:00",
+  "environment_sha256": "e6ff1b8dafd6a50ad3d5e730f853f2a9055bb183aeafa5f8d4b2951a44435b54",
+  "exit_code": 0,
+  "elapsed_seconds": 4.042,
+  "finished_utc": "2026-10-22T18:44:47.825558+00:00",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/ProjectiveFiniteness/AffineQuasicoherent.olean.private",
+      "sha256": "dd518c5f6ce10b0d32ec55758ed5069bb0222580dd630f45440e1277b4382007",
+      "bytes": 21848
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/ProjectiveFiniteness/AffineQuasicoherent.olean.server",
+      "sha256": "4db252a44cdd49fa56e18b76e6a22da27518de919317df58117f341ab24240df",
+      "bytes": 3344
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/ProjectiveFiniteness/AffineQuasicoherent.olean",
+      "sha256": "6e33b3b1becbe6ba91997b7b45b36c7676a9ff933cd4a8774973011021b4a43c",
+      "bytes": 98704
+    }
+  ]
+}

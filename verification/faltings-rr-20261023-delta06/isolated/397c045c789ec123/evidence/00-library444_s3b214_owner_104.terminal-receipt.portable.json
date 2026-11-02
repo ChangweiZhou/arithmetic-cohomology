@@ -1,0 +1,90 @@
+{
+  "order": 104,
+  "phase": "ORIGINAL_PENDING_S3B214_CONTINUATION",
+  "status": "ACCEPTED_SOURCE",
+  "module": "RequestProject.SerreLambda.S3BOffImageVanishing",
+  "action": "compile_unchanged_pending_original",
+  "source": "<temporary-check>/faltings-s3b214-batched-owner-cut03-uncompiled-20261023/source/RequestProject/SerreLambda/S3BOffImageVanishing.lean",
+  "source_sha256": "397c045c789ec1235a5cbd9b2e4c3edf6fdd3bf117d1ea0fe78081096492c11d",
+  "source_root": "<temporary-check>/faltings-s3b214-batched-owner-cut03-uncompiled-20261023/source",
+  "environment": "<temporary-check>/faltings-s3b214-batched-owner-cut03-uncompiled-20261023/environment.json",
+  "environment_sha256": "5c4a03ba820aa26dbca2cb69b1821a5a8e52197743b9848386257e018e7f1830",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/S3BOffImageVanishing.olean",
+  "imports": [
+    {
+      "module": "RequestProject.PNSerreDuality.S3BAffineDualRow",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNSerreDuality/S3BAffineDualRow.olean",
+      "sha256": "29a5a6c908d0e737735ad53900c4c0e0258bae59c101281de1be48076417b88e",
+      "binding": "EARLIER_JOB_ACCEPTED_OUTPUT_HASH_REQUIRED",
+      "dependency_job_order": 34,
+      "required_successor_source_sha256": "f537191e16a25376efb96490049392555f041efe8c1c0fcaeb49bbefebf65aca",
+      "predecessor_artifact_sha256": "29a5a6c908d0e737735ad53900c4c0e0258bae59c101281de1be48076417b88e",
+      "do_not_use_predecessor_hash_as_rebuild_dependency": true
+    },
+    {
+      "module": "RequestProject.ClosedImmersion.PushforwardSections",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/ClosedImmersion/PushforwardSections.olean",
+      "sha256": "5725674d1ca06e4aec94f22b921c26e7d431270f783a2d486271cda8d59f32e3",
+      "binding": "EXISTING_PINNED_UNCHANGED_ARTIFACT"
+    },
+    {
+      "module": "Mathlib.Topology.Sheaves.SheafCondition.UniqueGluing",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/Mathlib/Topology/Sheaves/SheafCondition/UniqueGluing.olean",
+      "sha256": "f5c0e1e8b838689e6b2df9fb5b38ce3194e051896015a18606a9ee6f7ea95d23",
+      "binding": "EXISTING_PINNED_UNCHANGED_ARTIFACT"
+    }
+  ],
+  "direct_reverse_cut_predecessors": [
+    "RequestProject.PNSerreDuality.S3BAffineDualRow"
+  ],
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualFaltingsRiemannRoch",
+  "reason": "One batched exact owner-compatibility cut for required original S3B173 through214. Shared handwritten declarations reuse their byte-identical accepted Core owners; all unique original declarations and unchanged original consumers retained.",
+  "original_source": {
+    "path": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/source/RequestProject/SerreLambda/S3BOffImageVanishing.lean",
+    "sha256": "397c045c789ec1235a5cbd9b2e4c3edf6fdd3bf117d1ea0fe78081096492c11d",
+    "bytes": 2046
+  },
+  "original_receipt": null,
+  "compiled_type_representation_delta": false,
+  "execution_gate": "Preserve all78 existing families first. Bind null dependency hashes only from successful earlier jobs with exact required source hashes. Stop on failure or hash mismatch; do not compile through stale dependencies.",
+  "job_json": "<temporary-check>/faltings-s3b214-batched-owner-cut03-uncompiled-20261023/jobs/104_S3BOffImageVanishing/JOB.json",
+  "job_sha256": "e69337af15873139d40a7a7489a64c343f7ec88e3e9735f9a5ca8478e4e6cb4c",
+  "command": [
+    "<system-tools>/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M5000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=1",
+    "-DstderrAsMessages=false",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/S3BOffImageVanishing.olean",
+    "RequestProject/SerreLambda/S3BOffImageVanishing.lean"
+  ],
+  "started_utc": "2026-10-23T00:59:48.323369+00:00",
+  "exit_code": 0,
+  "elapsed_seconds": 4.003,
+  "finished_utc": "2026-10-23T00:59:52.326337+00:00",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/S3BOffImageVanishing.olean.private",
+      "sha256": "913adab202467ee0d89da49e7c3df9876cdebc49a6921ebe757035c9a6433aee",
+      "bytes": 74072
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/S3BOffImageVanishing.olean.server",
+      "sha256": "039918562adafda3a389cc777622887fc2a485bf44c7aed4d0c5f849f9e2a777",
+      "bytes": 3224
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/S3BOffImageVanishing.olean",
+      "sha256": "a0d944a68d3b6cabf79e4b479df85752a0ca9e3b3338de16ca09f850f98cbad1",
+      "bytes": 100992
+    }
+  ]
+}

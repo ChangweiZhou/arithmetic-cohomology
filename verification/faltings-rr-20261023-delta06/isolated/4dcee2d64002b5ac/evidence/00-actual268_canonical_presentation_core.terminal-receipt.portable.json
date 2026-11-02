@@ -1,0 +1,66 @@
+{
+  "status": "ACCEPTED_SOURCE",
+  "module": "FaltingsRRActualCanonicalPresentationCore",
+  "source": "<temporary-check>/faltings-horizontal-canonical-object-cut02-20261023/source/FaltingsRRActualCanonicalPresentationCore.lean",
+  "source_sha256": "4dcee2d64002b5ac5c6043d3482c347e466aaabf7ce4b0e683bfb23fd2702c76",
+  "source_root": "<temporary-check>/faltings-horizontal-canonical-object-cut02-20261023/source",
+  "environment": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/environment.json",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRActualCanonicalPresentationCore.olean",
+  "imports": [
+    {
+      "module": "FaltingsRRActualFiniteSignedPointGreenNorm",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRActualFiniteSignedPointGreenNorm.olean",
+      "sha256": "167719c1d7ccf290b832a4d6fb8113666e878b3a0b86cf64f42911b0bf75de77"
+    },
+    {
+      "module": "RequestProject.Archimedean.PrincipalAdjunctionKappa",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/Archimedean/PrincipalAdjunctionKappa.olean",
+      "sha256": "e68e69cdc49cc45f6fffce92f2b8486bcb62c76fed76c179ad7ff0cd07973995"
+    },
+    {
+      "module": "RequestProject.RelativeCanonical.GeometricComplexPointSection",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/RelativeCanonical/GeometricComplexPointSection.olean",
+      "sha256": "563b2b13b4af7da80b39bce0d07082babca7d6feeb61bb379a2ead1cda2b37e8"
+    },
+    {
+      "module": "RequestProject.Faltings.Calculus.OriginalGreenCanonicalResidueLogCore",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/Faltings/Calculus/OriginalGreenCanonicalResidueLogCore.olean",
+      "sha256": "9f8c3b6e573de5d420813bb05455cabee5e03742b6a4dbdcdb14ea00653191ae"
+    }
+  ],
+  "reason": "No new mathematical data or hypothesis. The originalGreenCanonicalResidueLog and actualRRCanonicalDivisorPresentationAt definitions move verbatim to small public owners after the explicit projection correction. Global imports only the genuine object definition. Original covariance and canonical differential cancellation continuations import the exact new owners and omit duplicates. Existing Green, local adjunction and jet producers are not reproved. Exact261 namespace repair: open existing ComplexFibreNormalizedNestedAdjunction, already transitively imported by PrincipalAdjunctionKappa; nestedKaehlerModule is its existing public abbreviation. No imports or mathematical terms changed.",
+  "depends_on_new_source": [
+    "RequestProject.Faltings.Calculus.OriginalGreenCanonicalResidueLogCore"
+  ],
+  "predecessor": "<temporary-check>/faltings-horizontal-canonical-object-cut01-20261023/source/FaltingsRRActualCanonicalPresentationCore.lean",
+  "predecessor_sha256": "9496b87a233d45e6d42cbab674b0b1130685397b65ea577b9d073e79e684b8dc",
+  "command": [
+    "<system-tools>/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M5000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=8",
+    "-DstderrAsMessages=false",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRActualCanonicalPresentationCore.olean",
+    "FaltingsRRActualCanonicalPresentationCore.lean"
+  ],
+  "started_utc": "2026-10-23T01:59:22.572598+00:00",
+  "environment_sha256": "e6ff1b8dafd6a50ad3d5e730f853f2a9055bb183aeafa5f8d4b2951a44435b54",
+  "exit_code": 0,
+  "elapsed_seconds": 33.19,
+  "finished_utc": "2026-10-23T01:59:55.762682+00:00",
+  "log_sha256": "bf507cbf64e0fc25d8296764c69aeb4e57be33e62dc486b0974b1382bc532afa",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRActualCanonicalPresentationCore.olean",
+      "sha256": "82b81f1810dfcf94a14416f628576125388f7b8387852cb92c5a47065bad24d2",
+      "bytes": 248880
+    }
+  ]
+}

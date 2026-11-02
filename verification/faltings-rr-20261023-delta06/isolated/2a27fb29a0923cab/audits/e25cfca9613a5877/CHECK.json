@@ -1,0 +1,120 @@
+{
+  "schema": "faltings-exact-compiled-original-and-comment-successor-v2",
+  "module": "FaltingsRRActualCompatibleScalarExtensionAudit",
+  "source_role": "audit",
+  "primary_source_path": "verification/faltings-rr-20261023-delta06/isolated/2a27fb29a0923cab/audits/e25cfca9613a5877/FaltingsRRActualCompatibleScalarExtensionAudit.lean",
+  "primary_source_sha256": "e25cfca9613a58779247e9c9afd04e7980ebb31139dfbdf255475d596db64102",
+  "compiled_original_source_sha256": "e25cfca9613a58779247e9c9afd04e7980ebb31139dfbdf255475d596db64102",
+  "source_bytes": 410,
+  "compiled_original_source_bytes": 410,
+  "source_bytes_unchanged": true,
+  "published_source_was_itself_compiled": true,
+  "published_source_compilation_status": "EXACT_COMPILED_SOURCE_BYTES_UNCHANGED",
+  "acceptance_scope": "separate_named_audit_of_exact_imported_primary_artifact",
+  "work_kind": "separate_named_axiom_audit",
+  "compiled_original_baseline_source_exactly_identical": false,
+  "scope_reason": "Named transitive axiom and full theorem type audit of accepted original scalar-extension/cohomology consumer; verify no compatibility/isometry/trace assumptions.",
+  "source_token_scan": "No active sorry, admit, sorryAx or custom axiom declaration outside comments/literals. Every included accepted log is free of sorryAx, compiler errors and error-recovery markers.",
+  "validation_scope": "Complete exact original file compiled individually with Lean 4.28.0 in its recorded import graph. This packet is a set of versioned checked snapshots, not a single jointly rebuilt library or final RR theorem.",
+  "checks": [
+    {
+      "evidence_role": "terminal_whole_file_execution",
+      "receipt_role": "audit",
+      "receipt_id": "actual139_compatible_scalar_named_audit",
+      "receipt_status": "ACCEPTED_SOURCE",
+      "exit_code": 0,
+      "started_utc": "2026-10-22T18:21:20.121410+00:00",
+      "finished_utc": "2026-10-22T18:21:25.143619+00:00",
+      "elapsed_seconds": 5.022,
+      "verified_source_path": "verification/faltings-rr-20261023-delta06/isolated/2a27fb29a0923cab/audits/e25cfca9613a5877/FaltingsRRActualCompatibleScalarExtensionAudit.lean",
+      "verified_source_sha256": "e25cfca9613a58779247e9c9afd04e7980ebb31139dfbdf255475d596db64102",
+      "verified_source_path_relation": "Published path is the exact compiled source.",
+      "published_source_sha256": "e25cfca9613a58779247e9c9afd04e7980ebb31139dfbdf255475d596db64102",
+      "compiled_original_matches_receipt": true,
+      "published_bytes_match_receipt": true,
+      "receipt_path": "verification/faltings-rr-20261023-delta06/isolated/2a27fb29a0923cab/audits/e25cfca9613a5877/evidence/00-actual139_compatible_scalar_named_audit.terminal-receipt.portable.json",
+      "raw_receipt_sha256": "40c4a8002dfebbf6082ce125016dbe8bc9e58b4ac48b45d5993b57f8e55dc408",
+      "portable_receipt_sha256": "4cbe4d303423873610dd46fb7ee92cbccf1eaab12d5ac4d3179fe2774a3b78e2",
+      "compiler_log_path": "verification/faltings-rr-20261023-delta06/isolated/2a27fb29a0923cab/audits/e25cfca9613a5877/evidence/00-actual139_compatible_scalar_named_audit.compiler.portable.log",
+      "raw_compiler_log_sha256": "d7f118a76f20aaed29f6447943ad02ebd032ba9c98080f729207e65661ae81ff",
+      "portable_compiler_log_sha256": "d7f118a76f20aaed29f6447943ad02ebd032ba9c98080f729207e65661ae81ff",
+      "portability_transform": "Only internal path prefixes are replaced by descriptive source/workspace identifiers in public evidence. Raw evidence is retained locally with the original hashes.",
+      "recorded_outputs_not_uploaded": [
+        {
+          "sha256": "09e48e4e50fc413c5a60e11d091231128dfd625683493e6acb9ac5316527590a",
+          "bytes": 39160
+        }
+      ],
+      "recorded_import_bindings": [
+        {
+          "module": "FaltingsRRActualCompatibleScalarExtension",
+          "artifact_sha256": "fcab284736dca97fb9d86bfaecd0a4f36416c7dc0f4021a2fe15b7aaac8ccbf2",
+          "source_sha256": null,
+          "receipt_id": null,
+          "binding": null
+        }
+      ],
+      "named_axiom_results": [
+        {
+          "declaration": "ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.originalCompatibleInsertion_cohomology",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "exact_output": "'ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.originalCompatibleInsertion_cohomology' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+        },
+        {
+          "declaration": "ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.originalCompatibleInsertion_exterior",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "exact_output": "'ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.originalCompatibleInsertion_exterior' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+        }
+      ],
+      "receipt_plan_rule": "Any PREPARED_NOT_RUN, pending dependency, source-only or execution-gate fields copied from job plans inside this actual terminal receipt are historical input metadata. Only this receipt terminal status, exit code, exact source/log hashes and completed output records establish acceptance."
+    }
+  ],
+  "named_audit_path": "verification/faltings-rr-20261023-delta06/isolated/2a27fb29a0923cab/audits/e25cfca9613a5877/NAMED_AXIOM_AUDIT.json",
+  "named_audit_sha256": "b0407dc1d66a707db28dfb29609bbae93438c1c7977dc91299fe174df902e998",
+  "named_audit_scope": "Only the printed named declarations are audited. Whole-file exit zero and a no-placeholder source scan are not a blanket named/transitive axiom audit. Absence is disclosed, not converted into an audit claim.",
+  "separate_audit_relation": {
+    "primary_source_sha256": "2a27fb29a0923cab8f70d3e19995c1f33e78dc71a653a4b23f1fd2b97013f035",
+    "primary_module": "FaltingsRRActualCompatibleScalarExtension",
+    "imported_primary_artifact_sha256": "fcab284736dca97fb9d86bfaecd0a4f36416c7dc0f4021a2fe15b7aaac8ccbf2"
+  },
+  "separate_named_audit_sources": [],
+  "comment_only_cleanup": {
+    "source_path": "verification/faltings-rr-20261023-delta06/isolated/2a27fb29a0923cab/audits/e25cfca9613a5877/FaltingsRRActualCompatibleScalarExtensionAudit.lean",
+    "compiled_original_source_sha256": "e25cfca9613a58779247e9c9afd04e7980ebb31139dfbdf255475d596db64102",
+    "published_source_sha256": "e25cfca9613a58779247e9c9afd04e7980ebb31139dfbdf255475d596db64102",
+    "comment_status_cleanup_applied": false,
+    "published_source_was_itself_compiled": true,
+    "compiled_original_preserved_locally": true,
+    "exact_original_reconstructible_by_reversing_diff": false,
+    "comment_only_diff_path": null,
+    "comment_only_diff_sha256": null,
+    "obsolete_status_passages_removed": 0,
+    "proof_tokens_changed": false,
+    "mathematical_scope_comments_preserved": true,
+    "lexical_lean_token_equivalence": {
+      "verified": true,
+      "noncomment_segments_byte_identical": true,
+      "literal_tokens_byte_identical": true,
+      "compiled_original_code_stream_sha256": "e25cfca9613a58779247e9c9afd04e7980ebb31139dfbdf255475d596db64102",
+      "published_code_stream_sha256": "e25cfca9613a58779247e9c9afd04e7980ebb31139dfbdf255475d596db64102",
+      "method": "Reused Lean-aware nested block/line comment scanner with strings, raw strings, character literals and quoted identifiers protected. Full non-comment segments and comment-replaced code byte stream are identical. Lexical evidence only, not a compiler run."
+    },
+    "comment_changes": []
+  },
+  "no_new_compiler_run_performed": true,
+  "not_claimed": [
+    "whole final RR theorem",
+    "complete horizontal geometric increment",
+    "complete vertical geometric increment",
+    "one joint build of all historical snapshots",
+    "every checked dependency is new mathematics"
+  ]
+}

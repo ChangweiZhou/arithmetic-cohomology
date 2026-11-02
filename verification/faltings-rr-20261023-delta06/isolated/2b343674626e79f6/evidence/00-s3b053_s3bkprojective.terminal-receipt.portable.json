@@ -1,0 +1,73 @@
+{
+  "module": "RequestProject.PNSerreDuality.S3BKProjective",
+  "source": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/source/RequestProject/PNSerreDuality/S3BKProjective.lean",
+  "source_sha256": "2b343674626e79f697fe853403b2fcf95fe512d8b9567c477db28fa03150af36",
+  "source_root": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/source",
+  "environment": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/environment.json",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNSerreDuality/S3BKProjective.olean",
+  "imports": [
+    {
+      "module": "RequestProject.PNSerreDuality.S3BLocalTrace",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNSerreDuality/S3BLocalTrace.olean",
+      "sha256": "dc32cf87a8b7ef6bc16f7fd9d054b480dc97eaf6bf51fbee206ccaad8587e604"
+    },
+    {
+      "module": "Mathlib.Algebra.Category.ModuleCat.Projective",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/Mathlib/Algebra/Category/ModuleCat/Projective.olean",
+      "sha256": "1f498faa5014f67b35f9134858358759a6230f5e012b41ca8959a492727c71d3"
+    },
+    {
+      "module": "Mathlib.Algebra.Homology.HomotopyCategory.KProjective",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/Mathlib/Algebra/Homology/HomotopyCategory/KProjective.olean",
+      "sha256": "c1184e1dd8a87f10ba0492e7a7b4b68c564c6de96826e96f23a45e561da22427"
+    },
+    {
+      "module": "Mathlib.LinearAlgebra.DFinsupp",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/Mathlib/LinearAlgebra/DFinsupp.olean",
+      "sha256": "fd73f736c358343d02ef829e25df6bc1c03f5d04f806bbe7815001772f77c2ad"
+    }
+  ],
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualFaltingsRiemannRoch",
+  "reason": "Pinned unchanged required S3B arithmetic Euler-rank dependency for actual whole-infinity increment. No alternative duality/trace proof.",
+  "queue_manifest": "<temporary-check>/faltings-s3b-twoterm-dependency-cut01-20261022/S3B_TWO_TERM_DEPENDENCY_CUT.json",
+  "queue_manifest_sha256": "17942564a80fea463a4c61a2dd81da183c16098aba811c0f0378ece344833a24",
+  "command": [
+    "<system-tools>/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M6000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=1",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNSerreDuality/S3BKProjective.olean",
+    "RequestProject/PNSerreDuality/S3BKProjective.lean"
+  ],
+  "status": "ACCEPTED_SOURCE",
+  "started_utc": "2026-10-22T18:55:05.559629+00:00",
+  "environment_sha256": "e6ff1b8dafd6a50ad3d5e730f853f2a9055bb183aeafa5f8d4b2951a44435b54",
+  "exit_code": 0,
+  "elapsed_seconds": 11.227,
+  "finished_utc": "2026-10-22T18:55:16.786417+00:00",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNSerreDuality/S3BKProjective.olean.private",
+      "sha256": "3b7be5c00f45f29a4c35db266f9537c01d6c4e0e21c7eaabf0ec3ba30265718c",
+      "bytes": 595944
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNSerreDuality/S3BKProjective.olean.server",
+      "sha256": "2570f867a485b72b74aa02c4b66f1f1b83f5431734438fe512f9708550a22844",
+      "bytes": 7408
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNSerreDuality/S3BKProjective.olean",
+      "sha256": "15466c59f424dc02274a246ca7abdd371c1dc5a020b5cbf93fe81e2c2e990a2f",
+      "bytes": 123000
+    }
+  ]
+}

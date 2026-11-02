@@ -1,0 +1,79 @@
+{
+  "module": "RequestProject.ProjectiveFiniteness.AffineQuasicoherent",
+  "source": "<temporary-check>/faltings-arithmetics3b-minimal-owner-cut01-uncompiled-20261022/source/RequestProject/ProjectiveFiniteness/AffineQuasicoherent.lean",
+  "source_root": "<temporary-check>/faltings-arithmetics3b-minimal-owner-cut01-uncompiled-20261022/source",
+  "source_sha256": "44458030c3dffef5087c04d60da574ff6b3054a4fedf9d5b5cf3942abd4dfaeb",
+  "environment": "<temporary-check>/faltings-arithmetics3b-minimal-owner-cut01-uncompiled-20261022/environment.json",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/ProjectiveFiniteness/AffineQuasicoherent.olean",
+  "imports": [
+    {
+      "module": "RequestProject.TwistGeneration.AffineDenominators",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/TwistGeneration/AffineDenominators.olean",
+      "sha256": "6d1b532983fb564b00c5f4ebfae7e10c6e78edc7b1ee09089d70ab56ced50bb9"
+    },
+    {
+      "module": "RequestProject.PNCohomology.AffineAcyclic",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNCohomology/AffineAcyclic.olean",
+      "sha256": "a7b635d39dd4653ef378891af4f6141793edcd6801572a875342012f11f61f9d"
+    },
+    {
+      "module": "RequestProject.SheafCohomology.P1SheafCohomology",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SheafCohomology/P1SheafCohomology.olean",
+      "sha256": "f197915fa75c516710da636ff73c50f7c212a0289ae9d2b9e5dfcbcbb0977d22"
+    },
+    {
+      "module": "RequestProject.ProjectiveFiniteness.AffineQuasicoherentLocalization",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/ProjectiveFiniteness/AffineQuasicoherentLocalization.olean",
+      "sha256": "e2a1b11b11d1bedf901a0b222ffecb2bfc4243ce3775eac2ec0f0f61466b4743"
+    },
+    {
+      "module": "RequestProject.ProjectiveFiniteness.AffineQuasicoherentAcyclicCore",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/ProjectiveFiniteness/AffineQuasicoherentAcyclicCore.olean",
+      "sha256": "d2c49da662cb7052afc02276e8a55d4930d29211d8988c15b4160f0d31005193"
+    }
+  ],
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualFaltingsRiemannRoch",
+  "reason": "Necessary original S3B final-consumer closure: three actual duplicate owners reused; eleven dependent bodies unchanged. AffineQuasicoherent explicitly fixes existing Prop instance, not a new hypothesis. Final original consumer must accept.",
+  "queue_manifest": "<temporary-check>/faltings-arithmetics3b-minimal-owner-cut01-uncompiled-20261022/RECOMPILE_JOBS.json",
+  "queue_manifest_sha256": "269c945fd737eebd9b650f42bfbab6fc206912cad619bb3771c41e7838eba983",
+  "command": [
+    "<system-tools>/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M6000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=1",
+    "-DstderrAsMessages=false",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/ProjectiveFiniteness/AffineQuasicoherent.olean",
+    "RequestProject/ProjectiveFiniteness/AffineQuasicoherent.lean"
+  ],
+  "status": "ACCEPTED_SOURCE",
+  "started_utc": "2026-10-22T22:28:48.216361+00:00",
+  "environment_sha256": "df2333a00c6054f054155672024e673e1c6646b46a3182cf7a9a074a490c71f8",
+  "exit_code": 0,
+  "elapsed_seconds": 2.697,
+  "finished_utc": "2026-10-22T22:28:50.913787+00:00",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/ProjectiveFiniteness/AffineQuasicoherent.olean.private",
+      "sha256": "92e9c51fc799d75c0cbd69c934534197810d9b73569f691325cd829032128e69",
+      "bytes": 96
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/ProjectiveFiniteness/AffineQuasicoherent.olean.server",
+      "sha256": "b70f6048e8b29ecf8013024bf44b897c0e00ddb994776835abf684dca2329ab0",
+      "bytes": 2808
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/ProjectiveFiniteness/AffineQuasicoherent.olean",
+      "sha256": "853a7bea83df097d5cd6799d7eaaf7a11c0998b7f148d3249428c62e2c4ff346",
+      "bytes": 39344
+    }
+  ]
+}

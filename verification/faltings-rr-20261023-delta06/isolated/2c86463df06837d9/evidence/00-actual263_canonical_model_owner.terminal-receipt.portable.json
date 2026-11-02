@@ -1,0 +1,53 @@
+{
+  "status": "ACCEPTED_SOURCE",
+  "module": "FaltingsRRActualCanonicalModelCore",
+  "source": "<temporary-check>/faltings-shared-canonical-model-core02-20261023/source/FaltingsRRActualCanonicalModelCore.lean",
+  "source_sha256": "2c86463df06837d97c1d30d881478f33b4eadb2de4d5b71c4e48ad6d857c8296",
+  "source_root": "<temporary-check>/faltings-shared-canonical-model-core02-20261023/source",
+  "environment": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/environment.json",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRActualCanonicalModelCore.olean",
+  "imports": [
+    {
+      "module": "RequestProject.SerreLambda.CommonCechFiniteModel",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/CommonCechFiniteModel.olean",
+      "sha256": "51fed8203b94728f096b15bbbb5550c448c796160b9246aa79402ddfac6cc771"
+    },
+    {
+      "module": "FaltingsRiemannRochBaseChange",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRiemannRochBaseChange.olean",
+      "sha256": "a43203b5f92b428bc7e0121c5343d599130e6d1b974329320c83033998ce4e3e"
+    }
+  ],
+  "reason": "Exact shared two-definition augmentation core to unblock horizontal finite-point coordinate consumers without importing vertical dual-index theorem. Original public names/bodies, compatible ArithmeticDualIndices continuation removes only duplicate defs. Exact258 missing-owner correction: add accepted CommonCechFiniteModel53, the original finite-model/truncation owner. Definitions unchanged.",
+  "predecessor": "<temporary-check>/faltings-shared-canonical-model-core01-20261023/source/FaltingsRRActualCanonicalModelCore.lean",
+  "predecessor_sha256": "1949f6142ae62615815beab110a1fc7ae9cb5e429ec99b89efb5cf242cc63ab9",
+  "command": [
+    "<system-tools>/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M5000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=1",
+    "-DstderrAsMessages=false",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRActualCanonicalModelCore.olean",
+    "FaltingsRRActualCanonicalModelCore.lean"
+  ],
+  "started_utc": "2026-10-23T01:44:21.154272+00:00",
+  "environment_sha256": "e6ff1b8dafd6a50ad3d5e730f853f2a9055bb183aeafa5f8d4b2951a44435b54",
+  "exit_code": 0,
+  "elapsed_seconds": 21.645,
+  "finished_utc": "2026-10-23T01:44:42.799621+00:00",
+  "log_sha256": "932ed19096d781f21ca68e4e580d1ae4f322cc872870e60fcf7604dfb7a41f3b",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRActualCanonicalModelCore.olean",
+      "sha256": "89d8ab4ad4cc854e124d43a700726eab4e326f087491f6d7d1adc5a9493923ce",
+      "bytes": 146128
+    }
+  ]
+}

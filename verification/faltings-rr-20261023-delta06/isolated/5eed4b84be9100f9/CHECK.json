@@ -1,0 +1,161 @@
+{
+  "schema": "faltings-exact-compiled-original-and-comment-successor-v2",
+  "module": "FaltingsRRActualTerminalFold",
+  "source_role": "primary",
+  "primary_source_path": "verification/faltings-rr-20261023-delta06/isolated/5eed4b84be9100f9/FaltingsRRActualTerminalFold.lean",
+  "primary_source_sha256": "17199d456d955921ce8a0dee545830a6b2af38ec004f44863cc7283aca0f3d71",
+  "compiled_original_source_sha256": "5eed4b84be9100f98990480fea369175b338fd226ec1c380080ea728cbe83b2c",
+  "source_bytes": 10333,
+  "compiled_original_source_bytes": 10394,
+  "source_bytes_unchanged": false,
+  "published_source_was_itself_compiled": false,
+  "published_source_compilation_status": "COMMENT_ONLY_SUCCESSOR_NOT_RECOMPILED",
+  "acceptance_scope": "selected_checked_owner_at_cutoff_individual_build_only",
+  "work_kind": "checked_faltings_application_or_explicit_proved_prefix",
+  "compiled_original_baseline_source_exactly_identical": false,
+  "scope_reason": "Exact265: derive nil chi from original support readback at zero (same definitionally identical nil seed packet) instead of dependent sheaf congr; explicitly include already-declared proof-only sigma,hGI,eOmega in infinity theorem. No new hypotheses beyond intended existing geometric data.",
+  "source_token_scan": "No active sorry, admit, sorryAx or custom axiom declaration outside comments/literals. Every included accepted log is free of sorryAx, compiler errors and error-recovery markers.",
+  "validation_scope": "Complete exact original file compiled individually with Lean 4.28.0 in its recorded import graph. This packet is a set of versioned checked snapshots, not a single jointly rebuilt library or final RR theorem.",
+  "checks": [
+    {
+      "evidence_role": "terminal_whole_file_execution",
+      "receipt_role": "primary",
+      "receipt_id": "actual266_terminal_fold_support_nil",
+      "receipt_status": "ACCEPTED_SOURCE",
+      "exit_code": 0,
+      "started_utc": "2026-10-23T01:54:57.206071+00:00",
+      "finished_utc": "2026-10-23T01:56:07.539260+00:00",
+      "elapsed_seconds": 70.333,
+      "verified_source_path": "verification/faltings-rr-20261023-delta06/isolated/5eed4b84be9100f9/FaltingsRRActualTerminalFold.lean",
+      "verified_source_sha256": "5eed4b84be9100f98990480fea369175b338fd226ec1c380080ea728cbe83b2c",
+      "verified_source_path_relation": "Published path is a comment-only successor. Reversing the adjacent diff reconstructs the verified compiled-original hash; changed published bytes were not compiled.",
+      "published_source_sha256": "17199d456d955921ce8a0dee545830a6b2af38ec004f44863cc7283aca0f3d71",
+      "compiled_original_matches_receipt": true,
+      "published_bytes_match_receipt": false,
+      "receipt_path": "verification/faltings-rr-20261023-delta06/isolated/5eed4b84be9100f9/evidence/00-actual266_terminal_fold_support_nil.terminal-receipt.portable.json",
+      "raw_receipt_sha256": "2b98c49db1efe4c557a114d35d91d446f9150445bb21428232ae186d4e0ac58e",
+      "portable_receipt_sha256": "e6c38e37f7c1d895e5e116147a5f5b4dc59bcb9e8fff138c96fa009eb121cc02",
+      "compiler_log_path": "verification/faltings-rr-20261023-delta06/isolated/5eed4b84be9100f9/evidence/00-actual266_terminal_fold_support_nil.compiler.portable.log",
+      "raw_compiler_log_sha256": "5e47576e384bc7fae0406904e477d5c35b88b7914a2180908306294440c7c2fe",
+      "portable_compiler_log_sha256": "5e47576e384bc7fae0406904e477d5c35b88b7914a2180908306294440c7c2fe",
+      "portability_transform": "Only internal path prefixes are replaced by descriptive source/workspace identifiers in public evidence. Raw evidence is retained locally with the original hashes.",
+      "recorded_outputs_not_uploaded": [
+        {
+          "sha256": "75de7fb63f25ac8292b1a5069e3cc4b05f8833a012712d9dfc71d12e9d6b9d9e",
+          "bytes": 1367768
+        }
+      ],
+      "recorded_import_bindings": [
+        {
+          "module": "FaltingsRRActualWholeInfinity",
+          "artifact_sha256": "8533de1862526a8dbbc4bfe282e51b485de022cf6998e9148d2f4f303dd45a49",
+          "source_sha256": "b4da6377299f36d7f401ab53c332429a30118802d73fc8f06d125f67c140d7c0",
+          "receipt_id": "actual247_infinity_explicit_geometry",
+          "binding": "CURRENT_ACCEPTED_SOURCE_RECEIPT"
+        },
+        {
+          "module": "RequestProject.Faltings.RRVariation",
+          "artifact_sha256": "1fd74f6a1c2a3e6de292f286bc6bd0c3a66a65e2eab6fa592ac2d3ec4a98aa7c",
+          "source_sha256": "19536b33857fcfee9947319805951dd6943e5dd4a9b8d64a5a7b003059c88a4e",
+          "receipt_id": "required173_rrvariation",
+          "binding": "CURRENT_ACCEPTED_SOURCE_RECEIPT"
+        },
+        {
+          "module": "Mathlib.Algebra.BigOperators.Group.List.Basic",
+          "artifact_sha256": "dd522be2af9374a7aba1586cdf7508c07a2912a8e4fa6268d51c10428edbbdf5",
+          "source_sha256": null,
+          "receipt_id": null,
+          "binding": "EXISTING_DONOR_OR_LIBRARY_ARTIFACT_UNCHANGED"
+        },
+        {
+          "module": "Mathlib.Algebra.BigOperators.Pi",
+          "artifact_sha256": "56e3ec3caa1a64da56603be6fdc61612cd776861de8a36a4157deaeee33041ff",
+          "source_sha256": null,
+          "receipt_id": null,
+          "binding": "EXISTING_DONOR_OR_LIBRARY_ARTIFACT_UNCHANGED"
+        }
+      ],
+      "named_axiom_results": [
+        {
+          "declaration": "ArithCoh.Faltings.RiemannRochConstruction.actualRRFixedWordDivisor",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "exact_output": "'ArithCoh.Faltings.RiemannRochConstruction.actualRRFixedWordDivisor' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+        },
+        {
+          "declaration": "ArithCoh.Faltings.RiemannRochConstruction.actualRRFixedWordChi",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "exact_output": "'ArithCoh.Faltings.RiemannRochConstruction.actualRRFixedWordChi' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+        },
+        {
+          "declaration": "ArithCoh.Faltings.RiemannRochConstruction.actualRRGreenHaarChi_quadratic_defect_infinite",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "exact_output": "'ArithCoh.Faltings.RiemannRochConstruction.actualRRGreenHaarChi_quadratic_defect_infinite' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+        }
+      ],
+      "receipt_plan_rule": "Any PREPARED_NOT_RUN, pending dependency, source-only or execution-gate fields copied from job plans inside this actual terminal receipt are historical input metadata. Only this receipt terminal status, exit code, exact source/log hashes and completed output records establish acceptance."
+    }
+  ],
+  "named_audit_path": "verification/faltings-rr-20261023-delta06/isolated/5eed4b84be9100f9/NAMED_AXIOM_AUDIT.json",
+  "named_audit_sha256": "3945a0ff5067f2bc4a68987243bd4d0f7e477f0181d341d2cd6dcc37ba483d66",
+  "named_audit_scope": "Only the printed named declarations are audited. Whole-file exit zero and a no-placeholder source scan are not a blanket named/transitive axiom audit. Absence is disclosed, not converted into an audit claim.",
+  "separate_audit_relation": null,
+  "separate_named_audit_sources": [],
+  "comment_only_cleanup": {
+    "source_path": "verification/faltings-rr-20261023-delta06/isolated/5eed4b84be9100f9/FaltingsRRActualTerminalFold.lean",
+    "compiled_original_source_sha256": "5eed4b84be9100f98990480fea369175b338fd226ec1c380080ea728cbe83b2c",
+    "published_source_sha256": "17199d456d955921ce8a0dee545830a6b2af38ec004f44863cc7283aca0f3d71",
+    "comment_status_cleanup_applied": true,
+    "published_source_was_itself_compiled": false,
+    "compiled_original_preserved_locally": true,
+    "exact_original_reconstructible_by_reversing_diff": true,
+    "comment_only_diff_path": "verification/faltings-rr-20261023-delta06/isolated/5eed4b84be9100f9/COMMENT_ONLY_STATUS_REMOVAL.diff",
+    "comment_only_diff_sha256": "4b08ab4986f57432e42cab1bd34dee02b91f04f40cdb70c0d50b15d0a961776c",
+    "obsolete_status_passages_removed": 2,
+    "proof_tokens_changed": false,
+    "mathematical_scope_comments_preserved": true,
+    "lexical_lean_token_equivalence": {
+      "verified": true,
+      "noncomment_segments_byte_identical": true,
+      "literal_tokens_byte_identical": true,
+      "compiled_original_code_stream_sha256": "ed46aaf644ed0e209e03cd885379455e4a4f9ae4a37a89606350664819afe8c9",
+      "published_code_stream_sha256": "ed46aaf644ed0e209e03cd885379455e4a4f9ae4a37a89606350664819afe8c9",
+      "method": "Reused Lean-aware nested block/line comment scanner with strings, raw strings, character literals and quoted identifiers protected. Full non-comment segments and comment-replaced code byte stream are identical. Lexical evidence only, not a compiler run."
+    },
+    "comment_changes": [
+      {
+        "original_line": 180,
+        "before_comment_sha256": "3e253b34abaa7f58cf6e4f5993112cc050366203321b18725cbf6f1ba2cd6501",
+        "after_comment_sha256": "e23b4d22254b611cec42d4d656afa74bf09be86f11cdbf5b5be15996354ac3b1",
+        "before_comment": "/- Named full-type and transitive axiom audits. Source-only until kernel acceptance. -/",
+        "after_comment": "/- Named full-type and transitive axiom audits.  -/"
+      },
+      {
+        "original_line": 6,
+        "before_comment_sha256": "5d56b4208d8f773543d8e71e326dea9c9cd1b05b9f3e6860c1be1c54430a4831",
+        "after_comment_sha256": "42405d2a238726849ac03282bafae9f9cd63f0c399f2de059eeb401300e78c4b",
+        "before_comment": "/-!\nPRIVATE WHOLE-ARGUMENT ASSEMBLY. NOT COMPILED OR ACCEPTED.\n\nThis file fixes the terminal proof on the exact tensor/list recursion which\nDEFINES the determinant norm. It does not introduce a freely supplied chi,\nnorm family, intersection pairing, local increment, or compatibility field.\n\nThe finite-word theorem and hence the final RR theorem are NOT declared\nuntil the actual horizontal/vertical head applications have proof bodies.\nThe definitions and infinite telescoping below are the literal terminal\nconsumer; no invocation of an imaginary finite-head theorem is hidden here.\n\nThe finite theorem must also use a CHOSEN genuine canonical Arakelov divisor,\nincluding its literal local residue metric specification from\nactualRRCanonicalDivisorPresentationAt. The eOmega in InfinityTermination\nbelow is intentionally only algebraic: that suffices for generic canonical\ndegree and the infinite step, NOT for horizontal metrized adjunction. No\nfinite RR theorem with eOmega alone is intended or asserted.\n-/",
+        "after_comment": "/-!\nPRIVATE WHOLE-ARGUMENT ASSEMBLY. \n\nThis file fixes the terminal proof on the exact tensor/list recursion which\nDEFINES the determinant norm. It does not introduce a freely supplied chi,\nnorm family, intersection pairing, local increment, or compatibility field.\n\nThe finite-word theorem and hence the final RR theorem are NOT declared\nuntil the actual horizontal/vertical head applications have proof bodies.\nThe definitions and infinite telescoping below are the literal terminal\nconsumer; no invocation of an imaginary finite-head theorem is hidden here.\n\nThe finite theorem must also use a CHOSEN genuine canonical Arakelov divisor,\nincluding its literal local residue metric specification from\nactualRRCanonicalDivisorPresentationAt. The eOmega in InfinityTermination\nbelow is intentionally only algebraic: that suffices for generic canonical\ndegree and the infinite step, NOT for horizontal metrized adjunction. No\nfinite RR theorem with eOmega alone is intended or asserted.\n-/"
+      }
+    ]
+  },
+  "no_new_compiler_run_performed": true,
+  "not_claimed": [
+    "whole final RR theorem",
+    "complete horizontal geometric increment",
+    "complete vertical geometric increment",
+    "one joint build of all historical snapshots",
+    "every checked dependency is new mathematics"
+  ]
+}

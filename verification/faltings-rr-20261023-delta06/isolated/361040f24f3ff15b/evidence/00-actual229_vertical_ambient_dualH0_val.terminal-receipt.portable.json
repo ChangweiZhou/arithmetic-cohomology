@@ -1,0 +1,71 @@
+{
+  "module": "FaltingsRRVerticalAmbientDualNormalForm",
+  "source": "<temporary-check>/faltings-vertical-dual-normal-dualH0-val07-20261023/source/FaltingsRRVerticalAmbientDualNormalForm.lean",
+  "source_sha256": "361040f24f3ff15b732ead114eea010afd147727e4b55fe27103b1d3ae6345f0",
+  "source_root": "<temporary-check>/faltings-vertical-dual-normal-dualH0-val07-20261023/source",
+  "environment": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/environment.json",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRVerticalAmbientDualNormalForm.olean",
+  "imports": [
+    {
+      "module": "RequestProject.Faltings.ActualArithmeticChiCanonicalSections",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/Faltings/ActualArithmeticChiCanonicalSections.olean",
+      "sha256": "176c07646b7a74c1224348201e2f9ebd348bb722c83940841fc89d25f429651c"
+    },
+    {
+      "module": "RequestProject.DRR.ReversedDual",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/DRR/ReversedDual.olean",
+      "sha256": "c515c1154156ee89dae3b040115935e85dcdb90da0b3be2ab4cf8f76017b5084"
+    },
+    {
+      "module": "Mathlib.LinearAlgebra.Dual.Lemmas",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/Mathlib/LinearAlgebra/Dual/Lemmas.olean",
+      "sha256": "09c7ac24bce880258cb501a0180fb83bbadc7aa0d495cbaa0f02b07a628ecbb5"
+    },
+    {
+      "module": "RequestProject.Arith.TwoTermQuasiIsoCore",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/Arith/TwoTermQuasiIsoCore.olean",
+      "sha256": "44ee3e02c76a98e8c9f7d2fcf23c22fd684904b85e17d05f5470c05a7abba27a"
+    }
+  ],
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualFaltingsRiemannRoch",
+  "reason": "Expose the actual kernel subtype val before applying its underlying linear functional to x in the dual H0 readback statement. Same map and reflexivity proof.",
+  "status": "ACCEPTED_SOURCE",
+  "predecessor_source": "<temporary-check>/faltings-vertical-dual-normal-explicit-fields04-20261023/source/FaltingsRRVerticalAmbientDualNormalForm.lean",
+  "predecessor_sha256": "6ae62abf45549d6cd2decad86a97a5dd6521e7b37ff863094ee4ce3e68834efc",
+  "failed_receipt": "<temporary-check>/faltings-whole-rr-source-assembly01-20261022/kernel-validation/actual223_vertical_ambient_named_fields/receipt.json",
+  "api_audit": {
+    "mathlib_root": "<checked-workspace>/runtime/mathlib",
+    "torsion_isTorsion": "Mathlib/Algebra/Module/Torsion/Basic.lean:728; implicit {R M}, conclusion Module.IsTorsion R (torsion R M).",
+    "annihilator_top_inter_nonZeroDivisors": "Mathlib/Algebra/Module/Torsion/Basic.lean:745; implicit {R M}, explicit hM, requires Module.Finite R M.",
+    "tail_review": "Reviewed remaining lines through final end: named IsTorsion x applications, mem_annihilator, smul_comm, quotient lift/equivalence orientation, LinearEquiv.ofEq explicit submodule arguments, topEquiv implicit arguments, dualMap_injective_of_surjective, and named structure fields. No other source-level API or field-goal-order mismatch identified. Not kernel-validated."
+  },
+  "command": [
+    "<system-tools>/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M5000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=1",
+    "-DstderrAsMessages=false",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRVerticalAmbientDualNormalForm.olean",
+    "FaltingsRRVerticalAmbientDualNormalForm.lean"
+  ],
+  "started_utc": "2026-10-23T00:39:34.715012+00:00",
+  "environment_sha256": "e6ff1b8dafd6a50ad3d5e730f853f2a9055bb183aeafa5f8d4b2951a44435b54",
+  "exit_code": 0,
+  "elapsed_seconds": 19.342,
+  "finished_utc": "2026-10-23T00:39:54.056752+00:00",
+  "log_sha256": "5aac1708557c849c41b5d714424921a5ea5bc0903bbc14b4989ee9cd66347d9e",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRVerticalAmbientDualNormalForm.olean",
+      "sha256": "a1765332c63020e8d4c7f49e30b9f7784ba2b4183140edfa58c495b429bbcaa1",
+      "bytes": 1599304
+    }
+  ]
+}

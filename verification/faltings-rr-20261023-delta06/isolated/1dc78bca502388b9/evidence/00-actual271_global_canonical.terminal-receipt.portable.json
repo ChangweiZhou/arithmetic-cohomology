@@ -1,0 +1,53 @@
+{
+  "status": "ACCEPTED_SOURCE",
+  "module": "FaltingsRRActualCanonicalPresentationGlobal",
+  "source": "<temporary-check>/faltings-horizontal-canonical-object-cut03-20261023/source/FaltingsRRActualCanonicalPresentationGlobal.lean",
+  "source_sha256": "1dc78bca502388b991040c797a82272c00cd9e6f7494eaf299b5dd95bb6b0905",
+  "source_root": "<temporary-check>/faltings-horizontal-canonical-object-cut03-20261023/source",
+  "environment": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/environment.json",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRActualCanonicalPresentationGlobal.olean",
+  "imports": [
+    {
+      "module": "FaltingsRRActualCanonicalPresentationCore",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRActualCanonicalPresentationCore.olean",
+      "sha256": "82b81f1810dfcf94a14416f628576125388f7b8387852cb92c5a47065bad24d2",
+      "binding_receipt": "<temporary-check>/faltings-whole-rr-source-assembly01-20261022/kernel-validation/actual268_canonical_presentation_core/receipt.json",
+      "binding_receipt_sha256": "1e763dcdd8271b48944ab3b201f1fe7ce823a456177052a321609960b57af7b6"
+    }
+  ],
+  "reason": "No new mathematical data or hypothesis. The originalGreenCanonicalResidueLog and actualRRCanonicalDivisorPresentationAt definitions move verbatim to small public owners after the explicit projection correction. Global imports only the genuine object definition. Original covariance and canonical differential cancellation continuations import the exact new owners and omit duplicates. Existing Green, local adjunction and jet producers are not reproved. Exact261 namespace repair: open existing ComplexFibreNormalizedNestedAdjunction, already transitively imported by PrincipalAdjunctionKappa; nestedKaehlerModule is its existing public abbreviation. No imports or mathematical terms changed. Explicit original principal-adjunction namespace for existing principalRing/localizationMap names; imported namespace openings are not inherited. Add actual printed type.",
+  "depends_on_new_source": [
+    "FaltingsRRActualCanonicalPresentationCore"
+  ],
+  "predecessor": "<temporary-check>/faltings-horizontal-canonical-object-cut02-20261023/source/FaltingsRRActualCanonicalPresentationGlobal.lean",
+  "predecessor_sha256": "625616d15a4f813b88a1e1d360e34931c1c0e34872d2ce0ccf540ab970e85fe2",
+  "command": [
+    "<system-tools>/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M5000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=8",
+    "-DstderrAsMessages=false",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRActualCanonicalPresentationGlobal.olean",
+    "FaltingsRRActualCanonicalPresentationGlobal.lean"
+  ],
+  "started_utc": "2026-10-23T02:02:48.649771+00:00",
+  "environment_sha256": "e6ff1b8dafd6a50ad3d5e730f853f2a9055bb183aeafa5f8d4b2951a44435b54",
+  "exit_code": 0,
+  "elapsed_seconds": 25.175,
+  "finished_utc": "2026-10-23T02:03:13.825399+00:00",
+  "log_sha256": "389afe54b9c4308d204414c2311f1d4a280c41a553f0ab5312f59beb6a92350a",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRActualCanonicalPresentationGlobal.olean",
+      "sha256": "c5785dca5f0f096664c3bad5ec2e47f312f9db2491960a49441a1791492c0a1f",
+      "bytes": 193056
+    }
+  ]
+}

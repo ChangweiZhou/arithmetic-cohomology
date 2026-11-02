@@ -1,0 +1,1551 @@
+'ArithCoh.Faltings.RiemannRochConstruction.originalPointNormHaarChi_arithmeticIso' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+theorem ArithCoh.Faltings.RiemannRochConstruction.originalPointNormHaarChi_arithmeticIso : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (N M : C.X.Modules)
+  (hN : ArithCoh.RelativeCanonical.LocallyRankOne N) (hM : ArithCoh.RelativeCanonical.LocallyRankOne M) (e : N ≅ M)
+  (ν :
+    (w : NumberField.InfinitePlace K) →
+      ArithCoh.Archimedean.ComplexPointInsertion.pointLambda C w.embedding
+          (ArithCoh.Archimedean.complexLine C w.embedding M) →
+        ℝ),
+  (∀ (w : NumberField.InfinitePlace K) (c : ℂ)
+      (x :
+        ArithCoh.Archimedean.ComplexPointInsertion.pointLambda C w.embedding
+          (ArithCoh.Archimedean.complexLine C w.embedding M)),
+      ν w (c • x) = ‖c‖ * ν w x) →
+    (∀ (w : NumberField.InfinitePlace K)
+        (x :
+          ArithCoh.Archimedean.ComplexPointInsertion.pointLambda C w.embedding
+            (ArithCoh.Archimedean.complexLine C w.embedding M)),
+        x ≠ 0 → 0 < ν w x) →
+      (ArithCoh.Faltings.RiemannRochConstruction.originalPointNormHaarChi✝ C N hN fun w x =>
+          ν w
+            ((ArithCoh.Archimedean.ComplexPointInsertion.ActualSwapCohomology.determinantEquiv
+                (ArithCoh.Curves.baseHom (ArithCoh.Archimedean.complexFibreMap C w.embedding))
+                ((AlgebraicGeometry.Scheme.Modules.pullback (ArithCoh.Archimedean.complexFibreι C w.embedding)).mapIso
+                  e))
+              x)) =
+        ArithCoh.Faltings.RiemannRochConstruction.originalPointNormHaarChi✝¹ C M hM ν :=
+fun {K} [Field K] [NumberField K] C N M hN hM e ν hν hνpos =>
+  let νN := fun w x =>
+    ν w
+      ((ArithCoh.Archimedean.ComplexPointInsertion.ActualSwapCohomology.determinantEquiv
+          (ArithCoh.Curves.baseHom (ArithCoh.Archimedean.complexFibreMap C w.embedding))
+          ((AlgebraicGeometry.Scheme.Modules.pullback (ArithCoh.Archimedean.complexFibreι C w.embedding)).mapIso e))
+        x);
+  have hνNpos := fun w x hx =>
+    hνpos w
+      ((ArithCoh.Archimedean.ComplexPointInsertion.ActualSwapCohomology.determinantEquiv
+          (ArithCoh.Curves.baseHom (ArithCoh.Archimedean.complexFibreMap C w.embedding))
+          ((AlgebraicGeometry.Scheme.Modules.pullback (ArithCoh.Archimedean.complexFibreι C w.embedding)).mapIso e))
+        x)
+      ((LinearEquiv.map_ne_zero_iff
+            (ArithCoh.Archimedean.ComplexPointInsertion.ActualSwapCohomology.determinantEquiv
+              (ArithCoh.Curves.baseHom (ArithCoh.Archimedean.complexFibreMap C w.embedding))
+              ((AlgebraicGeometry.Scheme.Modules.pullback (ArithCoh.Archimedean.complexFibreι C w.embedding)).mapIso
+                e))).mpr
+        hx);
+  have hlog := fun w =>
+    have hv := ArithCoh.Faltings.RiemannRochConstruction.actualIsoPointLambda_volume✝ C N M hN hM e w.embedding;
+    have hd0 :=
+      norm_ne_zero_iff.mpr
+        ((map_ne_zero w.embedding).mpr
+          (ArithCoh.Faltings.RiemannRochConstruction.actualIsoMatrix_det_ne_zero✝ C N M hN hM e 0));
+    have hd1 :=
+      norm_ne_zero_iff.mpr
+        ((map_ne_zero w.embedding).mpr
+          (ArithCoh.Faltings.RiemannRochConstruction.actualIsoMatrix_det_ne_zero✝¹ C N M hN hM e 1));
+    have hn :=
+      LT.lt.ne'
+        (hνpos w (ArithCoh.Faltings.RiemannRochConstruction.originalPointVolumeElement✝ C M hM w.embedding)
+          (ArithCoh.Faltings.RiemannRochConstruction.originalPointVolumeElement_ne_zero✝ C M hM w.embedding));
+    id
+      (Trans.trans
+        (congrArg
+          (fun x =>
+            Real.log (ν w x) -
+              Real.log
+                (ν w (ArithCoh.Faltings.RiemannRochConstruction.originalPointVolumeElement✝¹ C M hM w.embedding)))
+          hv)
+        (Eq.mpr
+          (id
+            (congrArg
+              (fun _a =>
+                Real.log _a -
+                    Real.log
+                      (ν w
+                        (ArithCoh.Faltings.RiemannRochConstruction.originalPointVolumeElement✝² C M hM w.embedding)) =
+                  Real.log
+                      ‖w.embedding (ArithCoh.Faltings.RiemannRochConstruction.actualIsoMatrix✝ C N M hN hM e 0).det‖ -
+                    Real.log
+                      ‖w.embedding (ArithCoh.Faltings.RiemannRochConstruction.actualIsoMatrix✝¹ C N M hN hM e 1).det‖)
+              (hν w
+                (w.embedding
+                  ((ArithCoh.Faltings.RiemannRochConstruction.actualIsoMatrix✝² C N M hN hM e 0).det /
+                    (ArithCoh.Faltings.RiemannRochConstruction.actualIsoMatrix✝³ C N M hN hM e 1).det))
+                (ArithCoh.Faltings.RiemannRochConstruction.originalPointVolumeElement✝³ C M hM w.embedding))))
+          (Eq.mpr
+            (id
+              (congrArg
+                (fun _a =>
+                  Real.log
+                        (‖_a‖ *
+                          ν w
+                            (ArithCoh.Faltings.RiemannRochConstruction.originalPointVolumeElement✝⁴ C M hM
+                              w.embedding)) -
+                      Real.log
+                        (ν w
+                          (ArithCoh.Faltings.RiemannRochConstruction.originalPointVolumeElement✝⁵ C M hM w.embedding)) =
+                    Real.log
+                        ‖w.embedding
+                            (ArithCoh.Faltings.RiemannRochConstruction.actualIsoMatrix✝⁴ C N M hN hM e 0).det‖ -
+                      Real.log
+                        ‖w.embedding (ArithCoh.Faltings.RiemannRochConstruction.actualIsoMatrix✝⁵ C N M hN hM e 1).det‖)
+                (map_div₀ w.embedding (ArithCoh.Faltings.RiemannRochConstruction.actualIsoMatrix✝⁶ C N M hN hM e 0).det
+                  (ArithCoh.Faltings.RiemannRochConstruction.actualIsoMatrix✝⁷ C N M hN hM e 1).det)))
+            (Eq.mpr
+              (id
+                (congrArg
+                  (fun _a =>
+                    Real.log
+                          (_a *
+                            ν w
+                              (ArithCoh.Faltings.RiemannRochConstruction.originalPointVolumeElement✝⁶ C M hM
+                                w.embedding)) -
+                        Real.log
+                          (ν w
+                            (ArithCoh.Faltings.RiemannRochConstruction.originalPointVolumeElement✝⁷ C M hM
+                              w.embedding)) =
+                      Real.log
+                          ‖w.embedding
+                              (ArithCoh.Faltings.RiemannRochConstruction.actualIsoMatrix✝⁸ C N M hN hM e 0).det‖ -
+                        Real.log
+                          ‖w.embedding
+                              (ArithCoh.Faltings.RiemannRochConstruction.actualIsoMatrix✝⁹ C N M hN hM e 1).det‖)
+                  (norm_div
+                    (w.embedding (ArithCoh.Faltings.RiemannRochConstruction.actualIsoMatrix✝¹⁰ C N M hN hM e 0).det)
+                    (w.embedding (ArithCoh.Faltings.RiemannRochConstruction.actualIsoMatrix✝¹¹ C N M hN hM e 1).det))))
+              (Eq.mpr
+                (id
+                  (congrArg
+                    (fun _a =>
+                      _a -
+                          Real.log
+                            (ν w
+                              (ArithCoh.Faltings.RiemannRochConstruction.originalPointVolumeElement✝⁸ C M hM
+                                w.embedding)) =
+                        Real.log
+                            ‖w.embedding
+                                (ArithCoh.Faltings.RiemannRochConstruction.actualIsoMatrix✝¹² C N M hN hM e 0).det‖ -
+                          Real.log
+                            ‖w.embedding
+                                (ArithCoh.Faltings.RiemannRochConstruction.actualIsoMatrix✝¹³ C N M hN hM e 1).det‖)
+                    (Real.log_mul (div_ne_zero hd0 hd1) hn)))
+                (Eq.mpr
+                  (id
+                    (congrArg
+                      (fun _a =>
+                        _a +
+                              Real.log
+                                (ν w
+                                  (ArithCoh.Faltings.RiemannRochConstruction.originalPointVolumeElement✝⁹ C M hM
+                                    w.embedding)) -
+                            Real.log
+                              (ν w
+                                (ArithCoh.Faltings.RiemannRochConstruction.originalPointVolumeElement✝¹⁰ C M hM
+                                  w.embedding)) =
+                          Real.log
+                              ‖w.embedding
+                                  (ArithCoh.Faltings.RiemannRochConstruction.actualIsoMatrix✝¹⁴ C N M hN hM e 0).det‖ -
+                            Real.log
+                              ‖w.embedding
+                                  (ArithCoh.Faltings.RiemannRochConstruction.actualIsoMatrix✝¹⁵ C N M hN hM e 1).det‖)
+                      (Real.log_div hd0 hd1)))
+                  (Mathlib.Tactic.Ring.of_eq
+                    (Mathlib.Tactic.Ring.sub_congr
+                      (Mathlib.Tactic.Ring.add_congr
+                        (Mathlib.Tactic.Ring.sub_congr
+                          (Mathlib.Tactic.Ring.atom_pf
+                            (Real.log
+                              ‖w.embedding
+                                  (ArithCoh.Faltings.RiemannRochConstruction.actualIsoMatrix✝¹⁶ C N M hN hM e 0).det‖))
+                          (Mathlib.Tactic.Ring.atom_pf
+                            (Real.log
+                              ‖w.embedding
+                                  (ArithCoh.Faltings.RiemannRochConstruction.actualIsoMatrix✝¹⁷ C N M hN hM e 1).det‖))
+                          (Mathlib.Tactic.Ring.sub_pf
+                            (Mathlib.Tactic.Ring.neg_add
+                              (Mathlib.Tactic.Ring.neg_mul
+                                (Real.log
+                                  ‖w.embedding
+                                      (ArithCoh.Faltings.RiemannRochConstruction.actualIsoMatrix✝¹⁸ C N M hN hM e
+                                          1).det‖)
+                                (Nat.rawCast 1)
+                                (Mathlib.Tactic.Ring.neg_one_mul
+                                  (Mathlib.Meta.NormNum.IsInt.to_raw_eq
+                                    (Mathlib.Meta.NormNum.isInt_mul (Eq.refl HMul.hMul)
+                                      (Mathlib.Meta.NormNum.IsInt.of_raw ℝ (Int.negOfNat 1))
+                                      (Mathlib.Meta.NormNum.IsNat.to_isInt (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 1))
+                                      (Eq.refl (Int.negOfNat 1))))))
+                              Mathlib.Tactic.Ring.neg_zero)
+                            (Mathlib.Tactic.Ring.add_pf_add_lt
+                              (Real.log
+                                    ‖w.embedding
+                                        (ArithCoh.Faltings.RiemannRochConstruction.actualIsoMatrix✝¹⁹ C N M hN hM e
+                                            0).det‖ ^
+                                  Nat.rawCast 1 *
+                                Nat.rawCast 1)
+                              (Mathlib.Tactic.Ring.add_pf_zero_add
+                                (Real.log
+                                        ‖w.embedding
+                                            (ArithCoh.Faltings.RiemannRochConstruction.actualIsoMatrix✝²⁰ C N M hN hM e
+                                                1).det‖ ^
+                                      Nat.rawCast 1 *
+                                    (Int.negOfNat 1).rawCast +
+                                  0)))))
+                        (Mathlib.Tactic.Ring.atom_pf
+                          (Real.log
+                            (ν w
+                              (ArithCoh.Faltings.RiemannRochConstruction.originalPointVolumeElement✝¹¹ C M hM
+                                w.embedding))))
+                        (Mathlib.Tactic.Ring.add_pf_add_lt
+                          (Real.log
+                                ‖w.embedding
+                                    (ArithCoh.Faltings.RiemannRochConstruction.actualIsoMatrix✝²¹ C N M hN hM e
+                                        0).det‖ ^
+                              Nat.rawCast 1 *
+                            Nat.rawCast 1)
+                          (Mathlib.Tactic.Ring.add_pf_add_lt
+                            (Real.log
+                                  ‖w.embedding
+                                      (ArithCoh.Faltings.RiemannRochConstruction.actualIsoMatrix✝²² C N M hN hM e
+                                          1).det‖ ^
+                                Nat.rawCast 1 *
+                              (Int.negOfNat 1).rawCast)
+                            (Mathlib.Tactic.Ring.add_pf_zero_add
+                              (Real.log
+                                      (ν w
+                                        (ArithCoh.Faltings.RiemannRochConstruction.originalPointVolumeElement✝¹² C M hM
+                                          w.embedding)) ^
+                                    Nat.rawCast 1 *
+                                  Nat.rawCast 1 +
+                                0)))))
+                      (Mathlib.Tactic.Ring.atom_pf
+                        (Real.log
+                          (ν w
+                            (ArithCoh.Faltings.RiemannRochConstruction.originalPointVolumeElement✝¹³ C M hM
+                              w.embedding))))
+                      (Mathlib.Tactic.Ring.sub_pf
+                        (Mathlib.Tactic.Ring.neg_add
+                          (Mathlib.Tactic.Ring.neg_mul
+                            (Real.log
+                              (ν w
+                                (ArithCoh.Faltings.RiemannRochConstruction.originalPointVolumeElement✝¹⁴ C M hM
+                                  w.embedding)))
+                            (Nat.rawCast 1)
+                            (Mathlib.Tactic.Ring.neg_one_mul
+                              (Mathlib.Meta.NormNum.IsInt.to_raw_eq
+                                (Mathlib.Meta.NormNum.isInt_mul (Eq.refl HMul.hMul)
+                                  (Mathlib.Meta.NormNum.IsInt.of_raw ℝ (Int.negOfNat 1))
+                                  (Mathlib.Meta.NormNum.IsNat.to_isInt (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 1))
+                                  (Eq.refl (Int.negOfNat 1))))))
+                          Mathlib.Tactic.Ring.neg_zero)
+                        (Mathlib.Tactic.Ring.add_pf_add_lt
+                          (Real.log
+                                ‖w.embedding
+                                    (ArithCoh.Faltings.RiemannRochConstruction.actualIsoMatrix✝²³ C N M hN hM e
+                                        0).det‖ ^
+                              Nat.rawCast 1 *
+                            Nat.rawCast 1)
+                          (Mathlib.Tactic.Ring.add_pf_add_lt
+                            (Real.log
+                                  ‖w.embedding
+                                      (ArithCoh.Faltings.RiemannRochConstruction.actualIsoMatrix✝²⁴ C N M hN hM e
+                                          1).det‖ ^
+                                Nat.rawCast 1 *
+                              (Int.negOfNat 1).rawCast)
+                            (Mathlib.Tactic.Ring.add_pf_add_overlap_zero
+                              (Mathlib.Tactic.Ring.add_overlap_pf_zero
+                                (Real.log
+                                  (ν w
+                                    (ArithCoh.Faltings.RiemannRochConstruction.originalPointVolumeElement✝¹⁵ C M hM
+                                      w.embedding)))
+                                (Nat.rawCast 1)
+                                (Mathlib.Meta.NormNum.IsInt.to_isNat
+                                  (Mathlib.Meta.NormNum.isInt_add (Eq.refl HAdd.hAdd)
+                                    (Mathlib.Meta.NormNum.IsNat.to_isInt (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 1))
+                                    (Mathlib.Meta.NormNum.IsInt.of_raw ℝ (Int.negOfNat 1)) (Eq.refl (Int.ofNat 0)))))
+                              (Mathlib.Tactic.Ring.add_pf_zero_add 0))))))
+                    (Mathlib.Tactic.Ring.sub_congr
+                      (Mathlib.Tactic.Ring.atom_pf
+                        (Real.log
+                          ‖w.embedding
+                              (ArithCoh.Faltings.RiemannRochConstruction.actualIsoMatrix✝²⁵ C N M hN hM e 0).det‖))
+                      (Mathlib.Tactic.Ring.atom_pf
+                        (Real.log
+                          ‖w.embedding
+                              (ArithCoh.Faltings.RiemannRochConstruction.actualIsoMatrix✝²⁶ C N M hN hM e 1).det‖))
+                      (Mathlib.Tactic.Ring.sub_pf
+                        (Mathlib.Tactic.Ring.neg_add
+                          (Mathlib.Tactic.Ring.neg_mul
+                            (Real.log
+                              ‖w.embedding
+                                  (ArithCoh.Faltings.RiemannRochConstruction.actualIsoMatrix✝²⁷ C N M hN hM e 1).det‖)
+                            (Nat.rawCast 1)
+                            (Mathlib.Tactic.Ring.neg_one_mul
+                              (Mathlib.Meta.NormNum.IsInt.to_raw_eq
+                                (Mathlib.Meta.NormNum.isInt_mul (Eq.refl HMul.hMul)
+                                  (Mathlib.Meta.NormNum.IsInt.of_raw ℝ (Int.negOfNat 1))
+                                  (Mathlib.Meta.NormNum.IsNat.to_isInt (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 1))
+                                  (Eq.refl (Int.negOfNat 1))))))
+                          Mathlib.Tactic.Ring.neg_zero)
+                        (Mathlib.Tactic.Ring.add_pf_add_lt
+                          (Real.log
+                                ‖w.embedding
+                                    (ArithCoh.Faltings.RiemannRochConstruction.actualIsoMatrix✝²⁸ C N M hN hM e
+                                        0).det‖ ^
+                              Nat.rawCast 1 *
+                            Nat.rawCast 1)
+                          (Mathlib.Tactic.Ring.add_pf_zero_add
+                            (Real.log
+                                    ‖w.embedding
+                                        (ArithCoh.Faltings.RiemannRochConstruction.actualIsoMatrix✝²⁹ C N M hN hM e
+                                            1).det‖ ^
+                                  Nat.rawCast 1 *
+                                (Int.negOfNat 1).rawCast +
+                              0))))))))))));
+  have hs := Finset.sum_congr rfl fun w x => congrArg (fun a => ↑w.mult * a) (hlog w);
+  have href := ArithCoh.Faltings.RiemannRochConstruction.actualIsoReferenceChi✝ C N M hN hM e;
+  id
+    (Eq.mpr
+      (id
+        (congrArg (fun _a => _a = ArithCoh.Faltings.RiemannRochConstruction.originalPointNormHaarChi✝ C M hM ν)
+          (ArithCoh.Faltings.RiemannRochConstruction.originalPointNormHaarChi_density✝ C N hN νN hνNpos)))
+      (Eq.mpr
+        (id
+          (congrArg
+            (fun _a =>
+              ArithCoh.Faltings.RiemannRochConstruction.originalReferenceHaarChi✝ C N hN -
+                  ∑ w,
+                    ↑w.mult *
+                      Real.log
+                        (νN w
+                          (ArithCoh.Faltings.RiemannRochConstruction.originalPointVolumeElement✝¹⁶ C N hN
+                            w.embedding)) =
+                _a)
+            (ArithCoh.Faltings.RiemannRochConstruction.originalPointNormHaarChi_density✝¹ C M hM ν hνpos)))
+        (Mathlib.Tactic.Linarith.eq_of_not_lt_of_not_gt
+          (ArithCoh.Faltings.RiemannRochConstruction.originalReferenceHaarChi✝¹ C N hN -
+            ∑ w,
+              ↑w.mult *
+                Real.log
+                  (νN w (ArithCoh.Faltings.RiemannRochConstruction.originalPointVolumeElement✝¹⁷ C N hN w.embedding)))
+          (ArithCoh.Faltings.RiemannRochConstruction.originalReferenceHaarChi✝² C M hM -
+            ∑ w,
+              ↑w.mult *
+                Real.log
+                  (ν w (ArithCoh.Faltings.RiemannRochConstruction.originalPointVolumeElement✝¹⁸ C M hM w.embedding)))
+          (Not.intro fun a =>
+            Mathlib.Tactic.Linarith.lt_irrefl
+              (Eq.mp
+                (congrArg (fun _a => _a < 0)
+                  (Mathlib.Tactic.Ring.of_eq
+                    (Mathlib.Tactic.Ring.add_congr
+                      (Mathlib.Tactic.Ring.add_congr
+                        (Mathlib.Tactic.Ring.sub_congr
+                          (Mathlib.Tactic.Ring.sub_congr
+                            (Mathlib.Tactic.Ring.atom_pf
+                              (ArithCoh.Faltings.RiemannRochConstruction.originalReferenceHaarChi✝³ C N hN))
+                            (Mathlib.Tactic.Ring.atom_pf
+                              (∑ w,
+                                ↑w.mult *
+                                  Real.log
+                                    (νN w
+                                      (ArithCoh.Faltings.RiemannRochConstruction.originalPointVolumeElement✝¹⁹ C N hN
+                                        w.embedding))))
+                            (Mathlib.Tactic.Ring.sub_pf
+                              (Mathlib.Tactic.Ring.neg_add
+                                (Mathlib.Tactic.Ring.neg_mul
+                                  (∑ w,
+                                    ↑w.mult *
+                                      Real.log
+                                        (νN w
+                                          (ArithCoh.Faltings.RiemannRochConstruction.originalPointVolumeElement✝²⁰ C N
+                                            hN w.embedding)))
+                                  (Nat.rawCast 1)
+                                  (Mathlib.Tactic.Ring.neg_one_mul
+                                    (Mathlib.Meta.NormNum.IsInt.to_raw_eq
+                                      (Mathlib.Meta.NormNum.isInt_mul (Eq.refl HMul.hMul)
+                                        (Mathlib.Meta.NormNum.IsInt.of_raw ℝ (Int.negOfNat 1))
+                                        (Mathlib.Meta.NormNum.IsNat.to_isInt (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 1))
+                                        (Eq.refl (Int.negOfNat 1))))))
+                                Mathlib.Tactic.Ring.neg_zero)
+                              (Mathlib.Tactic.Ring.add_pf_add_lt
+                                (ArithCoh.Faltings.RiemannRochConstruction.originalReferenceHaarChi✝⁴ C N hN ^
+                                    Nat.rawCast 1 *
+                                  Nat.rawCast 1)
+                                (Mathlib.Tactic.Ring.add_pf_zero_add
+                                  ((∑ w,
+                                          ↑w.mult *
+                                            Real.log
+                                              (νN w
+                                                (ArithCoh.Faltings.RiemannRochConstruction.originalPointVolumeElement✝²¹
+                                                  C N hN w.embedding))) ^
+                                        Nat.rawCast 1 *
+                                      (Int.negOfNat 1).rawCast +
+                                    0)))))
+                          (Mathlib.Tactic.Ring.sub_congr
+                            (Mathlib.Tactic.Ring.atom_pf
+                              (ArithCoh.Faltings.RiemannRochConstruction.originalReferenceHaarChi✝⁵ C M hM))
+                            (Mathlib.Tactic.Ring.atom_pf
+                              (∑ w,
+                                ↑w.mult *
+                                  Real.log
+                                    (ν w
+                                      (ArithCoh.Faltings.RiemannRochConstruction.originalPointVolumeElement✝²² C M hM
+                                        w.embedding))))
+                            (Mathlib.Tactic.Ring.sub_pf
+                              (Mathlib.Tactic.Ring.neg_add
+                                (Mathlib.Tactic.Ring.neg_mul
+                                  (∑ w,
+                                    ↑w.mult *
+                                      Real.log
+                                        (ν w
+                                          (ArithCoh.Faltings.RiemannRochConstruction.originalPointVolumeElement✝²³ C M
+                                            hM w.embedding)))
+                                  (Nat.rawCast 1)
+                                  (Mathlib.Tactic.Ring.neg_one_mul
+                                    (Mathlib.Meta.NormNum.IsInt.to_raw_eq
+                                      (Mathlib.Meta.NormNum.isInt_mul (Eq.refl HMul.hMul)
+                                        (Mathlib.Meta.NormNum.IsInt.of_raw ℝ (Int.negOfNat 1))
+                                        (Mathlib.Meta.NormNum.IsNat.to_isInt (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 1))
+                                        (Eq.refl (Int.negOfNat 1))))))
+                                Mathlib.Tactic.Ring.neg_zero)
+                              (Mathlib.Tactic.Ring.add_pf_add_lt
+                                (ArithCoh.Faltings.RiemannRochConstruction.originalReferenceHaarChi✝⁶ C M hM ^
+                                    Nat.rawCast 1 *
+                                  Nat.rawCast 1)
+                                (Mathlib.Tactic.Ring.add_pf_zero_add
+                                  ((∑ w,
+                                          ↑w.mult *
+                                            Real.log
+                                              (ν w
+                                                (ArithCoh.Faltings.RiemannRochConstruction.originalPointVolumeElement✝²⁴
+                                                  C M hM w.embedding))) ^
+                                        Nat.rawCast 1 *
+                                      (Int.negOfNat 1).rawCast +
+                                    0)))))
+                          (Mathlib.Tactic.Ring.sub_pf
+                            (Mathlib.Tactic.Ring.neg_add
+                              (Mathlib.Tactic.Ring.neg_mul
+                                (ArithCoh.Faltings.RiemannRochConstruction.originalReferenceHaarChi✝⁷ C M hM)
+                                (Nat.rawCast 1)
+                                (Mathlib.Tactic.Ring.neg_one_mul
+                                  (Mathlib.Meta.NormNum.IsInt.to_raw_eq
+                                    (Mathlib.Meta.NormNum.isInt_mul (Eq.refl HMul.hMul)
+                                      (Mathlib.Meta.NormNum.IsInt.of_raw ℝ (Int.negOfNat 1))
+                                      (Mathlib.Meta.NormNum.IsNat.to_isInt (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 1))
+                                      (Eq.refl (Int.negOfNat 1))))))
+                              (Mathlib.Tactic.Ring.neg_add
+                                (Mathlib.Tactic.Ring.neg_mul
+                                  (∑ w,
+                                    ↑w.mult *
+                                      Real.log
+                                        (ν w
+                                          (ArithCoh.Faltings.RiemannRochConstruction.originalPointVolumeElement✝²⁵ C M
+                                            hM w.embedding)))
+                                  (Nat.rawCast 1)
+                                  (Mathlib.Tactic.Ring.neg_one_mul
+                                    (Mathlib.Meta.NormNum.IsNat.to_raw_eq
+                                      (Mathlib.Meta.NormNum.IsInt.to_isNat
+                                        (Mathlib.Meta.NormNum.isInt_mul (Eq.refl HMul.hMul)
+                                          (Mathlib.Meta.NormNum.IsInt.of_raw ℝ (Int.negOfNat 1))
+                                          (Mathlib.Meta.NormNum.IsInt.of_raw ℝ (Int.negOfNat 1))
+                                          (Eq.refl (Int.ofNat 1)))))))
+                                Mathlib.Tactic.Ring.neg_zero))
+                            (Mathlib.Tactic.Ring.add_pf_add_lt
+                              (ArithCoh.Faltings.RiemannRochConstruction.originalReferenceHaarChi✝⁸ C N hN ^
+                                  Nat.rawCast 1 *
+                                Nat.rawCast 1)
+                              (Mathlib.Tactic.Ring.add_pf_add_lt
+                                ((∑ w,
+                                      ↑w.mult *
+                                        Real.log
+                                          (νN w
+                                            (ArithCoh.Faltings.RiemannRochConstruction.originalPointVolumeElement✝²⁶ C N
+                                              hN w.embedding))) ^
+                                    Nat.rawCast 1 *
+                                  (Int.negOfNat 1).rawCast)
+                                (Mathlib.Tactic.Ring.add_pf_zero_add
+                                  (ArithCoh.Faltings.RiemannRochConstruction.originalReferenceHaarChi✝⁹ C M hM ^
+                                        Nat.rawCast 1 *
+                                      (Int.negOfNat 1).rawCast +
+                                    ((∑ w,
+                                            ↑w.mult *
+                                              Real.log
+                                                (ν w
+                                                  (ArithCoh.Faltings.RiemannRochConstruction.originalPointVolumeElement✝²⁷
+                                                    C M hM w.embedding))) ^
+                                          Nat.rawCast 1 *
+                                        Nat.rawCast 1 +
+                                      0)))))))
+                        (Mathlib.Tactic.Ring.sub_congr
+                          (Mathlib.Tactic.Ring.sub_congr
+                            (Mathlib.Tactic.Ring.atom_pf
+                              (ArithCoh.Faltings.RiemannRochConstruction.originalReferenceHaarChi✝¹⁰ C M hM))
+                            (Mathlib.Tactic.Ring.atom_pf
+                              (ArithCoh.Faltings.RiemannRochConstruction.originalReferenceHaarChi✝¹¹ C N hN))
+                            (Mathlib.Tactic.Ring.sub_pf
+                              (Mathlib.Tactic.Ring.neg_add
+                                (Mathlib.Tactic.Ring.neg_mul
+                                  (ArithCoh.Faltings.RiemannRochConstruction.originalReferenceHaarChi✝¹² C N hN)
+                                  (Nat.rawCast 1)
+                                  (Mathlib.Tactic.Ring.neg_one_mul
+                                    (Mathlib.Meta.NormNum.IsInt.to_raw_eq
+                                      (Mathlib.Meta.NormNum.isInt_mul (Eq.refl HMul.hMul)
+                                        (Mathlib.Meta.NormNum.IsInt.of_raw ℝ (Int.negOfNat 1))
+                                        (Mathlib.Meta.NormNum.IsNat.to_isInt (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 1))
+                                        (Eq.refl (Int.negOfNat 1))))))
+                                Mathlib.Tactic.Ring.neg_zero)
+                              (Mathlib.Tactic.Ring.add_pf_add_gt
+                                (ArithCoh.Faltings.RiemannRochConstruction.originalReferenceHaarChi✝¹³ C N hN ^
+                                    Nat.rawCast 1 *
+                                  (Int.negOfNat 1).rawCast)
+                                (Mathlib.Tactic.Ring.add_pf_add_zero
+                                  (ArithCoh.Faltings.RiemannRochConstruction.originalReferenceHaarChi✝¹⁴ C M hM ^
+                                        Nat.rawCast 1 *
+                                      Nat.rawCast 1 +
+                                    0)))))
+                          (Mathlib.Tactic.Ring.add_congr
+                            (Mathlib.Tactic.Ring.neg_congr
+                              (Mathlib.Tactic.Ring.atom_pf
+                                (Real.log (ArithCoh.Faltings.RiemannRochConstruction.actualIsoJ✝ C N M hN hM e 0)))
+                              (Mathlib.Tactic.Ring.neg_add
+                                (Mathlib.Tactic.Ring.neg_mul
+                                  (Real.log (ArithCoh.Faltings.RiemannRochConstruction.actualIsoJ✝¹ C N M hN hM e 0))
+                                  (Nat.rawCast 1)
+                                  (Mathlib.Tactic.Ring.neg_one_mul
+                                    (Mathlib.Meta.NormNum.IsInt.to_raw_eq
+                                      (Mathlib.Meta.NormNum.isInt_mul (Eq.refl HMul.hMul)
+                                        (Mathlib.Meta.NormNum.IsInt.of_raw ℝ (Int.negOfNat 1))
+                                        (Mathlib.Meta.NormNum.IsNat.to_isInt (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 1))
+                                        (Eq.refl (Int.negOfNat 1))))))
+                                Mathlib.Tactic.Ring.neg_zero))
+                            (Mathlib.Tactic.Ring.atom_pf
+                              (Real.log (ArithCoh.Faltings.RiemannRochConstruction.actualIsoJ✝² C N M hN hM e 1)))
+                            (Mathlib.Tactic.Ring.add_pf_add_lt
+                              (Real.log (ArithCoh.Faltings.RiemannRochConstruction.actualIsoJ✝³ C N M hN hM e 0) ^
+                                  Nat.rawCast 1 *
+                                (Int.negOfNat 1).rawCast)
+                              (Mathlib.Tactic.Ring.add_pf_zero_add
+                                (Real.log (ArithCoh.Faltings.RiemannRochConstruction.actualIsoJ✝⁴ C N M hN hM e 1) ^
+                                      Nat.rawCast 1 *
+                                    Nat.rawCast 1 +
+                                  0))))
+                          (Mathlib.Tactic.Ring.sub_pf
+                            (Mathlib.Tactic.Ring.neg_add
+                              (Mathlib.Tactic.Ring.neg_mul
+                                (Real.log (ArithCoh.Faltings.RiemannRochConstruction.actualIsoJ✝⁵ C N M hN hM e 0))
+                                (Nat.rawCast 1)
+                                (Mathlib.Tactic.Ring.neg_one_mul
+                                  (Mathlib.Meta.NormNum.IsNat.to_raw_eq
+                                    (Mathlib.Meta.NormNum.IsInt.to_isNat
+                                      (Mathlib.Meta.NormNum.isInt_mul (Eq.refl HMul.hMul)
+                                        (Mathlib.Meta.NormNum.IsInt.of_raw ℝ (Int.negOfNat 1))
+                                        (Mathlib.Meta.NormNum.IsInt.of_raw ℝ (Int.negOfNat 1))
+                                        (Eq.refl (Int.ofNat 1)))))))
+                              (Mathlib.Tactic.Ring.neg_add
+                                (Mathlib.Tactic.Ring.neg_mul
+                                  (Real.log (ArithCoh.Faltings.RiemannRochConstruction.actualIsoJ✝⁶ C N M hN hM e 1))
+                                  (Nat.rawCast 1)
+                                  (Mathlib.Tactic.Ring.neg_one_mul
+                                    (Mathlib.Meta.NormNum.IsInt.to_raw_eq
+                                      (Mathlib.Meta.NormNum.isInt_mul (Eq.refl HMul.hMul)
+                                        (Mathlib.Meta.NormNum.IsInt.of_raw ℝ (Int.negOfNat 1))
+                                        (Mathlib.Meta.NormNum.IsNat.to_isInt (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 1))
+                                        (Eq.refl (Int.negOfNat 1))))))
+                                Mathlib.Tactic.Ring.neg_zero))
+                            (Mathlib.Tactic.Ring.add_pf_add_lt
+                              (ArithCoh.Faltings.RiemannRochConstruction.originalReferenceHaarChi✝¹⁵ C N hN ^
+                                  Nat.rawCast 1 *
+                                (Int.negOfNat 1).rawCast)
+                              (Mathlib.Tactic.Ring.add_pf_add_lt
+                                (ArithCoh.Faltings.RiemannRochConstruction.originalReferenceHaarChi✝¹⁶ C M hM ^
+                                    Nat.rawCast 1 *
+                                  Nat.rawCast 1)
+                                (Mathlib.Tactic.Ring.add_pf_zero_add
+                                  (Real.log (ArithCoh.Faltings.RiemannRochConstruction.actualIsoJ✝⁷ C N M hN hM e 0) ^
+                                        Nat.rawCast 1 *
+                                      Nat.rawCast 1 +
+                                    (Real.log (ArithCoh.Faltings.RiemannRochConstruction.actualIsoJ✝⁸ C N M hN hM e 1) ^
+                                          Nat.rawCast 1 *
+                                        (Int.negOfNat 1).rawCast +
+                                      0)))))))
+                        (Mathlib.Tactic.Ring.add_pf_add_overlap_zero
+                          (Mathlib.Tactic.Ring.add_overlap_pf_zero
+                            (ArithCoh.Faltings.RiemannRochConstruction.originalReferenceHaarChi✝¹⁷ C N hN)
+                            (Nat.rawCast 1)
+                            (Mathlib.Meta.NormNum.IsInt.to_isNat
+                              (Mathlib.Meta.NormNum.isInt_add (Eq.refl HAdd.hAdd)
+                                (Mathlib.Meta.NormNum.IsNat.to_isInt (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 1))
+                                (Mathlib.Meta.NormNum.IsInt.of_raw ℝ (Int.negOfNat 1)) (Eq.refl (Int.ofNat 0)))))
+                          (Mathlib.Tactic.Ring.add_pf_add_lt
+                            ((∑ w,
+                                  ↑w.mult *
+                                    Real.log
+                                      (νN w
+                                        (ArithCoh.Faltings.RiemannRochConstruction.originalPointVolumeElement✝²⁸ C N hN
+                                          w.embedding))) ^
+                                Nat.rawCast 1 *
+                              (Int.negOfNat 1).rawCast)
+                            (Mathlib.Tactic.Ring.add_pf_add_overlap_zero
+                              (Mathlib.Tactic.Ring.add_overlap_pf_zero
+                                (ArithCoh.Faltings.RiemannRochConstruction.originalReferenceHaarChi✝¹⁸ C M hM)
+                                (Nat.rawCast 1)
+                                (Mathlib.Meta.NormNum.IsInt.to_isNat
+                                  (Mathlib.Meta.NormNum.isInt_add (Eq.refl HAdd.hAdd)
+                                    (Mathlib.Meta.NormNum.IsInt.of_raw ℝ (Int.negOfNat 1))
+                                    (Mathlib.Meta.NormNum.IsNat.to_isInt (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 1))
+                                    (Eq.refl (Int.ofNat 0)))))
+                              (Mathlib.Tactic.Ring.add_pf_add_lt
+                                ((∑ w,
+                                      ↑w.mult *
+                                        Real.log
+                                          (ν w
+                                            (ArithCoh.Faltings.RiemannRochConstruction.originalPointVolumeElement✝²⁹ C M
+                                              hM w.embedding))) ^
+                                    Nat.rawCast 1 *
+                                  Nat.rawCast 1)
+                                (Mathlib.Tactic.Ring.add_pf_zero_add
+                                  (Real.log (ArithCoh.Faltings.RiemannRochConstruction.actualIsoJ✝⁹ C N M hN hM e 0) ^
+                                        Nat.rawCast 1 *
+                                      Nat.rawCast 1 +
+                                    (Real.log
+                                            (ArithCoh.Faltings.RiemannRochConstruction.actualIsoJ✝¹⁰ C N M hN hM e 1) ^
+                                          Nat.rawCast 1 *
+                                        (Int.negOfNat 1).rawCast +
+                                      0))))))))
+                      (Mathlib.Tactic.Ring.sub_congr
+                        (Mathlib.Tactic.Ring.sub_congr
+                          (Mathlib.Tactic.Ring.atom_pf
+                            (∑ x,
+                              ↑x.mult *
+                                Real.log
+                                  (νN x
+                                    (ArithCoh.Faltings.RiemannRochConstruction.originalPointVolumeElement✝³⁰ C N hN
+                                      x.embedding))))
+                          (Mathlib.Tactic.Ring.atom_pf
+                            (∑ x,
+                              ↑x.mult *
+                                Real.log
+                                  (ν x
+                                    (ArithCoh.Faltings.RiemannRochConstruction.originalPointVolumeElement✝³¹ C M hM
+                                      x.embedding))))
+                          (Mathlib.Tactic.Ring.sub_pf
+                            (Mathlib.Tactic.Ring.neg_add
+                              (Mathlib.Tactic.Ring.neg_mul
+                                (∑ w,
+                                  ↑w.mult *
+                                    Real.log
+                                      (ν w
+                                        (ArithCoh.Faltings.RiemannRochConstruction.originalPointVolumeElement✝³² C M hM
+                                          w.embedding)))
+                                (Nat.rawCast 1)
+                                (Mathlib.Tactic.Ring.neg_one_mul
+                                  (Mathlib.Meta.NormNum.IsInt.to_raw_eq
+                                    (Mathlib.Meta.NormNum.isInt_mul (Eq.refl HMul.hMul)
+                                      (Mathlib.Meta.NormNum.IsInt.of_raw ℝ (Int.negOfNat 1))
+                                      (Mathlib.Meta.NormNum.IsNat.to_isInt (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 1))
+                                      (Eq.refl (Int.negOfNat 1))))))
+                              Mathlib.Tactic.Ring.neg_zero)
+                            (Mathlib.Tactic.Ring.add_pf_add_lt
+                              ((∑ w,
+                                    ↑w.mult *
+                                      Real.log
+                                        (νN w
+                                          (ArithCoh.Faltings.RiemannRochConstruction.originalPointVolumeElement✝³³ C N
+                                            hN w.embedding))) ^
+                                  Nat.rawCast 1 *
+                                Nat.rawCast 1)
+                              (Mathlib.Tactic.Ring.add_pf_zero_add
+                                ((∑ w,
+                                        ↑w.mult *
+                                          Real.log
+                                            (ν w
+                                              (ArithCoh.Faltings.RiemannRochConstruction.originalPointVolumeElement✝³⁴ C
+                                                M hM w.embedding))) ^
+                                      Nat.rawCast 1 *
+                                    (Int.negOfNat 1).rawCast +
+                                  0)))))
+                        (Mathlib.Tactic.Ring.sub_congr
+                          (Mathlib.Tactic.Ring.atom_pf
+                            (Real.log (ArithCoh.Faltings.RiemannRochConstruction.actualIsoJ✝¹¹ C N M hN hM e 0)))
+                          (Mathlib.Tactic.Ring.atom_pf
+                            (Real.log (ArithCoh.Faltings.RiemannRochConstruction.actualIsoJ✝¹² C N M hN hM e 1)))
+                          (Mathlib.Tactic.Ring.sub_pf
+                            (Mathlib.Tactic.Ring.neg_add
+                              (Mathlib.Tactic.Ring.neg_mul
+                                (Real.log (ArithCoh.Faltings.RiemannRochConstruction.actualIsoJ✝¹³ C N M hN hM e 1))
+                                (Nat.rawCast 1)
+                                (Mathlib.Tactic.Ring.neg_one_mul
+                                  (Mathlib.Meta.NormNum.IsInt.to_raw_eq
+                                    (Mathlib.Meta.NormNum.isInt_mul (Eq.refl HMul.hMul)
+                                      (Mathlib.Meta.NormNum.IsInt.of_raw ℝ (Int.negOfNat 1))
+                                      (Mathlib.Meta.NormNum.IsNat.to_isInt (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 1))
+                                      (Eq.refl (Int.negOfNat 1))))))
+                              Mathlib.Tactic.Ring.neg_zero)
+                            (Mathlib.Tactic.Ring.add_pf_add_lt
+                              (Real.log (ArithCoh.Faltings.RiemannRochConstruction.actualIsoJ✝¹⁴ C N M hN hM e 0) ^
+                                  Nat.rawCast 1 *
+                                Nat.rawCast 1)
+                              (Mathlib.Tactic.Ring.add_pf_zero_add
+                                (Real.log (ArithCoh.Faltings.RiemannRochConstruction.actualIsoJ✝¹⁵ C N M hN hM e 1) ^
+                                      Nat.rawCast 1 *
+                                    (Int.negOfNat 1).rawCast +
+                                  0)))))
+                        (Mathlib.Tactic.Ring.sub_pf
+                          (Mathlib.Tactic.Ring.neg_add
+                            (Mathlib.Tactic.Ring.neg_mul
+                              (Real.log (ArithCoh.Faltings.RiemannRochConstruction.actualIsoJ✝¹⁶ C N M hN hM e 0))
+                              (Nat.rawCast 1)
+                              (Mathlib.Tactic.Ring.neg_one_mul
+                                (Mathlib.Meta.NormNum.IsInt.to_raw_eq
+                                  (Mathlib.Meta.NormNum.isInt_mul (Eq.refl HMul.hMul)
+                                    (Mathlib.Meta.NormNum.IsInt.of_raw ℝ (Int.negOfNat 1))
+                                    (Mathlib.Meta.NormNum.IsNat.to_isInt (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 1))
+                                    (Eq.refl (Int.negOfNat 1))))))
+                            (Mathlib.Tactic.Ring.neg_add
+                              (Mathlib.Tactic.Ring.neg_mul
+                                (Real.log (ArithCoh.Faltings.RiemannRochConstruction.actualIsoJ✝¹⁷ C N M hN hM e 1))
+                                (Nat.rawCast 1)
+                                (Mathlib.Tactic.Ring.neg_one_mul
+                                  (Mathlib.Meta.NormNum.IsNat.to_raw_eq
+                                    (Mathlib.Meta.NormNum.IsInt.to_isNat
+                                      (Mathlib.Meta.NormNum.isInt_mul (Eq.refl HMul.hMul)
+                                        (Mathlib.Meta.NormNum.IsInt.of_raw ℝ (Int.negOfNat 1))
+                                        (Mathlib.Meta.NormNum.IsInt.of_raw ℝ (Int.negOfNat 1))
+                                        (Eq.refl (Int.ofNat 1)))))))
+                              Mathlib.Tactic.Ring.neg_zero))
+                          (Mathlib.Tactic.Ring.add_pf_add_lt
+                            ((∑ w,
+                                  ↑w.mult *
+                                    Real.log
+                                      (νN w
+                                        (ArithCoh.Faltings.RiemannRochConstruction.originalPointVolumeElement✝³⁵ C N hN
+                                          w.embedding))) ^
+                                Nat.rawCast 1 *
+                              Nat.rawCast 1)
+                            (Mathlib.Tactic.Ring.add_pf_add_lt
+                              ((∑ w,
+                                    ↑w.mult *
+                                      Real.log
+                                        (ν w
+                                          (ArithCoh.Faltings.RiemannRochConstruction.originalPointVolumeElement✝³⁶ C M
+                                            hM w.embedding))) ^
+                                  Nat.rawCast 1 *
+                                (Int.negOfNat 1).rawCast)
+                              (Mathlib.Tactic.Ring.add_pf_zero_add
+                                (Real.log (ArithCoh.Faltings.RiemannRochConstruction.actualIsoJ✝¹⁸ C N M hN hM e 0) ^
+                                      Nat.rawCast 1 *
+                                    (Int.negOfNat 1).rawCast +
+                                  (Real.log (ArithCoh.Faltings.RiemannRochConstruction.actualIsoJ✝¹⁹ C N M hN hM e 1) ^
+                                        Nat.rawCast 1 *
+                                      Nat.rawCast 1 +
+                                    0)))))))
+                      (Mathlib.Tactic.Ring.add_pf_add_overlap_zero
+                        (Mathlib.Tactic.Ring.add_overlap_pf_zero
+                          (∑ w,
+                            ↑w.mult *
+                              Real.log
+                                (νN w
+                                  (ArithCoh.Faltings.RiemannRochConstruction.originalPointVolumeElement✝³⁷ C N hN
+                                    w.embedding)))
+                          (Nat.rawCast 1)
+                          (Mathlib.Meta.NormNum.IsInt.to_isNat
+                            (Mathlib.Meta.NormNum.isInt_add (Eq.refl HAdd.hAdd)
+                              (Mathlib.Meta.NormNum.IsInt.of_raw ℝ (Int.negOfNat 1))
+                              (Mathlib.Meta.NormNum.IsNat.to_isInt (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 1))
+                              (Eq.refl (Int.ofNat 0)))))
+                        (Mathlib.Tactic.Ring.add_pf_add_overlap_zero
+                          (Mathlib.Tactic.Ring.add_overlap_pf_zero
+                            (∑ w,
+                              ↑w.mult *
+                                Real.log
+                                  (ν w
+                                    (ArithCoh.Faltings.RiemannRochConstruction.originalPointVolumeElement✝³⁸ C M hM
+                                      w.embedding)))
+                            (Nat.rawCast 1)
+                            (Mathlib.Meta.NormNum.IsInt.to_isNat
+                              (Mathlib.Meta.NormNum.isInt_add (Eq.refl HAdd.hAdd)
+                                (Mathlib.Meta.NormNum.IsNat.to_isInt (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 1))
+                                (Mathlib.Meta.NormNum.IsInt.of_raw ℝ (Int.negOfNat 1)) (Eq.refl (Int.ofNat 0)))))
+                          (Mathlib.Tactic.Ring.add_pf_add_overlap_zero
+                            (Mathlib.Tactic.Ring.add_overlap_pf_zero
+                              (Real.log (ArithCoh.Faltings.RiemannRochConstruction.actualIsoJ✝²⁰ C N M hN hM e 0))
+                              (Nat.rawCast 1)
+                              (Mathlib.Meta.NormNum.IsInt.to_isNat
+                                (Mathlib.Meta.NormNum.isInt_add (Eq.refl HAdd.hAdd)
+                                  (Mathlib.Meta.NormNum.IsNat.to_isInt (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 1))
+                                  (Mathlib.Meta.NormNum.IsInt.of_raw ℝ (Int.negOfNat 1)) (Eq.refl (Int.ofNat 0)))))
+                            (Mathlib.Tactic.Ring.add_pf_add_overlap_zero
+                              (Mathlib.Tactic.Ring.add_overlap_pf_zero
+                                (Real.log (ArithCoh.Faltings.RiemannRochConstruction.actualIsoJ✝²¹ C N M hN hM e 1))
+                                (Nat.rawCast 1)
+                                (Mathlib.Meta.NormNum.IsInt.to_isNat
+                                  (Mathlib.Meta.NormNum.isInt_add (Eq.refl HAdd.hAdd)
+                                    (Mathlib.Meta.NormNum.IsInt.of_raw ℝ (Int.negOfNat 1))
+                                    (Mathlib.Meta.NormNum.IsNat.to_isInt (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 1))
+                                    (Eq.refl (Int.ofNat 0)))))
+                              (Mathlib.Tactic.Ring.add_pf_zero_add 0))))))
+                    (Mathlib.Tactic.Ring.cast_zero (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_zero))))
+                (Mathlib.Tactic.Linarith.lt_of_lt_of_eq
+                  (Mathlib.Tactic.Linarith.lt_of_lt_of_eq (Mathlib.Tactic.Linarith.sub_neg_of_lt a)
+                    (sub_eq_zero_of_eq href))
+                  (sub_eq_zero_of_eq
+                    (Eq.mp
+                      (congrArg
+                        (fun _a =>
+                          ∑ x,
+                                ↑x.mult *
+                                  Real.log
+                                    (νN x
+                                      (ArithCoh.Faltings.RiemannRochConstruction.originalPointVolumeElement✝³⁹ C N hN
+                                        x.embedding)) -
+                              ∑ x,
+                                ↑x.mult *
+                                  Real.log
+                                    (ν x
+                                      (ArithCoh.Faltings.RiemannRochConstruction.originalPointVolumeElement✝⁴⁰ C M hM
+                                        x.embedding)) =
+                            Real.log (ArithCoh.Faltings.RiemannRochConstruction.actualIsoJ✝²² C N M hN hM e 0) - _a)
+                        (Eq.symm (ArithCoh.Faltings.RiemannRochConstruction.actualIsoJ_weightedLog✝ C N M hN hM e 1)))
+                      (Eq.mp
+                        (congrArg
+                          (fun _a =>
+                            ∑ x,
+                                  ↑x.mult *
+                                    Real.log
+                                      (νN x
+                                        (ArithCoh.Faltings.RiemannRochConstruction.originalPointVolumeElement✝⁴¹ C N hN
+                                          x.embedding)) -
+                                ∑ x,
+                                  ↑x.mult *
+                                    Real.log
+                                      (ν x
+                                        (ArithCoh.Faltings.RiemannRochConstruction.originalPointVolumeElement✝⁴² C M hM
+                                          x.embedding)) =
+                              _a -
+                                ∑ x,
+                                  ↑x.mult *
+                                    Real.log
+                                      ‖x.embedding
+                                          (ArithCoh.Faltings.RiemannRochConstruction.actualIsoMatrix✝³⁰ C N M hN hM e
+                                              1).det‖)
+                          (Eq.symm
+                            (ArithCoh.Faltings.RiemannRochConstruction.actualIsoJ_weightedLog✝¹ C N M hN hM e 0)))
+                        (Eq.mp
+                          (congr
+                            (congrArg Eq
+                              (Eq.trans
+                                (Finset.sum_congr (Eq.refl Finset.univ) fun x a =>
+                                  mul_sub (↑x.mult)
+                                    (Real.log
+                                      (νN x
+                                        (ArithCoh.Faltings.RiemannRochConstruction.originalPointVolumeElement✝⁴³ C N hN
+                                          x.embedding)))
+                                    (Real.log
+                                      (ν x
+                                        (ArithCoh.Faltings.RiemannRochConstruction.originalPointVolumeElement✝⁴⁴ C M hM
+                                          x.embedding))))
+                                (Finset.sum_sub_distrib
+                                  (fun x =>
+                                    ↑x.mult *
+                                      Real.log
+                                        (νN x
+                                          (ArithCoh.Faltings.RiemannRochConstruction.originalPointVolumeElement✝⁴⁵ C N
+                                            hN x.embedding)))
+                                  fun x =>
+                                  ↑x.mult *
+                                    Real.log
+                                      (ν x
+                                        (ArithCoh.Faltings.RiemannRochConstruction.originalPointVolumeElement✝⁴⁶ C M hM
+                                          x.embedding)))))
+                            (Eq.trans
+                              (Finset.sum_congr (Eq.refl Finset.univ) fun x a =>
+                                mul_sub (↑x.mult)
+                                  (Real.log
+                                    ‖x.embedding
+                                        (ArithCoh.Faltings.RiemannRochConstruction.actualIsoMatrix✝³¹ C N M hN hM e
+                                            0).det‖)
+                                  (Real.log
+                                    ‖x.embedding
+                                        (ArithCoh.Faltings.RiemannRochConstruction.actualIsoMatrix✝³² C N M hN hM e
+                                            1).det‖))
+                              (Finset.sum_sub_distrib
+                                (fun x =>
+                                  ↑x.mult *
+                                    Real.log
+                                      ‖x.embedding
+                                          (ArithCoh.Faltings.RiemannRochConstruction.actualIsoMatrix✝³³ C N M hN hM e
+                                              0).det‖)
+                                fun x =>
+                                ↑x.mult *
+                                  Real.log
+                                    ‖x.embedding
+                                        (ArithCoh.Faltings.RiemannRochConstruction.actualIsoMatrix✝³⁴ C N M hN hM e
+                                            1).det‖)))
+                          hs)))))))
+          (Not.intro fun a =>
+            Mathlib.Tactic.Linarith.lt_irrefl
+              (Eq.mp
+                (congrArg (fun _a => _a < 0)
+                  (Mathlib.Tactic.Ring.of_eq
+                    (Mathlib.Tactic.Ring.add_congr
+                      (Mathlib.Tactic.Ring.add_congr
+                        (Mathlib.Tactic.Ring.sub_congr
+                          (Mathlib.Tactic.Ring.sub_congr
+                            (Mathlib.Tactic.Ring.atom_pf
+                              (ArithCoh.Faltings.RiemannRochConstruction.originalReferenceHaarChi✝¹⁹ C M hM))
+                            (Mathlib.Tactic.Ring.atom_pf
+                              (∑ w,
+                                ↑w.mult *
+                                  Real.log
+                                    (ν w
+                                      (ArithCoh.Faltings.RiemannRochConstruction.originalPointVolumeElement✝⁴⁷ C M hM
+                                        w.embedding))))
+                            (Mathlib.Tactic.Ring.sub_pf
+                              (Mathlib.Tactic.Ring.neg_add
+                                (Mathlib.Tactic.Ring.neg_mul
+                                  (∑ w,
+                                    ↑w.mult *
+                                      Real.log
+                                        (ν w
+                                          (ArithCoh.Faltings.RiemannRochConstruction.originalPointVolumeElement✝⁴⁸ C M
+                                            hM w.embedding)))
+                                  (Nat.rawCast 1)
+                                  (Mathlib.Tactic.Ring.neg_one_mul
+                                    (Mathlib.Meta.NormNum.IsInt.to_raw_eq
+                                      (Mathlib.Meta.NormNum.isInt_mul (Eq.refl HMul.hMul)
+                                        (Mathlib.Meta.NormNum.IsInt.of_raw ℝ (Int.negOfNat 1))
+                                        (Mathlib.Meta.NormNum.IsNat.to_isInt (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 1))
+                                        (Eq.refl (Int.negOfNat 1))))))
+                                Mathlib.Tactic.Ring.neg_zero)
+                              (Mathlib.Tactic.Ring.add_pf_add_lt
+                                (ArithCoh.Faltings.RiemannRochConstruction.originalReferenceHaarChi✝²⁰ C M hM ^
+                                    Nat.rawCast 1 *
+                                  Nat.rawCast 1)
+                                (Mathlib.Tactic.Ring.add_pf_zero_add
+                                  ((∑ w,
+                                          ↑w.mult *
+                                            Real.log
+                                              (ν w
+                                                (ArithCoh.Faltings.RiemannRochConstruction.originalPointVolumeElement✝⁴⁹
+                                                  C M hM w.embedding))) ^
+                                        Nat.rawCast 1 *
+                                      (Int.negOfNat 1).rawCast +
+                                    0)))))
+                          (Mathlib.Tactic.Ring.sub_congr
+                            (Mathlib.Tactic.Ring.atom_pf
+                              (ArithCoh.Faltings.RiemannRochConstruction.originalReferenceHaarChi✝²¹ C N hN))
+                            (Mathlib.Tactic.Ring.atom_pf
+                              (∑ w,
+                                ↑w.mult *
+                                  Real.log
+                                    (νN w
+                                      (ArithCoh.Faltings.RiemannRochConstruction.originalPointVolumeElement✝⁵⁰ C N hN
+                                        w.embedding))))
+                            (Mathlib.Tactic.Ring.sub_pf
+                              (Mathlib.Tactic.Ring.neg_add
+                                (Mathlib.Tactic.Ring.neg_mul
+                                  (∑ w,
+                                    ↑w.mult *
+                                      Real.log
+                                        (νN w
+                                          (ArithCoh.Faltings.RiemannRochConstruction.originalPointVolumeElement✝⁵¹ C N
+                                            hN w.embedding)))
+                                  (Nat.rawCast 1)
+                                  (Mathlib.Tactic.Ring.neg_one_mul
+                                    (Mathlib.Meta.NormNum.IsInt.to_raw_eq
+                                      (Mathlib.Meta.NormNum.isInt_mul (Eq.refl HMul.hMul)
+                                        (Mathlib.Meta.NormNum.IsInt.of_raw ℝ (Int.negOfNat 1))
+                                        (Mathlib.Meta.NormNum.IsNat.to_isInt (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 1))
+                                        (Eq.refl (Int.negOfNat 1))))))
+                                Mathlib.Tactic.Ring.neg_zero)
+                              (Mathlib.Tactic.Ring.add_pf_add_lt
+                                (ArithCoh.Faltings.RiemannRochConstruction.originalReferenceHaarChi✝²² C N hN ^
+                                    Nat.rawCast 1 *
+                                  Nat.rawCast 1)
+                                (Mathlib.Tactic.Ring.add_pf_zero_add
+                                  ((∑ w,
+                                          ↑w.mult *
+                                            Real.log
+                                              (νN w
+                                                (ArithCoh.Faltings.RiemannRochConstruction.originalPointVolumeElement✝⁵²
+                                                  C N hN w.embedding))) ^
+                                        Nat.rawCast 1 *
+                                      (Int.negOfNat 1).rawCast +
+                                    0)))))
+                          (Mathlib.Tactic.Ring.sub_pf
+                            (Mathlib.Tactic.Ring.neg_add
+                              (Mathlib.Tactic.Ring.neg_mul
+                                (ArithCoh.Faltings.RiemannRochConstruction.originalReferenceHaarChi✝²³ C N hN)
+                                (Nat.rawCast 1)
+                                (Mathlib.Tactic.Ring.neg_one_mul
+                                  (Mathlib.Meta.NormNum.IsInt.to_raw_eq
+                                    (Mathlib.Meta.NormNum.isInt_mul (Eq.refl HMul.hMul)
+                                      (Mathlib.Meta.NormNum.IsInt.of_raw ℝ (Int.negOfNat 1))
+                                      (Mathlib.Meta.NormNum.IsNat.to_isInt (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 1))
+                                      (Eq.refl (Int.negOfNat 1))))))
+                              (Mathlib.Tactic.Ring.neg_add
+                                (Mathlib.Tactic.Ring.neg_mul
+                                  (∑ w,
+                                    ↑w.mult *
+                                      Real.log
+                                        (νN w
+                                          (ArithCoh.Faltings.RiemannRochConstruction.originalPointVolumeElement✝⁵³ C N
+                                            hN w.embedding)))
+                                  (Nat.rawCast 1)
+                                  (Mathlib.Tactic.Ring.neg_one_mul
+                                    (Mathlib.Meta.NormNum.IsNat.to_raw_eq
+                                      (Mathlib.Meta.NormNum.IsInt.to_isNat
+                                        (Mathlib.Meta.NormNum.isInt_mul (Eq.refl HMul.hMul)
+                                          (Mathlib.Meta.NormNum.IsInt.of_raw ℝ (Int.negOfNat 1))
+                                          (Mathlib.Meta.NormNum.IsInt.of_raw ℝ (Int.negOfNat 1))
+                                          (Eq.refl (Int.ofNat 1)))))))
+                                Mathlib.Tactic.Ring.neg_zero))
+                            (Mathlib.Tactic.Ring.add_pf_add_lt
+                              (ArithCoh.Faltings.RiemannRochConstruction.originalReferenceHaarChi✝²⁴ C M hM ^
+                                  Nat.rawCast 1 *
+                                Nat.rawCast 1)
+                              (Mathlib.Tactic.Ring.add_pf_add_lt
+                                ((∑ w,
+                                      ↑w.mult *
+                                        Real.log
+                                          (ν w
+                                            (ArithCoh.Faltings.RiemannRochConstruction.originalPointVolumeElement✝⁵⁴ C M
+                                              hM w.embedding))) ^
+                                    Nat.rawCast 1 *
+                                  (Int.negOfNat 1).rawCast)
+                                (Mathlib.Tactic.Ring.add_pf_zero_add
+                                  (ArithCoh.Faltings.RiemannRochConstruction.originalReferenceHaarChi✝²⁵ C N hN ^
+                                        Nat.rawCast 1 *
+                                      (Int.negOfNat 1).rawCast +
+                                    ((∑ w,
+                                            ↑w.mult *
+                                              Real.log
+                                                (νN w
+                                                  (ArithCoh.Faltings.RiemannRochConstruction.originalPointVolumeElement✝⁵⁵
+                                                    C N hN w.embedding))) ^
+                                          Nat.rawCast 1 *
+                                        Nat.rawCast 1 +
+                                      0)))))))
+                        (Mathlib.Tactic.Ring.neg_congr
+                          (Mathlib.Tactic.Ring.sub_congr
+                            (Mathlib.Tactic.Ring.sub_congr
+                              (Mathlib.Tactic.Ring.atom_pf
+                                (ArithCoh.Faltings.RiemannRochConstruction.originalReferenceHaarChi✝²⁶ C M hM))
+                              (Mathlib.Tactic.Ring.atom_pf
+                                (ArithCoh.Faltings.RiemannRochConstruction.originalReferenceHaarChi✝²⁷ C N hN))
+                              (Mathlib.Tactic.Ring.sub_pf
+                                (Mathlib.Tactic.Ring.neg_add
+                                  (Mathlib.Tactic.Ring.neg_mul
+                                    (ArithCoh.Faltings.RiemannRochConstruction.originalReferenceHaarChi✝²⁸ C N hN)
+                                    (Nat.rawCast 1)
+                                    (Mathlib.Tactic.Ring.neg_one_mul
+                                      (Mathlib.Meta.NormNum.IsInt.to_raw_eq
+                                        (Mathlib.Meta.NormNum.isInt_mul (Eq.refl HMul.hMul)
+                                          (Mathlib.Meta.NormNum.IsInt.of_raw ℝ (Int.negOfNat 1))
+                                          (Mathlib.Meta.NormNum.IsNat.to_isInt (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 1))
+                                          (Eq.refl (Int.negOfNat 1))))))
+                                  Mathlib.Tactic.Ring.neg_zero)
+                                (Mathlib.Tactic.Ring.add_pf_add_lt
+                                  (ArithCoh.Faltings.RiemannRochConstruction.originalReferenceHaarChi✝²⁹ C M hM ^
+                                      Nat.rawCast 1 *
+                                    Nat.rawCast 1)
+                                  (Mathlib.Tactic.Ring.add_pf_zero_add
+                                    (ArithCoh.Faltings.RiemannRochConstruction.originalReferenceHaarChi✝³⁰ C N hN ^
+                                          Nat.rawCast 1 *
+                                        (Int.negOfNat 1).rawCast +
+                                      0)))))
+                            (Mathlib.Tactic.Ring.add_congr
+                              (Mathlib.Tactic.Ring.neg_congr
+                                (Mathlib.Tactic.Ring.atom_pf
+                                  (Real.log (ArithCoh.Faltings.RiemannRochConstruction.actualIsoJ✝²³ C N M hN hM e 0)))
+                                (Mathlib.Tactic.Ring.neg_add
+                                  (Mathlib.Tactic.Ring.neg_mul
+                                    (Real.log (ArithCoh.Faltings.RiemannRochConstruction.actualIsoJ✝²⁴ C N M hN hM e 0))
+                                    (Nat.rawCast 1)
+                                    (Mathlib.Tactic.Ring.neg_one_mul
+                                      (Mathlib.Meta.NormNum.IsInt.to_raw_eq
+                                        (Mathlib.Meta.NormNum.isInt_mul (Eq.refl HMul.hMul)
+                                          (Mathlib.Meta.NormNum.IsInt.of_raw ℝ (Int.negOfNat 1))
+                                          (Mathlib.Meta.NormNum.IsNat.to_isInt (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 1))
+                                          (Eq.refl (Int.negOfNat 1))))))
+                                  Mathlib.Tactic.Ring.neg_zero))
+                              (Mathlib.Tactic.Ring.atom_pf
+                                (Real.log (ArithCoh.Faltings.RiemannRochConstruction.actualIsoJ✝²⁵ C N M hN hM e 1)))
+                              (Mathlib.Tactic.Ring.add_pf_add_lt
+                                (Real.log (ArithCoh.Faltings.RiemannRochConstruction.actualIsoJ✝²⁶ C N M hN hM e 0) ^
+                                    Nat.rawCast 1 *
+                                  (Int.negOfNat 1).rawCast)
+                                (Mathlib.Tactic.Ring.add_pf_zero_add
+                                  (Real.log (ArithCoh.Faltings.RiemannRochConstruction.actualIsoJ✝²⁷ C N M hN hM e 1) ^
+                                        Nat.rawCast 1 *
+                                      Nat.rawCast 1 +
+                                    0))))
+                            (Mathlib.Tactic.Ring.sub_pf
+                              (Mathlib.Tactic.Ring.neg_add
+                                (Mathlib.Tactic.Ring.neg_mul
+                                  (Real.log (ArithCoh.Faltings.RiemannRochConstruction.actualIsoJ✝²⁸ C N M hN hM e 0))
+                                  (Nat.rawCast 1)
+                                  (Mathlib.Tactic.Ring.neg_one_mul
+                                    (Mathlib.Meta.NormNum.IsNat.to_raw_eq
+                                      (Mathlib.Meta.NormNum.IsInt.to_isNat
+                                        (Mathlib.Meta.NormNum.isInt_mul (Eq.refl HMul.hMul)
+                                          (Mathlib.Meta.NormNum.IsInt.of_raw ℝ (Int.negOfNat 1))
+                                          (Mathlib.Meta.NormNum.IsInt.of_raw ℝ (Int.negOfNat 1))
+                                          (Eq.refl (Int.ofNat 1)))))))
+                                (Mathlib.Tactic.Ring.neg_add
+                                  (Mathlib.Tactic.Ring.neg_mul
+                                    (Real.log (ArithCoh.Faltings.RiemannRochConstruction.actualIsoJ✝²⁹ C N M hN hM e 1))
+                                    (Nat.rawCast 1)
+                                    (Mathlib.Tactic.Ring.neg_one_mul
+                                      (Mathlib.Meta.NormNum.IsInt.to_raw_eq
+                                        (Mathlib.Meta.NormNum.isInt_mul (Eq.refl HMul.hMul)
+                                          (Mathlib.Meta.NormNum.IsInt.of_raw ℝ (Int.negOfNat 1))
+                                          (Mathlib.Meta.NormNum.IsNat.to_isInt (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 1))
+                                          (Eq.refl (Int.negOfNat 1))))))
+                                  Mathlib.Tactic.Ring.neg_zero))
+                              (Mathlib.Tactic.Ring.add_pf_add_lt
+                                (ArithCoh.Faltings.RiemannRochConstruction.originalReferenceHaarChi✝³¹ C M hM ^
+                                    Nat.rawCast 1 *
+                                  Nat.rawCast 1)
+                                (Mathlib.Tactic.Ring.add_pf_add_lt
+                                  (ArithCoh.Faltings.RiemannRochConstruction.originalReferenceHaarChi✝³² C N hN ^
+                                      Nat.rawCast 1 *
+                                    (Int.negOfNat 1).rawCast)
+                                  (Mathlib.Tactic.Ring.add_pf_zero_add
+                                    (Real.log
+                                            (ArithCoh.Faltings.RiemannRochConstruction.actualIsoJ✝³⁰ C N M hN hM e 0) ^
+                                          Nat.rawCast 1 *
+                                        Nat.rawCast 1 +
+                                      (Real.log
+                                              (ArithCoh.Faltings.RiemannRochConstruction.actualIsoJ✝³¹ C N M hN hM e
+                                                1) ^
+                                            Nat.rawCast 1 *
+                                          (Int.negOfNat 1).rawCast +
+                                        0)))))))
+                          (Mathlib.Tactic.Ring.neg_add
+                            (Mathlib.Tactic.Ring.neg_mul
+                              (ArithCoh.Faltings.RiemannRochConstruction.originalReferenceHaarChi✝³³ C M hM)
+                              (Nat.rawCast 1)
+                              (Mathlib.Tactic.Ring.neg_one_mul
+                                (Mathlib.Meta.NormNum.IsInt.to_raw_eq
+                                  (Mathlib.Meta.NormNum.isInt_mul (Eq.refl HMul.hMul)
+                                    (Mathlib.Meta.NormNum.IsInt.of_raw ℝ (Int.negOfNat 1))
+                                    (Mathlib.Meta.NormNum.IsNat.to_isInt (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 1))
+                                    (Eq.refl (Int.negOfNat 1))))))
+                            (Mathlib.Tactic.Ring.neg_add
+                              (Mathlib.Tactic.Ring.neg_mul
+                                (ArithCoh.Faltings.RiemannRochConstruction.originalReferenceHaarChi✝³⁴ C N hN)
+                                (Nat.rawCast 1)
+                                (Mathlib.Tactic.Ring.neg_one_mul
+                                  (Mathlib.Meta.NormNum.IsNat.to_raw_eq
+                                    (Mathlib.Meta.NormNum.IsInt.to_isNat
+                                      (Mathlib.Meta.NormNum.isInt_mul (Eq.refl HMul.hMul)
+                                        (Mathlib.Meta.NormNum.IsInt.of_raw ℝ (Int.negOfNat 1))
+                                        (Mathlib.Meta.NormNum.IsInt.of_raw ℝ (Int.negOfNat 1))
+                                        (Eq.refl (Int.ofNat 1)))))))
+                              (Mathlib.Tactic.Ring.neg_add
+                                (Mathlib.Tactic.Ring.neg_mul
+                                  (Real.log (ArithCoh.Faltings.RiemannRochConstruction.actualIsoJ✝³² C N M hN hM e 0))
+                                  (Nat.rawCast 1)
+                                  (Mathlib.Tactic.Ring.neg_one_mul
+                                    (Mathlib.Meta.NormNum.IsInt.to_raw_eq
+                                      (Mathlib.Meta.NormNum.isInt_mul (Eq.refl HMul.hMul)
+                                        (Mathlib.Meta.NormNum.IsInt.of_raw ℝ (Int.negOfNat 1))
+                                        (Mathlib.Meta.NormNum.IsNat.to_isInt (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 1))
+                                        (Eq.refl (Int.negOfNat 1))))))
+                                (Mathlib.Tactic.Ring.neg_add
+                                  (Mathlib.Tactic.Ring.neg_mul
+                                    (Real.log (ArithCoh.Faltings.RiemannRochConstruction.actualIsoJ✝³³ C N M hN hM e 1))
+                                    (Nat.rawCast 1)
+                                    (Mathlib.Tactic.Ring.neg_one_mul
+                                      (Mathlib.Meta.NormNum.IsNat.to_raw_eq
+                                        (Mathlib.Meta.NormNum.IsInt.to_isNat
+                                          (Mathlib.Meta.NormNum.isInt_mul (Eq.refl HMul.hMul)
+                                            (Mathlib.Meta.NormNum.IsInt.of_raw ℝ (Int.negOfNat 1))
+                                            (Mathlib.Meta.NormNum.IsInt.of_raw ℝ (Int.negOfNat 1))
+                                            (Eq.refl (Int.ofNat 1)))))))
+                                  Mathlib.Tactic.Ring.neg_zero)))))
+                        (Mathlib.Tactic.Ring.add_pf_add_overlap_zero
+                          (Mathlib.Tactic.Ring.add_overlap_pf_zero
+                            (ArithCoh.Faltings.RiemannRochConstruction.originalReferenceHaarChi✝³⁵ C M hM)
+                            (Nat.rawCast 1)
+                            (Mathlib.Meta.NormNum.IsInt.to_isNat
+                              (Mathlib.Meta.NormNum.isInt_add (Eq.refl HAdd.hAdd)
+                                (Mathlib.Meta.NormNum.IsNat.to_isInt (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 1))
+                                (Mathlib.Meta.NormNum.IsInt.of_raw ℝ (Int.negOfNat 1)) (Eq.refl (Int.ofNat 0)))))
+                          (Mathlib.Tactic.Ring.add_pf_add_lt
+                            ((∑ w,
+                                  ↑w.mult *
+                                    Real.log
+                                      (ν w
+                                        (ArithCoh.Faltings.RiemannRochConstruction.originalPointVolumeElement✝⁵⁶ C M hM
+                                          w.embedding))) ^
+                                Nat.rawCast 1 *
+                              (Int.negOfNat 1).rawCast)
+                            (Mathlib.Tactic.Ring.add_pf_add_overlap_zero
+                              (Mathlib.Tactic.Ring.add_overlap_pf_zero
+                                (ArithCoh.Faltings.RiemannRochConstruction.originalReferenceHaarChi✝³⁶ C N hN)
+                                (Nat.rawCast 1)
+                                (Mathlib.Meta.NormNum.IsInt.to_isNat
+                                  (Mathlib.Meta.NormNum.isInt_add (Eq.refl HAdd.hAdd)
+                                    (Mathlib.Meta.NormNum.IsInt.of_raw ℝ (Int.negOfNat 1))
+                                    (Mathlib.Meta.NormNum.IsNat.to_isInt (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 1))
+                                    (Eq.refl (Int.ofNat 0)))))
+                              (Mathlib.Tactic.Ring.add_pf_add_lt
+                                ((∑ w,
+                                      ↑w.mult *
+                                        Real.log
+                                          (νN w
+                                            (ArithCoh.Faltings.RiemannRochConstruction.originalPointVolumeElement✝⁵⁷ C N
+                                              hN w.embedding))) ^
+                                    Nat.rawCast 1 *
+                                  Nat.rawCast 1)
+                                (Mathlib.Tactic.Ring.add_pf_zero_add
+                                  (Real.log (ArithCoh.Faltings.RiemannRochConstruction.actualIsoJ✝³⁴ C N M hN hM e 0) ^
+                                        Nat.rawCast 1 *
+                                      (Int.negOfNat 1).rawCast +
+                                    (Real.log
+                                            (ArithCoh.Faltings.RiemannRochConstruction.actualIsoJ✝³⁵ C N M hN hM e 1) ^
+                                          Nat.rawCast 1 *
+                                        Nat.rawCast 1 +
+                                      0))))))))
+                      (Mathlib.Tactic.Ring.neg_congr
+                        (Mathlib.Tactic.Ring.sub_congr
+                          (Mathlib.Tactic.Ring.sub_congr
+                            (Mathlib.Tactic.Ring.atom_pf
+                              (∑ x,
+                                ↑x.mult *
+                                  Real.log
+                                    (νN x
+                                      (ArithCoh.Faltings.RiemannRochConstruction.originalPointVolumeElement✝⁵⁸ C N hN
+                                        x.embedding))))
+                            (Mathlib.Tactic.Ring.atom_pf
+                              (∑ x,
+                                ↑x.mult *
+                                  Real.log
+                                    (ν x
+                                      (ArithCoh.Faltings.RiemannRochConstruction.originalPointVolumeElement✝⁵⁹ C M hM
+                                        x.embedding))))
+                            (Mathlib.Tactic.Ring.sub_pf
+                              (Mathlib.Tactic.Ring.neg_add
+                                (Mathlib.Tactic.Ring.neg_mul
+                                  (∑ w,
+                                    ↑w.mult *
+                                      Real.log
+                                        (ν w
+                                          (ArithCoh.Faltings.RiemannRochConstruction.originalPointVolumeElement✝⁶⁰ C M
+                                            hM w.embedding)))
+                                  (Nat.rawCast 1)
+                                  (Mathlib.Tactic.Ring.neg_one_mul
+                                    (Mathlib.Meta.NormNum.IsInt.to_raw_eq
+                                      (Mathlib.Meta.NormNum.isInt_mul (Eq.refl HMul.hMul)
+                                        (Mathlib.Meta.NormNum.IsInt.of_raw ℝ (Int.negOfNat 1))
+                                        (Mathlib.Meta.NormNum.IsNat.to_isInt (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 1))
+                                        (Eq.refl (Int.negOfNat 1))))))
+                                Mathlib.Tactic.Ring.neg_zero)
+                              (Mathlib.Tactic.Ring.add_pf_add_gt
+                                ((∑ w,
+                                      ↑w.mult *
+                                        Real.log
+                                          (ν w
+                                            (ArithCoh.Faltings.RiemannRochConstruction.originalPointVolumeElement✝⁶¹ C M
+                                              hM w.embedding))) ^
+                                    Nat.rawCast 1 *
+                                  (Int.negOfNat 1).rawCast)
+                                (Mathlib.Tactic.Ring.add_pf_add_zero
+                                  ((∑ w,
+                                          ↑w.mult *
+                                            Real.log
+                                              (νN w
+                                                (ArithCoh.Faltings.RiemannRochConstruction.originalPointVolumeElement✝⁶²
+                                                  C N hN w.embedding))) ^
+                                        Nat.rawCast 1 *
+                                      Nat.rawCast 1 +
+                                    0)))))
+                          (Mathlib.Tactic.Ring.sub_congr
+                            (Mathlib.Tactic.Ring.atom_pf
+                              (Real.log (ArithCoh.Faltings.RiemannRochConstruction.actualIsoJ✝³⁶ C N M hN hM e 0)))
+                            (Mathlib.Tactic.Ring.atom_pf
+                              (Real.log (ArithCoh.Faltings.RiemannRochConstruction.actualIsoJ✝³⁷ C N M hN hM e 1)))
+                            (Mathlib.Tactic.Ring.sub_pf
+                              (Mathlib.Tactic.Ring.neg_add
+                                (Mathlib.Tactic.Ring.neg_mul
+                                  (Real.log (ArithCoh.Faltings.RiemannRochConstruction.actualIsoJ✝³⁸ C N M hN hM e 1))
+                                  (Nat.rawCast 1)
+                                  (Mathlib.Tactic.Ring.neg_one_mul
+                                    (Mathlib.Meta.NormNum.IsInt.to_raw_eq
+                                      (Mathlib.Meta.NormNum.isInt_mul (Eq.refl HMul.hMul)
+                                        (Mathlib.Meta.NormNum.IsInt.of_raw ℝ (Int.negOfNat 1))
+                                        (Mathlib.Meta.NormNum.IsNat.to_isInt (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 1))
+                                        (Eq.refl (Int.negOfNat 1))))))
+                                Mathlib.Tactic.Ring.neg_zero)
+                              (Mathlib.Tactic.Ring.add_pf_add_lt
+                                (Real.log (ArithCoh.Faltings.RiemannRochConstruction.actualIsoJ✝³⁹ C N M hN hM e 0) ^
+                                    Nat.rawCast 1 *
+                                  Nat.rawCast 1)
+                                (Mathlib.Tactic.Ring.add_pf_zero_add
+                                  (Real.log (ArithCoh.Faltings.RiemannRochConstruction.actualIsoJ✝⁴⁰ C N M hN hM e 1) ^
+                                        Nat.rawCast 1 *
+                                      (Int.negOfNat 1).rawCast +
+                                    0)))))
+                          (Mathlib.Tactic.Ring.sub_pf
+                            (Mathlib.Tactic.Ring.neg_add
+                              (Mathlib.Tactic.Ring.neg_mul
+                                (Real.log (ArithCoh.Faltings.RiemannRochConstruction.actualIsoJ✝⁴¹ C N M hN hM e 0))
+                                (Nat.rawCast 1)
+                                (Mathlib.Tactic.Ring.neg_one_mul
+                                  (Mathlib.Meta.NormNum.IsInt.to_raw_eq
+                                    (Mathlib.Meta.NormNum.isInt_mul (Eq.refl HMul.hMul)
+                                      (Mathlib.Meta.NormNum.IsInt.of_raw ℝ (Int.negOfNat 1))
+                                      (Mathlib.Meta.NormNum.IsNat.to_isInt (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 1))
+                                      (Eq.refl (Int.negOfNat 1))))))
+                              (Mathlib.Tactic.Ring.neg_add
+                                (Mathlib.Tactic.Ring.neg_mul
+                                  (Real.log (ArithCoh.Faltings.RiemannRochConstruction.actualIsoJ✝⁴² C N M hN hM e 1))
+                                  (Nat.rawCast 1)
+                                  (Mathlib.Tactic.Ring.neg_one_mul
+                                    (Mathlib.Meta.NormNum.IsNat.to_raw_eq
+                                      (Mathlib.Meta.NormNum.IsInt.to_isNat
+                                        (Mathlib.Meta.NormNum.isInt_mul (Eq.refl HMul.hMul)
+                                          (Mathlib.Meta.NormNum.IsInt.of_raw ℝ (Int.negOfNat 1))
+                                          (Mathlib.Meta.NormNum.IsInt.of_raw ℝ (Int.negOfNat 1))
+                                          (Eq.refl (Int.ofNat 1)))))))
+                                Mathlib.Tactic.Ring.neg_zero))
+                            (Mathlib.Tactic.Ring.add_pf_add_lt
+                              ((∑ w,
+                                    ↑w.mult *
+                                      Real.log
+                                        (ν w
+                                          (ArithCoh.Faltings.RiemannRochConstruction.originalPointVolumeElement✝⁶³ C M
+                                            hM w.embedding))) ^
+                                  Nat.rawCast 1 *
+                                (Int.negOfNat 1).rawCast)
+                              (Mathlib.Tactic.Ring.add_pf_add_lt
+                                ((∑ w,
+                                      ↑w.mult *
+                                        Real.log
+                                          (νN w
+                                            (ArithCoh.Faltings.RiemannRochConstruction.originalPointVolumeElement✝⁶⁴ C N
+                                              hN w.embedding))) ^
+                                    Nat.rawCast 1 *
+                                  Nat.rawCast 1)
+                                (Mathlib.Tactic.Ring.add_pf_zero_add
+                                  (Real.log (ArithCoh.Faltings.RiemannRochConstruction.actualIsoJ✝⁴³ C N M hN hM e 0) ^
+                                        Nat.rawCast 1 *
+                                      (Int.negOfNat 1).rawCast +
+                                    (Real.log
+                                            (ArithCoh.Faltings.RiemannRochConstruction.actualIsoJ✝⁴⁴ C N M hN hM e 1) ^
+                                          Nat.rawCast 1 *
+                                        Nat.rawCast 1 +
+                                      0)))))))
+                        (Mathlib.Tactic.Ring.neg_add
+                          (Mathlib.Tactic.Ring.neg_mul
+                            (∑ w,
+                              ↑w.mult *
+                                Real.log
+                                  (ν w
+                                    (ArithCoh.Faltings.RiemannRochConstruction.originalPointVolumeElement✝⁶⁵ C M hM
+                                      w.embedding)))
+                            (Nat.rawCast 1)
+                            (Mathlib.Tactic.Ring.neg_one_mul
+                              (Mathlib.Meta.NormNum.IsNat.to_raw_eq
+                                (Mathlib.Meta.NormNum.IsInt.to_isNat
+                                  (Mathlib.Meta.NormNum.isInt_mul (Eq.refl HMul.hMul)
+                                    (Mathlib.Meta.NormNum.IsInt.of_raw ℝ (Int.negOfNat 1))
+                                    (Mathlib.Meta.NormNum.IsInt.of_raw ℝ (Int.negOfNat 1)) (Eq.refl (Int.ofNat 1)))))))
+                          (Mathlib.Tactic.Ring.neg_add
+                            (Mathlib.Tactic.Ring.neg_mul
+                              (∑ w,
+                                ↑w.mult *
+                                  Real.log
+                                    (νN w
+                                      (ArithCoh.Faltings.RiemannRochConstruction.originalPointVolumeElement✝⁶⁶ C N hN
+                                        w.embedding)))
+                              (Nat.rawCast 1)
+                              (Mathlib.Tactic.Ring.neg_one_mul
+                                (Mathlib.Meta.NormNum.IsInt.to_raw_eq
+                                  (Mathlib.Meta.NormNum.isInt_mul (Eq.refl HMul.hMul)
+                                    (Mathlib.Meta.NormNum.IsInt.of_raw ℝ (Int.negOfNat 1))
+                                    (Mathlib.Meta.NormNum.IsNat.to_isInt (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 1))
+                                    (Eq.refl (Int.negOfNat 1))))))
+                            (Mathlib.Tactic.Ring.neg_add
+                              (Mathlib.Tactic.Ring.neg_mul
+                                (Real.log (ArithCoh.Faltings.RiemannRochConstruction.actualIsoJ✝⁴⁵ C N M hN hM e 0))
+                                (Nat.rawCast 1)
+                                (Mathlib.Tactic.Ring.neg_one_mul
+                                  (Mathlib.Meta.NormNum.IsNat.to_raw_eq
+                                    (Mathlib.Meta.NormNum.IsInt.to_isNat
+                                      (Mathlib.Meta.NormNum.isInt_mul (Eq.refl HMul.hMul)
+                                        (Mathlib.Meta.NormNum.IsInt.of_raw ℝ (Int.negOfNat 1))
+                                        (Mathlib.Meta.NormNum.IsInt.of_raw ℝ (Int.negOfNat 1))
+                                        (Eq.refl (Int.ofNat 1)))))))
+                              (Mathlib.Tactic.Ring.neg_add
+                                (Mathlib.Tactic.Ring.neg_mul
+                                  (Real.log (ArithCoh.Faltings.RiemannRochConstruction.actualIsoJ✝⁴⁶ C N M hN hM e 1))
+                                  (Nat.rawCast 1)
+                                  (Mathlib.Tactic.Ring.neg_one_mul
+                                    (Mathlib.Meta.NormNum.IsInt.to_raw_eq
+                                      (Mathlib.Meta.NormNum.isInt_mul (Eq.refl HMul.hMul)
+                                        (Mathlib.Meta.NormNum.IsInt.of_raw ℝ (Int.negOfNat 1))
+                                        (Mathlib.Meta.NormNum.IsNat.to_isInt (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 1))
+                                        (Eq.refl (Int.negOfNat 1))))))
+                                Mathlib.Tactic.Ring.neg_zero)))))
+                      (Mathlib.Tactic.Ring.add_pf_add_overlap_zero
+                        (Mathlib.Tactic.Ring.add_overlap_pf_zero
+                          (∑ w,
+                            ↑w.mult *
+                              Real.log
+                                (ν w
+                                  (ArithCoh.Faltings.RiemannRochConstruction.originalPointVolumeElement✝⁶⁷ C M hM
+                                    w.embedding)))
+                          (Nat.rawCast 1)
+                          (Mathlib.Meta.NormNum.IsInt.to_isNat
+                            (Mathlib.Meta.NormNum.isInt_add (Eq.refl HAdd.hAdd)
+                              (Mathlib.Meta.NormNum.IsInt.of_raw ℝ (Int.negOfNat 1))
+                              (Mathlib.Meta.NormNum.IsNat.to_isInt (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 1))
+                              (Eq.refl (Int.ofNat 0)))))
+                        (Mathlib.Tactic.Ring.add_pf_add_overlap_zero
+                          (Mathlib.Tactic.Ring.add_overlap_pf_zero
+                            (∑ w,
+                              ↑w.mult *
+                                Real.log
+                                  (νN w
+                                    (ArithCoh.Faltings.RiemannRochConstruction.originalPointVolumeElement✝⁶⁸ C N hN
+                                      w.embedding)))
+                            (Nat.rawCast 1)
+                            (Mathlib.Meta.NormNum.IsInt.to_isNat
+                              (Mathlib.Meta.NormNum.isInt_add (Eq.refl HAdd.hAdd)
+                                (Mathlib.Meta.NormNum.IsNat.to_isInt (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 1))
+                                (Mathlib.Meta.NormNum.IsInt.of_raw ℝ (Int.negOfNat 1)) (Eq.refl (Int.ofNat 0)))))
+                          (Mathlib.Tactic.Ring.add_pf_add_overlap_zero
+                            (Mathlib.Tactic.Ring.add_overlap_pf_zero
+                              (Real.log (ArithCoh.Faltings.RiemannRochConstruction.actualIsoJ✝⁴⁷ C N M hN hM e 0))
+                              (Nat.rawCast 1)
+                              (Mathlib.Meta.NormNum.IsInt.to_isNat
+                                (Mathlib.Meta.NormNum.isInt_add (Eq.refl HAdd.hAdd)
+                                  (Mathlib.Meta.NormNum.IsInt.of_raw ℝ (Int.negOfNat 1))
+                                  (Mathlib.Meta.NormNum.IsNat.to_isInt (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 1))
+                                  (Eq.refl (Int.ofNat 0)))))
+                            (Mathlib.Tactic.Ring.add_pf_add_overlap_zero
+                              (Mathlib.Tactic.Ring.add_overlap_pf_zero
+                                (Real.log (ArithCoh.Faltings.RiemannRochConstruction.actualIsoJ✝⁴⁸ C N M hN hM e 1))
+                                (Nat.rawCast 1)
+                                (Mathlib.Meta.NormNum.IsInt.to_isNat
+                                  (Mathlib.Meta.NormNum.isInt_add (Eq.refl HAdd.hAdd)
+                                    (Mathlib.Meta.NormNum.IsNat.to_isInt (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 1))
+                                    (Mathlib.Meta.NormNum.IsInt.of_raw ℝ (Int.negOfNat 1)) (Eq.refl (Int.ofNat 0)))))
+                              (Mathlib.Tactic.Ring.add_pf_zero_add 0))))))
+                    (Mathlib.Tactic.Ring.cast_zero (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_zero))))
+                (Mathlib.Tactic.Linarith.lt_of_lt_of_eq
+                  (Mathlib.Tactic.Linarith.lt_of_lt_of_eq (Mathlib.Tactic.Linarith.sub_neg_of_lt a)
+                    (neg_eq_zero.mpr (sub_eq_zero_of_eq href)))
+                  (neg_eq_zero.mpr
+                    (sub_eq_zero_of_eq
+                      (Eq.mp
+                        (congrArg
+                          (fun _a =>
+                            ∑ x,
+                                  ↑x.mult *
+                                    Real.log
+                                      (νN x
+                                        (ArithCoh.Faltings.RiemannRochConstruction.originalPointVolumeElement✝⁶⁹ C N hN
+                                          x.embedding)) -
+                                ∑ x,
+                                  ↑x.mult *
+                                    Real.log
+                                      (ν x
+                                        (ArithCoh.Faltings.RiemannRochConstruction.originalPointVolumeElement✝⁷⁰ C M hM
+                                          x.embedding)) =
+                              Real.log (ArithCoh.Faltings.RiemannRochConstruction.actualIsoJ✝⁴⁹ C N M hN hM e 0) - _a)
+                          (Eq.symm
+                            (ArithCoh.Faltings.RiemannRochConstruction.actualIsoJ_weightedLog✝² C N M hN hM e 1)))
+                        (Eq.mp
+                          (congrArg
+                            (fun _a =>
+                              ∑ x,
+                                    ↑x.mult *
+                                      Real.log
+                                        (νN x
+                                          (ArithCoh.Faltings.RiemannRochConstruction.originalPointVolumeElement✝⁷¹ C N
+                                            hN x.embedding)) -
+                                  ∑ x,
+                                    ↑x.mult *
+                                      Real.log
+                                        (ν x
+                                          (ArithCoh.Faltings.RiemannRochConstruction.originalPointVolumeElement✝⁷² C M
+                                            hM x.embedding)) =
+                                _a -
+                                  ∑ x,
+                                    ↑x.mult *
+                                      Real.log
+                                        ‖x.embedding
+                                            (ArithCoh.Faltings.RiemannRochConstruction.actualIsoMatrix✝³⁵ C N M hN hM e
+                                                1).det‖)
+                            (Eq.symm
+                              (ArithCoh.Faltings.RiemannRochConstruction.actualIsoJ_weightedLog✝³ C N M hN hM e 0)))
+                          (Eq.mp
+                            (congr
+                              (congrArg Eq
+                                (Eq.trans
+                                  (Finset.sum_congr (Eq.refl Finset.univ) fun x a =>
+                                    mul_sub (↑x.mult)
+                                      (Real.log
+                                        (νN x
+                                          (ArithCoh.Faltings.RiemannRochConstruction.originalPointVolumeElement✝⁷³ C N
+                                            hN x.embedding)))
+                                      (Real.log
+                                        (ν x
+                                          (ArithCoh.Faltings.RiemannRochConstruction.originalPointVolumeElement✝⁷⁴ C M
+                                            hM x.embedding))))
+                                  (Finset.sum_sub_distrib
+                                    (fun x =>
+                                      ↑x.mult *
+                                        Real.log
+                                          (νN x
+                                            (ArithCoh.Faltings.RiemannRochConstruction.originalPointVolumeElement✝⁷⁵ C N
+                                              hN x.embedding)))
+                                    fun x =>
+                                    ↑x.mult *
+                                      Real.log
+                                        (ν x
+                                          (ArithCoh.Faltings.RiemannRochConstruction.originalPointVolumeElement✝⁷⁶ C M
+                                            hM x.embedding)))))
+                              (Eq.trans
+                                (Finset.sum_congr (Eq.refl Finset.univ) fun x a =>
+                                  mul_sub (↑x.mult)
+                                    (Real.log
+                                      ‖x.embedding
+                                          (ArithCoh.Faltings.RiemannRochConstruction.actualIsoMatrix✝³⁶ C N M hN hM e
+                                              0).det‖)
+                                    (Real.log
+                                      ‖x.embedding
+                                          (ArithCoh.Faltings.RiemannRochConstruction.actualIsoMatrix✝³⁷ C N M hN hM e
+                                              1).det‖))
+                                (Finset.sum_sub_distrib
+                                  (fun x =>
+                                    ↑x.mult *
+                                      Real.log
+                                        ‖x.embedding
+                                            (ArithCoh.Faltings.RiemannRochConstruction.actualIsoMatrix✝³⁸ C N M hN hM e
+                                                0).det‖)
+                                  fun x =>
+                                  ↑x.mult *
+                                    Real.log
+                                      ‖x.embedding
+                                          (ArithCoh.Faltings.RiemannRochConstruction.actualIsoMatrix✝³⁹ C N M hN hM e
+                                              1).det‖)))
+                            hs)))))))))))

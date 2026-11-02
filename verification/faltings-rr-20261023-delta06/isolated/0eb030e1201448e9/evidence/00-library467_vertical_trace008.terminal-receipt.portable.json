@@ -1,0 +1,74 @@
+{
+  "order": 8,
+  "status": "ACCEPTED_SOURCE",
+  "module": "RequestProject.SerreLambda.TwistSumMatrixComposition",
+  "source": "<temporary-check>/faltings-vertical-whole-endpoint01-uncompiled-20261023/source/RequestProject/SerreLambda/TwistSumMatrixComposition.lean",
+  "source_sha256": "0eb030e1201448e9249f5e3d77ee87be731b3fbcb22680ec8dfc8a268316788b",
+  "source_root": "<temporary-check>/faltings-vertical-whole-endpoint01-uncompiled-20261023/source",
+  "environment": "<temporary-check>/faltings-vertical-whole-endpoint01-uncompiled-20261023/environment.json",
+  "environment_sha256": "39da2fbe87f294c98e27cb55b7c0431979d7705f9991bfc8a55de7f55bd1d459",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/TwistSumMatrixComposition.olean",
+  "imports": [
+    {
+      "module": "RequestProject.PNSerreDuality.TwistSumLaurent",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNSerreDuality/TwistSumLaurent.olean",
+      "sha256": "df8bb29bf01fd6081d04c23f832b379c060948ff0fc137794573621cf160a9b0",
+      "bytes": 157888,
+      "binding": "CURRENT_ACCEPTED_SOURCE_RECEIPT",
+      "source": "<temporary-check>/faltings-s3b214-batched-owner-cut03-uncompiled-20261023/source/RequestProject/PNSerreDuality/TwistSumLaurent.lean",
+      "source_sha256": "287c4adca5146479256da86883d013f0c2bf9e4ebff06d97d08cb6007471d6fb",
+      "receipt": "<temporary-check>/faltings-whole-rr-source-assembly01-20261022/kernel-validation/library352_s3b214_owner_012/receipt.json",
+      "receipt_sha256": "2739daa47016ec97c6ddf78739619f23790c26a1f0bc43ac92c92346575ff8d7"
+    }
+  ],
+  "pending_direct_dependencies": [],
+  "all_direct_imports_accepted": true,
+  "execution_gate": "CENTRAL_SOLE_COMPILER_ONLY",
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualRRFixedVerticalWholeHead_quadratic_increment",
+  "reason": "Exact whole vertical quadratic endpoint dependency cut; actual original norm, same native restriction degree, two actual Cartier rows, original intersection. No conditional replacement endpoint.",
+  "original_source": {
+    "path": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/source/RequestProject/SerreLambda/TwistSumMatrixComposition.lean",
+    "sha256": "0eb030e1201448e9249f5e3d77ee87be731b3fbcb22680ec8dfc8a268316788b",
+    "bytes": 4235
+  },
+  "source_only_not_kernel_acceptance": true,
+  "required_audits": [],
+  "command": [
+    "<system-tools>/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M5000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=8",
+    "-DstderrAsMessages=false",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/TwistSumMatrixComposition.olean",
+    "RequestProject/SerreLambda/TwistSumMatrixComposition.lean"
+  ],
+  "started_utc": "2026-10-23T02:06:19.365085+00:00",
+  "exit_code": 0,
+  "elapsed_seconds": 2.908,
+  "finished_utc": "2026-10-23T02:06:22.272970+00:00",
+  "log_sha256": "e7631bd31ef1395cfc349388f8081bad8c88f30196fba258bbea1f84ecb4693d",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/TwistSumMatrixComposition.olean.private",
+      "sha256": "8c61b964bdd6b34f775d1122f87fe3cc59fd758a1a1337b495ede79ff471141d",
+      "bytes": 252312
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/TwistSumMatrixComposition.olean.server",
+      "sha256": "b7d0264fcbaaecdb536770f327ddae775db84939c01e80445988ca760cad552e",
+      "bytes": 3688
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/TwistSumMatrixComposition.olean",
+      "sha256": "837b959d994a74870bd84acbc86828a68de47acc3e363f49d788b7a916112991",
+      "bytes": 63912
+    }
+  ]
+}
