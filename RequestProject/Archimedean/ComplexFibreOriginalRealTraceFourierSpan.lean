@@ -1,0 +1,5 @@
+module
+
+public import RequestProject.Archimedean.ComplexFibreRealFourierSmoothScalar
+public import Mathlib.Analysis.InnerProductSpace.l2Space
+public import RequestProject.Archimedean.ComplexFibreOriginalRealTraceFourierSpanCore

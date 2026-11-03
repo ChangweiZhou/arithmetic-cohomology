@@ -1,4 +1,6 @@
-import RequestProject.Archimedean.ComplexFibreScalarSmoothGraphCore
+module
+
+public import RequestProject.Archimedean.ComplexFibreScalarSmoothGraphCore
 
 set_option autoImplicit false
 

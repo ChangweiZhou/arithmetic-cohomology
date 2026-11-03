@@ -1,4 +1,6 @@
-import RequestProject.Archimedean.ComplexFibreAreaWeightLower
+module
+
+public import RequestProject.Archimedean.ComplexFibreAreaWeightLower
 
 #print axioms ArithCoh.Archimedean.complexFibreSmoothAreaDensity_closedDisk_pos_lower
 #print axioms ArithCoh.Archimedean.complexFibreSmoothAreaDensity_annulus_pos_lower

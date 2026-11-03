@@ -1,0 +1,8 @@
+module
+
+public import RequestProject.Archimedean.ComplexFibreGeometricExteriorDtNClosedPositive
+
+set_option autoImplicit false
+
+#print axioms ArithCoh.Archimedean.complexFibreActualExteriorRealDtNRealOperator_closure_nonneg
+#print axioms ArithCoh.Archimedean.complexFibreActualExteriorRealDtNRealOperator_closure_denseDomain

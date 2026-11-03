@@ -1,0 +1,8 @@
+import RequestProject.Archimedean.ComplexFibreChartJacobian
+
+#check @ArithCoh.Archimedean.complexFibreFrameTransition_real_jacobian
+#print axioms ArithCoh.Archimedean.complexFibreFrameTransition_real_jacobian
+#check @ArithCoh.Archimedean.complexFibreFrameTransition_integral_image
+#print axioms ArithCoh.Archimedean.complexFibreFrameTransition_integral_image
+#check @ArithCoh.Archimedean.complexFibreFrameTransition_integrable_image_iff
+#print axioms ArithCoh.Archimedean.complexFibreFrameTransition_integrable_image_iff

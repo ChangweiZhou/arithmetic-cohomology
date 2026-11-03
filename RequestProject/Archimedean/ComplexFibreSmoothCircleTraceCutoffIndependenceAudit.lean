@@ -1,0 +1,7 @@
+module
+
+public import RequestProject.Archimedean.ComplexFibreSmoothCircleTraceCutoffIndependence
+
+#print axioms ArithCoh.Archimedean.WentworthCircle.periodicTrace_congr_values
+#print axioms ArithCoh.Archimedean.WentworthCollar.roundDiskTrace_congr_circle_values
+#print axioms ArithCoh.Archimedean.complexFibreSmoothScalarRealCircleTraceAt_cutoff_eq

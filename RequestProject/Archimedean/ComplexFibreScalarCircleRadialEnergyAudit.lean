@@ -1,4 +1,6 @@
-import RequestProject.Archimedean.ComplexFibreScalarCircleRadialEnergy
+module
+
+public import RequestProject.Archimedean.ComplexFibreScalarCircleRadialEnergy
 
 set_option autoImplicit false
 

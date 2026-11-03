@@ -1,0 +1,6 @@
+import RequestProject.ProjectiveFiniteness.ModuleSections
+import RequestProject.DRR.Divisor.ClosedUnitEpi
+
+#print axioms ArithCoh.ProjectiveFiniteness.epi_of_locally_surjective
+#print axioms ArithCoh.ProjectiveFiniteness.exists_kernel_section
+#print axioms ArithCoh.DRR.Divisor.closedImmersion_unit_epi

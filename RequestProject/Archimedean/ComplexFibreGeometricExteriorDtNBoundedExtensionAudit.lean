@@ -1,0 +1,11 @@
+module
+
+public import RequestProject.Archimedean.ComplexFibreGeometricExteriorDtNBoundedExtension
+
+set_option autoImplicit false
+
+#print axioms ArithCoh.Archimedean.complexFibreActualExteriorRealDtNCore_denseInRealHaar
+#print axioms ArithCoh.Archimedean.complexFibreActualExteriorBoundedFourierDefect
+#print axioms ArithCoh.Archimedean.complexFibreActualExteriorBoundedFourierDefect_ofCore
+#print axioms ArithCoh.Archimedean.complexFibreActualExteriorBoundedFourierDefect_norm_le
+#print axioms ArithCoh.Archimedean.complexFibreActualExteriorBoundedFourierDefect_opNorm_le

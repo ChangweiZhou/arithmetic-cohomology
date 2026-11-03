@@ -1,0 +1,8 @@
+import RequestProject.Archimedean.ComplexFibreLineMetricPairing
+
+#check @ArithCoh.Archimedean.complexFibreLineMetricPairing_pos
+#print axioms ArithCoh.Archimedean.complexFibreLineMetricPairing_pos
+#check @ArithCoh.Archimedean.complexFibreLineMetricPairing_transition
+#print axioms ArithCoh.Archimedean.complexFibreLineMetricPairing_transition
+#check @ArithCoh.Archimedean.complexFibreLineMetricPairing_section_invariant
+#print axioms ArithCoh.Archimedean.complexFibreLineMetricPairing_section_invariant

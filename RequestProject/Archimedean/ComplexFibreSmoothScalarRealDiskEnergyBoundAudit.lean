@@ -1,4 +1,6 @@
-import RequestProject.Archimedean.ComplexFibreSmoothScalarRealDiskEnergyBound
+module
+
+public import RequestProject.Archimedean.ComplexFibreSmoothScalarRealDiskEnergyBound
 
 set_option autoImplicit false
 

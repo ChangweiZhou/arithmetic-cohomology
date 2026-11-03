@@ -1,4 +1,6 @@
-import RequestProject.Archimedean.ComplexFibreSmoothScalarCircleTraceContinuity
+module
+
+public import RequestProject.Archimedean.ComplexFibreSmoothScalarCircleTraceContinuity
 
 set_option autoImplicit false
 

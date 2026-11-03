@@ -1,4 +1,6 @@
-import RequestProject.Archimedean.ComplexFibreSmoothScalarChartDatum
+module
+
+public import RequestProject.Archimedean.ComplexFibreSmoothScalarChartDatum
 
 set_option autoImplicit false
 

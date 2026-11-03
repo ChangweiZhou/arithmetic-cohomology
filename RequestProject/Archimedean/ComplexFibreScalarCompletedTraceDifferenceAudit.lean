@@ -1,4 +1,6 @@
-import RequestProject.Archimedean.ComplexFibreScalarCompletedTraceDifference
+module
+
+public import RequestProject.Archimedean.ComplexFibreScalarCompletedTraceDifference
 
 set_option autoImplicit false
 

@@ -1,0 +1,8 @@
+module
+
+public import RequestProject.Archimedean.ComplexFibreGeometricExteriorDtNBoundedRemainder
+
+set_option autoImplicit false
+
+#print axioms ArithCoh.Archimedean.WentworthCircle.norm_le_two_of_twoCircle_coefficient_bound
+#print axioms ArithCoh.Archimedean.complexFibreActualExteriorDtNFourierDefect_norm_le_twoCircle

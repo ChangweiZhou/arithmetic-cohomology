@@ -1,4 +1,6 @@
-import RequestProject.Archimedean.ComplexFibreRealDiskAreaAnchor
+module
+
+public import RequestProject.Archimedean.ComplexFibreRealDiskAreaAnchor
 
 #print axioms ArithCoh.Archimedean.complexFibreSmoothScalar_re_sq_continuous
 #print axioms ArithCoh.Archimedean.complexFibreSmoothScalar_realSq_compactChart_integral

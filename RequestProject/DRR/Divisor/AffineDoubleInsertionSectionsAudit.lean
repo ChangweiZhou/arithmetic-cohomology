@@ -1,0 +1,7 @@
+import RequestProject.DRR.Divisor.AffineDoubleInsertionSections
+
+#print axioms ArithCoh.DRR.Divisor.affineInsertionCokernelIso
+#print axioms ArithCoh.DRR.Divisor.affineTwistDown_isQuasicoherent
+#print axioms ArithCoh.DRR.Divisor.affineDoubleInsertionSections_shortExact
+#print axioms ArithCoh.DRR.Divisor.affineDoubleInsertionSections_first_π
+#print axioms ArithCoh.DRR.Divisor.affineDoubleInsertionSections_second_π

@@ -1,0 +1,7 @@
+module
+
+public import RequestProject.Archimedean.ComplexFibreCompletedAnnularRealTraceAnchor
+
+#print axioms ArithCoh.Archimedean.complexFibreScalarOpenAnnulusRestriction
+#print axioms ArithCoh.Archimedean.complexFibreScalarOpenAnnulusRestriction_ofSmooth
+#print axioms ArithCoh.Archimedean.exists_complexFibreCompletedAnnularRealTraceAnchor

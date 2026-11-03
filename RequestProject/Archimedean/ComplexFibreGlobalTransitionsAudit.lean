@@ -1,0 +1,32 @@
+import RequestProject.Archimedean.ComplexFibreGlobalTransitions
+
+/-!
+Focused declaration types and axiom closures for the literal global point
+restriction identity, restricted inverse and transition identities, the common-
+principal neighborhood bridge, and both analytic directions on the full actual
+transition domains of the fixed constructed charts.
+
+The explicit complexRationalPointTopology and generic-fibre
+SmoothOfRelativeDimension 1 assumption are retained. No charts are reselected
+and no compatibility hypothesis is added. This audit does not claim IsManifold,
+Hausdorffness, second countability, analytic compactness, forms/currents,
+or a spectral or determinant result.
+-/
+
+#check @ArithCoh.Archimedean.ComplexFibreAffinePoint.toComplexRationalPoint_mapOfLE
+#check @ArithCoh.Archimedean.complexFibreGlobalChartAt_restrictChart_symm
+#check @ArithCoh.Archimedean.complexFibreGlobalChartAt_restrictTransition_source_subset
+#check @ArithCoh.Archimedean.complexFibreGlobalChartAt_restrictTransition_eqOn
+#check @ArithCoh.Archimedean.complexFibreGlobalChartAt_transition_exists_commonPrincipal
+#check @ArithCoh.Archimedean.complexFibreGlobalChartAt_transition_analyticOnNhd
+#check @ArithCoh.Archimedean.complexFibreGlobalChartAt_transition_symm_analyticOnNhd
+#check @ArithCoh.Archimedean.complexFibreGlobalChartAt_transition_analyticOnNhd_both
+
+#print axioms ArithCoh.Archimedean.ComplexFibreAffinePoint.toComplexRationalPoint_mapOfLE
+#print axioms ArithCoh.Archimedean.complexFibreGlobalChartAt_restrictChart_symm
+#print axioms ArithCoh.Archimedean.complexFibreGlobalChartAt_restrictTransition_source_subset
+#print axioms ArithCoh.Archimedean.complexFibreGlobalChartAt_restrictTransition_eqOn
+#print axioms ArithCoh.Archimedean.complexFibreGlobalChartAt_transition_exists_commonPrincipal
+#print axioms ArithCoh.Archimedean.complexFibreGlobalChartAt_transition_analyticOnNhd
+#print axioms ArithCoh.Archimedean.complexFibreGlobalChartAt_transition_symm_analyticOnNhd
+#print axioms ArithCoh.Archimedean.complexFibreGlobalChartAt_transition_analyticOnNhd_both

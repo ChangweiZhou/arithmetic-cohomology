@@ -1,4 +1,6 @@
-import RequestProject.Archimedean.ComplexFibreRealAnnulusMassGraph
+module
+
+public import RequestProject.Archimedean.ComplexFibreRealAnnulusMassGraph
 
 #print axioms ArithCoh.Archimedean.complexFibreScalarRealDiskField_eq_original_real
 #print axioms ArithCoh.Archimedean.roundAnnulus_subset_larger_roundDisk

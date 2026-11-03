@@ -1,0 +1,13 @@
+module
+
+public import RequestProject.Archimedean.ComplexFibreGeometricExteriorDtNOperator
+
+set_option autoImplicit false
+
+#print axioms ArithCoh.Archimedean.complexFibreActualExteriorRealDtNOperator_graph_eq
+#print axioms ArithCoh.Archimedean.complexFibreActualExteriorRealDtNOperator_domain_eq
+#print axioms ArithCoh.Archimedean.complexFibreActualExteriorRealDtNOperator_domain_closure
+#print axioms ArithCoh.Archimedean.complexFibreActualExteriorRealDtNOperator_on_pair
+#print axioms ArithCoh.Archimedean.complexFibreActualExteriorRealDtNOperator_nonneg
+#print axioms ArithCoh.Archimedean.complexFibreActualExteriorRealDtNOperator_normal_mean_zero
+#print axioms ArithCoh.Archimedean.complexFibreActualExteriorRealDtNOperator_real_components

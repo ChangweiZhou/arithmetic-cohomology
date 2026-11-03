@@ -1,4 +1,6 @@
-import RequestProject.Archimedean.ComplexFibreSmoothRealTraceDifference
+module
+
+public import RequestProject.Archimedean.ComplexFibreSmoothRealTraceDifference
 
 set_option autoImplicit false
 

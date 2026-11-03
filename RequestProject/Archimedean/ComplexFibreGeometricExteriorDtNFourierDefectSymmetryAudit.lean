@@ -1,0 +1,8 @@
+module
+
+public import RequestProject.Archimedean.ComplexFibreGeometricExteriorDtNFourierDefectSymmetry
+
+set_option autoImplicit false
+
+#print axioms ArithCoh.Archimedean.complexFibreActualExteriorDtNFourierDefect_real_symmetric
+#print axioms ArithCoh.Archimedean.complexFibreActualExteriorDtNFourierDefect_real_form_eq

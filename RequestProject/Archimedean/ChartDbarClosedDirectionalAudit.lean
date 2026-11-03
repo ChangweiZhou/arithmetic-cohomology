@@ -1,0 +1,4 @@
+import RequestProject.Archimedean.ChartDbarClosedDirectional
+#print axioms ArithCoh.Archimedean.chartDirectionalL2_energy
+#print axioms ArithCoh.Archimedean.chartDirectionalL2_norm_le
+#print axioms ArithCoh.Archimedean.chartDbarClosedGraph_exists_weak_directionals

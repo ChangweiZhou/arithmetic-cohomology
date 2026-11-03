@@ -1,0 +1,6 @@
+module
+
+public import RequestProject.Archimedean.ComplexFibreExteriorCutoffRealTraceLocality
+
+#print axioms ArithCoh.Archimedean.complexFibreExteriorCutoff_annularInput_eq
+#print axioms ArithCoh.Archimedean.complexFibreExteriorCutoff_realCircleTrace_eq_smooth

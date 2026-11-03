@@ -1,4 +1,6 @@
-import RequestProject.Archimedean.ComplexFibreScalarDirichletStability
+module
+
+public import RequestProject.Archimedean.ComplexFibreScalarDirichletStability
 
 set_option autoImplicit false
 

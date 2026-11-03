@@ -1,4 +1,6 @@
-import RequestProject.Archimedean.ComplexFibreSmoothScalarCircleTraceEnergyBound
+module
+
+public import RequestProject.Archimedean.ComplexFibreSmoothScalarCircleTraceEnergyBound
 
 set_option autoImplicit false
 

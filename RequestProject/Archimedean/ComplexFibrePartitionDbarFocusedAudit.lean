@@ -1,0 +1,4 @@
+import RequestProject.Archimedean.ComplexFibrePartitionDbar
+
+#check @ArithCoh.Archimedean.complexFibrePartitionCoefficientTest_dbar_split
+#print axioms ArithCoh.Archimedean.complexFibrePartitionCoefficientTest_dbar_split

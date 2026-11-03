@@ -1,0 +1,8 @@
+module
+
+public import RequestProject.Archimedean.ComplexFibreDirichletOuterRealTraceApproximation
+
+set_option autoImplicit false
+
+#print axioms ArithCoh.Archimedean.complexFibreScalarDirichletVariation_outerRealTrace_derivative_sq_le
+#print axioms ArithCoh.Archimedean.exists_complexFibreScalarDirichletMinimizer_outerRealTrace_approx

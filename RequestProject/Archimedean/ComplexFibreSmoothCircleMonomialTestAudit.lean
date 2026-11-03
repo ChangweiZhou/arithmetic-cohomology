@@ -1,0 +1,11 @@
+module
+
+public import RequestProject.Archimedean.ComplexFibreSmoothCircleMonomialTest
+
+set_option autoImplicit false
+
+#print axioms ArithCoh.Archimedean.complexFibreOriginalCircleMonomialChartTest
+#print axioms ArithCoh.Archimedean.complexFibreOriginalCircleMonomialScalar
+#print axioms ArithCoh.Archimedean.complexFibreOriginalCircleMonomialScalar_closedDisk
+#print axioms ArithCoh.Archimedean.realPlaneCircleMonomial_smooth
+#print axioms ArithCoh.Archimedean.complexFibreOriginalCircleMonomialScalar_realTrace_eq_plane
