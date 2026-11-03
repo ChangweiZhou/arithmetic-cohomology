@@ -1,0 +1,4 @@
+import RequestProject.Parshin.IterationThirtyTwo.ExtremalPolynomial
+import RequestProject.Parshin.IterationThirtyTwo.RamificationBudget
+import RequestProject.Parshin.IterationThirtyTwo.SquareObstruction
+import RequestProject.Parshin.IterationThirtyTwo.ArithmeticCover

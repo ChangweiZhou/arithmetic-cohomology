@@ -1,0 +1,6 @@
+import RequestProject.Parshin.IterationForty.QuarticAlgebra
+import RequestProject.Parshin.IterationForty.CollisionClassification
+import RequestProject.Parshin.IterationForty.IntegralDiscriminant
+import RequestProject.Parshin.IterationForty.DefectBudget
+import RequestProject.Parshin.IterationForty.ArchimedeanScaling
+import RequestProject.Parshin.IterationForty.ProjectiveJacobian

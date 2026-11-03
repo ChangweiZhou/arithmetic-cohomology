@@ -1,0 +1,4 @@
+import RequestProject.Parshin.DoubleConicSections.KaehlerFrame
+#print axioms ArithCoh.Parshin.DoubleConicSections.kaehler_frame_unique_of_scalar_inverses
+#print axioms ArithCoh.Parshin.DoubleConicSections.z5_kaehler_frame_unique
+#print axioms ArithCoh.Parshin.DoubleConicSections.kaehler_candidate_satisfies

@@ -1,0 +1,8 @@
+import RequestProject.RelativeCanonical.OriginalArithmeticConormalExteriorCoordinates
+
+#print axioms ArithCoh.RelativeCanonical.determinantFrame_ιMulti_self
+#print axioms ArithCoh.RelativeCanonical.determinantFrame_change_basis
+#print axioms ArithCoh.RelativeCanonical.conormalExteriorFrame_transition
+#print axioms ArithCoh.Mumford.OriginalConormal.arithmeticConormalExteriorCoordinate
+#print axioms ArithCoh.Mumford.OriginalConormal.arithmeticConormalExteriorCoordinate_generator_one
+#print axioms ArithCoh.Mumford.OriginalConormal.arithmeticConormalExteriorCoordinate_transition

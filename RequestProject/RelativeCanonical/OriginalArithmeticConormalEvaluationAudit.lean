@@ -1,0 +1,6 @@
+import RequestProject.RelativeCanonical.OriginalArithmeticConormalEvaluation
+
+#print axioms ArithCoh.RelativeCanonical.determinantEvaluationIso
+#print axioms ArithCoh.RelativeCanonical.normalDeterminantEvaluationIso
+#print axioms ArithCoh.Mumford.OriginalConormal.arithmeticConormalDeterminantEvaluation
+#print axioms ArithCoh.Mumford.OriginalConormal.arithmeticNormalConormalDeterminantEvaluation

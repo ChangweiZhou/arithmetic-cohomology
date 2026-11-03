@@ -1,0 +1,7 @@
+import RequestProject.RelativeCanonical.ConormalBasis
+import RequestProject.RelativeCanonical.RegularSequenceBridge
+
+#print axioms ArithCoh.RelativeCanonical.regularEquationFamily_relations
+#print axioms ArithCoh.RelativeCanonical.familyClass_linearIndependent
+#print axioms ArithCoh.RelativeCanonical.regularConormalBasis
+#print axioms ArithCoh.RelativeCanonical.regularEquationFamily_of_isWeaklyRegular

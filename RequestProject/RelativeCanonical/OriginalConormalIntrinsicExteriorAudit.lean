@@ -1,0 +1,10 @@
+import RequestProject.RelativeCanonical.OriginalConormalIntrinsicExterior
+
+#print axioms ArithCoh.Geom.chartCoordinateSheafificationIso
+#print axioms ArithCoh.Mumford.OriginalConormal.determinantFrame_eq_topExteriorBasisCoordinate
+#print axioms ArithCoh.Mumford.OriginalConormal.sectionFrameBasis_restrict
+#print axioms ArithCoh.Mumford.OriginalConormal.conormalExteriorFrame_coordinate_restrict
+#print axioms ArithCoh.Mumford.OriginalConormal.conormalExteriorFrame_coordinate_cocycle
+#print axioms ArithCoh.Mumford.OriginalConormal.determinantLineIntrinsicExteriorIso
+#print axioms ArithCoh.Mumford.OriginalConormal.determinantLineChangeAtlas
+#print axioms ArithCoh.Mumford.OriginalConormal.arithmeticConormalIntrinsicExteriorIso

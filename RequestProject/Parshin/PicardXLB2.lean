@@ -1,0 +1,8 @@
+import RequestProject.Parshin.PicardXLB2.Syzygies
+import RequestProject.Parshin.PicardXLB2.FiniteNormalization
+import RequestProject.Parshin.PicardXLB2.CoverPresentation
+import RequestProject.Parshin.PicardXLB2.NormalizationRelations
+import RequestProject.Parshin.PicardXLB2.Jacobian
+import RequestProject.Parshin.PicardXLB2.GenericRecovery
+import RequestProject.Parshin.PicardXLB2.Overlap
+import RequestProject.Parshin.PicardXLB2.NormalizationLift

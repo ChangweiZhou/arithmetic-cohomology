@@ -1,0 +1,4 @@
+import RequestProject.Parshin.ArithmeticWeierstrassContact.Polynomial
+import RequestProject.Parshin.ArithmeticWeierstrassContact.CoordinateJet
+import RequestProject.Parshin.ArithmeticWeierstrassContact.LocalJet
+import RequestProject.Parshin.ArithmeticWeierstrassContact.Cokernel

@@ -1,0 +1,6 @@
+import RequestProject.Parshin.PicardXLD.MainNormalization
+import RequestProject.Parshin.PicardXLD.MainCoverBasis
+import RequestProject.Parshin.PicardXLD.GenericMain
+import RequestProject.Parshin.PicardXLD.TailJacobian
+import RequestProject.Parshin.PicardXLD.TailScaling
+import RequestProject.Parshin.PicardXLD.MainCoverEquations

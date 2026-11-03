@@ -1,0 +1,6 @@
+import RequestProject.Mumford.PositiveFixedIdealTransport
+
+#print axioms ArithCoh.Mumford.FiniteNormSquare.positiveFrameToFixedSource_factor
+#print axioms ArithCoh.Mumford.FiniteNormSquare.positiveFrameToFixedTarget_factor
+#print axioms ArithCoh.Mumford.FiniteNormSquare.positiveFrameToFixedSource_naturality
+#print axioms ArithCoh.Mumford.FiniteNormSquare.positiveFrameToFixedTarget_naturality

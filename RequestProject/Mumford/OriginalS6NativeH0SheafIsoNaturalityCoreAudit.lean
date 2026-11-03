@@ -1,0 +1,6 @@
+import RequestProject.Mumford.OriginalS6NativeH0SheafIsoNaturalityCore
+
+#print axioms ArithCoh.DRR.Divisor.H0Sec_smul
+#print axioms ArithCoh.DRR.Divisor.H0LinearEquiv
+#print axioms ArithCoh.Mumford.OriginalS6Divisor.originalH0Sec_HRlinearIso_natural
+#print axioms ArithCoh.Mumford.OriginalS6Divisor.originalH0LinearEquiv_natural

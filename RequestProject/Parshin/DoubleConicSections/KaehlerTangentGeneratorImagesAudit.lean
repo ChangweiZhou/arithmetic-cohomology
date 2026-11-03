@@ -1,0 +1,5 @@
+import RequestProject.Parshin.DoubleConicSections.KaehlerTangentGeneratorImages
+
+#print axioms ArithCoh.Parshin.DoubleConicSections.tangentChartHom_y
+#print axioms ArithCoh.Parshin.DoubleConicSections.tangentChartHom_u
+#print axioms ArithCoh.Parshin.DoubleConicSections.tangentChartHom_z

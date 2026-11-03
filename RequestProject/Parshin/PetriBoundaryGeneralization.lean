@@ -1,0 +1,3 @@
+import RequestProject.Parshin.PetriBoundaryGeneralization.Classes
+import RequestProject.Parshin.PetriBoundaryGeneralization.Arithmetic
+import RequestProject.Parshin.PetriBoundaryGeneralization.LocalOrder

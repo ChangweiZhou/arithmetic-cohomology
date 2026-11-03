@@ -1,0 +1,6 @@
+import RequestProject.RelativeCanonical.ConormalChartFrameCore
+
+#print axioms ArithCoh.RelativeCanonical.listConormalBasis
+#print axioms ArithCoh.RelativeCanonical.RegularImmersionAtlas.conormalBasis
+#print axioms ArithCoh.RelativeCanonical.RegularImmersionAtlas.quotientRingEquiv
+#print axioms ArithCoh.RelativeCanonical.RegularImmersionAtlas.conormalSheafFreeIso

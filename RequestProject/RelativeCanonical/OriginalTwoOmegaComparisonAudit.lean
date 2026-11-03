@@ -1,0 +1,9 @@
+import RequestProject.RelativeCanonical.OriginalTwoOmegaComparison
+#print axioms ArithCoh.RelativeCanonical.arithmeticConormalFrame
+#print axioms ArithCoh.RelativeCanonical.omegaAdj_locallyRankOne
+#print axioms ArithCoh.Mumford.OriginalConormal.Comparison.normalFrameGauge_cocycle
+#print axioms ArithCoh.Mumford.OriginalConormal.Comparison.normalDeterminantSameCoverIso
+#print axioms ArithCoh.Mumford.OriginalConormal.Comparison.originalConormalDeterminantIso
+#print axioms ArithCoh.Mumford.OriginalConormal.Comparison.originalNormalDeterminantIso
+#print axioms ArithCoh.Mumford.OriginalConormal.Comparison.originalOmegaAdjIso
+#print axioms ArithCoh.Mumford.OriginalConormal.Comparison.originalOmegaAdjIso_nativeH0

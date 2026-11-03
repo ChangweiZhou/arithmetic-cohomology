@@ -1,0 +1,8 @@
+import RequestProject.Parshin.Petri_branch_2.ThickFibre
+import RequestProject.Parshin.Petri_branch_2.FibreAlgebras
+import RequestProject.Parshin.Petri_branch_2.Evaluation
+import RequestProject.Parshin.Petri_branch_2.Discriminant
+import RequestProject.Parshin.Petri_branch_2.RedundantPacket
+import RequestProject.Parshin.Petri_branch_2.PluckerPacket
+import RequestProject.Parshin.Petri_branch_2.NodePolynomial
+import RequestProject.Parshin.Petri_branch_2.GoodPrimeContent

@@ -1,0 +1,6 @@
+module
+public import RequestProject.Parshin.CompletionCompactType.Algebra
+public import RequestProject.Parshin.CompletionCompactType.Correspondence
+public import RequestProject.Parshin.CompletionCompactType.Ledger
+public import RequestProject.Parshin.CompletionCompactType.Integral
+public import RequestProject.Parshin.CompletionCompactType.Torus

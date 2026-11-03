@@ -1,0 +1,7 @@
+import RequestProject.Mumford.OriginalS6SemilinearExteriorFixedScalarCore
+
+#print axioms ArithCoh.Mumford.OriginalS6Divisor.semilinearBasis_repr_apply
+#print axioms ArithCoh.Mumford.OriginalS6Divisor.semilinearBasis_det
+#print axioms ArithCoh.Mumford.OriginalS6Divisor.semilinearTwoBasisTransition
+#print axioms ArithCoh.Mumford.OriginalS6Divisor.basisTransition_scalarExtension
+#print axioms ArithCoh.Mumford.OriginalS6Divisor.semilinearExteriorFrameTransition_toFixedK

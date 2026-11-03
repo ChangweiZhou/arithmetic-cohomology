@@ -1,0 +1,9 @@
+import RequestProject.RelativeCanonical.OriginalGlobalConormalFrames
+
+#print axioms ArithCoh.RelativeCanonical.affineIdealPullbackConormalIso
+#print axioms ArithCoh.RelativeCanonical.affineSourceConormalIso
+#print axioms ArithCoh.Mumford.OriginalConormal.conormalAffineSpecIso
+#print axioms ArithCoh.Mumford.OriginalConormal.globalConormalChartIso
+#print axioms ArithCoh.Mumford.OriginalConormal.globalConormalFrame
+#print axioms ArithCoh.Mumford.OriginalConormal.arithmeticConormalFrame
+#print axioms ArithCoh.Mumford.OriginalConormal.arithmeticConormal_locallyFree
