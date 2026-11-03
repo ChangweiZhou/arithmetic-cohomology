@@ -1,0 +1,7 @@
+# Original scalar/unit-form Hilbert equivalence: checked 2026-10-13
+
+The unchanged `ComplexFibreScalarFormL2Completion` and `ComplexFibreScalarUnitFormL2Equivalence` sources from Wentworth `b561a70ac16b44039ad6881362a43e7dd9988c0b` pass together with `WentworthOriginalScalarFormEquivalenceAudit`. Its six ordinary-import recursive reports use only `propext`, `Classical.choice`, and `Quot.sound`. This bounded gate used two producers and one audit, with no prerequisite builds.
+
+`complexFibreScalarUnitFormL2Equiv` is a complex-linear isometric equivalence between the Hilbert completion of the original coherent smooth scalar (0,1)-forms and the original unit-line form Hilbert completion with its canonical unit metric. `complexFibreScalarUnitFormL2Equiv_ofSmooth` identifies its value on every original smooth scalar form; `complexFibreScalarUnitFormL2Equiv_dbar` identifies the original global scalar differential with the corresponding original unit-line differential.
+
+The source norm is the independently defined partition-weighted scalar chart integral. The equivalence extends the actual coefficient map using the proved dense smooth embeddings. The original curve, complex embedding, smooth relative-dimension-one fibre and finite partition remain explicit. This is a coherent-form Hilbert completion, with no new intrinsic cotangent-bundle Lp or physical torus metric identification. Literal scalar graph/core and trace-continuity validation remain next. Prior broad compatibility facades remain uncompiled; no full-branch build is claimed.

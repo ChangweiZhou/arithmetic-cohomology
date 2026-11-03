@@ -1,0 +1,70 @@
+module
+
+public import RequestProject.Archimedean.ComplexFibreGeometricExteriorDtNRelation
+
+set_option autoImplicit false
+
+/-! Transport the same original smooth witness, its value and its geometric
+normal between finite partitions. This concerns the literal geometric relation;
+it does not identify completed minimizers, Hilbert energies or trace extensions. -/
+@[expose] public noncomputable section
+open AlgebraicGeometry CategoryTheory NumberField TopologicalSpace Set
+open ArithCoh.Curves
+open scoped Topology
+namespace ArithCoh.Archimedean
+open WentworthCircle
+variable {K : Type} [Field K] [NumberField K]
+  (C : ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : SmoothOfRelativeDimension 1 (genericFibreMap C))
+local notation "O" => SheafOfModules.unit C.X.ringCatSheaf
+local instance : TopologicalSpace (ComplexRationalPoint C σ) :=
+  complexRationalPointTopology C σ
+variable (P Q : ComplexFibreFiniteFramePartition C σ hSmooth O)
+  (A : ComplexFibreSmoothAreaDensity C σ hSmooth O)
+
+/-- Retain exactly the original smooth representative and the literal two
+boundary values when changing the auxiliary finite partition. -/
+theorem complexFibreActualExteriorDtN_witness_partition_transport
+    (j : ComplexFibreLineFrameChartIndex C σ O) (a r b : ℝ)
+    (har : a < r) (hrb : r < b)
+    (hBj : Metric.closedBall (0 : ℂ) (Real.exp b) ⊆
+      (complexFibreLineFrameChart C σ hSmooth O j).target)
+    (F : complexFibreSmoothScalarSubmodule C σ hSmooth)
+    (hF : complexFibreSmoothScalarRealPart C σ hSmooth F ∈
+      complexFibreRealHarmonicExteriorSpace C σ hSmooth P A j r) :
+    (complexFibreSmoothScalarRealCircleTraceAt C σ hSmooth j b hBj F,
+      complexFibreSmoothExteriorScaledNormalAt C σ hSmooth j b hBj
+        (complexFibreSmoothScalarRealPart C σ hSmooth F)) ∈
+      complexFibreActualExteriorRealDtNRelation C σ hSmooth Q A j b hBj := by
+  refine ⟨a, r, har, hrb, F, ?_, rfl, rfl⟩
+  exact (mem_complexFibreRealHarmonicExteriorSpace C σ hSmooth Q A j r _).mpr
+    ((mem_complexFibreRealHarmonicExteriorSpace C σ hSmooth P A j r _).mp hF)
+
+/-- Equality of the original geometric DtN relations, proved with unchanged
+smooth witnesses and unchanged literal normals, rather than through completed
+partition-dependent maps. -/
+theorem complexFibreActualExteriorDtNRelation_partition_eq
+    (j : ComplexFibreLineFrameChartIndex C σ O) (b : ℝ)
+    (hBj : Metric.closedBall (0 : ℂ) (Real.exp b) ⊆
+      (complexFibreLineFrameChart C σ hSmooth O j).target) :
+    complexFibreActualExteriorRealDtNRelation C σ hSmooth P A j b hBj =
+      complexFibreActualExteriorRealDtNRelation C σ hSmooth Q A j b hBj := by
+  ext v
+  constructor
+  · rintro ⟨a, r, har, hrb, F, hF, hv, hn⟩
+    have h := complexFibreActualExteriorDtN_witness_partition_transport
+      C σ hSmooth P Q A j a r b har hrb hBj F hF
+    rcases v with ⟨v, n⟩
+    change v = _ at hv
+    change n = _ at hn
+    simpa only [hv, hn] using h
+  · rintro ⟨a, r, har, hrb, F, hF, hv, hn⟩
+    have h := complexFibreActualExteriorDtN_witness_partition_transport
+      C σ hSmooth Q P A j a r b har hrb hBj F hF
+    rcases v with ⟨v, n⟩
+    change v = _ at hv
+    change n = _ at hn
+    simpa only [hv, hn] using h
+
+end ArithCoh.Archimedean
+end

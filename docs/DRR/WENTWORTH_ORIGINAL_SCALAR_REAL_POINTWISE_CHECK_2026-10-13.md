@@ -1,0 +1,9 @@
+# Original smooth real projection and compact chart extension — 2026-10-13
+
+The pointwise real-part map is now checked on the actual original global smooth scalar carrier, including its real-linearity, pointwise value, reality and fixed-point laws. The existing compact chart extension is also checked unchanged: it constructs a smooth compactly supported plane representative agreeing with the original scalar on a neighbourhood of the compact coordinate set, with literal first and second derivative agreement.
+
+Two narrow cores preserve the exact existing qualified declarations and proof bodies. The scalar projection comes from `ChartRealLaplacian`; the original-carrier real-part declarations and real-linear map come from `ComplexFibreSmoothScalarRealLaplacian` and `ComplexFibreSmoothRealTraceDifference`. All three compatibility facades retain every original public import and every unmoved source byte. They are included atomically with the cores and remain explicitly UNCOMPILED; their broad graph/Laplacian consumers have not been accepted by this check.
+
+The three producers passed in 2.427, 4.242 and 6.532 seconds, followed by an ordinary seven-endpoint recursive audit in 23.399 seconds. All reports contain only `propext`, `Classical.choice` and `Quot.sound`. The complete checking closure has 141 project sources including the audit, with 137 recursively qualified retained families and zero prerequisite compiler calls. The external limits remained 180 seconds/6500 MiB and one thread. Exact movement, source, configuration, setup and artifact records remain local and reuse pinned evidence references.
+
+These are the actual pointwise inputs for the geometric circle trace construction. The smooth map is real-linear; no complex-linearity is asserted. Boundary graph-norm estimates, completed trace range, harmonic continuation and determinant gluing retain their separate acceptance gates. No full-branch build is claimed.

@@ -1,0 +1,48 @@
+import RequestProject.Archimedean.ComplexFibreIntrinsicAdjunctionSheafModel
+import RequestProject.Archimedean.ComplexFibreIntrinsicAdjunctionCover
+
+/-! At every original scheme point, the produced determinant adjunction
+identifies a genuine tilde sheaf with the restriction of the original Kähler
+sheaf. The open immersion and the determinant rank are both constructed. -/
+
+noncomputable section
+open AlgebraicGeometry CategoryTheory NumberField
+open scoped TensorProduct
+open ArithCoh.Curves
+namespace ArithCoh.Archimedean
+variable {K : Type} [Field K] [NumberField K]
+  (C : ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+
+local instance intrinsicAdjunctionSheafSectionAlgebra (i : Fin (C.dimension + 1)) :
+    Algebra ℂ Γ(complexFibre C σ, complexFibreCurveChartOpen C σ i) :=
+  affineSectionAlgebra (complexFibreMap C σ) (complexFibreCurveChartOpen C σ i)
+
+ theorem complexFibre_exists_intrinsicAdjunctionSheaf
+    (hSmooth : SmoothOfRelativeDimension 1 (genericFibreMap C))
+    (x : complexFibre C σ) :
+    ∃ i : Fin (C.dimension + 1),
+      ∃ a : Γ(complexFibre C σ, complexFibreCurveChartOpen C σ i),
+      let A := Γ(complexFibre C σ, complexFibreCurveChartOpen C σ i)
+      let S := Γ(complexFibre C σ, (complexFibre C σ).basicOpen a)
+      letI : Algebra A S :=
+        (affineSectionRestriction ((complexFibre C σ).basicOpen_le a)).hom.toAlgebra
+      letI : Algebra ℂ S := affineSectionAlgebra (complexFibreMap C σ) _
+      ∃ r : S, x ∈ Set.range (complexFibreLocalAdjunctionChartMap C σ i a r) ∧
+        ∃ n : ℕ, n + 1 = C.dimension ∧
+          Nonempty (complexFibreIntrinsicAdjunctionTilde C σ i a r n ≅
+            (complexFibreMap C σ).kaehler.restrict
+              (complexFibreLocalAdjunctionChartMap C σ i a r)) := by
+  obtain ⟨i, a, hlocal⟩ :=
+    complexFibre_exists_intrinsicAdjunctionChart C σ hSmooth x
+  let A := Γ(complexFibre C σ, complexFibreCurveChartOpen C σ i)
+  let S := Γ(complexFibre C σ, (complexFibre C σ).basicOpen a)
+  letI : Algebra A S :=
+    (affineSectionRestriction ((complexFibre C σ).basicOpen_le a)).hom.toAlgebra
+  letI : Algebra ℂ S := affineSectionAlgebra (complexFibreMap C σ) _
+  obtain ⟨r, hx, n, hn, hJ⟩ := hlocal
+  let T := Localization (Submonoid.powers r)
+  letI : Algebra ℂ T := ((algebraMap S T).comp (algebraMap ℂ S)).toAlgebra
+  refine ⟨i, a, r, hx, n, hn, ?_⟩
+  exact hJ.map (complexFibreIntrinsicAdjunctionSheafOfLinear C σ i a r n)
+
+end ArithCoh.Archimedean

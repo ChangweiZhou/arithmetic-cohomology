@@ -1,0 +1,7 @@
+# Existing original Ext/LES maps checked in a narrow closure (2026-10-14)
+
+Three narrow cores reuse eight existing declarations: extension-class naturality; the action-compatible short-complex map and linear Ext connecting map; its evaluation formula and the three exactness identities; and injectivity at H0. Every theorem body is the existing original proof. The pure first core removes two unused namespace opens for module visibility.
+
+All three producers passed focused Lean 4.28 checks and the ordinary OriginalSupportedExtLESAudit returned eight reports containing only propext, Classical.choice and Quot.sound. No broad Cech comparison, determinant-class module, or all-degree geometric vanishing closure was rebuilt. The three original facades retain all previous imports and unmoved declarations and re-export the new cores atomically; those broad facades remain uncompiled in this scope.
+
+The direct consumer is the original supported H0 row attached to the checked C/E/F/N supported abelian short exact sequence. Its finite-flat supported-end H1 vanishing still requires the existing original affine quasicoherent and closed-immersion cohomology maps. This packet does not assume or establish that geometric vanishing, original H0 finite projectivity/S6 identification, or the final two-order/Koszul determinant comparison. Likewise these LES maps alone do not establish Faltings' arithmetic vertical chi formula.

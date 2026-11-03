@@ -1,0 +1,182 @@
+import RequestProject.Archimedean.ComplexFibreOriginalSectionCoordinateSquare
+import RequestProject.Archimedean.ExtensionCotangentCoordinateChange
+
+/-!
+# Constructed coordinate maps for the original section-ring extension
+
+UNCOMPILED source candidate. The original target open and named curve chart
+are related by their proved equality. This constructs the section-algebra
+equivalence, reindexes the actual original quotient through it, and constructs
+inverse extension maps using the actual ambient polynomial equivalence.
+No extension isomorphism or commutative-square hypothesis is supplied.
+
+The maps still need checking in a runtime with the exact geometry artifacts.
+Transport of the two cotangent arrows across the target reindexing, followed
+by original-sheaf localization and determinant gluing, remains separate.
+-/
+
+noncomputable section
+open AlgebraicGeometry CategoryTheory CategoryTheory.Limits NumberField Opposite
+open ArithCoh.Curves ArithCoh.Projective
+
+namespace ArithCoh.Archimedean
+
+private def originalSectionAlgebraEquivOfEq {X : Scheme}
+    (f : X ⟶ Spec (CommRingCat.of ℂ)) (U V : X.Opens) (h : U = V) :
+    letI := f.sectionsAlgebra U
+    letI := f.sectionsAlgebra V
+    Γ(X, U) ≃ₐ[ℂ] Γ(X, V) := by
+  subst V
+  exact AlgEquiv.refl
+
+private theorem originalSectionAlgebraEquivOfEq_apply {X : Scheme}
+    (f : X ⟶ Spec (CommRingCat.of ℂ)) (U V : X.Opens) (h : U = V)
+    (s : Γ(X, U)) :
+    originalSectionAlgebraEquivOfEq f U V h s =
+      (X.presheaf.map (homOfLE h.ge).op).hom s := by
+  subst V
+  simp [originalSectionAlgebraEquivOfEq]
+
+variable {K : Type} [Field K] [NumberField K]
+  (C : ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+
+local instance originalExtensionAmbientAlgebra (j : Fin (C.dimension + 1)) :
+    Algebra ℂ Γ(complexProjectiveAmbient C σ, complexProjectiveAmbientChartOpen C σ j) :=
+  (pullback.snd (structureMap (𝓞 K) C.dimension) (complexArithmeticBaseMap K σ)).sectionsAlgebra
+    (complexProjectiveAmbientChartOpen C σ j)
+
+local instance originalExtensionPreimageAlgebra (j : Fin (C.dimension + 1)) :
+    Algebra ℂ Γ(complexFibre C σ, (complexFibreProjectiveEmbedding C σ) ⁻¹ᵁ
+      complexProjectiveAmbientChartOpen C σ j) :=
+  (complexFibreMap C σ).sectionsAlgebra _
+
+local instance originalExtensionCurveAlgebra (j : Fin (C.dimension + 1)) :
+    Algebra ℂ Γ(complexFibre C σ, complexFibreCurveChartOpen C σ j) :=
+  (complexFibreMap C σ).sectionsAlgebra _
+
+local instance originalExtensionClosed : IsClosedImmersion (complexFibreProjectiveEmbedding C σ) :=
+  complexFibreProjectiveEmbedding_isClosedImmersion C σ
+
+/-- The actual chart equality transports the original structural scalar action. -/
+def complexFibreOriginalSectionTargetEquiv (j : Fin (C.dimension + 1)) :
+    Γ(complexFibre C σ, (complexFibreProjectiveEmbedding C σ) ⁻¹ᵁ
+      complexProjectiveAmbientChartOpen C σ j) ≃ₐ[ℂ]
+        Γ(complexFibre C σ, complexFibreCurveChartOpen C σ j) :=
+  originalSectionAlgebraEquivOfEq (complexFibreMap C σ) _ _
+    (complexProjectiveAmbientChart_curve_preimage C σ j)
+
+theorem complexFibreOriginalSectionTargetEquiv_apply
+    (j : Fin (C.dimension + 1))
+    (s : Γ(complexFibre C σ, (complexFibreProjectiveEmbedding C σ) ⁻¹ᵁ
+      complexProjectiveAmbientChartOpen C σ j)) :
+    complexFibreOriginalSectionTargetEquiv C σ j s =
+      ((complexFibre C σ).presheaf.map
+        (homOfLE (complexProjectiveAmbientChart_curve_preimage C σ j).ge).op).hom s :=
+  originalSectionAlgebraEquivOfEq_apply (complexFibreMap C σ) _ _ _ s
+
+/-- The same original scheme section quotient, with its target open reindexed. -/
+def complexFibreOriginalReindexedExtension (j : Fin (C.dimension + 1)) :
+    Algebra.Extension ℂ Γ(complexFibre C σ, complexFibreCurveChartOpen C σ j) :=
+  Algebra.Extension.ofSurjective
+    ((complexFibreOriginalSectionTargetEquiv C σ j).toAlgHom.comp
+      (originalImmersionSectionAlgHom
+        (pullback.snd (structureMap (𝓞 K) C.dimension) (complexArithmeticBaseMap K σ))
+        (complexFibreMap C σ) (complexFibreProjectiveEmbedding C σ)
+        (complexFibreProjectiveEmbedding_base C σ)
+        (complexProjectiveAmbientChartOpen C σ j)))
+    ((complexFibreOriginalSectionTargetEquiv C σ j).surjective.comp
+      ((complexFibreProjectiveEmbedding C σ).app_surjective _
+        (complexProjectiveAmbientChart_isAffine C σ j)))
+
+/-- The extension used by the checked original sheaf sequence maps to this
+reindexing by the identity ambient map and the actual target algebra equivalence. -/
+def complexFibreOriginalExtensionTargetTransport (j : Fin (C.dimension + 1)) :
+    let U := complexProjectiveAmbientChartOpen C σ j
+    let i := complexFibreProjectiveEmbedding C σ
+    let Q := originalClosedImmersionAffineExtension
+      (pullback.snd (structureMap (𝓞 K) C.dimension) (complexArithmeticBaseMap K σ))
+      (complexFibreMap C σ) i (complexFibreProjectiveEmbedding_base C σ) U
+      (complexProjectiveAmbientChart_isAffine C σ j)
+    letI : Algebra Γ(complexFibre C σ, i ⁻¹ᵁ U)
+        Γ(complexFibre C σ, complexFibreCurveChartOpen C σ j) :=
+      (complexFibreOriginalSectionTargetEquiv C σ j).toRingHom.toAlgebra
+    Q.Hom (complexFibreOriginalReindexedExtension C σ j) := by
+  let U := complexProjectiveAmbientChartOpen C σ j
+  let i := complexFibreProjectiveEmbedding C σ
+  letI : Algebra Γ(complexFibre C σ, i ⁻¹ᵁ U)
+      Γ(complexFibre C σ, complexFibreCurveChartOpen C σ j) :=
+    (complexFibreOriginalSectionTargetEquiv C σ j).toRingHom.toAlgebra
+  exact
+    { toRingHom := RingHom.id _
+      toRingHom_algebraMap := fun _ => rfl
+      algebraMap_toRingHom := fun _ => rfl }
+
+/-- The polynomial/original quotient square follows from original section evaluation. -/
+theorem complexFibreOriginalReindexedExtension_coordinate
+    (j : Fin (C.dimension + 1)) (p : MvPolynomial (Fin C.dimension) ℂ) :
+    algebraMap (complexFibreOriginalReindexedExtension C σ j).Ring
+      Γ(complexFibre C σ, complexFibreCurveChartOpen C σ j)
+      (complexProjectiveAmbientPolynomialAlgEquiv C σ j p) =
+    algebraMap (complexFibreCoordinatePolynomialExtension C σ j).Ring
+      Γ(complexFibre C σ, complexFibreCurveChartOpen C σ j) p := by
+  change complexFibreOriginalSectionTargetEquiv C σ j
+      (originalImmersionSectionAlgHom
+        (pullback.snd (structureMap (𝓞 K) C.dimension) (complexArithmeticBaseMap K σ))
+        (complexFibreMap C σ) (complexFibreProjectiveEmbedding C σ)
+        (complexFibreProjectiveEmbedding_base C σ)
+        (complexProjectiveAmbientChartOpen C σ j)
+        (complexProjectiveAmbientPolynomialAlgEquiv C σ j p)) =
+      complexFibreCoordinatePolynomialMap C σ j p
+  rw [complexFibreOriginalSectionTargetEquiv_apply]
+  exact complexFibreOriginalSectionMap_coordinate_square C σ j p
+
+/-- Constructed forward map of extensions over the same actual curve chart ring. -/
+def complexFibreOriginalExtensionCoordinateHom (j : Fin (C.dimension + 1)) :
+    (complexFibreCoordinatePolynomialExtension C σ j).Hom
+      (complexFibreOriginalReindexedExtension C σ j) :=
+  extensionCoordinateHom
+    (complexFibreCoordinatePolynomialExtension C σ j)
+    (complexFibreOriginalReindexedExtension C σ j)
+    (complexProjectiveAmbientPolynomialAlgEquiv C σ j)
+    (complexFibreOriginalReindexedExtension_coordinate C σ j)
+
+/-- Constructed inverse, using the inverse of the actual ambient polynomial equivalence. -/
+def complexFibreOriginalExtensionCoordinateInv (j : Fin (C.dimension + 1)) :
+    (complexFibreOriginalReindexedExtension C σ j).Hom
+      (complexFibreCoordinatePolynomialExtension C σ j) :=
+  extensionCoordinateInvHom
+    (complexFibreCoordinatePolynomialExtension C σ j)
+    (complexFibreOriginalReindexedExtension C σ j)
+    (complexProjectiveAmbientPolynomialAlgEquiv C σ j)
+    (complexFibreOriginalReindexedExtension_coordinate C σ j)
+
+theorem complexFibreOriginalExtensionCoordinate_left_inv (j : Fin (C.dimension + 1)) :
+    (complexFibreOriginalExtensionCoordinateInv C σ j).comp
+        (complexFibreOriginalExtensionCoordinateHom C σ j) =
+      Algebra.Extension.Hom.id (complexFibreCoordinatePolynomialExtension C σ j) := by
+  ext x
+  change (complexProjectiveAmbientPolynomialAlgEquiv C σ j).symm
+    (complexProjectiveAmbientPolynomialAlgEquiv C σ j x) = x
+  exact (complexProjectiveAmbientPolynomialAlgEquiv C σ j).symm_apply_apply x
+
+theorem complexFibreOriginalExtensionCoordinate_right_inv (j : Fin (C.dimension + 1)) :
+    (complexFibreOriginalExtensionCoordinateHom C σ j).comp
+        (complexFibreOriginalExtensionCoordinateInv C σ j) =
+      Algebra.Extension.Hom.id (complexFibreOriginalReindexedExtension C σ j) := by
+  ext x
+  change complexProjectiveAmbientPolynomialAlgEquiv C σ j
+    ((complexProjectiveAmbientPolynomialAlgEquiv C σ j).symm x) = x
+  exact (complexProjectiveAmbientPolynomialAlgEquiv C σ j).apply_symm_apply x
+
+/-- The induced cotangent equivalence is built from those two actual extension maps. -/
+def complexFibreOriginalExtensionCotangentEquiv (j : Fin (C.dimension + 1)) :
+    (complexFibreCoordinatePolynomialExtension C σ j).Cotangent ≃ₗ[
+      Γ(complexFibre C σ, complexFibreCurveChartOpen C σ j)]
+        (complexFibreOriginalReindexedExtension C σ j).Cotangent :=
+  extensionCotangentCoordinateEquiv
+    (complexFibreCoordinatePolynomialExtension C σ j)
+    (complexFibreOriginalReindexedExtension C σ j)
+    (complexProjectiveAmbientPolynomialAlgEquiv C σ j)
+    (complexFibreOriginalReindexedExtension_coordinate C σ j)
+
+end ArithCoh.Archimedean

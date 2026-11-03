@@ -1,0 +1,149 @@
+module
+
+public import RequestProject.Archimedean.ComplexFibreIntegratedDeterminantSpectralNorm
+public import RequestProject.Archimedean.QuillenHeatZeta_Lemma6
+
+/-!
+# Actual cohomological spectral norms in the M5 generator convention
+
+The vector is a nonzero vector of the original integrated cohomological
+determinant, not an arbitrary modeled norm or freely supplied torsion.
+The two M5 values record powers of its already constructed L2 and spectral
+norms. Their identity-map defect is independent of the chosen nonzero
+vector. The natural-power formula explicitly includes the twelfth power.
+
+These are generator-norm coordinates. No identification of an integral DRR
+map, tensor-power carrier, paper Laplacian, or universal Deligne constant
+is asserted. The underlying determinant line and its norms are unchanged.
+-/
+
+@[expose] public noncomputable section
+
+open AlgebraicGeometry CategoryTheory NumberField TopologicalSpace
+open ArithCoh.Curves ArithCoh.RelativeCanonical
+
+namespace ArithCoh.Archimedean
+
+private theorem spectralM5_line_ext {X Y : M5MetrizedLine}
+    (h : X.genNorm = Y.genNorm) : X = Y := by
+  cases X with
+  | mk x hx =>
+    cases Y with
+    | mk y hy =>
+      change x = y at h
+      cases h
+      rfl
+
+variable {K : Type} [Field K] [NumberField K]
+  (C : ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : SmoothOfRelativeDimension 1 (genericFibreMap C)) (L : C.X.Modules)
+
+local instance spectralM5PointTopology :
+    TopologicalSpace (ComplexRationalPoint C σ) := complexRationalPointTopology C σ
+
+variable (P : ComplexFibreFiniteFramePartition C σ hSmooth L)
+  (A : ComplexFibreSmoothAreaDensity C σ hSmooth L)
+  (H : ComplexFibreSmoothLineCoefficientMetric C σ hSmooth L)
+
+local notation "DetH" => ComplexFibreIntegratedCohomologyDeterminantLine C σ hSmooth L P A H
+local notation "N" => complexFibreIntegratedCohomologyDeterminantNorm C σ hSmooth L P A H
+local notation "Q" => complexFibreIntegratedCohomologySpectralNorm C σ hSmooth L P A H
+local notation "det1" => complexFibreIntegratedFullOneZetaDeterminant C σ hSmooth L P A H
+local notation "zeta1" => complexFibreIntegratedFullOneSpectralZeta C σ hSmooth L P A H
+local notation "s" => complexFibreIntegratedCohomologySpectralLogScale C σ hSmooth L P A H
+
+private theorem spectralM5_l2_pos {t : DetH} (ht : t ≠ 0) : 0 < N t := by
+  apply lt_of_le_of_ne
+    (complexFibreIntegratedCohomologyDeterminantNorm_nonneg C σ hSmooth L P A H t)
+  exact fun hz => ht ((complexFibreIntegratedCohomologyDeterminantNorm_eq_zero
+    C σ hSmooth L P A H t).mp hz.symm)
+
+/-- The M5 generator coordinate of the n-th power of the actual L2 norm. -/
+def complexFibreIntegratedL2M5Power (t : DetH) (ht : t ≠ 0) (n : ℕ) :
+    M5MetrizedLine where
+  genNorm := N t ^ n
+  genNorm_pos := pow_pos (spectralM5_l2_pos C σ hSmooth L P A H ht) n
+
+/-- The same nonzero vector and power, now using its actual spectral norm. -/
+def complexFibreIntegratedSpectralM5Power (t : DetH) (ht : t ≠ 0) (n : ℕ) :
+    M5MetrizedLine where
+  genNorm := Q t ^ n
+  genNorm_pos := pow_pos
+    (complexFibreIntegratedCohomologySpectralNorm_pos C σ hSmooth L P A H ht) n
+
+/-- The model parameter is derived from the actual degree-one determinant.
+Its sign is opposite to the spectral logarithmic norm scale. -/
+def complexFibreIntegratedM5LogT (n : ℕ) : ℝ :=
+  (n : ℝ) * Real.log det1 / 2
+
+theorem complexFibreIntegratedM5LogT_eq_deriv (n : ℕ) :
+    complexFibreIntegratedM5LogT C σ hSmooth L P A H n =
+      -(n : ℝ) * (deriv zeta1 0).re / 2 := by
+  unfold complexFibreIntegratedM5LogT
+  rw [complexFibreIntegratedFullOneZetaDeterminant_log]
+  ring
+
+/-- Exact compatibility with the existing M5 model; logT is no longer free. -/
+theorem complexFibreIntegratedSpectralM5Power_eq_quillen
+    (t : DetH) (ht : t ≠ 0) (n : ℕ) :
+    complexFibreIntegratedSpectralM5Power C σ hSmooth L P A H t ht n =
+      quillenMetrizedLine
+        (complexFibreIntegratedL2M5Power C σ hSmooth L P A H t ht n)
+        (complexFibreIntegratedM5LogT C σ hSmooth L P A H n) := by
+  apply spectralM5_line_ext
+  change (N t * Real.exp s) ^ n =
+    N t ^ n * Real.exp (-complexFibreIntegratedM5LogT C σ hSmooth L P A H n)
+  rw [mul_pow, ← Real.exp_nat_mul]
+  have he : (n : ℝ) * s =
+      -complexFibreIntegratedM5LogT C σ hSmooth L P A H n := by
+    change (n : ℝ) * (-Real.log det1 / 2) = -((n : ℝ) * Real.log det1 / 2)
+    ring
+  rw [he]
+
+/-- Identity goes from spectral to L2 on the same original determinant
+vector. Thus the M5 minus-log convention gives the positive half derivative. -/
+theorem complexFibreIntegratedSpectralM5Power_defect
+    (t : DetH) (ht : t ≠ 0) (n : ℕ) :
+    m5NormDefect
+        (complexFibreIntegratedSpectralM5Power C σ hSmooth L P A H t ht n)
+        (complexFibreIntegratedL2M5Power C σ hSmooth L P A H t ht n) 1 =
+      (n : ℝ) * ((deriv zeta1 0).re / 2) := by
+  have hN : N t ≠ 0 := (spectralM5_l2_pos C σ hSmooth L P A H ht).ne'
+  have hQ : Q t ≠ 0 :=
+    (complexFibreIntegratedCohomologySpectralNorm_pos C σ hSmooth L P A H ht).ne'
+  have hr := complexFibreIntegratedCohomologySpectralNorm_log_ratio
+    C σ hSmooth L P A H ht
+  rw [Real.log_div hQ hN] at hr
+  change -Real.log (‖(1 : ℂ)‖ * N t ^ n / Q t ^ n) = _
+  simp only [norm_one, one_mul]
+  rw [Real.log_div (pow_ne_zero n hN) (pow_ne_zero n hQ), Real.log_pow, Real.log_pow]
+  calc
+    -((n : ℝ) * Real.log (N t) - (n : ℝ) * Real.log (Q t)) =
+        (n : ℝ) * (Real.log (Q t) - Real.log (N t)) := by ring
+    _ = (n : ℝ) * ((deriv zeta1 0).re / 2) := by rw [hr]
+
+/-- Independence holds for ANY two nonzero actual determinant vectors,
+not only for a supplied rescaling relation between named coordinates. -/
+theorem complexFibreIntegratedSpectralM5Power_defect_generator_independent
+    (t u : DetH) (ht : t ≠ 0) (hu : u ≠ 0) (n : ℕ) :
+    m5NormDefect
+        (complexFibreIntegratedSpectralM5Power C σ hSmooth L P A H t ht n)
+        (complexFibreIntegratedL2M5Power C σ hSmooth L P A H t ht n) 1 =
+      m5NormDefect
+        (complexFibreIntegratedSpectralM5Power C σ hSmooth L P A H u hu n)
+        (complexFibreIntegratedL2M5Power C σ hSmooth L P A H u hu n) 1 := by
+  rw [complexFibreIntegratedSpectralM5Power_defect,
+    complexFibreIntegratedSpectralM5Power_defect]
+
+/-- The twelfth-power generator norm has factor SIX times the actual
+degree-one zeta derivative. This is not a universal genus constant. -/
+theorem complexFibreIntegratedSpectralM5Twelfth_defect
+    (t : DetH) (ht : t ≠ 0) :
+    m5NormDefect
+        (complexFibreIntegratedSpectralM5Power C σ hSmooth L P A H t ht 12)
+        (complexFibreIntegratedL2M5Power C σ hSmooth L P A H t ht 12) 1 =
+      6 * (deriv zeta1 0).re := by
+  rw [complexFibreIntegratedSpectralM5Power_defect]
+  norm_num <;> ring
+
+end ArithCoh.Archimedean

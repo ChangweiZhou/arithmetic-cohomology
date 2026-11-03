@@ -1,0 +1,8 @@
+import RequestProject.Archimedean.ComplexFibreRealFourierSmoothScalar
+
+set_option autoImplicit false
+
+#print axioms ArithCoh.Archimedean.diskMode_contDiff_infty
+#print axioms ArithCoh.Archimedean.complexFibreRealFourierPlaneDatum_contDiff
+#print axioms ArithCoh.Archimedean.complexFibreRealFourierSmoothScalar
+#print axioms ArithCoh.Archimedean.complexFibreRealFourierSmoothScalar_realCircleTrace_eq

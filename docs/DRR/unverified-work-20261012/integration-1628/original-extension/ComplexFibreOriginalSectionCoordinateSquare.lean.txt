@@ -1,0 +1,55 @@
+import RequestProject.Archimedean.OriginalClosedImmersionAffineExtension
+import RequestProject.Archimedean.ComplexFibreEmbeddingCoordinates
+
+/-!
+# Original section-map attachment to the actual coordinate presentation
+
+UNCOMPILED source candidate. The left side is the section algebra map used
+by the checked original conormal sequence, followed by restriction to the
+original named curve chart. The right side is the independently defined
+polynomial evaluation map. The existing geometric coordinate square supplies
+the equality; no new coordinate, smoothness or map-comparison hypothesis is
+introduced.
+
+This is only the pointwise ring-map square. An isomorphism of the two
+extensions, with the original scalar actions and source-open transport,
+and its cotangent-map naturality are still required to transfer the smooth
+splitting to the original sheaf differential. No global left injectivity,
+adjunction or trace comparison is asserted here.
+-/
+
+noncomputable section
+open AlgebraicGeometry CategoryTheory CategoryTheory.Limits NumberField Opposite
+open ArithCoh.Curves ArithCoh.Projective
+
+namespace ArithCoh.Archimedean
+
+variable {K : Type} [Field K] [NumberField K]
+  (C : ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+
+theorem complexFibreOriginalSectionMap_coordinate_square
+    (j : Fin (C.dimension + 1)) (p : MvPolynomial (Fin C.dimension) ℂ) :
+    let gY := pullback.snd (structureMap (𝓞 K) C.dimension)
+      (complexArithmeticBaseMap K σ)
+    let gX := complexFibreMap C σ
+    let i := complexFibreProjectiveEmbedding C σ
+    let U := complexProjectiveAmbientChartOpen C σ j
+    letI := gY.sectionsAlgebra U
+    letI := gX.sectionsAlgebra (i ⁻¹ᵁ U)
+    ((complexFibre C σ).presheaf.map
+      (homOfLE (complexProjectiveAmbientChart_curve_preimage C σ j).ge).op).hom
+      (originalImmersionSectionAlgHom gY gX i
+        (complexFibreProjectiveEmbedding_base C σ) U
+        (complexProjectiveAmbientPolynomialAlgEquiv C σ j p)) =
+      complexFibreCoordinatePolynomialMap C σ j p := by
+  change ((complexFibreProjectiveEmbedding C σ).appLE
+      (complexProjectiveAmbientChartOpen C σ j)
+      (complexFibreCurveChartOpen C σ j)
+      (complexProjectiveAmbientChart_curve_preimage C σ j).ge).hom
+      (complexProjectiveAmbientPolynomialAlgEquiv C σ j p) = _
+  change complexFibreEmbeddingChartMap C σ j
+      (complexProjectiveAmbientPolynomialAlgEquiv C σ j p) = _
+  exact congrArg (fun f => f p)
+    (complexFibreEmbeddingChartMap_polynomial C σ j)
+
+end ArithCoh.Archimedean

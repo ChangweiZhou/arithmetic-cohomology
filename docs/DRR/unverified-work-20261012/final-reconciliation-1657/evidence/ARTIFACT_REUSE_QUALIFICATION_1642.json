@@ -1,0 +1,646 @@
+{
+  "checked_at_utc": "2026-10-12T16:42:39.387860+00:00",
+  "mode": "Bounded qualification only; no compiler call, build, transfer, source edit, publication or branch change.",
+  "source_binding": "/workspace/shared/mumford-adjunction-slice-20261012T0333/prepared/original-arrow-naturality-1634/SOURCE_BINDING.json",
+  "source_binding_sha256": "d92c716c9416bc2b2a716fb6ec8a9c949d0b717c888033e1092c4200bad0621f",
+  "project_source_count": 138,
+  "roots_checked": [
+    "/workspace/shared/faltings-green-narrow-20261012T0913",
+    "/workspace/shared/faltings-full-build-20261012T0226",
+    "/workspace/shared/mumford-recovery-20261012T0227",
+    "/workspace/shared/main-current-20261012T0246",
+    "/workspace/shared/wentworth-full-build-20261012T0236",
+    "/workspace/shared/jorgenson-recovery-20261012T0222"
+  ],
+  "compiler_journal": {
+    "path": "/workspace/shared/proof-runtime-20261012T0224/logs/compiler-invocations.jsonl",
+    "snapshot_sha256": "23349d6737fb4a3e5d6c25bf63bc01962a30b3157cdd33642b0f25d75a9a299e",
+    "snapshot_lines": 1283
+  },
+  "summary": {
+    "eligible_missing_families": 1,
+    "rejected_existing_donors": 1,
+    "absent_missing_families": 18,
+    "candidate_closure_checkable": false,
+    "reason": "18 required predecessors have no artifact family in the bounded roots and no source receipt in the common compiler journal."
+  },
+  "eligible": [
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreChartSections",
+      "donor": "/workspace/shared/faltings-green-narrow-20261012T0913",
+      "source_sha256": "d65f53046cd18299c051797146d50861af6c7f017932d2819e440c2134132eb1",
+      "compiler_journal_line": 1127,
+      "full_intact_artifact_family": [
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Archimedean/ComplexFibreChartSections.ilean",
+          "sha256": "07dd4b80d7ec346109688772895b927353d607c0773b6961d9382ff9c8bc8622"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Archimedean/ComplexFibreChartSections.ilean.hash",
+          "sha256": "167ef5552f0aabe22ed5ee20a56a2a3d48ba2cc92dcd6fef58f3bc502fae141c"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Archimedean/ComplexFibreChartSections.ir",
+          "sha256": "66060838d019a6b1b3beb40df325b540b46052eb45d84bc4795447b0cf395568"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Archimedean/ComplexFibreChartSections.ir.hash",
+          "sha256": "6e22f9fa4cd012f3ccfd4ae689464429adb5ca8b3db4dc2d821fcf562ca0249d"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Archimedean/ComplexFibreChartSections.olean",
+          "sha256": "9bb8ffa76850265760df7ca31c09efcfb06528d5ecdb8d376fc6b0288a074f4e"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Archimedean/ComplexFibreChartSections.olean.hash",
+          "sha256": "9fcbde4e803fce83a5fca12890c23f199ee518e1e6ca3c46efaba959db289b5f"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Archimedean/ComplexFibreChartSections.olean.private",
+          "sha256": "42a69c4fcca3bb485e3ef82da459cc8113ec84881dd3035f7fb3179ca0018fd1"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Archimedean/ComplexFibreChartSections.olean.private.hash",
+          "sha256": "5fefe620ca46cb352d60ae7a2906240d93cb664cc1cea8eab85e543edb2d4337"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Archimedean/ComplexFibreChartSections.olean.server",
+          "sha256": "052c06939dc3e59c50cd7a004d81506166e89207cee8bfc48b194a9617719b04"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Archimedean/ComplexFibreChartSections.olean.server.hash",
+          "sha256": "9593d66c7d400c3312f0c752197f83eadcf18973b4a690324fb49bd1b856fcbe"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Archimedean/ComplexFibreChartSections.trace",
+          "sha256": "e4f5e6673e7025261fbcf1499abfecc72e7c7c5a9370c3136524187c5653acde"
+        },
+        {
+          "path": ".lake/build/ir/RequestProject/Archimedean/ComplexFibreChartSections.c",
+          "sha256": "6917a246efdca23923b26dc8e56ea994f96266290c21b98773c1999bbe9582db"
+        },
+        {
+          "path": ".lake/build/ir/RequestProject/Archimedean/ComplexFibreChartSections.c.hash",
+          "sha256": "94493ad4feffc25398b479db866d5126f1c4aec8400483b26be57056eaeb1005"
+        },
+        {
+          "path": ".lake/build/ir/RequestProject/Archimedean/ComplexFibreChartSections.setup.json",
+          "sha256": "696453542719453fdc0b65a5ef136f83df40eb5cf58020bbd18d45f729f3b16b"
+        }
+      ],
+      "recursive_source_count": 26,
+      "recursive_source_mismatches": [],
+      "all_26_successful_source_receipts_verified_in_common_journal": true,
+      "all_26_donor_families_match_receipt_hashes": true,
+      "recursive_project_setup_imports_match_exact_source_closure": true,
+      "checked_project_import_artifact_entries": 525,
+      "all_25_predecessor_compiler_output_families_match_retained_slice": true,
+      "retained_byte_identical_family_files": 342,
+      "retained_metadata_path_differences": [
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Archimedean/ComplexFibreChartTensor.trace",
+          "difference": "root paths only; parsed JSON matches after replacing donor/retained root",
+          "donor_sha256": "662ac95e64728d90737a39d7d443bd3304e582022c43e657545ce2c41bc5a187",
+          "retained_sha256": "de65ca8cd92bb9e3e22d922b8e83d3fbca36932fcfa0ba594a96b7c6ed2c8c01"
+        },
+        {
+          "path": ".lake/build/ir/RequestProject/Archimedean/ComplexFibreChartTensor.setup.json",
+          "difference": "root paths only; parsed JSON matches after replacing donor/retained root",
+          "donor_sha256": "342482959a6093ca71df61606ceb7224a3f7a0eb027d99e572c323b2352d7a41",
+          "retained_sha256": "d40a36a6dca2ef353b5619a935cd75395bac8b8d57aed4cec46ac17289e25dbc"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Archimedean/OriginalCurveSectionGeneration.trace",
+          "difference": "root paths only; parsed JSON matches after replacing donor/retained root",
+          "donor_sha256": "58d6515c890a0e82bfbd660e30b6a4e93f3fa90576f92a07bff5efd5fba04d9d",
+          "retained_sha256": "31693871ef766fe328eac2ae4a51d0098d763d6fd33657cdb1beace78f4296ac"
+        },
+        {
+          "path": ".lake/build/ir/RequestProject/Archimedean/OriginalCurveSectionGeneration.setup.json",
+          "difference": "root paths only; parsed JSON matches after replacing donor/retained root",
+          "donor_sha256": "8acbecded79e167baac1c4ede4db2d52970a385728617ac7e05ead87d9c930c1",
+          "retained_sha256": "7872c06cb7cdd53675e3735de33c2e4d69ea1c5d26482eeb487e99e209ed7928"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Archimedean/ProjectiveCoordinateGeneration.trace",
+          "difference": "root paths only; parsed JSON matches after replacing donor/retained root",
+          "donor_sha256": "e38dbea4d71cb9fc38004c978ebd48ec89e1a655be410081780fc1854abb1d88",
+          "retained_sha256": "1f2be9ace0358eea36866e938d46cb00247650c13733038d1455bb4441c0d749"
+        },
+        {
+          "path": ".lake/build/ir/RequestProject/Archimedean/ProjectiveCoordinateGeneration.setup.json",
+          "difference": "root paths only; parsed JSON matches after replacing donor/retained root",
+          "donor_sha256": "d0e0be99a6b786b1b90d7706f031245de64c0c43b16f1480ba1a3443c473c51d",
+          "retained_sha256": "b067421c5e3459596497c7010cf752aef653c7c1b3e4a5fa08d5505ae5b9b1ae"
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/Archimedean/ProjectiveSectionGeneration.trace",
+          "difference": "root paths only; parsed JSON matches after replacing donor/retained root",
+          "donor_sha256": "2e10689491edd856493883097bb1b1eb8ff5852a8e3b2320c8581ab7781c8cb4",
+          "retained_sha256": "bbacd04e4ce0dcf7df1846f0f519e90ca26b3573a10987cff7c9e69217975dca"
+        },
+        {
+          "path": ".lake/build/ir/RequestProject/Archimedean/ProjectiveSectionGeneration.setup.json",
+          "difference": "root paths only; parsed JSON matches after replacing donor/retained root",
+          "donor_sha256": "0119841a9ef65df39e5f40ab3696afca1fc1d46c188afccfbdedf3758ad4da6b",
+          "retained_sha256": "ce30476893e8a570de124cc2e26bfc7e7b0a7ba2c38a50454c7cc0497984e3b3"
+        }
+      ],
+      "external_import_artifact_paths_exist": 9159,
+      "external_dependency_basis": "identical config and pinned manifests; same resolved shared package trees; existing setup import-artifact paths",
+      "recursive_receipts": [
+        {
+          "module": "RequestProject.Archimedean.AffineComplexPoint",
+          "source_sha256": "b134b17a4f500bf033364035907535ef806a8b21fc63793cb27536c3179cc04a",
+          "evidence_file": "/workspace/shared/faltings-green-narrow-20261012T0913/FURTHER_DONORS.json",
+          "compiler_journal_line": 55,
+          "compiler_finished_at_utc": "2026-10-12T02:51:32.160884+00:00",
+          "compiler_origin": "/workspace/shared/faltings-full-build-20261012T0226",
+          "setup_sha256": "aa10a4c42e6f9b312171c5d105f5368c82c6e41227053170839f6bad48aa7e11",
+          "recursive_source_count": 1,
+          "intact_family_file_count": 14,
+          "matching_import_artifact_count": 0
+        },
+        {
+          "module": "RequestProject.Archimedean.AffineSchemePoint",
+          "source_sha256": "5f16dd865c0697dc0f2f1abfb1af33c30d9d9b49bb8fe46345bf7ed10cc5f642",
+          "evidence_file": "/workspace/shared/faltings-green-narrow-20261012T0913/FURTHER_DONORS.json",
+          "compiler_journal_line": 231,
+          "compiler_finished_at_utc": "2026-10-12T03:33:03.751509+00:00",
+          "compiler_origin": "/workspace/shared/faltings-full-build-20261012T0226",
+          "setup_sha256": "b017e92bd129e47ce942a8da53f8c66eea0395ecf88421ee5390b590fe1af37b",
+          "recursive_source_count": 2,
+          "intact_family_file_count": 14,
+          "matching_import_artifact_count": 3
+        },
+        {
+          "module": "RequestProject.Archimedean.AlgebraicFibres",
+          "source_sha256": "a3601bd8d99487b21b4b3758501fc0ff972badf4248404a1cfceb87125d7582a",
+          "evidence_file": "/workspace/shared/faltings-green-narrow-20261012T0913/FURTHER_DONORS.json",
+          "compiler_journal_line": 524,
+          "compiler_finished_at_utc": "2026-10-12T04:33:07.004670+00:00",
+          "compiler_origin": "/workspace/shared/faltings-full-build-20261012T0226",
+          "setup_sha256": "8bf7530a62a14e0d693594c9d2e2538fbaa704f4d3f063806808788d78d1ce1c",
+          "recursive_source_count": 19,
+          "intact_family_file_count": 14,
+          "matching_import_artifact_count": 54
+        },
+        {
+          "module": "RequestProject.Archimedean.ComplexFibreChartSections",
+          "source_sha256": "d65f53046cd18299c051797146d50861af6c7f017932d2819e440c2134132eb1",
+          "evidence_file": "/workspace/shared/faltings-green-narrow-20261012T0913/ACCEPTED_NEW_SHARED_FAMILIES_1446.json",
+          "compiler_journal_line": 1127,
+          "compiler_finished_at_utc": "2026-10-12T12:49:01.446160+00:00",
+          "compiler_origin": "/workspace/shared/faltings-green-narrow-20261012T0913",
+          "setup_sha256": "696453542719453fdc0b65a5ef136f83df40eb5cf58020bbd18d45f729f3b16b",
+          "recursive_source_count": 26,
+          "intact_family_file_count": 14,
+          "matching_import_artifact_count": 75
+        },
+        {
+          "module": "RequestProject.Archimedean.ComplexFibreChartTensor",
+          "source_sha256": "9734491d8fcb4629704c1a0c3c526de535972b561648dc6ce16e99606b640791",
+          "evidence_file": "/workspace/shared/faltings-green-narrow-20261012T0913/ACCEPTED_NEW_SHARED_FAMILIES_1446.json",
+          "compiler_journal_line": 1126,
+          "compiler_finished_at_utc": "2026-10-12T12:48:43.848912+00:00",
+          "compiler_origin": "/workspace/shared/faltings-green-narrow-20261012T0913",
+          "setup_sha256": "342482959a6093ca71df61606ceb7224a3f7a0eb027d99e572c323b2352d7a41",
+          "recursive_source_count": 25,
+          "intact_family_file_count": 14,
+          "matching_import_artifact_count": 72
+        },
+        {
+          "module": "RequestProject.Archimedean.OriginalCurveSectionGeneration",
+          "source_sha256": "39bf004c604b7667dad278d4140d149954119c4051be5cf567e67caf1cad7cb8",
+          "evidence_file": "/workspace/shared/faltings-green-narrow-20261012T0913/ACCEPTED_NEW_SHARED_FAMILIES_1446.json",
+          "compiler_journal_line": 1125,
+          "compiler_finished_at_utc": "2026-10-12T12:48:25.175036+00:00",
+          "compiler_origin": "/workspace/shared/faltings-green-narrow-20261012T0913",
+          "setup_sha256": "8acbecded79e167baac1c4ede4db2d52970a385728617ac7e05ead87d9c930c1",
+          "recursive_source_count": 14,
+          "intact_family_file_count": 14,
+          "matching_import_artifact_count": 39
+        },
+        {
+          "module": "RequestProject.Archimedean.ProjectiveCoordinateGeneration",
+          "source_sha256": "9815badf92df1c18e05911f4dc490e817281e140c5578ecf4575d992081517fb",
+          "evidence_file": "/workspace/shared/faltings-green-narrow-20261012T0913/ACCEPTED_NEW_SHARED_FAMILIES_1446.json",
+          "compiler_journal_line": 1078,
+          "compiler_finished_at_utc": "2026-10-12T12:09:09.965521+00:00",
+          "compiler_origin": "/workspace/shared/faltings-green-narrow-20261012T0913",
+          "setup_sha256": "d0e0be99a6b786b1b90d7706f031245de64c0c43b16f1480ba1a3443c473c51d",
+          "recursive_source_count": 8,
+          "intact_family_file_count": 14,
+          "matching_import_artifact_count": 21
+        },
+        {
+          "module": "RequestProject.Archimedean.ProjectiveSectionGeneration",
+          "source_sha256": "4b779b4c538095658b8906477982e03e00cd51f3d4398713cf68d519e5a02c88",
+          "evidence_file": "/workspace/shared/faltings-green-narrow-20261012T0913/ACCEPTED_NEW_SHARED_FAMILIES_1446.json",
+          "compiler_journal_line": 1104,
+          "compiler_finished_at_utc": "2026-10-12T12:35:15.573927+00:00",
+          "compiler_origin": "/workspace/shared/faltings-green-narrow-20261012T0913",
+          "setup_sha256": "0119841a9ef65df39e5f40ab3696afca1fc1d46c188afccfbdedf3758ad4da6b",
+          "recursive_source_count": 13,
+          "intact_family_file_count": 14,
+          "matching_import_artifact_count": 36
+        },
+        {
+          "module": "RequestProject.Geometry.TwoChartCharts",
+          "source_sha256": "beb8909e7682e85f3193868a8c1958c21ebe70e08055b90b5c0576e16b7afd81",
+          "evidence_file": "/workspace/shared/faltings-green-narrow-20261012T0913/FURTHER_DONORS.json",
+          "compiler_journal_line": 516,
+          "compiler_finished_at_utc": "2026-10-12T04:32:10.967620+00:00",
+          "compiler_origin": "/workspace/shared/faltings-full-build-20261012T0226",
+          "setup_sha256": "25a5af18b8043e420d1937697beb2e39c64b8531b13118880006fea60840cc1d",
+          "recursive_source_count": 3,
+          "intact_family_file_count": 14,
+          "matching_import_artifact_count": 6
+        },
+        {
+          "module": "RequestProject.Geometry.TwoChartGluing",
+          "source_sha256": "62e7bdadd4b3d4736d4228beaea9b8ee0dafbfdf6251f28ace71fc11349c5fa9",
+          "evidence_file": "/workspace/shared/faltings-green-narrow-20261012T0913/FURTHER_DONORS.json",
+          "compiler_journal_line": 481,
+          "compiler_finished_at_utc": "2026-10-12T04:17:03.505810+00:00",
+          "compiler_origin": "/workspace/shared/faltings-full-build-20261012T0226",
+          "setup_sha256": "d11437665b1917956816cfdcc17a5017f19868b6193b2230cac90122763b746c",
+          "recursive_source_count": 1,
+          "intact_family_file_count": 14,
+          "matching_import_artifact_count": 0
+        },
+        {
+          "module": "RequestProject.Geometry.TwoChartMorphisms",
+          "source_sha256": "13cc7b1e862862de44b5d6528975e6e0ca4852ec85c80b67efd1425b68740c6c",
+          "evidence_file": "/workspace/shared/faltings-green-narrow-20261012T0913/FURTHER_DONORS.json",
+          "compiler_journal_line": 482,
+          "compiler_finished_at_utc": "2026-10-12T04:17:13.894159+00:00",
+          "compiler_origin": "/workspace/shared/faltings-full-build-20261012T0226",
+          "setup_sha256": "661ba59e80735db5e0c9811e51be2dc2826a009b0eab8036586fa58391602139",
+          "recursive_source_count": 2,
+          "intact_family_file_count": 14,
+          "matching_import_artifact_count": 3
+        },
+        {
+          "module": "RequestProject.ProjectiveTwists.BasicSectionLocalization",
+          "source_sha256": "1ff8a432f6ebf81b6e71a328fa33cad5f32bbecbec73319bf69009d16349d1e5",
+          "evidence_file": "/workspace/shared/faltings-green-narrow-20261012T0913/FURTHER_DONORS.json",
+          "compiler_journal_line": 520,
+          "compiler_finished_at_utc": "2026-10-12T04:32:51.590170+00:00",
+          "compiler_origin": "/workspace/shared/faltings-full-build-20261012T0226",
+          "setup_sha256": "7f9ff796ae15a2fc921b7c92ebc86ff4d64c6fee57a5d0af306546e30bb9366a",
+          "recursive_source_count": 10,
+          "intact_family_file_count": 14,
+          "matching_import_artifact_count": 27
+        },
+        {
+          "module": "RequestProject.ProjectiveTwists.CoordinateFrame",
+          "source_sha256": "9a3f46662810f82ec48f6e40bb332dcd8a762ee82b070360339053cf7bc54d85",
+          "evidence_file": "/workspace/shared/faltings-green-narrow-20261012T0913/FURTHER_DONORS.json",
+          "compiler_journal_line": 227,
+          "compiler_finished_at_utc": "2026-10-12T03:32:02.580559+00:00",
+          "compiler_origin": "/workspace/shared/faltings-full-build-20261012T0226",
+          "setup_sha256": "a81bcef9a624dedeabcbd8ba1b20ed36f23b9b0e30c63d6dd3927b06fc72c3b0",
+          "recursive_source_count": 2,
+          "intact_family_file_count": 14,
+          "matching_import_artifact_count": 3
+        },
+        {
+          "module": "RequestProject.ProjectiveTwists.CoordinateOverlap",
+          "source_sha256": "ce8bd2c3e44b095b1bda96f8113a04a74b1e5afa86aeb79f114c86b459ca3747",
+          "evidence_file": "/workspace/shared/faltings-green-narrow-20261012T0913/FURTHER_DONORS.json",
+          "compiler_journal_line": 521,
+          "compiler_finished_at_utc": "2026-10-12T04:32:57.188926+00:00",
+          "compiler_origin": "/workspace/shared/faltings-full-build-20261012T0226",
+          "setup_sha256": "afb05f8904cdb380916f30bf76f05555bcd4794941dfa0269e44fafba01166b1",
+          "recursive_source_count": 13,
+          "intact_family_file_count": 14,
+          "matching_import_artifact_count": 36
+        },
+        {
+          "module": "RequestProject.ProjectiveTwists.CoordinateRatios",
+          "source_sha256": "bbb5f7abaa9ac61b4a32869824d6d77d0225a98cd5e3aa5752da52502c31a650",
+          "evidence_file": "/workspace/shared/faltings-green-narrow-20261012T0913/FURTHER_DONORS.json",
+          "compiler_journal_line": 519,
+          "compiler_finished_at_utc": "2026-10-12T04:32:47.544911+00:00",
+          "compiler_origin": "/workspace/shared/faltings-full-build-20261012T0226",
+          "setup_sha256": "0ea7ec4fda836646ca62b49bf7c9675272cc34414419734de6ec24bb14a10dba",
+          "recursive_source_count": 7,
+          "intact_family_file_count": 14,
+          "matching_import_artifact_count": 18
+        },
+        {
+          "module": "RequestProject.ProjectiveTwists.FiniteChartGluing",
+          "source_sha256": "97e44e5f44ce34abbfdd7d0c67429a33d937c4b96cfeed36938078e8ff34bd68",
+          "evidence_file": "/workspace/shared/faltings-green-narrow-20261012T0913/FURTHER_DONORS.json",
+          "compiler_journal_line": 517,
+          "compiler_finished_at_utc": "2026-10-12T04:32:37.849003+00:00",
+          "compiler_origin": "/workspace/shared/faltings-full-build-20261012T0226",
+          "setup_sha256": "f35bb111f4cbadb23949feeb094a7fb21936adfe8cefb876f8d6db63bbba3f1d",
+          "recursive_source_count": 4,
+          "intact_family_file_count": 14,
+          "matching_import_artifact_count": 9
+        },
+        {
+          "module": "RequestProject.ProjectiveTwists.FiniteChartTrivial",
+          "source_sha256": "377e6c28c439c785e7172389ad4bdbe8a8e48e6c266fb5b753c3e03a77075be6",
+          "evidence_file": "/workspace/shared/faltings-green-narrow-20261012T0913/FURTHER_DONORS.json",
+          "compiler_journal_line": 518,
+          "compiler_finished_at_utc": "2026-10-12T04:32:42.976630+00:00",
+          "compiler_origin": "/workspace/shared/faltings-full-build-20261012T0226",
+          "setup_sha256": "60deb27d8b460d8ba5932304f6064a9cc56505bdf3bb6d38d06282cb6f360095",
+          "recursive_source_count": 5,
+          "intact_family_file_count": 14,
+          "matching_import_artifact_count": 12
+        },
+        {
+          "module": "RequestProject.ProjectiveTwists.IntersectionFrame",
+          "source_sha256": "50691c6e4caa9de85a3904610fcf8979746023481f507368b5aa989dc831340b",
+          "evidence_file": "/workspace/shared/faltings-green-narrow-20261012T0913/FURTHER_DONORS.json",
+          "compiler_journal_line": 229,
+          "compiler_finished_at_utc": "2026-10-12T03:32:20.912477+00:00",
+          "compiler_origin": "/workspace/shared/faltings-full-build-20261012T0226",
+          "setup_sha256": "38154f4380c91bf99e5a0a75efbe1564b765bc1228f5d4d359a39631cc081762",
+          "recursive_source_count": 4,
+          "intact_family_file_count": 14,
+          "matching_import_artifact_count": 9
+        },
+        {
+          "module": "RequestProject.ProjectiveTwists.LocalizationRestriction",
+          "source_sha256": "bb4d02283efa914ddc6eb18c7252544e401c8d23d0857f5ada3cecab195e8076",
+          "evidence_file": "/workspace/shared/faltings-green-narrow-20261012T0913/FURTHER_DONORS.json",
+          "compiler_journal_line": 226,
+          "compiler_finished_at_utc": "2026-10-12T03:31:59.585838+00:00",
+          "compiler_origin": "/workspace/shared/faltings-full-build-20261012T0226",
+          "setup_sha256": "fbd16dc7f84fb2b64254c6cdfb95c73600960fa688416f431e64b13f471f1bc2",
+          "recursive_source_count": 2,
+          "intact_family_file_count": 14,
+          "matching_import_artifact_count": 3
+        },
+        {
+          "module": "RequestProject.ProjectiveTwists.LocalizedDegree",
+          "source_sha256": "53573405aa1b577bd4be5167bdd525bd6c56fdcdfcaf3b9bef45871f3824ea6b",
+          "evidence_file": "/workspace/shared/faltings-green-narrow-20261012T0913/FURTHER_DONORS.json",
+          "compiler_journal_line": 16,
+          "compiler_finished_at_utc": "2026-10-12T02:48:39.307472+00:00",
+          "compiler_origin": "/workspace/shared/faltings-full-build-20261012T0226",
+          "setup_sha256": "7e2426dd130fcb42327fa566fe6a6d089f433b7b57adc209ddf559244befcdda",
+          "recursive_source_count": 1,
+          "intact_family_file_count": 14,
+          "matching_import_artifact_count": 0
+        },
+        {
+          "module": "RequestProject.ProjectiveTwists.PNTwist",
+          "source_sha256": "1dca2630ec3483dae564720a04dfa65d0638a1a9149efdaf20151cf0815d3540",
+          "evidence_file": "/workspace/shared/faltings-green-narrow-20261012T0913/FURTHER_DONORS.json",
+          "compiler_journal_line": 522,
+          "compiler_finished_at_utc": "2026-10-12T04:33:00.625852+00:00",
+          "compiler_origin": "/workspace/shared/faltings-full-build-20261012T0226",
+          "setup_sha256": "2ff33ade3f9b081dd89406cb3a0270372105d61a1bb53c46d07b7b6010e17a61",
+          "recursive_source_count": 15,
+          "intact_family_file_count": 14,
+          "matching_import_artifact_count": 42
+        },
+        {
+          "module": "RequestProject.RelativeCanonical.PullbackLocalFrames",
+          "source_sha256": "b71d05cc59d20fec0036b59805fa9f0f68540671ca493787f25d2de31a80c599",
+          "evidence_file": "/workspace/shared/faltings-green-narrow-20261012T0913/FURTHER_DONORS.json",
+          "compiler_journal_line": 523,
+          "compiler_finished_at_utc": "2026-10-12T04:33:03.388668+00:00",
+          "compiler_origin": "/workspace/shared/faltings-full-build-20261012T0226",
+          "setup_sha256": "f6cf0ef0b9ccc3f91c2178a788db9ce0879db0f899c1cfd608e5064551f8ef24",
+          "recursive_source_count": 17,
+          "intact_family_file_count": 14,
+          "matching_import_artifact_count": 48
+        },
+        {
+          "module": "RequestProject.RelativeCanonical.PullbackUnit",
+          "source_sha256": "aac9124343908699d995e1ad471fae727e576d5e7703697c1833c08f34d54c8a",
+          "evidence_file": "/workspace/shared/faltings-green-narrow-20261012T0913/FURTHER_DONORS.json",
+          "compiler_journal_line": 29,
+          "compiler_finished_at_utc": "2026-10-12T02:49:39.787730+00:00",
+          "compiler_origin": "/workspace/shared/faltings-full-build-20261012T0226",
+          "setup_sha256": "56abe5fa44f80dced9cf6d44fc70d81542cf3e733f97ee9aa5f8969cddcc4a49",
+          "recursive_source_count": 1,
+          "intact_family_file_count": 14,
+          "matching_import_artifact_count": 0
+        },
+        {
+          "module": "RequestProject.Round4E.GradedPieces",
+          "source_sha256": "ea3b9ea1bc6b26c97f46b3e41fe022e29c58e28a3fe42d80cde364864df3aea8",
+          "evidence_file": "/workspace/shared/faltings-green-narrow-20261012T0913/FURTHER_DONORS.json",
+          "compiler_journal_line": 13,
+          "compiler_finished_at_utc": "2026-10-12T02:48:20.386003+00:00",
+          "compiler_origin": "/workspace/shared/faltings-full-build-20261012T0226",
+          "setup_sha256": "c0b7a7e99ac70fc04aa18796b83d84d3f46ea09062fb87d80f680ae0b39d7073",
+          "recursive_source_count": 1,
+          "intact_family_file_count": 14,
+          "matching_import_artifact_count": 0
+        },
+        {
+          "module": "RequestProject.Round4E.ProjectiveCurve",
+          "source_sha256": "b363a18337d63996eb386c64923957e70ee45228d14ab2d732739deb95a6cd2e",
+          "evidence_file": "/workspace/shared/faltings-green-narrow-20261012T0913/FURTHER_DONORS.json",
+          "compiler_journal_line": 224,
+          "compiler_finished_at_utc": "2026-10-12T03:31:11.759303+00:00",
+          "compiler_origin": "/workspace/shared/faltings-full-build-20261012T0226",
+          "setup_sha256": "9b94af93cce8655d6f353e1d6718b4e375444cc0ad137851519982bca481c21c",
+          "recursive_source_count": 3,
+          "intact_family_file_count": 14,
+          "matching_import_artifact_count": 6
+        },
+        {
+          "module": "RequestProject.Round4E.ProjectiveSpaceCover",
+          "source_sha256": "ee1d14fb6a785bd70b2531f6d76efc6097ad935bb1a3c843330856ee44e76b8b",
+          "evidence_file": "/workspace/shared/faltings-green-narrow-20261012T0913/FURTHER_DONORS.json",
+          "compiler_journal_line": 223,
+          "compiler_finished_at_utc": "2026-10-12T03:31:08.388334+00:00",
+          "compiler_origin": "/workspace/shared/faltings-full-build-20261012T0226",
+          "setup_sha256": "8f6ce1a6d0da2596d5b29f9ec146958dc9c9268b2f11fe497b2b5ab8c3f3904c",
+          "recursive_source_count": 2,
+          "intact_family_file_count": 14,
+          "matching_import_artifact_count": 3
+        }
+      ]
+    }
+  ],
+  "existing_but_rejected": [
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreChartSections",
+      "donor": "/workspace/shared/wentworth-full-build-20261012T0236",
+      "exact_successful_own_source_receipt_journal_lines": [
+        354
+      ],
+      "reason": "Recursive source closure differs. Own source equality and successful receipt do not establish reuse eligibility.",
+      "recursive_source_mismatches": [
+        {
+          "source": "RequestProject/Geometry/TwoChartCharts.lean",
+          "expected_sha256": "beb8909e7682e85f3193868a8c1958c21ebe70e08055b90b5c0576e16b7afd81",
+          "actual_sha256": "fb2890d0f9ff8ca4bec224360a25026a2d71e4a790ccd27a646e3032ef085237"
+        },
+        {
+          "source": "RequestProject/Geometry/TwoChartGluing.lean",
+          "expected_sha256": "62e7bdadd4b3d4736d4228beaea9b8ee0dafbfdf6251f28ace71fc11349c5fa9",
+          "actual_sha256": "29c65108a34b499dabf9563dba272c1bda666f8736d8453572434e93a2262ca1"
+        }
+      ]
+    }
+  ],
+  "remaining_absent": [
+    {
+      "module": "RequestProject.Archimedean.AffineOpenSpecSections",
+      "source_sha256": "5554ae90b9c9f5ba8fda03a3c2d4067761a7b004dc68498da527400bfb1e0e50",
+      "artifact_family_present_in_bounded_roots": false,
+      "common_journal_source_receipts": 0
+    },
+    {
+      "module": "RequestProject.Archimedean.AffineSectionPullback",
+      "source_sha256": "ea9358ea54dce5d44a0c86a581467245ca41fdcfc08d20f6643a73e6fa9ea87f",
+      "artifact_family_present_in_bounded_roots": false,
+      "common_journal_source_receipts": 0
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreCoordinatePolynomialExtension",
+      "source_sha256": "94842bdf795dda652f50fe6be93295bbabb126abe73430e18c1b03047c28865d",
+      "artifact_family_present_in_bounded_roots": false,
+      "common_journal_source_receipts": 0
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreEmbeddingCoordinates",
+      "source_sha256": "9bd1364113c49f4d3b5216c234f27aa0371437a57bb234263c26fee114ee771c",
+      "artifact_family_present_in_bounded_roots": false,
+      "common_journal_source_receipts": 0
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexProjectiveAmbientChart",
+      "source_sha256": "476992fe26b340126b58c47366b132ac032cfdab8553cfa37ef3ed6eae932238",
+      "artifact_family_present_in_bounded_roots": false,
+      "common_journal_source_receipts": 0
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexProjectiveAmbientPolynomial",
+      "source_sha256": "61623f2ce1ddc676db8b8a7704af1c5c7cef0b88d7411a22a23b241428d64820",
+      "artifact_family_present_in_bounded_roots": false,
+      "common_journal_source_receipts": 0
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexProjectiveAmbientProjections",
+      "source_sha256": "350be83f3f728da8420c93edd4a7047dc3fe5daa05561d6364811445c0f67ba6",
+      "artifact_family_present_in_bounded_roots": false,
+      "common_journal_source_receipts": 0
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexProjectiveAmbientSections",
+      "source_sha256": "375d535355b9557d3428c898e88545a7a47f0e5832b6f3bccf873d1dbb6002c8",
+      "artifact_family_present_in_bounded_roots": false,
+      "common_journal_source_receipts": 0
+    },
+    {
+      "module": "RequestProject.Archimedean.ExtensionCotangentCoordinateChange",
+      "source_sha256": "4f7c66b92094f4d5aefe1009e271eccc8fcf1ea6d9cca310a7e963030ab2d195",
+      "artifact_family_present_in_bounded_roots": false,
+      "common_journal_source_receipts": 0
+    },
+    {
+      "module": "RequestProject.Archimedean.KaehlerBasisAlgEquiv",
+      "source_sha256": "3d0d611c165772ba876df1f788d8865f49e2d40ee1a2dad8288a647ff440db7f",
+      "artifact_family_present_in_bounded_roots": false,
+      "common_journal_source_receipts": 0
+    },
+    {
+      "module": "RequestProject.Archimedean.ProjectiveChartSectionKaehlerBasis",
+      "source_sha256": "ca21ecfa6ec927dbeebe885cc699e92bdfef836cf2086234a2020993f8061fb0",
+      "artifact_family_present_in_bounded_roots": false,
+      "common_journal_source_receipts": 0
+    },
+    {
+      "module": "RequestProject.Archimedean.ProjectiveCoordinateBaseKaehlerBasis",
+      "source_sha256": "e1926d60b72b1a7373c4ad9e45b007fe68c2a412ceed2ca71884d8c6f2c9db83",
+      "artifact_family_present_in_bounded_roots": false,
+      "common_journal_source_receipts": 0
+    },
+    {
+      "module": "RequestProject.Archimedean.ProjectiveCoordinateComplementGeneration",
+      "source_sha256": "a5e579044272b306ec1c0b4cf0df2e98fed98df34cae151d293226c2b5370710",
+      "artifact_family_present_in_bounded_roots": false,
+      "common_journal_source_receipts": 0
+    },
+    {
+      "module": "RequestProject.Archimedean.ProjectiveCoordinateKaehlerBasis",
+      "source_sha256": "53a7ec70a73011d264251124b83e232e8980c26d8962fd1bf0876a36b00fbd70",
+      "artifact_family_present_in_bounded_roots": false,
+      "common_journal_source_receipts": 0
+    },
+    {
+      "module": "RequestProject.Archimedean.ProjectiveCoordinatePolynomialEquiv",
+      "source_sha256": "6db61b6a29aaa507025709b378edf13ce3d65f13b55927028e137f1c77f9037c",
+      "artifact_family_present_in_bounded_roots": false,
+      "common_journal_source_receipts": 0
+    },
+    {
+      "module": "RequestProject.Archimedean.ProjectiveDehomogenization",
+      "source_sha256": "bc42e1d587f71291367f8dfaaa85fa06cbf692b8d849e832168de67a3dc28886",
+      "artifact_family_present_in_bounded_roots": false,
+      "common_journal_source_receipts": 0
+    },
+    {
+      "module": "RequestProject.Archimedean.ProjectiveOriginalScalarPolynomialEquiv",
+      "source_sha256": "df0e1eef5b3348c0dbe175766e63fd0d0bd1cd55497b00975f516a6a3ad3bd07",
+      "artifact_family_present_in_bounded_roots": false,
+      "common_journal_source_receipts": 0
+    },
+    {
+      "module": "RequestProject.Archimedean.ProjectivePolynomialScalarExtension",
+      "source_sha256": "f89d6d3f973871b146fc1e70e69698993d2cf9ad34cc90adff1571dcb728e411",
+      "artifact_family_present_in_bounded_roots": false,
+      "common_journal_source_receipts": 0
+    }
+  ],
+  "configuration_sha256": {
+    "lean-toolchain": "db7bb24b756d745bbde83fe92718b51bd3625dae3701ba0f598d0eedcd3f3028",
+    "lakefile.toml": "b1481968ce2912f2b85288fc18aa05fb22750e4083f9e03f49f59a8814ba268a",
+    "lake-manifest.json": "116c6ef00aa899fb38c08c5e4c92c0e434d0e7f9d574fcb5d4d42cc90ffb07cb"
+  },
+  "all_bounded_roots_and_retained_slice_configurations_match": true,
+  "package_pins": {
+    "mathlib": "8f9d9cff6bd728b17a24e163c9402775d9e6a365",
+    "plausible": "55c8532eb21ec9f6d565d51d96b8ca50bd1fbef3",
+    "LeanSearchClient": "c5d5b8fe6e5158def25cd28eb94e4141ad97c843",
+    "importGraph": "85b59af46828c029a9168f2f9c35119bd0721e6e",
+    "proofwidgets": "be3b2e63b1bbf496c478cef98b86972a37c1417d",
+    "aesop": "f642a64c76df8ba9cb53dba3b919425a0c2aeaf1",
+    "Qq": "b8f98e9087e02c8553945a2c5abf07cec8e798c3",
+    "batteries": "495c008c3e3f4fb4256ff5582ddb3abf3198026f",
+    "Cli": "4f10f47646cb7d5748d6f423f4a07f98f7bbcc9e"
+  },
+  "same_resolved_package_paths": {
+    "mathlib": "/workspace/shared/proof-runtime-20261012T0224/mathlib4",
+    "plausible": "/workspace/shared/proof-runtime-20261012T0224/mathlib4/.lake/packages/plausible",
+    "LeanSearchClient": "/workspace/shared/proof-runtime-20261012T0224/mathlib4/.lake/packages/LeanSearchClient",
+    "importGraph": "/workspace/shared/proof-runtime-20261012T0224/mathlib4/.lake/packages/importGraph",
+    "proofwidgets": "/workspace/shared/proof-runtime-20261012T0224/mathlib4/.lake/packages/proofwidgets",
+    "aesop": "/workspace/shared/proof-runtime-20261012T0224/mathlib4/.lake/packages/aesop",
+    "Qq": "/workspace/shared/proof-runtime-20261012T0224/mathlib4/.lake/packages/Qq",
+    "batteries": "/workspace/shared/proof-runtime-20261012T0224/mathlib4/.lake/packages/batteries",
+    "Cli": "/workspace/shared/proof-runtime-20261012T0224/mathlib4/.lake/packages/Cli"
+  },
+  "receipt_integrity": {
+    "accepted_families": {
+      "path": "/workspace/shared/faltings-green-narrow-20261012T0913/ACCEPTED_NEW_SHARED_FAMILIES_1446.json",
+      "sha256": "776f90b7951cfa026589b9231c2989dd7ea131fd8e939faa754278d2c16f08c2",
+      "source_binding_sha256_valid": true
+    },
+    "prior_copy_qualification": {
+      "path": "/workspace/shared/faltings-green-narrow-20261012T0913/FURTHER_DONORS.json",
+      "sha256": "4201e1f10044f3f41064ae90fe4e7a7926a8d888eba3da9ebafc4c579c282d28",
+      "copy_receipt_qualification_sha256_valid": true
+    }
+  },
+  "scope_notes": [
+    "Eligible family not copied: the retained slice still has 19 missing predecessor artifacts.",
+    "Candidate compilation was not attempted; this establishes donor eligibility only.",
+    "No excluded Parshin, PrymAdelicPacket, or FractionalPacket dependency source/artifact was read.",
+    "The eligible 26-source closure contains no Vasiu modules; no Vasiu work was performed.",
+    "Stop at this validation gate; no expansion into rebuilding."
+  ]
+}

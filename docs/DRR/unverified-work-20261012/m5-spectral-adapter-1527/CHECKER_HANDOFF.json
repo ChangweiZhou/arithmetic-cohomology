@@ -1,0 +1,101 @@
+{
+  "status": "UNCOMPILED: SOURCE-BOUND CHECKER HANDOFF ONLY; no compiler admission or result",
+  "created_utc": "2026-10-12T17:19:40.542393+00:00",
+  "repository": "ChangweiZhou/arithmetic-cohomology",
+  "branch": "codex/wentworth-branch",
+  "published_inactive_adapter_commit": "20395e824255d61d7d661d8cf1489d88dc9a9890",
+  "source_main_commit": "1daf1c6024ef2d7798601c6f4c74ba09e54fff33",
+  "verified_compatible_later_main": "7e5507df41fd010d489d52ea0119a7e25c154a89",
+  "later_main_check": "Its sole subsequent torsion-presentation commit changes no source in this binding.",
+  "inputs": [
+    {
+      "project_path": "RequestProject/Archimedean/ComplexFibreIntegratedSpectralM5Adapter.lean",
+      "role": "producer",
+      "sha256": "a1cbbebede29592d523b5d134fb68cbba136903e55d30d272166e96e9e472c0c",
+      "bytes": 6819,
+      "inactive_snapshot_url": "https://github.com/ChangweiZhou/arithmetic-cohomology/blob/20395e824255d61d7d661d8cf1489d88dc9a9890/docs/DRR/unverified-work-20261012/m5-spectral-adapter-1527/ComplexFibreIntegratedSpectralM5Adapter.lean.txt"
+    },
+    {
+      "project_path": "RequestProject/Archimedean/ComplexFibreIntegratedSpectralM5AdapterAudit.lean",
+      "role": "ordinary recursive audit; gated on producer success",
+      "sha256": "08cda2e17caf6544ddd2e36a208a087341126724203fb108237c6531a1c05984",
+      "bytes": 648,
+      "inactive_snapshot_url": "https://github.com/ChangweiZhou/arithmetic-cohomology/blob/20395e824255d61d7d661d8cf1489d88dc9a9890/docs/DRR/unverified-work-20261012/m5-spectral-adapter-1527/ComplexFibreIntegratedSpectralM5AdapterAudit.lean.txt"
+    }
+  ],
+  "source_binding": {
+    "url": "https://github.com/ChangweiZhou/arithmetic-cohomology/blob/20395e824255d61d7d661d8cf1489d88dc9a9890/docs/DRR/unverified-work-20261012/m5-spectral-adapter-1527/SOURCE_BINDING.json",
+    "sha256": "eb2824d5b2b52189a9e21b55181bd7b1239734e407585d1a9d853792643e6330",
+    "project_sources": 690,
+    "new_sources": 2,
+    "required_unchanged_project_prerequisites": 688
+  },
+  "configs": {
+    "lean-toolchain": {
+      "path": "/workspace/shared/main-current-20261012T0246/lean-toolchain",
+      "sha256": "db7bb24b756d745bbde83fe92718b51bd3625dae3701ba0f598d0eedcd3f3028"
+    },
+    "lakefile.toml": {
+      "path": "/workspace/shared/main-current-20261012T0246/lakefile.toml",
+      "sha256": "b1481968ce2912f2b85288fc18aa05fb22750e4083f9e03f49f59a8814ba268a"
+    },
+    "lake-manifest.json": {
+      "path": "/workspace/shared/main-current-20261012T0246/lake-manifest.json",
+      "sha256": "116c6ef00aa899fb38c08c5e4c92c0e434d0e7f9d574fcb5d4d42cc90ffb07cb"
+    }
+  },
+  "required_direct_prerequisites": [
+    "RequestProject.Archimedean.ComplexFibreIntegratedDeterminantSpectralNorm",
+    "RequestProject.Archimedean.QuillenHeatZeta_Lemma6"
+  ],
+  "artifact_gate": {
+    "must_have": "Successful exact-source/config compiler evidence and all recursively matching import artifacts for the 688 unchanged prerequisites. Byte-equal source alone does not qualify a donor.",
+    "local_state": "No exact retained top prerequisite artifact; read-only sweep finds 452 missing artifacts in the actual 684-source spectral-norm closure.",
+    "disallowed": "No prerequisite reconstruction/build, weakened arbitrary-norm hypothesis, supplied torsion/continuation premise, forged setup or suppressed ordinary recursive proof visibility.",
+    "supported_route": "An already authorized checker environment with the exact upstream closure, or a reviewed artifact import carrying that complete evidence. No contact with an unknown external identity."
+  },
+  "admission": {
+    "required": "Fresh explicit single-lane grant from DRR coordinator after artifact qualification. None exists now.",
+    "maximum_lean_calls": 2,
+    "order": [
+      "producer",
+      "audit only on producer exit 0"
+    ],
+    "resource_caps": {
+      "seconds_per_call": 180,
+      "virtual_memory_MiB": 6500,
+      "threads": 1
+    },
+    "prerequisite_builds": 0,
+    "retry": "Stop on the first source failure; retain exact log and return the lane. No automatic retry."
+  },
+  "setup": {
+    "requirement": "Generate genuine Lake --no-cache --no-build setup-file separately from each exact input header; save JSON and stderr. Abort on missing/stale prerequisites. Audit uses its own plain import header.",
+    "local_supported_setup_wrapper": "/workspace/shared/proof-runtime-20261012T0224/setup-file-no-build.sh",
+    "local_setup_wrapper_sha256": "8e70fdd1fa7edf1847ece5f374463fc3df6b64033453b97498c3a726abc7056b",
+    "local_supported_check_wrapper": "/workspace/shared/proof-runtime-20261012T0224/check-file.sh",
+    "local_check_wrapper_sha256": "c272eff353066dd0364d246b962ad0c4a5cb3828a294ba0e0de524d77507f1d5",
+    "external_equivalent": "Preserve the same no-build preflight, exact source/config/importArts evidence and limits; the local wrapper paths are not portable assumptions."
+  },
+  "ordinary_audit_endpoints": [
+    "ArithCoh.Archimedean.complexFibreIntegratedM5LogT_eq_deriv",
+    "ArithCoh.Archimedean.complexFibreIntegratedSpectralM5Power_eq_quillen",
+    "ArithCoh.Archimedean.complexFibreIntegratedSpectralM5Power_defect",
+    "ArithCoh.Archimedean.complexFibreIntegratedSpectralM5Power_defect_generator_independent",
+    "ArithCoh.Archimedean.complexFibreIntegratedSpectralM5Twelfth_defect"
+  ],
+  "acceptance": {
+    "required": [
+      "Producer exit 0 with exact input source hash.",
+      "Ordinary audit exit 0 with all five recursive reports containing only propext, Classical.choice, Quot.sound (or a subset).",
+      "Captured setup/config/direct and recursive import-artifact hashes, command, wrapper/limits, timestamps and complete logs.",
+      "No source changes, missing report, sorryAx, custom axiom, diagnostic or resource failure hidden."
+    ],
+    "not_implied": [
+      "Full branch acceptance.",
+      "Original integral DRR map or actual tensor-power carrier identification.",
+      "Paper Laplacian, Quillen metric or universal constant identification."
+    ]
+  },
+  "mathematical_scope": "Actual integrated det H0 tensor (det H1) dual, actual A/H L2 norm and full degree-one spectral norm, same nonzero vector t, any natural generator-norm power n. Spectral-to-L2 identity defect is n times Re zeta1 derivative at zero / 2; twelve gives factor six. P, A and H remain original arguments."
+}

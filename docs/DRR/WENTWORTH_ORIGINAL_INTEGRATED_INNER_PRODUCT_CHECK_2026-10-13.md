@@ -1,0 +1,9 @@
+# Original integrated Hermitian inner product — 2026-10-13
+
+The unchanged `ComplexFibreIntegratedLineEnergy`, `ComplexFibreLineEnergyDefinite`, and `ComplexFibreIntegratedLinePairing` sources pass on the qualified narrow lineage. The ordinary six-endpoint recursive audit reports only `propext`, `Classical.choice`, and `Quot.sound`.
+
+The actual finite chart integrals use original global line-section coefficients, their global dbar, a finite frame partition, smooth positive area density, and smooth Hermitian coefficient metric. The scalar and dbar energies are nonnegative. The scalar energy vanishes exactly for the zero section and scales by the complex norm squared. Integrability of the mixed coefficient products, the literal diagonal-energy equality, conjugate symmetry and conjugate linearity give `complexFibreIntegratedLineInnerProductCore` on the original smooth line-section space. Definiteness is derived from the actual partition and positive weights.
+
+The producer kernel times were 5.846, 5.392, and 5.300 seconds; the ordinary audit took 69.358 seconds. External limits remained 180 seconds/6500 MiB and one thread. All 137 retained families were recursively qualified, with zero prerequisite compiler invocations. The complete closure has 141 project modules including the audit. Producer bytes already match Wentworth `dd4a8aa1943662ca7b0762f218a4554357409380`; no proof body changed. Older wide-lineage artifacts were not reused because fifteen recursive source ancestors differ.
+
+The canonical unit-metric/scalar specialization, actual area-L2 density and original harmonic continuation still have separate validation gates. This inner product does not alone identify a canonical Arakelov or Quillen norm. Earlier broad compatibility facades remain uncompiled; no full-branch build is claimed.

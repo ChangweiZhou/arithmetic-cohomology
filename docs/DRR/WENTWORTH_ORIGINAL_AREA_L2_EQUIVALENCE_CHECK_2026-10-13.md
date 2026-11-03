@@ -1,0 +1,11 @@
+# Original unit-line completion equals the full area-L2 space — 2026-10-13
+
+The unchanged `ComplexFibreScalarAreaL2`, `ComplexFibreScalarAreaL2Density`, and `ComplexFibreScalarAreaL2Equivalence` sources pass on the qualified narrow lineage. The ordinary six-endpoint recursive audit reports only `propext`, `Classical.choice`, and `Quot.sound`.
+
+The actual smooth scalar a.e.-class map preserves the original canonical unit-line inner product. Its range is dense in the entire `Lp ℂ 2 μ[P,A]`: genuine smooth approximation on the existing compact smooth manifold and continuous-map Lp density supply the proof, with no density premise. Isometric extension then gives `complexFibreUnitLineScalarAreaL2Equiv`, a surjective complex linear isometry from the original integrated unit-line Hilbert completion onto that entire actual area-L2 space. Its value on each original smooth scalar is the literal scalar a.e. class.
+
+The objects retain a projective flat relative curve over a number field, a complex embedding, smooth generic fibre of relative dimension one, the actual pulled-back structure sheaf with its constructed canonical unit metric, and explicit finite frame partition `P` and smooth positive area density `A`. The target is the full Lp space, not a defined smooth-range closure.
+
+Producer kernel times were 11.350, 8.389, and 9.107 seconds; the ordinary audit took 36.742 seconds. External limits remained 180 seconds/6500 MiB and one thread. All 155 retained families were recursively qualified, with zero prerequisite compiler invocations. The complete closure has 159 project modules including the audit. Producer bytes already match Wentworth `2283bed08522e6177d73fdb42d413de36246dda1`; no proof body changed. Local evidence uses pinned references to existing manifests while retaining all source, configuration, setup and recursive artifact checks.
+
+This closes the actual scalar area-L2 density and completion-identification gate on this lineage. It does not establish H1 graph-core density, harmonic trace range, geometric continuation, a closed differential-operator comparison, or the canonical Arakelov/Quillen metric. The partition and area-density parameters remain explicit. Earlier broad compatibility facades remain uncompiled; no full-branch build is claimed.

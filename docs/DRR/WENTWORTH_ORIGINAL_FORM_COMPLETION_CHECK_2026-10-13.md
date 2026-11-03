@@ -1,0 +1,7 @@
+# Original form Hilbert completion: checked 2026-10-13
+
+Three existing sources were checked unchanged from Wentworth `1d85d60a28aad04ef18ffeb23ed411faea6a0b63`: `ComplexFibreLineOneL2Hilbert`, `ComplexFibreIntegratedFormCompletion`, and `ComplexFibreScalarFormPairing`. Their ordinary-import audit passes six recursive reports using only `propext`, `Classical.choice`, and `Quot.sound`. The gate used three producers and one audit, with no prerequisite builds.
+
+The original smooth line-valued (0,1)-forms embed densely and isometrically into their actual Hilbert completion. `complexFibreSmoothFormToL2_dbar_norm_sq` identifies the squared norm of the original global dbar image with its original integrated dbar energy. `complexFibreIntegratedScalarFormPairing_eq_unitInner` identifies the independently defined scalar chart-integral pairing with the genuine unit-line form Hilbert inner product, through the existing coefficient-preserving map.
+
+The original curve, embedding, smooth generic fibre, finite frame partition and smooth line coefficient metric remain explicit. These form integrals have no area-density factor. The scalar-form completion and whole-space scalar/unit-form isometry are the next two source checks; partition independence, an intrinsic cotangent-bundle Lp realization and Quillen metric comparisons are not asserted. Prior broad compatibility facades remain uncompiled. No full-branch build is claimed.
