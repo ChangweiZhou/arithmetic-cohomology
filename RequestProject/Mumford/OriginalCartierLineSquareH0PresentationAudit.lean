@@ -1,0 +1,6 @@
+import RequestProject.Mumford.OriginalCartierLineSquareH0Presentation
+
+#print axioms ArithCoh.Mumford.OriginalS6Divisor.originalCartierLineSquaredChartIso
+#print axioms ArithCoh.Mumford.OriginalS6Divisor.originalCartierLineSquaredCocycle_transition
+#print axioms ArithCoh.Mumford.OriginalS6Divisor.originalConstructedCartierSquareH0Coordinates
+#print axioms ArithCoh.Mumford.OriginalS6Divisor.originalConstructedCartierSquareH0Coordinates_eq_intrinsic

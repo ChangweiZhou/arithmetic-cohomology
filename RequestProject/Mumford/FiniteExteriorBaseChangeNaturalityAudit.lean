@@ -1,0 +1,4 @@
+import RequestProject.Mumford.FiniteExteriorBaseChangeNaturality
+
+#print axioms ArithCoh.Mumford.FiniteNormSquare.finiteExteriorBaseChange_natural_mappedBasis
+#print axioms ArithCoh.Mumford.FiniteNormSquare.finiteExteriorBaseChange_natural

@@ -1,0 +1,6 @@
+import RequestProject.Mumford.OriginalFrameGaugeSheafCore
+
+#print axioms ArithCoh.Mumford.OriginalS6Divisor.chartGaugeLinearMap_res
+#print axioms ArithCoh.Mumford.OriginalS6Divisor.chartGaugeSheafHom
+#print axioms ArithCoh.Mumford.OriginalS6Divisor.chartGaugeSheafHom_chartUnitFrame
+#print axioms ArithCoh.Mumford.OriginalS6Divisor.originalFrameChartGaugeSheafHom_eq_intrinsic

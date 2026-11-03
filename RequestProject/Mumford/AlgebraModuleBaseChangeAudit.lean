@@ -1,0 +1,6 @@
+import RequestProject.Mumford.AlgebraModuleBaseChange
+
+#print axioms ArithCoh.Mumford.FiniteNormSquare.algebraModuleBaseChangeLinear
+#print axioms ArithCoh.Mumford.FiniteNormSquare.algebraModuleBaseChange
+#print axioms ArithCoh.Mumford.FiniteNormSquare.algebraModuleBaseChange_tmul
+#print axioms ArithCoh.Mumford.FiniteNormSquare.algebraModuleBaseChange_symm_tmul

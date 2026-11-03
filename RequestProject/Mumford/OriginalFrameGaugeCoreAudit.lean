@@ -1,0 +1,6 @@
+import RequestProject.Mumford.OriginalFrameSectionTransportCore
+
+#print axioms ArithCoh.Mumford.OriginalFrameSquare.frameGauge_cocycle
+#print axioms ArithCoh.Mumford.OriginalFrameSquare.frameGauge_square_cocycle
+#print axioms ArithCoh.Mumford.OriginalFrameSquare.originalFrameChartSectionEquiv_coordinate
+#print axioms ArithCoh.Mumford.OriginalFrameSquare.originalFrameChartSectionEquiv_product_coordinate

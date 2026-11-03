@@ -1,0 +1,18 @@
+import RequestProject.Mumford.NodeIntrinsicAdjunctionDual
+
+/-! Focused kernel verification requests. NOT run locally; no Lean toolchain. -/
+#print axioms ArithCoh.Mumford.NodeIntrinsicAdjunctionDual.conormalSwap_frame
+#print axioms ArithCoh.Mumford.NodeIntrinsicAdjunctionDual.alternatingSwap_smul
+#print axioms ArithCoh.Mumford.NodeIntrinsicAdjunctionDual.tensorFrame_tmul
+#print axioms ArithCoh.Mumford.NodeIntrinsicAdjunctionDual.intrinsicTensorSwap_frame
+#print axioms ArithCoh.Mumford.NodeIntrinsicAdjunctionDual.intrinsicTensorSwap_add
+#print axioms ArithCoh.Mumford.NodeIntrinsicAdjunctionDual.intrinsicTensorSwap_smul
+#print axioms ArithCoh.Mumford.NodeIntrinsicAdjunctionDual.intrinsicTensorSwap_tmul
+#print axioms ArithCoh.Mumford.NodeIntrinsicAdjunctionDual.intrinsicTensorSwap_twice
+#print axioms ArithCoh.Mumford.NodeIntrinsicAdjunctionDual.intrinsicTensorSwap_generator
+#print axioms ArithCoh.Mumford.NodeIntrinsicAdjunctionDual.intrinsicOmegaSwap
+#print axioms ArithCoh.Mumford.NodeIntrinsicAdjunctionDual.intrinsicOmegaSwap_eq_omegaSwap
+#print axioms ArithCoh.Mumford.NodeIntrinsicAdjunctionDual.intrinsicOmegaSwap_tmul
+#print axioms ArithCoh.Mumford.NodeIntrinsicAdjunctionDual.intrinsicOmegaSwap_smul
+#print axioms ArithCoh.Mumford.NodeIntrinsicAdjunctionDual.intrinsicOmegaSwap_twice
+#print axioms ArithCoh.Mumford.NodeIntrinsicAdjunctionDual.intrinsicOmegaSwap_canonicalMap
