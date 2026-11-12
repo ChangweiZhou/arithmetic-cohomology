@@ -1728,3 +1728,44 @@ OPEN — (b) `hprin` (`E_w = ω̂ ⊗_w ℂ` principal) is NOT derivable in the 
 `deg(ω̂ ⊗_w ℂ) = 2g−2` exists; (ii) a constructor of `XSigmaUnit (−E)` (hence of `XSigmaUnit E` via `f⁻¹`) from `0 ≠ f ∈ L(E)` with `deg E = 0` (exact orders need the degree
 of a principal divisor, which the tree has only for units, `xSigmaUnit_degree_eq_zero`, plus finiteness of zeros and the inverse
 `f⁻¹ ∈ L(−E)` chart data). Either (i)+(ii), or a GAGA field with exact orders for the fold line `O(ω̂)` + GAGA for `ω`, would close it.
+
+### Status (follow-up 42, theta lane): **Corollary to Theorem 3 closed for every number field (named classical inputs only); Theorem 5(a) from it**
+New files (roots entries after `FaltingsR08RealLevel`; lb.sh OK; axioms of every theorem `[propext, Classical.choice, Quot.sound]`, no sorry):
+- `rr/FaltingsRRCorollaryFrame.lean` (generic): `frc_exists_orthonormalizer` (LDL: `N S Nᴴ = 1`),
+  `frc_euclideanComplex_ofLp_measurePreserving` (`EuclideanSpace ℂ (Fin r) ≃ Fin r → ℂ` preserves Lebesgue, Haar test on the
+  unit ball), `frcTranspose`/`frcTranspose_measurePreserving` (`(K⊗ℝ)^r ≃ Π_{w real} ℝ^r × Π_{w cx} ℂ^r`), `frcFrame P`,
+  **`frc_map_frame`**, **`frc_hmap`** (density `Π_w (‖det P_w‖ √scale_w)^{m_w}` ⇒ corrected `hmap` with `κ = 2^{r₂}`).
+- `rr/FaltingsRRCorollaryClosed.lean`: the ACTUAL frame from GAGA (`frcGaga`, `frcGagaBasis` = GAGA image of the `K`-basis of the Haar
+  density, `frcONB` = `L²`-ONB with REAL transition matrix when the Gram matrix is real, `frcP`), **`frc_greenNorm_volumeElement`**
+  (λ-norm of the Haar volume element = `|det_{L(E)} GAGA basis| · e^{−D'_w χ} ν(E)`, from `actualRRGreenLambdaNorm_gaga_scalar_base`),
+  **`frc_hmap_actual`** (corrected `hmap`, κ = 2^{r₂}), **`frc_section_divisor`**, `frcLevel` (all fields of
+  `FaltingsR08XSigmaRealMapLevel`), `frcNu0`, `frcNu`; **`faltingsRRCorollary_closed_of_lowerBound`** (any `A`),
+  **`faltingsRRCorollary_closed`** (`A = μ_Ar`, `hμ1` proved), `faltingsRRCorollary_closed_totallyComplex`,
+  **`faltingsTheorem5a_closed`** (Theorem 5(a), no Corollary input).
+- Named classical inputs (new, stated on the GAGA citation Γb): `FaltingsGagaSectionDictionary` (R06 + GAGA: `s = f·1_{D'}`,
+  `div f + D' ≥ 0`, GAGA sends `s ⊗_w 1` to `f`, `log|f|_w ∈ L¹`) and `FaltingsGagaRealGram` (real places: `L²` Gram matrix of
+  K-rational sections is real — `F_∞`-invariance, not expressible without conjugation on `X_w`; vacuous for totally complex K).
+  Old: `FaltingsGagaCanonicalBase` (Γb), Theorem-2 inputs `XSigmaJacobiRepresentationDiv`, `XSigmaAbelPrincipal`,
+  `XSigmaPrincipalPairGenerated` (at μ_Ar). Standing: `hg` (genus ≥ 1 at every place), instance `ConnectedSpace X_w(ℂ)`.
+
+### Status (follow-up 44, theta lane): **`hprin` PROVED from `eOmegaHat`; Theorem 7(b) complete under the three citations**
+`rr/FaltingsTheorem7bComplete.lean` (roots entry after `FaltingsTheorem7bFinal`, lb.sh OK, no warnings, no sorry, axioms of every
+declaration `[propext, Classical.choice, Quot.sound]`).
+- **Observation.** In `faltingsElliptic_theorem7b_final` `omegaHat` is a free divisor: nothing ties it to `ω_{X/B}` (`M.analytic` is
+  vacuous if `E_w` is not principal), so `hprin` is not derivable from `Γs, M, hT1` alone. The paper's definition of `ω̂` is needed:
+  `eOmegaHat : RR.divisorSheaf C₀ hregular hdim omegaHat ≅ omegaAdj C` (same form as in rr/FaltingsEllipticTheorem7b.lean).
+- **(1) ranks** (no new citation): `faltingsT7c_pointHIso` (sheaf iso ⇒ `pointH` iso, as `actualIsoHR`); `faltingsT7c_omegaHat_h0`
+  (`h⁰(ω̂_w) = h⁰(ω_w) = h¹(O_w)` by the PROVED `arakelovAlgebraicSerreDualityRank_holds`, `= dim Ω(0) = g = 1` by `Γs`'s GAGA `e1` at `O`),
+  `faltingsT7c_omegaHat_h1` (`h¹(ω̂_w) = h¹(ω_w) = h⁰(O_w)` by the PROVED A06 `finrank_h0_unit_eq_h1_omega_proof`, `= dim L(0) = 1`).
+  GAGA at the fold line `O(ω̂)` then gives `dim L(E_w) = dim Ω(E_w) = 1`.
+- **(2) principality** (pure analysis on `X_σ`, generic): `faltingsT7c_L_eq_zero_of_punctured` (identity theorem for every `L(D)`,
+  meromorphic, clopen argument), `faltingsT7c_mulL_ne_zero` (product of non-zero elements non-zero: orders add),
+  `faltingsT7c_canonicalDivisor_eq_zero` (genus one: `div ω₀ = 0`, from RR at `K`, so `dim Ω(E) = h⁰(−E)`),
+  `faltingsT7c_xSigmaUnit_of_pair` (`0 ≠ f ∈ L(−E)`, `0 ≠ g ∈ L(E)` ⇒ `fg = c ≠ 0` constant by Liouville ⇒ `(f, c⁻¹g)` is an
+  `XSigmaUnit E`), **`faltingsT7c_xSigmaUnit_of_finrank_pos`** (genus one, `L(E) ≠ 0 ≠ Ω(E)` ⇒ `E` principal). No residue theorem and no
+  degree-of-principal-divisor lemma were needed (the earlier diagnosis (ii) is bypassed: `deg E_w = 0` is not used).
+- **`faltingsT7b_canonicalPrincipal_of_eOmegaHat`**: `FaltingsT7bCanonicalPrincipal` from `eOmegaHat` + `Γs`.
+- **`faltingsElliptic_theorem7b_complete`** (+ `_abel`): Theorem 7(b) with hypotheses the paper's context + `eOmegaHat` and the
+  citations `Γs` (`FaltingsGagaSerreBase`), `M` (`FaltingsEllipticMumfordAnalyticInput`), `hT1` (`XSigmaT1iiGeneral`; or
+  `XSigmaAbelPrincipal` + `XSigmaPrincipalPairGenerated`). Standing instance `[∀ w, ConnectedSpace X_w]` kept (derivable,
+  `faltingsT7b_connectedSpace`; it occurs in the type of `Γs`).
