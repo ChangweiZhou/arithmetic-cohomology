@@ -252,6 +252,17 @@ theorem scalar_iso {N N' : (complexFibre C σ).Modules} (s : N ≅ N')
   InsertionData.GagaAt.scalar_determinantEquiv (φ) s _ _ (Γ.e0_iso s hs E h h')
     (Γ.e1_iso s hs E h h') η
 
+/-- `scalar_iso` for a norm given pointwise as the pull-back (keeps carriers syntactic). -/
+theorem scalar_iso' {N N' : (complexFibre C σ).Modules} (s : N ≅ N')
+    (hs : FoldSheafMap C hregular hdim σ s.hom) (E : ComplexRationalPoint C σ →₀ ℤ)
+    (h : FoldLine C hregular hdim σ N E) (h' : FoldLine C hregular hdim σ N' E)
+    (η : pointLambda C σ N' → ℝ) (f : pointLambda C σ N → ℝ)
+    (hf : ∀ x, f x = η (ActualSwapCohomology.determinantEquiv (φ) s x)) :
+    (Γ.gaga N E h).scalar f = (Γ.gaga N' E h').scalar η := by
+  have hfe : f = fun x => η (ActualSwapCohomology.determinantEquiv (φ) s x) := funext hf
+  subst hfe
+  exact Γ.scalar_iso s hs E h h' η
+
 /-- `chi`-compatibility for `determinantEquiv` of a fold isomorphism. -/
 theorem chi_iso {N N' : (complexFibre C σ).Modules} (s : N ≅ N')
     (hs : FoldSheafMap C hregular hdim σ s.hom) (E : ComplexRationalPoint C σ →₀ ℤ)
