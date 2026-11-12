@@ -1,6 +1,18 @@
 import FaltingsLambdaBridgeHorizontal
 
-/-! # λ-metric bridge (follow-up 39): power tails, the word induction, the bridge theorem -/
+/-! # λ-metric bridge (follow-up 39): the power tails under the GAGA structure
+
+Part 2 of the outer recursion. **`powerNeg_scalar`**, **`powerPos_scalar`**: for any family `T n` of
+norms on `λ(O(∓n·p) ⊗ T)` satisfying the fold's recursion equations (`hT0`: unitor pull-back;
+`hTs`: associator pull-back of one horizontal step with the fold's Green core), the GAGA scalar of
+`T n` is `ν (E ∓ n · Σ_{x ∈ p(ℂ)} x)` whenever the base has scalar `ν E`. The recursion equations are
+discharged for the actual fold in rr/FaltingsLambdaBridgeWord.lean by the existing readbacks
+`actualRRPowerTailPacket_succ_{true,false}` (rr/FaltingsRRActualHorizontalPowerHeadTransport.lean).
+
+Engineering: the `HasExt` instances are the fold module's own instance constants (attribute
+`local instance`), and no proof term is `have`-bound inside compared terms; with fresh local
+instances (whose types elaborate a different `Abelian` instance path) the kernel/elaborator
+comparisons with the fold's determinant lines exhaust memory. -/
 
 noncomputable section
 set_option autoImplicit false
@@ -223,3 +235,6 @@ theorem powerPos_scalar {νs : (ComplexRationalPoint C σ →₀ ℤ) → ℝ} (
 end PowerTails
 
 end ArithCoh.Faltings.RiemannRochConstruction
+
+#print axioms ArithCoh.Faltings.RiemannRochConstruction.powerNeg_scalar
+#print axioms ArithCoh.Faltings.RiemannRochConstruction.powerPos_scalar

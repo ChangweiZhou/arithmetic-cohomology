@@ -1571,3 +1571,53 @@ casts) — the closure lemmas above cover each operation, the induction over the
 (needs the concrete GAGA map in the algebraic Green coordinates); (5) `FaltingsT1NNormIdentity` (needs, beyond the bridge, `ν` at the
 divisor of ω̂ via T1-ii from ν(0) = scalar of `faltingsLambdaNu0`, the identification of `vol` and of Mumford's `M.s` with analytic
 coordinates, and the genus-one Green/discriminant computation); (6) `hmap` (frame Jacobian of the λ-density, H¹ = 0) — not attempted.
+
+### Status (follow-up 39, theta lane): **λ-metric bridge step (3) DONE under ONE GAGA citation; item (4) isolated as a named Prop**
+New files (roots entries added after `FaltingsLambdaBridgeAssembly`; compiled with `lake env lean` against built deps; axioms of every
+theorem `[propext, Classical.choice, Quot.sound]`, no sorry; see the end of this entry for the lb.sh state):
+- `rr/FaltingsLambdaBridgeGaga.lean` — (A) hypothesis hygiene. `FoldSheafMap` (inductive: the fold's sheaf maps on `X_σ` — unitors,
+  associators, the vertical cons isos, `I_E ⊗ M ≅ M(−E)`, the arithmetic→complex kernel maps, the ordered kernel isos, the positive
+  cancellations), `FoldLine N E` (inductive: `(O,0)`, point twists `N(−p) ↔ N` both ways, fold sheaf maps both ways) and
+  **`FaltingsGagaDeltaFunctor`** = the one classical citation "GAGA for the fold's line bundles is an isomorphism of δ-functors
+  compatible with Serre duality": fields `gaga N E h : GagaAt E (H⁰ N) (H¹ N)`, `natural₀/natural₁` (naturality for every
+  `FoldSheafMap`), `delta` (`PointGagaStep` for every point sequence of a fold line: inclusions, restriction, connecting map ↦ `·res`).
+  The old hypotheses `PointGagaStep`/`GagaStepData` and `hT` are now fields / consequences of this one structure. Indexing is by
+  `FoldLine` because `GagaAt E (H⁰ N) (H¹ N)` only exists for `N^an ≅ O(E)`, and naturality for ALL isos is contradictory (`c·id`).
+  Classical existence: GAGA + Serre duality + the canonical rational section `1` of the fold lines (all fold maps are multiplication maps
+  of fractional ideals; the vertical iso is the adjunction mate of the inclusion). Generic lemmas `GagaAt.chi_transport`, `scalar_congr`,
+  `scalar_cast`, `scalar_heq`, `scalar_iso`, `scalar_iso'`, `chi_iso`, `FoldLine.downList/upList`.
+- `rr/FaltingsLambdaBridgeHorizontal.lean` — `FoldFibreMatchingAt` (item (4) at one fold line), **`FaltingsGagaDeltaFunctor.chi_arith`**
+  (δ-naturality ⇒ the arithmetic→ordered-kernel transport is compatible; the `hT` of fu38 is DERIVED), **`horizontalNegative_gaga`**,
+  **`horizontalPositive_gaga`** (one horizontal prime, both signs, all of `G`, `S`, `cOut/cIn`, `hT` from `Γ`), `foldLine_*Step`,
+  `foldLine_powerNeg/Pos`, `negPowDiv`, `posPowDiv`.
+- `rr/FaltingsLambdaBridgeFold.lean` — **`powerNeg_scalar`**, **`powerPos_scalar`** (power tails, for any family satisfying the fold's
+  recursion equations).
+- `rr/FaltingsLambdaBridgeWord.lean` — `foldTailDivisor` (+ `_toList` = `actualRRDivisorAtPlace`), `foldLine_tail`, `foldLine_divisor`,
+  **`FaltingsFoldFibreMatching`** (item (4), named Prop), **`FaltingsGagaDeltaFunctor.rescale`**/`rescale_eQ` (ℂˣ-symmetry),
+  `signedPower_gaga_scalar`, **`word_gaga_scalar`** (step (3): induction over the word via the public
+  `faltingsLambdaFold_nil/insertH/insertV`; the power-tail recursion equations are the existing readbacks
+  `actualRRPowerTailPacket_succ_{true,false}`), and
+  **`actualRRGreenLambdaNorm_gaga_scalar`**: for `Γ : FaltingsGagaDeltaFunctor C hregular hdim w.embedding e`,
+  `hmatch : FaltingsFoldFibreMatching … Γ`, any `νs` with `e.IsSystem νs` and `h0 : (Γ.gaga (complexLine O) 0 FoldLine.unit).scalar (ν0 w) = νs 0`:
+  `(Γ.gaga (complexLine (O(D))) (D ⊗_w ℂ) _).scalar (actualRRGreenLambdaNorm … D w) = exp(−D.2 w · χ_geom D) · νs (D ⊗_w ℂ)`.
+  (`h0` is the normalisation of the system at `O`; with `ν0 = faltingsLambdaNu0` it is definitional Hodge normalisation (iii).)
+- (A) judgment on `h4`: NOT provable from the GAGA structure. Every field of `FaltingsGagaDeltaFunctor` is linear, so `Γ.rescale c`
+  (all comparisons and fibre coordinates times `c ∈ ℂˣ`) is again an instance; the fibre element of coordinate 1 is divided by `c`
+  (`rescale_eQ`), the fold's Green core is homogeneous and `d.κ` is fixed, so the matching pins `‖c‖ = 1`. What is missing is exactly
+  the explicit GAGA map in Green coordinates: the analytification of the algebraic fibre `N|_q` of a fold line in MDol's chart at `q`
+  (leading coefficient relative to the canonical section `1`), plus the computation that the fold's Green point core
+  (`actualRRPrimePowerTailPointCore`, `actualRRHorizontalHeadUpperCore`, suffix twists `actualRRDistinctSuffixPointCore`) of that element
+  is `d.κ (E − Σ ps) q = Π G(y,q)^{…}·ResNorm(q)^{…}` (`xSigmaFibreWeight`). Kept as the separate named hypothesis
+  `FaltingsFoldFibreMatching` (not hidden in the GAGA structure).
+- (C) `FaltingsT1NNormIdentity`: NOT attempted beyond analysis. Remaining after the bridge: (i) the value on `vol` — the bridge gives the
+  scalar of `refGen`; `lam1.logMetric w = log ν_{ω̂,w}(vol)` needs `anCoord` of the GAGA image of `vol` (explicit GAGA map again);
+  (ii) `ν(ω̂ ⊗_w ℂ)` from `ν(0)` (= Hodge normalisation, definitional) via T1-ii for `div(dz)` (genus 1: `K ~ 0`) — needs T1-ii for that
+  `f` (fu35: Abel/Jacobi/pair-generation inputs, or a direct argument) and the isometry constant `‖dz‖_Ar`; (iii) Mumford's `M.s` and the
+  Weierstrass discriminant identity `‖Δ‖` ↔ Faltings' δ at genus one.
+- Engineering (important for successors): use the fold module's own instance constants
+  (`attribute [local instance] instHasExt…_faltingsRRActualFiniteSignedHorizontalNorm` etc.) — with freshly declared local `HasExt`
+  instances (whose types may elaborate a different `Abelian` path) comparisons with the fold's determinant lines exhausted memory
+  (OOM-killed; the parallel full build lost a module that way once); never `have`-bind `LocallyRankOne` proofs that end up inside
+  compared terms; `rfl`-unfolding `actualRRHorizontalPowerTailNorm (n+1)` blows up — use the existing `actualRRPowerTailPacket_succ_*`.
+OPEN: `FaltingsFoldFibreMatching` (item (4), see above); construction of a `FaltingsGagaDeltaFunctor` (classical citation, by design);
+(5) `FaltingsT1NNormIdentity`; (6) `hmap`.

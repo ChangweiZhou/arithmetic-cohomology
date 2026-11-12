@@ -31,10 +31,10 @@ fractional ideals, the vertical isomorphism is the adjunction mate of the inclus
 `N^an ≅ O(E)` compatibly with every `FoldSheafMap`.
 
 The fibre matching `h4` is NOT a field: it is not a consequence of GAGA functoriality (see
-`FaltingsGagaDeltaFunctor.rescale` in rr/FaltingsLambdaBridgeFold.lean: multiplying every
+`FaltingsGagaDeltaFunctor.rescale` in rr/FaltingsLambdaBridgeWord.lean: multiplying every
 comparison by one `c ∈ ℂˣ` gives another `FaltingsGagaDeltaFunctor`, under which the left side of
 `h4` is multiplied by `‖c‖⁻¹` while the right side is unchanged). It is the separate named
-hypothesis `FaltingsFoldFibreMatching` (rr/FaltingsLambdaBridgeFold.lean).
+hypothesis `FaltingsFoldFibreMatching` (rr/FaltingsLambdaBridgeWord.lean).
 
 Generic lemmas here: `scalar_congr` (divisor equations), `scalar_cast` (the fold's carrier casts),
 `scalar_iso` (pull back along `determinantEquiv` of a fold isomorphism), `chi_transport` (the
@@ -290,3 +290,5 @@ end ArithCoh.Faltings.RiemannRochConstruction
 #print axioms ArithCoh.Faltings.RiemannRochConstruction.FaltingsGagaDeltaFunctor.scalar_cast
 #print axioms ArithCoh.Faltings.RiemannRochConstruction.FaltingsGagaDeltaFunctor.scalar_iso
 #print axioms ArithCoh.Faltings.RiemannRochConstruction.FaltingsGagaDeltaFunctor.chi_iso
+#print axioms ArithCoh.Faltings.RiemannRochConstruction.FaltingsGagaDeltaFunctor.scalar_heq
+#print axioms ArithCoh.Faltings.RiemannRochConstruction.FaltingsGagaDeltaFunctor.scalar_iso'

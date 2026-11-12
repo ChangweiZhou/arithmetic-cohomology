@@ -1,26 +1,19 @@
 import FaltingsLambdaBridgeGaga
 
-/-! # λ-metric bridge (follow-up 39): the outer recursion of the fold, under GAGA
+/-! # λ-metric bridge (follow-up 39): one horizontal prime under the GAGA structure
 
-With the one classical input `FaltingsGagaDeltaFunctor` (rr/FaltingsLambdaBridgeGaga.lean) and the
-fibre matching `FaltingsFoldFibreMatching` (below), the GAGA scalar of the FRR metric
-`actualRRGreenLambdaNorm … D w` is `exp(−D_w · χ_geom(D)) · ν(D ⊗_w ℂ)` for every Theorem-1 system
-`ν` normalised at `O` by the base norm (`actualRRGreenLambdaNorm_gaga_scalar`).
+Part 1 of the outer recursion (parts 2, 3: rr/FaltingsLambdaBridgeFold.lean,
+rr/FaltingsLambdaBridgeWord.lean). Only input: `FaltingsGagaDeltaFunctor` (rr/FaltingsLambdaBridgeGaga.lean)
+and the fibre matching at the fold line (`FoldFibreMatchingAt`, item (4)).
 
-* `chi_arith`: δ-functor naturality ⇒ the arithmetic-to-ordered-kernel transport intertwines the
-  comparisons (the `hT` of rr/FaltingsLambdaBridgeAssembly.lean is now derived, not assumed);
-* `horizontalNegative_gaga`, `horizontalPositive_gaga`: one horizontal prime, both signs;
-* `foldLine_powerNeg/Pos`, `powerNeg_scalar`, `powerPos_scalar`: the power tails;
-* `foldLine_tail`, `word_scalar`: induction over the word through the public interface
-  `FaltingsLambdaMetric` (`nil`, `insertH`, `insertV`; its `insertH` contains the
-  `actualFiniteSignedConsFrom` carrier casts, handled by `scalar_cast`);
-* **`actualRRGreenLambdaNorm_gaga_scalar`**: the bridge theorem.
-
-The fibre matching (the fold's Green point core, read in the GAGA fibre coordinate `eQ`, equals the
-analytic weight `d.κ`) is a hypothesis, `FaltingsFoldFibreMatching`. It is not implied by
-`FaltingsGagaDeltaFunctor`: `FaltingsGagaDeltaFunctor.rescale` multiplies every comparison by one
-`c ∈ ℂˣ` and stays a `FaltingsGagaDeltaFunctor`, and `fibreCoordinate_rescale` shows the fibre
-element of coordinate `1` is divided by `c` (so its norm changes by `‖c‖⁻¹`). -/
+* `FoldFibreMatchingAt`: item (4) at one fold line, for the fold's Green core and every suffix;
+* **`FaltingsGagaDeltaFunctor.chi_arith`**: δ-functor naturality (kernel maps, ordered kernel isos) ⇒
+  the arithmetic-to-ordered-kernel transport `arithmeticOriginalTwistDownOrderedPointLambdaEquiv`
+  intertwines the comparisons (the `hT` of rr/FaltingsLambdaBridgeAssembly.lean is now DERIVED);
+* **`horizontalNegative_gaga`**, **`horizontalPositive_gaga`**: one horizontal prime, both signs
+  (the `G`, `S`, `cOut`/`cIn`, `hT` of the Assembly theorems all come from the structure);
+* `foldLine_negativeStep`, `foldLine_positiveStep`, `foldLine_powerNeg`, `foldLine_powerPos`: the
+  fold lines (`FoldLine`) of the power tails; `negPowDiv`, `posPowDiv` and their closed forms. -/
 
 noncomputable section
 set_option autoImplicit false
@@ -364,3 +357,9 @@ theorem foldLine_powerPos (a : (actualLines% actualRRPrime) C →₀ ℤ)
 end Horizontal
 
 end ArithCoh.Faltings.RiemannRochConstruction
+
+#print axioms ArithCoh.Faltings.RiemannRochConstruction.FaltingsGagaDeltaFunctor.chi_arith
+#print axioms ArithCoh.Faltings.RiemannRochConstruction.horizontalNegative_gaga
+#print axioms ArithCoh.Faltings.RiemannRochConstruction.horizontalPositive_gaga
+#print axioms ArithCoh.Faltings.RiemannRochConstruction.foldLine_powerNeg
+#print axioms ArithCoh.Faltings.RiemannRochConstruction.foldLine_powerPos
