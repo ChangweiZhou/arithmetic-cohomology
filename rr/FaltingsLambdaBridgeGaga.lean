@@ -92,15 +92,12 @@ variable {K : Type} [Field K] [NumberField K]
       ringKrullDim (C.X.presheaf.stalk y))
   (hdim : ∀ y : C.X, ringKrullDim (C.X.presheaf.stalk y) ≤ 2)
   (σ : K →+* ℂ)
-local instance : HasExt.{0} (CategoryTheory.Sheaf
-    (Opens.grothendieckTopology (complexFibre C σ)) AddCommGrpCat.{0}) :=
-  ArithCoh.SheafCoh.abelianSheaf_hasExt (TopCat.of (complexFibre C σ))
-local instance : HasExt.{0} (CategoryTheory.Sheaf
-    (Opens.grothendieckTopology (Spec (CommRingCat.of ℂ))) AddCommGrpCat.{0}) :=
-  ArithCoh.SheafCoh.abelianSheaf_hasExt (TopCat.of (Spec (CommRingCat.of ℂ)))
-local instance : EnoughInjectives (CategoryTheory.Sheaf
-    (Opens.grothendieckTopology (Spec (CommRingCat.of ℂ))) AddCommGrpCat.{0}) :=
-  ArithCoh.SheafCoh.abelianSheaf_enoughInjectives (TopCat.of (Spec (CommRingCat.of ℂ)))
+/- The instance constants of the fold's own module (rr/FaltingsRRActualFiniteSignedHorizontalNorm.lean),
+so that the determinant lines here and in the fold carry syntactically the same `HasExt` proofs. -/
+attribute [local instance]
+  instHasExtSheafOpensCarrierCarrierCommRingCatComplexFibreGrothendieckTopologyAddCommGrpCat_faltingsRRActualFiniteSignedHorizontalNorm
+  instHasExtSheafOpensCarrierCarrierCommRingCatSpecOfComplexGrothendieckTopologyAddCommGrpCat_faltingsRRActualFiniteSignedHorizontalNorm
+  instEnoughInjectivesSheafOpensCarrierCarrierCommRingCatSpecOfComplexGrothendieckTopologyAddCommGrpCat_faltingsRRActualFiniteSignedHorizontalNorm
 
 local notation "PB" => Scheme.Modules.pullback (complexFibreι C σ)
 local notation "φ" => baseHom (complexFibreMap C σ)
