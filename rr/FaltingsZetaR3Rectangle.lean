@@ -54,6 +54,7 @@ def frrR3TensorAdd (hψ : ∀ r, ψ (algebraMap R S r) = (letI := g.sectionsAlge
     (tensorModuleEquiv f g E U hU ⊤ (hY)).toAddEquiv).trans
     ((coefficient f g E).presheaf.mapIso (eqToIso hW.symm).op).addCommGroupIsoToAddEquiv
 
+set_option maxRecDepth 20000 in
 theorem frrR3TensorAdd_tmul (hψ : ∀ r, ψ (algebraMap R S r) = (letI := g.sectionsAlgebra ⊤; algebraMap R Γ(Y, ⊤) r))
     {W : (total f g).Opens} (hW : rectangle f g U ⊤ = W) (s : S) (m : Γ(E, U)) :
     letI := f.sectionsAlgebra U
@@ -65,6 +66,7 @@ theorem frrR3TensorAdd_tmul (hψ : ∀ r, ψ (algebraMap R S r) = (letI := g.sec
             Module.compHom _ ((projection f g).appLE ⊤ (rectangle f g U ⊤) inf_le_right).hom;
           tensorModuleEquiv f g E U hU ⊤ (hY) (ψ s ⊗ₜ m)) := rfl
 
+set_option maxRecDepth 20000 in
 /-- **The comparison, `S`-linearly.** -/
 def frrR3Tensor (hψ : ∀ r, ψ (algebraMap R S r) = (letI := g.sectionsAlgebra ⊤; algebraMap R Γ(Y, ⊤) r))
     {W : (total f g).Opens} (hW : rectangle f g U ⊤ = W) :

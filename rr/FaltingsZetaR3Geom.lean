@@ -6,6 +6,7 @@ import FaltingsZetaR3Fibres
 -/
 noncomputable section
 set_option autoImplicit false
+set_option maxRecDepth 20000
 open AlgebraicGeometry CategoryTheory Opposite NumberField
 open scoped TensorProduct
 open ArithCoh.Curves ArithCoh.Archimedean ArithCoh.RelativeCanonical ArithCoh.SheafCoh ArithCoh.Deligne.FRR

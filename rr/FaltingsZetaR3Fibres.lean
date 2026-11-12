@@ -112,6 +112,7 @@ theorem frrR3SecIso_res {W W' : (complexFibre C σ).Opens} (hWW : W' ≤ W)
         (homOfLE hWW).op y) :=
   (congrArg (fun z => z y) ((complexLineIteratedPullbackIso C σ L).inv.mapPresheaf.naturality (homOfLE hWW).op)).symm
 
+set_option maxRecDepth 20000 in
 theorem frrR3G2_res {V V' : C.X.Opens} (hV : IsAffineOpen V) (hV' : IsAffineOpen V') (h : V' ≤ V)
     (x : letI := C.f.sectionsAlgebra V
       letI : Module (𝓞 K) Γ(L, V) := Module.compHom _ (algebraMap (𝓞 K) Γ(C.X, V))
@@ -127,6 +128,7 @@ theorem frrR3G2_res {V V' : C.X.Opens} (hV : IsAffineOpen V) (hV' : IsAffineOpen
   exact frrR3Tensor_restrict C.f (genericBaseMap K) K (frrR3PsiK (K := K)) (isAffineOpen_top _) L hV
     (frrR3_hψK (K := K)) h hV' (frrR3_rect_generic C V) (frrR3_rect_generic C V') _ x
 
+set_option maxRecDepth 20000 in
 theorem frrR3G1_res {U U' : (genericFibre C).Opens} (hU : IsAffineOpen U) (hU' : IsAffineOpen U') (h : U' ≤ U)
     (y : letI : Algebra K ℂ := σ.toAlgebra
       letI := (genericFibreMap C).sectionsAlgebra U
