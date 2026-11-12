@@ -1678,3 +1678,22 @@ of a local algebraic section relative to the carrier's canonical rational sectio
   not re-proved as a lemma about `actualRRArithmeticTensorPointCoordinates`). The fields quantify over every `FoldLine` derivation of a base
   carrier; classically consistent because every fold map is multiplication by `1`.
 OPEN: construction of `FaltingsGagaCanonicalBase` (classical citation, by design); (5) `FaltingsT1NNormIdentity`; (6) `hmap`.
+
+### Status (follow-up 42, theta lane): **Theorem 7(b) closed** — summed norm identity derived from bridge + T1-ii + named inputs
+`rr/FaltingsTheorem7bClosed.lean` (roots entry after `FaltingsT7bPieces`, lb.sh OK, no warnings, axioms of every declaration
+`[propext, Classical.choice, Quot.sound]`, no sorry).
+- Proved: `faltingsT7b_exists_acyclic` (genus one: `E₀ = P − Q` with `L = Ω = 0`, via `xSigma_general_finrank`),
+  `faltingsT7b_deg_eq_zero`, **`faltingsT7b_geometricEuler_eq_zero`** (`χ_geom(ω̂) = 0`: GAGA ranks = `dim L(E_w)`, `dim Ω(E_w)`, RR),
+  **`faltingsT7b_norm_vol`** (step (i)+(ii): `‖vol‖_w = faltingsT7bAnalyticNorm · faltingsT7bRefScalar`; bridge
+  `actualRRGreenLambdaNorm_gaga_scalar_base` with `h0` discharged by `xSigmaGreen_exists_system`; H of `xSigmaUnit_genusOne_nu_shift`
+  from `XSigmaT1iiGeneral` at `E₀`), `faltingsT7b_normSum` (`FaltingsT1NNormSum`), **`faltingsElliptic_theorem7b_closed`**,
+  `faltingsElliptic_theorem7b_closed_abel` (T1-ii from `XSigmaAbelPrincipal` + `XSigmaPrincipalPairGenerated`).
+- Hypotheses of `faltingsElliptic_theorem7b_closed` beyond the paper's context: `Γb` (`FaltingsGagaCanonicalBase`, GAGA citation),
+  `hprin` (`E_w = ω̂ ⊗_w ℂ` principal on `X_w`: genus one + `ω̂ ≅ ω`), `hT1` (`XSigmaT1iiGeneral`), `M`
+  (**`FaltingsEllipticMumfordAnalyticInput`** = `FaltingsEllipticMumfordInput` + field `analytic`: Deligne's
+  "discriminant section = (2πi)¹²Δ dz^{⊗12} under analytification", in norms, summed over `w`, for every `f = dz/η`), `hHodge`
+  (**`FaltingsT7bHodgeDz`**: Faltings' normalisation `‖1 ⊗ dz‖_{λ(O)} = ‖dz‖_{L²}` of `ν0` read through `Γb` at `O`), and the
+  instance `[∀ w, ConnectedSpace X_w]` (derivable: `faltingsT7b_connectedSpace`).
+OPEN: `hHodge` for `ν0 = faltingsLambdaNu0` (needs `Γb`'s `e1` at `O` vs the Dolbeault/L² Serre pairing, constants included);
+`hprin` from `eOmegaHat` (GAGA H⁰ + exact orders); the meaning of `analytic` uses GAGA naturality for multiplication by `f`
+(not a field of `Γb`).
