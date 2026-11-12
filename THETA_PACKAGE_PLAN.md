@@ -1621,3 +1621,29 @@ theorem `[propext, Classical.choice, Quot.sound]`, no sorry; see the end of this
   compared terms; `rfl`-unfolding `actualRRHorizontalPowerTailNorm (n+1)` blows up — use the existing `actualRRPowerTailPacket_succ_*`.
 OPEN: `FaltingsFoldFibreMatching` (item (4), see above); construction of a `FaltingsGagaDeltaFunctor` (classical citation, by design);
 (5) `FaltingsT1NNormIdentity`; (6) `hmap`.
+
+### Status (follow-up 40, theta lane): **h4 reduced to its base case `ps = []` by a canonical-fibre GAGA field; base case open (missing object)**
+`rr/FaltingsLambdaBridgeCanonical.lean` (roots entry after `FaltingsLambdaBridgeWord`, lb.sh OK, axioms of every theorem
+`[propext, Classical.choice, Quot.sound]`, no sorry).
+- `foldFibreOne Γ N E hN h q` (the element of GAGA fibre coordinate 1, as in h4). **`FaltingsGagaCanonical`** = `toGaga :
+  FaltingsGagaDeltaFunctor` + `fibre_natural`: for `q ≠ p`, `fibreCrossMap q p N` (fibre at `q` of `N(−p) ↪ N`) sends
+  `foldFibreOne (N(−p), E−p)` to `foldFibreOne (N, E)`. Green-free, invariant under `rescale` (so NOT h4). Classical reason:
+  `eQ` = coefficient of `z_q^{−E(q)}` of `s/1`; `N(−p) ⊂ N` share the rational section `1`, `(E−p)(q) = E(q)`. (In the L-jump
+  case it follows from `sf`, `sq` and `lead_{E,q} ∘ incL_{E,p} = lead_{E−p,q}`; in the Ω-jump case it needs δ-naturality for the
+  morphism of point sequences, not a field of fu39's structure.)
+- `xSigmaFibreWeight_subPt_ne` (`κ(E−p,q) = κ(E,q)/G(p,q)`, `q ≠ p`), `xSigmaInsertionData_κ_subPt`;
+  **`foldFibreMatchingAt_of_canonical`** (all suffixes from `ps = []`: one `twistGreenCore_norm` per suffix point + `fibre_natural`);
+  `FaltingsFoldFibreMatchingBase` (h4 at `ps = []`, named Prop); **`FaltingsGagaCanonical.foldFibreMatching`**;
+  **`actualRRGreenLambdaNorm_gaga_scalar_canonical`** (bridge for `e = xSigmaInsertionData … G_A`, hypotheses `Γc`, `hbase`,
+  `h0`, `[∀ w, ConnectedSpace X_w]` (needed by `xSigmaInsertionData`)).
+OPEN — the base case `FaltingsFoldFibreMatchingBase`. At `q ∈ supp E` no fibre-map argument exists (`N(−q)|_q → N|_q` is 0). A
+non-tautological "eQ is canonical" field on the base carriers needs a definitional object the tree lacks: the canonical analytic
+fibre coordinate of the carriers `Pow ⊗ Tail`, `P_p ⊗ Pow ⊗ Tail` at `q` (coefficient of `z_q^{−E(q)}` in `complexFibreRRChartAt q`
+of a local algebraic section relative to the carrier's canonical rational section `1`). `FoldLine` is a Prop (no section data);
+`O(p)` is `invG` (cocycle), not a subsheaf of the function field; the existing analytification
+(`complexFibreOpenAlgebraicLineCoefficient`) gives frame coefficients of `complexLine L` sections, not chart functions relative to
+`1` (fu36 already noted the missing `O(E)^an`-sections ↔ MDol `L(E)` map). Constructible on the carriers by the fold's recursion
+(ideal fibre at support: `coord_t · d(t∘φ_RR⁻¹)(z_q)`; away: value; `O(p)`: dual via `tensorInvGIso`; tensor: product). Then
+`hbase` needs the Green computation `1/coef_t = ResNorm_RR(q)·|d(t∘φ_RR⁻¹)(z_q)|·Π_{y≠q} G(y,q)^{E y}`, i.e.
+`ResNorm_can(q) = exp(Re regPart_q(q))`, the chart change `ResNorm_RR = |T'|·ResNorm_can` (cf. `xSigmaGreen_pole_frame`) and the
+"other/all original Green products" `= Π G(q_k, q)`.

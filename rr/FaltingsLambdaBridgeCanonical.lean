@@ -271,6 +271,7 @@ theorem FaltingsGagaCanonical.foldFibreMatching (Γc : FaltingsGagaCanonical C �
     fun p hp a ps n E h => foldFibreMatchingAt_of_canonical Γc hκ _ _ _ E h
       (hbase.2 p hp a ps n E h)⟩
 
+omit [SmoothOfRelativeDimension 1 (complexFibreMap C σ)] [IsIntegral C.X] in
 /-- The twist law holds for the Theorem-1 data of `X_σ` with the fold's Green function. -/
 theorem xSigmaInsertionData_κ_subPt [ConnectedSpace (ComplexRationalPoint C σ)]
     (hG : ∀ p q : ComplexRationalPoint C σ, q ≠ p → 0 < GA p q)
