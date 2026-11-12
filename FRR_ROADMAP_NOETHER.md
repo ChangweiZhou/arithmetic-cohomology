@@ -18,6 +18,11 @@ Revision 5, 2026-10-31 (recalibration; read-only survey, nothing compiled, git u
 Two new status words are used: **conditional** and **Del-proved** (defined below). Rows, IDs and decisions of rev 4
 are otherwise unchanged.
 
+Revision 8, 2026-11-12: recount per Faltings result (§2–§7; Theorem 8/§8 out of scope by decision 13) with the
+remaining hypotheses of each final theorem classified and `#print axioms` checked, a table of the named classical
+citations, and the decision that Faltings' residue-Serre metric on λ(O) (`faltingsLambdaNu0Canonical`, `_serre`
+theorems) is canonical; `faltingsLambdaNu0` is off by `π` (`π^g` in genus `g`). See "Rev 8 recount" below.
+
 **Scope (user decision; widened in rev 4).** Every statement of §2–§8 of Faltings, *Calculus on arithmetic surfaces*,
 Ann. Math. 119 (1984):
 - §2, the review of Arakelov's work;
@@ -356,6 +361,112 @@ file. Every `[src]` file proves an abstract or conditional form; none is attache
 | Z19 | 423–424 [p✓] | **Theorem 9(b):** the irreducible E of degree d ≥ 2g on X for which some E′ has φ(E′) = E and [E′:E] < √m have Dirichlet density zero. ⟨L′,E′⟩ − μ⟨L,E⟩ is bounded for μ = [E′:E], so these terms are dominated by ζ(L′, μd, s/μ), which converges for Re(s) > μ(μd + 1 − g′)/(rm) | partial (rev 5: the abstract or conditional form is built and is not yet attached to X) | built: FC/DivisorZetaCoverDensity.lean:`theorem9b_fixedResidueDegree_conditional`; …AllResidueDegrees:`theorem9b_all_small_residue_degrees_conditional`; …InfiniteResiduePartition, …SelectedLiftDegrees, …CoverPushforward, …Monotonic, …FiniteUnion | build; boundedness from φ_*E′ = μE and the projection formula; one lift per E (`selectedLowResidueDegree`); finitely many μ < √m | Z13, Z16, Z17, Z20 · 3–8k · Z |
 | Z20 | 424 [p✓] | the exponent comparison: positive density would need d(1 − μ²/m) ≤ (g − 1) − (μ/m)(g′ − 1), whose right side is ≤ (1 − μ)(g − 1) ≤ 0 | partial (rev 5: the abstract or conditional form is built and is not yet attached to X) | built: FC/DivisorZetaCoverDensity.lean:`arithmeticDivisorCoverPole_separated`; FC/DivisorZetaAllResidueDegrees.lean:`smallResidueDegrees_strict_pole_separation` | build; the inequality from g′ − 1 ≥ m(g − 1) and 1 ≤ μ < √m (non-strict hypothesis suffices) | Z17 (statement only) · <1k · Z |
 | Z21 | 424 [p✓] | Remark: the behaviour in (b) differs from the corresponding results for curves over a finite field or for number fields | partial (rev 5: the abstract or conditional form is built and is not yet attached to X) | built: FC/FiniteFieldSquareCoverContrast.lean:`finite_field_square_cover_positive_point_fraction` | first pin the exact claim, as for D05. Proposed: finite-field case from the `[src]` point count; number-field case: primes splitting completely in ℚ(ζ_n) have positive density (Mathlib `Nat.infinite_setOf_prime_and_modEq` gives infinitude; density needs the L-series step). General Chebotarev is out of reach and not claimed | — · 3–8k · Z |
+
+## Rev 8 recount (2026-11-12): final theorem per Faltings result, remaining hypotheses, axioms
+
+Scope as decided: §2–§7, Theorems 1–7 with the Corollary to Theorem 3, Theorem 5(a)(b), Theorem 6, Theorem 7(a)(b).
+**Theorem 8, its Corollary and Theorem 9 (§8) are OUT OF SCOPE (decision 13)** and are not recounted.
+Every theorem named below was checked to exist and `#print axioms` was run on it in a scratch file against the
+built `.olean`s (scratch deleted). **Every one prints `[propext, Classical.choice, Quot.sound]`** (no `sorryAx`,
+no custom axiom). Hypothesis classes: **paper** = a hypothesis or definition of Faltings' statement (or a standing
+setting hypothesis: `hGI`, genus, connectedness, minimality, semistability bundled in `FaltingsModuliSurface`);
+**cite** = a named classical citation (table below); **open** = a named Prop that is neither, i.e. not done.
+
+### Rev 8.0 — decision: the canonical metric on λ(O) is Faltings' residue-Serre metric (`_serre`)
+
+`faltingsLambdaNu0` (rr/FaltingsLambdaNormalization.lean) puts the Dolbeault-L² metric on `H¹(X_w, O)`; Faltings'
+metric (p. 394, p. 401) is the residue-Serre dual of `‖ω‖² = (i/2)∫ω∧ω̄`, which is `1/π` times it on every vector
+(rr/FaltingsTheorem7bFinal.lean, `faltingsT7b_lambdaNu0_refScalar_mul_dzCoord`, `faltingsT7b_not_hodgeDz_lambdaNu0`;
+THETA_PACKAGE_PLAN follow-up 43). **`faltingsLambdaNu0` is therefore off by `π` at genus one, and by `π^{h¹} = π^g`
+on the determinant line in genus `g`.** User decision: the corrected metric is the canonical one. Nothing old was
+edited; the new names are:
+- rr/FaltingsLambdaNu0Canonical.lean (imports only FaltingsLambdaNormalization): `faltingsLambdaNu0Canonical
+  := π^{h¹(X_σ,O)} · faltingsLambdaNu0`, `faltingsLambdaNu0SerreFactor` (`_pos`, `_log`), `_apply`,
+  `_apply_of_h1_eq_one` (`= π · faltingsLambdaNu0` at `h¹ = 1`), `_smul`, `_pos`.
+  Bridge (rr/FaltingsNoetherTheorem6Serre.lean): `faltingsLambdaNu0Canonical_eq_serre` — at the canonical unit
+  metric and `h¹ = 1` it IS `faltingsLambdaNu0Serre` of Theorem 7(b).
+  *Honest caveat:* Faltings' normalisation is PROVED in Lean only at genus one (`faltingsT7b_hodgeDz_serre`, under the
+  citation `FaltingsGagaSerreBase`). For `g ≥ 2` the factor `π^g` is the same per-vector computation (the comparison
+  `H¹(O) → H⁰(Ω¹)^∨` is `1/π` times an isometry), stated in prose, not proved.
+- rr/FaltingsLambdaNu0Shift.lean, the shift lemma (any `ν0`, any `P`, `A`): if `ν0' = c_w · ν0` with constants
+  `c_w > 0`, then `χ_{ν0'}(D) = χ_{ν0}(D) − Σ_w ε_w log c_w` for every Arakelov divisor `D`
+  (`actualRRGreenHaarChi_zero_const_mul_nu0` at `D = 0` for any curve; `actualRRGreenHaarChi_const_mul_nu0` for all
+  `D` via `RR.riemannRoch`; `actualRRGreenHaarChi_uniform_const_mul_nu0`: one `c` gives `−[K:ℚ]·log c`). Since
+  `χ(D) = deg λ(RΓ(O(D)))`, this is the shift of every λ-degree (a larger metric lowers the degree).
+- rr/FaltingsNoetherTheorem6Serre.lean, the `_serre` chain: `faltingsCanonicalNu0Serre` (`= π^{h¹}·faltingsCanonicalNu0`,
+  `_eq`), `faltingsCanonicalNormalizationSerre`, `faltingsCanonicalLambdaLineSerre`, `…LambdaOmegaSerre`,
+  `…LambdaOmega2Serre`, `faltingsCanonicalLambdaNormalizationSerre`, `faltingsCanonicalLambdaLineSerre_degree`,
+  `faltingsCanonical_h1_eq_genus` (`h¹(X_w,O) = g` under GAGA), **`faltingsTheorem3_canonical_serre`**,
+  **`faltingsNoether_theorem6_printed_serre`**, **`faltingsNoether_theorem6_lambda_closed_serre`**, and the shift:
+  `faltingsModuliChi_serre_eq` (`χ_Serre(D) = χ(D) − Σ_w ε_w h¹(X_w,O) log π`), `faltingsModuliChi_serre_eq_genus`
+  (`= χ(D) − [K:ℚ]·g·log π`), `faltingsModuliPairing_serre_eq`, `faltingsModuliDelta_serre_eq`,
+  `faltingsModuliMinimal_serre_iff` (pairing, δ(X_w), minimality do not see ν0), **`faltingsNoether_theorem6_serre_shift`**
+  (Noether's formula for χ with constant `c` ⇔ form for `χ_Serre` with constant `c − 12·g·log π`) and
+  **`faltingsNoether_theorem6_lambda_closed_serre_shift`** (from the EXISTING inputs of
+  `faltingsNoether_theorem6_lambda_closed`, `χ_Serre(ω̂)` satisfies Noether's formula with that shifted constant).
+  So the form of Theorem 6 is unchanged; Faltings' `a(g)` is the old constant minus `12 g log π` (χ drops by
+  `g log π` per place, weighted by `ε_w`; the user's "log π per place" is the genus-one case).
+  Other consumers of `faltingsLambdaNu0`/`faltingsCanonicalNu0`: rr/FaltingsLambdaT1N.lean and
+  rr/FaltingsLambdaFoldSystem.lean mention it only in prose (their theorems take a free `ν0`); Theorem 7(b) already
+  uses `faltingsLambdaNu0Serre`; rr/FaltingsLambdaOmegaDetH0.lean (lattice of `λ(RΓ(ω̂))`, not a paper theorem) was
+  not re-derived. The Delta/Riemann/Lambda intermediate Theorem-6 files are subsumed by the two `_serre` theorems.
+
+### Rev 8.1 — table of results
+
+| Faltings | final Lean theorem (file) | paper / setting hypotheses | named citations | open | axioms |
+|---|---|---|---|---|---|
+| **Thm 1** existence + uniqueness on `X_w` (p. 395) | `Noether.xSigmaArakelov_exists_system`, `Noether.xSigmaArakelov_system_unique` (rr/FaltingsLambdaXSigmaGreen.lean); (iii) is the definition `IsSystem` | `hGI`, `g(X_w) > 0`, connectedness, `A = μ_Ar` | — | — | std |
+| Thm 1 (i) isometries `O(D) ≅ O(D')` | `Noether.xSigma_T1i` (rr/FaltingsLambdaTheorem1.lean) | a shift isometry `e`, `N` pair-shaped, equal `picToJac` classes | — (class equality is Abel) | (i) for arbitrary isometries is reduced to (ii) | std |
+| Thm 1 (ii) `λ(D) ≅ λ(D − div f)` isometric for every `f` | `Noether.xSigmaT1iiGeneral_of_pairGenerated` (rr/FaltingsLambdaT1iiFinal.lean) | — | `XSigmaAbelPrincipal`, `XSigmaPrincipalPairGenerated` | — | std |
+| Thm 1: the arithmetic λ-metric (fold) is the Theorem-1 system | `RiemannRochConstruction.actualRRGreenLambdaNorm_gaga_scalar_base` (rr/FaltingsLambdaBridgeBase.lean); `Noether.xSigmaArakelov_foldReach_eq_system` | normalisation `h0` at `O` | `FaltingsGagaCanonicalBase` | — | std |
+| Thm 1 normalisation T1-N (p. 401) | `Lambda.faltingsLambdaNu0Canonical` (new); `Elliptic.faltingsT7b_hodgeDz_serre` (g = 1) | — | `FaltingsGagaSerreBase` | **open for g ≥ 2** (prose only); Theorem 1 in families (H06) not formalized | std |
+| **Thm 2** (p. 398) | `Noether.faltingsTheorem2_T1iiFinal_ONB` (rr/FaltingsTheorem2ONB.lean) | `ε > 0`, a Theorem-1 system `ν`, `A = μ_Ar`, one place | `XSigmaJacobiRepresentationDiv`, `XSigmaAbelPrincipal`, `XSigmaPrincipalPairGenerated` | — | std |
+| **Thm 3** (RR, p. 403) | `Noether.faltingsTheorem3_canonical_serre` (new, rr/FaltingsNoetherTheorem6Serre.lean): `χ(D) = ((D,D) − (D,ω̂))/2 + χ(O)`; divisor-level κ_ω form with no citation: `RR.riemannRoch` (rr/FaltingsRRPublicNames.lean) | genus `g ≥ 1`, `X : FaltingsModuliSurface` (regular, dim ≤ 2, smooth generic fibre, `hGI`; semistable is bundled but unused), `A = μ_Ar`, `ω̂ = K̂` | `ArakelovGagaH1Unit` (every `w`) | — (line-bundle form = divisor form by `frrCanonical_everyLineIsDivisorial`) | std |
+| **Cor. to Thm 3** (p. 405) | `R08.faltingsRRCorollary_closed` (rr/FaltingsRRCorollaryClosed.lean); `…_totallyComplex` without `hreal`; `R08.faltingsRRCorollary_of_R08_actual_closed` (rr/FaltingsZetaHdualClosed.lean, input-structure form) | `deg D > 0`, `(D,D) > 0`, `A = μ_Ar`, genus ≥ 1 at every `w`, `ConnectedSpace X_w` (derivable) | `FaltingsGagaCanonicalBase` (Γb), `FaltingsGagaSectionDictionary`, `FaltingsGagaRealGram` (vacuous if `K` totally complex), `XSigmaJacobiRepresentationDiv`, `XSigmaAbelPrincipal`, `XSigmaPrincipalPairGenerated` | — | std |
+| **Thm 4(a)** `(F_v, D) = log Nv · deg D_K` | `HodgeIndex.faltingsHodgeFibreDegreeActual_holds` (rr/FaltingsHodgeFibreDegreeHorizontal.lean) | — | — | — | std |
+| **Thm 4(b)** vertical part negative semidefinite | `Hodge.faltingsHodge_fibre_negSemidef`, `Hodge.faltingsHodge_vertical_pair_nonpos` (rr/FaltingsHodgeFibre.lean, rr/FaltingsHodgeVertical.lean; the actual fibre `faltingsHodgeActualFibre` is an instance) | — | — | — | std |
+| **Thm 4(c)** `(D,D) = −2[K:ℚ] ĥ(D)` | `HodgeIndex.faltingsHodge_theorem4c` (rr/FaltingsHodgeIndex.lean) | `D ⟂` fibres, `deg D = 0` | theta data `T` + H05, H07 | **H06** (`FaltingsHodgeThetaIsometry` = Faltings' Theorem 1 in family form, not formalized) | std |
+| Thm 4, last assertion (neg. semidefinite on `deg = 0`) | `HodgeIndex.faltingsHodge_index_nonpos_closed` (new, rr/FaltingsHodgeTheorem4Closed.lean; actual fibres, vertical split discharged) | — | `T`, H05, H07 | **H06** | std |
+| **Thm 4(d)** signature | `HodgeIndex.faltingsHodge_theorem4d_closed` (new; M5b and the finite set `S` discharged) | `g ≥ 2`, genus | `T`, H05, H07, H12 (Mordell–Weil) | **H06** | std |
+| **Thm 5(a)** `(ω̂,ω̂) ≥ 0` | `HodgeIndex.faltingsTheorem5a_closed_balance` (new; = `faltingsTheorem5a_closed` without `hM5b`) | `g ≥ 2`, minimal, genus, `μ_w(X_w) = 1` (`hμ1`, true for `μ_Ar`), genus ≥ 1 at every `w`, `ConnectedSpace` | `FaltingsArithmeticBaseChange`, Γb, `FaltingsGagaSectionDictionary`, `FaltingsGagaRealGram` | **`FaltingsTheorem5CanonicalSlot`** (fields `unitFrame` = A07 `FrrCanonicalUnitFrameDiscriminant`, `a3` trace-adjunction identity, `defect_zero`), **`FaltingsTheorem5SectionInputs`** (Thm 4 last assertion + slot on every base change: needs H05–H07 + slot), **`hlowSys`** (ν lower bound for all systems; derivable from the three Theorem-2 citations via `xSigma_nu_lower_all`, not wired) | std |
+| **Thm 5(b)** | `HodgeIndex.faltingsTheorem5b_of_arithmeticBaseChange` (rr/FaltingsArithmeticBaseChange.lean) | `g ≥ 2`, minimal, genus, `D` Arakelov-positive | `FaltingsArithmeticBaseChange` | **slot**, **`FaltingsTheorem5SectionInputs`** | std |
+| **Thm 6** (p. 412) | `Noether.faltingsNoether_theorem6_lambda_closed` (rr/FaltingsRRM5ceClosed.lean, old ν0); **canonical metric: `Noether.faltingsNoether_theorem6_lambda_closed_serre`** (new); shift: `…_lambda_closed_serre_shift` | semistable (bundled), minimal (`FaltingsModuliMinimal`), genus `g` | `ArakelovGagaH1Unit`, d8 `FaltingsModuliInput` (`hmod`, classical by decision 5/6), d4 `FaltingsMumfordInput` (`M`, classical by decision 5) | — | std |
+| **Thm 7(a)** `(ω,ω) = 0`, g = 1 | `Noether.faltingsTheorem7a_genusOne_unconditional` (rr/FaltingsPrincipalIsoGerm.lean) | minimal, genus 1 | — | — | std |
+| **Thm 7(b)** (p. 419) | `Elliptic.faltingsElliptic_theorem7b_complete` (+ `_abel`) (rr/FaltingsTheorem7bComplete.lean), at `ν0 = faltingsLambdaNu0Serre` (= canonical) | genus 1 at every `w`, `eOmegaHat : O(ω̂) ≅ ω` (definition of ω̂), `A = μ_Ar`, `ConnectedSpace` (derivable) | `FaltingsGagaSerreBase` (Γs), `FaltingsEllipticMumfordAnalyticInput` (`M`), `XSigmaT1iiGeneral` (`hT1`; `_abel`: `XSigmaAbelPrincipal` + `XSigmaPrincipalPairGenerated`) | — | std |
+
+("std" = `[propext, Classical.choice, Quot.sound]`.) **Closed modulo citations only:** Theorems 1 (on each fibre; g = 1
+normalisation), 2, 3, Corollary to 3, 4(a), 4(b), 6, 7(a) (unconditional), 7(b). **Not closed:** 4(c), last assertion of
+4, 4(d) (H06 = Theorem 1 in families), 5(a) and 5(b) (`FaltingsTheorem5CanonicalSlot`, `FaltingsTheorem5SectionInputs`,
+for 5(a) also `hlowSys`), and T1-N for g ≥ 2.
+
+### Rev 8.2 — named classical citations
+
+| citation (Lean) | what it states | classical source | used by |
+|---|---|---|---|
+| `ArakelovGagaH1Unit` | the algebraic-to-Dolbeault map `H¹(X_w, O) → H¹_∂̄(X_w, O)` is bijective | Serre, GAGA (1956); Forster, *Lectures on Riemann surfaces* §§15–17 | Thm 3, Thm 6 |
+| `FaltingsGagaCanonicalBase` (Γb) | GAGA for the fold's line bundles as an isomorphism of δ-functors compatible with Serre duality (residue), with the canonical analytification of the base carriers | Serre, GAGA; Hartshorne App. B; Griffiths–Harris Ch. 2 §2 | Thm 1 bridge, Cor. to Thm 3, Thm 5(a) |
+| `FaltingsGagaSerreBase` (Γs) | Γb + GAGA H⁰ sends `1` to `1` + `e1(α)(ω) = ±(2πi)⁻¹ ∫ α_Dol ∧ ω` (residue/Dolbeault compatibility) | Griffiths–Harris Ch. 1 §1, Ch. 2 §2; Forster §17 | Thm 7(b), T1-N (g = 1) |
+| `FaltingsGagaSectionDictionary` | a section `s` of `O(D')` is `f · 1_{D'}` with `div f + D' ≥ 0`, and GAGA sends `s ⊗_w 1` to `f` (`log|f|_w ∈ L¹`) | GAGA + Arakelov (1974) | Cor. to Thm 3, Thm 5(a) |
+| `FaltingsGagaRealGram` | at a real place the L² Gram matrix of `K`-rational sections is real (`F_∞`-invariance) | complex conjugation on `X_w(ℂ)`; Arakelov (1974) | Cor. to Thm 3 (real `K`), Thm 5(a) |
+| `XSigmaAbelPrincipal` | `div f = (ΣP − Q) − (ΣP' − Q')` ⇒ equal Abel–Jacobi classes | Abel's theorem (Griffiths–Harris Ch. 2 §2; Forster §20) | Thm 1(ii), Thm 2, Cor., Thm 7(b) `_abel` |
+| `XSigmaJacobiRepresentationDiv` | every `E` with `L(E) = Ω(E) = 0` is linearly equivalent to a general `ΣP' − Q` | Jacobi inversion (Griffiths–Harris Ch. 2 §7; Forster §21) | Thm 2, Cor. |
+| `XSigmaPrincipalPairGenerated` | principal divisors are sums of principal divisors `(ΣP − Q) − (ΣP' − Q')`, both general | moving a general effective divisor (Jacobi inversion + Riemann vanishing) | Thm 1(ii), Thm 2, Cor. |
+| `XSigmaT1iiGeneral` | `ν(E − div f) = ν(E)` for every `f` (T1-ii) | Faltings p. 396 (ii); follows from the two previous citations (`xSigmaT1iiGeneral_of_pairGenerated`) | Thm 7(b) |
+| `FaltingsMumfordInput` (d4) | Mumford's isomorphism `λ₁^{⊗13} ≅ λ₂ ⊗ O(Δ)`: a generic section with `ord_v = #nodes` | Mumford (1977); Moret-Bailly | Thm 6 |
+| `FaltingsModuliInput` (d8) | one constant `c`: the archimedean norm defect is `Σ_w ε_w(δ(X_w) + c)` | Faltings p. 416 (moduli of stable curves, N05–N07, N12) | Thm 6 |
+| `FaltingsEllipticMumfordAnalyticInput` | the discriminant section of `λ₁^{⊗12}` (ord = #nodes) is `(2πi)¹² Δ(τ) dz^{⊗12}` analytically | Ogg / Tate; Deligne (1985) | Thm 7(b) |
+| `FaltingsArithmeticBaseChange` | intersection and χ multiply by `[K':K]` under base change; semistable base change resolves to sections | Hartshorne III.9.3; Lipman (1978); Deligne–Mumford (1969); Liu 10.3 | Thm 5(a)(b) |
+| `FaltingsHodgeThetaData` + `FaltingsHodgeH05` | the Picard variety `P` of degree `g − 1` and the sections `n ↦ O(E + nD)` | Grothendieck / Raynaud (Picard functor) | Thm 4(c)(d), last assertion |
+| `FaltingsHodgeNeronTate` (H07) | `h_Θ(E + nD) = n² ĥ(D) + O(n)`, `ĥ ≥ 0`, `ĥ = 0` iff torsion, positive definite mod torsion | Néron (1965), Tate; Lang, *Fundamentals of Diophantine Geometry* | Thm 4(c)(d) |
+| `FaltingsHodgeMordellWeil` (H12) | `Pic⁰(X_K)` finitely generated (finite torsion, finite rank) | Mordell–Weil | Thm 4(d) |
+
+Not a citation (open, listed above): `FaltingsHodgeThetaIsometry` (H06 — Faltings' own Theorem 1 in family form),
+`FaltingsTheorem5CanonicalSlot`, `FaltingsTheorem5SectionInputs`, `hlowSys`, T1-N at `g ≥ 2`.
+
+New compiled files of this revision (roots entries added, lb.sh OK): rr/FaltingsLambdaNu0Canonical.lean,
+rr/FaltingsLambdaNu0Shift.lean, rr/FaltingsNoetherTheorem6Serre.lean, rr/FaltingsHodgeTheorem4Closed.lean
+(`faltingsModuli_horizontalBalance_unconditional`: `ArakelovPrincipalHorizontalBalance` for every `f`, from the
+unconditional M5b; `faltingsHodge_index_nonpos_closed`, `faltingsHodge_theorem4d_closed`, `faltingsTheorem5a_closed_balance`).
 
 ## Rev 7 recount and priorities (2026-10-31)
 
