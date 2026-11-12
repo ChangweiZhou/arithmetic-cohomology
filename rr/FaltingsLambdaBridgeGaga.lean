@@ -227,6 +227,17 @@ theorem scalar_cast {α : Sort*} (G : α → (complexFibre C σ).Modules) {a b :
   subst hab
   rfl
 
+/-- The same along a heterogeneous equality of norm packets (the fold's `mpr` casts). -/
+theorem scalar_heq {α : Sort*} (G : α → (complexFibre C σ).Modules) {a b : α} (hab : a = b)
+    {E : ComplexRationalPoint C σ →₀ ℤ} (ha : FoldLine C hregular hdim σ (G a) E)
+    (hb : FoldLine C hregular hdim σ (G b) E)
+    (η : FiniteSignedNormCore.actualRRNormPacket C σ (G a))
+    (η' : FiniteSignedNormCore.actualRRNormPacket C σ (G b)) (h : HEq η η') :
+    (Γ.gaga (G a) E ha).scalar η.val = (Γ.gaga (G b) E hb).scalar η'.val := by
+  subst hab
+  cases h
+  rfl
+
 /-- Degree-`j` naturality for a fold isomorphism, as an equation of linear equivalences. -/
 theorem e0_iso {N N' : (complexFibre C σ).Modules} (s : N ≅ N')
     (hs : FoldSheafMap C hregular hdim σ s.hom) (E : ComplexRationalPoint C σ →₀ ℤ)
