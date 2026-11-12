@@ -1647,3 +1647,34 @@ of a local algebraic section relative to the carrier's canonical rational sectio
 `hbase` needs the Green computation `1/coef_t = ResNorm_RR(q)·|d(t∘φ_RR⁻¹)(z_q)|·Π_{y≠q} G(y,q)^{E y}`, i.e.
 `ResNorm_can(q) = exp(Re regPart_q(q))`, the chart change `ResNorm_RR = |T'|·ResNorm_can` (cf. `xSigmaGreen_pole_frame`) and the
 "other/all original Green products" `= Π G(q_k, q)`.
+
+### Status (follow-up 41, theta lane): **h4 base case PROVED from a canonical-analytification GAGA field; bridge under the GAGA citation + h0 only**
+`rr/FaltingsLambdaBridgeBase.lean` (roots entry after `FaltingsLambdaBridgeCanonical`, lb.sh OK, no warnings, axioms of every theorem
+`[propext, Classical.choice, Quot.sound]`, no sorry).
+- **The object** (the canonical analytic fibre coordinate of the base carriers, by the carrier's recursion): `rrToCanonicalChart q`
+  (MDol chart → canonical unit chart), `cartierRRDerivative … t = d(t∘φ_RR⁻¹)(z_q)`, `horizontalSupportScale p hp j` (for the fold's
+  Green-chosen equation `t_j` of `q_j`, private `actualRRHorizontalPointOriginalGreenData`), `primeNegativeScale` (support: that; away,
+  vertical: 1), `primePositiveScale` (inverse), `primePowerScale`, `integerPrimeScale`, `finiteListScale`, `powerTailScale` (products),
+  **`powerTailCanonicalCoordinate`** `= powerTailScale • (fold datum).coordinate`, **`headCanonicalCoordinate`** (via the associator
+  `headAssocFibre`, the map of `actualRRHorizontalHeadUpperCore`).
+- **GAGA field**: **`FaltingsGagaCanonicalBase C σ hSmooth P A hConnected hregular hdim d`** extends `FaltingsGagaCanonical` by
+  `base_divisor`/`head_divisor` (the `FoldLine` divisor of `Pow_n⊗Tail`, `P_p⊗(Pow_n⊗Tail)` is the divisor of `1`:
+  `foldTail − n·Σ_p`, `foldTail + (n+1)·Σ_p`; consistent with the fold's own derivations: `negPowDiv_foldTail`, `posPowDiv_foldTail`)
+  and `base_coordinate`/`head_coordinate` (the fibre element of GAGA coordinate 1 has canonical coordinate 1). Green-free; fixes the
+  ℂˣ-normalisation that `rescale` left free.
+- **Green computation (all proved)**: `xSigmaResNorm_eq_regularPart` (`ResNorm_RR(q) = e^{Re regPart_q(q)}/|T′(z_q)|`, limit computed
+  from `complexFibreMultiplicativeGreen_chart_eventuallyEq`), **`cartierRRDerivative_mul_coefficient`** (`|d(t∘φ_RR⁻¹)|·coef_t·ResNorm_RR = 1`,
+  chain rule + `complexFibreCartierGreenNormCoefficient_pole`), `xSigmaFibreWeight_add/_neg/_zero/_pos₀/_pointsDivisor`,
+  **`primeNegative_coefficient`** (`|scale|·coef = κ(Σ_p, q)`; support `ResNorm⁻¹·otherOriginalGreenProduct`, away `allOriginalGreenProduct`,
+  vertical 1; unfolds the private fold data via `….eq_1` of macro names and a cast lemma `datum_cast_coefficient`),
+  `primePositive_/primePower_/integerPrime_/finiteList_/powerTail_coefficient`, `powerTail_coreNorm_of_canonical`,
+  `head_coreNorm_of_canonical`, **`FaltingsGagaCanonicalBase.foldFibreMatchingBase`** (for `dA = xSigmaInsertionData … G_A`).
+- **`actualRRGreenLambdaNorm_gaga_scalar_base`**: the bridge with hypotheses `Γb : FaltingsGagaCanonicalBase … (dA)` (the citation) and
+  `h0` (normalisation) only, plus the standing `[∀ w, ConnectedSpace X_w]`.
+- Caveats (honest): the canonical coordinate is expressed through the fold's coordinates; its identification with the classical
+  coefficient of `z_q^{−E(q)}` against `1` relies on the fold's documented meaning of those coordinates (support: coefficient against
+  `[t_j]` via `cartierGeometricPointCoordinates`; away: value, `(s/t)(q)·t(q)`; `O(p)`: dual through `O(−p)⊗O(p) ≅ O`, whose auxiliary
+  `Classical.choice` coordinate is claimed to cancel by the existing Γ/tensor independence law — not re-proved here; tensor: product,
+  not re-proved as a lemma about `actualRRArithmeticTensorPointCoordinates`). The fields quantify over every `FoldLine` derivation of a base
+  carrier; classically consistent because every fold map is multiplication by `1`.
+OPEN: construction of `FaltingsGagaCanonicalBase` (classical citation, by design); (5) `FaltingsT1NNormIdentity`; (6) `hmap`.
