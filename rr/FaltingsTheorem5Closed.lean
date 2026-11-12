@@ -1,8 +1,55 @@
 import FaltingsHodgeTheorem4Closed
+import FaltingsTheorem4Families
 import FaltingsNoetherTheorem6Serre
 import FaltingsRRCorollaries
 import FaltingsRRHorizontalUnitPointReadback
 import FaltingsArakelovPrincipalArch
+
+
+/-! # Faltings 1984, Theorem 5(a), (b) (p. 410), closed up to named classical citations
+
+## What the two open inputs of the previous Theorem-5 theorems assert, and their status
+* `FaltingsTheorem5CanonicalSlot N X` (rr/FaltingsHodgeIndexInput.lean) has five fields about the
+  slot `ω̂ = N.omegaHat K X`: `vertical` (`(V, ω̂) = (V, ω_rel)` for vertical primes `V`), `degree`
+  (`deg ω̂_K = deg ω_rel,K`), `unitFrame` (A07 `FrrCanonicalUnitFrameDiscriminant` at every
+  horizontal prime: `Q_B(w)² = ‖σ_w(disc r)‖`; it does not mention `N`), `a3` (the A3 identity
+  `ActualRRTraceAdjunctionIdentity` for `(ω̂, eOmegaHat)`) and `defect_zero` (δ(S) = 0 for `ω̂` at
+  sections). No field is free: each is a statement about the actual `P, A, ω̂` of `N`. For an
+  arbitrary `N` it can fail (e.g. `ω̂ = 0`); at the canonical normalization it is TRUE and PROVED
+  here (`faltingsTheorem5CanonicalSlot_serre`), from genus `> 0` and GAGA in degree one
+  (`ArakelovGagaH1Unit`, the Theorem-3 citation) only:
+  - `vertical`, `degree`: `ω̂ = ω_rel + Σ_w c_w F_w` and `(V, F_w) = 0` for vertical `V`;
+  - `unitFrame` (all horizontal primes, unconditionally): `frrCanonicalUnitFrameDiscriminant_holds`
+    (`Q_B = ‖det τ_j(r_k)‖`, the components of `ℂ ⊗ L` are the `K`-embeddings of `L`, and
+    `σ(disc r) = det(τ_j(r_k))²`);
+  - `a3` (unconditionally, any `ω`): `actualRRTraceFrameCartierFactor_holds`;
+  - `defect_zero` (all horizontal primes): the log ratio of `(ω_rel, eOmega)` is the constant
+    `c_w` (M5ce at `μ_Ar`, GAGA), and that of `(K̂, eOmegaHat)` is `c_w − c_w = 0`
+    (`t5c_logRatio_shift`).
+* `FaltingsTheorem5SectionInputs g N` = for every minimal `X'` of genus `g`: the last assertion
+  of Theorem 4 and the slot. At the canonical normalization it is PROVED here
+  (`faltingsTheorem5SectionInputs_serre`) from `FaltingsGagaH1UnitAll` (GAGA on every surface) and
+  `FaltingsTheorem5ThetaInputsAll` (Theorem 4's citations `T`, H05, `FaltingsThetaFamilyWeilHeight`,
+  H07 on every surface), via `faltingsHodge_index_nonpos_families`. Both are quantified over all
+  surfaces only because the base change of 5(b) produces a new surface `X'`; the existence of the
+  sections after base change is the field `semistableSections` of the accepted citation
+  `FaltingsArithmeticBaseChange` (already there, nothing new is cited for it).
+* `hlowSys` of `faltingsTheorem5a_closed_balance` is DERIVED in `faltingsTheorem5a_final` from the
+  three Theorem-2 citations by `xSigma_nu_lower_all`, at `A = N.A K X = faltingsCanonicalA X`,
+  which is `μ_Ar` (`dif_pos`, genus `> 0`).
+
+## Final theorems (canonical normalization `faltingsCanonicalNormalizationSerre`, Rev 8.0)
+* **`faltingsTheorem5b_final`**: `(ω̂, D) ≥ (ω̂, ω̂)/(4g(g−1)) · deg D` for positive `D`.
+* **`faltingsTheorem5a_final`**: `(ω̂, ω̂) ≥ 0`.
+Conclusions are stated with the canonical objects `faltingsCanonicalP X`, `faltingsCanonicalA X`
+(= `μ_Ar`), `faltingsCanonicalOmegaHat X` (= `K̂`); no free variable occurs in them. Hypotheses:
+paper (`2 ≤ g`, genus, minimality, `D` positive) and the named citations `FaltingsGagaH1UnitAll`,
+`FaltingsArithmeticBaseChange`, `FaltingsTheorem5ThetaInputsAll` (H05, `FaltingsThetaFamilyWeilHeight`,
+H07), and for 5(a) at `X`: Γb, `FaltingsGagaSectionDictionary`, `FaltingsGagaRealGram`,
+`XSigmaJacobiRepresentationDiv`, `XSigmaAbelPrincipal`, `XSigmaPrincipalPairGenerated` (with base
+points `p₀`), plus the standing instance `ConnectedSpace X_w(ℂ)` (derivable from `p₀`:
+`faltingsTheorem5_connectedSpace`).
+-/
 
 noncomputable section
 set_option autoImplicit false
@@ -288,16 +335,17 @@ def FaltingsGagaH1UnitAll : Prop :=
   ∀ (K : Type) [Field K] [NumberField K] (X : FaltingsModuliSurface K) (w : InfinitePlace K),
     ArakelovGagaH1Unit X.C w.embedding X.smooth
 
-/-- **Theorem 4's inputs on every minimal surface of genus `g`** (the inputs of the last
-assertion of Theorem 4, `faltingsHodge_index_nonpos_closed`): a theta datum `T` with H05 (cite),
-H06 (`FaltingsHodgeThetaIsometry`, Faltings' Theorem 1 in family form — OPEN, not formalized) and
-H07 (Néron–Tate, cite). Quantified over all surfaces because the proof of 5(b) uses the last
-assertion of Theorem 4 on the base-changed surfaces `X'`. -/
+/-- **Theorem 4's citations on every minimal surface of genus `g`** (the inputs of the last
+assertion of Theorem 4 in its Rev 8.3 form `faltingsHodge_index_nonpos_families`): a theta datum
+`T` (the Picard variety `P` of degree `g − 1`) with H05 (`FaltingsHodgeH05`), the bounded
+Theorem-1-in-families citation `FaltingsThetaFamilyWeilHeight` and H07 (`FaltingsHodgeNeronTate`).
+Quantified over all surfaces because the proof of 5(b) uses the last assertion of Theorem 4 on the
+base-changed surfaces `X'` of `FaltingsArithmeticBaseChange.semistableSections`. -/
 def FaltingsTheorem5ThetaInputsAll (g : ℕ) (N : FaltingsModuliNormalization g) : Prop :=
   ∀ (K' : Type) [Field K'] [NumberField K'] (X' : FaltingsModuliSurface K'),
     FaltingsModuliHasGenus N X' g → FaltingsModuliMinimal N X' →
       ∃ T : FaltingsHodgeThetaData N X',
-        FaltingsHodgeH05 T ∧ FaltingsHodgeThetaIsometry T ∧ FaltingsHodgeNeronTate T
+        FaltingsHodgeH05 T ∧ FaltingsThetaFamilyWeilHeight T ∧ FaltingsHodgeNeronTate T
 
 section Genus
 
@@ -341,15 +389,15 @@ variable {g : ℕ}
 
 /-- **`FaltingsTheorem5SectionInputs` at the canonical normalization**, from GAGA (all surfaces)
 and Theorem 4's inputs (all surfaces): the last assertion of Theorem 4 by
-`faltingsHodge_index_nonpos_closed`, the slot by `faltingsTheorem5CanonicalSlot_serre` (genus of
+`faltingsHodge_index_nonpos_families`, the slot by `faltingsTheorem5CanonicalSlot_serre` (genus of
 `X'` from `FaltingsModuliHasGenus`). -/
 theorem faltingsTheorem5SectionInputs_serre (hg : 2 ≤ g) (hGaga : FaltingsGagaH1UnitAll)
     (hT4 : FaltingsTheorem5ThetaInputsAll g
       (faltingsCanonicalNormalizationSerre g detNorm lamΩ lamΩ2)) :
     FaltingsTheorem5SectionInputs g (faltingsCanonicalNormalizationSerre g detNorm lamΩ lamΩ2) := by
   intro K' _ _ X' hgen' hmin'
-  obtain ⟨T, h05, h06, h07⟩ := hT4 K' X' hgen' hmin'
-  exact ⟨faltingsHodge_index_nonpos_closed _ X' T h05 h06 h07,
+  obtain ⟨T, h05, hW, h07⟩ := hT4 K' X' hgen' hmin'
+  exact ⟨faltingsHodge_index_nonpos_families _ X' T h05 hW h07,
     faltingsTheorem5CanonicalSlot_serre X' detNorm lamΩ lamΩ2
       (faltingsTheorem5_analyticGenus_pos X' hg (faltingsModuli_genus_of_hasGenus X' _ hgen') hGaga)
       (hGaga K' X')⟩
@@ -370,8 +418,8 @@ Arakelov divisor `D`: `(ω̂, D) ≥ (ω̂, ω̂)/(4g(g − 1)) · deg D_K`.
 Hypotheses: the paper's (`hg`, `hgen`, `hmin`, `hD`) and the named citations
 * `hGaga : FaltingsGagaH1UnitAll` (GAGA in degree one, the Theorem-3 citation, on all surfaces);
 * `hBC : FaltingsArithmeticBaseChange g N` (base change incl. semi-stable reduction to sections);
-* `hT4 : FaltingsTheorem5ThetaInputsAll g N` (Theorem 4's inputs T, H05, H06, H07 on all surfaces;
-  H06 is open).
+* `hT4 : FaltingsTheorem5ThetaInputsAll g N` (Theorem 4's citations `T`, H05,
+  `FaltingsThetaFamilyWeilHeight`, H07 on all surfaces).
 `detNorm`, `lamΩ`, `lamΩ2` only complete the normalization record; the conclusion does not
 mention them. -/
 theorem faltingsTheorem5b_final (hg : 2 ≤ g) (hGaga : FaltingsGagaH1UnitAll)
@@ -399,7 +447,7 @@ set_option maxHeartbeats 4000000 in
 
 Hypotheses: the paper's (`hg`, `hgen`, `hmin`), the standing instance `ConnectedSpace X_w(ℂ)`
 (derivable from `p₀`: `faltingsTheorem5_connectedSpace`), and the named citations
-* those of 5(b): `hGaga`, `hBC`, `hT4` (H06 open);
+* those of 5(b): `hGaga`, `hBC`, `hT4`;
 * the Corollary to Theorem 3 at `X`: `Γb` (`FaltingsGagaCanonicalBase` at every place), `hdict`
   (`FaltingsGagaSectionDictionary`), `hreal` (`FaltingsGagaRealGram`, vacuous for totally complex `K`);
 * Theorem 2's three citations at `X` with base points `p₀`: `hrep`
@@ -470,9 +518,7 @@ theorem faltingsTheorem5a_final (hg : 2 ≤ g) (hGaga : FaltingsGagaH1UnitAll)
 nonempty by a base point). -/
 theorem faltingsTheorem5_connectedSpace (p₀ : ∀ w : InfinitePlace K, ComplexRationalPoint X.C₀ w.embedding)
     (w : InfinitePlace K) : ConnectedSpace (ComplexRationalPoint X.C₀ w.embedding) :=
-  haveI := X.connected w
-  haveI : Nonempty (ComplexRationalPoint X.C₀ w.embedding) := ⟨p₀ w⟩
-  inferInstance
+  { toPreconnectedSpace := X.connected w, toNonempty := ⟨p₀ w⟩ }
 
 end ArithCoh.Faltings.HodgeIndex
 
