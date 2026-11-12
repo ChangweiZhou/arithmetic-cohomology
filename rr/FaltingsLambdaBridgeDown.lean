@@ -25,7 +25,7 @@ open AlgebraicGeometry CategoryTheory CategoryTheory.Limits NumberField Topologi
 open ArithCoh.Curves ArithCoh.RelativeCanonical ArithCoh.SheafCoh ArithCoh.Geom
 open ArithCoh.DRR.Divisor ArithCoh.Archimedean ArithCoh.Archimedean.OrderedFamily
 open ArithCoh.Archimedean.ComplexPointInsertion
-open ArithCoh.Theta.LambdaLine ArithCoh.Theta.LambdaLine.FoldBridge
+open ArithCoh.FiniteHermitian ArithCoh.Theta.LambdaLine ArithCoh.Theta.LambdaLine.FoldBridge
 
 namespace ArithCoh.Theta.LambdaLine
 
@@ -59,8 +59,7 @@ local instance : EnoughInjectives (CategoryTheory.Sheaf
 
 variable (hSmooth : SmoothOfRelativeDimension 1 (genericFibreMap C))
 local instance : IsProper (complexFibreMap C σ) := complexFibreMap_isProper C σ
-local instance : SmoothOfRelativeDimension 1 (complexFibreMap C σ) :=
-  complexFibreMap_smoothOfRelativeDimensionOne C σ hSmooth
+variable [SmoothOfRelativeDimension 1 (complexFibreMap C σ)]
 local instance : TopologicalSpace (ComplexRationalPoint C σ) := complexRationalPointTopology C σ
 local instance (W : (complexFibre C σ).Opens) :
     Algebra ℂ (ComplexFibreOpenSectionRing C σ W) :=
@@ -85,6 +84,7 @@ abbrev OrderedGaga :=
       (pointH C σ (iteratedKernel (complexFibreMap C σ) N ps) 0)
       (pointH C σ (iteratedKernel (complexFibreMap C σ) N ps) 1)
 
+include hSmooth in
 /-- **Step (3) for the negative ordered horizontal insertion.** Through GAGA (with step data and
 fibre matching at every step), the fold's ordered downward norm on `λ(N(−Σ ss))` has scalar
 `ν (E − Σ ss)` whenever the input norm on `λ(N)` has scalar `ν E`, for every Theorem-1 system `ν`. -/
