@@ -1545,3 +1545,29 @@ OPEN (not done):
    transport: e0, e1 commute with H⁰/H¹ of the sheaf iso), and the fold's lines must be identified with `H^i(O(E))` for
    `E = actualRRDivisorAtPlace` partial sums. Plus the scalar `exp(−D.2 w · χ)`.
 3. `hmap` (FaltingsR08Corollary) and `FaltingsT1NNormIdentity` not attempted (also need ν(K) normalisation, frame Jacobian, H¹ = 0 as in fu36).
+
+### Status (follow-up 38, theta lane): **λ-metric bridge steps (1), (2), (4) done; (3) done for one horizontal prime; (5), (6) open**
+New files (all in `roots`, lb.sh OK, axioms `[propext, Classical.choice, Quot.sound]`, no sorry):
+- `rr/FaltingsLambdaBridgeStep.lean`. (1) **`complexPointCohomologyInsertion_eq_image`** (the defeq of fu37 OPEN-1: `unfold` the three
+  row defs, then `rfl`, 12 s), `complexPointGeometricInsertion_image`, **`pointUpNorm_image_isometry`**, **`pointDownNorm_image_isometry`**
+  ((ii) for `imageFiveTermInsertion`, fibre norm `κ ∘ pointQuotientDetFibreEquiv`), `PointGagaStep` (= `GagaStepData` for the four
+  actual arrows), **`pointUpNorm_isoAt_of_gaga`**, **`pointDownNorm_isoAt_of_gaga`** (actual fold point steps ⇒ `IsoAt`),
+  `pointUpNorm_scalar_eq_system`, `pointDownNorm_scalar_eq_system` (propagate "scalar = ν" across one step). (2) `GagaAt.scalar_transport`,
+  `GagaAt.scalar_determinantEquiv`, `GagaAt.scalar_const_mul`.
+- `rr/FaltingsLambdaBridgeDown.lean`. `listDownDiv`, `listDownDiv_eq`, `OrderedGaga` (GAGA family along the ordered kernel),
+  **`actualRROrderedDownNorm_scalar_eq_system`**, `OrderedGaga.scalar_eqMp(_packet)` (fold casts), **`actualRRListUpNorm_scalar_eq_system`**,
+  **`actualRROrderedUpNorm_scalar_eq_system`** (both ordered horizontal insertions, on the fold's own definitions).
+  Note: state the up theorems with `List (FamilySection (complexFibreMap C σ))`; with `ComplexRationalPoint` lists the two (defeq)
+  `List.length`s in `Fin` bounds make unification unfold Ext group structures (timeouts). 4M heartbeats on the two up theorems.
+- `rr/FaltingsLambdaBridgeAssembly.lean`. `GagaAt.scalar_of_chi` (transport along any intertwining `T`), (4)
+  **`actualRRGreenLambdaNorm_scalar`** (scalar of `actualRRGreenLambdaNorm … D w` = `exp(−D.2 w χ)` · scalar of the finite fold, `rfl`),
+  **`actualRRHorizontalNegativeNorm_scalar_eq_system`**, **`actualRRHorizontalPositiveNorm_scalar_eq_system`** (one horizontal prime,
+  both signs, with GAGA naturality `hT` for `horizontalNegativeTransport` / `horizontalPositiveTransport`).
+Hypotheses used beyond `GagaAt` (NOT the allowed GAGA citation alone; reported, not hidden): `PointGagaStep`/`GagaStepData` (item 3:
+naturality of GAGA+Serre for the point sequence, Ext-δ ↦ `· res`), `h4` (item 4: fold Green fibre core of the leading-coefficient-1 fibre
+element = `d.κ`), `hT` (GAGA naturality for the fold's sheaf maps; part of GAGA functoriality).
+OPEN: (3) outer recursion `actualRRFiniteSignedNormList` (power tails, associators/unit isos, vertical pulls, `actualFiniteSignedConsFrom`
+casts) — the closure lemmas above cover each operation, the induction over the private list recursion is not written; (4b) item 4 itself
+(needs the concrete GAGA map in the algebraic Green coordinates); (5) `FaltingsT1NNormIdentity` (needs, beyond the bridge, `ν` at the
+divisor of ω̂ via T1-ii from ν(0) = scalar of `faltingsLambdaNu0`, the identification of `vol` and of Mumford's `M.s` with analytic
+coordinates, and the genus-one Green/discriminant computation); (6) `hmap` (frame Jacobian of the λ-density, H¹ = 0) — not attempted.

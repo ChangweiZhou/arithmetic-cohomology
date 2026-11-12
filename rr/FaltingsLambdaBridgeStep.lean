@@ -29,16 +29,19 @@ rr/FaltingsLambdaFoldBridge.lean).
 * **`GagaAt.scalar_determinantEquiv`**: the same for the fold's `determinantEquiv φ s` along a sheaf
   isomorphism `s` (the vertical pullbacks, associators, unit isos and positive cancellations of the
   fold are all of this form), with naturality of GAGA w.r.t. `s` in both degrees.
-* `GagaAt.scalar_cast`: transport along an equality of sheaves (the fold's `Eq.mp` casts).
+* The fold's `Eq.mp` casts: `OrderedGaga.scalar_eqMp` (rr/FaltingsLambdaBridgeDown.lean); general
+  intertwining transports: `GagaAt.scalar_of_chi` (rr/FaltingsLambdaBridgeAssembly.lean).
 
 ## Step (4): the archimedean factor
-* `GagaAt.scalar_const_mul` and **`actualRRGreenLambdaNorm_scalar`**: the scalar of
-  `actualRRGreenLambdaNorm … D w` is `exp(−D.2 w · χ_geom(D)) ·` the scalar of the finite fold.
+* `GagaAt.scalar_const_mul` here; the concrete `actualRRGreenLambdaNorm_scalar` (the scalar of
+  `actualRRGreenLambdaNorm … D w` is `exp(−D.2 w · χ_geom(D)) ·` the scalar of the finite fold) is in
+  rr/FaltingsLambdaBridgeAssembly.lean.
 
 ## What is NOT proved here (exact)
-* Step (3), the induction of these closure lemmas through the private recursion
-  `actualRRFiniteSignedNormList` (see rr/FaltingsLambdaBridgeDown.lean for the negative ordered
-  horizontal insertion, which is done).
+* Step (3), the induction of these closure lemmas through the fold's recursion: the ordered
+  horizontal insertions (both signs) are in rr/FaltingsLambdaBridgeDown.lean, one negative
+  horizontal prime in rr/FaltingsLambdaBridgeAssembly.lean; the outer private recursion
+  `actualRRFiniteSignedNormList` is not done.
 * The step hypotheses `GagaStepData` (naturality of GAGA/Serre for the point sequence, (3b)) and the
   fibre matching (4) are hypotheses of the point-step lemmas: they are properties of the specific
   GAGA maps (not of their existence) and are not constructed in the tree.
