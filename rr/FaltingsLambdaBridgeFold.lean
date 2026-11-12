@@ -303,9 +303,15 @@ theorem horizontalPositive_gaga {νs : (ComplexRationalPoint C σ →₀ ℤ) �
       ((arithmeticOriginalTwistDownOrderedPointLambdaEquiv C σ (Eₚ) (sheafTensor (Qₚ) M)
         (sheafTensor_locallyRankOne _ M
           ((actualLines% actualRRPrimePositive_locallyRankOne) C hregular hdim p) hM)).symm x)) = _
-    rw [Γ.chi_iso ((PB).mapIso ((actualCancel% actualRRPositiveCancellation) C hregular hdim p M hM))
-      (FoldSheafMap.cancel p M hM) _ h1 hIn, ← Γ.chi_arith (Eₚ) _ _ _ h1 (hQM.downList pts),
-      LinearEquiv.apply_symm_apply]
+    refine (Γ.chi_iso ((PB).mapIso ((actualCancel% actualRRPositiveCancellation) C hregular hdim
+      p M hM)) (FoldSheafMap.cancel p M hM) _ h1 hIn _).trans ?_
+    have key := Γ.chi_arith (Eₚ) _ (sheafTensor_locallyRankOne _ M
+      ((actualLines% actualRRPrimePositive_locallyRankOne) C hregular hdim p) hM) _ h1
+      (hQM.downList pts) ((arithmeticOriginalTwistDownOrderedPointLambdaEquiv C σ (Eₚ)
+        (sheafTensor (Qₚ) M) (sheafTensor_locallyRankOne _ M
+          ((actualLines% actualRRPrimePositive_locallyRankOne) C hregular hdim p) hM)).symm x)
+    rw [LinearEquiv.apply_symm_apply] at key
+    exact key.symm
   exact actualRRHorizontalPositiveNorm_scalar_eq_system C σ hSmooth P A hConnected hregular hdim
     d p hp hνs M hM cB (E + Σₚ)
     (fun ps => Γ.gaga (iteratedKernel (complexFibreMap C σ) (complexLine C σ (sheafTensor (Qₚ) M)) ps)
@@ -320,131 +326,175 @@ local notation "Pow[" s "," n "]" => (actualLines% actualRRPrimePower) C hregula
 
 omit [SmoothOfRelativeDimension 1 (complexFibreMap C σ)] in
 /-- The fold lines of the negative power tail. -/
-theorem foldLine_powerNeg (d : (actualLines% actualRRPrime) C →₀ ℤ)
+theorem foldLine_powerNeg (a : (actualLines% actualRRPrime) C →₀ ℤ)
     (ps : List ((actualLines% actualRRPrime) C)) {E : ComplexRationalPoint C σ →₀ ℤ}
-    (hE : FoldLine C hregular hdim σ (complexLine C σ (Tail[d,ps])) E) :
-    ∀ n : ℕ, FoldLine C hregular hdim σ (complexLine C σ (sheafTensor (Pow[false,n]) (Tail[d,ps])))
+    (hE : FoldLine C hregular hdim σ (complexLine C σ (Tail[a,ps])) E) :
+    ∀ n : ℕ, FoldLine C hregular hdim σ (complexLine C σ (sheafTensor (Pow[false,n]) (Tail[a,ps])))
       (negPowDiv E pts n)
   | 0 => FoldLine.comap _ (FoldSheafMap.unitor _) hE
   | n + 1 => FoldLine.comap _ (FoldSheafMap.assoc _ _ _
       ((actualLines% actualRRPrimeNegative_locallyRankOne) C hregular hdim p)
       ((actualLines% actualRRPrimePower_locallyRankOne) C hregular hdim p false n)
-      ((actualLines% actualRRFiniteSheafList_locallyRankOne) C hregular hdim d ps))
+      ((actualLines% actualRRFiniteSheafList_locallyRankOne) C hregular hdim a ps))
       (foldLine_negativeStep p hp _ (sheafTensor_locallyRankOne _ _
         ((actualLines% actualRRPrimePower_locallyRankOne) C hregular hdim p false n)
-        ((actualLines% actualRRFiniteSheafList_locallyRankOne) C hregular hdim d ps))
-        (foldLine_powerNeg d ps hE n))
+        ((actualLines% actualRRFiniteSheafList_locallyRankOne) C hregular hdim a ps))
+        (foldLine_powerNeg a ps hE n))
 
 omit [SmoothOfRelativeDimension 1 (complexFibreMap C σ)] in
 /-- The fold lines of the positive power tail. -/
-theorem foldLine_powerPos (d : (actualLines% actualRRPrime) C →₀ ℤ)
+theorem foldLine_powerPos (a : (actualLines% actualRRPrime) C →₀ ℤ)
     (ps : List ((actualLines% actualRRPrime) C)) {E : ComplexRationalPoint C σ →₀ ℤ}
-    (hE : FoldLine C hregular hdim σ (complexLine C σ (Tail[d,ps])) E) :
-    ∀ n : ℕ, FoldLine C hregular hdim σ (complexLine C σ (sheafTensor (Pow[true,n]) (Tail[d,ps])))
+    (hE : FoldLine C hregular hdim σ (complexLine C σ (Tail[a,ps])) E) :
+    ∀ n : ℕ, FoldLine C hregular hdim σ (complexLine C σ (sheafTensor (Pow[true,n]) (Tail[a,ps])))
       (posPowDiv E pts n)
   | 0 => FoldLine.comap _ (FoldSheafMap.unitor _) hE
   | n + 1 => FoldLine.comap _ (FoldSheafMap.assoc _ _ _
       ((actualLines% actualRRPrimePositive_locallyRankOne) C hregular hdim p)
       ((actualLines% actualRRPrimePower_locallyRankOne) C hregular hdim p true n)
-      ((actualLines% actualRRFiniteSheafList_locallyRankOne) C hregular hdim d ps))
+      ((actualLines% actualRRFiniteSheafList_locallyRankOne) C hregular hdim a ps))
       (foldLine_positiveStep p hp _ (sheafTensor_locallyRankOne _ _
         ((actualLines% actualRRPrimePower_locallyRankOne) C hregular hdim p true n)
-        ((actualLines% actualRRFiniteSheafList_locallyRankOne) C hregular hdim d ps))
-        (foldLine_powerPos d ps hE n))
+        ((actualLines% actualRRFiniteSheafList_locallyRankOne) C hregular hdim a ps))
+        (foldLine_powerPos a ps hE n))
 
-variable (hSmooth P A hConnected) in
-/-- The fold's Green core on `P_p ⊗ (P_p^{⊗n} ⊗ T)` in the positive power tail (literally as in
-`actualRRHorizontalPowerTailNorm`). -/
-@[reducible] def powerPosCore (d : (actualLines% actualRRPrime) C →₀ ℤ)
-    (ps : List ((actualLines% actualRRPrime) C)) (n : ℕ) (q : ComplexRationalPoint C σ) :
-    InnerProductSpace.Core ℂ (GeometricComplexPointFibre
-      (complexLine C σ (sheafTensor (Qₚ) (sheafTensor (Pow[true,n]) (Tail[d,ps])))) q.val) :=
-  coreWeightedHermitian
-    (((moduleSpecΓFunctor (R := CommRingCat.of ℂ)).mapIso
-      ((Scheme.Modules.pullback q.val).mapIso ((PB).mapIso
-        (tensorAssocLineIso (Qₚ) (Pow[true,n]) (Tail[d,ps])
-          ((actualLines% actualRRPrimePositive_locallyRankOne) C hregular hdim p)
-          ((actualLines% actualRRPrimePower_locallyRankOne) C hregular hdim p true n)
-          ((actualLines% actualRRFiniteSheafList_locallyRankOne) C hregular hdim d ps)).symm))).toLinearEquiv)
-    (actualRRPrimePowerTailPointCore C hregular hdim σ hSmooth P A hConnected p true (n + 1) d ps q)
-    1 zero_lt_one
-
-set_option maxHeartbeats 400000 in
+set_option maxHeartbeats 800000 in
 include hSmooth P A hConnected in
-/-- **The negative power tail, under GAGA.** -/
+/-- **The negative power tail, under GAGA**, for any family `T` satisfying the fold's recursion
+equations (`hT0`: unitor pull-back of `η`; `hTs`: associator pull-back of the negative horizontal
+step with the fold's Green core `actualRRPrimePowerTailPointCore`). -/
 theorem powerNeg_scalar {νs : (ComplexRationalPoint C σ →₀ ℤ) → ℝ} (hνs : d.IsSystem νs)
-    (d : (actualLines% actualRRPrime) C →₀ ℤ) (ps : List ((actualLines% actualRRPrime) C))
+    (a : (actualLines% actualRRPrime) C →₀ ℤ) (ps : List ((actualLines% actualRRPrime) C))
     {E : ComplexRationalPoint C σ →₀ ℤ}
-    (hE : FoldLine C hregular hdim σ (complexLine C σ (Tail[d,ps])) E)
+    (hE : FoldLine C hregular hdim σ (complexLine C σ (Tail[a,ps])) E)
     (hmatch : ∀ (n : ℕ) (h : FoldLine C hregular hdim σ
-        (complexLine C σ (sheafTensor (Pow[false,n]) (Tail[d,ps]))) (negPowDiv E pts n)),
+        (complexLine C σ (sheafTensor (Pow[false,n]) (Tail[a,ps]))) (negPowDiv E pts n)),
       FoldFibreMatchingAt C σ hSmooth P A hConnected hregular hdim Γ
-        (complexLine C σ (sheafTensor (Pow[false,n]) (Tail[d,ps])))
+        (complexLine C σ (sheafTensor (Pow[false,n]) (Tail[a,ps])))
         (pullback_locallyRankOne (complexFibreι C σ) _ (sheafTensor_locallyRankOne _ _
           ((actualLines% actualRRPrimePower_locallyRankOne) C hregular hdim p false n)
-          ((actualLines% actualRRFiniteSheafList_locallyRankOne) C hregular hdim d ps)))
-        (actualRRPrimePowerTailPointCore C hregular hdim σ hSmooth P A hConnected p false n d ps)
+          ((actualLines% actualRRFiniteSheafList_locallyRankOne) C hregular hdim a ps)))
+        (actualRRPrimePowerTailPointCore C hregular hdim σ hSmooth P A hConnected p false n a ps)
         (negPowDiv E pts n) h)
-    (η : FiniteSignedNormCore.actualRRNormPacket C σ (complexLine C σ (Tail[d,ps])))
-    (hη : (Γ.gaga _ E hE).scalar η.val = νs E) :
-    ∀ n : ℕ, (Γ.gaga (complexLine C σ (sheafTensor (Pow[false,n]) (Tail[d,ps])))
-      (negPowDiv E pts n) (foldLine_powerNeg p hp d ps hE n)).scalar
-        (FiniteSignedHorizontalNorm.actualRRHorizontalPowerTailNorm C σ hSmooth P A hConnected
-          hregular hdim p hp false d ps η n).val = νs (negPowDiv E pts n)
-  | 0 => (Γ.scalar_iso ((PB).mapIso (sheafTensorLeftUnitIso (Tail[d,ps])))
-      (FoldSheafMap.unitor _) E (foldLine_powerNeg p hp d ps hE 0) hE η.val).trans hη
-  | n + 1 => by
+    (η : FiniteSignedNormCore.actualRRNormPacket C σ (complexLine C σ (Tail[a,ps])))
+    (hη : (Γ.gaga _ E hE).scalar η.val = νs E)
+    (T : ∀ n : ℕ, FiniteSignedNormCore.actualRRNormPacket C σ
+      (complexLine C σ (sheafTensor (Pow[false,n]) (Tail[a,ps]))))
+    (hT0 : (T 0).val = fun x => η.val (ActualSwapCohomology.determinantEquiv (φ)
+      ((PB).mapIso (X := sheafTensor (Pow[false,0]) (Tail[a,ps]))
+        (sheafTensorLeftUnitIso (Tail[a,ps]))) x))
+    (hTs : ∀ n : ℕ, (T (n + 1)).val = fun x =>
+      (FiniteSignedHorizontalNorm.actualRRHorizontalNegativeNorm C σ hSmooth P A hConnected
+        hregular hdim p hp (sheafTensor (Pow[false,n]) (Tail[a,ps]))
+        (sheafTensor_locallyRankOne _ _
+          ((actualLines% actualRRPrimePower_locallyRankOne) C hregular hdim p false n)
+          ((actualLines% actualRRFiniteSheafList_locallyRankOne) C hregular hdim a ps))
+        (actualRRPrimePowerTailPointCore C hregular hdim σ hSmooth P A hConnected p false n a ps)
+        (T n)).val
+      (ActualSwapCohomology.determinantEquiv (φ)
+        ((PB).mapIso (X := sheafTensor (Pow[false,n+1]) (Tail[a,ps]))
+          (tensorAssocLineIso (Iₚ) (Pow[false,n]) (Tail[a,ps])
+            ((actualLines% actualRRPrimeNegative_locallyRankOne) C hregular hdim p)
+            ((actualLines% actualRRPrimePower_locallyRankOne) C hregular hdim p false n)
+            ((actualLines% actualRRFiniteSheafList_locallyRankOne) C hregular hdim a ps))) x)) :
+    ∀ n : ℕ, (Γ.gaga (complexLine C σ (sheafTensor (Pow[false,n]) (Tail[a,ps])))
+      (negPowDiv E pts n) (foldLine_powerNeg p hp a ps hE n)).scalar (T n).val =
+        νs (negPowDiv E pts n)
+  := by
+  intro n
+  induction n with
+  | zero =>
+    rw [hT0]
+    exact (Γ.scalar_iso _ (FoldSheafMap.unitor _) E _ hE η.val).trans hη
+  | succ n ih =>
     have hR := (actualLines% actualRRPrimePower_locallyRankOne) C hregular hdim p false n
-    have hTail := (actualLines% actualRRFiniteSheafList_locallyRankOne) C hregular hdim d ps
+    have hTail := (actualLines% actualRRFiniteSheafList_locallyRankOne) C hregular hdim a ps
     have hM := sheafTensor_locallyRankOne _ _ hR hTail
-    have ih := powerNeg_scalar hνs d ps hE hmatch η hη n
-    have hOut := foldLine_negativeStep p hp _ hM (foldLine_powerNeg p hp d ps hE n)
+    have hOut := foldLine_negativeStep p hp _ hM (foldLine_powerNeg p hp a ps hE n)
     have hstep := horizontalNegative_gaga Γ p hp hνs _ hM
-      (actualRRPrimePowerTailPointCore C hregular hdim σ hSmooth P A hConnected p false n d ps)
-      _ (foldLine_powerNeg p hp d ps hE n) (hmatch n _) hOut _ ih
-    exact (Γ.scalar_iso ((PB).mapIso (tensorAssocLineIso (Iₚ) (Pow[false,n]) (Tail[d,ps])
-      ((actualLines% actualRRPrimeNegative_locallyRankOne) C hregular hdim p) hR hTail))
-      (FoldSheafMap.assoc _ _ _ _ _ _) _ (foldLine_powerNeg p hp d ps hE (n + 1)) hOut _).trans hstep
+      (actualRRPrimePowerTailPointCore C hregular hdim σ hSmooth P A hConnected p false n a ps)
+      _ (foldLine_powerNeg p hp a ps hE n) (hmatch n _) hOut (T n) ih
+    have hiso := Γ.scalar_iso ((PB).mapIso (X := sheafTensor (Pow[false,n+1]) (Tail[a,ps]))
+      (tensorAssocLineIso (Iₚ) (Pow[false,n]) (Tail[a,ps])
+        ((actualLines% actualRRPrimeNegative_locallyRankOne) C hregular hdim p) hR hTail))
+      (FoldSheafMap.assoc (Iₚ) (Pow[false,n]) (Tail[a,ps])
+        ((actualLines% actualRRPrimeNegative_locallyRankOne) C hregular hdim p) hR hTail)
+      (listDownDiv (negPowDiv E pts n) pts) (foldLine_powerNeg p hp a ps hE (n + 1)) hOut
+      (FiniteSignedHorizontalNorm.actualRRHorizontalNegativeNorm C σ hSmooth P A hConnected
+        hregular hdim p hp (sheafTensor (Pow[false,n]) (Tail[a,ps])) hM
+        (actualRRPrimePowerTailPointCore C hregular hdim σ hSmooth P A hConnected p false n a ps)
+        (T n)).val
+    rw [hTs n]
+    exact hiso.trans hstep
 
-set_option maxHeartbeats 1600000 in
+set_option maxHeartbeats 800000 in
 include hSmooth P A hConnected in
-/-- **The positive power tail, under GAGA.** -/
+/-- **The positive power tail, under GAGA**, for any family `T` satisfying the fold's recursion
+equations, with the fold's Green cores `cB n` on `P_p ⊗ (P_p^{⊗n} ⊗ T)`. -/
 theorem powerPos_scalar {νs : (ComplexRationalPoint C σ →₀ ℤ) → ℝ} (hνs : d.IsSystem νs)
-    (d : (actualLines% actualRRPrime) C →₀ ℤ) (ps : List ((actualLines% actualRRPrime) C))
+    (a : (actualLines% actualRRPrime) C →₀ ℤ) (ps : List ((actualLines% actualRRPrime) C))
     {E : ComplexRationalPoint C σ →₀ ℤ}
-    (hE : FoldLine C hregular hdim σ (complexLine C σ (Tail[d,ps])) E)
+    (hE : FoldLine C hregular hdim σ (complexLine C σ (Tail[a,ps])) E)
+    (cB : ∀ (n : ℕ) (q : ComplexRationalPoint C σ), InnerProductSpace.Core ℂ
+      (GeometricComplexPointFibre
+        (complexLine C σ (sheafTensor (Qₚ) (sheafTensor (Pow[true,n]) (Tail[a,ps])))) q.val))
     (hmatch : ∀ (n : ℕ) (h : FoldLine C hregular hdim σ
-        (complexLine C σ (sheafTensor (Qₚ) (sheafTensor (Pow[true,n]) (Tail[d,ps]))))
+        (complexLine C σ (sheafTensor (Qₚ) (sheafTensor (Pow[true,n]) (Tail[a,ps]))))
         (posPowDiv E pts n + Σₚ)),
       FoldFibreMatchingAt C σ hSmooth P A hConnected hregular hdim Γ
-        (complexLine C σ (sheafTensor (Qₚ) (sheafTensor (Pow[true,n]) (Tail[d,ps]))))
+        (complexLine C σ (sheafTensor (Qₚ) (sheafTensor (Pow[true,n]) (Tail[a,ps]))))
         (pullback_locallyRankOne (complexFibreι C σ) _ (sheafTensor_locallyRankOne _ _
           ((actualLines% actualRRPrimePositive_locallyRankOne) C hregular hdim p)
           (sheafTensor_locallyRankOne _ _
             ((actualLines% actualRRPrimePower_locallyRankOne) C hregular hdim p true n)
-            ((actualLines% actualRRFiniteSheafList_locallyRankOne) C hregular hdim d ps))))
-        (powerPosCore hSmooth P A hConnected p d ps n)
-        (posPowDiv E pts n + Σₚ) h)
-    (η : FiniteSignedNormCore.actualRRNormPacket C σ (complexLine C σ (Tail[d,ps])))
-    (hη : (Γ.gaga _ E hE).scalar η.val = νs E) :
-    ∀ n : ℕ, (Γ.gaga (complexLine C σ (sheafTensor (Pow[true,n]) (Tail[d,ps])))
-      (posPowDiv E pts n) (foldLine_powerPos p hp d ps hE n)).scalar
-        (FiniteSignedHorizontalNorm.actualRRHorizontalPowerTailNorm C σ hSmooth P A hConnected
-          hregular hdim p hp true d ps η n).val = νs (posPowDiv E pts n)
-  | 0 => (Γ.scalar_iso ((PB).mapIso (sheafTensorLeftUnitIso (Tail[d,ps])))
-      (FoldSheafMap.unitor _) E (foldLine_powerPos p hp d ps hE 0) hE η.val).trans hη
-  | n + 1 => by
+            ((actualLines% actualRRFiniteSheafList_locallyRankOne) C hregular hdim a ps))))
+        (cB n) (posPowDiv E pts n + Σₚ) h)
+    (η : FiniteSignedNormCore.actualRRNormPacket C σ (complexLine C σ (Tail[a,ps])))
+    (hη : (Γ.gaga _ E hE).scalar η.val = νs E)
+    (T : ∀ n : ℕ, FiniteSignedNormCore.actualRRNormPacket C σ
+      (complexLine C σ (sheafTensor (Pow[true,n]) (Tail[a,ps]))))
+    (hT0 : (T 0).val = fun x => η.val (ActualSwapCohomology.determinantEquiv (φ)
+      ((PB).mapIso (X := sheafTensor (Pow[true,0]) (Tail[a,ps]))
+        (sheafTensorLeftUnitIso (Tail[a,ps]))) x))
+    (hTs : ∀ n : ℕ, (T (n + 1)).val = fun x =>
+      (FiniteSignedHorizontalNorm.actualRRHorizontalPositiveNorm C σ hSmooth P A hConnected
+        hregular hdim p hp (sheafTensor (Pow[true,n]) (Tail[a,ps]))
+        (sheafTensor_locallyRankOne _ _
+          ((actualLines% actualRRPrimePower_locallyRankOne) C hregular hdim p true n)
+          ((actualLines% actualRRFiniteSheafList_locallyRankOne) C hregular hdim a ps))
+        (cB n) (T n)).val
+      (ActualSwapCohomology.determinantEquiv (φ)
+        ((PB).mapIso (X := sheafTensor (Pow[true,n+1]) (Tail[a,ps]))
+          (tensorAssocLineIso (Qₚ) (Pow[true,n]) (Tail[a,ps])
+            ((actualLines% actualRRPrimePositive_locallyRankOne) C hregular hdim p)
+            ((actualLines% actualRRPrimePower_locallyRankOne) C hregular hdim p true n)
+            ((actualLines% actualRRFiniteSheafList_locallyRankOne) C hregular hdim a ps))) x)) :
+    ∀ n : ℕ, (Γ.gaga (complexLine C σ (sheafTensor (Pow[true,n]) (Tail[a,ps])))
+      (posPowDiv E pts n) (foldLine_powerPos p hp a ps hE n)).scalar (T n).val =
+        νs (posPowDiv E pts n)
+  := by
+  intro n
+  induction n with
+  | zero =>
+    rw [hT0]
+    exact (Γ.scalar_iso _ (FoldSheafMap.unitor _) E _ hE η.val).trans hη
+  | succ n ih =>
     have hR := (actualLines% actualRRPrimePower_locallyRankOne) C hregular hdim p true n
-    have hTail := (actualLines% actualRRFiniteSheafList_locallyRankOne) C hregular hdim d ps
+    have hTail := (actualLines% actualRRFiniteSheafList_locallyRankOne) C hregular hdim a ps
     have hM := sheafTensor_locallyRankOne _ _ hR hTail
-    have ih := powerPos_scalar hνs d ps hE hmatch η hη n
-    have hQM := foldLine_positiveStep p hp _ hM (foldLine_powerPos p hp d ps hE n)
-    have hstep := horizontalPositive_gaga Γ p hp hνs _ hM
-      (powerPosCore hSmooth P A hConnected p d ps n)
-      _ (foldLine_powerPos p hp d ps hE n) hQM (hmatch n _) _ ih
-    exact (Γ.scalar_iso ((PB).mapIso (tensorAssocLineIso (Qₚ) (Pow[true,n]) (Tail[d,ps])
-      ((actualLines% actualRRPrimePositive_locallyRankOne) C hregular hdim p) hR hTail))
-      (FoldSheafMap.assoc _ _ _ _ _ _) _ (foldLine_powerPos p hp d ps hE (n + 1)) hQM _).trans hstep
+    have hQM := foldLine_positiveStep p hp _ hM (foldLine_powerPos p hp a ps hE n)
+    have hstep := horizontalPositive_gaga Γ p hp hνs _ hM (cB n)
+      _ (foldLine_powerPos p hp a ps hE n) hQM (hmatch n _) (T n) ih
+    have hiso := Γ.scalar_iso ((PB).mapIso (X := sheafTensor (Pow[true,n+1]) (Tail[a,ps]))
+      (tensorAssocLineIso (Qₚ) (Pow[true,n]) (Tail[a,ps])
+        ((actualLines% actualRRPrimePositive_locallyRankOne) C hregular hdim p) hR hTail))
+      (FoldSheafMap.assoc (Qₚ) (Pow[true,n]) (Tail[a,ps])
+        ((actualLines% actualRRPrimePositive_locallyRankOne) C hregular hdim p) hR hTail)
+      (posPowDiv E pts n + Σₚ) (foldLine_powerPos p hp a ps hE (n + 1)) hQM
+      (FiniteSignedHorizontalNorm.actualRRHorizontalPositiveNorm C σ hSmooth P A hConnected
+        hregular hdim p hp (sheafTensor (Pow[true,n]) (Tail[a,ps])) hM (cB n) (T n)).val
+    rw [hTs n]
+    exact hiso.trans hstep
 
 end Horizontal
 
