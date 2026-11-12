@@ -93,9 +93,10 @@ theorem xSigmaFibreWeight_subPt_ne (G : ComplexRationalPoint C σ → ComplexRat
       = ∏ y ∈ T.erase q, (G y q ^ (E y) / G y q ^ ((Finsupp.single p (1 : ℤ)) y)) := by
         refine Finset.prod_congr rfl fun y hy => ?_
         rw [← zpow_sub₀ (hne y hy)]
-        rfl
+        simp only [subPt, Finsupp.coe_sub, Pi.sub_apply]
     _ = (∏ y ∈ T.erase q, G y q ^ (E y)) /
-          ∏ y ∈ T.erase q, G y q ^ ((Finsupp.single p (1 : ℤ)) y) := Finset.prod_div_distrib
+          ∏ y ∈ T.erase q, G y q ^ ((Finsupp.single p (1 : ℤ)) y) := by
+        rw [Finset.prod_div_distrib]
     _ = (∏ y ∈ T.erase q, G y q ^ (E y)) / G p q := by
         congr 1
         rw [Finset.prod_eq_single_of_mem p hpT (fun y _ hyp => by
@@ -122,6 +123,12 @@ attribute [local instance]
 local instance : IsProper (complexFibreMap C σ) := complexFibreMap_isProper C σ
 variable [SmoothOfRelativeDimension 1 (complexFibreMap C σ)]
 local instance : TopologicalSpace (ComplexRationalPoint C σ) := complexRationalPointTopology C σ
+variable (hSmooth : SmoothOfRelativeDimension 1 (genericFibreMap C))
+  (P : ComplexFibreFiniteFramePartition C σ hSmooth
+    (SheafOfModules.unit C.X.ringCatSheaf))
+  (A : ComplexFibreSmoothAreaDensity C σ hSmooth
+    (SheafOfModules.unit C.X.ringCatSheaf))
+  (hConnected : PreconnectedSpace (ComplexRationalPoint C σ))
 variable [IsIntegral C.X]
   (hregular : ∀ y : C.X,
     ((IsLocalRing.maximalIdeal (C.X.presheaf.stalk y)).spanFinrank : WithBot ℕ∞) =
@@ -176,13 +183,6 @@ structure FaltingsGagaCanonical (d : InsertionData (ComplexRationalPoint C σ) A
         (foldFibreOne toGaga (twistDown p.val N) (subPt E p) hN' (FoldLine.down p h) q) =
       foldFibreOne toGaga N E hN h q
 
-variable (hSmooth : SmoothOfRelativeDimension 1 (genericFibreMap C))
-  (P : ComplexFibreFiniteFramePartition C σ hSmooth
-    (SheafOfModules.unit C.X.ringCatSheaf))
-  (A : ComplexFibreSmoothAreaDensity C σ hSmooth
-    (SheafOfModules.unit C.X.ringCatSheaf))
-  (hConnected : PreconnectedSpace (ComplexRationalPoint C σ))
-
 local notation "GA" => complexFibreMultiplicativeGreen C σ hSmooth P A hConnected
 local notation "Tail[" a "," ps "]" => (actualLines% actualRRFiniteSheafList) C hregular hdim a ps
 local notation "Pow[" p "," s "," n "]" => (actualLines% actualRRPrimePower) C hregular hdim p s n
@@ -226,7 +226,6 @@ theorem foldFibreMatchingAt_of_canonical (Γc : FaltingsGagaCanonical C σ hregu
     rw [ih hq']
     exact (hκ (listDownDiv E ps) p q hqp).symm
 
-variable (C σ hSmooth P A hConnected hregular hdim) in
 /-- **The base case `ps = []` of the fibre matching** (`h4` at the fold lines themselves, no
 suffix): the fold's Green point cores of the power tails, on the fibre element of GAGA coordinate
 `1`, are the analytic weights `d.κ E q`, for every `q` (including the support of `E`). Together with
@@ -273,7 +272,7 @@ theorem FaltingsGagaCanonical.foldFibreMatching (Γc : FaltingsGagaCanonical C �
       (hbase.2 p hp a ps n E h)⟩
 
 /-- The twist law holds for the Theorem-1 data of `X_σ` with the fold's Green function. -/
-theorem xSigmaInsertionData_κ_subPt
+theorem xSigmaInsertionData_κ_subPt [ConnectedSpace (ComplexRationalPoint C σ)]
     (hG : ∀ p q : ComplexRationalPoint C σ, q ≠ p → 0 < GA p q)
     (hR : ∀ p, 0 < xSigmaResNorm (hSmooth := hSmooth) (GA) p)
     (E : ComplexRationalPoint C σ →₀ ℤ) (p q : ComplexRationalPoint C σ) (hqp : q ≠ p) :
@@ -313,6 +312,7 @@ variable
   (hν0Hom : ∀ w (c : ℂ) x, ν0 w (c • x) = ‖c‖ * ν0 w x)
   (hν0Pos : ∀ w x, x ≠ 0 → 0 < ν0 w x)
   (w : InfinitePlace K)
+  [∀ w : InfinitePlace K, ConnectedSpace (ComplexRationalPoint C w.embedding)]
 
 local notation "GA" => complexFibreMultiplicativeGreen C w.embedding hSmooth (P w) (A w) (hConnected w)
 /-- The Theorem-1 data of `X_w` for the fold's Green function `G_A` (no `ConnectedSpace` needed). -/
