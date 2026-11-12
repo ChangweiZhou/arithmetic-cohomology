@@ -460,3 +460,9 @@ theorem frc_hmap {Y : InfinitePlace K → Type*} [∀ w, MeasurableSpace (Y w)]
 end Frame
 
 end ArithCoh.Faltings.R08
+
+#print axioms ArithCoh.Faltings.R08.frc_exists_orthonormalizer
+#print axioms ArithCoh.Faltings.R08.frc_euclideanComplex_ofLp_measurePreserving
+#print axioms ArithCoh.Faltings.R08.frcTranspose_measurePreserving
+#print axioms ArithCoh.Faltings.R08.frc_map_frame
+#print axioms ArithCoh.Faltings.R08.frc_hmap

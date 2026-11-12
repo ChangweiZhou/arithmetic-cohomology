@@ -1697,3 +1697,34 @@ OPEN: construction of `FaltingsGagaCanonicalBase` (classical citation, by design
 OPEN: `hHodge` for `ν0 = faltingsLambdaNu0` (needs `Γb`'s `e1` at `O` vs the Dolbeault/L² Serre pairing, constants included);
 `hprin` from `eOmegaHat` (GAGA H⁰ + exact orders); the meaning of `analytic` uses GAGA naturality for multiplication by `f`
 (not a field of `Γb`).
+
+### Status (follow-up 43, theta lane): **`hHodge` PROVED for the corrected normalisation; `faltingsLambdaNu0` is off by `π` (definitional bug); `hprin` still open**
+`rr/FaltingsTheorem7bFinal.lean` (roots entry after `FaltingsTheorem7bClosed`, lb.sh OK, no warnings, no sorry, axioms of every
+declaration `[propext, Classical.choice, Quot.sound]`).
+- **Constant computed.** `e1` of `Γb` at `O` is pinned by `delta` to the RESIDUE pairing (`anDelta = c ↦ c·res`, `res = germCoeff`).
+  Classically (Stokes, `∫_X ω ∧ ∂̄(χ c/z) = 2πi c Res_p(ω/z)`): `e1(α)(ω) = (1/2πi)∫ ω ∧ α_Dol = ε (2πi)⁻¹ ∫ α_Dol ∧ ω`, `ε = ±1`
+  (sign of the algebraic δ). The tree's `complexFibreIntegratedAnalyticSerrePairing u t = 2i⟪eC⁻¹t, u⟫` IS `∫ α_Dol ∧ t`
+  (`dz̄∧dz = 2i dx∧dy`); for `t = (unit correction)⁻¹ ω`, canonical unit metric, `‖eC⁻¹ t‖_{H¹} = ‖ω‖_{L²}`
+  (`faltingsT7b_complementary_norm`, PROVED). Hence for an L²-unit `c ∈ H¹(O)`: `|e1(c)(dz)| = (1/2π)·2·‖dz‖ = ‖dz‖/π`.
+- **`faltingsT7b_lambdaNu0_refScalar_mul_dzCoord`**: `faltingsT7bRefScalar(faltingsLambdaNu0) · faltingsT7bDzCoordNorm dz = ‖dz‖/π`;
+  **`faltingsT7b_not_hodgeDz_lambdaNu0`**: `¬ FaltingsT7bHodgeDz` for `ν0 = faltingsLambdaNu0` (`P`, `A_w`, canonical unit metric).
+  DEFINITIONAL BUG: `faltingsLambdaNu0` puts the Dolbeault-L² metric on `H¹(O)` (`‖[η̄]‖ = ‖η‖`); Faltings' metric is the residue-Serre
+  dual of `(i/2)∫ω∧ω̄` (`‖[η̄]‖ = ‖η‖/π`), so `ν0_Faltings = π · faltingsLambdaNu0`. (With `faltingsLambdaNu0` Theorem 7(b) would read
+  `δ_w = −ε_w log(2¹²‖Δ‖)`.) **Fix** (new name, nothing edited): `faltingsLambdaNu0Serre := π · faltingsLambdaNu0`
+  (`_smul`, `_pos`); equivalently use on `H¹(O)` a basis orthonormal for `(1/π)`·Dolbeault-L².
+- **Refined citation** `FaltingsGagaSerreBase C σ hSmooth P A hConnected hregular hdim hGI` extends `FaltingsGagaCanonicalBase` by
+  `e0_one` (GAGA H⁰ sends the unit section to the constant `1`) and `serre` (`∃ ε = ±1, e1 α ω = ε (2πi)⁻¹ ·
+  complexFibreIntegratedAnalyticSerrePairing (faltingsLambdaH1Map α) ((complexFibreComplementaryUnitCorrectionEquiv).symm ω)`).
+  Generic lemmas: `faltingsT7b_detLineCoordinate_transport_symm` (coordinates through `cohomologyExteriorTransport`),
+  `faltingsT7b_norm_inner_of_finrank_one`, `faltingsT7b_basis_det_unique`, `faltingsT7b_dual_basis_unique`;
+  `FaltingsGagaSerreBase.h1Map_injective` (GAGA injectivity derived from `serre`).
+- **`faltingsT7b_hodgeDz_serre`**: `FaltingsT7bHodgeDz` for `ν0 = faltingsLambdaNu0Serre` (PROVED from `Γs`, genus one).
+- **`faltingsElliptic_theorem7b_final`** (+ `_abel`): Theorem 7(b) with `ν0 := faltingsLambdaNu0Serre`, hypotheses `Γs`
+  (`FaltingsGagaSerreBase`, citation), `M` (`FaltingsEllipticMumfordAnalyticInput`, citation), `hT1` (`XSigmaT1iiGeneral`, citation;
+  or `XSigmaAbelPrincipal` + `XSigmaPrincipalPairGenerated`), and `hprin : FaltingsT7bCanonicalPrincipal` (named; see OPEN).
+OPEN — (b) `hprin` (`E_w = ω̂ ⊗_w ℂ` principal) is NOT derivable in the present tree: the GAGA field `e0` is only a linear iso
+`H⁰(O(ω̂)_w) ≃ L(E_w)` (no orders); missing (i) GAGA for `ω_{X_w}` (or algebraic `h⁰(ω_{X_w}) = h¹(ω_{X_w}) = 1`, i.e.
+`dim L(E_w) = dim Ω(E_w) ≥ 1`, whence `deg E_w = 0` by analytic RR) — nothing about `pointH (complexLine (omegaAdj C))` ranks or
+`deg(ω̂ ⊗_w ℂ) = 2g−2` exists; (ii) a constructor of `XSigmaUnit (−E)` (hence of `XSigmaUnit E` via `f⁻¹`) from `0 ≠ f ∈ L(E)` with `deg E = 0` (exact orders need the degree
+of a principal divisor, which the tree has only for units, `xSigmaUnit_degree_eq_zero`, plus finiteness of zeros and the inverse
+`f⁻¹ ∈ L(−E)` chart data). Either (i)+(ii), or a GAGA field with exact orders for the fold line `O(ω̂)` + GAGA for `ω`, would close it.

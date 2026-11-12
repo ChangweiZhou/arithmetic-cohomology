@@ -2,6 +2,55 @@ import FaltingsRRCorollaryFrame
 import FaltingsLambdaBridgeBase
 import FaltingsTheorem2ONB
 import FaltingsArakelovPrincipalGreen
+import FaltingsCanonicalCartierRiemannRoch
+import FaltingsLambdaT1iiFinal
+import FaltingsArakelovAdmissibleOmegaFinal
+import FaltingsArithmeticBaseChange
+
+/-! # The Corollary to Theorem 3 (Faltings 1984, p. 407), closed for every number field
+
+The R08 chain `faltingsRRCorollary_of_R08_xSigmaReal_map` (rr/FaltingsR08RealLevel.lean) reduces the
+Corollary to the level inputs `FaltingsR08XSigmaRealMapLevel` (analytic divisor, orthonormal basis,
+`frame`, the corrected frame-Jacobian identity `hmap` with `κ`, `section_divisor`) and the Theorem-2
+lower bound `hlow`. Here every level input is CONSTRUCTED from the GAGA citation and proved.
+
+## The frame (built from GAGA)
+For `L = O(nD)` with `h¹(X_K, L) = 0` and a place `w`:
+* `frcGaga Γb D' w` — the GAGA comparison `H⁰(X_w, L_w) ≃ L(E_w)`, `E_w = D' ⊗_w ℂ`
+  (`Γb : FrcGagaCitation`, i.e. `FaltingsGagaCanonicalBase` at every place);
+* `frcGagaBasis` — the GAGA image of the `K`-basis of `H⁰(X_K, L)` used by the Haar density;
+* `frcONB` — an `L²(μ_w)`-orthonormal basis of `L(E_w)` whose transition matrix to `frcGagaBasis`
+  is REAL when the Gram matrix of `frcGagaBasis` is real (`frc_exists_orthonormal_basis`, LDL);
+* `frcP` — the frame matrix `exp(−D'_w) · (frcONB).toMatrix (frcGagaBasis)`;
+* the frame `frcFrame frcP : H⁰ ⊗ ℝ = (K ⊗ ℝ)^rk → Π_{w real} ℝ^rk × Π_{w complex} ℂ^rk`
+  (rr/FaltingsRRCorollaryFrame.lean), real parts at real places.
+
+## Proved
+* **`frc_greenNorm_volumeElement`**, **`frc_density_factor`**: the Haar density factor at `w` is
+  `‖det P_w‖ · √scale_w` (λ-metric bridge `actualRRGreenLambdaNorm_gaga_scalar_base` + GAGA
+  transport of the volume element, `frc_gaga_norm_detLineVector`).
+* **`frc_hmap_actual`**: the corrected `hmap` for the actual frame, `κ = 2^{r₂}` (the trace
+  normalisation `2^{r₂ rk}` of the reference Haar measure), via `frc_hmap`.
+* **`frc_section_divisor`**: `section_divisor` for the actual frame (R06 through GAGA, Green
+  normalisation `∫ log G(y, ·) dμ = 0`).
+* `frcLevel` (all level fields), `frcNu0` (a `ν0`), `frcNu` (Theorem-1 systems normalised by `ν0`).
+* **`faltingsRRCorollary_closed_of_lowerBound`** (any `A`), **`faltingsRRCorollary_closed`**
+  (`A = μ_Ar`: `μ_w(X_w) = 1` proved, `hlow` from the Theorem-2 inputs), and
+  **`faltingsTheorem5a_closed`** (Theorem 5(a) with no Corollary input).
+
+## Named classical inputs (exactly these)
+* `Γb : FrcGagaCitation` — the GAGA citation `FaltingsGagaCanonicalBase` (follow-up 41);
+* `FaltingsGagaSectionDictionary Γb` — R06 + GAGA: `s ∈ H⁰(X, O(D'))` is `f · 1_{D'}` with
+  `div f + D' ≥ 0`, and GAGA sends `s ⊗_w 1` to the meromorphic function `f` (`log|·| = log|f|_w`
+  a.e., `log |f|_w ∈ L¹`);
+* `FaltingsGagaRealGram Γb` — at a real place the `L²` Gram matrix of `K`-rational sections is real
+  (`F_∞`-invariance of `μ_w`, `G_w`; the project has no complex conjugation on `X_w`, so this is
+  stated directly; vacuous for totally complex `K`, where the result is closed without it);
+* at `μ_Ar`: `XSigmaJacobiRepresentationDiv`, `XSigmaAbelPrincipal`, `XSigmaPrincipalPairGenerated`
+  (Theorem 2's lower bound, `xSigma_nu_lower_all`); for general `A` the lower bound `hlowSys`.
+Standing structural assumptions: `hg` (genus `≥ 1` at every place: Theorem-1 systems, `μ_Ar`) and
+the instance `ConnectedSpace X_w(ℂ)` (follows from `hGI` and nonemptiness).
+-/
 
 noncomputable section
 set_option autoImplicit false
@@ -271,6 +320,28 @@ theorem frc_pointBasis_apply (σ : K →+* ℂ) (L : C.X.Modules) (hL : LocallyR
   simp only [Basis.map_apply, Basis.baseChange_apply, LinearEquiv.trans_apply]
   rfl
 
+set_option synthInstance.maxHeartbeats 400000 in
+theorem frcPointSection_sum (σ : K →+* ℂ) (L : C.X.Modules) (hL : LocallyRankOne L) {r : ℕ}
+    (c : Fin r → K) (x : Fin r → K ⊗[𝓞 K] HR (baseHom C.f) L 0) :
+    frcPointSection C σ L hL (∑ j, c j • x j) = ∑ j, σ (c j) • frcPointSection C σ L hL (x j) := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+  unfold frcPointSection
+  rw [TensorProduct.tmul_sum, map_sum, map_sum]
+  refine Finset.sum_congr rfl fun j _ => ?_
+  rw [← TensorProduct.smul_tmul, Algebra.smul_def, mul_one,
+    show (algebraMap K ℂ) (c j) = σ (c j) • (1 : ℂ) by rw [smul_eq_mul, mul_one]; rfl,
+    ← TensorProduct.smul_tmul', LinearEquiv.map_smul, LinearEquiv.map_smul]
+
+/-- The lattice points: `x = (mixedEmbedding (coordinates of 1 ⊗ s))` for `s ∈ H⁰(X, L)`. -/
+theorem frc_mixedMap_apply (L : C.X.Modules) (hL : LocallyRankOne L)
+    (s : HR (baseHom C.f) L 0) (j : Fin (originalHRRank C L 0)) :
+    (frcCoord% originalHRMixedMap) C L hL 0 s j =
+      mixedEmbedding K (((frcCoord% originalHRBasis) C L hL 0).repr ((1 : K) ⊗ₜ[𝓞 K] s) j) := by
+  rw [frcCoord% originalHRMixedMap.eq_1]
+  rfl
+
 end PointSection
 
 section Closed
@@ -495,6 +566,589 @@ theorem frc_density_factor (D' : RR.Divisor C₀) (w : InfinitePlace K)
     (originalHRRank C₀ (LD D') 0 : ℕ) * (-D'.2 w) by ring, Real.exp_nat_mul]
   ring
 
+open scoped Classical in
+/-- **The corrected `hmap` for the actual frame** (`κ = 2^{r₂}`): the frame
+`H⁰(X, O(nD)) ⊗ ℝ → Π_{w real} ℝ^rk × Π_{w complex} ℂ^rk`, `x ↦ (exp(−nD_w) · coordinates in the
+orthonormal basis frcONB of the GAGA image of x)_w`, pushes the actual Haar measure (density from
+the Green fold norm) to `(2^{r₂})^rk · (Π_{w real} vol_{ℝ,w} × Π_{w complex} vol_w)` for the
+Theorem-1 volumes. Hypotheses: `h¹(X_K, O(nD)) = 0`, `rk > 0`, the Theorem-1 systems `νs w`
+normalised by `ν0` (`h0`), and real frame matrices at real places (`hPreal`). -/
+theorem frc_hmap_actual (D : RR.Divisor C₀) (n : ℕ)
+    (h1 : originalHRRank C₀ (LD (n • D)) 1 = 0) (hr : 0 < originalHRRank C₀ (LD (n • D)) 0)
+    (νs : ∀ w : InfinitePlace K, ComplexFibreAnalyticDivisor C₀ w.embedding → ℝ)
+    (hνs : ∀ w, (dGw w).IsSystem (νs w)) (h0 : ∀ w, frcNu0Scalar Γb ν0 w = νs w 0)
+    (hPreal : ∀ w : InfinitePlace K, w.IsReal → ∀ i j, (frcP Γb (n • D) w i j).im = 0) :
+    Measure.map (frcFrame fun w => frcP Γb (n • D) w)
+        (frrR08ActualH0Haar C hregular hdim hSmooth P A ν0 hν0Hom hν0Pos hGI D n) =
+      ENNReal.ofReal (((2 : ℝ) ^ InfinitePlace.nrComplexPlaces K) ^
+          originalHRRank C₀ (LD (n • D)) 0) •
+        frrR08RealProductMeasure (μ := faltingsRRCorMeasure C hSmooth P A)
+          (G := faltingsRRCorGreen C hSmooth P A hGI) fun w => frcData Γb (n • D) h1 w (hνs w) := by
+  have hH : frrR08ActualH0Haar C hregular hdim hSmooth P A ν0 hν0Hom hν0Pos hGI D n =
+      ENNReal.ofReal ((frcDensity% originalPointHaarDensity) C₀ (LD (n • D)) (hLD (n • D))
+        (frrR08GreenNorm C hregular hdim hSmooth P A ν0 hν0Hom hν0Pos hGI (n • D))) •
+        ENNReal.ofReal ((2 : ℝ) ^ (InfinitePlace.nrComplexPlaces K *
+          originalHRRank C₀ (LD (n • D)) 0)) •
+          (volume : Measure (Fin (originalHRRank C₀ (LD (n • D)) 0) →
+            mixedEmbedding.mixedSpace K)) := by
+    show (frcDensity% originalHRZeroHaar) C₀ (LD (n • D)) (hLD (n • D))
+      (frrR08GreenNorm C hregular hdim hSmooth P A ν0 hν0Hom hν0Pos hGI (n • D)) = _
+    rw [frcDensity% originalHRZeroHaar.eq_1, frcDensity% originalHRReferenceHaar.eq_1]
+  rw [hH]
+  refine frc_hmap (fun w => faltingsRRCorGreen_pos C hSmooth P A hGI w) hr _ _
+    (frcP_det_ne_zero Γb (n • D)) hPreal ?_
+  rw [frcDensity% originalPointHaarDensity.eq_1]
+  refine Finset.prod_congr rfl fun w _ => ?_
+  congr 1
+  exact frc_density_factor Γb ν0 hν0Hom hν0Pos (n • D) w (hνs w) (h0 w) h1
+
+theorem frcGagaBasis_apply (D' : RR.Divisor C₀) (w : InfinitePlace K)
+    (k : Fin (originalHRRank C₀ (LD D') 0)) :
+    frcGagaBasis Γb D' w k = (frcGaga Γb D' w).e0 (frcPointSection C₀ w.embedding (LD D') (hLD D')
+      ((frcCoord% originalHRBasis) C₀ (LD D') (hLD D') 0 k)) := by
+  rw [frcGagaBasis, Basis.map_apply, frcDensity% originalHRPointBasis.eq_1]
+  simp only [Basis.map_apply, Basis.baseChange_apply, LinearEquiv.trans_apply]
+  rfl
+
+open scoped ComplexConjugate in
+/-- **Named classical input (real places): the `L²` Gram matrix of `K`-rational sections is
+real.** At a real place `w` (`σ_w = conj σ_w`), for `x, y ∈ H⁰(X_K, O(D'))`, the `L²(μ_w)` inner
+product of the unitary values of the GAGA images of `x ⊗ 1`, `y ⊗ 1` is real. Classically: the
+sections are `F_∞`-equivariant (`f(q̄) = conj f(q)`), and `μ_w`, the Green function and the divisor
+`D' ⊗_w ℂ` are invariant under complex conjugation `F_∞` of `X_w` (true for `μ = μ_Ar`; not for an
+arbitrary area density). The project has no antiholomorphic involution of `X_w`, so this is stated
+directly. Vacuous for totally complex `K`. -/
+def FaltingsGagaRealGram : Prop :=
+  ∀ (D' : RR.Divisor C₀) (w : InfinitePlace K), w.IsReal →
+    ∀ x y : K ⊗[𝓞 K] HR (baseHom C.toProjectiveFlatRelativeCurve.f) (LD D') 0,
+      (∫ q, conj (xSigmaUnitary C₀ w.embedding hSmooth (P w) (A w) (hCon w) (EAt D', w)
+          ((frcGaga Γb D' w).e0 (frcPointSection C₀ w.embedding (LD D') (hLD D') x)).val q) *
+        xSigmaUnitary C₀ w.embedding hSmooth (P w) (A w) (hCon w) (EAt D', w)
+          ((frcGaga Γb D' w).e0 (frcPointSection C₀ w.embedding (LD D') (hLD D') y)).val q
+        ∂(faltingsRRCorMeasure C hSmooth P A w)).im = 0
+
+theorem FaltingsGagaRealGram.frcP_real (hreal : FaltingsGagaRealGram Γb) (D' : RR.Divisor C₀)
+    (w : InfinitePlace K) (hw : w.IsReal) (i j : Fin (originalHRRank C₀ (LD D') 0)) :
+    (frcP Γb D' w i j).im = 0 := by
+  have h := (frc_exists_onb Γb D' w).choose_spec.2 (fun k l => by
+    rw [frcGagaBasis_apply, frcGagaBasis_apply]
+    exact hreal D' w hw _ _) i j
+  have h' : ((frcONB Γb D' w).toMatrix (frcGagaBasis Γb D' w) i j).im = 0 := h
+  rw [frcP, Matrix.smul_apply, smul_eq_mul, Complex.mul_im, Complex.ofReal_re, Complex.ofReal_im,
+    h', zero_mul, mul_zero, add_zero]
+
+/-- `f ↦ ‖1‖_{O(D)} f` is linear (finite sums). -/
+theorem frc_unitary_sum (w : InfinitePlace K) (E : ComplexFibreAnalyticDivisor C₀ w.embedding)
+    {r : ℕ} (c : Fin r → ℂ) (g : Fin r → (dGw w).L E) (y : ComplexRationalPoint C₀ w.embedding) :
+    xSigmaUnitary C₀ w.embedding hSmooth (P w) (A w) (hCon w) E (∑ k, c k • g k).val y =
+      ∑ k, c k * xSigmaUnitary C₀ w.embedding hSmooth (P w) (A w) (hCon w) E (g k).val y := by
+  simp only [xSigmaUnitary, xSigmaEval, Submodule.coe_sum, Submodule.coe_smul, Finset.sum_apply,
+    Pi.smul_apply, smul_eq_mul, Finset.mul_sum]
+  refine Finset.sum_congr rfl fun k _ => ?_
+  ring
+
+/-- **The frame coordinates at `w`, contracted with the orthonormal basis**: for a section with
+`K`-coordinates `c`, `Σ_i (frame x)_{w,i} φ_i = exp(−D'_w) · ‖1‖_{O(E)} · (GAGA image of Σ c_j e_j)`. -/
+theorem frc_frame_contract (D' : RR.Divisor C₀) (w : InfinitePlace K)
+    (hPreal : ∀ v : InfinitePlace K, v.IsReal → ∀ i j, (frcP Γb D' v i j).im = 0)
+    (c : Fin (originalHRRank C₀ (LD D') 0) → K)
+    (y : ComplexRationalPoint C₀ w.embedding) :
+    ∑ i, frrR08RealCoeff (frcFrame (fun v => frcP Γb D' v) (fun j => mixedEmbedding K (c j))) w i *
+        xSigmaUnitary C₀ w.embedding hSmooth (P w) (A w) (hCon w) (EAt D', w)
+          (frcONB Γb D' w i).val y =
+      ((Real.exp (-D'.2 w) : ℝ) : ℂ) *
+        xSigmaUnitary C₀ w.embedding hSmooth (P w) (A w) (hCon w) (EAt D', w)
+          ((frcGaga Γb D' w).e0 (frcPointSection C₀ w.embedding (LD D') (hLD D')
+            (∑ j, c j • (frcCoord% originalHRBasis) C₀ (LD D') (hLD D') 0 j))).val y := by
+  have hcoef : ∀ i, frrR08RealCoeff (frcFrame (fun v => frcP Γb D' v)
+      (fun j => mixedEmbedding K (c j))) w i = ∑ j, frcP Γb D' w i j * w.embedding (c j) := by
+    intro i
+    unfold frrR08RealCoeff
+    split_ifs with hw
+    · rw [faltingsT2Complexify_apply, frcFrame_fst]
+      push_cast
+      refine Finset.sum_congr rfl fun j _ => ?_
+      rw [mixedEmbedding.mixedEmbedding_apply_isReal, InfinitePlace.embedding_of_isReal_apply]
+      congr 1
+      exact Complex.ext rfl (by rw [Complex.ofReal_im, hPreal w hw i j])
+    · rw [frcFrame_snd]
+      refine Finset.sum_congr rfl fun j _ => ?_
+      rw [mixedEmbedding.mixedEmbedding_apply_isComplex]
+  simp only [hcoef]
+  rw [frcPointSection_sum, map_sum]
+  simp only [map_smul, ← frcGagaBasis_apply]
+  rw [frc_unitary_sum (hGI := hGI), Finset.mul_sum]
+  have hu : ∀ j, frcGagaBasis Γb D' w j =
+      ∑ i, (frcONB Γb D' w).toMatrix (frcGagaBasis Γb D' w) i j • frcONB Γb D' w i := fun j =>
+    ((frcONB Γb D' w).sum_toMatrix_smul_self (frcGagaBasis Γb D' w) j).symm
+  simp only [frcP, Matrix.smul_apply, smul_eq_mul, Finset.sum_mul]
+  rw [Finset.sum_comm]
+  refine Finset.sum_congr rfl fun j _ => ?_
+  rw [hu j, frc_unitary_sum (hGI := hGI), Finset.mul_sum, Finset.mul_sum]
+  refine Finset.sum_congr rfl fun i _ => ?_
+  ring
+
+/-- **Named classical input: the dictionary `s ↦ s / 1_{D'}` read through GAGA** (R06 + GAGA).
+For every Arakelov divisor `D'` and every `s ∈ H⁰(X, O(D'))` with `s ⊗ 1 ≠ 0` in
+`H⁰(X_K, O(D'))` there is `f ∈ K(X)ˣ` (`f = s / 1_{D'}`) with
+* `div f + D' ≥ 0` at every prime of `X` (`s` is a regular section), and
+* at every infinite place `w`: `log |f|_w` is `μ_w`-integrable, and the GAGA image of `s ⊗_w 1`
+  in `L(D' ⊗_w ℂ)` (MDol's chart functions) has `log |·| = log |f|_w` a.e., i.e. GAGA sends the
+  section `s = f · 1_{D'}` to the meromorphic function `f` (the canonical analytification, `1 ↦ 1`).
+Classically true for the canonical GAGA isomorphism; the tree has neither the realisation of
+`O(D')` as a subsheaf of the function field (`O(p)` is a cocycle `invG`) nor the identification of
+algebraic sections with MDol chart functions (follow-ups 36, 40). -/
+def FaltingsGagaSectionDictionary : Prop :=
+  ∀ (D' : RR.Divisor C₀) (s : HR (baseHom C.toProjectiveFlatRelativeCurve.f) (LD D') 0),
+    (1 : K) ⊗ₜ[𝓞 K] s ≠ 0 →
+    ∃ f : C.X.functionFieldˣ,
+      (∀ p, 0 ≤ (D' + RR.arakelovPrincipal C₀ hregular hSmooth P A f).1 p) ∧
+      ∀ w : InfinitePlace K,
+        Integrable (RR.arakelovLogAbs C₀ w.embedding (f : C.X.functionField))
+            (faltingsRRCorMeasure C hSmooth P A w) ∧
+          (fun y => Real.log ‖xSigmaEval hSmooth ((frcGaga Γb D' w).e0
+              (frcPointSection C₀ w.embedding (LD D') (hLD D') ((1 : K) ⊗ₜ[𝓞 K] s))).val y‖)
+            =ᵐ[faltingsRRCorMeasure C hSmooth P A w]
+            RR.arakelovLogAbs C₀ w.embedding (f : C.X.functionField)
+
+/-- `log ‖1‖_{O(E)} = Σ_y E(y) log G(y, ·)` off `supp E`. -/
+theorem frc_log_admWeight (w : InfinitePlace K) (E : ComplexFibreAnalyticDivisor C₀ w.embedding)
+    (y : ComplexRationalPoint C₀ w.embedding) (hy : E y = 0) :
+    Real.log (xSigmaAdmWeight (complexFibreMultiplicativeGreen C₀ w.embedding hSmooth (P w) (A w)
+        (hCon w)) E y) =
+      arakelovGreenLogNorm C₀ w.embedding hSmooth (P w) (A w) (hCon w) E y := by
+  unfold xSigmaAdmWeight arakelovGreenLogNorm
+  rw [Real.log_prod]
+  · simp only [Real.log_zpow]
+    rfl
+  · intro p hp
+    have hpy : y ≠ p := by
+      intro h; rw [h] at hy; exact (Finsupp.mem_support_iff.mp hp) hy
+    exact (zpow_pos (xSigmaGr_pos C₀ w.embedding hSmooth (P w) (A w) (hCon w) p y hpy) _).ne'
+
+set_option synthInstance.maxHeartbeats 400000 in
+/-- **`section_divisor` for the actual frame** (R06 through GAGA): a nonzero lattice point whose
+frame coordinates satisfy `∫ log ‖Σ_j x_{w,j} φ_j‖ dμ_w ≤ 0` at every place gives `f` with
+`nD + div̂ f` positive. Inputs: the dictionary `hdict`, `μ_w(X_w) = 1`, real frame matrices. -/
+theorem frc_section_divisor (hdict : FaltingsGagaSectionDictionary Γb)
+    (hμ1 : ∀ w, faltingsRRCorMeasure C hSmooth P A w univ = 1) (D : RR.Divisor C₀) (n : ℕ)
+    (hPreal : ∀ v : InfinitePlace K, v.IsReal → ∀ i j, (frcP Γb (n • D) v i j).im = 0) :
+    ∀ x ∈ frrR08ActualH0Lattice C hregular hdim D n, x ≠ 0 →
+      (∀ w : InfinitePlace K, (∫ y, Real.log ‖∑ j,
+          frrR08RealCoeff (frcFrame (fun v => frcP Γb (n • D) v) x) w j *
+          xSigmaUnitary C₀ w.embedding hSmooth (P w) (A w) (hCon w) (EAt (n • D), w)
+            (frcONB Γb (n • D) w j).val y‖ ∂(faltingsRRCorMeasure C hSmooth P A w)) ≤ 0) →
+      ∃ f : C.X.functionFieldˣ, FaltingsArakelovPositive (n • D +
+        RR.arakelovPrincipal C₀ hregular hSmooth P A f) := by
+  intro x hx hx0 hint
+  change x ∈ (frcCoord% originalHRMixedLattice) C₀ (LD (n • D)) (hLD (n • D)) 0 at hx
+  rw [frcCoord% originalHRMixedLattice.eq_1] at hx
+  obtain ⟨s, rfl⟩ := hx
+  set B := (frcCoord% originalHRBasis) C₀ (LD (n • D)) (hLD (n • D)) 0 with hB
+  set c : Fin (originalHRRank C₀ (LD (n • D)) 0) → K := fun j => B.repr ((1 : K) ⊗ₜ[𝓞 K] s) j
+    with hc
+  have hxc : (frcCoord% originalHRMixedMap) C₀ (LD (n • D)) (hLD (n • D)) 0 s =
+      fun j => mixedEmbedding K (c j) :=
+    funext fun j => frc_mixedMap_apply C₀ (LD (n • D)) (hLD (n • D)) s j
+  have hsum : ∑ j, c j • B j = (1 : K) ⊗ₜ[𝓞 K] s := B.sum_repr _
+  have h1s : (1 : K) ⊗ₜ[𝓞 K] s ≠ 0 := by
+    intro h0
+    apply hx0
+    rw [hxc]
+    funext j
+    simp [hc, h0]
+  obtain ⟨f, hfin, hw⟩ := hdict (n • D) s h1s
+  refine ⟨f, fun p => hfin p, fun w => ?_⟩
+  obtain ⟨hfint, hfae⟩ := hw w
+  haveI : IsProbabilityMeasure (faltingsRRCorMeasure C hSmooth P A w) := ⟨hμ1 w⟩
+  haveI : NoAtoms (faltingsRRCorMeasure C hSmooth P A w) :=
+    ⟨arakelovGlobalAreaMeasure_singleton C₀ w.embedding hSmooth (P w) (A w)⟩
+  set E := EAt (n • D), w with hE
+  set v : (dGw w).L E := (frcGaga Γb (n • D) w).e0
+    (frcPointSection C₀ w.embedding (LD (n • D)) (hLD (n • D)) ((1 : K) ⊗ₜ[𝓞 K] s)) with hv
+  -- `v ≠ 0`
+  have hv0 : v ≠ 0 := by
+    have hvs : v = ∑ j, w.embedding (c j) • frcGagaBasis Γb (n • D) w j := by
+      rw [hv, ← hsum, frcPointSection_sum, map_sum]
+      refine Finset.sum_congr rfl fun j _ => ?_
+      rw [LinearEquiv.map_smul, frcGagaBasis_apply]
+    intro h0
+    rw [hvs] at h0
+    have hcz := Fintype.linearIndependent_iff.mp (frcGagaBasis Γb (n • D) w).linearIndependent _ h0
+    apply h1s
+    rw [← hsum]
+    refine Finset.sum_eq_zero fun j _ => ?_
+    rw [(map_eq_zero_iff _ w.embedding.injective).mp (hcz j), zero_smul]
+  -- the contracted integrand
+  have hcon : ∀ y, ∑ j, frrR08RealCoeff (frcFrame (fun v => frcP Γb (n • D) v)
+      ((frcCoord% originalHRMixedMap) C₀ (LD (n • D)) (hLD (n • D)) 0 s)) w j *
+      xSigmaUnitary C₀ w.embedding hSmooth (P w) (A w) (hCon w) E (frcONB Γb (n • D) w j).val y =
+      ((Real.exp (-(n • D).2 w) : ℝ) : ℂ) *
+        xSigmaUnitary C₀ w.embedding hSmooth (P w) (A w) (hCon w) E v.val y := by
+    intro y
+    rw [hxc, frc_frame_contract Γb (n • D) w hPreal c y, hsum]
+  -- a.e. identity of the logarithms
+  have hsupp : ∀ᵐ y ∂(faltingsRRCorMeasure C hSmooth P A w), E y = 0 := by
+    rw [ae_iff]
+    refine measure_mono_null (fun y hy => ?_) (E.support.finite_toSet.measure_zero _)
+    exact Finsupp.mem_support_iff.mpr hy
+  have hzero : ∀ᵐ y ∂(faltingsRRCorMeasure C hSmooth P A w), xSigmaEval hSmooth v.val y ≠ 0 := by
+    haveI : PreconnectedSpace (ComplexRationalPoint C₀ w.embedding) := hCon w
+    rw [ae_iff]
+    simp only [not_not]
+    exact (complexFibreRRL_zeroSet_finite C₀ w.embedding hSmooth v hv0).measure_zero _
+  have hlog : (fun y => Real.log ‖∑ j, frrR08RealCoeff (frcFrame (fun v => frcP Γb (n • D) v)
+      ((frcCoord% originalHRMixedMap) C₀ (LD (n • D)) (hLD (n • D)) 0 s)) w j *
+      xSigmaUnitary C₀ w.embedding hSmooth (P w) (A w) (hCon w) E (frcONB Γb (n • D) w j).val y‖)
+      =ᵐ[faltingsRRCorMeasure C hSmooth P A w] fun y => -(n • D).2 w +
+        arakelovGreenLogNorm C₀ w.embedding hSmooth (P w) (A w) (hCon w) E y +
+        RR.arakelovLogAbs C₀ w.embedding (f : C.X.functionField) y := by
+    filter_upwards [hsupp, hzero, hfae] with y hy hz hf
+    rw [hcon y, xSigmaUnitary, norm_mul, norm_mul, Complex.norm_real, Complex.norm_real,
+      Real.norm_of_nonneg (Real.exp_pos _).le,
+      Real.norm_of_nonneg (xSigmaAdmWeight_pos (xSigmaGr_pos C₀ w.embedding hSmooth (P w) (A w)
+        (hCon w)) hy).le,
+      Real.log_mul (Real.exp_pos _).ne' (mul_ne_zero (xSigmaAdmWeight_pos (xSigmaGr_pos C₀
+        w.embedding hSmooth (P w) (A w) (hCon w)) hy).ne' (norm_ne_zero_iff.mpr hz)),
+      Real.log_mul (xSigmaAdmWeight_pos (xSigmaGr_pos C₀ w.embedding hSmooth (P w) (A w)
+        (hCon w)) hy).ne' (norm_ne_zero_iff.mpr hz),
+      Real.log_exp, frc_log_admWeight (hGI := hGI) w E y hy, ← hf, hv]
+    ring
+  have hG := RR.arakelovGreenLogNorm_integrable_and_integral C₀ w.embedding hSmooth (P w) (A w)
+    (hCon w) E
+  have hI : (∫ y, Real.log ‖∑ j, frrR08RealCoeff (frcFrame (fun v => frcP Γb (n • D) v)
+      ((frcCoord% originalHRMixedMap) C₀ (LD (n • D)) (hLD (n • D)) 0 s)) w j *
+      xSigmaUnitary C₀ w.embedding hSmooth (P w) (A w) (hCon w) E (frcONB Γb (n • D) w j).val y‖
+      ∂(faltingsRRCorMeasure C hSmooth P A w)) =
+      -(n • D).2 w + ∫ y, RR.arakelovLogAbs C₀ w.embedding (f : C.X.functionField) y
+        ∂(faltingsRRCorMeasure C hSmooth P A w) := by
+    have hG1 : Integrable (arakelovGreenLogNorm C₀ w.embedding hSmooth (P w) (A w) (hCon w) E)
+        (faltingsRRCorMeasure C hSmooth P A w) := hG.1
+    have hG2 : ∫ y, arakelovGreenLogNorm C₀ w.embedding hSmooth (P w) (A w) (hCon w) E y
+        ∂(faltingsRRCorMeasure C hSmooth P A w) = 0 := hG.2
+    have h1 : Integrable (fun y => -(n • D).2 w +
+        arakelovGreenLogNorm C₀ w.embedding hSmooth (P w) (A w) (hCon w) E y)
+        (faltingsRRCorMeasure C hSmooth P A w) := (integrable_const _).add hG1
+    rw [integral_congr_ae hlog, integral_add h1 hfint,
+      integral_add (integrable_const (-(n • D).2 w)) hG1, hG2, integral_const, probReal_univ,
+      one_smul, add_zero]
+  have h := hint w
+  rw [hI] at h
+  have hμr : Measure.real (complexFibreGlobalAreaMeasure C₀ w.embedding hSmooth
+      (SheafOfModules.unit C.X.ringCatSheaf) (P w) (A w)) univ = 1 := by
+    have := hμ1 w
+    simp [Measure.real, faltingsRRCorMeasure] at this ⊢
+    simp [this]
+  show 0 ≤ (n • D).2 w + RR.arakelovPrincipalFibreCoeff C₀ hSmooth P A f w
+  rw [RR.arakelovPrincipalFibreCoeff, hμr, inv_one, one_mul]
+  change 0 ≤ (n • D).2 w + -∫ y, RR.arakelovLogAbs C₀ w.embedding (f : C.X.functionField) y
+    ∂(faltingsRRCorMeasure C hSmooth P A w)
+  linarith
+
+/-- A homogeneous positive metric on `λ(RΓ(X_w, O))` (a coordinate norm; any such `ν0` works: the
+conclusion of the Corollary does not depend on it). Finite dimensionality from the GAGA citation. -/
+def frcNu0 (w : InfinitePlace K) :
+    pointLambda C₀ w.embedding (complexLine C₀ w.embedding (SheafOfModules.unit C.X.ringCatSheaf)) →
+      ℝ :=
+  letI : FiniteDimensional ℂ (pointH C₀ w.embedding
+      (complexLine C₀ w.embedding (SheafOfModules.unit C.X.ringCatSheaf)) 0) :=
+    LinearEquiv.finiteDimensional ((Γb w).toGaga.gaga
+      (complexLine C₀ w.embedding (SheafOfModules.unit C.X.ringCatSheaf)) 0 FoldLine.unit).e0.symm
+  letI : FiniteDimensional ℂ (pointH C₀ w.embedding
+      (complexLine C₀ w.embedding (SheafOfModules.unit C.X.ringCatSheaf)) 1) :=
+    LinearEquiv.finiteDimensional ((Γb w).toGaga.gaga
+      (complexLine C₀ w.embedding (SheafOfModules.unit C.X.ringCatSheaf)) 0 FoldLine.unit).e1.symm
+  fun x => ‖detLineCoordinate (Module.finBasis ℂ _) (Module.finBasis ℂ _) x‖
+
+theorem frcNu0_hom (w : InfinitePlace K) (c : ℂ) (x) : frcNu0 Γb w (c • x) = ‖c‖ * frcNu0 Γb w x := by
+  unfold frcNu0
+  rw [LinearEquiv.map_smul, norm_smul]
+
+theorem frcNu0_pos (w : InfinitePlace K) (x) (hx : x ≠ 0) : 0 < frcNu0 Γb w x := by
+  unfold frcNu0
+  exact norm_pos_iff.mpr ((LinearEquiv.map_ne_zero_iff _).mpr hx)
+
+/-- **The Theorem-1 system at `w`**, normalised at `O` by the GAGA scalar of `ν0` (`h0` of the
+λ-metric bridge); exists for genus `≥ 1` (`xSigmaGreen_exists_system`). -/
+def frcNu (hg : ∀ w : InfinitePlace K, 0 < complexFibreAnalyticGenus C₀ w.embedding hSmooth)
+    (w : InfinitePlace K) : ComplexFibreAnalyticDivisor C₀ w.embedding → ℝ :=
+  (xSigmaGreen_exists_system C₀ w.embedding hSmooth (P w) (A w) (hCon w) (hg w)
+    (frcNu0Scalar_pos Γb ν0 hν0Pos w)).choose
+
+theorem frcNu_isSystem (hg : ∀ w : InfinitePlace K, 0 < complexFibreAnalyticGenus C₀ w.embedding hSmooth)
+    (w : InfinitePlace K) : (dGw w).IsSystem (frcNu Γb ν0 hν0Pos hg w) :=
+  (xSigmaGreen_exists_system C₀ w.embedding hSmooth (P w) (A w) (hCon w) (hg w)
+    (frcNu0Scalar_pos Γb ν0 hν0Pos w)).choose_spec.1
+
+theorem frcNu_zero (hg : ∀ w : InfinitePlace K, 0 < complexFibreAnalyticGenus C₀ w.embedding hSmooth)
+    (w : InfinitePlace K) : frcNu0Scalar Γb ν0 w = frcNu Γb ν0 hν0Pos hg w 0 :=
+  (xSigmaGreen_exists_system C₀ w.embedding hSmooth (P w) (A w) (hCon w) (hg w)
+    (frcNu0Scalar_pos Γb ν0 hν0Pos w)).choose_spec.2.symm
+
+/-- **The level-`n` input of the Corollary, built** (`h¹(X_K, O(nD)) = 0`, `rk > 0`): analytic
+divisor `nD ⊗_w ℂ`, the orthonormal basis `frcONB`, the actual frame `frcFrame`, the corrected
+`hmap` with `κ = 2^{r₂}` (`frc_hmap_actual`) and `section_divisor` (`frc_section_divisor`). -/
+def frcLevel (hg : ∀ w : InfinitePlace K, 0 < complexFibreAnalyticGenus C₀ w.embedding hSmooth)
+    (hdict : FaltingsGagaSectionDictionary Γb) (hreal : FaltingsGagaRealGram Γb)
+    (hμ1 : ∀ w, faltingsRRCorMeasure C hSmooth P A w univ = 1) (D : RR.Divisor C₀) (n : ℕ)
+    (h1 : originalHRRank C₀ (LD (n • D)) 1 = 0) (hr : 0 < originalHRRank C₀ (LD (n • D)) 0) :
+    FaltingsR08XSigmaRealMapLevel C hregular hdim hSmooth P A ν0 hν0Hom hν0Pos hGI
+      (frcNu Γb ν0 hν0Pos hg) (frcNu_isSystem Γb ν0 hν0Pos hg)
+      ((2 : ℝ) ^ InfinitePlace.nrComplexPlaces K) D n where
+  E w := EAt (n • D), w
+  hΩ w := (frc_finrank_omega Γb (n • D) w).trans h1
+  b w := frcONB Γb (n • D) w
+  hmem w j := xSigmaUnitary_memLp C₀ w.embedding hSmooth (P w) (A w) (hCon w) (EAt (n • D), w)
+    (frcONB Γb (n • D) w j) 2
+  hON w := (frc_exists_onb Γb (n • D) w).choose_spec.1
+  frame := frcFrame fun w => frcP Γb (n • D) w
+  hmap := frc_hmap_actual Γb ν0 hν0Hom hν0Pos D n h1 hr (frcNu Γb ν0 hν0Pos hg)
+    (frcNu_isSystem Γb ν0 hν0Pos hg) (frcNu_zero Γb ν0 hν0Pos hg)
+    (fun w hw i j => hreal.frcP_real Γb (n • D) w hw i j)
+  section_divisor := frc_section_divisor Γb hdict hμ1 D n
+    (fun w hw i j => hreal.frcP_real Γb (n • D) w hw i j)
+
+/-- **The Corollary to Theorem 3 (Faltings 1984, p. 407) for every number field, closed up to the
+GAGA citation, the R06/GAGA dictionary, real-place Gram reality and the Theorem-1 lower bound.**
+
+For an Arakelov divisor `D` with `deg D_K > 0` (`hDdeg`) and `(D, D) > 0` (`hD`), probability
+measures `μ_w` (`hμ1`), genus `≥ 1` at every place (`hg`, needed for the Theorem-1 systems):
+`nD ~ positive` for `n ≫ 0`. Named inputs: the GAGA citation `Γb` (`FaltingsGagaCanonicalBase`
+at every place), `FaltingsGagaSectionDictionary`, `FaltingsGagaRealGram` (vacuous if `K` is
+totally complex) and `hlowSys` (`ν ≥ c > 0` on divisors without sections and forms, for every
+Theorem-1 system; at `μ_Ar` this is `xSigma_nu_lower_all`). The level inputs (`E`, `b`, `frame`,
+`hmap` with `κ = 2^{r₂}`, `section_divisor`) are constructed (`frcLevel`); `omega_rel`, `ν0` and
+the systems `ν` are constructed. -/
+theorem faltingsRRCorollary_closed_of_lowerBound (D : RR.Divisor C₀)
+    (hDdeg : 0 < faltingsZetaDegree C₀ hregular hdim D.1)
+    (hμ1 : ∀ w, faltingsRRCorMeasure C hSmooth P A w univ = 1)
+    (hD : 0 < (actualRRIntersection C₀ hregular hdim hSmooth P A (fun w => hCon w)).pair D D)
+    (hg : ∀ w : InfinitePlace K, 0 < complexFibreAnalyticGenus C₀ w.embedding hSmooth)
+    (hdict : FaltingsGagaSectionDictionary Γb) (hreal : FaltingsGagaRealGram Γb)
+    (hlowSys : ∀ (w : InfinitePlace K) (ν : ComplexFibreAnalyticDivisor C₀ w.embedding → ℝ),
+      (dGw w).IsSystem ν → ∃ c : ℝ, 0 < c ∧ ∀ E : ComplexFibreAnalyticDivisor C₀ w.embedding,
+        finrank ℂ ((dGw w).L E) = 0 → finrank ℂ ((dGw w).Ω E) = 0 → c ≤ ν E) :
+    FaltingsRRCorollaryConclusion C hregular hSmooth P A D := by
+  classical
+  obtain ⟨omega_rel, -, ⟨eOmega⟩⟩ :=
+    ArithCoh.Faltings.CanonicalCartier.frrCanonical_omegaCartier C hregular hdim
+  set ν0 := frcNu0 Γb with hν0
+  have hν0Hom : ∀ w (c : ℂ) x, ν0 w (c • x) = ‖c‖ * ν0 w x := frcNu0_hom Γb
+  have hν0Pos : ∀ w x, x ≠ 0 → 0 < ν0 w x := frcNu0_pos Γb
+  set ν := frcNu Γb ν0 hν0Pos hg with hνdef
+  have hν := frcNu_isSystem Γb ν0 hν0Pos hg
+  -- the lower bound, uniform over the places
+  choose cw hcw using fun w => hlowSys w (ν w) (hν w)
+  set c : ℝ := Finset.univ.inf' ⟨Classical.arbitrary (InfinitePlace K), Finset.mem_univ _⟩ cw
+  have hc : 0 < c := (Finset.lt_inf'_iff _).mpr fun w _ => (hcw w).1
+  have hlow : ∀ (w : InfinitePlace K) (E : ComplexFibreAnalyticDivisor C₀ w.embedding),
+      finrank ℂ ((dGw w).L E) = 0 → finrank ℂ ((dGw w).Ω E) = 0 → c ≤ ν w E :=
+    fun w E hL hΩ => (Finset.inf'_le _ (Finset.mem_univ w)).trans ((hcw w).2 E hL hΩ)
+  -- the start: `h¹ = 0` and `rk > 0`
+  have hF := frrZetaFacts_closed C₀ hregular hdim (Classical.arbitrary (InfinitePlace K)).embedding
+    hSmooth hGI
+  obtain ⟨n₁, hn₁⟩ := frrR08_rank_eventually_of_facts C₀ hregular hdim hF D hDdeg
+  refine faltingsRRCorollary_of_R08_xSigmaReal_map C hregular hdim hSmooth P A ν0 hν0Hom hν0Pos hGI
+    omega_rel eOmega ν hν D hDdeg hμ1 hD hc hlow (κ := (2 : ℝ) ^ InfinitePlace.nrComplexPlaces K)
+    (by positivity) (max (frrR08Start C₀ hregular hdim hF D hDdeg) n₁) fun n hn => ?_
+  exact frcLevel Γb ν0 hν0Hom hν0Pos hg hdict hreal hμ1 D n
+    (frrR08Start_spec C₀ hregular hdim hF D hDdeg n (le_trans (le_max_left _ _) hn)).1
+    (hn₁ n (le_trans (le_max_right _ _) hn)).1
+
 end Closed
 
 end ArithCoh.Faltings.R08
+
+namespace ArithCoh.Faltings.R08
+
+open AlgebraicGeometry CategoryTheory
+open ArithCoh.Curves ArithCoh.RelativeCanonical ArithCoh.Archimedean
+open ArithCoh.Faltings.RiemannRochConstruction ArithCoh.Faltings.Theorem2
+open ArithCoh.Faltings.Zeta ArithCoh.Faltings.RRCorollary ArithCoh.Faltings.Noether
+
+section MuAr
+variable {K : Type} [Field K] [NumberField K]
+  (C : LCIProjectiveFlatRelativeCurve K) [IsIntegral C.X]
+  (hregular : ∀ y : C.X,
+    ((IsLocalRing.maximalIdeal (C.X.presheaf.stalk y)).spanFinrank : WithBot ℕ∞) =
+      ringKrullDim (C.X.presheaf.stalk y))
+  (hdim : ∀ y : C.X, ringKrullDim (C.X.presheaf.stalk y) ≤ 2)
+  (hSmooth : SmoothOfRelativeDimension 1 (genericFibreMap C.toProjectiveFlatRelativeCurve))
+local notation "C₀" => C.toProjectiveFlatRelativeCurve
+local instance frcMuArTopology (w : InfinitePlace K) :
+    TopologicalSpace (ComplexRationalPoint C₀ w.embedding) :=
+  complexRationalPointTopology C₀ w.embedding
+local instance frcMuArMeasurableSpace (w : InfinitePlace K) :
+    MeasurableSpace (ComplexRationalPoint C₀ w.embedding) :=
+  borel (ComplexRationalPoint C₀ w.embedding)
+variable
+  (P : ∀ w : InfinitePlace K, ComplexFibreFiniteFramePartition C.toProjectiveFlatRelativeCurve
+    w.embedding hSmooth (SheafOfModules.unit C.X.ringCatSheaf))
+  (hGI : GeometricallyIrreducible (genericFibreMap C.toProjectiveFlatRelativeCurve))
+  (hg : ∀ w : InfinitePlace K, 0 < complexFibreAnalyticGenus C.toProjectiveFlatRelativeCurve
+    w.embedding hSmooth)
+
+local notation "μAr" => fun (w : InfinitePlace K) => arakelovMuAr C (InfinitePlace.embedding w)
+  hSmooth hGI (hg w)
+local notation "hCon" w => complexRationalPoint_preconnected C.toProjectiveFlatRelativeCurve
+  (InfinitePlace.embedding w) hSmooth hGI
+
+variable [∀ w : InfinitePlace K,
+  ConnectedSpace (ComplexRationalPoint C.toProjectiveFlatRelativeCurve w.embedding)]
+
+/-- `μ_Ar` is a probability measure at every place. -/
+theorem frc_muAr_univ (w : InfinitePlace K) :
+    faltingsRRCorMeasure C hSmooth P (μAr) w univ = 1 := by
+  haveI : Nonempty (ComplexRationalPoint C₀ w.embedding) := inferInstance
+  have h := arakelovArakelovArea_real_univ C w.embedding hSmooth (P w)
+    (complexFibreHolomorphicOneFormsBasePointFree_of_geomIrred C₀ w.embedding hSmooth hGI (hg w))
+  have hfin : faltingsRRCorMeasure C hSmooth P (μAr) w univ ≠ ⊤ := measure_ne_top _ _
+  rw [Measure.real] at h
+  exact (ENNReal.toReal_eq_one_iff _).mp h
+
+/-- **The Corollary to Theorem 3 (Faltings 1984, p. 407) at `μ = μ_Ar`, for every number field.**
+For an Arakelov divisor `D` with `deg D_K > 0` and `(D, D) > 0` (the hypotheses of the paper), the
+Arakelov measures `μ_Ar` (genus `≥ 1` at every place, `hg`), for `n ≫ 0` the divisor `nD` is
+linearly equivalent to a positive Arakelov divisor.
+
+Named classical inputs (and nothing else):
+* `Γb`: the GAGA citation `FaltingsGagaCanonicalBase` at every infinite place;
+* `hdict`: `FaltingsGagaSectionDictionary` (R06 dictionary `s ↦ s/1_{D}` through GAGA);
+* `hreal`: `FaltingsGagaRealGram` (real places only; vacuous for totally complex `K`);
+* per place, with a base point `p₀ w`: Jacobi inversion at divisor level
+  (`XSigmaJacobiRepresentationDiv`), Abel's theorem (`XSigmaAbelPrincipal`) and the generation of
+  principal divisors by pair-shaped ones (`XSigmaPrincipalPairGenerated`) — the inputs of
+  Theorem 2's lower bound `xSigma_nu_lower_all`.
+`μ_w(X_w) = 1` is proved (`frc_muAr_univ`); the instance `ConnectedSpace X_w(ℂ)` is a standing
+assumption of the Theorem-1 data (it follows from `hGI` and `p₀`). -/
+theorem faltingsRRCorollary_closed (D : RR.Divisor C₀)
+    (hDdeg : 0 < faltingsZetaDegree C₀ hregular hdim D.1)
+    (hD : 0 < (actualRRIntersection C₀ hregular hdim hSmooth P (μAr) (fun w => hCon w)).pair D D)
+    (Γb : FrcGagaCitation C hregular hdim hSmooth P (μAr) hGI)
+    (hdict : FaltingsGagaSectionDictionary Γb) (hreal : FaltingsGagaRealGram Γb)
+    (p₀ : ∀ w : InfinitePlace K, ComplexRationalPoint C₀ w.embedding)
+    (hrep : ∀ w : InfinitePlace K, haveI : Nonempty (ComplexRationalPoint C₀ w.embedding) := ⟨p₀ w⟩
+      XSigmaJacobiRepresentationDiv C w.embedding hSmooth (P w) hGI (hg w) (hCon w) (p₀ w))
+    (hAbel : ∀ w : InfinitePlace K,
+      XSigmaAbelPrincipal C w.embedding hSmooth (P w) (hg w) (hCon w) (p₀ w))
+    (hpair : ∀ w : InfinitePlace K, haveI : Nonempty (ComplexRationalPoint C₀ w.embedding) := ⟨p₀ w⟩
+      XSigmaPrincipalPairGenerated C w.embedding hSmooth (P w) hGI (hg w) (hCon w) (p₀ w)) :
+    FaltingsRRCorollaryConclusion C hregular hSmooth P (μAr) D := by
+  refine faltingsRRCorollary_closed_of_lowerBound Γb D hDdeg (frc_muAr_univ C hSmooth P hGI hg) hD
+    hg hdict hreal fun w ν hν => ?_
+  haveI : Nonempty (ComplexRationalPoint C₀ w.embedding) := ⟨p₀ w⟩
+  exact xSigma_nu_lower_all C w.embedding hSmooth (P w) hGI (hg w) (hCon w) (p₀ w)
+    (xSigmaJacobiRepresentation_of_div C w.embedding hSmooth (P w) hGI (hg w) (hCon w) (p₀ w)
+      (hrep w))
+    (xSigmaT1iiGeneral_of_pairGenerated C w.embedding hSmooth (P w) hGI (hg w) (hCon w) (p₀ w)
+      (hAbel w) (hpair w)) hν
+
+/-- **Totally complex `K`**: the real-place input is vacuous. -/
+theorem faltingsGagaRealGram_of_totallyComplex (htc : ∀ w : InfinitePlace K, w.IsComplex)
+    (Γb : FrcGagaCitation C hregular hdim hSmooth P (μAr) hGI) : FaltingsGagaRealGram Γb :=
+  fun _ w hw => absurd hw (InfinitePlace.not_isReal_iff_isComplex.mpr (htc w))
+
+/-- **The Corollary to Theorem 3 at `μ_Ar` for totally complex `K`**: as
+`faltingsRRCorollary_closed`, without the real-place input. -/
+theorem faltingsRRCorollary_closed_totallyComplex (htc : ∀ w : InfinitePlace K, w.IsComplex)
+    (D : RR.Divisor C₀)
+    (hDdeg : 0 < faltingsZetaDegree C₀ hregular hdim D.1)
+    (hD : 0 < (actualRRIntersection C₀ hregular hdim hSmooth P (μAr) (fun w => hCon w)).pair D D)
+    (Γb : FrcGagaCitation C hregular hdim hSmooth P (μAr) hGI)
+    (hdict : FaltingsGagaSectionDictionary Γb)
+    (p₀ : ∀ w : InfinitePlace K, ComplexRationalPoint C₀ w.embedding)
+    (hrep : ∀ w : InfinitePlace K, haveI : Nonempty (ComplexRationalPoint C₀ w.embedding) := ⟨p₀ w⟩
+      XSigmaJacobiRepresentationDiv C w.embedding hSmooth (P w) hGI (hg w) (hCon w) (p₀ w))
+    (hAbel : ∀ w : InfinitePlace K,
+      XSigmaAbelPrincipal C w.embedding hSmooth (P w) (hg w) (hCon w) (p₀ w))
+    (hpair : ∀ w : InfinitePlace K, haveI : Nonempty (ComplexRationalPoint C₀ w.embedding) := ⟨p₀ w⟩
+      XSigmaPrincipalPairGenerated C w.embedding hSmooth (P w) hGI (hg w) (hCon w) (p₀ w)) :
+    FaltingsRRCorollaryConclusion C hregular hSmooth P (μAr) D :=
+  faltingsRRCorollary_closed C hregular hdim hSmooth P hGI hg D hDdeg hD Γb hdict
+    (faltingsGagaRealGram_of_totallyComplex C hregular hdim hSmooth P hGI hg htc Γb) p₀ hrep hAbel
+    hpair
+
+end MuAr
+
+end ArithCoh.Faltings.R08
+
+/-! ## Theorem 5(a) from the closed Corollary -/
+
+namespace ArithCoh.Faltings.HodgeIndex
+
+open AlgebraicGeometry CategoryTheory NumberField
+open ArithCoh.Curves ArithCoh.Archimedean ArithCoh.Faltings ArithCoh.Faltings.Calculus
+open ArithCoh.Faltings.RiemannRochConstruction ArithCoh.Faltings.Noether
+open ArithCoh.Faltings.CanonicalCartier ArithCoh.Faltings.Hodge ArithCoh.Faltings.RRCorollary
+open ArithCoh.Faltings.R08
+open scoped Classical
+
+variable {g : ℕ} (N : FaltingsModuliNormalization g)
+  {K : Type} [Field K] [NumberField K] (X : FaltingsModuliSurface K)
+
+local instance faltingsTheorem5ClosedTopology (w : InfinitePlace K) :
+    TopologicalSpace (ComplexRationalPoint X.C₀ w.embedding) :=
+  complexRationalPointTopology X.C₀ w.embedding
+local instance faltingsTheorem5ClosedMeasurableSpace (w : InfinitePlace K) :
+    MeasurableSpace (ComplexRationalPoint X.C₀ w.embedding) :=
+  borel (ComplexRationalPoint X.C₀ w.embedding)
+
+set_option maxHeartbeats 4000000 in
+/-- **C06 — Theorem 5(a)** (p. 410): `(ω̂, ω̂) ≥ 0` for `g ≥ 2`, with the Corollary to Theorem 3
+supplied by `faltingsRRCorollary_closed_of_lowerBound` (no Corollary input left).
+Inputs: those of 5(b) with the one base-change citation (`hmin`, `hgen`, `slot`, `hBC`, `hX'`),
+M5b (`hM5b`), `μ_w(X_w) = 1` (`hμ1`), genus `≥ 1` at every place (`hgw`), and the named inputs of
+the closed Corollary for `A = N.A K X`: the GAGA citation `Γb`, `hdict`, `hreal`, `hlowSys`. -/
+theorem faltingsTheorem5a_closed (hg : 2 ≤ g) (hmin : FaltingsModuliMinimal N X)
+    (hgen : FaltingsModuliHasGenus N X g) (slot : FaltingsTheorem5CanonicalSlot N X)
+    (hBC : FaltingsArithmeticBaseChange g N) (hX' : FaltingsTheorem5SectionInputs g N)
+    (hM5b : ∀ f : X.C₀.X.functionFieldˣ, RR.ArakelovPrincipalHorizontalBalance X.C₀ X.regular X.dim
+      X.smooth (N.P K X) (N.A K X) X.connected f)
+    (hμ1 : ∀ w, faltingsRRCorMeasure X.C X.smooth (N.P K X) (N.A K X) w Set.univ = 1)
+    (hgw : ∀ w : InfinitePlace K, 0 < complexFibreAnalyticGenus X.C₀ w.embedding X.smooth)
+    [∀ w : InfinitePlace K, ConnectedSpace (ComplexRationalPoint X.C₀ w.embedding)]
+    (Γb : FrcGagaCitation X.C X.regular X.dim X.smooth (N.P K X) (N.A K X) X.geomIrred)
+    (hdict : FaltingsGagaSectionDictionary Γb) (hreal : FaltingsGagaRealGram Γb)
+    (hlowSys : ∀ (w : InfinitePlace K) (ν : ComplexFibreAnalyticDivisor X.C₀ w.embedding → ℝ),
+      (xSigmaGreenInsertionData X.C₀ w.embedding X.smooth (N.P K X w) (N.A K X w)
+        (complexRationalPoint_preconnected X.C₀ w.embedding X.smooth X.geomIrred)).IsSystem ν →
+      ∃ c : ℝ, 0 < c ∧ ∀ E : ComplexFibreAnalyticDivisor X.C₀ w.embedding,
+        Module.finrank ℂ ((xSigmaGreenInsertionData X.C₀ w.embedding X.smooth (N.P K X w)
+          (N.A K X w) (complexRationalPoint_preconnected X.C₀ w.embedding X.smooth
+            X.geomIrred)).L E) = 0 →
+        Module.finrank ℂ ((xSigmaGreenInsertionData X.C₀ w.embedding X.smooth (N.P K X w)
+          (N.A K X w) (complexRationalPoint_preconnected X.C₀ w.embedding X.smooth
+            X.geomIrred)).Ω E) = 0 → c ≤ ν E)
+    (w₀ : InfinitePlace K) :
+    0 ≤ (faltingsModuliPairing N X).pair (N.omegaHat K X) (N.omegaHat K X) := by
+  refine faltingsTheorem5a_of_conclusion_arithmeticBaseChange N X hg hmin hgen slot hBC hX' hM5b w₀
+    fun r hr => ?_
+  have hdeg : 0 < Zeta.faltingsZetaDegree X.C₀ X.regular X.dim
+      (N.omegaHat K X + infiniteFibre (RR.Prime X.C₀) (InfinitePlace K) w₀ r).1 := by
+    change 0 < faltingsHodgeDeg X (N.omegaHat K X + infiniteFibre (RR.Prime X.C₀) (InfinitePlace K) w₀ r)
+    have hdegF : faltingsHodgeDeg X (infiniteFibre (RR.Prime X.C₀) (InfinitePlace K) w₀ r) = 0 := by
+      simp [faltingsHodgeDeg, finiteGenericDegree, infiniteFibre, includeInfinite]
+    rw [faltingsHodgeDeg_add, hdegF, faltingsTheorem5_omega_degree N X slot hgen]
+    have hg2 : (2 : ℝ) ≤ g := by exact_mod_cast hg
+    linarith
+  exact faltingsRRCorollary_closed_of_lowerBound Γb _ hdeg hμ1 hr hgw hdict hreal hlowSys
+
+end ArithCoh.Faltings.HodgeIndex
+
+#print axioms ArithCoh.Faltings.R08.frc_gaga_norm_detLineVector
+#print axioms ArithCoh.Faltings.R08.frc_exists_orthonormal_basis
+#print axioms ArithCoh.Faltings.R08.frc_scale_eq
+#print axioms ArithCoh.Faltings.R08.frcPointSection_sum
+#print axioms ArithCoh.Faltings.R08.frc_exists_onb
+#print axioms ArithCoh.Faltings.R08.frc_greenNorm_volumeElement
+#print axioms ArithCoh.Faltings.R08.frc_density_factor
+#print axioms ArithCoh.Faltings.R08.frc_hmap_actual
+#print axioms ArithCoh.Faltings.R08.FaltingsGagaRealGram.frcP_real
+#print axioms ArithCoh.Faltings.R08.frc_frame_contract
+#print axioms ArithCoh.Faltings.R08.frc_section_divisor
+#print axioms ArithCoh.Faltings.R08.frcLevel
+#print axioms ArithCoh.Faltings.R08.faltingsRRCorollary_closed_of_lowerBound
+#print axioms ArithCoh.Faltings.R08.frc_muAr_univ
+#print axioms ArithCoh.Faltings.R08.faltingsRRCorollary_closed
+#print axioms ArithCoh.Faltings.R08.faltingsRRCorollary_closed_totallyComplex
+#print axioms ArithCoh.Faltings.HodgeIndex.faltingsTheorem5a_closed
