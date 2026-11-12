@@ -35,15 +35,14 @@ local instance faltingsTheorem5RedTopology (w : InfinitePlace K) :
 set_option maxHeartbeats 4000000 in
 /-- **C06 — Theorem 5(a)** (p.410), from the conclusion of the Corollary to Theorem 3: (ω̂, ω̂) ≥ 0 for g ≥ 2.
 `faltingsTheorem5a` with `hIn` (the old, free-lattice input) replaced by the Corollary's conclusion `hCorr`. Inputs: those of 5(b), M5b
-(`ArakelovPrincipalHorizontalBalance`, so (ω̂, div̂ f) = 0 and deg div̂ f = 0), and the inputs of
-the Corollary to Theorem 3 (`FaltingsRRCorollaryInput`, `hμ1`) for every ω̂ + rF_w of positive
+(`ArakelovPrincipalHorizontalBalance`, so (ω̂, div̂ f) = 0 and deg div̂ f = 0), and the conclusion of
+the Corollary to Theorem 3 for every ω̂ + rF_w of positive
 square. -/
 theorem faltingsTheorem5a_of_conclusion (hg : 2 ≤ g) (hmin : FaltingsModuliMinimal N X)
     (hgen : FaltingsModuliHasGenus N X g) (slot : FaltingsTheorem5CanonicalSlot N X)
     (hBC : FaltingsTheorem5BaseChange g N) (hX' : FaltingsTheorem5SectionInputs g N)
     (hM5b : ∀ f : X.C₀.X.functionFieldˣ, RR.ArakelovPrincipalHorizontalBalance X.C₀ X.regular X.dim
       X.smooth (N.P K X) (N.A K X) X.connected f)
-    (hμ1 : ∀ w, faltingsRRCorMeasure X.C X.smooth (N.P K X) (N.A K X) w Set.univ = 1)
     (w₀ : InfinitePlace K)
     (hCorr : ∀ r : ℝ, 0 < (faltingsModuliPairing N X).pair
         (N.omegaHat K X + infiniteFibre (RR.Prime X.C₀) (InfinitePlace K) w₀ r)
@@ -111,6 +110,7 @@ theorem faltingsTheorem5a_of_conclusion (hg : 2 ≤ g) (hmin : FaltingsModuliMin
   exact le_of_mul_le_mul_left h5b hn
 
 
+set_option maxHeartbeats 4000000 in
 /-- **C06 — Theorem 5(a) through the corrected Corollary chain** (p.410): (ω̂, ω̂) ≥ 0 for g ≥ 2.
 Inputs: those of 5(b), M5b, `hμ1`, and for every `ω̂ + rF_{w₀}` of positive square the reduced
 Corollary input `FaltingsR08ReducedInput` (`faltingsRRCorollary_of_R08_reduced`). -/
@@ -128,7 +128,7 @@ theorem faltingsTheorem5a_of_R08_reduced (hg : 2 ≤ g) (hmin : FaltingsModuliMi
         (N.ν0 K X) (N.ν0_hom K X) (N.ν0_pos K X) X.geomIrred
         (N.omegaHat K X + infiniteFibre (RR.Prime X.C₀) (InfinitePlace K) w₀ r))) :
     0 ≤ (faltingsModuliPairing N X).pair (N.omegaHat K X) (N.omegaHat K X) := by
-  refine faltingsTheorem5a_of_conclusion N X hg hmin hgen slot hBC hX' hM5b hμ1 w₀ fun r hr => ?_
+  refine faltingsTheorem5a_of_conclusion N X hg hmin hgen slot hBC hX' hM5b w₀ fun r hr => ?_
   have hdeg : 0 < Zeta.faltingsZetaDegree X.C₀ X.regular X.dim
       (N.omegaHat K X + infiniteFibre (RR.Prime X.C₀) (InfinitePlace K) w₀ r).1 := by
     change 0 < faltingsHodgeDeg X (N.omegaHat K X + infiniteFibre (RR.Prime X.C₀) (InfinitePlace K) w₀ r)
