@@ -419,15 +419,15 @@ edited; the new names are:
 | Thm 1 (i) isometries `O(D) ≅ O(D')` | `Noether.xSigma_T1i` (rr/FaltingsLambdaTheorem1.lean) | a shift isometry `e`, `N` pair-shaped, equal `picToJac` classes | — (class equality is Abel) | (i) for arbitrary isometries is reduced to (ii) | std |
 | Thm 1 (ii) `λ(D) ≅ λ(D − div f)` isometric for every `f` | `Noether.xSigmaT1iiGeneral_of_pairGenerated` (rr/FaltingsLambdaT1iiFinal.lean) | — | `XSigmaAbelPrincipal`, `XSigmaPrincipalPairGenerated` | — | std |
 | Thm 1: the arithmetic λ-metric (fold) is the Theorem-1 system | `RiemannRochConstruction.actualRRGreenLambdaNorm_gaga_scalar_base` (rr/FaltingsLambdaBridgeBase.lean); `Noether.xSigmaArakelov_foldReach_eq_system` | normalisation `h0` at `O` | `FaltingsGagaCanonicalBase` | — | std |
-| Thm 1 normalisation T1-N (p. 401) | `Lambda.faltingsLambdaNu0Canonical` (new); `Elliptic.faltingsT7b_hodgeDz_serre` (g = 1) | — | `FaltingsGagaSerreBase` | **open for g ≥ 2** (prose only); Theorem 1 in families (H06) not formalized | std |
+| Thm 1 normalisation T1-N (p. 401) | `Lambda.faltingsLambdaNu0Canonical` (new); `Elliptic.faltingsT7b_hodgeDz_serre` (g = 1) | — | `FaltingsGagaSerreBase` | **open for g ≥ 2** (prose only); H06 (Theorem 1 in families): see Rev 8.3 | std |
 | **Thm 2** (p. 398) | `Noether.faltingsTheorem2_T1iiFinal_ONB` (rr/FaltingsTheorem2ONB.lean) | `ε > 0`, a Theorem-1 system `ν`, `A = μ_Ar`, one place | `XSigmaJacobiRepresentationDiv`, `XSigmaAbelPrincipal`, `XSigmaPrincipalPairGenerated` | — | std |
 | **Thm 3** (RR, p. 403) | `Noether.faltingsTheorem3_canonical_serre` (new, rr/FaltingsNoetherTheorem6Serre.lean): `χ(D) = ((D,D) − (D,ω̂))/2 + χ(O)`; divisor-level κ_ω form with no citation: `RR.riemannRoch` (rr/FaltingsRRPublicNames.lean) | genus `g ≥ 1`, `X : FaltingsModuliSurface` (regular, dim ≤ 2, smooth generic fibre, `hGI`; semistable is bundled but unused), `A = μ_Ar`, `ω̂ = K̂` | `ArakelovGagaH1Unit` (every `w`) | — (line-bundle form = divisor form by `frrCanonical_everyLineIsDivisorial`) | std |
 | **Cor. to Thm 3** (p. 405) | `R08.faltingsRRCorollary_closed` (rr/FaltingsRRCorollaryClosed.lean); `…_totallyComplex` without `hreal`; `R08.faltingsRRCorollary_of_R08_actual_closed` (rr/FaltingsZetaHdualClosed.lean, input-structure form) | `deg D > 0`, `(D,D) > 0`, `A = μ_Ar`, genus ≥ 1 at every `w`, `ConnectedSpace X_w` (derivable) | `FaltingsGagaCanonicalBase` (Γb), `FaltingsGagaSectionDictionary`, `FaltingsGagaRealGram` (vacuous if `K` totally complex), `XSigmaJacobiRepresentationDiv`, `XSigmaAbelPrincipal`, `XSigmaPrincipalPairGenerated` | — | std |
 | **Thm 4(a)** `(F_v, D) = log Nv · deg D_K` | `HodgeIndex.faltingsHodgeFibreDegreeActual_holds` (rr/FaltingsHodgeFibreDegreeHorizontal.lean) | — | — | — | std |
 | **Thm 4(b)** vertical part negative semidefinite | `Hodge.faltingsHodge_fibre_negSemidef`, `Hodge.faltingsHodge_vertical_pair_nonpos` (rr/FaltingsHodgeFibre.lean, rr/FaltingsHodgeVertical.lean; the actual fibre `faltingsHodgeActualFibre` is an instance) | — | — | — | std |
-| **Thm 4(c)** `(D,D) = −2[K:ℚ] ĥ(D)` | `HodgeIndex.faltingsHodge_theorem4c` (rr/FaltingsHodgeIndex.lean) | `D ⟂` fibres, `deg D = 0` | theta data `T` + H05, H07 | **H06** (`FaltingsHodgeThetaIsometry` = Faltings' Theorem 1 in family form, not formalized) | std |
-| Thm 4, last assertion (neg. semidefinite on `deg = 0`) | `HodgeIndex.faltingsHodge_index_nonpos_closed` (new, rr/FaltingsHodgeTheorem4Closed.lean; actual fibres, vertical split discharged) | — | `T`, H05, H07 | **H06** | std |
-| **Thm 4(d)** signature | `HodgeIndex.faltingsHodge_theorem4d_closed` (new; M5b and the finite set `S` discharged) | `g ≥ 2`, genus | `T`, H05, H07, H12 (Mordell–Weil) | **H06** | std |
+| **Thm 4(c)** `(D,D) = −2[K:ℚ] ĥ(D)` | **`HodgeIndex.faltingsHodge_theorem4c_families`** (new, rr/FaltingsTheorem4Families.lean; + `_perp_square_zero_iff_families`); old: `HodgeIndex.faltingsHodge_theorem4c` (rr/FaltingsHodgeIndex.lean, takes H06) | `D ⟂` fibres, `deg D = 0` | theta data `T` + H05, H07, **`FaltingsThetaFamilyWeilHeight`** (H06 in bounded form; see Rev 8.3) | — | std |
+| Thm 4, last assertion (neg. semidefinite on `deg = 0`) | **`HodgeIndex.faltingsHodge_index_nonpos_families`** (new, rr/FaltingsTheorem4Families.lean; actual fibres, vertical split discharged); H11: `faltingsHodge_numTrivial_torsion_families` | — | `T`, H05, H07, `FaltingsThetaFamilyWeilHeight` | — | std |
+| **Thm 4(d)** signature | **`HodgeIndex.faltingsHodge_theorem4d_families`** (new; M5b and the finite set `S` discharged) | `g ≥ 2`, genus | `T`, H05, H07, `FaltingsThetaFamilyWeilHeight`, H12 (Mordell–Weil) | — | std |
 | **Thm 5(a)** `(ω̂,ω̂) ≥ 0` | `HodgeIndex.faltingsTheorem5a_closed_balance` (new; = `faltingsTheorem5a_closed` without `hM5b`) | `g ≥ 2`, minimal, genus, `μ_w(X_w) = 1` (`hμ1`, true for `μ_Ar`), genus ≥ 1 at every `w`, `ConnectedSpace` | `FaltingsArithmeticBaseChange`, Γb, `FaltingsGagaSectionDictionary`, `FaltingsGagaRealGram` | **`FaltingsTheorem5CanonicalSlot`** (fields `unitFrame` = A07 `FrrCanonicalUnitFrameDiscriminant`, `a3` trace-adjunction identity, `defect_zero`), **`FaltingsTheorem5SectionInputs`** (Thm 4 last assertion + slot on every base change: needs H05–H07 + slot), **`hlowSys`** (ν lower bound for all systems; derivable from the three Theorem-2 citations via `xSigma_nu_lower_all`, not wired) | std |
 | **Thm 5(b)** | `HodgeIndex.faltingsTheorem5b_of_arithmeticBaseChange` (rr/FaltingsArithmeticBaseChange.lean) | `g ≥ 2`, minimal, genus, `D` Arakelov-positive | `FaltingsArithmeticBaseChange` | **slot**, **`FaltingsTheorem5SectionInputs`** | std |
 | **Thm 6** (p. 412) | `Noether.faltingsNoether_theorem6_lambda_closed` (rr/FaltingsRRM5ceClosed.lean, old ν0); **canonical metric: `Noether.faltingsNoether_theorem6_lambda_closed_serre`** (new); shift: `…_lambda_closed_serre_shift` | semistable (bundled), minimal (`FaltingsModuliMinimal`), genus `g` | `ArakelovGagaH1Unit`, d8 `FaltingsModuliInput` (`hmod`, classical by decision 5/6), d4 `FaltingsMumfordInput` (`M`, classical by decision 5) | — | std |
@@ -435,8 +435,8 @@ edited; the new names are:
 | **Thm 7(b)** (p. 419) | `Elliptic.faltingsElliptic_theorem7b_complete` (+ `_abel`) (rr/FaltingsTheorem7bComplete.lean), at `ν0 = faltingsLambdaNu0Serre` (= canonical) | genus 1 at every `w`, `eOmegaHat : O(ω̂) ≅ ω` (definition of ω̂), `A = μ_Ar`, `ConnectedSpace` (derivable) | `FaltingsGagaSerreBase` (Γs), `FaltingsEllipticMumfordAnalyticInput` (`M`), `XSigmaT1iiGeneral` (`hT1`; `_abel`: `XSigmaAbelPrincipal` + `XSigmaPrincipalPairGenerated`) | — | std |
 
 ("std" = `[propext, Classical.choice, Quot.sound]`.) **Closed modulo citations only:** Theorems 1 (on each fibre; g = 1
-normalisation), 2, 3, Corollary to 3, 4(a), 4(b), 6, 7(a) (unconditional), 7(b). **Not closed:** 4(c), last assertion of
-4, 4(d) (H06 = Theorem 1 in families), 5(a) and 5(b) (`FaltingsTheorem5CanonicalSlot`, `FaltingsTheorem5SectionInputs`,
+normalisation), 2, 3, Corollary to 3, 4(a), 4(b), 4(c), last assertion of 4, 4(d) (rev 8.3: H06 replaced by the citation
+`FaltingsThetaFamilyWeilHeight`), 6, 7(a) (unconditional), 7(b). **Not closed:** 5(a) and 5(b) (`FaltingsTheorem5CanonicalSlot`, `FaltingsTheorem5SectionInputs`,
 for 5(a) also `hlowSys`), and T1-N for g ≥ 2.
 
 ### Rev 8.2 — named classical citations
@@ -459,14 +459,42 @@ for 5(a) also `hlowSys`), and T1-N for g ≥ 2.
 | `FaltingsHodgeThetaData` + `FaltingsHodgeH05` | the Picard variety `P` of degree `g − 1` and the sections `n ↦ O(E + nD)` | Grothendieck / Raynaud (Picard functor) | Thm 4(c)(d), last assertion |
 | `FaltingsHodgeNeronTate` (H07) | `h_Θ(E + nD) = n² ĥ(D) + O(n)`, `ĥ ≥ 0`, `ĥ = 0` iff torsion, positive definite mod torsion | Néron (1965), Tate; Lang, *Fundamentals of Diophantine Geometry* | Thm 4(c)(d) |
 | `FaltingsHodgeMordellWeil` (H12) | `Pic⁰(X_K)` finitely generated (finite torsion, finite rank) | Mordell–Weil | Thm 4(d) |
+| `FaltingsThetaFamilyWeilHeight` (H06, bounded form) | `−χ/[K:ℚ]` is a Weil height for `Θ` on `P(K)`: `∃ c B, ∀ E ∈ P, deg E = g − 1 → |χ(E) − (c − [K:ℚ] h_Θ(E))| ≤ B` (implied by H06, `faltingsThetaFamilyWeilHeight_of_isometry`) | Faltings 1984 p. 409 (λ(Rp_*ℒ) ≅ O(−Θ) isometric up to a constant; p. 396–397, 401); Moret-Bailly, *Métriques permises*, Astérisque 127 (1985), exp. II (continuity of the Theorem-1 metric over Pic^{g−1}(X_w)); Knudsen–Mumford (1976) (finite part) | Thm 4(c)(d), last assertion |
 
-Not a citation (open, listed above): `FaltingsHodgeThetaIsometry` (H06 — Faltings' own Theorem 1 in family form),
-`FaltingsTheorem5CanonicalSlot`, `FaltingsTheorem5SectionInputs`, `hlowSys`, T1-N at `g ≥ 2`.
+Not a citation (open, listed above): `FaltingsHodgeThetaIsometry` (H06, exact form — no longer used by the final Theorem 4
+rows, which take its bounded form `FaltingsThetaFamilyWeilHeight`, Rev 8.3), `FaltingsTheorem5CanonicalSlot`, `FaltingsTheorem5SectionInputs`, `hlowSys`, T1-N at `g ≥ 2`.
 
 New compiled files of this revision (roots entries added, lb.sh OK): rr/FaltingsLambdaNu0Canonical.lean,
 rr/FaltingsLambdaNu0Shift.lean, rr/FaltingsNoetherTheorem6Serre.lean, rr/FaltingsHodgeTheorem4Closed.lean
 (`faltingsModuli_horizontalBalance_unconditional`: `ArakelovPrincipalHorizontalBalance` for every `f`, from the
 unconditional M5b; `faltingsHodge_index_nonpos_closed`, `faltingsHodge_theorem4d_closed`, `faltingsTheorem5a_closed_balance`).
+
+
+### Rev 8.3 — H06 ("Theorem 1 in families") analysed; Theorem 4(c), last assertion, 4(d) closed modulo citations
+
+File rr/FaltingsTheorem4Families.lean (in roots; built; every theorem prints std axioms).
+- **What H06 asserts** (p. 409): pulled back along `s_E`, `λ(Rp_*ℒ) ≅ O(−Θ)` (metric `‖θ‖`, up to a constant) gives
+  `χ(E) = c − [K:ℚ]·h_Θ(O(E))` for `O(E) ∈ P`, `deg E = g − 1`. The family is `L ∈ Pic^{g−1}(X_w)` on a FIXED `X_w`
+  (not a family of curves). Ingredients: (1) archimedean off `Θ`: `ν(E)·‖θ‖(E) = exp(−δ/8)` when `L(E) = Ω(E) = 0`;
+  (2) finite places: divisor of the canonical section of `λ^{−1}` on `P` (Knudsen–Mumford); (3) archimedean on `Θ`:
+  continuity of the Theorem-1 metric in `L` (Faltings p. 396–397 construction + uniqueness; Moret-Bailly 1985).
+- **True as stated?** Yes for the intended `T` (height of `div(can. section of λ^{−1})` on ONE multidegree component of
+  `P`): χ at degree `g − 1` ignores infinite coefficients (increment `ε_w t (deg E + 1 − g) = 0`) and `div̂ f`. With
+  several multidegree components in `InP`, or with the closure of `Θ_K`, only a bounded error holds (finitely many
+  fibral constants), so one exact `c` is too strong. Theorem 4 needs only the bounded form.
+- **Proved**: ingredient (1) per fibre, `Noether.xSigma_theorem1_theta_offTheta` (every `E` with `L(E) = Ω(E) = 0`:
+  `E − div f = ΣP − Q` general and `ν(E)·‖θ‖(ΣP − Q) = exp(−δ/8)`) and `Noether.xSigma_thetaNorm_linEquiv_invariant`
+  (`‖θ‖` is constant on linear-equivalence classes off `Θ`), from D03 + T1-ii and the accepted citations
+  `XSigmaJacobiRepresentationDiv`, `XSigmaAbelPrincipal`, `XSigmaPrincipalPairGenerated`.
+- **Citation** replacing H06: `FaltingsThetaFamilyWeilHeight T` (bounded form; `faltingsThetaFamilyWeilHeight_of_isometry`:
+  H06 ⇒ it). Mechanism: `T.chiTheta c` (same `InP`, `neronTate`; theta height `(c − χ)/[K:ℚ]`) satisfies H06 exactly,
+  H05, and H07 (`chiTheta_h07`, quadratic part moved by `≤ B/[K:ℚ]`); conclusions mention only `neronTate`.
+- **Final theorems**: `faltingsHodge_theorem4c_families`, `faltingsHodge_perp_square_zero_iff_families`,
+  `faltingsHodge_index_nonpos_families`, `faltingsHodge_numTrivial_torsion_families`, `faltingsHodge_theorem4d_families`.
+  Hypotheses: paper's (`D ⟂ V`, `deg D = 0`; `g ≥ 2`, genus for 4(d)) + `T`, H05, H07, H12 (4(d)), `FaltingsThetaFamilyWeilHeight`.
+- **Remains for a citation-free H06**: ingredients (2), (3), and wiring (1) to `χ` (per-place reading of `χ(E)` for
+  `H⁰(X_K,O(E)) = H¹(X_K,O(E)) = 0` via `actualRRGreenLambdaLine_degree` + `actualRRGreenLambdaNorm_gaga_scalar_base`,
+  and a concrete `thetaHeight`); `T` stays free data pinned by the hypotheses.
 
 ## Rev 7 recount and priorities (2026-10-31)
 
