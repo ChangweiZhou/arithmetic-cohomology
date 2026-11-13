@@ -1,0 +1,26 @@
+{
+ "slug": "capped-gap-chart",
+ "date": "20261031",
+ "base": "d4f0b3951c4e0906f2d17e7df9de0e6e4a186eb7",
+ "scope": "Chart link of the cap-side Poincare inequality: cap disc energy/mass equal cylinder quantities, tip limit from smoothness, gap 1/64 for smooth sections on the matched capped base against the capped form, closure to the cap-pair form domain; uniform in cap length.",
+ "hypotheses": "Wire through capCutRestr to the full cappedForm domain; exterior uniform estimate; two-ended IMS.",
+ "audit_command": "lake env lean Verification/JorgensonCappedGapChartAudit.lean",
+ "sources": {
+  "RequestProject/Jorgenson/Gluing/CappedGapChart.lean": "dec9f13294627d5940d6efff45852e7190800d9e3a56c19bc4a3f837d10ddc0d",
+  "RequestProject/Jorgenson/Gluing/CappedGapChartClosure.lean": "118c6442386a4b60f2d5995d333008c923ef6b5825d42f1cdcc8fd78fdd1df47",
+  "RequestProject/Jorgenson/Gluing/CappedGapChartMatched.lean": "688d52d6e52b818f4ef2e5456da3851fdbd3ff749b1fe6d699098ab4488081fc",
+  "Verification/JorgensonCappedGapChartAudit.lean": "bf5c077c0ef9470886489a76b41185b5257238adb6776e3d35f97b4db88ce080"
+ },
+ "axiom_gate": {
+  "gate": "listed_axiom_receipts",
+  "expected_count": 31,
+  "observed_count": 31,
+  "missing": {},
+  "unexpected": {},
+  "violations": [],
+  "lean_errors": false,
+  "passed": true,
+  "scope": "Only declarations explicitly listed in the audit source."
+ },
+ "passed": true
+}
