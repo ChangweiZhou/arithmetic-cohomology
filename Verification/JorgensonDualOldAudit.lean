@@ -1,0 +1,12 @@
+import RequestProject.Jorgenson.Degeneration.TowerDualOldResidual
+
+#print axioms ArithCoh.Jorgenson.Degeneration.TowerDualForms.bNewAvoidsOld
+#print axioms ArithCoh.Jorgenson.Degeneration.TowerDualForms.oldDualResidual
+#print axioms ArithCoh.Jorgenson.Degeneration.TowerDualForms.fibreDualResidual'_proved
+#print axioms ArithCoh.Jorgenson.Degeneration.TowerDualForms.levelAnalytic3_proved
+#print axioms ArithCoh.Jorgenson.Degeneration.TowerDualForms.towerFay3_genus
+#print axioms ArithCoh.Jorgenson.Degeneration.TowerDualForms.chainPeriod_int_of_modPotential
+#print axioms ArithCoh.Jorgenson.Degeneration.TowerDualForms.exists_disk_cut
+#print axioms ArithCoh.Jorgenson.Degeneration.TowerDualForms.wedge_weight_eq
+#print axioms ArithCoh.Jorgenson.Degeneration.TowerDualForms.formWedge_indep
+#print axioms ArithCoh.Jorgenson.Degeneration.TowerDualForms.formWedge_fibreForm
