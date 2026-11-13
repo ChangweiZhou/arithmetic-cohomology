@@ -799,3 +799,10 @@ Deligne-related work is out of scope and treated as done: `CitedDeligne` (hD) an
 
 ### M0v6 (2026-11-13)
 `jorgenson_theorem_3_13_M0v6 (hL : LiftBilinearMarkedR) hD Jo T hG`. The low-genus models are fully supplied. The flat-torus clause h32 was false for the 8-chart torus level (`not_flatTorusModel_towerPairOne_base₀`), so it was replaced by `TorusRModel` with `J = 0` (`GenusOneModelR`). Remaining: hL (route D §5 pieces 1, 2, 4), C2 (Jo), C5 (T), the gluing gate (hG); hD is cited (out of scope).
+
+### Uniform gap reduced (2026-11-13)
+`fibreForm_uniformGap_of_residual`: the fibre's uniform gap follows from `CapCutResidual` at a fixed cut radius r₀, uniformly in L ≥ L₀. Its three fields:
+- `ext`: coercivity of the exterior with NS-DtN boundary energy D, equivalent to no L² holomorphic sections on the base with infinite NS ends (h⁰ = 0).
+- `capD`: cap DtN ≥ D (sign of cutDtN).
+- `extension`: trace extension into the caps with a constant uniform in L.
+Also open: a `TraceIso` making `matchedCapOutside` independent of L.
