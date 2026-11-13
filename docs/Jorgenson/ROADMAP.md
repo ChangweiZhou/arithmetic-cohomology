@@ -806,3 +806,6 @@ Deligne-related work is out of scope and treated as done: `CitedDeligne` (hD) an
 - `capD`: cap DtN ≥ D (sign of cutDtN).
 - `extension`: trace extension into the caps with a constant uniform in L.
 Also open: a `TraceIso` making `matchedCapOutside` independent of L.
+
+### Gluing gate assembled (2026-11-13)
+`gluingGateMatched_of_residualsEv S F T hr₀ hr₀' (R : GateResiduals S r₀) : GluingGateMatched S`. Each surface still needs four residuals (`MatchedGluingResiduals`): FibreUniformGapMatched, CappedUniformGap, FibreUniformTraceMatched (fibre radii ρ₂ = r₀, ρ₁ = |τ|/r₀) and FibreUniformOutsideHSMatched.

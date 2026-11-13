@@ -1,0 +1,29 @@
+{
+ "slug": "gluing-assembly",
+ "date": "20261031",
+ "base": "4ccceb7de0bffe9e51fdf8f4ae0cb9c19744cbc7",
+ "scope": "GluingGateMatched assembled from MatchedGluingResiduals at matched radii: hdelta, hX, cap-pair DtN, a/b components, K/M constants, domination and limit discharged.",
+ "hypotheses": "Per surface: FibreUniformGapMatched, CappedUniformGap, FibreUniformTraceMatched, FibreUniformOutsideHSMatched.",
+ "audit_command": "lake env lean Verification/JorgensonGluingAssemblyAudit.lean",
+ "sources": {
+  "RequestProject/Jorgenson/Gluing/GluingAssembly.lean": "dd818b85ebc7c4f3f213e667f20229b121feb6bfabf9fc3fe4cb75897cfd2d19",
+  "RequestProject/Jorgenson/Gluing/GluingAssemblyGate.lean": "1030eb757903f90f57de3ad5bf0adb4ced09e4a9b88117d1aef6f11d79ae2456",
+  "RequestProject/Jorgenson/Gluing/GluingAssemblyMatched.lean": "a593c20de248c82d2342898f333cd49b69e80b8640d98daa66222df63e3fbf80",
+  "RequestProject/Jorgenson/Gluing/GluingAssemblyPair.lean": "f47a4ce9e80723c7e5c0579c27e271626e1a4b6e50b4904d75c3c0b7b0f479a5",
+  "RequestProject/Jorgenson/Gluing/GluingAssemblyResidual.lean": "06a2cc24415389da390b9945c831f70ee1b6ce27b2a0edd2c9a5c858e475880a",
+  "RequestProject/Jorgenson/Gluing/GluingAssemblyRobin.lean": "23d621d40612e40407b2206a3e7eb7f9bf7a658ce2370f737f149ff12fdd66a7",
+  "Verification/JorgensonGluingAssemblyAudit.lean": "6c857fa8a32e04d3d58510aac48e737abed02cdaacf3ea607c8e9dbd31bd7c03"
+ },
+ "axiom_gate": {
+  "gate": "listed_axiom_receipts",
+  "expected_count": 11,
+  "observed_count": 11,
+  "missing": {},
+  "unexpected": {},
+  "violations": [],
+  "lean_errors": false,
+  "passed": true,
+  "scope": "Only declarations explicitly listed in the audit source."
+ },
+ "passed": true
+}
