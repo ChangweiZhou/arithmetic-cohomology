@@ -690,6 +690,12 @@ boundary divisor, the curvature of Faltings' metric and of `δ`, and the Koecher
 constancy. None is within reach of the current tree. Recommendation: cite Theorem 6 rows as
 "conditional on N12 (Faltings/Moret-Bailly norm comparison)", never as "closed modulo classical d8".
 
+**Decision 14 (user, 2026-11-13).** N12 (`FaltingsModuliBoundaryCoefficientsOne`, per place, canonical λ-lines) is
+accepted as a *cited* input, labelled **Faltings' own argument** (Faltings 1984 pp. 413–416; Moret-Bailly,
+Invent. Math. 98 (1989)), not classical background. The final form of Theorem 6 is
+`faltingsNoether_theorem6_serre_of_boundaryCoefficientsOne` (hypotheses: `2 ≤ g`, genus, GAGA, N12). The d8-based
+rows (`faltingsNoether_theorem6_lambda_closed{,_serre}`) are circular and are not to be cited as results.
+
 ## Rev 7 recount and priorities (2026-10-31)
 
 Read-only recount on HEAD `386f4d49b` (57 commits after `372b41891`). Nothing was compiled and git was not touched.
