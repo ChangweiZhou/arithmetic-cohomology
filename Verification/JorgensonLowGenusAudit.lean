@@ -1,0 +1,13 @@
+import RequestProject.Jorgenson.ForwardJorgensonM0v6
+
+#print axioms ArithCoh.Jorgenson.ForwardJorgensonM0v6.jorgenson_theorem_3_13_M0v6
+#print axioms ArithCoh.Jorgenson.ForwardJorgensonM0v6.jorgenson_theorem_3_13_M0v6_of_liftBilinearMarked
+#print axioms ArithCoh.Jorgenson.Degeneration.TowerLowGenus.towerSupply3_hF₀
+#print axioms ArithCoh.Jorgenson.Degeneration.TowerLowGenus.towerSupply3_fibre₀_genusOneModel
+#print axioms ArithCoh.Jorgenson.Degeneration.TowerLowGenus.towerPairOne_base₀_torusRModel
+#print axioms ArithCoh.Jorgenson.Degeneration.TowerLowGenus.not_flatTorusModel_towerPairOne_base₀
+#print axioms ArithCoh.Jorgenson.Degeneration.TowerLowGenus.TorusRModel.J_eq_zero
+#print axioms ArithCoh.Jorgenson.Degeneration.TowerLowGenus.jorgenson_theorem_3_13_M0v4R
+#print axioms ArithCoh.Jorgenson.Degeneration.TowerLowGenus.lowGenusModelsR_tower3
+#print axioms ArithCoh.Jorgenson.Degeneration.PairZero.pairZeroN₀_bPeriod_inr
+#print axioms ArithCoh.Jorgenson.Degeneration.PairZero.crossing_integral_tDZ

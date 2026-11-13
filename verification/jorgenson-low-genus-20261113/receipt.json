@@ -1,0 +1,28 @@
+{
+ "slug": "low-genus",
+ "date": "20261031",
+ "base": "9b52bf19c774796e351b31bfdc8eb915fe181160",
+ "scope": "Low-genus models for the tower supply: genus-1 fibres of pair 0 with theta-norm clause; 8-chart torus model with J=0 replacing the (false) flat-torus clause; M0v6 genus law with remaining inputs hL, hD, Jo, T, hG.",
+ "hypotheses": "LiftBilinearMarkedR, Jo (C2), T (C5), gluing gate.",
+ "audit_command": "lake env lean Verification/JorgensonLowGenusAudit.lean",
+ "sources": {
+  "RequestProject/Jorgenson/Degeneration/TowerLowGenusAssembly.lean": "b42a650015fd5f91ac882aa9daaeb3c3bfd5d5ce86277c23c17aee669480a1ef",
+  "RequestProject/Jorgenson/Degeneration/TowerLowGenusFibre.lean": "b71a90d235a72245d789c0cd105c21227b8335d26756f65ad35357add67cf2e3",
+  "RequestProject/Jorgenson/Degeneration/TowerLowGenusModels.lean": "29f79436f713c8225b21b2cb621094957c5cc8bf1c6a4e4feee36ca154016acb",
+  "RequestProject/Jorgenson/Degeneration/TowerLowGenusTorusR.lean": "dde8fb90722992173f58c727da181d1a91243bd55b0ea89960285a51a0f30eae",
+  "RequestProject/Jorgenson/ForwardJorgensonM0v6.lean": "0dc3d51b97e8667f159bc9463b39cc1b906806ce04d3b9ecf8d82119b43c85f1",
+  "Verification/JorgensonLowGenusAudit.lean": "d70dad067d6667acb073808ec88e7a1296778ccd7c8f23fa61d7a0040cb20eda"
+ },
+ "axiom_gate": {
+  "gate": "listed_axiom_receipts",
+  "expected_count": 11,
+  "observed_count": 11,
+  "missing": {},
+  "unexpected": {},
+  "violations": [],
+  "lean_errors": false,
+  "passed": true,
+  "scope": "Only declarations explicitly listed in the audit source."
+ },
+ "passed": true
+}
