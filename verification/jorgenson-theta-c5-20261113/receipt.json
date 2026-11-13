@@ -1,0 +1,28 @@
+{
+ "slug": "theta-c5",
+ "date": "20261031",
+ "base": "43c60dd15407c8f7fd739d4bdbef91f496004591",
+ "scope": "C5 for the tower: genus/marking fields, fibre markings, P1 data, pair-0 theta and h0 fields proved; TowerThetaResidual equivalent to the rest; M0v9.",
+ "hypotheses": "torus_h0; theta-nulls and h0 at levels >= 1 (needs refined tower step index); hRF fibre SpinPicNoSection.",
+ "audit_command": "lake env lean Verification/JorgensonThetaC5Audit.lean",
+ "sources": {
+  "RequestProject/Jorgenson/ThetaC5/Genus.lean": "ed270fba1645679c96648ba7b39a22441214974af67445dc21da3db5aeb759ad",
+  "RequestProject/Jorgenson/ThetaC5/P1.lean": "70bf1cf03af4d793ec60aedf7255840283f61642854697fafc1b78b9a93aad5c",
+  "RequestProject/Jorgenson/ThetaC5/Residual.lean": "329d7134f201cb088b91df873ef15868be2fddf0fbdc4ca0e8d93f29332c8fa2",
+  "RequestProject/Jorgenson/ThetaC5/ThetaNull.lean": "9e1a52f86b18a152e0b271649fb84e70ff26cf950a652e89a0cdc4ca19f40cbd",
+  "RequestProject/Jorgenson/ForwardJorgensonM0v9.lean": "6e731455f8963421c36e158fe9095c7a9759319915a25343942b75926dab6a4b",
+  "Verification/JorgensonThetaC5Audit.lean": "acdf9da9c04593b506072246081ab4cdc1e55fe1278f0c05b5dca728baa56780"
+ },
+ "axiom_gate": {
+  "gate": "listed_axiom_receipts",
+  "expected_count": 20,
+  "observed_count": 20,
+  "missing": {},
+  "unexpected": {},
+  "violations": [],
+  "lean_errors": false,
+  "passed": true,
+  "scope": "Only declarations explicitly listed in the audit source."
+ },
+ "passed": true
+}
