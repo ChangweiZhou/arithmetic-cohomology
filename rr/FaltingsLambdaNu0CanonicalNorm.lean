@@ -43,6 +43,8 @@ No genus hypothesis.
 
 noncomputable section
 set_option autoImplicit false
+set_option synthInstance.maxHeartbeats 400000
+set_option maxRecDepth 4096
 
 open AlgebraicGeometry NumberField Module
 open ArithCoh.Curves ArithCoh.Archimedean ArithCoh.Theta ArithCoh.Theta.LambdaLine
@@ -120,29 +122,35 @@ theorem faltingsLambdaNu0CanonicalNorm_complementary_inner
         ((complexFibreScalarOpenUnitFormCoreEquiv C σ hSmooth).symm _)) = _
     rw [LinearEquiv.apply_symm_apply]
     rfl
-  set tω := (complexFibreComplementaryUnitCorrectionEquiv C σ hSmooth).symm ω
-  set tψ := (complexFibreComplementaryUnitCorrectionEquiv C σ hSmooth).symm ψ
-  have hUω : complexFibreHolomorphicOneFormToUnitL2 C σ hSmooth P ω =
-      complexFibreSmoothFormToL2 C σ hSmooth O P Hc
-        (complexFibreComplementaryInverseMetricForm C σ hSmooth O Hc tω) := hU ω
-  have hUψ : complexFibreHolomorphicOneFormToUnitL2 C σ hSmooth P ψ =
-      complexFibreSmoothFormToL2 C σ hSmooth O P Hc
-        (complexFibreComplementaryInverseMetricForm C σ hSmooth O Hc tψ) := hU ψ
-  have a1 := complexFibreIntegratedH1_inner C σ hSmooth O P A Hc
-    ((complexFibreIntegratedH1EquivComplementaryHolomorphic C σ hSmooth O Hc P A).symm tω)
-    ((complexFibreIntegratedH1EquivComplementaryHolomorphic C σ hSmooth O Hc P A).symm tψ)
   have hh : ∀ t, complexFibreIntegratedH1LinearEquivHarmonic C σ hSmooth O P A Hc
       ((complexFibreIntegratedH1EquivComplementaryHolomorphic C σ hSmooth O Hc P A).symm t) =
       complexFibreComplementaryHolomorphicToHarmonicOne C σ hSmooth O P A Hc t := fun t =>
     complexFibreIntegratedH1EquivComplementaryHolomorphic_symm_harmonic C σ hSmooth O P A Hc t
-  rw [hh, hh] at a1
   have a2 := complexFibreIntegratedHarmonicOne_input_inner C σ hSmooth O P A Hc
-    (complexFibreComplementaryHolomorphicToHarmonicOne C σ hSmooth O P A Hc tω)
-    (complexFibreComplementaryHolomorphicToHarmonicOne C σ hSmooth O P A Hc tψ)
-  rw [complexFibreComplementaryHolomorphicToHarmonicOne_input,
-    complexFibreComplementaryHolomorphicToHarmonicOne_input, ← hUω, ← hUψ] at a2
-  exact (a1.trans a2.symm).trans
-    (complexFibreHolomorphicOneFormPairing_eq_unitInner C σ hSmooth P ψ ω).symm
+    (complexFibreComplementaryHolomorphicToHarmonicOne C σ hSmooth O P A Hc
+      ((complexFibreComplementaryUnitCorrectionEquiv C σ hSmooth).symm ω))
+    (complexFibreComplementaryHolomorphicToHarmonicOne C σ hSmooth O P A Hc
+      ((complexFibreComplementaryUnitCorrectionEquiv C σ hSmooth).symm ψ))
+  calc _ = ⟪complexFibreIntegratedH1LinearEquivHarmonic C σ hSmooth O P A Hc
+          ((complexFibreIntegratedH1EquivComplementaryHolomorphic C σ hSmooth O Hc P A).symm
+            ((complexFibreComplementaryUnitCorrectionEquiv C σ hSmooth).symm ω)),
+        complexFibreIntegratedH1LinearEquivHarmonic C σ hSmooth O P A Hc
+          ((complexFibreIntegratedH1EquivComplementaryHolomorphic C σ hSmooth O Hc P A).symm
+            ((complexFibreComplementaryUnitCorrectionEquiv C σ hSmooth).symm ψ))⟫_ℂ :=
+        complexFibreIntegratedH1_inner C σ hSmooth O P A Hc _ _
+    _ = ⟪complexFibreComplementaryHolomorphicToHarmonicOne C σ hSmooth O P A Hc
+          ((complexFibreComplementaryUnitCorrectionEquiv C σ hSmooth).symm ω),
+        complexFibreComplementaryHolomorphicToHarmonicOne C σ hSmooth O P A Hc
+          ((complexFibreComplementaryUnitCorrectionEquiv C σ hSmooth).symm ψ)⟫_ℂ :=
+        congrArg₂ (inner ℂ) (hh _) (hh _)
+    _ = ⟪complexFibreHolomorphicOneFormToUnitL2 C σ hSmooth P ω,
+        complexFibreHolomorphicOneFormToUnitL2 C σ hSmooth P ψ⟫_ℂ :=
+        a2.symm.trans (congrArg₂ (inner ℂ)
+          ((complexFibreComplementaryHolomorphicToHarmonicOne_input C σ hSmooth O P A Hc _).trans
+            (hU ω).symm)
+          ((complexFibreComplementaryHolomorphicToHarmonicOne_input C σ hSmooth O P A Hc _).trans
+            (hU ψ).symm))
+    _ = _ := (complexFibreHolomorphicOneFormPairing_eq_unitInner C σ hSmooth P ψ ω).symm
 
 end Complementary
 
@@ -167,7 +175,6 @@ variable (hConnected : PreconnectedSpace (ComplexRationalPoint C σ))
   (hdim : ∀ y : C.X, ringKrullDim (C.X.presheaf.stalk y) ≤ 2)
   (hGI : GeometricallyIrreducible (genericFibreMap C))
   [ConnectedSpace (ComplexRationalPoint C σ)]
-  [SmoothOfRelativeDimension 1 (complexFibreMap C σ)]
 
 local notation "O" => SheafOfModules.unit C.X.ringCatSheaf
 local notation "Hc" => complexFibreCanonicalUnitMetric C σ hSmooth
@@ -193,7 +200,7 @@ theorem faltingsLambdaNu0CanonicalNorm_repr
     α.repr x j = (Γ.toGaga.gaga (complexLine C σ O) 0 FoldLine.unit).e1 x (ω j) := by
   classical
   conv_rhs => rw [← α.sum_repr x]
-  rw [map_sum, LinearMap.coeFn_sum, Finset.sum_apply]
+  rw [map_sum, LinearMap.coe_sum, Finset.sum_apply]
   simp only [LinearEquiv.map_smul, LinearMap.smul_apply, hα, smul_eq_mul, mul_ite, mul_one,
     mul_zero, Finset.sum_ite_eq', Finset.mem_univ, if_true]
 
@@ -325,11 +332,13 @@ theorem faltingsLambdaSerreDualBasis_spec
     (Γ.toGaga.gaga (complexLine C σ O) 0 FoldLine.unit).e1
         (faltingsLambdaSerreDualBasis Γ ω j) (ω k) = if j = k then 1 else 0 := by
   classical
-  unfold faltingsLambdaSerreDualBasis
-  rw [Basis.map_apply, LinearEquiv.apply_symm_apply, Basis.dualBasis_apply_self]
-  by_cases h : j = k
-  · subst h; simp
-  · rw [if_neg (Ne.symm h), if_neg h]
+  have h := LinearEquiv.apply_symm_apply (Γ.toGaga.gaga (complexLine C σ O) 0 FoldLine.unit).e1
+    (ω.dualBasis j)
+  have h2 := LinearMap.congr_fun h (ω k)
+  refine h2.trans ((ω.dualBasis_apply_self j k).trans ?_)
+  by_cases hjk : j = k
+  · subst hjk; simp
+  · rw [if_neg (Ne.symm hjk), if_neg hjk]
 
 /-- **T1-N for every basis of `H⁰(Ω¹)`, every genus**: with `α` the Serre-dual basis of `ω`,
 `faltingsLambdaNu0Canonical (1 ⊗ (α∧)^∨)² = det((i/2)∫ ω_k ∧ ω̄_j)`. -/
