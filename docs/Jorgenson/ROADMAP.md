@@ -815,3 +815,6 @@ Also open: a `TraceIso` making `matchedCapOutside` independent of L.
 
 ### Uniform gaps reduced to BaseExteriorCoercive (2026-11-13)
 `fibreForm_uniformGap` and `gluingAssembly_cappedUniformGap` now follow from `BaseExteriorCoercive`: the fixed exterior at one cap length is coercive with boundary energy `nsHalfD`. Its kernel is H⁰(X, S), so the residual is a quantitative form of `BaseSpinNoHarmonic` (h⁰ = 0), and the step still needs a compactness argument.
+
+### M0v8: spin gluing gate discharged (2026-11-13)
+`baseExteriorCoercive_of_noHarmonic`, `cappedGapResiduals_of_theta`. The genus law is now `jorgenson_theorem_3_13_M0v8 (hD) (Gs : GluingGateScalarMatched towerSupply7) (T : CitedThetaEvV3 …)`: X.J = (1 − g)·a0 on M0ClassV2. The spin gate (C4) is fully proved. Remaining: Gs ⇔ Jo (C3, scalar gate: C2_PLAN.md) and T (C5); hD is cited and out of scope.
