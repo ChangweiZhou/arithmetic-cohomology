@@ -809,3 +809,6 @@ Also open: a `TraceIso` making `matchedCapOutside` independent of L.
 
 ### Gluing gate assembled (2026-11-13)
 `gluingGateMatched_of_residualsEv S F T hr₀ hr₀' (R : GateResiduals S r₀) : GluingGateMatched S`. Each surface still needs four residuals (`MatchedGluingResiduals`): FibreUniformGapMatched, CappedUniformGap, FibreUniformTraceMatched (fibre radii ρ₂ = r₀, ρ₁ = |τ|/r₀) and FibreUniformOutsideHSMatched.
+
+### M0v7: tower Fay data unconditional (2026-11-13)
+`liftBilinearMarkedR_proved`, `towerFayBaseDataEv_uncond`. The M0v7 statement is `jorgenson_theorem_3_13_M0v7 hD Jo T hG` on `towerSupply7`, and `jorgenson_theorem_3_13_M0v7_residuals hD Gs T R`, where R gives the four uniform estimates per surface. Remaining: hD (cited, out of scope), Jo (scalar gate, see C2_PLAN.md), T (C5), GateResiduals.
