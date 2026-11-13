@@ -1,0 +1,17 @@
+import RequestProject.Jorgenson.Gluing.FibreMatched
+#print axioms ArithCoh.Jorgenson.Gluing.FibreMatched.cappedGap_assembly_of_exterior
+#print axioms ArithCoh.Jorgenson.Gluing.FibreMatched.cappedGap_exterior_of_assembly
+#print axioms ArithCoh.Jorgenson.Gluing.FibreMatched.fibreUniformGapMatched_of_exterior
+#print axioms ArithCoh.Jorgenson.Gluing.FibreMatched.fibreUniformGapMatched_of_capped
+#print axioms ArithCoh.Jorgenson.Gluing.FibreMatched.exists_traceGraph_bound_scaled
+#print axioms ArithCoh.Jorgenson.Gluing.FibreMatched.fibreForm_trace_matched
+#print axioms ArithCoh.Jorgenson.Gluing.FibreMatched.fibreUniformTraceMatched_of_le
+#print axioms ArithCoh.Jorgenson.Gluing.FibreMatched.deriv_testBump_bound
+#print axioms ArithCoh.Jorgenson.Gluing.FibreMatched.nsOutside_diag_entry_le_matched
+#print axioms ArithCoh.Jorgenson.Gluing.FibreMatched.nsOutside_diag_sum_le_matched
+#print axioms ArithCoh.Jorgenson.Gluing.FibreMatched.fibreUniformOutsideHSMatched_of_tendsto
+#print axioms ArithCoh.Jorgenson.Gluing.FibreMatched.matchedGluingResiduals_of_capped
+#print axioms ArithCoh.Jorgenson.Gluing.FibreMatched.matchedGluingResiduals_of_exteriorCapped
+#print axioms ArithCoh.Jorgenson.Gluing.FibreMatched.gateResiduals_of_capped
+#print axioms ArithCoh.Jorgenson.Gluing.FibreMatched.gateResiduals_of_exteriorCapped
+#print axioms ArithCoh.Jorgenson.ForwardJorgensonM0v7.jorgenson_theorem_3_13_M0v7_capped
