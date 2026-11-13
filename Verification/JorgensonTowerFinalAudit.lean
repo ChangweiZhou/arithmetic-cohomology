@@ -1,0 +1,16 @@
+import RequestProject.Jorgenson.ForwardJorgensonM0v5
+
+#print axioms ArithCoh.Jorgenson.Degeneration.TowerFayFinal.liftBilinearMarkedR_of
+#print axioms ArithCoh.Jorgenson.Degeneration.TowerFayFinal.stepPairR
+#print axioms ArithCoh.Jorgenson.Degeneration.TowerFayFinal.eventually_step3
+#print axioms ArithCoh.Jorgenson.Degeneration.TowerFayFinal.stepInput3_char
+#print axioms ArithCoh.Jorgenson.Degeneration.TowerFayFinal.next3R
+#print axioms ArithCoh.Jorgenson.Degeneration.TowerFayFinal.syncLevel3R
+#print axioms ArithCoh.Jorgenson.Degeneration.TowerFayFinal.eventualFibreMarkings3_proved
+#print axioms ArithCoh.Jorgenson.Degeneration.TowerFayFinal.towerSupply3
+#print axioms ArithCoh.Jorgenson.Degeneration.TowerFayFinal.towerFayBaseDataEv3
+#print axioms ArithCoh.Jorgenson.Degeneration.TowerFayFinal.nonempty_towerFayBaseDataEv_of_R
+#print axioms ArithCoh.Jorgenson.Degeneration.TowerFayFinal.nonempty_towerFayBaseDataEv_of_liftBilinearMarked
+#print axioms ArithCoh.Jorgenson.ForwardJorgensonM0v5.lowGenusModels_tower3
+#print axioms ArithCoh.Jorgenson.ForwardJorgensonM0v5.jorgenson_theorem_3_13_M0v5
+#print axioms ArithCoh.Jorgenson.ForwardJorgensonM0v5.jorgenson_theorem_3_13_M0v5_of_liftBilinearMarked

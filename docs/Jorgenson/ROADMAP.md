@@ -788,3 +788,8 @@ Estimate ~7.6k lines.
 - Proved: cap-side Poincaré with gap 1/64 uniform in cap length (`capCyl_poincare_tip`, `Gluing/CappedUniformGapCyl.lean`).
 - Finding: bounding the exterior gap by IMS against a fixed reference base L₀ is circular. With fixed cutoffs the error K/c² is fixed and must beat δ₀(c), which may shrink as fast as the gap being bounded; with growing cutoffs no fixed reference fits. Two options: a uniform exterior + Dirichlet half-collar estimate via the NS mode/DtN comparison at a fixed circle (`CollarDtN`/`CapDtN`/`nsCap_sum_le`), or compactness against the limit surface with infinite NS ends.
 - Open: chart link for `cappedForm` (generalise `FlatCollar` to `capProfile'`), `htip` from smoothness, closure, two-ended IMS; fibre transplant needs the exterior section transfer.
+
+### Tower Fay data: status (2026-11-13)
+- `LiftBilinearMarked` is very likely FALSE as stated: a keyhole detour of a B-loop around q₁ inside 1/4<|z|<r keeps it exterior and keeps its holomorphic periods, but shifts ∫_B ω₃ by ±1. Replaced by `LiftBilinearMarkedR` (adds radial avoidance and fibre Hodge), which is what route D §5 proves.
+- Proved: `nonempty_towerFayBaseDataEv_of_R`, `eventualFibreMarkings3_proved`, `jorgenson_theorem_3_13_M0v5` (hyps: hL, hF₀ = tate21F₀, h32 = tate32B₀, hD, Jo, T, hG).
+- Open, estimated 2–4k lines: proving `LiftBilinearMarkedR`, which needs open chord paths F_c, ω₃ extended into the disks, the smooth bilinear relation (W) for a SymplecticMarking, and the final ∂̄/radial matching.
