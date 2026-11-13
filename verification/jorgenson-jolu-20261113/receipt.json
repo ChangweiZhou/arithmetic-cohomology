@@ -1,0 +1,25 @@
+{
+ "slug": "jolu",
+ "date": "20261031",
+ "base": "38263ab6849240f48f8813e6bd0af66d370cb223",
+ "scope": "Jo/Lu input (C3, Theorem311Compact) equivalent to a scalar matched gluing gate; reduction to log-det double difference plus fibre/cap volume splits; M0v6 with the scalar gate.",
+ "hypotheses": "R1 CapVolSplit, R2 FibreVolSplit, R3 scalar log det double difference (scalar Krein chain, zero-mode Schur block).",
+ "audit_command": "lake env lean Verification/JorgensonJoLuAudit.lean",
+ "sources": {
+  "RequestProject/Jorgenson/JoLu/ScalarGate.lean": "d5d674194152614c1c0b64853ea2251fc087371a3b36dfa095e6e5b25d625031",
+  "RequestProject/Jorgenson/JoLu/ScalarSplit.lean": "5121bd2a5e963fdb73b14c5edefb223b9ba6579d996805860c1e9c6e1370b060",
+  "Verification/JorgensonJoLuAudit.lean": "43640e5b86bc2476f0f871492a106108c803fdc466df0ec7364f4f684ba0a91a"
+ },
+ "axiom_gate": {
+  "gate": "listed_axiom_receipts",
+  "expected_count": 13,
+  "observed_count": 13,
+  "missing": {},
+  "unexpected": {},
+  "violations": [],
+  "lean_errors": false,
+  "passed": true,
+  "scope": "Only declarations explicitly listed in the audit source."
+ },
+ "passed": true
+}
