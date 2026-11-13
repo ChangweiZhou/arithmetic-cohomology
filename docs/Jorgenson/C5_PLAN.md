@@ -104,3 +104,6 @@ So C5 for the tower is now two things:
 Smallest honest residual today: `TowerThetaResidual`, i.e. theta-nulls and h⁰ of the bases of
 pairs n+1, the torus h⁰, and `hRF`. After item 1 plus route 2(a), it would be the uniform fibre
 Abel residual alone.
+
+## Update (2026-11-13)
+Proved: `towerC5_torus_h0`, `eventually_fibre_h0_eq_zero` (fibre h⁰ = 0 eventually, from base h⁰ = 0 via the uniform spin gap, with no circularity), and `hRF₁/₀`. M0v10 takes `TowerThetaResidual2`: theta-nulls and h⁰ for the bases of pairs n+1. Next: refine the tower's step index so these are inherited by induction.
