@@ -812,3 +812,6 @@ Also open: a `TraceIso` making `matchedCapOutside` independent of L.
 
 ### M0v7: tower Fay data unconditional (2026-11-13)
 `liftBilinearMarkedR_proved`, `towerFayBaseDataEv_uncond`. The M0v7 statement is `jorgenson_theorem_3_13_M0v7 hD Jo T hG` on `towerSupply7`, and `jorgenson_theorem_3_13_M0v7_residuals hD Gs T R`, where R gives the four uniform estimates per surface. Remaining: hD (cited, out of scope), Jo (scalar gate, see C2_PLAN.md), T (C5), GateResiduals.
+
+### Uniform gaps reduced to BaseExteriorCoercive (2026-11-13)
+`fibreForm_uniformGap` and `gluingAssembly_cappedUniformGap` now follow from `BaseExteriorCoercive`: the fixed exterior at one cap length is coercive with boundary energy `nsHalfD`. Its kernel is H⁰(X, S), so the residual is a quantitative form of `BaseSpinNoHarmonic` (h⁰ = 0), and the step still needs a compactness argument.
