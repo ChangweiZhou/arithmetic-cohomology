@@ -1,0 +1,26 @@
+{
+ "slug": "capped-gap",
+ "date": "20261031",
+ "base": "3d856f22050e58b1b1133cea7294ec2353643df0",
+ "scope": "Cap-side Poincare inequality in cylinder coordinates with gap 1/64 uniform in cap length: potential bound, mode estimates, finite-interval and tip versions.",
+ "hypotheses": "Chart link for cappedForm; exterior uniform estimate (proposed IMS reference route is circular); section transfer for fibre transplant.",
+ "audit_command": "lake env lean Verification/JorgensonCappedGapAudit.lean",
+ "sources": {
+  "RequestProject/Jorgenson/Gluing/CappedUniformGapCyl.lean": "5b05a9d2fde4d4b4201d651e310f1b43f27f9897e0e89590271412491e9a7795",
+  "RequestProject/Jorgenson/Gluing/CappedUniformGapMode.lean": "51464d59a4cbbf0faaefd86f69e4513f46be6d5387074184b8b822f30b45a7a0",
+  "RequestProject/Jorgenson/Gluing/CappedUniformGapPotential.lean": "0ba98c2a6985c0a6d218a055d4296e3f21c981ab30f1717b44fe35fd540ed554",
+  "Verification/JorgensonCappedGapAudit.lean": "b38592df18103bf030752aa90654899452ba189a8999f070755dd02c19198e82"
+ },
+ "axiom_gate": {
+  "gate": "listed_axiom_receipts",
+  "expected_count": 16,
+  "observed_count": 16,
+  "missing": {},
+  "unexpected": {},
+  "violations": [],
+  "lean_errors": false,
+  "passed": true,
+  "scope": "Only declarations explicitly listed in the audit source."
+ },
+ "passed": true
+}

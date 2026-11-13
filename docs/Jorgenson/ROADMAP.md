@@ -783,3 +783,8 @@ forms, neck form dλ(|z|), chord-loop Jform for the core), and get `LiftBilinear
 chord paths. Prerequisite: add radial-segment avoidance for loops and arcs (otherwise
 `LevelAnalytic2`/`LiftBilinearMarked` can fail). `TowerIntersectionSpike1` proves (S1) ⇒ Hodge.
 Estimate ~7.6k lines.
+
+### Uniform gap: status (2026-11-13)
+- Proved: cap-side Poincaré with gap 1/64 uniform in cap length (`capCyl_poincare_tip`, `Gluing/CappedUniformGapCyl.lean`).
+- Finding: bounding the exterior gap by IMS against a fixed reference base L₀ is circular. With fixed cutoffs the error K/c² is fixed and must beat δ₀(c), which may shrink as fast as the gap being bounded; with growing cutoffs no fixed reference fits. Two options: a uniform exterior + Dirichlet half-collar estimate via the NS mode/DtN comparison at a fixed circle (`CollarDtN`/`CapDtN`/`nsCap_sum_le`), or compactness against the limit surface with infinite NS ends.
+- Open: chart link for `cappedForm` (generalise `FlatCollar` to `capProfile'`), `htip` from smoothness, closure, two-ended IMS; fibre transplant needs the exterior section transfer.
