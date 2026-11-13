@@ -793,3 +793,6 @@ Estimate ~7.6k lines.
 - `LiftBilinearMarked` is very likely FALSE as stated: a keyhole detour of a B-loop around q₁ inside 1/4<|z|<r keeps it exterior and keeps its holomorphic periods, but shifts ∫_B ω₃ by ±1. Replaced by `LiftBilinearMarkedR` (adds radial avoidance and fibre Hodge), which is what route D §5 proves.
 - Proved: `nonempty_towerFayBaseDataEv_of_R`, `eventualFibreMarkings3_proved`, `jorgenson_theorem_3_13_M0v5` (hyps: hL, hF₀ = tate21F₀, h32 = tate32B₀, hD, Jo, T, hG).
 - Open, estimated 2–4k lines: proving `LiftBilinearMarkedR`, which needs open chord paths F_c, ω₃ extended into the disks, the smooth bilinear relation (W) for a SymplecticMarking, and the final ∂̄/radial matching.
+
+### Scope decision (2026-11-13, user)
+Deligne-related work is out of scope and treated as done: `CitedDeligne` (hD) and the Deligne bridge stay as cited inputs. The remaining targets are `LiftBilinearMarkedR`, the genus-1 models, the gluing gate, C2 and C5.
