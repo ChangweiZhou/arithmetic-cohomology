@@ -1,0 +1,11 @@
+import RequestProject.Jorgenson.Degeneration.TowerBilinearWFibre
+
+#print axioms ArithCoh.Jorgenson.Degeneration.TowerBilinearW.exists_realPart_add_dForm
+#print axioms ArithCoh.Jorgenson.Degeneration.TowerBilinearW.im_formInner_eq_marking
+#print axioms ArithCoh.Jorgenson.Degeneration.TowerBilinearW.formWedge_eq_marking_periods
+#print axioms ArithCoh.Jorgenson.Degeneration.TowerBilinearW.chainPeriod_realPartForm_loop
+#print axioms ArithCoh.Jorgenson.Degeneration.TowerBilinearW.formWedge_realPartForm_of_aPeriods_zero
+#print axioms ArithCoh.Jorgenson.Degeneration.TowerBilinearW.formWedge_normalized
+#print axioms ArithCoh.Jorgenson.Degeneration.TowerBilinearW.fibre_bilinearW
+#print axioms ArithCoh.Jorgenson.Degeneration.TowerBilinearW.fibre_bilinearW_normalized
+#print axioms ArithCoh.Jorgenson.Degeneration.TowerBilinearW.fibre_exists_smoothChartPartition

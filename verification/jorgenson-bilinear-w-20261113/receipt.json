@@ -1,0 +1,25 @@
+{
+ "slug": "bilinear-w",
+ "date": "20261031",
+ "base": "bc06a33bd568c47e4a03d1c9d19913b7afc787f1",
+ "scope": "Smooth bilinear relation (W) for closed real forms under Hodge and a symplectic marking, plus normalized corollaries and fibre versions.",
+ "hypotheses": "Regularized forms rho, rho2 (route D section 5 pieces 1, 2, 4).",
+ "audit_command": "lake env lean Verification/JorgensonBilinearWAudit.lean",
+ "sources": {
+  "RequestProject/Jorgenson/Degeneration/TowerBilinearW.lean": "49a6b8c38b6e6f2083bb68bc5c66ed73214553d2adc4c31964b55714d213fd96",
+  "RequestProject/Jorgenson/Degeneration/TowerBilinearWFibre.lean": "fe3286900e57d17e894f9305e5495e026118df59d9621e0ab6a3ae7a7dd0b835",
+  "Verification/JorgensonBilinearWAudit.lean": "6a310aa8d23ee46b3cd0d0b6470bc33db67cacb736da26455a10d825bfe48393"
+ },
+ "axiom_gate": {
+  "gate": "listed_axiom_receipts",
+  "expected_count": 9,
+  "observed_count": 9,
+  "missing": {},
+  "unexpected": {},
+  "violations": [],
+  "lean_errors": false,
+  "passed": true,
+  "scope": "Only declarations explicitly listed in the audit source."
+ },
+ "passed": true
+}
