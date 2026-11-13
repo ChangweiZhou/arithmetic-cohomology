@@ -1,5 +1,6 @@
 import RequestProject.Deligne.MumfordTheta
 import RequestProject.Deligne.P1Var2
+import Mathlib.RingTheory.PiTensorProduct
 
 /-!
 # Genus 0: `λ(𝒪)^{⊗12} ≃ ⟨ω, ω⟩` on `ℙ¹_R` (worker C, MT2)

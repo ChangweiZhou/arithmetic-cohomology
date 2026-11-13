@@ -2,6 +2,7 @@ module
 
 public import RequestProject.Archimedean.ChartL2Support
 public import Mathlib.MeasureTheory.Function.LpSpace.Basic
+public import Mathlib.MeasureTheory.Function.Holder
 
 /-!
 # Multiplication by the actual bounded coefficients on a compact chart carrier

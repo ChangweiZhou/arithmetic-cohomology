@@ -3,6 +3,7 @@ module
 public import RequestProject.Mumford.DetLatticeCore
 public import RequestProject.Mumford.GenericLine
 public import RequestProject.Mumford.GlobalMumford
+public import Mathlib.NumberTheory.NumberField.FractionalIdeal
 
 /-!
 UNCOMPILED COMPATIBILITY FACADE: declaration-owner relocation only; remaining proofs preserved; full facade not compiled in this checkpoint

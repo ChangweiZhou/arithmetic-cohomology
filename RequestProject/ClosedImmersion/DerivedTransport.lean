@@ -8,8 +8,6 @@ public import RequestProject.ClosedImmersion.ExactPushforward
 public import RequestProject.ClosedImmersion.DerivedAdjunction
 public import RequestProject.ClosedImmersion.PushforwardSectionsCore
 public import RequestProject.SheafCohomology.H0SectionsCore
-public import RequestProject.ClosedImmersion.PushforwardSections
-public import RequestProject.SheafCohomology.H0Sections
 
 /-! All-degree transport for Mathlib's actual Ext-based sheaf cohomology along
 closed embeddings. Exactness and genuine injective preservation are supplied by

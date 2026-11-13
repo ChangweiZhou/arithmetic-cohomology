@@ -1,0 +1,143 @@
+RECEIPT: merge of the Faltings branches into codex/mumford-branch (2026-11-13)
+==========================================================================
+
+Inputs (pinned, exactly these commits)
+  ours  origin/codex/mumford-branch          488495ab081198acb4789424fbd5b0b4eb145dc4 (contains DRR, 42ae5d1ba)
+  G     origin/claude/gifted-allen-66nogn    aba26801d85aa040ec01c1a9222d35c6cd41068a (Faltings-RR, FRR session)
+  F     origin/codex/faltings-branch         339be6407edc02020a100a5505f361b4600c51d5 (old codex Faltings)
+  merge-base(ours,G) = ac571bfb6
+Commits
+  807dc292c  merge G into ours (88 conflicts resolved, see below)
+  9c785b615  merge F on top (21 conflicts: 19 rr/ add/add + lakefile -> kept; docs/CODEX_TAKEOVER_STATUS.md -> both kept)
+  (receipt commit, child of 9c785b615)  post-merge fixes found by the builds (listed under "Post-merge fixes")
+Jorgenson is not part of this merge. Toolchain Lean v4.28.0, Mathlib 8f9d9cff6 (lake-manifest.json and
+lean-toolchain unchanged; G pins the same). muse-branch was NOT consulted for any file.
+
+Resolution rules (brief + FRR criteria from the coordinator; FRR's criteria take precedence)
+  R-rr     rr/: G's version byte-identical. Verified: `git diff 9c785b615 aba26801d -- rr` shows only F's 5 additions
+           (FaltingsRRActual{InverseGreenFrameMetric,ResidueComplexFactorSections,ResiduePointFrameIndependence,
+           ResiduePointIntrinsic,ResiduePointMetricIndependence}); they are not roots and not imported, so they are not built.
+  R-infra  shared RequestProject infra: keep the facade/Core split of whichever side moved the bodies out; union of imports;
+           superset where one side only adds declarations; no statement changed.
+  R3       module flips: the module form wins (every import of the module form is a module).
+  R-one    declaration collisions: one definer kept, the other drops the identical declarations and imports the owner.
+           Text identity (statement and body) checked before every removal (scratchpad tool cmpdecl.py).
+  R-docs   docs: both kept.
+  lakefile: union of libs; FaltingsRR roots = G's roots + the closure-reachable non-root rr modules (see "lakefile").
+
+G-merge conflicts: 88 (64 UU, 24 AA; 87 .lean + README.md). Per-file table: conflicts_G.tsv (path, classification,
+resolution). Counts: G's version + union of imports 56; ours + union of imports 31; README manual (ours + Faltings pointer) 1.
+  - 9 module-flip files (Archimedean/{ActualAffineConormalSheaf, AffineModulePresentation, AffineModuleSectionComparison,
+    ClosedImmersionPushforwardQuasicoherent, ExtensionAffineConormal, OpenModulePushforwardComparison, PrincipalTildeBasisFrame},
+    Reuse/{AnthropicAffineSectionBases, AnthropicModuleFrames}): the module form is used in all nine. Seven are G's version;
+    ActualAffineConormalSheaf and AffineModuleSectionComparison are ours. No declaration differs between the sides in these files.
+  - Archimedean/ProjectiveCanonicalSheafNormalization: G's superset (4 new G theorems; the shared theorem's statement is identical).
+  - SerreLambda/ArithmeticSerreCoverDeterminant: the sides differ only in proofs; ours is kept.
+  - STOP files (a statement changed on both sides): none. A tree-wide statement comparison is in statement_diffs_ours_vs_G.txt:
+    19 names have different statements on ours and G. Each was changed on one side only, and the merged tree carries that
+    side's statement.
+  - Names lost vs ours: 0. Names lost vs G: 0. This includes the 9 flip files and ProjectiveCanonicalSheafNormalization.
+  - FRR checks:
+    - DRR/ArithmeticDRRIsometry{,_Lemma5}: merged = ours = G's pre-base change. No module uses the old universal degree
+      bridge; it appears only as the refuted no_legacy_universal_degree_bridge / counterexample.
+    - Divisor.lambdaClass (DRR/Divisor/Insertion) and DRR.lambdaClass are kept distinct.
+    - rr/FaltingsRRPublicNamesUnfold refers only to private names of rr/FaltingsRRActualSignedDivisorLines, which is unchanged.
+      The other mkPrivateNameCore targets (RequestProject/Faltings/*, PNSerreDuality/S3BKProjective) are unchanged from G.
+    - .gitignore is unchanged on both sides.
+
+Declaration collisions (co-imported duplicates created by combining the sides), resolved by keeping one definer:
+collision_dedups.tsv, 21 files. All removed declarations are text-identical to the owner's.
+  ours file -> G owner:
+    BaseLinear/CechLinearCore (rres, rres_apply) -> rr/FaltingsRRSectionRestrictionCompatibility (the coordinator decided
+    that rr owns these; statements and bodies are identical)
+    SerreLambda/IntegralDualConeNaturalityCore (projectiveQuasiIsoHomotopyEquiv) -> SerreLambda/ProjectiveQuasiIsoHomotopyData
+    Arith/ProjectiveTwoTermLiftingCore (2) -> Arith/ProjectiveRangeLiftingCore
+  G file -> ours owner:
+    SheafCohomology/InjectiveFlasqueCore -> FlasqueCore
+    PNCohomology/LESFinitenessCore -> ModuleFiniteExactCore
+    SerreLambda/IntegralTwoTermDeterminantTransportData -> IntegralConeSplittingCore + IntegralConeTransportCore (12)
+    DRR/FiniteProjectivityCore -> FiniteTorsionFreeProjectiveCore
+    TwistGeneration/CanonicalTwistMapCore -> ProjectiveTwistMapCore (4)
+    ClosedImmersion/ProjectiveLinePushforwardCore -> ProjectiveSpaceNoetherianCore
+    DRR/Divisor/NormLineProjectiveGeometricCore -> CartierH0ProjectiveCore (4)
+  original file -> G's byte-identical Core copy (latent on G; made co-imported by the merge):
+    TwistGeneration/{CoherentRestriction, AffineOpenEpimorphisms, AffineFiniteSections, StandardGenerators,
+    ProjectiveDenominators, ProjectiveExtension, TwistedModule (26), TwistSumEpimorphisms, CommonTwist,
+    FiniteTwistSumSections} -> the corresponding *Core
+  After the merge: 0 newly co-imported duplicate names, 0 import cycles, 0 unresolved imports, 0 conflict markers,
+  0 new module->non-module imports. The remaining co-imported groups are pre-existing on one side and untouched:
+  ChartHeatPositiveMetricBounds/ChartMetricEnergy, LambdaCompare/RestrictNeg (ours); Faltings/Calculus vs
+  rr/FaltingsRRActualIntersectionDonorPrefix, Theta RiemannLift/FaltingsDeltaGeneric, ComplexFibreCoordinate{Overlaps,
+  PolynomialExtension} (G).
+  Latent, not co-imported, and left as is: complexFibreOriginalLineCoefficient_contDiffOn (two files),
+  DRR.Divisor.originalIdealActionSheaf_tmul (OriginalKernelTensorMultiplication vs its G Core),
+  SerreLambda.commonCechTruncationH1_naturality (ours vs rr copy).
+
+Import restoration (restored_imports.txt). G narrowed facade imports in shared files that were not in conflict. Ours'
+imports were put back where our modules used the names (13 project files + 4 Mathlib lines), except in two cases:
+  - PNCohomology/PNStructure: restoring the import would create an import cycle.
+  - ClosedImmersion/DerivedTransport: restoring the import brings umbrella `import Mathlib` into the FaltingsRR closure.
+  The umbrella `import Mathlib` was NOT restored in Geometry/{MayerVietorisBridge,P1Laurent,P1Scheme} or
+  SheafCohomology/H0Sections, because full Mathlib in the FRR closure breaks rr/FaltingsOriginalPositiveTensorLifts
+  ("unsupported data heads: @LieAlgebra.toModule"). Instead Deligne/MumfordP1 gets
+  `import Mathlib.RingTheory.PiTensorProduct`. A static check finds 0 modules that reach umbrella Mathlib in the merged
+  tree but not on G.
+
+lakefile (decided by the coordinator)
+  G's FaltingsRR roots are kept unchanged and in the same order. 453 rr modules are appended (lakefile_added_roots.txt).
+  These are exactly the non-root rr modules in the import closure of (G's roots + every RequestProject module). Lake only
+  resolves a module of a roots-only lib if it is a root (Lake/Config/LeanLibConfig.lean isBuildableModule). Without these
+  roots, a clean build fails with "unknown module prefix". This is pre-existing on G: `lake build FaltingsC01PairingBridge`
+  failed with G's exact lakefile on files the merge did not touch (log test_c01). Every added module is already in the
+  closure, so no new compile work. All 453 were FaltingsRR roots at some earlier point of G's history (removed later by FRR);
+  each is added because something in the build closure imports it. The 277 rr modules that are imported only by orphan rr
+  files (outside every closure) are NOT added. FRR's leanOptions/moreLeanArgs are unchanged.
+
+Source scan (scripts/check_source.py masker, 3020 .lean files changed vs ours)
+  sorry/admit/axiom/unsafe/implemented_by/native_decide: 4 hits, all byte-identical inherited from G:
+  rr/FaltingsRRActual{CanonicalResidueDeterminant,CompatibleDoubleBaseChange,CompatibleDoubleReadbacks},
+  rr/FaltingsRROriginalProductContraction. 0 hits introduced by the merge.
+
+Post-merge fixes (fix commit; all import-only or duplicate removal, no statement changed)
+  - lakefile.toml: +453 FaltingsRR roots (see "lakefile").
+  - TwistGeneration/TwistedModule: now a pure facade of TwistedModuleCore. The text-only dedup had left a dangling
+    `include ht in` (build error "Unexpected name after end") and two unnamed ModuleChartSec SMul/Module instances. Both
+    instances were checked identical to the Core's (diff) and were removed.
+  - ClosedImmersion/DerivedTransport: removed the two restored imports (PushforwardSections, H0Sections). They carried
+    umbrella Mathlib into the FRR closure.
+  - SheafCohomology/H0Sections: removed the `public import Mathlib` that the union had added.
+  - BaseLinear/SheafAction: no direct `import FaltingsRRSectionRestrictionCompatibility` (it gets rres through CechLinearCore).
+  - Deligne/MumfordP1: + `import Mathlib.RingTheory.PiTensorProduct` (it used PiTensorProduct.constantBaseRingEquiv,
+    which it previously got through the umbrella Mathlib import of Geometry/P1Laurent).
+  - Restored Mathlib imports that ours had (ChartL2CompactMultiplier, Mumford/IntegralLinesOmegaSq,
+    TwistGeneration/{FiniteDenominatorGluing,FiniteTwistSums}).
+
+Builds (lake build, merge worktree, committed lakefile, Mathlib prebuilt; summaries w*.summary.txt)
+  w1/w1b/w1c/w1d  RequestProject.Deligne.{DRRCurve,A06T3Classical,ChartXSigma}. Earlier failures, all fixed:
+                  CechLinearCore (unknown module prefix: non-root rr) and MumfordP1 (lost umbrella Mathlib).
+                  Final run w1d: EXIT 0, 8547 jobs.
+  w3c/w3d         every conflicted/edited .lean file (122 targets) + MumfordP1 + our 3 finals + FRR's 6 finals
+                  (rr/FaltingsZetaHdualClosed, Theorem7bComplete, RRCorollaryClosed, Theorem4Index, Theorem5Repaired,
+                  Theorem6Audit). Earlier failures, all fixed: rr/FaltingsOriginalPositiveTensorLifts (umbrella Mathlib
+                  brought LieAlgebra instances) and TwistedModule (dangling include). Final run w3d: EXIT 0, 10955 jobs.
+  w4              lake build FaltingsRR (the whole lib, all 782 roots): EXIT 0, 11028 jobs, 0 errors. No
+                  "declaration uses 'sorry'" in the logs.
+  test_c01        pre-existing on G: G's exact lakefile cannot build root FaltingsC01PairingBridge (non-root import).
+                  It is resolved by the added roots and built in w4.
+Axioms (MergeAxioms.lean.txt run with `lake env lean`; log MergeAxioms.log): all nine are [propext, Classical.choice, Quot.sound]:
+  ArithCoh.Deligne.drr_curve, ArithCoh.Deligne.A06.T3.h1OmegaDualTarget_of_relativeDuality,
+  ArithCoh.Deligne.A06.arakelovAlgebraicSerreDualityRank_proof, ArithCoh.Faltings.Zeta.frrZ_hdual,
+  ArithCoh.Faltings.Elliptic.faltingsElliptic_theorem7b_complete, ArithCoh.Faltings.R08.faltingsRRCorollary_closed,
+  ArithCoh.Faltings.Theta4Index.faltingsHodge_theorem4d_index, ArithCoh.Faltings.HodgeIndex.faltingsTheorem5a_repaired,
+  ArithCoh.Faltings.Noether.faltingsNoether_theorem6_serre_of_boundaryCoefficientsOne.
+
+Not built
+  The rest of the RequestProject glob (`lake build RequestProject`), i.e. modules outside the closures above. The 25
+  pre-existing failures of verification/merge-drr-2026-10-30 are therefore neither re-checked nor blamed on this merge.
+  RequestProject modules that the static gates flag as possibly affected, but that were not built: none flagged (0 newly
+  broken by duplicate co-import, 0 environment regressions apart from structure-field false positives in PNCohomology/PNH0,
+  PNTop and SerreLambda/LineInversePairing, DRR/Divisor/OriginalIdealMultiplicationSymmetry).
+  Pre-existing failures found in this merge: none in the built closures. All failures seen during the builds were caused by
+  the merge and are fixed above.
+Concurrency note: one lake build at a time (lake itself runs up to 4 lean workers). lake's per-module *.setup.json
+files (about 1 GB) were deleted once each module was built, to stay above the disk floor. Lowest free disk: 4.4 GB.

@@ -20,6 +20,26 @@ Updated 2026-10-28 for `codex/mumford-branch` (newest entry first; the 2026-10-1
 This page is the branch's current navigation and proof-boundary summary;
 dated reports remain historical evidence.
 
+## Merge 2026-11-13: Faltings-RR (gifted-allen aba26801d) and codex/faltings (339be6407) merged into this branch
+
+This branch now carries Deligne/DRR, Mumford and Faltings–RR. The `rr/` tree (lake lib `FaltingsRR`) is byte-identical to
+gifted-allen `aba26801d`, plus F's 5 unbuilt rr files. Receipt: `verification/merge-faltings-2026-11-13/RECEIPT.txt`.
+
+- Built with standard axioms [propext, Classical.choice, Quot.sound]:
+  - `drr_curve`, `A06.T3.h1OmegaDualTarget_of_relativeDuality`, `A06.arakelovAlgebraicSerreDualityRank_proof`;
+  - FRR's `frrZ_hdual`, `faltingsElliptic_theorem7b_complete`, `faltingsRRCorollary_closed`,
+    `faltingsHodge_theorem4d_index`, `faltingsTheorem5a_repaired`, `faltingsNoether_theorem6_serre_of_boundaryCoefficientsOne`.
+- `lakefile.toml`: FaltingsRR roots = G's roots + 453 rr modules that are imported inside the build closure. Lake only resolves
+  roots of a roots-only lib, so without these a clean build fails; this was pre-existing on G.
+- Ownership changes:
+  - `SheafCoh.rres`/`rres_apply` are now owned by `rr/FaltingsRRSectionRestrictionCompatibility`;
+    `BaseLinear/CechLinearCore` imports it.
+  - 20 other duplicate definers were reduced to one owner (the receipt lists them).
+- Shared PNSerreDuality/FullCechCohomology facades import rr "compatibility" owners (G's de-dup); RequestProject depends on
+  the FaltingsRR lib there.
+- Do not add umbrella `import Mathlib` to shared infra in the FRR closure: it breaks
+  `rr/FaltingsOriginalPositiveTensorLifts` (instance-head-sensitive conversion).
+
 ## Claude worker wF1, 2026-10-31: Z15W, (R3) steps 3–5 cores + chart-model adapter (row Z15 `hdual`)
 
 Proved (standard axioms; receipt `verification/universal_weierstrass/RECEIPT_2026-10-31_Z15W_R3_chart.txt`, audit
