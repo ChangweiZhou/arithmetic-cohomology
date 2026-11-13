@@ -2,7 +2,7 @@ import FaltingsTheorem4Theta
 
 /-! # Faltings 1984, Theorem 4(c),(d) without the Faltings-own on-`Θ` input `FaltingsThetaOnTheta`
 
-Faltings, *Calculus on arithmetic surfaces*, pp. 396–397, 401, 408–410. Roadmap Rev 8.5.
+Faltings, *Calculus on arithmetic surfaces*, pp. 396–397, 401, 408–410. Roadmap Rev 8.6.
 rr/FaltingsTheorem4Theta.lean proves H06 off `Θ` EXACTLY (`faltingsModuliChi_offTheta`) and needs, for
 the points of `P` on `Θ` (`H⁰(X_K, O(E)) ≠ 0`), the Faltings-own input `FaltingsThetaOnTheta`
 (continuity across `Θ` of the Theorem-1 metric on `λ` over `Pic^{g−1}(X_w)`).
