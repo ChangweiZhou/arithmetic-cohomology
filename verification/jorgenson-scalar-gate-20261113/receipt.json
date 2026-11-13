@@ -1,0 +1,30 @@
+{
+ "slug": "scalar-gate",
+ "date": "20261031",
+ "base": "2a2814912fa518a8378164a5d48f371315633b83",
+ "scope": "Scalar gate skeleton: twist-0 Krein forms, Laplace identity with zero modes, scalar Dirichlet cancellation reduced, 2x2 zero-mode block computations, assembly of GluingGateScalarMatched from named residuals.",
+ "hypotheses": "R3b PoissonHS (port HS to integer modes), R3c concrete splittings/isometries, Schur trace identity, non-constant comparison bounds, constant-block small-lambda asymptotics.",
+ "audit_command": "lake env lean Verification/JorgensonScalarGateAudit.lean",
+ "sources": {
+  "RequestProject/Jorgenson/JoLu/ScalarAssembly.lean": "0cbf18fb1189c31fc410c78c878a88bf6b18761f806e3e1c608ede31a9d3886e",
+  "RequestProject/Jorgenson/JoLu/ScalarDetGate.lean": "e27878c1457d25627c129444534ee032244ceb65bc78c961d28ea8f13bb35ecb",
+  "RequestProject/Jorgenson/JoLu/ScalarDirichlet.lean": "d590e9902d1cf4312f79c8dd7052834bcb6b215dfc19640e95f4422aa25a4a0a",
+  "RequestProject/Jorgenson/JoLu/ScalarForms.lean": "4a3f27cc6a200f0830dcb462cea99a821a8d2889d227ae8e25738e5209347a0b",
+  "RequestProject/Jorgenson/JoLu/ScalarLaplace.lean": "cc9d7f49c97de92a7246474c772b4d93bc6724724f7448494a99b66c064804c0",
+  "RequestProject/Jorgenson/JoLu/ScalarSchur.lean": "acc0b1b7a448558189220f840774aecc4db3237931103250e8913b10b42225d7",
+  "RequestProject/Jorgenson/JoLu/ScalarSchurGate.lean": "31d76923f4d4348c7e5114541ca31e16e327b76e185535f7b7aea025850fbf65",
+  "Verification/JorgensonScalarGateAudit.lean": "3fecb6eeb147033f8b446cd4b5902384e587a90d8301261fd582470262616b7d"
+ },
+ "axiom_gate": {
+  "gate": "listed_axiom_receipts",
+  "expected_count": 31,
+  "observed_count": 31,
+  "missing": {},
+  "unexpected": {},
+  "violations": [],
+  "lean_errors": false,
+  "passed": true,
+  "scope": "Only declarations explicitly listed in the audit source."
+ },
+ "passed": true
+}
