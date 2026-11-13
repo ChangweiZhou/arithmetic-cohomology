@@ -430,7 +430,7 @@ edited; the new names are:
 | **Thm 4(d)** signature | rev 8.7: **`Theta4Index.faltingsHodge_theorem4d_index`** (no index / off-Θ restriction; + H12); rev 8.6: **`Theta4.faltingsHodge_theorem4d_onTheta`** (no `FaltingsThetaOnTheta`, + `FaltingsThetaOffThetaShifts`, `FaltingsThetaOffThetaBase`); **`Theta4.faltingsHodge_theorem4d_theta`** (rev 8.4); rev 8.3: `HodgeIndex.faltingsHodge_theorem4d_families` (new; M5b and the finite set `S` discharged) | `g ≥ 2`, genus | `T`, H05, H07, `FaltingsThetaFamilyWeilHeight`, H12 (Mordell–Weil) | — | std |
 | **Thm 5(a)** `(ω̂,ω̂) ≥ 0` | rev 8.8: **`HodgeIndex.faltingsTheorem5a_repaired`** (rr/FaltingsTheorem5Repaired.lean; same conclusion as `_final`: canonical `P`, `A = μ_Ar`, `ω̂ = K̂`, no free variable; Theorem 4 on `X'` from `Theta4Index.faltingsHodge_index_nonpos_index` via `faltingsTheorem5SectionInputs_repaired`). VACUOUS (do not use): `HodgeIndex.faltingsTheorem5a_final` (rr/FaltingsTheorem5Closed.lean) assumes `FaltingsTheorem5ThetaInputsAll`, which is FALSE (`Theta4Index.faltingsTheorem5ThetaInputsAll_forces_index`); old: `faltingsTheorem5a_closed_balance` | `g ≥ 2`, genus `g(X_K) = g`, minimal, `ConnectedSpace X_w` (derivable: `faltingsTheorem5_connectedSpace`) | `FaltingsGagaH1UnitAll`, `FaltingsSemistableBaseChangeSections` (the p. 410 field of `FaltingsArithmeticBaseChange`; the A05/X03 fields are no longer assumed), `FaltingsResolvedBaseChangeOffTheta`, `FaltingsTheorem4OnThetaInputsAll`, `FaltingsThetaOffThetaShiftsAll` (all satisfiable, Rev 8.8 audit), Γb, `FaltingsGagaSectionDictionary`, `FaltingsGagaRealGram`, `XSigmaJacobiRepresentationDiv`, `XSigmaAbelPrincipal`, `XSigmaPrincipalPairGenerated`; `FaltingsNormalizationMuArAll` PROVED at the canonical `N` (`faltingsNormalizationMuArAll_serre`) | — (slot PROVED: `faltingsTheorem5CanonicalSlot_serre`; `FaltingsTheorem5SectionInputs` PROVED from the citations: `faltingsTheorem5SectionInputs_repaired` (`g(X'_w) > 0` from GAGA, `ConnectedSpace X'_w` from `complexRationalPoint_nonempty_of_genus_pos`); `hlowSys` derived via `xSigma_nu_lower_all`) | std |
 | **Thm 5(b)** | rev 8.8: **`HodgeIndex.faltingsTheorem5b_repaired`** (rr/FaltingsTheorem5Repaired.lean; canonical objects, no free variable). VACUOUS (do not use): `HodgeIndex.faltingsTheorem5b_final` (false citation `FaltingsTheorem5ThetaInputsAll`); old: `faltingsTheorem5b_of_arithmeticBaseChange` | `g ≥ 2`, genus, minimal, `D` Arakelov-positive | `FaltingsGagaH1UnitAll`, `FaltingsSemistableBaseChangeSections`, `FaltingsResolvedBaseChangeOffTheta`, `FaltingsTheorem4OnThetaInputsAll`, `FaltingsThetaOffThetaShiftsAll` | — | std |
-| **Thm 6** (p. 412) | `Noether.faltingsNoether_theorem6_lambda_closed` (rr/FaltingsRRM5ceClosed.lean, old ν0); **canonical metric: `Noether.faltingsNoether_theorem6_lambda_closed_serre`** (new); shift: `…_lambda_closed_serre_shift` | semistable (bundled), minimal (`FaltingsModuliMinimal`), genus `g` | `ArakelovGagaH1Unit`, d8 `FaltingsModuliInput` (`hmod`, classical by decision 5/6), d4 `FaltingsMumfordInput` (`M`, classical by decision 5) | — | std |
+| **Thm 6** (p. 412) | rev 8.9: **`Noether.faltingsNoether_theorem6_serre_of_boundaryCoefficientsOne`** (rr/FaltingsTheorem6Audit.lean; canonical metric, same conclusion as `_closed_serre`, no d4, no minimality). CIRCULAR (Rev 8.9 audit): `…_lambda_closed{,_serre}` and `…_serre_of_moduli` assume d8, which is PROVED equivalent to Theorem 6 (`faltingsModuliInput_iff_chiForm`, `…_iff_printedForm`) | semistable (bundled), genus `g` (`2 ≤ g`) | `ArakelovGagaH1Unit`, N12 `FaltingsModuliBoundaryCoefficientsOne` at the canonical λ-lines (per-place Mumford norm = `exp(-δ-c)`; NOT classical: Faltings pp. 413–416 / Moret-Bailly 1989) | — | std |
 | **Thm 7(a)** `(ω,ω) = 0`, g = 1 | `Noether.faltingsTheorem7a_genusOne_unconditional` (rr/FaltingsPrincipalIsoGerm.lean) | minimal, genus 1 | — | — | std |
 | **Thm 7(b)** (p. 419) | `Elliptic.faltingsElliptic_theorem7b_complete` (+ `_abel`) (rr/FaltingsTheorem7bComplete.lean), at `ν0 = faltingsLambdaNu0Serre` (= canonical) | genus 1 at every `w`, `eOmegaHat : O(ω̂) ≅ ω` (definition of ω̂), `A = μ_Ar`, `ConnectedSpace` (derivable) | `FaltingsGagaSerreBase` (Γs), `FaltingsEllipticMumfordAnalyticInput` (`M`), `XSigmaT1iiGeneral` (`hT1`; `_abel`: `XSigmaAbelPrincipal` + `XSigmaPrincipalPairGenerated`) | — | std |
 
@@ -624,6 +624,71 @@ File rr/FaltingsTheorem5Repaired.lean (root `FaltingsTheorem5Repaired`; lb.sh OK
 `FaltingsArithmeticBaseChange` (no longer assumed by any final Theorem-1–7 row after this revision) and, as an inherited
 caveat, the pairing-scaling field of `FaltingsResolvedBaseChangeOffTheta`. All other citations of the final rows: satisfiable
 by the arguments above; `FaltingsNormalizationMuArAll` proved at the canonical `N`.
+
+### Rev 8.9 Theorem 6 audit (rr/FaltingsTheorem6Audit.lean)
+
+File rr/FaltingsTheorem6Audit.lean (root `FaltingsTheorem6Audit`; lb.sh OK; every theorem prints
+`[propext, Classical.choice, Quot.sound]`). Question: does d8 `FaltingsModuliInput` (with d4
+`FaltingsMumfordInput`, GAGA H¹) carry the whole content of Theorem 6? **Answer: yes. d8 is
+Theorem 6, proved in Lean below; the Rev 8.8 verdict "OK; transparency remark" is withdrawn.**
+
+**What d4 asserts.** `FaltingsMumfordInput C λ₁ λ₂ μ` = a scalar `s ∈ K^×` with `s = ±μ` (μ is a
+free parameter) and `ord_v(s) = #nodes_v` in the lattice of `λ₁^{13} ⊗ λ₂^∨`. At free lines this
+is empty: **`faltingsMumfordInput_fabricated`** builds, for any curve with finitely many singular
+fibres (proved for every surface, `faltingsNoetherNodeCount_support_finite`) and any reals
+`d₁, d₂`, lines of degrees `d₁, d₂` and a d4 input (lattices `𝒪_K`, `∏ v^{#nodes_v}`, `s = 1`,
+metric at one place). At the canonical λ-lines d4 is only the ideal-class part of Mumford's
+isomorphism (`[λ₁^{13} λ₂^{-1}] = [Σ #nodes_v · v]` in `Cl(𝒪_K)`); μ being free, it pins no
+archimedean norm. Conversely a d4 input forces finitely many singular fibres
+(`faltingsMumfordInput_nodeSupport_finite`).
+
+**What d8 asserts — Lean equivalences.**
+- `FaltingsNoetherChiForm g N`: `∃ c, ∀ K X` of genus `g`,
+  `13 χ(ω̂) − χ(ω̂+ω̂) = Σᶠ_v δ_v + Σ_w ε_w (δ(X_w) + c)` (no line, no section).
+- **`faltingsModuliInput_iff_chiForm`** (every `N`): `FaltingsModuliInput g N ↔ 2 ≤ g ∧ FaltingsNoetherChiForm g N`.
+  The universally quantified `λ₁, λ₂, μ, M` drop out (`infiniteDelta_sum_eq` / fabricated input).
+- `FaltingsNoetherPrintedForm g N` = Theorem 6 as printed, `χ(ω̂) = (1/12)((ω̂,ω̂) + Σδ_v + Σε_w(δ+c))`.
+  `faltingsNoetherChiForm_iff_printedForm` / **`faltingsModuliInput_iff_printedForm`**: given
+  `χ(2ω̂) = χ(ω̂) + (ω̂,ω̂)` on genus-`g` surfaces (Theorem 3), **d8 ⟺ `2 ≤ g` ∧ Theorem 6 as printed**.
+- `faltingsCanonicalSerre_chi_two_omega`: that identity holds at the canonical (Serre)
+  normalization for genus `g ≥ 1` and GAGA (from `faltingsTheorem3_canonical_serre`).
+- **`faltingsNoether_theorem6_serre_of_moduli`**: d8 alone (canonical Serre `N`) ⇒ Theorem 6 +
+  p.402 δ-formula for every `X` of genus `g` with GAGA: **no Mumford input, no minimality**. So the
+  `M` and `FaltingsModuliMinimal` hypotheses of `…_lambda_closed{,_serre}` are redundant, and the
+  only non-RR content of those rows is d8 = the theorem itself. Theorem 6 "follows" from d8 by
+  unfolding + Riemann–Roch.
+- **`faltingsModuliBoundaryCoefficientsOneSummed_iff`**: (degrees of the λ-fields = χ's) the
+  summed N12 row ⟺ d8 ∧ (ideal-class part of Mumford). So summed N12 is also circular.
+
+**Faltings' actual proof (pp. 411–416) vs. the tree.** Correction to the brief: δ(X) is NOT
+defined by the Mumford norm. It is defined analytically (§3, p.402: `‖θ‖(P₁+…+P_g−Q) =
+exp(−δ/8)·‖det ω_i(P_j)‖ / ∏ G(P_i,P_j) ∏ G(P_i,Q)^{…}`; in the tree `faltingsDelta`, and the p.402
+formula is proved at the canonical choices). Theorem 6's content beyond Riemann–Roch is that
+`−log ‖μ‖_w − δ(X_w)` is a universal constant, μ = Mumford's isomorphism. Ingredients and status:
+
+| ingredient | classical source | in the tree |
+|---|---|---|
+| (i) Mumford iso `λ₁^{13} ≅ λ₂ ⊗ O(Δ)` over `M̄_g/ℤ` | Mumford 1977; Moret-Bailly | NOT proved. Only d4 (class part, free scalar) / N12's `ord` clause; no moduli stack in the tree |
+| (ii) finite part: `div μ = Δ`, multiplicity 1 at each node (`c_j = 1`, p.415 `Y²=Z²=−1`, `Y·Z=1`) | Deligne–Mumford; Faltings p.415 | assumed (d4 `ord`, N12 `ord`); finiteness of singular fibres PROVED; node geometry N13: rr/FaltingsModuliNodeGeometryDischarge.lean |
+| (iii) λ-lines with Faltings' metric = Hodge side; `deg λ(D) = χ(D)`; Serre duality; Theorem 3 | Faltings Thm 1, 3 | PROVED: built λ-lines (`actualRRGreenLambdaLine_degree`), canonical ν0 (`faltingsLambdaNu0Canonical`), `faltingsTheorem3_canonical_serre` (GAGA) |
+| (iv) `log‖μ‖ + δ` constant on `M_g(ℂ)`: curvature, boundary growth, Koecher/Hartogs on `A_g` (N05), unit-constant (N06), level-2 covers (N07) | Faltings pp. 413–416 (his own argument); Moret-Bailly 1989 | NOT proved; N05/N06/N07 are only stated as shapes; no `M_g`, `A_g`, Satake. Lives in d8 / N12's archimedean clause |
+
+**Restructuring.** The non-circular replacement, as far as the tree allows, is the per-place N12
+row `FaltingsModuliBoundaryCoefficientsOne` at the canonical λ-lines (a section of
+`λ(ω̂)^{13} ⊗ λ(2ω̂)^{-1}` with divisor Δ and `−log‖s‖_w = δ(X_w) + c`). It mentions neither `χ` nor
+the Arakelov pairing, and it is strictly stronger than d8 (per place, plus the class condition).
+**`faltingsNoether_theorem6_serre_of_boundaryCoefficientsOne`** (`2 ≤ g`, N12) gives the same
+conclusion as `_closed_serre` (formula + p.402) for every `X` of genus `g` with GAGA, no d4, no
+minimality; the passage N12 → Noether uses only the project's (iii) and the product formula.
+**Honest assessment:** N12 is not a classical (pre-Faltings) input; its archimedean clause is
+(iv) applied to (i), i.e. the analytic heart of Theorem 6, citable as Faltings 1984 pp. 413–416 or
+Moret-Bailly, *La formule de Noether pour les surfaces arithmétiques*, Invent. Math. 98 (1989).
+Satisfiable (witness `±μ`) provided the built λ-lines are Faltings' metrized determinants with
+their integral structure. What remains for an honest proof of Theorem 6: (i) and (iv) — a moduli
+space of stable curves over ℤ (or a substitute family argument), Mumford's isomorphism with its
+boundary divisor, the curvature of Faltings' metric and of `δ`, and the Koecher/Hartogs
+constancy. None is within reach of the current tree. Recommendation: cite Theorem 6 rows as
+"conditional on N12 (Faltings/Moret-Bailly norm comparison)", never as "closed modulo classical d8".
 
 ## Rev 7 recount and priorities (2026-10-31)
 
